@@ -18,7 +18,7 @@ def coneInProof_21 (n : ℕ) (σ lo hi : ℝ≥0) (a : ℕ → ℝ → ℝ≥0) 
   | 1 => coneInProof_2 n fun _ => lo
   | 2 => coneInProof_2 n fun _ => hi
 
-def artinLSeries_38 (σ : ℝ≥0) (c : ℕ → ℝ → ℝ≥0) : Fin 3 → ℕ → ℝ → ℝ≥0
+def smulZeroZero (σ : ℝ≥0) (c : ℕ → ℝ → ℝ≥0) : Fin 3 → ℕ → ℝ → ℝ≥0
   | 0 => σ • c
   | 1 => 0
   | 2 => 0
@@ -288,8 +288,8 @@ theorem rangeLeMul_12 (j : Fin 3) :
 
 include ha hc hac hsupp in
 theorem rangeEqConeRange (j : Fin 3) :
-    cardEqT p n (coneInProof_21 n σ lo hi a j + artinLSeries_38 σ c j) c +
-        ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (artinLSeries_38 σ c j m + minToNNReal σ lo hi a c j m)) (ZeroFreeHalfPlane.aevalEqRange p (a m - c m)) =
+    cardEqT p n (coneInProof_21 n σ lo hi a j + smulZeroZero σ c j) c +
+        ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (smulZeroZero σ c j m + minToNNReal σ lo hi a c j m)) (ZeroFreeHalfPlane.aevalEqRange p (a m - c m)) =
       coneRange_2 p n σ lo hi a c j := by
   fin_cases j
   · show cardEqT p n (σ • a + σ • c) c +
@@ -333,8 +333,8 @@ theorem rangeEqConeRange (j : Fin 3) :
 include ha hc hac ha1Impl hσ hlo hlh hhi hsupp in
 theorem coneRangeLeRange (j : Fin 3) {ε : ℝ} (hε : 0 ≤ ε) :
     coneRange_2 p n σ lo hi a c j - ε * (n * hi) ≤
-      cardEqT p n (coneInProof_21 n σ lo hi a j + artinLSeries_38 σ c j) c +
-        ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (artinLSeries_38 σ c j m + minToNNReal σ lo hi a c j m)) (ZeroFreeHalfPlane.aevalEqRange p (a m - c m)) -
+      cardEqT p n (coneInProof_21 n σ lo hi a j + smulZeroZero σ c j) c +
+        ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (smulZeroZero σ c j m + minToNNReal σ lo hi a c j m)) (ZeroFreeHalfPlane.aevalEqRange p (a m - c m)) -
         ε * ∑ m ∈ Finset.range n, weightInner p (ZeroFreeHalfPlane.aevalEqRange p (minToNNReal σ lo hi a c j m)) (ZeroFreeHalfPlane.aevalEqRange p (a m - c m)) := by
   rw [rangeEqConeRange ha hc hac hsupp j]
   linarith [mul_le_mul_of_nonneg_left (rangeLeMul_12 ha hc ha1Impl hσ hlo hlh hhi hsupp (p := p) j) hε]

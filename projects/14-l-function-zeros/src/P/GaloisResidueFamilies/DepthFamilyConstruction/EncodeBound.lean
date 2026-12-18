@@ -41,19 +41,19 @@ theorem measurableGt_23 {f : ℝ → ℝ≥0} (hf : Measurable f) (ε : ℝ≥0)
   unfold addNotMemInsert
   exact measurable_const.mul (measurable_from_nat.comp (hf.div_const ε).nat_floor)
 
-def artinLSeries_54 (ε : ℝ≥0) (a : MeasurableBddAboveCarrier L) : MeasurableBddAboveCarrier L := fun τ k μ => addNotMemInsert ε (a τ k μ)
+def quantize (ε : ℝ≥0) (a : MeasurableBddAboveCarrier L) : MeasurableBddAboveCarrier L := fun τ k μ => addNotMemInsert ε (a τ k μ)
 
-theorem subringInProof_307 {g : TendstoFinsetSumCondition} {m : ℕ} {a : MeasurableBddAboveCarrier L} (ε : ℝ≥0) (ha : MeasurableBddAboveCarrier.subringInProof_3 g m a) : MeasurableBddAboveCarrier.subringInProof_3 g m (artinLSeries_54 ε a) := by
+theorem subringInProof_307 {g : TendstoFinsetSumCondition} {m : ℕ} {a : MeasurableBddAboveCarrier L} (ε : ℝ≥0) (ha : MeasurableBddAboveCarrier.subringInProof_3 g m a) : MeasurableBddAboveCarrier.subringInProof_3 g m (quantize ε a) := by
   intro τ
   obtain ⟨⟨hm, ⟨B, hB⟩, hanti, hz⟩, ⟨hc, h0⟩, h1⟩ := ha τ
   refine ⟨⟨fun k => measurableGt_23 (hm k) ε, ⟨B, fun k μ => (xBound_19 _).trans (hB k μ)⟩,
     fun k μ => monotoneInProof_90 ε (hanti k μ), fun k hk => ?_⟩, ⟨fun k i hi μ hμ μ' hμ' => ?_, fun k μ hμ => ?_⟩,
     fun k μ => (xBound_19 _).trans (h1 k μ)⟩
   · funext μ
-    simp [artinLSeries_54, hz k hk, valueEqZero_1432]
-  · simp only [artinLSeries_54]
+    simp [quantize, hz k hk, valueEqZero_1432]
+  · simp only [quantize]
     rw [hc k i hi μ hμ μ' hμ']
-  · simp only [artinLSeries_54]
+  · simp only [quantize]
     rw [h0 k μ hμ, valueEqZero_1432]
 
 theorem iocMembership_8 {g : TendstoFinsetSumCondition} {i : ℕ} (hi : i < g.K) {μ : ℝ} (h : μ ∈ g.tendstoGtElimDistinct i) :
@@ -80,11 +80,11 @@ theorem nBound_40 {ε : ℝ≥0} {N : ℕ} (hN : ⌊ε⁻¹⌋₊ ≤ N) {x : �
   refine (Nat.floor_mono ?_).trans hN
   simpa [one_div] using div_le_div_of_nonneg_right hx (bot_le : (0 : ℝ≥0) ≤ ε)
 
-theorem artinLSeriesIdentity_4 {g : TendstoFinsetSumCondition} {n N : ℕ} {ε : ℝ≥0} (hN : ⌊ε⁻¹⌋₊ ≤ N) {m m' : ℕ} {a b : MeasurableBddAboveCarrier L}
+theorem quantize_eq_of_encode_eq {g : TendstoFinsetSumCondition} {n N : ℕ} {ε : ℝ≥0} (hN : ⌊ε⁻¹⌋₊ ≤ N) {m m' : ℕ} {a b : MeasurableBddAboveCarrier L}
     (ha : MeasurableBddAboveCarrier.subringInProof_3 g m a) (hb : MeasurableBddAboveCarrier.subringInProof_3 g m' b) (hm : m ≤ n) (hm' : m' ≤ n)
-    (h : encodeBound_2 g n N ε a = encodeBound_2 g n N ε b) : artinLSeries_54 ε a = artinLSeries_54 ε b := by
+    (h : encodeBound_2 g n N ε a = encodeBound_2 g n N ε b) : quantize ε a = quantize ε b := by
   funext τ k μ
-  simp only [artinLSeries_54]
+  simp only [quantize]
   by_cases hk : k < n
   · by_cases hμ : ∃ i < g.K, μ ∈ g.tendstoGtElimDistinct i
     · obtain ⟨i, hi, hValuePos_29⟩ := hμ
@@ -101,10 +101,10 @@ theorem artinLSeriesIdentity_4 {g : TendstoFinsetSumCondition} {n N : ℕ} {ε :
     rw [(ha τ).1.2.2.2 k (hm.trans hk), (hb τ).1.2.2.2 k (hm'.trans hk)]
 
 theorem cardBound_198 {g : TendstoFinsetSumCondition} {m : ℕ} {a : MeasurableBddAboveCarrier L} (ha : MeasurableBddAboveCarrier.subringInProof_3 g m a) {ε : ℝ≥0} (hε : 0 < ε) :
-    rangeIoi_12 m a (artinLSeries_54 ε a) ≤ Fintype.card (L ≃ₐ[ℚ] L) * m * (ε : ℝ) ^ 2 * (g.K * g.η) := by
+    rangeIoi_12 m a (quantize ε a) ≤ Fintype.card (L ≃ₐ[ℚ] L) * m * (ε : ℝ) ^ 2 * (g.K * g.η) := by
   have key : ∀ τ k, (∫ μ in Set.Ioi (0 : ℝ), (a τ k μ : ℝ) * a τ k μ / μ) +
-      (∫ μ in Set.Ioi (0 : ℝ), (artinLSeries_54 ε a τ k μ : ℝ) * artinLSeries_54 ε a τ k μ / μ) -
-      2 * ∫ μ in Set.Ioi (0 : ℝ), (a τ k μ : ℝ) * artinLSeries_54 ε a τ k μ / μ ≤ (ε : ℝ) ^ 2 * (g.K * g.η) := by
+      (∫ μ in Set.Ioi (0 : ℝ), (quantize ε a τ k μ : ℝ) * quantize ε a τ k μ / μ) -
+      2 * ∫ μ in Set.Ioi (0 : ℝ), (a τ k μ : ℝ) * quantize ε a τ k μ / μ ≤ (ε : ℝ) ^ 2 * (g.K * g.η) := by
     intro τ k
     have hsupp : ∀ μ, a τ k μ ≠ 0 → μ ∈ Set.Ioc g.β (g.β * Real.exp (g.K * g.η)) := by
       intro μ hμ
@@ -118,7 +118,7 @@ theorem cardBound_198 {g : TendstoFinsetSumCondition} {m : ℕ} {a : MeasurableB
     · exact le_mul_of_one_le_right g.hValuePos.le (Real.one_le_exp (by have := g.hValuePos_2; positivity))
     · intro μ hμ
       refine hsupp μ fun h0 => hμ ?_
-      simp [artinLSeries_54, h0, valueEqZero_1432]
+      simp [quantize, h0, valueEqZero_1432]
     · intro μ
       have h1 : ((addNotMemInsert ε (a τ k μ) : ℝ≥0) : ℝ) ≤ a τ k μ := by exact_mod_cast xBound_19 _
       have h2 : 0 ≤ (a τ k μ : ℝ) - (addNotMemInsert ε (a τ k μ) : ℝ) := by linarith

@@ -7,7 +7,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 noncomputable section
 namespace Arithmetic.DivisorialModels
-open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.Field Arithmetic.V.EffectiveLogDerivatives Arithmetic.ExplicitHeights.LiftLangCondition
+open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveForm.Field Arithmetic.V.EffectiveLogDerivatives Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 theorem indepCardLeOfInjective_2 : LiftCondition_138 := by
   classical

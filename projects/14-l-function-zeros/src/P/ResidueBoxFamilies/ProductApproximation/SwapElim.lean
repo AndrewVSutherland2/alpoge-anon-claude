@@ -5,13 +5,13 @@ public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.OrderReduction.RationalPointGtSqrt
 public import P.ResidueBoxFamilies.ProductApproximation.FamZMod2
 public import P.ResidueBoxFamilies.ProductApproximation.ZModNeZero
-public import P.ResidueBoxFamilies.ProductApproximation.FamProductSubmodules
+public import P.ResidueBoxFamilies.ProductApproximation.DistLeAddPi
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardProdGt
 public import P.ResidueBoxFamilies.ProductApproximation.FamIdentity
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
-public import P.ResidueBoxFamilies.OrderReduction.ComapSubmoduleGtRec
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
+public import P.ResidueBoxFamilies.OrderReduction.ResidueBlockExtension
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.Matrix
 
 @[expose] public section
@@ -84,7 +84,7 @@ def equivArrowProdEquivProdArrow {N : ℕ} (Γ Δ : Fin N → Type) : ((∀ i, �
   left_inv _ := rfl
   right_inv _ := rfl
 
-theorem famProductSubmodules_5 {N : ℕ} {Γ : Fin N → Type} [∀ i, Fintype (Γ i)] {F F' : ∀ i, FamImpl w (Γ i)} {e : ℝ}
+theorem closeness_pi_fin {N : ℕ} {Γ : Fin N → Type} [∀ i, Fintype (Γ i)] {F F' : ∀ i, FamImpl w (Γ i)} {e : ℝ}
     (h : ∀ i, CondSuccCondition (F i) (F' i) e) : CondSuccCondition (FamImpl.pi F) (FamImpl.pi F') (Real.sqrt N * e) := by
   intro X hX
   have h2 := CondSuccCondition.pi h X hX
@@ -243,13 +243,13 @@ theorem rationalPointFamBox_2 {S S₁ realInProof_39 : ℝ} (hr : ElimBoundHRDat
 
 theorem famBox_12 {y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ => q₂))} {S Λ e : ℝ} (N : ℕ)
     (h : distLeAdd y S Λ e) : distLeAdd (famBox_9 N y) S (N * Λ) (N * e) := by
-  exact comapSubmodule_4 _ (ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3.famProductSubmodules fun _ => h)
+  exact distLeAdd_comap _ (ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3.distLeAdd_pi fun _ => h)
 
 theorem distLeSqrt_6 {y : FamImpl w ((Box fun _ : σ => q) × (Box fun _ : σ => q₂))} (F₁ : σ → FamImpl w (ZMod q))
     (F₂ : σ → FamImpl w (ZMod q₂)) {e : ℝ} (N : ℕ) (h : CondSuccCondition y (FamImpl.box (FamImpl.pi F₁) (FamImpl.pi F₂)) e) :
     CondSuccCondition (famBox_9 N y) (FamImpl.pi (famZMod_20 F₁ F₂ N)) (Real.sqrt N * e) := by
   intro X hX
-  have h2 := CondSuccCondition.comap (FamilyOperations.uniqueApplySymmApply (zModElim_3 σ q q₂ N)) (famProductSubmodules_5 fun _ : Fin N => h) X hX
+  have h2 := CondSuccCondition.comap (FamilyOperations.uniqueApplySymmApply (zModElim_3 σ q q₂ N)) (closeness_pi_fin fun _ : Fin N => h) X hX
   have key : (comap (zModElim_3 σ q q₂ N) (FamilyOperations.uniqueApplySymmApply _)
       (FamImpl.pi fun _ : Fin N => FamImpl.box (FamImpl.pi F₁) (FamImpl.pi F₂))).Y X = (FamImpl.pi (famZMod_20 F₁ F₂ N)).Y X := by
     rw [famIdentity_29 (famZMod_20 F₁ F₂ N) X hX]

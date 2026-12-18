@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.IntegerPointAtomBounds.LetILarge
 import P.AbcPolynomialMethod.ExplicitBoundsAssembly.ConstantH
-import P.AbcPolynomialMethod.TowerConstants.LamIdentityAbcStatementCondition
+import P.AbcPolynomialMethod.TowerConstants.RelativeInequalityOfBudget
 import P.AbcPolynomialMethod.TowerConstants.ArithmeticCondition2
 import P.AbcPolynomialMethod.TowerConstants.SizeHeight
 import P.AbcPolynomialMethod.TowerConstants.Rules

@@ -1,9 +1,0 @@
-import P.ArtinLFunctions.ArtinHolomorphy.ExtendedRiemannHypothesis
-import P.ArtinLFunctions.ArtinHolomorphy.ArtinLSeries
-
-namespace ArtinLSeries.artinLSeries_83
-
-theorem deductionArtinLSeries : NumberFieldCondition_25 :=
-  ClassFieldTheory.mvPolynomialMatrix.artinLSeries_48 RepresentationGalTheory.extendedRiemannHypothesis
-
-end ArtinLSeries.artinLSeries_83

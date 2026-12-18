@@ -80,7 +80,7 @@ theorem PrimeAlgebraicNumbersPadicAlgClMul.toExtLeMatrix {w : PairMemDomUpperDat
     (hLamBound_3 : (ϱ : ℝ) ≤ S) :
     ∃ y' : w.W.M.F, w.IsRat y' (R + S ^ 4) (B + S ^ 30) ∧
       PrimeAlgebraicNumbersPadicAlgClMul w ω y' (fun P => ArtinLSeries.GaloisConjugateShifts.toExtLeMatrix (w.A.res P) evalFinrankIdentity ϱ (x P)) e (δ + S⁻¹ ^ 12) := by
-  exact isRatGtArtinLSeries hreg hy hR hB h evalFinrankIdentity topInProof_63 hLamBound_3
+  exact exists_isRat_toExtLeMatrix_step hreg hy hR hB h evalFinrankIdentity topInProof_63 hLamBound_3
 
 theorem PrimeAlgebraicNumbersPadicAlgClMul.isRatGtFoldr {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {y : w.W.M.F}
     {R B : ℝ} (hy : w.IsRat y R B) (hR : R ≤ S ^ 6) (hB : B ≤ G) {x : ∀ P : Nat.Primes, (w.A.res P).M.F}
@@ -109,7 +109,7 @@ theorem PrimeAlgebraicNumbersPadicAlgClMul.isRatGtFoldr {w : PairMemDomUpperData
       have hLe_77 := mul_le_mul_of_nonneg_right (by linarith [hreg.1.1] : (2 : ℝ) ≤ S) (by positivity : (0 : ℝ) ≤ S ^ 6)
       have e7Impl : S * S ^ 6 = S ^ 7 := by ring
       linarith
-    obtain ⟨y2, hy2, hc2Impl⟩ := isRatGtArtinLSeries hreg hy1 hR1 (by linarith) hc1 b.1 (topInProof_63 b List.mem_cons_self).1
+    obtain ⟨y2, hy2, hc2Impl⟩ := exists_isRat_toExtLeMatrix_step hreg hy1 hR1 (by linarith) hc1 b.1 (topInProof_63 b List.mem_cons_self).1
       (topInProof_63 b List.mem_cons_self).2
     refine ⟨y2, hy2.mono (le_of_eq (by ring)) (le_of_eq (by ring)), ?_⟩
     have e3Impl : δ + ((l.length : ℝ) + 1) * S⁻¹ ^ 12 = δ + l.length * S⁻¹ ^ 12 + S⁻¹ ^ 12 := by ring

@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+namespace ArtinLSeries.LogEulerProduct.GalIsPrimeTheory
 
 open NumberField IsDedekindDomain
 
@@ -43,4 +43,4 @@ theorem idealGalIdeal [IsGalois K L] {v : HeightOneSpectrum (𝓞 K)} {j : ℕ}
 
 end
 
-end ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+end ArtinLSeries.LogEulerProduct.GalIsPrimeTheory

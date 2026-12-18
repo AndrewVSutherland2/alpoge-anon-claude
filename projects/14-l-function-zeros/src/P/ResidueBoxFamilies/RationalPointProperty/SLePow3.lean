@@ -3,14 +3,14 @@ public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix
 public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.FamZMod
 public import P.ResidueBoxFamilies.RationalPointProperty.MinGt
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroLeLog
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.NeZeroCard
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries
+public import P.ResidueBoxFamilies.RampProfiles.WindowParameterBounds
 
 @[expose] public section
 
@@ -192,7 +192,7 @@ theorem sLePow_7 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
         Le zMod_2 y (FamImpl.pi fun α => (ζ α).toFamImpl) e₁) →
       AlgebraMapCondition_2 sc (fun α : matrixInProof_2 κ m => (matrixInProof_128 η m α.2).of_applyInProof h η) (FamImpl.smul 5 (famZMod_2 (1 / 5) (fun _ : matrixInProof_2 κ m => W) y)) (3 * sc.n * Real.log sc.Y)
         (U - 10 * Real.log sc.T) (5 * δ + oneInProof sc 9) := by
-  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.RampProfiles.PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.logLeArtinLSeries_2 hH
+  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.RampProfiles.PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.exists_measureFamily_and_goodCell hH
   refine ⟨mvPolynomialBound, fun ce hce => ?_⟩
   obtain ⟨c₁, hc₁⟩ := hC ce hce
   refine ⟨0, c₁ + 10000, fun C c _ hc => ?_⟩

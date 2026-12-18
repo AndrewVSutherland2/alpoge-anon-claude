@@ -17,7 +17,7 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 theorem GradedFamily.FamIsSaturatedCondition.isSaturated_5 {a : GradedFamily M} (h : a.FamIsSaturatedCondition) : a.famInProof_9.IsSaturated := ValCastSuccValSuccTheory.isSaturated_5 h
 theorem GradedFamily.IsSaturated.mul {a : GradedFamily M} (h : a.IsSaturated) : a.FamIsSaturatedCondition := ComapEqTruncTheory.mkEqZeroBotLe h
 theorem GradedFamily.FamIsSaturatedCondition.submoduleEqTop {a a' : GradedFamily M} (h : a.FamIsSaturatedCondition) (h' : a'.FamIsSaturatedCondition) : GradedFamily.FamIsSaturatedCondition fun e => a e ⊔ a' e :=
-  fun α β e => (SubmoduleSystem.Sub.subDirectSumSubmodules ..).trans_le (sup_le_sup (h α β e) (h' α β e))
+  fun α β e => (SubmoduleSystem.Sub.map_sup ..).trans_le (sup_le_sup (h α β e) (h' α β e))
 theorem GradedFamily.IsSaturated.degreeOfLeN {a a' : GradedFamily M} (h : a.IsSaturated) (h' : a'.IsSaturated) : GradedFamily.IsSaturated fun e => a e ⊓ a' e :=
   fun α β e h₀ => by rw [SubmoduleSystem.Sub.comapIdentity_3, h α β e h₀, h' α β e h₀]
 theorem GradedFamily.famGt_2 (S : M.Sub Unit) : GradedFamily.IsSaturated fun e => piSubspace fun _ : Fin e => S := ValCastSuccValSuccTheory.famGt_2 S

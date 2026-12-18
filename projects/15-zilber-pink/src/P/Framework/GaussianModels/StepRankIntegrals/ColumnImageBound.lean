@@ -107,7 +107,7 @@ theorem inrBoundLeSum (v : Matrix ρ κ ℤ) {U V : κ → T.Sub Unit} (hU : ∀
   have step (φ : ℝ) (hφ : 0 ≤ φ) :
       T.normLeN (isUnitGtElim v U) φ ≤ φ * ∑ i, (T.localRank (U i) - T.localRank (V i)) + T.normLeN (isUnitGtElim v V) φ := by
     have hcol (i) : (T.subInProof φ (V i)).columnImage (fun j => v j i) ≤ T.scale φ (T.o.pow ρ) ⊔ isUnitGtElim v V := by
-      rw [ClosedSubmoduleSystem.subInProof, SubmoduleSystem.Sub.columnImage, SubmoduleSystem.Sub.subDirectSumSubmodules, sup_comm]
+      rw [ClosedSubmoduleSystem.subInProof, SubmoduleSystem.Sub.columnImage, SubmoduleSystem.Sub.map_sup, sup_comm]
       exact sup_le_sup ((columnImageBound _ _).trans_eq (by rw [hSubringIdentityEqLeMaxOfLeRight, ClosedSubmoduleSystem.univIdentitySupIdentityEq φ hPrimrecSuccIdentity_3])) (columnImageBound_2 v V i)
     have hi (i) : T.rel (U i) (T.subInProof φ (V i)) ≤ ENNReal.ofReal (φ * (T.localRank (U i) - T.localRank (V i))) := by
       have := (hU i).relLeENNReal_2 (hV i) hφ; rwa [inf_eq_right.2 (h i)] at this

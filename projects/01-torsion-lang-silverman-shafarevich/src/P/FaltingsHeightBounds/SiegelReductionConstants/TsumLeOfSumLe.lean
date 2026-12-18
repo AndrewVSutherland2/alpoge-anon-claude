@@ -1,4 +1,4 @@
-import P.FaltingsHeightBounds.SiegelReductionConstants.MaxCondition
+import P.FaltingsHeightBounds.SiegelReductionConstants.ExistsFrameDetNeZeroOfDvd
 import Mathlib
 
 set_option autoImplicit false

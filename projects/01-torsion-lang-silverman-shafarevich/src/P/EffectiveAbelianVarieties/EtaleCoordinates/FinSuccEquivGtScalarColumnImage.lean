@@ -74,7 +74,7 @@ theorem analyticAtDistinct_2 (h : RankMatrixCondition π f) (z₀ : ν → ℂ) 
     subst hch
     exact this
 
-theorem RankMatrixCondition.finSuccEquivGtScalarColumnImage (h : RankMatrixCondition π f) : MatrixFrameCondition π := by
+theorem RankMatrixCondition.eventually_ne_zero (h : RankMatrixCondition π f) : MatrixFrameCondition π := by
   obtain ⟨i, G, -, -, e⟩ := analyticAtDistinct_2 h 0
   refine eventually_nhdsWithin_iff.2 (e.mono fun z hz z0 p => z0 ?_)
   rw [smulSmulSmulApplyEq_2 ((h.inj z 0).2 (by rw [p, map_zero])) i, e.self_of_nhds] at hz

@@ -63,7 +63,7 @@ def zMod_239 (J : Type) (q₁ m : ℕ) [NeZero q₁] [NeZero m] :
     · exact congrArg Prod.snd ((submoduleZMod_83 q₁ m).symm_apply_apply (p.1 j, p.2 j))
   right_inv z := funext fun j => (submoduleZMod_83 q₁ m).apply_symm_apply (z j)
 
-theorem artinLSeriesEqT {J : Type} (q₁ m : ℕ) [NeZero q₁] [NeZero m] (a : J → ZMod q₁) (t : J → ZMod m) :
+theorem highDigits_combine {J : Type} (q₁ m : ℕ) [NeZero q₁] [NeZero m] (a : J → ZMod q₁) (t : J → ZMod m) :
     ArtinLSeries.GaloisConjugateShifts.submoduleZMod_39 q₁ m (fun j => algebraicIndependentAlgebraic q₁ m (a j) (t j)) = t := by
   funext j
   have hq : 0 < q₁ := Nat.pos_of_ne_zero (NeZero.ne q₁)
@@ -141,7 +141,7 @@ theorem filterLeFrame {D : Type} [Fintype D] [DecidableEq D] (b : Module.Basis D
   intro hgood
   obtain ⟨x, hx⟩ := ho
   apply hx
-  have hAddBound_17 : ArtinLSeries.GaloisConjugateShifts.submoduleZMod_39 q₁ m (Y o) = fun j => T o j.1 j.2 := artinLSeriesEqT q₁ m _ _
+  have hAddBound_17 : ArtinLSeries.GaloisConjugateShifts.submoduleZMod_39 q₁ m (Y o) = fun j => T o j.1 j.2 := highDigits_combine q₁ m _ _
   rw [hAddBound_17] at hgood
   have hlift := ArtinLSeries.GaloisConjugateShifts.zModEqMulVec_2 (q₁ * m) g' (Y o)
   have periodPair : g.mulVec (ArtinLSeries.GaloisConjugateShifts.valLift (submoduleZMod_13 o)) =

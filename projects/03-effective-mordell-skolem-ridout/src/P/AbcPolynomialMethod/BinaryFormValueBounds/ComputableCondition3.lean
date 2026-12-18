@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.BinaryFormValueBounds.LogCondition
+public import P.AbcPolynomialMethod.BinaryFormValueBounds.AuxParamE
 public import P.AbcPolynomialMethod.BinaryFormValueBounds.SqrtCondition
 public import P.AbcPolynomialMethod.BinaryFormValueBounds.ComputableHT
 
@@ -10,12 +10,12 @@ namespace Arithmetic.Roth
 
 theorem nLeAdd_5 (n d t : ℕ) : n ≤ factorialInProof_27 n d t ∧ 3 ≤ factorialInProof_27 n d t ∧ 4 * (d + 2) ≤ factorialInProof_27 n d t := by
   unfold factorialInProof_27 factorialInProof_9
-  generalize factorialInProof_5 (2 * (n - 1)) (arithmeticRoth_13 n d t) = a
-  generalize arithmeticRoth_12 n d t = b
-  generalize arithmeticRoth_13 n d t = c
+  generalize factorialInProof_5 (2 * (n - 1)) (auxParamE n d t) = a
+  generalize auxParamK n d t = b
+  generalize auxParamE n d t = c
   omega
 
-theorem arithmeticRoth_93 {d : ℕ} {κ β C : ℝ} {F : MvPolynomial (Fin 2) ℤ} (h : DerivationLamCondition_2 d (κ + β) 0 C F) :
+theorem binaryFormBound_of_add_zero {d : ℕ} {κ β C : ℝ} {F : MvPolynomial (Fin 2) ℤ} (h : DerivationLamCondition_2 d (κ + β) 0 C F) :
     DerivationLamCondition_2 d κ β C F := by
   intro x y hxy hm hH
   have e : (d : ℝ) - κ - β = d - (κ + β) - 0 := by ring
@@ -34,10 +34,10 @@ theorem admGt {adm : ℕ → ℕ → ℝ → Prop} {J₀ Q : ℕ → ℕ → ℕ
     (hC : ∀ n d t : ℕ, 2 ≤ n → 3 ≤ d →
       IntegerPrimeVanishingCriterion (Fin 3) Unit (Fin 2) n 2 (factorialInProof_27 n d t) (J₀ n (factorialInProof_27 n d t)) (Q n (factorialInProof_27 n d t)))
     (hP : AdmFactorialCondition adm) (hL : MvPolynomialCondition_10) (hS : MvPolynomialCondition_9) :
-    AdmMvPolynomialCondition adm fun n d t => arithmeticRoth_20 (arithmeticRoth_10 (J₀ n (factorialInProof_27 n d t)) (Q n (factorialInProof_27 n d t)) (factorialInProof_27 n d t)) d := by
+    AdmMvPolynomialCondition adm fun n d t => generalPairThreshold (vanishingThreshold (J₀ n (factorialInProof_27 n d t)) (Q n (factorialInProof_27 n d t)) (factorialInProof_27 n d t)) d := by
   intro n d t hn hd κ hκ hβ F hF
   obtain ⟨K, h, e, t₀, hG, hN⟩ := hP n d t hn hd κ hκ hβ
-  exact arithmeticRoth_93 (hS d _ _ hd
+  exact binaryFormBound_of_add_zero (hS d _ _ hd
     (fun F' hF' ha => hL n d _ K h e t₀ _ _ _ hd hG hN (hC n d t hn hd) F' hF' ha) F hF)
 
 theorem cardFinCardUnit_2 {B : ℕ → ℕ} (hB : CardCondition_5 B) (n d t : ℕ) (hn : 2 ≤ n) :

@@ -56,7 +56,7 @@ private lemma CorollariesCurvesCondition_28.coeff (h : CorollariesCurvesConditio
   obtain ⟨hf, rfl⟩ := h
   simp [primeAlgebraicNumbers.coeff, hf]
 
-private lemma CorollariesCurvesCondition_28.isomorphicImpl (h : CorollariesCurvesCondition_28 𝒪 q f s) (h' : CorollariesCurvesCondition_28 𝒪 q f u) : s = u := by
+private lemma CorollariesCurvesCondition_28.unique (h : CorollariesCurvesCondition_28 𝒪 q f s) (h' : CorollariesCurvesCondition_28 𝒪 q f u) : s = u := by
   obtain ⟨hf, rfl⟩ := h
   obtain ⟨hf', rfl⟩ := h'
   rfl
@@ -341,7 +341,7 @@ theorem matrixCondition_47 : MatrixCondition_55 := by
       rw [e]
       exact (hS i m β).intermediateFieldGt (sumMembership_98 _ _ _ fun k _ => (aevalIffPowerSeries.pow _).smul _)
     rw [← hgf] at hMulIdentity_13
-    have key := congrArg (PowerSeries.coeff (j + m)) (((aevalIffPowerSeries.pow m).mul hg).isomorphicImpl hMulIdentity_13)
+    have key := congrArg (PowerSeries.coeff (j + m)) (((aevalIffPowerSeries.pow m).mul hg).unique hMulIdentity_13)
     have hz0Impl : PowerSeries.coeff (j + m) (∑ k ∈ range m, coeffInr 𝒪 (p i) m k f •
         (PowerSeries.X : PowerSeries P.L) ^ (m - 1 - k)) = 0 := by
       rw [map_sum]

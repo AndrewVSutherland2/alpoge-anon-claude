@@ -36,7 +36,7 @@ theorem lamBound_43 {A : EvenAevalIdentityValuationData K n} {a : FinitePlace K 
 theorem matrixPolyLeMin (A : EvenAevalIdentityValuationData K n) (a : FinitePlace K → Fin n → ℕ)
     (b : InfinitePlace K → Fin n → ℝ) (x : Fin n → Fin n → K) (lam : Fin n → ℝ)
     (hx : LinearIndependentLamCondition A a b x lam) (π : InfinitePlace K → Equiv.Perm (Fin n))
-    (hπ : ∀ w, ArithmeticRothCondition_30 (matrixPoly A b w) (fun l => embeddingInProof_3 w (x l)) (π w))
+    (hπ : ∀ w, LeadingCoordsDominate (matrixPoly A b w) (fun l => embeddingInProof_3 w (x l)) (π w))
     (hA : ∀ w, IsUnit (A.inf w)) (E : ℝ) (hE : 0 ≤ E)
     (hcov : ∀ ξ : InfinitePlace K → ℂ, (∀ w, w.IsReal → (ξ w).im = 0) →
       ∃ c : K, IsIntegral ℤ c ∧ ∀ w, ‖ξ w - w.embedding c‖ ≤ E) :

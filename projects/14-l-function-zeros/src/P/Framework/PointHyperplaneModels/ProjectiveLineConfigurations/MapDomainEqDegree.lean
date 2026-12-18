@@ -157,8 +157,8 @@ theorem rangeBound_17 (S : M.Sub Unit) (i : ℕ) {p : K × K} (hp : p ≠ 0) (e 
       rw [Data.sectionCoeffCountAt, Int.ceil_sub_natCast, Int.ceil_natCast]
       omega
     rw [D.stepIdentity_4, hidx, inf_comm]
-    exact le_inf (SaturatedFamily.iSupMonoSubmoduleSystemLe (SaturatedFamily.iffIffConst.2 fun _ => inf_le_left) p)
-      ((SaturatedFamily.iSupMonoSubmoduleSystemLe (SaturatedFamily.iffIffConst.2 fun _ => inf_le_right) p).trans (SaturatedFamily.constEqS S p).le)
+    exact le_inf (SaturatedFamily.fiber_mono (SaturatedFamily.iffIffConst.2 fun _ => inf_le_left) p)
+      ((SaturatedFamily.fiber_mono (SaturatedFamily.iffIffConst.2 fun _ => inf_le_right) p).trans (SaturatedFamily.constEqS S p).le)
   calc _ ≤ rank (b.fiber (s, 1)) := powLePowLeftSuccLeSuccLe hvalImpl
     _ = rank (b.fiber p) := by rw [SaturatedFamily.tendstoNhdsUniqueEq b hq, SaturatedFamily.tendstoNhdsUniqueEq b hp]
     _ ≤ _ := powLePowLeftSuccLeSuccLe hSLeUniv

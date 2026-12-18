@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl
 open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricAction NumberField modularFormCard
 
-namespace SubmoduleSystemSubCondition_3
+namespace EvalFiltrationShape
 variable {A : SubmoduleMaskElimMaskData} {k R H : ℕ} {N : Fin k → ℤ} {z : Fin k → A.M.F}
 
 theorem algebraMapIdentity_21 (C : A.MvPolynomialPolynomialConstBallData k R H N z) (v : Fin k) (a b : A.F) : C.E.natDegreeNeEval v (a, b) = a - (N v : A.F) * b := by
@@ -87,11 +87,11 @@ theorem rangeEqPow_10 (C : A.MvPolynomialPolynomialConstBallData k R H N z) {p :
   rw [add_sub_cancel_left]
   exact Finset.sum_congr rfl fun i _ => by ring
 
-end SubmoduleSystemSubCondition_3
+end EvalFiltrationShape
 
-theorem finInProof_8 : SubmoduleSystemSubCondition_3 := fun _ _ _ _ _ _ C _ _ hs hQ =>
-  have hp := SubmoduleSystemSubCondition_3.existsMvPolynomialAeval C hs hQ
-  ⟨SubmoduleSystemSubCondition_3.fin C hp, SubmoduleSystemSubCondition_3.mulGeValuation C hp, SubmoduleSystemSubCondition_3.eNNRealLeBall C hp,
-    fun j => ⟨SubmoduleSystemSubCondition_3.idealEqRingHom C hs hQ j, SubmoduleSystemSubCondition_3.supportMonomialEqStep C hs hQ j⟩, SubmoduleSystemSubCondition_3.rangeEqPow_10 C hp⟩
+theorem finInProof_8 : EvalFiltrationShape := fun _ _ _ _ _ _ C _ _ hs hQ =>
+  have hp := EvalFiltrationShape.existsMvPolynomialAeval C hs hQ
+  ⟨EvalFiltrationShape.fin C hp, EvalFiltrationShape.mulGeValuation C hp, EvalFiltrationShape.eNNRealLeBall C hp,
+    fun j => ⟨EvalFiltrationShape.idealEqRingHom C hs hQ j, EvalFiltrationShape.supportMonomialEqStep C hs hQ j⟩, EvalFiltrationShape.rangeEqPow_10 C hp⟩
 
 end Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl

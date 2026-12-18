@@ -82,7 +82,7 @@ theorem jumpInProof_7 (t : BallEtaleSizedIteratesData G) (e : TupleHeightInequal
   have h₃ := h₂.jumpImpl
   have h₄ := h₃.jumpImpl
   have measureInProof_2 := p.maps t.dual t.ext
-  have detMatrix := p.divisors p.present (e.liftCondition_59 t.langInProof_3 t.generatorInProof t.langInProof_2)
+  have detMatrix := p.divisors p.present (e.liftCondition_59 t.isDivisorial_of_coord t.generatorInProof t.jacobianDet_update_dual)
     (e.liftCondition_62 t.generatorInProof t.dual t.ext)
   have ul := h₀.liftInProof_3 0 fun _ h => e.liftCondition_68 t.conductor _ _ h (t.bGt.at h₀ 0) (t.generator.at h₀ 0)
   have psImpl := h₀.liftInProof_3 0 fun _ h => e.submoduleInProof_58 t.pole _ _ h (t.bGt.at h₀ 0) (t.generator.at h₀ 0)
@@ -91,10 +91,10 @@ theorem jumpInProof_7 (t : BallEtaleSizedIteratesData G) (e : TupleHeightInequal
   have optionEquivLeftInProof_2 := h₀.liftInProof_3 1 fun _ h => p.normLeEval p.present _ _ h (ul.at h₀ 1) (psImpl.at h₀ 1)
     (e.generatorInProof_2 t.pole _ (t.finiteDimensionalIffFg.at h₀ 1)) (isUnitComap.at h₀ 1)
   have sp := h₀.liftInProof_3 2 fun _ h => p.space t.pole measureInProof_2 detMatrix _ _ h (t.bGt.at h₀ 2) (optionEquivLeftInProof_2.at h₀ 2) (cl.at h₀ 2)
-  have toPArithmeticAction := h₀.liftInProof_3 0 fun _ h => p.round t.langInProof_2 (e.liftCondition_148 t.langInProof_4) _ _ h (t.bGt.at h₀ 0)
+  have toPArithmeticAction := h₀.liftInProof_3 0 fun _ h => p.round t.jacobianDet_update_dual (e.liftCondition_148 t.exists_bounded_pderiv_unit) _ _ h (t.bGt.at h₀ 0)
     (t.isTranscendenceBasisInProof.at h₀ 0) (t.intermediateFieldAlgebraicNumbers.at h₀ 0)
   have l₁ := t.bGt.next h₀
-  have fr := h₁.liftInProof_3 0 fun _ h => p.tagInProof_2 p.present t.dual t.ext t.langInProof _ _ h (l₁.at h₁ 0)
+  have fr := h₁.liftInProof_3 0 fun _ h => p.tagInProof_2 p.present t.dual t.ext t.exists_divisorial_not_mem _ _ h (l₁.at h₁ 0)
     ((t.hcardToFinset.next h₀).at h₁ 0) (t.isAlgebraicAdjoin.at h₁ 0) (t.model.at h₁ 0)
   have leCiSupBddAboveRangeLe := h₁.liftInProof_3 1 fun _ h => p.liftCondition_214 _ _ h (l₁.at h₁ 1) ((t.hcardToFinset.next h₀).at h₁ 1)
     ((optionEquivLeftInProof_2.next h₀).at h₁ 1) (fr.at h₁ 1)
@@ -123,7 +123,7 @@ theorem jumpInProof_16 (t : BallEtaleSizedIteratesData G) (p : BirationalData) {
   have topIdentity_2 := h₀.liftInProof_3 0 fun _ h => p.solutions _ _ h (la.at h₀ 0)
   have toPArithmeticAction := h₀.liftInProof_3 0 fun _ h => p.root _ _ h (la.at h₀ 0)
   have evalIdentity_4 := h₀.liftInProof_3 1 fun _ h => p.rangeMemNonunits q.maximalIdealEqLog _ _ h (cl.at h₀ 1) (va.at h₀ 1)
-  have im := h₀.liftInProof_3 1 fun _ h => p.liftCondition_154 t.langInProof_2 _ _ h (la.at h₀ 1) (va.at h₀ 1)
+  have im := h₀.liftInProof_3 1 fun _ h => p.liftCondition_154 t.jacobianDet_update_dual _ _ h (la.at h₀ 1) (va.at h₀ 1)
   have algebraicIndependentElim := h₀.liftInProof_3 1 fun _ h => p.integral sr _ _ h (la.at h₀ 1) (ge.at h₀ 1) (va.at h₀ 1)
   have fa := h₀.liftInProof_3 1 fun _ h => p.valuationSmooth p.present q.maximalIdealEqLog _ _ h (la.at h₀ 1) (va.at h₀ 1) (q.pair.at h₀ 1)
     (q.regular.at h₀ 1)

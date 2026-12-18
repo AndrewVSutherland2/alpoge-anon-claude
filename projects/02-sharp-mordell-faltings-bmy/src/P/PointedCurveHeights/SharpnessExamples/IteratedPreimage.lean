@@ -526,12 +526,12 @@ theorem derivativeNeZero [CharZero k] {f : k⸨X⸩} (hf : f.order < 0) :
   · omega
   · exact rEqZero h
 
-theorem hasDerivAtGtIdeal {Gc idealInProof_3 AevalIdentitySubmoduleSystem Sc : ℂ[X]} {i : Fin 4} {z : ℂ} (hz : z ∈ mvPolynomialEqAdjoin Gc i)
+theorem hasDerivAtGtIdeal {Gc idealInProof_3 argumentInProof_169 Sc : ℂ[X]} {i : Fin 4} {z : ℂ} (hz : z ∈ mvPolynomialEqAdjoin Gc i)
     (hS : Sc.eval z ≠ 0) :
-    HasDerivAt (fun z => (idealInProof_3.eval z + AevalIdentitySubmoduleSystem.eval z * colIdentity Gc i z) / Sc.eval z)
-      (((derivativeInProof_2 Gc AevalIdentitySubmoduleSystem Sc).eval z + (derivativeInProof_5 idealInProof_3 Sc).eval z * colIdentity Gc i z) /
+    HasDerivAt (fun z => (idealInProof_3.eval z + argumentInProof_169.eval z * colIdentity Gc i z) / Sc.eval z)
+      (((derivativeInProof_2 Gc argumentInProof_169 Sc).eval z + (derivativeInProof_5 idealInProof_3 Sc).eval z * colIdentity Gc i z) /
         (2 * colIdentity Gc i z * Sc.eval z ^ 2)) z := by
-  have h := ((idealInProof_3.hasDerivAt z).add ((AevalIdentitySubmoduleSystem.hasDerivAt z).mul (hasDerivAtColIdentity hz))).div
+  have h := ((idealInProof_3.hasDerivAt z).add ((argumentInProof_169.hasDerivAt z).mul (hasDerivAtColIdentity hz))).div
     (Sc.hasDerivAt z) hS
   refine h.congr_deriv ?_
   have hb := colIdentityNeZero hz
@@ -539,7 +539,7 @@ theorem hasDerivAtGtIdeal {Gc idealInProof_3 AevalIdentitySubmoduleSystem Sc : �
   simp only [Pi.add_apply, Pi.mul_apply, derivativeInProof_2, derivativeInProof_5, eval_add, eval_sub, eval_mul, eval_ofNat]
   field_simp
   linear_combination
-    (2 * (derivative AevalIdentitySubmoduleSystem).eval z * Sc.eval z - 2 * AevalIdentitySubmoduleSystem.eval z * (derivative Sc).eval z) * hsq
+    (2 * (derivative argumentInProof_169).eval z * Sc.eval z - 2 * argumentInProof_169.eval z * (derivative Sc).eval z) * hsq
 
 theorem aevalIdentity_498 (D : Derivation k k⸨X⸩ k⸨X⸩) {x0 y0Impl f : k⸨X⸩}
     {G s p q : k[X]} (hx : D x0 = 1) (hy : y0Impl ^ 2 = aeval x0 G)
@@ -740,11 +740,11 @@ theorem natDegreeInProof_4 : SubalgebraConditionCondition := by
     set c := c1 * c2 with hCEqAdd
     set Gc := G.map σ with hCoeffMemSubring
     set idealInProof_3 := P.map σ with hPc
-    set AevalIdentitySubmoduleSystem := Q.map σ with hQc
+    set argumentInProof_169 := Q.map σ with hQc
     set Sc := S.map σ with hSc
     set pc := p.map σ with hpc
     let U : Fin 4 → Set ℂ := fun i => natDegreeInProof_4.mvPolynomialEqAdjoin Gc i ∩ {z | Sc.eval z ≠ 0}
-    let Φ : Fin 4 → ℂ → ℂ := fun i z => (idealInProof_3.eval z + AevalIdentitySubmoduleSystem.eval z * natDegreeInProof_4.colIdentity Gc i z) / Sc.eval z
+    let Φ : Fin 4 → ℂ → ℂ := fun i z => (idealInProof_3.eval z + argumentInProof_169.eval z * natDegreeInProof_4.colIdentity Gc i z) / Sc.eval z
     let hh : Fin 4 → ℂ → ℝ≥0∞ := fun i z =>
       ‖pc.eval z / (natDegreeInProof_4.colIdentity Gc i z * deriv (Φ i) z)‖ₑ ^ 2
     have hUo : ∀ i, IsOpen (U i) := fun i =>
@@ -826,31 +826,31 @@ theorem natDegreeInProof_4 : SubalgebraConditionCondition := by
         have hDistStrictBound := natDegreeInProof_4.evalIdentity_395 (natDegreeInProof_4.pull j χ) hcoImpl hcx hε hcyImpl hsMem hdr g1 hEvalDistinct_18
         have hNatDegreeIdentity_48 := natDegreeInProof_4.evalIdentity_395 (natDegreeInProof_4.pull j χ) hcoImpl hcx hε hcyImpl hPull_27 hAevalIdentity_187 g1
           (by rw [Polynomial.map_mul, eval_mul]; exact mul_ne_zero hEvalDistinct_18 mulRightInProof)
-        have hderImpl := (natDegreeInProof_4.hasDerivAtGtIdeal (idealInProof_3 := idealInProof_3) (AevalIdentitySubmoduleSystem := AevalIdentitySubmoduleSystem) hzi hLogLeZ).deriv
-        have hN : (m.map σ).eval (zc χ) = (natDegreeInProof_4.derivativeInProof_2 Gc AevalIdentitySubmoduleSystem Sc).eval (zc χ) ^ 2 -
+        have hderImpl := (natDegreeInProof_4.hasDerivAtGtIdeal (idealInProof_3 := idealInProof_3) (argumentInProof_169 := argumentInProof_169) hzi hLogLeZ).deriv
+        have hN : (m.map σ).eval (zc χ) = (natDegreeInProof_4.derivativeInProof_2 Gc argumentInProof_169 Sc).eval (zc χ) ^ 2 -
             (natDegreeInProof_4.derivativeInProof_5 idealInProof_3 Sc).eval (zc χ) ^ 2 * Gc.eval (zc χ) := by
           simp only [hMEqAdd, hn1, hn2, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow,
             natDegreeInProof_4.derivativeIdentity_43, natDegreeInProof_4.derivativeIdentity_33, eval_sub, eval_mul, eval_pow]
           rfl
-        have hMatrixNonneg_4 : (natDegreeInProof_4.derivativeInProof_2 Gc AevalIdentitySubmoduleSystem Sc).eval (zc χ) +
+        have hMatrixNonneg_4 : (natDegreeInProof_4.derivativeInProof_2 Gc argumentInProof_169 Sc).eval (zc χ) +
             (natDegreeInProof_4.derivativeInProof_5 idealInProof_3 Sc).eval (zc χ) * analyticAtEqDet χ ≠ 0 := by
           intro h0; apply mulRightInProof; rw [hN, ← hw2Impl]; linear_combination
-            ((natDegreeInProof_4.derivativeInProof_2 Gc AevalIdentitySubmoduleSystem Sc).eval (zc χ) - (natDegreeInProof_4.derivativeInProof_5 idealInProof_3 Sc).eval (zc χ) * analyticAtEqDet χ) * h0
-        have hAbsNegIdentity : (natDegreeInProof_4.derivativeInProof_2 Gc AevalIdentitySubmoduleSystem Sc).eval (zc χ) -
+            ((natDegreeInProof_4.derivativeInProof_2 Gc argumentInProof_169 Sc).eval (zc χ) - (natDegreeInProof_4.derivativeInProof_5 idealInProof_3 Sc).eval (zc χ) * analyticAtEqDet χ) * h0
+        have hAbsNegIdentity : (natDegreeInProof_4.derivativeInProof_2 Gc argumentInProof_169 Sc).eval (zc χ) -
             (natDegreeInProof_4.derivativeInProof_5 idealInProof_3 Sc).eval (zc χ) * analyticAtEqDet χ ≠ 0 := by
           intro h0; apply mulRightInProof; rw [hN, ← hw2Impl]; linear_combination
-            ((natDegreeInProof_4.derivativeInProof_2 Gc AevalIdentitySubmoduleSystem Sc).eval (zc χ) + (natDegreeInProof_4.derivativeInProof_5 idealInProof_3 Sc).eval (zc χ) * analyticAtEqDet χ) * h0
+            ((natDegreeInProof_4.derivativeInProof_2 Gc argumentInProof_169 Sc).eval (zc χ) + (natDegreeInProof_4.derivativeInProof_5 idealInProof_3 Sc).eval (zc χ) * analyticAtEqDet χ) * h0
         have h2C : (2 : ℂ) ≠ 0 := two_ne_zero
         refine ⟨i, ⟨hzi, hLogLeZ⟩, ?_, ?_, hbrImpl, ?_⟩
-        · show (idealInProof_3.eval _ + AevalIdentitySubmoduleSystem.eval _ * natDegreeInProof_4.colIdentity Gc i _) / Sc.eval _ = T
+        · show (idealInProof_3.eval _ + argumentInProof_169.eval _ * natDegreeInProof_4.colIdentity Gc i _) / Sc.eval _ = T
           rw [hbrImpl]
           exact expInProof_152.symm.trans h2
-        · show deriv (fun z => (idealInProof_3.eval z + AevalIdentitySubmoduleSystem.eval z * natDegreeInProof_4.colIdentity Gc i z) / Sc.eval z)
+        · show deriv (fun z => (idealInProof_3.eval z + argumentInProof_169.eval z * natDegreeInProof_4.colIdentity Gc i z) / Sc.eval z)
             (zc χ) ≠ 0
           rw [hderImpl, hbrImpl]
           exact div_ne_zero hMatrixNonneg_4 (mul_ne_zero (mul_ne_zero h2C hw0) (pow_ne_zero 2 hLogLeZ))
         · show ‖χ ⟨j (d * f), hHbasis_3⟩ / χ ⟨j d, hdA⟩‖ₑ ^ 2 = ‖pc.eval (zc χ) /
-            (natDegreeInProof_4.colIdentity Gc i (zc χ) * deriv (fun z => (idealInProof_3.eval z + AevalIdentitySubmoduleSystem.eval z *
+            (natDegreeInProof_4.colIdentity Gc i (zc χ) * deriv (fun z => (idealInProof_3.eval z + argumentInProof_169.eval z *
               natDegreeInProof_4.colIdentity Gc i z) / Sc.eval z) (zc χ))‖ₑ ^ 2
           congr 2
           have ha : χ ⟨j (d * f), hHbasis_3⟩ = natDegreeInProof_4.pull j χ ⟨d * f, hPull_27⟩ := rfl
@@ -865,7 +865,7 @@ theorem natDegreeInProof_4 : SubalgebraConditionCondition := by
               (natDegreeInProof_4.derivativeInProof_5 (P.map σ) (S.map σ)).eval (zc χ) * analyticAtEqDet χ ≠ 0 := hAbsNegIdentity
           have hEvalDistinct_2 : (S.map σ).eval (zc χ) ≠ 0 := hLogLeZ
           have hEAImpl : (A.map σ).eval (zc χ) = 2 * pc.eval (zc χ) * Sc.eval (zc χ) ^ 2 *
-              (natDegreeInProof_4.derivativeInProof_2 Gc AevalIdentitySubmoduleSystem Sc).eval (zc χ) := by
+              (natDegreeInProof_4.derivativeInProof_2 Gc argumentInProof_169 Sc).eval (zc χ) := by
             rw [hA, hn1]
             simp only [Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_ofNat, eval_mul,
               eval_pow, eval_ofNat, natDegreeInProof_4.derivativeIdentity_43]
@@ -877,7 +877,7 @@ theorem natDegreeInProof_4 : SubalgebraConditionCondition := by
               Polynomial.map_ofNat, eval_neg, eval_mul, eval_pow, eval_ofNat, natDegreeInProof_4.derivativeIdentity_33]
             rfl
           simp only [Polynomial.map_add, Polynomial.map_mul, eval_add, eval_mul]
-          have hNatDegreeDerivative_3 : (natDegreeInProof_4.derivativeInProof_2 Gc AevalIdentitySubmoduleSystem Sc).eval (zc χ) ^ 2 -
+          have hNatDegreeDerivative_3 : (natDegreeInProof_4.derivativeInProof_2 Gc argumentInProof_169 Sc).eval (zc χ) ^ 2 -
               (natDegreeInProof_4.derivativeInProof_5 idealInProof_3 Sc).eval (zc χ) ^ 2 * analyticAtEqDet χ ^ 2 ≠ 0 := by
             rw [hw2Impl]; rwa [hN] at mulRightInProof
           rw [hEAImpl, algebraMapInProof_155, hN, ← hw2Impl_2]

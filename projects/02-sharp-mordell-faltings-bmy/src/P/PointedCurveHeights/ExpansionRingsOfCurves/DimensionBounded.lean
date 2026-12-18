@@ -71,7 +71,7 @@ structure IndependentGeneratorDimensionData : Prop extends CellsGenusHaveIPrimeD
   dimensionInProof_161 : ModelSubmoduleCondition_8
   modelCondition_8 : ModelCondition_4
   wideInProof : DifferentiableOnIccCondition
-  dimensionInProof_96 : NumberFieldIsDedekindDomainCondition_2
+  dimensionInProof_96 : MemValuationSubringIffFinitePlace
   dimensionInProof_15 : InlConditionLamCondition
   dimensionInProof_166 : NumberFieldFinitePlaceCondition_22
   valuationLtOne_25 : AlgebraMapCondition_3
@@ -205,7 +205,7 @@ theorem BirationalData.before (s : BirationalData) (f : CellsGenusHaveIPrimeDime
 
 def ArithmeticSmoothCurveCondition_25 : Prop := IndependentGeneratorDimensionData → OrderTranscendentalCondition
 def ArithmeticSmoothCurveCondition_28 : Prop := IndependentGeneratorDimensionData → OrderTranscendentalCondition → PerfectFieldTranscendentalCondition
-def DerivativeConditionCondition : Prop := IndependentGeneratorDimensionData → OrderTranscendentalCondition → StepSubmoduleSystemCondition
+def DerivativeConditionCondition : Prop := IndependentGeneratorDimensionData → OrderTranscendentalCondition → IntegralExpansionNormalForm
 def ArithmeticSmoothCurveCondition_24 : Prop := IndependentGeneratorDimensionData → ValuationSubringSmoothCondition
 def ArithmeticSmoothCurveCondition_54 : Prop := IndependentGeneratorDimensionData → ValuationSubringSurjectiveCondition_4
 def ArithmeticSmoothCurveCondition_72 : Prop := IndependentGeneratorDimensionData → OrderTranscendentalCondition → ValuationSubringOrderCondition_2
@@ -215,12 +215,12 @@ def ModelConditionCondition_27 : Prop := IndependentGeneratorDimensionData → M
 def ModelConditionCondition_79 : Prop := IndependentGeneratorDimensionData → ModelValuationSubringCondition_6 → ModelValuationSubringCondition_7 → ModelValuationCondition → ModelValuationCondition_2
 def ModelConditionCondition_77 : Prop := IndependentGeneratorDimensionData → PerfectFieldResidueFieldCondition
 def ModelConditionCondition_57 : Prop := IndependentGeneratorDimensionData → ModelValuationSubringCondition_6 → ModelValuationCondition → ModelValuationCondition_2 → PerfectFieldResidueFieldCondition → ModelCondition_11
-def ModelConditionCondition_93 : Prop := IndependentGeneratorDimensionData → OrderTranscendentalCondition → StepSubmoduleSystemCondition → ValuationSubringSurjectiveCondition_4 → ValuationSubringOrderCondition_2 → ModelCondition_11 → SubalgebraValuationSubringCondition_6
-def ArithmeticSmoothCurveCondition_41 : Prop := IndependentGeneratorDimensionData → StepSubmoduleSystemCondition → ValuationSubringSmoothCondition → ValuationSubringOrderCondition_2 → ValuationSubringIdealCondition_10
+def ModelConditionCondition_93 : Prop := IndependentGeneratorDimensionData → OrderTranscendentalCondition → IntegralExpansionNormalForm → ValuationSubringSurjectiveCondition_4 → ValuationSubringOrderCondition_2 → ModelCondition_11 → SubalgebraValuationSubringCondition_6
+def ArithmeticSmoothCurveCondition_41 : Prop := IndependentGeneratorDimensionData → IntegralExpansionNormalForm → ValuationSubringSmoothCondition → ValuationSubringOrderCondition_2 → ValuationSubringIdealCondition_10
 def GeneratorsConditionArithmetic_5 : Prop := IndependentGeneratorDimensionData → OrderTranscendentalCondition → SubalgebraToSubringCondition_2
 def GeneratorsConditionArithmetic_2 : Prop := IndependentGeneratorDimensionData → ValuationSubringOrderCondition_2 → SubalgebraToSubringCondition_2 → ValuationSubringIdealCondition_9
 def GeneratorsConditionArithmetic_4 : Prop := IndependentGeneratorDimensionData → IsLocalRingMonicCondition
-def GeneratorsConditionArithmetic : Prop := IndependentGeneratorDimensionData → PerfectFieldTranscendentalCondition → StepSubmoduleSystemCondition → ValuationSubringOrderCondition_2 → OrderValuationSubringCondition_2
+def GeneratorsConditionArithmetic : Prop := IndependentGeneratorDimensionData → PerfectFieldTranscendentalCondition → IntegralExpansionNormalForm → ValuationSubringOrderCondition_2 → OrderValuationSubringCondition_2
 def GeneratorsConditionArithmetic_6 : Prop := IndependentGeneratorDimensionData → PerfectFieldTranscendentalCondition → IsLocalRingMonicCondition → OrderValuationSubringCondition_2 → ValuationSubringOrderCondition
 def GeneratorsConditionArithmetic_3 : Prop := IndependentGeneratorDimensionData → generatorsCondition
 def ArithmeticCondition_48 : Prop := IndependentGeneratorDimensionData → CardFilterCardCondition
@@ -238,7 +238,7 @@ def GenusConditionCondition_2 : Prop := IndependentGeneratorDimensionData → Or
 def GenusConditionCondition_23 : Prop := IndependentGeneratorDimensionData → PerfectFieldTranscendentalCondition → CardFilterCardCondition → PerfectFieldPairCondition_2 → PerfectFieldSmoothCurveCondition_4 → PerfectFieldPairCondition
 def GenusConditionCondition_10 : Prop := IndependentGeneratorDimensionData → ValuationSubringIdealCondition_10 → ValuationSubringIdealCondition_9 → PerfectFieldTranscendentalCondition → ValuationSubringOrderCondition → CardFilterCardCondition → GenusCondition_11 →
   GenusCondition_12 → NumberFieldPairCondition_11
-def GenusConditionCondition_22 : Prop := IndependentGeneratorDimensionData → StepSubmoduleSystemCondition → GenusCondition_12 → NumberFieldPairCondition_11 → NumberFieldFinrankCondition_77
+def GenusConditionCondition_22 : Prop := IndependentGeneratorDimensionData → IntegralExpansionNormalForm → GenusCondition_12 → NumberFieldPairCondition_11 → NumberFieldFinrankCondition_77
 
 structure QuotMonotoneConditionGradientData : Prop where
   dimensionInProof_90 : ArithmeticSmoothCurveCondition_25

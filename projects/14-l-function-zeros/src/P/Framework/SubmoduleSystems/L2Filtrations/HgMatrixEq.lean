@@ -17,7 +17,7 @@ theorem iSupMonoInfLeInfRightLe {𝔟 limInProof_3 : SaturatedFamily M} (h : �
     𝔟.subInProof_12 g c ≤ limInProof_3.subInProof_12 g c := by
   unfold SaturatedFamily.subInProof_12 SaturatedFamily.oneLeValuation
   exact iSup_mono fun j => inf_le_inf_right _ <| sup_le_sup_right
-    (SubmoduleSystem.Sub.monoIdentity _ (inf_le_inf_right _ (SaturatedFamily.iSupMonoSubmoduleSystemLe_2 h g _))) _
+    (SubmoduleSystem.Sub.monoIdentity _ (inf_le_inf_right _ (SaturatedFamily.supportMemIdeal_mono h g _))) _
 
 private theorem coordIdentity_22 {n : ℕ} (A : Fin n → M.Sub Unit) (j : Fin n) :
     (piSubspace A).map (coordImpl K n j) = A j := by

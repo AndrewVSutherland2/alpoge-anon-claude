@@ -42,7 +42,7 @@ open Matrix
 variable {R : Type} [Ring R] [StarRing R] {ι : Type} [Fintype ι] [DecidableEq ι] {τ : R →+ ℤ}
     {N d d' : ℕ}
 
-theorem MatrixCondition_8.isomorphicImpl_2 {ι' : Type} [Fintype ι'] [DecidableEq ι'] (h : MatrixCondition_8 R ι N) (e : ι' ≃ ι) :
+theorem MatrixCondition_8.of_equiv {ι' : Type} [Fintype ι'] [DecidableEq ι'] (h : MatrixCondition_8 R ι N) (e : ι' ≃ ι) :
     MatrixCondition_8 R ι' N := by
   intro F hF
   have key : ∀ k, IsUnitMatrixCondition_2 ((F k).submatrix e.symm e.symm) := fun k => by
@@ -254,7 +254,7 @@ private theorem addMonoidHomMk_9 [Module.Free ℤ R] [Module.Finite ℤ R] (hτ 
   rw [hr, pow_mul] at h
   exact Nat.pow_left_injective two_ne_zero h
 
-private def evalDistinctEqComapSubmodule (S : StarSubalgebra ℤ R) (β : Matrix ι ι R) (d : ℕ) :
+private def congrGraphSubgroup (S : StarSubalgebra ℤ R) (β : Matrix ι ι R) (d : ℕ) :
     AddSubgroup (ι ⊕ ι → S) where
   carrier := {v | ∃ w : ι → R, ∀ i, (v (.inr i) : R) = ∑ j, β i j * v (.inl j) + d • w i}
   zero_mem' := ⟨0, fun i => by simp⟩
@@ -291,7 +291,7 @@ theorem MatrixCastCondition_4.existsNatDegreeDiscr [Module.Free ℤ R] [Module.F
     rw [mulVec_mulVec, ← Matrix.map_mul, mul_eq_one_comm.1 hcc,
       Matrix.map_one _ (map_zero _) (map_one _),
       one_mulVec]⟩
-  have hle : (AddMonoidHom.mk' (u' *ᵥ ·) (mulVec_add u')).range ≤ (evalDistinctEqComapSubmodule S β d).comap K := by
+  have hle : (AddMonoidHom.mk' (u' *ᵥ ·) (mulVec_add u')).range ≤ (congrGraphSubgroup S β d).comap K := by
     rintro _ ⟨x, rfl⟩
     have hx : ∀ a, (K (u' *ᵥ x) a : R) = ∑ l, (c.map (Int.cast : ℤ → R) * u) a l * x l :=
       fun a => by

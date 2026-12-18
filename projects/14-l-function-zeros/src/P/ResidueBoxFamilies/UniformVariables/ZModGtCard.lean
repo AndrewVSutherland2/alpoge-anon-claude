@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.UniformVariables.ActAct
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
-public import P.ResidueBoxFamilies.UniformVariables.ComapSubmodule2
+public import P.ResidueBoxFamilies.UniformVariables.ShiftedResidueComparisonAnyIndex
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.FamGtCard
 public import P.GaloisPrimeEstimates.TruncatedTowers.MulBound2
 
@@ -226,7 +226,7 @@ theorem zModGtCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : ℝ)
   classical
   have hj := ArtinLSeries.ValAddOfLtCoeIcoTheory_3.zModGt_10 (Q₀ := Q₀) (Q := Q)
   have hMod := BinEntropyNonnegBinEntropyStrictTheory.famGtCard hT hσ logInProof_167 J₀ (le_refl (∑ α, Real.log (Q₀ α)))
-  have hn := ArtinLSeries.ValAddOfLtCoeIcoTheory_3.comapSubmodule_6 hT hQ logInProof_167 J₀ J
+  have hn := ArtinLSeries.ValAddOfLtCoeIcoTheory_3.comap_shift_close_comap_snd hT hQ logInProof_167 J₀ J
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
   have isSymmInProof_32 : (0 : ℝ) ≤ Fintype.card σ * sc.T ^ (-4 : ℝ) := by positivity
   have hτ₁ : (Fintype.card σ : ℝ) * sc.T ^ (-4 : ℝ) ≤ 1 := by

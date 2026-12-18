@@ -29,11 +29,11 @@ structure ComplementOneConditionOneCondition : Prop where
   equivOfBijective_5 : CharZeroGermCondition_6
   oneCondition : OneCondition
   oneCondition_2 : OneCondition_2
-  hcoordSizeDim : LangConditionCondition_2
-  injectiveBasisHsurjInjective : LangConditionCondition
-  exceptional_or_discr_bound : LangCondition_17
-  unfoldHJdef : LangCondition_12
-  subringLogMax : LangCondition_10
+  hcoordSizeDim : ExistsSeparatingTangentBasis
+  injectiveBasisHsurjInjective : ExistsDerivMatrixPlaceBounds
+  exceptional_or_discr_bound : ExceptionalOrDiscrBound
+  unfoldHJdef : ExceptionalOrDiscrBoundOfLargeHeight
+  subringLogMax : DiscrBoundLinearInHeight
   sqrtBound_22 : TowerConditionCondition_3
   dsimpFinrank : TowerConditionCondition_4
   logHcard : TowerConditionTowerCondition
@@ -41,12 +41,12 @@ structure ComplementOneConditionOneCondition : Prop where
 
 structure HlengthErrErrConditionAdjoinRange : Prop where
   hlengthErr : ErrCondition_4
-  adjoinRange_3 : LangConditionCondition_3
+  adjoinRange_3 : MemRingOfSized
   hcardToFinset : CharZeroAlgebraicIndependent
-  langCondition_9 : LangCondition_18
+  rangeDerivation_size_bound : RangeDerivationSizeBound
   lower_bound_of_no_common_zero : PlaceNonvanishingBound
-  exists_chart_bounded_at_place : LangCondition_14
-  langCondition_7 : PlaceLogJacobianBound
+  exists_chart_bounded_at_place : ExistsChartBoundedAtPlace
+  place_logJacobian_bound : PlaceLogJacobianBound
   placeNorm : HeightLePlaceSum
   arithmeticPointIff : NumberFieldPointCondition_3
   errCondition_2 : ErrCondition_5
@@ -76,7 +76,7 @@ theorem transferReg (t : BallEtaleSizedIteratesData) (k : BoundedParametersOneEx
   have errCondition := k'.errCondition s.errCondition_2
   s.hbalancedTower
     (s.errCondition_3 k'.maximalIdealEqLog k'.dual t.reg s.arithmeticPointIff errCondition (s.adjoinRange_3 t.reg t.dependent) s.hcardToFinset
-      (s.langCondition_9 t.reg t.linear) chartImpl (s.langCondition_7 k'.maximalIdealEqLog t.reg t.linear transfer)
+      (s.rangeDerivation_size_bound t.reg t.linear) chartImpl (s.place_logJacobian_bound k'.maximalIdealEqLog t.reg t.linear transfer)
       (s.placeNorm k'.maximalIdealEqLog k.arithmeticInProof_17 k.bounded k.root t.reg t.dependent transfer)
       (s.hlengthErr k'.maximalIdealEqLog t.reg t.linear t.dependent))
     h (s.hsizeIndependent k'.maximalIdealEqLog k'.dual s.arithmeticPointIff errCondition chartImpl)

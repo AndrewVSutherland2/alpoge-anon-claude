@@ -128,13 +128,13 @@ theorem rangeRenamingIdentity (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finr
     onePointIdentity_30 h hG bot_le (onePoint_26 h hG hB) hd, onePointIdentity_30 h hG bot_le (onePoint_26 h hG hB') hd, onePointEqRangeRenaming h hG]
   exact matrixIdentity_129 h hG hB hB'
 
-theorem onePointIdentity_10 (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (finSuccEquivGtScalarColumnImage : BsImpl ⊓ finrankZModSubmodule = ⊥)
+theorem onePointIdentity_10 (hB : BsImpl ≤ coordSubspace p d₀) (hB' : finrankZModSubmodule ≤ coordSubspace p d₀) (argumentInProof_177 : BsImpl ⊓ finrankZModSubmodule = ⊥)
     (hd : d₀ ≤ d) : subspaceFiltration G BsImpl d ⊞₂ subspaceFiltration G finrankZModSubmodule d₀ = subspaceFiltration G (BsImpl ⊔ finrankZModSubmodule) d₀ ⊞₂ coordBoxSum G d ∧
     conePairing (coordBoxSum G d) (subspaceFiltration G BsImpl d ⊞₂ subspaceFiltration G finrankZModSubmodule d₀) =
       conePairing (coordBoxSum G d) (subspaceFiltration G BsImpl d) + conePairing (coordBoxSum G d) (subspaceFiltration G finrankZModSubmodule d₀) := by
   have one : subspaceFiltration G BsImpl d ⊞₂ subspaceFiltration G finrankZModSubmodule d₀ = subspaceFiltration G (BsImpl ⊔ finrankZModSubmodule) d₀ ⊞₂ coordBoxSum G d := by
     induction d, hd using Nat.le_induction with
-    | base => rw [(matrixEqFinrank h hG hB hB').2, finSuccEquivGtScalarColumnImage, onePointEqRangeRenaming h hG]
+    | base => rw [(matrixEqFinrank h hG hB hB').2, argumentInProof_177, onePointEqRangeRenaming h hG]
     | succ d hd ih =>
       rw [← onePointEqRangeRenaming h hG] at ih ⊢
       rw [(matrixIdentity_645 h hG (hB.trans (finsuppSupportedMonoLe hd)) (RangeImageMonoCondition.mono (onePoint_26 h hG hB') hd)).2, ih,

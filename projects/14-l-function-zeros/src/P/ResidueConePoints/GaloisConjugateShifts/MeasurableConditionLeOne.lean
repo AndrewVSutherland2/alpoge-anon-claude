@@ -47,7 +47,7 @@ theorem unfoldSumApply {N n : ℕ} (f : Fin N → ℤ → ℕ) (h η : ℝ) (t :
     _ = n := by simp
 
 theorem mulPos_17 {N n M k : ℕ} {f : Fin N → ℤ → ℕ} {β₀ h η : ℝ} (hh : 0 < h) (hη : 0 < η)
-    (β : Fin N × Fin n × Fin M) (hIcoInclusion : ArtinLSeriesCondition_3 β₀ η k (f β.1)) (hβ₀ : β₀ ≤ 1 / 100) (j : ℕ) (μ : ℝ)
+    (β : Fin N × Fin n × Fin M) (hIcoInclusion : BoundedWindowProfile β₀ η k (f β.1)) (hβ₀ : β₀ ≤ 1 / 100) (j : ℕ) (μ : ℝ)
     (hNeInProof : matrixOfApply f h η β j μ ≠ 0) : 0 < μ ∧ μ ≤ 3 * h := by
   unfold matrixOfApply MatrixInProof.of_applyInProof MatrixInProof.matrixInProof_42 at hNeInProof
   split_ifs at hNeInProof with hμ hj
@@ -88,12 +88,12 @@ theorem tiltCoeff_le (r : ℕ) (i : Fin (r + 1)) {h μ : ℝ} (hh : 0 < h) (hμ 
 theorem measurableCondition_49 {ω : TotalDegreeRegularCondition} {n k N M r : ℕ} {f : Fin N → ℤ → ℕ} {β₀ h η : ℝ} (hW : ZeroFreeHalfPlane.IooCondition)
     (hw : AddMonoidAlgebraCondition ω n k f β₀ h η) (hk : 1 ≤ k) (hr : r = 50 * k) {P : Nat.Primes} (hP : P ∈ ω.S)
     (β : Fin N × Fin k × Fin M) (i : Fin (r + 1)) :
-    MeasurableCondition n (artinLSeries_7 (n := k) f h η r h β i) ∧ ∀ m μ, (artinLSeries_7 (n := k) f h η r h β i m μ : ℝ) ≤ 51 * k := by
+    MeasurableCondition n (tiltedStepProfile (n := k) f h η r h β i) ∧ ∀ m μ, (tiltedStepProfile (n := k) f h η r h β i m μ : ℝ) ≤ 51 * k := by
   obtain ⟨hh, hη, -, hknImpl, hIcoInclusion, hβ₀, -, -⟩ := hw
   have hb1 : ∀ j μ, matrixOfApply f h η β j μ ≤ 1 := fun j μ => matrixLeOne_9 _ _ _ _ _
-  have hbound : ∀ m μ, artinLSeries_7 (n := k) f h η r h β i m μ ≤ ((51 * k : ℕ) : ℝ≥0) := by
+  have hbound : ∀ m μ, tiltedStepProfile (n := k) f h η r h β i m μ ≤ ((51 * k : ℕ) : ℝ≥0) := by
     intro m μ
-    unfold artinLSeries_7 matrixZModToNNReal
+    unfold tiltedStepProfile matrixZModToNNReal
     have hc := unfoldSumApply (n := k) f h η β.1 m μ
     have hcb : ((r : ℝ) / 2 + (1 - 2 * μ / (3 * h)) * ArtinLSeries.ProjectiveLineCones.matrixZMod r i).toNNReal * matrixOfApply f h η β m μ ≤
         (r : ℝ≥0) := by
@@ -105,7 +105,7 @@ theorem measurableCondition_49 {ω : TotalDegreeRegularCondition} {n k N M r : �
     calc _ ≤ (k : ℝ≥0) + (r : ℝ≥0) := add_le_add hc hcb
       _ = ((51 * k : ℕ) : ℝ≥0) := by rw [hr]; push_cast; ring
   refine ⟨⟨fun m => ?_, ⟨_, hbound⟩, fun m μ => ?_, fun m hm => ?_⟩, fun m μ => ?_⟩
-  · unfold artinLSeries_7 matrixZModToNNReal
+  · unfold tiltedStepProfile matrixZModToNNReal
     have hcmImpl : Measurable (matrixOfApply_2 (n := k) f h η β.1 m) := by
       have : matrixOfApply_2 (n := k) f h η β.1 m =
           fun μ => ∑ k' : Fin k, MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun t => f β.1 t - k') h η m μ := by
@@ -119,12 +119,12 @@ theorem measurableCondition_49 {ω : TotalDegreeRegularCondition} {n k N M r : �
       (measurable_const.add ((measurable_const.sub
         ((measurable_const.mul measurable_id).div_const _)).mul_const _)).real_toNNReal
     exact hcmImpl.add (hcoImpl.mul hbmImpl)
-  · unfold artinLSeries_7 matrixZModToNNReal
+  · unfold tiltedStepProfile matrixZModToNNReal
     refine add_le_add ?_ (mul_le_mul_of_nonneg_left (matrixBound_267 _ _ _ _ _) (zero_le))
     rw [matrixOfApply_6, matrixOfApply_6]
     exact Finset.sum_le_sum fun _ _ => matrixBound_267 _ _ _ _ _
   · funext μ
-    unfold artinLSeries_7 matrixZModToNNReal
+    unfold tiltedStepProfile matrixZModToNNReal
     have hz : ∀ c : ℕ, ∀ t, f β.1 t - c ≤ m := fun c t =>
       le_trans (Nat.sub_le _ _) (le_trans ((hIcoInclusion β.1).1 t) (le_trans hknImpl hm))
     have hb0Impl : matrixOfApply f h η β m μ = 0 := matrixEqZero_144 _ _ _ (hz _) _
@@ -133,7 +133,7 @@ theorem measurableCondition_49 {ω : TotalDegreeRegularCondition} {n k N M r : �
       exact Finset.sum_eq_zero fun c _ => matrixEqZero_144 _ _ _ (hz c) _
     simp [hb0Impl, hc0]
   · have := hbound m μ
-    have h' : (artinLSeries_7 (n := k) f h η r h β i m μ : ℝ) ≤ ((51 * k : ℕ) : ℝ) := by exact_mod_cast this
+    have h' : (tiltedStepProfile (n := k) f h η r h β i m μ : ℝ) ≤ ((51 * k : ℕ) : ℝ) := by exact_mod_cast this
     push_cast at h'
     exact h'
 

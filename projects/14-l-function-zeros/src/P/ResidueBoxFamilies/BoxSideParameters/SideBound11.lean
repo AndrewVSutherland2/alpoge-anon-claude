@@ -52,11 +52,11 @@ theorem sideBound_4 : ∀ (C cp ϑ A₁ a : ℝ), ∃ x₁ : ℝ, ∀ x : ℝ, x
   set v := (x ^ A₁) ^ 2 with gramSchmidtNormedInProof_2
   have hv1 : 1 ≤ v := one_le_pow₀ (Real.one_le_rpow hx1 (by linarith))
   have hv0Impl : 0 ≤ v := by linarith
-  have e1 : artinLSeries_33 a x ^ 25 = x ^ (b * ((25 : ℕ) : ℝ)) := by
-    simp only [artinLSeries_33, ← hcposInProof_3]
+  have e1 : firstScale a x ^ 25 = x ^ (b * ((25 : ℕ) : ℝ)) := by
+    simp only [firstScale, ← hcposInProof_3]
     rw [Real.rpow_mul_natCast hx0]
   have e3Impl : aevalDistinct_6 C A₁ a x = x ^ (b * (K : ℝ) * (K : ℝ)) := by
-    simp only [aevalDistinct_6, secondScale, artinLSeries_33, ← hcposInProof_3, ← derivInProof_4]
+    simp only [aevalDistinct_6, secondScale, firstScale, ← hcposInProof_3, ← derivInProof_4]
     rw [Real.rpow_mul_natCast hx0, Real.rpow_mul_natCast hx0]
   have e4 : aevalDistinct_8 C A₁ a x = x ^ (b * (K : ℝ) * (K : ℝ) * ((30 * K : ℕ) : ℝ)) := by
     rw [show aevalDistinct_8 C A₁ a x = aevalDistinct_6 C A₁ a x ^ (30 * K) from rfl, e3Impl, ← Real.rpow_mul_natCast hx0]
@@ -79,9 +79,9 @@ theorem sideBound_4 : ∀ (C cp ϑ A₁ a : ℝ), ∃ x₁ : ℝ, ∀ x : ℝ, x
     exact Real.rpow_le_rpow_of_exponent_le hx1 hs2Impl
   have hAevalDistinctEqRpowNonneg : 0 ≤ aevalDistinct_6 C A₁ a x ^ C := Real.rpow_nonneg hZeroLtIffIdentity_3.le _
   have hn0Impl : (algebraMapNeZero a x : ℝ) ≤ 2 * w := by
-    have hy0 : 0 ≤ artinLSeries_33 a x ^ 25 := by rw [e1]; positivity
+    have hy0 : 0 ≤ firstScale a x ^ 25 := by rw [e1]; positivity
     have hc := Nat.ceil_lt_add_one hy0
-    have hy : artinLSeries_33 a x ^ 25 ≤ w := by
+    have hy : firstScale a x ^ 25 ≤ w := by
       rw [e1, algebraMapInProof_188]
       exact Real.rpow_le_rpow_of_exponent_le hx1 (by push_cast; linarith)
     simp only [algebraMapNeZero]

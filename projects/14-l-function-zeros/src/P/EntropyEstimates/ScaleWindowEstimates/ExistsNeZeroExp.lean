@@ -153,13 +153,13 @@ theorem existsNeZeroExp : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUp
     (∀ y ∈ E, ∀ k l, |((y k l : ℤ) : ℝ)| ≤ Real.exp (Θ ^ 2)) →
     ∀ R : ℕ, (ϖ : ℝ) * Θ ^ C ≤ R → (R : ℝ) ≤ ϖ * sc.T →
     ∀ X : MixedSampleSpace → CoeffEvalCondition (matrixInProof_253 E) N, IsUniformLocal X → ∀ B : FamElimInrDepNilData, B.Is X → ∀ i : Fin 3,
-      (ϖ : ℝ) * conePairing ((FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 (matrixInProof_253 E) N))).Y X)
+      (ϖ : ℝ) * conePairing ((FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 (matrixInProof_253 E) N))).Y X)
           (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B) - ϖ * (m + ResidueFamilyEstimates.oneInProof sc 5 / 3) ≤
-        conePairing (BinaryForms.roundedTruncation R (ϖ • (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i)
+        conePairing (BinaryForms.roundedTruncation R (ϖ • (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i)
           (matrixInProof_47 (matrixInProof_253 E) N))).Y X)) (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B) := by
   refine ⟨10, 3, ?_⟩
   intro w sc g hMaxEqBy_2 ε Θ r κ m N _ ϖ i₀ kl hMap hS E hE R hR₁ _ X hX B hB i
-  set v : SpecAlgebraicClosureCarrier := artinLSeriesFilter_2 i with hvImpl
+  set v : SpecAlgebraicClosureCarrier := threePoints i with hvImpl
   set Y : w.A.M.F := (FamImpl.smul (padicIntDistinct v) (famInProof (w := w) m v (matrixInProof_47 (matrixInProof_253 E) N))).Y X with hAlgebraMapEqAeval
   set powBoundInProof_14 : w.A.M.F := FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B with hnB
   have hΘ : (100 : ℝ) ≤ Θ := hS.leTransLe

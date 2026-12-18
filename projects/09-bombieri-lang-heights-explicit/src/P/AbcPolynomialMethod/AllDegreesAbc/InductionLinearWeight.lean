@@ -3,7 +3,7 @@ import Q.WittVectorsAndTensors.WittAuxiliaryPolynomial.ArithmeticAction
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
@@ -253,4 +253,4 @@ theorem castPosOut : PrimeRestrictSupportCondition := by
     rw [map_rename]
     exact AlgHom.congr_fun (grpOverRename_2 hn k τ) _
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

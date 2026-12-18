@@ -21,18 +21,18 @@ private theorem powEqRange_15 (R : ℕ) {x : ℂ} (hx : x ≠ 0) :
   ring
 
 private theorem powIdentity_537 {n : ℕ} (ν z : Fin n → ℂ) (m : ℕ) (c : Fin n → ℤ) :
-    arithmeticRoth_11 (fun j => ν j ^ m * (z j)⁻¹) c =
-      arithmeticRoth_11 ν c ^ m * (arithmeticRoth_11 z c)⁻¹ := by
-  rw [arithmeticRoth_11, arithmeticRoth_11, arithmeticRoth_11, ← prod_pow, ← prod_inv_distrib,
+    laurentMonomial (fun j => ν j ^ m * (z j)⁻¹) c =
+      laurentMonomial ν c ^ m * (laurentMonomial z c)⁻¹ := by
+  rw [laurentMonomial, laurentMonomial, laurentMonomial, ← prod_pow, ← prod_inv_distrib,
     ← prod_mul_distrib]
   refine prod_congr rfl fun j _ => ?_
   rw [mul_zpow, inv_zpow]
   congr 1
   rw [← zpow_natCast, ← zpow_natCast, ← zpow_mul, ← zpow_mul, mul_comm]
 
-private theorem normEqOne_6 {n : ℕ} {x : Fin n → ℂ} (hx : ArithmeticRothCondition_2 x)
-    (c : Fin n → ℤ) : ‖arithmeticRoth_11 x c‖ = 1 := by
-  simp [arithmeticRoth_11, norm_prod, norm_zpow, hx _]
+private theorem normEqOne_6 {n : ℕ} {x : Fin n → ℂ} (hx : OnUnitTorus x)
+    (c : Fin n → ℤ) : ‖laurentMonomial x c‖ = 1 := by
+  simp [laurentMonomial, norm_prod, norm_zpow, hx _]
 
 private theorem addIdentity_1069 {x : ℂ} (hx : ‖x‖ = 1) :
     (2 + x + x⁻¹) / 4 = (((1 + x.re) / 2 : ℝ) : ℂ) := by
@@ -48,7 +48,7 @@ private theorem addEqNorm_2 {x : ℂ} (hx : ‖x‖ = 1) :
   simp only [Complex.sub_re, Complex.one_re, Complex.sub_im, Complex.one_im]
   linear_combination (1 / 4 : ℝ) * h1
 
-private theorem prodLePow_11 {n : ℕ} {x : Fin n → ℂ} (hx : ArithmeticRothCondition_2 x) {k : ℕ}
+private theorem prodLePow_11 {n : ℕ} {x : Fin n → ℂ} (hx : OnUnitTorus x) {k : ℕ}
     (R : ℕ) {j : Fin n} (hj : 1 / (k : ℝ) ≤ ‖x j - 1‖) :
     (∏ i, ((2 + x i + (x i)⁻¹) / 4) ^ R).re ≤ (1 - 1 / (4 * (k : ℝ) ^ 2)) ^ R := by
   have hbase : ∀ i, ((2 + x i + (x i)⁻¹) / 4) ^ R = ((((1 + (x i).re) / 2) ^ R : ℝ) : ℂ) := by
@@ -102,32 +102,32 @@ private theorem powLeExp_41 {t : ℕ} (ht : 1 ≤ t) :
     nlinarith
 
 private theorem powBoundInProof_1924 {n k : ℕ} (hk : 0 < k) :
-    (1 - 1 / (4 * (k : ℝ) ^ 2)) ^ arithmeticRoth_28 n k ≤
-      1 / (2 * (2 * (arithmeticRoth_28 n k : ℝ) + 1) ^ n) := by
+    (1 - 1 / (4 * (k : ℝ) ^ 2)) ^ torusApproxExpBound n k ≤
+      1 / (2 * (2 * (torusApproxExpBound n k : ℝ) + 1) ^ n) := by
   obtain ⟨t, ht⟩ : ∃ t : ℕ, t = (n + 1) * k ^ 2 := ⟨_, rfl⟩
   have ht1Impl : 1 ≤ t := by
     rw [ht]
     exact Nat.one_le_iff_ne_zero.mpr (by positivity)
   have hk' : (1 : ℝ) ≤ k := by exact_mod_cast hk
-  have hR : (arithmeticRoth_28 n k : ℝ) = 16 * ((n : ℝ) + 1) ^ 2 * (k : ℝ) ^ 4 := by
-    unfold arithmeticRoth_28
+  have hR : (torusApproxExpBound n k : ℝ) = 16 * ((n : ℝ) + 1) ^ 2 * (k : ℝ) ^ 4 := by
+    unfold torusApproxExpBound
     push_cast
     ring
   have normAddLe : (t : ℝ) = ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by
     rw [ht]
     push_cast
     ring
-  have hValuationEqBy : 2 * (arithmeticRoth_28 n k : ℝ) + 1 = 32 * (t : ℝ) ^ 2 + 1 := by
+  have hValuationEqBy : 2 * (torusApproxExpBound n k : ℝ) + 1 = 32 * (t : ℝ) ^ 2 + 1 := by
     rw [hR, normAddLe]
     ring
   have hE := powLeExp_41 ht1Impl
   have ha : 1 / (4 * (k : ℝ) ^ 2) ≤ 1 := by
     rw [div_le_one (by positivity)]
     nlinarith
-  have step1Impl : (1 - 1 / (4 * (k : ℝ) ^ 2)) ^ arithmeticRoth_28 n k ≤
+  have step1Impl : (1 - 1 / (4 * (k : ℝ) ^ 2)) ^ torusApproxExpBound n k ≤
       Real.exp (-(4 * ((n : ℝ) + 1) * t)) := by
-    calc (1 - 1 / (4 * (k : ℝ) ^ 2)) ^ arithmeticRoth_28 n k
-        ≤ Real.exp (-(1 / (4 * (k : ℝ) ^ 2))) ^ arithmeticRoth_28 n k :=
+    calc (1 - 1 / (4 * (k : ℝ) ^ 2)) ^ torusApproxExpBound n k
+        ≤ Real.exp (-(1 / (4 * (k : ℝ) ^ 2))) ^ torusApproxExpBound n k :=
           pow_le_pow_left₀ (by linarith)
             (by linarith [Real.add_one_le_exp (-(1 / (4 * (k : ℝ) ^ 2)))]) _
       _ = Real.exp (-(4 * ((n : ℝ) + 1) * t)) := by
@@ -136,7 +136,7 @@ private theorem powBoundInProof_1924 {n k : ℕ} (hk : 0 < k) :
           rw [hR, normAddLe]
           field_simp
           ring
-  have step2Impl : 2 * (2 * (arithmeticRoth_28 n k : ℝ) + 1) ^ n ≤ Real.exp (4 * ((n : ℝ) + 1) * t) := by
+  have step2Impl : 2 * (2 * (torusApproxExpBound n k : ℝ) + 1) ^ n ≤ Real.exp (4 * ((n : ℝ) + 1) * t) := by
     rw [hValuationEqBy]
     have ht' : (1 : ℝ) ≤ t := by exact_mod_cast ht1Impl
     have h2 : (2 : ℝ) ≤ Real.exp (4 * t) := by nlinarith
@@ -146,10 +146,10 @@ private theorem powBoundInProof_1924 {n k : ℕ} (hk : 0 < k) :
       ring
     rw [hsplit]
     exact mul_le_mul h2 (pow_le_pow_left₀ (by positivity) hE n) (by positivity) (by positivity)
-  calc (1 - 1 / (4 * (k : ℝ) ^ 2)) ^ arithmeticRoth_28 n k
+  calc (1 - 1 / (4 * (k : ℝ) ^ 2)) ^ torusApproxExpBound n k
       ≤ Real.exp (-(4 * ((n : ℝ) + 1) * t)) := step1Impl
     _ = 1 / Real.exp (4 * ((n : ℝ) + 1) * t) := by rw [Real.exp_neg, one_div]
-    _ ≤ 1 / (2 * (2 * (arithmeticRoth_28 n k : ℝ) + 1) ^ n) :=
+    _ ≤ 1 / (2 * (2 * (torusApproxExpBound n k : ℝ) + 1) ^ n) :=
         one_div_le_one_div_of_le (by positivity) step2Impl
 
 private theorem powBoundInProof_1222 (n R : ℕ) :
@@ -162,16 +162,16 @@ private theorem powBoundInProof_1222 (n R : ℕ) :
   rw [inv_eq_one_div, div_le_div_iff₀ (by positivity) (by positivity)]
   linarith
 
-theorem pushNotInProof_8 : ArithmeticRothCondition_12 := by
+theorem pushNotInProof_8 : TorusPowApproxInWindow := by
   intro n ν z hν hz hrel k κ hk hκ hMatrixBound N₀
   by_contra hcon
   push Not at hcon
   have hTendstoEqBy_2 := powBoundInProof_1924 (n := n) hk
-  obtain ⟨R, hR⟩ : ∃ R, arithmeticRoth_28 n k = R := ⟨_, rfl⟩
-  obtain ⟨W, hW⟩ : ∃ W, arithmeticRoth_35 n k κ = W := ⟨_, rfl⟩
+  obtain ⟨R, hR⟩ : ∃ R, torusApproxExpBound n k = R := ⟨_, rfl⟩
+  obtain ⟨W, hW⟩ : ∃ W, torusApproxWindow n k κ = W := ⟨_, rfl⟩
   have hWcImpl : (W : ℝ) = 4 * κ * (2 * (R : ℝ) + 1) ^ n + 1 := by
     rw [← hW, ← hR]
-    unfold arithmeticRoth_35
+    unfold torusApproxWindow
     push_cast
     ring
   rw [hR] at hMatrixBound hTendstoEqBy_2
@@ -181,7 +181,7 @@ theorem pushNotInProof_8 : ArithmeticRothCondition_12 := by
     rw [h, norm_zero] at this
     exact zero_ne_one this
   let x : ℕ → Fin n → ℂ := fun q j => ν j ^ (N₀ + q) * (z j)⁻¹
-  have hxTImpl : ∀ q, ArithmeticRothCondition_2 (x q) := fun q j => by
+  have hxTImpl : ∀ q, OnUnitTorus (x q) := fun q j => by
     simp [x, norm_pow, norm_inv, hν j, hz j]
   have hx0 : ∀ q j, x q j ≠ 0 := fun q j h => by
     have := hxTImpl q j
@@ -205,23 +205,23 @@ theorem pushNotInProof_8 : ArithmeticRothCondition_12 := by
   let c : (Fin n → ℕ) → Fin n → ℤ := fun p j => (p j : ℤ) - R
   have hA : ∀ p, 0 ≤ A p := fun p => prod_nonneg fun j _ => by positivity
   have hexpImpl : ∀ y : Fin n → ℂ, (∀ j, y j ≠ 0) →
-      F y = ∑ p ∈ P, (A p : ℂ) * arithmeticRoth_11 y (c p) := by
+      F y = ∑ p ∈ P, (A p : ℂ) * laurentMonomial y (c p) := by
     intro y hy
     have h1 : F y = ∏ j, ∑ i ∈ range (2 * R + 1),
         ((2 * R).choose i / 4 ^ R : ℂ) * y j ^ ((i : ℤ) - R) :=
       prod_congr rfl fun j _ => powEqRange_15 R (hy j)
     rw [h1, prod_univ_sum]
     refine sum_congr rfl fun p _ => ?_
-    simp only [A, c, arithmeticRoth_11, prod_mul_distrib]
+    simp only [A, c, laurentMonomial, prod_mul_distrib]
     push_cast
     rfl
   have hRangeEqInfinitePlace_2 : ∑ p ∈ P, A p = 1 := by
     have h := hexpImpl (fun _ => 1) (fun _ => one_ne_zero)
-    simp only [F, arithmeticRoth_11, one_zpow, prod_const_one, mul_one] at h
+    simp only [F, laurentMonomial, one_zpow, prod_const_one, mul_one] at h
     norm_num at h
     exact_mod_cast h.symm
   let T : (Fin n → ℕ) → ℂ := fun p =>
-    (A p : ℂ) * (arithmeticRoth_11 z (c p))⁻¹ * ∑ q ∈ range W, arithmeticRoth_11 ν (c p) ^ (N₀ + q)
+    (A p : ℂ) * (laurentMonomial z (c p))⁻¹ * ∑ q ∈ range W, laurentMonomial ν (c p) ^ (N₀ + q)
   have hS : ∑ q ∈ range W, F (x q) = ∑ p ∈ P, T p := by
     rw [sum_congr rfl fun q _ => hexpImpl (x q) (hx0 q), sum_comm]
     refine sum_congr rfl fun p _ => ?_
@@ -238,7 +238,7 @@ theorem pushNotInProof_8 : ArithmeticRothCondition_12 := by
       rw [abs_le]
       constructor <;> omega
     have hκ' : (0 : ℝ) < κ := by exact_mod_cast hκ
-    by_cases hμ : arithmeticRoth_11 ν (c p) = 1
+    by_cases hμ : laurentMonomial ν (c p) = 1
     · simp only [T]
       rw [hrel _ hμ, hμ]
       simp only [inv_one, mul_one, one_pow, sum_const, card_range, nsmul_eq_mul, mul_one]
@@ -246,13 +246,13 @@ theorem pushNotInProof_8 : ArithmeticRothCondition_12 := by
       have := hA p
       nlinarith [mul_nonneg (hA p) (Nat.cast_nonneg (α := ℝ) W)]
     · have hg := hMatrixBound (c p) hcp hμ
-      have hNatDegreeIdentity_14 : ‖arithmeticRoth_11 ν (c p)‖ = 1 := normEqOne_6 hν _
-      have hsub : 0 < ‖arithmeticRoth_11 ν (c p) - 1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hμ)
-      have hG : ‖∑ q ∈ range W, arithmeticRoth_11 ν (c p) ^ (N₀ + q)‖ ≤ 2 * κ := by
+      have hNatDegreeIdentity_14 : ‖laurentMonomial ν (c p)‖ = 1 := normEqOne_6 hν _
+      have hsub : 0 < ‖laurentMonomial ν (c p) - 1‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hμ)
+      have hG : ‖∑ q ∈ range W, laurentMonomial ν (c p) ^ (N₀ + q)‖ ≤ 2 * κ := by
         simp only [pow_add, ← mul_sum]
         rw [norm_mul, norm_pow, hNatDegreeIdentity_14, one_pow, one_mul, geom_sum_eq hμ, norm_div,
           div_le_iff₀ hsub]
-        have h2 : ‖arithmeticRoth_11 ν (c p) ^ W - 1‖ ≤ 2 := by
+        have h2 : ‖laurentMonomial ν (c p) ^ W - 1‖ ≤ 2 := by
           refine (norm_sub_le _ _).trans ?_
           rw [norm_pow, hNatDegreeIdentity_14, one_pow, norm_one]
           norm_num
@@ -272,7 +272,7 @@ theorem pushNotInProof_8 : ArithmeticRothCondition_12 := by
   have hT₀ : (T p₀).re = A p₀ * W := by
     simp only [T]
     rw [hc₀]
-    simp [arithmeticRoth_11]
+    simp [laurentMonomial]
   have hA₀ : 1 / (2 * (R : ℝ) + 1) ^ n ≤ A p₀ := by
     have := powBoundInProof_1222 n R
     simpa [A, p₀, div_pow] using this

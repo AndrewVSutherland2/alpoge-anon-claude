@@ -29,11 +29,11 @@ def subalgebraEnd (M : SubmoduleSystem.{u} R) : Subalgebra R (Module.End R M.W) 
   mul_mem' := InrInlCondition_6.mul
   add_mem' := InrInlCondition_6.add
   algebraMap_mem' := algebraMapEnd_2
-def evalDistinctEqComapSubmodule (f : M.subalgebraEnd) : M.Sub (Unit ⊕ Unit) := ⟨f.2.choose, f.2.choose_spec.1⟩
-theorem comapSubmoduleIffInr {f : M.subalgebraEnd} {x} : x ∈ (evalDistinctEqComapSubmodule f).1 ↔ x (.inr ()) = f.1 (x (.inl ())) :=
+def endGraph (f : M.subalgebraEnd) : M.Sub (Unit ⊕ Unit) := ⟨f.2.choose, f.2.choose_spec.1⟩
+theorem mem_endGraph {f : M.subalgebraEnd} {x} : x ∈ (endGraph f).1 ↔ x (.inr ()) = f.1 (x (.inl ())) :=
   f.2.choose_spec.2 x
-private theorem subalgebraEndSub (f : M.subalgebraEnd) : CompLeftFromRowsTheory.InrInlCondition_4 (evalDistinctEqComapSubmodule f) f.1 :=
-  fun _ => comapSubmoduleIffInr
+private theorem subalgebraEndSub (f : M.subalgebraEnd) : CompLeftFromRowsTheory.InrInlCondition_4 (endGraph f) f.1 :=
+  fun _ => mem_endGraph
 theorem linearMapMembership (f : M.subalgebraEnd) (A : M.Sub ι) : A.1.map (LinearMap.compLeft f.1 ι) ∈ M.D ι :=
   CompLeftFromRowsTheory.submoduleSubEq (subalgebraEndSub f).inrIff_7 A ▸ (CompLeftFromRowsTheory.subInProof_128 _ A).2
 def Sub.subInProof_3 (f : M.subalgebraEnd) (A : M.Sub ι) : M.Sub ι :=
@@ -85,7 +85,7 @@ theorem sumIdentity_15 (t : Matrix κ ι M.subalgebraEnd) (x : ι → M.W) (k : 
   simp [linearMapProj, LinearMap.sum_apply]
 theorem inrIff_3 (t : Matrix κ ι M.subalgebraEnd) :
     ∃ Γ ∈ M.D (ι ⊕ κ), ∀ x, x ∈ Γ ↔ (fun k => x (.inr k)) = linearMapProj t fun i => x (.inl i) :=
-  ⟨_, (CompLeftFromRowsTheory.subInProof_115 fun k i => evalDistinctEqComapSubmodule (t k i)).2, fun x => by
+  ⟨_, (CompLeftFromRowsTheory.subInProof_115 fun k i => endGraph (t k i)).2, fun x => by
     simp only [CompLeftFromRowsTheory.inrIff_8 fun k i => subalgebraEndSub (t k i), funext_iff, sumIdentity_15]⟩
 theorem memInrIffMem (t : Matrix κ ι M.subalgebraEnd) (A : M.Sub ι) : A.1.map (linearMapProj t) ∈ M.D κ := by
   obtain ⟨Γ, hΓ, h⟩ := inrIff_3 t
@@ -159,16 +159,16 @@ theorem appIdentity_12 (f : M.subalgebraEndˣ) :
        simp only [Sub.leAntisymmSubEq, Sub.iffIffSub_2, Sub.submoduleSystemIffArithmeticAction, arithmeticActionIdentity_176] },
     fun _ _ _ => rfl⟩
 private theorem subtypeInrIffEq (f : M.subalgebraEnd) (A : M.Sub ι) :
-    A.subInProof_3 f = CompLeftFromRowsTheory.subInProof_128 (CompLeftFromRowsTheory.subInProof_119 ι (evalDistinctEqComapSubmodule f)) A :=
+    A.subInProof_3 f = CompLeftFromRowsTheory.subInProof_128 (CompLeftFromRowsTheory.subInProof_119 ι (endGraph f)) A :=
   Subtype.ext (CompLeftFromRowsTheory.submoduleSubEq (subalgebraEndSub f).inrIff_7 A).symm
 private theorem subtypeComapIdentityEq (f : M.subalgebraEnd) (A : M.Sub ι) :
-    A.subInProof_18 f = CompLeftFromRowsTheory.subInProof_126 (CompLeftFromRowsTheory.subInProof_119 ι (evalDistinctEqComapSubmodule f)) A :=
+    A.subInProof_18 f = CompLeftFromRowsTheory.subInProof_126 (CompLeftFromRowsTheory.subInProof_119 ι (endGraph f)) A :=
   Subtype.ext (CompLeftFromRowsTheory.comapIdentity_12 (subalgebraEndSub f).inrIff_7 A).symm
 theorem Hom.appIdentity_29 {N : SubmoduleSystem.{u} R} (φ : M.Hom N) : ∃ ψ : M.subalgebraEnd →ₐ[R] N.subalgebraEnd,
-    (∀ f, φ.app _ (evalDistinctEqComapSubmodule f) = evalDistinctEqComapSubmodule (ψ f)) ∧
+    (∀ f, φ.app _ (endGraph f) = endGraph (ψ f)) ∧
     (∀ f ι [Fintype ι] (A : M.Sub ι), φ.app ι (A.subInProof_3 f) = (φ.app ι A).subInProof_3 (ψ f)) ∧
     ∀ f ι [Fintype ι] (A : M.Sub ι), φ.app ι (A.subInProof_18 f) = (φ.app ι A).subInProof_18 (ψ f) := by
-  have ex : ∀ f : M.subalgebraEnd, ∃ g : N.subalgebraEnd, CompLeftFromRowsTheory.InrInlCondition_4 (φ.app _ (evalDistinctEqComapSubmodule f)) g.1 :=
+  have ex : ∀ f : M.subalgebraEnd, ∃ g : N.subalgebraEnd, CompLeftFromRowsTheory.InrInlCondition_4 (φ.app _ (endGraph f)) g.1 :=
     fun f => let ⟨g, hg⟩ := (subalgebraEndSub f).eNNRealIdentity φ; ⟨⟨g, iffEnd.2 ⟨_, hg⟩⟩, hg⟩
   choose ψ hψ using ex
   have key : ∀ f g {Γ}, CompLeftFromRowsTheory.InrInlCondition_4 Γ (f : M.subalgebraEnd).1 →
@@ -177,7 +177,7 @@ theorem Hom.appIdentity_29 {N : SubmoduleSystem.{u} R} (φ : M.Hom N) : ∃ ψ :
   have hcomm : ∀ r, ψ (algebraMap R M.subalgebraEnd r) = algebraMap R N.subalgebraEnd r := fun r =>
     key _ _ (CompLeftFromRowsTheory.algebraMapEnd r)
       (CompLeftFromRowsTheory.appIdentity_39 φ r ▸ CompLeftFromRowsTheory.algebraMapEnd r)
-  have hg : ∀ f, φ.app _ (evalDistinctEqComapSubmodule f) = evalDistinctEqComapSubmodule (ψ f) := fun f => (hψ f).subEq (subalgebraEndSub (ψ f))
+  have hg : ∀ f, φ.app _ (endGraph f) = endGraph (ψ f) := fun f => (hψ f).subEq (subalgebraEndSub (ψ f))
   refine ⟨{ toFun := ψ
             map_one' := by simpa using hcomm 1
             map_mul' f g := key _ _ ((subalgebraEndSub f).mul (subalgebraEndSub g))

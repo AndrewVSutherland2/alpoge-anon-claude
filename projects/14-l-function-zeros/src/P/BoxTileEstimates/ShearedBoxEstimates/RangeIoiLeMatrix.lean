@@ -1,7 +1,7 @@
 module
 
 public import P.LogMeasureWeights.ConePointApproximation.CardLeMatrix4
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 
 @[expose] public section
@@ -70,7 +70,7 @@ variable {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ
 
 open Classical in
 theorem rangeIoiLeMatrix_4 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : InjectiveElimCondition Pl rInProof_4 σ) (st : σ → ℕ → ℝ → ℝ≥0) (n : ℕ)
-    (hst : ∀ α, MeasurableCondition n (st α)) (onePoint_33 : ArtinLSeriesCondition_5 e st) (hle : ∀ α j μ, st α j μ ≤ 1)
+    (hst : ∀ α, MeasurableCondition n (st α)) (onePoint_33 : ProfilesInterlace e st) (hle : ∀ α j μ, st α j μ ≤ 1)
     {lo hi Lp : ℝ} (hsupp : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) (hlo : 1 ≤ lo) (hlh : lo ≤ hi)
     (hhi : hi ≤ 19 / 10 * lo) (hs1 : ∀ α j μ, st α j μ ≠ 0 → 1 < μ ∧ μ < Lp)
     (P : Nat.Primes) [Fact (P : ℕ).Prime] (naturalInProof_35 : 7 ≤ (P : ℕ)) (hLp : Lp ≤ P)
@@ -141,9 +141,9 @@ theorem rangeIoiLeMatrix_4 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : Inje
       exact hz u) _ hhs
   have hg : ∀ α, cardEqT (P : ℕ) n (st α) (st α) = rangeIoi n (st α) (st α) :=
     fun α => coneIdentity_8 w.window_spec hLp (hs1 α) (hs1 α)
-  have transvectionInProof_6 : ∑ π, artinLSeries_11 (P : ℕ) n (st (e.up π)) (st (e.lo π)) +
+  have transvectionInProof_6 : ∑ π, weightNormSqSum (P : ℕ) n (st (e.up π)) (st (e.lo π)) +
       ∑ i, cardEqT (P : ℕ) n (st (e (Sum.inr i))) (st (e (Sum.inr i))) = rangeIoi_4 n st := by
-    unfold rangeIoi_4 artinLSeries_11
+    unfold rangeIoi_4 weightNormSqSum
     simp only [hg]
     rw [← e.sum_comp, Fintype.sum_sum_type, Fintype.sum_prod_type]
     simp [Fin.sum_univ_two, InjectiveElimCondition.up, InjectiveElimCondition.lo]

@@ -354,7 +354,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g : ℕ}
 open Pointwise in
 theorem coefficientNormInProof_11 : ComplexStructureFacts → TendstoFilterCondition → ContainsSpecialLinearCardCondition_12 → CoreConditionSpanInsertCondition → ContainsSpecialLinearCondition_8 → FamClosureCondition → ContainsSpecialLinearFamCondition_2 := by
-  intro l1 l2Impl gram _ aevalEqSpan proveClosedDistanceConstraints_2 g R₀ hR hg₀
+  intro l1 l2Impl gram _ aevalEqSpan argumentInProof_182 g R₀ hR hg₀
   obtain ⟨c₁, b₁, hs⟩ := aevalEqSpan g R₀ hR hg₀
   obtain ⟨c₂, b₂, hg⟩ := gram ((idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) × (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)) (SiegelOptimalBounds.E 1 R₀) (hR.E 1) (SiegelOptimalBounds.integralBoundEqMin hR (SiegelOptimalBounds.Le.cardInProof_26 (SiegelOptimalBounds.Le.subInProof_2 hg₀)))
   rw [SiegelOptimalBounds.addIdentity_3] at b₂
@@ -412,7 +412,7 @@ theorem coefficientNormInProof_11 : ComplexStructureFacts → TendstoFilterCondi
   have hs0 : Stab (Dd (ofRealIdentity (τ false)) (ofRealIdentity (τ false))) (Set.range y) := by
     refine fun z hz => (Submodule.span_le (p := (submoduleInProof_67 (Set.range y)).comap _)).2 ?_ hz
     rintro _ ⟨_, ⟨γ, rfl⟩, rfl⟩
-    exact ((proveClosedDistanceConstraints_2 g).2 G ρ 𝒯 F).2 false false _ hΛ τ hτ v ⟨1, hy1⟩ (by rw [h0]; exact Submodule.zero_mem _) γ
+    exact ((argumentInProof_182 g).2 G ρ 𝒯 F).2 false false _ hΛ τ hτ v ⟨1, hy1⟩ (by rw [h0]; exact Submodule.zero_mem _) γ
   have hs1 : ∀ τ' ∈ 𝒯, Stab (Dd (ofRealIdentity (τ' false)) (ofRealIdentity (τ' false))) (Set.range y) := by
     intro τ' hτ' z hz
     have h := (submoduleInProof_67 (Set.range y)).add_mem (F.key false false _ hΛ τ' hτ' τ hτ z hz) (hs0 z hz)

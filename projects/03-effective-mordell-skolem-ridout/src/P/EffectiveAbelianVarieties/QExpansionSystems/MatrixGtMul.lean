@@ -9,7 +9,7 @@ variable {g M k : ℕ} {Ω : Matrix (Fin g) (Fin g) ℂ}
 
 open QExpansionSystems Filter Topology
 
-private theorem relativeInequalityAtGtInl {ι : Type} [Finite ι] {L : ℕ} (hL : L ≠ 0) (h₂ : Even L) {p : ι → V (Fin g)}
+private theorem exists_finite_phase_representatives {ι : Type} [Finite ι] {L : ℕ} (hL : L ≠ 0) (h₂ : Even L) {p : ι → V (Fin g)}
     (hp : ∀ x, ArithmeticActionToGrpCondition L (p x) 0) : ∃ (S : Type) (_ : Fintype S) (δ : S → PhaseMapZeroEvenPhaseData (Fin g)), (∀ s, (δ s).NullConditionCondition) ∧
       ∀ γ : PhaseMapZeroEvenPhaseData (Fin g), γ.NullConditionCondition → ∃ s, ∀ Ω, subringMvPolynomial Ω → ∀ x, γ.phaseInProof Ω (p x) none = (δ s).phaseInProof Ω (p x) none := by
   let Φ (γ : PhaseMapZeroEvenPhaseData (Fin g)) (x : ι) (Ω : {Ω : Matrix (Fin g) (Fin g) ℂ // subringMvPolynomial Ω}) : ℂ := γ.phaseInProof Ω (p x) none
@@ -66,7 +66,7 @@ theorem matrixGtMul_2 (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) (hk : k �
   have l₂ : Even (M * k) := h₂.mul_right k
   have p₁ (a : toLexInProof (Fin g) M) : ArithmeticActionToGrpCondition (M * k) (mvPolynomialEqAeval a) 0 := actionInProof_5 analyticAtInProof (dvd_mul_right M k) a
   have p₂ (b : toLexInProof (Fin g) (M * k)) : ArithmeticActionToGrpCondition (M * k) (mvPolynomialEqAeval b) 0 := actionInProof_5 analyticAtInProof dvd_rfl b
-  obtain ⟨S, _, δ, mod, all⟩ := relativeInequalityAtGtInl (p := Sum.elim mvPolynomialEqAeval mvPolynomialEqAeval) analyticAtInProof l₂ (Sum.rec p₁ p₂)
+  obtain ⟨S, _, δ, mod, all⟩ := exists_finite_phase_representatives (p := Sum.elim mvPolynomialEqAeval mvPolynomialEqAeval) analyticAtInProof l₂ (Sum.rec p₁ p₂)
   obtain ⟨R, hR⟩ : ∃ R, R = 4 * (g + 1).factorial := ⟨_, rfl⟩
   have intermediateFieldFrame : R ≠ 0 := by rw [hR]; positivity
   have im : ∀ Ω : Matrix (Fin g) (Fin g) ℂ, MatrixIsSymmHermiteHermiteData Ω → PhaseCondition_2 (2 / R) Ω := hR ▸ (factorialMatrix g).phaseInProof_3

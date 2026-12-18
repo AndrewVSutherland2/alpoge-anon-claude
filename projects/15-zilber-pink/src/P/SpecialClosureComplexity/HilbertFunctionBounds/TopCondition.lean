@@ -62,7 +62,7 @@ def SubsemiringDepFderivCondition : Prop := ∀ (D : Dt) (ch : MonodromyFramewor
   ∃ i₀, let F := fun v => SiegelModularVarieties.F.totalDegreeEqAeval ((S.C D).θ 3) i₀ (ch.pt v)
     Metric.ball (ch.cd y) ρ ⊆ ch.Ω ∧ DifferentiableOn ℂ F (Metric.ball (ch.cd y) ρ) ∧ (∀ v ∈ Metric.ball (ch.cd y) ρ,
       (S.C D).θ 3 (ch.pt v) i₀ ≠ 0 ∧ ρ * ‖F v‖ ≤ 1) ∧ ∀ v, ρ * ‖v‖ ≤ ‖fderiv ℂ F (ch.cd y) v‖
-def SubringRelativeInequalityAtCondition : Prop := ∀ (D : Dt) (ch : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D), ∃ c : ℕ, ∀ V y (B : ℕ), D.SubSubmoduleCondition V y → SubmoduleSpanCondition V B → ‖y‖ ≤ B →
+def OrbitChartApproximation : Prop := ∀ (D : Dt) (ch : MonodromyFramework.MatrixIsOpenConvexIsConnectedData D), ∃ c : ℕ, ∀ V y (B : ℕ), D.SubSubmoduleCondition V y → SubmoduleSpanCondition V B → ‖y‖ ≤ B →
   let ρ := Real.exp (-(B + 2) ^ c)
   ∃ (T : Matrix (Fin ch.N) (Fin (D.minpolyIdentity V y)) ℂ), (∀ v, ρ * ‖v‖ ≤ ‖T *ᵥ v‖ ∧ ρ * ‖T *ᵥ v‖ ≤ ‖v‖) ∧
     ∀ (ν : Fin (D.minpolyIdentity V y) → ℤ) (Q : ℕ), ‖ν‖ < ρ * Q → ∃ α N, D.Hom D α ∧ MvPolynomialIsHomogeneousCondition_2 N α ∧ Real.log N ≤ (B + Real.log Q + 2) ^ c ∧

@@ -163,7 +163,7 @@ private theorem idealEqRingHom_4 [NumberField K] {i : K →+* ℂ} (M₀ : M ≠
       exact zero_mem _
     · exact hMemIdeal M₀ hM hi h hy hk (homogeneousComponent_isHomogeneous k G) (parts.1 hG k)
 
-theorem rootHy (M₀ : M ≠ 0) (hM : factorialInProof_23 g ∣ M) : MatrixSiegelCondition_26 g M := by
+theorem rootHy (M₀ : M ≠ 0) (hM : factorialInProof_23 g ∣ M) : ThetaNullGaloisConjugates g M := by
   intro τ h L _ _ i y hy root
   have hy' := evenIffTwoDvdDvdTrans M₀ (mDivisibility hM) h hy
   refine ⟨?_, fun s => ?_⟩

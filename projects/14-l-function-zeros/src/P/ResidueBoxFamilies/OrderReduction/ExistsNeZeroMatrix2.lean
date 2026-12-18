@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.OrderReduction.PadicAlgCl
 public import P.ResidueBoxFamilies.OrderReduction.LamEqMul
 public import P.ResidueBoxFamilies.OrderReduction.NeZeroBound
-public import P.ResidueBoxFamilies.UniformVariables.ComapSubmoduleGtFamBox
+public import P.ResidueBoxFamilies.UniformVariables.LeUnderBoxShear
 public import P.ResidueBoxFamilies.OrderReduction.ExistsLamOrderReductionHypotheses
 public import P.ResidueBoxFamilies.OrderReduction.LogLePow
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.ZModGtBox

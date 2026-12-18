@@ -29,7 +29,7 @@ theorem expLeBound (F : Flat) {A ι ρ : Type} [Fintype A] [Fintype ι] [Fintype
   have hK : Real.log (Fintype.card (ρ × A)) = L + Λ := by
     rw [Fintype.card_prod, Nat.cast_mul, Real.log_mul] <;> exact_mod_cast Fintype.card_ne_zero
   have hg : (subringElimBlank a v).ex F h h h ≤ (aevalIdentity_17 a v).ex F h h h + Real.exp (h * (Real.log p + Λ) / h) := by
-    have h1 := ((matrixComapSubmodule (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) ha' _).sumLeCard F hh).trans hY
+    have h1 := ((zXCondition_adjoinIdentity (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) ha' _).sumLeCard F hh).trans hY
     rw [adjoinIdentityEqExp_2 _ _ _ F hc hh, adjoinIdentityEqExp_2 _ _ _ F hc hh, ← hΛ, neg_div, mul_div_cancel_left₀ _ hh.ne'] at h1
     rw [mul_div_cancel_left₀ _ hh.ne', Real.exp_add, Real.exp_log hp]
     refine ((recZModZXCondition h a v h).sumLeCard F hh).trans (le_of_mul_le_mul_left (h1.trans_eq ?_) (Real.exp_pos (-Λ)))

@@ -80,7 +80,7 @@ theorem stepEqIcc {x y : L2Filtration L} (hx : ∀ t, x.step t ∈ 𝒟) (hy : �
   rw [L2Filtration.stepEqIcc, ← iInf_subtype'']
   exact h.limInfMem fun c => h.limSupMem fun a => h.inf _ (hx _) _ (hy _)
 
-theorem isClosedImpl : IsClosed {y : L2Filtration L | ∀ t, y.step t ∈ 𝒟} := by
+theorem isClosed_setOf_step_mem : IsClosed {y : L2Filtration L | ∀ t, y.step t ∈ 𝒟} := by
   refine isClosed_of_closure_subset fun y hy t => h.lim _ fun ε hε => ?_
   obtain ⟨b, hb, hvImpl⟩ := stepStrictBound_2 y t (half_pos hε)
   obtain ⟨r, hr, rfl⟩ : ∃ r > 0, b = t - r - r := ⟨(t - b) / 2, by linarith, by ring⟩

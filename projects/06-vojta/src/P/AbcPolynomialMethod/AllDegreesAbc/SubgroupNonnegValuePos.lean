@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.NumberFieldMvPolynomialCondition
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (inrInProof mvPolynomialSupport mvPolynomialSupport_3 varWeight mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup supportSup)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (inrInProof mvPolynomialSupport mvPolynomialSupport_3 varWeight mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup supportSup)
 
 namespace SupportXCeilLeTheory
 

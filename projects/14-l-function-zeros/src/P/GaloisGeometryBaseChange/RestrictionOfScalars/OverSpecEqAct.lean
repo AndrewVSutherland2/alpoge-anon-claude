@@ -113,7 +113,7 @@ theorem overSpecIdentity_3 (σ τ : L ≃ₐ[ℚ] L) (S : h.W.M.Sub κ) : h.over
   h.e_inj κ (by simp only [h.subInProof_71, matrixIdentity_718, SubmoduleSystem.Sub.hIdentity])
 
 theorem overSpecIdentity_4 (σ : L ≃ₐ[ℚ] L) (S S' : h.W.M.Sub κ) : h.overSpec σ κ (S ⊔ S') = h.overSpec σ κ S ⊔ h.overSpec σ κ S' :=
-  h.e_inj κ (by simp only [h.subInProof_71, map_sup, SubmoduleSystem.Sub.subDirectSumSubmodules])
+  h.e_inj κ (by simp only [h.subInProof_71, map_sup, SubmoduleSystem.Sub.map_sup])
 
 theorem overSpecIdentity_2 (σ : L ≃ₐ[ℚ] L) (S S' : h.W.M.Sub κ) : h.overSpec σ κ (S ⊓ S') = h.overSpec σ κ S ⊓ h.overSpec σ κ S' :=
   h.e_inj κ (by simp only [h.subInProof_71, map_inf, matrixEqComap_5, SubmoduleSystem.Sub.comapIdentity_3])

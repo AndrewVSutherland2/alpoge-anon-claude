@@ -68,12 +68,12 @@ private theorem matrixCore_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {m n : 
 
 private theorem matrixMulVec_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hr : 1 ≤ r) (i : ℕ) :
     ShiftedCoefficientFamilies.mulVecInProof (2 * r : ℝ≥0) (fun b : Unit × Fin (stepCount β r + 1) => dotProductInProof h η β r k₀ i (b.2 : ℕ)) () =
-      GaloisConjugateShifts.artinLSeries_2 (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
+      GaloisConjugateShifts.affineProfile (stepCount β r) ((matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η)
         ((countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η) := by
   funext l j μ
   have hr0 : (0 : ℝ≥0) < r := by exact_mod_cast hr
   have hpos : (((stepCount β r - (l : ℕ) : ℕ) : ℝ≥0) + 2 * r) ≠ 0 := (add_pos_of_nonneg_of_pos (by positivity) (by positivity)).ne'
-  simp only [ShiftedCoefficientFamilies.mulVecInProof, dotProductInProof, matrixInProof_329, MatrixInProof.of_applyInProof, GaloisConjugateShifts.artinLSeries_2, Pi.smul_apply, smul_eq_mul]
+  simp only [ShiftedCoefficientFamilies.mulVecInProof, dotProductInProof, matrixInProof_329, MatrixInProof.of_applyInProof, GaloisConjugateShifts.affineProfile, Pi.smul_apply, smul_eq_mul]
   split_ifs
   · field_simp
   · simp
@@ -107,10 +107,10 @@ theorem coreMembership : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
   have hrn : r ≤ sc.n := isLtInProof_6.r_le
   obtain ⟨L, lamInProof_78, -, hderivLift, hLbImpl, hLc, finrankLog_3, flipCondition_12, hFlipConditionBound, hMc, hc₀, polynomialInProof_121⟩ :=
     existsPolynomialMatrix hN (p := (P : ℕ)) (n := sc.n) hLogEqBy_2 hLogEqBy_11 hrn le_rfl hIooIdentity i
-  have algebraMapInProof_148 : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; have := hN.hOneLeR; omega
-  have hρ : (0 : ℝ) < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by exact_mod_cast algebraMapInProof_148
-  have haW : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; have := hN.h_pos; positivity
-  have hL1Impl : L.a = rangeIdentity_4 h β r * ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ≥0)⁻¹ := by
+  have algebraMapInProof_148 : 1 ≤ interpDenominator β r := by unfold interpDenominator; have := hN.hOneLeR; omega
+  have hρ : (0 : ℝ) < (interpDenominator β r : ℝ) := by exact_mod_cast algebraMapInProof_148
+  have haW : 0 < centerScale h := by unfold centerScale; have := hN.h_pos; positivity
+  have hL1Impl : L.a = rangeIdentity_4 h β r * ((interpDenominator β r : ℕ) : ℝ≥0)⁻¹ := by
     apply NNReal.eq
     rw [NNReal.coe_mul, NNReal.coe_inv, NNReal.coe_natCast, rangeIdentity_4,
       Real.coe_toNNReal _ (mul_nonneg haW.le hρ.le), lamInProof_78]
@@ -134,9 +134,9 @@ theorem coreMembership : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     simp only [N]
     rw [Finset.card_image_of_injective _ (injectiveGtIdealInclusion naturalInProof_35)]
     simp
-  have hHNcard : MeasurableConditionCondition sc.n (GaloisConjugateShifts.artinLSeries_2 (stepCount β r) L.b L.c) := fun l =>
+  have hHNcard : MeasurableConditionCondition sc.n (GaloisConjugateShifts.affineProfile (stepCount β r) L.b L.c) := fun l =>
     measurableCondition_13 (GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory.measurableCondition_15 L.measurableConditionPolynomial_2 L.measurableConditionPolynomial l) (by rw [hderivLift]; exact hrn)
-  have hHSMul : MeasurableConditionCondition sc.n ((L.a : ℝ≥0) • GaloisConjugateShifts.artinLSeries_2 (stepCount β r) L.b L.c) := fun l =>
+  have hHSMul : MeasurableConditionCondition sc.n ((L.a : ℝ≥0) • GaloisConjugateShifts.affineProfile (stepCount β r) L.b L.c) := fun l =>
     GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory.measurableCondition_11 (hHNcard l) L.a
   have hSubmoduleZMod_7 : ∀ E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
       IsUniformLocal fun o l => E o ((), l) :=
@@ -160,9 +160,9 @@ theorem coreMembership : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpper
     rw [dif_pos hex, hIdealInclusionEqDifPos, coneRevEq (w.sys P naturalInProof_35) hHNcard L.a hZImpl, matrixCore_3 P naturalInProof_35, matrixMulVec_3 hN.hOneLeR,
       ← hLbImpl, ← hLc, hL1Impl]
   have key : ∀ FlipCondition : FinSignTypeAttributeData (stepCount β r), MeasurableConditionCondition sc.n FlipCondition →
-      (∀ l j μ, μ ∈ IndicatorProfiles.artinLSeries_5 L.a → IndicatorProfiles.indicatorMatrixZMod (stepCount β r) L.a L.b L.c l j μ ≤ FlipCondition l j μ) →
-      (∀ l j μ, μ ∉ IndicatorProfiles.artinLSeries_5 L.a → FlipCondition l j μ = FlipCondition 0 j μ) →
-      (∀ j μ, μ ∉ IndicatorProfiles.artinLSeries_5 L.a → j < L.polynomialInProof_4 → L.c 0 μ ≠ 0 →
+      (∀ l j μ, μ ∈ IndicatorProfiles.tailSet L.a → IndicatorProfiles.indicatorMatrixZMod (stepCount β r) L.a L.b L.c l j μ ≤ FlipCondition l j μ) →
+      (∀ l j μ, μ ∉ IndicatorProfiles.tailSet L.a → FlipCondition l j μ = FlipCondition 0 j μ) →
+      (∀ j μ, μ ∉ IndicatorProfiles.tailSet L.a → j < L.polynomialInProof_4 → L.c 0 μ ≠ 0 →
         3 * (L.a : ℝ) * ((2 * r : ℝ) + stepCount β r / 2) + μ * stepCount β r / 2 ≤ FlipCondition 0 j μ) →
       ∀ E E' : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal (pairVariables E E') →
         dist (coreInProof_34 h η β r k₀ w sc.n i P (fun ω => E ω + E' ω) ⊞₂

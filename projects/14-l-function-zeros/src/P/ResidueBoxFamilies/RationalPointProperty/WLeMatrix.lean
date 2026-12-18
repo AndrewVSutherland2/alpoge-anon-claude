@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictLog
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictGtCard
@@ -30,7 +30,7 @@ theorem wLeMatrix_2 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) 
     InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R →
     ∀ (W : ℕ) [NeZero W], (16 / ε) ^ m * sc.T ^ c ≤ W → W ≤ N →
     ∃ ζ : ∀ α : matrixInProof_2 κ m, NeZeroFamZModCellData w sc W ((logbPrimeSmul m η (-(kl : ℤ)) α.2).of_applyInProof h η), ∀ α, NeZeroSubmoduleZModData (ζ α) := by
-  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.logLeArtinLSeries hH
+  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.exists_goodCell hH
   refine ⟨mvPolynomialBound, fun ce hce => ⟨max mvPolynomialBound 2, fun C c hc => ?_⟩⟩
   intro B x w sc h η ε Θ m κ kl hMap N R hS W _ hW hWDvdN
   have hcCImpl : mvPolynomialBound ≤ c := le_trans (le_max_left _ _) hc

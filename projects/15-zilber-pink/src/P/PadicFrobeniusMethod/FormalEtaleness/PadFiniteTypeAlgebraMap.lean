@@ -12,7 +12,7 @@ section
 variable {p m : ℕ} {R S A : Type} [CommRing R] [CommRing S] [CommRing A]
 theorem AlgebraicNumbersCondition.natDegreeEqQ (el : IdealIsAdicCompleteCondition) (hp : p.Prime) (hS : IsRegularIsAdicCompleteCondition p S) {η : R →+* S} (h : EtaleIdealCondition p η) : KInProof p η := fun B _ => el p R S B η hp hS h
 
-theorem AlgebraicNumbersCondition.aevalIdentity_5 {P : Ideal A} (c : IsAdicComplete P A) : IsAdicComplete (P.comap (constantCoeff (σ := Fin m))) (SubmoduleSystemMatrixCondition m A) := by
+theorem AlgebraicNumbersCondition.aevalIdentity_5 {P : Ideal A} (c : IsAdicComplete P A) : IsAdicComplete (P.comap (constantCoeff (σ := Fin m))) (FinMvPowerSeries m A) := by
   have : P.comap (constantCoeff (σ := Fin m)) = P.map C ⊔ MvPowerSeriesSliceCondition.idealMvPowerSeries_5 (Fin m) A := le_antisymm (fun f hf => by
     obtain ⟨g, e, -⟩ := MvPowerSeriesSliceCondition.mulEqSubring f
     rw [e]

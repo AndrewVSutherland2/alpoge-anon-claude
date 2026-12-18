@@ -1,5 +1,5 @@
 module
-public import P.ThetaIntegralModels.ThetaConstants.Siegel
+public import P.ThetaIntegralModels.ThetaConstants.ThetaWithCharacteristics
 
 @[expose] public section
 

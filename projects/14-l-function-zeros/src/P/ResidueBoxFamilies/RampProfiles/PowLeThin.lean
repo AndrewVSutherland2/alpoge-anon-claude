@@ -274,7 +274,7 @@ theorem subgroupPowLePowRight {ce c : ℕ} {Θ B x : ℝ} {sc : UltrafilterTends
 
 end AbsExpSubOneSubIdLeCeilNonnegTheory
 
-theorem artinLSeriesGtOfApply : ∀ c₀ : ℕ, ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ c₁ : ℕ, ∀ c : ℕ, c₁ ≤ c →
+theorem frameConditions_of_regime : ∀ c₀ : ℕ, ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ c₁ : ℕ, ∀ c : ℕ, c₁ ≤ c →
     ∀ (Θ B x : ℝ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (n m : ℕ) (τ : Type) [Fintype τ] (M N e : ℕ) (P : τ → MatrixInProof)
       (E : τ → ℕ) (U : ℝ) (hh : 0 < h) (hη : 0 < η) (existsCongr : η ≤ 1 / 50),
     MatrixNEqStepPowLeData ce c Θ B x sc h η n m τ M N e P E U →

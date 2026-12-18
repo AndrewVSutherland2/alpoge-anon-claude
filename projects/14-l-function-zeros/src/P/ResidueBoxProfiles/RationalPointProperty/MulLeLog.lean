@@ -51,14 +51,14 @@ theorem logLePow_104 {S S₁ : ℝ} (hS₁ : 10 ^ 40 ≤ S₁) (hS : S₁ ^ 8 �
   nth_rewrite 2 [factInProof_2]
   linarith
 
-theorem oneBound_71 (β : ℝ) (r : ℕ) (l : Fin (stepCount β r + 1)) : (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ 1 := by
-  have h : ((stepCount β r - l + r : ℕ) : ℝ≥0) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) := by
-    exact_mod_cast (show stepCount β r - (l : ℕ) + r ≤ artinLSeriesCutOutInWeight_2 β r by unfold artinLSeriesCutOutInWeight_2; omega)
+theorem oneBound_71 (β : ℝ) (r : ℕ) (l : Fin (stepCount β r + 1)) : (interpWeight β r l : ℝ) ≤ 1 := by
+  have h : ((stepCount β r - l + r : ℕ) : ℝ≥0) ≤ (interpDenominator β r : ℝ≥0) := by
+    exact_mod_cast (show stepCount β r - (l : ℕ) + r ≤ interpDenominator β r by unfold interpDenominator; omega)
   have := div_le_one_of_le₀ h (by positivity)
-  unfold artinLSeriesCutOutInWeight_4
+  unfold interpWeight
   exact_mod_cast this
 
-theorem sumLeAdd (β : ℝ) (r : ℕ) : ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ (stepCount β r : ℝ) + 1 := by
+theorem sumLeAdd (β : ℝ) (r : ℕ) : ∑ l, (interpWeight β r l : ℝ) ≤ (stepCount β r : ℝ) + 1 := by
   refine (Finset.sum_le_sum fun l _ => oneBound_71 β r l).trans ?_
   simp
 
@@ -66,12 +66,12 @@ theorem submoduleSetoid {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : Type} 
     {q : ℕ} [NeZero q] (v : SpecAlgebraicClosureCarrier) (q' : ℕ) [NeZero q'] (Y : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q)) :
     submoduleInProof_46 (setoidInProof (β := β) v q' Y) ≤ submoduleInProof_46 Y := by
   have h1 := ArtinLSeries.ShiftedCoefficientFamilies.submoduleBound_13 (w := w) (q := fun _ : SubringOrderExponentTestData Φ β r => q) (q' := fun _ : SubringOrderExponentTestData Φ β r => q')
-    v (2 * r : ℝ≥0) (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) Y)
+    v (2 * r : ℝ≥0) (FamImpl.smul (interpDenominator β r : ℝ≥0) Y)
   rw [ArtinLSeries.RampProfiles.SmulBigOperatorsTheory.submoduleIdentity_65] at h1
   unfold setoidInProof
   rw [ArtinLSeries.RampProfiles.SmulBigOperatorsTheory.submoduleIdentity_65]
-  have hρ : (0 : ℝ) < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
-    have : 0 < artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+  have hρ : (0 : ℝ) < (interpDenominator β r : ℝ) := by
+    have : 0 < interpDenominator β r := by unfold interpDenominator; omega
     exact_mod_cast this
   simp only [NNReal.coe_inv, NNReal.coe_natCast] at h1 ⊢
   have h2 := mul_le_mul_of_nonneg_left h1 (inv_nonneg.mpr hρ.le)

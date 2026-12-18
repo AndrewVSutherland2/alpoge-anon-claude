@@ -89,9 +89,9 @@ private theorem matrixZModIdentity_29 (e : ℕ) {p : K × K} (hp : p ≠ 0) :
       FiniteMassSubmoduleSystem.rank (D.sections e) := by
     rw [D.rangeIdentity_12 hp]
     refine Finset.sum_congr rfl fun j hj => ?_
-    rw [inf_eq_right.2 ((D.stepEqAdd_2 p j).trans_le (SaturatedFamily.iSupMonoSubmoduleSystemLe (AntiSumRangeSuccTheory.isSaturatedBound_2 D (Finset.mem_range.1 hj)) p))]
+    rw [inf_eq_right.2 ((D.stepEqAdd_2 p j).trans_le (SaturatedFamily.fiber_mono (AntiSumRangeSuccTheory.isSaturatedBound_2 D (Finset.mem_range.1 hj)) p))]
   have high : ∀ j : ℕ, (D.saturatedHull e).fiber p ⊓ (D.saturatedFiltration.fiber p).step (D.sumR - (e + j : ℕ)) = (D.saturatedHull e).fiber p := fun j =>
-    inf_eq_left.2 ((SaturatedFamily.iSupMonoSubmoduleSystemLe (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by omega)) p).trans_eq (D.stepEqAdd_2 p _).symm)
+    inf_eq_left.2 ((SaturatedFamily.fiber_mono (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by omega)) p).trans_eq (D.stepEqAdd_2 p _).symm)
   simp only [Finset.sum_range_add, low, high, SaturatedFamily.tendstoNhdsUniqueEq _ hp, isSaturatedEqMatrixZMod, Finset.sum_const, Finset.card_range,
     nsmul_eq_mul] at cardBound_2
   push_cast at cardBound_2

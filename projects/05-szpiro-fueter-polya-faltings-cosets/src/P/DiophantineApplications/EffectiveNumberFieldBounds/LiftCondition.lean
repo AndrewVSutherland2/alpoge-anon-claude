@@ -129,7 +129,7 @@ private theorem exceptionalInProof_12 {R : ℕ} {q : ℚ} (hq : NaiveHeightLE R 
 theorem liftCondition_160 : LiftCondition_169 := by
   intro G G' hL hR hFPImpl hCE g P hP hPb x y hdist
   have hG := hL.1
-  obtain ⟨F, _, _, hd, τ, j, hj, hτ⟩ := Corollaries.HeightOneSpectrumIsDedekindDomainTheory.irreducibleIrreducible
+  obtain ⟨F, _, _, hd, τ, j, hj, hτ⟩ := Corollaries.RationalDistanceHeights.irreducibleIrreducible
   set c : ℕ := g + 1 with hc
   set g1 : ℕ := 3 * g + 4 with hg1
   have hPowEqBy_409 : g1 ≤ G^[2] g := by

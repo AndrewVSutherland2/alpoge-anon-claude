@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FoundationsLemmas
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.LocalResolutionDataStar
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FrameIdentity
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ZMODLtPow
-public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrobeniusResidues.OtherIndices
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.IdealInclusionLePow
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.LocalResolutionDataNeZero3
@@ -34,12 +34,12 @@ theorem dualInProof_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondit
       F' (j + 1) = Function.update (F' j) τ' (Function.update (F' j τ') j₂ (F' j τ' j₂ + 1)) →
       RingHom.ker (E.p.1.ι.comp (MulSemiringAction.toRingHom (L ≃ₐ[ℚ] L) (𝓞 L) τ)) =
         RingHom.ker (E.p.1.ι.comp (MulSemiringAction.toRingHom (L ≃ₐ[ℚ] L) (𝓞 L) τ')) →
-    |radius (E.S.polynomialIdentity (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) ^ 2 - radius (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F' (t z).2)) q X)) ^ 2| ≤ (E.Z ^ k)⁻¹ ∧
+    |radius (E.S.polynomialIdentity (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) ^ 2 - radius (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F' (t z).2)) q X)) ^ 2| ≤ (E.Z ^ k)⁻¹ ∧
       radius (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X)) ^ 2 ≤ E.Z ^ (2 * κ + 8) ∧ radius (E.S.polynomialIdentity (E.spanUniv (fun z => E.idealInclusion (F' (t z).2)) q X)) ^ 2 ≤ E.Z ^ (2 * κ + 8) ∧
-      radius (E.S.polynomialIdentity (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) ^ 2 ≤ E.Z ^ (2 * κ + 8) ∧
+      radius (E.S.polynomialIdentity (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X)) ^ 2 ≤ E.Z ^ (2 * κ + 8) ∧
       radius (E.S.repEqZero (X x)) ^ 2 ≤ E.Z ^ (2 * κ + 8) ∧ radius (E.S.repEqZero (X y)) ^ 2 ≤ E.Z ^ (2 * κ + 8) ∧
-      rangeIoi_6 m (E.idealInclusion (F (i + 1))) + ∑ z : ArtinLSeriesLocalResolutionData x y, rangeIoi_6 m (E.idealInclusion (F (t z.1).1)) ≤ E.Z ^ (2 * κ + 8) ∧
-      rangeIoi_6 m (E.idealInclusion (F' (j + 1))) + ∑ z : ArtinLSeriesLocalResolutionData x y, rangeIoi_6 m (E.idealInclusion (F' (t z.1).2)) ≤ E.Z ^ (2 * κ + 8) ∧
+      rangeIoi_6 m (E.idealInclusion (F (i + 1))) + ∑ z : OtherIndices x y, rangeIoi_6 m (E.idealInclusion (F (t z.1).1)) ≤ E.Z ^ (2 * κ + 8) ∧
+      rangeIoi_6 m (E.idealInclusion (F' (j + 1))) + ∑ z : OtherIndices x y, rangeIoi_6 m (E.idealInclusion (F' (t z.1).2)) ≤ E.Z ^ (2 * κ + 8) ∧
       rangeIoi_6 m (E.idealInclusion (F (i + 1))) ≤ E.Z ^ (2 * κ + 8) ∧ rangeIoi_6 m (E.idealInclusion (F i)) ≤ E.Z ^ (2 * κ + 8) ∧
       rangeIoi_6 m (E.idealInclusion (F' (j + 1))) ≤ E.Z ^ (2 * κ + 8) ∧ rangeIoi_6 m (E.idealInclusion (F' j)) ≤ E.Z ^ (2 * κ + 8) := by
   intro κ k
@@ -63,8 +63,8 @@ theorem dualInProof_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondit
   rw [intermediateFieldAdjoin_54] at hy
   have hNF := hN E primesInProof_23 m (fun z => E.idealInclusion (F (t z).1)) q X hcard (fun z => hIdealInclusionIdentity_4 _ (hle z).1 z) evalInProof_31
   have hIdealInclusionIdentity_3 := hN E primesInProof_23 m (fun z => E.idealInclusion (F' (t z).2)) q X hcard (fun z => hIdealInclusionIdentity_6 _ (hle z).2 z) evalInProof_31
-  have hIdealInclusionIdentity_15 := hN E primesInProof_23 m (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X hcard (fun z => by
-    simp only [artinLSeriesLocalResolutionData_5]
+  have hIdealInclusionIdentity_15 := hN E primesInProof_23 m (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X hcard (fun z => by
+    simp only [swapEntries]
     split_ifs
     · exact hIdealInclusionIdentity_6 _ (hle y).2 z
     · exact hIdealInclusionIdentity_6 _ (hle x).2 z
@@ -87,17 +87,17 @@ theorem dualInProof_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondit
   have hM' : ∀ n ≤ r₂, rangeIoi_6 m (E.idealInclusion (F' n)) ≤ E.Z ^ 4 := fun n hn =>
     RestrictRestrictContinuousOnInvTheory.idealInclusionLePow_3 E (hF'.2.2 n hn) realInProof_34
   have hsum : ∀ (G : ι → ℝ) (a₀ : ℝ), a₀ ≤ E.Z ^ 4 → (∀ z, G z ≤ E.Z ^ 4) →
-      a₀ + ∑ z : ArtinLSeriesLocalResolutionData x y, G z.1 ≤ E.Z ^ (2 * κ + 8) := by
+      a₀ + ∑ z : OtherIndices x y, G z.1 ≤ E.Z ^ (2 * κ + 8) := by
     intro G a₀ ha hG
-    have hc : (Fintype.card (ArtinLSeriesLocalResolutionData x y) : ℝ) ≤ E.Z ^ κ :=
+    have hc : (Fintype.card (OtherIndices x y) : ℝ) ≤ E.Z ^ κ :=
       le_trans (by exact_mod_cast Fintype.card_le_of_injective Subtype.val Subtype.val_injective) hcard
     have h1 : (1 : ℝ) ≤ E.Z ^ κ := one_le_pow₀ hZ1
     have h2 : (2 : ℝ) ≤ E.Z := le_trans (by norm_num) E.hZBound
     have hp : 0 ≤ E.Z ^ κ * E.Z ^ 4 := by positivity
     have h4 : E.Z ^ 4 ≤ E.Z ^ κ * E.Z ^ 4 := le_mul_of_one_le_left (by positivity) h1
-    calc a₀ + ∑ z : ArtinLSeriesLocalResolutionData x y, G z.1 ≤ E.Z ^ 4 + ∑ _z : ArtinLSeriesLocalResolutionData x y, E.Z ^ 4 :=
+    calc a₀ + ∑ z : OtherIndices x y, G z.1 ≤ E.Z ^ 4 + ∑ _z : OtherIndices x y, E.Z ^ 4 :=
           add_le_add ha (Finset.sum_le_sum fun z _ => hG z.1)
-      _ = E.Z ^ 4 + (Fintype.card (ArtinLSeriesLocalResolutionData x y) : ℝ) * E.Z ^ 4 := by
+      _ = E.Z ^ 4 + (Fintype.card (OtherIndices x y) : ℝ) * E.Z ^ 4 := by
           simp [Finset.sum_const, Finset.card_univ]
       _ ≤ E.Z ^ 4 + E.Z ^ κ * E.Z ^ 4 := by
           gcongr

@@ -104,7 +104,7 @@ theorem inrBoundLeSum (v : Matrix ρ κ ℤ) {U V : κ → T.Sub Unit} (hU : ∀
       (Finset.sum_le_sum fun i _ => ?_)
     · have hC : T.o ∈ T.C Unit := nIdentity T.o ▸ ClosedSubmoduleSystem.hSSIdentityMem
       simp only [ClosedSubmoduleSystem.subInProof, ClosedSubmoduleSystem.univIdentitySupIdentityEq φ hC, nIdentity]
-      exact (SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).trans_le (sup_le_sup (columnImageBound_2 v V i) (columnImageBound _ _))
+      exact (SubmoduleSystem.Sub.map_sup _ _ _).trans_le (sup_le_sup (columnImageBound_2 v V i) (columnImageBound _ _))
     · simpa only [inf_eq_right.2 (h i)] using (hU i).relLeENNReal_2 (hV i) hφ.le
   have triImpl := T.relBound_2 (isUnitGtElim v U) (T.subInProof φ (isUnitGtElim v V)) (T.scale φ (T.o.pow ρ))
   rw [ClosedSubmoduleSystem.subInProof, T.relIdentity] at triImpl

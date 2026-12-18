@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFormsFinrankLe
 
 @[expose] public section
 
@@ -131,7 +131,7 @@ private lemma evalIdentity_401 (σ : CharZeroDerivationRankGermData g M ≃ Char
   | add p q hp hq => simp_all
   | mul_X p i hp => simp_all
 
-private lemma finiteDimensionalLePow_4 (hF : MatrixSiegelCondition_25) (τ : Matrix (Fin g) (Fin g) ℂ)
+private lemma finiteDimensionalLePow_4 (hF : ThetaFormsFinrankLe) (τ : Matrix (Fin g) (Fin g) ℂ)
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ) (hM : 0 < M)
     (hτ : SiegelImpl τ) (d : ℕ) :
     FiniteDimensional ℂ
@@ -206,7 +206,7 @@ private lemma expStrictBound_2 (g M e : ℕ) (hM : 1 ≤ M) (he : 1 ≤ e) :
     _ = k ^ (g + 2) := by rw [← hk]; ring
     _ < (k + 1) ^ (g + 2) := Nat.pow_lt_pow_left (Nat.lt_succ_self k) (by omega)
 
-private lemma algebraicIndependentGtElim_2 (hF : MatrixSiegelCondition_25) (τ : Matrix (Fin g) (Fin g) ℂ)
+private lemma algebraicIndependentGtElim_2 (hF : ThetaFormsFinrankLe) (τ : Matrix (Fin g) (Fin g) ℂ)
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ) (hM : 0 < M)
     (hτ : SiegelImpl τ)
     (v : Fin (g + 2) →
@@ -427,7 +427,7 @@ private lemma injectiveInProof_165 (σ : CharZeroDerivationRankGermData g M ≃ 
     Equiv.apply_symm_apply, smul_eq_mul] at this
   exact mul_left_cancel₀ (hε _) this
 
-private lemma linearIndependentGtElim (hA : MatrixSiegelCondition) (hI : MatrixSiegelCondition_7)
+private lemma linearIndependentGtElim (hA : ThetaEntireInZ) (hI : ThetaJetLinearIndependentEven)
     (τ : Matrix (Fin g) (Fin g) ℂ) (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M)
     (ε : CharZeroDerivationRankGermData g M → ℂ) (hM : 2 ≤ M) (hM2 : 2 ∣ M) (hτ : SiegelImpl τ) (hε : ∀ c, ε c ≠ 0) :
     LinearIndependent ℂ fun s : Option (Fin g) =>
@@ -449,8 +449,8 @@ private lemma aevalEqSum_15 {κ : Type} [Fintype κ] (w : κ → (Fin g → ℂ)
     (z : Fin g → ℂ) : aeval w (∑ c, C (a c) * X c) z = ∑ c, a c * w c z := by
   simp [aevalEqEval_34]
 
-private lemma existsMvPolynomialRingHom (hA : MatrixSiegelCondition) (hQ : MatrixIsSymmCondition)
-    (hI : MatrixSiegelCondition_7) (τ : Matrix (Fin g) (Fin g) ℂ)
+private lemma existsMvPolynomialRingHom (hA : ThetaEntireInZ) (hQ : MatrixIsSymmCondition)
+    (hI : ThetaJetLinearIndependentEven) (τ : Matrix (Fin g) (Fin g) ℂ)
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ) (hg : 1 ≤ g)
     (hM : 2 ≤ M) (hM2 : 2 ∣ M) (hτ : SiegelImpl τ) (hε : ∀ c, ε c ≠ 0) :
     ∃ v : Fin (g + 1) →

@@ -14,7 +14,7 @@ theorem pow (h : Value q f a) (m : ℕ) : Value q (f ^ m) (a ^ m) := mapPow q h 
 
 theorem fderivIdentity (h : Value q f a) (h' : a ≠ 0) : Value q f⁻¹ a⁻¹ := mapMulMapOne q locInProof_2.restrictInProof h h'
 
-theorem isomorphicImpl (h : Value q f a) (h' : Value q g b) (e : f = g) : a = b :=
+theorem value_unique (h : Value q f a) (h' : Value q g b) (e : f = g) : a = b :=
   aEqB_62 q locInProof_2.restrictInProof h (e ▸ h')
 
 theorem zModIff (h : Value q f a) : f ∈ localRing (comapAlgebraMap q) := fMemLocalRing q h

@@ -35,7 +35,7 @@ def tailGt (E : Submodule F K) (k : ℕ) (l : HeightOneSpectrum (𝓞 F)) : Subm
   smul_mem' a s h := by
     rw [← algebraMap_smul F a s]
     exact ⟨E.smul_mem _ h.1, fun c hc => by
-      rw [map_smul]; exact Frame.abcAndLogarithmicRadicalBound_2 (l.valuation_le_one a) (h.2 c hc)⟩
+      rw [map_smul]; exact Frame.smul_mem_integralClosureAtPlace (l.valuation_le_one a) (h.2 c hc)⟩
 
 def iffLinearIndependentSubmodule (E : Submodule F K) (k : ℕ) : Submodule (𝓞 F) K := ⨅ l, S.tailGt E k l
 
@@ -62,7 +62,7 @@ theorem sMemE (h : s ∈ S.iffLinearIndependentSubmodule E k) : s ∈ E := by
   exact (tailGtIff.1 h l).1
 
 theorem tailGtMembership {c : F} (hc : l.valuation F c ≤ 1) (h : s ∈ S.tailGt E k l) : c • s ∈ S.tailGt E k l :=
-  ⟨E.smul_mem c h.1, fun c' hc' => by rw [map_smul]; exact Frame.abcAndLogarithmicRadicalBound_2 hc (h.2 c' hc')⟩
+  ⟨E.smul_mem c h.1, fun c' hc' => by rw [map_smul]; exact Frame.smul_mem_integralClosureAtPlace hc (h.2 c' hc')⟩
 
 theorem mulMemTailGt (h : s ∈ S.tailGt E k l) (h' : t ∈ S.tailGt E' j l) (hE : s * t ∈ E'') :
     s * t ∈ S.tailGt E'' (k + j) l :=

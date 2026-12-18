@@ -8,7 +8,7 @@ open scoped Nat
 
 theorem locInProof_2 : DualDualConditionExpansionData := by
   have existsMemOfMeasureNeZeroOfAe := evalNeEq lamLamBound arithmeticAbelianHeights_11
-  have reflInProof_13 : MatrixSiegelCondition_27 := arithmeticAbelianHeights_131 HomBindEvenIffTwoDvdTheory.differentiableDifferentiableOnUniv
+  have reflInProof_13 : ExistsThetaRatioJacobianNeZero := arithmeticAbelianHeights_131 HomBindEvenIffTwoDvdTheory.differentiableDifferentiableOnUniv
   have hU := leAntisymmInProof nonnegativeGtIsIntegral
   have hT := intermediateFieldInclusion hU
   exact ⟨valuationMembershipValuation, algebraicClosureIntermediateField, topFormModelSmulAssoc,
@@ -53,7 +53,7 @@ theorem logBound_281 (g M : ℕ) : Real.log (factorialInProof_61 g M * (factoria
   rw [Real.log_mul (by positivity) (by positivity), Real.log_sqrt (by positivity), Real.log_inv]
   linarith [Real.log_le_self (Nat.cast_nonneg (factorialInProof_61 g M * (factorialInProof_66 g M)! ^ (6 * g)))]
 
-theorem locLogBound_2 (S : Neron.BirationalData) {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeight.MatrixSiegelCondition_20 M₁ C₁)
+theorem locLogBound_2 (S : Neron.BirationalData) {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeight.HalfDimBoundWith M₁ C₁)
     {C : ℕ → ℕ → ℕ → ℕ}
     (le : ∀ g n d, rootAck M₁ (fun g => expSubringMinFactorial g * expSubringMinFactorial g) C₁ factorialInProof_161 g n d ≤ C g n d) :
     IsNeronIsProperCondition ∧ EventuallyFunctionFieldCondition C ∧ NumberFieldAbelianVarietyCondition_7 C :=

@@ -100,7 +100,7 @@ theorem existsLogNeZero_3 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
     ∀ a : ℕ → ℝ → ℝ≥0, ZeroFreeHalfPlane.MeasurableCondition m a → g.LamCondition a → (∀ j μ, a j μ ≤ 1) →
       (∀ j μ, a j μ ≠ 0 → ∃ i ∈ Finset.Ico (i₀ - kl) (i₀ + hMap), μ ∈ g.tendstoGtElimDistinct i) →
       ∃ ζ : NeZeroFamZModCellData w sc q a, ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ := by
-  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.logLeArtinLSeries hH
+  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.exists_goodCell hH
   refine ⟨mvPolynomialBound, fun c hc w sc g hR hG ε i₀ kl hMap m hε hε' hη hMulEqLog_4 hLogEqMulNonneg_11 hK hLogIdentity_7 existsDenCast hm q _ hq hlq a ha ha1Impl hdiscInProof_2 hIcoInclusion =>
     ?_⟩
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]

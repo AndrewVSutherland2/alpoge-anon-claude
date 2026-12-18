@@ -120,7 +120,7 @@ theorem resBound_2 {𝔟 limInProof_3 : SaturatedFamily A.M} (h : 𝔟 ≤ limIn
   exact SubmoduleSystem.Sub.monotoneSetoid _ ((A.red P).monotone (SaturatedFamily.iffIffConst.1 h _))
 
 theorem monotoneGtRes (p : AlgebraicClosureZMod P × AlgebraicClosureZMod P) : Monotone fun 𝔟 : SaturatedFamily A.M => (resInProof_4 P 𝔟).fiber p :=
-  fun _ _ h => SaturatedFamily.iSupMonoSubmoduleSystemLe (resBound_2 P h) p
+  fun _ _ h => SaturatedFamily.fiber_mono (resBound_2 P h) p
 
 theorem resEqTop_3 {p : AlgebraicClosureZMod P × AlgebraicClosureZMod P} (hp : p ≠ 0) :
     (resInProof_4 P (SaturatedFamily.const (⊤ : A.M.Sub Unit))).fiber p = ⊤ := by

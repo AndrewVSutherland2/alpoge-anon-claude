@@ -173,7 +173,7 @@ def TopologicalSpaceSpaceCondition_3 : Prop := ∀ (n d m e : ℕ) (X X' : Type)
   (U V : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (J : X → ℂ) (y : X → Space (d + 2)) (κ : X → ℝ) (π : X' → X), U.IsConnectedCondition → U.ContinuousInjectiveCondition y →
   U.IsCoveringMapOnCondition κ → (∀ ε > (0 : ℝ), U.eNNRealLeMetric (fun x => ENNReal.ofReal (Real.exp (κ x - ε * aevalIdentity_4 y x))) < ⊤) →
   U.CoeffCondition_4 V J → U.ChartMvPolynomialChartAtSourceData π e → 0 < m → DiamondCondition (U.pull π) (y ∘ π) m → ∀ᶠ L in evalIdentity_9 n,
-    e * (n * V.asIdealEqP + (V.sSupEvalIdentity κ - 2 * V.sSupEvalIdentity (aevalIdentity_4 y) / m)) ≤ 2 * ((V.pull π).aevalNeIdeal L).genusImpl
+    e * (n * V.asIdealEqP + (V.sSupEvalIdentity κ - 2 * V.sSupEvalIdentity (aevalIdentity_4 y) / m)) ≤ 2 * ((V.pull π).aevalNeIdeal L).l2DimSubDegree
 
 def IsOpenIndepCondition {X : Type} [TopologicalSpace X] {n d : ℕ} (U : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (y : X → Space (d + 2)) (κ : X → ℝ) : Prop :=
   U.IsConnectedCondition ∧ IsOpen U.Ω ∧ U.ContinuousInjectiveCondition y ∧ (∃ b : Fin (n + 1) → Fin (d + 2), U.Indep (fun i x => y x (b i)) 1) ∧

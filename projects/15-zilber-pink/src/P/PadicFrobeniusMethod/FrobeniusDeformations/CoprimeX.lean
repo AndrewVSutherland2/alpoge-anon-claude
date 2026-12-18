@@ -23,7 +23,7 @@ namespace MvPowerSeriesIsReducedIdealRescale
 variable (κ : MvPowerSeriesIsReducedIdealRescale e)
 include κ
 section
-variable {a : EtaleCoordinates e.w 𝒞 e.s L} (ha : a ∈ e.𝒜 L) {G k : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)} {f : a.R →+* SubmoduleSystemMatrixCondition 1 e.W}
+variable {a : EtaleCoordinates e.w 𝒞 e.s L} (ha : a ∈ e.𝒜 L) {G k : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)} {f : a.R →+* FinMvPowerSeries 1 e.W}
 include ha
 end
 variable {a a' c : EtaleCoordinates e.w 𝒞 e.s (3 * L)} {x : a.R →+* e.W} {x' : a'.R →+* e.W}

@@ -70,7 +70,7 @@ theorem ackBound (a a' n n' b b' c : ℕ) : ∃ e : ℕ, ∀ X I d N s t t' : �
     s ≤ X ^ 1 → t ≤ X ^ b → t' ≤ X ^ b' → I ≤ a' * (a * (N ^ n * N ^ n')) → (I * d + (s + (t + t')) + 2) ^ c ≤ X ^ e :=
   ⟨_, fun _ _ _ _ _ _ _ x _ _ _ _ d N s t t' I => powMulPowLePowLeft (addLePow_6 x (addLePow_6 x (powAddMulLeMul x (I.trans (powAddMulLeMul x (powBoundInProof_41 x a') (powAddMulLeMul x (powBoundInProof_41 x a)
     (powAddMulLeMul x (powMulPowLePowLeft N n) (powMulPowLePowLeft N n'))))) d) (addLePow_6 x s (addLePow_6 x t t'))) (x.trans_eq (pow_one _).symm)) c⟩
-theorem polynomialIdentityLog (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (log : EncArrCondition) (fullCondition_66 : CenLieCondition) : ExtArtinLSeriesCondition S := fun x D D' s s' => by
+theorem polynomialIdentityLog (chartAtEqFderiv : EqvSymCondition → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (natDegreeBound : PrimeMatrixCondition_6) (ne : MvPolynomialCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (log : EncArrCondition) (fullCondition_66 : CenLieCondition) : SmallFrobeniusPrimeStep S := fun x D D' s s' => by
   obtain ⟨a, st⟩ := polynomialIdentity_2 natDegreeBound ne oneLtValuation log fullCondition_66 D 3
   obtain ⟨a', st'⟩ := polynomialIdentity_2 natDegreeBound ne oneLtValuation log fullCondition_66 D' 3
   obtain ⟨b, zMod_10⟩ := hasDerivAtEqEta x.prodEqZero.2.2.2.2.2 s

@@ -102,7 +102,7 @@ theorem neZeroLeLog_8 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ,
     exact ResidueFamilyEstimates.InvLeInvMulLtMulTheory.spanLeCard (ξ.Y B₀) (y.Y X)
   have hOneStrictBound_2 : (1 : ℝ) ≤ Θ := by linarith [hS.leTransLe]
   have hAddSubgroupDistinct : radius (G'.Y BtImpl) ≤ Θ ^ (max (max C₁ C₂) 4) :=
-    (RpowLeRpowRLeTheory.famProductSubmodules_2 hMaxEqBy_2.subfieldIdentity_2 hS J' BtImpl hIsUnitEqMatrix_3).trans (pow_le_pow_right₀ hOneStrictBound_2 submoduleMatrix_21)
+    (RpowLeRpowRLeTheory.radius_pi_le_pow_four hMaxEqBy_2.subfieldIdentity_2 hS J' BtImpl hIsUnitEqMatrix_3).trans (pow_le_pow_right₀ hOneStrictBound_2 submoduleMatrix_21)
   have hs0 : 0 ≤ FamilyOperations.submoduleInProof_46 ξ + FamilyOperations.submoduleInProof_46 y := by
     rw [hLtOfLtOfLeIdentity_8, hny]
     exact add_nonneg (valueNonneg _) (valueNonneg _)

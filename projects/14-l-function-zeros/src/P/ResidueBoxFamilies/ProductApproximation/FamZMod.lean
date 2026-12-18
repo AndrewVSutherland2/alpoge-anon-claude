@@ -5,9 +5,9 @@ public import P.ResidueBoxFamilies.ProductApproximation.SwapElim
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.OrderReduction.RationalPointGtSqrt
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.ProductApproximation.FamProductSubmodules
+public import P.ResidueBoxFamilies.ProductApproximation.DistLeAddPi
 public import P.GaloisReductionEstimates.EquivariantFamilies.FamIdentity2
 
 @[expose] public section
@@ -217,7 +217,7 @@ theorem mvPolynomialBound_14 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
       linarith
   ·
     intro S Λ em hm
-    exact comapSubmodule_4 _ (comapSubmodule_4 _ (ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3.famProductSubmodules (N := N) (F := fun _ => s.y) fun _ => hm))
+    exact distLeAdd_comap _ (distLeAdd_comap _ (ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3.distLeAdd_pi (N := N) (F := fun _ => s.y) fun _ => hm))
 
 end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.EnvRpowLeOneOfOneLeOfNonposTheory
 

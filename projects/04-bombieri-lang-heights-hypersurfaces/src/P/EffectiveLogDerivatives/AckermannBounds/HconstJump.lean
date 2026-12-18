@@ -1,5 +1,5 @@
 import P.EffectiveLogDerivatives.AckermannBounds.JumpBaseBoundCondition
-import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 import P.EffectiveLogDerivatives.IteratedJumpBounds.ComputableCondition
 import P.EffectiveVojtaInequality.HeightBounds.EulerQuot
 import P.EffectiveVojtaInequality.HeightBounds.IsEmptyInrSubsingleton
@@ -21,7 +21,7 @@ theorem jumpInProof_38 {G : ℕ → ℕ} {P : (ℕ → ℕ) → Prop} (hG : Valu
 theorem goodHG (gate : ArithmeticVariantsCondition_40) (existsLift : ArithmeticVariantsCondition_55) (all : ArithmeticVariantsCondition_13)
     (quot : ArithmeticVariantsCondition_51) (field : ArithmeticVariantsCondition_43) (product : ArithmeticVariantsCondition_54) (next : ArithmeticVariantsCondition_34)
     (intermediateFieldAdjoin_5 : ArithmeticVariantsCondition_45) (zero : ArithmeticVariantsCondition_48) (formsImpl : ArithmeticVariantsCondition_39) (maximalIdealEqLog : ArithmeticVariantsCondition_37)
-    (mvPolynomialInProof_49 : ArithmeticVariantsCondition_53) (root : LangCondition_19) (lang : LangCondition_9) (good : ValuationConditionCondition_17)
+    (mvPolynomialInProof_49 : ArithmeticVariantsCondition_53) (root : RootHeightAfterJumps) (lang : LangCondition_9) (good : ValuationConditionCondition_17)
     (computablePredGtPrime : ComputableCondition_54) (le : JumpBaseBoundCondition) : ValuationConditionAckCondition := by
   refine ⟨good, computablePredGtPrime, fun G' hG' => ?_⟩
   obtain ⟨h₀, hc⟩ := blockSizeAddLeAdd constantZero blockSize constantZeroInProof blockSizeInProof

@@ -64,7 +64,7 @@ private structure MatrixAlgCondition (a : Action (eventuallyFixingGL p) M) (g : 
   f₁ : ∀ X : PointHyperplaneModel a, X.F v = a.smul g (X.f 1)
   h₀ : ∀ X : PointHyperplaneModel a, X.H φ = a.smul g (X.h 0)
   h₁ : ∀ X : PointHyperplaneModel a, X.H ψ = a.smul g (X.h 1)
-private theorem relativeInequalityAtGtInl (a : Action (eventuallyFixingGL p) M) (h : frameInProof u v φ ψ) : ∃ g, MatrixAlgCondition a g u v φ ψ := by
+private theorem exists_smul_eq_of_frame (a : Action (eventuallyFixingGL p) M) (h : frameInProof u v φ ψ) : ∃ g, MatrixAlgCondition a g u v φ ψ := by
   have normed : frameInProof u v ((φ u)⁻¹ • φ) ((ψ v)⁻¹ • ψ) :=
     ⟨h.hIntegrableOnGtRel_2.smul (inv_ne_zero h.hValueNeZero_3), h.hIntegrableOnGtRel.smul (inv_ne_zero h.hValueNeZero_6), by simp [h.hValueNeZero_3], by simp [h.hValueNeZero_6],
       by simp [h.eq₁], by simp [h.eq₂]⟩
@@ -77,15 +77,15 @@ private theorem impInProof_21 (g : eventuallyFixingGL p) {x y z : M.F} (h : L2Fi
     L2Filtration.PairingsCancelOnSteps (a.smul g x) (a.smul g y) (a.smul g z) := (coneInProof_4 _ _).2 h
 private theorem existsImp_3 (a : Action (eventuallyFixingGL p) M) (hu : u ≠ 0) : ∃ g, ∀ X : PointHyperplaneModel a, X.F u = a.smul g (X.f 0) := by
   obtain ⟨_, _, _, fr⟩ := existsFrame_7 hu
-  exact (relativeInequalityAtGtInl a fr).imp fun _ m => m.f₀
+  exact (exists_smul_eq_of_frame a fr).imp fun _ m => m.f₀
 private theorem existsImp_4 (a : Action (eventuallyFixingGL p) M) (hφ : IsNonzeroFinitelySupported p φ) :
     ∃ g, ∀ X : PointHyperplaneModel a, X.H φ = a.smul g (X.h 0) := by
   obtain ⟨_, _, _, fr⟩ := existsFrame_8 hφ
-  exact (relativeInequalityAtGtInl a fr).imp fun _ m => m.h₀
+  exact (exists_smul_eq_of_frame a fr).imp fun _ m => m.h₀
 private theorem existsImp_5 (a : Action (eventuallyFixingGL p) M) (hφ : IsNonzeroFinitelySupported p φ) (h : φ u ≠ 0) :
     ∃ g, ∀ X : PointHyperplaneModel a, X.F u = a.smul g (X.f 0) ∧ X.H φ = a.smul g (X.h 0) := by
   obtain ⟨_, _, fr⟩ := existsFrame_4 hφ h
-  exact (relativeInequalityAtGtInl a fr).imp fun _ m X => ⟨m.f₀ X, m.h₀ X⟩
+  exact (exists_smul_eq_of_frame a fr).imp fun _ m X => ⟨m.f₀ X, m.h₀ X⟩
 end PhaseMapZeroEvenPhaseData
 open PairSmulSmulIffPairAddSmulAddSmulTheory
 
@@ -115,7 +115,7 @@ theorem matrixEqMatrixEq (X : PointHyperplaneModel a) {φ} (hφ : IsNonzeroFinit
   rw [(X.valueEqZero_32 hφ hd).addMonoidAlgebraEqSupport, X.powIdentity_12 fun e => hd (by simp [e])]
 
 private theorem existsOneNeZeroMatrix (a : Action (eventuallyFixingGL p) M) : ∃ g, MatrixAlgCondition a g (e p 1) (e p 0) (coordFunctional p 1) (coordFunctional p 0) :=
-  relativeInequalityAtGtInl a (frameInProof_53 one_ne_zero)
+  exists_smul_eq_of_frame a (frameInProof_53 one_ne_zero)
 private theorem matrixEqZero_96 (X : PointHyperplaneModel a) : conePairing (X.f 1) (X.h 0) = 0 := by
   obtain ⟨g, m⟩ := existsOneNeZeroMatrix a
   rw [f, h, m.f₀, m.h₁, matrixIdentity_145, X.conePairing_F_H_eq_zero]
@@ -126,7 +126,7 @@ theorem topConstSmul (X : PointHyperplaneModel a) : Compatible X X :=
 private theorem Compatible.impTop (h : Compatible X Y) {u v φ ψ} (fr : frameInProof u v φ ψ) :
     L2Filtration.PairingsCancelOnSteps (Y.F u) (Y.H φ) (X.F u) ∧ L2Filtration.PairingsCancelOnSteps (Y.F u) (Y.H φ) (X.H φ) ∧
       L2Filtration.PairingsCancelOnSteps (Y.F u) (Y.H φ) (X.F v) ∧ L2Filtration.PairingsCancelOnSteps (Y.F u) (Y.H φ) (X.H ψ) := by
-  obtain ⟨g, m⟩ := relativeInequalityAtGtInl a fr
+  obtain ⟨g, m⟩ := exists_smul_eq_of_frame a fr
   simp only [m.f₀, m.f₁, m.h₀, m.h₁]
   exact ⟨impInProof_21 g h.1, impInProof_21 g h.2.1, impInProof_21 g h.2.2.1, impInProof_21 g h.2.2.2⟩
 theorem Compatible.symm (h : Compatible X Y) : Compatible Y X := by
@@ -163,14 +163,14 @@ theorem powIdentity_44 (X : PointHyperplaneModel a) (ι : ℕ ↪ ℕ) (n) :
     fun hik => frameInProof_53 (ι.injective.ne hik.ne')
   refine ⟨powIdentity_134 topInProof (fun i => X.powIdentity_12 (valueNeZero_3 _)) (fun i k hik => ?_) n,
     powIdentity_134 (fun i => (topInProof i).symm) (fun i => X.matrixEqMatrixEq (eventuallyGtAtTopMono _)) (fun i k hik => ?_) n⟩
-  · obtain ⟨g, m⟩ := relativeInequalityAtGtInl a (fr hik)
+  · obtain ⟨g, m⟩ := exists_smul_eq_of_frame a (fr hik)
     exact ⟨(topInProof k).evalIffAeval (X.topConstSmul.impTop (fr hik)).2.2.1, by rw [f, f, m.f₀, m.f₁, matrixIdentity_145, X.conePairing_F_F_eq_zero]⟩
-  · obtain ⟨g, m⟩ := relativeInequalityAtGtInl a (fr hik)
+  · obtain ⟨g, m⟩ := exists_smul_eq_of_frame a (fr hik)
     exact ⟨((topInProof k).evalIffAeval (X.topConstSmul.impTop (fr hik)).2.2.2).symm, by rw [h, h, m.h₀, m.h₁, matrixIdentity_145, X.conePairing_H_H_eq_zero]⟩
 
 private theorem matrixBound_210 (X Y : PointHyperplaneModel a) : (conePairing (X.f 1) (Y.f 0) ≤ 0 ∧ conePairing (X.f 1) (Y.h 0) ≤ 0) ∧
     conePairing (X.h 1) (Y.f 0) ≤ 0 ∧ conePairing (X.h 1) (Y.h 0) ≤ 0 := by
-  choose g m using fun i : ℕ => relativeInequalityAtGtInl a (frameInProof_53 (p := p) (Nat.succ_ne_zero i).symm)
+  choose g m using fun i : ℕ => exists_smul_eq_of_frame a (frameInProof_53 (p := p) (Nat.succ_ne_zero i).symm)
   have lines := fun n => (X.powIdentity_44 succSuccInjective n).1.le
   have hyps := fun n => (X.powIdentity_44 succSuccInjective n).2.le
   refine ⟨⟨tNonpos (ξ := Y.f 0) lines fun i => ?_, tNonpos (ξ := Y.h 0) lines fun i => ?_⟩,
@@ -189,7 +189,7 @@ private structure MatrixAddRightEmbeddingData (X Y : PointHyperplaneModel a) (u 
   hMatrixEqZero_4 : conePairing (X.H ψ) (Y.F u) = 0
   hMatrixEqZero_5 : conePairing (X.H ψ) (Y.H φ) = 0
 private theorem Compatible.mvPolynomialEqAeval_3 (h : Compatible X Y) {u v φ ψ} (fr : frameInProof u v φ ψ) : MatrixAddRightEmbeddingData X Y u v φ ψ := by
-  obtain ⟨g, m⟩ := relativeInequalityAtGtInl a fr
+  obtain ⟨g, m⟩ := exists_smul_eq_of_frame a fr
   obtain ⟨⟨n₁, n₂⟩, n₃, n₄⟩ := matrixBound_210 X Y
   have k₁ := (Y.antipodal.sEqStep _).1 h.1
   have k₂ := (Y.antipodal.sEqStep _).1 h.2.1

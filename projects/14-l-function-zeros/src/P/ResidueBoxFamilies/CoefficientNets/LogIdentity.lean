@@ -1,10 +1,10 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
-public import P.ResidueBoxFamilies.CoefficientNets.TopBound
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
+public import P.ResidueBoxFamilies.CoefficientNets.PadicIntDistinctNat
 public import P.GaloisReductionEstimates.PrimeDigitCones.FamSmul
 public import P.ResidueBoxFamilies.CoefficientNets.SingleNegZMod
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.Framework.GaussianModelRealization.PartitionPaths.MvPolynomialEqAlgOfSize
 public import P.Framework.GaussianModelRealization.PartitionPaths.Pi
@@ -205,17 +205,17 @@ theorem logIdentity_82 : ∀ c₀ ce : ℕ, ∃ C₀ : ℕ, ∀ (C c : ℕ), 8 �
   obtain ⟨hNNRealIdentity_2, frameInProof_8⟩ := valuePos_290 sc g i₀ hϖ invLeInv.1.2
   have hRpowNonneg_2 : 0 < ϖ := by exact_mod_cast hNNRealIdentity_2
   have hptImpl : FamilyOperations.GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := ⟨by norm_num, fun v => by simp⟩
-  have hz : ∀ i : Fin 3, FamilyOperations.distLeAdd (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (x (artinLSeriesFilter_2 i))) S (4 * max Λ 0) (4 * e) := by
+  have hz : ∀ i : Fin 3, FamilyOperations.distLeAdd (FamImpl.smul (padicIntDistinct (threePoints i)) (x (threePoints i))) S (4 * max Λ 0) (4 * e) := by
     intro i
     refine FamilyOperations.hXValueNonneg (FamilyOperations.smulInProof _ (rpowNonneg_11 _)) ?_ ?_
-    · have h4 := rpowNonnegLe (artinLSeriesFilter_2 i)
-      have hc0 : (0 : ℝ) ≤ (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) := NNReal.coe_nonneg _
-      calc ((padicIntDistinct (artinLSeriesFilter_2 i) : ℝ≥0) : ℝ) * Λ ≤ (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * max Λ 0 :=
+    · have h4 := rpowNonnegLe (threePoints i)
+      have hc0 : (0 : ℝ) ≤ (padicIntDistinct (threePoints i) : ℝ) := NNReal.coe_nonneg _
+      calc ((padicIntDistinct (threePoints i) : ℝ≥0) : ℝ) * Λ ≤ (padicIntDistinct (threePoints i) : ℝ) * max Λ 0 :=
             mul_le_mul_of_nonneg_left (le_max_left _ _) hc0
         _ ≤ 4 * max Λ 0 := mul_le_mul_of_nonneg_right h4 (le_max_right _ _)
     · exact mul_le_mul_of_nonneg_right (rpowNonnegLe _) he0
   have hPolynomialMembership := FamilyOperations.hXSub injectiveInProof_2 hptImpl (by norm_num) hRpowNonneg_2 Rx
-    (z := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (x (artinLSeriesFilter_2 i))) hz
+    (z := fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (x (threePoints i))) hz
   have hM := FamilyOperations.smulInProof 3 hPolynomialMembership
   have inlInr : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
   obtain ⟨hSmulLe, hInrEqLog⟩ : ∃ hSmulLe : ℝ, hSmulLe = ((Fintype.card (CoeffIndex G κ m) * N₁ : ℕ) : ℝ) / N := ⟨_, rfl⟩

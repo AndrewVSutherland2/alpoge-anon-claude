@@ -28,7 +28,7 @@ structure RootAckScaleLargeScaleData {A : ArithmeticGaussianGeometry} (d : Arake
   hResIdentity : ∀ P : Nat.Primes, BotStepLinesCases (p := P) (A.res P) n
   logInProof_11 : PrimesResLargeErrData d naturalInProof_14 naturalInProof_19 scale
     (cardFactorialLinearIndependent (1 / 2) (subringMembership scale) (Real.log scale ^ naturalInProof_14)) matrixNeZero
-  comapSubmodule_3 : ∀ P : Nat.Primes, scale ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * scale ^ 10 →
+  side_at_prime : ∀ P : Nat.Primes, scale ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * scale ^ 10 →
     PrimePowerModules.SideWindowsTheory.PrimeNeZeroLamSideData (subringMembership scale)
       (cardFactorialLinearIndependent (1 / 2) (subringMembership scale) (Real.log scale ^ naturalInProof_14))
       (leCeilPrimes naturalInProof_14 scale) (hResIdentity P) (matrixNeZero P)

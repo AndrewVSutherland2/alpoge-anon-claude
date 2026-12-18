@@ -104,7 +104,7 @@ theorem existsMatrix_20 (e : DiffNegOneZsmulTheory.RankMatrixCondition π f) (μ
   obtain ⟨L, hL⟩ := sMembership_26 S₀.isClosed_topologicalClosure toXInProof (fun x => by
     obtain ⟨w, p⟩ := e.gEqInl (μ x)
     obtain ⟨b, m, q⟩ := hK w
-    exact ⟨b, m, S₀.le_topologicalClosure (q.symm.trans p)⟩) ((countableInProof_32 e.finSuccEquivGtScalarColumnImage submoduleInProof_51).mono hT)
+    exact ⟨b, m, S₀.le_topologicalClosure (q.symm.trans p)⟩) ((countableInProof_32 e.eventually_ne_zero submoduleInProof_51).mono hT)
   have eq : ∀ x, π (L x) = μ x := fun x => sub_eq_zero.1 (valueEqZero_997 (π.comp L.toAddMonoidHom - μ)
     (submoduleInProof_51.subset (by
       rintro _ ⟨x, rfl⟩
@@ -119,7 +119,7 @@ theorem existsMatrix_20 (e : DiffNegOneZsmulTheory.RankMatrixCondition π f) (μ
     filter_upwards [isOpenInProof_34.mem_nhds m₀,
       (cjImpl.comp L.continuous_of_finiteDimensional).continuousAt.eventually_ne hj] with x p q i
     exact (hO x p).1 _ i j (eq x) q) (cjImpl.continuousAt.eventually_ne hj)
-    ((countableInProof_32 e.finSuccEquivGtScalarColumnImage (submodulePiMem e submoduleZMod_10 j)).mono fun w m => Set.mem_image_of_mem π m)
+    ((countableInProof_32 e.eventually_ne_zero (submodulePiMem e submoduleZMod_10 j)).mono fun w m => Set.mem_image_of_mem π m)
   exact ⟨M, fun x => by rw [← eq, hM]⟩
 
 end TotalDegreeMatrixCondition.B.G

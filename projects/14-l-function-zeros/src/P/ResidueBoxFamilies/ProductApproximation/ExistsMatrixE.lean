@@ -290,10 +290,10 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
   have hCardEqBy_46 : e₀ + Λ * toFunToLex ((Fintype.card σ : ℝ) * (sc.T ^ 4)⁻¹) (sc.T ^ (1 / 1000 : ℝ)) ≤ η := by
     have : (2 * Θ)⁻¹ + (2 * Θ)⁻¹ = Θ⁻¹ := by field_simp <;> ring
     linarith
-  have hCeNonneg : 0 ≤ ResidueFamilyEstimates.artinLSeries_4 sc := by unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof; positivity
-  have hce : ResidueFamilyEstimates.artinLSeries_4 sc ≤ η := by
-    have pointsInProof_15 : ResidueFamilyEstimates.artinLSeries_4 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
-      unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
+  have hCeNonneg : 0 ≤ ResidueFamilyEstimates.tRpowNegInv27 sc := by unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof; positivity
+  have hce : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ η := by
+    have pointsInProof_15 : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
+      unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
     have : ResidueFamilyEstimates.oneInProof sc 9 ≤ Θ ^ (max subalgebraMatrixOfReal 8) * ResidueFamilyEstimates.oneInProof sc 9 :=
       le_mul_of_one_le_left (by unfold ResidueFamilyEstimates.oneInProof; positivity) (one_le_pow₀ (by linarith))
     linarith
@@ -303,7 +303,7 @@ theorem existsMatrixE (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInP
     calc _ ≤ ∑ _α : σ, (sc.n : ℝ) := Finset.sum_le_sum (fun α _ => hByIdentity_143 α)
       _ = _ := by simp
   obtain ⟨st, -, -⟩ := hend (q := fun _ : σ => 2 ^ e) (q₂ := fun _ : σ => 2 ^ e₃) (q'' := fun _ : σ => 2 ^ e'')
-    (Q := fun _ : σ => 2 ^ ⌈12 * Θ / Real.log 2⌉₊) (S := sc.T ^ (1 / 1000 : ℝ)) (SubmoduleSystemMatrixCondition := h * sc.T ^ 2)
+    (Q := fun _ : σ => 2 ^ ⌈12 * Θ / Real.log 2⌉₊) (S := sc.T ^ (1 / 1000 : ℝ)) (argumentInProof_192 := h * sc.T ^ 2)
     (S₁ := sc.T) (realInProof_39 := sc.T⁻¹) (mulIdentity := Real.sqrt sc.n) (s := s) (δ' := δ₁) (Λ := Λ) (e₀ := e₀)
     v hByIdentity hMulLeJ hLeTransIdentity_33 hP cardInProof_130 hSqrtEqSqrtOne hMulIdentityLePow hSqrtIdentity_31 hSuppLogBound hLogLeU hEIdentity_4 hLeTransIdentity_60 hzcImpl hqQ hQ logHeightLeNum hAlgebraMapIffValuation hnorm hupImpl hmodImpl hAddLeFoldl
     hs1 hsTImpl hSideEqMulNonneg_2 hX hDS

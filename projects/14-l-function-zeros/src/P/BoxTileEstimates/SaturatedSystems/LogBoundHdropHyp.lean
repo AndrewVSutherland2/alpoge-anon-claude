@@ -1,10 +1,10 @@
 module
-public import P.BoxTileEstimates.SaturatedSystems.ArtinLSeriesFullCondition
+public import P.BoxTileEstimates.SaturatedSystems.ExistsCoreApproximatingFamilies
 import P.ResidueBoxFamilies.FamilyOperations.ExistsLogExp
 import P.BoxTileEstimates.SaturatedSystems.LogBound
 import P.BoxTileEstimates.SaturatedSystems.LogFam
 import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp
-import P.BoxTileEstimates.SaturatedSystems.RationalPointFromBlocks
+import P.BoxTileEstimates.SaturatedSystems.PadicIntDistinctLeFour
 import P.BoxTileEstimates.SaturatedSystems.PowBound
 import P.BoxTileEstimates.SaturatedSystems.SysOnePoint
 import P.GaloisPrimeEstimates.ParameterInequalities.ParWidthFactorialBoundTestDataMono
@@ -41,7 +41,7 @@ private theorem monoInProof_27 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc :
   intro X hX
   exact TotalDegreeRegularCondition.EvalGtNcardCondition.mono sc.ω (h X hX) he fun P _ hP E hE hEX => (hP E hE hEX).trans he
 
-theorem logBoundHdropHyp (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ArtinLSeriesFullCondition := by
+theorem logBoundHdropHyp (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ExistsCoreApproximatingFamilies := by
   obtain ⟨hRpowLeRpowOfExponentLe_9, hValuationIff_3⟩ := existsLogExp_4 hTS
   obtain ⟨hLogBoundHdropHyp, hMaxEqMax'Mem⟩ := logBound_13 hdropHyp
   obtain ⟨hRpowLeRpowOfExponentLe_10, hHQQ_6⟩ := existsLogExp

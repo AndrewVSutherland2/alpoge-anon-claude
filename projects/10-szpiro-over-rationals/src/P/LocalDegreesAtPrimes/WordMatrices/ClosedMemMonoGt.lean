@@ -46,7 +46,7 @@ theorem subMatrix_3 (d : ArakelovDegree A) {S : A.M.Sub Unit} (hS : A.IsStepGene
     fun hU => by rw [d.addIdentity_31 hU _ h₀.ne', d.matrixEqZero_11 hU, SubmoduleSystem.Sub.matrixEqS, zero_add, ← Rat.cast_abs, abs_of_pos h₀]
   have swap : d.rationalMapDegreeDefect (directSumSubspace S (⊤ : A.M.Sub Unit)) (Matrix.fromCols 1 (n • (1 : Matrix Unit Unit ℚ))) =
       d.rationalMapDegreeDefect (directSumSubspace (⊤ : A.M.Sub Unit) S) (Matrix.fromCols (n • (1 : Matrix Unit Unit ℚ)) ((1 : ℚ) • 1)) :=
-    submoduleSystemSubEq d (Equiv.sumComm _ _) (submoduleSystemDirectSumSubmodules subInProof_24 hS) (fun _ => and_comm) (by rintro _ (_ | _) <;> simp)
+    rationalMapDegreeDefect_reindex d (Equiv.sumComm _ _) (submoduleSystemDirectSumSubmodules subInProof_24 hS) (fun _ => and_comm) (by rintro _ (_ | _) <;> simp)
   have key := d.matrixLeCard_2 (t := n • (1 : Matrix Unit Unit ℚ)) subInProof_24
     (by rw [SubmoduleSystem.Sub.smulMemMapSmulEq unit, SubmoduleSystem.Sub.matrixEqS]) hS one_pos
     (fun _ _ => by

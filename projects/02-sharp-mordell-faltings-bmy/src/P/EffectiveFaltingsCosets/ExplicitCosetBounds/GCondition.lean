@@ -196,7 +196,7 @@ theorem gCondition_11 : GCondition_14 := by
       exact congrFun hDj a
     exact (hLamIffSubmodule _).2 ((hspanImpl (e₁ j)).1 ⟨arithmeticInProof_15, funext hAlgebraMapIdentity_116⟩) i
   obtain ⟨n, δ, hn, hValueIdentityLam, hNormLeD⟩ := valueIdentity_42 S CountGeneralPositionCondition P hξ homogeneousInProof_2 hK C hDerivationEqZero lam hlam
-  have tInProof_3 : S.StepSubmoduleSystemCondition P δ := by
+  have tInProof_3 : S.SatisfiesLogFormRelations P δ := by
     intro mvPolynomialInProof_1020 expInProof_154 D'
     refine lamEqZero_3 mvPolynomialInProof_1020 _ (fun j => hmapImpl _ _ ?_) ((hkerImpl K _).1 (hValueIdentityLam D'))
     exact expInProof_154 (e j) ((hspanImpl (e j)).2 (Submodule.subset_span ⟨j, rfl⟩))

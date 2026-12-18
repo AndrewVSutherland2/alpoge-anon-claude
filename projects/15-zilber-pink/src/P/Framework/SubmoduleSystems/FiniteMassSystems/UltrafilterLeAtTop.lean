@@ -31,8 +31,8 @@ theorem L2Filtration.FilterDistCondition.rootFilterEventuallyLeConst (hx : L2Fil
   L2Filtration.FilterDistCondition.rootFilter fun _ hε =>
     ⟨x, hx, (h.eventually (ge_mem_nhds hε)).mono fun _ hi => by rwa [dist_comm]⟩
 
-namespace CompleteRankLattice.UltrafilterSubmoduleSystemProduct
-variable (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N)
+namespace CompleteRankLattice.Ultraproduct
+variable (U : CompleteRankLattice.Ultraproduct 𝒰 L N)
 
 theorem distEqZeroTendstoNhdsUniqueEq (hx : L2Filtration.FilterDistCondition 𝒰 x)
     (h : Tendsto (fun i => dist (x i) (x' i)) 𝒰 (𝓝 0)) : U.mvPolynomialIffHyperfilter x = U.mvPolynomialIffHyperfilter x' :=
@@ -52,7 +52,7 @@ theorem clsInProof_6 (hx : L2Filtration.FilterDistCondition 𝒰 x) (hx' : L2Fil
   have t := (U.tendstoGtLim hS hx).add (U.tendstoGtLim hS hx')
   rw [hS'] at t
   exact tendsto_nhds_unique t (tendsto_const_nhds.congr fun i => Eq.symm (h i))
-end CompleteRankLattice.UltrafilterSubmoduleSystemProduct
+end CompleteRankLattice.Ultraproduct
 end Lattice
 
 namespace FiniteMassSubmoduleSystem

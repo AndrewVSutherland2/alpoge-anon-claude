@@ -306,7 +306,7 @@ theorem extTUCondition : Ext → TUCondition → submoduleField → ContainsSpec
     have v2 : (Y : ℝ) ≤ (X + Z + 2) ^ cN := hY.trans (by gcongr; linarith)
     have v3 : (D : ℝ) ≤ (X + Z + 2) ^ cN := (Nat.cast_le.2 IdealBindTheory).trans v2
     have gLePow : (D₁ : ℝ) ≤ ((X + Z + 2) ^ cN + 2) ^ c1 := le_trans (by exact_mod_cast hTgt_13) v1
-    have isDedekindDomainHeightOneSpectrum : (1 + Z + 2) ^ countableAlgebraicNumbers g₀ ≤ (1 + (X + Z) + 2) ^ c1 :=
+    have argumentInProof_181 : (1 + Z + 2) ^ countableAlgebraicNumbers g₀ ≤ (1 + (X + Z) + 2) ^ c1 :=
       (pow_le_pow_right₀ (by linarith) (show _ ≤ c1 by omega)).trans (by gcongr; linarith)
     push_cast
     refine (pow_le_pow_right₀ (le_add_of_nonneg_of_le (by positivity) one_le_two) (show _ ≤ c1 by omega)).trans ?_

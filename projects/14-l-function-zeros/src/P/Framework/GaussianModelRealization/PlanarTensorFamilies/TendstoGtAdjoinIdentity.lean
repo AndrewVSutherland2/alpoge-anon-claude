@@ -55,8 +55,8 @@ theorem tendstoGtAdjoinIdentity (hF : F.IsPositivelyHomogeneous) (hx : x.IsFinit
   simp only [apply_ite (mvPolynomialMatrix.evalIff · s), evalIffIdentity_14, evalIffIdentity, evalIffIdentity_6, mul_one] at h
   rw [adjoinIdentity_5, h]
   have e := @eqvEvalIff I x j hx a ha
-  refine le_antisymm (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun _ => .reflImpl _) ?_ _) one_pos)
-    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun _ => .reflImpl _) ?_ _) one_pos) <;> intro o <;> cases o
+  refine le_antisymm (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => .reflImpl _) ?_ _) one_pos)
+    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => .reflImpl _) ?_ _) one_pos) <;> intro o <;> cases o
   exacts [.reflImpl _, e.1.up le_rfl, .reflImpl _, e.2.up le_rfl]
 
 end ArithmeticProofFramework.FlatRealization.FlatHyperfilterLeAtTopTheory

@@ -6,7 +6,7 @@ namespace ClassFieldTheory
 
 open Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 theorem lSeriesEqExp {f g : ℕ → ℂ} (hf1 : f 1 = 1)
     (hf : ∀ s : ℂ, 1 < s.re → LSeriesSummable f s) (hg : ∀ s : ℂ, 1 < s.re → LSeriesSummable g s)
@@ -97,6 +97,6 @@ theorem lSeriesEqExp {f g : ℕ → ℂ} (hf1 : f 1 = 1)
   rw [LSeries_deriv (habs hf s hs), hlm s hs]
   field_simp
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
 end ClassFieldTheory

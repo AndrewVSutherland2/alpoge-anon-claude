@@ -28,12 +28,12 @@ def TowerComparisons : Prop := ∀ g d, let c := size (depth g) * (size (countIm
   c * towerFactorial g ≤ towerInProof_3 g ∧ c * towerInProof (g + 1 + d) (sizeDepth_2 g) ≤ towerInProof_3 (g + d) ∧
     4 * g + 2 ≤ size (depth g) ∧ towerInProof_3 ((g + 2) ^ 2) ≤ towerInProof_8 g
 
-def LangCondition_16 : Prop := SizeCalculus.AlgOfSizeNatAbsCondition_2 → SizeCalculus.AlgOfSizeMvPolynomialCondition → SizeCalculus.MatrixMvPolynomialCondition_11 → SizeCalculus.PolynomialMvPolynomialCondition_5 →
+def AlgOfSizeClosureOfBasicRules : Prop := SizeCalculus.AlgOfSizeNatAbsCondition_2 → SizeCalculus.AlgOfSizeMvPolynomialCondition → SizeCalculus.MatrixMvPolynomialCondition_11 → SizeCalculus.PolynomialMvPolynomialCondition_5 →
   SizeCalculus.MvPolynomialPolynomialCondition_6 → CharZeroIsTranscendenceBasis_7
-def LangCondition_13 : Prop := CharZeroIsTranscendenceBasis → CharZeroIsTranscendenceBasis_6
-def LangCondition_20 : Prop := GrowthSteps.MonotoneConditionCondition → CharZeroIsTranscendenceBasis_7 → CharZeroIsTranscendenceBasis_6 → PairHeightBounds.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9] →
+def BasisSizeRulesOfSizedTransfer : Prop := CharZeroIsTranscendenceBasis → CharZeroIsTranscendenceBasis_6
+def IterateSizeRulesOfComponents : Prop := GrowthSteps.MonotoneConditionCondition → CharZeroIsTranscendenceBasis_7 → CharZeroIsTranscendenceBasis_6 → PairHeightBounds.NumberFieldPolynomialCondition (GrowthSteps.arithmeticInProof 0)^[9] →
   NumberFieldQuotOfSizeCondition (GrowthSteps.arithmeticInProof 0)^[9] → LamSizeCondition
-def AbcStatementTowerCondition : Prop := GrowthSteps.MonotoneConditionCondition → TowerComparisons
+def TowerComparisonsOfMonotone : Prop := GrowthSteps.MonotoneConditionCondition → TowerComparisons
 def TowerFactorialSizeCondition : Prop := CharZeroGermCondition → CharZeroGermCondition_5 → SharpForm.NumberFieldGermCondition → TowerFactorials.CharZeroAlgebraicIndependent → CharZeroGenCondition →
   ErrSizeCondition_2
 def ArithmeticAllDegreesFormCondition_37 : Prop := TowerComparisons →

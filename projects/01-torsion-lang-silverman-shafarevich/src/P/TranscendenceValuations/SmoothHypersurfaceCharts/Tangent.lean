@@ -146,7 +146,7 @@ theorem freeAlgebraLePow (valuationIff : BoundedByJacobianPowValuation) (F : sub
   · exact hq O' h' u i h1 h2
 
 omit [CharZero k] in
-theorem relativeInequalityAt_37 {O : ValuationSubring E} (h : ∀ a, BoundedByJacobianPow D O 1 a 1) (M : ℕ) (g : E) : BoundedByJacobianPow D O (M + 1) g 1 := by
+theorem boundedByJacobianPow_succ_of_forall_one {O : ValuationSubring E} (h : ∀ a, BoundedByJacobianPow D O 1 a 1) (M : ℕ) (g : E) : BoundedByJacobianPow D O (M + 1) g 1 := by
   simpa using ((h 1).pow M).mul (h g)
 
 theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subalgebra k E, A.FG → IsFractionRing A E → ∃ 𝓛, HasDerivAtCondition A 𝓛) {q : ℕ} (y : Fin q → E)
@@ -212,7 +212,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subal
     · rcases M with _ | M
       · rw [pow_zero] at hq ⊢
         exact mvPolynomialEqZero_2.2 ((O.valuation_le_one_iff _).2 hq)
-      · exact relativeInequalityAt_37 h M _
+      · exact boundedByJacobianPow_succ_of_forall_one h M _
     · obtain ⟨⟨D', F', -⟩, -⟩ := o.vEqZero k E F.fg (Fin P) u h1.1
       obtain ⟨-, valuationSubringInProof_7, -, -, h3, -⟩ := o.uniformBounds k E F.fg (Fin P) O u i h1
       have h4 := (h3 D' F' (z₂ ν)).1
@@ -250,7 +250,7 @@ theorem rangeEqIdeal (o : SmoothHypersurfacesProjectiveData) (ex : ∀ A : Subal
     · rcases o.valuationIff k E F.fg (Fin P) z D F O hO with h | h
       · rcases M with _ | M
         · simpa using hRelativeInequalityAtEqBy_2 O hO π hπ
-        · exact relativeInequalityAt_37 h M _
+        · exact boundedByJacobianPow_succ_of_forall_one h M _
       · exact H O ⟨h, Or.inr (Or.inr ⟨hy, hμ⟩)⟩ π hπ
 
 end ProjectiveVarieties.K.submonoidInProof

@@ -39,7 +39,7 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
     0 ≤ E → N * matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E ≤ h * sc.T / 4 → ρ ≤ Θ →
     0 ≤ ε → ε ≤ 1 / 4 → 0 ≤ o → o ≤ sc.T ^ (-(6 / 10 : ℝ)) → 0 ≤ δ → sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U →
     U ≤ sc.T ^ (1 / 1000 : ℝ) / 2 →
-    ArtinLSeriesCondition_4 w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ →
+    ExistsApproximant w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ →
     ∃ s : mvPolynomialInProof_2 w sc h η (fun α => MatrixInProof.matrixInProof_42 (elimInProof_38 f α)) (fun _ : DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ => 2 ^ side)
         (matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E + h / N) (Θ ^ 2)
         (o + sc.T ^ (-(19 / 20 : ℝ))) (2 * ε + ResidueFamilyEstimates.oneInProof sc 5),
@@ -139,7 +139,7 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
   have hzeroImpl : ∀ b : Λ, matrixInProof_106 m f (toFunElim_9 hrm (Sum.inr b)) = fun _ _ => 0 := by
     intro b
     funext j k
-    simp only [matrixInProof_106, MatrixInProof.matrixInProof_42, artinLSeries_10, toFunElim_9, Equiv.coe_fn_mk, Sum.elim_inr, Fin.val_zero]
+    simp only [matrixInProof_106, MatrixInProof.matrixInProof_42, FilterExpCondition.shiftedProfile, toFunElim_9, Equiv.coe_fn_mk, Sum.elim_inr, Fin.val_zero]
     have h0 : f b k - m = 0 := Nat.sub_eq_zero_of_le (hfm b k)
     simp [h0]
   have epInProof_3 : ∀ b : Λ, (matrixInProof_106 m f (toFunElim_9 hrm (Sum.inr b))).SubringLamCondition 0 0 0 := by
@@ -223,11 +223,11 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
       _ ≤ sc.T ^ 6 * sc.T ^ 2 * sc.T := by gcongr
       _ = sc.T ^ 9 := by ring
       _ ≤ h := hh
-  have hq0Impl : ∀ b : Λ, artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) = 2 ^ e₀ := by
+  have hq0Impl : ∀ b : Λ, dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) = 2 ^ e₀ := by
     intro b
-    simp [artinLSeries_13, toFunElim_9]
+    simp [dyadicModulus, toFunElim_9]
   have logInProof_150 : ∀ b : Λ,
-      Real.log (artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) : ℝ) ≤ Θ := by
+      Real.log (dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) : ℝ) ≤ Θ := by
     intro b
     rw [hq0Impl b]
     push_cast
@@ -247,7 +247,7 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
       max_le (by linarith [mul_nonneg hcs0 hLogBound_42]) (by linarith [mul_nonneg hcs0 hLogBound_42])
     linarith
   have hQ : ∀ b : Λ, ∃ Q : ℕ, 0 < Q ∧
-      (artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) : ℝ) * sc.T ^ 10 ≤ Q ∧
+      (dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inr b)) : ℝ) * sc.T ^ 10 ≤ Q ∧
       max (3 * (sc.n : ℝ) * Real.log sc.Y) (((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T) ≤
         Real.log Q ∧ Real.log Q ≤ U := fun b =>
     BoxShearEstimates.logPos_26 (Nat.one_le_iff_ne_zero.2 (NeZero.ne _)) sc.tEqLeSelfPowLe
@@ -290,7 +290,7 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
           have h2 := mul_nonneg hErrBound (Real.sqrt_nonneg (Fintype.card (DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ) : ℝ))
           linarith
   let s' : mvPolynomialInProof_2 w sc h η (fun a => matrixInProof_106 m f (toFunElim_9 hrm (Sum.inl a)))
-      (fun a => artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inl a)))
+      (fun a => dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inl a)))
       ((matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E) + h / N) (Θ ^ 2) (o + sc.T ^ (-(19 / 20 : ℝ))) (2 * ε + ResidueFamilyEstimates.oneInProof sc 5) :=
     ⟨fun a => S.ζ (toFunElim_9 hrm (Sum.inl a)), fun a => S.good (toFunElim_9 hrm (Sum.inl a)),
       BoxShearEstimates.famZMod_12 (toFunElim_9 hrm) S.y, logHeightLeNum, valuationAlgebraMap_5⟩
@@ -299,13 +299,13 @@ theorem pushEqZero (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInProo
     funext a
     rcases a with k | i <;> rfl
   have hq : (fun a : DerivationParCondition m r Λ ⊕ MiddleShifts m r Λ =>
-      artinLSeries_13 m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inl a))) = fun _ => 2 ^ side := by
+      dyadicModulus m (fun s => if s = 0 then e₀ else side) (toFunElim_9 hrm (Sum.inl a))) = fun _ => 2 ^ side := by
     funext a
     rcases a with ⟨α, hk⟩ | ⟨α, h1, h2⟩
     · have h0 : (α.2 : ℕ) ≠ 0 := by omega
-      simp [artinLSeries_13, toFunElim_9, h0]
+      simp [dyadicModulus, toFunElim_9, h0]
     · have h0 : (α.2 : ℕ) ≠ 0 := by omega
-      simp [artinLSeries_13, toFunElim_9, h0]
+      simp [dyadicModulus, toFunElim_9, h0]
   exact ofApplyGt_2 hP hq s' hAEqLeTrans
 
 end ArtinLSeries.RampProfiles.SqrtRpowLeRpowOfExponentLeTheory

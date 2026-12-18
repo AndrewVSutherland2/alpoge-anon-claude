@@ -35,7 +35,7 @@ theorem existsToNNReal {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRe
 end PowLeRpowNatCastTheory
 
 
-theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C : ℝ, 1 ≤ C ∧ ∃ c : ℕ,
+theorem existsNeZeroUnpairPair (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C : ℝ, 1 ≤ C ∧ ∃ c : ℕ,
     ∀ (Θ B x : ℝ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (m r : ℕ) (G : Type) [Fintype G] [DecidableEq G]
       (κ : ℕ) (g : G × Fin κ → ℤ → ℕ) (ε₁ : ℝ) (q q' q₁ : ℕ) [NeZero q] [NeZero q'] [NeZero q₁] (unpairPair : ℕ)
       (D R o ε U δ : ℝ),

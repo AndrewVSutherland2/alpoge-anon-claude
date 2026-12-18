@@ -13,8 +13,8 @@ structure DualDualConditionExpansionData : Prop where
   spanBound_3 : NumberFieldHeightOneSpectrum_10
   form : NumberFieldTopFormModelCondition_4
   abelianSetting_2 : CharZeroPrimeCondition
-  cover : MatrixSiegelCondition_95
-  span : MatrixSiegelCondition_58
+  cover : ExistsChartInValuationSubring
+  span : TopFormInChartSpanOfWedges
   level : IntermediateFieldAlgebraicClosure_3
   factorialCondition_12 : FactorialCondition_4
   field : IntermediateFieldAlgebraicClosure_4
@@ -41,8 +41,8 @@ structure BirationalData : Prop where
   smooth : FactorialConditionRootAckCondition
   top : ArithmeticAbelianHeightsCondition_200
 
-theorem MatrixSiegelCondition_75.mono {M₀ : ℕ → ℕ} {C C' : ℕ → ℕ → ℝ} (h : MatrixSiegelCondition_75 M₀ C)
-    (le : ∀ g M, C g M ≤ C' g M) : MatrixSiegelCondition_75 M₀ C' :=
+theorem ThetaModelDegreeBelowThetaNullHeight.mono {M₀ : ℕ → ℕ} {C C' : ℕ → ℕ → ℝ} (h : ThetaModelDegreeBelowThetaNullHeight M₀ C)
+    (le : ∀ g M, C g M ≤ C' g M) : ThetaModelDegreeBelowThetaNullHeight M₀ C' :=
   fun g => ⟨(h g).1, fun M hM hd τ hτ L _ _ i y hy hζ hr F _ _ ρ hρ m hm hc => by
   obtain ⟨L₁, _, _, a, H⟩ := (h g).2 M hM hd τ hτ L i y hy hζ hr F ρ hρ m hm hc
   refine ⟨L₁, _, ‹_›, a, fun L' K' _ _ _ _ _ b hb => ?_⟩
@@ -56,9 +56,9 @@ theorem EventuallyFunctionFieldCondition.mono {C C' : ℕ → ℕ → ℕ → �
   obtain ⟨I, h₀, h₁, h₂⟩ := H L' K' b hb
   exact ⟨I, h₀, h₁, h₂.trans (add_le_add le_rfl (Nat.cast_le.2 (le _ _ _)))⟩
 
-theorem hyperbolicGtAck (K : DualDualConditionExpansionData) (S : BirationalData) {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeight.MatrixSiegelCondition_20 M₁ C₁)
+theorem hyperbolicGtAck (K : DualDualConditionExpansionData) (S : BirationalData) {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeight.HalfDimBoundWith M₁ C₁)
     {L : ℕ → ℕ} {N δ : ℕ → ℕ → ℕ} {b : ℕ → ℕ → ℝ} (hI : ArithmeticAbelianHeightsCondition_43 L N δ b)
-    (hA : ∀ (g M : ℕ) (hM : 0 < M), L g ∣ M → MatrixSiegelCondition_14 g M hM) {C₂ : ℕ → ℕ → ℕ}
+    (hA : ∀ (g M : ℕ) (hM : 0 < M), L g ∣ M → BaseAlgClosedInThetaField g M hM) {C₂ : ℕ → ℕ → ℕ}
     (hC : ∀ g M, Real.log (N g M * (δ g M)! ^ (6 * g) : ℕ) - Real.log ((2 * Real.pi) ^ g * √(b g M)) ≤ C₂ g M)
     {C : ℕ → ℕ → ℕ → ℕ} (le : ∀ g n d, rootAck M₁ (fun g => L g * L g) C₁ C₂ g n d ≤ C g n d) :
     IsNeronIsProperCondition ∧ EventuallyFunctionFieldCondition C ∧ NumberFieldAbelianVarietyCondition_7 C :=

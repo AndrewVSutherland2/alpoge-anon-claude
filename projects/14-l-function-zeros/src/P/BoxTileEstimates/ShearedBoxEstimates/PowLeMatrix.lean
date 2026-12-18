@@ -12,7 +12,7 @@ noncomputable section
 
 namespace ArtinLSeries.OnePointCoreTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory ArtinLSeries.BoxTileEstimates.IntegerPointFiber
 
 private theorem logIdentity_27 (w : ZeroFreeHalfPlane.PairMemDomUpperData) {m : ℕ} (D : BinaryForms.Data w.A.M m) (cs : Fin m → ℤ)
     (hg : ∀ v, D.g v = zMod_9 (cs v)) (hfin : ∀ v, w.A.IsFiniteStepGenerated (D.z v)) {T : ℝ}

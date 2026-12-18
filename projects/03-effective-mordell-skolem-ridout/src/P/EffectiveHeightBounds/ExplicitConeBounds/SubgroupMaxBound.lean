@@ -129,8 +129,8 @@ theorem constantZeroInProof_8 {B G G₁ G₂ G' M₀ M₂ : ℕ → ℕ} {M₁ :
     {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} (hB : Arithmetic.CardCondition_5 B) (hS : Arithmetic.EffectiveAlgebra.CharZeroIsAlgClosedCondition_21 G)
     (arithmeticInProof_372 : Arithmetic.EffectiveAlgebra.MatrixMvPolynomialCondition_5 G₂) (arithmeticEffectiveForm_62 : Arithmetic.CurveReduction.EffectiveFormImpl.ArithmeticConditionCondition_2 G₁)
     (hθ : ConeCondition_8 G' M₀) (h₁ : ArithmeticAbelianHeightsCondition_32 M₁ C₁) (h₂ : ConeCondition_4 M₂)
-    (hd : MatrixSiegelCondition_47) :
-    MatrixSiegelCondition_21 (arithmeticAbelianHeights_89 M₁ M₂ M₀)
+    (hd : ThetaConstDiagonalProduct) :
+    ThetaNullHeightBoundWith (arithmeticAbelianHeights_89 M₁ M₂ M₀)
       (arithmeticAbelianHeights_90 C₁ (arithmeticAbelianHeights_70 G' arithmeticAbelianHeights_31
         (subgroupMaxBound B G G₁ G₂))) :=
   constantZeroInProof_3 h₁ h₂ (hsizeValueConeCondition hB hS arithmeticInProof_372 arithmeticEffectiveForm_62 hθ) hd
@@ -164,7 +164,7 @@ theorem hsizeValueComputableGt (B : ℕ → ℕ) (hB : Computable B) (hC : Arith
     {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ} {M₂ : ℕ → ℕ} (computableInProof_153 : Computable₂ M₁)
     (hComputableGt_8 : Computable fun x : ℕ × ℕ × ℕ × ℕ => C₁ x.1 x.2.1 x.2.2.1 x.2.2.2)
     (computableInProof_151 : Computable M₂) (h₁ : ArithmeticAbelianHeightsCondition_32 M₁ C₁) (h₂ : ConeCondition_4 M₂)
-    (hd : MatrixSiegelCondition_47) : ComputableCondition_16 := by
+    (hd : ThetaConstDiagonalProduct) : ComputableCondition_16 := by
   obtain ⟨C, mvPolynomialBound, hS⟩ := computableConditionHRHunit B hB hC
   obtain ⟨F, cF, hF⟩ := valueMonic
   have h₈ := hsizeValue G' M₀ F C hθ hS hF finrankIdentityIntermediateField

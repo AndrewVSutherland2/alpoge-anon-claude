@@ -38,7 +38,7 @@ theorem matrixEqInl (v : Matrix ι κ R) (v' : Matrix ι κ' R) (U : κ ⊕ κ' 
 
 theorem unfoldUniv (v : Matrix ι κ R) (U V : κ → M.Sub Unit) :
     (isUnitGtElim v fun i => U i ⊔ V i) = isUnitGtElim v U ⊔ isUnitGtElim v V := by
-  simp only [isUnitGtElim, columnImage, Sub.subDirectSumSubmodules]
+  simp only [isUnitGtElim, columnImage, Sub.map_sup]
   exact Finset.sup_sup
 
 theorem columnImageBound (v : ι → R) (U : M.Sub Unit) : U.columnImage v ≤ U.pow ι := by

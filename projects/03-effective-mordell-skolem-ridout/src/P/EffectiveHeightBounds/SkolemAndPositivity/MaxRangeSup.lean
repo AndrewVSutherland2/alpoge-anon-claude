@@ -1,4 +1,4 @@
-import P.EffectiveHeightBounds.LinearRecurrences.Factorial
+import P.EffectiveHeightBounds.LinearRecurrences.LeadingCoeffDegreeBound
 
 noncomputable section
 
@@ -9,7 +9,7 @@ open Arithmetic.Roth.Subspace
 def rangeSup_11 (k b : ℕ) : ℕ :=
   (Finset.range (k + 1)).sup fun n => (Finset.range (k.factorial + 1)).sup fun d =>
     factorialInProof_115 d n (2 * n)
-      (factorialInProof_28 n (arithmeticRoth_19 n d (2 * (2 * b) * torsionBound d))) k
+      (factorialInProof_28 n (multRelationBound n d (2 * (2 * b) * torsionBound d))) k
       (2 * (2 * b) + 2 * (2 * b) * torsionBound d + 2)
 
 def maxRangeSup (B N : ℕ → ℕ → ℕ) (k H : ℕ) : ℕ :=
@@ -62,17 +62,17 @@ private theorem computableGtRange_6 {N : α → ℕ} {F : α → ℕ → ℕ} (h
   | succ m ih => rw [Finset.range_add_one, Finset.sup_insert, ← ih]
 
 private theorem computableGt_40 {d : α → ℕ} (hd : Computable d) :
-    Computable fun a => arithmeticRoth_29 (d a) := by
-  unfold arithmeticRoth_29
+    Computable fun a => rootOfUnityHeightDenom (d a) := by
+  unfold rootOfUnityHeightDenom
   exact computableGt_5 (computableGt_5 (.const 4) (computableGt_7 hd (.const 2)))
     (computableGt_7 (computableGt_6 (computableGt_7 (.const 2)
       (computableGt_6 hd (.const 2))) (.const 1)) (computableGt_6 hd (.const 1)))
 
 private theorem computableGt_34 {n d h : α → ℕ} (hn : Computable n)
     (hd : Computable d) (hh : Computable h) :
-    Computable fun a => arithmeticRoth_19 (n a) (d a) (h a) := by
+    Computable fun a => multRelationBound (n a) (d a) (h a) := by
   have hL := computableGt_40 hd
-  unfold arithmeticRoth_19
+  unfold multRelationBound
   exact computableGt_6 (computableGt_7 (computableGt_6 (computableGt_6 (computableGt_5
     (computableGt_5 hn hh) hL) (computableGt_5 (.const 2) hn)) (.const 2)) hn)
     (.const 1)
@@ -84,23 +84,23 @@ private theorem computableGt_36 {n b : α → ℕ} (hn : Computable n)
   exact computableGt_5 (computableGtFactorial_2 hn) (computableGt_7 (computableGt_6 hb (.const 1)) hn)
 
 private theorem computableGt_42 {s D : α → ℕ} (hs : Computable s) (hD : Computable D) :
-    Computable fun a => arithmeticRoth_8 (s a) (D a) := by
-  unfold arithmeticRoth_8
+    Computable fun a => penaltyExponent (s a) (D a) := by
+  unfold penaltyExponent
   exact computableGt_6 (computableGt_5 (computableGt_5 (.const 2) hs) hD) (.const 1)
 
 private theorem computableGt_51 {s D : α → ℕ} (hs : Computable s)
     (hD : Computable D) :
-    Computable fun a => arithmeticRoth_14 (s a) (D a) := by
-  unfold arithmeticRoth_14
+    Computable fun a => matrixEntryDegBound (s a) (D a) := by
+  unfold matrixEntryDegBound
   exact computableGt_5 (computableGt_6 (computableGt_5 hs (computableGt_6 (computableGt_6
     (computableGt_5 (computableGt_5 (.const 2) hs) hD) (computableGt_5 (.const 2) hD))
     (.const 1))) (.const 1)) (computableGt_6 hs (.const 1))
 
 private theorem computableGt_38 {s m D h : α → ℕ} (hs : Computable s) (hm : Computable m)
     (hD : Computable D) (hh : Computable h) :
-    Computable fun a => arithmeticRoth_17 (s a) (m a) (D a) (h a) := by
+    Computable fun a => matrixCoeffHeightBound (s a) (m a) (D a) (h a) := by
   have hT := computableGt_51 hs hD
-  unfold arithmeticRoth_17
+  unfold matrixCoeffHeightBound
   exact computableGt_5 hm (computableGt_6 (computableGt_6 (computableGt_5
     (computableGt_7 (computableGt_6 hm (.const 1)) hT)
     (computableGt_6 (computableGt_5 hT (computableGt_6 (computableGt_6 hh hD) (.const 1)))
@@ -119,14 +119,14 @@ private theorem computableTorsionBound {d : α → ℕ} (hd : Computable d) :
   exact computableGt_7 (computableGt_5 (.const 2) hd) (computableGt_6 hd (.const 1))
 
 private theorem computableGt_216 {E h n : α → ℕ} (hE : Computable E) (hh : Computable h)
-    (hn : Computable n) : Computable fun a => arithmeticRoth_67 (E a) (h a) (n a) := by
-  unfold arithmeticRoth_67
+    (hn : Computable n) : Computable fun a => evalHeightBound (E a) (h a) (n a) := by
+  unfold evalHeightBound
   exact computableGt_5 (computableGt_6 hE (.const 1))
     (computableGt_6 (computableGt_6 hh (computableGt_5 hE hn)) (.const 1))
 
 private theorem computableGt_152 {n H : α → ℕ} (hn : Computable n)
-    (hH : Computable H) : Computable fun a => arithmeticRoth_75 (n a) (H a) := by
-  unfold arithmeticRoth_75
+    (hH : Computable H) : Computable fun a => interpCoeffHeightBound (n a) (H a) := by
+  unfold interpCoeffHeightBound
   exact computableGt_5 (computableGt_6 hn (.const 1))
     (computableGt_6 (computableGt_6 (computableGt_6 hH
       (computableGt_5 (computableGt_6 hn (.const 1)) hn))
@@ -135,8 +135,8 @@ private theorem computableGt_152 {n H : α → ℕ} (hn : Computable n)
 
 private theorem computableGt_212 {s D E : α → ℕ} (hs : Computable s)
     (hD : Computable D) (hE : Computable E) :
-    Computable fun a => arithmeticRoth_80 (s a) (D a) (E a) := by
-  unfold arithmeticRoth_80
+    Computable fun a => leadingCoeffDegreeBound (s a) (D a) (E a) := by
+  unfold leadingCoeffDegreeBound
   exact computableGt_5 (computableGt_7 (computableGt_5 (.const 2) (computableGt_42 hs hD)) hs)
     (computableGt_5 (computableGt_6 (computableGt_51 hs hD) (.const 1)) hE)
 
@@ -157,7 +157,7 @@ private theorem computableGtFactorial_23 {d s m D E h : α → ℕ} (hd : Comput
 
 private theorem computableGtFactorial_28 : Computable fun q : ((ℕ × ℕ) × ℕ) × ℕ =>
     factorialInProof_115 q.2 q.1.2 (2 * q.1.2)
-      (factorialInProof_28 q.1.2 (arithmeticRoth_19 q.1.2 q.2 (2 * (2 * q.1.1.2) * torsionBound q.2)))
+      (factorialInProof_28 q.1.2 (multRelationBound q.1.2 q.2 (2 * (2 * q.1.1.2) * torsionBound q.2)))
       q.1.1.1 (2 * (2 * q.1.1.2) + 2 * (2 * q.1.1.2) * torsionBound q.2 + 2) := by
   have hk : Computable fun q : ((ℕ × ℕ) × ℕ) × ℕ => q.1.1.1 :=
     Computable.fst.comp (Computable.fst.comp .fst)
@@ -171,7 +171,7 @@ private theorem computableGtFactorial_28 : Computable fun q : ((ℕ × ℕ) × �
     computableGt_5 hb hT
   have h2n : Computable fun q : ((ℕ × ℕ) × ℕ) × ℕ => 2 * q.1.2 := computableGt_5 (.const 2) hn
   have hD : Computable fun q : ((ℕ × ℕ) × ℕ) × ℕ =>
-      factorialInProof_28 q.1.2 (arithmeticRoth_19 q.1.2 q.2 (2 * (2 * q.1.1.2) * torsionBound q.2)) :=
+      factorialInProof_28 q.1.2 (multRelationBound q.1.2 q.2 (2 * (2 * q.1.1.2) * torsionBound q.2)) :=
     computableGt_36 hn (computableGt_34 hn hd hbT)
   have hh : Computable fun q : ((ℕ × ℕ) × ℕ) × ℕ =>
       2 * (2 * q.1.1.2) + 2 * (2 * q.1.1.2) * torsionBound q.2 + 2 :=
@@ -181,18 +181,18 @@ private theorem computableGtFactorial_28 : Computable fun q : ((ℕ × ℕ) × �
 private theorem computableRangeSup_2 : Computable₂ rangeSup_11 := by
   have hinImpl : Computable fun q : (ℕ × ℕ) × ℕ => (Finset.range (q.1.1.factorial + 1)).sup fun d =>
       factorialInProof_115 d q.2 (2 * q.2)
-        (factorialInProof_28 q.2 (arithmeticRoth_19 q.2 d (2 * (2 * q.1.2) * torsionBound d))) q.1.1
+        (factorialInProof_28 q.2 (multRelationBound q.2 d (2 * (2 * q.1.2) * torsionBound d))) q.1.1
         (2 * (2 * q.1.2) + 2 * (2 * q.1.2) * torsionBound d + 2) :=
     computableGtRange_6 (N := fun q : (ℕ × ℕ) × ℕ => q.1.1.factorial + 1)
       (F := fun q d => factorialInProof_115 d q.2 (2 * q.2)
-        (factorialInProof_28 q.2 (arithmeticRoth_19 q.2 d (2 * (2 * q.1.2) * torsionBound d))) q.1.1
+        (factorialInProof_28 q.2 (multRelationBound q.2 d (2 * (2 * q.1.2) * torsionBound d))) q.1.1
         (2 * (2 * q.1.2) + 2 * (2 * q.1.2) * torsionBound d + 2))
       (computableGt_6 (computableGtFactorial_2 (Computable.fst.comp .fst)) (.const 1))
       computableGtFactorial_28
   exact computableGtRange_6 (N := fun p : ℕ × ℕ => p.1 + 1)
     (F := fun p n => (Finset.range (p.1.factorial + 1)).sup fun d =>
       factorialInProof_115 d n (2 * n)
-        (factorialInProof_28 n (arithmeticRoth_19 n d (2 * (2 * p.2) * torsionBound d))) p.1
+        (factorialInProof_28 n (multRelationBound n d (2 * (2 * p.2) * torsionBound d))) p.1
         (2 * (2 * p.2) + 2 * (2 * p.2) * torsionBound d + 2))
     (computableGt_6 .fst (.const 1)) hinImpl
 

@@ -23,7 +23,7 @@ variable {e} {A B : N.toSubmoduleSystem.Sub ι} {A' B' : N'.toSubmoduleSystem.Su
 
 theorem zModIff (h : e.SubInfinitePlaceBasicTagCases A A') : A' ∈ N'.L ι := h.2 ▸ (e.e ι ⟨A, h.1⟩).2
 
-theorem isomorphicImpl (h : e.SubInfinitePlaceBasicTagCases A A') (h' : e.SubInfinitePlaceBasicTagCases A B') : A' = B' := h.2.symm.trans h'.2
+theorem right_unique (h : e.SubInfinitePlaceBasicTagCases A A') (h' : e.SubInfinitePlaceBasicTagCases A B') : A' = B' := h.2.symm.trans h'.2
 
 theorem rel (hA : e.SubInfinitePlaceBasicTagCases A A') (hB : e.SubInfinitePlaceBasicTagCases B B') : N'.rel A' B' = N.rel A B := by
   rw [← hA.2, ← hB.2, e.rel]
@@ -52,7 +52,7 @@ theorem map {t : Matrix κ ι R} (ht : ValuationSubringFintyCondition t) (hA : e
   have h := (N.map_mem' t s hs).1 A hA.1
   exact ⟨h, by rw [← hA.2]; exact e.map t ⟨A, hA.1⟩ h ht⟩
 
-theorem subDirectSumSubmodules (t : Matrix κ ι R) (hA : e.SubInfinitePlaceBasicTagCases A A') (hC : e.SubInfinitePlaceBasicTagCases C C') :
+theorem map_sup (t : Matrix κ ι R) (hA : e.SubInfinitePlaceBasicTagCases A A') (hC : e.SubInfinitePlaceBasicTagCases C C') :
     e.SubInfinitePlaceBasicTagCases (A.map t ⊔ C) (A'.map t ⊔ C') := by
   classical
   simpa only [directSumIdentity, Sub.matrixEqS] using (hA.directSumSubmodules hC).map (matrixFromCols t)
@@ -65,7 +65,7 @@ theorem unfoldUniv (v : Matrix ι κ R) {U : κ → N.toSubmoduleSystem.Sub Unit
   | empty => simpa only [Finset.sup_empty, bot_sup_eq] using hA
   | insert i s _ ih =>
     rw [Finset.sup_insert, Finset.sup_insert, sup_assoc, sup_assoc]
-    exact (hU i).subDirectSumSubmodules _ ih
+    exact (hU i).map_sup _ ih
 
 theorem shift (s : ℝ) (hA : e.SubInfinitePlaceBasicTagCases A A') :
     e.SubInfinitePlaceBasicTagCases (N.shift s ι ⟨A, hA.1⟩).1 (N'.shift s ι ⟨A', hA.zModIff⟩).1 := by

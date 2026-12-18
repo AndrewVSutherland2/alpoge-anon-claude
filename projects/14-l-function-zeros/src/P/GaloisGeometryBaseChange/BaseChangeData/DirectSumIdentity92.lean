@@ -16,7 +16,7 @@ namespace IsoMapSumProdDistribTheory
 
 theorem directSumIdentity_9 {R : Type} [CommRing R] {M : SubmoduleSystem.{0} R} {ι : Type} [Fintype ι] [DecidableEq ι]
     (A B : M.Sub ι) : (A.directSum B).map (Matrix.fromCols (1 : Matrix ι ι R) 1) = A ⊔ B := by
-  rw [DepCondition.directSumEqMatrix, SubmoduleSystem.Sub.subDirectSumSubmodules, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.hIdentity, Matrix.fromCols_mul_fromRows,
+  rw [DepCondition.directSumEqMatrix, SubmoduleSystem.Sub.map_sup, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.hIdentity, Matrix.fromCols_mul_fromRows,
     Matrix.fromCols_mul_fromRows]
   simp
 

@@ -67,7 +67,7 @@ private lemma siegelMatrix_2 : SiegelImpl (I • (1 : Matrix (Fin g) (Fin g) ℂ
   rw [this]
   exact PosDef.one
 
-theorem siegelMatrixExpIdentity : MatrixIsSymmCondition_6 := by
+theorem thetaMultiplierSq_translation : MatrixIsSymmCondition_6 := by
   intro g B _
   refine ⟨I • 1, siegelMatrix_2, 1, ?_, ?_⟩
   · intro z

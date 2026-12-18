@@ -37,7 +37,7 @@ theorem mulLePow_128 {b b' c L h H d r : ℝ} (hb' : 0 ≤ b') (hb1 : b' < 1)
     _ ≤ r * (r ^ 2 + |c|) := mul_le_mul_of_nonneg_left h5 (by linarith)
 
 theorem notFixMax_2 (fix : NumberFieldFinrankCondition_249) (evalEqFderiv : ElimCondition_2) (fixInProof_4 : IsSquareDenCondition)
-    (aevalIdentity_12 : NumberFieldFinrankCondition_69) (finSuccEquivGtScalarColumnImage : ComputableMvPolynomialCondition) (isHomogeneousEqPow_4 : NumberFieldIsSquareCondition) {a b B : ℝ} (hb : b < 1) :
+    (aevalIdentity_12 : NumberFieldFinrankCondition_69) (argumentInProof_177 : ComputableMvPolynomialCondition) (isHomogeneousEqPow_4 : NumberFieldIsSquareCondition) {a b B : ℝ} (hb : b < 1) :
     ¬ NumberFieldFinrankCondition_49 2 2 a b B := by
   intro hF
   obtain ⟨c, hc⟩ := fix 1 2 (X ^ 6 - 2) 6 a b B (by norm_num) evalEqFderiv.1 hF
@@ -65,7 +65,7 @@ theorem notFixMax_2 (fix : NumberFieldFinrankCondition_249) (evalEqFderiv : Elim
       max b 0 * Real.log |(NumberField.discr F : ℝ)| := mul_le_mul_of_nonneg_right hbbImpl hL
   simp only [Nat.cast_one, one_mul] at key
   rcases (by omega : finrank ℚ F = 1 ∨ finrank ℚ F = 2) with hd | hd
-  · have hD := finSuccEquivGtScalarColumnImage F θ hgen
+  · have hD := argumentInProof_177 F θ hgen
     rw [hd] at hD hh
     have hD' : Real.log |(NumberField.discr F : ℝ)| ≤ 1 := by
       have h' := hD
@@ -86,7 +86,7 @@ theorem notFixMax_2 (fix : NumberFieldFinrankCondition_249) (evalEqFderiv : Elim
     nlinarith
 
 theorem notFixMax (fix : NumberFieldFinrankCondition_249) (evalEqFderiv : ElimCondition_2) (fixInProof_4 : IsSquareDenCondition)
-    (aevalIdentity_12 : NumberFieldFinrankCondition_69) (finSuccEquivGtScalarColumnImage : ComputableMvPolynomialCondition) {a b B : ℝ} (hb : b < 1) (r : ℕ) (hr : 2 ≤ r) :
+    (aevalIdentity_12 : NumberFieldFinrankCondition_69) (argumentInProof_177 : ComputableMvPolynomialCondition) {a b B : ℝ} (hb : b < 1) (r : ℕ) (hr : 2 ≤ r) :
     ¬ NumberFieldFinrankCondition_49 (2 * r - 1) r a b B := by
   intro hF
   have he : 2 * r - 1 = (2 * r - 2) + 1 := by omega
@@ -112,13 +112,13 @@ theorem notFixMax (fix : NumberFieldFinrankCondition_249) (evalEqFderiv : ElimCo
   have hM' : (r : ℝ) * ((r : ℝ) ^ 2 + |c|) + 1 ≤ (1 - max b 0) * logHeight₁ z := by
     rw [div_le_iff₀ hpos] at hM; linarith
   have := mulLePow_128 hMaxEqLeMaxRight hMaxEqMaxLt_4 hbbImpl (logNonneg_92 F)
-    (finSuccEquivGtScalarColumnImage F θ hgen) (by exact_mod_cast hd1Impl) (by exact_mod_cast hdegImpl) (by exact_mod_cast hr)
+    (argumentInProof_177 F θ hgen) (by exact_mod_cast hd1Impl) (by exact_mod_cast hdegImpl) (by exact_mod_cast hr)
     (zero_le_logHeight₁ θ) key hh (zero_le_logHeight₁ z)
   linarith
 
 theorem fixAevalIdentity : ElimConditionCondition_2 := by
-  intro fix evalEqFderiv fixInProof_4 aevalIdentity_12 finSuccEquivGtScalarColumnImage isHomogeneousEqPow_4 b hb a B
-  exact ⟨notFixMax_2 fix evalEqFderiv fixInProof_4 aevalIdentity_12 finSuccEquivGtScalarColumnImage isHomogeneousEqPow_4 hb,
-    fun r hr => notFixMax fix evalEqFderiv fixInProof_4 aevalIdentity_12 finSuccEquivGtScalarColumnImage hb r hr⟩
+  intro fix evalEqFderiv fixInProof_4 aevalIdentity_12 argumentInProof_177 isHomogeneousEqPow_4 b hb a B
+  exact ⟨notFixMax_2 fix evalEqFderiv fixInProof_4 aevalIdentity_12 argumentInProof_177 isHomogeneousEqPow_4 hb,
+    fun r hr => notFixMax fix evalEqFderiv fixInProof_4 aevalIdentity_12 argumentInProof_177 hb r hr⟩
 
 end Arithmetic.MilnorWood.SharpnessExamples

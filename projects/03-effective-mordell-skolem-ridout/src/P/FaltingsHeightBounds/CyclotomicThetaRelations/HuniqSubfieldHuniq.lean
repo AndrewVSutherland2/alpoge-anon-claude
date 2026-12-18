@@ -140,7 +140,7 @@ private theorem coeffNeLam {ι : Type}
 end Descent
 
 theorem lamMvPolynomial_3 (h : MvPolynomialMonomialCondition_2 g M) :
-    MatrixSiegelCondition_106 g M := by
+    ThetaJacobianIdentityCyclotomic g M := by
   intro hM τ _ I b A B d e hA hB hidImpl z hz _
   obtain ⟨ι, ℓ, hℓ, hiff⟩ := h hM I b
   let lam : (MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ ×
@@ -307,7 +307,7 @@ theorem huniqSubfield : ArithmeticAbelianHeightsCondition_265 := by
     simp only [D, Y, mvPolynomialInProof_434, map_mul, map_pow, eval_X, elimFderivSingle, Sum.elim_inl, elimInProof_14,
       Sum.elim_inr]
     ring
-  have hMatrixIff : MatrixSiegelCondition_77 M I b A B ↔ ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
+  have hMatrixIff : ThetaJacobianPolyIdentity M I b A B ↔ ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
       ∀ z : Fin g → ℂ, eval (elimFderivSingle M τ z) (mvPolynomialInProof_1056 (A, B)) = 0 := by
     refine forall_congr' fun τ => forall_congr' fun _ => forall_congr' fun z => ?_
     have hz := heval τ z
@@ -340,7 +340,7 @@ theorem huniqSubfield : ArithmeticAbelianHeightsCondition_265 := by
 
 theorem huniqSubfieldHuniq (hexpImpl : MvPolynomialMatrixCondition_3 g M)
     (submoduleSpanInProof_52 : MatrixMatrixElimCondition g M) (huniq : MatrixIsSymmCondition_3 g) :
-    MatrixSiegelCondition_106 g M :=
+    ThetaJacobianIdentityCyclotomic g M :=
   lamMvPolynomial_3 (huniqSubfield g M hexpImpl submoduleSpanInProof_52 huniq)
 
 end Arithmetic.AbelianHeights

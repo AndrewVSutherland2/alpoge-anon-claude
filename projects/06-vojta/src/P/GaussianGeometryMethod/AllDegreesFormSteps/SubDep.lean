@@ -230,7 +230,7 @@ theorem depForAllData_2 {m : ℕ} (hadm : ∀ v, a.IntegralIdentityLogCondition 
     (fun _ hb => depInProof_100 hadm hb) hx
 
 theorem atomEqElim {m : ℕ} (hz : c T.o = 0) (finsuppSingle_53 : ∀ v ∈ T.small, ExpLogCondition_2 K a.q a.PrimrecConstCondition (c v)) :
-    ∀ (o : Option T.V) (b : E.AtomRulesTheory.Atom T), E.AtomRulesTheory.Atom.SubringLamCondition T m b → E.AtomRulesTheory.Atom.relativeInequalityAt_2 T o b →
+    ∀ (o : Option T.V) (b : E.AtomRulesTheory.Atom T), E.AtomRulesTheory.Atom.SubringLamCondition T m b → E.AtomRulesTheory.Atom.MatchesPoint T o b →
       (depInProof_129 c b).y = elimInProof_102 c o ∨ ((depInProof_129 c b).y = 0 ∧ (depInProof_129 c b).s ≤ (depInProof_129 c b).t) ∨
         (elimInProof_102 c o = 0 ∧ ExpLogCondition_2 K a.q a.PrimrecConstCondition (depInProof_129 c b).y)
   | none, _, hb, hf => Or.inr (Or.inr ⟨rfl, finsuppSingle_53 _ (hb.2.2.2 hf)⟩)

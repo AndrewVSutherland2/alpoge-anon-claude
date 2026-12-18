@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.HkOneLeCast
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField
 
 namespace OneMonomialZeroTheory
@@ -248,4 +248,4 @@ theorem powPosCastPos_4 (hH : PrimeSubmoduleCondition) (hΦ : PrimeRestrictSuppo
 
 theorem phiInProof_3 : ArithmeticCondition_230 := fun hH hΦ hB _ hP hR => powPosCastPos_4 hH hΦ hB hP hR
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

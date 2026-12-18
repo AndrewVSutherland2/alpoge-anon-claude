@@ -30,8 +30,8 @@ theorem matrixInProof_478 (η : ℝ) (r : ℕ) (k₀ : ℤ) : (matrixInProof_481
 
 theorem matrixUnfold_2 {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hk : k₀ ≤ 0) (hr : 1 ≤ r) (hη : 0 < η)
     (x : SubringOrderExponentTestData Φ β r) (j : ℕ) (k : ℤ) : matrixInProof_93 (β := β) h η k₀ x j k ≤ matrixInProof_481 η r k₀ j k := by
-  have hρ : (0 : ℝ≥0) < (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) := by
-    have : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+  have hρ : (0 : ℝ≥0) < (interpDenominator β r : ℝ≥0) := by
+    have : 1 ≤ interpDenominator β r := by unfold interpDenominator; omega
     exact_mod_cast this
   set ω := RampProfiles.logbPrimeSmul r η k₀ (x.1.2 : ℕ) with hω
   have pEqZero_2 : ∀ i j k, r ≤ j → RampProfiles.subringIdentity r i j k = 0 := by
@@ -85,9 +85,9 @@ theorem matrixUnfold_2 {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hk : 
       · exact bot_le
     calc ((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ ω j k + countablePolynomial h η β r k₀ ω j k
         ≤ ((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) * 1 + 2 * r := add_le_add (mul_le_mul_of_nonneg_left hb (by positivity)) hc
-      _ ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) := by
+      _ ≤ (interpDenominator β r : ℝ≥0) := by
         rw [mul_one]
-        have : stepCount β r - (x.2 : ℕ) + 2 * r ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+        have : stepCount β r - (x.2 : ℕ) + 2 * r ≤ interpDenominator β r := by unfold interpDenominator; omega
         exact_mod_cast this
   · have h0 : ω j k = 0 := hValueNeZero_18 (by by_contra hc; push Not at hc; exact hw ⟨hc.1, hc.2⟩)
     have hb : matrixInProof_86 h η β r k₀ ω j k = 0 := by

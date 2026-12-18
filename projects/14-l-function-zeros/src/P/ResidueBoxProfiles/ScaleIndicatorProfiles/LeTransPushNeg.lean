@@ -19,10 +19,10 @@ inductive BoxAPosCases (G : Set W.M.F) : W.M.F → Prop
   | pt {x : W.M.F} : x ∈ G → BoxAPosCases G x
   | box {x y : W.M.F} : BoxAPosCases G x → BoxAPosCases G y → BoxAPosCases G (x ⊞₂ y)
 
-def ArtinLSeriesCondition_9 {r : ℕ} (I : Set ℝ) (t : FinSignTypeAttributeData r) : Prop := ∀ i j μ, μ ∉ I → t i j μ = 0
+def SupportedIn {r : ℕ} (I : Set ℝ) (t : FinSignTypeAttributeData r) : Prop := ∀ i j μ, μ ∉ I → t i j μ = 0
 
 def coneRev_4 {r : ℕ} (S : PrimePowerFiltrationSystem D) (n : ℕ) (Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)) (I : Set ℝ) : Set W.M.F :=
-  {x | ∃ (t : FinSignTypeAttributeData r) (u : SpecAlgebraicClosureCarrier), MeasurableConditionCondition n t ∧ ArtinLSeriesCondition_9 I t ∧ x = coneRev S n t Z u}
+  {x | ∃ (t : FinSignTypeAttributeData r) (u : SpecAlgebraicClosureCarrier), MeasurableConditionCondition n t ∧ SupportedIn I t ∧ x = coneRev S n t Z u}
 
 structure PolynomialAPosMeasurableCondition (p n : ℕ) where
   a : ℝ≥0
@@ -41,15 +41,15 @@ structure PolynomialAPosMeasurableCondition (p n : ℕ) where
   hLoStrictBound_2 : ∀ j μ, c j μ ≠ 0 → lo < μ ∧ μ ∈ windowRange p
   hAddBound_12 : ∀ j μ, b j μ + c (j + 1) μ ≤ c j μ
 
-def artinLSeries_5 (a : ℝ) : Set ℝ := {μ | 0.76 * a ≤ μ}
+def tailSet (a : ℝ) : Set ℝ := {μ | 0.76 * a ≤ μ}
 
 def toFunInvFun_3 (a : ℝ) (b : ℕ → ℝ → ℝ≥0) (j : ℕ) (μ : ℝ) : ℝ :=
   max 0 (6 * min (a * b j μ) μ - 3 * a * b j μ - 2 * μ)
 
 def indicatorMatrixZMod (r : ℕ) (a : ℝ) (b c : ℕ → ℝ → ℝ≥0) : FinSignTypeAttributeData r := fun i j =>
-  (artinLSeries_5 a).indicator fun μ => (3 * a * ((c j μ : ℝ) + r * (b j μ : ℝ) / 2) + toFunInvFun_3 a b j μ * matrixZMod r i).toNNReal
+  (tailSet a).indicator fun μ => (3 * a * ((c j μ : ℝ) + r * (b j μ : ℝ) / 2) + toFunInvFun_3 a b j μ * matrixZMod r i).toNNReal
 
-def depInProof_20 (a : ℝ) (B : Set ℝ) (e : ℕ) : Set ℝ := (B \ artinLSeries_5 a) ∩ {μ | |a - e * μ| < μ / 3}
+def depInProof_20 (a : ℝ) (B : Set ℝ) (e : ℕ) : Set ℝ := (B \ tailSet a) ∩ {μ | |a - e * μ| < μ / 3}
 
 def continuousLinearMapProj_3 (a : ℝ) (e : ℕ) (μ : ℝ) : ℝ := max 0 (μ - 3 * |a - e * μ|)
 
@@ -59,19 +59,19 @@ def depIndicator (r : ℕ) (a : ℝ) (c : ℕ → ℝ → ℝ≥0) (polynomialIn
 
 def rangeFilter_14 (a lo : ℝ) : Finset ℕ := (Finset.range (⌊3 * a / lo⌋₊ + 1)).filter Odd
 
-def rangeFilterDep (a lo : ℝ) (B : Set ℝ) : Set ℝ := (artinLSeries_5 a ∪ ⋃ e ∈ rangeFilter_14 a lo, depInProof_20 a B e)ᶜ
+def rangeFilterDep (a lo : ℝ) (B : Set ℝ) : Set ℝ := (tailSet a ∪ ⋃ e ∈ rangeFilter_14 a lo, depInProof_20 a B e)ᶜ
 
 def indicatorToNNReal_2 (r : ℕ) (a lo : ℝ) (b c : ℕ → ℝ → ℝ≥0) (B : Set ℝ) : FinSignTypeAttributeData r := fun _ j =>
   (rangeFilterDep a lo B).indicator fun μ => (3 * a * ((c j μ : ℝ) + r * (b j μ : ℝ) / 2)).toNNReal
 
 open Classical in
 def MeasurableSetPolynomialCondition {n : ℕ} (L : PolynomialAPosMeasurableCondition p n) (B : Set ℝ) : Prop :=
-  MeasurableSet B ∧ ∀ j μ, μ ∉ artinLSeries_5 L.a → L.b j μ = if j < L.polynomialInProof_4 ∧ μ ∈ B then 1 else 0
+  MeasurableSet B ∧ ∀ j μ, μ ∉ tailSet L.a → L.b j μ = if j < L.polynomialInProof_4 ∧ μ ∈ B then 1 else 0
 
 def coneRevIdealInclusion (S : PrimePowerFiltrationSystem D) {n : ℕ} (L : PolynomialAPosMeasurableCondition p n) (r : ℕ) (N : Finset (OnePoint (ZMod p)))
     (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (y : OnePoint (ZMod p) → W.M.F) (Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n))
     (s : SpecAlgebraicClosureCarrier) : W.M.F :=
-  fibZMod p N (fun v => coneRev S n (L.a • artinLSeries_2 r L.b L.c) Z (ℓ v) ⊞₂ y v) (s.idealInclusion p)
+  fibZMod p N (fun v => coneRev S n (L.a • affineProfile r L.b L.c) Z (ℓ v) ⊞₂ y v) (s.idealInclusion p)
 
 def leTransPushNeg (p r n : ℕ) : ℝ := (r + 1) * r ^ 2 * n * Real.log p
 

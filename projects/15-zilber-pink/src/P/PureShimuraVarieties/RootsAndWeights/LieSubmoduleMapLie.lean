@@ -60,14 +60,14 @@ theorem sig {ν : 𝔤} (h : aevalEqU ν = ⊤) : ∃ σ : 𝔤 →ₗ⁅ℂ⁆ 
     · exact add_mem (Submodule.smul_mem _ _ (Submodule.mem_iSup_of_mem j ((e j y).2 m))) (Submodule.mem_iSup_of_mem j ((e j y).2 m))
     · simp [zpow_add₀, _root_.zpow_mul]
   · exact (t _ _ rfl y (l _ ((e k y).1 m))).trans (by simp [_root_.zpow_mul])
-theorem subMembership_14 (minpolyIdentity : CharZeroCardCondition) (injectiveScalarColumnImage : LieRingLieAlgebraCondition_3) {N} (h : AevalIffSymPosSingleDotProductData b.A N) {d : ℂ} (d0 : d ≠ 0) (detBound : ∀ x x' p q, CanonicalHeightsSubMembership b x p → CanonicalHeightsSubMembership b x' q →
+theorem subMembership_14 (minpolyIdentity : CharZeroCardCondition) (argumentInProof_180 : LieRingLieAlgebraCondition_3) {N} (h : AevalIffSymPosSingleDotProductData b.A N) {d : ℂ} (d0 : d ≠ 0) (detBound : ∀ x x' p q, CanonicalHeightsSubMembership b x p → CanonicalHeightsSubMembership b x' q →
     killingForm ℂ 𝔤 x x' = N p q * d) (R : KillingFormToSubmoduleCondition H 𝔲) (D : SubmoduleCondition_10 𝔥 𝓜) (t : ∀ ν ∈ 𝓜, ∃ x : H, ∃ q, x.1 = ν ∧ CanonicalHeightsSubMembership b x q ∧ TwoNegCondition_2 b.A q)
     (m : μ ∈ 𝓜) (c : ∀ z : 𝔲, ⁅μ, ⁅μ, ⁅μ, z⁆⁆⁆ = ⁅μ, z⁆) (I : LieIdeal ℂ 𝔲) (a : y ∈ I) (a' : μ - y ∈ Iᶜ) (y0Impl : y ≠ 0) :
     ∃ n : ℚ, killingForm ℂ 𝔤 μ y = n * d ∧ 1 / 2 ≤ n ∧ (n ≤ 1 → ∀ z ∈ LieSubmodule.lieSpan ℂ 𝔲 {y}, ∃ h ∈ 𝔥, h - z ∈ Iᶜ) := by
   have := isKillingInProof_2 (I := I)
   obtain ⟨π, p1, p2⟩ := continuousLinearMapProj I
-  have D' := (injectiveScalarColumnImage 𝔲 𝔥 𝓜 D).2.2 I π p2
-  obtain ⟨_, r', -⟩ := injectiveScalarColumnImage I _ _ D'
+  have D' := (argumentInProof_180 𝔲 𝔥 𝓜 D).2.2 I π p2
+  obtain ⟨_, r', -⟩ := argumentInProof_180 I _ _ D'
   obtain rfl : y = π μ := sub_eq_zero.1 (disjointCen (sub_mem a (π μ).2) (by simpa using sub_mem (p1 μ) a'))
   have ac : ∀ (x : 𝔲) (z : I), ⁅x, z.1⁆ = ⁅(π x).1, z.1⁆ := fun x z => sub_eq_zero.1 ((sub_lie _ _ _).symm.trans
     ((lie_skew _ _).symm.trans (neg_eq_zero.2 (comapIffValuation_2 z.2 (p1 x)))))
@@ -109,11 +109,11 @@ theorem subMembership_14 (minpolyIdentity : CharZeroCardCondition) (injectiveSca
     (gen (𝔥 := (𝔥.map π).comap π) c' (fun z k => (s _ (s' z k)).2 l) z k).imp fun g o => ⟨o.1, ?_⟩⟩
   simpa [show π g = π z from o.2] using p1 (g - z)
 
-theorem minpolyIdentityGenIdentity (coeffIffRange : IsOfFinAddOrderLinearIndependent) (addBoundMinpolyIdentity : SubSubalgebraCondition_2) : LieMatrixConditionCondition := fun _ injectiveScalarColumnImage _ matrixEqAeval minpolyIdentity 𝔤 _ _ _ _ H r b 𝔲 𝔥 𝓜 _ D R _ hM nb ih => by
+theorem minpolyIdentityGenIdentity (coeffIffRange : IsOfFinAddOrderLinearIndependent) (addBoundMinpolyIdentity : SubSubalgebraCondition_2) : LieMatrixConditionCondition := fun _ argumentInProof_180 _ matrixEqAeval minpolyIdentity 𝔤 _ _ _ _ H r b 𝔲 𝔥 𝓜 _ D R _ hM nb ih => by
   have genIdentity : ∀ I : LieIdeal ℂ 𝔲, (∀ μ ∈ 𝓜, μ ∈ I) → I = ⊤ := fun I k => eq_top_iff.2 (D.gen.ge.trans (LieSubmodule.lieSpan_le.2 k))
   obtain z | ⟨μ₀, m₀, n₀⟩ : (∀ μ ∈ 𝓜, μ = 0) ∨ ∃ μ ∈ 𝓜, μ ≠ 0 := by grind
   · exact .inr fun a _ x m => by rw [show x = 0 from congrArg Subtype.val ((genIdentity ⊥ z).ge (LieSubmodule.mem_top ⟨x, m⟩) :), zero_lie]
-  obtain ⟨_, r', -⟩ := injectiveScalarColumnImage 𝔲 𝔥 𝓜 D
+  obtain ⟨_, r', -⟩ := argumentInProof_180 𝔲 𝔥 𝓜 D
   obtain ⟨J, _, B, w, W⟩ := existsBasisSubmodule b
   choose p p1 p2 using fun x : 𝓜 => castInProof_2.min (b' := b) (f := LieHom.id) (z := ⟨x.1, (hM _ x.2).1⟩) (fun _ _ => id) (fun _ => rfl)
     (hM _ x.2).2
@@ -129,7 +129,7 @@ theorem minpolyIdentityGenIdentity (coeffIffRange : IsOfFinAddOrderLinearIndepen
   have T := idealSpan_4 ty'
   obtain ⟨N, h⟩ := existsPosNeIff (isCartanSubalgebraIsAddTorsionFree b) T.1
   obtain ⟨d, d0, detBound⟩ := killingFormEqMul h (T.2.1.choose 0)
-  have s := fun μ m y => subMembership_14 (y := y) minpolyIdentity injectiveScalarColumnImage h d0 detBound R D (fun ν l => ⟨_, _, rfl, p1 ⟨ν, l⟩, p2 _⟩) m (c μ m)
+  have s := fun μ m y => subMembership_14 (y := y) minpolyIdentity argumentInProof_180 h d0 detBound R D (fun ν l => ⟨_, _, rfl, p1 ⟨ν, l⟩, p2 _⟩) m (c μ m)
   have no : ¬ ∃ y ϖ, b.A *ᵥ y = (2 : ℤ) • ϖ ∧ y ⬝ᵥ ϖ = 2 := fun ⟨y, ϖ, e, e'⟩ => by
     have u := h.rtImpl y ϖ
     rw [e, e', map_smul, LinearMap.smul_apply, two_smul] at u

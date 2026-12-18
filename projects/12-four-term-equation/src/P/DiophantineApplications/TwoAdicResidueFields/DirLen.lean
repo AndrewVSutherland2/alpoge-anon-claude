@@ -113,7 +113,7 @@ theorem lenIdentity (C : Complex 2 K F D base algebraMapIff) {z z' : C.V} {d : (
     rw [map_inv₀, logInvEq (t0 _ _), (C.S z').size] at h2
     rw [max_eq_right h.le, max_eq_right (by linarith), if_pos h, eg, etaleLam]; push_cast; ring
 
-theorem relativeInequalityAt_15 (C : Complex 2 K F D base algebraMapIff) {z : C.V} {g t : F} (k : ℕ) (hg0 : g ≠ 0) (ht0Impl : t ≠ 0)
+theorem dirOrderDefect_eq_zero_of_max (C : Complex 2 K F D base algebraMapIff) {z : C.V} {g t : F} (k : ℕ) (hg0 : g ≠ 0) (ht0Impl : t ≠ 0)
     (hmax : ∀ z', existsMatrixTrace (C.S z') g t k ≤ existsMatrixTrace (C.S z) g t k)
     (hflatImpl : ∀ z : C.V, ¬ ValuationCondition_21 C t z → logLeNatAbs ((C.S z).finsuppStrictBound t) = 0 → ∀ d, primrecSucc ((C.S z).w d t) = 0)
     (hz : ¬ ValuationCondition_21 C t z) (hb : g ∈ base ∧ t ∈ base) (hT : ∀ δ, g ∈ algebraMapIff δ ∧ t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ)
@@ -207,7 +207,7 @@ theorem isLocallyConstantInProof [IsUltrametricDist K] [IsAlgClosed K] (C : Comp
       have ny : ¬ ValuationCondition_21 C t y := fun h => by have := hV y h; linarith
       have hmax : ∀ z', existsMatrixTrace (C.S z') g t k ≤ existsMatrixTrace (C.S y) g t k := fun z' => ih ▸ hz z'
       obtain ⟨len, -, e⟩ := lenIdentity C he k hg0 ht0Impl (hT _) (hflatImpl y ny)
-      rw [e, relativeInequalityAt_15 C k hg0 ht0Impl hmax hflatImpl ny hb hT hgl d, ih]; simp
+      rw [e, dirOrderDefect_eq_zero_of_max C k hg0 ht0Impl hmax hflatImpl ny hb hT hgl d, ih]; simp
   have := key x (relationGtEdge C _ _)
   have := hV x hx
   linarith

@@ -17,9 +17,9 @@ namespace CardPreimageMkSelfEquivSigmaOrbitsTheory
 variable {G : Type*} [Group G] [Fintype G]
 
 theorem cardEqSum_14 (S : Subgroup G) (g : G) :
-    (Nat.card S : ℂ) * artinLSeries_3 S 1 g = ∑ x : G, if x⁻¹ * g * x ∈ S then 1 else 0 := by
+    (Nat.card S : ℂ) * inducedLinearCharacter S 1 g = ∑ x : G, if x⁻¹ * g * x ∈ S then 1 else 0 := by
   have hS : (Nat.card S : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
-  simp only [artinLSeries_3, subtypeToMonoidHom, MonoidHom.one_apply, Units.val_one, dite_eq_ite]
+  simp only [inducedLinearCharacter, subtypeToMonoidHom, MonoidHom.one_apply, Units.val_one, dite_eq_ite]
   rw [← mul_assoc, mul_inv_cancel₀ hS, one_mul]
 
 theorem sumEqCard_14 (S : Subgroup G) (f : G ⧸ S → ℂ) :
@@ -41,7 +41,7 @@ theorem mulIff_65 (S : Subgroup G) (g a : G) :
   rw [MulAction.Quotient.smul_mk, smul_eq_mul, eq_comm, QuotientGroup.eq, mul_assoc]
 
 theorem sumIdentity_698 (S : Subgroup G) (g : G) :
-    artinLSeries_3 S 1 g = ∑ q : G ⧸ S, if g • q = q then 1 else 0 := by
+    inducedLinearCharacter S 1 g = ∑ q : G ⧸ S, if g • q = q then 1 else 0 := by
   have hS : (Nat.card S : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
   apply mul_left_cancel₀ hS
   rw [cardEqSum_14, ← sumEqCard_14 S (fun q => if g • q = q then (1 : ℂ) else 0)]
@@ -70,7 +70,7 @@ end CardPreimageMkSelfEquivSigmaOrbitsTheory
 open CardPreimageMkSelfEquivSigmaOrbitsTheory in
 theorem subgroupEqSum_2 {G : Type*} [Group G] [Fintype G] (H K : Subgroup G) :
     ∃ (ι : Type) (_ : Fintype ι) (L : ι → Subgroup G), (∀ i, L i ≤ H) ∧
-      ∀ g : G, artinLSeries_3 H 1 g * artinLSeries_3 K 1 g = ∑ i, artinLSeries_3 (L i) 1 g := by
+      ∀ g : G, inducedLinearCharacter H 1 g * inducedLinearCharacter K 1 g = ∑ i, inducedLinearCharacter (L i) 1 g := by
   let r : orbitRel.Quotient G ((G ⧸ H) × (G ⧸ K)) → (G ⧸ H) × (G ⧸ K) :=
     fun ω => (ω.out.1.out)⁻¹ • ω.out
   have hr : Function.LeftInverse Quotient.mk'' r := by
@@ -94,7 +94,7 @@ theorem subgroupEqSum_2 {G : Type*} [Group G] [Fintype G] (H K : Subgroup G) :
   let e := Finite.equivFin (orbitRel.Quotient G ((G ⧸ H) × (G ⧸ K)))
   refine ⟨Fin (Nat.card (orbitRel.Quotient G ((G ⧸ H) × (G ⧸ K)))), inferInstance,
     fun i => stabilizer G (r (e.symm i)), fun i => hL _, fun g => ?_⟩
-  have hprodImpl : artinLSeries_3 H 1 g * artinLSeries_3 K 1 g =
+  have hprodImpl : inducedLinearCharacter H 1 g * inducedLinearCharacter K 1 g =
       ∑ x : (G ⧸ H) × (G ⧸ K), if g • x = x then (1 : ℂ) else 0 := by
     rw [sumIdentity_698, sumIdentity_698, Finset.sum_mul_sum,
       ← Fintype.sum_prod_type']

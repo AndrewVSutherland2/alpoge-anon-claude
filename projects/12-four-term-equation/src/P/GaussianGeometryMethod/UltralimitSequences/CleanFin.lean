@@ -166,7 +166,7 @@ theorem distLePow_19 {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i
   have evalEqZero_3 : FamImpl R ![V + (1 : uniformOnInProof) • X, V] :=
     famInProof_17 (.famInProof_2 (finCasesInProof cVImpl)) d.exp d.ne (d.detLogBelow hV hi).1
   rw [one_smul] at evalEqZero_3 ⊢
-  have clean : W.ScalarColumnImageDepCondition (.fin P) (Set.range (W.K ![V + X, V])) :=
+  have clean : W.IsClean (.fin P) (Set.range (W.K ![V + X, V])) :=
     hg.2.1 _ _ cVImpl (Fin.forall_fin_two.2 ⟨top.1, zMembership_3 hx⟩) (by simpa using d.factorialBound)
   exact clean _ (W.rangeMembership_4 evalEqZero_3 r 0) _ (W.rangeMembership_4 evalEqZero_3 r 1)
 

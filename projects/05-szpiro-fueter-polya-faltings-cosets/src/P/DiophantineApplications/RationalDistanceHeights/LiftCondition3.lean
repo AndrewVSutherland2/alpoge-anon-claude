@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open NumberField Polynomial AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open NumberField Polynomial AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 variable {F : Type} [Field F] [NumberField F]
 

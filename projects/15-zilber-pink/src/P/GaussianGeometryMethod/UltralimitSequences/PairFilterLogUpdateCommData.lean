@@ -40,7 +40,7 @@ theorem updateIdentity_23 (W : ConeActMulActionDepthData R) (h : ConeActMulActio
 structure PairFilterLogUpdateCommData (R : UltrafilterFilterAtTopUniformOnData) (u : ℕ → ℕ) (z : ρ → ℕ → ℝ) (α p q γ : ρ) : Prop where
   hPDistinct : α ≠ p
   hQDistinct_2 : α ≠ q
-  hNeInProof_3 : α ≠ γ
+  alpha_ne_gamma : α ≠ γ
   natDegreeEqEval : p ≠ q
   hQDistinct : q ≠ γ
   pair : ∀ᶠ i in (R.U : Filter ℕ), z p i = z q i + 2 * Real.log (R.J i) ∧ Real.log (u i) +
@@ -127,12 +127,12 @@ theorem infIdentity_4 (hn : 0 < R.n) (hu : (valuationSubringInProof.inf u).Subri
     (hpq : SubMembershipCondition (fun j => w (p, j)) fun j => w (q, j)) (updateComm : ∀ j, w (α, j) = w (p, j))
     (updateComm_2 : ∀ j, w (q, j) = w (γ, j)) :
     W.ν (.inf u) (W.K (update V α (V α + V γ)) w) = W.ν (.inf u) (W.K V w) := by
-  have hA := updateInProof_4 h s.hNeInProof_3 s.signIdentity
+  have hA := updateInProof_4 h s.alpha_ne_gamma s.signIdentity
   have hV₁ := updateInProof_4 h s.hQDistinct s.low
   have hsq : R.MeasureUniformOnCondition (V q + V γ) (z q) := by simpa using UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.addGtLog hV₁ q
   rw [← infIdentity_7 W hn hu s hA hpq updateComm,
     ← updateIdentity_23 W.toConeActMulActionDepthData (ConeActMulActionDepthData.FamImpl.famInProof_2 (s.updateInProof_12 hu hA)) s.hQDistinct
-      ⟨z q, by simpa [update_of_ne s.hQDistinct_2.symm, update_of_ne s.hNeInProof_3.symm] using hsq⟩ (fun l => by simp
+      ⟨z q, by simpa [update_of_ne s.hQDistinct_2.symm, update_of_ne s.alpha_ne_gamma.symm] using hsq⟩ (fun l => by simp
           only [updateComm_2, le_refl]),
     ← updateIdentity_23 W.toConeActMulActionDepthData (ConeActMulActionDepthData.FamImpl.famInProof_2 h) s.hQDistinct ⟨z q, hsq⟩ (fun l => by simp only [updateComm_2,
         le_refl]),
@@ -145,7 +145,7 @@ theorem infIdentity_4 (hn : 0 < R.n) (hu : (valuationSubringInProof.inf u).Subri
     ring
   by_cases hQParamIdentity : δ = q
   · subst hQParamIdentity
-    simp [update_of_ne, s.hQDistinct_2, s.hQDistinct_2.symm, s.hNeInProof_3.symm]
+    simp [update_of_ne, s.hQDistinct_2, s.hQDistinct_2.symm, s.alpha_ne_gamma.symm]
   simp [update_of_ne, valuationInProof_99, hQParamIdentity]
 
 end ArithmeticProofFramework.Ultralimits.UltrafilterLamPlaceClsData

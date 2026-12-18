@@ -49,7 +49,7 @@ variable (w : SubReadSurjReadData M j c) {s : B → ℕ}
 def repMem (I : submoduleInProof_39 p j s) (h : B → ℕ) : B → ℕ :=
   fun β => h β * p ^ j β + s β - WittCoordinatePolynomials.mapDomainEqDegree p I.1 β
 
-theorem statementEqProofTypeMemOfPredEqEq (d : B → ℕ) (x : submoduleInProof_39 p j s → M.toSubmoduleSystem.W) (I : submoduleInProof_39 p j s) :
+theorem linearMapProj_apply_eq_repMem (d : B → ℕ) (x : submoduleInProof_39 p j s → M.toSubmoduleSystem.W) (I : submoduleInProof_39 p j s) :
     linearMapProj (w.ringHomEqSupport s d) x I = (w.G.degreeOfEqMinpoly {h | repMem I h = d}).1 (x I) := by
   classical
   have e : {h : B → ℕ | ∀ β, h β * p ^ j β + s β = d β + WittCoordinatePolynomials.mapDomainEqDegree p I.1 β} =
@@ -77,7 +77,7 @@ theorem repIdentity_15 (hA : ∀ d, A.subInProof_34 (w.ringHomEqSupport s d) ≤
   have hSupportIdentity_12 I h (hh : h ∈ w.G.π.support) : repMem I h ∈ D :=
     Finset.mem_image₂_of_mem (Finset.mem_univ I) hh
   have leftInvSourceEq d y I : Z.rep ((g d).1 y) I = (w.G.degreeOfEqMinpoly {h | repMem I h = d}).1 (Z.rep y I) := by
-    rw [hg, statementEqProofTypeMemOfPredEqEq]
+    rw [hg, linearMapProj_apply_eq_repMem]
   have mul d d' y I : Z.rep ((g d * g d').1 y) I =
       (w.G.degreeOfEqMinpoly ({h | repMem I h = d} ∩ {h | repMem I h = d'})).1 (Z.rep y I) := by
     show Z.rep ((g d).1 ((g d').1 y)) I = _

@@ -107,7 +107,7 @@ def ElimIsHomogeneousCondition : Prop := MvPolynomialSubringCondition_3 fun c D 
   (∀ j, D.subringInProof_4 M k' (g · j) ∧ ∃ a, ∀ y ∈ D.X, h y j = a ⬝ᵥ u y) → (∀ y ∈ D.X, h y ≠ 0 ∧ ∃ s : ℂ, g y = s • h y) →
   (∃ y ∈ D.X, g y ≠ 0) → (∀ y ∈ S, CardCondition B (u y) ∧ (g y ≠ 0 → CardCondition B (g y))) → ∃ (lam : ℂ) (a : Fin n → Fin r' → ℂ), lam ≠ 0 ∧
     (∀ j i, PowLePowRightOneLeTwoCondition ((Δ + k + n + B + 2) ^ c) (a j i)) ∧ ∀ y ∈ D.X, ∀ j, lam * h y j = a j ⬝ᵥ u y
-def ProConditionRelativeInequalityAt : Prop := MvPolynomialSubringCondition_3 fun c D _ M w z Δ => ∀ r' (u : MatrixMvPolynomialCondition D.n ℝ → Fin r' → ℂ) β Q S (B : ℝ), 0 ≤ B → BsImpl D β →
+def BoundedJacobianScaling : Prop := MvPolynomialSubringCondition_3 fun c D _ M w z Δ => ∀ r' (u : MatrixMvPolynomialCondition D.n ℝ → Fin r' → ℂ) β Q S (B : ℝ), 0 ≤ B → BsImpl D β →
   (Δ + 2) ^ c ≤ Q → SubringLamCondition_2 D M Q S → LinearIndependent ℂ (fun i (y : D.X) => u y i) →
   (∀ f, D.subringInProof_4 M (w * (w * (existsFderivContDiff D + 1) + 1)) f ↔ ∃ a, ∀ y ∈ D.X, f y = a ⬝ᵥ u y) → (∀ y ∈ S, CardCondition B (z y) ∧ CardCondition B (u y)) →
     ∃ lam, submoduleRatFunc D M w z β lam Q ((Δ + B + 2) ^ c)
@@ -162,7 +162,7 @@ def ForAllDataIdealCondition : Prop := ∀ n, ∃ c : ℕ, ∀ (D D' : Dt) (X : 
 def IsAlgClosedAlgCondition : Prop := ∀ n w₀, 0 < w₀ → ∃ c : ℕ, ∀ (D : Dt) (X M : ℕ), D.n ≤ n → 2 ≤ existsFderivContDiff D → IsStarProjectionCondition D → |(isKillingDistinct D.L ℤ).det| ≤ X → 0 < M →
   3 ∣ M → M ≤ X → ∃ w, w₀ ∣ w ∧ ∀ r (z : MatrixMvPolynomialCondition D.n ℝ → Fin r → ℂ), LinearIndependent ℂ (fun i (y : D.X) => z y i) →
     (∀ f, D.subringInProof_4 M w f ↔ D.OpensDifferentiableAtToMulData f ∧ ∃ a, ∀ y ∈ D.X, f y = a ⬝ᵥ z y) → (∀ i, D.subringInProof_4 M w (z · i)) → RankMatrixCondition D M w z ((X + 2) ^ c)
-def SpanConditionCondition (S : EvenAevalIdentityValuationData) : Prop := (∀ D₀, ForAllDataMatrixCondition D₀ → IsStarProjectionCondition D₀ → 2 ≤ existsFderivContDiff D₀) → IsAlgClosedAlgCondition → AddSubgroupLinearIndependent S → MvPolynomialAnalyticOnNhdCondition S → SpanCondition → ProConditionRelativeInequalityAt → ValuationSubringOverCondition_4 → LamDetCondition → MvPolynomialExpCondition →
+def SpanConditionCondition (S : EvenAevalIdentityValuationData) : Prop := (∀ D₀, ForAllDataMatrixCondition D₀ → IsStarProjectionCondition D₀ → 2 ≤ existsFderivContDiff D₀) → IsAlgClosedAlgCondition → AddSubgroupLinearIndependent S → MvPolynomialAnalyticOnNhdCondition S → SpanCondition → BoundedJacobianScaling → ValuationSubringOverCondition_4 → LamDetCondition → MvPolynomialExpCondition →
   ForAllDataIdealCondition → EtaleCoordinatesCondition S
 
 end PureShimura.W

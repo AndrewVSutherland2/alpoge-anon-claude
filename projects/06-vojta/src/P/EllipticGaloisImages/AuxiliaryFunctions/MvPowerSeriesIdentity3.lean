@@ -76,8 +76,8 @@ theorem DetModularGroupCondition.mvPowerSeriesIdentity_4 (H : DetModularGroupCon
   obtain ⟨k, hk⟩ := hbdd
   obtain ⟨G, hG, hShape_4⟩ := H.detEqMvPowerSeries ht hk
   have hψ' : (!![1, 0; 0, s⁻¹] * ψ * !![1, 0; 0, s] : CardZModCondition p).subalgebraInProof t := hψ.conj hs
-  have h₁ := (hS.mvPowerSeriesMonomial k).isomorphicImpl (hG ψ hψ)
-  have h₂ := (hS'.mvPowerSeriesMonomial k).isomorphicImpl (hG _ hψ')
+  have h₁ := (hS.mvPowerSeriesMonomial k).unique (hG ψ hψ)
+  have h₂ := (hS'.mvPowerSeriesMonomial k).unique (hG _ hψ')
   have h₃ := congrArg (MvPowerSeries.map σ.toRingHom) h₁
   rw [map_mul, map_mul, H.mvPowerSeriesEqMul hψ σ hs hσ, hShape_4 σ s hs hσ ψ hψ, ← h₂,
     MvPowerSeries.map_monomial, map_one] at h₃

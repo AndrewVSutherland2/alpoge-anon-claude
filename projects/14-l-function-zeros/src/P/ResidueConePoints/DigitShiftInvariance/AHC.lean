@@ -2,7 +2,7 @@ module
 public import P.BoxTileEstimates.TiledBoxFamilies.TilesLeOne
 public import P.ResidueBoxFamilies.OrderReduction.ZModEqSpanRange
 public import P.GaloisReductionEstimates.RationalBoxSums.MatrixBound
-public import P.ResidueConePoints.TransvectionCones.MatrixBound
+public import P.ResidueConePoints.TransvectionCones.IsUniformLocalOfPi
 public import P.ResidueConePoints.TransvectionCones.AppIncGt
 public import P.GaloisPrimeEstimates.ParameterInequalities.CardGtInjOn
 public import P.ResidueConePoints.DigitShiftInvariance.UpdateIdentity
@@ -57,7 +57,7 @@ theorem spanRangeIdentity_38 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeomet
 
 theorem matrixBound_193 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W}
     (S : ArithmeticProofFramework.PrimePowerModules.PrimePowerFiltrationSystem D) {n : ℕ} (hW : IooCondition) {σ : Type} [Fintype σ] [DecidableEq σ]
-    (e : InjectiveElimCondition Unit Empty σ) {st : σ → ℕ → ℝ → ℝ≥0} (hst : ∀ α, MeasurableCondition n (st α)) (hplImpl : ArtinLSeriesCondition_5 e st)
+    (e : InjectiveElimCondition Unit Empty σ) {st : σ → ℕ → ℝ → ℝ≥0} (hst : ∀ α, MeasurableCondition n (st α)) (hplImpl : ProfilesInterlace e st)
     {b : ℕ → ℝ → ℝ≥0} (hb : MeasurableCondition n b) (hle : ∀ α m μ, st α m μ ≤ b m μ)
     {lo hi : ℝ} (hsupp : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi)
     {k : ℕ} (ν : Fin k → ℤ) (hk : 3 ≤ k) (hInjectiveGtZMod : Function.Injective fun v => (ν v : ZMod p))
@@ -224,7 +224,7 @@ theorem spanRangeIdentity_41 {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeomet
 open Classical in
 theorem placeDistinct (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Primes) (h7 : 7 ≤ (P : ℕ)) {n : ℕ} {σ : Type} [Fintype σ]
     [DecidableEq σ] (e : InjectiveElimCondition Unit Empty σ) {st : σ → ℕ → ℝ → ℝ≥0} (hst : ∀ α, MeasurableCondition n (st α))
-    (hplImpl : ArtinLSeriesCondition_5 e st) {k : ℕ} (ν : Fin k → ℤ)
+    (hplImpl : ProfilesInterlace e st) {k : ℕ} (ν : Fin k → ℤ)
     (σ' : ℝ≥0) (s : ℤ) {E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ n)} (hE : IsUniformLocal fun ω α => E α ω) :
     (∀ v, resInProof_15 w P h7 n e st σ' E (((ν v : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
       σ' • (w.localDigitFiltration P n (st (e.up ())) (fun ω => E (e.up ()) ω + ((ν v : ℤ) : ZMod ((P : ℕ) ^ n)) * E (e.lo ()) ω) ⊞₂

@@ -91,7 +91,7 @@ private theorem constEqZero_4 {S : UltrafilterTendstoTendstoCharZero} {K : Type}
 
 private theorem gCondition_12 (hAC : PointGeneratesCondition) {S : UltrafilterTendstoTendstoCharZero} {Ω : Type} [Field Ω] [Algebra S.k Ω]
     [Algebra S.E Ω] [IsScalarTower S.k S.E Ω] {P δ ε : S.G.Point Ω} {H : AddSubgroup (S.G.Point S.E)}
-    (hH : S.supportMatrix δ = H) (hdropHyp : H ≤ S.addSubgroupPoint P) (hε : δ.Specialises S.E ε) : S.StepSubmoduleSystemCondition P ε := by
+    (hH : S.supportMatrix δ = H) (hdropHyp : H ≤ S.addSubgroupPoint P) (hε : δ.Specialises S.E ε) : S.SatisfiesLogFormRelations P ε := by
   obtain ⟨K₀, P₀, hgen, hP₀⟩ := S.generatesEqP P
   have hst : S.addSubgroupPoint P = S.addSubgroupPoint P₀ := by
     rw [← hP₀, UltrafilterTendstoTendstoCharZero.addSubgroupPoint, UltrafilterTendstoTendstoCharZero.addSubgroupPoint, S.supportMatrixIdentity]
@@ -100,8 +100,8 @@ private theorem gCondition_12 (hAC : PointGeneratesCondition) {S : UltrafilterTe
     rw [hH] at h1
     intro q e hq hvan
     exact h1 q e hq fun p hp => hvan p (hst ▸ hdropHyp hp)
-  have key : S.StepSubmoduleSystemCondition (S.G.map S.homogeneous (K₀.val.restrictScalars S.k) P₀) ε := by
-    simpa only [UltrafilterTendstoTendstoCharZero.StepSubmoduleSystemCondition, S.derivationIff] using hAC S K₀ Ω P₀ ε hgen hclImpl
+  have key : S.SatisfiesLogFormRelations (S.G.map S.homogeneous (K₀.val.restrictScalars S.k) P₀) ε := by
+    simpa only [UltrafilterTendstoTendstoCharZero.SatisfiesLogFormRelations, S.derivationIff] using hAC S K₀ Ω P₀ ε hgen hclImpl
   rwa [hP₀] at key
 
 private theorem algOfSize_14 {C Ω α : Type} [Field C] [Field Ω] [Algebra C Ω] {u : α → C} {m : ℕ} {x : C}

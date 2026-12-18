@@ -108,10 +108,10 @@ theorem nonZeroDivisorsMembership [IsAlgClosed k] {L : Type*} [CommRing L] [IsDo
     convert this using 2
     field_simp [d0 i]
   obtain ⟨ε, ε0, hε⟩ := small V (fun x : ι × ι => c x * (π * d x.1 * (π * d x.2)) ^ N x) fun x => by simp [c0, d0, hAlgebraMapNeZero_2]
-  refine ⟨ε, ε0, fun a artinLSeriesCutOutInWeight_3 b rootsInProof_2 botGt addBound_13 η lt h => by_contra fun n => ?_⟩
-  obtain ⟨i, hi⟩ := factorialBound a artinLSeriesCutOutInWeight_3 fun e => n (.inl e)
+  refine ⟨ε, ε0, fun a argumentInProof_172 b rootsInProof_2 botGt addBound_13 η lt h => by_contra fun n => ?_⟩
+  obtain ⟨i, hi⟩ := factorialBound a argumentInProof_172 fun e => n (.inl e)
   obtain ⟨j, hj⟩ := factorialBound b rootsInProof_2 fun e => n (.inr e)
-  refine lt.not_ge ((hε (i, j)).trans (le_trans ?_ (hc (i, j) ⟨(a, b), ⟨artinLSeriesCutOutInWeight_3, botGt⟩, rootsInProof_2, addBound_13⟩ η h)))
+  refine lt.not_ge ((hε (i, j)).trans (le_trans ?_ (hc (i, j) ⟨(a, b), ⟨argumentInProof_172, botGt⟩, rootsInProof_2, addBound_13⟩ η h)))
   rw [map_mul, map_mul _ (c _), map_pow, map_pow, map_pow, map_mul, map_mul (aeval _), aeval_X, aeval_X, map_mul _ (pt _ _)]
   exact mul_le_mul' le_rfl (pow_le_pow_left' (mul_le_mul' hi hj) _)
 

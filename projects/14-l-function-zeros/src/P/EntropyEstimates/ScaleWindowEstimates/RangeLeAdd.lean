@@ -45,7 +45,7 @@ theorem rangeLeAdd : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperDa
   have valuationAlgebraMap_7 : (0 : ℝ≥0) < ϖ := by exact_mod_cast hϖ
   have hptImpl : FamilyOperations.GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := ⟨by decide, fun v => by simp⟩
   set zzImpl : Fin 3 → FamImpl w (CoeffEvalCondition (matrixInProof_253 E) N) := fun i =>
-    FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 (matrixInProof_253 E) N)) with hzzImpl
+    FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 (matrixInProof_253 E) N)) with hzzImpl
   set matrixInjective := conePairing ((FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R zzImpl).Y X) powBoundInProof_14 with hMatrixIdentity_52
   have hA : ((3 : ℝ) * ϖ)⁻¹ * ∑ i, conePairing (BinaryForms.roundedTruncation R (ϖ • (zzImpl i).Y X)) powBoundInProof_14 ≤ matrixInjective := by
     have h := IsCoprimeIffGcdEqOneDiteTrueTheory.matrixBound_174 injectiveInProof_2 hptImpl valuationAlgebraMap_7 R zzImpl X powBoundInProof_14 hn0Impl
@@ -56,22 +56,22 @@ theorem rangeLeAdd : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperDa
     have e : (MvPolynomialIsHomogeneousCondition (w := w) (matrixInProof_253 E) N ϖ R).Y X = (3 : ℝ≥0) • (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R zzImpl).Y X := rfl
     rw [e, matrixIdentity_4, hMatrixIdentity_52]
     norm_num
-  have hlab : ∀ i : Fin 3, (ϖ : ℝ) * ((padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * conePairing ((famInProof (w := w) m (artinLSeriesFilter_2 i)
+  have hlab : ∀ i : Fin 3, (ϖ : ℝ) * ((padicIntDistinct (threePoints i) : ℝ) * conePairing ((famInProof (w := w) m (threePoints i)
       (matrixInProof_47 (matrixInProof_253 E) N)).Y X) powBoundInProof_14) - ϖ * (m + ResidueFamilyEstimates.oneInProof sc 5 / 3) ≤ conePairing (BinaryForms.roundedTruncation R (ϖ • (zzImpl i).Y X)) powBoundInProof_14 := by
     intro i
     have h := weierstrassCurve_31 w sc g hMaxEqBy_2 ε Θ r κ m N ϖ i₀ kl hMap hS E hE R hR₁ hR₂ X hX B hB i
-    have e : conePairing ((FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 (matrixInProof_253 E) N))).Y X) powBoundInProof_14 =
-        (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * conePairing ((famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 (matrixInProof_253 E) N)).Y X) powBoundInProof_14 :=
+    have e : conePairing ((FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 (matrixInProof_253 E) N))).Y X) powBoundInProof_14 =
+        (padicIntDistinct (threePoints i) : ℝ) * conePairing ((famInProof (w := w) m (threePoints i) (matrixInProof_47 (matrixInProof_253 E) N)).Y X) powBoundInProof_14 :=
       matrixIdentity_4 _ _ _
     rw [e] at h
     exact h
-  have hToBlocksEqSym : ∀ (i : Fin 3) (v : Fin 3), artinLSeriesFilter_2 i = mulEqZero v →
-      conePairing ((famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 (matrixInProof_253 E) N)).Y X) powBoundInProof_14 =
+  have hToBlocksEqSym : ∀ (i : Fin 3) (v : Fin 3), threePoints i = mulEqZero v →
+      conePairing ((famInProof (w := w) m (threePoints i) (matrixInProof_47 (matrixInProof_253 E) N)).Y X) powBoundInProof_14 =
         -∑ j : Fin m, ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) =>
           fun (k : Fin κ) (l : Fin ((j : ℕ) + 1)) =>
             toSubmoduleAlg v (residueEncoding (N := N) ω.1.1 ω.2 k) (Fin.castLE (Nat.succ_le_succ j.2.le) l)) := by
     intro i v hiv
-    rw [KerMkEqMkTheory.matrixInProof_565 (artinLSeriesFilter_2 i) (matrixInProof_47 (matrixInProof_253 E) N) X hX B hB, Finset.sum_range, hiv]
+    rw [KerMkEqMkTheory.matrixInProof_565 (threePoints i) (matrixInProof_47 (matrixInProof_253 E) N) X hX B hB, Finset.sum_range, hiv]
     congr 1
     exact Finset.sum_congr rfl fun j _ => NegMulLogZeroValCastLETheory.zModGtAdd_4 E X hX v j
   set S : Fin 3 → ℝ := fun v => ∑ j : Fin m, ArithmeticProofFramework.ContinuousDifferentiableCondition.H (fun ω : E × (Fin κ → Fin (m + 1) → ZMod N) =>
@@ -80,9 +80,9 @@ theorem rangeLeAdd : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperDa
   have rEqZero := hToBlocksEqSym 0 2 rfl
   have hf1 := hToBlocksEqSym 1 1 rfl
   have hf2 := hToBlocksEqSym 2 0 rfl
-  have hc0 : ((padicIntDistinct (artinLSeriesFilter_2 0) : ℝ≥0) : ℝ) = 4 := by simp [padicIntDistinct, artinLSeriesFilter_2]
-  have hc1 : ((padicIntDistinct (artinLSeriesFilter_2 1) : ℝ≥0) : ℝ) = 3 := by simp [padicIntDistinct, artinLSeriesFilter_2]
-  have hc2Impl : ((padicIntDistinct (artinLSeriesFilter_2 2) : ℝ≥0) : ℝ) = 3 := by simp [padicIntDistinct, artinLSeriesFilter_2]
+  have hc0 : ((padicIntDistinct (threePoints 0) : ℝ≥0) : ℝ) = 4 := by simp [padicIntDistinct, threePoints]
+  have hc1 : ((padicIntDistinct (threePoints 1) : ℝ≥0) : ℝ) = 3 := by simp [padicIntDistinct, threePoints]
+  have hc2Impl : ((padicIntDistinct (threePoints 2) : ℝ≥0) : ℝ) = 3 := by simp [padicIntDistinct, threePoints]
   have hAlgebraMapNeZero := hlab 0
   have hl1Impl := hlab 1
   have hl2Impl := hlab 2

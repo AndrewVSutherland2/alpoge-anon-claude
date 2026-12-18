@@ -62,7 +62,7 @@ theorem famGtSqrt {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ : Type}
   obtain ⟨s, hs⟩ := famBoxIdentity topIdentity_2
   refine ⟨s, ?_, ?_, ?_⟩
   · rw [hs]
-    exact comapSubmodule_4 (FamilyOperations.uniqueApplySymmApply _) topIdentity_2.mod
+    exact distLeAdd_comap (FamilyOperations.uniqueApplySymmApply _) topIdentity_2.mod
   · rw [hs]
     exact hk
   · rw [hs]

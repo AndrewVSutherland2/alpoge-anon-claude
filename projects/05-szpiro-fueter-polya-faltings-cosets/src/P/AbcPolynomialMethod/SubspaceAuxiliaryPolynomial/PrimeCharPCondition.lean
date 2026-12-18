@@ -360,7 +360,7 @@ theorem monotoneDep_4 (hNormLeMul : PrimeCharPCondition_104) (hC : PrimeInfinite
       rw [SigDepTheory.univEqOne, Int.cast_natCast] at h1
       exact powMemDep h1 _
     have hdegImpl : (((m + 1) * (N - 1) : ℕ) : ℝ) * γ + (N : ℝ) * δ₀ +
-        (r : ℝ) * (((N - 1 : ℕ) : ℝ) * p / (p : ℝ) ^ (m + 1)) ≤ (arithmeticRoth_69 N m DsImpl : ℝ) := by
+        (r : ℝ) * (((N - 1 : ℕ) : ℝ) * p / (p : ℝ) ^ (m + 1)) ≤ (eliminationWeightBound N m DsImpl : ℝ) := by
       have hpmImpl : (0 : ℝ) < (p : ℝ) ^ m := pow_pos hValueEqZero_17 m
       have hrrImpl : (r : ℝ) * (((N - 1 : ℕ) : ℝ) * p / (p : ℝ) ^ (m + 1)) ≤ ((N - 1 : ℕ) : ℝ) := by
         have e : (r : ℝ) * (((N - 1 : ℕ) : ℝ) * p / (p : ℝ) ^ (m + 1)) = ((N - 1 : ℕ) : ℝ) * (r / (p : ℝ) ^ m) := by
@@ -371,8 +371,8 @@ theorem monotoneDep_4 (hNormLeMul : PrimeCharPCondition_104) (hC : PrimeInfinite
           exact_mod_cast hE2Impl.le
         rw [e]
         exact mul_le_of_le_one_right (by positivity) h5
-      have transcendentalZMod : (m + 1) * (N - 1) * DsImpl + N * kappa2 m DsImpl + (N - 1) ≤ arithmeticRoth_69 N m DsImpl := by
-        unfold arithmeticRoth_69
+      have transcendentalZMod : (m + 1) * (N - 1) * DsImpl + N * kappa2 m DsImpl + (N - 1) ≤ eliminationWeightBound N m DsImpl := by
+        unfold eliminationWeightBound
         have h2 : (m + 1) * (N - 1) ≤ 4 * N * (m + 1) := by
           have := Nat.sub_le N 1
           nlinarith
@@ -384,7 +384,7 @@ theorem monotoneDep_4 (hNormLeMul : PrimeCharPCondition_104) (hC : PrimeInfinite
             4 * N * (m + 1) * kappa2 m DsImpl + 4 * N * (m + 1) * DsImpl + 4 * N * (m + 1) := by ring
         rw [e]
         linarith
-      have hAddEqBy_61 : ((((m + 1) * (N - 1) * DsImpl + N * kappa2 m DsImpl + (N - 1) : ℕ)) : ℝ) ≤ arithmeticRoth_69 N m DsImpl := by
+      have hAddEqBy_61 : ((((m + 1) * (N - 1) * DsImpl + N * kappa2 m DsImpl + (N - 1) : ℕ)) : ℝ) ≤ eliminationWeightBound N m DsImpl := by
         exact_mod_cast transcendentalZMod
       have hcomapInProof_2 : (δ₀ : ℝ) ≤ kappa2 m DsImpl := by
         have : δ₀ ≤ kappa2 m DsImpl := by unfold kappa2; linarith
@@ -396,7 +396,7 @@ theorem monotoneDep_4 (hNormLeMul : PrimeCharPCondition_104) (hC : PrimeInfinite
       linarith
     have hle : nonUnitalSubalgebra * (submoduleDep p (fun _ : ι => m + 1) K 1 ((((m + 1) * (N - 1) : ℕ) : ℝ) * γ + (N : ℝ) * δ₀) *
         submoduleDep p (fun _ : ι => m + 1) K 1 ((r : ℝ) * (((N - 1 : ℕ) : ℝ) * p / (p : ℝ) ^ (m + 1)))) ≤
-        nonUnitalSubalgebra * submoduleDep p (fun _ : ι => m + 1) K 1 (arithmeticRoth_69 N m DsImpl : ℝ) :=
+        nonUnitalSubalgebra * submoduleDep p (fun _ : ι => m + 1) K 1 (eliminationWeightBound N m DsImpl : ℝ) :=
       Submodule.mul_le.2 fun _ ha _ hb => Submodule.mul_mem_mul ha (((depBound_7 _ _).trans (depBound_9 hdegImpl)) hb)
     have h4 := Submodule.mul_mem_mul hmainImpl htrImpl
     rw [mul_assoc] at h4

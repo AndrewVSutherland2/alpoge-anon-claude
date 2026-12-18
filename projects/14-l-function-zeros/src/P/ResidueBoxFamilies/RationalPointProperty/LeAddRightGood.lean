@@ -1,10 +1,10 @@
 module
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.Mono
-public import P.ResidueBoxFamilies.RationalPointProperty.PowLeSubring
+public import P.ResidueBoxFamilies.RationalPointProperty.ForallGoodCellsOfEq
 public import P.ResidueBoxFamilies.RationalPointProperty.SubringNeZero
 public import P.ResidueBoxFamilies.RationalPointProperty.Split
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 
 @[expose] public section
@@ -19,7 +19,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 open Classical
 
-theorem leAddRightGood (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT : CoefficientNets.ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce →
+theorem leAddRightGood (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT : CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce →
     ∀ C₀ β : ℝ, 0 < C₀ → 0 < β → β ≤ 1 / 20 → ∃ realInProof_101 : ℝ, 0 < realInProof_101 ∧ ∀ addSubgroupLam : ℝ,
     ∃ C' : ℝ, 0 < C' ∧ ∀ ϑ A : ℝ, 0 < ϑ → ∃ h₀ : ℝ, 0 < h₀ ∧ ∃ C₁ K c : ℕ, ∀ B : ℝ, ∃ x₁ : ℝ,
     ∀ (x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ U : ℝ) (n κ kl hMap subringInProof_13 R W N q q₁ : ℕ) [NeZero q] [NeZero q₁],
@@ -33,10 +33,10 @@ theorem leAddRightGood (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditio
       1 ≤ N → Θ ^ (2 * K) ≤ N → (N : ℝ) ≤ Θ ^ (2 * K + 1) →
     Nonempty (NeZeroMatrixToNNRealData w sc h η β n (Fin κ × Fin N) q q₁
         (matrixInProof_355 η n) ⌊Real.log ε / η⌋
-        (C' * h * Fintype.card (ArtinLSeriesBaseCarrier κ N n) * n ^ 2 * Real.log n)
-        ((n : ℝ) ^ 2 * Real.sqrt (Fintype.card (ArtinLSeriesBaseCarrier κ N n)))
+        (C' * h * Fintype.card (GridLevelIndex κ N n) * n ^ 2 * Real.log n)
+        ((n : ℝ) ^ 2 * Real.sqrt (Fintype.card (GridLevelIndex κ N n)))
         (sc.T ^ (-(4 / 5 : ℝ)))
-        (Real.sqrt (C' * Fintype.card (ArtinLSeriesBaseCarrier κ N n) * n * Real.log n))
+        (Real.sqrt (C' * Fintype.card (GridLevelIndex κ N n) * n * Real.log n))
         (3 * sc.n * Real.log sc.Y) U (x ^ (-A)) ((n : ℝ) ^ (-C₀))
         (sc.T ^ (1 / 1000 : ℝ)) (sc.T ^ (1 / 100 : ℝ)) (sc.T ^ (-(1 / 2 : ℝ)))) := by
   obtain ⟨naturalInProof_34, hO⟩ := BaseRpowNonnegTheory.powLeSubring_2 hH hT

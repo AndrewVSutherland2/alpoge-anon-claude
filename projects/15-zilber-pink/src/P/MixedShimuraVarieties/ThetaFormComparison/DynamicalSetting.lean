@@ -41,7 +41,7 @@ structure LamMatrixCondition (q : ℕ) (s : MvPolynomial (Fin n × Fin (complexD
       ‖mvPolynomialInProof_9 s (of F)‖ ^ 2 * (detLaw (e.σ μ).1 * cardEqT B.D (e.σ μ).2 ^ q)
 def Lw (M : ℕ) (Λ : Set (memPts B.D.n)) (Γ : Subgroup (memPts n)) : Prop := ∀ γ ∈ Γ, ArithmeticActionCondition_2 D μ₀ (γ.1.map Int.cast) ∧ ∃ β ∈ OptimalSubvarieties.subgroupInProof_5 g r M, ∃ δ ∈ Λ,
   e.α * γ.1.map Int.cast = δ.1.map Int.cast * e.α ∧ ∀ x, e.ρ (γ.1.map Int.cast *ᵥ x) * SiegelModularVarieties.derivationInProof β.1 = SiegelModularVarieties.derivationInProof β.1 * e.ρ x
-def SubmoduleSystemMatrixCondition (b : ℕ) : Prop := n ≤ b ∧ r ≤ b ∧ (∀ i p p', PureShimuraBounds.matrixInProof_38 b (e.ρ (Pi.single i 1) p p')) ∧ ∀ t ∈ grImpl D.L D.w ℝ 2, ∀ A : ℝ,
+def RhoSizeBound (b : ℕ) : Prop := n ≤ b ∧ r ≤ b ∧ (∀ i p p', PureShimuraBounds.matrixInProof_38 b (e.ρ (Pi.single i 1) p p')) ∧ ∀ t ∈ grImpl D.L D.w ℝ 2, ∀ A : ℝ,
   0 ≤ A → (∀ p p', |∑ i, t i * (e.ρ (Pi.single i 1) p p' : ℝ)| ≤ A) → ∀ i, |t i| ≤ b * A
 def subringInProof_2 (W : Set (B.P r)) (u : B.P r → ℂ) : Prop := ∀ (ι : Type) [Fintype ι] (Φ : (ι → ℂ) → B.P r) v,
   AnalyticAt ℂ (fun v => contDiffAtEqFderiv (Φ v)) v → (∀ᶠ v in 𝓝 v, Φ v ∈ W) → AnalyticAt ℂ (fun v => u (Φ v)) v
@@ -50,13 +50,13 @@ def CoeffWeightedHomogeneousComponent {A κ : Type} [Fintype κ] (X : Set A) (θ
   (∀ x ∈ X, ∀ x' ∈ X, ∀ s : ℂ, θ x' = s • θ x → u x' = s ^ k * u x) ∧ ∃ C : ℝ, ∀ x ∈ X, ‖u x‖ ≤ C * ‖θ x‖ ^ k
 def SubringSubmoduleCondition_2 (Q : ∀ (n : ℕ) (D : Datum n) (μ₀ : MatrixMvPolynomialCondition n ℂ) (g r : ℕ) (B : SubmoduleFinAttributeCandData g) (𝔲 : OptimalSubvarieties.Sub r) (_ : RankMatrixCondition D μ₀ r B 𝔲) (κ : Type) [Fintype κ],
     (B.P r → κ → ℂ) → Subgroup (memPts n) → ℕ → Prop) : Prop :=
-  MvPolynomialSubringCondition_3 fun n D μ₀ g r B 𝔲 e => ∀ M (κ : Type) [Fintype κ] (t : _ → κ → ℂ) Λ Γ a a' j b 𝒥, IsLarge b → a ≤ b → a' ≤ b → j ≤ b → SubmoduleSystemMatrixCondition e b →
+  MvPolynomialSubringCondition_3 fun n D μ₀ g r B 𝔲 e => ∀ M (κ : Type) [Fintype κ] (t : _ → κ → ℂ) Λ Γ a a' j b 𝒥, IsLarge b → a ≤ b → a' ≤ b → j ≤ b → RhoSizeBound e b →
     LawSubgroupBaseVarCastData g r M a b → mvPowerSeries_2 B.D t Λ a' j b 𝒥 → Lw e M Λ Γ → Q n D μ₀ g r B 𝔲 e _ (intermediateFieldIdentity (co M) t) Γ b
 def PtsTailGtCondition : Prop := MvPolynomialSubringCondition_3 fun _ _ _ _ _ _ _ e => ∃ q s, LamMatrixCondition e q s
 def SubringSpanBoundCondition_2 : Prop := ∀ g M r R, MixedSiegelBounds.subringInProof 9 g M → MixedSiegelBounds.repEqTop g r M R → ∃ a ≤ E 1 R, LawSubgroupBaseVarCastData g r M a (E 1 R)
 def ValuationConditionSubCondition : Prop := IsAlgClosedIsTranscendenceBasis fun _ _ _ _ _ B _ _ g' τ M R => ∃ a ≤ E 1 (R + M), ∃ j ≤ E 1 (R + M), ∃ 𝒥,
   mvPowerSeries_2 B.D (fun y => SiegelModularVarieties.spanBound M (τ y)) {δ | ∃ δ' ∈ SiegelModularVarieties.adjoinLeSubmodule g' M, PureShimuraBounds.B.IsNeronIsProperCondition τ δ δ'} a j (E 1 (R + M)) 𝒥 ∧ ∀ y ∈ B.D.X, τ y ∈ SiegelModularVarieties.pNeEval g'
-def mvPolynomialIdeal_2 : Prop := MvPolynomialSubringCondition_3 fun _ _ _ _ _ _ _ e => ∀ R, AevalIffMatrixCondition e R → SubmoduleSystemMatrixCondition e (E 3 R)
+def mvPolynomialIdeal_2 : Prop := MvPolynomialSubringCondition_3 fun _ _ _ _ _ _ _ e => ∀ R, AevalIffMatrixCondition e R → RhoSizeBound e (E 3 R)
 def MvPolynomialUnivCondition_3 : Prop := SubringSubmoduleCondition_2 fun _ D μ₀ _ _ _ _ e κ _ Θ Γ b => ∀ δ (P : MvPolynomial κ ℂ), SubfieldWittVectorCondition Set.univ δ P →
   CutOutInWeight D.numberFieldEqOne μ₀ Γ (E 2 (δ + b)) {μ ∈ hermitianDomain D μ₀ | eval (Θ (e.σ μ)) P = 0}
 def FormZerosInThetaHypersurface : Prop := SubringSubmoduleCondition_2 fun _ D μ₀ _ _ _ _ e _ _ Θ Γ b =>

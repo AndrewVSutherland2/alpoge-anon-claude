@@ -181,7 +181,7 @@ theorem KillingFormToSubmoduleCondition.tendstoGtLim (h : S.KillingFormToSubmodu
   refine lim.congr fun p => ?_
   simp only [RadialMetricAction.conePairing, div_pow]
   ring
-theorem KillingFormToSubmoduleCondition.isomorphicImpl (h : S.KillingFormToSubmoduleCondition x w) (h' : S.KillingFormToSubmoduleCondition z w) : x = z := by
+theorem KillingFormToSubmoduleCondition.unique (h : S.KillingFormToSubmoduleCondition x w) (h' : S.KillingFormToSubmoduleCondition z w) : x = z := by
   have lim := h.tendstoGtDist h'
   simp only [dist_self, zero_div] at lim
   exact dist_eq_zero.1 (tendsto_nhds_unique tendsto_const_nhds lim).symm

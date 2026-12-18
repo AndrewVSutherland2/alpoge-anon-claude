@@ -3,7 +3,7 @@ import P.PureShimuraBounds.CanonicalModels.LeOfAddLeRightIterateMul
 import P.PureShimuraBounds.CanonicalModels.AdjoinEqTop
 import P.PureShimuraBounds.CanonicalModels.OverEqLift
 import P.PureShimuraBounds.CanonicalModels.HomogeneousSubmoduleOnePowDec
-import P.PureShimuraBounds.CanonicalModels.IsWeightedHomogeneousXSome
+import P.PureShimuraBounds.CanonicalModels.SeparatingFormTuple
 import P.PureShimuraBounds.CanonicalModels.ProdIdentity
 import P.PureShimuraBounds.CanonicalModels.CardGtPts
 import P.PureShimuraBounds.CanonicalModels.MatrixEvalIdentity
@@ -38,7 +38,7 @@ theorem normBoundInProof_27 : IsHomogeneousCondition_3 := TransLeTransEqTheory.s
 theorem containsSpecialLinearLeTrans_2 : SubgroupEquivSubalgebraCondition (A 20) := EvalMvPolynomialBijTheory.containsSpecialLinearLeTrans_2 H.elimMono H.gp
 theorem comapIdentity_2 : MatrixIsCompactCondition := MvPolynomialContainsSpecialLinear.comapIdentity_2 H.boundedDegreePolynomial H.totalDegreeIffEval H.colIdentity H.f1
 theorem memInProof_2 : SubringBaseCondition_3 := EvalMvPolynomialBijTheory.memInProof_2 H.ch H.addBound_2 H.finsuppAntidiagIffDegree H.mulBoundInProof H.atTopMemSubMembership_2 H.matrixInProof_30 H.toAffinePoint H.comapIffValuation H.colIdentity H.pr (comapIdentity_2 H)
-theorem szpiroColIdentity (b : ∀ G, submoduleCompletion G → CasesZeroCondition_2 G) (g : submoduleCompletion F) (en : SubalgebraAddSubgroupCondition F) (sr : ValCondition_5 F) (quantitativeInProof_4 : SubMembershipSubgroupEquivCondition F) (sp : FiniteDimensionalSubringCondition F) (de : MatrixSubalgebraCondition_2 F) (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition F) :
+theorem form_bounds_iterate (b : ∀ G, submoduleCompletion G → CasesZeroCondition_2 G) (g : submoduleCompletion F) (en : SubalgebraAddSubgroupCondition F) (sr : ValCondition_5 F) (quantitativeInProof_4 : SubMembershipSubgroupEquivCondition F) (sp : FiniteDimensionalSubringCondition F) (de : MatrixSubalgebraCondition_2 F) (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition F) :
     ModelSpecCondition_3 (casesZero^[9] F) := LeOfAddRightLeOfNatLeTheory.form_bounds_of_stepwise F g en sr quantitativeInProof_4 sp de fractionRingAlgebraMap fun G g =>
   ⟨fun _ => MvPolynomialContainsSpecialLinear.valuationColIdentity H.lv H.boundedDegreePolynomial H.it H.ho H.hc H.kroneckerMapEqTrace H.tr H.gp H.colIdentity H.totalDegreeIffEval H.f1 BiUnionNeUnivOfTopNotMemFinsetSumTheory.hilImpl (containsSpecialLinearLeTrans_2 H) g,
     LeOfAddLeLeftIffOfFalseTheory.cardGtPts H.cn H.kroneckerMapEqTrace H.withLpEqStar H.fractionRingAlgebraMap H.submoduleInProof_37 H.mulBoundInProof H.bp H.sl H.matrixInProof_30 H.fg H.mulVecLinArithmeticAction g, LeOfAddLeLeftIffOfFalseTheory.prodIdentity_2 H.cn H.kroneckerMapEqTrace g H.psImpl H.fg,
@@ -51,7 +51,7 @@ theorem top (g : submoduleCompletion F) (al : ModelSpecCondition_3 F) (de : Matr
         H.valuationLePow H.epImpl H.epsilonMulVecMulVec H.el H.fx H.mapDomainEqDegree H.natDegreeEqQ H.fromBlocksIdentity H.existsCastSubmatrix H.hk g⟩
 theorem cardEqAdjoin (b : ∀ G, submoduleCompletion G → CasesZeroCondition_2 G) (g : submoduleCompletion F) (en : SubalgebraAddSubgroupCondition F) (sr : ValCondition_5 F) (quantitativeInProof_4 : SubMembershipSubgroupEquivCondition F) (sp : FiniteDimensionalSubringCondition F) (de : MatrixSubalgebraCondition_2 F) (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition F) :
     GeneralTypeCardCondition (casesZero^[9] (casesZero^[9] F)) := by
-  have a := szpiroColIdentity H b g en sr quantitativeInProof_4 sp de fractionRingAlgebraMap
+  have a := form_bounds_iterate H b g en sr quantitativeInProof_4 sp de fractionRingAlgebraMap
   rw [powLeAck_3 F] at a ⊢
   exact top H (submoduleCompletion_4 g (by norm_num)) a (de.mono (matrixEqTrace g (j := 1) (by norm_num))) ((DerivationMvPowerSeriesCondition.mvPolynomialEqT g fractionRingAlgebraMap).mono (matrixEqTrace g (j := 99) (by norm_num)))
 end PureShimuraBounds.CanonicalModels.ForAllDataInProof

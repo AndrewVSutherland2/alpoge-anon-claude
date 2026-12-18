@@ -81,8 +81,8 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     simp only [kkImpl]
     push_cast
     linarith
-  have e2 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.hArtinLSeriesIdentity_2, hw.hArtinLSeriesIdentity, secondScale]
-  have e3Impl : hOrder_17 = hOneNeZero ^ kkImpl C A₁ := by rw [hw.hAevalDistinctIdentity, hw.hArtinLSeriesIdentity_2, aevalDistinct_6]
+  have e2 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.eq_secondScale, hw.eq_firstScale, secondScale]
+  have e3Impl : hOrder_17 = hOneNeZero ^ kkImpl C A₁ := by rw [hw.hAevalDistinctIdentity, hw.eq_secondScale, aevalDistinct_6]
   have e4 : nEq_2 = hOrder_17 ^ (30 * kkImpl C A₁) := by rw [hw.hAevalDistinctIdentity_2, hw.hAevalDistinctIdentity, aevalDistinct_8]
   have hLogIdentity_3 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; linarith
   have hLogEqLogNonneg_9 : 0 ≤ Real.log 2 := Real.log_nonneg (by norm_num)
@@ -105,11 +105,11 @@ theorem sideBound_12 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : 
     rw [hw.hPowIdentity, kappa, hy]
     exact HN'leEqEqTheory.mulBoundInProof_137 (by nlinarith)
   have hPowEqBy_502 : carrierInProof_14 ^ 25 ≤ N₀ := by
-    rw [hw.hProdIdentity, algebraMapNeZero, ← hw.hArtinLSeriesIdentity]
+    rw [hw.hProdIdentity, algebraMapNeZero, ← hw.eq_firstScale]
     exact Nat.le_ceil _
   have hPowEqOneLePow_87 : 1 ≤ carrierInProof_14 ^ 25 := one_le_pow₀ (by linarith)
   have hLeOfDvdIdentity_2 : (N₀ : ℝ) ≤ 2 * carrierInProof_14 ^ 25 := by
-    rw [hw.hProdIdentity, algebraMapNeZero, ← hw.hArtinLSeriesIdentity]
+    rw [hw.hProdIdentity, algebraMapNeZero, ← hw.eq_firstScale]
     exact HN'leEqEqTheory.mulBoundInProof_137 hPowEqOneLePow_87
   have hLeMaxRightIdentity : (1 : ℝ) ≤ κ := by exact_mod_cast hOneStrictBound_3
   have hMulEqCastMul_2 : ((N₀ * κ : ℕ) : ℝ) = N₀ * κ := Nat.cast_mul _ _

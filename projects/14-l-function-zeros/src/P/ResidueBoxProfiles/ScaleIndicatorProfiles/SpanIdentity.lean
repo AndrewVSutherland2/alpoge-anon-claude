@@ -100,10 +100,10 @@ private theorem disjointDep_2 (a : ℝ) (B : Set ℝ) {e e' : ℕ} (hNeInProof :
     linarith
 
 theorem spanIdentity_112 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (L : PolynomialAPosMeasurableCondition p n) {B : Set ℝ} (hB : MeasurableSetPolynomialCondition L B)
-    {FlipCondition : FinSignTypeAttributeData r} (flipCondition_12 : MeasurableConditionCondition n FlipCondition) (hMc : ∀ i j μ, μ ∉ artinLSeries_5 L.a → FlipCondition i j μ = FlipCondition 0 j μ)
+    {FlipCondition : FinSignTypeAttributeData r} (flipCondition_12 : MeasurableConditionCondition n FlipCondition) (hMc : ∀ i j μ, μ ∉ tailSet L.a → FlipCondition i j μ = FlipCondition 0 j μ)
     {Z₁ : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)} (hGt_19 : IsUniformLocal fun ω => (Z ω, Z₁ ω)) (s : SpecAlgebraicClosureCarrier) (u : ℕ → SpecAlgebraicClosureCarrier) :
     coneRevSpan S L B Z s u ⊞₂ coneRev S n FlipCondition Z₁ s =
-      ((coneRev S n (indicatorMatrixZMod r L.a L.b L.c) Z s ⊞₂ coneRev S n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition) Z₁ s) ⊞₂
+      ((coneRev S n (indicatorMatrixZMod r L.a L.b L.c) Z s ⊞₂ coneRev S n (indicatorInProof_6 (tailSet L.a) FlipCondition) Z₁ s) ⊞₂
           boxSum (rangeFilter_14 L.a L.lo) (fun e => coneRev S n (depIndicator r L.a L.c L.polynomialInProof_4 B e) Z (u e) ⊞₂
             coneRev S n (indicatorInProof_6 (depInProof_20 L.a B e) FlipCondition) Z₁ (u e))) ⊞₂
         (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s ⊞₂ coneRev S n (indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition) Z₁ s) := by
@@ -115,19 +115,19 @@ theorem spanIdentity_112 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (L
   set E := rangeFilter_14 L.a L.lo with hE
   have measurableSetInProof_34 : MeasurableSet (⋃ e ∈ E, depInProof_20 L.a B e) :=
     Finset.measurableSet_biUnion _ fun e _ => measurableSetDep hMatrixBound_2 e
-  have hCoeffEqZero : MeasurableSet (artinLSeries_5 L.a) := measurableSetInProof_7 _
+  have hCoeffEqZero : MeasurableSet (tailSet L.a) := measurableSetInProof_7 _
   have isLtInProof_6 : MeasurableSet (rangeFilterDep L.a L.lo B) := measurableSetInProof_6 hMatrixBound_2
-  have hHUImpl : Disjoint (artinLSeries_5 L.a) (⋃ e ∈ E, depInProof_20 L.a B e) := by
+  have hHUImpl : Disjoint (tailSet L.a) (⋃ e ∈ E, depInProof_20 L.a B e) := by
     rw [Set.disjoint_left]
     intro μ h1 h2
     simp only [Set.mem_iUnion] at h2
     obtain ⟨e, _, he⟩ := h2
     exact he.1.2 h1
-  have hValuePos_36 : MeasurableConditionCondition n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition) := indicatorInProof_7 hCoeffEqZero flipCondition_12
+  have hValuePos_36 : MeasurableConditionCondition n (indicatorInProof_6 (tailSet L.a) FlipCondition) := indicatorInProof_7 hCoeffEqZero flipCondition_12
   have hMU : MeasurableConditionCondition n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) := indicatorInProof_7 measurableSetInProof_34 flipCondition_12
   have hMatrixDistinct : ∀ e, MeasurableConditionCondition n (indicatorInProof_6 (depInProof_20 L.a B e) FlipCondition) := fun e => indicatorInProof_7 (measurableSetDep hMatrixBound_2 e) flipCondition_12
   have hMr : MeasurableConditionCondition n (indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition) := indicatorInProof_7 isLtInProof_6 flipCondition_12
-  have hDepIdentity_20 : MeasurableConditionCondition n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition + indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) :=
+  have hDepIdentity_20 : MeasurableConditionCondition n (indicatorInProof_6 (tailSet L.a) FlipCondition + indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) :=
     fun i => measurableCondition_63 (hValuePos_36 i) (hMU i)
   have hDepIdentity_18 : ∀ e (i : Fin (r + 1)), indicatorInProof_6 (depInProof_20 L.a B e) FlipCondition i = indicatorInProof_6 (depInProof_20 L.a B e) FlipCondition 0 := by
     intro e i
@@ -137,22 +137,22 @@ theorem spanIdentity_112 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (L
     · rw [Set.indicator_of_mem h, Set.indicator_of_mem h]
       exact hMc i j μ h.1.2
     · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem h]
-  have nonnegativeLeMax : FlipCondition = indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition + indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition + indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition := by
+  have nonnegativeLeMax : FlipCondition = indicatorInProof_6 (tailSet L.a) FlipCondition + indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition + indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition := by
     funext i j μ
     simp only [Pi.add_apply, indicatorInProof_6]
-    show FlipCondition i j μ = (artinLSeries_5 L.a).indicator (FlipCondition i j) μ + (⋃ e ∈ E, depInProof_20 L.a B e).indicator (FlipCondition i j) μ +
-      (artinLSeries_5 L.a ∪ ⋃ e ∈ E, depInProof_20 L.a B e)ᶜ.indicator (FlipCondition i j) μ
-    by_cases h1 : μ ∈ artinLSeries_5 L.a
+    show FlipCondition i j μ = (tailSet L.a).indicator (FlipCondition i j) μ + (⋃ e ∈ E, depInProof_20 L.a B e).indicator (FlipCondition i j) μ +
+      (tailSet L.a ∪ ⋃ e ∈ E, depInProof_20 L.a B e)ᶜ.indicator (FlipCondition i j) μ
+    by_cases h1 : μ ∈ tailSet L.a
     · have h2 : μ ∉ ⋃ e ∈ E, depInProof_20 L.a B e := fun h => Set.disjoint_left.mp hHUImpl h1 h
       rw [Set.indicator_of_mem h1, Set.indicator_of_notMem h2,
-        Set.indicator_of_notMem (show μ ∉ (artinLSeries_5 L.a ∪ ⋃ e ∈ E, depInProof_20 L.a B e)ᶜ from fun h => h (Or.inl h1)),
+        Set.indicator_of_notMem (show μ ∉ (tailSet L.a ∪ ⋃ e ∈ E, depInProof_20 L.a B e)ᶜ from fun h => h (Or.inl h1)),
         add_zero, add_zero]
     · by_cases h2 : μ ∈ ⋃ e ∈ E, depInProof_20 L.a B e
       · rw [Set.indicator_of_notMem h1, Set.indicator_of_mem h2,
-          Set.indicator_of_notMem (show μ ∉ (artinLSeries_5 L.a ∪ ⋃ e ∈ E, depInProof_20 L.a B e)ᶜ from fun h => h (Or.inr h2)),
+          Set.indicator_of_notMem (show μ ∉ (tailSet L.a ∪ ⋃ e ∈ E, depInProof_20 L.a B e)ᶜ from fun h => h (Or.inr h2)),
           zero_add, add_zero]
       · rw [Set.indicator_of_notMem h1, Set.indicator_of_notMem h2,
-          Set.indicator_of_mem (show μ ∈ (artinLSeries_5 L.a ∪ ⋃ e ∈ E, depInProof_20 L.a B e)ᶜ from fun h => h.elim h1 h2),
+          Set.indicator_of_mem (show μ ∈ (tailSet L.a ∪ ⋃ e ∈ E, depInProof_20 L.a B e)ᶜ from fun h => h.elim h1 h2),
           zero_add, zero_add]
   have hLogBound_85 : indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition = (E.toList.map fun e => indicatorInProof_6 (depInProof_20 L.a B e) FlipCondition).sum := by
     funext i j μ
@@ -160,20 +160,20 @@ theorem spanIdentity_112 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (L
     simp only [Finset.sum_apply, indicatorInProof_6]
     exact Finset.indicator_biUnion_apply E (fun e => depInProof_20 L.a B e)
       (fun e _ e' _ hNeInProof => disjointDep_2 L.a B hNeInProof) μ
-  have hM : coneRev S n FlipCondition Z₁ s = (coneRev S n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition) Z₁ s ⊞₂
+  have hM : coneRev S n FlipCondition Z₁ s = (coneRev S n (indicatorInProof_6 (tailSet L.a) FlipCondition) Z₁ s ⊞₂
       coneRev S n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s) ⊞₂ coneRev S n (indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition) Z₁ s := by
     calc coneRev S n FlipCondition Z₁ s
-        = coneRev S n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition + indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition + indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition) Z₁ s :=
+        = coneRev S n (indicatorInProof_6 (tailSet L.a) FlipCondition + indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition + indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition) Z₁ s :=
           congrArg (fun t : FinSignTypeAttributeData r => coneRev S n t Z₁ s) nonnegativeLeMax
       _ = _ := by rw [addIdentity_40 S hDepIdentity_20 hMr dependsOnInProof_15 s, addIdentity_40 S hValuePos_36 hMU dependsOnInProof_15 s]
-  have hDepIdentity_24 : coneRev S n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition) Z₁ s ⊞₂ coneRev S n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s =
-      coneRev S n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition + indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s :=
+  have hDepIdentity_24 : coneRev S n (indicatorInProof_6 (tailSet L.a) FlipCondition) Z₁ s ⊞₂ coneRev S n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s =
+      coneRev S n (indicatorInProof_6 (tailSet L.a) FlipCondition + indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s :=
     (addIdentity_40 S hValuePos_36 hMU dependsOnInProof_15 s).symm
   have hMeasurableSetIdentity : coneRev S n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s =
       boxSum E (fun e => coneRev S n (indicatorInProof_6 (depInProof_20 L.a B e) FlipCondition) Z₁ (u e)) := by
     rw [hLogBound_85, sumEqFoldr_2 S dependsOnInProof_15 _ _ hMatrixDistinct hDepIdentity_18 s u]
     rfl
-  have isHomogeneousInProof_97 : IsFixedByStabilizer Z (coneRev S n (indicatorMatrixZMod r L.a L.b L.c) Z s) := submoduleMatrix_22 S (ValRevAeRestrictMemTheory.artinLSeries_23 L) hZImpl s
+  have isHomogeneousInProof_97 : IsFixedByStabilizer Z (coneRev S n (indicatorMatrixZMod r L.a L.b L.c) Z s) := submoduleMatrix_22 S (ValRevAeRestrictMemTheory.measurableCondition_indicatorMatrix L) hZImpl s
   have hFc : IsFixedByStabilizer Z (coneRev S n (indicatorToNNReal_2 r L.a L.lo L.b L.c B) Z s) := submoduleMatrix_22 S (ValRevAeRestrictMemTheory.nNRealCoeNonneg L hMatrixBound_2) hZImpl s
   have hFE : IsFixedByStabilizer Z (boxSum E fun e => coneRev S n (depIndicator r L.a L.c L.polynomialInProof_4 B e) Z (u e)) := by
     refine submoduleMatrixFoldr_3 _ fun x hx => ?_
@@ -182,9 +182,9 @@ theorem spanIdentity_112 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (L
   have hHDvdAlgebraMap := matrixCondition_10 S hValuePos_36 dependsOnInProof_15 s
   have hNUImpl := matrixCondition_10 S hMU dependsOnInProof_15 s
   have hLogBound := matrixCondition_10 S hMr dependsOnInProof_15 s
-  have hMatrixConditionEqBy_14 : IsPolarToInvariants (coneRev S n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition) Z₁ s ⊞₂ coneRev S n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s) := by
+  have hMatrixConditionEqBy_14 : IsPolarToInvariants (coneRev S n (indicatorInProof_6 (tailSet L.a) FlipCondition) Z₁ s ⊞₂ coneRev S n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s) := by
     rw [hDepIdentity_24]; exact matrixCondition_10 S hDepIdentity_20 dependsOnInProof_15 s
-  have hMatrixConditionMemDep : IsPolarToInvariants ((coneRev S n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition) Z₁ s ⊞₂ coneRev S n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s) ⊞₂
+  have hMatrixConditionMemDep : IsPolarToInvariants ((coneRev S n (indicatorInProof_6 (tailSet L.a) FlipCondition) Z₁ s ⊞₂ coneRev S n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s) ⊞₂
       coneRev S n (indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition) Z₁ s) := by
     rw [← hM]; exact matrixCondition_10 S flipCondition_12 dependsOnInProof_15 s
   have hMvPolynomialIdentity_7 := submoduleMatrix_22 S hValuePos_36 dependsOnInProof_15 s
@@ -198,7 +198,7 @@ theorem spanIdentity_112 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (L
     (fun e i j μ h => Set.indicator_of_notMem h _) (fun e i j μ h => Set.indicator_of_notMem h _) u
   simp only [coneRevSpan]
   rw [hM, boxMidIdentityEq _ (_ ⊞₂ coneRev S n (indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition) Z₁ s), ← hstep1, ← hstep2,
-    boxMidIdentityEq (coneRev S n (indicatorInProof_6 (artinLSeries_5 L.a) FlipCondition) Z₁ s), boxMidIdentityEq (coneRev S n (indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition) Z₁ s),
+    boxMidIdentityEq (coneRev S n (indicatorInProof_6 (tailSet L.a) FlipCondition) Z₁ s), boxMidIdentityEq (coneRev S n (indicatorInProof_6 (rangeFilterDep L.a L.lo B) FlipCondition) Z₁ s),
     boxMidIdentityEq (coneRev S n (indicatorInProof_6 (⋃ e ∈ E, depInProof_20 L.a B e) FlipCondition) Z₁ s), hMeasurableSetIdentity, hstep3]
 
 end ArtinLSeries.IndicatorProfiles.MeasurableSetNNRealTheory

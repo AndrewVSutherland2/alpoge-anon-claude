@@ -110,15 +110,15 @@ theorem sumGt (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (β : ℕ →₀ ℝ) 
 omit [W.IsDense] in
 theorem valueEqZero_109 : AddSubmonoidIsFormCondition W ι g 0 = 0 := spanEqZero _
 theorem addIdentity_125 : AddSubmonoidIsFormCondition W ι g (β + β') = AddSubmonoidIsFormCondition W ι g β ⊞₂ AddSubmonoidIsFormCondition W ι g β' :=
-  (sumGt ι g _).isomorphicImpl ((sumGt ι g β).box evalIffSmul_3 (sumGt ι g β')) fun _ _ =>
+  (sumGt ι g _).eq_of_eqOn ((sumGt ι g β).box evalIffSmul_3 (sumGt ι g β')) fun _ _ =>
     Finsupp.sum_add_index' (fun _ => zero_mul _) fun _ _ _ => add_mul _ _ _
 theorem sumGtIsomorphicEq (c : ℝ≥0) : AddSubmonoidIsFormCondition W ι g ((c : ℝ) • β) = c • AddSubmonoidIsFormCondition W ι g β :=
-  (sumGt ι g _).isomorphicImpl ((sumGt ι g β).smul evalIffSmul_3 c) fun _ _ => by
+  (sumGt ι g _).eq_of_eqOn ((sumGt ι g β).smul evalIffSmul_3 c) fun _ _ => by
     rw [Finsupp.sum_smul_index' fun _ => zero_mul _, Finsupp.mul_sum]
     simp only [smul_eq_mul, mul_assoc]
 theorem finsuppEqSubMembership (l : ℕ) (b : ℝ) :
     AddSubmonoidIsFormCondition W ι g (Finsupp.single l b) = subMembership ((matrixZModSubgroupZMod ι g l).top W) ((matrixZModSubgroupZMod ι g l).existsCharZeroIsAlgClosed W) b :=
-  (sumGt ι g _).isomorphicImpl (subMembershipGtMatrix l b) fun _ _ => Finsupp.sum_single_index (zero_mul _)
+  (sumGt ι g _).eq_of_eqOn (subMembershipGtMatrix l b) fun _ _ => Finsupp.sum_single_index (zero_mul _)
 theorem finsuppIdentity_15 (l : ℕ) (c : ℝ≥0) : AddSubmonoidIsFormCondition W ι g (Finsupp.single l c) = c • entropyFiltration W (vEqZero ι g l) := by
   rw [finsuppEqSubMembership, subMembership, Real.toNNReal_coe, Real.toNNReal_of_nonpos (neg_nonpos.2 c.coe_nonneg), RadialMetricAction.valueEqZero_3,
     boxEqTop, (coordSubgroupZMod ι g l).top]

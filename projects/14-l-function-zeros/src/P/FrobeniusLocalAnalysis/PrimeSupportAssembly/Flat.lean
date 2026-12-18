@@ -58,7 +58,7 @@ theorem flat :
   have hn : subalgebraInProof.x ≤ (subalgebraInProof.sc.n : ℝ) := by rw [subalgebraInProof.scales.n_eq]; exact Nat.le_ceil _
   have hnm : ∀ ν τ u, polyInProof subalgebraInProof.η (fun j => (subalgebraInProof.ψ ν τ j : ℝ)) (subalgebraInProof.start ν) u ≠ 0 →
       (subalgebraInProof.start ν : ℝ) * subalgebraInProof.η ≤ u ∧ u < subalgebraInProof.start ν * subalgebraInProof.η + β₀ ∧ ∃ j, subalgebraInProof.ψ ν τ j ≠ 0 :=
-    fun ν τ u h => LeEdivIffMulLeIteCondEqFalseTheory.scalarColumnImageNeZero hη (fun j hj => subalgebraInProof.ψ_zero ν τ j hj) h
+    fun ν τ u h => LeEdivIffMulLeIteCondEqFalseTheory.bounds_of_stepFunction_ne_zero hη (fun j hj => subalgebraInProof.ψ_zero ν τ j hj) h
   have hPolyDistinct : ∀ ν τ u, polyInProof subalgebraInProof.η (fun j => (subalgebraInProof.ψ ν τ j : ℝ)) (subalgebraInProof.start ν) u ≠ 0 →
       0 ≤ u ∧ u < Real.log subalgebraInProof.x := by
     intro ν τ u h
@@ -74,7 +74,7 @@ theorem flat :
     rcases subalgebraInProof.matrixInProof_15 ν ν' hNeInProof hb τ h3 h3Impl with hc | hc <;> linarith
   have hSubalgebraEqBy_38 : ∀ b' τ u, 0 ≤ subalgebraInProof.repEqZero b' τ u := by
     intro b' τ u; unfold QuantitativeNeZeroStartScData.repEqZero univFilter_10
-    exact Finset.sum_nonneg fun ν _ => LeEdivIffMulLeIteCondEqFalseTheory.scalarColumnImageNonneg _ _ _ _
+    exact Finset.sum_nonneg fun ν _ => LeEdivIffMulLeIteCondEqFalseTheory.stepFunction_nonneg _ _ _ _
   have hSubalgebraIdentity_73 : ∀ b' τ u, ∃ m : ℕ, subalgebraInProof.repEqZero b' τ u = m := by
     intro b' τ u; unfold QuantitativeNeZeroStartScData.repEqZero univFilter_10
     refine Finset.sum_induction _ (fun r : ℝ => ∃ m : ℕ, r = m) ?_ ⟨0, by simp⟩
@@ -86,7 +86,7 @@ theorem flat :
     · obtain ⟨ν, zMod_272, hν⟩ := h
       rw [Finset.sum_eq_single_of_mem ν (by simp [zMod_272]) ?_]
       · have := subalgebraInProof.num_le ν
-        exact (LeEdivIffMulLeIteCondEqFalseTheory.scalarColumnImageLeAdd (M := subalgebraInProof.num ν) (fun j => subalgebraInProof.hNumBound ν τ j) u).trans (by linarith)
+        exact (LeEdivIffMulLeIteCondEqFalseTheory.stepFunction_le (M := subalgebraInProof.num ν) (fun j => subalgebraInProof.hNumBound ν τ j) u).trans (by linarith)
       · intro ν' hν' hNeInProof; by_contra hc
         exact hnd ν' ν τ u hNeInProof ((Finset.mem_filter.1 hν').2.trans zMod_272.symm) hc hν
     · push Not at h
@@ -108,7 +108,7 @@ theorem flat :
     intro b' i τ u; unfold logInProof_36; split_ifs <;> simp
   have hS0 : ∀ k τ u, 0 ≤ R.S k τ u := by
     intro k τ u; cases k with
-    | inl ν => exact LeEdivIffMulLeIteCondEqFalseTheory.scalarColumnImageNonneg _ _ _ _
+    | inl ν => exact LeEdivIffMulLeIteCondEqFalseTheory.stepFunction_nonneg _ _ _ _
     | inr bi =>
       show 0 ≤ logInProof_36 R.valuationBound_2 R.shiftLastCoord subalgebraInProof.sc.n (subalgebraInProof.repEqZero bi.1) bi.2 τ u
       rcases hpc bi.1 bi.2 τ u with h | h <;> rw [h]
@@ -125,7 +125,7 @@ theorem flat :
     intro k τ u; cases k with
     | inl ν =>
       have := subalgebraInProof.num_le ν
-      exact (LeEdivIffMulLeIteCondEqFalseTheory.scalarColumnImageLeAdd (M := subalgebraInProof.num ν) (fun j => subalgebraInProof.hNumBound ν τ j) u).trans (by linarith)
+      exact (LeEdivIffMulLeIteCondEqFalseTheory.stepFunction_le (M := subalgebraInProof.num ν) (fun j => subalgebraInProof.hNumBound ν τ j) u).trans (by linarith)
     | inr bi =>
       show logInProof_36 R.valuationBound_2 R.shiftLastCoord subalgebraInProof.sc.n (subalgebraInProof.repEqZero bi.1) bi.2 τ u ≤ subalgebraInProof.sc.n
       rcases hpc bi.1 bi.2 τ u with h | h <;> rw [h]

@@ -19,7 +19,7 @@ theorem liftHeight (bGt : ValuationConditionJumpCondition) (framesInProof_9 : Li
     (powGt_10 : LiftCondition_26) (maximalIdealEqLog : LiftCondition_34) (mvPolynomialInProof_49 : LiftCondition_46)
     (tensorInProof : LiftCondition_23) (comapBound : SystemLeadCondition_6) (algebraicIndependentIdentity : LiftCondition_27) (algebraMapIff : LiftCondition_22)
     (liftCondition_236 : LiftCondition_94) (hXEqZero : LiftCondition_44) (langInProof_6 : LiftCondition_48)
-    (hypersurfaceImpl : LiftCondition_28) (vojtaConstArithmetic : LiftDualConditionCondition_2) (cover : LiftDualConditionCondition_3)
+    (hypersurfaceImpl : LiftCondition_28) (argumentInProof_194 : LiftDualConditionCondition_2) (cover : LiftDualConditionCondition_3)
     (expansionInProof_3 : LiftDualConditionCondition) (impArithmeticGt : DualConditionCondition) : ModelConditionCondition_4 := by
   intro G G' hJImpl logHeightInProof_12 hNV
   obtain ⟨good, hG'⟩ := hJImpl
@@ -43,7 +43,7 @@ theorem liftHeight (bGt : ValuationConditionJumpCondition) (framesInProof_9 : Li
   have hGcdEqLeOfDvd := algebraicIndependentIdentity comapBound _ _ (lift 5 6 (by norm_num)) hPowEqLeTrans_12
   have hLiftIdentity_7 := langInProof_6 _ _ (lift 5 6 (by norm_num)) (hXEqZero _ _ (lift 4 5 (by norm_num)) (sz 4))
   have hr3Impl := sumBoundUniv _ _ (lift 2 3 (by norm_num)) (sz 2) hq2Impl
-  have hLiftIdentity_12 := vojtaConstArithmetic _ _ (lift 3 4 (by norm_num)) (sz 3) hr3Impl hf3Impl
+  have hLiftIdentity_12 := argumentInProof_194 _ _ (lift 3 4 (by norm_num)) (sz 3) hr3Impl hf3Impl
   have hValuationPolynomial := expansionInProof_3 PairForm.neIffCastNeZero PairForm.finrankIdentityFinitePlace _ _ (top 4 (by norm_num)) (sz 4)
     (liftCondition_220 _ _ (lift 3 4 (by norm_num)) (sz 3)) (cover _ _ (lift 3 4 (by norm_num)) (sz 3)) hLiftIdentity_12
   exact ⟨frames CharZeroCondition.finitePlaceUniv _ _ (top 2 (by norm_num)) hq2Impl ht2Impl (normedFieldEqNorm 2), algebraicIndependentIdentity comapBound _ _ (top 5 (by norm_num)) hPowEqLeTrans_12,

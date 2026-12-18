@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.TowerConstants.LogRadicalCutoffLeTowerOfSteps
 import P.ResidueGeometry.PrimeErrorTerms.ContainsSpecialLinearIdentity
 
 noncomputable section
@@ -45,12 +45,12 @@ theorem arithmeticCondition_10 : ArithmeticCondition_94 := by
   have small : 3 * LeFloorIffPrimesTheory.subringMembership t < 1 - 1 / 2 := by
     have : LeFloorIffPrimesTheory.subringMembership t ≤ (20 : ℝ)⁻¹ ^ 2 := pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) hTBound_5) 2
     linarith
-  obtain ⟨ζ, ζ', logInProof_11, comapSubmodule_3⟩ := primesRes (θ := 1 / 2) le_rfl (by norm_num) (by linarith [hB.hBBound])
+  obtain ⟨ζ, ζ', logInProof_11, argumentInProof_175⟩ := primesRes (θ := 1 / 2) le_rfl (by norm_num) (by linarith [hB.hBBound])
     (by linarith) small (finrankEqSubmodule _ (by unfold maxInProof_5; omega)) (by linarith [hB.powBoundInProof_9]) lifts
   obtain ⟨S, num, sizes, e, -⟩ := LeFloorIffPrimesTheory.PairMemDomUpperData.castNonnegLog (Arithmetic.E.PairMemDomUpperData.filterInProof.leTransLtOfLtOfLe Arithmetic.E.PairMemDomUpperData.filterInProof.leTransOneLePow)
     (LeFloorIffPrimesTheory.PairMemDomUpperData.hzErr LeFloorIffPrimesTheory.PairMemDomUpperData.hzCastNonneg) (LeFloorIffPrimesTheory.PairMemDomUpperData.logPowBound Arithmetic.E.PairMemDomUpperData.partsDep)
     LeFloorIffPrimesTheory.PairMemDomUpperData.powBoundLog LeFloorIffPrimesTheory.PairMemDomUpperData.ZetaCarrier.logTpos
-    ⟨maxInProof_5 n, maxInProof_5 n * 530, 2000, J, t, hc, hB, ζ, ζ', logInProof_11, comapSubmodule_3⟩ 𝔖 h𝔖 card
+    ⟨maxInProof_5 n, maxInProof_5 n * 530, 2000, J, t, hc, hB, ζ, ζ', logInProof_11, argumentInProof_175⟩ 𝔖 h𝔖 card
   exact ⟨S, num, by rw [e]; exact hB, sizes⟩
 
 end Arithmetic.AbcPolynomialMethod

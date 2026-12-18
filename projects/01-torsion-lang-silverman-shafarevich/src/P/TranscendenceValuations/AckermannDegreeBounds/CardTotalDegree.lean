@@ -51,7 +51,7 @@ theorem aevalEqRange [CharZero k] [IsAlgClosed Ω] (hT : 2 ≤ T) (hS : TotalDeg
     (isIntegral_algebraMap (x := (⟨z' i, Algebra.subset_adjoin ⟨i, rfl⟩⟩ : Algebra.adjoin k (range z'))))
   have valuationEqOne_8 : AlgebraicIndependent k fun a => aeval z' (lin (c a)) := aEqZero_3.2 ((Nat.cast_le.2 (Fintype.card_fin _).le).trans
     ((aEqZero_3.1 i1Impl).trans (finrankBound_2 (t := fun a => aeval z' (lin (c a))) fun i => (int i.1).isAlgebraic)))
-  obtain ⟨d, hd⟩ := ValuationHeightToolkit.D.cardNeOne (k := k) _ ((finite_of_encard_le_coe (ValuationHeightToolkit.D.aevalEqEncard z' (fun a => lin (c a)) (subEqSubmoduleSystem valuationEqOne_8)
+  obtain ⟨d, hd⟩ := ValuationHeightToolkit.D.cardNeOne (k := k) _ ((finite_of_encard_le_coe (ValuationHeightToolkit.D.aevalEqEncard z' (fun a => lin (c a)) (isIntegrallyClosed_adjoin_range valuationEqOne_8)
     int Ω fun a => aeval z (lin (c a)))).insert z)
   obtain ⟨Y, y0Impl, y1Impl, y2⟩ : ∃ Y : Option (Fin (Fintype.card I)) → MvPolynomial ι k, (∀ o, (Y o).totalDegree ≤ 1) ∧ Y none = lin d ∧
     ∀ a, lin (c a) = Y (some a) := ⟨fun o => lin (o.elim d c), fun _ => l1 _, rfl, fun _ => rfl⟩

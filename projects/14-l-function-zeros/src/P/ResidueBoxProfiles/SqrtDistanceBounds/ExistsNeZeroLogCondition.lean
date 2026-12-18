@@ -21,8 +21,8 @@ theorem existsNeZeroLogCondition_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 → LogCondition_3 β r sc envInProof US FixMemMvPolynomialSymplecticGroup Q →
     ∀ (J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (Φ := Φ) (β := β) (r := r) h η k₀ x).of_applyInProof h η))
       (labOfApply : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup (dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ))),
-      CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)
-          ((artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) →
+      CondSuccCondition (FamImpl.smul (interpDenominator β r : ℝ≥0) (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)
+          ((interpDenominator β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) →
       ∀ i : Fin 3, CoeffCondition_3 (setoidInProof (Φ := Φ) (β := β) (r := r) (some (onePointZMod_3 i)) Q
         (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (sc.G ^ 2) (2 * ResidueFamilyEstimates.oneInProof sc 5) := by
   refine ⟨2000, ?_⟩
@@ -40,8 +40,8 @@ theorem existsNeZeroLogCondition_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
       rw [le_div_iff₀ hβ]
       nlinarith
     linarith
-  have hDominantModulusEqLtOfLeOfNe : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
-    unfold artinLSeriesCutOutInWeight_2
+  have hDominantModulusEqLtOfLeOfNe : (1 : ℝ) ≤ interpDenominator β r := by
+    unfold interpDenominator
     push_cast
     linarith
   have hFrameIdentity_4 : (stepCount β r : ℝ) ≤ Θ := hR.realInProof_8
@@ -63,8 +63,8 @@ theorem existsNeZeroLogCondition_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
   have hs2Impl : sc.T ^ (1 / 1000 : ℝ) = sc.T ^ (1 / 2000 : ℝ) * sc.T ^ (1 / 2000 : ℝ) := by
     rw [← Real.rpow_add (by linarith)]
     norm_num
-  have hρ : (((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) + (stepCount β r : ℝ) + ((2 * r : ℝ≥0) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
-    have hinv : (((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) ≤ 1 := by
+  have hρ : (((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) + (stepCount β r : ℝ) + ((2 * r : ℝ≥0) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
+    have hinv : (((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) ≤ 1 := by
       rw [NNReal.coe_inv, NNReal.coe_natCast]
       exact inv_le_one_of_one_le₀ hDominantModulusEqLtOfLeOfNe
     have hAddNeZero : ((2 * r : ℝ≥0) : ℝ) = 2 * r := by push_cast; ring
@@ -96,9 +96,9 @@ theorem existsNeZeroLogCondition_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
   have hnm : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) :=
     le_trans hR.card_le (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))
   have hE := ShiftedCoefficientFamilies.coeffConditionFam (Φ := Φ × Fin (r + 1)) (r := stepCount β r) (Q := fun _ => FixMemMvPolynomialSymplecticGroup) (Q' := fun _ => Q) hT
-    (some (onePointZMod_3 i)) hvImpl (2 * r : ℝ≥0) ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) hρ labOfApply hQ' differentiableOnEqExp hnm
+    (some (onePointZMod_3 i)) hvImpl (2 * r : ℝ≥0) ((interpDenominator β r : ℝ≥0)⁻¹) hρ labOfApply hQ' differentiableOnEqExp hnm
   have hn1 := ShiftedCoefficientFamilies.evalIdentity_33 (q' := fun _ : SubringOrderExponentTestData Φ β r => Q) (some (onePointZMod_3 i)) (2 * r : ℝ≥0) valuationAlgebraMap_5
-  have hn2 := FamilyOperations.CondSuccCondition.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) hn1
+  have hn2 := FamilyOperations.CondSuccCondition.smul ((interpDenominator β r : ℝ≥0)⁻¹) hn1
   have hMBound_13 : Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) ≤ sc.T ^ (1 / 200000 : ℝ) := by
     have h1 := Real.sqrt_le_sqrt hR.card_le
     rw [Real.sqrt_eq_rpow (sc.T ^ (1 / 100000 : ℝ)), ← Real.rpow_mul hT0Impl] at h1
@@ -111,7 +111,7 @@ theorem existsNeZeroLogCondition_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
           mul_le_mul_of_nonneg_left hMBound_13 (Real.rpow_nonneg hT0Impl _)
       _ = sc.T ^ (-((1 / 3 : ℝ) ^ 1) + 1 / 200000) := (Real.rpow_add (by linarith) _ _).symm
       _ ≤ sc.T ^ (-((1 / 3 : ℝ) ^ 5)) := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-  have hcancelImpl : (((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * ((artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 *
+  have hcancelImpl : (((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * ((interpDenominator β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 *
       Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) = ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
     rw [NNReal.coe_inv, NNReal.coe_natCast]
     field_simp
@@ -121,9 +121,9 @@ theorem existsNeZeroLogCondition_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.Pai
   have hd := hn2 X hX
   rw [hcancelImpl] at hd
   calc dist u ((setoidInProof (Φ := Φ) (β := β) (r := r) (some (onePointZMod_3 i)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
-      ≤ dist u ((FamImpl.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q) (some (onePointZMod_3 i)) (2 * r : ℝ≥0)
+      ≤ dist u ((FamImpl.smul ((interpDenominator β r : ℝ≥0)⁻¹) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q) (some (onePointZMod_3 i)) (2 * r : ℝ≥0)
           (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply))).Y X) +
-        dist ((FamImpl.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q) (some (onePointZMod_3 i)) (2 * r : ℝ≥0)
+        dist ((FamImpl.smul ((interpDenominator β r : ℝ≥0)⁻¹) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q) (some (onePointZMod_3 i)) (2 * r : ℝ≥0)
           (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply))).Y X)
           ((setoidInProof (Φ := Φ) (β := β) (r := r) (some (onePointZMod_3 i)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X) :=
         dist_triangle _ _ _

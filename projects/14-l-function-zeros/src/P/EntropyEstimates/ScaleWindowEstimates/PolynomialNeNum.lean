@@ -2,7 +2,7 @@ module
 
 public import P.EntropyEstimates.ScaleWindowEstimates.PairFilterLogUpdateCommData
 public import P.EntropyEstimates.ScaleWindowEstimates.SubmoduleMatrix
-public import P.EntropyEstimates.ScaleWindowEstimates.FactorialLeExp
+public import P.EntropyEstimates.ScaleWindowEstimates.IcoIndicatorLamCondition
 public import P.EntropyEstimates.ScaleWindowEstimates.ExpMulPos
 public import P.EntropyEstimates.ScaleWindowEstimates.ExistsTopBound
 public import P.EntropyEstimates.ScaleWindowEstimates.LogLeMax
@@ -67,7 +67,7 @@ theorem polynomialNeNum (hH : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   have hst : ∀ α : matrixInProof_2 κ m, MeasurableCondition sc.n (icoIndicator_2 g i₀ kl hMap α) := fun α =>
     ZeroFreeHalfPlane.Cone.CoeMaxCoeMinTheory.measurableCondition_4 (ArtinLSeries.HgoalCoprimeOneLeftTheory.measurableCondition_44 g i₀ kl hMap α) (hS.hMLeR.trans hS.r_le_n)
   have hon : ∀ α : matrixInProof_2 κ m, g.LamCondition (icoIndicator_2 g i₀ kl hMap α) := fun α =>
-    ArtinLSeries.HgoalCoprimeOneLeftTheory.artinLSeriesFilter_7 i₀ kl hMap hS.hAddBound_4 α
+    ArtinLSeries.HgoalCoprimeOneLeftTheory.icoIndicator_lamCondition i₀ kl hMap hS.hAddBound_4 α
   have hle : ∀ α : matrixInProof_2 κ m, ∀ j μ, icoIndicator_2 g i₀ kl hMap α j μ ≤ 1 := fun α j μ =>
     ArtinLSeries.Filter.RpowLeRpowRLeTheory.oneBound_103 i₀ kl hMap α j μ
   have hEqInProof_41 : ∀ α : matrixInProof_2 κ m, Nonempty (w.AtTopMeasureCondition sc' (Q₂ α.2) (icoIndicator_2 g i₀ kl hMap α)) := fun α =>

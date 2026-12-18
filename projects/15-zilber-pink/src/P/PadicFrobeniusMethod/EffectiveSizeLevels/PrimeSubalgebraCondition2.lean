@@ -18,7 +18,7 @@ abbrev SubalgebraLocCondition_2 {naturalInProof_36 Sₜ} {Q : ∀ {D : Dt} {C : 
 abbrev PrimeSubalgebraCondition {naturalInProof_36 Sₜ} {Q : ∀ (_ : ℕ) {n l : ℕ}, SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l → (Fin l → ℤ) → ChevalleyGroups.LtImpl l → ℕ → Prop} (_ : SubalgebraPrimeCondition naturalInProof_36 Sₜ Q) {p : ℕ} (e : Loc p) : Prop :=
   ∀ Λ, Q p e.H e.μ Λ 0
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p N N' m : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {P Q : Pt e} {Λ : ChevalleyGroups.LtImpl e.l} {h h' h₃ b : FlipCondition e.s.N e.K}
-  {r : subringPadicAlgCl e.toLoc} {G G' Γ k k' : FlipCondition e.s.N (SubmoduleSystemMatrixCondition m e.W)} {G₀ γ : FlipCondition e.s.N e.W} {ε : SubmoduleSystemMatrixCondition m e.W →+* e.w.V} {φ : SubmoduleSystemMatrixCondition m e.W →+* SubmoduleSystemMatrixCondition m e.W}
+  {r : subringPadicAlgCl e.toLoc} {G G' Γ k k' : FlipCondition e.s.N (FinMvPowerSeries m e.W)} {G₀ γ : FlipCondition e.s.N e.W} {ε : FinMvPowerSeries m e.W →+* e.w.V} {φ : FinMvPowerSeries m e.W →+* FinMvPowerSeries m e.W}
 variable (E : ackIterateSuccApply e) (psImpl : PrimeLiftCondition)
 include E
 theorem isoPhiReplace_2 {matrixMulVec : MvPolynomialTopCondition_26} (nb : PrimeSubalgebraCondition matrixMulVec e.toLoc) (Δ : ValuationAlgebraMapNatTraceDualData Λ P) (φ i) : MvPowerSeriesLiftCondition e.H Δ.a (e.subMemSubmodule Δ.c φ) (Δ.a.d i) (.id _) Δ.F Δ.k⁻¹ := by
@@ -30,7 +30,7 @@ theorem isoPhiReplace_2 {matrixMulVec : MvPolynomialTopCondition_26} (nb : Prime
     (rangeIdentity_7 (liftInProof E) (E.elimBound.2 p e.toLoc).2.2.2.2.1.2 o.pad.1 _ C)
 include psImpl
 theorem famEqConstantCoeff_2 {bothIdealIdentity : MvPolynomialTopCondition_14} (sumLeIsNonarchimedean : PrimeSubalgebraCondition bothIdealIdentity e.toLoc) (Δ : ValuationAlgebraMapNatTraceDualData Λ P) (w1Impl : e.Wf Λ b Δ.h (Δ.a.G.map constantCoeff)) (sl : e.SubalgebraToSubringCondition h₃ Δ.h)
-    {G : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)} (wn : submoduleInProof_38 p e.H e.μ Λ G) (w : e.Wf Λ b h₃ (G.map constantCoeff)) :
+    {G : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)} (wn : submoduleInProof_38 p e.H e.μ Λ G) (w : e.Wf Λ b h₃ (G.map constantCoeff)) :
     ∃ ξ κ Y, FamImpl p e.H e.μ Λ Δ.a r.φ₁ G ξ κ ∧ PrimrecPrimrecRelCondition e.H Δ.a (Ideal.span {(p : e.W)}) constantCoeff (constantCoeff.comp ξ) Y ∧ polynomialInProof_3 0 Λ κ ∧
       κ.map constantCoeff * Y ∈ ChevalleyGroups.G e.H ⊤ ⊤ ∧ Δ.h = h₃ * padicIntDistinct e (κ.map constantCoeff * Y) := by
   obtain ⟨_, s2, s3Impl⟩ := sl
@@ -53,8 +53,8 @@ theorem famEqConstantCoeff_2 {bothIdealIdentity : MvPolynomialTopCondition_14} (
   rw [← mul_nonsing_inv_cancel_right _ (Matrix.map _ _) (analyticAtGtDet y2), map_mul]
   exact mul_mem j2Impl ((E.subgroupEquiv_2 (.id _) (subalgebraAutSubmoduleMatrix.aut isUnitMemMaximalIdeal (subalgebraAutSubmoduleMatrix.isOpenMemTarget isUnitMemMaximalIdeal y2 (E.valuationBound ▸ hRLeY))).2).2.2 _)
 theorem polynomialMemExistsSingle {matrixMulVec : MvPolynomialTopCondition_26} (nb : PrimeSubalgebraCondition matrixMulVec e.toLoc) {bothIdealIdentity : MvPolynomialTopCondition_14} (sumLeIsNonarchimedean : PrimeSubalgebraCondition bothIdealIdentity e.toLoc) (subIsSymm : ∀ P Q : Pt e, subringInProof_13 P Q → subringInProof_13 Q P) (Δ : ValuationAlgebraMapNatTraceDualData Λ P)
-    (m : intermediateFieldMatrix P h b) (sl : e.SubalgebraToSubringCondition h h₃) {G : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)} (wn : submoduleInProof_38 p e.H e.μ Λ G) (w : e.Wf Λ b h₃ (G.map constantCoeff)) :
-    ∃ (ξ : SubmoduleSystemMatrixCondition Δ.m e.W →+* SubmoduleSystemMatrixCondition 1 e.W) (κ : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)) (P' : Pt e), DerivationSubmoduleDiagonalCondition e.H Λ κ ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ κ ∧ polynomialInProof_3 0 Λ κ ∧
+    (m : intermediateFieldMatrix P h b) (sl : e.SubalgebraToSubringCondition h h₃) {G : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)} (wn : submoduleInProof_38 p e.H e.μ Λ G) (w : e.Wf Λ b h₃ (G.map constantCoeff)) :
+    ∃ (ξ : FinMvPowerSeries Δ.m e.W →+* FinMvPowerSeries 1 e.W) (κ : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)) (P' : Pt e), DerivationSubmoduleDiagonalCondition e.H Λ κ ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ κ ∧ polynomialInProof_3 0 Λ κ ∧
       distLeAdd (Ideal.span {(p : e.W)}) constantCoeff (constantCoeff.comp ξ) ∧ subringInProof_13 P P' ∧ P'.a ∈ existsSingle D p 3 ∧ frameInProof P' h₃ b ∧
       PrimeOverCondition Δ.c r P' h₃ G (ξ.comp Δ.F) (κ * Δ.k.map ξ) := by
   obtain ⟨k1Impl, s1, w1Impl⟩ := constantCoeffMemSubalgebra E psImpl subIsSymm Δ m

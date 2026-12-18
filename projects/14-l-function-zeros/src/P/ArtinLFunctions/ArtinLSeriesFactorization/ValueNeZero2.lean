@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesCondition
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.DifferentiableEqGamma2
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.NormBound
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ValueNeZero
@@ -17,11 +17,11 @@ variable {M : Type} [Field M] [NumberField M] [IsGalois ℚ M]
 
 theorem valueNeZero_191 (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIsGaloisCondition) (hZImpl : NumberFieldDifferentiableCondition_2)
     (nhdsInProof : ZeroFreeHalfPlane.AllRegularizedZetaZeroFreeRightOfHalf) (errInProof_14 : FiniteDimensionalCharZeroCondition_2) (H : Subgroup Gal(M/ℚ)) (ψ : H →* ℂˣ) (F : ℂ → ℂ) (hF : Differentiable ℂ F)
-    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ artinLSeries_14 ψ * Complex.exp (artinLSeries_6 (artinLSeries_3 H ψ) s))
+    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) s))
     (φ : M →+* ℂ) (τ : Gal(M/ℚ)) (hτ : ComplexEmbedding.IsConj φ τ) (a b : ℕ)
-    (ha : (a : ℂ) = (artinLSeries_3 H ψ 1 + artinLSeries_3 H ψ τ) / 2)
-    (hb : (b : ℂ) = (artinLSeries_3 H ψ 1 - artinLSeries_3 H ψ τ) / 2) (Ξ : ℂ → ℂ) (powerSeriesCoeff_13 : Differentiable ℂ Ξ)
-    (hGammaIdentity : ∀ s : ℂ, 0 < s.re → Ξ s = s ^ artinLSeries_14 ψ * Gammaℝ s ^ a * Gammaℝ (s + 1) ^ b * F s) :
+    (ha : (a : ℂ) = (inducedLinearCharacter H ψ 1 + inducedLinearCharacter H ψ τ) / 2)
+    (hb : (b : ℂ) = (inducedLinearCharacter H ψ 1 - inducedLinearCharacter H ψ τ) / 2) (Ξ : ℂ → ℂ) (powerSeriesCoeff_13 : Differentiable ℂ Ξ)
+    (hGammaIdentity : ∀ s : ℂ, 0 < s.re → Ξ s = s ^ trivialCharIndicator ψ * Gammaℝ s ^ a * Gammaℝ (s + 1) ^ b * F s) :
     ∀ s : ℂ, s.re ≠ 1 / 2 → Ξ s ≠ 0 := by
   intro s hs
   classical
@@ -38,14 +38,14 @@ theorem valueNeZero_191 (hH : NumberFieldDifferentiableCondition) (hR : NumberFi
     NrRealPlacesDedekindZetaTheory.expEqNrComplexPlaces hR (ψ.ker.map H.subtype) φ τ hτ
   obtain ⟨finiteIndexInProof, hAevalIffEval, hIsSymmEqMatrix, heImpl⟩ := hZImpl M'
   have hnz := NrRealPlacesDedekindZetaTheory.valueNeZero_294 M' (nhdsInProof M') finiteIndexInProof hAevalIffEval hIsSymmEqMatrix heImpl
-  have hP1 : ∀ g, ∑ j ∈ Finset.range (orderOf ψ), artinLSeries_3 H (ψ ^ j) g =
-      artinLSeries_3 (ψ.ker.map H.subtype) (1 : (ψ.ker.map H.subtype) →* ℂˣ) g :=
+  have hP1 : ∀ g, ∑ j ∈ Finset.range (orderOf ψ), inducedLinearCharacter H (ψ ^ j) g =
+      inducedLinearCharacter (ψ.ker.map H.subtype) (1 : (ψ.ker.map H.subtype) →* ℂˣ) g :=
     fun g => errInProof_14 _ H ψ g
-  have hInfinitePlaceEqFinrank : ∑ j ∈ Finset.range (orderOf ψ), artinLSeries_14 (ψ ^ j) = 1 := by
+  have hInfinitePlaceEqFinrank : ∑ j ∈ Finset.range (orderOf ψ), trivialCharIndicator (ψ ^ j) = 1 := by
     rw [Finset.sum_eq_single 0]
-    · simp [artinLSeries_14]
+    · simp [trivialCharIndicator]
     · intro j hj hj0
-      simp only [artinLSeries_14, if_neg (pow_ne_one_of_lt_orderOf hj0 (Finset.mem_range.mp hj))]
+      simp only [trivialCharIndicator, if_neg (pow_ne_one_of_lt_orderOf hj0 (Finset.mem_range.mp hj))]
     · intro h; exact absurd (Finset.mem_range.mpr hn) h
   have hRangeEqInfinitePlace_2 : ∑ j ∈ Finset.range (orderOf ψ), evalFderiv j = InfinitePlace.nrRealPlaces M' + InfinitePlace.nrComplexPlaces M' := by
     have h : ((∑ j ∈ Finset.range (orderOf ψ), evalFderiv j : ℕ) : ℂ) =
@@ -66,10 +66,10 @@ theorem valueNeZero_191 (hH : NumberFieldDifferentiableCondition) (hR : NumberFi
     rw [Finset.prod_congr rfl (fun j _ => evalFderiv_2 j z hz0Impl)]
     simp only [subfieldHcont _ z hz, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum]
     rw [← Complex.exp_sum]
-    have differentiableOnEqExp : ∑ j ∈ Finset.range (orderOf ψ), artinLSeries_6 (artinLSeries_3 H (ψ ^ j)) z =
-        artinLSeries_6 (artinLSeries_3 (ψ.ker.map H.subtype) (1 : (ψ.ker.map H.subtype) →* ℂˣ)) z := by
-      have := GalIsDedekindDomainTheory.sumIdentity_65 (Finset.range (orderOf ψ)) (fun _ => (1 : ℂ))
-        (fun j => artinLSeries_3 H (ψ ^ j)) hz
+    have differentiableOnEqExp : ∑ j ∈ Finset.range (orderOf ψ), artinLSeries_6 (inducedLinearCharacter H (ψ ^ j)) z =
+        artinLSeries_6 (inducedLinearCharacter (ψ.ker.map H.subtype) (1 : (ψ.ker.map H.subtype) →* ℂˣ)) z := by
+      have := LogEulerProduct.sumIdentity_65 (Finset.range (orderOf ψ)) (fun _ => (1 : ℂ))
+        (fun j => inducedLinearCharacter H (ψ ^ j)) hz
       simp only [one_mul] at this
       rw [← this]
       congr 1

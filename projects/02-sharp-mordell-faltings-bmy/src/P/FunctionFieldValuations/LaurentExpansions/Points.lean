@@ -60,7 +60,7 @@ abbrev AnalyticAtBallCondition (P : valuationSubringInProof K L) : Prop := detLo
 
 end
 
-abbrev comapSubmodule_5 (P : valuationSubringInProof K L) (f : L) : L := f - algebraMap K L (P.ev f)
+abbrev subEv (P : valuationSubringInProof K L) (f : L) : L := f - algebraMap K L (P.ev f)
 
 def NumberFieldRangeCondition_2 (g : ℕ) (x : valuationSubringInProof K L) (y : Fin m → valuationSubringInProof K L) (τ : L) (T : Finset (ValuationAlgebraMapNatTraceDualData K L)) (N : ℕ) (h : ℝ) : Prop :=
   ∃ s : Finset K, ∀ (E : Type) [Field E] [NumberField E] (σ : E →+* K), ↑s ⊆ Set.range σ →
@@ -150,33 +150,33 @@ def CharZeroHahnSeriesCondition_2 : Prop := ∀ (K : Type) [Field K] [CharZero K
       ∀ i, ∀ l ≠ 0, ‖χ ((w i).coeff l)‖ ≤ 1
 
 def System : Prop := TranscendentalCondition fun {K L} _ _ _ W f => ∀ (x : valuationSubringInProof K L) (u : L), u ≠ 0 →
-  (∀ z ∈ detLog W f (bijectiveKer W x), comapSubmodule_5 x z / u ∈ detLog W f (bijectiveKer W x)) → ∀ s : Finset L, (∀ z ∈ s, z ∈ detLog W f (bijectiveKer W x)) →
+  (∀ z ∈ detLog W f (bijectiveKer W x), subEv x z / u ∈ detLog W f (bijectiveKer W x)) → ∀ s : Finset L, (∀ z ∈ s, z ∈ detLog W f (bijectiveKer W x)) →
     ∃ (n : ℕ) (w : Fin n → L) (q : Fin n → Fin n → Fin n → K), ↑s ⊆ Set.range w ∧ (∀ i, w i ∈ detLog W f (bijectiveKer W x)) ∧
       (∀ i a a', q i a a' ∈ W) ∧ IsThetaGenEvalIdentityActionData u (fun i => x.ev (w i)) q w
 
 def IsOpenValuationConditionCondition : Prop := EtaleCoordinatesCondition_14 fun {K _} _ _ _ _ _ J => ∀ z, ∃ s : Finset K,
   ∀ n, (J z).coeff n ∈ Subfield.closure (s : Set K)
 
-def ValuationIdentityComapSubmodule : Prop := ArithmeticCondition_643 fun {K L} _ _ _ {W f _ Q} ν i => ((Q i).valuationIdentity (comapSubmodule_5 (Q i) f) = 1 ∧
-  comapSubmodule_5 (Q i) f ∈ subringInProof_112 ν i ∧ (ν.logLeLogHeight i).2.valuationIdentity ((ν.logLeLogHeight i).1.polynomialIdentity (comapSubmodule_5 (Q i) f)) = 1) ∧
+def SubEvIsLocalParameter : Prop := ArithmeticCondition_643 fun {K L} _ _ _ {W f _ Q} ν i => ((Q i).valuationIdentity (subEv (Q i) f) = 1 ∧
+  subEv (Q i) f ∈ subringInProof_112 ν i ∧ (ν.logLeLogHeight i).2.valuationIdentity ((ν.logLeLogHeight i).1.polynomialIdentity (subEv (Q i) f)) = 1) ∧
   (∀ b : AnalyticOnNhdSubfieldCondition L W, b.1 ∈ isReducedCompleteOrthogonal W f → b.detLog f = subringInProof_112 ν i → b = ν.logLeLogHeight i) ∧
   (∀ z, z ∈ subringInProof_112 ν i ↔ z ∈ (ν.logLeLogHeight i).1.V ∧ ∀ P : valuationSubringInProof K L, AnalyticAtBallCondition ν i P → P.1 z ≤ 1) ∧
-  (∀ P, AnalyticAtBallCondition ν i P → P.valuationIdentity (comapSubmodule_5 P f) = 1 ∧ (P ≠ Q i → P.1 (comapSubmodule_5 (Q i) f) = 1 ∧ P ∉ Set.range Q)) ∧
-  ∀ z ∈ subringInProof_112 ν i, (Q i).ev z ∈ W ∧ comapSubmodule_5 (Q i) z / comapSubmodule_5 (Q i) f ∈ subringInProof_112 ν i ∧
+  (∀ P, AnalyticAtBallCondition ν i P → P.valuationIdentity (subEv P f) = 1 ∧ (P ≠ Q i → P.1 (subEv (Q i) f) = 1 ∧ P ∉ Set.range Q)) ∧
+  ∀ z ∈ subringInProof_112 ν i, (Q i).ev z ∈ W ∧ subEv (Q i) z / subEv (Q i) f ∈ subringInProof_112 ν i ∧
     (ν.logLeLogHeight i).2.1 ((ν.logLeLogHeight i).1.polynomialIdentity z) ≤ 1 ∧ (W.valuation ((Q i).ev z) < 1 ↔ (ν.logLeLogHeight i).2.1 ((ν.logLeLogHeight i).1.polynomialIdentity z) < 1)
 
 def OrderLeDivisorDegree : Prop := ArithmeticCondition_643 fun {K L} _ _ _ {_ _ _ _} ν i => ∀ (D : Dv K L), ∀ z ∈ pImpl D, (ν.logLeLogHeight i).1.V.valuation z = 1 →
   (∀ P, AnalyticAtBallCondition ν i P → D P = 0) → (ν.logLeLogHeight i).2.valuationIdentity ((ν.logLeLogHeight i).1.polynomialIdentity z) ≤ D.degree
 
-def ComapSubmoduleSubringCondition : Prop := ArithmeticCondition_643 fun {_ _} _ _ _ {W f _ Q} ν i => ∀ J, InfinitePlaceFinitePlaceCondition (Q i) (comapSubmodule_5 (Q i) f) J → ∀ z ∈ subringInProof_112 ν i,
+def ExpansionCoeffValuation : Prop := ArithmeticCondition_643 fun {_ _} _ _ _ {W f _ Q} ν i => ∀ J, InfinitePlaceFinitePlaceCondition (Q i) (subEv (Q i) f) J → ∀ z ∈ subringInProof_112 ν i,
   (∀ l, (J z).coeff l ∈ W) ∧ ∀ n : ℕ, (∀ l < (n : ℤ), W.valuation ((J z).coeff l) < 1) ↔
     (ν.logLeLogHeight i).2.1 ((ν.logLeLogHeight i).1.polynomialIdentity z) ≤ exp (-n : ℤ)
 
-def ValuationSubringSubfieldDerivation : Prop := ArithmeticCondition_643 fun {K L} _ _ _ {W f _ Q} _ i => ∀ J, InfinitePlaceFinitePlaceCondition (Q i) (comapSubmodule_5 (Q i) f) J → ∀ k : ℕ,
+def ValuationSubringSubfieldDerivation : Prop := ArithmeticCondition_643 fun {K L} _ _ _ {W f _ Q} _ i => ∀ J, InfinitePlaceFinitePlaceCondition (Q i) (subEv (Q i) f) J → ∀ k : ℕ,
   2 * genusImpl K L ≤ k → ∃ z ∈ pImpl (k • mvPolynomialEqAeval (Q i)), (J z).coeff (-k) = 1 ∧ ∀ l ≤ 0, (J z).coeff l ∈ W
 
-def RealRangeCondition : Prop := ArithmeticCondition_643 fun {_ _} _ _ _ {W f _ Q} ν i => ∀ J, InfinitePlaceFinitePlaceCondition (Q i) (comapSubmodule_5 (Q i) f) J → ∀ k : ℕ,
-  ∀ z ∈ pImpl (k • mvPolynomialEqAeval (Q i)), (∀ l ≤ 0, (J z).coeff l ∈ W) → z * comapSubmodule_5 (Q i) f ^ k ∈ subringInProof_112 ν i ∧ ∀ j, (Q j).ev z ∈ W
+def RealRangeCondition : Prop := ArithmeticCondition_643 fun {_ _} _ _ _ {W f _ Q} ν i => ∀ J, InfinitePlaceFinitePlaceCondition (Q i) (subEv (Q i) f) J → ∀ k : ℕ,
+  ∀ z ∈ pImpl (k • mvPolynomialEqAeval (Q i)), (∀ l ≤ 0, (J z).coeff l ∈ W) → z * subEv (Q i) f ^ k ∈ subringInProof_112 ν i ∧ ∀ j, (Q j).ev z ∈ W
 
 def LeadInlCarrier : Prop := ValuationSubringCondition_16 fun {_ L} _ _ _ {W f _ _} ν => ∀ (c : SubringResidueFieldUnitData W f) (b : AnalyticOnNhdSubfieldCondition L W), b.1 ∈ isReducedCompleteOrthogonal W f → b ∉ ν.N →
   (∀ V ∈ isReducedCompleteOrthogonal W f, V ≠ b.1 → 2 * V.g - 1 + ν.rangeBound V ≤ (c.E V).degree) →
@@ -313,13 +313,13 @@ structure ValuationSubringData_5 : Prop extends valuationSubringInProof_139 : La
   valuationSubringInProof_90 : LaurentExpansions.IsOpenValuationConditionCondition
 
 structure ValuationSubringData_4 : Prop extends valuationSubringInProof_161 : LaurentExpansions.ValuationSubringData_5 where
-  valuationSubringInProof_24 : LaurentExpansions.ValuationIdentityComapSubmodule
+  valuationSubringInProof_24 : LaurentExpansions.SubEvIsLocalParameter
 
 structure CountValuationSubringData : Prop extends valuationSubringInProof_132 : LaurentExpansions.ValuationSubringData_4 where
   countInProof_15 : LaurentExpansions.OrderLeDivisorDegree
 
 structure ValuationSubringData_12 : Prop extends valuationSubringInProof_147 : LaurentExpansions.CountValuationSubringData where
-  valuationSubringInProof_52 : LaurentExpansions.ComapSubmoduleSubringCondition
+  valuationSubringInProof_52 : LaurentExpansions.ExpansionCoeffValuation
 
 structure ValuationSubringData_7 : Prop extends valuationSubringInProof_165 : LaurentExpansions.ValuationSubringData_12 where
   valuationSubringInProof_76 : LaurentExpansions.ValuationSubringSubfieldDerivation

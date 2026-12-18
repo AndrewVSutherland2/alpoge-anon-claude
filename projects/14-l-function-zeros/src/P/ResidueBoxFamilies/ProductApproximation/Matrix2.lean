@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesCutOutInWeight
+public import P.ResidueBoxFamilies.ProductApproximation.StepLevelIndex
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix
 public import P.ResidueBoxProfiles.RampProfileBounds.MulLeMatrix
 public import P.ResidueBoxProfiles.RampProfileBounds.SumIdentity
@@ -21,13 +21,13 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {h η β : ℝ} {r : ℕ} {k₀ : ℤ}
 
-theorem artinLSeriesCutOutInWeight_10 {P : MatrixInProof} {m : ℕ} {a b a' b' : ℤ} (hP : P.SubringLamCondition m a b)
+theorem lamCondition_of_support {P : MatrixInProof} {m : ℕ} {a b a' b' : ℤ} (hP : P.SubringLamCondition m a b)
     (hs : ∀ j k, P j k ≠ 0 → a' ≤ k ∧ k < b') : P.SubringLamCondition m a' b' :=
   ⟨hP.1, hP.2.1, hP.2.2.1, hs⟩
 
 theorem unfoldMatrix_6 {P : MatrixInProof} {m : ℕ} {a b a' b' : ℤ} (hP : P.SubringLamCondition m a b) (ha : a' ≤ a) (hb : b ≤ b') :
     P.SubringLamCondition m a' b' :=
-  artinLSeriesCutOutInWeight_10 hP fun j k hNeInProof => ⟨ha.trans (hP.2.2.2 j k hNeInProof).1, lt_of_lt_of_le (hP.2.2.2 j k hNeInProof).2 hb⟩
+  lamCondition_of_support hP fun j k hNeInProof => ⟨ha.trans (hP.2.2.2 j k hNeInProof).1, lt_of_lt_of_le (hP.2.2.2 j k hNeInProof).2 hb⟩
 
 theorem logBound_701 (hη : 0 < η) : FilterExpCondition.logInProof_3 η ≤ logInProof_13 η := by
   unfold FilterExpCondition.logInProof_3 logInProof_13
@@ -64,7 +64,7 @@ theorem logNonneg_110 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {k : ℤ
   have hη := hN.hValuePos_2
   have hβ' := hN.hLe_12
   have h2 := hk.2
-  unfold artinLSeriesCutOutInWeight_3 measureUnitAddTorus at h2
+  unfold centerScale measureUnitAddTorus at h2
   have hb := mul_le_mul_of_nonneg_left hβ' hh.le
   have e1 : h * Real.exp ((k + 1) * η) ≤ h * (8 / 5) := by nlinarith
   exact kLtLog hη (le_of_mul_le_mul_left e1 hh)
@@ -122,7 +122,7 @@ theorem logInProof_90 (hN : PowBoundAddBoundLamSqLeData h η β r k₀)
 theorem logUnfoldMatrix (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (hω : ∀ α, (finiteIndexInProof_18 α).SubringLamCondition r 0 (FilterExpCondition.logInProof_3 η)) (x : SubringOrderExponentTestData Φ β r) :
     (matrixInProof_144 (β := β) h η finiteIndexInProof_18 x).SubringLamCondition r 0 (FilterExpCondition.logInProof_3 η) := by
   have hok := submoduleMatrixLog hN (IcoSubsetIcoTsubAddMinTheory.unfoldMatrix_6 (hω x.1) hN.hValueNonpos (IcoSubsetIcoTsubAddMinTheory.logBound_701 hN.hValuePos_2)) (Fin.is_le x.2)
-  refine IcoSubsetIcoTsubAddMinTheory.artinLSeriesCutOutInWeight_10 hok fun j k hNeInProof => ?_
+  refine IcoSubsetIcoTsubAddMinTheory.lamCondition_of_support hok fun j k hNeInProof => ?_
   by_cases h0 : finiteIndexInProof_18 x.1 j k = 0
   · exact absurd (IcoSubsetIcoTsubAddMinTheory.submoduleMatrixEqZero hN.h_pos h0) hNeInProof
   · exact (hω x.1).2.2.2 j k h0
@@ -144,7 +144,7 @@ theorem minLeMinRightMinLeLeft {σ : Type} {P : σ → MatrixInProof} {m : ℕ} 
 theorem logHPos (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (x : SubringOrderExponentTestData Φ β r) :
     (matrixInProof_167 (Φ := Φ) (β := β) (r := r) h η x).SubringLamCondition r 0 (FilterExpCondition.logInProof_3 η) := by
   have hok := ltSuccIffIsLt (Φ := Φ) hN.h_pos hN.hValuePos_2 hN.hValuePos hN.hLe_12 hN.hOneLeR hN.hValueNonpos x
-  refine IcoSubsetIcoTsubAddMinTheory.artinLSeriesCutOutInWeight_10 hok fun j k hNeInProof => ?_
+  refine IcoSubsetIcoTsubAddMinTheory.lamCondition_of_support hok fun j k hNeInProof => ?_
   by_cases hI : ExpCondition_10 h η β k
   · exact IcoSubsetIcoTsubAddMinTheory.logNonneg_110 hN hI
   · exact absurd (show matrixInProof_167 (Φ := Φ) (β := β) (r := r) h η x j k = 0 by
@@ -161,12 +161,12 @@ theorem cexpBound (hN : PowBoundAddBoundLamSqLeData h η β r k₀) : 1 / 2 ≤ 
       rw [le_div_iff₀ hβ]
       nlinarith
     linarith
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by
-    unfold artinLSeriesCutOutInWeight_2
+  have hρ : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by
+    unfold interpDenominator
     push_cast
     ring
   have hPolynomialGtAlgebraMap : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
-  have hDominantModulusEqLtOfLeOfNe : (0 : ℝ) < 3 * artinLSeriesCutOutInWeight_2 β r := by
+  have hDominantModulusEqLtOfLeOfNe : (0 : ℝ) < 3 * interpDenominator β r := by
     rw [hρ]
     linarith
   unfold cexpInProof_2
@@ -178,7 +178,7 @@ theorem cexpBound (hN : PowBoundAddBoundLamSqLeData h η β r k₀) : 1 / 2 ≤ 
 
 theorem matrixInProof_518 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (finiteIndexInProof_18 : Φ × Fin (r + 1) → MatrixInProof) :
     ∑ x : SubringOrderExponentTestData Φ β r, MatrixInProof.wt (matrixInProof_144 (β := β) h η finiteIndexInProof_18 x) η r 0 (FilterExpCondition.logInProof_3 η) =
-      (∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ)) * ∑ α, MatrixInProof.wt (finiteIndexInProof_18 α) η r 0 (FilterExpCondition.logInProof_3 η) := by
+      (∑ l, (interpWeight β r l : ℝ)) * ∑ α, MatrixInProof.wt (finiteIndexInProof_18 α) η r 0 (FilterExpCondition.logInProof_3 η) := by
   unfold MatrixInProof.wt
   rw [Fintype.sum_prod_type, Finset.mul_sum]
   refine Finset.sum_congr rfl fun α _ => ?_
@@ -250,16 +250,16 @@ theorem logLeM {P : MatrixInProof} {m : ℕ} (hη : 0 < η) (existsCongr : η �
     (sub_nonneg.2 (Real.exp_le_exp.2 (by linarith))), ?_⟩
   exact RampProfiles.CeilNonnegPowLeTheory.matrixLeM P hP hη (le_of_le_of_eq existsCongr (by norm_num)) m
 
-theorem sumLeAdd (hN : PowBoundAddBoundLamSqLeData h η β r k₀) : ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ stepCount β r + 1 := by
-  have h1 : ∀ l : Fin (stepCount β r + 1), (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ 1 := by
+theorem sumLeAdd (hN : PowBoundAddBoundLamSqLeData h η β r k₀) : ∑ l, (interpWeight β r l : ℝ) ≤ stepCount β r + 1 := by
+  have h1 : ∀ l : Fin (stepCount β r + 1), (interpWeight β r l : ℝ) ≤ 1 := by
     intro l
-    have hle : (stepCount β r - l + r : ℕ) ≤ artinLSeriesCutOutInWeight_2 β r := by
-      unfold artinLSeriesCutOutInWeight_2
+    have hle : (stepCount β r - l + r : ℕ) ≤ interpDenominator β r := by
+      unfold interpDenominator
       omega
-    have hle' : ((stepCount β r - l + r : ℕ) : ℝ≥0) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) := by exact_mod_cast hle
-    have hw : artinLSeriesCutOutInWeight_4 β r l ≤ 1 := div_le_one_of_le₀ hle' zero_le
+    have hle' : ((stepCount β r - l + r : ℕ) : ℝ≥0) ≤ (interpDenominator β r : ℝ≥0) := by exact_mod_cast hle
+    have hw : interpWeight β r l ≤ 1 := div_le_one_of_le₀ hle' zero_le
     exact_mod_cast hw
-  calc ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ ∑ _l : Fin (stepCount β r + 1), (1 : ℝ) := Finset.sum_le_sum fun l _ => h1 l
+  calc ∑ l, (interpWeight β r l : ℝ) ≤ ∑ _l : Fin (stepCount β r + 1), (1 : ℝ) := Finset.sum_le_sum fun l _ => h1 l
     _ = stepCount β r + 1 := by simp
 
 theorem matrixInProof_643 {h₀ : ℕ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (φ : Φ) (i : Fin (r + 1)) (l : Fin (stepCount β r + 1))

@@ -29,7 +29,7 @@ theorem traceIdentity_12 (f : Top.SubfieldWittVectorCondition D U) (K : Type) [F
     exact mulVecLinMulVecBilinMem (mvPolynomialMemProdGt (mvPolynomialIff_2.2 w)) _) v (f.2 trivial)) (Pi.single j 1)
   exact ⟨A, (transposeLinearEquiv _ _ K _).toLinearMap ∘ₗ (ofLinearEquiv K).toLinearMap ∘ₗ LinearMap.pi φ, A1, fun g q =>
     Matrix.ext fun p j => (congrFun (h j g (coefficientNormIffAddSubgroup.1 q)) p).trans (by simp)⟩
-theorem isomorphicImpl_2 (isHomogeneousIdentity : Top.SubfieldWittVectorCondition D U) (f : MatrixMvPolynomialCondition D.n ℚ → MatrixMvPolynomialCondition D.n ℚ) (h1 : ∀ x ∈ U, ∀ z ∈ U, ad D.L ℚ (f x) *ᵥ z = ad D.L ℚ x *ᵥ f z)
+theorem exists_mem_centralizer_mulVec_eq (isHomogeneousIdentity : Top.SubfieldWittVectorCondition D U) (f : MatrixMvPolynomialCondition D.n ℚ → MatrixMvPolynomialCondition D.n ℚ) (h1 : ∀ x ∈ U, ∀ z ∈ U, ad D.L ℚ (f x) *ᵥ z = ad D.L ℚ x *ᵥ f z)
     (h2 : ∀ x ∈ U, ∀ z ∈ U, f (ad D.L ℚ x *ᵥ z) = ad D.L ℚ x *ᵥ f z) : ∃ c ∈ prodGt D.L ℚ, ∀ x ∈ U, c *ᵥ x = f x := by
   choose g hg using powIff_20 isHomogeneousIdentity (V := ⟨⟨⟨{v | ∃ w, ∀ z ∈ U, ad D.L ℚ w *ᵥ z = ad D.L ℚ v *ᵥ f z}, fun ⟨w, p⟩ ⟨w', q⟩ =>
     ⟨w + w', fun z u => by rw [addIdentity_2, addIdentity_2, add_mulVec, add_mulVec, p z u, q z u]⟩⟩, 0, fun z _ => by simp [valueEqZero]⟩,
@@ -69,7 +69,7 @@ theorem PrImpl.valuationLeCard_2 (h : PrImpl ι ω e P) (isHomogeneousIdentity :
     have q : ∀ x ∈ U, ∀ z, p (ω b *ᵥ ad D.L ℚ x *ᵥ z) = ad D.L ℚ x *ᵥ p (ω b *ᵥ z) := fun x u z => sub_eq_zero.1 (TorCondition.wEqZero n
       (sub_mem (p1 _) (isHomogeneousIdentity.1 x u _ (p1 _))) fun a v => by
         rw [sub_dotProduct, ← p2 _ a v, polynomialIdentity_9 (h.optionEquivLeftEqPolynomial b), vecMulTransposeDotProductMulVecEq, vecMulTransposeDotProductMulVecEq, ← p2 _ _ (isHomogeneousIdentity.1 x u a v), sub_self])
-    obtain ⟨c, m, r⟩ := isomorphicImpl_2 isHomogeneousIdentity (fun x => p (ω b *ᵥ x)) (fun x u z v => by
+    obtain ⟨c, m, r⟩ := exists_mem_centralizer_mulVec_eq isHomogeneousIdentity (fun x => p (ω b *ᵥ x)) (fun x u z v => by
       rw [mulVecDotProductEq, ← q z v, ← q x u]
       exact sub_eq_zero.1 (TorCondition.wEqZero n (sub_mem (neg_mem (p1 _)) (p1 _)) fun a w => by
         rw [sub_dotProduct, neg_dotProduct, ← p2 _ a w, ← p2 _ a w, mulVecDotProductEq x, mulVec_neg, neg_dotProduct, sub_self])) fun x u z _ => q x u z

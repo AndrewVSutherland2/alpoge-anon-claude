@@ -49,7 +49,7 @@ theorem xMemClosure {x : R.C.X} (hx : x ∈ closure (pointsImpl R)) (h0 : R.C.to
     x ∈ closure {x' ∈ pointsImpl R | R.C.toLatticeSystem.logIndex x'.pt.1 = 0} :=
   (intermediateFieldAlgebraicNumbers R).xMemClosure hx h0
 
-variable {𝔏 : Type} [CompleteRankLattice 𝔏] (𝔘 : CompleteRankLattice.UltrafilterSubmoduleSystemProduct σ.𝒰 (fun _ => A.M.Sub Unit) 𝔏)
+variable {𝔏 : Type} [CompleteRankLattice 𝔏] (𝔘 : CompleteRankLattice.Ultraproduct σ.𝒰 (fun _ => A.M.Sub Unit) 𝔏)
 include 𝔘 in
 theorem oneIdentity_196 : totalRank 𝔏 = 1 := by
   rw [totalRank, ← 𝔘.idealInclusionEqTop]

@@ -28,8 +28,8 @@ theorem inlStrictBound_2 (J submoduleSubmonoidEnd Kg : Type) [Fintype J] [Fintyp
           2 ^ η * #{j | (c (j, .inl (.inl true)) = 1 ∧ c (j, .inl (.inl false)) = ρ ∧ ∀ t, c (j, .inr t) = γ t) ∧
             ∀ t, col c (j, t) = m t} <
           #{j | c (j, .inl (.inl true)) = 1 ∧ c (j, .inl (.inl false)) = ρ ∧ ∀ t, c (j, .inr t) = γ t} + 2 ^ η :=
-  let ⟨col, inlGt, h⟩ := GalIsDedekindDomainTheory.inlStrictBound (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kg := Kg) hJImpl η
-  ⟨col, GalIsDedekindDomainTheory.submoduleInProof_198 inlGt (GalIsDedekindDomainTheory.powBoundInProof_345 hη), h⟩
+  let ⟨col, inlGt, h⟩ := KeyRanks.inlStrictBound (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kg := Kg) hJImpl η
+  ⟨col, KeyRanks.submoduleInProof_198 inlGt (KeyRanks.powBoundInProof_345 hη), h⟩
 
 theorem cardInProof_61 (T η : ℕ) (Q J submoduleSubmonoidEnd Kv : Type) [Fintype Q] [Fintype J] [Fintype submoduleSubmonoidEnd] [Fintype Kv]
     (hJImpl : card J ≤ 2 ^ (2 * η)) :

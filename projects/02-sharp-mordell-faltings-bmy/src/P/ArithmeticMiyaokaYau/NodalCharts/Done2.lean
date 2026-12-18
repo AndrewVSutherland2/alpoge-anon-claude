@@ -4,7 +4,7 @@ import P.ArithmeticMiyaokaYau.NodalCharts.StarRingEndEqPadicAlgCl
 import P.ArithmeticMiyaokaYau.NodalCharts.Tower2
 import P.ArithmeticMiyaokaYau.NodalCharts.Count
 import P.ArithmeticMiyaokaYau.NodalCharts.HchartHfield
-import P.ArithmeticMiyaokaYau.NodalCharts.COfNatRevAtLe2
+import P.ArithmeticMiyaokaYau.NodalCharts.ValuationSubringIsUnitPrimeFive
 import P.ArithmeticMiyaokaYau.NodalCharts.Presentation
 import P.ArithmeticMiyaokaYau.NodalCharts.PushNot
 

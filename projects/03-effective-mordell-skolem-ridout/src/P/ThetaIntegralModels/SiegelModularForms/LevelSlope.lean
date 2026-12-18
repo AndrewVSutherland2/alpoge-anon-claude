@@ -11,7 +11,7 @@ namespace Arithmetic.AbelianHeights.SpecialLinearGroupData
 variable {g M : ℕ}
 
 theorem slopeInProof {level : ℕ → ℕ} {slope : ℕ → ℕ → ℕ} (h : LevelSlopeCondition level slope)
-    (hM : 0 < M) (hdvd : levelInProof_12 level g ∣ M) : MatrixSiegelCondition_26 g M (arithmeticExplicitInequalities_2 slope g M) := by
+    (hM : 0 < M) (hdvd : levelInProof_12 level g ∣ M) : BoundedThetaRelations g M (arithmeticExplicitInequalities_2 slope g M) := by
   obtain ⟨hpos, h4, hvan⟩ := h g
   obtain ⟨injectivePos_2, -, hAevalIdentity_25⟩ := h (g + 1)
   have hMulBound_28 : level g ∣ M := (Dvd.intro _ rfl).trans hdvd

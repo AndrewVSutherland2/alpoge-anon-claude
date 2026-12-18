@@ -109,7 +109,7 @@ theorem matrixBound_223 (ℓ : Nat.Primes) {b : ℕ} (hb : 1 ≤ b) (finiteIndex
       ≤ A.localImageDefectENNReal ℓ F.matrixInProof_40 (SubmoduleSystem.Sub.pi (U Finset.univ)) +
           ENNReal.ofReal (∑ v, F.padicValIntInProof_3 ℓ v * F.delta b B v) := hstepImpl Finset.univ
     _ ≤ A.localImageDefectENNReal ℓ F.matrixInProof_40 F.S + ENNReal.ofReal (∑ v, F.padicValIntInProof_3 ℓ v * F.delta b B v) :=
-        add_le_add (submoduleSystemSubLe_8 ℓ (InfEqRightPadicValIntTheory.injectiveMatrix_34 F) hS) le_rfl
+        add_le_add (localImageDefectENNReal_le_of_le ℓ (InfEqRightPadicValIntTheory.injectiveMatrix_34 F) hS) le_rfl
 
 end NodeInjInjectiveNodeData
 

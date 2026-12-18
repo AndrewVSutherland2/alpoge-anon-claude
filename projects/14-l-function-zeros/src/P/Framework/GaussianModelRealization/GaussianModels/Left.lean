@@ -112,7 +112,7 @@ theorem bBoundSumSmulLe (q : Matrix μ ι ℚ) (q' : Matrix μ ι' ℚ) {U : ι 
   · simp [h0]
   refine Submodule.smul_mem _ _ ?_
   refine ((SubmoduleSystem.Sub.monoIdentity _ (hc j h0)).trans ?_) (columnImageIff.2 ⟨y, hy, rfl⟩)
-  exact (SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).le.trans (sup_le_sup (columnImageBound_4 q' U' j) (columnImageBound _ K))
+  exact (SubmoduleSystem.Sub.map_sup _ _ _).le.trans (sup_le_sup (columnImageBound_4 q' U' j) (columnImageBound _ K))
 
 def left (κ : Type) [Fintype κ] (S : M.Sub ι) : M.Sub (ι × κ) :=
   univ.inf fun k : κ => S.comap (matrixInProof_76 ℚ fun i => (i, k))

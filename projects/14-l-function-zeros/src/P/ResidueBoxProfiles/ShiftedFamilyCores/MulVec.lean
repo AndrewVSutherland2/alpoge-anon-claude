@@ -52,7 +52,7 @@ theorem fullGtCore_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
     CoreApproximation.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod ρ₀ J))
       (fun P E => coreInProof_5 P sc.n (mulVecInProof ρ₀ g) E v) (ResidueFamilyEstimates.oneInProof sc 5) := by
   show CoreApproximation.ArithmeticSearchHeightsCondition sc (sc.τ / sc.T) (evalIdentity_2 Q' v ρ₀ (famZMod_11 ρ₀ J))
-    (fun P E => coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v) (ResidueFamilyEstimates.oneInProof sc 5)
+    (fun P E => coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v) (ResidueFamilyEstimates.oneInProof sc 5)
   obtain ⟨frameInProof_10, hExpIdentity_2, hExpIdentity_6, hB, hMatrixIdentity_4⟩ := logEqExp_2 hscImpl
   have hExpPosIdentity_2 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by rw [hExpIdentity_6]; exact (Real.exp_pos _).le
   have hε0 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 3 := by rw [hExpIdentity_2]; exact (Real.exp_pos _).le
@@ -84,7 +84,7 @@ theorem fullGtCore_2 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFam
   obtain ⟨subIff_4, hSumMemRange, hip⟩ :=
     SqrtMulSelfRevTheory.coreInProof_73 (w := w) hscImpl v hvImpl ρ₀ hρ hst hg hQ' differentiableOnEqExp hnm X A₁ h₁ P errInProof_14 E hE hEX
   clear errInProof_16 coreInProof_111 hG hPa
-  generalize coreInProof_24 (w := w) P sc.n (artinLSeriesMatrix ρ₀ g) E v = t at hpa hpr subIff_4 hip ⊢
+  generalize coreInProof_24 (w := w) P sc.n (weightedProfile ρ₀ g) E v = t at hpa hpr subIff_4 hip ⊢
   generalize coreInProof_27 (w := w) P ρ₀ A₁ = Pa at hMatrixBound hpa hpr hSumMemRange hip
   have sqrtLog_7 : ∀ u, radius ((w.core P).evalEqZero_2 u) = radius u := fun u => by
     show dist _ 0 = dist _ 0

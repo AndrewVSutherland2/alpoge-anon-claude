@@ -47,7 +47,7 @@ private theorem iffHdInfinitePlace (h : subringMvPolynomial Ω) (h' : subringMvP
     rw [Pi.smul_apply, hd, hd', e, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
     field_simp
 
-theorem twoTwoNeZero : MatrixSiegelCondition_13 := by
+theorem twoTwoNeZero : ThetaMatchAffineTwo := by
   intro g Ω Ω' h h' k
   have mulMemOfReal (z : Fin g → ℂ) : (2 : ℂ) • (2 : ℂ)⁻¹ • z = z := smul_inv_smul₀ two_ne_zero z
   have k₁ (w) : ∃ w', ∃ a : ℂ, periodPair 2 Ω w = a • periodPair 2 Ω' w' := by

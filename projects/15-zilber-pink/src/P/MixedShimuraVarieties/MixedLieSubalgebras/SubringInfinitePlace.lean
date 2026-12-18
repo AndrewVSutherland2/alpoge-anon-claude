@@ -112,7 +112,7 @@ theorem subringInfinitePlace (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : 
   obtain ⟨γ₁, i₁, δ₁, d₁, r₁⟩ := red s hs
   refine evalEqSuccAbove V cut _ _ (mvPolynomialSubmoduleMatrixGt a l1 y₀ two existsMulAutConj addLePow_2 φ (submoduleSpanMono_5 finiteTypeEqSpec (up 20)) q (submoduleSpanMono_6 rationalInProof_4 𝔰.up)) n e0 (subgroupEquivEval 𝔰 _ _) ⟨_, r₁⟩ k ⌊N⌋₊ N F n1
     (Nat.floor_le (by linarith)) fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩
-  obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := hF p m
-  exact (hEdge _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
+  obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin⟩ := hF p m
+  exact (hEdge _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, argumentInProof_181, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
     z u γ₁ γ i₁ i δ₁ d₁ δ d).imp fun _ w => ⟨w.1, rangePolynomialIdentityLe w.2.1 (Nat.pow_le_pow_right (by omega) n.le_succ), w.2.2⟩
 end MixedShimura.J

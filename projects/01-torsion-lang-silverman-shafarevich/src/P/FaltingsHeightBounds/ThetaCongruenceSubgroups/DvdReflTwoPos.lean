@@ -240,7 +240,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
       rintro rfl
       exact hd (by rw [← hPowEqDet]; ring)
     set V : CharZeroDerivationRankGermData g 2 → ℂ := fun c => expInProof 2 τ c with hV
-    obtain ⟨c₀, hc₀⟩ := hzeroSiegel g 2 (dvd_refl 2) two_pos τ hτ
+    obtain ⟨c₀, hc₀⟩ := exists_thetaConst_ne_zero g 2 (dvd_refl 2) two_pos τ hτ
     have hV0 : V ≠ 0 := fun h0 => hc₀ (congrFun h0 c₀)
     have dvdRefl : T *ᵥ V = (s / h) • V := by
       ext c
@@ -269,7 +269,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
   have huniq : ∀ τ, SiegelImpl τ → ∀ s s', ExpMatrixCondition γ τ s → ExpMatrixCondition γ τ s' →
       s = s' := by
     intro τ hτ s s' hs hs'
-    obtain ⟨c₀, hc₀⟩ := hzeroSiegel g 2 (dvd_refl 2) two_pos τ hτ
+    obtain ⟨c₀, hc₀⟩ := exists_thetaConst_ne_zero g 2 (dvd_refl 2) two_pos τ hτ
     have e := (hθ τ hτ s hs c₀).symm.trans (hθ τ hτ s' hs' c₀)
     exact mul_left_cancel₀ (hε0 c₀) (mul_right_cancel₀ hc₀ e)
   set F : Matrix (Fin g) (Fin g) ℂ → ℂ := fun τ => if hτ : SiegelImpl τ then
@@ -285,7 +285,7 @@ theorem dvdReflTwoPos : MatrixSymplecticGroupCondition_7 := by
     exact ((continuous_const.matrix_mul continuous_id).add continuous_const).matrix_det
   have hcont : ContinuousOn F {τ | SiegelImpl τ} := by
     intro τ₀ isSymmInProof_32
-    obtain ⟨c₀, hc₀⟩ := hzeroSiegel g 2 (dvd_refl 2) two_pos τ₀ isSymmInProof_32
+    obtain ⟨c₀, hc₀⟩ := exists_thetaConst_ne_zero g 2 (dvd_refl 2) two_pos τ₀ isSymmInProof_32
     have hPolynomialEqZero_3 : ContinuousOn (fun τ => expInProof 2 τ c₀) {τ | SiegelImpl τ} :=
       ((lamBound_47 g 2).1 c₀).2.mono fun τ hτ => posDefMem hτ
     have hContinuousOnIdentity_25 : ContinuousOn (fun τ => expInProof 2 (matrixInProof_64 γ τ) c₀) {τ | SiegelImpl τ} :=

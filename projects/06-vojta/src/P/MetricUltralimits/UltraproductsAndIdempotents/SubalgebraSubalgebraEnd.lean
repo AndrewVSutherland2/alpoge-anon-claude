@@ -173,12 +173,12 @@ theorem existsSubalgebraEndSub {b a : M.Sub Unit} (h : b ≤ a) : ∃ ψ : subal
     ∀ f, ψ f = 0 ↔ a.subInProof_3 f.1 ≤ b := by
   choose g hg using fun f : subalgebraSubalgebraEnd b a => EvalApplyInjectiveMapQTheory.existsActMatrix h f.1 f.2.1 f.2.2
   have scalar : ∀ r, g (algebraMap K _ r) = algebraMap K _ r := fun r =>
-    (hg _).isomorphicImpl (EvalApplyInjectiveMapQTheory.algebraMapInProof_29 h r) (algebraMap K (subalgebraSubalgebraEnd b a) r).2.1
+    (hg _).unique (EvalApplyInjectiveMapQTheory.algebraMapInProof_29 h r) (algebraMap K (subalgebraSubalgebraEnd b a) r).2.1
   exact ⟨{ toFun := g
            map_one' := by simpa using scalar 1
            map_zero' := by simpa using scalar 0
-           map_mul' f f' := (hg _).isomorphicImpl ((hg f).mul (hg f') f'.2.1) (f * f').2.1
-           map_add' f f' := (hg _).isomorphicImpl ((hg f).add (hg f') f.2.1 f'.2.1) (f + f').2.1
+           map_mul' f f' := (hg _).unique ((hg f).mul (hg f') f'.2.1) (f * f').2.1
+           map_add' f f' := (hg _).unique ((hg f).add (hg f') f.2.1 f'.2.1) (f + f').2.1
            commutes' := scalar },
     fun f _ hS => (hg f).subMonotoneLEq f.2.1 hS, fun f => (hg f).iffGIdentity f.2.1⟩
 end Matrix2g

@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth5
+public import P.EffectiveHeightBounds.FormHeights.RootApproximationSetup
 public import P.EffectiveHeightBounds.FormHeights.UnfoldLogNonneg
 
 @[expose] public section

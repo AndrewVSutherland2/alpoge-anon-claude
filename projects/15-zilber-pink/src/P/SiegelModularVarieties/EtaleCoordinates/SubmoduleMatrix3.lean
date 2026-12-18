@@ -115,7 +115,7 @@ theorem hconnCast : IdealConditionSubgroupCondition := by
         (fun t : ℂ => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (X.pr (σ (w + t • z)).1))) B') u s) =ᶠ[𝓝 0] fun _ => 0 := fun s =>
       (hcst.fderiv (𝕜 := ℝ)).mono fun u hu => by simp [hu]
     obtain ⟨C, hC⟩ := fderivInProof_20 _ 0 hτ (by rw [h0]; exact hX.2) (by
-      unfold relativeInequalityAtDet
+      unfold laplacian
       rw [(hz 1).fderiv_eq, (hz I).fderiv_eq]
       simp)
     refine ⟨C, ?_⟩

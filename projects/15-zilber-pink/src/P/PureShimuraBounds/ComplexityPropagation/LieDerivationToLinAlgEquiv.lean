@@ -14,7 +14,7 @@ theorem linearIndependentMemSubmodule {S : Set (ι → k)} (h : Submodule.span k
   refine ⟨_, _, (Pi.basisFun k ι).toMatrix_mul_toMatrix_flip b', fun i => ?_⟩
   have : b' i ∈ S := Basis.ofSpan_subset h.ge ⟨_, (b.reindex_apply _ i).symm⟩
   exact this
-theorem scalarColumnImageEqToReal (A P : Matrix ι ι R) (d : ι → R) : A * P = P * diagonal d ↔ ∀ i, A *ᵥ Pᵀ i = d i • Pᵀ i := by
+theorem mul_eq_mul_diagonal_iff (A P : Matrix ι ι R) (d : ι → R) : A * P = P * diagonal d ↔ ∀ i, A *ᵥ Pᵀ i = d i • Pᵀ i := by
   rw [← Matrix.ext_iff, forall_comm]
   simp only [funext_iff, mul_diagonal, Pi.smul_apply, smul_eq_mul, mul_comm (d _)]
   rfl
@@ -27,7 +27,7 @@ theorem mulEqDiagonal_4 [IsAlgClosed k] {κ : Type} (f : κ → Matrix ι ι k) 
     Submodule.subset_span ⟨χ, fun j => End.mem_eigenspace_iff.1
       (((s j).isFinitelySemisimple.maxGenEigenspace_eq_eigenspace _).le ((Submodule.mem_iInf _).1 a j))⟩)))
   choose χ h using h
-  exact ⟨P, P', fun j i => χ i j, e, fun j => (scalarColumnImageEqToReal _ _ _).2 fun i => h i j⟩
+  exact ⟨P, P', fun j i => χ i j, e, fun j => (mul_eq_mul_diagonal_iff _ _ _).2 fun i => h i j⟩
 theorem aevalIdentity_47 (φ : K →+* k) (A : Matrix ι ι K) (p : K[X]) : (aeval A p).map φ = aeval (A.map φ) (p.map φ) :=
   (hom_eval₂ p _ φ.mapMatrix A).trans (by
     rw [aeval_def, eval₂_map]; congr 1; ext a i j; simp [algebraMap_matrix_apply, apply_ite φ])
@@ -61,9 +61,9 @@ theorem singleEqDiagonal {P P' A M : Matrix ι ι k} {d : ι → k} (e : P * P' 
     (s : ∀ i j, d i = d j → i = j ∨ d i = 0) (r : A * M = M * A) {μ : k} (z : ∀ v, A *ᵥ v = 0 → M *ᵥ v = μ • v) :
     ∃ γ, M * P = P * diagonal γ ∧ ∀ i, d i = 0 → γ i = μ := by
   classical
-  refine ⟨fun i => if d i = 0 then μ else (P' * M * P) i i, (scalarColumnImageEqToReal _ _ _).2 fun i => ?_, fun i a => if_pos a⟩
+  refine ⟨fun i => if d i = 0 then μ else (P' * M * P) i i, (mul_eq_mul_diagonal_iff _ _ _).2 fun i => ?_, fun i a => if_pos a⟩
   split_ifs with p
-  · exact z _ (by rw [(scalarColumnImageEqToReal _ _ _).1 h, p, zero_smul])
+  · exact z _ (by rw [(mul_eq_mul_diagonal_iff _ _ _).1 h, p, zero_smul])
   · have : M * P = P * (P' * M * P) := by simp only [← mul_assoc, e, one_mul]
     funext a
     refine (congrFun (congrFun this a) i).trans ((Finset.sum_eq_single i (fun j _ q => ?_) (by simp)).trans (mul_comm _ _))
@@ -171,7 +171,7 @@ theorem StarIdentityConstantCoeffCondition.wbImpl [IsAlgClosed k] (𝔥 : Submod
   have e' : ∀ j, P' *ᵥ Pᵀ j = Pi.single j 1 := fun j => funext fun a =>
     show (P' * P) a j = _ by rw [mul_eq_one_comm.1 e, Pi.single_apply]; rfl
   have m : ∀ l, (∀ a, d a i = d a l) → (Pᵀ l : nonUnitalNonAssocRingLeftDistrib h k) ∈ rootSpace H fun a => d a i := fun l r =>
-    weightSpace_le_genWeightSpace (nonUnitalNonAssocRingLeftDistrib h k) _ ((mem_weightSpace (M := nonUnitalNonAssocRingLeftDistrib h k) _ _).2 fun a => r a ▸ (scalarColumnImageEqToReal _ _ _).1 (f a) l)
+    weightSpace_le_genWeightSpace (nonUnitalNonAssocRingLeftDistrib h k) _ ((mem_weightSpace (M := nonUnitalNonAssocRingLeftDistrib h k) _ _).2 fun a => r a ▸ (mul_eq_mul_diagonal_iff _ _ _).1 (f a) l)
   have n0 : Pᵀ i ≠ 0 := fun p => by simpa [p] using congrFun (e' i) i
   have s := IsKilling.finrank_rootSpace_eq_one (H := H) ⟨fun a => d a i, fun p => n0 (p.le (m i fun _ => rfl))⟩
     fun p => z (congrFun p)

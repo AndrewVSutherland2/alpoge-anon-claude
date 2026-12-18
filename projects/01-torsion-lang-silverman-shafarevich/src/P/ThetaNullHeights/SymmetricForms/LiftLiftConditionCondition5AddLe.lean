@@ -111,7 +111,7 @@ theorem powBoundLeAddRight {G G' : ℕ → ℕ} (hG : Lift G G') (hM : 0 < M) :
     refine (matrixLeFactorial _ fun i k => normLePow_20 (K := 4 * (g + 1)!) (by positivity) mvPowerSeriesPderiv _ _).trans ?_
     exact_mod_cast h3.trans (hG.2 _)
 
-theorem powPosCardCongrGt (hH : MatrixSiegelCondition_96) {G G' : ℕ → ℕ} (hG : Lift G G') (hM : 0 < M) :
+theorem powPosCardCongrGt (hH : ThetaProductDerivativeExpansion) {G G' : ℕ → ℕ} (hG : Lift G G') (hM : 0 < M) :
     PosCardLeCardVectorData M (fun τ => evalCexpMvPolynomial (g := g) (M := M) (s := s) (D := D) τ) (M ^ (g * D))
       (G' (g + M + s + D)) := by
   obtain ⟨h1, h2, h3⟩ := powLeCard_18 hG.1 (g := g) (M := M) (s := s) (D := D) (b := g + M + s + D) (by omega) (by omega) (by omega) (by omega)

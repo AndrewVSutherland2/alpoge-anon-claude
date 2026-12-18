@@ -216,7 +216,7 @@ lemma unfoldMapMul_5 (i j : Fin 4) : R L w w' 11 (pp D w v i j) (pp D w' v i j) 
 lemma unfoldIdealIdentity_3 : R L w w' 11 (maxWronskianRatio D w v) (maxWronskianRatio D w' v) := by
   unfold maxWronskianRatio; exact idealIdentity_64 hA (by norm_num) _ _ fun c => unfoldMapMul_5 hA hvImpl c.1 c.2
 
-lemma nonnegativeInProof_4 : R L w w' 11 (pairedWronskianRatio D w v) (pairedWronskianRatio D w' v) := by
+lemma R_pairedWronskianRatio : R L w w' 11 (pairedWronskianRatio D w v) (pairedWronskianRatio D w' v) := by
   unfold pairedWronskianRatio; exact maxInProof_100 hA (by norm_num) (unfoldMapMul_5 hA hvImpl 0 1) (unfoldMapMul_5 hA hvImpl 2 3)
 
 lemma unfoldMapMul_3 : R L w w' 15 (matrixIdentityEqToP D w δ v) (matrixIdentityEqToP D w' δ v) := by
@@ -232,7 +232,7 @@ lemma unfoldMin_2 : R L w w' 2 (smallerPairValuationRatio w v) (smallerPairValua
 
 lemma genIff : CondSuccCondition D w v ↔ CondSuccCondition D w' v := by
   unfold CondSuccCondition
-  rw [iffNotLe_4 hA (by norm_num) (nonnegativeInProof_4 hA hvImpl) (unfoldIdealIdentity_3 hA hvImpl),
+  rw [iffNotLe_4 hA (by norm_num) (R_pairedWronskianRatio hA hvImpl) (unfoldIdealIdentity_3 hA hvImpl),
     iffNotLe_4 hA (by norm_num) (inrInProof_36 (hvImpl 0 1 0).2.1) (inrInProof_36 (hvImpl 1 1 1).1),
     iffNotLe_4 hA (by norm_num) (inrInProof_36 (hvImpl 0 1 0).2.1) (inrInProof_36 (hvImpl 3 3 3).1)]
 
@@ -303,7 +303,7 @@ include hA
 lemma maxNonnegative_4 {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) (hj : nonnegativeMaxNonnegative D δ v ∈ L) :
     R L w w' 322 (maxNonnegative_2 D w δ v) (maxNonnegative_2 D w' δ v) := by
   have hE := unfoldIdealIdentity_3 hA hvImpl
-  have hN := nonnegativeInProof_4 hA hvImpl
+  have hN := R_pairedWronskianRatio hA hvImpl
   have hS := unfoldMin_2 hA hvImpl
   have hJImpl := maxNonnegative_7 hA hvImpl hj
   have hT := divEqMulInv_3 (inrInProof_36 (w := w) (w' := w') (hvImpl 0 1 0).2.1) (unfoldIdealIdentity_2 hA hvImpl)
@@ -323,7 +323,7 @@ lemma maxNonnegative_4 {v : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L v) (h
 
 lemma iffUnfoldExistsCongr {u : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L u) : NonnegativeMaxNonnegativeCondition D w u ↔ NonnegativeMaxNonnegativeCondition D w' u := by
   unfold NonnegativeMaxNonnegativeCondition
-  exact exists_congr fun i => iffNotLe_4 hA (by norm_num) (nonnegativeInProof_4 hA (hvImpl.toFunInvFun i)) (unfoldIdealIdentity_3 hA hvImpl)
+  exact exists_congr fun i => iffNotLe_4 hA (by norm_num) (R_pairedWronskianRatio hA (hvImpl.toFunInvFun i)) (unfoldIdealIdentity_3 hA hvImpl)
 
 lemma unfoldDifPos_2 {u : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L u) (hj : ∀ i, nonnegativeMaxNonnegative D δ (toFunInvFun i u) ∈ L) :
     R L w w' 322 (dEqAdd D w δ u) (dEqAdd D w' δ u) := by
@@ -331,7 +331,7 @@ lemma unfoldDifPos_2 {u : Fin 4 → F} (hvImpl : TwoFamGenSymData D δ L u) (hj 
   by_cases h : NonnegativeMaxNonnegativeCondition D w u
   · have h' := (iffUnfoldExistsCongr hA hvImpl).mp h
     rw [dif_pos h, dif_pos h',
-      propextEq (fun i => iffNotLe_4 hA (by norm_num) (nonnegativeInProof_4 hA (hvImpl.toFunInvFun i)) (unfoldIdealIdentity_3 hA hvImpl)) h h']
+      propextEq (fun i => iffNotLe_4 hA (by norm_num) (R_pairedWronskianRatio hA (hvImpl.toFunInvFun i)) (unfoldIdealIdentity_3 hA hvImpl)) h h']
     exact maxNonnegative_4 hA (hvImpl.toFunInvFun _) (hj _)
   · have h' : ¬ NonnegativeMaxNonnegativeCondition D w' u := fun h' => h ((iffUnfoldExistsCongr hA hvImpl).mpr h')
     rw [dif_neg h, dif_neg h']

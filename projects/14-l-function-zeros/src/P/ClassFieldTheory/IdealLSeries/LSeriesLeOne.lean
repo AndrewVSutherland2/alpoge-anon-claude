@@ -8,7 +8,7 @@ namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 variable {K : Type*} [Field K] [NumberField K]
 
@@ -41,14 +41,14 @@ theorem lSeriesSummableIdentity {s : ℂ} (hs : 1 < s.re) :
     zero_le_one (s := s) hs
   simpa using h
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
 namespace NumberFieldToFunIdealModulusData
 
 variable {K : Type*} [Field K] [NumberField K]
 
 theorem lSeriesSummableCoeff (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) : LSeriesSummable c.coeff s := by
-  have h := InfinitePlaceIsDedekindDomainTheory.lSeriesSummableIdentity (K := K) hs
+  have h := DedekindZetaLogDeriv.lSeriesSummableIdentity (K := K) hs
   refine .of_norm <| h.norm.of_nonneg_of_le (fun _ ↦ norm_nonneg _) fun n ↦
     LSeries.norm_term_le s ?_
   simpa using c.coeffLeCard_2 n

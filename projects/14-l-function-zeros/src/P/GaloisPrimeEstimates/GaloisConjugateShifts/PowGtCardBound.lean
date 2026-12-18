@@ -106,7 +106,7 @@ theorem powGtCardBound_2 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCon
     rintro P (⟨α, j⟩ | ⟨α, j⟩) τ m μ
     · simp only [Sum.elim_inl, sumIdentityEqInl, inlEqMul, minEqCardBound]
     · simp only [Sum.elim_inr, sumIdentityEqInr, inrEqAdd, cardBoundIdentity_2]
-  refine monoInProof_16 (artinLSeries_43 h3 fun P _ => ?_) (by linarith) (by
+  refine monoInProof_16 (congr_weights h3 fun P _ => ?_) (by linarith) (by
     have : (3 : ℝ) / S = 1 / S + 2 / S := by ring
     linarith)
   funext i m μ

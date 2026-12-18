@@ -137,7 +137,7 @@ private theorem expDep (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDe
       rw [← Real.exp_add, ← Real.exp_add, Real.exp_le_exp]
       linarith [h.powLeLog.2.2.2.1]
 
-theorem relativeInequalityAtGtInl (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ) (hg : ValuationCondition_4 R q m) :
+theorem bounds_and_exists_shear_renaming (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCardDepData K dep τ) (hg : ValuationCondition_4 R q m) :
     (∀ l, τ l * K.J ≤ (m * depInProof_29 K τ l : ℕ) * Real.log (q : ℕ) ∧
         (m * depInProof_29 K τ l : ℕ) * Real.log (q : ℕ) ≤ 2 * K.J) ∧
       ∃ mv : (ι → ℤ) → subgroupEquiv, mv 0 = 1 ∧

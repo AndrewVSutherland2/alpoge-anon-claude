@@ -190,7 +190,7 @@ theorem coneMatrixCondition (hE : IsUniformLocal E) : SmulBoxMatrixInfixlData {x
   obtain ⟨_, G⟩ := S.exists_span_eq_maximalIdeal_card_eq_ringKrullDim hE
   simp only [S.coneIffSpan]
   refine ⟨G.spanInProof_5, fun x ⟨y, hx⟩ => ⟨?_, hx.isIntegralGtPow_2 (submoduleMatrixIsClosed E).1 fun _ _ h => h.aevalEqU hE⟩⟩
-  obtain ⟨γ, hγ, rfl⟩ := G.submoduleSystemMembership hx
+  obtain ⟨γ, hγ, rfl⟩ := G.mem_of_span hx
   simpa using ((G.genRefl hx).zMod_3 hE (by have := S.seven_le; omega) hγ).1 0
 
 theorem addIdentity_39 (hγ : IsWindowRangeWeight p γ) (hγ' : IsWindowRangeWeight p γ') (hj : j ≤ n) (hE : IsUniformLocal E) :

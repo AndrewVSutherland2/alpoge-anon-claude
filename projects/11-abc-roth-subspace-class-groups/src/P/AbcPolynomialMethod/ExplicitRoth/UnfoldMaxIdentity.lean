@@ -128,8 +128,8 @@ theorem unfoldMaxIdentity_3 : MvPolynomialCondition_9 := by
         mul_le_mul (pow_le_pow_left₀ h3 h2 d) monicInProof_37 (valueNonneg_122 G) (by positivity)
   have hMaxIdentity_13 : maxInProof_14 x y = (v : ℝ) := by
     simp only [maxInProof_14, hvImpl, Int.cast_max, Int.cast_abs]
-  have hsh : ((arithmeticRoth_20 C d : ℕ) : ℝ) = ((C : ℝ) + 1) * ((d : ℝ) + 2) ^ 2 := by
-    unfold arithmeticRoth_20
+  have hsh : ((generalPairThreshold C d : ℕ) : ℝ) = ((C : ℝ) + 1) * ((d : ℝ) + 2) ^ 2 := by
+    unfold generalPairThreshold
     push_cast
     ring
   rw [hsh, hMaxIdentity_13] at hFieldTermLeMul

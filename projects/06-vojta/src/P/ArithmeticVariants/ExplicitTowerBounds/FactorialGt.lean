@@ -4,7 +4,7 @@ import P.VojtaSharpForm.GermDepthBounds.SubringLogMax
 
 noncomputable section
 namespace Arithmetic.V.SharpForm
-open MvPolynomial NumberField Module Height Arithmetic.V.EffectiveForm LangCondition_10
+open MvPolynomial NumberField Module Height Arithmetic.V.EffectiveForm DiscrBoundLinearInHeight
 open AbcStatement (ht)
 open Fintype (card)
 

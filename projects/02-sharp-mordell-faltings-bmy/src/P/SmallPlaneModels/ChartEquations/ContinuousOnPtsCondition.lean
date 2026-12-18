@@ -154,12 +154,12 @@ private theorem valuationEqMvPolynomial (hp : TranscendentalTranscendentalMonic 
     exact (natDegree_modByMonic_lt _ hp.monic hG1Impl).trans_eq hp.natDegree_eq
   · rw [hmodImpl, map_mul, map_mul, aevalAeval_C, aeval_C, mul_assoc, hA]
 
-private theorem aevalAevalMemAbcAndLogarithmic (hy : y ∈ η.integralClosureAtPlace l) {A : F[X][Y]}
+private theorem aevalAeval_mem_integralClosureAtPlace (hy : y ∈ η.integralClosureAtPlace l) {A : F[X][Y]}
     (hA : ∀ j, ValuationCoeffCondition l (A.coeff j)) : aevalAeval η.T y A ∈ η.integralClosureAtPlace l := by
   rw [A.as_sum_range_C_mul_X_pow, map_sum]
   refine Subring.sum_mem _ fun j _ => ?_
   rw [map_mul, map_pow, aevalAeval_C, aevalAeval_Y]
-  exact Subring.mul_mem _ (aevalMemAbcAndLogarithmicRadical (hA j)) (Subring.pow_mem _ hy _)
+  exact Subring.mul_mem _ (aeval_mem_integralClosureAtPlace (hA j)) (Subring.pow_mem _ hy _)
 
 private theorem ContinuousOnPtsCondition.yMemIntegralClosureAtPlace_2 (h : η.ContinuousOnPtsCondition l W y G) : y ∈ η.integralClosureAtPlace l := by
   have hG := h.finsuppEqAdd.monic
@@ -185,9 +185,9 @@ private theorem ContinuousOnPtsCondition.yMemIntegralClosureAtPlace_2 (h : η.Co
 theorem ContinuousOnPtsCondition.mem_integralClosure_of_mem (h : η.ContinuousOnPtsCondition l W y G) {u : K} (hu : η.RelIndexCondition u) (hW : u ∈ W) :
     u ∈ η.integralClosureAtPlace l := by
   obtain ⟨D, hD, ⟨i, hi⟩, A, hAevalEqMulLeMulRight, hA⟩ := valuationEqMvPolynomial (l := l) h.finsuppEqAdd u
-  have hDW : aeval η.T D ∈ W := h.uMemW (aevalMemAbcAndLogarithmicRadical hD)
+  have hDW : aeval η.T D ∈ W := h.uMemW (aeval_mem_integralClosureAtPlace hD)
   have hasCompactSupportInProof_5 := h.hAevalAevalMembership A hAevalEqMulLeMulRight (by rw [← hA]; exact mul_mem hDW hW)
-  have hvImpl : aeval η.T D * u ∈ η.integralClosureAtPlace l := hA ▸ aevalAevalMemAbcAndLogarithmic h.yMemIntegralClosureAtPlace_2 hasCompactSupportInProof_5
+  have hvImpl : aeval η.T D * u ∈ η.integralClosureAtPlace l := hA ▸ aevalAeval_mem_integralClosureAtPlace h.yMemIntegralClosureAtPlace_2 hasCompactSupportInProof_5
   refine integralClosureAtPlaceIff.2 ⟨η.rangeMonomial u, rangeMonomialMonic u, fun j => ?_, hu.aevalAevalEqZero_2⟩
   have := rangeMonomialCoeff hvImpl j
   rw [rangeMonomialIdentity_3 hu (subringInclusion hvImpl)] at this

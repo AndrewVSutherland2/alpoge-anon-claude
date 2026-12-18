@@ -43,7 +43,7 @@ private theorem cNeNull {s t : PhaseSurjectiveSurjectivePhaseData g M} {Ω W Z :
 
 theorem valueIdentity_16 (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) : ∃ (S : Type) (_ : Fintype S)
     (X : System (Sym2 (Fin g)) (CharZeroDerivationRankGermData g M) S (factorialInProof_29 g M)) (o : S), X.domain = {ξ | subringMvPolynomial (matrixInProof_94 M ξ)} ∧
-      X.domain.Nonempty ∧ X.coneImpl = siegel_2 g M ∧ X.ReducedHasDerivAtCondition id ∧ (∀ χ, PhaseCondition χ → X.IsCompactDomainCondition χ) ∧
+      X.domain.Nonempty ∧ X.coneImpl = thetaConstantCone g M ∧ X.ReducedHasDerivAtCondition id ∧ (∀ χ, PhaseCondition χ → X.IsCompactDomainCondition χ) ∧
       (∀ ξ, X.value o ξ = expInProof M (matrixInProof_94 M ξ)) ∧
       ∀ s i, ∃ (c : ℂ) (j : CharZeroDerivationRankGermData g M), ∀ ξ, X.value o ξ i = c * X.value s ξ j := by
   have hM : M ≠ 0 := (lt_of_lt_of_le (by unfold factorialInProof; positivity) hL).ne'

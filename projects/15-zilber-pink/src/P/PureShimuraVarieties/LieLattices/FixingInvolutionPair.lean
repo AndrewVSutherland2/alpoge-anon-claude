@@ -200,6 +200,6 @@ def AddSubgroupCondition_9 : Prop := SubsemiringDepCoprimeCondition → CardCond
 def AevalIffDetCondition : Prop := SubsemiringDepCoprimeCondition → BinaryPolynomialTopCondition → filterInProof_6 → EvalExpCondition → LocMeasureCondition_3 → AddSubgroupFamCondition → RangeFinrankCondition → AddSubgroupLinearIndependent
 def SubmoduleCondition_82 : Prop := LieValuationPrimesCondition_2 → IsDomainFiniteTypeCondition → ContainsSpecialLinearCondition_2 → ∀ S, ContainsSpecialLinearSpanCondition S
 def SubmoduleCondition_85 : Prop := submoduleInProof_11 → MvPolynomialIdealCondition_4
-def HImageDisjointAckConditionCondition : Prop := ∀ S, IsAlgClosedAlgCondition → EvalExpCondition → AddSubgroupLinearIndependent → ContainsSpecialLinearSpanCondition S → MvPolynomialAnalyticOnNhdCondition S → SpanCondition → ProConditionRelativeInequalityAt → ValuationSubringOverCondition_4 → LamDetCondition → MvPolynomialExpCondition → ForAllDataIdealCondition → EtaleCoordinatesCondition S
+def HImageDisjointAckConditionCondition : Prop := ∀ S, IsAlgClosedAlgCondition → EvalExpCondition → AddSubgroupLinearIndependent → ContainsSpecialLinearSpanCondition S → MvPolynomialAnalyticOnNhdCondition S → SpanCondition → BoundedJacobianScaling → ValuationSubringOverCondition_4 → LamDetCondition → MvPolynomialExpCondition → ForAllDataIdealCondition → EtaleCoordinatesCondition S
 
 end PureShimura.InvariantKernel

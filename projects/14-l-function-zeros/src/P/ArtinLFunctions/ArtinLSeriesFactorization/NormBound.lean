@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesCondition
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.PolynomialMvPolynomial
 public import P.ArtinLFunctions.GaloisRepresentations.KeyHeightOneSpectrum
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ExpIdentity
@@ -130,7 +130,7 @@ variable {M : Type} [Field M] [NumberField M] [IsGalois ℚ M]
 theorem normBoundInProof_25 (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIsGaloisCondition) (H : Subgroup Gal(M/ℚ))
     (ψ : H →* ℂˣ) :
     ∃ F : ℂ → ℂ, Differentiable ℂ F ∧
-      (∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ artinLSeries_14 ψ * Complex.exp (artinLSeries_6 (artinLSeries_3 H ψ) s)) ∧
+      (∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) s)) ∧
       ∃ C B : ℝ, ∀ s : ℂ, -1 / 2 ≤ s.re → ‖F s‖ ≤ C * (1 + ‖s‖) ^ B := by
   classical
   obtain ⟨subfieldInProof_4, rfl⟩ := hIdentity_13 H
@@ -141,21 +141,21 @@ theorem normBoundInProof_25 (hH : NumberFieldDifferentiableCondition) (hR : Numb
   set ψ' : Gal(M/subfieldInProof_4) →* ℂˣ := ψ.comp e
   have he : ∀ h : subgroupGal subfieldInProof_4 M, e (galInProof_4 h) = h :=
     fun h => Subtype.ext (AlgEquiv.ext fun _ => rfl)
-  have hind : artinLSeries_3 (subgroupGal subfieldInProof_4 M) ψ = subtypeToMonoidHom (subgroupGal subfieldInProof_4 M) (galInProof_3 fun g => (ψ' g : ℂ)) := by
+  have hind : inducedLinearCharacter (subgroupGal subfieldInProof_4 M) ψ = subtypeToMonoidHom (subgroupGal subfieldInProof_4 M) (galInProof_3 fun g => (ψ' g : ℂ)) := by
     funext g
-    unfold artinLSeries_3
+    unfold inducedLinearCharacter
     congr 1
   obtain ⟨c, hc, -⟩ := hR subfieldInProof_4 M ψ'
   have hrc : IdealIsMaximalCondition_2 ψ' c := hc
   have hL : ∀ s : ℂ, 1 < s.re →
-      Complex.exp (artinLSeries_6 (artinLSeries_3 (subgroupGal subfieldInProof_4 M) ψ) s) = c.lSeriesCoeff s := by
+      Complex.exp (artinLSeries_6 (inducedLinearCharacter (subgroupGal subfieldInProof_4 M) ψ) s) = c.lSeriesCoeff s := by
     intro s hs
-    rw [hind, GalIsDedekindDomainTheory.keyHeightOneSpectrum (fun g => (ψ' g : ℂ)) hs]
-    exact GalIsDedekindDomainTheory.expIdentity_72 ψ' c hrc hs
+    rw [hind, LogEulerProduct.keyHeightOneSpectrum (fun g => (ψ' g : ℂ)) hs]
+    exact LogEulerProduct.expIdentity_72 ψ' c hrc hs
   obtain ⟨⟨ξ, differentiableInProof_28, hMulIdentity_24, hValueNeZero_17⟩, f, hfd, hfeq, C, B, hfb⟩ := hH subfieldInProof_4 c
   by_cases hψ : ψ = 1
   · refine ⟨f, hfd, fun s hs => ?_, C, B, hfb⟩
-    rw [hfeq s hs, hL s hs, artinLSeries_14, if_pos hψ, pow_one]
+    rw [hfeq s hs, hL s hs, trivialCharIndicator, if_pos hψ, pow_one]
   · have hnp : ¬ c.CharZeroSchemeCondition := by
       intro hP
       apply hψ
@@ -167,6 +167,6 @@ theorem normBoundInProof_25 (hH : NumberFieldDifferentiableCondition) (hR : Numb
     have hf1 := valueEqZero_1015 c differentiableInProof_28 hMulIdentity_24 (hValueNeZero_17 hnp).1 hfd hfeq
     obtain ⟨F, finiteDimensionalInProof_43, hFeqImpl, C', B', modelInProof_49⟩ := normBoundInProof_190 hfd hf1 hfeq hfb
     refine ⟨F, finiteDimensionalInProof_43, fun s hs => ?_, C', B', modelInProof_49⟩
-    rw [hFeqImpl s hs, hL s hs, artinLSeries_14, if_neg hψ, pow_zero, one_mul]
+    rw [hFeqImpl s hs, hL s hs, trivialCharIndicator, if_neg hψ, pow_zero, one_mul]
 
 end ArtinLSeries.FiniteDimensionalSubalgebraCondition

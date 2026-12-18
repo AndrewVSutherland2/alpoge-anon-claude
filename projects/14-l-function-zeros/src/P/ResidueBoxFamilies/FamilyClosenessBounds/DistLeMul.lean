@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.IndepCondition
-public import P.ResidueBoxFamilies.ResidueFamilyEstimates.UnfoldArtinLSeries
+public import P.ResidueBoxFamilies.ResidueFamilyEstimates.GoodCellAddClose
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.FamSmul
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
@@ -147,7 +147,7 @@ theorem distLeMul_50 (H : IndepCondition w sc grImpl q q' p g g' top lam)
   have hSupIdentity_4 := sup _ (measurableCondition_2 sg (1 - lam)) (smulApplySmulEqMul_2 tg (1 - lam)) hcg
   have hSupIdentity_10 := sup _ (measurableCondition_2 (measurableConditionGtAdd sg (measurableCondition_2 sg (1 - lam))) _)
     (smulApplySmulEqMul_2 (addApplyAddZero_2 tg (smulApplySmulEqMul_2 tg (1 - lam))) _) (addLeTop hgtop hcg)
-  have hA := ResidueFamilyEstimates.unfoldArtinLSeries hqQ hLogIdentity_16 H.subfieldIdentity_2 hSupIdentity_8.1.some hSupIdentity_2.1.some hSupIdentity_3.1.some hSupIdentity_7.1.some hSupIdentity_7.2.1.choose_spec
+  have hA := ResidueFamilyEstimates.goodCell_add_close hqQ hLogIdentity_16 H.subfieldIdentity_2 hSupIdentity_8.1.some hSupIdentity_2.1.some hSupIdentity_3.1.some hSupIdentity_7.1.some hSupIdentity_7.2.1.choose_spec
     hSupIdentity_6.1.some hSupIdentity_6.2.1.choose_spec S_2.1.some S_2.2.1.choose_spec rpowLeRpowOfExponentLe tmInProof_2 hζ₁ Y hPosIdentity_2
   change dist (finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y) (ζ₁.Y Y) ≤ ResidueFamilyEstimates.oneInProof sc 2 at hA
   have hS := ResidueFamilyEstimates.famSmul (1 - lam) realInProof_98 hLogIdentity_16 H.subfieldIdentity_2 hSupIdentity_11.1.some hSupIdentity_4.1.some hSupIdentity_10.1.some hSupIdentity_10.2.2.choose_spec hζ₂ tmInProof X' hX'

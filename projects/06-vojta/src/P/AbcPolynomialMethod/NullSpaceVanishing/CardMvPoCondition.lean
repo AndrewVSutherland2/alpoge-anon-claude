@@ -6,7 +6,7 @@ noncomputable section
 namespace Arithmetic.ConstantTuple.SizedImpl
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6 finrankInProof)
-open Arithmetic.E Arithmetic.E.ConstantHAbcStatementCondition
+open Arithmetic.E Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 def CardMvPolynomialCondition_6 : Prop := PrimeDepCondition_5 → ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k →

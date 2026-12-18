@@ -212,7 +212,7 @@ theorem depForAllData {m : ℕ} (hadm : ∀ v, a.IntegralIdentityLogCondition (p
 
 theorem atomEqElim {m : ℕ} (hz : polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e T.o = 0)
     (finsuppSingle_53 : ∀ v ∈ T.small, ExpLogCondition_2 K a.q a.PrimrecConstCondition (polynomialMvPolynomial_4 a.q a.PrimrecConstCondition y e v)) :
-    ∀ (o : Option T.V) (b : AtomRulesTheory.Atom T), AtomRulesTheory.Atom.SubringLamCondition T m b → AtomRulesTheory.Atom.relativeInequalityAt_2 T o b →
+    ∀ (o : Option T.V) (b : AtomRulesTheory.Atom T), AtomRulesTheory.Atom.SubringLamCondition T m b → AtomRulesTheory.Atom.MatchesPoint T o b →
       (depInProof_103 T a y e b).y = elimInProof_102 T a y e o ∨
         ((depInProof_103 T a y e b).y = 0 ∧ (depInProof_103 T a y e b).s ≤ (depInProof_103 T a y e b).t) ∨
         (elimInProof_102 T a y e o = 0 ∧ ExpLogCondition_2 K a.q a.PrimrecConstCondition (depInProof_103 T a y e b).y)

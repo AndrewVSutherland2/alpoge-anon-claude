@@ -32,13 +32,13 @@ structure ClsPrimesCondition : Prop where
   liftLawMap : RealCondition_4 → RingHomOpensCondition
   lawMatrix : GrpCoverCondition
   submoduleMatrixMem : PrimeAsIdealCondition
-  infinitePlaceHy : AbelianSettingSiegelCondition
+  infinitePlaceHy : ThetaConstantsDegreeHeightBound
   parEven : MatrixNumberFieldCondition
   chart_height_facts_and_example : AddSubgroupActionCondition → EvenValuationIdentityCondition → NumberFieldLogHeightCondition_9 → DepMatrixCondition → IndexAddSubgroupCondition → RealCondition → RealCondition_3 → RealCondition_4 →
     IsAlgClosedValuationCondition → MatrixNumberFieldCondition → AbelianSetting.GroundNumberFieldCondition_9
   named : AbelianSetting.GroundNumberFieldCondition_9 → NumberFieldLogHeightCondition_9 → IndexAddSubgroupCondition → ComputableCondition_5 → RealCondition_5 → NumberFieldLogCondition_7 → IndexHcoeffHnormCondition →
     UnivFilterCondition → RealRangeCondition → RealCondition → RealCondition_3 → RealCondition_4 → IsAlgClosedValuationCondition → RingHomOpensCondition → GrpCoverCondition → PrimeAsIdealCondition →
-    AbelianSettingSiegelCondition → ExplicitInequalitiesImpl
+    ThetaConstantsDegreeHeightBound → ExplicitInequalitiesImpl
   sizes : PairFilterLogUpdateCommData
   monotone : RealCondition_7
 

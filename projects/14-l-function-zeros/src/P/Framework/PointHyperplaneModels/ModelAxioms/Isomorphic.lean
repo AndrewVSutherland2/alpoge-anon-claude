@@ -197,7 +197,7 @@ theorem finrankZModMem (h : BotStepLinesCases Q B x) : ∀ d ∈ B, d ≠ 0 → 
   · exact add_mem (mem_sup_left (smul_mem _ _ (mem_span_singleton_self v)))
       (mem_sup_right (mem_inf.2 ⟨ht, hφt t (mem_span_singleton_self t)⟩))
 
-theorem isomorphicImpl (h : BotStepLinesCases Q B x) (h' : BotStepLinesCases Q B y) : x = y :=
+theorem unique (h : BotStepLinesCases Q B x) (h' : BotStepLinesCases Q B y) : x = y :=
   xEqY_62 hQ h (h.finrankZModMem hQ) h'
 
 end BotStepLinesCases

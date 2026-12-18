@@ -21,7 +21,7 @@ structure MatrixInfinitePlaceNumNumData_2 (N q d t : ℕ) (B : Fin q → Matrix 
   hMulBound_15 : modularFormCard.varLocalHeight θ ≤ 2 * kappa11 N q d t * J
   hNumBound_2 : ∀ w i b, modularFormCard.varLocalHeight (ε (num w) * ∑ j, B (infinitePlaceInProof_42 w) i j * y b j) ≤
     (2 * kappa11 N q d t + c w i + 1 / (2 * eD N q d t)) * J
-  hNumLeAdd : ∀ w, modularFormCard.varLocalHeight (ε (num w) * θ) ≤ (3 * kappa11 N q d t - arithmeticRoth_37 q t
+  hNumLeAdd : ∀ w, modularFormCard.varLocalHeight (ε (num w) * θ) ≤ (3 * kappa11 N q d t - infPlaceExponentTerm q t
       (c w) + 1 / (2 * eD N q d t)) * J
   hSumBound : modularFormCard.varLocalHeight ((∑ ρ, ε ρ) ^ eD N q d t * θ) ≤
     ((2 * kappa11 N q d t + 1 / (2 * eD N q d t)) * eD N q d t + 2 * kappa11 N q d t) * J
@@ -77,7 +77,7 @@ def NumberFieldFinrankCondition_267 (spanBoundSubmodule : ℕ → ℕ → ℕ �
     LinearIndependent F (fun b i => ((y b i : 𝓞 F) : F)) →
   ∀ (c : InfinitePlace F → Fin N → ℝ) (J : ℝ), (∀ w i, c w i ≤ 1) →
       (∀ w i, -(2 * (d : ℝ) * N) ≤ c w i) →
-    (∀ w i b, w (arithmeticRoth_3 B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F)) ≤ Real.exp (c w i * J)) →
+    (∀ w i b, w (matrixFormValue B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F)) ≤ Real.exp (c w i * J)) →
     (spanBoundSubmodule N q d t u : ℝ) * logDiscr_3 B ≤ J →
     ∃ (num : InfinitePlace F → Fin d) (ε : Fin d → 𝓞 F) (θ : 𝓞 F),
         MatrixInfinitePlaceNumNumData_2 N q d t B infinitePlaceInProof_42 y c J num ε θ
@@ -89,11 +89,11 @@ def NumberFieldFinrankCondition_264 (cN : ℕ → ℕ → ℕ → ℕ → ℕ �
   ∀ (T : Finset (FinitePlace F)) (submoduleZMod_2 : FinitePlace F → Fin q) (y : Fin (N - 1) → Fin N → 𝓞 F),
     LinearIndependent F (fun b i => ((y b i : 𝓞 F) : F)) →
   ∀ (a : FinitePlace F → Fin N → ℕ) (J : ℝ),
-    (∀ f i, ∃ b, arithmeticRoth_3 B f i (fun j => ((y b j : 𝓞 F) : F)) ≠ 0) →
+    (∀ f i, ∃ b, matrixFormValue B f i (fun j => ((y b j : 𝓞 F) : F)) ≠ 0) →
     (∀ v ∈ T, 2 ≤ ∑ i, a v i) →
     (∀ v ∈ T, Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) ≤ ((d : ℝ) + 1) * J) →
     logIdeal_7 T a ≤ 6 * (d : ℝ) * N * J →
-    (∀ v ∈ T, ∀ i b, v (arithmeticRoth_3 B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
+    (∀ v ∈ T, ∀ i b, v (matrixFormValue B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a v i)⁻¹) →
     (∀ b i, modularFormCard.varLocalHeight (y b i) ≤ (1 + 1 / (8 * (N : ℝ))) * J) →
     (cN N q d t u : ℝ) * logDiscr_3 B ≤ J →

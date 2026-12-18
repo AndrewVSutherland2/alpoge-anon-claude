@@ -129,7 +129,7 @@ private lemma evalEqZero_129 (hF : SubfieldCondition_3) (hM : 0 < M)
   have hMulMemLeftIdentity : Q' ∈ idealMvPolynomial_10 g M := by
     rw [hT φ k hk hφ σ hσ Q' hCoeffEqBy_23, hback]
     exact hQ
-  have hvImpl : Sum.elim (expInProof M τ) (fun c => expInProof_2 M τ z c) ∈ matrixSiegel g M :=
+  have hvImpl : Sum.elim (expInProof M τ) (fun c => expInProof_2 M τ z c) ∈ universalThetaCone g M :=
     ⟨τ, hτ, z, 1, 1, by simp only [one_smul]; rfl⟩
   have h0 : eval (Sum.elim (expInProof M τ) (fun c => expInProof_2 M τ z c)) Q' = 0 :=
     (mem_vanishingIdeal_iff.1 hMulMemLeftIdentity) _ hvImpl

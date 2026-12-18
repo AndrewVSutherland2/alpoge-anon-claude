@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
 public import P.ResidueBoxFamilies.RationalPointProperty.ActBijective
 public import P.ResidueBoxFamilies.RationalPointProperty.UnivLeCard
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.FamGtCard
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.ShiftByComponents
 
 @[expose] public section
 

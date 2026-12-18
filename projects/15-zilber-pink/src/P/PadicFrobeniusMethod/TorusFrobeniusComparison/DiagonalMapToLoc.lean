@@ -25,7 +25,7 @@ abbrev evalInProof : e.W →+* ℂ := e.w.V.subtype.comp e.ι
 theorem injectiveEval : Function.Injective (evalInProof e) := e.w.V.subtype_injective.comp (injectiveInProof_4 e.toLoc)
 theorem mulIdentity_33 {r s t : Type} [Fintype s] (g : Matrix r s e.W) (h : Matrix s t e.W) : padicIntDistinct e (g * h) = padicIntDistinct e g * padicIntDistinct e h :=
   Matrix.map_mul (f := evalInProof e)
-theorem oneIdentity_28 : padicIntDistinct e (1 : submoduleSystemCoprime e) = 1 := oneIdentity_15 (evalInProof e)
+theorem oneIdentity_28 : padicIntDistinct e (1 : WMatrix e) = 1 := oneIdentity_15 (evalInProof e)
 theorem xIdentity_39 {R : Type} [CommRing R] {x x' : R →+* e.W} (h : e.ι.comp x = e.ι.comp x') : x = x' :=
   RingHom.ext fun r => injectiveInProof_4 e.toLoc (DFunLike.congr_fun h r)
 theorem expLeNorm : 3 ∣ 3 * M := dvd_mul_right 3 M
@@ -35,8 +35,8 @@ include κ
 theorem mvPolynomialInProof_10 (j : e.W →+* A) : ChevalleyGroups.StdIsUnitSepData e.H A ∧ ChevalleyGroups.Decompositions.StdIsUnitSepKaData e.H A := let ⟨_, u, k⟩ := κ.mulIdentity_5; k.existsIsUnitFactorial A (isUnitFactorial_3 u j)
 theorem subInProof_6 : ChevalleyGroups.TwoFamGenSymData e.H e.W := (κ.mvPolynomialInProof_10 (.id _)).1.toTwoFamGenSymData
 theorem submoduleCompletionEval : ChevalleyGroups.TwoFamGenSymData e.H ℂ := (κ.mvPolynomialInProof_10 (evalInProof e)).1.toTwoFamGenSymData
-theorem matrixFull {g : submoduleSystemCoprime e} (h : g ∈ G e.H ⊤ ⊤) : SubalgebraSubringCondition e.H g := ⟨κ.subInProof_6.lieInProof_4 h, fun _ _ f => supLeMaxBoundMem f κ.subInProof_6.two (fun _ _ => trivial) h⟩
-theorem detLog {g : submoduleSystemCoprime e} (a : IsUnitCondition e.H.L g) (h : padicIntDistinct e g ∈ G e.H ⊤ ⊤) : g ∈ G e.H ⊤ ⊤ := let ⟨_, u, k⟩ := κ.mulIdentity_5; k.loc _ u g a ℂ (evalInProof e) h
+theorem matrixFull {g : WMatrix e} (h : g ∈ G e.H ⊤ ⊤) : SubalgebraSubringCondition e.H g := ⟨κ.subInProof_6.lieInProof_4 h, fun _ _ f => supLeMaxBoundMem f κ.subInProof_6.two (fun _ _ => trivial) h⟩
+theorem detLog {g : WMatrix e} (a : IsUnitCondition e.H.L g) (h : padicIntDistinct e g ∈ G e.H ⊤ ⊤) : g ∈ G e.H ⊤ ⊤ := let ⟨_, u, k⟩ := κ.mulIdentity_5; k.loc _ u g a ℂ (evalInProof e) h
 theorem valuationBound : (idealValuationSubring p e.W).IsMaximal := show (Ideal.span _).IsMaximal from κ.maximalIdealEqIdeal ▸ maximalIdeal.isMaximal e.W
 theorem matrixZMod : ∃ ρ : e.w.V →+* e.W ⧸ idealValuationSubring p e.W, ρ.comp e.ι = Ideal.Quotient.mk _ := by
   let ε := RingEquiv.ofBijective (Ideal.quotientMap (maximalIdeal e.w.V) e.ι κ.aevalIdentity_5.ge) ⟨Ideal.quotientMap_injective' κ.aevalIdentity_5.le, fun v => by

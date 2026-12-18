@@ -7,7 +7,7 @@ import P.AbcPolynomialMethod.AtomRules.AtomMemMap
 import P.AbcPolynomialMethod.AtomRules.LeTransPushNeg
 import P.AbcPolynomialMethod.AtomRules.HxSubmodule
 import P.AbcPolynomialMethod.AtomRules.UnivDep
-import P.AbcPolynomialMethod.AtomRules.HokRelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.TranslatedAtomBounds
 import P.AbcPolynomialMethod.AtomRules.RuleUnfold
 import P.AbcPolynomialMethod.AtomRules.RulesForAllData
 import P.AbcPolynomialMethod.AtomRules.UnfoldAtom

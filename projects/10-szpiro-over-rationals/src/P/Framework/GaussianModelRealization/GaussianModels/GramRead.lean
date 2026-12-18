@@ -65,7 +65,7 @@ theorem moveEqStep {σ κ : Type} [Fintype σ] [Fintype κ] (v : Matrix σ κ �
         fun i => TagDensLeOneTheory.leRflZeroMulLe ρ _ (TagDensLeOneTheory.aevalIffIdentity_3 _) _ _
   rw [read _ existsMatrixFull, read x hx, TagDensLeOneTheory.relIdentity_36 h ρ _ hx a hg]
 
-theorem subEqSubmoduleSystem : HasGaussianChainLaw PartitionPath.IsNonnegativeFiltration m.F := fun I x x' hx hx' one p q s hp hq hs a b => by
+theorem hasGaussianChainLaw : HasGaussianChainLaw PartitionPath.IsNonnegativeFiltration m.F := fun I x x' hx hx' one p q s hp hq hs a b => by
   rw [m.step x hx, m.step x' hx']
   exact TagDensLeOneTheory.readReadIdentity (h.chain I (fun j => cond j x' x) (Bool.rec hx hx') one) (fun _ => TagDensLeOneTheory.aevalIffIdentity_3 _)
     (fun _ => TagDensLeOneTheory.aevalIffIdentity_3 _) m.W (j := false) (j' := true) hp hq hs a b

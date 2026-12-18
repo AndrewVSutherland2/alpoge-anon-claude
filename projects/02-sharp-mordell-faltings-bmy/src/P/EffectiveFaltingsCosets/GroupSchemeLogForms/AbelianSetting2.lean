@@ -14,11 +14,11 @@ namespace AbelianSetting
 open Corollaries.LogCotangent
 
 theorem abelianSetting_3 : AbelianSetting.GroundNumberFieldCondition_8 :=
-  matrixIdentitySpan listsSoundGood additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard)
+  matrixIdentitySpan listsSoundGood additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond invariantForms_closed equivFinCard)
     Arithmetic.AckermannBounds.LogCotangentImpl.traceArithmetic
 
 theorem abelianSetting_4 : AbelianSetting.GroundNumberFieldCondition_12 :=
-  cutPresentation additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard)
+  cutPresentation additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond invariantForms_closed equivFinCard)
     Arithmetic.AckermannBounds.LogCotangentImpl.coset_or_height_le
 
 end AbelianSetting

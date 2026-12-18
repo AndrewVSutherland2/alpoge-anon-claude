@@ -103,7 +103,7 @@ structure ConductorLevelGenConditionSearchData : Prop where
   hMap_84 : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → CharZeroIntermediateFieldCondition_31
   conductor : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → InfiniteIdealCondition → CharZeroIntermediateFieldCondition_31 → IntermediateFieldAdjoinCondition_5
   level : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → IntermediateFieldAdjoinCondition_5 → GenElimCondition
-  shafarevichVarietiesIffRoot : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → ProjectiveVarietiesCondition_6
+  local_jacobian_gen_iff_truncated : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → ProjectiveVarietiesCondition_6
   hMap_113 : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → GenIsHomogeneousCondition
   genCondition : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → GenCondition
   irredGenCondition : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → IrredImpl → GenElimCondition → ProjectiveVarietiesCondition_6 → GenIsHomogeneousCondition → GenCondition → IsHomogeneousCondition_2
@@ -165,7 +165,7 @@ theorem torsionInProof (o : CramerGeneratesSolutionsGlobalData) (e : SizedSizedT
   have hSearch_23 := q.hMap_84 o e
   have hConductorIdentity := q.conductor o e residueInProof hSearch_23
   have powLePowRight_3 := q.level o e hConductorIdentity
-  have hSearch_17 := q.shafarevichVarietiesIffRoot o e
+  have hSearch_17 := q.local_jacobian_gen_iff_truncated o e
   have hSearch_18 := q.hMap_113 o e
   have hGenConditionIdentity := q.genCondition o e
   have hSearch_22 := q.irredGenCondition o e irredInProof_7 powLePowRight_3 hSearch_17 hSearch_18 hGenConditionIdentity
@@ -219,7 +219,7 @@ theorem reduceInProof_2 (o : CramerGeneratesSolutionsGlobalData) (e : SizedSized
   have hSearch_23 := q.hMap_84 o e
   have hConductorIdentity := q.conductor o e residueInProof hSearch_23
   have powLePowRight_3 := q.level o e hConductorIdentity
-  have hSearch_17 := q.shafarevichVarietiesIffRoot o e
+  have hSearch_17 := q.local_jacobian_gen_iff_truncated o e
   have hSearch_18 := q.hMap_113 o e
   have hGenConditionIdentity := q.genCondition o e
   have hSearch_22 := q.irredGenCondition o e irredInProof_7 powLePowRight_3 hSearch_17 hSearch_18 hGenConditionIdentity

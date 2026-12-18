@@ -114,7 +114,7 @@ theorem filterConditionGtFin_3 (x z : S.X) : R.FilterCondition fun P => S.valuat
   exact div_le_div_of_nonneg_right (by linarith) (sq_nonneg _)
 
 theorem filterConditionGtFin_2 {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVarieties} (hZImpl : ConeActMulActionDepthData.FamImpl R Z) :
-    R.FilterCondition fun P => S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.K Z)) := by
+    R.FilterCondition fun P => S.valuationLePow_3.IsClean (.fin P) (Set.range (S.K Z)) := by
   obtain ⟨T, isPreconnectedInProof_12, argumentInProof⟩ := TopologicalSpace.exists_countable_dense (σ × Fin R.n → ℝ≥0)
   have mvPolynomialLeCard : R.FilterCondition fun P => ∀ q ∈ T ×ˢ T, S.valuationLePow_3.HZCondition (.fin P) (S.K Z q.1) (S.K Z q.2) :=
     UltrafilterFilterAtTopUniformOnData.FilterCondition.tailGt (isPreconnectedInProof_12.prod isPreconnectedInProof_12) fun q _ => filterConditionGtFin_3 (S.K Z q.1) (S.K Z q.2)

@@ -28,7 +28,7 @@ variable [IrreducibleSubmoduleCondition k K] {s L : ℕ} {b : Fin s → k} (hb :
   (hQ : Set.range Q = normLePow X b L)
 include hb hw hL hQ
 
-theorem Dual.isomorphicImpl (evalIdentity_4 : EvalAtPlaces) (h : Dual X Q w σ A f) (h' : Dual X Q w σ A' f') : A = A' := by
+theorem Dual.unique (evalIdentity_4 : EvalAtPlaces) (h : Dual X Q w σ A f) (h' : Dual X Q w σ A' f') : A = A' := by
   choose g hg using fun i => (Submodule.mem_span_range_iff_exists_fun k).1 (h.1.2 ▸ BijectiveOfRealCondition.zModIff h'.1 i)
   have e := ((evalIdentity_4 k K X s b hb L w M Q r f hw hL hQ (BijectiveOfRealCondition.zModIff h.1)).2.1 r (.of g)).1
   simp only [Matrix.of_apply, hg] at e
@@ -170,10 +170,10 @@ theorem inlGt_4 (evalIdentity_4 : EvalAtPlaces) (relIndexNeZero : CoeffFrameCond
     funext v
     rcases v with t | t | (t | t) | t | t
     exacts [(congrFun hc t).symm, (h0.2 t).trans (h0Impl.2 t).symm,
-      congrFun (h₁.isomorphicImpl hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₁') t,
-      congrFun (h₂.isomorphicImpl hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₂') t,
-      congrFun (h₃.isomorphicImpl hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₃') t,
-      congrFun (h₄.isomorphicImpl hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 hPowDvdAdd) t]
+      congrFun (h₁.unique hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₁') t,
+      congrFun (h₂.unique hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₂') t,
+      congrFun (h₃.unique hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 h₃') t,
+      congrFun (h₄.unique hf.branch (by omega) (singleMembership.mono (by omega)) h0.1 evalIdentity_4 hPowDvdAdd) t]
   refine ((relIndexNeZero ℂ C.K C.z π.g 2 2 π.N π.s).1.biUnion fun X _ =>
     (cardLeN_3 (normLePow X (fun i => c (.inr i)) (33 * π.N ^ 2)) π.M).biUnion fun Q _ => (one X Q).countable).mono ?_
   rintro y ⟨⟨X, e, h1, Q, h2⟩, rfl⟩

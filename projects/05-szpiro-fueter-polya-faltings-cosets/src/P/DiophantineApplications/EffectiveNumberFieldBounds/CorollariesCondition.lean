@@ -8,7 +8,7 @@ public import P.DiophantineApplications.ConsecutiveSquareValues.PairConditionCon
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open HeightOneSpectrumIsDedekindDomainTheory
+open RationalDistanceHeights
 
 theorem corollariesInProof_402 {M : ℕ} (h : BuchiBound M) : CorollariesCondition_39 := ⟨M, h⟩
 

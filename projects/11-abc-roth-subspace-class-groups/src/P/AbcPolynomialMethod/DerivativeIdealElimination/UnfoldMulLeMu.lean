@@ -18,8 +18,8 @@ theorem logNonneg_35 (F : MvPolynomial (Fin 2) ℤ) : 0 ≤ Real.log (IsOpenIsCo
     exact hc.trans
         (Finset.single_le_sum (f := fun m => |(F.coeff m : ℝ)|) (fun _ _ => abs_nonneg _) hm)
 
-theorem unfoldMulLeMu : ExplicitBoundsRothTheoremCondition_2 := by
-  unfold ExplicitBoundsRothTheoremCondition_2
+theorem unfoldMulLeMu : ExistsAuxPolynomialOfSteps := by
+  unfold ExistsAuxPolynomialOfSteps
   intro hBad splittingFieldInProof h6Impl ofSymmApply naturalInProof_54 hprimInProof_4 hRootInProof_3 hNV n d k K h e t₀ ν κ hd hκ hA boundsInProof
   obtain ⟨hn, ht₀, hIntermediateFieldNonneg, hh, hMulEqMulLeMul, hk3⟩ := hA
   intro F hF ha

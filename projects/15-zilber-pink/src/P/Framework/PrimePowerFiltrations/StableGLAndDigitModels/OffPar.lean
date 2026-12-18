@@ -99,8 +99,8 @@ theorem matrixLeSum {x : PrimePowerFiltrationRule W (j + 1)} {m : ℝ} (hx : Smo
   set T := AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g β with hTdef
   set VojtaEffectiveImpl := RenamingSupportSingleSubsetTheory.V evenEmbedding x 1 (Finset.range d)
   set hAlgebraMapEqIsIntegral := RenamingSupportSingleSubsetTheory.V submoduleSubfieldZMod_4 x 1 (Finset.range d)
-  set GenDirectSumSubmodulesMatrixSubCases := entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d))
-  have ihInProof_2 : RadialMetricAction.box GenDirectSumSubmodulesMatrixSubCases (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) = 0 := submoduleSize_3 _
+  set argumentInProof_178 := entropyFiltration W (submoduleSize (coordIndices (p ^ (j + 1)) evenEmbedding d))
+  have ihInProof_2 : RadialMetricAction.box argumentInProof_178 (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) = 0 := submoduleSize_3 _
   have hdisj : Disjoint (coordIndices (p ^ (j + 1)) evenEmbedding d) (coordIndices (p ^ (j + 1)) submoduleSubfieldZMod_4 d) := disjointInProof_7 d d
   have h1 : stableGL.ActsBelow (1 : stableGLModPow p j) d := ⟨fun _ _ => rfl, fun l hl =>
     Finsupp.support_single_subset.trans (Finset.singleton_subset_iff.2 (Finset.mem_range.2 hl))⟩
@@ -113,11 +113,11 @@ theorem matrixLeSum {x : PrimePowerFiltrationRule W (j + 1)} {m : ℝ} (hx : Smo
     linarith [matrixEqZero_6 hdisj (matrixCondition_16 hx.eqvRefl) hzInProof hT]
   have s2 : RadialMetricAction.conePairing VojtaEffectiveImpl (RadialMetricAction.box u T) = RadialMetricAction.conePairing (σ • VojtaEffectiveImpl) (RadialMetricAction.box u T) := by
     rw [← matrixIdentity_11 σ VojtaEffectiveImpl (RadialMetricAction.box u T), hsh σ hσ]
-  have s3Impl : RadialMetricAction.conePairing (RadialMetricAction.box u T) (σ • VojtaEffectiveImpl) + RadialMetricAction.conePairing (RadialMetricAction.box u T) GenDirectSumSubmodulesMatrixSubCases ≤
-      RadialMetricAction.conePairing (RadialMetricAction.box u T) (RadialMetricAction.box hAlgebraMapEqIsIntegral GenDirectSumSubmodulesMatrixSubCases) := by
+  have s3Impl : RadialMetricAction.conePairing (RadialMetricAction.box u T) (σ • VojtaEffectiveImpl) + RadialMetricAction.conePairing (RadialMetricAction.box u T) argumentInProof_178 ≤
+      RadialMetricAction.conePairing (RadialMetricAction.box u T) (RadialMetricAction.box hAlgebraMapEqIsIntegral argumentInProof_178) := by
     rw [← rangeIdentity_37 hx hσ]; exact RadialMetricAction.matrixBound _ _ _
-  have s4Impl : RadialMetricAction.conePairing (RadialMetricAction.box u T) (RadialMetricAction.box hAlgebraMapEqIsIntegral GenDirectSumSubmodulesMatrixSubCases) =
-      RadialMetricAction.conePairing (RadialMetricAction.box u T) hAlgebraMapEqIsIntegral + RadialMetricAction.conePairing (RadialMetricAction.box u T) GenDirectSumSubmodulesMatrixSubCases :=
+  have s4Impl : RadialMetricAction.conePairing (RadialMetricAction.box u T) (RadialMetricAction.box hAlgebraMapEqIsIntegral argumentInProof_178) =
+      RadialMetricAction.conePairing (RadialMetricAction.box u T) hAlgebraMapEqIsIntegral + RadialMetricAction.conePairing (RadialMetricAction.box u T) argumentInProof_178 :=
     RadialMetricAction.IdealIndRenameBindData.matrixBound ihInProof_2 (submoduleSize_14 hVdisj hdisj) hBoxIdentity_8
   have hRangeIdentity_30 : hAlgebraMapEqIsIntegral = RenamingSupportSingleSubsetTheory.V submoduleSubfieldZMod_4 x g (Finset.range d) := rangeIdentity_22 hx hg
   have prodMulDistribHprod : RadialMetricAction.box T (AddSubmonoidIsFormCondition W submoduleSubfieldZMod_4 g (-β)) = 0 := by

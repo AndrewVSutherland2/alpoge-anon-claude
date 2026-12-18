@@ -167,7 +167,7 @@ theorem gramCard : CoefficientNormExpCondition := fun lv gram aevalEqSpan D => b
   obtain ⟨sub, hW⟩ := linearIndependentMemSubmodule hWLeD sp
   have s0 : Stab (Dd (τ false) (τ false)) (submonoidClosure (ρ false) (ρ false) A⁻¹ v) := uMembership_2 _ _ (by
     rintro _ ⟨γ, -, rfl⟩
-    exact proveClosedDistanceConstraints_2 lv F st hτ yMemSubmonoidClosure (by rw [h0]; exact zero_mem _) γ)
+    exact conj_mem_of_mem_span lv F st hτ yMemSubmonoidClosure (by rw [h0]; exact zero_mem _) γ)
   have B1Impl : 1 ≤ B := by linarith
   have hBe : (B ^ c₁) ^ (c₁ + 1) ≤ B ^ e := by
     rw [← pow_mul, he]; exact pow_le_pow_right₀ B1Impl (Nat.le_succ _)

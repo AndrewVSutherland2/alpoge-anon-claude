@@ -6,38 +6,38 @@ namespace Arithmetic.SearchHeights.ArithmeticSearchHeightsCondition_5
 
 open MvPolynomial V.SchemeSetting
 
-abbrev ValuationIdentityComapSubmodule : Type := (ℕ × SearchProcedure × List SearchProcedure × List SearchProcedure) × ℕ
+abbrev SearchTuple : Type := (ℕ × SearchProcedure × List SearchProcedure × List SearchProcedure) × ℕ
 
 def trunc (N : ℕ) (x : ℕ → ℂ) (i : ℕ) : ℂ := if i < N + 1 then x i else 0
 
-def EtaleCoordinates (a : ValuationIdentityComapSubmodule) (x : ℕ → ℂ) : Prop :=
+def EtaleCoordinates (a : SearchTuple) (x : ℕ → ℂ) : Prop :=
   (a.1.2.1.val fun _ => x 0) = 0 ∧ (∀ c ∈ a.1.2.2.1, c.val (trunc a.1.1 x) = 0) ∧
     (∃ c ∈ a.1.2.2.2, c.val (trunc a.1.1 x) ≠ 0) ∧ x (a.2 + 1) = 1
 
 theorem etaleCoordinates_9 (hDL : PrimcodableComputablePureREPredData) (hAddOrderOfEqN : PrimcodableComputableVarREPredData_2) : ComputableEncodeBoundCondition EtaleCoordinates := by
-  have hb : ComputablePred fun p : (ValuationIdentityComapSubmodule × SearchProcedure) × ℕ => p.2 < p.1.1.1.1 + 1 :=
+  have hb : ComputablePred fun p : (SearchTuple × SearchProcedure) × ℕ => p.2 < p.1.1.1.1 + 1 :=
     computablePredGt_14 Computable.snd
       (Computable.succ.comp (Computable.fst.comp (Computable.fst.comp (Computable.fst.comp Computable.fst))))
-  have htrImpl : VarNatNegPairCases fun (p : (ValuationIdentityComapSubmodule × SearchProcedure) × ℕ) x => trunc p.1.1.1.1 x p.2 :=
+  have htrImpl : VarNatNegPairCases fun (p : (SearchTuple × SearchProcedure) × ℕ) x => trunc p.1.1.1.1 x p.2 :=
     evalIdentity_37 (hAddOrderOfEqN.ite hb (hAddOrderOfEqN.var Computable.snd) (hAddOrderOfEqN.int (f := fun _ => (0 : ℤ)) (Computable.const 0)))
       fun p x => by simp [trunc]
-  have hvImpl : VarNatNegPairCases fun (q : ValuationIdentityComapSubmodule × SearchProcedure) x => q.2.val (trunc q.1.1.1 x) :=
+  have hvImpl : VarNatNegPairCases fun (q : SearchTuple × SearchProcedure) x => q.2.val (trunc q.1.1.1 x) :=
     evalIdentity_37 (hAddOrderOfEqN.val (c := Prod.snd) Computable.snd htrImpl) fun q x => rfl
   have h0 := hAddOrderOfEqN.eq hvImpl (hAddOrderOfEqN.int (f := fun _ => (0 : ℤ)) (Computable.const 0))
-  have hG : ComputableEncodeBoundCondition fun (a : ValuationIdentityComapSubmodule) x => ∀ c ∈ a.1.2.2.1, c.val (trunc a.1.1 x) = 0 :=
-    encodeInProof_2 (hDL.all h0.1 (l := fun a : ValuationIdentityComapSubmodule => a.1.2.2.1)
+  have hG : ComputableEncodeBoundCondition fun (a : SearchTuple) x => ∀ c ∈ a.1.2.2.1, c.val (trunc a.1.1 x) = 0 :=
+    encodeInProof_2 (hDL.all h0.1 (l := fun a : SearchTuple => a.1.2.2.1)
       (Computable.fst.comp (Computable.snd.comp (Computable.snd.comp Computable.fst)))) fun a x => by simp
-  have hH : ComputableEncodeBoundCondition fun (a : ValuationIdentityComapSubmodule) x => ∃ c ∈ a.1.2.2.2, c.val (trunc a.1.1 x) ≠ 0 :=
-    encodeInProof_2 (hDL.any h0.2 (l := fun a : ValuationIdentityComapSubmodule => a.1.2.2.2)
+  have hH : ComputableEncodeBoundCondition fun (a : SearchTuple) x => ∃ c ∈ a.1.2.2.2, c.val (trunc a.1.1 x) ≠ 0 :=
+    encodeInProof_2 (hDL.any h0.2 (l := fun a : SearchTuple => a.1.2.2.2)
       (Computable.snd.comp (Computable.snd.comp (Computable.snd.comp Computable.fst)))) fun a x => by simp
-  have hw : ComputableEncodeBoundCondition fun (a : ValuationIdentityComapSubmodule) x => (a.1.2.1.val fun _ => x 0) = 0 :=
-    encodeInProof_2 (hAddOrderOfEqN.eq (hAddOrderOfEqN.val (c := fun a : ValuationIdentityComapSubmodule => a.1.2.1)
+  have hw : ComputableEncodeBoundCondition fun (a : SearchTuple) x => (a.1.2.1.val fun _ => x 0) = 0 :=
+    encodeInProof_2 (hAddOrderOfEqN.eq (hAddOrderOfEqN.val (c := fun a : SearchTuple => a.1.2.1)
       (Computable.fst.comp (Computable.snd.comp Computable.fst))
-      (hAddOrderOfEqN.var (f := fun _ : ValuationIdentityComapSubmodule × ℕ => 0) (Computable.const 0)))
-      (hAddOrderOfEqN.int (f := fun _ : ValuationIdentityComapSubmodule => (0 : ℤ)) (Computable.const 0))).1 fun a x => by simp
-  have h1 : ComputableEncodeBoundCondition fun (a : ValuationIdentityComapSubmodule) x => x (a.2 + 1) = 1 :=
-    encodeInProof_2 (hAddOrderOfEqN.eq (hAddOrderOfEqN.var (f := fun a : ValuationIdentityComapSubmodule => a.2 + 1) (Computable.succ.comp Computable.snd))
-      (hAddOrderOfEqN.int (f := fun _ : ValuationIdentityComapSubmodule => (1 : ℤ)) (Computable.const 1))).1 fun a x => by simp
+      (hAddOrderOfEqN.var (f := fun _ : SearchTuple × ℕ => 0) (Computable.const 0)))
+      (hAddOrderOfEqN.int (f := fun _ : SearchTuple => (0 : ℤ)) (Computable.const 0))).1 fun a x => by simp
+  have h1 : ComputableEncodeBoundCondition fun (a : SearchTuple) x => x (a.2 + 1) = 1 :=
+    encodeInProof_2 (hAddOrderOfEqN.eq (hAddOrderOfEqN.var (f := fun a : SearchTuple => a.2 + 1) (Computable.succ.comp Computable.snd))
+      (hAddOrderOfEqN.int (f := fun _ : SearchTuple => (1 : ℤ)) (Computable.const 1))).1 fun a x => by simp
   exact encodeInProof_2 (hDL.and hw (hDL.and hG (hDL.and hH h1))) fun a x => Iff.rfl
 
 variable {N : ℕ} {w : SearchProcedure} {G H : List SearchProcedure} {θ : ℂ}

@@ -158,7 +158,7 @@ theorem distBound_224 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondit
   have hIsOpenImmersionEqHU : ∀ γ, IsUniformLocal (sizeInProof_5 F k γ) := fun γ => (iffCardSubmoduleIndep.1 hNames).1 γ
   have hValuationEqBy_4 : ∀ α, IsUniformLocal (eisensteinSeriesUpperHalfPlane F k (aIdentity k F.S.r α)) := by
     rintro (_ | γ)
-    · show IsUniformLocal (eisensteinSeriesUpperHalfPlane F k k); rw [artinLSeriesLocalResolutionDataEq]; exact hBoundedDegreeIdentity
+    · show IsUniformLocal (eisensteinSeriesUpperHalfPlane F k k); rw [hybrid_apply_self]; exact hBoundedDegreeIdentity
     · exact hIsOpenImmersionEqHU γ
   have hAIdentityEqBy : ∀ α, IsUniformLocal (eisensteinSeriesUpperHalfPlane F (k + 1) (aIdentity k F.S.r α)) := by
     rintro (_ | γ)
@@ -190,7 +190,7 @@ theorem distBound_224 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondit
     funext α
     rcases α with _ | γ
     · show E.w.submoduleInProof_5 1 (eisensteinSeriesUpperHalfPlane F k k) = E.w.submoduleInProof_5 1 (F.X.X k)
-      rw [artinLSeriesLocalResolutionDataEq]
+      rw [hybrid_apply_self]
     · rfl
   rw [hV1] at hx1
   rw [hV0] at hx0

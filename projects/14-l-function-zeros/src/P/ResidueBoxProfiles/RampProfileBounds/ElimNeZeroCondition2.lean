@@ -4,7 +4,7 @@ public import P.ResidueBoxProfiles.RampProfileBounds.ExistsNeZeroLogCondition
 public import P.ResidueBoxProfiles.RampProfileBounds.MatrixBound
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.ExistsElimNeZero
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.Small
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 
@@ -43,7 +43,7 @@ def ElimNeZeroCondition_7 : Prop :=
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → sc.T ^ C * elimInProof_9 ≤ Q → zc ≤ Real.log elimInProof_9 →
     10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup → Real.log FixMemMvPolynomialSymplecticGroup ≤ US → 2 * Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ) → envInProof ≤ Real.log Q →
-    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
+    centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∀ (B' : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9),
         IsUniformLocal (fun o => (B' o, Z o)) →

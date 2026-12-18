@@ -158,19 +158,19 @@ theorem neIffHy : NumberFieldLogCondition_19 := by
           Finset.sum_le_sum fun σ _ => hσ σ
       _ = (Module.finrank ℚ M : ℝ) * relativeLogHeight y := by
           rw [Finset.sum_const, Finset.card_univ, AlgHom.card, nsmul_eq_mul, ← hrel, hH]
-  have hFinitePlace_8 : arithmeticRoth_4 z ≤ (Module.finrank ℚ M : ℝ) * relativeLogHeight y := by
+  have hFinitePlace_8 : intSupNorm z ≤ (Module.finrank ℚ M : ℝ) * relativeLogHeight y := by
     have : Nonempty (Fin n) := ⟨j⟩
-    unfold arithmeticRoth_4
+    unfold intSupNorm
     exact ciSup_le hbound
-  have hFinitePlace_5 : 0 < arithmeticRoth_4 z := by
-    unfold arithmeticRoth_4
+  have hFinitePlace_5 : 0 < intSupNorm z := by
+    unfold intSupNorm
     exact lt_of_lt_of_le (abs_pos.mpr (Int.cast_ne_zero.mpr hMult_2)) (le_ciSup (Finite.bddAbove_range fun i => |(z i : ℝ)|) j)
   have hRelativeLogHeightIdentity : 0 < relativeLogHeight y := by
     rw [relativeLogHeightEqHeight_3 hy]
     exact Height.mulHeight_pos _
   have hd : (0 : ℝ) < Module.finrank ℚ M := Nat.cast_pos.mpr hDPos
   refine ⟨z, fun h => hMult_2 (congrFun h j), hYIdentity_2, ?_⟩
-  calc Real.log (arithmeticRoth_4 z) ≤ Real.log ((Module.finrank ℚ M : ℝ) * relativeLogHeight y) :=
+  calc Real.log (intSupNorm z) ≤ Real.log ((Module.finrank ℚ M : ℝ) * relativeLogHeight y) :=
         Real.log_le_log hFinitePlace_5 hFinitePlace_8
     _ = (Module.finrank ℚ M : ℝ) * affineHeight y + Real.log (Module.finrank ℚ M) := by
         rw [Real.log_mul hd.ne' hRelativeLogHeightIdentity.ne', affineHeight, mul_div_cancel₀ _ hd.ne', add_comm]

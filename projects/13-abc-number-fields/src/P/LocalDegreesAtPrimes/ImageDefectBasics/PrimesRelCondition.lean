@@ -113,7 +113,7 @@ theorem cardLeAdd_14 (e : ℕ) : (Fintype.card (Fin 1 ⊕ Fin e) : ℝ) * Real.l
 end SubDegCondition_5
 
 open SubDegCondition_5 in
-theorem matrixSubmoduleSystem : SubDegCondition_5 := by
+theorem deg_map_mul_X_le : SubDegCondition_5 := by
   intro A e S hS
   have hY : A.B.toGaussianGeometry.IsStepGenerated (S.map (intMatrixCast A.F (inclRightMatrix (Fin 1) (Fin e)))) := SubmoduleSystem.GeneratedBy.map _ hS
   have hX : S.map (intMatrixCast A.F (PadicValIntPureTheory.renameLeAdd e)) =

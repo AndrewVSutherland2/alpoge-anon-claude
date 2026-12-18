@@ -6,13 +6,13 @@ namespace ExplicitBounds.SubspaceTheorem
 open Arithmetic
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial Arithmetic BinaryAevalXLeftTheory
 
-theorem arithmeticRothBound {N q d t u : ℕ} (hN : 2 ≤ N) (hd : 1 ≤ d) :
-    d * arithmeticRoth_15 N q d t ≤ kappa22 N q d t u ∧
-    d * (kappa12 N q d t + arithmeticRoth_15 N q d t) ≤ kappa22 N q d t u ∧
-    d * (kappa12 N q d t + kappa14 N q d t + arithmeticRoth_15 N q d t) + d * explicitBounds_38 N (kappa10 N q t) (kappa14 N q d
+theorem kappa22_bounds {N q d t u : ℕ} (hN : 2 ≤ N) (hd : 1 ≤ d) :
+    d * auxDegreeBound N q d t ≤ kappa22 N q d t u ∧
+    d * (kappa12 N q d t + auxDegreeBound N q d t) ≤ kappa22 N q d t u ∧
+    d * (kappa12 N q d t + kappa14 N q d t + auxDegreeBound N q d t) + d * explicitBounds_38 N (kappa10 N q t) (kappa14 N q d
         t) +
-      d * kappa16 N q d t ≤ arithmeticRoth_22 N q d t u ∧
-    d * ((N + 1) * kappa16 N q d t) + d * (kappa12 N q d t + kappa16 N q d t) ≤ arithmeticRoth_22 N q d t u ∧
+      d * kappa16 N q d t ≤ halfKappa22 N q d t u ∧
+    d * ((N + 1) * kappa16 N q d t) + d * (kappa12 N q d t + kappa16 N q d t) ≤ halfKappa22 N q d t u ∧
     kappa16 N q d t ≤ kappa22 N q d t u ∧ kappa5 N t ≤ kappa22 N q d t u ∧ 1 ≤ kappa22 N q d t u := by
   obtain ⟨S, hS⟩ : ∃ S, S = N + q + d + t + u + kappa10 N q t + kappa5 N t + kappa11 N q d t + kappa12 N q d t +
       kappa13 N q d t + kappa15 N q t +
@@ -20,7 +20,7 @@ theorem arithmeticRothBound {N q d t u : ℕ} (hN : 2 ≤ N) (hd : 1 ≤ d) :
         1) +
     kappa21 N q d t + kappa20 N q t + 10 := ⟨_, rfl⟩
   have hk : kappa22 N q d t u = S ^ 8 := by rw [hS]; rfl
-  have hkkImpl : arithmeticRoth_22 N q d t u = S ^ 8 / 2 := by rw [← hk]; rfl
+  have hkkImpl : halfKappa22 N q d t u = S ^ 8 / 2 := by rw [← hk]; rfl
   have hPowEqLeTrans_10 : 10 ≤ S := by omega
   have hNS : N ≤ S := by omega
   have hdSImpl : d ≤ S := by omega
@@ -52,7 +52,7 @@ theorem arithmeticRothBound {N q d t u : ℕ} (hN : 2 ≤ N) (hd : 1 ≤ d) :
       _ ≤ _ := Nat.le_mul_of_pos_left _ h2
   have hbase : kappa12 N q d t * (kappa13 N q d t + 1) + kappa14 N q d t + kappa15 N q t + kappa20 N q t + 4 ≤ S
       := by omega
-  have hValuedStrictBound : arithmeticRoth_15 N q d t ≤ S ^ 4 := Nat.pow_le_pow_left hbase 4
+  have hValuedStrictBound : auxDegreeBound N q d t ≤ S ^ 4 := Nat.pow_le_pow_left hbase 4
   have hbdImpl : explicitBounds_38 N (kappa10 N q t) (kappa14 N q d t) ≤ 4 * S * (S + 1) * (S + S + 1) := by
     have e : explicitBounds_39 (kappa10 N q t) (kappa14 N q d t) = kappa16 N q d t := rfl
     unfold explicitBounds_38
@@ -68,17 +68,17 @@ theorem arithmeticRothBound {N q d t u : ℕ} (hN : 2 ≤ N) (hd : 1 ≤ d) :
   have frameInProof_11 : S ≤ S ^ 8 := Nat.le_self_pow (by norm_num) S
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hk]
-    calc d * arithmeticRoth_15 N q d t ≤ S * S ^ 4 := Nat.mul_le_mul hdSImpl hValuedStrictBound
+    calc d * auxDegreeBound N q d t ≤ S * S ^ 4 := Nat.mul_le_mul hdSImpl hValuedStrictBound
       _ = S ^ 5 := by ring
       _ ≤ S ^ 8 := by linarith only [hPowEqPowSucc_8, hPowEqPowSucc_9, hPowEqPowSucc_3, hPowEqBy_108, Nat.zero_le (S ^ 5), Nat.zero_le (S ^ 4),
             Nat.zero_le (S ^ 3), Nat.zero_le (S ^ 2)]
   · rw [hk]
-    calc d * (kappa12 N q d t + arithmeticRoth_15 N q d t) ≤ S * (S + S ^ 4) := Nat.mul_le_mul hdSImpl (by omega)
+    calc d * (kappa12 N q d t + auxDegreeBound N q d t) ≤ S * (S + S ^ 4) := Nat.mul_le_mul hdSImpl (by omega)
       _ = S ^ 2 + S ^ 5 := by ring
       _ ≤ S ^ 8 := by linarith only [hPowEqPowSucc_8, hPowEqPowSucc_9, hPowEqPowSucc_3, hPowEqBy_108, Nat.zero_le (S ^ 5), Nat.zero_le (S ^ 4),
             Nat.zero_le (S ^ 3), Nat.zero_le (S ^ 2)]
   · rw [hkkImpl, Nat.le_div_iff_mul_le (by norm_num)]
-    have h1 : d * (kappa12 N q d t + kappa14 N q d t + arithmeticRoth_15 N q d t) ≤ S * (S + S + S ^ 4) :=
+    have h1 : d * (kappa12 N q d t + kappa14 N q d t + auxDegreeBound N q d t) ≤ S * (S + S + S ^ 4) :=
       Nat.mul_le_mul hdSImpl (by omega)
     have h2 : d * explicitBounds_38 N (kappa10 N q t) (kappa14 N q d t) ≤ S * (4 * S * (S + 1) * (S + S +
         1)) :=

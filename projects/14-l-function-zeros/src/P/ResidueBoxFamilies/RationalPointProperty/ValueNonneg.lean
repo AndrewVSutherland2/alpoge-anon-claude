@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictLog
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictGtCard
@@ -136,8 +136,8 @@ theorem valueNonneg_265 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionConditi
       (fun _ => le_trans (mul_le_mul_of_nonneg_left hcoordEach_2 (Nat.cast_nonneg _)) hWDvdN) y submoduleZMod_125 hζ hle hmodImpl
       hX.choose_spec
     refine hb.trans ?_
-    have hexpImpl : (e₁ / Real.sqrt (Fintype.card (matrixInProof_2 κ m)) + artinLSeries_4 sc / 2) * Real.sqrt (Fintype.card (matrixInProof_2 κ m)) =
-        e₁ + artinLSeries_4 sc / 2 * Real.sqrt (Fintype.card (matrixInProof_2 κ m)) := by
+    have hexpImpl : (e₁ / Real.sqrt (Fintype.card (matrixInProof_2 κ m)) + tRpowNegInv27 sc / 2) * Real.sqrt (Fintype.card (matrixInProof_2 κ m)) =
+        e₁ + tRpowNegInv27 sc / 2 * Real.sqrt (Fintype.card (matrixInProof_2 κ m)) := by
       rw [add_mul, div_mul_cancel₀ _ hsq]
     rw [hexpImpl]
     linarith

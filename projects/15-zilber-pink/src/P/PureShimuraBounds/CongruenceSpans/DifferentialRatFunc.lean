@@ -52,7 +52,7 @@ theorem matrixInProof_181 (I : toLexInProof m) : T.matrixInProof_16 (T.k * (T.n 
     have : T.ι g ≠ 0 := by simpa using z
     simp only [map_mul, map_pow, e]
     field_simp)]
-  simpa using totalDegreeLeC f1 (totalDegreeLeC (diagonalIdentity (m.z1Impl (I 0)) _) T.hNeInProof_2.2)
+  simpa using totalDegreeLeC f1 (totalDegreeLeC (diagonalIdentity (m.z1Impl (I 0)) _) T.nu_ne_zero_and_weight_one.2)
 theorem matrixDegree_2 (c : m.κ →₀ ℕ) (I : toLexInProof m) : T.matrixInProof_16 (c.degree + (1 + (T.k * (T.n + 1) + 1))) (prodMemF m c I) :=
   totalDegreeLeC (m.matrixDegree c) (totalDegreeLeC (m.z1Impl _) (matrixInProof_181 I))
 theorem monomialIdentity_31 (i : m.κ) : addBound_74 r (onePointSubfield m V i) = monomial 1 (r (onePointSubfield m V i)) := addBoundEqMonomial (m.z1Impl i)

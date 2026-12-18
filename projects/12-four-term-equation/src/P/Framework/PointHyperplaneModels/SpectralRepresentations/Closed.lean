@@ -112,7 +112,7 @@ theorem addIff_32 {μ ν : ℝ} (hμ : μ ∈ Ico (1 : ℝ) p) (hν : ν ∈ Ico
   constructor
   · intro e
     rw [logbPrimeEqLogb hl] at e
-    have h₀ := RpowLtRpowOfExponentLtRpowLogbTheory.isomorphicImpl hp (one_pos.trans_le hν.1) (t := 1) (m := ⌈Real.logb p (2 * μ / (p + 1) / ν)⌉)
+    have h₀ := RpowLtRpowOfExponentLtRpowLogbTheory.zpow_exponent_unique hp (one_pos.trans_le hν.1) (t := 1) (m := ⌈Real.logb p (2 * μ / (p + 1) / ν)⌉)
       (n := 0) (by rw [← e, mul_one]; exact hμ) ⟨by simpa using hν.1, by simpa using hν.2⟩
     rw [e, h₀, zpow_zero, mul_one]
   · rintro rfl

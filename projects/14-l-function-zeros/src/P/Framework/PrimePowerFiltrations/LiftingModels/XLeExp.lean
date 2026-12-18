@@ -58,16 +58,16 @@ theorem succCondition_2 {a : VectorModPow p j} (ha : reduceModP a ≠ 0) : O.Z.S
   linarith
 theorem succCondition_5 {y : W.M.F} (hy : SubmoduleDependsOnCondition p j y) : O.Z.SuccCondition (O.embed y) := by
   obtain ⟨I, hI, hoff⟩ := hy
-  have finSuccEquivGtScalarColumnImage : ∀ n, Disjoint (coordIndices (p ^ (j + 1)) evenEmbedding n) I := fun n =>
+  have argumentInProof_177 : ∀ n, Disjoint (coordIndices (p ^ (j + 1)) evenEmbedding n) I := fun n =>
     Finset.disjoint_left.2 (by simp [coordIndices, hoff])
   refine O.Z.succCondition_4 (fun d hd => O.matrixNonneg_6 h hG hd ?_) fun φ hφ => ?_
   · filter_upwards [submoduleBound_6 d] with n hn
     rw [← onePointEqRangeRenaming h hG,
-      matrixEqZero_6 (finSuccEquivGtScalarColumnImage n) (matrixNonneg_2 h hG bot_le).1 (SupportSingleSubsetIsDenseTheory.rangeImageOnePoint h hG bot_le) hI,
-      matrixEqZero_6 (finSuccEquivGtScalarColumnImage n) (matrixNonneg_2 h hG hn).1 (SupportSingleSubsetIsDenseTheory.rangeImageOnePoint h hG hn) hI]
+      matrixEqZero_6 (argumentInProof_177 n) (matrixNonneg_2 h hG bot_le).1 (SupportSingleSubsetIsDenseTheory.rangeImageOnePoint h hG bot_le) hI,
+      matrixEqZero_6 (argumentInProof_177 n) (matrixNonneg_2 h hG hn).1 (SupportSingleSubsetIsDenseTheory.rangeImageOnePoint h hG hn) hI]
   obtain ⟨d₀, hd₀⟩ := eventually_atTop.1 hφ.2
   rw [O.H_one_eq_embed φ hφ, matrixIdentity]
-  exact (matrixEqZero_6 (finSuccEquivGtScalarColumnImage d₀) (matrixConditionEqImage h hG hφ).1 ((matrixConditionEqImage h hG hφ).2 _ fun i hi =>
+  exact (matrixEqZero_6 (argumentInProof_177 d₀) (matrixConditionEqImage h hG hφ).1 ((matrixConditionEqImage h hG hφ).2 _ fun i hi =>
     hd₀ i (by simpa using hi)) hI).ge.trans (O.matrixBound_8 _ _)
 theorem finrankIdentityLowRange_2 (g : stableGLModPow p j) (i : ℕ) : L2Filtration.IsOpposite (O.G' (column g i)) (O.lowRange g i) := by
   have hV := rangeRenamingEqSubmoduleZMod h hG g i

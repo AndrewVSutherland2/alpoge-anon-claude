@@ -6,7 +6,7 @@ section
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
@@ -58,7 +58,7 @@ def subfieldInProof_30 (n : ℕ) (g : ℕ → φ → ℕ) : ℕ → φ → ideal
   fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (X (inrAevalIff s j f))) ^ g j f
 end
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
@@ -68,7 +68,7 @@ section
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
@@ -162,14 +162,14 @@ def MvPolynomialPrimeCondition_5 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [F
 
 def WittSubstDegreeBound : Prop := PrimeSubmoduleCondition → PrimeRestrictSupportCondition → MvPolynomialPrimeCondition_5 → NumberFieldGermCondition
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 section surjectiveEqCoeff
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
@@ -257,12 +257,12 @@ theorem rangeEqOne {m : A} {n : ℕ} (hm : m ^ n = 0) (k : ℕ) :
 
 end binomial
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 variable {p : ℕ} [Fact p.Prime]
@@ -353,12 +353,12 @@ theorem wittVectorGtToRingHom [CharP K p] {n : ℕ} (k : ℕ) (τ : ι → ℝ) 
 
 end scale
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 theorem nullBound {ι κ φ : Type} (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (n k : ℕ)
@@ -369,12 +369,12 @@ theorem nullBound {ι κ φ : Type} (p : ℕ) [Fact p.Prime] (K : Type) [Field K
   | step _ ih =>
     exact ih.trans (le_sup_left : _ ≤ null p K n k r τ γ U _ ⊔ _)
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 theorem aevalEqGrpOver {σ : Type} [Fintype σ] (p : ℕ) [Fact p.Prime] (K : Type) [Field K]
@@ -445,6 +445,6 @@ theorem haveICharP_2 : MvPolynomialPrimeCondition_5 := by
   · simp only [AlgHom.toLinearMap_apply, map_pow, depEqCoeff, Nat.add_sub_cancel]
     rfl
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end

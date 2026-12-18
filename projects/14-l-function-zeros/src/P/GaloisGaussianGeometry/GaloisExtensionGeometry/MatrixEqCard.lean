@@ -53,7 +53,7 @@ theorem distLtSubmoduleSystem (y : h.W.M.F) {ε : ℝ} (hε : 0 < ε) :
   haveI := hfin.fintype
   have hon : ∀ S : Set.range y'.step, ∃ I, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration h.W.F I) Unit S.1 := fun S => by
     obtain ⟨a, ha⟩ := S.2
-    exact existsSubmoduleSystem (W := h.W) (ha ▸ hw a)
+    exact exists_finset_generatedBy (W := h.W) (ha ▸ hw a)
   choose J hJImpl using hon
   refine ⟨Finset.univ.biUnion J, y', hd, ⟨hfin, hw⟩, fun a => ?_⟩
   exact HyyExistsDistLtTheory.memRestrictTotalDegree

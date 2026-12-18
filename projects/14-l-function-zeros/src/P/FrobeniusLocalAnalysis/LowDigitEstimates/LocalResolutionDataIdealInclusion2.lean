@@ -1,6 +1,6 @@
 module
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataSubring
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.TopSubmoduleConditionMono
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.SubringIdealInclusion
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataIdealInclusion
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition

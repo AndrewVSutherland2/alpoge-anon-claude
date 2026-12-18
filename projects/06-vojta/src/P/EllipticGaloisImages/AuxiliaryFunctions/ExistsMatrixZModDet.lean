@@ -180,7 +180,7 @@ theorem DetModularGroupCondition.existsMatrixZModDet_2 (hF : PrimeMatrixConditio
       agree := fun ψ hψ => (hT ψ hψ).2.2.2.2.2.2.2.2
       factorialIdentity := fun ψ hψ => by rw [H.hunitIsUnitEq hF hp ht hψ hEvalEqZero_2 0 0]
       shape := fun ψ hψ => ⟨G ψ, fun x => by
-        rw [hm ψ hψ, finsuppEqE, HasSumMvPowerSeriesCondition.isomorphicImpl (hT ψ hψ).1 (hG ψ hψ),
+        rw [hm ψ hψ, finsuppEqE, HasSumMvPowerSeriesCondition.unique (hT ψ hψ).1 (hG ψ hψ),
           mul_comm (G ψ)]⟩ }⟩
   ·
     intro g i
@@ -288,7 +288,7 @@ theorem DetModularGroupCondition.existsMatrixZModDet_2 (hF : PrimeMatrixConditio
   ·
     intro ψ s hψ hs
     obtain ⟨G₂, hG₂⟩ := H.mvPowerSeriesIdentity_5 hψ s hs
-    have hSLeSubmoduleCompletion : S ψ = mvPowerSeriesSubring c ψ m₀ * G ψ := HasSumMvPowerSeriesCondition.isomorphicImpl (hT ψ hψ).1 (hG ψ hψ)
+    have hSLeSubmoduleCompletion : S ψ = mvPowerSeriesSubring c ψ m₀ * G ψ := HasSumMvPowerSeriesCondition.unique (hT ψ hψ).1 (hG ψ hψ)
     refine ⟨subringInProof_48 p, G ψ * G₂, rfl, fun x => ?_⟩
     rw [hm ψ hψ, finsuppEqE, hSLeSubmoduleCompletion, hG₂]
     congr 2

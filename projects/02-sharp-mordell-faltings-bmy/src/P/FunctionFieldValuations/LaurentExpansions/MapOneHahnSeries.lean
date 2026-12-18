@@ -10,7 +10,7 @@ variable {K L : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field L] [Algebra 
   {f : L} {m : ℕ} {Q : Fin m → valuationSubringInProof K L}
 
 theorem valuationBound_53 (h : ValuationSubringData_12) (hW : ∀ q : ℚ, (q : K) ∈ W) (ν : ValuationSubringTranscendentalPair W f Q) (ht : ν.ContinuousOnClosedBallCondition) (i : Fin m)
-    {J : L →ₐ[K] K⸨X⸩} (hJImpl : InfinitePlaceFinitePlaceCondition (Q i) (comapSubmodule_5 (Q i) f) J) {d : Derivation K L L} {C : Dv K L} (hd : d ≠ 0)
+    {J : L →ₐ[K] K⸨X⸩} (hJImpl : InfinitePlaceFinitePlaceCondition (Q i) (subEv (Q i) f) J) {d : Derivation K L L} {C : Dv K L} (hd : d ≠ 0)
     (hC : ValuationSubringValuationIdentity d C) {n : ℕ} (hn : 2 * genusImpl K L ≤ n + 1) {φ : L} (hφ : φ ∈ pImpl C) (h0 : φ ≠ 0) : ∃ j : Fin n, ∀ l,
       W.valuation ((J (φ / d f)).coeff l) ≤ W.valuation ((J (φ / d f)).coeff j) := by
   obtain ⟨-, -, p3Impl, primrecGtPair, -⟩ := h.valuationSubringInProof_24 K L W hW f m Q ν ht i

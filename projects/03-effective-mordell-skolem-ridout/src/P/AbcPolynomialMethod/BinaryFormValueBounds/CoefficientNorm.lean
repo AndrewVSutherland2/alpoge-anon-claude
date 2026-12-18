@@ -89,7 +89,7 @@ def SqrtSqrtConditionCondition (xNeZeroIsHomogeneousXNotMem : ℕ → ℕ) : Pro
 
 def hscalarImpl (c : Fin 4 → ℤ) (x y : ℤ) : ℤ := c 0 * x ^ 3 + c 1 * x ^ 2 * y + c 2 * x * y ^ 2 + c 3 * y ^ 3
 
-def arithmeticRoth_60 (c : Fin 4 → ℤ) : ℤ :=
+def cubicFormDisc (c : Fin 4 → ℤ) : ℤ :=
   c 1 ^ 2 * c 2 ^ 2 - 4 * c 0 * c 2 ^ 3 - 4 * c 1 ^ 3 * c 3 - 27 * c 0 ^ 2 * c 3 ^ 2 + 18 * c 0 * c 1 * c 2 * c 3
 
 def H3Impl (c : Fin 4 → ℤ) (x y : ℤ) : ℤ :=
@@ -102,14 +102,14 @@ def MvPolynomialIdealCondition (c : Fin 4 → ℤ) (x y : ℤ) : ℤ :=
   + (-27 * c 0 * c 3 ^ 2 + 9 * c 1 * c 2 * c 3 - 2 * c 2 ^ 3) * y ^ 3
 
 theorem powEqHscalar (c : Fin 4 → ℤ) (x y : ℤ) :
-    4 * H3Impl c x y ^ 3 - MvPolynomialIdealCondition c x y ^ 2 = 27 * arithmeticRoth_60 c * hscalarImpl c x y ^ 2 := by
-  unfold H3Impl MvPolynomialIdealCondition arithmeticRoth_60 hscalarImpl; ring
+    4 * H3Impl c x y ^ 3 - MvPolynomialIdealCondition c x y ^ 2 = 27 * cubicFormDisc c * hscalarImpl c x y ^ 2 := by
+  unfold H3Impl MvPolynomialIdealCondition cubicFormDisc hscalarImpl; ring
 
 def sqrtInProof_8 (β : ℝ) : ℝ := Real.sqrt (15 / 2) + β / 2
 
 def HscalarSqrtCondition (β xNeZeroIsHomogeneousXNotMem : ℝ) : Prop :=
-  ∀ (c : Fin 4 → ℤ) (x y : ℤ), arithmeticRoth_60 c ≠ 0 → hscalarImpl c x y ≠ 0 → xNeZeroIsHomogeneousXNotMem ≤ ratFuncSubmodule_2 2 3 (H3Impl c x y) (MvPolynomialIdealCondition c x y) →
-    ratFuncSubmodule_2 2 3 (H3Impl c x y) (MvPolynomialIdealCondition c x y) ^ (6 - 2 * sqrtInProof_8 β) < 27 * |(arithmeticRoth_60 c : ℝ)| * (hscalarImpl c x y : ℝ) ^ 2
+  ∀ (c : Fin 4 → ℤ) (x y : ℤ), cubicFormDisc c ≠ 0 → hscalarImpl c x y ≠ 0 → xNeZeroIsHomogeneousXNotMem ≤ ratFuncSubmodule_2 2 3 (H3Impl c x y) (MvPolynomialIdealCondition c x y) →
+    ratFuncSubmodule_2 2 3 (H3Impl c x y) (MvPolynomialIdealCondition c x y) ^ (6 - 2 * sqrtInProof_8 β) < 27 * |(cubicFormDisc c : ℝ)| * (hscalarImpl c x y : ℝ) ^ 2
 
 def SqrtCondition_10 : Prop := ∀ β : ℝ, 0 < β → β ≤ 6 - Real.sqrt 30 → ∃ xNeZeroIsHomogeneousXNotMem : ℝ, HscalarSqrtCondition β xNeZeroIsHomogeneousXNotMem
 
@@ -127,6 +127,6 @@ def ComputableCondition_7 (xNeZeroIsHomogeneousXNotMem : ℕ → ℕ) : Prop :=
     HscalarSqrtCondition (1 / ((n : ℝ) + 1)) (xNeZeroIsHomogeneousXNotMem n) ∧ HscalarAddBoundCondition (1 / ((n : ℝ) + 1)) (xNeZeroIsHomogeneousXNotMem n)
 
 def SqrtConditionCondition_3 : Prop := RowIdentityMvPolynomialCondition ∧ RowIdentityMvPolynomialCondition_3 ∧ SqrtCondition_5 ∧ SqrtCondition_8 ∧ SqrtSqrtConditionCondition_2 ∧ SqrtCondition_10 ∧ SqrtCondition_9
-def ArithmeticRothCondition_51 : Prop := ComputableRowIdentityCondition ∧ ComputableSqrtCondition
+def ComputableFormBounds : Prop := ComputableRowIdentityCondition ∧ ComputableSqrtCondition
 
 end Arithmetic.Roth

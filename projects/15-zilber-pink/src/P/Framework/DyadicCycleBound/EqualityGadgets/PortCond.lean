@@ -19,7 +19,7 @@ variable {H D : Type} [Fintype H] [Fintype D] [AddCommGroup H]
 def elimInr_21 (p : Option (Bool × H)) (b : Bool) : Bool × H ⊕ Bool :=
   p.elim (.inr b) fun s => cond b (.inr s.1) (.inl s)
 
-lemma inlGt_7 {𝓦 : ZeroRelativeInequalityAtSubmodule} {Λ : Type} {z : ℕ} (cl : Bool → Fin z → Λ) (s : H → ℕ) :
+lemma inlGt_7 {𝓦 : TensorClass} {Λ : Type} {z : ℕ} (cl : Bool → Fin z → Λ) (s : H → ℕ) :
     subsemiringMvPolynomial (11 * ∑ f, s f) elimInr_21 (fun p => p.elim (∑ f, s f) fun t => s t.2)
       fun x : Bool × H ⊕ Bool → Λ → 𝓦.W =>
       adjoinEqTop (∀ t : Σ f, {j : Fin z // j < s f},

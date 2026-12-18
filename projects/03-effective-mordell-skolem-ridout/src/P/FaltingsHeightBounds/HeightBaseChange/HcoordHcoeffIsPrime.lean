@@ -29,10 +29,10 @@ noncomputable section
 
 namespace Arithmetic.AbelianHeights
 
-theorem hcoordHcoeff_18 (hθ : MatrixSiegelCondition_54) (h₁ : IntermediateFieldAlgebraicClosure_3) (hb : IntermediateFieldAlgebraicClosure_9)
+theorem hcoordHcoeff_18 (hθ : ThetaModelHeightLeLogDiscr) (h₁ : IntermediateFieldAlgebraicClosure_3) (hb : IntermediateFieldAlgebraicClosure_9)
     (hgen : IntermediateFieldAlgebraicClosure_8) (hD : AbelianVarietyToOverCondition) (hT : NumberFieldIsGaloisCondition_9)
-    (hL : MatrixSiegelCondition_22) (hP : MatrixSiegelCondition_62) (hN : MatrixSiegelCondition_34)
-    (hH : MatrixSiegelCondition_29) : IntermediateFieldAlgebraicClosure_11 :=
+    (hL : ThetaDifferentiableOnLines) (hP : ThetaRelationIdealIsPrime) (hN : ThetaZeroNotMemRelationIdeal)
+    (hH : ThetaRelationIdealHomogeneous) : IntermediateFieldAlgebraicClosure_11 :=
   hstrictHdropHyp hθ h₁ hb hgen hD hT hL hP hN hH abelianVariety_3
     hfNonemptyPreirreducibleInter toAlgebraSectionsAlgebra dimAbelianVariety
     toAlgebraSectionsAlgebra_3 hasStrictFDerivAtOfHasFDerivAtOf embPush
@@ -42,7 +42,7 @@ theorem hcoordHcoeff_18 (hθ : MatrixSiegelCondition_54) (h₁ : IntermediateFie
     hcoordHcoeff_3 logFactorial_6 toOverSpec
     leAntisymmIdeal
 
-theorem hcoordHcoeffIsPrime (hθ : MatrixSiegelCondition_54) (h₁ : IntermediateFieldAlgebraicClosure_3) (hb : IntermediateFieldAlgebraicClosure_9)
+theorem hcoordHcoeffIsPrime (hθ : ThetaModelHeightLeLogDiscr) (h₁ : IntermediateFieldAlgebraicClosure_3) (hb : IntermediateFieldAlgebraicClosure_9)
     (hgen : IntermediateFieldAlgebraicClosure_8) (hD : AbelianVarietyToOverCondition) : IntermediateFieldAlgebraicClosure_11 :=
   hcoordHcoeff_18 hθ h₁ hb hgen hD hmUnderHspanUnder lamBoundCexp
     isPrimeInProof topFormModel_2 topFormModel

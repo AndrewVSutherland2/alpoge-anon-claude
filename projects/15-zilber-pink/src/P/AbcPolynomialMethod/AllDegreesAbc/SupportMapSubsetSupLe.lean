@@ -4,7 +4,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
-open Arithmetic.E.ConstantHAbcStatementCondition (mvPolynomialSupport varWeight)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (mvPolynomialSupport varWeight)
 
 namespace SupportMapSubsetCeilLeTheory
 

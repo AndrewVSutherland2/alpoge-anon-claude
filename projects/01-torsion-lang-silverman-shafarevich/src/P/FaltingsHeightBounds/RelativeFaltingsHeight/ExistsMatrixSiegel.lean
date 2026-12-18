@@ -24,13 +24,13 @@ namespace Arithmetic.AbelianHeights
 
 open NumberField IsDedekindDomain MvPolynomial
 
-theorem isPrimeInProof : MatrixSiegelCondition_62 :=
+theorem isPrimeInProof : ThetaRelationIdealIsPrime :=
   mvPolynomialEval_20 lamBoundCexp
 
-theorem topFormModel : MatrixSiegelCondition_29 :=
+theorem topFormModel : ThetaRelationIdealHomogeneous :=
   eqZeroOrPosIsEmpty
 
-theorem topFormModel_2 : MatrixSiegelCondition_34 :=
+theorem topFormModel_2 : ThetaZeroNotMemRelationIdeal :=
   ringHomMemKer
 
 theorem existsMvPolynomial_25 {g : ℕ} (M : ℕ) (L : Type) [Field L] (i : L →+* ℂ)
@@ -60,12 +60,12 @@ theorem eRealIdentity_8 (hc : TopFormModelENNRealCondition) (m m' : TopFormModel
 
 end TopFormModel
 
-theorem existsMatrixSiegel_3 (hR : MatrixSiegelCondition_144) (g : ℕ) :
+theorem exists_regular_thetaModel (hR : ExistsRegularThetaModel) (g : ℕ) :
     ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
       ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
         ArithmeticAbelianHeightsCondition i (expInProof M τ) y →
         ∃ (F : Type) (_ : Field F) (_ : Algebra L F) (ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F),
           RingHomKerCondition L i τ M F ρ ∧ ∃ m : TopFormModel L (intermediateFieldInProof_4 hM ρ) g, m.Regular :=
-  existsMatrixSiegel isPrimeInProof hR g
+  exists_regular_thetaModel_of_isPrime isPrimeInProof hR g
 
 end Arithmetic.AbelianHeights

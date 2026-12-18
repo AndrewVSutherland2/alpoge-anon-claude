@@ -118,7 +118,7 @@ theorem fromColsBound_3 [DecidableEq ι] [DecidableEq κ] (ℓ : Nat.Primes) (s 
       T.rel (A.realize ℓ (rationalImage s X) ⊔ A.realize ℓ (rationalImage s X')) ((A.realize ℓ X).map s ⊔ (A.realize ℓ X').map s) ≤
       A.localImageDefectENNReal ℓ s (X ⊔ X') + T.rel (A.realize ℓ (X ⊔ X')) (A.realize ℓ X ⊔ A.realize ℓ X') := by
     rw [← T.rel_add (sup_le_sup (A.map_realize_le ℓ s X) (A.map_realize_le ℓ s X'))
-      (sup_le ((A.realize ℓ).mono le_sup_left) ((A.realize ℓ).mono le_sup_right)), ← SubmoduleSystem.Sub.subDirectSumSubmodules, ← SubmoduleSystem.Sub.subDirectSumSubmodules]
+      (sup_le ((A.realize ℓ).mono le_sup_left) ((A.realize ℓ).mono le_sup_right)), ← SubmoduleSystem.Sub.map_sup, ← SubmoduleSystem.Sub.map_sup]
     exact (T.relBound_2 _ ((A.realize ℓ (X ⊔ X')).map s) _).trans (add_le_add_right (T.relBound_5 _ _ _) _)
   rw [matrixEqRel, matrixEqRel, show A.localImageDefectENNReal ℓ s X + A.localImageDefectENNReal ℓ s X' = _ from cNePow, add_right_comm,
     add_right_comm (A.localImageDefectENNReal _ _ _)]
@@ -167,7 +167,7 @@ theorem degBoundInProof_3 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.
     have hle : (S₀ ⊓ U.comap t) ⊔ (S₀ ⊓ U'.comap t) ≤ S₀ := sup_le inf_le_left inf_le_left
     have hK : SubmoduleSystem.Sub.comap t ⊥ ⊓ S₀ ≤ (S₀ ⊓ U.comap t) ⊔ (S₀ ⊓ U'.comap t) :=
       le_sup_of_le_left (le_inf inf_le_right (inf_le_of_left_le (monotoneSetoid t bot_le)))
-    conv_lhs => rw [← comapEqU ht U, ← comapEqU ht U', ← SubmoduleSystem.Sub.subDirectSumSubmodules, SubmoduleSystem.Sub.algebraMapEqI, inf_comm,
+    conv_lhs => rw [← comapEqU ht U, ← comapEqU ht U', ← SubmoduleSystem.Sub.map_sup, SubmoduleSystem.Sub.algebraMapEqI, inf_comm,
       sup_inf_assoc_of_le _ hle, sup_eq_left.2 hK]
   have cNePow := primesBound_2 d (matrixInProof_195 t) (comapSubmodule_10 (t := t) h₀ hU) (comapSubmodule_10 (t := t) h₀ hU')
     (by rw [← meet, isUnitNeEq, isUnitNeEq, isUnitNeEq, comapEqU ht, comapEqU ht, comapEqU ht])

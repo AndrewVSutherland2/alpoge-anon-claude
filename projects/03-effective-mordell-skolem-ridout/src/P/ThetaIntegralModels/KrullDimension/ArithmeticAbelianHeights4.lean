@@ -66,7 +66,7 @@ theorem toRingHomEval {g M : ℕ}
       (∀ i, (q.coeff i).IsHomogeneous (arithmeticAbelianHeights_2 g * (q.natDegree - i))) ∧
       ∀ τ, SiegelImpl τ →
         (q.map (aeval (R := ℚ) (expInProof M τ)).toRingHom).eval (genFinsuppMembership M τ f) = 0) :
-    MatrixSiegelCondition_82 g M := by
+    FrameDetsDefinedOverExtension g M := by
   intro τ hτ L _ _ i y ⟨κ, hκ⟩
   choose q hmonImpl hhom oneLeExpExp using h
   have hk : 0 < arithmeticAbelianHeights_2 g := by unfold arithmeticAbelianHeights_2; omega

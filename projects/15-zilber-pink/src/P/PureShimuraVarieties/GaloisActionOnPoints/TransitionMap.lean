@@ -83,11 +83,11 @@ theorem comp (c d : numberFieldHeight D) (h : d.y = c.y') : ∃ u : numberFieldH
     ∀ k f f' f'', K.J d k f' f'' → (K.J u k f f'' ↔ K.J c k f f') := by
   obtain ⟨u, u1, primrecGtUnpair, wittVector, u4, -, hNLeT_2, hSupportEqSumLeCardNsmul⟩ := (H.matrixIdentityEqToP D K c).2.2.2.2.2.2.2.1 d h
   obtain ⟨d', b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof⟩ := (H.matrixIdentityEqToP D K d).2.2.2.2.2.2.1
-  obtain ⟨v, v1, v2, v3, gLePow, -, isDedekindDomainHeightOneSpectrum, v6⟩ := (H.matrixIdentityEqToP D K u).2.2.2.2.2.2.2.1 d' (b2Impl.trans wittVector.symm)
+  obtain ⟨v, v1, v2, v3, gLePow, -, argumentInProof_181, v6⟩ := (H.matrixIdentityEqToP D K u).2.2.2.2.2.2.2.1 d' (b2Impl.trans wittVector.symm)
   have ev : v = c := cEqD_3 K (by rw [v1, u1, b1Impl]; ext z; simp) (v2.trans primrecGtUnpair) (v3.trans (b3Impl.trans h)) (by
     rw [gLePow, b4Impl, b1Impl, u4, ← aevalEquivEqMinpoly, nonsing_inv_mul_cancel_left _ _ d.ok.2.2.1.1]
     exact Matrix.ext fun _ _ => d.σ.symm_apply_apply _) (H.matrixIdentityEqToP D K c).1 (d.σ.injective (by
-      rw [isDedekindDomainHeightOneSpectrum, b1Impl, map_mul, RingEquiv.apply_symm_apply, hNLeT_2, mul_assoc, mul_comm (K.lam d), pointSubmoduleLePow, mul_one]))
+      rw [argumentInProof_181, b1Impl, map_mul, RingEquiv.apply_symm_apply, hNLeT_2, mul_assoc, mul_comm (K.lam d), pointSubmoduleLePow, mul_one]))
   exact ⟨u, u1, primrecGtUnpair, wittVector, u4, hNLeT_2, fun k f f' f'' j => ⟨fun i => ev ▸ v6 _ _ _ _ i ((phiInProof _ _ _).1 j), fun i => hSupportEqSumLeCardNsmul _ _ _ _ i j⟩⟩
 theorem mk (c : numberFieldHeight D) (a : N.IsUnitCondition D h) (hy : y ∈ D.X) (t : N.ComapIdentitySubmoduleCondition D h y y') {l : ℂ} (analyticAtInProof : l ≠ 0) : ∃ d : numberFieldHeight D, d.σ = .refl ℂ ∧
     d.y = y ∧ d.y' = y' ∧ d.h = h ∧ K.lam d = l ∧ ∀ k f f', AnalyticAtCondition_2 D f' y' → f =ᶠ[𝓝[D.X] y] l ^ k • isHomogeneousEqEval_3 D h k f' → K.J d k f f' := by

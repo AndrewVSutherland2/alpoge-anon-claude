@@ -29,7 +29,7 @@ theorem bijectiveAevalIdentity_2 {R : Type*} [CommRing R] [Finite R] (r : ℕ) (
   have hs : Function.Surjective (ProjectiveLineCones.matrixInProof_53 r s).mulVec := Matrix.mulVec_surjective_iff_isUnit.2 hu
   exact ⟨Finite.injective_iff_surjective.2 hs, hs⟩
 
-theorem artinLSeriesIdentity_11 {K : Type} [Field K] (W : GaussianGeometry K) (B : Fin (0 + 1) → FamElimInrDepNilData) (ϱ : ℝ≥0)
+theorem finRangeReverse_zero {K : Type} [Field K] (W : GaussianGeometry K) (B : Fin (0 + 1) → FamElimInrDepNilData) (ϱ : ℝ≥0)
     (y : W.M.F) : ArtinLSeries.GaloisConjugateShifts.finRangeReverse W B ϱ y = ArtinLSeries.GaloisConjugateShifts.toExtLeMatrix W (B 0) ϱ y := by
   first | rfl | simp [ArtinLSeries.GaloisConjugateShifts.finRangeReverse, List.finRange_succ] | simp [ArtinLSeries.GaloisConjugateShifts.finRangeReverse]
 
@@ -152,7 +152,7 @@ theorem distLePow_55 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularConditi
   have polynomialPadicAlgCl_2 := distLePow_25 (w.derivationInProof.sys P h7) hS (hbig P hP) hcardImpl X hU' hHImpl (fun _ => evalFinrankIdentity) hB' hoff'
     submoduleZMod_133 Q' hIndepIffIdentity_2 (fun x j => hX (x.2, j.1) j.2) SubmoduleMatrixCondition A' (fun i => hA (e i)) ϱ realInProof_91 (fun i μ _ => hLamBound_3 (e i) μ)
     (fun _ => 1) φ' (fun _ _ _ _ _ _ _ _ => rfl)
-  rw [artinLSeriesIdentity_11] at polynomialPadicAlgCl_2
+  rw [finRangeReverse_zero] at polynomialPadicAlgCl_2
   simp only [Units.val_one, one_mul] at polynomialPadicAlgCl_2
   have mkRep : ∀ E : MixedSampleSpace → (Fin (0 + 1) × κ) × (Fin (r + 1) × w.D) → ZMod ((P : ℕ) ^ n),
       w.derivationInProof.lNeCard P n A' (fun i o => E o i) = (w.derivationInProof.core P).evalEqZero_2 (ZeroFreeHalfPlane.Cone.lNeCard (w.derivationInProof.sys P h7) n A' E) := by

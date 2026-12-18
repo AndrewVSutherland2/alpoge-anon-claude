@@ -145,7 +145,7 @@ theorem cardBoundIffToSubmodule (hO : SubringIsDedekindDomainCondition) {A B : S
       rw [Pi.sub_apply, cardBoundIdentity, if_neg hProjectiveVarietiesBound, wittVector_77, zero_sub]
       exact neg_mem (hBMemW hb)
 
-theorem isomorphicImpl_2 (hO : SubringIsDedekindDomainCondition) (hP : ClsPrimesCondition)
+theorem nonempty_cech_equiv_repartitions (hO : SubringIsDedekindDomainCondition) (hP : ClsPrimesCondition)
     (hF : ∀ f : K, {W : ValuationSubring K | Over k W ∧ f ∉ W}.Finite)
     (A B : Subalgebra k K) (hc : ElimCondition_2 A B) : Nonempty (H A B ≃ₗ[k] InlCondition k K) := by
   let φ : (A ⊔ B).toSubmodule →ₗ[k] InlCondition k K :=
@@ -197,8 +197,8 @@ end hcIsomorphic
 theorem hcIsomorphic : ArithmeticConditionCondition_67 := by
   intro hO hP hPl k K _ _ _ _ hK A B A' B' hc hc'
   have hF := (hPl k K hK).1
-  obtain ⟨e⟩ := hcIsomorphic.isomorphicImpl_2 hO hP hF A B hc
-  obtain ⟨e'⟩ := hcIsomorphic.isomorphicImpl_2 hO hP hF A' B' hc'
+  obtain ⟨e⟩ := hcIsomorphic.nonempty_cech_equiv_repartitions hO hP hF A B hc
+  obtain ⟨e'⟩ := hcIsomorphic.nonempty_cech_equiv_repartitions hO hP hF A' B' hc'
   exact ⟨e.trans e'.symm⟩
 
 end Arithmetic.SmoothCurve

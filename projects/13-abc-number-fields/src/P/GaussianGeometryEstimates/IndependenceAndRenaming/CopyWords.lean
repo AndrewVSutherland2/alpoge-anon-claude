@@ -21,7 +21,7 @@ theorem SubmoduleSystemCondition.mono {A : GaussianGeometry K} {I J : Finset Mix
   SubmoduleSystem.GeneratedBy.mono (𝒰 := stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration A.F I) (𝒱 := stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration A.F J)
     (fun _ ⟨x, a, hx, on, e⟩ => .gen ⟨x, a, hx, on.elimConditionMonoFinite le, e⟩) h
 
-theorem atTopSubmoduleSystem {A : GaussianGeometry K} {ι : Type} [Fintype ι] {S : A.M.Sub ι} (h : A.IsStepGenerated S) :
+theorem exists_finset_generatedBy {A : GaussianGeometry K} {ι : Type} [Fintype ι] {S : A.M.Sub ι} (h : A.IsStepGenerated S) :
     ∃ I, SubmoduleSystemCondition A I S := by
   have both : ∀ {ι : Type} [Fintype ι] {S T : A.M.Sub ι}, (∃ I, SubmoduleSystemCondition A I S) →
       (∃ I, SubmoduleSystemCondition A I T) →
@@ -42,7 +42,7 @@ theorem disjointEqValuationBound (A : GaussianGeometry K) (prod : IndependentRan
     (N : Finset MixedAlphabetIndex) :
     ∃ (g : ArithmeticProofFramework.renamingGroup MixedAlphabetIndex) (I I' : Finset MixedAlphabetIndex), N ⊆ I ∧ Disjoint I I' ∧ (coordinatePartition I).move g.1 = coordinatePartition I' ∧
       dist y (A.actFiltration g y) ^ 2 = 2 * RadialMetricAction.radius y ^ 2 := by
-  choose! J hJImpl using fun (S : A.M.Sub Unit) (hS : A.IsStepGenerated S) => atTopSubmoduleSystem hS
+  choose! J hJImpl using fun (S : A.M.Sub Unit) (hS : A.IsStepGenerated S) => exists_finset_generatedBy hS
   obtain ⟨I', g, hd, -, hSetoid_3, hSdiffSubsetIdentity⟩ := KerMkEqBijectiveOfFiniteTheory.disjointEqMove (fin.toFinset.biUnion J ∪ N)
   have on : ∀ a, SubmoduleSystemCondition A (fin.toFinset.biUnion J ∪ N) (y.step a) := fun a =>
     (hJImpl _ (argumentInProof_166 a)).mono ((Finset.subset_biUnion_of_mem J (fin.mem_toFinset.2 ⟨a, rfl⟩)).trans

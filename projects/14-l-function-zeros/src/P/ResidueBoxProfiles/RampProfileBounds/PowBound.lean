@@ -18,7 +18,7 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
     4 ^ stepCount β r * sc.T ^ c * q₂ ≤ q₁ → (q₂ : ℝ) * sc.T ^ 20 ≤ q' →
     ∃ elimInProof_9 q₁' R' : ℕ, 0 < elimInProof_9 ∧ 0 < q₁' ∧ (q₂ : ℝ) * sc.T ^ 10 ≤ elimInProof_9 ∧ (elimInProof_9 : ℝ) * sc.T ^ 4 ≤ q' ∧
       4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁' ∧ (q₁' : ℝ) * sc.T ^ c₀ ≤ q₁ ∧ (q₂ : ℝ) ≤ q₁' ∧
-      artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R' ∧ (R' : ℝ) ≤ sc.G ^ 4 := by
+      centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ R' ∧ (R' : ℝ) ≤ sc.G ^ 4 := by
   refine ⟨c₀ + 22, by omega, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc δ δ₁ o e Λ q₁ q₂ q' hN hR hq₂ hq₁ hq'
   have hT : (10 : ℝ) ^ 5000 ≤ sc.T := hR.env.subfieldIdentity_2.1
@@ -60,8 +60,8 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
   have hX1 : (1 : ℝ) ≤
       (4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ) := by
     linarith
-  have hρ : ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) ≤ 3 * sc.T := by
-    simp only [artinLSeriesCutOutInWeight_2]; push_cast; linarith
+  have hρ : ((interpDenominator β r : ℕ) : ℝ) ≤ 3 * sc.T := by
+    simp only [interpDenominator]; push_cast; linarith
   have hPowEqEnv : sc.T ^ (c₀ + 22) ≤ h := hR.env.maxBound
   have hh1Impl : (1 : ℝ) ≤ h := (one_le_pow₀ coefficientNormInProof).trans hPowEqEnv
   have hhT : (1 : ℝ) ≤ h * sc.T := one_le_mul_of_one_le_of_one_le hh1Impl coefficientNormInProof
@@ -70,7 +70,7 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
   have hMap_15 : (8 : ℝ) ≤ sc.G := by nlinarith
   refine ⟨⌈(q₂ : ℝ) * sc.T ^ 10⌉₊,
     ⌈(4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ)⌉₊,
-    ⌈artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * sc.G ^ 2 + 2⌉₊, ?_, ?_, hPowEqLeCeil_14, ?_, ?_, ?_, ?_, Nat.le_ceil _, ?_⟩
+    ⌈centerScale h * (interpDenominator β r : ℝ) * sc.G ^ 2 + 2⌉₊, ?_, ?_, hPowEqLeCeil_14, ?_, ?_, ?_, ?_, Nat.le_ceil _, ?_⟩
   · exact Nat.ceil_pos.mpr (by positivity)
   · exact Nat.ceil_pos.mpr (by linarith)
   · have h6Impl : (2 : ℝ) ≤ sc.T ^ 6 := by
@@ -103,17 +103,17 @@ theorem powBoundInProof_558 (c₀ : ℕ) : ∃ c : ℕ, c₀ ≤ c ∧ ∀ {w : 
     have := Nat.le_ceil ((4 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 *
       (⌈(q₂ : ℝ) * sc.T ^ 10⌉₊ : ℕ))
     linarith
-  · have hc := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * sc.G ^ 2 + 2 by
-      unfold artinLSeriesCutOutInWeight_3; positivity)
-    have integerInProof_19 : artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ 5 * sc.G := by
-      unfold artinLSeriesCutOutInWeight_3
+  · have hc := Nat.ceil_lt_add_one (show (0 : ℝ) ≤ centerScale h * (interpDenominator β r : ℝ) * sc.G ^ 2 + 2 by
+      unfold centerScale; positivity)
+    have integerInProof_19 : centerScale h * (interpDenominator β r : ℝ) ≤ 5 * sc.G := by
+      unfold centerScale
       have h0 : (0 : ℝ) ≤ h := by linarith
-      calc 7 / 5 * h * (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ 7 / 5 * h * (3 * sc.T) := by gcongr
+      calc 7 / 5 * h * (interpDenominator β r : ℝ) ≤ 7 / 5 * h * (3 * sc.T) := by gcongr
         _ = 21 / 5 * (h * sc.T) := by ring
         _ ≤ 5 * sc.G := by nlinarith
     have hG2Impl : (0 : ℝ) ≤ sc.G ^ 2 := by positivity
-    have h3 : artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * sc.G ^ 2 ≤ 5 * sc.G ^ 3 := by
-      calc artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * sc.G ^ 2 ≤ 5 * sc.G * sc.G ^ 2 := by gcongr
+    have h3 : centerScale h * (interpDenominator β r : ℝ) * sc.G ^ 2 ≤ 5 * sc.G ^ 3 := by
+      calc centerScale h * (interpDenominator β r : ℝ) * sc.G ^ 2 ≤ 5 * sc.G * sc.G ^ 2 := by gcongr
         _ = 5 * sc.G ^ 3 := by ring
     have hG3 : (1 : ℝ) ≤ sc.G ^ 3 := one_le_pow₀ (by linarith)
     have h4 : 8 * sc.G ^ 3 ≤ sc.G ^ 4 := by

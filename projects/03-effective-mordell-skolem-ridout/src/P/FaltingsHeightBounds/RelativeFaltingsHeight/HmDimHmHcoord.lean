@@ -69,9 +69,9 @@ theorem hquotCIdentity_3 : NumberFieldMvPolynomialCondition_63 :=
   hquotCIdentity hagreeEqOn intermediateFieldDifferentiable
 
 theorem dvdDvdHclosedHcone_2
-    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → MatrixSiegelCondition_23 g M hM)
+    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ExistsThetaModelNormalizedAtConjugates g M hM)
     (evalEvalInProof_14 : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → CoprimeExpCondition g M hM)
-    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : MatrixSiegelCondition_15) : MatrixSiegelCondition_72 :=
+    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : ZeroOfThetaRelationsIsThetaVector) : ExistsRegularThetaModelOfRoots :=
   dvdDvd_4 hNF evalEvalInProof_14 hIn hClosureMembership eqZeroOrPosIsEmpty
     ringHomMemKer coprimeIdentityMapOfInjective cardinalMkComplex equivOfBijective_4
     cIdentityOneIdentity isFractionRingEqOrNe isCompactIcc
@@ -83,32 +83,32 @@ theorem dvdDvdHclosedHcone_2
     onePosENNReal
 
 theorem dvdDvd_2
-    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → MatrixSiegelCondition_23 g M hM)
+    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ExistsThetaModelNormalizedAtConjugates g M hM)
     (evalEvalInProof_14 : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → CoprimeExpCondition g M hM)
-    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : MatrixSiegelCondition_15) (hNB : MatrixSiegelCondition_57)
-    (evenIffTwoDvd_2 : MatrixSiegelCondition_40) : MatrixSiegelCondition_38 :=
+    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : ZeroOfThetaRelationsIsThetaVector) (hNB : ThetaModelLocalHeightBoundedFiniteSupport)
+    (evenIffTwoDvd_2 : ThetaModelLocalHeightNeBot) : ExistsRegularThetaModelRealHeight :=
   dvdDvd_9 (dvdDvdHclosedHcone_2 hNF evalEvalInProof_14 hIn hClosureMembership)
     (dvdDvd_7 hNB evenIffTwoDvd_2 eRealNeTopOfLeNeTop)
 
 theorem dvdDvdHclosedHcone
     (evalEvalInProof_14 : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → CoprimeExpCondition g M hM)
-    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : MatrixSiegelCondition_15) : MatrixSiegelCondition_124 :=
+    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : ZeroOfThetaRelationsIsThetaVector) : ExistsThetaUniformization :=
   dvdDvd_6 evalEvalInProof_14 hIn hClosureMembership
     (hconeRingHom_2 eqZeroOrPosIsEmpty ringHomMemKer)
     coprimeIdentityMapOfInjective cardinalMkComplex equivOfBijective_4 cIdentityOneIdentity
     ringHomMemKer_2 hclosedHcone
 
 theorem hformDifferentiableHquotCIdentity
-    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → MatrixSiegelCondition_23 g M hM)
-    (hIn : ArithmeticAbelianHeightsCondition_22) : MatrixSiegelCondition_71 :=
+    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ExistsThetaModelNormalizedAtConjugates g M hM)
+    (hIn : ArithmeticAbelianHeightsCondition_22) : ThetaModelFormsProportional :=
   mulPosHprop (charZeroIntermediateField hformDifferentiable
     hquotCIdentity_3) hNF hIn cIdentityOneIdentity equivReflApply
 
 theorem hconeHformDifferentiable
-    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → MatrixSiegelCondition_23 g M hM)
+    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ExistsThetaModelNormalizedAtConjugates g M hM)
     (evalEvalInProof_14 : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → CoprimeExpCondition g M hM)
-    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : MatrixSiegelCondition_15) (hNB : MatrixSiegelCondition_57)
-    (evenIffTwoDvd_2 : MatrixSiegelCondition_40) (flatAlgebraMap : NumberFieldTopFormModelCondition_7) : MatrixSiegelCondition_137 :=
+    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : ZeroOfThetaRelationsIsThetaVector) (hNB : ThetaModelLocalHeightBoundedFiniteSupport)
+    (evenIffTwoDvd_2 : ThetaModelLocalHeightNeBot) (flatAlgebraMap : NumberFieldTopFormModelCondition_7) : ThetaModelHeightUnique :=
   topFormModel_4 (hformDifferentiableHquotCIdentity hNF hIn) hNB evenIffTwoDvd_2 flatAlgebraMap
     (hconeInProof (dvdDvdHclosedHcone evalEvalInProof_14 hIn hClosureMembership) hformDifferentiable
       mvPolynomialAlgebraMap hquotCIdentity_3 ringHomMemKer
@@ -116,10 +116,10 @@ theorem hconeHformDifferentiable
     algebraMapCoeff_3 arithmeticAbelianHeights_137 algebraMapCoord
 
 theorem dimPositiviDvdDvd
-    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → MatrixSiegelCondition_23 g M hM)
+    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ExistsThetaModelNormalizedAtConjugates g M hM)
     (evalEvalInProof_14 : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → CoprimeExpCondition g M hM)
-    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : MatrixSiegelCondition_15) (hNB : MatrixSiegelCondition_57)
-    (evenIffTwoDvd_2 : MatrixSiegelCondition_40) (flatAlgebraMap : NumberFieldTopFormModelCondition_7) (hLF : IntermediateFieldAlgebraicClosure_3)
+    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : ZeroOfThetaRelationsIsThetaVector) (hNB : ThetaModelLocalHeightBoundedFiniteSupport)
+    (evenIffTwoDvd_2 : ThetaModelLocalHeightNeBot) (flatAlgebraMap : NumberFieldTopFormModelCondition_7) (hLF : IntermediateFieldAlgebraicClosure_3)
     (eReal_10 : IntermediateFieldAlgebraicClosure_4) (hMem_2 : IntermediateFieldAlgebraicClosure_5) :
     IntermediateFieldAlgebraicClosure_7 :=
   dimPositivi hLF eReal_10 hMem_2 (dvdDvd_2 hNF evalEvalInProof_14 hIn hClosureMembership hNB evenIffTwoDvd_2)
@@ -136,10 +136,10 @@ theorem dimPositiviDvdDvd
     toOverSpec
 
 theorem hmDimHmHcoord
-    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → MatrixSiegelCondition_23 g M hM)
+    (hNF : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → ExistsThetaModelNormalizedAtConjugates g M hM)
     (evalEvalInProof_14 : ∀ g, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ (M : ℕ) (hM : 0 < M), M₀ ∣ M → CoprimeExpCondition g M hM)
-    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : MatrixSiegelCondition_15) (hNB : MatrixSiegelCondition_57)
-    (evenIffTwoDvd_2 : MatrixSiegelCondition_40) (flatAlgebraMap : NumberFieldTopFormModelCondition_7) (hLF : IntermediateFieldAlgebraicClosure_3)
+    (hIn : ArithmeticAbelianHeightsCondition_22) (hClosureMembership : ZeroOfThetaRelationsIsThetaVector) (hNB : ThetaModelLocalHeightBoundedFiniteSupport)
+    (evenIffTwoDvd_2 : ThetaModelLocalHeightNeBot) (flatAlgebraMap : NumberFieldTopFormModelCondition_7) (hLF : IntermediateFieldAlgebraicClosure_3)
     (eReal_10 : IntermediateFieldAlgebraicClosure_4) (hMem_2 : IntermediateFieldAlgebraicClosure_5) :
     IntermediateFieldAlgebraicClosure_6 :=
   hmDim hLF eReal_10 hMem_2 (hconeHformDifferentiable hNF evalEvalInProof_14 hIn hClosureMembership hNB evenIffTwoDvd_2 flatAlgebraMap)

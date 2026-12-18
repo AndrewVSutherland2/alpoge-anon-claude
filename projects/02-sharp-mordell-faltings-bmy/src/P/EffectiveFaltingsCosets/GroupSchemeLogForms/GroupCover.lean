@@ -126,7 +126,7 @@ theorem ModelDerivationCondition.groupCover (hF : PrimeCharPCondition_21) (hρ :
     show G.HasChartCoords (P - Q) o fun a => TrivSqZeroExt.inl (algebraMap k R (e a)) +
       TrivSqZeroExt.inr (∑ l, aeval x (finiteIndexInProof_32 a b l) * y l)
     by_cases hb : IndexCondition r t b
-    · have hxb : x b = 1 := by simpa using congrArg TrivSqZeroExt.fst (G.relativeInequalityAtIff hQ).1
+    · have hxb : x b = 1 := by simpa using congrArg TrivSqZeroExt.fst (G.eq_one_and_aeval_eq_zero hQ).1
       have hfunImpl : (fun a => TrivSqZeroExt.inl (algebraMap k R (e a)) +
           TrivSqZeroExt.inr (∑ l, aeval x (finiteIndexInProof_32 a b l) * y l) : Fin (cardCardCarrier r t + 1) → DualNumber R) =
           fun a => TrivSqZeroExt.inl (algebraMap k R (e a)) + TrivSqZeroExt.inr (∑ l, aeval x (cF a b l) * y l) :=

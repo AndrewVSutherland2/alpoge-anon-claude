@@ -175,12 +175,12 @@ include c
 theorem closedMembership_2 (a : StarCastGtCondition D g) (h : SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet W) : SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet {x ∈ D.X | g *ᵥ x ∈ W} :=
   isClosedIffTop.2 ⟨fun _ m => m.1, fun y m n => let ⟨_, p, q, r⟩ := (isClosedIffTop.1 h).2 _ (a.2 y m) fun z => n ⟨m, z⟩
     ⟨_, bijMulVecLinMem lieInProof_3 lieInProof_6 c a p, fun x u => q _ u.2, r⟩⟩
-theorem proveClosedDistanceConstraints_4 {T' : Set (MatrixMvPolynomialCondition D.n ℝ)} (a : StarCastGtCondition D g) (h : ∀ y ∈ T, g *ᵥ y ∈ zariskiClosure T') (m : y ∈ zariskiClosure T) : g *ᵥ y ∈ zariskiClosure T' :=
+theorem mulVec_mem_zariskiClosure_of_mapsTo {T' : Set (MatrixMvPolynomialCondition D.n ℝ)} (a : StarCastGtCondition D g) (h : ∀ y ∈ T, g *ᵥ y ∈ zariskiClosure T') (m : y ∈ zariskiClosure T) : g *ᵥ y ∈ zariskiClosure T' :=
   ⟨a.2 y m.1, fun f p => m.2 _ ⟨bijMulVecLinMem lieInProof_3 lieInProof_6 c a p.1, fun x u => (h x u).2 f p⟩⟩
 include cn
 theorem zariskiClosureSub (h : B ⊆ D.X) : submoduleResidueField D N (zariskiClosure (fixedFieldMemIcc (D.subMembership N) B)) := ⟨⟨_, fun _ a => a.1, rfl⟩, Set.Subset.antisymm (by
   rintro _ ⟨γ, u, y, m, rfl⟩
-  exact proveClosedDistanceConstraints_4 c (idealIdentity_7 cn u) (fun x v => yMemZariskiClosure (addSubgroupMembership u (subMembershipInclusion h v)) (arithmeticActionMemSubMembership u v)) m) fun _ => xMembership⟩
+  exact mulVec_mem_zariskiClosure_of_mapsTo c (idealIdentity_7 cn u) (fun x v => yMemZariskiClosure (addSubgroupMembership u (subMembershipInclusion h v)) (arithmeticActionMemSubMembership u v)) m) fun _ => xMembership⟩
 theorem closedSubmoduleSubmodule (addBound_3 : F.LieSubmoduleCondition) (h : D.SubSubmoduleCondition U y) : SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet (D.submoduleSubmodule U y) := isClosedIffTop.2 ⟨fun _ m => m.1, fun x m n => by
   have e := (addBound_3 D U y h).2.2.2.2.2.1
   obtain ⟨φ, p, q⟩ := Submodule.exists_le_ker_of_notMem (mt (e x m).2 n)
@@ -291,7 +291,7 @@ theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferenti
     have un := mulMemSubfield u' u m.1.1
     replace e' : ∀ x ∈ B₁, valuationStrictBound D (algebraMapIffMul γ' * α * algebraMapIffMul γ) x ∈ zariskiClosure (fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1 + j₀))) B₁) := fun x v => by
       rw [mul_assoc, mulIdentity_18, arithmeticActionIdentity_13]; exact e' x v
-    refine ⟨γ', γ, un, Set.image_subset_iff.2 fun x v => proveClosedDistanceConstraints_4 c (comapIdentity_6 (subsemiringDep_8 un)) (fun y p => ?_) v⟩
+    refine ⟨γ', γ, un, Set.image_subset_iff.2 fun x v => mulVec_mem_zariskiClosure_of_mapsTo c (comapIdentity_6 (subsemiringDep_8 un)) (fun y p => ?_) v⟩
     generalize algebraMapIffMul γ' * α * algebraMapIffMul γ = β at un e'
     obtain ⟨i, hi⟩ := (evalEqZero_8 (l := l) (‖idealEqFinrank ℚ_[l] β‖ * ‖idealEqFinrank ℚ_[l] β⁻¹‖) (pow_pos (tendstoGtAtTop (l := l)) (j + 1 + j₀))).exists
     obtain ⟨δ, o, w, toSubmoduleInProof_3, rfl⟩ := dp i p

@@ -182,18 +182,18 @@ private lemma univImage_30 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ)
     (hE : IsUniformLocal E) :
     (3 : ℝ≥0) • ((((3 : ℕ) : ℝ≥0) * ϖ)⁻¹ •
       fibZMod (P : ℕ) (Finset.univ.image fun i => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) i)))
-        (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] artinLSeriesFilter_2 ϖ (fun i => padicIntDistinct (artinLSeriesFilter_2 i)) (fun i => artinLSeriesFull k (artinLSeriesFilter_2 i))
+        (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] threePoints ϖ (fun i => padicIntDistinct (threePoints i)) (fun i => infinityWeight k (threePoints i))
           (fun _ _ => rangeIndicator_2 g f) E) (ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (1, 0))) = coreInProof (w := w) n ϖ m k g f P E := by
   have hZImpl : IsUniformLocal (fun o (i : Fin (m + 1)) => E o ((), i)) := by
     let e : (Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n)) ≃ (Fin (m + 1) → ZMod ((P : ℕ) ^ n)) :=
       { toFun := fun x i => x ((), i), invFun := fun y a => y a.2,
         left_inv := fun x => by funext a; rfl, right_inv := fun y => rfl }
     exact hE.comp (uniqueApplySymmApply e)
-  have hlab : ∀ i : Fin 3, ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] artinLSeriesFilter_2 ϖ (fun i => padicIntDistinct (artinLSeriesFilter_2 i))
-      (fun i => artinLSeriesFull k (artinLSeriesFilter_2 i)) (fun _ _ => rangeIndicator_2 g f) E
+  have hlab : ∀ i : Fin 3, ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] threePoints ϖ (fun i => padicIntDistinct (threePoints i))
+      (fun i => infinityWeight k (threePoints i)) (fun _ _ => rangeIndicator_2 g f) E
         (SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) i))) =
-      coneRev (w.sys P hP) n ((ϖ * padicIntDistinct (artinLSeriesFilter_2 i)) • ShiftedCoefficientFamilies.mulVecInProof (artinLSeriesFull k (artinLSeriesFilter_2 i)) (fun _ => rangeIndicator_2 g f) ())
-        (fun o l => E o ((), l)) (artinLSeriesFilter_2 i) := by
+      coneRev (w.sys P hP) n ((ϖ * padicIntDistinct (threePoints i)) • ShiftedCoefficientFamilies.mulVecInProof (infinityWeight k (threePoints i)) (fun _ => rangeIndicator_2 g f) ())
+        (fun o l => E o ((), l)) (threePoints i) := by
     intro i
     have hex : ∃ j, SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) j)) =
         SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) i)) := ⟨i, rfl⟩
@@ -202,7 +202,7 @@ private lemma univImage_30 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ)
     rw [aEqB_91 hP _ _ hex.choose_spec]
     unfold ShiftedCoefficientFamilies.coreInProof_5
     rw [dite_eq_left_of_eq_true (eq_true hP), Finset.univ_unique, spanIdentity_8]
-    have hT : MeasurableConditionCondition n (ShiftedCoefficientFamilies.mulVecInProof (artinLSeriesFull k (artinLSeriesFilter_2 i)) (fun _ : Unit × Fin (m + 1) => rangeIndicator_2 g f) ()) :=
+    have hT : MeasurableConditionCondition n (ShiftedCoefficientFamilies.mulVecInProof (infinityWeight k (threePoints i)) (fun _ : Unit × Fin (m + 1) => rangeIndicator_2 g f) ()) :=
       fun l => measurableCondition_2 (measurableCondition_40 g hfnImpl) _
     rw [ProjectiveLineCones.coneRevEq (w.sys P hP) hT _ hZImpl]
   have h3 : (3 : ℝ≥0) * (((3 : ℕ) : ℝ≥0) * ϖ)⁻¹ = ϖ⁻¹ := by
@@ -233,10 +233,10 @@ private lemma univImage_30 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ)
       exact zModDistinct_16 hP (a := -1) (b := -2) (by norm_num) (by norm_num) (by simpa using h')
     rw [e2, hlab 2]
     simp only [ProfileConeEstimates.onePointZMod_8, n1, n2Impl, ↓reduceIte]
-    have finiteIndexInProof_17 : (ϖ * padicIntDistinct (artinLSeriesFilter_2 2)) • ShiftedCoefficientFamilies.mulVecInProof (artinLSeriesFull k (artinLSeriesFilter_2 2)) (fun _ : Unit × Fin (m + 1) => rangeIndicator_2 g f) () =
-        ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) (rangeInProof_7 g f) := by
+    have finiteIndexInProof_17 : (ϖ * padicIntDistinct (threePoints 2)) • ShiftedCoefficientFamilies.mulVecInProof (infinityWeight k (threePoints 2)) (fun _ : Unit × Fin (m + 1) => rangeIndicator_2 g f) () =
+        ϖ • ProfileConeEstimates.scaledStepProfile (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) (rangeInProof_7 g f) := by
       funext l j μ
-      simp [ShiftedCoefficientFamilies.mulVecInProof, ProfileConeEstimates.artinLSeriesIsSaturated, isSaturatedIdentity_5, artinLSeriesFilter_2, padicIntDistinct, artinLSeriesFull, smul_eq_mul, nsmul_eq_mul]
+      simp [ShiftedCoefficientFamilies.mulVecInProof, ProfileConeEstimates.scaledStepProfile, isSaturatedIdentity_5, threePoints, padicIntDistinct, infinityWeight, smul_eq_mul, nsmul_eq_mul]
       ring
     exact finiteIndexInProof_17 ▸ rfl
   · have e1 : ((1 : ZMod P) : OnePoint (ZMod P)) = SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) 1)) := by simp [SpecAlgebraicClosureCarrier.idealInclusion]
@@ -244,19 +244,19 @@ private lemma univImage_30 {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ)
     have n2Impl : ((-2 : ZMod P) : OnePoint (ZMod P)) = SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some (-2)) := by simp [SpecAlgebraicClosureCarrier.idealInclusion]
     rw [e1, hlab 1]
     simp only [ProfileConeEstimates.onePointZMod_8, n1, n2Impl, ↓reduceIte]
-    have finiteIndexInProof_17 : (ϖ * padicIntDistinct (artinLSeriesFilter_2 1)) • ShiftedCoefficientFamilies.mulVecInProof (artinLSeriesFull k (artinLSeriesFilter_2 1)) (fun _ : Unit × Fin (m + 1) => rangeIndicator_2 g f) () =
-        ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) (rangeInProof_7 g f) := by
+    have finiteIndexInProof_17 : (ϖ * padicIntDistinct (threePoints 1)) • ShiftedCoefficientFamilies.mulVecInProof (infinityWeight k (threePoints 1)) (fun _ : Unit × Fin (m + 1) => rangeIndicator_2 g f) () =
+        ϖ • ProfileConeEstimates.scaledStepProfile (fun i : Fin (m + 1) => 3 * (m - (i : ℕ))) (rangeInProof_7 g f) := by
       funext l j μ
-      simp [ShiftedCoefficientFamilies.mulVecInProof, ProfileConeEstimates.artinLSeriesIsSaturated, isSaturatedIdentity_5, artinLSeriesFilter_2, padicIntDistinct, artinLSeriesFull, smul_eq_mul, nsmul_eq_mul]
+      simp [ShiftedCoefficientFamilies.mulVecInProof, ProfileConeEstimates.scaledStepProfile, isSaturatedIdentity_5, threePoints, padicIntDistinct, infinityWeight, smul_eq_mul, nsmul_eq_mul]
       ring
     exact finiteIndexInProof_17 ▸ rfl
   · have e0 : ((0 : ZMod P) : OnePoint (ZMod P)) = SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) 0)) := by simp [SpecAlgebraicClosureCarrier.idealInclusion]
     rw [e0, hlab 0]
     simp only [ProfileConeEstimates.onePointZMod_8, SpecAlgebraicClosureCarrier.idealInclusion, ↓reduceIte]
-    have finiteIndexInProof_17 : (ϖ * padicIntDistinct (artinLSeriesFilter_2 0)) • ShiftedCoefficientFamilies.mulVecInProof (artinLSeriesFull k (artinLSeriesFilter_2 0)) (fun _ : Unit × Fin (m + 1) => rangeIndicator_2 g f) () =
-        ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (m + 1) => 4 * (m - (i : ℕ) + k)) (rangeInProof_7 g f) := by
+    have finiteIndexInProof_17 : (ϖ * padicIntDistinct (threePoints 0)) • ShiftedCoefficientFamilies.mulVecInProof (infinityWeight k (threePoints 0)) (fun _ : Unit × Fin (m + 1) => rangeIndicator_2 g f) () =
+        ϖ • ProfileConeEstimates.scaledStepProfile (fun i : Fin (m + 1) => 4 * (m - (i : ℕ) + k)) (rangeInProof_7 g f) := by
       funext l j μ
-      simp [ShiftedCoefficientFamilies.mulVecInProof, ProfileConeEstimates.artinLSeriesIsSaturated, isSaturatedIdentity_5, artinLSeriesFilter_2, padicIntDistinct, artinLSeriesFull, smul_eq_mul, nsmul_eq_mul]
+      simp [ShiftedCoefficientFamilies.mulVecInProof, ProfileConeEstimates.scaledStepProfile, isSaturatedIdentity_5, threePoints, padicIntDistinct, infinityWeight, smul_eq_mul, nsmul_eq_mul]
       ring
     exact finiteIndexInProof_17 ▸ rfl
 
@@ -337,12 +337,12 @@ theorem existsLogExp : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperDa
     simp only [Fintype.card_prod, Fintype.card_unit, Fintype.card_fin, one_mul]
     push_cast
     linarith
-  have hc : ∀ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) + m + artinLSeriesFull k (artinLSeriesFilter_2 i) ≤ sc.T ^ (1 / 1000 : ℝ) := by
+  have hc : ∀ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) + m + infinityWeight k (threePoints i) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     intro i
-    fin_cases i <;> simp [artinLSeriesFilter_2, padicIntDistinct, artinLSeriesFull] <;> linarith
-  have hnd : ∀ (i : Fin 3) (u : ℤ), artinLSeriesFilter_2 i = some u → |u| ≤ 2 := by
+    fin_cases i <;> simp [threePoints, padicIntDistinct, infinityWeight] <;> linarith
+  have hnd : ∀ (i : Fin 3) (u : ℤ), threePoints i = some u → |u| ≤ 2 := by
     intro i u h
-    fin_cases i <;> simp [artinLSeriesFilter_2] at h <;> subst h <;> norm_num
+    fin_cases i <;> simp [threePoints] at h <;> subst h <;> norm_num
   have hptImpl : FamilyOperations.GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := ⟨by norm_num, fun v => by simp⟩
   have heightLeFinrank : (∀ i, (|(![0, 1, 2] : Fin 3 → ℤ) i| : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) ∧
       (|((1, 0) : ℤ × ℤ).1| : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) ∧ (|((1, 0) : ℤ × ℤ).2| : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
@@ -350,13 +350,13 @@ theorem existsLogExp : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperDa
     refine ⟨fun i => ?_, ?_, ?_⟩
     · fin_cases i <;> simp <;> linarith
     all_goals simp; linarith
-  have ho : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') (artinLSeriesFilter_2 i)
-      (artinLSeriesFull k (artinLSeriesFilter_2 i)) (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (artinLSeriesFull k (artinLSeriesFilter_2 i)) fun _ => J)))
+  have ho : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') (threePoints i)
+      (infinityWeight k (threePoints i)) (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (infinityWeight k (threePoints i)) fun _ => J)))
       ((R : ℝ) / (ϖ : ℝ)) (ResidueFamilyEstimates.oneInProof sc 5) := fun i =>
-    ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl (artinLSeriesFilter_2 i) (hnd i) (artinLSeriesFull k (artinLSeriesFilter_2 i)) (padicIntDistinct (artinLSeriesFilter_2 i))
+    ArtinLSeries.ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl (threePoints i) (hnd i) (infinityWeight k (threePoints i)) (padicIntDistinct (threePoints i))
       (hc i) (fun _ => J) (fun _ => hq') (fun _ => differentiableOnEqExp) hnm) hPowEqBy_738
   have h5 := ShiftedCoefficientFamilies.fullGtFam (w := w) (Φ := Unit) (r := m) hscImpl injectiveInProof_2 (by norm_num) h3s hptImpl heightLeFinrank ϖ hByIdentity_8 realInProof_86
-    R realInProof_110 hΛ artinLSeriesFilter_2 hnd (fun i => padicIntDistinct (artinLSeriesFilter_2 i)) (fun i => artinLSeriesFull k (artinLSeriesFilter_2 i)) hc
+    R realInProof_110 hΛ threePoints hnd (fun i => padicIntDistinct (threePoints i)) (fun i => infinityWeight k (threePoints i)) hc
     (g := fun _ _ => rangeIndicator_2 g f) (fun _ _ => measurableCondition_40 g hfnImpl) (fun _ _ => oneBound_39 g f) hnm
     (Q := fun _ _ => q) (fun _ _ => logInProof_150) (Q' := fun _ => q') (fun _ _ => J) (fun _ _ _ => hQ) (fun _ => hq') ho
   have h6Impl : 0 ≤ ResidueFamilyEstimates.oneInProof sc 6 ∧ 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by unfold ResidueFamilyEstimates.oneInProof; constructor <;> positivity

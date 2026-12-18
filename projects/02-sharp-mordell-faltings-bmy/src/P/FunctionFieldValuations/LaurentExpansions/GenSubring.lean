@@ -10,23 +10,23 @@ variable {K L : Type} [Field K] [IsAlgClosed K] [Field L] [Algebra K L] [submodu
   {R : Subring K} {O : Subring L}
 
 variable (x u) in
-def D (z : L) : L := comapSubmodule_5 x z / u
+def D (z : L) : L := subEv x z / u
 
 omit [IsAlgClosed K] [submoduleInProof_4 K L] in
 theorem constEqC (a : K) : x.ev (algebraMap K L a) = a := x.optionEquivLeftEqAeval (by simp)
 
 omit [IsAlgClosed K] [submoduleInProof_4 K L] in
-theorem algebraMapEqZero_15 (a : K) : D x u (algebraMap K L a) = 0 := by simp [D, comapSubmodule_5, constEqC]
+theorem algebraMapEqZero_15 (a : K) : D x u (algebraMap K L a) = 0 := by simp [D, subEv, constEqC]
 
 omit [IsAlgClosed K] [submoduleInProof_4 K L] in
 theorem valueEqZero_1042 : D x u 1 = 0 := by simpa using algebraMapEqZero_15 (x := x) (u := u) (1 : K)
 
 theorem addIdentity_1096 {y z : L} (hy : x.1 y ≤ 1) (hz : x.1 z ≤ 1) : D x u (y + z) = D x u y + D x u z := by
-  simp only [D, comapSubmodule_5, x.addIdentity_16 hy hz, map_add]; ring
+  simp only [D, subEv, x.addIdentity_16 hy hz, map_add]; ring
 
 theorem mulEqHasAntidiagonal {y z : L} (hy : x.1 y ≤ 1) (hz : x.1 z ≤ 1) :
     D x u (y * z) = y * D x u z + algebraMap K L (x.ev z) * D x u y := by
-  simp only [D, comapSubmodule_5, x.searchProcedureMvPolynomial hy hz, map_mul]; ring
+  simp only [D, subEv, x.searchProcedureMvPolynomial hy hz, map_mul]; ring
 
 theorem addIdentityMapNegEq {y : L} (hy : x.1 y ≤ 1) : D x u (-y) = -D x u y := by
   have := addIdentity_1096 (u := u) hy ((x.1.map_neg y).trans_le hy)
@@ -166,7 +166,7 @@ theorem systemEqDomain (hu : u ≠ 0) (hO : ∀ z ∈ O, x.1 z ≤ 1 ∧ x.ev z 
   · have := hq i
     rw [Fintype.sum_prod_type] at this
     have e : ∑ a, ∑ a', (q i (a, a') : K) • (w a * w a') = D x u (w i) := this
-    rw [e, D, mul_div_cancel₀ _ hu, comapSubmodule_5, add_sub_cancel]
+    rw [e, D, mul_div_cancel₀ _ hu, subEv, add_sub_cancel]
 
 theorem matrixCard (hu : u ≠ 0) (hO : ∀ z ∈ O, x.1 z ≤ 1 ∧ x.ev z ∈ R) (hD : ∀ z ∈ O, D x u z ∈ O) (G : Finset L)
     (hG : gen R (G : Set L) ≤ O)

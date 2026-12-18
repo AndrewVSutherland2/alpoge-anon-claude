@@ -149,7 +149,7 @@ theorem algebIdentity : PadicFrobenius.ToSubringCondition_2 := fun ext _ finrank
         (Finset.mem_Icc.2 ⟨d0, by omega⟩))), _, w1Impl ▸ biSupMonoComapLe le_top s3Impl, by rw [overEqLift h3, submoduleExpSym, hd]⟩,
     powMemTop hEquivFinIdentity_2 e.v.σ tor.1 (tor.2.2 _ fun a => (e.v.fr a).1) ((hd ▸ dvd_mul_right _ _ : _ ∣ d).trans b1Impl), fun N => ?_⟩
   · obtain ⟨q, hq⟩ := Nat.exists_eq_add_of_le (show c1 * B + 1 ≤ c * (B + 1) by nlinarith)
-    have := subringIff_6.1 (leAntisymmSubmoduleSystemEq (pow_mem (natCast_mem E.O.toSubring p) q) (mul_mem (subringIff_6 (M := (p : F) ^ (c1 * B) • realInProof_38).2 sz)
+    have := subringIff_6.1 (smul_mem_matrixSubring (pow_mem (natCast_mem E.O.toSubring p) q) (mul_mem (subringIff_6 (M := (p : F) ^ (c1 * B) • realInProof_38).2 sz)
       (subringIff_6 (M := (p : F) • (realInProof_38⁻¹ * h.map E.ι)).2 s1))) i j
     rw [smul_mul_smul_comm, overEqLift r2, smul_smul, ← pow_succ, ← pow_add, add_comm, ← hq] at this
     rw [← w1Impl, ← E.int, map_mul, map_pow, map_natCast]

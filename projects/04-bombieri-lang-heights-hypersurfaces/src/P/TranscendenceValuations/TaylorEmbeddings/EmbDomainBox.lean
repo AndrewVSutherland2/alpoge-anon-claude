@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.TaylorEmbeddings.EmbDomainEmbDomainApplySelf
 
 set_option autoImplicit false

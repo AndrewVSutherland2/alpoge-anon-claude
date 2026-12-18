@@ -1,6 +1,6 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.BoxTileEstimates.SaturatedSystems.CoefficientNormLeTrans
 public import P.GaloisReductionEstimates.RationalBoxSums.UnivCardFam
@@ -24,7 +24,7 @@ theorem castIdentity_39 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultraf
   subst h
   rfl
 
-theorem existsLogExp_7 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hfull : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
+theorem existsLogExp_7 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hfull : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →
     ∀ (Θ : ℝ) (r : ℕ), 1 ≤ r → r ≤ sc.n → (r : ℝ) ≤ Θ → 100 ≤ Θ → Θ ^ c ≤ sc.T →

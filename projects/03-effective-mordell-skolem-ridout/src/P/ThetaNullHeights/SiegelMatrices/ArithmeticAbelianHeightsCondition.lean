@@ -9,7 +9,7 @@ namespace Arithmetic.AbelianHeights
 
 open NumberField Height Module
 
-def MatrixSiegelCondition_21 (M₀ : ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
+def ThetaNullHeightBoundWith (M₀ : ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ g n : ℕ, 0 < M₀ g n ∧ ∀ M : ℕ, 0 < M → M₀ g n ∣ M → ∀ d : ℕ,
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
@@ -19,9 +19,9 @@ def MatrixSiegelCondition_21 (M₀ : ℕ → ℕ → ℕ) (C : ℕ → ℕ → �
 def ComputableCondition_16 : Prop :=
   ∃ (M₀ : ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ → ℕ → ℕ),
     Computable₂ M₀ ∧ Computable (fun x : ℕ × ℕ × ℕ × ℕ => C x.1 x.2.1 x.2.2.1 x.2.2.2) ∧
-      MatrixSiegelCondition_21 M₀ C
+      ThetaNullHeightBoundWith M₀ C
 
-def MatrixSiegelCondition_100 (M₀ : ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
+def ThetaModelHeightBoundWith (M₀ : ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ g n : ℕ, 0 < M₀ g n ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ g n ∣ M → ∀ d : ℕ,
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
@@ -35,7 +35,7 @@ def MatrixSiegelCondition_100 (M₀ : ℕ → ℕ → ℕ) (C : ℕ → ℕ → 
 def ComputableCondition_137 : Prop :=
   ∃ (M₀ : ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ → ℕ → ℕ),
     Computable₂ M₀ ∧ Computable (fun x : ℕ × ℕ × ℕ × ℕ => C x.1 x.2.1 x.2.2.1 x.2.2.2) ∧
-      MatrixSiegelCondition_100 M₀ C
+      ThetaModelHeightBoundWith M₀ C
 
 def ArithmeticAbelianHeightsCondition_32 (M₀ : ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ g : ℕ, 2 ≤ g → ∀ n : ℕ, 0 < M₀ g n ∧ ∀ M : ℕ, 0 < M → M₀ g n ∣ M →
@@ -43,10 +43,10 @@ def ArithmeticAbelianHeightsCondition_32 (M₀ : ℕ → ℕ → ℕ) (C : ℕ �
 
 def ArithmeticAbelianHeightsCondition_37 (M₀ : ℕ → ℕ) (C : ℕ → ℕ → ℕ → ℕ → ℕ) : Prop :=
   ∀ g : ℕ, 2 ≤ g → 0 < M₀ g ∧ ∀ M : ℕ, 0 < M → M₀ g ∣ M → ∀ n : ℕ,
-    MatrixSiegelCondition_83 g M (1 / (n + 1 : ℝ)) (fun d => (C g n M d : ℝ))
+    FrameHeightLeThetaNullHeight g M (1 / (n + 1 : ℝ)) (fun d => (C g n M d : ℝ))
 
-theorem existsNatOneDivLtKey {M₀ : ℕ → ℕ → ℕ} {C : ℕ → ℕ → ℕ → ℕ → ℕ} (h : MatrixSiegelCondition_21 M₀ C) :
-    MatrixSiegelCondition_4 := by
+theorem existsNatOneDivLtKey {M₀ : ℕ → ℕ → ℕ} {C : ℕ → ℕ → ℕ → ℕ → ℕ} (h : ThetaNullHeightBoundWith M₀ C) :
+    ThetaNullHeightBound := by
   intro g ε hε
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
   obtain ⟨hpos, h'⟩ := h g n
@@ -57,7 +57,7 @@ theorem existsNatOneDivLtKey {M₀ : ℕ → ℕ → ℕ} {C : ℕ → ℕ → �
     mul_le_mul_of_nonneg_right (by linarith) hD
   linarith
 
-theorem arithmeticAbelianHeights_287 (h : ComputableCondition_16) : MatrixSiegelCondition_4 := by
+theorem arithmeticAbelianHeights_287 (h : ComputableCondition_16) : ThetaNullHeightBound := by
   obtain ⟨M₀, C, -, -, hC⟩ := h
   exact existsNatOneDivLtKey hC
 

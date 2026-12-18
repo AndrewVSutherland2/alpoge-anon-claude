@@ -40,7 +40,7 @@ def expIdentityPowBound (D : Type) (M hAuxBnd powBoundInProof_14 : ℕ) :
   left_inv _ := rfl
   right_inv c := by funext i; rcases i with _ | _ <;> rfl
 
-def artinLSeriesLocalResolutionData_17 {M : ℕ} (a b : MeasurableBddAboveCarrier L) : Option (Fin M) → MeasurableBddAboveCarrier L
+def elimOption {M : ℕ} (a b : MeasurableBddAboveCarrier L) : Option (Fin M) → MeasurableBddAboveCarrier L
   | none => a
   | some _ => b
 
@@ -84,19 +84,19 @@ theorem expIdentityLeMul (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCon
       (fun _ _ => ()) (fun _ => 1) (fun _ => 0) (by rw [Fintype.card_fin]; exact hMLeZ) hCardEqFinrank (fun _ => ha)
       (fun k => hX'.1 (some k)) (fun j => j.elim) (fun j => j.elim) (fun _ => le_rfl) (fun j => j.elim)
     simpa only [one_smul, h0, boxEqTop] using ht.1
-  have hfo : ∀ i, E.MatrixPosCardBitsData F.m (artinLSeriesLocalResolutionData_17 (M := F.M) F.residueIdentity F.s i) (powBoundInProof_1679 F.q F.q₁ i) := by
+  have hfo : ∀ i, E.MatrixPosCardBitsData F.m (elimOption (M := F.M) F.residueIdentity F.s i) (powBoundInProof_1679 F.q F.q₁ i) := by
     intro i
     rcases i with _ | _
     · exact subringInProof_8
     · exact fs
-  have addBound_7 := h₁ E hCoeffMemExpBound (ν := Option (Fin F.M)) (μ := Empty) F.m (artinLSeriesLocalResolutionData_17 F.residueIdentity F.s) (powBoundInProof_1679 F.q F.q₁) XXImpl
+  have addBound_7 := h₁ E hCoeffMemExpBound (ν := Option (Fin F.M)) (μ := Empty) F.m (elimOption F.residueIdentity F.s) (powBoundInProof_1679 F.q F.q₁) XXImpl
     (fun _ => Unit) (fun _ _ => ()) (fun _ => 1) (fun _ => 0)
     (by rw [Fintype.card_option, Fintype.card_fin]; push_cast; exact hM1) hCardEqFinrank hfo hX'.1
     (fun j => j.elim) (fun j => j.elim) (fun _ => le_rfl) (fun j => j.elim)
-  have hx : ∀ i, IsPolarToInvariants (E.ℛ.fractionRingAlgebraMap (artinLSeriesLocalResolutionData_17 F.residueIdentity F.s i) (powBoundInProof_1679 F.q F.q₁ i) (XXImpl i)) ∧
-      IsFixedByStabilizer (XXImpl i) (E.ℛ.fractionRingAlgebraMap (artinLSeriesLocalResolutionData_17 F.residueIdentity F.s i) (powBoundInProof_1679 F.q F.q₁ i) (XXImpl i)) := by
+  have hx : ∀ i, IsPolarToInvariants (E.ℛ.fractionRingAlgebraMap (elimOption F.residueIdentity F.s i) (powBoundInProof_1679 F.q F.q₁ i) (XXImpl i)) ∧
+      IsFixedByStabilizer (XXImpl i) (E.ℛ.fractionRingAlgebraMap (elimOption F.residueIdentity F.s i) (powBoundInProof_1679 F.q F.q₁ i) (XXImpl i)) := by
     intro i
-    have hTm : lamInProof E.w E.sc E.matrixInProof_11 E.B F.m (artinLSeriesLocalResolutionData_17 F.residueIdentity F.s i) :=
+    have hTm : lamInProof E.w E.sc E.matrixInProof_11 E.B F.m (elimOption F.residueIdentity F.s i) :=
       ⟨(hfo i).1, (hfo i).2.1, E.g, E.logBound, E.hMulLeB, (hfo i).2.2.2.1⟩
     exact ⟨E.ℛ.topInProof_2 (XXImpl i) hTm (hfo i).2.2.2.2 (hX'.1 i), E.ℛ.fix (XXImpl i) hTm (hfo i).2.2.2.2 (hX'.1 i)⟩
   haveI : E.w.W.IsDense := E.w.toSubmoduleMaskElimMaskData.isDense
@@ -104,7 +104,7 @@ theorem expIdentityLeMul (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCon
   have huniv : (Finset.univ : Finset (Option (Fin F.M))) =
       insert none (Finset.univ.map Function.Embedding.some) := by
     ext i; rcases i with _ | _ <;> simp
-  have hsum : boxSum Finset.univ (fun i => E.ℛ.fractionRingAlgebraMap (artinLSeriesLocalResolutionData_17 F.residueIdentity F.s i) (powBoundInProof_1679 F.q F.q₁ i) (XXImpl i)) =
+  have hsum : boxSum Finset.univ (fun i => E.ℛ.fractionRingAlgebraMap (elimOption F.residueIdentity F.s i) (powBoundInProof_1679 F.q F.q₁ i) (XXImpl i)) =
       E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q X₀ ⊞₂ spanUniv_13 F := by
     rw [huniv, spanIdentity_4 spanInProof_19 (by simp) (fun i _ => hmem i),
       ZeroFreeHalfPlane.spanIdentity_68 spanInProof_19 _ _ (fun i _ => hmem i)]

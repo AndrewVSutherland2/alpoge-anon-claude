@@ -2,7 +2,7 @@ module
 
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ResidueField
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.Subring2
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsLocalResolutionDataArtin
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsAdmReduced
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
 
 @[expose] public section
@@ -45,7 +45,7 @@ theorem expIdentityLePow_5 : ∀ κ : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionD
     ∀ X₀ : MixedSampleSpace → expIdentity E.w.D F.q, IsUniformLocal (fun ω => (X₀ ω, fun k => F.elimInProof_4 k ω)) →
       radius (spanUniv_25 F X₀) ≤ 2 * E.Z ^ κ * E.sc.T := by
   intro κ
-  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.existsLocalResolutionDataArtin (L := L)
+  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.exists_adm_reduced (L := L)
   obtain ⟨c₂, hc₂⟩ := ArtinLSeries.LocalResolutionData.valuationPrimesBound (L := L) κ
   refine ⟨c₁ + c₂, ?_⟩
   intro E hE F hM X₀ hU

@@ -392,7 +392,7 @@ theorem intermediateFieldSubalgebra : PadicValNatCondition_4 := by
   · intro q hq
     simp only [Finset.mem_union, Finset.mem_biUnion, Finset.mem_univ, true_and] at hq
     rcases hq with (h | ⟨i, h⟩) | ⟨i, h⟩ <;> exact Nat.prime_of_mem_primeFactors h
-  · unfold PadicValNatData.PrimeIsDedekindDomainCondition PadicValNatData.IsDedekindDomainHeightOneSpectrum PadicValNatData.IsDedekindDomainHeightOneSpectrum_2
+  · unfold PadicValNatData.UnitsIntegralOutside PadicValNatData.IsPrimitiveAbove PadicValNatData.IsIntegralAbove
     refine ⟨fun q hq hqnImpl => ?_, fun q hq hqS => ?_⟩
     · exact Finset.mem_union_left _ (Finset.mem_union_left _
         (Nat.mem_primeFactors.2 ⟨hq, Int.natCast_dvd.1 hqnImpl, Int.natAbs_ne_zero.2 hn.ne'⟩))

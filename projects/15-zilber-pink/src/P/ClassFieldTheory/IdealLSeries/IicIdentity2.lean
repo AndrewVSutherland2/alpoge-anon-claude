@@ -17,13 +17,13 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
   [IsGalois K L]
 
 private lemma idealBound_32 (v : HeightOneSpectrum (𝓞 K)) : 2 ≤ Ideal.absNorm v.asIdeal := by
-  obtain ⟨p, f, hp, hf, h⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+  obtain ⟨p, f, hp, hf, h⟩ := DedekindZetaLogDeriv.primeEqPow v
   rw [h]
   exact hp.two_le.trans (Nat.le_self_pow hf.ne' p)
 
 open scoped Classical in
 private lemma iccIdentity_13 (σ : Gal(L/K)) (n : ℕ) :
-    heightOneSpectrumIcc_4 σ n = ∑ v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset,
+    heightOneSpectrumIcc_4 σ n = ∑ v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset,
       ∑ k ∈ Finset.Icc 1 n,
         if Ideal.absNorm v.asIdeal ^ k = n ∧ ∃ τ : Gal(L/K), τ ^ k = σ ∧ v ∈ heightOneSpectrum_4 τ then
           Real.log (Ideal.absNorm v.asIdeal) else 0 := by
@@ -41,10 +41,10 @@ private lemma iccIdentity_13 (σ : Gal(L/K)) (n : ℕ) :
   · exact absurd rfl hNeInProof
 
 private lemma sumIdentity_724 (n : ℕ) :
-    InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n = ∑ v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset,
+    DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n = ∑ v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset,
       ∑ k ∈ Finset.Icc 1 n,
         if Ideal.absNorm v.asIdeal ^ k = n then Real.log (Ideal.absNorm v.asIdeal) else 0 := by
-  unfold InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2
+  unfold DedekindZetaLogDeriv.heightOneSpectrumIcc_2
   apply finsum_eq_sum_of_support_subset
   intro v hvImpl
   rw [Function.mem_support] at hvImpl
@@ -59,7 +59,7 @@ private lemma sumIdentity_724 (n : ℕ) :
 
 open scoped Classical in
 private lemma toFinsetFilterEq_2 (σ : Gal(L/K)) (n B : ℕ) (hB : n ≤ B) :
-    (idealAbsNorm_5 σ n : ℝ) = (((InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) B).toFinset.filter
+    (idealAbsNorm_5 σ n : ℝ) = (((DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) B).toFinset.filter
       (fun v => v ∈ heightOneSpectrum_4 σ ∧ Ideal.absNorm v.asIdeal = n)).card : ℝ) := by
   unfold idealAbsNorm_5
   rw [← Set.ncard_coe_finset]
@@ -131,7 +131,7 @@ theorem logBound_287 (σ : Gal(L/K)) (n : ℕ) :
   · exact le_rfl
 
 theorem iccIdentitySumIdentityLe (σ : Gal(L/K)) (n : ℕ) :
-    heightOneSpectrumIcc_4 σ n ≤ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n := by
+    heightOneSpectrumIcc_4 σ n ≤ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n := by
   classical
   rw [iccIdentity_13, sumIdentity_724]
   refine Finset.sum_le_sum fun v _ => Finset.sum_le_sum fun k _ => ?_
@@ -145,7 +145,7 @@ theorem cardLeFinrank_15 (σ : Gal(L/K)) (n : ℕ) :
     (Nat.card Gal(L/K) : ℝ) * heightOneSpectrumIcc_4 σ n ≤
       Module.finrank ℚ L * ArithmeticFunction.vonMangoldt n := by
   have h1 := iccIdentitySumIdentityLe σ n
-  have h2 := InfinitePlaceIsDedekindDomainTheory.finrankBound_17 (K := K) n
+  have h2 := DedekindZetaLogDeriv.finrankBound_17 (K := K) n
   have hG : (Nat.card Gal(L/K) : ℝ) = Module.finrank K L := by
     rw [IsGalois.card_aut_eq_finrank]
   have hfr : (Module.finrank ℚ L : ℝ) = Module.finrank ℚ K * Module.finrank K L := by
@@ -173,7 +173,7 @@ private lemma idealIff_10 (v : HeightOneSpectrum (𝓞 K)) (x : ℝ) :
 theorem iicIdentity_2 (σ : Gal(L/K)) (x : ℝ) :
     (idealAbsNorm_3 (heightOneSpectrum_4 σ) x : ℝ) = ∑ n ∈ Finset.Iic ⌊x⌋₊, (idealAbsNorm_5 σ n : ℝ) := by
   classical
-  set S := (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) ⌊x⌋₊).toFinset.filter (fun v => v ∈ heightOneSpectrum_4 σ)
+  set S := (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) ⌊x⌋₊).toFinset.filter (fun v => v ∈ heightOneSpectrum_4 σ)
     with hS
   have hc : idealAbsNorm_3 (heightOneSpectrum_4 σ) x = S.card := by
     unfold idealAbsNorm_3

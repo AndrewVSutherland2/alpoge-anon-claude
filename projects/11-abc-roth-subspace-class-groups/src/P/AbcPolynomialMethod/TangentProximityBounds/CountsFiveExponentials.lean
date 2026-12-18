@@ -11,11 +11,11 @@ theorem computableFiveExponentialsConstant : Computable₂ fiveExponentialsConst
           4))))
     (ArithmeticCondition_3.primrecInProof.comp (Primrec.succ.comp Primrec.snd) (Primrec.const 6)))).to_comp
 
-theorem countingFieldsBoundsAllCountsWith_3 (submoduleLeSum : NumberFieldAbc.FinalStage.NumberFieldRelativeInequalityAt) :
+theorem countingFieldsBoundsAllCountsWith_3 (submoduleLeSum : NumberFieldAbc.FinalStage.ExplicitVanishingPolynomial) :
     CountingFieldsBounds.AllCountsWith towerConst :=
   countingFieldsBoundsAllCountsWith EffectiveFormSteps.monoAevalIff submoduleLeSum
 
-theorem countsFiveExponentials_2 (submoduleLeSum : NumberFieldAbc.FinalStage.NumberFieldRelativeInequalityAt) : CountsFiveExponentials :=
+theorem countsFiveExponentials_2 (submoduleLeSum : NumberFieldAbc.FinalStage.ExplicitVanishingPolynomial) : CountsFiveExponentials :=
   countsFiveExponentials (locInProof_2 EffectiveFormSteps.monoAevalIff) filterInProof_2 submoduleLeSum
 
 end ExplicitBounds.CountingFieldsBounds.TowerConstants

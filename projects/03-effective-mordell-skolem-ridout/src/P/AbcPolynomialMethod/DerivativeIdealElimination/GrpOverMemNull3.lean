@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialConditionCondition
+public import P.AbcPolynomialMethod.DerivativeIdealElimination.PairDep
 import P.AbcPolynomialMethod.DerivativeIdealElimination.GrpOver
 import P.AbcPolynomialMethod.DerivativeIdealElimination.NumberFieldEqOne
 
@@ -17,7 +17,7 @@ private theorem qMemDep_3 {ι : Type} {p : ℕ} [Fact p.Prime] {K : Type} [Field
     {γ γ' : ℝ} {P : idealMvPowerSeries K dep} (hP : P ∈ submoduleDep p dep K ω γ) (h : γ ≤ γ') : P ∈ submoduleDep p dep K ω γ' :=
   depIffSupport.2 fun a ha => (depIffSupport.1 hP a ha).trans h
 
-private def elimInr_52 (n : ℕ) (v : elimInr (arithmeticRoth_2 n)) : elimInr (fun _ : Fin 3 => n) := ⟨(Fin.castSucc v.1.1, v.1.2), v.2⟩
+private def elimInr_52 (n : ℕ) (v : elimInr (pairDep n)) : elimInr (fun _ : Fin 3 => n) := ⟨(Fin.castSucc v.1.1, v.1.2), v.2⟩
 
 private theorem injectiveElimInr_7 (n : ℕ) : Function.Injective (elimInr_52 n) := by
   rintro ⟨⟨i, j⟩, hvImpl⟩ ⟨⟨i', j'⟩, hw⟩ h
@@ -27,8 +27,8 @@ private theorem injectiveElimInr_7 (n : ℕ) : Function.Injective (elimInr_52 n)
   subst hi hj
   rfl
 
-private theorem submoduleDepMembership_35 {p : ℕ} [Fact p.Prime] {n : ℕ} {γ : ℝ} {P : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)}
-    (hP : P ∈ submoduleDep p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) 1 γ) :
+private theorem submoduleDepMembership_35 {p : ℕ} [Fact p.Prime] {n : ℕ} {γ : ℝ} {P : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)}
+    (hP : P ∈ submoduleDep p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1 γ) :
     subfieldInProof_59 p n P ∈ submoduleDep p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) 1 γ := by
   refine depIffSupport.2 fun a ha => ?_
   have hs : (subfieldInProof_59 p n P).support = Finset.image (Finsupp.mapDomain (elimInr_52 n)) P.support :=
@@ -49,10 +49,10 @@ private theorem depIdentity_4 {ι : Type} {p : ℕ} [Fact p.Prime] {K : Type} [F
   exact congrArg (· ^ p ^ (dep l - 1)) (FinsuppWeightTheory.aevalIdentityEqZero (p := p) (A := K) (⟨(l, 0), hl⟩ : elimInr dep))
 
 private theorem grpOverIdentity_35 {p : ℕ} [Fact p.Prime] {n : ℕ} (hn : 1 ≤ n) (g : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)) :
-    subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) g) =
+    subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) g) =
       grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (rename Fin.castSucc g) := by
   have hn0Impl : 0 < n := hn
-  have h : (subfieldInProof_59 p n).comp (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p)) =
+  have h : (subfieldInProof_59 p n).comp (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p)) =
       (grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p)).comp (rename Fin.castSucc) := by
     refine algHom_ext fun i => ?_
     rw [AlgHom.comp_apply, AlgHom.comp_apply, rename_X, depIdentity_4 i hn0Impl, depIdentity_4 (Fin.castSucc i) hn0Impl]
@@ -85,7 +85,7 @@ private theorem grpOverMemSubmoduleDep_18 {p : ℕ} [Fact p.Prime] {n : ℕ} (hn
   field_simp
 
 private theorem grpOverMemSubmoduleDep_19 {p : ℕ} [Fact p.Prime] {n : ℕ} (hn : 1 ≤ n) {g : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)}
-    {m : ℕ} (hg : g.totalDegree ≤ m) : grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) g ∈ submoduleDep p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) 1 m := by
+    {m : ℕ} (hg : g.totalDegree ≤ m) : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) g ∈ submoduleDep p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1 m := by
   rw [← sum_homogeneousComponent g, map_sum]
   refine Submodule.sum_mem _ fun i hi => pMemSubmoduleDep
     (grpOverMemSubmoduleDep (fun _ => hn) (homogeneousComponent_isHomogeneous i g)) ?_
@@ -112,16 +112,16 @@ private theorem submoduleBound_19 {p : ℕ} [Fact p.Prime] {K : Type} [Field K] 
   exact_mod_cast h
 
 theorem grpOverMemNull (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [Fact p.Prime] {n k K e H δ : ℕ} {c lam s γ₀ : ℝ}
-    {F : MvPolynomial (Fin 2) ℤ} {Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n)} {f : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)}
+    {F : MvPolynomial (Fin 2) ℤ} {Q : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n)} {f : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)}
     {τ : Fin 3 → ℝ} (hn : 1 ≤ n) (rEqZero : f ≠ 0) (hf : f.IsHomogeneous δ) (hδ : δ + K ≤ H) (hk : 5 * H + e ≤ k)
-    (hQ : Q ∈ submoduleDep_2 p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) 1 e) (valuationSubringInProof_116 : grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) f ∈ idealDep p c Q)
-    (h0 : ∀ I : ProjectiveVarietiesCondition (arithmeticRoth_2 n), asIdealEqP p 1 I ≤ c →
-      ∃ P ∈ null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ (arithmeticRoth_18 γ₀ (lam * (4 * H * (1 + s)))) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ arithmeticRoth_34 K (3 * H) j f) 1,
-        subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) - P ∈
+    (hQ : Q ∈ submoduleDep_2 p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1 e) (valuationSubringInProof_116 : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) f ∈ idealDep p c Q)
+    (h0 : ∀ I : ProjectiveVarietiesCondition (pairDep n), asIdealEqP p 1 I ≤ c →
+      ∃ P ∈ null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ (gammaSeq γ₀ (lam * (4 * H * (1 + s)))) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ factorExponents K (3 * H) j f) 1,
+        subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) - P ∈
           submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (K + e) (subfieldInProof_73 p n F) * submoduleDep p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) 1 (K + e))
     (inlInProof_57 : τ 0 ≤ (1 + s) * lam) (hτ1 : τ 1 ≤ (1 + s) * lam) :
     grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X 0 * X 1) ^ (2 * H) ∈
-      null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ (arithmeticRoth_18 γ₀ (lam * (4 * H * (1 + s)))) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ arithmeticRoth_34 K (3 * H) j f) 2 := by
+      null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ (gammaSeq γ₀ (lam * (4 * H * (1 + s)))) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ factorExponents K (3 * H) j f) 2 := by
   have hValueEqZero_15 : (5 * H + e : ℝ) ≤ k := by exact_mod_cast hk
   have hH : (0 : ℝ) ≤ H := Nat.cast_nonneg H
   have he : (0 : ℝ) ≤ e := Nat.cast_nonneg e
@@ -130,21 +130,21 @@ theorem grpOverMemNull (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [F
     rw [map_mul]
     exact powMemDep_2 (mulMemDep_3 (grpOverMemSubmoduleDep_18 hn ω 0) (grpOverMemSubmoduleDep_18 hn ω 1)) _
   have core : ∀ a : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p), a.totalDegree ≤ 4 * H →
-      subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (a * (X 1 ^ (H - δ) * f))) ∈
+      subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (a * (X 1 ^ (H - δ) * f))) ∈
         (submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) ⊔
-          null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ (arithmeticRoth_18 γ₀ (lam * (4 * H * (1 + s)))) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ arithmeticRoth_34 K (3 * H) j f) 1) *
+          null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ (gammaSeq γ₀ (lam * (4 * H * (1 + s)))) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ factorExponents K (3 * H) j f) 1) *
           submoduleDep p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
     intro a ha
-    have hfe : grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) f ∈ submoduleDep_2 p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) 1 δ :=
+    have hfe : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) f ∈ submoduleDep_2 p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) 1 δ :=
       grpOverMemSubmoduleDep (fun _ => hn) hf
     have hspanImpl := rMemSubmodule hQ hfe valuationSubringInProof_116
-    set c₀ := grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1 ^ (H - δ) * a) with hc₀
-    have heq : grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (a * (X 1 ^ (H - δ) * f)) = c₀ * grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) f := by
+    set c₀ := grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1 ^ (H - δ) * a) with hc₀
+    have heq : grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (a * (X 1 ^ (H - δ) * f)) = c₀ * grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) f := by
       rw [hc₀, ← map_mul]
       congr 1
       ring
     rw [heq]
-    generalize grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) f = B at hspanImpl ⊢
+    generalize grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) f = B at hspanImpl ⊢
     induction hspanImpl using Submodule.span_induction with
     | zero => rw [mul_zero c₀, map_zero (subfieldInProof_59 p n)]; exact Submodule.zero_mem _
     | add x y _ _ hx hy => rw [mul_add c₀ x y, map_add (subfieldInProof_59 p n)]; exact Submodule.add_mem _ hx hy
@@ -152,13 +152,13 @@ theorem grpOverMemNull (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [F
     | mem x hx =>
       obtain ⟨I, hI, A, hA, rfl⟩ := hx
       obtain ⟨P, hP, hR⟩ := h0 I hI
-      set C := subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1 ^ (H - δ - K) * a) * A) with hC
+      set C := subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1 ^ (H - δ - K) * a) * A) with hC
       have hpowImpl : (X 1 : MvPolynomial (Fin 2) (ResidueGeometry.PrimeFieldClosure p)) ^ (H - δ) = X 1 ^ K * X 1 ^ (H - δ - K) := by
         rw [← pow_add]
         congr 1
         omega
       have hsplit : subfieldInProof_59 p n (c₀ * (D p (ResidueGeometry.PrimeFieldClosure p) I Q * A)) =
-          subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) * C := by
+          subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q) * C := by
         rw [hC, ← map_mul (subfieldInProof_59 p n), hc₀, hpowImpl]
         congr 1
         simp only [map_mul, map_pow]
@@ -168,7 +168,7 @@ theorem grpOverMemNull (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [F
         · exact (totalDegree_mul _ _).trans (add_le_add (totalDegree_X_pow _ _).le ha)
         · rw [← Nat.cast_add]
           exact Nat.cast_le.2 (by omega)
-      rw [hsplit, ← sub_add_cancel (subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q)) P,
+      rw [hsplit, ← sub_add_cancel (subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ K * D p (ResidueGeometry.PrimeFieldClosure p) I Q)) P,
         add_mul _ P C]
       refine Submodule.add_mem _ ?_ ?_
       · have h1 := mulMemSubmoduleDep_6 hR connectedComponentInInProof_2
@@ -188,22 +188,22 @@ theorem grpOverMemNull (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [F
       grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X 0 * X 1) ^ (2 * H) ∈
         (Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X (Fin.castSucc w)) ^ (3 * H)} ⊔
           submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) ⊔
-          null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ (arithmeticRoth_18 γ₀ (lam * (4 * H * (1 + s)))) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ arithmeticRoth_34 K (3 * H) j f) 1) *
+          null p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_73 p n F) τ (gammaSeq γ₀ (lam * (4 * H * (1 + s)))) (fun j f => grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 j f)) ^ factorExponents K (3 * H) j f) 1) *
           submoduleDep p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
     intro w a b ha hb hw
     have hE : grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X 0 * X 1) ^ (2 * H) =
-        subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (a * (X 1 ^ (H - δ) * f))) +
+        subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (a * (X 1 ^ (H - δ) * f))) +
           grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X (Fin.castSucc w)) ^ (3 * H) *
-            subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) b) := by
+            subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) b) := by
       have e1 : grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X 0 * X 1) ^ (2 * H) =
-          subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) ((X 0 * X 1) ^ (2 * H))) := by
+          subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) ((X 0 * X 1) ^ (2 * H))) := by
         rw [grpOverIdentity_35 hn]
         simp
-      have e2 : subfieldInProof_59 p n (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p) (X w ^ (3 * H))) =
+      have e2 : subfieldInProof_59 p n (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p) (X w ^ (3 * H))) =
           grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X (Fin.castSucc w)) ^ (3 * H) := by
         rw [grpOverIdentity_35 hn]
         simp
-      rw [e1, hw, map_add, map_add, map_mul (grpOver p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p)) b, map_mul (subfieldInProof_59 p n), e2]
+      rw [e1, hw, map_add, map_add, map_mul (grpOver p (pairDep n) (ResidueGeometry.PrimeFieldClosure p)) b, map_mul (subfieldInProof_59 p n), e2]
       ring
     rw [hE]
     refine Submodule.add_mem _ (mulBoundInProof_98 (sup_le_sup_right le_sup_right _) le_rfl (core a ha)) ?_
@@ -223,7 +223,7 @@ theorem grpOverMemNull (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [F
   · refine (Submodule.mem_iInf _).2 (Fin.forall_fin_two.2 ⟨?_, ?_⟩)
     · have h := place 0 a' b' ha' hb' hab'
       have hU : grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 1 0)) ^
-          arithmeticRoth_34 K (3 * H) 1 0 = grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X (Fin.castSucc 0)) ^ (3 * H) := by
+          factorExponents K (3 * H) 1 0 = grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X (Fin.castSucc 0)) ^ (3 * H) := by
         show grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (MvPolynomial.map (Int.castRingHom _) (X 0)) ^ (3 * H) = _
         rw [map_X]
         rfl
@@ -231,7 +231,7 @@ theorem grpOverMemNull (hB : MvPolynomialIsHomogeneousCondition_32) {p : ℕ} [F
       exact h
     · have h := place 1 a b ha hb hab
       have hU : grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_170 1 1)) ^
-          arithmeticRoth_34 K (3 * H) 1 1 = grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X (Fin.castSucc 1)) ^ (3 * H) := by
+          factorExponents K (3 * H) 1 1 = grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (X (Fin.castSucc 1)) ^ (3 * H) := by
         show grpOver p (fun _ : Fin 3 => n) (ResidueGeometry.PrimeFieldClosure p) (MvPolynomial.map (Int.castRingHom _) (X 1)) ^ (3 * H) = _
         rw [map_X]
         rfl

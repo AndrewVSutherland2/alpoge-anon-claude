@@ -157,7 +157,7 @@ private lemma valueNeZero_408 {g M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin
     simp [hRealEqTrue]
   exact one_ne_zero (honeImpl.symm.trans hzeroImpl)
 
-public theorem ringHomMemKer : MatrixSiegelCondition_34 := by
+public theorem ringHomMemKer : ThetaZeroNotMemRelationIdeal := by
   intro g M hM L _ i τ hτ hX
   rw [idealMvPolynomial_3, RingHom.mem_ker, MvPolynomial.eval₂Hom_X'] at hX
   obtain ⟨x, hx⟩ := valueNeZero_408 hM hτ

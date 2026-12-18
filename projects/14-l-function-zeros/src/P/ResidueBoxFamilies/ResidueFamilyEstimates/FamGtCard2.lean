@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.RestrictGtCard
 
 @[expose] public section

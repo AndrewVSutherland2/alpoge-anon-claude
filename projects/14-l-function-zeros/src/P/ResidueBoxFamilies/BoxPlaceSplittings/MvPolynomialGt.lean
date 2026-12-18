@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.MvPolynomialZMod
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.PowIdentityLogBoundLe
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
@@ -80,7 +80,7 @@ theorem mvPolynomialGt_24 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
     (h : Le (fun b c => mvPolynomialInProof_92 e 0 (fun π => -((a : ℤ) * q (e.up π) * e.boxInProof_9 a wi c π))
         ((Equiv.ofBijective _ (bijectiveInProof_2 e fixInProof_2 wi)).symm (zMod_2 (e.ex a wi b) (e.ex a wi c))))
       (famBox_6 e fixInProof_2 (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)) y δ) :
-    Le (fun b c => mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c))
+    Le (fun b c => mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c))
       (famBox_6 e fixInProof_2 (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)) y
       (δ + ResidueFamilyEstimates.oneInProof sc 2 * Real.sqrt (Fintype.card σ)) := by
   classical
@@ -97,11 +97,11 @@ theorem mvPolynomialGt_24 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
   have hM : distLeAdd (famBox_6 e fixInProof_2 (fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (fun π => (famZMod_32 π).toNeZeroSubmoduleZModDigitsData.toFamImpl)) sc.T
       (Fintype.card Pl * (8 + 8) + Fintype.card rInProof_4 * 8)
       (Fintype.card Pl * (ResidueFamilyEstimates.oneInProof sc 1 + ResidueFamilyEstimates.oneInProof sc 1) + Fintype.card rInProof_4 * ResidueFamilyEstimates.oneInProof sc 1) :=
-    hXDist_2 (cardInProof_101 _ fun π => hXDist_2 (comapSubmodule_4 _ (logInProof_102 hT (logMatrix _) (J' (e.up π))))
-        (comapSubmodule_4 _ (logInProof_102 hT (hLogLePow_11 _) (famZMod_32 π))))
-      (cardInProof_101 _ fun i => comapSubmodule_4 _ (logInProof_102 hT (logMatrix _) (J' (e (Sum.inr i)))))
+    hXDist_2 (cardInProof_101 _ fun π => hXDist_2 (distLeAdd_comap _ (logInProof_102 hT (logMatrix _) (J' (e.up π))))
+        (distLeAdd_comap _ (logInProof_102 hT (hLogLePow_11 _) (famZMod_32 π))))
+      (cardInProof_101 _ fun i => distLeAdd_comap _ (logInProof_102 hT (logMatrix _) (J' (e (Sum.inr i)))))
   have hagreeImpl : ∀ (b : Box (e.matrixInProof_10 a Q)) (c : Box (e.matrixInProof_10 a q)), (∀ π, e.boxInProof_2 a b π + e.boxInProof_2 a c π < Q (e.lo π)) →
-      mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c) =
+      mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c) =
         mvPolynomialInProof_92 e 0 (fun π => -((a : ℤ) * q (e.up π) * e.boxInProof_9 a wi c π))
           ((Equiv.ofBijective _ (bijectiveInProof_2 e fixInProof_2 wi)).symm (zMod_2 (e.ex a wi b) (e.ex a wi c))) := by
     intro b c hno
@@ -193,7 +193,7 @@ theorem mvPolynomialGt_24 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
       _ ≤ (y ^ 88)⁻¹ * 1 := by gcongr; exact inv_le_one_of_one_le₀ hy1
       _ = (y ^ 88)⁻¹ := mul_one _
   have hτ1 : (y⁻¹) ^ 88 ≤ 1 := pow_le_one₀ (inv_nonneg.2 hy0.le) (inv_le_one_of_one_le₀ hy1)
-  refine actInProof (actInProof_9 (act' := fun b c => mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c)) (τ := (y⁻¹) ^ 88)
+  refine actInProof (actInProof_9 (act' := fun b c => mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c)) (τ := (y⁻¹) ^ 88)
     h (fun c => bijectiveGtMvPolynomial e c) (by positivity) hτ1 ?_ hM) ?_
   · calc _ ≤ ((Finset.univ.biUnion fun π : Pl => (Finset.univ.filter fun b : Box (e.matrixInProof_10 a Q) =>
             Q (e.lo π) < e.boxInProof_2 a b π + q (e.lo π)) ×ˢ (Finset.univ : Finset (Box (e.matrixInProof_10 a q)))).card : ℝ) := by

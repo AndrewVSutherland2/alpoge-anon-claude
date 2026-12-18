@@ -16,7 +16,7 @@ def ReducedBaseCondition (F : MvPowerSeries (Fin g) L) : Prop := ∀ α, v (MvPo
 
 variable {v q}
 
-theorem MvPowerSeriesCoeffCondition.isomorphicImpl {F : MvPowerSeries (Fin g) L} {a b : ℤᵐ⁰} (ha : MvPowerSeriesCoeffCondition v F a)
+theorem MvPowerSeriesCoeffCondition.unique {F : MvPowerSeries (Fin g) L} {a b : ℤᵐ⁰} (ha : MvPowerSeriesCoeffCondition v F a)
     (hb : MvPowerSeriesCoeffCondition v F b) : a = b := by
   obtain ⟨α, hα⟩ := ha.2
   obtain ⟨β, hβ⟩ := hb.2
@@ -87,7 +87,7 @@ theorem MvPowerSeriesCoeffCondition.hrankHsuppEqA {F : MvPowerSeries (Fin g) L} 
     hrankHsupp v F = a := by
   have h : ∃ a, MvPowerSeriesCoeffCondition v F a := ⟨a, ha⟩
   rw [hrankHsupp, dif_pos h]
-  exact h.choose_spec.isomorphicImpl ha
+  exact h.choose_spec.unique ha
 
 theorem hrankHsupp_2 (hq : q < 1) {F : MvPowerSeries (Fin g) L} (hF : ReducedBaseCondition v q F) :
     MvPowerSeriesCoeffCondition v F (hrankHsupp v F) := by

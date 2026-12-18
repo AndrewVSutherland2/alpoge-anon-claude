@@ -3,7 +3,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.SumProductDefinableOn
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+namespace ArithmeticProofFramework.DyadicCycleBound.KeyRanks
 open Finset hPowIdentity_7 Classical
 open W (F)
 open Comp (CompCondition normedFieldEqNorm valuationLeOne kIdentity powStrictBound injectiveInProof sumIdentity)
@@ -252,4 +252,4 @@ lemma algebraMapIdentity_69 (k : J → ℕ) {e : J × Bool → ℕ} {W : ℕ} (h
     simpa using this.symm
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+end ArithmeticProofFramework.DyadicCycleBound.KeyRanks

@@ -121,7 +121,7 @@ theorem IsAdmissibleTendstoCondition.distIdentity_11 {x x' : PartitionPath Mixed
     dist (F x) (F x') = dist (P.F x) (P.F x') := by
   obtain ⟨p, q, s, hd, law⟩ := hl.distEqPow_6 h𝒰 hW r hx hx'
   rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, hd, L2Filtration.dist_sq_eq_integral_sq_sub, law, integralEqPow]
-theorem IsAdmissibleTendstoCondition.subEqSubmoduleSystem (x x' : PartitionPath MixedAlphabetIndex) (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration) : ∃ p q r, ∀ a b,
+theorem IsAdmissibleTendstoCondition.exists_rank_inf_bivariateGaussianTail (x x' : PartitionPath MixedAlphabetIndex) (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration) : ∃ p q r, ∀ a b,
     FiniteMassSubmoduleSystem.rank (M := M) ((F x).step a ⊓ (F x').step b) = bivariateGaussianTail p q r a b := by
   obtain ⟨p, q, s, -, law⟩ := hl.distEqPow_6 h𝒰 hW r hx hx'
   exact ⟨p, q, s, fun a b => by rw [← realIdentity_2, ← law, L2Filtration.jointRankMeasure_Ici_prod_Ici]; rfl⟩

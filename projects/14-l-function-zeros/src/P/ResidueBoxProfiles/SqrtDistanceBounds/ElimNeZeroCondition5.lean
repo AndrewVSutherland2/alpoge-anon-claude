@@ -72,12 +72,12 @@ theorem ofApplySubmodule {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     unfold setoidInProof
     rw [submoduleIdentity_243]
     have h1 := ShiftedCoefficientFamilies.submoduleBound_13 (q' := fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9) (some (onePointZMod_3 v)) (2 * r : ℝ≥0)
-      (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) P)
+      (FamImpl.smul (interpDenominator β r : ℝ≥0) P)
     rw [submoduleIdentity_243] at h1
-    by_cases hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) = 0
+    by_cases hρ : (interpDenominator β r : ℝ≥0) = 0
     · rw [hρ, inv_zero, NNReal.coe_zero, zero_mul]
       exact submoduleNonneg_7 _
-    · calc ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) * submoduleInProof_46 _ ≤ ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) * ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) * submoduleInProof_46 P) :=
+    · calc ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * submoduleInProof_46 _ ≤ ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * ((interpDenominator β r : ℝ≥0) * submoduleInProof_46 P) :=
             mul_le_mul_of_nonneg_left h1 (NNReal.coe_nonneg _)
         _ = submoduleInProof_46 P := by
             rw [← mul_assoc, NNReal.coe_inv, inv_mul_cancel₀ (by exact_mod_cast hρ), one_mul]

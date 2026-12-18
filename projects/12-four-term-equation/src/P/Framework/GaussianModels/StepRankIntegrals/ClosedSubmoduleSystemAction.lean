@@ -148,7 +148,7 @@ theorem subEqApp (T : ClosedSubmoduleSystem) {A : Type} (U : A → T.Sub Unit) (
     have h₂ := (c g).diteEqLeft h₁.right
     have h := hSSub g g⁻¹ h₁ h₂
     rw [mul_inv_cancel] at h
-    exact ⟨_, (c 1).isomorphicImpl h (hSubInProof_4 hS') ▸ h₂⟩
+    exact ⟨_, (c 1).right_unique h (hSubInProof_4 hS') ▸ h₂⟩
   exact ⟨{
     app := fun g => (c g).eNNRealIdentity
     mem := fun g _ _ _ hS => ((c g).diteEqLeft hS).right

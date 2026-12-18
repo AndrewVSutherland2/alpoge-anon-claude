@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.PowerSeriesMvPowerSeries
-import P.PadicFrobeniusMethod.WeightSupportedMatrices.TruncTotalCoeffTruncTotal
+import P.PadicFrobeniusMethod.WeightSupportedMatrices.ComplexMvPowerSeries
 import P.PadicFrobeniusMethod.WeightSupportedMatrices.MvPolynomialPolynomial
 
 set_option autoImplicit false
@@ -9,7 +9,7 @@ open MvPowerSeries PureShimura.PadicFrobenius PureShimura.PadicFrobenius.MvPower
 open Filter hiding mk
 
 variable {D : Dt} {addSubgroupLam : D.BaseBaseIsAlgebraicYData} {s : submoduleInProof_7} {K : IntermediateField ℚ ℂ} {N k : ℕ} {g : matrixInProof_3.DomIsDomainIsUnitSubringData addSubgroupLam s.s K N} {σ τ : Type} [Fintype σ]
-  [Fintype τ] {ψ ψ' : g.R →+* SubmoduleSystemMatrixCondition σ} {Y Y' G : FlipCondition s.s.N (SubmoduleSystemMatrixCondition σ)}
+  [Fintype τ] {ψ ψ' : g.R →+* ComplexMvPowerSeries σ} {Y Y' G : FlipCondition s.s.N (ComplexMvPowerSeries σ)}
 theorem valuationLtOne {B : Type} [CommRing B] (j : ℂ →+* B) : TwoFamGenSymData s.H s.μ B :=
   TwoFamGenSymData.map (A := ℚ) ⟨s.hH.1.isKillingDistinct.isUnit, by norm_num, fun i => by
     have := s.hH.2.2 i; have := (s.s.w i).2; rw [abs_le]; omega⟩ (j.comp (algebraMap ℚ ℂ))
@@ -25,11 +25,11 @@ end
 theorem subMemMatrix (h : Y.map constantCoeff = Y'.map constantCoeff) : Y - Y' ∈ (idealMvPowerSeries_5 σ ℂ).matrix _ := fun i j =>
   constantCoeffIff.2 ((map_sub _ _ _).trans (sub_eq_zero.2 (congrFun₂ h i j)))
 omit [Fintype σ] in
-theorem constantCoeffEqOne_2 : (1 : FlipCondition s.s.N (SubmoduleSystemMatrixCondition σ)).map constantCoeff = 1 := Matrix.map_one _ (map_zero _) (map_one _)
+theorem constantCoeffEqOne_2 : (1 : FlipCondition s.s.N (ComplexMvPowerSeries σ)).map constantCoeff = 1 := Matrix.map_one _ (map_zero _) (map_one _)
 variable (g) in
-def submoduleMvPowerSeries (δ : Derivation ℂ (SubmoduleSystemMatrixCondition σ) (SubmoduleSystemMatrixCondition σ)) (ψ : g.R →+* SubmoduleSystemMatrixCondition σ) (Y : FlipCondition s.s.N (SubmoduleSystemMatrixCondition σ)) : Prop :=
+def submoduleMvPowerSeries (δ : Derivation ℂ (ComplexMvPowerSeries σ) (ComplexMvPowerSeries σ)) (ψ : g.R →+* ComplexMvPowerSeries σ) (Y : FlipCondition s.s.N (ComplexMvPowerSeries σ)) : Prop :=
   Y.map δ = ad s.H.L _ (∑ j, δ (ψ (g.t j)) • fun c => ψ (g.A j c)) * Y
-theorem pderivMatrix (h : ∀ i, submoduleMvPowerSeries g (pderiv i) ψ Y) {η : SubmoduleSystemMatrixCondition σ →+* SubmoduleSystemMatrixCondition τ} (l : ConstantCoeffRingHomCondition η) (δ : Derivation ℂ (SubmoduleSystemMatrixCondition τ) (SubmoduleSystemMatrixCondition τ)) :
+theorem pderivMatrix (h : ∀ i, submoduleMvPowerSeries g (pderiv i) ψ Y) {η : ComplexMvPowerSeries σ →+* ComplexMvPowerSeries τ} (l : ConstantCoeffRingHomCondition η) (δ : Derivation ℂ (ComplexMvPowerSeries τ) (ComplexMvPowerSeries τ)) :
     submoduleMvPowerSeries g δ (η.comp ψ) (Y.map η) := by
   have : (Y.map η).map δ = ∑ i, δ (η (X i)) • (Y.map (pderiv i)).map η := Matrix.ext fun a b => by
     rw [Matrix.sum_apply]; exact l.differentialEqAevalAeval δ _
@@ -39,7 +39,7 @@ theorem pderivMatrix (h : ∀ i, submoduleMvPowerSeries g (pderiv i) ψ Y) {η :
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, RingHom.comp_apply, Function.comp_apply, map_sum, map_mul,
     fun j => l.differentialEqAevalAeval δ (ψ (g.t j)), Finset.mul_sum, Finset.sum_mul, mul_assoc]
   exact Finset.sum_comm
-theorem pderivMatrixXIdentity (h : ∀ i, submoduleMvPowerSeries g (pderiv i) ψ Y) (δ : Derivation ℂ (SubmoduleSystemMatrixCondition σ) (SubmoduleSystemMatrixCondition σ)) : submoduleMvPowerSeries g δ ψ Y :=
+theorem pderivMatrixXIdentity (h : ∀ i, submoduleMvPowerSeries g (pderiv i) ψ Y) (δ : Derivation ℂ (ComplexMvPowerSeries σ) (ComplexMvPowerSeries σ)) : submoduleMvPowerSeries g δ ψ Y :=
   pderivMatrix h (η := .id _) ⟨fun _ => rfl, fun _ => rfl⟩ δ
 theorem subMemPow_2 (o : ∀ a, ψ (g.o a) = ψ' (g.o a)) (h : ∀ r, ψ r - ψ' r ∈ idealMvPowerSeries_5 σ ℂ) (t : ∀ j, ψ (g.t j) - ψ' (g.t j) ∈ idealMvPowerSeries_5 σ ℂ ^ k) (r) :
     ψ r - ψ' r ∈ idealMvPowerSeries_5 σ ℂ ^ k :=
@@ -53,20 +53,20 @@ theorem integralBoundEqMin (mvPolynomialInProof : k ≠ 0) (h : ∀ r, ψ r - ψ
   have b : ∀ c, (∑ j, evalEqCons σ (ψ' (g.t j)) • fun c => ψ' (g.A j c)) c ∈ idealMvPowerSeries_5 σ ℂ := fun c => by
     rw [Finset.sum_apply]; exact sum_mem fun j _ => Ideal.mul_mem_right _ _ (pderivIdentitySumMemMem _)
   have c : ∀ c, ((∑ j, evalEqCons σ (ψ (g.t j)) • fun c => ψ (g.A j c)) - (∑ j, evalEqCons σ (ψ' (g.t j)) • fun c => ψ' (g.A j c)) -
-      (k : SubmoduleSystemMatrixCondition σ) • ∑ j, (ψ (g.t j) - ψ' (g.t j)) • fun c => ψ (g.A j c)) c ∈ idealMvPowerSeries_5 σ ℂ ^ (k + 1) := fun c => by
+      (k : ComplexMvPowerSeries σ) • ∑ j, (ψ (g.t j) - ψ' (g.t j)) • fun c => ψ (g.A j c)) c ∈ idealMvPowerSeries_5 σ ℂ ^ (k + 1) := fun c => by
     simp only [Finset.smul_sum, ← Finset.sum_sub_distrib, Finset.sum_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     refine sum_mem fun j _ => (congrArg (· ∈ _) ?_).mp (add_mem (Ideal.mul_mem_right (ψ (g.A j c)) _ (mulMemPow_3 (h (g.t j))))
       (powMemO_2 (pderivIdentitySumMemMem (ψ' (g.t j))) (h (g.A j c))))
     rw [map_sub]; ring
-  have d : (Y - Y').map (evalEqCons σ) - (k : SubmoduleSystemMatrixCondition σ) • (Y - Y') ∈ (idealMvPowerSeries_5 σ ℂ ^ (k + 1)).matrix _ := fun i j => mulMemPow_3 (y i j)
+  have d : (Y - Y').map (evalEqCons σ) - (k : ComplexMvPowerSeries σ) • (Y - Y') ∈ (idealMvPowerSeries_5 σ ℂ ^ (k + 1)).matrix _ := fun i j => mulMemPow_3 (y i j)
   have a' := mulMemMatrix_2 (matrixMembership_25 a) (subMemMatrix (y1Impl.trans constantCoeffEqOne_2.symm))
   have b' := mulMemMatrix_2 (matrixMembership_25 b) y
   have c' := mulMemMatrix_2 (I' := ⊤) (Q := Y) (matrixMembership_25 c) fun _ _ => trivial
   rw [← pow_succ] at a'; rw [← pow_succ'] at b'; rw [Ideal.mul_top, subIdentity, subIdentity, matrixMapSmulEq] at c'
   rw [Matrix.map_sub _ (map_sub _), e, e'] at d
   intro i j
-  refine (Ideal.unit_mul_mem_iff_mem _ (map_natCast (C : ℂ →+* SubmoduleSystemMatrixCondition σ) k ▸ (Nat.cast_ne_zero.2 mvPolynomialInProof).isUnit.map C)).1
-    ((congrArg (· ∈ _) ?_).mp (add_mem (sub_mem (add_mem (b' i j) (c' i j)) (d i j)) (Ideal.mul_mem_left _ (k : SubmoduleSystemMatrixCondition σ) (a' i j))))
+  refine (Ideal.unit_mul_mem_iff_mem _ (map_natCast (C : ℂ →+* ComplexMvPowerSeries σ) k ▸ (Nat.cast_ne_zero.2 mvPolynomialInProof).isUnit.map C)).1
+    ((congrArg (· ∈ _) ?_).mp (add_mem (sub_mem (add_mem (b' i j) (c' i j)) (d i j)) (Ideal.mul_mem_left _ (k : ComplexMvPowerSeries σ) (a' i j))))
   simp only [mul_sub, sub_mul, smul_mul_assoc, mul_one, Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul]; ring
 theorem polynomialIdentity_2 (mvPolynomialInProof : k ≠ 0) (o : ∀ a, ψ (g.o a) = ψ' (g.o a)) (h : ∀ r, ψ r - ψ' r ∈ idealMvPowerSeries_5 σ ℂ ^ k) (y1Impl : Y.map constantCoeff = 1)
     (y : Y - Y' ∈ (idealMvPowerSeries_5 σ ℂ ^ k).matrix _) (e : submoduleMvPowerSeries g (evalEqCons σ) ψ Y) (e' : submoduleMvPowerSeries g (evalEqCons σ) ψ' Y')
@@ -95,7 +95,7 @@ theorem toPIdentity (o : ∀ a, ψ (g.o a) = ψ' (g.o a)) (h : ∀ r, constantCo
         sub_zero] at this
   exact RingHom.ext fun r => sub_eq_zero.1 (isHausdorff tendstoGtCompletion fun k => Ideal.pow_le_pow_right k.le_succ ((this k).1 r))
 omit [Fintype σ] in
-theorem constantCoeffEqOne_4 {W : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition σ)} (h : ∀ i, constantCoeff (W i) = 0) : (ex s.H W).map constantCoeff = 1 := by
+theorem constantCoeffEqOne_4 {W : MatrixMvPolynomialCondition s.s.N (ComplexMvPowerSeries σ)} (h : ∀ i, constantCoeff (W i) = 0) : (ex s.H W).map constantCoeff = 1 := by
   rw [(valuationLtOne (s := s) C).expIdentity_6, show constantCoeff ∘ W = 0 from funext h]; simp [ex, valueEqZero]
 theorem toPIdentityMapMul : SubmoduleMatrixCondition_12 := fun _ _ _ _ _ _ _ _ _ h o ⟨_, y, f, e⟩ ⟨_, y', f', e'⟩ =>
   toPIdentity (σ := Unit) o h y y' (pderivMatrixXIdentity (fun _ => e) _) (pderivMatrixXIdentity (fun _ => e') _)

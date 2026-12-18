@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.FinrankDim2
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.MatrixDetApply
-import P.AbcPolynomialMethod.SubspaceTheoremHeights.ArithmeticRoth
+import P.AbcPolynomialMethod.SubspaceTheoremHeights.SubspaceTheoremHyperplaneForm
 section
 
 noncomputable section

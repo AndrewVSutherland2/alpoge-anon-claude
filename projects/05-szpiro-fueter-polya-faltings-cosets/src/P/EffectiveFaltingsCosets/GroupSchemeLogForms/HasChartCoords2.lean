@@ -30,19 +30,19 @@ variable (D : E.ModelDerivationCondition) {n : ℕ} {ρ' : Fin n → MvPolynomia
 def HasChartCoords {R : Type} [CommRing R] [Algebra k R] (P : E.Pt R) (c : Fin (cardCardCarrier r t + 1))
     (y : Fin (cardCardCarrier r t + 1) → R) : Prop :=
   (IndexCondition r t c ∨ Subsingleton R) ∧ ∃ (x : Fin (r + 1) → R) (u : Fin t → Rˣ) (h : T.HasChartCoords (E.proj P) (index r t c).1 x),
-    P = D.sec (index r t c).1 R ⟨x, T.relativeInequalityAtIff h⟩ + E.submoduleLeSum (.ofMul u) ∧ y = D.imLmEqReLm (index r t c).1 x u
+    P = D.sec (index r t c).1 R ⟨x, T.eq_one_and_aeval_eq_zero h⟩ + E.submoduleLeSum (.ofMul u) ∧ y = D.imLmEqReLm (index r t c).1 x u
 
 private theorem secIdentity_4 {R : Type} [CommRing R] [Algebra k R] {P : E.Pt R} {b : Fin (r + 1)}
     {x : Fin (r + 1) → R} (h : T.HasChartCoords (E.proj P) b x) :
-    ∃ u : Fin t → Rˣ, P = D.sec b R ⟨x, T.relativeInequalityAtIff h⟩ + E.submoduleLeSum (.ofMul u) := by
-  have h0 : E.proj (P - D.sec b R ⟨x, T.relativeInequalityAtIff h⟩) = 0 := by
-    rw [map_sub, T.ext (D.relativeInequalityAtProj b R ⟨x, T.relativeInequalityAtIff h⟩) h, sub_self]
+    ∃ u : Fin t → Rˣ, P = D.sec b R ⟨x, T.eq_one_and_aeval_eq_zero h⟩ + E.submoduleLeSum (.ofMul u) := by
+  have h0 : E.proj (P - D.sec b R ⟨x, T.eq_one_and_aeval_eq_zero h⟩) = 0 := by
+    rw [map_sub, T.ext (D.hasChartCoords_proj_sec b R ⟨x, T.eq_one_and_aeval_eq_zero h⟩) h, sub_self]
   obtain ⟨u, hu⟩ := (E.exact _).1 h0
   exact ⟨Additive.toMul u, by rw [ofMul_toMul, hu]; abel⟩
 
-private theorem relativeInequalityAt_35 {R : Type} [CommRing R] [Algebra k R] {P : E.Pt R} {c : Fin (cardCardCarrier r t + 1)}
+private theorem hasChartCoords_of_eq_sec {R : Type} [CommRing R] [Algebra k R] {P : E.Pt R} {c : Fin (cardCardCarrier r t + 1)}
     {b : Fin (r + 1)} {x : Fin (r + 1) → R} {u : Fin t → Rˣ} (hc : IndexCondition r t c ∨ Subsingleton R)
-    (hb : (index r t c).1 = b) (h : T.HasChartCoords (E.proj P) b x) (hP : P = D.sec b R ⟨x, T.relativeInequalityAtIff h⟩ + E.submoduleLeSum (.ofMul u)) :
+    (hb : (index r t c).1 = b) (h : T.HasChartCoords (E.proj P) b x) (hP : P = D.sec b R ⟨x, T.eq_one_and_aeval_eq_zero h⟩ + E.submoduleLeSum (.ofMul u)) :
     D.HasChartCoords P c (D.imLmEqReLm b x u) := by
   subst hb
   exact ⟨hc, x, u, h, hP, rfl⟩
@@ -50,18 +50,18 @@ private theorem relativeInequalityAt_35 {R : Type} [CommRing R] [Algebra k R] {P
 private theorem indexIdentity_14 {R : Type} [CommRing R] [Algebra k R] {Q : T.Pt R} {b : Fin (r + 1)}
     {x : Fin (r + 1) → R} (h : T.HasChartCoords Q b x) (u : Fin t → Rˣ) (l : Fin (r + 1)) :
     D.imLmEqReLm b x u ((index r t).symm (b, l, none)) = x l := by
-  simp only [imLmEqReLm, Equiv.apply_symm_apply, secEqOne, mul_one, D.relativeInequalityAt_5 b R Q x h]
+  simp only [imLmEqReLm, Equiv.apply_symm_apply, secEqOne, mul_one, D.aeval_H_self_eq_one b R Q x h]
 
 private theorem indexIdentity_16 {R : Type} [CommRing R] [Algebra k R] {Q : T.Pt R} {b : Fin (r + 1)}
     {x : Fin (r + 1) → R} (h : T.HasChartCoords Q b x) (u : Fin t → Rˣ) (j : Fin t) :
     D.imLmEqReLm b x u ((index r t).symm (b, b, some (j, true))) = u j := by
-  simp only [imLmEqReLm, Equiv.apply_symm_apply, D.relativeInequalityAt_5 b R Q x h, (T.relativeInequalityAtIff h).1, secInProof, one_mul]
+  simp only [imLmEqReLm, Equiv.apply_symm_apply, D.aeval_H_self_eq_one b R Q x h, (T.eq_one_and_aeval_eq_zero h).1, secInProof, one_mul]
 
 private theorem powIdentity_801 {R : Type} [CommRing R] [Algebra k R] {Q : T.Pt R} {b b' : Fin (r + 1)}
     {x x' : Fin (r + 1) → R} (hx : T.HasChartCoords Q b x) (hx' : T.HasChartCoords Q b' x') {u u' : Fin t → Rˣ}
-    (h : D.sec b R ⟨x, T.relativeInequalityAtIff hx⟩ + E.submoduleLeSum (.ofMul u) = D.sec b' R ⟨x', T.relativeInequalityAtIff hx'⟩ + E.submoduleLeSum (.ofMul u')) :
+    (h : D.sec b R ⟨x, T.eq_one_and_aeval_eq_zero hx⟩ + E.submoduleLeSum (.ofMul u) = D.sec b' R ⟨x', T.eq_one_and_aeval_eq_zero hx'⟩ + E.submoduleLeSum (.ofMul u')) :
     D.imLmEqReLm b x u = x b' ^ (D.N + 1) • D.imLmEqReLm b' x' u' := by
-  have hd : D.sec b R ⟨x, T.relativeInequalityAtIff hx⟩ - D.sec b' R ⟨x', T.relativeInequalityAtIff hx'⟩ = E.submoduleLeSum (.ofMul (u' / u)) := by
+  have hd : D.sec b R ⟨x, T.eq_one_and_aeval_eq_zero hx⟩ - D.sec b' R ⟨x', T.eq_one_and_aeval_eq_zero hx'⟩ = E.submoduleLeSum (.ofMul (u' / u)) := by
     rw [ofMul_div, map_sub, sub_eq_sub_iff_add_eq_add, h, add_comm]
   have hxx := T.hXIdentity hx hx'
   funext c
@@ -78,13 +78,13 @@ include hT hV hC
 theorem aevalIdentity_605 {R : Type} [CommRing R] [Algebra k R] {P : E.Pt R} {j x} (h : D.HasChartCoords P j x) :
     x j = 1 ∧ ∀ i, aeval x (ρ' i) = 0 := by
   obtain ⟨hc, x0, u, h0, -, rfl⟩ := h
-  refine ⟨?_, hV R _ x0 u (T.relativeInequalityAtIff h0).1 (T.relativeInequalityAtIff h0).2⟩
+  refine ⟨?_, hV R _ x0 u (T.eq_one_and_aeval_eq_zero h0).1 (T.eq_one_and_aeval_eq_zero h0).2⟩
   rcases hc with hc | hc
   · have hj : j = (index r t).symm ((index r t j).1, (index r t j).1, none) :=
       (index r t).injective (by rw [Equiv.apply_symm_apply]; exact Prod.ext rfl (Prod.ext hc.1 hc.2))
     have h2 := D.indexIdentity_14 h0 u (index r t j).1
     rw [← hj] at h2
-    rw [h2, (T.relativeInequalityAtIff h0).1]
+    rw [h2, (T.eq_one_and_aeval_eq_zero h0).1]
   · exact Subsingleton.elim _ _
 
 theorem indexCondition {R : Type} [CommRing R] [Algebra k R] [Nontrivial R] {P : E.Pt R} {j x} (h : D.HasChartCoords P j x) :
@@ -97,8 +97,8 @@ theorem existsHasChartCoords_7 {R : Type} [CommRing R] [Algebra k R] {j} {x : Fi
   obtain ⟨x0, u, hb, hρ, rfl⟩ := hC R b x h1 h0
   have hsecImpl : T.HasChartCoords (E.proj (D.sec b R ⟨x0, hb, hρ⟩ + E.submoduleLeSum (.ofMul u))) b x0 := by
     rw [map_add, (E.exact (E.submoduleLeSum (.ofMul u))).2 ⟨_, rfl⟩, add_zero]
-    exact D.relativeInequalityAtProj b R _
-  exact ⟨_, D.relativeInequalityAt_35 (Or.inl hj) (congrArg Prod.fst (Equiv.apply_symm_apply _ _)) hsecImpl rfl⟩
+    exact D.hasChartCoords_proj_sec b R _
+  exact ⟨_, D.hasChartCoords_of_eq_sec (Or.inl hj) (congrArg Prod.fst (Equiv.apply_symm_apply _ _)) hsecImpl rfl⟩
 
 theorem xEqY_19 {R : Type} [CommRing R] [Algebra k R] {P Q : E.Pt R} {j x} (hP : D.HasChartCoords P j x) (hQ : D.HasChartCoords Q j x) :
     P = Q := by
@@ -121,7 +121,7 @@ theorem xIdentity_152 {R : Type} [CommRing R] [Algebra k R] {P : E.Pt R} {i j x 
   obtain ⟨-, x1, u1, h1, hP1, rfl⟩ := hy
   rw [D.powIdentity_801 h0 h1 (hP0.symm.trans hP1), Pi.smul_apply, hy1, smul_eq_mul, mul_one]
 
-theorem relativeInequalityAt_34 {R : Type} [CommRing R] [Algebra k R] {P : E.Pt R} {i j x} {u : R} (hi : IndexCondition r t i)
+theorem hasChartCoords_smul {R : Type} [CommRing R] [Algebra k R] {P : E.Pt R} {i j x} {u : R} (hi : IndexCondition r t i)
     (hx : D.HasChartCoords P j x) (hu : u * x i = 1) : D.HasChartCoords P i (u • x) := by
   obtain ⟨-, x0, w, h0, hP0, rfl⟩ := hx
   obtain ⟨b', rfl⟩ := (indexConditionIffIndex i).1 hi
@@ -133,22 +133,22 @@ theorem relativeInequalityAt_34 {R : Type} [CommRing R] [Algebra k R] {P : E.Pt 
   have h1 := T.smul (hT b') h0 (show u * x0 b' ^ D.N * x0 b' = 1 by rw [← hu]; ring)
   obtain ⟨w1Impl, hP1⟩ := D.secIdentity_4 h1
   rw [D.powIdentity_801 h0 h1 (hP0.symm.trans hP1), smul_smul, hu, one_smul]
-  exact D.relativeInequalityAt_35 (Or.inl hi) (congrArg Prod.fst hib) h1 hP1
+  exact D.hasChartCoords_of_eq_sec (Or.inl hi) (congrArg Prod.fst hib) h1 hP1
 
 theorem hasChartCoordsGt {R S : Type} [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] (f : R →ₐ[k] S) {P : E.Pt R}
     {j x} (h : D.HasChartCoords P j x) : D.HasChartCoords (E.map f P) j fun l => f (x l) := by
   obtain ⟨hc, x0, u, h0, hP, rfl⟩ := h
   have h1 : T.HasChartCoords (E.proj (E.map f P)) (index r t j).1 fun l => f (x0 l) := by
     rw [E.proj_map]
-    exact T.relativeInequalityAtIff_2 f h0
-  have hP1 : E.map f P = D.sec (index r t j).1 S ⟨_, T.relativeInequalityAtIff h1⟩ +
+    exact T.hasChartCoords_map f h0
+  have hP1 : E.map f P = D.sec (index r t j).1 S ⟨_, T.eq_one_and_aeval_eq_zero h1⟩ +
       E.submoduleLeSum (.ofMul fun m => Units.map (f : R →* S) (u m)) := by
-    conv_lhs => rw [hP, map_add, E.carrierInProof_6, D.hSecEqC _ R S f _ ⟨_, T.relativeInequalityAtIff h1⟩ fun l => rfl]
+    conv_lhs => rw [hP, map_add, E.carrierInProof_6, D.hSecEqC _ R S f _ ⟨_, T.eq_one_and_aeval_eq_zero h1⟩ fun l => rfl]
   have hc' : IndexCondition r t j ∨ Subsingleton S := hc.imp id fun hR =>
     subsingleton_of_zero_eq_one (by simpa using congrArg f (@Subsingleton.elim R hR 0 1))
   have hu : ∀ ε, secInProof (fun m => Units.map (f : R →* S) (u m)) ε = f (secInProof u ε) :=
     unitsIdentity_3 (f : R →+* S) u
-  convert D.relativeInequalityAt_35 hc' rfl h1 hP1 using 1
+  convert D.hasChartCoords_of_eq_sec hc' rfl h1 hP1 using 1
   funext c
   simp only [imLmEqReLm, map_mul, hu]
   rw [comp_aeval_apply]
@@ -156,7 +156,7 @@ theorem hasChartCoordsGt {R S : Type} [CommRing R] [Algebra k R] [CommRing S] [A
 theorem existsHasChartCoords_8 {L : Type} [Field L] [Algebra k L] (P : E.Pt L) : ∃ j x, D.HasChartCoords P j x := by
   obtain ⟨b, x0, h0⟩ := T.cover (E.proj P)
   obtain ⟨u, hP⟩ := D.secIdentity_4 h0
-  exact ⟨_, _, D.relativeInequalityAt_35 (Or.inl ((indexConditionIffIndex _).2 ⟨b, rfl⟩))
+  exact ⟨_, _, D.hasChartCoords_of_eq_sec (Or.inl ((indexConditionIffIndex _).2 ⟨b, rfl⟩))
     (congrArg Prod.fst (Equiv.apply_symm_apply _ _)) h0 hP⟩
 
 theorem hasChartCoordsIffTop_3 {R : Type} [CommRing R] [Algebra k R] (P : E.Pt R) (j) : ∃ I : Ideal R,
@@ -172,7 +172,7 @@ theorem hasChartCoordsIffTop_3 {R : Type} [CommRing R] [Algebra k R] (P : E.Pt R
     · rintro ⟨x0, h0⟩
       rw [← E.proj_map] at h0
       obtain ⟨u, hP⟩ := D.secIdentity_4 h0
-      exact ⟨_, D.relativeInequalityAt_35 (Or.inl hj) rfl h0 hP⟩
+      exact ⟨_, D.hasChartCoords_of_eq_sec (Or.inl hj) rfl h0 hP⟩
   · refine ⟨⊥, fun S _ _ f => ?_⟩
     rw [Ideal.map_bot]
     constructor
@@ -186,7 +186,7 @@ theorem hasChartCoordsIffTop_3 {R : Type} [CommRing R] [Algebra k R] (P : E.Pt R
         ((Ideal.eq_top_iff_one _).2 (by rw [Subsingleton.elim (1 : S) 0]; exact zero_mem _))
       rw [T.map_id] at h0
       obtain ⟨u, hP⟩ := D.secIdentity_4 h0
-      exact ⟨_, D.relativeInequalityAt_35 (Or.inr inferInstance) rfl h0 hP⟩
+      exact ⟨_, D.hasChartCoords_of_eq_sec (Or.inr inferInstance) rfl h0 hP⟩
 
 end
 
@@ -197,13 +197,13 @@ def group (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (hV : D.CardFilter
   map_map := E.map_map
   CommGroupTopologicalSpaceOpenData := IndexCondition r t
   HasChartCoords := D.HasChartCoords
-  relativeInequalityAtIff := D.aevalIdentity_605 hT hV hC
+  eq_one_and_aeval_eq_zero := D.aevalIdentity_605 hT hV hC
   rangeInProof := D.indexCondition hT hV hC
-  existsRelativeInequalityAt := D.existsHasChartCoords_7 hT hV hC
+  exists_hasChartCoords := D.existsHasChartCoords_7 hT hV hC
   ext := D.xEqY_19 hT hV hC
   hXIdentity := D.xIdentity_152 hT hV hC
-  smul := D.relativeInequalityAt_34 hT hV hC
-  relativeInequalityAtIff_2 := D.hasChartCoordsGt hT hV hC
+  smul := D.hasChartCoords_smul hT hV hC
+  hasChartCoords_map := D.hasChartCoordsGt hT hV hC
   cover := D.existsHasChartCoords_8 hT hV hC
   isOpen := D.hasChartCoordsIffTop_3 hT hV hC
 

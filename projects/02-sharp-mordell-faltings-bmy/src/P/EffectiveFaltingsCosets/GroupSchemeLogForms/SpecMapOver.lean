@@ -62,13 +62,13 @@ def additivePoint (hvImpl : ∀ i k, c.polynomialMvPolynomial_11 k (ρ i) = 0)
   HasChartCoords P j x := ⊤ ≤ P.toMul.left ⁻¹ᵁ c.domain j ∧ ∀ i, x i = value P.toMul.left _ (c.ratio j i)
   CommGroupTopologicalSpaceOpenData _ := True
   rangeInProof _ := trivial
-  relativeInequalityAtIff := by
+  eq_one_and_aeval_eq_zero := by
     rintro R _ _ P j x ⟨hP, hx⟩
     have hx' : x = fun i => value P.toMul.left _ (c.ratio j i) := funext hx
     subst hx'
     refine ⟨c.valueEqOne_2 hP, fun i => ?_⟩
     rw [aeval_def, ← c.valueEqEval_3 _ hP, hvImpl, valueIdentity_7 hP, map_zero]
-  existsRelativeInequalityAt := by
+  exists_hasChartCoords := by
     intro R _ _ j x _ hxj hρ
     have surj := c.surjectiveInProof_13 j
     let φ := (c.polynomialMvPolynomial_11 j).liftOfRightInverse _ (Function.rightInverse_surjInv surj)
@@ -103,7 +103,7 @@ def additivePoint (hvImpl : ∀ i k, c.polynomialMvPolynomial_11 k (ρ i) = 0)
     refine ⟨hi, fun l => ?_⟩
     simp only [Pi.smul_apply, smul_eq_mul]
     rw [hx l, c.ratio_mul R _ i j l hi hP, ← _root_.mul_assoc, ← hx i, hu, _root_.one_mul]
-  relativeInequalityAtIff_2 := by
+  hasChartCoords_map := by
     rintro R S _ _ _ _ f P j x ⟨hP, hx⟩
     obtain ⟨h', hv'⟩ := specMapEqValue hP (f : R →+* S)
     refine ⟨h', fun l => ?_⟩

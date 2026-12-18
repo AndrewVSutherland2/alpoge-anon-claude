@@ -7,7 +7,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open ComplexConjugate Corollaries.HeightOneSpectrumIsDedekindDomainTheory Arithmetic.V.EffectiveForm
+open ComplexConjugate Corollaries.RationalDistanceHeights Arithmetic.V.EffectiveForm
 
 private def conjInProof_52 (O z : ℂ) : ℂ := O + (conj (z - O))⁻¹
 

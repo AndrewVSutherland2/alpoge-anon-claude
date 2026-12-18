@@ -22,7 +22,7 @@ structure BirationalData : Prop where
 theorem dualReg (p : BirationalData) : ErrSizeCondition :=
   have k := basisAdjoinRange
   p.atlasInProof_5 k.maximalIdealEqLog k.dual hGGIndepHspanHsize.reg arithmeticPointIff (k.errCondition errCondition_2) compactnessRegSpecialise.regular p.frames.hcardToFinset
-    (langCondition_6 k.maximalIdealEqLog hGGIndepHspanHsize.reg compactnessRegSpecialise.transfer) (langCondition_7 k.maximalIdealEqLog hGGIndepHspanHsize.reg hGGIndepHspanHsize.linear compactnessRegSpecialise.transfer)
+    (existsChartBoundedAtPlace k.maximalIdealEqLog hGGIndepHspanHsize.reg compactnessRegSpecialise.transfer) (placeLogJacobianBound k.maximalIdealEqLog hGGIndepHspanHsize.reg hGGIndepHspanHsize.linear compactnessRegSpecialise.transfer)
     (placeNorm k.maximalIdealEqLog boundedParameters.arithmeticInProof_17 boundedParameters.bounded boundedParameters.root hGGIndepHspanHsize.reg hGGIndepHspanHsize.dependent compactnessRegSpecialise.transfer)
     (p.depthCondition_3 (hmultHi hOGermToFunctionField smoothExistsIsStandardSmoothOf exteriorPowerAlternatingMapLinear compactnessRegSpecialise.base)
       compactnessRegSpecialise.sizes (basicMonic compactnessRegSpecialise p.frames) fun g => basicMonicIterateMul compactnessRegSpecialise p.frames (g + 1))

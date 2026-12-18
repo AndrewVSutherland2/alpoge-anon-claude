@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.MatrixSiegelCondition
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ThetaTopFormModelRegularity
 
 @[expose] public section
 
@@ -31,7 +31,7 @@ private theorem addMemIco {M : ℕ} (hM : 0 < M) (x : ℝ) :
   push_cast
   constructor <;> linarith
 
-theorem isUnitDet_13 : MatrixSiegelCondition_70 := by
+theorem isUnitDet_13 : ExistsLatticeTranslateMemPeriodBox := by
   intro g M τ hM hτ u
   have hB : IsUnit (τ.map Complex.im).det := hτ.2.det_pos.ne'.isUnit
   set b : Fin g → ℝ := (τ.map Complex.im)⁻¹ *ᵥ fun k => (u k).im

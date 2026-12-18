@@ -18,7 +18,7 @@ private def iccIdeal (c : NumberFieldToFunIdealModulusData K) (v : HeightOneSpec
       c.toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) else 0) / (Real.log n : ℂ)
 
 private theorem idealBound_3 (v : HeightOneSpectrum (𝓞 K)) : 2 ≤ Ideal.absNorm v.asIdeal := by
-  obtain ⟨p, f, hp, hf, hpf⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+  obtain ⟨p, f, hp, hf, hpf⟩ := DedekindZetaLogDeriv.primeEqPow v
   rw [hpf]
   exact hp.two_le.trans (Nat.le_self_pow hf.ne' p)
 
@@ -129,7 +129,7 @@ private theorem logEqIccIdeal (c : NumberFieldToFunIdealModulusData K) (T : Fins
       by_contra h
       exact hk0Impl (by simp [h])
     rw [Finset.mem_coe, hP]
-    obtain ⟨p, f, hp, hf, hpf⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+    obtain ⟨p, f, hp, hf, hpf⟩ := DedekindZetaLogDeriv.primeEqPow v
     have h1 : ℓ ∣ (p ^ f) ^ k := by rw [← hpf, hknImpl]; exact hLSeries_2
     have hlpImpl : ℓ = p :=
       (Nat.prime_dvd_prime_iff_eq (hT ℓ hPowLeT_5) hp).1
@@ -171,7 +171,7 @@ theorem mulEqExp (c : NumberFieldToFunIdealModulusData K) (T : Finset ℕ) (hT :
     refine ⟨ℓ, hPowLeT_5, ?_⟩
     show v.asIdeal ∣ Ideal.span {(ℓ : 𝓞 K)}
     rw [Ideal.dvd_iff_le, Ideal.span_singleton_le_iff_mem]
-    obtain ⟨p, f, hp, hf, hpf⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+    obtain ⟨p, f, hp, hf, hpf⟩ := DedekindZetaLogDeriv.primeEqPow v
     have hlpImpl : ℓ = p := (Nat.prime_dvd_prime_iff_eq (hT ℓ hPowLeT_5) hp).1
       ((hT ℓ hPowLeT_5).dvd_of_dvd_pow (hpf ▸ hIdealInclusionEqDifPos))
     have hmem := Ideal.absNorm_mem v.asIdeal

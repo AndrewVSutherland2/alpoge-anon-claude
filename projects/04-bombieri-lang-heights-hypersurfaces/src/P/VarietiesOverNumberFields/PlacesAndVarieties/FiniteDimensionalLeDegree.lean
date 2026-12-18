@@ -16,9 +16,9 @@ public import P.VarietiesOverNumberFields.PlacesAndVarieties.SmoothExistsIsStand
 public import P.VarietiesOverNumberFields.PlacesAndVarieties.UnfoldIntermediateField
 public import P.VarietiesOverNumberFields.PlacesAndVarieties.RegAt
 public import P.VarietiesOverNumberFields.PlacesAndVarieties.NormIdentityNormNonneg
-public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LangCondition
+public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.PlaceNonvanishingBound
 public import P.VarietiesOverNumberFields.PlacesAndVarieties.HcardFinrank
-public import P.VarietiesOverNumberFields.PlacesAndVarieties.LangCondition
+public import P.VarietiesOverNumberFields.PlacesAndVarieties.PlaceLogJacobianBound
 public import P.VarietiesOverNumberFields.PlacesAndVarieties.SqrtBoundIndep
 public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.ValuationConditionLe
 public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.PointsAndPresheafStalks
@@ -61,9 +61,9 @@ theorem finiteDimensionalLeDegree : BoundCondition where
   arithmeticCondition_54 := unfoldIntermediateField_2
   arithmeticCondition_42 := regAt_5
   maximalIdealEqLog := normIdentityNormNonneg
-  lower_bound_of_no_common_zero := langCondition_13
+  lower_bound_of_no_common_zero := placeNonvanishingBound
   infinitePlaceMult := hcardFinrank
-  langCondition_19 := langCondition_20
+  place_logJacobian_bound := placeLogJacobianBound
   weakInProof_8 := sqrtBoundIndep
   weakInProof_9 := valuationConditionLe
   genericPoint := liftCondition_92

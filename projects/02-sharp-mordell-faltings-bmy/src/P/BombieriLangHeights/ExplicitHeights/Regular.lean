@@ -1,5 +1,5 @@
 module
-public import P.EffectiveLogDerivatives.AckermannBounds.ValuationConditionJumpAckCondition
+public import P.EffectiveLogDerivatives.AckermannBounds.HeightBoundSteps
 public import P.BombieriLangHeights.ExplicitHeights.PairAlgebraicIndependentCondition
 
 @[expose] public section
@@ -78,7 +78,7 @@ def PairLiftCondition : Prop := ∀ (P : Pair) (m k N : ℕ) (f : Fin N → P.K)
   ∃ g T, QuotOfSizeMatrixDetCondition g P T m k f ∧ TagMatrixIccData g P m k f
 def LiftHeightTransferCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → HeightTransferImpl.CharZeroAlgebraicIndependent G → HeightTransferImpl.FamValuationSubringCondition G →
   PairQuotOfSizeCondition_2 G'
-def LiftLangCondition : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → Field.FamGenCondition G → PairQuotOfSizeCondition_2 G →
+def LiftFormValueInequality : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → Field.FamGenCondition G → PairQuotOfSizeCondition_2 G →
   (HeightBounds.PairCardCondition G → RegularConditionCondition G') ∧ (mvPolynomialMatrix.PairCardCondition_2 G → PairMvPolynomialCondition G')
 def LiftLangCondition_2 : Prop := ∀ G G', Lift G G' → PairHeightBounds.PairAlgebraicIndependentCondition_2 G →
   (RegularConditionCondition G → RegularCondition G') ∧ (PairMvPolynomialCondition G → RegularPairCondition G')
@@ -91,8 +91,8 @@ def PairConditionValuationCondition : Prop := PairLiftCondition → ∀ G, (Regu
 def ArithmeticCondition_14 : Prop := Computable jumpAckBound13 ∧ RegularConditionCondition jumpAckBound13 ∧ RegularCondition jumpAckBound13 ∧
   NumberFieldIdealCondition_3 jumpAckBound13 ∧ PairAlgebraicIndependentCondition_8 jumpAckBound13
 def CosSinDistCondition : Prop := Computable effectiveFormJump_3 ∧ PairMvPolynomialCondition effectiveFormJump_3 ∧ RegularPairCondition effectiveFormJump_3
-def MaxCandidateOrderCondition : Prop := HeightTransferImpl.LiftCondition_25 → HeightTransferImpl.LiftCondition_30 → PairHeightBounds.LangCondition_6 → ComputableJumpCondition →
-  PairRegularCondition → LiftHeightTransferCondition → LiftLangCondition → LiftLangCondition_2 → LiftSchemeSettingCondition → ModelConditionCondition_2 → LiftRegularConditionCondition →
+def MaxCandidateOrderCondition : Prop := HeightTransferImpl.LiftCondition_25 → HeightTransferImpl.LiftCondition_30 → PairHeightBounds.HeightBoundByFormValues → ComputableJumpCondition →
+  PairRegularCondition → LiftHeightTransferCondition → LiftFormValueInequality → LiftLangCondition_2 → LiftSchemeSettingCondition → ModelConditionCondition_2 → LiftRegularConditionCondition →
     (ValuationConditionAckCondition → ArithmeticCondition_14) ∧ (ValuationConditionJumpAckCondition → CosSinDistCondition)
 
 end Arithmetic.ExplicitHeights

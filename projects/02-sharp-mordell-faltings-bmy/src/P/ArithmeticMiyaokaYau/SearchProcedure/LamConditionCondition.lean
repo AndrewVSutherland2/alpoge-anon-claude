@@ -147,9 +147,9 @@ def LamCountableCondition : Prop := ∀ (P : Type) [CardNatAbsCondition P] (V κ
       aeval (fun o : Option (κ π) => o.elim (y v) (y ∘ a π)) p = 0 ∧
         ∃ t, aeval (fun o : Option (κ π) => o.elim t (y ∘ a π)) p ≠ 0
 
-def TopConditionRothConditionCondition_2 : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition
-def TopConditionRothConditionCondition_3 : Prop := BallEtaleSizedIteratesData → TopCondition_2
-def TopConditionRothConditionCondition : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition → SearchProcedureCondition_2
+def SearchCompactnessOfEmbedding : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition
+def EmbeddingFactsOfComputability : Prop := BallEtaleSizedIteratesData → TopCondition_2
+def NonsolutionCellOfCompactness : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition → SearchProcedureCondition_2
 def GroundAvoidsCentersCondition_2 : Prop := BallEtaleSizedIteratesData → TopCondition_2 → SearchProcedureCondition_2 → RealRangeCondition
 def ArithmeticCondition_71 : Prop := BallEtaleSizedIteratesData → SearchProcedureCondition → SearchProcedureCondition_2 → RealRangeCondition → NumberFieldMvPolynomialCondition_6
 def WitnessBoundOfCompactness : Prop := BallEtaleSizedIteratesData → SearchProcedureCondition → NumberFieldMvPolynomialCondition_6 → ComputableConditionCondition

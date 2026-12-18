@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaEntireInZ
 
 noncomputable section
 
@@ -167,7 +167,7 @@ private lemma cexpLeExp_2 (τ : Matrix (Fin g) (Fin g) ℂ) {lam R : ℝ}
         rw [← Real.exp_add]
         ring_nf
 
-public theorem lamLamBound_2 : MatrixSiegelCondition_136 := by
+public theorem lamLamBound_2 : ThetaDifferentiable := by
   intro g M τ hτ c
   obtain ⟨lam, hlam, hq⟩ := lamBound_15 _ hτ.2
   let shift : Fin g → ℝ := fun j => ((c.2 j : ℕ) : ℝ) / M

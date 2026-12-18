@@ -36,7 +36,7 @@ theorem dedekindZetaEqSubmonoidDep (hr : NumberFieldIsGaloisCondition) (hab : �
   have hsum : ∀ ψ ∈ submonoidDep K L,
       LSeriesSummable (fun n ↦ (galInProof hr ψ).heightOneSpectrumIcc n / (Real.log n : ℂ)) s :=
     fun ψ _ ↦ lSeriesSummableLog_3 (NumberFieldToFunIdealModulusData.lSeriesSummable _ hs)
-  rw [InfinitePlaceIsDedekindDomainTheory.dedekindZetaEqExp hs,
+  rw [DedekindZetaLogDeriv.dedekindZetaEqExp hs,
     Finset.prod_congr rfl (fun ψ _ ↦ NumberFieldToFunIdealModulusData.expIdentity_44 (galInProof hr ψ) hs),
     ← Complex.exp_sum, ← LSeries_sum hsum]
   congr 1

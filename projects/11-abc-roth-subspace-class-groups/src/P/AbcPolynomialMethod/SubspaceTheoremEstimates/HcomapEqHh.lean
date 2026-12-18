@@ -48,14 +48,14 @@ private theorem subfieldMemSubmoduleSubfield {p : ℕ} [Fact p.Prime] {N q d t u
                     InrCarrierCarrier N q d (kappa5 N t)), i)) j₂] (h i)) ∈
       (submoduleSubfield_14 p N q d (kappa5 N t) σ (kappa10 N q t + 1) (kappa22 N q d t u) (mvPolynomialInProof_40 N q d t R B finiteIndexInProof_15 M M₀ jjImpl
           j₁ j₂)
-          (inlInr_10 N q d t c h') (arithmeticRoth_5 N q d t u h') (arithmeticRoth_6 N q d t u) 1 ⊔ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure
+          (inlInr_10 N q d t c h') (weightedDegreeBounds N q d t u h') (monomialExponents N q d t u) 1 ⊔ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure
               p) (kappa10 N q t + 1) (kappa22 N q d t u)
           (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p (fun _ : InrCarrierCarrier N q d
               (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) 1 δ₁) :
     subfieldInProof_40 p N q d t * subfieldInProof_60 p N q d t (fun i => mvPolynomialInProof_46 (jjImpl : (ResidueGeometry.PrimeFieldClosure p)) (h i)) ∈
       (submoduleSubfield_14 p N q d (kappa5 N t) σ (kappa10 N q t + 1) (kappa22 N q d t u) (mvPolynomialInProof_40 N q d t R B finiteIndexInProof_15 M M₀ jjImpl
           j₁ j₂)
-          (inlInr_10 N q d t c h') (arithmeticRoth_5 N q d t u h') (arithmeticRoth_6 N q d t u) 1 ⊔ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure
+          (inlInr_10 N q d t c h') (weightedDegreeBounds N q d t u h') (monomialExponents N q d t u) 1 ⊔ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure
               p) (kappa10 N q t + 1) (kappa22 N q d t u)
           (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p (fun _ : InrCarrierCarrier N q d
               (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) 1
@@ -228,11 +228,11 @@ private theorem subfieldMemSubmoduleSubfield {p : ℕ} [Fact p.Prime] {N q d t u
     rw [eSImpl] at hQ
     exact xMemDep _ (mulMemDep_7 _ hQ hkeyImpl) (le_max_left _ _)
 
-theorem hcomapEqHh_2 : ArithmeticRothCondition_21 := by
+theorem hcomapEqHh_2 : AuxBinaryFormsOfSteps := by
   intro naturalInProof_51 wittVector_119 hcomapEq hprimInProof_4 integerInProof_17 modelCondition_11 hDiv
   intro N q d t u hN hd p _ hp R _ σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ hjj hj hM hOneBound_23 hdetImpl c h' hc hh'
   classical
-  obtain ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, hOnePointDistinct_2, finrankEqProd, hNormAddLe⟩ := arithmeticRothBound (N := N) (q := q) (d := d) (t := t) (u
+  obtain ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, hOnePointDistinct_2, finrankEqProd, hNormAddLe⟩ := kappa22_bounds (N := N) (q := q) (d := d) (t := t) (u
       := u) hN hd
   have hT0Impl : (0 : ℝ) ≤ kappa12 N q d t := Nat.cast_nonneg _
   have hm0 : (0 : ℝ) ≤ kappa10 N q t := Nat.cast_nonneg _
@@ -311,15 +311,15 @@ theorem hcomapEqHh_2 : ArithmeticRothCondition_21 := by
       (ResidueGeometry.PrimeFieldClosure p)),
       asIdealEqP p 1 I ≤ 4 * (kappa10 N q t : ℝ) + 3 →
       (∃ R' : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1, R' ∈ submoduleDep
-          p _ _ 1 (arithmeticRoth_15 N q d t) ∧
-        R' ∈ submoduleDep p _ _ (fun x => inlInr_10 N q d t c h' x.1) (arithmeticRoth_5 N q d t u h' 0 / d) ∧
+          p _ _ 1 (auxDegreeBound N q d t) ∧
+        R' ∈ submoduleDep p _ _ (fun x => inlInr_10 N q d t c h' x.1) (weightedDegreeBounds N q d t u h' 0 / d) ∧
         subfieldInProof_24 p N q d t (kappa10 N q t + 1) i a (D p (ResidueGeometry.PrimeFieldClosure p) I (P0
                 i)) - R' ∈ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
-          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) * submoduleDep p _ _ 1 (arithmeticRoth_15 N q d t)) ∧
+          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) * submoduleDep p _ _ 1 (auxDegreeBound N q d t)) ∧
       subfieldInProof_24 p N q d t (kappa10 N q t + 1) i a (D p (ResidueGeometry.PrimeFieldClosure p) I (P0 i)) ∈
         (Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (X (InrCarrierCarrier.existsMatrixTrace, i)) ^ kappa12 N q d
             t} ⊔ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
-          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p _ _ 1 (arithmeticRoth_15 N q d t) ∧
+          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p _ _ 1 (auxDegreeBound N q d t) ∧
       subfieldInProof_24 p N q d t (kappa10 N q t + 1) i a (D p (ResidueGeometry.PrimeFieldClosure p) I (P0 i)) ∈
         submoduleDep p (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) 1 (kappa12 N q
                 d t + (kappa14 N q d t : ℝ)) := by
@@ -332,19 +332,19 @@ theorem hcomapEqHh_2 : ArithmeticRothCondition_21 := by
         (fun f e he hle => hchart i f I hI e he hle),
       qMemDep_2 (subfieldMemSubmoduleDep_5 i a hEqImpl) (by linarith [hByIdentity_12 I])⟩
   choose R' hR1 hR2Impl hR3 using fun i I a hI => (hElimIdentity_3 i I a hI).1
-  have hk1' : (d : ℝ) * arithmeticRoth_15 N q d t ≤ kappa22 N q d t u := by exact_mod_cast n1
-  have hMapMulIdentity_2 : (d : ℝ) * (kappa12 N q d t + arithmeticRoth_15 N q d t) ≤ kappa22 N q d t u := by exact_mod_cast n2Impl
+  have hk1' : (d : ℝ) * auxDegreeBound N q d t ≤ kappa22 N q d t u := by exact_mod_cast n1
+  have hMapMulIdentity_2 : (d : ℝ) * (kappa12 N q d t + auxDegreeBound N q d t) ≤ kappa22 N q d t u := by exact_mod_cast n2Impl
   have hstepImpl : ∀ ch : Fin d → (ProjectiveVarietiesCondition (fun _ : Fin N => kappa10 N q t + 1) × (Fin (N - 1) → WittVector p
       (ResidueGeometry.PrimeFieldClosure p))),
       (∀ i, asIdealEqP p 1 (ch i).1 ≤ 4 * (kappa10 N q t : ℝ) + 3) →
       ∏ i, subfieldInProof_24 p N q d t (kappa10 N q t + 1) i (ch i).2 (D p (ResidueGeometry.PrimeFieldClosure p) (ch i).1 (P0 i)) ∈
         (submoduleSubfield_14 p N q d (kappa5 N t) σ (kappa10 N q t + 1) (kappa22 N q d t u) (mvPolynomialInProof_40 N q d t R B finiteIndexInProof_15 M M₀ jjImpl
             j₁ j₂)
-          (inlInr_10 N q d t c h') (arithmeticRoth_5 N q d t u h') (arithmeticRoth_6 N q d t u) 1 ⊔ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure
+          (inlInr_10 N q d t c h') (weightedDegreeBounds N q d t u h') (monomialExponents N q d t u) 1 ⊔ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure
               p) (kappa10 N q t + 1) (kappa22 N q d t u)
           (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p (fun _ : InrCarrierCarrier N q d
               (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) 1 (d * (kappa12 N q d t + (kappa14 N
-                  q d t : ℝ) + arithmeticRoth_15 N q d t)) := by
+                  q d t : ℝ) + auxDegreeBound N q d t)) := by
     intro ch hch
     exact prodMemSubmoduleSubfield hd σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ c h' (Nat.cast_nonneg _) hk1' hMapMulIdentity_2 _
       (fun i => R' i (ch i).1 (ch i).2 (hch i)) (fun i => hR1 _ _ _ _) (fun i => hR2Impl _ _ _ _)
@@ -360,7 +360,7 @@ theorem hcomapEqHh_2 : ArithmeticRothCondition_21 := by
   obtain ⟨h, hG, hkeyImpl⟩ := mvPolynomialMemSubmoduleDep (p := p) (dep := (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d =>
       kappa10 N q t + 1)) (K := (ResidueGeometry.PrimeFieldClosure p)) (submoduleSubfield_14 p N q d (kappa5 N t) σ (kappa10 N q t + 1) (kappa22 N
               q d t u) (mvPolynomialInProof_40 N q d t R B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂)
-              (inlInr_10 N q d t c h') (arithmeticRoth_5 N q d t u h') (arithmeticRoth_6 N q d t u) 1 ⊔ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure
+              (inlInr_10 N q d t c h') (weightedDegreeBounds N q d t u h') (monomialExponents N q d t u) 1 ⊔ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure
                   p) (kappa10 N q t + 1) (kappa22 N q d t u)
               (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)))
     (fun ch : ProjectiveVarietiesCondition (fun _ : Fin N => kappa10 N q t + 1) × (Fin (N - 1) → WittVector p (ResidueGeometry.PrimeFieldClosure p))
@@ -375,7 +375,7 @@ theorem hcomapEqHh_2 : ArithmeticRothCondition_21 := by
     (fun i h => grpOver p (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p)
         (aeval ![mvPolynomialInProof_38 (ResidueGeometry.PrimeFieldClosure p) (fun b j' => ((InrCarrierCarrier.y b j' : InrCarrierCarrier N q d (kappa5 N t)), i)) j₁,
             mvPolynomialInProof_38 (ResidueGeometry.PrimeFieldClosure p) (fun b j' => ((InrCarrierCarrier.y b j' : InrCarrierCarrier N q d (kappa5 N t)), i)) j₂] h))
-    (δ₀ := d * (kappa12 N q d t + (kappa14 N q d t : ℝ) + arithmeticRoth_15 N q d t)) (b := explicitBounds_38 N (kappa10 N q t)
+    (δ₀ := d * (kappa12 N q d t + (kappa14 N q d t : ℝ) + auxDegreeBound N q d t)) (b := explicitBounds_38 N (kappa10 N q t)
         (kappa14 N q d t))
     (fun ch hch => hstepImpl ch hch) ⟨(0, 0), by
       simp only [asIdealEqP, Finsupp.support_zero, Finset.sum_empty, Finsupp.sum_zero_index, map_zero]
@@ -392,12 +392,12 @@ theorem hcomapEqHh_2 : ArithmeticRothCondition_21 := by
     fun i => ⟨mvPolynomialNeZero_8 _ (hG i).1, mvPolynomialIsHomogeneous_5 _ (hMinLeRightIdentity i), hPowEqLeSelfPow_2 i⟩, ?_⟩
   have key := subfieldMemSubmoduleSubfield hN σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ c h' integerInProof_17 hNormAddLe h δ hMinLeRightIdentity hPowEqLeSelfPow_2 hkeyImpl
   refine xMemDep _ key ?_
-  have hn3 : ((d * (kappa12 N q d t + kappa14 N q d t + arithmeticRoth_15 N q d t) + d * explicitBounds_38 N (kappa10 N q t)
+  have hn3 : ((d * (kappa12 N q d t + kappa14 N q d t + auxDegreeBound N q d t) + d * explicitBounds_38 N (kappa10 N q t)
       (kappa14 N
       q d t) +
-      d * kappa16 N q d t : ℕ) : ℝ) ≤ arithmeticRoth_22 N q d t u := by exact_mod_cast toNNRealSubmodule
+      d * kappa16 N q d t : ℕ) : ℝ) ≤ halfKappa22 N q d t u := by exact_mod_cast toNNRealSubmodule
   have hLeTransIdentity : ((d * ((N + 1) * kappa16 N q d t) + d * (kappa12 N q d t + kappa16 N q d t) : ℕ) :
-      ℝ) ≤ arithmeticRoth_22 N q d t u := by
+      ℝ) ≤ halfKappa22 N q d t u := by
     exact_mod_cast powBoundInProof_3
   push_cast at hn3 hLeTransIdentity
   exact max_le (by linarith) (by linarith)

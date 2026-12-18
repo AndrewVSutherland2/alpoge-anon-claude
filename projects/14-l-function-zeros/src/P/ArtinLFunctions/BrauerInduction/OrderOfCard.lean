@@ -82,7 +82,7 @@ theorem orderOfCard : FiniteDimensionalCharZeroCondition_2 := by
           exact h')), mul_zero]
     · rw [if_neg (fun hm => hy ((hAlgebraMapMemSubfield _).mp hm).1), mul_zero]
       exact Finset.sum_eq_zero fun j _ => dif_neg hy
-  simp only [artinLSeries_3, subtypeToMonoidHom, MonoidHom.one_apply, Units.val_one, dite_eq_ite]
+  simp only [inducedLinearCharacter, subtypeToMonoidHom, MonoidHom.one_apply, Units.val_one, dite_eq_ite]
   rw [← Finset.mul_sum, Finset.sum_comm]
   simp_rw [mapsToIdentity]
   rw [← Finset.mul_sum, hK, ← hcountImpl, mul_inv, mul_comm (n : ℂ)⁻¹, mul_assoc,

@@ -35,7 +35,7 @@ theorem lNeCard [Algebra F M] [Algebra k M] [IsScalarTower k F M] {j : Unit × F
   obtain ⟨g, g0Impl, e, H⟩ := sz (Fin N)
   refine ⟨g, g0Impl, fun a a' i i' hi valuationSubringRatFunc_4 comapInProof_12 => ?_⟩
   rcases valuationIff k F f₀.fg τ t D₀ f₀ valuationSubringRatFunc_4 comapInProof_12 with h | ⟨u, i₀, hd₀, hUniformBoundsResolveLeft⟩
-  · exact (relativeInequalityAt_11 h m0 _).mono (one_le_pow₀ (oneBound_2 _ _))
+  · exact (boundedByJacobianPow_of_forall_one h m0 _).mono (one_le_pow₀ (oneBound_2 _ _))
   obtain ⟨O, cp, hd, un, polynomialMvPolynomial_3⟩ := valuationBound_15 k F M' _ _ fK' f₀.fg hSubalgebraIdentity_22 hSubMemKerIff τ _ valuationSubringRatFunc_4 u i₀ _ hd₀ hUniformBoundsResolveLeft hFKSubmoduleZMod
   obtain ⟨comapInProof, mem, -⟩ := uniformBounds k M' mvPolynomialLam.fg _ O _ _ hd
   have q := ((uniformBounds_2 k M' mvPolynomialLam.fg _ _ DDImpl mvPolynomialLam O comapInProof).2.1 (Sum.elim (algebraMap F M' ∘ u) fun p => j' p.1 ((φ ∘ z) p.2)) (.inl i₀) m _ _ hd un).1 (H M' j' P' DDImpl mvPolynomialLam O comapInProof)

@@ -1,5 +1,5 @@
 import P.EffectiveVojtaInequality.VojtaBoundAssembly.JacobianExchange
-import P.AbcRelativeForms.EtaleCharts.AbcStatementTowerCondition
+import P.AbcRelativeForms.EtaleCharts.SharpInequalityOfSteps
 import P.AbcRelativeForms.TowerExponentBounds.ArithmeticRelativeFormCondition
 import P.AbcPolynomialMethod.AbcStatements.RelativeAt
 
@@ -66,7 +66,7 @@ def arithmeticRelativeForm_2 (d n : ℕ) : ℕ := 2 * valuationEqAlgebraMap d n 
 def arithmeticRelativeForm_3 (d n : ℕ) : ℕ := 2 ^ 2 ^ (fun L => factorialInProof_18 d n L + d + 3)^[d] (d + n + 2)
 
 def LiftCardConditionCondition : Prop := PrimeCharPCondition.JacobianExchange → NumberFieldCardCondition_2
-def LangCondition_7 : Prop := ∀ b G G', GrowthSteps.MatrixTranslateIsSymmPhaseCases b G G' → PairHeightBounds.NumberFieldPolynomialCondition G → CharZeroMvPolynomialCondition_4 b G → NumberFieldHeightCondition_2 b G'
+def IsolatedZeroHeightOfRootHeight : Prop := ∀ b G G', GrowthSteps.MatrixTranslateIsSymmPhaseCases b G G' → PairHeightBounds.NumberFieldPolynomialCondition G → CharZeroMvPolynomialCondition_4 b G → NumberFieldHeightCondition_2 b G'
 def ArithmeticRelativeFormCondition_6 : Prop := MvPolynomialAevalCondition_18 → ∀ b G G', GrowthSteps.MatrixTranslateIsSymmPhaseCases b G G' → NumberFieldQuotOfSizeCondition G → CharZeroMvPolynomialCondition_4 b G →
   NumberFieldMatrixCondition_15 b G'
 def CharpolyHypersurfaceOfSteps : Prop := NumberFieldLogFinrankCondition → MonotoneConditionCondition → ArithmeticRelativeFormCondition_2 → (∀ d, NumberFieldMatrixCondition_15 d (existsLogCard d 3)) → NumberFieldMatrixCondition_6 →

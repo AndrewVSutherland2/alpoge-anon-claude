@@ -42,7 +42,7 @@ theorem ElimZeroCondition.aevalIff (h : ElimZeroCondition D v) (k : v ⬝ᵥ isK
   ((matrixPosDef D.mem).dotProduct_mulVec_pos z).ne' (by
     rw [matrixInProof_17, neg_mulVec, ← mulVec_mulVec, matrixInProof_21, add_mulVec, one_mulVec, smul_mulVec, pow_two, ← mulVec_mulVec, h _ memConnectedComponentInMemMem,
       mulVec_zero, smul_zero, add_zero, dotProduct_neg, star_trivial, k, neg_zero])
-theorem finSuccEquivGtScalarColumnImage (h : ElimZeroCondition D v) (k : v ∈ mvPolynomialIdentity_8 D) : v = 0 := h.aevalIff (by
+theorem eq_zero_of_centralizes_of_mem_span (h : ElimZeroCondition D v) (k : v ∈ mvPolynomialIdentity_8 D) : v = 0 := h.aevalIff (by
   rw [traceIdentity, show ad D.L ℝ v * ad D.L ℝ v = 0 from mulVec_injective (funext fun z => by
     rw [← mulVec_mulVec, h.mvPolynomialIdentity_8 (negMemIdealIdentityMem z k), zero_mulVec]), trace_zero])
 theorem ex (D : Dt) : ∃ e, SubmoduleSpanCondition_4 D e := by
@@ -51,7 +51,7 @@ theorem ex (D : Dt) : ∃ e, SubmoduleSpanCondition_4 D e := by
       rw [dotProduct_comm, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, ← toBilin'_apply']
       exact h _ (negMemIdealIdentityMem z (Submodule.subset_span hy)))
   have c := (LinearMap.BilinForm.isCompl_orthogonal_iff_disjoint (B := toBilin' (isKillingDistinct D.L ℝ)) (W := mvPolynomialIdentity_8 D) fun a b h => by
-    rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply']).2 (Submodule.disjoint_def.2 fun v a b => finSuccEquivGtScalarColumnImage (o v b) a)
+    rwa [toBilin'_apply', traceIdentityTraceMulCommEq, ← toBilin'_apply']).2 (Submodule.disjoint_def.2 fun v a b => eq_zero_of_centralizes_of_mem_span (o v b) a)
   refine ⟨LinearMap.toMatrix' (LinearMap.ofIsCompl c (mvPolynomialIdentity_8 D).subtype 0), fun y hy => (LinearMap.toMatrix'_mulVec _ _).trans
     (LinearMap.ofIsCompl_apply_left c ⟨y, Submodule.subset_span hy⟩), fun v => ?_⟩
   obtain ⟨a, p, b, q, rfl⟩ := Submodule.mem_sup.1 (c.codisjoint.eq_top.ge (Submodule.mem_top (x := v)))
@@ -90,7 +90,7 @@ theorem traceDivisibility {n : ℕ} {Q m m' : FlipCondition n ℝ} (h : Q.PosDef
 
 variable (h : SubmoduleSpanCondition_4 D e)
 include h
-theorem val (a : u ∈ mvPolynomialIdentity_8 D) (b : ElimZeroCondition D (v - u)) : e *ᵥ v = u := sub_eq_zero.1 (finSuccEquivGtScalarColumnImage (fun y hy => by
+theorem val (a : u ∈ mvPolynomialIdentity_8 D) (b : ElimZeroCondition D (v - u)) : e *ᵥ v = u := sub_eq_zero.1 (eq_zero_of_centralizes_of_mem_span (fun y hy => by
   rw [show e *ᵥ v - u = v - u - (v - e *ᵥ v) by abel, mulVec_sub, b y hy, (h.2 v).2 y hy, sub_zero]) (sub_mem (h.2 v).1 a))
 theorem specIdentity_2 {T : FlipCondition D.n ℝ} (a : ∀ u ∈ mvPolynomialIdentity_8 D, T *ᵥ u ∈ mvPolynomialIdentity_8 D) (b : ∀ v, ElimZeroCondition D v → ElimZeroCondition D (T *ᵥ v)) : T * e = e * T :=
   mulVec_injective (funext fun v => (mulVec_mulVec _ _ _).symm.trans ((val h (a _ (h.2 v).1) (by

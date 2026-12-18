@@ -80,7 +80,7 @@ lemma finitePlaceIffAsIdeal (w : FinitePlace K) (β : K) :
     (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal w.maximalIdeal).ne'
 
 lemma oneIdentity_68 {ι : Type} [Finite ι] {q : ℕ} {x : ι → K}
-    (hx : IsDedekindDomainHeightOneSpectrum q x) (w : FinitePlace K) (hw : (q : 𝓞 K) ∈ w.maximalIdeal.asIdeal) :
+    (hx : IsPrimitiveAbove q x) (w : FinitePlace K) (hw : (q : 𝓞 K) ∈ w.maximalIdeal.asIdeal) :
     ⨆ i, w (x i) = 1 := by
   obtain ⟨hle, i, hi⟩ := hx w.maximalIdeal hw
   have : Nonempty ι := ⟨i⟩

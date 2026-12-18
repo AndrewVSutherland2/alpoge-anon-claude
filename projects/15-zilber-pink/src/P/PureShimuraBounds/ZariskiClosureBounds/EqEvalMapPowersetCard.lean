@@ -40,7 +40,7 @@ theorem generalPositionEqOne (m : T.AlgebraicNumbersMatrixIntermediate) : ∃ ξ
   obtain ⟨φ, i⟩ := existsInjective (k := AlgebraicNumbersImpl) (B := (aeval m.z : _ →ₐ[AlgebraicNumbersImpl] T.R).range)
   obtain ⟨w, e⟩ : ∃ w : m.κ → ℂ, ∀ P : MvPolynomial m.κ AlgebraicNumbersImpl, aeval w P = 0 ↔ aeval m.z P = 0 := ⟨_, fun P => by
     rw [← aeval_unique (φ.comp (aeval m.z).rangeRestrict)]; exact (map_eq_zero_iff φ i).trans Subtype.ext_iff⟩
-  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T.hNeInProof_2.1)
+  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T.nu_ne_zero_and_weight_one.1)
   obtain ⟨c, u, v⟩ := ((m.pts _).1 ⟨x, rfl⟩).1
   obtain ⟨ξ, rfl⟩ := (m.pts w).2 ⟨⟨c, u, fun l y o => v l y (by
     have := (e (X l)).1 (by rwa [aeval_X]); rw [aeval_X] at this; rw [this, map_zero])⟩, fun P => (e P).2⟩

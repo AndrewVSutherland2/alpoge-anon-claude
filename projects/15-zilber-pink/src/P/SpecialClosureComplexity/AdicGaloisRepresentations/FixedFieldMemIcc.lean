@@ -46,7 +46,7 @@ theorem fixedFieldMemIcc (ta : subalgebraExpSym) (logBound_4 : logBound_19) (ran
       ‖u⁻¹.1 * ((existsCastSubmatrix l (existsIsUnitFactorial (w N)))⁻¹.1 * canonicalHeights_3 (isAlgebraicIff (γ N)) * (existsCastSubmatrix l (existsIsUnitFactorial (w N))).1) * u.1‖ ≤ 1 := fun l m M M0 countableMvPolynomial => by
     obtain ⟨nd, W, w1Impl, pderivGt⟩ := (hB l).1 m
     obtain ⟨W', hSuccIdentity, w2Impl, -, -, submoduleExpSym⟩ := prodEqZero D _ _ y R σ p v r₀ γ c E e' x w 𝔱 δ₀ δ p3Impl mk hAppIdentity_4 l (factorialBound l m).2
-    obtain rfl := matrixEqRowCoordinates w1Impl hSuccIdentity v.hp.1 p3Impl (factorialBound l m).2
+    obtain rfl := limit_unique w1Impl hSuccIdentity v.hp.1 p3Impl (factorialBound l m).2
     have submoduleInProof_20 := subgroupInProof_6.isFractionRingIsAlgebraicIffMem_3 w1Impl v.hp.1 p3Impl (factorialBound l m).2 _ fun M q => subgroupInProof_6.canonicalHeightsMembership (h1 M q)
     simp only [hc, l.2.dvd_mul, not_or] at nd
     obtain ⟨s, q, A, s1, s2, s3Impl, s4Impl, cardGt, synthInstanceCheckSynthOrder⟩ := logBound_4 l M nd.1.1.1.2 M0 countableMvPolynomial

@@ -29,9 +29,9 @@ theorem submoduleInProof_218 {S : EvenAevalIdentityValuationData} (f : AddSubgro
   have z := sg _ _ (ValInvImpTheory.factorialBound B) G
   rw [addIdentity_4] at z
   have B' := ValInvImpTheory.factorialBound (j := 9 + 2) B
-  have := submoduleInProof_379 (ValInvImpTheory.factorialBound (j := 20) B') l1 elimMono r1 (hMap_21.negMulNegNegMul (hMap_21.relativeInequalityAtMono l1)) rfl (ValInvImpTheory.powIdentity_2 (ValInvImpTheory.up G))
+  have := submoduleInProof_379 (ValInvImpTheory.factorialBound (j := 20) B') l1 elimMono r1 (hMap_21.negMulNegNegMul (hMap_21.exists_adjoin_hom_of_embeddings l1)) rfl (ValInvImpTheory.powIdentity_2 (ValInvImpTheory.up G))
     (subgroupInProof_12.submoduleInProof_507 B' l1 dimInProof_2 tendstoGtAtTop r1 D (ValInvImpTheory.up i)).up (MvPolynomialTotalDegreeCondition_6.posGramMap B' a2 l1 addBound_3 dimInProof_2 tendstoGtAtTop r1 D z.io (ValInvImpTheory.powIdentity_2 n) (ValInvImpTheory.powIdentity_2 d))
-    (submoduleFactorialBound B' l1 tendstoGtAtTop r1 (hMap_21.relativeInequalityAtMono l1) D z.io).up (CastNeOneIsOpenSphereTheory.sepResMap B' r1 (B2Impl.existsMvPolynomialTotalDegree IntegralAffineCharts.ProjectiveVarietiesCondition_5.mulEqSubring) valuationSubringNormIdentity D z.io).up
+    (submoduleFactorialBound B' l1 tendstoGtAtTop r1 (hMap_21.exists_adjoin_hom_of_embeddings l1) D z.io).up (CastNeOneIsOpenSphereTheory.sepResMap B' r1 (B2Impl.existsMvPolynomialTotalDegree IntegralAffineCharts.ProjectiveVarietiesCondition_5.mulEqSubring) valuationSubringNormIdentity D z.io).up
     (FactPrimeTwoIntroLeftTheory.submoduleSubmoduleIdeal B' a3 univPiFinset coeffIffRange submoduleInProof_36 r1 S D z).up (submoduleInProof_449 B' l1 l2Impl s3Impl z) (submoduleSubmoduleElim B' l1 l2Impl dbImpl c2 f1 z).up
   exact this.imp fun _ h => ⟨ValInvImpTheory.up (h.1.trans_eq (addIdentity_4.trans addIdentity_4)), h.2⟩
 theorem aevalEqSpan {S : EvenAevalIdentityValuationData} (f : AddSubgroupDiffDifferentiableData S) (sg : AnalyticAtFderivCondition) (B : IsLarge R) {g : ℕ} (h : g ≤ R) : submoduleInProof_35 45 R (binaryPolynomialSubmodule g) := by

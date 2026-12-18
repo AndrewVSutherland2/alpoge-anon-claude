@@ -64,7 +64,7 @@ structure MetricSpaceCountablePolynomialDep where
     ∀ g, κ (L.S z, L.Φ z g) = e z • (κ (z.1, g)).map (L.Φ z)
   pt : ∀ᵐ y ∂L.P, L.μ.map (fun x => L.s (y.1, x)) ≤ σ y.1 ∧ (∃ O ∈ 𝓝 (L.s y), σ y.1 O = L.μ.map (fun x => L.s (y.1, x)) O) ∧
     SubmoduleCondition_10 (m y.1) ((σ y.1).map ((L.s y)⁻¹ * ·)) ∧ SubmoduleCondition_10 (l y.1) ((κ (y.1, L.s y)).map ((L.s y)⁻¹ * ·))
-  finSuccEquivGtScalarColumnImage : ∀ᵐ ξ ∂L.τ, IsLocallyFiniteMeasure (lam ξ) ∧ (∀ X ∈ l ξ, (lam ξ).map (· * ex X) = lam ξ ∧ ∀ g, κ (ξ, g * ex X) = κ (ξ, g)) ∧
+  disintegration : ∀ᵐ ξ ∂L.τ, IsLocallyFiniteMeasure (lam ξ) ∧ (∀ X ∈ l ξ, (lam ξ).map (· * ex X) = lam ξ ∧ ∀ g, κ (ξ, g * ex X) = κ (ξ, g)) ∧
     (∀ g, ∀ᵐ g' ∂κ (ξ, g), idealMvPolynomial_2 w (g - 1) ∧ ∃ X ∈ l ξ, g' = g * ex X) ∧ (∀ᵐ g ∂lam ξ, κ (ξ, g) ≠ 0) ∧ (∀ R, ∃ C : NNReal, ∀ g, κ (ξ, g) (ball 0 R) ≤ C) ∧
     ∀ F φ, Measurable F → Measurable φ → ∫⁻ g, F g * avImpl (l ξ) φ g ∂σ ξ = ∫⁻ g, φ g * ∫⁻ g', F g' ∂κ (ξ, g) ∂lam ξ
 variable {L}

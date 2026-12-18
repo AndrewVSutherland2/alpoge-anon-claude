@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ExplicitFormula.CardCoef
+public import P.ArtinLFunctions.ExplicitFormula.RampWeightMellin
 public import P.ArtinLFunctions.ExplicitFormula.AddIdentity
 public import P.ArtinLFunctions.ExplicitFormula.FinitePlaceLeLog
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
@@ -111,7 +111,7 @@ theorem evalLeRoots (D : MatrixInProof_3 sh) {C0 : ℝ}
       (∑ k, D.coef σ k * logDeriv (D.fn k) s)
     nlinarith
   have hsre : s.re = 3 / 5 := by rw [hs, addIdentity_626]
-  have hW : ‖artinLSeries_17 ξ h s‖ ≤ 800 / 9 * ξ ^ (8 / 5 : ℝ) / (h * u ^ 2) := by
+  have hW : ‖rampWeightMellin ξ h s‖ ≤ 800 / 9 * ξ ^ (8 / 5 : ℝ) / (h * u ^ 2) := by
     have h1 := normBoundInProof_19 hValueNeZero_17 hh (s := s) (by rw [hsre]; norm_num)
     rw [hsre] at h1
     have e1 : (3 / 5 : ℝ) + 1 = 8 / 5 := by norm_num
@@ -136,7 +136,7 @@ theorem evalLeRoots (D : MatrixInProof_3 sh) {C0 : ℝ}
       nlinarith [mul_le_mul a1 a2 a3 (norm_nonneg _)]
     have hd : 0 < h * u ^ 2 := by positivity
     have hd' : 0 < h * ‖s‖ * ‖s + 1‖ := by nlinarith
-    calc ‖artinLSeries_17 ξ h s‖ ≤ 2 * (ξ + h) ^ (8 / 5 : ℝ) / (h * ‖s‖ * ‖s + 1‖) := h1
+    calc ‖rampWeightMellin ξ h s‖ ≤ 2 * (ξ + h) ^ (8 / 5 : ℝ) / (h * ‖s‖ * ‖s + 1‖) := h1
       _ ≤ 2 * (4 * ξ ^ (8 / 5 : ℝ)) / (h * (9 / 100 * u ^ 2)) := by
           apply div_le_div₀ (by positivity) (by linarith) (by positivity)
           rw [mul_assoc]
@@ -153,7 +153,7 @@ theorem evalLeRoots (D : MatrixInProof_3 sh) {C0 : ℝ}
   unfold MatrixInProof_3.cardCoef
   rw [norm_mul]
   calc ‖1 / ((Fintype.card G : ℂ) * (s - 1)) - ∑ k, D.coef σ k * logDeriv (D.fn k) s‖ *
-        ‖artinLSeries_17 ξ h s‖
+        ‖rampWeightMellin ξ h s‖
       ≤ ((5 / 2 + 40 * A * |C0|) * u ^ (1 / 2 : ℝ)) *
           (800 / 9 * ξ ^ (8 / 5 : ℝ) / (h * u ^ 2)) :=
         mul_le_mul hB hW (norm_nonneg _) (by positivity)

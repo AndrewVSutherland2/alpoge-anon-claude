@@ -13,7 +13,7 @@ import P.FaltingsHeightBounds.SemiabelianReduction.AffineOpensFromSpec
 import P.FaltingsHeightBounds.SemiabelianReduction.CardRange
 import P.FaltingsHeightBounds.SemiabelianReduction.OfFiniteCharP
 import P.FaltingsHeightBounds.SemiabelianReduction.IhaIhb
-import P.FaltingsHeightBounds.SemiabelianReduction.HconjIntermediateField
+import P.FaltingsHeightBounds.SemiabelianReduction.SelfMemIntegralClosureAdjoin
 import P.FaltingsHeightBounds.SemiabelianReduction.IsLocalHomScheme
 import P.FaltingsHeightBounds.SemiabelianReduction.BaseChangeNegY
 import P.FaltingsHeightBounds.SemiabelianReduction.ERealUnfold

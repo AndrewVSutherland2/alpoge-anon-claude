@@ -23,7 +23,7 @@ structure CommGroupTopologicalSpaceOpenData (u : B → ComputableIrreducibleCond
   roots : ∀ i, ∀ ζ ∈ O, BijOn (fun j => g i j ζ) univ {Y | ((u (σ i (algebraMapIdentity ζ))).F (ζ 1)).IsRoot Y}
   differentiableOn : ∀ i j, DifferentiableOn ℂ (g i j) O
 
-def evalDistinctEqComapSubmodule (σ : Fin U.asIdealEqP → Space 1 → B) (g : Fin U.asIdealEqP → Fin k → Space 2 → ℂ) (a : Fin U.asIdealEqP × Fin k)
+def sheetPoint (σ : Fin U.asIdealEqP → Space 1 → B) (g : Fin U.asIdealEqP → Fin k → Space 2 → ℂ) (a : Fin U.asIdealEqP × Fin k)
     (ζ : Space 2) : B × ℂ × ℂ := (σ a.1 (algebraMapIdentity ζ), ζ 1, g a.1 a.2 ζ)
 
 theorem analyticAtGtEval_4 (l : ModelCondition) (hu : ∀ p, U.OpensDifferentiableAtToMulData fun x => (u x).1 p) {τ : Space 1 → B} (hτ : U.IsOpenDifferentiableOnCondition O₁ τ)
@@ -66,10 +66,10 @@ theorem continuousOnInProof (l : ModelCondition) (hU : U.MvPolynomialEvalConditi
 namespace CommGroupTopologicalSpaceOpenData
 
 theorem forallFinTwoFderivIdentityEq (h : CommGroupTopologicalSpaceOpenData u Δ O O₁ σ g) (a : Fin U.asIdealEqP × Fin k) {ζ : Space 2} (hζ : ζ ∈ O) :
-    (mvPolynomialEval_15 U u Δ).p (evalDistinctEqComapSubmodule σ g a ζ) = ζ :=
+    (mvPolynomialEval_15 U u Δ).p (sheetPoint σ g a ζ) = ζ :=
   funext (Fin.forall_fin_two.2 ⟨congrFun ((h.fderivIdentity_2 a.1).2.2 _ (h.framePreMembership ζ hζ)).2 0, rfl⟩)
 
-theorem submoduleInProof_403 (h : CommGroupTopologicalSpaceOpenData u Δ O O₁ σ g) (a : Fin U.asIdealEqP × Fin k) : (mvPolynomialEval_15 U u Δ).IsOpenDifferentiableOnCondition O (evalDistinctEqComapSubmodule σ g a) := by
+theorem submoduleInProof_403 (h : CommGroupTopologicalSpaceOpenData u Δ O O₁ σ g) (a : Fin U.asIdealEqP × Fin k) : (mvPolynomialEval_15 U u Δ).IsOpenDifferentiableOnCondition O (sheetPoint σ g a) := by
   refine ⟨h.isOpen, ((h.fderivIdentity_2 a.1).2.1.comp continuousInProof_23.continuousOn h.framePreMembership).prodMk
     ((continuous_apply 1).continuousOn.prodMk (h.differentiableOn _ _).continuousOn), fun ζ hζ =>
       ⟨⟨((h.fderivIdentity_2 a.1).2.2 _ (h.framePreMembership ζ hζ)).1, ?_, (h.roots a.1 ζ hζ).mapsTo (mem_univ a.2)⟩, h.forallFinTwoFderivIdentityEq a hζ⟩⟩
@@ -77,14 +77,14 @@ theorem submoduleInProof_403 (h : CommGroupTopologicalSpaceOpenData u Δ O O₁ 
 
 theorem zIdentity_76 (h : CommGroupTopologicalSpaceOpenData u Δ O O₁ σ g) {z : B × ℂ × ℂ} (hz : z ∈ (mvPolynomialEval_15 U u Δ).Ω)
     (hO : (mvPolynomialEval_15 U u Δ).p z ∈ O) {i : Fin U.asIdealEqP} (hi : σ i (U.p z.1) = z.1) :
-    ∃ j, evalDistinctEqComapSubmodule σ g (i, j) ((mvPolynomialEval_15 U u Δ).p z) = z := by
+    ∃ j, sheetPoint σ g (i, j) ((mvPolynomialEval_15 U u Δ).p z) = z := by
   obtain ⟨j, -, hj⟩ := (h.roots i _ hO).surjOn (show z.2.2 ∈ _ by
     rw [mem_ofPred_eq, vIdentityEq, hi]
     exact hz.2.2)
   exact ⟨j, Prod.ext ((congrArg (σ i) (vIdentityEq z)).trans hi) (Prod.ext rfl hj)⟩
 
 theorem bijOnGtUniv (h : CommGroupTopologicalSpaceOpenData u Δ O O₁ σ g) {ζ : Space 2} (hζ : ζ ∈ O) :
-    BijOn (fun a => evalDistinctEqComapSubmodule σ g a ζ) univ ((mvPolynomialEval_15 U u Δ).detLogIff ζ) := by
+    BijOn (fun a => sheetPoint σ g a ζ) univ ((mvPolynomialEval_15 U u Δ).detLogIff ζ) := by
   refine ⟨fun a _ => (h.submoduleInProof_403 a).2.2 ζ hζ, ?_, ?_⟩
   · rintro ⟨i, j⟩ - ⟨i', j'⟩ - e
     obtain rfl : i = i' := (h.bijOn _ (h.framePreMembership ζ hζ)).injOn (mem_univ i) (mem_univ i') (congrArg Prod.fst e)
@@ -98,14 +98,14 @@ theorem bijOnGtUniv (h : CommGroupTopologicalSpaceOpenData u Δ O O₁ σ g) {ζ
 
 theorem zIdentity_56 (h : CommGroupTopologicalSpaceOpenData u Δ O O₁ σ g) (l : ModelCondition) (hU : U.MvPolynomialEvalCondition) (a : Fin U.asIdealEqP × Fin k)
     {ζ : Space 2} (hζ : ζ ∈ O) :
-    ∀ᶠ z in 𝓝[(mvPolynomialEval_15 U u Δ).Ω] (evalDistinctEqComapSubmodule σ g a ζ), evalDistinctEqComapSubmodule σ g a ((mvPolynomialEval_15 U u Δ).p z) = z := by
+    ∀ᶠ z in 𝓝[(mvPolynomialEval_15 U u Δ).Ω] (sheetPoint σ g a ζ), sheetPoint σ g a ((mvPolynomialEval_15 U u Δ).p z) = z := by
   obtain ⟨i, j⟩ := a
-  have h1 : Tendsto Prod.fst (𝓝[(mvPolynomialEval_15 U u Δ).Ω] (evalDistinctEqComapSubmodule σ g (i, j) ζ)) (𝓝[U.Ω] (σ i (algebraMapIdentity ζ))) :=
+  have h1 : Tendsto Prod.fst (𝓝[(mvPolynomialEval_15 U u Δ).Ω] (sheetPoint σ g (i, j) ζ)) (𝓝[U.Ω] (σ i (algebraMapIdentity ζ))) :=
     continuous_fst.continuousWithinAt.tendsto_nhdsWithin fun z hz => hz.1
-  have h2 : Tendsto (mvPolynomialEval_15 U u Δ).p (𝓝[(mvPolynomialEval_15 U u Δ).Ω] (evalDistinctEqComapSubmodule σ g (i, j) ζ)) (𝓝 ζ) := by
+  have h2 : Tendsto (mvPolynomialEval_15 U u Δ).p (𝓝[(mvPolynomialEval_15 U u Δ).Ω] (sheetPoint σ g (i, j) ζ)) (𝓝 ζ) := by
     have := continuousOnInProof l hU _ ((h.submoduleInProof_403 (i, j)).2.2 ζ hζ).1
     rwa [ContinuousWithinAt, h.forallFinTwoFderivIdentityEq _ hζ] at this
-  have h3 : ∀ᶠ z in 𝓝[(mvPolynomialEval_15 U u Δ).Ω] (evalDistinctEqComapSubmodule σ g (i, j) ζ), ∀ j', j' ≠ j →
+  have h3 : ∀ᶠ z in 𝓝[(mvPolynomialEval_15 U u Δ).Ω] (sheetPoint σ g (i, j) ζ), ∀ j', j' ≠ j →
       g i j' ((mvPolynomialEval_15 U u Δ).p z) ≠ z.2.2 := by
     refine eventually_all.2 fun j' => eventually_imp_distrib_left.2 fun hj => ?_
     refine ((((h.differentiableOn i j').continuousOn.continuousAt (h.isOpen.mem_nhds hζ)).tendsto.comp h2).prodMk_nhds
@@ -127,15 +127,15 @@ include l hk hU hu hΔ h₀
 theorem continuousOnExistsSpace : (mvPolynomialEval_15 U u Δ).MvPolynomialEvalCondition := by
   refine continuousDomRestrict h₀ (fun z hz => hz.2.1) (continuousOnInProof l hU) fun ξ hξ => ?_
   obtain ⟨O, O₁, σ, g, hValuationIdentity_10, h⟩ := existsSpace l hk hU hu hΔ hξ
-  exact ⟨_, inferInstance, O, evalDistinctEqComapSubmodule σ g, h.isOpen, hValuationIdentity_10, h.submoduleInProof_403, fun a ζ hζ => h.zIdentity_56 l hU a hζ,
+  exact ⟨_, inferInstance, O, sheetPoint σ g, h.isOpen, hValuationIdentity_10, h.submoduleInProof_403, fun a ζ hζ => h.zIdentity_56 l hU a hζ,
     fun ζ hζ => h.bijOnGtUniv hζ⟩
 
 theorem fderivIdentityExistsSpace {F : B × ℂ × ℂ → ℂ} (hF : ∀ O O₁ (σ : Fin U.asIdealEqP → Space 1 → B) g a, CommGroupTopologicalSpaceOpenData u Δ O O₁ σ g →
-    DifferentiableOn ℂ (F ∘ evalDistinctEqComapSubmodule σ g a) O) : (mvPolynomialEval_15 U u Δ).OpensDifferentiableAtToMulData F := by
+    DifferentiableOn ℂ (F ∘ sheetPoint σ g a) O) : (mvPolynomialEval_15 U u Δ).OpensDifferentiableAtToMulData F := by
   refine ((l.fderivIdentity_2 2 _ _ (continuousOnExistsSpace l hk hU hu hΔ h₀)).2.2.2.2.1 F).2 fun z hz => ?_
   obtain ⟨O, O₁, σ, g, hO, h⟩ := existsSpace l hk hU hu hΔ hz.2.1
   obtain ⟨a, -, ha⟩ := (h.bijOnGtUniv hO).surjOn (show z ∈ _ from ⟨hz, rfl⟩)
-  exact ⟨O, evalDistinctEqComapSubmodule σ g a, h.submoduleInProof_403 a, hO, ha, hF O O₁ σ g a h⟩
+  exact ⟨O, sheetPoint σ g a, h.submoduleInProof_403 a, hO, ha, hF O O₁ σ g a h⟩
 
 theorem differentiableOnGt_5 : (mvPolynomialEval_15 U u Δ).OpensDifferentiableAtToMulData fun z => z.2.2 :=
   fderivIdentityExistsSpace l hk hU hu hΔ h₀ fun _ _ _ _ a h => h.differentiableOn a.1 a.2

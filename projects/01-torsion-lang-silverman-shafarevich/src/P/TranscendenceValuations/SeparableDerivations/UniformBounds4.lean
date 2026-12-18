@@ -43,7 +43,7 @@ theorem exists_extension_derivationFiltration (vEqZero : MatrixIsHomogeneousCond
     rw [← SetLike.mem_coe, hΨ, finrankBoundIff_7]
     rfl
   have m0 : ∀ w b, b ∈ Ψ w 0 ↔ ∃ g ∈ span Ω (j '' ratFuncSubmodule D' w), (g, b) ∈ grImpl φ := fun w b => by
-    simp only [hValuationIff_6, pow_zero, ← R, iffRelativeInequalityAt]
+    simp only [hValuationIff_6, pow_zero, ← R, mem_ratFuncSubmodule_iff]
   have gj : ∀ g, (j g, algebraMap K S g) ∈ grImpl φ := fun g => iffInjIsLocalHom.2 (hj g)
   refine ⟨Ψ, differentiableOnIdentity, ⟨(map_ne_zero _).2 (mul_ne_zero (pow_ne_zero _ c0) a0), fun γ l => ?_⟩, fun _ w h1 h2 => ?_, fun gt => ?_⟩
   · obtain ⟨G, m, e⟩ := finrankBoundIff_7.1 (hγ γ l)

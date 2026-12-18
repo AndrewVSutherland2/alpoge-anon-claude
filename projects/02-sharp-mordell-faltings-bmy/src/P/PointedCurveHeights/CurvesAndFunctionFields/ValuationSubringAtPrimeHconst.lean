@@ -8,7 +8,7 @@ open MilnorWood
 
 namespace adjoinRoot_4
 
-theorem ring (hP : NumberFieldIsDedekindDomainCondition_2) (F : Type) [Field F] [NumberField F]
+theorem ring (hP : MemValuationSubringIffFinitePlace) (F : Type) [Field F] [NumberField F]
     (w : NumberField.FinitePlace F) (O : ValuationSubring F) (hO : ∀ a, a ∈ O ↔ w a ≤ 1) :
     IsDiscreteValuationRing O ∧ Finite (IsLocalRing.ResidueField O) := by
   have e : O = IsDedekindDomain.HeightOneSpectrum.valuationSubringAtPrime F w.maximalIdeal := by

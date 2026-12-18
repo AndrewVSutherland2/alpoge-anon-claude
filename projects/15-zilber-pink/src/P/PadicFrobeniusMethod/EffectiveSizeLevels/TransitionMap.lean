@@ -8,7 +8,7 @@ open FrobeniusMatrices (aevalIdentity_7 isAlgebraicValuation analyticAtGtDet add
 open submoduleInProof_18 hiding adjoinEqTop_5
 open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank EtaleCoordinates)
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p N M L : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {P Q U U' : Pt e} {h : FlipCondition e.s.N e.K} {r : subringPadicAlgCl e.toLoc}
-  {G k k' : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)} {c c' : EtaleCoordinates e.w 𝒞 e.s 3} {y : MatrixMvPolynomialCondition D.n ℝ} {α β : FlipCondition D.n ℚ} {F F' : subringInProof_4 e}
+  {G k k' : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)} {c c' : EtaleCoordinates e.w 𝒞 e.s 3} {y : MatrixMvPolynomialCondition D.n ℝ} {α β : FlipCondition D.n ℚ} {F F' : subringInProof_4 e}
 theorem matrixSubEqZeroEq_3 (notBallCountable : E.SubfieldExplicitInequalities D) (f : matrixInProof_3.Frame e.s y F) (q : F * idealEqFinrank α = F * idealEqFinrank β) : α = β := Matrix.ext fun i j =>
   sub_eq_zero.1 (congrFun (notBallCountable (fun i => α i j - β i j) fun y' m => funext fun l => Complex.ofReal_eq_zero.1 (congrFun (by
     rw [L.comapIdentityEqOfReal, ← L.comapIdentityEqOfRealHom]
@@ -61,7 +61,7 @@ theorem existsLogCard {xIdentity_22 : CoprimeFrameCondition} (rc : SubalgebraLoc
     (q : M.Coprime p) (st : 𝔟.mvPolynomialInProof_2 P Q) (primeWittVector_2 : P.a ∈ existsSingle D p 3) (hExistsSingleMembership : Q.a ∈ existsSingle D p 3) (m : c ∈ e.𝒜 3) (m' : c' ∈ e.𝒜 3) {f f'}
     (pr : Pair p e.H e.μ ⊤ r.φ₁ (2 * N) 𝔟.G (𝔟.G'.map (r.φ₁ ^ N : _ →+* _)) (constInProof r.φ₁ 𝔟.G 𝔟.Γ N))
     (t : PrimeOverCondition c r P 𝔟.h 𝔟.G f k) (t' : PrimeOverCondition c' r Q (e.matrixMvPolynomial_3 𝔟.b N 𝔟.h') (𝔟.G'.map (r.φ₁ ^ N : _ →+* _)) f' k') {j d : ℕ}
-    (evalIdentity_4 : r.ArithmeticCardConditionCarrier ⊤ j (constInProof r.φ₁ 𝔟.G 𝔟.Γ N)) (le : 2 * j ≤ d) {i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A d} {u π : r.A d} (hi : (r.A d).subtype.comp i = r.ι)
+    (evalIdentity_4 : r.ArithmeticCardConditionCarrier ⊤ j (constInProof r.φ₁ 𝔟.G 𝔟.Γ N)) (le : 2 * j ≤ d) {i : FinMvPowerSeries 1 e.W →+* r.A d} {u π : r.A d} (hi : (r.A d).subtype.comp i = r.ι)
     (hu : u.1 = p * r.τ⁻¹.1 ^ d) (hπ : π.1 = p * r.τ⁻¹.1 ^ j) (pd : RangeIsAlgClosedCondition p (Ideal.span {u}) π) {x Y}
     (minpolyIdentity : distLeAdd (Ideal.span {π}) (i.comp f') x) (ty : SubringSubtypeCondition_2 c' (Ideal.span {u}) (i.comp f') x Y)
     (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (Y * (k'⁻¹ * constInProof r.φ₁ 𝔟.G 𝔟.Γ N * k).map i)) {s ev} (v : r.subringInProof_10 d s ev)

@@ -124,10 +124,10 @@ private theorem iLtIcc_2 {h η : ℝ} (hh : 0 < h) (hη : 0 < η) (existsCongr :
   have l2Impl := mul_le_mul_of_nonneg_left hb2 hh.le
   constructor <;> linarith
 
-private theorem fullEqZero (v : ArtinLSeries.ProjectiveLineCones.SpecAlgebraicClosureCarrier) : CoreApproximation.artinLSeriesFull 0 v = 0 := by
-  cases v <;> simp [CoreApproximation.artinLSeriesFull]
+private theorem fullEqZero (v : ArtinLSeries.ProjectiveLineCones.SpecAlgebraicClosureCarrier) : CoreApproximation.infinityWeight 0 v = 0 := by
+  cases v <;> simp [CoreApproximation.infinityWeight]
 
-private theorem existsArtinLSeriesBase {sc : UltrafilterTendstoAtTopRepData} {Q : ℕ} [NeZero Q] {a b : ℕ → ℝ → ℝ≥0} (hab : a = b)
+private theorem exists_eq_of_profile_eq {sc : UltrafilterTendstoAtTopRepData} {Q : ℕ} [NeZero Q] {a b : ℕ → ℝ → ℝ≥0} (hab : a = b)
     (J : w.AtTopMeasureCondition sc Q a) : ∃ J' : w.AtTopMeasureCondition sc Q b, J'.toNeZeroSubmoduleZModDigitsData.toFamImpl = J.toNeZeroSubmoduleZModDigitsData.toFamImpl := by
   subst hab
   exact ⟨J, rfl⟩
@@ -156,7 +156,7 @@ private theorem comapGtFam {Φ : Type} [Fintype Φ] [DecidableEq Φ] {r : ℕ} {
 
 end Helpers
 
-theorem existsNeZeroLog_14 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT : ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ A : ℝ, ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → ∃ c : ℕ,
+theorem existsNeZeroLog_14 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT : ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ A : ℝ, ∃ C₀ : ℕ, ∀ C : ℕ, C₀ ≤ C → ∃ c : ℕ,
     ∀ (B x : ℝ) (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η ε Θ : ℝ) (m κ kl hMap N R : ℕ) [NeZero N],
     ∀ hS : InjectiveMulVecCondition ce C c B x sc h η ε Θ m κ kl hMap N R,
     ∀ i₀ : ℕ, ⌈C * Real.log Θ / η⌉₊ ≤ i₀ → (i₀ : ℝ) * η ≤ C * Real.log Θ + 1 →
@@ -244,7 +244,7 @@ theorem existsNeZeroLog_14 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCond
     exact hCf subringMvPolynomial_2 cf (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap).β hC hMaxIdentity_66 filterInProof_54 formHeightInProof_10
   have hJt : ∀ α : matrixInProof_2 κ m, ∃ labOfApply : w.AtTopMeasureCondition sc (2 ^ e) (CoreApproximation.filterIndicator (expMulPos h η hS.hh hS.hη hS.existsCongr i₀ hMap) (rangeFilter_19 η i₀ hMap) m α.2),
       labOfApply.toNeZeroSubmoduleZModDigitsData.toFamImpl = (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl := fun α =>
-    existsArtinLSeriesBase (ofApplyEqFull hS.hh hS.hη hS.existsCongr hS.m_pos i₀ hMap hS.hLogIdentity α.2) (J α)
+    exists_eq_of_profile_eq (ofApplyEqFull hS.hh hS.hη hS.existsCongr hS.m_pos i₀ hMap hS.hLogIdentity α.2) (J α)
   choose J' hJ' using hJt
   have hform : ∀ φ : Fin κ, CondSuccCondition (univCard (5 * m : ℝ≥0)
       (CoreApproximation.famZMod_6 m 0 (J₀ φ) (2 ^ e) (toNNRealInProof_12 h) ⌈(toNNRealInProof_12 h : ℝ) * sc.G ^ 2⌉₊))

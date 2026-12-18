@@ -19,14 +19,14 @@ variable {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R)
 
 abbrev subalgebraInProof_3 : Type := ℕ → S.A.M.Sub Unit
 
-theorem subGt : ∃ (N : Type) (_ : CompleteRankLattice N), Nonempty (CompleteRankLattice.UltrafilterSubmoduleSystemProduct R.U (fun _ => S.A.M.Sub Unit) N) :=
+theorem subGt : ∃ (N : Type) (_ : CompleteRankLattice N), Nonempty (CompleteRankLattice.Ultraproduct R.U (fun _ => S.A.M.Sub Unit) N) :=
   CompleteRankLattice.subGt R.U _ 1 fun _ => S.A.mass.le
 
 def SubGtCarrier : Type := S.subGt.choose
 
 instance : CompleteRankLattice S.SubGtCarrier := S.subGt.choose_spec.choose
 
-def hyperfilterNeMul : CompleteRankLattice.UltrafilterSubmoduleSystemProduct R.U (fun _ => S.A.M.Sub Unit) S.SubGtCarrier := S.subGt.choose_spec.choose_spec.some
+def hyperfilterNeMul : CompleteRankLattice.Ultraproduct R.U (fun _ => S.A.M.Sub Unit) S.SubGtCarrier := S.subGt.choose_spec.choose_spec.some
 
 abbrev idealInclusion : LatticeHom S.subalgebraInProof_3 S.SubGtCarrier := S.hyperfilterNeMul.cls
 

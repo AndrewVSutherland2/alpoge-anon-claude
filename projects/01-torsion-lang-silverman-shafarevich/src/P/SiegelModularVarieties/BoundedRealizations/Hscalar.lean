@@ -264,7 +264,7 @@ def MvPolynomialSubgroupCondition_25 : Prop := SubmoduleSubalgebraSubringConditi
 def MvPolynomialSubgroupCondition_9 : Prop := ∀ (G : MatrixMvPolynomialMatrixZeroLocus) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule G d e))
   (Γ : Subgroup (submoduleAddSubmonoid G)), MvPolynomialSubgroupMemZeroLocusData h S Γ → IsPreconnected S → ∀ φ : inrIdentitySubmodule G d e → ℝ, (∀ p ∈ S, AnalyticAt ℝ φ p) →
     (∀ γ ∈ Γ, ∀ p ∈ S, φ (p.1, inrIdentity γ p.2) = φ p) →
-    (∀ (β : ℂ → inrIdentitySubmodule G d e) (u : ℂ), AnalyticAt ℂ β u → (∀ᶠ t in 𝓝 u, β t ∈ S) → 0 ≤ relativeInequalityAtDet (fun t => φ (β t)) u) →
+    (∀ (β : ℂ → inrIdentitySubmodule G d e) (u : ℂ), AnalyticAt ℂ β u → (∀ᶠ t in 𝓝 u, β t ∈ S) → 0 ≤ laplacian (fun t => φ (β t)) u) →
     (∀ β, Lift h S β → ExpCondition_15 fun u => φ (β u)) → ∀ p ∈ S, ∀ q ∈ S, φ p = φ q
 def MvPolynomialAnalyticOnNhdCondition_2 : Prop := MatrixIntermediateFieldCondition_3 → AddSubgroupCardCondition → ModelClosedConditionCondition_2 → MvPolynomialSubgroupCondition_12 → MvPolynomialSubgroupCondition_9
 def MvPolynomialSubgroupCondition_6 : Prop := ∀ (G : MatrixMvPolynomialMatrixZeroLocus) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ) (S : Set (inrIdentitySubmodule G d e))

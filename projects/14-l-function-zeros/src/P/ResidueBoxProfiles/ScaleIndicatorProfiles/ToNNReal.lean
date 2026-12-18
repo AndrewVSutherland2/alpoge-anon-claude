@@ -26,9 +26,9 @@ def toNNRealInProof_23 (r : ℕ) (a : ℝ≥0) (b : ℕ → ℝ → ℝ≥0) : F
   ((r - (i : ℕ) : ℕ) : ℝ≥0) * (a * b j μ - μ.toNNReal)
 
 theorem toNNRealIdentity_29 (r : ℕ) (a : ℝ≥0) (b c : ℕ → ℝ → ℝ≥0) :
-    a • artinLSeries_2 r b c = minToNNReal_2 r a b c + toNNRealInProof_23 r a b := by
+    a • affineProfile r b c = minToNNReal_2 r a b c + toNNRealInProof_23 r a b := by
   funext i j μ
-  simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, artinLSeries_2, minToNNReal_2, toNNRealInProof_23]
+  simp only [Pi.smul_apply, Pi.add_apply, smul_eq_mul, affineProfile, minToNNReal_2, toNNRealInProof_23]
   have h : min (a * b j μ) μ.toNNReal + (a * b j μ - μ.toNNReal) = a * b j μ := by
     rcases le_total (a * b j μ) μ.toNNReal with h | h
     · rw [min_eq_left h, tsub_eq_zero_of_le h, add_zero]
@@ -127,7 +127,7 @@ private theorem integrableGtMeasure_13 {f g : ℝ → ℝ≥0} (hf : Measurable 
   rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
   exact_mod_cast mul_le_mul' h1 h2
 
-private theorem artinLSeriesEqZero (r : ℕ) : ∑ i : Fin (r + 1), ArtinLSeries.ProjectiveLineCones.matrixZMod r i = 0 := by
+private theorem sum_centered_eq_zero (r : ℕ) : ∑ i : Fin (r + 1), ArtinLSeries.ProjectiveLineCones.matrixZMod r i = 0 := by
   have h2 : (∑ i : Fin (r + 1), ((i : ℕ) : ℝ)) * 2 = ((r : ℝ) + 1) * r := by
     rw [Fin.sum_univ_eq_sum_range (fun i => (i : ℝ)) (r + 1)]
     have h := Finset.sum_range_id_mul_two (r + 1)
@@ -140,7 +140,7 @@ private theorem artinLSeriesEqZero (r : ℕ) : ∑ i : Fin (r + 1), ArtinLSeries
   push_cast
   linarith
 
-private theorem artinLSeriesIdentity_5 (i : Fin (r + 1)) : ArtinLSeries.ProjectiveLineCones.matrixZMod r (Fin.rev i) = -ArtinLSeries.ProjectiveLineCones.matrixZMod r i := by
+private theorem centered_rev (i : Fin (r + 1)) : ArtinLSeries.ProjectiveLineCones.matrixZMod r (Fin.rev i) = -ArtinLSeries.ProjectiveLineCones.matrixZMod r i := by
   have hi : (i : ℕ) ≤ r := Nat.lt_succ_iff.1 i.2
   have e : r + 1 - ((i : ℕ) + 1) = r - (i : ℕ) := by omega
   simp only [ArtinLSeries.ProjectiveLineCones.matrixZMod, Fin.val_rev, e, Nat.cast_sub hi]
@@ -182,7 +182,7 @@ theorem coneIdentity_105 (L : PolynomialAPosMeasurableCondition p n) :
     swap
     · simp [ZeroFreeHalfPlane.aevalEqRange, Set.indicator_of_notMem hm]
     simp only [ZeroFreeHalfPlane.aevalEqRange, Set.indicator_of_mem hm]
-    by_cases hh : μ ∈ artinLSeries_5 (L.a : ℝ)
+    by_cases hh : μ ∈ tailSet (L.a : ℝ)
     swap
     · have h0 : ∀ i, K i j μ = 0 := fun i => by
         simp only [hK, indicatorMatrixZMod]
@@ -243,10 +243,10 @@ theorem coneIdentity_105 (L : PolynomialAPosMeasurableCondition p n) :
     rw [← sub_eq_zero, ← Finset.sum_sub_distrib]
     rw [Finset.sum_congr rfl (g := fun i => (3 * m * A + 3 * ((r : ℝ) / 2 * m + (L.a : ℝ) * L.c j μ) * g +
         3 * x * A - 3 * ((r : ℝ) / 2) * x * g - 2 * μ * A - 2 * A * g) * ArtinLSeries.ProjectiveLineCones.matrixZMod r i) (fun i _ => by
-        rw [topInProof_64 i, hXv i, hKEqPeriodPair i, hKEqPeriodPair (Fin.rev i), artinLSeriesIdentity_5, Real.coe_toNNReal _ hμ0]
+        rw [topInProof_64 i, hXv i, hKEqPeriodPair i, hKEqPeriodPair (Fin.rev i), centered_rev, Real.coe_toNNReal _ hμ0]
         linear_combination (3 * ((r : ℝ) / 2) * A - 3 * g * ArtinLSeries.ProjectiveLineCones.matrixZMod r i ^ 2) * hmxImpl +
           ArtinLSeries.ProjectiveLineCones.matrixZMod r i ^ 2 * hgg - A * hA),
-      ← Finset.mul_sum, artinLSeriesEqZero, mul_zero]
+      ← Finset.mul_sum, sum_centered_eq_zero, mul_zero]
   have hL : 3 * (coneInProof_3 p n Y K + coneRev_3 p n X K) - matrixZModRange p n K = ∑ j ∈ Finset.range n, ∫ μ, ∑ i : Fin (r + 1),
       (3 * ((ZeroFreeHalfPlane.aevalEqRange p (Y i j) μ : ℝ) * (ZeroFreeHalfPlane.aevalEqRange p (K i j) μ : ℝ)) +
       3 * ((ZeroFreeHalfPlane.aevalEqRange p (X i j) μ : ℝ) * (ZeroFreeHalfPlane.aevalEqRange p (K (Fin.rev i) j) μ : ℝ)) -

@@ -35,7 +35,7 @@ theorem matrixSubring_19 (elimBound : SubringCountableCondition) (psImpl : Prime
   obtain ⟨⟨Ψ, hConstantCoeffMap, -⟩, hConstantCoeffMap_2, PQ, -, -, -, countableAlgebraicNumbers, -⟩ := psImpl p m _ _ hp isoInProof_2 valuesInProof_5
   obtain ⟨θ, hEMembership_2, hStarIdentity, valuationSubringInProof_117⟩ := powerSeriesExpand I.ok.1 submoduleInProof_10 cBImpl f
   obtain ⟨F', hcoordEach, NumberFieldLamCondition, hscalarImpl⟩ := powerSeriesExpand I'.ok.1 isoInProof_2 countableAlgebraicNumbers F
-  obtain ⟨β, hβ⟩ : ∃ β : SubmoduleSystemMatrixCondition m _ →+* SubmoduleSystemMatrixCondition m r.O, β = map r.ι := ⟨_, rfl⟩
+  obtain ⟨β, hβ⟩ : ∃ β : FinMvPowerSeries m _ →+* FinMvPowerSeries m r.O, β = map r.ι := ⟨_, rfl⟩
   have eβ : Ψ.comp β = β.comp Φ := (un _ _ countableAlgebraicNumbers (C.comp (r.φ.comp r.ι)) (X · ^ p) fun i => Ideal.pow_mem_of_mem _ (idealMembership_15 i) _ hp.pos).unique
     ⟨RingHom.ext fun c => by simp [hβ, hConstantCoeffMap.2.2.2], fun i => by simp [hβ, hConstantCoeffMap.2.2.1]⟩
     ⟨RingHom.ext fun c => by simp [hβ, hMatrixEqBy_12.2.2.2, r.finrankEqSubmodule.2.1], fun i => by simp [hβ, hMatrixEqBy_12.2.2.1]⟩

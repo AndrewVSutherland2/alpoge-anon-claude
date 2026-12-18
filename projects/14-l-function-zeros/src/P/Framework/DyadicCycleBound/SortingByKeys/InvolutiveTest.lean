@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.InlIdentityInlCondition
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+namespace ArithmeticProofFramework.DyadicCycleBound.KeyRanks
 open Finset hPowIdentity_7 Classical
 open W (F)
 open Comp (CompCondition normedFieldEqNorm valuationLeOne kIdentity powStrictBound injectiveInProof sumIdentity)
@@ -182,7 +182,7 @@ private lemma epsilonIff {w : ℕ} (hX : card X < 2 ^ w) {μ σ : X → X} (hμ 
       simp only [hvImpl, hNeInProof, and_false, or_false]
       exact (ho j).2 (ho' j)
 
-lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subringInProof_43] {w : ℕ} (hX : card X < 2 ^ w) {T : (ι → F) → X → submoduleSubmonoidEnd → F}
+lemma sumProductDefinableOn_cycleOrientation [Fintype submoduleSubmonoidEnd] [Fintype subringInProof_43] {w : ℕ} (hX : card X < 2 ^ w) {T : (ι → F) → X → submoduleSubmonoidEnd → F}
     {S : (ι → F) → X → subringInProof_43 → F} {r r' o : (ι → F) → X → F} (hT : ∀ z k, CompCondition (T · z k)) (hS : ∀ z k, CompCondition (S · z k))
     (hr : ∀ z, CompCondition (r · z)) (hr' : ∀ z, CompCondition (r' · z)) (ho : ∀ z, CompCondition (o · z)) (μ σ : (ι → F) → X → X) :
     SumProductDefinableOn (fun x => FlipCondition (T x) (r x) (μ x) ∧ FlipCondition (S x) (r' x) (σ x))
@@ -200,10 +200,10 @@ lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subrin
   have lb : ∀ q, CompCondition fun y : ι ⊕ Fin 3 × X × Fin 3 × Fin w → F => y (.inr q) := fun q => ⟨.inr q, id, fun _ => rfl⟩
   have lc : ∀ c : F, CompCondition fun _ : ι ⊕ Fin 3 × X × Fin 3 × Fin w → F => c :=
     fun c => ⟨Classical.arbitrary _, fun _ => c, fun _ => rfl⟩
-  have H1 := submoduleSystemIdentity_21 hX.le (T := fun (y : ι ⊕ Fin 3 × X × Fin 3 × Fin w → F) => T fun i => y (.inl i)) (r := fun y => r fun i => y (.inl i))
+  have H1 := sumProductDefinableOn_comp_flip hX.le (T := fun (y : ι ⊕ Fin 3 × X × Fin 3 × Fin w → F) => T fun i => y (.inl i)) (r := fun y => r fun i => y (.inl i))
     (v := fun y z (q : Fin 3 × Fin w) => y (.inr (0, z, q.1, q.2))) (o := fun y z q => y (.inr (1, z, q.1, q.2)))
     (fun z k => lit (hT z k)) (fun z => lit (hr z)) (fun _ _ => lb _) (fun _ _ => lb _) fun y => μ fun i => y (.inl i)
-  have H2 := submoduleSystemIdentity_21 hX.le (T := fun (y : ι ⊕ Fin 3 × X × Fin 3 × Fin w → F) => S fun i => y (.inl i)) (r := fun y => r' fun i => y (.inl i))
+  have H2 := sumProductDefinableOn_comp_flip hX.le (T := fun (y : ι ⊕ Fin 3 × X × Fin 3 × Fin w → F) => S fun i => y (.inl i)) (r := fun y => r' fun i => y (.inl i))
     (v := fun y z (q : Fin 3 × Fin w) => y (.inr (1, z, q.1, q.2))) (o := fun y z q => y (.inr (2, z, q.1, q.2)))
     (fun z k => lit (hS z k)) (fun z => lit (hr' z)) (fun _ _ => lb _) (fun _ _ => lb _) fun y => σ fun i => y (.inl i)
   have H3Impl := submoduleGt fun z => submoduleGt_3 (submoduleEqPowIdentity ((cardStrictBound_3 z).trans hX) (a := fun (y : ι ⊕ Fin 3 × X × Fin 3 × Fin w → F) q => y (.inr (0, z, q.1, q.2)))
@@ -227,4 +227,4 @@ lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subrin
     nlinarith [key, Nat.zero_le (card X * (w + 2) ^ 2 * card submoduleSubmonoidEnd), Nat.zero_le (card X * (w + 2) ^ 2 * card subringInProof_43)]
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+end ArithmeticProofFramework.DyadicCycleBound.KeyRanks

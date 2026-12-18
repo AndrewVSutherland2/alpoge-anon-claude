@@ -80,16 +80,16 @@ lemma encodeBoundIdentity [Fintype St] [Fintype subgroupInProof_42] {enc : St �
 def signType_3 (S : MaskedFourVertexModel (subalgebraInProof_5 → F) E intermediateFieldInProof_6 Y) (v : Fin 4) (y : subalgebraInProof_5 ⊕ Y ⊕ E → F) : SignType × ℤ :=
   S.τ v (fun k => y (.inl k)) (fun k => y (.inr (.inl k))) fun k => y (.inr (.inr k))
 structure IntermediateFieldValMaskMaskData (S : MaskedFourVertexModel (subalgebraInProof_5 → F) E intermediateFieldInProof_6 Y) (V : Val) (i : ℕ) : Prop where
-  mask : ∀ ch, SubmoduleMonoCondition V i (evalDistinctEqComapSubmodule fun c => S.mask c ch)
-  flag : SubmoduleMonoCondition V i (evalDistinctEqComapSubmodule S.flag)
+  mask : ∀ ch, SubmoduleMonoCondition V i (graphIndicator fun c => S.mask c ch)
+  flag : SubmoduleMonoCondition V i (graphIndicator S.flag)
   τ : ∀ v, SubmoduleMonoCondition V i (S.signType_3 v)
 
 lemma finrankEqValuationIdentity [Fintype subalgebraInProof_5] [Fintype Y] (S : MaskedFourVertexModel (subalgebraInProof_5 → F) E intermediateFieldInProof_6 Y) {a R : ℕ} (h1 : card subalgebraInProof_5 + card intermediateFieldInProof_6 ≤ a)
     (h2 : card subalgebraInProof_5 + (card Y + card E) ≤ a) (hR : ∀ v c x d, |(S.τ v c x d).2| ≤ R) :
     ∃ φ : (Fin (a + 8) → F) → SignType × ℤ, (∀ y, |(φ y).2| ≤ R) ∧ ∀ V i, V.SrcCompatAevalIffTgtData i φ → S.IntermediateFieldValMaskMaskData V i := by
   let T : Option Bool ⊕ Unit ⊕ Fin 4 → FinSignTypeAttributeData :=
-    Sum.elim (fun ch => { κ := subalgebraInProof_5 ⊕ E, ψ := evalDistinctEqComapSubmodule fun c => S.mask c ch })
-      (Sum.elim (fun _ => { κ := subalgebraInProof_5 ⊕ intermediateFieldInProof_6, ψ := evalDistinctEqComapSubmodule S.flag }) fun v => { κ := subalgebraInProof_5 ⊕ Y ⊕ E, ψ := S.signType_3 v })
+    Sum.elim (fun ch => { κ := subalgebraInProof_5 ⊕ E, ψ := graphIndicator fun c => S.mask c ch })
+      (Sum.elim (fun _ => { κ := subalgebraInProof_5 ⊕ intermediateFieldInProof_6, ψ := graphIndicator S.flag }) fun v => { κ := subalgebraInProof_5 ⊕ Y ⊕ E, ψ := S.signType_3 v })
   have ha : ∀ m, card (T m).κ ≤ a := by
     rintro (ch | _ | v)
     · show card (subalgebraInProof_5 ⊕ E) ≤ a

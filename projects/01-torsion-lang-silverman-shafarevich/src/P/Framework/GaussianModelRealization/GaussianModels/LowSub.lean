@@ -217,7 +217,7 @@ theorem framePreIdentity_6 (t : Matrix κ ι R) (S : Fin C.n → M.Sub ι) :
   · rw [submoduleSystemIffArithmeticAction, ← idealInclusionEqArithmeticAction, framePreIffMul]
     intro j
     have : (C.oneLeValuation j (S j)).map t ≤ (S j ⊓ C.up ι j).map t ⊔ C.low κ j := by
-      rw [oneLeValuation, SubmoduleSystem.Sub.subDirectSumSubmodules]
+      rw [oneLeValuation, SubmoduleSystem.Sub.map_sup]
       exact sup_le_sup_left (arithmeticActionSumMemLe t _) _
     rw [arithmeticActionIdentity_90, e]
     exact this ⟨_, C.framePreIffMul.1 hx j, rfl⟩

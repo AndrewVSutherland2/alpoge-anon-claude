@@ -38,7 +38,7 @@ theorem relIdentity_8 (t : Matrix κ ι R) {A B : M.toSubmoduleSystem.Sub ι} (h
     relIdentity_7]
 theorem relIdentity_31 (t : Matrix κ ι R) {A B : M.toSubmoduleSystem.Sub ι} (h : (A ⊔ B) ⊓ comap t ⊥ = ⊥) :
     M.rel (A.map t) (B.map t) = M.rel A B := by
-  rw [← relIdentity, ← Sub.subDirectSumSubmodules, M.relIdentity_32 t le_sup_right, h, sup_bot_eq, relIdentity]
+  rw [← relIdentity, ← Sub.map_sup, M.relIdentity_32 t le_sup_right, h, sup_bot_eq, relIdentity]
 theorem relIdentity_10 [DecidableEq ι] {t : Matrix κ ι R} {s : Matrix ι κ R} (h : s * t = 1)
     (A B : M.toSubmoduleSystem.Sub ι) : M.rel (A.map t) (B.map t) = M.rel A B :=
   M.relIdentity_31 t (by rw [comapEqBot h, inf_bot_eq])
@@ -85,7 +85,7 @@ theorem subBound_17 (t : Matrix κ ι R) (A B : M.Sub ι) :
   have h₃ := powLePowLeftSuccLeSuccLe (M := M) (SubmoduleSystem.Sub.leInfInfLeLeftLe t A B)
   have h₄ : rank (A ⊓ SubmoduleSystem.Sub.comap t ⊥ ⊔ B ⊓ SubmoduleSystem.Sub.comap t ⊥) ≤ rank ((A ⊔ B) ⊓ SubmoduleSystem.Sub.comap t ⊥) :=
     powLePowLeftSuccLeSuccLe (sup_le (inf_le_inf_right _ le_sup_left) (inf_le_inf_right _ le_sup_right))
-  rw [SubmoduleSystem.Sub.subDirectSumSubmodules] at h₁
+  rw [SubmoduleSystem.Sub.map_sup] at h₁
   rw [← inf_inf_distrib_right]
   linarith
 end FiniteMassSubmoduleSystem

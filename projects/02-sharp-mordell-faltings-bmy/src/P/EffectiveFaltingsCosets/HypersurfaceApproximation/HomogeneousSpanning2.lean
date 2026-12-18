@@ -21,7 +21,7 @@ open Corollaries.LogCotangent
 
 theorem homogeneousSpanning : NumberFieldMvPolynomialCondition_67 := homogeneousSpanning_4 pointZeroMem hgenMvPolynomial
 
-theorem abelianSetting_2 : AlgebraicNumbersPlaceCondition := haveICharZero_5 vojtaConstArithmetic_4
+theorem abelianSetting_2 : AlgebraicNumbersPlaceCondition := haveICharZero_5 logJacobian_placeSum_le_uniform
 
 theorem homogeneousSpanning_6 : NumberFieldMvPolynomialCondition_72 :=
   hqhomInProof homogeneousSpanning (hderivLiftHaveI abelianSetting_2)
@@ -39,11 +39,11 @@ namespace AbelianSetting
 open Corollaries.LogCotangent
 
 theorem homogeneousSpanning_6 : AbelianSetting.NumberFieldMvPolynomialCondition_72 :=
-  AbelianSetting.hqhomInProof additivePointAddEquiv (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard) abelianSetting
+  AbelianSetting.hqhomInProof additivePointAddEquiv (hgoodMono originRedHringSecond invariantForms_closed equivFinCard) abelianSetting
     Arithmetic.AckermannBounds.LogCotangentImpl.homogeneousSpanning_3 Arithmetic.AckermannBounds.LogCotangentImpl.homogeneousSpanning_6
 
 theorem homogeneousSpanning_5 : AbelianSetting.NumberFieldMvPolynomialCondition_65 :=
-  AbelianSetting.univFilter_32 additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard) abelianSetting
+  AbelianSetting.univFilter_32 additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond invariantForms_closed equivFinCard) abelianSetting
     Arithmetic.AckermannBounds.LogCotangentImpl.homogeneousSpanning_3 Arithmetic.AckermannBounds.LogCotangentImpl.homogeneousSpanning_5
 
 end AbelianSetting

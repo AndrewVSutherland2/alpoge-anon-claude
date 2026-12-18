@@ -42,7 +42,7 @@ theorem hGGIndepHspanHsize (size : ∀ G G', ClosedConditionDimCondition 3 G G' 
     (computableConst : ComputableJumpCondition) : BallEtaleSizedIteratesData :=
   denNum totalDegreeHomogeneousComponent totalDegreeDegreeMonomial cardSubmatrix hsizeHdiag hstepHcard leTransDegreeBound hcardCard_7 factorialDvdFactorialMulVecSmul
     leRflMono hcardMvPolynomial hcardIdeal hcardAddBound leRflAddMem hcardHunit hcardDegreeBound hGGHcard_3 finiteGenerator
-    relativeInequalityAtLeRfl hGGValuationCondition_2 valuationConditionElim awayInProof hGGValuationCondition specMonic hGGHcoeff charZeroFractionRing_2
+    relationIdeal_bounded_generators hGGValuationCondition_2 valuationConditionElim awayInProof hGGValuationCondition specMonic hGGHcoeff charZeroFractionRing_2
     hDAlgebraMap hmonoNormalizationMonoid valuationConditionEqZeroOrPos hordBoundValuationCondition hsizeCard_2 genIntermediateField hGGInjective size
     hspanHsize computableConst
 

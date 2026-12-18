@@ -21,7 +21,7 @@ variable {G : Type*} [Group G] [Fintype G]
 noncomputable def mIdentity_38 (H : Subgroup G) (g : G) : ℤ :=
   ((mIdentity_19 H g).choose : ℤ)
 
-theorem mIdentityIdentity (H : Subgroup G) (g : G) : ((mIdentity_38 H g : ℤ) : ℂ) = artinLSeries_3 H 1 g := by
+theorem mIdentityIdentity (H : Subgroup G) (g : G) : ((mIdentity_38 H g : ℤ) : ℂ) = inducedLinearCharacter H 1 g := by
   rw [mIdentity_38, Int.cast_natCast]
   exact (mIdentity_19 H g).choose_spec.symm
 
@@ -83,7 +83,7 @@ theorem addSubgroupMembership_32 : (1 : G → ℤ) ∈ AddSubgroup.closure (rang
 
 theorem sumIdentity_270 {f : G → ℤ} (hf : f ∈ AddSubgroup.closure (rangeEqTop G)) :
     ∃ (ι : Type) (_ : Fintype ι) (H : ι → Subgroup G) (a : ι → ℤ), (∀ i, SubgroupPrimeCondition_2 (H i)) ∧
-      ∀ g : G, ∑ i, (a i : ℂ) * artinLSeries_3 (H i) 1 g = f g := by
+      ∀ g : G, ∑ i, (a i : ℂ) * inducedLinearCharacter (H i) 1 g = f g := by
   induction hf using AddSubgroup.closure_induction with
   | mem f hf =>
     obtain ⟨H, hH, rfl⟩ := hf
@@ -110,7 +110,7 @@ end SubgroupOfEquivOfLeSubgroupOfTheory
 
 theorem sumEqOne_5 (G : Type*) [Group G] [Fintype G] :
     ∃ (ι : Type) (_ : Fintype ι) (H : ι → Subgroup G) (a : ι → ℤ), (∀ i, SubgroupPrimeCondition_2 (H i)) ∧
-      ∀ g : G, ∑ i, (a i : ℂ) * artinLSeries_3 (H i) 1 g = 1 := by
+      ∀ g : G, ∑ i, (a i : ℂ) * inducedLinearCharacter (H i) 1 g = 1 := by
   obtain ⟨ι, hι, H, a, hq, hs⟩ :=
     SubgroupOfEquivOfLeSubgroupOfTheory.sumIdentity_270 (SubgroupOfEquivOfLeSubgroupOfTheory.addSubgroupMembership_32 (G := G))
   exact ⟨ι, hι, H, a, hq, fun g => by rw [hs g]; simp⟩

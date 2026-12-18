@@ -7,7 +7,7 @@ open MvPolynomial NumberField Module Matrix Arithmetic.V.SharpForm
 theorem fIdentityHmult (dim : GermCardCondition) (coord : GermInjectiveCondition) (basis : CharZeroGermCondition_9) (ext : CharZeroGermCondition_8)
     (val : GermMvPolynomialCondition_2) (rootInProof : MvPolynomialBoundedDegreeCondition_6) (ready : GermDepthCondition_2) (lift : NumberFieldGermCondition_8) (level : NumberFieldGermCondition_6)
     (short : GermDepthCondition) (rangeMemNonunits : NumberFieldGermCondition_9) (reindex : CharZeroMatrixCondition_4) (mono : NumberFieldMatrixCondition_38) (topEqLam : SizeDepthCondition_4) :
-    LangConditionCondition := by
+    ExistsDerivMatrixPlaceBounds := by
   intro hreg fIdentity hmult hph hra hll hfb hpr F σ _ _ _ a β X L r J 𝒢 𝒢' ε c ξ hcard algebraMapInProof_156 hT hc hsurj hunits halg
   obtain ⟨hs, hγ⟩ := dim ℚ 𝒢 σ (finrank ℚ F) a c hcard hT
   have hd : 0 < finrank ℚ F := Module.finrank_pos

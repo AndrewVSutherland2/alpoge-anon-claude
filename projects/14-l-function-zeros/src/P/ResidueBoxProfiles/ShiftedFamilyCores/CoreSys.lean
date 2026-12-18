@@ -58,12 +58,12 @@ theorem coreInProof_73 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueF
     (P : Nat.Primes) (errInProof_14 : P ∈ sc.ω.S)
     (E : MixedSampleSpace → Φ × Fin (r + 1) → ZMod ((P : ℕ) ^ sc.n)) (hE : IsUniformLocal E)
     (hEX : ∀ α, eventProbability (fun o => E o α ≠ submoduleInProof_2 _ (fun o' => ((X o' α).val : ℤ)) o) ≤ sc.τ / sc.T) :
-    radius (coreInProof_24 (w := w) P sc.n (artinLSeriesMatrix ρ₀ g) E v) ≤ sc.T ^ (1 / 200 : ℝ) ∧
+    radius (coreInProof_24 (w := w) P sc.n (weightedProfile ρ₀ g) E v) ≤ sc.T ^ (1 / 200 : ℝ) ∧
       radius (coreInProof_27 (w := w) P ρ₀ A) ≤ sc.T ^ (1 / 200 : ℝ) ∧
       -(ResidueFamilyEstimates.oneInProof sc 3 * radius (coreInProof_27 (w := w) P ρ₀ A)) ≤
-        conePairing (coreInProof_24 (w := w) P sc.n (artinLSeriesMatrix ρ₀ g) E v) (coreInProof_27 (w := w) P ρ₀ A) := by
+        conePairing (coreInProof_24 (w := w) P sc.n (weightedProfile ρ₀ g) E v) (coreInProof_27 (w := w) P ρ₀ A) := by
   have h7 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P errInProof_14
-  set t := coreInProof_24 (w := w) P sc.n (artinLSeriesMatrix ρ₀ g) E v with ht
+  set t := coreInProof_24 (w := w) P sc.n (weightedProfile ρ₀ g) E v with ht
   set p := coreInProof_27 (w := w) P ρ₀ A with hp
   set ϱ : ℝ≥0 := (r : ℝ≥0) + ρ₀ with coreInProof_106
   set u := sc.T ^ (1 / 1000 : ℝ) with starProjectionInProof
@@ -91,8 +91,8 @@ theorem coreInProof_73 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueF
   have hA : IsUniformLocal A := ExportDependsOnTheory.submoduleHASubmodule eqvInProof_52
   have hX : Loc X := eqvInProof_52.1.comp Prod.fst
   have modInProof : Indep A X := (IsUniformLocal.pEqZero eqvInProof_52).symm
-  have ha : ∀ φ, MeasurableConditionCondition sc.n (artinLSeriesMatrix ρ₀ g φ) := fun φ i => (hst (φ, i)).smul _
-  have hLamBound_3 : ∀ φ i, ∀ μ ∈ windowRange (P : ℕ), artinLSeriesMatrix ρ₀ g φ i 0 μ ≤ ϱ := by
+  have ha : ∀ φ, MeasurableConditionCondition sc.n (weightedProfile ρ₀ g φ) := fun φ i => (hst (φ, i)).smul _
+  have hLamBound_3 : ∀ φ i, ∀ μ ∈ windowRange (P : ℕ), weightedProfile ρ₀ g φ i 0 μ ≤ ϱ := by
     intro φ i μ _
     show (((r - (i : ℕ) : ℕ) : ℝ≥0) + ρ₀) * g (φ, i) 0 μ ≤ ϱ
     have h1 : ((r - (i : ℕ) : ℕ) : ℝ≥0) ≤ (r : ℝ≥0) := by exact_mod_cast Nat.sub_le r i
@@ -138,7 +138,7 @@ theorem coreInProof_73 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueF
           calc ((r : ℝ) + 1) * (sc.n * Real.log P) ≤ ((r : ℝ) + 1) * u := by gcongr
             _ ≤ (((r : ℝ) + 1) * u) ^ 2 := by nlinarith
       _ = ((r : ℝ) + 1) * u := Real.sqrt_sq (by positivity)
-  have honeImpl : ∀ φ, radius (coneRev (w.sys P h7) sc.n (artinLSeriesMatrix ρ₀ g φ) (fun o l => E o (φ, l)) v) ≤
+  have honeImpl : ∀ φ, radius (coneRev (w.sys P h7) sc.n (weightedProfile ρ₀ g φ) (fun o l => E o (φ, l)) v) ≤
       ϱ * (((r : ℝ) + 1) * u) := by
     intro φ
     have hZImpl := addGt_30 P sc.n hE φ

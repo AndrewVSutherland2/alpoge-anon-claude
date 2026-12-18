@@ -54,9 +54,9 @@ def hasDerivAtGtAeval (a : ℝ) : ℝ := max a 4 + 2
 
 def kkImpl (C A₁ : ℝ) : ℕ := ⌈C⌉₊ + 2 * ⌈A₁⌉₊ + 30
 
-def artinLSeries_33 (a x : ℝ) : ℝ := x ^ hasDerivAtGtAeval a
+def firstScale (a x : ℝ) : ℝ := x ^ hasDerivAtGtAeval a
 
-def secondScale (C A₁ a x : ℝ) : ℝ := artinLSeries_33 a x ^ kkImpl C A₁
+def secondScale (C A₁ a x : ℝ) : ℝ := firstScale a x ^ kkImpl C A₁
 
 def aevalDistinct_6 (C A₁ a x : ℝ) : ℝ := secondScale C A₁ a x ^ kkImpl C A₁
 
@@ -64,7 +64,7 @@ def aevalDistinct_8 (C A₁ a x : ℝ) : ℝ := aevalDistinct_6 C A₁ a x ^ (30
 
 def kappa (A₁ x : ℝ) : ℕ := ⌈(x ^ (-A₁))⁻¹ ^ 2⌉₊
 
-def algebraMapNeZero (a x : ℝ) : ℕ := ⌈artinLSeries_33 a x ^ 25⌉₊
+def algebraMapNeZero (a x : ℝ) : ℕ := ⌈firstScale a x ^ 25⌉₊
 
 def matrixEqN (C A₁ a x : ℝ) : ℕ := ⌈aevalDistinct_6 C A₁ a x ^ (25 * C)⌉₊
 
@@ -121,8 +121,8 @@ structure SearchProcedureCarrier (C cp A₁ a x η : ℝ) (n m side : ℕ) (subr
   hEqIdentity : eq₂ = eq' - n
   hSubIdentity_2 : e₁' = e₁ - n
   hSubIdentity : e₃ = e₁' - n
-  hArtinLSeriesIdentity : carrierInProof_14 = artinLSeries_33 a x
-  hArtinLSeriesIdentity_2 : hOneNeZero = secondScale C A₁ a x
+  eq_firstScale : carrierInProof_14 = firstScale a x
+  eq_secondScale : hOneNeZero = secondScale C A₁ a x
   hAevalDistinctIdentity : hOrder_17 = aevalDistinct_6 C A₁ a x
   hAevalDistinctIdentity_2 : nEq_2 = aevalDistinct_8 C A₁ a x
 

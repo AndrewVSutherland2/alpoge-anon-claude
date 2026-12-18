@@ -20,16 +20,16 @@ section NumberFieldLogHeightCondition
 
 def stepCount (β : ℝ) (r : ℕ) : ℕ := ⌈60 * (r : ℝ) / β⌉₊
 
-def artinLSeriesCutOutInWeight_2 (β : ℝ) (r : ℕ) : ℕ := stepCount β r + 2 * r
+def interpDenominator (β : ℝ) (r : ℕ) : ℕ := stepCount β r + 2 * r
 
-def cexpInProof_2 (β : ℝ) (r : ℕ) : ℝ := (2 - β / 2) * stepCount β r / (3 * artinLSeriesCutOutInWeight_2 β r)
+def cexpInProof_2 (β : ℝ) (r : ℕ) : ℝ := (2 - β / 2) * stepCount β r / (3 * interpDenominator β r)
 
-def artinLSeriesCutOutInWeight_3 (h : ℝ) : ℝ := 7 / 5 * h
+def centerScale (h : ℝ) : ℝ := 7 / 5 * h
 
 def measureUnitAddTorus (h η : ℝ) (k : ℤ) : ℝ := h * Real.exp ((k + 1) * η)
 
 def ExpCondition_10 (h η β : ℝ) (k : ℤ) : Prop :=
-  artinLSeriesCutOutInWeight_3 h * (1 - β) ≤ h * Real.exp (k * η) ∧ measureUnitAddTorus h η k ≤ artinLSeriesCutOutInWeight_3 h * (1 + β)
+  centerScale h * (1 - β) ≤ h * Real.exp (k * η) ∧ measureUnitAddTorus h η k ≤ centerScale h * (1 + β)
 
 def logInProof_13 (η : ℝ) : ℤ := ⌈Real.log 2 / η⌉
 
@@ -45,9 +45,9 @@ section SignTypeValCondition
 variable (h η β : ℝ) (r : ℕ)
 
 def maxMin_4 (b c : ℝ) (l : ℕ) (μ : ℝ) : ℝ :=
-  (3 * artinLSeriesCutOutInWeight_3 h * (c + stepCount β r * b / 2) +
-      max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) * ((stepCount β r : ℝ) / 2 - l)) /
-    (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)
+  (3 * centerScale h * (c + stepCount β r * b / 2) +
+      max 0 (6 * min (centerScale h * b) μ - 3 * centerScale h * b - 2 * μ) * ((stepCount β r : ℝ) / 2 - l)) /
+    (3 * centerScale h * interpDenominator β r)
 
 def matrixInProof_201 (b c : MatrixInProof) (l : ℕ) : MatrixInProof := fun j k =>
   Real.toNNReal (maxMin_4 h β r (b j k) (c j k) l (measureUnitAddTorus h η k))
@@ -64,12 +64,12 @@ def countablePolynomial (ω : MatrixInProof) : MatrixInProof := fun j k =>
   else if RangeSubmoduleCondition η k₀ k then (if j < r then ((2 * r - j : ℕ) : ℝ≥0) else 0) else 0
 
 def matrixInProof_102 (ω : MatrixInProof) (l : ℕ) : MatrixInProof := fun j k =>
-  (((stepCount β r - l : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ ω j k + countablePolynomial h η β r k₀ ω j k) / (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)
+  (((stepCount β r - l : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ ω j k + countablePolynomial h η β r k₀ ω j k) / (interpDenominator β r : ℝ≥0)
 
 def PpImpl (ω : MatrixInProof) (l : ℕ) : MatrixInProof := fun j k =>
   if ExpCondition_10 h η β k then matrixInProof_201 h η β r ω (fun j k => (r : ℝ≥0) * ω j k) l j k
   else if RangeSubmoduleCondition η k₀ k then
-    (if j < r then Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * artinLSeriesCutOutInWeight_2 β r)) else 0)
+    (if j < r then Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * interpDenominator β r)) else 0)
   else 0
 
 def idealInProof_3 (l : ℕ) : MatrixInProof := fun ν k =>
@@ -103,8 +103,8 @@ section Map
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : ℕ}
 
-def artinLSeriesCutOutInWeight_4 (β : ℝ) (r : ℕ) (l : Fin (stepCount β r + 1)) : ℝ≥0 :=
-  ((stepCount β r - l + r : ℕ) : ℝ≥0) / (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)
+def interpWeight (β : ℝ) (r : ℕ) (l : Fin (stepCount β r + 1)) : ℝ≥0 :=
+  ((stepCount β r - l + r : ℕ) : ℝ≥0) / (interpDenominator β r : ℝ≥0)
 
 def boxInProof_16 (q : ℕ) :
     BoxShearEstimates.Box (fun _ : SubringOrderExponentTestData Φ β r => q) ≃ (Fin (stepCount β r + 1) → BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q) where
@@ -115,12 +115,12 @@ def boxInProof_16 (q : ℕ) :
 
 def valuationSubringInProof_9 {q : ℕ} [NeZero q] (y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)) :
     FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q) :=
-  FamilyOperations.comap (boxInProof_16 q) (FamilyOperations.uniqueApplySymmApply _) (FamImpl.pi fun l => FamImpl.smul (artinLSeriesCutOutInWeight_4 β r l) y)
+  FamilyOperations.comap (boxInProof_16 q) (FamilyOperations.uniqueApplySymmApply _) (FamImpl.pi fun l => FamImpl.smul (interpWeight β r l) y)
 
 def setoidInProof {q : ℕ} [NeZero q] (v : SpecAlgebraicClosureCarrier) (q' : ℕ) [NeZero q'] (Y : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q)) :
     FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q') :=
-  FamImpl.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)
-    (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => q') v (2 * r : ℝ≥0) (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) Y))
+  FamImpl.smul ((interpDenominator β r : ℝ≥0)⁻¹)
+    (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => q') v (2 * r : ℝ≥0) (FamImpl.smul (interpDenominator β r : ℝ≥0) Y))
 
 def onePointZMod_3 : Fin 3 → ℤ := ![1, 2, -1]
 
@@ -130,7 +130,7 @@ theorem injectiveInProof_13 : Function.Injective onePointZMod_3 := by
 
 def famBox_3 (h : ℝ) {q : ℕ} [NeZero q] (q' : ℕ) [NeZero q'] (R₀ : ℕ)
     (Y : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q)) : FamImpl w (BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => q') :=
-  FamilyOperations.aevalEqAlgebraMap injectiveInProof_13 (0, 1) (Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)) R₀ fun i =>
+  FamilyOperations.aevalEqAlgebraMap injectiveInProof_13 (0, 1) (Real.toNNReal (centerScale h * interpDenominator β r)) R₀ fun i =>
     setoidInProof (some (onePointZMod_3 i)) q' Y
 
 end Map

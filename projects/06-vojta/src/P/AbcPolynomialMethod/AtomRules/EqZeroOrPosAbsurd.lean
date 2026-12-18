@@ -27,9 +27,9 @@ theorem eqZeroOrPosAbsurd_2 : ArithmeticOrderReductionHypotheses_8 := by
   set O : submoduleInProof_6 (Atom T) := G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s (V := Pt T)
   set Y : submoduleInProof_6 (Atom T) := .atom (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s ((r.z, true) : Pt T) {f.ϖ} r.θ)
   set Y' : submoduleInProof_6 (Atom T) := .atom (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s (0 : Pt T) {f.ϖ} (f.g + r.θ))
-  have hAZ : ((M ⊓ Y) ⊔ O).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T (some r.z) a) :=
+  have hAZ : ((M ⊓ Y) ⊔ O).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T (some r.z) a) :=
     boundedDegreeGBound T s m hH r.z {f.ϖ} r.θ ((ihxInProof_4 T hH.wf T.k le_rfl r hr).2.2.2.2.2.2 f hf).2.2.2.2
-  have hAO : ((M ⊓ Y') ⊔ O).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T none a) :=
+  have hAO : ((M ⊓ Y') ⊔ O).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T none a) :=
     argumentInProof_2 T s m hH (.atom (.t T.o {f.ϖ} (f.g + r.θ))) ⟨((atomInProof_3 T hH.wf r hr).2 f hf).2, hH.wf.zero⟩
   have sZ : subalgebraMvPolynomial_2 (M ⊓ Y) + subalgebraMvPolynomial_2 O ≤ w := by
     have h : subalgebraMvPolynomial_2 (M ⊓ Y) + subalgebraMvPolynomial_2 O ≤ 7 * m ^ 2 * 1 := atomInProof_2 T s m hH true (.atom (.t r.z {f.ϖ} r.θ))

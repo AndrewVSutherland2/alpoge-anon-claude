@@ -85,8 +85,8 @@ private theorem expBound_82 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (�
     q) (i : Fin N)
     (v : InfinitePlace F) (x : Fin N → 𝓞 F) {H R : ℝ} (hH : 0 ≤ H) (hB : ∀ j, v (B f i j : F) ≤ H)
     (hx : ∀ j, v (x j : F) ≤ Real.exp R) :
-    v (arithmeticRoth_3 B f i fun j => (x j : F)) ≤ N * H * Real.exp R := by
-  unfold arithmeticRoth_3
+    v (matrixFormValue B f i fun j => (x j : F)) ≤ N * H * Real.exp R := by
+  unfold matrixFormValue
   calc v (∑ j : Fin N, ((B f i j : 𝓞 F) : F) * (x j : F))
       ≤ ∑ j : Fin N, v (((B f i j : 𝓞 F) : F) * (x j : F)) := v.1.sum_le _ _
     _ ≤ ∑ _j : Fin N, H * Real.exp R := Finset.sum_le_sum fun j _ => by
@@ -265,7 +265,7 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_139) : NumberFieldFinr
       unfold kappa8; push_cast
       linarith [Nat.cast_nonneg (α := ℝ) (kappa6 N q), Nat.cast_nonneg (α := ℝ) (kappa7 N q)]
     linarith
-  have hg : ∀ w, arithmeticRoth_37 q t (c w) = l * ∑ i, c w i + N * s := fun w => rfl
+  have hg : ∀ w, infPlaceExponentTerm q t (c w) = l * ∑ i, c w i + N * s := fun w => rfl
   have hSLeMul : ∀ w, ∑ i, c w i ≤ N := fun w => by
     calc ∑ i, c w i ≤ ∑ _i : Fin N, (1 : ℝ) := Finset.sum_le_sum fun i _ => hc1 w i
       _ = N := by rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
@@ -287,15 +287,15 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_139) : NumberFieldFinr
   have hPowEqMulLeMulOfNonnegLeft_4 : (d : ℝ) * N ≤ d * N ^ 2 := mul_le_mul_of_nonneg_left fN (by linarith)
   have hNsImpl : 0 ≤ (N : ℝ) * s := mul_nonneg hNpos.le (by linarith)
   have hA1 : 1 ≤ A := by rw [hMvPolynomialIdentity_6]; linarith
-  have submonoidInProof : ∀ w, 1 ≤ A - arithmeticRoth_37 q t (c w) := fun w => by
+  have submonoidInProof : ∀ w, 1 ≤ A - infPlaceExponentTerm q t (c w) := fun w => by
     have := mul_le_mul_of_nonneg_left (hSLeMul w) hAlgebraMapNeZero
     rw [hg, hMvPolynomialIdentity_6]
     linarith
-  have G2 : ∀ w, 1 ≤ A + arithmeticRoth_37 q t (c w) := fun w => by
+  have G2 : ∀ w, 1 ≤ A + infPlaceExponentTerm q t (c w) := fun w => by
     have := mul_le_mul_of_nonneg_left (hSge w) hAlgebraMapNeZero
     rw [hg, hMvPolynomialIdentity_6]
     linarith
-  have MvPolynomialIdealCondition : ∀ w v, arithmeticRoth_37 q t (c w) - arithmeticRoth_37 q t (c v) ≤ 2 * A - 1 := fun w v => by
+  have MvPolynomialIdealCondition : ∀ w v, infPlaceExponentTerm q t (c w) - infPlaceExponentTerm q t (c v) ≤ 2 * A - 1 := fun w v => by
     have h1 := mul_le_mul_of_nonneg_left (hSLeMul w) hAlgebraMapNeZero
     have h2 := mul_le_mul_of_nonneg_left (hSge v) hAlgebraMapNeZero
     rw [hg, hg, hMvPolynomialIdentity_6]
@@ -304,13 +304,13 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_139) : NumberFieldFinr
     have := hc2Impl w i
     rw [hMvPolynomialIdentity_6]
     linarith
-  have hMulIdentity_102 : ∀ w, J ≤ (A - arithmeticRoth_37 q t (c w)) * J := fun w => by
+  have hMulIdentity_102 : ∀ w, J ≤ (A - infPlaceExponentTerm q t (c w)) * J := fun w => by
     have := mul_nonneg (sub_nonneg.mpr (submonoidInProof w)) hJ0Impl
     linarith
-  have hAddIdentity_81 : ∀ w, J ≤ (A + arithmeticRoth_37 q t (c w)) * J := fun w => by
+  have hAddIdentity_81 : ∀ w, J ≤ (A + infPlaceExponentTerm q t (c w)) * J := fun w => by
     have := mul_nonneg (sub_nonneg.mpr (G2 w)) hJ0Impl
     linarith
-  have hMulIdentity_115 : ∀ w v, (arithmeticRoth_37 q t (c w) - arithmeticRoth_37 q t (c v)) * J ≤ (2 * A - 1) * J :=
+  have hMulIdentity_115 : ∀ w v, (infPlaceExponentTerm q t (c w) - infPlaceExponentTerm q t (c v)) * J ≤ (2 * A - 1) * J :=
     fun w v => mul_le_mul_of_nonneg_right (MvPolynomialIdealCondition w v) hJ0Impl
   have hAddEqMulLeMulOfNonnegRight_2 : ∀ w i, 2 * J ≤ (2 * A + c w i) * J := fun w i => mul_le_mul_of_nonneg_right (subgroupInProof_6 w
       i) hJ0Impl
@@ -321,9 +321,9 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_139) : NumberFieldFinr
         Finset.card_eq_sum_ones]
     exact Finset.sum_le_sum fun w _ => InfinitePlace.mult_pos
   obtain ⟨num⟩ := Function.Embedding.nonempty_of_card_le hcard
-  obtain ⟨θ, hIcoMembership⟩ := hC d F hd (fun w => Real.exp ((A - arithmeticRoth_37 q t (c w)) * J))
+  obtain ⟨θ, hIcoMembership⟩ := hC d F hd (fun w => Real.exp ((A - infPlaceExponentTerm q t (c w)) * J))
     (fun w => (Real.exp_pos _).le)
-  have hθ : ∀ v : InfinitePlace F, |v (θ : F) - Real.exp ((A - arithmeticRoth_37 q t (c v)) * J)| ≤
+  have hθ : ∀ v : InfinitePlace F, |v (θ : F) - Real.exp ((A - infPlaceExponentTerm q t (c v)) * J)| ≤
       Real.exp (logDiscr_4 F d) := fun v => hIcoMembership v
   have hInfinitePlace : ∀ ρ : Fin d, ∃ x : 𝓞 F, ∀ w : InfinitePlace F,
       |w (x : F) - (if num w = ρ then Real.exp (2 * A * J) else 0)| ≤ Real.exp (logDiscr_4 F d) :=
@@ -361,22 +361,22 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_139) : NumberFieldFinr
     by_cases h : num v = ρ
     · rw [← h]; exact hNumIdentity_2 v
     · exact (hε0 ρ v h).trans (Real.exp_le_exp.mpr (by linarith))
-  have hExpIdentity_49 : ∀ v : InfinitePlace F, v (θ : F) ≤ Real.exp ((A - arithmeticRoth_37 q t (c v)) * J +
+  have hExpIdentity_49 : ∀ v : InfinitePlace F, v (θ : F) ≤ Real.exp ((A - infPlaceExponentTerm q t (c v)) * J +
       1) := fun v => by
     have h := (abs_sub_le_iff.mp (hθ v)).1
     exact (by
-        linarith : v (θ : F) ≤ Real.exp ((A - arithmeticRoth_37 q t (c v)) * J) + Real.exp (logDiscr_4 F d)).trans
+        linarith : v (θ : F) ≤ Real.exp ((A - infPlaceExponentTerm q t (c v)) * J) + Real.exp (logDiscr_4 F d)).trans
       (expBound_15 (by linarith [hMulIdentity_102 v]))
-  have hExpIdentity_48 : ∀ v : InfinitePlace F, Real.exp ((A - arithmeticRoth_37 q t (c v)) * J - 1) ≤ v (θ :
+  have hExpIdentity_48 : ∀ v : InfinitePlace F, Real.exp ((A - infPlaceExponentTerm q t (c v)) * J - 1) ≤ v (θ :
       F) := fun v => by
     have h := (abs_sub_le_iff.mp (hθ v)).2
     exact (expBound_77 (b := logDiscr_4 F d) (by linarith [hMulIdentity_102 v])).trans (by linarith)
   have hCoeffBound : ∀ (v : InfinitePlace F) f i j, v (B f i j : F) ≤ maxHouse B :=
     fun v f i j => (houseBound_2 _ v).trans (houseLeMaxHouse B f i j)
-  have mulLeAdd : ∀ f i b, ((∑ k, B f i k * y b k : 𝓞 F) : F) = arithmeticRoth_3 B f i (fun j => ((y b j : 𝓞 F)
+  have mulLeAdd : ∀ f i b, ((∑ k, B f i k * y b k : 𝓞 F) : F) = matrixFormValue B f i (fun j => ((y b j : 𝓞 F)
       : F)) := by
     intro f i b
-    simp only [arithmeticRoth_3, RingOfIntegers.coe_eq_algebraMap, map_sum, map_mul]
+    simp only [matrixFormValue, RingOfIntegers.coe_eq_algebraMap, map_sum, map_mul]
   have hyv : ∀ (v : InfinitePlace F) b j, v (y b j : F) ≤ Real.exp (J + Y) := fun v b j => by
     have h := expBound_80 hd v (B (infinitePlaceInProof_42 v)) (hB (infinitePlaceInProof_42 v)) expInProof_149 (fun v' => hCoeffBound v' (infinitePlaceInProof_42 v)) (y b)
       (R := J) (fun i => by
@@ -443,12 +443,12 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_139) : NumberFieldFinr
     rw [mulIdentity_223, mulLeAdd]
     by_cases hvImpl : v = w
     · subst hvImpl
-      calc v (ε (num v) : F) * v (arithmeticRoth_3 B (infinitePlaceInProof_42 v) i fun j => ((y b j : 𝓞 F) : F))
+      calc v (ε (num v) : F) * v (matrixFormValue B (infinitePlaceInProof_42 v) i fun j => ((y b j : 𝓞 F) : F))
           ≤ Real.exp (2 * A * J + 1) * Real.exp (c v i * J) :=
             mul_le_mul (hNumIdentity_2 v) (hL v i b) (apply_nonneg _ _) (Real.exp_pos _).le
         _ ≤ _ := by rw [← Real.exp_add, Real.exp_le_exp]; linarith
     · have hNeInProof : num v ≠ num w := fun h => hvImpl (num.injective h)
-      calc v (ε (num w) : F) * v (arithmeticRoth_3 B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F))
+      calc v (ε (num w) : F) * v (matrixFormValue B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F))
           ≤ Real.exp (logDiscr_4 F d) * ((N : ℝ) * maxHouse B * Real.exp (J + Y)) :=
             mul_le_mul (hε0 _ v hNeInProof)
               (expBound_82 B (infinitePlaceInProof_42 w) i v (y b) hH0.le (fun j => hCoeffBound v _ i j) (fun j => hyv v b
@@ -464,12 +464,12 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_139) : NumberFieldFinr
     by_cases hvImpl : v = w
     · subst hvImpl
       calc v (ε (num v) : F) * v (θ : F)
-          ≤ Real.exp (2 * A * J + 1) * Real.exp ((A - arithmeticRoth_37 q t (c v)) * J + 1) :=
+          ≤ Real.exp (2 * A * J + 1) * Real.exp ((A - infPlaceExponentTerm q t (c v)) * J + 1) :=
             mul_le_mul (hNumIdentity_2 v) (hExpIdentity_49 v) (apply_nonneg _ _) (Real.exp_pos _).le
         _ ≤ _ := by rw [← Real.exp_add, Real.exp_le_exp]; linarith
     · have hNeInProof : num v ≠ num w := fun h => hvImpl (num.injective h)
       calc v (ε (num w) : F) * v (θ : F)
-          ≤ Real.exp (logDiscr_4 F d) * Real.exp ((A - arithmeticRoth_37 q t (c v)) * J + 1) :=
+          ≤ Real.exp (logDiscr_4 F d) * Real.exp ((A - infPlaceExponentTerm q t (c v)) * J + 1) :=
             mul_le_mul (hε0 _ v hNeInProof) (hExpIdentity_49 v) (apply_nonneg _ _) (Real.exp_pos _).le
         _ ≤ _ := by rw [← Real.exp_add, Real.exp_le_exp]; linarith [hMulIdentity_115 w v]
   ·
@@ -501,21 +501,21 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_139) : NumberFieldFinr
     have hnorm : |(Algebra.norm ℤ ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ) : ℝ)| =
         ∏ v : InfinitePlace F, v (((∑ ρ, ε ρ) ^ kappa13 N q d t * θ : 𝓞 F) : F) ^ v.mult := by
       rw [InfinitePlace.prod_eq_abs_norm, ← Algebra.coe_norm_int, Rat.cast_abs, Rat.cast_intCast]
-    have hLogEqLogNatCastNonneg : ∀ v : InfinitePlace F, (2 * A * J - 2) * e + ((A - arithmeticRoth_37 q t (c v)) * J - 1) ≤
+    have hLogEqLogNatCastNonneg : ∀ v : InfinitePlace F, (2 * A * J - 2) * e + ((A - infPlaceExponentTerm q t (c v)) * J - 1) ≤
         Real.log (v (((∑ ρ, ε ρ) ^ kappa13 N q d t * θ : 𝓞 F) : F)) := fun v => by
       have hs0 := (Real.exp_pos _).trans_le (hExpIdentity_34 v)
       have hValuePos_26 := (Real.exp_pos _).trans_le (hExpIdentity_48 v)
       rw [incInProof_2, Real.log_mul (pow_pos hs0 _).ne' hValuePos_26.ne', Real.log_pow, ← he]
       have h1 : 2 * A * J - 2 ≤ Real.log (v ((∑ ρ, ε ρ : 𝓞 F) : F)) :=
         (Real.le_log_iff_exp_le hs0).mpr (hExpIdentity_34 v)
-      have h2 : (A - arithmeticRoth_37 q t (c v)) * J - 1 ≤ Real.log (v (θ : F)) :=
+      have h2 : (A - infPlaceExponentTerm q t (c v)) * J - 1 ≤ Real.log (v (θ : F)) :=
         (Real.le_log_iff_exp_le hValuePos_26).mpr (hExpIdentity_48 v)
       have h3 := mul_le_mul_of_nonneg_left h1 (by linarith : (0 : ℝ) ≤ e)
       linarith
     have hmult : (∑ v : InfinitePlace F, (v.mult : ℝ)) = d := by
       rw [← hd]
       exact_mod_cast InfinitePlace.sum_mult_eq
-    have hsplit : ∑ v : InfinitePlace F, (v.mult : ℝ) * ((2 * A * J - 2) * e + ((A - arithmeticRoth_37 q t (c
+    have hsplit : ∑ v : InfinitePlace F, (v.mult : ℝ) * ((2 * A * J - 2) * e + ((A - infPlaceExponentTerm q t (c
         v)) * J - 1))
         = ((2 * A * J - 2) * e + A * J - 1 - N * s * J) * ∑ v : InfinitePlace F, (v.mult : ℝ)
           - l * J * ∑ v : InfinitePlace F, ∑ i, (v.mult : ℝ) * c v i := by
@@ -529,7 +529,7 @@ theorem finrankPosHNpos (hC : NumberFieldFinrankCondition_139) : NumberFieldFinr
     have hDMemJ : (d : ℝ) * (2 * e + 1) ≤ d * J := mul_le_mul_of_nonneg_left hMvPolynomialEqCoeff (by linarith)
     rw [hnorm, Real.log_prod (fun v _ => (pow_pos (hSumIdentity_10 v) _).ne')]
     simp only [Real.log_pow]
-    calc _ ≤ ∑ v : InfinitePlace F, (v.mult : ℝ) * ((2 * A * J - 2) * e + ((A - arithmeticRoth_37 q t (c v))
+    calc _ ≤ ∑ v : InfinitePlace F, (v.mult : ℝ) * ((2 * A * J - 2) * e + ((A - infPlaceExponentTerm q t (c v))
            * J - 1)) := by
           rw [hsplit, hmult]; linarith
       _ ≤ _ := Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_left (hLogEqLogNatCastNonneg v) (Nat.cast_nonneg _)

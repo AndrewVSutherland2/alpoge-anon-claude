@@ -1,11 +1,11 @@
 module
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxProfiles.RationalPointProperty.Chart
 public import P.ResidueBoxFamilies.RationalPointProperty.AddRightEmbeddingValRev
 public import P.ResidueBoxFamilies.RampProfiles.Matrix
 public import P.ResidueBoxFamilies.RampProfiles.PowLeGam
 public import P.GaloisPrimeEstimates.ScaleParameters.ExistsNeZeroMeasurableCondition
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 
 @[expose] public section
@@ -31,7 +31,7 @@ theorem mulLePow_143 {Θ : ℝ} (h : 100 ≤ Θ) :
   have h1 := mul_nonneg (sq_nonneg Θ) (sub_nonneg.2 h)
   exact ⟨by nlinarith, by nlinarith [sq_nonneg Θ], by nlinarith, by nlinarith [sq_nonneg Θ]⟩
 
-theorem existsNeZeroUnpairPair (hTS : ArtinLSeriesCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∃ C₀ C c : ℕ,
+theorem existsNeZeroUnpairPair (hTS : ExistsCoefficientNetWithTransfer) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∃ C₀ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ → ResidueFamilyEstimates.TendstoNhdsCondition sc →
     ∀ (ε Θ : ℝ) (m κ : ℕ), 0 < ε → ε ≤ 1 / 10 → g.η ≤ 1 / 10 → κ = ⌈ε⁻¹ ^ 2⌉₊ → 1 ≤ m → m ≤ sc.n →
@@ -44,8 +44,8 @@ theorem existsNeZeroUnpairPair (hTS : ArtinLSeriesCondition) : ∃ c₀ : ℕ, �
       (Fintype.card G : ℝ) ≤ sc.T → (∀ v, (ρ v : ℝ) ≤ Θ) → (q' : ℝ) ≤ q → Real.log q ≤ Θ →
       (Fintype.card (CoeffIndex G κ m) : ℝ) ≤ Θ →
     ∀ (Rx : ℕ) (o : ℝ),
-      (∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') (artinLSeriesFilter_2 i) (ρ (artinLSeriesFilter_2 i) : ℝ≥0) (Y (artinLSeriesFilter_2 i)))) (Rx / ϖ) o) →
+      (∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i))
+        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') (threePoints i) (ρ (threePoints i) : ℝ≥0) (Y (threePoints i)))) (Rx / ϖ) o) →
     ∀ (N₁ : ℕ) [NeZero N₁], (N₁ : ℝ) * (C : ℝ) ^ (2 * m) * ((κ : ℝ) * m) ^ (2 * C) * sc.T ^ (2 * c) ≤ q' →
       ((C : ℝ) / ε) ^ (2 * m) * sc.T ^ c ≤ N₁ →
     ∀ ζ : ∀ α : CoeffIndex G κ m, NeZeroFamZModCellData w sc N₁ (icoIndicator_3 g i₀ kl hMap (α.1.2, α.2)), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
@@ -145,11 +145,11 @@ theorem existsNeZeroUnpairPair (hTS : ArtinLSeriesCondition) : ∃ c₀ : ℕ, �
     FamilyOperations.actInProof (RangeFactorizationToNatEqMaxTheory.zMod_124 hByIdentity v 𝓔 N _ Θ hinj heightLeFinrank hNB realInProof_54 logInProof_150 hLe_50 (ρ v)
       (hMvPolynomialIdentity_46 v) (hr v) hM (Y v)) (le_mul_of_one_le_right hUnfoldIdentity_22 hM1)
   have hValueNonneg_23 : (0 : ℝ) ≤ 2 * (Θ + Θ) := by linarith
-  let conditionInProof : SpecAlgebraicClosureCarrier → Prop := fun v => ∃ i : Fin 3, artinLSeriesFilter_2 i = v
+  let conditionInProof : SpecAlgebraicClosureCarrier → Prop := fun v => ∃ i : Fin 3, threePoints i = v
   let x : SpecAlgebraicClosureCarrier → FamImpl w (∀ _ : CoeffIndex G κ m, ZMod q') := fun v =>
     if conditionInProof v then ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') v (ρ v : ℝ≥0) (Y v) else FamilyOperations.aevalIff
-  have hxB : ∀ i : Fin 3, x (artinLSeriesFilter_2 i) =
-      ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') (artinLSeriesFilter_2 i) (ρ (artinLSeriesFilter_2 i) : ℝ≥0) (Y (artinLSeriesFilter_2 i)) :=
+  have hxB : ∀ i : Fin 3, x (threePoints i) =
+      ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoeffIndex G κ m => q') (threePoints i) (ρ (threePoints i) : ℝ≥0) (Y (threePoints i)) :=
     fun i => if_pos ⟨i, rfl⟩
   have discriminantInProof_6 : ∀ v, FamilyOperations.distLeAdd (x v) (Real.log (∏ _α : CoeffIndex G κ m, (q : ℝ))) (2 * (Θ + Θ)) 0 := by
     intro v

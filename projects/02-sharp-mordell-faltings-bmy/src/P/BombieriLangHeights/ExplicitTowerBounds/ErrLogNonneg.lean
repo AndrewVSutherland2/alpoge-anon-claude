@@ -8,10 +8,10 @@ noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties
   Arithmetic.ExplicitHeights Arithmetic.DivisorialModels
-open Arithmetic.ExplicitHeights.LiftLangCondition (pairInProof_3 algOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16 logHeightBound_4
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (pairInProof_3 algOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16 logHeightBound_4
   logNonneg)
 
-namespace LiftLangCondition
+namespace FormValueInequalityOfCore
 
 theorem gLeTower {g s : ℕ} {G : ℕ → ℕ} (hG : lamInProof (g + 1) G) (hs : G^[(2 * G (G g) + 1) * G g] g ≤ s) :
     G^[(g + 1) * G g] g ≤ s ∧ G (G g) ≤ s := by
@@ -22,12 +22,12 @@ theorem gLeTower {g s : ℕ} {G : ℕ → ℕ} (hG : lamInProof (g + 1) G) (hs :
     hG.powBoundInProof_6 ((show 2 ≤ G g by omega).trans (Nat.le_mul_of_pos_left _ (by omega))) le_rfl
   exact h3.trans hs
 
-end LiftLangCondition
+end FormValueInequalityOfCore
 
-theorem errLogNonneg : TowerFactorials.LiftLangCondition := by
+theorem errLogNonneg : TowerFactorials.FormValueInequalityOfCore := by
   intro hS s N e err hC hErrBound errInProof_16 g P T m k r f p q hB hF _ hq F _ _ y hy
   obtain ⟨G, hG, errInProof_14, hHG, -, hs⟩ := hC g
-  obtain ⟨hsj, hss⟩ := LiftLangCondition.gLeTower hG hs
+  obtain ⟨hsj, hss⟩ := FormValueInequalityOfCore.gLeTower hG hs
   have hmgImpl : m ≤ g := by have := hB.2.1; omega
   have hL0Impl := logNonneg F
   have hE0 := hErrBound g (finrank ℚ F) _ hL0Impl

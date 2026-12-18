@@ -15,7 +15,7 @@ public import P.ResidueBoxFamilies.RampProfiles.FamLeCard
 public import P.ResidueBoxFamilies.RampProfiles.SubmoduleBound
 public import P.ResidueBoxFamilies.RampProfiles.OfApplyIdentity
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 import P.BoxTileEstimates.TiledBoxFamilies.DistIdentity
 
@@ -71,7 +71,7 @@ theorem matrixGt_51 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
       (C * e + ResidueFamilyEstimates.oneInProof sc 9) (3 * sc.n * Real.log sc.Y) (U - eq * Real.log 2 - c * Real.log sc.T) (C * δ + ResidueFamilyEstimates.oneInProof sc 9)
       (δ₁ + ResidueFamilyEstimates.oneInProof sc 9) subringInProof_5 (C * N' * (neZeroSubring + Θ ^ C)) (C * N' * em)) := by
   obtain ⟨c₀, hRMembership⟩ := ProductFamilyEstimates.existsNeZeroFrame hH
-  obtain ⟨hSide_6, isLtInProof_6⟩ := artinLSeriesGtOfApply c₀
+  obtain ⟨hSide_6, isLtInProof_6⟩ := frameConditions_of_regime c₀
   obtain ⟨hBox_25, hJLeIsLocalRing⟩ := qLePow hH c₀
   obtain ⟨hMaxInProof_3, C, submoduleMatrix_8, -, hMatrixBound_9⟩ := powBoundInProof_339 c₀ 2
   refine ⟨hSide_6 + hBox_25 + hMaxInProof_3, C, by linarith, fun ce hce => ?_⟩

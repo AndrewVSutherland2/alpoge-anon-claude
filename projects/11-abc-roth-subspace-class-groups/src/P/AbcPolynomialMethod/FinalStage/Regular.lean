@@ -199,6 +199,6 @@ def ArithmeticRelativeFormCondition : Prop := MvPolynomialBoundedDegreeCondition
     NumberFieldMvPolynomialCondition_7 a G → NumberFieldMatrixCondition_26 a G'
 def ArithmeticRelativeFormCondition_7 : Prop := MonotoneConditionCondition → NumberFieldMatrixCondition_4 → ModelIdealCondition_8 → ∀ a G G',
   NumberFieldAbc.GrowthSteps.MatrixTranslateIsSymmPhaseCases a G G' → NumberFieldMatrixCondition_26 a G → ModelIsAdmissibleCondition_2 a G → NumberFieldCardCondition a G'
-def ArithmeticRelativeFormCondition_3 : Prop := MonotoneConditionCondition → SubmoduleMatrixCoreCondition → (∀ a, NumberFieldCardCondition a (arithmeticInProof a)^[9 ^ 8]) → NumberFieldRelativeInequalityAt
+def ArithmeticRelativeFormCondition_3 : Prop := MonotoneConditionCondition → SubmoduleMatrixCoreCondition → (∀ a, NumberFieldCardCondition a (arithmeticInProof a)^[9 ^ 8]) → ExplicitVanishingPolynomial
 
 end ExplicitBounds.NumberFieldAbc.FinalStage

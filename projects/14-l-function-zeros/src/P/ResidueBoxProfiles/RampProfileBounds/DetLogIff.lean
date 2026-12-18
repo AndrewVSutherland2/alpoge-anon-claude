@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxProfiles.RampProfileBounds.SubalgebraEqTop
+public import P.ResidueBoxProfiles.RampProfileBounds.NormalizedWeight
 public import P.ResidueBoxProfiles.RampProfileBounds.OnePointZMod
 import P.ResidueConePoints.PrimewiseSpans.DistLeCard2
 import P.ResidueBoxProfiles.RampProfileBounds.UnivGtIdealInclusion
@@ -29,10 +29,10 @@ theorem detLogIff : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMem
     (∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k)) →
     (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
     sc.ω.EvalGtNcardCondition (1 / 8) fun P => ∀ E : MixedSampleSpace → SubringOrderExponentTestData Φ β r → ZMod ((P : ℕ) ^ sc.n), IsUniformLocal E →
-      dist (((((3 : ℕ) : ℝ≥0) * Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))⁻¹ •
+      dist (((((3 : ℕ) : ℝ≥0) * Real.toNNReal (centerScale h * interpDenominator β r))⁻¹ •
         fibZMod (P : ℕ) (Finset.univ.image fun i : Fin 3 => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some (onePointZMod_3 i)))
-          (ShiftedCoefficientFamilies.onePointZMod_20 P sc.n onePointZMod_3 (fun i => some (onePointZMod_3 i)) (Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))
-            (fun _ => (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ => SqrtMulEnvTheory.subalgebraEqTop h η β r finiteIndexInProof_18) E)
+          (ShiftedCoefficientFamilies.onePointZMod_20 P sc.n onePointZMod_3 (fun i => some (onePointZMod_3 i)) (Real.toNNReal (centerScale h * interpDenominator β r))
+            (fun _ => (interpDenominator β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ => SqrtMulEnvTheory.subalgebraEqTop h η β r finiteIndexInProof_18) E)
           (ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (0, 1)) : (w.core P).W'.M.F))
         ((1 : ℝ≥0) • ShiftedCoefficientFamilies.coreInProof_5 P sc.n (fun φ l => (matrixInProof_144 (β := β) h η finiteIndexInProof_18 (φ, l)).of_applyInProof h η) E (some 0)) ≤
       (C * ResidueFamilyEstimates.oneInProof sc 5 + C * η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
@@ -56,14 +56,14 @@ theorem detLogIff : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMem
   have hr : 1 ≤ r := hN.hOneLeR
   have hη : 0 < η := hN.hValuePos_2
   have hh : 0 < h := hN.h_pos
-  have haW : 0 ≤ artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have hToNNRealIdentity_10 : ∀ α, (L α).a = Real.toNNReal (artinLSeriesCutOutInWeight_3 h) := fun α => by rw [← lamInProof_78 α, Real.toNNReal_coe]
+  have haW : 0 ≤ centerScale h := by unfold centerScale; positivity
+  have hToNNRealIdentity_10 : ∀ α, (L α).a = Real.toNNReal (centerScale h) := fun α => by rw [← lamInProof_78 α, Real.toNNReal_coe]
   have hX : fibZMod (P : ℕ) (Finset.univ.image fun i : Fin 3 => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some (onePointZMod_3 i)))
-        (ShiftedCoefficientFamilies.onePointZMod_20 P sc.n onePointZMod_3 (fun i => some (onePointZMod_3 i)) (Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))
-          (fun _ => (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ => SqrtMulEnvTheory.subalgebraEqTop h η β r finiteIndexInProof_18) E)
+        (ShiftedCoefficientFamilies.onePointZMod_20 P sc.n onePointZMod_3 (fun i => some (onePointZMod_3 i)) (Real.toNNReal (centerScale h * interpDenominator β r))
+          (fun _ => (interpDenominator β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ => SqrtMulEnvTheory.subalgebraEqTop h η β r finiteIndexInProof_18) E)
         (ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (0, 1)) =
       fibZMod (P : ℕ) (Finset.univ.image fun i : Fin 3 => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some (onePointZMod_3 i)))
-        (fun v => boxSum Finset.univ fun b => coneRev (w.sys P naturalInProof_35) sc.n ((L b).a • GaloisConjugateShifts.artinLSeries_2 (stepCount β r) (L b).b (L b).c)
+        (fun v => boxSum Finset.univ fun b => coneRev (w.sys P naturalInProof_35) sc.n ((L b).a • GaloisConjugateShifts.affineProfile (stepCount β r) (L b).b (L b).c)
           (fun o l => E o (b, l)) (ℓ v)) (SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some 0)) := by
     rw [HPosMeasureTheoryTheory.univGtIdealInclusion P naturalInProof_35 _ _ _ _ hgW hE ℓ hℓ, hptImpl]
     simp only [HPosMeasureTheoryTheory.toNNRealIdentity_18 hr, hToNNRealIdentity_10, hLbImpl, hLc]
@@ -72,28 +72,28 @@ theorem detLogIff : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMem
   rw [← hX] at hF1Impl
   simp only [hToNNRealIdentity_10, hLbImpl, hLc, Real.coe_toNNReal _ haW] at hF1Impl
   have hK : (boxSum Finset.univ fun b => coneRev (w.sys P naturalInProof_35) sc.n
-        (IndicatorProfiles.indicatorMatrixZMod (stepCount β r) (artinLSeriesCutOutInWeight_3 h) ((finiteIndexInProof_18 b).of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 b j k) h η))
+        (IndicatorProfiles.indicatorMatrixZMod (stepCount β r) (centerScale h) ((finiteIndexInProof_18 b).of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 b j k) h η))
         (fun o l => E o (b, l)) (some 0)) =
-      ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun b => IndicatorProfiles.indicatorMatrixZMod (stepCount β r) (artinLSeriesCutOutInWeight_3 h) ((finiteIndexInProof_18 b).of_applyInProof h η)
+      ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun b => IndicatorProfiles.indicatorMatrixZMod (stepCount β r) (centerScale h) ((finiteIndexInProof_18 b).of_applyInProof h η)
         (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 b j k) h η)) E (some 0) := by
     unfold ShiftedCoefficientFamilies.coreInProof_5
     rw [dif_pos naturalInProof_35]
   rw [hK] at hF1Impl
   have hmapSpan := HPosMeasureTheoryTheory.distMatrix (w := w) P _ (fun φ l => (matrixInProof_144 (β := β) h η finiteIndexInProof_18 (φ, l)).of_applyInProof h η)
-    hLogIdentity_7 hExpBound_11 ((((3 : ℕ) : ℝ≥0) * Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))⁻¹) (by positivity : (0 : ℝ) ≤ 10 * η)
+    hLogIdentity_7 hExpBound_11 ((((3 : ℕ) : ℝ≥0) * Real.toNNReal (centerScale h * interpDenominator β r))⁻¹) (by positivity : (0 : ℝ) ≤ 10 * η)
     (fun φ l j μ => HPosMeasureTheoryTheory.toNNRealOfApply_3 hN hle hoff φ l j μ) hE
   rw [one_smul]
-  refine (dist_triangle _ (((((3 : ℕ) : ℝ≥0) * Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))⁻¹) •
-    ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun b => IndicatorProfiles.indicatorMatrixZMod (stepCount β r) (artinLSeriesCutOutInWeight_3 h) ((finiteIndexInProof_18 b).of_applyInProof h η)
+  refine (dist_triangle _ (((((3 : ℕ) : ℝ≥0) * Real.toNNReal (centerScale h * interpDenominator β r))⁻¹) •
+    ShiftedCoefficientFamilies.coreInProof_5 (w := w) P sc.n (fun b => IndicatorProfiles.indicatorMatrixZMod (stepCount β r) (centerScale h) ((finiteIndexInProof_18 b).of_applyInProof h η)
       (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 b j k) h η)) E (some 0)) _).trans ?_
   refine (add_le_add ((HPosMeasureTheoryTheory.distBound_54 P _ _ _).trans
     (mul_le_mul_of_nonneg_left hF1Impl (by positivity))) hmapSpan).trans ?_
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
-    have : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator β r := by
+    have : 1 ≤ interpDenominator β r := by unfold interpDenominator; omega
     exact_mod_cast this
-  have hA : (0 : ℝ) < 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have addBound_7 : (((((3 : ℕ) : ℝ≥0) * Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))⁻¹ : ℝ≥0) : ℝ) =
-      (3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ))⁻¹ := by
+  have hA : (0 : ℝ) < 3 * centerScale h * (interpDenominator β r : ℝ) := by unfold centerScale; positivity
+  have addBound_7 : (((((3 : ℕ) : ℝ≥0) * Real.toNNReal (centerScale h * interpDenominator β r))⁻¹ : ℝ≥0) : ℝ) =
+      (3 * centerScale h * (interpDenominator β r : ℝ))⁻¹ := by
     rw [NNReal.coe_inv, NNReal.coe_mul, Real.coe_toNNReal _ (by positivity)]
     push_cast
     ring
@@ -120,9 +120,9 @@ theorem detLogIff : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMem
     mul_le_mul_of_nonneg_right (hMBound_8.trans hMulEqOne_2) hs0
   have k2Impl : ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) + 1) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) *
         Real.sqrt (IndicatorProfiles.leTransPushNeg (P : ℕ) (stepCount β r) sc.n) ≤
-      Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) * (ResidueFamilyEstimates.oneInProof sc 1 * (3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ))) / 2 := by
+      Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) * (ResidueFamilyEstimates.oneInProof sc 1 * (3 * centerScale h * (interpDenominator β r : ℝ))) / 2 := by
     nlinarith [mul_le_mul_of_nonneg_left hErrBound hOneLeSM]
-  have k3 : (3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ))⁻¹ *
+  have k3 : (3 * centerScale h * (interpDenominator β r : ℝ))⁻¹ *
       ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * Real.sqrt (IndicatorProfiles.leTransPushNeg (P : ℕ) (stepCount β r) sc.n)) ≤
       ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) / 2 := by
     rw [inv_mul_le_iff₀ hA]

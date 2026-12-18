@@ -3,8 +3,8 @@ module
 public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.GaloisReductionEstimates.EquivariantFamilies.FamIdentity
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
-public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ActComapSubmodule
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
+public import P.ResidueBoxFamilies.ResidueFamilyEstimates.LeUnderPullback
 
 @[expose] public section
 
@@ -101,7 +101,7 @@ theorem subringGt_18 {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {σ σ' 
   have hcard : Real.sqrt (Fintype.card σ') = Real.sqrt (Fintype.card σ) := by
     rw [Fintype.card_congr d]
   have hb : SubmoduleCondition_3 (boxInProof_23 d q) := FamilyOperations.uniqueApplySymmApply _
-  refine ⟨⟨comap (boxInProof_23 d q) hb s.y, rationalPointComap hb s.rat, ?_, ?_, ?_, ?_, comapSubmodule_4 hb s.mod⟩⟩
+  refine ⟨⟨comap (boxInProof_23 d q) hb s.y, rationalPointComap hb s.rat, ?_, ?_, ?_, ?_, distLeAdd_comap hb s.mod⟩⟩
   · have h0 : 0 ≤ submoduleInProof_46 s.y := by
       unfold submoduleInProof_46
       split_ifs

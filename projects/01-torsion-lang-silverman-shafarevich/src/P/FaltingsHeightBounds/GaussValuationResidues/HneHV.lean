@@ -26,11 +26,11 @@ def DimIsOpenCondition (f : A.functionField) (x : FractionRingMvPolynomialCarrie
 
 variable {f f' : A.functionField} {x x' : FractionRingMvPolynomialCarrier_4 M L i τ}
 
-theorem DimIsOpenCondition.eq (hLogBound_36 : MatrixSiegelCondition_22) (hτ : SiegelImpl τ)
+theorem DimIsOpenCondition.eq (hLogBound_36 : ThetaDifferentiableOnLines) (hτ : SiegelImpl τ)
     (hx : DimIsOpenCondition M A i τ ψ f x) (hx' : DimIsOpenCondition M A i τ ψ f x') : x = x' := by
   obtain ⟨V, -, hV, hNeInProof, h, hf, hc⟩ := hx Set.univ isOpen_univ Set.univ_nonempty
   obtain ⟨V', hVBound, hV', hne', h', hf', hc'⟩ := hx' V hV hNeInProof
-  exact ((hc.mono hVBound).congr ((hf.mono A ψ hVBound).isomorphicImpl A ψ hf')).eq hLogBound_36 hτ hV' hne' hc'
+  exact ((hc.mono hVBound).congr ((hf.mono A ψ hVBound).unique A ψ hf')).eq hLogBound_36 hτ hV' hne' hc'
 
 theorem DimIsOpenCondition.add (hx : DimIsOpenCondition M A i τ ψ f x) (hx' : DimIsOpenCondition M A i τ ψ f' x') :
     DimIsOpenCondition M A i τ ψ (f + f') (x + x') := by
@@ -129,7 +129,7 @@ theorem aevalInProof_24 {r : CharZeroDerivationRankGermData A.dim M → Fraction
   | mul_X p c hp => simpa using hp.mul (hr c)
 
 omit [(idealMvPolynomial_3 L i τ M).IsPrime] in
-theorem isOpenNeZero (hLogBound_36 : MatrixSiegelCondition_22) (hτ : SiegelImpl τ)
+theorem isOpenNeZero (hLogBound_36 : ThetaDifferentiableOnLines) (hτ : SiegelImpl τ)
     {Q : MvPolynomial (CharZeroDerivationRankGermData A.dim M) L} (hQ : Q ∉ idealMvPolynomial_3 L i τ M)
     {V₀ : Set (Fin A.dim → ℂ)} (locInl : IsOpen V₀) (hneInProof : V₀.Nonempty) :
     ∃ V ⊆ V₀, IsOpen V ∧ V.Nonempty ∧ ∀ z ∈ V, evalInProof_14 i τ M Q z ≠ 0 := by
@@ -144,7 +144,7 @@ theorem isOpenNeZero (hLogBound_36 : MatrixSiegelCondition_22) (hτ : SiegelImpl
   by_contra hz'
   exact hcon ⟨z, hz, hz'⟩
 
-theorem mvPolynomialInProof_543 (hLogBound_36 : MatrixSiegelCondition_22) (hτ : SiegelImpl τ) (hM : 0 < M)
+theorem mvPolynomialInProof_543 (hLogBound_36 : ThetaDifferentiableOnLines) (hτ : SiegelImpl τ) (hM : 0 < M)
     (mvPolynomialInProof_1019 : X (arithmeticAbelianHeights_5 hM) ∉ idealMvPolynomial_3 L i τ M) {c : CharZeroDerivationRankGermData A.dim M}
     (hfam : ∃ (n : ℕ) (a : Fin n → L) (f : Fin n → A.functionField),
       ∀ V₀ : Set (Fin A.dim → ℂ), IsOpen V₀ → V₀.Nonempty →

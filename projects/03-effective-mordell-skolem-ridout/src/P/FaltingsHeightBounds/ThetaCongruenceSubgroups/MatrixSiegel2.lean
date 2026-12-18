@@ -187,7 +187,7 @@ private lemma symplecticGroupMembership_9 {δ : Matrix (Fin g ⊕ Fin g) (Fin g 
       rw [← transpose_mul, mul_eq_one_comm.1 hinv]; simp⟩,
       fromBlocksInProof_6 hU2Impl h0 h0 (matrixMapMul_6 hU hU2Impl)⟩
 
-private lemma siegelEqMatrix_2 (hT : MatrixIsSymmCondition_6)
+private lemma exists_thetaMultiplierSq_of_generator (hT : MatrixIsSymmCondition_6)
     (hL : MatrixIsSymmCondition_5) (hU : MatrixIsUnitCondition_3)
     {δ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (h : MatrixIsSymmCondition_7 δ) :
     ∃ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ ∧ ∃ s : ℂ, ExpMatrixCondition δ τ s ∧
@@ -223,7 +223,7 @@ private lemma siegelMatrix_2 (g : ℕ) : SiegelImpl (Complex.I • (1 : Matrix (
   rw [e]
   exact PosDef.one
 
-theorem matrixSiegel_6 : ArithmeticAbelianHeightsCondition_127 := by
+theorem thetaMultiplierSq_four_of_generators : ArithmeticAbelianHeightsCondition_127 := by
   intro hC hAnalyticAtLeMax leMaxRight hT hL hU g
   have hMatrix_6 : ∀ δ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ, MatrixIsSymmCondition_7 δ →
       ∀ τ, SiegelImpl τ → ∀ s, ExpMatrixCondition δ τ s →
@@ -231,7 +231,7 @@ theorem matrixSiegel_6 : ArithmeticAbelianHeightsCondition_127 := by
     intro δ hδ τ hτ s hs
     obtain ⟨hspImpl, h2⟩ := symplecticGroupMembership_9 hδ
     obtain ⟨c, hc⟩ := hC g δ hspImpl h2
-    obtain ⟨τ₀, isSymmInProof_32, s₀, hs₀, hvImpl⟩ := siegelEqMatrix_2 hT hL hU hδ
+    obtain ⟨τ₀, isSymmInProof_32, s₀, hs₀, hvImpl⟩ := exists_thetaMultiplierSq_of_generator hT hL hU hδ
     have hdet0 : (matrixInProof_87 δ τ₀).det ≠ 0 :=
       (castToBlocks_2 g δ hspImpl τ₀ isSymmInProof_32).1.ne_zero
     have hc0 : c = toBlocksDet δ := by

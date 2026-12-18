@@ -101,14 +101,14 @@ private theorem bEqOne_3 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (D 
     (hx : ∀ i, aeval x (ρ i) = 0) (hvImpl : v * x b' = 1) :
     ∃ s : Fin t → Rˣ, (∀ b'' ε, aeval x (D.H b b'' ε) = x b' ^ D.N * aeval (v • x) (D.H b' b'' ε) * secInProof s ε) ∧
       ∀ ε, aeval (v • x) (D.H b' b' ε) = 1 := by
-  obtain ⟨Q, hQ⟩ := T.existsRelativeInequalityAt (hT b) hb hx
+  obtain ⟨Q, hQ⟩ := T.exists_hasChartCoords (hT b) hb hx
   have hQ' := T.smul (hT b') hQ hvImpl
-  have h1 : E.proj (D.sec b R ⟨x, T.relativeInequalityAtIff hQ⟩) = Q := T.ext (D.relativeInequalityAtProj b R _) hQ
-  have h2 : E.proj (D.sec b' R ⟨v • x, T.relativeInequalityAtIff hQ'⟩) = Q := T.ext (D.relativeInequalityAtProj b' R _) hQ'
-  obtain ⟨w, hw⟩ := (E.exact (D.sec b R ⟨x, T.relativeInequalityAtIff hQ⟩ - D.sec b' R ⟨v • x, T.relativeInequalityAtIff hQ'⟩)).1
+  have h1 : E.proj (D.sec b R ⟨x, T.eq_one_and_aeval_eq_zero hQ⟩) = Q := T.ext (D.hasChartCoords_proj_sec b R _) hQ
+  have h2 : E.proj (D.sec b' R ⟨v • x, T.eq_one_and_aeval_eq_zero hQ'⟩) = Q := T.ext (D.hasChartCoords_proj_sec b' R _) hQ'
+  obtain ⟨w, hw⟩ := (E.exact (D.sec b R ⟨x, T.eq_one_and_aeval_eq_zero hQ⟩ - D.sec b' R ⟨v • x, T.eq_one_and_aeval_eq_zero hQ'⟩)).1
     (by rw [map_sub, h1, h2, sub_self])
   exact ⟨w.toMul, fun b'' ε => D.finiteIndexInProof_4 b b' R Q x (v • x) hQ hQ' w.toMul hw.symm b'' ε,
-    fun ε => D.relativeInequalityAt_5 b' R Q _ hQ' ε⟩
+    fun ε => D.aeval_H_self_eq_one b' R Q _ hQ' ε⟩
 
 private theorem aevalEqZero_181 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (D : E.ModelDerivationCondition) {R : Type} [CommRing R] [Algebra k R]
     {b b' : Fin (r + 1)} {x : Fin (r + 1) → R} (u : Fin t → Rˣ) {v : R} (j : Fin t) (hb : x b = 1)

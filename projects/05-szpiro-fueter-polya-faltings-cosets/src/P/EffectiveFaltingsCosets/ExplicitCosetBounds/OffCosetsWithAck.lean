@@ -6,7 +6,7 @@ namespace AbelianSetting
 open Arithmetic.V.EffectiveForm Arithmetic.VojtaEffective Corollaries.LogCotangent Arithmetic.AckermannBounds.LogCotangentImpl
 
 theorem offCosetsWith_ack : OffCosetsWith (fun g => ack 17 (g + 5)) fun g d => ack 17 (g + d + 5) :=
-  presentationLaw additivePointAddEquiv (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard) _ _ (Arithmetic.RetractionTorsionTheory.jumpGtAck 4 17)
+  presentationLaw additivePointAddEquiv (hgoodMono originRedHringSecond invariantForms_closed equivFinCard) _ _ (Arithmetic.RetractionTorsionTheory.jumpGtAck 4 17)
     (lawEquivFin _ _ (valuationConditionEffectiveForm 1 4) (hcardCoeffHeight _ _ (vojtaConstArithmetic_2 1))) arithmeticEffectiveForm_24
 
 end AbelianSetting

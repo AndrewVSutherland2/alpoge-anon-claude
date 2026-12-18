@@ -1,6 +1,6 @@
 module
 public import P.ResidueBoxProfiles.RampProfileBounds.EnvRLe
-public import P.ResidueBoxFamilies.ProductApproximation.FamProductSubmodules
+public import P.ResidueBoxFamilies.ProductApproximation.DistLeAddPi
 
 @[expose] public section
 
@@ -13,21 +13,21 @@ namespace ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ProjectiveLineCones ArtinLSeries.ProductFamilyEstimates
 
-theorem oneBound_71 (β : ℝ) (r : ℕ) (l : Fin (stepCount β r + 1)) : artinLSeriesCutOutInWeight_4 β r l ≤ 1 := by
-  unfold artinLSeriesCutOutInWeight_4
+theorem oneBound_71 (β : ℝ) (r : ℕ) (l : Fin (stepCount β r + 1)) : interpWeight β r l ≤ 1 := by
+  unfold interpWeight
   refine div_le_one_of_le₀ ?_ (by positivity)
-  unfold artinLSeriesCutOutInWeight_2
+  unfold interpDenominator
   exact_mod_cast (show stepCount β r - (l : ℕ) + r ≤ stepCount β r + 2 * r by omega)
 
 theorem valuationSubringInProof_50 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : ℕ} {q : ℕ} [NeZero q]
     {y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)} {S Λ e : ℝ} (hΛ : 0 ≤ Λ) (he : 0 ≤ e)
     (h : distLeAdd y S Λ e) :
     distLeAdd (valuationSubringInProof_9 (β := β) y) S ((stepCount β r + 1) * Λ) ((stepCount β r + 1) * e) := by
-  have hl : ∀ l : Fin (stepCount β r + 1), distLeAdd (FamImpl.smul (artinLSeriesCutOutInWeight_4 β r l) y) S Λ e := fun l => by
-    have ht : ((artinLSeriesCutOutInWeight_4 β r l : ℝ≥0) : ℝ) ≤ 1 := by exact_mod_cast oneBound_71 β r l
+  have hl : ∀ l : Fin (stepCount β r + 1), distLeAdd (FamImpl.smul (interpWeight β r l) y) S Λ e := fun l => by
+    have ht : ((interpWeight β r l : ℝ≥0) : ℝ) ≤ 1 := by exact_mod_cast oneBound_71 β r l
     exact hXValueNonneg (smulInProof _ h) (mul_le_of_le_one_left hΛ ht) (mul_le_of_le_one_left he ht)
-  have hp := famProductSubmodules hl
+  have hp := distLeAdd_pi hl
   push_cast at hp
-  exact comapSubmodule_4 _ hp
+  exact distLeAdd_comap _ hp
 
 end ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3

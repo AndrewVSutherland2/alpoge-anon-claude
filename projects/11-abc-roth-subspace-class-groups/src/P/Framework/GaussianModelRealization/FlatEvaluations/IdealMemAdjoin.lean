@@ -93,12 +93,12 @@ private theorem mulMemIcc_2 {n : ℕ} {e : Fin n → ℝ} (he : Monotone e) (h0 
   · exact ⟨mul_nonneg (h0 α) (valuePos_10 j).le, mul_le_mul_of_nonneg_right (he h) (valuePos_10 j).le⟩
   · exact ⟨le_rfl, mul_nonneg (h0 i) (valuePos_10 j).le⟩
 
-private theorem productSubmodulesLeExp (F : Flat) {s G : ℝ} (hs : 0 < s) (hG : 0 < G) {n : ℕ} {e e' : Fin n → ℝ}
+private theorem ex_pi_le_prod_exp (F : Flat) {s G : ℝ} (hs : 0 < s) (hG : 0 < G) {n : ℕ} {e e' : Fin n → ℝ}
     (he : Monotone e) (h0 : ∀ i, 0 ≤ e i) (heImpl : Monotone e') (h0Impl : ∀ i, 0 ≤ e' i) {N : Fin n → ℕ}
     [Nonempty (∀ i, Fin (N i))] {C : ℝ} (hN : ∀ i, Real.log (N i) ≤ 2 ^ j * C) :
     (evalEqZero s (mvPolynomialMatrix.pi (idealMemAdjoin e N j)) (mvPolynomialMatrix.pi (idealMemAdjoin e' N j))).ex F G ≤
       ∏ i, Real.exp ((e' i - e i) ^ 2 / (2 * s) * C / G) := by
-  refine (productSubmodulesLeProd F hs.le hG (fun i => elimPosGt _ _ _) fun i => elimPosGt _ _ _).trans
+  refine (ex_pi_le_prod F hs.le hG (fun i => elimPosGt _ _ _) fun i => elimPosGt _ _ _).trans
     (prod_le_prod₀ (fun i _ => kroneckerMapTraceEnd.valueNonneg_16 _ _ _) fun i _ => ?_)
   have : Nonempty (Fin (N i)) := Nonempty.map (fun f : ∀ i, Fin (N i) => f i) inferInstance
   refine (elimPosLeExp F (mul_nonneg (h0 i) (valuePos_10 j).le) (mul_nonneg (h0Impl i) (valuePos_10 j).le)
@@ -118,10 +118,10 @@ private theorem existsExpLog (F : Flat) (hx : TagCondition I x) {s G : ℝ} (hs 
   constructor
   · refine (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 h₂ h₁) hG).trans ?_
     rw [comapIdentity_34]
-    simpa using productSubmodulesLeExp F hs hG (e := 0) monotone_const (fun _ => le_rfl) he h0 hN
+    simpa using ex_pi_le_prod_exp F hs hG (e := 0) monotone_const (fun _ => le_rfl) he h0 hN
   · refine (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 h₁ h₂) hG).trans ?_
     rw [comapIdentity_34]
-    simpa using productSubmodulesLeExp F hs hG (e' := 0) he h0 monotone_const (fun _ => le_rfl) hN
+    simpa using ex_pi_le_prod_exp F hs hG (e' := 0) he h0 monotone_const (fun _ => le_rfl) hN
 
 theorem atTopLeB (F : Flat) {x y : PartitionPath BinaryIndex} (hx : TagCondition I x) (hy : TagCondition I y) {s : ℝ} (hs : 0 < s) :
     ∃ B, ∀ᶠ j in atTop, (evalEqZero s (cMFieldProperties_2 I j y) (cMFieldProperties_2 I j x)).ex F s ≤ B := by

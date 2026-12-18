@@ -33,7 +33,7 @@ theorem lamInProof_34 (𝒰 : Ultrafilter ℕ) (h𝒰 : (𝒰 : Filter ℕ) ≤ 
     (show (lam J : ℝ) ^ 3 ≤ c * (lam J * Real.log (u J)) by
       nlinarith [mul_le_mul_of_nonneg_left hJImpl (Nat.cast_nonneg (lam J) : (0 : ℝ) ≤ lam J)])⟩
   obtain ⟨subalgebraInProof_9⟩ := (SubMatrixWordWordData.linearIndependentEqInl d σ).localResolutionDataNeZero_2
-  obtain ⟨𝔏, _, ⟨𝔘⟩⟩ : ∃ (N : Type) (_ : CompleteRankLattice N), Nonempty (CompleteRankLattice.UltrafilterSubmoduleSystemProduct σ.𝒰 (fun _ => A.M.Sub Unit) N) :=
+  obtain ⟨𝔏, _, ⟨𝔘⟩⟩ : ∃ (N : Type) (_ : CompleteRankLattice N), Nonempty (CompleteRankLattice.Ultraproduct σ.𝒰 (fun _ => A.M.Sub Unit) N) :=
     CompleteRankLattice.subGt σ.𝒰 _ 1 fun _ => A.mass.le
   obtain ⟨a, ha⟩ := SubMatrixWordWordData.subEqApp subalgebraInProof_9
   obtain ⟨mv, algebraMapInProof_147⟩ := a.existsToFunInvFun

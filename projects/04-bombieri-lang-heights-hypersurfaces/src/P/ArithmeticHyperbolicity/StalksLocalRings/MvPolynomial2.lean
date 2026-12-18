@@ -7,7 +7,7 @@ open MvPolynomial Arithmetic.V.SchemeSetting
 
 namespace Arithmetic.Hyperbolic.Log.XNePrimeSpectrumTheory
 
-section ConstantHAbcStatementCondition
+section Auxiliary
 
 variable {k : Type} [Field k] {N : ℕ}
 
@@ -46,7 +46,7 @@ theorem aevalIdentity_538 {L : Type} [Field L] [Algebra k L] (b : Fin N) {T : �
   rw [hc, this]
   ring
 
-end ConstantHAbcStatementCondition
+end Auxiliary
 
 variable {k K : Type} [Field k] [Algebra k ℂ] [Field K] [Algebra k K] {n s d : ℕ} {Y₀ Y : Model k K}
   {g : Fin s → MvPolynomial (Fin (Y₀.M + 1)) k} {b₀ : Fin (Y.M + 1) → Fin (Y₀.M + 1)}

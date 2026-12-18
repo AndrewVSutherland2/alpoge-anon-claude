@@ -1,5 +1,5 @@
 module
-public import P.SzpiroConjecture.MinimalDiscriminants.QualitativeNaturalAbc
+public import P.SzpiroConjecture.MinimalDiscriminants.SzpiroFromQualitativeAbc
 public import P.SzpiroConjecture.MinimalDiscriminants.GcdGcdPosOfNeZeroLeft
 public import P.SzpiroConjecture.MinimalDiscriminants.SubNeZeroMax
 public import P.SzpiroConjecture.MinimalDiscriminants.OneAddMulInvEqTwoAdd

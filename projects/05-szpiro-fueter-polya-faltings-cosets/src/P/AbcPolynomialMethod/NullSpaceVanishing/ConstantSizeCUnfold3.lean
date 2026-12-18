@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.CardMvPoCondition
 
 open scoped NNReal
 namespace Arithmetic.ConstantTuple.SizedImpl
-open Arithmetic.E Arithmetic.E.ConstantHAbcStatementCondition
+open Arithmetic.E Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 variable [CardNatAbsCondition]
 

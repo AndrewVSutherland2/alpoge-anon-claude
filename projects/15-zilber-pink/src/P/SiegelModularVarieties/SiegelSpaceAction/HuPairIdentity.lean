@@ -74,14 +74,14 @@ theorem derivEqPow_2 (φ mvPolynomialAeval_74 mvPolynomialInProof_1022 : ℝ →
 theorem normIdentity_109 (φ mvPolynomialAeval_74 mvPolynomialInProof_1022 : ℝ → ℝ) (a u : ℂ) (hu : u ≠ a)
     (hφ : ∀ x > 0, HasDerivAt φ (mvPolynomialAeval_74 x) x) (hφ1 : ∀ x > 0, HasDerivAt mvPolynomialAeval_74 (mvPolynomialInProof_1022 x) x)
     (han : AnalyticAt ℝ (fun z => φ (‖z - a‖ ^ 2)) u) :
-    relativeInequalityAtDet (fun z => φ (‖z - a‖ ^ 2)) u =
+    laplacian (fun z => φ (‖z - a‖ ^ 2)) u =
       4 * ‖u - a‖ ^ 2 * mvPolynomialInProof_1022 (‖u - a‖ ^ 2) + 4 * mvPolynomialAeval_74 (‖u - a‖ ^ 2) := by
   have hN : ‖u - a‖ ^ 2 = (u - a).re ^ 2 + (u - a).im ^ 2 := by
     rw [Complex.sq_norm, Complex.normSq_apply]; ring
   have h0 : 0 < ‖u - a‖ ^ 2 := by
     have : 0 < ‖u - a‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hu)
     positivity
-  unfold relativeInequalityAtDet
+  unfold laplacian
   rw [fderivEqDeriv_4 _ _ 1 han, fderivEqDeriv_4 _ _ I han]
   have e1 : (fun t : ℝ => φ (‖u + (t : ℂ) * 1 - a‖ ^ 2)) =
       fun t : ℝ => φ (((u - a).re + t) ^ 2 + (u - a).im ^ 2) := by
@@ -125,7 +125,7 @@ theorem mulGt_7 : NormedAddCommGroupNormedSpace_5 := by
       · exact hf.continuousAt.comp_of_eq hL.continuousAt (by simp)
       · have hm : IsLocalMax f (u + ((0 : ℝ) : ℂ) * v) := by simpa using hmax
         exact IsLocalMax.comp_continuous (g := fun t : ℝ => u + (t : ℂ) * v) (b := 0) hm hL.continuousAt
-    unfold relativeInequalityAtDet
+    unfold laplacian
     linarith [key 1, key I]
   · intro f f' c u hf hf'
     have key : ∀ v : ℂ, fderiv ℝ (fun z => fderiv ℝ (fun z => f z + c * f' z) z v) u v =
@@ -148,7 +148,7 @@ theorem mulGt_7 : NormedAddCommGroupNormedSpace_5 := by
         hd.hasFDerivAt.add (hd'.hasFDerivAt.const_mul c)
       rw [hh.fderiv]
       simp
-    unfold relativeInequalityAtDet
+    unfold laplacian
     rw [key 1, key I]
     ring
   · intro a u hu

@@ -82,7 +82,7 @@ structure IntegerSimpleRootIffGateData : Prop where
   tangent : ArithmeticRelativeFormCondition_2
   constantCoeffEqAlgebraMap : MvPolynomialAevalCondition_18
   next : LiftCardConditionCondition
-  zero : LangCondition_7
+  zero : IsolatedZeroHeightOfRootHeight
   relation : ArithmeticRelativeFormCondition_6
   matrixCard : NumberFieldMatrixCondition_6
   height : NumberFieldFinrankCondition_26

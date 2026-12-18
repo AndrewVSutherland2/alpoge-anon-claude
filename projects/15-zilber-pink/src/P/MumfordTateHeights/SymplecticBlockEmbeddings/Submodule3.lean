@@ -82,10 +82,10 @@ open Matrix MatrixLieAlgebras Polynomial
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {c c₁ c₂ c₃ : numberFieldHeight y U ρ i}
-theorem submoduleInProof_578 (relativeInequalityAtMono : IsOfFinOrderExpCondition) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) : submoduleInProof_35 8 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_6 D g) :=
+theorem submoduleInProof_578 (argumentInProof_187 : IsOfFinOrderExpCondition) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) : submoduleInProof_35 8 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_6 D g) :=
   ⟨((Fintype.card (idealMvPowerSeries_2 g) + 1) ^ Fintype.card (idealMvPowerSeries_2 g) ^ 2) ^ Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) + 1, by
     rw [Fintype.card_prod]; exact (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y U ρ τ i h z => by
-  choose α hα using subgroupEquiv_2 relativeInequalityAtMono h z
+  choose α hα using subgroupEquiv_2 argumentInProof_187 h z
   obtain ⟨_, _, d⟩ := z.dA
   obtain ⟨π, k⟩ := ((subalgebraInProof_20 U ρ i).val.toLinearMap ∘ₗ (Subalgebra.center ℚ (subalgebraInProof_20 U ρ i)).val.toLinearMap
     ).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 (Subtype.val_injective.comp Subtype.val_injective))
@@ -134,10 +134,10 @@ open Matrix MatrixLieAlgebras Polynomial
 open SiegelModularVarieties (matrixSymplecticGroup Pt idealMvPowerSeries_2 ofRealIdentity matrixInProof_17 pNeEval)
 variable {D : Dt} {g : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] matrixSymplecticGroup g ℚ} {τ : Pt g} {i : matrixSymplecticGroup g ℚ}
   {c c₁ c₂ c₃ : numberFieldHeight y U ρ i}
-theorem submoduleFactorialBound (l1 : SiegelModularVarieties.ComplexStructureFacts) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (relativeInequalityAtMono : IsOfFinOrderExpCondition) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) :
+theorem submoduleFactorialBound (l1 : SiegelModularVarieties.ComplexStructureFacts) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) (argumentInProof_187 : IsOfFinOrderExpCondition) (D : Dt) {g : ℕ} (io : Fintype.card (idealMvPowerSeries_2 g) ≤ R₀) :
     submoduleInProof_35 9 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.submoduleBinaryPolynomial_4 D g) := by
   classical
-  obtain ⟨a, a₀, h1⟩ := submoduleInProof_578 B₀ relativeInequalityAtMono D io
+  obtain ⟨a, a₀, h1⟩ := submoduleInProof_578 B₀ argumentInProof_187 D io
   refine ⟨a * ((2 + 1) ^ Fintype.card (idealMvPowerSeries_2 g) ^ 2 + 1), (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y U ρ τ i h => ?_⟩
   have z := (r1 D g).choose_spec y U ρ τ i h
   obtain ⟨f, hf⟩ := h1 y U ρ τ i h z

@@ -27,7 +27,7 @@ theorem topIdentityLeRfl : ModelConditionCondition_52 := by
   have hz := valueEqZero_1028 l X C hC
   have hα : (0 : X → ℝ) + ((1 : ℕ) : ℝ) • C.α = C.α := by simp
   rw [hα, hz] at h0
-  simp only [SpaceMvPolynomialIsCoveringMapOnData.genusImpl]
+  simp only [SpaceMvPolynomialIsCoveringMapOnData.l2DimSubDegree]
   push_cast at h0 ⊢
   linarith
 

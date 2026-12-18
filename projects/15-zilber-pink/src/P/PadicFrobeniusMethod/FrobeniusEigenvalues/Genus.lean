@@ -156,7 +156,7 @@ theorem algebraMapIdentity {p N : ℕ} (hp : p.Prime) {a : U D.n p} (h : MvPolyn
   · let f := Pi.evalRingHom (fun q : primesSubringMonomial p => ℚ_[q.1.1]) ⟨l.1, e⟩
     exact ⟨evalGtIdentity f a, evalGtIdentity f (a⁻¹ * aLePow p P₀), mapMatrixInProof f h, (iffDualNumberOnePos.1 k ⟨l.1, e⟩).1, (iffDualNumberOnePos.1 k ⟨l.1, e⟩).2, by
       rw [← map_mul, mul_inv_cancel_left]; rfl⟩
-theorem genusImpl (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) : PrimeLieCondition_2 := fun D => by
+theorem exists_finite_representatives (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) : PrimeLieCondition_2 := fun D => by
   obtain ⟨c, hc, H⟩ := R.castRingHomIdentity fractionRingAlgebraMap l2Impl D.n
   let ρ := evalGtIdentity (n := D.n) (Rat.castHom ℝ)
   have ex : ∀ P, subgroupInProof_3 D P → ∃ (γ : memPts D.n) (y : mvPowerSeries D c), y.1 = P * evalGtIdentity (Int.castRingHom ℚ) γ := fun P h => by

@@ -13,7 +13,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-variable {D : Type} [Fintype D] {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop}
+variable {D : Type} [Fintype D] {hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop}
 
 structure ResetLoadData (c q C : ℕ) : Prop where
   reset : 2 * c + 412 ≤ q

@@ -153,7 +153,7 @@ theorem distInlCondition (hn : 0 < R.n) (F : S.ProjectiveVarietiesRealConditionD
   obtain ⟨x, y, rep, argumentInProof_159⟩ := F.onePointInfinite.filterIdentity_2 h₁ h₂ hs
   have red := F.onePointInfinite.polynomialIdentity hN h₁ h₂ (hs.mono fun _ hi => ⟨hi.1, hi.2.2⟩) rep
     (argumentInProof_159.mono fun _ hi => hi.1)
-  have normLeEval := PrimesMassTheory.comapSubmoduleIdentity_7 hk red hzs ((distBound_135 S hN _ _ s₁ s₂).mono fun _ hp => hp.1)
+  have normLeEval := PrimesMassTheory.limit_pairing_ge_and_dist_le hk red hzs ((distBound_135 S hN _ _ s₁ s₂).mono fun _ hp => hp.1)
     (F.tendstoGtDist_12 hZImpl hNeInProof hE)
     (((tendstoGtLam_4 S _).sub (tendstoGtLam_4 S _)).congr fun p => (sub_div _ _ _).symm)
     (univBound_2 S w hE hNeInProof hN h₂ unit) (updateZModBound S w hn hE hNeInProof hN hw h₂ unit)

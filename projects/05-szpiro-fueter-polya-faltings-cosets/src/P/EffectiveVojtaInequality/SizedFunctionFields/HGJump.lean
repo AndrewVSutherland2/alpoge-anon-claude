@@ -1,5 +1,5 @@
 module
-public import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+public import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 public import P.EffectiveVojtaInequality.SizedFunctionFields.IndepCardLeOfInjective
 public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition9
 public import P.EffectiveVojtaInequality.SizedFunctionFields.FinrankFinrankPos

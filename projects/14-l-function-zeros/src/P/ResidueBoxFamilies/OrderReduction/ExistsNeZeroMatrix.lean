@@ -236,7 +236,7 @@ theorem existsNeZeroMatrix_18 (hS : NeZeroMeasurableConditionCondition) : ∃ c�
       ∑ α, rangeIoi sc.n ((matrixInProof_148 e h η lam A f α).of_applyInProof h η) ((matrixInProof_148 e h η lam A f α).of_applyInProof h η) := rfl
   have hSqrtBound_14 : Real.sqrt (BoxTileEstimates.rangeIoi_4 sc.n (ofApply h η (matrixInProof_148 e h η lam A f))) ≤
       radius ((FamImpl.pi fun α => (ζ' α).toFamImpl).Y X) + Real.sqrt (Fintype.card σ : ℝ) * s2 := by
-    have h1 := (abs_le.1 (SqrtEqZeroNodesTheory.famProductSubmodules_4 hζ' hX)).1
+    have h1 := (abs_le.1 (SqrtEqZeroNodesTheory.abs_radius_sq_pi_sub_le hζ' hX)).1
     apply SqrtEqZeroNodesTheory.sqrtLeAdd_3 (valueNonneg _) (by positivity)
     rw [mul_pow, hSqrtEqCard, hPowIdentity_241, hsq1]
     have : (Fintype.card σ : ℝ) * (1 / sc.T) = Fintype.card σ * sc.T⁻¹ := by ring

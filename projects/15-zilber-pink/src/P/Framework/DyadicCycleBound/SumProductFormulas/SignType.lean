@@ -42,7 +42,7 @@ theorem linearIndependentGt_4 {P : FrameFrameNormData} {k σ₁ nR tNotMem G q�
   have hAddLeL : card submoduleInProof_23 ≤ card X := by
     rw [hX, Fintype.card_prod]; exact Nat.le_mul_of_pos_right _ Fintype.card_pos
   refine ⟨R, inferInstance, lab, fun κ x => V κ (ε x), ?_, hR, fun factorialBound => ?_⟩
-  · convert hV.isomorphicImpl_2 ε using 1
+  · convert hV.comp_equiv ε using 1
     funext x
     simp [ε]
   have hb := h1 factorialBound

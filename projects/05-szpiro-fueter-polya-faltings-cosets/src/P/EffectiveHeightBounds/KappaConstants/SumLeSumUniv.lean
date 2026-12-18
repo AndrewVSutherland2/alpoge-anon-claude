@@ -35,7 +35,7 @@ theorem sumLeMax {N r : ℕ} (hr : 2 ≤ r) (a : Fin N → ℕ) {l s₃ logLeNat
     rw [e2]
     linarith
 
-theorem sumLeSumUniv : ArithmeticRothCondition_14 := by
+theorem sumLeSumUniv : ScaledExponentSumBound := by
   intro N d r l s₃ Δ J ι _ a logLeNatAbs hr hl hs hΔ hJImpl hlg mulLeMulOfNonnegRight_10 hS
   have hCompletionIdentityEqUnfold : (0 : ℝ) < r := by exact_mod_cast (show 0 < r by omega)
   have hc : 0 ≤ l * ((N : ℝ) + 1) / r + s₃ := by positivity

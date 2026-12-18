@@ -6,7 +6,7 @@ public import P.RationalPointApproximation.BoxShearEstimates.SubmoduleBound
 public import P.RationalPointApproximation.BoxShearEstimates.ResEqDist
 public import P.RationalPointApproximation.BoxShearEstimates.AddBound
 public import P.RationalPointApproximation.BoxShearEstimates.LogNeZMod
-public import P.RationalPointApproximation.BoxShearEstimates.SqrtBound
+public import P.RationalPointApproximation.BoxShearEstimates.NotLimitsPullbackConditionLo
 public import P.RationalPointApproximation.FamilyOperations.PointsHy
 public import P.GaloisPrimeEstimates.ScaleParameters.DistHS
 public import P.RationalPointApproximation.BoxShearEstimates.EvalAddMonoidHomModEqOfLt

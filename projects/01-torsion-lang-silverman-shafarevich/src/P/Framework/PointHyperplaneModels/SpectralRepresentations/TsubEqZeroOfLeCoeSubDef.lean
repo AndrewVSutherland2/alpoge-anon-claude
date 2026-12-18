@@ -37,7 +37,7 @@ theorem tLeLogbPrime_2 (ht : 0 ≤ t) (hμ : 0 < μ) : t ≤ logbPrime_2 p t μ 
   · exact ⟨(tLeMul ht hμ).1, (tLeMul ht hμ).2.le⟩
 theorem logbPrimeEqPow (ht : 0 < t) (hμ : 0 < μ) {n : ℤ} (h : t ≤ μ * (p : ℝ) ^ n ∧ μ * (p : ℝ) ^ n < p * t) :
     logbPrime_2 p t μ = μ * (p : ℝ) ^ n := by
-  rw [logbPrime_2, ite_eq_right ht.ne', RpowLtRpowOfExponentLtRpowLogbTheory.isomorphicImpl pStrictBound hμ (RpowLtRpowOfExponentLtRpowLogbTheory.zModIff pStrictBound ht hμ) h]
+  rw [logbPrime_2, ite_eq_right ht.ne', RpowLtRpowOfExponentLtRpowLogbTheory.zpow_exponent_unique pStrictBound hμ (RpowLtRpowOfExponentLtRpowLogbTheory.zModIff pStrictBound ht hμ) h]
 theorem logbPrimeIdentity_4 (ht : 0 < t) (hμ : 0 < μ) : logbPrime_2 p (logbPrime_2 p t μ) μ = logbPrime_2 p t μ := by
   have h := ht.trans_le (tLeMul (p := p) ht hμ).1
   rw [logbPrime_2, ite_eq_right ht.ne'] at h

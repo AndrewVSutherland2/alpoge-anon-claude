@@ -49,7 +49,7 @@ theorem logNonneg_58 {η β β₀ : ℝ} {r h₀ : ℕ} (hη : 0 < η) (hβ : 0 
     (t : Fin (topEqMatrix_2 β r h₀)) (k : ℤ) (hk : rangeFilter_10 η β r h₀ t k ≠ 0) :
     0 ≤ k - logInProof_87 η β ∧ (k - logInProof_87 η β + 1) * η ≤ β₀ := by
   have hI := expCondition_14 (x := finProdFinEquivInProof_3 β r h₀ t) hk
-  simp only [ExpCondition_10, artinLSeriesCutOutInWeight_3, measureUnitAddTorus, one_mul, mul_one] at hI
+  simp only [ExpCondition_10, centerScale, measureUnitAddTorus, one_mul, mul_one] at hI
   obtain ⟨h1, h2⟩ := hI
   have hP : (0 : ℝ) < 7 / 5 * (1 - β) := by nlinarith
   have hLogEqMulNonneg : Real.log (7 / 5 * (1 - β)) ≤ k * η := (Real.log_le_iff_le_exp hP).2 h1
@@ -123,7 +123,7 @@ private lemma depthBound_4 {η β : ℝ} {r h₀ : ℕ} (hN : PowBoundAddBoundLa
     rw [Finset.mem_filter, Finset.mem_range]
     refine ⟨by omega, ?_⟩
     have hgeImpl := idealBound_28 (k := k) (l := (x.1 : ℕ)) (ν := ν) hN hMulEqCastLe hl
-      (by unfold artinLSeriesCutOutInWeight_3; linarith) (by unfold measureUnitAddTorus artinLSeriesCutOutInWeight_3; linarith)
+      (by unfold centerScale; linarith) (by unfold measureUnitAddTorus centerScale; linarith)
     rw [← NNReal.coe_le_coe]
     push_cast
     have h2 : (0 : ℝ) ≤ 2 ^ h₀ := by positivity

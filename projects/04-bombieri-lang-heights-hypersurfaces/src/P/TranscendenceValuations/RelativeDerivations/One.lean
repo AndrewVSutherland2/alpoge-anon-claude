@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.SeparableDerivations.OptionEquivSumPUnitPowMemPow
 set_option autoImplicit false
 

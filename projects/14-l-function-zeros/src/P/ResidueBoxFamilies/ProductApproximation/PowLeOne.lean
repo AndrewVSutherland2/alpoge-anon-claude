@@ -66,8 +66,8 @@ theorem mulIdentity_472 (n : ℕ) : (stepCount (1 / 20) n : ℝ) = 1200 * n := b
   rw [show (60 : ℝ) * (n : ℝ) / (1 / 20) = ((1200 * n : ℕ) : ℝ) by push_cast; ring, Nat.ceil_natCast]
   push_cast; ring
 
-theorem mulIdentity_659 (n : ℕ) : (artinLSeriesCutOutInWeight_2 (1 / 20) n : ℝ) = 1202 * n := by
-  unfold artinLSeriesCutOutInWeight_2; push_cast; rw [mulIdentity_472]; ring
+theorem mulIdentity_659 (n : ℕ) : (interpDenominator (1 / 20) n : ℝ) = 1202 * n := by
+  unfold interpDenominator; push_cast; rw [mulIdentity_472]; ring
 
 theorem logIdentity_6 {T h : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) (hh : T ^ (10 ^ 6 : ℕ) ≤ h) :
     T ^ 8 * Real.log (h * T ^ 2) * 10 ^ 12 ≤ h * T ^ 2 := by

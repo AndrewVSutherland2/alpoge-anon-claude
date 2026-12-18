@@ -153,7 +153,7 @@ theorem ht1Impl : SubalgebraPrimeCondition_5 := fun fin ty oneLtValuation tan fp
     obtain ⟨W, w1Impl, w2Impl⟩ := mulLePow p j _ (fun h => nd (h ▸ (dvd_mul_left p r).mul_right l)) ((b1Impl _).2 rfl)
     obtain ⟨V, v1, v2⟩ := mulLePow l symInProof _ (fun h => nd (h ▸ dvd_mul_left l _)) (((a3 _ fx).1 _).2 rfl)
     obtain ⟨-, ⟨W', submoduleExpSym, w⟩, -⟩ := withLpEqStar w1Impl
-    obtain ⟨v3, ⟨V', -, gLePow⟩, isDedekindDomainHeightOneSpectrum⟩ := withLpEqStar v1
+    obtain ⟨v3, ⟨V', -, gLePow⟩, argumentInProof_181⟩ := withLpEqStar v1
     have oneLtValuation := oneLtValuation _ p j (ρ v.σ) fun a b => (mulDvdPow p).trans (by
       obtain ⟨u, m, c⟩ := (b1Impl _).2 rfl
       simpa [one_apply] using dvd_add (c 2 a b) (Int.cast_dvd_cast (α := ℤ_[p]) _ _ (hE _ u (o.mono le_sup_right).aevalEqU m a b)))
@@ -190,7 +190,7 @@ theorem ht1Impl : SubalgebraPrimeCondition_5 := fun fin ty oneLtValuation tan fp
       simpa [sub_eq_zero] using (prodIff_5 g0Impl s s').1 ((arrGt _).1 h)
     obtain ⟨h, c1, c2⟩ := j2Impl x (fun s s' h => by
       simpa [sub_eq_zero] using x1 _ (Ideal.subset_span ⟨s, s', (arrGt _).2 ((prodIff_5 g0Impl s s').2 h), rfl⟩)) x2Impl
-    refine (valuationSubringInProof_2 ⟨_, c1.trans (isDedekindDomainHeightOneSpectrum h (traceIdentity_13 c1 continuousLinearMapInProof).1), fun Q q z z0 => ?_⟩).elim
+    refine (valuationSubringInProof_2 ⟨_, c1.trans (argumentInProof_181 h (traceIdentity_13 c1 continuousLinearMapInProof).1), fun Q q z z0 => ?_⟩).elim
     rw [← mul_one (residueIdentity _ z), ← gLePow, ← mul_assoc, residueIdentityIdentity (v3 h).symm]
     refine c2 V V' Q (fun i => ?_) z z0
     rw [← e2, e1, ← powIdentity_154 v2.symm, mul_assoc, gLePow, mul_one, ← pow_mul]

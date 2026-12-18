@@ -6,7 +6,7 @@ import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.LocalBoxSumDefect
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MvPolynomialLog
 import P.LocalDegreesAtPrimes.PrimeWeightedDegrees.AtTop3
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.PsiLeSupp
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GaussianReal
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.HasSumLogMulPadicValInt
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogDegCondition

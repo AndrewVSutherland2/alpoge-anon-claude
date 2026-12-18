@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxFamilies.RationalPointProperty.AddRightEmbeddingValRev
 import P.ResidueBoxFamilies.UniformVariables.ActGt
 import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
@@ -101,11 +101,11 @@ theorem matrixFam_2 {G : Type} [Fintype G] [DecidableEq G] {κ r : ℕ} (𝓔 : 
   refine (dist_eq_zero.2 ?_).le
   obtain ⟨hGDivisibility, hI⟩ := (iffCardSubmoduleIndep (E := fun g o => X o g)).1 hX
   have hL : ∀ g, Loc (fun o => X o g) := fun g => (hGDivisibility g).1
-  have mulLeAdd : ∀ i, entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
-      boxSum Finset.univ fun g => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g)) := by
+  have mulLeAdd : ∀ i, entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
+      boxSum Finset.univ fun g => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g)) := by
     intro i
     refine Eq.trans ?_
-      (spanIdentity_11 w.A (locLocGt hI fun _ x => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N x)) fun g => locGt_7 (hL g) _).symm
+      (spanIdentity_11 w.A (locLocGt hI fun _ x => truncatedShift v i (matrixInProof_47 𝓔 N x)) fun g => locGt_7 (hL g) _).symm
     refine leAntisymmSetoidBoundEq ?_ ?_
     · intro o o' e
       funext p
@@ -126,26 +126,26 @@ theorem matrixFam_2 {G : Type} [Fintype G] [DecidableEq G] {κ r : ℕ} (𝓔 : 
         exact congrFun e ((g, p.1), p.2)
     rw [e]
     exact (spanIdentity_11 w.A hI hL).symm
-  have hmem : ∀ g i, (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g))) ∈
-      submoduleMatrix_14 w.A (fun o => X o g) := fun g i => submoduleMatrixMembership_9 (hL g) (fun x => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N x))
-  have hA : ∀ g, (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g))) ∈
+  have hmem : ∀ g i, (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g))) ∈
+      submoduleMatrix_14 w.A (fun o => X o g) := fun g i => submoduleMatrixMembership_9 (hL g) (fun x => truncatedShift v i (matrixInProof_47 𝓔 N x))
+  have hA : ∀ g, (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g))) ∈
       submoduleMatrix_14 w.A (fun o => X o g) := fun g => foldrMemSubmoduleMatrix _ _ _ fun i => hmem g i
   have hB : ∀ g, (ρ • entropyFiltration w.A.toGaussianGeometry fun o => id (X o g)) ∈ submoduleMatrix_14 w.A (fun o => X o g) :=
     fun g => (submoduleMatrix_19 w.A _).smul ρ _ (submoduleMatrixMembership_9 (hL g) id)
-  have e1 : (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
+  have e1 : (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
       boxSum Finset.univ fun g => boxSum (Finset.range r) fun i =>
-        entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g)) := by
-    rw [show (fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
-      fun i => boxSum Finset.univ fun g => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g)) from funext mulLeAdd]
+        entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g)) := by
+    rw [show (fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_789 (G := G) 𝓔 N (X o))) =
+      fun i => boxSum Finset.univ fun g => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g)) from funext mulLeAdd]
     exact (spanIdentity_90 hI (Finset.range r).toList
-      (fun g i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g))) hmem).symm
+      (fun g i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g))) hmem).symm
   have e2 : ρ • entropyFiltration w.A.toGaussianGeometry (fun o => matrixInProof_789 (G := G) 𝓔 N (X o)) =
       boxSum Finset.univ fun g => ρ • entropyFiltration w.A.toGaussianGeometry fun o => id (X o g) := by
     rw [hMonoIdentity_9, ZeroFreeHalfPlane.spanIdentity_3]
-  show (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_789 (G := G) 𝓔 N (X o))) ⊞₂
+  show (boxSum (Finset.range r) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_789 (G := G) 𝓔 N (X o))) ⊞₂
       ρ • entropyFiltration w.A.toGaussianGeometry (fun o => matrixInProof_789 (G := G) 𝓔 N (X o)) =
     boxSum Finset.univ fun g => (boxSum (Finset.range r) fun i =>
-      entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o g))) ⊞₂ ρ • entropyFiltration w.A.toGaussianGeometry fun o => id (X o g)
+      entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o g))) ⊞₂ ρ • entropyFiltration w.A.toGaussianGeometry fun o => id (X o g)
   rw [e1, e2]
   exact (distIdentity_18 w.A hI hA hB).2
 

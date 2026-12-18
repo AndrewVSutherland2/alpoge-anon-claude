@@ -63,14 +63,14 @@ def idealInProof_8 (N : matrixSymplecticGroup (g + r) ℤ) : Prop :=
   Dv L (Nᵀ * J (Fin (g + r)) ℤ + J (Fin (g + r)) ℤ * N) ∧ ∀ j i, (L : ℤ) ∣ (N *ᵥ low ℤ g j) i
 def ValuationIsCoprimeCondition (a : LtImpl (g + r)) (η : LtImpl g) (D : ℕ) (k : ℤ) : Prop :=
   0 < D ∧ O.valuation (U ((4 : ℤ) • a + (2 * L : ℤ) • inrGtEqMatrix η)) ^ D = O.valuation z ^ k
-def AevalIdentitySubmoduleSystem (N : matrixSymplecticGroup (g + r) ℤ) (s : ℤ) (a : LtImpl (g + r)) (D : ℕ) (k : ℤ) : Prop :=
+def SymplecticFormCongruence (N : matrixSymplecticGroup (g + r) ℤ) (s : ℤ) (a : LtImpl (g + r)) (D : ℕ) (k : ℤ) : Prop :=
   ∃ b t : ℤ, IsCoprime t L ∧ t * (s * L ^ 2 * k - D * aevalIdentity_2 (N *ᵥ a) a) = D * L * b
 def ThetaSymplecticWitness : ExpCondition_3 g r M → Prop
   | .inl _ => ∃ γ, mvPolynomialInProof_2 M γ ∧ ValuationSubmonoidCondition L ω U U' O γ.1 ∧ 𝓗 γ.1
-  | .inr _ => ∃ N, ∃ s : ℤ, IsCoprime s L ∧ idealInProof_8 L N ∧ 𝓗 N ∧ ∀ a, addSubgroupInProof L a → ∃ η D k, ValuationIsCoprimeCondition L z U' O a η D k ∧ AevalIdentitySubmoduleSystem L N s a D k
+  | .inr _ => ∃ N, ∃ s : ℤ, IsCoprime s L ∧ idealInProof_8 L N ∧ 𝓗 N ∧ ∀ a, addSubgroupInProof L a → ∃ η D k, ValuationIsCoprimeCondition L z U' O a η D k ∧ SymplecticFormCongruence L N s a D k
 def subalgebraInProof_6 : ExpCondition_3 g r M → Prop
   | .inl _ => ∀ γ, mvPolynomialInProof_2 M γ → ValuationSubmonoidCondition L ω U U' O γ.1 → 𝓗 γ.1
-  | .inr _ => ∃ N, ∃ s : ℤ, IsCoprime s L ∧ idealInProof_8 L N ∧ 𝓗 N ∧ ∀ a η D k, addSubgroupInProof L a → ValuationIsCoprimeCondition L z U' O a η D k → AevalIdentitySubmoduleSystem L N s a D k
+  | .inr _ => ∃ N, ∃ s : ℤ, IsCoprime s L ∧ idealInProof_8 L N ∧ 𝓗 N ∧ ∀ a η D k, addSubgroupInProof L a → ValuationIsCoprimeCondition L z U' O a η D k → SymplecticFormCongruence L N s a D k
 end
 def submoduleInProof_44 (L : ℕ) (𝔲 : Sub r) (T T' : Pt (g + r)) : ExpCondition_3 g r M → matrixSymplecticGroup (g + r) ℤ → Prop
   | .inl _ => TwoNegPosLieSubalgebraData L (closedBallMembership 𝔲 T) (closedBallMembership 𝔲 T')

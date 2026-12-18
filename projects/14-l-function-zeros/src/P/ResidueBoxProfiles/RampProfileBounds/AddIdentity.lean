@@ -62,9 +62,9 @@ theorem addIdentity_580 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUppe
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     (∀ α j k, (finiteIndexInProof_18 α j k : ℝ) ≤ r * ((finiteIndexInProof_18 α j k : ℝ) - finiteIndexInProof_18 α (j + 1) k)) →
     (∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k) → (∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) →
-    ∀ P ∈ sc.ω.S, ∀ α : Φ × Fin (r + 1), ∃ L : PolynomialAPosMeasurableCondition (P : ℕ) sc.n, (L.a : ℝ) = artinLSeriesCutOutInWeight_3 h ∧
+    ∀ P ∈ sc.ω.S, ∀ α : Φ × Fin (r + 1), ∃ L : PolynomialAPosMeasurableCondition (P : ℕ) sc.n, (L.a : ℝ) = centerScale h ∧
       L.b = (finiteIndexInProof_18 α).of_applyInProof h η ∧ L.c = MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 α j k) h η ∧
-      ∀ j μ, μ ∉ artinLSeries_5 (L.a : ℝ) → L.b j μ = 0 ∧ L.c j μ = 0 := by
+      ∀ j μ, μ ∉ tailSet (L.a : ℝ) → L.b j μ = 0 ∧ L.c j μ = 0 := by
   obtain ⟨c, hc⟩ := expLeLog
   refine ⟨c, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc finiteIndexInProof_18 hN hR hst hle hb P hP α
@@ -79,9 +79,9 @@ theorem addIdentity_580 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUppe
     (by linarith) (fun μ h1 h3 => hIooIdentity μ (by linarith) (by linarith)) (hst α) hOneDistinct_2 hInrNonneg (hb α)
   refine ⟨L, ha, hbL, hAlgebraMapLeT, fun j μ hμ => ?_⟩
   have hμ' : μ < 6 / 5 * h := by
-    simp only [artinLSeries_5, Set.mem_setOf_eq, not_le] at hμ
+    simp only [tailSet, Set.mem_setOf_eq, not_le] at hμ
     rw [ha] at hμ
-    unfold artinLSeriesCutOutInWeight_3 at hμ
+    unfold centerScale at hμ
     norm_num at hμ
     linarith
   refine ⟨?_, ?_⟩

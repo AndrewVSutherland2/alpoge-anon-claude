@@ -76,7 +76,7 @@ theorem matrixGtMemPts (nu : MvPolynomialTopCondition_10) (mvPolynomialInProof_1
     ((up t (Nat.cast_nonneg _) (Nat.floor_le (by positivity)) c).trans (idealBound t (by omega)))
   have gLePow : ∀ j, cardIdentity_2 (∑ i, v j i • b i) ∈ submoduleInProof_2 U := fun j => Set.mem_of_eq_of_mem (cardIdentityIdentity_10 (v j) b)
     (sum_mem fun i _ => Submodule.smul_mem _ _ (b1Impl i))
-  have isDedekindDomainHeightOneSpectrum : ∀ j, cardIdentity_2 (∑ i, v j i • b i) = ∑ i, cardIdentity_2 (v j) i • cardIdentity_2 (b i) := fun j => (cardIdentityIdentity_10 _ _).trans (by simp only [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, Rat.cast_intCast])
+  have argumentInProof_181 : ∀ j, cardIdentity_2 (∑ i, v j i • b i) = ∑ i, cardIdentity_2 (v j) i • cardIdentity_2 (b i) := fun j => (cardIdentityIdentity_10 _ _).trans (by simp only [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, Rat.cast_intCast])
   refine ⟨Set.range fun j => ∑ i, v j i • b i, ?_, ?_⟩
   · obtain ⟨c, hc⟩ := vEqCardIdentity P y
     have m1 := sub_mem (Submodule.smul_mem _ (N : ℝ) u1.2.2) (sum_mem (t := Finset.univ) fun i _ => Submodule.smul_mem _ (c i) (b1Impl i))
@@ -88,9 +88,9 @@ theorem matrixGtMemPts (nu : MvPolynomialTopCondition_10) (mvPolynomialInProof_1
     refine (Submodule.smul_mem_iff _ (Nat.cast_ne_zero (R := ℝ).2 inlInr_2.ne')).1 (Set.mem_of_eq_of_mem e (Submodule.mem_comap
       (f := Fintype.linearCombination ℝ fun i => cardIdentity_2 (b i)).1 (Submodule.span_le.2 ?_ (v2 c ((w c).2 (by rw [← e, mulVec_smul, hy.2]))))))
     rintro _ ⟨j, rfl⟩
-    exact Submodule.subset_span ⟨_, ⟨j, rfl⟩, isDedekindDomainHeightOneSpectrum j⟩
+    exact Submodule.subset_span ⟨_, ⟨j, rfl⟩, argumentInProof_181 j⟩
   rintro _ ⟨j, rfl⟩
-  refine ⟨(isDedekindDomainHeightOneSpectrum j).symm ▸ (w _).1 fun s hs => ?_, differentiableOnIdentity y u1.2.2 _ (gLePow j), ?_, Set.forall_mem_range.2 fun i => differentiableOnIdentity _ (gLePow j) _ (gLePow i)⟩
+  refine ⟨(argumentInProof_181 j).symm ▸ (w _).1 fun s hs => ?_, differentiableOnIdentity y u1.2.2 _ (gLePow j), ?_, Set.forall_mem_range.2 fun i => differentiableOnIdentity _ (gLePow j) _ (gLePow i)⟩
   · simpa [cardIdentity_2, isAdicCompleteIdeal, zeroLocusGt, dotProduct] using congrArg (Int.cast : ℤ → ℝ) ((v1 j).2 s hs)
   have constantCoeffEqAdd : ∀ (f : Fin D.n → ℝ) k, (∀ i, |f i| ≤ T ^ k) → |∑ i, v j i * f i| ≤ T ^ (1 + (6 * c₀ + k)) := fun f k h =>
     (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun i _ => (abs_mul _ _).trans_le

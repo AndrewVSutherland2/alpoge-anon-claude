@@ -15,7 +15,7 @@ open Classical
 
 theorem mulIdentity_1246 {h β : ℝ} {r : ℕ} (hh : 0 < h) (b c : ℝ) (l : ℕ) (E : ℝ) :
     maxMin_4 h β r b c l (h * E) = maxMin_4 1 β r b c l E := by
-  unfold maxMin_4 artinLSeriesCutOutInWeight_3
+  unfold maxMin_4 centerScale
   rw [show 7 / 5 * h * b = h * (7 / 5 * 1 * b) by ring, ← mul_min_of_nonneg _ _ hh.le,
     show 6 * (h * min (7 / 5 * 1 * b) E) - 3 * (7 / 5 * h) * b - 2 * (h * E) =
       h * (6 * min (7 / 5 * 1 * b) E - 3 * (7 / 5 * 1) * b - 2 * E) by ring,
@@ -23,18 +23,18 @@ theorem mulIdentity_1246 {h β : ℝ} {r : ℕ} (hh : 0 < h) (b c : ℝ) (l : �
       rw [mul_max_of_nonneg _ _ hh.le, mul_zero]]
   rw [show ∀ X Y Z : ℝ, 3 * (7 / 5 * h) * X + h * Y * Z = h * (3 * (7 / 5 * 1) * X + Y * Z) from
       fun X Y Z => by ring,
-    show 3 * (7 / 5 * h) * (artinLSeriesCutOutInWeight_2 β r : ℝ) = h * (3 * (7 / 5 * 1) * artinLSeriesCutOutInWeight_2 β r) by ring,
+    show 3 * (7 / 5 * h) * (interpDenominator β r : ℝ) = h * (3 * (7 / 5 * 1) * interpDenominator β r) by ring,
     mul_div_mul_left _ _ hh.ne']
 
 theorem iffMulOneOneMul {h η β : ℝ} (hh : 0 < h) (k : ℤ) : ExpCondition_10 h η β k ↔ ExpCondition_10 1 η β k := by
-  simp only [ExpCondition_10, artinLSeriesCutOutInWeight_3, measureUnitAddTorus, mul_one, one_mul]
+  simp only [ExpCondition_10, centerScale, measureUnitAddTorus, mul_one, one_mul]
   constructor <;> rintro ⟨h1, h2⟩ <;> refine ⟨?_, ?_⟩ <;> nlinarith
 
 theorem expPos_4 {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hβ' : β ≤ 1 / 20) {k : ℤ}
     (hk : ExpCondition_10 h η β k) :
     0 < k ∧ 1.33 ≤ Real.exp (k * η) ∧ Real.exp ((k + 1) * η) ≤ 1.47 ∧ k < logInProof_13 η := by
   rw [iffMulOneOneMul hh] at hk
-  simp only [ExpCondition_10, artinLSeriesCutOutInWeight_3, measureUnitAddTorus, one_mul] at hk
+  simp only [ExpCondition_10, centerScale, measureUnitAddTorus, one_mul] at hk
   obtain ⟨h1, h2⟩ := hk
   have e1 : (1.33 : ℝ) ≤ Real.exp (k * η) := by norm_num at h1 ⊢; linarith
   have e2 : Real.exp ((k + 1) * η) ≤ 1.47 := by norm_num at h2 ⊢; linarith
@@ -55,10 +55,10 @@ theorem expPos_4 {h η β : ℝ} (hh : 0 < h) (hη : 0 < η) (hβ' : β ≤ 1 / 
 
 theorem mulBoundInProof_71 {h β : ℝ} {r : ℕ} (hh : 0 < h) {l : ℕ} (hl : l ≤ stepCount β r) (μ : ℝ) {b b' : ℝ}
     (hb : b ≤ b') : maxMin_4 h β r b (r * b) l μ ≤ maxMin_4 h β r b' (r * b') l μ := by
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
   unfold maxMin_4
   apply div_le_div_of_nonneg_right _ (by positivity)
-  set a := artinLSeriesCutOutInWeight_3 h
+  set a := centerScale h
   have hab : a * b ≤ a * b' := mul_le_mul_of_nonneg_left hb ha.le
   have hm1 : min (a * b) μ ≤ min (a * b') μ := min_le_min_right _ hab
   have hm2Impl : min (a * b') μ ≤ min (a * b) μ + a * (b' - b) := by
@@ -113,7 +113,7 @@ theorem idealEqZero_3 {h η β : ℝ} {r : ℕ} (hh : 0 < h) (hLe_105 : β ≤ 4
     have hθ := cexpNonneg hLe_105 r
     rcases Nat.eq_zero_or_pos r with hr | hr
     · subst hr
-      have h0 : artinLSeriesCutOutInWeight_2 β 0 = 0 := by simp [artinLSeriesCutOutInWeight_2, stepCount]
+      have h0 : interpDenominator β 0 = 0 := by simp [interpDenominator, stepCount]
       simpa [maxMin_4, h0] using hθ
     · have hμ : 0 < measureUnitAddTorus h η k := by unfold measureUnitAddTorus; positivity
       have hb : max 0 (1 - (ν : ℝ) /     r) = 0 := by
@@ -134,21 +134,21 @@ theorem idealLeOne_3 {h η β : ℝ} {r : ℕ} (hh : 0 < h) (hCBound_5 : β ≤ 
   simp only [idealInProof_3]
   split_ifs with hI
   · rw [Real.toNNReal_le_one]
-    have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
+    have ha : 0 < centerScale h := by unfold centerScale; positivity
     have hμ : 0 < measureUnitAddTorus h η k := by unfold measureUnitAddTorus; positivity
-    have hABound_4 : measureUnitAddTorus h η k ≤ artinLSeriesCutOutInWeight_3 h * (1 + β) := hI.2
-    have hρ : (0 : ℝ) < artinLSeriesCutOutInWeight_2 β r := by
-      unfold artinLSeriesCutOutInWeight_2; have : (1 : ℝ) ≤ r := by exact_mod_cast hr
+    have hABound_4 : measureUnitAddTorus h η k ≤ centerScale h * (1 + β) := hI.2
+    have hρ : (0 : ℝ) < interpDenominator β r := by
+      unfold interpDenominator; have : (1 : ℝ) ≤ r := by exact_mod_cast hr
       push_cast; positivity
-    set a := artinLSeriesCutOutInWeight_3 h
+    set a := centerScale h
     set μ := measureUnitAddTorus h η k
     set b := max 0 (1 - (ν : ℝ) / r)
     have hb0Impl : 0 ≤ b := le_max_left _ _
     have hb1 : b ≤ 1 := max_le zero_le_one (by
       have : 0 ≤ (ν : ℝ) / r := by positivity
       linarith)
-    have hA : 0 < 3 * a * artinLSeriesCutOutInWeight_2 β r := by positivity
-    have hLamMembership_3 : cexpInProof_2 β r * (3 * a * artinLSeriesCutOutInWeight_2 β r) = (2 - β / 2) * stepCount β r * a := by
+    have hA : 0 < 3 * a * interpDenominator β r := by positivity
+    have hLamMembership_3 : cexpInProof_2 β r * (3 * a * interpDenominator β r) = (2 - β / 2) * stepCount β r * a := by
       unfold cexpInProof_2; field_simp
     set M := max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ)
     have hM0Impl : 0 ≤ M := le_max_left _ _
@@ -173,7 +173,7 @@ theorem idealLeOne_3 {h η β : ℝ} {r : ℕ} (hh : 0 < h) (hCBound_5 : β ≤ 
     have h6Impl : 0 ≤ a * r := by positivity
     unfold maxMin_4
     rw [sub_le_iff_le_add, div_le_iff₀ hA, add_mul, hLamMembership_3]
-    unfold artinLSeriesCutOutInWeight_2
+    unfold interpDenominator
     push_cast
     nlinarith
   · exact zero_le_one

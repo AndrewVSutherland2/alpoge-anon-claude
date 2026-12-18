@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 

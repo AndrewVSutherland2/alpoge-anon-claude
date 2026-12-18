@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticAllDegreesFormCondition2
 
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
-open Arithmetic.E.ConstantHAbcStatementCondition (mvPolynomialSupport varWeight traceEqMul subgroupInProof_14 inrAevalIff_2 arithmeticInProof_15 arithmeticInProof_29 mvPolynomialSupport_3 mvPolynomialSupport_2)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (mvPolynomialSupport varWeight traceEqMul subgroupInProof_14 inrAevalIff_2 arithmeticInProof_15 arithmeticInProof_29 mvPolynomialSupport_3 mvPolynomialSupport_2)
 
 private theorem powIdentity_204 (n k : ℕ) : (mvPolynomialSupport n k : ℝ) = 4 * ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by
   unfold mvPolynomialSupport

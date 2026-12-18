@@ -5,7 +5,7 @@ namespace Arithmetic.Variants.MemSingletonMulMulHeightFunProdEqTheory
 open NumberField Module Height
 open scoped nonZeroDivisors
 
-namespace NumberFieldAbcStatementCondition
+namespace CommonDenominator
 
 variable {F : Type} [Field F] [NumberField F]
 
@@ -121,9 +121,9 @@ theorem fractionalIdealEqFinrank (n : ℕ) (A : Ideal (𝓞 F)) :
   push_cast
   rw [mul_inv, inv_pow, inv_inv, div_eq_mul_inv]
 
-end NumberFieldAbcStatementCondition
+end CommonDenominator
 
-open NumberFieldAbcStatementCondition in
+open CommonDenominator in
 theorem hnElim : AllDegreesFormCondition := by
   intro hE F _ _ ι s x
   classical

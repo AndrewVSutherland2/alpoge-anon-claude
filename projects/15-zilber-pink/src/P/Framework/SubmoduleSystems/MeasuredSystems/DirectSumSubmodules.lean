@@ -55,7 +55,7 @@ theorem directSumSubmodules (A : M.Sub ι) (B : M.Sub κ) : l (A.directSum B) = 
   · exact ⟨fun hy => ⟨Sum.elim 0 y, ⟨⟨A.1.zero_mem, hy⟩, rfl⟩, rfl⟩,
       fun ⟨x, hx, hy⟩ => hy ▸ hx.1.2⟩
 
-theorem subDirectSumSubmodules (t : Matrix κ ι R) (A : M.Sub ι) (B : M.Sub κ) :
+theorem map_sup_add_inf_comap (t : Matrix κ ι R) (A : M.Sub ι) (B : M.Sub κ) :
     l (A.map t ⊔ B) + l (A ⊓ B.comap t) = l A + l B := by
   classical
   have hI : (A.directSum B).map (Matrix.fromCols t 1) = A.map t ⊔ B := by
@@ -82,7 +82,7 @@ theorem towGt : SubmoduleSystemRelSubRelMapData_2 M fun A B => ENNReal.ofReal (l
   rel_map t A B := by
     rw [inf_eq_right.2 le_sup_right]
     congr 1
-    linarith [h.subDirectSumSubmodules t A B]
+    linarith [h.map_sup_add_inf_comap t A B]
 
 end ValuationSubringMvPolynomial
 end ArithmeticProofFramework.PreorderOrderTopTheory

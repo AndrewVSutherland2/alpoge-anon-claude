@@ -14,7 +14,7 @@ theorem instMulIdentityMatrix (m : ℕ) : m + 1 - (m + 1) ⌈/⌉ (m + 1) = m :=
   have := smul_ceilDiv (β := ℕ) (Nat.succ_pos m) 1
   rw [smul_eq_mul, mul_one] at this
   rw [this, Nat.add_sub_cancel]
-theorem relativeInequalityAt_10 (p : IooCarrierCondition O π) {γ : O.ValueGroup} {c : ℕ} (a : BoundedByJacobianPow E O m (g * π ^ (m - c)) γ) : BoundedByJacobianPow E O m (g * π ^ m) γ := by
+theorem boundedByJacobianPow_mul_pow_of_sub (p : IooCarrierCondition O π) {γ : O.ValueGroup} {c : ℕ} (a : BoundedByJacobianPow E O m (g * π ^ (m - c)) γ) : BoundedByJacobianPow E O m (g * π ^ m) γ := by
   have := a.smul (g' := π ^ (m - (m - c))) (γ' := γ) (mul_le_of_le_one_left' (by rw [map_pow]; exact pow_le_one' p.2.1.le _))
   rwa [mul_left_comm, ← pow_add, Nat.sub_add_cancel (Nat.sub_le m c)] at this
 theorem detEqOne_2 (p : IooCarrierCondition O π) {a : K} (n : a ∉ O) : O.valuation (a * π)⁻¹ ≤ 1 := by
@@ -22,18 +22,18 @@ theorem detEqOne_2 (p : IooCarrierCondition O π) {a : K} (n : a ∉ O) : O.valu
   have := p.2.2 a⁻¹ (by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ a1)
   rw [mul_inv, map_mul, map_inv₀ _ π, ← div_eq_mul_inv]
   exact div_le_one_of_le₀ this zero_le'
-theorem relativeInequalityAt_22 (p : IooCarrierCondition O π) {a : K} (n : a ∉ O) (b : BoundedByJacobianPow E O (m + 1) (a * (g * π ^ (m + 1))) 1) : BoundedByJacobianPow E O (m + 1) (g * π ^ m) 1 := by
+theorem boundedByJacobianPow_mul_pow_of_not_mem (p : IooCarrierCondition O π) {a : K} (n : a ∉ O) (b : BoundedByJacobianPow E O (m + 1) (a * (g * π ^ (m + 1))) 1) : BoundedByJacobianPow E O (m + 1) (g * π ^ m) 1 := by
   have a0 : a ≠ 0 := fun z => n (z ▸ O.zero_mem)
   have := p.1
   convert b.smul ((mul_one _).trans_le (detEqOne_2 p n)) using 1
   field_simp
   ring
-theorem relativeInequalityAt_20 {ι : Type} [Fintype ι] {x : ι → K} (a : BoundedByJacobianPow E O m g (ht x O)⁻¹) (j : ι) : BoundedByJacobianPow E O m (x j * g) 1 :=
+theorem boundedByJacobianPow_mul_of_ht_inv {ι : Type} [Fintype ι] {x : ι → K} (a : BoundedByJacobianPow E O m g (ht x O)⁻¹) (j : ι) : BoundedByJacobianPow E O m (x j * g) 1 :=
   a.smul (by rw [← div_eq_mul_inv]; exact div_le_one_of_le₀ (heightBound x O j) zero_le')
-theorem relativeInequalityAt_7 {ι : Type} [Fintype ι] {x : ι → K} (a : BoundedByJacobianPow E O m g (ht x O)⁻¹) : BoundedByJacobianPow E O m g 1 := a.mono (inv_le_one_of_one_le₀ (oneBound_2 x O))
+theorem boundedByJacobianPow_one_of_ht_inv {ι : Type} [Fintype ι] {x : ι → K} (a : BoundedByJacobianPow E O m g (ht x O)⁻¹) : BoundedByJacobianPow E O m g 1 := a.mono (inv_le_one_of_one_le₀ (oneBound_2 x O))
 theorem evalEqOne_5 (f : subringInProof_4 u E) : evalInProof E u = 1 := by
   rw [evalInProof, show (Matrix.of fun a b => E a (u b)) = 1 from Matrix.ext fun a b => (f.dual a b).trans Matrix.one_apply.symm, Matrix.det_one]
-theorem relativeInequalityAt_24 (f : subringInProof_4 u E) (hu : ∀ j, u j ∈ O) (a : g ∈ O) : BoundedByJacobianPow E O m g 1 := ⟨u, hu, by simpa [evalEqOne_5 f] using a⟩
+theorem boundedByJacobianPow_of_mem (f : subringInProof_4 u E) (hu : ∀ j, u j ∈ O) (a : g ∈ O) : BoundedByJacobianPow E O m g 1 := ⟨u, hu, by simpa [evalEqOne_5 f] using a⟩
 omit [Fintype σ] [Fintype τ] in
 theorem subringInProof_97 (f : subringInProof_4 u E) (e : τ ≃ σ) : subringInProof_4 (u ∘ e) (E ∘ e) := ⟨f.fg, (isTranscendenceBasis_equiv e).2 f.tb, fun a b => by simp [f.dual]⟩
 
@@ -122,7 +122,7 @@ variable (valuationIff : BoundedByJacobianPowValuation) (aevalEqPolynomial : Sub
 include valuationIff aevalEqPolynomial
 theorem valuationEqOne_2 (f : subringInProof_4 u E) (o : KillKillData k O) (hu : ∀ j, u j ∈ O) : BoundedByJacobianPow E O 1 (u i)⁻¹ 1 ∨ IsTranscendenceBasisValuation k O u i := by
   rcases ((O.valuation_le_one_iff _).2 (hu i)).eq_or_lt with e | l
-  · exact Or.inl (relativeInequalityAt_24 f hu ((O.valuation_le_one_iff _).1 (by rw [map_inv₀, e, inv_one])))
+  · exact Or.inl (boundedByJacobianPow_of_mem f hu ((O.valuation_le_one_iff _).1 (by rw [map_inv₀, e, inv_one])))
   rcases valuationIff k K f.fg σ u E f O o with a | ⟨t, i', d, p⟩
   · exact Or.inl (a _)
   have u0 := f.tb.1.ne_zero i

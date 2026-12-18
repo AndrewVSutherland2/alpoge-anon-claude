@@ -79,7 +79,7 @@ theorem yLeAdd_2 {y f r1 c1 s S₁ f₁ c2 D₁ c3Impl L ofNatCond : ℝ} (hy : 
     _ = ofNatCond * (r1 * (c1 * (1 + c2 * (1 + c3Impl)))) * L := by ring
 
 set_option maxHeartbeats 1000000 in
-theorem comapSubmoduleEqIcc {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') (hT : BallEtaleSizedIteratesData G)
+theorem exists_coset_of_nsmul_rational {G G' G'' : ℕ → ℕ} (hJImpl : ClosedConditionDimCondition 1 G G') (hJ' : ClosedConditionDimCondition 1 G' G'') (hT : BallEtaleSizedIteratesData G)
     (logMax_19 : CharZeroCardCondition_2 G G') (hBallMembership_3 : PointCondition_2 G) (submoduleFrame_2 : PointCardCondition G) (hFE : CharZeroIsAlgClosedCondition_62 G)
     (primeCondition_23 : CharZeroIsAlgClosedCondition_90 G) (mDifferentiableAt : CharZeroIsAlgClosedCondition_31 G) (hTSubsetIcc : PointSupportMatrixCondition G) (hTsubH : CharZeroLamCondition G)
     (hASImpl : NumberFieldIntermediateField_6 G) (S : UltrafilterTendstoTendstoCharZero) {g : ℕ} {θ : S.k} (hS : S.GenCardCondition g θ) (hΛ : ∀ b, S.ω.Λ b = ∅)

@@ -28,8 +28,8 @@ theorem existsInl (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) {ζ : K} (hi 
   obtain ⟨σ, ε, hε, relBound_6, twist, theta⟩ := tNeZMod (g := g) hM h₄ (coprimeInProof_16 hM hi hs)
   have ε₀ : ∀ c, ε c ≠ 0 := fun c e => by simpa [e, hM] using hε c
   obtain ⟨κ, infinitePlaceInProof, hκ⟩ := hy
-  have hy : i ∘ y ∈ siegel_2 g M := ⟨Ω, h, κ⁻¹, inv_ne_zero infinitePlaceInProof, by rw [hκ, inv_smul_smul₀ infinitePlaceInProof]⟩
-  suffices key : (fun c => (ε (σ.symm c))⁻¹ * s (y (σ.symm c))) ∈ siegel_2 g M by
+  have hy : i ∘ y ∈ thetaConstantCone g M := ⟨Ω, h, κ⁻¹, inv_ne_zero infinitePlaceInProof, by rw [hκ, inv_smul_smul₀ infinitePlaceInProof]⟩
+  suffices key : (fun c => (ε (σ.symm c))⁻¹ * s (y (σ.symm c))) ∈ thetaConstantCone g M by
     obtain ⟨W, hW, c, c₀, e⟩ := key
     refine ⟨W, hW, c⁻¹, inv_ne_zero c₀, funext fun b => ?_⟩
     have e' := congrFun e (σ b)

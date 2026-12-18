@@ -193,7 +193,7 @@ private theorem abelianSetting_5 (mvPolynomialLeFinrank : NumberFieldLogConditio
   push_cast at this
   nlinarith [mul_le_mul_of_nonneg_left sum (zero_le_one.trans d₁)]
 
-private theorem aevalAevalEqEvalEval (inside : RealRangeCondition) (classical : AbelianSettingSiegelCondition) {c : A.Charts m} {P : A.AlgOfSizeQuotOfSizeCondition} {q : ℝ}
+private theorem aevalAevalEqEvalEval (inside : RealRangeCondition) (classical : ThetaConstantsDegreeHeightBound) {c : A.Charts m} {P : A.AlgOfSizeQuotOfSizeCondition} {q : ℝ}
     (hq : c.TendstoHeightCondition P q) (g₀ : dim A.abelianVariety_4.grpProper_3 ≠ 0)
     (h : AbelianVariety.IsDense (AbelianVariety.submoduleInProof_229 P)) {ε : AlgebraicNumbers →+* ℂ} {U} {t : Fin (dim A.abelianVariety_4.grpProper_3) → _}
     {u : _ →+ Pt _ (ε.comp (algebraMap K AlgebraicNumbers))} (hu : OpensSurjSurjectiveData (X := A.abelianVariety_4.grpProper_3) (U := U) t u) :
@@ -217,7 +217,7 @@ private theorem aevalAevalEqEvalEval (inside : RealRangeCondition) (classical : 
   push_cast at this
   linarith
 
-private theorem abelianSetting_6 (inside : RealRangeCondition) (classical : AbelianSettingSiegelCondition) :
+private theorem abelianSetting_6 (inside : RealRangeCondition) (classical : ThetaConstantsDegreeHeightBound) :
     AbelianSetting.IsDenseSubmoduleCondition_2 (hcoeffHnorm_3 e C) := fun K _ A m c P q hq g₀ h σ Λ hΛ => by
   obtain ⟨ε, rfl⟩ := algebraMapDistinct σ
   obtain ⟨u, U, t, rfl, h₁, h₂, h₃, h₄⟩ := hΛ
@@ -228,7 +228,7 @@ end
 
 theorem localResolutionDataNeZero : GroundNumberFieldCondition_9 → NumberFieldLogHeightCondition_9 → IndexAddSubgroupCondition → ComputableCondition_5 → RealCondition_5 → NumberFieldLogCondition_7 → IndexHcoeffHnormCondition →
     UnivFilterCondition → RealRangeCondition → RealCondition → RealCondition_3 → RealCondition_4 → IsAlgClosedValuationCondition → RingHomOpensCondition → GrpCoverCondition → PrimeAsIdealCondition →
-    AbelianSettingSiegelCondition → ExplicitInequalitiesImpl :=
+    ThetaConstantsDegreeHeightBound → ExplicitInequalitiesImpl :=
   fun argumentInProof_166 free rules computableCondition principal mvPolynomialLeFinrank algebraicIndependentGtIdeal cardBound inside lift law hMap_36 point dense rulesInProof_12 good
     classical _ _ elimInProof_3 =>
   have supportLeLog := abelianSetting_5 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 cardBound dense

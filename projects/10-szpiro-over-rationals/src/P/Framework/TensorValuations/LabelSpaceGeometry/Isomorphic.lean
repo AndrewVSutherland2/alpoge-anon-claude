@@ -20,7 +20,7 @@ theorem expIntegral_2 (τ : Fin 3 → ℕ) :
   refine sum_congr rfl fun w _ => ?_
   split_ifs <;> rfl
 
-theorem cutAndInteriorCoordinates_3 [DecidableEq Q] (h : L 0 + L 1 + L 2 = cellIndicator Q) :
+theorem cellIndicator_pi_eq_sum [DecidableEq Q] (h : L 0 + L 1 + L 2 = cellIndicator Q) :
     cellIndicator (Fin k → Q) = ∑ w : Fin k → Fin 3, matrixNeNatAbs L w := by
   funext z
   have hsum : ∀ y, ∑ c, L c y = cellIndicator Q y := fun y => by rw [Fin.sum_univ_three, ← h]; rfl
@@ -53,7 +53,7 @@ theorem existsSuccSdiffNonemptyOfCardLtCard (w : Fin k → Fin 3) {μ : ℕ} (h�
     rw [mem_insert, not_or] at hi
     exact forall_mem_insert .. |>.2 ⟨lt_of_le_of_ne (hminImpl i hw hi.2) (Ne.symm hi.1), hlt i hi.2 hw⟩
 
-theorem UnivFilterCondition_4.isomorphicImpl {w : Fin k → Fin 3} {M M' : Finset (Fin k)} (h : UnivFilterCondition_4 w M) (h' : UnivFilterCondition_4 w M')
+theorem UnivFilterCondition_4.eq_of_card_eq {w : Fin k → Fin 3} {M M' : Finset (Fin k)} (h : UnivFilterCondition_4 w M) (h' : UnivFilterCondition_4 w M')
     (hc : #M = #M') : M = M' := by
   by_contra hNeInProof
   obtain ⟨a, ha, ha'⟩ := not_subset.1 fun hs : M ⊆ M' => hNeInProof (eq_of_subset_of_card_le hs hc.ge)
@@ -70,7 +70,7 @@ theorem powersetCardIdentity (τ : Fin 3 → ℕ) {μ : ℕ} (hμ : μ ≤ τ 0)
     rw [sum_eq_single_of_mem M (mem_powersetCard_univ.2 hM), ite_eq_left ⟨hw, hf⟩, ← prod_mul_prod_compl M]
     · exact congrArg (· * _) (prod_congr rfl fun i hi => by rw [hf.1 i hi])
     · intro M' hM' hNeInProof
-      rw [ite_eq_right fun H => hNeInProof (UnivFilterCondition_4.isomorphicImpl H.2 hf ((mem_powersetCard_univ.1 hM').trans hM.symm)),
+      rw [ite_eq_right fun H => hNeInProof (UnivFilterCondition_4.eq_of_card_eq H.2 hf ((mem_powersetCard_univ.1 hM').trans hM.symm)),
         mul_zero]
   · exact (sum_eq_zero fun M _ => by rw [ite_eq_right fun H => hw H.1, mul_zero]).symm
 

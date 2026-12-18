@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesCondition
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
 
 @[expose] public section
 
@@ -52,16 +52,16 @@ theorem toNatEqProd {ι : Type} [Fintype ι] (x : ι → ℂ) (hx : ∀ i, x i �
   rw [← zpow_natCast, ← zpow_natCast, ← zpow_sub₀ (hx i), Int.toNat_sub_toNat_neg]
 
 theorem subgroupEqOne {G : Type*} [Group G] [Fintype G] (g : G) :
-    artinLSeries_3 (⊤ : Subgroup G) 1 g = 1 := by
+    inducedLinearCharacter (⊤ : Subgroup G) 1 g = 1 := by
   classical
   have hG : (Nat.card G : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr Nat.card_pos.ne'
-  simp only [artinLSeries_3, subtypeToMonoidHom, Subgroup.mem_top, dite_true, MonoidHom.one_apply, Units.val_one,
+  simp only [inducedLinearCharacter, subtypeToMonoidHom, Subgroup.mem_top, dite_true, MonoidHom.one_apply, Units.val_one,
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, Subgroup.card_top,
     ← Nat.card_eq_fintype_card]
   rw [Nat.card_congr (Equiv.subtypeUnivEquiv fun _ : G => trivial)]
   exact inv_mul_cancel₀ hG
 
-theorem artinLSeriesEqOne {H : Type*} [Group H] : artinLSeries_14 (1 : H →* ℂˣ) = 1 := by
-  simp [artinLSeries_14]
+theorem trivialCharIndicator_one {H : Type*} [Group H] : trivialCharIndicator (1 : H →* ℂˣ) = 1 := by
+  simp [trivialCharIndicator]
 
 end ArtinLSeries.FiniteDimensionalSubalgebraCondition

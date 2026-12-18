@@ -32,9 +32,9 @@ def rangeInclusion (n : ℕ) : ℕ := 50 * n
 
 def bMembership (N n M : ℕ) : ℝ≥0 := Real.toNNReal (((N * n * M : ℕ) : ℝ) ^ (-(1 / 2 : ℝ)))
 
-def artinLSeries_52 (q g : ℕ) (S : ℝ) : ℕ := q * ⌈S ^ 20⌉₊ ^ (2 * g)
+def baseModulus (q g : ℕ) (S : ℝ) : ℕ := q * ⌈S ^ 20⌉₊ ^ (2 * g)
 
-def artinLSeries_42 (q g : ℕ) (S m : ℝ) : ℕ := artinLSeries_52 q g S * ⌈m⌉₊ * ⌈m⌉₊
+def boxModulus (q g : ℕ) (S m : ℝ) : ℕ := baseModulus q g S * ⌈m⌉₊ * ⌈m⌉₊
 
 def rangeInclusion_3 (d n : ℕ) : ℕ := d * (rangeInclusion n * (rangeInclusion n + 1) / 2 + (rangeInclusion n + 1) * n)
 
@@ -44,9 +44,9 @@ def rangeInclusionLog (d n : ℕ) (c₀ SubfieldCountableCondition_3 S h ν Cc :
 
 def rangeInclusion_6 (d n : ℕ) (scInProof_12 S : ℝ) : ℝ := rangeInclusion_3 d n * (scInProof_12 + 1 / S) + 1 / S + 1 / S + 1 / S + 1 / S
 
-def artinLSeries_19 (g : ℕ) (Θ c₀ CharZeroGeneralTypeCondition S : ℝ) : ℝ := (2 : ℝ) ^ g / Θ * (CharZeroGeneralTypeCondition + g * S ^ 46) / c₀
+def approxDegreeBound (g : ℕ) (Θ c₀ CharZeroGeneralTypeCondition S : ℝ) : ℝ := (2 : ℝ) ^ g / Θ * (CharZeroGeneralTypeCondition + g * S ^ 46) / c₀
 
-def artinLSeries_44 (g : ℕ) (Θ c₀ eL S ρ : ℝ) : ℝ := 3 * ((2 : ℝ) ^ g / Θ * (eL + 3 * g / S) + 1 / S) / c₀ + ρ + 1
+def approxErrorBound (g : ℕ) (Θ c₀ eL S ρ : ℝ) : ℝ := 3 * ((2 : ℝ) ^ g / Θ * (eL + 3 * g / S) + 1 / S) / c₀ + ρ + 1
 
 open Classical in
 def intermediateFieldAdjoin_9 (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 L) : ℝ :=
@@ -74,7 +74,7 @@ def cardInProof_44 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) : Fin (ca
 
 def cardInProof_46 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) (η x : ℝ) : Fin (cardInProof_42 N n M g) → Bool → ℤ → ℕ :=
   fun t b =>
-    rangeFilter_8 (slice (2 ^ g) (64 * n) (artinLSeries_7 (n := n) f 1 η (rangeInclusion n) 1 ((Fintype.equivFin _).symm t).1
+    rangeFilter_8 (slice (2 ^ g) (64 * n) (tiltedStepProfile (n := n) f 1 η (rangeInclusion n) 1 ((Fintype.equivFin _).symm t).1
         (if b then ((Fintype.equivFin _).symm t).2.1.1 else Fin.rev ((Fintype.equivFin _).symm t).2.1.1))
       ((Fintype.equivFin _).symm t).2.1.2) 1 η ⌈x⌉₊
 
@@ -94,7 +94,7 @@ structure IntermediateFieldValMaskMaskData (w : PairMemDomUpperData L) (sc : Ult
   hGBound : 10 ≤ g
   hPowBound_45 : η ≤ 1 / (2 : ℝ) ^ g
   factorialBound : PrimePowersLe sc.ω S sc.n q
-  hCardLeS : ∀ P ∈ sc.ω.S, (Fintype.card w.D : ℝ) * Real.log (artinLSeries_42 q g S m) ≤ S
+  hCardLeS : ∀ P ∈ sc.ω.S, (Fintype.card w.D : ℝ) * Real.log (boxModulus q g S m) ≤ S
   hMaxLeRangeInclusion : ∀ P ∈ sc.ω.S, max (intermediateFieldAdjoin_9 w₀ ϖ) (intermediateFieldAdjoin_6 w₀ ϖ) ≤ (P : ℝ) ∧ rangeInclusion n < (P : ℕ)
   hRangeInclusionBound : intermediateFieldAdjoin_6 w₀ ϖ ^ rangeInclusion n * S ^ 30 ≤ m ∧ (4 : ℝ) ^ rangeInclusion n * S ^ 30 ≤ m
   gen : IntermediateField.adjoin ℚ {((ϖ : 𝓞 L) : L)} = ⊤
@@ -130,7 +130,7 @@ set_option maxHeartbeats 800000 in
 open Classical in
 theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ) {n N M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η : ℝ} (q g : ℕ)
     [NeZero q] {S G : ℝ} (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 L) {m : ℝ}
-    [NeZero (artinLSeries_42 q g S m)] (hr : IntermediateFieldValMaskMaskData w sc h n N M f β₀ η q g S G w₀ ϖ m) (τ : L ≃ₐ[ℚ] L)
+    [NeZero (boxModulus q g S m)] (hr : IntermediateFieldValMaskMaskData w sc h n N M f β₀ η q g S G w₀ ϖ m) (τ : L ≃ₐ[ℚ] L)
     (hN : 1 ≤ N) (hM : 1 ≤ M) (hn : 1 ≤ n)
     {SubmoduleMatrixCondition_4 SubfieldCountableCondition_3 scInProof_12 ν : ℝ} (extInProof_16 : SubmoduleMatrixCondition_4 ≤ S ^ 7) (mulEqZero_2 : 0 ≤ scInProof_12) (hOneBound_71 : scInProof_12 ≤ 1) (hQMembership_2 : 0 ≤ SubfieldCountableCondition_3) (hGBound_5 : SubfieldCountableCondition_3 ≤ G)
     (hν : 0 ≤ ν)
@@ -145,19 +145,19 @@ theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : Ult
         radius (resInProof_7 w P sc.n (fun β i => bMembership N n M • shiftedStepProfile (n := n) f h η (rangeInclusion n) β i) (fun _ => s) E) ≤ ν)
     (sc' : UltrafilterTendstoAtTopRepData) (hScIdentity_4 : sc'.ω = sc.ω) (hn' : sc'.n = sc.n) (hT' : S ≤ sc'.T) (heImpl : sc'.e ≤ S⁻¹ ^ 14)
     (hτ' : sc'.τ ≤ rankLeMinpoly S)
-    (scInProof_7 : ∀ J : ∀ α : Fin N × Fin n × Fin M, w.derivationInProof.AtTopMeasureCondition sc' (artinLSeries_42 q g S m)
+    (scInProof_7 : ∀ J : ∀ α : Fin N × Fin n × Fin M, w.derivationInProof.AtTopMeasureCondition sc' (boxModulus q g S m)
         (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) h η),
       w.derivationInProof.GenusTailGtCondition J SubmoduleMatrixCondition_4 SubfieldCountableCondition_3 scInProof_12)
-    (hNeInProof : Nonempty (∀ α : Fin N × Fin n × Fin M, w.derivationInProof.AtTopMeasureCondition sc' (artinLSeries_42 q g S m)
+    (hNeInProof : Nonempty (∀ α : Fin N × Fin n × Fin M, w.derivationInProof.AtTopMeasureCondition sc' (boxModulus q g S m)
         (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) h η)))
     (x : ℝ) (hnx : sc.n = ⌈x⌉₊)
     (J : ∀ ν : Fin (cardInProof_47 N n M g) ⊕ Fin (cardInProof_42 N n M g),
       w.MulSemiringActionCarrier sc q fun τ' => MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (ArtinLSeries.inlInr_24 L (cardInProof_44 f g) (cardInProof_46 f g η x) τ ν τ')) h η) :
     SubmoduleExpIdentityCondition_2 w J (S ^ 3 / bMembership N n M)
-      (artinLSeries_19 g (64 * n) (bMembership N n M)
+      (approxDegreeBound g (64 * n) (bMembership N n M)
         (rangeInclusionLog (Fintype.card (L ≃ₐ[ℚ] L)) n (bMembership N n M) SubfieldCountableCondition_3 S h ν (intermediateFieldAdjoin_9 w₀ ϖ) (rangeInclusion_6 (Fintype.card (L ≃ₐ[ℚ] L)) n scInProof_12 S))
         S)
-      (artinLSeries_44 g (64 * n) (bMembership N n M) (rangeInclusion_6 (Fintype.card (L ≃ₐ[ℚ] L)) n scInProof_12 S) S
+      (approxErrorBound g (64 * n) (bMembership N n M) (rangeInclusion_6 (Fintype.card (L ≃ₐ[ℚ] L)) n scInProof_12 S) S
           (Real.sqrt (N * n * M * (rangeInclusion n + 1) * Fintype.card (L ≃ₐ[ℚ] L) * 4 * n)) /
         Real.sqrt (cardInProof_47 N n M g + cardInProof_42 N n M g)) := by
   classical
@@ -176,43 +176,43 @@ theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : Ult
   have hAlgebraMapLeT : intermediateFieldAdjoin_6 w₀ ϖ = Classical.choose (existsNeZeroMatrix w₀ hr.gen hr.conj) := by
     rw [intermediateFieldAdjoin_6, dif_pos ⟨hr.gen, hr.conj⟩]
   have hSumNonnegIdentity_4 : 0 ≤ intermediateFieldAdjoin_9 w₀ ϖ := by rw [hcCImpl]; exact (Classical.choose_spec (aevalEqAlgebraMap w₀ hr.gen hr.conj hr.node)).1.le
-  have h3 : artinLSeries_42 q g S m ≠ 0 := NeZero.ne _
-  have h1 : artinLSeries_52 q g S ≠ 0 := fun h0 => h3 (by simp [artinLSeries_42, h0])
-  have hm0 : ⌈m⌉₊ ≠ 0 := fun h0 => h3 (by simp [artinLSeries_42, h0])
-  haveI : NeZero (artinLSeries_52 q g S) := ⟨h1⟩
+  have h3 : boxModulus q g S m ≠ 0 := NeZero.ne _
+  have h1 : baseModulus q g S ≠ 0 := fun h0 => h3 (by simp [boxModulus, h0])
+  have hm0 : ⌈m⌉₊ ≠ 0 := fun h0 => h3 (by simp [boxModulus, h0])
+  haveI : NeZero (baseModulus q g S) := ⟨h1⟩
   haveI : NeZero ⌈m⌉₊ := ⟨hm0⟩
   haveI : NeZero (q * ⌈S ^ 20⌉₊ ^ (2 * g)) := ⟨h1⟩
   have hq1Impl : (1 : ℝ) ≤ q := by exact_mod_cast Nat.one_le_iff_ne_zero.2 (NeZero.ne q)
   have hc1 : (1 : ℝ) ≤ (⌈S ^ 20⌉₊ : ℝ) ^ (2 * g) :=
-    one_le_pow₀ (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (fun h0 => h1 (by simp [artinLSeries_52, h0, zero_pow (show 2 * g ≠ 0 by have := hr.hGBound; omega)])))
+    one_le_pow₀ (by exact_mod_cast Nat.one_le_iff_ne_zero.2 (fun h0 => h1 (by simp [baseModulus, h0, zero_pow (show 2 * g ≠ 0 by have := hr.hGBound; omega)])))
   have hm1 : (1 : ℝ) ≤ (⌈m⌉₊ : ℝ) := by exact_mod_cast Nat.one_le_iff_ne_zero.2 hm0
-  have hIdealEqBy_5 : ((artinLSeries_52 q g S : ℕ) : ℝ) = q * (⌈S ^ 20⌉₊ : ℝ) ^ (2 * g) := by simp [artinLSeries_52]
-  have hArtinLSeriesIdentity_18 : ((artinLSeries_42 q g S m : ℕ) : ℝ) = (artinLSeries_52 q g S : ℝ) * ⌈m⌉₊ * ⌈m⌉₊ := by simp [artinLSeries_42]
-  have hArtinLSeriesIdentity_13 : (q : ℝ) ≤ artinLSeries_52 q g S := by rw [hIdealEqBy_5]; nlinarith
-  have hBasicOpenEqBy : (artinLSeries_52 q g S : ℝ) ≤ artinLSeries_42 q g S m := by
-    rw [hArtinLSeriesIdentity_18]; have : (0 : ℝ) ≤ artinLSeries_52 q g S := Nat.cast_nonneg _; nlinarith [mul_le_mul hm1 hm1 zero_le_one (by linarith)]
+  have hIdealEqBy_5 : ((baseModulus q g S : ℕ) : ℝ) = q * (⌈S ^ 20⌉₊ : ℝ) ^ (2 * g) := by simp [baseModulus]
+  have hArtinLSeriesIdentity_18 : ((boxModulus q g S m : ℕ) : ℝ) = (baseModulus q g S : ℝ) * ⌈m⌉₊ * ⌈m⌉₊ := by simp [boxModulus]
+  have hArtinLSeriesIdentity_13 : (q : ℝ) ≤ baseModulus q g S := by rw [hIdealEqBy_5]; nlinarith
+  have hBasicOpenEqBy : (baseModulus q g S : ℝ) ≤ boxModulus q g S m := by
+    rw [hArtinLSeriesIdentity_18]; have : (0 : ℝ) ≤ baseModulus q g S := Nat.cast_nonneg _; nlinarith [mul_le_mul hm1 hm1 zero_le_one (by linarith)]
   have hScInProof_12 := hr.hCardLeS P₀ hP₀
   have hD1 : (1 : ℝ) ≤ Fintype.card w.D := by rw [hDd]; exact_mod_cast hd1Impl
-  have hLogLePow_24 : Real.log (artinLSeries_42 q g S m) ≤ S := by
-    have : 0 ≤ Real.log (artinLSeries_42 q g S m) := Real.log_nonneg (by linarith)
+  have hLogLePow_24 : Real.log (boxModulus q g S m) ≤ S := by
+    have : 0 ≤ Real.log (boxModulus q g S m) := Real.log_nonneg (by linarith)
     nlinarith
-  have hLogIdentity_24 : (Fintype.card w.D : ℝ) * Real.log (artinLSeries_52 q g S) ≤ S :=
+  have hLogIdentity_24 : (Fintype.card w.D : ℝ) * Real.log (baseModulus q g S) ≤ S :=
     le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log (by linarith) hBasicOpenEqBy) (by linarith)) hScInProof_12
   have hPowEqOneLePow_33 : 4 * S ^ 20 ≤ S ^ 80 := by
     have : (4 : ℝ) ≤ S ^ 60 := le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) hSBound_3 60)
     have memComplSingletonIff : 0 ≤ S ^ 20 := by positivity
     calc 4 * S ^ 20 ≤ S ^ 60 * S ^ 20 := mul_le_mul_of_nonneg_right this memComplSingletonIff
       _ = S ^ 80 := by ring
-  have hCardEqBy_97 : PrimePowersLe sc.ω S sc.n (artinLSeries_52 q g S) := fun P hP => le_trans (hr.factorialBound P hP) hArtinLSeriesIdentity_13
-  have hNonnegativeEqBy_4 : ∀ P ∈ sc.ω.S, 4 * ((P : ℕ) : ℝ) ^ sc.n * S ^ 20 ≤ artinLSeries_42 q g S m := by
+  have hCardEqBy_97 : PrimePowersLe sc.ω S sc.n (baseModulus q g S) := fun P hP => le_trans (hr.factorialBound P hP) hArtinLSeriesIdentity_13
+  have hNonnegativeEqBy_4 : ∀ P ∈ sc.ω.S, 4 * ((P : ℕ) : ℝ) ^ sc.n * S ^ 20 ≤ boxModulus q g S m := by
     intro P hP
     have hSumMemRange : (0 : ℝ) ≤ ((P : ℕ) : ℝ) ^ sc.n := by positivity
     have := hr.factorialBound P hP
     calc 4 * ((P : ℕ) : ℝ) ^ sc.n * S ^ 20 = ((P : ℕ) : ℝ) ^ sc.n * (4 * S ^ 20) := by ring
       _ ≤ ((P : ℕ) : ℝ) ^ sc.n * S ^ 80 := mul_le_mul_of_nonneg_left hPowEqOneLePow_33 hSumMemRange
       _ ≤ q := this
-      _ ≤ artinLSeries_52 q g S := hArtinLSeriesIdentity_13
-      _ ≤ artinLSeries_42 q g S m := hBasicOpenEqBy
+      _ ≤ baseModulus q g S := hArtinLSeriesIdentity_13
+      _ ≤ boxModulus q g S m := hBasicOpenEqBy
   have hMulEqOneLeCast : (1 : ℝ) ≤ ((N * n * M : ℕ) : ℝ) := Nat.one_le_cast.2 (Nat.mul_pos (Nat.mul_pos hN hn) hM)
   have hBMembershipEqPow : ((bMembership N n M : ℝ≥0) : ℝ) = ((N * n * M : ℕ) : ℝ) ^ (-(1 / 2 : ℝ)) :=
     Real.coe_toNNReal _ (Real.rpow_nonneg (Nat.cast_nonneg _) _)
@@ -283,14 +283,14 @@ theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : Ult
     have h3 : (3 : ℝ) / S = 1 / S + 1 / S + 1 / S := by ring
     linarith
   haveI : Nonempty w.D := Fintype.card_pos_iff.1 (by rw [hDd]; exact hd1Impl)
-  have hQ := SliceRevTheory.addGt_59 (w := w.derivationInProof) (k := n) (r := rangeInclusion n) (D := w.D) (q := artinLSeries_42 q g S m)
+  have hQ := SliceRevTheory.addGt_59 (w := w.derivationInProof) (k := n) (r := rangeInclusion n) (D := w.D) (q := boxModulus q g S m)
     hr.reg.1 hr.ST hr.mvPolynomialAeval_4 hr.hLe_46 hN hM hn rfl f hr.subInProof (by rw [hDd]; exact hRangeInclusionIdentity_2) hLogLePow_24 hNonnegativeEqBy_4 hBMembershipEqPow
     sc' hScIdentity_4 hn' hT' heImpl hτ' extInProof_16 mulEqZero_2 hOneBound_71 hQMembership_2 hGBound_5 (by rw [wittVector_115]; linarith)
     (by rw [wittVector_115]; unfold rangeInclusion_6 at hELLeOne; linarith) scInProof_7 hNeInProof
   have hF := SliceRevTheory.fieldIdentity w₀ hr.gen hr.conj hr.node w hr.host hr.reg (k := n) (r := rangeInclusion n) f h η hSubalgebraIdentity_11 hBMembershipEqBy
     (fun P hP => by rw [← hcCImpl, ← hAlgebraMapLeT]; exact hr.hMaxLeRangeInclusion P hP)
     (by have := hBallMembership_5; simp only [Fintype.card_prod, Fintype.card_fin]; push_cast at this ⊢; linarith)
-    hr.subInProof hr.hS hr.hG (q₁ := artinLSeries_52 q g S) (m := ⌈m⌉₊)
+    hr.subInProof hr.hS hr.hG (q₁ := baseModulus q g S) (m := ⌈m⌉₊)
     (by rw [← hAlgebraMapLeT]; exact hr.hRangeInclusionBound.1.trans (Nat.le_ceil m)) (hr.hRangeInclusionBound.2.trans (Nat.le_ceil m)) hCardEqBy_97
     (by have := hScInProof_12; rw [hArtinLSeriesIdentity_18] at this; exact_mod_cast this)
     (by rw [wittVector_115]; linarith [mul_nonneg hCardEqCastNonneg (mul_nonneg hBMembershipIdentity_5.le hQMembership_2), pow_nonneg hS0.le 30]) (by rw [wittVector_115]; linarith) hν
@@ -320,7 +320,7 @@ theorem isRat_approximable_of_uniformLocal (w : PairMemDomUpperData L) (sc : Ult
       (fun y hy => by simp only [inlIdentity_107 y hy, ArtinLSeries.inlInr_24, ↓reduceIte]; unfold cardInProof_44 matrixOfApply; simp)
       (fun y τ' hy hNeInProof => by simp [inlIdentity_107 y hy, ArtinLSeries.inlInr_24, hNeInProof])
       (fun y τ' hy => by rw [rangeFilterSlice (η := η) f listHeightLog, hnx]; simp [inrIdentity_56 y hy, ArtinLSeries.inlInr_24, cardInProof_46])
-  · unfold artinLSeries_19
+  · unfold approxDegreeBound
     exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (by unfold rangeInclusionLog; linarith) (by positivity))
       hBMembershipIdentity_5.le
 

@@ -129,26 +129,26 @@ private theorem powIdentity_1219 {p : ℕ} [Fact p.Prime] {n : ℕ} (hn : 1 ≤ 
 
 private theorem monomialMemSubmodule_2 (hW : PrimeDepCondition_28) {p : ℕ} [Fact p.Prime] {n k R : ℕ}
     (F : MvPolynomial (Fin 2) ℤ) (g : ℕ) (e : Fin R) (E : ℝ) (hn : 1 ≤ n) (naturalInProof_42 : ((e : ℕ) + 1 : ℝ) * E ≤ k)
-    (a : ProjectiveVarietiesCondition fun _ : ArithmeticRothCarrier R => n) (haE : asIdealEqP p 1 a ≤ E) (hagImpl : (g : ℝ) + 1 ≤ asIdealEqP p (inlInProof_24 R) a) :
-    (monomial a (1 : ResidueGeometry.PrimeFieldClosure p) : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier R => n) ∈
+    (a : ProjectiveVarietiesCondition fun _ : RadicalSystemVar R => n) (haE : asIdealEqP p 1 a ≤ E) (hagImpl : (g : ℝ) + 1 ≤ asIdealEqP p (inlInProof_24 R) a) :
+    (monomial a (1 : ResidueGeometry.PrimeFieldClosure p) : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemVar R => n) ∈
       (Submodule.span (ResidueGeometry.PrimeFieldClosure p)
-          {grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (X (Sum.inr (e, 0)) : MvPolynomial (ArithmeticRothCarrier R) ℤ)) ^
+          {grpOver p _ _ (MvPolynomial.map (Int.castRingHom _) (X (Sum.inr (e, 0)) : MvPolynomial (RadicalSystemVar R) ℤ)) ^
             (((e : ℕ) - (n - 1)) * g)} ⊔
-        submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_19 p n R F)) * submoduleDep p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
+        submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_19 p n R F)) * submoduleDep p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
   have hp0 : (0 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).pos
   have hs0 : (0 : ℝ) < (p : ℝ) ^ (n - 1) := pow_pos hp0 _
-  set W := (aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inr (e, 0))) ^ (e : ℕ) *
-    aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inr (e, 1)) with hWdef
-  set ρ := aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 2) - W with hMaxSqrtEqMax
+  set W := (aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inr (e, 0))) ^ (e : ℕ) *
+    aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inr (e, 1)) with hWdef
+  set ρ := aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 2) - W with hMaxSqrtEqMax
   have hrel : subfieldInProof_19 p n R F (Sum.inr e) = ρ := by
     rw [hMaxSqrtEqMax, hWdef]
     simp [subfieldInProof_19, mvPolynomialInProof_121]
-  have hAevalIdentity_63 : W + ρ = aevalIdentity p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 2) := by
+  have hAevalIdentity_63 : W + ρ = aevalIdentity p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) (Sum.inl 2) := by
     rw [hMaxSqrtEqMax]; ring
   set N : ℕ := ∑ j : Fin n, a ⟨(Sum.inl 2, (j : ℕ)), j.2⟩ * p ^ (j : ℕ) with hXIdentity_2
-  set inrGt : ℝ := ∑ v : {v : elimInr (fun _ : ArithmeticRothCarrier R => n) // ¬ v.1.1 = Sum.inl 2}, (a v.1 : ℝ) * natDegreeBound p v.1
+  set inrGt : ℝ := ∑ v : {v : elimInr (fun _ : RadicalSystemVar R => n) // ¬ v.1.1 = Sum.inl 2}, (a v.1 : ℝ) * natDegreeBound p v.1
     with depInProof_169
-  have hNsImpl : ∑ j : Fin n, (a ⟨(Sum.inl 2, (j : ℕ)), j.2⟩ : ℝ) * natDegreeBound p (dep := fun _ : ArithmeticRothCarrier R => n)
+  have hNsImpl : ∑ j : Fin n, (a ⟨(Sum.inl 2, (j : ℕ)), j.2⟩ : ℝ) * natDegreeBound p (dep := fun _ : RadicalSystemVar R => n)
       ⟨(Sum.inl 2, (j : ℕ)), j.2⟩ = (N : ℝ) / (p : ℝ) ^ (n - 1) := by
     rw [hXIdentity_2]; push_cast
     rw [Finset.sum_div]
@@ -159,7 +159,7 @@ private theorem monomialMemSubmodule_2 (hW : PrimeDepCondition_28) {p : ℕ} [Fa
     simp
   have hMinpolyIdentity_6 : asIdealEqP p (inlInProof_24 R) a = (N : ℝ) / (p : ℝ) ^ (n - 1) := by
     rw [sumIdentity_653, sumEqElimInr n (Sum.inl 2), ← hNsImpl]
-    have h2 : ∑ v : {v : elimInr (fun _ : ArithmeticRothCarrier R => n) // ¬ v.1.1 = Sum.inl 2},
+    have h2 : ∑ v : {v : elimInr (fun _ : RadicalSystemVar R => n) // ¬ v.1.1 = Sum.inl 2},
         (a v.1 : ℝ) * (inlInProof_24 R v.1.1.1 * natDegreeBound p v.1) = 0 :=
       Finset.sum_eq_zero fun v _ => by simp [inlInProof_24, v.2]
     rw [h2, add_zero]
@@ -176,7 +176,7 @@ private theorem monomialMemSubmodule_2 (hW : PrimeDepCondition_28) {p : ℕ} [Fa
   have hUnivGtGood_2 : (g + 1) * p ^ (n - 1) ≤ N := by
     have h1 := (le_div_iff₀ hs0).1 hCoeffLeN
     exact_mod_cast h1
-  have hAlgebraMapEqMulMem : ∀ b' : Fin n → ℕ, ∏ i : Fin n, W.coeff i ^ b' i ∈ submoduleDep p (fun _ : ArithmeticRothCarrier R => n)
+  have hAlgebraMapEqMulMem : ∀ b' : Fin n → ℕ, ∏ i : Fin n, W.coeff i ^ b' i ∈ submoduleDep p (fun _ : RadicalSystemVar R => n)
       (ResidueGeometry.PrimeFieldClosure p) 1 (((e : ℕ) + 1 : ℝ) * (((∑ i : Fin n, b' i * p ^ (i : ℕ) : ℕ) : ℝ) / (p : ℝ) ^ (n - 1))) := by
     intro b'
     refine qMemDep (prodMemDep Finset.univ _ (fun i : Fin n => (b' i : ℝ) *
@@ -187,7 +187,7 @@ private theorem monomialMemSubmodule_2 (hW : PrimeDepCondition_28) {p : ℕ} [Fa
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [mul_div_assoc, powIdentity_1219 hn]
     ring
-  have hCoeffMemSubmoduleDep : ∀ c' : Fin n → ℕ, ∏ i : Fin n, ρ.coeff i ^ c' i ∈ submoduleDep p (fun _ : ArithmeticRothCarrier R => n)
+  have hCoeffMemSubmoduleDep : ∀ c' : Fin n → ℕ, ∏ i : Fin n, ρ.coeff i ^ c' i ∈ submoduleDep p (fun _ : RadicalSystemVar R => n)
       (ResidueGeometry.PrimeFieldClosure p) 1 (((e : ℕ) + 1 : ℝ) * (((∑ i : Fin n, c' i * p ^ (i : ℕ) : ℕ) : ℝ) / (p : ℝ) ^ (n - 1))) := by
     intro c'
     refine qMemDep (prodMemDep Finset.univ _ (fun i : Fin n => (c' i : ℝ) *
@@ -198,20 +198,20 @@ private theorem monomialMemSubmodule_2 (hW : PrimeDepCondition_28) {p : ℕ} [Fa
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [mul_div_assoc, powIdentity_1219 hn]
     ring
-  set submoduleInProof_30 := ∏ v : {v : elimInr (fun _ : ArithmeticRothCarrier R => n) // ¬ v.1.1 = Sum.inl 2},
-    (X v.1 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier R => n) ^ a v.1 with subfieldInProof_133
-  have sqrtCard_3 : submoduleInProof_30 ∈ submoduleDep p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) 1 inrGt :=
+  set submoduleInProof_30 := ∏ v : {v : elimInr (fun _ : RadicalSystemVar R => n) // ¬ v.1.1 = Sum.inl 2},
+    (X v.1 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemVar R => n) ^ a v.1 with subfieldInProof_133
+  have sqrtCard_3 : submoduleInProof_30 ∈ submoduleDep p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) 1 inrGt :=
     prodMemDep _ _ _ fun v _ => powMemDep (depIffSupport.2 fun b hb => (depIffSupport_2.1 (depMembership_12 v.1) b hb).le) (a v.1)
-  have hmono : (monomial a (1 : ResidueGeometry.PrimeFieldClosure p) : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier R => n) =
+  have hmono : (monomial a (1 : ResidueGeometry.PrimeFieldClosure p) : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemVar R => n) =
       (∏ j : Fin n, (W + ρ).coeff j ^ a ⟨(Sum.inl 2, (j : ℕ)), j.2⟩) * submoduleInProof_30 := by
     rw [hAevalIdentity_63, subfieldInProof_133]
     exact monomialEqAevalIdentity n (Sum.inl 2) a
   have hspanImpl := sumEqCoeff (K := ResidueGeometry.PrimeFieldClosure p) n W ρ
     (fun j : Fin n => a ⟨(Sum.inl 2, (j : ℕ)), j.2⟩)
   have hv0Impl : 0 < n := by omega
-  have hEqInProof_34 : grpOver p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p)
-      (MvPolynomial.map (Int.castRingHom _) (X (Sum.inr (e, 0)) : MvPolynomial (ArithmeticRothCarrier R) ℤ)) =
-      X (⟨(Sum.inr (e, 0), 0), hv0Impl⟩ : elimInr fun _ : ArithmeticRothCarrier R => n) ^ p ^ (n - 1) := by
+  have hEqInProof_34 : grpOver p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p)
+      (MvPolynomial.map (Int.castRingHom _) (X (Sum.inr (e, 0)) : MvPolynomial (RadicalSystemVar R) ℤ)) =
+      X (⟨(Sum.inr (e, 0), 0), hv0Impl⟩ : elimInr fun _ : RadicalSystemVar R => n) ^ p ^ (n - 1) := by
     simp only [grpOver, map_X, aeval_X]
     rw [aevalIdentityEqElimInr_5 (Sum.inr (e, 0)) hv0Impl] <;> exact rfl
   rw [hEqInProof_34, hmono]
@@ -231,7 +231,7 @@ private theorem monomialMemSubmodule_2 (hW : PrimeDepCondition_28) {p : ℕ} [Fa
         (∏ i : Fin n, ρ.coeff i ^ c i) * ((∏ i : Fin n, W.coeff i ^ b i) * submoduleInProof_30) := by
       rw [Finset.prod_mul_distrib]; ring
     have hCoeffMembership_2 : (∏ i : Fin n, W.coeff i ^ b i * ρ.coeff i ^ c i) * submoduleInProof_30 ∈
-        submoduleDep p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
+        submoduleDep p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
       rw [hsplit]
       refine qMemDep (mulMemDep (hCoeffMemSubmoduleDep c) (mulMemDep (hAlgebraMapEqMulMem b) sqrtCard_3)) ?_
       refine le_trans ?_ hAddLeLog
@@ -247,18 +247,18 @@ private theorem monomialMemSubmodule_2 (hW : PrimeDepCondition_28) {p : ℕ} [Fa
     ·
       rw [hsplit]
       refine Submodule.mul_mem_mul (Submodule.mem_sup_right ?_) ?_
-      · set finsuppEquivFunOnFinite_3 := ∏ i : Fin n, (X (⟨(Sum.inr e, (i : ℕ)), i.2⟩ : elimInr fun _ : ArithmeticRothCarrier_2 R => n) :
-          idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier_2 R => n) ^ c i with subfieldInProof_134
-        have logHeightLeFinrank : ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticRothCarrier_2 R => n) (subfieldInProof_19 p n R F) finsuppEquivFunOnFinite_3 =
+      · set finsuppEquivFunOnFinite_3 := ∏ i : Fin n, (X (⟨(Sum.inr e, (i : ℕ)), i.2⟩ : elimInr fun _ : RadicalSystemRel R => n) :
+          idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemRel R => n) ^ c i with subfieldInProof_134
+        have logHeightLeFinrank : ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : RadicalSystemRel R => n) (subfieldInProof_19 p n R F) finsuppEquivFunOnFinite_3 =
             ∏ i : Fin n, ρ.coeff i ^ c i := by
           rw [subfieldInProof_134, map_prod]
           refine Finset.prod_congr rfl fun i _ => ?_
           rw [map_pow, elimInrEqCoeff, hrel]
         have hrm := prodMemSubmoduleDep_5 (p := p) Finset.univ (fun i : Fin n => (X (⟨(Sum.inr e, (i : ℕ)), i.2⟩ :
-          elimInr fun _ : ArithmeticRothCarrier_2 R => n) : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier_2 R => n) ^ c i)
-          (fun i => (c i : ℝ) * natDegreeBound p (dep := fun _ : ArithmeticRothCarrier_2 R => n) ⟨(Sum.inr e, (i : ℕ)), i.2⟩)
+          elimInr fun _ : RadicalSystemRel R => n) : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemRel R => n) ^ c i)
+          (fun i => (c i : ℝ) * natDegreeBound p (dep := fun _ : RadicalSystemRel R => n) ⟨(Sum.inr e, (i : ℕ)), i.2⟩)
           fun i _ => powMemDep_2 (depMembership_12 _) (c i)
-        have hγ : ∑ i : Fin n, (c i : ℝ) * natDegreeBound p (dep := fun _ : ArithmeticRothCarrier_2 R => n) ⟨(Sum.inr e, (i : ℕ)), i.2⟩ =
+        have hγ : ∑ i : Fin n, (c i : ℝ) * natDegreeBound p (dep := fun _ : RadicalSystemRel R => n) ⟨(Sum.inr e, (i : ℕ)), i.2⟩ =
             ((∑ i : Fin n, c i * p ^ (i : ℕ) : ℕ) : ℝ) / (p : ℝ) ^ (n - 1) := by
           push_cast
           rw [Finset.sum_div]
@@ -271,7 +271,7 @@ private theorem monomialMemSubmodule_2 (hW : PrimeDepCondition_28) {p : ℕ} [Fa
           have := div_le_div_of_nonneg_right cardInProof_126 hs0.le
           linarith
         rw [← logHeightLeFinrank]
-        refine Submodule.mem_map_of_mem (f := (ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticRothCarrier_2 R => n)
+        refine Submodule.mem_map_of_mem (f := (ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : RadicalSystemRel R => n)
           (subfieldInProof_19 p n R F)).toLinearMap) (Submodule.mem_inf.2 ⟨?_, ?_⟩)
         · exact depIffSupport_3.2 fun x hx => by rw [depIffSupport_2.1 hrm x hx, hγ]; exact hgeImpl
         · exact depIffSupport.2 fun x hx => by rw [depIffSupport_2.1 hrm x hx, hγ]; exact hle
@@ -285,20 +285,20 @@ private theorem monomialMemSubmodule_2 (hW : PrimeDepCondition_28) {p : ℕ} [Fa
     ·
       push_neg at hc
       have hwb : g * p ^ (n - 1) ≤ ∑ i : Fin n, b i * p ^ (i : ℕ) := by nlinarith
-      set v0 : elimInr (fun _ : ArithmeticRothCarrier R => n) := ⟨(Sum.inr (e, 0), 0), hv0Impl⟩ with elimInrInr
-      have hdvd : (X v0 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier R => n) ^ (p ^ (n - 1) * (((e : ℕ) - (n - 1)) * g)) ∣
+      set v0 : elimInr (fun _ : RadicalSystemVar R => n) := ⟨(Sum.inr (e, 0), 0), hv0Impl⟩ with elimInrInr
+      have hdvd : (X v0 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemVar R => n) ^ (p ^ (n - 1) * (((e : ℕ) - (n - 1)) * g)) ∣
           ∏ i : Fin n, W.coeff i ^ b i := by
         by_cases hμ : (e : ℕ) ≤ n - 1
         · rw [Nat.sub_eq_zero_of_le hμ, zero_mul, mul_zero, pow_zero]
           exact one_dvd _
         · push_neg at hμ
-          have hdi : ∀ i : Fin n, (X v0 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier R => n) ^
+          have hdi : ∀ i : Fin n, (X v0 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemVar R => n) ^
               (((e : ℕ) - (n - 1)) * p ^ (i : ℕ)) ∣ W.coeff i := fun i => by
-            have h1 := hW p (ArithmeticRothCarrier R) (fun _ => n) (Sum.inr (e, 0)) (Sum.inr (e, 1)) e i i.2 (by omega)
+            have h1 := hW p (RadicalSystemVar R) (fun _ => n) (Sum.inr (e, 0)) (Sum.inr (e, 1)) e i i.2 (by omega)
             rw [Ideal.mem_span_singleton] at h1
             exact dvd_trans (pow_dvd_pow _ (Nat.mul_le_mul_right _ (by omega))) h1
           have h2 := Finset.prod_dvd_prod_of_dvd (s := Finset.univ)
-            (fun i : Fin n => (X v0 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier R => n) ^
+            (fun i : Fin n => (X v0 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemVar R => n) ^
               (((e : ℕ) - (n - 1)) * p ^ (i : ℕ) * b i))
             (fun i : Fin n => W.coeff i ^ b i) fun i _ => by rw [pow_mul]; exact pow_dvd_pow_of_dvd (hdi i) _
           rw [Finset.prod_pow_eq_pow_sum] at h2

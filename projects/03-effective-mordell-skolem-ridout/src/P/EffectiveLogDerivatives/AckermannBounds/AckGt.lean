@@ -93,7 +93,7 @@ theorem ackBound_40 (g n M d : ℕ) : constantZeroJump g n M d ≤ ack 16 (g + n
 theorem computableInProof_101 : Computable₂ arithmeticDual :=
   computableInProof_34 computableGtAdd_5 (.const 4) computableInProof_41
 
-theorem ackGt_37 : MatrixSiegelCondition_21 arithmeticDual fun g n M d => ack 16 (g + n + M + d + 5) := fun g n =>
+theorem ackGt_37 : ThetaNullHeightBoundWith arithmeticDual fun g n M d => ack 16 (g + n + M + d + 5) := fun g n =>
   ⟨(leRflConstantZero g n).1, fun M hM hd d τ hτ L _ _ i y hL hy =>
     ((leRflConstantZero g n).2 M hM hd d τ hτ L i y hL hy).trans
       (add_le_add le_rfl (Nat.cast_le.2 (ackBound_40 g n M d)))⟩

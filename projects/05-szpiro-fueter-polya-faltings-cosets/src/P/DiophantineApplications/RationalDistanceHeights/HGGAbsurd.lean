@@ -5,7 +5,7 @@ public import P.DiophantineApplications.RationalDistanceHeights.LiftCondition
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 private theorem subIff_61 {a b c : ℝ} (hab : a ≠ 0 ∨ b ≠ 0) {O U : ℂ}
     (hO : O ∈ corollariesInProof_33 a b c) (hU : U ∈ corollariesInProof_33 a b c) (hOU : O ≠ U) (z : ℂ) :

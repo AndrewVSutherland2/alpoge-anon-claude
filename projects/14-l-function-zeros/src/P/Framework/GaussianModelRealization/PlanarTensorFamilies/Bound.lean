@@ -39,7 +39,7 @@ theorem expLeBound (F : Flat) {A ι ρ : Type} [Fintype A] [Fintype ι] [Fintype
     rw [this, Real.exp_zero, one_mul]
   have hg : (subringElimBlank a v).ex F h h h ≤ ((subringElimBlank a v).intermediateFieldGt .inl).ex F h h h +
       Real.exp (h * (Real.log p + Real.log (Fintype.card A)) / h) := by
-    have i2Impl := (matrixComapSubmodule (s := h) (b := cardOrderEmbOfFin ρ A 0) (fun k => mvPolynomialMatrix.ZXCondition.reflImpl _) ha'
+    have i2Impl := (zXCondition_adjoinIdentity (s := h) (b := cardOrderEmbOfFin ρ A 0) (fun k => mvPolynomialMatrix.ZXCondition.reflImpl _) ha'
       (Matrix.fromCols v 1)).sumLeCard F hh
     rw [adjoinIdentityEqExp_2 h _ _ F rfl hh, adjoinIdentityEqExp_2 h _ _ F rfl hh] at i2Impl hY
     have e1 : Real.exp (-(h * Real.log (Fintype.card A)) / h) *

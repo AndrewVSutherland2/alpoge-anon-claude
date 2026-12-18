@@ -56,7 +56,7 @@ def stabilizerModPow : Subgroup (IsHomogeneousAevalCondition n l) where
   mul_mem' a b := ⟨mul_mem a.1 b.1, matrixInProof_675 a.1.2.1 b.1.2.1 a.2 b.2⟩
   one_mem' := ⟨one_mem _, matrixInProof_472 fun a v => by rwa [Units.val_one, one_mulVec]⟩
   inv_mem' a := ⟨inv_mem a.1, matrixInProof_861 a.1 a.2⟩
-theorem mulMemSubmoduleSystem {a b : IsHomogeneousAevalCondition n l} (p : a ∈ intermediateFieldInProof_13 l L) (q : b ∈ intermediateFieldInProof_13 l L) (d : ‖b.1 - a.1‖ ≤ ‖(l : ℚ_[l])‖ ^ m) : a⁻¹ * b ∈ stabilizerModPow m L 𝔥 :=
+theorem inv_mul_mem_stabilizerModPow {a b : IsHomogeneousAevalCondition n l} (p : a ∈ intermediateFieldInProof_13 l L) (q : b ∈ intermediateFieldInProof_13 l L) (d : ‖b.1 - a.1‖ ≤ ‖(l : ℚ_[l])‖ ^ m) : a⁻¹ * b ∈ stabilizerModPow m L 𝔥 :=
   ⟨mul_mem (inv_mem p) q, matrixInProof_619 (stabilizerModPow m L 𝔥).one_mem.2 (by
     rw [← inv_mul_cancel a, Units.val_mul, Units.val_mul, ← mul_sub]; exact (nlImpl p.2.2 _).trans d)⟩
 theorem intermediateFieldIffAdjugateMatrix {u : IsHomogeneousAevalCondition n l} : u ∈ intermediateFieldInProof_13 l L ↔ adjugateMatrix L u.1 := by
@@ -106,10 +106,10 @@ variable (m 𝔥) in
 def singleIdentityLeD : Subgroup (memPts D.n) := D.subMembership 3 ⊓ (stabilizerModPow m D.L 𝔥).comap (memPts_2 l)
 theorem memPtsMemIntermediateField {M : ℕ} (h : γ ∈ D.subMembership M) : memPts_2 l γ ∈ intermediateFieldInProof_13 l D.L :=
   ⟨memPtsIdentity (l := l) γ ▸ idealIdentityIdentity_3 (((canonicalHeights D M).1 γ).1 h).1, memPtsIdentity (l := l) γ ▸ nz _, by rw [← map_inv, memPtsIdentity]; exact nz _⟩
-theorem matrixSubmoduleSystemMem (h : γ ∈ D.subMembership 3) (c : expSym (l ^ m) γ.1 1) : γ ∈ singleIdentityLeD m 𝔥 := ⟨h, memPtsMemIntermediateField h, matrixInProof_619 (stabilizerModPow m D.L 𝔥).one_mem.2 (by
+theorem mem_of_congr_one (h : γ ∈ D.subMembership 3) (c : expSym (l ^ m) γ.1 1) : γ ∈ singleIdentityLeD m 𝔥 := ⟨h, memPtsMemIntermediateField h, matrixInProof_619 (stabilizerModPow m D.L 𝔥).one_mem.2 (by
   rw [memPtsIdentity, Units.val_one, ← oneIdentity_30]; exact (normLeHouse (by positivity)).2 (expSymIffNorm.1 c))⟩
 theorem mulPosDvd_5 {j : ℕ} (h : m ≤ j) : MatrixZModCondition D (singleIdentityLeD m 𝔥) (15 * l ^ j) := ⟨Nat.mul_pos (by decide) (mvPolynomialPolynomial j), Dvd.dvd.mul_right (by decide) _,
-  fun γ u => matrixSubmoduleSystemMem (IsRegularIsAdicCompleteCondition.subMembershipLePow (Dvd.dvd.mul_right (by decide) _) u) (expSym_4 ((pow_dvd_pow l h).mul_left 15) (((canonicalHeights D _).1 γ).1 u).2),
+  fun γ u => mem_of_congr_one (IsRegularIsAdicCompleteCondition.subMembershipLePow (Dvd.dvd.mul_right (by decide) _) u) (expSym_4 ((pow_dvd_pow l h).mul_left 15) (((canonicalHeights D _).1 γ).1 u).2),
   inf_le_left⟩
 variable (l) in
 theorem comapDistinct (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (notBallCountable : SubfieldExplicitInequalities D) : ∃ r > 0, ∀ (𝔥 : adjoinFiniteDimensional D.n ℚ_[l]) (m : ℕ) (s : Finset (FlipCondition D.n ℚ_[l])),
@@ -122,8 +122,8 @@ theorem comapDistinct (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIn
   haveI : NeZero (l ^ m) := ⟨(mvPolynomialPolynomial m).ne'⟩
   haveI : ((singleIdentityLeD m 𝔥).subgroupOf (D.subMembership 3)).FiniteIndex := Subgroup.finiteIndex_of_le
     (H := ((GeneralLinearGroup.map (Int.castRingHom (ZMod (l ^ m)))).comp (D.subMembership 3).subtype).ker) fun γ q =>
-      matrixSubmoduleSystemMem γ.2 (expSymIffCastRingHom.2 ((congrArg Units.val q).trans (Matrix.map_one _ (map_zero _) (map_one _)).symm))
-  have q : ∀ g, (u g)⁻¹ * memPts_2 l (f g) ∈ stabilizerModPow m D.L 𝔥 := fun g => mulMemSubmoduleSystem (u1 g) (memPtsMemIntermediateField (f1 g)) (primrecGtUnpair g ▸ ((normIff_3 p).2 (f2 g)).le)
+      mem_of_congr_one γ.2 (expSymIffCastRingHom.2 ((congrArg Units.val q).trans (Matrix.map_one _ (map_zero _) (map_one _)).symm))
+  have q : ∀ g, (u g)⁻¹ * memPts_2 l (f g) ∈ stabilizerModPow m D.L 𝔥 := fun g => inv_mul_mem_stabilizerModPow (u1 g) (memPtsMemIntermediateField (f1 g)) (primrecGtUnpair g ▸ ((normIff_3 p).2 (f2 g)).le)
   rw [← Nat.card_eq_finsetCard]
   refine Nat.card_le_card_of_injective (fun g => (QuotientGroup.mk ⟨f g, f1 g⟩ : D.subMembership 3 ⧸ (singleIdentityLeD m 𝔥).subgroupOf _)) fun g g' e =>
     Subtype.ext ((h g g.2).2.2 g' g'.2 ?_)

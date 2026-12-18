@@ -1,6 +1,6 @@
 module
 
-public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaEntireInZ
 
 @[expose] public section
 

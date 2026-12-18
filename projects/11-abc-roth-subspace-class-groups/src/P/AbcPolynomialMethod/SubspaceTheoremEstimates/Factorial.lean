@@ -108,9 +108,9 @@ theorem houseLeMaxHouse {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 
 
 omit [NumberField F] in
 theorem existsRingOfIntegersCoeEqAlgebraMap {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 F)) (g : Fin q)
-    (i : Fin N) (z : Fin N → 𝓞 F) : ∃ x : 𝓞 F, (x : F) = arithmeticRoth_3 B g i (fun j => (z j : F)) :=
+    (i : Fin N) (z : Fin N → 𝓞 F) : ∃ x : 𝓞 F, (x : F) = matrixFormValue B g i (fun j => (z j : F)) :=
   ⟨∑ j, B g i j * z j, by
-    rw [arithmeticRoth_3, RingOfIntegers.coe_eq_algebraMap, map_sum]
+    rw [matrixFormValue, RingOfIntegers.coe_eq_algebraMap, map_sum]
     simp only [map_mul]⟩
 
 def factorialInProof_88 (N d : ℕ) (H : ℝ) : ℝ :=
@@ -118,7 +118,7 @@ def factorialInProof_88 (N d : ℕ) (H : ℝ) : ℝ :=
 
 theorem factorialBound_33 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 F)) (g : Fin q)
     (hB : (B g).det ≠ 0) {d : ℕ} (hd : Module.finrank ℚ F = d) (w : InfinitePlace F)
-    (x : Fin N → F) {R : ℝ} (hR : 0 ≤ R) (hx : ∀ i, w (arithmeticRoth_3 B g i x) ≤ R) (j : Fin N) :
+    (x : Fin N → F) {R : ℝ} (hR : 0 ≤ R) (hx : ∀ i, w (matrixFormValue B g i x) ≤ R) (j : Fin N) :
     w (x j) ≤ N * ((Nat.factorial N : ℝ) * maxHouse B ^ N) ^ (d + 1) * R := by
   classical
   have expInProof_149 := oneLeMaxHouse_2 B
@@ -153,7 +153,7 @@ theorem factorialBound_33 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (�
         (fun w' => by rw [← hdetImpl]; exact hdetP w') w h1
     · push_neg at h1
       exact one_le_mul_of_one_le_of_one_le h1.le (one_le_pow₀ hP1)
-  have hkeyImpl : A.det * x j = ∑ k, A.adjugate j k * arithmeticRoth_3 B g k x := by
+  have hkeyImpl : A.det * x j = ∑ k, A.adjugate j k * matrixFormValue B g k x := by
     have h : A.adjugate.mulVec (A.mulVec x) = A.det • x := by
       rw [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec]
     have h2 := congrFun h j
@@ -162,9 +162,9 @@ theorem factorialBound_33 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (�
     rfl
   have hsum : w (A.det * x j) ≤ N * ((Nat.factorial N : ℝ) * maxHouse B ^ N * R) := by
     rw [hkeyImpl]
-    calc w (∑ k, A.adjugate j k * arithmeticRoth_3 B g k x) ≤ ∑ k, w (A.adjugate j k * arithmeticRoth_3 B g k x) :=
+    calc w (∑ k, A.adjugate j k * matrixFormValue B g k x) ≤ ∑ k, w (A.adjugate j k * matrixFormValue B g k x) :=
           IsAbsoluteValue.abv_sum w.1 _ _
-      _ = ∑ k, w (A.adjugate j k) * w (arithmeticRoth_3 B g k x) :=
+      _ = ∑ k, w (A.adjugate j k) * w (matrixFormValue B g k x) :=
           Finset.sum_congr rfl fun k _ => AbsoluteValue.map_mul w.1 _ _
       _ ≤ ∑ _k : Fin N, (Nat.factorial N : ℝ) * maxHouse B ^ N * R :=
           Finset.sum_le_sum fun k _ =>
@@ -184,10 +184,10 @@ theorem factorialBound_33 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (�
 
 theorem factorialBound_14 {q N : ℕ} (B : Fin q → Matrix (Fin N) (Fin N) (𝓞 F)) (g : Fin q)
     (hB : (B g).det ≠ 0) {d : ℕ} (hd : Module.finrank ℚ F = d) (w : InfinitePlace F)
-    (x : Fin N → F) {R : ℝ} (hR : 0 ≤ R) (hx : ∀ i, w (arithmeticRoth_3 B g i x) ≤ R) (g' : Fin q)
-    (i : Fin N) : w (arithmeticRoth_3 B g' i x) ≤ factorialInProof_88 N d (maxHouse B) * R := by
+    (x : Fin N → F) {R : ℝ} (hR : 0 ≤ R) (hx : ∀ i, w (matrixFormValue B g i x) ≤ R) (g' : Fin q)
+    (i : Fin N) : w (matrixFormValue B g' i x) ≤ factorialInProof_88 N d (maxHouse B) * R := by
   have hH0 : 0 ≤ maxHouse B := zero_le_one.trans (oneLeMaxHouse_2 B)
-  unfold arithmeticRoth_3 factorialInProof_88
+  unfold matrixFormValue factorialInProof_88
   calc w (∑ j, ((B g' i j : 𝓞 F) : F) * x j) ≤ ∑ j, w (((B g' i j : 𝓞 F) : F) * x j) :=
         IsAbsoluteValue.abv_sum w.1 _ _
     _ = ∑ j, w ((B g' i j : 𝓞 F) : F) * w (x j) :=

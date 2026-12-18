@@ -122,7 +122,7 @@ theorem fixedFieldMemIcc (f : h.subsemiringMvPolynomial) : (MulAction.orbit m.Γ
   exact this.symm
 
 theorem isUnitEqResidue (T : subgroupInProof) : Nonempty T.X :=
-  by_contra fun n => T.hNeInProof_2.1 (gEqZero_2 fun x => (n ⟨x⟩).elim)
+  by_contra fun n => T.nu_ne_zero_and_weight_one.1 (gEqZero_2 fun x => (n ⟨x⟩).elim)
 
 theorem den {f : h.subsemiringMvPolynomial} (k : ∀ x, m.RationalPointInProof AlgebraicNumbersImpl x → h.evalIdentity_62 x f = 0) : f = 0 := by_contra fun n => by
   obtain ⟨a, a0, b, e⟩ := (h.isIntegralInProof_15 f).isAlgebraic.exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero fun z => n (Subtype.ext z))

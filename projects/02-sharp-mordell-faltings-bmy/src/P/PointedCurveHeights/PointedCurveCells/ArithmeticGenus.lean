@@ -42,7 +42,7 @@ private theorem hchainBaseChange {R' : Type} [CommRing R'] {g : ℕ} {C : MvPoly
     simp only [← BaseChange.arithmeticGenusEq, map_sub, map_sum, map_mul]
     congr 1
     refine Finset.sum_congr rfl fun l _ => ?_
-    rw [BaseChange.arithmeticGenusEq, BaseChange.submoduleSystemIdentity_3, ← map_mul, BaseChange.arithmeticGenusEq,
+    rw [BaseChange.arithmeticGenusEq, BaseChange.laurentSeries_map_smul, ← map_mul, BaseChange.arithmeticGenusEq,
       HahnSeries.map_coeff]
     rfl
 
@@ -245,7 +245,7 @@ private theorem coeffConditionCoeffConditionEq (hs : NormalForms.NormedAddCommGr
       rw [e2, e3Impl]
       congr 1
       refine Finset.sum_congr rfl fun l hl => ?_
-      rw [BaseChange.arithmeticGenusEq, BaseChange.submoduleSystemIdentity_3, ih l (Finset.mem_range.1 hl), ← HahnSeries.map_coeff,
+      rw [BaseChange.arithmeticGenusEq, BaseChange.laurentSeries_map_smul, ih l (Finset.mem_range.1 hl), ← HahnSeries.map_coeff,
         ← BaseChange.arithmeticGenusEq, map_mul,  e3Impl, BaseChange.arithmeticGenusEq,
         ← inrReduceIteEq (algebraMapIdentity hF hP        g S t x) (show 2 * g ≤ 4 * g + 1 by omega), ih _ (by omega)]
   obtain ⟨hBeforeIdentity, f'⟩ := C'

@@ -9,9 +9,9 @@ public import P.EffectiveFunctionFields.DivisorialForms.SizedLevel
 public import P.EffectiveFunctionFields.DivisorialForms.SubfieldSubfield
 public import P.EffectiveFunctionFields.DivisorialForms.HgoodValuationCondition
 public import P.EffectiveFunctionFields.DivisorialForms.HgoodLevel
-public import P.ThetaNullHeights.SizedThetaPresentations.RootSharpMordellConjecture
+public import P.ThetaNullHeights.SizedThetaPresentations.PairOfLift
 public import P.ThetaNullHeights.SizedThetaPresentations.ExplicitInequalities
-public import P.ThetaNullHeights.SizedThetaPresentations.RootSharpMordellConjecture2
+public import P.ThetaNullHeights.SizedThetaPresentations.ConeFrameChartOfLift
 public import P.ThetaNullHeights.GradedReductionModels.HgoodHrank2
 public import P.ThetaIntegralModels.SiegelModularForms.LevelSlope
 public import P.ThetaIntegralModels.SiegelModularForms.Computable

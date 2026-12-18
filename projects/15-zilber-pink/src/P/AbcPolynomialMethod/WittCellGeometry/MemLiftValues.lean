@@ -20,7 +20,7 @@ include ha
 
 theorem rangeNonneg {d : B → ℕ} {y : Z.N.toSubmoduleSystem.W} (hy : (fun _ : Unit => y) ∈ (a.G.intermediateFieldGt {d}).1) (I) :
     (fun _ : Unit => Z.rep y I) ∈ (w.G.intermediateFieldGt {h | repMem I h = d}).1 := by
-  rw [← (iffInterIdentityInterSelf a.G).1 hy, SubalgebraEndIdemSupportIdentityData.inlIdentitySumEqSingleEq, ha.matrixMembership, statementEqProofTypeMemOfPredEqEq]
+  rw [← (iffInterIdentityInterSelf a.G).1 hy, SubalgebraEndIdemSupportIdentityData.inlIdentitySumEqSingleEq, ha.matrixMembership, linearMapProj_apply_eq_repMem]
   exact disjointComplRightMem w.G _ _
 
 theorem liftBound {t : ℕ} (ht : ∀ β, s β + c * p ^ j β ≤ t) (d : B → ℕ) :
@@ -41,7 +41,7 @@ theorem liftLePow {t : ℕ} (ht : ∀ β, s β + c * p ^ j β ≤ t) (H : Set (B
   have e : {h | repMem I h = d} ∩ H = ∅ := Set.subset_empty_iff.1 fun h ⟨(hh : repMem I h = d), hH⟩ =>
     hd ⟨h, hH, fun β => hh ▸ ⟨(powLeRepMem I h β).1,
       (powLeRepMem I h β).2.trans (Nat.add_le_add_left (ht β) _)⟩⟩
-  rw [statementEqProofTypeMemOfPredEqEq, ← hI, interIdentity_4, e, emptyEqZero]
+  rw [linearMapProj_apply_eq_repMem, ← hI, interIdentity_4, e, emptyEqZero]
   rfl
 
 theorem move (ε : WittCoordinatePolynomials.Pt p B (intermediateFieldAlgebraicClosure p)) (d : B → ℕ) : (a.G.intermediateFieldGt {d}).subInProof_3 (idealSpan a.T ε) ≤

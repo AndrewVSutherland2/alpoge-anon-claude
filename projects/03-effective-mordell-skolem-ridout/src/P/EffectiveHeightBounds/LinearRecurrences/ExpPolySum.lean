@@ -27,10 +27,10 @@ def skolemPeriod (N : ℕ) : ℕ := (torsionBound N.factorial).factorial
 
 def factorialInProof_57 (N M : ℕ) : ℕ := N.factorial * (N ^ N * (M + 1) ^ N) ^ N
 
-def arithmeticRoth_31 (N M L R : ℕ) : ℕ := N ^ 2 * (M + 1) ^ L * (2 * L) ^ N * R
+def classCoeffBound (N M L R : ℕ) : ℕ := N ^ 2 * (M + 1) ^ L * (2 * L) ^ N * R
 
 def skolemPeriodFactorial (N M : ℕ) : ℕ :=
-  arithmeticRoth_31 N M (skolemPeriod N) (factorialInProof_57 N M)
+  classCoeffBound N M (skolemPeriod N) (factorialInProof_57 N M)
 
 def rangeFactorial_12 (A : ℕ → ℕ → ℕ → ℕ) (N : ℕ) : ℕ :=
   ∑ n ∈ Finset.range (N + 1), ∑ d ∈ Finset.range (N.factorial + 1), A n N d

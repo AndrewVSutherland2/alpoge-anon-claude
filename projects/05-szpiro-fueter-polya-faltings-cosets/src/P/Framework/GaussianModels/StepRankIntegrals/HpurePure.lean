@@ -93,7 +93,7 @@ theorem relBound_58 (hValuePos_4 : 0 ≤ ϑ) (t : ℝ) :
   rw [e, D.R.T.toMeasuredSubmoduleSystem.relIdentity_9 hTraceIdentity]
   refine (relBound_22 _ _ _ _).trans (Finset.sum_le_sum fun j _ => ?_)
   refine le_trans (D.R.T.toMeasuredSubmoduleSystem.relBound _ ?_) (D.R.T.toMeasuredSubmoduleSystem.relBound_5 _ _ _)
-  rw [ClosedSubmoduleSystem.subInProof, SubmoduleSystem.Sub.subDirectSumSubmodules, nIdentity]
+  rw [ClosedSubmoduleSystem.subInProof, SubmoduleSystem.Sub.map_sup, nIdentity]
   refine sup_le_sup (le_sup_of_le_left ?_) ?_
   · rw [← D.hGrpOverIdentity_3 _ _ (hx j)]
     refine (grpOverBound_6 D.grpOverPrimes_2 _ _).trans (D.grpOverPrimes_2.grpOver.monotone ?_)

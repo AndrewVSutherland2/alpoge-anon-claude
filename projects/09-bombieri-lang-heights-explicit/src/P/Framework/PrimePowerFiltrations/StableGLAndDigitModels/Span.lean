@@ -47,7 +47,7 @@ namespace FlatComapBoundMemSpanData
 variable (G : FlatComapBoundMemSpanData Ξ hyInProof_2 ℬ S)
 include G
 
-theorem submoduleSystemMembership (h : Span S x y) : y ∈ ℬ := by
+theorem mem_of_span (h : Span S x y) : y ∈ ℬ := by
   induction h with
   | gen h => exact G.mem _ _ h
   | zero => exact G.flat.zero
@@ -61,11 +61,11 @@ private theorem genSmulLe {u v : M.F} (hvImpl : v ∈ ℬ) (huv : ∀ x y, S x y
   | zero => simp
   | smul c _ ih => rw [matrixIdentity_2, matrixIdentity_2]; exact mul_le_mul_of_nonneg_left ih c.2
   | box h h' ih ih' =>
-    rw [G.flat.add _ (G.submoduleSystemMembership h) _ (G.submoduleSystemMembership h') v hvImpl]
+    rw [G.flat.add _ (G.mem_of_span h) _ (G.mem_of_span h') v hvImpl]
     exact (add_le_add ih ih').trans (matrixBound _ _ _)
 
 theorem memLe (h : Span S x y) (h' : Span S x' y') : conePairing y y' ≤ conePairing x x' :=
-  G.genSmulLe (G.submoduleSystemMembership h) (fun a b hab => by
+  G.genSmulLe (G.mem_of_span h) (fun a b hab => by
     rw [matrixIdentity y, matrixIdentity x]
     exact G.genSmulLe (G.mem a b hab) (fun c d hcd => G.ge a b c d hab hcd) h) h'
 
@@ -75,10 +75,10 @@ theorem genRefl (h : Span S x y) : IsAsymptotic Ξ x y := by
   | zero => exact IsAsymptotic.reflImpl Ξ 0
   | smul c _ ih => exact ih.smul c
   | box h h' ih ih' =>
-    exact (matrixInProof_107 G.topInProof (G.comapBound _ (G.submoduleSystemMembership h)) (G.comapBound _ (G.submoduleSystemMembership h')) ih ih').2 (G.memLe h h')
+    exact (matrixInProof_107 G.topInProof (G.comapBound _ (G.mem_of_span h)) (G.comapBound _ (G.mem_of_span h')) ih ih').2 (G.memLe h h')
 
 theorem leAntisymmComapBoundEq (h : Span S x y) (h' : Span S x' y') : conePairing x x' = conePairing y y' :=
-  le_antisymm (matrixInProof_107 G.topInProof (G.comapBound _ (G.submoduleSystemMembership h)) (G.comapBound _ (G.submoduleSystemMembership h')) (G.genRefl h) (G.genRefl h')).1
+  le_antisymm (matrixInProof_107 G.topInProof (G.comapBound _ (G.mem_of_span h)) (G.comapBound _ (G.mem_of_span h')) (G.genRefl h) (G.genRefl h')).1
     (G.memLe h h')
 
 theorem xIdentity_23 (h : Span S x y) (h' : Span S x' y) : x = x' := by
@@ -92,7 +92,7 @@ theorem spanInProof_5 : SmulBoxMatrixInfixlData {x | ∃ y, Span S x y} where
   box := fun _ ⟨_, h⟩ _ ⟨_, h'⟩ => ⟨_, h.box h'⟩
   add := fun _ ⟨_, h⟩ _ ⟨_, h'⟩ _ ⟨_, hz⟩ => by
     rw [G.leAntisymmComapBoundEq hz (h.box h'), G.leAntisymmComapBoundEq hz h, G.leAntisymmComapBoundEq hz h',
-      G.flat.add _ (G.submoduleSystemMembership h) _ (G.submoduleSystemMembership h') _ (G.submoduleSystemMembership hz)]
+      G.flat.add _ (G.mem_of_span h) _ (G.mem_of_span h') _ (G.mem_of_span hz)]
 end FlatComapBoundMemSpanData
 
 end ArithmeticProofFramework.ResidueGeometry

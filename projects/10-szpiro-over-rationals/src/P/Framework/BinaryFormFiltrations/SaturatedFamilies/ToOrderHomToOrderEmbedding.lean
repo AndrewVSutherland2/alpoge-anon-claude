@@ -36,7 +36,7 @@ end submonoidEnd
 theorem SaturatedFiltration.submonoidEndGt (c : SaturatedFiltration M) (Λ : Frobenius K) (f : ℕ) : IsL2Filtration fun a => submonoidEnd_2.gen Λ f (c.step a) (c.deg a) := by
   have const : ∀ a S, c.step a = SaturatedFamily.const S → submonoidEnd_2.gen Λ f (c.step a) (c.deg a) = submonoidEnd_2.coeffEqSupport Λ S := fun a S h =>
     submonoidEnd_2.ext fun s => (congrArg (fun 𝔟 => SaturatedFamily.at 𝔟 Λ f s) h).trans (SaturatedFamily.constEqS S _)
-  refine IsL2Filtration.lowInt (fun a b h s => SaturatedFamily.iSupMonoSubmoduleSystemLe (c.anti h) _) (fun a => ?_)
+  refine IsL2Filtration.lowInt (fun a b h s => SaturatedFamily.fiber_mono (c.anti h) _) (fun a => ?_)
     (c.low.imp fun a h => (const a _ h).trans submonoidEnd_2.subEqTop_4) (c.high.imp fun a h => (const a _ h).trans submonoidEnd_2.subEqBot_7)
   obtain ⟨ε, hε, h⟩ := c.left a
   exact ⟨ε, hε, fun b hb => submonoidEnd_2.ext fun s => congrArg (fun 𝔟 => SaturatedFamily.at 𝔟 Λ f s) (h b hb)⟩

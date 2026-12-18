@@ -9,7 +9,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 noncomputable section
 namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights
-open Arithmetic.ExplicitHeights.LiftLangCondition (pairInProof_3 matrixDetEqPair pairGtPow exceptionalInProof algOfSize
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (pairInProof_3 matrixDetEqPair pairGtPow exceptionalInProof algOfSize
   boundedDegree_9 pointEq algebraMapInProof_2 mvPolynomialIdentity_16 logHeightBound_4 logNonneg)
 
 private theorem hunitMulEqZeroOfLeft {m k : ℕ} {P : Pair} {b : Basis (Fin P.n) P.K (Derivation ℚ P.K P.K)}
@@ -121,7 +121,7 @@ private theorem powBoundInProof_140 {G G' : ℕ → ℕ} (hL : Lift G G') (g d :
   exact ⟨hL.le (hG.add_memInProof h4 (hG.up h1 (by norm_num))) (by norm_num), hL.le (hG.powBoundInProof_4 h5) (by norm_num),
     hL.le h3 (by norm_num), hL.le (hG.powBoundInProof_4 k3) (by norm_num), hL.le k2Impl (by norm_num)⟩
 
-theorem errLogNonneg : Arithmetic.DivisorialModels.LiftLangCondition := by
+theorem errLogNonneg : Arithmetic.DivisorialModels.LiftFormValueInequality := by
   intro G G' hL logHeightInProof_12 errInProof_14 hGE hHG
   have hG := hL.1
   refine ⟨fun flatAlgebraMap => ?_, fun flatAlgebraMap => ?_⟩

@@ -16,12 +16,12 @@ theorem blockSizeInProof_4 :
     ComputableCondition_6
       (kappa39 blockSizeInProof_7 kappa34 (kappa33 kappa32) (kappa35 kappa34) kappa36) :=
   computableCondition_2 blockSizeInProof_12 lamLogDiscr_2 succInProof_2 infMatrixIsUnit lamLog_4
-    arithmeticRoth_88 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog
+    reducedMinimaBasis_kappa33 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv lamDimLamLog
     logDiscr_8 succEmbMemUniv
 
 theorem blockSizeInProof_6 :
     ComputableCondition_10 (algebraMapInProof_16 (kappa40 (kappa39 blockSizeInProof_7 kappa34 (kappa33 kappa32) (kappa35 kappa34)
-      kappa36)) arithmeticRoth_27) :=
+      kappa36)) nonTorsionHeightConst) :=
   computableConditionAlgebraMap blockSizeInProof_4
 
 theorem mulLeMulOfNonnegRightCastLe_6 {n e d A A' : ℕ} (h : NumberFieldFinrankCondition_236 n e d A) (hA : A ≤ A') : NumberFieldFinrankCondition_236 n e d A' := by
@@ -33,7 +33,7 @@ theorem mulLeMulOfNonnegRightCastLe_6 {n e d A A' : ℕ} (h : NumberFieldFinrank
   simp only [formHeightCoeff]
   linarith
 
-def abcStatementTower_3 (n e d : ℕ) : ℕ := 2 ^ 2 ^ AbcStatement.tower 4 (n + e + d + 440)
+def explicitExpPolyZeroConst (n e d : ℕ) : ℕ := 2 ^ 2 ^ AbcStatement.tower 4 (n + e + d + 440)
 
 namespace ExplicitConstantsFormImpl
 open ConstantTowerBounds
@@ -332,12 +332,12 @@ theorem belowBlockSize_3 (hy : 20 ≤ y) (hn : n ≤ y) (hd : d ≤ y) :
 
 theorem belowBlockSize_4 {e : ℕ} (hy : 20 ≤ y) (hn : n ≤ y) (he : e ≤ y) (hd : d ≤ y) :
     BelowInProof 4 y 420 (algebraMapInProof_16 (kappa40 (kappa39 blockSizeInProof_7 kappa34 (kappa33 kappa32) (kappa35 kappa34)
-      kappa36)) arithmeticRoth_27 n e d) := by
+      kappa36)) nonTorsionHeightConst n e d) := by
   have c := @belowBelow 0 y hy
   have c1 := @belowBelow 1 y hy
   have ofNatCond := @belowBelow 4 y hy
   have hd0Impl : BelowInProof 0 y 0 d := belowInProof_25 hd
-  have hK : BelowInProof 1 y 20 (arithmeticRoth_27 d) :=
+  have hK : BelowInProof 1 y 20 (nonTorsionHeightConst d) :=
     (((c1 2).mul hd0Impl.up).mul ((hd0Impl.up.mul ((((c 2).mul (belowInProof_20 (by omega) (by omega) hd :
       BelowInProof 0 y 0 (6 ^ d))).add (c 1)).up.belowMax (hd0Impl.add (c 1)))).add (c1 1))).mono (by decide)
   have hM : BelowInProof 4 y 400 (rangeSup (kappa40 (kappa39 blockSizeInProof_7 kappa34 (kappa33 kappa32)
@@ -353,15 +353,15 @@ theorem belowBlockSize_4 {e : ℕ} (hy : 20 ≤ y) (hn : n ≤ y) (he : e ≤ y)
 
 theorem blockSizeBound (n e d : ℕ) :
     algebraMapInProof_16 (kappa40 (kappa39 blockSizeInProof_7 kappa34 (kappa33 kappa32) (kappa35 kappa34)
-      kappa36)) arithmeticRoth_27 n e d ≤ abcStatementTower_3 n e d := by
+      kappa36)) nonTorsionHeightConst n e d ≤ explicitExpPolyZeroConst n e d := by
   have key := belowBlockSize_4 (n := n) (e := e) (d := d) (y := n + e + d + 20) (by omega) (by omega) (by omega) (by omega)
-  unfold abcStatementTower_3
+  unfold explicitExpPolyZeroConst
   rw [show n + e + d + 440 = n + e + d + 20 + 420 by omega]
   exact key
 
 end ExplicitConstantsFormImpl
 
-theorem blockSizeExplicitConstantsForm : ComputableCondition_10 abcStatementTower_3 := fun n e d =>
+theorem blockSizeExplicitConstantsForm : ComputableCondition_10 explicitExpPolyZeroConst := fun n e d =>
   mulLeMulOfNonnegRightCastLe_6 (blockSizeInProof_6 n e d) (ExplicitConstantsFormImpl.blockSizeBound n e d)
 
 end Arithmetic.Roth.Subspace

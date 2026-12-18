@@ -54,7 +54,7 @@ theorem equivEqCard {H G₁ G : Type} [Fintype H] [Fintype G₁] [Fintype G] (D 
     (hR : submoduleResidueField f₁ (card G) β (ld + 1) lam) (c : ℕ) :
     ∃ c', ∀ (𝒜 : SubmoduleFinAttributeCandData) (X X' : Type) [Fintype X] [Fintype X']
     (π : D → Equiv.Perm X) (π' : D → Equiv.Perm X') (ε : X' × H ≃ X) v nR N K (B : ℕ) (Ψ : ℝ),
-    Lift π π' ε v → 𝒜.SubringLamCondition → 𝒜.k < 𝒜.km → RelativeInequalityAtEquivCondition 𝒜.𝓕 𝒜.p (𝒜.P.i₀ + 𝒜.k) fl β ld →
+    Lift π π' ε v → 𝒜.SubringLamCondition → 𝒜.k < 𝒜.km → HasShiftGadgets 𝒜.𝓕 𝒜.p (𝒜.P.i₀ + 𝒜.k) fl β ld →
     GaussianRealDistCondition 𝒜 c nR N (valuationLtOne_3 π) K Ψ → c' * (K + 1) < 𝒜.z →
     card X * card D * Ψ ≤ B ^ 2 → nR ≤ 𝒜.nb → c' * (B + card X) * 𝒜.Γ.logHeightLeFinrank_2 c' ≤ 𝒜.nb →
     ∃ (pm : elimCard G₁ G → H → Equiv.Perm X') (elimCardEquiv : elimCard G₁ G → Equiv.Perm H) (toAffinePoint_50 : ℝ),

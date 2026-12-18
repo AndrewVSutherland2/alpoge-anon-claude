@@ -25,7 +25,7 @@ def ElimNeZeroCondition_2 : Prop :=
     {Θ z lo U envInProof US zc : ℝ} {q₁ elimInProof_9 q₂ : ℕ} [NeZero q₁] [NeZero elimInProof_9] [NeZero q₂] {R₀ : ℕ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
     4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * elimInProof_9 ≤ q₁ → (q₂ : ℝ) * sc.T ^ 10 ≤ elimInProof_9 → zc ≤ Real.log q₁ →
-    zc ≤ Real.log q₂ → Real.log q₁ ≤ z → artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
+    zc ≤ Real.log q₂ → Real.log q₁ ≤ z → centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
     ∀ ζ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₁ ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) →
       ∀ ζ₂ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₂ ((matrixInProof_145 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ x)) →
         Le zMod_2 (famBox_3 h elimInProof_9 R₀ (FamImpl.pi fun x => (ζ x).toFamImpl)) (FamImpl.pi fun x => (ζ₂ x).toFamImpl)

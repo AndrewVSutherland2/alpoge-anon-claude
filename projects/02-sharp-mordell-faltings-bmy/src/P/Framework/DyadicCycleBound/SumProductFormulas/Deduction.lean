@@ -12,7 +12,7 @@ open Comp (CompCondition)
 open Fintype (card)
 noncomputable section
 
-lemma DepSubmoduleSubgroupEquivDepData.isomorphicImpl_2 {p : FrameFrameNormData} {k : ℕ} {X X' R : Type} [Fintype X] [Fintype X'] [Fintype R] {f : X → submoduleInProof_3}
+lemma DepSubmoduleSubgroupEquivDepData.comp_equiv {p : FrameFrameNormData} {k : ℕ} {X X' R : Type} [Fintype X] [Fintype X'] [Fintype R] {f : X → submoduleInProof_3}
     {lab : R → Option (ℕ × Bool)} {V : (R → F) → X → submoduleInProof_3} (H : DepSubmoduleSubgroupEquivDepData p k f lab V) (e : X' ≃ X) :
     DepSubmoduleSubgroupEquivDepData p k (fun x => f (e x)) lab fun κ x => V κ (e x) := by
   refine ⟨H.1, fun Q _ hQ L hL hn => ?_⟩

@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.FinalStage.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.FinalStage.SharpInequalityOfSteps
 import P.AbcPolynomialMethod.FinalStage.RangeIdentity
 
 section
@@ -50,8 +50,8 @@ theorem dualContractionCoordinateCompare : SharpInequalityOfSteps := by
     add_nonneg (abcStatementNonneg x₀) (div_nonneg
         (Real.log_nonneg (by exact_mod_cast Int.one_le_abs (discr_ne_zero F)))
       (Nat.cast_nonneg d))
-  have C0 : (0 : ℝ) ≤ abcStatementSharpInequalityAll d n := Nat.cast_nonneg _
-  have hC : (abcStatementSharpInequalityAll d n : ℝ) ≤ AbcStatement.ht x₀ := by
+  have C0 : (0 : ℝ) ≤ iteratedSizeConstant d n := Nat.cast_nonneg _
+  have hC : (iteratedSizeConstant d n : ℝ) ≤ AbcStatement.ht x₀ := by
     have : 0 ≤ (1 + 1 / ((n : ℝ) + 1)) * (AbcStatement.logarithmicRadical x₀ + Real.log |(discr F : ℝ)| / d) := by
       positivity
     linarith
@@ -171,7 +171,7 @@ theorem finrankBound_8 (d n s : ℕ) : ∀ L, d + 2 ≤ L →
       _ ≤ _ := Nat.pow_le_pow_right two_pos
           (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (by omega)))
 
-theorem finrankBoundPowLePowRight : AbcStatementTowerCondition_4 := fun d n => by
+theorem finrankBoundPowLePowRight : IteratedSizeConstantLeTower := fun d n => by
   refine (finrankBound_8 d n d _ (by omega)).trans
     (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos ?_)))
   have f : d + 3 ≤ (d + 3).factorial := Nat.self_le_factorial _

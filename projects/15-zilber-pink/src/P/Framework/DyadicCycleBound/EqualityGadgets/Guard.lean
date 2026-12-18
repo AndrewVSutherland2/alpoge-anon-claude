@@ -64,7 +64,7 @@ lemma addEqS (hs : s < ∑ i, w i) : ∃ i k, k < w i ∧ existsMvPolynomialAeva
   exact ⟨i, k, k.2, congrArg Fin.val hk⟩
 end equivFinInProof_7
 
-variable {𝓦 : ZeroRelativeInequalityAtSubmodule} {V P E I S Λ U C : Type} [Fintype V] [Fintype P] [Fintype I] [Fintype S] [Fintype U] [Fintype C]
+variable {𝓦 : TensorClass} {V P E I S Λ U C : Type} [Fintype V] [Fintype P] [Fintype I] [Fintype S] [Fintype U] [Fintype C]
   {z M N : ℕ} {en : P → Bool → V}
 
 def cardBound (en : P → Bool → V) (sl : S → Fin z) (θ : S → P → 𝓦.W) (v : V) (s : P × Fin z) : 𝓦.W :=
@@ -118,17 +118,17 @@ def submoduleInProof_188 (eg : V → E → P) {m : ℕ} (A : V → (Λ ⊕ E × 
     (w : Λ ⊕ P × Fin z → 𝓦.W) : submoduleInProof_3 :=
   if on then A v fun l => w (l.map id fun q => (eg v q.1, evalEqUniv z (o + q.2))) else 1
 
-lemma relativeInequalityAtSubmodule (eg : V → E → P) {m : ℕ} {A : V → (Λ ⊕ E × Fin m → 𝓦.W) → submoduleInProof_3} (hA : ∀ v, 𝓦.Mem _ (A v)) (on : Prop)
+lemma mem_guardedRelabel (eg : V → E → P) {m : ℕ} {A : V → (Λ ⊕ E × Fin m → 𝓦.W) → submoduleInProof_3} (hA : ∀ v, 𝓦.Mem _ (A v)) (on : Prop)
     (o : ℕ) (v : V) : 𝓦.Mem (Λ ⊕ P × Fin z) (submoduleInProof_188 eg A on o v) := by
   unfold submoduleInProof_188
   split_ifs
-  · exact ZeroRelativeInequalityAtSubmodule.comp (hA v) _
+  · exact TensorClass.comp (hA v) _
   · exact 𝓦.coeffEqSupport 1 (.inr rfl)
 
 lemma submoduleGt_27 (eg : V → E → P) (equivFinInProof_5 : ∀ v e, ∃ b, en (eg v e) b = v) (on : I → Prop) (m : I → ℕ)
     (A : ∀ i, V → (Λ ⊕ E × Fin (m i) → 𝓦.W) → submoduleInProof_3) (hA : ∀ i v, 𝓦.Mem _ (A i v)) {wd : I → ℕ}
     (hw : ∀ i, wd i = if on i then m i else 0) (hM : M = ∑ i, wd i) (cardInProof_128 : M ≤ z) :
-    RelativeInequalityAtElimCondition (card V * (card P * M + subgroupEquivEval on)) en (fun _ => M)
+    SumProductWithCopies (card V * (card P * M + subgroupEquivEval on)) en (fun _ => M)
       (fun x => ∏ i, if on i then
         ∑ θ : P → Fin (m i) → 𝓦.W, ∏ v, A i v (Sum.elim (x v) fun q => θ (eg v q.1) q.2) else 1)
       (id : P × Fin z → P × Fin z) (fun v s => (∃ b, en s.1 b = v) ∧ s.2 < M)
@@ -156,7 +156,7 @@ lemma submoduleGt_27 (eg : V → E → P) (equivFinInProof_5 : ∀ v e, ∃ b, e
       have hon : on i := by_contra fun h => by rw [hw, ite_eq_right h] at hk; omega
       exact ⟨⟨⟨i, hon⟩, ⟨k, hm i hon ▸ hk⟩⟩, Fin.ext (by rw [hslImpl]; exact he)⟩
   have hoff : ∀ i v (w : Λ ⊕ P × Fin z → 𝓦.W), ¬ on i → submoduleInProof_188 eg (A i) (on i) (existsMvPolynomialAeval wd i) v w = 1 := fun _ _ _ hn => ite_eq_right hn
-  refine ⟨fun v i => relativeInequalityAtSubmodule eg (hA i) _ _ v, ?_, fun x => ?_⟩
+  refine ⟨fun v i => mem_guardedRelabel eg (hA i) _ _ v, ?_, fun x => ?_⟩
   ·
     have hl : ∀ v, subgroupEquivEval (fun s : P × Fin z => (∃ b, en s.1 b = v) ∧ s.2 < M) ≤ card P * M := fun v => by
       rw [sumIdentity_30]
@@ -206,9 +206,9 @@ lemma submoduleGt_27 (eg : V → E → P) (equivFinInProof_5 : ∀ v e, ∃ b, e
             rw [ite_eq_left i.2]
             exact Fintype.sum_equiv (Equiv.piComm _) _ _ fun _ => rfl
 
-lemma RelativeInequalityAtElimCondition.guard [Nonempty V] {n : P → ℕ} {g : (V → Λ → 𝓦.W) → submoduleInProof_3} {cl : P × Fin z → U} {lv : V → U → Prop}
-    {op : V → C → (Λ ⊕ U → 𝓦.W) → submoduleInProof_3} (h : RelativeInequalityAtElimCondition N en n g cl lv op) (supportLeLog : I → Prop) :
-    RelativeInequalityAtElimCondition (N + card V * subgroupEquivEval supportLeLog) en n (fun x => adjoinEqTop (∀ i, ¬ supportLeLog i) * g x) cl lv
+lemma SumProductWithCopies.guard [Nonempty V] {n : P → ℕ} {g : (V → Λ → 𝓦.W) → submoduleInProof_3} {cl : P × Fin z → U} {lv : V → U → Prop}
+    {op : V → C → (Λ ⊕ U → 𝓦.W) → submoduleInProof_3} (h : SumProductWithCopies N en n g cl lv op) (supportLeLog : I → Prop) :
+    SumProductWithCopies (N + card V * subgroupEquivEval supportLeLog) en n (fun x => adjoinEqTop (∀ i, ¬ supportLeLog i) * g x) cl lv
       fun v (c : C ⊕ I) => c.elim (op v) fun i _ => adjoinEqTop (¬ supportLeLog i) := by
   refine ⟨fun v c => ?_, ?_, fun x => ?_⟩
   · rcases c with c | i

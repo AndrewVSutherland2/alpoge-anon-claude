@@ -36,10 +36,10 @@ theorem uLeMvPolynomial (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
       ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun p : Fin N × τ => (P p.2).of_applyInProof h η) s'.y (3 * sc.n * Real.log sc.Y)
         (U - 20 * Real.log sc.T) (δ + o₁ sc) := by
   obtain ⟨cm, MvPolynomialIsHomogeneousCondition⟩ := BoxShearEstimates.existsMatrixNeZero
-  obtain ⟨hSide_6, RelativeInequalityAtEquivCondition⟩ := NEqSqrtTheory.artinLSeriesGtOfApply 0
+  obtain ⟨hSide_6, argumentInProof_185⟩ := NEqSqrtTheory.frameConditions_of_regime 0
   obtain ⟨hHjj_5, submoduleInProof_11⟩ := BoxShearEstimates.uLeLog_2 hH
   refine ⟨max (max hSide_6 hHjj_5) cm, fun ce hce => ?_⟩
-  obtain ⟨matrixInProof_11, hMatrixLeMaxLeft⟩ := RelativeInequalityAtEquivCondition ce ((le_max_left _ _).trans ((le_max_left _ _).trans hce))
+  obtain ⟨matrixInProof_11, hMatrixLeMaxLeft⟩ := argumentInProof_185 ce ((le_max_left _ _).trans ((le_max_left _ _).trans hce))
   obtain ⟨cS, hSubmoduleLeMaxRight⟩ := submoduleInProof_11 ce ((le_max_right _ _).trans ((le_max_left _ _).trans hce))
   have hCardDistinct_2 : cm ≤ ce := (le_max_right _ _).trans hce
   refine ⟨max (max matrixInProof_11 cS) (1000 * (cm + 200)), fun c hc => ?_⟩

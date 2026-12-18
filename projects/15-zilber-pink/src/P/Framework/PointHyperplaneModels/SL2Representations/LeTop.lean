@@ -76,13 +76,13 @@ theorem subIdentity_26 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Stab f O) :
   let φ : Module.End K (BinaryForms.sNeMass ⊤ O le_top).W := Submodule.mapQ _ _ ψ
     fun x hx => SubmoduleSystem.Sub.iffIffConst.1 hf (SubmoduleSystem.Sub.iffIffSub.2 ⟨x.1, hx, rfl⟩)
   have hφ : ∀ w, φ (idealInclusion O w) = idealInclusion O (f.1 w) := fun _ => rfl
-  refine ⟨⟨φ, (finrankBound ⊤ O le_top (Unit ⊕ Unit) (SubmoduleSystem.evalDistinctEqComapSubmodule f)).1, (finrankBound ⊤ O le_top (Unit ⊕ Unit) (SubmoduleSystem.evalDistinctEqComapSubmodule f)).2,
+  refine ⟨⟨φ, (finrankBound ⊤ O le_top (Unit ⊕ Unit) (SubmoduleSystem.endGraph f)).1, (finrankBound ⊤ O le_top (Unit ⊕ Unit) (SubmoduleSystem.endGraph f)).2,
     fun y => finrankBoundIffIdealInclusion.trans ⟨?_, fun hy => ?_⟩⟩, hφ⟩
   · rintro ⟨x, hx, rfl⟩
     show idealInclusion O (x (.inr ())) = φ (idealInclusion O (x (.inl ())))
-    rw [hφ, SubmoduleSystem.comapSubmoduleIffInr.1 hx]
+    rw [hφ, SubmoduleSystem.mem_endGraph.1 hx]
   · obtain ⟨a, ha⟩ := surjectiveComap O (y (.inl ()))
-    refine ⟨Sum.elim (fun _ => a) (fun _ => f.1 a), SubmoduleSystem.comapSubmoduleIffInr.2 rfl, funext ?_⟩
+    refine ⟨Sum.elim (fun _ => a) (fun _ => f.1 a), SubmoduleSystem.mem_endGraph.2 rfl, funext ?_⟩
     rintro (⟨⟩ | ⟨⟩)
     · exact ha
     · exact (hφ a).symm.trans (ha ▸ hy).symm

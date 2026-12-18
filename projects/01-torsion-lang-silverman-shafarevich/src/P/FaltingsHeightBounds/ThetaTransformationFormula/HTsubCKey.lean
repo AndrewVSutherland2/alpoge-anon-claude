@@ -116,8 +116,8 @@ private theorem matrixEqDet_32 (toBlocksInProof_3 : MatrixSymplecticGroupConditi
 
 private theorem existsMaxCastNonneg (symplecticGroupInProof_18 : SymplecticGroupMatrixCondition_5) (hTsubC : MvPolynomialFrameCondition_10)
     (toBlocksInProof_3 : MatrixSymplecticGroupCondition) (hI : MatrixSymplecticGroupCondition_21) (hR : MatrixSiegelCondition_8)
-    (hMax : MatrixSiegelCondition_130)
-    (isWeightedHomogeneous_33 : MatrixSiegelCondition_126) (isWeightedHomogeneous_34 : MvPolynomialFrameCondition_7) {g M L : ℕ} (hM2 : 2 ∣ M)
+    (hMax : AttainsMaxOfInvariantDecay)
+    (isWeightedHomogeneous_33 : VanishesAtMaxOfFourierOrder) (isWeightedHomogeneous_34 : MvPolynomialFrameCondition_7) {g M L : ℕ} (hM2 : 2 ∣ M)
     (hM0Impl : 0 < M) (hL0Impl : 0 < L) {ρ' : ℝ} (mvPolynomialInProof_1019 : MvPolynomialIsHomogeneousCondition_51 g M L ρ') :
     ∃ ρ, MvPolynomialFrameCondition_11 (g + 1) M L ρ := by
   obtain ⟨mvPolynomialInProof_19, hs⟩ := isWeightedHomogeneous_34 g M L hM2 hM0Impl hL0Impl ρ' mvPolynomialInProof_1019

@@ -45,7 +45,7 @@ theorem detGt_5 (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) {ι : Type} [Fi
     (law : ∀ (s : PhaseSurjectiveRelBoundPhaseData g M) c d P Q, s.IsRightCondition c d P Q →
       (of fun i j => inlIsRight M P (f i) (u j)).det ^ 4 =
         c ^ (4 * k) * d ^ (4 * m) * (of fun i j => s.mvPolynomialIffEval Q (f i) (u j)).det ^ 4) :
-    MatrixCarrierSiegelCondition M k m fun P => (of fun i j => inlIsRight M P (f i) (u j)).det := by
+    IsIntegralOverThetaValues M k m fun P => (of fun i j => inlIsRight M P (f i) (u j)).det := by
   have hM : M ≠ 0 := (lt_of_lt_of_le (by unfold factorialInProof; positivity) hL).ne'
   have h₂ : Even M := even_iff_two_dvd.2 ((show 2 ∣ 4 by norm_num).trans h₄)
   have := ofInjectivePolynomial (g := g) hM

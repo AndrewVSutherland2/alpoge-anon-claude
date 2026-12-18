@@ -176,7 +176,7 @@ theorem coreInProof_71 (P : Nat.Primes) (h : 7 ≤ (P : ℕ)) (n : ℕ) (v : Spe
     {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0} (hst : ∀ α, MeasurableCondition n (g α))
     (E₁ : MixedSampleSpace → Φ × Fin (r + 1) → ZMod ((P : ℕ) ^ n)) (hCoeffMemExpBound : IsUniformLocal E₁) (A : MixedSampleSpace → ∀ α, ZMod (Q α))
     (hA : IsUniformLocal A) :
-    coreInProof_24 (w := w) P n (artinLSeriesMatrix ρ₀ g) E₁ v ⊞₂ coreInProof_27 (w := w) P ρ₀ A =
+    coreInProof_24 (w := w) P n (weightedProfile ρ₀ g) E₁ v ⊞₂ coreInProof_27 (w := w) P ρ₀ A =
       boxSum Finset.univ (fun α => spanRange (w.sys P h) n (wt ρ₀ α • g α) fun o => zMod_90 v (E₁ o) α) ⊞₂
         normLeBoundedContinuousFunction (w.core P).W' (fun α o => A o α) (wt ρ₀) := by
   classical
@@ -195,16 +195,16 @@ theorem coreInProof_71 (P : Nat.Primes) (h : 7 ≤ (P : ℕ)) (n : ℕ) (v : Spe
     obtain ⟨ℒ, coneInProof_45, hmem, -⟩ := S.matrixEqZero_5 (E := fun α o => E₁ o α) hCoeffMemExpBound
     have hptImpl : ∀ α (a : ℕ → ℝ → ℝ≥0), MeasurableCondition n a → spanRange S n a (fun o => E₁ o α) ∈ ℒ :=
       fun α a ha => hmem α _ (Cone.coneSpanRange S ha)
-    have hinImpl : ∀ φ, coneRev S n (artinLSeriesMatrix ρ₀ g φ) (fun o l => E₁ o (φ, l)) none ∈ ℒ := fun φ =>
+    have hinImpl : ∀ φ, coneRev S n (weightedProfile ρ₀ g φ) (fun o l => E₁ o (φ, l)) none ∈ ℒ := fun φ =>
       ZeroFreeHalfPlane.spanMembership coneInProof_45 _ fun j => hptImpl (φ, j) _ (hMeasurableConditionIdentity_18 (φ, Fin.rev j))
     have hin' : ∀ α, (spanRange S n (wt ρ₀ α • g α) fun o => zMod_90 none (E₁ o) α) ∈ ℒ :=
       fun α => hptImpl (α.1, Fin.rev α.2) _ (hMeasurableConditionIdentity_18 α)
-    have hip : ∀ z ∈ ℒ, conePairing z (boxSum Finset.univ fun φ => coneRev S n (artinLSeriesMatrix ρ₀ g φ) (fun o l => E₁ o (φ, l)) none) =
+    have hip : ∀ z ∈ ℒ, conePairing z (boxSum Finset.univ fun φ => coneRev S n (weightedProfile ρ₀ g φ) (fun o l => E₁ o (φ, l)) none) =
         conePairing z (boxSum Finset.univ fun α => spanRange S n (wt ρ₀ α • g α) fun o => zMod_90 none (E₁ o) α) := by
       intro z hz
       rw [ZeroFreeHalfPlane.matrixIdentity_40 coneInProof_45 hz _ hinImpl, ZeroFreeHalfPlane.matrixIdentity_40 coneInProof_45 hz _ hin', Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun φ _ => ?_
-      rw [show coneRev S n (artinLSeriesMatrix ρ₀ g φ) (fun o l => E₁ o (φ, l)) none =
+      rw [show coneRev S n (weightedProfile ρ₀ g φ) (fun o l => E₁ o (φ, l)) none =
           boxSum Finset.univ (fun j => spanRange S n (wt ρ₀ (φ, Fin.rev j) • g (φ, Fin.rev j)) fun o => E₁ o (φ, j)) from rfl,
         ZeroFreeHalfPlane.matrixIdentity_40 coneInProof_45 hz _ fun j => hptImpl (φ, j) _ (hMeasurableConditionIdentity_18 (φ, Fin.rev j))]
       exact Fintype.sum_equiv Fin.revPerm _ _ fun j => by simp [zMod_90, wt]
@@ -214,16 +214,16 @@ theorem coreInProof_71 (P : Nat.Primes) (h : 7 ≤ (P : ℕ)) (n : ℕ) (v : Spe
     obtain ⟨ℒ, coneInProof_45, hmem, -⟩ := S.matrixEqZero_5 (E := fun α o => zMod_90 (some u) (E₁ o) α) hG
     have hptImpl : ∀ α (a : ℕ → ℝ → ℝ≥0), MeasurableCondition n a → spanRange S n a (fun o => zMod_90 (some u) (E₁ o) α) ∈ ℒ :=
       fun α a ha => hmem α _ (Cone.coneSpanRange S ha)
-    have hinImpl : ∀ φ, coneRev S n (artinLSeriesMatrix ρ₀ g φ) (fun o l => E₁ o (φ, l)) (some u) ∈ ℒ := fun φ =>
+    have hinImpl : ∀ φ, coneRev S n (weightedProfile ρ₀ g φ) (fun o l => E₁ o (φ, l)) (some u) ∈ ℒ := fun φ =>
       ZeroFreeHalfPlane.spanMembership coneInProof_45 _ fun i => hptImpl (φ, i) _ (hMeasurableConditionIdentity_18 (φ, i))
     have hin' : ∀ α, (spanRange S n (wt ρ₀ α • g α) fun o => zMod_90 (some u) (E₁ o) α) ∈ ℒ :=
       fun α => hptImpl α _ (hMeasurableConditionIdentity_18 α)
-    have hip : ∀ z ∈ ℒ, conePairing z (boxSum Finset.univ fun φ => coneRev S n (artinLSeriesMatrix ρ₀ g φ) (fun o l => E₁ o (φ, l)) (some u)) =
+    have hip : ∀ z ∈ ℒ, conePairing z (boxSum Finset.univ fun φ => coneRev S n (weightedProfile ρ₀ g φ) (fun o l => E₁ o (φ, l)) (some u)) =
         conePairing z (boxSum Finset.univ fun α => spanRange S n (wt ρ₀ α • g α) fun o => zMod_90 (some u) (E₁ o) α) := by
       intro z hz
       rw [ZeroFreeHalfPlane.matrixIdentity_40 coneInProof_45 hz _ hinImpl, ZeroFreeHalfPlane.matrixIdentity_40 coneInProof_45 hz _ hin', Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun φ _ => ?_
-      rw [show coneRev S n (artinLSeriesMatrix ρ₀ g φ) (fun o l => E₁ o (φ, l)) (some u) =
+      rw [show coneRev S n (weightedProfile ρ₀ g φ) (fun o l => E₁ o (φ, l)) (some u) =
           boxSum Finset.univ (fun i => spanRange S n (wt ρ₀ (φ, i) • g (φ, i)) fun o => zMod_90 (some u) (E₁ o) (φ, i)) from rfl]
       exact ZeroFreeHalfPlane.matrixIdentity_40 coneInProof_45 hz _ fun i => hptImpl (φ, i) _ (hMeasurableConditionIdentity_18 (φ, i))
     exact xEqY (hip _ (ZeroFreeHalfPlane.spanMembership coneInProof_45 _ hinImpl)) (hip _ (ZeroFreeHalfPlane.spanMembership coneInProof_45 _ hin'))

@@ -1,6 +1,6 @@
 import P.NumberFieldAbc.HasseDerivatives.IsAdmissible
 import P.NumberFieldAbc.WittAuxiliaryPolynomials.Shift
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.TowerConstants.LogRadicalCutoffLeTowerOfSteps
 import P.AbcPolynomialMethod.PrimitiveElementConstants.PrimitiveElementConstant
 
 namespace Arithmetic.V.GrowthSteps

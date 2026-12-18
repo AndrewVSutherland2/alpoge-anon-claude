@@ -31,7 +31,7 @@ theorem hgoodMono : LiftPairCondition := by
     fun L _ _ P x h => (hE L _ x).mp (by rwa [Equiv.apply_symm_apply])
   have hat : ∀ (L : Type) [Field L] [Algebra k L] (P : T.Pt L) (b : Fin (r + 1)) x, T.SrcCompatAevalIffTgtData P x → ω.AevalCondition b x →
       T.HasChartCoords P b x := fun L _ _ P b x h hb => by
-    simpa [hb.2.1] using MvPolynomialLawCondition.relativeInequalityAt_4 T h (hT b) (by simp [hb.2.1])
+    simpa [hb.2.1] using MvPolynomialLawCondition.hasChartCoords_inv_smul T h (hT b) (by simp [hb.2.1])
   let grp : ∀ (L : Type) [Field L] [Algebra k L], AddCommGroup (ω.Point L) := fun L _ _ => (E L).symm.addCommGroup
   have hsub : ∀ (L : Type) [Field L] [Algebra k L] (P Q : ω.Point L),
       (grp L).sub P Q = E L ((E L).symm P - (E L).symm Q) := fun _ _ _ _ _ => rfl
@@ -46,7 +46,7 @@ theorem hgoodMono : LiftPairCondition := by
         exact LiftPairCondition.aevalIdentity_88 T h0 ht groupInProof_3 (hat L _ o₁ x (hEImpl L P x hP) h₁) (hat L _ o₂ y (hEImpl L Q y hQ) h₂)
           (hat L _ curInProof z ((hE L _ z).mp hz) h₃) a D }
   refine ⟨ω, G, fun L _ _ b x hx D hD l => ?_, fun L _ _ b x hx a D D' => ?_, hΛ, fun L _ _ => ?_⟩
-  · obtain ⟨P, hP⟩ := T.existsRelativeInequalityAt (hT b) hx.2.1 hx.2.2
+  · obtain ⟨P, hP⟩ := T.exists_hasChartCoords (hT b) hx.2.1 hx.2.2
     exact LiftPairCondition.dEqZero T h0 groupInProof_3 hP D hD l
   · exact hC k r ι ρ T o e c h0 ht groupInProof_3 L b x (hT b) hx.2.1 hx.2.2 a D D'
   · refine ⟨{ E L with map_add' := fun P Q => ?_ }, fun P x => hE L P x⟩

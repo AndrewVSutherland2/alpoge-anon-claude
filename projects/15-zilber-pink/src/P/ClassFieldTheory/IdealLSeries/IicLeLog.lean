@@ -25,7 +25,7 @@ private theorem logNonneg_103 (v : HeightOneSpectrum (𝓞 K)) :
     0 ≤ Real.log (Ideal.absNorm v.asIdeal) := Real.log_natCast_nonneg _
 
 private theorem idealBound_3 (v : HeightOneSpectrum (𝓞 K)) : 2 ≤ Ideal.absNorm v.asIdeal := by
-  obtain ⟨p, f, hp, hf, he⟩ := InfinitePlaceIsDedekindDomainTheory.primeEqPow v
+  obtain ⟨p, f, hp, hf, he⟩ := DedekindZetaLogDeriv.primeEqPow v
   rw [he]
   exact le_trans hp.two_le (Nat.le_self_pow (by omega) p)
 
@@ -102,8 +102,8 @@ theorem valueEqZero_570 (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal
     (σ : Gal(L/K)) (n : ℕ) : (zModIdentity_42 hr σ n).im = 0 := by
   classical
   have hs : ∀ v : HeightOneSpectrum (𝓞 K), Ideal.absNorm v.asIdeal ≤ n →
-      v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset :=
-    fun v hvImpl => (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).mem_toFinset.mpr hvImpl
+      v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset :=
+    fun v hvImpl => (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).mem_toFinset.mpr hvImpl
   rw [heightOneSpectrumIdentity_3, heightOneSpectrumEqIcc n n le_rfl
     (fun v k => (Real.log (Ideal.absNorm v.asIdeal) : ℂ) * submonoidDepStarRingEnd hr σ v k) _ hs,
     Complex.im_sum]
@@ -117,8 +117,8 @@ theorem cardBound_203 (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(L
     (Nat.card Gal(L/K) : ℝ) * heightOneSpectrumIcc_4 σ n ≤ (zModIdentity_42 hr σ n).re := by
   classical
   have hs : ∀ v : HeightOneSpectrum (𝓞 K), Ideal.absNorm v.asIdeal ≤ n →
-      v ∈ (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).toFinset :=
-    fun v hvImpl => (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n).mem_toFinset.mpr hvImpl
+      v ∈ (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).toFinset :=
+    fun v hvImpl => (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n).mem_toFinset.mpr hvImpl
   rw [heightOneSpectrumIdentity_3, heightOneSpectrumEqIcc n n le_rfl
     (fun v k => (Real.log (Ideal.absNorm v.asIdeal) : ℂ) * submonoidDepStarRingEnd hr σ v k) _ hs,
     iccIdentity_13 σ n n le_rfl _ hs, Finset.mul_sum, Complex.re_sum]
@@ -135,9 +135,9 @@ theorem iicLeLog_4 (hr : NumberFieldIsGaloisCondition) (hab : ∀ a b : Gal(L/K)
   set N := ⌊x⌋₊ with hXIdentity_2
   set g : ℝ := (Nat.card Gal(L/K) : ℝ) with hgdef
   set R' := (differentIdealDifferentIdealNeBot_2 (K := K) (L := L)).toFinset with hR'
-  set U := (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) N).toFinset ∪ R' with hU
+  set U := (DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) N).toFinset ∪ R' with hU
   have hsU : ∀ v : HeightOneSpectrum (𝓞 K), Ideal.absNorm v.asIdeal ≤ N → v ∈ U :=
-    fun v hvImpl => Finset.mem_union_left _ ((InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) N).mem_toFinset.mpr hvImpl)
+    fun v hvImpl => Finset.mem_union_left _ ((DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) N).mem_toFinset.mpr hvImpl)
   have hstepImpl : ∀ n ∈ Finset.Iic N, (zModIdentity_42 hr σ n).re - g * heightOneSpectrumIcc_4 σ n ≤
       ∑ v ∈ U, ∑ k ∈ Finset.Icc 1 n, (if v ∈ heightOneSpectrum_15 K L then
         (if Ideal.absNorm v.asIdeal ^ k = n then

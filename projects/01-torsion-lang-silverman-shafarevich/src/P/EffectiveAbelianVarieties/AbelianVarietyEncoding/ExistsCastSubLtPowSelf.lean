@@ -121,7 +121,7 @@ theorem SubgroupRingAutCoverCoverData.LinearMatrixCoverCoverData.existsCastSubLt
     (sumIdentity_21 : F'.IsSymplecticBasisChange Y'.cover.Ω N' T' E') (hE : MatrixAlternatingPosDefComplexData F.complex E k) (alt : E'ᵀ = -E')
     (hU : ∀ x, U (T x) = T' (a.map (↑) *ᵥ x)) {H : ℕ}
     (small : (F.complexᵀ * (H • E - aᵀ * E' * a).map ((↑) : ℤ → ℝ)).PosSemidef) :
-    ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' (4 ^ H) (Y.evalDistinctEqComapSubmodule Y' U) G := by
+    ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' (4 ^ H) (Y.graph Y' U) G := by
   have split : (4 ^ H • E - aᵀ * E' * a).map ((↑) : ℤ → ℝ) =
       ((4 ^ H - H : ℕ) : ℝ) • E.map (↑) + (H • E - aᵀ * E' * a).map (↑) := by
     ext i j

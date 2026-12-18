@@ -180,7 +180,7 @@ theorem finrankLeMinpoly (y : κ → L) (i : κ) {n B : ℕ} (μ : Fin n → L) 
   refine (Submodule.finrank_mono (span_le.2 ?_)).trans ((finrank_range_le_card (R := Ω⟮y i⟯) v).trans (by simp))
   rintro _ ⟨α, rfl⟩
   simpa [d] using l (h α)
-theorem relativeInequalityAt_15 [Fintype ι] [Nonempty ι] {D : κ → Derivation Ω L L} {O : ValuationSubring L} {m : ℕ} {γ : O.ValueGroup} {g : ι → L} (h : ∀ α, BoundedByJacobianPow D O m (g α) γ) {f : L}
+theorem boundedByJacobianPow_of_valuation_le_sup [Fintype ι] [Nonempty ι] {D : κ → Derivation Ω L L} {O : ValuationSubring L} {m : ℕ} {γ : O.ValueGroup} {g : ι → L} (h : ∀ α, BoundedByJacobianPow D O m (g α) γ) {f : L}
     (l : O.valuation f ≤ valueGroupInProof O g) : BoundedByJacobianPow D O m f γ := by
   obtain ⟨α, -, e⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty fun α => O.valuation (g α)
   exact (h α).imp fun _ p => ⟨p.1, (l.trans_eq e).trans p.2⟩
@@ -211,7 +211,7 @@ theorem algebraMapMemEval (subMembership : SubringSubCondition) (factorialBound 
       rw [← q0, pow_succ', q0] at this
       exact absurd (Nat.le_of_mul_le_mul_right this (by positivity)) (by omega)
     obtain ⟨e, toSubmoduleInProof_2, e0⟩ := W.exists_mem_ne_zero_of_ne_bot this
-    exact ⟨e, e0, submoduleIff_5.1 ((span_le.2 (range_subset_iff.2 fun α => submoduleIff_5.2 (hg α))) (w toSubmoduleInProof_2)), fun O o => relativeInequalityAt_15 (fun α => hg α O o) (p e toSubmoduleInProof_2 O o.2)⟩
+    exact ⟨e, e0, submoduleIff_5.1 ((span_le.2 (range_subset_iff.2 fun α => submoduleIff_5.2 (hg α))) (w toSubmoduleInProof_2)), fun O o => boundedByJacobianPow_of_valuation_le_sup (fun α => hg α O o) (p e toSubmoduleInProof_2 O o.2)⟩
   choose e e0 g1 g2 using k
   refine (factorialBound Ω L f.fg κ y D f κ y).2 f.tb.isAlgebraic_field (m * (q + 1)) (by positivity) (u ^ (a * (q + 1)) * ∏ o, e o)
     (mul_ne_zero (pow_ne_zero _ u0) (Finset.prod_ne_zero_iff.2 fun o _ => e0 o)) fun O o => ?_

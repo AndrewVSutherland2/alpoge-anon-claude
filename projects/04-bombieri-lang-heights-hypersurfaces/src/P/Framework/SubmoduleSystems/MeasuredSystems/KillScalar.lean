@@ -82,8 +82,8 @@ theorem comapMembership_2 (t : Matrix κ ι M.subalgebraEnd) (B : M.Sub κ) : B.
   exact CompLeftFromRowsTheory.comapIdentity_12 (G := ⟨Γ, hΓ⟩) mem B ▸ Subtype.prop _
 def Sub.subInProof_34 (t : Matrix κ ι M.subalgebraEnd) (A : M.Sub ι) : M.Sub κ := ⟨A.1.map (linearMapProj t), memInrIffMem t A⟩
 def Sub.subInProof_53 (t : Matrix κ ι M.subalgebraEnd) (B : M.Sub κ) : M.Sub ι := ⟨B.1.comap (linearMapProj t), comapMembership_2 t B⟩
-def evalDistinctEqComapSubmodule (f : M.subalgebraEnd) : M.Sub (Unit ⊕ Unit) := ⟨f.2.choose, f.2.choose_spec.1⟩
-theorem comapSubmoduleIffInr {f : M.subalgebraEnd} {x} : x ∈ (evalDistinctEqComapSubmodule f).1 ↔ x (.inr ()) = f.1 (x (.inl ())) := f.2.choose_spec.2 x
+def endGraph (f : M.subalgebraEnd) : M.Sub (Unit ⊕ Unit) := ⟨f.2.choose, f.2.choose_spec.1⟩
+theorem mem_endGraph {f : M.subalgebraEnd} {x} : x ∈ (endGraph f).1 ↔ x (.inr ()) = f.1 (x (.inl ())) := f.2.choose_spec.2 x
 theorem mulEqSub {A B : M.Sub Unit} (h : IsCompl A B) :
     ∃ e : M.subalgebraEnd, e * e = e ∧ Sub.subInProof_3 e ⊤ = A ∧ Sub.subInProof_3 (1 - e) ⊤ = B := by
   obtain ⟨Γ, e, hΓ, he⟩ := CompLeftFromRowsTheory.recDistinct h
@@ -137,14 +137,14 @@ theorem appIdentity_12 (f : M.subalgebraEndˣ) : ∃ φ : M.Hom M, ∀ ι [Finty
   · exact (Sub.leAntisymmSubEq f ⊤).trans (Sub.galoisConnectionSub _).u_top
   · change (B.comap t).subInProof_3 f.1 = (B.subInProof_3 f.1).comap t
     simp only [Sub.leAntisymmSubEq, Sub.comapIdentity_91]
-private theorem subalgebraEndSub (f : M.subalgebraEnd) : CompLeftFromRowsTheory.InrInlCondition_4 (evalDistinctEqComapSubmodule f) f.1 := fun _ => comapSubmoduleIffInr
-private theorem subtypeInrIffEq (f : M.subalgebraEnd) (A : M.Sub ι) : A.subInProof_3 f = CompLeftFromRowsTheory.subInProof_128 (CompLeftFromRowsTheory.subInProof_119 ι (evalDistinctEqComapSubmodule f)) A :=
+private theorem subalgebraEndSub (f : M.subalgebraEnd) : CompLeftFromRowsTheory.InrInlCondition_4 (endGraph f) f.1 := fun _ => mem_endGraph
+private theorem subtypeInrIffEq (f : M.subalgebraEnd) (A : M.Sub ι) : A.subInProof_3 f = CompLeftFromRowsTheory.subInProof_128 (CompLeftFromRowsTheory.subInProof_119 ι (endGraph f)) A :=
   Subtype.ext (CompLeftFromRowsTheory.submoduleSubEq (subalgebraEndSub f).inrIff_7 A).symm
 private theorem subtypeComapIdentityEq (f : M.subalgebraEnd) (A : M.Sub ι) :
-    A.subInProof_18 f = CompLeftFromRowsTheory.subInProof_126 (CompLeftFromRowsTheory.subInProof_119 ι (evalDistinctEqComapSubmodule f)) A :=
+    A.subInProof_18 f = CompLeftFromRowsTheory.subInProof_126 (CompLeftFromRowsTheory.subInProof_119 ι (endGraph f)) A :=
   Subtype.ext (CompLeftFromRowsTheory.comapIdentity_12 (subalgebraEndSub f).inrIff_7 A).symm
 theorem Hom.appIdentity_29 {N : SubmoduleSystem.{u} R} (φ : M.Hom N) : ∃ ψ : M.subalgebraEnd →ₐ[R] N.subalgebraEnd,
-    (∀ f, φ.app _ (evalDistinctEqComapSubmodule f) = evalDistinctEqComapSubmodule (ψ f)) ∧
+    (∀ f, φ.app _ (endGraph f) = endGraph (ψ f)) ∧
     (∀ f ι [Fintype ι] (A : M.Sub ι), φ.app ι (A.subInProof_3 f) = (φ.app ι A).subInProof_3 (ψ f)) ∧
     ∀ f ι [Fintype ι] (A : M.Sub ι), φ.app ι (A.subInProof_18 f) = (φ.app ι A).subInProof_18 (ψ f) := by
   choose g hg using fun f : M.subalgebraEnd => (subalgebraEndSub f).eNNRealIdentity φ
@@ -153,7 +153,7 @@ theorem Hom.appIdentity_29 {N : SubmoduleSystem.{u} R} (φ : M.Hom N) : ∃ ψ :
     fun hΓ h => Subtype.ext ((hg _).heightEqFinrank_4 ((subalgebraEndSub _).subEq hΓ ▸ h))
   have scalar : ∀ r, ψ (algebraMap R _ r) = algebraMap R _ r := fun r =>
     spec (CompLeftFromRowsTheory.algebraMapEnd r) (CompLeftFromRowsTheory.appIdentity_39 φ r ▸ CompLeftFromRowsTheory.algebraMapEnd r)
-  have hAppEqSubEq : ∀ f, φ.app _ (evalDistinctEqComapSubmodule f) = evalDistinctEqComapSubmodule (ψ f) := fun f => (hg f).subEq (subalgebraEndSub (ψ f))
+  have hAppEqSubEq : ∀ f, φ.app _ (endGraph f) = endGraph (ψ f) := fun f => (hg f).subEq (subalgebraEndSub (ψ f))
   refine ⟨{ toFun := ψ
             map_one' := by simpa using scalar 1
             map_zero' := by simpa using scalar 0

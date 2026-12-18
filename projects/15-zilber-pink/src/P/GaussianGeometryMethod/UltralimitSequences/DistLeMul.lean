@@ -30,8 +30,8 @@ private theorem exists_etaleChart {σ : Type} [Fintype σ] {Z : σ → submodule
   exact ⟨_, (congrFun hc _).symm.trans (hc' w).symm⟩
 theorem distLeE_2 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (x x' : W.X) (e N : ℝ)
     (h : ∀ m : ℕ, ∃ (σ : Type) (_ : Fintype σ) (Z Z' : σ → submoduleProjectiveVarieties) (a a' : σ × Fin R.n → ℝ≥0)
-      (b b' : Fin m → σ × Fin R.n → ℝ≥0), FamImpl R Z ∧ FamImpl R Z' ∧ W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z)) ∧
-      W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z')) ∧ W.K Z a = x ∧ W.K Z' a' = x' ∧
+      (b b' : Fin m → σ × Fin R.n → ℝ≥0), FamImpl R Z ∧ FamImpl R Z' ∧ W.IsClean 𝔭 (Set.range (W.K Z)) ∧
+      W.IsClean 𝔭 (Set.range (W.K Z')) ∧ W.K Z a = x ∧ W.K Z' a' = x' ∧
       (∀ l, W.K Z (b l) = W.K Z' (b' l)) ∧
       (∀ l, idealEqLog (W.K Z (b l)) ≤ N) ∧ Pairwise (fun l l' => matrixInProof (W.K Z (b l)) (W.K Z (b l')) = 0) ∧
       ∀ l, dist (W.ν 𝔭 (W.K Z (a + b l))) (W.ν 𝔭 (W.K Z' (a' + b' l))) ≤ e) :

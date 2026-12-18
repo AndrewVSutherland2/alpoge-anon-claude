@@ -18,7 +18,7 @@ theorem hcardCharZero : PointConditionCondition_2 := by
   have logHeightInProof_12 : SizeCalculus.ModelCondition G := hT.1
   obtain ⟨-, toSInProof, -, -, -, spanInProof_20, -, -, -, -, hInt, -⟩ := hT.1
   have hG : ValuationCondition G := hJImpl.1
-  obtain ⟨b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof, phiInProof_2, aclInProof, reindexFromBlocks, hMulEqMulLeMul_2, artinLSeriesFilter_4, valueEqZero_94, matrixInProof_154⟩ := normLeEval hJImpl g
+  obtain ⟨b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow, phiInProof, phiInProof_2, aclInProof, reindexFromBlocks, hMulEqMulLeMul_2, argumentInProof_173, valueEqZero_94, matrixInProof_154⟩ := normLeEval hJImpl g
   have monicInProof_33 : ∀ {a b : ℕ}, a ≤ b → G a ≤ G b := fun h => hG.1 h
   have mono : ∀ {a b : ℕ} {x : Ω}, a ≤ b → AlgOfSize a v x → AlgOfSize b v x :=
     fun hab h => GConditionCondition_2.exceptionalInProof h hab
@@ -156,7 +156,7 @@ theorem hcardCharZero : PointConditionCondition_2 := by
     · exact GConditionCondition_2.exceptionalInProof ⟨X (), X_ne_zero _, ValuationConditionPointCondition.boundedDegreeMvPolynomial (), by simp⟩ hOneBound_40
     · obtain ⟨t, ht, hx⟩ := Finset.mem_biUnion.1 hx
       obtain ⟨e, -, rfl⟩ := Finset.mem_image.1 hx
-      exact GConditionCondition_2.exceptionalInProof ((prodMulDistribHprod t (hCardEqHY t ht)).2 _) artinLSeriesFilter_4
+      exact GConditionCondition_2.exceptionalInProof ((prodMulDistribHprod t (hCardEqHY t ht)).2 _) argumentInProof_173
   · exact Finset.card_image_le.trans (hBoxEqBy_2.trans (le_trans (Nat.le_mul_of_pos_right _ hRangeEqOneLePow) (by omega)))
   · intro q hq
     obtain ⟨t, ht, rfl⟩ := Finset.mem_image.1 hq

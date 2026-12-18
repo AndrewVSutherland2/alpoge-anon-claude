@@ -72,7 +72,7 @@ theorem uniformPointsTop : C.ConductorGenConditionEffectiveData :=
   have existsCastSubmatrix := b.effectiveInProof rangeLeStar
   have ib := b.effectiveInProof_6 rangeLeStar
   have ge := UniformPoints.Top.uniformPointsGeneralPosition (UniformPoints.eraseEquivFin SmoothHypersurfaces.explicitBounds_15.logInProof_20)
-  ⟨rangeLeStar, e, nlImpl, l.conductor o e nlImpl (l.hMap_84 o e), l.shafarevichVarietiesIffRoot o e, l.genCondition o e, l.effectiveInProof_13 o e nlImpl,
+  ⟨rangeLeStar, e, nlImpl, l.conductor o e nlImpl (l.hMap_84 o e), l.local_jacobian_gen_iff_truncated o e, l.genCondition o e, l.effectiveInProof_13 o e nlImpl,
     l.effectiveInProof_12 o e (l.effectiveInProof_14 o e), l.effectiveInProof_14 o e, l.effectiveInProof_5 o e, l.effectiveInProof_10 o e, ib, existsCastSubmatrix, b.effectiveInProof_2 rangeLeStar, b.idealIdentity_8 rangeLeStar,
     b.effectiveInProof_11 rangeLeStar existsCastSubmatrix (b.effectiveInProof_2 rangeLeStar) (b.dualInProof_9 rangeLeStar) (b.hMap_118 rangeLeStar (b.hMap_153 rangeLeStar ib)) (b.hMap_138 rangeLeStar),
     valuationSubringMatrixCondition.injectiveMvPolynomial o uniformBoundsTop rangeLeStar.hMap_18, valuationSubringMatrixCondition.effectiveInProof_8 o uniformBoundsTop (valuationSubringMatrixCondition.aevalIdentityWittVector o) rangeLeStar.hMap_18,

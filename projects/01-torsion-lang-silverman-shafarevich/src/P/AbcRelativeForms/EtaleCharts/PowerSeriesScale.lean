@@ -1,5 +1,5 @@
 module
-public import P.AbcRelativeForms.EtaleCharts.AbcStatementTowerCondition
+public import P.AbcRelativeForms.EtaleCharts.SharpInequalityOfSteps
 public import P.EffectiveVojtaInequality.SizeArithmetic.PowLePowRightTotalDegreeNeg2
 
 @[expose] public section

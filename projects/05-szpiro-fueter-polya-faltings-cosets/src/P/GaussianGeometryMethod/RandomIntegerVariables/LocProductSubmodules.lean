@@ -54,7 +54,7 @@ theorem locSubmodule : SubmoduleSubgroupEquivCondition_9 := by
   rw [e]
   exact h.2
 
-theorem locProductSubmodules : SubmoduleLocCondition_6 := by
+theorem sized_of_prob_ne_le : SubmoduleLocCondition_6 := by
   intro σ _ Z Z' z π π' h l' hoff
   refine ⟨l', ?_⟩
   have := isProbabilityMeasureInProof_3 h.1

@@ -124,12 +124,12 @@ theorem fromColsBound_3 [DecidableEq ι] [DecidableEq κ] (ℓ : Nat.Primes) (s 
   unfold localImageDefectENNReal
   have hA := A.map_realize_le ℓ s X
   have hB := A.map_realize_le ℓ s X'
-  have htop : SubmoduleSystem.Sub.map (intMatrixCast ℚ s) (X ⊔ X') = rationalImage s X ⊔ rationalImage s X' := SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _
+  have htop : SubmoduleSystem.Sub.map (intMatrixCast ℚ s) (X ⊔ X') = rationalImage s X ⊔ rationalImage s X' := SubmoduleSystem.Sub.map_sup _ _ _
   have e₂ := (A.pl ℓ).T.rel_add (monoIdentity s ((A.realize ℓ).monotone.le_map_sup X X'))
     (A.map_realize_le ℓ s (X ⊔ X'))
   have e₃ := (A.pl ℓ).T.relBound_5 s (A.realize ℓ (X ⊔ X')) (A.realize ℓ X ⊔ A.realize ℓ X')
   rw [htop] at e₂
-  rw [SubmoduleSystem.Sub.subDirectSumSubmodules s (A.realize ℓ X)] at e₂ e₃
+  rw [SubmoduleSystem.Sub.map_sup s (A.realize ℓ X)] at e₂ e₃
   rw [htop]
   refine addBound_470 ((A.pl ℓ).T.relIdentity_5 hA hB)
     (((A.pl ℓ).T.rel_add (sup_le_sup hA hB) ((A.realize ℓ).monotone.le_map_sup _ _)).symm.trans e₂)

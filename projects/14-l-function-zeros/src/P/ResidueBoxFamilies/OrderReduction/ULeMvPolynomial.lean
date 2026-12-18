@@ -38,7 +38,7 @@ theorem uLeMvPolynomial_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natura
         (U - 20 * Real.log sc.T) (δ + ResidueFamilyEstimates.oneInProof sc 6) := by
   obtain ⟨hScIdentity_24, H₁⟩ := HsSTheory.uLeMvPolynomial hH
   obtain ⟨hPowBound_159, H₂⟩ := NEqSqrtTheory.qLePow hH 0
-  obtain ⟨hArtinLSeriesLog, H₃⟩ := NEqSqrtTheory.artinLSeriesGtOfApply 0
+  obtain ⟨hArtinLSeriesLog, H₃⟩ := NEqSqrtTheory.frameConditions_of_regime 0
   refine ⟨max hScIdentity_24 (max hPowBound_159 hArtinLSeriesLog), fun ce hce => ?_⟩
   obtain ⟨c₁, H₁'⟩ := H₁ ce (le_trans (le_max_left _ _) hce)
   obtain ⟨c₂, H₂'⟩ := H₂ ce (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) hce)

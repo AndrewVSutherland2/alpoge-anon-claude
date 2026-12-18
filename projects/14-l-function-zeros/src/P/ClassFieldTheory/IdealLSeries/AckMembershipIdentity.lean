@@ -8,7 +8,7 @@ namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 variable {K : Type*} [Field K] [NumberField K]
 
@@ -114,43 +114,43 @@ theorem finrankBound_17 (n : ℕ) :
   rw [hi]
   exact dvd_pow_self p hi0Impl
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
 namespace NumberFieldToFunIdealModulusData
 
 variable {K : Type*} [Field K] [NumberField K]
 
 theorem normBoundInProof_48 (c : NumberFieldToFunIdealModulusData K) (n : ℕ) :
-    ‖c.heightOneSpectrumIcc n‖ ≤ InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n := by
+    ‖c.heightOneSpectrumIcc n‖ ≤ DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n := by
   classical
-  unfold heightOneSpectrumIcc InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2
+  unfold heightOneSpectrumIcc DedekindZetaLogDeriv.heightOneSpectrumIcc_2
   rw [finsum_eq_sum_of_support_subset (fun v : HeightOneSpectrum (𝓞 K) => ∑ k ∈ Finset.Icc 1 n,
       if Ideal.absNorm v.asIdeal ^ k = n then
         c.toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) else 0)
-    (InfinitePlaceIsDedekindDomainTheory.supportInclusion_3
+    (DedekindZetaLogDeriv.supportInclusion_3
       (fun v k => c.toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ)) n),
     finsum_eq_sum_of_support_subset (fun v : HeightOneSpectrum (𝓞 K) => ∑ k ∈ Finset.Icc 1 n,
       if Ideal.absNorm v.asIdeal ^ k = n then Real.log (Ideal.absNorm v.asIdeal) else 0)
-    (InfinitePlaceIsDedekindDomainTheory.supportInclusion_3 (fun v _ => Real.log (Ideal.absNorm v.asIdeal)) n)]
+    (DedekindZetaLogDeriv.supportInclusion_3 (fun v _ => Real.log (Ideal.absNorm v.asIdeal)) n)]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun v _ =>
     (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => ?_))
-  have differentiableOnEqExp := InfinitePlaceIsDedekindDomainTheory.logNonneg_8 v
+  have differentiableOnEqExp := DedekindZetaLogDeriv.logNonneg_8 v
   split_ifs
   · rw [norm_mul, norm_pow, Complex.norm_of_nonneg differentiableOnEqExp]
     exact mul_le_of_le_one_left differentiableOnEqExp (pow_le_one₀ (norm_nonneg _) (c.norm_le_one _))
   · simp
 
-theorem ackMembershipIdentity_6 (n : ℕ) : (ackMembership K).heightOneSpectrumIcc n = InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n := by
+theorem ackMembershipIdentity_6 (n : ℕ) : (ackMembership K).heightOneSpectrumIcc n = DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n := by
   classical
-  unfold heightOneSpectrumIcc InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2
+  unfold heightOneSpectrumIcc DedekindZetaLogDeriv.heightOneSpectrumIcc_2
   rw [finsum_eq_sum_of_support_subset (fun v : HeightOneSpectrum (𝓞 K) => ∑ k ∈ Finset.Icc 1 n,
       if Ideal.absNorm v.asIdeal ^ k = n then
         (ackMembership K).toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ) else 0)
-    (InfinitePlaceIsDedekindDomainTheory.supportInclusion_3
+    (DedekindZetaLogDeriv.supportInclusion_3
       (fun v k => (ackMembership K).toFun v.asIdeal ^ k * (Real.log (Ideal.absNorm v.asIdeal) : ℂ)) n),
     finsum_eq_sum_of_support_subset (fun v : HeightOneSpectrum (𝓞 K) => ∑ k ∈ Finset.Icc 1 n,
       if Ideal.absNorm v.asIdeal ^ k = n then Real.log (Ideal.absNorm v.asIdeal) else 0)
-    (InfinitePlaceIsDedekindDomainTheory.supportInclusion_3 (fun v _ => Real.log (Ideal.absNorm v.asIdeal)) n)]
+    (DedekindZetaLogDeriv.supportInclusion_3 (fun v _ => Real.log (Ideal.absNorm v.asIdeal)) n)]
   rw [Complex.ofReal_sum]
   refine Finset.sum_congr rfl fun v _ => ?_
   rw [Complex.ofReal_sum]

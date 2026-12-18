@@ -7,7 +7,7 @@ import P.EffectiveVojtaInequality.SizeArithmetic.EraseFinsupp
 
 noncomputable section
 namespace Arithmetic.TowerFactorials
-open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftLangCondition
+open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace ArithmeticCondition_10
 

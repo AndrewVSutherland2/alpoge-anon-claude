@@ -20,9 +20,9 @@ theorem localResolutionDataNeZero (hH : GaloisPrimeEstimates.NeZeroMeasurableCon
       Antitone σ → (∀ j, σ j ≤ E.A) → (∀ j, r ≤ j → σ j = 0) →
       (∀ j < r, σ j - σ (j + 1) = 0 ∨ E.g.β / E.sc.T ≤ σ j - σ (j + 1)) → (∀ j, σ j - σ (j + 1) ≤ E.expInProof_12 (E.intermediateFieldAlgebraicClosure - E.m₁)) → i + E.m₁ < E.intermediateFieldAlgebraicClosure → f ≤ r →
       IntegralIdentityLogCondition E.w E.sc m q → E.TopCondition m (2 * r) q → (q : ℝ) * E.Υ ≤ Real.exp (E.Z ^ 2) → IsUniformLocal X →
-      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ i f)) q X) (E.S.isUnitIffEval (E.icoInProof σ r X)) -
-          (Real.sqrt E.N₁)⁻¹ * radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ i f)) q X) * radius (E.icoInProof σ r X) - E.g.β * (E.Z ^ k)⁻¹ ≤
-        E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ i f)) q X)
+      E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ i f)) q X) (E.S.isUnitIffEval (E.icoInProof σ r X)) -
+          (Real.sqrt E.N₁)⁻¹ * radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ i f)) q X) * radius (E.icoInProof σ r X) - E.g.β * (E.Z ^ k)⁻¹ ≤
+        E.S.b (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ i f)) q X)
           (E.S.isUnitIffEval (E.A • E.ℛ.fractionRingAlgebraMap (E.coneAckMembershipNe (E.toNNRealInProof_13 σ r (E.logInProof_8 (τ, i)))) q X)) := by
   intro k
   obtain ⟨c, hc⟩ := icoBound_2 hH k

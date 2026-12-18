@@ -48,7 +48,7 @@ theorem iffAevalIdentitySmulMemIff (l1 : ComplexStructureFacts) (p : FamIsAlgClo
 
 theorem addIdentity_741 {R : Type} [Field R] [CharZero R] (M : Matrix (Fin n) (Fin n) R) :
     ∃ Φ : matrixSymplecticGroup g R →ₗ[R] matrixSymplecticGroup g R, ∀ x w, Φ (continuousLinearMapProj_2 R c x + lowOnePoint R c w) = continuousLinearMapProj_2 R c (M *ᵥ x) + lowOnePoint R c w := by
-  obtain ⟨π, hπ⟩ := productSubmodulesEqProd_2 (R := R) c h₀
+  obtain ⟨π, hπ⟩ := exists_linear_left_inverse_mod_range (R := R) c h₀
   refine ⟨LinearMap.id + continuousLinearMapProj_2 R c ∘ₗ (M - 1).mulVecLin ∘ₗ π, fun x w => ?_⟩
   rw [LinearMap.add_apply, LinearMap.id_apply, LinearMap.comp_apply, LinearMap.comp_apply, hπ, mulVecLin_apply,
     sub_mulVec, one_mulVec, map_sub]

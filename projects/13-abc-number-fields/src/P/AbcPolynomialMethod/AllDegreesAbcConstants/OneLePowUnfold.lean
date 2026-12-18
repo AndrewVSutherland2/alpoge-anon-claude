@@ -6,7 +6,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ToFunSupportMonomial
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 varWeight traceEqMul inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 arithmeticInProof_15)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 varWeight traceEqMul inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 arithmeticInProof_15)
 
 namespace ArithmeticAllDegreesFormCondition_13
 
@@ -43,7 +43,7 @@ end
 
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
-open Arithmetic.E.ConstantHAbcStatementCondition (mvPolynomialSupport varWeight traceEqMul subgroupInProof_14 inrAevalIff_2 arithmeticInProof_15 arithmeticInProof_29 mvPolynomialSupport_3 mvPolynomialSupport_2)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (mvPolynomialSupport varWeight traceEqMul subgroupInProof_14 inrAevalIff_2 arithmeticInProof_15 arithmeticInProof_29 mvPolynomialSupport_3 mvPolynomialSupport_2)
 
 private theorem powIdentity_204 (n k : ℕ) : (mvPolynomialSupport n k : ℝ) = 4 * ((n : ℝ) + 1) * (k : ℝ) ^ 2 := by
   unfold mvPolynomialSupport
@@ -166,7 +166,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul inlSubgroup inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 PrimeSubmoduleCondition PrimeRestrictSupportCondition arithmeticInProof_15 arithmeticInProof_29 inrInl_9 nullBound)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul inlSubgroup inrAevalIff_2 inlInr_3 supportMonomial_2 aevalIdentityInl_3 PrimeSubmoduleCondition PrimeRestrictSupportCondition arithmeticInProof_15 arithmeticInProof_29 inrInl_9 nullBound)
 
 section Degrees
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {L : Type} {dep : L → ℕ}
@@ -268,15 +268,15 @@ theorem powNeZeroCastNeZero : ArithmeticAllDegreesFormCondition_52 := by
       ((law 0 0 _ 0).2.2.2.2.2.2.2.1 _).2 fun a ha => le_of_eq
         ((law _ 0 (Φ P) 0).2.2.2.2.1 (((law 0 0 _ 0).2.2.2.2.2.2.2.1 _).1 wt) ha)
     have h3 := (law (p ^ (n - 1) * arithmeticInProof_15 n k γ i) 0 (Φ P) 0).2.2.2.2.2.2.1 0 (phi P).2.1
-    have t0 : 0 ≤ Arithmetic.E.ConstantHAbcStatementCondition.subgroupInProof_14 n k := by unfold Arithmetic.E.ConstantHAbcStatementCondition.subgroupInProof_14 Arithmetic.E.ConstantHAbcStatementCondition.mvPolynomialSupport_3; positivity
+    have t0 : 0 ≤ Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.subgroupInProof_14 n k := by unfold Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.subgroupInProof_14 Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.mvPolynomialSupport_3; positivity
     refine depBound_3 (by linarith) (pMemDep_4 (y := ∑ l, |mvPolynomialInProof_70 (s := s) n k τ u l|) t0
       (Finset.sum_nonneg fun _ _ => abs_nonneg _) (fun l => ?_) h2 h3)
     have h4 := (le_abs_self _).trans (Finset.single_le_sum (f := fun l => |mvPolynomialInProof_70 (s := s) n k τ u l|)
       (fun _ _ => abs_nonneg _) (Finset.mem_univ l))
     rcases l with l | l | l
-    · exact le_of_eq (by simp only [mvPolynomialInProof_70, inlSubgroup, inlInr_3, Arithmetic.E.ConstantHAbcStatementCondition.algebraicIndependent_2]; ring)
-    · exact le_of_eq (by simp only [mvPolynomialInProof_70, inlSubgroup, inlInr_3, Arithmetic.E.ConstantHAbcStatementCondition.algebraicIndependent_2]; ring)
-    · simpa only [inlInr_3, Arithmetic.E.ConstantHAbcStatementCondition.algebraicIndependent_2, mul_zero, mul_one, zero_add] using h4
+    · exact le_of_eq (by simp only [mvPolynomialInProof_70, inlSubgroup, inlInr_3, Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.algebraicIndependent_2]; ring)
+    · exact le_of_eq (by simp only [mvPolynomialInProof_70, inlSubgroup, inlInr_3, Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.algebraicIndependent_2]; ring)
+    · simpa only [inlInr_3, Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.algebraicIndependent_2, mul_zero, mul_one, zero_add] using h4
   obtain ⟨S, hS⟩ : ∃ S, S = Submodule.span _ {subfieldInProof_41 p n (arithmeticAllDegreesForm_6 (ι := ι) s) g i f} ⊔
     submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) ⊔ null p
         (ResidueGeometry.PrimeFieldClosure p) n (traceEqMul k)
@@ -333,7 +333,7 @@ theorem powNeZeroCastNeZero : ArithmeticAllDegreesFormCondition_52 := by
   rw [hZImpl, e] at factorialBound
   obtain ⟨α, β, γ', hα, hβ, hγ', honeImpl⟩ := (finsuppSingle_6 ⟨i, hi⟩).2 a (g i)
   have toFunFinsupp : subfieldInProof_41 p n (arithmeticAllDegreesForm_6 (ι := ι) s) g i f = grpOver p _ _ (X (inrInProof ⟨i, hi⟩ () 0)) ^ g i := by
-    simp only [subfieldInProof_41, arithmeticAllDegreesForm_6, Arithmetic.E.ConstantHAbcStatementCondition.inrAevalIff, hi, dite_true]
+    simp only [subfieldInProof_41, arithmeticAllDegreesForm_6, Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.inrAevalIff, hi, dite_true]
   rw [← toFunFinsupp] at honeImpl
   have hb := (finsuppSingle_6 ⟨i, hi⟩).1
   generalize supportMonomial_2 p (ResidueGeometry.PrimeFieldClosure p) n k hn τ (arithmeticInProof_15 n k γ i) (Φ P) = T at factorialBound derivationSubmodule ⊢
@@ -356,7 +356,7 @@ end
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 inrInProof aevalIff_5 traceEqMul subfieldInProof_16 mvPolynomialInProof_53 inrInl_9 haveICharP_3 finsuppEqOne_2)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 inrInProof aevalIff_5 traceEqMul subfieldInProof_16 mvPolynomialInProof_53 inrInl_9 haveICharP_3 finsuppEqOne_2)
 
 private theorem coeffMemAdd {σ ι : Type} (p : ℕ) [Fact p.Prime] (K : Type) [Field K]
     (m k' : ℕ)

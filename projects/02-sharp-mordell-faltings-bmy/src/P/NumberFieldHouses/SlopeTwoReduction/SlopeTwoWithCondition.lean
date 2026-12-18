@@ -63,16 +63,16 @@ def NumberFieldHeightOneSpectrum_6 : Prop := ∀ (F : Type) [Field F] [NumberFie
   ∑ v ∈ S, multiplicityAsIdeal v * eNNRealLeMetric v ≤ finrank ℚ F * cfInProof F
 
 def existsSubalgebraAlgebraicIndependent (r : ℕ) : ℕ := 10 ^ 5 * r
-def numberFieldAbcStatement (r : ℕ) : ℕ := (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 6
+def complexityBound (r : ℕ) : ℕ := (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 6
 def SubmonoidCondition_3 : Prop := ∀ (F : Type) [Field F] [NumberField F] (x : F) (θ : ℝ) (a b : 𝓞 F) (r : ℕ), 10 ≤ r →
   ElimInrCondition x θ a b → θ ≤ 500 * AbcStatement.ht x → 40 * r ^ 2 ≤ AbcStatement.ht x →
   AbcStatement.logarithmicRadical x + (1 + 2 / r) * cfInProof F ≤ (1 / 2 - 4 / r) * AbcStatement.ht x →
-  ∃ c : UniformlyEncardCondition F 2 (numberFieldAbcStatement r) (IhCases r) (FrameTopSideSideData r) (FrameTopSideSideData r) (Fin 6 → Fin (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1)),
-    c.θ = θ ∧ (∀ i, c.z (.inl i) = ![a, b] i ∧ c.w (.inl i) = 1) ∧ ∀ (p : ℕ) [Fact p.Prime], numberFieldAbcStatement r < p →
+  ∃ c : UniformlyEncardCondition F 2 (complexityBound r) (IhCases r) (FrameTopSideSideData r) (FrameTopSideSideData r) (Fin 6 → Fin (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1)),
+    c.θ = θ ∧ (∀ i, c.z (.inl i) = ![a, b] i ∧ c.w (.inl i) = 1) ∧ ∀ (p : ℕ) [Fact p.Prime], complexityBound r < p →
       ∀ (B A : Fin 3 → MvPolynomial (Fin 2) (ArithmeticProofFramework.ResidueGeometry.PrimeFieldClosure p)) (P : ExpSymSubmoduleValuationSubringData p 2 (IhCases r)), (∀ v, EtaleCoordinatesCondition_8 (B v) (A v)) →
       (∀ f : FrameTopSideSideData r, natDegreeLtDerivative (B f.fieldIdentity) (A f.fieldIdentity) (symbol p 2 f.computableGt) (symbol p 2 f.snd) = P) → c.ClassesCondition p (P ^ existsSubalgebraAlgebraicIndependent r)
 def cellInProof (t : ℕ) : ℕ := 30 * (t + 1)
-def cellInProof_3 (C : ℕ → ℕ → ℕ) (t : ℕ) : ℕ := C (numberFieldAbcStatement (cellInProof t)) (numberFieldAbcStatement (cellInProof t)) + 40 * cellInProof t ^ 2
+def cellInProof_3 (C : ℕ → ℕ → ℕ) (t : ℕ) : ℕ := C (complexityBound (cellInProof t)) (complexityBound (cellInProof t)) + 40 * cellInProof t ^ 2
 
 def ArithmeticCondition_30 : Prop := NumberFieldFractionalIdealCondition → MvPolynomialNatDegreeCondition_2
 def SubmonoidConditionCondition_2 : Prop := NumberFieldFractionalIdealCondition_2 → NumberFieldIdealCondition

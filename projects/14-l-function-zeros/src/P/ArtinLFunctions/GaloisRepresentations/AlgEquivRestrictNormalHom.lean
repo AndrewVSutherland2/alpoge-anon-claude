@@ -5,7 +5,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.ValuePos
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField IsDedekindDomain
 
@@ -44,4 +44,4 @@ theorem algEquivRestrictNormalHom {M : Type} [Field M] [NumberField M] [Algebra 
   rw [mul_comm (hB.toFinset.card : ℂ)]
   exact mul_div_mul_left _ _ (Nat.cast_ne_zero.2 hc.ne' : (c : ℂ) ≠ 0)
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

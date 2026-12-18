@@ -31,7 +31,7 @@ private theorem filterCondition_9 {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.Count
 private theorem filterConditionGtFin_4 {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.Countable) :
     R.FilterCondition fun P => S.valuationLePow_3.RangeValuationSubringCondition (.fin P) 𝔖 := by
   have hm : ∀ m : ℕ, R.FilterCondition fun P => ∀ z : Fin m → ℕ → ℝ, (∀ α, z α ∈ 𝔖) → (∀ α, R.FilterLogCondition (z α)) →
-      ∃ Z, R.LocMeasureCondition_2 Z z ∧ S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.valuationLePow_3.K Z)) :=
+      ∃ Z, R.LocMeasureCondition_2 Z z ∧ S.valuationLePow_3.IsClean (.fin P) (Set.range (S.valuationLePow_3.K Z)) :=
     fun m => filterCondition_9 count m fun Z _ hZImpl =>
       DivAtTopTendstoConstNhdsTheory.filterConditionGtFin_2 (S := S) (ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl)
   refine ((UltrafilterFilterAtTopUniformOnData.FilterCondition.all hm).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P hP => ?_
@@ -47,10 +47,10 @@ private theorem filterConditionGtFin_4 {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.
 private theorem filterLeExp {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.Countable) :
     R.FilterCondition fun P => ∀ (Z : Fin 2 → submoduleProjectiveVarieties) z, R.LocMeasureCondition_2 Z z → (∀ α, z α ∈ 𝔖) →
       (∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i)) →
-      S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])) := by
+      S.valuationLePow_3.IsClean (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])) := by
   have h2 := filterCondition_9 count 2 (Q := fun Z z P =>
       (∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i)) →
-      S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])))
+      S.valuationLePow_3.IsClean (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])))
     fun Z z hZImpl => UltrafilterFilterAtTopUniformOnData.FilterCondition.instMaxInProof fun hz => DivAtTopTendstoConstNhdsTheory.filterConditionGtFin_2 (S := S) (ConeActMulActionDepthData.famInProof_22 hZImpl hz)
   refine (h2.depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P hP Z z hZImpl hz hJImpl => ?_
   obtain ⟨Z₀, dependsOnInProof_13, hc⟩ := hP.1 z hz hZImpl.2.1

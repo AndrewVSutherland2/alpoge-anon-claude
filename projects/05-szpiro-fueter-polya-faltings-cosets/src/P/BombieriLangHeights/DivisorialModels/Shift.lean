@@ -6,7 +6,7 @@ import P.BombieriLangHeights.DivisorialModels.AlgOfSizeMatrixDet
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LiftLangCondition_3
+namespace Arithmetic.CompleteVarieties.PlaceMinorLogJacobianBound
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting Variety
 open MvPolynomial
 
@@ -118,4 +118,4 @@ theorem sqrtBound {G G' : ℕ → ℕ} {g : ℕ} {P : Pair} {T : Fin P.n → Fin
     rw [← Function.iterate_add_apply] at h
     exact algOfSize_4 (hlift le_rfl (by norm_num)) h
 
-end Arithmetic.CompleteVarieties.LiftLangCondition_3
+end Arithmetic.CompleteVarieties.PlaceMinorLogJacobianBound

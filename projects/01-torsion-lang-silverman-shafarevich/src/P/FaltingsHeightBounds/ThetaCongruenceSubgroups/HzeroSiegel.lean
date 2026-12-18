@@ -323,7 +323,7 @@ private lemma isLtEqExp_3 {g k : ℕ} (hk : 0 < k)
   simp only [expInProof_139, h]
   congr 3 <;> simp [isLtInProof_4]
 
-public theorem hzeroSiegel : MatrixSiegelCondition_125 := by
+public theorem exists_thetaConst_ne_zero : ExistsThetaConstNeZero := by
   intro g M hM hM0Impl τ hτ
   obtain ⟨k, rfl⟩ := hM
   have hk : 0 < k := by omega

@@ -1,8 +1,8 @@
 module
 public import P.FaltingsHeightBounds.SmoothModels.SmoothModel
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition2
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullHeightStatement
 public import P.FaltingsHeightBounds.ThetaAffineCharts.SubalgebraSubalgebraRangeCondition
-public import P.FaltingsHeightBounds.ThetaAffineCharts.CoordBlowupChartRing
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaNotIdenticallyZero
 
 @[expose] public section
 
@@ -114,7 +114,7 @@ def NumberFieldTopFormModelCondition : Prop := ∀ (g : ℕ) (K L E E' : Type) [
 
 def ArithmeticAbelianHeightsCondition_209 : Prop := IntermediateFieldAlgebraicClosure_2 (fun _ _ _ => 0) fun _ _ _ _ m _ => EventuallySmoothMultipliersCondition m
 
-def MatrixSiegelCondition_75 (M₀ : ℕ → ℕ) (C : ℕ → ℕ → ℝ) : Prop := ∀ g : ℕ, 0 < M₀ g ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ g ∣ M →
+def ThetaModelDegreeBelowThetaNullHeight (M₀ : ℕ → ℕ) (C : ℕ → ℕ → ℝ) : Prop := ∀ g : ℕ, 0 < M₀ g ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ g ∣ M →
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ)
     (y : CharZeroDerivationRankGermData g M → L), ArithmeticAbelianHeightsCondition i (expInProof M τ) y → (∃ ζ : L, IsPrimitiveRoot ζ (M ^ 2)) →
     IdealMvPolynomialCondition_10 L i τ M → ∀ (F : Type) [Field F] [Algebra L F]
@@ -137,15 +137,15 @@ def LogConditionCondition : Prop := NumberFieldHeightOneSpectrum_8 → NumberFie
 def LogConditionCondition_3 : Prop := CharZeroPrimeCondition → NumberFieldHeightOneSpectrum_114 → PadicValNatCondition_10
 def LogConditionCondition_5 : Prop := NumberFieldHeightOneSpectrum_9 → NumberFieldHeightOneSpectrum_10 → NumberFieldTopFormModelCondition_4 → NumberFieldHeightOneSpectrum_8 → NumberFieldSubalgebraCondition_2 →
   PadicValNatCondition_2 → PadicValNatCondition_10 → NumberFieldMvPolynomialCondition_4
-def LogCondition_22 : Prop := MatrixSiegelCondition_95 → MatrixSiegelCondition_58 → IntermediateFieldAlgebraicClosure_3 → IntermediateFieldAlgebraicClosure_4 →
+def LogCondition_22 : Prop := ExistsChartInValuationSubring → TopFormInChartSpanOfWedges → IntermediateFieldAlgebraicClosure_3 → IntermediateFieldAlgebraicClosure_4 →
   NumberFieldIsCompositumCondition → NumberFieldTopFormModelCondition → ArithmeticAbelianHeightsCondition_209
 def LogSqrtCondition : Prop := NumberFieldMvPolynomialCondition_4 → NumberFieldTopFormModelCondition_2 → NumberFieldTopFormModelCondition →
   ∀ (L R : ℕ → ℕ) (N δ : ℕ → ℕ → ℕ) (b : ℕ → ℕ → ℝ), ArithmeticAbelianHeightsCondition_43 L N δ b → (∀ g, 0 < R g) →
-    (∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → MatrixSiegelCondition_14 g M hM) → MatrixSiegelCondition_75 (fun g => L g * R g)
+    (∀ (g M : ℕ) (hM : 0 < M), R g ∣ M → BaseAlgClosedInThetaField g M hM) → ThetaModelDegreeBelowThetaNullHeight (fun g => L g * R g)
       fun g M => Real.log (N g M * (δ g M)! ^ (6 * g) : ℕ) - Real.log ((2 * Real.pi) ^ g * Real.sqrt (b g M))
 def FactorialConditionRootAckCondition : Prop := NumberFieldTopFormModelCondition → ArithmeticAbelianHeightsCondition_209 → FactorialCondition_4 → IntermediateFieldAlgebraicClosure_4 →
   NumberFieldIsCompositumCondition → LogFactorialCondition → IntermediateFieldAlgebraicClosure_5 →
-  ∀ M₁ M₂ C₁ (C₂ : ℕ → ℕ → ℕ), ThetaNullHeight.MatrixSiegelCondition_20 M₁ C₁ → (MatrixSiegelCondition_75 M₂ fun g M => C₂ g M) →
+  ∀ M₁ M₂ C₁ (C₂ : ℕ → ℕ → ℕ), ThetaNullHeight.HalfDimBoundWith M₁ C₁ → (ThetaModelDegreeBelowThetaNullHeight M₂ fun g M => C₂ g M) →
     EventuallyFunctionFieldCondition (rootAck M₁ M₂ C₁ C₂)
 def ArithmeticAbelianHeightsCondition_200 : Prop := IsNeronIsProperCondition → ∀ C, EventuallyFunctionFieldCondition C → NumberFieldAbelianVarietyCondition_7 C
 def ArithmeticAbelianHeightsCondition_12 : Prop := NumberFieldSubalgebraCondition_2 → NumberFieldTopFormModelCondition_3 → NumberFieldTopFormModelCondition_8 → NumberFieldTopFormModelCondition_5

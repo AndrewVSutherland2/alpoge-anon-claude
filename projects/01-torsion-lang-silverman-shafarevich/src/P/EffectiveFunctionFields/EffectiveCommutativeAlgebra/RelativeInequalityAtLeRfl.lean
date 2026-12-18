@@ -99,7 +99,7 @@ private theorem powLeMax_14 (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x ^ y �
 
 end CoeffCondition
 
-theorem relativeInequalityAtLeRfl : LiftEtaleCoordinatesCondition_5 := by
+theorem relationIdeal_bounded_generators : LiftEtaleCoordinatesCondition_5 := by
   intro G G' hL hgateInProof coeApply E g ι _ w hw
   classical
   obtain ⟨hLead_2, htraceInProof, -⟩ := hgateInProof

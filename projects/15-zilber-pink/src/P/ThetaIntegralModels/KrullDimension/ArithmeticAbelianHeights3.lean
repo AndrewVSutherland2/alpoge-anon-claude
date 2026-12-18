@@ -147,7 +147,7 @@ private theorem framePolynomial_2 {M : ℕ} {s : Finset (subalgebraOpens g)}
     simp only [Nat.mul_le_mul_left d hinImpl, ↓reduceIte]
     rfl
 
-theorem framePolynomial {g M : ℕ} (hfin : SubalgebraOpensSubmoduleCondition g M) : MatrixSiegelCondition_82 g M := by
+theorem framePolynomial {g M : ℕ} (hfin : SubalgebraOpensSubmoduleCondition g M) : FrameDetsDefinedOverExtension g M := by
   obtain ⟨s, hs⟩ := hfin
   exact SubringCarrier.toRingHomEval fun f => framePolynomial_2 hs f
 

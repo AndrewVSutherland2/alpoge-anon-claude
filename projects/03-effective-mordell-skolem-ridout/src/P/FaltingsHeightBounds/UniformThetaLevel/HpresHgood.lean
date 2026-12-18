@@ -166,7 +166,7 @@ private lemma evalIdentity_71 {d : ℕ} (𝒢 : CoordMvPolynomialSepEqnData (Cha
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p i hp => simp only [map_mul, hp, aeval_X, eval_X, CoordMvPolynomialSepEqnData.imLmEqReLm]
 
-private lemma matrixElimDistinct (hAn : MatrixSiegelCondition) (hNZ : MatrixSiegelCondition_37)
+private lemma matrixElimDistinct (hAn : ThetaEntireInZ) (hNZ : ThetaFunctionNeZero)
     (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     (I : Option (Fin g) → CharZeroDerivationRankGermData g M) {z : Fin g → ℂ} (hz : matrixElim M τ z I ≠ 0) :
     ∃ z₀, matrixElim M τ z₀ I ≠ 0 ∧ expInProof_2 M τ z₀ (I none) ≠ 0 := by
@@ -208,10 +208,10 @@ private lemma polynomialEqZero_17 (I : Option (Fin g) → CharZeroDerivationRank
           0)
     (x : CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M → ℂ) :
     ((Polynomial.X * q.map (MvPolynomial.map (algebraMap ℚ ℂ))).map (eval x)).eval
-      (matrixSiegel_3 M I x) = 0 := by
+      (imageFrameDet M I x) = 0 := by
   rw [Polynomial.map_mul, Polynomial.map_X, Polynomial.eval_mul, Polynomial.eval_X,
     Polynomial.map_map, Polynomial.eval_map]
-  unfold matrixSiegel_3
+  unfold imageFrameDet
   split_ifs with h
   · obtain ⟨hτ, hx⟩ := h.choose_spec
     by_cases hs : h.choose.2.2.1 = 0
@@ -226,18 +226,18 @@ private lemma polynomialEqZero_17 (I : Option (Fin g) → CharZeroDerivationRank
     simpa using key
   · simp
 
-private lemma matrixSiegelEqMatrixElim (I : Option (Fin g) → CharZeroDerivationRankGermData g M)
+private lemma imageFrameDet_apply (I : Option (Fin g) → CharZeroDerivationRankGermData g M)
     (hS : ∀ (I : Option (Fin g) → CharZeroDerivationRankGermData g M) (τ₁ τ₂ : Matrix (Fin g) (Fin g) ℂ)
       (z₁ z₂ : Fin g → ℂ) (s₁ t₁ s₂ t₂ : ℂ), SiegelImpl τ₁ → SiegelImpl τ₂ →
       elimInProof_13 M τ₁ z₁ s₁ t₁ = elimInProof_13 M τ₂ z₂ s₂ t₂ →
       s₁ ^ 2 * t₁ ^ (g + 1) * matrixElim M τ₁ z₁ I = s₂ ^ 2 * t₂ ^ (g + 1) * matrixElim M τ₂ z₂ I)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) (z : Fin g → ℂ) (s t : ℂ) :
-    matrixSiegel_3 M I (elimInProof_13 M τ z s t) =
+    imageFrameDet M I (elimInProof_13 M τ z s t) =
       s ^ 2 * t ^ (g + 1) * (matrixElim M τ z I / (2 * Real.pi * Complex.I) ^ g) := by
   have hex : ∃ p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) × ℂ × ℂ,
       SiegelImpl p.1 ∧ elimInProof_13 M τ z s t = elimInProof_13 M p.1 p.2.1 p.2.2.1 p.2.2.2 :=
     ⟨(τ, z, s, t), hτ, rfl⟩
-  unfold matrixSiegel_3
+  unfold imageFrameDet
   rw [dite_eq_left hex]
   have h := hS I _ _ _ _ _ _ _ _ hex.choose_spec.1 hτ hex.choose_spec.2.symm
   rw [← mul_div_assoc, ← mul_div_assoc, h]
@@ -252,29 +252,29 @@ theorem hpresHgood : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition_165 
     Polynomial.monic_X.mul (hqm.map _)
   have oneLeExpExp : ∀ x ∈ zeroLocus ℂ (idealMvPolynomial_10 g M), eval (𝒢.imLmEqReLm x) 𝒢.metricStrictBound ≠ 0 →
       ((Polynomial.X * q.map (MvPolynomial.map (algebraMap ℚ ℂ))).map (eval x)).eval
-        (matrixSiegel_3 M I x) = 0 :=
+        (imageFrameDet M I x) = 0 :=
     fun x _ _ => polynomialEqZero_17 I q hq x
   have hSLeSubmoduleCompletion : {x | x ∈ zeroLocus ℂ (idealMvPolynomial_10 g M) ∧ eval (𝒢.imLmEqReLm x) 𝒢.metricStrictBound ≠ 0} ⊆
       zeroLocusEval_2 g M := fun x hx => hgood x hx.1 (hpres.2.2.2.2.2.2.1 x hx.1 hx.2).1
-  have hwc : ContinuousOn (matrixSiegel_3 M I) (zeroLocusEval_2 g M) := hC I
+  have hwc : ContinuousOn (imageFrameDet M I) (zeroLocusEval_2 g M) := hC I
   obtain ⟨A, B, castInProof_95, hAB⟩ :=
-    hpresInProof_2 _ _ h ddImpl 𝒢 hP hpres _ (matrixSiegel_3 M I) hPolynomialIdentity_10 oneLeExpExp (hwc.mono hSLeSubmoduleCompletion)
+    hpresInProof_2 _ _ h ddImpl 𝒢 hP hpres _ (imageFrameDet M I) hPolynomialIdentity_10 oneLeExpExp (hwc.mono hSLeSubmoduleCompletion)
   obtain ⟨A', k, hA'⟩ :=
-    hDD _ _ h ddImpl 𝒢 hP hpres _ (matrixSiegel_3 M I) A B hPolynomialIdentity_10 oneLeExpExp castInProof_95 hAB
+    hDD _ _ h ddImpl 𝒢 hP hpres _ (imageFrameDet M I) A B hPolynomialIdentity_10 oneLeExpExp castInProof_95 hAB
   have fIdentity : ∀ x ∈ zeroLocusEval_2 g M,
-      eval (𝒢.imLmEqReLm x) 𝒢.metricStrictBound ^ k * matrixSiegel_3 M I x = eval x A' := by
+      eval (𝒢.imLmEqReLm x) 𝒢.metricStrictBound ^ k * imageFrameDet M I x = eval x A' := by
     intro x hx
     have hcoords : Continuous fun y : CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M → ℂ =>
         eval (𝒢.imLmEqReLm y) 𝒢.metricStrictBound :=
       (continuous_eval 𝒢.metricStrictBound).comp (continuous_pi fun j => continuous_eval (𝒢.coord j))
-    have hFc : ContinuousOn (fun y => eval (𝒢.imLmEqReLm y) 𝒢.metricStrictBound ^ k * matrixSiegel_3 M I y -
+    have hFc : ContinuousOn (fun y => eval (𝒢.imLmEqReLm y) 𝒢.metricStrictBound ^ k * imageFrameDet M I y -
         eval y A') (zeroLocusEval_2 g M) :=
       ((hcoords.pow k).continuousOn.mul hwc).sub (continuous_eval A').continuousOn
     have hZeroLocusDistinct : {y | y ∈ zeroLocus ℂ (idealMvPolynomial_10 g M) ∧ eval (𝒢.imLmEqReLm y) 𝒢.metricStrictBound ≠ 0 ∧
         eval y B ≠ 0} ⊆ zeroLocusEval_2 g M := fun y hy => hSLeSubmoduleCompletion ⟨hy.1, hy.2.1⟩
     have hclImpl := hEvenInProof_4 _ _ h ddImpl 𝒢 B hP hpres castInProof_95 hx.1
     have hmem := ((hFc x hx).mono hZeroLocusDistinct).mem_closure_image hclImpl
-    have hsub : (fun y => eval (𝒢.imLmEqReLm y) 𝒢.metricStrictBound ^ k * matrixSiegel_3 M I y - eval y A') ''
+    have hsub : (fun y => eval (𝒢.imLmEqReLm y) 𝒢.metricStrictBound ^ k * imageFrameDet M I y - eval y A') ''
         {y | y ∈ zeroLocus ℂ (idealMvPolynomial_10 g M) ∧ eval (𝒢.imLmEqReLm y) 𝒢.metricStrictBound ≠ 0 ∧
           eval y B ≠ 0} ⊆ {0} := by
       rintro _ ⟨y, hy, rfl⟩
@@ -303,7 +303,7 @@ theorem hpresHgood : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition_165 
         simpa [elimInProof_13, expInProof_4, h0] using hχ c hc
       · simp [elimInProof_13, h1, hθ]
     have he := fIdentity _ hxg
-    rw [matrixSiegelEqMatrixElim I hS hτ'] at he
+    rw [imageFrameDet_apply I hS hτ'] at he
     rw [hAevalEqErase, ← he]
     have hpi : (2 * (Real.pi : ℂ) * Complex.I) ^ g ≠ 0 := by
       apply pow_ne_zero

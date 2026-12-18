@@ -131,7 +131,7 @@ theorem aevalEqPolynomial (id : ContainsSpecialLinearCardCondition) (rtImpl : Su
         ∑ l, V a l * eval (Sum.elim w.1.1 w.1.2) (pderiv l Q.1) = 0) ∧ (∀ a b, V a (.inr (.inl b)) = (1 : Matrix _ _ ℂ) a b) ∧
       w.2 = (of fun a b => V a (.inr (.inr b))).det ^ T.k) 98 ⟨fun a l => e (D a (c l)), matrixInProof_26, t1, ?_⟩
     ((Set.countable_singleton ((of fun a b => e (D a (c (.inr (.inr b))))).det ^ T.k)).mono ?_))
-  · rw [subgroupInProof.integralIdentity, subgroupInProof.integralIdentity, hN, mul_div_mul_left _ _ ((map_ne_zero_iff _ injectiveInProof_4).2 T.hNeInProof_2.1), ← map_div₀, mul_div_mul_left _ _ T.h.ne_zero,
+  · rw [subgroupInProof.integralIdentity, subgroupInProof.integralIdentity, hN, mul_div_mul_left _ _ ((map_ne_zero_iff _ injectiveInProof_4).2 T.nu_ne_zero_and_weight_one.1), ← map_div₀, mul_div_mul_left _ _ T.h.ne_zero,
       ← div_pow, div_eq_inv_mul, ← Ring.inverse_eq_inv, ← det_nonsing_inv, ← det_mul, map_pow, map_pow, RingHom.map_det, RingHom.map_det]
     exact congrArg (·.det ^ _) (Matrix.ext fun a b => congrArg e (d2 a (t' b)).symm)
   · rintro _ ⟨V, v1, v2, rfl⟩

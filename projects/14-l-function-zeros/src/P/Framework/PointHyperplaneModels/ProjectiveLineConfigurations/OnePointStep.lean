@@ -51,11 +51,11 @@ theorem submonoidEndComapBound : L2Filtration.PairingsCancelOnSteps c.z c.z' (ξ
 theorem submonoidEndAevalIffEq (hz : c.z = 0) : ξ.subInProof_12 j s c = ξ.ringHomBound s :=
   L2Filtration.ext (funext fun _ => (submonoidEnd_2.submonoidEnd_14 j s c).aevalIff hz _)
 theorem smulIdentity_10 : ξ.subInProof_12 (j + 1) s (c.smul Λ.q) = ξ.subInProof_12 j s c :=
-  L2Filtration.ext (funext fun _ => (submonoidEnd_2.submonoidEnd_14 _ s _).isomorphicImpl (submonoidEnd_2.submonoidEnd_14 j s c).succImpl _)
+  L2Filtration.ext (funext fun _ => (submonoidEnd_2.submonoidEnd_14 _ s _).unique (submonoidEnd_2.submonoidEnd_14 j s c).succImpl _)
 theorem submonoidEndIsomorphicEq (c' : TopIntSmulSubData M) (m : ℤ) (hz : c'.z = c.z.shift m)
     (hz' : c'.z' = c.z'.shift (-m)) :
     ξ.subInProof_12 j s c' = ξ.subInProof_12 j s c :=
-  L2Filtration.ext (funext fun _ => (submonoidEnd_2.submonoidEnd_14 j s c').isomorphicImpl ((submonoidEnd_2.submonoidEnd_14 j s c).congr m hz hz') _)
+  L2Filtration.ext (funext fun _ => (submonoidEnd_2.submonoidEnd_14 j s c').unique ((submonoidEnd_2.submonoidEnd_14 j s c).congr m hz hz') _)
 theorem _root_.ArithmeticProofFramework.BinaryForms.SaturatedFiltration.oneNeZeroIdentity (b : SaturatedFiltration M) :
     (b.submonoidEnd_3 Λ j).subInProof_12 j s c =
       b.subInProof_12 (toZeroMatrix (Λ.down j s)) (by rw [matrixEqOne_2]; exact one_ne_zero) c :=

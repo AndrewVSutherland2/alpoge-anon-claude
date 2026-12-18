@@ -179,11 +179,11 @@ theorem StdIsUnitSepData.mvPolynomialMembership_22 (γ : StdIsUnitSepData H k) (
     exact IsUnit.of_mul_eq_one _ this.symm
   obtain ⟨v, v1, v2⟩ := γ.valuationIdentity_10 (Λ := Λ) (ν := ρ) (y := y) ht a1 (fun a f => d2 a f.2) fun a f =>
     (em (H.wt a ∈ Λ)).elim (fun t => a2 a fun b => f ⟨t, b⟩) (sub_mem maxInProof (z0 a1) a)
-  obtain ⟨v', v3, gLePow, isDedekindDomainHeightOneSpectrum⟩ := γ.invInv v1
+  obtain ⟨v', v3, gLePow, argumentInProof_181⟩ := γ.invInv v1
   have prodEqMul := m1.mul (γ.lamIff.1 v3).1
-  have e2 := Decompositions.mulEqOne_6 e1 isDedekindDomainHeightOneSpectrum
+  have e2 := Decompositions.mulEqOne_6 e1 argumentInProof_181
   have q := prodEqMul h'
-  rw [← v2, mulVec_mulVec, mul_assoc _ v' v, isDedekindDomainHeightOneSpectrum, mul_one, hRLeY, v2, ht, hd, ringHomEqSupport] at q
+  rw [← v2, mulVec_mulVec, mul_assoc _ v' v, argumentInProof_181, mul_one, hRLeY, v2, ht, hd, ringHomEqSupport] at q
   have q' := congrArg (fun M => v * (g' * u') * M * (v * (g' * u'))) q
   simp only [← mul_assoc (v * (g' * u')) (u * g * v'), mul_eq_one_comm.1 e2, one_mul] at q'
   rw [mul_assoc _ (diagonal d * _), mul_assoc (diagonal d), e2, mul_one] at q'

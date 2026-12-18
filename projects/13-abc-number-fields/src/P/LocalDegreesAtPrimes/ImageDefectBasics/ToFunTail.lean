@@ -121,7 +121,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsTheory
 open ArithmeticProofFramework Arithmetic.AllDegreesForm Arithmetic.AllDegreesForm.GaussianGeometryMethod
 
-theorem submoduleSystemSub_10 : SubDegCondition_2 := by
+theorem deg_eq_zero_of_fin_zero : SubDegCondition_2 := by
   intro A S
   rw [SubmoduleSystem.Sub.sIdentity_2 S ⊥]
   have hsum : A.dg.deg (⊥ : A.M.Sub (Unit ⊕ Fin 0)) =
@@ -358,7 +358,7 @@ theorem logBound_161 (m : ℕ) : m * Real.log 2 ≤ lamBinEntropy m := by
 end MatrixSubCondition_5
 
 open MatrixSubCondition_5 in
-theorem submoduleSystemInf_2 : MatrixSubCondition_5 := by
+theorem deg_graph_le_deg_comap : MatrixSubCondition_5 := by
   intro A ι κ _ _ _ _ t Λ hΛ
   set X := RedDisjointEmptyLeftTheory.evalDistinctEqComap (intMatrixCast A.F t) Λ
   have hX : A.B.toGaussianGeometry.IsStepGenerated X :=

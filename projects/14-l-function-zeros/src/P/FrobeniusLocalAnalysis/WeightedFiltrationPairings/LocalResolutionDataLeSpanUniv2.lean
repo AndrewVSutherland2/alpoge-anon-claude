@@ -2,7 +2,7 @@ module
 
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ResidueField
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.Subring2
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsLocalResolutionDataArtin
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsAdmReduced
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.LocalResolutionDataLeMatrix
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.PowEqRange
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixLePow
@@ -24,7 +24,7 @@ theorem localResolutionDataLeSpanUniv_2 (hH : GaloisPrimeEstimates.NeZeroMeasura
     ∀ F : E.NeZeroSubmoduleExpIdentityMLeNData, (F.M : ℝ) ≤ E.Z ^ κ →
       (E.A : ℝ) * radius F.spanUniv_3 ^ 2 - E.g.β * (E.Z ^ k)⁻¹ ≤ (E.A : ℝ) * conePairing F.spanUniv_3 (spanUniv_13 F) := by
   intro κ k
-  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.existsLocalResolutionDataArtin (L := L)
+  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.exists_adm_reduced (L := L)
   obtain ⟨c₂, hc₂⟩ := NegLeTEqTheory.localResolutionDataLeMatrix hH (k + κ + 1)
   refine ⟨c₁ + c₂, ?_⟩
   intro E hE F hM

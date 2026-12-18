@@ -1,6 +1,6 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth2
+public import P.EffectiveHeightBounds.FormHeights.ManyTermAbcCorollarySteps
+public import P.EffectiveHeightBounds.FormHeights.SubspaceExamplesOverRationals
 
 @[expose] public section
 

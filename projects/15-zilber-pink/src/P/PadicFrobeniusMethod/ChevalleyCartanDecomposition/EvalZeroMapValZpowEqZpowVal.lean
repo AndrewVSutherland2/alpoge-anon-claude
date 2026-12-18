@@ -21,7 +21,7 @@ theorem diagonalMemSubring : ϱ.map C * diagonal (ddImpl H E m) * realInProof_38
     have := abs_le.1 (maxLeMaxRightMap i a)
     omega
   have cs : ∀ c ∈ (subtypeRange E).range, ∀ y, cjImpl e y ∈ subringInProof_86 (subtypeRange E).range → cjImpl e (c • y) ∈ subringInProof_86 (subtypeRange E).range := fun c a y b => by
-    convert leAntisymmSubmoduleSystemEq a b using 1
+    convert smul_mem_matrixSubring a b using 1
     show ϱ * _ * realInProof_38 = c • (ϱ * _ * realInProof_38)
     rw [diagonal_smul, mul_smul_comm, smul_mul_assoc]
   have N := sumIdentity_59 ((subringInProof_86 (subtypeRange E).range).comap (cjImpl e))

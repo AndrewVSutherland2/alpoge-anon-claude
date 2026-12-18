@@ -60,9 +60,9 @@ private theorem tendstoGtAevalIff (I' : Finset BinaryIndex) {b : κ → Tag (Par
   simp only [tagEq]
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' h hupImpl (both.mono fun j hj => hj.1.trans ?_)
     (both.mono fun j hj => le_trans ?_ (hj.2.trans_eq (by simp only [val, Fintype.card_prod])))
-  · exact kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.2)
+  · exact kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.2)
       (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.2) _) one_pos
-  · exact kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.1)
+  · exact kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.1)
       (fun _ => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.1) _) one_pos
 
 private theorem vIdentity_42 (hd : Disjoint I I') {b : κ → Tag (PartitionPath BinaryIndex)} {a : ι → Tag (PartitionPath BinaryIndex)}
@@ -184,7 +184,7 @@ theorem tagTranspose_3 {F F' : Flat} (hm : ExpMulCondition F F') {r} (h : TagMat
   rw [transposeIdentity hm]
   simp only [Function.comp, Tag.existsCharZeroIsAlgClosed, neg_neg]
   exact le_antisymm
-    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun _ => eqvInProof_12.2.up le_rfl) (fun _ => eqvInProof_12.2.up le_rfl) _) one_pos)
-    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun _ => eqvInProof_12.1.up le_rfl) (fun _ => eqvInProof_12.1.up le_rfl) _) one_pos)
+    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => eqvInProof_12.2.up le_rfl) (fun _ => eqvInProof_12.2.up le_rfl) _) one_pos)
+    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => eqvInProof_12.1.up le_rfl) (fun _ => eqvInProof_12.1.up le_rfl) _) one_pos)
 
 end ArithmeticProofFramework.FlatRealization.FlatRecTheory

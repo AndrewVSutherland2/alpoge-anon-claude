@@ -145,7 +145,7 @@ private lemma powerSeriesIdentity_16 (extInProof_6 : PrimeZModCondition_4) {p : 
     rw [hm]
     linear_combination (corollariesInProof_2 0 p : ℂ) ^ 2 * (extInProof_6 p b τ).1
   rw [hfunImpl] at linearMapCompLeft
-  have matInProof_7 := HasSumPowerSeriesCondition.isomorphicImpl hp linearMapCompLeft matrixInProof_82
+  have matInProof_7 := HasSumPowerSeriesCondition.unique hp linearMapCompLeft matrixInProof_82
   apply PowerSeries.map_injective (subringInProof_6 p).subtype Subtype.val_injective
   have e : ∀ β : ℕ → subringInProof_6 p, (PowerSeries.mk β).map (subringInProof_6 p).subtype =
       PowerSeries.mk fun i => (β i : ℂ) := fun β => by

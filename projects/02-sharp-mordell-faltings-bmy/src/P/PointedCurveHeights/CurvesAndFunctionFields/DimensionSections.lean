@@ -56,7 +56,7 @@ def ModelConditionDegreeLeCondition : Prop := ModelValuationSubringCondition_2 �
 def ModelConditionCondition_12 : Prop := EvenLatticeCondition → PerfectFieldIsFunctionFieldCondition → ModelAdjoinCondition → ModelSubmoduleCondition_2 → IntermediateFieldAdjoinCondition_3 → ModelSubmoduleCondition_8 → ModelCondition_4
 def DegreeLeModelConditionCondition : Prop := EvenLatticeCondition → PerfectFieldIsFunctionFieldCondition → IsFunctionFieldValuationSubring → TranscendentalFiniteDimensional_2 → DegreeLeImpl → ModelSubmoduleCondition_2 → ModelTranscendentalCondition_2 →
   ModelTranscendentalCondition_3 → ModelIsFunctionFieldCondition → ModelCondition_4 → DifferentiableOnIccCondition
-def MatrixFilterConditionCondition : Prop := PerfectFieldIsFunctionFieldCondition → MatrixInProof_4 → FilterCondition → DifferentiableOnIccCondition → NumberFieldIsDedekindDomainCondition_2 → InlConditionLamCondition
+def MatrixFilterConditionCondition : Prop := PerfectFieldIsFunctionFieldCondition → MatrixInProof_4 → FilterCondition → DifferentiableOnIccCondition → MemValuationSubringIffFinitePlace → InlConditionLamCondition
 def EtaleChartCondition : Prop := DegreeMvPolynomialCondition → TranscendentalElimConditionCondition → PerfectFieldIsFunctionFieldCondition → SubalgebraSmoothCondition → NumberFieldFinitePlaceCondition_22
 def ArithmeticCondition_15 : Prop := AlgebraMapCondition_3 → PrimeSubfieldCondition_3 → EtaleChart → NumberFieldEqnConditionCondition
 def EtaleChartBirationalCondition : Prop := IsOpenImmersionIsIntegralCondition → SmoothOfRelativeDimensionCondition
@@ -77,7 +77,7 @@ def BirationalCMFieldPropertiesCondition_3 : Prop := MaxCandidateOrderCondition 
 def BirationalCMFieldPropertiesCondition_8 : Prop := PerfectFieldIsFunctionFieldCondition → PerfectFieldSmoothCurveCondition_5 → BirationalImpl → MaxCandidateOrderCondition → PerfectFieldIsFunctionFieldCondition_2 → FunctionFieldGenusAndPoints → PerfectFieldSmoothCurveCondition_3
 def BirationalCMFieldPropertiesCondition_5 : Prop := InlConditionLamCondition → NumberFieldFinitePlaceCondition_22 → NumberFieldEqnConditionCondition → IsOpenImmersionIsIntegralCondition → SmoothOfRelativeDimensionCondition → BirationalImpl → MaxCandidateOrderCondition →
   AdjoinIntegralClosureCondition → ValuationSubringIsPullbackCondition → PerfectFieldIsFunctionFieldCondition_2 → FunctionFieldGenusAndPoints → NumberFieldSmoothCurveCondition_2
-def MatrixConditionCMFieldProperties : Prop := PerfectFieldIsFunctionFieldCondition → MatrixCondition_5 → FunctionFieldGenusAndPoints → PerfectFieldSmoothCurveCondition → InjectiveSupportMonomialCondition → NumberFieldSmoothCurveCondition_2 → NumberFieldIsDedekindDomainCondition_2 →
+def MatrixConditionCMFieldProperties : Prop := PerfectFieldIsFunctionFieldCondition → MatrixCondition_5 → FunctionFieldGenusAndPoints → PerfectFieldSmoothCurveCondition → InjectiveSupportMonomialCondition → NumberFieldSmoothCurveCondition_2 → MemValuationSubringIffFinitePlace →
   ArithmeticSmoothCurveCondition_6
 
 structure BirationalData : Prop where
@@ -139,7 +139,7 @@ structure BirationalData : Prop where
   dimensionInProof_93 : ModelConditionDegreeLeCondition
   dimensionInProof_70 : ModelConditionCondition_12
   dimensionInProof_80 : DegreeLeModelConditionCondition
-  dimensionInProof_95 : NumberFieldIsDedekindDomainCondition_2
+  dimensionInProof_95 : MemValuationSubringIffFinitePlace
   dimensionInProof_81 : MatrixFilterConditionCondition
   dimensionInProof_79 : EtaleChartCondition
   dimensionInProof_60 : AlgebraMapCondition_3
@@ -171,14 +171,14 @@ structure BirationalData : Prop where
 
 structure EffectiveCaseTorsionCondition : Prop where
   functionFieldGenusAndPoints : FunctionFieldGenusAndPoints
-  szpiroCount_3 : PerfectFieldSmoothCurveCondition
-  szpiroCount_4 : NumberFieldSmoothCurveCondition_2
+  points_laurentExpansions : PerfectFieldSmoothCurveCondition
+  goodReduction_iff_functionField : NumberFieldSmoothCurveCondition_2
   detCastDet : InjectiveSupportMonomialCondition
-  szpiroCount_6 : PerfectFieldSmoothCurveCondition_3
+  finrank_cech_eq_genus : PerfectFieldSmoothCurveCondition_3
   birational : BirationalImpl
   dimensionInProof_178 : ArithmeticSmoothCurveCondition_6
   classes : WittVectorData
-  szpiroCount_5 : PerfectFieldIsFunctionFieldCondition
+  genus_iff_finrank_differentials : PerfectFieldIsFunctionFieldCondition
   fieldInProof : IsPushoutIsFunctionFieldCondition
   dimensionInProof_131 : ArithmeticSmoothCurveCondition_11
   intermediateFieldInProof_39 : AdjoinRangeCondition_2
@@ -186,7 +186,7 @@ structure EffectiveCaseTorsionCondition : Prop where
   transport : MatrixCondition_5
   standard : TranscendentalElimConditionCondition
   valuationIff_26 : ValuationSubringSurjectiveCondition
-  valuationSubringInProof_16 : NumberFieldIsDedekindDomainCondition_2
+  valuationSubringInProof_16 : MemValuationSubringIffFinitePlace
 
 theorem BirationalData.top (s : BirationalData) (e : DegreeMvPolynomialCondition) : EffectiveCaseTorsionCondition :=
   have dimensionInProof := s.arithmeticCondition_58 e

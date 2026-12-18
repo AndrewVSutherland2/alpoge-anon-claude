@@ -102,25 +102,25 @@ theorem totalDegreeEqAeval_8 (h : MvPolynomial (Fin 2) K) {δ : ℕ} (h0 : h ≠
 end copy
 
 theorem infinitePlaceBound_8 (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) (n : ℕ) :
-    d * infinitePlaceInProof + ∑ i ∈ Finset.range n, (d - 1) * G (i + 2) ≤ arithmeticRoth_33 d infinitePlaceInProof G (n + 1) := by
+    d * infinitePlaceInProof + ∑ i ∈ Finset.range n, (d - 1) * G (i + 2) ≤ stepDegreeBound d infinitePlaceInProof G (n + 1) := by
   induction n with
-  | zero => simp [arithmeticRoth_33]
+  | zero => simp [stepDegreeBound]
   | succ n ih =>
     rw [Finset.sum_range_succ]
-    show _ ≤ arithmeticRoth_33 d infinitePlaceInProof G (n + 1) + infinitePlaceInProof + (d - 1) * G (n + 2)
+    show _ ≤ stepDegreeBound d infinitePlaceInProof G (n + 1) + infinitePlaceInProof + (d - 1) * G (n + 2)
     omega
 
 theorem infinitePlaceBound_6 (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) {a b : ℕ} (h : a ≤ b) :
-    arithmeticRoth_33 d infinitePlaceInProof G (a + 1) ≤ arithmeticRoth_33 d infinitePlaceInProof G (b + 1) := by
+    stepDegreeBound d infinitePlaceInProof G (a + 1) ≤ stepDegreeBound d infinitePlaceInProof G (b + 1) := by
   induction b, h using Nat.le_induction with
   | base => exact le_rfl
   | succ b _ ih =>
     refine ih.trans ?_
-    show _ ≤ arithmeticRoth_33 d infinitePlaceInProof G (b + 1) + infinitePlaceInProof + (d - 1) * G (b + 2)
+    show _ ≤ stepDegreeBound d infinitePlaceInProof G (b + 1) + infinitePlaceInProof + (d - 1) * G (b + 2)
     omega
 
 theorem infinitePlaceBound_4 (d infinitePlaceInProof : ℕ) (G : ℕ → ℕ) {n : ℕ} (hn : n ≤ d) :
-    ∑ i : Fin d, (infinitePlaceInProof + if (i : ℕ) < n then (d - 1) * G ((i : ℕ) + 2) else 0) ≤ arithmeticRoth_33 d infinitePlaceInProof G (n +
+    ∑ i : Fin d, (infinitePlaceInProof + if (i : ℕ) < n then (d - 1) * G ((i : ℕ) + 2) else 0) ≤ stepDegreeBound d infinitePlaceInProof G (n +
         1) := by
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul]
   have e1 := Fin.sum_univ_eq_sum_range (fun i => if i < n then (d - 1) * G (i + 2) else 0) d
@@ -199,7 +199,7 @@ theorem mvPolynomialLeInfinitePlace {h : Fin d → MvPolynomial (Fin 2) K} {δ :
 theorem mvPolynomialLeInfinitePlace_2 {h : Fin d → MvPolynomial (Fin 2) K} {δ : Fin d → ℕ} (G : ℕ → ℕ) {infinitePlaceInProof
     : ℕ}
     (hh : ∀ i, (h i).IsHomogeneous (δ i)) (hδ : ∀ i, δ i ≤ infinitePlaceInProof) {n : ℕ} (hn : n ≤ d) :
-    (mvPolynomialInProof_43 h δ G n).totalDegree ≤ arithmeticRoth_33 d infinitePlaceInProof G (n + 1) := by
+    (mvPolynomialInProof_43 h δ G n).totalDegree ≤ stepDegreeBound d infinitePlaceInProof G (n + 1) := by
   unfold mvPolynomialInProof_43
   exact ((totalDegree_finsetProd _ _).trans
     (Finset.sum_le_sum fun i _ => mvPolynomialLeInfinitePlace G hh hδ n i)).trans (infinitePlaceBound_4
@@ -227,24 +227,24 @@ theorem mvPolynomialEqUniv_2 (h : Fin d → MvPolynomial (Fin 2) K) (δ : Fin d 
 
 variable {ι : Type}
 
-def arithmeticRoth_79 (a cc : ι) : Fin d × Fin 2 → ι × Fin d := fun q => (![a, cc] q.2, q.1)
+def binaryVarsToBlocks (a cc : ι) : Fin d × Fin 2 → ι × Fin d := fun q => (![a, cc] q.2, q.1)
 
 def mvPolynomialInProof_681 (a cc : ι) (h : Fin d → MvPolynomial (Fin 2) K) (δ : Fin d → ℕ) (G : ℕ → ℕ) (n : ℕ) :
     MvPolynomial (ι × Fin d) K :=
-  rename (arithmeticRoth_79 a cc) (mvPolynomialInProof_43 h δ G n)
+  rename (binaryVarsToBlocks a cc) (mvPolynomialInProof_43 h δ G n)
 
 theorem renameEqAeval_5 (a cc : ι) (h : Fin d → MvPolynomial (Fin 2) K) (i : Fin d) :
-    rename (arithmeticRoth_79 a cc) (mvPolynomialInProof_522 h i) = aeval ![X (a, i), X (cc, i)] (h i) := by
-  have : (rename (arithmeticRoth_79 a cc)).comp
+    rename (binaryVarsToBlocks a cc) (mvPolynomialInProof_522 h i) = aeval ![X (a, i), X (cc, i)] (h i) := by
+  have : (rename (binaryVarsToBlocks a cc)).comp
       (aeval (![X (i, 0), X (i, 1)] : Fin 2 → MvPolynomial (Fin d × Fin 2) K)) =
       (aeval ![X (a, i), X (cc, i)] : MvPolynomial (Fin 2) K →ₐ[K] MvPolynomial (ι × Fin d) K) :=
-    algHom_ext fun b => by fin_cases b <;> simp [arithmeticRoth_79]
+    algHom_ext fun b => by fin_cases b <;> simp [binaryVarsToBlocks]
   exact DFunLike.congr_fun this (h i)
 
 theorem renameMvPolynomial (a cc : ι) (δ : Fin d → ℕ) (G : ℕ → ℕ) (i : Fin d) :
-    rename (arithmeticRoth_79 a cc) (mvPolynomialInProof_662 (K := K) δ G i) =
+    rename (binaryVarsToBlocks a cc) (mvPolynomialInProof_662 (K := K) δ G i) =
       X (cc, i) ^ δ i * (∏ i' ∈ Finset.univ.erase i, X (cc, i')) ^ G ((i : ℕ) + 2) := by
-  simp [mvPolynomialInProof_662, arithmeticRoth_79, map_prod]
+  simp [mvPolynomialInProof_662, binaryVarsToBlocks, map_prod]
 
 theorem mvPolynomialEqAeval_20 (a cc : ι) (h : Fin d → MvPolynomial (Fin 2) K) (δ : Fin d → ℕ) (G : ℕ → ℕ) :
     mvPolynomialInProof_681 a cc h δ G 0 = ∏ i, aeval ![X (a, i), X (cc, i)] (h i) := by
@@ -286,8 +286,8 @@ theorem totalDegreeEqMvPolynomial_2 (a cc s₀ t₀ : ι) {h : Fin d → MvPolyn
     {infinitePlaceInProof : ℕ} (hh : ∀ i, h i ≠ 0 ∧ (h i).IsHomogeneous (δ i) ∧ δ i ≤ infinitePlaceInProof) {j : ℕ} (hj : j < d) :
     ∃ A B Cc : MvPolynomial (ι × Fin d) K,
       A.totalDegree ≤ (d - 1) * G (j + 2) + 2 * G (j + 2) ∧
-      B.totalDegree ≤ arithmeticRoth_33 d infinitePlaceInProof G (j + 1) + (G (j + 2) + infinitePlaceInProof) ∧
-      Cc.totalDegree ≤ arithmeticRoth_33 d infinitePlaceInProof G (j + 1) + (d - 1) * G (j + 2) + (2 * G (j + 2) + infinitePlaceInProof) ∧
+      B.totalDegree ≤ stepDegreeBound d infinitePlaceInProof G (j + 1) + (G (j + 2) + infinitePlaceInProof) ∧
+      Cc.totalDegree ≤ stepDegreeBound d infinitePlaceInProof G (j + 1) + (d - 1) * G (j + 2) + (2 * G (j + 2) + infinitePlaceInProof) ∧
       C (M ^ G (j + 2)) * mvPolynomialInProof_681 a cc h δ G (j + 1) = mvPolynomialInProof_681 a cc h δ G j * A +
         (∏ i, X (cc, i)) ^ G (j + 2) * B +
         (X (s₀, ⟨j, hj⟩) * X (a, ⟨j, hj⟩) + X (t₀, ⟨j, hj⟩) * X (cc, ⟨j, hj⟩) - C M) * Cc := by
@@ -303,22 +303,22 @@ theorem totalDegreeEqMvPolynomial_2 (a cc s₀ t₀ : ι) {h : Fin d → MvPolyn
     rw [hC', ← mul_pow]
     exact congrArg (· ^ G (j + 2)) (Finset.mul_prod_erase Finset.univ
       (fun i => (X (cc, i) : MvPolynomial (ι × Fin d) K)) (Finset.mem_univ i0))
-  have hM : rename (arithmeticRoth_79 a cc) (mvPolynomialInProof_662 (K := K) δ G i0) = X (cc, i0) ^ δ i0 * C' :=
+  have hM : rename (binaryVarsToBlocks a cc) (mvPolynomialInProof_662 (K := K) δ G i0) = X (cc, i0) ^ δ i0 * C' :=
     renameMvPolynomial a cc δ G i0
   have hidImpl : C (M ^ G (j + 2)) * mvPolynomialInProof_681 a cc h δ G (j + 1) = mvPolynomialInProof_681 a cc h δ G j * (C' * Q₁) +
-      (∏ i, X (cc, i)) ^ G (j + 2) * (rename (arithmeticRoth_79 a cc) R * Q₂) +
-      (X (s₀, i0) * X (a, i0) + X (t₀, i0) * X (cc, i0) - C M) * (rename (arithmeticRoth_79 a cc) R * C'
+      (∏ i, X (cc, i)) ^ G (j + 2) * (rename (binaryVarsToBlocks a cc) R * Q₂) +
+      (X (s₀, i0) * X (a, i0) + X (t₀, i0) * X (cc, i0) - C M) * (rename (binaryVarsToBlocks a cc) R * C'
           * Q₃) := by
     unfold mvPolynomialInProof_681
     rw [hF1Impl, hF, map_mul, map_mul, hM, renameEqAeval_5]
-    linear_combination (rename (arithmeticRoth_79 a cc) R * C') * hE + (rename (arithmeticRoth_79 a cc) R *
+    linear_combination (rename (binaryVarsToBlocks a cc) R * C') * hE + (rename (binaryVarsToBlocks a cc) R *
         Q₂) * rangeConst
-  have hInsertNotMem : R.totalDegree ≤ arithmeticRoth_33 d infinitePlaceInProof G (j + 1) :=
+  have hInsertNotMem : R.totalDegree ≤ stepDegreeBound d infinitePlaceInProof G (j + 1) :=
     ((totalDegree_finsetProd _ _).trans ((Finset.sum_le_sum fun i _ =>
       mvPolynomialLeInfinitePlace G (fun i => (hh i).2.1) (fun i => (hh i).2.2) j i).trans
       (Finset.sum_le_sum_of_subset (Finset.erase_subset _ _)))).trans (infinitePlaceBound_4 d infinitePlaceInProof G
           hj.le)
-  have hTotalDegreeRenameLeIdentity := (totalDegree_rename_le (arithmeticRoth_79 a cc) R).trans hInsertNotMem
+  have hTotalDegreeRenameLeIdentity := (totalDegree_rename_le (binaryVarsToBlocks a cc) R).trans hInsertNotMem
   have hTotalDegreeEqBy_10 : C'.totalDegree ≤ (d - 1) * G (j + 2) := by
     refine (totalDegree_pow _ _).trans ?_
     have h1 := mvPolynomialLeCard_5 (K := K) (Finset.univ.erase i0) (fun i' : Fin d => (cc, i'))
@@ -327,12 +327,12 @@ theorem totalDegreeEqMvPolynomial_2 (a cc s₀ t₀ : ι) {h : Fin d → MvPolyn
     rw [Nat.mul_comm (d - 1)]
     exact Nat.mul_le_mul_left _ h1
   have hδ := (hh i0).2.2
-  refine ⟨C' * Q₁, rename (arithmeticRoth_79 a cc) R * Q₂, rename (arithmeticRoth_79 a cc) R * C' * Q₃, ?_,
+  refine ⟨C' * Q₁, rename (binaryVarsToBlocks a cc) R * Q₂, rename (binaryVarsToBlocks a cc) R * C' * Q₃, ?_,
       ?_, ?_, hidImpl⟩
   · exact (totalDegree_mul _ _).trans (by omega)
   · exact (totalDegree_mul _ _).trans (by omega)
-  · have e1 := totalDegree_mul (rename (arithmeticRoth_79 a cc) R * C') Q₃
-    have e2 := totalDegree_mul (rename (arithmeticRoth_79 a cc) R) C'
+  · have e1 := totalDegree_mul (rename (binaryVarsToBlocks a cc) R * C') Q₃
+    have e2 := totalDegree_mul (rename (binaryVarsToBlocks a cc) R) C'
     omega
 
 end forms
@@ -345,8 +345,8 @@ theorem grpOverMemAdd {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {ι κ : Typ
         → ℕ}
     (hd : 1 ≤ d) (hM : M₀ ≠ 0) (hτ : ∀ x, 0 ≤ τ x)
     (hst : ∀ j, 1 ≤ j → j ≤ d → mvPolynomialIffValuation j = cc ∧ g j = G (j + 1) ∧
-      realInProof_134 + max (τ a) (τ cc) * arithmeticRoth_33 d infinitePlaceInProof G (j + 1) ≤ γ j)
-    (hkkImpl : kY + 4 * (arithmeticRoth_33 d infinitePlaceInProof G (d + 1) + G (d + 1) + infinitePlaceInProof + 2) ≤ kkImpl) (hk : 2 * kkImpl ≤ k)
+      realInProof_134 + max (τ a) (τ cc) * stepDegreeBound d infinitePlaceInProof G (j + 1) ≤ γ j)
+    (hkkImpl : kY + 4 * (stepDegreeBound d infinitePlaceInProof G (d + 1) + G (d + 1) + infinitePlaceInProof + 2) ≤ kkImpl) (hk : 2 * kkImpl ≤ k)
     (hrel : ∀ i, grpOver p _ K (X (s₀, i) * X (a, i) + X (t₀, i) * X (cc, i) - C M₀) ∈ submoduleInProof_15 p K (m +
         1) k r)
     (hh : ∀ i, h i ≠ 0 ∧ (h i).IsHomogeneous (δ i) ∧ δ i ≤ infinitePlaceInProof)
@@ -361,12 +361,12 @@ theorem grpOverMemAdd {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {ι κ : Typ
   refine ⟨e, ?_⟩
   rw [← he]
   have hmxImpl : 0 ≤ max (τ a) (τ cc) := le_max_of_le_left (hτ a)
-  have hMulEqAlgebraMap : ∀ v : Fin d × Fin 2, (fun x : ι × Fin d => τ x.1) (arithmeticRoth_79 a cc v) ≤ max (τ
+  have hMulEqAlgebraMap : ∀ v : Fin d × Fin 2, (fun x : ι × Fin d => τ x.1) (binaryVarsToBlocks a cc v) ≤ max (τ
       a) (τ cc) := by
     rintro ⟨i, b⟩
     fin_cases b
-    · first | exact le_max_left _ _ | simp [arithmeticRoth_79]
-    · first | exact le_max_right _ _ | simp [arithmeticRoth_79]
+    · first | exact le_max_left _ _ | simp [binaryVarsToBlocks]
+    · first | exact le_max_right _ _ | simp [binaryVarsToBlocks]
   have hdegImpl : ∀ n, 1 ≤ n → n ≤ d →
       Y * grpOver p _ K (mvPolynomialInProof_681 a cc h δ G n) ∈ submoduleDep p (fun _ : ι × Fin d => m + 1) K 1 (k : ℝ) ∧
       Y * grpOver p _ K (mvPolynomialInProof_681 a cc h δ G n) ∈ submoduleDep p (fun _ : ι × Fin d => m + 1) K (fun x => τ
@@ -379,11 +379,11 @@ theorem grpOverMemAdd {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {ι κ : Typ
     · have hb := totalDegreeMembership (p := p) (m := m) (mvPolynomialInProof_681 a cc h δ G n)
         ((totalDegree_rename_le _ _).trans (hdn.trans hmono))
       refine qMemDep (mulMemDep hHahnSeriesIdentity hb) ?_
-      exact_mod_cast (show kY + arithmeticRoth_33 d infinitePlaceInProof G (d + 1) ≤ k by omega)
+      exact_mod_cast (show kY + stepDegreeBound d infinitePlaceInProof G (d + 1) ≤ k by omega)
     · have hb := grpOverMemSubmoduleDep_8 (p := p) (m := m) (ω := fun x : ι × Fin d => τ
-        x.1) hmxImpl (arithmeticRoth_79 a cc) hMulEqAlgebraMap (mvPolynomialInProof_43 h δ G n)
+        x.1) hmxImpl (binaryVarsToBlocks a cc) hMulEqAlgebraMap (mvPolynomialInProof_43 h δ G n)
       refine qMemDep (mulMemDep hYMemSubmoduleDep hb) (le_trans ?_ hγ)
-      have hc : ((mvPolynomialInProof_43 h δ G n).totalDegree : ℝ) ≤ arithmeticRoth_33 d infinitePlaceInProof G (n + 1) := by
+      have hc : ((mvPolynomialInProof_43 h δ G n).totalDegree : ℝ) ≤ stepDegreeBound d infinitePlaceInProof G (n + 1) := by
           exact_mod_cast hdn
       linarith [mul_le_mul_of_nonneg_left hc hmxImpl]
   refine arithmeticMembership_2 (rr := r) (τ := fun x : ι × Fin d => τ x.1) (γ := γ)
@@ -396,13 +396,13 @@ theorem grpOverMemAdd {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {ι κ : Typ
     obtain ⟨hLeadingCoeffIdentity, hg, -⟩ := hst (j + 1) (by omega) (by omega)
     obtain ⟨A, B, Cc, dA, dBImpl, modularFormDiscriminant_2, hidImpl⟩ := totalDegreeEqMvPolynomial_2 a cc s₀ t₀ G M₀ hh hj
     have hg' : g (j + 1) = G (j + 2) := hg
-    have hA1 : (d - 1) * G (j + 2) ≤ arithmeticRoth_33 d infinitePlaceInProof G (j + 2) := by
-      show _ ≤ arithmeticRoth_33 d infinitePlaceInProof G (j + 1) + infinitePlaceInProof + (d - 1) * G (j + 2)
+    have hA1 : (d - 1) * G (j + 2) ≤ stepDegreeBound d infinitePlaceInProof G (j + 2) := by
+      show _ ≤ stepDegreeBound d infinitePlaceInProof G (j + 1) + infinitePlaceInProof + (d - 1) * G (j + 2)
       omega
-    have hA : (d - 1) * G (j + 2) ≤ arithmeticRoth_33 d infinitePlaceInProof G (d + 1) :=
+    have hA : (d - 1) * G (j + 2) ≤ stepDegreeBound d infinitePlaceInProof G (d + 1) :=
       hA1.trans (infinitePlaceBound_6 d infinitePlaceInProof G (show j + 1 ≤ d by omega))
-    have hDenEqOne : arithmeticRoth_33 d infinitePlaceInProof G (j + 1) ≤ arithmeticRoth_33 d infinitePlaceInProof G (d + 1) := infinitePlaceBound_6 d infinitePlaceInProof G hj.le
-    have hG : G (j + 2) ≤ arithmeticRoth_33 d infinitePlaceInProof G (d + 1) + G (d + 1) := by
+    have hDenEqOne : stepDegreeBound d infinitePlaceInProof G (j + 1) ≤ stepDegreeBound d infinitePlaceInProof G (d + 1) := infinitePlaceBound_6 d infinitePlaceInProof G hj.le
+    have hG : G (j + 2) ≤ stepDegreeBound d infinitePlaceInProof G (d + 1) + G (d + 1) := by
       by_cases h1 : d = 1
       · have : j + 2 = d + 1 := by omega
         rw [this]

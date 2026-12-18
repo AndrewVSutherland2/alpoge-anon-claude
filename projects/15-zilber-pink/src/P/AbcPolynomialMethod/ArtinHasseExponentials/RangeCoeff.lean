@@ -64,7 +64,7 @@ theorem powDvdRangeCoeff [NoZeroDivisors T] [CharZero T] {b : ℕ → T} {n : �
     X ^ p ^ n ∣ rangeCoeff_7 (fun i => C (b i)) n (WittVector.map C (ξ + η)) X -
       rangeCoeff_7 (fun i => C (b i)) n (WittVector.map C ξ) X *
         rangeCoeff_7 (fun i => C (b i)) n (WittVector.map C η) X := by
-  refine (rangeCoeffGtWittVector hb (ξ + η)).isomorphicImpl (((rangeCoeffGtWittVector hb ξ).mul
+  refine (rangeCoeffGtWittVector hb (ξ + η)).X_pow_dvd_sub_of_coeff_zero_eq (((rangeCoeffGtWittVector hb ξ).mul
     (rangeCoeffGtWittVector hb η)).congr ?_) ?_ (rangeEqZero hp.out.ne_zero _ _)
   · simp only [rangeInProof_22, map_add, add_mul, Finset.sum_add_distrib, sub_self, dvd_zero]
   · rw [mul_coeff_zero, rangeCoeffEqOne hb0Impl, rangeCoeffEqOne hb0Impl, rangeCoeffEqOne hb0Impl,

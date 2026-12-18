@@ -241,7 +241,7 @@ theorem coneMatrixCondition (hE : IsUniformLocal E) : SmulBoxMatrixInfixlData {x
   · convert G.spanInProof_5 using 1
     exact Set.ext fun _ => S.coneIffSpan
   obtain ⟨y, h⟩ := S.coneIffSpan.1 hx
-  obtain ⟨δ, hδ, rfl⟩ := G.submoduleSystemMembership h
+  obtain ⟨δ, hδ, rfl⟩ := G.mem_of_span h
   refine ⟨by simpa using (IsAsymptotic.zMod_3 hE (by have := S.seven_le; omega) hδ (G.genRefl h)).1 0, ?_⟩
   exact h.isIntegralGtPow_2 (submoduleMatrixIsClosed E).1 fun _ _ => SpanGenerator.aevalEqU hE
 

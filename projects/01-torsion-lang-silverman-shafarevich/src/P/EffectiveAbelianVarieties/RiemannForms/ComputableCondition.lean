@@ -8,7 +8,7 @@ namespace ExplicitAbelianVarieties
 
 open Height Module
 
-theorem factorialDivisibility (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.MatrixSiegelCondition_4) :
+theorem factorialDivisibility (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.ThetaNullHeightBound) :
     ∃ M C, ComputableCondition_2 M C ∧ ∀ g, factorialInProof_6 g ∣ M g := by
   rcases h with ⟨e, _, h⟩ | h
   · exact ⟨_, _, mulNeZeroTwoNeZeroGt h, factorialDivisibility_2 e⟩
@@ -23,7 +23,7 @@ theorem factorialDivisibility (h : IsWeightedHomogeneousLogHeightTheory.valuatio
   push_cast
   nlinarith [logHeight_nonneg z.y, mul_nonneg ⌈C g (finrank ℚ L)⌉₊.cast_nonneg l, g.cast_nonneg (α := ℝ)]
 
-theorem computableCondition_56 (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.MatrixSiegelCondition_4) : ComputableCondition_36 ∧ ComputableAddSubgroupCondition_4 :=
+theorem computableCondition_56 (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.ThetaNullHeightBound) : ComputableCondition_36 ∧ ComputableAddSubgroupCondition_4 :=
   have ⟨_, _, h, level⟩ := factorialDivisibility h
   have k := computableCondition_43 factorialComputableFactorial_2 numberFieldMatrix h level
   ⟨k, levelFactorial k⟩

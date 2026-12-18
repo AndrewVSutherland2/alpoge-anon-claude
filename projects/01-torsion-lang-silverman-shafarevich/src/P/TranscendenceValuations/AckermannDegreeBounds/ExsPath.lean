@@ -117,7 +117,7 @@ theorem pairIdentity_3 (int : MvPolynomialTopCondition_49) (hq : NumberFieldCond
       (hvImpl.topElim i o) i (hvImpl.eq i i' o ▸ sInclusion _) (g.mono (fun a b p => ⟨(dl a p.1).1, p.2.1, (dl a p.1).2, p.2.2.1⟩)
         (powBoundInProof_11 h (by omega)))).depGt (evalInProof_2 _ _ _ _ w.μ _ _ Ω ξ η (W ^ (σ + ρ + 2)) _ β J subringInProof_20 ψ (powBoundInProof_461 h (by omega))
       ((univIdentitySupIdentityEq h le_rfl (by omega)).trans d.1) (w.valuationBoundIdentity_39 l') (w.hFinrankBound_2.1.trans (Nat.le_self_pow (by omega) W)) (by linarith)
-      (w.hU2Impl h (by omega)) i (fun j => (fromRowsEqMul j).imp fun B ⟨⟨A, a1, a2, a3, a4Impl, ackBound_2⟩, n⟩ => ⟨⟨A, a1, a2,
+      (w.U_add_U_le_mul_pow h (by omega)) i (fun j => (fromRowsEqMul j).imp fun B ⟨⟨A, a1, a2, a3, a4Impl, ackBound_2⟩, n⟩ => ⟨⟨A, a1, a2,
         a3.trans (powBoundInProof_11 h (by omega)), a4Impl.trans (powBoundInProof_11 h (by omega)), ackBound_2⟩, mt (algebraicIndependent_iff.1 i' B) n⟩)
       (g.mono (fun a b p => ⟨smImpl s a (dl a p.1).1 (by linarith [(dl a p.1).2]), smImpl s' b p.2.1 (constantCoeffEqAdd a b p), p.2.2.2⟩)
         (d'.trans (powBoundInProof_11 h (by omega)))))).mono (fun a b ⟨p, q⟩ => ⟨p.2.1, by rw [ex, hDLeG]; exact p.2.2, fun y z =>

@@ -11,7 +11,7 @@ open Cone PointedCurveNormalForms PointedCurveNormalForms.MetricBallCondition
 
 def FiniteTypeIsAdmissibleCondition_2 : Prop := ∀ (G : FieldCharCharZeroMeromorphicAtData) (g n N : ℕ) (e : ℤ) (R : Type) [CommRing R] [Algebra ℚ R]
   [Algebra.FiniteType ℚ R] (M : CellData R g n) (ρ : ℂ → R →+* ℂ) ρ' (D : CellData G.O g n) Φ, 0 < g → 0 < N → M.IsAdmissibleImpl →
-  G.StepSubmoduleSystemCondition ρ N ρ' → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases → (M.map ρ').subsemiringDep (D.map G.O.subtype) (G.s ^ e) Φ →
+  G.IsGermLiftPow ρ N ρ' → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases → (M.map ρ').subsemiringDep (D.map G.O.subtype) (G.s ^ e) Φ →
     ∃ M', IdealMvPolynomialCutMoveData (fun s => M.map (ρ s)) N e M' ∧ M' 0 = D.map G.ev
 
 def IsUnitSmallCondition_3 : Prop := ∀ (g n : ℕ) (R R' ι : Type) [CommRing R] [CommRing R'] (ρ : R →+* R') (M : CellData R g n),

@@ -80,7 +80,7 @@ import P.ArithmeticMiyaokaYau.GaloisStablePoints.ToNatCoeFinsumMemEqFiniteToFins
 namespace Arithmetic.EffectiveFormImpl
 
 theorem filterInProof_2 : BirationalData :=
-  ⟨genSearchProcedure, embedShadow, matrixDimHx, outHgood, hcardCard_2, rangeAll, rothCondition, uniformCondition, listMatrix, pureSubmoduleGt,
+  ⟨genSearchProcedure, embedShadow, matrixDimHx, outHgood, hcardCard_2, rangeAll, encode_bounds, uniformCondition, listMatrix, pureSubmoduleGt,
     boundedGraph, rangeIdentityAckBound, rangeIdentityMatrix, monoUnfold, hliveMean, hliveMean_2, arithmeticAllDegreesForm_17, projInr, inlNotForall, searchProcedureProj,
     pullAlgGt, pullAtom, negFilterUpwards, orIffNotImpRightNotNot, injectiveIdentityHf, lamCard_2, hliftHquot, ofFiniteInsert, inrGtThin,
     oneBoundBoundedDegree, constAddBound, formSingle, finCasesRange, ringHomKer_8, topUnfold, fwdAeval, submoduleIdentityConst, hcomapEqModelCondition, repRel,

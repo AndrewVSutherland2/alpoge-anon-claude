@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.CoordBlowupChartRing
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaNotIdenticallyZero
 
 @[expose] public section
 
@@ -9,7 +9,7 @@ namespace Arithmetic.AbelianHeights
 
 open MvPolynomial
 
-private lemma valueNeZero_422 (hθ : MatrixSiegelCondition_11) {g M : ℕ}
+private lemma valueNeZero_422 (hθ : ThetaNotIdenticallyZero) {g M : ℕ}
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) {L : Type} [Field L] {i : L →+* ℂ}
     {F : Type} [Field F] [Algebra L F] {ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F}
     (hρ : RingHomKerCondition L i τ M F ρ) (d : CharZeroDerivationRankGermData g M) : ρ (X d) ≠ 0 := by

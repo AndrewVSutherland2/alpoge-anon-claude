@@ -1,5 +1,5 @@
 module
-public import P.ThetaIntegralModels.ThetaConstants.Siegel
+public import P.ThetaIntegralModels.ThetaConstants.ThetaWithCharacteristics
 
 @[expose] public section
 
@@ -54,11 +54,11 @@ def matrixInProof_77 (τ : Matrix (Fin g) (Fin g) ℂ) (t : arithmeticAbelianHei
 def expInProof_4 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) : CharZeroDerivationRankGermData g M → ℂ :=
   fun c => expInProof M τ c
 
-def matrixSiegel_2 (g M : ℕ) : Set (CharZeroDerivationRankGermData g M → ℂ) :=
+def thetaConstantCone (g M : ℕ) : Set (CharZeroDerivationRankGermData g M → ℂ) :=
   {x | ∃ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ ∧ ∃ s : ℂ, x = s • expInProof_4 M τ}
 
 def idealMvPolynomial_17 (g M : ℕ) : Ideal (MvPolynomial (CharZeroDerivationRankGermData g M) ℂ) :=
-  vanishingIdeal ℂ (matrixSiegel_2 g M)
+  vanishingIdeal ℂ (thetaConstantCone g M)
 
 def EqnCondition_4 (M : ℕ) (c : CharZeroDerivationRankGermData g M) : Prop :=
   ∀ j, M ∣ 4 * (c.1 j : ℕ) ∧ M ∣ 4 * (c.2 j : ℕ)

@@ -120,7 +120,7 @@ theorem denNum (totalDegreeHomogeneousComponent : InfiniteMvPolynomialCondition_
     (hcardCard_7 : LiftIsFieldCondition_2) (factorialDvdFactorialMulVecSmul : LiftIsFieldCondition_6) (leRflMono : LiftIsFieldCondition)
     (hcardMvPolynomial : LiftCondition_51) (hcardIdeal : LiftRegularCondition_2) (hcardAddBound : ArithmeticCondition_56) (leRflAddMem : LiftRegularCondition_3)
     (hcardHunit : LiftRegularCondition) (hcardDegreeBound : LiftCondition_137) (hGGHcard_3 : GermCondition)
-    (finiteGenerator : ArithmeticCondition_22) (relativeInequalityAtLeRfl : LiftEtaleCoordinatesCondition_5) (hGGValuationCondition_2 : LiftEtaleCoordinatesCondition_3)
+    (finiteGenerator : ArithmeticCondition_22) (argumentInProof_186 : LiftEtaleCoordinatesCondition_5) (hGGValuationCondition_2 : LiftEtaleCoordinatesCondition_3)
     (valuationConditionElim : LiftEtaleCoordinatesCondition_2) (awayInProof : LiftEtaleCoordinatesCondition) (hGGValuationCondition : LiftCondition_126)
     (specMonic : LiftCondition_159) (hGGHcoeff : LiftCondition_190) (charZeroFractionRing_2 : MvPolynomialTraceCondition)
     (hDAlgebraMap : SubalgebraMvPolynomialCondition_2) (hmonoNormalizationMonoid : MvPolynomialSubmoduleCondition_5) (valuationConditionEqZeroOrPos : LiftCondition_132)
@@ -175,7 +175,7 @@ theorem denNum (totalDegreeHomogeneousComponent : InfiniteMvPolynomialCondition_
         up 5 hYEqZero (by norm_num) G hG, up 5 saturation (by norm_num) G hG, up 5 hPowIdentity_877 (by norm_num) G hG,
         regular G hG, up 5 hPowIdentity_574 (by norm_num) G hG, valuationConditionIff G hG⟩
     have relations : ChainLiftValidData (S^[99 ^ 6]) SpecialLinearGroupData :=
-      step 5 fun G' h => relativeInequalityAtLeRfl _ G' h (polynomialInProof 5 linear le_rfl) (polynomialInProof 5 cardIdentity_8 (by norm_num))
+      step 5 fun G' h => argumentInProof_186 _ G' h (polynomialInProof 5 linear le_rfl) (polynomialInProof 5 cardIdentity_8 (by norm_num))
     have rootIff_2 : ChainLiftValidData (S^[99 ^ 7]) ToLinearMapSmulEqZModAddRightData := step 6 fun G' h =>
       valuationConditionElim _ G' h (polynomialInProof 6 linear (by norm_num)) (polynomialInProof 6 relations le_rfl) (polynomialInProof 6 valueIdentity (by norm_num))
     have kernel : ChainLiftValidData (S^[99 ^ 7]) FamCardCondition := step 6 fun G' h =>

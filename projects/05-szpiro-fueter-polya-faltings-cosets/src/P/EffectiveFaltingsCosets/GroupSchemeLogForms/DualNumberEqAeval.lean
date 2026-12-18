@@ -77,7 +77,7 @@ private theorem hasChartCoordsSec {R : Type} [CommRing R] [Algebra k R] (b : Fin
     rintro _ rfl _; rfl
   have hat : T.HasChartCoords (E.proj (D.sec b R x + E.submoduleLeSum (.ofMul u))) (index r t ((index r t).symm (b, b, none))).1 x.1 := by
     rw [hidx, map_add, (E.exact _).2 ⟨_, rfl⟩, add_zero]
-    exact D.relativeInequalityAtProj b R x
+    exact D.hasChartCoords_proj_sec b R x
   refine ⟨x.1, u, hat, congrArg (· + _) (key _ hidx _), ?_⟩
   rw [hidx]
 
@@ -102,9 +102,9 @@ private theorem groupGtInl (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (
   have h0Impl : G.HasChartCoords (G.map (fstHom k k k) (E.submoduleLeSum (.ofMul (Pi.mulSingle j (dualNumber_27 (1 : k)))))) o e := by
     change G.HasChartCoords (E.map (fstHom k k k) _) o e
     rw [hz]; exact h0
-  obtain ⟨y, hy⟩ := PrimeCharPCondition_21.existsRelativeInequalityAt_4 G (fstHom k k k) (fun u => ⟨inl u, rfl⟩)
+  obtain ⟨y, hy⟩ := PrimeCharPCondition_21.exists_hasChartCoords_of_nilpotent_map G (fstHom k k k) (fun u => ⟨inl u, rfl⟩)
     (fun s hs => PrimeCharPCondition_21.isNilpotentInProof_5 hs) _ ⟨e, h0Impl⟩
-  have hfst := PrimeCharPCondition_21.xEqY_13 G (G.relativeInequalityAtIff_2 (fstHom k k k) hy) h0Impl
+  have hfst := PrimeCharPCondition_21.xEqY_13 G (G.hasChartCoords_map (fstHom k k k) hy) h0Impl
   refine ⟨fun a => (y a).snd, PrimeCharPCondition_21.eqUpdateIffEq G hy (funext fun a => ?_)⟩
   have := congrFun hfst a
   ext <;> simp_all
@@ -126,7 +126,7 @@ private theorem groupGtInl_2 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j)
     | empty =>
       simp only [Finset.notMem_empty, if_false, Finset.sum_empty]
       rw [show (Additive.ofMul fun _ : Fin t => (1 : (DualNumber R)ˣ)) = 0 from ofMul_one, map_zero]
-      exact PrimeCharPCondition_21.eqUpdateIffEq G (PrimeCharPCondition_21.relativeInequalityAtGtAlgebraMap G h0 _) (funext fun a => by ext <;> simp [algebraMap_eq_inl'])
+      exact PrimeCharPCondition_21.eqUpdateIffEq G (PrimeCharPCondition_21.hasChartCoords_zero_algebraMap G h0 _) (funext fun a => by ext <;> simp [algebraMap_eq_inl'])
     | insert j s hj ih =>
       have hsplit : (fun i => if i ∈ insert j s then dualNumber_27 (w i) else 1) =
           (fun i => if i ∈ s then dualNumber_27 (w i) else 1) *
@@ -136,7 +136,7 @@ private theorem groupGtInl_2 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j)
         · subst hij; simp [hj, unitsDualNumber]
         · simp [hij, Pi.mulSingle_apply]
       rw [hsplit, ofMul_mul, map_add, ← E.carrierInProof_6]
-      have h2 := PrimeCharPCondition_21.eqUpdateIffEq G (G.relativeInequalityAtIff_2 (dualNumber_24 (k := k) R (w j)) (hκ j))
+      have h2 := PrimeCharPCondition_21.eqUpdateIffEq G (G.hasChartCoords_map (dualNumber_24 (k := k) R (w j)) (hκ j))
         (funext fun a => by simp [dualNumberEqInl_4] :
           (fun a => dualNumber_24  (k := k) R (w j) (inl (e a) + inr (κ j a))) =
             fun a => inl (algebraMap k R (e a)) + inr (algebraMap k R (κ j a) * w j))
@@ -149,7 +149,7 @@ theorem dualNumberEqAeval (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (h
     {e : Fin (cardCardCarrier r t + 1) → k} (h0 : (D.group hT hV hC).HasChartCoords (0 : E.Pt k) o e)
     {c : Fin (cardCardCarrier r t + 1) → Fin (cardCardCarrier r t + 1) → Fin (cardCardCarrier r t + 1) →
       MvPolynomial (Fin (cardCardCarrier r t + 1)) k}
-    (groupInProof_3 : (D.group hT hV hC).DualNumberRelativeInequalityAt o e c) (a : Fin (cardCardCarrier r t + 1)) (l : Fin (r + 1)) :
+    (groupInProof_3 : (D.group hT hV hC).DualNumberSubCoords o e c) (a : Fin (cardCardCarrier r t + 1)) (l : Fin (r + 1)) :
     ∃ (P : Fin (r + 1) → MvPolynomial (Fin (r + 1)) k) (κ : Fin t → k),
       ∀ (R : Type) [CommRing R] [Algebra k R] (ξ finiteIndexInProof : Fin (r + 1) → R) (U : Fin t → (DualNumber R)ˣ),
         ξ l = 1 → finiteIndexInProof l = 0 → (∀ i, aeval (fun m => inl (ξ m) + inr (finiteIndexInProof m) : Fin (r + 1) → DualNumber R) (ρ i) = 0) →
@@ -174,7 +174,7 @@ theorem dualNumberEqAeval (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (h
     intro u
     have hP := hasChartCoordsSec D l ⟨constantCoeffDivisibility, hxd⟩ u
     refine groupInProof_3 R c0 _ _ _ _ (PrimeCharPCondition_21.eqUpdateIffEq G hP (funext fun m => (inl_fst_add_inr_snd_eq _).symm)) ?_
-    exact PrimeCharPCondition_21.eqUpdateIffEq G (G.relativeInequalityAtIff_2 π hP) (funext fun m => hπ _)
+    exact PrimeCharPCondition_21.eqUpdateIffEq G (G.hasChartCoords_map π hP) (funext fun m => hπ _)
   have h1 := algebraMapInProof_147 U
   have hS := algebraMapInProof_147 1
   rw [ofMul_one, map_zero, add_zero] at hS

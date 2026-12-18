@@ -14,7 +14,7 @@ variable {D : Dt} {m n : ℕ} {Q g g' u : FlipCondition D.n ℝ} {y : MatrixMvPo
 
 def matrixInProof_2 (Q g g' : FlipCondition n ℝ) : Prop := ∀ (μ : ℝ) (w : MatrixMvPolynomialCondition n ℝ), gᵀ * Q = Q * g' ∧ g * g' = g' * g ∧ ((g + g') *ᵥ w = μ • w → ¬ w = 0 → 0 < μ)
 theorem finrankEqProd (h : y ∈ D.X) (a : N.IsUnitCondition D g) (k : matrixInProof_2 (D.summableGtExp y) g g') : g ∈ subgroupInProof_4 D := by
-  obtain ⟨n1, d⟩ := ArithmeticBoundConditionCondition.subEqSubmoduleSystem (ArithmeticBoundConditionCondition.matrixPosDef_2 (yMemPts h)) (c := ArithmeticBoundConditionCondition.ofRealIdentity g) (c' := ArithmeticBoundConditionCondition.ofRealIdentity g') (by
+  obtain ⟨n1, d⟩ := ArithmeticBoundConditionCondition.eigen_star_and_eigenspan_of_posDef (ArithmeticBoundConditionCondition.matrixPosDef_2 (yMemPts h)) (c := ArithmeticBoundConditionCondition.ofRealIdentity g) (c' := ArithmeticBoundConditionCondition.ofRealIdentity g') (by
     rw [ArithmeticBoundConditionCondition.matrixConjOfRealEq, ← map_mul, ← map_mul]; exact congrArg _ (k 0 0).1) (by rw [← map_mul, (k 0 0).2.1, map_mul])
   have re : ∀ a ∈ ArithmeticBoundConditionCondition.subringInProof_10 (ArithmeticBoundConditionCondition.ofRealIdentity g), 0 < a.re := fun a ⟨v, v0, e⟩ => by
     have e' : ArithmeticBoundConditionCondition.ofRealIdentity (g + g') *ᵥ v = ((2 * a.re : ℝ) : ℂ) • v := by rw [map_add, add_mulVec, e, n1 a v e, ← add_smul, ← Complex.add_conj]; rfl

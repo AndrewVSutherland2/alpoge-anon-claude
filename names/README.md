@@ -39,7 +39,7 @@ the readable edition and the module it became in the first layout, made by
 [`tools/cluster_all.py`](../tools/cluster_all.py) and [`tools/relayout.py`](../tools/relayout.py). The 26 edited files
 in [`edits/base/`](../edits/base/) (step 3) are at their paths in this layout.
 
-**`renames.tsv`** (5,106 rows; steps 4 and 5, the final names). Columns `release_name` (the qualified name in the
+**`renames.tsv`** (7,407 rows; steps 4 and 5, the final names). Columns `release_name` (the qualified name in the
 release, which identifies the declaration, namespace or field), `kind`, `name` (the last component of its name in
 `projects/`), `qualified_name` (its qualified name there), `basis`, `confidence`, `differs_between_projects` and
 `description`. These are the names chosen or confirmed deliberately; every name not in the table keeps the
@@ -47,11 +47,17 @@ dictionary's word. `basis` says where a name comes from. From step 4: `Read from
 (1,157 rows), `Published statements` (504), `First review` (216), `Same word and statement`
 (138), `Changed after the second check` (65), `Second review` (62), `Follows the first framework version` (27),
 `Decided after review` (18), `Parallel definition` (6). From step 5, the review of inherited words:
-`Inherited word, renamed` (1,245: the dictionary's word had been written for another declaration and is not true
-of this one, which was named from its Lean code), `Inherited word, kept` (1,044: the word was read against the
-declaration and is true of it; `name` is the dictionary's word), `Follows a renamed declaration` (608: a
-machine-made word built on a word that was replaced, changed to match; these were not read individually and have no
-confidence) and `Project 12: as in the other projects` (16: see `scoped.tsv` above).
+`Inherited word, renamed` (1,358: the dictionary's word had been written for another declaration, or is a
+machine-made word naming a published result, and is not true of this one, which was named from its Lean code;
+113 of these were kept on 17 December and renamed on the second reading of 18 December), `Inherited word, kept`
+(931: the word was read against the declaration and is true of it; `name` is the dictionary's word),
+`Machine-made name, renamed` (1,350) and `Machine-made name, kept` (951: the names read on 18 December, each a
+machine-made name that mentions a published result or one of the 480 identified words; it is kept only where the
+declaration is about what the name mentions), `Follows a renamed declaration` (608: a machine-made word built on a
+word that was replaced, changed to match; these were not read individually and have no confidence) and
+`Project 12: as in the other projects` (16: see `scoped.tsv` above). Four declarations in files that no proof file
+imports were renamed too; they are in no index, so they have no row here, and
+[`tools/inherited-words/unbuilt-renames.tsv`](../tools/inherited-words/unbuilt-renames.tsv) lists them.
 `differs_between_projects` is empty when the declaration reads the same in every project that has it; otherwise it
 gives the groups of projects that share one version (for example `14 projects | zeros`). The descriptions are
 editorial summaries, written and checked against the source by Claude readers; they are not the authors', and the

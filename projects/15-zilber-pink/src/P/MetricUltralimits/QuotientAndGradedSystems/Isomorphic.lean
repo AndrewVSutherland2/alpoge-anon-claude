@@ -96,7 +96,7 @@ theorem apply (hg : IdealInclusionCondition h f g) (ha : a.subInProof_3 f ≤ a)
     g.1 (idealInclusion h x) = idealInclusion h ⟨fun k => f.1 (x.1 k), ha ⟨x.1, x.2, rfl⟩⟩ :=
   hg x _ rfl
 
-theorem isomorphicImpl (hg : IdealInclusionCondition h f g) (hg' : IdealInclusionCondition h f g') (ha : a.subInProof_3 f ≤ a) : g = g' :=
+theorem unique (hg : IdealInclusionCondition h f g) (hg' : IdealInclusionCondition h f g') (ha : a.subInProof_3 f ≤ a) : g = g' :=
   gIdentity_29 h fun x => (hg.apply ha x).trans (hg'.apply ha x).symm
 
 theorem mul (hg : IdealInclusionCondition h f g) (hg' : IdealInclusionCondition h f' g') (ha' : a.subInProof_3 f' ≤ a) :

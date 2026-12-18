@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueConePoints.PrimewiseSpans.SrcCompatAevalIffTgtData
 public import P.RationalPointApproximation.BoxShearEstimates.AddBound
 public import P.ResidueConePoints.ProfileLinks.InsertUnionFoldr
@@ -149,7 +149,7 @@ private theorem addBound_118 {σ : Type} [Fintype σ] [DecidableEq σ] {Pl rInPr
           rw [Finset.card_range, hmuImpl]
       _ ≤ K⁻¹ := hfin
 
-theorem artinLSeriesGt {τ : Type} [Fintype τ] [DecidableEq τ] {q : τ → ℕ} [∀ α, NeZero (q α)]
+theorem isUniformLocal_of_pi {τ : Type} [Fintype τ] [DecidableEq τ] {q : τ → ℕ} [∀ α, NeZero (q α)]
     {Z : MixedSampleSpace → ∀ α, ZMod (q α)} (hZImpl : IsUniformLocal Z) (α : τ) : IsUniformLocal fun o => Z o α :=
   evalAddMonoidHomZModGt_2 hZImpl α
 

@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 set_option autoImplicit false
 
 namespace UniformPoints.EssFiniteTypeIffFgTopIffTheory_2.C

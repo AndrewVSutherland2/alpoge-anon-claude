@@ -97,7 +97,7 @@ theorem topBot_7 (𝒰 : Set (W.M.Sub Unit)) : TopBotSupIInfSubtypeData (W.M.gen
 theorem isClosedInProof_5 (I : Finset MixedAlphabetIndex) :
     SmulBoxSpanDisjointUnionRightData {y | StepIntegrableCondition W I y} ∧ IsClosed {y | StepIntegrableCondition W I y} :=
   have h := topBot_7 (W := W) (subInProof_66 W I)
-  ⟨⟨h.stepEqBot, fun c _ => h.stepBoundInProof c, fun _ hx _ => h.stepEqIcc hx⟩, h.isClosedImpl⟩
+  ⟨⟨h.stepEqBot, fun c _ => h.stepBoundInProof c, fun _ hx _ => h.stepEqIcc hx⟩, h.isClosed_setOf_step_mem⟩
 
 theorem StepIntegrableCondition.mono {I J : Finset MixedAlphabetIndex} {y : W.M.F} (h : StepIntegrableCondition W I y)
     (hJImpl : J ⊆ I) : StepIntegrableCondition W J y :=
@@ -120,7 +120,7 @@ theorem moveIdentity_3 {I : Finset MixedAlphabetIndex} {y : W.M.F}
 theorem moveIdentity_4 {I : Finset MixedAlphabetIndex} {x : PartitionPath MixedAlphabetIndex} (h : x.IsFiltrationOn I) : RenamingDisjointCondition I (W.F x) :=
   moveIdentity_3 fun t => FiniteMassSubmoduleSystem.aMembership_7 (.gen ⟨x, t, ⟨I, h⟩, h, rfl⟩)
 
-theorem existsSubmoduleSystem {ι : Type} [Fintype ι] {S : W.M.Sub ι} (h : SubmoduleSystem.GeneratedBy W.stepSubspaces ι S) :
+theorem exists_finset_generatedBy {ι : Type} [Fintype ι] {S : W.M.Sub ι} (h : SubmoduleSystem.GeneratedBy W.stepSubspaces ι S) :
     ∃ I, SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration W.F I) ι S := by
   induction h with
   | gen hU => obtain ⟨x, a, ⟨I, hI⟩, rfl⟩ := hU; exact ⟨I, .gen ⟨x, a, ⟨I, hI⟩, hI, rfl⟩⟩
@@ -146,7 +146,7 @@ theorem distLeRange_2 (y : W.M.F) {ε : ℝ} (hε : 0 < ε) : ∃ (I : Finset Mi
     (L2Filtration.denseMembership (𝒟 := {S | SubmoduleSystem.GeneratedBy W.stepSubspaces Unit S}) (.gen W.subMembership_2) (.bot Unit)
       (fun _ ha _ => .sup ha) fun a _ => submoduleSystemStrictBound a) y ε hε
   have := fin.fintype
-  choose names hCardEqStep using fun S : Set.range z.step => existsSubmoduleSystem (S.2.choose_spec ▸ argumentInProof_166 _)
+  choose names hCardEqStep using fun S : Set.range z.step => exists_finset_generatedBy (S.2.choose_spec ▸ argumentInProof_166 _)
   exact ⟨Finset.univ.sup names, z, (Metric.mem_ball'.1 hz).le, fin, fun t =>
     (hCardEqStep ⟨_, t, rfl⟩).mono fun _ hU =>
       .gen (moveSubset (Finset.le_sup (Finset.mem_univ ⟨_, t, rfl⟩)) hU)⟩

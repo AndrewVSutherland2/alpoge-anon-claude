@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -27,12 +27,12 @@ structure PrimePrimeLogPosTilesData (c : ℕ) (sc : UltrafilterTendstoAtTopRepDa
   le_one : ∀ α j μ, st α j μ ≤ 1
   tiles : ∀ α, g.LamCondition (st α)
   supp : ∀ α j μ, st α j μ ≠ 0 → ∃ i ∈ Finset.Ico l (l + L), μ ∈ g.tendstoGtElimDistinct i
-  finsuppEqAdd : ArtinLSeriesCondition_5 e st
+  finsuppEqAdd : ProfilesInterlace e st
   posCardLe : ∀ α, (q₀ : ℝ) ^ m * sc.T ^ c ≤ N α
   hLe_4 : ∀ α, (N α : ℝ) * sc.T ^ c ≤ Q α
   hPowBound_17 : ∀ α, sc.Y ^ sc.n * (g.β * sc.T) ^ c ≤ Q α
   hLogBound_3 : ∀ α, Real.log (Q α) ≤ sc.T / 100
-  tilesInProof : ArtinLSeriesCondition_2 e Q (H * (g.β * sc.T) ^ c) 1
+  tilesInProof : SideRatioBound e Q (H * (g.β * sc.T) ^ c) 1
   oneBound_4 : 1 ≤ H
   hLogLePow_5 : Real.log H ≤ sc.T ^ ((1 : ℝ) / 100)
   card_le : (Fintype.card σ : ℝ) ≤ sc.T ^ ((1 : ℝ) / 100)

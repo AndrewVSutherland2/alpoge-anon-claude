@@ -33,10 +33,10 @@ theorem arithmeticArithmetic_4 {i : ℕ} (hi : 8 ≤ i) (a : ℕ) : NumberFieldC
       JacobianCriterionHeights.TopologicalSpaceENNRealCondition.hdownHliftIdealSpan ExplicitBounds.MvPolynomialPolynomialRootClsData.unfoldMvPolynomial
           ExplicitBounds.MvPolynomialPolynomialRootClsData.unfoldHunit) unfoldPassHcalcCard hi a
 
-theorem integerSimpleLeRfl : NumberFieldRelativeInequalityAt := MvPolynomialReflMoveIntegerCases.integerSimple.submoduleLeSum arithmeticInProof_17 expSymConstantZero
+theorem integerSimpleLeRfl : ExplicitVanishingPolynomial := MvPolynomialReflMoveIntegerCases.integerSimple.submoduleLeSum arithmeticInProof_17 expSymConstantZero
     (arithmeticArithmetic_4 le_rfl)
 
-theorem elimInProof_3 : (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (abcStatementSharpInequalityAll d n)) ∧
+theorem elimInProof_3 : (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (iteratedSizeConstant d n)) ∧
     AbcStatement.SharpInequalityAtTowerCondition :=
   MvPolynomialReflMoveIntegerCases.abcStatementSharpInequalityAt_2 arithmeticInProof_17 (arithmeticArithmetic_4 le_rfl) SymbolBound.rangeCoeff_2 aevalDerivationLeRfl
       SharpInequalityReduction.abcStatementLtLog

@@ -76,7 +76,7 @@ theorem subBound_2 (p : valuationSubringInProof L) {k : ℕ} (E : h.SupportMonom
   rw [h1, h2]
   linarith
 
-theorem sumLeSubmoduleSystem (P : Nat.Primes) {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (lamInProof_78 : h.W.IsStepGenerated (RedDisjointEmptyLeftTheory.lam E.z E.R))
+theorem sum_rank_sub_le_localImageDefect (P : Nat.Primes) {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (lamInProof_78 : h.W.IsStepGenerated (RedDisjointEmptyLeftTheory.lam E.z E.R))
     (s : Finset (valuationSubringInProof L)) (hs : ∀ p ∈ s, p.1.P = P) (e : ℕ) (g : valuationSubringInProof L → ℝ)
     (hg : ∀ p ∈ s, ∃ E' : BinaryForms.Data (h.A.res p.1.P).M k, E.ResCondition p E' ∧
       g p = FiniteMassSubmoduleSystem.rank (E'.sections e) - FiniteMassSubmoduleSystem.rank (E.sections e)) :

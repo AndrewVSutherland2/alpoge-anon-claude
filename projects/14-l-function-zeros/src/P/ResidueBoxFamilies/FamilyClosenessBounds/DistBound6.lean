@@ -4,10 +4,10 @@ public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondit
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLeMul2
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.CondSuccConditionAddOfAddEq
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound4
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound9
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound5
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.AbsConePairingSubRangeIoiLe
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLePow2
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound10
 

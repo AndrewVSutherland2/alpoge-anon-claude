@@ -5,11 +5,11 @@ public import P.ResidueBoxFamilies.UniformVariables.AlgebraMapCondition
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
-import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 import P.ResidueBoxFamilies.OrderReduction.RationalPointFamZMod
 import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound6
 import P.ResidueBoxFamilies.FamilyOperations.MonomialSplitting
-import P.ResidueBoxFamilies.UniformVariables.ElimGtComapSubmodule
+import P.ResidueBoxFamilies.UniformVariables.ThresholdSplitCloseness
 
 @[expose] public section
 
@@ -125,7 +125,7 @@ theorem famZMod_14 {θ : ℝ≥0} (hθ : θ ≤ 1) {y : FamImpl w (∀ α, ZMod 
     exact hq'
   have h1 : distLeAdd (famZMod_7 θ q' y) S (Λ + 2 * θ) e := by
     rw [famZModEqComap_2]
-    exact hXDist θ Prod.snd hc' (comapSubmodule_4 _ h)
+    exact hXDist θ Prod.snd hc' (distLeAdd_comap _ h)
   have h2 : distLeAdd (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ q' y)) S (Λ + 2 * θ + 2 * (2 : ℝ≥0) + 2 * (2 : ℝ≥0)) e :=
     univCard_4 2 (hXDist 2 Prod.snd hc' (hXDist 2 Prod.fst hc h1))
   have h3 := univCard_4 θ (hXDist θ Prod.fst hc h2)
@@ -156,7 +156,7 @@ theorem neZeroCard_2 : ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     (∀ α, Real.log (Q₂ α) ≤ sc.T ^ (1 / 1000 : ℝ)) → (∀ α, Nonempty (w.AtTopMeasureCondition sc (Q₂ α) fun m μ => min (a α m μ) θ)) →
     CondSuccCondition (famZMod_4 θ q' (FamImpl.pi fun α => (ζ α).toFamImpl))
       (FamImpl.box (FamImpl.pi fun α => (hMinGt α).toFamImpl) (FamImpl.pi fun α => (minInProof_12 α).toFamImpl))
-      (artinLSeries_4 sc * √(Fintype.card σ)) := by
+      (tRpowNegInv27 sc * √(Fintype.card σ)) := by
   intro w sc σ _ _ q q' Q _ _ _ a θ hValuePos_26 hOneLeExp hT hσ ζ hMinGt minInProof_12 minInProof_14 hζ hPowEqOne minInProof_13 minInProof_15 minInProof_17 minInProof_18 minInProof_20 minInProof_16 minInProof_19 minInProof_21 hq hQ
     hLogLePow_11 hJImpl hTLeH Q₂ _ hQ₂ hLogLePow_18 minInProof_25
   have hT0Impl : (0 : ℝ) ≤ sc.T := le_trans (by positivity) hT.1
@@ -166,9 +166,9 @@ theorem neZeroCard_2 : ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
     (fun α _ _ setoidInProof_19 => MeanFixTheory.distBound_179 hValuePos_26 hOneLeExp hT (hQ α) (hLogLePow_11 α) (hq α) (hJImpl α).1.some (hJImpl α).2.1.some
       (hJImpl α).2.2.some (hTLeH α).1.some (hTLeH α).2.1.some (hTLeH α).2.2.some (hQ₂ α) (hLogLePow_18 α) (minInProof_25 α).some
       (hζ α) (hPowEqOne α) (minInProof_13 α) (minInProof_15 α) (minInProof_16 α) (minInProof_19 α) (minInProof_21 α) setoidInProof_19)
-  have hsq : √(∑ _α : σ, oneInProof sc 3 ^ 2) = artinLSeries_4 sc * √(Fintype.card σ) := by
+  have hsq : √(∑ _α : σ, oneInProof sc 3 ^ 2) = tRpowNegInv27 sc * √(Fintype.card σ) := by
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul (Nat.cast_nonneg _),
-      Real.sqrt_sq he0, artinLSeries_4, mul_comm]
+      Real.sqrt_sq he0, tRpowNegInv27, mul_comm]
   rw [← hsq]
   exact key
 

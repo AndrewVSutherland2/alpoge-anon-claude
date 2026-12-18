@@ -1,6 +1,6 @@
 module
 public import P.GaloisGaussianGeometry.RelativeSizeBounds.FoundationsLemmas3
-public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.Isomorphic
+public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.EvalPairClosure
 
 @[expose] public section
 
@@ -31,7 +31,7 @@ theorem monotoneSubmoduleSystemEq (φ : ℝ) (t : Matrix κ ι ℤ) (S : T.Sub �
     T.subInProof φ (S.map t) = (T.subInProof φ S).map t ⊔ T.scale φ (T.o.pow κ) := by
   have hle : (T.scale φ (T.o.pow ι)).map t ≤ T.scale φ (T.o.pow κ) := by
     rw [univIdentitySupIdentityEq φ closedNIdentityMem_3, univIdentitySupIdentityEq φ closedNIdentityMem_3]; exact SubmoduleSystem.Sub.arithmeticActionSumMemLe t _
-  unfold ClosedSubmoduleSystem.subInProof; rw [SubmoduleSystem.Sub.subDirectSumSubmodules, sup_assoc, sup_eq_right.2 hle]
+  unfold ClosedSubmoduleSystem.subInProof; rw [SubmoduleSystem.Sub.map_sup, sup_assoc, sup_eq_right.2 hle]
 
 theorem directSumIdentity_16 (φ : ℝ) (S : T.Sub ι) (B : T.Sub κ) : T.subInProof φ (S.directSum B) =
     (T.subInProof φ S).directSum (T.subInProof φ B) := by
@@ -86,28 +86,28 @@ namespace SymMapSymSymMapData
 variable (c : SymMapSymSymMapData U V)
 include c
 
-theorem existsIsomSMembership (hS : S ∈ T.L ι) : ∃ S' ∈ T.L ι, (S, S') ∈ evalDistinctEqComapSubmodule (M := T.toCompleteMeasuredSubmoduleSystem) U V ι := by
+theorem existsIsomSMembership (hS : S ∈ T.L ι) : ∃ S' ∈ T.L ι, (S, S') ∈ evalPairClosure (M := T.toCompleteMeasuredSubmoduleSystem) U V ι := by
   obtain ⟨S', h⟩ := c.isom.existsIsomSMembership (sMembership_25 c.gen hS)
   obtain ⟨e, -, he⟩ := tendstoGtEval_3.1 h
   exact ⟨S', sMembership_21 c.mem he, h⟩
 
-theorem baseMem_2 : (T.o.pow ι, T.o.pow ι) ∈ evalDistinctEqComapSubmodule (M := T.toCompleteMeasuredSubmoduleSystem) U V ι := by
+theorem baseMem_2 : (T.o.pow ι, T.o.pow ι) ∈ evalPairClosure (M := T.toCompleteMeasuredSubmoduleSystem) U V ι := by
   obtain ⟨a, hU, hV⟩ := c.base
   have h := evalIdentityEvalMembershipMem (M := T.toCompleteMeasuredSubmoduleSystem) (U := U) (V := V) (ι := ι) a
   rwa [hU, hV] at h
 
-theorem shiftCompDef (t : ℝ) (h : (S, S') ∈ evalDistinctEqComapSubmodule (M := T.toCompleteMeasuredSubmoduleSystem) U V ι) :
-    (T.scale t S, T.scale t S') ∈ evalDistinctEqComapSubmodule (M := T.toCompleteMeasuredSubmoduleSystem) U V ι := by
+theorem shiftCompDef (t : ℝ) (h : (S, S') ∈ evalPairClosure (M := T.toCompleteMeasuredSubmoduleSystem) U V ι) :
+    (T.scale t S, T.scale t S') ∈ evalPairClosure (M := T.toCompleteMeasuredSubmoduleSystem) U V ι := by
   obtain ⟨e, hU, hV⟩ := tendstoGtEval_3.1 h
   choose f hfU hfVImpl using fun a => c.shift t a
   have toFunFinsupp : U ∘ f = fun a => T.scale t (U a) := funext hfU
   have eVImpl : V ∘ f = fun a => T.scale t (V a) := funext hfVImpl
-  refine tendstoGtEval_3.2 ⟨fun n => (e n).genDirectSumSubmodules f, ?_, ?_⟩
+  refine tendstoGtEval_3.2 ⟨fun n => (e n).relabel f, ?_, ?_⟩
   · simp only [GenDirectSumSubmodulesMatrixSubCases.evalIdentity_73, toFunFinsupp]; exact tendstoGtEval_4 c.gen.1 t hU
   · simp only [GenDirectSumSubmodulesMatrixSubCases.evalIdentity_73, eVImpl]; exact tendstoGtEval_4 c.mem t hV
 
-theorem baseMem_3 (φ : ℝ) (h : (S, S') ∈ evalDistinctEqComapSubmodule (M := T.toCompleteMeasuredSubmoduleSystem) U V ι) :
-    (T.subInProof φ S, T.subInProof φ S') ∈ evalDistinctEqComapSubmodule (M := T.toCompleteMeasuredSubmoduleSystem) U V ι :=
+theorem baseMem_3 (φ : ℝ) (h : (S, S') ∈ evalPairClosure (M := T.toCompleteMeasuredSubmoduleSystem) U V ι) :
+    (T.subInProof φ S, T.subInProof φ S') ∈ evalPairClosure (M := T.toCompleteMeasuredSubmoduleSystem) U V ι :=
         subSubMemMem h (c.shiftCompDef φ c.baseMem_2)
 end SymMapSymSymMapData
 
@@ -115,7 +115,7 @@ variable (U V) in
 structure SubInfinitePlaceBasicTagCases (S S' : T.Sub ι) : Prop where
   left : S ∈ T.C ι
   right : S' ∈ T.C ι
-  subInProof : ∀ φ, (T.subInProof φ S, T.subInProof φ S') ∈ evalDistinctEqComapSubmodule (M := T.toCompleteMeasuredSubmoduleSystem) U V ι
+  subInProof : ∀ φ, (T.subInProof φ S, T.subInProof φ S') ∈ evalPairClosure (M := T.toCompleteMeasuredSubmoduleSystem) U V ι
 
 namespace SubInfinitePlaceBasicTagCases
 
@@ -136,7 +136,7 @@ variable (c : SymMapSymSymMapData U V)
 include c
 
 theorem hSBaseMem (hS : S ∈ T.C ι) (hS' : S' ∈ T.C ι)
-    (h : (S, S') ∈ evalDistinctEqComapSubmodule (M := T.toCompleteMeasuredSubmoduleSystem) U V ι) :
+    (h : (S, S') ∈ evalPairClosure (M := T.toCompleteMeasuredSubmoduleSystem) U V ι) :
     SubInfinitePlaceBasicTagCases U V S S' := ⟨hS, hS', fun φ => c.baseMem_3 φ h⟩
 
 theorem genMem (a : A) : SubInfinitePlaceBasicTagCases U V (U a) (V a) :=
@@ -151,7 +151,7 @@ theorem existsMemHS (hS : S ∈ T.C ι) : ∃ S', SubInfinitePlaceBasicTagCases 
   have step : ∀ n : ℕ, W n = W (n + 1) ⊔ T.scale n (T.o.pow ι) := fun n => by
     have h := c.baseMem_3 (n : ℝ) (hTotalDegreeLeG (n + 1))
     rw [supAssocSupEqRightEq_2 (Nat.cast_le.2 n.le_succ)] at h
-    exact c.isom.isomorphicImpl (hTotalDegreeLeG n) h
+    exact c.isom.right_unique (hTotalDegreeLeG n) h
   obtain ⟨S', hS', hlim⟩ := T.limit W withTopInProof_6 step
   refine ⟨S', hS, hS', fun φ => ?_⟩
   obtain ⟨n, hn⟩ := exists_nat_ge φ
@@ -170,7 +170,7 @@ theorem valuationIffComap (h : SubInfinitePlaceBasicTagCases U V S S') (h' : Sub
   exact ⟨fun hle => T.strict (by rw [← e]; exact T.rel_eq_zero_of_le hle),
     fun hle => T.strict (by rw [e]; exact T.rel_eq_zero_of_le hle)⟩
 
-theorem isomorphicImpl (h : SubInfinitePlaceBasicTagCases U V S S') (h' : SubInfinitePlaceBasicTagCases U V S X') : S' = X' :=
+theorem right_unique (h : SubInfinitePlaceBasicTagCases U V S S') (h' : SubInfinitePlaceBasicTagCases U V S X') : S' = X' :=
     le_antisymm ((c.valuationIffComap h h').2 le_rfl) ((c.valuationIffComap h' h).2 le_rfl)
 
 theorem baseMem (t : Matrix κ ι ℤ) (h : SubInfinitePlaceBasicTagCases U V S S') : SubInfinitePlaceBasicTagCases U V (S.map t) (S'.map t) :=
@@ -201,7 +201,7 @@ def eNNRealIdentity (S : T.Sub ι) : T.Sub ι := if h : S ∈ T.C ι then (c.exi
 theorem diteEqLeft (hS : S ∈ T.C ι) : SubInfinitePlaceBasicTagCases U V S (c.eNNRealIdentity S) := by
   unfold SymMapSymSymMapData.eNNRealIdentity; simp only [hS, ↓reduceDIte]; exact (c.existsMemHS hS).choose_spec
 
-theorem isomorphicEq (h : SubInfinitePlaceBasicTagCases U V S S') : c.eNNRealIdentity S = S' := c.isomorphicImpl (c.diteEqLeft h.left) h
+theorem isomorphicEq (h : SubInfinitePlaceBasicTagCases U V S S') : c.eNNRealIdentity S = S' := c.right_unique (c.diteEqLeft h.left) h
 end SymMapSymSymMapData
 
 end ArithmeticProofFramework.IsomTendstoInvNatNhdsZeroTheory

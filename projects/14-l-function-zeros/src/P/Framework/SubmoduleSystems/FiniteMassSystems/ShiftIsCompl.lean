@@ -2,7 +2,7 @@ module
 
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 public import P.Framework.SubmoduleSystems.CAT0Geometry.ProdMkLeftHn
-public import P.Framework.SubmoduleSystems.MeasuredSystems.UltrafilterSubmoduleSystemProduct
+public import P.Framework.SubmoduleSystems.MeasuredSystems.Ultraproduct
 import P.Framework.SubmoduleSystems.CAT0Geometry.FinrankBoundEqMatrix
 
 @[expose] public section

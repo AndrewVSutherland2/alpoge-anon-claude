@@ -117,7 +117,7 @@ theorem lam (h : K.N = T.n) : ∃ l : μ.M, ∀ (z : Fin (T.n + 1) → T.R) (J :
   obtain ⟨a₀, -⟩ := ((fullCondition_2 T).2.2 m K.N).1 h (o.sec D.y₀)
   have c1 := (((fullCondition_2 T).2.2 m _).2 a₀).1
   obtain ⟨c, hc, -⟩ := prodEqZero.co _ a₀
-  obtain ⟨ν, hν⟩ := KInProof.ex μ (idealMembershipHMMem o (j := 1) T.hNeInProof_2.2)
+  obtain ⟨ν, hν⟩ := KInProof.ex μ (idealMembershipHMMem o (j := 1) T.nu_ne_zero_and_weight_one.2)
   have finsuppStrictBound := (isUnit_det_of_left_inverse (mulEqOne_69 c)).ne_zero
   refine ⟨ν * ψ (T.h * (of fun a j : Fin K.N => T.d (a.cast h) (a₀.t j)).det ^ T.k) /
     (of fun p j => μ.ξ (K.Bᵀ p) (c.t j)).det ^ T.k, fun z J t Z fromBlocksInProof z1Impl z0 submoduleExpIdentity_5 ht hj hZImpl hJImpl => ?_⟩
@@ -133,7 +133,7 @@ theorem lam (h : K.N = T.n) : ∃ l : μ.M, ∀ (z : Fin (T.n + 1) → T.R) (J :
     (by rw [ht, div_mul_cancel₀ _ ((map_ne_zero_iff _ injectiveInProof_4).2 z0)]) (hZImpl b.succ) (hZImpl 0)).symm
   have d := diagonalIdentity (z1Impl 0) (T.k * (T.n + 1))
   rw [mul_one] at d
-  have e3Impl := mvPolynomialEqEval prodEqZero (u := T.h * (of fun a b => T.d a (t b)).det ^ T.k) submoduleExpIdentity_5 (matrixInProof_483 d (j' := 1) T.hNeInProof_2.2)
+  have e3Impl := mvPolynomialEqEval prodEqZero (u := T.h * (of fun a b => T.d a (t b)).det ^ T.k) submoduleExpIdentity_5 (matrixInProof_483 d (j' := 1) T.nu_ne_zero_and_weight_one.2)
     (by rw [hj, subgroupInProof.integralIdentity, map_mul T.ι, map_pow T.ι]; ring) hJImpl ((KInProof.spanEqPow (F := z 0) (hZImpl 0) _).mulEqSubmodule hν)
   have hp : Z 0 ^ (T.k * (T.n + 1)) = (Z 0 ^ (K.N + 1)) ^ T.k := by rw [← h, pow_mul']
   rw [← e3Impl, submoduleInProof_53, elimEqCard (fun p => μ.ξ (K.Bᵀ p)) Z _ logDetEqMax, e1, e2, hp, div_mul_eq_mul_div, eq_div_iff (pow_ne_zero _ finsuppStrictBound)]

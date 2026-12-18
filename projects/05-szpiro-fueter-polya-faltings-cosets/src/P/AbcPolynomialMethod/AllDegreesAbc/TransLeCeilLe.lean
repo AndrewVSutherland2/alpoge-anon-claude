@@ -5,7 +5,7 @@ import P.AbcPolynomialMethod.DerivativeIdealElimination.GrpOver
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 private theorem finsuppIdentity_6 {σ τ : Type} (g : σ → τ) (w : τ → ℕ) (a : σ →₀ ℕ) :
@@ -320,4 +320,4 @@ theorem transLeCeilLe : WittSubstDegreeBound := by
     rw [hcs]
     linarith
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

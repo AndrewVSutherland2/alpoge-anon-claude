@@ -7,7 +7,7 @@ public import P.BombieriLangHeights.DivisorialModels.LogNonneg
 noncomputable section
 namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
-open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftLangCondition Real
+open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftFormValueInequality Real
 
 private theorem powIdentity_90 {K F : Type} [Field K] [Field F] (z : PointImpl K F) {a : K} (ha : a ∈ z.A) (e : ℕ) :
     z.val (a ^ e) = z.val a ^ e := by

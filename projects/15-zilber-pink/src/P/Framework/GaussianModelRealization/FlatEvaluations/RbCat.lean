@@ -111,7 +111,7 @@ theorem adjoinIdentityBound_13 (F : Flat) [Nonempty A] [Nonempty B] [Nonempty N]
     (fun _ : Unit => evalEqZero_13 N' M q δ) 1 hR normLeC aevalMemSubmodule hP hP
   rw [adjoinIdentityIdentity, oneIdentity_13 F zero_le_one, mul_one,
     adjoinIdentityEqExp_3 F (injectiveInProof_114 hφ)] at h1
-  have h3 := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (s := 1) (fun k : κ × Unit => hb k.1)
+  have h3 := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (s := 1) (fun k : κ × Unit => hb k.1)
     (fun i : ι × Unit => ha i.1) (Matrix.kroneckerMap (· * ·) m 1)) one_pos
   refine (h1.trans (mul_le_mul_of_nonneg_left (h3.trans (h2.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left hp (kroneckerMapTraceEnd.valueNonneg_16 F 1 _)) (Real.exp_pos _).le)))
@@ -151,7 +151,7 @@ theorem adjoinIdentityLeExp (F : Flat) [Nonempty A] [Nonempty B] [Nonempty N] [N
   choose fa' fa ha1Impl ha2Impl ha3Impl ha4 hPowIdentity_35 using ha
   choose gb hVAddEqB hPowEqPowLeOfLeOne_2 using coeffInProof_53
   choose ga hLtSuccIffIdentity hPowEqPowSucc_2 using ha3Impl
-  have e1 := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (s := 1) hb1 ha1Impl m) one_pos
+  have e1 := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (s := 1) hb1 ha1Impl m) one_pos
   have e2 := adjoinIdentityBound_13 F hφ hR hq hb2 ha2Impl realInProof_35 ha4 hBernoulliEqBernoulli'EqZeroOfOdd hPowIdentity_35 m
   have e3Impl := expBound_35 F (s := 1) one_pos hR hVAddEqB hLtSuccIffIdentity m
   have e4 := expIdentityMulLeMulOfNonnegLeftLe F (s := 1) one_pos hPowEqPowLeOfLeOne_2 hPowEqPowSucc_2 m

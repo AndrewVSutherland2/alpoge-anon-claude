@@ -49,7 +49,7 @@ def NumberFieldSmoothCurveCondition_12 (p : ∀ (k F k' F' : Type) [Field k] [Fi
     [IrreducibleSubmoduleCondition k' F'] (X : Frame k F) (X' : Frame k' F') (i : k →+* k') (j : F →+* F') (π : PlaceImpl k F → PlaceImpl k' F')
     (u : F'), SrcSubMembershipConstSrcData X X' i j π u → p k F k' F' X X' i π
 
-def SubmoduleSystemBasisSubmoduleRetData (k₀ k F : Type) [Field k₀] [Field k] [Field F] [Algebra k₀ k] [Algebra k F] : Prop :=
+def DefinedOver (k₀ k F : Type) [Field k₀] [Field k] [Field F] [Algebra k₀ k] [Algebra k F] : Prop :=
   ∃ (F₀ : Type) (_ : Field F₀) (_ : Algebra k₀ F₀) (_ : IrreducibleSubmoduleCondition k₀ F₀) (j : F₀ →+* F), AlgebraMapSubmoduleCondition (algebraMap k₀ k) j
 
 end Arithmetic.ModuliHeights.ArithmeticActionCondition

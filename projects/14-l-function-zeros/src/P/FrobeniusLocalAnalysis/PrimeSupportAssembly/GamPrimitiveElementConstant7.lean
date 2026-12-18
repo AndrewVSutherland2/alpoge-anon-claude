@@ -5,7 +5,7 @@ public import P.GaloisResidueFamilies.RationalApproximationBounds.DistLeCard
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubalgebraBound3
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubalgebraBound10
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.AlgebraMapMapRingHom
-public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubmoduleEqvEqZero
+public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IsUniformLocalLeft
 public import P.GaloisPrimeEstimates.ModulusChanges.TotalDegree
 public import P.GaloisPrimeEstimates.ModulusChanges.AttachHS
 public import P.GaloisResidueFamilies.GaloisStepSchedules.ExceptionalLeLogHeight
@@ -60,7 +60,7 @@ theorem gamPrimitiveElementConstant_5 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeE
   obtain ⟨-, -, -, initInProof_2, hAdm, -⟩ := instFintypeInProof subalgebraInProof R hxF
   obtain ⟨g, -, -, -, -, hdiscInProof_2⟩ := coverInProof_2 subalgebraInProof R hSubalgebraEqLeTrans bi
   have J := fun τ => (hAddEqFromBlocks subalgebraInProof R hxJ bi τ).some
-  have hXLeExp : IsUniformLocal (X (.inr bi)) := R.artinLSeries_28 hJU (.inr bi)
+  have hXLeExp : IsUniformLocal (X (.inr bi)) := R.isUniformLocal_left hJU (.inr bi)
   have hDLeN : 1 ≤ d := by rw [hd]; exact Fintype.card_pos
   have hd1Impl : (1 : ℝ) ≤ d := by exact_mod_cast hDLeN
   have hx1 : 1 ≤ subalgebraInProof.x := by linarith

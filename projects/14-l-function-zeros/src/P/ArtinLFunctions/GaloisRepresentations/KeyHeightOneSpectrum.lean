@@ -6,7 +6,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.NormLeC
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField IsDedekindDomain
 
@@ -176,4 +176,4 @@ theorem keyHeightOneSpectrum [Algebra K M] [IsGalois K M]
 
 end
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

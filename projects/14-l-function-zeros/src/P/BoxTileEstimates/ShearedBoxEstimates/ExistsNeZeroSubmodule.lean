@@ -31,7 +31,7 @@ private theorem sumBound_32 {ι : Type} [Fintype ι] (A : ι → MixedSampleSpac
   rw [e]
   exact measureReal_biUnion_finset_le _ _
 
-private theorem artinLSeriesGt_3 {Γ Δ : Type} (f : Γ → Δ) (Z : MixedSampleSpace → Γ) : IsDeterminedBy (fun o => f (Z o)) Z :=
+private theorem isDeterminedBy_comp {Γ Δ : Type} (f : Γ → Δ) (Z : MixedSampleSpace → Γ) : IsDeterminedBy (fun o => f (Z o)) Z :=
   fun ω ω' h => by simp only [h]
 
 private theorem injectiveElimInr_10 {Pl rInProof_4 σ : Type} (e : InjectiveElimCondition Pl rInProof_4 σ) : Function.Injective (elimInr_18 e) := by

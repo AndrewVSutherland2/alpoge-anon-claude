@@ -71,12 +71,12 @@ theorem matrixAckMembership {w : PairMemDomUpperData L} {sc : UltrafilterTendsto
     {B e : ℝ} (he₀ : 0 ≤ e) (he : (2 : ℝ) ^ g * (e + 3 * g / S) ≤ 1) (hB : B + g * S ^ 46 ≤ G)
     (hB' : (2 : ℝ) ^ g / (64 * k) * (B + g * S ^ 46) ≤ G) (τ : L ≃ₐ[ℚ] L)
     (hL : SubmoduleExpIdentityCondition w sc.ω S sc.n (fun _ (ν : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) =>
-        c₀ • artinLSeries_7 (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
+        c₀ • tiltedStepProfile (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
       (fun _ => q * ⌈S ^ 20⌉₊ ^ (2 * g)) B e)
     {σ : Type} [Fintype σ] [DecidableEq σ] (hEquiv : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × Fin (2 ^ g) ≃ σ)
     {a : σ → (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} (J : ∀ ν, w.MulSemiringActionCarrier sc q (a ν)) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hd : ∀ P ∈ sc.ω.S, ∑ i : σ × (L ≃ₐ[ℚ] L), ZeroFreeHalfPlane.Cone.finrankZMod (P : ℕ) sc.n
-        (slice (2 ^ g) (64 * k) (artinLSeries_7 (n := k) f h η r h (hEquiv.symm i.1).1.1
+        (slice (2 ^ g) (64 * k) (tiltedStepProfile (n := k) f h η r h (hEquiv.symm i.1).1.1
           (if i.2 = τ then (hEquiv.symm i.1).1.2 else Fin.rev (hEquiv.symm i.1).1.2)) (hEquiv.symm i.1).2)
         (a i.1 i.2) ≤ ρ ^ 2) :
     ∀ X : ∀ ν, MixedSampleSpace → expIdentity w.D q, IsUniformLocal (fun o ν => X ν o) →
@@ -169,7 +169,7 @@ theorem matrixAckMembership {w : PairMemDomUpperData L} {sc : UltrafilterTendsto
       le_trans (mul_le_mul_of_nonneg_left (Real.log_le_log hq0Impl (by exact_mod_cast hqQ)) (Nat.cast_nonneg _)) hFinrankIdentity_3
     nlinarith
   let A : Nat.Primes → ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0 :=
-    fun _ ν => artinLSeries_7 (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2)
+    fun _ ν => tiltedStepProfile (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2)
   have hAst : ∀ P ∈ sc.ω.S, ∀ i, MeasurableCondition sc.n (A P i) ∧ ∀ m μ, (A P i m μ : ℝ) ≤ 51 * k :=
     fun P hP i => MeasurableCeilMinLeMinLeftTheory.measurableCondition_49 w.window_spec hIcoInclusion hk hr hP i.1.1 _
   have hASImpl : MeasurableConditionCardCondition sc.ω S sc.n A :=

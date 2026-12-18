@@ -94,7 +94,7 @@ theorem appEqMove (a : R.T.Action (renamingGroup N)) (ha : ∀ (g : renamingGrou
       PartitionPath.evalIffEqMove, subInProof_76]
   have := a.appInProof_3 g (Set.forall_mem_range.2 (R.infMemMemMem hQ hx β)) (R.subConditionRange hQ hf hp hx β)
   rw [← Set.range_comp, show a.app g ∘ R.subInProof_76 x β = _ from funext e] at this
-  exact this.isomorphicImpl (R.subConditionRange hQ hf hp (hQ.move hx g.2) β)
+  exact this.unique (R.subConditionRange hQ hf hp (hQ.move hx g.2) β)
 private theorem tendstoGtSubmoduleSystem {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ ℤ) {y : κ → PartitionPath N}
     (hy : ∀ i, Q (y i)) (b : κ → ℝ) (φ : ℝ) :
     Tendsto (fun t => R.T.normLeN (SubmoduleSystem.Sub.isUnitGtElim v fun i => R.subInProof_76 (y i) (b i) t) φ) atTop

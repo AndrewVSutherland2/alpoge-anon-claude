@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.CardMvPolynomialCondition
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial
 
 namespace CardMvPolynomialCondition_3
@@ -94,7 +94,7 @@ end CardMvPolynomialCondition_3
 
 open CardMvPolynomialCondition_3 in
 theorem logNonneg_4 : CardMvPolynomialCondition_3 := by
-  intro ι κ φ _ _ _ n s k hι hκ hφ hn hnk hs AevalIdentitySubmoduleSystem J z ρ u g τ γ M hJImpl hC hM lamInProof_80
+  intro ι κ φ _ _ _ n s k hι hκ hφ hn hnk hs argumentInProof_169 J z ρ u g τ γ M hJImpl hC hM lamInProof_80
   obtain ⟨hz, hρ, hu⟩ := hC
   have hk : 1 ≤ k := by omega
   have hK : (1 : ℝ) ≤ k := by exact_mod_cast hk
@@ -223,4 +223,4 @@ theorem logNonneg_4 : CardMvPolynomialCondition_3 := by
     rw [hkH, hscImpl]
     nlinarith
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

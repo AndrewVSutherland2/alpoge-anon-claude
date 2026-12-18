@@ -192,7 +192,7 @@ theorem neZeroLeLog_19 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, nsmul_eq_mul]
     push_cast
     exact mul_le_mul_of_nonneg_right realInProof_62 hEBound
-  have hPowEqSubfieldIdentity : radius b ≤ Θ ^ 4 := RpowLeRpowRLeTheory.famProductSubmodules_2 hE.subfieldIdentity_2 hS J submoduleInProof_39 hordle
+  have hPowEqSubfieldIdentity : radius b ≤ Θ ^ 4 := RpowLeRpowRLeTheory.radius_pi_le_pow_four hE.subfieldIdentity_2 hS J submoduleInProof_39 hordle
   have hf2 : radius f ^ 2 ≤ Θ * (Θ + 1) * sc.T ^ (1 / 1000 : ℝ) := by
     have h1 := radius_sq_entropyFiltration_eq_entropy (W := w.A.toGaussianGeometry) hB'.1
     rw [IsUniformLocal.H hB', Fintype.card_pi] at h1

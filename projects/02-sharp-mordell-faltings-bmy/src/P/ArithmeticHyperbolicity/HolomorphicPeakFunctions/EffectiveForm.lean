@@ -94,7 +94,7 @@ def CoeffCondition_4 (V : SpaceMvPolynomialIsCoveringMapOnData X n) (J : X → �
   (∀ f, U.MvPolynomialEvalCondition_3 f → V.MvPolynomialEvalCondition_3 f) ∧ V.MvPolynomialEvalCondition_3 J ∧ (∀ x ∈ V.Ω, J x ≠ 0) ∧
   ∀ O σ, U.IsOpenDifferentiableOnCondition O σ → ∀ ξ ∈ O, σ ξ ∈ V.Ω → (fderiv ℂ (V.p ∘ σ) ξ).det = J (σ ξ)
 
-def genusImpl (C : SpaceMvPolynomialIsCoveringMapOnData X 1) : ℤ := dim (C.countableLeIntermediateField C.α) - C.asIdealEqP
+def l2DimSubDegree (C : SpaceMvPolynomialIsCoveringMapOnData X 1) : ℤ := dim (C.countableLeIntermediateField C.α) - C.asIdealEqP
 
 end SpaceMvPolynomialIsCoveringMapOnData
 

@@ -67,7 +67,7 @@ private lemma powBoundInProof_609 {δ : ℝ} (hδ : 0 < δ) {t r : ℕ} (ht : 1 
       mul_inv_cancel_left₀ hδ.ne' δ⁻¹]
   nlinarith [mul_le_mul_of_nonneg_left (h2.trans h4) h0.le]
 
-private lemma dsimpInProof_2 {𝓦 : ZeroRelativeInequalityAtSubmodule} {z : ℕ} (β : Bd z Λ) :
+private lemma dsimpInProof_2 {𝓦 : TensorClass} {z : ℕ} (β : Bd z Λ) :
     subsemiringMvPolynomial (𝓦 := 𝓦) (3 * β.1) (fun _ : Unit => id) (fun _ => β.valuationInProof_2) fun x =>
       adjoinEqTop (∀ j : Fin z, j < β.1 → x β.2.1.1 (β.2.2 false j) = x β.2.1.2 (β.2.2 true j)) := by
   dsimp only [Bd.valuationInProof_2]

@@ -3208,7 +3208,7 @@ theorem idealEqOne_4 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field 
   haveI : IsAlgClosed (K[X] ⧸ Ideal.span {(X : K[X])}) := IsAlgClosed.of_ringEquiv K _ e.symm
   exact Module.finrank_of_bijective_algebraMap IsAlgClosed.algebraMap_bijective_of_isIntegral
 
-theorem isDedekindDomainEqFinrank_2 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K[X] F]
+theorem sum_ramificationIdx_eq_finrank {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F] [Algebra K[X] F]
     [Algebra (RatFunc K) F] [IsScalarTower K[X] (RatFunc K) F] [FunctionField K F] :
     ∑ P ∈ IsDedekindDomain.primesOverFinset (Ideal.span {(X : K[X])}) (FunctionField.ringOfIntegers K F),
       (Ideal.span {(X : K[X])}).ramificationIdx' P = finrank (RatFunc K) F := by
@@ -3537,7 +3537,7 @@ theorem algebraMapEqFinrank_13 {K F : Type} [Field K] [IsAlgClosed K] [CharZero 
       rw [Finset.mem_coe, hg t ht]; exact hmem t ht
     · intro t ht t' ht' he; exact hinj t ht t' ht' he
   refine ⟨hfin, ?_⟩
-  have hC := congrArg (Nat.cast : ℕ → ℤ) (isDedekindDomainEqFinrank_2 (K := K) (F := F))
+  have hC := congrArg (Nat.cast : ℕ → ℤ) (sum_ramificationIdx_eq_finrank (K := K) (F := F))
   push_cast at hC
   rw [← hC]
   change ∑ᶠ t ∈ {t | u t submoduleExpIdentity_4 < 1}, primrecSucc (u t submoduleExpIdentity_4) = _

@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 import P.MixedShimuraVarieties.MixedSiegelBounds.OfAssociativeAlgebraOfAssociativeRing
 import P.MumfordTateHeights.EffectiveLieBounds.ConstLeAddRight
 import P.MixedShimuraVarieties.MixedSiegelBounds.CoeffWeightedHomogeneousComponentOfModuleFinite

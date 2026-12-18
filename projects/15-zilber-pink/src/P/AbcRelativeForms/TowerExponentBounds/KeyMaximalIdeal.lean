@@ -35,7 +35,7 @@ theorem oneStrictBound_25 {w : FinitePlace k} {π : k} (hπ : order w π = 1) : 
     WithZero.exp_lt_exp]
   norm_num
 
-theorem hcastIsDedekindDomainLe {w : FinitePlace k} {π : k} (hπ : order w π = 1) (n : ℤ)
+theorem intCast_le_uniformizer {w : FinitePlace k} {π : k} (hπ : order w π = 1) (n : ℤ)
     (hn : w (n : k) < 1) : w (n : k) ≤ w π := by
   have h0 : π ≠ 0 := by rintro rfl; simp [hahnSeriesEqZero_2] at hπ
   have hcast : ((n : 𝓞 k) : k) = (n : k) := by simp
@@ -84,7 +84,7 @@ theorem maximalIdealPos {P : FinitePlace F} {w : FinitePlace k} {π : k} {e : �
       exact absurd (hInstFintypeNeZero ▸ hAddBound_16) (not_lt.mpr (one_le_pow₀ hc))
     have hle : P (n : F) ≤ P (algebraMap k F π) := by
       rw [hInstFintypeNeZero, hMvPolynomialEqZero_2]
-      exact pow_le_pow_left₀ (apply_nonneg w _) (hcastIsDedekindDomainLe hπ n hwn) m
+      exact pow_le_pow_left₀ (apply_nonneg w _) (intCast_le_uniformizer hπ n hwn) m
     rw [maximalIdealIff_7, mvPolynomialInProof_37] at hle
     have hcast : ((n : 𝓞 F) : F) = (n : F) := by simp
     rw [← hcast, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap] at hle

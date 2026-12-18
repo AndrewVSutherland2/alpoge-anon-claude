@@ -199,15 +199,15 @@ theorem aevalIdentity_4 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZer
         (R.L' p).logInProof_8 x = (R.L' p).logInProof_8 y → x = y :=
     fun k x y hx hy ht => LocalResolutionData.xIdentity_76 (hFlatEqBy p b) k hx hy ht
   have hUnivRange : ∀ V, (R.L' p).univRange
-      (LocalResolutionData.artinLSeriesLocalResolutionData_3 fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => (R.L' p).flat subalgebraInProof.a₀ (R.S k.1)) V ≤
+      (LocalResolutionData.familySum fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => (R.L' p).flat subalgebraInProof.a₀ (R.S k.1)) V ≤
         subalgebraInProof.mvPolynomialInProof_5 / 2 := by
     intro V
     have h : ((R.L' p).univRange
-        (LocalResolutionData.artinLSeriesLocalResolutionData_3 fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => (R.L' p).flat subalgebraInProof.a₀ (R.S k.1)) V : ℝ) ≤
+        (LocalResolutionData.familySum fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => (R.L' p).flat subalgebraInProof.a₀ (R.S k.1)) V : ℝ) ≤
           (subalgebraInProof.mvPolynomialInProof_5 : ℝ) / 2 := SInfNonnegSumSubtypeTheory.flatLeM (hFlatEqBy p b) (hM b) V
     refine (Nat.le_div_iff_mul_le (by norm_num)).2 ?_
     exact_mod_cast (by linarith : ((R.L' p).univRange
-      (LocalResolutionData.artinLSeriesLocalResolutionData_3  fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => (R.L' p).flat subalgebraInProof.a₀ (R.S k.1)) V : ℝ) * 2 ≤
+      (LocalResolutionData.familySum  fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => (R.L' p).flat subalgebraInProof.a₀ (R.S k.1)) V : ℝ) * 2 ≤
         subalgebraInProof.mvPolynomialInProof_5)
   obtain ⟨σ, algebraMapInProof_146, hBBound_11, hdiscInProof_2, evalInProof_33, hmainImpl⟩ := hI (R.L' p) epInProof_3 (ι := {k : R.cardCharZero // R.subalgebraInProof_18 k = b})
     (subalgebraInProof.mvPolynomialInProof_5 / 2) subalgebraInProof.mvPolynomialInProof_5 (subalgebraInProof.mvPolynomialInProof_5 / 2) (fun k => (R.L' p).flat subalgebraInProof.a₀ (R.S k.1)) (2 * subalgebraInProof.a₀) hcard hm1
@@ -251,7 +251,7 @@ theorem aevalIdentity_4 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZer
     refine Finset.sum_congr rfl fun k _ => ?_
     exact castGtNeSec (R.L' p) (elimSym_2 k.1) hByIdentity_157 (R.L' p).A hClosedBallMembership (hBoundedDegreeIdentity k.1)
   have hidx : (R.L' p).CardZModCondition (R.localResolutionData_3 p.1 p.2 b) = (R.L' p).CardZModCondition
-      (LocalResolutionData.artinLSeriesLocalResolutionData_3 fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => (R.L' p).flat subalgebraInProof.a₀ (R.S k.1)) := by
+      (LocalResolutionData.familySum fun k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b} => (R.L' p).flat subalgebraInProof.a₀ (R.S k.1)) := by
     congr 1
     funext τ j
     exact SInfNonnegSumSubtypeTheory.univEqSum_2 R.subalgebraInProof_18 b _

@@ -6,7 +6,7 @@ namespace Arithmetic.SmoothCurve.NodalFamilyLemmas
 
 
 
-theorem hxAlgebraMap : AvoidsCentersLangConditionCondition_2 := by
+theorem hxAlgebraMap : EmbeddingExtendsToTranscendental := by
   intro _ E L K Ω _ _ _ _ _ _ _ σ x x' hx _ hx'
   set σ' : E →+* Ω := (algebraMap K Ω).comp σ with hσ'
   let φ₀ : Polynomial E →+* Ω := Polynomial.eval₂RingHom σ' x'

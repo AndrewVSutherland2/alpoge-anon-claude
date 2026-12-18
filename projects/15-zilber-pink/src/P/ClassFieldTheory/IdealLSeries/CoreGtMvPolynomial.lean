@@ -104,8 +104,8 @@ private lemma coreGtPow (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q A :
 theorem coreGtMvPolynomial (hL : NumberFieldDifferentiableCondition_3) (hFE : NumberFieldDifferentiableCondition_2) (hO : NumberFieldDifferentiableCondition_4) (K L : Type)
     [Field K] [NumberField K] [Field L] [NumberField L] :
     Core.DifferentiableExpCondition_3
-      (fun s => InfinitePlaceIsDedekindDomainTheory.mvPolynomialInProof_38 hFE K s * (((|(discr L : ℝ)| / |(discr K : ℝ)| : ℝ)) : ℂ) ^ (s / 2))
-      (fun n => (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K n : ℂ)) 1 (nrRealPlaces K + nrComplexPlaces K)
+      (fun s => DedekindZetaLogDeriv.mvPolynomialInProof_38 hFE K s * (((|(discr L : ℝ)| / |(discr K : ℝ)| : ℝ)) : ℂ) ^ (s / 2))
+      (fun n => (DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K n : ℂ)) 1 (nrRealPlaces K + nrComplexPlaces K)
       (nrComplexPlaces K) |(discr L : ℝ)| := by
   have hK0 : (discr K : ℝ) ≠ 0 := by exact_mod_cast discr_ne_zero K
   have hL0Impl : (discr L : ℝ) ≠ 0 := by exact_mod_cast discr_ne_zero L
@@ -118,7 +118,7 @@ theorem coreGtMvPolynomial (hL : NumberFieldDifferentiableCondition_3) (hFE : Nu
     have h2 : ((|discr L| : ℤ) : ℝ) = |(discr L : ℝ)| := by push_cast; rfl
     rw [← h2]; exact_mod_cast h
   have key := coreGtPow _ _ _ _ _ _ _
-    (InfinitePlaceIsDedekindDomainTheory.coreMvPolynomial hL hFE hO K) (div_pos hAbsPosIdentity hCoefficientNormEqMulPos) (by rw [hOneLeMul_3]; exact hL1Impl)
+    (DedekindZetaLogDeriv.coreMvPolynomial hL hFE hO K) (div_pos hAbsPosIdentity hCoefficientNormEqMulPos) (by rw [hOneLeMul_3]; exact hL1Impl)
   rw [hOneLeMul_3] at key
   exact key
 

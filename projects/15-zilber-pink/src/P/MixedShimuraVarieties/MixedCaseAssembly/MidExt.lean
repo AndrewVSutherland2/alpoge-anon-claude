@@ -28,7 +28,7 @@ theorem symCondition_2 (r : TruncCarrier) (e : Ext) : OfAddZModCondition ∧ Sym
   have extInProof_47 : SubmoduleAnalyticOnNhdCondition_2 := r.extInProof_47
   have symCondition : MatrixIsPreconnectedCondition := r.symCondition e.extInProof_30 e.extInProof_31 e.hMap_2
   have conjInProof_22 : ValuationConditionDifferentiableOn := pairIdentityValuationBound_2 e.extInProof_2 e.inlInr extInProof_76 extInProof_40 extInProof_17 extInProof_24 extInProof_50 extInProof_47 symCondition
-  have extInProof_77 : SubmoduleSymCondition_2 := r.extInProof_77 e.extInProof e.hU2Impl
+  have extInProof_77 : SubmoduleSymCondition_2 := r.extInProof_77 e.extInProof e.fderiv_inv_and_det
   have extInProof_74 : LieMvPolynomialCondition_2 := r.extInProof_74 e.idealCondition e.frameInProof_28 e.extInProof_9 extInProof_77
   have extInProof_37 : SubmoduleSpanBoundCondition := r.extInProof_37 e.submoduleMatrix_88 e.hJ2 e.extInProof_86
   have extInProof_41 : AnalyticOnNhdMapsToCondition_2 := r.extInProof_41 e.hJ1 e.hJ2 e.idealCondition e.extInProof_62
@@ -49,7 +49,7 @@ theorem symCondition_2 (r : TruncCarrier) (e : Ext) : OfAddZModCondition ∧ Sym
   have extInProof_56 : MvPolynomialCondition_12 := r.extInProof_56 e.hL2 e.extInProof_10 e.extInProof_8 e.extInProof_86 extInProof_41 extInProof_77 extInProof_88
   have extInProof_58 : PrimrecSubringCondition := r.extInProof_58 hHV hHT
   have extInProof_22 : MvPolynomialSubgroupCondition_6 := r.extInProof_22 e.frameInProof_28
-  have extInProof_4 : SSImpl := r.extInProof_4 e.extInProof e.hU2Impl e.idealCondition e.extInProof_95 e.extInProof_14 extInProof_22
+  have extInProof_4 : SSImpl := r.extInProof_4 e.extInProof e.fderiv_inv_and_det e.idealCondition e.extInProof_95 e.extInProof_14 extInProof_22
   have extInProof_81 : MvPolynomialSubgroupCondition_30 := r.extInProof_81 hHT extInProof_58 extInProof_4
   have extInProof_16 : SubmoduleMatrixCondition_4 := r.extInProof_16
   have extInProof_75 : SubringSubmoduleCondition_5 := r.extInProof_75
@@ -73,7 +73,7 @@ theorem symCondition_2 (r : TruncCarrier) (e : Ext) : OfAddZModCondition ∧ Sym
   have extInProof_65 : CharZeroIsAlgClosedCondition := r.extInProof_65 e.hL2 e.frameInProof_13 e.frameInProof_20 e.extInProof_92 e.extInProof_10 e.extInProof_8
   have extInProof_84 : MvPolynomialSubgroupCondition_40 := r.extInProof_84 e.extInProof e.inlInr e.frameInProof_28 extInProof_45
   have extInProof_61 : SubgroupLieCondition := r.extInProof_61 e.hL3 e.frameInProof_10 e.extInProof_10
-  have extInProof_69 : LieSubmoduleCondition_2 := r.extInProof_69 e.extInProof e.hU2Impl e.extInProof_7
+  have extInProof_69 : LieSubmoduleCondition_2 := r.extInProof_69 e.extInProof e.fderiv_inv_and_det e.extInProof_7
   have extInProof_70 : MvPolynomialSubgroupCondition := r.extInProof_70 e.hL1Impl e.frameInProof_10
   have extInProof_78 : LieToCCondition := r.extInProof_78 e.hL3 e.frameInProof_10
   have extInProof_72 : LieSubmoduleCondition_4 := r.extInProof_72 e.extInProof_7 e.extInProof_9 e.extInProof_23 extInProof_70 extInProof_78

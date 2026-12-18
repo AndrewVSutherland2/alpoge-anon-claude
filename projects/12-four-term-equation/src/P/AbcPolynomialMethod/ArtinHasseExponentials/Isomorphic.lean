@@ -64,7 +64,7 @@ theorem derivativeEqCoeff_2 (F : T[X]) (m : ℕ) : (X * derivative F).coeff m = 
   | zero => simp
   | succ m => rw [coeff_X_mul, coeff_derivative]; push_cast; ring
 
-theorem DerivativeCondition.isomorphicImpl [NoZeroDivisors T] [CharZero T] (h : DerivativeCondition N F L) (h' : DerivativeCondition N G L)
+theorem DerivativeCondition.X_pow_dvd_sub_of_coeff_zero_eq [NoZeroDivisors T] [CharZero T] (h : DerivativeCondition N F L) (h' : DerivativeCondition N G L)
     (h0 : F.coeff 0 = G.coeff 0) (hL : L.coeff 0 = 0) : X ^ N ∣ F - G := by
   have hD : X ^ N ∣ X * derivative (F - G) - (F - G) * L := by
     have e : X * derivative (F - G) - (F - G) * L =

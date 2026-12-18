@@ -2,7 +2,7 @@ module
 
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ResidueField
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.Subring2
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsLocalResolutionDataArtin
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsAdmReduced
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IndicatorOfNotMemIfNeg
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixLePow
 public import P.GaloisPrimeEstimates.TruncatedTowers.MatrixLeToNNReal2
@@ -30,7 +30,7 @@ theorem localResolutionDataLeMatrix (hH : GaloisPrimeEstimates.NeZeroMeasurableC
       radius (E.ℛ.fractionRingAlgebraMap F.y F.q₁ (F.elimInProof_4 j)) ^ 2 - (E.Z ^ k)⁻¹ ≤
         conePairing (E.ℛ.fractionRingAlgebraMap F.y F.q₁ (F.elimInProof_4 j)) (E.ℛ.fractionRingAlgebraMap F.s F.q₁ (F.elimInProof_4 j)) := by
   intro k
-  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.existsLocalResolutionDataArtin (L := L)
+  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.exists_adm_reduced (L := L)
   refine ⟨c₁ + k + 6, ?_⟩
   intro E hE F j
   classical
@@ -44,9 +44,9 @@ theorem localResolutionDataLeMatrix (hH : GaloisPrimeEstimates.NeZeroMeasurableC
   have hEvalAddMonoidHomIdentity : IsUniformLocal (F.elimInProof_4 j) := ((iffCardSubmoduleIndep (E := F.elimInProof_4)).mp hXs).1 j
   have powDvdIdeal : ∀ a : MeasurableBddAboveCarrier L, MeasurableBddAboveCarrier.subringInProof_3 E.g F.m a → ArtinLSeries.lamInProof E.w E.sc E.matrixInProof_11 E.B F.m a :=
     fun a h => ⟨hm1, hmn, E.g, E.logBound, E.hMulLeB, h⟩
-  set a' : MeasurableBddAboveCarrier L := E.idealInclusion (artinLSeriesLocalResolutionData F.V.1 F.V.2 F.r) with ha'
+  set a' : MeasurableBddAboveCarrier L := E.idealInclusion (singleAt F.V.1 F.V.2 F.r) with ha'
   have hBoxConditionGtAlgebraMap : MeasurableBddAboveCarrier.subringInProof_3 E.g F.m a' := IsGaloisNeZeroTheory_2.subringIdealInclusion E fun τ' j' => by
-    simp only [artinLSeriesLocalResolutionData]
+    simp only [singleAt]
     split_ifs
     · exact F.r_le
     · exact Nat.zero_le _
@@ -55,7 +55,7 @@ theorem localResolutionDataLeMatrix (hH : GaloisPrimeEstimates.NeZeroMeasurableC
     funext τ' k' μ
     simp only [NeZeroSubmoduleExpIdentityMLeNData.s, NeZeroSubmoduleExpIdentityMLeNData.y, ha', LocalResolutionData.idealInclusion, Pi.add_apply, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun j' _ => ?_
-    simp only [artinLSeriesLocalResolutionData]
+    simp only [singleAt]
     split_ifs <;> simp_all <;> omega
   have submoduleMatrix_214 := powDvdIdeal _ (IsGaloisMeasureTheoryTheory.subringInProof_81 F)
   have hEqInProof_37 := powDvdIdeal _ hBoxConditionGtAlgebraMap

@@ -8,7 +8,7 @@ namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 variable (hFE : NumberFieldDifferentiableCondition_2) (K : Type) [Field K] [NumberField K]
 
@@ -112,6 +112,6 @@ theorem derivEqLog {s : ℂ} (hs : 1 < s.re) :
   rw [e0, e1, eA, eZ, logDeriv_apply, logDeriv_apply]
   ring
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
 end ClassFieldTheory

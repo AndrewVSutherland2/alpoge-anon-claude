@@ -219,13 +219,13 @@ private theorem NumberFieldMvPolynomialRelationsData.existsMatrixLeadAeval (hG :
     have := hnGe L
     rw [h0, map_zero] at this
     exact hL (v.eq_zero.mp (le_antisymm this (v.nonneg _)))
-  choose AevalIdentitySubmoduleSystem coefInProof_3 hQc using hBoundedDegreeIdentity_3
+  choose argumentInProof_169 coefInProof_3 hQc using hBoundedDegreeIdentity_3
   set N := max 1 (v (algebraMap k F θ)) with hN
   have hN1 : 1 ≤ N := le_max_left _ _
   let optionInProof_5 : Option (Fin (r + 1)) → EffectiveFormCarrier r B := fun o' =>
     o'.elim EffectiveFormCarrier.aevalIdentity_4 fun l => EffectiveFormCarrier.adjoinRootMaximalIdeal l b'
   let coef : Fin ω.g → Fin (r + 1) → IsDomainHenselianLocalRingCondition.Z.K := fun a l =>
-    aeval (fun o' => IsDomainHenselianLocalRingCondition.w (optionInProof_5 o')) (AevalIdentitySubmoduleSystem a b l)
+    aeval (fun o' => IsDomainHenselianLocalRingCondition.w (optionInProof_5 o')) (argumentInProof_169 a b l)
   have hIrreducibleIdentity : ∀ l, IsDomainHenselianLocalRingCondition.Z.ξ l / IsDomainHenselianLocalRingCondition.Z.ξ b = IsDomainHenselianLocalRingCondition.w (EffectiveFormCarrier.adjoinRootMaximalIdeal l b') := fun l =>
     (eq_div_of_mul_eq hValueNeZero_22 (IsDomainHenselianLocalRingCondition.mulIdentity_391 l b')).symm
   have hcoefImpl : ∀ a l, aeval (fun l' => IsDomainHenselianLocalRingCondition.Z.ξ l' / IsDomainHenselianLocalRingCondition.Z.ξ b) (ω.c a b l) = coef a l :=
@@ -238,7 +238,7 @@ private theorem NumberFieldMvPolynomialRelationsData.existsMatrixLeadAeval (hG :
       | some l' => exact hIrreducibleIdentity l'
   have hcvImpl : ∀ a l, coef a l ∈ φ.A ∧ v (φ.val (coef a l)) ≤ 2 ^ g * N ^ g ∧
       (IsNonarchimedean v → v (φ.val (coef a l)) ≤ N ^ g) := fun a l => by
-    obtain ⟨hm, hvImpl⟩ := mvPolynomialIdentity_3 φ (fun o' => IsDomainHenselianLocalRingCondition.w (optionInProof_5 o')) (fun o' => (hw _).1) (AevalIdentitySubmoduleSystem a b l)
+    obtain ⟨hm, hvImpl⟩ := mvPolynomialIdentity_3 φ (fun o' => IsDomainHenselianLocalRingCondition.w (optionInProof_5 o')) (fun o' => (hw _).1) (argumentInProof_169 a b l)
     refine ⟨hm, ?_⟩
     rw [hvImpl]
     refine mvPolynomialLeSupport_2 v (coefInProof_3 a b l) _ hN1 fun o' => ?_

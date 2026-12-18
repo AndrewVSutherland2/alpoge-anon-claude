@@ -24,3 +24,22 @@ from the release and the tables in `names/` alone.
 | `gen_names2.py` | writes `names/renames.tsv` and `names/final-modules.tsv` and copies the records of replacements to `names/occurrences/` |
 | `cascade_scan.py` | where files outside `projects/` mention a name or path that changed |
 | `orig_names_final2.py`, `edited_final2.py` | for the explorer: the release name of every constant of a build of the new tree (with the check that each corresponds to exactly one constant of the build of the edited release), and the final paths of the edited files |
+
+## The passes of 18 December
+
+The review was extended on 18 December 2026 (README, step 5): machine-made names that mention a published result or
+one of the 480 identified words, a second reading of the machine-made names kept on 17 December, the file names, and
+the declarations in files that no proof file imports. `merge2.py`, `gen_names2.py` and `cascade_scan.py` above are
+the versions after these passes; `reconcile2.tsv` and `derived-names.tsv` likewise.
+
+| File | |
+| --- | --- |
+| `inventory3.py` | lists the names of the new pass: a dictionary word that is not one of the 480, still carried, and that has a token naming a published result or contains one of the 480 words; structure fields of the same kind; and the machine-made names kept on 17 December, for a second reading |
+| `brief3.md`, `packets3.py`, `packets3r.py`, `reader_prompt.md` | the readers' instructions with the stricter rule, the packets (items file by file; for the second reading, with the description and reason of 17 December), and the instruction given to each reader |
+| `reread.py`, `reread-changes.tsv` | the names of the second reading that are now renamed |
+| `checkpackets3.py`, `checker_prompt.md` | the packets for the second, independent check, grouped by word family so that parallel copies sit side by side, with the rulings on recurring cases (in the script) |
+| `filebrief.md`, `filepackets.py`, `filecheckbrief.md`, `filecheck.py`, `filemerge.py` | the file-name review: which files are items, the two readers' instructions and packets, and the merge into `file-names.tsv` (`file-reconcile.tsv`: three names settled after the two readings) |
+| `layout4.py` | applies the file names of `file-names.tsv` on top of `layout3.py`'s result |
+| `packet-unimported-1.md`, `unimported-1.tsv`, `unimported-1-check.tsv`, `packet-unimported-2.md`, `unimported-2.tsv` | the twelve declarations in files that no proof file imports: packets, the reader's decisions and the second check of the first six (the six of the second packet were all kept; each statement contains Mathlib's `dedekindZeta` or `riemannZeta`) |
+| `unbuilt-files.tsv`, `unbuilt-renames.tsv`, `patch_unbuilt_decl.py` | the file names of the first six, the four declarations renamed in those files with every line that mentions them, and the script that applies these replacements to the text |
+| `delta_check.py` | checks that a tree with new file names is the previous tree with files moved and import lines changed, and nothing else |

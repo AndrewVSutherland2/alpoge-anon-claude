@@ -114,7 +114,7 @@ theorem Loc.mul {e e' : mvPolynomialMatrix A} {f f' : mvPolynomialMatrix B} (h :
     exact add_le_add (hw _ _ _ (left_ne_zero_of_mul h) (left_ne_zero_of_mul h'))
       (hw' _ _ _ (right_ne_zero_of_mul h) (right_ne_zero_of_mul h'))
 
-theorem productSubmodulesEqSum {P : Type} [Fintype P] {A : P → Type} (e : ∀ p, mvPolynomialMatrix (A p)) (x) :
+theorem supportLeUniv_pi {P : Type} [Fintype P] {A : P → Type} (e : ∀ p, mvPolynomialMatrix (A p)) (x) :
     (pi e).supportLeUniv x = ∑ p, (e p).supportLeUniv fun l => x ⟨p, l⟩ := by
   refine (congrArg (· + ∑ p, (e p).finsuppStrictBound) (Fintype.sum_sigma fun l => (pi e).wt l (x l))).trans ?_
   exact sum_add_distrib.symm

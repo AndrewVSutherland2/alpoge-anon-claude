@@ -40,7 +40,7 @@ include h
 theorem valuationComap : (O.valuation.comap ι).IsEquiv (O'.valuation.comap ι') :=
   Valuation.isEquiv_iff_val_le_one.2 fun {a} => by
     simp only [Valuation.comap_apply, ValuationSubring.valuation_le_one_iff, h]
-theorem submoduleSystem_27 (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M) {L : ℕ} {𝓗 : matrixSymplecticGroup (g + r) ℤ → Prop} (ω z : E) {U U' : LtImpl (g + r) → F}
+theorem thetaSymplecticWitness_of_isEquiv (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M) {L : ℕ} {𝓗 : matrixSymplecticGroup (g + r) ℤ → Prop} (ω z : E) {U U' : LtImpl (g + r) → F}
     {V V' : LtImpl (g + r) → F'} (hU : ∀ x, submoduleInProof_39 L x → (∃ e, ι e = U x ∧ ι' e = V x) ∧ ∃ e, ι e = U' x ∧ ι' e = V' x)
     {t : ExpCondition_3 g r M} (p : ThetaSymplecticWitness L 𝓗 (ι ω) (ι z) U U' O t) : ThetaSymplecticWitness L 𝓗 (ι' ω) (ι' z) V V' O' t := by
   have q := valuationComap ι ι' h
@@ -184,7 +184,7 @@ theorem valuationEqOne_14 (h : subringInProof_34 G c₀ ξ l σ q) (h' : subring
     · rw [h.2.1, h'.2.1]
     · exact (h.2.2 false a ha).trans ((e.2 false a ha).trans (h'.2.2 false a ha).symm)
     · exact (h.2.2 true a ha).trans ((e.2 true a ha).trans (h'.2.2 true a ha).symm)
-theorem comapIffSubmoduleSystem (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M) (I : submoduleSubmoduleZMod g r M m) {O : ValuationSubring ℂ} (h : subringInProof_34 G c₀ ξ l σ q)
+theorem thetaSymplecticWitness_iff_of_comap (hA : SubgroupCoreConditionCondition_2) (lw : Lw g M) (I : submoduleSubmoduleZMod g r M m) {O : ValuationSubring ℂ} (h : subringInProof_34 G c₀ ξ l σ q)
     (e : ∀ a : G.K l T ξ, σ' a ∈ O.comap G.j ↔ σ a ∈ O.comap G.j) :
     ((O.comap G.j).valuation (σ' (ξ I.z)) < 1 ↔ O.valuation (q.2 I.z) < 1) ∧ ∀ 𝓗 (t : ExpCondition_3 g r M),
       ThetaSymplecticWitness l 𝓗 (ξ I.ζ) (ξ I.z) (G.U l) (G.U' l) (SiegelModularVarieties.GaloisOrbitLemmas.natDegreeNeEval_2 (O.comap G.j) σ') t ↔
@@ -192,9 +192,9 @@ theorem comapIffSubmoduleSystem (hA : SubgroupCoreConditionCondition_2) (lw : Lw
   let ι := G.j.comp (finrankBound (G.K l T ξ) σ : G.K l T ξ →+* 𝕃)
   rw [← h.1, ← h.1]
   refine ⟨(valuationComap (finrankBound (G.K l T ξ) σ' : G.K l T ξ →+* 𝕃) ι e).lt_one_iff_lt_one (x := ⟨_, intermediateFieldSubsetAdjoinMem_2 I.z⟩), fun 𝓗 t =>
-    ⟨submoduleSystem_27 (algebraMap (G.K l T ξ) 𝕃) ι e hA lw ⟨_, intermediateFieldSubsetAdjoinMem_2 I.ζ⟩ ⟨_, intermediateFieldSubsetAdjoinMem_2 I.z⟩ fun x hx =>
+    ⟨thetaSymplecticWitness_of_isEquiv (algebraMap (G.K l T ξ) 𝕃) ι e hA lw ⟨_, intermediateFieldSubsetAdjoinMem_2 I.ζ⟩ ⟨_, intermediateFieldSubsetAdjoinMem_2 I.z⟩ fun x hx =>
       ⟨⟨⟨_, condMembership false hx⟩, rfl, h.2.2 false x hx⟩, ⟨_, condMembership true hx⟩, rfl, h.2.2 true x hx⟩,
-    submoduleSystem_27 ι (algebraMap (G.K l T ξ) 𝕃) (fun a => (e a).symm) hA lw ⟨_, intermediateFieldSubsetAdjoinMem_2 I.ζ⟩ ⟨_, intermediateFieldSubsetAdjoinMem_2 I.z⟩ fun x hx =>
+    thetaSymplecticWitness_of_isEquiv ι (algebraMap (G.K l T ξ) 𝕃) (fun a => (e a).symm) hA lw ⟨_, intermediateFieldSubsetAdjoinMem_2 I.ζ⟩ ⟨_, intermediateFieldSubsetAdjoinMem_2 I.z⟩ fun x hx =>
       ⟨⟨⟨_, condMembership false hx⟩, h.2.2 false x hx, rfl⟩, ⟨_, condMembership true hx⟩, h.2.2 true x hx, rfl⟩⟩⟩
 end
 end OptimalSubvarieties.ThetaGaloisOrbits.subgroupInProof_6

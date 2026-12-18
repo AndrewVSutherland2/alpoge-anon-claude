@@ -168,7 +168,7 @@ theorem evalIdentityTwo : PositivityCountCondition := fun p _ t N₀ m₀ c F A 
       agree := fun ψ hψ => (hT ψ hψ).2.2.2.2.2.2.2.2
       natAbsBound_2 := hA
       shape := fun ψ hψ => ⟨G ψ, fun x => by
-        rw [hm ψ hψ, finsuppEqE, HasSumMvPowerSeriesCondition.isomorphicImpl (hT ψ hψ).1 (hG ψ hψ),
+        rw [hm ψ hψ, finsuppEqE, HasSumMvPowerSeriesCondition.unique (hT ψ hψ).1 (hG ψ hψ),
           mul_comm (G ψ)]⟩ }⟩
   ·
     intro g i

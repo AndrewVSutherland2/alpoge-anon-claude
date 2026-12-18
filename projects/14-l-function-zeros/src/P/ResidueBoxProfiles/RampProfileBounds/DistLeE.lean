@@ -122,7 +122,7 @@ theorem distLeE : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
   have hnm : (Fintype.card (Unit × Fin (stepCount β r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     have hr : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
     have := hcTImpl
-    have hi : (0 : ℝ) ≤ (((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
+    have hi : (0 : ℝ) ≤ (((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
     have hAddNeZero : ((2 * r : ℝ≥0) : ℝ) = 2 * (r : ℝ) := by push_cast; ring
     rw [hAddNeZero] at this
     simp only [Fintype.card_prod, Fintype.card_unit, Fintype.card_fin, one_mul, Nat.cast_add, Nat.cast_one]
@@ -157,7 +157,7 @@ theorem distLeE : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDo
   have eqvInProof_54 : ∀ P : Nat.Primes, Eqv fun E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ sc.n) =>
       coreInProof_34 h η β r k₀ w sc.n (α.2 : ℕ) P E := fun P =>
     HantiConstSmulTheory.zModGtUniv (w := w) P sc.n onePointZMod_3 (fun v => some (onePointZMod_3 v)) (rangeIdentity_4 h β r)
-      (fun _ => (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ b => dotProductInProof h η β r k₀ (α.2 : ℕ) (b.2 : ℕ))
+      (fun _ => (interpDenominator β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ b => dotProductInProof h η β r k₀ (α.2 : ℕ) (b.2 : ℕ))
       (fun _ b => (labOfApply (α, b.2)).of_applyInProof) _ (0, 1)
   have isAlgebraicInProof_148 := fun P : Nat.Primes => HantiConstSmulTheory.zModGtCore_2 (w := w) P sc.n
     (fun b : Unit × Fin (stepCount β r + 1) => (matrixInProof_145 (β := β) h η k₀ (α, b.2)).of_applyInProof h η)

@@ -26,7 +26,7 @@ theorem aevalIdentityElim (a : SubmoduleFrameSubalgebraEmbGraphData) (f : ModSpe
   have h3 := ModSpecTheory.aevalIdentity_8 l
   (f.lb.valueEqZero_17 g M l r ⊥ subIsSymm).elim fun 𝒟 =>
     valGt a b l.1 h3 (f.lb.good g M l) (f.fderivGt g M l r ⊥ 𝒟 h3 B κ θ 𝒯 b).1 (f.aevalEqZero_6 g M l r ⊥ 𝒟 h3 B κ θ 𝒯 b)
-theorem valuationRelativeInequalityAt (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : SubMembershipIsFormCondition) (fderivGt : InfinitePlaceModelCondition) (al : MatrixOptCondition) : BaseMatrixCondition := fun g =>
+theorem eventually_thetaModel (a : SubmoduleFrameSubalgebraEmbGraphData) (sumMemMap : SubMembershipIsFormCondition) (fderivGt : InfinitePlaceModelCondition) (al : MatrixOptCondition) : BaseMatrixCondition := fun g =>
   OptimalSubvarieties.PrimesPminLogPminData.mono (OptimalSubvarieties.PrimesPminLogPminData.depGt (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.extInProof_13 g) (a.b.conjInProof_8 g)) (OptimalSubvarieties.PrimesPminLogPminData.depGt (fderivGt g) (aevalEqZero_6 a sumMemMap fderivGt al g)))
     fun _ M0 ⟨⟨go, mu⟩, fderivGt, al⟩ h3 r B κ _ θ 𝒯 b => (mu r ⊥ subIsSymm).elim fun 𝒟 =>
       valGt a b M0 h3 go (fderivGt r ⊥ 𝒟 h3 B κ θ 𝒯 b).1 (al r ⊥ 𝒟 h3 B κ θ 𝒯 b)

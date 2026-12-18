@@ -55,7 +55,7 @@ theorem powEqMatrix_4 (x y : L2Filtration L) : radius (x ⊞₂ y) ^ 2 = conePai
 end One
 
 variable {I : Type} {𝒰 : Ultrafilter I} {L : I → Type u} [∀ i, CompleteRankLattice (L i)] {N : Type u} [CompleteRankLattice N]
-  {U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N} {x y : ∀ i, L2Filtration (L i)} {z w : L2Filtration N}
+  {U : CompleteRankLattice.Ultraproduct 𝒰 L N} {x y : ∀ i, L2Filtration (L i)} {z w : L2Filtration N}
 
 namespace StepIciData
 
@@ -101,7 +101,7 @@ theorem evalBoundInProof_4 (hx : StepIciData U x z) (h : Tendsto (fun i => dist 
   have e : dist z v = 0 := tendsto_nhds_unique (hx.tendstoGtDist hvImpl) h
   rwa [dist_eq_zero.1 e]
 
-theorem adjoinEqTop (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N) (S : ∀ i, L i) :
+theorem adjoinEqTop (U : CompleteRankLattice.Ultraproduct 𝒰 L N) (S : ∀ i, L i) :
     StepIciData U (fun i => ofLatticeElement (S i)) (ofLatticeElement (U.cls S)) := by
   refine zXCondition_6 (FilterDistCondition.lowLeRfl (R := 1) (.of_forall fun i => ?_)) fun a => ?_
   · refine constIff_2 ?_ ?_ <;> intro a <;> simp only [L2Filtration.constEqBot, L2Filtration.stepEqBot_2] <;>
@@ -109,7 +109,7 @@ theorem adjoinEqTop (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct �
   simp only [clsStep, L2Filtration.stepEqBot_2]
   split_ifs <;> first | exact U.idealInclusionEqTop | exact U.clsEqBot | rfl
 
-theorem const (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N) (c : ℝ) : StepIciData U (fun _ => const c) (const c) := by
+theorem const (U : CompleteRankLattice.Ultraproduct 𝒰 L N) (c : ℝ) : StepIciData U (fun _ => const c) (const c) := by
   refine zXCondition_6 (FilterDistCondition.lowLeRfl (R := |c|) (.of_forall fun i => ?_)) fun a => ?_
   · refine constIff_2 ?_ ?_ <;> intro a <;> simp only [L2Filtration.constEqBot] <;> split_ifs <;>
       simp <;> linarith [neg_abs_le c, le_abs_self c]
@@ -167,7 +167,7 @@ theorem natAbsInProof (hx : StepIciData U x z) {c : I → ℝ} {γ : ℝ} (hc : 
   simpa using ((tendsto_const_nhds (x := γ)).sub hc).abs.mul U.tendstoGtLam_4.sqrt
 
 private theorem lamInProof_2 {M : I → Type u} [∀ i, CompleteRankLattice (M i)] {N' : Type u} [CompleteRankLattice N']
-    {U' : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 M N'} {x' : ∀ i, L2Filtration (M i)} {u v : L2Filtration N'} (hvImpl : StepIciData U' x' v)
+    {U' : CompleteRankLattice.Ultraproduct 𝒰 M N'} {x' : ∀ i, L2Filtration (M i)} {u v : L2Filtration N'} (hvImpl : StepIciData U' x' v)
     (hm : Tendsto (fun i => (x' i).firstMoment) 𝒰 (𝓝 u.firstMoment)) (hle : ∀ a, u.step a ≤ v.step a) :
     StepIciData U' x' u := by
   have hPowEqMatrix := integralEqIffOfAeLeIntegrableGtEq hle (tendsto_nhds_unique hvImpl.tendstoGtLim_2 hm).le
@@ -175,7 +175,7 @@ private theorem lamInProof_2 {M : I → Type u} [∀ i, CompleteRankLattice (M i
     (RealValuedLattice.strict hlt).ne (by rw [← L2Filtration.rankMeasure_Ici_eq_val_step, ← L2Filtration.rankMeasure_Ici_eq_val_step, hPowEqMatrix])) ▸ hvImpl
 
 theorem isometryOfDistEq {L' : I → Type u} [∀ i, CompleteRankLattice (L' i)] {N' : Type u} [CompleteRankLattice N']
-    (U' : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L' N')
+    (U' : CompleteRankLattice.Ultraproduct 𝒰 L' N')
     (f : ∀ i, L i →o L' i) (hvImpl : ∀ i a, val (f i a) = val a) (ht : ∀ i, f i ⊤ = ⊤) (F : N →o N')
     (hV : ∀ a, val (F a) = val a) (hT : F ⊤ = ⊤) (hF : ∀ a, F (U.cls a) = U'.cls fun i => f i (a i))
     (hx : StepIciData U x z) :

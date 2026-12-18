@@ -54,7 +54,7 @@ theorem labNonneg {ι : Type} [Fintype ι] [DecidableEq ι] (D : InjectiveNumDat
     apply Finset.sum_nonneg
     intro y _
     generalize D.ρ (num i) y = o
-    cases o <;> simp [artinLSeries_31, artinLSeries_18]
+    cases o <;> simp [optionZeroExtend, revCoeff]
   · exact le_rfl
 
 end ArtinLSeries.GSuppStartTheory

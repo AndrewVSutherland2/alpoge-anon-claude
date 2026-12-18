@@ -90,7 +90,7 @@ private lemma matrixElimEqMatrix_3 (τ : Matrix (Fin g) (Fin g) ℂ) (z : Fin g 
 
 private lemma evalEqZero_146 {I : Option (Fin g) → CharZeroDerivationRankGermData g M}
     {b : CharZeroDerivationRankGermData g M} {A B : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ}
-    (h : MatrixSiegelCondition_77 M I b A B) (τ : Matrix (Fin g) (Fin g) ℂ) (hτ : SiegelImpl τ)
+    (h : ThetaJacobianPolyIdentity M I b A B) (τ : Matrix (Fin g) (Fin g) ℂ) (hτ : SiegelImpl τ)
     (z : Fin g → ℂ) : eval (elimFderivSingle M τ z) (mvPolynomialInProof_997 I b A B) = 0 := by
   have h2 : (2 * Real.pi * Complex.I : ℂ) ^ g ≠ 0 :=
     pow_ne_zero _ (by simp [Real.pi_ne_zero, Complex.I_ne_zero])

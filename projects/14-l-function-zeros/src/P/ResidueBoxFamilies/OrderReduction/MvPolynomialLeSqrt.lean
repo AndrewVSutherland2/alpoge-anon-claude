@@ -3,11 +3,11 @@ module
 public import P.ResidueBoxFamilies.OrderReduction.SupportMonomialLeLog
 public import P.ResidueBoxFamilies.OrderReduction.OrderReductionHypotheses
 public import P.ResidueBoxFamilies.OrderReduction.PadicAlgCl
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix5
 public import P.ResidueBoxFamilies.OrderReduction.RIsCoprimeIffGcdEqOne
 public import P.ResidueBoxFamilies.OrderReduction.FamBoxBound
-public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries3
+public import P.ResidueBoxFamilies.OrderReduction.ShearCarryBounds
 public import P.ResidueBoxProfiles.RationalPointProperty.CoeffConditionGtCard2
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.LamEqMul
@@ -62,7 +62,7 @@ theorem coeffCondition_16 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ : Type
   obtain ⟨u, hu, hd⟩ := h X hX
   exact ⟨u, hu, hd.trans ho⟩
 
-theorem famProductSubmodules_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ]
+theorem abs_radius_sq_pi_sub_le {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ]
     {TrdegOverCondition : σ → ℕ} [∀ α, NeZero (TrdegOverCondition α)] {p' : σ → ℕ → ℝ → ℝ≥0} {ζ : ∀ α, NeZeroFamZModCellData w sc (TrdegOverCondition α) (p' α)}
     (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α)) {E : MixedSampleSpace → ∀ α, ZMod (TrdegOverCondition α)} (hE : IsUniformLocal E) :
     |radius ((FamImpl.pi fun α => (ζ α).toFamImpl).Y E) ^ 2 - ∑ α, rangeIoi sc.n (p' α) (p' α)| ≤
@@ -167,7 +167,7 @@ theorem mvPolynomialLeSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ult
   have hFamBound : ∀ X : MixedSampleSpace → Box q, IsUniformLocal X → radius ((FamImpl.pi fun α => (s.ζ α).toFamImpl).Y X) ≤
       Real.sqrt (BoxTileEstimates.rangeIoi_4 sc.n (ofApply h η (matrixInProof_118 A f))) + Real.sqrt (Fintype.card σ : ℝ) * s2 := by
     intro X hX
-    have h1 := (abs_le.1 (SqrtEqZeroNodesTheory.famProductSubmodules_4 s.good hX)).2
+    have h1 := (abs_le.1 (SqrtEqZeroNodesTheory.abs_radius_sq_pi_sub_le s.good hX)).2
     apply SqrtEqZeroNodesTheory.xLeSqrt_4 (valueNonneg _) (by positivity)
     rw [mul_pow, hSqrtEqCard, hPowIdentity_241, hSqrtEqMulNonneg]
     have : (Fintype.card σ : ℝ) * (1 / sc.T) = Fintype.card σ * sc.T⁻¹ := by ring

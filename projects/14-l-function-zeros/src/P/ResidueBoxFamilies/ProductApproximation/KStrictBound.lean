@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesCutOutInWeight
+public import P.ResidueBoxFamilies.ProductApproximation.StepLevelIndex
 
 @[expose] public section
 
@@ -16,21 +16,21 @@ theorem mulIdentity_972 (h η : ℝ) (k : ℤ) : measureUnitAddTorus h η k = h 
 
 theorem mulIdentity_1271 {h : ℝ} (hh : 0 < h) (β : ℝ) (r : ℕ) (b c : ℝ) (l : ℕ) (t : ℝ) :
     maxMin_4 h β r b c l (h * t) = maxMin_4 1 β r b c l t := by
-  unfold maxMin_4 artinLSeriesCutOutInWeight_3
+  unfold maxMin_4 centerScale
   have h1 : min (7 / 5 * h * b) (h * t) = h * min (7 / 5 * 1 * b) t := by
     rw [mul_min_of_nonneg _ _ hh.le]; ring_nf
   have h2 : max 0 (6 * (h * min (7 / 5 * 1 * b) t) - 3 * (7 / 5 * h) * b - 2 * (h * t)) =
       h * max 0 (6 * min (7 / 5 * 1 * b) t - 3 * (7 / 5 * 1) * b - 2 * t) := by
     rw [mul_max_of_nonneg _ _ hh.le]; ring_nf
   rw [h1, h2]
-  rcases eq_or_ne ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) 0 with hρ | hρ
+  rcases eq_or_ne ((interpDenominator β r : ℕ) : ℝ) 0 with hρ | hρ
   · simp [hρ]
   · rw [div_eq_div_iff (mul_ne_zero (mul_ne_zero three_ne_zero (mul_ne_zero (by norm_num) hh.ne')) hρ)
       (mul_ne_zero (by norm_num) hρ)]
     ring
 
 theorem iffUnfold_3 {h : ℝ} (hh : 0 < h) (η β : ℝ) (k : ℤ) : ExpCondition_10 h η β k ↔ ExpCondition_10 1 η β k := by
-  unfold ExpCondition_10 artinLSeriesCutOutInWeight_3 measureUnitAddTorus
+  unfold ExpCondition_10 centerScale measureUnitAddTorus
   constructor
   · rintro ⟨h1, h2⟩
     constructor <;> nlinarith
@@ -50,8 +50,8 @@ theorem mulBoundInProof_71 {h : ℝ} (hh : 0 < h) (β : ℝ) (r : ℕ) {l : ℕ}
     (hb : b₁ ≤ b₂) (μ : ℝ) :
     maxMin_4 h β r b₁ (r * b₁) l μ ≤ maxMin_4 h β r b₂ (r * b₂) l μ := by
   unfold maxMin_4
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  set a := artinLSeriesCutOutInWeight_3 h
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
+  set a := centerScale h
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
   have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   have hd : |(stepCount β r : ℝ) / 2 - l| ≤ (stepCount β r : ℝ) / 2 := abs_le.mpr ⟨by linarith, by linarith⟩
@@ -81,8 +81,8 @@ theorem cexpNonneg {β : ℝ} (hβ : β ≤ 4) (r : ℕ) : 0 ≤ cexpInProof_2 �
 theorem mulLeOne_5 {h : ℝ} (hh : 0 < h) (β : ℝ) (r : ℕ) {l : ℕ} (hl : l ≤ stepCount β r) {b : ℝ}
     (hb1 : b ≤ 1) (μ : ℝ) : maxMin_4 h β r b (r * b) l μ ≤ 1 := by
   unfold maxMin_4
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  set a := artinLSeriesCutOutInWeight_3 h
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
+  set a := centerScale h
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
   have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   have hR0Impl : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
@@ -98,7 +98,7 @@ theorem mulLeOne_5 {h : ℝ} (hh : 0 < h) (β : ℝ) (r : ℕ) {l : ℕ} (hl : l
     (mul_le_mul_of_nonneg_left (by linarith) hG0Impl).trans (mul_le_mul_of_nonneg_right hG (by positivity))
   have e1 : a * r * b ≤ a * r := mul_le_of_le_one_right (by positivity) hb1
   have e2 : a * (stepCount β r : ℝ) * b ≤ a * stepCount β r := mul_le_of_le_one_right (by positivity) hb1
-  have hρ : ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) = stepCount β r + 2 * r := by simp [artinLSeriesCutOutInWeight_2]
+  have hρ : ((interpDenominator β r : ℕ) : ℝ) = stepCount β r + 2 * r := by simp [interpDenominator]
   apply div_le_one_of_le₀ _ (by positivity)
   rw [hρ]
   nlinarith [mul_nonneg ha.le hR0Impl, mul_nonneg ha.le hr0]
@@ -134,7 +134,7 @@ theorem idealEqZero_3 {h : ℝ} (hh : 0 < h) (η : ℝ) {β : ℝ} (hβ : β ≤
   · rw [Real.toNNReal_eq_zero, sub_nonpos]
     have hθ := cexpNonneg hβ r
     rcases Nat.eq_zero_or_pos r with rfl | hr
-    · have h0 : artinLSeriesCutOutInWeight_2 β 0 = 0 := by simp [artinLSeriesCutOutInWeight_2, stepCount]
+    · have h0 : interpDenominator β 0 = 0 := by simp [interpDenominator, stepCount]
       simp [maxMin_4, h0, hθ]
     · have hb : max 0 (1 - (ν : ℝ) / r) = 0 := by
         apply max_eq_left
@@ -156,7 +156,7 @@ theorem idealReduceIte {h η β : ℝ} {r l ν : ℕ} {k : ℤ} (hP : idealInPro
 theorem expBound_133 {η β : ℝ} (hβ : β ≤ 1 / 20) {k : ℤ} (hk : ExpCondition_10 1 η β k) :
     1.33 ≤ Real.exp (k * η) ∧ Real.exp ((k + 1) * η) ≤ 1.47 := by
   obtain ⟨h1, h2⟩ := hk
-  simp only [artinLSeriesCutOutInWeight_3, measureUnitAddTorus] at h1 h2
+  simp only [centerScale, measureUnitAddTorus] at h1 h2
   constructor <;> norm_num at h1 h2 ⊢ <;> linarith
 
 theorem kNonneg {η : ℝ} (hη : 0 < η) {k : ℤ} (h1 : 1 < Real.exp (k * η)) : 0 ≤ k := by

@@ -240,7 +240,7 @@ structure DeriveSubringConditionExpHeightData : Prop where
   nodes : FieldOfModuli.CoprimeCardCondition
   isIntegralEqMul : FieldOfModuli.MvPolynomialEvalCondition_23
   subringCondition_24 : FieldOfModuli.NumberFieldSmoothCurveCondition_31
-  effectiveMordellIffRoot : FieldOfModuli.PlaceCoprimeCondition
+  genus_add_card_singular_le : FieldOfModuli.PlaceCoprimeCondition
   hyperfilterNeMul : FieldOfModuli.GenusIsAlgClosedCondition
   subringCondition_28 : FieldOfModuli.IsAlgClosedFrameCondition
   subringCondition_35 : FieldOfModuli.IsAlgClosedDerivationCondition_3

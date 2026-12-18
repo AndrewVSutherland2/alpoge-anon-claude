@@ -1,9 +1,9 @@
 module
 
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries5
+public import P.ResidueBoxFamilies.GaloisShiftParameters.FrobeniusCorrelationBound
 public import P.ResidueBoxFamilies.GaloisShiftParameters.TendstoLogAtTopOneLeRpow
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ToNat
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries3
+public import P.ResidueBoxFamilies.GaloisShiftParameters.FiniteFieldAffineSums
 
 @[expose] public section
 
@@ -183,7 +183,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
   have hok : SubTranscendentalCondition.SubalgebraBoundGSuppLogPosStartData D naturalInProof_56 K₀ η β :=
     ⟨hValueNonneg_21, hgleImpl, hByIdentity_781, hByIdentity_535, hByIdentity_563, by linarith, hLogIdentity_3, by linarith⟩
   let φ : (L ≃ₐ[ℚ] L) → ℕ → ℕ → ℕ → ℝ := fun τ b n j =>
-    if hAlgOfSize n then SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.artinLSeries_18 D naturalInProof_56) D.ρ τ b n j
+    if hAlgOfSize n then SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.revCoeff D naturalInProof_56) D.ρ τ b n j
     else 0
   have hT0Impl : powerSeries ≤ Real.log x := by
     have := Real.log_le_log (Real.exp_pos powerSeries) hExpEqLeTrans_3; rwa [Real.log_exp] at this
@@ -212,7 +212,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
         exact hn2
     have hsum : ∑ k ∈ Finset.range (⌊β / η⌋₊ + 1), φ τ b n k =
         ∑ k ∈ Finset.range (⌊β / η⌋₊ + 1),
-          SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.artinLSeries_18 D naturalInProof_56) D.ρ τ b n k :=
+          SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.revCoeff D naturalInProof_56) D.ρ τ b n k :=
       Finset.sum_congr rfl fun k _ => if_pos hn
     have hJImpl : naturalInProof_56 ≤ ⌊β / η⌋₊ + 1 := by
       have h1 : (naturalInProof_56 : ℝ) ≤ β / η := by
@@ -251,7 +251,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
           ← Real.rpow_def_of_pos hx0] at h2
         exact h2
     have hcs : belowHsupp η φ lab num start = belowHsupp η
-        (SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.artinLSeries_18 D naturalInProof_56) D.ρ) lab num start := by
+        (SubTranscendentalCondition.cardInProof_34 (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (SubTranscendentalCondition.revCoeff D naturalInProof_56) D.ρ) lab num start := by
       funext τ u
       unfold belowHsupp
       refine Finset.sum_congr rfl fun i _ => ?_
@@ -294,7 +294,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
         exact_mod_cast hq.2
       · rw [hD, hEvalGtInl]
         exact_mod_cast hLogLePow_13
-    have hArtinLSeriesIdentity_11 : ((naturalInProof_56 : ℕ) : ℤ) = artinLSeries_8 β₁ η := by
+    have hArtinLSeriesIdentity_11 : ((naturalInProof_56 : ℕ) : ℤ) = windowSteps β₁ η := by
       rw [toNatInProof_19, SubTranscendentalCondition.toNatInProof_7]
       exact Int.toNat_of_nonneg (Int.ceil_nonneg (div_nonneg hGaloisField.le hValueNonneg_21.le))
     have naturalInProof_71 : ∀ n : ℕ, x ^ ε ≤ n → (n : ℝ) ≤ x ^ (0.9 : ℝ) → ∀ h' : ℝ,
@@ -348,7 +348,7 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
           _ = Real.log x * (h * x) := by ring
       have h2 : (1 : ℝ) ≤ x ^ ε := Real.one_le_rpow hx1.le hε.le
       linarith [hsq]
-    exact SubTranscendentalCondition.artinLSeries_49 L w sc g q D hx1 rfl rfl expInProof_150 hok listHeightLog hε hδ hCc hLeMaxRightIdentity_35 hsetImpl hNNRealMeasurableCondition naturalInProof_71
+    exact SubTranscendentalCondition.iicRexp_belowHsupp_le L w sc g q D hx1 rfl rfl expInProof_150 hok listHeightLog hε hδ hCc hLeMaxRightIdentity_35 hsetImpl hNNRealMeasurableCondition naturalInProof_71
       (fun ν β' _ _ _ _ detEqFromCols h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl => by
         refine (carrierInProof_34 ν β' detEqFromCols h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl).trans ?_
         have h9Impl : 0 ≤ ∑ n, (nm n : ℝ) ^ 2 * Real.exp (-((st n : ℝ) * η)) :=

@@ -1,5 +1,5 @@
 import P.PadicFrobeniusMethod.LocalFrobeniusData.ContainsSpecialLinearIntermediate2
-import P.PadicFrobeniusMethod.LocalFrobeniusData.OverSubringCondition
+import P.PadicFrobeniusMethod.LocalFrobeniusData.IsCongruenceStep
 import P.PadicFrobeniusMethod.LocalFrobeniusData.SubalgebraForAllDataCondition
 
 set_option autoImplicit false

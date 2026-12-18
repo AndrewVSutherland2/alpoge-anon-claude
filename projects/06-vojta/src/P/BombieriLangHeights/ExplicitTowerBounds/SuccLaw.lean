@@ -9,7 +9,7 @@ noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives
 open Arithmetic.V.EffectiveForm.MvPolynomialBoundedDegreeCondition
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16)
 
 namespace CardCarrierCondition
 

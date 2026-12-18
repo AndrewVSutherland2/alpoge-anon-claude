@@ -17,7 +17,7 @@ theorem originRedHringSecond : PrimeCharPCondition_21 := by
         T.HasChartCoords (P - Q) o fun a => inl (algebraMap k R (e a)) + inr (∑ l, aeval x (c a l) * y l) := by
     intro b
     by_cases hb : T.CommGroupTopologicalSpaceOpenData b
-    · obtain ⟨c, hc⟩ := PrimeCharPCondition_21.relativeInequalityAtGtInl T h0 hb
+    · obtain ⟨c, hc⟩ := PrimeCharPCondition_21.exists_chartCoords_sub_dualNumber T h0 hb
       exact ⟨c, fun _ => hc⟩
     · exact ⟨0, fun h => absurd h hb⟩
   choose c₀ hc₀ using hex
@@ -40,9 +40,9 @@ theorem originRedHringSecond : PrimeCharPCondition_21 := by
   · intro R _ _ b x y P Q hP hQ
     by_cases hb : T.CommGroupTopologicalSpaceOpenData b
     swap
-    · exact PrimeCharPCondition_21.relativeInequalityAt_19 T hP hb _ _ _
-    have hxb : x b = 1 := by simpa using congrArg TrivSqZeroExt.fst (T.relativeInequalityAtIff hQ).1
-    have hyb : y b = 0 := by simpa using congrArg TrivSqZeroExt.snd (T.relativeInequalityAtIff hP).1
+    · exact PrimeCharPCondition_21.hasChartCoords_of_not_admissible T hP hb _ _ _
+    have hxb : x b = 1 := by simpa using congrArg TrivSqZeroExt.fst (T.eq_one_and_aeval_eq_zero hQ).1
+    have hyb : y b = 0 := by simpa using congrArg TrivSqZeroExt.snd (T.eq_one_and_aeval_eq_zero hP).1
     refine PrimeCharPCondition_21.eqUpdateIffEq T (hc₀ b hb R x y P Q hP hQ) (funext fun a => ?_)
     have h : ∀ l, aeval x (X b * C a b l - if l = b then ∑ j, X j * C a b j else 0) * y l =
         aeval x (c₀ b a l) * y l := by

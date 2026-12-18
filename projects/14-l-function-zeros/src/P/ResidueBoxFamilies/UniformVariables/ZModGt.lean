@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.UniformVariables.ActAct
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard
-public import P.ResidueBoxFamilies.UniformVariables.ComapSubmodule3
+public import P.ResidueBoxFamilies.UniformVariables.LargeModulusShiftComparison
 public import P.ResidueBoxFamilies.UniformVariables.ZModGtFamZMod
 public import P.Framework.SubmoduleSystems.CAT0Geometry.TendstoLimUnderEqGe2
 

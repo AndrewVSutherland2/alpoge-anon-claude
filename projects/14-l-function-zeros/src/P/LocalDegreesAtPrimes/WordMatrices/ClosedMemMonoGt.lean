@@ -42,7 +42,7 @@ theorem subMatrix_3 (d : ArakelovDegree A) {S : A.M.Sub Unit} (hS : A.IsStepGene
   rw [ArakelovDegree.supportGtLog, SubmoduleSystem.Sub.comapIffValuation_4, top_inf_eq, d.matrixEqZero_11 hS, d.matrixEqZero_11 subInProof_24] at key
   have equivPerm : d.rationalMapDegreeDefect (directSumSubspace S ⊤) (Matrix.fromCols 1 (n • (1 : Matrix Unit Unit ℚ))) =
       d.rationalMapDegreeDefect (directSumSubspace ⊤ S) (n • Matrix.fromCols (1 : Matrix Unit Unit ℚ) (n⁻¹ • 1)) :=
-    submoduleSystemSubEq d (Equiv.sumComm Unit Unit) (submoduleSystemDirectSumSubmodules subInProof_24 hS) (fun _ => and_comm)
+    rationalMapDegreeDefect_reindex d (Equiv.sumComm Unit Unit) (submoduleSystemDirectSumSubmodules subInProof_24 hS) (fun _ => and_comm)
       (by rintro _ (_ | _) <;> simp [hn])
   have evalDistinct :
       (directSumSubspace (⊤ : A.M.Sub Unit) S).map (Matrix.fromCols (1 : Matrix Unit Unit ℚ) (n⁻¹ • 1)) = ⊤ :=

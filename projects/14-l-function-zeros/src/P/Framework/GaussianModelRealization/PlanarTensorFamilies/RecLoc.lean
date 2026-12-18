@@ -64,7 +64,7 @@ private theorem labGtRecGt (s : ℝ) (t : mvPolynomialMatrix B) (e : mvPolynomia
     (integralIdentityIdentity_2 s t (e.lab π c q) k).ZXCondition ((integralIdentityIdentity_2 s t (e.lab π c fun _ : Unit => 0) k).recGt (M := M)
       (.inr (.inr ())) (fun x => x) q) := by
   classical
-  refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule (Sum.elim (Sum.elim Sum.inl
+  refine kroneckerMapTraceEnd.ZXCondition.of_pullback (Sum.elim (Sum.elim Sum.inl
       (Sum.elim (Sum.inr ∘ Sum.inl) fun _ => .inr (.inr q₀))) (Sum.inr ∘ Sum.inr))
     ?_ (fun _ _ => 1) ?_ (fun z => ?_) (fun z _ => ?_)
   · rintro ((l | l | ⟨⟩) | p) <;> simp [integralIdentityIdentity_2, mvPolynomialMatrix.lab, kroneckerMapTraceEnd.recGt, h₀]

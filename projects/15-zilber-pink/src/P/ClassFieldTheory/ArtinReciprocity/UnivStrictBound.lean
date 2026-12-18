@@ -17,7 +17,7 @@ namespace SepUnivSummableNatRpowInvTheory
 
 open NumberField NumberField.InfinitePlace Filter Topology
 
-open IsDedekindDomain InfinitePlaceIsDedekindDomainTheory
+open IsDedekindDomain DedekindZetaLogDeriv
 
 private noncomputable def iocIdeal {K : Type*} [Field K] [NumberField K] (n : ℕ)
     (v : HeightOneSpectrum (𝓞 K)) : ℝ :=
@@ -115,7 +115,7 @@ theorem univStrictBound_3 (M : Type*) [Field M] [NumberField M] :
     · simp only [hb, Complex.ofReal_div, Complex.ofReal_cpow (Nat.cast_nonneg (α := ℝ) n),
         Complex.ofReal_natCast]
   have hz : dedekindZeta M s = ((Real.exp (∑' n, b n) : ℝ) : ℂ) := by
-    rw [InfinitePlaceIsDedekindDomainTheory.dedekindZetaEqExp (by simpa using hs), hE, Complex.ofReal_exp]
+    rw [DedekindZetaLogDeriv.dedekindZetaEqExp (by simpa using hs), hE, Complex.ofReal_exp]
   rw [hz, Complex.ofReal_re, Real.log_exp]
   have hb0Impl : ∀ n, 0 ≤ b n := fun n =>
     div_nonneg (div_nonneg (valueNonneg_96 n) (Real.log_natCast_nonneg n))

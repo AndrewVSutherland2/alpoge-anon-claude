@@ -3,7 +3,7 @@ public import P.DiophantineApplications.RationalDistanceHeights.CorollariesCondi
 
 @[expose] public section
 
-namespace Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+namespace Corollaries.RationalDistanceHeights
 
 open NumberField IsDedekindDomain Polynomial WithZero
 
@@ -146,4 +146,4 @@ theorem univImageMemUnionLeft : NumberFieldHeightOneSpectrum_78 := by
     simp only [hρ, ↓reduceIte] at algebraMapInProof_148
     linarith
 
-end Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+end Corollaries.RationalDistanceHeights

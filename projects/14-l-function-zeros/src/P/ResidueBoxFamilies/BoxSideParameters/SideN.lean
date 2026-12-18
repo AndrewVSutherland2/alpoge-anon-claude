@@ -97,7 +97,7 @@ structure SideEqNSideData (C subringMvPolynomial_2 A A₁ cp : ℝ) (c : ℕ) (x
   D₁ : h * (L * (r + 1) * N₀ * κ) * m * (side * Real.log 2) +
       h * (L * (r + 1) * N₀ * κ) * X₁ C n m r side E ε ≤ h * T
   hSqrtLePow_7 : sqrtInProof_7 N₀ κ T o ≤ T ^ (-(6 / 10 : ℝ))
-  hArtinLSeriesLeOne : C * ε + toleranceNine T ≤ 1
+  mul_add_toleranceNine_le_one : C * ε + toleranceNine T ≤ 1
   hPowLeSide_3 : T ^ (1 / 1000 : ℝ) / 10 ≤ U - side * Real.log 2 - c * Real.log T
   sideInProof_3 : PowLeNamesEtaSideData c hOrder_17 T h Y η n (L * (r + 1) * N₀ * κ * (r + 1))
   hExpBound_6 : Real.exp (-(k₀ * η)) ≤ hOrder_17
@@ -146,7 +146,7 @@ structure SideEqNSideData (C subringMvPolynomial_2 A A₁ cp : ℝ) (c : ℕ) (x
   hSqrtLePow_3 : C * sqrtInProof_12 C A₁ r N₀ κ x T o + C * (C * N' * (C / T)) + toleranceNine T ≤ x ^ (-(A₁ / 3))
   hNLePow_2 : N'' * (10 * (C * N' * (100 + hOrder_17 ^ C)) + 300) ≤ T ^ (1 / 100 : ℝ)
   hNLePow : 10 * N'' * (C * N' * (C / T)) ≤ T ^ (-(1 / 2 : ℝ))
-  hArtinLSeriesLePow : 10 * eSImpl C A r N₀ κ hOneNeZero T o ε + toleranceNine T ≤ subringMvPolynomial_2 * ε + x ^ (-(A₁ / 3))
+  ten_mul_eSImpl_add_toleranceNine_le : 10 * eSImpl C A r N₀ κ hOneNeZero T o ε + toleranceNine T ≤ subringMvPolynomial_2 * ε + x ^ (-(A₁ / 3))
 
 theorem PowLeNamesEtaSideData.factsHprod {c : ℕ} {Θ T h Y η : ℝ} {n M : ℕ} (hS : NSideTheory_2.PowLeNamesEtaSideData c Θ T h Y η n M) :
     PowLeNamesEtaSideData c Θ T h Y η n M :=
@@ -205,7 +205,7 @@ theorem sideLeLog : ∀ C : ℝ, 1 ≤ C → ∀ cp : ℝ, 0 < cp → ∃ subrin
   obtain ⟨hP1, hP2⟩ := hSideBound_7 x (by linarith [le_abs_self hSideBound_24, habs hSideBound_24, habs hSide_38, habs hSide_20, habs hSide_31, habs hSide_35, habs hSide_36, habs hSide_24, habs hSide_30, habs hSide_34, habs hSide_26, habs hSide_23]) η n m L side H0
   refine ⟨NSideTheory_2.algebraMapNeZero a x, NSideTheory_2.kappa A₁ x, NSideTheory_2.matrixEqN C A₁ a x, NSideTheory_2.n2Impl C A₁ a x, side - 4 * n,
     side - 4 * n - NSideTheory_2.ofNatCond C * n, side - 4 * n - NSideTheory_2.ofNatCond C * n - n, side - 4 * n - n,
-    side - 4 * n - NSideTheory_2.ofNatCond C * n - n - n, NSideTheory_2.artinLSeries_33 a x, NSideTheory_2.secondScale C A₁ a x, NSideTheory_2.aevalDistinct_6 C A₁ a x,
+    side - 4 * n - NSideTheory_2.ofNatCond C * n - n - n, NSideTheory_2.firstScale a x, NSideTheory_2.secondScale C A₁ a x, NSideTheory_2.aevalDistinct_6 C A₁ a x,
     NSideTheory_2.aevalDistinct_8 C A₁ a x, hP1, hP2, ?_, ?_, ?_, ?_, ?_⟩
   · generalize NSideTheory_2.ofNatCond C * n = k
     omega
@@ -228,7 +228,7 @@ theorem sideLeLog : ∀ C : ℝ, 1 ≤ C → ∀ cp : ℝ, 0 < cp → ∃ subrin
       ⌊Real.log (x ^ (-A₁)) / η⌋ (NSideTheory_2.algebraMapNeZero a x) (NSideTheory_2.kappa A₁ x) (NSideTheory_2.matrixEqN C A₁ a x)
       (NSideTheory_2.n2Impl C A₁ a x) (side - 4 * n) (side - 4 * n - NSideTheory_2.ofNatCond C * n)
       (side - 4 * n - NSideTheory_2.ofNatCond C * n - n) (side - 4 * n - n) (side - 4 * n - NSideTheory_2.ofNatCond C * n - n - n)
-      (NSideTheory_2.artinLSeries_33 a x) (NSideTheory_2.secondScale C A₁ a x) (NSideTheory_2.aevalDistinct_6 C A₁ a x) (NSideTheory_2.aevalDistinct_8 C A₁ a x) :=
+      (NSideTheory_2.firstScale a x) (NSideTheory_2.secondScale C A₁ a x) (NSideTheory_2.aevalDistinct_6 C A₁ a x) (NSideTheory_2.aevalDistinct_8 C A₁ a x) :=
     ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have valuationConditionInsertUniv : NSideTheory_2.LogAckBoundSideData (c₀ + hSideBound_23 + hSideBound_13 + hSideBound_17 + hSideBound_14 + hSideBound_10 + hSideBound_15 + hSideBound_16 + hSideBound_21 + hSideBound_26 + hSideBound_19) B x a n T h Y E ρ o ε U δ :=
     ⟨hT, hh, hhT, hY, hCoeffMemExpBound_2, distInProof_12, hE, hρ, hONonneg_3, ho, hε₀, hε, hδ, hU₁, hU₂⟩
@@ -284,7 +284,7 @@ theorem sideLeLog : ∀ C : ℝ, 1 ≤ C → ∀ cp : ℝ, 0 < cp → ∃ subrin
       R₁ := hLeAbsSelfSide_30
       D₁ := hLeAbsSelfSide_19
       hSqrtLePow_7 := hLeAbsSelfSide_49
-      hArtinLSeriesLeOne := hLeAbsSelfSide_63
+      mul_add_toleranceNine_le_one := hLeAbsSelfSide_63
       hPowLeSide_3 := hLeAbsSelfSide_82
       sideInProof_3 := PowLeNamesEtaSideData.factsHprod hLeAbsSelfSide_10
       hExpBound_6 := hLeAbsSelfSide_58
@@ -329,6 +329,6 @@ theorem sideLeLog : ∀ C : ℝ, 1 ≤ C → ∀ cp : ℝ, 0 < cp → ∃ subrin
       hSqrtLePow_3 := hLeAbsSelfSide_72
       hNLePow_2 := hLeAbsSelfSide
       hNLePow := hLeAbsSelfSide_13
-      hArtinLSeriesLePow := hLeAbsSelfSide_51 }
+      ten_mul_eSImpl_add_toleranceNine_le := hLeAbsSelfSide_51 }
 
 end ArtinLSeries.RampProfiles.NSideTheory

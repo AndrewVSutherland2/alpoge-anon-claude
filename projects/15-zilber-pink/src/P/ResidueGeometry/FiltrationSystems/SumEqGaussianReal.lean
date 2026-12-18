@@ -71,7 +71,7 @@ theorem addEqGaussianReal (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
   have univInProof_12 : ∀ a > 0, ∀ b > 0,
       expInProof_35 ν a b = Real.exp ((∫ p, (a * p.1 + b * p.2) ^ 2 ∂ν) / 2) := fun a ha b hb =>
     (law a b ha.le hb.le).elim fun _ hvImpl => valuationInProof.expIdentity_75 (measurableGtENNReal a b) hvImpl
-  have rothCondition_3 : ∀ a b, expInProof_35 ν a b = Real.exp ((∫ p, (a * p.1 + b * p.2) ^ 2 ∂ν) / 2) := by
+  have argumentInProof_188 : ∀ a b, expInProof_35 ν a b = Real.exp ((∫ p, (a * p.1 + b * p.2) ^ 2 ∂ν) / 2) := by
     intro a b
     have isOpenMemTarget : ∀ u : ℝ, ∀ᶠ τ in 𝓝 (0 : ℝ), 0 < 1 + τ * u := fun u =>
       (by fun_prop : Continuous fun τ : ℝ => 1 + τ * u).continuousAt.eventually
@@ -85,7 +85,7 @@ theorem addEqGaussianReal (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     (measurableGtENNReal s t) measurable_id (fun τ => by simpa only [mul_add, mul_assoc] using all (τ * s) (τ * t))
     (funext fun τ => ?_)
   · rwa [Measure.map_id] at e
-  have ev := rothCondition_3 (τ * s) (τ * t)
+  have ev := argumentInProof_188 (τ * s) (τ * t)
   simp only [expInProof_35, distBound_4] at ev
   rw [mgf_id_gaussianReal, Real.coe_toNNReal _ (integral_nonneg fun p => sq_nonneg _), distBound_4]
   simp only [mgf, mul_add, ← mul_assoc, ev]

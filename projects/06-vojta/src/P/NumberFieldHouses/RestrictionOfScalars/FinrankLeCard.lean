@@ -1,4 +1,4 @@
-import P.NumberFieldHouses.RestrictionOfScalars.IsDedekindDomainLePadicValInt
+import P.NumberFieldHouses.RestrictionOfScalars.PrimePowRamificationDvdDiscr
 import P.NumberFieldHouses.RestrictionOfScalars.IsDedekindDomainLeCard
 
 noncomputable section
@@ -10,9 +10,9 @@ variable {𝔽 : Type} [Field 𝔽] [NumberField 𝔽]
 theorem finrankLeCard_6 (lift : NumberFieldPrimesCondition_3) (P : Nat.Primes) :
     ∃ s : Finset (𝓞 𝔽 →+* WittVectorSubfieldCarrier P), finrank ℚ 𝔽 ≤ s.card + 2 * padicValInt P (discr 𝔽) := by
   classical
-  obtain ⟨s, hs⟩ := isDedekindDomainLeCard (𝔽 := 𝔽) lift P
+  obtain ⟨s, hs⟩ := exists_lifts_card_ge_unramified (𝔽 := 𝔽) lift P
   refine ⟨s, ?_⟩
-  have hr := isDedekindDomainLePadicValInt (𝔽 := 𝔽) P
+  have hr := sum_ramified_le_two_padicValInt_discr (𝔽 := 𝔽) P
   set p : Ideal ℤ := Ideal.span {((P : ℕ) : ℤ)} with hp
   have hprime : Prime ((P : ℕ) : ℤ) := Nat.prime_iff_prime_int.mp P.2
   have hp0 : p ≠ ⊥ := by

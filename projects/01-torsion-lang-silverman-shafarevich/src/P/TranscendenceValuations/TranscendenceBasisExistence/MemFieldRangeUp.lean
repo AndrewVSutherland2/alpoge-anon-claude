@@ -72,7 +72,7 @@ theorem uniformBounds_129 : UniformBounds.GeneralPositionUniformCondition := by
   have ha1Impl (n) (o : Option (Fin δ)) : (o.elim 1 (a n)).totalDegree ≤ δ := by
     cases o
     exacts [totalDegree_one.trans_le δ.zero_le, ha n _]
-  obtain ⟨η, hη⟩ := evalDistinctEqComapSubmodule hPowLeG ρ h ha1Impl hb b0Impl hy
+  obtain ⟨η, hη⟩ := exists_lift_div_of_totalDegree_le hPowLeG ρ h ha1Impl hb b0Impl hy
   have g := generalTypeAdjoin_2 sub evalEqZero_3 l hPowLeG ρ h hk hη (detLogIff l ρ h hξ hT hY ha1Impl hb b0Impl none (fun _ => rfl) hη) (fun i => .inr (some i)) hW subalgebraEqTop
   have totalDegreeIffEval : ∀ P ∉ colLeSpan F y, ∃ x : Fin N → F, (∀ i, x i ∈ U) ∧ colLeSpan F y ≤ colLeSpan F x ∧ P ∉ colLeSpan F x := fun P m => by
     obtain ⟨x, x1, x2Impl, powBoundInProof_2⟩ := aevalIdentity_16 l hPowLeG ρ h hξ hy (Z := fun n => GeneralPosition.points (K n : Set k) (Y n)) (fun n _ p => p.1) hP P m

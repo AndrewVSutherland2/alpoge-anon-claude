@@ -16,18 +16,18 @@ theorem cardIdentity_123 (Φ : Type) [Fintype Φ] (n : ℕ) :
   rw [Fintype.card_prod (Φ × Fin (n + 1)), Fintype.card_fin]; push_cast; rw [mulIdentity_472]
 
 theorem cardBound_223 (Φ : Type) [Fintype Φ] [Nonempty Φ] (n h₀ : ℕ) (hh : (10 : ℝ) ^ 5 ≤ 2 ^ h₀) :
-    (1 : ℝ) ≤ Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1)) ∧
-    (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1)) : ℝ) ≤
+    (1 : ℝ) ≤ Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1)) ∧
+    (Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1)) : ℝ) ≤
       Fintype.card (Φ × Fin (n + 1)) * (1200 * n + 1) * 2 ^ h₀ ∧
     (Fintype.card (Φ × Fin (n + 1)) : ℝ) * (1200 * n + 1) * 2 ^ h₀ ≤
-      640000 * Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1)) := by
+      640000 * Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1)) := by
   haveI := cardCardPosIff (r := n) hh
-  haveI : Nonempty (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀) := inferInstanceAs (Nonempty (Φ × _))
+  haveI : Nonempty (StepLevelIndex Φ (1 / 20) n h₀) := inferInstanceAs (Nonempty (Φ × _))
   have hn0Impl : (0 : ℝ) ≤ n := Nat.cast_nonneg _
   have hΦ : (0 : ℝ) ≤ Fintype.card Φ := Nat.cast_nonneg _
-  have e1 : Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀) = Fintype.card Φ * Fintype.card (StepCountCarrier_2 (1 / 20) n h₀) :=
+  have e1 : Fintype.card (StepLevelIndex Φ (1 / 20) n h₀) = Fintype.card Φ * Fintype.card (StepCountCarrier_2 (1 / 20) n h₀) :=
     Fintype.card_prod Φ (StepCountCarrier_2 (1 / 20) n h₀)
-  have eL : (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1)) : ℝ) =
+  have eL : (Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1)) : ℝ) =
       Fintype.card Φ * Fintype.card (StepCountCarrier_2 (1 / 20) n h₀) * (n + 1) := by
     rw [Fintype.card_prod, Fintype.card_fin, e1]; push_cast; ring
   have mulBoundInProof_3 : (Fintype.card (Φ × Fin (n + 1)) : ℝ) = Fintype.card Φ * (n + 1) := by

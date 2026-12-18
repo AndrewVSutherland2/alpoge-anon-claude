@@ -84,7 +84,7 @@ theorem matrixLeAdd {e N : ℕ} {m : Multiset (Fin k)} (he : e ≤ N + Multiset.
     matrixIdentity_1117 _ (natDegreeLeMultiset D m), ← SubmoduleSystem.Sub.comapEqV]
   exact SubmoduleSystem.Sub.monotoneSetoid _ (SubmoduleSystem.Sub.comapIff_3.1 (matrixLeAdd_7 D he α β))
 
-theorem submoduleSystemSubLe_2 {e N : ℕ} {m : Multiset (Fin k)} (he : e ≤ N + Multiset.card m) (v : Fin k) :
+theorem comapSections_le_cons {e N : ℕ} {m : Multiset (Fin k)} (he : e ≤ N + Multiset.card m) (v : Fin k) :
     subInProof_77 D e m N ≤ subInProof_77 D e (v ::ₘ m) N := by
   rw [comapIdentity_46, ← SubmoduleSystem.Sub.comapIff_3]
   exact matrixLeAdd D he _ _

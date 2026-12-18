@@ -3,7 +3,7 @@ public import P.DiophantineApplications.EffectiveNumberFieldBounds.CorollariesCo
 
 @[expose] public section
 
-namespace Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+namespace Corollaries.RationalDistanceHeights
 
 open NumberField IsDedekindDomain WithZero
 
@@ -64,4 +64,4 @@ theorem logValuation : NumberFieldHeightOneSpectrum_77 := by
   have hwb := (logPos_42 v hq w i).1
   omega
 
-end Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+end Corollaries.RationalDistanceHeights

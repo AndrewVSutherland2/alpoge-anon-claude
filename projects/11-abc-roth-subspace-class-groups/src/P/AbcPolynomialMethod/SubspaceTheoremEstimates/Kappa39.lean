@@ -9,13 +9,13 @@ def kappa39 (IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → 
 
 theorem computableCondition_4 {IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} {C₃ finitePlace_24 C₇ Cₛ : ℕ → ℕ → ℕ → ℕ} {naturalInProof_49 : ℕ
     → ℕ}
-    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : ArithmeticRothCondition_7) (hE : ComputableConditionArithmeticRoth)
+    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : PluckerHeightOfSteps) (hE : SubspaceInequalityOfSteps)
     (h1 : NumberFieldFinitePlaceCondition_6) (h3 : NumberFieldFinrankCondition_31 C₃) (he : NumberFieldFinrankCondition_38 finitePlace_24) (hcb :
         MatrixMatrixCondition_4) (hdm : AbsoluteValueMatrixCondition_4)
     (hdu : AbsoluteValueMaxCondition_2) (hw : NumberFieldLinearIndependent) (h7 : NumberFieldFinrankCondition_32 C₇) (hrh :
         NumberFieldSubmoduleCondition_2) (hn : NumberFieldSubmoduleCondition_4)
     (hs : NumberFieldFinrankCondition_47 Cₛ) (hp : NumberFieldFinrankCondition_41
-        naturalInProof_49) : ComputableCondition_11 (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49) arithmeticRoth_21 :=
+        naturalInProof_49) : ComputableCondition_11 (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49) orthogonalHeightFactor :=
   hE _ C₃ C₇ Cₛ naturalInProof_49 h1 h3 h7 hrh hn hs hp (hG IsUnitSubmonoidCondition C₃ finitePlace_24 hH h3 he hcb hdm hdu hw)
 
 theorem computableConditionGtMax_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {B : ℕ → ℕ} (h : ComputableCondition_11 A B)
@@ -38,18 +38,18 @@ theorem computableConditionGtMax_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {B 
   · exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right hmAImpl hh1Impl) hA
 
 theorem computableConditionGtMax {IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} {C₃ finitePlace_24 C₇ Cₛ : ℕ → ℕ → ℕ → ℕ} {naturalInProof_49 : ℕ → ℕ}
-    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : ArithmeticRothCondition_7) (hE : ComputableConditionArithmeticRoth)
+    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : PluckerHeightOfSteps) (hE : SubspaceInequalityOfSteps)
     (h1 : NumberFieldFinitePlaceCondition_6) (h3 : NumberFieldFinrankCondition_31 C₃) (he : NumberFieldFinrankCondition_38 finitePlace_24) (hcb :
         MatrixMatrixCondition_4) (hdm : AbsoluteValueMatrixCondition_4)
     (hdu : AbsoluteValueMaxCondition_2) (hw : NumberFieldLinearIndependent) (h7 : NumberFieldFinrankCondition_32 C₇) (hrh :
         NumberFieldSubmoduleCondition_2) (hn : NumberFieldSubmoduleCondition_4)
     (hs : NumberFieldFinrankCondition_47 Cₛ) (hp : NumberFieldFinrankCondition_41 naturalInProof_49) (hF : NumberFieldAffineHeightCondition_2) :
-    ComputableCondition_12 fun n R d t => max (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49 n R d t) (arithmeticRoth_21 n) :=
+    ComputableCondition_12 fun n R d t => max (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49 n R d t) (orthogonalHeightFactor n) :=
   computableConditionGtMax_2
     (computableCondition_4 hH hG hE h1 h3 he hcb hdm hdu hw h7 hrh hn hs hp) hF
 
 theorem computableCondition_2 {IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} {C₃ finitePlace_24 C₇ : ℕ → ℕ → ℕ → ℕ} {naturalInProof_49 : ℕ → ℕ}
-    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : ArithmeticRothCondition_7) (hE : ComputableConditionCondition_2)
+    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : PluckerHeightOfSteps) (hE : ComputableConditionCondition_2)
     (h1 : NumberFieldFinitePlaceCondition_6) (h3 : NumberFieldFinrankCondition_31 C₃) (he : NumberFieldFinrankCondition_38 finitePlace_24) (hcb :
         MatrixMatrixCondition_4) (hdm : AbsoluteValueMatrixCondition_4)
     (hdu : AbsoluteValueMaxCondition_2) (hw : NumberFieldLinearIndependent) (h7 : NumberFieldFinrankCondition_32 C₇) (hp :

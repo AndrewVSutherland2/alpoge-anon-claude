@@ -312,7 +312,7 @@ theorem torMulIdentity (a2 : SiegelModularVarieties.F.SubfieldCountableCondition
         rintro _ ⟨a, p, rfl⟩ _ ⟨b, q, rfl⟩
         exact ⟨_, mulIdentity_35 p q, mulIdentity_4 a b⟩)
     beta_reduce at this
-    rwa [(PosSemidefTraceSmulTheory.submoduleSystemMembership_4 ((iffMulVecLinApplyMulVecNeg (yMemPts h)).1 m) _).sNeMass (yMemPts h) rfl, ← Matrix.exp_add_of_commute _ _ (Commute.refl _), ← matrixMapNegEq,
+    rwa [(PosSemidefTraceSmulTheory.ppImpl_smul ((iffMulVecLinApplyMulVecNeg (yMemPts h)).1 m) _).sNeMass (yMemPts h) rfl, ← Matrix.exp_add_of_commute _ _ (Commute.refl _), ← matrixMapNegEq,
       ← addIdentity_2, ← neg_smul, ← add_smul, show (- -2⁻¹ + - -2⁻¹ : ℝ) = 1 by norm_num, one_smul] at this
   · have w : ∀ x ∈ D.X, x - D.y₀ ∈ submoduleInProof_2 U := fun x m => (e.ge m).2
     refine ⟨sInf_le ⟨t.1.2.1, qMemIdealDep h t.1.2.1 (aevalNeElim h (eventually_mem_nhdsWithin.mono fun x m =>

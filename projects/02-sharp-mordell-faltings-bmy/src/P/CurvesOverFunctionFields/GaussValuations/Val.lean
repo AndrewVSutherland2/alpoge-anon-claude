@@ -15,7 +15,7 @@ import P.CurvesOverFunctionFields.GaussValuations.Derivation
 import P.CurvesOverFunctionFields.GaussValuations.ToFunFinrankBound
 import P.CurvesOverFunctionFields.GaussValuations.ConstantH
 import P.CurvesOverFunctionFields.GaussValuations.CharZeroFiniteDimensional
-import P.CurvesOverFunctionFields.GaussValuations.RootSharpMordellConjecture
+import P.CurvesOverFunctionFields.GaussValuations.GaussValuationLeTraceBound
 import P.CurvesOverFunctionFields.GaussValuations.AlgebraMapHtdef
 import P.CurvesOverFunctionFields.GaussValuations.FormHeightCharZero
 import P.CurvesOverFunctionFields.GaussValuations.PushNot

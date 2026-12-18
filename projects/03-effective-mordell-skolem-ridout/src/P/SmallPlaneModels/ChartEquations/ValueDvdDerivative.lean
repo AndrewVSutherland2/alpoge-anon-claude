@@ -23,7 +23,7 @@ theorem specIffMvPolynomial : ∃ G : s.σ.Γ → V.SubringCarrier[X][Y], (∀ c
   choose G hG using fun c => existsSubringMonic (X := V.X) (J := V.J) (e := V.e) (la := V.normLePow c)
     s.σ.two_le V.admissibleInProof_2 (fun o => ⟨_, (V.C o).rangeInProof c⟩)
   exact ⟨G, fun c => ⟨(hG c).1, (hG c).2.1⟩,
-    fun c o => ((hG c).2.2 o).fieldIdentity_2.isomorphicImpl ((V.C o).rangeInProof c).fieldIdentity_2⟩
+    fun c o => ((hG c).2.2 o).fieldIdentity_2.unique ((V.C o).rangeInProof c).fieldIdentity_2⟩
 
 theorem genEqAlgebraMap : ∃ t : ∀ o, (V.X o).F, (∀ o, t o ≠ 0) ∧ ∀ c j,
     MemBijectiveKerBoundedLaData V.X V.J V.e (V.normLePow s.σ.chartSize) 4 fun o => t o • arithmeticInProof_11 (V.e o) (V.normLePow c) j := by

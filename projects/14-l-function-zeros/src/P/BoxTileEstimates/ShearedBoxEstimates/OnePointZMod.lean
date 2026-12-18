@@ -18,7 +18,7 @@ noncomputable section
 
 namespace ArtinLSeries.BoxTileEstimates.CardInsertEqIteEiTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition ArtinLSeries.BoxShearEstimates ArtinLSeries.BoxTileEstimates ArtinLSeries.BoxTileEstimates.BoxNeZeroTheory
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory ArtinLSeries.BoxTileEstimates.IntegerPointFiber ArtinLSeries.BoxShearEstimates ArtinLSeries.BoxTileEstimates ArtinLSeries.BoxTileEstimates.BoxNeZeroTheory
 
 open Classical in
 def onePointZMod_12 (P : Nat.Primes) {k : ℕ} (ν : Fin k → ℤ) : Finset (OnePoint (ZMod (P : ℕ))) :=
@@ -28,7 +28,7 @@ open ZeroFreeHalfPlane.Cone in
 open Classical in
 theorem cardInProof_106 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ]
     [DecidableEq σ] (e : InjectiveElimCondition Pl rInProof_4 σ) (st : σ → ℕ → ℝ → ℝ≥0)
-    (hst : ∀ α, MeasurableCondition sc.n (st α)) (hle : ∀ α j μ, st α j μ ≤ 1) (hplImpl : ArtinLSeriesCondition_5 e st)
+    (hst : ∀ α, MeasurableCondition sc.n (st α)) (hle : ∀ α j μ, st α j μ ≤ 1) (hplImpl : ProfilesInterlace e st)
     (lo hi : ℝ) (hsupp : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi)
     (hs1 : ∀ α j μ, st α j μ ≠ 0 → 1 < μ) (hhi : hi ≤ 19 / 10 * lo) (hlh : lo ≤ hi)
     (σ' : ℝ≥0) (hσ1 : 1 ≤ σ') (realInProof_65 : (σ' : ℝ) ≤ lo)

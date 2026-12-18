@@ -268,7 +268,7 @@ theorem injectiveInProof_79 {d : ℕ} : Function.Injective (orderEqLeadingCoeff 
 section Gaps
 variable {A : Subalgebra ℂ ℂ⸨X⸩} {γ γ' : ℕ}
 
-theorem OrderEncardCondition.isomorphicImpl (h : OrderEncardCondition A γ) (h' : OrderEncardCondition A γ') : γ = γ' :=
+theorem OrderEncardCondition.unique (h : OrderEncardCondition A γ) (h' : OrderEncardCondition A γ') : γ = γ' :=
   Nat.cast_injective (h.2.symm.trans h'.2)
 
 theorem OrderEncardCondition.aEqZero (h : OrderEncardCondition A γ) {y : ℂ⸨X⸩} (hy : y ∈ A) (h0 : AbsoluteValueMvPolynomialCondition (-1) y) : y = 0 := by

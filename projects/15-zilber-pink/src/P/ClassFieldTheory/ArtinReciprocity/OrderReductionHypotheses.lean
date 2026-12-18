@@ -79,7 +79,7 @@ def NumberFieldIsGaloisCondition : Prop :=
 
 structure OrderReductionHypotheses : Prop where
   cardStrictBound_5 : NeZeroDirichletCharacterCondition
-  isDedekindDomainInProof : NumberFieldDifferentiableCondition_3
+  extendedRiemannHypothesis : NumberFieldDifferentiableCondition_3
   discrIdentity : NumberFieldDifferentiableCondition_2
   subringEqOver : NumberFieldDifferentiableCondition
   order : NumberFieldDifferentiableCondition_4

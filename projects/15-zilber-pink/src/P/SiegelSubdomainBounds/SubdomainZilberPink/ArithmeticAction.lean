@@ -1,4 +1,4 @@
-import P.SiegelSubdomainBounds.SubdomainZilberPink.Szpiro
+import P.SiegelSubdomainBounds.SubdomainZilberPink.ZilberPinkHoldsSubdomain
 import P.SiegelSubdomainBounds.SubdomainZilberPink.AckBound
 import P.SiegelSubdomainBounds.SubdomainZilberPink.LieSymplecticGroupConditionModule
 import P.SiegelSubdomainBounds.SubdomainZilberPink.Module

@@ -35,7 +35,7 @@ theorem sumEqPrimes {A : ArithmeticGaussianGeometry} {k : ℕ} (E : ArithmeticGa
     | cons v m ih =>
       obtain ⟨c, hc0, hcs, hle, hrel⟩ := ih
       have h01Impl : subInProof_77 E.toData (d + 1) m (d + 1) ≤ subInProof_77 E.toData (d + 1) (v ::ₘ m) (d + 1) :=
-        submoduleSystemSubLe_2 E.toData (by omega) v
+        comapSections_le_cons E.toData (by omega) v
       have hlg := FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe h01Impl
       set Δ : ℝ := FiniteMassSubmoduleSystem.rank (subInProof_77 E.toData (d + 1) (v ::ₘ m) (d + 1)) -
         FiniteMassSubmoduleSystem.rank (subInProof_77 E.toData (d + 1) m (d + 1)) with hΔ

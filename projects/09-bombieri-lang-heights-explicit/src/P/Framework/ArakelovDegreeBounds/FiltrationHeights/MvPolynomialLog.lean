@@ -3,7 +3,7 @@ module
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.DivRightStep
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.NearUnitLattice
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GaussianReal
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.HasSumLogMulPadicValInt
 

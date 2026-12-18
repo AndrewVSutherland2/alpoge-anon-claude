@@ -4,7 +4,7 @@ public import P.Framework.TensorValuations.LabelSpaceGeometry.FlatAndLiouvilleCe
 public import P.Framework.TensorValuations.LabelSpaceGeometry.ComapIdentity31
 public import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationSpec
 public import P.Framework.TensorValuations.LabelledTensors.MulLeAdd
-import P.Framework.TensorValuations.LabelSpaceGeometry.ExistsBetweenMulPos
+import P.Framework.TensorValuations.LabelSpaceGeometry.CenteredComap
 
 @[expose] public section
 
@@ -20,7 +20,7 @@ theorem TensorValuation.existsFlat_2 {P : Type} (G : TensorValuation P) (ι : Eu
     ∃ F : Flat, F.IsPositivelyHomogeneous ∧ (∀ O, G.distLeAdd O → F.distLeAdd O) ∧
       ∀ x : LabelledTensor EuclideanPlane, (∀ v, c + x.y v ∈ H) →
         F.val x ≤ G.val { x with y := fun v => ι (c + x.y v) } := by
-  exact AddSmulMemDistAddLeftTheory.comapSubmoduleBound_5 G hH hc hι
+  exact AddSmulMemDistAddLeftTheory.exists_homogeneous_flat_le G hH hc hι
 
 private theorem tendstoContinuousLe {f : EuclideanPlane → ℝ} (hf : ConvexOn ℝ Set.univ f) {B : ℝ}
     (hB : ∀ p, f p ≤ B)     (a b : EuclideanPlane) : f a ≤ f b := by

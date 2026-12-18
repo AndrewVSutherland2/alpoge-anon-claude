@@ -44,7 +44,7 @@ theorem setoidLeCard {Φ : Type} [Fintype Φ] [DecidableEq Φ] {β : ℝ} {r : �
     radius ((setoidInProof v q' (FamImpl.pi fun x => (ζ x).toFamImpl)).Y Z) ^ 2 ≤
       ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) / sc.T := by
   set S := ∑ x, rangeIoi sc.n (a x) (a x) + (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) / sc.T
-  set ρ : ℝ≥0 := (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)
+  set ρ : ℝ≥0 := (interpDenominator β r : ℝ≥0)
   set Y := FamImpl.pi fun x => (ζ x).toFamImpl
   have hS : 0 ≤ S := by
     have hpos : ∀ X : MixedSampleSpace → SubringOrderExponentTestData Φ β r → ZMod q, IsUniformLocal X → 0 ≤ S := fun X hX =>

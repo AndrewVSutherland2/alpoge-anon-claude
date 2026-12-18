@@ -47,7 +47,7 @@ theorem matrixEqUniv (U : ι → M.Sub Unit) : detNeZero_2 (of fun (_ : Unit) _ 
 
 theorem mulIdentity_217 (p : Matrix κ μ ℚ) (q : Matrix μ ι ℚ) (U : ι → M.Sub Unit) : (detNeZero_2 q U).map p = detNeZero_2 (p * q) U := by
   unfold detNeZero_2
-  rw [apply_sup_eq_sup_comp (Sub.map p) (Sub.subDirectSumSubmodules p) (Sub.subEqBot_2 p)]
+  rw [apply_sup_eq_sup_comp (Sub.map p) (Sub.map_sup p) (Sub.subEqBot_2 p)]
   exact sup_congr rfl fun i _ => Sub.hIdentity p _ (U i)
 
 theorem matrixIdentity_68 (q : Matrix μ ι ℚ) (q' : Matrix μ ι' ℚ) (U : ι → M.Sub Unit) (U' : ι' → M.Sub Unit) :

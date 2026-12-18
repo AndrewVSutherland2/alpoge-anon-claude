@@ -20,7 +20,7 @@ theorem denNumNormalBGt {G : ℕ → ℕ} (h₀ : ValuationCondition G) : IsDoma
   have t := TupleHeightInequality.denNum (h₀.valuationConditionEffectiveForm 3) fun _ h => liftConditionHmonoHG _ _ ⟨h₀, h⟩
   normalBGt (fun B => NumberFieldSubalgebraCondition_12.isIntegrallyClosedInProof_7 ℚ B) haveIIsFractionRing
     (Cone.filterInProof_2.divisors Cone.filterInProof_2.present
-      (TupleHeightInequality.filterInProof_2.liftCondition_59 t.langInProof_3 t.generatorInProof t.langInProof_2)
+      (TupleHeightInequality.filterInProof_2.liftCondition_59 t.isDivisorial_of_coord t.generatorInProof t.jacobianDet_update_dual)
       (TupleHeightInequality.filterInProof_2.liftCondition_62 t.generatorInProof t.dual t.ext))
 
 theorem hglueHleadHlCommon : TopologicalSpaceSpaceCondition_2 :=

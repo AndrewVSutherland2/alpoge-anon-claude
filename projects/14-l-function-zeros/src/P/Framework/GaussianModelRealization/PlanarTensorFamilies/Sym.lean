@@ -86,7 +86,7 @@ theorem symBound (hc : ∃ ω, c.T ω ≠ 0) (hu : ∃ ω, u.T ω ≠ 0) (q' : E
 theorem symZXCondition : (sym c u n l !₂[0, l]).ZXCondition ((submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) u).mul (indexNodePow l c n)) := by
   refine keyProdIteZero (fun z v => match v with
     | .inl v => cutOutInWeightGt l u (top z (comapDistinct z)) (numMemSpan z) v
-    | .inr v => cutAndInteriorCoordinates_2 l c (fun p => top z ((comapDistinct z).succAbove p)) (mulEqSubring z) v) ?_
+    | .inr v => indexNodePowCoords l c (fun p => top z ((comapDistinct z).succAbove p)) (mulEqSubring z) v) ?_
     (fun z => (symEqTop z).trans (congrArg₂ (· * ·) (inlIdentitySumCongrEq l u _ _).symm (indexNodePowEqProd l c n _ _).symm))
     fun z _ => by
       rw [IteNeRightIffFlatTheory.inlIdentity_4, symEqSum]
@@ -125,7 +125,7 @@ theorem zXConditionCutAndInterior : (symRecGt_2 c n l).ZXCondition ((cardLeMul c
       fun p => funext fun v => by simp only [w, hz v]; exact Fin.insertNth_apply_succAbove _ _ _ _⟩
   refine keyProdIteZero (fun z v => match v with
     | .inl o => o.elim (z (.inl (.inl (.inl false)))) fun v => z (.inr v)
-    | .inr v => cutAndInteriorCoordinates_2 l c (z (.inl (.inl (.inl true)))) (w z) v) ?_ (fun z => ?_) fun z h0 => ?_
+    | .inr v => indexNodePowCoords l c (z (.inl (.inl (.inl true)))) (w z) v) ?_ (fun z => ?_) fun z h0 => ?_
   · rintro ((_ | v) | ⟨j, ⟨⟩ | v⟩) x₁ x₂ h
     · exact h (.inl (.inl (.inl false))) rfl
     · exact h (.inr v) rfl
@@ -134,7 +134,7 @@ theorem zXConditionCutAndInterior : (symRecGt_2 c n l).ZXCondition ((cardLeMul c
         fun p => h _ rfl
       show w x₁ j v = w x₂ j v
       simp only [w, h (.inr v) rfl, h (.inl (.inr v)) rfl, e3Impl]
-  · show (if _ then _ else _) = (if _ then _ else _) * (indexNodePow l c (n + 1)).T (cutAndInteriorCoordinates_2 l c _ (w z))
+  · show (if _ then _ else _) = (if _ then _ else _) * (indexNodePow l c (n + 1)).T (indexNodePowCoords l c _ (w z))
     refine Eq.trans ?_ (congrArg (_ * ·) (indexNodePowEqProd l c (n + 1) _ _).symm)
     split_ifs with hA hB hB
     · obtain ⟨h1, h2⟩ := hw z hA

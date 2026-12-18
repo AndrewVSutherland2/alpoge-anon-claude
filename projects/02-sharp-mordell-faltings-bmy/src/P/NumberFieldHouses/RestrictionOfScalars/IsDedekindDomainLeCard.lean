@@ -84,7 +84,7 @@ private theorem cardEqInertiaDeg (lift : NumberFieldPrimesCondition_3) (P : Nat.
     obtain ⟨φ, -, rfl⟩ := Finset.mem_image.mp hτ
     rw [ht, hkerImpl]
 
-theorem isDedekindDomainLeCard (lift : NumberFieldPrimesCondition_3) (P : Nat.Primes) :
+theorem exists_lifts_card_ge_unramified (lift : NumberFieldPrimesCondition_3) (P : Nat.Primes) :
     ∃ s : Finset (𝓞 𝔽 →+* WittVectorSubfieldCarrier P),
       ∑ q ∈ IsDedekindDomain.primesOverFinset (Ideal.span {((P : ℕ) : ℤ)}) (𝓞 𝔽),
         (if q.ramificationIdx ℤ = 1 then q.inertiaDeg ℤ else 0) ≤ s.card := by

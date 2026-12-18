@@ -7,29 +7,29 @@ noncomputable section
 namespace Arithmetic.Roth.Subspace
 open Complex
 
-private lemma isCompactInProof_5 (n : ℕ) : IsCompact {x : Fin n → ℂ | ArithmeticRothCondition_2 x} := by
-  have h : {x : Fin n → ℂ | ArithmeticRothCondition_2 x} = Set.pi Set.univ (fun _ => Metric.sphere (0 : ℂ) 1) := by
+private lemma isCompactInProof_5 (n : ℕ) : IsCompact {x : Fin n → ℂ | OnUnitTorus x} := by
+  have h : {x : Fin n → ℂ | OnUnitTorus x} = Set.pi Set.univ (fun _ => Metric.sphere (0 : ℂ) 1) := by
     ext x
-    simp [ArithmeticRothCondition_2, Set.mem_pi]
+    simp [OnUnitTorus, Set.mem_pi]
   rw [h]
   exact isCompact_univ_pi fun _ => isCompact_sphere _ _
 
 private lemma powGt_84 {n : ℕ} (k : Fin n) (p : ℤ) :
-    ContinuousOn (fun x : Fin n → ℂ => x k ^ p) {x | ArithmeticRothCondition_2 x} :=
+    ContinuousOn (fun x : Fin n → ℂ => x k ^ p) {x | OnUnitTorus x} :=
   (continuous_apply k).continuousOn.zpow₀ p fun x hx => Or.inl fun h => by
     have h1 : ‖x k‖ = 1 := hx k
     rw [h, norm_zero] at h1
     exact zero_ne_one h1
 
 private lemma continuousOnInProof_17 {n : ℕ} (b : Fin n → ℤ) :
-    ContinuousOn (fun x : Fin n → ℂ => arithmeticRoth_11 x b) {x | ArithmeticRothCondition_2 x} := by
-  unfold arithmeticRoth_11
+    ContinuousOn (fun x : Fin n → ℂ => laurentMonomial x b) {x | OnUnitTorus x} := by
+  unfold laurentMonomial
   exact continuousOn_finsetProd _ fun k _ => powGt_84 k (b k)
 
 private lemma continuousOnGtAdd {s m : ℕ} (c : Fin m → ℂ) (e : Fin m → Fin s → ℤ) (D : ℕ)
     (t : ℝ) :
-    ContinuousOn (fun x => (arithmeticRoth_16 c e x).re + t * arithmeticRoth_43 D x) {x | ArithmeticRothCondition_2 x} := by
-  unfold arithmeticRoth_16 arithmeticRoth_43
+    ContinuousOn (fun x => (laurentEval c e x).re + t * zpowAddInvReSum D x) {x | OnUnitTorus x} := by
+  unfold laurentEval zpowAddInvReSum
   refine ContinuousOn.add (continuous_re.comp_continuousOn ?_) (continuousOn_const.mul ?_)
   · exact continuousOn_finsetSum _ fun i _ => continuousOn_const.mul (continuousOnInProof_17 _)
   · exact continuousOn_finsetSum _ fun k _ => continuous_re.comp_continuousOn
@@ -38,8 +38,8 @@ private lemma continuousOnGtAdd {s m : ℕ} (c : Fin m → ℂ) (e : Fin m → F
 private def cexpInProof_21 {n : ℕ} (x : Fin n → ℂ) (δ : Fin n → ℤ) (θ : ℝ) : Fin n → ℂ :=
   fun k => x k * cexp (θ * ((δ k : ℂ) * I))
 
-private lemma cexpInProof_22 {n : ℕ} {x : Fin n → ℂ} (hx : ArithmeticRothCondition_2 x) (δ : Fin n → ℤ)
-    (θ : ℝ) : ArithmeticRothCondition_2 (cexpInProof_21 x δ θ) := by
+private lemma cexpInProof_22 {n : ℕ} {x : Fin n → ℂ} (hx : OnUnitTorus x) (δ : Fin n → ℤ)
+    (θ : ℝ) : OnUnitTorus (cexpInProof_21 x δ θ) := by
   intro k
   have h : (θ : ℂ) * ((δ k : ℂ) * I) = ((θ * δ k : ℝ) : ℂ) * I := by push_cast; ring
   change ‖x k * cexp (θ * ((δ k : ℂ) * I))‖ = 1
@@ -58,9 +58,9 @@ private lemma cexpIdentity_43 {n : ℕ} (x : Fin n → ℂ) (δ : Fin n → ℤ)
   ring
 
 private lemma cexpIdentity_45 {n : ℕ} (x : Fin n → ℂ) (δ b : Fin n → ℤ) (θ : ℝ) :
-    arithmeticRoth_11 (cexpInProof_21 x δ θ) b =
-      arithmeticRoth_11 x b * cexp (θ * (((∑ k, b k * δ k : ℤ) : ℂ) * I)) := by
-  simp only [arithmeticRoth_11, cexpIdentity_43, Finset.prod_mul_distrib, ← exp_sum]
+    laurentMonomial (cexpInProof_21 x δ θ) b =
+      laurentMonomial x b * cexp (θ * (((∑ k, b k * δ k : ℤ) : ℂ) * I)) := by
+  simp only [laurentMonomial, cexpIdentity_43, Finset.prod_mul_distrib, ← exp_sum]
   congr 2
   push_cast
   simp only [Finset.mul_sum, Finset.sum_mul]
@@ -75,15 +75,15 @@ private lemma hasDerivAtGtCexp {ι : Type*} (S : Finset ι) (a r : ι → ℂ) :
 
 private lemma cexpIdentity_38 {s m : ℕ} (c : Fin m → ℂ) (e : Fin m → Fin s → ℤ)
     (x : Fin s → ℂ) (δ : Fin s → ℤ) (θ : ℝ) :
-    arithmeticRoth_16 c e (cexpInProof_21 x δ θ) = ∑ i, c i * arithmeticRoth_11 x (e i) *
+    laurentEval c e (cexpInProof_21 x δ θ) = ∑ i, c i * laurentMonomial x (e i) *
       cexp (θ * (((∑ k, e i k * δ k : ℤ) : ℂ) * I)) := by
-  simp only [arithmeticRoth_16, cexpIdentity_45, mul_assoc]
+  simp only [laurentEval, cexpIdentity_45, mul_assoc]
 
 private lemma cexpIdentity_35 {s : ℕ} (D : ℕ) (x : Fin s → ℂ) (δ : Fin s → ℤ) (θ : ℝ) :
-    arithmeticRoth_43 D (cexpInProof_21 x δ θ) =
+    zpowAddInvReSum D (cexpInProof_21 x δ θ) =
       (∑ k, x k ^ (D : ℤ) * cexp (θ * ((((D : ℤ) * δ k : ℤ) : ℂ) * I)) +
         ∑ k, x k ^ (-(D : ℤ)) * cexp (θ * (((-(D : ℤ) * δ k : ℤ) : ℂ) * I))).re := by
-  simp only [arithmeticRoth_43, cexpIdentity_43, ← Finset.sum_add_distrib, re_sum]
+  simp only [zpowAddInvReSum, cexpIdentity_43, ← Finset.sum_add_distrib, re_sum]
 
 private lemma powEqStarRingEnd {z : ℂ} (hz : ‖z‖ = 1) (D : ℕ) :
     z ^ (-(D : ℤ)) = (starRingEnd ℂ) (z ^ (D : ℤ)) := by
@@ -102,13 +102,13 @@ private lemma starRingEndEqMul (S w : ℂ) (D : ℕ) {t : ℝ} (ht : 0 < t) (hD 
     field_simp
     linarith
 
-theorem isCompactExistsIsMinOn : ArithmeticRothCondition_32 := by
+theorem isCompactExistsIsMinOn : ExistsPenalizedTorusMinimizer := by
   intro s m c e hRealEqTrue D t ht
-  have hNeInProof : ({x | ArithmeticRothCondition_2 x} : Set (Fin s → ℂ)).Nonempty := ⟨fun _ => 1, fun _ => by simp⟩
+  have hNeInProof : ({x | OnUnitTorus x} : Set (Fin s → ℂ)).Nonempty := ⟨fun _ => 1, fun _ => by simp⟩
   obtain ⟨x, hxTImpl, hminImpl⟩ :=
     (isCompactInProof_5 s).exists_isMinOn hNeInProof (continuousOnGtAdd c e D t)
   refine ⟨x, hxTImpl, fun y hy => hminImpl hy, fun j => ?_⟩
-  set S := ∑ i, (e i j : ℂ) * c i * arithmeticRoth_11 x (e i) with hS
+  set S := ∑ i, (e i j : ℂ) * c i * laurentMonomial x (e i) with hS
   rcases Nat.eq_zero_or_pos D with hD | hD
   · subst hD
     simp
@@ -117,9 +117,9 @@ theorem isCompactExistsIsMinOn : ArithmeticRothCondition_32 := by
     intro b
     rw [Fintype.sum_eq_single j fun k hk => by simp [hδ, Pi.single_eq_of_ne hk]]
     simp [hδ]
-  set F : ℝ → ℂ := fun θ => arithmeticRoth_16 c e (cexpInProof_21 x δ θ) with hF
+  set F : ℝ → ℂ := fun θ => laurentEval c e (cexpInProof_21 x δ θ) with hF
   have finiteDimensionalInProof_43 : HasDerivAt F (I * S) 0 := by
-    have h := hasDerivAtGtCexp Finset.univ (fun i => c i * arithmeticRoth_11 x (e i))
+    have h := hasDerivAtGtCexp Finset.univ (fun i => c i * laurentMonomial x (e i))
       (fun i => ((∑ k, e i k * δ k : ℤ) : ℂ))
     simp only [hsum] at h
     convert h using 1
@@ -146,7 +146,7 @@ theorem isCompactExistsIsMinOn : ArithmeticRothCondition_32 := by
   have hloc : IsLocalMin (fun θ => (F θ + t * P θ).re) 0 := by
     refine Filter.Eventually.of_forall fun θ => ?_
     have key : ∀ θ' : ℝ, (F θ' + t * P θ').re =
-        (arithmeticRoth_16 c e (cexpInProof_21 x δ θ')).re + t * arithmeticRoth_43 D (cexpInProof_21 x δ θ') := by
+        (laurentEval c e (cexpInProof_21 x δ θ')).re + t * zpowAddInvReSum D (cexpInProof_21 x δ θ') := by
       intro θ'
       simp only [hF, hP, cexpIdentity_35, add_re, re_ofReal_mul]
     change (F 0 + t * P 0).re ≤ (F θ + t * P θ).re

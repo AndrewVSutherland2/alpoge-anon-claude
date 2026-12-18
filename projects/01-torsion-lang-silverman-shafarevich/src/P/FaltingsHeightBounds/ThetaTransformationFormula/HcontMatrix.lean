@@ -84,7 +84,7 @@ private theorem isCompactBound {c : ℝ} (R : ℝ) (hc : 0 < c) :
     calc ‖τ i j‖ ≤ |(τ i j).re| + |(τ i j).im| := Complex.norm_le_abs_re_add_abs_im _
       _ ≤ 1 / 2 + R / c := add_le_add (hτ.2.2.2 i j) himImpl
 
-theorem hcontMatrix : MatrixSiegelCondition_130 := by
+theorem hcontMatrix : AttainsMaxOfInvariantDecay := by
   intro g c a ι _ _ F hc ha hred hcont permInProof_11 hTendstoEqBy_2
   set s : ι → Matrix (Fin g) (Fin g) ℂ → ℝ :=
     fun i τ => ‖F i τ‖ * (τ.map Complex.im).det ^ a with hs_defImpl

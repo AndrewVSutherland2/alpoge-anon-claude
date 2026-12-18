@@ -11,7 +11,7 @@ noncomputable section
 namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize)
 
 namespace LiftCondition_32
 
@@ -41,7 +41,7 @@ theorem huInProof_2 {K : Type} [Field K] [CharZero K] {n g g' : ℕ} {z : Fin n 
   obtain ⟨hi, hn, s, hs, w, hw, hgen⟩ := hz
   exact ⟨hi, hn.trans h, s, hs.trans h, w, fun l => algOfSize h (hw l), hgen⟩
 
-theorem langConditionGBound {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} (h : AlgebraicIndependentAlgOfSize g P T) :
+theorem indexMatrixCondition_succ {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)} (h : AlgebraicIndependentAlgOfSize g P T) :
     IndexMatrixCondition (g + 1) (P.x ∘ T) :=
   ⟨h.2.1, (PlaceLogJacobianBound.gBound_2 h).trans (Nat.le_succ g), P.M + 1, by have := h.1; omega, P.x,
     fun b => algOfSize (Nat.le_succ g) (h.2.2.1 b), P.hIntermediateFieldEqTop⟩
@@ -64,12 +64,12 @@ theorem liftCondition_43 : LiftCondition_32 := by
   have hupImpl : ∀ i, g ≤ G^[i] g := fun i => hgood.bLePow i g
   have hg1 : ∀ i, 1 ≤ i → g + 1 ≤ G^[i] g := fun i hi => by have := hgood.addLeMax i g; omega
   have hn : P.n ≤ g := PlaceLogJacobianBound.gBound_2 logHeightInProof_8
-  let E := LiftLangCondition_3.indepInProof_4 P T logHeightInProof_8.2.1
+  let E := PlaceMinorLogJacobianBound.indepInProof_4 P T logHeightInProof_8.2.1
   have hcard : Fintype.card E.τ = P.n := Fintype.card_fin _
   have hMapZeroDistinct_2 : arithmeticEqMvPolynomial P.aevalEqPolynomial u ≠ 0 := fun h => hJ0Impl (by rw [pairIdentity_4, h, zero_div])
   obtain ⟨hind, D, hDd, hchain⟩ := (hcomapEq P.K P.n P.aevalEqPolynomial u).2 hMapZeroDistinct_2
   have hupd := (hcomapEq P.K P.n D u).1 hDd
-  obtain ⟨hHu_4, htrImpl⟩ := hRb (g + 1) P.K P.n (P.x ∘ T) u (langConditionGBound logHeightInProof_8) hind
+  obtain ⟨hHu_4, htrImpl⟩ := hRb (g + 1) P.K P.n (P.x ∘ T) u (indexMatrixCondition_succ logHeightInProof_8) hind
     fun l => algOfSize (Nat.le_succ g) (hHu'v l)
   have hconst : ∀ m : ℤ, m.natAbs ≤ 2 ^ g → AlgOfSize (G g) (P.x ∘ T) (m : P.K) :=
     fun m hm => (hS.1 E g b b hb hb).2.2.2.2.2 m hm

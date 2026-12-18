@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaEntireInZ
 import Mathlib.Tactic.LinearCombination
 
 public section
@@ -32,7 +32,7 @@ private lemma mvPolynomialIff_5 (P : MvPolynomial (CharZeroDerivationRankGermDat
   rw [hi] at h
   exact Iff.of_eq (congrArg (· = (0 : ℂ)) h)
 
-private lemma mvPolynomialNeEquivRefl (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma mvPolynomialNeEquivRefl (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hρ : RingHomKerCondition L i τ M F ρ) (P Q : MvPolynomial (CharZeroDerivationRankGermData g M) L) (hQ : ρ Q ≠ 0) :
     ∀ᵐ z, MvPolynomial.eval₂ i (fun c => expInProof_2 M τ z c) Q ≠ 0 ∧
       equivRefl_12 i τ ρ (ρ P / ρ Q) z =
@@ -93,7 +93,7 @@ variable {g M : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ} {L : Type} [Field L] {i :
   {F : Type} [Field F] [Algebra L F] {ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F}
   {hM : 0 < M}
 
-private lemma equivReflIdentity_13 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma equivReflIdentity_13 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hρ : RingHomKerCondition L i τ M F ρ)
     (h₀ : ρ (X ((fun _ => ⟨0, hM⟩, fun _ => ⟨0, hM⟩) : CharZeroDerivationRankGermData g M)) ≠ 0)
     (k₁ k₂ : intermediateFieldInProof_4 hM ρ) :
@@ -109,7 +109,7 @@ private lemma equivReflIdentity_13 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZe
     rw [IntermediateField.coe_mul, e₁, e₂, map_mul, map_mul, div_mul_div_comm]
   rw [e, h.2, e₁, h₁'.2, e₂, h₂'.2, eval₂_mul, eval₂_mul, div_mul_div_comm]
 
-private lemma equivReflIdentity_17 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma equivReflIdentity_17 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hρ : RingHomKerCondition L i τ M F ρ)
     (h₀ : ρ (X ((fun _ => ⟨0, hM⟩, fun _ => ⟨0, hM⟩) : CharZeroDerivationRankGermData g M)) ≠ 0)
     (k₁ k₂ : intermediateFieldInProof_4 hM ρ) :
@@ -127,17 +127,17 @@ private lemma equivReflIdentity_17 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZe
   rw [e, h.2, e₁, h₁'.2, e₂, h₂'.2, eval₂_add, eval₂_mul, eval₂_mul, eval₂_mul,
     div_add_div _ _ h₁'.1 h₂'.1]
 
-private lemma equivReflEqZero_2 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma equivReflEqZero_2 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hρ : RingHomKerCondition L i τ M F ρ) : ∀ᵐ z, equivRefl_12 i τ ρ (0 : F) z = 0 := by
   filter_upwards [mvPolynomialNeEquivRefl hτ existsMemOfMeasureNeZeroOfAe hρ 0 1 (by simp)] with z h
   rw [show (0 : F) = ρ 0 / ρ 1 by simp, h.2, eval₂_zero, zero_div]
 
-private lemma equivReflEqOne (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma equivReflEqOne (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hρ : RingHomKerCondition L i τ M F ρ) : ∀ᵐ z, equivRefl_12 i τ ρ (1 : F) z = 1 := by
   filter_upwards [mvPolynomialNeEquivRefl hτ existsMemOfMeasureNeZeroOfAe hρ 1 1 (by simp)] with z h
   rw [show (1 : F) = ρ 1 / ρ 1 by simp, h.2, eval₂_one, div_one]
 
-private lemma equivReflIdentity_15 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma equivReflIdentity_15 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hρ : RingHomKerCondition L i τ M F ρ)
     (h₀ : ρ (X ((fun _ => ⟨0, hM⟩, fun _ => ⟨0, hM⟩) : CharZeroDerivationRankGermData g M)) ≠ 0)
     {ι : Type} [DecidableEq ι] (s : Finset ι) (k : ι → intermediateFieldInProof_4 hM ρ) :
@@ -149,7 +149,7 @@ private lemma equivReflIdentity_15 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZe
     filter_upwards [ih, equivReflIdentity_17 hτ existsMemOfMeasureNeZeroOfAe hρ h₀ (k j) (∑ j ∈ s, k j)] with z h₁ h₂
     rw [Finset.sum_insert hj, Finset.sum_insert hj, h₂, h₁]
 
-private lemma equivReflIdentity_11 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma equivReflIdentity_11 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hρ : RingHomKerCondition L i τ M F ρ)
     (h₀ : ρ (X ((fun _ => ⟨0, hM⟩, fun _ => ⟨0, hM⟩) : CharZeroDerivationRankGermData g M)) ≠ 0)
     {ι : Type} [DecidableEq ι] (s : Finset ι) (k : ι → intermediateFieldInProof_4 hM ρ) :
@@ -161,7 +161,7 @@ private lemma equivReflIdentity_11 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZe
     filter_upwards [ih, equivReflIdentity_13 hτ existsMemOfMeasureNeZeroOfAe hρ h₀ (k j) (∏ j ∈ s, k j)] with z h₁ h₂
     rw [Finset.prod_insert hj, Finset.prod_insert hj, h₂, h₁]
 
-private lemma equivReflIdentity_14 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma equivReflIdentity_14 (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hρ : RingHomKerCondition L i τ M F ρ)
     (h₀ : ρ (X ((fun _ => ⟨0, hM⟩, fun _ => ⟨0, hM⟩) : CharZeroDerivationRankGermData g M)) ≠ 0)
     (k : intermediateFieldInProof_4 hM ρ) (n : ℕ) :
@@ -184,7 +184,7 @@ private lemma cardEqSum_12 {ι X : Type} [Fintype ι] [AddCommMonoid X] (s : Fin
     (fun _ => rfl), Finset.sum_coe_sort s f]
   exact Finset.sum_subset (Finset.subset_univ s) (fun j _ hj => hf j hj)
 
-private lemma equivReflEqZero (hM : 0 < M) (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : MatrixSiegelCondition_69)
+private lemma equivReflEqZero (hM : 0 < M) (hτ : SiegelImpl τ) (existsMemOfMeasureNeZeroOfAe : ThetaNonrelationNeZeroAE)
     (hρ : RingHomKerCondition L i τ M F ρ)
     (overIndep_2 : ∀ (n : ℕ) (r : Fin n → intermediateFieldInProof_4 hM ρ) (c : Fin n → ℂ), c ≠ 0 →
       (∀ᵐ z, ∑ j, c j * equivRefl_12 i τ ρ ((r j : intermediateFieldInProof_4 hM ρ) : F) z = 0) →

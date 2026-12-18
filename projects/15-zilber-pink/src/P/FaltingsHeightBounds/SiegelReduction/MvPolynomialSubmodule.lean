@@ -121,7 +121,7 @@ theorem mvPolynomialSubmodule_3 : ArithmeticAbelianHeightsCondition_162 := by
     have h1 : (1 : MvPolynomial (CharZeroDerivationRankGermData g M) ℂ) ∈ idealMvPolynomial_17 g M := by
       rw [htop]
       exact Submodule.mem_top
-    have hmem : expInProof_4 M (I • (1 : Matrix (Fin g) (Fin g) ℂ)) ∈ matrixSiegel_2 g M :=
+    have hmem : expInProof_4 M (I • (1 : Matrix (Fin g) (Fin g) ℂ)) ∈ thetaConstantCone g M :=
       ⟨_, siegelMatrix_2, 1, by simp⟩
     have := (mem_vanishingIdeal_iff.mp h1) _ hmem
     simp at this
@@ -138,7 +138,7 @@ theorem mvPolynomialSubmodule_3 : ArithmeticAbelianHeightsCondition_162 := by
     set Ω : Set ℂ := {z : ℂ | SiegelImpl (τ₀ + z • D)} with mvPowerSeriesPderiv
     let F : ℂ → CharZeroDerivationRankGermData g M → ℂ := fun z c =>
       (s₀ + z * (s₁ - s₀)) * expInProof M (τ₀ + z • D) c
-    have hMatrixSiegelIdentity : ∀ z ∈ Ω, F z ∈ matrixSiegel_2 g M := fun z hz =>
+    have hMatrixSiegelIdentity : ∀ z ∈ Ω, F z ∈ thetaConstantCone g M := fun z hz =>
       ⟨τ₀ + z • D, hz, s₀ + z * (s₁ - s₀), by funext c; simp [F, expInProof_4]⟩
     have finiteDimensionalInProof_43 : ∀ z ∈ Ω, ∀ c, DifferentiableAt ℂ (fun w => F w c) z := by
       intro z hz c

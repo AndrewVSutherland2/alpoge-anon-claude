@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries2
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisStepExponentVariants
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.LogBound
 
 set_option autoImplicit false

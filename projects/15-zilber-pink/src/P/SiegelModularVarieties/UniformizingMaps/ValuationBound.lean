@@ -92,7 +92,7 @@ theorem valuationBoundImage_2 : DifferentiableOnExpCondition_2 := by
 theorem memValuationBound : MvPolynomialAnalyticOnNhdCondition_2 := by
   intro powBoundLeTrans coreInProof_9 k2Impl fl G d e _ _ h S Γ hS hc φ hA hF hL hE p₀ hp₀
   have hw := (hS.mem p₀ hp₀).1
-  obtain ⟨c, hcvImpl⟩ := cMembership_3 relativeInequalityAtDet k2Impl h (valuationBound_9 S φ) (fun w hw => by
+  obtain ⟨c, hcvImpl⟩ := cMembership_3 laplacian k2Impl h (valuationBound_9 S φ) (fun w hw => by
     obtain ⟨r, hr, 𝓑, b1Impl, b2Impl, b3Impl⟩ := analyticOnNhdIdentity_2 hS hF hw
     refine ⟨r, hr, _, b1Impl.image _, ?_, ?_, b3Impl⟩
     · obtain ⟨q, hq⟩ := powBoundLeTrans G d e h S Γ hS ⟨p₀, hp₀⟩ w hw

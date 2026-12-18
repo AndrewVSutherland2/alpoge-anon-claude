@@ -3,7 +3,7 @@ public import P.ResidueBoxProfiles.ShiftedFamilyCores.MulVec
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.LogBound
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.MulBound
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.GaloisPrimeEstimates.ScaleParameters.RangeIoi
 public import P.GaloisReductionEstimates.UniformModularVariables.LastHlast
 public import P.GaloisPrimeEstimates.ScaleParameters.MeasurableConditionSmul

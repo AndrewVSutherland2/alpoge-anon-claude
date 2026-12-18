@@ -33,7 +33,7 @@ private theorem natDegreeEqOne_3 {A B : K[X]} {n : ℕ} (hAB : IsCoprime A B) (h
     (∃ r s : K[X], r.natDegree ≤ n - 1 ∧ s.natDegree ≤ n - 1 ∧
       r * A + s * B = X ^ (n - 1 + n)) ∧
       ∃ u v : K[X], u.natDegree ≤ n - 1 ∧ v.natDegree ≤ n - 1 ∧ u * A + v * B = 1 := by
-  have hDerivativeIdentity_7 := Corollaries.HeightOneSpectrumIsDedekindDomainTheory.natDegreeLeMaxLeft
+  have hDerivativeIdentity_7 := Corollaries.RationalDistanceHeights.natDegreeLeMaxLeft
   have hA : A.natDegree ≤ n := hmax ▸ le_max_left _ _
   have hB : B.natDegree ≤ n := hmax ▸ le_max_right _ _
   obtain ⟨u, v, huv, hu, hvImpl⟩ := hDerivativeIdentity_7 K A B n hAB hn hmax

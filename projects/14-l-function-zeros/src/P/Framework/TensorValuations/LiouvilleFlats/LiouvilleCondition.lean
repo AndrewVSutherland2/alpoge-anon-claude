@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LiouvilleFlats.CutAndInteriorCoordinatesLe
+public import P.Framework.TensorValuations.LiouvilleFlats.CellIndicatorLowerBound
 public import P.Framework.TensorValuations.LiouvilleFlats.EuclideanSpaceSingle
 
 @[expose] public section

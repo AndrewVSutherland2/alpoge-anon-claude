@@ -21,7 +21,7 @@ theorem tLeLogbPrime (ht : 0 < t) (hμ : 0 < μ) : t ≤ logbPrime_2 p t μ ∧ 
   logbPrimeEqLogb (p := p) ht μ ▸ RpowLtRpowOfExponentLtRpowLogbTheory.zModIff pStrictBound ht hμ
 theorem logbPrimeEqPow (ht : 0 < t) (hμ : 0 < μ) {n : ℤ} (h₁ : t ≤ μ * (p : ℝ) ^ n) (h₂ : μ * (p : ℝ) ^ n < p * t) :
     logbPrime_2 p t μ = μ * (p : ℝ) ^ n := by
-  rw [logbPrimeEqLogb ht, RpowLtRpowOfExponentLtRpowLogbTheory.isomorphicImpl pStrictBound hμ (RpowLtRpowOfExponentLtRpowLogbTheory.zModIff pStrictBound ht hμ) ⟨h₁, h₂⟩]
+  rw [logbPrimeEqLogb ht, RpowLtRpowOfExponentLtRpowLogbTheory.zpow_exponent_unique pStrictBound hμ (RpowLtRpowOfExponentLtRpowLogbTheory.zModIff pStrictBound ht hμ) ⟨h₁, h₂⟩]
 theorem logbPrimeIdentity (ht : 0 < t) (h₁ : t ≤ μ) (h₂ : μ < p * t) : logbPrime_2 p t μ = μ := by
   simpa using logbPrimeEqPow (p := p) ht (ht.trans_le h₁) (n := 0) (by simpa) (by simpa)
 theorem logbPrimeIdentity_2 (hμ : 0 < μ) (ht : 0 ≤ t) : logbPrime_2 p t (p * μ) = logbPrime_2 p t μ := by

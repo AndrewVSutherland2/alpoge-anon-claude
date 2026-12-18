@@ -120,9 +120,9 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
     have h2 : 60 * (r : ℝ) ≤ 60 * (r : ℝ) / β := by
       rw [le_div_iff₀ filterInProof_54]; nlinarith
     linarith
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by simp [artinLSeriesCutOutInWeight_2]
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by rw [hρ]; linarith
-  have realInProof_71 : (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ 2 * sc.T := by rw [hρ]; linarith [isLtInProof_6.realInProof_8]
+  have hρ : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by simp [interpDenominator]
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator β r := by rw [hρ]; linarith
+  have realInProof_71 : (interpDenominator β r : ℝ) ≤ 2 * sc.T := by rw [hρ]; linarith [isLtInProof_6.realInProof_8]
   have hAddEqReal : (stepCount β r : ℝ) + 1 ≤ 2 * sc.T := by linarith [isLtInProof_6.realInProof_8]
   have hMaxEqMaxLt : (1 : ℝ) ≤ (stepCount β r : ℝ) + 1 := by linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ _)]
   have hz1Impl : (1 : ℝ) ≤ max US 1 := le_max_right _ _
@@ -182,14 +182,14 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
   have expInProof_148 : 24 * C * sc.T ^ 3 ≤ sc.G := by
     have : sc.T ^ 3 ≤ sc.T ^ 5 := pow_le_pow_right₀ coefficientNormInProof (by norm_num)
     linarith only [hPc, errInProof_16, mul_le_mul_of_nonneg_left this hcomapImpl, hPowEqMulNonneg_17, coefficientNormInProof_3]
-  have sqrtInProof_24 : C * artinLSeriesCutOutInWeight_2 β r * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) *
+  have sqrtInProof_24 : C * interpDenominator β r * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) *
       (stepCount β r + 1) ≤ sc.G ^ 2 := by
-    calc C * artinLSeriesCutOutInWeight_2 β r * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) * (stepCount β r + 1)
+    calc C * interpDenominator β r * (m * sc.G + δ + 1 + Real.sqrt (m * max US 1 + 1) * Real.log (sc.G ^ 2)) * (stepCount β r + 1)
         ≤ C * (2 * sc.T) * (6 * sc.T * sc.G) * (2 * sc.T) := by gcongr
       _ = (24 * C * sc.T ^ 3) * sc.G := by ring
       _ ≤ sc.G * sc.G := by gcongr
       _ = sc.G ^ 2 := by ring
-  have hRootInProof_5 : (artinLSeriesCutOutInWeight_2 β r : ℝ) * (stepCount β r + 1) ^ 2 *
+  have hRootInProof_5 : (interpDenominator β r : ℝ) * (stepCount β r + 1) ^ 2 *
       (m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16)) ≤ sc.G ^ 16 / 10 ^ 10 := by
     have hD : m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16) ≤
         65 * 10 ^ 5 * sc.T ^ 2 * sc.G ^ 2 := by
@@ -201,7 +201,7 @@ theorem existsNeZeroLog_8 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUp
       linarith only [h1, h3, hPowIdentity_335, h4]
     have hD0 : 0 ≤ m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16) := by positivity
     have hGammaEqGammaPosOfPos : sc.G ≤ sc.G ^ 14 := le_self_pow₀ hG1Impl (by norm_num)
-    calc (artinLSeriesCutOutInWeight_2 β r : ℝ) * (stepCount β r + 1) ^ 2 * (m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16))
+    calc (interpDenominator β r : ℝ) * (stepCount β r + 1) ^ 2 * (m * sc.G + 2 * 10 ^ 5 * m * (m * sc.G + 1) * Real.log (sc.G ^ 16))
         ≤ (2 * sc.T) * (2 * sc.T) ^ 2 * (65 * 10 ^ 5 * sc.T ^ 2 * sc.G ^ 2) := by gcongr
       _ = (52 * 10 ^ 6 * sc.T ^ 5) * sc.G ^ 2 := by ring
       _ ≤ (sc.G ^ 14 / 10 ^ 10) * sc.G ^ 2 := by

@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.PointHyperplaneModels.ModelConstruction.CombBoxCondition
+public import P.Framework.PointHyperplaneModels.ModelConstruction.CombBoxConstraint
 
 @[expose] public section
 
@@ -29,14 +29,14 @@ theorem valuedLeMultiplicative (S : ∀ n, mvPolynomialInProof_2 K p n) (d : ∀
   | succ n hn ih => exact ⟨by rw [ih.1, (aevalIff_3 n i hn).1, comm], by rw [ih.2, (aevalIff_3 n i hn).2, comm]⟩
 
 variable [Infinite K] [CharP K p] [PerfectRing K p] [Algebra (ZMod p) K] [IsAlgClosed K]
-theorem combBoxCondition.nullCondition {n : ℕ} {S : mvPolynomialInProof_2 K p (n + 1)} {t : SubmoduleSystemSubElimInrDepthData} (h : combBoxCondition S.G n t) {Ω : FamIsClosedIInterData K (eventuallyFixingGL p)}
+theorem combBoxCondition.nullCondition {n : ℕ} {S : mvPolynomialInProof_2 K p (n + 1)} {t : CombBoxConstraint} (h : combBoxCondition S.G n t) {Ω : FamIsClosedIInterData K (eventuallyFixingGL p)}
     {l : ZModSubAppLeComapData S.O.a Ω.a} {Y : ℕ → PointHyperplaneModel Ω.a} (hl : ∀ i ≤ n + 1, l.NullCondition (S.G i) (Y i)) : combBoxCondition Y n t := by
   cases t with
   | comb i j s t =>
     exact fun hi hj => boxCondition_6 (h hi hj) ((hl i (Nat.le_succ_of_le hi)).smul _)
       ((hl j (Nat.le_succ_of_le hj)).smul _) (hl _ le_rfl)
   | adj i => exact fun hi => (h hi).nullCondition S.O.one (hl i (Nat.le_succ_of_le hi)) (hl _ le_rfl)
-theorem existsSubgroupZModNullCondition (O : FamIsClosedIInterData K (eventuallyFixingGL p)) (X : PointHyperplaneModel O.a) (τ : ℕ → SubmoduleSystemSubElimInrDepthData) :
+theorem existsSubgroupZModNullCondition (O : FamIsClosedIInterData K (eventuallyFixingGL p)) (X : PointHyperplaneModel O.a) (τ : ℕ → CombBoxConstraint) :
     ∃ (Ω : FamIsClosedIInterData K (eventuallyFixingGL p)) (d : ZModSubAppLeComapData O.a Ω.a) (Y : ℕ → PointHyperplaneModel Ω.a), d.NullCondition X (Y 0) ∧
       (∀ i j, Compatible (Y i) (Y j)) ∧ ∀ n, combBoxCondition Y n (τ n) := by
   choose next d aevalIff_3 done using fun n (S : mvPolynomialInProof_2 K p n) => S.polynomialIdentity_2 (τ n)

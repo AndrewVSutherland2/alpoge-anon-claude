@@ -45,7 +45,7 @@ def ClosureFrameCondition : Prop :=
 
 def ArithmeticAbelianHeightsCondition_183 : Prop :=
   MatrixSymplecticGroupCondition → MatrixSiegelCondition_8 → SymplecticGroupToEmbeddingCondition_2 → MatrixSiegelCondition_5 →
-    MatrixSiegelCondition_50 → MatrixSiegelCondition_55 → ClosureFrameCondition
+    MatrixSiegelCondition_50 → ThetaConstBoundsOnReduced → ClosureFrameCondition
 
 def ZeroLocusEvalCondition_4 : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
@@ -54,11 +54,11 @@ def ZeroLocusEvalCondition_4 : Prop :=
         eval (fun c => x (Sum.inl c)) (mvPolynomialInProof_24 T) ≠ 0) → x ∈ frameInProof_39 g M
 
 def ArithmeticAbelianHeightsCondition_95 : Prop :=
-  IsPrimeCondition_6 → MvPolynomialFrameCondition_6 → MatrixSiegelCondition_16 →
+  IsPrimeCondition_6 → MvPolynomialFrameCondition_6 → ExistsThetaFrameDetNeZero →
     MatrixSiegelCondition_5 → MatrixSiegelCondition_50 → ClosureFrameCondition → IdealMvPolynomialCondition_20 →
       IdealMvPolynomialCondition_24 → PolynomialMvPolynomialCondition_6 → IdealMvPolynomialCondition_15 → ZeroLocusEvalCondition_4
 
 def ArithmeticAbelianHeightsCondition_134 : Prop :=
-  ZeroLocusEvalCondition_4 → MatrixSiegelCondition_2 → MvPolynomialFrameCondition_2
+  ZeroLocusEvalCondition_4 → ExistsQuarterCharThetaNullProdNeZero → MvPolynomialFrameCondition_2
 
 end Arithmetic.AbelianHeights

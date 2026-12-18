@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.TowerConstants.ConstantH
 
 noncomputable section
 namespace Arithmetic.EffectiveCurveHeights
-open D E E.ConstantHAbcStatementCondition MvPolynomial
+open D E E.IntegerCriterionBudgetOfCoprimeBudget MvPolynomial
 
 theorem cardConditionConstantTuple : CardMaxCondition := by
   intro ι κ φ _ _ _ n s k J₀ Q hι hκ hφ hn hnk hs hC

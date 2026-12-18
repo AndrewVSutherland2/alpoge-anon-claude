@@ -29,7 +29,7 @@ theorem iffSub {e : ι ≃ κ} {S : A.M.Sub ι} {x : κ → A.M.W} : x ∈ (rein
   · intro h
     exact ⟨x ∘ e, h, by rw [key]; funext k; simp⟩
 
-theorem submoduleSystemSubEq (d : ArakelovDegree A) (e : ι ≃ ι') {S : A.M.Sub ι} {S' : A.M.Sub ι'} (hS : A.IsStepGenerated S)
+theorem rationalMapDegreeDefect_reindex (d : ArakelovDegree A) (e : ι ≃ ι') {S : A.M.Sub ι} {S' : A.M.Sub ι'} (hS : A.IsStepGenerated S)
     {t : Matrix κ ι ℚ} {t' : Matrix κ ι' ℚ} (hm : ∀ x, x ∈ S'.1 ↔ x ∘ e ∈ S.1) (ht : ∀ k i, t' k (e i) = t k i) :
     d.rationalMapDegreeDefect S' t' = d.rationalMapDegreeDefect S t := by
   have h₁ : S' = reindexSubspace e S := SubmoduleSystem.Sub.ext fun x => (hm x).trans iffSub.symm
@@ -182,7 +182,7 @@ theorem tendstoGtMatrix_20 (φ : ℝ) (l : κ → SubMatrixWordWordData A σ) {�
   rw [← span, R.value]
   refine (tendstoGtMatrix_9 d φ _ l).congr fun J => ?_
   congr 1
-  refine (submoduleSystemSubEq d ((e J).sumCongr (Equiv.refl Unit)) (wordInProof_4 l J) (fun x => ?_) ?_).symm
+  refine (rationalMapDegreeDefect_reindex d ((e J).sumCongr (Equiv.refl Unit)) (wordInProof_4 l J) (fun x => ?_) ?_).symm
   · rw [inlIff_4, SubmoduleSystem.Sub.directSumIffInl, and_iff_left (SubmoduleSystem.Sub.xMemSub _), hS]
     rfl
   · rintro ⟨⟩ (⟨i, a⟩ | ⟨⟩) <;> simp [matrixInProof_418, ht, Matrix.fromCols]

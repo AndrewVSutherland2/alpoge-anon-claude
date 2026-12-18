@@ -18,7 +18,7 @@ def ProjectiveVarietiesCondition_27 : Prop := ValuationSubringIsTranscendenc fun
 structure ConductorGenConditionEffectiveData : Prop extends RingsProductRootAdaptData, SizedSizedTransferSearchData where
   effectiveInProof_7 : InfiniteIdealCondition
   conductor : IntermediateFieldAdjoinCondition_5
-  shafarevichVarietiesIffRoot : ProjectiveVarietiesCondition_6
+  local_jacobian_gen_iff_truncated : ProjectiveVarietiesCondition_6
   genCondition : GenCondition
   effectiveInProof_13 : IsHomogeneousSubringCondition
   effectiveInProof_12 : NumberFieldMatrixCondition_23

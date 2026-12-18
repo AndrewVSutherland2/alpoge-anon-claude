@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.IteratedPreimage
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField
 
 section Degrees
@@ -46,10 +46,10 @@ private theorem powBoundInProof_390 {n k : ℕ} (hk : 1 ≤ k) {γ : ℕ → ℝ
   omega
 
 theorem powNeZeroCastNeZero_2 : ArithmeticCondition_330 := by
-  intro hH hΦ hR hP h1 hB hN ι κ φ _ _ _ n s k hn _ _ c3Impl ofNatCond _ AevalIdentitySubmoduleSystem J z ρ u g τ γ hJImpl hyp p _
+  intro hH hΦ hR hP h1 hB hN ι κ φ _ _ _ n s k hn _ _ c3Impl ofNatCond _ argumentInProof_169 J z ρ u g τ γ hJImpl hyp p _
   have hk : 1 ≤ k := by omega
   have hp : ((p : ℝ) ^ (n - 1)) ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
-  obtain ⟨hFlag, cardInProof_147, oneLeMulOfOneLeOfOneLe_2⟩ := hN ι κ φ n s k c3Impl hn ofNatCond AevalIdentitySubmoduleSystem J z ρ u g τ γ hJImpl hyp
+  obtain ⟨hFlag, cardInProof_147, oneLeMulOfOneLeOfOneLe_2⟩ := hN ι κ φ n s k c3Impl hn ofNatCond argumentInProof_169 J z ρ u g τ γ hJImpl hyp
   have hτ : ∀ l, 0 ≤ τ l ∧ τ l ≤ 1 / 4 := fun l => ⟨(hFlag l).1, (hyp.1 l).2⟩
   have law := hH ι φ n s k hn τ p (ResidueGeometry.PrimeFieldClosure p)
   have phi := hΦ ι φ n s k hn τ p (ResidueGeometry.PrimeFieldClosure p)
@@ -167,4 +167,4 @@ theorem powNeZeroCastNeZero_2 : ArithmeticCondition_330 := by
       (depBound_3 (by linarith) (mulMemDep derivationSubmodule hβ))
   · exact Submodule.mul_mem_mul (s1 (Submodule.mem_sup_right hb)) (depBound_3 (by linarith) (mulMemDep derivationSubmodule hγ))
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

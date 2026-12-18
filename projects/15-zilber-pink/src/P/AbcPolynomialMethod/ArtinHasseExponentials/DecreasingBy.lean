@@ -99,7 +99,7 @@ theorem powDvdDecreasingBy (N : ℕ) : X ^ (N + 1) ∣ aevalEqRange (decreasingB
       ← pow_mul, ← pow_succ', pow_zero, pow_one, mul_add]
   have hR := ((decreasingByGt h0).comp 1 hp.out.ne_zero).mul (factorialGt_6 (p := p) (N + 1))
   rw [hS, map_one, one_mul, ← expand_eq_comp_X_pow] at hR
-  refine ((decreasingByGt h1).pow p).isomorphicImpl hR ?_ ?_
+  refine ((decreasingByGt h1).pow p).X_pow_dvd_sub_of_coeff_zero_eq hR ?_ ?_
   · simp only [coeff_zero_eq_eval_zero, eval_pow, eval_mul, expand_eval, zero_pow hp.out.ne_zero]
     simp [← coeff_zero_eq_eval_zero, coeffIdentity_52 _ (by omega : 0 < N + 1), decreasingByEqOne_2]
   · simp [rangeEqZero hp.out.ne_zero]

@@ -111,12 +111,12 @@ private theorem d1LeFinrank {subringMvPolynomial_2 : ℝ} {w : ZeroFreeHalfPlane
   have hRev_2 : 0 ≤ subsemiringMvPolynomial := by positivity
   have hPolynomialNonneg : 0 ≤ polynomialInProof_4 := by positivity
   have hRev_3 : 0 ≤ op := by positivity
-  have hz : ∀ i : Fin 3, FamilyOperations.RationalPointInProof (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) J (artinLSeriesFilter_2 i)))
+  have hz : ∀ i : Fin 3, FamilyOperations.RationalPointInProof (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) J (threePoints i)))
       (4 * subsemiringMvPolynomial) (4 * polynomialInProof_4) (4 * op) := by
     intro i X hX
-    have h := isRatSmul (submoduleZMod_124 (artinLSeriesFilter_2 i) X hX) (padicIntDistinct (artinLSeriesFilter_2 i))
-    have algebraMapInProof_149 : ((padicIntDistinct (artinLSeriesFilter_2 i) : ℝ≥0) : ℝ) ≤ 4 := by
-      fin_cases i <;> simp [padicIntDistinct, artinLSeriesFilter_2] <;> norm_num
+    have h := isRatSmul (submoduleZMod_124 (threePoints i) X hX) (padicIntDistinct (threePoints i))
+    have algebraMapInProof_149 : ((padicIntDistinct (threePoints i) : ℝ≥0) : ℝ) ≤ 4 := by
+      fin_cases i <;> simp [padicIntDistinct, threePoints] <;> norm_num
     exact PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w h (by gcongr) (by gcongr) (by gcongr)
   have hToNNRealIdentity_8 : (1 : ℝ) ≤ ϖ := by linarith
   have hOneStrictBound_5 : (1 : ℝ≥0) ≤ ϖ := by exact_mod_cast hToNNRealIdentity_8
@@ -137,7 +137,7 @@ private theorem d1LeFinrank {subringMvPolynomial_2 : ℝ} {w : ZeroFreeHalfPlane
     have e : (ϖ : ℝ) * (4 * subsemiringMvPolynomial + 4 * op + 4) = ϖ * (4 * subsemiringMvPolynomial + 4 * op) + 4 * ϖ := by ring
     linarith
   obtain ⟨mvPolynomialInProof_7, hzI, hzintInProof, hDt, -, hPolynomialMembership⟩ := FamilyOperations.supportMonomialLeDist_3 (k := 3) (by norm_num) injectiveInProof_2 hOneStrictBound_5
-    (R₀ := R) (z := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) J (artinLSeriesFilter_2 i))) hz hAddEqBy_221 B hB
+    (R₀ := R) (z := fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) J (threePoints i))) hz hAddEqBy_221 B hB
   have hptImpl : FamilyOperations.GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := ⟨by norm_num, fun v => by simp⟩
   have hA := hPolynomialMembership (1, 0) hptImpl B hB
   have hA3 := isRatSmul hA 3

@@ -14,25 +14,25 @@ section dataAt
 variable (F : Flat) {A : Type} [Fintype A] [DecidableEq A] [Nonempty A] {c : mvPolynomialMatrix A} (n : ℕ) {h : ℝ}
 
 theorem zModLeRecInl (hh : 0 ≤ h) (hc : ∃ ω, c.T ω ≠ 0) :
-    (adjoinIdentityProductSubmodules (1 + h) c n).zMod_7 F - (1 + h + 7 * c.idealMembership) * Real.log (n + 1) -
+    (leaveOneOutTensor (1 + h) c n).zMod_7 F - (1 + h + 7 * c.idealMembership) * Real.log (n + 1) -
       n * (evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) c).zMod_7 F ≤
     (evalEqZero 1 ((recInl_3 c n 1 h).up (-(recInl_3 c n 1 h).mvPolynomialInProof_4 F)) (mvPolynomialMatrix.subInProof_9 A)).zMod_7 F := by
   have h2 := mvPolynomialLeLog F c n zero_le_one hh hc
   have h3 := adjoinIdentityLeZMod F c n zero_le_one hh hc le_rfl
-  rw [zModIdentity_86, adjoinIdentityProductSubmodules]
+  rw [zModIdentity_86, leaveOneOutTensor]
   linarith
 
 theorem recInlLeZMod (hh : 0 ≤ h) (hc : ∃ ω, c.T ω ≠ 0) :
     (evalEqZero 1 ((recInl_3 c n 1 h).up (-(recInl_3 c n 1 h).mvPolynomialInProof_4 F)) (c.evalIff (h / (1 + h)))).zMod_7 F ≤
       (n + h / (1 + h)) * (evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) c).zMod_7 F +
-      (evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) (c.evalIff 0)).zMod_7 F / (1 + h) - (adjoinIdentityProductSubmodules (1 + h) c n).zMod_7 F +
+      (evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) (c.evalIff 0)).zMod_7 F / (1 + h) - (leaveOneOutTensor (1 + h) c n).zMod_7 F +
       (1 + 7 * (1 + h / (1 + h)) * c.idealMembership) * Real.log (n + 1) := by
   have h1 := zModBound_11 F 1 (recInlNeZero c n hc valueNeZero_43 1 (δ := 1) (h := h)) valueNeZero_43
     (recInlNeZero c n hc valueNeZero_43 0)
   have h3 := adjoinIdentityLeZMod F c n zero_le_one hh hc le_rfl
   have h4 := evalIffLeZMod F c n one_pos hh hc le_rfl
   rw [zModEqZero_6 F zero_le_one] at h1
-  rw [zModIdentity_86, adjoinIdentityProductSubmodules]
+  rw [zModIdentity_86, leaveOneOutTensor]
   have hl : 1 + h ≠ 0 := by positivity
   set P := (evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) c).zMod_7 F
   set P₀ := (evalEqZero (1 + h) (mvPolynomialMatrix.subInProof_9 A) (c.evalIff 0)).zMod_7 F
@@ -92,7 +92,7 @@ include hF hx hσ hvImpl hε
 theorem elimDistinctLeAckBound {ϑ : ℝ} (h0 : 0 < ϑ) (hValuePos_4 : ϑ < 1 - gaussianRealReal_2 (valuationBound_22 I x) b) :
     ∀ᶠ Ξ : ℕ in atTop, ∀ᶠ j in (elimDistinct : Filter ℕ),
       (1 + ε) * (Real.log (ackBound (valuationBound_22 I x) b Ξ + 1) + ackBound (valuationBound_22 I x) b Ξ * (Ξ ^ 2 * valuationBound_22 I x ^ 2 / 2) + Real.log ϑ) ≤
-        (adjoinIdentityProductSubmodules (1 + ε) (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ)).zMod_7 F := by
+        (leaveOneOutTensor (1 + ε) (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ)).zMod_7 F := by
   have hl : 0 < 1 + ε := by positivity
   have hdivImpl := tendstoGtAckBound_2 hσ b
   have hlim := (tendstoGtExpMax (valuationBound_22 I x) b).sub hdivImpl
@@ -108,7 +108,7 @@ theorem elimDistinctLeAckBound {ϑ : ℝ} (h0 : 0 < ϑ) (hValuePos_4 : ϑ < 1 - 
   rw [hQ] at hlowImpl
   have hlt := (mul_lt_mul_of_pos_left h1 (by positivity)).trans_le hlowImpl
   filter_upwards [hN.eventually_const_lt hlt] with j hj
-  have hNeInProof : (adjoinIdentityProductSubmodules (1 + ε) (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ)).T ≠ 0 := fun h => by
+  have hNeInProof : (leaveOneOutTensor (1 + ε) (cMFieldProperties_10 I x ε Ξ j) (ackBound (valuationBound_22 I x) b Ξ)).T ≠ 0 := fun h => by
     simp only [kroneckerMapTraceEnd.ex, h, ite_true] at hj
     exact hj.not_ge (by positivity)
   rw [expIdentity_7 F hNeInProof] at hj

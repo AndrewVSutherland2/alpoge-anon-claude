@@ -64,7 +64,7 @@ theorem eNNRealIdentity (g g' : ℕ) : ∃ A : ((Fin g → ℂ) × (Fin g' → �
       map_add' := fun v w => funext fun i => Fin.addCases (fun i => by simp) (fun i => by simp) i
       map_smul' := fun c w => funext fun i => Fin.addCases (fun i => by simp) (fun i => by simp) i }, fun _ => rfl⟩
 
-theorem evalDistinctEqComapSubmodule {g g' : ℕ} {G ι ι' : Type} [AddCommGroup G] [Fintype ι] [Fintype ι'] {Λ : AddSubgroup (Fin g → ℂ)} {Λ' : AddSubgroup (Fin g' → ℂ)}
+theorem exists_matrix_lattice_compat {g g' : ℕ} {G ι ι' : Type} [AddCommGroup G] [Fintype ι] [Fintype ι'] {Λ : AddSubgroup (Fin g → ℂ)} {Λ' : AddSubgroup (Fin g' → ℂ)}
     {u : AddSubgroup ((Fin g → ℂ) × G)} {u' : AddSubgroup ((Fin g' → ℂ) × G)} (b : Basis ι ℝ (Fin g → ℂ)) (hb : ∀ z, z ∈ Λ ↔ ∀ i, ∃ n : ℤ, (n : ℝ) = b.repr z i)
     (b' : Basis ι' ℝ (Fin g' → ℂ)) (hb' : ∀ z, z ∈ Λ' ↔ ∀ i, ∃ n : ℤ, (n : ℝ) = b'.repr z i) (on : ∀ a, ∃ z, (z, a) ∈ u) (hcovInProof : ∀ a, ∃ z, (z, a) ∈ u')
     (k : ∀ z, (z, 0) ∈ u ↔ z ∈ Λ) (k' : (∀ z, (z, 0) ∈ u' ↔ z ∈ Λ') ∧ ∀ a, (0, a) ∈ u' → a = 0) (tor : ∀ z (n : ℕ), n ≠ 0 → n • z ∈ Λ' → ∃ a, (z, a) ∈ u')

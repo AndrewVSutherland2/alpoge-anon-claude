@@ -172,19 +172,19 @@ theorem spaceNeZero : ∀ l : List h.W.M.F, (∀ z ∈ l, ∃ I : Finset MixedAl
     · exact (hJImpl z hz).mono Finset.subset_union_right
 
 theorem inlIdentity_37 (x y : h.W.M.F) : (inlInProof_7 h).φ (x ⊞₂ y) = (inlInProof_7 h).φ x ⊞₂ (inlInProof_7 h).φ y :=
-  FiniteMassSubmoduleSystem.coneIdentity (renameEqCoeff (denseInProof_6 h)) (fun A => artinLSeries_27 (denseInProof_6 h) Unit A) x y
+  FiniteMassSubmoduleSystem.coneIdentity (renameEqCoeff (denseInProof_6 h)) (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A) x y
 
 theorem inlIdentity_97 (t : ℝ≥0) (x : h.W.M.F) : (inlInProof_7 h).φ (t • x) = t • (inlInProof_7 h).φ x :=
-  FiniteMassSubmoduleSystem.coneIdentity_2 (renameEqCoeff (denseInProof_6 h)) (fun A => artinLSeries_27 (denseInProof_6 h) Unit A) t x
+  FiniteMassSubmoduleSystem.coneIdentity_2 (renameEqCoeff (denseInProof_6 h)) (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A) t x
 
 theorem distIdentity_88 (x y : h.W.M.F) : dist ((inlInProof_7 h).φ x) ((inlInProof_7 h).φ y) = dist x y :=
-  (FiniteMassSubmoduleSystem.isometryCone (renameEqCoeff (denseInProof_6 h)) (fun A => artinLSeries_27 (denseInProof_6 h) Unit A)).dist_eq x y
+  (FiniteMassSubmoduleSystem.isometryCone (renameEqCoeff (denseInProof_6 h)) (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A)).dist_eq x y
 
 theorem aevalIffIdentity_8 : (inlInProof_7 h).φ 0 = 0 :=
-  FiniteMassSubmoduleSystem.coneEqZero (renameEqCoeff (denseInProof_6 h)) (fun A => artinLSeries_27 (denseInProof_6 h) Unit A)
+  FiniteMassSubmoduleSystem.coneEqZero (renameEqCoeff (denseInProof_6 h)) (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A)
 
 theorem inlIdentity_48 (x : h.W.M.F) : ((inlInProof_7 h).φ x).firstMoment = x.firstMoment := by
-  have e := FiniteMassSubmoduleSystem.coneIdentity_3 (renameEqCoeff (denseInProof_6 h)) (fun A => artinLSeries_27 (denseInProof_6 h) Unit A) x
+  have e := FiniteMassSubmoduleSystem.coneIdentity_3 (renameEqCoeff (denseInProof_6 h)) (fun A => rank_renameEqCoeff_app (denseInProof_6 h) Unit A) x
   unfold L2Filtration.firstMoment
   exact congrArg (fun μ => ∫ a, a ∂μ) e
 
@@ -269,7 +269,7 @@ theorem intermediateFieldGt (U : IndepCondition h p ℓ A ρ o) {γ : ℝ}
   have signIdentity : ∀ x : h.W.M.F, RenamingDisjointCondition J x → CardFilterCondition x → StepConditionCondition x → radius x ≤ ρ + U.θ →
       CardFilterCondition (σ • (inlInProof_7 h.toExt).φ x) ∧ StepConditionCondition (σ • (inlInProof_7 h.toExt).φ x) ∧
         radius (σ • (inlInProof_7 h.toExt).φ x) ≤ ρ + U.θ ∧
-        ∀ c : ℝ≥0, c * (ρ + U.θ) ≤ U.r' → c • (σ • (inlInProof_7 h.toExt).φ x) ∈ artinLSeries_12 h.toExt U.r' := by
+        ∀ c : ℝ≥0, c * (ρ + U.θ) ≤ U.r' → c • (σ • (inlInProof_7 h.toExt).φ x) ∈ centeredStepBall h.toExt U.r' := by
     intro x hxJ hxc hxb hxn
     obtain ⟨a, ha⟩ := hxb
     have ofRealIdentity : CardFilterCondition (σ • (inlInProof_7 h.toExt).φ x) := by

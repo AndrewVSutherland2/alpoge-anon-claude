@@ -1,7 +1,7 @@
 module
 public import P.ThetaIntegralModels.SiegelModularForms.OpensLeNorm
 public import P.ThetaIntegralModels.ThetaConstants.SiegelConditionLeNorm
-public import P.ThetaIntegralModels.SiegelModularForms.SiegelAct
+public import P.ThetaIntegralModels.SiegelModularForms.ThetaTransformationPullback
 public import P.ThetaIntegralModels.SiegelModularForms.PreimageEqF
 public import P.ThetaIntegralModels.SiegelModularForms.InfG
 

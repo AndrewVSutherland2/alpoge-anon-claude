@@ -131,12 +131,12 @@ theorem addGtLam_2 {cd hContDiffOnEqBy A A' q q' π J} (derivationRatFunc_2 : Ch
   rw [← add_one_mul] at f1
   have hp : ∀ p : Fin r × Fin r', D'.OpensDifferentiableAtToMulData fun x => z (π x) p.1 * z' x p.2 := fun p =>
     (submoduleInProof_44 D').mul_mem (T.differentiableAtGtTop.2.2 _ (E.isHomogeneousIdentity _).1.1) (E'.isHomogeneousIdentity _).1.1
-  obtain ⟨y, ⟨v1, v2⟩, ⟨v3, gLePow⟩, isDedekindDomainHeightOneSpectrum, v6⟩ := (((subalgebraInProof_138 fun o => T.differentiableAtGtTop.2.2 _ (hG o)).depGt (subalgebraInProof_138 hG')).depGt
+  obtain ⟨y, ⟨v1, v2⟩, ⟨v3, gLePow⟩, argumentInProof_181, v6⟩ := (((subalgebraInProof_138 fun o => T.differentiableAtGtTop.2.2 _ (hG o)).depGt (subalgebraInProof_138 hG')).depGt
     (((subalgebraInProof_138 (elimGt_41 pairIdentity.1.1 hs')).depGt (algebraicNumbersMvPolynomialGt fun j => elimGt_41 (f1 j).1.1 hs')).depGt ((subalgebraInProof_138 hs).depGt (subalgebraInProof_138 hp)))).ex c'
   have m := v2.1
   obtain ⟨g0Impl, s0, q0, logLeNatAbs⟩ := logLeNatAbs _ (detLogAlgebraicNumbers T.on v1)
   obtain ⟨mInProof_2, hValueNeZero_29, -, hSupportMonomialIdentity_2⟩ := hSupportMonomialIdentity_2 _ v2
-  choose ξ hξ using aevalEqPolynomial derivationRatFunc_2 c' hs isDedekindDomainHeightOneSpectrum
+  choose ξ hξ using aevalEqPolynomial derivationRatFunc_2 c' hs argumentInProof_181
   have b1Impl := (pderivDivisibilityIdentity_7 (s := fun x j => s (π x) (j.cast (congrArg (· + 1) h))) fun a j => hξ a (.inl _)).trans
     (hw s (fun j => (fs j).1.1) y m)
   have b2Impl := pderivDivisibilityIdentity_7 (s := s') fun a j => hξ a (.inr j)

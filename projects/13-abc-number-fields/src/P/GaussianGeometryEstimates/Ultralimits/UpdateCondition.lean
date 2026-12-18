@@ -53,7 +53,7 @@ theorem continuousContinuousId (hWeightedHomogeneousComponent : 𝔭.SubringLamC
     (hT.prod hT (a, b))
 
 theorem rangeInProof_36 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hZImpl : FamImpl R Z) (h : ∀ a b, W.HZCondition 𝔭 (W.K Z a) (W.K Z b)) :
-    W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z)) := by
+    W.IsClean 𝔭 (Set.range (W.K Z)) := by
   rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
   refine le_antisymm ?_ (W.valueNonneg_101 hWeightedHomogeneousComponent _ _)
   have lim : Tendsto (fun ς : ℝ≥0 => (ς : ℝ) * (idealEqLog (W.K Z b) ^ 2 / 2)) (𝓝[>] 0) (𝓝 0) :=
@@ -63,20 +63,20 @@ theorem rangeInProof_36 (hWeightedHomogeneousComponent : 𝔭.SubringLamConditio
   exact h _ _
 
 theorem rangeInProof_61 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {g : RenamingSeq} (hg : ∀ a, g • W.K Z a = W.K Z' a)
-    (h : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z')) := by
+    (h : W.IsClean 𝔭 (Set.range (W.K Z))) : W.IsClean 𝔭 (Set.range (W.K Z')) := by
   rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
   rw [← hg, ← hg, W.subgroupEquivMatrixIdentityEq hWeightedHomogeneousComponent]
   exact h _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
 
-theorem rangeInProof_37 (hZImpl : FamImpl R Z) (e : τ ≃ σ) (h : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) :
-    W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K (Z ∘ e))) := by
+theorem rangeInProof_37 (hZImpl : FamImpl R Z) (e : τ ≃ σ) (h : W.IsClean 𝔭 (Set.range (W.K Z))) :
+    W.IsClean 𝔭 (Set.range (W.K (Z ∘ e))) := by
   have sub : Set.range (W.K (Z ∘ e)) ⊆ Set.range (W.K Z) := by
     rintro _ ⟨a, rfl⟩
     exact ⟨fun p => a (e.symm p.1, p.2), by simpa using (W.toEmbeddingAbsurdGt hZImpl e fun p => a (e.symm p.1, p.2)).symm⟩
   exact fun x hx z hz => h x (sub hx) z (sub hz)
 
 theorem rangeInProof_48 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {z} (hZImpl : R.LocMeasureCondition_2 Z z) (hZ' : R.LocMeasureCondition_2 Z' z)
-    (h : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z')) := by
+    (h : W.IsClean 𝔭 (Set.range (W.K Z))) : W.IsClean 𝔭 (Set.range (W.K Z')) := by
   obtain ⟨g, hg⟩ := W.fderivIdentity hZImpl.1 hZ'.1 (hZImpl.monoValueNonneg hZ')
   exact W.rangeInProof_61 hWeightedHomogeneousComponent (hg (fun α _ v => v α) fun α => ⟨_, hZImpl.addGtLog α⟩) h
 
@@ -91,7 +91,7 @@ theorem famInProof_22 {Z : Fin 2 → submoduleProjectiveVarieties} {z} (hZImpl :
 
 theorem rangeInProof_46 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z Z' : Fin 2 → submoduleProjectiveVarieties} {z} (hZImpl : R.LocMeasureCondition_2 Z z) (hZ' : R.LocMeasureCondition_2 Z' z)
     (hz : ∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i))
-    (h : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K ![Z 0 + Z 1, Z 0]))) : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K ![Z' 0 + Z' 1, Z' 0])) := by
+    (h : W.IsClean 𝔭 (Set.range (W.K ![Z 0 + Z 1, Z 0]))) : W.IsClean 𝔭 (Set.range (W.K ![Z' 0 + Z' 1, Z' 0])) := by
   obtain ⟨g, hg⟩ := W.fderivIdentity hZImpl.1 hZ'.1 (hZImpl.monoValueNonneg hZ')
   have form : ∀ Y : Fin 2 → submoduleProjectiveVarieties, (fun γ i ω => ![fun _ v => v 0 + v 1, fun _ (v : Fin 2 → ℤ) => v 0] γ i
       fun α => Y α i ω) = ![Y 0 + Y 1, Y 0] := fun Y => by

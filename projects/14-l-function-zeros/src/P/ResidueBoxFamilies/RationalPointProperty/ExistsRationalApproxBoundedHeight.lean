@@ -221,8 +221,8 @@ theorem exists_rational_approx_bounded_height (hH : ZeroFreeHalfPlane.NeZeroMeas
     have e : (Θ * Θ ^ 3) ^ 2 = Θ ^ 8 := by ring
     have c : sc.T ≤ sc.T ^ 14 := le_self_pow₀ coefficientNormInProof (by norm_num)
     linarith
-  have hsum : ∑ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (artinLSeriesFilter_2 i) = 10 * SizedSubringUnivDescPochhammerClass := by
-    simp [Fin.sum_univ_three, artinLSeriesFilter_2, padicIntDistinct]; ring
+  have hsum : ∑ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (threePoints i) = 10 * SizedSubringUnivDescPochhammerClass := by
+    simp [Fin.sum_univ_three, threePoints, padicIntDistinct]; ring
   have hTBound_13 : LinearIndependentEvalCondition ≤ sc.T := by linarith
   have hc1 : (toNNRealInProof_12 h : ℝ) * (4 * subringInProof_27 + 4 * aevalMembership + 2) + 4 ≤ R :=
     PowRpowInvNatCastRpowNegOneTheory.subringLeR hToNNRealIdentity_8 hSubringNonneg toExtInProof_20 hAevalMembershipNonneg hAevalMembershipEqBy hΘ hPowEqPowLePowRight_219 hNatCastMemIdentity
@@ -232,7 +232,7 @@ theorem exists_rational_approx_bounded_height (hH : ZeroFreeHalfPlane.NeZeroMeas
     have a : ((m : ℝ) * σ + aevalMembership + 1) ^ 2 ≤ 9 * sc.T ^ 14 := by linarith
     have b := mul_le_mul hSqrt_4 a (by positivity) listHeightLog.le
     linarith [show h * (9 * sc.T ^ 14) = 9 * (h * sc.T ^ 14) by ring]
-  have hc3 : LinearIndependentEvalCondition * (∑ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (artinLSeriesFilter_2 i) +
+  have hc3 : LinearIndependentEvalCondition * (∑ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (threePoints i) +
       toNNRealInProof_12 h * ((m : ℝ) * σ + aevalMembership + 1) ^ 2 + R * Real.log (6 * R) / toNNRealInProof_12 h +
       (sc.T ^ 2) ^ 6 * Real.log ((h * sc.T) ^ 9)) ≤ (h * sc.T) ^ 9 / 10 ^ 9 := by
     rw [hsum]
@@ -271,18 +271,18 @@ theorem exists_rational_approx_bounded_height (hH : ZeroFreeHalfPlane.NeZeroMeas
       20 * (((5 : ℝ≥0) * (m : ℝ≥0) : ℝ≥0) : ℝ) * σ * (1 + Real.log (σ / sc.T⁻¹)) + 1 ≤ sc.T ^ 2 := by
     have a : Θ ^ 7 ≤ sc.T := hPowNonnegIdentity 7 (by omega)
     linarith
-  have hRangeEqSumNonneg : 0 ≤ ∑ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (artinLSeriesFilter_2 i) := by
+  have hRangeEqSumNonneg : 0 ≤ ∑ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (threePoints i) := by
     rw [hsum]; linarith
-  have hDrestrict : ∑ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (artinLSeriesFilter_2 i) +
+  have hDrestrict : ∑ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (threePoints i) +
       LinearIndependentEvalCondition * (toNNRealInProof_12 h * ((m : ℝ) * σ + aevalMembership + 1) ^ 2 + R * Real.log (6 * R) / toNNRealInProof_12 h +
         (sc.T ^ 2) ^ 6 * Real.log ((h * sc.T) ^ 9)) ≤ (h * sc.T) ^ 9 / 10 ^ 9 := by
-    have a : ∑ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (artinLSeriesFilter_2 i) ≤
-        LinearIndependentEvalCondition * ∑ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (artinLSeriesFilter_2 i) :=
+    have a : ∑ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (threePoints i) ≤
+        LinearIndependentEvalCondition * ∑ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (threePoints i) :=
       le_mul_of_one_le_left hRangeEqSumNonneg hMPos_6
-    have e : LinearIndependentEvalCondition * (∑ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (artinLSeriesFilter_2 i) +
+    have e : LinearIndependentEvalCondition * (∑ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (threePoints i) +
         toNNRealInProof_12 h * ((m : ℝ) * σ + aevalMembership + 1) ^ 2 + R * Real.log (6 * R) / toNNRealInProof_12 h +
         (sc.T ^ 2) ^ 6 * Real.log ((h * sc.T) ^ 9)) =
-        LinearIndependentEvalCondition * ∑ i : Fin 3, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (artinLSeriesFilter_2 i) +
+        LinearIndependentEvalCondition * ∑ i : Fin 3, (padicIntDistinct (threePoints i) : ℝ) * (fun _ : ProjectiveLineCones.SpecAlgebraicClosureCarrier => SizedSubringUnivDescPochhammerClass) (threePoints i) +
         LinearIndependentEvalCondition * (toNNRealInProof_12 h * ((m : ℝ) * σ + aevalMembership + 1) ^ 2 + R * Real.log (6 * R) / toNNRealInProof_12 h +
         (sc.T ^ 2) ^ 6 * Real.log ((h * sc.T) ^ 9)) := by ring
     linarith

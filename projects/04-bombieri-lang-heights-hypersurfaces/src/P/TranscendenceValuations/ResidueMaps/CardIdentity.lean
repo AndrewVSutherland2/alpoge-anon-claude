@@ -14,7 +14,7 @@ variable {k K S σ : Type} [Field k] [Field K] [Field S] [Algebra k K] [Algebra 
 theorem valuationPos (h : a ≠ 0) : 0 < O.valuation a := zero_lt_iff.2 ((map_ne_zero _).2 h)
 theorem valuationLeOne_11 (f : subringInProof_4 u E) : evalInProof E u = 1 := by
   rw [evalInProof, show (Matrix.of fun a b => E a (u b)) = 1 from Matrix.ext fun a b => f.dual a b, Matrix.det_one]
-theorem relativeInequalityAt_9 (un : IooCarrierCondition O π) {r' : ℕ} (h : BoundedByJacobianPow D O m (g * π ^ r) γ) (l : r ≤ r') : BoundedByJacobianPow D O m (g * π ^ r') γ := h.imp fun _ q => ⟨q.1, le_trans (by
+theorem boundedByJacobianPow_mul_pow_of_le (un : IooCarrierCondition O π) {r' : ℕ} (h : BoundedByJacobianPow D O m (g * π ^ r) γ) (l : r ≤ r') : BoundedByJacobianPow D O m (g * π ^ r') γ := h.imp fun _ q => ⟨q.1, le_trans (by
   rw [map_mul, map_mul, map_pow, map_pow]
   exact mul_le_mul' le_rfl (pow_le_pow_right_of_le_one' un.2.1.le l)) q.2⟩
 theorem idealMemAdjoin (un : IooCarrierCondition O π) (l : r < m) (h : BoundedByJacobianPow D O m (a * Θ ^ m * π ^ r) 1) (ha : 1 ≤ O.valuation a) : BoundedByJacobianPow D O 1 Θ 1 := h.imp fun v q => ⟨q.1, not_lt.1 fun lt => by

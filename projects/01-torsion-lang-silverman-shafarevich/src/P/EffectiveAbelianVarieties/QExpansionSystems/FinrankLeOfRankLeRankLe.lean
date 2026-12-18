@@ -73,7 +73,7 @@ private theorem evalIdentity_318 (h : subringMvPolynomial Ω) (hG : G.IsHomogene
   push_cast
   ring
 
-theorem finrankLeOfRankLeRankLe : MatrixSiegelCondition_25 := by
+theorem finrankLeOfRankLeRankLe : ThetaFormsFinrankLe := by
   intro g N k τ hN hk h
   refine Module.finrank_le_of_rank_le (rank_le fun s hs => ?_)
   have form (f : s) : ∃ G : MvPolynomial (toLexInProof (Fin g) N) ℂ, G.IsHomogeneous k ∧

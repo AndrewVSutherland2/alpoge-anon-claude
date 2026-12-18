@@ -1,4 +1,4 @@
-import P.ArithmeticMiyaokaYau.NodalCharts.COfNatRevAtLe2
+import P.ArithmeticMiyaokaYau.NodalCharts.ValuationSubringIsUnitPrimeFive
 
 noncomputable section
 

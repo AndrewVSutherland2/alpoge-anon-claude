@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.SiegelReductionConstants.MaxCondition
+public import P.FaltingsHeightBounds.SiegelReductionConstants.ExistsFrameDetNeZeroOfDvd
 public import P.FaltingsHeightBounds.SiegelReduction.ElimCexp
 
 @[expose] public section

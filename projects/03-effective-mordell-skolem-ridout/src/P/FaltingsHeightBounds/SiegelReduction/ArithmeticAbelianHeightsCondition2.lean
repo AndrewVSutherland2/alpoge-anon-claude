@@ -9,7 +9,7 @@ namespace Arithmetic.AbelianHeights
 
 open Matrix Complex MvPolynomial
 
-def MatrixSiegelCondition_111 : Prop :=
+def ThetaMulSurjective : Prop :=
   ∀ g : ℕ, ∃ N₀ : ℕ, ∀ a b : ℕ, N₀ ≤ a → N₀ ≤ b → ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ F : (Fin g → ℂ) → ℂ, DifferentiableExpCondition_4 (a + b) τ F → F ∈ submoduleInProof_142 a b τ
 
@@ -17,13 +17,13 @@ def ZeroLocusEvalCondition_2 : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ x ∈ zeroLocus ℂ (idealMvPolynomial_17 g M),
       (∃ T : Finset (CharZeroDerivationRankGermData g M), BijOnCondition M T ∧ eval x (mvPolynomialInProof_24 T) ≠ 0) →
-        x ∈ matrixSiegel_2 g M
+        x ∈ thetaConstantCone g M
 
-def MatrixSiegelCondition_2 : Prop :=
+def ExistsQuarterCharThetaNullProdNeZero : Prop :=
   ∀ g M : ℕ, 0 < M → 4 ∣ M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∃ T : Finset (CharZeroDerivationRankGermData g M), BijOnCondition M T ∧ eval (expInProof_4 M τ) (mvPolynomialInProof_24 T) ≠ 0
 
-def MatrixSiegelCondition_16 : Prop :=
+def ExistsThetaFrameDetNeZero : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∃ f : Frame g M, genFinsuppMembership M τ f ≠ 0
 
@@ -53,21 +53,21 @@ def MatrixSiegelCondition_8 : Prop :=
 def ArithmeticAbelianHeightsCondition_65 : Prop :=
   MatrixSymplecticGroupCondition → MatrixPosDefCondition_6 → MatrixSiegelCondition_65 → MatrixSiegelCondition_8
 
-def MatrixSiegelCondition_42 : Prop :=
+def ThetaBasisIsThetaFunction : Prop :=
   ∀ (g a : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), 0 < a → SiegelImpl τ →
     ∀ u : Fin g → ℤ, DifferentiableExpCondition_4 a τ (expInProof_32 a τ u)
 
-def MatrixSiegelCondition_43 : Prop :=
+def ThetaFunctionsSpannedByBasis : Prop :=
   ∀ (g a : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), 0 < a → SiegelImpl τ →
     ∀ f : (Fin g → ℂ) → ℂ, DifferentiableExpCondition_4 a τ f → f ∈ Submodule.span ℂ (Set.range (expInProof_32 a τ))
 
-def MatrixSiegelCondition_73 : Prop :=
+def ThetaBasisMulExpansion : Prop :=
   ∀ (g a b : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), 0 < a → 0 < b → SiegelImpl τ →
     ∀ (u v : Fin g → ℤ) (z : Fin g → ℂ),
       expInProof_32 a τ u z * expInProof_32 b τ v z =
         ∑' d : Fin g → ℤ, expInProof_47 a b τ u v d * expInProof_32 (a + b) τ (u + v + (a : ℤ) • d) z
 
-def MatrixSiegelCondition_110 : Prop :=
+def LatticeGaussSumTailLtMain : Prop :=
   ∀ (g : ℕ) (c : ℝ), 0 < c → ∃ K : ℝ, ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     MinCondition c τ → ∀ κ : ℝ, K ≤ κ → ∀ ρ : Fin g → ℝ, (∀ j, |ρ j| ≤ 1 / (2 * κ)) →
       Summable (fun d : Fin g → ℤ => Real.exp (-(Real.pi * κ *
@@ -76,13 +76,13 @@ def MatrixSiegelCondition_110 : Prop :=
         ((fun j => (d.1 j : ℝ) + ρ j) ⬝ᵥ τ.map Complex.im *ᵥ fun j => (d.1 j : ℝ) + ρ j))) <
         Real.exp (-(Real.pi * κ * (ρ ⬝ᵥ τ.map Complex.im *ᵥ ρ)))
 
-def MatrixSiegelCondition_182 : Prop :=
+def ThetaMulSurjectiveOfReduced : Prop :=
   ∀ (g : ℕ) (c : ℝ), 0 < c → ∃ N₀ : ℕ, ∀ a b : ℕ, N₀ ≤ a → N₀ ≤ b →
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → MinCondition c τ →
       ∀ F : (Fin g → ℂ) → ℂ, DifferentiableExpCondition_4 (a + b) τ F → F ∈ submoduleInProof_142 a b τ
 
 def ArithmeticAbelianHeightsCondition_158 : Prop :=
-  MatrixSiegelCondition_42 → MatrixSiegelCondition_43 → MatrixSiegelCondition_73 → MatrixSiegelCondition_110 → MatrixSiegelCondition_182
+  ThetaBasisIsThetaFunction → ThetaFunctionsSpannedByBasis → ThetaBasisMulExpansion → LatticeGaussSumTailLtMain → ThetaMulSurjectiveOfReduced
 
 def MatrixSymplecticGroupCondition_12 : Prop :=
   ∀ (g : ℕ) (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ), γ ∈ symplecticGroup (Fin g) ℤ →
@@ -93,7 +93,7 @@ def MatrixSymplecticGroupCondition_12 : Prop :=
             DifferentiableExpCondition_4 a τ (fun z => exp (a * q z) * f (A *ᵥ z + ε))
 
 def ArithmeticAbelianHeightsCondition_128 : Prop :=
-  MatrixSymplecticGroupCondition → MatrixSiegelCondition_8 → MatrixSiegelCondition_182 → MatrixSymplecticGroupCondition_12 →
-    MatrixSiegelCondition_111
+  MatrixSymplecticGroupCondition → MatrixSiegelCondition_8 → ThetaMulSurjectiveOfReduced → MatrixSymplecticGroupCondition_12 →
+    ThetaMulSurjective
 
 end Arithmetic.AbelianHeights

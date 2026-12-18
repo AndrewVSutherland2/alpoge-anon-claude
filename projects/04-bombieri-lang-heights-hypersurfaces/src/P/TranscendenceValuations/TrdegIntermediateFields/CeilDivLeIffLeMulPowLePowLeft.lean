@@ -47,9 +47,9 @@ theorem all (t : ∀ a, BoundedByJacobianPow D O 1 a 1) (m0 : 0 < m) (a : K) : B
   obtain ⟨u, p, q⟩ := t b
   rw [hb, one_mul, pow_one, max_le_iff] at q
   exact ⟨u, p, q.2.trans ((le_self_pow q.1 m0.ne').trans_eq (one_mul _).symm)⟩
-theorem relativeInequalityAt_6 {a b : K} (h : BoundedByJacobianPow D O m a 1) (l : O.valuation b ≤ O.valuation a) : BoundedByJacobianPow D O m b 1 := h.imp fun _ q => ⟨q.1, l.trans q.2⟩
+theorem boundedByJacobianPow_of_valuation_le {a b : K} (h : BoundedByJacobianPow D O m a 1) (l : O.valuation b ≤ O.valuation a) : BoundedByJacobianPow D O m b 1 := h.imp fun _ q => ⟨q.1, l.trans q.2⟩
 theorem swap {E : Type} [Field E] (φ : E →+* K) (un : IooCarrierCondition O π) {ϖ a : E} (u : IooCarrierCondition (O.comap φ) ϖ) {s : ℕ}
-    (h : BoundedByJacobianPow D O m (φ a * π ^ s) 1) : BoundedByJacobianPow D O m (φ (a * ϖ ^ s)) 1 := relativeInequalityAt_6 h (by
+    (h : BoundedByJacobianPow D O m (φ a * π ^ s) 1) : BoundedByJacobianPow D O m (φ (a * ϖ ^ s)) 1 := boundedByJacobianPow_of_valuation_le h (by
   simp only [map_mul, map_pow]
   exact mul_le_mul_right (pow_le_pow_left' (un.2.2 _ (oneLtValuation φ u).1) s) _)
 

@@ -102,7 +102,7 @@ theorem summableIdeal (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1
   · have := idealIdentity_16 K n
     exact Summable.of_finite
   · exact Summable.of_nonneg_of_le (fun n ↦ tsum_nonneg fun _ ↦ norm_nonneg _)
-      (fun n ↦ idealLeLSeries K c s n) (InfinitePlaceIsDedekindDomainTheory.lSeriesSummableIdentity (K := K) hs).norm
+      (fun n ↦ idealLeLSeries K c s n) (DedekindZetaLogDeriv.lSeriesSummableIdentity (K := K) hs).norm
 
 theorem idealIdentity_32 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) :
     c.lSeriesCoeff s = ∑' I : (Ideal (𝓞 K))⁰,

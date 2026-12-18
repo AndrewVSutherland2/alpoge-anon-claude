@@ -22,7 +22,7 @@ variable {Γ β : Type} [Fintype Γ]
 def filterPropDecidable (f : Γ → β) (x : Γ) : Finset Γ :=
   @Finset.filter Γ (fun y => f y = f x) (fun _ => Classical.propDecidable _) Finset.univ
 
-theorem iffArtinLSeriesBase (f : Γ → β) (a b : Γ) : filterPropDecidable f a = filterPropDecidable f b ↔ f a = f b := by
+theorem fiber_eq_iff (f : Γ → β) (a b : Γ) : filterPropDecidable f a = filterPropDecidable f b ↔ f a = f b := by
   constructor
   · intro h
     have ha : a ∈ filterPropDecidable f a := by simp [filterPropDecidable]
@@ -39,7 +39,7 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 theorem setoidKerGt_2 {Γ β : Type} [Fintype Γ] (f : Γ → β) (X : MixedSampleSpace → Γ) :
     entropyFiltration w.A.toGaussianGeometry (fun o => filterPropDecidable f (X o)) = entropyFiltration w.A.toGaussianGeometry (fun o => f (X o)) := by
   have hk : Setoid.ker (fun o => filterPropDecidable f (X o)) = Setoid.ker (fun o => f (X o)) :=
-    Setoid.ext fun a b => iffArtinLSeriesBase f (X a) (X b)
+    Setoid.ext fun a b => fiber_eq_iff f (X a) (X b)
   unfold entropyFiltration
   rw [hk]
 
@@ -66,39 +66,39 @@ section SubmoduleConditionMatrixCondition
 
 variable {Γ Φ : Type} [Fintype Γ] {m : ℕ}
 
-def artinLSeriesBase (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ) (i : ℕ) : Γ → Finset Γ :=
-  filterPropDecidable fun x => artinLSeriesFilter_3 v i (T x)
+def truncatedShiftFiber (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ) (i : ℕ) : Γ → Finset Γ :=
+  filterPropDecidable fun x => truncatedShift v i (T x)
 
 theorem leTransEq (v : SpecAlgebraicClosureCarrier) {i j : ℕ} (hij : i ≤ j) {x y : Φ × Fin (m + 1) → ℤ}
-    (h : artinLSeriesFilter_3 v j x = artinLSeriesFilter_3 v j y) : artinLSeriesFilter_3 v i x = artinLSeriesFilter_3 v i y := by
+    (h : truncatedShift v j x = truncatedShift v j y) : truncatedShift v i x = truncatedShift v i y := by
   funext p
   exact congrFun h (p.1, ⟨p.2.1, le_trans p.2.2 hij⟩)
 
 theorem locGt_18 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ) (i : ℕ) {X : MixedSampleSpace → Γ} (hX : Loc X) :
-    Loc fun o => artinLSeriesBase v T i (X o) := by
+    Loc fun o => truncatedShiftFiber v T i (X o) := by
   obtain ⟨I, hI⟩ := hX
   refine ⟨I, fun x y hxy => ?_⟩
-  show artinLSeriesBase v T i (X x) = artinLSeriesBase v T i (X y)
+  show truncatedShiftFiber v T i (X x) = truncatedShiftFiber v T i (X y)
   rw [hI hxy]
 
 theorem powBoundInProof_1358 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ) (i : ℕ) {σ : ℝ}
     (hH : Real.log (Fintype.card Γ) ≤ σ ^ 2) (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) :
-    H (fun o => artinLSeriesBase v T i (X o)) ≤ σ ^ 2 := by
-  have h1 : H (fun o => artinLSeriesBase v T i (X o)) ≤ H X :=
+    H (fun o => truncatedShiftFiber v T i (X o)) ≤ σ ^ 2 := by
+  have h1 : H (fun o => truncatedShiftFiber v T i (X o)) ≤ H X :=
     logIdentityCardBoundLe hX.1 fun ω ω' h => by simp only [h]
   rw [IsUniformLocal.H hX] at h1
   exact h1.trans hH
 
 def famInProof_23 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ) : ℕ → FamImpl w Γ
   | 0 => FamilyOperations.aevalIff
-  | k + 1 => distDistBound 1 (artinLSeriesBase v T k) (famInProof_23 v T k)
+  | k + 1 => distDistBound 1 (truncatedShiftFiber v T k) (famInProof_23 v T k)
 
 theorem famInProof_45 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ) (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) (k : ℕ) :
     (famInProof_23 (w := w) v T k).Y X =
-      boxSum (Finset.range k) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesBase v T i (X o) := by
-  obtain ⟨𝒦, spanInProof_19, hmem⟩ := ArtinLSeries.ShiftedCoefficientFamilies.IsChainSetIntegralCongrFunTheory.existsElimInrSetoid (w := w) X hX (artinLSeriesBase v T) (by
+      boxSum (Finset.range k) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShiftFiber v T i (X o) := by
+  obtain ⟨𝒦, spanInProof_19, hmem⟩ := ArtinLSeries.ShiftedCoefficientFamilies.IsChainSetIntegralCongrFunTheory.existsElimInrSetoid (w := w) X hX (truncatedShiftFiber v T) (by
     intro i j hij a b hab
-    simp only [artinLSeriesBase, iffArtinLSeriesBase] at hab ⊢
+    simp only [truncatedShiftFiber, fiber_eq_iff] at hab ⊢
     exact leTransEq v hij hab)
   induction k with
   | zero =>
@@ -106,17 +106,17 @@ theorem famInProof_45 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m
     rw [Finset.range_zero, IndepIsDenseTheory.spanEqZero]
   | succ k ih =>
     rw [IndepIsDenseTheory.spanIdentity_22 spanInProof_19 (fun i _ => hmem i), ← ih]
-    show (famInProof_23 (w := w) v T k).Y X ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesBase v T k (X o)) = _
+    show (famInProof_23 (w := w) v T k).Y X ⊞₂ (1 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShiftFiber v T k (X o)) = _
     rw [one_smul]
 
 theorem famInProof_40 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ) (X : MixedSampleSpace → Γ) :
     (famInProof (w := w) m v T).Y X =
-      boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesBase v T i (X o) := by
+      boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShiftFiber v T i (X o) := by
   show spanRange_16 (w := w) v T X = _
   unfold spanRange_16
   congr 1
   funext i
-  exact (setoidKerGt_2 (w := w) (fun x => artinLSeriesFilter_3 v i (T x)) X).symm
+  exact (setoidKerGt_2 (w := w) (fun x => truncatedShift v i (T x)) X).symm
 
 theorem rationalPointFam_5 {S S₁ δ σ : ℝ} (hr : ElimBoundHRData S S₁ δ) (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ)
     (hσ : 1 ≤ σ) (hPowIdentity_12 : σ ≤ S₁) (hH : Real.log (Fintype.card Γ) ≤ σ ^ 2) {a b : ℝ}
@@ -135,7 +135,7 @@ theorem rationalPointFam_5 {S S₁ δ σ : ℝ} (hr : ElimBoundHRData S S₁ δ)
       have := hr.hPowBound_6
       simp only [NNReal.coe_one]
       linarith
-    have step := rationalPointLog hr 1 h1 (artinLSeriesBase v T k) hσ hPowIdentity_12 (powBoundInProof_1358 v T k hH) hk' hPowEqMulAssoc (ih hk' hPowEqMulAssoc)
+    have step := rationalPointLog hr 1 h1 (truncatedShiftFiber v T k) hσ hPowIdentity_12 (powBoundInProof_1358 v T k hH) hk' hPowEqMulAssoc (ih hk' hPowEqMulAssoc)
     refine rationalPoint step (le_of_eq ?_) (le_of_eq ?_) (le_of_eq ?_)
     · rw [ha]; push_cast; ring
     · rw [hb]; push_cast; ring
@@ -173,8 +173,8 @@ theorem logBound_395 : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFreeHalfPlane.PairM
   · by_cases hex : ∃ X : MixedSampleSpace → Γ, IsUniformLocal X
     · obtain ⟨X, hX⟩ := hex
       rw [submoduleIdentity_5 _ X hX, famInProof_40]
-      calc radius (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesBase v T i (X o))
-          ≤ ∑ i ∈ Finset.range m, radius (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesBase v T i (X o)) :=
+      calc radius (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShiftFiber v T i (X o))
+          ≤ ∑ i ∈ Finset.range m, radius (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShiftFiber v T i (X o)) :=
             spanLeCard_3 _ _
         _ ≤ ∑ _i ∈ Finset.range m, σ := Finset.sum_le_sum fun i _ =>
             powIdentityDistLe (locGt_18 v T i hX.1) (by linarith) (powBoundInProof_1358 v T i hH X hX)

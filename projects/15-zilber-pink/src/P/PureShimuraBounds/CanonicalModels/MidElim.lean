@@ -4,7 +4,7 @@ import P.PureShimuraVarieties.PolydiscPointCounting.Mid
 import P.PureShimuraVarieties.ChebotarevInputs.EvalMemMul
 import P.PureShimuraBounds.CanonicalModels.ColIdentityDetMatrix
 import P.PureShimuraBounds.CanonicalModels.ComapIdentity
-import P.PureShimuraBounds.CanonicalModels.IsWeightedHomogeneousXSome
+import P.PureShimuraBounds.CanonicalModels.SeparatingFormTuple
 
 set_option autoImplicit false
 namespace MixedShimuraBounds.J

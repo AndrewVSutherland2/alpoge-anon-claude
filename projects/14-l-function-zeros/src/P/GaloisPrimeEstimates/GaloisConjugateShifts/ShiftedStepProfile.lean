@@ -47,9 +47,9 @@ def matrixOfApply_2 (t : Fin N) : ℕ → ℝ → ℝ≥0 :=
   ∑ k' : Fin n, MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f t k - k') h η
 
 def shiftedStepProfile (r : ℕ) (β : Fin N × Fin n × Fin M) : ProjectiveLineCones.FinSignTypeAttributeData r :=
-  artinLSeries_2 r (matrixOfApply f h η β) (matrixOfApply_2 (n := n) f h η β.1)
+  affineProfile r (matrixOfApply f h η β) (matrixOfApply_2 (n := n) f h η β.1)
 
-def artinLSeries_7 (r : ℕ) (ℏ : ℝ) (β : Fin N × Fin n × Fin M) : ProjectiveLineCones.FinSignTypeAttributeData r :=
+def tiltedStepProfile (r : ℕ) (ℏ : ℝ) (β : Fin N × Fin n × Fin M) : ProjectiveLineCones.FinSignTypeAttributeData r :=
   matrixZModToNNReal r ℏ (matrixOfApply f h η β) (matrixOfApply_2 (n := n) f h η β.1)
 
 end Data

@@ -64,7 +64,7 @@ theorem valuationPrimesMulVecLin (h : D.SubSubmoduleCondition V y) (l : V ≤ D.
   ⟨h, fun U' _ p => inf_eq_left.1 (supportIdentity inf_le_left fun v m o => vEqZero_18 h.1 (l m) (aevalEqU (mulEqZero h (h.2.2 v m) fun w b => by
     rw [vecMulTransposeDotProductMulVecEq, valueEqZero_1378 (V := V ⊓ U') (fun z c => by rw [mulVecDotProductEq_3, o z c, Rat.cast_zero]) _
       (submoduleIdentity_4.ge ⟨h.2.2 w b, p ⟨h.2.2 w b, _, rfl⟩⟩), neg_zero])))⟩
-theorem finSuccEquivGtScalarColumnImage (h : D.SubSubmoduleCondition V y) (l : V ≤ D.aevalEqPolynomial (D.subDep y)) (a : v ∈ V) (c : v ∈ D.cenImpl V) : v = 0 :=
+theorem eq_zero_of_mem_centralizer (h : D.SubSubmoduleCondition V y) (l : V ≤ D.aevalEqPolynomial (D.subDep y)) (a : v ∈ V) (c : v ∈ D.cenImpl V) : v = 0 :=
   vEqZero_18 h.1 (l a) (cenIff.2 fun x m => yEqZero_12 h (colLeSpan h x m v a) fun u b => by
     rw [mulVecDotProductEq, neg_dotProduct, vecMulTransposeDotProductMulVecEq, mulVecDotProductEq v, cenIff.1 c u b]; simp)
 
@@ -281,7 +281,7 @@ theorem ex (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (hy : y ∈ D.X) :
       submoduleAddSubmonoid.algebraMapLeMul (E := ℂ) (σ := 0) (fun _ _ => by simp) fun _ a _ => powLeMul_8 (toCMemIntegralBound.1 a)⟩
   refine ⟨_, U, ⟨valuationPrimesMulVecLin (cenInProof_2 (subDep_10 hy) (derived_le_self hy) n) inf_le_left, inf_le_left.trans (derived_le_self hy), fun V l' n0 g ρ τ r => ?_⟩,
     valuationPrimesMulVecLin n l, split (subDep_10 hy) (derived_le_self hy) n (aBound_25 n.2.1) l, inf_le_right, m, σ, s, i⟩
-  have d : ∀ v ∈ U, v ∈ V → v = 0 := fun v a b => finSuccEquivGtScalarColumnImage n l a (l' b).2
+  have d : ∀ v ∈ U, v ∈ V → v = 0 := fun v a b => eq_zero_of_mem_centralizer n l a (l' b).2
   have l2Impl := sup_le l (l'.trans inf_le_left)
   obtain ⟨f, f1⟩ := LinearMap.exists_leftInverse_of_injective ((integralBound V).mkQ ∘ₗ (integralBound U).subtype) (LinearMap.ker_eq_bot'.2
     fun x e => Subtype.ext (powLeMul_8 fun φ => d _ (toCMemIntegralBound.1 x.2 φ) (toCMemIntegralBound.1 ((Quotient.mk_eq_zero _).1 e) φ)))

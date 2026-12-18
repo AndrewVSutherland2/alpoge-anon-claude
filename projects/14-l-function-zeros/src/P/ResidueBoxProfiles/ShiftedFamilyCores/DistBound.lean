@@ -29,17 +29,17 @@ theorem distBound_239 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFa
     (P : Nat.Primes) (errInProof_14 : P ∈ sc.ω.S)
     (E : MixedSampleSpace → Φ × Fin (r + 1) → ZMod ((P : ℕ) ^ sc.n)) (hE : IsUniformLocal E)
     (hEX : ∀ α, eventProbability (fun o => E o α ≠ submoduleInProof_2 _ (fun o' => ((X o' α).val : ℤ)) o) ≤ sc.τ / sc.T) :
-    dist ((w.core P).evalEqZero_2 (projFixedByStabilizer X (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A)))
-      ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v)) ≤ ResidueFamilyEstimates.oneInProof sc 3 := by
+    dist ((w.core P).evalEqZero_2 (projFixedByStabilizer X (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A)))
+      ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v)) ≤ ResidueFamilyEstimates.oneInProof sc 3 := by
   have h7 : 7 ≤ (P : ℕ) := sc.ω.naturalInProof P errInProof_14
-  set t := coreInProof_24 (w := w) P sc.n (artinLSeriesMatrix ρ₀ g) E v with ht
+  set t := coreInProof_24 (w := w) P sc.n (weightedProfile ρ₀ g) E v with ht
   set p := coreInProof_27 (w := w) P ρ₀ A with hp
   set ϱ : ℝ≥0 := (r : ℝ≥0) + ρ₀ with coreInProof_106
   have hA : IsUniformLocal A := ExportDependsOnTheory.submoduleHASubmodule eqvInProof_52
   have hX : Loc X := eqvInProof_52.1.comp Prod.fst
   have modInProof : Indep A X := (IsUniformLocal.pEqZero eqvInProof_52).symm
-  have ha : ∀ φ, MeasurableConditionCondition sc.n (artinLSeriesMatrix ρ₀ g φ) := fun φ i => (hst (φ, i)).smul _
-  have hLamBound_3 : ∀ φ i, ∀ μ ∈ windowRange (P : ℕ), artinLSeriesMatrix ρ₀ g φ i 0 μ ≤ ϱ := by
+  have ha : ∀ φ, MeasurableConditionCondition sc.n (weightedProfile ρ₀ g φ) := fun φ i => (hst (φ, i)).smul _
+  have hLamBound_3 : ∀ φ i, ∀ μ ∈ windowRange (P : ℕ), weightedProfile ρ₀ g φ i 0 μ ≤ ϱ := by
     intro φ i μ _
     show (((r - (i : ℕ) : ℕ) : ℝ≥0) + ρ₀) * g (φ, i) 0 μ ≤ ϱ
     have h1 : ((r - (i : ℕ) : ℕ) : ℝ≥0) ≤ (r : ℝ≥0) := by exact_mod_cast Nat.sub_le r i

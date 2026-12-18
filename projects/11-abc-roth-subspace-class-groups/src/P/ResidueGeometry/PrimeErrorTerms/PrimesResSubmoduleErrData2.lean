@@ -169,7 +169,7 @@ theorem primesRes {b : ℕ} {θ : ℝ} (h0 : 1 / 2 ≤ θ) (h1 : θ < 1) (hb : 3
     le_trans (by norm_num) ((pow_le_pow_left₀ (by norm_num) ht 3).trans (pow_le_pow_right₀ (by linarith) hb))
   have high : 2 * t ^ b ≤ J ^ 10 := by
     nlinarith [pow_le_pow_right₀ (by linarith : 1 ≤ J) (by norm_num : 2 ≤ 10)]
-  choose ζ' comapSubmodule_3 using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
+  choose ζ' argumentInProof_175 using fun (P : Nat.Primes) (h : J ^ 10 ≤ (P : ℕ) ∧ (P : ℕ) ≤ 2 * J ^ 10) =>
     existsLam (hKN P h.1 h.2).2 hη.le (nonemptyIffNeEmptyEmpty h0 h1 hη existsCongr hL small)
       (lowIooSubsetIooSubset h0 h1 hη existsCongr low (high.trans h.1)) (cardBound_21 h0 h1 hη existsCongr) (lam := (leCeilPrimes b t))
       fun l hl => (mem l hl).2.trans logBound_17
@@ -180,6 +180,6 @@ theorem primesRes {b : ℕ} {θ : ℝ} (h0 : 1 / 2 ≤ θ) (h1 : θ < 1) (hb : 3
   · rw [subringMembership, inv_pow, div_inv_eq_mul]
   · funext σ _
     exact dite_eq_left ⟨h, h'⟩
-  · refine (comapSubmodule_3 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
+  · refine (argumentInProof_175 P ⟨h, h'⟩).congr ?_ ?_ <;> funext σ _ <;> exact dite_eq_left ⟨h, h'⟩
 
 end Arithmetic.E.LeFloorIffPrimesTheory

@@ -4,7 +4,7 @@ import P.TranscendenceValuations.UncountableBaseFields.Prods
 set_option autoImplicit false
 namespace UniformPoints.MtCardLtOfInjectiveOfNotMemTheory.W
 open Set
-open UniformPoints.W (Bd E TrdegOverCondition RelativeInequalityAtElimCondition)
+open UniformPoints.W (Bd E TrdegOverCondition IsGoodChartAt)
 theorem boundedDegree_75 (s : ℕ) : 2 ^ (s + s * (s * ((s ^ 4 + 1) * (s ^ 4 + 1)))) + (s + s * (s * ((s ^ 4 + 1) * (s ^ 4 + 1)))) * (s ^ 4 + 1 + (s ^ 4 + 1)) ≤ E (100 ^ 1) s := by
   have t : Bd 7 3 s (s ^ 4 + 1) := .succImpl (.pow .subInProof_2 .ackBound)
   have n : Bd 7 7 s (s + s * (s * ((s ^ 4 + 1) * (s ^ 4 + 1)))) := .add (.subInProof_2 le_rfl) (.mul (.subInProof_2 le_rfl) (.mul (.subInProof_2 le_rfl) (.mul t t)))

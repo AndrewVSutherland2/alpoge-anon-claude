@@ -152,9 +152,9 @@ theorem aevalIff_4 (h : FiniteContractData) (hW : ∀ q : ℚ, (q : K) ∈ W) (�
   have hRangeEqZMod : u ∈ b.1.V := (((hb b).2 u).2.1.1 (lw.2.2.1 mem)).1
   obtain ⟨q1Impl, q2Impl⟩ := ((hs Q).2 u).2.2.1 (((lw.2.2.2.2.2.2.2.1 _ (hs Q).1).1 hQ.symm u mem).2
     (((hb b).2 u).2.2.2 ⟨hRangeEqZMod, OfSubmoduleQuotientExpEqOneTheory.valuationLtOne_8.2 o.le⟩))
-  have artinLSeriesCutOutInWeight_3 : Q.ev u ∈ W := (W.valuation_le_one_iff _).1 q2Impl.le
-  refine ⟨u - algebraMap K L (Q.ev u), sub_mem mem (algebraMapMemLoc artinLSeriesCutOutInWeight_3), ?_, Q.specMapIdentity q1Impl⟩
-  rw [b.1.redIdentity hRangeEqZMod ((b.1.above _).2 artinLSeriesCutOutInWeight_3), b.1.polynomialIdentityEqAlgebraMap ⟨_, artinLSeriesCutOutInWeight_3⟩,
+  have argumentInProof_172 : Q.ev u ∈ W := (W.valuation_le_one_iff _).1 q2Impl.le
+  refine ⟨u - algebraMap K L (Q.ev u), sub_mem mem (algebraMapMemLoc argumentInProof_172), ?_, Q.specMapIdentity q1Impl⟩
+  rw [b.1.redIdentity hRangeEqZMod ((b.1.above _).2 argumentInProof_172), b.1.polynomialIdentityEqAlgebraMap ⟨_, argumentInProof_172⟩,
     (residue_eq_zero_iff _).2 ((W.valuation_lt_one_iff _).2 q2Impl), map_zero, sub_zero, valuationIdentityIdentity_10 o, neg_neg]
 
 end DegreeSingleSingleLeftInjectiveTheory

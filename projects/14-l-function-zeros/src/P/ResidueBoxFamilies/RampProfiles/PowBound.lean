@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxProfiles.RampProfileBounds.MatrixGt
 public import P.RationalPointApproximation.FamilyOperations.PointsHy
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
@@ -32,7 +32,7 @@ theorem yInProof_5 {Γ : Type} [Fintype Γ] {w : PairMemDomUpperData} {y y' y'' 
     (h' : CondSuccCondition y' y'' e') : CondSuccCondition y y'' (e + e') := fun X hX =>
   (dist_triangle _ _ _).trans (add_le_add (h X hX) (h' X hX))
 
-theorem artinLSeries_77 {Γ : Type} [Fintype Γ] {w : PairMemDomUpperData} {y y' : FamImpl w Γ} {e e' : ℝ} (h : CondSuccCondition y y' e)
+theorem closeness_mono {Γ : Type} [Fintype Γ] {w : PairMemDomUpperData} {y y' : FamImpl w Γ} {e e' : ℝ} (h : CondSuccCondition y y' e)
     (he : e ≤ e') : CondSuccCondition y y' e' := fun X hX => (h X hX).trans he
 
 theorem gcdCondition_9 : GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := ⟨by decide, fun v => by simp⟩
@@ -41,10 +41,10 @@ theorem injectiveFam {Γ : Type} [Fintype Γ] {w : PairMemDomUpperData} {ϖ : �
     {z z' : SpecAlgebraicClosureCarrier → FamImpl w Γ} (h : ∀ v, CondSuccCondition (z v) (z' v) 0) :
     CondSuccCondition (famInProof_3 ϖ R z) (famInProof_3 ϖ R z') (6 * (ϖ : ℝ)⁻¹) := by
   have h1 := CondSuccCondition.aevalEqAlgebraMap injectiveInProof_2 gcdCondition_9 (by norm_num) hϖ R
-    (z := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (z (artinLSeriesFilter_2 i)))
-    (z' := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (z' (artinLSeriesFilter_2 i))) (e := 0)
+    (z := fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (z (threePoints i)))
+    (z' := fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (z' (threePoints i))) (e := 0)
     (fun i => by
-      have := CondSuccCondition.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (h (artinLSeriesFilter_2 i))
+      have := CondSuccCondition.smul (padicIntDistinct (threePoints i)) (h (threePoints i))
       rw [mul_zero] at this
       exact this)
   intro X hX
@@ -81,7 +81,7 @@ theorem powLeMul_60 {Y T τ h Q : ℝ} {n c : ℕ} (hHahnSeriesIdentity : 1 ≤ 
     _ ≤ τ * Q := mul_le_mul_of_nonneg_left hQ inlInProof_57
 
 set_option maxHeartbeats 800000 in
-theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ A : ℝ,
+theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∀ A : ℝ,
     ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
     ∀ (Θ B x : ℝ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (m r : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
       (g : σ₀ → ℤ → ℕ),
@@ -159,12 +159,12 @@ theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : Arti
   have hPowIdentity_958 : (ϖ : ℝ) * sc.G ^ 2 ≤ R' := by rw [hToNNRealEqCoeToNNReal_9]; exact hPowEqLeCeil
   have hB := CoreApproximation.matrixGt_22 hByIdentity (fun a => (J a).of_applyInProof) (fun a => (J a).le_one) J hmkImpl hnm hQ'
     differentiableOnEqExp hq' hLe_57 realInProof_86 hPowIdentity_958 (le_refl (Fintype.card σ₀ * R'))
-  have hρ : ∀ v, CoreApproximation.artinLSeriesFull 0 v = 0 := by intro v; cases v <;> simp [CoreApproximation.artinLSeriesFull]
+  have hρ : ∀ v, CoreApproximation.infinityWeight 0 v = 0 := by intro v; cases v <;> simp [CoreApproximation.infinityWeight]
   have hA := injectiveFam hValueNeZero_16 (Fintype.card σ₀ * R')
     (z := fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v 0
       (famBox_5 r (FamImpl.pi fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
-    (z' := fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v (CoreApproximation.artinLSeriesFull 0 v)
-      (ShiftedCoefficientFamilies.famZMod (Q := fun _ : σ₀ × Fin (r + 1) => Q₁) (CoreApproximation.artinLSeriesFull 0 v) fun α => J α.1))
+    (z' := fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => Q₀) v (CoreApproximation.infinityWeight 0 v)
+      (ShiftedCoefficientFamilies.famZMod (Q := fun _ : σ₀ × Fin (r + 1) => Q₁) (CoreApproximation.infinityWeight 0 v) fun α => J α.1))
     (fun v => by
       dsimp only
       rw [hρ v]
@@ -215,7 +215,7 @@ theorem powBoundInProof_374 (hH : NeZeroMeasurableConditionCondition) (hT : Arti
     rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sqrt_mul (Nat.cast_nonneg _),
       Real.sqrt_sq (Real.rpow_pos_of_pos hFrameIdentity_4 _).le]
   have hD := CondSuccCondition.comap (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : σ₀ × Fin (r + 1) => Q₀))
-    (artinLSeries_77 (CondSuccCondition.pi submoduleZMod_127) (le_of_eq hsq))
+    (closeness_mono (CondSuccCondition.pi submoduleZMod_127) (le_of_eq hsq))
   have hSqrtIdentity_32 : Real.sqrt (Fintype.card σ₀) ≤ Real.sqrt (Fintype.card (σ₀ × Fin (r + 1))) :=
     Real.sqrt_le_sqrt (by exact_mod_cast hCardIdentity_15)
   have hIdealDistinct_2 : 1 ≤ Real.sqrt (Fintype.card (σ₀ × Fin (r + 1))) :=

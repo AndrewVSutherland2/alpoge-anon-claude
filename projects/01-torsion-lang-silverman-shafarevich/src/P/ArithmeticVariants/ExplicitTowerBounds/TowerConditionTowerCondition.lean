@@ -1,4 +1,4 @@
-import P.ArithmeticVariants.SharpInequalityAssembly.VariantsConditionCondition
+import P.ArithmeticVariants.SharpInequalityAssembly.UniqueTangentQuotOfSize
 import P.ArithmeticVariants.GrowthSteps.Regular
 import P.AbcRelativeForms.EtaleCharts.EtalePointTangentFrames
 

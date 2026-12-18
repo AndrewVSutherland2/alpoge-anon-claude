@@ -87,7 +87,7 @@ theorem mulIdentitySubmoduleSystemEq (hM : IsCoprimeMatrixCondition) {s Q : A.id
     leAntisymmMulEqOneCommEq A ℓ (mul_eq_one_comm.1 hu), arithmeticAllDegreesFormEq, leAntisymmMulEqOneCommEq A ℓ hw,
     ← A.B.matrixInProof_101, ← matrixMapApplyEq_2, ← A.B.op_mul, ← A.B.op_mul, Matrix.mul_assoc]
 
-theorem mulIdentitySubmoduleSystemEq_2 (hM : IsCoprimeMatrixCondition) (hL : RelMatrixSubMixedEmbeddingData A.B) {q : Nat.Primes} {n : A.X q}
+theorem grpOverPrimes_map_linearMulMatrix (hM : IsCoprimeMatrixCondition) (hL : RelMatrixSubMixedEmbeddingData A.B) {q : Nat.Primes} {n : A.X q}
     (hn : A.B.MatrixCondition_4 q n) {s Q : A.idealMvPowerSeries} (hc : IsCoprime s Q) (e : ℕ) (S : A.M.Sub (Fin e)) :
     A.B.grpOverPrimes q (S.map (mvPolynomialFractionRing (BinaryForms.linearMulMatrix Q (-s) e))) n = A.B.grpOverPrimes q S n := by
   obtain ⟨u, u', w, w', hu, hw, hl⟩ := aevalAevalEqEvalEval A hM hc e
@@ -201,7 +201,7 @@ theorem logMulNonneg : MatrixConditionCondition_9 := by
   rw [submoduleSystemEqBot A hQ hr, sIdentity_26 A hQ hr, (Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsTheory.ElimConditionValuationCondition.degIdentityEquivFin A).1, Fintype.card_fin, Fintype.card_fin, hsum,
     show e + 1 + e = 2 * e + 1 by omega] at K
   unfold degLog logFinrank_10
-  rw [mulIdentitySubmoduleSystemEq_2 A hM himageInProof.1 hn hc]
+  rw [grpOverPrimes_map_linearMulMatrix A hM himageInProof.1 hn hc]
   have hlg := cardBound_204 A S
   rw [Fintype.card_fin] at hlg
   have hValueNonneg_53 := FiniteMassSubmoduleSystem.valueNonneg_5 S

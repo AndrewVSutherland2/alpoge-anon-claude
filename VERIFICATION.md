@@ -1,5 +1,11 @@
 # Verification
 
+> **Draft of 18 December 2026, for review.** The files in `projects/` now include the changes of 18 December
+> (file names and machine-made names; see the README, "How this edition was made", step 5). They have not yet
+> been built and checked. Everything below is the record of 17 December, for the tree before those changes: the
+> trees in the table are not the trees now in `projects/`, and some paths below have since changed. This page
+> will be replaced when the verification has been repeated.
+
 Every project of this repository was built from scratch and every proof in it checked by several independent proof
 checkers, on 17 December 2026. All 448 checks of the 59 target theorems, and all 50 whole-closure replays, pass.
 The 60 standalone statements of [further theorems](#the-further-theorems) passed the same eight checks (480 checks).

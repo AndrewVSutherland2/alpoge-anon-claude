@@ -4,7 +4,7 @@ public import P.VarietiesOverNumberFields.SpecialisationAtPlaces.LiftCondition
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LiftLangCondition_3
+namespace Arithmetic.CompleteVarieties.PlaceMinorLogJacobianBound
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl Arithmetic.V.SchemeSetting Variety
 
 private theorem boundIdentity (hL : NumberFieldPlaceCondition) {F : Type} [Field F] [NumberField F] (w : Place F) (M : ℕ+) (k : ℕ) :
@@ -113,4 +113,4 @@ theorem logBound_8 (hL : NumberFieldPlaceCondition) {F : Type} [Field F] [Number
       · simp only [hPlaceIdentity_3, Real.log_one, Finset.sum_const_zero, hc, hM1, mul_zero, add_zero, le_refl]
     · exact hempty (hclImpl.trans ((h2 _ M M).2.2.2 hM1))
 
-end Arithmetic.CompleteVarieties.LiftLangCondition_3
+end Arithmetic.CompleteVarieties.PlaceMinorLogJacobianBound

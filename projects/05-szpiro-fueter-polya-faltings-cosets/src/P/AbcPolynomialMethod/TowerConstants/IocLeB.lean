@@ -30,7 +30,7 @@ theorem relativeInequalityAtTower {h c : ℕ} (d t : ℕ) (hh : 2 ≤ h) (hc : 2
 
 theorem naturalInequalityAt_tower_three : NaturalInequalityAtTowerCondition_2 := fun n => naturalInequalityAtTower n le_rfl (by omega)
 theorem naturalInequalityAt_tower_three_million : NaturalInequalityAtTowerCondition := fun n => naturalInequalityAtTower n le_rfl (by omega)
-theorem naturalAbcWithCoarseTower_2 : NaturalInequalityAtTowerCondition_3 := fun n => naturalInequalityAtTower n (by norm_num) (by omega)
+theorem naturalInequalityAt_tower_four : NaturalInequalityAtTowerCondition_3 := fun n => naturalInequalityAtTower n (by norm_num) (by omega)
 theorem abcStatementNaturalAbcWithCoarse : NaturalAbcWithCoarseTower := fun n => naturalInequalityAtTower n (by norm_num) (by omega)
 theorem abcStatementComputableNaturalAbc : ComputableNaturalAbc :=
   ⟨fun n => tower 3 (12 * n + 90), ((primrecTower 3).comp (Primrec.nat_add.comp

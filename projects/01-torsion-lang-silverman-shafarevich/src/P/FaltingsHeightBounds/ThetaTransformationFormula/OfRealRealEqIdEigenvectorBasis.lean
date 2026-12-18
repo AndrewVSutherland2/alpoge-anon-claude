@@ -202,7 +202,7 @@ private lemma matrixLeNorm_4 {c : ℝ} (hc : 0 < c) {k : ℕ}
       _ = _ := by ring
   exact le_of_mul_le_mul_right h4 hAdjoinMembership
 
-theorem logInProof_101 : MatrixSiegelCondition_126 := by
+theorem logInProof_101 : VanishesAtMaxOfFourierOrder := by
   intro g L c hL hc
   set A : ℝ := 2 * Real.pi * (c ^ 2 / 2) / L with hA
   have hToRealEqENNReal : 0 < A := by positivity

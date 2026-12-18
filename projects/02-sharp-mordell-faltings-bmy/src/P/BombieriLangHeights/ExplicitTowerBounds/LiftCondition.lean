@@ -7,7 +7,7 @@ import P.BombieriLangHeights.DivisorialModels.LiftCondition
 noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.DivisorialModels
-open Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftLangCondition
+open Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace LiftCondition_32
 

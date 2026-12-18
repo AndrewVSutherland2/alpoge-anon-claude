@@ -7,7 +7,7 @@ import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
 noncomputable section
 
 namespace Arithmetic.MilnorWood.TupleHeightInequality
-open AbcStatement MvPolynomial NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftLangCondition
+open AbcStatement MvPolynomial NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftFormValueInequality
 open Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition (matrixDetEqProd dimBound)
 
 variable {d : ℕ}

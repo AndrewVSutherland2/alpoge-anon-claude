@@ -24,7 +24,7 @@ theorem comapBase : ComapBaseGConditionAtlasData where
   atlasInProof_3 := hOGermToFunctionField
   comap := comapAlgebraMap_4
   base := algebraMapResidueField
-  langInProof := gCondition
+  exists_divisorial_of_not_isIntegral := gCondition
   liftCondition_86 := hmultHi
   generators := schemeIdealSheafData_2
   arithmeticInProof_95 := swapAbsurd

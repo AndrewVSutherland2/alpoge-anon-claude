@@ -1,13 +1,13 @@
 import Mathlib
 import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainHeightOneSpectrum
+import P.ClassFieldTheory.ArtinReciprocity.RelNormPrimes
 import P.ClassFieldTheory.ArtinReciprocity.HasSumGtIdeal
 import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumBound
 import P.ClassFieldTheory.ArtinReciprocity.DedekindZetaIdentity
 import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqLog
 import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainStrictBound
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainStrictBound2
+import P.ClassFieldTheory.ArtinReciprocity.PrimeUnder
 import P.ClassFieldTheory.ArtinReciprocity.OneLeCardIdeal
 import P.ClassFieldTheory.ArtinReciprocity.InertiaIffRamificationIdx
 import P.ClassFieldTheory.ArtinReciprocity.UnivStrictBound
@@ -20,7 +20,7 @@ open NumberField NumberField.InfinitePlace
 
 noncomputable section
 
-private lemma isDedekindDomainEqFinrank {K F : Type} [Field K] [NumberField K] [Field F] [NumberField F]
+private lemma card_primesOver_eq_finrank {K F : Type} [Field K] [NumberField K] [Field F] [NumberField F]
     [Algebra K F] [IsGalois K F] (p : IsDedekindDomain.HeightOneSpectrum (𝓞 K))
     (hspImpl : ∃ Q : Ideal (𝓞 F), Q.IsMaximal ∧ Ideal.relNorm (𝓞 K) Q = p.asIdeal)
     (valueNeZero_14 : ¬ IdealIsMaximalCondition K F p.asIdeal) :
@@ -73,7 +73,7 @@ private lemma injectiveGtAsIdeal (R : Type) [CommRing R] [IsDedekindDomain R] :
     Function.Injective (fun v : IsDedekindDomain.HeightOneSpectrum R => v.asIdeal) :=
   fun _ _ h => IsDedekindDomain.HeightOneSpectrum.ext h
 
-private lemma isDedekindDomainIdentity {K F : Type} [Field K] [NumberField K] [Field F] [NumberField F]
+private lemma sum_primesOver_absNorm_rpow {K F : Type} [Field K] [NumberField K] [Field F] [NumberField F]
     [Algebra K F] (p : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) (s : ℝ)
     (hnorm : ∀ P ∈ IsDedekindDomain.primesOverFinset p.asIdeal (𝓞 F),
       Ideal.absNorm P = Ideal.absNorm p.asIdeal) :
@@ -112,8 +112,8 @@ private lemma finrankLeUniv {K F : Type} [Field K] [NumberField K] [Field F] [Nu
   have htermImpl : ∀ p : A, (Module.finrank K F : ℝ) * (Ideal.absNorm p.1.asIdeal : ℝ) ^ (-s) =
       ∑ P ∈ fib p, (Ideal.absNorm P.asIdeal : ℝ) ^ (-s) := by
     intro p
-    obtain ⟨hc, hn⟩ := isDedekindDomainEqFinrank p.1 (hA p.1 p.2).1 (hA p.1 p.2).2
-    rw [isDedekindDomainIdentity p.1 s hn, hc]
+    obtain ⟨hc, hn⟩ := card_primesOver_eq_finrank p.1 (hA p.1 p.2).1 (hA p.1 p.2).2
+    rw [sum_primesOver_absNorm_rpow p.1 s hn, hc]
   have hdisj : (u : Set A).PairwiseDisjoint fib := by
     intro p _ q _ hpq
     refine Finset.disjoint_left.mpr fun P hP hQ => hpq ?_
@@ -137,13 +137,13 @@ private lemma finrankLeUniv {K F : Type} [Field K] [NumberField K] [Field F] [Nu
 theorem existsNhdsWithinIoi {K F : Type} [Field K] [NumberField K] [Field F] [NumberField F]
     [Algebra K F] [IsGalois K F] {m : Ideal (𝓞 K)} (hm : m ≠ ⊥) :
     ∃ C : ℝ, ∀ᶠ s : ℝ in nhdsWithin 1 (Set.Ioi 1),
-      |(Module.finrank K F : ℝ) * (AlgebraMapCondition_5.isDedekindDomainHeightOneSpectrum_2 K F m).primeIdealZetaSum s -
+      |(Module.finrank K F : ℝ) * (AlgebraMapCondition_5.relNormPrimes K F m).primeIdealZetaSum s -
         Real.log (1 / (s - 1))| ≤ C := by
   classical
   obtain ⟨C1, h1⟩ := AlgebraMapCondition_5.dedekindZetaIdentity F
   obtain ⟨C2Impl, h2⟩ := AlgebraMapCondition_5.dedekindZetaEqLog F
-  obtain ⟨fEqFinrank, h3⟩ := AlgebraMapCondition_5.isDedekindDomainStrictBound_2 F
-  obtain ⟨logHeightDistinct, h4⟩ := AlgebraMapCondition_5.isDedekindDomainStrictBound (K := K) (M := F) hm
+  obtain ⟨fEqFinrank, h3⟩ := AlgebraMapCondition_5.primeIdealZetaSum_nonPrimeNorm_le F
+  obtain ⟨logHeightDistinct, h4⟩ := AlgebraMapCondition_5.primeIdealZetaSum_primeNorm_le (K := K) (M := F) hm
   obtain ⟨matrixLeSubmodule, h5⟩ := SepUnivSummableNatRpowInvTheory.univStrictBound_3 F
   obtain ⟨R, hR⟩ := NormIndex.finitePlaceIsUnramifiedIn (K := K) (M := F)
   set B : Set (IsDedekindDomain.HeightOneSpectrum (𝓞 K)) := {v | IdealIsMaximalCondition K F v.asIdeal}
@@ -158,7 +158,7 @@ theorem existsNhdsWithinIoi {K F : Type} [Field K] [NumberField K] [Field F] [Nu
   filter_upwards [h1, self_mem_nhdsWithin] with s hsC hs
   obtain ⟨_, _, habs⟩ := hsC
   have hs : 1 < s := hs
-  set S := AlgebraMapCondition_5.isDedekindDomainHeightOneSpectrum_2 K F m
+  set S := AlgebraMapCondition_5.relNormPrimes K F m
   set L := Real.log (1 / (s - 1))
   set U := (Set.univ : Set (IsDedekindDomain.HeightOneSpectrum (𝓞 F)))
   set PrImpl := {P : IsDedekindDomain.HeightOneSpectrum (𝓞 F) | (Ideal.absNorm P.asIdeal).Prime}

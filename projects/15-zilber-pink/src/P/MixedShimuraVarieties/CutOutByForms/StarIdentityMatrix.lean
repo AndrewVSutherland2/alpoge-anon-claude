@@ -48,7 +48,7 @@ theorem starIdentityMatrix (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCa
   generalize E 1 (F R) = b at r2 al fs addBound matrixInProof_23 n2Impl
   have bbImpl : 65536 ≤ b := hAckBound.trans (r1.trans r2)
   obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := sr n D μ₀ p g r B 𝔲 e R starIdentity_2
-  have constantCoeffEqAdd : commuteInProof.SubmoduleSystemMatrixCondition e b := ⟨t1.trans addBound, t2.trans addBound, fun i u v => PureShimuraBounds.B.logHeightBound_2 (t3Impl i u v) addBound, fun t u A A0Impl h i =>
+  have constantCoeffEqAdd : commuteInProof.RhoSizeBound e b := ⟨t1.trans addBound, t2.trans addBound, fun i u v => PureShimuraBounds.B.logHeightBound_2 (t3Impl i u v) addBound, fun t u A A0Impl h i =>
     (univPiFinset t u A A0Impl h i).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 addBound) A0Impl)⟩
   have sc := freeAlgebraLePow (b := b) x comapIffValuation lv.1 maxLeMaxRightMap (by omega) bs
   have lw : commuteInProof.Lw e M (B.D.subMembership M) Γ := fun γ u => ⟨gp.1.1 γ u, gp.2.1 γ u⟩

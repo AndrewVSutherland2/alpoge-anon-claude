@@ -94,8 +94,8 @@ section num
 private theorem addBound_365 (N q d t : ℕ) :
     (kappa5 N t + 1) * (kappa14 N q d t + 1) + (kappa20 N q t + 1) * kappa12 N q d t * (1 + kappa20 N q t *
         kappa15 N q t) +
-      kappa12 N q d t ≤ arithmeticRoth_15 N q d t := by
-  unfold arithmeticRoth_15
+      kappa12 N q d t ≤ auxDegreeBound N q d t := by
+  unfold auxDegreeBound
   have hr : kappa5 N t + 1 ≤ kappa12 N q d t := by
     unfold kappa12
     nlinarith [Nat.zero_le ((4 * kappa10 N q t + 3) * (kappa10 N q t + 1) * (kappa5 N t + 1)), Nat.zero_le
@@ -138,9 +138,9 @@ private theorem oneBound_92 (N q d t u : ℕ) : 1 ≤ kappa22 N q d t u := by
   unfold kappa22
   exact Nat.one_le_pow _ _ (by omega)
 
-private theorem unfoldSumLeSumLe (N q t : ℕ) (g : InrCarrier_2 N q (kappa5 N t)) : arithmeticRoth_7 N q t g ≤ kappa15 N
+private theorem unfoldSumLeSumLe (N q t : ℕ) (g : InrCarrier_2 N q (kappa5 N t)) : indexExponent N q t g ≤ kappa15 N
     q t := by
-  unfold arithmeticRoth_7 kappa15
+  unfold indexExponent kappa15
   have h : (∑ i, (g.2 i : ℕ)) ≤ N * kappa5 N t := by
     calc (∑ i, (g.2 i : ℕ)) ≤ ∑ _i : Fin N, kappa5 N t :=
           Finset.sum_le_sum fun i _ => Nat.lt_succ_iff.1 (g.2 i).isLt
@@ -162,7 +162,7 @@ private theorem grpOverMemSubmodule_7 :
             i)) -
             grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (X (InrCarrierCarrier.maxLeRange, i)) *
               ∏ g : InrCarrier_2 N q (kappa5 N t), grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (X (InrCarrierCarrier.u g,
-                  i)) ^ arithmeticRoth_7 N q t g ∈
+                  i)) ^ indexExponent N q t g ∈
       submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
         (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) := by
   have h := elimInrHsupp N q d t u p R σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (.inr (.inr (.inl
@@ -174,7 +174,7 @@ private theorem grpOverMemSubmodule_9 :
     (∑ g : InrCarrier_2 N q (kappa5 N t), grpOver p (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1)
         (ResidueGeometry.PrimeFieldClosure p)
         (X (InrCarrierCarrier.A g, i)) * ∏ g' ∈ Finset.univ.erase g, grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (X (InrCarrierCarrier.u g',
-            i)) ^ arithmeticRoth_7 N q t g') -
+            i)) ^ indexExponent N q t g') -
         C ((M : ResidueGeometry.PrimeFieldClosure p) ^ kappa15 N q t) ∈
       submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
         (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) := by
@@ -273,7 +273,7 @@ private theorem subfieldEqElimInr (i : Fin d) (g : InrCarrier_2 N q (kappa5 N t)
 private theorem grpOverMemSubmoduleDep_15 (i : Fin d) (s : Finset (InrCarrier_2 N q (kappa5 N t))) :
     (∏ g ∈ s, grpOver p (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) (X
         (InrCarrierCarrier.u g, i)) ^
-        arithmeticRoth_7 N q t g) ∈ submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) 1 (∑ g ∈ s, (arithmeticRoth_7 N q t g : ℝ)) := by
+        indexExponent N q t g) ∈ submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) 1 (∑ g ∈ s, (indexExponent N q t g : ℝ)) := by
   classical
   induction s using Finset.induction_on with
   | empty =>
@@ -284,7 +284,7 @@ private theorem grpOverMemSubmoduleDep_15 (i : Fin d) (s : Finset (InrCarrier_2 
     rw [Finset.prod_insert hg, Finset.sum_insert hg]
     have h := powMemDep (depMembership_4 p (K := ResidueGeometry.PrimeFieldClosure p) (ι := InrCarrierCarrier N q d (kappa5 N t) × Fin d)
         (kappa10 N q t)
-      (InrCarrierCarrier.u g, i)) (arithmeticRoth_7 N q t g)
+      (InrCarrierCarrier.u g, i)) (indexExponent N q t g)
     rw [mul_one] at h
     exact mulMemDep h ih
 
@@ -305,7 +305,7 @@ private theorem subfieldMemSubmodule_3 (wittVector_119 : PrimeCharPCondition_110
       Submodule.span (ResidueGeometry.PrimeFieldClosure p)
           {grpOver p (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) (X
               (InrCarrierCarrier.u g, i)) ^
-            (arithmeticRoth_7 N q t g * kappa12 N q d t)} * submoduleDep p _ _ 1 ((kappa5 N t + 1) * (γ + 1)) ⊔
+            (indexExponent N q t g * kappa12 N q d t)} * submoduleDep p _ _ 1 ((kappa5 N t + 1) * (γ + 1)) ⊔
         submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
           (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) * submoduleDep p _ _ 1 ((kappa5 N t + 1) *
               (γ + 1)) := by
@@ -322,7 +322,7 @@ private theorem subfieldMemSubmodule_3 (wittVector_119 : PrimeCharPCondition_110
       (subfieldInProof_14 p N q d t (kappa10 N q t + 1) i a) zero_le_one
       (fun j l hl => by simpa using subfieldMemSubmoduleDep_6 p N q d t i a j hl) hPle
     simpa using h
-  by_cases hG : arithmeticRoth_7 N q t g = 0
+  by_cases hG : indexExponent N q t g = 0
   · rw [hG, zero_mul, pow_zero]
     refine Submodule.mem_sup_left ?_
     rw [← one_mul (ev (ResidueGeometry.PrimeFieldClosure p) _ (subfieldInProof_14 p N q d t (kappa10 N q t + 1) i a) P)]
@@ -330,7 +330,7 @@ private theorem subfieldMemSubmodule_3 (wittVector_119 : PrimeCharPCondition_110
         nlinarith) hPx)
   set e : Fin N → ℕ := fun k => (g.2 k : ℕ) with measurableEquivPiFinSuccAbove
   have hLtSuccIffIdentity_2 : ∀ k, e k ≤ kappa5 N t := fun k => Nat.lt_succ_iff.1 (g.2 k).isLt
-  have logSc : arithmeticRoth_7 N q t g = kappa9 N q t * ((∑ k, e k) - 1) - kappa8 N q := rfl
+  have logSc : indexExponent N q t g = kappa9 N q t * ((∑ k, e k) - 1) - kappa8 N q := rfl
   have hsum : 1 ≤ ∑ k, e k := by
     by_contra h
     push_neg at h
@@ -345,7 +345,7 @@ private theorem subfieldMemSubmodule_3 (wittVector_119 : PrimeCharPCondition_110
     by_contra h
     push_neg at h
     exact hG (by rw [logSc]; omega)
-  have hMulIdentity_145 : ((arithmeticRoth_7 N q t g * kappa12 N q d t : ℕ) : ℝ) =
+  have hMulIdentity_145 : ((indexExponent N q t g * kappa12 N q d t : ℕ) : ℝ) =
       (kappa9 N q t * ((∑ j, e j : ℕ) - 1 : ℝ) - kappa8 N q) * kappa12 N q d t := by
     rw [logSc, Nat.cast_mul, Nat.cast_sub hEquivIdentity, Nat.cast_mul, Nat.cast_sub hsum]
     push_cast
@@ -377,7 +377,7 @@ private theorem subfieldMemSubmodule_3 (wittVector_119 : PrimeCharPCondition_110
   have hValuationIdentityIdentity : ev (ResidueGeometry.PrimeFieldClosure p) _ (aevalIdentitySucc p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t) N e)
       (ev (ResidueGeometry.PrimeFieldClosure p) _ (wittVectorAevalIdentity p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t) N (matrixWittVector p N q d σ B i g.1))
         (D p (ResidueGeometry.PrimeFieldClosure p) I P)) ∈
-      submoduleInProof_130 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t) N ((arithmeticRoth_7 N q t g * kappa12 N q d t : ℕ) : ℝ) := by
+      submoduleInProof_130 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t) N ((indexExponent N q t g * kappa12 N q d t : ℕ) : ℝ) := by
     rw [hMulIdentity_145]
     convert hSubfieldIdentity_12 using 2
     push_cast
@@ -385,13 +385,13 @@ private theorem subfieldMemSubmodule_3 (wittVector_119 : PrimeCharPCondition_110
   have hDegreeEqWithBot := addMemSubmoduleDep (p := p) (N := N) (t := t) (kappa10 N q t) e hLtSuccIffIdentity_2 (matrixWittVector p N q d
       σ B i g.1)
     (depIffSupport.2 fun b hb => (depIffSupport_2.1 (depMembership_10 I hP) b hb).le)
-  obtain ⟨Q', hQ', hDerivativeIdentity_9⟩ := qEqSuccPos p (kappa10 N q t) N (arithmeticRoth_7 N q t g *
+  obtain ⟨Q', hQ', hDerivativeIdentity_9⟩ := qEqSuccPos p (kappa10 N q t) N (indexExponent N q t g *
       kappa12 N q d t)
     le_rfl hValuationIdentityIdentity hDegreeEqWithBot
   have hbase : ev (ResidueGeometry.PrimeFieldClosure p) _ (subfieldInProof_38 p N q d t σ B M i g a) (D p (ResidueGeometry.PrimeFieldClosure p) I P) =
       grpOver p (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) (X (InrCarrierCarrier.u
               g, i)) ^
-              (arithmeticRoth_7 N q t g * kappa12 N q d t) *
+              (indexExponent N q t g * kappa12 N q d t) *
         ev (ResidueGeometry.PrimeFieldClosure p) _ (subfieldInProof_43 p N q d t M i g a) Q' := by
     rw [subfieldIdentity_19, hQ', map_mul, map_pow, subfieldEqElimInr, grpOverEqElimInr_2, ← pow_mul]
   have hSubfieldMembership_2 : ev (ResidueGeometry.PrimeFieldClosure p) _ (subfieldInProof_43 p N q d t M i g a) Q' ∈
@@ -401,7 +401,7 @@ private theorem subfieldMemSubmodule_3 (wittVector_119 : PrimeCharPCondition_110
           a) zero_le_one
       (fun k l hl => by simpa using coeffMemSubmoduleDep_9 p N q d t M i g a k hl) hDerivativeIdentity_9
     refine submoduleDepBound p ?_ h
-    have : (0 : ℝ) ≤ ((arithmeticRoth_7 N q t g * kappa12 N q d t : ℕ) : ℝ) := Nat.cast_nonneg _
+    have : (0 : ℝ) ≤ ((indexExponent N q t g * kappa12 N q d t : ℕ) : ℝ) := Nat.cast_nonneg _
     nlinarith
   have hWittVectorIdentity_2 : ev (ResidueGeometry.PrimeFieldClosure p) _ (subfieldInProof_45 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ i g a) (monomial I 1) ∈
       submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) 1 (kappa5 N t + 1) := by
@@ -455,15 +455,15 @@ theorem haveICharP_4 : PrimeWittVectorCondition_26 := by
         (InrCarrierCarrier.u g, i)))
     (fun g => grpOver p (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) (X
         (InrCarrierCarrier.A g, i)))
-    (arithmeticRoth_7 N q t) (kappa12 N q d t) _ hc (fun g => depMembership_4 p _ _) (fun g => depMembership_4 p _ _)
+    (indexExponent N q t) (kappa12 N q d t) _ hc (fun g => depMembership_4 p _ _) (fun g => depMembership_4 p _ _)
     (grpOverMemSubmodule_9 p N q d t u σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ i) hPx
     (fun g => subfieldMemSubmodule_3 p N q d t u σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ wittVector_119 hM hdetImpl i a P γ hP hValueNonneg_24
         hKBound_4 hordImpl g)
   rw [Nat.cast_sum] at h4
-  have hS0 : (0 : ℝ) ≤ ∑ g : InrCarrier_2 N q (kappa5 N t), (arithmeticRoth_7 N q t g : ℝ) :=
+  have hS0 : (0 : ℝ) ≤ ∑ g : InrCarrier_2 N q (kappa5 N t), (indexExponent N q t g : ℝ) :=
     Finset.sum_nonneg fun g _ => Nat.cast_nonneg _
   have hValueNonneg_52 : (0 : ℝ) ≤ D + Fintype.card (InrCarrier_2 N q (kappa5 N t)) * kappa12 N q d t *
-      (1 + ∑ g : InrCarrier_2 N q (kappa5 N t), (arithmeticRoth_7 N q t g : ℝ)) := by
+      (1 + ∑ g : InrCarrier_2 N q (kappa5 N t), (indexExponent N q t g : ℝ)) := by
     have hD0 : 0 ≤ D := mul_nonneg (by linarith) (by linarith)
     exact add_nonneg hD0 (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)) (by
         linarith))
@@ -475,14 +475,14 @@ theorem haveICharP_4 : PrimeWittVectorCondition_26 := by
   refine submoduleBound_38 p _ _ ?_ h5
   have hcard : (Fintype.card (InrCarrier_2 N q (kappa5 N t)) : ℝ) = kappa20 N q t := by
     simp [InrCarrier_2, kappa20, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin]
-  have hSLeMul : ∑ g : InrCarrier_2 N q (kappa5 N t), (arithmeticRoth_7 N q t g : ℝ) ≤ kappa20 N q t * kappa15 N q t := by
-    calc ∑ g : InrCarrier_2 N q (kappa5 N t), (arithmeticRoth_7 N q t g : ℝ) ≤ ∑ _g : InrCarrier_2 N q (kappa5 N t), (kappa15
+  have hSLeMul : ∑ g : InrCarrier_2 N q (kappa5 N t), (indexExponent N q t g : ℝ) ≤ kappa20 N q t * kappa15 N q t := by
+    calc ∑ g : InrCarrier_2 N q (kappa5 N t), (indexExponent N q t g : ℝ) ≤ ∑ _g : InrCarrier_2 N q (kappa5 N t), (kappa15
            N q t : ℝ) :=
           Finset.sum_le_sum fun g _ => by exact_mod_cast unfoldSumLeSumLe N q t g
       _ = kappa20 N q t * kappa15 N q t := by
           rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, hcard]
   have hValuedStrictBound : (((kappa5 N t + 1) * (kappa14 N q d t + 1) + (kappa20 N q t + 1) * kappa12 N q d t *
-      (1 + kappa20 N q t * kappa15 N q t) + kappa12 N q d t : ℕ) : ℝ) ≤ arithmeticRoth_15 N q d t := by
+      (1 + kappa20 N q t * kappa15 N q t) + kappa12 N q d t : ℕ) : ℝ) ≤ auxDegreeBound N q d t := by
     exact_mod_cast addBound_365 N q d t
   push_cast at hValuedStrictBound
   rw [hcard, hD]
@@ -491,11 +491,11 @@ theorem haveICharP_4 : PrimeWittVectorCondition_26 := by
   have h1 : ((kappa5 N t : ℝ) + 1) * (γ + 1) ≤ ((kappa5 N t : ℝ) + 1) * (kappa14 N q d t + 1) := by
     have : γ ≤ kappa14 N q d t := hγ
     nlinarith
-  have h2 : (kappa20 N q t : ℝ) * kappa12 N q d t * (1 + ∑ g : InrCarrier_2 N q (kappa5 N t), (arithmeticRoth_7 N q t g
+  have h2 : (kappa20 N q t : ℝ) * kappa12 N q d t * (1 + ∑ g : InrCarrier_2 N q (kappa5 N t), (indexExponent N q t g
       : ℝ)) ≤
       kappa20 N q t * kappa12 N q d t * (1 + kappa20 N q t * kappa15 N q t) :=
     mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hn hT)
-  have h3 : (kappa12 N q d t : ℝ) * (1 + ∑ g : InrCarrier_2 N q (kappa5 N t), (arithmeticRoth_7 N q t g : ℝ)) ≤
+  have h3 : (kappa12 N q d t : ℝ) * (1 + ∑ g : InrCarrier_2 N q (kappa5 N t), (indexExponent N q t g : ℝ)) ≤
       kappa12 N q d t * (1 + kappa20 N q t * kappa15 N q t) := mul_le_mul_of_nonneg_left (by linarith) hT
   nlinarith
 end top

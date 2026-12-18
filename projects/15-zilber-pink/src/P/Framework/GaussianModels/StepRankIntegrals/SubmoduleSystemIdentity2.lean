@@ -102,7 +102,7 @@ theorem appEqMove (a : R.T.Action (renamingGroup N)) (ha : ∀ (g : renamingGrou
   have h := a.appInProof_3 g (by rintro _ ⟨t, rfl⟩; exact R.infMemMemMem hQ hf hp hx β t) (R.subConditionGt hQ hf
       hp hx β).1
   rw [e] at h
-  refine h.isomorphicImpl ?_
+  refine h.unique ?_
   rw [mvPolynomialEqLam, ClosedSubmoduleSystem.subInProof_56]
   split_ifs with hc
   exacts [hc.choose_spec, absurd ⟨_, h⟩ hc]

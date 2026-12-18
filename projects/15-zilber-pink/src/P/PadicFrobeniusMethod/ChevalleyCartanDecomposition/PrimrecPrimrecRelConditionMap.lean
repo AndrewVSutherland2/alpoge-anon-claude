@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.MapInvRfl
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.SameParabolicCoset
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.SubgroupZModModelCondition
 
 set_option autoImplicit false

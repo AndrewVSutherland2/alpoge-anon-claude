@@ -13,7 +13,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-variable {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop}
+variable {hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop}
 
 private lemma addLePow_50 {x d r c t : ℕ} {Ψ Φ toExtInProof : ℝ} (hr : 0 < r) (hx : x ≤ toExtInProof) (hΦ : x * d * Ψ ≤ Φ)
     (ht : d * r * c ≤ t) : x * (d * r : ℕ) * ((1 + 1) * (Ψ / r) + c * x) ≤ 2 * Φ + t * toExtInProof ^ 2 := by

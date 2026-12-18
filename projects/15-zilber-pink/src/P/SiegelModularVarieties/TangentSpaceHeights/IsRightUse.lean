@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 import P.SiegelModularVarieties.TangentSpaceHeights.MatrixLogEqSum
 import P.SiegelModularVarieties.TangentSpaceHeights.SMemEval
 set_option autoImplicit false
@@ -193,7 +193,7 @@ theorem subgroupInProof_5 : AddSubgroupRowCondition := by
   simp only [map_neg, map_sum, map_mul, map_intCast, MvPolynomial.aeval_rename]
   rfl
 
-theorem exists_small_tangent_vector_or_basis : ArtinLSeriesImpl := by
+theorem exists_small_tangent_vector_or_basis : SmallTangentVectorOrBasis := by
   classical
   intro g r M k _ X α γ _ _ _ D N κ h hκ W Y submoduleInProof_24 matrixInProof_26 fr hY
   obtain ⟨c1, c2, -⟩ := h.cardBound_263

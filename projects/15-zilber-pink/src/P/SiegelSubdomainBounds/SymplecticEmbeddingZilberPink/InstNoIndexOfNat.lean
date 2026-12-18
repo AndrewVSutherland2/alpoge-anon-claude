@@ -36,7 +36,7 @@ theorem wIdentity_2 {T : Matrix (Fin n) (Fin n) ℝ} {x : Fin n → ℝ} (s : T�
 
 variable (c : UniformlyEncardCondition L J₀ g m)
 
-theorem productSubmodulesEqProd_2 {R : Type} [Field R] [CharZero R] (h₀ : J₀ ∈ pts L) :
+theorem exists_linear_left_inverse_mod_range {R : Type} [Field R] [CharZero R] (h₀ : J₀ ∈ pts L) :
     ∃ π : matrixSymplecticGroup g R →ₗ[R] Fin n → R, ∀ x w, π (continuousLinearMapProj_2 R c x + lowOnePoint R c w) = x := by
   obtain ⟨p, hp⟩ := ((lowOnePoint R c).range.mkQ ∘ₗ continuousLinearMapProj_2 R c).exists_leftInverse_of_injective (LinearMap.ker_eq_bot'.2 fun x e => by
     obtain ⟨w, hw⟩ := (Submodule.Quotient.mk_eq_zero _).1 e
@@ -152,7 +152,7 @@ theorem existsSubIffMem (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOf
   module
 
 theorem cardEqMinpoly (l1 : ComplexStructureFacts) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (a3 : BallEncardCondition) : FamIsAlgClosedCondition := fun g n m L J₀ c h₀ τ h => by
-  obtain ⟨π, hπ⟩ := productSubmodulesEqProd_2 (R := ℝ) c h₀
+  obtain ⟨π, hπ⟩ := exists_linear_left_inverse_mod_range (R := ℝ) c h₀
   have finiteIndexInProof_14 := memMatrixMembership c l1
   have e : ∀ τ x, c.subringMvPolynomial_3 τ x → (1 / 2 : ℝ) • π (ofRealIdentity τ) = x := fun τ x o => by
     rw [o.2, cardEqAdd, ← map_smul (continuousLinearMapProj_2 ℝ c), hπ, smul_smul]

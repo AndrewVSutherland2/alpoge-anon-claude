@@ -15,15 +15,15 @@ open ArtinLSeries.ProductFamilyEstimates
 theorem mulBoundInProof_299 {h β : ℝ} {r : ℕ} (hh : 0 < h) {b b' : ℝ} (hbbImpl : b ≤ b') {l : ℕ}
     (hl : l ≤ stepCount β r) (μ : ℝ) :
     maxMin_4 h β r b (r * b) l μ ≤ maxMin_4 h β r b' (r * b') l μ := by
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have hden : 0 ≤ 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) :=
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
+  have hden : 0 ≤ 3 * centerScale h * (interpDenominator β r : ℝ) :=
     mul_nonneg (mul_nonneg (by norm_num) ha.le) (Nat.cast_nonneg _)
   unfold maxMin_4
   apply div_le_div_of_nonneg_right _ hden
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
   have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
-  set a := artinLSeriesCutOutInWeight_3 h
+  set a := centerScale h
   set r' := (stepCount β r : ℝ)
   have hd : 0 ≤ a * (b' - b) := mul_nonneg ha.le (by linarith)
   have hm1 : min (a * b) μ ≤ min (a * b') μ := min_le_min_right μ (by nlinarith)
@@ -56,18 +56,18 @@ theorem mulBoundInProof_299 {h β : ℝ} {r : ℕ} (hh : 0 < h) {b b' : ℝ} (hb
 
 theorem mulLeOne_36 {h β : ℝ} {r : ℕ} (hh : 0 < h) (hr : 1 ≤ r) {b : ℝ} (hb1 : b ≤ 1)
     {l : ℕ} (hl : l ≤ stepCount β r) (μ : ℝ) : maxMin_4 h β r b (r * b) l μ ≤ 1 := by
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
+  have hρ : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hr
   have hValueNonneg_55 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
-  have hden : 0 < 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
+  have hden : 0 < 3 * centerScale h * (interpDenominator β r : ℝ) := by
     rw [hρ]
     exact mul_pos (mul_pos (by norm_num) ha) (by linarith)
   unfold maxMin_4
   rw [div_le_one hden, hρ]
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
   have hAlgebraMapNeZero : (0 : ℝ) ≤ l := Nat.cast_nonneg l
-  set a := artinLSeriesCutOutInWeight_3 h
+  set a := centerScale h
   set r' := (stepCount β r : ℝ)
   set T := max 0 (6 * min (a * b) μ - 3 * a * b - 2 * μ) with hT
   have hT0Impl : 0 ≤ T := le_max_left _ _
@@ -83,7 +83,7 @@ theorem mulLeOne_36 {h β : ℝ} {r : ℕ} (hh : 0 < h) (hr : 1 ≤ r) {b : ℝ}
 
 theorem valueEqZero_323 {h β : ℝ} {r : ℕ} (l : ℕ) {μ : ℝ} (hμ : 0 < μ) : maxMin_4 h β r 0 0 l μ = 0 := by
   unfold maxMin_4
-  have hm : max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * 0) μ - 3 * artinLSeriesCutOutInWeight_3 h * 0 - 2 * μ) = 0 := by
+  have hm : max 0 (6 * min (centerScale h * 0) μ - 3 * centerScale h * 0 - 2 * μ) = 0 := by
     rw [mul_zero, min_eq_left hμ.le]
     exact max_eq_left (by linarith)
   rw [hm]
@@ -203,7 +203,7 @@ theorem ltSuccIffIsLt_3 {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hh :
     split_ifs with hI hW hj
     · exact mulLeOne_26 hh hr hl (oneBound_51 _ _ _ _ _ _)
     · rw [Real.toNNReal_le_one]
-      have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+      have hρ : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
       have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hr
       have hValueNonneg_55 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
       rw [div_le_one (by rw [hρ]; linarith), hρ]

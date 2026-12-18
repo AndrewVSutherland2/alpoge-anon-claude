@@ -28,7 +28,7 @@ theorem polynomialMvPolynomial_17 (Λ : AddSubgroup E) (h : Submodule.span ℝ (
   rw [Real.norm_eq_abs, abs_le]
   constructor <;> linarith [Int.floor_le (c i), Int.lt_floor_add_one (c i)]
 
-theorem finSuccEquivGtScalarColumnImage (S : AddSubgroup E) (hS : IsClosed (S : Set E)) (π : E →L[ℝ] E) (hπ : ∀ z, (∀ t : ℝ, t • z ∈ S) → π z = 0) :
+theorem exists_pos_eq_zero_of_norm_lt (S : AddSubgroup E) (hS : IsClosed (S : Set E)) (π : E →L[ℝ] E) (hπ : ∀ z, (∀ t : ℝ, t • z ∈ S) → π z = 0) :
     ∃ ε > (0 : ℝ), ∀ w ∈ S, π w = w → ‖w‖ < ε → w = 0 := by
   by_contra h
   have : ∀ n : ℕ, ∃ w ∈ S, π w = w ∧ ‖w‖ < 1 / ((n : ℝ) + 1) ∧ w ≠ 0 := fun n => by
@@ -80,7 +80,7 @@ theorem rangeEqIdeal (Λ S : AddSubgroup E) (hΛ : Submodule.span ℝ (Λ : Set 
   obtain ⟨π, p1, p2⟩ := continuousLinearMapProj U
   obtain ⟨R, hR⟩ := polynomialMvPolynomial_17 Λ hΛ
   choose l l1 l2Impl using hR
-  obtain ⟨ε, hε, hd⟩ := finSuccEquivGtScalarColumnImage S hS π fun z hz => (p1 z).2 ((hU z).2 hz)
+  obtain ⟨ε, hε, hd⟩ := exists_pos_eq_zero_of_norm_lt S hS π fun z hz => (p1 z).2 ((hU z).2 hz)
   have hF := fin S π hε hd (‖π‖ * R)
   have mem : ∀ z ∈ S, π (z - l z) ∈ hF.toFinset := fun z hz => by
     have a1 : z - l z ∈ S := S.sub_mem hz (hle (l1 z))

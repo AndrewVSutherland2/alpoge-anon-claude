@@ -49,7 +49,7 @@ structure cardCharZero {p : ℕ} [Fact p.Prime] {F : Type} [Field F] [Algebra (P
   side : ∀ e e', Edge e e' → (¬ core e'.1 ∧ e'.2 = up e'.1 ∧ height e'.1 < height e.1) ∨
     (¬ core e.1 ∧ e.2 = up e.1) ∨ (core e.1 ∧ core e'.1 ∧ MeasureSubgroupEquivCondition (S e.1) e.2 ∧
       A.drop (src e) ((S e.1).w e.2) ≤ 0 ∧ ∃ b, e.2 = toFunInvFun e.1 b)
-  hNeInProof_4 : ∀ b, (b = false → A.c j ≠ 0) →
+  port_side : ∀ b, (b = false → A.c j ≠ 0) →
     (¬ core (port b).1 ∧ (port b).2 = up (port b).1) ∨
     (A.c j ≠ 0 ∧ core (port b).1 ∧ MeasureSubgroupEquivCondition (S (port b).1) (port b).2 ∧
       A.drop (j, 0) ((S (port b).1).w (port b).2) ≤ 0 ∧ ∃ b', (port b).2 = toFunInvFun (port b).1 b')

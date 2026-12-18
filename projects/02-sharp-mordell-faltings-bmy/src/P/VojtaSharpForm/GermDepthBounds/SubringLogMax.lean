@@ -5,7 +5,7 @@ namespace Arithmetic.V.SharpForm
 open MvPolynomial NumberField Module Height Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveForm AbcStatement
 open Fintype (card)
 
-namespace LangCondition_10
+namespace DiscrBoundLinearInHeight
 
 theorem optionEquivLeftEqAeval_4 {σ F : Type} [CommRing F] (w : σ → F) (t : F) (Q : MvPolynomial (Option σ) ℤ) :
     (optionEquivLeft ℤ σ Q).eval₂ (aeval w).toRingHom t = aeval (fun o => o.elim t w) Q := by
@@ -128,10 +128,10 @@ theorem logBound_5 {a β E N K1 K2 d r : ℕ} (hE : 1 ≤ E) (hEImpl : E ^ 2 + 2
         rw [← pow_add, ← pow_add, ← pow_add]
     _ ≤ 2 ^ ((a + 11) ^ 163 * (β + 1)) := Nat.pow_le_pow_right two_pos hexpImpl
 
-end LangCondition_10
+end DiscrBoundLinearInHeight
 
-open LangCondition_10 in
-theorem subringLogMax : LangCondition_10 := by
+open DiscrBoundLinearInHeight in
+theorem subringLogMax : DiscrBoundLinearInHeight := by
   intro hSubmoduleLeM hAlgebraMapIdentity_8 flatAlgebraMap hQ hSubmoduleCompletionWitt hR F σ _ _ _ _ a β r R x V hP subringInProof_25 logMax_2 _ _
   obtain ⟨hda, hr, hRb, -, htan⟩ := hP
   have hstepImpl : MatrixTranslateIsSymmPhaseCases 0 (arithmeticInProof 0) (arithmeticInProof 0)^[9] := ⟨(hSubmoduleLeM 0).1, fun _ => le_rfl⟩

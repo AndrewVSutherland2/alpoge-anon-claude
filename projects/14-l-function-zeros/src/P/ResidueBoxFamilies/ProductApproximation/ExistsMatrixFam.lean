@@ -265,7 +265,7 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     (z := (e : ℝ) * Real.log 2 + 1) (σ := σ) (K := K) (P' := P') (P := P)
     (q := fun _ => 2 ^ e) (qx := fun _ => 2 ^ ex) (q₁ := fun _ => 2 ^ e₂) (q₁' := fun _ => 2 ^ (e₃ + 2 * sc.n))
     (q₃ := fun _ => 2 ^ e₃) (Q := fun _ => 2 ^ e * ⌈sc.T⌉₊ ^ 10) (R := R) (D := D) (o := o) (ε := ε) (δ := δ)
-    (δ₁ := δ₁) (S := sc.T ^ (1 / 1000 : ℝ)) (Λ := 2) (e₀ := (sc.T)⁻¹) (SubmoduleSystemMatrixCondition := h * sc.T ^ 2) (S₁ := sc.T)
+    (δ₁ := δ₁) (S := sc.T ^ (1 / 1000 : ℝ)) (Λ := 2) (e₀ := (sc.T)⁻¹) (argumentInProof_192 := h * sc.T ^ 2) (S₁ := sc.T)
     (realInProof_39 := (sc.T)⁻¹) (s := Θ) θ u hByIdentity he'' hLogIdentity_152 hK hP' hP hOneLeExp hIsNonarchimedeanBound hKP hHP_8 hPowEqLeTrans_20 hAddEqValuation_2 hAddEqValuation_5 hLogIdentity_242 hLogIdentity_381 hLogIdentity_222 hLogIdentity_391
     hPowIdentity_669 hPowIdentity_457 hAddEqAddComm_3 hAddEqAddComm_6 hPowIdentity_593 hAddEqValuation_4 hLogIdentity_295 valuationAlgebraMap_5 hLogIdentity_279 logHeightLeNum hAlgebraMapIffValuation hupImpl hmodImpl hAddEqAddComm_2 f32 hCardLeR hOneStrictBound_2 hPowBound_3 hLogEqBy_276 (hR.trans hPowBound_3)
     (hrange.trans hPowEqPowLePowLeft_32) hPowEqBy_564
@@ -290,9 +290,9 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     rw [h1]
     linarith [mul_le_mul_of_nonneg_right h2 hInvPosIdentity,
       mul_le_mul_of_nonneg_right (show 20 + 4 * (θ : ℝ) ≤ Θ by linarith) hInvPosIdentity]
-  have hPowIdentity_72 : ε + ResidueFamilyEstimates.artinLSeries_4 sc ≤ ε + η := by
+  have hPowIdentity_72 : ε + ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ε + η := by
     have := HeInvRpowTheory.unfoldRpowLeRpowOfExponentLeLe_4 (sc := sc) (k := 3) (by norm_num)
-    unfold ResidueFamilyEstimates.artinLSeries_4
+    unfold ResidueFamilyEstimates.tRpowNegInv27
     linarith
   obtain ⟨st', hy'⟩ := mvPolynomialInProof_2.mono isHomogeneousTotalDegree_4 hrange hIsOpenIdentity hPowIdentity_72 st
   have hr0 : 0 ≤ Real.sqrt (Fintype.card σ : ℝ) := Real.sqrt_nonneg _
@@ -301,7 +301,7 @@ theorem existsMatrixFam (hH : NeZeroMeasurableConditionCondition) : ∃ naturalI
     exact Real.sqrt_le_sqrt hN1
   refine ⟨⟨st', ?_, ?_, ?_⟩⟩
   · rw [hy', hy]
-    exact FamilyOperations.comapSubmodule_4 _ (FamilyOperations.hXValueNonneg (ResidueFamilyEstimates.famZMod_14 hIsNonarchimedeanBound hmodImpl hAddEqAddComm_2 f32) (by norm_num) le_rfl)
+    exact FamilyOperations.distLeAdd_comap _ (FamilyOperations.hXValueNonneg (ResidueFamilyEstimates.famZMod_14 hIsNonarchimedeanBound hmodImpl hAddEqAddComm_2 f32) (by norm_num) le_rfl)
   · intro naturalInProof_43 _ realInProof_53 hLogEqMulLeMulOfNonnegLeft J
     rw [hy']
     refine FamilyOperations.actInProof (hLeadDistinct naturalInProof_43 realInProof_53 (fun i => ⟨(hLogEqMulLeMulOfNonnegLeft i).1, (hLogEqMulLeMulOfNonnegLeft i).2.trans (by linarith)⟩) J) ?_

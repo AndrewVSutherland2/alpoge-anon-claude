@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.AllDegreesAbc.RangeEqOne
 
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 variable {p : ℕ} [Fact p.Prime]
@@ -227,4 +227,4 @@ theorem hzeroZMOD : MvPolynomialPrimeCondition_12 := by
 
 end transfer
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

@@ -8,7 +8,7 @@ public import P.BombieriLangHeights.DivisorialModels.TrailingCoeffUpdateApply
 
 noncomputable section
 namespace Arithmetic.TowerFactorials
-open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.CompleteVarieties Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftLangCondition
+open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.CompleteVarieties Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace ArithmeticAbelianHeightsCondition_19
 

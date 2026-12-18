@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (mvPolynomialSupport mvPolynomialSupport_3 mvPolynomialSupport_2 varWeight subgroupInProof_14 logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (mvPolynomialSupport mvPolynomialSupport_3 mvPolynomialSupport_2 varWeight subgroupInProof_14 logMvPolynomial)
 
 private theorem unfoldLt_3 {n k : ℕ} (hk : 1 ≤ k) : (0 : ℝ) < mvPolynomialSupport n k := by
   unfold mvPolynomialSupport

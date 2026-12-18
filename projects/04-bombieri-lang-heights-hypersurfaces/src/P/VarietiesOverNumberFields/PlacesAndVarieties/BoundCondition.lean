@@ -15,7 +15,7 @@ structure DualDualConditionExpansionData : Prop where
   dual : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5
   hcardToFinset : HeightTransferImpl.LiftCondition_25
   transfer : HeightTransferImpl.LiftCondition_30
-  sections : PairHeightBounds.LangCondition_6
+  sections : PairHeightBounds.HeightBoundByFormValues
   computablePredGtPrime : ComputableJumpCondition
 
 structure BoundCondition : Prop where
@@ -36,9 +36,9 @@ structure BoundCondition : Prop where
   arithmeticCondition_42 : ArithmeticCondition_233
   maximalIdealEqLog : NumberFieldPlaceCondition
   lower_bound_of_no_common_zero : PlaceNonvanishingBound
-  infinitePlaceMult : LiftLangConditionCondition
-  langCondition_19 : PlaceLogJacobianBound
-  weakInProof_8 : LiftLangCondition_3
+  infinitePlaceMult : LogJacobianPlaceSumBound
+  place_logJacobian_bound : PlaceLogJacobianBound
+  weakInProof_8 : PlaceMinorLogJacobianBound
   weakInProof_9 : HeightLePlaceSum
   genericPoint : LiftCondition_184
   liftCondition_128 : LiftCondition_21
@@ -59,7 +59,7 @@ structure BoundCondition : Prop where
   arithmeticCondition_37 : ArithmeticCondition_9
   adjoinRange_6 : ArithmeticCondition_57
 
-theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) {G : ℕ → ℕ} (h₀ : ValuationCondition G) (hGGIndepHspanHsize : ChainLiftValidData G ExistsLiftAllPowGtLangData) :
+theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) {G : ℕ → ℕ} (h₀ : ValuationCondition G) (hGGIndepHspanHsize : ChainLiftValidData G HeightBoundSteps) :
     NumberFieldPointCondition (jump (jump G)) ∧ NumberFieldPointCondition_5 (jump (jump G)) ∧
       (ChainLiftValidData G mvPolynomialMatrix.PairCardCondition_2 → NumberFieldPointCondition_2 (jump (jump G))) := by
   have basis := s.arithmeticCondition_21 s.addSubgroupInProof_8
@@ -78,8 +78,8 @@ theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) 
     k.sections _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.2.1 (tendstoGtCoeff.at h₁ 0).encardInProof
   have gp := h₁.liftInProof_3 0 fun _ h => s.genericPoint _ _ h (bGt 0)
   have pt := h₁.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (wittVector_6.at h₁ 1)
-  have submoduleInProof_37 := h₁.liftInProof_3 1 fun _ h => (s.infinitePlaceMult s.maximalIdealEqLog _ _ h (bGt 1) (ce.at h₁ 1)).2 (tendstoGtCoeff.at h₁ 1).vojtaConstArithmetic
-  have fa := h₁.liftInProof_3 2 fun _ h => s.langCondition_19 s.maximalIdealEqLog _ _ h (bGt 2) (ce.at h₁ 2) (pt.at h₁ 2)
+  have submoduleInProof_37 := h₁.liftInProof_3 1 fun _ h => (s.infinitePlaceMult s.maximalIdealEqLog _ _ h (bGt 1) (ce.at h₁ 1)).2 (tendstoGtCoeff.at h₁ 1).logJacobian_placeSum_le
+  have fa := h₁.liftInProof_3 2 fun _ h => s.place_logJacobian_bound s.maximalIdealEqLog _ _ h (bGt 2) (ce.at h₁ 2) (pt.at h₁ 2)
   have arithmeticActionDistBound := h₁.liftInProof_3 2 fun _ h => s.weakInProof_8 s.maximalIdealEqLog _ _ h (bGt 2) (pt.at h₁ 2)
   have hb := h₁.liftInProof_3 2 fun _ h => s.weakInProof_9 s.maximalIdealEqLog _ _ h (bGt 2) (pt.at h₁ 2) (hs.at h₁ 2)
   have toAffinePoint := h₁.liftInProof_3 2 fun _ h => s.weakInProof_13 s.maximalIdealEqLog s.centre _ _ h (bGt 2) (pt.at h₁ 2) (gp.at h₁ 2)
@@ -95,7 +95,7 @@ theorem explicitInequalities (k : DualDualConditionExpansionData) (s : BoundCond
   have b := jumpInProof_8 k s e.1 fun _ h => (e.2.2 _ h).weak
   unfold ExplicitInequalitiesImpl finrankBound_6 ackInProof
   rw [two, two]
-  exact ⟨⟨k.computablePredGtPrime _ (k.computablePredGtPrime _ e.2.1), b.2.2 fun _ h => (e.2.2 _ h).vojtaConstArithmetic⟩,
+  exact ⟨⟨k.computablePredGtPrime _ (k.computablePredGtPrime _ e.2.1), b.2.2 fun _ h => (e.2.2 _ h).logJacobian_placeSum_le⟩,
     k.computablePredGtPrime _ (k.computablePredGtPrime _ w.2.1), a.2.1, a.1⟩
 
 theorem atlasValueIdentity (k : DualDualConditionExpansionData) (s : BoundCondition) (h : ExplicitInequalitiesImpl) :

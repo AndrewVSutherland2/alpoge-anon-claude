@@ -186,7 +186,7 @@ theorem linearIndependentIdentity (P : ∀ j : J, cardCharZero A base T j) (hJIm
     · exact (P j).side a b h
     · have hg := (A.germ x).1
       rw [hx] at hg
-      rcases (P j).hNeInProof_4 b hg.1 with ⟨hnc, hupImpl⟩ | ⟨hc, hcoImpl, -, -, -⟩
+      rcases (P j).port_side b hg.1 with ⟨hnc, hupImpl⟩ | ⟨hc, hcoImpl, -, -, -⟩
       · exact Or.inl ⟨hnc, hupImpl, hN ⟨j, ((P j).port b).1⟩⟩
       · have hc' : A.c (A.polynomialInProof x).1 ≠ 0 := by rw [hx]; exact hc
         have hd := (logInProof_154 x).2
@@ -194,7 +194,7 @@ theorem linearIndependentIdentity (P : ∀ j : J, cardCharZero A base T j) (hJIm
         exact Or.inr (Or.inr ⟨trivial, hcoImpl, hres x hc', hd, (A.two x.1).choose_spec x.2 hc'⟩)
     · have hg := (A.germ x).1
       rw [hx] at hg
-      rcases (P j).hNeInProof_4 b hg.1 with ⟨hnc, hupImpl⟩ | ⟨-, hcoImpl, hr, hd, ht⟩
+      rcases (P j).port_side b hg.1 with ⟨hnc, hupImpl⟩ | ⟨-, hcoImpl, hr, hd, ht⟩
       · exact Or.inr (Or.inl ⟨hnc, hupImpl⟩)
       · have hs' : etaleCoordinatesPadicAlgCl P (supIdentity P j ((P j).port b)) = (j.1, 0) := (P j).hSrcIdentity b
         refine Or.inr (Or.inr ⟨hcoImpl, trivial, hr, ?_, ht⟩)

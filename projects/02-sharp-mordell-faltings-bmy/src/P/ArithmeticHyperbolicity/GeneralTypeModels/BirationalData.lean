@@ -93,7 +93,7 @@ structure BirationalData : Prop where
   arithmeticCondition_88 : ArithmeticCondition_358
   baseFieldInProof_3 : EtaleCoordinatesOrderCondition
   implicitInProof : ModelPrimeSpectrumCondition
-  langInProof : CharZeroMvPolynomialCondition_7
+  logPluriForm_isRegularOn : CharZeroMvPolynomialCondition_7
   arithmeticCondition_57 : ArithmeticCondition_541
   baseFieldInProof_7 : IntermediateFieldModelCondition_2
   baseField : ArithmeticCondition_387
@@ -156,7 +156,7 @@ theorem integralInProof_4 (i : SectionsConesFramesSeparatesData) (s : Birational
   have baseFieldInProof_3 : CharZeroModelCondition_15 := s.baseFieldInProof_3 discrete qMemAlgebraMap valueIdentity expand arithmeticCondition_97 order
     arithmeticCondition_88
   have implicitInProof : ModelPrimeSpectrumCondition := s.implicitInProof
-  have langInProof : CharZeroMvPolynomialCondition_7 := s.langInProof
+  have langInProof : CharZeroMvPolynomialCondition_7 := s.logPluriForm_isRegularOn
   have arithmeticCondition_57 : CharZeroModelCondition_10 := s.arithmeticCondition_57 i.baseFieldInProof_10 discrete chain langInProof
   have baseFieldInProof_7 : IntermediateFieldModelCondition_2 := s.baseFieldInProof_7
   have baseField : FractionRingSubalgebraOpensCarrier := s.baseField i.baseFieldInProof_10 baseFieldInProof_7

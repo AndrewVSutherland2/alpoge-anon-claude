@@ -70,7 +70,7 @@ theorem linearIndependentIdentity (hH : NeZeroMeasurableConditionCondition L) :
     h₂ c (by omega) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X pos ω W hG k TrdegSubmoduleCondition BallEvalCondition hk hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt hpos u hu
   obtain ⟨hFn, han, he, hCardEqBy⟩ :=
     h₃ c (by omega) cF hcF w sc g realInProof σ p κ K ν argumentInProof_130 a bindInProof Λ X pos ω W hG BallEvalCondition hBMemW t ht
-  obtain ⟨argumentInProof_140, artinLSeriesCutOutInWeight_3, C, hCm, hC, hκ, isometryInProof_10, hConstantHTopIdentity, distInProof_14, hFa⟩ := MaxCandidateOrderCondition.topIdentity_28 hG hk hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt t ht
+  obtain ⟨argumentInProof_140, argumentInProof_172, C, hCm, hC, hκ, isometryInProof_10, hConstantHTopIdentity, distInProof_14, hFa⟩ := MaxCandidateOrderCondition.topIdentity_28 hG hk hAddIdentity_12 hBX hBMemW hGt_11 hRangeGt t ht
   have hg : Isometry (fun z : (w.A.res p.1.P).M.F => k • z) := isometry_smul _ k
   have prodMulDistribHprod : ∀ x x' : (w.A.res p.1.P).M.F, k • (x ⊞₂ x') = k • x ⊞₂ k • x' := fun x x' => by
     simp only [GaussianGeometry.arithmeticActionLeftMulMatrix]; exact GaussianGeometry.subgroupEquivNatAbsEq_2 _ k x x'
@@ -84,7 +84,7 @@ theorem linearIndependentIdentity (hH : NeZeroMeasurableConditionCondition L) :
   have hAbsLeIdentity_3 : conePairing (w.resInProof p (Λ.mvPolynomialEqAeval X)) u ≤ conePairing u (k • w.resInProof p (Λ.mvPolynomialEqAeval X)) + finiteIndexInProof_14 := by rw [uInProof_2]; exact hyuImpl
   have hdist := OrderLinearOrderCondition.distLeAdd_33 (fun z => k • z) hg prodMulDistribHprod h0 hResIdentity_15 nonnegativeGt huF argumentInProof_140 hMulHeight_2 hRes_8 hdy hdu hAbsLeIdentity_3
   have isometryInProof_9 := MaxCandidateOrderCondition.topInProof_24 _ TrdegSubmoduleCondition (MaxCandidateOrderCondition.topInProof_24 _ TrdegSubmoduleCondition distInProof_15 huX) hConstantHTopIdentity
-  have hC' : artinLSeriesCutOutInWeight_3 ⊞₂ C = 0 ⊞₂ BallEvalCondition.top (w.A.res p.1.P) := by rw [xIdentity]; exact hC
+  have hC' : argumentInProof_172 ⊞₂ C = 0 ⊞₂ BallEvalCondition.top (w.A.res p.1.P) := by rw [xIdentity]; exact hC
   have hcap := OrderLinearOrderCondition.matrixLeDist_7 (fun z => k • z) hg prodMulDistribHprod h0 (H := 0) (υ := υ) hResIdentity_15 nonnegativeGt huF argumentInProof_140 hResIdentity_13 isometryInProof_9 isometryInProof_10
     distInProof_14 hC' hFV submoduleInProof_687 hFa (hyCImpl C hCm) (hContDiffAtIdentity_4 C hCm) (by simp) (by simp) hMulHeight_2.le hRes_8.le hκ (by simp) hArithmeticIdentity
   have hRealBound_5 : (0 : ℝ) ≤ realInProof := by linarith [K.hRealBound]

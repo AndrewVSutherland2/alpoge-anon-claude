@@ -96,9 +96,9 @@ theorem logConditionGtCore : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     · nlinarith
     · nlinarith [sc.valuePos_2]
   have ht0Impl : 0 < rangeIdentity_4 h β r := NNReal.coe_pos.mp (hT0Impl.trans_le tendstoFilter_6)
-  have kInProof : (0 : ℝ) < artinLSeriesCutOutInWeight_2 β r := Nat.cast_pos.mpr (by have := hN.hOneLeR; unfold artinLSeriesCutOutInWeight_2; omega)
-  have hMulEqMulNonneg_3 : 0 ≤ artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := mul_nonneg (by unfold artinLSeriesCutOutInWeight_3; linarith [hN.h_pos]) kInProof.le
-  have htrImpl : ((rangeIdentity_4 h β r : ℝ≥0) : ℝ) = artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := Real.coe_toNNReal _ hMulEqMulNonneg_3
+  have kInProof : (0 : ℝ) < interpDenominator β r := Nat.cast_pos.mpr (by have := hN.hOneLeR; unfold interpDenominator; omega)
+  have hMulEqMulNonneg_3 : 0 ≤ centerScale h * interpDenominator β r := mul_nonneg (by unfold centerScale; linarith [hN.h_pos]) kInProof.le
+  have htrImpl : ((rangeIdentity_4 h β r : ℝ≥0) : ℝ) = centerScale h * interpDenominator β r := Real.coe_toNNReal _ hMulEqMulNonneg_3
   have hG1Impl : (1 : ℝ) ≤ sc.G := coefficientNormInProof.trans (tendstoFilter_6.trans realInProof_49)
   have hcoordEach_2 : (4 : ℝ) ≤ sc.T :=
     le_trans (by norm_num : (4 : ℝ) ≤ 10) (le_trans (le_self_pow₀ (by norm_num) (by norm_num)) hscImpl.1)
@@ -116,7 +116,7 @@ theorem logConditionGtCore : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
   have hnm : (Fintype.card (Unit × Fin (stepCount β r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     have hr : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
     have hAddNeZero : (((2 * r : ℝ≥0)) : ℝ) = 2 * (r : ℝ) := by push_cast; ring
-    have hi : (0 : ℝ) ≤ (((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
+    have hi : (0 : ℝ) ≤ (((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
     simp only [Fintype.card_prod, Fintype.card_unit, Fintype.card_fin, one_mul, Nat.cast_add, Nat.cast_one]
     linarith [hcTImpl, hAddNeZero, hi, hr]
   have hPowBound_80 : (3 : ℝ) ^ stepCount β r * ((stepCount β r : ℝ) + 1) * (Q : ℝ) * sc.T ^ 10 ≤ FixMemMvPolynomialSymplecticGroup := by
@@ -128,17 +128,17 @@ theorem logConditionGtCore : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
         = 3 ^ stepCount β r * (((stepCount β r : ℝ) + 1) * (Q : ℝ) * sc.T ^ 10) := by ring
       _ ≤ 4 ^ stepCount β r * (((stepCount β r : ℝ) + 1) * (Q : ℝ) * sc.T ^ 10) := h
       _ = 4 ^ stepCount β r * ((stepCount β r : ℝ) + 1) * sc.T ^ 10 * (Q : ℝ) := by ring
-  have hceil : artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 ≤ (artinLSeriesCutOutInWeight_6 h β r sc : ℝ) := by
-    unfold artinLSeriesCutOutInWeight_6
+  have hceil : centerScale h * interpDenominator β r * sc.G ^ 2 ≤ (radiusParam h β r sc : ℝ) := by
+    unfold radiusParam
     push_cast
-    linarith [Nat.le_ceil (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2)]
-  have hValuationEqBy : sc.G ^ 2 ≤ (artinLSeriesCutOutInWeight_6 h β r sc : ℝ) / ((rangeIdentity_4 h β r : ℝ≥0) : ℝ) := by
+    linarith [Nat.le_ceil (centerScale h * interpDenominator β r * sc.G ^ 2)]
+  have hValuationEqBy : sc.G ^ 2 ≤ (radiusParam h β r sc : ℝ) / ((rangeIdentity_4 h β r : ℝ≥0) : ℝ) := by
     rw [le_div_iff₀ (NNReal.coe_pos.mpr ht0Impl), htrImpl]
     linarith
-  have isOfFinAddOrderInProof_5 : (artinLSeriesCutOutInWeight_6 h β r sc : ℝ) ≤ sc.G ^ 4 := by
+  have isOfFinAddOrderInProof_5 : (radiusParam h β r sc : ℝ) ≤ sc.G ^ 4 := by
     have hc := Nat.ceil_lt_add_one (mul_nonneg hMulEqMulNonneg_3 (sq_nonneg sc.G))
-    have hMulIdentity_297 : artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r ≤ sc.G := htrImpl ▸ realInProof_49
-    have h3 : artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 ≤ sc.G ^ 3 := by
+    have hMulIdentity_297 : centerScale h * interpDenominator β r ≤ sc.G := htrImpl ▸ realInProof_49
+    have h3 : centerScale h * interpDenominator β r * sc.G ^ 2 ≤ sc.G ^ 3 := by
       have := mul_le_mul_of_nonneg_right hMulIdentity_297 (sq_nonneg sc.G)
       exact this.trans_eq (by ring)
     have h4 : sc.G ^ 3 + 3 ≤ sc.G ^ 4 := by
@@ -146,23 +146,23 @@ theorem logConditionGtCore : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
       have idealInProof_69 : 4 * sc.G ^ 3 ≤ sc.G * sc.G ^ 3 := mul_le_mul_of_nonneg_right subgroupInProof_13 (by positivity)
       have e4 : sc.G ^ 4 = sc.G * sc.G ^ 3 := by ring
       linarith
-    unfold artinLSeriesCutOutInWeight_6
+    unfold radiusParam
     push_cast
     linarith
-  have ho : ∀ i : Fin 3, CoeffCondition_3 (FamImpl.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (stepCount β r + 1) => Q)
+  have ho : ∀ i : Fin 3, CoeffCondition_3 (FamImpl.smul ((interpDenominator β r : ℝ≥0)⁻¹) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (stepCount β r + 1) => Q)
       (some (onePointZMod_3 i)) (2 * r : ℝ≥0) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) fun b : Unit × Fin (stepCount β r + 1) => labOfApply (α, b.2))))
-      ((artinLSeriesCutOutInWeight_6 h β r sc : ℝ) / ((rangeIdentity_4 h β r : ℝ≥0) : ℝ)) (ResidueFamilyEstimates.oneInProof sc 5) := fun i =>
+      ((radiusParam h β r sc : ℝ) / ((rangeIdentity_4 h β r : ℝ≥0) : ℝ)) (ResidueFamilyEstimates.oneInProof sc 5) := fun i =>
     MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam hscImpl (some (onePointZMod_3 i)) (hnd i) (2 * r : ℝ≥0)
-      ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) hcTImpl (fun b : Unit × Fin (stepCount β r + 1) => labOfApply (α, b.2)) (Q' := fun _ => Q)
+      ((interpDenominator β r : ℝ≥0)⁻¹) hcTImpl (fun b : Unit × Fin (stepCount β r + 1) => labOfApply (α, b.2)) (Q' := fun _ => Q)
       (fun _ => hPowEqBy_335) (fun _ => hLogIdentity_3) hnm) hValuationEqBy
   have hIntermediateFieldIdentity_5 := ShiftedCoefficientFamilies.fullGtFam (k := 3) hscImpl injectiveInProof_13 le_rfl (by push_cast; linarith) hptImpl heightLeFinrank
-    (rangeIdentity_4 h β r) tendstoFilter_6 realInProof_49 (artinLSeriesCutOutInWeight_6 h β r sc) isOfFinAddOrderInProof_5 hPowEqPowLePowRight (fun i => some (onePointZMod_3 i)) hnd
-    (fun _ => (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ => hcTImpl)
+    (rangeIdentity_4 h β r) tendstoFilter_6 realInProof_49 (radiusParam h β r sc) isOfFinAddOrderInProof_5 hPowEqPowLePowRight (fun i => some (onePointZMod_3 i)) hnd
+    (fun _ => (interpDenominator β r : ℝ≥0)⁻¹) (fun _ => (2 * r : ℝ≥0)) (fun _ => hcTImpl)
     (g := fun _ b => dotProductInProof h η β r k₀ (α.2 : ℕ) (b.2 : ℕ)) (fun _ b => (labOfApply (α, b.2)).of_applyInProof)
     (fun _ b => (labOfApply (α, b.2)).le_one) hnm (Q := fun _ _ => FixMemMvPolynomialSymplecticGroup) (fun _ _ => hLogEqLogLeLog_4) (Q' := fun _ => Q)
     (fun _ b => labOfApply (α, b.2)) (fun _ _ _ => hPowBound_80) (fun _ => hPowEqBy_335) (o := ResidueFamilyEstimates.oneInProof sc 5) ho
   have rationalPoint_11 := rationalPoint_3 hscImpl injectiveInProof_13 le_rfl (by push_cast; linarith) hptImpl heightLeFinrank (rangeIdentity_4 h β r) tendstoFilter_6 realInProof_49
-    (artinLSeriesCutOutInWeight_6 h β r sc) isOfFinAddOrderInProof_5 _ ho fun i => rationalPointFam hscImpl (some (onePointZMod_3 i)) (hnd i) ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)
+    (radiusParam h β r sc) isOfFinAddOrderInProof_5 _ ho fun i => rationalPointFam hscImpl (some (onePointZMod_3 i)) (hnd i) ((interpDenominator β r : ℝ≥0)⁻¹)
       (2 * r : ℝ≥0) hcTImpl (fun b : Unit × Fin (stepCount β r + 1) => labOfApply (α, b.2)) (Q' := fun _ => Q) (fun _ _ => hPowBound_80)
       (fun _ => hPowEqBy_335) (fun _ => hLogEqLogLeLog_4) hnm
   have he1 := HPosEnvTheory_2.coefficientNormLeTransLe_2 hscImpl realInProof_81

@@ -121,7 +121,7 @@ private theorem hmnCastNonneg {n c m : ℕ} (hm1 : 1 ≤ m) (hmn : m ≤ n)
     have v3 : |A| * (m : ℝ) ^ n * |b0Impl| ≤ |A| * (n : ℝ) ^ n * (L * (G + C2Impl)) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hP (abs_nonneg A)) v2 (abs_nonneg _) (by positivity)
     have gLePow := le_abs_self (A * (m : ℝ) ^ n * b0Impl)
-    have isDedekindDomainHeightOneSpectrum : 0 ≤ L * ((n : ℝ) ^ n * G * Q) := by positivity
+    have argumentInProof_181 : 0 ≤ L * ((n : ℝ) ^ n * G * Q) := by positivity
     have v6 : 0 ≤ L * ((n : ℝ) ^ n * n * C1) := by positivity
     have hCardEqCardFin : 0 ≤ L * ((n : ℝ) ^ n * n * (1 + c + Q)) := by positivity
     linarith

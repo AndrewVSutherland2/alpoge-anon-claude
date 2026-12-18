@@ -26,8 +26,8 @@ theorem cellLeExp (ty : AevalIdentitySubmoduleSubmodule) (commuteRefl : Valuatio
     (c : ∀ X ∈ prodGt D.L ℂ, ∀ a ∈ M, X *ᵥ a ∈ M) (t : ∀ σ : ℂ ≃+* ℂ, ∃ g ∈ Algebra.adjoin ℂ (ad D.L ℂ '' (integralBound (D.subDep y) : Set _)),
       Lie.IsUnitCondition D.L g ∧ ∀ a ∈ M, colIdentity D.L (σ ∘ (g *ᵥ (-I • comapIdentity y))) a ∈ M) : ∃ x ∈ M, e *ᵥ x = x ∧ x ≠ 0 := by
   obtain ⟨matrixInProof_6, ty⟩ := ty D U y ex
-  obtain ⟨V, x, 𝔱, v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6⟩ := commuteRefl D _ y (aevalIdentity_71 ex.1.1) matrixInProof_6
-  obtain ⟨-, ε, σ, _, ν, i, -, hAddEqAddMul, -, rfl, -, -, -, -, d, -⟩ := ty e V x 𝔱 (integralBoundIff_2.2 h) v1 v2 v3 gLePow isDedekindDomainHeightOneSpectrum v6
+  obtain ⟨V, x, 𝔱, v1, v2, v3, gLePow, argumentInProof_181, v6⟩ := commuteRefl D _ y (aevalIdentity_71 ex.1.1) matrixInProof_6
+  obtain ⟨-, ε, σ, _, ν, i, -, hAddEqAddMul, -, rfl, -, -, -, -, d, -⟩ := ty e V x 𝔱 (integralBoundIff_2.2 h) v1 v2 v3 gLePow argumentInProof_181 v6
   replace hAddEqAddMul : ε ∈ prodGt D.L ℂ := (Submodule.span_le (p := Subalgebra.toSubmodule (prodGt D.L ℂ))).2
     (Set.image_subset_iff.2 fun _ w => mvPolynomialMemProdGt (mvPolynomialIff_2.2 w)) hAddEqAddMul
   obtain ⟨g, g1, g2, continuousLinearMapInProof⟩ := t σ

@@ -109,9 +109,9 @@ theorem combIdentity_2 [DecidableEq σ] (Z : σ → submoduleProjectiveVarieties
   obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow (locInProof_43 h) hi
   have red := fun a => S.overIdentityUnfoldGt h hE a
   refine ⟨⟨S.K Z, fun a b => ?_, fun t a => ?_, fun a b => ?_⟩, rfl⟩
-  · refine (red (a + b)).isomorphicImpl (((red a).box (red b)).congr (isLittleOZeroMono ?_))
+  · refine (red (a + b)).unique (((red a).box (red b)).congr (isLittleOZeroMono ?_))
     filter_upwards [S.lamInProof_3, hE.1] with p hz hu using (hz.add _ a b hu).symm
-  · refine (red (t • a)).isomorphicImpl (((red a).smul t).congr (isLittleOZeroMono ?_))
+  · refine (red (t • a)).unique (((red a).smul t).congr (isLittleOZeroMono ?_))
     filter_upwards [S.lamInProof_3, hE.1] with p hz hu using (hz.smul _ t a hu).symm
   · exact tendsto_nhds_unique ((red a).tendstoGtLim (red b)) (IsBigOReflAsymptoticsTheory.tendstoGtMatrix_12 hE.1 a b)
 
@@ -120,7 +120,7 @@ theorem locLamGt (Z : σ → submoduleProjectiveVarieties) (e : τ ↪ σ) (a : 
     S.K Z a = S.K (Z ∘ e) fun p => a (e p.1, p.2) := by
   classical
   obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow (locInProof_43 h) hi
-  refine (S.overIdentityUnfoldGt h hE a).isomorphicImpl
+  refine (S.overIdentityUnfoldGt h hE a).unique
     ((S.overIdentityUnfoldGt (fun β => h (e β)) (hE.comp e) _).congr (isLittleOZeroMono ?_))
   filter_upwards [S.lamInProof_3, hE.1] with p hz hu using (hz.sub _ e a hu ha).symm
 
@@ -132,7 +132,7 @@ theorem impSmulGt (Z : σ → submoduleProjectiveVarieties) (g : RenamingSeq) (a
   · obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow l hi
     have hs : ∀ α, ∃ z, R.MeasureUniformOnCondition (g • Z α) z :=
       fun α => (h α).imp fun _ hz => UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.smul hz g
-    refine ((S.overIdentityUnfoldGt h hE a).valuationStrictBound g).isomorphicImpl
+    refine ((S.overIdentityUnfoldGt h hE a).valuationStrictBound g).unique
       ((S.overIdentityUnfoldGt hs (hE.smul l g) a).congr (isLittleOZeroMono ?_))
     filter_upwards [S.lamInProof_3, hE.1] with p hz hu using (hz.zMod_5 _ a _ hu).symm
   · have hi' : ¬ R.MeasureUniformOnCondition_2 fun α => g • Z α := fun h' =>
@@ -144,7 +144,7 @@ theorem impLocEq (Z Z' : σ → submoduleProjectiveVarieties) (a) (h : ∀ α, �
   classical
   by_cases hi : R.MeasureUniformOnCondition_2 Z
   · obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow (locInProof_43 h) hi
-    exact (S.overIdentityUnfoldGt h hE a).isomorphicImpl (S.unfoldHEGt l (hE.fIdentityIsBigO e) (S.overIdentityUnfoldGt h hE a))
+    exact (S.overIdentityUnfoldGt h hE a).unique (S.unfoldHEGt l (hE.fIdentityIsBigO e) (S.overIdentityUnfoldGt h hE a))
   · have hi' : ¬ R.MeasureUniformOnCondition_2 Z' := fun h' => hi (h'.monoValueNonneg_2 l (locInProof_43 h)
       (UltrafilterFilterAtTopUniformOnData.monoValueNonneg_3 l (locInProof_43 h) fun α => (e α).symm))
     rw [S.aEqZero_7 hi, S.aEqZero_7 hi']
@@ -162,7 +162,7 @@ theorem updateIdentity_2 [DecidableEq σ] (Z : σ → submoduleProjectiveVarieti
     · rw [Function.update_of_ne hδ]
       exact locInProof_43 h δ i
   have hEImpl := hE.mvPolynomialDvdAeval (χ := χ) hNeInProof hβ h0
-  refine (S.unfoldHEGt l' hEImpl ((S.overIdentityUnfoldGt h hE a).congr (isLittleOZeroMono ?_))).isomorphicImpl
+  refine (S.unfoldHEGt l' hEImpl ((S.overIdentityUnfoldGt h hE a).congr (isLittleOZeroMono ?_))).unique
     ((S.overIdentityUnfoldGt h hE a).congr (isLittleOZeroMono ?_)) <;>
   · filter_upwards [S.lamInProof_3, hE.1, IndexOfDiscreteTheory.filterPrimesIsUnit hβ h0] with p hz hu hb
     exact (hz.mvPolynomialDvdAeval _ a α γ _ _ hNeInProof hb hu hl).symm
@@ -171,7 +171,7 @@ theorem mulBoundInProof_50 (Z : submoduleProjectiveVarieties) (z) (a : Fin R.n �
     S.D (S.K (fun _ : Unit => Z) fun p => a p.2) ≤ eNNRealLeMetric R.n S.κ a * R.logHeightLeFinrank_2 z := by
   obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow h.1 (UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.cardCompTendsto h)
   obtain ⟨x, hD, hx⟩ := S.overIdentity (z := fun _ => z) (fun _ => h) hE fun p => a p.2
-  rw [(S.overIdentityUnfoldGt (fun _ => ⟨z, h⟩) hE _).isomorphicImpl hx]
+  rw [(S.overIdentityUnfoldGt (fun _ => ⟨z, h⟩) hE _).unique hx]
   refine hD.trans_eq ?_
   rw [Fintype.sum_prod_type, Fintype.sum_unique, eNNRealLeMetric, Finset.sum_mul]
   exact Finset.sum_congr rfl fun j _ => by ring

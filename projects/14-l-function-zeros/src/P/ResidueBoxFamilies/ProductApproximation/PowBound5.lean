@@ -6,7 +6,7 @@ public import P.BoxTileEstimates.ModulusFrames.Frame
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.ProductApproximation.SqrtBound
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound4
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesEqLog
+public import P.ResidueBoxFamilies.ProductApproximation.SumIntegralEqMulWt
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix2
 public import P.ResidueBoxFamilies.RampProfiles.OfApplyIdentity
 public import P.GaloisPrimeEstimates.ScaleParameters.CardBound
@@ -194,7 +194,7 @@ theorem powBoundInProof_339 : ∀ (c₀ : ℕ) (CA : ℝ), ∃ (naturalInProof_3
   have hSqrt_25 : m ≤ sc.n := by exact_mod_cast hmn
   have hIsSaturatedIdentity : ∀ i, rangeIoi_8 sc.n (matrixOfApply_5 h η a (Sum.inr i)) =
       h * MatrixInProof.wt (matrixInProof_146 (a i) (1 / 2)) η m 0 (logInProof_3 η) := fun i =>
-    ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.artinLSeriesEqLog listHeightLog hS.subringMembershipIdentity hSqrt_25 (PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.matrixInProof_404 (hH.forAllData_2 i) (1 / 2))
+    ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.sum_integral_eq_mul_wt listHeightLog hS.subringMembershipIdentity hSqrt_25 (PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.matrixInProof_404 (hH.forAllData_2 i) (1 / 2))
   have hlq : ∀ i, Real.log (elimInProof_64 σ (2 ^ eq) (2 ^ eq₂) (Sum.inr i) : ℝ) = eq * Real.log 2 := fun i => by
     show Real.log ((2 ^ eq : ℕ) : ℝ) = _
     rw [Nat.cast_pow, Nat.cast_ofNat, Real.log_pow]

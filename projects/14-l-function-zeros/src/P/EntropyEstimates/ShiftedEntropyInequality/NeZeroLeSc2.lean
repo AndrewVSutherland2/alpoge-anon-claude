@@ -128,7 +128,7 @@ theorem addLeLog_32 {Θ T G N : ℝ} (hΘ : 100 ≤ Θ) (hT : Θ ^ 40 ≤ T) (hI
       _ = t⁻¹ := by rw [← httImpl, div_mul_eq_div_div, div_self ht0Impl.ne', one_div]
 
 
-theorem famProductSubmodules_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {Q : Fin (m + 1) → ℕ} [∀ i, NeZero (Q i)]
+theorem pi_near_isRat {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {κ m : ℕ} {Q : Fin (m + 1) → ℕ} [∀ i, NeZero (Q i)]
     {a : matrixInProof_2 κ m → ℕ → ℝ → ℝ≥0} (J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (a α)) {Θ : ℝ} (hΘ : 100 ≤ Θ)
     (hT : Θ ^ 40 ≤ sc.T) (hκ : (κ : ℝ) ≤ Θ) (hm : (m : ℝ) ≤ Θ) (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (hB : IsUniformLocal B) :
     w.IsHomogeneousSubalgebraCondition ((FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B) (sc.G ^ 2) (sc.G ^ 2) (ResidueFamilyEstimates.oneInProof sc 4) := by
@@ -235,9 +235,9 @@ theorem neZeroLeSc (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, �
     (by rw [hT]; exact hQ.mono (pow_le_pow_right₀ hBaseIdentity_4 (by omega))) (by rw [hT]; exact hLogLePow_12) _ K B hB
   have hErrBound : ResidueFamilyEstimates.oneInProof sc' 4 = ResidueFamilyEstimates.oneInProof sc 4 := by unfold ResidueFamilyEstimates.oneInProof; rw [hT]
   rw [hG, hErrBound] at hx
-  have hp := famProductSubmodules_6 J' hΘ (hPowLeT 40 (by omega)) hS.realInProof_6 hMBound_6 B hB
+  have hp := pi_near_isRat J' hΘ (hPowLeT 40 (by omega)) hS.realInProof_6 hMBound_6 B hB
   have hxn := BiUnionIcoIocMapSuccExistsPropTheory.famLeTrans hS hEImpl.subfieldIdentity_2 hn (by rw [hT] at hLe_57; linarith) R' K B hB
-  have hpn := RpowLeRpowRLeTheory.famProductSubmodules_2 hEnvIdentity hS J' B hB
+  have hpn := RpowLeRpowRLeTheory.radius_pi_le_pow_four hEnvIdentity hS J' B hB
   exact ⟨⟨_, _, _, hx, le_rfl, le_rfl, le_rfl⟩, ⟨_, _, _, hp, le_rfl, le_rfl, le_rfl⟩, hxn,
     hpn.trans (pow_le_pow_right₀ hOneStrictBound_2 (by norm_num))⟩
 

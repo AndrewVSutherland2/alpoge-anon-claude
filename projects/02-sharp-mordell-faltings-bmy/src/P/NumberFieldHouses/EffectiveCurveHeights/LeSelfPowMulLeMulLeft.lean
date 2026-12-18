@@ -69,7 +69,7 @@ theorem cardInProof : SizeDepthCondition := by
       _ = X ^ 36 := by ring
   have hs1 : 1 ≤ s := by omega
   have h8Impl : s ≤ s ^ 8 := Nat.le_self_pow (by norm_num) s
-  unfold ConstantHAbcStatementCondition.traceEqMul
+  unfold IntegerCriterionBudgetOfCoprimeBudget.traceEqMul
   refine ⟨by omega, by omega, ?_⟩
   have e : (10 * s) ^ 8 ≤ (X ^ 36) ^ 8 := Nat.pow_le_pow_left hX 8
   calc 2 * (1000 * s ^ 8) + 2 ≤ 10 ^ 8 * s ^ 8 := by omega

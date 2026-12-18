@@ -46,9 +46,9 @@ theorem unfoldMatrix_9 {ω : TotalDegreeRegularCondition} {n k N M : ℕ} {f : F
 
 theorem smulApplySmulEqMul_3 {ω : TotalDegreeRegularCondition} {n k N M : ℕ} {f : Fin N → ℤ → ℕ} {β₀ h η : ℝ} (hw : AddMonoidAlgebraCondition ω n k f β₀ h η)
     (c₀ : ℝ≥0) (r : ℕ) (β : Fin N × Fin k × Fin M) (p : ℕ) :
-    ProjectiveLineCones.UnivFilterCondition_2 p (c₀ • artinLSeries_7 (n := k) f h η r h β) := by
+    ProjectiveLineCones.UnivFilterCondition_2 p (c₀ • tiltedStepProfile (n := k) f h η r h β) := by
   intro i j μ _
-  simp only [Pi.smul_apply, artinLSeries_7, matrixZModToNNReal, smul_eq_mul]
+  simp only [Pi.smul_apply, tiltedStepProfile, matrixZModToNNReal, smul_eq_mul]
   by_cases hb : matrixOfApply (n := k) f h η β j μ = 0
   · simp [hb]
   · gcongr

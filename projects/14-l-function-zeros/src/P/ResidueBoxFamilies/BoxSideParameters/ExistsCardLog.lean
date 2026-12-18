@@ -12,7 +12,7 @@ public import P.ResidueBoxFamilies.BoxSideParameters.ExceptionalLeLogHeight
 public import P.ResidueBoxFamilies.BoxSideParameters.LeTransMaxBound
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 
 @[expose] public section

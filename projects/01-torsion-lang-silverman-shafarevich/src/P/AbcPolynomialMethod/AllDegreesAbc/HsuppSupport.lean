@@ -4,7 +4,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier inlInr_14 depInProof_3 submoduleInProof_111)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier inlInr_14 depInProof_3 submoduleInProof_111)
 
 variable {ι : Type} {s n : ℕ} {p : ℕ} [Fact p.Prime]
 
@@ -20,7 +20,7 @@ private theorem subfieldEqDep (k : ℕ) (τ : ι → ℝ) (x : ArithmeticCarrier
       c ^ depInProof_3 p n k τ a * ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticCarrier ι Unit s => n) x (monomial a r) := by
   simp only [ev, aeval_monomial, wittVectorEqInlInr, mul_pow, Finsupp.prod_mul]
   have hw : (a.prod fun v e => (c ^ (inlInr_14 n k τ v.1.1 * p ^ v.1.2)) ^ e) = c ^ depInProof_3 p n k τ a := by
-    simp only [Arithmetic.E.ConstantHAbcStatementCondition.depInProof_3, Finsupp.prod, ← pow_mul, Finset.prod_pow_eq_pow_sum]
+    simp only [Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.depInProof_3, Finsupp.prod, ← pow_mul, Finset.prod_pow_eq_pow_sum]
     congr 1
     exact Finset.sum_congr rfl fun v _ => by simp [mul_comm]
   rw [hw]

@@ -1,6 +1,6 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp7
 public import P.BoxTileEstimates.SaturatedSystems.ILtIcc
@@ -68,7 +68,7 @@ private theorem sqrtBound_23 {Θ G δ : ℝ} (A : ℕ) (hΘ : 100 ≤ Θ) (hG : 
   calc √(4 * δ * √G) ≤ √(u ^ 2) := Real.sqrt_le_sqrt key
     _ = u := Real.sqrt_sq hu0.le
 
-theorem existsLogExp_5 (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
+theorem existsLogExp_5 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
     ∃ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →

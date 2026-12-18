@@ -9,7 +9,7 @@ set_option maxSynthPendingDepth 3
 open MvPolynomial JInvariantUnlikelyIntersections UnlikelyIntersections ModularRelationBounds UnlikelyIntersections.Z.RpowLtRpowIffAlgebraicIndependentTheory
 open UnlikelyIntersections.Z (OfFunCondition_3 DepTauCardDepData mvPolynomialInProof_169)
 
-namespace ModularOptimalSubvarieties.AbcAlgHomExtOfEqAdjoinTheory
+namespace ModularOptimalSubvarieties.ModularRelationDichotomy
 
 noncomputable section
 
@@ -277,10 +277,10 @@ theorem subgroupHrank (memRestrictScalars : ModularRelationBounds.AlgebraicIndep
 
 end
 
-end ModularOptimalSubvarieties.AbcAlgHomExtOfEqAdjoinTheory
+end ModularOptimalSubvarieties.ModularRelationDichotomy
 
 namespace ModularOptimalSubvarieties
 
-theorem subgroupHrankMap : ModularRelationBounds.MatrixDetCondition_15 → ModularRelationBounds.AlgebraicIndependentIsAlgebraic_2 → ModelClosedConditionCondition_2 := fun _ h => ModularOptimalSubvarieties.AbcAlgHomExtOfEqAdjoinTheory.subgroupHrank h
+theorem subgroupHrankMap : ModularRelationBounds.MatrixDetCondition_15 → ModularRelationBounds.AlgebraicIndependentIsAlgebraic_2 → ModelClosedConditionCondition_2 := fun _ h => ModularOptimalSubvarieties.ModularRelationDichotomy.subgroupHrank h
 
 end ModularOptimalSubvarieties

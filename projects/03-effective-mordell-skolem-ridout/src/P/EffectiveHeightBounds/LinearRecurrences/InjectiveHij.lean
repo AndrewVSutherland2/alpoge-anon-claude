@@ -9,9 +9,9 @@ namespace Arithmetic.Roth.Subspace
 open NumberField
 
 private theorem univFilterIdentity_4 {n : ℕ} (e z : Fin n → ℂ) (R : ℝ) (m : ℕ) :
-    arithmeticRoth_38 e z m = univFilter_7 e z R m +
+    weightedPowerSum e z m = univFilter_7 e z R m +
       ∑ s ∈ Finset.univ.filter (fun s => ¬ ‖z s‖ = R), e s * z s ^ m := by
-  unfold arithmeticRoth_38 univFilter_7
+  unfold weightedPowerSum univFilter_7
   rw [Finset.sum_filter_add_sum_filter_not]
 
 private theorem hbConvLhsLt {a b : ℂ} (hb : b.im = 0) (hab : ‖a - b‖ < ‖b‖) :
@@ -35,8 +35,8 @@ private theorem hbConvLhsLt {a b : ℂ} (hb : b.im = 0) (hab : ‖a - b‖ < ‖
     have := (abs_lt.mp h1).1
     exact Or.inl ⟨by linarith, h⟩
 
-private theorem unfoldOneLePowLe_2 (d h : ℕ) : 2 ≤ arithmeticRoth_25 d h := by
-  unfold arithmeticRoth_25
+private theorem unfoldOneLePowLe_2 (d h : ℕ) : 2 ≤ modulusGapDenom d h := by
+  unfold modulusGapDenom
   have := Nat.one_le_pow (d * (4 * h + 1)) 3 (by norm_num)
   omega
 
@@ -49,16 +49,16 @@ private theorem univLeExp_2 (argumentInProof_4 : NumberFieldStarRingEndCondition
     (hR : ∀ s, ‖σ (α s)‖ ≤ R) (m : ℕ) :
     ‖∑ s ∈ Finset.univ.filter (fun s => ¬ ‖σ (α s)‖ = R), σ (e s) * σ (α s) ^ m‖ ≤
       n * (Real.exp ((Module.finrank ℚ K : ℝ) * h) *
-        ((1 - 1 / (arithmeticRoth_25 (Module.finrank ℚ K) h : ℝ)) * R) ^ m) := by
-  have hG : (1 : ℝ) ≤ arithmeticRoth_25 (Module.finrank ℚ K) h := by
+        ((1 - 1 / (modulusGapDenom (Module.finrank ℚ K) h : ℝ)) * R) ^ m) := by
+  have hG : (1 : ℝ) ≤ modulusGapDenom (Module.finrank ℚ K) h := by
     exact_mod_cast Nat.le_of_succ_le (unfoldOneLePowLe_2 _ h)
-  have hG0Impl : 0 ≤ 1 - 1 / (arithmeticRoth_25 (Module.finrank ℚ K) h : ℝ) := by
+  have hG0Impl : 0 ≤ 1 - 1 / (modulusGapDenom (Module.finrank ℚ K) h : ℝ) := by
     rw [sub_nonneg, div_le_one (by linarith)]
     exact hG
   have hR0Impl : 0 ≤ R := hs₀ ▸ norm_nonneg _
   have htermImpl : ∀ s ∈ Finset.univ.filter (fun s => ¬ ‖σ (α s)‖ = R),
       ‖σ (e s) * σ (α s) ^ m‖ ≤ Real.exp ((Module.finrank ℚ K : ℝ) * h) *
-        ((1 - 1 / (arithmeticRoth_25 (Module.finrank ℚ K) h : ℝ)) * R) ^ m := by
+        ((1 - 1 / (modulusGapDenom (Module.finrank ℚ K) h : ℝ)) * R) ^ m := by
     intro s hs
     have hs' : ¬ ‖σ (α s)‖ = R := (Finset.mem_filter.mp hs).2
     have hlt : ‖σ (α s)‖ < ‖σ (α s₀)‖ := hs₀ ▸ lt_of_le_of_ne (hR s) hs'
@@ -75,7 +75,7 @@ private theorem univLeExp_2 (argumentInProof_4 : NumberFieldStarRingEndCondition
         norm_sum_le _ _
     _ ≤ (Finset.univ.filter (fun s => ¬ ‖σ (α s)‖ = R)).card •
           (Real.exp ((Module.finrank ℚ K : ℝ) * h) *
-            ((1 - 1 / (arithmeticRoth_25 (Module.finrank ℚ K) h : ℝ)) * R) ^ m) :=
+            ((1 - 1 / (modulusGapDenom (Module.finrank ℚ K) h : ℝ)) * R) ^ m) :=
         Finset.sum_le_card_nsmul _ _ _ htermImpl
     _ ≤ _ := by
         rw [nsmul_eq_mul]
@@ -83,7 +83,7 @@ private theorem univLeExp_2 (argumentInProof_4 : NumberFieldStarRingEndCondition
 
 private theorem expLeUnivFilter (A : ℕ → ℕ → ℕ → ℕ → ℕ) (hunitInProof_7 : NumberFieldFormHeightCondition_2)
     (computableCondition_148 : ComputableCondition_9 A) (σ : K →+* ℂ) {n h D : ℕ} (α e : Fin n → K)
-    (hα : ArithmeticRothCondition α) (he0 : ∀ s, e s ≠ 0) (logHeightInProof_15 : ∀ s, formHeightInProof (α s) ≤ h)
+    (hα : IsNondegenerateBases α) (he0 : ∀ s, e s ≠ 0) (logHeightInProof_15 : ∀ s, formHeightInProof (α s) ≤ h)
     (formHeightInProof_11 : ∀ s, formHeightInProof (e s) ≤ h) (hD : Real.log |(discr K : ℝ)| ≤ D) {R : ℝ}
     (s₀ : Fin n) (hs₀ : ‖σ (α s₀)‖ = R) (t A' : ℕ)
     (hA' : ∀ k ≤ n, A k 0 (Module.finrank ℚ K) t ≤ A') (m : ℕ)
@@ -108,7 +108,7 @@ private theorem expLeUnivFilter (A : ℕ → ℕ → ℕ → ℕ → ℕ) (hunit
         (Finset.univ.filter (fun s => ‖σ (α s)‖ = R)).equivFin ⟨s₀, hmem⟩, by simp⟩
       rw [← Finset.sum_coe_sort (Finset.univ.filter (fun s => ‖σ (α s)‖ = R)) f]
       exact Equiv.sum_comp (Finset.equivFin _).symm (fun x => f x.1)
-    have hnr : ArithmeticRothCondition (fun j => α (ι j)) :=
+    have hnr : IsNondegenerateBases (fun j => α (ι j)) :=
       ⟨fun j => hα.1 _, fun i j hij => hα.2 _ _ (hι.ne hij)⟩
     have hdegImpl : ∀ j, (Polynomial.C (e (ι j))).natDegree ≤ 0 :=
       fun j => (Polynomial.natDegree_C _).le
@@ -197,22 +197,22 @@ theorem injectiveHij : ComputableConditionCondition_9 := by
   rw [univFilterIdentity_4 _ _ R m, add_sub_cancel_left]
   have hR0Impl : 0 < R := hs₀ ▸ norm_pos_iff.mpr ((map_ne_zero σ).mpr (hα.1 s₀))
   have encodeInProof_9 := unfoldOneLePowLe_2 (Module.finrank ℚ K) h
-  obtain ⟨G, hGdef⟩ : ∃ G : ℝ, G = arithmeticRoth_25 (Module.finrank ℚ K) h := ⟨_, rfl⟩
+  obtain ⟨G, hGdef⟩ : ∃ G : ℝ, G = modulusGapDenom (Module.finrank ℚ K) h := ⟨_, rfl⟩
   have hG2Impl : 2 ≤ G := by rw [hGdef]; exact_mod_cast encodeInProof_9
   have hA' : ∀ k ≤ n, A k 0 (Module.finrank ℚ K)
-      (2 * arithmeticRoth_25 (Module.finrank ℚ K) h * n * h) ≤ (Finset.range (n + 1)).sup
+      (2 * modulusGapDenom (Module.finrank ℚ K) h * n * h) ≤ (Finset.range (n + 1)).sup
         (fun n' => A n' 0 (Module.finrank ℚ K)
-          (2 * arithmeticRoth_25 (Module.finrank ℚ K) h * n * h)) :=
+          (2 * modulusGapDenom (Module.finrank ℚ K) h * n * h)) :=
     fun k hk => Finset.le_sup (f := fun n' => A n' 0 (Module.finrank ℚ K)
-      (2 * arithmeticRoth_25 (Module.finrank ℚ K) h * n * h))
+      (2 * modulusGapDenom (Module.finrank ℚ K) h * n * h))
       (Finset.mem_range.mpr (Nat.lt_succ_of_le hk))
   have hm1 : (Finset.range (n + 1)).sup (fun n' => A n' 0 (Module.finrank ℚ K)
-      (2 * arithmeticRoth_25 (Module.finrank ℚ K) h * n * h)) * (1 + 2 * n * h + D) ≤ m :=
+      (2 * modulusGapDenom (Module.finrank ℚ K) h * n * h)) * (1 + 2 * n * h + D) ≤ m :=
     le_trans ((Nat.le_add_right _ _).trans (Nat.le_add_right _ _)) hm
-  have hm2Impl : 2 * arithmeticRoth_25 (Module.finrank ℚ K) h * (n + 2 * Module.finrank ℚ K * h) + 1
+  have hm2Impl : 2 * modulusGapDenom (Module.finrank ℚ K) h * (n + 2 * Module.finrank ℚ K * h) + 1
       ≤ m := le_trans (Nat.add_le_add_right (Nat.le_add_left _ _) 1) hm
   set S := (Finset.range (n + 1)).sup (fun n' => A n' 0 (Module.finrank ℚ K)
-      (2 * arithmeticRoth_25 (Module.finrank ℚ K) h * n * h)) with hS
+      (2 * modulusGapDenom (Module.finrank ℚ K) h * n * h)) with hS
   clear_value S
   have hAddEqBy_165 : (S : ℝ) * (1 + 2 * n * h + D) ≤ m := by
     exact_mod_cast hm1
@@ -222,7 +222,7 @@ theorem injectiveHij : ComputableConditionCondition_9 := by
   have hlowImpl := expLeUnivFilter A hunitInProof_7 computableCondition_148 σ α e hα he0 logHeightInProof_15 formHeightInProof_11 hD s₀ hs₀ _ _ hA' m hAddEqBy_165
   have hupImpl := univLeExp_2 argumentInProof_4 placeCarrier_2 σ τ hστ α e hα.1 logHeightInProof_15 formHeightInProof_11 s₀ hs₀ factorialInProof_189 m
   rw [← hGdef] at hupImpl
-  have ht : (((2 * arithmeticRoth_25 (Module.finrank ℚ K) h * n * h : ℕ) : ℝ)) = 2 * G * n * h := by
+  have ht : (((2 * modulusGapDenom (Module.finrank ℚ K) h * n * h : ℕ) : ℝ)) = 2 * G * n * h := by
     rw [hGdef]
     push_cast
     ring

@@ -117,7 +117,7 @@ theorem MatrixCondition_8.nNeAddSubgroup [Module.Free ℤ R] [Module.Finite ℤ 
   obtain ⟨m, hm, hx⟩ : x ∈ S :=
     xMemS_3 (S := Subalgebra.toSubmodule S.toSubalgebra) sat
     (fun α => by
-      obtain ⟨a, a', ha, u, hu⟩ := (h.isomorphicImpl_2 (finSumFinEquiv (m := 2) (n := 2))).aDistinct_3
+      obtain ⟨a, a', ha, u, hu⟩ := (h.of_equiv (finSumFinEquiv (m := 2) (n := 2))).aDistinct_3
         (d := fun k => Nat.fermatNumber (k + 1)) (b := fun k => 2 ^ (2 ^ (k : ℕ) - 1)) (fun k => by
           have := Nat.two_pow_pos k
           rw [Nat.fermatNumber, ← pow_mul, show 4 = 2 ^ 2 from rfl, ← pow_add]

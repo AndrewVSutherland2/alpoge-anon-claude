@@ -11,10 +11,10 @@ theorem eqZeroOrPosOnePos_3 (hfacts : SubfieldCondition_3)
     (hdesc : ∀ g M : ℕ, SubmoduleSpanCondition_29 g M)
     (htwist : ∀ (g M : ℕ) (hM : 0 < M), CoprimeMvPolynomialCondition_3 g M hM)
     (hreflInProof : SubfieldConditionCondition) (hreflInProof_3 : ArithmeticAbelianHeightsCondition_163)
-    (hB : ZeroLocusEvalCondition) (hχ : MatrixSiegelCondition_2) (hT : CoprimeToEmbeddingCondition)
-    (hvImpl : MatrixSiegelCondition_12) (hValuationIff : MatrixSiegelCondition_39) (hscImpl : ExpModLtCondition)
-    (algebraMapAdjoinRoot : ArithmeticAbelianHeightsCondition_101) (hhom : MatrixSiegelCondition_140)
-    (hprime : MatrixSiegelCondition_19) (hdescInProof_5 : MatrixSiegelCondition_24) (hpeq : IdealMvPolynomialCondition_29)
+    (hB : ZeroLocusEvalCondition) (hχ : ExistsQuarterCharThetaNullProdNeZero) (hT : CoprimeToEmbeddingCondition)
+    (hvImpl : ThetaVectorNeZero) (hValuationIff : ThetaProportionalOfNullsProportional) (hscImpl : ExpModLtCondition)
+    (algebraMapAdjoinRoot : ArithmeticAbelianHeightsCondition_101) (hhom : ThetaRelationScaleInvariant)
+    (hprime : TwistedThetaRelationIdealPrime) (hdescInProof_5 : TwistedThetaRelationTrdeg) (hpeq : IdealMvPolynomialCondition_29)
     (hreflInProof_2 : IdealMvPolynomialCondition_51) (hzeroImpl : ArithmeticAbelianHeightsCondition_100) : ArithmeticAbelianHeightsCondition_38 := by
   intro g
   rcases Nat.eq_zero_or_pos g with rfl | hg
@@ -31,9 +31,9 @@ theorem hconjDvd (isIntegralInProof_181 : ArithmeticAbelianHeightsCondition_135)
     (hcyc : IsPrimitiveRootExpCondition) (hbij : CoprimeModLtCondition) (hscImpl : ExpModLtCondition)
     (hrefl : MatrixEquivCondition_3) (evenIffTwoDvd : ArithmeticAbelianHeightsCondition_139) (fIdentity : NumberFieldCondition_17)
     (hconj : ArithmeticAbelianHeightsCondition_38)
-    (hN : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → MatrixSiegelCondition_23 g M hM)
+    (hN : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → ExistsThetaModelNormalizedAtConjugates g M hM)
     (hB : ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M →
-      ∃ N₁ : ℕ, 0 < N₁ ∧ MatrixSiegelCondition_61 g M hM N₁) : ArithmeticAbelianHeightsCondition_21 := by
+      ∃ N₁ : ℕ, 0 < N₁ ∧ NormalizedThetaModelIntegral g M hM N₁) : ArithmeticAbelianHeightsCondition_21 := by
   intro g
   obtain ⟨M₁, hM₁, h₁⟩ := hconj g
   obtain ⟨M₂, hM₂, h₂⟩ := hN g

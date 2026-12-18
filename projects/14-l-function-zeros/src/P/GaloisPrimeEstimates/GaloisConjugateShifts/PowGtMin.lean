@@ -113,9 +113,9 @@ theorem SubmoduleExpIdentityCondition.powGtMin_2 {w : PairMemDomUpperData L} {ω
       let e0 : σ ≃ σ × Fin (2 ^ 0) := ⟨fun α => (α, ⟨0, by norm_num⟩), Prod.fst, fun _ => rfl, fun x =>
         Prod.ext rfl (Fin.ext (by have := x.2.2; simp only [pow_zero, Nat.lt_one_iff] at this; simp))⟩
       have h0 : SubmoduleExpIdentityCondition w ω S n A (fun α => q (e0 α).1 * c0 ^ (2 * (g - 0))) B e :=
-        PrimesIsGaloisTheory.artinLSeries_51 h fun α => by simp [e0, hq₁, hc0]
+        PrimesIsGaloisTheory.congr_moduli h fun α => by simp [e0, hq₁, hc0]
       have h1 := PrimesIsGaloisTheory.eqvGt_2 hA e0 (q' := fun i => q i.1 * c0 ^ (2 * (g - 0))) h0
-      refine PrimesIsGaloisTheory.monoInProof_16 (PrimesIsGaloisTheory.artinLSeries_43 h1 fun P hP => ?_) (by simp) (by simp)
+      refine PrimesIsGaloisTheory.monoInProof_16 (PrimesIsGaloisTheory.congr_weights h1 fun P hP => ?_) (by simp) (by simp)
       funext ⟨⟨α, k⟩, τ⟩ m μ
       have hk : (k : ℕ) = 0 := by
         have := k.2
@@ -130,7 +130,7 @@ theorem SubmoduleExpIdentityCondition.powGtMin_2 {w : PairMemDomUpperData L} {ω
         apply NNReal.eq
         push_cast
         ring
-      have ih' := PrimesIsGaloisTheory.artinLSeries_43 (ih (by omega)) (b := fun P (i : (σ × Fin (2 ^ r)) × (L ≃ₐ[ℚ] L)) m μ =>
+      have ih' := PrimesIsGaloisTheory.congr_weights (ih (by omega)) (b := fun P (i : (σ × Fin (2 ^ r)) × (L ≃ₐ[ℚ] L)) m μ =>
         cardBound_2 (2 * (T / 2 ^ (r + 1))) i.1.2 (A P (i.1.1, i.2) m μ)) fun P _ => by rw [ht2Impl]
       have hLe_88 : (r : ℝ) + 1 ≤ g := by exact_mod_cast hr1
       have hs : 2 * ((T / 2 ^ (r + 1) : ℝ≥0) : ℝ) ≤ S := by
@@ -170,7 +170,7 @@ theorem SubmoduleExpIdentityCondition.powGtMin_2 {w : PairMemDomUpperData L} {ω
         linarith
   have hH : SubmoduleExpIdentityCondition w ω S n (fun P (i : (σ × Fin (2 ^ g)) × (L ≃ₐ[ℚ] L)) m μ =>
       cardBound_2 (T / 2 ^ g) i.1.2 (A P (i.1.1, i.2) m μ)) (fun i => q i.1) (B + 3 * g * S ^ 30) (e + 3 * g / S) :=
-    PrimesIsGaloisTheory.artinLSeries_51 (binaryPolynomialLam g le_rfl) fun i => by simp
+    PrimesIsGaloisTheory.congr_moduli (binaryPolynomialLam g le_rfl) fun i => by simp
   set cc : ℝ≥0 := ((2 : ℝ) ^ g / Θ).toNNReal with antidiagonalTupleInProof_7
   have hcc : (cc : ℝ) = 2 ^ g / Θ := Real.coe_toNNReal _ (by positivity)
   have hExpEqBy_30 : (cc : ℝ) ≤ 2 ^ g := by
@@ -212,7 +212,7 @@ theorem SubmoduleExpIdentityCondition.powGtMin_2 {w : PairMemDomUpperData L} {ω
       nlinarith
   have hfin := PrimesIsGaloisTheory.castPosPos hreg hMonoIdentity_20 (by linarith) hCardBoundEqBy (q := fun i : σ × Fin (2 ^ g) => q i.1) elimSym_2
     (fun i => hbig i.1) (by linarith) he1 hce hH
-  refine PrimesIsGaloisTheory.monoInProof_16 (PrimesIsGaloisTheory.artinLSeries_43 hfin fun P _ => ?_) ?_ ?_
+  refine PrimesIsGaloisTheory.monoInProof_16 (PrimesIsGaloisTheory.congr_weights hfin fun P _ => ?_) ?_ ?_
   · funext i m μ
     simp only [Pi.smul_apply, smul_eq_mul]
     exact hidImpl _ _

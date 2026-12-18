@@ -89,7 +89,7 @@ private lemma mulEqSum_12 {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (u : Fin g
   simp [dotProduct, mulVec, Finset.mul_sum, Complex.re_sum, mul_re, mul_im]
   ring
 
-theorem lamBoundCexp : MatrixSiegelCondition_22 := by
+theorem lamBoundCexp : ThetaDifferentiableOnLines := by
   intro g M τ hτ c z w
   obtain ⟨l, hl, hY⟩ := lamBound_15 (τ.map Complex.im) hτ.2
   set u : (Fin g → ℤ) → Fin g → ℝ := fun n j => n j + ((c.1 j : ℕ) : ℝ) / M

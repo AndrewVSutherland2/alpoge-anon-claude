@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.KappaConstants.ArithmeticRoth3
+public import P.EffectiveHeightBounds.KappaConstants.SubspaceTheoremHyperplaneForm
 public import P.EffectiveHeightBounds.KappaConstants.HeightLogHeight
 public import P.EffectiveHeightBounds.KappaConstants.FinitePlaceMult
 public import P.EffectiveHeightBounds.KappaConstants.PowNonneg
@@ -14,7 +14,7 @@ variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 
 
 set_option maxHeartbeats 600000 in
-theorem submoduleZMod_72 : ArithmeticRothCondition_53 := by
+theorem submoduleZMod_72 : SubspaceDichotomyOfSteps := by
   intro G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 hSc hSP argumentInProof_4 n R d t hn K _ _ hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x hx hlhs hA
   obtain ⟨hHs, hBaseChangeIdentity_2, arithmeticAllDegreesForm, -, -, -, hHfv_12, hValuationIdentityIdentity_2⟩ := heightLogHeight_2
   by_cases hD0 : (∃ w i, L (infinitePlaceInProof_42 w i) ⬝ᵥ x = 0) ∨ ∃ v ∈ T, ∃ i, L (submoduleZMod_2 v i) ⬝ᵥ x = 0
@@ -391,7 +391,7 @@ theorem submoduleZMod_72 : ArithmeticRothCondition_53 := by
     have := modInProof _ hZM
     linarith
 
-theorem hhhListHeight : ArithmeticRothCondition_24 := by
+theorem hhhListHeight : SubspaceWithOfSteps := by
   intro G C₃ C₇ Cₛ naturalInProof_49 hMin hMk dualNumber_36 nhdsInProof valuationCondition_92 hSc hSP argumentInProof_4 n R d t hn K _ _ hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x hx
     hlhs hA
   obtain ⟨-, -, -, -, -, monicInProof_34, hHfv_12, -⟩ := heightLogHeight_2

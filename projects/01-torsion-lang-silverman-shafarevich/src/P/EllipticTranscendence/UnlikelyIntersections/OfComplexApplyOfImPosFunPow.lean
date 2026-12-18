@@ -253,7 +253,7 @@ theorem elimAnalyticAt : SubmoduleDimCondition.BaseSubmoduleMatrixCondition_8 :=
     rw [← h2, h1]
     rfl
   · have hW : ∀ b : ι → ℤ, SubmoduleDimCondition.CsImpl (∑ j, b j • constantCoeffEqAlgebraMap hδ _ (posOfNeZero (.inr j))) ↔ IsAlgebraic ℚ (aevalEqZero b y) := fun b => by
-      have artinLSeriesCutOutInWeight_3 : AnalyticOnNhd ℂ (fun u => ∑ j, b j * Z (.inr j) u) (Metric.ball 0 δ) := fun u hu =>
+      have argumentInProof_172 : AnalyticOnNhd ℂ (fun u => ∑ j, b j * Z (.inr j) u) (Metric.ball 0 δ) := fun u hu =>
         Finset.analyticAt_fun_sum _ fun j _ => analyticAt_const.mul (posOfNeZero _ u hu)
       have hm : aevalEqZero b y ∈ IntermediateField.adjoin AlgebraicNumbersImpl (Set.range P) := prod_mem fun j _ => zpow_mem (Q (.inr j)).2 _
       have h1 : ∀ᶠ u in 𝓝 0, g ⟨_, hm⟩ u = eeImpl (∑ j, b j * Z (.inr j) u) := by
@@ -265,10 +265,10 @@ theorem elimAnalyticAt : SubmoduleDimCondition.BaseSubmoduleMatrixCondition_8 :=
           (Eq.trans ?_ ((congrArg (· * _) (sumIdentity_264 _ _)).trans (toNatIdentity_2 b _ h4)).symm)
         simpa [sub_eq_zero, ← h3, hφ] using h2
       refine Iff.trans (exists_congr fun c => Iff.trans (forall_congr' fun s => Eq.congr_left (by simp [constantCoeffEqAlgebraMap]))
-        (mulIff_21 hδ _ artinLSeriesCutOutInWeight_3 c)) (Iff.trans ⟨fun ⟨c, h⟩ => ⟨eeImpl c, ?_⟩, fun ⟨c, h⟩ => ⟨∑ j, b j * Z (.inr j) 0, ?_⟩⟩
+        (mulIff_21 hδ _ argumentInProof_172 c)) (Iff.trans ⟨fun ⟨c, h⟩ => ⟨eeImpl c, ?_⟩, fun ⟨c, h⟩ => ⟨∑ j, b j * Z (.inr j) 0, ?_⟩⟩
           (hc ⟨_, hm⟩))
       · filter_upwards [h, h1] with u h2 h3 using by rw [h3, h2]
-      · filter_upwards [h, h1, (artinLSeriesCutOutInWeight_3 0 (Metric.mem_ball_self hδ)).continuousAt.tendsto.eventually
+      · filter_upwards [h, h1, (argumentInProof_172 0 (Metric.mem_ball_self hδ)).continuousAt.tendsto.eventually
           (Metric.ball_mem_nhds _ one_pos)] with u h2 h3 h4
         obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1
           (h3.symm.trans (h2.trans (h.self_of_nhds.symm.trans h1.self_of_nhds)))

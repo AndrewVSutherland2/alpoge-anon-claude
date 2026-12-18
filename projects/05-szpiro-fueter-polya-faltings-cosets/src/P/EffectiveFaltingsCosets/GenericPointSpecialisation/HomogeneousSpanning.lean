@@ -87,7 +87,7 @@ theorem algebraicClosureIsAlgClosed_3 (hC : AddSubgroupPointCondition) (extraInP
     exact schemeInProof_20
   have halg : ∀ c : K, IsAlgebraic S.k c → c ∈ Set.range (algebraMap S.k K) :=
     fun c hc => affineMembership S hstab ι hinImpl hadj hP hc
-  have tInProof_3 : S.StepSubmoduleSystemCondition P P := by
+  have tInProof_3 : S.SatisfiesLogFormRelations P P := by
     refine extraInProof S K₁ K₁ P P hPowIdentity_114 fun q e hq h0 => ?_
     refine (S.supportMatrixIffSpecialises P P).2 (fun _ _ _ h => h) q e hq fun p hp => h0 p ?_
     rw [SetLike.mem_coe, S.supportMatrixIff]

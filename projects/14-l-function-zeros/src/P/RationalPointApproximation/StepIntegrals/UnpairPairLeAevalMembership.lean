@@ -95,7 +95,7 @@ private theorem stepConditionR {w : ZeroFreeHalfPlane.PairMemDomUpperData} {u : 
   rw [← h1]
   exact u.anti (by linarith)
 
-private theorem artinLSeriesLe (v : SpecAlgebraicClosureCarrier) : (3 : ℝ) ≤ padicIntDistinct v ∧ (padicIntDistinct v : ℝ) ≤ 4 := by
+private theorem padicIntDistinct_bounds (v : SpecAlgebraicClosureCarrier) : (3 : ℝ) ≤ padicIntDistinct v ∧ (padicIntDistinct v : ℝ) ≤ 4 := by
   cases v <;> norm_num [padicIntDistinct]
 
 private theorem gcdCondition_2 : GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := by
@@ -234,13 +234,13 @@ private theorem aevalMembershipBound_2 {C₀ ϖ ν aevalMembership δ : ℝ} (h�
 
 theorem unpairPairLeAevalMembership : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) {Γ : Type} [Fintype Γ] {S S₁ δ : ℝ}, ElimBoundHRData S S₁ δ →
     ∀ (ϖ : ℝ≥0), 1 ≤ ϖ → ∀ (unpairPair : ℕ) (z : SpecAlgebraicClosureCarrier → FamImpl w Γ) (SizedSubringUnivDescPochhammerClass : SpecAlgebraicClosureCarrier → ℝ) {subringInProof_27 aevalMembership ν : ℝ},
-    0 ≤ subringInProof_27 → 0 ≤ aevalMembership → 0 ≤ ν → (∀ i, 0 ≤ SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i)) →
-    (∀ i, RationalPointInProof (z (artinLSeriesFilter_2 i)) subringInProof_27 (SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i)) aevalMembership) → (∀ i, submoduleInProof_46 (z (artinLSeriesFilter_2 i)) ≤ ν) →
+    0 ≤ subringInProof_27 → 0 ≤ aevalMembership → 0 ≤ ν → (∀ i, 0 ≤ SizedSubringUnivDescPochhammerClass (threePoints i)) →
+    (∀ i, RationalPointInProof (z (threePoints i)) subringInProof_27 (SizedSubringUnivDescPochhammerClass (threePoints i)) aevalMembership) → (∀ i, submoduleInProof_46 (z (threePoints i)) ≤ ν) →
     (ϖ : ℝ) * (4 * subringInProof_27 + 4 * aevalMembership + 2) + 4 ≤ unpairPair → (unpairPair : ℝ) / ϖ + 4 * subringInProof_27 + 4 * aevalMembership + 10 ≤ S₁ →
-    C * (∑ i, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) + ϖ * (ν + aevalMembership + 1) ^ 2 + unpairPair * Real.log (6 * unpairPair) / ϖ +
+    C * (∑ i, (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) + ϖ * (ν + aevalMembership + 1) ^ 2 + unpairPair * Real.log (6 * unpairPair) / ϖ +
       S₁ ^ 6 * Real.log S) ≤ S / 10 ^ 9 →
     RationalPointInProof (famInProof_3 ϖ unpairPair z) (3 * (unpairPair / ϖ) + C * (aevalMembership + δ + 1 / ϖ))
-            (∑ i, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) +
+            (∑ i, (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) +
               C * (ϖ * (ν + aevalMembership + 1) ^ 2 + unpairPair * Real.log (6 * unpairPair) / ϖ + S₁ ^ 6 * Real.log S))
             (C * (aevalMembership + δ + 1 / ϖ)) ∧
       submoduleInProof_46 (famInProof_3 ϖ unpairPair z) ≤ C * (ν + aevalMembership + 1) := by
@@ -260,32 +260,32 @@ theorem unpairPairLeAevalMembership : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFree
   have hLogLePow_15 : 0 ≤ Real.log (6 * unpairPair) := Real.log_nonneg (by linarith)
   have integerInProof_27 : 0 ≤ (unpairPair : ℝ) * Real.log (6 * unpairPair) / ϖ := by positivity
   have hM0Impl : 0 ≤ (ϖ : ℝ) * (ν + aevalMembership + 1) ^ 2 := by positivity
-  have algebraMapInProof_149 := fun i : Fin 3 => artinLSeriesLe (artinLSeriesFilter_2 i)
-  have hRangeEqSumNonneg : 0 ≤ ∑ i, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) :=
+  have algebraMapInProof_149 := fun i : Fin 3 => padicIntDistinct_bounds (threePoints i)
+  have hRangeEqSumNonneg : 0 ≤ ∑ i, (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) :=
     Finset.sum_nonneg fun i _ => mul_nonneg (by linarith [(algebraMapInProof_149 i).1]) (hDz i)
-  have hFactorialBoundDistinct : 0 ≤ ∑ i, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) + ϖ * (ν + aevalMembership + 1) ^ 2 +
+  have hFactorialBoundDistinct : 0 ≤ ∑ i, (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) + ϖ * (ν + aevalMembership + 1) ^ 2 +
       unpairPair * Real.log (6 * unpairPair) / ϖ + S₁ ^ 6 * Real.log S := by linarith
-  have hbig : ∑ i, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) + ϖ * (ν + aevalMembership + 1) ^ 2 + unpairPair * Real.log (6 * unpairPair) / ϖ +
+  have hbig : ∑ i, (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) + ϖ * (ν + aevalMembership + 1) ^ 2 + unpairPair * Real.log (6 * unpairPair) / ϖ +
       S₁ ^ 6 * Real.log S ≤ S / 10 ^ 9 :=
     le_trans (le_mul_of_one_le_left hFactorialBoundDistinct (by linarith)) hS
   have hSubringEqBy_16 : subringInProof_27 ≤ S₁ := by
     have : 0 ≤ (unpairPair : ℝ) / ϖ := by positivity
     linarith
-  have hPowEqBy_704 : ∀ i, SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) ≤ S / 10 ^ 9 := by
+  have hPowEqBy_704 : ∀ i, SizedSubringUnivDescPochhammerClass (threePoints i) ≤ S / 10 ^ 9 := by
     intro i
-    have h1 : SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) ≤ (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) :=
+    have h1 : SizedSubringUnivDescPochhammerClass (threePoints i) ≤ (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) :=
       le_mul_of_one_le_left (hDz i) (by linarith [(algebraMapInProof_149 i).1])
-    have h2 : (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) ≤ ∑ j, (padicIntDistinct (artinLSeriesFilter_2 j) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 j) :=
-      Finset.single_le_sum (f := fun j => (padicIntDistinct (artinLSeriesFilter_2 j) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 j))
+    have h2 : (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) ≤ ∑ j, (padicIntDistinct (threePoints j) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints j) :=
+      Finset.single_le_sum (f := fun j => (padicIntDistinct (threePoints j) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints j))
         (fun j _ => mul_nonneg (by linarith [(algebraMapInProof_149 j).1]) (hDz j)) (Finset.mem_univ i)
     linarith
-  let y : Fin 3 → FamImpl w Γ := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (z (artinLSeriesFilter_2 i))
-  have hyR : ∀ i, RationalPointInProof (y i) (4 * subringInProof_27 + δ) ((padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) + S₁ ^ 6 * Real.log S)
+  let y : Fin 3 → FamImpl w Γ := fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (z (threePoints i))
+  have hyR : ∀ i, RationalPointInProof (y i) (4 * subringInProof_27 + δ) ((padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) + S₁ ^ 6 * Real.log S)
       (4 * aevalMembership + δ) := by
     intro i
-    have h := FamilyOperations.rationalPointSmul hr (padicIntDistinct (artinLSeriesFilter_2 i)) (by linarith [(algebraMapInProof_149 i).2]) hSubringEqBy_16 (hPowEqBy_704 i) (hzr i)
-    have hR' : (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * subringInProof_27 ≤ 4 * subringInProof_27 := mul_le_mul_of_nonneg_right (algebraMapInProof_149 i).2 toExtInProof_20
-    have ho' : (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * aevalMembership ≤ 4 * aevalMembership := mul_le_mul_of_nonneg_right (algebraMapInProof_149 i).2 hAevalMembershipLeOne
+    have h := FamilyOperations.rationalPointSmul hr (padicIntDistinct (threePoints i)) (by linarith [(algebraMapInProof_149 i).2]) hSubringEqBy_16 (hPowEqBy_704 i) (hzr i)
+    have hR' : (padicIntDistinct (threePoints i) : ℝ) * subringInProof_27 ≤ 4 * subringInProof_27 := mul_le_mul_of_nonneg_right (algebraMapInProof_149 i).2 toExtInProof_20
+    have ho' : (padicIntDistinct (threePoints i) : ℝ) * aevalMembership ≤ 4 * aevalMembership := mul_le_mul_of_nonneg_right (algebraMapInProof_149 i).2 hAevalMembershipLeOne
     exact FamilyOperations.rationalPoint h (by linarith) le_rfl (by linarith)
   have hMulEqMulLeMulOfNonnegLeft_23 : (ϖ : ℝ) * δ ≤ ϖ * 1 := mul_le_mul_of_nonneg_left hδ1 hValueNeZero_16.le
   have hConstL : (ϖ : ℝ) * ((4 * subringInProof_27 + δ) + (4 * aevalMembership + δ)) + 4 ≤ unpairPair := by linarith
@@ -301,21 +301,21 @@ theorem unpairPairLeAevalMembership : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFree
     rw [h0]
     positivity
   obtain ⟨mvPolynomialInProof_7, hz, hfin, hMvPolynomialHdist, hdist, hPolynomialMembership⟩ := IsCoprimeIffGcdEqOneSqrtOneTheory.supportMonomialLeDist_5 (k := 3) (by norm_num) injectiveInProof_2 hϖ
-    (R₀ := unpairPair) (z := y) (fun i => (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) + S₁ ^ 6 * Real.log S) hyR hConstL X₀ hValuationIdentity_3
+    (R₀ := unpairPair) (z := y) (fun i => (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) + S₁ ^ 6 * Real.log S) hyR hConstL X₀ hValuationIdentity_3
   have hc := hPolynomialMembership (1, 0) gcdCondition_2
   simp only [Nat.cast_ofNat] at hc
   have hsmImpl : ∀ v, radius ((ϖ : ℝ≥0) • (y v).Y X₀) ≤ 4 * ϖ * ν := by
     intro v
-    have h2 : radius ((ϖ : ℝ≥0) • (y v).Y X₀) = ϖ * (padicIntDistinct (artinLSeriesFilter_2 v) * radius ((z (artinLSeriesFilter_2 v)).Y X₀)) := by
-      show radius (ϖ • (padicIntDistinct (artinLSeriesFilter_2 v) • (z (artinLSeriesFilter_2 v)).Y X₀)) = _
+    have h2 : radius ((ϖ : ℝ≥0) • (y v).Y X₀) = ϖ * (padicIntDistinct (threePoints v) * radius ((z (threePoints v)).Y X₀)) := by
+      show radius (ϖ • (padicIntDistinct (threePoints v) • (z (threePoints v)).Y X₀)) = _
       rw [valuationIdentity_3, valuationIdentity_3]
-    have h3 : radius ((z (artinLSeriesFilter_2 v)).Y X₀) ≤ ν := by rw [← FamilyOperations.submoduleIdentity_5 _ X₀ hValuationIdentity_3]; exact hznImpl v
-    have h5 : (padicIntDistinct (artinLSeriesFilter_2 v) : ℝ) * radius ((z (artinLSeriesFilter_2 v)).Y X₀) ≤ 4 * ν :=
-      calc (padicIntDistinct (artinLSeriesFilter_2 v) : ℝ) * radius ((z (artinLSeriesFilter_2 v)).Y X₀) ≤ 4 * radius ((z (artinLSeriesFilter_2 v)).Y X₀) :=
+    have h3 : radius ((z (threePoints v)).Y X₀) ≤ ν := by rw [← FamilyOperations.submoduleIdentity_5 _ X₀ hValuationIdentity_3]; exact hznImpl v
+    have h5 : (padicIntDistinct (threePoints v) : ℝ) * radius ((z (threePoints v)).Y X₀) ≤ 4 * ν :=
+      calc (padicIntDistinct (threePoints v) : ℝ) * radius ((z (threePoints v)).Y X₀) ≤ 4 * radius ((z (threePoints v)).Y X₀) :=
             mul_le_mul_of_nonneg_right (algebraMapInProof_149 v).2 (valueNonneg _)
         _ ≤ 4 * ν := by linarith
     rw [h2]
-    calc (ϖ : ℝ) * (padicIntDistinct (artinLSeriesFilter_2 v) * radius ((z (artinLSeriesFilter_2 v)).Y X₀)) ≤ ϖ * (4 * ν) :=
+    calc (ϖ : ℝ) * (padicIntDistinct (threePoints v) * radius ((z (threePoints v)).Y X₀)) ≤ ϖ * (4 * ν) :=
           mul_le_mul_of_nonneg_left h5 hValueNeZero_16.le
       _ = 4 * ϖ * ν := by ring
   have hMulEqMulNonneg_42 : 0 ≤ (ϖ : ℝ) * ν := mul_nonneg hValueNeZero_16.le hν
@@ -328,9 +328,9 @@ theorem unpairPairLeAevalMembership : ∃ C : ℝ, 1 ≤ C ∧ ∀ (w : ZeroFree
     linarith
   have sqrtInProof_23 : 1 ≤ unpairPair := by exact_mod_cast (show (1 : ℝ) ≤ unpairPair by linarith)
   have hF := hC₀ w mvPolynomialInProof_7 unpairPair hz hfin sqrtInProof_23
-  have hSLeMul_2 : ∑ v, w.d.D (mvPolynomialInProof_7 v) ≤ ϖ * ∑ i, (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 i) +
+  have hSLeMul_2 : ∑ v, w.d.D (mvPolynomialInProof_7 v) ≤ ϖ * ∑ i, (padicIntDistinct (threePoints i) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints i) +
       3 * ϖ * (S₁ ^ 6 * Real.log S) := by
-    calc ∑ v, w.d.D (mvPolynomialInProof_7 v) ≤ ∑ v, (ϖ : ℝ) * ((padicIntDistinct (artinLSeriesFilter_2 v) : ℝ) * SizedSubringUnivDescPochhammerClass (artinLSeriesFilter_2 v) + S₁ ^ 6 * Real.log S) :=
+    calc ∑ v, w.d.D (mvPolynomialInProof_7 v) ≤ ∑ v, (ϖ : ℝ) * ((padicIntDistinct (threePoints v) : ℝ) * SizedSubringUnivDescPochhammerClass (threePoints v) + S₁ ^ 6 * Real.log S) :=
           Finset.sum_le_sum fun v _ => hMvPolynomialHdist v
       _ = _ := by
           rw [← Finset.mul_sum, Finset.sum_add_distrib]

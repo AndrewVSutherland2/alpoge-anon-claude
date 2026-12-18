@@ -27,7 +27,7 @@ theorem MatrixSuccCondition.ringHomEqSupport (h : MatrixSuccCondition a J) : T.m
   rw [integralIdentity, e] at q
   by_cases c : g = 0
   · rw [injectiveInProof_4 (q.trans (by simp [c] : _ = T.ι 0))]; exact fun _ _ => by simp
-  have d := totalDegreeLeC (totalDegreeLeC (diagonalIdentity (h.1 0) (T.k * (T.n + 1))) T.hNeInProof_2.2) u
+  have d := totalDegreeLeC (totalDegreeLeC (diagonalIdentity (h.1 0) (T.k * (T.n + 1))) T.nu_ne_zero_and_weight_one.2) u
   rw [one_mul, ← injectiveInProof_4 (show T.ι (J * g) = T.ι (a 0 ^ _ * T.ν * f) by
     rw [map_mul, q, map_mul, map_mul, map_pow, mul_assoc, mul_assoc, div_mul_cancel₀ _ ((map_ne_zero_iff _ injectiveInProof_4).2 c), mul_assoc])] at d
   have := gamEqMonomial d

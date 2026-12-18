@@ -23,7 +23,7 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field ZeroFreeHalfPlane.Field.GaloisPri
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
-theorem artinLSeries_43 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ} {n : ℕ} {σ : Type} [Fintype σ]
+theorem congr_weights {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ} {n : ℕ} {σ : Type} [Fintype σ]
     {a b : Nat.Primes → σ × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {q : σ → ℕ} [∀ α, NeZero (q α)] {B e : ℝ}
     (h : SubmoduleExpIdentityCondition w ω S n a q B e) (hab : ∀ P ∈ ω.S, a P = b P) : SubmoduleExpIdentityCondition w ω S n b q B e := by
   intro X hX
@@ -37,7 +37,7 @@ theorem monoInProof_16 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondi
   fun X hX => (h X hX).mono hB he
 
 open Classical in
-theorem artinLSeries_51 {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ} {n : ℕ} {σ : Type} [Fintype σ]
+theorem congr_moduli {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S : ℝ} {n : ℕ} {σ : Type} [Fintype σ]
     {a : Nat.Primes → σ × (L ≃ₐ[ℚ] L) → ℕ → ℝ → ℝ≥0} {q q' : σ → ℕ} [∀ α, NeZero (q α)]
     [∀ α, NeZero (q' α)] {B e : ℝ} (h : SubmoduleExpIdentityCondition w ω S n a q B e) (hq : ∀ α, q α = q' α) :
     SubmoduleExpIdentityCondition w ω S n a q' B e := by

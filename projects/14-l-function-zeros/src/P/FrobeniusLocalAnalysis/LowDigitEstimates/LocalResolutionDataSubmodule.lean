@@ -32,7 +32,7 @@ theorem localResolutionDataSubmodule_8 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E :
   refine ⟨k', c, fun E hE ι _ _ m r e s₀ s₁ b X Y H H' T hι hr hreImpl hs rEqZero hValueEqZero_26 hf1 hHf1Identity hfb hR0Impl hR1 hRb hS0 mvPolynomialInProof_11 hU => ?_⟩
   have : NeZero E.P := ⟨E.p.1.P.prop.ne_zero⟩
   have hS2 : E.NumberFieldCloseLogHeightSetupData m r (E.P ^ e * E.Υ ^ 2) := NatCastZmodValPropTheory.oneLeIffNeZeroNeZero_2 hS0 mvPolynomialInProof_11
-  have hPowIdentity_386 : E.MatrixPosCardBitsData m s₀ (E.P ^ e * E.Υ ^ 4) := NatCastZmodValPropTheory.artinLSeriesLocalResolutionData_12 rEqZero hHf1Identity
+  have hPowIdentity_386 : E.MatrixPosCardBitsData m s₀ (E.P ^ e * E.Υ ^ 4) := NatCastZmodValPropTheory.matrixPosCardBitsData_of_modulus rEqZero hHf1Identity
   have hres : E.finrankBound r (E.coeffIdentity (E.submoduleExpIdentity_3 r (fun ω j => -X ω j) H' (E.P ^ e * E.Υ ^ 4)) (E.coeffIdentity X Y)) =
       E.finrankBound r Y := NatCastZmodValPropTheory.finrankBoundIdentity_44 E hreImpl (Dvd.intro _ rfl) (Dvd.intro _ rfl) X Y H'
   have hD : E.w.W.IsDense := E.w.toSubmoduleMaskElimMaskData.isDense

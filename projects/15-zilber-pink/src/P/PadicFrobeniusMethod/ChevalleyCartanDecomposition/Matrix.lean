@@ -188,7 +188,7 @@ include hT
 theorem mvPolynomialInProof_2.polynomialMvPolynomial (finrankEqProd : matrixInProof_2 e) {measureInProof_22} (z : ∀ a σ, subalgebraInProof_9 e.P₀ σ a k → e.H₀.wt a ⬝ᵥ measureInProof_22 = 0) {b : e.Wˣ} (c : e.toRingHomSubtype b = b) : ∃ (θ : FlipCondition D.n ℚ) (u : Fin e.l₀ → e.Wˣ),
     PIntegralAutomorphism D p θ ∧ idealEqFinrank θ * e.P₀ = e.P₀ * padicIntDistinct e (logBound_4 e.H₀ u) ∧ (∀ k, e.toRingHomSubtype (u k) = u k) ∧ (∀ w, (p : e.W) ∣ (subMemSubmodule u w).1 - (b ^ (w ⬝ᵥ measureInProof_22)).1) ∧
       subMemSubmodule u (e.H₀.wt k) = 1 ∧ (∀ g ∈ U e.H₀ e.w.V.toSubring {v | ∃ a σ, subalgebraInProof_9 e.P₀ σ a k ∧ e.H₀.wt a = v}, Commute (padicIntDistinct e (logBound_4 e.H₀ u)) g) ∧
-      (∀ x ∈ D.submoduleSubmodule T D.y₀, matrixInProof_3.algebraicIndependentEqZero θ x = x) ∧ ∀ α, matrixInProof_3.StepSubmoduleSystemCondition D e.r 3 T α → Commute α θ := by
+      (∀ x ∈ D.submoduleSubmodule T D.y₀, matrixInProof_3.algebraicIndependentEqZero θ x = x) ∧ ∀ α, matrixInProof_3.IsCongruenceStep D e.r 3 T α → Commute α θ := by
   obtain ⟨θ, u, a1, -, a2, a3, a4Impl⟩ := finrankEqProd measureInProof_22 b 1 c
   obtain ⟨b1Impl, b2Impl, b3Impl, b4Impl⟩ := t.d.polynomialMvPolynomial r rangeLeStar (r.rtImpl k flipCondition) hT (a2.trans (congrArg _ (logBoundIdentity_7 _ _))) z fun w q =>
     Units.ext ((unitsIdentity_2 _ _ _).symm.trans (by rw [(a4Impl w).2 q]; exact map_one _))
@@ -318,7 +318,7 @@ theorem logBound_264 (w : SubringCountableCondition) (valuationSubringInProof_3 
       rw [s1, x1, subIdentity_40, sub_vecMul, smul_vecMul, ← sigmaInProof i k a₀, ← dotProduct_mulVec, q.evalEqFderiv sigmaInProof a₀ ci (r.arithmeticActionIdentity_3 k f₀)]
     · rw [← e.hH.2.2, ← e.hH.2.2, x1, singleIdentity_24, isHomogeneousIdentity, mul_zero, sub_zero]
   obtain ⟨measureInProof_22, rfl, x1, -⟩ := q.lift sigmaInProof ν₂
-  obtain ⟨θ, v, v1, v2, v3, gLePow, -, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := t.polynomialMvPolynomial r rangeLeStar flipCondition hT nm (measureInProof_22 := measureInProof_22) (fun a σ u => by
+  obtain ⟨θ, v, v1, v2, v3, gLePow, -, argumentInProof_181, v6, hCardEqCardFin⟩ := t.polynomialMvPolynomial r rangeLeStar flipCondition hT nm (measureInProof_22 := measureInProof_22) (fun a σ u => by
     have x0 := (sigmaInProof.inlIdentity_2 a₀ measureInProof_22).trans kroneckerMapEqTrace.1
     rcases submoduleExpSym σ with ⟨o, z, x2Impl, powBoundInProof_2⟩ | x2Impl
     · obtain rfl := d.iEqK_2 u (d.subalgebraInProof_32 powBoundInProof_2) f₀
@@ -342,7 +342,7 @@ theorem logBound_264 (w : SubringCountableCondition) (valuationSubringInProof_3 
     have powBoundInProof_2 : Commute (padicIntDistinct e (logBound_4 e.H₀ v)) (padicIntDistinct e (logBound_4 e.H₀ u)) := by
       change _ * _ = _ * _
       rw [← mulIdentity_33, ← mulIdentity_33, Decompositions.logBoundIdentity, Decompositions.logBoundIdentity, mul_comm]
-    have powBoundInProof_8 := (((isDedekindDomainHeightOneSpectrum g g1).mul_right powBoundInProof_2).mul_right (isDedekindDomainHeightOneSpectrum g' g2)).eq
+    have powBoundInProof_8 := (((argumentInProof_181 g g1).mul_right powBoundInProof_2).mul_right (argumentInProof_181 g' g2)).eq
     rw [castEqMatrix, castEqMatrix, t1, x2Impl]
     linear_combination (norm := noncomm_ring) e.P₀ * powBoundInProof_8 * e.P₀⁻¹            + e.P₀ * padicIntDistinct e (logBound_4 e.H₀ v) * d.natDegreeEqQ * g * padicIntDistinct e (logBound_4 e.H₀ u) * g' * e.P₀⁻¹ -
       e.P₀ * g * padicIntDistinct e (logBound_4 e.H₀ u) * g' * d.natDegreeEqQ * padicIntDistinct e (logBound_4 e.H₀ v) * e.P₀⁻¹

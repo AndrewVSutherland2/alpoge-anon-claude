@@ -22,7 +22,7 @@ structure SectionsConesFramesSeparatesData (M₁ : ℕ → ℕ) (M₂ M₃ : ℕ
 
 structure BirationalData : Prop where
   bGt : ValuationConditionJumpCondition
-  diagonal : MatrixSiegelCondition_47
+  diagonal : ThetaConstDiagonalProduct
   invertible : CharZeroMatrixCondition_3
   volume : LiftBelowConditionCondition_2
   form : LiftCondition_18
@@ -66,7 +66,7 @@ def arithmeticInProof_12 (M₁ : ℕ → ℕ) (M₂ M₃ : ℕ → ℕ → ℕ) 
 
 theorem jumpGt_3 (S : BirationalData) {M₁ : ℕ → ℕ} {M₂ M₃ : ℕ → ℕ → ℕ} {G : ℕ → ℕ} (hG : ValuationCondition G)
     (h : ChainLiftValidData G (SectionsConesFramesSeparatesData M₁ M₂ M₃)) :
-    MatrixSiegelCondition_20 (arithmeticInProof_12 M₁ M₂ M₃) fun g n M d => jump^[6] G (g + n + M + d) := by
+    HalfDimBoundWith (arithmeticInProof_12 M₁ M₂ M₃) fun g n M d => jump^[6] G (g + n + M + d) := by
   have good : ∀ i, ValuationCondition (jump^[i] G) := fun i => by
     induction i with
     | zero => exact hG

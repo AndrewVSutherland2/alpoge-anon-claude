@@ -5,7 +5,7 @@ public import P.BombieriLangHeights.DivisorialModels.LogNonneg
 public section
 
 namespace Arithmetic.TowerFactorials
-open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.ExplicitHeights.LiftLangCondition
+open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 variable {a : ℕ} {G G' : ℕ → ℕ}
 

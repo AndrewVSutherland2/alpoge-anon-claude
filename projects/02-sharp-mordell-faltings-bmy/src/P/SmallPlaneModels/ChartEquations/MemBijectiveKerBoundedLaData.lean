@@ -85,7 +85,7 @@ theorem linearIndependentEqBijectiveKer_2 (h : ∀ o, ∃ G G', (X o).AlgebraMap
   have hcov : ∀ o, (X o).ElimCondition_2 (e o) la la' (MatrixAevalIffCondition.map (mapRingHom (subringInProof_31.valueImpl o)))
       (hHeValuationBound.map (mapRingHom (subringInProof_31.valueImpl o))) := fun o => by
     obtain ⟨G, G', h1, h2, h3⟩ := h o
-    rwa [h1.fieldIdentity_2.isomorphicImpl (hBaseMembership o).fieldIdentity_2, h2.fieldIdentity_2.isomorphicImpl (hArtinLSeriesIdentity_7 o).fieldIdentity_2] at h3
+    rwa [h1.fieldIdentity_2.unique (hBaseMembership o).fieldIdentity_2, h2.fieldIdentity_2.unique (hArtinLSeriesIdentity_7 o).fieldIdentity_2] at h3
   obtain ⟨hu', hv'⟩ := laGt hg he hla la'
   have hq := subringInProof_64.oneMemZeroMemMem hG (fun o => derivationRatFunc (X o).F (X o).x) hu'
   have hY := subringInProof_64.evalBoundInProof_2 (F := fun o => (X o).F) (H := J) (x := fun o => arithmeticInProof_6 (arithmeticInProof_11 (e o) la))

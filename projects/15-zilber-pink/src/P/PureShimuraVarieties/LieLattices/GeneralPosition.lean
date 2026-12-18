@@ -23,7 +23,7 @@ def BaseConditionClosedCondition_2 : Prop := BaseCondition fun D _ _ _ θ => ∀
 def PolynomialMonicCondition_5 : Prop := ∀ f : Polynomial ℤ, f.Monic → 0 < f.natDegree → (f.map (Int.castRingHom ℚ)).Separable → ∃ c : ℕ,
   ∀ (Z : ℕ) (N : ℤ), 2 ≤ Z → N ≠ 0 → |N| ≤ 2 ^ Z → ∃ (l : ℕ) (a : ℤ), l.Prime ∧ Z ≤ l ∧ ¬ (l : ℤ) ∣ N ∧
     |a| ≤ Z ^ c ∧ f.eval a ≠ 0 ∧ (l : ℤ) ∣ f.eval a
-def OverRelativeInequalityAtCondition : Prop := ∀ (σ A : Type) [Fintype σ] [DecidableEq σ] [CommRing A] (T : σ → A) (d : σ → Derivation ℤ A A) (𝔞 : Ideal A)
+def TopCoeffMemOfDerivationStable : Prop := ∀ (σ A : Type) [Fintype σ] [DecidableEq σ] [CommRing A] (T : σ → A) (d : σ → Derivation ℤ A A) (𝔞 : Ideal A)
   (P : MvPolynomial σ ℤ) (ν : σ →₀ ℕ), (∀ i j, d i (T j) = if i = j then 1 else 0) → (∀ i, ∀ a ∈ 𝔞, d i a ∈ 𝔞) →
   aeval T P ∈ 𝔞 → ν.degree = P.totalDegree → (((∏ i, (ν i).factorial : ℕ) * P.coeff ν : ℤ) : A) ∈ 𝔞
 def CardNcardCondition_2 : Prop := ∀ (h : ℕ → ℝ) (H a b C : ℝ) (i J : ℕ), 0 < J → 0 ≤ C → -a ≤ h 0 → h (J * i) ≤ b →
@@ -48,7 +48,7 @@ def SubringNumberFieldCondition_3 (S : EvenAevalIdentityValuationData) : Prop :=
   (S.C D).DerivationMvPolynomialCondition k y η → Module.finrank ℚ k + Real.log (3 * N) + 2 ≤ A → ToMultisetCondition (S.C D) k y (η / A + A ^ c) ∨
     ∃ (U : CoeffConstantZeroCondition D.n) (X : ℕ), U ≠ ⊥ ∧ D.valuationPrimes U y ∧ U ≤ D.subDep y ∧ D.MatrixSubmoduleCondition U X ∧ (X : ℝ) ≤ A ^ c
 def DetConditionSubIffCondition : Prop := SubmoduleIsHomogeneousCondition → AnalyticAtFderivCondition → CharZeroFamCondition_2 → YUCondition → BaseConditionClosedCondition_2 → PolynomialMonicCondition_5 → ∀ S, kroneckerMapTraceEnd S → MatrixCondition_3 S
-def YUConditionMatrixConditionCondition : Prop := SubmoduleIsHomogeneousCondition → AnalyticAtFderivCondition → CharZeroFamCondition_2 → CharZeroFamCondition → YUCondition → BaseConditionClosedCondition_2 → TotalDegreeIdealCondition → OverRelativeInequalityAtCondition → CardNcardCondition_2 → ∀ S, kroneckerMapTraceEnd S → NumberFieldSubalgebraCondition S
-def PowerSeriesSubIffCondition : Prop := SubmoduleIsHomogeneousCondition → AnalyticAtFderivCondition → LieDerivationCondition → CharZeroFamCondition_2 → TorCondition → BaseConditionClosedCondition_2 → YUCondition → LieValuationPrimesCondition_2 → OverRelativeInequalityAtCondition → ∀ S, MatrixCondition_3 S → ContainsSpecialLinearCondition S → SubringNumberFieldCondition_3 S
+def YUConditionMatrixConditionCondition : Prop := SubmoduleIsHomogeneousCondition → AnalyticAtFderivCondition → CharZeroFamCondition_2 → CharZeroFamCondition → YUCondition → BaseConditionClosedCondition_2 → TotalDegreeIdealCondition → TopCoeffMemOfDerivationStable → CardNcardCondition_2 → ∀ S, kroneckerMapTraceEnd S → NumberFieldSubalgebraCondition S
+def PowerSeriesSubIffCondition : Prop := SubmoduleIsHomogeneousCondition → AnalyticAtFderivCondition → LieDerivationCondition → CharZeroFamCondition_2 → TorCondition → BaseConditionClosedCondition_2 → YUCondition → LieValuationPrimesCondition_2 → TopCoeffMemOfDerivationStable → ∀ S, MatrixCondition_3 S → ContainsSpecialLinearCondition S → SubringNumberFieldCondition_3 S
 def SubIffHscalarCondition : Prop := ∀ S, NumberFieldSubalgebraCondition S → SubringNumberFieldCondition_3 S → AffineHeightInlIdentityCondition S
 end PureShimura.H

@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesCutOutInWeight
+public import P.ResidueBoxFamilies.ProductApproximation.StepLevelIndex
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix
 public import P.GaloisReductionEstimates.PrimeDigitCones.ExistsMatrixNeZero
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardPosIff
@@ -21,7 +21,7 @@ private def SmallIndices {Φ : Type} {r h₀ : ℕ} (x : SubringOrderExponentTes
   (((x.1.2 : ℕ) : ℝ) ≤ (1 / 20 : ℝ) * stepCount (1 / 20) r / 20 ∧ ((x.2 : ℕ) : ℝ) + 1 ≤ (1 / 20 : ℝ) * 2 ^ h₀ / 70)
 
 private def zModInr (Φ : Type) (r h₀ : ℕ) :
-    ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) r h₀ × Fin (r + 1) ≃ {x : SubringOrderExponentTestData Φ (1 / 20) r × Fin (2 ^ h₀) // SmallIndices x} where
+    StepLevelIndex Φ (1 / 20) r h₀ × Fin (r + 1) ≃ {x : SubringOrderExponentTestData Φ (1 / 20) r × Fin (2 ^ h₀) // SmallIndices x} where
   toFun a := ⟨(((a.1.1, Fin.rev a.2), a.1.2.1.1), a.1.2.1.2), a.1.2.2⟩
   invFun x := ((x.1.1.1.1, (⟨(x.1.1.2, x.1.2), x.2⟩ : StepCountCarrier_2 (1 / 20) r h₀)), Fin.rev x.1.1.1.2)
   left_inv a := by
@@ -32,7 +32,7 @@ private def zModInr (Φ : Type) (r h₀ : ℕ) :
     simp
 
 private def equivSumCongr_2 (Φ : Type) (r h₀ : ℕ) :
-    (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) r h₀ × Fin (r + 1)) ⊕ {x : SubringOrderExponentTestData Φ (1 / 20) r × Fin (2 ^ h₀) // ¬ SmallIndices x} ≃
+    (StepLevelIndex Φ (1 / 20) r h₀ × Fin (r + 1)) ⊕ {x : SubringOrderExponentTestData Φ (1 / 20) r × Fin (2 ^ h₀) // ¬ SmallIndices x} ≃
       SubringOrderExponentTestData Φ (1 / 20) r × Fin (2 ^ h₀) :=
   (Equiv.sumCongr (zModInr Φ r h₀) (Equiv.refl _)).trans (Equiv.sumCompl SmallIndices)
 
@@ -44,7 +44,7 @@ private theorem matrixGt_93 {h η : ℝ} {r h₀ : ℕ} {Φ : Type} (hh : 0 < h)
   change matrixInProof_171 h₀ (matrixInProof_167 (Φ := Φ) (β := 1 / 20) (r := r) h η) (((φ, Fin.rev s), x.1.1), x.1.2) = _
   rw [matrixInProof_635 hh (by norm_num) (by norm_num) φ (Fin.rev s) x]
   congr 1
-  simp only [artinLSeriesCutOutInWeight_5, Prod.mk.injEq, true_and]
+  simp only [revIndex, Prod.mk.injEq, true_and]
   ext
   simp only [Fin.val_rev]
   omega
@@ -52,8 +52,8 @@ private theorem matrixGt_93 {h η : ℝ} {r h₀ : ℕ} {Φ : Type} (hh : 0 < h)
 
 private theorem cardBound_291 (Φ : Type) [Fintype Φ] [Nonempty Φ] {r h₀ : ℕ} (h10Impl : (10 : ℝ) ^ 5 ≤ 2 ^ h₀) :
     (Fintype.card (SubringOrderExponentTestData Φ (1 / 20) r × Fin (2 ^ h₀)) : ℝ) ≤
-        640000 * Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) r h₀ × Fin (r + 1)) ∧
-      0 < Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) r h₀ × Fin (r + 1)) := by
+        640000 * Fintype.card (StepLevelIndex Φ (1 / 20) r h₀ × Fin (r + 1)) ∧
+      0 < Fintype.card (StepLevelIndex Φ (1 / 20) r h₀ × Fin (r + 1)) := by
   have hN : 100000 ≤ 2 ^ h₀ := by exact_mod_cast h10Impl
   have hW : (stepCount (1 / 20) r / 400 : ℕ) ≤ stepCount (1 / 20) r := Nat.div_le_self _ _
   let f : Fin (stepCount (1 / 20) r / 400 + 1) × Fin (2 ^ h₀ / 1400) → StepCountCarrier_2 (1 / 20) r h₀ := fun p =>
@@ -189,15 +189,15 @@ theorem existsNeZeroLog_13 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
   obtain ⟨s₁, -, hSel⟩ := hc (equivSumCongr_2 Φ r h₀) hT he hS epInProof_3 (fun _ => hzcImpl) (fun _ => hqz) hz hcard hCardLeR hR
     hcSImpl hD (fun _ => hLogLeU) hloc hPowLeZ hUT hpos s
   have hsq : Real.sqrt ((Fintype.card (SubringOrderExponentTestData Φ (1 / 20) r × Fin (2 ^ h₀)) : ℝ) /
-      Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) r h₀ × Fin (r + 1))) ≤ 800 := by
-    have hp : (0 : ℝ) < Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) r h₀ × Fin (r + 1)) := by exact_mod_cast hpos
+      Fintype.card (StepLevelIndex Φ (1 / 20) r h₀ × Fin (r + 1))) ≤ 800 := by
+    have hp : (0 : ℝ) < Fintype.card (StepLevelIndex Φ (1 / 20) r h₀ × Fin (r + 1)) := by exact_mod_cast hpos
     calc _ ≤ Real.sqrt 640000 := Real.sqrt_le_sqrt ((div_le_iff₀ hp).mpr hSmoothHypersurfacesEqIdx)
       _ = 800 := by rw [show (640000 : ℝ) = 800 ^ 2 by norm_num]; exact Real.sqrt_sq (by norm_num)
   have hε : 0 ≤ ε := valueNonneg_435 s
   obtain ⟨s₂, hy₂⟩ := mvPolynomialInProof_2.existsMvPolynomial (matrixGt_93 (η := η) (h₀ := h₀) (Φ := Φ) hh) s₁
   obtain ⟨s₃, hOneStrictBound_7⟩ := mvPolynomialInProof_2.mono (ε' := 800 * ε + o₁ sc) le_rfl le_rfl le_rfl
     (by nlinarith [Real.sqrt_nonneg ((Fintype.card (SubringOrderExponentTestData Φ (1 / 20) r × Fin (2 ^ h₀)) : ℝ) /
-      Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) r h₀ × Fin (r + 1)))]) s₂
+      Fintype.card (StepLevelIndex Φ (1 / 20) r h₀ × Fin (r + 1)))]) s₂
   refine ⟨s₃, fun δ hδ => ?_⟩
   have hValueNonneg : 0 ≤ δ := valueNonneg_297 hT hS epInProof_3 hLogLeU hlo hδ
   have h1 := hSel δ hδ
@@ -207,6 +207,6 @@ theorem existsNeZeroLog_13 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     rw [matrixGt_93 hh]; rfl
   rw [hst] at h1
   exact productApprox_mono le_rfl (by nlinarith [Real.sqrt_nonneg ((Fintype.card (SubringOrderExponentTestData Φ (1 / 20) r × Fin (2 ^ h₀)) : ℝ) /
-      Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) r h₀ × Fin (r + 1)))]) h1
+      Fintype.card (StepLevelIndex Φ (1 / 20) r h₀ × Fin (r + 1)))]) h1
 
 end ArtinLSeries.ProductFamilyEstimates.PermCondition

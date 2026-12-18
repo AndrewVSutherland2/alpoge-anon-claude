@@ -50,7 +50,7 @@ private lemma ArithmeticCondition_116.oneIdentity_235 [TopologicalSpace B] [Simp
   have h2 : (F p').2 = K (F p).1 x' • (F p).2 := by rw [← hx']
   rw [h2, h1, hfst p, smul_eq_mul]
 
-private lemma OpensDifferentiableAtToMulData.isomorphicImpl {x : ℝ → B} {g g' : G} (h : OpensDifferentiableAtToMulData K x g) (h' : OpensDifferentiableAtToMulData K x g') : g = g' := by
+private lemma OpensDifferentiableAtToMulData.unique {x : ℝ → B} {g g' : G} (h : OpensDifferentiableAtToMulData K x g) (h' : OpensDifferentiableAtToMulData K x g') : g = g' := by
   obtain ⟨f, hf, rEqZero, rfl⟩ := h
   obtain ⟨f', hf', hValueEqZero_26, rfl⟩ := h'
   rw [hf.fIdentity_40 hf' (p₀ := 0) (rEqZero.trans hValueEqZero_26.symm)]
@@ -78,7 +78,7 @@ theorem oneIdentityIsomorphic : ArithmeticCondition_434 := by
   intro hcov B G _ _ K hK
   refine ⟨fun x hx => ⟨?_, ?_⟩, ?_⟩
   · obtain ⟨f, hf, rEqZero⟩ := ArithmeticCondition_116.oneIdentity_235 hcov hK hx (0 : ℝ)
-    exact ⟨f (2 * Real.pi), ⟨f, hf, rEqZero, rfl⟩, fun g' h' => h'.isomorphicImpl ⟨f, hf, rEqZero, rfl⟩⟩
+    exact ⟨f (2 * Real.pi), ⟨f, hf, rEqZero, rfl⟩, fun g' h' => h'.unique ⟨f, hf, rEqZero, rfl⟩⟩
   · rintro g hper ⟨f, hf, rEqZero, rfl⟩ n
     exact ⟨fun θ => f (n * θ), hf.comp (continuous_const_mul _), by simp [rEqZero],
       hf.mulEqPow_67 hper rEqZero n⟩

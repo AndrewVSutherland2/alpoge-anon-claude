@@ -24,7 +24,7 @@ variable {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIdentityMLeNData)
 open Classical in
 def logInProof_92 : MvPolynomialSubringCondition L := fun τ' j => if j < E.intermediateFieldAlgebraicClosure ∧ E.logInProof_8 (τ', j) = (τ', j) ∧ (τ', j) ≠ F.V then F.r else 0
 
-def topInProof_30 : MvPolynomialSubringCondition L := artinLSeriesLocalResolutionData F.τ F.i F.f + artinLSeriesLocalResolutionData F.V.1 F.V.2 F.r
+def topInProof_30 : MvPolynomialSubringCondition L := singleAt F.τ F.i F.f + singleAt F.V.1 F.V.2 F.r
 
 theorem mulIdentity_254 : F.s = E.idealInclusion F.topInProof_30 := rfl
 

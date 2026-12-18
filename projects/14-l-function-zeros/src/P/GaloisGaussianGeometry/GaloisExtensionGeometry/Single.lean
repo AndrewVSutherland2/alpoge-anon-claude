@@ -140,7 +140,7 @@ theorem bNeMvPolynomial (B : PairCondition 𝔽 O M P 𝔓) (ι : O →+* Algebr
       B.optionEquivLeftEqAeval_3 t (A ⊔ C) = B.optionEquivLeftEqAeval_3 t A ⊔ B.optionEquivLeftEqAeval_3 t C := by
     intro κ κ' _ _ t A C
     unfold PairCondition.optionEquivLeftEqAeval_3
-    rw [OrderIso.map_sup, SubmoduleSystem.Sub.subDirectSumSubmodules, OrderIso.map_sup]
+    rw [OrderIso.map_sup, SubmoduleSystem.Sub.map_sup, OrderIso.map_sup]
   have hMatrix_18 : ∀ {κ κ' : Type} [Fintype κ] [Fintype κ'] (t : Matrix κ' κ O),
       B.optionEquivLeftEqAeval_3 t (ToOrderEmbeddingOfMapLEIffTheory.low B.T κ) ≤ ToOrderEmbeddingOfMapLEIffTheory.low B.T κ' := by
     intro κ κ' _ _ t

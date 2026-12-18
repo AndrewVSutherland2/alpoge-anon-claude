@@ -41,7 +41,7 @@ theorem monotoneGtGrpOver : Monotone fun S : M.Sub κ => subInProof_104 h (B.grp
 
 def subInProof_180 : M.Sub κ →o B.T.Sub κ := ⟨fun S => subInProof_104 h (B.grpOver S), monotoneGtGrpOver B h⟩
 
-theorem artinLSeriesEq_12 (S : M.Sub κ) :
+theorem isPure_and_localRank_eq_rank_restrict (S : M.Sub κ) :
     (B.T.isTranscendenceBasisInProof Λ h).IsPure (subInProof_180 B h S) ∧ (B.T.isTranscendenceBasisInProof Λ h).localRank (subInProof_180 B h S) = FiniteMassSubmoduleSystem.rank S := by
   obtain ⟨h1, h2⟩ := closedEqValueNonneg h (B.hGrpOverIdentity S).1
   exact ⟨h1, h2.trans (B.hGrpOverIdentity S).2⟩
@@ -89,7 +89,7 @@ def _root_.ZeroFreeHalfPlane.Field.PairCondition.isTranscendenceBasisInProof (B 
     T := B.T.isTranscendenceBasisInProof Λ h
     matrixInProof_271 := fun t => isoBound_2 B t
     grpOver := subInProof_180 B h
-    hGrpOverIdentity := artinLSeriesEq_12 B h
+    hGrpOverIdentity := isPure_and_localRank_eq_rank_restrict B h
     subInProof_17 := directSumIdentity_26 B h
     grpOverIdentity := comapEqIso B h
     toLinearMapIdentity := isoLeToF B h }
@@ -104,7 +104,7 @@ theorem monotoneGtGrpOver_2 : Monotone fun S : M.Sub κ => B.grpOver (φ.app κ 
 def subInProof_140 : M.Sub κ →o B.T.Sub κ := ⟨fun S => B.grpOver (φ.app κ S), monotoneGtGrpOver_2 B φ⟩
 
 include hφ in
-theorem artinLSeriesEq_16 (S : M.Sub κ) : B.T.IsPure (subInProof_140 B φ S) ∧ B.T.localRank (subInProof_140 B φ S) = FiniteMassSubmoduleSystem.rank S :=
+theorem isPure_and_localRank_eq_rank_comp (S : M.Sub κ) : B.T.IsPure (subInProof_140 B φ S) ∧ B.T.localRank (subInProof_140 B φ S) = FiniteMassSubmoduleSystem.rank S :=
   ⟨(B.hGrpOverIdentity _).1, (B.hGrpOverIdentity _).2.trans (hφ κ S)⟩
 
 theorem directSumIdentity_25 (S : M.Sub κ) (S' : M.Sub κ') :
@@ -132,7 +132,7 @@ def _root_.ZeroFreeHalfPlane.Field.PairCondition.comp (B : PairCondition 𝔽 O 
     PairCondition 𝔽 O M P 𝔓 :=
   { B with
     grpOver := subInProof_140 B φ
-    hGrpOverIdentity := artinLSeriesEq_16 B φ hφ
+    hGrpOverIdentity := isPure_and_localRank_eq_rank_comp B φ hφ
     subInProof_17 := directSumIdentity_25 B φ
     grpOverIdentity := comapEqIso_2 B φ
     toLinearMapIdentity := isoLeToF_2 B φ }

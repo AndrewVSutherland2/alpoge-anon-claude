@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition6
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFunctionDifferentiable
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 
@@ -288,7 +288,7 @@ private lemma mulIdentity_1301 {g : ℕ} {b : (Fin g → ℂ) → (Fin g → ℂ
   conv_rhs => rw [← Complex.re_add_im c]
   ring
 
-theorem fderivFderivIdentity : MatrixSiegelCondition_99 := by
+theorem fderivFderivIdentity : NonvanishingQuasiPeriodicIsExpQuadratic := by
   intro g K τ κ hK hτ hκ hValueNonneg_22 hq
   choose C hC using addEqPow_23 hK hτ hκ hValueNonneg_22 hq
   have hJImpl : ∀ v z w,

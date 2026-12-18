@@ -1,4 +1,4 @@
-import P.EffectiveHeightBounds.FormHeights.ComputableComputableCondition2
+import P.EffectiveHeightBounds.FormHeights.IsNondegenerateBases
 import P.EffectiveHeightBounds.WittVectorHeights.ToAlgebra
 import P.EffectiveHeightBounds.SkolemAndPositivity.OneBoundNormEmbeddingEq
 import P.EffectiveHeightBounds.LinearRecurrences.UnfoldFormHeight
@@ -10,7 +10,7 @@ open Arithmetic.Roth.Subspace Polynomial NumberField
 theorem expLeEval {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ → ℕ → ℕ}
     (hA : ComputableCondition_9 A) (hC : ComputableCondition_8 C) {K : Type} [Field K] [NumberField K]
     (σ : K →+* ℂ) {k B n t ValuationAlgebraMapCondition subalgebraInProof_5 : ℕ} (α : Fin n → K) (P : Fin n → K[X]) (h2 : 2 ≤ n)
-    (hnk : n ≤ k) (hFinrankLeFactorial : Module.finrank ℚ K ≤ k.factorial) (hα : ArithmeticRothCondition α)
+    (hnk : n ≤ k) (hFinrankLeFactorial : Module.finrank ℚ K ≤ k.factorial) (hα : IsNondegenerateBases α)
     (hdegImpl : ∀ i, (P i).natDegree ≤ k) (realInProof_99 : ∀ i, IsIntegralCondition ((B : ℝ) + 1) (α i))
     (logHeightInProof_8 : ∀ i j, IsIntegralCondition ((B : ℝ) + 1) ((P i).coeff j))
     (hFactorialBound : ∀ n' ≤ k, ∀ d ≤ k.factorial, A n' k d t ≤ ValuationAlgebraMapCondition)
@@ -64,7 +64,7 @@ theorem expLeEval {A : ℕ → ℕ → ℕ → ℕ → ℕ} {C : ℕ → ℕ →
   have heval : ∀ j, algebraMap F K ((submoduleSubmodule_2 j).eval (m : F)) = (P j).eval (m : K) := fun j => by
     rw [← hSubmoduleSubmoduleIdentity_6 j, Polynomial.eval_map, Polynomial.eval₂_at_natCast]
   have hSubmoduleSubmoduleNeHeval : (submoduleSubmodule_2 i).eval (m : F) ≠ 0 := fun h => hPi (by rw [← heval i, h, map_zero])
-  have hByIdentity_368 : ArithmeticRothCondition finiteIndexInProof_70 := by
+  have hByIdentity_368 : IsNondegenerateBases finiteIndexInProof_70 := by
     refine ⟨fun j h0 => hα.1 j (by simpa [finiteIndexInProof_70] using congrArg Subtype.val h0),
       fun j j' hjj' p hp h1 => hα.2 j j' hjj' p hp ?_⟩
     have := congrArg (algebraMap F K) h1

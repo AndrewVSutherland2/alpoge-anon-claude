@@ -1251,7 +1251,7 @@ theorem coefficientNormAIdentity_6 (o : AllData) : SiegelModularVarieties.Galois
 theorem gramCardCoefficientNorm (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.CoefficientNormExpCondition :=
   SiegelModularVarieties.GaloisOrbitLemmas.AddValuationCondition.gramCard_2
 theorem coefficientNormAIdentity (_o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.CoefficientNormCoreCondition :=
-  SiegelModularVarieties.GaloisOrbitLemmas.G.proveClosedDistanceConstraints_2
+  SiegelModularVarieties.GaloisOrbitLemmas.G.famClosure_of_complexStructureFacts
 theorem coefficientNormAIdentity_7 (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.FamClosureCondition :=
   coefficientNormAIdentity o (coefficientNormInProof_6 o) (schemeSettingCoefficientNorm o) (aIdentity_101 o)
 theorem coefficientNormAIdentity_8 (o : AllData) : SiegelModularVarieties.GaloisOrbitLemmas.FamSubmonoidCondition :=

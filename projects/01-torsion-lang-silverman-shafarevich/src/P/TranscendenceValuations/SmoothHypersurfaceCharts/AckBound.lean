@@ -51,7 +51,7 @@ theorem aevalEqZero_4 {a : L} (h : a ∈ E⟮r⟯) : ∃ c : ℕ → E, a = ∑ 
   have p0 := v.pos tendstoGtAtTop
   have completionIdentity : ∀ (b : E) (j : ℕ), j < m → v r ^ j ≤ v (algebraMap E L b) → 1 ≤ v (algebraMap E L b) := fun b j l h => not_lt.1 fun c =>
     (h.trans (un b c)).not_gt (pow_lt_pow_right_of_lt_one₀ p0 r1 l)
-  have finSuccEquivGtScalarColumnImage : ∀ (b b' : E) (j l : ℕ), j < l → l < m → algebraMap E L b' * r ^ l ≠ 0 → v (algebraMap E L b * r ^ j) ≠ v (algebraMap E L b' * r ^ l) := by
+  have argumentInProof_177 : ∀ (b b' : E) (j l : ℕ), j < l → l < m → algebraMap E L b' * r ^ l ≠ 0 → v (algebraMap E L b * r ^ j) ≠ v (algebraMap E L b' * r ^ l) := by
     intro b b' j l p q n o
     obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_lt p
     rw [map_mul, map_mul, map_pow, map_pow, add_assoc, add_comm j, pow_add, ← mul_assoc] at o
@@ -61,9 +61,9 @@ theorem aevalEqZero_4 {a : L} (h : a ∈ E⟮r⟯) : ∃ c : ℕ → E, a = ∑ 
   refine ⟨_, s, fun o j l => not_lt.1 fun c => ?_⟩
   have t := (depBound_2 sumLeMul (Finset.range m) (fun j => algebraMap E L ((P %ₘ (X ^ m - C π)).coeff j) * r ^ j) (fun j measurableGtMvPolynomial l matrixIdentity_5 n o => by
     rcases lt_trichotomy j l with p | p | p
-    · exact absurd o (finSuccEquivGtScalarColumnImage _ _ j l p (Finset.mem_range.1 matrixIdentity_5) (v.ne_zero_iff.1 (o.symm.trans_ne (v.ne_zero n))))
+    · exact absurd o (argumentInProof_177 _ _ j l p (Finset.mem_range.1 matrixIdentity_5) (v.ne_zero_iff.1 (o.symm.trans_ne (v.ne_zero n))))
     · exact p.symm
-    · exact absurd o.symm (finSuccEquivGtScalarColumnImage _ _ l j p (Finset.mem_range.1 measurableGtMvPolynomial) n)) (Finset.mem_range.2 l)).trans (s ▸ o)
+    · exact absurd o.symm (argumentInProof_177 _ _ l j p (Finset.mem_range.1 measurableGtMvPolynomial) n)) (Finset.mem_range.2 l)).trans (s ▸ o)
   have c0 := one_pos.trans c
   rw [map_mul, map_pow, ← le_div_iff₀' c0, one_div, ← map_inv₀, ← map_inv₀] at t
   have := completionIdentity _ j l t

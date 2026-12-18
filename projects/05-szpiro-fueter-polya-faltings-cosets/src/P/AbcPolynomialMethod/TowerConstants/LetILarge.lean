@@ -5,7 +5,7 @@ import P.AbcPolynomialMethod.AtomRules.RuleForAllData
 open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.ConstantTuple.RuleSystem
-open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial AbcPolynomialMethod Arithmetic.E Arithmetic.E.ConstantHAbcStatementCondition
+open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial AbcPolynomialMethod Arithmetic.E Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure)
 

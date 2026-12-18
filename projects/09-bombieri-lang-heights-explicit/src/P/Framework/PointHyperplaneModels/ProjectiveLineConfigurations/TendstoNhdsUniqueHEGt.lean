@@ -31,7 +31,7 @@ theorem smulContLe {M' : FiniteMassSubmoduleSystem.{0} K} (d : FiniteMassSubmodu
 theorem onePointLab {n n' : OneCoordFiltration M} (hn : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps n n' (z v)) :
     L2Filtration.PairingsCancelOnSteps n n' (frobeniusLimit p N z s) :=
   have comapBoundZeroLeOneLe := hn.supClosedInclusion
-  stepMembership_4 p N (𝒟 := {S | L2Filtration.PairingsCancelAt n n' S}) comapBoundZeroLeOneLe.2.1 comapBoundZeroLeOneLe.1 comapBoundZeroLeOneLe.2.2.2.2 (wordSubmoduleSystem n n' hn) hk s
+  stepMembership_4 p N (𝒟 := {S | L2Filtration.PairingsCancelAt n n' S}) comapBoundZeroLeOneLe.2.1 comapBoundZeroLeOneLe.1 comapBoundZeroLeOneLe.2.2.2.2 (pairingsCancelOnSteps_saturatedFiltration n n' hn) hk s
 private theorem labIdentity_22 {n n' : OneCoordFiltration M} (hn : L2Filtration.IsOpposite n n') (hk : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps n n' (z v)) (f : ℕ)
     (m : OnePoint K → ℕ) :
     frobeniusLimit p N (fun v => lab p f (z v) ⊞₂ (m v / p ^ f : ℝ≥0) • lab p f n) s =

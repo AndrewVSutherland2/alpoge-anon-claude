@@ -50,7 +50,7 @@ theorem partInductionOnGt {P : Set M.F} (hP : SmulBoxSpanDisjointUnionRightData 
         ← e, ← one]
       exact rangeConditionOnePointEq p _ _ _ _ fun v _ => by by_cases hvImpl : v = a <;> simp [hvImpl, ha]
   obtain ⟨y', hy', e⟩ := step N subset_rfl
-  rw [hy.isomorphicImpl hy' fun _ _ => rfl, ← e]
+  rw [hy.eq_of_eqOn hy' fun _ _ => rfl, ← e]
   exact rangeConditionOnePointEq p _ _ _ _ fun v hvImpl => by simp only [hvImpl, ite_true]
 
 theorem submoduleIdentity_37 (h : ∀ s ∉ N, frobeniusLimit p N z s = frobeniusLimit p N z' s) : submoduleInProof_34 p N z = submoduleInProof_34 p N z' := by

@@ -64,17 +64,17 @@ theorem natDegreeLeAdd_5 (r : ℕ) (v : Fin 3) (l : ℕ) (hl : l ≤ r) :
   omega
 
 theorem taylorEqMatrix {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) :
-    taylor (t : ℝ) (succPos v) = C (la v) + C ((matrixInProof_123 + artinLSeriesFilter_4 * t) / la v) * X := by
+    taylor (t : ℝ) (succPos v) = C (la v) + C ((matrixInProof_123 + formCrossCoeff * t) / la v) * X := by
   have hl := ProdUnivThreeSumUnivThreeTheory.valuePos_90 v
   have hsq : la v * la v = FInProof t t := by
     rw [← sq, ProdUnivThreeSumUnivThreeTheory.powEqCoeffGt, ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_8 h]
-  have e : (artinLSeriesFilter_5 + matrixInProof_123 * t) / la v + (matrixInProof_123 + artinLSeriesFilter_4 * t) / la v * t = la v := by
+  have e : (formConstCoeff + matrixInProof_123 * t) / la v + (matrixInProof_123 + formCrossCoeff * t) / la v * t = la v := by
     rw [div_mul_eq_mul_div, ← add_div, div_eq_iff hl.ne', hsq]
     simp only [FInProof]
     ring
   simp only [succPos, h, map_add, taylor_C, taylor_mul, taylor_X]
-  set p := (artinLSeriesFilter_5 + matrixInProof_123 * (t : ℝ)) / la v
-  set q := (matrixInProof_123 + artinLSeriesFilter_4 * (t : ℝ)) / la v
+  set p := (formConstCoeff + matrixInProof_123 * (t : ℝ)) / la v
+  set q := (matrixInProof_123 + formCrossCoeff * (t : ℝ)) / la v
   rw [← e, map_add, map_mul]
   ring
 
@@ -85,7 +85,7 @@ theorem taylorEqSqrt_2 {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) :
 
 theorem taylorEqSqrt {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) (r l : ℕ) :
     taylor (t : ℝ) (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn r v l) = C (Real.sqrt ((r.choose l : ℕ) : ℝ)) *
-      (C (la v) + C ((matrixInProof_123 + artinLSeriesFilter_4 * t) / la v) * X) ^ (r - l) *
+      (C (la v) + C ((matrixInProof_123 + formCrossCoeff * t) / la v) * X) ^ (r - l) *
         (C (Real.sqrt det / la v) * X) ^ l := by
   rw [ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn, taylor_mul, taylor_mul, taylor_C, taylor_pow, taylor_pow, taylorEqMatrix h,
     taylorEqSqrt_2 h]
@@ -124,10 +124,10 @@ theorem matrixScaledSymPowColumn (r : ℕ) (k l : Fin (r + 1)) :
 
 theorem scaledSymPowColumnEqSqrt (r l n : ℕ) :
     (ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn r 2 l).coeff n = Real.sqrt ((r.choose l : ℕ) : ℝ) *
-      ((C (matrixInProof_123 / la 2) + C (artinLSeriesFilter_4 / la 2) * X) ^ (r - l)).coeff n * (Real.sqrt det / la 2) ^ l := by
+      ((C (matrixInProof_123 / la 2) + C (formCrossCoeff / la 2) * X) ^ (r - l)).coeff n * (Real.sqrt det / la 2) ^ l := by
   rw [ChooseMulSuccEqEqOfInfiniteEvalEqTheory.scaledSymPowColumn, ProdUnivThreeSumUnivThreeTheory.succPosEqAdd, ProdUnivThreeSumUnivThreeTheory.sqrtIdentity_7, ← C_pow, coeff_mul_C, coeff_C_mul]
 
-theorem divEqIffValuePosEq : artinLSeriesFilter_4 / la 2 = la 2 := by
+theorem divEqIffValuePosEq : formCrossCoeff / la 2 = la 2 := by
   rw [div_eq_iff (ProdUnivThreeSumUnivThreeTheory.valuePos_90 2).ne', ← sq, ProdUnivThreeSumUnivThreeTheory.powEqCoeffGt, ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_7]
 
 theorem sqrtSqSqrtLeSqrtLe (v : Fin 3) : (1 / 3 : ℝ) ≤ la v := by
@@ -164,7 +164,7 @@ theorem intermediateFieldIdentity_4 : det = ∏ v, A v := ProdUnivThreeSumUnivTh
 theorem coeffGtIdentity_8 {v : Fin 3} {t : ℤ} (h : mulEqZero v = some t) : FInProof t t = coeffGt v * A v :=
   ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_8 h
 
-theorem coeffGtIdentity_7 : artinLSeriesFilter_4 = coeffGt 2 * A 2 := ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_7
+theorem coeffGtIdentity_7 : formCrossCoeff = coeffGt 2 * A 2 := ProdUnivThreeSumUnivThreeTheory.coeffGtIdentity_7
 
 theorem powEqCoeffGt (v : Fin 3) : la v ^ 2 = coeffGt v * A v := ProdUnivThreeSumUnivThreeTheory.powEqCoeffGt v
 

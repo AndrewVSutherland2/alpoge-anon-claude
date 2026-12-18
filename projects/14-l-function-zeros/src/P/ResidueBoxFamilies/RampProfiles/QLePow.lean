@@ -35,7 +35,7 @@ theorem qLePow (hH : NeZeroMeasurableConditionCondition) : ∀ c₀ : ℕ, ∃ n
       (∀ α, (2 : ℝ) ^ (5 * sc.n) * (h * sc.T) ^ (2 * c₀) ≤ 2 ^ E α) ∧
       ∀ α, ∃ ζ' : NeZeroFamZModCellData w sc (2 ^ (5 * sc.n)) ((P α).of_applyInProof h η), ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ' := by
   intro c₀
-  obtain ⟨hSide_6, hR⟩ := artinLSeriesGtOfApply c₀
+  obtain ⟨hSide_6, hR⟩ := frameConditions_of_regime c₀
   obtain ⟨hScIdentity_24, hL⟩ := ArtinLSeries.BoxShearEstimates.uLeLog_2 hH
   refine ⟨max hSide_6 hScIdentity_24, fun ce hce => ?_⟩
   obtain ⟨matrixInProof_11, hcR⟩ := hR ce (le_of_max_le_left hce)

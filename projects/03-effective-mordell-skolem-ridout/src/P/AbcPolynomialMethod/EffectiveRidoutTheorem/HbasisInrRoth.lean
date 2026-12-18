@@ -27,7 +27,7 @@ private theorem xMemMul {A : Type} [CommSemiring A] {R : Type} [Semiring R] [Alg
 
 private theorem evalEqZero_54 (hMin : MvPolynomialIsHomogeneousCondition_33) (hRootInProof_3 : PrimeNatAbsCondition) (stepsInProof : MinCondition_2) (cardCondition_61 : MinConditionNatAbsCondition)
     {d r : ℕ} {F : MvPolynomial (Fin 2) ℤ} {x y : ℤ} (hF : F.IsHomogeneous d) (hr : 2 ≤ r) (hy : 0 < y)
-    (hxy : IsCoprime x y) (hm : optionEquivLeftEqAeval_2 F x y ≠ 0) (ha₀ : optionEquivLeftEqAeval_2 F 1 0 ≠ 0) (j : ArithmeticRothCarrier_2 (r ^ 2 + 1)) :
+    (hxy : IsCoprime x y) (hm : optionEquivLeftEqAeval_2 F x y ≠ 0) (ha₀ : optionEquivLeftEqAeval_2 F 1 0 ≠ 0) (j : RadicalSystemRel (r ^ 2 + 1)) :
     eval (elimElimInr r F x y) (mvPolynomialInProof_121 F (r ^ 2 + 1) j) = 0 := by
   rcases j with j | j
   · fin_cases j
@@ -62,7 +62,7 @@ private theorem oneBound_28 {F : MvPolynomial (Fin 2) ℤ} (hF : F ≠ 0) : 1 �
   exact h1.trans (Finset.single_le_sum (f := fun m => |(F.coeff m : ℝ)|) (fun _ _ => abs_nonneg _)
     (mem_support_iff.2 hm))
 
-theorem hbasisInrRoth : AlgMinConditionCondition := by
+theorem exists_auxPolynomial_of_steps : AlgMinConditionCondition := by
   intro hBad hbasisInr hS hY hE hZImpl supportRenameOfInjective stepsInProof hRootInProof_3 cardCondition_61 hMin d k r ν e h hd hν h5 h8Impl hr aevalCoeff_5 he F hF ha₀
   have hW : Roth.wt 1 1 = 1 := by
     funext i
@@ -102,17 +102,17 @@ theorem hbasisInrRoth : AlgMinConditionCondition := by
     naturalInProof_42 hFinrankIdentity_5 hlam hs hM hMdImpl hτ inlInProof_57 hτ1 hτ2
   obtain ⟨hP', hSubringGtMvPolynomial⟩ := Submodule.mem_inf.1 hP
   obtain ⟨hP1, hSubmoduleMemInf⟩ := Submodule.mem_inf.1 hP'
-  have coneInProof_46 : P ∈ submoduleDep p (fun _ : ArithmeticRothCarrier (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1 (k : ℝ) := depBound_12 hAddEqHzeroZMOD hP1
-  have hPMemSubmoduleDep : P ∈ submoduleDep p (fun _ : ArithmeticRothCarrier (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) τ
+  have coneInProof_46 : P ∈ submoduleDep p (fun _ : RadicalSystemVar (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1 (k : ℝ) := depBound_12 hAddEqHzeroZMOD hP1
+  have hPMemSubmoduleDep : P ∈ submoduleDep p (fun _ : RadicalSystemVar (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) τ
       (lam * ((1 + s) * ((((d + ν + 2) ^ 3 : ℕ) : ℝ) + e) - ((ν : ℝ) - 1) * ((1 + s) * d - M))) :=
     depBound_12 (mul_le_mul_of_nonneg_left
       (sub_le_sub_right (mul_le_mul_of_nonneg_left hBoundedDegreeMemUniv (by linarith)) _) hlam) hSubmoduleMemInf
-  have hPowIdentity_400 : subfieldInProof_27 p 2 (r ^ 2 + 1) (grpOver p (arithmeticRoth_2 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ ((d + ν + 2) ^ 3) * B) - P ∈
+  have hPowIdentity_400 : subfieldInProof_27 p 2 (r ^ 2 + 1) (grpOver p (pairDep 2) (ResidueGeometry.PrimeFieldClosure p) (X 1) ^ ((d + ν + 2) ^ 3) * B) - P ∈
       submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) 2 k (subfieldInProof_19 p 2 (r ^ 2 + 1) F) *
-        submoduleDep p (fun _ : ArithmeticRothCarrier (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1 k :=
+        submoduleDep p (fun _ : RadicalSystemVar (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1 k :=
     xMemMul (submoduleBound_19 _ hzeroZMOD) (depBound_12 hAddEqHzeroZMOD) hR
   have topInProof_63 : subfieldInProof_27 p 2 (r ^ 2 + 1) B ∈
-      submoduleDep p (fun _ : ArithmeticRothCarrier (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1 ((k - (d + ν + 2) ^ 3 : ℕ) : ℝ) := by
+      submoduleDep p (fun _ : RadicalSystemVar (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1 ((k - (d + ν + 2) ^ 3 : ℕ) : ℝ) := by
     have hle : E - (((d + ν + 2) ^ 3 : ℕ) : ℝ) ≤ ((k - (d + ν + 2) ^ 3 : ℕ) : ℝ) := by
       rw [Nat.cast_sub hKBound_3]
       push_cast at hBoundedDegreeMemUniv hAddEqHzeroZMOD ⊢
@@ -120,9 +120,9 @@ theorem hbasisInrRoth : AlgMinConditionCondition := by
     exact SigDepTheory.renameMemSubmoduleDep (φ := inlCastSucc (r ^ 2 + 1)) (fun _ => rfl) (depBound_12 hle hB)
   have minimalPeriodInProof : P ∈ (Submodule.span (ResidueGeometry.PrimeFieldClosure p)
       {grpOver p _ _ (MvPolynomial.map (Int.castRingHom _)
-        (X (Sum.inl 3) : MvPolynomial (ArithmeticRothCarrier (r ^ 2 + 1)) ℤ)) ^ ((d + ν + 2) ^ 3)} ⊔
+        (X (Sum.inl 3) : MvPolynomial (RadicalSystemVar (r ^ 2 + 1)) ℤ)) ^ ((d + ν + 2) ^ 3)} ⊔
         submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) 2 k (subfieldInProof_19 p 2 (r ^ 2 + 1) F)) *
-          submoduleDep p (fun _ : ArithmeticRothCarrier (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
+          submoduleDep p (fun _ : RadicalSystemVar (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
     have h1 := hY p 2 k (r ^ 2 + 1) ((d + ν + 2) ^ 3) F _ (by norm_num) hKBound_3 topInProof_63
     rw [← subfieldEqGrpOver (by norm_num : 1 ≤ 2)] at h1
     have h2 := sub_mem h1 (xMemMul le_sup_right le_rfl hPowIdentity_400)
@@ -131,9 +131,9 @@ theorem hbasisInrRoth : AlgMinConditionCondition := by
     rw [Nat.cast_sub (by omega)]
     push_cast
     ring
-  have boundedDegree_141 : P ∈ submoduleDep p (fun _ : ArithmeticRothCarrier (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1
+  have boundedDegree_141 : P ∈ submoduleDep p (fun _ : RadicalSystemVar (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) 1
         (((d + ν + 2) ^ 3 + e : ℕ) : ℝ) ⊓
-      submoduleDep_3 p (fun _ : ArithmeticRothCarrier (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) (inlInProof_24 (r ^ 2 + 1)) (((ν - 2 : ℕ) : ℝ) + 1) := by
+      submoduleDep_3 p (fun _ : RadicalSystemVar (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p) (inlInProof_24 (r ^ 2 + 1)) (((ν - 2 : ℕ) : ℝ) + 1) := by
     rw [hg]
     exact Submodule.mem_inf.2 ⟨hP1, hSubringGtMvPolynomial⟩
   have maxInProof_112 : ∀ j : Fin (r ^ 2 + 1), ((j : ℕ) + 1 : ℝ) * (((d + ν + 2) ^ 3 + e : ℕ) : ℝ) ≤ k := by
@@ -147,11 +147,11 @@ theorem hbasisInrRoth : AlgMinConditionCondition := by
   refine Submodule.mem_sup_right (Submodule.mem_inf.2 ⟨Submodule.mem_inf.2 ⟨coneInProof_46, hPMemSubmoduleDep⟩,
     (Submodule.mem_iInf _).2 (Sum.forall.2 ⟨Fin.forall_fin_two.2 ⟨?_, ?_⟩, fun j => ?_⟩)⟩)
   · exact xMemMul le_sup_left le_rfl minimalPeriodInProof
-  · have hU : grpOver p (fun _ : ArithmeticRothCarrier (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p)
+  · have hU : grpOver p (fun _ : RadicalSystemVar (r ^ 2 + 1) => 2) (ResidueGeometry.PrimeFieldClosure p)
         (MvPolynomial.map (Int.castRingHom _) (mvPolynomialInProof_185 (r ^ 2 + 1) 0 (Sum.inl 1))) ^
           elimInProof_48 (r ^ 2 + 1) (2 - 1) ((d + ν + 2) ^ 3) (3 * h) ν 0 (Sum.inl 1) = 1 := pow_zero _
     have h1 := Submodule.mul_mem_mul (Submodule.mem_span_singleton_self
-      (1 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : ArithmeticRothCarrier (r ^ 2 + 1) => 2)) coneInProof_46
+      (1 : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : RadicalSystemVar (r ^ 2 + 1) => 2)) coneInProof_46
     rw [one_mul] at h1
     simp only [hU]
     exact xMemMul (le_sup_left.trans le_sup_left) le_rfl h1

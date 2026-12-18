@@ -1,7 +1,7 @@
 module
 public import P.ResidueConePoints.ProfileSpans.IntermediateFieldGt
 import P.ResidueConePoints.ProfileSpans.MeasurableGe2
-import P.ResidueConePoints.ProfileSpans.ConeGtMax
+import P.ResidueConePoints.ProfileSpans.IsUniformLocalMapSurjective
 import P.ResidueConePoints.ProfileSpans.DistLeMatrix2
 import P.ResidueConePoints.ProfileSpans.SumLeMatrix
 import P.ResidueConePoints.ProfileSpans.ValuePos

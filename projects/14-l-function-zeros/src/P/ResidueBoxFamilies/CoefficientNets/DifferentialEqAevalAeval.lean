@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsElimInrSetoid
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 
@@ -29,7 +29,7 @@ def differentialEqAevalAeval (t : ℕ → FamImpl w Γ) : ℕ → FamImpl w Γ
   | 0 => aevalIff
   | n + 1 => add (differentialEqAevalAeval t n) (t n)
 
-private theorem iffArtinLSeries {Θ : Type} (f : Γ → Θ) (a b : Γ) : ringHomBound f a = ringHomBound f b ↔ f a = f b := by
+private theorem fiber_eq_iff {Θ : Type} (f : Γ → Θ) (a b : Γ) : ringHomBound f a = ringHomBound f b ↔ f a = f b := by
   classical
   constructor
   · intro h
@@ -64,7 +64,7 @@ private theorem spanIdentity_142 {𝒦 : Set w.A.M.F} (spanInProof_19 : SmulBoxM
 theorem famInProof_13 {Θ : Type} (c : ℝ≥0) (f : Γ → Θ) (X : MixedSampleSpace → Γ) :
     (famInProof_11 (w := w) c f).Y X = c • entropyFiltration w.A.toGaussianGeometry (fun o => f (X o)) := by
   show (0 : w.A.M.F) ⊞₂ c • entropyFiltration w.A.toGaussianGeometry (fun o => ringHomBound f (X o)) = _
-  rw [xIdentity, unfoldSetoidEq (fun o => ringHomBound f (X o)) (fun o => f (X o)) (fun ω ω' => iffArtinLSeries f _ _)]
+  rw [xIdentity, unfoldSetoidEq (fun o => ringHomBound f (X o)) (fun o => f (X o)) (fun ω ω' => fiber_eq_iff f _ _)]
 
 theorem actMemRange {Δ : Type} [Fintype Δ] {act : Γ → Δ → Γ} (hact : ∀ d, Function.Bijective fun a => act a d)
     {t : ℕ → FamImpl w Γ} {y : ℕ → FamImpl w Δ} {δ : ℕ → ℝ} (n : ℕ) (h : ∀ i < n, Le act (t i) (y i) (δ i)) :
@@ -84,77 +84,77 @@ section SubmoduleConditionMatrixCondition
 
 variable {Γ Φ : Type} [Fintype Γ]
 
-private def artinLSeries_70 {m : ℕ} (v : SpecAlgebraicClosureCarrier) (i : ℕ) (x : Φ × Fin (m + 1) → ℤ) : Φ × Fin (m + 1) → ℤ :=
+private def padRevAevalRows {m : ℕ} (v : SpecAlgebraicClosureCarrier) (i : ℕ) (x : Φ × Fin (m + 1) → ℤ) : Φ × Fin (m + 1) → ℤ :=
   fun p => if (p.2 : ℕ) ≤ i then revAevalIdentity v (fun l => x (p.1, l)) p.2 else 0
 
-private theorem artinLSeriesIff {m : ℕ} (v : SpecAlgebraicClosureCarrier) (i : ℕ) (x y : Φ × Fin (m + 1) → ℤ) :
-    artinLSeries_70 v i x = artinLSeries_70 v i y ↔ artinLSeriesFilter_3 v i x = artinLSeriesFilter_3 v i y := by
+private theorem padRevAevalRows_eq_iff {m : ℕ} (v : SpecAlgebraicClosureCarrier) (i : ℕ) (x y : Φ × Fin (m + 1) → ℤ) :
+    padRevAevalRows v i x = padRevAevalRows v i y ↔ truncatedShift v i x = truncatedShift v i y := by
   constructor
   · intro h
     funext p
     have hp := congrFun h (p.1, p.2.1)
-    simpa [artinLSeries_70, p.2.2, artinLSeriesFilter_3] using hp
+    simpa [padRevAevalRows, p.2.2, truncatedShift] using hp
   · intro h
     funext p
     by_cases hp : (p.2 : ℕ) ≤ i
     · have h' := congrFun h (p.1, ⟨p.2, hp⟩)
-      simpa [artinLSeries_70, hp, artinLSeriesFilter_3] using h'
-    · simp [artinLSeries_70, hp]
+      simpa [padRevAevalRows, hp, truncatedShift] using h'
+    · simp [padRevAevalRows, hp]
 
-private theorem artinLSeriesIdentity_9 {m : ℕ} (v : SpecAlgebraicClosureCarrier) {i j : ℕ} (hij : i ≤ j) {x y : Φ × Fin (m + 1) → ℤ}
-    (h : artinLSeries_70 v j x = artinLSeries_70 v j y) : artinLSeries_70 v i x = artinLSeries_70 v i y := by
+private theorem padRevAevalRows_eq_of_le {m : ℕ} (v : SpecAlgebraicClosureCarrier) {i j : ℕ} (hij : i ≤ j) {x y : Φ × Fin (m + 1) → ℤ}
+    (h : padRevAevalRows v j x = padRevAevalRows v j y) : padRevAevalRows v i x = padRevAevalRows v i y := by
   funext p
   by_cases hp : (p.2 : ℕ) ≤ i
   · have h' := congrFun h p
-    simpa [artinLSeries_70, hp, hp.trans hij] using h'
-  · simp [artinLSeries_70, hp]
+    simpa [padRevAevalRows, hp, hp.trans hij] using h'
+  · simp [padRevAevalRows, hp]
 
 omit [Fintype Γ] in
-private theorem artinLSeriesIdentity_8 {m : ℕ} (v : SpecAlgebraicClosureCarrier) (i : ℕ) (T : Γ → Φ × Fin (m + 1) → ℤ) (X : MixedSampleSpace → Γ) :
-    entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeries_70 v i (T (X o))) =
-      entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 v i (T (X o))) :=
-  unfoldSetoidEq _ _ fun _ _ => artinLSeriesIff v i _ _
+private theorem entropyFiltration_padRevAevalRows {m : ℕ} (v : SpecAlgebraicClosureCarrier) (i : ℕ) (T : Γ → Φ × Fin (m + 1) → ℤ) (X : MixedSampleSpace → Γ) :
+    entropyFiltration w.A.toGaussianGeometry (fun o => padRevAevalRows v i (T (X o))) =
+      entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift v i (T (X o))) :=
+  unfoldSetoidEq _ _ fun _ _ => padRevAevalRows_eq_iff v i _ _
 
 theorem famInProof_16 (m : ℕ) (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ) :
-    CondSuccCondition (famInProof (w := w) m v T) (differentialEqAevalAeval (fun i => famInProof_11 1 fun a => artinLSeriesFilter_3 v i (T a)) m) 0 := by
+    CondSuccCondition (famInProof (w := w) m v T) (differentialEqAevalAeval (fun i => famInProof_11 1 fun a => truncatedShift v i (T a)) m) 0 := by
   intro X hX
-  obtain ⟨𝒦, spanInProof_19, hmem⟩ := ArtinLSeries.ShiftedCoefficientFamilies.IsChainSetIntegralCongrFunTheory.existsElimInrSetoid (w := w) X hX (fun i a => artinLSeries_70 v i (T a))
-    (fun i j hij a b h => artinLSeriesIdentity_9 v hij h)
-  have hF : ∀ i, entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 v i (T (X o))) ∈ 𝒦 := fun i => by
-    rw [← artinLSeriesIdentity_8]
+  obtain ⟨𝒦, spanInProof_19, hmem⟩ := ArtinLSeries.ShiftedCoefficientFamilies.IsChainSetIntegralCongrFunTheory.existsElimInrSetoid (w := w) X hX (fun i a => padRevAevalRows v i (T a))
+    (fun i j hij a b h => padRevAevalRows_eq_of_le v hij h)
+  have hF : ∀ i, entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift v i (T (X o))) ∈ 𝒦 := fun i => by
+    rw [← entropyFiltration_padRevAevalRows]
     exact hmem i
   have h1 : (famInProof (w := w) m v T).Y X =
-      boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 v i (T (X o))) := rfl
+      boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift v i (T (X o))) := rfl
   rw [h1, spanIdentity_142 spanInProof_19 _ X _ m fun i _ => ⟨by simp only [famInProof_13, one_smul], hF i⟩]
   exact (dist_self _).le
 
 theorem subGeFam {k m : ℕ} (injRingHom : k ≤ m) (s : ℤ) (T : Γ → Φ × Fin (k + 1) → ℤ) :
     CondSuccCondition (distDistBound ((m - k : ℕ) : ℝ≥0) id (famInProof (w := w) k (some s) T))
-      (differentialEqAevalAeval (fun i => if i < k then famInProof_11 1 (fun a => artinLSeriesFilter_3 (some s) i (T a)) else famInProof_11 1 id) m)
+      (differentialEqAevalAeval (fun i => if i < k then famInProof_11 1 (fun a => truncatedShift (some s) i (T a)) else famInProof_11 1 id) m)
       0 := by
   intro X hX
   obtain ⟨𝒦, spanInProof_19, hmem⟩ := ArtinLSeries.ShiftedCoefficientFamilies.IsChainSetIntegralCongrFunTheory.existsElimInrSetoid (w := w) X hX
-    (fun i a => if i < k then (Sum.inl (artinLSeries_70 (some s) i (T a)) : (Φ × Fin (k + 1) → ℤ) ⊕ Γ)
+    (fun i a => if i < k then (Sum.inl (padRevAevalRows (some s) i (T a)) : (Φ × Fin (k + 1) → ℤ) ⊕ Γ)
       else Sum.inr a)
     (fun i j hij a b h => by
       by_cases hj : j < k
       · have hi : i < k := by omega
         simp only [hj, hi, ite_true, Sum.inl.injEq] at h ⊢
-        exact artinLSeriesIdentity_9 _ hij    h
+        exact padRevAevalRows_eq_of_le _ hij    h
       · simp only [hj, ite_false, Sum.inr.injEq] at h
         rw [h])
-  have hF : ∀ i < k, entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 (some s) i (T (X o))) ∈ 𝒦 := fun i hi => by
+  have hF : ∀ i < k, entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift (some s) i (T (X o))) ∈ 𝒦 := fun i hi => by
     have h' := hmem i
     simp only [hi, ite_true] at h'
-    rwa [unfoldSetoidEq (fun o => (Sum.inl (artinLSeries_70 (some s) i (T (X o))) : (Φ × Fin (k + 1) → ℤ) ⊕ Γ))
-      (fun o => artinLSeriesFilter_3 (some s) i (T (X o)))
-      (fun ω ω' => Sum.inl.inj_iff.trans (artinLSeriesIff _ _ _ _))] at h'
+    rwa [unfoldSetoidEq (fun o => (Sum.inl (padRevAevalRows (some s) i (T (X o))) : (Φ × Fin (k + 1) → ℤ) ⊕ Γ))
+      (fun o => truncatedShift (some s) i (T (X o)))
+      (fun ω ω' => Sum.inl.inj_iff.trans (padRevAevalRows_eq_iff _ _ _ _))] at h'
   have hByIdentity_349 : entropyFiltration w.A.toGaussianGeometry X ∈ 𝒦 := by
     have h' := hmem k
     simp only [lt_irrefl, ite_false] at h'
     rwa [unfoldSetoidEq (fun o => (Sum.inr (X o) : (Φ × Fin (k + 1) → ℤ) ⊕ Γ)) X
       (fun ω ω' => Sum.inr.inj_iff)] at h'
-  set p : ℕ → w.A.M.F := fun i => entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 (some s) i (T (X o))) with hp
+  set p : ℕ → w.A.M.F := fun i => entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift (some s) i (T (X o))) with hp
   set u : ℕ → w.A.M.F := fun i => if i < k then p i else entropyFiltration w.A.toGaussianGeometry X with hu
   have hIteFalse : ∀ i, u i ∈ 𝒦 := fun i => by
     by_cases hi : i < k
@@ -164,7 +164,7 @@ theorem subGeFam {k m : ℕ} (injRingHom : k ≤ m) (s : ℤ) (T : Γ → Φ × 
       exact hByIdentity_349
   have h1 : (distDistBound ((m - k : ℕ) : ℝ≥0) id (famInProof (w := w) k (some s) T)).Y X =
       boxSum (Finset.range k) p ⊞₂ ((m - k : ℕ) : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry X := rfl
-  have h2 := spanIdentity_142 spanInProof_19 (fun i => if i < k then famInProof_11 1 (fun a => artinLSeriesFilter_3 (some s) i (T a))
+  have h2 := spanIdentity_142 spanInProof_19 (fun i => if i < k then famInProof_11 1 (fun a => truncatedShift (some s) i (T a))
       else famInProof_11 1 id) X u m fun i _ => ⟨by
         by_cases hi : i < k
         · simp only [hu, hp, hi, ite_true, famInProof_13, one_smul]
@@ -193,15 +193,15 @@ theorem subGeFam {k m : ℕ} (injRingHom : k ≤ m) (s : ℤ) (T : Γ → Φ × 
 
 theorem famInProof_30 {k m : ℕ} (injRingHom : k ≤ m) (T : Γ → Φ × Fin (k + 1) → ℤ) :
     CondSuccCondition (distDistBound 0 id (famInProof (w := w) k none T))
-      (differentialEqAevalAeval (fun i => if i + k < m then aevalIff else famInProof_11 1 fun a => artinLSeriesFilter_3 none (i + k - m) (T a)) m)
+      (differentialEqAevalAeval (fun i => if i + k < m then aevalIff else famInProof_11 1 fun a => truncatedShift none (i + k - m) (T a)) m)
       0 := by
   intro X hX
-  obtain ⟨𝒦, spanInProof_19, hmem⟩ := ArtinLSeries.ShiftedCoefficientFamilies.IsChainSetIntegralCongrFunTheory.existsElimInrSetoid (w := w) X hX (fun i a => artinLSeries_70 none i (T a))
-    (fun i j hij a b h => artinLSeriesIdentity_9 none hij h)
-  set p : ℕ → w.A.M.F := fun i => entropyFiltration w.A.toGaussianGeometry (fun o => artinLSeriesFilter_3 none i (T (X o))) with hp
+  obtain ⟨𝒦, spanInProof_19, hmem⟩ := ArtinLSeries.ShiftedCoefficientFamilies.IsChainSetIntegralCongrFunTheory.existsElimInrSetoid (w := w) X hX (fun i a => padRevAevalRows none i (T a))
+    (fun i j hij a b h => padRevAevalRows_eq_of_le none hij h)
+  set p : ℕ → w.A.M.F := fun i => entropyFiltration w.A.toGaussianGeometry (fun o => truncatedShift none i (T (X o))) with hp
   have hF : ∀ i, p i ∈ 𝒦 := fun i => by
     simp only [hp]
-    rw [← artinLSeriesIdentity_8]
+    rw [← entropyFiltration_padRevAevalRows]
     exact hmem i
   set u : ℕ → w.A.M.F := fun i => if i + k < m then 0 else p (i + k - m) with hu
   have hIteFalse : ∀ i, u i ∈ 𝒦 := fun i => by
@@ -212,7 +212,7 @@ theorem famInProof_30 {k m : ℕ} (injRingHom : k ≤ m) (T : Γ → Φ × Fin (
       exact hF _
   have h1 : (distDistBound 0 id (famInProof (w := w) k none T)).Y X =
       boxSum (Finset.range k) p ⊞₂ (0 : ℝ≥0) • entropyFiltration w.A.toGaussianGeometry X := rfl
-  have h2 := spanIdentity_142 spanInProof_19 (fun i => if i + k < m then aevalIff else famInProof_11 1 fun a => artinLSeriesFilter_3 none (i + k - m) (T a))
+  have h2 := spanIdentity_142 spanInProof_19 (fun i => if i + k < m then aevalIff else famInProof_11 1 fun a => truncatedShift none (i + k - m) (T a))
       X u m fun i _ => ⟨by
         by_cases hi : i + k < m
         · simp only [hu, hi, ite_true]

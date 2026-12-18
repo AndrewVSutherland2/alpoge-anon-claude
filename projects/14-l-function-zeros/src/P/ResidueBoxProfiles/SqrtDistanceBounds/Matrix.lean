@@ -54,7 +54,7 @@ theorem hPosUnfold {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAddBound
   have hη := hN.hValuePos_2
   have hβ := hN.hLe_12
   have filterInProof_54 := hN.hValuePos
-  unfold artinLSeriesCutOutInWeight_3 at h1 h2
+  unfold centerScale at h1 h2
   unfold measureUnitAddTorus at h2
   have he1 : 1 < Real.exp (k * η) := by
     have e : 7 / 5 * h * (1 - β) = h * (7 / 5 * (1 - β)) := by ring
@@ -156,14 +156,14 @@ theorem matrixInProof_618 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundA
 
 theorem matrixIdentity_477 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (x : SubringOrderExponentTestData Φ β r) :
     ((((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r) • matrixInProof_441 h η β r k₀ x) =
-      (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) • matrixInProof_93 (β := β) h η k₀ x := by
+      (interpDenominator β r : ℝ≥0) • matrixInProof_93 (β := β) h η k₀ x := by
   have hr := hN.hOneLeR
   have hAddNeZero : (0 : ℝ≥0) < 2 * r := by
     have : (0 : ℝ≥0) < r := by exact_mod_cast hr
     positivity
   have hc : (((stepCount β r - (x.2 : ℕ) : ℕ) : ℝ≥0) + 2 * r) ≠ 0 :=
     (add_pos_of_nonneg_of_pos (zero_le) hAddNeZero).ne'
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.mpr (by unfold artinLSeriesCutOutInWeight_2; omega)
+  have hρ : (interpDenominator β r : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.mpr (by unfold interpDenominator; omega)
   funext j k
   simp only [Pi.smul_apply, smul_eq_mul, matrixInProof_441, matrixInProof_93, matrixInProof_102]
   rw [mul_div_cancel₀ _ hc, mul_div_cancel₀ _ hρ]

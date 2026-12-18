@@ -286,27 +286,27 @@ variable {p : ℕ} [Fact p.Prime] {N q d t u : ℕ} {R : Type} [CommRing R]
 theorem prodMemSubmoduleSubfield (hd : 1 ≤ d) (σ : Fin d → (R →+* WittVector p (ResidueGeometry.PrimeFieldClosure p)))
     (B : Fin q → Matrix (Fin N) (Fin N) R) (finiteIndexInProof_15 : Fin d → Fin q) (M M₀ : ℤ) (jjImpl : ℕ) (j₁ j₂ : Fin N)
     (c : Fin d → Fin N → ℝ) (h' : ℝ) {DsImpl : ℝ} (hDs : 0 ≤ DsImpl)
-    (hk1Impl : (d : ℝ) * arithmeticRoth_15 N q d t ≤ kappa22 N q d t u)
-    (hk2Impl : (d : ℝ) * (kappa12 N q d t + arithmeticRoth_15 N q d t) ≤ kappa22 N q d t u)
+    (hk1Impl : (d : ℝ) * auxDegreeBound N q d t ≤ kappa22 N q d t u)
+    (hk2Impl : (d : ℝ) * (kappa12 N q d t + auxDegreeBound N q d t) ≤ kappa22 N q d t u)
     (x r : Fin d → idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1)
-    (hr1 : ∀ i, r i ∈ submoduleDep p _ _ 1 (arithmeticRoth_15 N q d t))
-    (hr2Impl : ∀ i, r i ∈ submoduleDep p _ _ (fun x => inlInr_10 N q d t c h' x.1) (arithmeticRoth_5 N q d t u h' 0 / d))
+    (hr1 : ∀ i, r i ∈ submoduleDep p _ _ 1 (auxDegreeBound N q d t))
+    (hr2Impl : ∀ i, r i ∈ submoduleDep p _ _ (fun x => inlInr_10 N q d t c h' x.1) (weightedDegreeBounds N q d t u h' 0 / d))
     (hxr : ∀ i, x i - r i ∈ submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
-          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) * submoduleDep p _ _ 1 (arithmeticRoth_15 N q d t))
+          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) * submoduleDep p _ _ 1 (auxDegreeBound N q d t))
     (hxd : ∀ i, x i ∈ (Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (X (InrCarrierCarrier.existsMatrixTrace, i))
         ^ kappa12 N q d t} ⊔
         submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
-          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p _ _ 1 (arithmeticRoth_15 N q d t))
+          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p _ _ 1 (auxDegreeBound N q d t))
     (hxg : ∀ i, x i ∈ submoduleDep p _ _ 1 (kappa12 N q d t + DsImpl)) :
     ∏ i, x i ∈ (submoduleSubfield_14 p N q d (kappa5 N t) σ (kappa10 N q t + 1) (kappa22 N q d t u) (mvPolynomialInProof_40 N q d t R B finiteIndexInProof_15
         M M₀ jjImpl j₁ j₂)
-          (inlInr_10 N q d t c h') (arithmeticRoth_5 N q d t u h') (arithmeticRoth_6 N q d t u) 1 ⊔
+          (inlInr_10 N q d t c h') (weightedDegreeBounds N q d t u h') (monomialExponents N q d t u) 1 ⊔
         submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
           (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) *
-        submoduleDep p _ _ 1 (d * (kappa12 N q d t + DsImpl + arithmeticRoth_15 N q d t)) := by
+        submoduleDep p _ _ 1 (d * (kappa12 N q d t + DsImpl + auxDegreeBound N q d t)) := by
   classical
   have hT0Impl : (0 : ℝ) ≤ kappa12 N q d t := Nat.cast_nonneg _
-  have hc0 : (0 : ℝ) ≤ arithmeticRoth_15 N q d t := Nat.cast_nonneg _
+  have hc0 : (0 : ℝ) ≤ auxDegreeBound N q d t := Nat.cast_nonneg _
   have hd0Impl : (d : ℝ) ≠ 0 := by have : 0 < d := hd; positivity
   have hA : ∀ i : Fin d, Submodule.span (ResidueGeometry.PrimeFieldClosure p)
       {grpOver p (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) (X
@@ -318,8 +318,8 @@ theorem prodMemSubmoduleSubfield (hd : 1 ≤ d) (σ : Fin d → (R →+* WittVec
   have hy : ∀ i, r i ∈ Submodule.span (ResidueGeometry.PrimeFieldClosure p)
       {grpOver p (fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1) (ResidueGeometry.PrimeFieldClosure p) (X
           (InrCarrierCarrier.existsMatrixTrace, i)) ^ kappa12 N q d t} *
-        submoduleDep p _ _ 1 (arithmeticRoth_15 N q d t : ℝ) ⊔ (submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t
-                u) (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p _ _ 1 (arithmeticRoth_15 N q
+        submoduleDep p _ _ 1 (auxDegreeBound N q d t : ℝ) ⊔ (submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t
+                u) (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p _ _ 1 (auxDegreeBound N q
                     d t : ℝ) := by
     intro i
     have h1 := hxd i
@@ -328,19 +328,19 @@ theorem prodMemSubmoduleSubfield (hd : 1 ≤ d) (σ : Fin d → (R →+* WittVec
     rw [e]
     exact sub_mem h1 (Submodule.mem_sup_right (hxr i))
   have key := (submoduleDepMembership_4 (submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u) (subfieldInProof_9 p N
-      q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) _ r (a := (arithmeticRoth_15 N q d t : ℝ)) (b := (arithmeticRoth_15 N q
-          d t : ℝ)) (c := (arithmeticRoth_15 N q d t : ℝ)) (e := (kappa12 N q d t : ℝ)) (β := (kappa12 N q d t : ℝ) +
-              (arithmeticRoth_15 N q d t : ℝ)) le_rfl
+      q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) _ r (a := (auxDegreeBound N q d t : ℝ)) (b := (auxDegreeBound N q
+          d t : ℝ)) (c := (auxDegreeBound N q d t : ℝ)) (e := (kappa12 N q d t : ℝ)) (β := (kappa12 N q d t : ℝ) +
+              (auxDegreeBound N q d t : ℝ)) le_rfl
     (by linarith) (by linarith) hA hy hr1 Finset.univ).2
   rw [Finset.card_univ, Fintype.card_fin, Submodule.prod_span_singleton, Finset.prod_pow] at key
   have hZImpl : ∏ i, r i ∈ submoduleSubfield_14 p N q d (kappa5 N t) σ (kappa10 N q t + 1) (kappa22 N q d t u) (mvPolynomialInProof_40 N q d t
       R B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂)
-          (inlInr_10 N q d t c h') (arithmeticRoth_5 N q d t u h') (arithmeticRoth_6 N q d t u) 1 := by
+          (inlInr_10 N q d t c h') (weightedDegreeBounds N q d t u h') (monomialExponents N q d t u) 1 := by
     simp only [submoduleSubfield_14, null, bot_sup_eq, sup_bot_eq]
     refine Submodule.mem_inf.2 ⟨Submodule.mem_inf.2 ⟨?_, ?_⟩, Submodule.mem_iInf _ |>.2 fun _ => ?_⟩
-    · exact qMemDep_2 (prodMemDep _ _ (fun _ => (arithmeticRoth_15 N q d t : ℝ)) fun i _ => hr1 i) (by
+    · exact qMemDep_2 (prodMemDep _ _ (fun _ => (auxDegreeBound N q d t : ℝ)) fun i _ => hr1 i) (by
         simpa using hk1Impl)
-    · refine qMemDep_2 (prodMemDep _ _ (fun _ => arithmeticRoth_5 N q d t u h' 0 / d) fun i _ => hr2Impl i) ?_
+    · refine qMemDep_2 (prodMemDep _ _ (fun _ => weightedDegreeBounds N q d t u h' 0 / d) fun i _ => hr2Impl i) ?_
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       exact le_of_eq (by field_simp)
     · exact SetLike.le_def.1 (sup_le
@@ -350,7 +350,7 @@ theorem prodMemSubmoduleSubfield (hd : 1 ≤ d) (σ : Fin d → (R →+* WittVec
           Submodule.mul_mem_mul (Submodule.mem_sup_right hu) (depBound hk2Impl hvImpl))) key
   have hdiff := depMembership_11 (submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
       (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) x r 0 (fun _ => (kappa12 N q d t : ℝ)
-          + DsImpl + (arithmeticRoth_15 N q d t : ℝ)) Finset.univ (fun _ _ => by linarith)
+          + DsImpl + (auxDegreeBound N q d t : ℝ)) Finset.univ (fun _ _ => by linarith)
     (fun i _ => xMemDep _ (hxr i) (by linarith)) (fun i _ => qMemDep_2 (hxg i) (by
         linarith))
     (fun i _ => qMemDep_2 (hr1 i) (by linarith))

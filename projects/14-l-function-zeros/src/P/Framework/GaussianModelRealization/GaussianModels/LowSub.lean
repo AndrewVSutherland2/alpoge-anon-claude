@@ -202,7 +202,7 @@ theorem framePreIdentity_6 (t : Matrix κ ι R) (S : Fin C.n → M.Sub ι) :
     refine C.framePreIffMul.2 fun j => ?_
     rw [hc]
     have le : (C.oneLeValuation j (S j)).map t ≤ (S j ⊓ C.up ι j).map t ⊔ C.low κ j := by
-      rw [oneLeValuation, SubmoduleSystem.Sub.subDirectSumSubmodules]; exact sup_le_sup_left (arithmeticActionSumMemLe t _) _
+      rw [oneLeValuation, SubmoduleSystem.Sub.map_sup]; exact sup_le_sup_left (arithmeticActionSumMemLe t _) _
     have h1 : C.detEqFromCols κ j (arithmeticAction C.supportLeUniv t x) ∈ ((S j ⊓ C.up ι j).map t ⊔ C.low κ j).1 := by
       rw [C.arithmeticActionIdentity_90]; exact le ⟨_, C.framePreIffMul.1 hz j, rfl⟩
     have := Submodule.sub_mem _ h1 ((le_sup_right : C.low κ j ≤ _) (e j))

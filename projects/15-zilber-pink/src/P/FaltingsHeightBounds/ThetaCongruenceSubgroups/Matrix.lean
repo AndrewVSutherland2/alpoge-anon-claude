@@ -1,7 +1,7 @@
 module
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.HuHcard
 public import P.FaltingsHeightBounds.ThetaCongruenceSubgroups.AddIdentity
-public import P.FaltingsHeightBounds.ThetaAffineCharts.CoordBlowupChartRing
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaNotIdenticallyZero
 
 @[expose] public section
 
@@ -310,7 +310,7 @@ private lemma expToBlocks_2 {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ
   congr 1
   linear_combination (↑Real.pi * I) * hc
 
-theorem expIdentity_211 (hact : MatrixSymplecticGroupCondition) (hspanImpl : MatrixSiegelCondition_43)
+theorem expIdentity_211 (hact : MatrixSymplecticGroupCondition) (hspanImpl : ThetaFunctionsSpannedByBasis)
     {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) :
     ∃ s : ℂ, ∀ z : Fin g → ℂ,
@@ -337,7 +337,7 @@ theorem expIdentity_211 (hact : MatrixSymplecticGroupCondition) (hspanImpl : Mat
     ((hq.const_mul _).neg.cexp)
 
 theorem expIdentity_34 (hact : MatrixSymplecticGroupCondition)
-    (hspanImpl : MatrixSiegelCondition_43) (hnz : MatrixSiegelCondition_11)
+    (hspanImpl : ThetaFunctionsSpannedByBasis) (hnz : ThetaNotIdenticallyZero)
     {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
     {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ) :
     ∃ s : ℂ, s ≠ 0 ∧ ∀ z : Fin g → ℂ,

@@ -1215,7 +1215,7 @@ theorem unfoldSup {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation
     unfold pp
     exact divEqMulInv_2 (mapMax_5 hl _) (powEqZeroIff (supInProof_11 hl _) 2)
 
-theorem nonnegativeInProof_5 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
+theorem pairedWronskianRatio_congr {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     {v1 v2 : Valuation F Γ} (hl : ∀ g, logLeNatAbs (v1 g) = logLeNatAbs (v2 g)) (u : Fin 4 → F) :
     MapMaxCondition (pairedWronskianRatio D v1 u) (pairedWronskianRatio D v2 u) := by
   unfold pairedWronskianRatio pp
@@ -1256,7 +1256,7 @@ theorem maxNonnegative_8 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Der
   have he := unfoldSup D hl u
   have hs := unfoldMin hl u
   exact maxInProof_85 (maxInProof_85 (powEqZeroIff (mulEqZero_76 he
-    (nonnegativeInProof_5 D hl u)) 7) (powEqZeroIff (divEqMulInv_2 (mulEqZero_76
+    (pairedWronskianRatio_congr D hl u)) 7) (powEqZeroIff (divEqMulInv_2 (mulEqZero_76
     (powEqZeroIff (divEqMulInv_2 (mapMax_5 hl _) (supInProof_11 hl _)) 7)
     (powEqZeroIff he 2)) (powEqZeroIff hs 5)) 7))
     (maxInProof_85 (mulEqZero_76 (powEqZeroIff (mulEqZero_76 hs he) 6)

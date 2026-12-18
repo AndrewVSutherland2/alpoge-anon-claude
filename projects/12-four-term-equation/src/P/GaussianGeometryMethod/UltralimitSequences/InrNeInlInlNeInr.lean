@@ -56,7 +56,7 @@ theorem elimGtLog {u : ℕ → ℕ} {z : σ → ℕ → ℝ} {α γ : σ} (hNeIn
       (.inl γ) where
   hPDistinct := Sum.inl_ne_inr
   hQDistinct_2 := Sum.inl_ne_inr
-  hNeInProof_3 := Sum.inl_injective.ne hNeInProof
+  alpha_ne_gamma := Sum.inl_injective.ne hNeInProof
   natDegreeEqEval := by simp
   hQDistinct := Sum.inr_ne_inl
   pair := by

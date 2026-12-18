@@ -16,8 +16,8 @@ variable {I : Type} {𝒰 : Ultrafilter I} {L : I → Type u} [∀ i, CompleteRa
   [CompleteRankLattice N]
 def L2Filtration.FilterDistCondition (𝒰 : Ultrafilter I) (x : ∀ i, L2Filtration (L i)) : Prop :=
   ∀ ε > 0, ∃ A : ℝ≥0, ∀ᶠ i in (𝒰 : Filter I), dist (x i) ((x i).truncate A) ≤ ε
-namespace CompleteRankLattice.UltrafilterSubmoduleSystemProduct
-variable (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N)
+namespace CompleteRankLattice.Ultraproduct
+variable (U : CompleteRankLattice.Ultraproduct 𝒰 L N)
 theorem iioGt_2 {x : ∀ i, L2Filtration (L i)} (h : L2Filtration.FilterDistCondition 𝒰 x) :
     IsL2Filtration fun a => ⨅ b ∈ Set.Iio a, U.cls fun i => (x i).step b :=
   AemeasurableMeasurableFstTheory.intMeasurable U h
@@ -34,7 +34,7 @@ private theorem lamGtIsomorphic (h : L2Filtration.FilterDistCondition 𝒰 x) : 
   ⟨h, U.stepEqIio h⟩
 private theorem limsupENNRealIdentity {z : L2Filtration N} (h : AemeasurableMeasurableFstTheory.StepIciData U x z) :
     L2Filtration.FilterDistCondition 𝒰 x ∧ U.mvPolynomialIffHyperfilter x = z :=
-  ⟨h.lamGt, (U.lamGtIsomorphic h.lamGt).isomorphicImpl h⟩
+  ⟨h.lamGt, (U.lamGtIsomorphic h.lamGt).unique h⟩
 theorem limsupCongrMonoEq (h : ∀ᶠ i in (𝒰 : Filter I), x i = y i) : U.mvPolynomialIffHyperfilter x = U.mvPolynomialIffHyperfilter y := by
   by_cases hx : L2Filtration.FilterDistCondition 𝒰 x
   · exact (U.limsupENNRealIdentity ((U.lamGtIsomorphic hx).congr h)).2.symm
@@ -84,7 +84,7 @@ theorem limIdentity_7 (hx : L2Filtration.FilterDistCondition 𝒰 x) (A : ℝ≥
     U.mvPolynomialIffHyperfilter (fun i => (x i).truncate A) = (U.mvPolynomialIffHyperfilter x).truncate A :=
   (U.limsupENNRealIdentity ((U.lamGtIsomorphic hx).inlConditionLeDist A)).2
 theorem clsGt {L' : I → Type u} [∀ i, CompleteRankLattice (L' i)] {N' : Type u} [CompleteRankLattice N']
-    (U' : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L' N') (f : ∀ i, L i →o L' i) (hvImpl : ∀ i a, val (f i a) = val a)
+    (U' : CompleteRankLattice.Ultraproduct 𝒰 L' N') (f : ∀ i, L i →o L' i) (hvImpl : ∀ i a, val (f i a) = val a)
     (ht : ∀ i, f i ⊤ = ⊤) (F : N →o N') (hV : ∀ a, val (F a) = val a) (hT : F ⊤ = ⊤)
     (hF : ∀ a, F (U.cls a) = U'.cls fun i => f i (a i)) (hx : L2Filtration.FilterDistCondition 𝒰 x) :
     L2Filtration.mapRankPreserving F hV hT (U.mvPolynomialIffHyperfilter x) = U'.mvPolynomialIffHyperfilter fun i => L2Filtration.mapRankPreserving (f i) (hvImpl i) (ht i) (x i) :=
@@ -104,6 +104,6 @@ theorem filterEqLim (C : ℝ) (_h : ∀ i, totalRank (L i) ≤ C) : ∃ lim : (�
   have hx : L2Filtration.FilterDistCondition 𝒰 x := fun ε hε => (h ε hε).imp fun _ hA => hA.mono fun _ hi => hi.1
   have hy : L2Filtration.FilterDistCondition 𝒰 y := fun ε hε => (h ε hε).imp fun _ hA => hA.mono fun _ hi => hi.2
   exact ⟨(subEqZeroAbsNonposIffGt (U.tendstoGtLim hx hy)).symm, (U.limIdentity hx hy).2, U.stepEqIio hx⟩
-end CompleteRankLattice.UltrafilterSubmoduleSystemProduct
+end CompleteRankLattice.Ultraproduct
 
 end ArithmeticProofFramework

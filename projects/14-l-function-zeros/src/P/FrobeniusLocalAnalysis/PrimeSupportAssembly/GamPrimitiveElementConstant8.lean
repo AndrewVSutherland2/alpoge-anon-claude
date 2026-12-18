@@ -4,7 +4,7 @@ public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.ShiftLastCoord
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.PowDvdIdeal
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.TopBound
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.ValuationSubringPrimes
-public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubmoduleEqvEqZero
+public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IsUniformLocalLeft
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubalgebraBound9
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubalgebraLeCard
 

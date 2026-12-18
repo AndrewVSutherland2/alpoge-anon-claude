@@ -204,7 +204,7 @@ theorem centerInvariant : HImageDisjointSubfieldCondition := by
     have ackBound_2 : ∀ w, fderiv ℝ (fun z => fderiv ℝ (fun t => logDet_2 (R.H (β t).2.1) A) z w) 0 w = 0 := fun w => by
       rw [Filter.EventuallyEq.fderiv_eq (f := fun _ => (0 : ℝ)) ((a4Impl.fderiv (𝕜 := ℝ)).mono fun t ht => by simp [ht])]
       simp
-    rw [relativeInequalityAtDet, ackBound_2, ackBound_2, add_zero])
+    rw [laplacian, ackBound_2, ackBound_2, add_zero])
   rw [fderivEqMatrix l' fun i j => (a2 i j 0 rfl).differentiableAt, hl', mulVec_mulVec, hC, ← mulVec_mulVec]
   exact hl _ (boundedDegreeRename_2 _)
 

@@ -124,7 +124,7 @@ theorem subFinrank (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalH
   obtain ⟨m, ch, V₀, V, φ, Y, L, t, v0, c, sub⟩ := insertLeSpan a y h
   refine ⟨m, ch, V₀, V, φ, Y, t, fun z u => (c z u).2, fun l n => ?_⟩
   obtain ⟨U, -, u⟩ := sub _ n.1
-  obtain ⟨n', e', -⟩ := (a.l.extInProof_12 g r _ _ n.1).2.2.2.1 _ (nonnegativeInProof_2 a h.1)
+  obtain ⟨n', e', -⟩ := (a.l.extInProof_12 g r _ _ n.1).2.2.2.1 _ (subSubmoduleCondition_blockKernel a h.1)
   obtain ⟨U', r', u'⟩ := sub _ n'
   obtain ⟨f1, f2, f3Impl⟩ := filterEqY a d n
   have s := fun U n => (y.addBound_3 B.E U (B.filterInProof_4 x) n).2.2.2.2.2
@@ -141,7 +141,7 @@ theorem subFinrank (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalH
       exact ⟨(u' z m).1 (e'.ge ⟨((e z m).1 k.1).1, submoduleSubmoduleMembership_6 a h.1 m.1 (B.singleIdentity_6.2.2.2.2.1.injOn m.1.2 h.1.2 i)⟩),
         (c z m).2.1.trans (j ▸ valueEqZero_208)⟩
     · obtain ⟨i, i'⟩ := e'.le ((u' z m).2 k.1)
-      have j := ((minpolyIdentityIdentity_2 (B := B) a d (nonnegativeInProof_2 a h.1)).2.2 _ i').2
+      have j := ((minpolyIdentityIdentity_2 (B := B) a d (subSubmoduleCondition_blockKernel a h.1)).2.2 _ i').2
       rw [inrGtEqMatrix, nonnegativeIdentity_2, le_bot_iff.1 (factorialBoundBound a), LieSubalgebra.bot_toSubmodule, Submodule.comap_bot, LinearMap.ker_eq_bot.2 B.singleIdentity_6.1, xEqZero_3,
         Submodule.mem_bot, sub_eq_zero] at j
       have j' : B.filterInProof_4 z = B.filterInProof_4 x := congrArg₂ _ j (injOnInProof y.ch y.aut h.2 m.2 h.2 (((c z m).2.1.symm.trans k.2).trans valueEqZero_208.symm))

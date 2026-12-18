@@ -55,8 +55,8 @@ theorem leAntisymmMatrixEq (hG : 0 < G) {t t' u u' : mvPolynomialMatrix A} (ht :
 theorem leAntisymmEq (hG : 0 < G) {b b' : κ → mvPolynomialMatrix A} {a a' : ι → mvPolynomialMatrix A}
     (hb : ∀ k, (b k).Eqv (b' k)) (ha : ∀ i, (a i).Eqv (a' i)) (m : Matrix κ ι ℚ) :
     (adjoinIdentity s b a m).ex F G = (adjoinIdentity s b' a' m).ex F G :=
-  le_antisymm ((matrixComapSubmodule (fun k => (hb k).1) (fun i => (ha i).1) m).sumLeCard F hG)
-    ((matrixComapSubmodule (fun k => (hb k).2) (fun i => (ha i).2) m).sumLeCard F hG)
+  le_antisymm ((zXCondition_adjoinIdentity (fun k => (hb k).1) (fun i => (ha i).1) m).sumLeCard F hG)
+    ((zXCondition_adjoinIdentity (fun k => (hb k).2) (fun i => (ha i).2) m).sumLeCard F hG)
 
 theorem transposeIdentityMatrixEq (hm : ExpMulCondition F F') (t u : mvPolynomialMatrix A) :
     (evalEqZero s t u.matrixGeneralLinearGroup).ex F G = (evalEqZero s u t.matrixGeneralLinearGroup).ex F' G := by

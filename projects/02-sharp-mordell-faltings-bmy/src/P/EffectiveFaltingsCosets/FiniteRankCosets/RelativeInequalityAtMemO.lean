@@ -22,7 +22,7 @@ theorem ofMulIdentity {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j,
   let I : Fin (r + 1) → Ideal (MvPolynomial (Fin (r + 1)) k) := fun b => Ideal.span (insert (X b - 1) (Set.range ρ))
   have hU : ∀ b, ∃ U : T.Pt (MvPolynomial (Fin (r + 1)) k ⧸ I b),
       T.HasChartCoords U b fun l => Ideal.Quotient.mkₐ k (I b) (X l) := fun b => by
-    refine T.existsRelativeInequalityAt (hT b) ?_ fun i => ?_
+    refine T.exists_hasChartCoords (hT b) ?_ fun i => ?_
     · rw [← map_one (Ideal.Quotient.mkₐ k (I b)), Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq]
       exact Ideal.subset_span (Set.mem_insert _ _)
     · have h := DFunLike.congr_fun (aeval_unique (Ideal.Quotient.mkₐ k (I b))) (ρ i)
@@ -40,7 +40,7 @@ theorem ofMulIdentity {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j,
     obtain ⟨n, c, g, hcg⟩ := Submodule.mem_span_set'.mp h1
     exact ⟨n, c, fun i => g i, by simpa [smul_eq_mul] using hcg, fun i => hQ _ (g i).2⟩
   choose n c g hcg Q hQ using hfin
-  choose F hF using fun b i => relativeInequalityAtMemO T' (φ _ (Q b i))
+  choose F hF using fun b i => exists_finset_hasChartCoords_mem T' (φ _ (Q b i))
   choose a ha using fun b i (w : Localization.Away (g b i)) => mvPolynomialIdentity_29 (g b i) w
   choose T₀ hT₀ using fun b => existsValuationSubringAlgebraMap_4 (Ideal.Quotient.mkₐ k (I b))
     (Ideal.Quotient.mkₐ_surjective k (I b))
@@ -48,7 +48,7 @@ theorem ofMulIdentity {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j,
   refine ⟨Finset.univ.biUnion T₀, fun L _ _ O hO P => ?_⟩
   obtain ⟨j, x, hx⟩ := T.cover (E.proj P)
   obtain ⟨b, -, hb⟩ := Finset.exists_max_image Finset.univ (fun l => O.valuation (x l)) Finset.univ_nonempty
-  have hxj : x j = 1 := (T.relativeInequalityAtIff hx).1
+  have hxj : x j = 1 := (T.eq_one_and_aeval_eq_zero hx).1
   have hxb : x b ≠ 0 := by
     intro h0
     have h1 := hb j (Finset.mem_univ _)
@@ -63,8 +63,8 @@ theorem ofMulIdentity {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j,
       _ = 1 := mul_inv_cancel₀ ((map_ne_zero _).2 hxb)
   have hkerImpl : I b ≤ RingHom.ker (aeval x') := Ideal.span_le.2 fun q hq => by
     rcases hq with rfl | ⟨i, rfl⟩
-    · rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, aeval_X, map_one, (T.relativeInequalityAtIff hx').1, sub_self]
-    · exact RingHom.mem_ker.2 ((T.relativeInequalityAtIff hx').2 i)
+    · rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, aeval_X, map_one, (T.eq_one_and_aeval_eq_zero hx').1, sub_self]
+    · exact RingHom.mem_ker.2 ((T.eq_one_and_aeval_eq_zero hx').2 i)
   let ψ : (MvPolynomial (Fin (r + 1)) k ⧸ I b) →ₐ[k] L := Ideal.Quotient.liftₐ (I b) (aeval x') fun q hq => hkerImpl hq
   have hψ : ∀ l, ψ (Ideal.Quotient.mkₐ k (I b) (X l)) = x' l := fun l => by
     change aeval x' (X l) = x' l
@@ -85,7 +85,7 @@ theorem ofMulIdentity {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j,
   obtain ⟨j', z, hj', hz, hzO⟩ := hF b i L O ψ' fun w hw =>
     ha b i w L O ψ'.toRingHom (by simpa [hcomp] using haO i w hw) (by simpa [hcomp] using wittVector_120)
   have h2 : T.HasChartCoords (T.map ψ (U b)) b x' := by
-    have h := T.relativeInequalityAtIff_2 ψ (hU b)
+    have h := T.hasChartCoords_map ψ (hU b)
     simp only [hψ] at h
     exact h
   have hproj : E.proj (E.map ψ' (Q b i)) = E.proj P := by
@@ -97,7 +97,7 @@ theorem ofMulIdentity {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j,
   rw [ofMul_toMul, hu]
   abel
 
-theorem relativeInequalityAtMemO_2 {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : ℕ} (E : GroupMapIdProjData T t) {r' : ℕ} {ι' : Type}
+theorem exists_finset_hasChartCoords_mem_of_units {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : ℕ} (E : GroupMapIdProjData T t) {r' : ℕ} {ι' : Type}
     {ρ' : ι' → MvPolynomial (Fin (r' + 1)) k} (T' : MvPolynomialGroupMapIdDualNumberData ρ')
     (φ : ∀ (R : Type) [CommRing R] [Algebra k R], E.Pt R ≃+ T'.Pt R)
     (hφ : ∀ (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] (f : R →ₐ[k] S) (P : E.Pt R),
@@ -110,7 +110,7 @@ theorem relativeInequalityAtMemO_2 {T : MvPolynomialGroupMapIdDualNumberData ρ}
       (X i)) := fun i =>
     isUnit_of_dvd_unit (map_dvd _ (Finset.dvd_prod_of_mem _ (Finset.mem_univ i)))
       (IsLocalization.Away.algebraMap_isUnit _)
-  obtain ⟨F, hF⟩ := relativeInequalityAtMemO T' (φ _ (E.submoduleLeSum (.ofMul fun i => (hunit i).unit)))
+  obtain ⟨F, hF⟩ := exists_finset_hasChartCoords_mem T' (φ _ (E.submoduleLeSum (.ofMul fun i => (hunit i).unit)))
   choose a ha using fun w : Localization.Away (∏ i, X i : MvPolynomial (Fin t) k) => mvPolynomialIdentity_29 (∏ i, X i : MvPolynomial (Fin t) k) w
   obtain ⟨T₀, hT₀⟩ := existsValuationSubringAlgebraMap_4 (AlgHom.id k (MvPolynomial (Fin t) k)) Function.surjective_id
     (F.image a)

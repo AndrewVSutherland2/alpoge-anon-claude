@@ -181,7 +181,7 @@ theorem hlengthValuationCondition : PointConditionGCondition := by
   have aclInProof : g * gVImpl ^ gVImpl ≤ G^[8] g := hG.mulLeMax (hG.up (hG.bLePow 7 g) le_rfl) phiInProof_2
   have reindexFromBlocks : d ≤ G^[9] g := hdle.trans (hG.mulLeMax (hG.bLePow 8 g) aclInProof)
   have hMulEqMulLeMul_2 : p ^ d ≤ G^[10] g := hG.derivIdealSheafIterate_pow_le (hG.up (resInProof_17.trans b2Impl) (by norm_num)) reindexFromBlocks
-  have artinLSeriesFilter_4 : G (g + p ^ d) ≤ G^[12] g := hG.powBoundInProof_4 (hG.add_memInProof (hG.bLePow 10 g) hMulEqMulLeMul_2)
+  have argumentInProof_173 : G (g + p ^ d) ≤ G^[12] g := hG.powBoundInProof_4 (hG.add_memInProof (hG.bLePow 10 g) hMulEqMulLeMul_2)
   have valueEqZero_94 : p ^ valuationCondition_94.toFinset.card ≤ G^[11] g := by
     have h1 : 1 ≤ G^[9] g := by have := hG.addLeMax 9 g; omega
     exact (Nat.pow_le_pow_right hp.pos hKle).trans
@@ -193,8 +193,8 @@ theorem hlengthValuationCondition : PointConditionGCondition := by
         ?_, ?_⟩
   · exact PointConditionGCondition.polynomialCondition_11 hMonoInProof_14 (mul_ne_zero hn
       (pow_ne_zero _ hp.ne_zero))
-  · exact PointConditionGCondition.polynomialNatDegreeSmulLe hMonoInProof_13 (hL.le artinLSeriesFilter_4 (by norm_num)) (hL.le
-      (hG.mulLeMax matrixInProof_154 artinLSeriesFilter_4) (by norm_num))
+  · exact PointConditionGCondition.polynomialNatDegreeSmulLe hMonoInProof_13 (hL.le argumentInProof_173 (by norm_num)) (hL.le
+      (hG.mulLeMax matrixInProof_154 argumentInProof_173) (by norm_num))
   · intro x w m hxw hgen hm hfix τ hFixingSubgroupEqIntermediateField hCls_4
     have hx : x ∈ A := ⟨w, hxw, hgen, m, hm, hfix⟩
     have hMemUnionLeftIdentity_12 : ∀ t ∈ Ψ.V, τ t = t := fun t ht => hCls_4 t (Finset.mem_union_left _

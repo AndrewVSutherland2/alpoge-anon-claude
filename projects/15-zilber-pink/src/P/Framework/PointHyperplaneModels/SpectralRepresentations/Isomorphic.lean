@@ -29,7 +29,7 @@ theorem powBoundInProof_462 (hq : 1 < q) (hμ : 0 < μ) {m n : ℤ} (h : m < n) 
   have h1 : q ^ (m + 1) ≤ q ^ n := zpow_le_zpow_right₀ hq.le (by omega)
   rw [zpow_add_one₀ (by linarith)] at h1
   nlinarith
-theorem isomorphicImpl (hq : 1 < q) (hμ : 0 < μ) {m n : ℤ} (hm : t ≤ μ * q ^ m ∧ μ * q ^ m < q * t)
+theorem zpow_exponent_unique (hq : 1 < q) (hμ : 0 < μ) {m n : ℤ} (hm : t ≤ μ * q ^ m ∧ μ * q ^ m < q * t)
     (hn : t ≤ μ * q ^ n ∧ μ * q ^ n < q * t) : m = n := by
   have hq0Impl : 0 < q := by linarith
   rcases lt_trichotomy m n with h | h | h

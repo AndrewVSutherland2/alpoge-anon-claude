@@ -97,15 +97,15 @@ theorem inj (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W) {φ : L}
     rw [e.map_eq_zero_iff.1 this, map_zero]
   have hRootIdentity := (map_ne_zero (algebraMap K L)).2 a0
   have lt := (valuationIff_19 V.above a).1 (ha ▸ ht)
-  have artinLSeriesCutOutInWeight_3 := (W.valuation_le_one_iff a).1 lt.le
+  have argumentInProof_172 := (W.valuation_le_one_iff a).1 lt.le
   have : algebraMap K L a⁻¹ * e t ∈ gen W.toSubring s := hs.ge <| (cl _).2
     ⟨mul_mem (genLeSubring (algebraMapMemGen trivial)) ((cl _).1 (hs.le (e t).2)).1, fun V' m => by
       rw [show V' = V by simpa [hV] using m]
       exact (V.V.valuation_le_one_iff _).1 (by rw [map_mul, ha, ← map_mul, map_inv₀, inv_mul_cancel₀ hRootIdentity, map_one])⟩
   obtain ⟨t', ht'⟩ := e.surjective ⟨_, this⟩
-  have : t = (⟨a, artinLSeriesCutOutInWeight_3⟩ : W.toSubring) ⊗ₜ 1 * t' := e.injective (Subtype.ext (by
+  have : t = (⟨a, argumentInProof_172⟩ : W.toSubring) ⊗ₜ 1 * t' := e.injective (Subtype.ext (by
     rw [map_mul, Subring.coe_mul, he, ht']; simp [hRootIdentity]))
-  have tendstoGtAtTop : r ⟨a, artinLSeriesCutOutInWeight_3⟩ = 0 := i.injective (by rw [hi, map_zero, V.aevalAevalEqZero ((V.above a).2 artinLSeriesCutOutInWeight_3), ← ha]; exact ht)
+  have tendstoGtAtTop : r ⟨a, argumentInProof_172⟩ = 0 := i.injective (by rw [hi, map_zero, V.aevalAevalEqZero ((V.above a).2 argumentInProof_172), ← ha]; exact ht)
   rw [this, map_mul, Algebra.TensorProduct.map_tmul, tendstoGtAtTop, zero_tmul, zero_mul]
 
 end BivariateMapAddLtTheory
@@ -154,7 +154,7 @@ theorem finCardBound (h : AckGtProjectiveData) : CharZeroAlgebraicClosureConditi
       rw [residueSubtypeEqPolynomialIdentity]
       exact (((hb' ⟨V, P⟩).2 _).2.1.1 (hUBound b P l (linearIndependentInProof_56 b y.2))).2
     · obtain ⟨β, hβ, e⟩ := g'.cover b
-      obtain ⟨y, m, rfl⟩ := subEqSubmoduleSystem V h hW (rangeIff_2 b) _ (ch b) β (fun c => can b ▸ hβ c) e m₀
+      obtain ⟨y, m, rfl⟩ := exists_integralClosure_lift V h hW (rangeIff_2 b) _ (ch b) β (fun c => can b ▸ hβ c) e m₀
       have : Δ.ring W.toSubring b ≤ ((gen (⊤ : Subring (ResidueField W)) (Set.range (residueSubtype V (le b)))).comap
           (residue V.V)).map V.V.subtype := genBound.2 ⟨fun a m => ⟨V.mvPolynomialIdentity_12 ⟨a, m⟩,
             algebraMapMemGen (a := residue W ⟨a, m⟩) trivial, rfl⟩, fun y m =>

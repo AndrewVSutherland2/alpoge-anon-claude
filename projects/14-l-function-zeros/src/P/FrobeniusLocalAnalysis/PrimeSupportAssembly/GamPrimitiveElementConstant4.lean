@@ -8,7 +8,7 @@ public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.AevalIdentity
 public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.HfH
 public import P.GaloisReductionEstimates.UniformModularVariables.ToNNRealBound
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IndicatorOfNotMemIfNeg
-public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubmoduleEqvEqZero
+public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IsUniformLocalLeft
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubalgebraBound5
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubmoduleMemSubring
 
@@ -76,7 +76,7 @@ theorem gamPrimitiveElementConstant_4 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeE
   have hSubalgebraIdentity_50 : (R.L' p).MatrixPosCardBitsData subalgebraInProof.sc.n ((R.L' p).idealInclusion ((R.L' p).flat subalgebraInProof.a₀ (R.S (.inl ν)))) subalgebraInProof.q :=
     ⟨subalgebraInProof.sc.nBound, hnn, hZModDistinct, LocalResolutionData.IsGaloisNeZeroTheory_2.subringIdealInclusion (R.L' p) hfleImpl, hAdm⟩
   have hTopIdentity_3 : (subalgebraInProof.q : ℝ) * (R.L' p).Υ ≤ Real.exp ((R.L' p).Z ^ 2) := (elimInProof_182 p).2.2.2
-  have hX : IsUniformLocal (X (.inl ν)) := R.artinLSeries_28 hJU _
+  have hX : IsUniformLocal (X (.inl ν)) := R.isUniformLocal_left hJU _
   have hF := hAevalEqDerivation (R.L' p) hLocalResolutionDataIdentity_2 subalgebraInProof.sc.n R.r' subalgebraInProof.q ((R.L' p).flat subalgebraInProof.a₀ (R.S (.inl ν))) subalgebraInProof.spanInsert_2 (X (.inl ν))
     subalgebraInProof.sc.nBound hnr realInProof_42 hfleImpl topInProof_65 hlowImpl hSubalgebraIdentity_35 hSubalgebraIdentity_50 (hSubalgebraLeTrans p hp) hTopIdentity_3 hX
   have htA : subalgebraInProof.spanInsert_2 ≤ ((R.L' p).A : ℝ) := hSubalgebraIdentity_35.trans (Real.le_coe_toNNReal _)

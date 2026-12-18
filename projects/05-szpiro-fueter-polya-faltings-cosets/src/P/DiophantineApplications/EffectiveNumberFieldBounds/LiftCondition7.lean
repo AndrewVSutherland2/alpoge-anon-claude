@@ -29,7 +29,7 @@ private theorem natDegreeEqOne {K : Type} [Field K] {A B : K[X]} {g : ℕ}
     have h₀ := congr_arg (coeff · 0) huv
     simp only [coeff_add, coeff_mul_C, coeff_one_zero] at h₀
     rw [← C_mul, ← C_mul, ← C_add, h₀, C_1]
-  · obtain ⟨u, v, huv, hu, hvImpl⟩ := Corollaries.HeightOneSpectrumIsDedekindDomainTheory.natDegreeLeMaxLeft K A B _ h hn rfl
+  · obtain ⟨u, v, huv, hu, hvImpl⟩ := Corollaries.RationalDistanceHeights.natDegreeLeMaxLeft K A B _ h hn rfl
     exact ⟨u, v, hu.trans (by omega), hvImpl.trans (by omega), huv⟩
 
 theorem liftCondition_138 : LiftCondition_198 := by

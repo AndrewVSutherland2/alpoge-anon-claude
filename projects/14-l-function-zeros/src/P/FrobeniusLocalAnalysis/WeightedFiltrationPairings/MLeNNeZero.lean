@@ -68,9 +68,9 @@ variable {E} (F : E.NeZeroSubmoduleExpIdentityMLeNData)
 
 def V : (L ≃ₐ[ℚ] L) × ℕ := E.logInProof_8 (F.τ, F.i)
 
-def y : MeasurableBddAboveCarrier L := E.idealInclusion (artinLSeriesLocalResolutionData F.τ F.i F.f)
+def y : MeasurableBddAboveCarrier L := E.idealInclusion (singleAt F.τ F.i F.f)
 
-def s : MeasurableBddAboveCarrier L := E.idealInclusion (artinLSeriesLocalResolutionData F.τ F.i F.f + artinLSeriesLocalResolutionData F.V.1 F.V.2 F.r)
+def s : MeasurableBddAboveCarrier L := E.idealInclusion (singleAt F.τ F.i F.f + singleAt F.V.1 F.V.2 F.r)
 
 def polynomialMvPolynomial : MeasurableBddAboveCarrier L := E.coneAckMembershipNe (E.toNNRealInProof_13 F.σ F.r F.V)
 

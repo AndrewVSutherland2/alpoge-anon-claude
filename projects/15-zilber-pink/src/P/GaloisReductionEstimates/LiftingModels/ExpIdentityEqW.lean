@@ -109,7 +109,7 @@ theorem expIdentityEqW (hH : NeZeroMeasurableConditionCondition L) : ∃ c₂ : 
   have dA := mv (Function.update N α₀ N₁) N hA1 hN hS1 hS0 hoff T1 Ls
     (fun α h => (difNegCastHeq Ls α₀ X₁ h).symm) (N α₀ / K.Γ ^ 2) AevalMatrixCondition hUpdate_10 (by rw [Function.update_self]; exact hUpdate_6)
     hUpdate_4 hBaseChangeIdentity_2 _ hIsUnitEqMapNeZeroIff hls hZModIdentity_18
-  obtain ⟨π, hAlgebraicNumbersEqIntermediate, hWfDvdMonoidExistsIrreducibleFactor, hAlgebraMapShort⟩ := subEqSubmoduleSystem_2 w.toSubmoduleMaskElimMaskData w.algebraMapInProof_5.short w.algebraMapInProof_5.hM0Pos w.algebraMapInProof_5.hAlgebraMapBound_2 p
+  obtain ⟨π, hAlgebraicNumbersEqIntermediate, hWfDvdMonoidExistsIrreducibleFactor, hAlgebraMapShort⟩ := exists_house_le_span_pow_eq w.toSubmoduleMaskElimMaskData w.algebraMapInProof_5.short w.algebraMapInProof_5.hM0Pos w.algebraMapInProof_5.hAlgebraMapBound_2 p
     (by simpa [quantitativeInProof] using K.hAlgebraMapStrictBound_2)
   have hπ' : Ideal.span {π, ((K.Γ ^ 2 : ℕ) : 𝓞 L)} = RingHom.ker p.1.ι := by
     obtain ⟨k, hk⟩ := K.hPowIdentity_2

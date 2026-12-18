@@ -39,12 +39,12 @@ theorem cartanMatrixPosDef : (0 : ℝ) < E.A := by
 
 theorem mLeNUnfold : E.MatrixPosCardBitsData F.m F.y F.q :=
   ⟨F.hOneLeM, F.m_le_n, F.realInProof_10, IsGaloisNeZeroTheory_2.subringIdealInclusion E (fun τ j => by
-    unfold artinLSeriesLocalResolutionData; split_ifs <;> [exact F.valuationLeOne_2.trans F.r_le; exact Nat.zero_le _]), F.adm⟩
+    unfold singleAt; split_ifs <;> [exact F.valuationLeOne_2.trans F.r_le; exact Nat.zero_le _]), F.adm⟩
 
 theorem mLeNAddApply : E.MatrixPosCardBitsData F.m F.s F.q :=
   ⟨F.hOneLeM, F.m_le_n, F.realInProof_10, IsGaloisNeZeroTheory_2.subringIdealInclusion E (fun τ j => by
     have h := F.oneLeDivIffMulPosLt
-    simp only [artinLSeriesLocalResolutionData, Pi.add_apply]
+    simp only [singleAt, Pi.add_apply]
     split_ifs with h1 h2 h2
     · exact absurd (h1.2.symm.trans h2.2) (by omega)
     · simpa using F.valuationLeOne_2.trans F.r_le
@@ -102,7 +102,7 @@ theorem oneBoundSide : E.NumberFieldCloseLogHeightSetupData F.m 0 F.q₁ := by
     set U : ℝ := (E.Υ : ℝ)
     rcases le_or_gt (u * U ^ 2) 1 with h1 | h1
     · nlinarith [pow_le_pow_left₀ zero_le_one hUInclusion 3]
-    · rcases Nat.eq_or_lt_of_le hU with extInProof | hU2Impl
+    · rcases Nat.eq_or_lt_of_le hU with extInProof | fderiv_inv_and_det
       · have hq : F.q₁ = F.q := by rw [F.q₁_eq, ← extInProof, Nat.div_one]
         have : U = 1 := by simp [U, ← extInProof]
         rw [hq, this]; rw [this] at h4; simpa using h4

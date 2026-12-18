@@ -38,7 +38,7 @@ private theorem natDegreeEqOne {A B : F[X]} {n : ℕ} (hA : A.natDegree ≤ n)
     have h₀ := congr_arg (coeff · 0) huv
     simp only [Polynomial.coeff_add, Polynomial.coeff_mul_C, Polynomial.coeff_one_zero] at h₀
     rw [← Polynomial.C_mul, ← Polynomial.C_mul, ← Polynomial.C_add, h₀, Polynomial.C_1]
-  · obtain ⟨u, v, huv, hu, hvImpl⟩ := Corollaries.HeightOneSpectrumIsDedekindDomainTheory.natDegreeLeMaxLeft F A B _ h hn rfl
+  · obtain ⟨u, v, huv, hu, hvImpl⟩ := Corollaries.RationalDistanceHeights.natDegreeLeMaxLeft F A B _ h hn rfl
     have := max_le hA hB
     exact ⟨u, v, hu.trans (by omega), hvImpl.trans (by omega), huv⟩
 

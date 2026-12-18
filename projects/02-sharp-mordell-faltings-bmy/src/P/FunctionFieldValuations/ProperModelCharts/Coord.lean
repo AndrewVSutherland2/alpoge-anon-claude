@@ -14,7 +14,7 @@ theorem valueNeZero_17 (h : Δ.ValuationCondition R Q d k) (b : Bool) : Δ.u b �
   obtain ⟨c, hc, -⟩ := Finset.exists_ne_zero_of_sum_ne_zero (hβ ▸ one_ne_zero)
   exact fun e => (h.chartImpl b c hc).2.2.2.2.1 (by rw [e, zero_div])
 
-theorem submoduleSystemMembership {y : L} (hy : OfEquivEquivCondition R Δ.e y) (b : Bool) : y / Δ.u b ∈ Δ.ring R b := by
+theorem div_mem_ring {y : L} (hy : OfEquivEquivCondition R Δ.e y) (b : Bool) : y / Δ.u b ∈ Δ.ring R b := by
   obtain ⟨a, ha, rfl⟩ := hy
   rw [Finset.sum_div]
   refine sum_mem fun i _ => ?_
@@ -102,7 +102,7 @@ theorem coordIdentity_19 [CharZero K] {j : Fin A.n} (hj : j ∈ A.J) (b : Bool) 
       · exact g1 _
       · exact g2 _
     have hi : A.ρ i / A.ρ j ∈ natDegreeLtDerivative A.ρ j := Subring.subset_closure (.inr ⟨i, rfl⟩)
-    have := mul_mem (algebraMapMemGen hi) (submoduleSystemMembership g b)
+    have := mul_mem (algebraMapMemGen hi) (div_mem_ring g b)
     convert SetLike.mem_coe.2 this using 1
     simp only [coordImpl, hj, hj', ite_true, map_mul, map_div₀, Algebra.smul_def, Sum.elim_inr]
     field_simp

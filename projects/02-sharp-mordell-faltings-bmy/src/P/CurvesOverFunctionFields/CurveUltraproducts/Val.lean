@@ -5,7 +5,7 @@ import P.CurvesOverFunctionFields.CurveUltraproducts.UnfoldIndep
 import P.CurvesOverFunctionFields.CurveUltraproducts.ValuationSubring
 import P.CurvesOverFunctionFields.CurveUltraproducts.SubfieldToSubfield
 import P.CurvesOverFunctionFields.CurveUltraproducts.MapRangeMax
-import P.CurvesOverFunctionFields.CurveUltraproducts.RootSharpMordellConjecture2
+import P.CurvesOverFunctionFields.CurveUltraproducts.ExistsUniquePlaceLift
 import P.CurvesOverFunctionFields.CurveUltraproducts.HSingHcoverAdm
 import P.CurvesOverFunctionFields.CurveUltraproducts.IsDivisorialValuationCondition
 import P.CurvesOverFunctionFields.CurveUltraproducts.FilterUpwardsOrd
@@ -15,7 +15,7 @@ import P.CurvesOverFunctionFields.CurveUltraproducts.Injective
 import P.CurvesOverFunctionFields.CurveUltraproducts.OneLeValuation
 import P.CurvesOverFunctionFields.CurveUltraproducts.HbasisInrConst
 import P.CurvesOverFunctionFields.CurveUltraproducts.IdealMvPolynomial
-import P.CurvesOverFunctionFields.CurveUltraproducts.RootSharpMordellConjecture
+import P.CurvesOverFunctionFields.CurveUltraproducts.ExistsOfUltraproducts
 import P.CurvesOverFunctionFields.CurveUltraproducts.ToAlgebraAlgebraMap
 
 namespace Arithmetic.Parshin.UnivFilterCondition

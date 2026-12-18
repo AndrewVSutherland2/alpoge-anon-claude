@@ -82,7 +82,7 @@ private theorem existsNhdsWithinIoi_2 {K M : Type} [Field K] [NumberField K] [Fi
   obtain ⟨C, hC⟩ := existsNhdsWithinIoi (K := K) (F := IntermediateField.fixedField D) hm
   have hsetImpl : {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K) |
       IsCoprime v.asIdeal m ∧ valuationBound_3 K M v.asIdeal ∈ D} =
-      AlgebraMapCondition_5.isDedekindDomainHeightOneSpectrum_2 K (IntermediateField.fixedField D) m := by
+      AlgebraMapCondition_5.relNormPrimes K (IntermediateField.fixedField D) m := by
     ext v
     constructor
     · rintro ⟨h1, h2⟩
@@ -98,10 +98,10 @@ private theorem existsNhdsWithinIoi_2 {K M : Type} [Field K] [NumberField K] [Fi
   refine ⟨(Nat.card D : ℝ) * C, hC.mono fun s hs => ?_⟩
   rw [hsetImpl, ← hdegImpl]
   have : (Module.finrank K (IntermediateField.fixedField D) : ℝ) * (Nat.card D : ℝ) *
-        (AlgebraMapCondition_5.isDedekindDomainHeightOneSpectrum_2 K (IntermediateField.fixedField D) m).primeIdealZetaSum s -
+        (AlgebraMapCondition_5.relNormPrimes K (IntermediateField.fixedField D) m).primeIdealZetaSum s -
       (Nat.card D : ℝ) * Real.log (1 / (s - 1)) =
       (Nat.card D : ℝ) * ((Module.finrank K (IntermediateField.fixedField D) : ℝ) *
-        (AlgebraMapCondition_5.isDedekindDomainHeightOneSpectrum_2 K (IntermediateField.fixedField D) m).primeIdealZetaSum s -
+        (AlgebraMapCondition_5.relNormPrimes K (IntermediateField.fixedField D) m).primeIdealZetaSum s -
         Real.log (1 / (s - 1))) := by ring
   rw [this, abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
   exact mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg _)

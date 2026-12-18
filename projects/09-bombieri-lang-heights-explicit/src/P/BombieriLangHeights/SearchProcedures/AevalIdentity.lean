@@ -6,7 +6,7 @@ namespace Arithmetic.SearchHeights.GetDCondition_3
 
 open MvPolynomial V.SchemeSetting
 
-theorem subEqSubmoduleSystem_3 {ι κ K : Type} [Fintype ι] [Field K] [CharZero K] (y : κ → K) (v : ι → K) {z : K}
+theorem exists_succ_mul_eq_sum_aeval {ι κ K : Type} [Fintype ι] [Field K] [CharZero K] (y : κ → K) (v : ι → K) {z : K}
     (hz : z ∈ Submodule.span (Algebra.adjoin ℚ (Set.range y)) (Set.range v)) :
     ∃ (e : ℕ) (P : ι → MvPolynomial κ ℤ), ((e : K) + 1) * z = ∑ i, aeval y (P i) * v i := by
   classical

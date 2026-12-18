@@ -27,7 +27,7 @@ theorem residueIdentityBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditio
   have hX : IsUniformLocal F.X := ArithmeticProofFramework.ResidueGeometry.ExportDependsOnTheory.submoduleSubmoduleHA (E' := fun ω k => F.elimInProof_4 k ω) F.valuationIdentity_2
   have hy : lamInProof E.w E.sc E.matrixInProof_11 E.B F.m F.y :=
     ⟨F.hOneLeM, F.m_le_n, E.g, E.logBound, E.hMulLeB, IsGaloisNeZeroTheory_2.subringIdealInclusion (E := E) fun τ j' => by
-      unfold artinLSeriesLocalResolutionData
+      unfold singleAt
       split_ifs
       exacts [F.valuationLeOne_2.trans F.r_le, Nat.zero_le _]⟩
   have hz : lamInProof E.w E.sc E.matrixInProof_11 E.B F.m F.residueIdentity :=

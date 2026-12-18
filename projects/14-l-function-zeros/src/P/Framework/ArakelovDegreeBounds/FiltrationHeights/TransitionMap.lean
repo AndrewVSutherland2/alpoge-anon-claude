@@ -48,7 +48,7 @@ theorem subGt_2 (Y Z : J → M.Sub ι) : detEqFromCols (fun j => Y j ⊓ Z j) = 
   simp only [detEqFromCols, Sub.subIdentity_8, Sub.comapIdentity_3]
 
 theorem leAntisymmSupLeGt (Y Z : J → M.Sub ι) : detEqFromCols (fun j => Y j ⊔ Z j) = detEqFromCols Y ⊔ detEqFromCols Z := by
-  simp only [subIdentity_151, Sub.subIdentity_10, Sub.subDirectSumSubmodules]
+  simp only [subIdentity_151, Sub.subIdentity_10, Sub.map_sup]
 
 theorem subIdentity_29 (U : J → M.Sub Unit) : (Sub.pi U).mvPolynomialIffEval ι = detEqFromCols fun j => (U j).pow ι := by
   ext x
@@ -90,7 +90,7 @@ theorem transitionMapBound {X Y : M.Sub (ι × Unit)} (h : X ≤ Y) : transition
 theorem transitionMapIdentity_2 (X Y : M.Sub (ι × Unit)) : transitionMapImpl (X ⊓ Y) = transitionMapImpl X ⊓ transitionMapImpl Y := Sub.comapIdentity_3 _ _ _
 
 theorem transitionMapIdentity_3 (X Y : M.Sub (ι × Unit)) : transitionMapImpl (X ⊔ Y) = transitionMapImpl X ⊔ transitionMapImpl Y := by
-  simp only [transitionMapEqSel, Sub.subDirectSumSubmodules]
+  simp only [transitionMapEqSel, Sub.map_sup]
 
 theorem transitionMapIdentity_5 (U : M.Sub Unit) : transitionMapImpl (U.mvPolynomialIffEval ι) = U.pow ι := by
   ext x

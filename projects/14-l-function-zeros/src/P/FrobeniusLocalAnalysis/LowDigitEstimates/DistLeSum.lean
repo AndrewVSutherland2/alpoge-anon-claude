@@ -3,9 +3,9 @@ module
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IndicatorOfNotMemIfNeg
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.IndicatorBelow
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.DistLePow
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataSubring
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.TopSubmoduleConditionMono
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataIdealInclusion2
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataSubring2
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LogPowPowPos
@@ -136,7 +136,7 @@ theorem matrixGtIdealInclusion (hH : GaloisPrimeEstimates.NeZeroMeasurableCondit
   have flagInProof : ∀ g : MvPolynomialSubringCondition L, (∀ τ j, g τ j ≤ m) → (∀ V, E.univRange g V ≤ r₁) →
       E.NeZeroSubmoduleCondition m r₁ (E.Z ^ k₂)⁻¹ (E.idealInclusion g) := by
     intro g hg hgs
-    have h := hR E (hE.mono (by omega)) m r₁ (artinLSeriesLocalResolutionData_8 g) g hm1 realInProof_34 hmn hr₁ hg
+    have h := hR E (hE.mono (by omega)) m r₁ (indicatorBelow g) g hm1 realInProof_34 hmn hr₁ hg
       (by rw [idealInclusionIdentity_21]; exact IsGaloisNeZeroTheory_2.subringIdealInclusion E hg) (by rw [idealInclusionIdentity_21]; exact fun _ _ _ => le_rfl) hgs
     rwa [idealInclusionIdentity_21] at h
   obtain ⟨elimInProof_4, hXs, hagImpl⟩ := liftInProof_39 E (hE.mono (by omega)) m r₁ q X hr₁ hMinLeLeftIdentity_16 hX
@@ -202,7 +202,7 @@ theorem localResolutionDataMatrix_3 (hH : GaloisPrimeEstimates.NeZeroMeasurableC
   have flagInProof : ∀ g : MvPolynomialSubringCondition L, (∀ τ j, g τ j ≤ m) → (∀ V, E.univRange g V ≤ r₁) →
       ∀ b : MeasurableBddAboveCarrier L, MeasurableBddAboveCarrier.subringInProof_3 E.g m b → (∀ τ j μ', b τ j μ' ≤ E.idealInclusion g τ j μ') → E.NeZeroSubmoduleCondition m r₁ (E.Z ^ k₂)⁻¹ b := by
     intro g hg hgs b hb hbg
-    have h := hR E (hE.mono (by omega)) m r₁ (artinLSeriesLocalResolutionData_8 g) g hm1 realInProof_34 hmn hr₁ hg
+    have h := hR E (hE.mono (by omega)) m r₁ (indicatorBelow g) g hm1 realInProof_34 hmn hr₁ hg
       (by rw [idealInclusionIdentity_21]; exact IsGaloisNeZeroTheory_2.subringIdealInclusion E hg) (by rw [idealInclusionIdentity_21]; exact fun _ _ _ => le_rfl) hgs
     rw [idealInclusionIdentity_21] at h
     exact hLe E (hE.mono (by omega)) m r₁ b (E.idealInclusion g) hm1 realInProof_34 hmn hb (IsGaloisNeZeroTheory_2.subringIdealInclusion E hg) hr₁ hbg h

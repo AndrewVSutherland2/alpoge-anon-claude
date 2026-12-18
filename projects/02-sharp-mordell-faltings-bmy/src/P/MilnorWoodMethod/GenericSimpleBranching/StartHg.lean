@@ -38,7 +38,7 @@ theorem hCHg : ArithmeticCondition_152 := by
     have h := ShiftCondition_2.shiftConditionEvalIff cl sc (hy _).1 (hC' s hs.1).2 hI hk hg' (hμ ▸ hvImpl)
     have h₁ : v.evalIff (s ^ (-e)) = y (s ^ N) := by
       rw [zpow_neg, ← hμ]
-      exact ShiftCondition_2.isomorphicImpl cl pf (hy _).1 hk hg' hd h (hyp _)
+      exact ShiftCondition_2.unique cl pf (hy _).1 hk hg' hd h (hyp _)
     refine ⟨h₁, (sc k d _ v (hκ s hs) hk).1.1 ?_⟩
     rw [h₁]
     exact (hy _).2.1.2
@@ -64,6 +64,6 @@ theorem hCHg : ArithmeticCondition_152 := by
   · exact ((hμ (-e)).continuousAt (hO.mem_nhds hs)).comp_of_eq continuousAt_fst rfl
   · refine (separableInProof cl pf hvalImpl hk hg' hd (fun l => (hvImpl s hs l).2) (start s hs _ h₀).2).subset ?_
     exact fun l hl h => hl ⟨hnorm l, (sc k d _ _ (hκ s hs) hk).1.2 h⟩
-  · rw [ShiftCondition_2.isomorphicImpl cl pf hvalImpl hk hg' hd h₁ (hupImpl s hs.1)]
+  · rw [ShiftCondition_2.unique cl pf hvalImpl hk hg' hd h₁ (hupImpl s hs.1)]
 
 end Arithmetic.MilnorWood.PointedCurveAlgebra

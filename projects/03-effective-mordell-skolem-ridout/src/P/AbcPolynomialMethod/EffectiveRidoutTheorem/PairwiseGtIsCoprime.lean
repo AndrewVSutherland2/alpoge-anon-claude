@@ -62,7 +62,7 @@ theorem oneIdentity_452 (hM : MvPolynomialIsHomogeneousCondition_33) (hS : Prime
 
 theorem evalEqZero_54 (hM : MvPolynomialIsHomogeneousCondition_33) (hS : PrimeNatAbsCondition) (hT : MinCondition_2) (hE : MinConditionNatAbsCondition) {d r : ℕ}
     {F : MvPolynomial (Fin 2) ℤ} (hF : F.IsHomogeneous d) (hValueNeZero_50 : optionEquivLeftEqAeval_2 F 1 0 ≠ 0) {x y : ℤ} (hy : 0 < y)
-    (hxy : IsCoprime x y) (hm : optionEquivLeftEqAeval_2 F x y ≠ 0) (hr : 2 ≤ r) (j : ArithmeticRothCarrier_2 (r ^ 2 + 1)) :
+    (hxy : IsCoprime x y) (hm : optionEquivLeftEqAeval_2 F x y ≠ 0) (hr : 2 ≤ r) (j : RadicalSystemRel (r ^ 2 + 1)) :
     eval (elimElimInr r F x y) (mvPolynomialInProof_121 F (r ^ 2 + 1) j) = 0 := by
   obtain ⟨hprodImpl, -⟩ := elimInrEqNatAbs hM hS hF hValueNeZero_50 hy.ne' hxy hm
   obtain ⟨hdvd, -⟩ := hE hT r (optionEquivLeftEqAeval_2 F 1 0) y (optionEquivLeftEqAeval_2 F x y) hr hm
@@ -93,7 +93,7 @@ theorem evalEqZero_54 (hM : MvPolynomialIsHomogeneousCondition_33) (hS : PrimeNa
 theorem bBound_23 (hM : MvPolynomialIsHomogeneousCondition_33) (hS : PrimeNatAbsCondition) (hT : MinCondition_2) (hE : MinConditionNatAbsCondition) {d r : ℕ}
     {F : MvPolynomial (Fin 2) ℤ} (hF : F.IsHomogeneous d) (hValueNeZero_50 : optionEquivLeftEqAeval_2 F 1 0 ≠ 0) {x y : ℤ} (hy : 0 < y)
     (hxy : IsCoprime x y) (hm : optionEquivLeftEqAeval_2 F x y ≠ 0) (hr : 2 ≤ r) {B : ℝ} (hxB : intLogHeight x ≤ B) (hyBImpl : intLogHeight y ≤ B)
-    (hmBImpl : intLogHeight (optionEquivLeftEqAeval_2 F x y) ≤ B) (l : ArithmeticRothCarrier (r ^ 2 + 1)) : intLogHeight (elimElimInr r F x y l) ≤ B := by
+    (hmBImpl : intLogHeight (optionEquivLeftEqAeval_2 F x y) ≤ B) (l : RadicalSystemVar (r ^ 2 + 1)) : intLogHeight (elimElimInr r F x y l) ≤ B := by
   obtain ⟨hprodImpl, -⟩ := elimInrEqNatAbs hM hS hF hValueNeZero_50 hy.ne' hxy hm
   obtain ⟨hdvd, -⟩ := hE hT r (optionEquivLeftEqAeval_2 F 1 0) y (optionEquivLeftEqAeval_2 F x y) hr hm
   have hB0 : 0 ≤ B := le_trans (Real.log_nonneg (le_max_left _ _)) hxB
@@ -120,7 +120,7 @@ theorem bBound_23 (hM : MvPolynomialIsHomogeneousCondition_33) (hS : PrimeNatAbs
 
 theorem evalPosInProof (hM : MvPolynomialIsHomogeneousCondition_33) (hS : PrimeNatAbsCondition) {d r : ℕ} {F : MvPolynomial (Fin 2) ℤ}
     (hF : F.IsHomogeneous d) (hValueNeZero_50 : optionEquivLeftEqAeval_2 F 1 0 ≠ 0) {x y : ℤ} (hx : 0 < x) (hy : 0 < y) (hxy : IsCoprime x y)
-    (hm : optionEquivLeftEqAeval_2 F x y ≠ 0) (j : ℕ) (f : ArithmeticRothCarrier_3 (r ^ 2 + 1)) :
+    (hm : optionEquivLeftEqAeval_2 F x y ≠ 0) (j : ℕ) (f : RadicalSystemFactor (r ^ 2 + 1)) :
     0 < eval (elimElimInr r F x y) (mvPolynomialInProof_185 (r ^ 2 + 1) j f) := by
   obtain ⟨hprodImpl, -⟩ := elimInrEqNatAbs hM hS hF hValueNeZero_50 hy.ne' hxy hm
   have hu0 : 0 < elimInr_12 (optionEquivLeftEqAeval_2 F 1 0) y (optionEquivLeftEqAeval_2 F x y) := Nat.pos_of_ne_zero fun h0 => by
@@ -134,7 +134,7 @@ theorem evalPosInProof (hM : MvPolynomialIsHomogeneousCondition_33) (hS : PrimeN
 
 theorem pairwiseGtIsCoprime (hS : PrimeNatAbsCondition) (hT : MinCondition_2) (hE : MinConditionNatAbsCondition) {r : ℕ}
     {F : MvPolynomial (Fin 2) ℤ} {x y : ℤ} (hxy : IsCoprime x y) (hm : optionEquivLeftEqAeval_2 F x y ≠ 0) (hr : 2 ≤ r) (j : ℕ) :
-    Pairwise fun f f' : ArithmeticRothCarrier_3 (r ^ 2 + 1) =>
+    Pairwise fun f f' : RadicalSystemFactor (r ^ 2 + 1) =>
       IsCoprime (eval (elimElimInr r F x y) (mvPolynomialInProof_185 (r ^ 2 + 1) j f))
         (eval (elimElimInr r F x y) (mvPolynomialInProof_185 (r ^ 2 + 1) j f')) := by
   obtain ⟨-, hEE, hE0⟩ := hE hT r (optionEquivLeftEqAeval_2 F 1 0) y (optionEquivLeftEqAeval_2 F x y) hr hm

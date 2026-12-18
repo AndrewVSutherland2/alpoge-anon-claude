@@ -17,7 +17,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 theorem mvPolynomialMono_2 {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {m : ℕ} {Λ : Type} [Fintype Λ] [DecidableEq Λ]
     {f : Λ → ℤ → ℕ} {e : ℕ → ℕ} {E ρ o ε lo U δ o' ε' U' δ' : ℝ} (ho : o ≤ o') (hε : ε ≤ ε') (hU : U' ≤ U)
-    (hδ : δ ≤ δ') (hL : ArtinLSeriesCondition_4 w sc h η m f e E ρ o ε lo U δ) : ArtinLSeriesCondition_4 w sc h η m f e E ρ o' ε' lo U' δ' := by
+    (hδ : δ ≤ δ') (hL : ExistsApproximant w sc h η m f e E ρ o ε lo U δ) : ExistsApproximant w sc h η m f e E ρ o' ε' lo U' δ' := by
   obtain ⟨S, hS⟩ := hL
   obtain ⟨S', hy⟩ := mvPolynomialInProof_2.mono le_rfl le_rfl ho hε S
   refine ⟨S', ?_⟩

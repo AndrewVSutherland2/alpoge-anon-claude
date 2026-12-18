@@ -24,7 +24,7 @@ structure FieldCharCharZeroMeromorphicAtData : Type 1 where
 
 attribute [instance] FieldCharCharZeroMeromorphicAtData.field FieldCharCharZeroMeromorphicAtData.char
 
-def FieldCharCharZeroMeromorphicAtData.StepSubmoduleSystemCondition (G : FieldCharCharZeroMeromorphicAtData) {R : Type} [CommRing R] (ρ : ℂ → R →+* ℂ) (N : ℕ) (ρ' : R →+* G.K) : Prop :=
+def FieldCharCharZeroMeromorphicAtData.IsGermLiftPow (G : FieldCharCharZeroMeromorphicAtData) {R : Type} [CommRing R] (ρ : ℂ → R →+* ℂ) (N : ℕ) (ρ' : R →+* G.K) : Prop :=
   ∀ a, G.ι (ρ' a) = (fun s => ρ (s ^ N) a : ℂ → ℂ)
 
 def FieldCharCharZeroMeromorphicAtData.ClosedSubMatrixActData (G : FieldCharCharZeroMeromorphicAtData) (N : ℕ) (τ : G.K → G.K) : Prop :=
@@ -41,10 +41,10 @@ def ModelValuationSubringCondition_2 : Prop := Nonempty FieldCharCharZeroMeromor
 def ForAllDataCondition : Prop := ∀ G : FieldCharCharZeroMeromorphicAtData, ArithmeticCondition_4 G.O G.ev ∧ G.O.valuation G.s < 1 ∧
   (∀ a ≠ (0 : G.K), ∃ n : ℤ, G.O.valuation a = G.O.valuation (G.s ^ n : G.Kˣ)) ∧
   (∀ N > 0, ∃ τ : G.K →+* G.K, G.ClosedSubMatrixActData N τ ∧ ∀ a, G.O.valuation (τ a) = G.O.valuation a ^ N) ∧
-  ∀ (R : Type) [CommRing R] (ρ : ℂ → R →+* ℂ), (∀ a, MeromorphicAt (fun s => ρ s a) 0) → ∃ ρ', G.StepSubmoduleSystemCondition ρ 1 ρ'
+  ∀ (R : Type) [CommRing R] (ρ : ℂ → R →+* ℂ), (∀ a, MeromorphicAt (fun s => ρ s a) 0) → ∃ ρ', G.IsGermLiftPow ρ 1 ρ'
 
 def LenValuationConditionCondition : Prop := ∀ (G : FieldCharCharZeroMeromorphicAtData) (R X : Type) [CommRing R] (ρ : X → R →+* ℂ) (σ : ℂ → X) (N len : ℕ) ρ'
-  (w : Fin len → R), 0 < N → G.StepSubmoduleSystemCondition (ρ ∘ σ) N ρ' → (∃ l, ρ' (w l) ≠ 0) →
+  (w : Fin len → R), 0 < N → G.IsGermLiftPow (ρ ∘ σ) N ρ' → (∃ l, ρ' (w l) ≠ 0) →
     ∃ n, ValuationCondition_26 G.O G.s (ρ' ∘ w) n ∧ LogCondition_2 σ (expBound ρ w) (n / N)
 
 def FiniteDimensionalAlgebraMapCondition_2 : Prop := ∀ (G : FieldCharCharZeroMeromorphicAtData) (L : Type) [Field L] [Algebra G.K L], FiniteDimensional G.K L →
@@ -60,7 +60,7 @@ def SubsemiringDepHahnSeriesCondition : Prop := ∀ (K : Type) [Field K] (g : �
       C₀.map ρ = C → D₀.map ρ = D → ρ μ₀ = μ → ∃ Φ₀, C₀.subsemiringDep D₀ μ₀ Φ₀
 
 def FiniteTypeIsAdmissibleCondition : Prop := ∀ (G : FieldCharCharZeroMeromorphicAtData) (g N : ℕ) (e : ℤ) (R : Type) [CommRing R] [Algebra ℚ R] [Algebra.FiniteType ℚ R]
-  (C : MvPolynomialPolynomialConstBallData R g) (ρ : ℂ → R →+* ℂ) ρ' (D : MvPolynomialPolynomialConstBallData G.O g) Φ, 0 < g → 0 < N → C.IsAdmissibleImpl → G.StepSubmoduleSystemCondition ρ N ρ' → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases →
+  (C : MvPolynomialPolynomialConstBallData R g) (ρ : ℂ → R →+* ℂ) ρ' (D : MvPolynomialPolynomialConstBallData G.O g) Φ, 0 < g → 0 < N → C.IsAdmissibleImpl → G.IsGermLiftPow ρ N ρ' → D.IsAdmissibleImpl → D.SubMatrixLowRelEqCases →
   (C.map ρ').subsemiringDep (D.map G.O.subtype) (G.s ^ e) Φ → ∃ C', IdealMvPolynomialCutMoveData (fun s => C.map (ρ s)) N e C' ∧ C' 0 = D.map G.ev
 
 def IsUnitSmallCondition_5 : Prop := ∀ g > 0, (∀ (R R' ι : Type) [CommRing R] [CommRing R'] (ρ : R →+* R') (C : MvPolynomialPolynomialConstBallData R g)

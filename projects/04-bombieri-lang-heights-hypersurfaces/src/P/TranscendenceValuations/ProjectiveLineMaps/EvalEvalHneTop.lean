@@ -372,16 +372,16 @@ theorem boxMembership_9 (k bbImpl n : ℕ) (c : Fin 2 × (Fin (k + 1) × Fin (bb
     exact ProjectiveLineDynamics.C.boxInclusion (by omega) (by omega) this
   · exact ProjectiveLineDynamics.C.boxInclusion le_rfl (by omega) (boxMembership_6 k bbImpl _)
 
-def siegel_16 (x y : L) (k bbImpl n : ℕ) : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L := fun p =>
+def monomialValues (x y : L) (k bbImpl n : ℕ) : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L := fun p =>
   if p.1 = 0 then -(x ^ (p.2.1 : ℕ) * y ^ (p.2.2 : ℕ)) else x ^ (p.2.1 : ℕ) * y ^ (p.2.2 : ℕ) * y ^ n
 
 theorem evalEvalIdentity_4 (x y : L) (k bbImpl n : ℕ) (c : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L) :
-    siegel_16 x y k bbImpl n ⬝ᵥ c = evalEval x y (toFunMapAdd_18 k bbImpl n c) := by
+    monomialValues x y k bbImpl n ⬝ᵥ c = evalEval x y (toFunMapAdd_18 k bbImpl n c) := by
   rw [powIdentity_958, evalEval_sub, evalEval_mul, evalEval_pow, evalEval_X, evalEvalEqSum, evalEvalEqSum]
   unfold dotProduct
   rw [Fintype.sum_prod_type, Fin.sum_univ_two, Finset.sum_mul, sub_eq_neg_add,
     ← Finset.sum_neg_distrib]
-  congr 1 <;> refine Finset.sum_congr rfl (fun ijImpl _ => ?_) <;> simp [siegel_16] <;> ring
+  congr 1 <;> refine Finset.sum_congr rfl (fun ijImpl _ => ?_) <;> simp [monomialValues] <;> ring
 
 theorem prodEqPow_11 (x : L) (p i : ℕ) (hi : i ≤ p) :
     ∏ a : Fin p, (if (a : ℕ) < i then x else 1) = x ^ i := by
@@ -419,18 +419,18 @@ theorem logHeightBound_15 [NumberField L] (x y : L) (p q : ℕ) :
   simp [W, ← logHeight₁_eq_logHeight]
 
 theorem logHeightBound_79 [NumberField L] (x y : L) (k bbImpl n : ℕ) :
-    logHeight (siegel_16 x y k bbImpl n) ≤ k * logHeight₁ x + ((n + bbImpl : ℕ) : ℝ) * logHeight₁ y := by
+    logHeight (monomialValues x y k bbImpl n) ≤ k * logHeight₁ x + ((n + bbImpl : ℕ) : ℝ) * logHeight₁ y := by
   classical
   let g : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → Fin (k + 1) × Fin (n + bbImpl + 1) := fun p =>
     (p.2.1, if p.1 = 0 then ⟨p.2.2, by have := p.2.2.isLt; omega⟩
       else ⟨p.2.2 + n, by have := p.2.2.isLt; omega⟩)
   let sg : Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L := fun p => if p.1 = 0 then -1 else 1
-  have heq : siegel_16 x y k bbImpl n =
+  have heq : monomialValues x y k bbImpl n =
       sg * ((fun ijImpl : Fin (k + 1) × Fin (n + bbImpl + 1) => x ^ (ijImpl.1 : ℕ) * y ^ (ijImpl.2 : ℕ)) ∘ g) := by
     funext p
     by_cases h : p.1 = 0
-    · simp [siegel_16, sg, g, h]
-    · simp [siegel_16, sg, g, h, pow_add, mul_assoc]
+    · simp [monomialValues, sg, g, h]
+    · simp [monomialValues, sg, g, h, pow_add, mul_assoc]
   rw [heq]
   refine (logHeight_mul_le _ _).trans ?_
   have h1 : logHeight sg ≤ 0 := logHeightNonpos sg (fun p => by
@@ -511,7 +511,7 @@ theorem matrixLeSubmodule {L : Type} [Field L] [NumberField L] {m M : ℕ} {U : 
   obtain ⟨c0, hc0, hEvalEval_7⟩ := MvPolynomialAlgebraicNumbers hSubmoduleNeNeZero (p := k) (q := n + bbImpl) (by rw [ha]; exact hak)
     (by rw [hb]; omega) psImpl (C.SiegelImpl.boxMembership_9 k bbImpl n) hW
   let R : ZsImpl → (Fin 2 × (Fin (k + 1) × Fin (bbImpl + 1)) → L) :=
-    fun z => C.SiegelImpl.siegel_16 z.1.1 z.1.2 k bbImpl n
+    fun z => C.SiegelImpl.monomialValues z.1.1 z.1.2 k bbImpl n
   let J : ℝ := 2 * U * ((k : ℝ) + ((n + bbImpl : ℕ) : ℝ))
   have hJdef : J = 2 * U * ((k : ℝ) + ((n + bbImpl : ℕ) : ℝ)) := rfl
   have hJImpl : 0 ≤ J := by positivity
@@ -523,10 +523,10 @@ theorem matrixLeSubmodule {L : Type} [Field L] [NumberField L] {m M : ℕ} {U : 
     have hCoeffNeMapZero : (0 : ℝ) ≤ ((n + bbImpl : ℕ) : ℝ) := Nat.cast_nonneg _
     have e1 := mul_le_mul_of_nonneg_left h1 hk0Impl
     have e2 := mul_le_mul_of_nonneg_left h2 hCoeffNeMapZero
-    show logHeight (C.SiegelImpl.siegel_16 z.1.1 z.1.2 k bbImpl n) ≤ 2 * U * ((k : ℝ) + ((n + bbImpl : ℕ) : ℝ))
+    show logHeight (C.SiegelImpl.monomialValues z.1.1 z.1.2 k bbImpl n) ≤ 2 * U * ((k : ℝ) + ((n + bbImpl : ℕ) : ℝ))
     nlinarith
   obtain ⟨c, hc, hTotalDegreeLePow, hch⟩ := logHeightDistinct R J hJImpl hR ⟨c0, hc0, fun z => by
-    show C.SiegelImpl.siegel_16 z.1.1 z.1.2 k bbImpl n ⬝ᵥ c0 = 0
+    show C.SiegelImpl.monomialValues z.1.1 z.1.2 k bbImpl n ⬝ᵥ c0 = 0
     rw [C.SiegelImpl.evalEvalIdentity_4]
     exact hvan c0 hEvalEval_7 z.1 (hZImpl z.1 z.2)⟩
   have hcountImpl : m ^ 2 * (k + (n + bbImpl)) ≤ 3 * m ^ 3 * M := by

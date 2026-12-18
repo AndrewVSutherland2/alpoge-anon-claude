@@ -48,7 +48,7 @@ theorem subalgebraInProof_171 (K : SchemeBranchSmoothCurveIntegralData E) (k : K
 theorem subComap [Nonempty ι] {J : MatrixMvPolynomialCondition n ℝ} (Q : InlCondition L J E ι) (cm : FiniteDimensionalStarCondition E) {E' : dualNumber} (hF : ∀ x, x ∈ E' ↔ x ∈ E ∧ star x = x) (K : SchemeBranchSmoothCurveIntegralData E')
     (k1Impl : K.d ≤ R) (k2Impl : submoduleInProof_32 R K.a) (k3 : submoduleInProof_32 R K.b) {δ : ℂ} (d1 : δ ∈ E) (d2 : star δ = -δ) (d3 : δ ≠ 0) (mulLePow : IsAlgebraicSubringCondition R δ)
     (sg : ∀ w : Fin K.d → ℝ, (∀ t, ∀ x ∈ E', (K.s t x).im = 0) → (∀ t, w t ≠ 0) → ∃ x ∈ E', IsAlgebraicSubringCondition R x ∧ ∀ t, 0 < w t * (K.s t x).re)
-    (hn : n ≤ R) (hJImpl : submoduleInProof_32 R J) (s : SubmoduleSystemMatrixCondition R Q) : ∃ g ≤ F^[9] R, ∃ m ≤ F^[9] R, ∃ c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L J g m,
+    (hn : n ≤ R) (hJImpl : submoduleInProof_32 R J) (s : RepresentationComplexityLe R Q) : ∃ g ≤ F^[9] R, ∃ m ≤ F^[9] R, ∃ c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition L J g m,
       (∀ i, subalgebraInProof_3 (F^[9] R) (c.ρ i)) ∧ (∀ i, subalgebraInProof_3 (F^[9] R) (c.z i)) ∧ submoduleInProof_32 (F^[9] R) c.t := by
   obtain ⟨m, ρ, z, t, ⟨hm, γ, gcdInProof_2, β, hAevalEqDFunLike, hCardEqPolynomialIdentity, hCardEqPolynomialIdentity_2, u, w, w1Impl, w2Impl, submoduleExpSym⟩, a, b', c, d, e⟩ := sumIdentity_268 K hF cm.2.2
     (B := fun k => Q.ρ (Pi.single k 1)) (y := J) d1 d2 d3 sg Q.existsNeZeroInjective

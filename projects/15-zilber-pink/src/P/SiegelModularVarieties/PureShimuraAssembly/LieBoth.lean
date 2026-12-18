@@ -402,7 +402,7 @@ theorem subgroupZMod_42 (_o : AllData) : PureShimura.AdelicGaloisAction.Subalgeb
 theorem subgroupZModTypCondition (_o : AllData) : PureShimura.AdelicGaloisAction.TypCondition :=
   PureShimura.AdelicGaloisAction.RangeIsAlgClosedCondition.canonicalHeights_4
 theorem subgroupZMod_30 (o : AllData) : PureShimura.AdelicGaloisAction.PairSubalgebraCondition :=
-  PureShimura.AdelicGaloisAction.ShimuraDatumOperations.evalDistinctEqComapSubmodule (subgroupZModModel o) (subgroupZMod_31 o) (subgroupZMod_42 o) (subgroupZModTypCondition o)
+  PureShimura.AdelicGaloisAction.ShimuraDatumOperations.exists_conj_graph_of_pair (subgroupZModModel o) (subgroupZMod_31 o) (subgroupZMod_42 o) (subgroupZModTypCondition o)
 theorem subgroupZMod_62 (_o : AllData) : PureShimura.AdelicGaloisAction.SubsemiringDepMatrixCondition_4 :=
   PureShimura.AdelicGaloisAction.ShimuraDatumOperations.specIdentity_2
 theorem subgroupZModYPairCondition (o : AllData) : PureShimura.AdelicGaloisAction.YPairCondition :=

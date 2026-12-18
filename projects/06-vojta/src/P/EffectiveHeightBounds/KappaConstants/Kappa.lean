@@ -93,7 +93,7 @@ def kappa37 (IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → 
   (C₃ n R d + finitePlace_24 n R d + 1) * (n + R + 2) ^ 2 * (d + 1) * (n.factorial + 1) * (s + 1) *
     (1 + ∑ k ∈ Finset.range n, IsUnitSubmonoidCondition (n.choose k) (R ^ n) d (2 * (n + R + 1) * (s + 1) - 1) u)
 
-def ArithmeticRothCondition_15 : Prop :=
+def MinimaGapHeightOfSteps : Prop :=
   ∀ (IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C₃ finitePlace_24 : ℕ → ℕ → ℕ → ℕ), NumberFieldFinrankCondition_19 IsUnitSubmonoidCondition → NumberFieldFinrankCondition_30 C₃ →
     NumberFieldFinrankCondition_39 finitePlace_24 → MatrixMatrixCondition_5 → AbsoluteValueMatrixCondition_3 → AbsoluteValueMaxCondition → NumberFieldLinearIndependent_2 → NumberFieldFinrankCondition_172 (kappa37 IsUnitSubmonoidCondition C₃ finitePlace_24)
 
@@ -136,10 +136,10 @@ def kappa38 (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C₃ C₇ Cₛ : 
       (G n R d (n ^ 2 * (t + 1) - 1) (2 * R ^ n * n ^ 2 * (n + R + 1) * (t + 1) - 1) + 1) +
     4 ^ n * n * (2 * Cₛ n R d + n + 1)
 
-def ArithmeticRothCondition_24 : Prop :=
+def SubspaceWithOfSteps : Prop :=
   ∀ (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C₃ C₇ Cₛ : ℕ → ℕ → ℕ → ℕ) (naturalInProof_49 : ℕ → ℕ), NumberFieldFinitePlaceCondition_7 →
     NumberFieldFinrankCondition_30 C₃ → NumberFieldFinrankCondition_34 C₇ → NumberFieldSubmoduleCondition_13 → NumberFieldSubmoduleCondition_3 → NumberFieldFinrankCondition_52 Cₛ → NumberFieldFinrankCondition_42 naturalInProof_49 →
-    NumberFieldFinrankCondition_172 G → ArithmeticRothCondition_6 (kappa38 G C₃ C₇ Cₛ naturalInProof_49)
+    NumberFieldFinrankCondition_172 G → SubspaceWith (kappa38 G C₃ C₇ Cₛ naturalInProof_49)
 
 def NumberFieldFinrankCondition_128 (C : ℕ → ℕ) : Prop :=
   ∀ (d : ℕ) (F : Type) [Field F] [NumberField F], Module.finrank ℚ F = d → ∀ σ : F →+* ℂ,
@@ -159,13 +159,13 @@ def NumberFieldLogCondition_19 : Prop :=
   ∀ (M : Type) [Field M] [NumberField M] (n : ℕ) (x : Fin n → ℤ) (y : Fin n → M), y ≠ 0 →
     y ⬝ᵥ (fun i => (x i : M)) = 0 →
     ∃ z : Fin n → ℤ, z ≠ 0 ∧ z ⬝ᵥ x = 0 ∧
-      Real.log (arithmeticRoth_4 z) ≤ (Module.finrank ℚ M : ℝ) * affineHeight y + Real.log (Module.finrank ℚ M)
+      Real.log (intSupNorm z) ≤ (Module.finrank ℚ M : ℝ) * affineHeight y + Real.log (Module.finrank ℚ M)
 
 def adjoinMembership (A : ℕ → ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ) (n R d t : ℕ) : ℕ :=
   d.factorial * (C d + 1) * (∑ e ∈ Finset.range (d.factorial + 1), A n (R * e) e t) + d.factorial + 1
 
 def AdjoinMembershipCondition : Prop :=
-  ∀ (A : ℕ → ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ), ArithmeticRothCondition_6 A → NumberFieldFinrankCondition_128 C → NumberFieldAffineHeightCondition_4 →
-    NumberFieldAffineHeightCondition_6 → NumberFieldLogCondition_19 → ArithmeticRothCondition_4 (adjoinMembership A C)
+  ∀ (A : ℕ → ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ), SubspaceWith A → NumberFieldFinrankCondition_128 C → NumberFieldAffineHeightCondition_4 →
+    NumberFieldAffineHeightCondition_6 → NumberFieldLogCondition_19 → IntSubspaceWith (adjoinMembership A C)
 
 end Arithmetic.Roth.Subspace

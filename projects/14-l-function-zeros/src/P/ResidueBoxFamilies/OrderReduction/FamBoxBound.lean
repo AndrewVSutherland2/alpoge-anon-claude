@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.SmulIdentity
-public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries3
+public import P.ResidueBoxFamilies.OrderReduction.ShearCarryBounds
 public import P.ResidueGeometry.ResidueFamilies.CompletionIdentity
 
 @[expose] public section

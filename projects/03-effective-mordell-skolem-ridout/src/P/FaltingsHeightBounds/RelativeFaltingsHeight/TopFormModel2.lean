@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IntermediateFieldAlgebraicClosure
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IsThetaUniformization
 public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ExistsMatrixSiegel
 
 @[expose] public section

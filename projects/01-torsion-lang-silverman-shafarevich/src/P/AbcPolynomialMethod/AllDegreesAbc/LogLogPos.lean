@@ -4,7 +4,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (inrInProof mvPolynomialSupport_3 varWeight mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup logMvPolynomial mvPolynomialSupport supportSup)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (inrInProof mvPolynomialSupport_3 varWeight mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup logMvPolynomial mvPolynomialSupport supportSup)
 
 private lemma powLeHouse (hH : NumberFieldMaxCondition) {F : Type} [Field F] [NumberField F] {q : ℕ} (hq : q.Prime)
     {x : 𝓞 F} (hx : x ≠ 0) :

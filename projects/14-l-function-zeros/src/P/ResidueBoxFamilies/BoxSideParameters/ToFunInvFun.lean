@@ -77,7 +77,7 @@ theorem ofApplyGtFam {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : 
   have hb : SubmoduleCondition_3 (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) := FamilyOperations.uniqueApplySymmApply _
   refine ⟨⟨fun α j k => I.hAddBound_3 (e α.1, α.2) j k, fun α j k => I.hLe_24 (e α.1, α.2) j k,
     fun α j k hk => I.hValueEqZero_3 (e α.1, α.2) j k hk, fun α j k hk => I.hSubringIdentityIdentity (e α.1, α.2) j k hk,
-    comap (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) hb I.y, rationalPointComap hb I.rat, ?_, ?_, ?_, comapSubmodule_4 hb I.mod,
+    comap (PiCongrLeftActTheory.boxInProof_23 (toFunInvFun_26 e r) q) hb I.y, rationalPointComap hb I.rat, ?_, ?_, ?_, distLeAdd_comap hb I.mod,
     I.hPowLeQ⟩, ?_⟩
   · have h0 : 0 ≤ submoduleInProof_46 I.y := by
       unfold submoduleInProof_46

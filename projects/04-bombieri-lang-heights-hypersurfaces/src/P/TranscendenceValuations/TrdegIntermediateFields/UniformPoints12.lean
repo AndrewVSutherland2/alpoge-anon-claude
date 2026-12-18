@@ -7,7 +7,7 @@ import P.TranscendenceValuations.UncountableBaseFields.Subalgebra
 import P.TranscendenceValuations.UncountableBaseFields.Chart
 import P.TranscendenceValuations.UncountableBaseFields.EvalEqFderiv
 import P.TranscendenceValuations.UncountableBaseFields.CanonicalHeights
-import P.TranscendenceValuations.UncountableBaseFields.FinSuccEquivGtScalarColumnImage
+import P.TranscendenceValuations.UncountableBaseFields.ExistsPolynomialUnitLocus
 import P.TranscendenceValuations.UncountableBaseFields.LiftsRingLiftsIffLiftsRing
 import P.TranscendenceValuations.UncountableBaseFields.VarAtlas
 import P.TranscendenceValuations.TrdegIntermediateFields.UniformPoints7
@@ -62,7 +62,7 @@ theorem uniformPoints_68 : UniformPoints.W.SubringCharZeroCondition :=
 theorem uniformPoints_71 : UniformPoints.W.GroundNumberFieldCondition_4 :=
   UniformPoints.ScaleRootsAevalEqZeroScaleRootsNeTheory.W.canonicalHeights_19
 theorem uniformPoints_65 : UniformPoints.W.MvPolynomialTotalDegreeCondition_26 :=
-  UniformPoints.TopEtaTheory.W.finSuccEquivGtScalarColumnImage uniformBounds_13 uniformPoints_27
+  UniformPoints.TopEtaTheory.W.exists_polynomial_unit_locus uniformBounds_13 uniformPoints_27
 theorem uniformPointsSubmoduleCondition_2 : UniformPoints.W.SubmoduleCondition_28 :=
   UniformPoints.RangeSubsetIffTowerTopOfSubalgebraTheory.W.uniformPoints_24 uniformPoints_51 uniformPoints_80 uniformPoints_68 uniformPoints_71 uniformPoints_65 uniformBounds_13
 theorem uniformPointsSubmoduleCondition : UniformPoints.W.SubmoduleCondition_20 :=
@@ -78,7 +78,7 @@ theorem uniformPoints_149 : UniformPoints.C.ValuationSubringContainsSpecial :=
 theorem uniformPoints_94 : UniformPoints.C.TrdegSubmoduleCondition_3 :=
   UniformPoints.IsTranscendenceBasisNotGeTheory.C.linearIndependentInProof uniformBounds_5 uniformBoundsAlgebrCondition uniformBounds_84
 theorem uniformPoints_116 : UniformPoints.C.TrdegSubmoduleCondition_2 :=
-  UniformPoints.EssFiniteTypeIffFgTopIffTheory_2.C.uniformPoints_43 uniformPoints_94 uniformBounds_5 uniformBoundsAlgebrCondition uniformBounds_45 uniformBoundsArtinLSeries_2 uniformBounds_44 uniformBounds_39 uniformBounds_43 uniformBounds_41
+  UniformPoints.EssFiniteTypeIffFgTopIffTheory_2.C.uniformPoints_43 uniformPoints_94 uniformBounds_5 uniformBoundsAlgebrCondition uniformBounds_45 initialExponents_isLowerSet_box uniformBounds_44 uniformBounds_39 uniformBounds_43 uniformBounds_41
 theorem uniformPoints_108 : UniformPoints.C.SubmoduleFiniteDimensionalCondition :=
   UniformPoints.SpanSpanOfTowerProdIcoConsecutiveTheory.C.chartAtEqFderiv uniformPoints_116 uniformBounds_34
 theorem uniformPoints_89 : UniformPoints.C.ValuationSubringInsertCondition :=

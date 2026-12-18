@@ -95,16 +95,16 @@ private lemma spanLeSum {σ : Type} (s : Finset σ) (u : σ → w.A.M.F) :
 private lemma addBound_202 {Γ : Type} [Fintype Γ] {ϖ : ℝ≥0} (hϖ : 0 < ϖ) (R : ℕ) (z : SpecAlgebraicClosureCarrier → FamImpl w Γ)
     {F : ℝ} (hz : ∀ v (X : MixedSampleSpace → Γ), IsUniformLocal X → radius ((z v).Y X) ≤ F) (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) :
     radius ((famInProof_3 ϖ R z).Y X) ≤ 3 * ((4 * F + 2 / ϖ) + 22 / ϖ) := by
-  have h1 : FamilyOperations.CondSuccCondition (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (z (artinLSeriesFilter_2 i)))
+  have h1 : FamilyOperations.CondSuccCondition (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (z (threePoints i)))
       (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun _ => FamilyOperations.aevalIff) (4 * F + 2 / ϖ) := by
     refine FamilyOperations.CondSuccCondition.aevalEqAlgebraMap injectiveInProof_2 finCasesMap (by norm_num) hϖ R (fun i Y hY => ?_)
-    show dist (padicIntDistinct (artinLSeriesFilter_2 i) • (z (artinLSeriesFilter_2 i)).Y Y) 0 ≤ 4 * F
+    show dist (padicIntDistinct (threePoints i) • (z (threePoints i)).Y Y) 0 ≤ 4 * F
     rw [← distIdentity_108, valuationIdentity_3]
-    have hc : (padicIntDistinct (artinLSeriesFilter_2 i) : ℝ) ≤ 4 := by
-      fin_cases i <;> simp [padicIntDistinct, artinLSeriesFilter_2] <;> norm_num
-    have hF := hz (artinLSeriesFilter_2 i) Y hY
-    have h0 := valueNonneg ((z (artinLSeriesFilter_2 i)).Y Y)
-    nlinarith [NNReal.coe_nonneg (padicIntDistinct (artinLSeriesFilter_2 i))]
+    have hc : (padicIntDistinct (threePoints i) : ℝ) ≤ 4 := by
+      fin_cases i <;> simp [padicIntDistinct, threePoints] <;> norm_num
+    have hF := hz (threePoints i) Y hY
+    have h0 := valueNonneg ((z (threePoints i)).Y Y)
+    nlinarith [NNReal.coe_nonneg (padicIntDistinct (threePoints i))]
   have h2 : FamilyOperations.CondSuccCondition (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun _ => (FamilyOperations.aevalIff : FamImpl w Γ)) FamilyOperations.aevalIff
       (2 * 0 + 22 / ϖ) := by
     refine FamilyOperations.addGt_10 injectiveInProof_2 finCasesMap (by norm_num) hϖ FamilyOperations.aevalIff (fun Y hY => ?_)
@@ -113,7 +113,7 @@ private lemma addBound_202 {Γ : Type} [Fintype Γ] {ϖ : ℝ≥0} (hϖ : 0 < ϖ
   have e2 := h2 X hX
   show radius ((3 : ℝ≥0) • (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R _).Y X) ≤ _
   rw [valuationIdentity_3, distIdentity_108]
-  have e3Impl := dist_triangle ((FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (z (artinLSeriesFilter_2 i))).Y X)
+  have e3Impl := dist_triangle ((FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (z (threePoints i))).Y X)
     ((FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun _ => (FamilyOperations.aevalIff : FamImpl w Γ)).Y X) 0
   have : (FamilyOperations.aevalIff : FamImpl w Γ).Y X = 0 := rfl
   rw [this] at e2
@@ -127,16 +127,16 @@ private lemma locGt_7 {Γ Δ : Type} {X : MixedSampleSpace → Γ} (hX : Loc X) 
 private lemma logCard_9 {Γ Φ : Type} [Fintype Γ] {m : ℕ} (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ)
     (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) :
     radius ((famInProof (w := w) m v T).Y X) ≤ m * √(Real.log (Fintype.card Γ)) := by
-  show radius (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o))) ≤ _
+  show radius (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))) ≤ _
   refine (spanLeSum _ _).trans ?_
-  have hi : ∀ i, radius (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o))) ≤ √(Real.log (Fintype.card Γ)) := by
+  have hi : ∀ i, radius (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))) ≤ √(Real.log (Fintype.card Γ)) := by
     intro i
-    have hl := locGt_7 hX.1 (fun x => artinLSeriesFilter_3 v i (T x))
+    have hl := locGt_7 hX.1 (fun x => truncatedShift v i (T x))
     rw [← Real.sqrt_sq (valueNonneg _), radius_sq_entropyFiltration_eq_entropy hl]
     apply Real.sqrt_le_sqrt
     rw [← IsUniformLocal.H hX]
     exact logIdentityCardBoundLe hX.1 (fun a b h => by simp [h])
-  calc ∑ i ∈ Finset.range m, radius (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o)))
+  calc ∑ i ∈ Finset.range m, radius (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o)))
       ≤ ∑ _i ∈ Finset.range m, √(Real.log (Fintype.card Γ)) := Finset.sum_le_sum fun i _ => hi i
     _ = m * √(Real.log (Fintype.card Γ)) := by simp
 

@@ -62,19 +62,19 @@ theorem canonicalHeightsExpSym (f3Impl : hscalarImpl) (addBound_3 : F.LieSubmodu
   exact c _ ((ShimuraDatumOperations.idealSpanIff_3 g).2 ⟨a, rfl⟩)
 
 variable (D U y) in
-def SubmoduleSystemMatrixCondition : Prop := ∃ (g : ℕ) (ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] SiegelModularVarieties.matrixSymplecticGroup g ℚ) (τ : SiegelModularVarieties.Pt g), τ ∈ SiegelModularVarieties.pNeEval g ∧ Set.InjOn ρ U ∧
+def HasSymplecticEmbedding : Prop := ∃ (g : ℕ) (ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] SiegelModularVarieties.matrixSymplecticGroup g ℚ) (τ : SiegelModularVarieties.Pt g), τ ∈ SiegelModularVarieties.pNeEval g ∧ Set.InjOn ρ U ∧
   (∀ x ∈ U, SiegelModularVarieties.SubringIsHomogeneousOneData (ρ x) ∧ ∀ x' ∈ U, ρ (ad D.L ℚ x *ᵥ x') = ρ x * ρ x' - ρ x' * ρ x) ∧ ∃ r : MatrixMvPolynomialCondition D.n ℝ →ₗ[ℝ] SiegelModularVarieties.matrixSymplecticGroup g ℝ,
     (∀ x, r (isAdicCompleteIdeal x) = SiegelModularVarieties.toR (ρ x)) ∧ ∀ x ∈ submoduleInProof_2 U, SiegelModularVarieties.ofRealIdentity τ * r x - r x * SiegelModularVarieties.ofRealIdentity τ = (2 : ℝ) • r (ad D.L ℝ y *ᵥ x)
-theorem pushIff : PushLamCondition D U y ↔ D.valuationPrimes U y ∧ U ≤ D.subDep y ∧ ∀ V ≤ U, V ≠ ⊥ → D.valuationPrimes V y → ¬ SubmoduleSystemMatrixCondition D V y :=
+theorem pushIff : PushLamCondition D U y ↔ D.valuationPrimes U y ∧ U ≤ D.subDep y ∧ ∀ V ≤ U, V ≠ ⊥ → D.valuationPrimes V y → ¬ HasSymplecticEmbedding D V y :=
   and_congr_right' (and_congr_right' (forall₃_congr fun _ _ _ => ⟨fun h t ⟨g, ρ, τ, r⟩ => h g ρ τ ⟨t, r⟩,
     fun h g ρ τ r => h r.1 ⟨g, ρ, τ, r.2⟩⟩))
-theorem SubmoduleSpanCondition_3.sSupInsert (h : SubmoduleSpanCondition_3 D D' U α y y') (i : ∀ a ∈ U, α *ᵥ a = 0 → a = 0) (l : ∀ a ∈ U, α *ᵥ a ∈ U') (s : SubmoduleSystemMatrixCondition D' U' y') : SubmoduleSystemMatrixCondition D U y := by
+theorem SubmoduleSpanCondition_3.sSupInsert (h : SubmoduleSpanCondition_3 D D' U α y y') (i : ∀ a ∈ U, α *ᵥ a = 0 → a = 0) (l : ∀ a ∈ U, α *ᵥ a ∈ U') (s : HasSymplecticEmbedding D' U' y') : HasSymplecticEmbedding D U y := by
   obtain ⟨g, ρ, τ, s1, s2, s3Impl, r, s4Impl, cardGt⟩ := s
   exact ⟨g, ρ.comp α.mulVecLin, τ, s1, fun a u b v e => sub_eq_zero.1 (i _ (sub_mem u v) ((mulVec_sub _ _ _).trans
     (sub_eq_zero.2 (s2 (l a u) (l b v) e)))), fun a u => ⟨(s3Impl _ (l a u)).1, fun b v => (congrArg ρ ((h.2 a u).1 b v)).trans
       ((s3Impl _ (l a u)).2 _ (l b v))⟩, r.comp (matrixInProof_4 α).mulVecLin, fun a => (congrArg r (matrixIdentity_8 α a)).trans (s4Impl _), fun w u =>
         (cardGt _ (submoduleIffMatrix.1 (submoduleIff_2.2 l u))).trans (congrArg (fun z => (2 : ℝ) • r z) (h.isNonarchimedeanIff w u))⟩
-theorem topCoefficientNorm (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) {g m : ℕ} {J : MatrixMvPolynomialCondition D.n ℝ} (c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition D.L J g m) (h : y ∈ hermitianDomain D.L J) : SubmoduleSystemMatrixCondition D ⊤ y := by
+theorem topCoefficientNorm (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) {g m : ℕ} {J : MatrixMvPolynomialCondition D.n ℝ} (c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition D.L J g m) (h : y ∈ hermitianDomain D.L J) : HasSymplecticEmbedding D ⊤ y := by
   obtain ⟨c⟩ := Top.U.connectedComponentInNonemptyIffMem SiegelModularVarieties.coefficientNormInProof_2 on c h
   let φ : SiegelModularVarieties.matrixSymplecticGroup g ℚ →+* SiegelModularVarieties.matrixSymplecticGroup g ℝ := (Rat.castHom ℝ).mapMatrix
   refine ⟨g, Fintype.linearCombination ℚ c.ρ, c.τ₀, c.mem, ((injective_iff_map_eq_zero _).2 fun a u =>

@@ -123,7 +123,7 @@ private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProo
     convert (Nat.mul_le_mul_left (2 ^ I) c2).trans
       (by rw [mul_left_comm]; omega : 2 ^ I * (2 * ∑ k, ∑ o, m k o κ) ≤ a * n)
 
-private lemma measurableSetLeVolume {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop} {D : Type} [Fintype D] {c f e a : ℕ}
+private lemma measurableSetLeVolume {hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop} {D : Type} [Fintype D] {c f e a : ℕ}
     (hD : 4 ≤ card D)
     (h : InjInjectivePadicValNatData hyp D c f e) (a1 : (c + 3) * (2 * c + 2 * card D + 20) ≤ a)
     (a2 : (5 * c + 1) * (card D * 2) ≤ a)

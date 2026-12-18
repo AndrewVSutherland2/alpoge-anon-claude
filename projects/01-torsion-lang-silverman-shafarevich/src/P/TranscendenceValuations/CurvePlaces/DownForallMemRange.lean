@@ -120,7 +120,7 @@ theorem algebraMapIdentity [Algebra q Ω] [Algebra Ω R] (f : IntermediateFieldC
   let _ : Algebra q L' := ((algebraMap Ω' L').comp (algebraMap q Ω')).toAlgebra
   have : IsScalarTower q AlgebraicClosureCarrier L' := .of_algebraMap_eq fun c => congrArg (algebraMap Ω' L') (IsScalarTower.algebraMap_apply q AlgebraicClosureCarrier Ω' c)
   have : IsScalarTower q Ω L' := .of_algebraMap_eq fun c => congrArg (algebraMap Ω' L') (j₀.commutes c).symm
-  obtain ⟨W, subalgebraEqTop, artinLSeriesCutOutInWeight_3⟩ := hn L' ι' p'
+  obtain ⟨W, subalgebraEqTop, argumentInProof_172⟩ := hn L' ι' p'
   obtain ⟨L, _, _, v, ι, p, e⟩ := spanBound_6 (fun i => ((ι' i).restrictScalars Ω).comp j₁) hy
     (((pow.2 Ω' R' submoduleZMod_10 hAlgebraMapIdentity_38 L' _ ι' p').2.2.2.1 κ _ hy').1.restrictScalars (algebraMap Ω Ω').injective)
   let _ : Algebra q L := ((algebraMap Ω L).comp (algebraMap q Ω)).toAlgebra
@@ -142,7 +142,7 @@ theorem algebraMapIdentity [Algebra q Ω] [Algebra Ω R] (f : IntermediateFieldC
     exact mvPowerSeriesPderiv _) (Algebra.IsAlgebraic.isAlgebraic (R := q) x)
   exact (isAlgebraic_algebraMap_iff (algebraMap L L').injective).1 (isAlgebraicInProof_33 (RingHom.id L') (fun d => isAlgebraicIntermediateField_5 (RingHom.id _)
     (fun x => isAlgebraicIntermediateField_5 (algebraMap Ω' L') hq (forall_mem_range.2 mvPowerSeriesPderiv) (f₀.1.ge mem_top))
-    (fun w n => isAlgebraicIntermediateField_5 (RingHom.id _) hq (forall_mem_range.2 fun b => m _ (subset_adjoin _ _ ⟨b, rfl⟩)) (le n)) d.2) (artinLSeriesCutOutInWeight_3.isAlgebraic _))
+    (fun w n => isAlgebraicIntermediateField_5 (RingHom.id _) hq (forall_mem_range.2 fun b => m _ (subset_adjoin _ _ ⟨b, rfl⟩)) (le n)) d.2) (argumentInProof_172.isAlgebraic _))
 
 theorem fin (cmp : IntermediateFieldGeneralType) {k Ω₀ R₀ : Type} [Field k] [Field Ω₀] [Field R₀] [Algebra q k] [Algebra q Ω₀] [Algebra Ω₀ Ω] [Algebra k Ω] [Algebra Ω R] [Algebra Ω₀ R] [IsScalarTower Ω₀ Ω R] [Algebra Ω₀ R₀]
     (hq : ∀ x : q, algebraMap Ω₀ Ω (algebraMap q Ω₀ x) = algebraMap k Ω (algebraMap q k x)) (j : R₀ →ₐ[Ω₀] R) (fr : LeadInlCarrier Ω j) (f : IntermediateFieldCharZeroCondition q Ω₀) (f₀ : IntermediateFieldCharZeroCondition Ω₀ R₀) (downInProof_2 : NumberFieldHeightOneSpectrum Ω₀ R₀)

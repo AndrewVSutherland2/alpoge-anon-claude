@@ -11,7 +11,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
 public import P.ResidueBoxProfiles.RationalPointProperty.SubmoduleIdentity
 public import P.ResidueBoxFamilies.RampProfiles.NormLeEval
 public import P.ResidueBoxProfiles.RationalPointProperty.Chart
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 
 @[expose] public section
 
@@ -96,9 +96,9 @@ theorem logLeSqrt (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInProo
     have := ArtinLSeries.ShiftedCoefficientFamilies.logLeSqrt (q := fun _ : σ₀ × Fin (r + 1) => q) (q' := fun _ : σ₀ × Fin (r + 1) => q') hAddLeFoldl v 0 (by rw [NNReal.coe_zero, add_zero]; exact hExpIdentity_45) hσ1 cardInProof_130 hHImpl
       (by rw [NNReal.coe_zero, add_zero]; exact heR) hLeNatDegreeOfMemSuppIdentity hrows
     simpa only [NNReal.coe_zero, add_zero] using this
-  have hsum : ∀ E : ℝ, ∑ i, ((ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i) : ℝ≥0) : ℝ) * E = 10 * E := by
+  have hsum : ∀ E : ℝ, ∑ i, ((ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.threePoints i) : ℝ≥0) : ℝ) * E = 10 * E := by
     intro E
-    simp [Fin.sum_univ_three, ArtinLSeries.Filter.artinLSeriesFilter_2, ArtinLSeries.Filter.padicIntDistinct] <;> ring
+    simp [Fin.sum_univ_three, ArtinLSeries.Filter.threePoints, ArtinLSeries.Filter.padicIntDistinct] <;> ring
   obtain ⟨hNNRealCoeLeCoe, hPowEqBy_217⟩ := hInjBound w hAddLeFoldl ϖ (by rw [← NNReal.coe_le_coe, NNReal.coe_one, hϖ]; exact hOneStrictBound_5) unpairPair
     (fun v => ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') v 0 (famBox_5 r S.st.y))
     (fun _ => (((r + 1).choose 2 : ℕ) : ℝ) * D + ((r : ℝ) + 1) ^ 2 * sc.T ^ 6 * Real.log ((h * sc.T) ^ 3) +
@@ -121,13 +121,13 @@ theorem logLeSqrt (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInProo
     gcongr
   · have hS' : Real.log (∏ _α : σ₀ × Fin (r + 1), (q : ℝ)) ≤ sc.T ^ (1 / 1000 : ℝ) := by
       rw [Finset.prod_const, Finset.card_univ, Real.log_pow]; exact hmSImpl
-    have hw : ∀ i : Fin 3, distLeAdd (FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i))
-        (ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.artinLSeriesFilter_2 i) 0 (famBox_5 r S.st.y)))
+    have hw : ∀ i : Fin 3, distLeAdd (FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.threePoints i))
+        (ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.threePoints i) 0 (famBox_5 r S.st.y)))
         (sc.T ^ (1 / 1000 : ℝ)) (8 * r) 0 := by
       intro i
-      refine hXValueNonneg (smulInProof _ (ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_53 (q := fun _ : σ₀ × Fin (r + 1) => q) (q' := fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.artinLSeriesFilter_2 i) 0 _ hS')) ?_ (by simp)
-      have algebraMapInProof_149 : ((ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i) : ℝ≥0) : ℝ) ≤ 4 := by
-        fin_cases i <;> simp [ArtinLSeries.Filter.artinLSeriesFilter_2, ArtinLSeries.Filter.padicIntDistinct] <;> norm_num
+      refine hXValueNonneg (smulInProof _ (ArtinLSeries.ShiftedCoefficientFamilies.evalIdentity_53 (q := fun _ : σ₀ × Fin (r + 1) => q) (q' := fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.threePoints i) 0 _ hS')) ?_ (by simp)
+      have algebraMapInProof_149 : ((ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.threePoints i) : ℝ≥0) : ℝ) ≤ 4 := by
+        fin_cases i <;> simp [ArtinLSeries.Filter.threePoints, ArtinLSeries.Filter.padicIntDistinct] <;> norm_num
       have : (0 : ℝ) ≤ r := Nat.cast_nonneg r
       have h8Impl := mul_le_mul_of_nonneg_right algebraMapInProof_149 (by positivity : (0 : ℝ) ≤ 2 * r)
       rw [NNReal.coe_zero, add_zero]

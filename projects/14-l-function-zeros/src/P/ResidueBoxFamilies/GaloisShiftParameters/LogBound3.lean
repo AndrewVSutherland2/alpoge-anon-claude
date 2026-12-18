@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.GaloisShiftParameters.LogBound2
 public import P.ResidueBoxFamilies.GaloisShiftParameters.PowLeLog
@@ -13,7 +13,7 @@ namespace ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition
 
 set_option maxHeartbeats 800000 in
-theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_14 (max C₃ 0) c₂ cG →
+theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), RefinementStepWith (max C₃ 0) c₂ cG →
     ∀ (CP ϑ A' ofRealIdentity_2 h₀ : ℝ) (countableAlgebraicNumbers : ℕ), 0 < ϑ → 12 ≤ ofRealIdentity_2 → 2 * A' + 60 ≤ h₀ →
     1000 * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) ≤ countableAlgebraicNumbers → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     ∀ η : ℝ, 0 < η → η ≤ x ^ (-h₀) → ∀ n : ℕ, x ^ ϑ ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) →
@@ -26,11 +26,11 @@ theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), ArtinLSeriesCondition_14
       (m + 1) * Real.log 5 + ((cG + cS : ℕ) : ℝ) * Real.log sc.T ≤ ((e₀ : ℝ) - 1) * Real.log 2 →
       (n : ℝ) * Real.log x ^ 3 / Real.log 2 ≤ side → (side : ℝ) ≤ 2 * n * Real.log x ^ 3 / Real.log 2 →
       padicAlgCl cG ((n : ℝ) ^ 4) sc h η (Fintype.card Λ * (m + 1)) →
-      ArtinLSeriesCondition_4 w sc h η m f (fun s => e₀ + (G + 1) * s) (CP * n ^ 2 * Real.log n) n (sc.T ^ (-(3 / 4 : ℝ)))
+      ExistsApproximant w sc h η m f (fun s => e₀ + (G + 1) * s) (CP * n ^ 2 * Real.log n) n (sc.T ^ (-(3 / 4 : ℝ)))
         ((n : ℝ) ^ (-(4 * c₂))) (3 * sc.n * Real.log sc.Y) (sc.T ^ (1 / 1000 : ℝ) / 3) (x ^ (-(A' + 1))) →
       ∃ E ρ o ε U δ : ℝ, 0 ≤ E ∧ E ≤ max CP 0 * n ^ 2 * Real.log n + 1 ∧ E ≤ (n : ℝ) ^ 3 ∧ ρ ≤ x ^ ofRealIdentity_2 ∧
         sc.T ^ (1 / 1000 : ℝ) / 4 ≤ U ∧ ε ≤ (n : ℝ) ^ (-C₃) ∧ o ≤ sc.T ^ (-(7 / 10 : ℝ)) ∧ δ ≤ x ^ (-A') ∧
-        ArtinLSeriesCondition_4 w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ := by
+        ExistsApproximant w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ := by
   intro C₃ c₂ cG cS hG CP ϑ A' ofRealIdentity_2 h₀ countableAlgebraicNumbers hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3 B
   obtain ⟨x₁, hx₁⟩ := MaxLeIffLogRpowTheory.powLeLog_15 CP ϑ ofRealIdentity_2 A' h₀ B cG cS countableAlgebraicNumbers hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3
   obtain ⟨x₂, hx₂⟩ := RpowInvRpowIsLittleOPowLogIdAtTopTheory.logBound_172 c₂ CP ϑ hValuePos_4

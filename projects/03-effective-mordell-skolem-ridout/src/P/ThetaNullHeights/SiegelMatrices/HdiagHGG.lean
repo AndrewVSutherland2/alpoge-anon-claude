@@ -1,6 +1,6 @@
 module
 public import P.ThetaNullHeights.SiegelMatrices.Positivity
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 noncomputable section

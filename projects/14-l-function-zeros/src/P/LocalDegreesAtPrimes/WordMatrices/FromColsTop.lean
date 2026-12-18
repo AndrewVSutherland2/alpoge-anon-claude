@@ -145,7 +145,7 @@ theorem integralIdentityIdentity_16 (d : ArakelovDegree A) {X : κ ⊕ κ' → s
     | .inr (.inl j) => .inl (.inr j) | .inr (.inr j) => .inr (.inr j)
   let e : _ ≃ _ := ⟨f, g, by rintro ((⟨_, _⟩ | _) | (⟨_, _⟩ | _)) <;> rfl,
     by rintro (⟨_ | _, _⟩ | _ | _) <;> rfl⟩
-  refine submoduleSystemSubEq d e (submoduleSystemDirectSumSubmodules ((matrixGtTop ρ _).word J) ((matrixGtTop ρ' _).word J)) (fun x => ?_) ?_
+  refine rationalMapDegreeDefect_reindex d e (submoduleSystemDirectSumSubmodules ((matrixGtTop ρ _).word J) ((matrixGtTop ρ' _).word J)) (fun x => ?_) ?_
   · rw [inlIff_6, directSumIffInl, inlIff_6, inlIff_6]
     exact ⟨fun h => ⟨fun k => h (.inl k), fun k => h (.inr k)⟩, fun h => Sum.rec h.1 h.2⟩
   · rintro (k | k) ((⟨c, b⟩ | j) | (⟨c, b⟩ | j)) <;>

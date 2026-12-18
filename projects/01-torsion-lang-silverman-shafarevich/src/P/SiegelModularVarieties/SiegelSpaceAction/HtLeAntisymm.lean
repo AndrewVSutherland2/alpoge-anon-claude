@@ -9,7 +9,7 @@ namespace SiegelModularVarieties.SequenceOfBlowupsCondition
 
 private def BallAnalyticAtCondition (S : Finset ℂ) (ψ : ℂ → ℝ) : Prop :=
   ∀ t0, t0 ∉ S → ∃ r > 0, ∃ 𝓕 : Set (ℂ → ℝ), 𝓕.Finite ∧
-    (∀ f ∈ 𝓕, ∀ t ∈ ball t0 r, AnalyticAt ℝ f t ∧ 0 ≤ relativeInequalityAtDet f t ∧ f t ≤ ψ t) ∧
+    (∀ f ∈ 𝓕, ∀ t ∈ ball t0 r, AnalyticAt ℝ f t ∧ 0 ≤ laplacian f t ∧ f t ≤ ψ t) ∧
     ∀ t ∈ ball t0 r, ∃ f ∈ 𝓕, f t = ψ t
 
 private def smoothTransitionLog (S : Finset ℂ) (c z : ℂ) : ℝ :=
@@ -33,7 +33,7 @@ private lemma continuousAtInProof_10 {S : Finset ℂ} {ψ : ℂ → ℝ}
 
 private lemma isLocalMaxGtAdd (coboundedInProof : NormedAddCommGroupNormedSpace_5) {S : Finset ℂ} {ψ : ℂ → ℝ}
     (hloc : BallAnalyticAtCondition S ψ) {G : ℂ → ℝ} {z : ℂ} (hz : z ∉ S) (hG : AnalyticAt ℝ G z)
-    (fderivInProof_20 : 0 < relativeInequalityAtDet G z) {ε : ℝ} (hε : 0 < ε) : ¬ IsLocalMax (fun w => ψ w + ε * G w) z := by
+    (fderivInProof_20 : 0 < laplacian G z) {ε : ℝ} (hε : 0 < ε) : ¬ IsLocalMax (fun w => ψ w + ε * G w) z := by
   intro coboundedInProof_2
   obtain ⟨r, hr, 𝓕, -, hbound, hHbound_13⟩ := hloc z hz
   obtain ⟨f, hf, hfz⟩ := hHbound_13 z (mem_ball_self hr)
@@ -51,17 +51,17 @@ private lemma isLocalMaxGtAdd (coboundedInProof : NormedAddCommGroupNormedSpace_
   nlinarith [mul_pos hε fderivInProof_20]
 
 private lemma analyticAtStrictBound (coboundedInProof : NormedAddCommGroupNormedSpace_5) {S : Finset ℂ} {c z : ℂ} (hCoeffMemS : z ∉ S)
-    (hzcImpl : z ≠ c) : AnalyticAt ℝ (smoothTransitionLog S c) z ∧ 0 < relativeInequalityAtDet (smoothTransitionLog S c) z := by
+    (hzcImpl : z ≠ c) : AnalyticAt ℝ (smoothTransitionLog S c) z ∧ 0 < laplacian (smoothTransitionLog S c) z := by
   obtain ⟨-, hlinImpl, differentiableOnEqExp⟩ := coboundedInProof
   have hsum : ∀ T : Finset ℂ, z ∉ T →
       AnalyticAt ℝ (fun w => ∑ a ∈ T, Real.log ‖w - a‖) z ∧
-        relativeInequalityAtDet (fun w => ∑ a ∈ T, Real.log ‖w - a‖) z = 0 := by
+        laplacian (fun w => ∑ a ∈ T, Real.log ‖w - a‖) z = 0 := by
     intro T
     induction T using Finset.induction_on with
     | empty =>
       intro _
       simp only [Finset.sum_empty]
-      exact ⟨analyticAt_const, by simp [relativeInequalityAtDet]⟩
+      exact ⟨analyticAt_const, by simp [laplacian]⟩
     | insert a T ha ih =>
       intro hz
       have hza : z ≠ a := fun h => hz (h ▸ Finset.mem_insert_self _ _)

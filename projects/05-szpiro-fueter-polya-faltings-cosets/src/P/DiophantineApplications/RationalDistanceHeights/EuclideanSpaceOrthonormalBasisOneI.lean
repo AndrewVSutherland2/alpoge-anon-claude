@@ -5,7 +5,7 @@ public import P.DiophantineApplications.RationalDistanceHeights.LiftCondition
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open Complex HeightOneSpectrumIsDedekindDomainTheory
+open Complex RationalDistanceHeights
 
 private theorem distConditionIff {α β : Type} [PseudoMetricSpace α] [PseudoMetricSpace β]
     (e : α ≃ᵢ β) {g : ℕ} {p q : α} : RationalDistHeightLE g (e p) (e q) ↔ RationalDistHeightLE g p q := by

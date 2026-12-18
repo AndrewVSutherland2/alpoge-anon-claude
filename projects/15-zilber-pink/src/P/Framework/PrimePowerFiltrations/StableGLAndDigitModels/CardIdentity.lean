@@ -50,5 +50,5 @@ theorem cardIdentity_18 {P : Set M.F} (hP : SmulBoxSpanDisjointUnionRightData P)
           st⟩
       · intro v _; by_cases hva : v = a <;> simp [hva, ha]
   obtain ⟨w, hw, e⟩ := key C subset_rfl
-  rw [← CharZeroCondition_2.isomorphicImpl hw hy fun _ _ => rfl, ← e]; exact memMapInvFunEq fun v hvImpl => by rw [ite_eq_left hvImpl]
+  rw [← CharZeroCondition_2.eq_of_eqOn hw hy fun _ _ => rfl, ← e]; exact memMapInvFunEq fun v hvImpl => by rw [ite_eq_left hvImpl]
 end ArithmeticProofFramework.ResidueGeometry.RenamingSupportSingleSubsetTheory

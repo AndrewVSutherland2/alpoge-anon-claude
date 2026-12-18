@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.TaylorEmbeddings.OfVectorSpaceAlgebraicIndependentIffInjectiveAeval
 import P.TranscendenceValuations.TrdegIntermediateFields.Shift
 
@@ -63,7 +63,7 @@ theorem pNeNatDegree_6 (j : ℕ) : finrankLeMinpoly F ((U ^ j :) : Set K) = finr
   rw [finrankLeMinpoly, Submodule.pow_eq_span_pow_set, span_span_of_tower, Submodule.span_pow]
 
 def isNonarchimedeanFactorial (n : ℕ) : ℕ := n.factorial * (2 * 3 ^ n) * (2 * 2 ^ n * 3 + 1) ^ n
-theorem low (ptsLeDetIdentity : SubmoduleTrdegCondition) (argumentInProof_164 : ArtinLSeriesImpl) (isAlgebraicIff_2 : MatrixZModCondition_3) (cn : MvPowerSeriesOrderCondition) [CharZero k] (f : IntermediateFieldCharZeroCondition k K) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) {n₀ n q a : ℕ} {t : Fin (q + 1) → F} {D : _} {τ : F →ₐ[k] MvPowerSeries (Fin (q + 1)) F}
+theorem low (ptsLeDetIdentity : SubmoduleTrdegCondition) (argumentInProof_164 : InitialExponentsIsLowerSetBox) (isAlgebraicIff_2 : MatrixZModCondition_3) (cn : MvPowerSeriesOrderCondition) [CharZero k] (f : IntermediateFieldCharZeroCondition k K) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) {n₀ n q a : ℕ} {t : Fin (q + 1) → F} {D : _} {τ : F →ₐ[k] MvPowerSeries (Fin (q + 1)) F}
     (ty : SubringDerivationMvPowerSeriesData t D τ) (hn : n ≤ n₀) (hq : q + 1 ≤ n₀) (hd : Algebra.trdeg F K ≤ n₀) (fg : U.FG) (ne : U ≠ ⊥) (g : AdjoinDerivationCondition k (U : Set K)) (a0 : 0 < a) (is : RangeOrderCondition τ U a) (cp : OrderLinearOrderCondition τ U (2 * 2 ^ n * a)) :
     ∃ j > 0, ∃ N, Box k F ((U ^ j :) : Set K) N ∧ a * j ≤ 3 * n₀ * (2 * isNonarchimedeanFactorial n₀) * N := by
   have := zeroLocusGt k F
@@ -94,7 +94,7 @@ theorem low (ptsLeDetIdentity : SubmoduleTrdegCondition) (argumentInProof_164 : 
       _ ≤ 3 * n₀ * (2 * isNonarchimedeanFactorial n₀ * N) := Nat.mul_le_mul (Nat.mul_le_mul_left _ hq) h₇
       _ = _ := by ring
 
-theorem uniformBounds_81 : UniformBounds.AlgebrConditionArtinLSeriesCondition := by
+theorem uniformBounds_81 : UniformBounds.BoxExistenceOfTaylorSteps := by
   intro vEqZero aevalIdentity_6 ptsLeDetIdentity argumentInProof_164 ord completionIdentity isAlgebraicIff_2 cn n₀
   refine ⟨2 ^ n₀ * (3 * n₀ * (2 * isNonarchimedeanFactorial n₀)), fun k K _ _ _ _ f aMemIntermediateField n hn aevalLeMul U B b i fU specInProof_3 powBoundInProof_14 gBImpl b0Impl i0 hb => ?_⟩
   obtain ⟨n', t, ht, e⟩ := isTranscendenceBasisEqQ f

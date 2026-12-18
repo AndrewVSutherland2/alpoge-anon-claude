@@ -685,8 +685,8 @@ theorem factorialBoundSubmatrixIdentity (en : GaloisOrbitLemmas.ContainsSpecialL
   have powBoundInProof_2 : B ^ cBImpl ≤ B ^ (cBImpl + 1) := pow_le_pow_right₀ (by linarith) (Nat.le_succ _)
   have smImpl : ∀ e ≤ c₁ + c₂, (1 / 4) ^ n * (B ^ (cBImpl + 1)) ^ e ≤ 1 := fun e he =>
     (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith) he) (by positivity)).trans n2Impl
-  obtain ⟨γ₀, p0⟩ := existsSubmoduleSystem_3 prodEqMul hγ
-  obtain ⟨δ₀, p1⟩ := existsSubmoduleSystem_3 prodEqMul hδ
+  obtain ⟨γ₀, p0⟩ := exists_fixesLowWithBlock prodEqMul hγ
+  obtain ⟨δ₀, p1⟩ := exists_fixesLowWithBlock prodEqMul hδ
   have pp := p0.mul l2Impl prodEqMul p1
   have addBoundSel : ∀ t ∈ closedBall a.c (a.R / 18), a.β t ∈ submoduleInProof_11 (g + r) := fun t ht =>
     hok.2.2 (closedBall_subset_ball (by linarith [hok.1]) ht)

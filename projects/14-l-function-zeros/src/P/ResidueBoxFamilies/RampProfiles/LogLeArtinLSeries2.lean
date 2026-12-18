@@ -85,7 +85,7 @@ theorem existsPrimeExp_2 (hS : NeZeroMeasurableConditionCondition) :
     replace hy := hy.mono liftInProof_38 liftInProof_38
     exact ⟨hn.trans hTT, hip.trans hTT, y, hy, hd.trans hTT⟩
 
-theorem logLeArtinLSeries (hS : NeZeroMeasurableConditionCondition) :
+theorem exists_goodCell (hS : NeZeroMeasurableConditionCondition) :
     ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c sc g → (g.β * sc.T) ^ c ≤ sc.G →
     ∀ q₀ : ℕ, q₀.Prime → (q₀ : ℝ) ≤ sc.T →
     ∀ l L : ℕ, l + L ≤ g.K → Real.exp (L * g.η) ≤ q₀ * (1 - 1 / sc.T) →

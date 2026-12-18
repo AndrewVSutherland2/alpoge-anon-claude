@@ -166,7 +166,7 @@ theorem subEqApp (T : ClosedSubmoduleSystem) {A : Type} (U : A → T.Sub Unit) (
     have h₂ := (c g).diteEqLeft h₁.right
     have h₃ := (c g).sInProof (f := ψ g⁻¹) h₁ h₂
     rw [comp, mul_inv_cancel, show (fun α => U (ψ 1 α)) = U from funext one] at h₃
-    exact ⟨_, c1.isomorphicImpl h₃ (IsomTendstoInvNatNhdsZeroTheory.SubInfinitePlaceBasicTagCases.reflImpl gen hY) ▸ h₂⟩
+    exact ⟨_, c1.right_unique h₃ (IsomTendstoInvNatNhdsZeroTheory.SubInfinitePlaceBasicTagCases.reflImpl gen hY) ▸ h₂⟩
   refine ⟨{ app := fun g {ι} [Fintype ι] S => (c g).eNNRealIdentity S
             mem := fun g {ι} [Fintype ι] S hS => ((c g).diteEqLeft hS).right
             one := fun {ι} [Fintype ι] S hS => (c 1).isomorphicEq (by

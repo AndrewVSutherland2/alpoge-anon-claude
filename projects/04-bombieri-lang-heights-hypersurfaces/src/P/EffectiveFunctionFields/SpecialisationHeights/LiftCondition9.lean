@@ -1,7 +1,7 @@
 import P.BombieriLangHeights.DivisorialModels.AbcStatementPair
 
 namespace Arithmetic.MilnorWood.Cone
-open AbcStatement NumberField Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftLangCondition
+open AbcStatement NumberField Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 theorem liftCondition_120 : LiftCondition_209 := by
   intro present maximalIdealEqLog G G' hL bGt values pair regular s n m X b E _ _ z w hs hm hz

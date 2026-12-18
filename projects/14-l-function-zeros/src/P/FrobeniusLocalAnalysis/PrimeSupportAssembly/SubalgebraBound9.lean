@@ -1,6 +1,6 @@
 module
 
-public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubmoduleEqvEqZero
+public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IsUniformLocalLeft
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod
 
 @[expose] public section

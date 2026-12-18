@@ -32,7 +32,7 @@ theorem comapIdentity_12 (q i : ℕ) : (𝔟.supportMemIdeal g (q + i)).comap (p
 theorem chartMatrixLe (r : K[X]) (q : ℕ) : (𝔟.supportMemIdeal g q).map (polyMulMatrix r q q) ≤ 𝔟.supportMemIdeal g q :=
   ComapEqTruncTheory.powBoundLeReflLe (ComapEqTruncTheory.chartImpl 𝔟 hg) r q
 end
-theorem iSupMonoSubmoduleSystemLe_2 {𝔟 limInProof_3 : SaturatedFamily M} (h : 𝔟 ≤ limInProof_3) (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : 𝔟.supportMemIdeal g q ≤ limInProof_3.supportMemIdeal g q :=
+theorem supportMemIdeal_mono {𝔟 limInProof_3 : SaturatedFamily M} (h : 𝔟 ≤ limInProof_3) (g : Matrix (Fin 2) (Fin 2) K) (q : ℕ) : 𝔟.supportMemIdeal g q ≤ limInProof_3.supportMemIdeal g q :=
   iSup_mono fun e => SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.monotoneSetoid _ (h e))
 theorem tendstoGt_5 {k : ℕ} (g : Fin k → Matrix (Fin 2) (Fin 2) K) (hg : ∀ v, (g v).det ≠ 0)
     (matrixInProof_15 : Pairwise fun v w => g v 0 0 * g w 0 1 ≠ g v 0 1 * g w 0 0) (q : Fin k → ℕ)

@@ -1,5 +1,5 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.PureShimuraVarieties.AdelicGaloisAction.ArithmeticAction
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.SubgroupMemPts
 

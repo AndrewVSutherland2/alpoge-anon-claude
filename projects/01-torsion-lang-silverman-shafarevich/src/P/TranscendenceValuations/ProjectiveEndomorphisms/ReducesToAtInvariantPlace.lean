@@ -135,7 +135,7 @@ end
 
 def ReducesToAtInvariantPlace (P : Pt (subfieldInProof K) 2) (v : PlaceImpl (subfieldInProof K) P.Φ) (p : valuationSubringInProof K) : Prop := submoduleMatrix_2 P v ∧ v.AlgebraMapCondition_3 P.y (up p.rep)
 theorem ReducesToAtInvariantPlace.eq {P : Pt (subfieldInProof K) 2} {v : PlaceImpl (subfieldInProof K) P.Φ} {p q : valuationSubringInProof K} (h : ReducesToAtInvariantPlace P v p) (h' : ReducesToAtInvariantPlace P v q) : p = q :=
-  (h'.2.isomorphicImpl h.2).elim (injectiveInProof_26 p q)
+  (h'.2.exists_eq_smul h.2).elim (injectiveInProof_26 p q)
 
 theorem notNotSubgroup : NumberFieldProjectivizationCondition_5 := by
   intro δ hδ

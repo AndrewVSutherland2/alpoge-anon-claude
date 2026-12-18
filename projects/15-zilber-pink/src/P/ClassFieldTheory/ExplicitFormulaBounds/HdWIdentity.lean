@@ -19,7 +19,7 @@ noncomputable section
 private theorem heightOneSpectrumBound_6 (F : Type) [Field F] [NumberField F]
     (S : Set (HeightOneSpectrum (𝓞 F))) (x : ℝ) :
     {v ∈ S | (Ideal.absNorm v.asIdeal : ℝ) ≤ x}.Finite := by
-  apply (InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset
+  apply (DedekindZetaLogDeriv.heightOneSpectrumBound (K := F) ⌊x⌋₊).subset
   intro v hvImpl
   exact Nat.le_floor hvImpl.2
 

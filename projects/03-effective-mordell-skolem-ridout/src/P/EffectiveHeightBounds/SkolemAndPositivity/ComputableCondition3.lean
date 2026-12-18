@@ -87,9 +87,9 @@ theorem existsUnivImage_2 (overIndep_2 : InjectiveExpPolySumCondition) {s t : �
     rw [Finset.filter_false_of_mem (fun j _ => hex j), Finset.sum_empty] at heq
     exact hQ i heq.symm
 
-theorem hformAlgebraicClosure (overIndep_2 : InjectiveExpPolySumCondition) (trivSqZeroExt_11 : IsRecurrenceSkolemPeriodCondition)
+theorem hformAlgebraicClosure (overIndep_2 : InjectiveExpPolySumCondition) (trivSqZeroExt_11 : ClassFormNondegenerate)
     {B N : ℕ → ℕ → ℕ} (hF : IsRecurrenceNumberFieldCondition B) (hS : SignThresholdWith N) :
-    IsRecurrenceSkolemPeriodCondition_6 (maxRange_3 B N) (rangeSup_8 B) := by
+    OscillatingClassNegWith (maxRange_3 B N) (rangeSup_8 B) := by
   intro k H a u hu r hr s β Q hform isOscillatingClass M hM
   classical
   obtain ⟨K, _, _, σ, τ, hdegImpl, hτ, hclImpl⟩ := hF k H a u hu
@@ -298,7 +298,7 @@ theorem hformAlgebraicClosure (overIndep_2 : InjectiveExpPolySumCondition) (triv
   have hu0 : (0 : ℝ) ≤ u (skolemPeriod k * m + r) := by exact_mod_cast hcon
   nlinarith [mul_nonpos_of_nonneg_of_nonpos hu0 hV.le]
 
-theorem computableCondition_42 (overIndep_2 : InjectiveExpPolySumCondition) (trivSqZeroExt_11 : IsRecurrenceSkolemPeriodCondition)
+theorem computableCondition_42 (overIndep_2 : InjectiveExpPolySumCondition) (trivSqZeroExt_11 : ClassFormNondegenerate)
     (hF : ComputableCondition_46) (hS : SignThresholdEffective) : ComputableCondition_17 := by
   obtain ⟨B, hBc, hB⟩ := hF
   obtain ⟨N, hNBound_5, hN⟩ := hS

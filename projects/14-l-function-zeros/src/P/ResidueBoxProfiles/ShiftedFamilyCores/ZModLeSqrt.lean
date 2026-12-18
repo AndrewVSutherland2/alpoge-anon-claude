@@ -49,18 +49,18 @@ theorem zModLeSqrt {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamil
   have d1 := h1 E hE hEX
   have d2 := h2 E hE hEX
   have hparImpl := DivLeDivIffNeZeroTheory.distCore (w := w) P ρ₀ X A₁ A₂ h₁ h₂ hd hI hI₁
-  have hMvPolynomialEqK : dist ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₁))
-      ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₂)) ≤
+  have hMvPolynomialEqK : dist ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₁))
+      ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₂)) ≤
       dist (coreInProof_27 (w := w) P ρ₀ A₁) (coreInProof_27 (w := w) P ρ₀ A₂) := by
     rw [(w.core P).isometryInProof.dist_eq]
-    calc _ ≤ dist (coreInProof_24 (w := w) P sc.n (artinLSeriesMatrix ρ₀ g) E v) (coreInProof_24 (w := w) P sc.n (artinLSeriesMatrix ρ₀ g) E v) +
+    calc _ ≤ dist (coreInProof_24 (w := w) P sc.n (weightedProfile ρ₀ g) E v) (coreInProof_24 (w := w) P sc.n (weightedProfile ρ₀ g) E v) +
           dist (coreInProof_27 (w := w) P ρ₀ A₁) (coreInProof_27 (w := w) P ρ₀ A₂) := distBound _ _ _ _
       _ = _ := by rw [dist_self, zero_add]
   have h4 := dist_triangle4 (w.A.reduceFiltration P (zModLift v ρ₀ (famZMod_11 ρ₀ J) (pairVariables X A₁)))
-    ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₁))
-    ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₂))
+    ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₁))
+    ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₂))
     (w.A.reduceFiltration P (zModLift v ρ₀ (famZMod_11 ρ₀ J) (pairVariables X A₂)))
-  rw [dist_comm ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (artinLSeriesMatrix ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₂))] at h4
+  rw [dist_comm ((w.core P).evalEqZero_2 (coreInProof_24 P sc.n (weightedProfile ρ₀ g) E v ⊞₂ coreInProof_27 P ρ₀ A₂))] at h4
   linarith
 
 end ArtinLSeries.ShiftedCoefficientFamilies.DependsOnCoreTheory

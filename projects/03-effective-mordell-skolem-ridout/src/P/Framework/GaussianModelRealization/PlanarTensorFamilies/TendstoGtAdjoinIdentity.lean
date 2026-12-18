@@ -51,8 +51,8 @@ theorem tendstoGtAdjoinIdentity (hF : F.IsPositivelyHomogeneous) (hx : x.IsFinit
     (fun o : Bool => if o then ((cMFieldProperties_2 I j x).evalIff a).up β else mvPolynomialMatrix.subInProof_9 _) fun _ _ => 1
   simp only [apply_ite (mvPolynomialMatrix.evalIff · s), evalIffIdentity_6, evalIffIdentity_14, evalIffIdentity, mul_one] at h
   rw [adjoinIdentity_5, h]
-  refine le_antisymm (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) (fun o => ?_) _) one_pos)
-    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) (fun o => ?_) _) one_pos)
+  refine le_antisymm (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) (fun o => ?_) _) one_pos)
+    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) (fun o => ?_) _) one_pos)
   · cases o
     · exact mvPolynomialMatrix.ZXCondition.reflImpl _
     · exact (eqvEvalIff hx ha).1.up le_rfl

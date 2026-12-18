@@ -18,7 +18,7 @@ variable {F K : Type} [Field F] [NumberField F] [Field K] [Algebra F K] {η : Fr
 
 private theorem ContinuousOnPtsCondition.aevalMemAdjoin (h : η.ContinuousOnPtsCondition l W y G) {Q : F[X]} (hQ : ValuationCoeffCondition l Q) :
     aeval η.T Q ∈ W :=
-  h.uMemW (aevalMemAbcAndLogarithmicRadical hQ)
+  h.uMemW (aeval_mem_integralClosureAtPlace hQ)
 
 private theorem ContinuousOnPtsCondition.coeffInProof_32 (h : η.ContinuousOnPtsCondition l W y G) (j : ℕ) : ValuationCoeffCondition l (G.coeff j) := by
   have hP := h.finsuppEqAdd

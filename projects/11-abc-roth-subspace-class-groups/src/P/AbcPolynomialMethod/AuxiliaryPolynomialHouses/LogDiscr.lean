@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ExplicitBoundsCondition
+import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ShiftedThresholdCoeff
 
 noncomputable section
 namespace ExplicitBounds.SubspaceTheorem.WittAuxiliaryPolynomial
@@ -37,7 +37,7 @@ theorem logLeLogIdeal_2 {N : ℕ} (T : Finset (FinitePlace F))
 
 theorem logDiscr_15 : ExplicitBoundsCondition_25 := by
   intro IsUnitSubmonoidCondition expInProof_149 N q d t u hN F _ _ hd B hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hw hvImpl hvol hJImpl ξ hξ hMonoIdentity_5
-  simp only [arithmeticRothExplicitBounds, arithmeticRoth_26] at hJImpl
+  simp only [shiftedThresholdCoeff, fullExponentConstant] at hJImpl
   push_cast at hJImpl
   have hD : 0 ≤ Real.log |(discr F : ℝ)| := by
     rw [Real.log_abs]

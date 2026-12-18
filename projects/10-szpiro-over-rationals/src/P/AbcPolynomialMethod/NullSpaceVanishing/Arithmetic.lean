@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.NullSpaceVanishing.MvPolynomialPrimeCondition
 
 open scoped BigOperators
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial ConstantTuple
 
 theorem prodEqSum_4 {ι R : Type} [Fintype ι] [CommMonoid R] (q : R) (e d : ι → ℕ) (x : ι → R)
@@ -67,4 +67,4 @@ theorem arithmeticInProof_68 : MvPolynomialPrimeCondition_13 := by
   · simp only [elimTraceEnd_4, elimTraceEnd_5, pow_zero, one_mul]
     rcases l with m | c | ⟨j, f⟩ | ⟨j, m⟩ | _ <;> simp [eisensteinSeriesUpperHalfPlane]
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

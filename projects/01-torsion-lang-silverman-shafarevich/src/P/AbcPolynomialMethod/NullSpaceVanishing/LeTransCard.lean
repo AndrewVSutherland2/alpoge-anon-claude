@@ -18,7 +18,7 @@ private theorem algebraMapLeTotalDegree {ι R S : Type} [CommSemiring R] [CommSe
 
 theorem leTransCard (hT : NumberFieldLogCondition) (h1 : PrimeDepCondition_7) (lamInProof_79 : PrimeDepCondition_12) (h1f : PrimeDepCondition_4) (h2 : ArithmeticAllDegreesFormCondition)
     (mulNegOfNegOfPos_8 : CardSubgroupElimCondition) (cardCondition_65 : CardCondition_14) (h9Impl : CardPrimeCondition) (h10Impl : CardPrimeCondition_4) (mulNegOfNegOfPos_7 : CardPrimeCondition_5) (h11Impl : ConstantSizeCIntermediateField)
-    (hτ1 : E.ConstantHAbcStatementCondition.SubgroupElimCondition) (hopImpl : RulesConditionSubgroupElimCondition) (hslImpl : NumberFieldMvPolynomialCondition_24) (hV : NumberFieldCardCondition_5) (hR : NumberFieldPrimeCondition_12) :
+    (hτ1 : E.IntegerCriterionBudgetOfCoprimeBudget.SubgroupElimCondition) (hopImpl : RulesConditionSubgroupElimCondition) (hslImpl : NumberFieldMvPolynomialCondition_24) (hV : NumberFieldCardCondition_5) (hR : NumberFieldPrimeCondition_12) :
     ConstantCConstantHCondition_2 := by
   intro B hM F _ _ ι κ _ _ n s k J hι hκ hn hnk hs hJImpl pl w g τ γ M hτ hplImpl hM0Impl hMJ
   have hk1Impl : 1 ≤ k := le_trans hn hnk

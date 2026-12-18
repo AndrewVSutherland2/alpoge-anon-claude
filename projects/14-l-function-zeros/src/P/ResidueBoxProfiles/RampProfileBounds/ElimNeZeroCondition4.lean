@@ -8,7 +8,7 @@ public import P.ResidueBoxProfiles.RampProfileBounds.HrUnfold
 public import P.ResidueBoxProfiles.RampProfileBounds.SumEqCard
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.SqrtBound
 public import P.RationalPointApproximation.FamilyOperations.DistLeAdd3
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 import P.GaloisPrimeEstimates.ResidueVariableSplitting.SubmoduleElimZMod
@@ -32,7 +32,7 @@ def ElimNeZeroCondition_12 : Prop :=
     sc.T ^ C * elimInProof_9 ≤ Q → 10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
     Real.log FixMemMvPolynomialSymplecticGroup + Real.log h + 40 * Real.log sc.T ≤ US → Real.log FixMemMvPolynomialSymplecticGroup ≤ US → 2 * Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ) →
     zc ≤ Real.log q₁ → zc ≤ Real.log elimInProof_9 → envInProof ≤ Real.log Q → Real.log q₁ ≤ z →
-    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
+    centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∀ ζ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₁ ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ x)) →
         ∀ (B' : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => Q) (Z : MixedSampleSpace → BoxShearEstimates.Box fun _ : SubringOrderExponentTestData Φ β r => elimInProof_9),
@@ -88,19 +88,19 @@ theorem hCMaxMaxElim : ElimNeZeroCondition_12 := by
     have a1 := hE.maxBound
     exact le_trans (le_self_pow₀ coefficientNormInProof (by omega)) a1
   have listHeightLog : 0 < h := lt_of_lt_of_le hT0Impl intermediateFieldInProof_131
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator β r := by
     have := hN.hOneLeR
-    have : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+    have : 1 ≤ interpDenominator β r := by unfold interpDenominator; omega
     exact_mod_cast this
-  have hMulEqMulNonneg_3 : 0 < artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := by
-    unfold artinLSeriesCutOutInWeight_3
+  have hMulEqMulNonneg_3 : 0 < centerScale h * interpDenominator β r := by
+    unfold centerScale
     positivity
-  set t : ℝ≥0 := Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) with adicAbvAddLeMax_2
+  set t : ℝ≥0 := Real.toNNReal (centerScale h * interpDenominator β r) with adicAbvAddLeMax_2
   have ht : 0 < t := Real.toNNReal_pos.mpr hMulEqMulNonneg_3
-  have normAddLe : (t : ℝ) = artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := Real.coe_toNNReal _ hMulEqMulNonneg_3.le
+  have normAddLe : (t : ℝ) = centerScale h * interpDenominator β r := Real.coe_toNNReal _ hMulEqMulNonneg_3.le
   have htT : sc.T ≤ (t : ℝ) := by
     rw [normAddLe]
-    unfold artinLSeriesCutOutInWeight_3
+    unfold centerScale
     nlinarith only [algebraMapInProof_148, listHeightLog, intermediateFieldInProof_131]
   have hc := ResidueFamilyEstimates.distLeAdd_23 (k := 3) (by norm_num) injectiveInProof_13 gcdCondition ht
     (fun i => setoidInProof (some (onePointZMod_3 i)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl))

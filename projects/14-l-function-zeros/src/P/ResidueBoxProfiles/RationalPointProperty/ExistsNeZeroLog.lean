@@ -259,10 +259,10 @@ theorem existsNeZeroLog_12 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
       rw [le_div_iff₀ filterInProof_54]; nlinarith
     linarith
   have hLeTransIdentity_107 : (stepCount β r : ℝ) ≤ T := le_trans isLtInProof_6.realInProof_8 hPowBound_3
-  have continuousInProof_99 : ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) : ℝ) = (stepCount β r : ℝ) + 2 * r := by simp [artinLSeriesCutOutInWeight_2]
+  have continuousInProof_99 : ((interpDenominator β r : ℝ≥0) : ℝ) = (stepCount β r : ℝ) + 2 * r := by simp [interpDenominator]
   have hpc : (((2 * r : ℝ≥0)) : ℝ) = 2 * r := by push_cast; ring
   have key := logBound_491 (T := T) (G := G) (m := (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ))
-    (ρ := ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) : ℝ)) (a := (stepCount β r : ℝ)) (p := (((2 * r : ℝ≥0)) : ℝ)) subgroupInProof_18 hIndepGt hm0 hMulLeT
+    (ρ := ((interpDenominator β r : ℝ≥0) : ℝ)) (a := (stepCount β r : ℝ)) (p := (((2 * r : ℝ≥0)) : ℝ)) subgroupInProof_18 hIndepGt hm0 hMulLeT
     (by rw [continuousInProof_99]; linarith) (by rw [continuousInProof_99]; linarith) (Nat.cast_nonneg _) (by rw [hpc]; positivity)
     (by rw [hpc]; linarith)
   obtain ⟨k1Impl, k2Impl, k3, k4, k5, k6, frameInProof_6, frameInProof_7, frameInProof_21, frameInProof_36⟩ := key
@@ -289,10 +289,10 @@ theorem existsNeZeroLog_12 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     have : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * Real.log Q ≤ T * T :=
       mul_le_mul (hMulLeT.trans hPowEqPowLePowRight_4) hQ (Real.log_natCast_nonneg Q) hT0Impl.le
     nlinarith
-  have h2 := rationalPointSmul hCardLeR (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) k1Impl k2Impl k3 hpi
+  have h2 := rationalPointSmul hCardLeR (interpDenominator β r : ℝ≥0) k1Impl k2Impl k3 hpi
   have h3 := ShiftedCoefficientFamilies.logLeSqrt (q' := fun _ : SubringOrderExponentTestData Φ β r => Q') hCardLeR (some (onePointZMod_3 i)) (2 * r : ℝ≥0) k4
     (σ := T) coefficientNormInProof k5 hH (k6.trans (by linarith)) frameInProof_6 h2
-  have h4 := rationalPointSmul hCardLeR ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (by rw [NNReal.coe_inv]; exact frameInProof_7) (k6.trans (by linarith)) frameInProof_6 h3
+  have h4 := rationalPointSmul hCardLeR ((interpDenominator β r : ℝ≥0)⁻¹) (by rw [NNReal.coe_inv]; exact frameInProof_7) (k6.trans (by linarith)) frameInProof_6 h3
   unfold setoidInProof
   refine ArtinLSeries.BoxShearEstimates.coeffCondition_7 (rationalPoint h4 (by rw [NNReal.coe_inv]; exact frameInProof_21) le_rfl ?_)
   rw [NNReal.coe_inv]

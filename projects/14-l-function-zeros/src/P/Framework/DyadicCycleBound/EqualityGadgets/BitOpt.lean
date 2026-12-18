@@ -48,7 +48,7 @@ def submoduleInProof_303 (π : D → Equiv.Perm X) (cl : intermediateFieldInProo
     (n : intermediateFieldInProof_6 D IsSymmSubCondition → X → (R → F) → ℕ) (bit : (TwoFamGenSymData D IsSymmSubCondition × X) × Fin 𝒜.z → Bool ⊕ Unit → R)
     (ψ : Bool ⊕ Bool → (Fin 4 → Fin 4 → 𝒜.W) → submoduleInProof_3)
     (ω : R → F) (a : X × FrameCondition D IsSymmSubCondition → Λ → 𝒜.W) : submoduleInProof_3 :=
-  adjoinEqTop (sumMemSubmodule_2 π cl (n · · ω) a) * ∏ g, ∏ o, mulIdentity_50 (𝓦 := 𝒜.relativeInequalityAt_3) ψ (toAffinePoint (injectiveInjective (n · · ω) o g))
+  adjoinEqTop (sumMemSubmodule_2 π cl (n · · ω) a) * ∏ g, ∏ o, mulIdentity_50 (𝓦 := 𝒜.tensorClass) ψ (toAffinePoint (injectiveInjective (n · · ω) o g))
     (ofNatCond_2 cl g (injectiveInjective (n · · ω) o g)) (fun j => encodeBound_2 (submoduleCard_2 bit o ω g j))
     (∀ j : Fin 𝒜.z, ActValidCondition (j < toAffinePoint (injectiveInjective (n · · ω) o g)) (submoduleCard_2 bit o ω g j))
     fun v => a (injectiveInjective_2 π g v o)
@@ -83,7 +83,7 @@ lemma powerSeriesExpand {lab : R → Option (ℕ × Bool)} {ψ : Bool ⊕ Bool �
   rw [submoduleInProof_303, Fintype.prod_prod_type (α₁ := TwoFamGenSymData D IsSymmSubCondition × X),
     Fintype.prod_prod_type (α₁ := TwoFamGenSymData D IsSymmSubCondition)]
   congr 1
-  exact prod_congr rfl fun g _ => prod_congr rfl fun o _ => (submoduleEqMulIdentity (𝓦 := 𝒜.relativeInequalityAt_3) _).symm
+  exact prod_congr rfl fun g _ => prod_congr rfl fun o _ => (submoduleEqMulIdentity (𝓦 := 𝒜.tensorClass) _).symm
 
 variable {bit : (TwoFamGenSymData D IsSymmSubCondition × X) × Fin 𝒜.z → Bool ⊕ Unit → R} {G : (R → F) → Prop}
 
@@ -93,7 +93,7 @@ private lemma toAffineIdentity_8 {z : ℕ} [Fact (2 ≤ z)] (n bit) (ω : R → 
 
 lemma monoConditionGtSubmodule (A : IsCompactIsOpenCondition 𝒜.W) (o : X) (hμ : MonoCondition 𝒜.Γ c₁ (evalGtIdentity n bit o)) (g : TwoFamGenSymData D IsSymmSubCondition) (v : Fin 4)
     (j : Option (Fin 𝒜.z)) :
-    MonoCondition 𝒜.Γ (19 * c₁ + 6000) fun ω => submoduleInProof_256 (𝓦 := 𝒜.relativeInequalityAt_3) A (!opt (evalGtIdentity n bit o ω))
+    MonoCondition 𝒜.Γ (19 * c₁ + 6000) fun ω => submoduleInProof_256 (𝓦 := 𝒜.tensorClass) A (!opt (evalGtIdentity n bit o ω))
       (toAffinePoint (injectiveInjective (n · · ω) o g)) (ofNatCond_2 cl g (injectiveInjective (n · · ω) o g)) (fun j => encodeBound_2 (submoduleCard_2 bit o ω g j))
       (∀ j : Fin 𝒜.z, ActValidCondition (j < toAffinePoint (injectiveInjective (n · · ω) o g)) (submoduleCard_2 bit o ω g j)) v j := by
   rcases j with _ | j
@@ -108,7 +108,7 @@ lemma monoConditionGtSubmodule (A : IsCompactIsOpenCondition 𝒜.W) (o : X) (h�
       Fintype.equivFin _ t < Fintype.equivFin _ (j, i))
     subringInProof_459).evalEqZero hμ).evalEqZero
     (MonoCondition.cardGt_9 fun b => bit ((g, o), j) b)).map (fun x =>
-      submoduleInProof_262 (𝓦 := 𝒜.relativeInequalityAt_3) A (!opt x.1.2) (toAffinePoint (x.1.2 g).1) (ofNatCond_2 cl g (x.1.2 g).1) v j (encodeBound_2 x.2)
+      submoduleInProof_262 (𝓦 := 𝒜.tensorClass) A (!opt x.1.2) (toAffinePoint (x.1.2 g).1) (ofNatCond_2 cl g (x.1.2 g).1) v j (encodeBound_2 x.2)
         x.1.1) |>.mono ?_ |>.congr fun ω => ?_
   · simp <;> omega
   simp only [submoduleInProof_256, Option.elim]

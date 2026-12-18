@@ -17,7 +17,7 @@ private theorem subMembership_40 {k : ℕ} {ι : Type} [Finite ι] (c : ι → F
   · rintro ⟨l, hl⟩
     exact ⟨e.symm l, hl⟩
 
-private theorem arithmeticRothMap {k : ℕ} : AddSubgroupCondition_7 (∅ : Set (Fin k → ℤ)) :=
+private theorem cosetUnion_empty {k : ℕ} : AddSubgroupCondition_7 (∅ : Set (Fin k → ℤ)) :=
   ⟨0, Fin.elim0, Fin.elim0, by ext x; simp⟩
 
 private theorem subMembership_39 {k : ℕ} (c : Fin k → ℤ) (H : AddSubgroup (Fin k → ℤ)) :
@@ -52,7 +52,7 @@ private theorem subMembership_42 {k : ℕ} {ι : Type} (c : ι → Fin k → ℤ
       simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       exact fun hx => h ⟨x, hx⟩
     rw [hC]
-    exact arithmeticRothMap
+    exact cosetUnion_empty
 
 private theorem memIInterMemOfPredEq {k : ℕ} {ι : Type} [Finite ι] (E : ι → Set (Fin k → ℤ))
     (hE : ∀ i, AddSubgroupCondition_7 (E i)) : AddSubgroupCondition_7 (⋂ i, E i) := by
@@ -105,7 +105,7 @@ private theorem prodIdentity_184 {G : Type} [CommGroup G] {k m : ℕ}
       simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       exact fun hn => h ⟨n, hn⟩
     rw [hC]
-    exact arithmeticRothMap
+    exact cosetUnion_empty
 
 theorem unfoldProdIdentity : CommGroupCondition := by
   unfold CommGroupCondition

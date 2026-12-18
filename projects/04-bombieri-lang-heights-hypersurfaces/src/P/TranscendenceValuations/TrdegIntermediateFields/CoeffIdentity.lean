@@ -24,11 +24,11 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
     · by_cases q' : BoundedByJacobianPow D O 1 Θ 1
       · have := (q'.pow w).smul (g' := b o) (γ' := 1) (by rw [one_pow, mul_one]; exact (O.valuation_le_one_iff _).2 (q o))
         rw [mul_one] at this
-        exact relativeInequalityAt_9 un (r := 0) (by rwa [pow_zero, mul_one]) (Nat.zero_le _)
+        exact boundedByJacobianPow_mul_pow_of_le un (r := 0) (by rwa [pow_zero, mul_one]) (Nat.zero_le _)
       · rw [hAbsLeIdentity_4 O q q']
         exact kl o O comapInProof π un
     · rw [μ1 O q, ceilDiv_zero]
-      exact relativeInequalityAt_9 un (kl o O comapInProof π un) (Nat.sub_le _ _)
+      exact boundedByJacobianPow_mul_pow_of_le un (kl o O comapInProof π un) (Nat.sub_le _ _)
   obtain ⟨i₀⟩ : Nonempty σ := Fintype.card_pos_iff.1 (by omega)
   have b0Impl : b none ≠ 0 := (div_ne_zero_iff.1 (tb.1.ne_zero i₀)).2
   choose T T1 T2Impl using surjectiveEqTop σ uniformBounds fg
@@ -87,8 +87,8 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
     by_cases x : ∀ a ∈ A, a ∈ U
     · have := (genIdentity none U d π p).mul ((r1 none U y d).2 x)
       rw [mul_one, mul_right_comm, Option.elim_none, one_mul] at this
-      exact relativeInequalityAt_9 p this l.2
-    · exact relativeInequalityAt_9 p (rangeEqD vEqZero valuationIff uniformBounds submoduleZMod powMemMem i d p x (gt U d π p)) l.1
+      exact boundedByJacobianPow_mul_pow_of_le p this l.2
+    · exact boundedByJacobianPow_mul_pow_of_le p (rangeEqD vEqZero valuationIff uniformBounds submoduleZMod powMemMem i d p x (gt U d π p)) l.1
   obtain ⟨β, eβ⟩ : ∃ β : Option A → S, ∀ o, β o = φ ⟨_, r2 o⟩ := ⟨_, fun _ => rfl⟩
   have hValuePos_27 : β none ≠ 0 := (eβ none).trans_ne ((valuationIff_44 lo _).2 ((congrArg (fun x => O.valuation (u i ^ m * x)) (one_mul t)).trans v1))
   have hAevalEqDFunLike : ∀ o, β o ∈ submoduleInProof_2 φ (u i) E ν m := fun o => ⟨_, ⟨_, (rr _ _).2 (genIdentity o), rfl⟩, (eβ o).symm⟩
@@ -147,7 +147,7 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
     rw [dif_neg j.2] at this
     rw [← this, ← x1, ← map_mul]
     exact congrArg φ (Subtype.ext ((congrArg (x i * · : K → K) e).trans (mul_div_cancel₀ _ n1)))
-  · exact relativeInequalityAt_9 p (fa j U d π p) (by rw [Pi.zero_apply, ceilDiv_zero]; exact Nat.sub_le _ _)
+  · exact boundedByJacobianPow_mul_pow_of_le p (fa j U d π p) (by rw [Pi.zero_apply, ceilDiv_zero]; exact Nat.sub_le _ _)
   · obtain ⟨π, p⟩ := valuationIdentity_2 d.1
     have := fa j U d π p
     rwa [hNeInProof_2 U (μ2 U q (idealMemAdjoin p ((cardIdentity_14 inlInr_2).2.2.2 _ (hElimIdentity_37 U fun e => (valueNeZero_2 U q).1.ne' (e ▸ hSmallIdentity_4))) this l)), (cardIdentity_14 inlInr_2).1, Nat.sub_self, pow_zero, mul_one] at this

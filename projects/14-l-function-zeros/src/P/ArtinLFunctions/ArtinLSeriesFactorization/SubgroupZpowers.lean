@@ -82,11 +82,11 @@ theorem subgroupZpowersEqSubgroup (σ : G) (g : (Σ H : Subgroup G, (H →* ℂ�
 
 theorem subgroupEqOne_3 (σ : G) :
     ∑ ψ : Subgroup.zpowers σ →* ℂˣ,
-      starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) * (artinLSeries_14 ψ : ℂ) = 1 := by
+      starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) * (trivialCharIndicator ψ : ℂ) = 1 := by
   rw [Finset.sum_eq_single 1]
-  · simp [artinLSeries_14]
+  · simp [trivialCharIndicator]
   · intro ψ _ h
-    simp [artinLSeries_14, h]
+    simp [trivialCharIndicator, h]
   · intro h
     exact absurd (Finset.mem_univ _) h
 
@@ -95,12 +95,12 @@ end UniqueAlgEquivCarrier
 theorem subgroupEqCard_2 {G : Type} [Group G] [Fintype G] (torsionPoints_3 : SubgroupZpowersCondition_2) (hMI : SubgroupCardCondition_2)
     (σ : G) (D : G → ℂ) (hD : ∀ x, D (x * σ * x⁻¹) = D σ) :
     ∑ ψ : Subgroup.zpowers σ →* ℂˣ, starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) *
-      ∑ g, artinLSeries_3 (Subgroup.zpowers σ) ψ g * D g = (Fintype.card G : ℂ) * D σ := by
+      ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g * D g = (Fintype.card G : ℂ) * D σ := by
   have hN : (Nat.card G : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
   have h1 : ∀ g, (∑ ψ : Subgroup.zpowers σ →* ℂˣ,
-      starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) * artinLSeries_3 (Subgroup.zpowers σ) ψ g) * D g =
+      starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) * inducedLinearCharacter (Subgroup.zpowers σ) ψ g) * D g =
       (∑ ψ : Subgroup.zpowers σ →* ℂˣ,
-      starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) * artinLSeries_3 (Subgroup.zpowers σ) ψ g) * D σ := by
+      starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) * inducedLinearCharacter (Subgroup.zpowers σ) ψ g) * D σ := by
     intro g
     have hW := torsionPoints_3 G σ g
     rw [finsum_eq_sum_of_fintype] at hW
@@ -109,11 +109,11 @@ theorem subgroupEqCard_2 {G : Type} [Group G] [Fintype G] (torsionPoints_3 : Sub
     · obtain ⟨x, hx⟩ := isConj_iff.1 h
       rw [← hx, hD]
     · rw [zero_mul, zero_mul]
-  have hsplit : ∀ ψ : Subgroup.zpowers σ →* ℂˣ, ∑ g, artinLSeries_3 (Subgroup.zpowers σ) ψ g =
-      (Nat.card G : ℂ) * ((Nat.card G : ℂ)⁻¹ * ∑ g, artinLSeries_3 (Subgroup.zpowers σ) ψ g) := fun ψ => by
+  have hsplit : ∀ ψ : Subgroup.zpowers σ →* ℂˣ, ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g =
+      (Nat.card G : ℂ) * ((Nat.card G : ℂ)⁻¹ * ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g) := fun ψ => by
     rw [← mul_assoc, mul_inv_cancel₀ hN, one_mul]
   have hsum : ∑ ψ : Subgroup.zpowers σ →* ℂˣ, starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) *
-      ∑ g, artinLSeries_3 (Subgroup.zpowers σ) ψ g = (Fintype.card G : ℂ) := by
+      ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g = (Fintype.card G : ℂ) := by
     rw [Finset.sum_eq_single 1]
     · rw [hsplit 1, hMI G, ite_eq_left rfl]
       simp [Nat.card_eq_fintype_card]
@@ -122,22 +122,22 @@ theorem subgroupEqCard_2 {G : Type} [Group G] [Fintype G] (torsionPoints_3 : Sub
     · intro h
       exact absurd (Finset.mem_univ _) h
   calc ∑ ψ : Subgroup.zpowers σ →* ℂˣ, starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) *
-        ∑ g, artinLSeries_3 (Subgroup.zpowers σ) ψ g * D g
+        ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g * D g
       = ∑ g, (∑ ψ : Subgroup.zpowers σ →* ℂˣ, starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) *
-          artinLSeries_3 (Subgroup.zpowers σ) ψ g) * D g := by
+          inducedLinearCharacter (Subgroup.zpowers σ) ψ g) * D g := by
         simp only [Finset.mul_sum, Finset.sum_mul]
         rw [Finset.sum_comm]
         simp only [mul_assoc]
     _ = ∑ g, (∑ ψ : Subgroup.zpowers σ →* ℂˣ, starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) *
-          artinLSeries_3 (Subgroup.zpowers σ) ψ g) * D σ := Finset.sum_congr rfl fun g _ => h1 g
+          inducedLinearCharacter (Subgroup.zpowers σ) ψ g) * D σ := Finset.sum_congr rfl fun g _ => h1 g
     _ = (∑ ψ : Subgroup.zpowers σ →* ℂˣ, starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) *
-          ∑ g, artinLSeries_3 (Subgroup.zpowers σ) ψ g) * D σ := by
+          ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g) * D σ := by
         rw [← Finset.sum_mul, Finset.sum_comm]
         simp only [Finset.mul_sum]
     _ = (Fintype.card G : ℂ) * D σ := by rw [hsum]
 
-theorem unfoldEqInProof_31 {H : Type*} [Group H] (ψ : H →* ℂˣ) : artinLSeries_14 ψ = 0 ∨ artinLSeries_14 ψ = 1 := by
-  unfold artinLSeries_14
+theorem unfoldEqInProof_31 {H : Type*} [Group H] (ψ : H →* ℂˣ) : trivialCharIndicator ψ = 0 ∨ trivialCharIndicator ψ = 1 := by
+  unfold trivialCharIndicator
   split_ifs <;> simp
 
 theorem logDerivIdentity {F E L : ℂ → ℂ} {L' s : ℂ} {t : ℕ} (ht : t = 0 ∨ t = 1) (hs : 1 < s.re)
@@ -191,34 +191,34 @@ theorem matrixPrimeDiscr (hH : NumberFieldDifferentiableCondition) (hR : NumberF
   choose F finiteDimensionalInProof_43 hSubIdentity_3 submoduleExt SubringEqvCondition modelInProof_49 using fun k : Σ H : Subgroup Gal(M/ℚ), (H →* ℂˣ) =>
     normBoundInProof_25 hH hR k.1 k.2
   choose E hE using fun k : Σ H : Subgroup Gal(M/ℚ), (H →* ℂˣ) =>
-    GalIsDedekindDomainTheory.sumEqDeriv hR k.1 k.2
+    LogEulerProduct.sumEqDeriv hR k.1 k.2
   choose detFinThree_13 hE0 hSwap_2 zpowersInProof submoduleSpanInProof_53 using hE
   choose etaleCoordinates hEb using hSwap_2
   choose subalgebraMatrixOfReal hMulLeJ zpowersInProof_2 using zpowersInProof
   choose IsDomainHenselianLocalRingCondition extInProof_5 using fun k : Σ H : Subgroup Gal(M/ℚ), (H →* ℂˣ) =>
-    GalIsDedekindDomainTheory.normLeC_13 (artinLSeries_3 k.1 k.2)
+    LogEulerProduct.normLeC_13 (inducedLinearCharacter k.1 k.2)
   obtain ⟨φ⟩ := (inferInstance : Nonempty (M →+* ℂ))
   obtain ⟨τ, hτ⟩ := complexEmbeddingEqOne φ
   have hlowImpl : ∀ k (t : ℝ), Real.exp (-IsDomainHenselianLocalRingCondition k) * subalgebraMatrixOfReal k ≤ ‖F k (2 + t * I) * E k (2 + t * I)‖ := by
     intro k t
     have hreImpl : (2 + t * I : ℂ).re = 2 := by simp
     rw [norm_mul, hSubIdentity_3 k _ (by rw [hreImpl]; norm_num), norm_mul, Complex.norm_exp]
-    have h1 : 1 ≤ ‖(2 + t * I - 1 : ℂ) ^ artinLSeries_14 k.2‖ := by
+    have h1 : 1 ≤ ‖(2 + t * I - 1 : ℂ) ^ trivialCharIndicator k.2‖ := by
       rw [norm_pow]
       apply one_le_pow₀
       have h := Complex.abs_re_le_norm (2 + t * I - 1 : ℂ)
       have h' : (2 + t * I - 1 : ℂ).re = 1 := by simp; norm_num
       rw [h', abs_one] at h
       exact h
-    have h2 : Real.exp (-IsDomainHenselianLocalRingCondition k) ≤ Real.exp (artinLSeries_6 (artinLSeries_3 k.1 k.2) (2 + t * I)).re := by
+    have h2 : Real.exp (-IsDomainHenselianLocalRingCondition k) ≤ Real.exp (artinLSeries_6 (inducedLinearCharacter k.1 k.2) (2 + t * I)).re := by
       apply Real.exp_le_exp.2
       have := extInProof_5 k (2 + t * I) (by rw [hreImpl])
-      have := Complex.abs_re_le_norm (artinLSeries_6 (artinLSeries_3 k.1 k.2) (2 + t * I))
-      have := neg_abs_le (artinLSeries_6 (artinLSeries_3 k.1 k.2) (2 + t * I)).re
+      have := Complex.abs_re_le_norm (artinLSeries_6 (inducedLinearCharacter k.1 k.2) (2 + t * I))
+      have := neg_abs_le (artinLSeries_6 (inducedLinearCharacter k.1 k.2) (2 + t * I)).re
       linarith
     have h3 := zpowersInProof_2 k (2 + t * I) (by rw [hreImpl])
     calc Real.exp (-IsDomainHenselianLocalRingCondition k) * subalgebraMatrixOfReal k
-        ≤ (1 * Real.exp (artinLSeries_6 (artinLSeries_3 k.1 k.2) (2 + t * I)).re) * ‖E k (2 + t * I)‖ := by
+        ≤ (1 * Real.exp (artinLSeries_6 (inducedLinearCharacter k.1 k.2) (2 + t * I)).re) * ‖E k (2 + t * I)‖ := by
           rw [one_mul]; exact mul_le_mul h2 h3 (hMulLeJ k).le (Real.exp_pos _).le
       _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le)
           (norm_nonneg _)
@@ -245,9 +245,9 @@ theorem matrixPrimeDiscr (hH : NumberFieldDifferentiableCondition) (hR : NumberF
     ⟨∑ k, |SubringEqvCondition k|, fun k => (le_abs_self _).trans
       (Finset.single_le_sum (f := fun k => |SubringEqvCondition k|) (fun k _ => abs_nonneg _) (Finset.mem_univ k))⟩
   have differentiableOnEqExp : ∀ k {s : ℂ}, 1 < s.re → deriv (fun z => F k z * E k z) s / (F k s * E k s) =
-      (artinLSeries_14 k.2 : ℂ) / (s - 1) + deriv (artinLSeries_6 (artinLSeries_3 k.1 k.2)) s + deriv (E k) s / E k s :=
+      (trivialCharIndicator k.2 : ℂ) / (s - 1) + deriv (artinLSeries_6 (inducedLinearCharacter k.1 k.2)) s + deriv (E k) s / E k s :=
     fun k s hs => logDerivIdentity (unfoldEqInProof_31 k.2) hs
-      (GalIsDedekindDomainTheory.hasDerivAtHeightOneSpectrum (artinLSeries_3 k.1 k.2) hs).differentiableAt.hasDerivAt
+      (LogEulerProduct.hasDerivAtHeightOneSpectrum (inducedLinearCharacter k.1 k.2) hs).differentiableAt.hasDerivAt
       ((detFinThree_13 k) s) (hE0 k s (by linarith)) (hSubIdentity_3 k)
   exact ⟨{
     idx := Σ H : Subgroup Gal(M/ℚ), (H →* ℂˣ)
@@ -287,7 +287,7 @@ theorem matrixPrimeDiscr (hH : NumberFieldDifferentiableCondition) (hR : NumberF
     rootIff := fun σ s hs => by
       show HasSum _ (1 / ((Fintype.card Gal(M/ℚ) : ℂ) * (s - 1)) -
         ∑ k, subgroupZpowers_2 σ k * (deriv (fun z => F k z * E k z) s / (F k s * E k s)))
-      convert (GalIsDedekindDomainTheory.PadicAlgClCondition_2.summablePrimeDiscr σ hs).hasSum using 1
+      convert (LogEulerProduct.PadicAlgClCondition_2.summablePrimeDiscr σ hs).hasSum using 1
       change _ = primeDiscr_2 σ s
       have hs1 : s - 1 ≠ 0 := by
         intro h
@@ -297,8 +297,8 @@ theorem matrixPrimeDiscr (hH : NumberFieldDifferentiableCondition) (hR : NumberF
       have hN : (Fintype.card Gal(M/ℚ) : ℂ) ≠ 0 := Nat.cast_ne_zero.2 Fintype.card_ne_zero
       have hk : ∀ ψ : Subgroup.zpowers σ →* ℂˣ,
           deriv (fun z => F ⟨_, ψ⟩ z * E ⟨_, ψ⟩ z) s / (F ⟨_, ψ⟩ s * E ⟨_, ψ⟩ s) =
-            (artinLSeries_14 ψ : ℂ) / (s - 1) -
-              ∑ g, artinLSeries_3 (Subgroup.zpowers σ) ψ g * primeDiscr_2 g s := by
+            (trivialCharIndicator ψ : ℂ) / (s - 1) -
+              ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g * primeDiscr_2 g s := by
         intro ψ
         have h := submoduleSpanInProof_53 ⟨_, ψ⟩ s hs
         rw [differentiableOnEqExp ⟨_, ψ⟩ hs]
@@ -308,19 +308,19 @@ theorem matrixPrimeDiscr (hH : NumberFieldDifferentiableCondition) (hR : NumberF
       simp only [hk]
       have e1 : ∑ ψ : Subgroup.zpowers σ →* ℂˣ,
           starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) / (Fintype.card Gal(M/ℚ) : ℂ) *
-            ((artinLSeries_14 ψ : ℂ) / (s - 1) -
-              ∑ g, artinLSeries_3 (Subgroup.zpowers σ) ψ g * primeDiscr_2 g s) =
+            ((trivialCharIndicator ψ : ℂ) / (s - 1) -
+              ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g * primeDiscr_2 g s) =
           (∑ ψ : Subgroup.zpowers σ →* ℂˣ,
-            starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) * (artinLSeries_14 ψ : ℂ)) /
+            starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) * (trivialCharIndicator ψ : ℂ)) /
               ((Fintype.card Gal(M/ℚ) : ℂ) * (s - 1)) -
           (∑ ψ : Subgroup.zpowers σ →* ℂˣ, starRingEnd ℂ (ψ ⟨σ, Subgroup.mem_zpowers σ⟩ : ℂ) *
-            ∑ g, artinLSeries_3 (Subgroup.zpowers σ) ψ g * primeDiscr_2 g s) /
+            ∑ g, inducedLinearCharacter (Subgroup.zpowers σ) ψ g * primeDiscr_2 g s) /
               (Fintype.card Gal(M/ℚ) : ℂ) := by
         rw [Finset.sum_div, Finset.sum_div, ← Finset.sum_sub_distrib]
         refine Finset.sum_congr rfl fun ψ _ => ?_
         field_simp
       have h2 := subgroupEqCard_2 torsionPoints_3 hMI σ (fun g => primeDiscr_2 g s)
-        (fun x => GalIsDedekindDomainTheory.mulIdentity_822 σ x s)
+        (fun x => LogEulerProduct.mulIdentity_822 σ x s)
       beta_reduce at h2
       rw [e1, subgroupEqOne_3, h2]
       field_simp

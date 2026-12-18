@@ -125,7 +125,7 @@ theorem valueEqZero_497 {X : Type} [TopologicalSpace X] {𝒯 : Set X} (hc : IsP
 
 open Pointwise in
 theorem gramCard_2 : CoefficientNormExpCondition := by
-  intro l1 l2Impl gram _ aevalEqSpan proveClosedDistanceConstraints_2 g
+  intro l1 l2Impl gram _ aevalEqSpan argumentInProof_182 g
   obtain ⟨c₁, hs⟩ := aevalEqSpan g
   obtain ⟨c₂, hg⟩ := gram ((idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) × (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g))
   obtain ⟨m, hm⟩ : ∃ m : ℝ, m = Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g) := ⟨_, rfl⟩
@@ -157,7 +157,7 @@ theorem gramCard_2 : CoefficientNormExpCondition := by
   have hs0 : Stab (Dd (ofRealIdentity (τ false)) (ofRealIdentity (τ false))) (Set.range y) := by
     refine fun z hz => (Submodule.span_le (p := (submoduleInProof_67 (Set.range y)).comap _)).2 ?_ hz
     rintro _ ⟨_, ⟨γ, rfl⟩, rfl⟩
-    exact ((proveClosedDistanceConstraints_2 g).2 G ρ 𝒯 F).2 false false _ hΛ τ hτ v ⟨1, hy1⟩ (by rw [h0]; exact Submodule.zero_mem _) γ
+    exact ((argumentInProof_182 g).2 G ρ 𝒯 F).2 false false _ hΛ τ hτ v ⟨1, hy1⟩ (by rw [h0]; exact Submodule.zero_mem _) γ
   have hs1 : ∀ τ' ∈ 𝒯, Stab (Dd (ofRealIdentity (τ' false)) (ofRealIdentity (τ' false))) (Set.range y) := by
     intro τ' hτ' z hz
     have h := (submoduleInProof_67 (Set.range y)).add_mem (F.key false false _ hΛ τ' hτ' τ hτ z hz) (hs0 z hz)

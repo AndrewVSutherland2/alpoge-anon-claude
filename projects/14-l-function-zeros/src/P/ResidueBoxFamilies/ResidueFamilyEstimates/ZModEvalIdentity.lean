@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EntryLoc
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ZModLePow
-public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ActComapSubmodule
+public import P.ResidueBoxFamilies.ResidueFamilyEstimates.LeUnderPullback
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ZModGt
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ZModGt2
 

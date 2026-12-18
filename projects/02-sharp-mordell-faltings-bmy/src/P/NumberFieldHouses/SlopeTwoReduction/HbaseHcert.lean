@@ -22,9 +22,9 @@ theorem coeffLeCard (r : ℕ) (hr : 1 ≤ r) : 8 * (r + 1) ^ 3 ≤ existsSubalge
     _ ≤ 10 ^ 5 * r * (8 * (r + 1) ^ 3) := Nat.mul_le_mul_right _ h
     _ ≤ _ := Nat.le_succ _
 
-theorem cardBound_215 (r : ℕ) (hr : 1 ≤ r) : Fintype.card (IhCases r) ≤ numberFieldAbcStatement r := by
+theorem cardBound_215 (r : ℕ) (hr : 1 ≤ r) : Fintype.card (IhCases r) ≤ complexityBound r := by
   have hq := coeffLeCard r hr
-  have h6Impl : (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 2 ≤ numberFieldAbcStatement r :=
+  have h6Impl : (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 2 ≤ complexityBound r :=
     Nat.pow_le_pow_right (by omega) (by norm_num)
   have h2 : (8 * (r + 1) ^ 3) ^ 2 ≤ (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 2 := Nat.pow_le_pow_left hq 2
   have hc : Fintype.card (IhCases r) ≤ (8 * (r + 1) ^ 3) ^ 2 := by
@@ -33,9 +33,9 @@ theorem cardBound_215 (r : ℕ) (hr : 1 ≤ r) : Fintype.card (IhCases r) ≤ nu
     nlinarith [Nat.zero_le (r ^ 6), Nat.zero_le (r ^ 4), Nat.zero_le (r ^ 3), Nat.zero_le r]
   omega
 
-theorem powLePowRightOneLePowLe (r : ℕ) (hr : 1 ≤ r) : 3 ≤ numberFieldAbcStatement r := by
+theorem powLePowRightOneLePowLe (r : ℕ) (hr : 1 ≤ r) : 3 ≤ complexityBound r := by
   have hq := coeffLeCard r hr
-  have h1 : (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 1 ≤ numberFieldAbcStatement r :=
+  have h1 : (existsSubalgebraAlgebraicIndependent r * symbolInProof r + 1) ^ 1 ≤ complexityBound r :=
     Nat.pow_le_pow_right (by omega) (by norm_num)
   have h3 : 1 ≤ (r + 1) ^ 3 := Nat.one_le_pow _ _ (by omega)
   rw [pow_one] at h1
@@ -124,7 +124,7 @@ theorem hbaseHcert : SlopeTwoWithCondition := by
   by_contra hlt
   push_neg at hlt
   have hr : 10 ≤ cellInProof t := by simp only [cellInProof]; omega
-  have subgroupInProof_124 : 3 ≤ numberFieldAbcStatement (cellInProof t) := powLePowRightOneLePowLe _ (by omega)
+  have subgroupInProof_124 : 3 ≤ complexityBound (cellInProof t) := powLePowRightOneLePowLe _ (by omega)
   obtain ⟨a, b, hb⟩ := hbase F x hx0 hx1
   have hN := abcStatementNonneg x
   have hL := valueNonneg_11 F
@@ -133,7 +133,7 @@ theorem hbaseHcert : SlopeTwoWithCondition := by
     linarith [Real.log_nonneg h1]
   have hX : (1 + Real.log (finrank ℚ F)) ^ 2 ≤ (1 + Real.log (finrank ℚ F)) ^ E := pow_le_pow_right₀ hd hE
   have hcast : ((cellInProof_3 C t : ℕ) : ℝ) =
-      (C (numberFieldAbcStatement (cellInProof t)) (numberFieldAbcStatement (cellInProof t)) : ℝ) + 40 * ((cellInProof t : ℕ) : ℝ) ^ 2 := by
+      (C (complexityBound (cellInProof t)) (complexityBound (cellInProof t)) : ℝ) + 40 * ((cellInProof t : ℕ) : ℝ) ^ 2 := by
     simp [cellInProof_3]
   rw [hcast] at hlt
   obtain ⟨h1, h2, h3, h4⟩ := powBoundInProof_1004 t (AbcStatement.ht x) (AbcStatement.logarithmicRadical x) (cfInProof F) _ _ _ hN hL hd hX
@@ -147,10 +147,10 @@ theorem hbaseHcert : SlopeTwoWithCondition := by
     (Fin 6 → Fin (existsSubalgebraAlgebraicIndependent (cellInProof t) * symbolInProof (cellInProof t) + 1)) _ c (a * b * (a + b))
     (cardBound_215 _ (by omega)) (le_trans (cardBound_289 _) (cardBound_215 _ (by omega)))
     (le_trans (cardBound_289 _) (cardBound_215 _ (by omega)))
-    (by simp [Fintype.card_fun, numberFieldAbcStatement]) le_rfl hb.eq.2
+    (by simp [Fintype.card_fun, complexityBound]) le_rfl hb.eq.2
     (by
       rw [continuousInProof_100]
-      have hK : (3 : ℝ) ≤ numberFieldAbcStatement (cellInProof t) := by exact_mod_cast subgroupInProof_124
+      have hK : (3 : ℝ) ≤ complexityBound (cellInProof t) := by exact_mod_cast subgroupInProof_124
       nlinarith [normFinrankLeMul hb])
     (by rw [continuousInProof_100]; linarith)
   have hp2 : p ≠ 2 := by omega

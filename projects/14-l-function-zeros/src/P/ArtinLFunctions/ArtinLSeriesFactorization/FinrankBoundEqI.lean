@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.IdealGal2
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+namespace ArtinLSeries.LogEulerProduct.GalIsPrimeTheory
 
 open NumberField IsDedekindDomain
 
@@ -49,4 +49,4 @@ theorem finrankBoundEqI [IsGalois K L] [IsGalois K M] (Q : Ideal (𝓞 M)) [Q.Is
   obtain ⟨g, hg, rfl⟩ := Subgroup.mem_map.mp hi
   exact ⟨g, hg, rfl⟩
 
-end ArtinLSeries.GalIsDedekindDomainTheory.GalIsPrimeTheory
+end ArtinLSeries.LogEulerProduct.GalIsPrimeTheory

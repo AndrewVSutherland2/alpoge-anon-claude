@@ -60,7 +60,7 @@ theorem rationalPointFam {sc : UltrafilterTendstoAtTopRepData} (hscImpl : Residu
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
   have hTotalDegreeLePow : (c : ℝ) ≤ k := by linarith
   have hrk : (r : ℝ) + ρ₀ ≤ k := by linarith
-  have hY := ArtinLSeries.ExistsInfinitePrimesHinnerTheory.rationalPointArtinLSeries hscImpl ρ₀ hrk J hnm
+  have hY := ArtinLSeries.ExistsInfinitePrimesHinnerTheory.isRat_approximable_weightedFamily hscImpl ρ₀ hrk J hnm
   rw [hTBound_2] at hY
   obtain ⟨ω, hω⟩ := ArtinLSeries.ExistsInfinitePrimesHinnerTheory.lBound_5 ((G ^ 18) ^ 140)
   have hCardLeR : ElimBoundHRData (G ^ 18) (G ^ 2) (1 / G ^ 2) :=

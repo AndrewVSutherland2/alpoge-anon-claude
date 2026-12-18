@@ -125,9 +125,9 @@ theorem continuousOnMatrix_3 (g r : ℕ) :
     rwa [e Ω h]
   · simp only [Function.comp_apply, frameInProof_15, e Ω h, p, Complex.exp_zero, one_smul]
 
-theorem wMemSiegel (d : 8 ∣ r) (z : r ≠ 0) {w : FactorialCarrier (Fin g) r → ℂ}
+theorem mem_thetaConstantCone_of_mem_closure (d : 8 ∣ r) (z : r ≠ 0) {w : FactorialCarrier (Fin g) r → ℂ}
     (h : w ∈ closure {y | ∃ (Ω : _) (c : ℂ), SubfieldCondition Ω ∧ y = c • expExplicitBounds r Ω})
-      (k : SubmoduleCondition_32 (w · ≠ 0)) : w ∈ siegel_2 g r := by
+      (k : SubmoduleCondition_32 (w · ≠ 0)) : w ∈ thetaConstantCone g r := by
   have d₂ : 2 ∣ r := Dvd.dvd.trans (by norm_num) d
   obtain ⟨δ, δ₀, hδ⟩ : ∃ δ : ℝ, 0 < δ ∧ ∀ b, w b ≠ 0 → 2 * δ ≤ ‖w b‖ := by
     have : ∀ᶠ δ : ℝ in nhdsWithin 0 (Set.Ioi 0), ∀ b, w b ≠ 0 → 2 * δ ≤ ‖w b‖ := by
@@ -175,10 +175,10 @@ theorem wMemSiegel (d : 8 ∣ r) (z : r ≠ 0) {w : FactorialCarrier (Fin g) r �
     exact mul_le_mul_of_nonneg_right v (norm_nonneg _)
   exact (div_le_iff₀' A₀).2 (by linarith)
 
-theorem pMemCone (d : 8 ∣ r) (z : r ≠ 0) {v} (h : v ∈ closure (siegel_2 g r))
-    (k : SubmoduleCondition_32 (v · ≠ 0)) : v ∈ siegel_2 g r := by
+theorem pMemCone (d : 8 ∣ r) (z : r ≠ 0) {v} (h : v ∈ closure (thetaConstantCone g r))
+    (k : SubmoduleCondition_32 (v · ≠ 0)) : v ∈ thetaConstantCone g r := by
   have d₂ : 2 ∣ r := Dvd.dvd.trans (by norm_num) d
-  have s : siegel_2 g r ⊆ ⋃ M ∈ {M : End ℂ (FactorialCarrier (Fin g) r → ℂ) | EndMonEquivRoundData M},
+  have s : thetaConstantCone g r ⊆ ⋃ M ∈ {M : End ℂ (FactorialCarrier (Fin g) r → ℂ) | EndMonEquivRoundData M},
       M '' {y | ∃ (Ω : _) (c : ℂ), SubfieldCondition Ω ∧ y = c • expExplicitBounds r Ω} := by
     rintro _ ⟨Ω, c, a, -, rfl⟩
     obtain ⟨Ω', c', M, b, m, -, e⟩ := subfieldConditionDistinct d₂ z a
@@ -192,7 +192,7 @@ theorem pMemCone (d : 8 ∣ r) (z : r ≠ 0) {v} (h : v ∈ closure (siegel_2 g 
   have q := image_closure_subset_closure_image M'.continuous_of_finiteDimensional ⟨v, t, rfl⟩
   rw [Set.image_image] at q
   simp only [← End.mul_apply, e, End.one_apply, Set.image_id'] at q
-  exact e' ▸ EndMonEquivRoundData.map m _ (wMemSiegel d z q
+  exact e' ▸ EndMonEquivRoundData.map m _ (mem_thetaConstantCone_of_mem_closure d z q
     (EndMonEquivRoundData.equivApplySymmApplyNe m (by rwa [e'])))
 
 end ExplicitBounds.ThetaFunctions.CompletionCondition.Cone
@@ -213,8 +213,8 @@ theorem normBoundInProof_194 (d : 2 ∣ r) (z : r ≠ 0) {l N K : ℕ} (k : K = 
     (n : K * (r * r) * (32 * K + 16) ^ g * (l + 1) ≤ N) {P : (FactorialCarrier (Fin g) r → ℂ) → ℂ}
     (p : ∀ (c : ℂ) y, P (c • y) = c ^ l * P y) (o : ∀ M, EndMonEquivRoundData M →
       DiffContOnClMetricCondition r N fun Ω => P (M (expExplicitBounds r Ω))) {S : ℝ}
-    (S₀ : 0 ≤ S) (h : ∀ y ∈ siegel_2 g r, ‖P y‖ ≤ S * ‖y‖ ^ l) :
-      ∀ y ∈ siegel_2 g r, ‖P y‖ ≤ S / 2 * ‖y‖ ^ l := by
+    (S₀ : 0 ≤ S) (h : ∀ y ∈ thetaConstantCone g r, ‖P y‖ ≤ S * ‖y‖ ^ l) :
+      ∀ y ∈ thetaConstantCone g r, ‖P y‖ ≤ S / 2 * ‖y‖ ^ l := by
   rintro _ ⟨Ω, c, s, -, rfl⟩
   obtain ⟨W, c', M, w, m, -, e⟩ := subfieldConditionDistinct d z s
   have K₀ : K ≠ 0 := by rw [k]; positivity
@@ -262,7 +262,7 @@ theorem valueEqZero_1020 : ∃ A : ℕ → ℕ, Computable A ∧ Monotone A ∧ 
     (isCompact_closedBall (0 : FactorialCarrier (Fin g) r → ℂ) 1).exists_bound_of_continuousOn
     c.continuousOn
   have S₀ : 0 ≤ S := (norm_nonneg _).trans (hS 0 (by simp))
-  have h : ∀ n : ℕ, ∀ y ∈ siegel_2 g r, ‖P y‖ ≤ S * (1 / 2) ^ n * ‖y‖ ^ l := fun n => by
+  have h : ∀ n : ℕ, ∀ y ∈ thetaConstantCone g r, ‖P y‖ ≤ S * (1 / 2) ^ n * ‖y‖ ^ l := fun n => by
     induction n with
     | zero =>
       intro y _
@@ -408,7 +408,7 @@ theorem sumEqZero_15 : ∃ A : ℕ → ℕ, Computable A ∧ Monotone A ∧ ∀ 
       exact mul_eq_zero_of_right _ (v _ o)
   obtain ⟨M', m', i⟩ := (f.mem_toFinset.1 m).matrixEqOne_24 z
   obtain ⟨u, o, e⟩ :=
-    frameEqSiegel.ge (m'.map _ ⟨Ω, 1, s, one_ne_zero, (one_smul _ _).symm⟩)
+    image_eq_thetaConstantCone.ge (m'.map _ ⟨Ω, 1, s, one_ne_zero, (one_smul _ _).symm⟩)
   have := k u o
   rwa [e, ← End.mul_apply, mul_eq_one_comm.1 i] at this
 
@@ -464,7 +464,7 @@ open MvPolynomial in
 theorem mvPolynomialLeFinrank_2 :
     ∃ A : ℕ → ℕ, Computable A ∧ ∀ (g r : ℕ), 2 ∣ r → r ≠ 0 → ∀ (k m : ℕ)
     (P : Fin m → MvPolynomial (FactorialCarrier (Fin g) r) ℂ), (∀ a, (P a).totalDegree ≤ k) →
-      LinearIndependent ℂ (fun a (u : siegel_2 g r) => MvPolynomial.eval u.1 (P a)) →
+      LinearIndependent ℂ (fun a (u : thetaConstantCone g r) => MvPolynomial.eval u.1 (P a)) →
         m ≤ (A (g + r) * (k + 1)) ^ finrank ℂ (IsIntegralAdjoinCondition g) := by
   obtain ⟨A, a₁, a₂, h⟩ := sumEqZero_15
   refine ⟨_, (((NumberFieldFinrankCondition_5.kGt_2 2).mul ⟨a₁, a₂⟩).add

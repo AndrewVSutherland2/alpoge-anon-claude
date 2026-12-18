@@ -198,9 +198,9 @@ theorem sumLeRel (hH : AtomRulesTheory.OrderReductionHypotheses T s m) (hl : ∀
     nlinarith [mul_nonneg h0 (sub_nonneg.2 h2)]
   have hAStrictBound : 1 ≤ m := by exact_mod_cast hm1
   have injRingHom := hH.k
-  have hForAllDataIdentity_4 : (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (fun a => AtomRulesTheory.Atom.SubringLamCondition T m a ∧ AtomRulesTheory.Atom.relativeInequalityAt_2 T (some r.z) a) :=
+  have hForAllDataIdentity_4 : (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (fun a => AtomRulesTheory.Atom.SubringLamCondition T m a ∧ AtomRulesTheory.Atom.MatchesPoint T (some r.z) a) :=
     ExplicitBounds.DepSmallCondition.distConditionInr T s m (explicitBounds_69 hH) r.z r.T _ (ruleInProof hH hl hr)
-  have hForAllDataIdentity : (AtomRulesTheory.up T s false (r.K T.o)).ForAllDataInProof (fun a => AtomRulesTheory.Atom.SubringLamCondition T m a ∧ AtomRulesTheory.Atom.relativeInequalityAt_2 T none a) :=
+  have hForAllDataIdentity : (AtomRulesTheory.up T s false (r.K T.o)).ForAllDataInProof (fun a => AtomRulesTheory.Atom.SubringLamCondition T m a ∧ AtomRulesTheory.Atom.MatchesPoint T none a) :=
     ExplicitBounds.DepSmallCondition.distConditionMono T s m (explicitBounds_69 hH) (r.K T.o) (hH.wf.rule r hr).2.1
   have hPowEqBy_10 : subalgebraMvPolynomial_2 (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)) ≤ 7 * m ^ 2 := by
     have h1 : subalgebraMvPolynomial_2 (AtomRulesTheory.up T s true (srcStrictBound maxIdentity r)) ≤ 7 * m ^ 2 * subalgebraMvPolynomial_2 (srcStrictBound maxIdentity r) :=

@@ -57,7 +57,7 @@ theorem valuationStrictBound (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ SupportMonom
   have hzI : ∀ v, ∃ R' : ℕ, BinaryForms.IsIntegerStepWithin (E.z v) R' := fun v => ⟨R, hz v⟩
   set T : ℕ → Fin k → ℝ := fun i v => ∑ a ∈ Finset.Ioc (2 ^ i : ℕ) (2 ^ (i + 1)),
     (FiniteMassSubmoduleSystem.rank ((E.z v).step (a : ℝ)) + 1 - FiniteMassSubmoduleSystem.rank ((E.z v).step (1 - (a : ℝ)))) with hT
-  set f : ℕ → ℝ := fun i => matrixIdentity_10 h E (artinLSeriesSubring h E.z (2 ^ i)) (2 ^ i) with hf
+  set f : ℕ → ℝ := fun i => matrixIdentity_10 h E (truncateFamily h E.z (2 ^ i)) (2 ^ i) with hf
   have hstepImpl : ∀ i, f i - CsImpl * (2 : ℝ) ^ i * ∑ v, T i v - CsImpl * (2 : ℝ) ^ i * Real.log (4 * (2 : ℝ) ^ i) ≤
       f (i + 1) := by
     intro i
@@ -77,8 +77,8 @@ theorem valuationStrictBound (k H : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ SupportMonom
   have hPrimrecIdentity : -Cb ≤ f 0 := by
     have := hbase E hH h₀ E.z hfin
     simpa [hf] using this
-  have hSupIdentity : subInProof_38 h (artinLSeriesSubring h E.z (2 ^ ν)) (2 ^ ν) = subInProof_38 h E.z (2 ^ ν) := by
-    unfold subInProof_38 artinLSeriesSubring
+  have hSupIdentity : subInProof_38 h (truncateFamily h E.z (2 ^ ν)) (2 ^ ν) = subInProof_38 h E.z (2 ^ ν) := by
+    unfold subInProof_38 truncateFamily
     congr 1
     funext p
     rw [L2Filtration.stepIdentity]

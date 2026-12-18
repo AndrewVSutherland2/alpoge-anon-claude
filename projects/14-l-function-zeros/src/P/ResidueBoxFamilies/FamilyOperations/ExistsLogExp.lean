@@ -1,13 +1,13 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.ResidueBoxFamilies.RampProfiles.ExistsNeZeroUnpairPair
 public import P.ResidueBoxProfiles.RampProfileBounds.MatrixGt
 public import P.ResidueBoxFamilies.FamilyOperations.ActAct
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsOneDivInvAnti
-public import P.ResidueBoxFamilies.FamilyOperations.ArtinLSeriesComapSubmodule
+public import P.ResidueBoxFamilies.FamilyOperations.LeUnderIndexRegrouping
 public import P.BoxTileEstimates.SaturatedSystems.PowLeExp
 public import P.ResidueBoxFamilies.FamilyOperations.LogBound
 public import P.BoxTileEstimates.TiledBoxFamilies.EtaleCoordinatesBound
@@ -22,7 +22,7 @@ namespace ArtinLSeries.CoreApproximation.SysMeasurableSumTheory
 open ArtinLSeries.CoreApproximation
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
+theorem existsLogExp_4 (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ, ∃ C c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →
     ∀ (Θ : ℝ) (r m k : ℕ), 1 ≤ m → m + k = r → r ≤ sc.n → (r : ℝ) ≤ Θ → 100 ≤ Θ → Θ ^ c ≤ sc.T →
@@ -55,8 +55,8 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ 
   let ρ : SpecAlgebraicClosureCarrier → ℕ := fun v => match v with
     | none => k
     | some _ => 0
-  have hρ : ∀ v, ((ρ v : ℕ) : ℝ≥0) = artinLSeriesFull k v := by
-    intro v; cases v <;> simp [ρ, artinLSeriesFull]
+  have hρ : ∀ v, ((ρ v : ℕ) : ℝ≥0) = infinityWeight k v := by
+    intro v; cases v <;> simp [ρ, infinityWeight]
   let kl : ℕ := ⌈(C : ℝ) * Real.log Θ / g.η⌉₊
   let hMap : ℕ := ⌈Real.log 2 / g.η⌉₊
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hByIdentity.1
@@ -186,22 +186,22 @@ theorem existsLogExp_4 (hTS : CoefficientNets.ArtinLSeriesCondition) : ∃ c₀ 
     (a := fun _ => rangeIndicator_2 g f) (fun _ => J.of_applyInProof) (fun _ => J.le_one) (fun _ => J) hPowEqBy_496 hnm hQ differentiableOnEqExp hPowEqBy_51 hLe_57 realInProof_86
     (R' := R) (R₁ := κ * R) hR hR₁
   let Y : SpecAlgebraicClosureCarrier → FamImpl w (CoefficientNets.CoeffIndex Unit κ m → ZMod q) := fun v =>
-    ShiftedCoefficientFamilies.famZMod (Q := fun _ : CoefficientNets.CoeffIndex Unit κ m => q) (artinLSeriesFull k v) fun _ => J
-  have hCoeffConditionFam : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-      (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoefficientNets.CoeffIndex Unit κ m => q') (artinLSeriesFilter_2 i) (ρ (artinLSeriesFilter_2 i) : ℝ≥0) (Y (artinLSeriesFilter_2 i))))
+    ShiftedCoefficientFamilies.famZMod (Q := fun _ : CoefficientNets.CoeffIndex Unit κ m => q) (infinityWeight k v) fun _ => J
+  have hCoeffConditionFam : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i))
+      (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : CoefficientNets.CoeffIndex Unit κ m => q') (threePoints i) (ρ (threePoints i) : ℝ≥0) (Y (threePoints i))))
       ((κ * R : ℕ) / ϖ) (ResidueFamilyEstimates.oneInProof sc 5) := by
     intro i
     rw [hρ]
-    refine expIdentityBound.2 (artinLSeriesFilter_2 i) ?_
+    refine expIdentityBound.2 (threePoints i) ?_
     intro u hu
-    fin_cases i <;> simp [artinLSeriesFilter_2] at hu <;> subst hu <;> norm_num
+    fin_cases i <;> simp [threePoints] at hu <;> subst hu <;> norm_num
   have hcoeffInProof_3 := hE w sc g invLeInv hHcell_8 hHcell_9 hHcell_7 he hByIdentity ε carrierInProof m κ hε0 hSubMemPow hη rfl hm hmn hCarrierIdentity_5 hCarrierEqBy hCarrierIdentity_2
     hLogIdentity_350 hCarrierIdentity_4 hEtaleCoordinatesEqBy_3 hCarrierEqBy_2 ϖ i₀ kl hMap hi₀ hLeTransIdentity_34 hϖ rfl hKlEqLog_2 Unit q q' Y ρ hGT hCarrierEqBy_3 realInProof_54 hLogEqLeMaxLeft_2 hCardEqBy_129
     (κ * R) (ResidueFamilyEstimates.oneInProof sc 5) hCoeffConditionFam N₁ hHq_5 hHq_13 ζ (fun α => (hζ α).2)
-  have hpc : (5 * m : ℝ≥0) + CoefficientNets.sumInProof_4 (artinLSeriesFull k) = ((5 * r - k : ℕ) : ℝ≥0) := by
+  have hpc : (5 * m : ℝ≥0) + CoefficientNets.sumInProof_4 (infinityWeight k) = ((5 * r - k : ℕ) : ℝ≥0) := by
     have h5 : 5 * r - k = 5 * m + 4 * k := by omega
     rw [h5]
-    simp [CoefficientNets.sumInProof_4, Fin.sum_univ_three, artinLSeriesFilter_2, padicIntDistinct, artinLSeriesFull]
+    simp [CoefficientNets.sumInProof_4, Fin.sum_univ_three, threePoints, padicIntDistinct, infinityWeight]
   have hζ1 : ∀ α, (ζ α).toFamImpl = (IsWeightedHomogeneousSingleCondition_2 ((), α.2)).toNeZeroSubmoduleZModDigitsData.toFamImpl := fun α => (hζ α).1
   simp only [hρ, hζ1] at hcoeffInProof_3
   have h1 := FamilyOperations.actInProof_3 hcoeffInProof_3 expIdentityBound.1

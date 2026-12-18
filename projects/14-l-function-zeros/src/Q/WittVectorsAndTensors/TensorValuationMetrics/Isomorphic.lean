@@ -64,7 +64,7 @@ lemma matrixInProof_9.rel {ρ : G → R → R → Prop} (h0 : ∀ d, ρ d 0 0) (
 lemma renameEqMonomial {E : Type} (e : C → E) (v : C → R) :
     rename e (natDegreeNeEval v) = ∑ c, monomial (Finsupp.single (e c) 1) (v c) := by
   simp [natDegreeNeEval, rename_monomial]
-lemma matrixInProof_9.isomorphicImpl_2 (e : C ≃ C) (M : C → C → R) (I J) :
+lemma matrixInProof_9.comp_equiv (e : C ≃ C) (M : C → C → R) (I J) :
     matrixInProof_9 (fun c c' => M (e c) (e c')) (I ∘ e) (J ∘ e) = matrixInProof_9 M I J := by
   have hl (v : C → R) : natDegreeNeEval (v ∘ e) = rename e.symm (natDegreeNeEval v) := by
     rw [renameEqMonomial, natDegreeNeEval, ← e.sum_comp (fun c => monomial (Finsupp.single (e.symm c) 1) (v c))]; simp
@@ -335,7 +335,7 @@ theorem mvPolynomialGtBit (K : Type) [Field K] (n m l n' m' l' : ℕ) : ∃ Ψ :
         rintro ⟨_ | _, p | p⟩ ⟨_ | _, q | q⟩ <;>
           simp [M, he, fd, hr, Polynomial.reflect_reflect] <;> exact (hk _ _ (by rfl)).symm)
       (I false x y) (I true x y)
-    rw [← matrixInProof_9.isomorphicImpl_2 e M (_ ∘ e)]
+    rw [← matrixInProof_9.comp_equiv e M (_ ∘ e)]
     convert this using 3
     any_goals ext; simp [he]
     all_goals

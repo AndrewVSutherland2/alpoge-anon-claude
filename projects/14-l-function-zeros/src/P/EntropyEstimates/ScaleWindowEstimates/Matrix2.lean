@@ -47,7 +47,7 @@ theorem valueEqZero_523 (B : FamElimInrDepNilData) : (FamElimInrDepNilData.exist
 theorem matrixInProof_565 {Γ Φ : Type} [Fintype Γ] {m : ℕ} (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ)
     (X : MixedSampleSpace → Γ) (hX : IsUniformLocal X) (B : FamElimInrDepNilData) (hB : B.Is X) :
     conePairing ((famInProof (w := w) m v T).Y X) (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B) =
-      -∑ i ∈ Finset.range m, H (fun o => artinLSeriesFilter_3 v i (T (X o))) := by
+      -∑ i ∈ Finset.range m, H (fun o => truncatedShift v i (T (X o))) := by
   have hExpLeMul_4 : Loc X := hX.1
   have hRev := FamElimInrDepNilData.topInProof (W := w.A.toGaussianGeometry) B
   have hKeyIdentity : L2Filtration.PairingsCancelOnSteps (FamElimInrDepNilData.top w.A.toGaussianGeometry B) (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B)
@@ -56,13 +56,13 @@ theorem matrixInProof_565 {Γ Φ : Type} [Fintype Γ] {m : ℕ} (v : SpecAlgebra
   rw [hRev.matrixIdentity_61 hKeyIdentity, matrixIdentity]
   congr 1
   have hk : ∀ i ∈ (Finset.range m).toList, L2Filtration.PairingsCancelOnSteps (FamElimInrDepNilData.top w.A.toGaussianGeometry B)
-      (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B) (entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o))) :=
-    fun i _ => FamElimInrDepNilData.topInProof_3 (LevelLift.subringInProof_29 hB (submoduleMatrix_178 hExpLeMul_4 (fun x => artinLSeriesFilter_3 v i (T x))))
-  change conePairing _ (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o))) = _
+      (FamElimInrDepNilData.existsCharZeroIsAlgClosed w.A.toGaussianGeometry B) (entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))) :=
+    fun i _ => FamElimInrDepNilData.topInProof_3 (LevelLift.subringInProof_29 hB (submoduleMatrix_178 hExpLeMul_4 (fun x => truncatedShift v i (T x))))
+  change conePairing _ (boxSum (Finset.range m) fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))) = _
   unfold boxSum
   rw [(foldrEqMatrix_2 hRev _ _ hk).2, Finset.sum_map_toList]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [hB.top]
-  exact conePairing_eq_entropy_of_isDeterminedBy hExpLeMul_4 (LevelLift.dependsOnGt X (fun x => artinLSeriesFilter_3 v i (T x)))
+  exact conePairing_eq_entropy_of_isDeterminedBy hExpLeMul_4 (LevelLift.dependsOnGt X (fun x => truncatedShift v i (T x)))
 
 end ArtinLSeries.Filter.KerMkEqMkTheory

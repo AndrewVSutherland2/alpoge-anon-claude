@@ -132,7 +132,7 @@ theorem addMemIntegralBound {𝔩 : Lie (g + r)} {T : Pt (g + r)} (o : OptimalSu
   simp only [mul_sub, sub_mul, add_mul, mul_one, one_mul, smul_mul_assoc, mul_smul_comm, smul_add, smul_smul,
     I_mul_I, mul_assoc, a3, a4Impl, mul_neg]
   module
-open MixedShimura.L (blockKernel nonnegativeIffMatrixDim nonnegativeInProof_2 normalizerValuationBound) in
+open MixedShimura.L (blockKernel nonnegativeIffMatrixDim subSubmoduleCondition_blockKernel normalizerValuationBound) in
 theorem up {𝔩 : Lie (g + r)} (o : ∀ i, OptimalSubvarieties.SubSubmoduleCondition 𝔩 (T i)) (d : ∀ i k, grImpl (T i) - grImpl (T k) ∈ integralBound 𝔩) :
     OptimalSubvarieties.minpolyIdentity (OptimalSubvarieties.subDep (fromBlocksIdentity j T) ⊓ blockKernel _ _) (fromBlocksIdentity j T) ≤ (g + r) ^ 2 + ∑ i, OptimalSubvarieties.minpolyIdentity (𝔩 ⊓ OptimalSubvarieties.subDep (T i) ⊓ blockKernel g r) (T i) := by
   have m := mulMembership_4 j T fun i => (o i).1
@@ -158,7 +158,7 @@ theorem up {𝔩 : Lie (g + r)} (o : ∀ i, OptimalSubvarieties.SubSubmoduleCond
       have z := injectiveInProof_124 j (((coeffMembershipIdentity_16 j A).symm.trans ((nonnegativeIffMatrixDim a).1 v).2).trans (map_zero _).symm)
       exact ⟨_, fun i => ⟨Submodule.subset_span ⟨_, ⟨(w i).1, (nonnegativeIffMatrixDim a).2 ⟨(b i).1.2.1 _ (w i).1, congrFun z i⟩⟩, rfl⟩, fun k =>
         Submodule.subset_span ⟨_, (w i).2 k, Matrix.map_sub _ Rat.cast_sub _ _⟩⟩, (toCIdentity_26 A).symm⟩)
-  have N := normalizerValuationBound a ((((a.l.extInProof_3 _ _).2.2 _ m).1).inlEqMvPolynomial a.l) (nonnegativeInProof_2 a m)
+  have N := normalizerValuationBound a ((((a.l.extInProof_3 _ _).2.2 _ m).1).inlEqMvPolynomial a.l) (subSubmoduleCondition_blockKernel a m)
   have p := fun i => proj (subringConditionYPairCondition.matrixIdentity_332 a.l.extInProof_9 (o i).1).1 (subringConditionYPairCondition.matrixIdentity_332 a.l.extInProof_9 (o i).1).2.1
   have P : ∀ A, (1 + I • grImpl (fromBlocksIdentity j T)) * submoduleInProof_8 ℂ j A * (1 - I • grImpl (fromBlocksIdentity j T)) =
       submoduleInProof_8 ℂ j fun i => (1 + I • grImpl (T i)) * A i * (1 - I • grImpl (T i)) := fun A => by

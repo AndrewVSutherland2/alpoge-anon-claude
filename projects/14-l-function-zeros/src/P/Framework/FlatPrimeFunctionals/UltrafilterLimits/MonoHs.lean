@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.SValid
+public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.IsRestriction
 public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.GrothendieckAddGroupAddSubmonoid
 public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.Local
 
@@ -34,12 +34,12 @@ theorem tendstoBound_2 (hs : s.IsAdmissible (IsStepFiltration I E)) : ∃ (x : �
     (hx : ∀ j, IsStepFiltration I E (x j)),
     ∀ q : ColumnFunctional BinaryIndex, MatrixIsAdmissibleCondition I E q → ValuationSubmonoidCondition (quotientOutInProof q) (idealInclusion (isAdmissibleInProof hx β)) (idealInclusion hs) 0 := by
   choose g hg using hs.2
-  have hA : StepSubmoduleSystemCondition (FilteredColumnSystem.identitySystem (fun j => s.x (g j)) fun j => s.β (g j)) s id g :=
+  have hA : IsRestriction (FilteredColumnSystem.identitySystem (fun j => s.x (g j)) fun j => s.β (g j)) s id g :=
     ⟨fun j i => ((hg i j).trans Matrix.one_apply.symm).symm, fun _ => rfl, fun _ => rfl⟩
   refine ⟨fun j => s.x (g j), fun j => s.β (g j), fun j => hs.1 (g j),
     fun q hq => idealInclusionHs hq _ hs fun t ht => ?_⟩
   rw [add_zero]
-  exact StepSubmoduleSystemCondition.le (e := .sumCongr (.refl _) (.refl _)) hq
+  exact IsRestriction.le (e := .sumCongr (.refl _) (.refl _)) hq
     (isAdmissibleInProof_3 (isAdmissibleInProof (fun j => hs.1 (g j)) _) ht) (isAdmissibleInProof_3 hs ht) (hA.mprInProof (.reflImpl t))
 
 theorem relBound_11 (hq : MatrixIsAdmissibleCondition I E q) (hs : s.IsAdmissible (IsStepFiltration I E)) (hs' : s'.IsAdmissible (IsStepFiltration I E))

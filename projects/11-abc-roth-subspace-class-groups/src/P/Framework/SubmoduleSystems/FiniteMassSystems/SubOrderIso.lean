@@ -101,7 +101,7 @@ theorem subLe (t : Matrix ι' ι R) (Y : J → M.Sub ι) :
 
 theorem subSupLeSupLe (t : Matrix ι' ι R) (S : M.Sub ι) (a b : M.Sub Unit) :
     (S ⊓ a.pow ι ⊔ b.pow ι).map t ≤ S.map t ⊓ a.pow ι' ⊔ b.pow ι' := by
-  rw [Sub.subDirectSumSubmodules]
+  rw [Sub.map_sup]
   exact sup_le_sup ((leInfInfLeLeftLe t _ _).trans (inf_le_inf_left _ (arithmeticActionSumMemLe t a))) (arithmeticActionSumMemLe t b)
 
 theorem directSumIdentity_8 (S : M.Sub ι) (T : M.Sub κ) (a b : M.Sub Unit) : S.directSum T ⊓ a.pow _ ⊔ b.pow _ =

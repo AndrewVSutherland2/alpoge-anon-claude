@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesCutOutInWeight
+public import P.ResidueBoxFamilies.ProductApproximation.StepLevelIndex
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix
 public import P.ResidueBoxFamilies.ProductApproximation.IdealBound
 
@@ -23,7 +23,7 @@ theorem rangeFilterLeR_3 (η β : ℝ) (r h₀ : ℕ) (x : Fin (stepCount β r +
   unfold rangeFilter_13
   exact (Finset.card_filter_le _ _).trans (Finset.card_range r).le
 
-theorem rangeFilterLeR (η β : ℝ) (r h₀ : ℕ) {Φ : Type} (α : ArtinLSeriesCutOutInWeightCarrier Φ β r h₀) (k : ℤ) :
+theorem rangeFilterLeR (η β : ℝ) (r h₀ : ℕ) {Φ : Type} (α : StepLevelIndex Φ β r h₀) (k : ℤ) :
     rangeFilter_12 η β r h₀ α k ≤ r :=
   rangeFilterLeR_3 η β r h₀ α.2.1 k
 
@@ -31,7 +31,7 @@ theorem matrixInProof_635 {h η β : ℝ} {r h₀ : ℕ} {Φ : Type} (hh : 0 < h
     (i : Fin (r + 1))
     (x : StepCountCarrier_2 β r h₀) :
     matrixInProof_171 h₀ (matrixInProof_167 (Φ := Φ) (β := β) (r := r) h η) (((φ, i), x.1.1), x.1.2) =
-      matrixInProof_106 r (rangeFilter_12 η β r h₀) (artinLSeriesCutOutInWeight_5 φ i x) :=
+      matrixInProof_106 r (rangeFilter_12 η β r h₀) (revIndex φ i x) :=
   matrixInProof_568 hh (by linarith) φ i x
 
 theorem rangeFilter_27 {η β : ℝ} {r h₀ : ℕ} {Φ : Type} (hη : 0 < η) (hβ : 0 < β) (hβ' : β ≤ 1 / 20) :
@@ -86,12 +86,12 @@ theorem ltSuccIffIsLt {h η β : ℝ} {r : ℕ} {Φ : Type} {k₀ : ℤ} (hh : 0
       kStrictBound_3 hη (by norm_num at h2 ⊢; linarith)⟩
 
 theorem matrixRangeFilter {η : ℝ} {r h₀ : ℕ} {Φ : Type} {k₀ : ℤ} (hη : 0 < η) (existsCongr : η ≤ 1 / 10 ^ 4)
-    (hk₀ : k₀ ≤ 0) (α : ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) r h₀ × Fin (r + 1)) :
+    (hk₀ : k₀ ≤ 0) (α : StepLevelIndex Φ (1 / 20) r h₀ × Fin (r + 1)) :
     (matrixInProof_106 r (rangeFilter_12 η (1 / 20) r h₀) α).SubringLamCondition r k₀ (logInProof_13 η) := by
   obtain ⟨ℓ, s⟩ := α
   have hf := fun k => rangeFilterLeR η (1 / 20) r h₀ ℓ k
   have hs := s.isLt
-  unfold MatrixInProof.SubringLamCondition matrixInProof_106 MatrixInProof.matrixInProof_42 artinLSeries_10
+  unfold MatrixInProof.SubringLamCondition matrixInProof_106 MatrixInProof.matrixInProof_42 shiftedProfile
   dsimp only
   refine ⟨fun k a b hab => ?_, fun j k => ?_, fun j k hj => ?_, fun j k hNeInProof => ?_⟩
   · dsimp only
@@ -108,7 +108,7 @@ theorem matrixRangeFilter {η : ℝ} {r h₀ : ℕ} {Φ : Type} {k₀ : ℤ} (h�
     · exact absurd rfl hNeInProof
 
 theorem cardBound_116 (Φ : Type) [Fintype Φ] (β : ℝ) (r h₀ : ℕ) :
-    Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ β r h₀) ≤ Fintype.card Φ * ((stepCount β r + 1) * 2 ^ h₀) := by
+    Fintype.card (StepLevelIndex Φ β r h₀) ≤ Fintype.card Φ * ((stepCount β r + 1) * 2 ^ h₀) := by
   rw [Fintype.card_prod]
   apply Nat.mul_le_mul_left
   have := Fintype.card_le_of_injective (fun x : StepCountCarrier_2 β r h₀ => x.1) (fun a b h => Subtype.ext h)

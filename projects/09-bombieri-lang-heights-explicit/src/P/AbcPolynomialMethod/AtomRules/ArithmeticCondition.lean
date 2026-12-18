@@ -22,10 +22,10 @@ def ArithmeticOrderReductionHypotheses_5 : Prop := ∀ (T : Arithmetic.FinDecDep
   (G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (Atom T)).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.DistCondition T a) ∧
   (G.UltrafilterTendstoAtTopRepData.idealMvPowerSeries T.dep s : submoduleInProof_6 (Atom T)).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.DistCondition T a)
 def ArithmeticOrderReductionHypotheses_4 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ), OrderReductionHypotheses T s m → ∀ x : submoduleInProof_6 (Arithmetic.IhCases T.ι T.V),
-  x.ForAllDataInProof (fun a => a.SubringLamCondition T.k ∧ a.subalgebraInProof T.small) → (up T s false x).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T none a)
+  x.ForAllDataInProof (fun a => a.SubringLamCondition T.k ∧ a.subalgebraInProof T.small) → (up T s false x).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T none a)
 def ArithmeticOrderReductionHypotheses_6 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ), OrderReductionHypotheses T s m → ∀ (z : T.V) (U : Finset T.ι) (θ : ℝ),
   (Arithmetic.IhCases.t z U θ : Arithmetic.IhCases T.ι T.V).SubringLamCondition T.k →
-  (up T s true (.atom (.t z U θ))).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T (some z) a)
+  (up T s true (.atom (.t z U θ))).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T (some z) a)
 def ArithmeticLatticeCondition_3 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : Atom T → 𝔏) (b : Bool)
   (x : submoduleInProof_6 (Arithmetic.IhCases T.ι T.V)), (up T s b x).eval val ≤ (G.UltrafilterTendstoAtTopRepData.M T.dep s : submoduleInProof_6 (Atom T)).eval val
 def ArithmeticLatticeCondition : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) {𝔏 : Type} [Lattice 𝔏] (val : Atom T → 𝔏) (β : G.FamElimInrDepNilData T.dep),
@@ -37,11 +37,11 @@ def ArithmeticLatticeCondition_2 : Prop := ∀ (T : Arithmetic.FinDecDepRulesDat
     (up T s false (r.K T.o)).eval val
 
 def ArithmeticAtom : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ) (dp : T.V → T.ι → ℝ) (w : ℕ) (ε : ℝ)
-  (L : AtomArithmeticData T s m dp w ε) (v : Option T.V) (x : submoduleInProof_6 (Atom T)), x.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T v a) → subalgebraMvPolynomial_2 x ≤ w →
+  (L : AtomArithmeticData T s m dp w ε) (v : Option T.V) (x : submoduleInProof_6 (Atom T)), x.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T v a) → subalgebraMvPolynomial_2 x ≤ w →
   -((3 * (subalgebraMvPolynomial_2 x : ℝ) - 2) * ε) ≤ L.Ψ v (x.eval L.val)
 def ArithmeticAtom_2 : Prop := ∀ (T : Arithmetic.FinDecDepRulesData) (s : UltrafilterTendstoAtTopRepData) (m : ℕ) (dp : T.V → T.ι → ℝ) (w : ℕ) (ε : ℝ)
   (L : AtomArithmeticData T s m dp w ε), 0 ≤ ε → ∀ (v : Option T.V) (x x' : submoduleInProof_6 (Atom T)),
-  x.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T v a) → x'.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T v a) → subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 x' ≤ w →
+  x.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T v a) → x'.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T v a) → subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 x' ≤ w →
   L.io (x.eval L.val) (x'.eval L.val) ≤ 3 * w * ε
 def ArithmeticCondition_169 : Prop := ArithmeticAtom → ArithmeticAtom_2
 

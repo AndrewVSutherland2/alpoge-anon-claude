@@ -7,7 +7,7 @@ open MvPolynomial Arithmetic.V Arithmetic.V.GrowthSteps Arithmetic.V.EffectiveFo
 open Arithmetic.V.EffectiveLogDerivatives.TopologicalSpaceENNRealCondition (subst)
 open AbcStatement (ht)
 
-namespace LangCondition_7
+namespace IsolatedZeroHeightOfRootHeight
 variable {k γ ι : Type} [Field k]
 
 theorem boundedDegree {σ : Type} {g g' : ℕ} {P : MvPolynomial σ ℤ} (hg : g ≤ g') (hP : Bounded g P) : Bounded g' P :=
@@ -105,10 +105,10 @@ theorem heightLogHeight [NumberField k] {b : ℕ} {G : ℕ → ℕ} (hG : Monoto
     (by rw [heval]; rw [hsub] at hPx; simpa [subst] using hPx)
   simpa [heightImpl] using hbound
 
-end LangCondition_7
+end IsolatedZeroHeightOfRootHeight
 
-open LangCondition_7 in
-theorem hstepHsize_2 : LangCondition_7 := by
+open IsolatedZeroHeightOfRootHeight in
+theorem hstepHsize_2 : IsolatedZeroHeightOfRootHeight := by
   intro b G G' hstepImpl oneLeExpExp hparImpl k _ _ d g 𝓛 c a hd hsize hst hs
   have hG := hstepImpl.1
   set N := G (G (G g))

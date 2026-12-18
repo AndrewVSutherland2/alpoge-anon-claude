@@ -64,7 +64,7 @@ open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.TowerConstantsImpl
 open E ArithmeticProofFramework MvPolynomial
-open E.ConstantHAbcStatementCondition
+open E.IntegerCriterionBudgetOfCoprimeBudget
 
 theorem cardBound_51 {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s a k : ℕ}
     (hι : Fintype.card ι ≤ a) (hκ : Fintype.card κ ≤ a) (hφ : Fintype.card φ ≤ a) (hn : 0 < n)

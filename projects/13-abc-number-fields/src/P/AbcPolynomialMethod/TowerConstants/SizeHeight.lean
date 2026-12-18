@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.TowerConstants.LogRadicalCutoffLeTowerOfSteps
 import P.ResidueGeometry.PrimeErrorTerms.LogTpos2
 import P.ResidueGeometry.PrimeErrorTerms.HzErr2
 import P.ResidueGeometry.PrimeErrorTerms.LogPowBound2
@@ -58,7 +58,7 @@ theorem arithmeticCondition_10 : ArithmeticCondition_94 := by
     have : LeFloorIffPrimesTheory.subringMembership t ≤ (20 : ℝ)⁻¹ ^ 2 :=
         pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) hTBound_5) 2
     linarith
-  obtain ⟨ζ, ζ', logInProof_11, comapSubmodule_3⟩ := primesRes (θ := 1 / 2) le_rfl (by norm_num)
+  obtain ⟨ζ, ζ', logInProof_11, argumentInProof_175⟩ := primesRes (θ := 1 / 2) le_rfl (by norm_num)
       (by linarith [hB.hBBound])
     (by linarith) small (finrankEqSubmodule _ (by unfold maxInProof_5; omega)) (by linarith [hB.powBoundInProof_9]) lifts
   obtain ⟨S, num, sizes, e, -⟩ := LeFloorIffPrimesTheory.PairMemDomUpperData.castNonnegLog
@@ -66,7 +66,7 @@ theorem arithmeticCondition_10 : ArithmeticCondition_94 := by
     (LeFloorIffPrimesTheory.PairMemDomUpperData.hzErr LeFloorIffPrimesTheory.PairMemDomUpperData.hzCastNonneg)
         (LeFloorIffPrimesTheory.PairMemDomUpperData.logPowBound Arithmetic.E.PairMemDomUpperData.partsDep)
     LeFloorIffPrimesTheory.PairMemDomUpperData.powBoundLog LeFloorIffPrimesTheory.PairMemDomUpperData.ZetaCarrier.logTpos
-    ⟨maxInProof_5 n, maxInProof_5 n * 530, 2000, J, t, hc, hB, ζ, ζ', logInProof_11, comapSubmodule_3⟩ 𝔖 h𝔖 card
+    ⟨maxInProof_5 n, maxInProof_5 n * 530, 2000, J, t, hc, hB, ζ, ζ', logInProof_11, argumentInProof_175⟩ 𝔖 h𝔖 card
   exact ⟨S, num, by rw [e]; exact hB, sizes⟩
 
 end Arithmetic.AbcPolynomialMethod
@@ -154,7 +154,7 @@ theorem powBoundInProof_203 (j : ℕ) : j ^ 2 * (j + 300) ≤ 2 ^ (15 + 3 * (j /
       nlinarith [Nat.zero_le q, Nat.zero_le (q ^ 2), Nat.zero_le (q ^ 3)]
   exact le_trans (Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) 2) (by omega)) (key (j / 11))
 
-theorem sizeHeight : AbcStatementTowerCondition := by
+theorem sizeHeight : LogRadicalCutoffLeTowerOfSteps := by
   intro size height j hj
   have h6Impl : 6 ≤ RationalAbc.depthSize j := by unfold RationalAbc.depthSize; omega
   have hDepthEqPowLePowRight : 64 ≤ RationalAbc.depth j := (Nat.pow_le_pow_right (by norm_num) h6Impl : 2 ^ 6 ≤

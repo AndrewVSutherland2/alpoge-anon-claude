@@ -1,5 +1,5 @@
 module
-public import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+public import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 import P.EffectiveVojtaInequality.ModelProximityRelations.CutUniv
 
 @[expose] public section

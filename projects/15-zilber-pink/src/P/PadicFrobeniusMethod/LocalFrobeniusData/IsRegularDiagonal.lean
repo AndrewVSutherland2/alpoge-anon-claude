@@ -104,7 +104,7 @@ theorem idealInclusion (D : Dt) (L j : ℕ) : ∃ κ : FlipCondition D.n (ZMod L
     · exact ⟨1, oneMemExistsSingle, fun α B a b c => absurd ⟨α, B, a, b, c⟩ h⟩
   choose κ a b using this
   exact ⟨κ, a, fun α h u => (addIff_2.1 h).2.2.2.2.1.elim fun B k => ⟨_, b _ α B k u rfl⟩⟩
-def SubmonoidExistsSingleCondition {L : ℕ} {a : MvPolynomialTotalDegreeCondition e L} (N : ℕ) (a' : MvPolynomialTotalDegreeCondition e L) (κ : FlipCondition D.n (expAevalIdentity p)) (x : a.R →+* e.W) (x' : a'.R →+* e.W) (Γ : submoduleSystemCoprime e) : Prop :=
+def SubmonoidExistsSingleCondition {L : ℕ} {a : MvPolynomialTotalDegreeCondition e L} (N : ℕ) (a' : MvPolynomialTotalDegreeCondition e L) (κ : FlipCondition D.n (expAevalIdentity p)) (x : a.R →+* e.W) (x' : a'.R →+* e.W) (Γ : WMatrix e) : Prop :=
   ∃ α y, SingleLieSubalgebraCases e N α y ∧ ConstVarSaturationData e N a a' κ α y (e.ι.comp x) (e.ι.comp x') (Γ.map e.ι)
 def submonoidInProof : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ N, MatrixLiftCondition_4 e (4 * N + 1) fun {L _ U _} I => U.TrdegOverCondition → ∀ n ∈ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N,
   ∃ a' ∈ e.𝒜 L, ∃ κ ∈ existsSingle D p 3, U.MvPolynomialIsHomogeneousCondition_2 {z | ∃ x' g, IsUnitCondition e.H.L g ∧ SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' (g * n * I.e.map z)}

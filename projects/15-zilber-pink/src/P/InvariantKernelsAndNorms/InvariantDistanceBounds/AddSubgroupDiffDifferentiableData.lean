@@ -52,7 +52,7 @@ import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.UnfoldCastNonneg
 import P.InvariantKernelsAndNorms.InvariantDistanceBounds.Adjugate2
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.TorsionPoints
 import P.InvariantKernelsAndNorms.InvariantDistanceBounds.ImpLeRefl
-import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.TryRelativeInequalityAt
+import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.PrescribedFormsNearPoint
 import P.InvariantKernelsAndNorms.SymplecticHeckeMatrices.FactorialHspan
 import P.InvariantKernelsAndNorms.SymplecticHeckeMatrices.AddGt
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.TorsionPointsFactorial
@@ -74,7 +74,7 @@ import P.InvariantKernelsAndNorms.InvariantDistanceBounds.TrySizeBoundAt
 import P.InvariantKernelsAndNorms.InvariantDistanceBounds.RepeatBallSubsetBall
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.Replace
 import P.InvariantKernelsAndNorms.TraceFormEmbeddings.MatrixSubringNum
-import P.InvariantKernelsAndNorms.InvariantDistanceBounds.RelativeInequalityAt
+import P.InvariantKernelsAndNorms.InvariantDistanceBounds.MatrixSquareRootSizeBound
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.FactorialBoundAddBound
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.DvdOfMulRightDvdDvdOfMulLeftDvdMap2
 import P.InvariantKernelsAndNorms.PolynomialGrowthBounds.BaseOnePos2
@@ -346,12 +346,12 @@ theorem aIdentityBinaryPolynomial_2 : PureShimura.InvariantKernel.MatrixSubringC
   PureShimura.InvariantKernel.addGt_85
 theorem aIdentityBinaryPolynomial : PureShimura.FixedLocusForms.MatrixPosDefCondition_3 :=
   PureShimura.LT.A.AddSubmonoidSubmoduleCarrier.aIdentity (o.binaryPolynomial_14)
-theorem posPairSubmoduleSystem : PureShimura.FixedLocusForms.MatrixDepGtCondition_3 :=
+theorem exists_bounded_pair_of_embedding : PureShimura.FixedLocusForms.MatrixDepGtCondition_3 :=
   PureShimura.FixedLocusForms.sourceInProof.posPair (subringSubringSubmodule_9 o) (subringCanonicalHeights_8 o)
-theorem submoduleSystemSubring_3 : PureShimura.FixedLocusForms.MatrixMvPolynomialCondition_29 :=
+theorem exists_bounded_lifts : PureShimura.FixedLocusForms.MatrixMvPolynomialCondition_29 :=
   PureShimura.FixedLocusForms.TraceFormEmbeddings.matrixSubringPair
 theorem subringCanonicalHeights_20 : PureShimura.FixedLocusForms.MvPolynomialTopCondition_145 :=
-  submoduleSystemSubring_3 o (subringInProof_343 o) (polynomialIdentityCardFactorial o) (subringInProof_447 o) (polynomialIdentityCardFactorial_3 o) (canonicalHeights_52 o) (subringInProof_425 o)
+  exists_bounded_lifts o (subringInProof_343 o) (polynomialIdentityCardFactorial o) (subringInProof_447 o) (polynomialIdentityCardFactorial_3 o) (canonicalHeights_52 o) (subringInProof_425 o)
 theorem uniformPointsCutPos_3 : PureShimura.FixedLocusForms.MatrixMvPolynomialCondition_17 :=
   PureShimura.FixedLocusForms.CentralizerPairTheory.posInProof_4 (aIdentityBinaryPolynomial o)
 theorem uniformPointsCutPos : PureShimura.FixedLocusForms.SubalgebraEndCondition_2 :=
@@ -361,7 +361,7 @@ theorem uniformPointsCutPos_2 : PureShimura.FixedLocusForms.MatrixSubringConditi
 theorem cutPosSubring : PureShimura.MulLeftRightNsmulMemTheory.CutOutInWeightMatrixCondition_2 :=
   PureShimura.MulLeftRightNsmulMemTheory.cutPos (aIdentityBinaryPolynomial o) (subgroupZModSubring o)
 theorem subringFactorialHspan : PureShimura.FixedLocusForms.AddSubgroupMatrixCondition_7 :=
-  PureShimura.FixedLocusForms.hMap_24.replaceInProof (subringInProof_425 o) (aIdentityBinaryPolynomial_2 o) (aIdentityBinaryPolynomial o) (posPairSubmoduleSystem o) (subringCanonicalHeights_20 o) (uniformPointsCutPos_3 o) (uniformPointsCutPos o) (uniformPointsCutPos_2 o) (subringCanonicalHeights_8 o) (cutPosSubring o)
+  PureShimura.FixedLocusForms.hMap_24.replaceInProof (subringInProof_425 o) (aIdentityBinaryPolynomial_2 o) (aIdentityBinaryPolynomial o) (exists_bounded_pair_of_embedding o) (subringCanonicalHeights_20 o) (uniformPointsCutPos_3 o) (uniformPointsCutPos o) (uniformPointsCutPos_2 o) (subringCanonicalHeights_8 o) (cutPosSubring o)
 theorem factorialHspanPolynomialIdentity_2 : PureShimura.InvariantKernel.MatrixSubringCondition_18 :=
   PureShimura.InvariantKernel.R.maxNumInProof_4 (subringPolynomialIdentity_2 o)
 theorem factorialHspanPolynomialIdentity : PureShimura.InvariantKernel.MatrixSubringCondition_5 :=
@@ -377,7 +377,7 @@ theorem polynomialIdentitySubring_7 : PureShimura.InvariantKernel.MvPolynomialTo
 theorem polynomialIdentitySubring_4 : PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialSubringCondition_13 :=
   PureShimura.InvariantKernel.R.H.mvPolynomialMatrixSubringMap (subringPolynomialIdentity_2 o) (PureShimuraBounds.SizeBounds.ValuationAlgebraMapCondition.polynomialIdentity o.ArithmeticActionPolynomialIdentity) (polynomialIdentityCardFactorial o) (subringInProof_447 o) (polynomialIdentityCardFactorial_3 o) (canonicalHeights_52 o) (subringCanonicalHeights_11 o) (PureShimura.AevalIdentityDenseConditionCondition.MatrixStdSurjectiveProjectionData.aMemSubmodule_5 (factorialHspanPolynomialIdentity o)) (polynomialIdentitySubring_7 o)
 theorem subringPolynomialIdentity_3 : PureShimura.InvariantKernel.MatrixSubringCondition_24 :=
-  PureShimura.InvariantKernel.MapPolynomialAevalOfNonemptyTheory.relativeInequalityAt_23
+  PureShimura.InvariantKernel.MapPolynomialAevalOfNonemptyTheory.exists_poly_matrix_sqrt
 theorem subringPolynomialIdentity : PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialSubringCondition_11 :=
   PureShimura.InvariantKernel.R.H.dvdOfMulRightDvdDvdOfMulLeftDvdMap_2 (subringInProof_447 o) (polynomialIdentitySubring_7 o) (PureShimura.InvariantKernel.T.H.baseAddBound (PureShimuraBounds.SizeBounds.ValuationAlgebraMapCondition.algebraMapIdentity o.BaseUnivFilterCondition) (PureShimuraBounds.SizeBounds.ValuationAlgebraMapCondition.polynomialIdentity o.ArithmeticActionPolynomialIdentity) (fun g => ((PureShimuraBounds.SizeBounds.ValuationAlgebraMapCondition.generalTypeLeAdjoin o.SubMembershipValuationCondition_2) g).toLexIdentity) (PureShimuraBounds.SizeBounds.ValuationAlgebraMapCondition.ht o.SubMembershipValuationCondition_2)) (PureShimura.InvariantKernel.T.H.reindexAlgEquivMap (lieInProof_100 o) (subringPolynomialIdentity_3 o))
 theorem maxIdentitySubmoduleMatrix : PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialTopCondition_38 :=

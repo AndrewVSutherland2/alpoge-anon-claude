@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroLog
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.OrderReduction.ActAevalIff
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
 public import P.ResidueBoxFamilies.OrderReduction.PowLeExp
 
@@ -222,7 +222,7 @@ theorem neZeroLeLog_13 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ
     ring
   have hCardEqCardLeOfInjective : (Fintype.card (matrixInProof_2 κ m) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := hcard.trans hPowEqPowPos_2
   have conjInProof_2 := ArtinLSeries.ResidueFamilyEstimates.famGtCard hE.subfieldIdentity_2 hCardEqCardLeOfInjective (fun α => hLogLePow_19 α.2) J le_rfl
-  have hM := ArtinLSeries.FamilyOperations.comapSubmodule_4 hbal_2 conjInProof_2
+  have hM := ArtinLSeries.FamilyOperations.distLeAdd_comap hbal_2 conjInProof_2
   have h4 := ArtinLSeries.FamilyOperations.actInProof_9 h3 hBijectiveEqBy inlInProof_57 hτ1 (by convert hτ) hM
   have h5 := ArtinLSeries.FamilyOperations.ActHcommTheory.actAevalIff_2 (w := w) (Δ := matrixInProof_2 κ m → ZMod N₁) hBijectiveEqBy 1
     (Prod.fst : AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N → AffineHeightSubfieldCondition (κ := κ) Q) (fun _ _ => rfl)

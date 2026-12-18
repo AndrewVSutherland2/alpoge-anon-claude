@@ -101,7 +101,7 @@ theorem subIdentityMonoLe_2 {ι : Type} [Fintype ι] (C : M.SubAntiAntitoneCastS
   have hK : C.subInProof_32 ι ((⊥ : M.Sub ρ).comap t) ≤ (⊥ : C.grImpl.Sub ρ).comap t := by
     simpa [hbot] using C.comapBound_4 t (⊥ : M.Sub ρ)
   refine (SubmoduleSystem.Sub.monoIdentity t (iteratedPreimageCastSuccLe C h _)).trans ?_
-  rw [SubmoduleSystem.Sub.subDirectSumSubmodules]
+  rw [SubmoduleSystem.Sub.map_sup]
   exact sup_le le_rfl ((SubmoduleSystem.Sub.monoIdentity t hK).trans ((SubmoduleSystem.Sub.comapLeB t ⊥).trans bot_le))
 
 theorem leAntisymmImageGt [DecidableEq ρ] (hvImpl : GaussianRealCondition v) (C : M.SubAntiAntitoneCastSuccLeSuccData) {U : κ → M.Sub Unit}

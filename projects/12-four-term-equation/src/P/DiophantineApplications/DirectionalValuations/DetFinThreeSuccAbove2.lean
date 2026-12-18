@@ -165,7 +165,7 @@ theorem detFinThree : AtTopCondition (maxCoordinateValuation w a) (maxCoordinate
 theorem detFinThree_5 : AtTopCondition (maxWronskianRatio D w a) (maxWronskianRatio D w' a) :=
   (AtTopCondition.submoduleEqTop _ fun _ _ => hw _).evalLePow ((detFinThree hw a).pow 2)
 
-theorem nonnegativeInProof_7 : AtTopCondition (pairedWronskianRatio D w a) (pairedWronskianRatio D w' a) :=
+theorem pairedWronskianRatio_congr : AtTopCondition (pairedWronskianRatio D w a) (pairedWronskianRatio D w' a) :=
   ((hw _).max (hw _)).evalLePow ((detFinThree hw a).pow 2)
 
 theorem unfoldMax : AtTopCondition (smallerPairValuationRatio w a) (smallerPairValuationRatio w' a) := by
@@ -296,13 +296,13 @@ theorem nonnegativeIdentity_12 {K F : Type} [Field K] [Field F] [Algebra K F] (D
   · show pairedWronskianRatio D w (existsFrameFlat b) * maxWronskianRatio D w (existsFrameFlat b) = _
     rw [nonnegativeIdentity_16, unfoldLeAntisymmEq_15]
 
-theorem nonnegativeInProof_3 {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
+theorem pairedMulMaxWronskianRatio_congr {K F : Type} [Field K] [Field F] [Algebra K F] {D : Derivation K F F}
     (S : DualNumberInProof 2 K F D) (a : Fin 4 → F) (ζ : F) (d : S.Dir) (i : Fin 3) (s s0 : Bool) :
     AtTopCondition (pairedWronskianRatio D (S.w d) (subMemSubmodule a ζ (i, s)) * maxWronskianRatio D (S.w d) (subMemSubmodule a ζ (i, s)))
       (pairedWronskianRatio D S.finsuppStrictBound (subMemSubmodule a ζ (i, s0)) * maxWronskianRatio D S.finsuppStrictBound (subMemSubmodule a ζ (i, s0))) := by
   unfold subMemSubmodule
   rw [nonnegativeIdentity_12, nonnegativeIdentity_12]
-  exact (nonnegativeInProof_7 D (mapEqZeroSize S d) _).mul (detFinThree_5 D (mapEqZeroSize S d) _)
+  exact (pairedWronskianRatio_congr D (mapEqZeroSize S d) _).mul (detFinThree_5 D (mapEqZeroSize S d) _)
 
 theorem addIdentity_781 {F : Type} [Field F] (k : Fin 4) (b : Fin 4 → F) :
     equivPermLam k (existsFrameFlat b) = equivPermLam (k + 2) b := by
@@ -3390,7 +3390,7 @@ theorem maxIdentity_149 (polynomialPadicAlgCl_2 : IsAlgClosedCharZeroCondition_2
     · exact polynomialPadicAlgCl_2 K F D S a z X d (i0, s1) t0 hR hC hT hz hs hB hq0Impl
         (maxNonnegativeEqPow S _ hScNeZero oneNeZeroZeroLe) hs1 hd hNotLtZero
   rw [fd, pairIdentity]
-  exact maxIdentity_194 (nonnegativeInProof_3 S a ζ d i0 s1 t0)
+  exact maxIdentity_194 (pairedMulMaxWronskianRatio_congr S a ζ d i0 s1 t0)
 
 namespace MaxMaxMaxCommPosbTheory_2
 
@@ -3508,7 +3508,7 @@ theorem hcAndMax {K F : Type} [Field K] [Field F] [Algebra K F] [CharZero F]
       exact AtTopCondition.reflImpl 0
   have sZ : AtTopCondition (maxNonnegative_3 D (S.w d) (S.δ d) b) (maxNonnegative_3 D S.finsuppStrictBound (S.δ d) b) := by
     unfold maxNonnegative_3
-    exact ((((nonnegativeInProof_7 D hcAnd b).mul (detFinThree_5 D hcAnd b)).pow 2).max (maxInProof_109 D hcAnd b)).max hE
+    exact ((((pairedWronskianRatio_congr D hcAnd b).mul (detFinThree_5 D hcAnd b)).pow 2).max (maxInProof_109 D hcAnd b)).max hE
   have hA : primrecSucc (maxCoordinateValuation S.finsuppStrictBound b) = 0 := primrecSuccEqZero_128 _ fun i _ => hw _
   have hnn : primrecSucc (pairedWronskianRatio D S.finsuppStrictBound b) = 0 :=
     primrecSuccEqZero_114 (primrecSuccEqZero_129 (hw _) (hw _)) (primrecSuccEqZero_54 hA 2)
@@ -3725,7 +3725,7 @@ theorem maxIdentity_266 {F : Type} [Field F] (w : Valuation F Γ) (b : Fin 4 →
       Finset.le_sup (f := fun i => w (b i)) (Finset.mem_univ i)
     exact max_le (max_le (h 0) (h 1)) (max_le (h 2) (h 3))
 
-theorem nonnegativeInProof_6 {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
+theorem wronskianRatio_bounds {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F)
     (w : Valuation F Γ) (δ : F → F) (b : Fin 4 → F) (hs : SubMatrixRelEqCases D b) (algebraMapInProof_156 : DisjointSubgroupEquivCondition D w δ b) :
     pairedWronskianRatio D w b ≤ w 2 * firstPairValuationRatio w b ^ 2 * maxWronskianRatio D w b ∧ eighthPowerGapRatio w b ≤ w 4 * firstPairValuationRatio w b ^ 8 ∧
       (firstPairValuationRatio w b < 1 → w (b 2) = maxCoordinateValuation w b ∧ w (b 3) = maxCoordinateValuation w b) ∧
@@ -4241,7 +4241,7 @@ theorem mulBoundInProof_330 (hR : ValuationSubmonoidCondition) {K F : Type} [Fie
   have ofMulPow_2 : (2 : F) ≠ 0 := by
     have h := (algebraMap K F).injective.ne (two_ne_zero (α := K))
     rwa [map_ofNat, map_zero] at h
-  obtain ⟨hnn, hnb, -, -⟩ := nonnegativeInProof_6 D w δ b hs algebraMapInProof_156
+  obtain ⟨hnn, hnb, -, -⟩ := wronskianRatio_bounds D w δ b hs algebraMapInProof_156
   have hw : ∀ {x : F}, x ≠ 0 → w x ≠ 0 := fun hx => (Valuation.ne_zero_iff _).mpr hx
   have hpos : ∀ {x : F}, x ≠ 0 → 0 < toFunExp_2 (w x) :=
     fun hx => valuePos_210 (hw hx)
@@ -4498,7 +4498,7 @@ theorem mulBoundInProof_372 (hR : ValuationSubmonoidCondition) {K F : Type} [Fie
     (hu : ∀ i, w (b i) = maxCoordinateValuation w b) (algebraMapInProof_156 : DisjointSubgroupEquivCondition D w δ b) :
     scaledMinorValuationRatio D w δ b 0 ≤ w 2 * maxWronskianRatio D w b := by
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap K F).injective
-  obtain ⟨hNonnegative_2, hNonnegative, -, -⟩ := nonnegativeInProof_6 D w δ b hs algebraMapInProof_156
+  obtain ⟨hNonnegative_2, hNonnegative, -, -⟩ := wronskianRatio_bounds D w δ b hs algebraMapInProof_156
   have hn0Impl : maxCoordinateValuation w b ≠ 0 := valueNeZero_605 w b (hs.ne 0)
   have hem : firstPairValuationRatio w b = 1 := by rw [firstPairValuationRatio, hu 0, hu 1, max_self, div_self hn0Impl]
   simp only [hem, one_pow, mul_one] at hNonnegative_2 hNonnegative
@@ -6342,7 +6342,7 @@ theorem maxIdentity_171 (hR : ValuationSubmonoidCondition) {K F : Type} [Field K
       have hr := hradImpl
       rw [ToMultisetCondition, if_neg (by rw [hUnfoldIdentity_7]; exact lt_irrefl 1)] at hr
       obtain ⟨detFinThree_17, hnb, hnn, -⟩ := hr
-      obtain ⟨hNonnegative_2, hNonnegative, -, hunit⟩ := nonnegativeInProof_6 D S.finsuppStrictBound (S.δ d) b hsbImpl hMaxNonnegativeEqBy
+      obtain ⟨hNonnegative_2, hNonnegative, -, hunit⟩ := wronskianRatio_bounds D S.finsuppStrictBound (S.δ d) b hsbImpl hMaxNonnegativeEqBy
       have hu := hunit hUnfoldIdentity_7 detFinThree_17 hnb
       rw [hUnfoldIdentity_7, one_pow, mul_one] at hNonnegative_2 hNonnegative
       have hD := mulBoundInProof_464 hR D S.finsuppStrictBound (S.δ d) b S.small hValuationIdentity_23 S.hPrimrecSuccEqZero hsbImpl (hu 2) (hu 3) hMaxNonnegativeEqBy
@@ -6371,7 +6371,7 @@ theorem maxIdentity_171 (hR : ValuationSubmonoidCondition) {K F : Type} [Field K
       · rw [equivPermIdentity_45]; exact hH.2
       · rw [equivPermIdentity_40]; exact hH.1
     ·
-      obtain ⟨hNonnegative_2, hNonnegative, h23, -⟩ := nonnegativeInProof_6 D S.finsuppStrictBound (S.δ d) b hsbImpl hMaxNonnegativeEqBy
+      obtain ⟨hNonnegative_2, hNonnegative, h23, -⟩ := wronskianRatio_bounds D S.finsuppStrictBound (S.δ d) b hsbImpl hMaxNonnegativeEqBy
       obtain ⟨hb2, coeffInProof_53⟩ := h23 hem
       have hPowEqRpowLeRpow := mulBoundInProof_464 hR D S.finsuppStrictBound (S.δ d) b S.small hValuationIdentity_23 S.hPrimrecSuccEqZero hsbImpl hb2 coeffInProof_53 hMaxNonnegativeEqBy
       have hjm := charZeroCharZeroOfInjectiveAlgebraLe_2 hR D S.finsuppStrictBound (S.δ d) b S.small hValuationIdentity_23 S.hPrimrecSuccEqZero hsbImpl hem hpn hmn hMaxNonnegativeEqBy
@@ -6406,7 +6406,7 @@ theorem maxIdentity_171 (hR : ValuationSubmonoidCondition) {K F : Type} [Field K
         finCasesEquivPermEq]
       exact hK
   rw [maxIdentity_194 sV,
-    maxIdentity_194 ((nonnegativeInProof_7 D (mapEqZeroSize S d) b).mul (detFinThree_5 D (mapEqZeroSize S d) b)),
+    maxIdentity_194 ((pairedWronskianRatio_congr D (mapEqZeroSize S d) b).mul (detFinThree_5 D (mapEqZeroSize S d) b)),
     maxIdentity_106 hV hEX]
 
 theorem charZeroCharZeroOfInjectiveAlgebra_38 : IsAlgClosedCharZeroCondition_27 := by
@@ -9853,7 +9853,7 @@ theorem submoduleInProof_397 : submoduleInProof_22 ForAllDataMaxCondition := by
         have f2 : i2Impl = i0 := ((carrierInProof_16 (i0, s1)).2 hs1).2.2 (i2Impl, t2) r2
         rw [((hC0Impl (i1Impl, t1)).2 r1).2.1, ((carrierInProof_16 (i2Impl, t2)).2 r2).2.1, submoduleInProof_397.nonnegativeIdentity_6,
           submoduleInProof_397.nonnegativeIdentity_6, if_pos d1, if_pos d2, f1, f2]
-        exact submoduleInProof_397.maxIdentity_194 (submoduleInProof_397.nonnegativeInProof_3 S a _ d i0 t2 t1)
+        exact submoduleInProof_397.maxIdentity_194 (submoduleInProof_397.pairedMulMaxWronskianRatio_congr S a _ d i0 t2 t1)
       · exact submoduleInProof_397.maxIdentity_227 hR hC hT S a z X hz hs hB d ⟨(i0, t0), hq0Impl⟩
           (fun h => Dd (h.mp D0Impl))
     · by_cases Dd : ∃ q, ToMultisetCondition D (S.w d) (S.δ d) (subMemSubmodule a (algebraMap K F z) q) ∧

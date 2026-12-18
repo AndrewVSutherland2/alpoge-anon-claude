@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.DyadicCycleApproximation.OrderDualIntegral
-import P.Framework.TensorValuations.LabelSpaceGeometry.ComapSubmoduleIdentity2
+import P.Framework.TensorValuations.LabelSpaceGeometry.TensorValuationExtension
 
 @[expose] public section
 

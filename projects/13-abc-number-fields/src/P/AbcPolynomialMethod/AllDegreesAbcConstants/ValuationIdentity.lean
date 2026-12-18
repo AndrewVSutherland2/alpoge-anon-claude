@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2)
 
 namespace SlowSmallTheory
 
@@ -201,7 +201,7 @@ end SlowSmallTheory
 
 open SlowSmallTheory in
 theorem leTransUnfold : NumberFieldMvPolynomialCondition_73 := by
-  intro F _ _ ι κ n s k hn hnk AevalIdentitySubmoduleSystem Q' J ρ u τ hJImpl hQ hτ hρ i
+  intro F _ _ ι κ n s k hn hnk argumentInProof_169 Q' J ρ u τ hJImpl hQ hτ hρ i
   have hk : 1 ≤ k := le_trans hn hnk
   have hscImpl : (1 : ℝ) ≤ (mvPolynomialSupport_2 k : ℝ) := by
     unfold mvPolynomialSupport_2
@@ -224,8 +224,8 @@ theorem leTransUnfold : NumberFieldMvPolynomialCondition_73 := by
       · rw [h, valueEqZero_458 (Or.inl rfl), mul_zero]
         exact hJ'
       · rw [h]
-        have hQc : (Q' : ℝ) ≤ AevalIdentitySubmoduleSystem := by exact_mod_cast (by omega : Q' ≤ AevalIdentitySubmoduleSystem)
-        calc (Q' : ℝ) * varLocalHeight ((ρ i).coeff c) ≤ AevalIdentitySubmoduleSystem * varLocalHeight ((ρ i).coeff c) :=
+        have hQc : (Q' : ℝ) ≤ argumentInProof_169 := by exact_mod_cast (by omega : Q' ≤ argumentInProof_169)
+        calc (Q' : ℝ) * varLocalHeight ((ρ i).coeff c) ≤ argumentInProof_169 * varLocalHeight ((ρ i).coeff c) :=
               mul_le_mul_of_nonneg_right hQc (valueNonneg_84 _)
           _ ≤ J := (hρ i).2 c
           _ ≤ mvPolynomialSupport_2 k * J := le_mul_of_one_le_left hJImpl.le hscImpl
@@ -255,7 +255,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport mvPolynomialSupport_3 varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport mvPolynomialSupport_3 varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 namespace RenameMonomialCoeAevalEqEvalTheory
 
@@ -383,7 +383,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
-open Arithmetic.E.ConstantHAbcStatementCondition (mvPolynomialSupport varWeight)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (mvPolynomialSupport varWeight)
 
 namespace SupportMapSubsetCeilLeTheory
 

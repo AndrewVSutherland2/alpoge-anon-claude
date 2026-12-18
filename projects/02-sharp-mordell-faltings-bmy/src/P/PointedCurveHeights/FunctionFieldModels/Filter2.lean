@@ -1,4 +1,4 @@
-import P.PointedCurveHeights.FunctionFieldModels.ProveClosedDistanceConstraintsMap
+import P.PointedCurveHeights.FunctionFieldModels.IntegralClosureAdjoinTranscendental
 import P.PointedCurveHeights.FunctionFieldModels.RegularCondition
 import P.PointedCurveHeights.FunctionFieldModels.RegularCondition3
 import P.PointedCurveHeights.FunctionFieldModels.OffOrder
@@ -19,7 +19,7 @@ import P.PointedCurveHeights.FunctionFieldModels.OrderOrderIdentity
 namespace Arithmetic.MilnorWood.Field
 
 theorem filterInProof_2 : BirationalData where
-  closure := proveClosedDistanceConstraintsMap
+  closure := integralClosure_adjoin_transcendental
   regular := secInProof_2
   dimensionInProof_118 := keyAbsoluteValue
   haveIPrime := normIdentityNormNonneg

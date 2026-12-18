@@ -115,7 +115,7 @@ theorem IsRationalDistanceSet_agree :
     @AnchoredRationalDistanceHeight.IsRationalDistanceSet = @Corollaries.IsRationalDistanceSet := rfl
 
 theorem affineLine_agree :
-    @AnchoredRationalDistanceHeight.affineLine = @Corollaries.HeightOneSpectrumIsDedekindDomainTheory.affineLine := rfl
+    @AnchoredRationalDistanceHeight.affineLine = @Corollaries.RationalDistanceHeights.affineLine := rfl
 
 theorem NaiveHeightLE_agree :
     @AnchoredRationalDistanceHeight.NaiveHeightLE = @Corollaries.EffectiveNumberFieldBounds.NaiveHeightLE := rfl

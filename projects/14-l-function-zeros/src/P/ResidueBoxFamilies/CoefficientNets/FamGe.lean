@@ -39,7 +39,7 @@ theorem famGe {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTends
   obtain ⟨hLamLeOne, ha, hb⟩ := RowMeasureTheoryTheory.subEqAdd_6 factorialInProof_2
   obtain ⟨hLeTransIdentity_69, hEBound, he0⟩ := RowMeasureTheoryTheory.powBoundInProof_221 hT
   have key := RowMeasureTheoryTheory.famMatrixFam (w := w) (Q := Q) (q' := q') injRingHom (5 * m : ℝ≥0)
-    ((m - k : ℕ) : ℝ≥0) ((4 * m + k : ℕ) : ℝ≥0) (artinLSeries_30 m k) (1 - artinLSeries_30 m k) ha hb
+    ((m - k : ℕ) : ℝ≥0) ((4 * m + k : ℕ) : ℝ≥0) (degreeGapRatio m k) (1 - degreeGapRatio m k) ha hb
     (F := fun α => (ζ₁ α).toFamImpl) (H := fun α => (ζ α).toFamImpl) (G := fun β => (ζ₂ β).toFamImpl)
     (e := fun _ => ResidueFamilyEstimates.oneInProof sc 6) (fun _ => he0) ?_ ?_
   · intro X hX
@@ -61,7 +61,7 @@ theorem famGe {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTends
       (row := (RowMeasureTheoryTheory.up injRingHom β).2) hmn
     obtain ⟨-, -, factorialInProof_189⟩ := measurableConditionLeIcoRow (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) hK hmn d (RowMeasureTheoryTheory.up injRingHom β).2
     have htop : ∀ j μ, rowInProof_4 m k (icoRow g i₀ kl hMap m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ +
-        (1 - artinLSeries_30 m k) * oneGt_2 (icoRow g i₀ kl hMap m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ ≤
+        (1 - degreeGapRatio m k) * oneGt_2 (icoRow g i₀ kl hMap m d) (RowMeasureTheoryTheory.up injRingHom β).2 j μ ≤
         icoRow_2 g i₀ kl hMap m (RowMeasureTheoryTheory.up injRingHom β).2 j μ := fun j μ => by
       have h := factorialInProof_189 j μ
       rw [hs1] at h
@@ -73,8 +73,8 @@ theorem famGe {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTends
     have gen : ∀ (a₁ a₀ : ℕ → ℝ → ℝ≥0), a₁ = icoRow g i₀ kl hMap m d (RowMeasureTheoryTheory.up injRingHom β).2 →
         a₀ = icoRow g i₀ kl hMap m (d + 1) (RowMeasureTheoryTheory.up injRingHom β).2 →
         ∀ (z₁ : NeZeroFamZModCellData w sc Q a₁) (z : NeZeroFamZModCellData w sc Q a₀), ResidueFamilyEstimates.NeZeroSubmoduleZModData z₁ → ResidueFamilyEstimates.NeZeroSubmoduleZModData z →
-        dist (projFixedByStabilizer Z ((z₁.Y (fun o => Z o - ((X' o).val : ZMod Q)) ⊞₂ (1 - artinLSeries_30 m k) • (ζ₂ β).Y X') ⊞₂
-          artinLSeries_30 m k • entropyFiltration w.A.toGaussianGeometry X')) (z.Y Z) ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
+        dist (projFixedByStabilizer Z ((z₁.Y (fun o => Z o - ((X' o).val : ZMod Q)) ⊞₂ (1 - degreeGapRatio m k) • (ζ₂ β).Y X') ⊞₂
+          degreeGapRatio m k • entropyFiltration w.A.toGaussianGeometry X')) (z.Y Z) ≤ ResidueFamilyEstimates.oneInProof sc 5 := by
       intro a₁ a₀ h1 h0 z₁ z hz₁ hz
       rw [hs1] at h1
       rw [hs2Impl] at h0

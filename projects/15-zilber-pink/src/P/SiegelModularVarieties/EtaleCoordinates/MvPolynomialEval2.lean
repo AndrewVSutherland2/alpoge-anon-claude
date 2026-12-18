@@ -86,7 +86,7 @@ private theorem fibreSup_eq_max_subharmonic (powBoundLeTrans : MatrixIntermediat
     {φ : submoduleInProof_9 g' → ℝ} (cexpInProof_23 : SubmoduleAnalyticOnNhdAnalyticAtIs φ) (hφ : ∀ γ : Γ, ∀ v ∈ submoduleInProof_11 g', φ (submoduleInProof_13 (X.π γ) v) = φ v)
     (w w' : d → ℂ) {t0 : ℂ} (ht0Impl : MvPolynomial.eval (w + t0 • (w' - w)) h ≠ 0) :
     ∃ r > 0, ∃ 𝓕 : Set (ℂ → ℝ), 𝓕.Finite ∧
-      (∀ f ∈ 𝓕, ∀ t ∈ ball t0 r, AnalyticAt ℝ f t ∧ 0 ≤ relativeInequalityAtDet f t ∧
+      (∀ f ∈ 𝓕, ∀ t ∈ ball t0 r, AnalyticAt ℝ f t ∧ 0 ≤ laplacian f t ∧
         f t ≤ sSupInProof_4 X φ (w + t • (w' - w))) ∧
       ∀ t ∈ ball t0 r, ∃ f ∈ 𝓕, f t = sSupInProof_4 X φ (w + t • (w' - w)) := by
   set v := w' - w with hvImpl

@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
 
 @[expose] public section

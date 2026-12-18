@@ -1,7 +1,7 @@
 import P.EffectiveVojtaInequality.ModelProximityRelations.VojtaConst
 import P.EffectiveVojtaInequality.VojtaBoundAssembly.ArithmeticEffectiveFormCondition
 import P.EffectiveVojtaInequality.VojtaBoundAssembly.HliftHquot
-import P.EffectiveVojtaInequality.VojtaBoundAssembly.LangCondition
+import P.EffectiveVojtaInequality.VojtaBoundAssembly.HeightBoundByFormValues
 import P.EffectiveVojtaInequality.VojtaBoundAssembly.LangCondition2
 import P.EffectiveVojtaInequality.VojtaBoundAssembly.HquotAtTop2
 
@@ -22,7 +22,7 @@ theorem langInProof_14 : PairHeightBounds.PairAlgebraicIndependentCondition_4 ju
     exact hH.jumpLeRoot 4 3 b
   have hS : PairHeightBounds.PairAlgebraicIndependentCondition_2 vojtaConst :=
     PairHeightBounds.jumpInProof_24 liftConditionHmonoHG finrankFinrankPos_3 Field.liftCondition_2 PairHeightBounds.hliftHquot
-      PairHeightBounds.langCondition hH vojtaConst hle
+      PairHeightBounds.heightBoundByFormValues hH vojtaConst hle
   have hJImpl : ClosedConditionDimCondition (0 + 1) vojtaConst jumpVojtaConst := by
     refine ⟨valuationConditionVojtaConst, fun b => ?_⟩
     rw [zero_add, Function.iterate_one]

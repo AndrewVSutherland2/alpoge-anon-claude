@@ -39,7 +39,7 @@ theorem matrixGt_78 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {h₀ N₂
   show matrixInProof_171 h₀ (matrixInProof_167 (Φ := Φ) (β := β) (r := r) h η)
       (((φ, Fin.rev s), (PostCarrier.finProdFinEquivInProof_3 β r h₀ t).1), (PostCarrier.finProdFinEquivInProof_3 β r h₀ t).2) = _
   rw [matrixInProof_643 hN φ (Fin.rev s) (PostCarrier.finProdFinEquivInProof_3 β r h₀ t).1 (PostCarrier.finProdFinEquivInProof_3 β r h₀ t).2]
-  unfold FilterExpCondition.matrixInProof_106 FilterExpCondition.artinLSeries_10 PostCarrier.rangeFilter_10
+  unfold FilterExpCondition.matrixInProof_106 FilterExpCondition.shiftedProfile PostCarrier.rangeFilter_10
   congr 1
   funext k
   have hs := s.isLt

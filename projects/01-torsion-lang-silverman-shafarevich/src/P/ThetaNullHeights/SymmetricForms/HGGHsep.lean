@@ -79,7 +79,7 @@ theorem factorialLePow_16 {G : ℕ → ℕ} (hG : ValuationCondition G) {g n M D
     cardLeAdd_3 (hG.up T1 (by norm_num)) (cardLeAdd_3 (hG.up T2Impl (by norm_num)) SpanBoundArithmeticActionCondition)
   exact hG.up (hG.add_memInProof t1 hS) (by norm_num)
 
-theorem hGGHsep (hL : MatrixSiegelCondition_127) (hS : MvPolynomialTotalDegreeCondition_38) (hP : MvPolynomialMvPolynomialCondition_4)
+theorem hGGHsep (hL : ThetaSeriesEvalIsLinear) (hS : MvPolynomialTotalDegreeCondition_38) (hP : MvPolynomialMvPolynomialCondition_4)
     (hC : MatrixMvPolynomialCondition_16) : LiftPositivityCondition := by
   intro M₁ G G' hGG' hsep hFinrankIdentity hSphereMembership g n hg
   obtain ⟨hpos, hsepImpl⟩ := hsep g (arithmeticAbelianHeights_60 g n) hg

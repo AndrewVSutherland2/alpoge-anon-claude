@@ -50,7 +50,7 @@ variable {M : SubmoduleSystem.{u} R} {𝒲 : ∀ (ι : Type) [Fintype ι], Set (
 include c
 private theorem topMembership_8 (ι : Type) [Fintype ι] : ⊤ ∈ 𝒲 ι := by
   simpa using c.comap (0 : Matrix Unit ι R) ⊥ (c.bot Unit)
-private theorem submoduleSystemMembership_9 {ι J : Type} [Fintype ι] [Fintype J] {A : J → M.Sub ι}
+private theorem pi {ι J : Type} [Fintype ι] [Fintype J] {A : J → M.Sub ι}
     (h : ∀ j, A j ∈ 𝒲 ι) :
     SubmoduleSystem.Sub.pi A ∈ 𝒲 (ι × J) := by
   rw [SubmoduleSystem.Sub.subEqUniv]
@@ -171,7 +171,7 @@ private theorem subBot : SublatticeBotTopIciData (SubmoduleSystem.ClosedImpl.iff
 theorem submoduleSystemIdentity_22 (v : Matrix ι κ R) {V : κ → M.Sub Unit} (hV : ∀ i, V i ∈ 𝒲 Unit) {U : M.Sub Unit}
     (hU : U ∈ matrixSub_16 Unit) : SubmoduleSystem.Sub.isUnitGtElim v (fun i => V i ⊓ U) = SubmoduleSystem.Sub.isUnitGtElim v V ⊓ U.pow ι := by
   rw [SubmoduleSystem.Sub.subIdentity_17, SubmoduleSystem.Sub.subIdentity_17, SubmoduleSystem.Sub.productSubmodulesIdentity_5]
-  exact leInfMonoIdentityEq h c c' (SubmoduleSystem.ClosedImpl.submoduleSystemMembership_9 c hV) hU _
+  exact leInfMonoIdentityEq h c c' (SubmoduleSystem.ClosedImpl.pi c hV) hU _
 variable {y y' z z' : M.F} (hm : M.mass = 1) (hy : ∀ a, y.step a ∈ 𝒲 Unit)
   (hz : ∀ a, z.step a ∈ matrixSub_16 Unit)
 include hm hy hz

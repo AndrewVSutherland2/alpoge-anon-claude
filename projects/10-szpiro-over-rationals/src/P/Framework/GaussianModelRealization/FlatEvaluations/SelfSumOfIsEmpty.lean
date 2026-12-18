@@ -216,7 +216,7 @@ private theorem labLeExp_2 {M Q : Type} [Fintype M] [Fintype Q] (lab : A → M) 
     obtain ⟨l, hl, rfl⟩ := (mem_filter.1 hvImpl).2
     exact ⟨l, hl, rfl⟩
   have h₁ : (integralIdentityIdentity_2 s t (u.labGtRec (fun _ => M) (fun _ => lab) q) k).ZXCondition (a.recGt (.inr l₀) (c (.inr l₀)) q) := by
-    refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule (Sum.elim (Sum.map id .inl) fun p => .inr (.inr p)) ?_ (fun _ _ => 1)
+    refine kroneckerMapTraceEnd.ZXCondition.of_pullback (Sum.elim (Sum.map id .inl) fun p => .inr (.inr p)) ?_ (fun _ _ => 1)
       (fun | .inl (.inl _) => id | .inl (.inr _) => id | .inr _ => id) (fun z => ?_) fun z _ => ?_
     · rintro ((l | l) | p) <;> rfl
     · rw [prod_const_one, one_mul]

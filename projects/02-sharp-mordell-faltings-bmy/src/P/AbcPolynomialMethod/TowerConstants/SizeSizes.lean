@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition2
+import P.AbcPolynomialMethod.TowerConstants.CriterionBudgetAndTowerSteps
 import P.ResidueGeometry.ResidueApproximation.MaxLogCondition
 import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialCondition
 

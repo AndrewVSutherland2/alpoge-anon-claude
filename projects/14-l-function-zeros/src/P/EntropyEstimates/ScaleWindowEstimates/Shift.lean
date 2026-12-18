@@ -4,7 +4,7 @@ public import P.EntropyEstimates.ScaleWindowEstimates.PairFilterLogUpdateCommDat
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.EntropyEstimates.ScaleWindowEstimates.UnivFilter
 
 @[expose] public section
@@ -284,7 +284,7 @@ theorem shift (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, ∀ (w 
       have := Real.rpow_nonneg hLtOfLtOfLeIdentity.le (1 / 1000 : ℝ); linarith)) J (le_refl S)
     have hcard : (Fintype.card (matrixInProof_2 κ m) : ℝ) = x := by simp [matrixInProof_2, Fintype.card_prod, Fintype.card_fin, hx]
     rw [hcard] at h
-    exact FamilyOperations.comapSubmodule_4 zModToFun h
+    exact FamilyOperations.distLeAdd_comap zModToFun h
   have hcountImpl : ((Finset.univ.filter fun p : (AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N) × (matrixInProof_2 κ m → ZMod N₁) =>
       act p.1 p.2 ≠ hMap_290 p.1 p.2).card : ℝ) ≤
         τ * (Fintype.card (AffineHeightSubfieldCondition (κ := κ) Q × CoeffEvalCondition 𝓔 N) * Fintype.card (matrixInProof_2 κ m → ZMod N₁)) := by

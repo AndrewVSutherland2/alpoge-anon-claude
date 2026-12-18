@@ -4,7 +4,7 @@ public import P.BombieriLangHeights.DivisorialModels.LogNonneg
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.ExplicitHeights.LiftLangCondition
+namespace Arithmetic.ExplicitHeights.LiftFormValueInequality
 open Arithmetic.V.EffectiveForm
 
 theorem sqrtBound_3 {m k g g₁ R : ℕ} {hp hf H S FS d L E C : ℝ} (hd : 1 ≤ d) (hH : 0 ≤ H)
@@ -142,4 +142,4 @@ theorem addBound_348 (hL : Lift G G') (g d : ℕ) :
 
 end Bounds
 
-end Arithmetic.ExplicitHeights.LiftLangCondition
+end Arithmetic.ExplicitHeights.LiftFormValueInequality

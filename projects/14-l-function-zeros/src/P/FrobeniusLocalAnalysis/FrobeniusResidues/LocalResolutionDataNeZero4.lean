@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FoundationsLemmas
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.LocalResolutionDataStar
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FrameIdentity
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ZMODLtPow
-public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrobeniusResidues.OtherIndices
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.LocalResolutionDataIdealInclusion2
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.SubringIdealInclusion
@@ -92,8 +92,8 @@ theorem localResolutionDataNeZero_12 (hH : GaloisPrimeEstimates.NeZeroMeasurable
       rw [Function.update_self]
       exact RightInvLeftInvTheory.submoduleEqCoeffIdentity E (X x) (X y))
     (fun z hz => Function.update_of_ne hz _ _)
-  rw [key, RightInvLeftInvTheory.artinLSeriesLocalResolutionDataEq_3 E evalDerivative_2 (X x)]
-  rw [RightInvLeftInvTheory.artinLSeriesLocalResolutionDataEq_3 E evalDerivative_2 (X x)] at isIntegralInProof_183
+  rw [key, RightInvLeftInvTheory.repEqZero_cast E evalDerivative_2 (X x)]
+  rw [RightInvLeftInvTheory.repEqZero_cast E evalDerivative_2 (X x)] at isIntegralInProof_183
   have hax : (t x).2 = j + 1 := by rw [htx]
   have hay : (t y).2 = j := by rw [intermediateFieldAdjoin_54]
   simp only [hax, hay]

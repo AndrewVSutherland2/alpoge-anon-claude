@@ -1,0 +1,9 @@
+import P.ArtinLFunctions.ArtinHolomorphy.ExtendedRiemannHypothesis
+import P.ArtinLFunctions.ArtinHolomorphy.RayClassGRHOfERH
+
+namespace ArtinLSeries.artinLSeries_83
+
+theorem rayClassGRH : NumberFieldCondition_25 :=
+  ClassFieldTheory.mvPolynomialMatrix.rayClassGRH_of_erh RepresentationGalTheory.extendedRiemannHypothesis
+
+end ArtinLSeries.artinLSeries_83

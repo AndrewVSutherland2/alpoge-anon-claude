@@ -1,5 +1,5 @@
 module
-public import P.AbcRelativeForms.EtaleCharts.AbcStatementTowerCondition
+public import P.AbcRelativeForms.EtaleCharts.SharpInequalityOfSteps
 
 @[expose] public section
 

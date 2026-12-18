@@ -19,7 +19,7 @@ def ComputableConditionSkolemZeros (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ �
 def ComputableConditionSkolemBound (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
   ComputableCondition_10 A → ComputableCondition_8 C → SkolemBound (skolemPeriodInProof A C)
 
-def ArithmeticRothCondition_44 : Prop := ComputableComputableCondition_7 → ComputableComputableCondition_13 → ComputableSkolemBoundCondition
+def ComputableSkolemBoundOfSteps : Prop := ComputableComputableCondition_7 → ComputableComputableCondition_13 → ComputableSkolemBoundCondition
 
 def SkolemDecidableCondition : Prop := ComputableComputableCondition_7 → ComputableComputableCondition_13 → SkolemDecidable
 
@@ -54,7 +54,7 @@ def NumberFieldInjectiveCondition_24 : Prop :=
       (∀ i j, IsIntegralCondition (factorialInProof_57 N M) ((P i).coeff j)) ∧
       ∀ k : Fin N, D * (b k : K) = expPolySum α P k
 
-def ArithmeticRothCondition_42 : Prop := CharZeroInjectiveCondition_2 → NumberFieldInjectiveCondition_24
+def ExpPolyInterpolationOfSteps : Prop := CharZeroInjectiveCondition_2 → NumberFieldInjectiveCondition_24
 
 def NumberFieldLastCondition_2 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (N M : ℕ) (c u0 : Fin (N + 1) → ℤ),
@@ -67,7 +67,7 @@ def NumberFieldLastCondition_2 : Prop :=
       (∀ i j, IsIntegralCondition (factorialInProof_57 (N + 1) M) ((P i).coeff j)) ∧
       ∀ k, D * (recSeq (N + 1) c u0 k : K) = expPolySum α P k
 
-def ArithmeticRothCondition_47 : Prop :=
+def RecSeqExpPolyFormOfSteps : Prop :=
   RevCastRingHomCondition → RecSeqRevConditionCondition → NumberFieldAevalCondition_4 → NumberFieldInjectiveCondition_24 → NumberFieldLastCondition_2
 
 def NumberFieldCoeffCondition : Prop :=
@@ -83,10 +83,10 @@ def NumberFieldInjectiveCondition_7 : Prop :=
     n ≤ N → Function.Injective α → (∀ i, α i ≠ 0) → (∀ i, IsIntegralCondition (M + 1) (α i)) →
     (∀ i, (P i).natDegree < N) → (∀ i j, IsIntegralCondition R ((P i).coeff j)) → 0 < L →
     (∀ ζ : K, (∃ m : ℕ, 0 < m ∧ ζ ^ m = 1) → ζ ^ L = 1) → ∀ r < L,
-    ∃ (n' : ℕ) (β : Fin n' → K) (Q : Fin n' → K[X]), n' ≤ n ∧ ArithmeticRothCondition β ∧
+    ∃ (n' : ℕ) (β : Fin n' → K) (Q : Fin n' → K[X]), n' ≤ n ∧ IsNondegenerateBases β ∧
       (∀ s, Q s ≠ 0) ∧ (∀ s, (Q s).natDegree < N) ∧
       (∀ s, IsIntegralCondition (((M + 1) ^ L : ℕ) : ℝ) (β s)) ∧
-      (∀ s j, IsIntegralCondition (arithmeticRoth_31 N M L R) ((Q s).coeff j)) ∧
+      (∀ s j, IsIntegralCondition (classCoeffBound N M L R) ((Q s).coeff j)) ∧
       ∀ m, expPolySum α P (L * m + r) = expPolySum β Q m
 
 def NumberFieldFinrankCondition_351 (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ) : Prop :=
@@ -109,7 +109,7 @@ def LastZerosPeriodicFromCondition (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ �
     ZerosPeriodicFrom (recSeq (N + 1) c u0) (skolemPeriod (N + 1))
       (skolemPeriod (N + 1) * (rangeFactorialSkolemPeriod A C (N + 1) M + 1))
 
-def ArithmeticRothCondition_45 : Prop :=
+def ZerosPeriodicFromOfSteps : Prop :=
   ∀ (A : ℕ → ℕ → ℕ → ℕ) (C : ℕ → ℕ → ℕ), NumberFieldLastCondition_2 → NumberFieldFinrankCondition_351 A C →
     LastZerosPeriodicFromCondition A C
 

@@ -1,5 +1,5 @@
 module
-public import P.ArithmeticVariants.EffectiveNumberFieldBounds.RootHeightLeParamHeight
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.HeightBoundByFormValues
 public import P.ArithmeticVariants.EffectiveNumberFieldBounds.LeadingCoeffPolynomial
 public import P.ArithmeticVariants.EffectiveNumberFieldBounds.HeightBound
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply

@@ -143,7 +143,7 @@ theorem starIdentity (oneLtCast : NontriviallyNormedFieldComplete) {e : Loc p} (
       rw [← hNormIdentity_5, map_sub, bsInProof _ ((norm_le_pi_norm w k).trans h), bsInProof _ ((norm_le_pi_norm w' k).trans h')]
       exact norm_le_pi_norm (w - w') k
   obtain ⟨ev, e1, e2⟩ := evalEqCoeff v e.s.m
-  choose ζ W h using fun n => evalDistinctEqComapSubmodule v γ (dvd_pow_self (p : e.w.V) (n + 1).succ_ne_zero) (a n) Λ
+  choose ζ W h using fun n => exists_parabolic_exp_factorization v γ (dvd_pow_self (p : e.w.V) (n + 1).succ_ne_zero) (a n) Λ
   obtain ⟨L, L1, L2⟩ : ∃ L : ({k // e.H.wt (e.s.low k).1 ∈ Λ} → ℂ_[p]) × ({k // e.H.wt (e.s.low k).1 ∉ Λ} → ℂ_[p]) →L[ℂ_[p]]
       Fin e.s.m → ℂ_[p], (∀ {w k} m, L w k = w.1 ⟨k, m⟩) ∧ ∀ {w k} m, L w k = w.2 ⟨k, m⟩ :=
     ⟨.pi fun k => if m : e.H.wt (e.s.low k).1 ∈ Λ then .comp (.proj (⟨k, m⟩ : {k // e.H.wt (e.s.low k).1 ∈ Λ})) (.fst _ _ _)

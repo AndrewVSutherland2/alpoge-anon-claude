@@ -60,7 +60,7 @@ private theorem elimPosZXCondition {M Q Q' : Type} [Fintype M] [Fintype Q] [Fint
       ((kroneckerMapTraceEnd.mvPolynomialIdentity M (evalEqZero s (elimPos M q c) (elimPos M q' c')).y).up
         (c + c' - s * Real.log (Fintype.card M))) := by
   classical
-  refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule id (fun _ => rfl) (fun _ _ => 1)
+  refine kroneckerMapTraceEnd.ZXCondition.of_pullback id (fun _ => rfl) (fun _ _ => 1)
     (fun v => Sum.rec (fun _ => id) (fun _ => id) v) (fun z => ?_) (fun z _ => ?_)
   · have D := elimPosGt M q c
     have D' := elimPosGt M q' c'
@@ -162,7 +162,7 @@ theorem elimLeExp {M Q : Type} [Fintype M] [Nonempty M] [Fintype Q] {q : Q → E
   have himgImpl : (evalEqZero s (elimInProof_75 M q c) (elimInProof_75 M q c)).ZXCondition
       (((kroneckerMapTraceEnd.mvPolynomialIdentity M fun l => (elimInProof_75 M q c).d l + !₂[0, s]).mul (kroneckerMapTraceEnd.mvPolynomialIdentity M (elimInProof_75 M q c).d)).up
         (2 * c)) := by
-    refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule id (fun _ => rfl) (fun _ _ => 1)
+    refine kroneckerMapTraceEnd.ZXCondition.of_pullback id (fun _ => rfl) (fun _ _ => 1)
       (fun v => Sum.rec (fun _ => id) (fun _ => id) v) (fun z => ?_) (fun z _ => ?_)
     · rw [inlIdentity_58, Fintype.sum_unique]
       simp only [prod_const_one, one_mul]
@@ -184,7 +184,7 @@ theorem comapIdentity_34 (e : B ≃ A) (t u : mvPolynomialMatrix A) :
   rw [← adjoinIdentityIdentity F s G (t.comap e) (u.comap e), ← adjoinIdentityIdentity F s G t u]
   exact comapIdentity_15 F e s G (fun _ => t) (fun _ => u) 1
 
-private theorem productSubmodulesGtSucc {q : ℕ} {M : Fin (q + 1) → Type} {e : ∀ i, mvPolynomialMatrix (M i)}
+private theorem pi_zXCondition_cons {q : ℕ} {M : Fin (q + 1) → Type} {e : ∀ i, mvPolynomialMatrix (M i)}
     {ψ : ∀ i, M i → ∀ l, (e i).X l} (h : ∀ i, ImpCongrRightData (e i) (ψ i)) :
     (mvPolynomialMatrix.pi e).ZXCondition (((e 0).mul (mvPolynomialMatrix.pi fun i : Fin q => e i.succ)).comap
       (Fin.consEquiv M).symm) := by
@@ -198,7 +198,7 @@ private theorem productSubmodulesGtSucc {q : ℕ} {M : Fin (q + 1) → Type} {e 
     revert l
     exact Fin.cases (fun l H => H (Sum.inl l) rfl) (fun j l H => H (Sum.inr ⟨j, l⟩) rfl) i
 
-theorem productSubmodulesLeProd (hs : 0 ≤ s) (hG : 0 < G) {q : ℕ} {M : Fin q → Type} [∀ i, Fintype (M i)]
+theorem ex_pi_le_prod (hs : 0 ≤ s) (hG : 0 < G) {q : ℕ} {M : Fin q → Type} [∀ i, Fintype (M i)]
     {t u : ∀ i, mvPolynomialMatrix (M i)} {ψ : ∀ i, M i → ∀ l, (t i).X l} {ψ' : ∀ i, M i → ∀ l, (u i).X l}
     (ht : ∀ i, ImpCongrRightData (t i) (ψ i)) (hu : ∀ i, ImpCongrRightData (u i) (ψ' i)) :
     (evalEqZero s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u)).ex F G ≤ ∏ i, (evalEqZero s (t i) (u i)).ex F G := by
@@ -213,7 +213,7 @@ theorem productSubmodulesLeProd (hs : 0 ≤ s) (hG : 0 < G) {q : ℕ} {M : Fin q
     exact (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 (hp ht) (hp hu)) hG).trans (oneIdentity_13 F hs G).le
   | succ q ih =>
     rw [Fin.prod_univ_succ]
-    refine (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 (productSubmodulesGtSucc ht) (productSubmodulesGtSucc hu)) hG).trans ?_
+    refine (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixInProof_132 (pi_zXCondition_cons ht) (pi_zXCondition_cons hu)) hG).trans ?_
     rw [comapIdentity_34 F (Fin.consEquiv M).symm, mulIdentity_69 F s G]
     exact mul_le_mul_of_nonneg_left (ih (ht := fun i => ht i.succ) (hu := fun i => hu i.succ))
       (kroneckerMapTraceEnd.valueNonneg_16 F G _)

@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.TowerFactorials.Dual
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties
   Arithmetic.ExplicitHeights Arithmetic.DivisorialModels
-open Arithmetic.ExplicitHeights.LiftLangCondition (pairInProof_3 matrixDetEqPair pairGtPow algOfSize)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (pairInProof_3 matrixDetEqPair pairGtPow algOfSize)
 
 theorem injectiveInjective_4 (hS : DivisorialModels.PairFilterLogUpdateCommData) {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
     (hP : AlgebraicIndependentAlgOfSize g P T) : IsTranscendenceBasisCondition (g + 1) P T := by

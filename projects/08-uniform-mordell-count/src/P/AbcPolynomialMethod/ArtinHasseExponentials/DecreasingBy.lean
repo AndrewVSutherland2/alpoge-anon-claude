@@ -105,7 +105,7 @@ theorem powDvdDecreasingBy (N : ℕ) : X ^ (N + 1) ∣ aevalEqRange (decreasingB
     simp only [rangeInProof_22, Finset.sum_range_succ', sum_comp, map_one, one_mul, pow_comp, X_comp, ← pow_mul, ← pow_succ',
       pow_zero, pow_one, mul_add]
   rw [e, map_one, one_mul, ← expand_eq_comp_X_pow] at h2
-  refine h1.isomorphicImpl h2 ?_ ?_
+  refine h1.X_pow_dvd_sub_of_coeff_zero_eq h2 ?_ ?_
   · rw [← constantCoeff_apply, map_pow, constantCoeff_apply]
     simp [coeff_expand hp.out.pos, coeffIdentity_52, decreasingByEqOne_2]
   · rw [coeff_natCast_mul, rangeEqZero hp.out.ne_zero, mul_zero]

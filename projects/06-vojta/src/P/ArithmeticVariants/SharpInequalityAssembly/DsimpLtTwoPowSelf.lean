@@ -1,5 +1,5 @@
 module
-public import P.ArithmeticVariants.SharpInequalityAssembly.VariantsConditionCondition
+public import P.ArithmeticVariants.SharpInequalityAssembly.UniqueTangentQuotOfSize
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import P.FrobeniusLocalAnalysis.IteratedBoxSums.NumberFieldIsGalois
+public import P.FrobeniusLocalAnalysis.IteratedBoxSums.Term
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.ToExtStrictBound
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
 

@@ -29,7 +29,7 @@ theorem all : ConductorGenConditionEffectiveData → CharZeroAlgebraicClosureCon
   swap
   · exact ⟨0, fun _ p q _ _ r t => (h3 ⟨p, q, r, t⟩).elim⟩
   obtain ⟨⟨a0, hN⟩, hG, gt, rc⟩ := h3
-  have smImpl := (o.shafarevichVarietiesIffRoot N d ℂ _ G hG _).2 h1
+  have smImpl := (o.local_jacobian_gen_iff_truncated N d ℂ _ G hG _).2 h1
   have pr := (ii N d ℂ _ G hG _ smImpl).2 h2
   have fa : IsHomogeneousGenCondition n d 0 0 G := ⟨hG, smImpl, 0, (o.genCondition N d ℂ _ G hG n 0 0 0 hN smImpl).1 ⟨fun _ _ => 1,
     fun _ _ => by simpa using isHomogeneous_one (Fin N) ℂ, fun x _ => ⟨⟨⟨n, hN⟩, Fin.elim0, by simp⟩,
@@ -106,7 +106,7 @@ theorem aMemIntermediateField : ConductorGenConditionEffectiveData → GenGenera
   have a2 := e2 σ
   obtain ⟨k, prodEqZero, h⟩ := hf (s₁ σ) ⟨s, N, n, d, cm σ, 0, e, ce (σ + σ + 1), toAffinePoint φ G, φ ∘ y, 1⟩ ⟨show s + N + n + d + cm σ + 0 + e + ce (σ + σ + 1) ≤ s₁ σ by omega,
     fun j => (fa.1 j).totalDegree_le.trans (show d ≤ s₁ σ by omega)⟩
-  obtain ⟨p, lp, τ, c1, c2⟩ := h ⟨(hm σ).1, nN⟩ fa.1 (fun e _ => (o.shafarevichVarietiesIffRoot N d ℂ _ _ fa.1 _).1 fa.2.1 e)
+  obtain ⟨p, lp, τ, c1, c2⟩ := h ⟨(hm σ).1, nN⟩ fa.1 (fun e _ => (o.local_jacobian_gen_iff_truncated N d ℂ _ _ fa.1 _).1 fa.2.1 e)
     ((ir N d ℂ _ _ fa.1 _ fa.2.1).1 pr k) ga submoduleArgProdGt
   obtain ⟨τ, rfl, c3Impl⟩ := ((o.transfer _ K ℂ φ _ k p y).2 τ).1 c1
   have l1 : (1 : ℝ) ≤ 1 + Real.log M + Real.log |(discr K : ℝ)| := by

@@ -120,7 +120,7 @@ include hL
 
 theorem singleIdentityBound_2 (hE : ∀ i, RenamingCondition_2 (s.x i) E) :
     (adjoinIdentityCMFieldProperties s I j L fun i => singleIdentity_5 (s.x i)).ex F L ≤ (inlInrInl s I E j L).ex F L :=
-  ((matrixComapSubmodule (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) (fun i => (detLogEvalDistinct (eInclusion (hE i))).up le_rfl) _).trans
+  ((zXCondition_adjoinIdentity (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) (fun i => (detLogEvalDistinct (eInclusion (hE i))).up le_rfl) _).trans
     (zXConditionGt_2 s I E j L)).sumLeCard F hL
 
 theorem singleIdentityBound (hx : ∀ i, (s.x i).IsFinitelySupportedFiltration) (hE : ∀ e ∈ E, 0 < e) {R : ℝ} (h0 : 0 ≤ R) (hR : ∀ e ∈ E, e * derivMemW j ≤ R) :
@@ -151,7 +151,7 @@ theorem singleIdentityEqAdjoinIdentity (hF : F.IsPositivelyHomogeneous) (hx : �
   have cardLeMinpoly (e : mvPolynomialMatrix (UniformDyadicSample I j)) : e.up (-0) = e := by simp [mvPolynomialMatrix.up]
   rw [cardLeMinpoly]
   exact kroneckerMapTraceEnd.notNotIteTrueEq F 1
-    (matrixComapSubmodule (fun _ => (mvPolynomialMatrix.evalIff_14 _).1.trans aevalIff_13.2) (fun i => (eqvEvalIff (hx i) ht.le).2.up le_rfl) _)
-    (matrixComapSubmodule (fun _ => aevalIff_13.1.trans (mvPolynomialMatrix.evalIff_14 _).2) (fun i => (eqvEvalIff (hx i) ht.le).1.up le_rfl) _)
+    (zXCondition_adjoinIdentity (fun _ => (mvPolynomialMatrix.evalIff_14 _).1.trans aevalIff_13.2) (fun i => (eqvEvalIff (hx i) ht.le).2.up le_rfl) _)
+    (zXCondition_adjoinIdentity (fun _ => aevalIff_13.1.trans (mvPolynomialMatrix.evalIff_14 _).2) (fun i => (eqvEvalIff (hx i) ht.le).1.up le_rfl) _)
 
 end ArithmeticProofFramework.FlatRealization.ImageUnivEquivFactorsThroughTheory

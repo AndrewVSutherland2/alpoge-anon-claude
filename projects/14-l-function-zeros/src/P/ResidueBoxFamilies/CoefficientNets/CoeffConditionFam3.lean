@@ -17,7 +17,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 theorem coeffConditionFam_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {κ m submoduleInProof_18 C : ℕ} [NeZero submoduleInProof_18] {ϖ : ℝ≥0} {R : ℕ} {Θ : ℝ}
     (hΘ : 100 ≤ Θ) (hκ : (κ : ℝ) ≤ Θ) (hm : (m : ℝ) ≤ Θ) (hC : 8 ≤ C) (hϖ : 0 < (ϖ : ℝ))
     (hR : (ϖ : ℝ) * Θ ^ C ≤ R) (hLogBound_76 : Real.log submoduleInProof_18 ≤ Θ) (hLogBound_37 : Real.log sc.T ≤ Θ) :
-    (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (FamilyOperations.distDistBound (artinLSeries_26 m 0 v) id
+    (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (FamilyOperations.distDistBound (degreeGapWeight m 0 v) id
         (famInProof (w := w) 0 v (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18)))) ((R : ℝ) / ϖ) (sc.T)⁻¹) ∧
     (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (famInProof (w := w) 0 v (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18)))
         ((R : ℝ) / ϖ) (sc.T)⁻¹) ∧
@@ -87,30 +87,30 @@ theorem coeffConditionFam_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ul
   refine ⟨fun v => ?_, fun v => ?_, ⟨R, ?_⟩⟩
   · intro X hX
     have algebraMapInProof_149 : ((padicIntDistinct v : ℝ≥0) : ℝ) ≤ 4 := by cases v <;> norm_num [padicIntDistinct]
-    have hρ : ((artinLSeries_26 m 0 v : ℝ≥0) : ℝ) ≤ m := by cases v <;> simp [artinLSeries_26]
+    have hρ : ((degreeGapWeight m 0 v : ℝ≥0) : ℝ) ≤ m := by cases v <;> simp [degreeGapWeight]
     obtain ⟨u₀, minimalPeriodInProof, hd₀⟩ := hF v X hX
     obtain ⟨y, hy, distInProof_13, -⟩ := isRatLePrimes w.bGt (Z := fun o => id (X o)) hX.1 hσ hδ hδ₁ (hH X hX)
-    refine ⟨u₀ ⊞₂ (padicIntDistinct v) • ((artinLSeries_26 m 0 v) • y), ?_, ?_⟩
-    · refine (minimalPeriodInProof.box ((hy.range.smul (artinLSeries_26 m 0 v)).smul (padicIntDistinct v))).mono ?_
-      have k : ((padicIntDistinct v : ℝ≥0) : ℝ) * (((artinLSeries_26 m 0 v : ℝ≥0) : ℝ) * (20 * Θ * (1 + Real.log (Θ / δ)))) ≤
+    refine ⟨u₀ ⊞₂ (padicIntDistinct v) • ((degreeGapWeight m 0 v) • y), ?_, ?_⟩
+    · refine (minimalPeriodInProof.box ((hy.range.smul (degreeGapWeight m 0 v)).smul (padicIntDistinct v))).mono ?_
+      have k : ((padicIntDistinct v : ℝ≥0) : ℝ) * (((degreeGapWeight m 0 v : ℝ≥0) : ℝ) * (20 * Θ * (1 + Real.log (Θ / δ)))) ≤
           4 * (Θ * (140 * Θ ^ 2)) :=
-        mul_le_mul algebraMapInProof_149 (mul_le_mul (hρ.trans hm) hrle hr0 hFrameIdentity_4) (mul_nonneg (artinLSeries_26 m 0 v).2 hr0) (by norm_num)
+        mul_le_mul algebraMapInProof_149 (mul_le_mul (hρ.trans hm) hrle hr0 hFrameIdentity_4) (mul_nonneg (degreeGapWeight m 0 v).2 hr0) (by norm_num)
       simp only [Nat.cast_zero, zero_mul, mul_zero, zero_add]
       nlinarith
     · show dist _ ((padicIntDistinct v) • ((famInProof (w := w) 0 v (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18)).Y X ⊞₂
-          (artinLSeries_26 m 0 v) • entropyFiltration w.A.toGaussianGeometry fun o => id (X o))) ≤ _
+          (degreeGapWeight m 0 v) • entropyFiltration w.A.toGaussianGeometry fun o => id (X o))) ≤ _
       rw [RadialMetricAction.boxIdentity]
       refine (RadialMetricAction.distBound _ _ _ _).trans ?_
       have e1 : dist u₀ ((padicIntDistinct v) • (famInProof (w := w) 0 v (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18)).Y X) ≤ 0 := by
         have := hd₀
         simp only [Nat.cast_zero, zero_mul, mul_zero] at this
         exact this
-      have e2 : dist ((padicIntDistinct v) • ((artinLSeries_26 m 0 v) • y)) ((padicIntDistinct v) • ((artinLSeries_26 m 0 v) • entropyFiltration w.A.toGaussianGeometry fun o => id (X o))) ≤
-          ((padicIntDistinct v : ℝ≥0) : ℝ) * (((artinLSeries_26 m 0 v : ℝ≥0) : ℝ) * δ) := by
+      have e2 : dist ((padicIntDistinct v) • ((degreeGapWeight m 0 v) • y)) ((padicIntDistinct v) • ((degreeGapWeight m 0 v) • entropyFiltration w.A.toGaussianGeometry fun o => id (X o))) ≤
+          ((padicIntDistinct v : ℝ≥0) : ℝ) * (((degreeGapWeight m 0 v : ℝ≥0) : ℝ) * δ) := by
         rw [RadialMetricAction.distIdentity, RadialMetricAction.distIdentity]
-        exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left distInProof_13 (artinLSeries_26 m 0 v).2) (padicIntDistinct v).2
-      have k : ((padicIntDistinct v : ℝ≥0) : ℝ) * (((artinLSeries_26 m 0 v : ℝ≥0) : ℝ) * δ) ≤ 4 * (m * δ) :=
-        mul_le_mul algebraMapInProof_149 (mul_le_mul_of_nonneg_right hρ hδ.le) (mul_nonneg (artinLSeries_26 m 0 v).2 hδ.le) (by norm_num)
+        exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left distInProof_13 (degreeGapWeight m 0 v).2) (padicIntDistinct v).2
+      have k : ((padicIntDistinct v : ℝ≥0) : ℝ) * (((degreeGapWeight m 0 v : ℝ≥0) : ℝ) * δ) ≤ 4 * (m * δ) :=
+        mul_le_mul algebraMapInProof_149 (mul_le_mul_of_nonneg_right hρ hδ.le) (mul_nonneg (degreeGapWeight m 0 v).2 hδ.le) (by norm_num)
       linarith
   · intro X hX
     obtain ⟨u, hu, hd⟩ := hF v X hX

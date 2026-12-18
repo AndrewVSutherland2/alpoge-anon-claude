@@ -53,7 +53,7 @@ theorem isAlgebraicInsert (_h : ValuationSubringData_20) : LaurentExpansions.Val
     (fun v => ⟨valueNeZero_2 v, (hm v).imp fun i h j => (h j).imp fun G e => ⟨(hNormEqInfinitePlace_3 v G).ge.trans e.1, e.2⟩⟩)
     fun v => ⟨hRaHa v, (hm' v).imp fun i h j => (h j).imp fun G e => ⟨(hW v _).1 (by
       rw [map_mul, map_natCast]; exact e.1), e.2⟩⟩
-  simp only [FiniteDimensionalRangeFiniteRangeTheory.subEqSubmoduleSystem, Nat.cast_one, one_mul] at this
+  simp only [FiniteDimensionalRangeFiniteRangeTheory.logHeight_comp_ringHom, Nat.cast_one, one_mul] at this
   have p : (0 : ℝ) < finrank ℚ E := Nat.cast_pos.2 finrank_pos
   have p' : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 finrank_pos
   have q : (1 : ℝ) ≤ k := Nat.one_le_cast.2 hk

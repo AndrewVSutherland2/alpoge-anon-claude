@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 public import P.ResidueBoxFamilies.RampProfiles.OrderReductionHypotheses
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries
+public import P.ResidueBoxFamilies.RampProfiles.WindowParameterBounds
 
 @[expose] public section
 

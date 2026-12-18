@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.TranscendenceBasisValuations.PowMemPowLeibniz
 import P.TranscendenceValuations.PrimeReductionFilters.PowMemPowMulMemMul
 

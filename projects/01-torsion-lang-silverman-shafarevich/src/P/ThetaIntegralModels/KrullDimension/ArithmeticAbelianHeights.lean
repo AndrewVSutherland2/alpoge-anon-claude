@@ -80,7 +80,7 @@ theorem submoduleQuotient_2 : IdealMvPolynomialCondition_33 :=
     (finiteTypeMvPolynomial arithmeticAbelianHeights_218 submoduleQuotient)
 
 theorem valueHframeSubmoduleQuotient (g M : ℕ) (ε : Type) [Finite ε] (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ)
-    (heightOneSpectrum_37 : ε → ℕ) (hA : MatrixSiegelCondition g M E heightOneSpectrum_37) : IdealMvPolynomialCondition_73 g M :=
+    (heightOneSpectrum_37 : ε → ℕ) (hA : GoodThetaFrameRelations g M E heightOneSpectrum_37) : IdealMvPolynomialCondition_73 g M :=
   arithmeticAbelianHeights_171 matrixCondition_63 valueHframe submoduleQuotient_2 g M ε
     E heightOneSpectrum_37 hA
 

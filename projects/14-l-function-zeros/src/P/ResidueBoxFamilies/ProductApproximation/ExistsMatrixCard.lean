@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog
-public import P.ResidueBoxFamilies.ProductApproximation.CardBound
+public import P.ResidueBoxFamilies.ProductApproximation.RangeConditionMonoUpper
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 
 @[expose] public section
@@ -185,10 +185,10 @@ theorem existsMatrixCard_2 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
   have hMulEqLeTrans_9 : 5 * ResidueFamilyEstimates.oneInProof sc 9 ≤ η := le_trans (mul_le_mul_of_nonneg_right hMaxIdentity_53 hRpowNonnegIdentity_2) hAInProof_18
   have hByIdentity_784 : o₁ sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
     unfold o₁ ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-  have hcle : ResidueFamilyEstimates.artinLSeries_4 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
-    unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
+  have hcle : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
+    unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have hValueNonneg_107 : 0 ≤ o₁ sc := by unfold o₁ ResidueFamilyEstimates.oneInProof; positivity
-  have hc0 : 0 ≤ ResidueFamilyEstimates.artinLSeries_4 sc := by unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof; positivity
+  have hc0 : 0 ≤ ResidueFamilyEstimates.tRpowNegInv27 sc := by unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof; positivity
   have hCardEqBy_111 : (2 : ℝ) ^ h₀ * Fintype.card σ * (e * Real.log 2) ≤ Θ ^ 2 := by
     linarith [mul_le_mul (by linarith : (2 : ℝ) ^ h₀ * Fintype.card σ ≤ Θ) hz (by linarith) hFrameIdentity_4.le]
   have hsq : Real.sqrt ((2 : ℝ) ^ h₀ * Fintype.card σ * (e * Real.log 2)) ≤ Θ := by

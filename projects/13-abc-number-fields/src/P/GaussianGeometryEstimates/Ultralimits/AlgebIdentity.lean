@@ -42,7 +42,7 @@ variable {𝔖 : Set (ℕ → ℝ)} (count : 𝔖.Countable)
 include count
 
 private theorem filterConditionGtFin_4 : R.FilterCondition fun P => S.valuationLePow_3.RangeValuationSubringCondition (.fin P) 𝔖 := by
-  have rangeBiUnion := filterCondition_8 count (Q := fun _ Z _ P => S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.K Z)))
+  have rangeBiUnion := filterCondition_8 count (Q := fun _ Z _ P => S.valuationLePow_3.IsClean (.fin P) (Set.range (S.K Z)))
     fun _ _ _ hZImpl => DivAtTopTendstoConstNhdsTheory.filterConditionGtFin_2 (.famInProof_2 hZImpl)
   refine (rangeBiUnion.depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P ⟨h, hP⟩ σ _ Z z hZImpl hz => ?_
   obtain ⟨m, e, Z₀, dependsOnInProof_13, dependsOnInProof_15, clean⟩ := existsEquivFinCompDef h hZImpl hz
@@ -50,10 +50,10 @@ private theorem filterConditionGtFin_4 : R.FilterCondition fun P => S.valuationL
 
 private theorem filterLeExp : R.FilterCondition fun P => ∀ (Z : Fin 2 → submoduleProjectiveVarieties) z, R.LocMeasureCondition_2 Z z → (∀ α, z α ∈ 𝔖) →
     (∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i)) →
-    S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])) := by
+    S.valuationLePow_3.IsClean (.fin P) (Set.range (S.valuationLePow_3.K ![Z 0 + Z 1, Z 0])) := by
   have rangeBiUnion : R.FilterCondition fun P => ∀ z ∈ {z : Fin 2 → ℕ → ℝ | ∀ α, z α ∈ 𝔖}, (∀ α, R.FilterLogCondition (z α)) →
       (∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i)) →
-      ∃ Z, R.LocMeasureCondition_2 Z z ∧ S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.K ![Z 0 + Z 1, Z 0])) := by
+      ∃ Z, R.LocMeasureCondition_2 Z z ∧ S.valuationLePow_3.IsClean (.fin P) (Set.range (S.K ![Z 0 + Z 1, Z 0])) := by
     refine .tailGt (Set.countable_pi fun _ => count) fun z _ => .instMaxInProof fun hz => .instMaxInProof fun completionIdentity => ?_
     obtain ⟨Z, hZImpl⟩ := existsEmptyElim hz
     exact (DivAtTopTendstoConstNhdsTheory.filterConditionGtFin_2 (ConeActMulActionDepthData.famInProof_22 hZImpl completionIdentity)).mono fun P hP => ⟨Z, hZImpl, hP⟩

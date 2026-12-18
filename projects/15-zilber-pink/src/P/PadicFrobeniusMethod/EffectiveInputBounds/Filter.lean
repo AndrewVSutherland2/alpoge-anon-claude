@@ -25,8 +25,8 @@ class filterInProof_5 : Prop where
   gen : SubmoduleMatrixCondition_15
   hb : ∀ S, TopLieCondition S
   cn : EvalNodalAtNodeSpectralNormEqNormTheory.BinaryPolynomialTopCondition
-  rangeLeStar : EvalNodalAtNodeSpectralNormEqNormTheory.SubringRelativeInequalityAtCondition
-  ce : EvalNodalAtNodeSpectralNormEqNormTheory.SubringRelativeInequalityAtCondition_2
+  rangeLeStar : EvalNodalAtNodeSpectralNormEqNormTheory.TorusCentralizerCountBound
+  ce : EvalNodalAtNodeSpectralNormEqNormTheory.FrobeniusGeneratorBound
 namespace endInProof
 theorem valuationIdentityForAllData (o : PowerSeriesExpansions.SubmoduleMvPowerSeriesCondition) : SubmoduleMatrixCondition_13 := fun s a => natDegreeNeEval_2 9 (o s a) fun R b h => MvPowerSeriesSliceCondition.matrixHK s R b h a
 theorem valuationIdentity_10 (o : PowerSeriesExpansions.NumberFieldValuationSubringCondition) : SubmoduleMatrixCondition_14 := fun s => matrixGt_32 15 (o s) fun _ b h =>

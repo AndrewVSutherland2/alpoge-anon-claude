@@ -39,10 +39,10 @@ theorem subalgebraInProof_5.algebIdentity [Fintype σ] (bs : SubringBaseConditio
       (by rw [evalIdentity_69, v3]; exact one_ne_zero)
     have gLePow : ∀ j, l * sAImpl z A x j = (Fin.cons 1 0 : Fin (existsFderivContDiff D + 1) → ℂ) j := fun j => by
       simpa only [S.one, S.eq, pow_one, Finset.mul_sum, mul_left_comm l, Option.elim_some] using v3 j
-    have isDedekindDomainHeightOneSpectrum := mul_ne_zero_iff.1 ((gLePow 0).trans_ne one_ne_zero)
-    refine mul_ne_zero (pow_ne_zero _ isDedekindDomainHeightOneSpectrum.1) ?_ ((NsmulLeNsmulLeftAddNsmulTheory.evalIff (RingHom.id ℂ) (hG A).1 l (u x)).symm.trans v2)
+    have argumentInProof_181 := mul_ne_zero_iff.1 ((gLePow 0).trans_ne one_ne_zero)
+    refine mul_ne_zero (pow_ne_zero _ argumentInProof_181.1) ?_ ((NsmulLeNsmulLeftAddNsmulTheory.evalIff (RingHom.id ℂ) (hG A).1 l (u x)).symm.trans v2)
     exact ((hG A).2 x hx).trans_ne (mul_ne_zero analyticAtInProof (pow_ne_zero _ (a4Impl x hx (fun j =>
-      (mul_eq_zero.1 (gLePow j.succ)).resolve_left isDedekindDomainHeightOneSpectrum.1) isDedekindDomainHeightOneSpectrum.2)))
+      (mul_eq_zero.1 (gLePow j.succ)).resolve_left argumentInProof_181.1) argumentInProof_181.2)))
   obtain ⟨q, q1Impl, q2Impl, q3Impl⟩ := idealMembership_2 hd g _ hg (w * (existsFderivContDiff D + 1) + 2) (fun x hx o => by
     cases o with
     | none =>

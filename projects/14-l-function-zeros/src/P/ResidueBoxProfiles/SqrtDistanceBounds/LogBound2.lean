@@ -4,7 +4,7 @@ public import P.ResidueBoxProfiles.RampProfileBounds.EnvRLe
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.LogBound
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.OfApplyFam
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.ElimNeZeroCondition5
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 
 @[expose] public section
 
@@ -51,12 +51,12 @@ theorem logBoundMax_3 : SqrtBoxTheory.ElimNeZeroCondition := by
   obtain ⟨labOfApply, hMatrixConditionGt⟩ := hK hN (hR.mono (le_max_left toXInProof 4000)) hLogIdentity_145 elimInProof_181 J
   have hX : IsUniformLocal (fun o => zMod_2 (B' o) (Z o)) := FamilyOperations.comapGt BoxTileEstimates.boxGtZMod _ hBZ
   have hl := SqrtBoxTheory.ofApplyFam hN hscImpl hLogLePow_14 J labOfApply hMatrixConditionGt hOneLeMul_3 hQ' hLogEqLogLeLog_4 v _ hX
-  have algebraMapInProof_148 : (1 : ℝ) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
+  have algebraMapInProof_148 : (1 : ℝ) ≤ (interpDenominator β r : ℝ) := by
     have := SqrtBoxTheory.oneBound_111 hN
-    unfold artinLSeriesCutOutInWeight_2
+    unfold interpDenominator
     exact_mod_cast (by omega : 1 ≤ stepCount β r + 2 * r)
-  have kInProof : (0 : ℝ) < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by linarith
-  have hδ : (artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) / (artinLSeriesCutOutInWeight_2 β r : ℝ) =
+  have kInProof : (0 : ℝ) < (interpDenominator β r : ℝ) := by linarith
+  have hδ : (interpDenominator β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) / (interpDenominator β r : ℝ) =
       ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
     rw [mul_assoc]
     exact mul_div_cancel_left₀ _ kInProof.ne'
@@ -75,7 +75,7 @@ theorem logBoundMax_3 : SqrtBoxTheory.ElimNeZeroCondition := by
           rw [Real.rpow_add hT0Impl]
       _ ≤ sc.T ^ (-((1 / 3 : ℝ) ^ 5)) := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
       _ = ResidueFamilyEstimates.oneInProof sc 5 := by unfold ResidueFamilyEstimates.oneInProof; rfl
-  have hDivLeSelfIdentity_4 : ResidueFamilyEstimates.oneInProof sc 5 / (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ ResidueFamilyEstimates.oneInProof sc 5 := div_le_self hExpIdentity_6 algebraMapInProof_148
+  have hDivLeSelfIdentity_4 : ResidueFamilyEstimates.oneInProof sc 5 / (interpDenominator β r : ℝ) ≤ ResidueFamilyEstimates.oneInProof sc 5 := div_le_self hExpIdentity_6 algebraMapInProof_148
   linarith
 
 theorem logBound_356 : ∃ c : ℕ, ∃ C : ℝ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type}

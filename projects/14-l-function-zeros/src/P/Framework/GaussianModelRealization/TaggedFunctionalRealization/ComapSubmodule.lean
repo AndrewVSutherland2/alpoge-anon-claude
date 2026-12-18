@@ -76,7 +76,7 @@ theorem submoduleEqTop (hA : SubMatrixLowRelEqCases ρ ρ' b₀ A A') (hB : SubM
 theorem map (t : Matrix κ ι ℚ) (hA : SubMatrixLowRelEqCases ρ ρ' b₀ A A') :
     SubMatrixLowRelEqCases ρ ρ' b₀ (A.map t ⊔ (ρ.low b₀).pow κ) (A'.map t ⊔ (ρ'.low b₀).pow κ) := by
   obtain ⟨h, m⟩ := hA
-  simpa only [Sub.subDirectSumSubmodules, Sub.hIdentity, sup_assoc, sup_eq_right.2 (arithmeticActionSumMemLe t _)] using
+  simpa only [Sub.map_sup, Sub.hIdentity, sup_assoc, sup_eq_right.2 (arithmeticActionSumMemLe t _)] using
     SubMatrixLowRelEqCases.mk (b₀ := b₀) h (t * m)
 
 theorem comapSubmodule (t : Matrix κ ι ℚ) {B : ρ.Sub κ} {B' : ρ'.Sub κ} (hA : SubMatrixLowRelEqCases ρ ρ' b₀ A A')

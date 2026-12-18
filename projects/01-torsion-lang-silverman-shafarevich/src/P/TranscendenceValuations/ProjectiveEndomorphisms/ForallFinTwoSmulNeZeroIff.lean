@@ -238,7 +238,7 @@ omit [NumberField K] in
 theorem adjoinMembershipNotMem {S : Set (PlaceImpl (subfieldInProof K) P.Φ)} (h : S.Finite) : (adjoinMembership_2 x S).Finite ∧ 0 ∉ adjoinMembership_2 x S := by
   refine ⟨((h.biUnion fun v _ => Set.Subsingleton.finite (s := {a | v.AlgebraMapCondition_3 ![x, 1] (up (homogeneousCoords a))})
     fun a s b s' => ?_).subset fun a z => ?_).image _, ?_⟩
-  · obtain ⟨c, e⟩ := (s.isomorphicImpl s').elim fun _ => existsEqOrNeRoot
+  · obtain ⟨c, e⟩ := (s.exists_eq_smul s').elim fun _ => existsEqOrNeRoot
     have e0 := congrFun e 0
     have e1 := congrFun e 1
     clear e s s'
@@ -277,7 +277,7 @@ theorem adjoinMembership_27 {m : ℕ} (φ : P'.Φ →ₐ[subfieldInProof K] P.Φ
   have k1Impl := (EncPrimrecCondition.mulEqZero ψ).cenImpl s
   rw [show aevalEqSupport x ψ.F = aevalEqSupport x ψ.F 1 • fun i => φ (![z, 1] i) from
     _root_.funext (Fin.forall_fin_two.2 ⟨hψ, by simp⟩)] at k1Impl
-  obtain ⟨c, e⟩ := ((elimMulAssoc k1Impl).isomorphicImpl ⟨hb.1, hb.2.elim fun u e => ⟨φ u, fun i => by
+  obtain ⟨c, e⟩ := ((elimMulAssoc k1Impl).exists_eq_smul ⟨hb.1, hb.2.elim fun u e => ⟨φ u, fun i => by
     simpa only [map_sub, map_mul, AlgHom.commutes] using (finrankBoundIff_3 φ v _).2 (e i)⟩⟩).elim fun _ => existsEqOrNeRoot
   exact ⟨c, fun n => hb.1 (by rw [e, n, zero_smul]; exact _root_.funext fun _ => map_zero _), b,
     ⟨_, (hS v hvImpl).1, hb⟩, e⟩

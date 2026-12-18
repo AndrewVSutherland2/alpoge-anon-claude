@@ -18,12 +18,12 @@ variable {S : LogCondition_3} {D : Type} [Fintype D] [DecidableEq D]
 
 abbrev ExpIdentityCarrier_2 (S : LogCondition_3) (D : Type) : Type := expIdentity D S.cardOnePoint × ((j : Fin S.r) → expIdentity D (S.N (j + 1)))
 
-def artinLSeriesLocal (p : ExpIdentityCarrier_2 S D) (j : ℕ) (c : D) : ℤ :=
+def levelLift (p : ExpIdentityCarrier_2 S D) (j : ℕ) (c : D) : ℤ :=
   if h0 : j = 0 then (S.Ω : ℤ) * ((p.1 c).val : ℤ)
   else if h : j ≤ S.r then ((p.2 ⟨j - 1, by omega⟩ c).val : ℤ) else 0
 
 def expIdentity_35 (p : ExpIdentityCarrier_2 S D) : (j : Fin S.r) → expIdentity D (S.AlgSpanBoundCondition j) := fun j c =>
-  ((artinLSeriesLocal p j c / S.P + artinLSeriesLocal p (j + 1) c : ℤ) : ZMod (S.AlgSpanBoundCondition j))
+  ((levelLift p j c / S.P + levelLift p (j + 1) c : ℤ) : ZMod (S.AlgSpanBoundCondition j))
 
 theorem powIdentity_788 : S.N S.r = S.w * S.P ^ (S.r + S.a) := by
   simp only [LogCondition_3.N, LogCondition_3.Ω, Nat.sub_self, zero_mul, add_zero]
@@ -47,15 +47,15 @@ theorem injectiveInProof_194 : Function.Injective (homogeneousComponentEqBind S 
   simp only [homogeneousComponentEqBind, Prod.mk.injEq] at h
   obtain ⟨hH, hT⟩ := h
   have hT' := (Fintype.equivFin _).injective hT
-  have key : ∀ c, ∀ j ≤ S.r, artinLSeriesLocal p j c = artinLSeriesLocal p' j c := by
+  have key : ∀ c, ∀ j ≤ S.r, levelLift p j c = levelLift p' j c := by
     intro c
-    refine IhrEdivLtOfLtMulTheory.coordEqAlgebraMap S (fun j => artinLSeriesLocal p j c) (fun j => artinLSeriesLocal p' j c) ?_ ?_ ?_ ?_ ?_ ?_
-    · exact ⟨((p.1 c).val : ℤ), Int.natCast_nonneg _, by exact_mod_cast ZMod.val_lt _, by simp [artinLSeriesLocal]⟩
-    · exact ⟨((p'.1 c).val : ℤ), Int.natCast_nonneg _, by exact_mod_cast ZMod.val_lt _, by simp [artinLSeriesLocal]⟩
+    refine IhrEdivLtOfLtMulTheory.coordEqAlgebraMap S (fun j => levelLift p j c) (fun j => levelLift p' j c) ?_ ?_ ?_ ?_ ?_ ?_
+    · exact ⟨((p.1 c).val : ℤ), Int.natCast_nonneg _, by exact_mod_cast ZMod.val_lt _, by simp [levelLift]⟩
+    · exact ⟨((p'.1 c).val : ℤ), Int.natCast_nonneg _, by exact_mod_cast ZMod.val_lt _, by simp [levelLift]⟩
     · intro j h1 h2
       have hj0 : j ≠ 0 := by omega
       have e : j - 1 + 1 = j := by omega
-      simp only [artinLSeriesLocal, hj0, h2, dif_neg, dif_pos, not_false_eq_true]
+      simp only [levelLift, hj0, h2, dif_neg, dif_pos, not_false_eq_true]
       refine ⟨Int.natCast_nonneg _, ?_⟩
       have := ZMod.val_lt (p.2 ⟨j - 1, by omega⟩ c)
       have e2 : S.N (j - 1 + 1) = S.N j := by rw [e]
@@ -63,7 +63,7 @@ theorem injectiveInProof_194 : Function.Injective (homogeneousComponentEqBind S 
     · intro j h1 h2
       have hj0 : j ≠ 0 := by omega
       have e : j - 1 + 1 = j := by omega
-      simp only [artinLSeriesLocal, hj0, h2, dif_neg, dif_pos, not_false_eq_true]
+      simp only [levelLift, hj0, h2, dif_neg, dif_pos, not_false_eq_true]
       refine ⟨Int.natCast_nonneg _, ?_⟩
       have := ZMod.val_lt (p'.2 ⟨j - 1, by omega⟩ c)
       have e2 : S.N (j - 1 + 1) = S.N j := by rw [e]
@@ -73,17 +73,17 @@ theorem injectiveInProof_194 : Function.Injective (homogeneousComponentEqBind S 
     · have hr0 : S.r ≠ 0 := by have := S.hOneLeR; omega
       have hq := congrArg Fin.val (congrFun hT' c)
       simp only [closedInProof_14] at hq
-      simp only [artinLSeriesLocal, hr0, le_refl, dif_neg, dif_pos, not_false_eq_true]
+      simp only [levelLift, hr0, le_refl, dif_neg, dif_pos, not_false_eq_true]
       rw [← Int.natCast_div, ← Int.natCast_div, hq]
   refine Prod.ext (funext fun c => ?_) (funext fun i => funext fun c => ?_)
   · have h0 := key c 0 (Nat.zero_le _)
-    simp only [artinLSeriesLocal, dif_pos] at h0
+    simp only [levelLift, dif_pos] at h0
     have mvPowerSeriesPderiv : (S.Ω : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne S.Ω
     exact ZMod.val_injective _ (by exact_mod_cast mul_left_cancel₀ mvPowerSeriesPderiv h0)
   · have h1 := key c (i + 1) (by omega)
     have hi0Impl : (i : ℕ) + 1 ≠ 0 := by omega
     have hir : (i : ℕ) + 1 ≤ S.r := by omega
-    simp only [artinLSeriesLocal, hi0Impl, hir, dif_neg, dif_pos, not_false_eq_true, Nat.add_sub_cancel] at h1
+    simp only [levelLift, hi0Impl, hir, dif_neg, dif_pos, not_false_eq_true, Nat.add_sub_cancel] at h1
     exact ZMod.val_injective _ (by exact_mod_cast h1)
 
 theorem cardEqIdeal : Fintype.card (ExpIdentityCarrier_2 S D) =

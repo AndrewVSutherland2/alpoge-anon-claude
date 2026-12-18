@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.OrderReduction.OrderReductionHypotheses
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.OrderReduction.PadicAlgCl
-public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries2
+public import P.ResidueBoxFamilies.OrderReduction.BinaryFormNodeApproximation
 public import P.ResidueBoxFamilies.OrderReduction.SqrtBound2
 public import P.ResidueBoxFamilies.OrderReduction.ExistsNeZeroMatrix
 public import P.ResidueBoxFamilies.OrderReduction.ExistsLogSqrt
@@ -212,8 +212,8 @@ theorem existsNeZeroMatrix_15 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
       norm_num
     rw [h3] at h2
     exact_mod_cast h2
-  have hUnfoldIdentity_2 : 0 ≤ EtaleCoordinatesGenusCondition.artinLSeries_47 mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T := by
-    unfold EtaleCoordinatesGenusCondition.artinLSeries_47
+  have hUnfoldIdentity_2 : 0 ≤ EtaleCoordinatesGenusCondition.errorTerm mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T := by
+    unfold EtaleCoordinatesGenusCondition.errorTerm
     have hValueNeZero_16 := hH.hValueNonneg_7
     have a1 : 0 ≤ (⌊sc.T ^ (1 / 100 : ℝ)⌋₊ : ℝ) * h * t * ϖ :=
       mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) listHeightLog) (NNReal.coe_nonneg t)) hValueNeZero_16
@@ -221,16 +221,16 @@ theorem existsNeZeroMatrix_15 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
     have a3 : 0 ≤ (⌊sc.T ^ (1 / 100 : ℝ)⌋₊ : ℝ) ^ 2 * (t : ℝ) ^ 2 / sc.T := div_nonneg (by positivity) hT0Impl.le
     exact mul_nonneg (mul_nonneg (pow_nonneg (by linarith) _) (Nat.cast_nonneg _)) (by linarith [sq_nonneg h])
   have hSqrtNonneg : 0 ≤ ((t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / sc.T) * Real.sqrt (Fintype.card σ) +
-        Real.sqrt (EtaleCoordinatesGenusCondition.artinLSeries_47 mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊) := by
+        Real.sqrt (EtaleCoordinatesGenusCondition.errorTerm mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊) := by
     have hValueNeZero_16 := hH.hValueNonneg_7
     have b1Impl : 0 ≤ (t : ℝ) * (o + 3 * realInProof_39) := mul_nonneg ht0Impl.le (by linarith)
     have b2Impl : 0 ≤ (t : ℝ) * (ε + 9 * ϖ + 20 / sc.T) * Real.sqrt (Fintype.card σ) := by
       have := div_nonneg (by norm_num : (0 : ℝ) ≤ 20) hT0Impl.le
       exact mul_nonneg (mul_nonneg ht0Impl.le (by linarith)) (Real.sqrt_nonneg _)
-    have b3Impl : 0 ≤ Real.sqrt (EtaleCoordinatesGenusCondition.artinLSeries_47 mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ := div_nonneg (Real.sqrt_nonneg _) (Nat.cast_nonneg _)
+    have b3Impl : 0 ≤ Real.sqrt (EtaleCoordinatesGenusCondition.errorTerm mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ := div_nonneg (Real.sqrt_nonneg _) (Nat.cast_nonneg _)
     linarith
   have hdist : ∀ v, dist (F.E.z v) (((⌊sc.T ^ (1 / 100 : ℝ)⌋₊ : ℝ≥0))⁻¹ • D'.saturatedFiltration.fiber (BinaryForms.onePointMatrix (F.E.g v))) ≤ ((t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / sc.T) * Real.sqrt (Fintype.card σ) +
-        Real.sqrt (EtaleCoordinatesGenusCondition.artinLSeries_47 mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊) := by
+        Real.sqrt (EtaleCoordinatesGenusCondition.errorTerm mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊) := by
     intro v
     rw [hPowEqPolynomial_2 v]
     have h0 := dist_triangle (mvPolynomialInProof_7 v) (t • (e.famBox_2 (ν v) s.y).Y X₀)
@@ -249,8 +249,8 @@ theorem existsNeZeroMatrix_15 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionC
     show |ν v| ≤ _
     rw [abs_of_nonneg (by linarith [h1.1] : (0 : ℤ) ≤ ν v)]
     exact_mod_cast h2
-  obtain ⟨sigmaInProof, hw⟩ := fieldRangeInProof_4 w.A w.d k F a ⌈Hn⌉₊ ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ D' b (EtaleCoordinatesGenusCondition.artinLSeries_47 mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) ((t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / sc.T) * Real.sqrt (Fintype.card σ) +
-        Real.sqrt (EtaleCoordinatesGenusCondition.artinLSeries_47 mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊) ha1Impl hHc hNodeEqBy
+  obtain ⟨sigmaInProof, hw⟩ := fieldRangeInProof_4 w.A w.d k F a ⌈Hn⌉₊ ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ D' b (EtaleCoordinatesGenusCondition.errorTerm mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) ((t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / sc.T) * Real.sqrt (Fintype.card σ) +
+        Real.sqrt (EtaleCoordinatesGenusCondition.errorTerm mvPolynomialBound Θ (Fintype.card σ) ⌊sc.T ^ (1 / 100 : ℝ)⌋₊ h ϖ t sc.T) / ⌊sc.T ^ (1 / 100 : ℝ)⌋₊) ha1Impl hHc hNodeEqBy
     (fun w' v => elimNode w' v) hPowBound_99 hb1 (dvd_mul_of_dvd_right finiteIndexInProof_16 2) (fun v => by rw [hPowEqPolynomial_2 v]; exact onePointInfty_2 v)
     hSqrtNonneg hUnfoldIdentity_2 hdist hOrdNonneg
   have hbasisInr := EtaleCoordinatesGenusCondition.sqrtBound_10 F (ϱ := (t : ℝ) * (Real.sqrt (BoxTileEstimates.rangeIoi_4 sc.n (ofApply h η (matrixInProof_118 A f))) + (ε + 2 * ϖ + o₁ sc) * Real.sqrt (Fintype.card σ : ℝ))) hLamBound_3

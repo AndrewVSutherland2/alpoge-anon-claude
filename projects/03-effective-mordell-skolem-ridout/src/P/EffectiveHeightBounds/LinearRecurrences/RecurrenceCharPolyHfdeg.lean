@@ -320,7 +320,7 @@ theorem recurrenceCharPolyHfdeg : IsSimpleRecurrenceNumberField := by
     exact isIntegral_algebraMap
   have topInProof_63 : 1 ≤ B ^ k := one_le_pow₀ hB1
   have hIsUnitEqBy_2 := detLeLog_2 V hIntervalIntegrableIdentity_2 topInProof_63 hentry
-  have formHeightInProof_12 : ∀ j, formHeightInProof (γ j) ≤ arithmeticRoth_44 k H := by
+  have formHeightInProof_12 : ∀ j, formHeightInProof (γ j) ≤ closedFormCoeffHeightBound k H := by
     intro j
     have hcol := detLeLog_2 (V.updateCol j b)
       (fun m l => by
@@ -347,7 +347,7 @@ theorem recurrenceCharPolyHfdeg : IsSimpleRecurrenceNumberField := by
     have h3 := mul_le_mul_of_nonneg_right hk3 hB0
     have h4 : 0 ≤ (k : ℝ) ^ 3 * B := by positivity
     rw [hDetIdentity_8]
-    unfold arithmeticRoth_44
+    unfold closedFormCoeffHeightBound
     push_cast
     rw [← hBdefImpl]
     linarith

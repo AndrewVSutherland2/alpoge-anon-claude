@@ -257,7 +257,7 @@ theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : 
   have t := submoduleBound_3 D _ k₀ y R _ p w r₀ γ c E f z ω 𝔱 δ₀ δ (by omega) mk prodEqZero
   obtain ⟨W, -, w1Impl, -, submoduleExpSym, -⟩ := t l lp
   obtain ⟨W', -, submoduleInProof_20, -, mvPolynomialEval, -⟩ := t 3 (by omega)
-  obtain ⟨T, ε, v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6⟩ := hCardEqPolynomialIdentity_2 l P W lp w1Impl.1.1 w1Impl.2.1 w1Impl.2.2
+  obtain ⟨T, ε, v1, v2, v3, gLePow, argumentInProof_181, v6⟩ := hCardEqPolynomialIdentity_2 l P W lp w1Impl.1.1 w1Impl.2.1 w1Impl.2.2
   obtain ⟨m, o, -, h⟩ := Subgroup.exists_pow_mem_of_index_ne_zero (indexDistinct R (pow_pos (Fact.out : l.Prime).pos 2)).1 (σ ^ (c * f))
   obtain ⟨m', o', A, q1Impl, q2Impl, q3Impl⟩ := canonicalHeightsPos logLeNatAbs P log h
   rw [← pow_mul, ← pow_mul] at q2Impl q3Impl
@@ -269,7 +269,7 @@ theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : 
   obtain ⟨hu, constantCoeffEqAdd, -⟩ := addBoundLieClosure_2 D y k l P hi'
   obtain ⟨k1Impl, k2Impl, -⟩ := gen D y k l P hi' U 𝔢 de
   obtain ⟨divisorsInProof_3, z1Impl, z2Impl, powMemAddSubmonoid⟩ := xMemIntegralBound_3 hu constantCoeffEqAdd rfl k1Impl k2Impl s1 s2 q1Impl (v1.subringLinearMap q2Impl) fun b q => (valuationBound b q).trans (spectrumBound_2 q3Impl)
-  exact ⟨ε, ⟨v2, v3, divisorsInProof_3, z1Impl, z2Impl, fun s q => isDedekindDomainHeightOneSpectrum _ (nMemAdjoin q2Impl (powMemAddSubmonoid s q))⟩, gLePow⟩
+  exact ⟨ε, ⟨v2, v3, divisorsInProof_3, z1Impl, z2Impl, fun s q => argumentInProof_181 _ (nMemAdjoin q2Impl (powMemAddSubmonoid s q))⟩, gLePow⟩
 theorem topSubmoduleCondition_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (w : LieAlgebraIsKillingCondition) (r : IsAlgClosedSubmoduleCondition_2) (fx : NumberFieldSubringCondition) (logLeNatAbs : EncArrCondition) (pr : DifferentiableBoundCondition)
     (lc : FrameConditionCondition) (pl : ValuationSubringComapCondition) (injectiveIdentity : CastGtCardCondition) (re : SubfieldOverCondition) (sp : SubmoduleAdjoinCondition) (coeffIffRange : CoreConditionCondition) (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) (cjImpl : LieValuationPrimesCondition_2) (primeInProof : YUCondition) (t1 : CoreConditionSpanInsertCondition) (en : Top.MatrixSubmoduleCondition_3)
     (s0 : AdelicGaloisAction.DerivationCondition_3) (tendstoGtAtTop : TopCanonicalHeightsCondition S) (rk : SpecialClosureComplexity.SubalgebraPrimeCondition_2 S) (mvPolynomialSubring : E.subalgebraInProof_25 S) (a : SubgroupZModYUConditionCondition S) (b : YUConditionSubgroupZModCondition S) (g : SubgroupZModDerivationCondition S) (f : CompleteSpaceCondition_2 S) (c : ExtCondition S)

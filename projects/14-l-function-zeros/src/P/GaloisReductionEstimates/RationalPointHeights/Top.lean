@@ -118,8 +118,8 @@ theorem submoduleSubfieldIdentity (ω : MixedSampleSpace) (n : MixedAlphabetInde
 theorem equivPermIdentity_16 (ω : MixedSampleSpace) (n : MixedAlphabetIndex) :
     (mvPolynomialDvdAeval F s hs hf a ha).symm ω n = (equivPerm_18 F s hs hf (a ω) n).symm (ω n) := rfl
 
-theorem artinLSeriesEq_19 (ω : MixedSampleSpace) {n : MixedAlphabetIndex} (h : n ∉ univImage_35 G F s) : mvPolynomialDvdAeval F s hs hf a ha ω n = ω n :=
-  artinLSeriesEq_5 ω h
+theorem shiftPerm_apply_of_notMem (ω : MixedSampleSpace) {n : MixedAlphabetIndex} (h : n ∉ univImage_35 G F s) : mvPolynomialDvdAeval F s hs hf a ha ω n = ω n :=
+  coordPerm_apply_of_notMem ω h
 
 theorem sizeIdentity_21 (ω : MixedSampleSpace) (α : G) :
     sizeInProof_5 F s hs (mvPolynomialDvdAeval F s hs hf a ha ω) α = sizeInProof_5 F s hs ω α * hf (a ω - α) := by
@@ -210,17 +210,17 @@ theorem injectiveIdentity_3 {I J I' : Finset MixedAlphabetIndex} (hIJ : Disjoint
         · exact hKI n hk h
         · exact hMulNonneg_4 n hk h
       have e1 : ∀ k ∈ I ∪ J, β (ς.1.symm ω) k = ς.1.symm ω k := fun k hk => by
-        apply artinLSeriesEq_19
+        apply shiftPerm_apply_of_notMem
         intro hk'
         rcases Finset.mem_union.1 hk with h | h
         · exact hKI k hk' h
         · exact hMulNonneg_4 k hk' h
-      rw [valuationBoundIff.1 (renamingInProof_10.2 _ _ (valuationBoundIff.2 e1)) n hn, Equiv.apply_symm_apply, artinLSeriesEq_19 _ _ _ _ _ hNatDegreeNeCastNeZero]
+      rw [valuationBoundIff.1 (renamingInProof_10.2 _ _ (valuationBoundIff.2 e1)) n hn, Equiv.apply_symm_apply, shiftPerm_apply_of_notMem _ _ _ _ _ hNatDegreeNeCastNeZero]
     · have hA' : A (ς.1.symm ω) = a₁ ω := congrFun hLocEqAdd_2 ω
       rw [hoff _ n hn, submoduleSubfieldIdentity, submoduleSubfieldIdentity, hA', hoff' ω n hn]
   have injectiveWord : ∀ ω, π.symm (β'.symm (π (β' ω))) = g.1 ω := by
     intro ω
-    have h1 : ∀ n ∉ K, β' ω n = ω n := fun n hn => artinLSeriesEq_19 _ _ _ _ ω hn
+    have h1 : ∀ n ∉ K, β' ω n = ω n := fun n hn => shiftPerm_apply_of_notMem _ _ _ _ ω hn
     have hA1' : A (β' ω) = A ω := hA0Impl _ _ h1
     have coefficientNormInProof : T (β' ω) = T ω := adicAbvInProof fun i hi => h1 i fun hk => hKI i hk hi
     have hx1 : submoduleSize I' (β' ω) = submoduleSize I' ω := funext fun m => h1 m.1 fun hk => hRenaming_2 m.1 hk m.2
@@ -234,19 +234,19 @@ theorem injectiveIdentity_3 {I J I' : Finset MixedAlphabetIndex} (hIJ : Disjoint
       have ha : a₁ (π (β' ω)) = a₁ ω := by
         rw [← hA1 _ _ h1]
         simp only [a₁]
-        rw [h2, dependsOnInProof_17 fun i hi => artinLSeriesEq_3 _ _ fun h => Finset.disjoint_left.1 disjointInProof_25 hi h,
-          adicAbvInProof fun i hi => artinLSeriesEq_3 _ _ fun h => Finset.disjoint_left.1 disjointInProof_23 hi h]
+        rw [h2, dependsOnInProof_17 fun i hi => overwrite_apply_of_notMem _ _ fun h => Finset.disjoint_left.1 disjointInProof_25 hi h,
+          adicAbvInProof fun i hi => overwrite_apply_of_notMem _ _ fun h => Finset.disjoint_left.1 disjointInProof_23 hi h]
       funext n
       rw [equivPermIdentity_16, ha]
       by_cases hInfinitePlace_3 : n ∈ I'
       · have hNatDegreeNeCastNeZero : n ∉ K := fun hk => hRenaming_2 n hk hInfinitePlace_3
-        rw [equivPermEqOne F s hs hf _ hNatDegreeNeCastNeZero, h2, artinLSeriesEq_2 _ _ hInfinitePlace_3, artinLSeriesEq_2 _ _ hInfinitePlace_3]
+        rw [equivPermEqOne F s hs hf _ hNatDegreeNeCastNeZero, h2, overwrite_apply_of_mem _ _ hInfinitePlace_3, overwrite_apply_of_mem _ _ hInfinitePlace_3]
         rfl
-      · rw [h2, artinLSeriesEq_3 _ _ hInfinitePlace_3, artinLSeriesEq_3 _ _ hInfinitePlace_3, submoduleSubfieldIdentity, Equiv.symm_apply_apply]
+      · rw [h2, overwrite_apply_of_notMem _ _ hInfinitePlace_3, overwrite_apply_of_notMem _ _ hInfinitePlace_3, submoduleSubfieldIdentity, Equiv.symm_apply_apply]
     rw [h3, hg.submoduleSizeIdentity_17]
     show linearIndependentIdentity I' (linearIndependentIdentity I' ω _) ((sizeInProof_5 F s hs (linearIndependentIdentity I' ω _) (A (linearIndependentIdentity I' ω _))).symm (submoduleSize I' (linearIndependentIdentity I' ω _))) = _
-    rw [sizeInProof_15 F s hs (fun n hn => artinLSeriesEq_3 _ _ fun h => hRenaming_2 n hn h),
-      dependsOnInProof_17 fun i hi => artinLSeriesEq_3 _ _ fun h => Finset.disjoint_left.1 disjointInProof_25 hi h, submoduleSizeEqX_2, unfoldEqInProof_17,
+    rw [sizeInProof_15 F s hs (fun n hn => overwrite_apply_of_notMem _ _ fun h => hRenaming_2 n hn h),
+      dependsOnInProof_17 fun i hi => overwrite_apply_of_notMem _ _ fun h => Finset.disjoint_left.1 disjointInProof_25 hi h, submoduleSizeEqX_2, unfoldEqInProof_17,
       Equiv.Perm.mul_apply, Equiv.symm_apply_apply]
   refine ⟨hEqInProof_86, b, ⟨J ∪ K ∪ I', hMem_36, Finset.disjoint_union_right.2 ⟨hDisjointEqDisjointUnionRight_2, disjointInProof_23⟩⟩, ⟨J ∪ K, hMulBound_33, hDisjointEqDisjointUnionRight_2⟩, ?_⟩
   generalize hc : ς * b * ς⁻¹ = c at hconj

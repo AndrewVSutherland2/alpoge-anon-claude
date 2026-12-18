@@ -3,7 +3,7 @@ import P.ArithmeticMiyaokaYau.SearchProcedure.AlgClosureFracMvPolynomial
 namespace Arithmetic.EffectiveFormImpl
 open MkRatCardinalMkAdjoinLeTheory
 
-theorem embedShadow : TopConditionRothConditionCondition_3 := fun hGGIndepHspanHsize =>
+theorem embedShadow : EmbeddingFactsOfComputability := fun hGGIndepHspanHsize =>
   { embed := existsReadCondition
     shadow := mvPolynomialAeval_45
     witness := isAlgebraicIdentity_5

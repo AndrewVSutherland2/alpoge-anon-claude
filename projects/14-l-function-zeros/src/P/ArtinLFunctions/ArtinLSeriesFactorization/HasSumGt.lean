@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+namespace ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2
 
 open NumberField IsDedekindDomain
 
@@ -197,4 +197,4 @@ theorem hasSumGt_2 {K : Type} [Field K] [NumberField K] [Algebra K M] [IsGalois 
   rw [← htermImpl]
   ring
 
-end ArtinLSeries.GalIsDedekindDomainTheory.PadicAlgClCondition_2
+end ArtinLSeries.LogEulerProduct.PadicAlgClCondition_2

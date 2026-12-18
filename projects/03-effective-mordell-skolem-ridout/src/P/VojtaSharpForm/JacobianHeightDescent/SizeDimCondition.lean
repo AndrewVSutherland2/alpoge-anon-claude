@@ -35,7 +35,7 @@ def OneMvPolynomialCondition : Prop := ∀ K k g κ m T : ℕ, One.MvPolynomialM
   ∑ l, logHeight₁ (x l) ≤ K * J → One.FinitePlaceInfinitePlaceCondition x V (J / k) →
     Arithmetic.WittVectorMethod.Core.ValuationSubmonoidCondition κ m J (x ∘ Sum.inl)
 
-def OneMatrixCondition : Prop := One.NumberFieldRelativeInequalityAt → MatrixCondition_19 → OneMvPolynomialCondition → ∀ (a X L m : ℕ) (J : ℝ)
+def OneMatrixCondition : Prop := One.ExplicitVanishingPolynomial → MatrixCondition_19 → OneMvPolynomialCondition → ∀ (a X L m : ℕ) (J : ℝ)
   (ι β : Type) [Fintype ι] [Fintype β] [DecidableEq β] (x : ι → ℚ) (U : Matrix β ι ℚ) (I : β → ι)
   (P : ι → MvPolynomial (Option β) ℤ), 0 < a → a ≤ 2 ^ L → card ι ≤ a → 2 ≤ X → 0 ≤ J →
   (∀ l, x l ≠ 0) → ∑ l, logHeight₁ (x l) ≤ a * J → Function.Injective I →

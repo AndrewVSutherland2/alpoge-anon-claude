@@ -128,7 +128,7 @@ section Cones
 variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerFiltrationSystem D) {n : ℕ}
   {σ : Type} [Fintype σ] [DecidableEq σ]
 
-private theorem artinLSeriesIsSaturated_2 {Γ₀ Γ₁ : Type} [Fintype Γ₀] [Fintype Γ₁] [AddCommGroup Γ₀] [AddCommGroup Γ₁]
+private theorem isUniformLocal_map_surjective {Γ₀ Γ₁ : Type} [Fintype Γ₀] [Fintype Γ₁] [AddCommGroup Γ₀] [AddCommGroup Γ₁]
     {X : MixedSampleSpace → Γ₀} (hX : IsUniformLocal X) (f : Γ₀ →+ Γ₁) (hf : Function.Surjective f) {Y : MixedSampleSpace → Γ₁}
     (hY : ∀ ω, Y ω = f (X ω)) : IsUniformLocal Y := by
   have matroidIsBaseIff : Y = f ∘ X := funext hY
@@ -145,7 +145,7 @@ private theorem elimGt_42 {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (h : 
   h.comp (uniqueApplySymmApply (Equiv.sumArrowEquivProdArrow σ σ (ZMod (p ^ n))).symm)
 
 private theorem submoduleSubmoduleHA {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (h : IsUniformLocal (pairVariables X Y)) : IsUniformLocal X :=
-  artinLSeriesIsSaturated_2 h (AddMonoidHom.fst (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n))) (fun x => ⟨(x, 0), rfl⟩)
+  isUniformLocal_map_surjective h (AddMonoidHom.fst (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n))) (fun x => ⟨(x, 0), rfl⟩)
     fun _ => rfl
 
 private theorem xMembership_7 {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (h : IsUniformLocal (pairVariables X Y)) :
@@ -155,7 +155,7 @@ private theorem xMembership_7 {X Y : MixedSampleSpace → σ → ZMod (p ^ n)} (
       entropyFiltration W X ∈ ℒ ∧ entropyFiltration W Y ∈ ℒ := by
   obtain ⟨ℒ, coneInProof_45, hmem, -, -⟩ := S.matrixEqZero_5 (E := fun x ω => Sum.elim (X ω) (Y ω) x) (elimGt_42 h)
   have hX : IsUniformLocal X := submoduleSubmoduleHA h
-  have hY : IsUniformLocal Y := artinLSeriesIsSaturated_2 h (AddMonoidHom.snd (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n)))
+  have hY : IsUniformLocal Y := isUniformLocal_map_surjective h (AddMonoidHom.snd (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n)))
     (fun x => ⟨(0, x), rfl⟩) fun _ => rfl
   refine ⟨ℒ, coneInProof_45, fun α a ha => hmem (Sum.inl α) _ (ZeroFreeHalfPlane.Cone.coneSpanRange S ha),
     fun α a ha => hmem (Sum.inr α) _ (ZeroFreeHalfPlane.Cone.coneSpanRange S ha), ?_, ?_⟩
@@ -258,15 +258,15 @@ theorem coneIdentity_40 (hW : ZeroFreeHalfPlane.IooCondition) {ξ₁ ξ₂ : σ 
   set B : MixedSampleSpace → σ → ZMod (p ^ n) := fun ω => A ω - Δ ω with hB
   let addMonoidHomZMod_5 := AddMonoidHom.fst (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n))
   let addMonoidHomZMod_4 := AddMonoidHom.snd (σ → ZMod (p ^ n)) (σ → ZMod (p ^ n))
-  have hProdIdentity_4 : IsUniformLocal (pairVariables A B) := artinLSeriesIsSaturated_2 coneInProof_50 (addMonoidHomZMod_5.prod (addMonoidHomZMod_5 - addMonoidHomZMod_4))
+  have hProdIdentity_4 : IsUniformLocal (pairVariables A B) := isUniformLocal_map_surjective coneInProof_50 (addMonoidHomZMod_5.prod (addMonoidHomZMod_5 - addMonoidHomZMod_4))
     (by rintro ⟨u, v⟩; exact ⟨(u, u - v), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4, hB]
-  have hProdIdentity_3 : IsUniformLocal (pairVariables B A) := artinLSeriesIsSaturated_2 coneInProof_50 ((addMonoidHomZMod_5 - addMonoidHomZMod_4).prod addMonoidHomZMod_5)
+  have hProdIdentity_3 : IsUniformLocal (pairVariables B A) := isUniformLocal_map_surjective coneInProof_50 ((addMonoidHomZMod_5 - addMonoidHomZMod_4).prod addMonoidHomZMod_5)
     (by rintro ⟨u, v⟩; exact ⟨(v, v - u), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4, hB]
-  have hProdIdentity_22 : IsUniformLocal (pairVariables Δ A) := artinLSeriesIsSaturated_2 coneInProof_50 (addMonoidHomZMod_4.prod addMonoidHomZMod_5)
+  have hProdIdentity_22 : IsUniformLocal (pairVariables Δ A) := isUniformLocal_map_surjective coneInProof_50 (addMonoidHomZMod_4.prod addMonoidHomZMod_5)
     (by rintro ⟨u, v⟩; exact ⟨(v, u), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4]
-  have hProdIdentity_23 : IsUniformLocal (pairVariables Δ B) := artinLSeriesIsSaturated_2 coneInProof_50 (addMonoidHomZMod_4.prod (addMonoidHomZMod_5 - addMonoidHomZMod_4))
+  have hProdIdentity_23 : IsUniformLocal (pairVariables Δ B) := isUniformLocal_map_surjective coneInProof_50 (addMonoidHomZMod_4.prod (addMonoidHomZMod_5 - addMonoidHomZMod_4))
     (by rintro ⟨u, v⟩; exact ⟨(u + v, u), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4, hB]
-  have hProdIdentity_16 : IsUniformLocal (pairVariables B Δ) := artinLSeriesIsSaturated_2 coneInProof_50 ((addMonoidHomZMod_5 - addMonoidHomZMod_4).prod addMonoidHomZMod_4)
+  have hProdIdentity_16 : IsUniformLocal (pairVariables B Δ) := isUniformLocal_map_surjective coneInProof_50 ((addMonoidHomZMod_5 - addMonoidHomZMod_4).prod addMonoidHomZMod_4)
     (by rintro ⟨u, v⟩; exact ⟨(u + v, v), by simp [addMonoidHomZMod_5, addMonoidHomZMod_4]⟩) fun ω => by simp [pairVariables, addMonoidHomZMod_5, addMonoidHomZMod_4, hB]
   have powMemMem : IsUniformLocal A := submoduleSubmoduleHA coneInProof_50
   have hComapEqHB : IsUniformLocal B := submoduleSubmoduleHA hProdIdentity_3

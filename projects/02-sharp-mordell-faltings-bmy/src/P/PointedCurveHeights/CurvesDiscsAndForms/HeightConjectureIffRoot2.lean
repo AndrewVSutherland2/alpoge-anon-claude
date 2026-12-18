@@ -6,9 +6,9 @@ namespace Arithmetic.SmoothCurve
 
 theorem rootInProof : HyperbolicUniformPointsCondition := posExistsNatOneDivLt curve_function_field_facts topFilter_3
 
-theorem szpiroCountTopFilter_2 : ArithmeticSmoothCurveCondition_13 := (sumMemSubmodule_3 curve_function_field_facts topFilter_3 submoduleSubfieldTop).1
+theorem canonicalHeightWith_nestedBound : ArithmeticSmoothCurveCondition_13 := (sumMemSubmodule_3 curve_function_field_facts topFilter_3 submoduleSubfieldTop).1
 
-theorem szpiroCountTopFilter : GcdCondition_6 := (sumMemSubmodule_3 curve_function_field_facts topFilter_3 submoduleSubfieldTop).2
+theorem not_canonicalHeightWith_coeff_lt_one : GcdCondition_6 := (sumMemSubmodule_3 curve_function_field_facts topFilter_3 submoduleSubfieldTop).2
 
 theorem separableCondition : SeparableCondition := (separableCondition_4 curve_function_field_facts topFilter_3).1
 

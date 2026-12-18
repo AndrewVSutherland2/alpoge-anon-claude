@@ -135,8 +135,8 @@ theorem mulLePow_8 (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModS
   have v3 := congrArg (valuationStrictBound γ₂⁻¹ (evalEqZero e δ₁ δ)⁻¹) v2
   rw [subringEqNorm a i₂ _ (((L _ _).2 n1).2.1 v1), ← w2Impl, ← e2 _ w1Impl, subringEqNorm a i₂ _ ⟨((a.l.lieCondition g r g r).1 _ _).1.2 ⟨hs.1, w1Impl.1⟩,
     (elimBoundIff q _ _).2 ⟨hs.2, w1Impl.2⟩⟩] at v3
-  obtain ⟨gLePow, isDedekindDomainHeightOneSpectrum⟩ := (primrecGtUnpair 𝔥 s _).1 (v3 ▸ (n2Impl v).1 v1)
+  obtain ⟨gLePow, argumentInProof_181⟩ := (primrecGtUnpair 𝔥 s _).1 (v3 ▸ (n2Impl v).1 v1)
   obtain ⟨T, v6, hCardEqCardFin⟩ := (h2 _ hs.1 _ w1Impl.1).1 gLePow
-  refine (submoduleSubmoduleIdentity_2 traceMemSpan l1 subIsSymm i d z1Impl).2.1.le ⟨_, z2Impl.ge ⟨⟨w1Impl.1, ?_⟩, subgroupInProof_2 _ isDedekindDomainHeightOneSpectrum⟩, w2Impl⟩
+  refine (submoduleSubmoduleIdentity_2 traceMemSpan l1 subIsSymm i d z1Impl).2.1.le ⟨_, z2Impl.ge ⟨⟨w1Impl.1, ?_⟩, subgroupInProof_2 _ argumentInProof_181⟩, w2Impl⟩
   simpa [lieInProof_2] using sub_mem (a3 _ (OptimalSubvarieties.yMemSubmoduleSubmodule _ hs.1) T v6.1 hCardEqCardFin).2 (OptimalSubvarieties.integralBoundBound_2 le_sup_right v6.2)
 end MixedShimura.J

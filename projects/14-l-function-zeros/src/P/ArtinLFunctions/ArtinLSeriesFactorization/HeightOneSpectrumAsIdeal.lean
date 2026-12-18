@@ -7,7 +7,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.CardIdentity2
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField IsDedekindDomain AbsNormApplyCardQuotApplyTheory
 
@@ -210,4 +210,4 @@ theorem heightOneSpectrumAsIdeal_3 {K : Type} [Field K] [NumberField K] [Algebra
   rw [hR, ← mul_finsum_mem, ← hD, idealGalNcard, hA]
   ring
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

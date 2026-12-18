@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries2
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisStepExponentVariants
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.ValuationBound
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.EvalBallCondition
 
@@ -83,7 +83,7 @@ theorem polynomialIdentity_2 (oneLtValuation : NumberFieldMvPolynomialCondition_
   obtain ⟨-, -, cm, -⟩ := s3Impl e F
   have hOutIdentity : l ^ 2 ∣ 3 * N := ((pow_dvd_pow _ (by omega)).trans natDegreeBound).mul_left _
   obtain ⟨W, w1Impl, w2Impl, submoduleExpSym, -, hValuationEqMax⟩ := detLog prodEqZero st genIdentity R G matrixInProof_6 F s h ne ν.κ
-  obtain ⟨W', -, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum⟩ := detLog prodEqZero st genIdentity R G matrixInProof_6 F s' h' ne' ν.κ
+  obtain ⟨W', -, v2, v3, gLePow, argumentInProof_181⟩ := detLog prodEqZero st genIdentity R G matrixInProof_6 F s' h' ne' ν.κ
   obtain ⟨π, hπ⟩ := inlGtInr s1.1.2.1 totalDegreeIffEval hDvd_3
   have subtypeRange := lamGt w2Impl.1.1.1
   have cW : ∀ a, W *ᵥ W⁻¹ *ᵥ a = a ∧ W⁻¹ *ᵥ W *ᵥ a = a := fun a => by simp only [mulVec_mulVec, subtypeRange, one_mulVec, and_self]
@@ -126,7 +126,7 @@ theorem polynomialIdentity_2 (oneLtValuation : NumberFieldMvPolynomialCondition_
     rw [← matrixInProof_58 (κ := ν.κ), ← piEqSumUnivSumMemEq]
     exact integralBoundMembership_7 (hπ.2.2.2.2 _ (submoduleSubsetSpanMem_2 m) _ (submoduleSubsetSpanMem_2 i)))
   obtain ⟨x1, x2Impl⟩ := hValuationEqMax _ lv
-  obtain ⟨y1Impl, y2⟩ := isDedekindDomainHeightOneSpectrum _ natAbsInProof_2
+  obtain ⟨y1Impl, y2⟩ := argumentInProof_181 _ natAbsInProof_2
   rw [← GaloisRepresentations.B.canonicalHeightsEqMatrix ν.κ, ← GaloisRepresentations.B.canonicalHeightsEqMatrix ν.κ]
   refine ⟨x1.decreasingByInProof, coeUnitsInvUnits y1Impl.decreasingByInProof, τ, arithmeticSchemeSetting, _, mul_mem (mul_mem
     (y1Impl.withLpEqStar oneLtValuation v2 (norm_sub_rev W' _ ▸ y2 hOutIdentity)) (w2Impl.withLpEqStar oneLtValuation x1 (x2Impl hOutIdentity))) ((x1.mul gg).withLpEqStar oneLtValuation x1 (by

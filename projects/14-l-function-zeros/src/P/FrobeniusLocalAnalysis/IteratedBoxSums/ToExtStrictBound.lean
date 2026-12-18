@@ -1,6 +1,6 @@
 module
 
-public import P.FrobeniusLocalAnalysis.IteratedBoxSums.NumberFieldIsGalois
+public import P.FrobeniusLocalAnalysis.IteratedBoxSums.Term
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.SumPiEquivProdPiHm
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.LogPos
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ToExtNeZero
@@ -110,7 +110,7 @@ theorem toExtStrictBound (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCon
     congr 1
     · rw [IndepIsDenseTheory.spanIdentity_31 spanInProof_19 (fun i hi => hR _ (by omega))]
       refine IndepIsDenseTheory.spanIdentity (fun i _ => ?_)
-      rw [one_smul, artinLSeriesLocalResolutionData_7, dif_pos (hidx i)]
+      rw [one_smul, term, dif_pos (hidx i)]
     · rw [LocalLogConditionRLeTopLeData.spanUniv_14, IndepIsDenseTheory.spanIdentity_3]
       refine IndepIsDenseTheory.spanIdentity (fun k _ => ?_)
       rw [smul_smul]

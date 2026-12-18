@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.FamilyOperations.FamZMod
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.Framework.PrimePowerFiltrations.StableGLAndDigitModels.SpanIdentity

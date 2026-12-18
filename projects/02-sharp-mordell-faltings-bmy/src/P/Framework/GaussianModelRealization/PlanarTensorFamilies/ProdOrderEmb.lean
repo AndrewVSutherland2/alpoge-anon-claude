@@ -89,7 +89,7 @@ variable {ω : Fin n → M} {k : M → ℕ} (h : ∀ m, #(ringHomBound ω m) = k
   (hc : ∀ p, OrderEmbOfFinCondition (ringHomBound ω p.1) (h p.1) (η p) (ξ p))
 include hc
 
-theorem productSubmodulesProdFiberwise : ∏ i, recInProof (X := fun m => (Y m).X) (ω i) (Y (ω i)).T (fun p => η p i) =
+theorem prod_eq_T_pi_pow : ∏ i, recInProof (X := fun m => (Y m).X) (ω i) (Y (ω i)).T (fun p => η p i) =
     (pi fun m => pow (Y m) (k m)).T ξ := by
   classical
   rw [← prod_fiberwise univ ω]
@@ -100,7 +100,7 @@ theorem productSubmodulesProdFiberwise : ∏ i, recInProof (X := fun m => (Y m).
   exact arithmeticActionIdentity_21 (fun m' l hm' => (hc ⟨m', l⟩).1 _ fun hi => hm' ((iffOrderEmbOfFin.1 hi).symm.trans hj))
     fun l => (hc ⟨m, l⟩).2 j
 
-theorem elimEqProductSubmodules : ∑ i, ((Y (ω i)).finsuppStrictBound + ∑ p : Σ m, (Y m).V, (η p i).elim 0 ((Y p.1).wt p.2)) =
+theorem sum_eq_totalWeight_pi_pow : ∑ i, ((Y (ω i)).finsuppStrictBound + ∑ p : Σ m, (Y m).V, (η p i).elim 0 ((Y p.1).wt p.2)) =
     (pi fun m => pow (Y m) (k m)).supportLeUniv ξ := by
   rw [sum_add_distrib, sum_comm, sumIdentity_28 (fun m => m) ω fun m => (Y m).finsuppStrictBound, add_comm]
   exact congrArg₂ (· + ·) (sum_congr rfl fun p _ => (hc p).supportEqHeight _)

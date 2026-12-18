@@ -65,14 +65,14 @@ theorem uDistinct_2 {P : T.Pt L} {x y : Fin (r + 1) → L} (hx : T.SrcCompatAeva
 
 theorem pEqQ_7 {P Q : T.Pt L} {x : Fin (r + 1) → L} (hP : T.SrcCompatAevalIffTgtData P x) (hQ : T.SrcCompatAevalIffTgtData Q x) : P = Q := by
   obtain ⟨j, hj, hPj⟩ := hP
-  exact T.ext hPj (MvPolynomialLawCondition.relativeInequalityAt_4 T hQ (T.rangeInProof hPj) hj)
+  exact T.ext hPj (MvPolynomialLawCondition.hasChartCoords_inv_smul T hQ (T.rangeInProof hPj) hj)
 
 variable {ω : LogForms ρ}
 
 theorem mvPolynomialIdentity_10 (hρ : Homogeneous ρ) (hΛ : ∀ b, ω.Λ b = ∅) (P : T.Pt L) :
     ∃ (P' : ω.Point L) (x : Fin (r + 1) → L), P'.SrcCompatAevalIffTgtData x ∧ T.SrcCompatAevalIffTgtData P x := by
   obtain ⟨j, x, hx⟩ := T.cover P
-  have h1 := T.relativeInequalityAtIff hx
+  have h1 := T.eq_one_and_aeval_eq_zero hx
   obtain ⟨P', hP'⟩ := LogForms.Point.existsPoint (ω := ω) hρ h1.2 ⟨j, hΛ j, by simp [h1.1]⟩
   exact ⟨P', x, hP', oneNeZeroInProof_3 T hx⟩
 
@@ -98,7 +98,7 @@ theorem bijectiveInProof_8 (hρ : Homogeneous ρ) (hΛ : ∀ b, ω.Λ b = ∅) (
     obtain ⟨j, hj⟩ := Function.ne_iff.mp hrep.lamNeZero
     have hj' : P'.1.rep j ≠ 0 := hj
     have hvImpl := hrep.smul (inv_ne_zero hj')
-    obtain ⟨P, hP⟩ := T.existsRelativeInequalityAt (hT j) (by simp [hj']) (hvImpl.aevalIffEval hρ)
+    obtain ⟨P, hP⟩ := T.exists_hasChartCoords (hT j) (by simp [hj']) (hvImpl.aevalIffEval hρ)
     refine ⟨P, LogForms.Point.SrcCompatAevalIffTgtData.ext ((iffPointConst T hρ hΛ P _).mpr (oneNeZeroInProof_3 T hP)) hvImpl⟩
 
 def toAffinePoint_23 (hρ : Homogeneous ρ) (hΛ : ∀ b, ω.Λ b = ∅) (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) : T.Pt L ≃ ω.Point L :=

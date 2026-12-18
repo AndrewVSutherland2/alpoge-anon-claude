@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 section Metric
 

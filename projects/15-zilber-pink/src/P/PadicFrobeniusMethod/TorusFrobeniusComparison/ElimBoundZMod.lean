@@ -16,8 +16,8 @@ open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank 
 open ChevalleyGroups (G T)
 open Ideal (mem_span_singleton mem_span_singleton_self)
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p}
-theorem MatrixLogIsOfFinAddOrderCondition.submoduleIffSubmoduleSubgroup (κ : MatrixLogIsOfFinAddOrderCondition e) (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : DetMatrixCondition_3) (topEquivFin : SubalgebraStdCondition) {F t S α L} {a : MvPolynomialTotalDegreeCondition e L} {ξ y E} {ε : submoduleSystemCoprime e} (f : Et e F) (ht : t ∈ T e.H ⊤)
-    (al : matrixInProof_3.StepSubmoduleSystemCondition D e.r 3 S α) (ha : a ∈ e.𝒜 L) (o : a.subringInProof_3 ξ y E) (b : IsUnitCondition e.H.L ε) (u : padicIntDistinct e ε * E * idealEqFinrank α = t * padicIntDistinct e F) : SubalgebraSubringCondition e.H ε := by
+theorem MatrixLogIsOfFinAddOrderCondition.submoduleIffSubmoduleSubgroup (κ : MatrixLogIsOfFinAddOrderCondition e) (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (arithmeticActionIdentity_3 : DetMatrixCondition_3) (topEquivFin : SubalgebraStdCondition) {F t S α L} {a : MvPolynomialTotalDegreeCondition e L} {ξ y E} {ε : WMatrix e} (f : Et e F) (ht : t ∈ T e.H ⊤)
+    (al : matrixInProof_3.IsCongruenceStep D e.r 3 S α) (ha : a ∈ e.𝒜 L) (o : a.subringInProof_3 ξ y E) (b : IsUnitCondition e.H.L ε) (u : padicIntDistinct e ε * E * idealEqFinrank α = t * padicIntDistinct e F) : SubalgebraSubringCondition e.H ε := by
   obtain ⟨⟨j, h⟩, q, -⟩ := al
   obtain ⟨g₁, m₁, e₁⟩ := B.mulIdentity_412 topEquivFin e (B.submoduleIff_12.1 (B.aMemSubmonoid_2 κ.submoduleSubgroup matrixMvPolynomial arithmeticActionIdentity_3 (matrixMemSubgroupZMod h) (q := ⟨⟨3, Nat.prime_three⟩, κ.submoduleSubgroup.ne⟩) (j := 1)
     one_lt_two fun i j => by
@@ -32,7 +32,7 @@ theorem MatrixLogIsOfFinAddOrderCondition.submoduleIffSubmoduleSubgroup (κ : Ma
   exact mul_mem (mul_mem (ChevalleyGroups.gMembership ht) (emptyMembership κ.submoduleCompletionEval m₀)) (emptyMembership κ.submoduleCompletionEval m₁)
 def elimBoundZMod {naturalInProof_58 : ℕ} {toLocInProof_3 : PureShimuraBounds.Y.EncArrTopEncData} {X : Prop} {S : MulIdentityMvPolynomialCondition} (_ : X = ExponentiationCondition (naturalInProof_36 := naturalInProof_58) (Sₜ := toLocInProof_3) S) (e : padicAlgCl D 𝒞 p) : Prop := S e
 variable {M k : ℕ} {a : MvPolynomialTotalDegreeCondition e (3 * M)} {φ : a.R →+* a.R} {U J : supportSup e} {S : CoeffConstantZeroCondition D.n} {F : Matrix (Fin e.s.N) (Fin D.n) e.W} {t₀ : FlipCondition e.s.N ℂ}
-  {y : MatrixMvPolynomialCondition D.n ℝ} {E : subringInProof_4 e} {P : submoduleSystemCoprime e}
+  {y : MatrixMvPolynomialCondition D.n ℝ} {E : subringInProof_4 e} {P : WMatrix e}
 namespace MatrixLogIsOfFinAddOrderCondition
 variable (κ : MatrixLogIsOfFinAddOrderCondition e)
 include κ
@@ -56,9 +56,9 @@ theorem coprimeMatrix_4 (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondit
   rw [RingHom.comp_assoc] at o ⊢
   generalize π₁.comp x' = x at o n₁ totalDegreeIffEval existsSubalgebraIsAlgebraic ⊢
   have ixImpl := existsSubalgebraIsAlgebraic.hm.2.1
-  obtain ⟨z, sz, rfl, cl⟩ := comapSubmoduleIdentity_7 w mvPolynomialSubring e3Impl el existsSubalgebraIsAlgebraic.hm.1 existsSubalgebraIsAlgebraic.hm.2.2.1 (𝒪 := submoduleDep_5 I S (t₀ * padicIntDistinct e F)) s₀ fun b v => by_contra fun c => by
+  obtain ⟨z, sz, rfl, cl⟩ := exists_lift_mem_modPClosure w mvPolynomialSubring e3Impl el existsSubalgebraIsAlgebraic.hm.1 existsSubalgebraIsAlgebraic.hm.2.2.1 (𝒪 := submoduleDep_5 I S (t₀ * padicIntDistinct e F)) s₀ fun b v => by_contra fun c => by
     obtain ⟨α, E', z', al, padicAlgCl_2, o', valuationEqOne_12⟩ := totalDegreeIffEval S (.inr rk) y₀ s₀ y hy E b o (isUnitInProof_3 w.2.1 w.2.2.1 c)
-    obtain ⟨x₁, ε₁, f1, f2, f3Impl, f4, f5⟩ := r.2 M countableMvPolynomial a ha α _ E' (submoduleSystem_6 al) o'
+    obtain ⟨x₁, ε₁, f1, f2, f3Impl, f4, f5⟩ := r.2 M countableMvPolynomial a ha α _ E' (pIntegralAutomorphism_of_congruenceStep al) o'
     obtain ⟨z₁, s, rfl⟩ := EpsPadTheory.yIdentity_15 el eps (κ.elimBound.2 p e.toLoc).2.2.1 w mvPolynomialSubring (fun v => ((κ.elimBound.2 p e.toLoc).2.2.2.2.2.2.1 v).imp
       fun _ => (X.valuationBound _ _).2) padicAlgCl_2 fun i => (congrArg z' (n₁.1 i)).symm.trans (DFunLike.congr_fun f1 _)
     obtain rfl : z₁.comp x = x₁ := xIdentity_39 f1
@@ -80,7 +80,7 @@ theorem mvPolynomialTop_29 (k : ExponentiationCondition (naturalInProof_36 := (P
   have w := valuationSubringInProof_3 κ.elimBound e.toLoc
   have : NeZero (p ^ 1) := ⟨pow_ne_zero _ w.1.ne_zero⟩
   let R : FlipCondition e.s.N (ZMod (p ^ 1)) → FlipCondition D.n ℚ → Prop := fun x θ => ∃ t ∈ EvalMeasurableSetCondition e, PIntegralAutomorphism D p θ ∧ padicIntDistinct e F * idealEqFinrank θ = padicIntDistinct e (t * F) ∧ affineHeightIdeal p 1 t (idealEqTop _ x) ∧
-    Commute θ θ' ∧ (∀ x ∈ D.submoduleSubmodule S D.y₀, algebraicIndependentEqZero θ x = x) ∧ ∀ α, matrixInProof_3.StepSubmoduleSystemCondition D e.r 3 S α → Commute α θ
+    Commute θ θ' ∧ (∀ x ∈ D.submoduleSubmodule S D.y₀, algebraicIndependentEqZero θ x = x) ∧ ∀ α, matrixInProof_3.IsCongruenceStep D e.r 3 S α → Commute α θ
   choose! ϑ hValuePos_4 using fun x (h : ∃ θ, R x θ) => h
   obtain ⟨M, countableMvPolynomial, a, ha, ξ, E, o, q⟩ := κ.deep eps ((e.oneLtLog.dense.2 S rk).2 y hy) (((Set.toFinite {x | ∃ θ, R x θ}).image ϑ).insert θ')
     (Set.forall_mem_insert.2 ⟨⟨sr.1, sr.2.1⟩, Set.forall_mem_image.2 fun x h => let ⟨_, _, a, _, _, _, b, _⟩ := hValuePos_4 x h; ⟨a, b y hy⟩⟩)
@@ -115,7 +115,7 @@ theorem mvPolynomialTop_29 (k : ExponentiationCondition (naturalInProof_36 := (P
       rw [CommuteIsHomogeneousCondition, mul_assoc, ← du, ← mul_assoc, ← mul_assoc, derivationSubmodule, commute_diagonal, diagonal_map (map_zero _)]; rfl))
       (mulNonsingInvCancelRightMulAssoc (mul_nonsing_inv _ isUnitInProof_125) isUnitComap))
   refine ⟨h, rowIdentity_4 M countableMvPolynomial a ha J φ I natDegreeEqQ boundRangeBound z ⟨sz, fun b v => cl b fun z' ⟨s, α, E, ε, al, o, u, c⟩ =>
-    v z' ⟨s, α, E, ε, submoduleSystem_6 al, o, u, (one_mul ε).symm ▸ c⟩⟩ θ' y E _ h heightLeExp sr.1 sr.2.1 o hΓ c₄, π, traceEqZero, fun ν v kroneckerMapEqTrace mvPolynomialInProof_9 => ?_,
+    v z' ⟨s, α, E, ε, pIntegralAutomorphism_of_congruenceStep al, o, u, (one_mul ε).symm ▸ c⟩⟩ θ' y E _ h heightLeExp sr.1 sr.2.1 o hΓ c₄, π, traceEqZero, fun ν v kroneckerMapEqTrace mvPolynomialInProof_9 => ?_,
     κ.inlIdentity (mul_mem ge (emptyMembership κ.subInProof_6 hSubtypeIdentity)) addLtR.1 fj generalPositionGt
       (gInProof_2 (spanIffG_2 (by simp only [mul_assoc, mul_nonsing_inv _ isUnitInProof_125, mul_one])) (spanIffMapMul ε⁻¹ (idealSpanSingletonLeSpanSingleton_2 mvPolynomialInProof c₄)))⟩
   obtain ⟨θ, s, hs, a1, a2, a3, a4Impl⟩ := hθ ν v kroneckerMapEqTrace mvPolynomialInProof_9

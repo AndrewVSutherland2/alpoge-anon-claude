@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueConePoints.ProfileLinks.ConeToNNReal
+public import P.ResidueConePoints.ProfileLinks.AffineProfileNsmul
 public import P.WittLinearExtension.TeichmullerFibres.AddIdentity
 public import P.ResidueBoxProfiles.ScaleIndicatorProfiles.AddEqRange
 

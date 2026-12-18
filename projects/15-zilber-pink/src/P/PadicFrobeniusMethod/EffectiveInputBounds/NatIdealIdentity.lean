@@ -67,7 +67,7 @@ theorem natIdealIdentity_4 (yMemMatrix : PrimeSubgroupZModCondition_4) (withLpEq
     rw [Matrix.mul_assoc, Matrix.mul_assoc, ← s3Impl, ← Matrix.mul_assoc, ← Matrix.mul_assoc, s1, Matrix.one_mul]⟩
   obtain ⟨j', st⟩ := r2 _ gi (let ⟨_, _, _, w, k, o⟩ := mulMemExistsSingle_2 u
     polynomialIdentityIffValuation (polynomialIdentityEqIdeal (Q := ⟨P.y, P.a, P.E * idealEqFinrank θ * S * P.E⟩) (coprimeMatrix w) (coprimeMatrix w :) k (intermediateFieldFrame.reflImpl (subringMatrix_2 o))) q)
-  have z := E.uniformPoints_7 st.2.2 (presentedInChartIff (relativeInequalityAt_25 u _) q) (submoduleInProof_18.presentedInChartFinrank u j') (.reflImpl E.v (E.K ⊤) (subalgebraSubring u.1) _)
+  have z := E.uniformPoints_7 st.2.2 (presentedInChartIff (presentedInChart_mul_left u _) q) (submoduleInProof_18.presentedInChartFinrank u j') (.reflImpl E.v (E.K ⊤) (subalgebraSubring u.1) _)
   rw [map_one, mul_one] at z
   have cm : matrixInProof_23 e j * matrixInProof_23 e j' = matrixInProof_23 e j' * matrixInProof_23 e j := by
     rw [← map_mul, ← map_mul, ((r1 _ _ ((r1 η j pp.1).1 _ _ st).1).1 _ _ ((r1 _ _ st).1 _ _ pp.1).1).2.1 (commuteGtMul (subringMonomial p) adj (by

@@ -125,7 +125,7 @@ theorem submoduleMembership_2 (l : H ≤ 𝔥) : 𝔥 = ⊤ := by
   · convert w.lieSub t.wf using 1
     rw [← Multiset.sum_erase m, neg_add_cancel_left]
   have := t.dualNumber_4.2.2 y' (l (R.hMembership _))
-  rw [AevalIdentitySubmoduleSystem, t'.2.2 y trivial] at this
+  rw [Q_comm, t'.2.2 y trivial] at this
   exact (mul_pos_iff_of_pos_left (t'.aIdentity R.evalEqDerivative_2)).1 (this ▸ mul_pos (t.dualNumber_4.aIdentity R.evalEqDerivative_2) q)
 variable (sc : ∀ z ∈ 𝔥, (∀ x ∈ 𝔥 ⊓ H, ⁅x, z⁆ = 0) → z ∈ H) (sg : ToSubmoduleSubgroupCondition (⊤ : LieSubalgebra ℂ 𝔤)) (E : matrixInProof_7 R.ω g d)
 include nd sc sg E

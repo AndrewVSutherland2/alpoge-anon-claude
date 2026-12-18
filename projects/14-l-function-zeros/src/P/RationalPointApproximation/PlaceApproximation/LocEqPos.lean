@@ -214,7 +214,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
     · obtain ⟨i, rfl | rfl⟩ := hMvPolynomialIdentity_4 q hq
       · exact ⟨hHahnSeriesIdentity i, hOneIdentity_12 i, hb2 i⟩
       · exact ⟨hHahnSeriesIdentity i, hY0Impl, ⟨0, (Ext.IsRat.aevalIff (h := h.toExt)).range⟩⟩
-  have hadm : MatrixCondition_29 Y r' κ (artinLSeries_12 h.toExt r') := by
+  have hadm : MatrixCondition_29 Y r' κ (centeredStepBall h.toExt r') := by
     intro z hz
     obtain ⟨hzcImpl, hzb, hznImpl, J, hJImpl, hzJ⟩ := hz
     refine ⟨hzcImpl, hzb, hznImpl, fun y hy => ?_⟩
@@ -254,7 +254,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
     rw [max_eq_left hValueNonneg_109] at h1
     exact h1.trans (CharZeroIsAlgClosedCondition_9.algebraMapLeLog_3 hGdef.symm hE submoduleMatrix_8 (by linarith only [hAlgebraMapLeT]) algebraMapInProof_211 hR' hPowBound_121 hValueNonneg_109 hMaxLeIdentity_5)
   have hValueNonneg_55 : 0 ≤ r' := by linarith only [hMaxEqMaxLt]
-  have hbound : ∀ n ∈ (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (artinLSeries_12 h.toExt r') L2Point.o (2 * K),
+  have hbound : ∀ n ∈ (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (centeredStepBall h.toExt r') L2Point.o (2 * K),
       ∀ y ∈ Y, (PairCondition.subInProof_54 (h.detEqFromCols p)).b y n ≤ H := by
     intro n hn y hy
     obtain ⟨s, hsn, -, hslImpl, -⟩ := MvPolynomialSmallAevalIsLeftData.mulIdentity_555 hValueNonneg_55 (fun z hz => hz) hn
@@ -284,7 +284,7 @@ theorem locEqPos : ∃ c₀ : ℝ, 1 ≤ c₀ ∧ ∀ (h : SubmoduleMaskElimMask
     linarith only [this]
   have he0 : 0 < (10 ^ 6 * G ^ 13)⁻¹ ^ 4 := pow_pos (inv_pos.mpr (mul_pos (by norm_num) (pow_pos hG0Impl 13))) 4
   obtain ⟨Λ, hΛ, hst⟩ := MetricSpaceStepConditionConcaveOn.existsRelationGt (PairCondition.subInProof_54 (h.detEqFromCols p)) L2Point.o Y PrImpl
-    (artinLSeries_12 h.toExt r') (4 * G) (2 * G ^ 2) r' H (100 * G ^ 3)⁻¹ ((10 ^ 6 * G ^ 13)⁻¹ ^ 4) κ K
+    (centeredStepBall h.toExt r') (4 * G) (2 * G ^ 2) r' H (100 * G ^ 3)⁻¹ ((10 ^ 6 * G ^ 13)⁻¹ ^ 4) κ K
     closedNIdentityMem hPowEqBy_680 hLocGt hPc hadm hbound hb0Impl (by linarith only [hG1Impl]) (by linarith only [hG2Impl])
     hMaxEqMaxLt hH0 hε0 hSubMemPow he0 (CharZeroIsAlgClosedCondition_9.addLeLog coefficientNormInProof_5) hValueNonneg_22 hK1 hK2
   obtain ⟨s, hSummableIdentity_2, -, hslImpl, -⟩ := MvPolynomialSmallAevalIsLeftData.mulIdentity_555 hValueNonneg_55 (fun z hz => hz) hΛ

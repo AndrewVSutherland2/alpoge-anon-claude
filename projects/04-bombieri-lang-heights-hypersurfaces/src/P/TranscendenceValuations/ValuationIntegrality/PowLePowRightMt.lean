@@ -7,7 +7,7 @@ noncomputable section
 namespace UniformPoints.MtCardLtOfInjectiveOfNotMemTheory
 open MvPolynomial Set Module Submodule
 open UniformBounds (ratFuncSubmodule TwoFamGenSymData BoundedByJacobianPow ht)
-open UniformBounds.IsLowerSetToDegLexTheory (iffRelativeInequalityAt)
+open UniformBounds.IsLowerSetToDegLexTheory (mem_ratFuncSubmodule_iff)
 open ValuationHeightToolkit (Over)
 open Fintype (card)
 variable {k K σ ι : Type} [Field k] [Field K] [Algebra k K]
@@ -94,8 +94,8 @@ theorem ackBound {n s j : ℕ} (h : n ≤ s) : 0 < (s * (j + 1)) ^ s ∧ (s * (j
   · simp [Nat.le_zero.1 h]
   · exact ⟨by positivity, Nat.pow_le_pow_right (by positivity) h⟩
 variable [Fintype σ] [DecidableEq σ] {D : σ → Derivation k K K} {m m' : ℕ} {a b : K}
-theorem rangeIdentity_19 (h : a ∈ ratFuncSubmodule D m) (h' : b ∈ ratFuncSubmodule D m') : a * b ∈ ratFuncSubmodule D (m + m') := iffRelativeInequalityAt.2 fun O d => ((iffRelativeInequalityAt.1 h O d).mul (iffRelativeInequalityAt.1 h' O d)).mono (mul_one _).le
-theorem powMemMul_4 (h : a ∈ ratFuncSubmodule D m) (n : ℕ) : a ^ n ∈ ratFuncSubmodule D (n * m) := iffRelativeInequalityAt.2 fun O d => ((iffRelativeInequalityAt.1 h O d).pow n).mono (one_pow _).le
+theorem rangeIdentity_19 (h : a ∈ ratFuncSubmodule D m) (h' : b ∈ ratFuncSubmodule D m') : a * b ∈ ratFuncSubmodule D (m + m') := mem_ratFuncSubmodule_iff.2 fun O d => ((mem_ratFuncSubmodule_iff.1 h O d).mul (mem_ratFuncSubmodule_iff.1 h' O d)).mono (mul_one _).le
+theorem powMemMul_4 (h : a ∈ ratFuncSubmodule D m) (n : ℕ) : a ^ n ∈ ratFuncSubmodule D (n * m) := mem_ratFuncSubmodule_iff.2 fun O d => ((mem_ratFuncSubmodule_iff.1 h O d).pow n).mono (one_pow _).le
 theorem normLeBoundedContinuousFunction (h : a ∈ ratFuncSubmodule D m) (h' : a * b ∈ ratFuncSubmodule D m) {e E : ℕ} (l : e ≤ E) : a ^ E * b ^ e ∈ ratFuncSubmodule D (E * m) := by
   have := rangeIdentity_19 (powMemMul_4 h (E - e)) (powMemMul_4 h' e)
   rwa [mul_pow, ← mul_assoc, ← _root_.pow_add, ← add_mul, Nat.sub_add_cancel l] at this
@@ -109,7 +109,7 @@ theorem sMemEval (fg : ∀ m, (ratFuncSubmodule D m).FG) {s l j : ℕ} (hs : car
   generalize (s * (s + 1)) ^ s = A at A0Impl hA ⊢
   obtain ⟨p, p0, d, z⟩ := mvPolynomialEqZero (y := y) (fg (l * ((card σ + 1) * (A * j)))) A (A * j) (t / t') (e := t' ^ A * ∏ _ : σ, c ^ (A * j))
     (mul_ne_zero (pow_ne_zero _ t0) (Finset.prod_ne_zero_iff.2 fun _ _ => pow_ne_zero _ c0)) (fun α l₁ β l₂ => by
-      have := rangeIdentity_19 (normLeBoundedContinuousFunction mt' ((mul_div_cancel₀ t t0).symm ▸ mt) l₁) (iffRelativeInequalityAt.2 fun O d => (UniformBounds.boundedByJacobianPowMemProd Finset.univ fun i _ => iffRelativeInequalityAt.1 (normLeBoundedContinuousFunction hc (hy i) (l₂ i)) O d).mono Finset.prod_const_one.le)
+      have := rangeIdentity_19 (normLeBoundedContinuousFunction mt' ((mul_div_cancel₀ t t0).symm ▸ mt) l₁) (mem_ratFuncSubmodule_iff.2 fun O d => (UniformBounds.boundedByJacobianPowMemProd Finset.univ fun i _ => mem_ratFuncSubmodule_iff.1 (normLeBoundedContinuousFunction hc (hy i) (l₂ i)) O d).mono Finset.prod_const_one.le)
       rw [mul_mul_mul_comm, ← Finset.prod_mul_distrib]
       convert this using 2
       simp only [Finset.sum_const, Finset.card_univ, smul_eq_mul]
@@ -120,7 +120,7 @@ theorem sMemEval (fg : ∀ m, (ratFuncSubmodule D m).FG) {s l j : ℕ} (hs : car
   replace d := fun α => ((d α).trans (Nat.mul_le_mul_right _ hs)).trans_eq (mul_assoc _ _ _).symm
   exact ⟨p α, a0, d α, fun O o => lead O.valuation z (fun α q => top α fun e => q (by rw [e, map_zero])) fun α =>
     UniformBounds.UnreachableTacticUnusedTacticTheory.valuationLePow_5 o (evalMembership (subset_span (mem_insert _ _)) (fun i => subset_span (mem_insert_of_mem _ (mem_range_self i))) (d α))⟩
-theorem relativeInequalityAt_17 [Fintype ι] {x : ι → K} {y : σ → K} {O : ValuationSubring K} (h : BoundedByJacobianPow D O 1 1 (ht y O ^ (2 * card σ))) (r : range y ⊆ range x) {M : ℕ} (lt : card σ < M)
+theorem boundedByJacobianPow_of_le_ht_pow [Fintype ι] {x : ι → K} {y : σ → K} {O : ValuationSubring K} (h : BoundedByJacobianPow D O 1 1 (ht y O ^ (2 * card σ))) (r : range y ⊆ range x) {M : ℕ} (lt : card σ < M)
     (v : O.valuation a ≤ ht y O ^ m) : BoundedByJacobianPow D O m a (ht x O ^ (2 * M * m)) := by
   have := (h.pow m).smul (g' := a) (γ' := ht x O ^ (2 * M * m)) ((mul_le_mul' v le_rfl).trans (by
     rw [← pow_mul, ← _root_.pow_add]

@@ -67,7 +67,7 @@ import P.ShafarevichVarieties.AlternantForms.SatHv
 import P.ShafarevichVarieties.AlternantForms.CanSubringMap
 import P.ShafarevichVarieties.AlternantForms.CanDom
 import P.ShafarevichVarieties.AlternantForms.SatMoveMap
-import P.ShafarevichVarieties.AlternantForms.ProveClosedDistanceConstraintsMap
+import P.ShafarevichVarieties.AlternantForms.MapComapValuationSubringBaseChange
 import P.ShafarevichVarieties.AlternantForms.SatMove
 import P.ShafarevichVarieties.AlternantForms.SepIdealMap
 import P.ShafarevichVarieties.AlternantForms.FactorialFactorialPosMap
@@ -160,7 +160,7 @@ theorem projectiveVarietiesDerive : DeriveConstantRatioFlowData where
   globalInProof_14 := canSubringMap
   hMap_95 := domCanMap
   sep := satMoveMap
-  closure := proveClosedDistanceConstraintsMap
+  closure := map_comap_valuationSubring_baseChange
   globalInProof_2 := algebraMapProveClosedDistanceMap
   globalInProof_7 := sepIdealMap
   zMod_57 := factorialFactorialPosMap

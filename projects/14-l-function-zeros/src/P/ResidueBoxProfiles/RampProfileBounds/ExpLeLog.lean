@@ -16,11 +16,11 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 theorem expLeLog : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η β : ℝ} {r : ℕ} {Φ : Type} [Fintype Φ]
     [DecidableEq Φ] {k₀ : ℤ} {Θ z lo U envInProof US zc : ℝ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 →
-    ∀ P ∈ sc.ω.S, stepCount β r < (P : ℕ) ∧ 3 * artinLSeriesCutOutInWeight_3 h ≤ ((P : ℕ) : ℝ) * 2 ∧ 2 ≤ h * Real.exp (k₀ * η) ∧
+    ∀ P ∈ sc.ω.S, stepCount β r < (P : ℕ) ∧ 3 * centerScale h ≤ ((P : ℕ) : ℝ) * 2 ∧ 2 ≤ h * Real.exp (k₀ * η) ∧
       (∀ μ : ℝ, h * Real.exp (k₀ * η) < μ → μ ≤ 3 * h → μ ∈ windowRange (P : ℕ)) ∧
       Real.exp (logInProof_13 η * η) ≤ 3 ∧ (sc.n : ℝ) * Real.log (P : ℕ) ≤ Θ ∧
       2 * ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) + 1) * Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n) ≤
-        ResidueFamilyEstimates.oneInProof sc 1 * (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := by
+        ResidueFamilyEstimates.oneInProof sc 1 * (3 * centerScale h * interpDenominator β r) := by
   refine ⟨10, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc hN hR P hP
   have hE := hR.env
@@ -71,7 +71,7 @@ theorem expLeLog : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
   refine ⟨?_, ?_, by linarith, ?_, ?_, hLogLeS, ?_⟩
   · have : ((stepCount β r : ℕ) : ℝ) < ((P : ℕ) : ℝ) := by linarith [hR.realInProof_8]
     exact_mod_cast this
-  · unfold artinLSeriesCutOutInWeight_3
+  · unfold centerScale
     linarith
   · intro μ h1 h2
     rw [w.window_spec.1]
@@ -129,9 +129,9 @@ theorem expLeLog : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
       unfold ResidueFamilyEstimates.oneInProof
       rw [← Real.rpow_neg_one]
       exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-    have algebraMapInProof_148 : (1 : ℝ) ≤ ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) := by
+    have algebraMapInProof_148 : (1 : ℝ) ≤ ((interpDenominator β r : ℕ) : ℝ) := by
       have hr1 : (1 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hN.hOneLeR
-      unfold artinLSeriesCutOutInWeight_2
+      unfold interpDenominator
       push_cast
       linarith [(Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ _)]
     have h6Impl : (2 : ℝ) ≤ sc.T ^ 6 := by
@@ -145,16 +145,16 @@ theorem expLeLog : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} 
     have hmid : 8 * sc.T ^ 3 ≤ sc.T⁻¹ * (4 * h) := by
       rw [← div_eq_inv_mul, le_div_iff₀ hLtOfLtOfLeIdentity]
       nlinarith
-    have hA : 4 * h ≤ 3 * artinLSeriesCutOutInWeight_3 h * ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) := by
-      have : h * 1 ≤ h * ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) := mul_le_mul_of_nonneg_left algebraMapInProof_148 hLtOfLtOfLeIdentity_3.le
-      unfold artinLSeriesCutOutInWeight_3
+    have hA : 4 * h ≤ 3 * centerScale h * ((interpDenominator β r : ℕ) : ℝ) := by
+      have : h * 1 ≤ h * ((interpDenominator β r : ℕ) : ℝ) := mul_le_mul_of_nonneg_left algebraMapInProof_148 hLtOfLtOfLeIdentity_3.le
+      unfold centerScale
       nlinarith
     have hUnfoldIdentity_2 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 1 := by
       unfold ResidueFamilyEstimates.oneInProof
       exact Real.rpow_nonneg hLtOfLtOfLeIdentity.le _
     calc _ ≤ 8 * sc.T ^ 3 := hLHS
       _ ≤ sc.T⁻¹ * (4 * h) := hmid
-      _ ≤ ResidueFamilyEstimates.oneInProof sc 1 * (3 * artinLSeriesCutOutInWeight_3 h * ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ)) :=
+      _ ≤ ResidueFamilyEstimates.oneInProof sc 1 * (3 * centerScale h * ((interpDenominator β r : ℕ) : ℝ)) :=
         mul_le_mul hLogEqBy_7 hA (by linarith) hUnfoldIdentity_2
 
 end ArtinLSeries.ProductFamilyEstimates.HPosMeasureTheoryTheory

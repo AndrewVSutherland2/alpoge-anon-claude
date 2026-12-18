@@ -72,13 +72,13 @@ private lemma idealStrictBound {F : Type} [Field F] [NumberField F] (v : HeightO
 
 open scoped Classical in
 theorem heightOneSpectrumIdentity (n : ℕ) :
-    InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 L n = ∑ᶠ v : HeightOneSpectrum (𝓞 K), ∑ j ∈ Finset.Icc 1 n,
+    DedekindZetaLogDeriv.heightOneSpectrumIcc_2 L n = ∑ᶠ v : HeightOneSpectrum (𝓞 K), ∑ j ∈ Finset.Icc 1 n,
       if Ideal.absNorm v.asIdeal ^ j = n ∧ v.asIdeal.inertiaDegIn (𝓞 L) ∣ j then
         (((v.asIdeal.primesOver (𝓞 L)).ncard * v.asIdeal.inertiaDegIn (𝓞 L) : ℕ) : ℝ) *
           Real.log (Ideal.absNorm v.asIdeal) else 0 := by
-  have hL := InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := L) n
-  have hK := InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumBound (K := K) n
-  unfold InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2
+  have hL := DedekindZetaLogDeriv.heightOneSpectrumBound (K := L) n
+  have hK := DedekindZetaLogDeriv.heightOneSpectrumBound (K := K) n
+  unfold DedekindZetaLogDeriv.heightOneSpectrumIcc_2
   rw [finsum_eq_sum_of_support_subset _ (s := hL.toFinset) ?linearMapFstAdd,
     finsum_eq_sum_of_support_subset _ (s := hK.toFinset) ?submoduleMatrix_6]
   case linearMapFstAdd =>

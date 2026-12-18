@@ -109,12 +109,12 @@ theorem SubmoduleExpIdentityCondition_2.mono {w : PairMemDomUpperData L} {σ : T
   ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.PairMemDomUpperData.IsHomogeneousSubalgebraCondition.mono w (h X hX) hR hD (mul_le_mul_of_nonneg_right hε (Real.sqrt_nonneg _))
 
 def matrixLog_2 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (h η β₀ : ℝ) (q₃ : ℕ) (C matrixLog_16 x : ℝ) : ℝ :=
-  h * (∑ α : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) η n 0 (artinLSeries_8 β₀ η)) *
+  h * (∑ α : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) η n 0 (windowSteps β₀ η)) *
       Real.log q₃ + (N * n * M : ℕ) * h * n ^ 2 * (C * Real.log n + matrixLog_16 * Real.log x)
 
-def matrixArtinLSeries_2 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) (η x β₀ : ℝ) (τ : L ≃ₐ[ℚ] L) : ℝ :=
+def totalProfileWeight {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) (η x β₀ : ℝ) (τ : L ≃ₐ[ℚ] L) : ℝ :=
   ∑ ν : Fin (cardInProof_47 N n M g) ⊕ Fin (cardInProof_42 N n M g), ∑ τ' : L ≃ₐ[ℚ] L,
-    MatrixInProof.wt (MatrixInProof.matrixInProof_42 (ArtinLSeries.inlInr_24 L (cardInProof_44 f g) (cardInProof_46 f g η x) τ ν τ')) η n 0 (artinLSeries_8 β₀ η)
+    MatrixInProof.wt (MatrixInProof.matrixInProof_42 (ArtinLSeries.inlInr_24 L (cardInProof_44 f g) (cardInProof_46 f g η x) τ ν τ')) η n 0 (windowSteps β₀ η)
 
 def cardBMembership (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 L) {N n M : ℕ} (f : Fin N → ℤ → ℕ) (h η β₀ : ℝ) (q₃ : ℕ) (C matrixLog_16 x S ν scInProof_12 : ℝ) : ℝ :=
   rangeInclusionLog (Fintype.card (L ≃ₐ[ℚ] L)) n (bMembership N n M) (matrixLog_2 (n := n) (M := M) f h η β₀ q₃ C matrixLog_16 x) S h ν (intermediateFieldAdjoin_9 w₀ ϖ)
@@ -126,10 +126,10 @@ theorem sqrtBound_18 (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 L) {β₀ c₁ : 
     scInProof_10 ≤ c₀ → ∃ a' x₂ : ℝ, ∀ x : ℝ, x₂ ≤ x →
     ∀ η : ℝ, x ^ (-a) ≤ η → η ≤ x ^ (-(2 * A + 8)) → ∀ n : ℕ, 1 ≤ n → x ^ ϑ ≤ n → (n : ℝ) ≤ x ^ (0.9 : ℝ) →
     ∀ (N M : ℕ) (f : Fin N → ℤ → ℕ), 1 ≤ N → 1 ≤ M → ((N * n * M : ℕ) : ℝ) ≤ x ^ aQ →
-    (∀ t, ArtinLSeriesCondition_3 β₀ η n (f t)) → c₁ * n ≤ icoInProof_2 β₀ η f →
+    (∀ t, BoundedWindowProfile β₀ η n (f t)) → c₁ * n ≤ icoInProof_2 β₀ η f →
     (1 ≤ cardInProof_47 N n M (galInProof_2 A x) ∧ (cardInProof_42 N n M (galInProof_2 A x) : ℝ) ≤ C' * cardInProof_47 N n M (galInProof_2 A x) ∧
       ((cardInProof_47 N n M (galInProof_2 A x) + cardInProof_42 N n M (galInProof_2 A x) : ℕ) : ℝ) ≤ x ^ a' ∧
-      (∀ t, ArtinLSeriesCondition_3 β₀ η n (cardInProof_44 (n := n) (M := M) f (galInProof_2 A x) t)) ∧ (∀ t b, ArtinLSeriesCondition_3 β₀ η n (cardInProof_46 (n := n) (M := M) f (galInProof_2 A x) η x t b)) ∧
+      (∀ t, BoundedWindowProfile β₀ η n (cardInProof_44 (n := n) (M := M) f (galInProof_2 A x) t)) ∧ (∀ t b, BoundedWindowProfile β₀ η n (cardInProof_46 (n := n) (M := M) f (galInProof_2 A x) η x t b)) ∧
       c₁' * n ≤ icoInProof_2 β₀ η (cardInProof_44 (n := n) (M := M) f (galInProof_2 A x))) ∧
     ∀ h : ℝ, 1 ≤ h → (x ^ c₀) ^ 50 ≤ h → ∀ q q₃ : ℕ, x ^ 2 ≤ Real.log q → Real.log q ≤ 2 * x ^ 2 → x ^ 2 ≤ Real.log q₃ →
     Real.log q₃ ≤ Real.log q + comapIffValuation_2 w₀ ϖ * n + Real.log x ^ 3 → ∀ ν : ℝ, 0 ≤ ν →
@@ -143,11 +143,11 @@ theorem sqrtBound_18 (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 L) {β₀ c₁ : 
         (2 : ℝ) ^ galInProof_2 A x / (64 * n) * (cardBMembership w₀ ϖ (n := n) (M := M) f h η β₀ q₃ C matrixLog_16 x (x ^ c₀) ν (x ^ (-(3 * A + 12))) +
           galInProof_2 A x * (x ^ c₀) ^ 46) ≤ h ^ 2 * x ^ (100 * c₀)) ∧
       (x ^ c₀) ^ 3 / bMembership N n M ≤ x ^ a' ∧
-      artinLSeries_19 (galInProof_2 A x) (64 * n) (bMembership N n M) (cardBMembership w₀ ϖ (n := n) (M := M) f h η β₀ q₃ C matrixLog_16 x (x ^ c₀) ν (x ^ (-(3 * A + 12))))
+      approxDegreeBound (galInProof_2 A x) (64 * n) (bMembership N n M) (cardBMembership w₀ ϖ (n := n) (M := M) f h η β₀ q₃ C matrixLog_16 x (x ^ c₀) ν (x ^ (-(3 * A + 12))))
           (x ^ c₀) ≤
-        h * matrixArtinLSeries_2 (n := n) (M := M) f (galInProof_2 A x) η x β₀ τ * Real.log q + cardInProof_47 N n M (galInProof_2 A x) * h * n ^ 2 *
+        h * totalProfileWeight (n := n) (M := M) f (galInProof_2 A x) η x β₀ τ * Real.log q + cardInProof_47 N n M (galInProof_2 A x) * h * n ^ 2 *
           (C' * Real.log n + δ * Real.log x) ∧
-      artinLSeries_44 (galInProof_2 A x) (64 * n) (bMembership N n M) (rangeInclusion_6 (Fintype.card (L ≃ₐ[ℚ] L)) n (x ^ (-(3 * A + 12))) (x ^ c₀))
+      approxErrorBound (galInProof_2 A x) (64 * n) (bMembership N n M) (rangeInclusion_6 (Fintype.card (L ≃ₐ[ℚ] L)) n (x ^ (-(3 * A + 12))) (x ^ c₀))
           (x ^ c₀) (Real.sqrt (N * n * M * (rangeInclusion n + 1) * Fintype.card (L ≃ₐ[ℚ] L) * 4 * n)) /
         Real.sqrt (cardInProof_47 N n M (galInProof_2 A x) + cardInProof_42 N n M (galInProof_2 A x)) ≤ x ^ (-A) := by
   have hd : 1 ≤ Fintype.card (L ≃ₐ[ℚ] L) := Fintype.card_pos
@@ -204,13 +204,13 @@ theorem sqrtBound_18 (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 L) {β₀ c₁ : 
   have hK := FlatCondition.oneBound_195 hN hn hM hg
   have integerInProof_17 : (cardInProof_42 N n M (galInProof_2 A x) : ℝ) ≤ 60 * cardInProof_47 N n M (galInProof_2 A x) := by exact_mod_cast hB
   have hToRealEqBy : ((N * n * M : ℕ) : ℝ) * (c₁ ^ 2 * n / (4 * β₀)) ≤
-      ∑ α : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) η n 0 (artinLSeries_8 β₀ η) := by
+      ∑ α : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) η n 0 (windowSteps β₀ η) := by
     refine le_trans (FlatCondition.powLeIco_3 f hIcoInclusion hβ₀ hValueNonneg_21 hN hn hM hc₁.le hENNRealGt) ?_
     rw [Finset.mul_sum]
     exact Finset.sum_le_sum fun α _ =>
       FlatCondition.icoLeMatrix hValueNonneg_21 fun k => le_trans (Nat.sub_le _ _) ((hIcoInclusion α.1).1 k)
   have hMatrixGtSub : (∑ α : Fin N × Fin n × Fin M, MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) η n 0
-      (artinLSeries_8 β₀ η)) ≤ ((N * n * M : ℕ) : ℝ) * n := by
+      (windowSteps β₀ η)) ≤ ((N * n * M : ℕ) : ℝ) * n := by
     calc _ ≤ ∑ _α : Fin N × Fin n × Fin M, (n : ℝ) :=
           Finset.sum_le_sum fun α _ => FlatCondition.matrixLeM_2 _ hβ₀ hLe_68 hValueNonneg_21 hByIdentity_68 n
       _ = _ := by
@@ -219,7 +219,7 @@ theorem sqrtBound_18 (w₀ : PairMemDomUpperData L) (ϖ : 𝓞 L) {β₀ c₁ : 
           push_cast
           ring
   have hPolynomialGtAlgebraMap : 0 ≤ ∑ α : Fin N × Fin n × Fin M,
-      MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) η n 0 (artinLSeries_8 β₀ η) :=
+      MatrixInProof.wt (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) η n 0 (windowSteps β₀ η) :=
     le_trans (mul_nonneg (Nat.cast_nonneg _)
       (div_nonneg (mul_nonneg (sq_nonneg _) (Nat.cast_nonneg _)) (by linarith))) hToRealEqBy
   have hcountImpl : ((cardInProof_47 N n M (galInProof_2 A x) + cardInProof_42 N n M (galInProof_2 A x) : ℕ) : ℝ) ≤

@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 import P.ResidueBoxFamilies.OrderReduction.RationalPointFamZMod
 
@@ -42,7 +42,7 @@ theorem famZMod_16 {θ : ℝ≥0} (hθ : θ ≤ 1) {y : FamImpl w (∀ α, ZMod 
         (OneDivLeOneDivOfLeCoeNonnegTheory.zModGt_19 q') y) := rfl
   have h1 : distLeAdd (famZMod_7 θ q' y) S (Λ + 2 * θ) e := by
     rw [hpre]
-    exact hXDist θ Prod.snd hc' (comapSubmodule_4 _ h)
+    exact hXDist θ Prod.snd hc' (distLeAdd_comap _ h)
   have h2 : distLeAdd (toExtLeMatrix 2 Prod.fst Prod.snd (famZMod_7 θ q' y)) S
       (Λ + 2 * θ + 2 * (2 : ℝ≥0) + 2 * (2 : ℝ≥0)) e :=
     univCard_4 2 (hXDist 2 Prod.snd hc' (hXDist 2 Prod.fst hc h1))

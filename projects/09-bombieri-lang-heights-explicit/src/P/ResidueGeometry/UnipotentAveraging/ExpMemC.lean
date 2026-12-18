@@ -52,7 +52,7 @@ theorem stepEqTop_7 (s : K) : ((expMemC hM hc U).fiber (s, 1)).step 0 = ⊤ := b
   have dEqAdd : D₀.sumR = 0 := Finset.sum_const_zero
   rw [dEqAdd, Nat.cast_zero, neg_zero] at top
   rw [eq_top_iff, ← top]
-  refine BinaryForms.SaturatedFamily.iSupMonoSubmoduleSystemLe (BinaryForms.stepBoundInProof_12 D₀ (dataInProof_2 c hc U) rfl (fun v a => ?_) 0) _
+  refine BinaryForms.SaturatedFamily.fiber_mono (BinaryForms.stepBoundInProof_12 D₀ (dataInProof_2 c hc U) rfl (fun v a => ?_) 0) _
   change (0 : M.F).step a ≤ (L2Filtration.ofLatticeElement (U v)).step a
   rw [L2Filtration.stepEqBot, L2Filtration.stepEqBot_2]
   split_ifs <;> simp

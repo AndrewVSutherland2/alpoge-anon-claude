@@ -58,17 +58,17 @@ def MatrixPosDefCondition_5 : Prop := ∀ (p r : Type) [Fintype p] [DecidableEq 
 def submoduleMatrix_9 : Prop := ∀ (p r : Type) [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r]
   (H K : ℂ → Matrix p p ℝ) (B : Matrix p r ℝ) (u0 : ℂ), AnalyticOnNhdMatrixCondition ℝ H {u0} → AnalyticOnNhdMatrixCondition ℝ K {u0} →
     (∀ᶠ u in 𝓝 u0, (H u).PosDef ∧ ∀ w : ℂ, matrixInProof_35 ℝ H u w = H u * matrixInProof_35 ℝ K u (I * w)) →
-    Function.Injective B.mulVec → 0 ≤ relativeInequalityAtDet (fun u => logDet_2 (H u) B) u0 ∧
-    (relativeInequalityAtDet (fun u => logDet_2 (H u) B) u0 = 0 → ∃ C : Matrix r r ℝ, matrixInProof_35 ℝ K u0 1 * B = B * C)
+    Function.Injective B.mulVec → 0 ≤ laplacian (fun u => logDet_2 (H u) B) u0 ∧
+    (laplacian (fun u => logDet_2 (H u) B) u0 = 0 → ∃ C : Matrix r r ℝ, matrixInProof_35 ℝ K u0 1 * B = B * C)
 def submoduleMatrix_31 : Prop := U1Impl → U2Impl → MatrixPosDefCondition_5 → submoduleMatrix_9
-def NormedAddCommGroupNormedSpace_5 : Prop := (∀ (f : ℂ → ℝ) (u : ℂ), AnalyticAt ℝ f u → IsLocalMax f u → relativeInequalityAtDet f u ≤ 0) ∧
+def NormedAddCommGroupNormedSpace_5 : Prop := (∀ (f : ℂ → ℝ) (u : ℂ), AnalyticAt ℝ f u → IsLocalMax f u → laplacian f u ≤ 0) ∧
   (∀ (f f' : ℂ → ℝ) (c : ℝ) (u : ℂ), AnalyticAt ℝ f u → AnalyticAt ℝ f' u →
-    relativeInequalityAtDet (fun z => f z + c * f' z) u = relativeInequalityAtDet f u + c * relativeInequalityAtDet f' u) ∧
-  ∀ a u : ℂ, u ≠ a → AnalyticAt ℝ (fun t => Real.log ‖t - a‖) u ∧ relativeInequalityAtDet (fun t => Real.log ‖t - a‖) u = 0 ∧
-    AnalyticAt ℝ (fun t => (‖t - a‖ ^ 2)⁻¹) u ∧ 0 < relativeInequalityAtDet (fun t => (‖t - a‖ ^ 2)⁻¹) u
+    laplacian (fun z => f z + c * f' z) u = laplacian f u + c * laplacian f' u) ∧
+  ∀ a u : ℂ, u ≠ a → AnalyticAt ℝ (fun t => Real.log ‖t - a‖) u ∧ laplacian (fun t => Real.log ‖t - a‖) u = 0 ∧
+    AnalyticAt ℝ (fun t => (‖t - a‖ ^ 2)⁻¹) u ∧ 0 < laplacian (fun t => (‖t - a‖ ^ 2)⁻¹) u
 def ModelClosedConditionCondition_2 : Prop := ∀ (S : Finset ℂ) (ψ : ℂ → ℝ),
   (∀ t0, t0 ∉ S → ∃ r > 0, ∃ 𝓕 : Set (ℂ → ℝ), 𝓕.Finite ∧
-    (∀ f ∈ 𝓕, ∀ t ∈ ball t0 r, AnalyticAt ℝ f t ∧ 0 ≤ relativeInequalityAtDet f t ∧ f t ≤ ψ t) ∧
+    (∀ f ∈ 𝓕, ∀ t ∈ ball t0 r, AnalyticAt ℝ f t ∧ 0 ≤ laplacian f t ∧ f t ≤ ψ t) ∧
     ∀ t ∈ ball t0 r, ∃ f ∈ 𝓕, f t = ψ t) →
   (∀ a ∈ S, ∀ ε > 0, ∀ᶠ t in 𝓝[≠] a, ψ t ≤ ε * -Real.log ‖t - a‖) →
   (∀ ε > 0, ∀ᶠ t in Bornology.cobounded ℂ, ψ t ≤ ε * Real.log ‖t‖) →

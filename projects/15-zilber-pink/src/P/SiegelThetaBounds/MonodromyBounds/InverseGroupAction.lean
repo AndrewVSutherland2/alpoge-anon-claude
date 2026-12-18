@@ -35,7 +35,7 @@ theorem spanInsertIdentity_2 (γ δ : D.subMembership 3) (a b : MatrixMvPolynomi
   rw [mulIdentity_55, mulIdentity_55, arithmeticActionEqSpanInsert lv, arithmeticActionEqSpanInsert lv, inv_inv, inv_inv, spanInsertIdentity, spanInsertIdentity]
   linear_combination (norm := noncomm_ring) auxTerm γ * ad D.L ℝ a * spanInsert γ.1.1 * spanInsert y * spanInsert δ⁻¹.1.1 -
     spanInsert γ.1.1 * spanInsert y * spanInsert δ⁻¹.1.1 * ad D.L ℝ b * auxTerm δ
-theorem proveClosedDistanceConstraints_2 (F : FamImpl ρ 𝒯) {i j Λ} (h : IsAlgebraicInlIdentityCondition (ρ j) (ρ i) Λ) {τ} (m : τ ∈ 𝒯) {y} (hy : y ∈ Λ) (e : Dd (τ j) (τ i) (spanInsert y) ∈ submoduleInProof_67 Λ)
+theorem conj_mem_of_mem_span (F : FamImpl ρ 𝒯) {i j Λ} (h : IsAlgebraicInlIdentityCondition (ρ j) (ρ i) Λ) {τ} (m : τ ∈ 𝒯) {y} (hy : y ∈ Λ) (e : Dd (τ j) (τ i) (spanInsert y) ∈ submoduleInProof_67 Λ)
     (γ : G) : Dd (τ j) (τ i) (spanInsert ((ρ j γ).1.1 * y * (ρ i γ)⁻¹.1.1)) ∈ submoduleInProof_67 Λ := by
   have k := add_mem (F.key i j Λ h _ ((F.mem τ m).2 γ⁻¹) τ m _ (spanInsertMemSubmodule hy)) e
   rw [subIdentity_12, map_inv, map_inv] at k
@@ -132,7 +132,7 @@ theorem genMulMembership : CanonicalHeightsCoreCondition := fun lv eq un aevalEq
   refine ⟨c, fun G _ ρ 𝒯 A B F gen hB s hs U N v hn hp hN sh => ⟨fun hSubmoduleEqSubmoduleMatrix ⟨b, hb⟩ ne => ?_, fun T hT h1 => ?_⟩⟩
   · have st := mulMembership_9 (ρ := ρ) gen
     have constantCoeffEqAdd : Stab (Dd b b) (submonoidClosureMonoidHom ρ A) := uMembership_2 _ _ (submonoidClosureInductionLeftMem
-      (by rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, sub_self]; exact zero_mem _) fun j a y hy ih => proveClosedDistanceConstraints_2 lv F (st j) hb hy ih a)
+      (by rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, sub_self]; exact zero_mem _) fun j a y hy ih => conj_mem_of_mem_span lv F (st j) hb hy ih a)
     refine (rr _ _ _ (aevalIdentity_36 ρ A) 1 B U _ N v hB (xLePow matrixInProof_122 (by linarith)) (by rintro _ ⟨_ | _, a, h, rfl⟩; exacts [sh a h, hSubmoduleEqSubmoduleMatrix a h])
       (by rintro _ ⟨j, a, h, rfl⟩; exact sh a h) hn hp hN fun y hy => subIdentity_12 _ _ b b y ▸
         add_mem (F.key false false _ (st false) s hs _ hb y hy) (constantCoeffEqAdd y hy)).imp

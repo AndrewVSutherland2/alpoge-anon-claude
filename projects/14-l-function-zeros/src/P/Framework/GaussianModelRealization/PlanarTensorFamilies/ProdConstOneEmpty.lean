@@ -1,7 +1,7 @@
 module
 
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ProductSubmodulesComapSubmodule
-public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.ComapSubmodule2
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.DetEqFromColsMul
+public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.FamilyTimesSingleTensor
 
 @[expose] public section
 
@@ -75,8 +75,8 @@ variable (a : ι → mvPolynomialMatrix A) (c : ι → M) (Y : M → kroneckerMa
 def comapIdentity_2 : mvPolynomialMatrix (ι × A) := ((detEqFromCols fun i => (a i).up (Y (c i)).finsuppStrictBound).mul (hidImpl Y)).comap fun ω => (ω, c
     ω.1)
 
-theorem comapSubmoduleGt_3 (hc : ∀ i j, (Y (c j)).V → c j = c i → j = i) :
-    (detEqFromCols fun i => comapSubmodule_3 (a i) (Y (c i))).Loc (comapIdentity_2 a c Y) := by
+theorem detEqFromCols_mulConst_loc (hc : ∀ i j, (Y (c j)).V → c j = c i → j = i) :
+    (detEqFromCols fun i => mulConst (a i) (Y (c i))).Loc (comapIdentity_2 a c Y) := by
   refine locInProof_27 (e := comapIdentity_2 a c Y)
     (fun i y => Sum.rec (supIdentity a i fun l => y (.inl l)) (supIdentity_18 Y (c i) fun v => y (.inr v))) (fun ω
         x => ?_)
@@ -86,7 +86,7 @@ theorem comapSubmoduleGt_3 (hc : ∀ i j, (Y (c j)).V → c j = c i → j = i) :
     fun i y => (iffSupIdentity _).2 ⟨rfl, ?_, ?_⟩
   · refine (congrArg₂ (· * ·) (supIdentityIdentity_2 a ω fun l => x (.inl l)) (aevalIdentityIdentity_62 Y (c ω.1) fun l => x (.inr
       l))).trans
-      ((inlEqSum (X := (comapSubmodule_3 (a ω.1) (Y (c ω.1))).X) _ _).symm.trans (sum_congr rfl fun y _ =>
+      ((inlEqSum (X := (mulConst (a ω.1) (Y (c ω.1))).X) _ _).symm.trans (sum_congr rfl fun y _ =>
           ?_))
     refine (mul_mul_mul_comm ..).trans (congrArg (· * _) ((aevalIdentityIdentity_4 ..).symm.trans (congrArg aevalIdentity_3
         (propext ?_))))
@@ -96,7 +96,7 @@ theorem comapSubmoduleGt_3 (hc : ∀ i j, (Y (c j)).V → c j = c i → j = i) :
   · refine Eq.ge ((inlIdentity_4 (detEqFromCols fun i => (a i).up (Y (c i)).finsuppStrictBound) (hidImpl Y) _).trans ?_)
     refine (congrArg (· + _) (addIdentity_224 a (fun i => (Y (c i)).finsuppStrictBound) (supIdentity a i fun l => y (.inl
         l)))).trans ?_
-    exact (add_assoc ..).trans ((congrArg₂ (· + ·) (supIdentityIdentity_3 _) (supIdentityIdentity_17 ..)).trans (comapSubmoduleEqInl
+    exact (add_assoc ..).trans ((congrArg₂ (· + ·) (supIdentityIdentity_3 _) (supIdentityIdentity_17 ..)).trans (supportLeUniv_mulConst
         ..).symm)
   · rintro (_ | ⟨i, l | v⟩) x x' h
     exacts [h (.inl none) rfl, h (.inl (some ⟨i, l⟩)) rfl, h (.inr ⟨c i, v⟩) rfl]
@@ -109,7 +109,7 @@ variable [Fintype A] [Fintype B]
 
 theorem comapIdentityZXCondition (t : mvPolynomialMatrix B) (k : B → ι × A → ℚ) :
     (integralIdentityIdentity_2 s t (comapIdentity_2 a c Y) k).ZXCondition ((integralIdentityIdentity_2 s t (detEqFromCols a) k).recInl_2 (.inr none) c Y) := by
-  refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule
+  refine kroneckerMapTraceEnd.ZXCondition.of_pullback
     (fun | .inl (.inl l) => .inl l | .inl (.inr l) => .inr (.inl l) | .inr p => .inr (.inr p)) ?_
     (fun _ _ => 1) (fun | .inl (.inl _) => id | .inl (.inr _) => id | .inr _ => id) (fun z => ?_)
         fun z _ => ?_
@@ -128,22 +128,22 @@ theorem comapIdentityZXCondition (t : mvPolynomialMatrix B) (k : B → ι × A �
     exact (congrArg (· + _) (addIdentity_224 a (fun i => (Y (c i)).finsuppStrictBound) _)).trans
       ((add_assoc ..).trans (congrArg _ (congrArg _ (add_zero _))))
 
-theorem comapSubmoduleLeZMod [Nonempty M] (t : mvPolynomialMatrix B) (k : B → ι × A → ℚ) (hc : ∀ i j, (Y (c j)).V → c j
+theorem ex_mul_le_ex_up_val [Nonempty M] (t : mvPolynomialMatrix B) (k : B → ι × A → ℚ) (hc : ∀ i j, (Y (c j)).V → c j
     = c i → j = i)
     (hY : ∀ m, (Y m).T ≠ 0) (hR : 0 ≤ R) (hq : ∀ m v, ‖(Y m).y v‖ ≤ R) (hG : 0 < G) :
-    (integralIdentityIdentity_2 s t (detEqFromCols fun i => comapSubmodule_3 (a i) (Y (c i))) k).ex F G ≤
+    (integralIdentityIdentity_2 s t (detEqFromCols fun i => mulConst (a i) (Y (c i))) k).ex F G ≤
       (integralIdentityIdentity_2 s t (detEqFromCols fun i => (a i).up ((Y (c i)).zMod_7 F)) k).ex F G *
         Real.exp (Real.pi * R * Real.log (Fintype.card M) / G) := by
   have argumentInProof_27 : ((integralIdentityIdentity_2 s t (detEqFromCols a) k).recInProof_3 (.inr none) fun x => (Y (c x)).zMod_7 F).ZXCondition
       (integralIdentityIdentity_2 s t (detEqFromCols fun i => (a i).up ((Y (c i)).zMod_7 F)) k) := by
-    refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule id (fun _ => rfl) (fun _ _ => 1) (fun _ => id) (fun z => ?_) fun z _ =>
+    refine kroneckerMapTraceEnd.ZXCondition.of_pullback id (fun _ => rfl) (fun _ _ => 1) (fun _ => id) (fun z => ?_) fun z _ =>
         ?_
     · rw [prod_const_one, one_mul]
       rfl
     · refine ((IteNeRightIffFlatTheory.addIdentity_138 ..).trans ((congrArg (· + _) (inlIdentity_5 ..)).trans
         ((add_assoc ..).trans ?_))).le
       exact Eq.symm ((inlIdentity_5 ..).trans (congrArg _ (addIdentity_224 a (fun i => (Y (c i)).zMod_7 F) _)))
-  have step := (shiftUncurry (s := s) (Loc.reflImpl t) (comapSubmoduleGt_3 a c Y hc) k).evalDistinct.trans (comapIdentityZXCondition a
+  have step := (shiftUncurry (s := s) (Loc.reflImpl t) (detEqFromCols_mulConst_loc a c Y hc) k).evalDistinct.trans (comapIdentityZXCondition a
       c Y t k)
   have isOpenMemTarget := zModBound_30 F (integralIdentityIdentity_2 s t (detEqFromCols a) k) (.inr none) c Y hY hR
     (fun m v => (dist_zero_right _).trans_le (hq m v)) hG
@@ -152,21 +152,21 @@ theorem comapSubmoduleLeZMod [Nonempty M] (t : mvPolynomialMatrix B) (k : B → 
 
 private def ackMembership : kroneckerMapTraceEnd := { kroneckerMapTraceEnd.mvPolynomialIdentity Unit (Empty.elim : Empty → EuclideanPlane) with T := fun _ => 1 }
 
-private theorem zXConditionComapSubmodule (e : mvPolynomialMatrix A) : e.ZXCondition (comapSubmodule_3 e ackMembership) := by
-  refine ZXCondition.locComapSubmodule (Sum.elim id Empty.elim) (Sum.rec (fun _ => rfl) fun v => v.elim)
+private theorem zXCondition_mul_unit (e : mvPolynomialMatrix A) : e.ZXCondition (mulConst e ackMembership) := by
+  refine ZXCondition.of_pullback (Sum.elim id Empty.elim) (Sum.rec (fun _ => rfl) fun v => v.elim)
     (fun l => Or.inr ⟨.inl l, rfl⟩) (fun _ _ => 1) (Sum.rec (fun _ => id) fun v => v.elim) (fun ω z
         => ?_)
     fun ω z _ => ?_
   · rw [prod_const_one, one_mul]
     exact (mul_one _).symm
-  · exact Eq.ge ((comapSubmoduleEqInl ..).trans ((congrArg _ ((add_zero _).trans sum_const_zero)).trans
+  · exact Eq.ge ((supportLeUniv_mulConst ..).trans ((congrArg _ ((add_zero _).trans sum_const_zero)).trans
       (add_zero _)))
 
 omit [Fintype A] in
 private theorem addIdentity_22 (e : mvPolynomialMatrix A) (c c' : ℝ) : (e.up c).up c' = e.up (c + c') :=
   congrArg (fun w => { e with finsuppStrictBound := w }) (add_assoc ..)
 
-theorem adjoinIdentityBound_5 {r r' : mvPolynomialMatrix A} {Y : kroneckerMapTraceEnd} (h : r'.ZXCondition (comapSubmodule_3 r Y)) (hY : Y.T ≠ 0) (hR : 0
+theorem adjoinIdentityBound_5 {r r' : mvPolynomialMatrix A} {Y : kroneckerMapTraceEnd} (h : r'.ZXCondition (mulConst r Y)) (hY : Y.T ≠ 0) (hR : 0
     ≤ R)
     (hq : ∀ v, ‖Y.y v‖ ≤ R) (hG : 0 < G) (w : ℝ) (b : κ → mvPolynomialMatrix A) (a : ι → mvPolynomialMatrix A) (m : Matrix
         (Option κ) ι ℚ) :
@@ -175,7 +175,7 @@ theorem adjoinIdentityBound_5 {r r' : mvPolynomialMatrix A} {Y : kroneckerMapTra
           Real.log 2 / G) := by
   have h1 : ackMembership.T ≠ 0 := Function.ne_iff.2 ⟨fun _ => (), one_ne_zero⟩
   have h2 : ackMembership.zMod_7 F = 0 := IteNeRightIffFlatTheory.subsingletonElimEq F ⟨Empty.elim⟩ h1
-  have key := comapSubmoduleLeZMod F (s := -s) (fun o : Option κ => o.elim (r.up w) b) Option.isSome
+  have key := ex_mul_le_ex_up_val F (s := -s) (fun o : Option κ => o.elim (r.up w) b) Option.isSome
     (fun μ => cond μ ackMembership Y) (detEqFromCols a) (fun α β => aevalIdentity_3 (β.2 = α.2) * m β.1 α.1)
     (by rintro (_ | i) (_ | j) v hvImpl; exacts [rfl, v.elim, absurd hvImpl Bool.false_ne_true, v.elim])
     (by rintro (_ | _); exacts [hY, h1]) hR (by rintro (_ | _) v; exacts [hq v, v.elim]) hG
@@ -187,7 +187,7 @@ theorem adjoinIdentityBound_5 {r r' : mvPolynomialMatrix A} {Y : kroneckerMapTra
         _).le)))
     (Real.exp_pos _).le
   · rintro (_ | k)
-    exacts [comapSubmoduleIdentity_42 r Y w ▸ h.up le_rfl, zXConditionComapSubmodule _]
+    exacts [up_mulConst r Y w ▸ h.up le_rfl, zXCondition_mul_unit _]
   · rintro (_ | k)
     · exact addIdentity_22 r w _ ▸ ZXCondition.reflImpl _
     · simpa [mvPolynomialMatrix.up, h2] using ZXCondition.reflImpl (b k)

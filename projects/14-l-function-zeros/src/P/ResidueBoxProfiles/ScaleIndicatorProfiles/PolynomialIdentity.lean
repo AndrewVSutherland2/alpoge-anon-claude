@@ -143,7 +143,7 @@ private theorem valuePos_266 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {
   have hη := hN.hValuePos_2
   have hβ := hN.hLe_12
   have filterInProof_54 := hN.hValuePos
-  unfold artinLSeriesCutOutInWeight_3 at h1 h2
+  unfold centerScale at h1 h2
   unfold measureUnitAddTorus at h2
   have e1 : 0 < (k : ℝ) * η := by
     by_contra hc
@@ -289,19 +289,19 @@ private theorem jLtExp (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {lo : �
   exact ⟨lt_of_le_of_lt hScIdentity_5 hw1, hIooIdentity μ hw⟩
 
 theorem polynomialIdentity_73 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {p n : ℕ} [Fact p.Prime] {lo : ℝ} (hlo : 2 ≤ lo)
-    (hp : 3 * artinLSeriesCutOutInWeight_3 h ≤ p * lo) (hrn : r ≤ n) (hScIdentity_5 : lo ≤ h * Real.exp (k₀ * η))
+    (hp : 3 * centerScale h ≤ p * lo) (hrn : r ≤ n) (hScIdentity_5 : lo ≤ h * Real.exp (k₀ * η))
     (hIooIdentity : ∀ μ ∈ expLog_3 h η k₀, μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange p) (i : ℕ) :
-    ∃ L : PolynomialAPosMeasurableCondition p n, (L.a : ℝ) = artinLSeriesCutOutInWeight_3 h ∧ L.lo = lo ∧ L.polynomialInProof_4 = r ∧
+    ∃ L : PolynomialAPosMeasurableCondition p n, (L.a : ℝ) = centerScale h ∧ L.lo = lo ∧ L.polynomialInProof_4 = r ∧
       L.b = (matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η ∧
       L.c = (countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η ∧
       MeasurableSetPolynomialCondition L (expLog_3 h η k₀) ∧ ∀ j μ, (L.c j μ : ℝ) ≤ 2 * r := by
   have hh := hN.h_pos
   have hη := hN.hValuePos_2
   have hr : 0 < r := hN.hOneLeR
-  have ha0 : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have hac : (((artinLSeriesCutOutInWeight_3 h).toNNReal : ℝ≥0) : ℝ) = artinLSeriesCutOutInWeight_3 h := Real.coe_toNNReal _ ha0.le
+  have ha0 : 0 < centerScale h := by unfold centerScale; positivity
+  have hac : (((centerScale h).toNNReal : ℝ≥0) : ℝ) = centerScale h := Real.coe_toNNReal _ ha0.le
   refine ⟨{
-      a := (artinLSeriesCutOutInWeight_3 h).toNNReal
+      a := (centerScale h).toNNReal
       lo := lo
       polynomialInProof_4 := r
       b := (matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η
@@ -323,8 +323,8 @@ theorem polynomialIdentity_73 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) 
         · simp }, hac, rfl, rfl, rfl, rfl, ⟨measurableSet_Ioc, ?_⟩, ?_⟩
   · intro j μ hμ
     dsimp only at hμ ⊢
-    simp only [artinLSeries_5, Set.mem_ofPred_eq, not_le, hac] at hμ
-    unfold artinLSeriesCutOutInWeight_3 at hμ
+    simp only [tailSet, Set.mem_ofPred_eq, not_le, hac] at hμ
+    unfold centerScale at hμ
     rcases le_or_gt μ 0 with hμ0 | hμ0
     · rw [ofApplyEqBot _ hμ0]
       have hLe_49 : μ ∉ expLog_3 h η k₀ := fun hw => by
@@ -335,7 +335,7 @@ theorem polynomialIdentity_73 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) 
       obtain ⟨t1, t2⟩ := expStrictBound_7 hh hη hμ0
       have hnI : ¬ ExpCondition_10 h η β (⌈Real.log (μ / h) / η⌉ - 1) := fun hI => by
         have hI1 := hI.1
-        unfold artinLSeriesCutOutInWeight_3 at hI1
+        unfold centerScale at hI1
         nlinarith [hN.hLe_12]
       have hiff := iffUnfoldMemOfPredEq (k₀ := k₀) hh hη t1 t2
       unfold matrixInProof_86

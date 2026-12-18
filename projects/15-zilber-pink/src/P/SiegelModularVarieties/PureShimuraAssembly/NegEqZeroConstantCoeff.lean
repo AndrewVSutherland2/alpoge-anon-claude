@@ -43,17 +43,17 @@ theorem coeffEqZero_24 {σ : Type} [Fintype σ] {k : ℕ} {f : MvPowerSeries σ 
 end
 
 variable (s : submoduleInProof_7) {d : ℕ}
-def submoduleInProof_49 (W : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition d ℂ)) (a : MatrixMvPolynomialCondition s.s.N ℂ) (c : Fin d → SubmoduleSystemMatrixCondition d ℂ) : Prop := ∀ i, s.H.wt i ⬝ᵥ s.μ = -1 →
+def submoduleInProof_49 (W : MatrixMvPolynomialCondition s.s.N (FinMvPowerSeries d ℂ)) (a : MatrixMvPolynomialCondition s.s.N ℂ) (c : Fin d → FinMvPowerSeries d ℂ) : Prop := ∀ i, s.H.wt i ⬝ᵥ s.μ = -1 →
   (ex s.H (-W) *ᵥ (C ∘ a)) i - ∑ j, c j * pderivEqTotalDegree j (W i) ∈ idealMvPowerSeries_5 (Fin d) ℂ ^ 3
 theorem algebraMapSubalgebra : TwoFamGenSymData s.H s.μ ℂ := (isUnitAbsLe s).map (algebraMap ℚ ℂ)
-variable {s} {Λ : ChevalleyGroups.LtImpl s.l} {q : FlipCondition s.s.N ℂ} {W Z : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition d ℂ)} {a b : MatrixMvPolynomialCondition s.s.N ℂ} {c : Fin d → SubmoduleSystemMatrixCondition d ℂ}
+variable {s} {Λ : ChevalleyGroups.LtImpl s.l} {q : FlipCondition s.s.N ℂ} {W Z : MatrixMvPolynomialCondition s.s.N (FinMvPowerSeries d ℂ)} {a b : MatrixMvPolynomialCondition s.s.N ℂ} {c : Fin d → FinMvPowerSeries d ℂ}
 theorem insertGtMul {A B : Type} [CommRing A] [CommRing B] {u : MatrixMvPolynomialCondition s.s.N A} {v : MatrixMvPolynomialCondition s.s.N B} (h : SubmoduleCondition s.H s.μ Λ u)
     (e : ∀ i, u i = 0 → v i = 0) : SubmoduleCondition s.H s.μ Λ v := fun i z => h i (mt (e i) z)
 theorem submoduleCondition_28 {A : Type} [CommRing A] {u : MatrixMvPolynomialCondition s.s.N A} (h : SubmoduleCondition s.H s.μ Λ u) : SubmoduleCondition s.H s.μ ⊤ u := fun i z => ⟨(h i z).1, trivial⟩
 
 theorem submoduleIff_61 (hq : Lie.IsUnitCondition s.H.L q) (hW : SubmoduleCondition s.H s.μ ⊤ W) (hZImpl : SubmoduleCondition s.H s.μ ⊤ Z)
     (f : AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ (ex s.H (-Z) * q.map C * ex s.H W)) : submoduleInProof_49 s W a c ↔ submoduleInProof_49 s Z (q *ᵥ a) c := by
-  have G : TwoFamGenSymData s.H s.μ (SubmoduleSystemMatrixCondition d ℂ) := (algebraMapSubalgebra s).map C
+  have G : TwoFamGenSymData s.H s.μ (FinMvPowerSeries d ℂ) := (algebraMapSubalgebra s).map C
   have hInlEqBy_3 : SubmoduleCondition s.H s.μ ⊤ (-Z) := insertGtMul hZImpl fun i => neg_eq_zero.2
   have nW : SubmoduleCondition s.H s.μ ⊤ (-W) := insertGtMul hW fun i => neg_eq_zero.2
   obtain ⟨k, hk⟩ : ∃ k, k = ex s.H (-Z) * q.map C * ex s.H W := ⟨_, rfl⟩
@@ -70,7 +70,7 @@ theorem submoduleIff_61 (hq : Lie.IsUnitCondition s.H.L q) (hW : SubmoduleCondit
     refine eq_of_add_neg_eq_zero ((congrArg _ (map_neg (pderivEqTotalDegree j) (Z i)).symm).trans (by_contra fun z => ?_))
     have : 0 ≤ s.H.wt i ⬝ᵥ s.μ := this z
     omega
-  have h2 : ∀ {g : FlipCondition _ (SubmoduleSystemMatrixCondition d ℂ)} {v}, AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ g → (∀ i, s.H.wt i ⬝ᵥ s.μ = -1 → v i ∈ idealMvPowerSeries_5 (Fin d) ℂ ^ 3) →
+  have h2 : ∀ {g : FlipCondition _ (FinMvPowerSeries d ℂ)} {v}, AddSubgroupMonoEqZeroOfNegEqZeroOf s.H s.μ g → (∀ i, s.H.wt i ⬝ᵥ s.μ = -1 → v i ∈ idealMvPowerSeries_5 (Fin d) ℂ ^ 3) →
       ∀ i, s.H.wt i ⬝ᵥ s.μ = -1 → (g *ᵥ v) i ∈ idealMvPowerSeries_5 (Fin d) ℂ ^ 3 := fun f h i w => subsemiringDepMemOfEqOfMemMem _ _ fun j z => h j (by
     have := not_lt.1 (mt (f i j) z)
     have := abs_le.1 (G.w j)
@@ -92,7 +92,7 @@ variable (hd : matrixIdentity_10 s Λ = d) (hZImpl : SubmoduleCondition s.H s.μ
   (inj : Function.Injective (of fun a k => coeff (Finsupp.single k 1) (Z a)).mulVec)
 include hd hZImpl inj
 
-theorem aevalEqSpan {v : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition d ℂ)} (h : SubmoduleCondition s.H s.μ Λ v) : ∃ c : Fin d → SubmoduleSystemMatrixCondition d ℂ, ∀ i, v i = ∑ j, c j * pderivEqTotalDegree j (Z i) := by
+theorem aevalEqSpan {v : MatrixMvPolynomialCondition s.s.N (FinMvPowerSeries d ℂ)} (h : SubmoduleCondition s.H s.μ Λ v) : ∃ c : Fin d → FinMvPowerSeries d ℂ, ∀ i, v i = ∑ j, c j * pderivEqTotalDegree j (Z i) := by
   have e := (Finite.equivFinOfCardEq hd).symm
   have sj : ∀ i, s.H.wt i ⬝ᵥ s.μ = -1 ∧ s.H.wt i ∈ Λ → ∃ a, (e a).1 = i := fun i w =>
     (e.surjective ⟨i, w⟩).imp fun _ => congrArg Subtype.val
@@ -117,8 +117,8 @@ theorem aevalEqSpan {v : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatri
 
 theorem evalEqZero_6 (SubalgebraAddBoundMatrixIdentityData : ∀ i, constantCoeff (Z i) = 0) {i} (h : (ex s.H (-Z) *ᵥ (C ∘ b)) i ∈ idealMvPowerSeries_5 (Fin d) ℂ ^ 3) {Y : MatrixMvPolynomialCondition s.s.N ℂ}
     (hY : SubmoduleCondition s.H s.μ Λ Y) : (ex s.H Y *ᵥ b) i = 0 := by
-  have G : TwoFamGenSymData s.H s.μ (SubmoduleSystemMatrixCondition d ℂ) := (algebraMapSubalgebra s).map C
-  have naturalInProof_2 : SubmoduleCondition s.H s.μ Λ (C ∘ Y : MatrixMvPolynomialCondition _ (SubmoduleSystemMatrixCondition d ℂ)) := insertGtMul hY fun i e => (congrArg C e).trans (map_zero _)
+  have G : TwoFamGenSymData s.H s.μ (FinMvPowerSeries d ℂ) := (algebraMapSubalgebra s).map C
+  have naturalInProof_2 : SubmoduleCondition s.H s.μ Λ (C ∘ Y : MatrixMvPolynomialCondition _ (FinMvPowerSeries d ℂ)) := insertGtMul hY fun i e => (congrArg C e).trans (map_zero _)
   obtain ⟨c, hc⟩ := aevalEqSpan hd hZImpl inj (v := -(C ∘ Y)) (insertGtMul naturalInProof_2 fun i => neg_eq_zero.2)
   obtain ⟨D, hD⟩ := sumIdentity_729 c pderivEqTotalDegree
   have e : D ∘ (-Z) = C ∘ Y := funext fun i => (map_neg D _).trans (by rw [hD, ← hc]; exact neg_neg _)
@@ -174,11 +174,11 @@ variable (W) in
 def M₁ : Matrix (SubmoduleSpanCondition_3 s d) (Fin s.s.N) ℂ := of fun z a => coeff z.2.1 (ex s.H (-W) z.1.1 a)
 variable (W) in
 def M₂ : Matrix (SubmoduleSpanCondition_3 s d) (Fin d × matrixInProof_16 d) ℂ := of fun z y => coeff z.2.1 (monomial y.2.1 1 * pderivEqTotalDegree y.1 (W z.1.1))
-def evalIdentity_12 (c : Fin d × matrixInProof_16 d → ℂ) (j : Fin d) : SubmoduleSystemMatrixCondition d ℂ := ∑ ν : matrixInProof_16 d, C (c (j, ν)) * monomial ν.1 1
+def evalIdentity_12 (c : Fin d × matrixInProof_16 d → ℂ) (j : Fin d) : FinMvPowerSeries d ℂ := ∑ ν : matrixInProof_16 d, C (c (j, ν)) * monomial ν.1 1
 theorem submoduleIff_43 {c} : submoduleInProof_49 s W a (evalIdentity_12 c) ↔ M₁ W *ᵥ a = M₂ W *ᵥ c := by
   simp only [submoduleInProof_49, coeffEqZero_24, funext_iff, Prod.forall, Subtype.forall, map_sub, sub_eq_zero, M₁, M₂, evalIdentity_12, mulVec, dotProduct, of_apply,
     map_sum, Function.comp_apply, coeff_mul_C, Finset.sum_mul, mul_assoc, coeff_C_mul, Fintype.sum_prod_type, mul_comm (c _)]
-theorem existsSubmoduleEvalIdentity (c : Fin d → SubmoduleSystemMatrixCondition d ℂ) : ∃ c', ∀ (W : MatrixMvPolynomialCondition s.s.N _) a, submoduleInProof_49 s W a c → submoduleInProof_49 s W a (evalIdentity_12 c') := by
+theorem existsSubmoduleEvalIdentity (c : Fin d → FinMvPowerSeries d ℂ) : ∃ c', ∀ (W : MatrixMvPolynomialCondition s.s.N _) a, submoduleInProof_49 s W a c → submoduleInProof_49 s W a (evalIdentity_12 c') := by
   refine ⟨fun y => coeff y.2.1 (c y.1), fun W a h i w => ?_⟩
   have := add_mem (h i w) (sum_mem (t := Finset.univ) fun j _ => Ideal.mul_mem_right (pderivEqTotalDegree j (W i)) _
     (show c j - evalIdentity_12 (fun y => coeff y.2.1 (c y.1)) j ∈ _ from coeffEqZero_24.2 fun ν e => by
@@ -188,9 +188,9 @@ theorem existsSubmoduleEvalIdentity (c : Fin d → SubmoduleSystemMatrixConditio
   simpa only [sub_mul, Finset.sum_sub_distrib, sub_add_sub_cancel] using this
 
 variable (s d) in
-theorem small : ∃ c : ℕ, ∀ (X : ℝ) (W : MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition d ℂ)), 2 ≤ X → (∀ i (ν : _ →₀ ℕ), ν.degree ≤ 3 → TrdegGeneralTypeCondition X ((W i).coeff ν)) →
+theorem small : ∃ c : ℕ, ∀ (X : ℝ) (W : MatrixMvPolynomialCondition s.s.N (FinMvPowerSeries d ℂ)), 2 ≤ X → (∀ i (ν : _ →₀ ℕ), ν.degree ≤ 3 → TrdegGeneralTypeCondition X ((W i).coeff ν)) →
     (∀ i j, TrdegGeneralTypeCondition (X ^ c) (M₁ W i j)) ∧ ∀ i j, TrdegGeneralTypeCondition (X ^ c) (M₂ W i j) := by
-  let ι := {z : ℝ × MatrixMvPolynomialCondition s.s.N (SubmoduleSystemMatrixCondition d ℂ) // 2 ≤ z.1 ∧ ∀ i (ν : _ →₀ ℕ), ν.degree ≤ 3 → TrdegGeneralTypeCondition z.1 ((z.2 i).coeff ν)}
+  let ι := {z : ℝ × MatrixMvPolynomialCondition s.s.N (FinMvPowerSeries d ℂ) // 2 ≤ z.1 ∧ ∀ i (ν : _ →₀ ℕ), ν.degree ≤ 3 → TrdegGeneralTypeCondition z.1 ((z.2 i).coeff ν)}
   have hX : ∀ i : ι, 2 ≤ i.1.1 := fun i => i.2.1
   have a : transLeExpLeExpLe (subringMvPowerSeries_5 (Fin d) (subringInProof_4 hX) (3 + 1)) fun i => i.1.2 := fun a ν e =>
     ⟨1, fun i => by rw [pow_one]; exact i.2.2 a ν (Nat.le_of_lt_succ e)⟩

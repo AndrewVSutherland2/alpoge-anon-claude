@@ -63,7 +63,7 @@ def AbelianVarietyToOverCondition_3 : Prop :=
 def ArithmeticAbelianHeightsCondition_133 : Prop :=
   AbelianVarietyToOverCondition_3 → AbelianVarietyToOverCondition_9
 
-def MatrixSiegelCondition_161 : Prop :=
+def PeriodicRatioIsThetaRatio : Prop :=
   ∀ (g M : ℕ), 0 < M → 8 ∣ M → ∀ Ω : Matrix (Fin g) (Fin g) ℂ, SiegelImpl Ω →
     ∀ G H : (Fin g → ℂ) → ℂ, Differentiable ℂ G → Differentiable ℂ H → (∃ z, H z ≠ 0) →
     (∀ (m : Fin g ⊕ Fin g → ℤ) (z : Fin g → ℂ),
@@ -100,7 +100,7 @@ def ArithmeticAbelianHeightsCondition_266 : Prop :=
   AbelianVarietyToOverCondition → AbelianVarietyToOverCondition_11 → AbelianVarietyToOverCondition_13
 
 def ArithmeticAbelianHeightsCondition_363 : Prop :=
-  MatrixSiegelCondition_22 → MatrixSiegelCondition_161 → AbelianVarietyToOverCondition_13 →
+  ThetaDifferentiableOnLines → PeriodicRatioIsThetaRatio → AbelianVarietyToOverCondition_13 →
     IntermediateFieldAlgebraicClosure_8
 
 end Arithmetic.AbelianHeights

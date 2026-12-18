@@ -22,17 +22,17 @@ theorem EffectiveCaseTorsionCondition.finitePlaceIffField (T : EffectiveCaseTors
       ∀ w ∉ S, ValuationSubringAlgebraMapCondition_6 C.field C.genus w.1 := by
   refine (FinitePlace.equivHeightOneSpectrum.forall_congr fun w => imp_congr ?_ ?_).symm
   · exact not_congr (Finset.mem_map' FinitePlace.equivHeightOneSpectrum.toEmbedding).symm
-  exact (T.szpiroCount_4 F C w _ fun a => by simpa using T.valuationSubringInProof_16 F w.maximalIdeal a).symm
+  exact (T.goodReduction_iff_functionField F C w _ fun a => by simpa using T.valuationSubringInProof_16 F w.maximalIdeal a).symm
 
 theorem EffectiveCaseTorsionCondition.pNeNatDegree_2 (T : EffectiveCaseTorsionCondition) (back : LaurentSeriesOrderTheory.NumberFieldSubalgebraCondition_9) {g : ℕ} (pos : 0 < g) {A : Subalgebra F F⸨X⸩}
     (h : IsPointedCurve g A) : ∃ (C : SmoothCurve F) (x : C.Point) (j : C.field →ₐ[F] F⸨X⸩), C.genus = g ∧
       OrderLocalRingCondition x j ∧ regularOff j = A ∧ ∀ w : FinitePlace F, GoodReduction g A w.1 → ValuationSubringAlgebraMapCondition_6 C.field g w.1 := by
   obtain ⟨K, _, _, j, gen, ⟨t, ht⟩, rfl, red⟩ := back F g A pos h
-  obtain ⟨C, ⟨e⟩⟩ := T.detCastDet F K (((T.szpiroCount_5 F K).1 g).1 gen).1
+  obtain ⟨C, ⟨e⟩⟩ := T.detCastDet F K (((T.genus_iff_finrank_differentials F K).1 g).1 gen).1
   obtain ⟨up, hHEven, off⟩ := T.transport F _ K e g
-  obtain ⟨x, hx⟩ := (T.szpiroCount_3 F C).2.1 (j.comp (e : _ →ₐ[F] K)) ⟨e.symm t, by simpa using ht⟩
+  obtain ⟨x, hx⟩ := (T.points_laurentExpansions F C).2.1 (j.comp (e : _ →ₐ[F] K)) ⟨e.symm t, by simpa using ht⟩
   refine ⟨C, x, _, ?_, hx, off j, fun w hw => hHEven _ (red w hw)⟩
-  exact (((T.szpiroCount_5 F _).1 _).1 (T.functionFieldGenusAndPoints F C).2.2.1).2.symm.trans (((T.szpiroCount_5 F _).1 g).1 (up gen)).2
+  exact (((T.genus_iff_finrank_differentials F _).1 _).1 (T.functionFieldGenusAndPoints F C).2.2.1).2.symm.trans (((T.genus_iff_finrank_differentials F _).1 g).1 (up gen)).2
 
 theorem goodRed (T : EffectiveCaseTorsionCondition) (back : LaurentSeriesOrderTheory.NumberFieldSubalgebraCondition_9) {g r : ℕ} {a b B : ℝ} (pos : 0 < g)
     (h : HeightWith g r a b B) : NumberFieldFinrankCondition_49 g r a b B := by

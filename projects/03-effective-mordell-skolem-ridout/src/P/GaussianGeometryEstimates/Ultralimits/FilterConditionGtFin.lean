@@ -92,7 +92,7 @@ theorem filterConditionGtFin_3 (x z : S.X) : R.FilterCondition fun P => S.valuat
   exact div_le_div_of_nonneg_right (by linarith [hi.2.1]) (by positivity)
 
 theorem filterConditionGtFin_2 {σ : Type} [Fintype σ] {Z : σ → submoduleProjectiveVarieties} (hZImpl : ConeActMulActionDepthData.FamImpl R Z) :
-    R.FilterCondition fun P => S.valuationLePow_3.ScalarColumnImageDepCondition (.fin P) (Set.range (S.K Z)) := by
+    R.FilterCondition fun P => S.valuationLePow_3.IsClean (.fin P) (Set.range (S.K Z)) := by
   obtain ⟨T, count, dense⟩ := TopologicalSpace.exists_countable_dense (σ × Fin R.n → ℝ≥0)
   have rangeBiUnion := UltrafilterFilterAtTopUniformOnData.FilterCondition.tailGt count fun a _ => UltrafilterFilterAtTopUniformOnData.FilterCondition.tailGt count fun b _ =>
     filterConditionGtFin_3 (S.K Z a) (S.K Z b)

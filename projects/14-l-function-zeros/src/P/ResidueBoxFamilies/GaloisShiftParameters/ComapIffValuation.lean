@@ -81,17 +81,17 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
     ∀ A a aQ scInProof_10 : ℝ, 0 ≤ A → ∃ c₀ : ℝ, scInProof_10 ≤ c₀ ∧ 0 < c₀ ∧ ∀ countableAlgebraicNumbers : ℕ, ∃ c : ℕ, countableAlgebraicNumbers ≤ c ∧ ∀ B : ℝ, ∃ x₁ : ℝ, ∀ x : ℝ, x₁ ≤ x →
     ∀ η : ℝ, x ^ (-a) ≤ η → η ≤ x ^ (-(2 * A + 8)) → ∀ n : ℕ, 1 ≤ n → (n : ℝ) ≤ x ^ (0.9 : ℝ) →
     ∀ (N M : ℕ) (f : Fin N → ℤ → ℕ), 1 ≤ N → 1 ≤ M → ((N * n * M : ℕ) : ℝ) ≤ x ^ aQ →
-    (∀ t, ArtinLSeriesCondition_3 β₀ η n (f t)) →
+    (∀ t, BoundedWindowProfile β₀ η n (f t)) →
     ∀ w : PairMemDomUpperData L, w.toSubmoduleMaskElimMaskData = w₀.toSubmoduleMaskElimMaskData → ∀ (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), IndepConditionNumberFieldIsGalois w c B x sc h →
     ∀ (q : ℕ) [NeZero q], x ^ 2 ≤ Real.log q → Real.log q ≤ 2 * x ^ 2 →
-    ∃ (G m ν : ℝ) (sc' : UltrafilterTendstoAtTopRepData) (_ : NeZero (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m)),
+    ∃ (G m ν : ℝ) (sc' : UltrafilterTendstoAtTopRepData) (_ : NeZero (boxModulus q (galInProof_2 A x) (x ^ c₀) m)),
       IntermediateFieldValMaskMaskData w sc h n N M f β₀ η q (galInProof_2 A x) (x ^ c₀) G w₀ ϖ m ∧ h ^ 2 * x ^ (100 * c₀) ≤ G ∧
       (x ^ c₀) ^ 50 ≤ h ∧
       sc'.ω = sc.ω ∧ sc'.n = sc.n ∧ x ^ c₀ ≤ sc'.T ∧ sc'.e ≤ (x ^ c₀)⁻¹ ^ 14 ∧ sc'.τ ≤ rankLeMinpoly (x ^ c₀) ∧
       IndepCondition countableAlgebraicNumbers B x sc' h ∧
-      x ^ 2 ≤ Real.log (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m) ∧ Real.log (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m) ≤ x ^ 3 ∧
-      Real.log (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m) ≤ Real.log q + comapIffValuation_2 w₀ ϖ * n + Real.log x ^ 3 ∧
-      Nonempty (∀ α : Fin N × Fin n × Fin M, w.derivationInProof.AtTopMeasureCondition sc' (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m)
+      x ^ 2 ≤ Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m) ∧ Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m) ≤ x ^ 3 ∧
+      Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m) ≤ Real.log q + comapIffValuation_2 w₀ ϖ * n + Real.log x ^ 3 ∧
+      Nonempty (∀ α : Fin N × Fin n × Fin M, w.derivationInProof.AtTopMeasureCondition sc' (boxModulus q (galInProof_2 A x) (x ^ c₀) m)
         (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) h η)) ∧
       x ^ aQ ≤ (x ^ c₀) ^ 7 ∧ 0 ≤ ν ∧ ν ^ 2 ≤ 2000 * Fintype.card (L ≃ₐ[ℚ] L) * (n : ℝ) ^ 4 ∧ sc.n = ⌈x⌉₊ ∧
       ∀ P ∈ sc.ω.S, ∀ (s : ZMod ((P : ℕ) ^ sc.n))
@@ -217,14 +217,14 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
   have hm0 : 0 < m := mul_pos (pow_pos h4 _) (by positivity)
   have hPowEqCeilPos : 0 < ⌈(x ^ c₀) ^ 20⌉₊ := Nat.ceil_pos.mpr (by positivity)
   have hCeilPosIdentity_5 : 0 < ⌈m⌉₊ := Nat.ceil_pos.mpr hm0
-  haveI hNZ : NeZero (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m) :=
-    ⟨by unfold artinLSeries_42 artinLSeries_52; exact Nat.mul_ne_zero (Nat.mul_ne_zero (Nat.mul_ne_zero (NeZero.ne q)
+  haveI hNZ : NeZero (boxModulus q (galInProof_2 A x) (x ^ c₀) m) :=
+    ⟨by unfold boxModulus baseModulus; exact Nat.mul_ne_zero (Nat.mul_ne_zero (Nat.mul_ne_zero (NeZero.ne q)
       (pow_ne_zero _ hPowEqCeilPos.ne')) hCeilPosIdentity_5.ne') hCeilPosIdentity_5.ne'⟩
   have hPowIdentity_957 : (0 : ℝ) < (⌈(x ^ c₀) ^ 20⌉₊ : ℝ) := by exact_mod_cast hPowEqCeilPos
   have hScInProof_22 : (0 : ℝ) < (⌈m⌉₊ : ℝ) := by exact_mod_cast hCeilPosIdentity_5
-  have hq3 : Real.log (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m : ℝ) = Real.log q +
+  have hq3 : Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) = Real.log q +
       (2 * (galInProof_2 A x : ℝ) * Real.log (⌈(x ^ c₀) ^ 20⌉₊ : ℝ) + 2 * Real.log (⌈m⌉₊ : ℝ)) := by
-    unfold artinLSeries_42 artinLSeries_52
+    unfold boxModulus baseModulus
     push_cast
     rw [Real.log_mul (by positivity) hScInProof_22.ne', Real.log_mul (by positivity) hScInProof_22.ne',
       Real.log_mul hq0Impl.ne' (by positivity), Real.log_pow]
@@ -234,14 +234,14 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
     have := Real.log_natCast_nonneg ⌈m⌉₊
     positivity
   have hmodImpl := K.mod n hn1 hnx (Real.log q) hq2Impl
-  have hLogIdentity_202 : Real.log (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m : ℝ) ≤ x ^ 3 := by rw [hq3]; exact hmodImpl.1
-  have hGalEqBy_2 : (0 : ℝ) < (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m : ℝ) := by
+  have hLogIdentity_202 : Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) ≤ x ^ 3 := by rw [hq3]; exact hmodImpl.1
+  have hGalEqBy_2 : (0 : ℝ) < (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) := by
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne _)
-  have hLogIdentity_373 : Real.log q ≤ Real.log (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m : ℝ) := by rw [hq3]; linarith
+  have hLogIdentity_373 : Real.log q ≤ Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) := by rw [hq3]; linarith
   obtain ⟨sc', hScIdentity_4, hn', hT', heImpl, hτ', hG', hScIdentity_5, hY', hSMemQ⟩ :=
     LogbRpowAddTheory.scIdentity_8 hs.toIndepCondition hx1 hC2Nonneg
-  have topInProof_65 : ((artinLSeries_8 β₀ η : ℤ) : ℝ) ≤ sc.T := by
-    unfold artinLSeries_8
+  have topInProof_65 : ((windowSteps β₀ η : ℤ) : ℝ) ≤ sc.T := by
+    unfold windowSteps
     have hAckMembershipIdentity_3 : 1 / η ≤ x ^ a := by
       have := one_div_le_one_div_of_le (Real.rpow_pos_of_pos hx0 _) hOneBound_22
       rw [Real.rpow_neg hx0.le, one_div (x ^ a)⁻¹, inv_inv] at this; exact this
@@ -249,18 +249,18 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
     have := Int.ceil_lt_add_one (β₀ / η)
     have := K.tendstoGtElimDistinct
     linarith
-  have hYDvdQ : sc.Y ^ sc.n * (h * sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20 ≤ (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m : ℝ) := by
+  have hYDvdQ : sc.Y ^ sc.n * (h * sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20 ≤ (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) := by
     rw [← Real.log_le_log_iff (by positivity) hGalEqBy_2, Real.log_mul (by positivity) (by positivity),
       Real.log_pow, Real.log_pow, Real.log_mul listHeightLog.ne' (by positivity), Real.log_pow]
     have := K.matrixNeZero _ _ _ hLLeY hlh hLogBound_42 sc.n hAddEqNEq
     push_cast
     linarith
-  have hqe : (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m : ℝ) ≤ Real.exp sc.T := by
-    calc (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m : ℝ) = Real.exp (Real.log (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m : ℝ)) :=
+  have hqe : (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) ≤ Real.exp sc.T := by
+    calc (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) = Real.exp (Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ)) :=
           (Real.exp_log hGalEqBy_2).symm
       _ ≤ Real.exp sc.T := Real.exp_le_exp.mpr (by linarith [K.powBoundInProof_2])
   have sinInProof_4 := hJImpl (M := M) countableAlgebraicNumbers c hcJ hC2Nonneg w.derivationInProof hs.toIndepCondition hScIdentity_4 hn' hT' heImpl hτ' hG' hScIdentity_5 hY' f hβ₀ hLe_68 hValueNonneg_21
-    (hLe_52.trans K.hPowBound_65) topInProof_65 hIcoInclusion hByIdentity_120 (artinLSeries_42 q (galInProof_2 A x) (x ^ c₀) m) hYDvdQ hqe
+    (hLe_52.trans K.hPowBound_65) topInProof_65 hIcoInclusion hByIdentity_120 (boxModulus q (galInProof_2 A x) (x ^ c₀) m) hYDvdQ hqe
   have sizesInProof_7 : AddMonoidAlgebraCondition sc.ω sc.n n f β₀ h η :=
     ⟨listHeightLog, hValueNonneg_21, sc.nBound, hByIdentity_120, hIcoInclusion, hLe_68, hh1Impl, fun P hP => by
       linarith [hScInProof P hP, hLogEqLeMulOfOneLeLeft, hlo, hTleImpl, hTBound_2, mul_le_mul_of_nonneg_left hTBound_2 listHeightLog.le]⟩

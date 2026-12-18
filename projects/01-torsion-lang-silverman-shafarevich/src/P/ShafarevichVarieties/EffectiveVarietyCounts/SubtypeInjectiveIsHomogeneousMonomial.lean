@@ -51,7 +51,7 @@ theorem ackMembershipElimMap_2 : ConductorGenConditionEffectiveData → Valuatio
   refine ⟨C₀, hC, fun σ N c d q M K _ _ G sz M0 hG go => ?_⟩
   obtain ⟨e, u, p, m, he, -, hp, hm, hc⟩ := k σ
   generalize C₀ σ = C' at hc ⊢
-  have isDedekindDomainHeightOneSpectrum : ∀ j : Fin q ⊕ (Fin c → Fin q) × (Fin c → Fin N), disjointCen c d j ≤ σ * σ + σ := Sum.forall.2 ⟨fun _ => (by omega : d ≤ _),
+  have argumentInProof_181 : ∀ j : Fin q ⊕ (Fin c → Fin q) × (Fin c → Fin N), disjointCen c d j ≤ σ * σ + σ := Sum.forall.2 ⟨fun _ => (by omega : d ≤ _),
     fun _ => (Nat.mul_le_mul (by omega : c ≤ σ) (by omega : d - 1 ≤ σ)).trans le_self_add⟩
   have v6 : ∀ x ≤ e + 1, ∀ y ≤ σ, x ^ y ≤ p := fun x a y b => hp ▸ (Nat.pow_le_pow_left a _).trans (Nat.pow_le_pow_right (by omega) b)
   have hCardEqCardFin : ∀ x ≤ e, card (subringInProof_17 N x) ≤ p := fun x a => (isTranscendenceBasisEqTrdeg _ fun α h => kBound_8 ⟨α, h⟩).trans (v6 _ (by omega) _ (by rw [Fintype.card_fin]; omega))
@@ -69,7 +69,7 @@ theorem ackMembershipElimMap_2 : ConductorGenConditionEffectiveData → Valuatio
     rw [← (aevalEquivEqMinpoly _ G₀).2.2]
     have hm := hom (c := c) o (G := toAffinePoint (IsLocalRing.residue O) G₀) fun j => (IsHomogeneous.of_map (φ := G₀ j) O.subtype_injective (hG j)).map _
     replace rk := (((o.gen N O _ _).2.2.2 _ (IsLocalRing.residue O)).2.2.1 c).1 rk
-    exact yEqZero_3 _ _ fun α => (((o.gen N _ _ _).2.1 _ hm).2.2 _ (elimInProof_5 _ N (by omega) _ _ _ _ (fun j => ⟨hm j, isDedekindDomainHeightOneSpectrum j⟩) ((PolynomialMonicCondition.finrankLeMinpoly o).1 rk) e (by omega) _
+    exact yEqZero_3 _ _ fun α => (((o.gen N _ _ _).2.1 _ hm).2.2 _ (elimInProof_5 _ N (by omega) _ _ _ _ (fun j => ⟨hm j, argumentInProof_181 j⟩) ((PolynomialMonicCondition.finrankLeMinpoly o).1 rk) e (by omega) _
       (isHomogeneous_monomial _ (finsuppAntidiagIffDegree.1 α.2))) e (isHomogeneous_monomial _ (finsuppAntidiagIffDegree.1 α.2))).imp fun _ x => ⟨fun j => (x.1 j).1, x.2⟩
   obtain ⟨y, y1Impl, y2⟩ := mvPolynomialEqRange (c := C') (Sum.elim (fun a : Fin q × subringInProof_17 N d => (G a.1).coeff a.2.1) (Function.uncurry B)) (by
       have x1 := Nat.mul_le_mul (by omega : q ≤ m) ((hCardEqCardFin d (by omega)).trans (by omega : p ≤ m))
@@ -79,7 +79,7 @@ theorem ackMembershipElimMap_2 : ConductorGenConditionEffectiveData → Valuatio
   refine ⟨e, by omega, y, ⟨fun j => ⟨(hG j).totalDegree_le.trans (by omega), fun α => or_iff_not_imp_left.2 fun n =>
     y1Impl (.inl (j, ⟨α, finsuppAntidiagIffDegree.2 (by_contra fun z => n ((hG j).coeff_eq_zero z))⟩))⟩, fun l => ⟨_, fun j => ⟨(subringMonomial _).totalDegree_le.trans
       (Nat.sub_le _ _), fun γ => (idealEqFinrank _ γ).imp_right fun ⟨β, q⟩ => q ▸ y1Impl (.inr (⟨j, β⟩, _))⟩, X_pow_eq_monomial.trans (bindEqAdd _ _ (fun j => ⟨hom o hG j,
-        Nat.sub_add_cancel ((isDedekindDomainHeightOneSpectrum j).trans (by omega))⟩) e2 ⟨.single l e, finsuppAntidiagIffDegree.2 (Finsupp.degree_single _ _)⟩)⟩⟩, fun O h i => ?_⟩
+        Nat.sub_add_cancel ((argumentInProof_181 j).trans (by omega))⟩) e2 ⟨.single l e, finsuppAntidiagIffDegree.2 (Finsupp.degree_single _ _)⟩)⟩⟩, fun O h i => ?_⟩
   obtain z | ⟨a | a, z⟩ := y2 i
   · exact z ▸ O.zero_mem
   · obtain ⟨G₀, rfl, -⟩ := go O h

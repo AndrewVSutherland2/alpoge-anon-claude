@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.SubmoduleSystems.MeasuredSystems.FiniteMassSubmoduleSystemSub
-public import P.Framework.SubmoduleSystems.MeasuredSystems.UltrafilterSubmoduleSystemProduct
+public import P.Framework.SubmoduleSystems.MeasuredSystems.Ultraproduct
 import P.Framework.SubmoduleSystems.MeasuredSystems.SymPartialSups
 import P.Framework.SubmoduleSystems.MeasuredSystems.SubForallCongrGt
 
@@ -85,7 +85,7 @@ include U in
 theorem filterLeC_3 (ι : Type) [Fintype ι] : ∃ C, ∀ᶠ i in (𝒰 : Filter I), ArithmeticProofFramework.totalRank ((M i).Sub ι) ≤ C := by
   obtain ⟨C, h⟩ := U.bdd
   exact ⟨Fintype.card ι * C, h.mono fun i hi => by rw [subEqCard_3]; gcongr⟩
-def subInProof_35 (ι : Type) [Fintype ι] : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 (fun i => (M i).Sub ι) (N.Sub ι) where
+def subInProof_35 (ι : Type) [Fintype ι] : CompleteRankLattice.Ultraproduct 𝒰 (fun i => (M i).Sub ι) (N.Sub ι) where
   cls := { toFun := U.idealInclusion, map_sup' := U.idealInclusionIdentity, map_inf' := U.idealInclusionIdentity_2 }
   surj := U.surjectiveComap
   hClsEqTendstoGt := U.idealInclusionIdentity_3

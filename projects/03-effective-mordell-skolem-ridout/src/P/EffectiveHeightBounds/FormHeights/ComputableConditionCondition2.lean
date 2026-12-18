@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ComputableComputableCondition2
+public import P.EffectiveHeightBounds.FormHeights.IsNondegenerateBases
 
 @[expose] public section
 

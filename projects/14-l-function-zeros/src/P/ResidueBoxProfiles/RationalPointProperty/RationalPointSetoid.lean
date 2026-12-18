@@ -139,9 +139,9 @@ theorem rationalPointSetoid_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : 
     (y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)) {R D o mvPolynomialIdeal_2 S₁ realInProof_39 z : ℝ}
     (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (hr : FamilyOperations.ElimBoundHRData mvPolynomialIdeal_2 S₁ realInProof_39) (hy : RationalPointInProof y R D o) (hq : Real.log q ≤ z)
     (hz : 1 ≤ z)
-    (hS : 10 ^ 12 * artinLSeriesCutOutInWeight_2 β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z) * Real.log S₁) *
+    (hS : 10 ^ 12 * interpDenominator β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z) * Real.log S₁) *
       (stepCount β r + 1) ≤ S₁)
-    (hD : artinLSeriesCutOutInWeight_2 β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10) (i : Fin 3) :
+    (hD : interpDenominator β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10) (i : Fin 3) :
     RationalPointInProof (setoidInProof (β := β) (some (onePointZMod_3 i)) q' (valuationSubringInProof_9 (β := β) y))
       (10 ^ 12 * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z) * Real.log S₁) * (stepCount β r + 1))
       (mvPolynomialIdeal_2 / 10 ^ 8) (10 ^ 12 * (Real.sqrt (stepCount β r + 1) * o + realInProof_39)) := by
@@ -149,7 +149,7 @@ theorem rationalPointSetoid_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : 
   obtain ⟨y₀, hy₀, hd₀⟩ := hy X₀ hValuationIdentity_3
   have hR0Impl : 0 ≤ R := MatrixTranslateIsSymmPhaseCases.IsRat.rNonneg hy₀
   have hONonneg_2 : 0 ≤ o := dist_nonneg.trans hd₀
-  have hUnfoldIdentity_10 : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hUnfoldIdentity_10 : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
   have ha0 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
   have hS₁ := hr.hPowBound_6
@@ -179,31 +179,31 @@ theorem rationalPointSetoid_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : 
       rw [Real.sqrt_mul' _ (sq_nonneg ((stepCount β r : ℝ) + 1)), Real.sqrt_sq (by linarith)]
     rw [e, hcard]
     exact Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left (by nlinarith) (by linarith))
-  have hW : ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ (stepCount β r : ℝ) + 1 := by
-    have h1 : ∀ l ∈ (Finset.univ : Finset (Fin (stepCount β r + 1))), (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ 1 := by
+  have hW : ∑ l, (interpWeight β r l : ℝ) ≤ (stepCount β r : ℝ) + 1 := by
+    have h1 : ∀ l ∈ (Finset.univ : Finset (Fin (stepCount β r + 1))), (interpWeight β r l : ℝ) ≤ 1 := by
       intro l _
-      unfold artinLSeriesCutOutInWeight_4
+      unfold interpWeight
       rw [NNReal.coe_div, NNReal.coe_natCast, NNReal.coe_natCast]
       refine div_le_one_of_le₀ (Nat.cast_le.2 ?_) (Nat.cast_nonneg _)
-      unfold artinLSeriesCutOutInWeight_2; omega
+      unfold interpDenominator; omega
     have := Finset.sum_le_card_nsmul _ _ _ h1
     simpa [Finset.card_univ, Fintype.card_fin] using this
   have hy' : RationalPointInProof y R (max D 0) o := rationalPoint hy le_rfl (le_max_left _ _) le_rfl
   have hValueNonneg_52 : 0 ≤ max D 0 := le_max_right _ _
-  have hDD : (artinLSeriesCutOutInWeight_2 β r : ℝ) * ((stepCount β r : ℝ) + 1) ^ 2 * max D 0 ≤ mvPolynomialIdeal_2 / 10 ^ 10 := by
+  have hDD : (interpDenominator β r : ℝ) * ((stepCount β r : ℝ) + 1) ^ 2 * max D 0 ≤ mvPolynomialIdeal_2 / 10 ^ 10 := by
     rcases le_total D 0 with hD0 | hD0
     · rw [max_eq_right hD0]; simp; positivity
     · rw [max_eq_left hD0]; exact hD
   obtain ⟨c1, c2, c3Impl, ofNatCond_2, dvdRflAlg, dvdRflMk, htFinrankBound, mkHu, valuePosOneNeZero, arithmeticConstantTuple_3, hAddCommIdentity, f1, f2, f3Impl⟩ :=
-    addLePow_197 (W := ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ)) (t := Real.sqrt ((stepCount β r : ℝ) + 1)) ha0 hUnfoldIdentity_10 hr1 hR0Impl hValueNonneg_52
+    addLePow_197 (W := ∑ l, (interpWeight β r l : ℝ)) (t := Real.sqrt ((stepCount β r : ℝ) + 1)) ha0 hUnfoldIdentity_10 hr1 hR0Impl hValueNonneg_52
       hONonneg_2 (by linarith) hValueNonneg.le hδ1 hL hP0 hK hs (Real.sqrt_nonneg _) hσ (Real.sqrt_nonneg _) hS hDD hW
   have hPowEqRpowPosOfPos := mul_le_mul_of_nonneg_left (by linarith : R + realInProof_39 ≤ R + 1)
     (by linarith : (0 : ℝ) ≤ (stepCount β r : ℝ) + 1)
   have h1 := CoeUnionCoeImageTheory.rationalPointValuationSubring (β := β) hr (by linarith [c1]) (by linarith [c2]) hy'
-  have h2 := rationalPointSmul hr (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (by rw [NNReal.coe_natCast]; exact c3Impl) (by linarith [c1])
+  have h2 := rationalPointSmul hr (interpDenominator β r : ℝ≥0) (by rw [NNReal.coe_natCast]; exact c3Impl) (by linarith [c1])
     (by linarith [ofNatCond_2]) h1
   rw [NNReal.coe_natCast] at h2
-  have h2InProof_4 := rationalPoint (R' := 2 * ((artinLSeriesCutOutInWeight_2 β r : ℝ) * (R + 1 + Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z) * Real.log S₁) * ((stepCount β r : ℝ) + 1)))
+  have h2InProof_4 := rationalPoint (R' := 2 * ((interpDenominator β r : ℝ) * (R + 1 + Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z) * Real.log S₁) * ((stepCount β r : ℝ) + 1)))
     (D' := mvPolynomialIdeal_2 / 10 ^ 10 + 4 * mvPolynomialIdeal_2 / 10 ^ 12) h2 (by linarith [dvdRflAlg])
     (by linarith [dvdRflMk]) le_rfl
   have e2 : (((2 * r : ℝ≥0)) : ℝ) = 2 * (r : ℝ) := by push_cast; ring
@@ -218,16 +218,16 @@ theorem rationalPointSetoid_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : 
     rw [one_div, Real.log_inv] at h2
     linarith
   have hm := mul_le_mul_of_nonneg_left hlg
-    (by positivity : (0 : ℝ) ≤ 20 * ((artinLSeriesCutOutInWeight_2 β r : ℝ) + 1) * Real.sqrt ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * z))
+    (by positivity : (0 : ℝ) ≤ 20 * ((interpDenominator β r : ℝ) + 1) * Real.sqrt ((Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) * z))
   have h3 := ShiftedCoefficientFamilies.logLeSqrt (q := fun _ : SubringOrderExponentTestData Φ β r => q) (q' := fun _ : SubringOrderExponentTestData Φ β r => q') hr
     (some (onePointZMod_3 i)) (2 * r : ℝ≥0) (by rw [e2, ← hUnfoldIdentity_10]; exact c3Impl) hσ1 htFinrankBound hH
     (by rw [e2, ← hUnfoldIdentity_10]; linarith [mkHu, valuePosOneNeZero]) (by linarith [arithmeticConstantTuple_3]) h2InProof_4
   rw [e2, ← hUnfoldIdentity_10] at h3
-  have lamInProof_81 := rationalPoint (R' := 123 * ((artinLSeriesCutOutInWeight_2 β r : ℝ) * (R + 1 + Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z) * Real.log S₁) *
+  have lamInProof_81 := rationalPoint (R' := 123 * ((interpDenominator β r : ℝ) * (R + 1 + Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z) * Real.log S₁) *
       ((stepCount β r : ℝ) + 1)))
     (D' := mvPolynomialIdeal_2 / 10 ^ 10 + 4 * mvPolynomialIdeal_2 / 10 ^ 12 + ((stepCount β r : ℝ) + 2) * (S₁ ^ 6 * Real.log mvPolynomialIdeal_2)) h3
     (by linarith [mkHu]) (by linarith) le_rfl
-  have h4 := rationalPointSmul hr ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (by rw [NNReal.coe_inv, NNReal.coe_natCast]; exact hAddCommIdentity)
+  have h4 := rationalPointSmul hr ((interpDenominator β r : ℝ≥0)⁻¹) (by rw [NNReal.coe_inv, NNReal.coe_natCast]; exact hAddCommIdentity)
     (by linarith [valuePosOneNeZero]) (by linarith [arithmeticConstantTuple_3]) lamInProof_81
   rw [NNReal.coe_inv, NNReal.coe_natCast] at h4
   exact rationalPoint h4 (by linarith [f1]) (by linarith [f2]) (by linarith [f3Impl])
@@ -246,7 +246,7 @@ theorem rationalPointSetoid_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : 
     {h η β : ℝ} {r : ℕ} {k₀ : ℤ} {q q' : ℕ} [NeZero q] [NeZero q']
     (y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)) {R D o mvPolynomialIdeal_2 S₁ realInProof_39 z : ℝ}
     (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (hr : FamilyOperations.ElimBoundHRData mvPolynomialIdeal_2 S₁ realInProof_39) (hy : RationalPointInProof y R D o)
-    (hD : artinLSeriesCutOutInWeight_2 β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10) (i : Fin 3) :
+    (hD : interpDenominator β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10) (i : Fin 3) :
     RationalPointInProof (setoidInProof (β := β) (some (onePointZMod_3 i)) q' (valuationSubringInProof_9 (β := β) y))
       (10 ^ 12 * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z) * Real.log S₁) * (stepCount β r + 1))
       (mvPolynomialIdeal_2 / 10 ^ 8) (10 ^ 12 * (Real.sqrt (stepCount β r + 1) * o + realInProof_39)) := by
@@ -260,8 +260,8 @@ theorem rationalPointSetoid_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : 
   have hA : w.IsHomogeneousSubalgebraCondition 0 R D o := ⟨y₀, hy₀, by rw [← e0]; exact hd₀⟩
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
   have ha0 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
-  have hρ : (2 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
-    have : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hρ : (2 : ℝ) ≤ interpDenominator β r := by
+    have : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
     linarith
   have hL : 0 ≤ Real.log S₁ := Real.log_nonneg (by linarith [hr.hPowBound_6])
   have hsL : 0 ≤ Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z) * Real.log S₁ :=
@@ -274,7 +274,7 @@ theorem rationalPointSetoid_4 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Φ : 
   · rcases le_total D 0 with hD0 | hD0
     · have : (0 : ℝ) ≤ mvPolynomialIdeal_2 / 10 ^ 8 := by positivity
       linarith
-    · have h1 : (1 : ℝ) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) * ((stepCount β r : ℝ) + 1) ^ 2 := by nlinarith
+    · have h1 : (1 : ℝ) ≤ (interpDenominator β r : ℝ) * ((stepCount β r : ℝ) + 1) ^ 2 := by nlinarith
       have h2 := mul_le_mul_of_nonneg_right h1 hD0
       have h3 : mvPolynomialIdeal_2 / 10 ^ 10 ≤ mvPolynomialIdeal_2 / 10 ^ 8 := by
         apply div_le_div_of_nonneg_left hSR (by norm_num) (by norm_num)

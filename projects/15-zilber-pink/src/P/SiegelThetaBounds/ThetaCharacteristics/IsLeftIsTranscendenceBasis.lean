@@ -100,7 +100,7 @@ def SubringPrimeCondition_2 : Prop := ∀ g M, subringInProof g M → ∀ (c₀ 
   (∀ u ∈ HsInProof, τ u ∈ pNeEval g ∧ spanBound M (τ u) c₀ ≠ 0 ∧ τ (u + e) = arithmeticActionImpl R.1 (τ u) ∧ z (u + e) = z u) →
   TendstoComapCondition z s₀ → Dv l (Nᵀ * J (Fin g) ℤ + J (Fin g) ℤ * N) →
   (∀ a, ∃ (η : LtImpl g) (D k : ℕ) (q : ℚ), 0 < D ∧ TendstoComapCondition (fun u => detNeAlgebraMap l c₀ (τ u) ((4 : ℤ) • a + (2 * l : ℤ) • η)) q ∧
-    D * q = k * s₀ ∧ AevalIdentitySubmoduleSystem l N s a D k) → ∃ b : ℤ, Dv l (s • (R.1 - 1) - b • N)
+    D * q = k * s₀ ∧ SymplecticFormCongruence l N s a D k) → ∃ b : ℤ, Dv l (s • (R.1 - 1) - b • N)
 def AnalyticOnNhdSymCondition : Prop := ∀ g (y : idealMvPowerSeries_2 g → ℚ), AnalyticOnNhd ℂ (fun v : submoduleInProof_9 g => polynomialMvPolynomial (sym v) y) (SequenceOfBlowupsCondition.submoduleInProof_11 g)
 def SubringCoreConditionCondition : Prop := ∀ g M, subringInProof g M → ∀ (c₀ : toLexInProof g M) (γ : submoduleAddSubmonoid g), γ ∈ adjoinLeSubmodule g M → CoreCondition 4 γ.1 1 → CoreCondition (2 * M) γ.1 1 ∧
   ∃ k : ℕ, ∀ τ ∈ pNeEval g, spanBound M τ c₀ ≠ 0 → spanBound M (arithmeticActionImpl γ.1 τ) c₀ ≠ 0 ∧ matrixIdentity_3 M c₀ (arithmeticActionImpl γ.1 τ) = matrixIdentity_3 M c₀ τ ∧

@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth
+public import P.EffectiveHeightBounds.FormHeights.ManyTermAbcCorollarySteps
 public import P.EffectiveHeightBounds.FormHeights.Kappa40
 
 @[expose] public section
@@ -9,15 +9,15 @@ namespace Arithmetic.Roth.Subspace
 open NumberField
 
 theorem inlInrLog_3 {A : ℕ → ℕ → ℕ → ℕ} (hN : ManyTermAbcWith A) (hU : NumberFieldFinitePlaceCondition_21)
-    (h1 : NumberFieldFormHeightCondition_4) (hB : NumberFieldFormHeightCondition) (hunitInProof_7 : NumberFieldFinitePlaceCondition_8) : ComputableCondition_23 (arithmeticRoth_46 A) := by
+    (h1 : NumberFieldFormHeightCondition_4) (hB : NumberFieldFormHeightCondition) (hunitInProof_7 : NumberFieldFinitePlaceCondition_8) : ComputableCondition_23 (sUnitHeightConst A) := by
   intro n d K _ _ hd T a x hx hsum hValuationLeOne
   obtain ⟨hA0Impl, hAD⟩ := hB.1 K n a
   obtain ⟨_, _, inlInr, _⟩ := hunitInProof_7 K n 0 (fun _ => 0) T
   have hD0 : 0 ≤ Real.log |(discr K : ℝ)| := by simp only [formHeightLog] at hAD; linarith
   have hd1Impl : (1 : ℝ) ≤ Module.finrank ℚ K := by exact_mod_cast Module.finrank_pos
-  have hcast : (arithmeticRoth_46 A n d : ℝ) =
+  have hcast : (sUnitHeightConst A n d : ℝ) =
       (A n d 0 : ℝ) + ((n.choose 2 : ℝ) + 1) * (2 * n + 1) + n + 1 := by
-    simp only [arithmeticRoth_46]; push_cast; ring
+    simp only [sUnitHeightConst]; push_cast; ring
   rw [hcast]
   have hCastNonnegIdentity_46 : (0 : ℝ) ≤ A n d 0 := Nat.cast_nonneg _
   have hb0Impl : (0 : ℝ) ≤ n.choose 2 := Nat.cast_nonneg _
@@ -56,9 +56,9 @@ theorem inlInrLog_3 {A : ℕ → ℕ → ℕ → ℕ} (hN : ManyTermAbcWith A) (
     linarith
 
 theorem oneLePowExfalso {A : ℕ → ℕ → ℕ → ℕ} (hN : ManyTermAbcWith A) (hZImpl : UnivGcdCondition_7)
-    (h2 : UnivGcdCondition_6) : ComputableCondition_20 (arithmeticRoth_49 A) := by
+    (h2 : UnivGcdCondition_6) : ComputableCondition_20 (radicalBoundExponent A) := by
   intro n a hsum hgcd hValuationLeOne i
-  have hIdealMembershipEqDiscr : ∀ m : ℕ, (1 : ℝ) ≤ 2 * (primeFactorsInProof m : ℝ) → (1 : ℝ) ≤ (2 * (primeFactorsInProof m : ℝ)) ^ arithmeticRoth_49 A n :=
+  have hIdealMembershipEqDiscr : ∀ m : ℕ, (1 : ℝ) ≤ 2 * (primeFactorsInProof m : ℝ) → (1 : ℝ) ≤ (2 * (primeFactorsInProof m : ℝ)) ^ radicalBoundExponent A n :=
     fun m h => one_le_pow₀ h
   match n, a, hsum, hgcd, hValuationLeOne, i with
   | 0, a, hsum, hgcd, _, _ =>
@@ -100,11 +100,11 @@ theorem oneLePowExfalso {A : ℕ → ℕ → ℕ → ℕ} (hN : ManyTermAbcWith 
     have hLogEqLogNonneg_89 : 0 ≤ Real.log (primeFactorsInProof (∏ j, (a j).natAbs) : ℝ) := Real.log_nonneg hR
     rw [← Real.log_le_log_iff (by linarith) (by positivity), Real.log_pow,
       Real.log_mul (by norm_num) (by linarith)]
-    have hLogEqLogLeLog_28 : Real.log |(a i : ℝ)| ≤ Real.log (arithmeticRoth_4 a) := Real.log_le_log (by linarith) (hle i)
+    have hLogEqLogLeLog_28 : Real.log |(a i : ℝ)| ≤ Real.log (intSupNorm a) := Real.log_le_log (by linarith) (hle i)
     have hA0Impl : (0 : ℝ) ≤ A (m + 2) 1 0 := Nat.cast_nonneg _
-    have hcast : ((arithmeticRoth_49 A (m + 2) : ℕ) : ℝ) =
+    have hcast : ((radicalBoundExponent A (m + 2) : ℕ) : ℝ) =
         2 * (A (m + 2) 1 0 : ℝ) + (((m + 2).choose 2 : ℕ) : ℝ) + 1 := by
-      simp only [arithmeticRoth_49]; push_cast; ring
+      simp only [radicalBoundExponent]; push_cast; ring
     rw [hcast]
     have hb0Impl : (0 : ℝ) ≤ (((m + 2).choose 2 : ℕ) : ℝ) := Nat.cast_nonneg _
     push_cast at hb0Impl ⊢

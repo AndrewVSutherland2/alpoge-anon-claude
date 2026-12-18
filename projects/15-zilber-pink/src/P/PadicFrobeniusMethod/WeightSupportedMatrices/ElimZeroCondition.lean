@@ -72,7 +72,7 @@ theorem existsDerivation {x} (u : PresentedInChart P c x h) : ∃ P', numberFiel
   have v := presentedInChart_of_eq (h := h.map τ) u.1 coprimeOneLeftAdjoinIff (mulMemExistsSingle r.1 k) o'
   exact ⟨_, ⟨c, x, _, h, u, v, fun f => G.co _, z, w, i, F, m, l, s⟩, v⟩
 theorem aIdentity_58 (s : numberFieldHeight τ P P') (s' : numberFieldHeight τ Q Q') (t : Eq P Q) : Eq P' Q' := matrixInProof_784 h3 fn G (ringHomSubtype h3 fn G s) (ringHomSubtype h3 fn G s') t
-theorem relativeInequalityAt_32 {x} (s : numberFieldHeight τ P P') (u : PresentedInChart P c x h) : PresentedInChart P' c (τ'.comp x) (h.map τ) :=
+theorem presentedInChart_map {x} (s : numberFieldHeight τ P P') (u : PresentedInChart P c x h) : PresentedInChart P' c (τ'.comp x) (h.map τ) :=
   let ⟨_, r, v⟩ := existsDerivation h3 fn G u; presentedInChartIff v (aIdentity_58 h3 fn G r s coprimeOneLeftAdjoinIff)
 theorem existsDerivationMatrix (n : modularFormCard D p) (s : numberFieldHeight τ P P') (g : η ∈ subgroupZMod D p) : numberFieldHeight τ (P.existsDetNatAbs η) (P'.existsDetNatAbs η) := by
   obtain ⟨c, m, x, y, a, E, y', u, E', h, w, k, o, r, o', v⟩ := ringHomSubtype h3 fn G s
@@ -95,16 +95,16 @@ theorem yMembershipCoprimeMatrix (s : numberFieldHeight τ P P') (s' : numberFie
   exact ⟨γ', g', G.sp M m c _ _ _ _ v j r₁ r' q sp, f ▸ expSym_2 (expSym_7 (fun _ => existsSingleNormNonneg hCopy) q) (mulSubZeroLeOne (fun _ => existsSingleNormNonneg r'.1) cg)⟩
 theorem subringInProof_217 (s : numberFieldHeight τ P P') (s' : numberFieldHeight τ Q Q') (t : subringInProof_13 P Q) : subringInProof_13 P' Q' := by
   obtain ⟨r, c, x, x', h, φ, π, Y, u, v, w, t⟩ := t
-  refine ⟨yMembershipCoprimeMatrix h3 fn G s s' r, c, _, _, _, φ, τ' π, Y.map τ', ?_, relativeInequalityAt_32 h3 fn G s' v, by rwa [G.co, G.nu], idealSpan_5 τ' t⟩
+  refine ⟨yMembershipCoprimeMatrix h3 fn G s s' r, c, _, _, _, φ, τ' π, Y.map τ', ?_, presentedInChart_map h3 fn G s' v, by rwa [G.co, G.nu], idealSpan_5 τ' t⟩
   rw [show (Y.map τ').map e.w.V.subtype = (Y.map e.w.V.subtype).map τ from Matrix.ext fun i j => G.co _, ← Matrix.map_mul]
-  exact relativeInequalityAt_32 h3 fn G s u
+  exact presentedInChart_map h3 fn G s u
 theorem measureCoprimeMatrix (G' : TwoFamGenSymData e τ₂ τ₂') (s : numberFieldHeight τ P P') (s' : numberFieldHeight τ₂ P' Q') : numberFieldHeight (τ.trans τ₂) P Q' := by
   obtain ⟨c, x, x', h, u, v, w, y', k, k', E, m, l, r⟩ := s
   have t := G.measureInProof_2 h3 m l
   obtain ⟨z, j, t'⟩ := G'.ex t.X.2
   obtain ⟨F, f⟩ := existsCoprimeOneLeftAdjoinIff (coprimeMatrixMeasure h3 fn G' s' (coprimeMatrix r).symm t').symm
   obtain ⟨-, k₂, m₂, l₂⟩ := t.mul t'
-  exact ⟨c, x, _, h, u, relativeInequalityAt_32 h3 fn G' s' v, fun f => (G'.co _).trans (congrArg τ₂ (w f)), z, k₂, _, F, m₂, l₂, by
+  exact ⟨c, x, _, h, u, presentedInChart_map h3 fn G' s' v, fun f => (G'.co _).trans (congrArg τ₂ (w f)), z, k₂, _, F, m₂, l₂, by
     rw [mul_assoc]; exact f⟩
 theorem toRingHomSubtype_2 (s : numberFieldHeight τ P P') (ψ : e.K ≃+* e.K) (co : ∀ a, (ψ a : ℂ) = τ a) (cm : ∀ a, ψ (e.σ a) = e.σ (ψ a)) {h b} (t : intermediateFieldMatrix P h b) :
     intermediateFieldMatrix P' (h.map ψ) (b.map ψ) := by
@@ -116,7 +116,7 @@ theorem toRingHomSubtype_2 (s : numberFieldHeight τ P P') (ψ : e.K ≃+* e.K) 
   refine ⟨subalgebraMembership two_ne_zero.isUnit ψ.toRingHom g, c, χ.comp x, ?_, φ, _, l, ⟨_, t', Matrix.map_mul (f := χ)⟩, ?_⟩
   · rw [show e.ι.comp (χ.comp x) = τ'.comp (e.ι.comp x) from RingHom.ext fun r => Subtype.ext ((co _).trans (G.co (e.ι (x r))).symm),
       show (h.map ψ).map e.K.subtype = (h.map e.K.subtype).map τ from Matrix.ext fun i j => co _]
-    exact relativeInequalityAt_32 h3 fn G s u
+    exact presentedInChart_map h3 fn G s u
   have := congrArg (Matrix.map · ψ) f
   simp only [Matrix.map_mul (f := ψ)] at this
   rw [show (h.map ψ).map e.σ = (h.map e.σ).map ψ from Matrix.ext fun i j => (cm _).symm]

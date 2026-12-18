@@ -162,7 +162,7 @@ theorem CharZeroDerivationCondition.exists_points_over_zero_one_infty {x₀ : C.
   choose y hy using this
   exact ⟨h0, fun h => pole (by rw [sub_eq_zero.1 h]; exact one_mem _), pt, y,
     fun j k e => eq_of_valuation_lt_one (w.base _) h0 (hy j) (by rw [e]; exact hy k), fun x => exists_congr fun k =>
-      ⟨by rintro rfl; exact hy k, fun e => w.inj (isomorphicImpl (aevalIdentityEqTop hu k) (w.base _) (w.base _) (hy k) e)⟩⟩
+      ⟨by rintro rfl; exact hy k, fun e => w.inj (valuationSubring_eq_of_valuation_lt_one (aevalIdentityEqTop hu k) (w.base _) (w.base _) (hy k) e)⟩⟩
 
 omit w' v r hF in
 open Classical in

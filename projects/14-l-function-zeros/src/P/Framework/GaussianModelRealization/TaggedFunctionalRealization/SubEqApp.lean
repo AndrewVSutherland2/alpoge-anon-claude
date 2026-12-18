@@ -43,7 +43,7 @@ private theorem LamSubMonoShiftData.valuedLeMultiplicative {τ : PreorderMonoton
     (l : T) : ∃ V ∈ C.C Unit, ∀ φ, e.SubInfinitePlaceBasicTagCases (P.U l ⊔ P.N.subInProof_45 φ Unit) (C.subInProof φ V) := by
   have hc : ∀ n : ℕ, e.SubInfinitePlaceBasicTagCases (P.U l ⊔ P.N.subInProof_45 n Unit) (e.e Unit ⟨_, P.gen.1 (l, n)⟩).1 := fun n => ⟨_, rfl⟩
   have hp : ∀ φ, e.SubInfinitePlaceBasicTagCases (P.N.subInProof_45 φ Unit) (C.scale φ (C.o.pow Unit)) := fun φ => by rw [ClosedSubmoduleSystem.appIdentity_8]; exact e.subtypeShift φ
-  obtain ⟨V, hV, hadmissible⟩ := C.limit _ (fun n => (hc n).zModIff) fun n => (hc n).isomorphicImpl (by
+  obtain ⟨V, hV, hadmissible⟩ := C.limit _ (fun n => (hc n).zModIff) fun n => (hc n).right_unique (by
     have := (hc (n + 1)).submoduleEqTop (hp n)
     rwa [sup_assoc, sup_eq_right.2 (DepCondition.antitoneGt (ι := Unit) (by simp))] at this)
   refine ⟨V, hV, fun φ => ?_⟩
@@ -56,7 +56,7 @@ theorem LamSubMonoShiftData.localResolutionDataNeZero_2 {τ : PreorderMonotoneMo
     Nonempty τ.Real := by
   choose V hV hMulEqBy_8 using P.valuedLeMultiplicative e
   have hIcoInclusion : ∀ {l : T} {S : C.Sub Unit}, S ∈ C.C Unit → (∀ n : ℕ, e.SubInfinitePlaceBasicTagCases (P.U l ⊔ P.N.subInProof_45 n Unit) (C.subInProof n S)) → V l = S :=
-    fun hS h => ClosedSubmoduleSystem.sIdentity_16 (hV _) hS fun n => (hMulEqBy_8 _ n).isomorphicImpl (h n)
+    fun hS h => ClosedSubmoduleSystem.sIdentity_16 (hV _) hS fun n => (hMulEqBy_8 _ n).right_unique (h n)
   refine ⟨{
     C := C
     U := V

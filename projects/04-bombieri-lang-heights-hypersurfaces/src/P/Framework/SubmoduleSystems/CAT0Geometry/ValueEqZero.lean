@@ -61,22 +61,22 @@ private theorem addIdentity_358 {S T : L} (h : S ⊓ T = ⊥) : val (S ⊔ T) = 
   rw [← RealValuedLattice.val_sup_add_val_inf, h, CompleteRankLattice.val_bot, add_zero]
 
 theorem isComplStep_2 (h : IsOpposite x x') {a : ℝ} (ha : x.rankMeasure {a} = 0) : IsCompl (x.step a) (x'.step (-a)) := by
-  have finSuccEquivGtScalarColumnImage := stepEqBot_15 h (a := a) (b := a) (by rwa [Icc_self])
-  exact .of_eq finSuccEquivGtScalarColumnImage (CompleteRankLattice.aEqTop (by rw [addIdentity_358 finSuccEquivGtScalarColumnImage]; exact stepBoundInProof_61 h a))
+  have argumentInProof_177 := stepEqBot_15 h (a := a) (b := a) (by rwa [Icc_self])
+  exact .of_eq argumentInProof_177 (CompleteRankLattice.aEqTop (by rw [addIdentity_358 argumentInProof_177]; exact stepBoundInProof_61 h a))
 
 theorem isComplMemIoi_2 (h : IsOpposite x x') (a : ℝ) : IsCompl (x.step a) (⨆ b ∈ Ioi (-a), x'.step b) := by
-  have finSuccEquivGtScalarColumnImage : ∀ c < a, x.step a ⊓ x'.step (-c) = ⊥ := fun c hc =>
+  have argumentInProof_177 : ∀ c < a, x.step a ⊓ x'.step (-c) = ⊥ := fun c hc =>
     stepEqBot_15 h (by rw [Icc_eq_empty hc.not_ge, measure_empty])
   refine .of_eq ?_ (CompleteRankLattice.aEqTop ?_)
   · have : Nonempty (Ioi (-a)) := ⟨⟨-a + 1, by simp⟩⟩
     have dir : Directed (· ≤ ·) fun b : Ioi (-a) => x'.step b :=
       (x'.anti.comp_monotone (Subtype.mono_coe _)).directed_le
     rw [iSup_subtype', CompleteRankLattice.infLeInfLeftRelBoundEq dir]
-    exact iSup_eq_bot.2 fun b => by simpa using finSuccEquivGtScalarColumnImage (-b) (neg_lt.1 b.2)
+    exact iSup_eq_bot.2 fun b => by simpa using argumentInProof_177 (-b) (neg_lt.1 b.2)
   · rw [← add_le_add_iff_right (val (x.step a))]
     refine uLeV_2 (f := fun _ => totalRank L + val (x.step a)) (.of_forall fun c hc => ?_) tendsto_const_nhds
       ((tendstoGtStep x a).const_add _)
-    have h₁ := addIdentity_358 (finSuccEquivGtScalarColumnImage c hc)
+    have h₁ := addIdentity_358 (argumentInProof_177 c hc)
     have h₂ := strictMonotoneLe (sup_le_sup_left
       (le_iSup₂ (f := fun b (_ : b ∈ Ioi (-a)) => x'.step b) (-c) (neg_lt_neg hc)) (x.step a))
     linarith [stepBoundInProof_61 h c]

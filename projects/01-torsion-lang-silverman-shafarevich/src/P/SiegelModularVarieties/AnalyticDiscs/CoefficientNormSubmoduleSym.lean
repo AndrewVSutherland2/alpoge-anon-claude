@@ -25,7 +25,7 @@ theorem coefficientNormSubmoduleSym (l1 : ComplexStructureFacts) (l2Impl : Tends
   have t2 := G.leRflJSquared l1 G.mulIdentityOneIdentity
   have t3Impl := G.addBoundCard_2 l1 expLeNorm logLeMul addBound_3 G.mulIdentityOneIdentity t2
   have cg := G.idealIdentityCardMap idealIdentity_2 t2 t3Impl
-  have traceEqZero := G.proveClosedDistanceConstraints_2 l1 l2Impl G.mulIdentityOneIdentity
+  have traceEqZero := G.famClosure_of_complexStructureFacts l1 l2Impl G.mulIdentityOneIdentity
   have maxLeTotalMem := posGramMap (aIdentity mvPolynomialAeval_4 vanishingIdealEqIdeal) cardPolynomialIdentity_2
   have e := G.haMem l1 l2Impl expLeNorm logLeMul dimInProof_3 dimInProof_2 dimInProof_5 mulVecLinArithmeticAction colLeSpan
   have n := AddValuationCondition.propGramCardMap j2Impl logLeMul dimInProof_5 en c t3Impl (diagonalEqZero h2 e1 c algebraMapIdentity_3) (AddValuationCondition.coefficientNormPolynomialCondition l1 en G.mulIdentityOneIdentity AddValuationCondition.polynomialCondition_6)

@@ -36,14 +36,14 @@ def PairAlgebraicIndependentCondition_2 : Prop := ∀ (g : ℕ) (P : Pair) (T : 
       logHeight y ≤ G g * (finrank ℚ F + logHeight fun i => aeval y (p i))
 
 def RootHeightLeParamHeight : Prop := ∀ G G', Lift G G' → NumberFieldQuotOfSizeCondition G → NumberFieldPolynomialCondition G'
-def LangCondition_6 : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → Field.FamGenCondition G → NumberFieldPolynomialCondition G →
+def HeightBoundByFormValues : Prop := ∀ G G', Lift G G' → SizeCalculus.ModelCondition G → Field.FamGenCondition G → NumberFieldPolynomialCondition G →
   PairAlgebraicIndependentCondition_2 G'
 def LangCondition_11 : Prop := ∀ G G', Lift G G' → PairAlgebraicIndependentCondition_2 G → AbcStatementPairCondition G (atSum G) → PairAlgebraicIndependentCondition_4 G' (atSum G')
 def LiftCondition_236 : Prop := ∀ G G', Lift G G' → PairAlgebraicIndependentCondition_2 G → EffectiveLogDerivatives.PairMvPolynomialCondition G G → PairAlgebraicIndependentCondition_5 G' G'
 def ArithmeticEffectiveFormCondition_16 : Prop := ∀ e C, PairAlgebraicIndependentCondition_4 e C → IsCMConditionCurvesCondition
 
 theorem jumpInProof_24 (size : CardConditionCondition_4) (height : LiftCardConditionCondition_2) (point : Field.LiftCondition_33) (root : RootHeightLeParamHeight)
-    (sections : LangCondition_6) {G : ℕ → ℕ} (h : ValuationCondition G) : ChainLiftValidData (jump (jump^[3] G)) PairAlgebraicIndependentCondition_2 := by
+    (sections : HeightBoundByFormValues) {G : ℕ → ℕ} (h : ValuationCondition G) : ChainLiftValidData (jump (jump^[3] G)) PairAlgebraicIndependentCondition_2 := by
   have la : ChainLiftValidData (jump^[3] G) SizeCalculus.ModelCondition := fun _ h' => size _ _ ⟨h, h'⟩
   have h₃ := h.valuationConditionEffectiveForm 3
   generalize jump^[3] G = H at la h₃

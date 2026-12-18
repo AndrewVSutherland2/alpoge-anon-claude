@@ -81,7 +81,7 @@ theorem LevelLevelData.BaseAlgebraMapCondition.existsDepFinrankBound (h : K.Base
   have hu := h.levelInProof_4
   obtain ⟨R⟩ := h.depInProof_89 hs
   obtain ⟨q, m, hg, hdvd, hclean⟩ := h.valuationConditionDvdFinrankBound hs R finrankBound_7 M hFinrankBoundBound hM hMle
-  obtain ⟨hexpImpl, move, homogeneousComponentMemMove, hoff⟩ := hg.relativeInequalityAtGtInl hu hs
+  obtain ⟨hexpImpl, move, homogeneousComponentMemMove, hoff⟩ := hg.bounds_and_exists_shear_renaming hu hs
   have completionIdentity (β : FamElimInrDepNilData dep) : depInProof_35 K dep (matrixDep_6 K dep τ (β, true)) + K.realInProof_15 ≤
       depInProof_35 K dep (matrixDep_6 K dep τ (β, false)) := by
     have htop := (oneLePow_4 hs (G.FamElimInrDepNilData.submatrixIdentity β)).2.1

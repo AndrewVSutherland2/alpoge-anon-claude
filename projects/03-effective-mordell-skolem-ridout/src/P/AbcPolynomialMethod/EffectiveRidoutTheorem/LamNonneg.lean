@@ -7,8 +7,8 @@ noncomputable section
 namespace Arithmetic.Roth
 open MvPolynomial
 
-theorem lamNonneg_9 (matrixCondition_92 : ArithmeticRothCondition_48) {n d k r K h e t₀ : ℕ} {κ β logInProof_23 la lm lieSubalgebraLieSpan G J lam s : ℝ}
-    (hG : ArithmeticRothCondition_9 n d k r K h e t₀ (κ + β) β) (hlH : 0 < logInProof_23) (hJImpl : J = 4 * ((d : ℝ) + 2) * logInProof_23)
+theorem lamNonneg_9 (matrixCondition_92 : DegreeBudgetInequality) {n d k r K h e t₀ : ℕ} {κ β logInProof_23 la lm lieSubalgebraLieSpan G J lam s : ℝ}
+    (hG : RadicalBoundParams n d k r K h e t₀ (κ + β) β) (hlH : 0 < logInProof_23) (hJImpl : J = 4 * ((d : ℝ) + 2) * logInProof_23)
     (hlam : lam = logInProof_23 / J) (hs : s = 1 / ((K : ℝ) + e)) (hLamNeZero : 0 ≤ la) (hla : 2 * k * la ≤ logInProof_23) (hLmNonneg : 0 ≤ lm)
     (hlm : lm ≤ d * (1 + s) * logInProof_23) (hlu : logInProof_23 - la ≤ lieSubalgebraLieSpan) (subgroupInProof_125 : lm - la - (d - κ) * logInProof_23 + 3 / 2 * β * logInProof_23 ≤ G) :
     0 ≤ lam * ((1 + s) * (K + e) - ((t₀ : ℝ) - 1) * ((1 + s) * d - lm / logInProof_23)) ∧
@@ -91,7 +91,7 @@ theorem lamNonneg_9 (matrixCondition_92 : ArithmeticRothCondition_48) {n d k r K
     rw [this]
     exact hmainImpl
 
-theorem lamNonneg_6 {n d k r K h e t₀ : ℕ} {κ β logInProof_23 lx ly J lam s : ℝ} (hG : ArithmeticRothCondition_9 n d k r K h e t₀ κ β)
+theorem lamNonneg_6 {n d k r K h e t₀ : ℕ} {κ β logInProof_23 lx ly J lam s : ℝ} (hG : RadicalBoundParams n d k r K h e t₀ κ β)
     (hlH : 0 < logInProof_23) (hLogLeLx : logInProof_23 ≤ lx) (hLogBound_51 : logInProof_23 ≤ ly) (hJImpl : J = 4 * ((d : ℝ) + 2) * logInProof_23) (hlam : lam = logInProof_23 / J)
     (hs : s = 1 / ((K : ℝ) + e)) :
     0 ≤ lam * (4 * h * (1 + s)) ∧

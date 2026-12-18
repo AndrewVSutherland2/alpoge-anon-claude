@@ -7,7 +7,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open Complex Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open Complex Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 private theorem distIdentity_187 (c b z w : ℂ) : dist (c * z + b) (c * w + b) = ‖c‖ * dist z w := by
   rw [dist_eq, dist_eq, ← norm_mul]

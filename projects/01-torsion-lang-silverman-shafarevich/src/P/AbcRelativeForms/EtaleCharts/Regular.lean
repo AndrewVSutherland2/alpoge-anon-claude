@@ -167,6 +167,6 @@ def EtaleCoordinatesCondition_6 : Prop :=
 def ArithmeticRelativeFormCondition : Prop := MvPolynomialBoundedDegreeCondition → MonotoneConditionCondition → ∀ a G G', GrowthSteps.MatrixTranslateIsSymmPhaseCases a G G' → NumberFieldMvPolynomialCondition_7 a G → NumberFieldMatrixCondition_26 a G'
 def ArithmeticRelativeFormCondition_7 : Prop := MonotoneConditionCondition → NumberFieldMatrixCondition_4 → ModelIdealCondition_8 → ∀ a G G', GrowthSteps.MatrixTranslateIsSymmPhaseCases a G G' → NumberFieldMatrixCondition_26 a G →
   ModelIsAdmissibleCondition_2 a G → NumberFieldCardCondition a G'
-def ArithmeticRelativeFormCondition_3 : Prop := MonotoneConditionCondition → SubmoduleMatrixCoreCondition → (∀ a, NumberFieldCardCondition a (arithmeticInProof a)^[9 ^ 8]) → NumberFieldRelativeInequalityAt
+def ArithmeticRelativeFormCondition_3 : Prop := MonotoneConditionCondition → SubmoduleMatrixCoreCondition → (∀ a, NumberFieldCardCondition a (arithmeticInProof a)^[9 ^ 8]) → ExplicitVanishingPolynomial
 
 end Arithmetic.One

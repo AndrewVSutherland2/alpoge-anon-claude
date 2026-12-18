@@ -146,7 +146,7 @@ theorem mulEqZero_3 (cn : BasisAevalIdentityCondition) (kroneckerMapEqTrace : Mo
         ((mul_assoc _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right (by exact_mod_cast addBound) (valueNonneg_87 _ _ _ _)))
       have gLePow := mul_le_mul_of_nonneg_left v1 LatticeSubmoduleCondition.le
       rw [mul_neg, mul_one_div, mul_div_cancel₀ _ LatticeSubmoduleCondition.ne', mul_sub] at gLePow
-      have isDedekindDomainHeightOneSpectrum := mul_le_mul_of_nonneg_right (show 1 ≤ 2 ^ J * idealEqLog D k₀ u x by linarith) (valueNonneg_87 D k f x)
+      have argumentInProof_181 := mul_le_mul_of_nonneg_right (show 1 ≤ 2 ^ J * idealEqLog D k₀ u x by linarith) (valueNonneg_87 D k f x)
       rw [normRealNormOfNonnegEq C0, div_le_div_iff₀ C0 (by positivity), one_mul]
       refine le_trans ?_ v2.le
       rw [addEqMul_15, show ∀ a b : ℝ, 2 ^ ((J + 1) * (m + 1)) * (a * b) = 2 ^ J * a * b * (2 * 2 ^ m * (2 ^ J) ^ m) from fun a b => by ring]

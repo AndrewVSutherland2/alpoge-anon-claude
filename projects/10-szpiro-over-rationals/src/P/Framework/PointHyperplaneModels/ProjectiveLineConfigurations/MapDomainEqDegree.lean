@@ -141,12 +141,12 @@ theorem rangeBound_17 (S : M.Sub Unit) (i : ℕ) {p : K × K} (hp : p ≠ 0) (e 
       refine le_iSup_of_le (k * i + r + 1) (monoIdentity _ ((comapLeB _ _).trans ?_))
       exact inf_le_inf_right _ (D.leRflMonotoneLe le_rfl)
     have h₂ : 𝔟.fiber p ≤ S ⊓ (D.saturatedFiltration.fiber p).step (D.sumR - (k * i + r : ℕ)) := by
-      refine le_inf ((SaturatedFamily.iSupMonoSubmoduleSystemLe (fun _ => inf_le_right) p).trans_eq (SaturatedFamily.constEqS S p)) ?_
+      refine le_inf ((SaturatedFamily.fiber_mono (fun _ => inf_le_right) p).trans_eq (SaturatedFamily.constEqS S p)) ?_
       have : D.sectionCoeffCountAt (D.sumR - (k * i + r : ℕ)) = k * i + r + 1 := by
         rw [Data.sectionCoeffCountAt, Int.ceil_sub_natCast, Int.ceil_natCast]
         omega
       rw [Data.stepIdentity_4, this]
-      exact SaturatedFamily.iSupMonoSubmoduleSystemLe (fun _ => inf_le_left) p
+      exact SaturatedFamily.fiber_mono (fun _ => inf_le_left) p
     exact (powLePowLeftSuccLeSuccLe h₁).trans (((𝔟.tendstoNhdsUniqueEq hs₀).trans (𝔟.tendstoNhdsUniqueEq hp).symm).trans_le (powLePowLeftSuccLeSuccLe h₂))
 
 end FinRotateCeilSubNatCastTheory

@@ -62,17 +62,17 @@ structure CoprimeSupportSupMatrixToEData (k : ℕ) where
   natDegreeEqQ : matrixInProof_3.Lift a φ
   nb : mulIdentity a U I.x
 variable {e} {k : ℕ} {J J' : CoprimeSupportSupMatrixToEData e k} {z : J.U.S →+* e.W} {z' : J'.U.S →+* e.W} {α β : FlipCondition D.n ℚ} {y : MatrixMvPolynomialCondition D.n ℝ} {E E' E₀ : subringInProof_4 e}
-  {g g' c h s : submoduleSystemCoprime e} {𝔥 : filterInProof_5}
+  {g g' c h s : WMatrix e} {𝔥 : filterInProof_5}
 abbrev CoprimeSupportSupMatrixToEData.subringInProof_3 (J : CoprimeSupportSupMatrixToEData e k) (z : J.U.S →+* e.W) := J.a.subringInProof_3 ((e.ι.comp z).comp J.I.x)
 theorem CoprimeSupportSupMatrixToEData.detNeAlgebraMap (J : CoprimeSupportSupMatrixToEData e k) (z : J.U.S →+* e.W) : IsUnit (J.I.e.map z).det := isUnitDet (aevalIdentityMembership J.I.fr.1 z).1.1
 theorem injectiveInProof_11 (u : padicIntDistinct e g = padicIntDistinct e g') : g = g' := Matrix.map_injective (Subtype.val_injective.comp (injectiveInProof_9 e.toLoc)) u
-theorem oneIdentity_28 : padicIntDistinct e (1 : submoduleSystemCoprime e) = 1 := map_one (e.w.V.subtype.comp e.ι).mapMatrix
-theorem submoduleSystem_4 : PIntegralAutomorphism D p α → PIntegralAutomorphism D p β → PIntegralAutomorphism D p (α * β) := fun ⟨_, a, b⟩ ⟨_, c, d⟩ => ⟨_, a.mul_left c, mulApplyOfRealAdd b d⟩
-theorem submoduleSystem_8 : PIntegralAutomorphism D p α → PIntegralAutomorphism D p α⁻¹ := fun ⟨_, a, b⟩ => ⟨_, a, addIff b⟩
-theorem submoduleSystem_12 (h : DenEqvCondition D D 1 α) : PIntegralAutomorphism D p α := ⟨1, Nat.coprime_one_left p, h⟩
-theorem submoduleIff_34 : z ∈ submoduleInProof J.I E₀ ↔ z ∈ J.U.mvPowerSeries_2 ∧ submoduleResidueField J.U (submoduleSystemSubring J.I E₀ 1) z :=
+theorem oneIdentity_28 : padicIntDistinct e (1 : WMatrix e) = 1 := map_one (e.w.V.subtype.comp e.ι).mapMatrix
+theorem pIntegralAutomorphism_mul : PIntegralAutomorphism D p α → PIntegralAutomorphism D p β → PIntegralAutomorphism D p (α * β) := fun ⟨_, a, b⟩ ⟨_, c, d⟩ => ⟨_, a.mul_left c, mulApplyOfRealAdd b d⟩
+theorem pIntegralAutomorphism_inv : PIntegralAutomorphism D p α → PIntegralAutomorphism D p α⁻¹ := fun ⟨_, a, b⟩ => ⟨_, a, addIff b⟩
+theorem pIntegralAutomorphism_of_integral (h : DenEqvCondition D D 1 α) : PIntegralAutomorphism D p α := ⟨1, Nat.coprime_one_left p, h⟩
+theorem submoduleIff_34 : z ∈ submoduleInProof J.I E₀ ↔ z ∈ J.U.mvPowerSeries_2 ∧ submoduleResidueField J.U (framedPoints J.I E₀ 1) z :=
   and_congr_right' (forall_congr' fun _ => imp_congr_left ⟨fun h z _ o => h z o, fun h z o => h z o.1 o⟩)
-theorem isUnitIff_2 : g ∈ HsImpl e k E₀ ↔ g ∈ EvalCondition_2 e.H e.μ e.toRingHomSubtype ∧ ∀ J : CoprimeSupportSupMatrixToEData e k, ∀ z ∈ submoduleSystemSubring J.I E₀ g, submoduleResidueField J.U (submoduleSystemSubring J.I E₀ 1) z :=
+theorem isUnitIff_2 : g ∈ HsImpl e k E₀ ↔ g ∈ EvalCondition_2 e.H e.μ e.toRingHomSubtype ∧ ∀ J : CoprimeSupportSupMatrixToEData e k, ∀ z ∈ framedPoints J.I E₀ g, submoduleResidueField J.U (framedPoints J.I E₀ 1) z :=
   and_congr_right' ⟨fun h J _ o => (submoduleIff_34.1 (h _ J.countableMvPolynomial _ J.ha _ _ J.I J.natDegreeEqQ J.nb o)).2, fun h M c a m U φ I l n z o =>
     (submoduleIff_34 (J := ⟨M, c, a, m, U, φ, I, l, n⟩)).2 ⟨o.1, h ⟨M, c, a, m, U, φ, I, l, n⟩ z o⟩⟩
 
@@ -103,7 +103,7 @@ omit P l b u f t o
 
 theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2) (hβ : PIntegralAutomorphism D p β) (on : J.subringInProof_3 z y E) (hcovInProof : J'.subringInProof_3 z' (algebraicIndependentEqZero β y) E')
     (hc : E' * idealEqFinrank β = padicIntDistinct e c * E) (hh : affineHeightIdeal p k (J'.I.e.map z' * c) (h * J.I.e.map z)) (hg : affineHeightIdeal p k (h * g) g')
-    (L : subInProof_13 J.U (submoduleSystemSubring J.I E₀ g) z) : subInProof_13 J'.U (submoduleSystemSubring J'.I E₀ g') z' := by
+    (L : subInProof_13 J.U (framedPoints J.I E₀ g) z) : subInProof_13 J'.U (framedPoints J'.I E₀ g') z' := by
   obtain ⟨_, sp⟩ := κ.span
   obtain ⟨_, n⟩ := κ.nb
   obtain ⟨_, matrixInProof_23⟩ := κ.subfieldNat
@@ -113,7 +113,7 @@ theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2)
   have nb : ∀ v : T.S →+* e.w.V, v.comp T.j = e.ι → ∃ y E, b.subringInProof_3 (v.comp x) y E := fun v j => b.ex _ _ _ _ hBoxIdentity fun r d => by
     obtain ⟨t, u⟩ := ((n M countableMvPolynomial b hb).1 r d).2 T.S T.j x T.pad argumentInProof_167
     exact (congrArg v u).symm.trans ((DFunLike.congr_fun j t).trans (congrArg e.ι ((DFunLike.congr_fun ws t).symm.trans (congrArg w u))))
-  obtain ⟨-, ⟨u1, -⟩, f1, -, c1, -⟩ := (sp M countableMvPolynomial b hb _ J.countableMvPolynomial _ J.ha).1 η g₁ 1 ⟨T.S, T.j, x ∘ b.t, T.pad, t2⟩ x (submoduleSystem_12 botLtIdentity) o ⟨fun _ => rfl, nb⟩
+  obtain ⟨-, ⟨u1, -⟩, f1, -, c1, -⟩ := (sp M countableMvPolynomial b hb _ J.countableMvPolynomial _ J.ha).1 η g₁ 1 ⟨T.S, T.j, x ∘ b.t, T.pad, t2⟩ x (pIntegralAutomorphism_of_integral botLtIdentity) o ⟨fun _ => rfl, nb⟩
   obtain ⟨-, ⟨primrecGtUnpair, -⟩, f2, -, c2, -⟩ := (sp M countableMvPolynomial b hb _ J'.countableMvPolynomial _ J'.ha).1 η' g₂ β ⟨T.S, T.j, x ∘ b.t, T.pad, t2⟩ x hβ o' ⟨fun _ => rfl, nb⟩
   obtain ⟨I, -, i1Impl, i2Impl, -⟩ := ((cn _ _ _ (κ.subalgebraSubring J) _ rfl _ J.U κ.valuationInProof_2 κ.natDegreeEqQ).2 k J.I).1 T π hπ
   obtain ⟨G, fb, c0⟩ := I.fr.2.2.2
@@ -155,7 +155,7 @@ theorem trans (s : z ∈ J.U.mvPowerSeries_2) (s' : z' ∈ J'.U.mvPowerSeries_2)
   obtain ⟨y₂, E₃, hBoxIdentity_2⟩ := nb (e.ι.comp v) (by rw [RingHom.comp_assoc, s, RingHom.comp_id])
   obtain ⟨F, F', a1, a2, a3⟩ := pt v _ _ hBoxIdentity_2
   obtain ⟨γ, hγ, rfl, e₄⟩ := ((J.a.fr _ _ _ hLamIdentity_9).2.2 _ _).1 a1
-  refine ⟨(congrArg v.comp hRowIdentityIdentity).trans s, β * (algebraMapIffMul γ * β₀), F', ε * q.map v, submoduleSystem_4 hβ (submoduleSystem_4 (submoduleSystem_12 (subMembershipAddIff hγ)) b₀), by
+  refine ⟨(congrArg v.comp hRowIdentityIdentity).trans s, β * (algebraMapIffMul γ * β₀), F', ε * q.map v, pIntegralAutomorphism_mul hβ (pIntegralAutomorphism_mul (pIntegralAutomorphism_of_integral (subMembershipAddIff hγ)) b₀), by
     rwa [mulIdentity_6, mulIdentity_6, arithmeticActionMulIdentity], ?_, gInProof_2 (ev v) (gInProof_2 (spanIffMapMul _ m1) (gInProof_2 (spanIffMapMul_2 h (spanIffMapMul _ c₂)) ?_))⟩
   · rw [← e₂, ← e₄, ← a3, ← castInProof_4, mulIdentity_33, castEqMatrix, castEqMatrix]
     simp only [Matrix.mul_assoc]

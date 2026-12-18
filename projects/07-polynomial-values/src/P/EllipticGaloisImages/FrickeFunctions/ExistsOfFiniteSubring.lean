@@ -122,7 +122,7 @@ private theorem neZeroOutEq {x y : (ℍ → ℂ) × (ℍ → ℂ)} (hx : x ∈ s
   obtain ⟨d', hd₁, hd₂⟩ := subringGt_6 σ hy₁ hy₂ A
   rw [Nat.add_comm B A] at hd₁ hd₂
   rw [h] at hc₁
-  have e := hc₁.isomorphicImpl hd₁
+  have e := hc₁.unique hd₁
   have e' : c' = d' := funext fun k => Subtype.ext (by simpa using congrFun e k)
   subst e'
   exact fIdentity_23 hc₂ hd₂

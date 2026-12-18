@@ -80,7 +80,7 @@ private theorem filterIdentity_35 (a : ProjectiveVarietiesCondition fun _ : Fin 
     rw [heightOneSpectrumValuation_6, Finsupp.weight_apply, Finsupp.sum]
     refine Finset.sum_eq_zero fun v hvImpl => ?_
     rw [Finsupp.support_filter, Finset.mem_filter] at hvImpl
-    rw [arithmeticRoth_39, if_pos (by tauto), smul_zero]
+    rw [offPairWeight, if_pos (by tauto), smul_zero]
   conv_rhs => rw [← Finsupp.filter_add_filter_not a fun v => v.1.1 ≠ j₁ ∧ v.1.1 ≠ j₂]
   unfold heightOneSpectrumValuation_6 at h0 ⊢
   rw [map_add, h0, add_zero]
@@ -92,7 +92,7 @@ private theorem fEqZero_14 {f : ProjectiveVarietiesCondition fun _ : Fin N => m 
   obtain ⟨v, hvImpl⟩ := Finsupp.ne_iff.1 hNeInProof
   have hmem : v ∈ f.support := Finsupp.mem_support_iff.2 hvImpl
   have h := h0 v hmem
-  rw [arithmeticRoth_39, if_neg (not_or.2 (hf v hmem)), smul_eq_mul] at h
+  rw [offPairWeight, if_neg (not_or.2 (hf v hmem)), smul_eq_mul] at h
   exact hvImpl ((mul_eq_zero.1 h).resolve_right (pow_ne_zero _ (Fact.out : p.Prime).ne_zero))
 
 omit [Fact (Nat.Prime p)] in
@@ -115,7 +115,7 @@ private theorem monomialIdentity_39 {S : Type} [CommRing S] [Algebra K S] (t : S
   rw [Finset.prod_pow_eq_pow_sum, heightOneSpectrumValuation_6, Finsupp.weight_apply, Finsupp.sum, Finset.mul_sum]
   congr 1
   refine Finset.sum_congr rfl fun v hvImpl => ?_
-  rw [arithmeticRoth_39, if_neg (not_or.2 (ha v hvImpl)), smul_eq_mul]
+  rw [offPairWeight, if_neg (not_or.2 (ha v hvImpl)), smul_eq_mul]
   ring
 
 private theorem monomialIdentity_20 (a : ProjectiveVarietiesCondition fun _ : Fin N => m + 1)
@@ -211,7 +211,7 @@ private theorem coeffEqCoeffTwo {S : Type} [CommRing S] [Algebra K S] (hNeInProo
           v.1.1 ≠ j₂) +
           heightOneSpectrumValuation_6 m j₁ j₂ p (b - α.filter fun v => v.1.1 ≠ j₁ ∧ v.1.1 ≠ j₂) := by
         conv_lhs => rw [← add_tsub_cancel_of_le hle]
-        exact map_add (Finsupp.weight (arithmeticRoth_39 m j₁ j₂ p)) _ _
+        exact map_add (Finsupp.weight (offPairWeight m j₁ j₂ p)) _ _
       omega
     subst heq
     rw [if_pos le_rfl, if_pos le_rfl, tsub_self, if_pos rfl, one_mul, ← constantCoeff_eq, hq2Impl]

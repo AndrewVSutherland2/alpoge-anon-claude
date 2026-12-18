@@ -18,7 +18,7 @@ def MvPolynomialMonomialCondition_2 (g M : ℕ) : Prop :=
         MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) →ₗ[ℂ] ℂ),
       (∀ i m, ℓ i (monomial m 1, 0) ∈ subfieldInProof_15 M ∧
         ℓ i (0, monomial m 1) ∈ subfieldInProof_15 M) ∧
-      ∀ A B, MatrixSiegelCondition_77 M I b A B ↔ ∀ i, ℓ i (A, B) = 0
+      ∀ A B, ThetaJacobianPolyIdentity M I b A B ↔ ∀ i, ℓ i (A, B) = 0
 
 def ArithmeticAbelianHeightsCondition_265 : Prop :=
   ∀ g M : ℕ, MvPolynomialMatrixCondition_3 g M → MatrixMatrixElimCondition g M → MatrixIsSymmCondition_3 g →

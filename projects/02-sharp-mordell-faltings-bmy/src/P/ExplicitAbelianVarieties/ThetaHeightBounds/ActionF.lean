@@ -113,7 +113,7 @@ private theorem mulNeZeroMonoEq (N₀ : N ≠ 0) (hN : ∀ l ∈ X.lattice,
       σ.1 (F (explicitBounds_6 a)) = F' (explicitBounds_6 a') := by
   obtain ⟨m, m₀, e⟩ := c a
   have n₁ : 2 * n * N ≠ 0 := by positivity
-  obtain ⟨x, hx⟩ := relativeInequalityAtGtInl (X := X) σ (mul_ne_zero n₁ m₀) a
+  obtain ⟨x, hx⟩ := exists_matrixAlgCondition (X := X) σ (mul_ne_zero n₁ m₀) a
   rw [e x (hx.mono (mul_ne_zero n₁ m₀) (dvd_mul_left _ _))]
   obtain ⟨l, hl, rfl⟩ := h.aEqAdd (hx.mono (mul_ne_zero n₁ m₀) (dvd_mul_right _ _)) n₁
   simpa [expDifferentiable, explicitBounds, expEqOne] using congrFun
@@ -135,7 +135,7 @@ theorem actionInProof_9 (N₀ : N ≠ 0) (hN : ∀ l ∈ X.lattice,
   obtain ⟨m, m₀, ha⟩ := X.nNeAddSubgroup a
   have n₁ : 2 * n * N ≠ 0 := by positivity
   have M₀ : 2 * (n * m) * N ≠ 0 := by positivity
-  obtain ⟨x, hx⟩ := relativeInequalityAtGtInl (X := X) σ M₀ t
+  obtain ⟨x, hx⟩ := exists_matrixAlgCondition (X := X) σ M₀ t
   obtain ⟨l, hl, e⟩ := h.aEqAdd (hx.mono M₀ ⟨m, by ring⟩) n₁
   refine ⟨_, M₀, fun a' h' => ?_⟩
   have ha' := lMembership_2 ha (dvd_mul_left m n)
@@ -201,7 +201,7 @@ theorem actionF (h' : ActionCondition X.Ω X.lattice q F')
     ActionCondition_2 (τ * σ).1 (X.action (τ * σ)) F F'' := fun a => by
   obtain ⟨n, n₀, ha⟩ := X.nNeAddSubgroup a
   have n₁ : 2 * n ≠ 0 := by positivity
-  obtain ⟨a', h⟩ := relativeInequalityAtGtInl (X := X) σ n₁ a
+  obtain ⟨a', h⟩ := exists_matrixAlgCondition (X := X) σ n₁ a
   refine ⟨_, n₁, fun a'' e => ?_⟩
   rw [map_mul] at e
   rw [← oneNeZeroOneSmulEq h'' c' n₀ (h.lMembership n₁ ha) (e.aInProof h), ← oneNeZeroOneSmulEq h' c n₀ ha h]
@@ -238,7 +238,7 @@ theorem submoduleMembership_115 (h : F ∈ X.submoduleInProof_263 q σ) (t : Exp
   obtain ⟨F', h, c⟩ := h
   obtain ⟨N, N₀, e⟩ := h.2
   obtain ⟨n, n₀, ht⟩ := X.nNeAddSubgroup t
-  obtain ⟨t', m⟩ := relativeInequalityAtGtInl (X := X) σ (n := 2 * n * N) (by positivity) t
+  obtain ⟨t', m⟩ := exists_matrixAlgCondition (X := X) σ (n := 2 * n * N) (by positivity) t
   exact ⟨_, latticeInProof_6 h t', actionInProof_9 N₀ e c n₀ ht m⟩
 
 private theorem submoduleMembership_87 {s : ℕ} (h : F ∈ X.submoduleInProof_263 (s ^ 2) σ) (s₀ : s ≠ 0) (r : ℕ) :
@@ -330,7 +330,7 @@ theorem dNeLattice (r₀ : r ≠ 0) (hr : Even r)
     (latticeInProof (X := X) (t := 0) hr fun _ _ => ⟨0, by simp [explicitBounds_7]⟩).1 fun a =>
       ?_), fun t ht => ?_⟩
   · obtain ⟨n, n₁, e⟩ := c a
-    obtain ⟨a', m⟩ := relativeInequalityAtGtInl (X := X) σ n₁ a
+    obtain ⟨a', m⟩ := exists_matrixAlgCondition (X := X) σ n₁ a
     simpa [o] using e a' m
   · have mem : (r * k) • t ∈ submoduleInProof_55 _ :=
       aMemSubmodule_2 fun l hl => (ht _ (X.exponent l hl)).elim fun z hz =>

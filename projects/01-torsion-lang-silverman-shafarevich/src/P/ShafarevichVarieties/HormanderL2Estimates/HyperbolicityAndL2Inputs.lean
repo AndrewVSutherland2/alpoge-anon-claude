@@ -57,18 +57,18 @@ structure HyperbolicityAndL2Inputs : Prop extends SmoothHypersurfaces.Hyperbolic
 structure ResolveHyperbolicityAndL2InputsData : Prop where
   resolve : HyperbolicityAndL2Inputs → CharZeroIntermediateFieldCondition_19
   projectiveVarieties_6 : HyperbolicityAndL2Inputs → SmoothHypersurfaces.CharZeroIsAlgebraicCondition → CharZeroIntermediateFieldCondition_4
-  qualitativeNaturalAbc_5 : HyperbolicityAndL2Inputs → SpaceContDiffAtCondition_3
-  qualitativeNaturalAbc_7 : HyperbolicityAndL2Inputs → CompletionCondition → SpaceContDiffAtCondition_3 → MvPolynomialEvalCondition_21
-  qualitativeNaturalAbc_3 : HyperbolicityAndL2Inputs → SpaceClosedBallCondition_3
-  qualitativeNaturalAbc_6 : HyperbolicityAndL2Inputs → SpaceNNRealCondition_3
+  le_leviForm_of_isLocalMax_sub : HyperbolicityAndL2Inputs → SpaceContDiffAtCondition_3
+  sub_mean_value_le_integral : HyperbolicityAndL2Inputs → CompletionCondition → SpaceContDiffAtCondition_3 → MvPolynomialEvalCondition_21
+  weighted_L2_dbar_estimate : HyperbolicityAndL2Inputs → SpaceClosedBallCondition_3
+  exists_subseq_tendsto_holomorphic : HyperbolicityAndL2Inputs → SpaceNNRealCondition_3
   arithmeticInProof_45 : HyperbolicityAndL2Inputs → SpaceClosedBallCondition_3 → SpaceNNRealCondition_3 → SpaceNNRealCondition_2
-  qualitativeNaturalAbc_2 : HyperbolicityAndL2Inputs → SpaceNNRealCondition_2 → SpacePtsCondition_5
-  qualitativeNaturalAbc_4 : HyperbolicityAndL2Inputs → SpacePtsCondition_3
+  exists_polynomial_of_weight_bound : HyperbolicityAndL2Inputs → SpaceNNRealCondition_2 → SpacePtsCondition_5
+  exists_cover_parametrizing_points : HyperbolicityAndL2Inputs → SpacePtsCondition_3
   hMap_152 : FieldRangeSubfieldCondition → ProjectiveVarietiesCondition_12 → SpaceContDiffAtCondition_3 → SpacePtsCondition_5 → SpacePtsCondition_3 → ContinuousAtCondition
 
 theorem ringsPatchesResolve (o : CramerGeneratesSolutionsGlobalData) (u : UniformBoundsValuationIffUniformData) (q : RingsPatchesGlobalData) (hvImpl : ArithmeticUnivCondition) (z : HyperbolicityAndL2Inputs) (y : ResolveHyperbolicityAndL2InputsData) : CharZeroValuationSubringCondition_4 ∧ CharZeroIdealCondition_5 :=
-  ringsPatches o u q hvImpl (y.resolve z) (y.qualitativeNaturalAbc_7 z (q.null o) (y.qualitativeNaturalAbc_5 z)) (y.hMap_152 (q.hMap_50 o) (q.hMap_92 o)
-    (y.qualitativeNaturalAbc_5 z) (y.qualitativeNaturalAbc_2 z (y.arithmeticInProof_45 z (y.qualitativeNaturalAbc_3 z) (y.qualitativeNaturalAbc_6 z))) (y.qualitativeNaturalAbc_4 z))
+  ringsPatches o u q hvImpl (y.resolve z) (y.sub_mean_value_le_integral z (q.null o) (y.le_leviForm_of_isLocalMax_sub z)) (y.hMap_152 (q.hMap_50 o) (q.hMap_92 o)
+    (y.le_leviForm_of_isLocalMax_sub z) (y.exists_polynomial_of_weight_bound z (y.arithmeticInProof_45 z (y.weighted_L2_dbar_estimate z) (y.exists_subseq_tendsto_holomorphic z))) (y.exists_cover_parametrizing_points z))
     (y.projectiveVarieties_6 z o.smoothHypersurfaces)
 
 end ProjectiveVarieties

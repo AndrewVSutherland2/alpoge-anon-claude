@@ -17,7 +17,7 @@ namespace UnusedVariablesUnusedSectionVarsTheory
 
 section powLePowIffRightOneLtTwo
 variable {z : ℕ} [hz : Fact (2 ≤ z)] {Γ : RealDepData (Fin z) z} {R N ι H G Λ : Type} [Fintype ι] [Fintype H] [Fintype G]
-  {c c' L β ld : ℕ} {𝓦 : ZeroRelativeInequalityAtSubmodule}
+  {c c' L β ld : ℕ} {𝓦 : TensorClass}
 
 lemma monoConditionGtSum {ν : (R → F) → N} (h : MonoCondition Γ c ν) (r : ι → R) (f : ι → N → F → ℕ) (hι : subringInProof_5 z c' ι)
     (hf : ∀ j n t, f j n t ≤ L) : MonoCondition Γ (2 * c + 2 * (c' + L) + 410) fun ω => ∑ j, f j (ν ω) (ω (r j)) :=
@@ -113,7 +113,7 @@ theorem sumBound_38 (fl : G → Equiv.Perm H) (β ld c : ℕ) : ∃ c', c ≤ c'
     [Fintype X'] [Fintype R] [Fintype Λ] (ε : X' × H ≃ X) (lab : R → Option (ℕ × Bool))
     (V : (R → F) → (𝒜.submoduleInProof_23 → 𝒜.W) → submoduleInProof_3) (q : (R → F) → (X → Λ → 𝒜.W) → Prop) (r : X' → (R → F) → ℕ)
     (isUnitComap : H → Fin 𝒜.z × H → Bool × Fin β → Λ) (N N' : ℕ), 𝒜.SubringLamCondition → 𝒜.k < 𝒜.km →
-    RelativeInequalityAtEquivCondition 𝒜.𝓕 𝒜.p (𝒜.P.i₀ + 𝒜.k) fl β ld → DepSubmoduleSubgroupEquivDepData 𝒜.P 𝒜.k 𝒜.f lab V → (∀ o, MonoCondition 𝒜.Γ c (r o)) →
+    HasShiftGadgets 𝒜.𝓕 𝒜.p (𝒜.P.i₀ + 𝒜.k) fl β ld → DepSubmoduleSubgroupEquivDepData 𝒜.P 𝒜.k 𝒜.f lab V → (∀ o, MonoCondition 𝒜.Γ c (r o)) →
     (∀ o κ, c' * r o κ ≤ 𝒜.z) → card R ≤ 𝒜.nb → card X * 𝒜.Γ.logHeightLeFinrank_2 c' ≤ 𝒜.nb →
     (∀ κ, ValuationCondition 𝒜.σ₁ lab κ → ∑ o, (r o κ + 1) ≤ N') →
     mvPolynomialInProof_2 𝒜 c N (ValuationCondition 𝒜.σ₁ lab) V (fun κ a => adjoinEqTop (q κ a ∧ ∀ o, AddLeAddLeftCondition isUnitComap (r o κ) fun v => a (ε (o, v)))) →
@@ -141,9 +141,9 @@ theorem sumBound_38 (fl : G → Equiv.Perm H) (β ld c : ℕ) : ∃ c', c ≤ c'
     (fun κ a u => u.2.1 < r u.1 κ → ∀ v t, a (ε (u.1, v)) (isUnitComap v u.2 (true, t)) =
       a (ε (u.1, v + u.2.2)) (isUnitComap (v + u.2.2) u.2 (false, t)))
     (fun κ a u s => if u.2.1 < r u.1 κ then
-      submoduleInProof_231 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) fl (A u.2.2) (fun v t => a (ε (u.1, v)) (isUnitComap v u.2 t)) s else adjoinEqTop (s = none))
+      submoduleInProof_231 (𝓦 := (𝒜.next 1).tensorClass) fl (A u.2.2) (fun v t => a (ε (u.1, v)) (isUnitComap v u.2 t)) s else adjoinEqTop (s = none))
     (fun κ a u => encodeBound_2 (u.2.1 < r u.1 κ)
-      (submoduleInProof_231 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) fl (A u.2.2) fun v t => a (ε (u.1, v)) (isUnitComap v u.2 t)))
+      (submoduleInProof_231 (𝓦 := (𝒜.next 1).tensorClass) fl (A u.2.2) fun v t => a (ε (u.1, v)) (isUnitComap v u.2 t)))
     (fun κ a u => by
       by_cases hu : u.2.1 < r u.1 κ
       · simp only [hu, ite_true, forall_const]
@@ -166,8 +166,8 @@ theorem sumBound_38 (fl : G → Equiv.Perm H) (β ld c : ℕ) : ∃ c', c ≤ c'
       exact addLePow_4 (c := 1 + card H) (c' := 0) (subringInProof_5.inlMemInr subringInProof_5.fin (subringInProof_5.coeffEqSupport H)) (pow_zero _).ge)).mono (by omega))
     (fun _ v o => ε (o, v)) (fun _ _ _ _ h => congrArg Prod.fst (ε.injective h)) id
     (fun _ o v s => (hMonoConditionEqInl o).map fun m => (∃ c, condInProof fl s.1 c = v) ∧ s.2 < m)
-    (fun _ o v i => hc₁ ▸ monoConditionGt_3 (𝓦 := (𝒜.next 1).relativeInequalityAt_3) ((hr o).comp Sum.inl) (prodEvalIdentity o) fl A isUnitComap v i)
-    (fun _ o ω => cardInlGt (𝓦 := (𝒜.next 1).relativeInequalityAt_3) fl A hA' isUnitComap (fun i => ω (prodEvalIdentity o i)) ((hM o ω).trans (hz ..)))
+    (fun _ o v i => hc₁ ▸ monoConditionGt_3 (𝓦 := (𝒜.next 1).tensorClass) ((hr o).comp Sum.inl) (prodEvalIdentity o) fl A isUnitComap v i)
+    (fun _ o ω => cardInlGt (𝓦 := (𝒜.next 1).tensorClass) fl A hA' isUnitComap (fun i => ω (prodEvalIdentity o i)) ((hM o ω).trans (hz ..)))
     (fun ω hω => by
       rw [Fintype.sum_unique, ← hL, ← hn₁, ← mul_sum]
       exact Nat.mul_le_mul_left _ (hN _ (valuationConditionGtInl_2 hω)))

@@ -14,10 +14,10 @@ private lemma isClosedAevalIdentity {X : Type} (C : SpaceMvPolynomialIsCoveringM
   exact isClosed_eq h continuous_const
 
 private lemma continuousOnInProof_2 {w : ℂ → ℝ} {s : Set ℂ} (hs : IsOpen s) (hw : ContDiffOn ℝ 2 w s) :
-    ContinuousOn (relativeInequalityAtDet w) s := by
+    ContinuousOn (laplacian w) s := by
   have h1 : ContDiffOn ℝ 1 (fderiv ℝ w) s := hw.fderiv_of_isOpen hs (by norm_num)
   have h2 : ContinuousOn (fderiv ℝ (fderiv ℝ w)) s := h1.continuousOn_fderiv_of_isOpen hs le_rfl
-  unfold relativeInequalityAtDet
+  unfold laplacian
   exact ((h2.clm_apply continuousOn_const).clm_apply continuousOn_const).add
     ((h2.clm_apply continuousOn_const).clm_apply continuousOn_const)
 
@@ -168,7 +168,7 @@ theorem bGtHconn_3 : ModelConditionCondition_76 := by
     funext θ
     exact sumIdentity_266 (hC.2.2.2 _) a _
   have hB : jumpInProof_2 (fun t v => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), √(μ x) * ‖v‖) b r ≤
-      C.asIdealEqP * jumpInProof_2 (fun t v => √(relativeInequalityAtDet (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), w x) t) * ‖v‖) b r := by
+      C.asIdealEqP * jumpInProof_2 (fun t v => √(laplacian (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), w x) t) * ‖v‖) b r := by
     have hWcImpl := continuousOnInProof_2 (isClosedAevalIdentity C).isOpen_compl hW
     have hmonomial := contDiffOInclusion b hr.1.ne'
     have hnot := oInclusionNotMemAevalIdentity shrinkInProof hb hr.1 hr.2

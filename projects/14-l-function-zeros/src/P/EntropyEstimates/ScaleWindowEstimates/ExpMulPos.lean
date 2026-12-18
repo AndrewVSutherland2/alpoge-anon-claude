@@ -150,7 +150,7 @@ theorem mulBoundInProof_267 {g : TendstoFinsetSumCondition} {κ m n : ℕ} {i₀
   have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   exact mul_le_mul_of_nonneg_left hK hm0
 
-theorem famProductSubmodules_2 {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {C c : ℕ} {ε Θ : ℝ} {r κ m N : ℕ} {ϖ : ℝ≥0} {i₀ kl hMap : ℕ}
+theorem radius_pi_le_pow_four {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} {C c : ℕ} {ε Θ : ℝ} {r κ m N : ℕ} {ϖ : ℝ≥0} {i₀ kl hMap : ℕ}
     (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) {Q : Fin (m + 1) → ℕ}
     [∀ i, NeZero (Q i)] (J : ∀ α : matrixInProof_2 κ m, w.AtTopMeasureCondition sc (Q α.2) (icoIndicator_2 g i₀ kl hMap α))
     (B : MixedSampleSpace → AffineHeightSubfieldCondition (κ := κ) Q) (hB : IsUniformLocal B) :

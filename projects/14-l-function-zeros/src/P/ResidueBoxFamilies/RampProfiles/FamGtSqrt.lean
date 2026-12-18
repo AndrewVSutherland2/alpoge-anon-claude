@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.RampProfiles.NeZeroMatrixSubringBoxData
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.Framework.GaussianModelRealization.PartitionPaths.IsUniformLocalComp
 
 @[expose] public section
@@ -25,7 +25,7 @@ theorem distBound_44 {X : Type} [MetricSpace X] [RadialMetricAction X] [IsComple
     simp only [List.map_cons, List.foldr_cons, List.sum_cons]
     exact (distBound _ _ _ _).trans (add_le_add le_rfl ih)
 
-theorem famProductSubmodules {w : PairMemDomUpperData} {N : ℕ} {Γ : Type} [Fintype Γ] {F : Fin N → FamImpl w Γ} {S Λ e : ℝ}
+theorem distLeAdd_pi {w : PairMemDomUpperData} {N : ℕ} {Γ : Type} [Fintype Γ] {F : Fin N → FamImpl w Γ} {S Λ e : ℝ}
     (h : ∀ l, distLeAdd (F l) S Λ e) : distLeAdd (FamImpl.pi F) S (N * Λ) (N * e) := by
   intro X X' hX hX' τ inlInProof_57 hτ1 hpr
   have hExpLeMul_4 : ∀ l, IsUniformLocal fun o => X o l := fun l =>
@@ -64,8 +64,8 @@ theorem famGtSqrt_2 {w : PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepDa
     refine hXValueNonneg (smulInProof _ hy) ?_ ?_
     · nlinarith
     · exact mul_le_mul_of_nonneg_right hc hE0
-  have hpi := famProductSubmodules mulLeAdd
-  have hcoImpl := comapSubmodule_4 (FamilyOperations.uniqueApplySymmApply (zMod_91 σ r Q)) hpi
+  have hpi := distLeAdd_pi mulLeAdd
+  have hcoImpl := distLeAdd_comap (FamilyOperations.uniqueApplySymmApply (zMod_91 σ r Q)) hpi
   refine hXValueNonneg hcoImpl (le_of_eq ?_) (le_of_eq ?_) <;> push_cast <;> ring
 
 end ArtinLSeries.RampProfiles.SumMapToListMeasureRealMonoTheory

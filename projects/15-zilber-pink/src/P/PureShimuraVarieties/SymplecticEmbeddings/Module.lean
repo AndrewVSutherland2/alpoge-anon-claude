@@ -38,7 +38,7 @@ theorem addIdentity_967 (j : i * i = -1) (c : ∀ x ∈ U, i * ρ x = ρ x * i) 
   simp only [map_sub, map_add, map_mul]
   linear_combination (norm := noncomm_ring) mulIdentity_1396 (t := t) c p * Λ U t ρ q' + t i * mulIdentity_1396 (t := t) c q * Λ U t ρ q' +
     j' * (Λ U t ρ q * Λ U t ρ q')
-theorem evalDistinctEqComapSubmodule (s : ∀ (c : ℚ) x, t (c • x) = (c : ℂ) • t x) (s' : ∀ (c : ℚ) x, t' (c • x) = (c : ℂ) • t' x)
+theorem exists_hom_adjoin_of_ker_le (s : ∀ (c : ℚ) x, t (c • x) = (c : ℂ) • t x) (s' : ∀ (c : ℚ) x, t' (c • x) = (c : ℂ) • t' x)
     (n : Function.Injective t') (j : i * i = -1) (c : ∀ x ∈ U, i * ρ x = ρ x * i) (j' : i' * i' = -1)
     (c' : ∀ x ∈ U, i' * ρ' x = ρ' x * i') (h : ∀ p q, Λ U t ρ p + t i * Λ U t ρ q = 0 → Λ U t' ρ' p = 0 ∧ Λ U t' ρ' q = 0) :
     ∃ α : A →ₗ[ℚ] A', α 1 = 1 ∧ α i = i' ∧ (∀ x ∈ U, α (ρ x) = ρ' x) ∧
@@ -108,8 +108,8 @@ theorem totalDegreeEqAeval_2 (l1 : SiegelModularVarieties.ComplexStructureFacts)
 theorem subalgebraIff_13 (l1 : SiegelModularVarieties.ComplexStructureFacts) (h : subfieldInProof_2 y U ρ τ i) (h' : Real D U ρ' y τ') (j : i' * i' = -1) (c : ∀ x ∈ U, i' * ρ' x = ρ' x * i') :
     ∃ α : matrixSymplecticGroup g ℚ →ₗ[ℚ] matrixSymplecticGroup g' ℚ, α 1 = 1 ∧ α i = i' ∧ (∀ x ∈ U, α (ρ x) = ρ' x) ∧
       (∀ a ∈ subalgebraInProof_20 U ρ i, ∀ b ∈ subalgebraInProof_20 U ρ i, α (a * b) = α a * α b) ∧ ∀ a', a' ∈ subalgebraInProof_20 U ρ' i' ↔ ∃ a ∈ subalgebraInProof_20 U ρ i, α a = a' :=
-  evalDistinctEqComapSubmodule matrixIdentity_83 matrixIdentity_83 matrixIdentity_52 h.im.1 h.im.2.2 j c (totalDegreeEqAeval_2 l1 h h')
-theorem relativeInequalityAtMono (l1 : SiegelModularVarieties.ComplexStructureFacts) : IsOfFinOrderExpCondition := fun _ _ => ⟨0, fun _ _ _ _ _ h _ _ _ h' j c =>
+  exists_hom_adjoin_of_ker_le matrixIdentity_83 matrixIdentity_83 matrixIdentity_52 h.im.1 h.im.2.2 j c (totalDegreeEqAeval_2 l1 h h')
+theorem exists_adjoin_hom_of_embeddings (l1 : SiegelModularVarieties.ComplexStructureFacts) : IsOfFinOrderExpCondition := fun _ _ => ⟨0, fun _ _ _ _ _ h _ _ _ h' j c =>
   (subalgebraIff_13 l1 h h' j c).imp fun _ a => ⟨a.1, a.2.1, a.2.2.1, a.2.2.2.1⟩⟩
 
 end PureShimura.SymplecticEmbeddings.hMap_21

@@ -23,10 +23,10 @@ theorem expCondition_10 {φ : ℂ → ℝ} {C : ℝ} (h : ∀ u ∈ HsInProof, �
   exact aLeB_7 (by nlinarith [h u hu]) (by positivity)
 where aLeB_7 {a b : ℝ} (h : a ^ 2 ≤ b ^ 2) (hb : 0 ≤ b) : a ≤ b := (abs_le_of_sq_le_sq' h hb).2
 
-theorem valueEqZero_1372 {f : ℂ → ℝ} {u : ℂ} {c : ℝ} (h : ∀ᶠ z in 𝓝 u, f z = c) : relativeInequalityAtDet f u = 0 := by
+theorem valueEqZero_1372 {f : ℂ → ℝ} {u : ℂ} {c : ℝ} (h : ∀ᶠ z in 𝓝 u, f z = c) : laplacian f u = 0 := by
   have hz : ∀ s : ℂ, (fun z => fderiv ℝ f z s) =ᶠ[𝓝 u] fun _ => 0 := fun s =>
     (Filter.EventuallyEq.fderiv (𝕜 := ℝ) (f := fun _ => c) h).mono fun z hz => by simp [hz]
-  rw [relativeInequalityAtDet, (hz 1).fderiv_eq, (hz I).fderiv_eq]
+  rw [laplacian, (hz 1).fderiv_eq, (hz I).fderiv_eq]
   simp
 
 theorem xLeMul {H : matrixSymplecticGroup g ℝ} (hH : H.PosDef) (P : subringInProof_9 g r ℝ →ₗ[ℝ] subringInProof_9 g r ℝ) (h1 : ∀ x, P (P x) = P x)
@@ -118,7 +118,7 @@ theorem hconnSubring : IdealConditionSubringCondition := by
   have h0 : ∀ p ∈ S, 0 ≤ traceMvPolynomial (matrixCardIdentity (X.pr p.2.1)) (Q (X.v p.2.1)) (Q (X.v p.2.1)) := fun p hp =>
     traceIdentity_33 _ _ _ ▸ (aIdentity_45 (hpos p hp) _).1
   have key : ∀ (β : ℂ → inrIdentitySubmodule G d e) (u : ℂ), AnalyticAt ℂ β u → (∀ᶠ t in 𝓝 u, β t ∈ S) →
-      0 ≤ relativeInequalityAtDet (fun t => φ (β t)) u ∧ (relativeInequalityAtDet (fun t => φ (β t)) u = 0 → matrixInProof_35 ℝ (fun t => Q (X.v (β t).2.1)) u 1 = 0) :=
+      0 ≤ laplacian (fun t => φ (β t)) u ∧ (laplacian (fun t => φ (β t)) u = 0 → matrixInProof_35 ℝ (fun t => Q (X.v (β t).2.1)) u 1 = 0) :=
     fun β u hβ hS => by
     have hu := hS.self_of_nhds
     refine sq _ _ _ _ _ _ u (analyticAtRestrictScalarsGt aH hβ hu) (analyticAtRestrictScalarsGt powIdentity_7 hβ hu) (analyticAtRestrictScalarsGt ay hβ hu)

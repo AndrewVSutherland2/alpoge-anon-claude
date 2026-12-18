@@ -42,73 +42,73 @@ theorem expStrictBound_5 (hh : 0 < h) (hη : 0 < η) {μ : ℝ} (hμ : 0 < μ) :
 
 theorem notMemOfPredEqNotLe (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {k : ℤ} {μ : ℝ}
     (hk : h * Real.exp (k * η) < μ)
-    (hμ : μ ∉ artinLSeries_5 (artinLSeriesCutOutInWeight_3 h)) : ¬ ExpCondition_10 h η β k := by
+    (hμ : μ ∉ tailSet (centerScale h)) : ¬ ExpCondition_10 h η β k := by
   rintro ⟨h1, -⟩
-  simp only [artinLSeries_5, Set.mem_ofPred_eq, not_le] at hμ
+  simp only [tailSet, Set.mem_ofPred_eq, not_le] at hμ
   have hh := hN.h_pos
   have hβ := hN.hLe_12
-  unfold artinLSeriesCutOutInWeight_3 at h1 hμ
+  unfold centerScale at h1 hμ
   norm_num at hμ
   nlinarith
 
 theorem mulBoundInProof_71 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {l : ℕ} (hl : l ≤ stepCount β r) {μ b₁ b₂ : ℝ}
     (hb : b₁ ≤ b₂) :
     maxMin_4 h β r b₁ (r * b₁) l μ ≤ maxMin_4 h β r b₂ (r * b₂) l μ := by
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; linarith [hN.h_pos]
-  have hρ : (0 : ℝ) < artinLSeriesCutOutInWeight_2 β r := by
-    have := hN.hOneLeR; unfold artinLSeriesCutOutInWeight_2; positivity
+  have ha : 0 < centerScale h := by unfold centerScale; linarith [hN.h_pos]
+  have hρ : (0 : ℝ) < interpDenominator β r := by
+    have := hN.hOneLeR; unfold interpDenominator; positivity
   unfold maxMin_4
   apply div_le_div_of_nonneg_right _ (by positivity)
-  have hab : artinLSeriesCutOutInWeight_3 h * b₁ ≤ artinLSeriesCutOutInWeight_3 h * b₂ := mul_le_mul_of_nonneg_left hb ha.le
-  have hm1 : min (artinLSeriesCutOutInWeight_3 h * b₁) μ ≤ min (artinLSeriesCutOutInWeight_3 h * b₂) μ := min_le_min_right _ hab
-  have hm2Impl : min (artinLSeriesCutOutInWeight_3 h * b₂) μ ≤ min (artinLSeriesCutOutInWeight_3 h * b₁) μ + (artinLSeriesCutOutInWeight_3 h * b₂ - artinLSeriesCutOutInWeight_3 h * b₁) := by
-    rcases le_total (artinLSeriesCutOutInWeight_3 h * b₁) μ with h' | h'
-    · rw [min_eq_left h']; linarith [min_le_left (artinLSeriesCutOutInWeight_3 h * b₂) μ]
-    · rw [min_eq_right h']; linarith [min_le_right (artinLSeriesCutOutInWeight_3 h * b₂) μ]
-  have hg : |max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b₂) μ - 3 * artinLSeriesCutOutInWeight_3 h * b₂ - 2 * μ) -
-      max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b₁) μ - 3 * artinLSeriesCutOutInWeight_3 h * b₁ - 2 * μ)| ≤
-        3 * (artinLSeriesCutOutInWeight_3 h * b₂ - artinLSeriesCutOutInWeight_3 h * b₁) := by
+  have hab : centerScale h * b₁ ≤ centerScale h * b₂ := mul_le_mul_of_nonneg_left hb ha.le
+  have hm1 : min (centerScale h * b₁) μ ≤ min (centerScale h * b₂) μ := min_le_min_right _ hab
+  have hm2Impl : min (centerScale h * b₂) μ ≤ min (centerScale h * b₁) μ + (centerScale h * b₂ - centerScale h * b₁) := by
+    rcases le_total (centerScale h * b₁) μ with h' | h'
+    · rw [min_eq_left h']; linarith [min_le_left (centerScale h * b₂) μ]
+    · rw [min_eq_right h']; linarith [min_le_right (centerScale h * b₂) μ]
+  have hg : |max 0 (6 * min (centerScale h * b₂) μ - 3 * centerScale h * b₂ - 2 * μ) -
+      max 0 (6 * min (centerScale h * b₁) μ - 3 * centerScale h * b₁ - 2 * μ)| ≤
+        3 * (centerScale h * b₂ - centerScale h * b₁) := by
     rw [max_comm (0 : ℝ), max_comm (0 : ℝ)]
     refine (abs_max_sub_max_le_abs _ _ (0 : ℝ)).trans ?_
     rw [abs_le]; constructor <;> linarith
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
   have hs : |(stepCount β r : ℝ) / 2 - l| ≤ stepCount β r / 2 := by
     rw [abs_le]; constructor <;> linarith [(Nat.cast_nonneg l : (0 : ℝ) ≤ l)]
-  have hp : -(3 * (artinLSeriesCutOutInWeight_3 h * b₂ - artinLSeriesCutOutInWeight_3 h * b₁) * ((stepCount β r : ℝ) / 2)) ≤
-      (max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b₂) μ - 3 * artinLSeriesCutOutInWeight_3 h * b₂ - 2 * μ) -
-        max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b₁) μ - 3 * artinLSeriesCutOutInWeight_3 h * b₁ - 2 * μ)) *
+  have hp : -(3 * (centerScale h * b₂ - centerScale h * b₁) * ((stepCount β r : ℝ) / 2)) ≤
+      (max 0 (6 * min (centerScale h * b₂) μ - 3 * centerScale h * b₂ - 2 * μ) -
+        max 0 (6 * min (centerScale h * b₁) μ - 3 * centerScale h * b₁ - 2 * μ)) *
         ((stepCount β r : ℝ) / 2 - l) := by
     refine le_trans ?_ (neg_abs_le _)
     rw [abs_mul, neg_le_neg_iff]
     exact mul_le_mul hg hs (abs_nonneg _) (by linarith)
   have hr : (0 : ℝ) ≤ r := Nat.cast_nonneg r
-  have hδ : 0 ≤ 3 * artinLSeriesCutOutInWeight_3 h * r * (b₂ - b₁) :=
+  have hδ : 0 ≤ 3 * centerScale h * r * (b₂ - b₁) :=
     mul_nonneg (mul_nonneg (by linarith) hr) (by linarith)
   nlinarith
 
 theorem mulLeOne_5 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {l : ℕ} (hl : l ≤ stepCount β r) {μ b : ℝ} (hμ : 0 ≤ μ)
     (hb0Impl : 0 ≤ b) (hb1 : b ≤ 1) : maxMin_4 h β r b (r * b) l μ ≤ 1 := by
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; linarith [hN.h_pos]
+  have ha : 0 < centerScale h := by unfold centerScale; linarith [hN.h_pos]
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
-  have hρ : ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hρ : ((interpDenominator β r : ℕ) : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
   have hw : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
-  have kInProof : (0 : ℝ) < artinLSeriesCutOutInWeight_2 β r := by rw [hρ]; positivity
+  have kInProof : (0 : ℝ) < interpDenominator β r := by rw [hρ]; positivity
   unfold maxMin_4
   rw [div_le_one (by positivity)]
-  have hg0 : 0 ≤ max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) := le_max_left _ _
-  have hg : max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) ≤ 3 * artinLSeriesCutOutInWeight_3 h * b := by
+  have hg0 : 0 ≤ max 0 (6 * min (centerScale h * b) μ - 3 * centerScale h * b - 2 * μ) := le_max_left _ _
+  have hg : max 0 (6 * min (centerScale h * b) μ - 3 * centerScale h * b - 2 * μ) ≤ 3 * centerScale h * b := by
     apply max_le (by positivity)
-    linarith [min_le_left (artinLSeriesCutOutInWeight_3 h * b) μ]
+    linarith [min_le_left (centerScale h * b) μ]
   have hl' : (l : ℝ) ≤ stepCount β r := by exact_mod_cast hl
   have hs : (stepCount β r : ℝ) / 2 - l ≤ stepCount β r / 2 := by
     linarith [(Nat.cast_nonneg l : (0 : ℝ) ≤ l)]
-  have hp : max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) * ((stepCount β r : ℝ) / 2 - l) ≤
-      3 * artinLSeriesCutOutInWeight_3 h * b * ((stepCount β r : ℝ) / 2) := by
-    calc _ ≤ max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * b) μ - 3 * artinLSeriesCutOutInWeight_3 h * b - 2 * μ) * ((stepCount β r : ℝ) / 2) :=
+  have hp : max 0 (6 * min (centerScale h * b) μ - 3 * centerScale h * b - 2 * μ) * ((stepCount β r : ℝ) / 2 - l) ≤
+      3 * centerScale h * b * ((stepCount β r : ℝ) / 2) := by
+    calc _ ≤ max 0 (6 * min (centerScale h * b) μ - 3 * centerScale h * b - 2 * μ) * ((stepCount β r : ℝ) / 2) :=
           mul_le_mul_of_nonneg_left hs hg0
       _ ≤ _ := mul_le_mul_of_nonneg_right hg (by positivity)
   rw [hρ]
-  have h1 : artinLSeriesCutOutInWeight_3 h * b * ((r : ℝ) + stepCount β r) ≤ artinLSeriesCutOutInWeight_3 h * ((r : ℝ) + stepCount β r) :=
+  have h1 : centerScale h * b * ((r : ℝ) + stepCount β r) ≤ centerScale h * ((r : ℝ) + stepCount β r) :=
     mul_le_mul_of_nonneg_right (by nlinarith) (by positivity)
   nlinarith
 
@@ -157,7 +157,7 @@ theorem addBound_554 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ)
 theorem toNNRealBound_13 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) {l : ℕ} (hl : l ≤ stepCount β r) (j : ℕ)
     (k : ℤ) :
     PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l j k ≤
-      1 + Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * artinLSeriesCutOutInWeight_2 β r)) := by
+      1 + Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * interpDenominator β r)) := by
   unfold PpImpl
   split_ifs
   · unfold matrixInProof_201
@@ -210,16 +210,16 @@ theorem ofApplyEqZero_3 {P : MatrixInProof} {j : ℕ} (hP : ∀ k, P j k = 0) : 
   · rfl
 
 theorem toNNRealOfApply_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {n : ℕ} (hrn : r ≤ n) (i : ℕ) :
-    ProjectiveLineCones.MeasurableConditionCondition (r := stepCount β r) n fun l j μ => (Real.toNNReal (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ +
-        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * η)) μ else 0)) := by
+    ProjectiveLineCones.MeasurableConditionCondition (r := stepCount β r) n fun l j μ => (Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ +
+        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)) := by
   intro l
   have hl : (l : ℕ) ≤ stepCount β r := Nat.lt_succ_iff.mp l.is_lt
   have hIcoInclusion : MeasurableSet (expLog_3 h η k₀) :=
     (measurableSet_lt measurable_const measurable_id).inter
       (measurableSet_le measurable_id measurable_const)
-  refine ⟨fun j => ?_, ⟨Real.toNNReal (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) *
-      (1 + Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * artinLSeriesCutOutInWeight_2 β r))) +
-      Real.toNNReal (30 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * η), fun j μ => ?_⟩, fun j μ => ?_, fun m hm => ?_⟩
+  refine ⟨fun j => ?_, ⟨Real.toNNReal (3 * centerScale h * interpDenominator β r) *
+      (1 + Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * interpDenominator β r))) +
+      Real.toNNReal (30 * centerScale h * interpDenominator β r * η), fun j μ => ?_⟩, fun j μ => ?_, fun m hm => ?_⟩
   · refine (measurable_const.mul (measurableOfApply_3 _ j)).add ?_
     by_cases hj : j < r
     · simp only [hj, ↓reduceIte]
@@ -239,9 +239,9 @@ theorem toNNRealOfApply_2 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) {n :
     simp [ofApplyEqZero_3 (fun k => valueEqZero_1326 hN i l hm' k), Nat.not_lt.mpr hm']
 
 theorem toNNRealIdentity_25 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i : ℕ) (l : Fin (stepCount β r + 1)) (j : ℕ) {μ : ℝ}
-    (hμ : μ ∉ artinLSeries_5 (artinLSeriesCutOutInWeight_3 h)) : (Real.toNNReal (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ +
-        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * η)) μ else 0)) = (Real.toNNReal (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (0 : Fin (stepCount β r + 1))).of_applyInProof h η j μ +
-        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * η)) μ else 0)) := by
+    (hμ : μ ∉ tailSet (centerScale h)) : (Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ +
+        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)) = (Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (0 : Fin (stepCount β r + 1))).of_applyInProof h η j μ +
+        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)) := by
   have hst : (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) l).of_applyInProof h η j μ =
       (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) ((0 : Fin (stepCount β r + 1)) : ℕ)).of_applyInProof h η j μ := by
     unfold MatrixInProof.of_applyInProof
@@ -252,11 +252,11 @@ theorem toNNRealIdentity_25 (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i
     · rfl
   rw [hst]
 
-theorem addLeToNNReal (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : ℕ) {μ : ℝ} (hμ : μ ∉ artinLSeries_5 (artinLSeriesCutOutInWeight_3 h)) (hj : j < r)
+theorem addLeToNNReal (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : ℕ) {μ : ℝ} (hμ : μ ∉ tailSet (centerScale h)) (hj : j < r)
     (hc : (countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i)).of_applyInProof h η 0 μ ≠ 0) :
-    3 * artinLSeriesCutOutInWeight_3 h * ((2 * r : ℝ) + stepCount β r / 2) + μ * stepCount β r / 2 ≤
-      (((Real.toNNReal (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (0 : Fin (stepCount β r + 1))).of_applyInProof h η j μ +
-        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * η)) μ else 0)) : ℝ≥0) : ℝ) := by
+    3 * centerScale h * ((2 * r : ℝ) + stepCount β r / 2) + μ * stepCount β r / 2 ≤
+      (((Real.toNNReal (3 * centerScale h * interpDenominator β r) * (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) (0 : Fin (stepCount β r + 1))).of_applyInProof h η j μ +
+        (if j < r then (expLog_3 h η k₀).indicator (fun _ => Real.toNNReal (30 * centerScale h * interpDenominator β r * η)) μ else 0)) : ℝ≥0) : ℝ) := by
   have hh := hN.h_pos
   have hβ := hN.hLe_12
   have filterInProof_54 := hN.hValuePos
@@ -285,23 +285,23 @@ theorem addLeToNNReal (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : �
       exact_mod_cast this
   have hst :
       (PpImpl h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) ((0 : Fin (stepCount β r + 1)) : ℕ)).of_applyInProof h η j μ =
-      Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * artinLSeriesCutOutInWeight_2 β r)) := by
+      Real.toNNReal ((2 - 4 / 5 * β) * stepCount β r / (3 * interpDenominator β r)) := by
     unfold MatrixInProof.of_applyInProof
     simp only [hμ0, ↓reduceIte]
     unfold PpImpl
     simp only [hni, hw, hj, ↓reduceIte]
   rw [hst, Set.indicator_of_mem hmem]
   simp only [hj, ↓reduceIte]
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; linarith
+  have ha : 0 < centerScale h := by unfold centerScale; linarith
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
   have hw0 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
-  have kInProof : (0 : ℝ) < artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; push_cast; positivity
+  have kInProof : (0 : ℝ) < interpDenominator β r := by unfold interpDenominator; push_cast; positivity
   rw [NNReal.coe_add, NNReal.coe_mul,
     Real.coe_toNNReal _ (mul_pos (mul_pos (by norm_num) ha) kInProof).le,
     Real.coe_toNNReal _ (div_nonneg (mul_nonneg (by linarith) hw0) (by positivity)),
     Real.coe_toNNReal _ (mul_pos (mul_pos (mul_pos (by norm_num) ha) kInProof) hN.hValuePos_2).le]
-  have e1 : 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * ((2 - 4 / 5 * β) * stepCount β r / (3 * artinLSeriesCutOutInWeight_2 β r)) =
-      artinLSeriesCutOutInWeight_3 h * (2 - 4 / 5 * β) * stepCount β r := by
+  have e1 : 3 * centerScale h * (interpDenominator β r : ℝ) * ((2 - 4 / 5 * β) * stepCount β r / (3 * interpDenominator β r)) =
+      centerScale h * (2 - 4 / 5 * β) * stepCount β r := by
     field_simp
   rw [e1]
   have hr' : (1200 : ℝ) * r ≤ stepCount β r := by
@@ -310,17 +310,17 @@ theorem addLeToNNReal (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (i j : �
       rw [le_div_iff₀ filterInProof_54]
       nlinarith
     linarith
-  have hμ' : μ < 19 / 25 * artinLSeriesCutOutInWeight_3 h := by
-    simp only [artinLSeries_5, Set.mem_ofPred_eq, not_le] at hμ
+  have hμ' : μ < 19 / 25 * centerScale h := by
+    simp only [tailSet, Set.mem_ofPred_eq, not_le] at hμ
     norm_num at hμ
     linarith
-  have H1 : μ * stepCount β r ≤ 19 / 25 * artinLSeriesCutOutInWeight_3 h * stepCount β r := mul_le_mul_of_nonneg_right hμ'.le hw0
-  have H2 : artinLSeriesCutOutInWeight_3 h * stepCount β r * β ≤ artinLSeriesCutOutInWeight_3 h * stepCount β r * (1 / 20) :=
+  have H1 : μ * stepCount β r ≤ 19 / 25 * centerScale h * stepCount β r := mul_le_mul_of_nonneg_right hμ'.le hw0
+  have H2 : centerScale h * stepCount β r * β ≤ centerScale h * stepCount β r * (1 / 20) :=
     mul_le_mul_of_nonneg_left hβ (mul_nonneg ha.le hw0)
-  have H3Impl : artinLSeriesCutOutInWeight_3 h * (1200 * r) ≤ artinLSeriesCutOutInWeight_3 h * stepCount β r := mul_le_mul_of_nonneg_left hr' ha.le
-  have CharZeroIsAlgClosedCondition_2 : 0 ≤ 30 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * η :=
+  have H3Impl : centerScale h * (1200 * r) ≤ centerScale h * stepCount β r := mul_le_mul_of_nonneg_left hr' ha.le
+  have CharZeroIsAlgClosedCondition_2 : 0 ≤ 30 * centerScale h * interpDenominator β r * η :=
     (mul_pos (mul_pos (mul_pos (by norm_num) ha) kInProof) hN.hValuePos_2).le
-  have PolynomialIsAlgebraicCondition : 0 ≤ artinLSeriesCutOutInWeight_3 h * r := mul_nonneg ha.le (by linarith)
+  have PolynomialIsAlgebraicCondition : 0 ≤ centerScale h * r := mul_nonneg ha.le (by linarith)
   nlinarith
 
 end ArtinLSeries.ProductFamilyEstimates.ToNNRealEqZeroHPosTheory

@@ -7,7 +7,7 @@ public import P.BombieriLangHeights.DivisorialModels.ModMonomialCoeffModMonomial
 
 noncomputable section
 namespace Arithmetic.TowerFactorials
-open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftLangCondition
+open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace LiftCondition_39
 

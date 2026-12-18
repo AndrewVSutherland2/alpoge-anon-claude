@@ -8,7 +8,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof varWeight supportSup hom mvPolynomialInProof_53 subfieldInProof_16 subfieldInProof_33 subfieldInProof_30 inrAevalIff)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof varWeight supportSup hom mvPolynomialInProof_53 subfieldInProof_16 subfieldInProof_33 subfieldInProof_30 inrAevalIff)
 
 namespace PrimeMvPolynomialCondition_21
 
@@ -87,8 +87,8 @@ open PrimeMvPolynomialCondition_21 in
 theorem leTransArithmetic : PrimeMvPolynomialCondition_21 := by
   intro ι κ _ _ n s k hn hnk τ u g p _ ρ E hτ j hj hg A hA
   have hk : 1 ≤ k := le_trans hn hnk
-  obtain ⟨h1, h2⟩ := Arithmetic.E.ConstantHAbcStatementCondition.transLeCeilLe Arithmetic.E.ConstantHAbcStatementCondition.exa Arithmetic.E.ConstantHAbcStatementCondition.castPosOut
-    Arithmetic.E.ConstantHAbcStatementCondition.haveICharP_2 ι Empty Unit n s k hn hnk τ (fun i => i.elim) (mvPolynomialInProof_138 u) (fun j _ => g j) p hτ j hj ()
+  obtain ⟨h1, h2⟩ := Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.transLeCeilLe Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.exa Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.castPosOut
+    Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.haveICharP_2 ι Empty Unit n s k hn hnk τ (fun i => i.elim) (mvPolynomialInProof_138 u) (fun j _ => g j) p hτ j hj ()
     (by simpa [mvPolynomialInProof_138] using hk) hg A hA
   rw [subfieldIdentity_31] at h1 h2
   rw [subfieldInProof_91] at h2
@@ -98,5 +98,5 @@ theorem leTransArithmetic : PrimeMvPolynomialCondition_21 := by
   have hinj : Function.Injective (Sum.map (Empty.elim : Empty → κ) (id : (Fin s × Unit) × Fin 2 → _)) :=
     Sum.map_injective.2 ⟨fun a => a.elim, Function.injective_id⟩
   rw [hr] at h2
-  have hle := renameElimInrLe p (ResidueGeometry.PrimeFieldClosure p) n (Arithmetic.E.ConstantHAbcStatementCondition.traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) hinj
+  have hle := renameElimInrLe p (ResidueGeometry.PrimeFieldClosure p) n (Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.traceEqMul k) (evalWittVector_2 p n (homogenizedSystem n k τ E ρ u)) hinj
   exact (mul_le_mul' (sup_le_sup_left hle _) le_rfl) h2

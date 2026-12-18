@@ -60,7 +60,7 @@ import P.PointedCurveHeights.NodalFamilyLemmas.LetIIntermediateField
 import P.PointedCurveHeights.NodalFamilyLemmas.SubmonoidConditionMap
 import P.PointedCurveHeights.NodalFamilyLemmas.LetIAlgebraMapMap
 import P.PointedCurveHeights.NodalFamilyLemmas.NatDegreeCoeff
-import P.PointedCurveHeights.NodalFamilyLemmas.LangCondition
+import P.PointedCurveHeights.NodalFamilyLemmas.RootHeightLeParamHeight
 import P.PointedCurveHeights.NodalFamilyLemmas.DistBound
 import P.PointedCurveHeights.NodalFamilyLemmas.SmulNeZeroMulZero
 import P.PointedCurveHeights.NodalFamilyLemmas.AlgebraicGeometryPresheaf
@@ -73,7 +73,7 @@ import P.PointedCurveHeights.NodalFamilyLemmas.GenAlgebraicClosureMap
 import P.PointedCurveHeights.NodalFamilyLemmas.HbAevalValSurjective
 import P.PointedCurveHeights.NodalFamilyLemmas.Tangent
 import P.PointedCurveHeights.NodalFamilyLemmas.IsOpenConstAnd
-import P.PointedCurveHeights.NodalFamilyLemmas.Isomorphic
+import P.PointedCurveHeights.NodalFamilyLemmas.StalkEquivLocalRing
 import P.PointedCurveHeights.NodalFamilyLemmas.Reindex
 import P.PointedCurveHeights.NodalFamilyLemmas.HclosureHpres
 import P.PointedCurveHeights.FamilyHeightBounds.ArithmeticSmoothCurve
@@ -110,7 +110,7 @@ theorem filterInProof_2 : BirationalData where
   restrictInProof_91 := letIAlgebraMapMap
   clearS := avoidsCenters
   restrictInProof_28 := natDegreeCoeff
-  langCondition_14 := rootHeightLeParamHeight
+  rootHeightLeParamHeight := rootHeightLeParamHeight
   restrictInProof_63 := rootArithmetic_7
   restrictInProof_76 := mulGtNormGt
   restrictInProof_90 := filterKey

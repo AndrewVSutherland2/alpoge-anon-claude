@@ -164,12 +164,12 @@ theorem mulEqAdd_50 (A B : Matrix (Fin 3) (Fin 3) K) :
 
 variable {π : K}
 
-theorem productSubmodulesNeZero (hValuationLtOne : v π = 1) : π ≠ 0 := by
+theorem ne_zero_of_valuation_eq_one (hValuationLtOne : v π = 1) : π ≠ 0 := by
   rintro rfl; simp at hValuationLtOne
 
 theorem contDiffAtEqDeriv (hπ : θ π = π) (hValuationLtOne : v π = 1) (hO : ∀ g, 0 ≤ v g → 1 ≤ v (θ g)) {y : K}
     (hy : y ≠ 0) : 0 ≤ v (θ y / y) := by
-  have hValueNeZero := productSubmodulesNeZero hValuationLtOne
+  have hValueNeZero := ne_zero_of_valuation_eq_one hValuationLtOne
   have key : ∀ m : ℕ, ∀ y : K, v y = ((m : ℤ) : WithTop ℤ) → 0 ≤ v (θ y / y) := by
     intro m
     induction m with
@@ -210,7 +210,7 @@ theorem polynomialIdentityWithTop (hπ : θ π = π) (hValuationLtOne : v π = 1
     (A B Y : Matrix (Fin 3) (Fin 3) K) (hA : AddValuationCondition_3 (v := v) A) (hB : AddValuationCondition_3 (v := v) B)
     (hA3 : (A.map (polynomialIdentity v)) ^ 3 = 0) (frameInProof_3 : (B.map (polynomialIdentity v)) ^ 3 = 0)
     (hY : Y.map θ = A * Y - Y * B) : AddValuationCondition_3 (v := v) Y := by
-  have hValueNeZero := productSubmodulesNeZero hValuationLtOne
+  have hValueNeZero := ne_zero_of_valuation_eq_one hValuationLtOne
   have hPowEqWithTop : ∀ k : ℕ, v (π ^ k) = ((k : ℤ) : WithTop ℤ) := by
     intro k; rw [AddValuation.map_pow, hValuationLtOne]; simp
   have step : ∀ k : ℕ, AddValuationCondition_3 (v := v) (π ^ (k + 1) • Y) → AddValuationCondition_3 (v := v) (π ^ k • Y) := by

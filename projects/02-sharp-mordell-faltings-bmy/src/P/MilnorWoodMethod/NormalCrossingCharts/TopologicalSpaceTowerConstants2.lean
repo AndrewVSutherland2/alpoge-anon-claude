@@ -30,7 +30,7 @@ def TopologicalSpaceMulActionCondition_15 : Prop := ∀ (X Z G T : Type) [Topolo
   C.MvPolynomialEvalCondition → MatrixSquareAlternatingBlockData G π C.Ω → MulActionShiftLeafData G C π c w μ a u → C.MvPolynomialEvalCondition_7 β e σ r₀ →
   (∀ i, ContinuousOnIccCondition G π (σ i) (MatrixAlgCondition c (m i))) → (∀ c, b = some c → c ∈ aevalIdentity_13 C) → ∀ᶠ r in 𝓝[>] (0 : ℝ),
     |jumpInProof_2 (fun t => ⇑(∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), a x)) b r - ∑ i with β i = b, m i| ≤
-      C.asIdealEqP * jumpInProof_2 (fun t v => √(relativeInequalityAtDet (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), w x) t) * ‖v‖) b r
+      C.asIdealEqP * jumpInProof_2 (fun t v => √(laplacian (fun t => ∑ᶠ x ∈ C.detLogIff (mvPolynomialEqAeval t), w x) t) * ‖v‖) b r
 
 def TopologicalSpaceMulActionCondition_16 : Prop := ∀ (X Z G T : Type) [TopologicalSpace X] [TopologicalSpace Z] [Group G] [MulAction G Z]
   [MulAction G T] [Nonempty T] (C : SpaceMvPolynomialIsCoveringMapOnData X 1) (π : Z → X) (c : T → T → ℝ) (s : Z → ℂ) (L : X → ℝ) (δ : ℝ)
@@ -72,7 +72,7 @@ def AnalyticAtBallCondition {X : Type} {n : ℕ} (T : ValuationAlgebraMapNatTrac
   AnalyticAt ℂ ζ 0 ∧ ζ 0 ∈ ball T.c (2 * T.r) ∧ ∀ᶠ s in 𝓝[≠] (0 : ℂ), ζ s ∈ T.mvPolynomialEqAdjoin
 
 def TopologicalSpaceSpaceCondition_10 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (T : ValuationAlgebraMapNatTraceDualData X n) (θ : X → ℝ)
-  (a : Fin n → ℕ) (ζ : ℂ → Space n), U.IsConnectedCondition → T.MonoMonotoneFiniteSetoidData U → T.IsomorphicImpl_2 θ (fun ζ => (∏ i, ζ i ^ a i)⁻¹) → AnalyticAtBallCondition T ζ →
+  (a : Fin n → ℕ) (ζ : ℂ → Space n), U.IsConnectedCondition → T.MonoMonotoneFiniteSetoidData U → T.BoundedDiffLogNormSq θ (fun ζ => (∏ i, ζ i ^ a i)⁻¹) → AnalyticAtBallCondition T ζ →
     U.PowerSeriesCoeffCondition (T.ι ∘ ζ) ∧ LogCondition_2 (T.ι ∘ ζ) θ (-∑ i, a i * analyticOrderNatAt (fun s => ζ s i) 0)
 
 def TopologicalSpaceElimCondition_2 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (T : Fin N → ValuationAlgebraMapNatTraceDualData X n),
@@ -81,17 +81,17 @@ def TopologicalSpaceElimCondition_2 : Prop := ∀ (n N : ℕ) (X : Type) [Topolo
       ∃ γ ζ, AnalyticAtBallCondition (T γ) ζ ∧ ζ 0 ∈ closedBall (T γ).c (T γ).r ∧ σ =ᶠ[𝓝[≠] 0] (T γ).ι ∘ ζ
 
 def TopologicalSpaceTowerConstants_10 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : CoveringTower X) (T : ValuationAlgebraMapNatTraceDualData X n)
-  (θ : X → ℝ) (a : Fin n → ℕ), U.IsConnectedCondition → T.MonoMonotoneFiniteSetoidData U → T.IsomorphicImpl_2 θ (fun ζ => (∏ i, ζ i ^ a i)⁻¹) → A.LogConditionCondition_2 U θ →
+  (θ : X → ℝ) (a : Fin n → ℕ), U.IsConnectedCondition → T.MonoMonotoneFiniteSetoidData U → T.BoundedDiffLogNormSq θ (fun ζ => (∏ i, ζ i ^ a i)⁻¹) → A.LogConditionCondition_2 U θ →
   ∀ isOfFinOrderInProof_8 ∈ ball T.c (2 * T.r), ∃ ρ > (0 : ℝ), ∃ m : (Fin n → ℕ) → A.G, ∀ ζ, AnalyticAtBallCondition T ζ → ζ 0 ∈ ball isOfFinOrderInProof_8 ρ →
     A.MonoFamIsClosedIInterData (T.ι ∘ ζ) (IsConj (m fun i => a i * analyticOrderNatAt (fun s => ζ s i) 0))
 
 def TopologicalSpaceTowerConstants_4 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : CoveringTower X)
   (T : Fin N → ValuationAlgebraMapNatTraceDualData X n) (θ : X → ℝ) (a : Fin N → Fin n → ℕ), U.IsConnectedCondition → ElimCondition_2 U T →
-  (∀ γ, (T γ).IsomorphicImpl_2 θ fun ζ => (∏ i, ζ i ^ a γ i)⁻¹) → A.LogConditionCondition_2 U θ → A.AtTopPullCondition U θ
+  (∀ γ, (T γ).BoundedDiffLogNormSq θ fun ζ => (∏ i, ζ i ^ a γ i)⁻¹) → A.LogConditionCondition_2 U θ → A.AtTopPullCondition U θ
 
 def TopologicalSpaceTowerConstants_5 : Prop := ∀ (n N : ℕ) (X : Type) [TopologicalSpace X] (U : SpaceMvPolynomialIsCoveringMapOnData X n) (A : CoveringTower X)
   (T : Fin N → ValuationAlgebraMapNatTraceDualData X n) (θ κ Λ : X → ℝ) (a : Fin N → Fin n → ℕ), U.IsConnectedCondition → ElimCondition_2 U T → ContinuousOn κ U.Ω →
-  ContinuousOn Λ U.Ω → (∀ γ, ((T γ).IsomorphicImpl_2 θ fun ζ => (∏ i, ζ i ^ a γ i)⁻¹) ∧ (T γ).CharZeroSchemeCondition Λ ∧
-    (T γ).IsomorphicImpl_2 κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ) → A.LogConditionCondition_2 U θ → A.GenusConditionDerivationCondition U κ Λ
+  ContinuousOn Λ U.Ω → (∀ γ, ((T γ).BoundedDiffLogNormSq θ fun ζ => (∏ i, ζ i ^ a γ i)⁻¹) ∧ (T γ).CharZeroSchemeCondition Λ ∧
+    (T γ).BoundedDiffLogNormSq κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ) → A.LogConditionCondition_2 U θ → A.GenusConditionDerivationCondition U κ Λ
 
 end Arithmetic.MilnorWood.CoeffCondition

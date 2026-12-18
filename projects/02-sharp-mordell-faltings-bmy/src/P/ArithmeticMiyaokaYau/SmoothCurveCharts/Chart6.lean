@@ -86,7 +86,7 @@ theorem ringHomIffBind (hP : cardCharZero) (hM : IsModel C f i) (h1 : d t = 1) (
 theorem insertLeSpan (hP : cardCharZero) (hC : UniformlyEncardCondition) (hM : IsModel C f i) (h1 : d t = 1) (hD : ∀ u, D E _ u = d u • D E _ t)
     (U : 𝒳 → 𝒳.Opens) (h : ∀ y, genericPoint C.X ∈ i ⁻¹ᵁ U y) (ϑ : 𝒳 → Ω[C.field⁄E]) (hy : ∀ y, y ∈ U y)
     (hU : ∀ y, MonicSubalgebraMetricCondition C f i (U y) (h y) (ϑ y)) : ∃ (n : ℕ) (y : Fin n → 𝒳)
-      (B : Fin n → Subalgebra (𝓞 E) C.field) (θ : Fin n → C.field), UnivRelativeInequalityAtCondition d B θ ∧
+      (B : Fin n → Subalgebra (𝓞 E) C.field) (θ : Fin n → C.field), LogChartAtlas d B θ ∧
         ∀ j, (B j : Set C.field) = .range (restrictImpl C i _ (h (y j))) ∧ ϑ (y j) = θ j • D E _ t := by
   choose B θ hB hp hθ using fun y => fieldEqRange hP hM h1 hD (hU y)
   obtain ⟨n, y, hn⟩ := hC E (𝓞 E) C 𝒳 f i hM U hy

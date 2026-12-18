@@ -99,7 +99,7 @@ theorem HasSumPowerSeriesCondition.mDiff {p A : ℕ} {f : ℍ → ℂ} {φ : Pow
   rw [mul_comm]
   exact e.symm
 
-theorem HasSumPowerSeriesCondition.isomorphicImpl {p A : ℕ} {f : ℍ → ℂ} {φ ψ : PowerSeries ℂ} (hp : 0 < p)
+theorem HasSumPowerSeriesCondition.unique {p A : ℕ} {f : ℍ → ℂ} {φ ψ : PowerSeries ℂ} (hp : 0 < p)
     (hφ : HasSumPowerSeriesCondition p A f φ) (hψ : HasSumPowerSeriesCondition p A f ψ) : φ = ψ := by
   have h1 := hasFPowerSeriesOnBallSum hp hφ
   have h2 := hasFPowerSeriesOnBallSum hp hψ

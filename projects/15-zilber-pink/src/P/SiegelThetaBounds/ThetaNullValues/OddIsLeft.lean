@@ -47,7 +47,7 @@ def NumberFieldValuationSubringCondition_5 : Prop := ∀ g r M, Lw g M → ∀ (
   O.valuation (M * l : ℂ) = 1 → π ∈ k → π ≠ 0 → O.valuation π < 1 →
   (∀ x ∈ k, O.valuation x < 1 → O.valuation x ≤ O.valuation π) → O.valuation z = O.valuation π ^ a₁ → ¬ l ∣ a₁ →
   ∃ N, ∃ s : ℤ, IsCoprime s ((l ^ n : ℕ) : ℤ) ∧ idealInProof_8 (l ^ n) N ∧ LamMatrixCondition (l ^ n) (closedBallMembership 𝔲 T) N ∧
-    ∀ a η D j, ValuationIsCoprimeCondition (l ^ n) z (mulNotMemNonunits (l ^ n) c₀ T) O a η D j → AevalIdentitySubmoduleSystem (l ^ n) N s a D j
+    ∀ a η D j, ValuationIsCoprimeCondition (l ^ n) z (mulNotMemNonunits (l ^ n) c₀ T) O a η D j → SymplecticFormCongruence (l ^ n) N s a D j
 
 section
 variable {n : ℕ} {𝕃 : Type} [Field 𝕃] [CharZero 𝕃]

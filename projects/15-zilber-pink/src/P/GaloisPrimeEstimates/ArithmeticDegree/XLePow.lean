@@ -71,19 +71,19 @@ theorem xLePow_18 {k c : ℕ} (hc : 1 ≤ c) (hk : 0 < k) {Ps : Finset Nat.Prime
     exact Finset.sum_congr rfl fun α _ => by ring
   have hSumIdentity_80 : ∑ α, (r α * a - hi α) = (∑ α, r α) * a - ∑ α, hi α := by
     rw [Finset.sum_sub_distrib, Finset.sum_mul]
-  set SubmoduleSystemMatrixCondition := ∑ α, r α with hMatrixZModEqZMod
+  set argumentInProof_192 := ∑ α, r α with hMatrixZModEqZMod
   set sqrtInProof_45 := ∑ α, r α * n α with sqrtInProof_35
   set sqrtInProof_72 := ∑ α, hi α with sqrtInProof_46
   set Sf := ∑ Q ∈ Ps, sh Q * Real.log ((Q : ℕ) : ℝ) * f Q with logInProof_201
-  have hSqrtEqSqrtNonneg_4 : 0 < SubmoduleSystemMatrixCondition := by linarith only [hsr, hkInProof]
+  have hSqrtEqSqrtNonneg_4 : 0 < argumentInProof_192 := by linarith only [hsr, hkInProof]
   have hValueNonneg_22 : 0 < infinitePlaceInProof := lt_of_lt_of_le (div_pos hm0 hu0) hκ
-  have hA0Impl : 0 < SubmoduleSystemMatrixCondition * infinitePlaceInProof * a := mul_pos (mul_pos hSqrtEqSqrtNonneg_4 hValueNonneg_22) ha
-  have hka : (k : ℝ) * a * m ≤ 2 * u * (SubmoduleSystemMatrixCondition * infinitePlaceInProof * a) := by
+  have hA0Impl : 0 < argumentInProof_192 * infinitePlaceInProof * a := mul_pos (mul_pos hSqrtEqSqrtNonneg_4 hValueNonneg_22) ha
+  have hka : (k : ℝ) * a * m ≤ 2 * u * (argumentInProof_192 * infinitePlaceInProof * a) := by
     have h1 : m ≤ u * infinitePlaceInProof := by rw [div_le_iff₀ hu0] at hκ; linarith only [hκ]
     have e1 := mul_le_mul_of_nonneg_left h1 hkInProof.le
-    have e2 := mul_le_mul_of_nonneg_right (by linarith only [hsr] : (k : ℝ) ≤ 2 * SubmoduleSystemMatrixCondition)
+    have e2 := mul_le_mul_of_nonneg_right (by linarith only [hsr] : (k : ℝ) ≤ 2 * argumentInProof_192)
       (mul_pos hu0 hValueNonneg_22).le
-    have e3Impl : (k : ℝ) * m ≤ 2 * SubmoduleSystemMatrixCondition * (u * infinitePlaceInProof) := by linarith only [e1, e2]
+    have e3Impl : (k : ℝ) * m ≤ 2 * argumentInProof_192 * (u * infinitePlaceInProof) := by linarith only [e1, e2]
     have e4 := mul_le_mul_of_nonneg_right e3Impl ha.le
     linarith only [e4]
   have hα : ∀ α (Q : Nat.Primes), 4 * n α * E α / ((Q : ℕ) : ℝ) + β / T * Real.log (r α * a / β) +
@@ -250,16 +250,16 @@ theorem xLePow_18 {k c : ℕ} (hc : 1 ≤ c) (hk : 0 < k) {Ps : Finset Nat.Prime
     have := mul_le_mul_of_nonneg_left h3 hkInProof.le
     linarith only [this]
   have hSupportHouseLeDegree : DA + basisDerivation_2 - (1 - η) * lamIdentity * ∑ α, (r α * a - hi α) ≤
-      4 * (SubmoduleSystemMatrixCondition * infinitePlaceInProof * a) * (lq / d) +
+      4 * (argumentInProof_192 * infinitePlaceInProof * a) * (lq / d) +
         k * a * (2 * ℓ ^ 2 + c * ℓ ^ 2 + 2 * ℓ * (u + 2) + 2 * (2 * ce + 3) * ℓ + 2 * u) := by
     rw [hSumIdentity_80]
     have hLamEqLeMaxOfLeRight : η * lamIdentity ≤ ℓ ^ 2 := by
       have h := mul_le_mul_of_nonneg_left hGLeLamIdentity hη
       have h2 := mul_le_mul_of_nonneg_right hMulLeOne_4 (sq_nonneg ℓ)
       linarith only [h, h2]
-    have hMulEqBy_262 : a * SubmoduleSystemMatrixCondition ≤ 2 * k * a := by
+    have hMulEqBy_262 : a * argumentInProof_192 ≤ 2 * k * a := by
       have := mul_le_mul_of_nonneg_left hSqrtEqSqSqrt ha.le; linarith only [this]
-    have i1Impl : η * lamIdentity * (a * SubmoduleSystemMatrixCondition) ≤ ℓ ^ 2 * (2 * k * a) :=
+    have i1Impl : η * lamIdentity * (a * argumentInProof_192) ≤ ℓ ^ 2 * (2 * k * a) :=
       mul_le_mul hLamEqLeMaxOfLeRight hMulEqBy_262 (mul_nonneg ha.le hSqrtEqSqrtNonneg_4.le) (sq_nonneg ℓ)
     have i2Impl : (1 - η) * lamIdentity * sqrtInProof_72 ≤ k * c * a * ℓ ^ 2 := by
       have h := mul_le_mul hGLeLamIdentity hLeTransIdentity_25 hHiNonneg (mul_nonneg hm0.le (sq_nonneg ℓ))
@@ -268,15 +268,15 @@ theorem xLePow_18 {k c : ℕ} (hc : 1 ≤ c) (hk : 0 < k) {Ps : Finset Nat.Prime
       linarith only [h, e, h3]
     have hqd0 : 0 ≤ lq / d := div_nonneg hLqNonneg (by linarith only [hd])
     have hNatDegreeStrictBound : lq / d ≤ 2 * ℓ := (div_le_self hLqNonneg hd).trans hlq
-    have i3Impl : a * (lq / d) * sqrtInProof_45 + a * (lq / d) * SubmoduleSystemMatrixCondition ≤
-        4 * (SubmoduleSystemMatrixCondition * infinitePlaceInProof * a) * (lq / d) + 2 * ℓ * (k * a * (u + 2)) := by
+    have i3Impl : a * (lq / d) * sqrtInProof_45 + a * (lq / d) * argumentInProof_192 ≤
+        4 * (argumentInProof_192 * infinitePlaceInProof * a) * (lq / d) + 2 * ℓ * (k * a * (u + 2)) := by
       have h0 : 0 ≤ a * (lq / d) := mul_nonneg ha.le hqd0
-      have hs' : sqrtInProof_45 + SubmoduleSystemMatrixCondition ≤ 4 * SubmoduleSystemMatrixCondition * infinitePlaceInProof + k * u + 2 * k := by linarith only [hnr, hSqrtEqSqSqrt]
+      have hs' : sqrtInProof_45 + argumentInProof_192 ≤ 4 * argumentInProof_192 * infinitePlaceInProof + k * u + 2 * k := by linarith only [hnr, hSqrtEqSqSqrt]
       have h := mul_le_mul_of_nonneg_left hs' h0
       have h2 : lq / d * (k * a * (u + 2)) ≤ 2 * ℓ * (k * a * (u + 2)) :=
         mul_le_mul_of_nonneg_right hNatDegreeStrictBound (mul_nonneg (mul_pos hkInProof ha).le (by linarith only [hu0]))
       linarith only [h, h2]
-    have i4Impl : a * (2 * ce + 3) * ℓ * SubmoduleSystemMatrixCondition ≤ a * (2 * ce + 3) * ℓ * (2 * k) :=
+    have i4Impl : a * (2 * ce + 3) * ℓ * argumentInProof_192 ≤ a * (2 * ce + 3) * ℓ * (2 * k) :=
       mul_le_mul_of_nonneg_left hSqrtEqSqSqrt (mul_nonneg (mul_nonneg ha.le (by linarith only [hce])) hSqrt_13)
     linarith only [hDA, hLamIdentityIdentity_3, hbal, i1Impl, i2Impl, i3Impl, i4Impl]
   have hcomapImpl : 1 ≤ (c : ℝ) + ce + 1 := by linarith only [hc0, hce]
@@ -324,16 +324,16 @@ theorem xLePow_18 {k c : ℕ} (hc : 1 ≤ c) (hk : 0 < k) {Ps : Finset Nat.Prime
     rw [hP]
     linarith only [coreInProof_42, hKeyZeroLeOne_10, hKeyZeroLeOne_18, hKeyZeroLeOne_5, hKeyZeroLeOne_17, hKeyZeroLeOne_7, hKeyZeroLeOne_14, hKeyZeroLeOne_16, hKeyZeroLeOne_13, hKeyZeroLeOne_11, hKeyZeroLeOne_20, hKeyMulNonneg, hKeyMulNonneg_4, hKeyZeroLeOne_19,
       coreInProof_46, hKeyZeroLeOne_2, hKeyZeroLeOne_8, hKeyZeroLeOne_6, hKeyZeroLeOne_4, hKeyZeroLeOne_22, hKeyZeroLeOne_9, hKeyZeroLeOne_12, hKeyZeroLeOne_15, hKeyZeroLeOne, hKeyZeroLeOne_21, hKeyMulNonneg_2, hKeyMulNonneg_3, hKeyZeroLeOne_3]
-  have hSfLeMul : SubmoduleSystemMatrixCondition * infinitePlaceInProof * a * Sf ≤ 4 * (SubmoduleSystemMatrixCondition * infinitePlaceInProof * a) * (lq / d) + k * a * P := by
+  have hSfLeMul : argumentInProof_192 * infinitePlaceInProof * a * Sf ≤ 4 * (argumentInProof_192 * infinitePlaceInProof * a) * (lq / d) + k * a * P := by
     have hkbImpl : (k : ℝ) * β ≤ k * a := mul_le_mul_of_nonneg_left hABound_5 hkInProof.le
     rw [hP]
     linarith only [hkeyImpl, gInProof_3, realInProof_64, hRootInProof_9, hSupportHouseLeDegree, hkbImpl]
   have hAddEqBy_174 : Sf ≤ 4 * (lq / d) + 2 * u * P / m := by
-    have h1 : (k : ℝ) * a * P ≤ SubmoduleSystemMatrixCondition * infinitePlaceInProof * a * (2 * u * P / m) := by
-      rw [show SubmoduleSystemMatrixCondition * infinitePlaceInProof * a * (2 * u * P / m) = 2 * u * (SubmoduleSystemMatrixCondition * infinitePlaceInProof * a) * P / m by ring, le_div_iff₀ hm0]
+    have h1 : (k : ℝ) * a * P ≤ argumentInProof_192 * infinitePlaceInProof * a * (2 * u * P / m) := by
+      rw [show argumentInProof_192 * infinitePlaceInProof * a * (2 * u * P / m) = 2 * u * (argumentInProof_192 * infinitePlaceInProof * a) * P / m by ring, le_div_iff₀ hm0]
       have := mul_le_mul_of_nonneg_right hka hP0
       linarith only [this]
-    have h2 : SubmoduleSystemMatrixCondition * infinitePlaceInProof * a * Sf ≤ SubmoduleSystemMatrixCondition * infinitePlaceInProof * a * (4 * (lq / d) + 2 * u * P / m) := by
+    have h2 : argumentInProof_192 * infinitePlaceInProof * a * Sf ≤ argumentInProof_192 * infinitePlaceInProof * a * (4 * (lq / d) + 2 * u * P / m) := by
       linarith only [hSfLeMul, h1]
     exact le_of_mul_le_mul_left h2 hA0Impl
   have hnum : 2 * u * P + 200 * c * ℓ ≤ 10 ^ 7 * C2Impl * (u ^ 2 * ℓ ^ 8) := by

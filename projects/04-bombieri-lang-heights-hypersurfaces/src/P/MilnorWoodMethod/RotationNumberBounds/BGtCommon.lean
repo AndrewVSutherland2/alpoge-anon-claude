@@ -56,7 +56,7 @@ private lemma isOpenInProof_9 (T : ValuationAlgebraMapNatTraceDualData X n) : Is
 
 private lemma pullEqProj [TopologicalSpace X] (orderInProof_5 : TopologicalSpaceSpaceCondition_10) (orderInProof_6 : TopologicalSpaceMulActionCondition_9)
     {U : SpaceMvPolynomialIsCoveringMapOnData X n} {A : CoveringTower X} {T : ValuationAlgebraMapNatTraceDualData X n} {θ : X → ℝ} {a : Fin n → ℕ} (hU : U.IsConnectedCondition) (hT : T.MonoMonotoneFiniteSetoidData U)
-    (hθ : T.IsomorphicImpl_2 θ fun ζ => (∏ i, ζ i ^ a i)⁻¹) (hdetImpl : A.LogConditionCondition_2 U θ) {isOfFinOrderInProof_8 : Space n} {ρ : Fin n → ℝ}
+    (hθ : T.BoundedDiffLogNormSq θ fun ζ => (∏ i, ζ i ^ a i)⁻¹) (hdetImpl : A.LogConditionCondition_2 U θ) {isOfFinOrderInProof_8 : Space n} {ρ : Fin n → ℝ}
     (hsub : starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ ⊆ ball T.c (2 * T.r)) (hO : ∀ ζ ∈ starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ, ∀ i, 0 < a i → ζ i ≠ 0)
     (j : ℕ) (z : A.GenElimCondition j) (hz : A.proj j z = T.ι isOfFinOrderInProof_8) :
     ∃ τ, (T.V.pull (A.proj j)).IsOpenDifferentiableOnCondition (starRingEndEqPadicAlgCl isOfFinOrderInProof_8 ρ ∩ T.mvPolynomialEqAdjoin) τ ∧ τ isOfFinOrderInProof_8 = z ∧
@@ -99,7 +99,7 @@ private lemma pullEqProj [TopologicalSpace X] (orderInProof_5 : TopologicalSpace
 
 private lemma logHbound [TopologicalSpace X] (orderInProof_5 : TopologicalSpaceSpaceCondition_10) (orderInProof_6 : TopologicalSpaceMulActionCondition_9)
     {U : SpaceMvPolynomialIsCoveringMapOnData X n} {A : CoveringTower X} {T : ValuationAlgebraMapNatTraceDualData X n} {θ κ φ : X → ℝ} {a : Fin n → ℕ} (hU : U.IsConnectedCondition)
-    (hT : T.MonoMonotoneFiniteSetoidData U) (hθ : T.IsomorphicImpl_2 θ fun ζ => (∏ i, ζ i ^ a i)⁻¹) (hdetImpl : A.LogConditionCondition_2 U θ) {j : ℕ}
+    (hT : T.MonoMonotoneFiniteSetoidData U) (hθ : T.BoundedDiffLogNormSq θ fun ζ => (∏ i, ζ i ^ a i)⁻¹) (hdetImpl : A.LogConditionCondition_2 U θ) {j : ℕ}
     {f : A.GenElimCondition j → ℂ} {M C hfholInProof_5 : ℝ}
     (hcan : ∀ ζ ∈ T.mvPolynomialEqAdjoin, T.J (T.ι ζ) / divNatInProof a ζ ≠ 0 ∧
       |κ (T.ι ζ) - Real.log (‖T.J (T.ι ζ) / divNatInProof a ζ‖ ^ 2)| ≤ hfholInProof_5) (hC : 0 ≤ C * M)

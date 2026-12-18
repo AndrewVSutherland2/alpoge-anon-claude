@@ -53,7 +53,7 @@ theorem rangeConditionLeSub : RangeCondition 2 3 (11 / 4) ∧ 1 / ((4 : ℕ) + 1
   simp [rangeInProof_8, Finset.sum_range_succ, Nat.choose]
   norm_num
 
-theorem arithmeticRoth_96 : IsRothExponentAdmissible 15 3 (11 / 4) := by
+theorem isRothExponentAdmissible_cubic : IsRothExponentAdmissible 15 3 (11 / 4) := by
   refine ⟨by norm_num, ?_⟩
   norm_num
 

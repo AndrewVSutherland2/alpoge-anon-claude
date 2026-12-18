@@ -19,7 +19,7 @@ theorem finsuppSingle_24 {N : subringInProof_5 p m} (h : FinrankIdentityConditio
     rw [split]
     exact SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 inf_le_left le_rfl 1
 
-theorem comapBoundSubmoduleSystem {x : Ω.F} (hx : X.Over {N | FinrankIdentityCondition 1 0 N} x) : (X.nlImpl 0).DifferentiableOnIccCondition x := by
+theorem pairingsCancelOnSteps_of_over {x : Ω.F} (hx : X.Over {N | FinrankIdentityCondition 1 0 N} x) : (X.nlImpl 0).DifferentiableOnIccCondition x := by
   have comapBound := hx Ω (SubmoduleSystem.Hom.idImpl Ω.toSubmoduleSystem) (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) (X.nlImpl 0) fun N hN =>
     X.powBoundInProof_24 hN.inlInr_11 (finsuppSingle_24 hN)
   have argumentInProof_159 : isHomogeneousInProof (FiniteMassSubmoduleSystem.SubAppCondition.idImpl Ω) x = x := L2Filtration.ext rfl
@@ -36,8 +36,8 @@ open PrimeSubfieldCondition_17 in
 theorem aevalIdentityTop : PrimeSubfieldCondition_17 := by
   intro p _ m Ω κ X x y k c hk hx hy h
   have hz : L2Filtration.IsOpposite (X.ζ (aevalIdentity_2 (basisVec 0))) (X.nlImpl 0).totalDegreeIffEval := X.aevalIdentityIdentity_2 0 ▸ (X.nlImpl 0).topInProof
-  have topInProof_12 := (X.nlImpl 0).topInProof.stepInProof (comapBoundSubmoduleSystem hx) (evalDistinctBotLe_2 k)
-  have topInProof_13 := (X.nlImpl 0).topInProof.stepInProof (comapBoundSubmoduleSystem hy) (evalDistinctBotLe_2 k)
+  have topInProof_12 := (X.nlImpl 0).topInProof.stepInProof (pairingsCancelOnSteps_of_over hx) (evalDistinctBotLe_2 k)
+  have topInProof_13 := (X.nlImpl 0).topInProof.stepInProof (pairingsCancelOnSteps_of_over hy) (evalDistinctBotLe_2 k)
   rw [X.aevalIdentityIdentity_2 0] at topInProof_12 topInProof_13
   have isOpenMemTarget := h.equivEqZero hz topInProof_12 topInProof_13
   have sup : (⊥ : subringInProof_5 p m) ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column 1 0) k = isHomogeneousMemAlgebraMap (basisVec 0) k := bot_sup_eq _

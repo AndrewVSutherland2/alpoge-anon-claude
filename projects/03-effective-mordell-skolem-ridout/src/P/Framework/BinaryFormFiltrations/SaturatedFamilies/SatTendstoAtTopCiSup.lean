@@ -43,7 +43,7 @@ theorem tendstoNhdsUniqueEq {p : K × K} (hp : p ≠ 0) : FiniteMassSubmoduleSys
 theorem matrixMatrixIdentityEq (p : K × K) {c : K} (hc : c ≠ 0) : 𝔟.fiber (c • p) = 𝔟.fiber p :=
   iSup_congr fun e => by rw [ValCastSuccValSuccTheory.powIdentity_78, SubmoduleSystem.Sub.smulMemMapSmulEq (pow_ne_zero _ hc).isUnit]
 
-theorem iSupMonoSubmoduleSystemLe {𝔟 limInProof_3 : SaturatedFamily M} (h : 𝔟 ≤ limInProof_3) (p : K × K) : 𝔟.fiber p ≤ limInProof_3.fiber p :=
+theorem fiber_mono {𝔟 limInProof_3 : SaturatedFamily M} (h : 𝔟 ≤ limInProof_3) (p : K × K) : 𝔟.fiber p ≤ limInProof_3.fiber p :=
   iSup_mono fun e => SubmoduleSystem.Sub.monoIdentity _ (iffIffConst.1 h e)
 
 theorem monotoneGtMul : Monotone fun e : ℕ => e * 𝔟.rank - FiniteMassSubmoduleSystem.rank (𝔟.b e) :=
@@ -110,13 +110,13 @@ private theorem eqSubOfAddEq (𝔟 limInProof_3 : SaturatedFamily M) (e : ℕ) :
 omit [Infinite K] in
 private theorem addSubCancelRightSubmoduleSystem (𝔟 limInProof_3 : SaturatedFamily M) {p : K × K} (hp : p ≠ 0) (e : ℕ) :
     FiniteMassSubmoduleSystem.rank (M := M) ((𝔟.b e ⊔ limInProof_3.b e).map (monomialRow p e)) ≤ 𝔟.rank + limInProof_3.rank - FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber p ⊓ limInProof_3.fiber p) := by
-  rw [← 𝔟.tendstoNhdsUniqueEq hp, ← limInProof_3.tendstoNhdsUniqueEq hp, ← FiniteMassSubmoduleSystem.rank_sup_add_rank_inf, add_sub_cancel_right, SubmoduleSystem.Sub.subDirectSumSubmodules]
+  rw [← 𝔟.tendstoNhdsUniqueEq hp, ← limInProof_3.tendstoNhdsUniqueEq hp, ← FiniteMassSubmoduleSystem.rank_sup_add_rank_inf, add_sub_cancel_right, SubmoduleSystem.Sub.map_sup]
   exact FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (sup_le_sup (𝔟.leISupSubLe p e) (limInProof_3.leISupSubLe p e))
 
 theorem leInfInfLeLeftLe_2 (𝔟 limInProof_3 : SaturatedFamily M) {p : K × K} (hp : p ≠ 0) :
     (𝔟.degreeOfLeN limInProof_3).rank ≤ FiniteMassSubmoduleSystem.rank (M := M) (𝔟.fiber p ⊓ limInProof_3.fiber p) := by
   rw [← tendstoNhdsUniqueEq _ hp]
-  exact FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (le_inf (iSupMonoSubmoduleSystemLe (iffIffConst.2 fun _ => inf_le_left) p) (iSupMonoSubmoduleSystemLe (iffIffConst.2 fun _ => inf_le_right) p))
+  exact FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe (le_inf (fiber_mono (iffIffConst.2 fun _ => inf_le_left) p) (fiber_mono (iffIffConst.2 fun _ => inf_le_right) p))
 
 private theorem subLeSubLeft (𝔟 limInProof_3 : SaturatedFamily M) (s : OnePoint K) (e : ℕ) :
     FiniteMassSubmoduleSystem.rank (M := M) ((𝔟.b e ⊔ limInProof_3.b e).map (monomialRow (homogeneousCoords s) e)) ≤ 𝔟.rank + limInProof_3.rank - (𝔟.degreeOfLeN limInProof_3).rank :=

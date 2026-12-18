@@ -179,7 +179,7 @@ theorem matrixEqSum_2 (hx : SmoothSmoothBijContDiffOnData x m) {β : ℕ →₀ 
     hx.mass _ (memSingletonSelfSubgroupZMod ι g l)]
 
 theorem finsuppIdentity_46 : AddSubmonoidIsFormCondition W ι g (∑ l ∈ s, Finsupp.single l 1) = V ι (entropyFiltration W) g s := by
-  refine (sumGt ι g _).isomorphicImpl (CharZeroCondition_2.spanInProof evalIffSmul_3 fun l _ => ?_) fun z _ =>
+  refine (sumGt ι g _).eq_of_eqOn (CharZeroCondition_2.spanInProof evalIffSmul_3 fun l _ => ?_) fun z _ =>
     (Finsupp.sum_finsetSum_index (fun _ => zero_mul _) fun _ _ _ => add_mul _ _ _).symm
   have := sumGt (W := W) ι g (Finsupp.single l (1 : ℝ≥0))
   rwa [finsuppIdentity_15, one_smul] at this

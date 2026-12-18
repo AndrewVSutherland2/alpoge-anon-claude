@@ -2,7 +2,7 @@ module
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ScIdentity
 public import P.ResidueBoxFamilies.GaloisShiftParameters.LogBound3
 public import P.ResidueBoxFamilies.GaloisShiftParameters.LogLogCondition
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ExistsScIndepCondition
+public import P.ResidueBoxFamilies.GaloisShiftParameters.EqRecY
 public import P.ResidueBoxFamilies.GaloisShiftParameters.LogBound
 
 @[expose] public section
@@ -29,7 +29,7 @@ theorem mulLePow_109 {x u v a b : ℝ} (hx : 1 ≤ x) (hu : u ≤ x ^ a) (hv0Imp
     _ ≤ x ^ b := powBoundInProof_1088 hx hab
 
 set_option maxHeartbeats 800000 in
-theorem hcomapMax (hH : NeZeroMeasurableConditionCondition) (hP : NeZeroAlgebraMapCondition) (hG : ArtinLSeriesCondition_11) (hC : ACondition) : ArtinLSeriesCondition_7 := by
+theorem hcomapMax (hH : NeZeroMeasurableConditionCondition) (hP : NeZeroAlgebraMapCondition) (hG : RefinementStep) (hC : ACondition) : ExistsProfileFamily := by
   obtain ⟨hScInProof_38, cp, hcp, hP1⟩ := hP
   obtain ⟨hHcomap_2, C₃, hcomapImpl⟩ := hC
   obtain ⟨c₂, cG, hRpowNatCast_3, hG1Impl⟩ := valueNonneg_198 hG (max C₃ 0)

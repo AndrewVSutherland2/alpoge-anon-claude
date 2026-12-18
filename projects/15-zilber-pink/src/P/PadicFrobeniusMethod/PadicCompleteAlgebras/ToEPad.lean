@@ -11,7 +11,7 @@ open Ideal (mem_span_singleton)
 open PureShimura.FrobeniusLifts (flatInProof_2)
 variable {p : ℕ} {A B : Type} [CommRing A] [CommRing B]
 
-theorem flatEqSubmoduleSystem {n l m m' : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} {R R' ι : Type} [CommRing R] [CommRing R'] [Fintype ι] {a : HasDerivAtCondition n m R} {b : HasDerivAtCondition n m' R'}
+theorem liftCondition_map_of_eq_sum {n l m m' : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} {R R' ι : Type} [CommRing R] [CommRing R'] [Fintype ι] {a : HasDerivAtCondition n m R} {b : HasDerivAtCondition n m' R'}
     {x y g} {d : ι → KillKillData A} {u : A →+* B} {δ : KillKillData B} {c : ι → B} (k : ∀ f, δ (u f) = ∑ i, u (d i f) * c i)
     (h : ∀ i, MvPowerSeriesLiftCondition H a b (d i) x y g) : MvPowerSeriesLiftCondition H a b δ (u.comp x) (u.comp y) (g.map u) := by
   have e : ∀ (m : ℕ) (t : Fin m → A) (s : Fin m → MatrixMvPolynomialCondition n A), ad H.L B (∑ j, δ (u (t j)) • fun r => u (s j r)) =
@@ -29,7 +29,7 @@ theorem flatEqSubmoduleSystem {n l m m' : ℕ} {H : SingleSubmoduleSpanCoprimeDa
 
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {α β : FlipCondition D.n ℚ} {L L' N : ℕ}
   {a a' c : MvPolynomialTotalDegreeCondition e L} {b : MvPolynomialTotalDegreeCondition e L'} {κ κ' : FlipCondition D.n (expAevalIdentity p)} {y y' : MatrixMvPolynomialCondition D.n ℝ} {U V : supportSup e} {γ : memPts D.n}
-theorem submoduleSystem_7 : PIntegralAutomorphism D p 1 := ⟨1, Nat.coprime_one_left p, botLtIdentity⟩
+theorem pIntegralAutomorphism_one : PIntegralAutomorphism D p 1 := ⟨1, Nat.coprime_one_left p, botLtIdentity⟩
 theorem ringHomCompAssocEq {z} (s : z ∈ U.mvPowerSeries_2) : (e.ι.comp z).comp U.j = e.ι := by rw [RingHom.comp_assoc, s, RingHom.comp_id]
 theorem zModValuationSubring_2 (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) {x x' Γ} (h : U.MvPolynomialIsHomogeneousCondition_2 {z | ∃ α y, SingleLieSubalgebraCases e N α y ∧
     ConstVarSaturationData e N a a' κ α y ((e.ι.comp z).comp x) ((e.ι.comp z).comp x') (Γ.map (e.ι.comp z))}) : matrixPowerSeries e N a a' κ U.j x x' Γ :=
@@ -41,7 +41,7 @@ theorem zModValuationSubring_2 (w : SubringCountableCondition) (zMod_11 : Nontri
 theorem valuationSubringToIsHausdorff (w : SubringCountableCondition) (mvPolynomialSubring : IsHausdorffCondition) {x x' Γ} (h : dualNumber a b x x' Γ) (k : IsRegularIsAdicCompleteCondition p A) (u : U.S →+* A) :
     dualNumber a b (u.comp x) (u.comp x') (Γ.map u) := fun φ φ' δ =>
   let ⟨_, d, _, c, _⟩ := mvPolynomialSubring p _ _ U (valuationSubringInProof_3 w _)
-  flatEqSubmoduleSystem (c A u δ k.2.toIsHausdorff) fun i => h φ φ' (d i)
+  liftCondition_map_of_eq_sum (c A u δ k.2.toIsHausdorff) fun i => h φ φ' (d i)
 theorem mulIdentity.pull {x π} (h : mulIdentity a U x) (k : MvPolynomialIsHomogeneousCondition U V π) : mulIdentity a V (π.comp x) :=
   ⟨fun i => (congrArg π (h.1 i)).trans (k.2 i), fun z u => h.2 (z.comp π) ((k.jjImpl z).trans u)⟩
 theorem AddSubgroupDiffDifferentiableData.pull (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) {x x' Γ π} (F : AddSubgroupDiffDifferentiableData a N a' κ U x x' Γ) (k : MvPolynomialIsHomogeneousCondition U V π) :
@@ -128,11 +128,11 @@ theorem isHomogeneousEqEval_5 (w : SubringCountableCondition) (zMod_11 : Nontriv
     ((k₀ _ l1).2 _ l₀ B φ _ _ pb l f1))) (cm _ _ _ I.ok.1 B _ _ _ _ _ _ _ amInProof (fun i => flatInProof_2 (nonsingInvMulMulNonsingInv u (i3Impl _)) (F.fl _ _ _)) continuousLinearMapInProof
       (gInProof (mulNonsingInvCancelRightMulAssoc u g2) (padicIntIffAlgebraMap (valuationSubringInProof_3 w _) zMod_11 totalDegreeIffEval fun _ _ o => o.1)) φ z _ _ pb l g0Impl ((k₁ _ l2Impl).2 _ l₁ B φ _ _ pb l f2))
   rwa [Matrix.map_mul, mul_nonsing_inv_cancel_right _ _ (isUnitDet u')] at this
-def SubmoduleSystemOverCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => PrimeMvPolynomialCondition_3 e fun a => PrimeMvPolynomialCondition_3 e fun b => ∀ η g β, PIntegralAutomorphism D p β → Over a b η g β → EtaleIdealCondition p η
-theorem zModMatrix_9 (nb : mulIdentityEqMatrix) (sp : SubmoduleAdjoinCondition) : SubmoduleSystemOverCondition := submoduleAbsLeGt nb <| submoduleAbsLeGt sp <| largePrimes_of_forall_gt_three fun _ _ _ _ _ _ _ _ sp _ nb M c a m M' c' b m' η g β k o =>
+def OverIsEtaleModP : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => PrimeMvPolynomialCondition_3 e fun a => PrimeMvPolynomialCondition_3 e fun b => ∀ η g β, PIntegralAutomorphism D p β → Over a b η g β → EtaleIdealCondition p η
+theorem zModMatrix_9 (nb : mulIdentityEqMatrix) (sp : SubmoduleAdjoinCondition) : OverIsEtaleModP := submoduleAbsLeGt nb <| submoduleAbsLeGt sp <| largePrimes_of_forall_gt_three fun _ _ _ _ _ _ _ _ sp _ nb M c a m M' c' b m' η g β k o =>
   let ⟨_, ⟨U, x, n, _⟩, _⟩ := nb M c a m
   ((sp M c a m M' c' b m').1 η g β U x k o n).1
-theorem matrixEtaleLam (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) (toAffinePoint : PrimeMatrixCondition) (matrixInProof_23 : MatrixLiftCondition_2) (psImpl : InjectiveCondition) (f1 : SubgroupEquivMatrixCondition_2) (rtImpl : LogHeightCondition) (hc : FiniteIndexCondition) (etaleLam : SubmoduleSystemOverCondition) (up : MatrixRangeCondition) : SubgroupEquivMatrixCondition :=
+theorem matrixEtaleLam (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) (toAffinePoint : PrimeMatrixCondition) (matrixInProof_23 : MatrixLiftCondition_2) (psImpl : InjectiveCondition) (f1 : SubgroupEquivMatrixCondition_2) (rtImpl : LogHeightCondition) (hc : FiniteIndexCondition) (etaleLam : OverIsEtaleModP) (up : MatrixRangeCondition) : SubgroupEquivMatrixCondition :=
   submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt f1 <| submoduleAbsLeGt rtImpl <| submoduleAbsLeGt hc <| submoduleAbsLeGt etaleLam <| submoduleAbsLeGt up <|
     largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ up _ etaleLam _ hc _ ⟨E₀, rtImpl⟩ _ f1 _ psImpl _ matrixInProof_23 M countableMvPolynomial a m a' m' N κ U x x' Γ F => by
   have P := zModValuationSubring_2 w zMod_11 F.totalDegreeIffEval
@@ -142,7 +142,7 @@ theorem matrixEtaleLam (w : SubringCountableCondition) (zMod_11 : NontrivialIsSa
     fun b submoduleInProof_8 c matrixInProof_8 γ k η g η' g' o o' A _ z ζ caImpl ez => ?_⟩
   · rw [← u, ← unfoldSearchProcedureGt, inlLeExp (valuationSubringInProof_3 w _) zMod_11 F.totalDegreeIffEval (g := 0) fun v s ⟨α, y, o, t⟩ => injectiveInProof_9 _ ((unfoldSearchProcedureGt (e.ι.comp v) _ _ _ _ f).trans (by
       rw [ringHomCompAssocEq s, h α y _ _ _ (submonoidClosure rtImpl countableMvPolynomial m m' o t).1 t, map_zero, map_zero])), map_zero]
-  obtain ⟨B, _, i, y, h1, h2, h3Impl, h4⟩ := toAffinePoint p _ _ U.S η mvPolynomialIsHomogeneous ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ (etaleLam M countableMvPolynomial c matrixInProof_8 M countableMvPolynomial a' m' η g 1 submoduleSystem_7 o) x' U.pad.1
+  obtain ⟨B, _, i, y, h1, h2, h3Impl, h4⟩ := toAffinePoint p _ _ U.S η mvPolynomialIsHomogeneous ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ (etaleLam M countableMvPolynomial c matrixInProof_8 M countableMvPolynomial a' m' η g 1 pIntegralAutomorphism_one o) x' U.pad.1
   obtain ⟨v, ⟨v1, v2⟩, -⟩ := h4 A z ζ caImpl ez
   have hm : MvPolynomialIsHomogeneousCondition U (U.up i h1 h2) i := ⟨rfl, fun _ => rfl⟩
   have F' := F.pull w zMod_11 mvPolynomialSubring hm

@@ -33,14 +33,14 @@ theorem stepIdentity_74 (q : ℕ) (a : ℝ) :
   simp only [iffCastNatCastCastLe a]
 
 theorem addIdentity_854 (κ : ℝ) (b intermediateFieldFrame : ℕ) (θ x : ℝ) :
-    artinLSeriesMatrix_2 κ b intermediateFieldFrame θ x = (((b : ℤ) * ⌊(x / κ + intermediateFieldFrame + θ) / b⌋ : ℤ) : ℝ) := by
-  unfold artinLSeriesMatrix_2
+    floorToMultiple κ b intermediateFieldFrame θ x = (((b : ℤ) * ⌊(x / κ + intermediateFieldFrame + θ) / b⌋ : ℤ) : ℝ) := by
+  unfold floorToMultiple
   push_cast
   ring
 
 theorem stepIdentity_89 (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {κ : ℝ} (hκ : 0 < κ)
     (b intermediateFieldFrame : ℕ) (θ : ℝ) (q : ℕ) (a : ℝ) :
-    (xiImpl c g hg hκ b intermediateFieldFrame θ q).step a = ⨆ t ∈ {t | a ≤ artinLSeriesMatrix_2 κ b intermediateFieldFrame θ t}, (c.step t).supportMemIdeal g q := by
+    (xiImpl c g hg hκ b intermediateFieldFrame θ q).step a = ⨆ t ∈ {t | a ≤ floorToMultiple κ b intermediateFieldFrame θ t}, (c.step t).supportMemIdeal g q := by
   simp only [xiImpl, L2Filtration.comp_step, SaturatedFiltration.supportMemIdeal, IsL2Filtration.stepEqApp]
 
 theorem stepIdentity_94 (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {κ : ℝ} (hκ : 0 < κ)
@@ -69,12 +69,12 @@ theorem stepLeAevalIdentity (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin
       (aevalIdentity_5 c g hg hκ b intermediateFieldFrame θ q).step (n : ℝ) := by
   have hValueNonneg_22 : κ ≠ 0 := hκ.ne'
   have hNormEqLtOfLeOfLt_2 : (0 : ℝ) < b := by exact_mod_cast Nat.lt_of_lt_of_le Nat.one_pos hb
-  have hxi : ∀ t x : ℝ, x ≤ artinLSeriesMatrix_2 κ b intermediateFieldFrame θ t → (c.step t).supportMemIdeal g q ≤ (xiImpl c g hg hκ b intermediateFieldFrame θ q).step x := by
+  have hxi : ∀ t x : ℝ, x ≤ floorToMultiple κ b intermediateFieldFrame θ t → (c.step t).supportMemIdeal g q ≤ (xiImpl c g hg hκ b intermediateFieldFrame θ q).step x := by
     intro t x hx
     rw [FloorEqIffFloorNatCastTheory.stepIdentity_89]
     exact le_iSup₂_of_le t hx le_rfl
-  have hMulIdentity_344 : artinLSeriesMatrix_2 κ b intermediateFieldFrame θ (-κ * ((intermediateFieldFrame : ℝ) - b)) = b := by
-    unfold artinLSeriesMatrix_2
+  have hMulIdentity_344 : floorToMultiple κ b intermediateFieldFrame θ (-κ * ((intermediateFieldFrame : ℝ) - b)) = b := by
+    unfold floorToMultiple
     rw [neg_mul, neg_div, mul_div_cancel_left₀ _ hValueNonneg_22]
     have h2 : ⌊(-((intermediateFieldFrame : ℝ) - b) + intermediateFieldFrame + θ) / b⌋ = 1 := by
       rw [Int.floor_eq_iff]
@@ -89,14 +89,14 @@ theorem stepLeAevalIdentity (c : SaturatedFiltration M) {g : Matrix (Fin 2) (Fin
     refine top_unique ?_
     have h := hxi (-κ * ((intermediateFieldFrame : ℝ) - b)) x (by rw [hMulIdentity_344]; linarith)
     rwa [htop _ le_rfl, ComapEqTruncTheory.constIdentity hg, subEqTop] at h
-  have hlev : ∀ i ∈ iccImage intermediateFieldFrame b, i ≤ 2 * intermediateFieldFrame ∧ artinLSeriesMatrix_2 κ b intermediateFieldFrame θ (κ * ((i : ℝ) - intermediateFieldFrame - θ)) = i := by
+  have hlev : ∀ i ∈ iccImage intermediateFieldFrame b, i ≤ 2 * intermediateFieldFrame ∧ floorToMultiple κ b intermediateFieldFrame θ (κ * ((i : ℝ) - intermediateFieldFrame - θ)) = i := by
     intro i hi
     simp only [iccImage, Finset.mem_image, Finset.mem_Icc] at hi
     obtain ⟨k, ⟨_, hk2Impl⟩, rfl⟩ := hi
     refine ⟨?_, ?_⟩
     · calc k * b ≤ (2 * intermediateFieldFrame / b) * b := Nat.mul_le_mul_right _ hk2Impl
         _ ≤ 2 * intermediateFieldFrame := Nat.div_mul_le_self _ _
-    · unfold artinLSeriesMatrix_2
+    · unfold floorToMultiple
       rw [mul_div_cancel_left₀ _ hValueNonneg_22]
       have h3 : (((k * b : ℕ) : ℝ) - intermediateFieldFrame - θ + intermediateFieldFrame + θ) / b = (k : ℝ) := by
         rw [div_eq_iff hNormEqLtOfLeOfLt_2.ne']

@@ -4,7 +4,7 @@ noncomputable section
 
 namespace PureShimura.AlgebraicCoordinates.T
 open Matrix PureShimura.IsAlgebraicSubringCondition_2.Q PureShimura.AlgebraicCoordinates.K
-open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition SubringLamCondition_2 matrixInProof_7 submoduleRatFunc ZsImpl Int AlgebraicIndependentIntermediate MvPolynomialExpCondition ProConditionRelativeInequalityAt existsFderivContDiff)
+open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition SubringLamCondition_2 matrixInProof_7 submoduleRatFunc ZsImpl Int AlgebraicIndependentIntermediate MvPolynomialExpCondition BoundedJacobianScaling existsFderivContDiff)
 open InvariantKernel (addSubgroupInProof_2 FixingInvolutionPair)
 open InvariantKernel.J (arithmeticActionIff subMembership_6 maxIdentity)
 variable {D₀ : Dt} {y₀ : MatrixMvPolynomialCondition D₀.n ℝ} (t₀ : Fin 2 → FlipCondition D₀.n ℚ) (n w₀ : ℕ)
@@ -97,7 +97,7 @@ theorem submoduleEqZero_3 (colIdentity : ElimMvPolynomialCondition) (h : MvPolyn
     (fun _ => supIdentityEqNone evalIdentity) fun y m => ⟨(hp y m).1.1, (hp y m).1.2, (hp y m).2⟩
   have : ((s 1 : ℝ) + s 6 + 2) ^ c ≤ s 7 := by exact_mod_cast q.p 6 7 (a := s 1 + s 6 + 2) (by omega)
   exact ⟨d, ρ, d0, W.ConsInjectiveIffLinearIndependentTheory.mono hz this, leRflMulPow mapDomainEqDegree this⟩
-theorem valuationRelativeInequalityAt (colIdentity : ElimMvPolynomialCondition) (h : ProConditionRelativeInequalityAt) (mvPolynomialEqDet : matrixInProof_45 t₀ n w₀) : SubmoduleValuationConditionCondition t₀ n w₀ := by
+theorem exists_bounded_derivative_values (colIdentity : ElimMvPolynomialCondition) (h : BoundedJacobianScaling) (mvPolynomialEqDet : matrixInProof_45 t₀ n w₀) : SubmoduleValuationConditionCondition t₀ n w₀ := by
   obtain ⟨c, h⟩ := h n
   obtain ⟨C, mvPolynomialEqDet⟩ := mvPolynomialEqDet
   refine ⟨c + C, fun s q D ι t M a w r z d e p => ?_⟩

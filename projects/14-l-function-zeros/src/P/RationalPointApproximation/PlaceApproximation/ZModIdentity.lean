@@ -38,14 +38,14 @@ theorem distExistsFilterEq {h : Ext L} (g : renamingGroup MixedAlphabetIndex) (x
   calc dist (h.W.actFiltration g x) 0 = dist (h.W.actFiltration g x) (h.W.actFiltration g 0) := by rw [h.W.existsFilter]
     _ = dist x 0 := (h.W.isometryInProof_2 g).dist_eq x 0
 
-theorem artinLSeriesEq_11 {h : Ext L} (g : renamingGroup MixedAlphabetIndex) (x : h.W.M.F) : (g • x).firstMoment = x.firstMoment := h.W.subgroupEquivMatrixEq g x
+theorem firstMoment_smul {h : Ext L} (g : renamingGroup MixedAlphabetIndex) (x : h.W.M.F) : (g • x).firstMoment = x.firstMoment := h.W.subgroupEquivMatrixEq g x
 
-theorem artinLSeriesEq_6 {h : Ext L} (g : renamingGroup MixedAlphabetIndex) (c : ℝ≥0) (a b : h.W.M.F) :
+theorem smul_nnsmul_box {h : Ext L} (g : renamingGroup MixedAlphabetIndex) (c : ℝ≥0) (a b : h.W.M.F) :
     g • (c • (a ⊞₂ b)) = c • (g • a ⊞₂ g • b) := by
   show h.W.actFiltration g (c • (a ⊞₂ b)) = c • (h.W.actFiltration g a ⊞₂ h.W.actFiltration g b)
   rw [h.W.subgroupEquivNatAbsEq, h.W.subgroupEquivNatAbsEq_2]
 
-theorem artinLSeriesEq_15 {h : Ext L} (g : renamingGroup MixedAlphabetIndex) (c : ℝ≥0) (a : h.W.M.F) : g • (c • a) = c • (g • a) :=
+theorem smul_nnsmul_comm {h : Ext L} (g : renamingGroup MixedAlphabetIndex) (c : ℝ≥0) (a : h.W.M.F) : g • (c • a) = c • (g • a) :=
   h.W.subgroupEquivNatAbsEq g c a
 
 theorem existsNilCons_3 {h : Ext L} (l : List h.W.M.F) (H : ∀ x ∈ l, ∃ I : Finset MixedAlphabetIndex, RenamingDisjointCondition I x) :
@@ -102,9 +102,9 @@ theorem zModIdentity_3 {h : SubmoduleMaskElimMaskData L} {p : valuationSubringIn
   have hInlEqOverLine : (inlInProof_7 h.toExt).φ (U.hMap_8 i).2 = g1 • (U.hMap_8 i).2 := hg1 _ ((U.overLine i).2.mono s0)
   have hφ1 : (inlInProof_7 h.toExt).φ (A • (k • u ⊞₂ k • w)) =
       A • ((inlInProof_7 h.toExt).φ (k • u) ⊞₂ (inlInProof_7 h.toExt).φ (k • w)) := by
-    rw [hg1 _ (toExtInProof_8 A (monoLeftSubsetUnionLeft (hku.2.mono frameInProof_97) (complexInProof_8.mono hInrIdentity_4))), hRingHomEqBy, hφw, artinLSeriesEq_6]
+    rw [hg1 _ (toExtInProof_8 A (monoLeftSubsetUnionLeft (hku.2.mono frameInProof_97) (complexInProof_8.mono hInrIdentity_4))), hRingHomEqBy, hφw, smul_nnsmul_box]
   have hφ2 : (inlInProof_7 h.toExt).φ (A • (k • w)) = A • (inlInProof_7 h.toExt).φ (k • w) := by
-    rw [hg1 _ (toExtInProof_8 A (complexInProof_8.mono hInrIdentity_4)), hφw, artinLSeriesEq_15]
+    rw [hg1 _ (toExtInProof_8 A (complexInProof_8.mono hInrIdentity_4)), hφw, smul_nnsmul_comm]
   obtain ⟨J₀, hJ₀⟩ := existsNilCons_3 U.s.logDetEqMax fun x hx => (U.s.signIdentity x hx).imp fun _ hI => hI.2
   obtain ⟨σ, hPtIdentity, hToExt_15, labOfApply, hfarImpl, -, hSigEqMulLeMulOfNonnegRight⟩ := existsSubgroupEquivInl U.s J₀ hJ₀ hJ0Impl.symm
   have hσ := pairConditionIdentity_2 U.s σ hPtIdentity
@@ -120,13 +120,13 @@ theorem zModIdentity_3 {h : SubmoduleMaskElimMaskData L} {p : valuationSubringIn
   refine ⟨i, σ • (inlInProof_7 h.toExt).φ (k • u), σ • (inlInProof_7 h.toExt).φ (k • z),
     σ • (inlInProof_7 h.toExt).φ (k • w), labOfApply, hfarImpl, hSigEqMulLeMulOfNonnegRight _ hLogLeZ_2, hSigEqMulLeMulOfNonnegRight _ complexInProof_8, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · show (σ • (inlInProof_7 h.toExt).φ (k • u)).firstMoment = 0
-    rw [hRingHomEqBy, artinLSeriesEq_11, artinLSeriesEq_11, artinLSeriesEq_11]
+    rw [hRingHomEqBy, firstMoment_smul, firstMoment_smul, firstMoment_smul]
     exact hValueEqZero_27
   · show (σ • (inlInProof_7 h.toExt).φ (k • z)).firstMoment = 0
-    rw [expInProof_152, artinLSeriesEq_11, artinLSeriesEq_11, artinLSeriesEq_11]
+    rw [expInProof_152, firstMoment_smul, firstMoment_smul, firstMoment_smul]
     exact hz.1
   · show (σ • (inlInProof_7 h.toExt).φ (k • w)).firstMoment = 0
-    rw [hφw, artinLSeriesEq_11, artinLSeriesEq_11, artinLSeriesEq_11]
+    rw [hφw, firstMoment_smul, firstMoment_smul, firstMoment_smul]
     exact hw.1
   · rw [expInProof_152, distExistsFilterEq, distExistsFilterEq, distExistsFilterEq]
     exact hz.2
@@ -146,7 +146,7 @@ theorem zModIdentity_3 {h : SubmoduleMaskElimMaskData L} {p : valuationSubringIn
   · calc U.s.toExtInProof_2.b z (U.s.toExtInProof_2.isUnitIffEval (A • (u ⊞₂ w))) - U.s.toExtInProof_2.b z (U.s.toExtInProof_2.isUnitIffEval (A • w))
         = U.s.toExtInProof_2.b (k • z) (U.s.toExtInProof_2.isUnitIffEval (A • (k • u ⊞₂ k • w))) -
             U.s.toExtInProof_2.b (k • z) (U.s.toExtInProof_2.isUnitIffEval (A • (k • w))) := by
-          rw [hk (A • (u ⊞₂ w)), hk (A • w), artinLSeriesEq_6 k A u w, artinLSeriesEq_15 k A w]
+          rw [hk (A • (u ⊞₂ w)), hk (A • w), smul_nnsmul_box k A u w, smul_nnsmul_comm k A w]
       _ = (PairCondition.subInProof_54 (h.detEqFromCols p)).mvPolynomialInProof_4 U.s.mvPolynomialEqAeval ((inlInProof_7 h.toExt).φ (k • z))
             ((PairCondition.subInProof_54 (h.detEqFromCols p)).R U.s.mvPolynomialEqAeval ((inlInProof_7 h.toExt).φ (A • (k • u ⊞₂ k • w)))) -
           (PairCondition.subInProof_54 (h.detEqFromCols p)).mvPolynomialInProof_4 U.s.mvPolynomialEqAeval ((inlInProof_7 h.toExt).φ (k • z))
@@ -159,6 +159,6 @@ theorem zModIdentity_3 {h : SubmoduleMaskElimMaskData L} {p : valuationSubringIn
             ((PairCondition.subInProof_54 (h.detEqFromCols p)).R U.s.mvPolynomialEqAeval (A • (inlInProof_7 h.toExt).φ (k • w))) := by
           rw [hφ1, hφ2]
       _ = _ := by
-          rw [← artinLSeriesEq_6 σ A, ← artinLSeriesEq_15 σ A, hσ, hσ]
+          rw [← smul_nnsmul_box σ A, ← smul_nnsmul_comm σ A, hσ, hσ]
 
 end ArtinLSeries.PlaceApproximation.DistTriangleDistCommTheory

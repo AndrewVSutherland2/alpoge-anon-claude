@@ -12,7 +12,7 @@ open RadialMetricAction IsCompleteCAT0
 namespace SubMatrixWordWordData
 open ArithmeticGaussianGeometry
 variable {A : ArithmeticGaussianGeometry} {σ : UltrafilterFilterAtTopExpNonnegData} {d : ArakelovDegree A} (R : (linearIndependentEqInl d σ).Real)
-  {𝔏 : Type} [CompleteRankLattice 𝔏] (𝔘 : CompleteRankLattice.UltrafilterSubmoduleSystemProduct σ.𝒰 (fun _ => A.M.Sub Unit) 𝔏)
+  {𝔏 : Type} [CompleteRankLattice 𝔏] (𝔘 : CompleteRankLattice.Ultraproduct σ.𝒰 (fun _ => A.M.Sub Unit) 𝔏)
   {lam : ℕ → ℕ} {c : ℕ} {y z : ℕ → A.M.F}
 
 theorem tendstoGtLam_13 (hl : SignIdentityWittVectorCondition σ lam) {r' r : ℕ → ℕ} {x : ℕ → ℚ} {ξ : ℝ≥0}

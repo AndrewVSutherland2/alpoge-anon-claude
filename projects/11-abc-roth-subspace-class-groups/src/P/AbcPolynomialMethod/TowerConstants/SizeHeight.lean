@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.TowerConstants.LogRadicalCutoffLeTowerOfSteps
 
 namespace Arithmetic.AbcPolynomialMethod
 open E WidthExponentTheory
@@ -77,7 +77,7 @@ theorem powBoundInProof_203 (j : ℕ) : j ^ 2 * (j + 300) ≤ 2 ^ (15 + 3 * (j /
       nlinarith [Nat.zero_le q, Nat.zero_le (q ^ 2), Nat.zero_le (q ^ 3)]
   exact le_trans (Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) 2) (by omega)) (key (j / 11))
 
-theorem sizeHeight : AbcStatementTowerCondition := by
+theorem sizeHeight : LogRadicalCutoffLeTowerOfSteps := by
   intro size height j hj
   have h6Impl : 6 ≤ RationalAbc.depthSize j := by unfold RationalAbc.depthSize; omega
   have hDepthEqPowLePowRight : 64 ≤ RationalAbc.depth j := (Nat.pow_le_pow_right (by norm_num) h6Impl : 2 ^ 6 ≤ 2 ^ RationalAbc.depthSize j)

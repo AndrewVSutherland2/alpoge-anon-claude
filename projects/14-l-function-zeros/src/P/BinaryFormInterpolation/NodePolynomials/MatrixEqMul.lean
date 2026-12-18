@@ -70,7 +70,7 @@ theorem matrixEqMul_42 (F : NodeInjInjectiveNodeData A k) :
   have hR : intMatrixCast ℚ F.matrixInProof_40 * L = 1 :=
     (Matrix.mul_eq_one_comm_of_equiv
       ((finCongr (Nat.mul_comm k (2 * F.intermediateFieldFrame))).trans finProdFinEquiv.symm).symm).mp hL
-  choose T hSubmoduleLeH argumentInProof hEqInProof_38 using fun v => ArtinLSeries.NodeInterpolation.CompEqSumLeftCoeffXAddCPowTheory_2.artinLSeriesIdentity_2 F v
+  choose T hSubmoduleLeH argumentInProof hEqInProof_38 using fun v => ArtinLSeries.NodeInterpolation.CompEqSumLeftCoeffXAddCPowTheory_2.exists_lowerTriangular_shift_mul_eq F v
   have hJImpl : ∀ v, intMatrixCast ℚ (ArtinLSeries.NodeInterpolation.NodePrimesTheory.matrixInProof_304 (F.node v) (2 * F.intermediateFieldFrame) (k * (2 * F.intermediateFieldFrame))) *
       intMatrixCast ℚ F.matrixInProof_40 = intMatrixCast ℚ (T v) * selImpl ℚ (fun j : Fin (2 * F.intermediateFieldFrame) => (j, v)) := by
     intro v

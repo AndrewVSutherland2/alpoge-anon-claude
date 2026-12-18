@@ -1,4 +1,4 @@
-import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.MapInvRfl
+import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.SameParabolicCoset
 import P.PadicFrobeniusMethod.FrobeniusEigenvalues.XEqZero
 import P.PadicFrobeniusMethod.FrobeniusLiftConnections.LagrangeIsNilpotent
 import P.PadicFrobeniusMethod.ChevalleyCartanDecomposition.TwoToSubring

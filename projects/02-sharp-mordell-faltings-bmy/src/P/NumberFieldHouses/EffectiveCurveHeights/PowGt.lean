@@ -5,7 +5,7 @@ import P.NumberFieldHouses.EffectiveCurveHeights.ChartSupport
 import P.NumberFieldHouses.EffectiveCurveHeights.IrreducibleLift
 import P.NumberFieldHouses.EffectiveCurveHeights.JLeSubring
 import P.NumberFieldHouses.EffectiveCurveHeights.SupportCoeffLePow
-import P.NumberFieldHouses.EffectiveCurveHeights.AbcStatementIdentity
+import P.NumberFieldHouses.EffectiveCurveHeights.HtDivLeOrExistsChartRoot
 
 noncomputable section
 namespace Arithmetic.EffectiveCurveHeights

@@ -21,7 +21,7 @@ private lemma HasSumMvPowerSeriesCondition_2.hasFPowerSeriesAtGtCoeff {f : ℂ �
 private lemma HasSumMvPowerSeriesCondition_2.analyticAtInProof_7 {f : ℂ → ℂ} {s : ℂ⟦X⟧} (h : HasSumMvPowerSeriesCondition_2 f s) : AnalyticAt ℂ f 0 :=
   h.hasFPowerSeriesAtGtCoeff.analyticAt
 
-private lemma HasSumMvPowerSeriesCondition_2.isomorphicImpl {f : ℂ → ℂ} {s s' : ℂ⟦X⟧} (h : HasSumMvPowerSeriesCondition_2 f s) (h' : HasSumMvPowerSeriesCondition_2 f s') :
+private lemma HasSumMvPowerSeriesCondition_2.unique {f : ℂ → ℂ} {s s' : ℂ⟦X⟧} (h : HasSumMvPowerSeriesCondition_2 f s) (h' : HasSumMvPowerSeriesCondition_2 f s') :
     s = s' := by
   have e := h.hasFPowerSeriesAtGtCoeff.eq_formalMultilinearSeries h'.hasFPowerSeriesAtGtCoeff
   ext n
@@ -98,7 +98,7 @@ private lemma constantCoeffIdentity_28 (f : ℂ → ℂ) : constantCoeff (iterat
 private lemma HasSumMvPowerSeriesCondition_2.derivPowerSeries {f : ℂ → ℂ} {s : ℂ⟦X⟧} (h : HasSumMvPowerSeriesCondition_2 f s) :
     HasSumMvPowerSeriesCondition_2 (deriv f) (PowerSeries.derivative s) := by
   have hf := h.analyticAtInProof_7
-  have hs : s = iteratedDerivFactorial f := h.isomorphicImpl (existsBallAnalyticOnNhdFilter hf)
+  have hs : s = iteratedDerivFactorial f := h.unique (existsBallAnalyticOnNhdFilter hf)
   suffices e : PowerSeries.derivative s = iteratedDerivFactorial (deriv f) by
     rw [e]; exact existsBallAnalyticOnNhdFilter hf.deriv
   ext n
@@ -371,7 +371,7 @@ theorem analyticAtAnalyticAt_3 : WeierstrassCurvePeriodPairCondition_14 := by
     · have placeValuationIdentity := (((((st.pow 3).add (((eventuallyOfForallGt_2 W.a₁).mul st).mul equivPerm)).add
         (((eventuallyOfForallGt_2 W.a₂).mul (st.pow 2)).mul equivPerm)).add ((eventuallyOfForallGt_2 W.a₃).mul (equivPerm.pow 2))).add
         (((eventuallyOfForallGt_2 W.a₄).mul st).mul (equivPerm.pow 2))).add ((eventuallyOfForallGt_2 W.a₆).mul (equivPerm.pow 3))
-      refine equivPerm.isomorphicImpl (placeValuationIdentity.congr ?_)
+      refine equivPerm.unique (placeValuationIdentity.congr ?_)
       filter_upwards [hgt.eventually (distLeAdd_34 W L hW)] with q hq
       simp only [Pi.add_apply, Pi.mul_apply, Pi.pow_apply, t, w, Function.comp_apply]
       exact hq.symm
@@ -382,7 +382,7 @@ theorem analyticAtAnalyticAt_3 : WeierstrassCurvePeriodPairCondition_14 := by
       (((eventuallyOfForallGt_2 2).mul (eventuallyOfForallGt_2 W.a₃)).mul equivPerm)).intermediateFieldGt
       ((((eventuallyOfForallGt_2 2).mul (eventuallyOfForallGt_2 W.a₄)).mul st).mul equivPerm)).intermediateFieldGt
       (((eventuallyOfForallGt_2 3).mul (eventuallyOfForallGt_2 W.a₆)).mul (equivPerm.pow 2))
-    have e := (st.derivPowerSeries).isomorphicImpl ((sg.derivPowerSeries.mul sU).congr ?_)
+    have e := (st.derivPowerSeries).unique ((sg.derivPowerSeries.mul sU).congr ?_)
     · rw [e, show (C (2 : ℂ) : ℂ⟦X⟧) = 2 from map_ofNat C 2,
         show (C (3 : ℂ) : ℂ⟦X⟧) = 3 from map_ofNat C 3, map_one]
       rfl

@@ -80,7 +80,7 @@ private theorem measurableConditionLeOne_9 (g : TendstoFinsetSumCondition) (n m 
       simp [hnot]
     · rfl
 
-private theorem artinLSeriesGtPow {m : ℕ} {K : ℝ} (hK : 0 ≤ K) (B M : ℕ) (hM1 : 1 ≤ M)
+private theorem univFilterCondition_mul_pow {m : ℕ} {K : ℝ} (hK : 0 ≤ K) (B M : ℕ) (hM1 : 1 ≤ M)
     (hM : ((m : ℝ) + 1) * 6 ^ m * K ≤ M) :
     ArtinLSeries.Filter.UnivFilterCondition_2 K (fun i : Fin (m + 1) => B * M ^ (m - (i : ℕ))) := by
   intro i
@@ -353,7 +353,7 @@ theorem neZeroLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∀ c₁ : ℕ
     exact Real.log_le_log (Real.exp_pos _) ((hXE.trans hXB).trans (hIsCoprimeEqOfMulLeftRight i))
   · rw [hPowEqPowLePowRight_4]
     exact hLogLePow_12 i
-  · exact artinLSeriesGtPow (by linarith) B M hM1 lieInProof_141
+  · exact univFilterCondition_mul_pow (by linarith) B M hM1 lieInProof_141
   · exact ⟨fun i => by
       haveI := hNZ i
       exact (hF w sc g sc.e⁻¹ hTe (by rw [inv_inv]) hOverEqArithmetic errInProof_15 hFixingSubgroupEqIntermediateField hArithmeticActionMemSubmodule _ _ hst hon hle (prodMulDistribHprod i) (hExpEqLogLeIffLeExp_2 i)).some⟩

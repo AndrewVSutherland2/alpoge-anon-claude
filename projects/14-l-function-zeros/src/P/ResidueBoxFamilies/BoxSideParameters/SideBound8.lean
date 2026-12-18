@@ -186,12 +186,12 @@ theorem sideBound_6 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     have : ⌊Real.log (x ^ (-A₁)) / η⌋ < 1 := Int.floor_lt.mpr (by push_cast; linarith)
     omega
   · rw [hW.hProdIdentity]
-    have hp : (0 : ℝ) < artinLSeries_33 a x ^ 25 := pow_pos (Real.rpow_pos_of_pos hx0 _) 25
+    have hp : (0 : ℝ) < firstScale a x ^ 25 := pow_pos (Real.rpow_pos_of_pos hx0 _) 25
     have := Nat.ceil_pos.mpr hp
     unfold algebraMapNeZero
     omega
-  · rw [hW.hArtinLSeriesIdentity]
-    unfold artinLSeries_33 hasDerivAtGtAeval
+  · rw [hW.eq_firstScale]
+    unfold firstScale hasDerivAtGtAeval
     exact hH.hTotalDegreeLeN.trans (Real.rpow_le_rpow_of_exponent_le hx1 (by linarith [le_max_left a 4]))
   · have h4 : (4 : ℝ) ≤ n := by linarith
     have expInProof_148 : (16 : ℝ) ≤ (n : ℝ) ^ 2 :=

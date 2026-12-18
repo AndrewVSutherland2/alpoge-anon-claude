@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxFamilies.RationalPointProperty.ZsAct
 public import P.ResidueBoxFamilies.RationalPointProperty.SomeRev
 public import P.ResidueBoxFamilies.RampProfiles.ZModBound
@@ -25,7 +25,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 open Classical
 
-theorem logLePow_84 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ : ℝ,
+theorem logLePow_84 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ : ℝ,
     ∀ C : ℝ, C₀ ≤ C → ∀ A : ℝ, ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
     ∀ (Θ B x : ℝ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (m r : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
       (g : σ₀ → ℤ → ℕ) (q q' : ℕ) [NeZero q] [NeZero q'] (unpairPair : ℕ) (D R o ε U δ : ℝ),
@@ -70,17 +70,17 @@ theorem logLePow_84 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
   have hideal_2 := fun v hvImpl => hB c (by omega) Θ B x w sc h η m r σ₀ g q q' unpairPair D R o ε U δ hSet stepsInProof hr1 hrm hmn integralNormalizationInProof hη existsCongr hq hPowEqInvAnti_3 hq' sqrtInProof_23 unpairPair_7 hε0 hSubMemPow hD0 hD1 hR1 hNeInProof hONonneg_2 hPrimrecSuccIdentity hValueNonneg extInProof hU2Impl hEnvIdentity S Q₀ Q₁ hAevalGtElim hQ1Impl hSymbol_4 unpairPairExistsCongr_3 unpairPairExistsCongr_2 unpairPairExistsCongr J R' hPowEqLeCeil hHRIdentity v hvImpl
   have scInProof_7 := fun v hvImpl => hF c (by omega) Θ B x w sc h η m r σ₀ g q q' unpairPair D R o ε U δ hSet stepsInProof hr1 hrm hmn integralNormalizationInProof hη existsCongr hq hPowEqInvAnti_3 hq' sqrtInProof_23 unpairPair_7 hε0 hSubMemPow hD0 hD1 hR1 hNeInProof hONonneg_2 hPrimrecSuccIdentity hValueNonneg extInProof hU2Impl hEnvIdentity S Q₀ Q₁ hAevalGtElim hQ1Impl hSymbol_4 unpairPairExistsCongr_3 unpairPairExistsCongr_2 unpairPairExistsCongr J R' hPowEqLeCeil hHRIdentity v hvImpl
   have hUnpairPairIdentity := hG c (by omega) Θ B x w sc h η m r σ₀ g q q' unpairPair D R o ε U δ hSet stepsInProof hr1 hrm hmn integralNormalizationInProof hη existsCongr hq hPowEqInvAnti_3 hq' sqrtInProof_23 unpairPair_7 hε0 hSubMemPow hD0 hD1 hR1 hNeInProof hONonneg_2 hPrimrecSuccIdentity hValueNonneg extInProof hU2Impl hEnvIdentity S Q₀ Q₁ hAevalGtElim hQ1Impl hSymbol_4 unpairPairExistsCongr_3 unpairPairExistsCongr_2 unpairPairExistsCongr J R' hPowEqLeCeil hHRIdentity
-  have hRangeBoundEqOnePoint : ∀ i : Fin 3, artinLSeriesFilter_2 i = some (-1) ∨ artinLSeriesFilter_2 i = some (-2) ∨ artinLSeriesFilter_2 i = none := by
+  have hRangeBoundEqOnePoint : ∀ i : Fin 3, threePoints i = some (-1) ∨ threePoints i = some (-2) ∨ threePoints i = none := by
     intro i
-    fin_cases i <;> simp [artinLSeriesFilter_2]
+    fin_cases i <;> simp [threePoints]
   have hLtOfLtOfLeIdentity : (0 : ℝ) < sc.T := lt_of_lt_of_le (by positivity) hEnvIdentity.1
   have listHeightLog : 0 < h := lt_of_lt_of_le (pow_pos hLtOfLtOfLeIdentity c) hSet.hPowLeH
   have hϖ : 0 < Real.toNNReal (2 / 5 * h) := Real.toNNReal_pos.mpr (by positivity)
   have hptImpl : GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := ⟨by simp, fun v => by simp⟩
   unfold famInProof_3
   refine ArtinLSeries.FamilyOperations.actInProof (ArtinLSeries.FamilyOperations.actSmul (ArtinLSeries.FamilyOperations.actInProof_7 injectiveInProof_2 hptImpl (by norm_num) hϖ
-    (fun i => elimNode (artinLSeriesFilter_2 i) (hRangeBoundEqOnePoint i)) (fun i => hideal_2 (artinLSeriesFilter_2 i) (hRangeBoundEqOnePoint i))
-    (fun i => scInProof_7 (artinLSeriesFilter_2 i) (hRangeBoundEqOnePoint i))) 3) ?_
+    (fun i => elimNode (threePoints i) (hRangeBoundEqOnePoint i)) (fun i => hideal_2 (threePoints i) (hRangeBoundEqOnePoint i))
+    (fun i => scInProof_7 (threePoints i) (hRangeBoundEqOnePoint i))) 3) ?_
   have h3 : ((3 : ℝ≥0) : ℝ) = 3 := by norm_num
   rw [h3, add_mul]
   linarith

@@ -121,7 +121,7 @@ theorem pow (I : IdealValuationSubringCondition) : PullCondition_4 := fun _ B wb
   letI := ((algebraMap K W).comp (algebraMap κ K)).toAlgebra
   haveI : IsScalarTower κ K W := .of_algebraMap_eq fun _ => rfl
   by_contra h
-  obtain ⟨M, ι₀, M0, p, e, w⟩ := subEqSubmoduleSystem G.chartAtEqFderiv (not_exists.1 h)
+  obtain ⟨M, ι₀, M0, p, e, w⟩ := exists_reparam_iterate_eq_pow G.chartAtEqFderiv (not_exists.1 h)
   obtain ⟨l, Z, analyticAtInProof, z0, z1Impl, z2Impl⟩ := rangeEqIdeal I B wbImpl d2 p w G.gen ht
   have v : ∀ A ∈ Z, ∀ (s : Fin 2 → K) i, s i = 0 → aeval (mvPolynomialEqAeval (ι 0) (M *ᵥ s)) A = 0 := fun A a s i z => by
     rw [← e, ← map_eq_zero (algebraMap K W), ← aeval_algebraMap_apply]

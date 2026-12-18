@@ -31,16 +31,16 @@ theorem isStableClassIsOscillatingClass {s : ℕ} {β : Fin s → ℂ}
     rw [nonnegativeLeMax]
     exact hL m
 
-theorem classFormExistsClassFormCount_2 (overIndep_2 : InjectiveExpPolySumCondition) (hBd : IsRecurrenceSkolemPeriodCondition_2)
-    (initInProof_4 : ArithmeticRothCondition_37) (hRoot : IsRecurrenceSkolemPeriodCondition_7) (sigmaInProof_5 : IsRecurrenceSkolemPeriodCondition_3)
-    (initInProof_3 : ArithmeticRothCondition_36) (signThresholdEffective_3 : SignThresholdEffective)
+theorem classFormExistsClassFormCount_2 (overIndep_2 : InjectiveExpPolySumCondition) (hBd : ExistsNondegenerateClassForm)
+    (initInProof_4 : ClassFormNondegenerateOfSteps) (hRoot : DominantRootOfNotOscillating) (sigmaInProof_5 : DominantRootOfNotStable)
+    (initInProof_3 : DominantCountBoundOfSteps) (signThresholdEffective_3 : SignThresholdEffective)
     (computableCondition_150 : ComputableCondition_30) (computableCondition_149 : ComputableCondition_17) (computableCondition_151 : ComputableCondition_43)
     (initInProof_2 : ComputableConditionClassDichotomy) (leadInProof_7 : ClassDichotomyEffectivePositivity)
     (listHeightImpl : InitIsRecListCondition) :
     ClassFormExists ∧ ClassFormCount ∧ SignThresholdEffective ∧ PositivityStableOrOscillating ∧
       PositivitySimpleDominant ∧ PositivityTame ∧ PositivityOrderFive := by
-  have atNatCast : IsRecurrenceSkolemPeriodCondition := initInProof_4 overIndep_2 hBd
-  have boundsInProof : IsRecurrenceSkolemPeriodCondition_5 := initInProof_3 atNatCast hRoot sigmaInProof_5
+  have atNatCast : ClassFormNondegenerate := initInProof_4 overIndep_2 hBd
+  have boundsInProof : DominantCountOfNotStable := initInProof_3 atNatCast hRoot sigmaInProof_5
   have hT : ClassDichotomyEffective fun _ β Q => IsTameClass β Q := initInProof_2 boundsInProof computableCondition_150 computableCondition_149 computableCondition_151
   have hSLImpl : ClassDichotomyEffective fun _ β Q => IsStableClass β Q ∨ IsOscillatingClass β Q :=
     classDichotomyEffective (fun _ _ _ h => h.elim Or.inl fun h => Or.inr (Or.inl h)) hT

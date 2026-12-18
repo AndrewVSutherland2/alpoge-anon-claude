@@ -1,6 +1,6 @@
 import P.EffectiveHeightBounds.FormHeights.ExplicitConstantsForm
-import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth4
-import P.EffectiveHeightBounds.SkolemAndPositivity.ArithmeticRoth4
+import P.EffectiveHeightBounds.FormHeights.ExplicitCorollaryConstants
+import P.EffectiveHeightBounds.SkolemAndPositivity.SkolemAssembly
 
 namespace Arithmetic.Roth.Subspace
 open Arithmetic.E
@@ -37,8 +37,8 @@ theorem powBoundInProof_964 {N' N : ℕ} (h : N' ≤ N) : N' ^ N' ≤ N ^ N := b
   · exact powBoundInProof_352 h h (h'.trans_le h)
 
 theorem unfoldPowLePowRightLe_3 {n e d n' e' d' : ℕ} (hn : n ≤ n') (he : e ≤ e') (hd : d ≤ d') :
-    abcStatementTower_3 n e d ≤ abcStatementTower_3 n' e' d' := by
-  unfold abcStatementTower_3
+    explicitExpPolyZeroConst n e d ≤ explicitExpPolyZeroConst n' e' d' := by
+  unfold explicitExpPolyZeroConst
   exact Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos (ConstantTowerBounds.monotoneTower 4 (by omega)))
 
 theorem skolemPeriodBound {N' N : ℕ} (h : N' ≤ N) : skolemPeriod N' ≤ skolemPeriod N := by
@@ -55,7 +55,7 @@ theorem factorialBound_43 {N' N : ℕ} (M : ℕ) (h : N' ≤ N) :
 
 theorem unfoldSkolemPeriodLe {N' N : ℕ} (M : ℕ) (h : N' ≤ N) :
     skolemPeriodFactorial N' M ≤ skolemPeriodFactorial N M := by
-  unfold skolemPeriodFactorial arithmeticRoth_31
+  unfold skolemPeriodFactorial classCoeffBound
   have hL := skolemPeriodBound h
   have hL0Impl : 0 < 2 * skolemPeriod N := Nat.mul_pos two_pos (Nat.factorial_pos _)
   exact Nat.mul_le_mul (Nat.mul_le_mul (Nat.mul_le_mul (Nat.pow_le_pow_left h 2)
@@ -63,14 +63,14 @@ theorem unfoldSkolemPeriodLe {N' N : ℕ} (M : ℕ) (h : N' ≤ N) :
     (powBoundInProof_352 (Nat.mul_le_mul_left 2 hL) h hL0Impl)) (factorialBound_43 M h)
 
 theorem rangeFactorialLeFactorial_2 {N' N : ℕ} (h : N' ≤ N) :
-    rangeFactorial_12 abcStatementTower_3 N' ≤ (N + 1) * ((N.factorial + 1) * abcStatementTower_3 N N N.factorial) := by
+    rangeFactorial_12 explicitExpPolyZeroConst N' ≤ (N + 1) * ((N.factorial + 1) * explicitExpPolyZeroConst N N N.factorial) := by
   unfold rangeFactorial_12
   have hF := Nat.factorial_le h
-  calc ∑ n ∈ Finset.range (N' + 1), ∑ d ∈ Finset.range (N'.factorial + 1), abcStatementTower_3 n N' d
-      ≤ (N' + 1) * ((N'.factorial + 1) * abcStatementTower_3 N N N.factorial) :=
+  calc ∑ n ∈ Finset.range (N' + 1), ∑ d ∈ Finset.range (N'.factorial + 1), explicitExpPolyZeroConst n N' d
+      ≤ (N' + 1) * ((N'.factorial + 1) * explicitExpPolyZeroConst N N N.factorial) :=
         rangeLeAdd_11 fun n hn => rangeLeAdd_11 fun d hd =>
           unfoldPowLePowRightLe_3 (hn.trans h) h (hd.trans hF)
-    _ ≤ (N + 1) * ((N.factorial + 1) * abcStatementTower_3 N N N.factorial) :=
+    _ ≤ (N + 1) * ((N.factorial + 1) * explicitExpPolyZeroConst N N N.factorial) :=
         Nat.mul_le_mul (by omega) (Nat.mul_le_mul_right _ (by omega))
 
 theorem rangeFactorialLeFactorial {N' N : ℕ} (h : N' ≤ N) :
@@ -85,8 +85,8 @@ theorem rangeFactorialLeFactorial {N' N : ℕ} (h : N' ≤ N) :
         Nat.mul_le_mul (by omega) (Nat.mul_le_mul_right _ (by omega))
 
 theorem factorialBound_68 {N' N : ℕ} (M : ℕ) (h : N' ≤ N) :
-    rangeFactorialSkolemPeriod abcStatementTower_3 arithmeticAbelianHeights_16 N' M ≤
-      (N + 1) * ((N.factorial + 1) * abcStatementTower_3 N N N.factorial) *
+    rangeFactorialSkolemPeriod explicitExpPolyZeroConst arithmeticAbelianHeights_16 N' M ≤
+      (N + 1) * ((N.factorial + 1) * explicitExpPolyZeroConst N N N.factorial) *
         (1 + skolemPeriod N * (M + 1) + N * skolemPeriodFactorial N M +
           (N + 1) * ((N.factorial + 1) * (2 * N.factorial ^ 3)) * (M + 2)) +
         skolemPeriodFactorial N M + 1 := by
@@ -98,9 +98,9 @@ theorem factorialBound_68 {N' N : ℕ} (M : ℕ) (h : N' ≤ N) :
   gcongr
 
 theorem skolemPeriodLeSkolemExplicit (N M : ℕ) :
-    skolemPeriodInProof abcStatementTower_3 arithmeticAbelianHeights_16 N M ≤ skolemExplicit N M := by
-  have hs : rangeSkolemPeriod abcStatementTower_3 arithmeticAbelianHeights_16 N M ≤
-      (N + 1) * (skolemPeriod N * ((N + 1) * ((N.factorial + 1) * abcStatementTower_3 N N N.factorial) *
+    skolemPeriodInProof explicitExpPolyZeroConst arithmeticAbelianHeights_16 N M ≤ skolemExplicit N M := by
+  have hs : rangeSkolemPeriod explicitExpPolyZeroConst arithmeticAbelianHeights_16 N M ≤
+      (N + 1) * (skolemPeriod N * ((N + 1) * ((N.factorial + 1) * explicitExpPolyZeroConst N N N.factorial) *
         (1 + skolemPeriod N * (M + 1) + N * skolemPeriodFactorial N M +
           (N + 1) * ((N.factorial + 1) * (2 * N.factorial ^ 3)) * (M + 2)) +
         skolemPeriodFactorial N M + 1 + 1)) + N := by
@@ -113,7 +113,7 @@ theorem skolemPeriodLeSkolemExplicit (N M : ℕ) :
 end ExplicitConstantsFormImpl
 
 theorem skolemBound_explicit : SkolemBound skolemExplicit := fun N M c u0 hc hu hz => by
-  obtain ⟨k, hk, h⟩ := hRootHcardCard abcStatementTower_3 arithmeticAbelianHeights_16 blockSizeExplicitConstantsForm primrecNatMul
+  obtain ⟨k, hk, h⟩ := hRootHcardCard explicitExpPolyZeroConst arithmeticAbelianHeights_16 blockSizeExplicitConstantsForm primrecNatMul
     N M c u0 hc hu hz
   exact ⟨k, hk.trans (ExplicitConstantsFormImpl.skolemPeriodLeSkolemExplicit N M), h⟩
 

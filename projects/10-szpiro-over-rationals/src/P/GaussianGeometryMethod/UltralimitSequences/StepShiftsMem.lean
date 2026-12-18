@@ -119,7 +119,7 @@ theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
   have evalEqZero_3 : FamImpl R ![V + (1 : uniformOnInProof) • X, V] :=
     famInProof_17 (.famInProof_2 (finCasesInProof cVImpl)) d.exp d.ne (d.detLogBelow hV hi').1
   rw [one_smul] at evalEqZero_3 h6Impl
-  have clean : W.ScalarColumnImageDepCondition (.fin P) (Set.range (W.K ![V + X, V])) :=
+  have clean : W.IsClean (.fin P) (Set.range (W.K ![V + X, V])) :=
     hg.2.1 _ _ cVImpl (Fin.forall_fin_two.2 ⟨(hl.1 0 r.zero_le).1, hz.zModIff⟩) hbig
   have hcd : W.contDiffAtEqFderiv (.fin P) (W.ζ 1 V) (W.ζ r (V + X)) = 0 := clean _ (rangeMembership_6 W evalEqZero_3 r 0) _ (rangeMembership_6 W evalEqZero_3 1 1)
   rw [hcd, mul_zero, add_zero, ← powIdentity_253 R.n hr, ← Real.sq_sqrt W.valueNonneg_79, ← mul_pow] at h6Impl

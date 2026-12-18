@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.CyclotomicThetaRelations.ArithmeticAbelianHeightsCondition4
+public import P.FaltingsHeightBounds.CyclotomicThetaRelations.ThetaMapNearbyParams
 
 noncomputable section
 
@@ -75,7 +75,7 @@ private lemma fderivIdentity_39 {E F G : Type*} [NormedAddCommGroup E] [NormedSp
     fderiv ℂ (fun w' => f (t, w')) w = (fderiv ℂ f (t, w)).comp (ContinuousLinearMap.inr ℂ E F) :=
   (hf.hasFDerivAt.comp w (hasFDerivAt_prodMk_right t w)).fderiv
 
-private lemma siegelGt (hsmooth : MatrixSiegelCondition_6) (g M : ℕ)
+private lemma continuousOn_frameDet (hsmooth : MatrixSiegelCondition_6) (g M : ℕ)
     (I : Option (Fin g) → CharZeroDerivationRankGermData g M) :
     ContinuousOn (fun p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) => matrixElim M p.1 p.2 I)
       {p | SiegelImpl p.1} := by
@@ -135,17 +135,17 @@ private def matrixElim_12 (M : ℕ) (I : Option (Fin g) → CharZeroDerivationRa
     (p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) × ℂ × ℂ) : ℂ :=
   p.2.2.1 ^ 2 * p.2.2.2 ^ (g + 1) * (matrixElim M p.1 p.2.1 I / (2 * Real.pi * Complex.I) ^ g)
 
-private lemma matrixSiegelEq {M : ℕ} (I : Option (Fin g) → CharZeroDerivationRankGermData g M)
+private lemma imageFrameDet_eq_of_param {M : ℕ} (I : Option (Fin g) → CharZeroDerivationRankGermData g M)
     (hsvImpl : ∀ (τ₁ τ₂ : Matrix (Fin g) (Fin g) ℂ)
       (z₁ z₂ : Fin g → ℂ) (s₁ t₁ s₂ t₂ : ℂ), SiegelImpl τ₁ → SiegelImpl τ₂ →
       elimInProof_13 M τ₁ z₁ s₁ t₁ = elimInProof_13 M τ₂ z₂ s₂ t₂ →
       s₁ ^ 2 * t₁ ^ (g + 1) * matrixElim M τ₁ z₁ I = s₂ ^ 2 * t₂ ^ (g + 1) * matrixElim M τ₂ z₂ I)
     (p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) × ℂ × ℂ) (hp : SiegelImpl p.1) :
-    matrixSiegel_3 M I (elimInProof_13 M p.1 p.2.1 p.2.2.1 p.2.2.2) = matrixElim_12 M I p := by
+    imageFrameDet M I (elimInProof_13 M p.1 p.2.1 p.2.2.1 p.2.2.2) = matrixElim_12 M I p := by
   have h : ∃ p' : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) × ℂ × ℂ,
       SiegelImpl p'.1 ∧ elimInProof_13 M p.1 p.2.1 p.2.2.1 p.2.2.2 =
         elimInProof_13 M p'.1 p'.2.1 p'.2.2.1 p'.2.2.2 := ⟨p, hp, rfl⟩
-  rw [matrixSiegel_3, dite_eq_left_of_eq_true (eq_true h), matrixElim_12, ← mul_div_assoc,
+  rw [imageFrameDet, dite_eq_left_of_eq_true (eq_true h), matrixElim_12, ← mul_div_assoc,
     ← mul_div_assoc, hsvImpl _ _ _ _ _ _ _ _ h.choose_spec.1 hp h.choose_spec.2.symm]
 
 private lemma matrixGt_48 (hsmooth : MatrixSiegelCondition_6) {M : ℕ}
@@ -163,7 +163,7 @@ private lemma matrixGt_48 (hsmooth : MatrixSiegelCondition_6) {M : ℕ}
     ContinuousOn.comp (f := fun w : (Fin g → Fin g → ℂ) × (Fin g → ℂ) × ℂ × ℂ =>
       (Matrix.of w.1, w.2.1))
       (g := fun p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) => matrixElim M p.1 p.2 I)
-      (siegelGt hsmooth g M I) hc.continuousOn hmaps
+      (continuousOn_frameDet hsmooth g M I) hc.continuousOn hmaps
   have h2 : Continuous fun w : (Fin g → Fin g → ℂ) × (Fin g → ℂ) × ℂ × ℂ =>
       w.2.2.1 ^ 2 * w.2.2.2 ^ (g + 1) := by fun_prop
   unfold matrixElim_12
@@ -205,9 +205,9 @@ private lemma sNeZero_2 {M : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ} {z : Fin g �
   simp only [mvPolynomialInProof_24, map_prod, MvPolynomial.eval_X]
   exact Finset.prod_eq_zero hc (by simp [elimInProof_13])
 
-public theorem himageDvdTrans (hsvImpl : MatrixSiegelCondition_44)
+public theorem himageDvdTrans (hsvImpl : ScaledThetaJacobianWellDefined)
     (hsmooth : MatrixSiegelCondition_6) (himage : ZeroLocusEvalCondition)
-    (valuationAlgebraMap_5 : MatrixSiegelCondition_64) : ContinuousOnMatrixSiegelCondition := by
+    (valuationAlgebraMap_5 : ThetaMapNearbyParams) : ContinuousOnImageFrameDet := by
   intro g
   obtain ⟨M₁, hM₁, h₁⟩ := hsvImpl g
   obtain ⟨M₂, hM₂, h₂⟩ := himage g
@@ -254,8 +254,8 @@ public theorem himageDvdTrans (hsvImpl : MatrixSiegelCondition_44)
   have hBaseChangeEqAdd : y = elimInProof_13 M τ'' kInProof_2 (s * s') (r * r') := by
     rw [← tendstoDistinctEqMul, heq, tendstoDistinctEqMul, ← mul_assoc, ← mul_assoc,
       mul_inv_cancel₀ hs, mul_inv_cancel₀ hr, one_mul, one_mul, hy']
-  rw [hBaseChangeEqAdd, hx', matrixSiegelEq I hDvdTransIdentity_6 (τ'', kInProof_2, s * s', r * r') isSymmInProof_33,
-    matrixSiegelEq I hDvdTransIdentity_6 (τ, z, s, r) hτ]
+  rw [hBaseChangeEqAdd, hx', imageFrameDet_eq_of_param I hDvdTransIdentity_6 (τ'', kInProof_2, s * s', r * r') isSymmInProof_33,
+    imageFrameDet_eq_of_param I hDvdTransIdentity_6 (τ, z, s, r) hτ]
   refine hSumIdentity_9 (x := (fun i j => τ'' i j, kInProof_2, s * s', r * r')) isSymmInProof_33 ?_
   simp only [hw₀, Prod.dist_eq, max_lt_iff]
   refine ⟨(dist_pi_lt_iff hδ).2 fun i => (dist_pi_lt_iff hδ).2 fun j => ?_,

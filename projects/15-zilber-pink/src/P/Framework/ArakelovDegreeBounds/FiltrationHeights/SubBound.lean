@@ -111,7 +111,7 @@ theorem subIdentity_3 {A B : M.Sub ι} (h : B ≤ A) : RealValuedLattice.rankDis
 theorem subBound_17 (t : Matrix κ ι R) (A B : M.Sub ι) :
     RealValuedLattice.rankDistance (A.map t : M.Sub κ) (B.map t) +
       RealValuedLattice.rankDistance (A ⊓ SubmoduleSystem.Sub.comap t ⊥) (B ⊓ SubmoduleSystem.Sub.comap t ⊥) ≤ RealValuedLattice.rankDistance A B := by
-  simp only [RealValuedLattice.rankDistance, subCardEq, ← SubmoduleSystem.Sub.subDirectSumSubmodules, inf_inf_inf_comm, inf_idem]
+  simp only [RealValuedLattice.rankDistance, subCardEq, ← SubmoduleSystem.Sub.map_sup, inf_inf_inf_comm, inf_idem]
   linarith [rank_eq_rank_map_add_rank_inf_ker t (A ⊔ B), rank_eq_rank_map_add_rank_inf_ker t (A ⊓ B), powLePowLeftSuccLeSuccLe (SubmoduleSystem.Sub.leInfInfLeLeftLe t A B),
     powLePowLeftSuccLeSuccLe (M := M) (sup_le (inf_le_inf_right (SubmoduleSystem.Sub.comap t ⊥) (le_sup_left (b := B)))
       (inf_le_inf_right _ (le_sup_right (a := A))))]

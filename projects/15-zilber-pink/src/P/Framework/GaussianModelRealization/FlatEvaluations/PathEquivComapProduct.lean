@@ -99,7 +99,7 @@ theorem logIdentity_46 (h : c.PrimesPminLogPminData x ξ) : ioiLogUniv x I j = d
       Measure.restrict_restrict measurableSet_Iic, Set.Iic_inter_Ioi]
     exact integrableOn_const measure_Ioc_lt_top.ne
 
-theorem comapSubmodule_15 (h : c.PrimesPminLogPminData x ξ) (hx : x.IsFinitelySupportedFiltration) : ((hend n j ξ).comap R.e).ZXCondition (cMFieldProperties_2 I j x) := by
+theorem comap_zXCondition (h : c.PrimesPminLogPminData x ξ) (hx : x.IsFinitelySupportedFiltration) : ((hend n j ξ).comap R.e).ZXCondition (cMFieldProperties_2 I j x) := by
   have key : ∀ i, ξ i = 0 ∨ ξ i ∈ singleIdentity_5 x := fun i =>
     (h.nonneg i).eq_or_lt.imp Eq.symm (h.eMembership_2 (singleIdentity_16 hx))
   refine ((recGt_5 n j ξ).comap R.e).evalDistinct (recGt_2 I j x (singleIdentity_5 x)) ?_ ?_ ?_
@@ -120,7 +120,7 @@ theorem comapSubmodule_15 (h : c.PrimesPminLogPminData x ξ) (hx : x.IsFinitelyS
         rw [← hm']
         exact e
 
-theorem comapSubmodule_11 (h : c.PrimesPminLogPminData x ξ) : (cMFieldProperties_2 I j x).LabConvexHullCondition ((hend n j ξ).comap R.e) := by
+theorem labConvexHullCondition_comap (h : c.PrimesPminLogPminData x ξ) : (cMFieldProperties_2 I j x).LabConvexHullCondition ((hend n j ξ).comap R.e) := by
   classical
   have hb := eInclusion h.univStrictBound
   let M : singleIdentity_5 x × Fin c.q → Type := fun p => Option (Fin (n p.2))
@@ -159,7 +159,7 @@ theorem comapSubmodule_11 (h : c.PrimesPminLogPminData x ξ) : (cMFieldPropertie
         simp
 
 theorem path_equiv_comap_product (h : c.PrimesPminLogPminData x ξ) (hx : x.IsFinitelySupportedFiltration) : ReadCondition (cMFieldProperties_2 I j x) ((hend n j ξ).comap R.e) := by
-  exact ⟨R.comapSubmodule_11 h, (R.comapSubmodule_15 h hx).emptyElim⟩
+  exact ⟨R.labConvexHullCondition_comap h, (R.comap_zXCondition h hx).emptyElim⟩
 
 end CMFieldPropertiesLogCastSuccFinSum
 

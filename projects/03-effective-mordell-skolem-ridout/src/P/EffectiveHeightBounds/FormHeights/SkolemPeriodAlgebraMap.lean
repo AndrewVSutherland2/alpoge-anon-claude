@@ -1,14 +1,14 @@
-import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth4
-import P.EffectiveHeightBounds.SkolemAndPositivity.ArithmeticRoth4
+import P.EffectiveHeightBounds.FormHeights.ExplicitCorollaryConstants
+import P.EffectiveHeightBounds.SkolemAndPositivity.SkolemAssembly
 
 namespace Arithmetic.Roth.Subspace
 
 noncomputable def skolemPeriodAlgebraMap (N M : ℕ) : ℕ :=
-  skolemPeriodInProof (algebraMapInProof_16 (kappa40 arithmeticRoth_72) arithmeticRoth_27) arithmeticAbelianHeights_16 N M
+  skolemPeriodInProof (algebraMapInProof_16 (kappa40 explicitKappa39) nonTorsionHeightConst) arithmeticAbelianHeights_16 N M
 
 private theorem computableGtAlgebraMap_2 :
-    Computable fun q : ℕ × ℕ × ℕ => algebraMapInProof_16 (kappa40 arithmeticRoth_72) arithmeticRoth_27 q.1 q.2.1 q.2.2 :=
-  (algebraMapComputable _ arithmeticRoth_27 (computableCondition_7 _ computableGt_110)
+    Computable fun q : ℕ × ℕ × ℕ => algebraMapInProof_16 (kappa40 explicitKappa39) nonTorsionHeightConst q.1 q.2.1 q.2.2 :=
+  (algebraMapComputable _ nonTorsionHeightConst (computableCondition_7 _ computableGt_110)
     computableInProof_12).of_eq fun _ => rfl
 
 private theorem computableGt_130 : Computable fun q : ℕ × ℕ => arithmeticAbelianHeights_16 q.1 q.2 :=
@@ -18,7 +18,7 @@ private theorem computableGt_130 : Computable fun q : ℕ × ℕ => arithmeticAb
 
 theorem skolemZerosPeriodicSkolemPeriod_2 :
     SkolemZerosPeriodic skolemPeriod
-      (rangeSkolemPeriod (algebraMapInProof_16 (kappa40 arithmeticRoth_72) arithmeticRoth_27) arithmeticAbelianHeights_16) :=
+      (rangeSkolemPeriod (algebraMapInProof_16 (kappa40 explicitKappa39) nonTorsionHeightConst) arithmeticAbelianHeights_16) :=
   hRootHcardCard_2 _ _ computableConditionAlgebraMap_2 primrecNatMul
 
 theorem skolemBound : SkolemBound skolemPeriodAlgebraMap :=

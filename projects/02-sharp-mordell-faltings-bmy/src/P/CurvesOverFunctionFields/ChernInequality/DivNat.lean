@@ -10,7 +10,7 @@ namespace divNatInProof
 
 variable {K W N : Type} [Field K] [AddCommGroup W] [Module K W] [AddCommGroup N] [Module ℚ N]
 
-lemma comapSubmoduleIdentity_7 {X M δ : ℝ} (hM : 0 ≤ M) (hδ : 0 ≤ δ)
+lemma le_four_mul_sq_of_forall_pos {X M δ : ℝ} (hM : 0 ≤ M) (hδ : 0 ≤ δ)
     (h : ∀ η : ℝ, 0 < η → X ≤ M * (δ + η) ^ 2) : X ≤ 4 * M * δ ^ 2 := by
   rcases hδ.lt_or_eq with hδ | hδ
   · have := h δ hδ
@@ -201,7 +201,7 @@ lemma polynomialIdentity_2 (Z : NumberFieldLogHeightCondition K W N) (hZImpl : Z
         rw [le_div_iff₀ hb]; linarith
       rw [le_div_iff₀ hb] at this; rw [hlinImpl (sSup S) B]; linarith
   have hs1' : 0 ≤ sSup S := hs.trans hs1
-  refine comapSubmoduleIdentity_7 hM hδ fun η hη => ?_
+  refine le_four_mul_sq_of_forall_pos hM hδ fun η hη => ?_
   have ht : 0 < η / (affineHeightIdeal + 1) := div_pos hη (by linarith)
   have hValueEqZero_37 : η / (affineHeightIdeal + 1) * affineHeightIdeal ≤ η := by
     have : η / (affineHeightIdeal + 1) * (affineHeightIdeal + 1) = η := div_mul_cancel₀ _ (by linarith)

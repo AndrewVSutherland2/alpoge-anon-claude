@@ -85,7 +85,7 @@ lemma inlEqEncodeBound (act : Prop) (g : addMonoidAlgebra → submoduleInProof_3
   · rw [encodeBoundEqZero_4 ha g (.inl c) (by simp [adjoinEqTop]), encodeBoundEqZero_4 ha g (.inl c) (by simp [adjoinEqTop]), add_zero]
     simp [ha, adjoinEqTop]
 
-variable {H G Λ : Type} [Fintype H] [Fintype G] {z β ld r : ℕ} {𝓦 : ZeroRelativeInequalityAtSubmodule}
+variable {H G Λ : Type} [Fintype H] [Fintype G] {z β ld r : ℕ} {𝓦 : TensorClass}
 
 abbrev OneHotIndex (z : ℕ) (H : Type) := (Fin z × H) × (Bool ⊕ Unit)
 def cardInl (β ld r : ℕ) (b : OneHotIndex z H → F) (i : OneHotIndex z H) : ℕ :=
@@ -183,14 +183,14 @@ def submoduleInProof_276 (fl : G → Equiv.Perm H) (A : H → LogHeightCondition
 
 lemma cardInlGt [Nonempty H] (fl : G → Equiv.Perm H) (A : H → LogHeightCondition 𝓦.W H G β ld) (hA : ∀ q s v, 𝓦.Mem _ (A q s v))
     (isUnitComap : H → Fin z × H → Bool × Fin β → Λ) (b : OneHotIndex z H → F) (hz : ∑ i, cardInl β ld r b i ≤ z) :
-    RelativeInequalityAtElimCondition (card H * (card H * card G * (card H * (ld + 1 + 4 * β * card H)) + 4 * card H + 1) * (r + 1)) (condInProof fl)
+    SumProductWithCopies (card H * (card H * card G * (card H * (ld + 1 + 4 * β * card H)) + 4 * card H + 1) * (r + 1)) (condInProof fl)
       (fun _ => ∑ i, cardInl β ld r b i)
       (fun x => ∏ j : Fin z × H, encodeBound_2 (j.1 < r) (submoduleInProof_231 fl (A j.2) fun v t => x v (isUnitComap v j t)) fun t => b (j, t))
       (id : (H × G) × Fin z → _) (fun v s => (∃ c, condInProof fl s.1 c = v) ∧ s.2 < ∑ i, cardInl β ld r b i)
       (submoduleInProof_276 fl A isUnitComap r b) := by
-  obtain ⟨h1, h2, h3⟩ := RelativeInequalityAtElimCondition.guard (submoduleGt_27 (cardGt_3 fl) (cardGtEqV fl) (fun i : OneHotIndex z H => i.1.1 < r ∧ b i = 1)
+  obtain ⟨h1, h2, h3⟩ := SumProductWithCopies.guard (submoduleGt_27 (cardGt_3 fl) (cardGtEqV fl) (fun i : OneHotIndex z H => i.1.1 < r ∧ b i = 1)
     (fun i => elimCard_5 (card H) β ld (elimEncodeBound i.2)) (fun i v w => A i.1.2 (elimEncodeBound i.2) v fun l => w (l.map (isUnitComap v i.1) id))
-    (fun i v => ZeroRelativeInequalityAtSubmodule.comp (hA _ _ v) _) (wd := cardInl β ld r b) (fun i => by unfold cardInl; split_ifs <;> rfl) rfl hz) (supportLeLog r b)
+    (fun i v => TensorClass.comp (hA _ _ v) _) (wd := cardInl β ld r b) (fun i => by unfold cardInl; split_ifs <;> rfl) rfl hz) (supportLeLog r b)
   refine ⟨h1, h2.trans ?_, fun x => (?_ : _ = _).trans (h3 x)⟩
   · have e1 := cardInlLeCard_2 (β := β) (ld := ld) (r := r) b
     have e2 : subgroupEquivEval (fun i : OneHotIndex z H => i.1.1 < r ∧ b i = 1) ≤ r * card H * 3 := by

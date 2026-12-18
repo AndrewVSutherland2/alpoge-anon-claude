@@ -59,7 +59,7 @@ theorem isRegularDet (r : IsRegular (p : A)) (a : mvPolynomialInProof_6 p H Λ N
   exact (isRegular_mul_iff.1 (this ▸ (r.pow _).pow _)).1
 theorem polynomialIdentity (l : Lift p φ) (r : IsSaturatedSubalgebraCondition p A) {a : A} (h : (p : A) ∣ φ a) : (p : A) ∣ a :=
   r a ((dvd_sub_right h).1 (Ideal.mem_span_singleton.1 (l a)))
-theorem mvPowerSeriesIdentity_2 (psImpl : PrimeLiftCondition) (hp : p.Prime) {m : ℕ} {ψ : SubmoduleSystemMatrixCondition m A →+* SubmoduleSystemMatrixCondition m A} (w : LiftDerivationConditionCondition p φ ψ) :
+theorem mvPowerSeriesIdentity_2 (psImpl : PrimeLiftCondition) (hp : p.Prime) {m : ℕ} {ψ : FinMvPowerSeries m A →+* FinMvPowerSeries m A} (w : LiftDerivationConditionCondition p φ ψ) :
     MvPowerSeries.constantCoeff.comp ψ = φ.comp MvPowerSeries.constantCoeff :=
   ((psImpl p m A φ hp w.1 w.2.1).2.2.2.2.1 A ⊥ inferInstance φ 0 fun _ => zero_mem _).unique
     ⟨RingHom.ext fun a => congrArg MvPowerSeries.constantCoeff (w.2.2.2 a), fun i => by simp [w.2.2.1, hp.ne_zero]⟩

@@ -4,7 +4,7 @@ public import P.Framework.GaussianModelRealization.FlatEvaluations.MatrixGeneral
 public import P.Framework.GaussianModelRealization.FlatEvaluations.Local
 import P.Framework.GaussianModelRealization.FlatEvaluations.HyperfilterLeAtTopFinSumFinEquiv
 import P.Framework.GaussianModelRealization.FlatEvaluations.EqvEvalIff
-import P.Framework.GaussianModelRealization.FlatEvaluations.MoveComapSubmodule
+import P.Framework.GaussianModelRealization.FlatEvaluations.PartitionPathMoveInvariance
 import P.Framework.GaussianModelRealization.FlatEvaluations.FlatEvaluationComparison
 
 @[expose] public section
@@ -35,9 +35,9 @@ theorem TagMatrixCondition_4.move {ι κ : Type} [Fintype ι] [Fintype κ] (b : 
   obtain ⟨e, he⟩ := elimInrIffLab hg j
   have hp := fun x => ImageUnivEquivFactorsThroughTheory.moveComap (I := I) (j := j) he x
   refine Eq.trans (le_antisymm ?_ ?_) (comapIdentity_15 F e ..)
-  · exact (matrixComapSubmodule (fun _ => (hp _).2.up le_rfl) (fun _ => (hp _).2.up le_rfl) m).sumLeCard F
+  · exact (zXCondition_adjoinIdentity (fun _ => (hp _).2.up le_rfl) (fun _ => (hp _).2.up le_rfl) m).sumLeCard F
       one_pos
-  · exact (matrixComapSubmodule (fun _ => (hp _).1.up le_rfl) (fun _ => (hp _).1.up le_rfl) m).sumLeCard F
+  · exact (zXCondition_adjoinIdentity (fun _ => (hp _).1.up le_rfl) (fun _ => (hp _).1.up le_rfl) m).sumLeCard F
       one_pos
 
 private theorem TagMatrixCondition_4.ackMembershipPos {I : Finset BinaryIndex} {x : PartitionPath BinaryIndex} (hx : TagCondition I x) (y : ℝ≥0)

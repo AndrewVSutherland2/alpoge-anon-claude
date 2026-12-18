@@ -14,7 +14,7 @@ private lemma summableGtIdeal_2 (K : Type*) [Field K] [NumberField K] {s : ℝ}
     (hs : 1 < s) :
     Summable fun I : Ideal (𝓞 K) => (Ideal.absNorm I : ℝ) ^ (-s) := by
   have hs0 : (-s) ≠ 0 := by linarith
-  have hL := ClassFieldTheory.InfinitePlaceIsDedekindDomainTheory.lSeriesSummableIdentity (K := K) (s := (s : ℂ)) (by simpa using hs)
+  have hL := ClassFieldTheory.DedekindZetaLogDeriv.lSeriesSummableIdentity (K := K) (s := (s : ℂ)) (by simpa using hs)
   have hn : Summable fun n : ℕ =>
       (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = n} : ℝ) * (n : ℝ) ^ (-s) := by
     refine hL.norm.congr fun n => ?_

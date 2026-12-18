@@ -73,7 +73,7 @@ def MatrixMatrixCondition_9 (g M : ℕ) : Prop :=
   0 < M → ∀ (m : (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) →₀ ℕ) (A : Matrix (Fin g) (Fin g) ℚ),
     Set.Finite {n : ArithmeticAbelianHeightsCarrier m → Fin g → ℤ | matrixInProof_267 n = A}
 
-def MatrixSiegelCondition_107 (g M : ℕ) : Prop :=
+def MonomialThetaHasSum (g M : ℕ) : Prop :=
   0 < M → ∀ (m : (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) →₀ ℕ) (τ : Matrix (Fin g) (Fin g) ℂ)
     (z : Fin g → ℂ), SiegelImpl τ →
     Summable (fun n : ArithmeticAbelianHeightsCarrier m → Fin g → ℤ =>
@@ -92,7 +92,7 @@ def MvPolynomialMatrixCondition_8 (g M : ℕ) : Prop :=
         (eval (elimInProof_34 M τ z) P)
 
 def ArithmeticAbelianHeightsCondition_150 : Prop :=
-  ∀ g M : ℕ, MatrixMatrixCondition_9 g M → MatrixSiegelCondition_107 g M → MvPolynomialMatrixCondition_8 g M
+  ∀ g M : ℕ, MatrixMatrixCondition_9 g M → MonomialThetaHasSum g M → MvPolynomialMatrixCondition_8 g M
 
 def SummableHasSumCondition_2 : Prop :=
   ∀ (ι : Type) [Fintype ι] (c : (ι → ℤ) → ℂ), Summable (fun n => ‖c n‖) →

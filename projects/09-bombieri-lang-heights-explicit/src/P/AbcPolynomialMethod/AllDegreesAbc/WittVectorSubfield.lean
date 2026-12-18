@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 theorem mvPolynomialIdentity_7 {A B σ : Type*} [CommRing A] [CommRing B] (g : A →+* B) (x : σ → A)
@@ -234,4 +234,4 @@ theorem wittVectorSubfield_8 : MvPolynomialPrimeCondition_6 := by
     rw [hr, hc, mvPolynomialIdentity_7]
     simp only [Function.comp_def, hmapImpl]
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

@@ -103,13 +103,13 @@ theorem labIdentity_14 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).T z =
   have hk : logLeFinrank c (z (.inl v₀)) = k := funext h
   simp only [tensorPower, ite_eq_left hk, kroneckerMapTraceEnd.recInl_2, prod_mul_distrib]
   congr 1
-  exact productSubmodulesProdFiberwise Y h hc
+  exact prod_eq_T_pi_pow Y h hc
 
 theorem labIdentity_23 : (lab (a.recInl_2 v₀ c Y) (.inl v₀) c n k).supportLeUniv z =
     (lab a v₀ c n k).supportLeUniv (fun v => z (.inl v)) + (pi fun m => pow (Y m) (k m)).supportLeUniv ξ := by
   refine (sumIdentity_138 (a.recInl_2 v₀ c Y) n z).trans ((sum_congr rfl fun i _ => inlIdentity_14 a v₀ c Y
       _).trans ?_)
-  exact sum_add_distrib.trans (congrArg₂ (· + ·) (sumIdentity_138 a n _).symm (elimEqProductSubmodules Y h hc))
+  exact sum_add_distrib.trans (congrArg₂ (· + ·) (sumIdentity_138 a n _).symm (sum_eq_totalWeight_pi_pow Y h hc))
 
 omit hc
 variable (a v₀ c Y n k)
@@ -246,11 +246,11 @@ private theorem valueNeZero_457 {b b' : kroneckerMapTraceEnd} (h : (b.mul b').T 
 variable {a Y} (ha : a.T ≠ 0) (hY : ∀ m, (Y m).T ≠ 0)
 include hY
 
-theorem productSubmodulesNeZero_2 : (pi fun m => pow (Y m) (k m)).T ≠ 0 :=
-  productSubmodulesNeZero fun m => valueNeZero_474 (hY m) _
+theorem T_pi_pow_ne_zero : (pi fun m => pow (Y m) (k m)).T ≠ 0 :=
+  T_pi_ne_zero fun m => valueNeZero_474 (hY m) _
 
-theorem productSubmodulesEqZMod : (pi fun m => pow (Y m) (k m)).zMod_7 F = ∑ m, k m * (Y m).zMod_7 F :=
-  (productSubmodulesEqSum_2 F _ fun m => valueNeZero_474 (hY m) _).trans (sum_congr rfl fun m _ => mulIdentity_327 F (hY m) _)
+theorem val_pi_pow : (pi fun m => pow (Y m) (k m)).zMod_7 F = ∑ m, k m * (Y m).zMod_7 F :=
+  (val_pi F _ fun m => valueNeZero_474 (hY m) _).trans (sum_congr rfl fun m _ => mulIdentity_327 F (hY m) _)
 
 include ha
 
@@ -267,10 +267,10 @@ theorem valueNeZero_149 : (a.recInl_2 v₀ c Y).T ≠ 0 := by
 theorem zModBound_14 : (a.recInProof_3 v₀ fun x => (Y (c x)).zMod_7 F).zMod_7 F ≤ (a.recInl_2 v₀ c Y).zMod_7 F := by
   refine sBound_14 F (a := a.recInProof_3 v₀ fun x => (Y (c x)).zMod_7 F) ha v₀ c fun n k h => ?_
   replace h : (lab a v₀ c n k).T ≠ 0 := h
-  have hm := IteNeRightIffFlatTheory.valueNeZero_20 h (productSubmodulesNeZero_2 k hY)
+  have hm := IteNeRightIffFlatTheory.valueNeZero_20 h (T_pi_pow_ne_zero k hY)
   have hs := labGt_6 a v₀ c Y n k
   refine (labIdentity_16 F a v₀ c (fun m => (Y m).zMod_7 F) h).trans_le ?_
-  rw [← productSubmodulesEqZMod F k hY, ← submatrixIdentity_7 F h (productSubmodulesNeZero_2 k hY)]
+  rw [← val_pi_pow F k hY, ← submatrixIdentity_7 F h (T_pi_pow_ne_zero k hY)]
   exact (MatrixTranslateIsSymmPhaseCases.zModBound F hs hm).trans
     (labLeZMod F (a.recInl_2 v₀ c Y) (.inl v₀) c (valueNeZero_149 v₀ c ha hY) (MatrixTranslateIsSymmPhaseCases.lamNeZero hs hm))
 
@@ -280,7 +280,7 @@ theorem zModLeRecGt :
   have hs := labGt_7 a v₀ c Y n k
   have hl := valueNeZero_457 (MatrixTranslateIsSymmPhaseCases.lamNeZero hs h)
   refine (MatrixTranslateIsSymmPhaseCases.zModBound F hs h).trans ?_
-  rw [submatrixIdentity_7 F hl (productSubmodulesNeZero_2 k hY), productSubmodulesEqZMod F k hY, ← labIdentity_16 F (recGt_6 a v₀ c Y)
+  rw [submatrixIdentity_7 F hl (T_pi_pow_ne_zero k hY), val_pi_pow F k hY, ← labIdentity_16 F (recGt_6 a v₀ c Y)
       (.inl v₀) c (fun m => (Y m).zMod_7 F) hl]
   have ht : (recGt_6 a v₀ c Y).T ≠ 0 := by classical exact MatrixTranslateIsSymmPhaseCases.lamNeZero (inrInlUniv a v₀ c _) ha
   exact labLeZMod F ((recGt_6 a v₀ c Y).recInProof_3 (.inl v₀) fun x => (Y (c x)).zMod_7 F) (.inl v₀) c ht hl

@@ -94,7 +94,7 @@ def PresentationDerivationCondition_2 : Prop := ∀ (A B : Type) [CommRing A] [C
 
 abbrev PlaneRing {A : Type} [CommRing A] (f : MvPolynomial (Fin 2) A) : Type := MvPolynomial (Fin 2) A ⧸ Ideal.span {f}
 
-def NumberFieldIsDedekindDomainCondition : Prop := (∀ (A : Type) [CommRing A] (a : A) (f : MvPolynomial (Fin 2) A), f = .X 0 * .X 1 - C a →
+def NodeAndCuspDualising : Prop := (∀ (A : Type) [CommRing A] (a : A) (f : MvPolynomial (Fin 2) A), f = .X 0 * .X 1 - C a →
   ∃ δ : Derivation A (PlaneRing f) (PlaneRing f), IsDualising δ ∧ IsNodal δ ∧
     (Ideal.span (Set.range δ) = ⊤ ↔ IsUnit a)) ∧ ∀ f : MvPolynomial (Fin 2) ℚ, f = .X 0 ^ 2 - .X 1 ^ 3 →
       ∃ δ : Derivation ℚ (PlaneRing f) (PlaneRing f), IsDualising δ ∧ ¬ IsNodal δ

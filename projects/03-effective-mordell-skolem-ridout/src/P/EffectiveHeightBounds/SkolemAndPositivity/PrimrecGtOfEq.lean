@@ -21,7 +21,7 @@ private lemma primrecEquiv :
 
 private def toNatInProof_13 (z : ℤ) : ℕ × ℕ := (z.toNat, (-z).toNat)
 
-private def arithmeticRoth_113 (p : ℕ × ℕ) : ℤ := (p.1 : ℤ) - p.2
+private def natPairToInt (p : ℕ × ℕ) : ℤ := (p.1 : ℤ) - p.2
 
 private lemma primrecToNat : Primrec toNatInProof_13 := by
   refine (Primrec.sumCasesOn primrecEquiv_2
@@ -31,7 +31,7 @@ private lemma primrecToNat : Primrec toNatInProof_13 := by
   | ofNat n => change (n, 0) = (n, (-(n : ℤ)).toNat); simp
   | negSucc n => rfl
 
-private lemma primrecInProof_42 : Primrec arithmeticRoth_113 := by
+private lemma primrecInProof_42 : Primrec natPairToInt := by
   have hle : PrimrecPred fun p : ℕ × ℕ => p.2 ≤ p.1 :=
     Primrec.nat_le.comp Primrec.snd Primrec.fst
   refine (Primrec.ite hle
@@ -41,7 +41,7 @@ private lemma primrecInProof_42 : Primrec arithmeticRoth_113 := by
       (Primrec.sumInr.comp (Primrec.nat_sub.comp
         (Primrec.nat_sub.comp Primrec.snd Primrec.fst) (Primrec.const 1))))).of_eq ?_
   rintro ⟨a, b⟩
-  simp only [arithmeticRoth_113]
+  simp only [natPairToInt]
   split_ifs with h
   · change ((a - b : ℕ) : ℤ) = _
     push_cast [h]
@@ -60,7 +60,7 @@ private lemma primrecInProof_41 : Primrec₂ ((· + ·) : ℤ → ℤ → ℤ) :
   rintro ⟨z, w⟩
   have hz := Int.toNat_sub_toNat_neg z
   have hw := Int.toNat_sub_toNat_neg w
-  simp only [arithmeticRoth_113, toNatInProof_13]
+  simp only [natPairToInt, toNatInProof_13]
   push_cast
   linear_combination hz + hw
 
@@ -75,7 +75,7 @@ private lemma primrecInProof_31 : Primrec₂ ((· * ·) : ℤ → ℤ → ℤ) :
   rintro ⟨z, w⟩
   have hz := Int.toNat_sub_toNat_neg z
   have hw := Int.toNat_sub_toNat_neg w
-  simp only [arithmeticRoth_113, toNatInProof_13]
+  simp only [natPairToInt, toNatInProof_13]
   push_cast
   linear_combination ((w.toNat : ℤ) - ((-w).toNat : ℤ)) * hz + z * hw
 

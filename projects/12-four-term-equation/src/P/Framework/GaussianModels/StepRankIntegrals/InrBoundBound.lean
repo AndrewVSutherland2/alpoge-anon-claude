@@ -3,7 +3,7 @@ module
 public import P.Framework.GaussianModels.StepRankIntegrals.SubmoduleSystemIdentity2
 import P.Framework.GaussianModels.StepRankIntegrals.IntegralEqZero
 import P.Framework.GaussianModels.StepRankIntegrals.CardBound
-import P.Framework.GaussianModels.StepRankIntegrals.ScalarColumnImageLeS
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageLeS
 import P.Framework.GaussianModels.StepRankIntegrals.ExistsIsLUB
 import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageBound
 

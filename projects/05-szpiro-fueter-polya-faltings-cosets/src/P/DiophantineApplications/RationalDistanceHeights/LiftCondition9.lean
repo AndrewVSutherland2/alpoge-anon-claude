@@ -8,7 +8,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open NumberField AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open NumberField AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 private theorem corollariesIdentity_8 {K L : Type} [Field K] [Field L] (φ : K →+* L)
     (α β γ δ z w : K) :

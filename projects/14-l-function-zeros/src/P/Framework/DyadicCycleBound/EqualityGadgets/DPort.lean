@@ -19,7 +19,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-variable {D D' D'' : Type} [Fintype D] [Fintype D'] [Fintype D''] {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop}
+variable {D D' D'' : Type} [Fintype D] [Fintype D'] [Fintype D''] {hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop}
 
 lemma SubgroupEquivSubmoduleCondition.reflImpl : SubgroupEquivSubmoduleCondition hyp D D 0 1 1 := iffForallCongrExistsCongr.2 fun c => ⟨_, _, OrderReductionHypothesesSubmodule.reflImpl c⟩
 
@@ -105,13 +105,13 @@ theorem inlStrictBound (hC : LamEquivCondition) : EquivPermCondition_3 := by
   have hFactorialIdentity : card (elimCard (Fin (2 * 4 ^ (k.sqrt + 1))) G) = 6 * (4 ^ (k.sqrt + 1) * card G) := by
     rw [cardIdentity_57, Fintype.card_fin]; ring
   have h4 : 0 < 4 ^ (k.sqrt + 1) * card G := by positivity
-  obtain ⟨D', _, hD', hcard, m₁⟩ := cardPos_12 (hyp := fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ RelativeInequalityAtEquivCondition 𝓕 p j fl β ld)
+  obtain ⟨D', _, hD', hcard, m₁⟩ := cardPos_12 (hyp := fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ HasShiftGadgets 𝓕 p j fl β ld)
     (fun _ _ _ h => h.1) (elimCard (Fin (2 * 4 ^ (k.sqrt + 1))) G) (by omega) (j + 1)
   rw [hFactorialIdentity] at hcard
   obtain ⟨r, hr, hDirIdentity, ⟨port⟩⟩ := pEqInl hD' (mulLePow_35 (by norm_num) hk hPolynomialDvdG hcard)
-  have m₂ : SubgroupEquivSubmoduleCondition (fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ RelativeInequalityAtEquivCondition 𝓕 p j fl β ld) D' (Σ _ : D', Fin r) 0 2 1 :=
+  have m₂ : SubgroupEquivSubmoduleCondition (fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ HasShiftGadgets 𝓕 p j fl β ld) D' (Σ _ : D', Fin r) 0 2 1 :=
     iffForallCongrExistsCongr.2 fun c => (existsCardComm D' hr c).imp fun t h => ⟨0, h⟩
-  have m₃ : SubgroupEquivSubmoduleCondition (fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ RelativeInequalityAtEquivCondition 𝓕 p j fl β ld) (Σ _ : D', Fin r)
+  have m₃ : SubgroupEquivSubmoduleCondition (fun 𝓕 p j => submoduleZModIdentity 𝓕 p j ∧ HasShiftGadgets 𝓕 p j fl β ld) (Σ _ : D', Fin r)
       (elimCard (Fin (2 * 4 ^ (k.sqrt + 1))) G) 1 (192 * lam + 24) 1 :=
     iffForallCongrExistsCongr.2 fun c => existsElimCardLam _ hDirIdentity port (fun _ _ _ h => h.2) hf₁ c
   have hx := pow_nonneg (show (0 : ℝ) ≤ 1 - 40960⁻¹ by norm_num) j

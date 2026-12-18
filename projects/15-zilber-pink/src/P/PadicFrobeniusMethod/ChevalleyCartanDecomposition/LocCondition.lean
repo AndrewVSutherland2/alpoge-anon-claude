@@ -36,6 +36,6 @@ def SubmoduleCardCondition_2 : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ 
 def PtsTailGtCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => ∀ ν (z : e.Wˣ) (k : ℕ), e.toRingHomSubtype z = z → ∃ (θ : FlipCondition D.n ℚ) (u : Fin e.l₀ → e.Wˣ), PIntegralAutomorphism D p θ ∧
   algebraicIndependentEqZero θ D.y₀ = D.y₀ ∧ idealEqFinrank θ * e.P₀ = e.P₀ * padicIntDistinct e (logBound_4 e.H₀ u) ∧ (∀ k, e.toRingHomSubtype (u k) = u k) ∧ ∀ w, (p : e.W) ^ k ∣ (subMemSubmodule u w).1 - (z ^ (w ⬝ᵥ ν)).1 ∧
     ((∀ (σ : valuationSubringArithmeticAction) V, RespectsWeights e.H₀ e.H₀ (e.P₀⁻¹ * e.P₀.map σ) V → (w ᵥ* V) ⬝ᵥ ν = 0) → subMemSubmodule u w = 1)
-def LocCondition_3 : Prop := SubringCountableCondition → SubgroupTopCondition_4 → PtsTailGtCondition → SubmoduleSystemLogBoundCondition
+def LocCondition_3 : Prop := SubringCountableCondition → SubgroupTopCondition_4 → PtsTailGtCondition → RationalTorusDensity
 
 end PureShimura.PadicEtaleCharts.SplitTorusWeights

@@ -493,7 +493,7 @@ theorem lamLogDiscr : ExplicitBoundsCondition_7 := by
     rw [hInfMatrixEqMult] at subgroupInProof_2
     linarith [hExpBound_14, g1, g2, continuousLinearMapInProof, subgroupInProof_2]
   have hfin : ∀ v ∈ T, ∀ (I : Fin (n.choose (n - k))) (c' : Fin (n.choose (n - k) - 1)),
-      v (arithmeticRoth_3 (matrixInProof_302 L hIntervalIntegrableEqBy (n - k)) (finFunctionFinEquiv (submoduleZMod_2 v)) I
+      v (matrixFormValue (matrixInProof_302 L hIntervalIntegrableEqBy (n - k)) (finFunctionFinEquiv (submoduleZMod_2 v)) I
         fun j => ((y' c' j : 𝓞 K) : K)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a' v I)⁻¹ := by
     intro v hvImpl I c'

@@ -73,7 +73,7 @@ theorem valGtEqPow (χ : MvPolynomial (Option κ) ℂ →ₐ[ℂ] ℂ) (k : ℕ)
   rw [valGt, map_mul, map_pow]
   exact congrArg _ (DFunLike.congr_fun (ringHom_ext (f := χ.toRingHom.comp _) (by simp) (by simp)) f)
 theorem evalIdentity_420 (k : ℕ) (f : MvPolynomial κ subringInProof_16) : eval (succPos v) (valGt k f) = ez v f := by simpa using valGtEqPow (aeval (succPos v)) k f
-theorem valuationRelativeInequalityAt {k : ℕ} : polynomialMvPolynomial_6 (IsOpenIsConnectedCondition ω) finsuppStrictBound succPos (valGt k f) = 0 ↔ ez ω f = 0 := by
+theorem homogenization_eq_zero_iff {k : ℕ} : polynomialMvPolynomial_6 (IsOpenIsConnectedCondition ω) finsuppStrictBound succPos (valGt k f) = 0 ↔ ez ω f = 0 := by
   simp only [evalIff_11 (isWeightedHomogeneousValGt k f), evalIdentity_420]
   exact ⟨fun h => h _ (qMemIdealDep ω), fun h _ => prodIdentity_3 h⟩
 theorem totalDegreeLeQ [Fintype Λ] {τ : Type} (M : τ → Λ → ℤ) {b : Λ → MvPolynomial κ ℂ} (h : ∀ i, (b i).totalDegree ≤ Q) (t : τ) :
@@ -172,8 +172,8 @@ theorem cardGt_5 [Fintype Λ] (hi : AlgebraicIndependent AlgebraicNumbersImpl (�
     simpa only [AlgHom.comp_apply, aeval_X, toRingHomIdentity_2] using aevalEqZero_14 ((Φ ω).comp (aeval fun i => valGt 1 (b i))) f3Impl) Finset.univ
   have s := isWeightedHomogeneous_2 finsuppStrictBound M _ fun i => isWeightedHomogeneousValGt 1 (b i)
   obtain ⟨a1, G, a2, a3, a4Impl⟩ := algebraicIndependentEqZero_2 _ _ (algebraicIndependentValGt (gEqInl hi hd)) _ (fun T c t i => prodEqMul T c t i (Finset.mem_univ i)) 
-    (fun T c t r => gen T (inrBound valuationRelativeInequalityAt hd b0Impl hx T c t r)) _ _ _
-    (mt valuationRelativeInequalityAt.1 (by simp only [map_mul, map_pow]; exact mul_ne_zero (pow_ne_zero _ b0Impl) (mul_ne_zero b0Impl p0))) (matrixEqFinitePlace H)
+    (fun T c t r => gen T (inrBound homogenization_eq_zero_iff hd b0Impl hx T c t r)) _ _ _
+    (mt homogenization_eq_zero_iff.1 (by simp only [map_mul, map_pow]; exact mul_ne_zero (pow_ne_zero _ b0Impl) (mul_ne_zero b0Impl p0))) (matrixEqFinitePlace H)
   refine ⟨M, m1, ?_, (existsEndSubring a2 rfl a3).int fun v m => ?_⟩
   · have := (aEqZero_3 s).1 ((funext (toRingHomIdentity_2 (Φ ω) M fun i => valGt 1 (b i))).symm ▸ a1)
     simp only [toRingHomIdentity_2, evalIdentity_420] at this

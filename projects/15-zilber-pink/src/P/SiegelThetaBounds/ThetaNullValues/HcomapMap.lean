@@ -136,7 +136,7 @@ theorem addSubgroupRed (withReducibleInProof_5 : SequenceOfBlowupsCondition.Subm
   have logLeFinrank : ∀ i, (𝓑 i).card * K ≤ c3Impl * Module.finrank (submoduleMatrix_5 T) (G.K l T ξ) := fun i => by
     have hSubIdentity_12 : ∀ i' γ, finrankBound (G.K l T ξ) (σ i' γ) ∈ (𝓑 i : Set _) → 𝓗 i (avImpl ρ (κ i') (R i') γ t) := fun i' γ h => by
       obtain ⟨s', a1, a2, a3⟩ := (memUnivPi i _).1 h
-      have b := comapIffSubmoduleSystem hA lw I (down (matrixInProof_152 i' γ)) a1
+      have b := thetaSymplecticWitness_iff_of_comap hA lw I (down (matrixInProof_152 i' γ)) a1
       exact (hDown_2 i' γ _ (b.1.1 a2) (hIsLeft i)).1 ((b.2 _ _).1 a3)
     have u := rangeBound_58 (K := K) (c' := c3Impl) withReducibleInProof_5 matrixIdentity_5 hA hCoeffInProof_8 downInProof lw hC lp.pos hq (fun i γ => down (matrixInProof_152 i γ)) (𝓑 i) fun i' => by
       by_cases h : ∃ a, finrankBound (G.K l T ξ) (σ i' a) ∈ (𝓑 i : Set _)
@@ -180,8 +180,8 @@ theorem addSubgroupRed (withReducibleInProof_5 : SequenceOfBlowupsCondition.Subm
     obtain ⟨ι, h1, h2⟩ := (modInProof_7 n 𝕃 T hb (G.K (l ^ n₀) T ξ) _ I₁ pMemIdeal hI₁).1 (finrankBound _ s')
     obtain ⟨s₁, h3, rfl⟩ := (hI₁ _).1 h1
     obtain ⟨i, γ, v⟩ := fixedFieldMemIcc s₁ h3
-    have b := comapIffSubmoduleSystem hA lw I v h2
-    have b' := comapIffSubmoduleSystem (σ' := s') hA lw I (down v) fun a => h2 ⟨a, sub a.2⟩
+    have b := thetaSymplecticWitness_iff_of_comap hA lw I v h2
+    have b' := thetaSymplecticWitness_iff_of_comap (σ' := s') hA lw I (down v) fun a => h2 ⟨a, sub a.2⟩
     have ac := b.1.1 h
     refine ⟨fun tendstoGtCoeff => ?_, fun p => Finset.mem_biUnion.2 ⟨i, Finset.mem_univ _, (memUnivPi i _).2 ⟨s', fun _ => Iff.rfl, h,
       (b'.2 _ _).2 ((hDown_2 i γ _ ac (hIsLeft i)).2 ⟨ac, γ, isCoprimeOneLeftMulLeft, (colIdentityReplace i γ n₀ _ ac submoduleInProof_340).1 ((b.2 _ _).1 p)⟩)⟩⟩⟩

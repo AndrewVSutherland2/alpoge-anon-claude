@@ -1,7 +1,7 @@
 import Mathlib
 set_option autoImplicit false
 
-namespace ProjectiveVarieties.SkolemExistsIntegralMultiplesTheory
+namespace ProjectiveVarieties.ValuationIntegralPoints
 open MvPolynomial
 
 theorem up {L L' : Type} [Field L] [Field L'] (χ : L →+* L') (O : ValuationSubring L) : ∃ O' : ValuationSubring L', O'.comap χ = O := by
@@ -111,4 +111,4 @@ theorem pts {Ω : Type} [Field Ω] [IsDomain A] [Algebra A Ω] [Algebra.IsAlgebr
   · rw [← hρ]
     exact (eval₂_comp_left ρ _ _ _).symm.trans ((congrArg ρ (z1Impl i a j)).trans (map_zero ρ))
 
-end ProjectiveVarieties.SkolemExistsIntegralMultiplesTheory
+end ProjectiveVarieties.ValuationIntegralPoints

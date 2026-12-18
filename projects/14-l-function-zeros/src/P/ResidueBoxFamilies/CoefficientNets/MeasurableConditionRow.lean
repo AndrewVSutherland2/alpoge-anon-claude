@@ -28,14 +28,14 @@ theorem measurableConditionRow {g : TendstoFinsetSumCondition} {i₀ kl hMap m k
     have h' := hRow_2 j μ
     rw [h] at h'
     exact le_antisymm (hle1 j μ) h'
-  refine ⟨⟨fun j => ?_, ⟨artinLSeries_30 m k, hbl⟩, fun j μ => ?_, fun j hj => ?_⟩,
+  refine ⟨⟨fun j => ?_, ⟨degreeGapRatio m k, hbl⟩, fun j μ => ?_, fun j hj => ?_⟩,
     ⟨fun j => ?_, ⟨1, fun j μ => ?_⟩, fun j μ => ?_, fun j hj => ?_⟩,
     ⟨fun j i hi μ hμ μ' hμ' => ?_, fun j μ hμ => ?_⟩,
     ⟨fun j i hi μ hμ μ' hμ' => ?_, fun j μ hμ => ?_⟩⟩
   · exact Measurable.ite (p := fun μ => icoRow g i₀ kl hMap m d row j μ = 1)
       (htm j (measurableSet_singleton 1)) measurable_const (htm j)
   · by_cases h1 : icoRow g i₀ kl hMap m d row j μ = 1
-    · calc rowInProof_4 m k (icoRow g i₀ kl hMap m d) row (j + 1) μ ≤ artinLSeries_30 m k := hbl _ _
+    · calc rowInProof_4 m k (icoRow g i₀ kl hMap m d) row (j + 1) μ ≤ degreeGapRatio m k := hbl _ _
         _ = rowInProof_4 m k (icoRow g i₀ kl hMap m d) row j μ := by simp [rowInProof_4, h1]
     · have h2 : icoRow g i₀ kl hMap m d row (j + 1) μ ≠ 1 := fun h => h1 (hupImpl j μ h)
       simpa [rowInProof_4, h1, h2] using hRow_2 j μ

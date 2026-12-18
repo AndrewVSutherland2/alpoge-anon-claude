@@ -57,7 +57,7 @@ private theorem logEqZero_12 {h η μ : ℝ} {ω : MatrixInProof} (hoff : ∀ j 
 
 private theorem valueEqZero_323 {h β : ℝ} {r : ℕ} (l : ℕ) {m : ℝ} (hm : 0 < m) : maxMin_4 h β r 0 0 l m = 0 := by
   unfold maxMin_4
-  have hz : max 0 (6 * min (artinLSeriesCutOutInWeight_3 h * 0) m - 3 * artinLSeriesCutOutInWeight_3 h * 0 - 2 * m) = (0 : ℝ) := by
+  have hz : max 0 (6 * min (centerScale h * 0) m - 3 * centerScale h * 0 - 2 * m) = (0 : ℝ) := by
     rw [mul_zero, min_eq_left hm.le]
     apply max_eq_left
     linarith
@@ -68,30 +68,30 @@ theorem toNNRealOfApply_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} {Φ : Type} {fi
     (hN : PowBoundAddBoundLamSqLeData h η β r k₀) (hle : ∀ α j k, finiteIndexInProof_18 α j k ≤ RampProfiles.logbPrimeSmul r η k₀ α.2 j k)
     (hoff : ∀ α j k, ¬ RampProfiles.ExpCondition_6 η k → finiteIndexInProof_18 α j k = 0) (α : Φ × Fin (r + 1)) (l : Fin (stepCount β r + 1))
     (j : ℕ) (μ : ℝ) :
-    |((((3 : ℕ) : ℝ≥0) * Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))⁻¹ : ℝ≥0) *
-        (indicatorMatrixZMod (stepCount β r) (artinLSeriesCutOutInWeight_3 h) ((finiteIndexInProof_18 α).of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 α j k) h η) l j μ : ℝ) -
+    |((((3 : ℕ) : ℝ≥0) * Real.toNNReal (centerScale h * interpDenominator β r))⁻¹ : ℝ≥0) *
+        (indicatorMatrixZMod (stepCount β r) (centerScale h) ((finiteIndexInProof_18 α).of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 α j k) h η) l j μ : ℝ) -
       ((matrixInProof_144 (β := β) h η finiteIndexInProof_18 (α, l)).of_applyInProof h η j μ : ℝ)| ≤ 10 * η := by
   have hh := hN.h_pos
   have hη := hN.hValuePos_2
-  have ha : 0 < artinLSeriesCutOutInWeight_3 h := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have hρ : (0 : ℝ) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) := Nat.cast_nonneg _
-  have hcoefImpl : (((((3 : ℕ) : ℝ≥0) * Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))⁻¹ : ℝ≥0) : ℝ) =
-      (3 * artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)⁻¹ := by
+  have ha : 0 < centerScale h := by unfold centerScale; positivity
+  have hρ : (0 : ℝ) ≤ (interpDenominator β r : ℝ) := Nat.cast_nonneg _
+  have hcoefImpl : (((((3 : ℕ) : ℝ≥0) * Real.toNNReal (centerScale h * interpDenominator β r))⁻¹ : ℝ≥0) : ℝ) =
+      (3 * centerScale h * interpDenominator β r)⁻¹ := by
     rw [NNReal.coe_inv, NNReal.coe_mul, Real.coe_toNNReal _ (mul_nonneg ha.le hρ)]
     push_cast
     ring
   rw [hcoefImpl, inv_mul_eq_div]
-  by_cases hinImpl : μ ∈ artinLSeries_5 (artinLSeriesCutOutInWeight_3 h) ∧ μ ≤ 3 * artinLSeriesCutOutInWeight_3 h
+  by_cases hinImpl : μ ∈ tailSet (centerScale h) ∧ μ ≤ 3 * centerScale h
   · exact ofApplyMatrix_2 hN (fun j k => (hle α j k).trans (oneBound_51 r η k₀ α.2 j k)) l j hinImpl.1 hinImpl.2
   have hPowEqPowBound_24 : (0.76 : ℝ) = 19 / 25 := by norm_num
   have hout : ¬ (6 / 5 * h < μ ∧ μ ≤ 8 / 5 * h) := by
     rintro ⟨h1, h2⟩
     apply hinImpl
     refine ⟨?_, ?_⟩
-    · show (0.76 : ℝ) * artinLSeriesCutOutInWeight_3 h ≤ μ
-      rw [hPowEqPowBound_24, artinLSeriesCutOutInWeight_3]
+    · show (0.76 : ℝ) * centerScale h ≤ μ
+      rw [hPowEqPowBound_24, centerScale]
       linarith
-    · rw [artinLSeriesCutOutInWeight_3]
+    · rw [centerScale]
       linarith
   have hK : ((matrixInProof_144 (β := β) h η finiteIndexInProof_18 (α, l)).of_applyInProof h η j μ : ℝ) = 0 := by
     show ((matrixInProof_201 h η β r (finiteIndexInProof_18 α) (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 α j k) l).of_applyInProof h η j μ : ℝ) = 0
@@ -103,10 +103,10 @@ theorem toNNRealOfApply_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} {Φ : Type} {fi
       rw [valueEqZero_323 _ hm]
       simp
     · simp
-  have hT : (indicatorMatrixZMod (stepCount β r) (artinLSeriesCutOutInWeight_3 h) ((finiteIndexInProof_18 α).of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 α j k) h η) l j μ : ℝ)
+  have hT : (indicatorMatrixZMod (stepCount β r) (centerScale h) ((finiteIndexInProof_18 α).of_applyInProof h η) (MatrixInProof.of_applyInProof (fun j k => (r : ℝ≥0) * finiteIndexInProof_18 α j k) h η) l j μ : ℝ)
       = 0 := by
-    by_cases hs : μ ∈ artinLSeries_5 (artinLSeriesCutOutInWeight_3 h)
-    · have hMulBound_49 : 3 * artinLSeriesCutOutInWeight_3 h < μ := by
+    by_cases hs : μ ∈ tailSet (centerScale h)
+    · have hMulBound_49 : 3 * centerScale h < μ := by
         by_contra hc
         exact hinImpl ⟨hs, not_lt.mp hc⟩
       have hμ : 0 < μ := by linarith
@@ -118,7 +118,7 @@ theorem toNNRealOfApply_3 {h η β : ℝ} {r : ℕ} {k₀ : ℤ} {Φ : Type} {fi
         unfold MatrixInProof.of_applyInProof
         rw [if_pos hμ]
         simp only [logEqZero_12 (hoff α) hh hη hμ hout j, mul_zero]
-      have hg : toFunInvFun_3 (artinLSeriesCutOutInWeight_3 h) ((finiteIndexInProof_18 α).of_applyInProof h η) j μ = 0 := by
+      have hg : toFunInvFun_3 (centerScale h) ((finiteIndexInProof_18 α).of_applyInProof h η) j μ = 0 := by
         unfold toFunInvFun_3
         rw [h0, NNReal.coe_zero, mul_zero, min_eq_left hμ.le]
         apply max_eq_left

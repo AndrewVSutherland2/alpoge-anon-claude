@@ -18,7 +18,7 @@ variable {p} {m : ℕ} (U V : PadEtaleLamMvPolynomialMvPowerData p W m)
 variable {U V}
 end
 def MvPolynomialTopCondition_129 : Prop := ConstantCoeffCondition_2 (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 1)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {p} e r _ => ∀ m (U V : PadEtaleLamMvPolynomialMvPowerData p e.W m) π, MvPolynomialIsHomogeneousCondition U V π → U.TrdegOverCondition → Nontrivial V.S → ∀ z ∈ U.mvPowerSeries_2,
-  ∃ (f : U.S →+* SubmoduleSystemMatrixCondition 1 e.W) (F : V.S →+* r.O), f.comp U.j = C ∧ constantCoeff.comp f = z ∧ F.comp π = r.ι.comp f
+  ∃ (f : U.S →+* FinMvPowerSeries 1 e.W) (F : V.S →+* r.O), f.comp U.j = C ∧ constantCoeff.comp f = z ∧ F.comp π = r.ι.comp f
 section
 variable (p : ℕ) {n l m : ℕ} (H : SingleSubmoduleSpanCoprimeData n l) (μ : Fin l → ℤ) {A R W : Type} [CommRing A] [CommRing R] [CommRing W] (σ : W →+* W)
 variable {p H μ σ} {k : ℕ} {a : HasDerivAtCondition n m R} {U J : PadEtaleLamMvPolynomialMvPowerData p W m}

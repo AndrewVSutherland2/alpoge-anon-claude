@@ -61,7 +61,7 @@ theorem jumpLeAck_3 {G : ℕ → ℕ} {m : ℕ} (hm : 4 ≤ m) (hG : ∀ b, G b 
   | succ i ih => rw [Function.iterate_succ_apply']; exact jumpLeAck_2 (m := m + i) (by omega) ih b
 
 theorem ackGt_9 (S : ThetaNullHeight.BirationalData) {M₃ : ℕ → ℕ → ℕ}
-    (hA : LiftPositivityCondition_3 M₃) : MatrixSiegelCondition_20 (arithmeticDual_2 M₃) fun g n M d => ack 23 (g + n + M + d + 5) := fun g n => by
+    (hA : LiftPositivityCondition_3 M₃) : HalfDimBoundWith (arithmeticDual_2 M₃) fun g n M d => ack 23 (g + n + M + d + 5) := fun g n => by
   have h := jumpGt_2 ackInProof_23 S hA g n
   refine ⟨h.1, fun M hM hd τ hτ L _ _ i y hy => (h.2 M hM hd τ hτ L i y hy).trans (add_le_add le_rfl (Nat.cast_le.2 ?_))⟩
   beta_reduce

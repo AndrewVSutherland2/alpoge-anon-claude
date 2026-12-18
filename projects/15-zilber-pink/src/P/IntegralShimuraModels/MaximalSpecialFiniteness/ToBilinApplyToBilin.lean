@@ -79,7 +79,7 @@ theorem mvPolynomialInProof_380 (s : SubalgebraInsertCondition V) (a : x ∈ V) 
 theorem memSupMapAdd : SubalgebraInsertCondition (logLeSubmodule x ⊔ injectiveNeSubmatrix x) := fun σ w a => by
   obtain ⟨u, b, c, d, rfl⟩ := mem_sup.1 a
   rw [map_add]
-  exact add_mem_sup (comapSubmodule_16 σ u b) (comapSubmodule_16 σ c d)
+  exact add_mem_sup (rangeLeStar_galoisStable σ u b) (rangeLeStar_galoisStable σ c d)
 section
 variable {v : Fin (p.r j) → ℤ} (h : MemRootSpace (p.P j) v x)
 include h
@@ -132,7 +132,7 @@ theorem addSubgroupInProof_5 : ∀ t ∈ logLeSubmodule x ⊔ injectiveNeSubmatr
     (neg_mem (memSupMapAddMem h w (traceEqMul_2 h e') u (mem_sup_left c)))
   rw [LinearMap.flip_apply, evenRankSingleEq, symmApplyApplyApplySymmApplyEq]
   by_cases c : A.valuationSubringInProof E (σ.trans ρ.symm) (.refl ℂ)
-  · exact comapSubmoduleSubmoduleMem ρ (germFilter (univIdentityMemSpan h v0 x0 _ c i) (subset_span ⟨k, rfl⟩))
+  · exact conj_mem_rangeLeStar_of_mem_span ρ (germFilter (univIdentityMemSpan h v0 x0 _ c i) (subset_span ⟨k, rfl⟩))
   · exact mvPolynomialEqSum ((congrArg (S ρ) ((triImpl _).mvPolynomialNeAeval (p.mulEqPow_2 j).1 c (idealIdentity h i) (idealIdentity h k))).trans (map_zero _))
 theorem mvPolynomialInProof : B D.L x (S cjImpl x) ≠ 0 := fun z => by
   obtain ⟨l, analyticAtInProof⟩ := valueNeZero_143 (p.P j) v0

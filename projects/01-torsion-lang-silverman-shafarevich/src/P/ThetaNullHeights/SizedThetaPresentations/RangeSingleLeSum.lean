@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.AbelianHeights.SizedThetaPresentations
 open Arithmetic.V.EffectiveForm Arithmetic.EffectiveAlgebra
 
-theorem powLePowRightTwoPos_4 {g M s s' : ℕ} (hs : s ≤ s') (h : MatrixSiegelCondition_26 g M s) : MatrixSiegelCondition_26 g M s' := by
+theorem powLePowRightTwoPos_4 {g M s s' : ℕ} (hs : s ≤ s') (h : BoundedThetaRelations g M s) : BoundedThetaRelations g M s' := by
   have hb : ∀ {ι D : Type} {H : Set D} {F : ι → D → ℂ}, SubringMulVecCondition s H F → SubringMulVecCondition s' H F :=
     fun ⟨P, hP, hB, hvImpl⟩ => ⟨P, hP, ⟨hB.1.trans hs, hB.2.trans (Nat.pow_le_pow_right two_pos hs)⟩, hvImpl⟩
   exact ⟨fun a f => hb (h.1 a f), fun f f' => hb (h.2.1 f f'), fun E f => hb (h.2.2.1 E f),

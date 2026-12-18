@@ -104,9 +104,9 @@ theorem coneInProof_14 : SmulBoxMatrixInfixlData (coneImpl T E) :=
 theorem matrixConditionSubmoduleMatrix {x : W.M.F} (hx : x ∈ coneImpl T E) : IsPolarToInvariants x ∧ IsFixedByStabilizer E x := by
   obtain ⟨y, hy⟩ := hx
   obtain ⟨_, hG, hk⟩ := exists_span_eq_maximalIdeal_card_eq_ringKrullDim T hE h
-  obtain ⟨γ, hγ, rfl⟩ := hG.submoduleSystemMembership hy
+  obtain ⟨γ, hγ, rfl⟩ := hG.mem_of_span hy
   refine ⟨?_, hy.isIntegralGtPow_2 (submoduleMatrixIsClosed E).1 fun _ _ => SpanGenerator.aevalEqU hE⟩
-  simpa using IsAsymptotic.topInProof_2 hG.topInProof (hG.comapBound _ (hG.submoduleSystemMembership hy)) (hG.genRefl hy)
+  simpa using IsAsymptotic.topInProof_2 hG.topInProof (hG.comapBound _ (hG.mem_of_span hy)) (hG.genRefl hy)
     ((spanRange_5 hγ).isCentered E hE) hk 0
 variable (T)
 theorem matrixEqMin_4 (l l' : Λ) {j j' : ℕ} (hj : j ≤ n) (hj' : j' ≤ n) :

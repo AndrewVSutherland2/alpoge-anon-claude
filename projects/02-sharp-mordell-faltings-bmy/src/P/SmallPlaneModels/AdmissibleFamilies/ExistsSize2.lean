@@ -225,7 +225,7 @@ theorem existsSize_2 {g d : ℕ} (hg : 2 ≤ g) {δ : ℝ}
   have hMapRingHomIdentity : ∀ o : {o // key o = (γ₀, aevalIff_12)}, G o.1 = MatrixAevalIffCondition.map (mapRingHom (subringInProof_31.valueImpl o)) := fun o => by
     have h' : (X o.1).AlgebraMapMapRingHomCondition (e o.1) (γ o.1 (Sum.inl 0)) (G o.1) := hG o.1
     rw [hPrimrecSuccEqZero_15 o.1 o.2] at h'
-    exact h'.fieldIdentity_2.isomorphicImpl (hBaseMembership o).fieldIdentity_2
+    exact h'.fieldIdentity_2.unique (hBaseMembership o).fieldIdentity_2
   have hBc : ∀ i, (fun o : {o // key o = (γ₀, aevalIff_12)} =>
       (natDegreeLeadingCoeff (2 * (8 * g - 8) ^ 2) (resultantDerivative (8 * g - 8) (G o.1))).coeff i) ∈
         subringInProof_31 (fun o : {o // key o = (γ₀, aevalIff_12)} => (X o.1).F) (fun o => J o.1) := fun i => by

@@ -73,7 +73,7 @@ theorem isUnitIff_14 {a : unitClosedBallSubring w} : IsUnit a ↔ w (a : F) = 1 
     have hab : a * b = 1 := Subtype.ext (by simp [b, ha])
     exact ⟨⟨a, b, hab, by rw [mul_comm]; exact hab⟩, rfl⟩
 
-theorem isLocalRingAbcAndLogarithmic : IsLocalRing (unitClosedBallSubring w) := IsLocalRing.of_nonunits_add fun a b ha hb => by
+theorem isLocalRing_unitClosedBallSubring : IsLocalRing (unitClosedBallSubring w) := IsLocalRing.of_nonunits_add fun a b ha hb => by
   simp only [mem_nonunits_iff, isUnitIff_14] at ha hb ⊢
   have ha' : w (a : F) < 1 := lt_of_le_of_ne a.2 ha
   have hb' : w (b : F) < 1 := lt_of_le_of_ne b.2 hb
@@ -147,7 +147,7 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     (hw : w (small (genusImpl δ)) = 1) (ha : ∀ m, w (a * G.coeff m) ≤ 1) (valueInProof_8 : w (valueImpl Δ (C a * G)) = 1) :
     GoodReduction (genusImpl δ) (funcGtCardIdentity X) w.1 := by
   classical
-  have : IsLocalRing (unitClosedBallSubring w) := isLocalRingAbcAndLogarithmic w
+  have : IsLocalRing (unitClosedBallSubring w) := isLocalRing_unitClosedBallSubring w
   have ha0 : a ≠ 0 := by
     rintro rfl
     rw [map_zero, zero_mul, iffValuationMapSubLt hδ hΔ, map_zero] at valueInProof_8

@@ -1,6 +1,6 @@
 module
 public import P.GaloisGaussianGeometry.GaloisExtensionGeometry.IsAlgebraic
-public import P.GaloisGaussianGeometry.GaloisExtensionGeometry.SubmoduleSystem
+public import P.GaloisGaussianGeometry.GaloisExtensionGeometry.ExtPreservesGeneratedBy
 public import P.GaloisGaussianGeometry.GaloisExtensionGeometry.SingleIdentityEqCard
 public import P.GaloisGaussianGeometry.GaloisExtensionGeometry.MatrixEqCard2
 public import P.GaloisGaussianGeometry.GaloisExtensionGeometry.MatrixEqCard

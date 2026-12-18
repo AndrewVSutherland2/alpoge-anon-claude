@@ -56,7 +56,7 @@ theorem EffectiveCaseTorsionCondition.valuationLePow_3 (T : EffectiveCaseTorsion
   refine ⟨L, _, _, _, _, ‹_›, ‹_›, (T.fieldInProof F C.field _ L fn inferInstance top).1, submoduleInProof_370 up,
     genusEqG T.standard up, fun l good => ?_⟩
   obtain ⟨cardFactorial, FrameCondition, _, _, _, _, W, ρ, τ, x, gEqInl, coeffEqP, const, base, low, ⟨y, hy⟩, tr, deg, span⟩ :=
-    T.dimensionInProof_132 F C.field _ L _ _ top gen ((T.szpiroCount_4 F C _ _ (T.valuationSubringInProof_16 F l)).1 good)
+    T.dimensionInProof_132 F C.field _ L _ _ top gen ((T.goodReduction_iff_functionField F C _ _ (T.valuationSubringInProof_16 F l)).1 good)
   let R : NumberFieldFinrankCondition (AlgebraicClosure F) L cardFactorial FrameCondition := ⟨W, ρ, τ, gEqInl, (T.valuationIff_26 L FrameCondition W ρ ⊤ gEqInl).1, coeffEqP, const⟩
   have res (f : W) : R.existsPresheafStalk f = ρ f := NumberFieldFinrankCondition.zModIdentity_43 (R := R) f
   refine ⟨cardFactorial, FrameCondition, _, _, _, ‹_›, submoduleInProof_370 low, R, fun a => (base a).trans (T.valuationSubringInProof_16 F l a).symm,

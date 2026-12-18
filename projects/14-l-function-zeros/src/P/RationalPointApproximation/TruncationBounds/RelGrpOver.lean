@@ -10,7 +10,7 @@ import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.OfApply
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
 import P.Framework.SubmoduleSystems.FiniteMassSystems.ShiftIsCompl
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 
 @[expose] public section
 

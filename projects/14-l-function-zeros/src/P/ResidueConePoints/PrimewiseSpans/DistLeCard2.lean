@@ -23,14 +23,14 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 theorem distLeCard_27 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 7 ≤ p) (hrp : r < p) {𝔅 : Type}
     [Fintype 𝔅] [DecidableEq 𝔅] (L : 𝔅 → PolynomialAPosMeasurableCondition p n) {N : Finset (OnePoint (ZMod p))} (hN : N.card = 3)
     (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v)
-    (hhi : ∀ b j μ, μ ∉ artinLSeries_5 (L b).a → (L b).b j μ = 0 ∧ (L b).c j μ = 0)
+    (hhi : ∀ b j μ, μ ∉ tailSet (L b).a → (L b).b j μ = 0 ∧ (L b).c j μ = 0)
     {E : MixedSampleSpace → 𝔅 × Fin (r + 1) → ZMod (p ^ n)} (hE : IsUniformLocal E) (s : SpecAlgebraicClosureCarrier) :
     dist (fibZMod p N (fun v => boxSum Finset.univ fun b =>
-        coneRev S n ((L b).a • artinLSeries_2 r (L b).b (L b).c) (fun o l => E o (b, l)) (ℓ v)) (s.idealInclusion p))
+        coneRev S n ((L b).a • affineProfile r (L b).b (L b).c) (fun o l => E o (b, l)) (ℓ v)) (s.idealInclusion p))
       (boxSum Finset.univ fun b => coneRev S n (indicatorMatrixZMod r (L b).a (L b).b (L b).c) (fun o l => E o (b, l)) s) ≤
       (Fintype.card 𝔅 : ℝ) * Real.sqrt (leTransPushNeg p r n) := by
   classical
-  have hX : ∀ b, MeasurableConditionCondition n ((L b).a • artinLSeries_2 r (L b).b (L b).c) := fun b => by
+  have hX : ∀ b, MeasurableConditionCondition n ((L b).a • affineProfile r (L b).b (L b).c) := fun b => by
     have hb : ZeroFreeHalfPlane.MeasurableCondition n (L b).b := by
       obtain ⟨hm, hB, ha, hz⟩ := (L b).measurableConditionPolynomial_2
       exact ⟨hm, hB, ha, fun m hm' => hz m ((L b).hPolynomialLeN.trans hm')⟩
@@ -50,7 +50,7 @@ theorem distLeCard_27 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp :
   have hEi := ((iffCardSubmoduleIndep (E := fun x o => E o x)).1 hE).2
   have key : ∀ l : List 𝔅, l.Nodup →
       dist (fibZMod p N (fun v => (l.map fun b =>
-          coneRev S n ((L b).a • artinLSeries_2 r (L b).b (L b).c) (fun o i => E o (b, i)) (ℓ v)).foldr (· ⊞₂ ·) 0) (s.idealInclusion p))
+          coneRev S n ((L b).a • affineProfile r (L b).b (L b).c) (fun o i => E o (b, i)) (ℓ v)).foldr (· ⊞₂ ·) 0) (s.idealInclusion p))
         ((l.map fun b => coneRev S n (indicatorMatrixZMod r (L b).a (L b).b (L b).c) (fun o i => E o (b, i)) s).foldr (· ⊞₂ ·) 0) ≤
         (l.length : ℝ) * Real.sqrt (leTransPushNeg p r n) := by
     intro l
@@ -64,7 +64,7 @@ theorem distLeCard_27 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp :
       have hbl : b ∉ l := (List.nodup_cons.1 hl).1
       have ih' := ih (List.nodup_cons.1 hl).2
       set Z' : MixedSampleSpace → 𝔅 × Fin (r + 1) → ZMod (p ^ n) := fun o x => if x.1 = b then 0 else E o x with hZ'
-      have hEqOneOrNegOneOfMulEqOne : ∀ β ∈ l, ∀ v, IsFixedByStabilizer Z' (coneRev S n ((L β).a • artinLSeries_2 r (L β).b (L β).c) (fun o i => E o (β, i)) v) := by
+      have hEqOneOrNegOneOfMulEqOne : ∀ β ∈ l, ∀ v, IsFixedByStabilizer Z' (coneRev S n ((L β).a • affineProfile r (L β).b (L β).c) (fun o i => E o (β, i)) v) := by
         intro β hβ v
         have hNeInProof : β ≠ b := fun h => hbl (h ▸ hβ)
         refine IsFixedByStabilizer.mono (submoduleMatrix_22 S (hX β) (insertOnePoint β) v) fun o o' h => ?_
@@ -84,7 +84,7 @@ theorem distLeCard_27 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp :
             show g' • (g β ⊞₂ (l'.map g).foldr (· ⊞₂ ·) 0) = g β ⊞₂ (l'.map g).foldr (· ⊞₂ ·) 0
             rw [isometrySmulLipschitzWithEq, h1 g' hg', h2 g' hg']
       set y : OnePoint (ZMod p) → W.M.F := fun v => (l.map fun β =>
-        coneRev S n ((L β).a • artinLSeries_2 r (L β).b (L β).c) (fun o i => E o (β, i)) (ℓ v)).foldr (· ⊞₂ ·) 0 with hy
+        coneRev S n ((L β).a • affineProfile r (L β).b (L β).c) (fun o i => E o (β, i)) (ℓ v)).foldr (· ⊞₂ ·) 0 with hy
       have hSubmoduleMatrixEqFix : ∀ v ∈ N, IsFixedByStabilizer Z' (y v) := fun v _ => hFilterIdentity_2 l _ fun β hβ => hEqOneOrNegOneOfMulEqOne β hβ (ℓ v)
       have hind : Indep (fun o (i : Fin (r + 1)) => E o (b, i)) Z' := by
         have hT := ZeroFreeHalfPlane.indepGt_8 hEi

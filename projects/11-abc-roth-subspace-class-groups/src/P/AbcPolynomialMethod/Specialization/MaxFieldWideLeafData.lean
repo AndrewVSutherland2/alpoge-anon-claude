@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.GrowthSteps.IsAdmissible
 import P.AbcPolynomialMethod.WittTaylorShifts.Shift
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.TowerConstants.LogRadicalCutoffLeTowerOfSteps
 import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialCondition
 import P.AbcPolynomialMethod.PowerBasisCoordinates.ArithmeticNullCondition
 

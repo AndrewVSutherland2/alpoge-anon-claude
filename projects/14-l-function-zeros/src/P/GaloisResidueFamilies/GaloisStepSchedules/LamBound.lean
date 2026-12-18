@@ -2,7 +2,7 @@ module
 
 public import P.GaloisResidueFamilies.GaloisStepSchedules.Submodule
 public import P.GaloisResidueFamilies.GaloisStepSchedules.AIdentity
-public import P.GaloisResidueFamilies.GaloisStepSchedules.ArtinLSeries
+public import P.GaloisResidueFamilies.GaloisStepSchedules.ApproximationUnderInjectiveReindex
 public import P.GaloisResidueFamilies.GaloisStepSchedules.ExistsMatrixTrace
 
 @[expose] public section
@@ -129,7 +129,7 @@ theorem depthInProof_17 (ℛ : QuantitativeNeZeroSubmoduleDepthData w sc matrixI
       funext o
       simp only [BasisPrimesNeZeroData.submoduleInProof_216, if_neg hi]
   rw [← hptImpl]
-  refine ProdMapInjectiveIdTheory.artinLSeries_50 (fun i => G.dNotMemAdjoin k hk (σ i)) ?_ ?_ ?_ ?_ ?_ key
+  refine ProdMapInjectiveIdTheory.reindex_of_injective (fun i => G.dNotMemAdjoin k hk (σ i)) ?_ ?_ ?_ ?_ ?_ key
   · intro i j hij
     exact InjOnOfNodupMapIdxOfGetElemTheory.injectiveInProof_116 hσ (G.iffBoth hk (hOrderOfIdentity i).le (hOrderOfIdentity j).le hij)
   · intro i τ

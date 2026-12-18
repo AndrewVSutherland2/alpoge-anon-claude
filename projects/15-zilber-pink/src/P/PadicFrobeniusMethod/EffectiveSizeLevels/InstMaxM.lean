@@ -12,7 +12,7 @@ open Matrix MvPowerSeries FrobeniusMatrices
 open SubgroupZModCondition (SingleSubmoduleSpanCoprimeData)
 variable {n l p : ℕ} {H : SingleSubmoduleSpanCoprimeData n l} {μ : Fin l → ℤ} {Λ : ChevalleyGroups.LtImpl l} {A : Type} [CommRing A]
 variable {m : ℕ}
-variable {φ₀ : A →+* A} {φ : SubmoduleSystemMatrixCondition m A →+* SubmoduleSystemMatrixCondition m A} (h : LiftDerivationConditionCondition p φ₀ φ) (hp : p.Prime)
+variable {φ₀ : A →+* A} {φ : FinMvPowerSeries m A →+* FinMvPowerSeries m A} (h : LiftDerivationConditionCondition p φ₀ φ) (hp : p.Prime)
 include h hp
 omit h hp
 theorem instMaxM (fb : MvPolynomialTopCondition_2) : MvPolynomialTopCondition_26 := fun n l H s => (fb n l H s).instMaxInProof fun c hc => ⟨hc.1, fun Λ p μ hp cp w m R _ a ok A _ m' R' _ a'
@@ -20,9 +20,9 @@ theorem instMaxM (fb : MvPolynomialTopCondition_2) : MvPolynomialTopCondition_26
   have natDegreeEqQ := lift hp h.2.1 h.2.2.1 h.2.2.2
   have F := (((hc.2 Λ p μ hp cp w m R a ok _ φ x (mvPolynomialIdentity_6 h.1) natDegreeEqQ).2 G f).2.1)
   obtain ⟨⟨g, hg, e⟩, F', -⟩ := (hc.2 Λ' p μ hp cp w m' R' a' amInProof _ φ x' (mvPolynomialIdentity_6 h.1) natDegreeEqQ).2 G' f'
-  let θ : KillKillData (SubmoduleSystemMatrixCondition m'' A) → FlipCondition n (SubmoduleSystemMatrixCondition m'' A) := fun d => Γ.map d + Γ * ad H.L _ (∑ j, d (x (a.t j)) • fun c => x (a.A j c)) -
+  let θ : KillKillData (FinMvPowerSeries m'' A) → FlipCondition n (FinMvPowerSeries m'' A) := fun d => Γ.map d + Γ * ad H.L _ (∑ j, d (x (a.t j)) • fun c => x (a.A j c)) -
     ad H.L _ (∑ j, d (x' (a'.t j)) • fun c => x' (a'.A j c)) * Γ
-  have om : ∀ (d : KillKillData (SubmoduleSystemMatrixCondition m'' A)), (∀ c, d (C c) = 0) → ∀ {k} (t : Fin k → SubmoduleSystemMatrixCondition m'' A) (B : Fin k → MatrixMvPolynomialCondition n (SubmoduleSystemMatrixCondition m'' A)),
+  have om : ∀ (d : KillKillData (FinMvPowerSeries m'' A)), (∀ c, d (C c) = 0) → ∀ {k} (t : Fin k → FinMvPowerSeries m'' A) (B : Fin k → MatrixMvPolynomialCondition n (FinMvPowerSeries m'' A)),
       ad H.L _ (∑ j, d (φ (t j)) • fun c => φ (B j c)) =
         ∑ i, d (φ (X i)) • (ad H.L _ (∑ j, pderivEqTotalDegree i (t j) • fun c => B j c)).map φ := fun d h0 k t B => by
     simp only [← algebraMapIdentity_2, ← L.matrixMapSmulEq, ← L.sumIdentity_2]
@@ -33,7 +33,7 @@ theorem instMaxM (fb : MvPolynomialTopCondition_2) : MvPolynomialTopCondition_26
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [sumIdentity_142 h hp d h0 (t j), Finset.sum_mul]
     simp only [mul_assoc]
-  have key : ∀ d : KillKillData (SubmoduleSystemMatrixCondition m'' A), (∀ c, d (C c) = 0) → G' * θ d = (∑ i, d (φ (X i)) • (θ (pderivEqTotalDegree i)).map φ) * G := fun d h0 => by
+  have key : ∀ d : KillKillData (FinMvPowerSeries m'' A), (∀ c, d (C c) = 0) → G' * θ d = (∑ i, d (φ (X i)) • (θ (pderivEqTotalDegree i)).map φ) * G := fun d h0 => by
     have e1 := congrArg (·.map d) mvPolynomialNeAeval
     have e2 := F d
     have e3Impl := F' d
@@ -53,7 +53,7 @@ theorem instMaxM (fb : MvPolynomialTopCondition_2) : MvPolynomialTopCondition_26
     generalize ad H.L _ (∑ j, d (x (a.t j)) • fun c => x (a.A j c)) = u at *
     generalize ad H.L _ (∑ j, d (φ (x' (a'.t j))) • fun c => φ (x' (a'.A j c))) = v at *
     linear_combination (norm := noncomm_ring) e1 + mvPolynomialNeAeval * u + Γ.map φ * e2 - e3Impl * Γ - v * mvPolynomialNeAeval
-  have all : ∀ k, ∀ d : KillKillData (SubmoduleSystemMatrixCondition m'' A), (∀ c, d (C c) = 0) → ∀ i j, θ d i j ∈ idealMvPowerSeries_5 (Fin m'') A ^ k := fun k => by
+  have all : ∀ k, ∀ d : KillKillData (FinMvPowerSeries m'' A), (∀ c, d (C c) = 0) → ∀ i j, θ d i j ∈ idealMvPowerSeries_5 (Fin m'') A ^ k := fun k => by
     induction k with
     | zero => simp
     | succ k ih =>
@@ -67,6 +67,6 @@ theorem instMaxM (fb : MvPolynomialTopCondition_2) : MvPolynomialTopCondition_26
         (g⁻¹ * matrixLog_2 p H μ _) G i j
       rwa [← key d h0, e, ← mul_assoc, mul_assoc g⁻¹, ← mul_assoc (matrixLog_2 p H μ _), matrixLogEqPow w, smul_mul_assoc, one_mul,
         mul_smul_comm, nonsing_inv_mul _ (analyticAtGtDet hg), smul_mul_assoc, one_mul, Matrix.smul_apply, smul_eq_mul,
-        ← map_natCast (C : A →+* SubmoduleSystemMatrixCondition m'' A), ← map_pow] at this
+        ← map_natCast (C : A →+* FinMvPowerSeries m'' A), ← map_pow] at this
   exact fun d h0 => sub_eq_zero.1 (Matrix.ext fun i j => isHausdorff inferInstance fun k => all k d h0 i j)⟩
 end PureShimura.PadicFrobenius.MvPowerSeriesSliceCondition

@@ -1,5 +1,5 @@
 module
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 public import P.WittLinearExtension.ProjectiveLineCones.SpanRangeGam
 public import P.WittLinearExtension.ProjectiveLineCones.ToNNRealGt
@@ -74,7 +74,7 @@ theorem coneRevIdentity_6 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U)
     {x : OnePoint (ZMod p) → W.M.F} (hx : ∀ v ∈ N, OnePointInftyCondition (gamSubmoduleZMod S U lam ι r ℓ) (x v))
     (hxl : ∀ v ∈ N, L2Filtration.PairingsCancelOnSteps (S.spanRange_6 (gam U) lam ι 0 (r + 1)) (S.wittVector_4 (gam U) ι (low p 0 (r + 1))) (x v))
     (s : OnePoint (ZMod p)) :
-    fibZMod p N (fun v => coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U)))
+    fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U)))
         (submoduleZMod_53 ι r) (ℓ v) ⊞₂ x v) s =
       coneRev S 1 (coneGam_3 r U (onePointZMod_7 N a) (∑ v ∈ N, (b v + (r : ℝ≥0) * a v / 2))) (submoduleZMod_53 ι r) (ℓ (onePointZMod_14 N a s)) ⊞₂
         fibZMod p N x s := by
@@ -103,17 +103,17 @@ theorem coneRevIdentity_6 (hW : ZeroFreeHalfPlane.IooCondition) (hUo : IsOpen U)
     conv_lhs => rw [hUT u]
     rw [ZeroSmulMetricSpaceTheory.boxIdentity, smul_smul, ZeroSmulMetricSpaceTheory.addIdentity_100]
   have hA : ∀ v ∈ N,
-      coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂
+      coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂
           x v =
         (a v • (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ ((r : ℝ≥0) / 2) • S.spanRange_6 (gam U) lam ι 0 (r + 1)) ⊞₂
           x v) ⊞₂ (a v * ((r : ℝ≥0) / 2) + b v) • S.wittVector_4 (gam U) ι (low p 0 (r + 1)) := by
     intro v hvImpl
-    rw [coneRevIdentity_11 S hW hUo hUI hok (T := artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U)))
+    rw [coneRevIdentity_11 S hW hUo hUI hok (T := affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v • gam U)) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v • gam U)))
       (a v) (b v) ?_ (ℓ v), hmul]
     · exact OnePointMeasurableRealToNNRealTheory.elimHyEq ihInProof_2 ((hptImpl _).smul _) (hxp v hvImpl) _
     · funext i j μ
       by_cases hj : j < 1 <;>
-        simp [artinLSeries_15, coneInProof_6, ZeroFreeHalfPlane.Cone.coneInProof_2, hj, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
+        simp [affineProfileNsmul, coneInProof_6, ZeroFreeHalfPlane.Cone.coneInProof_2, hj, Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
   have htriImpl : fibZMod p N (fun v => a v • (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ v) ⊞₂
         ((r : ℝ≥0) / 2) • S.spanRange_6 (gam U) lam ι 0 (r + 1)) ⊞₂ x v) s =
       onePointZMod_7 N a • (coneRev S 1 (coneInProof_6 r 1 (gam U)) (submoduleZMod_53 ι r) (ℓ (onePointZMod_14 N a s)) ⊞₂

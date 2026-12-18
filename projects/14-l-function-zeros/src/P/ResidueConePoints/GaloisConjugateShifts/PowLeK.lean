@@ -40,7 +40,7 @@ private theorem powLeSum_5 {k f : ℕ} (hf : f ≤ k) :
 
 variable {N k M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ}
 
-theorem powLeK_2 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k (f t)) (hβ₀ : 0 < β₀) (hη : 0 < η) (hN : 1 ≤ N)
+theorem powLeK_2 (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η k (f t)) (hβ₀ : 0 < β₀) (hη : 0 < η) (hN : 1 ≤ N)
     (hM : 1 ≤ M) (hk : 1 ≤ k) {c₁ : ℝ} (hc₁ : 0 ≤ c₁) (hf : c₁ * k ≤ icoInProof_2 β₀ η f) :
     c₁ ^ 2 * k / (4 * β₀) ≤
       icoInProof_2 β₀ η (fun β : Fin (N * k * M) => fun k'' =>
@@ -50,7 +50,7 @@ theorem powLeK_2 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k (f t
   have inlInr : (0 : ℝ) < N := by exact_mod_cast hN
   have hk0Impl : (0 : ℝ) < k := by exact_mod_cast hk
   have hM0Impl : (0 : ℝ) < M := by exact_mod_cast hM
-  set I := Finset.Ico (0 : ℤ) (artinLSeries_8 β₀ η)
+  set I := Finset.Ico (0 : ℤ) (windowSteps β₀ η)
   have hreImpl : ∀ kkImpl : ℤ, ∑ β : Fin (N * k * M),
       ((f (finProdFinEquiv.symm (finProdFinEquiv.symm β).1).1 kkImpl -
         ((finProdFinEquiv.symm (finProdFinEquiv.symm β).1).2 : ℕ) : ℕ) : ℝ) =

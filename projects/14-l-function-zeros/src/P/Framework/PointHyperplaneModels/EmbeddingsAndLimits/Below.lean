@@ -41,7 +41,7 @@ theorem stepComapBound {x x' : PartitionPath MixedAlphabetIndex} (h : x.IsFinite
   rw [← b.appEqStep h, ← b.appEqStep h', ← SubmoduleSystem.Hom.appIdentity, b.comapBound]
 theorem differentialEqAevalAeval : HasGaussianChainLaw PartitionPath.IsFinitelySupportedFiltration b.F := fun I x x' hx hx' => by
   simpa only [b.stepComapBound hx hx'] using W.chain I x x' hx hx'
-theorem subEqSubmoduleSystem (x x' : PartitionPath MixedAlphabetIndex) (h : x.IsFinitelySupportedFiltration) (h' : x'.IsFinitelySupportedFiltration) : ∃ p q r, ∀ a a',
+theorem exists_rank_inf_bivariateGaussianTail (x x' : PartitionPath MixedAlphabetIndex) (h : x.IsFinitelySupportedFiltration) (h' : x'.IsFinitelySupportedFiltration) : ∃ p q r, ∀ a a',
     FiniteMassSubmoduleSystem.rank (M := b.M) ((b.F x).step a ⊓ (b.F x').step a') = bivariateGaussianTail p q r a a' := by
   simpa only [b.stepComapBound h h'] using W.normal x x' h h'
 theorem evalIff (ξ : ℝ≥0) (x : PartitionPath MixedAlphabetIndex) (hξ : ξ ≠ 0) (h : x.IsFinitelySupportedFiltration) :
@@ -84,7 +84,7 @@ def cardIdentity : GaussianGeometry K where
   rank_act := b.act.logLeNatAbs
   act_step_eq_step_move := b.actEqMove
   chain := b.differentialEqAevalAeval
-  normal := b.subEqSubmoduleSystem
+  normal := b.exists_rank_inf_bivariateGaussianTail
   scale := b.evalIff
   add := b.add
   lift := b.lift

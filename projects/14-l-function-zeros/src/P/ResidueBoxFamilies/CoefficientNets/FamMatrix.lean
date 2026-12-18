@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 
 @[expose] public section
 
@@ -21,10 +21,10 @@ def icoRow_2 (g : TendstoFinsetSumCondition) (i₀ kl hMap k row : ℕ) : ℕ �
 theorem icoRowIdentity (g : TendstoFinsetSumCondition) {κ k : ℕ} (i₀ kl hMap : ℕ) (α : matrixInProof_2 κ k) :
     icoIndicator_2 g i₀ kl hMap α = icoRow_2 g i₀ kl hMap k α.2 := rfl
 
-def artinLSeries_30 (m k : ℕ) : ℝ≥0 := ((m - k : ℕ) : ℝ≥0) / (5 * m)
+def degreeGapRatio (m k : ℕ) : ℝ≥0 := ((m - k : ℕ) : ℝ≥0) / (5 * m)
 
 def xLeAdd (g : TendstoFinsetSumCondition) (i₀ kl hMap m k : ℕ) (t : ℕ → ℕ → ℝ → ℝ≥0) : ℕ → ℕ → ℝ → ℝ≥0 := fun row j μ =>
-  if row ≤ k ∧ t row j μ = 1 then artinLSeries_30 m k + (1 - artinLSeries_30 m k) * icoRow_2 g i₀ kl hMap k row j μ else t row j μ
+  if row ≤ k ∧ t row j μ = 1 then degreeGapRatio m k + (1 - degreeGapRatio m k) * icoRow_2 g i₀ kl hMap k row j μ else t row j μ
 
 def icoRow (g : TendstoFinsetSumCondition) (i₀ kl hMap m : ℕ) : ℕ → ℕ → ℕ → ℝ → ℝ≥0
   | 0 => icoRow_2 g i₀ kl hMap m
@@ -33,7 +33,7 @@ def icoRow (g : TendstoFinsetSumCondition) (i₀ kl hMap m : ℕ) : ℕ → ℕ 
 def oneGt_2 (t : ℕ → ℕ → ℝ → ℝ≥0) (row : ℕ) : ℕ → ℝ → ℝ≥0 := fun j μ => if t row j μ = 1 then 1 else 0
 
 def rowInProof_4 (m k : ℕ) (t : ℕ → ℕ → ℝ → ℝ≥0) (row : ℕ) : ℕ → ℝ → ℝ≥0 := fun j μ =>
-  if t row j μ = 1 then artinLSeries_30 m k else t row j μ
+  if t row j μ = 1 then degreeGapRatio m k else t row j μ
 
 def matrixZMod_24 {κ m k : ℕ} (Q q' : ℕ) :
     ((matrixInProof_2 κ m → ZMod Q) × (matrixInProof_2 κ k → ZMod q')) ≃ ((matrixInProof_2 κ m → ZMod Q) × (matrixInProof_2 κ k → ZMod q')) where

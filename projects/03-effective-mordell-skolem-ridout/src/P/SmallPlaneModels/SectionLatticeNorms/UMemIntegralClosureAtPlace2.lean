@@ -45,7 +45,7 @@ theorem uMemIntegralClosureAtPlace_2 {u : K} (hu : η.RelIndexCondition u) {n : 
       refine mul_mem (neg_mem (natCast_mem _ _)) (sum_mem fun i hi => ?_)
       have hi := Finset.mem_range.1 hi
       rw [map_mul]
-      refine mul_mem (ih i hi (by omega)) (aevalMemAbcAndLogarithmicRadical ?_)
+      refine mul_mem (ih i hi (by omega)) (aeval_mem_integralClosureAtPlace ?_)
       have := h (j - i - 1) (by omega)
       rwa [show j - i - 1 + 1 = j - i by omega] at this
   refine integralClosureAtPlaceIff.2 ⟨η.rangeMonomial u, hP, fun k => ?_, hu.aevalAevalEqZero_2⟩
@@ -57,7 +57,7 @@ theorem uMemIntegralClosureAtPlace_2 {u : K} (hu : η.RelIndexCondition u) {n : 
     intro i
     simp
 
-theorem abcAndLogarithmicRadicalBound_3 {u : K} (hu : u ∈ η.integralClosureAtPlace l) {c : F} (hc0 : c ≠ 0) (hc : l.valuation F c ≤ 1)
+theorem inv_smul_mem_integralClosureAtPlace {u : K} (hu : u ∈ η.integralClosureAtPlace l) {c : F} (hc0 : c ≠ 0) (hc : l.valuation F c ≤ 1)
     {n : ℕ} (hn : η.transcendentalEqFinrank ≤ n)
     (h : ∀ j, j < η.transcendentalEqFinrank → ValuationCoeffCondition l (((n.factorial : F) * c ^ n)⁻¹ • η.aevalIdentityTrace (u ^ (j + 1)))) :
     c⁻¹ • u ∈ η.integralClosureAtPlace l := by
@@ -75,7 +75,7 @@ theorem abcAndLogarithmicRadicalBound_3 {u : K} (hu : u ∈ η.integralClosureAt
   rw [heq]
   refine aevalEval (η := η) ?_
   rw [map_smul]
-  exact abcAndLogarithmicRadicalBound_2 (by rw [map_pow]; exact pow_le_one' hc _) (aevalMemAbcAndLogarithmicRadical (h j hj))
+  exact smul_mem_integralClosureAtPlace (by rw [map_pow]; exact pow_le_one' hc _) (aeval_mem_integralClosureAtPlace (h j hj))
 
 end Frame
 

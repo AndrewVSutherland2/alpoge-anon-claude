@@ -58,7 +58,7 @@ theorem NumberFieldFinrankCondition_9.mono {w : ZeroFreeHalfPlane.PairMemDomUppe
   obtain ⟨h1, h2⟩ := hS P hP
   exact ⟨fun Q _ hlo hU' => h1 Q hlo (hU'.trans hU), fun q _ hz hU' => h2 q hz (hU'.trans hU)⟩
 
-theorem artinLSeries_80 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ]
+theorem approxCondition_mono_upper {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {σ : Type} [Fintype σ] [DecidableEq σ]
     {p : σ → ℕ → ℝ → ℝ≥0} {q : σ → ℕ} [∀ α, NeZero (q α)] {y : FamImpl w (Box q)} {lo U U' δ : ℝ}
     (hU : U' ≤ U) (h : ResidueFamilyEstimates.AlgebraMapCondition_2 sc p y lo U δ) : ResidueFamilyEstimates.AlgebraMapCondition_2 sc p y lo U' δ := by
   intro Q _ hQ differentiableOnEqExp J

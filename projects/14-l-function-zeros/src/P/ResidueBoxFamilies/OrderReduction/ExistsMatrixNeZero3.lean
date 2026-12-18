@@ -2,7 +2,7 @@ module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
 public import P.ResidueBoxFamilies.RampProfiles.FamZMod
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
@@ -170,7 +170,7 @@ end Helpers
 theorem existsMatrixNeZero_3 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {m : ℕ} {k₀ k₁ : ℤ} {lo U zc z : ℝ}
     {σ : Type} [Fintype σ] [DecidableEq σ] {K P' P : σ → MatrixInProof} {q qx q₁ q₁' q₃ Q : σ → ℕ} [∀ α, NeZero (q α)]
     [∀ α, NeZero (qx α)] [∀ α, NeZero (q₁ α)] [∀ α, NeZero (q₁' α)] [∀ α, NeZero (q₃ α)] [∀ α, NeZero (Q α)]
-    {R D o ε δ δ₁ S Λ e₀ SubmoduleSystemMatrixCondition S₁ realInProof_39 s : ℝ} (θ : ℝ≥0) (u : FamImpl w (∀ α, ZMod (q α))),
+    {R D o ε δ δ₁ S Λ e₀ argumentInProof_192 S₁ realInProof_39 s : ℝ} (θ : ℝ≥0) (u : FamImpl w (∀ α, ZMod (q α))),
     ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.e ≤ (sc.T ^ c)⁻¹ → NumberFieldFinrankCondition_9 w sc h η m k₀ k₁ lo (U + 30 * Real.log sc.T) zc →
     (∀ α, (K α).SubringLamCondition m k₀ k₁) → (∀ α, (P' α).SubringLamCondition m k₀ k₁) → (∀ α, (P α).SubringLamCondition m k₀ k₁) → (sc.T)⁻¹ ≤ θ → θ ≤ 1 →
     (∀ α j k, K α j k - θ = P α j k) → (∀ α j k, P' α j k - θ = P α j k) →
@@ -187,14 +187,14 @@ theorem existsMatrixNeZero_3 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {
     (∀ ζ : ∀ α, NeZeroFamZModCellData w sc (q₁ α) (ofApply h η P' α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
       Le zMod_2 u (FamImpl.pi fun α => (ζ α).toFamImpl) (δ₁ * Real.sqrt (Fintype.card σ))) →
     distLeAdd u S Λ e₀ → (∑ α, Real.log (q α) ≤ S) → (∑ α, Real.log (qx α) ≤ S) →
-    ElimBoundHRData SubmoduleSystemMatrixCondition S₁ realInProof_39 → 1 ≤ s → s ≤ S₁ → Real.log ((∏ α, (q α : ℝ)) * ∏ α, (qx α : ℝ)) ≤ s ^ 2 →
-    R ≤ S₁ → D ≤ SubmoduleSystemMatrixCondition / 10 ^ 9 →
+    ElimBoundHRData argumentInProof_192 S₁ realInProof_39 → 1 ≤ s → s ≤ S₁ → Real.log ((∏ α, (q α : ℝ)) * ∏ α, (qx α : ℝ)) ≤ s ^ 2 →
+    R ≤ S₁ → D ≤ argumentInProof_192 / 10 ^ 9 →
     (∀ (naturalInProof_43 : σ → ℕ) [∀ i, NeZero (naturalInProof_43 i)], (∀ i, (qx i : ℝ) * sc.T ^ 10 ≤ naturalInProof_43 i) →
         (∀ i, lo ≤ Real.log (naturalInProof_43 i) ∧ Real.log (naturalInProof_43 i) ≤ U - 10 * Real.log sc.T) → ∀ J : ∀ i, w.AtTopMeasureCondition sc (naturalInProof_43 i) (ofApply h η P i),
           Le zMod_192 (FamImpl.pi fun i => (J i).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ResidueFamilyEstimates.famZMod_8 θ qx u)
             ((δ + ResidueFamilyEstimates.oneInProof sc 4) * Real.sqrt (Fintype.card (σ ⊕ σ)))) := by
   refine ⟨0, fun c _ => ?_⟩
-  intro w sc h η m k₀ k₁ lo U zc z σ _ _ K P' P q qx q₁ q₁' q₃ Q _ _ _ _ _ _ R D o ε δ δ₁ S Λ e₀ SubmoduleSystemMatrixCondition S₁ realInProof_39 s θ u
+  intro w sc h η m k₀ k₁ lo U zc z σ _ _ K P' P q qx q₁ q₁' q₃ Q _ _ _ _ _ _ R D o ε δ δ₁ S Λ e₀ argumentInProof_192 S₁ realInProof_39 s θ u
     hT _ hSup hK _ hP expInProof_156 hOneLeExp hKP _ hcard hUT hlo _ hz1Impl hLogLeU hzcImpl evalDerivative_2 _ sumPiEquivProdPiInProof _ hValueNonneg_42 _ _ _ _ hAlgebraMapIffValuation _ _ _ _ _ _ _ _ _ _ naturalInProof_43 _ realInProof_53
     hQInProof_8 J
   have hExpBound_10 : (10 : ℝ) ≤ sc.T := le_trans (le_self_pow₀ (by norm_num) (by norm_num)) hT.1
@@ -279,8 +279,8 @@ theorem existsMatrixNeZero_3 : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {
     funext fun i => castIdentity_14 (hPe i) (J i)
   rw [hfam] at h2
   refine actInProof h2 (mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _))
-  have ltTransPolynomialIdentityLt : ResidueFamilyEstimates.artinLSeries_4 sc ≤ ResidueFamilyEstimates.oneInProof sc 4 := by
-    unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof
+  have ltTransPolynomialIdentityLt : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ResidueFamilyEstimates.oneInProof sc 4 := by
+    unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   linarith
 

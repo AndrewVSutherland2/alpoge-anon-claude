@@ -30,7 +30,7 @@ theorem existsNeZeroLog_10 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ
     ∀ {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ] [DecidableEq σ] (e : InjectiveElimCondition Pl rInProof_4 σ)
       (st : σ → ℕ → ℝ → ℝ≥0) (m l L q₀ : ℕ) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] (H : ℝ),
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
-    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → ArtinLSeriesCondition_2 e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (∀ α, Real.log (Q α) ≤ Θ) →
+    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → SideRatioBound e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (∀ α, Real.log (Q α) ≤ Θ) →
     ∀ (B' : MixedSampleSpace → Box Q) (Z : MixedSampleSpace → Box N), IsUniformLocal (pairVariables B' Z) → ∀ v : ℤ, (v = 0 ∨ v = 1) →
       sc.ω.EvalGtNcardCondition (sc.T ^ c₁)⁻¹ fun P => ∀ (naturalInProof_35 : 7 ≤ (P : ℕ)) [Fact (P : ℕ).Prime],
         ∀ E : σ → MixedSampleSpace → ZMod ((P : ℕ) ^ sc.n), SubmoduleCondition_2 sc.τ E (fun α => lieLeNorm fun o => zMod_2 (B' o) (Z o) α) →
@@ -83,7 +83,7 @@ theorem existsNeZeroLog_10 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ
   have hLHS : w.A.reduceFiltration P (entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v Z) ⊞₂ entropyFiltration w.A.toGaussianGeometry (submoduleZMod_36 e v B')) =
       entropyFiltration (w.A.res P) (pairVariables (submoduleZMod_36 e v Z) (submoduleZMod_36 e v B')) := by
     rw [← (entropyFiltration_pair_and_orthogonal_of_indep (W := w.A.toGaussianGeometry) hZY.pEqZero).1, resIdentity_4 (A := w.A) P hZY.1]
-  have hInr : ArtinLSeriesCondition_2 e N (|v| * CoprimeSupportSupMatrixToEData) 1 := by
+  have hInr : SideRatioBound e N (|v| * CoprimeSupportSupMatrixToEData) 1 := by
     intro π
     have h1 := hMatrixBound π
     rcases hvImpl with rfl | rfl
@@ -135,7 +135,7 @@ theorem existsNeZeroLog_10 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ
     nlinarith
   obtain ⟨k, ConstAlgebraMapMemCondition, hValueEqZero_16, d2⟩ := ArtinLSeries.BoxTileEstimates.LtMulDivSuccMulDivLeTheory.locLeMul_3 (w.A.res P) ((P : ℕ) ^ sc.n)
     (submoduleZMod_36 e v fun o => zMod_2 (B' o) (Z o)) (submoduleZMod_36 e v Z) conjInProof_6 hBBound_12 hBox_39 hcard
-  have boxInProof_31 : ArtinLSeriesCondition_2 e Q (|v| * (g.β * sc.T) ^ c) 1 := by
+  have boxInProof_31 : SideRatioBound e Q (|v| * (g.β * sc.T) ^ c) 1 := by
     intro π
     have h1 := hC.tilesInProof π
     have hH := hC.oneBound_4

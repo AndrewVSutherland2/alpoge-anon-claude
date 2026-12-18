@@ -25,7 +25,7 @@ theorem maximalIdealIdentity_2 (pl : PluricanonicalDegree.NumberFieldPlaceCondit
   replace h1 : w 5 < 1 := h1
   have int (n : ℤ) : w n ≤ 1 := intCast_mem w.valuationSubring n
   refine ValuationSubring.eq_of_le_of_ne_top _ (fun q hq => ?_) fun h => ?_
-  · obtain ⟨⟨a, s, hs⟩, e⟩ := IsLocalization.surj isDedekindDomainHeightOneSpectrum.asIdeal.primeCompl (⟨q, hq⟩ : valuationSubringInProof_15)
+  · obtain ⟨⟨a, s, hs⟩, e⟩ := IsLocalization.surj primeFive.asIdeal.primeCompl (⟨q, hq⟩ : valuationSubringInProof_15)
     replace e : q * s = a := by simpa using congrArg valuationSubringInProof_15.subtype e
     obtain ⟨c, d, h⟩ : IsCoprime 5 s := (Int.prime_iff_natAbs_prime.mpr (by norm_num)).irreducible.coprime_iff_not_dvd.mpr
       (by simpa [Ideal.primeCompl, asIdealEqIdeal_4, Ideal.mem_span_singleton] using hs)

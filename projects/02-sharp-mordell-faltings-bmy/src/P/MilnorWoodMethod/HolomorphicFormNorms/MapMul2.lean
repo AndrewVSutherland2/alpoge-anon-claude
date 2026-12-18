@@ -225,7 +225,7 @@ theorem cellLen : ArithmeticGenusCondition_2 := by
   obtain ⟨inlInr_2, inlInr, mvPowerSeriesConstantCoeff_5, r, C', inlInProof_57, hLogIdentity_137⟩ := (hRootInProof_3 g hg).2 G (C.map ackBound_4) hC0Impl
   set ρ' : R →+* G.K := hOneBound_28.comp (mvPowerSeriesConstantCoeff_5.comp ackBound_4) with hLamBound_4
   have hN : 0 < m * small g * inlInr_2 := Nat.mul_pos hsmImpl inlInr
-  have tInProof_3 : G.StepSubmoduleSystemCondition (ρ ∘ σ) (m * small g * inlInr_2) ρ' := by
+  have tInProof_3 : G.IsGermLiftPow (ρ ∘ σ) (m * small g * inlInr_2) ρ' := by
     intro a
     show G.ι (hOneBound_28 (mvPowerSeriesConstantCoeff_5 (ackBound_4 a))) = _
     rw [hτ1 _ _ (inlInProof_57 _ _ (kInProof a))]

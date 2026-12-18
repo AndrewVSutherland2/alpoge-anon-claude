@@ -7,7 +7,7 @@ namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 private theorem starRingEndIdentity_30 (a : ℝ) (ha : 0 ≤ a) (z : ℂ) :
     (a : ℂ) ^ (starRingEnd ℂ z) = starRingEnd ℂ ((a : ℂ) ^ z) := by
@@ -60,6 +60,6 @@ theorem mvPolynomialEqStarRingEnd (hFE : NumberFieldDifferentiableCondition_2) (
   simp only [Complex.conj_conj] at this
   rw [← this]
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
 end ClassFieldTheory

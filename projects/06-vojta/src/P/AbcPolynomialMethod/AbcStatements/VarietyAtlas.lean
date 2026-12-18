@@ -1,6 +1,6 @@
 module
 public import P.VarietiesOverNumberFields.PlacesAndVarieties.NumberFieldClosedsCondition
-public import P.EffectiveLogDerivatives.AckermannBounds.ValuationConditionJumpAckCondition
+public import P.EffectiveLogDerivatives.AckermannBounds.HeightBoundSteps
 
 @[expose] public section
 

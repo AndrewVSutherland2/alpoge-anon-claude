@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.UltrafilterFlat
-import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.SValid
+import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.IsRestriction
 import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.Local
 
 @[expose] public section
@@ -55,7 +55,7 @@ theorem infinitePlaceLeLogHeight {c : ρ → κ} (hc : ∀ j j', s.v j' (c j) = 
     ∑ j, s.β (c j) ≤ f s := by
   have hd : ∀ j, IsStepFiltration I E (s.x (c j)) := fun j => hs.1 (c j)
   rw [← h.2.2 (fun j => s.x (c j)) (fun j => s.β (c j)) hd]
-  refine StepSubmoduleSystemCondition.le h.1.mono (isAdmissibleInProof hd _) hs (e := Equiv.refl ρ) ⟨fun j i => ?_, fun _ => rfl,
+  refine IsRestriction.le h.1.mono (isAdmissibleInProof hd _) hs (e := Equiv.refl ρ) ⟨fun j i => ?_, fun _ => rfl,
     fun _ => rfl⟩
   simp [FilteredColumnSystem.identitySystem, Matrix.one_apply, hc]
 

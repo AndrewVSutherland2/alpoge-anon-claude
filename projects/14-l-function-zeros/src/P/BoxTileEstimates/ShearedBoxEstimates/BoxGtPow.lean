@@ -163,7 +163,7 @@ theorem boxGtPow (c₁ : ℕ) :
     intro α
     have h := hnm α (Finset.mem_univ α)
     simp only [hNatDegreeEqLeAntisymm] at h
-    refine h (E' α) ⟨artinLSeriesGt hZModConditionEqMono α, ?_⟩
+    refine h (E' α) ⟨isUniformLocal_of_pi hZModConditionEqMono α, ?_⟩
     rw [hEImpl]
     exact (hValuePos_60 α).trans isSymmInProof_33
   have hc : ∀ α, w.localDigitFiltration P sc.n (st α) (E' α) =

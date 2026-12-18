@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.PowEqRange
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IndicatorOfNotMemIfNeg
 public import P.FrobeniusLocalAnalysis.IntegralBasisDigits.FinrankBound
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.DistLeSum
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.IndicatorBelow
 
 @[expose] public section
 
@@ -25,7 +25,7 @@ open Classical in
 def logInProof_92 (F : E.NeZeroSubmoduleExpIdentityMLeNData) : MvPolynomialSubringCondition L :=
   fun τ' j => if j < E.intermediateFieldAlgebraicClosure ∧ E.logInProof_8 (τ', j) = (τ', j) ∧ (τ', j) ≠ F.V then F.r else 0
 
-def topInProof_30 (F : E.NeZeroSubmoduleExpIdentityMLeNData) : MvPolynomialSubringCondition L := artinLSeriesLocalResolutionData F.τ F.i F.f + artinLSeriesLocalResolutionData F.V.1 F.V.2 F.r
+def topInProof_30 (F : E.NeZeroSubmoduleExpIdentityMLeNData) : MvPolynomialSubringCondition L := singleAt F.τ F.i F.f + singleAt F.V.1 F.V.2 F.r
 
 end Defs
 
@@ -79,7 +79,7 @@ theorem logBound_597 (F : E.NeZeroSubmoduleExpIdentityMLeNData) (τ : L ≃ₐ[�
 theorem addApplyExfalsoLe (F : E.NeZeroSubmoduleExpIdentityMLeNData) (τ : L ≃ₐ[ℚ] L) (j : ℕ) : topInProof_30 F τ j ≤ F.r := by
   have hV := divPosMulPosLt_2 F
   have hf := F.valuationLeOne_2
-  simp only [topInProof_30, Pi.add_apply, artinLSeriesLocalResolutionData]
+  simp only [topInProof_30, Pi.add_apply, singleAt]
   split_ifs with h1 h2 h2
   · exfalso
     have e1 := h1.2
@@ -118,7 +118,7 @@ theorem logInProof_147 (F : E.NeZeroSubmoduleExpIdentityMLeNData) : E.LogConditi
     · exact ⟨h.2.1, h.2.2⟩
     · exact absurd rfl hgy
   have hx : E.logInProof_8 (a, b) = F.V := by
-    simp only [topInProof_30, Pi.add_apply, artinLSeriesLocalResolutionData] at hfx
+    simp only [topInProof_30, Pi.add_apply, singleAt] at hfx
     by_cases h1 : a = F.τ ∧ b = F.i
     · rw [h1.1, h1.2]
       rfl
@@ -131,9 +131,9 @@ theorem logInProof_147 (F : E.NeZeroSubmoduleExpIdentityMLeNData) : E.LogConditi
   rw [hx, hy.1]
   exact fun h => hy.2 h.symm
 
-theorem disjointUnionLeF (E : LocalResolutionData L) (τ₀ : L ≃ₐ[ℚ] L) (i f : ℕ) : E.disjointUnionImpl (artinLSeriesLocalResolutionData τ₀ i f) ≤ f := by
+theorem disjointUnionLeF (E : LocalResolutionData L) (τ₀ : L ≃ₐ[ℚ] L) (i f : ℕ) : E.disjointUnionImpl (singleAt τ₀ i f) ≤ f := by
   classical
-  unfold LocalResolutionData.disjointUnionImpl artinLSeriesLocalResolutionData
+  unfold LocalResolutionData.disjointUnionImpl singleAt
   calc (∑ τ, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure, if τ = τ₀ ∧ j = i then f else 0)
       ≤ ∑ τ, if τ = τ₀ then f else 0 := by
         refine Finset.sum_le_sum fun τ _ => ?_
@@ -156,7 +156,7 @@ theorem disjointUnionLeF (E : LocalResolutionData L) (τ₀ : L ≃ₐ[ℚ] L) (
 theorem disjointUnionLeAdd (F : E.NeZeroSubmoduleExpIdentityMLeNData) : E.disjointUnionImpl (topInProof_30 F) ≤ F.f + F.r := by
   have h1 := disjointUnionLeF E F.τ F.i F.f
   have h2 := disjointUnionLeF E F.V.1 F.V.2 F.r
-  have he : E.disjointUnionImpl (topInProof_30 F) = E.disjointUnionImpl (artinLSeriesLocalResolutionData F.τ F.i F.f) + E.disjointUnionImpl (artinLSeriesLocalResolutionData F.V.1 F.V.2 F.r) := by
+  have he : E.disjointUnionImpl (topInProof_30 F) = E.disjointUnionImpl (singleAt F.τ F.i F.f) + E.disjointUnionImpl (singleAt F.V.1 F.V.2 F.r) := by
     simp only [LocalResolutionData.disjointUnionImpl, topInProof_30, Pi.add_apply, Finset.sum_add_distrib]
   omega
 
@@ -253,12 +253,12 @@ theorem subInProof_8 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionConditi
   · exact hc E hE F.m (2 * F.r) _ (logInProof_92 F) F.hOneLeM F.realInProof_10 F.m_le_n hAddNeZero
       (fun τ j => (logBound_597 F τ j).trans hr) (subringInProof_458 F) (idealInclusionBound_10 F)
       (fun V => (logBound_617 F V).trans (by omega))
-  · have hDepPos_3 : ∀ τ j, artinLSeriesLocalResolutionData F.τ F.i F.f τ j ≤ F.m := fun τ j => by
-      simp only [artinLSeriesLocalResolutionData]
+  · have hDepPos_3 : ∀ τ j, singleAt F.τ F.i F.f τ j ≤ F.m := fun τ j => by
+      simp only [singleAt]
       split_ifs
       · omega
       · exact Nat.zero_le _
-    have key := hc E hE F.m (2 * F.r) (DivMulCancelRightSumProductTheory.artinLSeriesLocalResolutionData_8 (artinLSeriesLocalResolutionData F.τ F.i F.f)) (artinLSeriesLocalResolutionData F.τ F.i F.f)
+    have key := hc E hE F.m (2 * F.r) (DivMulCancelRightSumProductTheory.indicatorBelow (singleAt F.τ F.i F.f)) (singleAt F.τ F.i F.f)
       F.hOneLeM F.realInProof_10 F.m_le_n hAddNeZero hDepPos_3
       (by rw [DivMulCancelRightSumProductTheory.idealInclusionIdentity_21]; exact IsGaloisNeZeroTheory_2.subringIdealInclusion E hDepPos_3)
       (fun τ j μ => by rw [DivMulCancelRightSumProductTheory.idealInclusionIdentity_21])

@@ -1,6 +1,6 @@
 module
 public import P.EffectiveFaltingsCosets.GroupSchemeLogForms.HasChartCoords
-public import P.EffectiveFaltingsCosets.GroupSchemeLogForms.RelativeInequalityAtIffTop
+public import P.EffectiveFaltingsCosets.GroupSchemeLogForms.IsUnitInChart
 
 @[expose] public section
 
@@ -28,9 +28,9 @@ def group (hρ : Homogeneous ρ) (T : MvPolynomialGroupMapIdDualNumberData ρ) (
   map_map := T.map_map
   CommGroupTopologicalSpaceOpenData _ := True
   HasChartCoords P c z := F.HasChartCoords T P c z
-  relativeInequalityAtIff h := ⟨h.1, F.aevalEqZero_91 hρ h⟩
+  eq_one_and_aeval_eq_zero h := ⟨h.1, F.aevalEqZero_91 hρ h⟩
   rangeInProof _ := trivial
-  existsRelativeInequalityAt _ hc hz := F.existsHasChartCoords hT hc hz
+  exists_hasChartCoords _ hc hz := F.existsHasChartCoords hT hc hz
   ext := by
     rintro R _ _ P Q c z ⟨hc, x, u, hx, hz⟩ ⟨-, y, v, hy, hz'⟩
     rw [F.xEqAeval hx hc hz] at hx
@@ -53,20 +53,20 @@ def group (hρ : Homogeneous ρ) (T : MvPolynomialGroupMapIdDualNumberData ρ) (
     refine ⟨by rw [Pi.smul_apply, smul_eq_mul, hw], _, w * u * x (F.chartImpl i) ^ F.D, hP, fun d => ?_⟩
     rw [Pi.smul_apply, smul_eq_mul, hz d, aevalEqAlgebraMap_2 (F.isHomogeneousInProof_52 d)]
     linear_combination (-(w * u * aeval x (F.Φ d))) * h1
-  relativeInequalityAtIff_2 := by
+  hasChartCoords_map := by
     rintro R S _ _ _ _ f P c z ⟨hc, x, u, hx, hz⟩
-    refine ⟨by show f (z c) = 1; rw [hc, map_one], fun l => f (x l), f u, T.relativeInequalityAtIff_2 f hx, fun d => ?_⟩
+    refine ⟨by show f (z c) = 1; rw [hc, map_one], fun l => f (x l), f u, T.hasChartCoords_map f hx, fun d => ?_⟩
     show f (z d) = _
     rw [hz d, map_mul, ← AlgHom.comp_apply, comp_aeval]
   cover := by
     intro L _ _ P
     obtain ⟨j, x, hx⟩ := T.cover P
-    obtain ⟨hxj, aevalInProof_83⟩ := T.relativeInequalityAtIff hx
+    obtain ⟨hxj, aevalInProof_83⟩ := T.eq_one_and_aeval_eq_zero hx
     obtain ⟨d, rfl, hNeInProof⟩ := F.cover L j x hxj aevalInProof_83
     exact ⟨d, fun e => (aeval x (F.Φ d))⁻¹ * aeval x (F.Φ e), inv_mul_cancel₀ hNeInProof, x, _, hx, fun e => rfl⟩
   isOpen := by
     intro R _ _ P c
-    obtain ⟨I, hI⟩ := T.relativeInequalityAtIffTop P (F.chartImpl c) (F.Φ c)
+    obtain ⟨I, hI⟩ := T.exists_ideal_isUnitInChart_iff P (F.chartImpl c) (F.Φ c)
     exact ⟨I, fun S _ _ f => F.hasChartCoordsIff_4.trans (hI S f)⟩
 
 end AevalToRingHomCondition

@@ -107,7 +107,7 @@ variable [NeZero p] {W : ResidueGeometry.ResidueGaussianGeometry p} {n : ℕ} {�
 def SubmoduleZModCondition_31 (ξ : SubmoduleZModCarrier W n) (κ : ℝ) : Prop :=
   ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (α γ : A) (j : Fin n)
     (F : Finset (ResidueGeometry.PrimeFieldClosure p)), α ≠ γ → IsUniformLocal (fun ω α => Z α ω) →
-    ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c
+    ∃ c, IsTransvectionFamily ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c
 
 theorem addMonoidAlgebraEqSupport (hR : BaseSubmoduleZModBotData ζ ξ κ) {A A' σ : Type} [Fintype A] [DecidableEq A] [Fintype A'] [DecidableEq A']
     [Fintype σ] [DecidableEq σ] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (Z' : A' → MixedSampleSpace → ZMod (p ^ n)) (w : Matrix σ A (WittVectorSubfieldCarrier p))
@@ -190,7 +190,7 @@ theorem tendstoGtAtTop_73 (C : ℝ) : Tendsto (fun k : ℕ => C / ((k : ℝ) + 1
 theorem isAdmissibleEqRange (lim : PrimeSubfieldCondition_2) (htrImpl : SubmoduleZModCondition_4 ξ) (hR : BaseSubmoduleZModBotData ζ ξ κ) (hasFDerivAtIdentity : SubmoduleZModCondition_31 ξ κ)
     {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] [DecidableEq σ] (Z : A → MixedSampleSpace → ZMod (p ^ n))
     (w : Matrix σ A (WittVectorSubfieldCarrier p)) {α γ : σ} (j : Fin n) (F : Finset (ResidueGeometry.PrimeFieldClosure p)) (hαγ : α ≠ γ)
-    (hZImpl : IsUniformLocal (fun ω α => Z α ω)) (hw : OrthonormalCondition w) : ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z w α γ (arithmeticAllDegreesForm_8 α γ j) F c := by
+    (hZImpl : IsUniformLocal (fun ω α => Z α ω)) (hw : OrthonormalCondition w) : ∃ c, IsTransvectionFamily ξ κ Z w α γ (arithmeticAllDegreesForm_8 α γ j) F c := by
   have := countableInProof_15 (p := p)
   have : Denumerable (ResidueGeometry.PrimeFieldClosure p) := (nonempty_denumerable _).some
   have := L2Filtration.completeSpace (L := BinaryForms.submonoidEnd_2 (BinaryForms.Frobenius.ofPerfectRing (ResidueGeometry.PrimeFieldClosure p) p) W.M)

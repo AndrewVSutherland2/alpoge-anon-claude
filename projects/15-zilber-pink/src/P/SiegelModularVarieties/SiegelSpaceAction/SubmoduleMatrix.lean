@@ -136,10 +136,10 @@ theorem submoduleMatrix_62 : submoduleMatrix_31 := by
     exact matrixIsSymm_17 (logHeightLeFinrank.mono fun u hu => hu.1) w
   obtain ⟨hY0Impl, -⟩ := traceInProof_9 p r (H u0) _ B hPosDefEqSelfOfNhds (hsym 1) hB
   obtain ⟨hZ0, hZImpl⟩ := traceInProof_9 p r (H u0) _ B hPosDefEqSelfOfNhds (hsym I) hB
-  have fderivInProof_20 : relativeInequalityAtDet (fun u => logDet_2 (H u) B) u0 =
+  have fderivInProof_20 : laplacian (fun u => logDet_2 (H u) B) u0 =
       (continuousLinearMapProj (H u0) B * matrixInProof_35 ℝ K u0 (I * 1) * (1 - continuousLinearMapProj (H u0) B) * matrixInProof_35 ℝ K u0 (I * 1)).trace +
       (continuousLinearMapProj (H u0) B * matrixInProof_35 ℝ K u0 (I * I) * (1 - continuousLinearMapProj (H u0) B) * matrixInProof_35 ℝ K u0 (I * I)).trace := by
-    simp only [relativeInequalityAtDet]
+    simp only [laplacian]
     rw [hsecImpl 1, hsecImpl I, hMatrixGt_2, Matrix.mul_neg, Matrix.trace_neg]
     ring
   refine ⟨fderivInProof_20 ▸ add_nonneg hY0Impl hZ0, fun h0 => ?_⟩

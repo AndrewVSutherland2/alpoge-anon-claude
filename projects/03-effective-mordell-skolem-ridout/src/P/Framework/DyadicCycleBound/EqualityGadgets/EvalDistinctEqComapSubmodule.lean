@@ -56,17 +56,17 @@ lemma existsCardIntermediateField {M : Type} [Fintype M] [Nonempty M] (hM : card
       simp only [Fin.append_left, (e _).injective.extend_apply]
     exact congrArg _ (key _ (by simp only [Fin.append_right, hd]))
 
-def evalDistinctEqComapSubmodule {subalgebraInProof_5 E : Type} (f : (subalgebraInProof_5 → F) → E → F) (y : subalgebraInProof_5 ⊕ E → F) : SignType × ℤ :=
+def graphIndicator {subalgebraInProof_5 E : Type} (f : (subalgebraInProof_5 → F) → E → F) (y : subalgebraInProof_5 ⊕ E → F) : SignType × ℤ :=
   if (fun k => y (.inr k)) = f fun k => y (.inl k) then (1, 0) else (0, 0)
-lemma valueEqZero_251 {subalgebraInProof_5 E : Type} (f : (subalgebraInProof_5 → F) → E → F) (y : subalgebraInProof_5 ⊕ E → F) : (evalDistinctEqComapSubmodule f y).2 = 0 := by
-  unfold evalDistinctEqComapSubmodule; split_ifs <;> rfl
+lemma valueEqZero_251 {subalgebraInProof_5 E : Type} (f : (subalgebraInProof_5 → F) → E → F) (y : subalgebraInProof_5 ⊕ E → F) : (graphIndicator f y).2 = 0 := by
+  unfold graphIndicator; split_ifs <;> rfl
 lemma monoIdentity_11 {subalgebraInProof_5 E : Type} (i : ℕ) (f : (subalgebraInProof_5 → F) → E → F) (c : subalgebraInProof_5 → F) (a : E → F) :
-    mono i (evalDistinctEqComapSubmodule f (Sum.elim c a)) = adjoinEqTop (a = f c) :=
+    mono i (graphIndicator f (Sum.elim c a)) = adjoinEqTop (a = f c) :=
   (monoIdentity_4 ..).trans (by rw [monoEqSubmodule_2]; exact mul_one _)
 
 variable [V : Val] {ι subalgebraInProof_5 E Bl J : Type} {s i : ℕ}
 
-lemma submoduleGtElim [Nonempty ι] [Fintype Bl] [Fintype E] {f : (subalgebraInProof_5 → F) → E → F} (hf : SubmoduleMonoCondition V i (evalDistinctEqComapSubmodule f))
+lemma submoduleGtElim [Nonempty ι] [Fintype Bl] [Fintype E] {f : (subalgebraInProof_5 → F) → E → F} (hf : SubmoduleMonoCondition V i (graphIndicator f))
     {cd : (ι → F) → Bl → subalgebraInProof_5 → F} (hc : ∀ b k, CompCondition (cd · b k)) {Φ : (ι ⊕ Bl × E → F) → submoduleInProof_3} (h : submoduleInProof_14 s Φ) :
     submoduleInProof_14 (card (Bl × E) + (card Bl + s)) fun x => Φ (Sum.elim x fun p => f (cd x p.1) p.2) := by
   have h1 := submoduleGtProd fun b : Bl => hf (ι ⊕ Bl × E)

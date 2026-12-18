@@ -139,7 +139,7 @@ theorem hcmImpl {η : FlipCondition n (expAevalIdentity p)} {f : ℕ} (s : (minp
       (Algebra.commutes _ _).symm
   | add x y _ _ a b => rw [matrixEqSubringMonomial, map_add]; exact a.add_right b
   | mul x y _ _ a b => exact matrixIdentity_17 x y ▸ a.mul_right b
-theorem selRed (logLeFinrank : SubgroupTopCondition_2 fun e c => addSubgroupLam e c) (red : SubmoduleIsHomogeneousCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) (aut : SpecialPointFrobenius.DetMatrixCondition_2) : SubringRelativeInequalityAtCondition_2 := fun r₀ c₁ tendstoGtAtTop _ D C g₀ selImpl => by
+theorem selRed (logLeFinrank : SubgroupTopCondition_2 fun e c => addSubgroupLam e c) (red : SubmoduleIsHomogeneousCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) (aut : SpecialPointFrobenius.DetMatrixCondition_2) : FrobeniusGeneratorBound := fun r₀ c₁ tendstoGtAtTop _ D C g₀ selImpl => by
   obtain ⟨c2, -, red⟩ := red D C g₀ selImpl
   obtain ⟨c3Impl, -, withLpEqStar⟩ := withLpEqStar D C g₀ selImpl
   obtain ⟨ofNatCond, -, logLeFinrank⟩ := logLeFinrank D C g₀ selImpl
@@ -243,8 +243,8 @@ theorem selRed (logLeFinrank : SubgroupTopCondition_2 fun e c => addSubgroupLam 
   exact finrankEqSubmodule (by omega)
 variable (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (s3Impl : SiegelModularVarieties.NumberFieldIndepConditionCondition) (cardGt : SiegelModularVarieties.NumberFieldFinrankCondition_7) (grp : AddSubgroupMatrixCondition) (red : SubmoduleIsHomogeneousCondition) (rat : MvPolynomialAnalyticOnNhdCondition) (elimBound : SubringCountableCondition) (logPos_2 : SubringCardCondition) (withLpEqStar : SubsemiringDepCoprimeCondition)
 include fractionRingAlgebraMap l2Impl s3Impl cardGt grp red rat elimBound logPos_2 withLpEqStar
-theorem selGrpGrp (evalEqSum : CoreConditionSpanInsertCondition) (vIdentity_7 : CharZeroCastCondition) : SubringRelativeInequalityAtCondition :=
-  selGrp_7 (logLeFinrank grp red rat logPos_2 (selGrp_2 grp red rat elimBound) (genusImpl fractionRingAlgebraMap l2Impl s3Impl cardGt)) grp red withLpEqStar evalEqSum (vIdentityToLin vIdentity_7)
-theorem selRedGrp (aut : SpecialPointFrobenius.DetMatrixCondition_2) : SubringRelativeInequalityAtCondition_2 := selRed (logLeFinrank grp red rat logPos_2 (selGrp_2 grp red rat elimBound) (genusImpl fractionRingAlgebraMap l2Impl s3Impl cardGt)) red withLpEqStar aut
+theorem selGrpGrp (evalEqSum : CoreConditionSpanInsertCondition) (vIdentity_7 : CharZeroCastCondition) : TorusCentralizerCountBound :=
+  selGrp_7 (logLeFinrank grp red rat logPos_2 (selGrp_2 grp red rat elimBound) (exists_finite_representatives fractionRingAlgebraMap l2Impl s3Impl cardGt)) grp red withLpEqStar evalEqSum (vIdentityToLin vIdentity_7)
+theorem selRedGrp (aut : SpecialPointFrobenius.DetMatrixCondition_2) : FrobeniusGeneratorBound := selRed (logLeFinrank grp red rat logPos_2 (selGrp_2 grp red rat elimBound) (exists_finite_representatives fractionRingAlgebraMap l2Impl s3Impl cardGt)) red withLpEqStar aut
 
 end PureShimura.PadicFrobenius.hMap_11

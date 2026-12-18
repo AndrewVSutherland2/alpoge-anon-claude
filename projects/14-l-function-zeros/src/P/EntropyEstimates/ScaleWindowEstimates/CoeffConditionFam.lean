@@ -37,19 +37,19 @@ theorem stepConditionLeMul {w : ZeroFreeHalfPlane.PairMemDomUpperData} {R δ : �
 
 theorem logLeCoeffCondition {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Γ Φ : Type} [Fintype Γ] {m : ℕ} (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (m + 1) → ℤ)
     (c : ℝ≥0) {σ δ : ℝ} (hσ : 1 ≤ σ) (hδ : 0 < δ) (hδ₁ : δ ≤ 1)
-    (hH : ∀ X : MixedSampleSpace → Γ, IsUniformLocal X → ∀ i < m, H (fun o => artinLSeriesFilter_3 v i (T (X o))) ≤ σ ^ 2) :
+    (hH : ∀ X : MixedSampleSpace → Γ, IsUniformLocal X → ∀ i < m, H (fun o => truncatedShift v i (T (X o))) ≤ σ ^ 2) :
     FamilyOperations.CoeffCondition_3 (FamImpl.smul c (famInProof (w := w) m v T)) (c * (m * (20 * σ * (1 + Real.log (σ / δ))))) (c * (m * δ)) := by
   intro X hX
-  have hl : ∀ x ∈ ((Finset.range m).toList.map fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o))),
+  have hl : ∀ x ∈ ((Finset.range m).toList.map fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))),
       ∃ u : w.A.M.F, StepCondition u (20 * σ * (1 + Real.log (σ / δ))) ∧ dist u x ≤ δ := by
     intro x hx
     obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hx
     have hi' : i < m := by simpa using hi
-    obtain ⟨y, hy, distInProof_13, -⟩ := isRatLePrimes w.bGt (Z := fun o => artinLSeriesFilter_3 v i (T (X o)))
-      (Loc.comp hX.1 (fun x => artinLSeriesFilter_3 v i (T x))) hσ hδ hδ₁ (hH X hX i hi')
+    obtain ⟨y, hy, distInProof_13, -⟩ := isRatLePrimes w.bGt (Z := fun o => truncatedShift v i (T (X o)))
+      (Loc.comp hX.1 (fun x => truncatedShift v i (T x))) hσ hδ hδ₁ (hH X hX i hi')
     exact ⟨y, hy.range, distInProof_13⟩
   obtain ⟨u, hu, hd⟩ := stepConditionLeMul _ hl
-  have hlen : (((Finset.range m).toList.map fun i => entropyFiltration w.A.toGaussianGeometry fun o => artinLSeriesFilter_3 v i (T (X o))).length : ℝ) = m := by
+  have hlen : (((Finset.range m).toList.map fun i => entropyFiltration w.A.toGaussianGeometry fun o => truncatedShift v i (T (X o))).length : ℝ) = m := by
     simp
   rw [hlen] at hu hd
   refine ⟨c • u, ?_, ?_⟩

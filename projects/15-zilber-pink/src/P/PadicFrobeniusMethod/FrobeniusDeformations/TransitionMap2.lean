@@ -56,7 +56,7 @@ theorem frameInProof_63 (natIdealIdentity : redFrame (rfl : MvPolynomialTopCondi
   have wf := succMulMemMap b wf.2.2 N
   exact ⟨_, hSubtypeIdentity_4, kerRange B₀ _, mul_mem wf.1 (dualNumberModel hSubtypeIdentity_4), a', _, ⟨ha', ⟨W'.elim fun _ h => evalEqZero_7 h.1, m'.1⟩, Q, eq_refl, m', W'⟩, φ, G₁, natDegreeEqQ, fb,
     subtypeIdentity_4 wf.2.2 (constantCoeffIdentity_8 r _ N ▸ cm)⟩
-theorem relativeInequalityAt_18 (h : 𝔞.LinksAtLevel M P Q) {k} (m : k ∈ existsSingle D p (3 * M ^ 2)) : 𝔞.LinksAtLevel M P (Q.existsDetNatAbs k) :=
+theorem linksAtLevel_mul_right (h : 𝔞.LinksAtLevel M P Q) {k} (m : k ∈ existsSingle D p (3 * M ^ 2)) : 𝔞.LinksAtLevel M P (Q.existsDetNatAbs k) :=
   let ⟨_, _, a, a', x, x', s, t, w⟩ := h; ⟨_, _, a, a', x, x', s, mulAssocFinrankIdentity t k, κ.haDvdMulRight_2 w m⟩
 variable (exs : redFrame (rfl : MvPolynomialTopCondition_34 = ExponentiationCondition (naturalInProof_36 := _) (Sₜ := _) _) e) (f : frameInProof P 𝔞.h 𝔞.b) (m : P.a ∈ existsSingle D p 3) (c : M.Coprime p)
 include exs f m c
@@ -77,7 +77,7 @@ theorem transitionMapImpl (c' : d.Coprime p) (h : 𝔞.LinksAtLevel (M * d) P Q)
   obtain ⟨a', ha', x', η', g', _, w', -, s'⟩ := subringEqOver (L := 3 * (M * d) ^ 2) hb' (by ring) cp c' k' ((subringElim h).1.elim fun _ h => h.1) o'
   obtain ⟨x, x', -, -, t⟩ := κ.xIdentity_22 exs (c.mul_left c') f h m m' ha ha' w w'
   exact ⟨_, _, b, b', _, _, eq_refl, eq_refl, κ.haDvdMulRight t hb hb' c' (mul_pow M d 2).symm.dvd k k' s s' n n' u v⟩
-theorem relativeInequalityAt_26 {M₀} (l : M₀ ∣ M) (h : 𝔞.LinksAtLevel M P Q) : 𝔞.LinksAtLevel M₀ P Q := by
+theorem linksAtLevel_of_dvd {M₀} (l : M₀ ∣ M) (h : 𝔞.LinksAtLevel M P Q) : 𝔞.LinksAtLevel M₀ P Q := by
   obtain ⟨d, rfl⟩ := l
   have k : DenEqvCondition D D d 1 := mulOneMatrix (powIdentity_29 c.coprime_mul_left)
   exact κ.transitionMapImpl (θ := 1) exs f m c.coprime_mul_right m' c.coprime_mul_left h k k m m' matrixIdentity_378 matrixIdentity_378
@@ -100,7 +100,7 @@ theorem matrixInProof_612 (h : 𝔞.LinksAtLevel M P Q) (n : Q'.a ∈ existsSing
   rw [existsSingleIff κ.submoduleSubgroup (mulMemExistsSingle (matrixMemExistsSingle_2 u) m') n, right_inv_eq_right_inv (mulEqOne_2 (subMembershipAddIff u)) this, ← w, Pt.existsDetNatAbs, ← mul_assoc, mulEqOne_5 κ.submoduleSubgroup n.1, one_mul]
   exact kMemExistsSingle_2 mk ((dvd_pow_self M two_ne_zero).mul_left 3)
 omit c
-theorem relativeInequalityAt_7 (h : 𝔞.LinksAtLevel 1 P Q) (n : Q'.a ∈ existsSingle D p 3) (h' : 𝔞.LinksAtLevel 1 P Q') : ∃ k ∈ existsSingle D p 3, Eq Q (Q'.existsDetNatAbs k) := by
+theorem exists_eq_mul_right_of_linksAtLevel (h : 𝔞.LinksAtLevel 1 P Q) (n : Q'.a ∈ existsSingle D p 3) (h' : 𝔞.LinksAtLevel 1 P Q') : ∃ k ∈ existsSingle D p 3, Eq Q (Q'.existsDetNatAbs k) := by
   have c := Nat.coprime_one_left p
   obtain ⟨a, a', x, x', s⟩ := κ.existsCoverPowLeft exs f m c m' h
   obtain ⟨_, o⟩ := (subringInProof_134 s).1
@@ -114,14 +114,14 @@ theorem existsExistsSingleCoprime : ∃ Q : Pt e, Q.a ∈ existsSingle D p 3 ∧
   obtain ⟨Q, m', h⟩ := κ.existsLinksAtLevel_3 exs f m (Nat.coprime_one_left p)
   have : ∀ M : ℕ, M.Coprime p → ∃ u ∈ existsSingle D p 3, 𝔞.LinksAtLevel M P ⟨Q.y, u, Q.E⟩ := fun M c => by
     obtain ⟨Q', n, h'⟩ := κ.existsLinksAtLevel_3 exs f m c
-    obtain ⟨k, mk, t⟩ := κ.relativeInequalityAt_7 exs f m n (κ.relativeInequalityAt_26 exs f m c n (one_dvd M) h') m' h
-    exact ⟨_, mulMemExistsSingle m' mk, relativeInequalityAt_12 h' eq_refl t⟩
+    obtain ⟨k, mk, t⟩ := κ.exists_eq_mul_right_of_linksAtLevel exs f m n (κ.linksAtLevel_of_dvd exs f m c n (one_dvd M) h') m' h
+    exact ⟨_, mulMemExistsSingle m' mk, linksAtLevel_congr h' eq_refl t⟩
   choose! u mu hu using this
   have g1 : algebraMapIffMul (1 : memPts D.n) = 1 := matrixEqOne_5
   obtain ⟨a, ha⟩ := K.mvPolynomialIffHyperfilter mvPolynomialIsHomogeneous u fun M M' _ c l => by
     have c₀ := c.coprime_dvd_left l
     simpa only [g1, matrixIdentity_22, one_mul] using κ.matrixInProof_612 exs f m c₀ (mu M c₀) (hu M c₀) (mu M' c)
-      (κ.relativeInequalityAt_26 exs f m c (mu M' c) l (hu M' c)) (one_mem _) (by rw [g1, adjoinIff])
+      (κ.linksAtLevel_of_dvd exs f m c (mu M' c) l (hu M' c)) (one_mem _) (by rw [g1, adjoinIff])
   have i := existsSingleMembership κ.submoduleSubgroup m
   have n := mulMemExistsSingle (existsSingleMembership_2 κ.submoduleSubgroup (κ := a * P.a⁻¹) fun M c => by
     obtain ⟨_, _, _, _, -, -, -, -, _, _, _, _, -, -, -, -, _, _, -, ψ⟩ := κ.existsCoverPowLeft exs f m c (mu M c) (hu M c)
@@ -132,7 +132,7 @@ theorem existsExistsSingleCoprime : ∃ Q : Pt e, Q.a ∈ existsSingle D p 3 ∧
   rw [mul_assoc, mulEqOne_5 κ.submoduleSubgroup m.1, mul_one] at n
   refine ⟨⟨Q.y, a, Q.E⟩, n, fun M c => ?_⟩
   have c' := (c3Impl κ.submoduleSubgroup).mul_left (c.pow_left 2)
-  have := κ.relativeInequalityAt_18 (κ.relativeInequalityAt_26 exs f m c' (mu _ c') ((dvd_pow_self M two_ne_zero).mul_left 3) (hu _ c'))
+  have := κ.linksAtLevel_mul_right (κ.linksAtLevel_of_dvd exs f m c' (mu _ c') ((dvd_pow_self M two_ne_zero).mul_left 3) (hu _ c'))
     ((existsSingleIff κ.submoduleSubgroup n (mu _ c')).1 (normIff_2.2 fun q => (normIff_2.1 (ha _ (powIdentity_29 c') c') q).symm))
   rwa [Pt.existsDetNatAbs, ← mul_assoc, mulEqOne_4 κ.submoduleSubgroup (mu _ c').1, one_mul] at this
 omit m
@@ -144,13 +144,13 @@ theorem tow (natIdealIdentity : redFrame (rfl : MvPolynomialTopCondition_11 = Ex
   refine ⟨?_, fun Q Q' s s' => ?_⟩
   · obtain ⟨Q, n, h⟩ := κ.existsExistsSingleCoprime exs f' m
     obtain ⟨a, a', x, x', s⟩ := κ.existsCoverPowLeft exs f' m c n (h 1 c)
-    exact ⟨Q, f, κ.frameInProof_63 natIdealIdentity leRflUnit morSubalgebraEndGt subringInProof_24 f' (a := a) (a' := a') s, fun M c => relativeInequalityAt_12 (h M c) (mulIdentityAdjoinIff t) eq_refl⟩
+    exact ⟨Q, f, κ.frameInProof_63 natIdealIdentity leRflUnit morSubalgebraEndGt subringInProof_24 f' (a := a) (a' := a') s, fun M c => linksAtLevel_congr (h M c) (mulIdentityAdjoinIff t) eq_refl⟩
   obtain ⟨T, u, n⟩ := existsSingleMembership_3 s.2.1
   obtain ⟨T', u', n'⟩ := existsSingleMembership_3 s'.2.1
-  obtain ⟨k, mk, v⟩ := κ.relativeInequalityAt_7 exs f' m n (relativeInequalityAt_12 (s.2.2 1 c) t u) n' (relativeInequalityAt_12 (s'.2.2 1 c) t u')
+  obtain ⟨k, mk, v⟩ := κ.exists_eq_mul_right_of_linksAtLevel exs f' m n (linksAtLevel_congr (s.2.2 1 c) t u) n' (linksAtLevel_congr (s'.2.2 1 c) t u')
   obtain ⟨γ, g, y, -, w⟩ := coprimeOneLeftCoprimeMatrix κ.submoduleSubgroup v n (mulMemExistsSingle n' mk)
-  exact mulLeftMulIdentity u (mulLeftMulIdentity (coprimeOneLeftEqRefl (Q := T') g ⟨y, (aEqB_6 mvPolynomialIsHomogeneous κ.submoduleSubgroup fun M l => κ.matrixInProof_612 exs f' m l.2.2 n (relativeInequalityAt_12 (s.2.2 M l.2.2) t u) n'
-    (relativeInequalityAt_12 (s'.2.2 M l.2.2) t u') g y).symm, w⟩) (mulIdentityAdjoinIff u'))
+  exact mulLeftMulIdentity u (mulLeftMulIdentity (coprimeOneLeftEqRefl (Q := T') g ⟨y, (aEqB_6 mvPolynomialIsHomogeneous κ.submoduleSubgroup fun M l => κ.matrixInProof_612 exs f' m l.2.2 n (linksAtLevel_congr (s.2.2 M l.2.2) t u) n'
+    (linksAtLevel_congr (s'.2.2 M l.2.2) t u') g y).symm, w⟩) (mulIdentityAdjoinIff u'))
 omit f
 theorem mvPolynomialInProof_545 (red : redFrame (rfl : MvPolynomialTopCondition_5 = ExponentiationCondition (naturalInProof_36 := _) (Sₜ := _) _) e) (natIdealIdentity : redFrame (rfl : MvPolynomialTopCondition_11 = ExponentiationCondition (naturalInProof_36 := _) (Sₜ := _) _) e) (gi : e.subfieldOneMem ⊆ subgroupZMod D p)
     (existsNumberFieldFinrank : ∀ a ∈ subgroupZMod D p, ∃ d α, Nat.Coprime d p ∧ DenEqvCondition D D d α ∧ (matrixInProof_10 p α)⁻¹ * a ∈ existsSingle D p 3) (s : 𝔞.mvPolynomialInProof_2 P Q) {θ} (u : θ ∈ e.subfieldOneMem) :
@@ -164,7 +164,7 @@ theorem mvPolynomialInProof_545 (red : redFrame (rfl : MvPolynomialTopCondition_
   have c₃ := c₁.mul_left c₂
   have l := mulOneInProof_3 (addIff k) k'.1
   have l' := mul_comm d' d ▸ mulOneInProof_3 (addIff k') k.1
-  exact relativeInequalityAt_12 (κ.transitionMapImpl (P' := valuationStrictBound _ (P'.existsDetNatAbs θ)) (Q' := valuationStrictBound _ (Q'.existsDetNatAbs θ)) exs (depIdentity_6 t s.1) m c m' c₃ (relativeInequalityAt_12 (s.2.2 _ (c.mul_left c₃)) t t')
+  exact linksAtLevel_congr (κ.transitionMapImpl (P' := valuationStrictBound _ (P'.existsDetNatAbs θ)) (Q' := valuationStrictBound _ (Q'.existsDetNatAbs θ)) exs (depIdentity_6 t s.1) m c m' c₃ (linksAtLevel_congr (s.2.2 _ (c.mul_left c₃)) t t')
     l l' n n' ⟨rfl, (mul_assoc _ _ _).symm, mulIdentity_403 l⟩ ⟨rfl, (mul_assoc _ _ _).symm, mulIdentity_403 l'⟩)
     (mulIdentityAdjoinIff (mulLeftMulIdentity (mulAssocFinrankIdentity t θ) (valueEqZero_74 l c₃))) (mulIdentityAdjoinIff (mulLeftMulIdentity (mulAssocFinrankIdentity t' θ) (valueEqZero_74 l' c₃)))⟩
 end RedFrameMvPolynomialTopExsData

@@ -99,7 +99,7 @@ private theorem powIdentity_1071 {S T : ℝ} (hS : 0 < S) (hT : 0 < T) : √(8 *
   have : 8 * S * (1 / (8 * S * T ^ 4)) = (1 / T ^ 2) ^ 2 := by field_simp
   rw [this, Real.sqrt_sq (by positivity)]
 
-private theorem artinLSeriesEq_13 {K : Type} [Field K] (W : GaussianGeometry K) (g : mixedRenamingGroup) (a b : W.M.F) :
+private theorem box_smul_smul {K : Type} [Field K] (W : GaussianGeometry K) (g : mixedRenamingGroup) (a b : W.M.F) :
     g • a ⊞₂ g • b = g • (a ⊞₂ b) := by
   simp only [GaussianGeometry.arithmeticActionLeftMulMatrix, GaussianGeometry.subgroupEquivNatAbsEq_2]
 
@@ -295,7 +295,7 @@ theorem isUnitIdentity_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
   have factorialBoundTransEq : ξ.Y (fun o => zMod_2 (moveVar g A₀ o) (moveVar g X₀ o)) = g • ξ.Y (fun o => zMod_2 (A₀ o) (X₀ o)) :=
     (ξ.eqv g _ hA').symm
   rw [mvPolynomialInProof_12, em, eyImpl, eA, factorialBoundTransEq]
-  simp only [resIdentity_7, artinLSeriesEq_13, _root_.dist_smul]
+  simp only [resIdentity_7, box_smul_smul, _root_.dist_smul]
   exact ⟨hb _ h2, hb _ h3⟩
 
 end ArtinLSeries.SetoidSizeCarrier

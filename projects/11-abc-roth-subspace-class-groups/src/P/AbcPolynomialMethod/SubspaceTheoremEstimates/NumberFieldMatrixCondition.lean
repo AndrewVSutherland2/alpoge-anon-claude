@@ -12,7 +12,7 @@ def mvPolynomialInProof_40 (N q d t : ℕ) (R : Type) [CommRing R] (B : Fin q �
     → Fin q)
     (M M₀ : ℤ) (jjImpl : ℕ) (j₁ j₂ : Fin N) : InrCarrierCarrier_2 N q d (kappa5 N t) → MvPolynomial (InrCarrierCarrier N q d (kappa5
         N t)) R :=
-  mvPolynomialInProof_65 R B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa13 N q d t) (arithmeticRoth_7 N q t) (kappa15 N q t)
+  mvPolynomialInProof_65 R B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa13 N q d t) (indexExponent N q t) (kappa15 N q t)
 
 def submoduleSubfield_14 (p : ℕ) [Fact p.Prime] (N q d r₁ : ℕ) {R : Type} [CommRing R]
     (σ : Fin d → (R →+* WittVector p (ResidueGeometry.PrimeFieldClosure p))) (m k : ℕ)
@@ -37,7 +37,7 @@ def PrimeWittVectorCondition_12 : Prop :=
             (∏ i, X (InrCarrierCarrier.maxLeRange, i) ^ kappa12 N q d t * X (InrCarrierCarrier.g, i) ^ kappa16 N q d t * X (InrCarrierCarrier.comapIdentity, i) ^ ex
                 i) ∈
       submoduleSubfield_14 p N q d (kappa5 N t) σ (kappa10 N q t + 1) (kappa22 N q d t u)
-        (mvPolynomialInProof_40 N q d t R B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂) (inlInr_10 N q d t c h') (arithmeticRoth_5 N q d t u h') (arithmeticRoth_6 N q d
+        (mvPolynomialInProof_40 N q d t R B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂) (inlInr_10 N q d t c h') (weightedDegreeBounds N q d t u h') (monomialExponents N q d
             t u) (d + 1)
 
 section Field
@@ -61,8 +61,8 @@ structure MatrixRelEvalNormData (N q d t u : ℕ) (B : Fin q → Matrix (Fin N) 
   valuationNeZeroIffLe : jjImpl ≤ d
   valueNeZero_11 : j₁ ≠ j₂
   mvPolynomialIffValuation : ∀ j ≤ d, Arithmetic.intLogHeight (Algebra.norm ℤ (z (comapIdentity_9 j))) ≤ (kappa22 N q d t u :
-          ℝ) * J ∧ 0 ≤ arithmeticRoth_5 N q d t u h' j ∧
-    arithmeticRoth_5 N q d t u h' j + 1 / (kappa22 N q d t u : ℝ) ≤ arithmeticRoth_6 N q d t u j * (Arithmetic.intLogHeight (Algebra.norm ℤ
+          ℝ) * J ∧ 0 ≤ weightedDegreeBounds N q d t u h' j ∧
+    weightedDegreeBounds N q d t u h' j + 1 / (kappa22 N q d t u : ℝ) ≤ monomialExponents N q d t u j * (Arithmetic.intLogHeight (Algebra.norm ℤ
         (z (comapIdentity_9 j))) / J)
   ne : normComapIdentity z B M M₀ ≠ 0
   small : Arithmetic.intLogHeight (normComapIdentity z B M M₀) ≤ (kappa22 N q d t u : ℝ) * J
@@ -76,12 +76,12 @@ def NumberFieldFinrankCondition_46 (cF : ℕ → ℕ → ℕ → ℕ → ℕ →
     (y : Fin (N - 1) → Fin N → 𝓞 F), LinearIndependent F (fun b i => ((y b i : 𝓞 F) : F)) →
   ∀ (c : InfinitePlace F → Fin N → ℝ) (a : FinitePlace F → Fin N → ℕ) (J : ℝ),
     (∀ w i, c w i ≤ 1) → (∀ w i, -(2 * (d : ℝ) * N) ≤ c w i) →
-    (∀ f i, ∃ b, arithmeticRoth_3 B f i (fun j => ((y b j : 𝓞 F) : F)) ≠ 0) →
+    (∀ f i, ∃ b, matrixFormValue B f i (fun j => ((y b j : 𝓞 F) : F)) ≠ 0) →
     (∀ v ∈ T, 2 ≤ ∑ i, a v i) →
     (∀ v ∈ T, Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) ≤ ((d : ℝ) + 1) * J) →
     logIdeal_7 T a ≤ 6 * (d : ℝ) * N * J →
-    (∀ w i b, w (arithmeticRoth_3 B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F)) ≤ Real.exp (c w i * J)) →
-    (∀ v ∈ T, ∀ i b, v (arithmeticRoth_3 B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
+    (∀ w i b, w (matrixFormValue B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F)) ≤ Real.exp (c w i * J)) →
+    (∀ v ∈ T, ∀ i b, v (matrixFormValue B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a v i)⁻¹) →
     (∑ w : InfinitePlace F, ∑ i : Fin N, (w.mult : ℝ) * c w i) * J - logIdeal_3 T a ≤
       -((d : ℝ) * J / ((t : ℝ) + 1)) →
@@ -96,7 +96,7 @@ def CardCondition_23 : Prop :=
   ∀ (N q d t u : ℕ), 2 ≤ N → 1 ≤ d →
     Fintype.card (InrCarrierCarrier N q d (kappa5 N t)) ≤ kappa22 N q d t u ∧ Fintype.card (InrCarrierCarrier_2 N q d (kappa5 N
         t)) ≤ kappa22 N q d t u ∧
-    d + 1 ≤ kappa22 N q d t u ∧ kappa10 N q t + 1 ≤ kappa22 N q d t u ∧ (∀ j ≤ d, arithmeticRoth_6 N q d t u j ≤ kappa22 N q d
+    d + 1 ≤ kappa22 N q d t u ∧ kappa10 N q t + 1 ≤ kappa22 N q d t u ∧ (∀ j ≤ d, monomialExponents N q d t u j ≤ kappa22 N q d
         t u) ∧
     ∀ (R : Type) [CommRing R] (B : Fin q → Matrix (Fin N) (Fin N) R) (finiteIndexInProof_15 : Fin d → Fin q) (M M₀ :
         ℤ) (jjImpl : ℕ)

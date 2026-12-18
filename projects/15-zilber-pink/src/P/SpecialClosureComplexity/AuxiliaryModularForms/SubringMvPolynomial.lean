@@ -205,7 +205,7 @@ theorem existsInjective (a2 : SiegelModularVarieties.F.SubfieldCountableConditio
     ⟨(L.zModIdentity _ (lv j)).1, expSym_4 (dvd_mul_left _ _) ((L.zModIdentity _ (lv j)).2 _ (lv _) (mul_dvd_mul_left _ (pow_dvd_pow l j.le_succ)))⟩
   obtain ⟨W, rangeIdentity_4⟩ := existsExpCondition (l := l) fun j => (padicIntDistinct j).2
   have valueEqZero_52 := (adjugateMatrix_6 padicIntDistinct rangeIdentity_4).1
-  obtain ⟨subtypeRange, hZeroX, artinLSeriesCutOutInWeight_3⟩ := mulEqLie valueEqZero_52
+  obtain ⟨subtypeRange, hZeroX, argumentInProof_172⟩ := mulEqLie valueEqZero_52
   obtain ⟨N, -, sumSubDistribSubEqAddNegGt⟩ := L.reg.2
   obtain ⟨k₃, i3Impl, -⟩ := (iso D cr).choose_spec x δ₀ N L.reg.1 sumSubDistribSubEqAddNegGt L.tor.1.1 (aevalIffIff_3 dimInProof_3 L.tor.1 addBound_2 L.tor.2.2)
   have := i1Impl.2.1
@@ -237,7 +237,7 @@ theorem existsInjective (a2 : SiegelModularVarieties.F.SubfieldCountableConditio
       rw [mul_pow, ← pow_mul, mul_comm j]; exact (L.step _ (lv _)).2⟩, rangeIdentity_4.congr fun _ => (mvPolynomialCast _).symm⟩, le _ inferInstance,
     fun z => ?_, h1, h2, h3, fun σ => let ⟨s, Z, _, a, b, c, _⟩ := h4 σ; ⟨s, Z, a, b ▸ c⟩, valuationBound⟩
   · have := yMemSubmodule_4 (U := 𝔱) (y := W⁻¹ *ᵥ a) fun t u => by
-      rw [← one_mulVec (subIffIdeal _ t), ← hZeroX, ← mulVec_mulVec, ← MvPolynomialIsHomogeneousCondition.colIdentity artinLSeriesCutOutInWeight_3.2, mulVecDotProductEq, show _ *ᵥ W *ᵥ subIffIdeal _ t = 0 from valueEqZero_136 la (fx t u),
+      rw [← one_mulVec (subIffIdeal _ t), ← hZeroX, ← mulVec_mulVec, ← MvPolynomialIsHomogeneousCondition.colIdentity argumentInProof_172.2, mulVecDotProductEq, show _ *ᵥ W *ᵥ subIffIdeal _ t = 0 from valueEqZero_136 la (fx t u),
         neg_zero, mulVec_zero]
     rw [← one_mulVec a, ← subtypeRange, ← mulVec_mulVec]
     rw [addBound_2] at this

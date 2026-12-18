@@ -91,7 +91,7 @@ theorem valuationBound_5 (k : subringInProof_10 submoduleSubmonoidEnd) (aut : Ch
   exact gIdentity_2 (IsUnit.of_mul_eq_one_right _ o).isRegular s ▸ mul_mem m₂ m₀
 def Ni (e : padicAlgCl D 𝒞 p) : Prop := ∀ d (α : FlipCondition D.n ℚ) y (E : subringInProof_4 e), DenEqvCondition D D d α → matrixInProof_10 p α ∈ existsSingle D p 3 → matrixInProof_3.Frame e.s y E →
   ∃ g : FlipCondition e.s.N ℂ, g ∈ ChevalleyGroups.G e.H ⊤ (⊤ : Subring ℂ) ∧ E * idealEqFinrank α = g * E
-theorem constantCoeffIdentity_8 (r : subringPadicAlgCl e.toLoc) (G : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)) (N : ℕ) :
+theorem constantCoeffIdentity_8 (r : subringPadicAlgCl e.toLoc) (G : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)) (N : ℕ) :
     (G.map (r.φ₁ ^ N : _ →+* _)).map constantCoeff = (G.map constantCoeff).map (e.toRingHomSubtype ^ N : _ →+* _) := by
   induction N with
   | zero => rfl
@@ -121,7 +121,7 @@ variable (leRflUnit : IsLocalRingSubalgebraCondition e)
 include leRflUnit
 theorem submonoidInProof_13 (u : 𝔞.b ∈ ChevalleyGroups.G e.H ⊤ ⊤) : submonoidInProof_4 e N 𝔞.Γ ∧ submonoidInProof_4 e 1 𝔞.G := by
   obtain ⟨_, _, γ, w, w', t, -, ⟨g₀, α, α', β, β', rfl, h, -, -, s, -, s'⟩, -⟩ := 𝔞.ok
-  have n : ∀ k : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W), DerivationSubmoduleDiagonalCondition e.H ⊤ k ∧ k.map constantCoeff = 1 → submonoidInProof_4 e 0 k := fun k h => submonoidInProof_20 (κ.mapDomainEqDegree C) (leRflUnit _ C k h.1
+  have n : ∀ k : FlipCondition e.s.N (FinMvPowerSeries 1 e.W), DerivationSubmoduleDiagonalCondition e.H ⊤ k ∧ k.map constantCoeff = 1 → submonoidInProof_4 e 0 k := fun k h => submonoidInProof_20 (κ.mapDomainEqDegree C) (leRflUnit _ C k h.1
     fun i j z => not_isUnit_zero (congrFun₂ (show (k - 1).map constantCoeff = 0 from (constantCoeff.mapMatrix.map_sub k 1).trans
       (sub_eq_zero.2 (h.2.trans (map_one _).symm))) i j ▸ z.map constantCoeff : IsUnit ((0 : FlipCondition e.s.N e.W) i j)))
   have b := h β (by simp)

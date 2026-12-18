@@ -14,7 +14,7 @@ variable {M N : SubmoduleSystem.{0} ℚ} {ι ι' κ μ : Type} [Fintype ι] [Fin
 
 theorem mulIdentity_217 (p : Matrix κ μ ℚ) (q : Matrix μ ι ℚ) (U : ι → M.Sub Unit) :
     (detNeZero_2 q U).map p = detNeZero_2 (p * q) U := by
-  rw [detNeZero_2, apply_sup_eq_sup_comp _ (subDirectSumSubmodules p) (subEqBot_2 p)]
+  rw [detNeZero_2, apply_sup_eq_sup_comp _ (map_sup p) (subEqBot_2 p)]
   refine Finset.sup_congr rfl fun i _ => ?_
   rw [Function.comp_apply, Sub.columnImageIdentity_3]
   congr 1

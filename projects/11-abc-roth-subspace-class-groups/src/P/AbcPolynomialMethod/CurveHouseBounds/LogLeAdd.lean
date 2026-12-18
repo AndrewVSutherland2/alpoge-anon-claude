@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.CurveHouseBounds.Subring
 import P.AbcPolynomialMethod.CurveHouseBounds.SupportHouse
 import P.AbcPolynomialMethod.PowerBasisCoordinates.ProdEqNorm
-import P.AbcPolynomialMethod.NumberFieldAbcTriples.AbcStatementBound
+import P.AbcPolynomialMethod.NumberFieldAbcTriples.HeightUnderQuadraticMap
 import P.AbcPolynomialMethod.NumberFieldAbcTriples.FinrankEqNormFinrank
 import P.AbcPolynomialMethod.NumberFieldAbcTriples.PowLeMul
 

@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.CoefficientNets.FamMatrix
 public import P.GaloisReductionEstimates.UniformModularVariables.HXDist
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 
 @[expose] public section
 
@@ -147,13 +147,13 @@ theorem powBoundInProof_589 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C →
         rw [e]
         exact mul_le_mul_of_nonneg_right (by linarith) (by       positivity)
       linarith
-  have hz : ∀ i : Fin 3, FamilyOperations.distLeAdd (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N)))
+  have hz : ∀ i : Fin 3, FamilyOperations.distLeAdd (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N)))
       (Θ ^ C) (8 * m) 0 := by
     intro i
-    have h := FamilyOperations.smulInProof (padicIntDistinct (artinLSeriesFilter_2 i))
-      (NcardUnivNcardImageLeTheory_2.hXDist_3 (w := w) (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N) hcard)
+    have h := FamilyOperations.smulInProof (padicIntDistinct (threePoints i))
+      (NcardUnivNcardImageLeTheory_2.hXDist_3 (w := w) (threePoints i) (matrixInProof_47 𝓔 N) hcard)
     refine FamilyOperations.hXValueNonneg h ?_ (by simp)
-    have := mul_le_mul_of_nonneg_right (rpowNonnegLe (artinLSeriesFilter_2 i)) (by positivity : (0 : ℝ) ≤ 2 * m)
+    have := mul_le_mul_of_nonneg_right (rpowNonnegLe (threePoints i)) (by positivity : (0 : ℝ) ≤ 2 * m)
     linarith
   have hExpPosIdentity := g.hValuePos
   have hValueNeZero_16 : (0 : ℝ) < ϖ := by

@@ -333,7 +333,7 @@ private lemma summableExp_5 {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl 
   exact Summable.of_norm_bounded
     ((prodGt_28 (fun k => by positivity) summableGtPow_7).mul_left _) hbound
 
-theorem expPosContinuous : MatrixSiegelCondition_158 := by
+theorem expPosContinuous : ThetaPoissonSummation := by
   intro g τ hτ α β
   obtain ⟨c, C, hc, hb⟩ := expPos_25 hτ α β
   have h := expInProof_97 (contDiffExp τ α β).continuous hc hb

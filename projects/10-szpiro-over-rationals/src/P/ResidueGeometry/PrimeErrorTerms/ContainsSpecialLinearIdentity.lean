@@ -48,11 +48,11 @@ theorem containsSpecialLinearIdentity {A : ArithmeticGaussianGeometry} (d : Arak
   have small : 3 * subringMembership t < 1 - 1 / 2 := by
     have : subringMembership t ≤ (20 : ℝ)⁻¹ ^ 2 := pow_le_pow_left₀ (by positivity) (inv_anti₀ (by norm_num) hTBound_5) 2
     linarith
-  obtain ⟨ζ, ζ', logInProof_11, comapSubmodule_3⟩ := primesRes (θ := 1 / 2) le_rfl (by norm_num) (by linarith [hB.hBBound])
+  obtain ⟨ζ, ζ', logInProof_11, argumentInProof_175⟩ := primesRes (θ := 1 / 2) le_rfl (by norm_num) (by linarith [hB.hBBound])
     (by linarith) small (finrankEqSubmodule _ (by unfold maxSubmodule; omega)) (by linarith [hB.powBoundInProof_9]) lifts
   obtain ⟨S, num, sizes, e, -⟩ := PairMemDomUpperData.castNonnegLog (Arithmetic.E.PairMemDomUpperData.filterInProof.leTransLtOfLtOfLe Arithmetic.E.PairMemDomUpperData.filterInProof.leTransOneLePow)
     (PairMemDomUpperData.hzErr PairMemDomUpperData.hzCastNonneg) (PairMemDomUpperData.logPowBound Arithmetic.E.PairMemDomUpperData.partsDep) PairMemDomUpperData.powBoundLog PairMemDomUpperData.ZetaCarrier.logTpos
-    ⟨rootsInProof_2 M n, maxInProof_13 M n, c₀, J, t, hc, hB, ζ, ζ', logInProof_11, comapSubmodule_3⟩ 𝔖 h𝔖 card
+    ⟨rootsInProof_2 M n, maxInProof_13 M n, c₀, J, t, hc, hB, ζ, ζ', logInProof_11, argumentInProof_175⟩ 𝔖 h𝔖 card
   exact ⟨S, num, by rw [e]; exact hB, sizes, e⟩
 
 end Arithmetic.E.LeFloorIffPrimesTheory

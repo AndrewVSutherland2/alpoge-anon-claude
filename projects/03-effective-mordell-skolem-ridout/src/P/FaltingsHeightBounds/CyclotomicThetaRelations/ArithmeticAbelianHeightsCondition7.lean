@@ -1,6 +1,6 @@
 module
 
-public import P.FaltingsHeightBounds.CyclotomicThetaRelations.ArithmeticAbelianHeightsCondition4
+public import P.FaltingsHeightBounds.CyclotomicThetaRelations.ThetaMapNearbyParams
 public import P.FaltingsHeightBounds.CyclotomicThetaRelations.MatrixSymplecticGroupCondition
 
 @[expose] public section
@@ -19,7 +19,7 @@ def ContinuousOnMatrixCondition : Prop :=
   ∀ g M : ℕ, ContinuousOn (fun p : Matrix (Fin g) (Fin g) ℂ × (Fin g → ℂ) × ℂ × ℂ =>
     elimInProof_13 M p.1 p.2.1 p.2.2.1 p.2.2.2) {p | SiegelImpl p.1}
 
-def MatrixSiegelCondition_153 : Prop :=
+def ThetaMapCompactLocalPreimage : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ (τ : Matrix (Fin g) (Fin g) ℂ) (z₀ : Fin g → ℂ), SiegelImpl τ →
       (∃ c, expInProof_2 M τ z₀ c ≠ 0) →
@@ -29,7 +29,7 @@ def MatrixSiegelCondition_153 : Prop :=
             elimInProof_13 M τ' z s r ∈ O →
             ∃ p ∈ K, elimInProof_13 M p.1 p.2.1 p.2.2.1 p.2.2.2 = elimInProof_13 M τ' z s r
 
-def MatrixSiegelCondition_142 : Prop :=
+def ThetaMapFiberNearbyParams : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M →
     ∀ (τ : Matrix (Fin g) (Fin g) ℂ) (z₀ : Fin g → ℂ), SiegelImpl τ →
       (∃ c, expInProof_2 M τ z₀ c ≠ 0) →
@@ -42,10 +42,10 @@ def MatrixSiegelCondition_142 : Prop :=
             ‖s' - 1‖ < ε ∧ ‖r' - 1‖ < ε
 
 def ArithmeticAbelianHeightsCondition_221 : Prop :=
-  ContinuousOnMatrixCondition → MatrixSiegelCondition_153 → MatrixSiegelCondition_142 →
-    MatrixSiegelCondition_64
+  ContinuousOnMatrixCondition → ThetaMapCompactLocalPreimage → ThetaMapFiberNearbyParams →
+    ThetaMapNearbyParams
 
 def ArithmeticAbelianHeightsCondition_428 : Prop :=
-  MatrixSiegelCondition_8 → MatrixSiegelCondition_39 → MatrixSiegelCondition_17 → MatrixSiegelCondition_64
+  MatrixSiegelCondition_8 → ThetaProportionalOfNullsProportional → ThetaFiberIsLatticeCoset → ThetaMapNearbyParams
 
 end Arithmetic.AbelianHeights

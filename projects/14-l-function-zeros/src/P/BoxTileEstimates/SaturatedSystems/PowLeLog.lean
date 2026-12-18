@@ -92,7 +92,7 @@ theorem powLeLog_19 (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondi
     ∀ (J : w.AtTopMeasureCondition sc q' a) (J' : w.AtTopMeasureCondition sc q' fun m μ => a m μ - 1 / 2),
       CondSuccCondition (univCard (1 / 2) J.toNeZeroSubmoduleZModDigitsData.toFamImpl) J'.toNeZeroSubmoduleZModDigitsData.toFamImpl (ResidueFamilyEstimates.oneInProof sc 4) := by
   obtain ⟨cH, hH⟩ := ArtinLSeries.ResidueFamilyEstimates.existsNeZeroLog_7
-  obtain ⟨cG, hG⟩ := ArtinLSeries.MatrixDimDimData.logLeArtinLSeries hdropHyp
+  obtain ⟨cG, hG⟩ := ArtinLSeries.MatrixDimDimData.exists_goodCell hdropHyp
   refine ⟨cG, fun ce _ => ?_⟩
   obtain ⟨cF, hF⟩ := ArtinLSeries.BoxShearEstimates.MeasurableCeilLtSelfPowTheory.existsNeZeroMeasurableCondition hdropHyp ce
   obtain ⟨cc, hcF, hMinLeMinRight, h10Impl⟩ : ∃ cc : ℕ, cF ≤ cc ∧ cG + cH + 1 ≤ cc ∧ 10 ≤ cc :=

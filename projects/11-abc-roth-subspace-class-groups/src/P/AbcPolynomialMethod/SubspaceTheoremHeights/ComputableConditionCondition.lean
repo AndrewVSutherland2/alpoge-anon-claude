@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.SubspaceTheoremHeights.ArithmeticRoth
+import P.AbcPolynomialMethod.SubspaceTheoremHeights.SubspaceTheoremHyperplaneForm
 import P.EffectiveHeightBounds.KappaConstants.Kappa3
 import P.EffectiveHeightBounds.FormHeights.ComputableComputableCondition
 section
@@ -24,18 +24,18 @@ def NumberFieldFinrankCondition_142 (G : ℕ → ℕ → ℕ → ℕ → ℕ →
       (G n R d s u : ℝ) * (logDiscr_5 K h₁ + S₀) ≤ h →
       affineHeight (dimInProof_4 (castLEInProof x k hk.le)) ≤ ((n : ℝ) + R + 1) * h / ((u : ℝ) + 1)
 
-def ArithmeticRothCondition_7 : Prop :=
+def PluckerHeightOfSteps : Prop :=
   ∀ (IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C₃ finitePlace_24 : ℕ → ℕ → ℕ → ℕ), NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition → NumberFieldFinrankCondition_31 C₃ →
     NumberFieldFinrankCondition_38 finitePlace_24 → MatrixMatrixCondition_4 → AbsoluteValueMatrixCondition_4 → AbsoluteValueMaxCondition_2 →
         NumberFieldLinearIndependent → NumberFieldFinrankCondition_142 (kappa37 IsUnitSubmonoidCondition C₃ finitePlace_24)
 
-def arithmeticRoth_21 (n : ℕ) : ℕ := 4 ^ n * n * (n + 1)
+def orthogonalHeightFactor (n : ℕ) : ℕ := 4 ^ n * n * (n + 1)
 
-def ComputableConditionArithmeticRoth : Prop :=
+def SubspaceInequalityOfSteps : Prop :=
   ∀ (G : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (C₃ C₇ Cₛ : ℕ → ℕ → ℕ → ℕ) (naturalInProof_49 : ℕ → ℕ), NumberFieldFinitePlaceCondition_6 →
     NumberFieldFinrankCondition_31 C₃ → NumberFieldFinrankCondition_32 C₇ → NumberFieldSubmoduleCondition_2 → NumberFieldSubmoduleCondition_4 →
         NumberFieldFinrankCondition_47 Cₛ → NumberFieldFinrankCondition_41 naturalInProof_49 →
-    NumberFieldFinrankCondition_142 G → ComputableCondition_11 (kappa38 G C₃ C₇ Cₛ naturalInProof_49) arithmeticRoth_21
+    NumberFieldFinrankCondition_142 G → ComputableCondition_11 (kappa38 G C₃ C₇ Cₛ naturalInProof_49) orthogonalHeightFactor
 
 def NumberFieldSubmoduleCondition_12 : Prop :=
   ∀ (n : ℕ) (K : Type) [Field K] [NumberField K] (T : Submodule K (Fin n → K)),

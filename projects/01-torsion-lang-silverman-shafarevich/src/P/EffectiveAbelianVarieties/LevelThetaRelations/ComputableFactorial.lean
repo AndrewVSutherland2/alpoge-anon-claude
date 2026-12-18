@@ -20,7 +20,7 @@ private theorem aevalEqMvPowerSeries_2 {K L σ ι : Type} [CommRing K] [CommRing
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p c hp => simp only [map_mul, hp, map_X, aeval_X]
 
-theorem addCommMulNeZero : FactorialSiegelCondition := by
+theorem addCommMulNeZero : ThetaConstantConeCutOutByForms := by
   intro g M hL h₄ p
   refine ⟨fun hp => ⟨?_, fun G _ h => h p hp⟩, fun ⟨⟨χ, hχ, h₀⟩, h⟩ => ?_⟩
   · obtain ⟨τ, hτ, c, c₀, rfl⟩ := hp

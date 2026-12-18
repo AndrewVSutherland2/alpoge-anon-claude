@@ -20,7 +20,7 @@ def adjugateUniv (q : EvenCarrierCarrier g M s D) (j : Fin s) (τ : Matrix (Fin 
       (((M : ℂ) ^ t.card * prodCexp (t.val.map x) M τ 0 (q.1 j).1) *
         ((M : ℂ) ^ (Finset.univ \ t).card * prodCexp ((Finset.univ \ t).val.map x) M τ 0 (q.1 j).2))
 
-theorem adjugateMemUniv (hH : MatrixSiegelCondition_96) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
+theorem adjugateMemUniv (hH : ThetaProductDerivativeExpansion) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     (q : EvenCarrierCarrier g M s D) (j : Fin s) :
     evalCexp τ (q.1 j) (∏ i with (q.2 i).1 = j, mvPolynomialInProof_264 τ (q.2 i).2) =
       ∑ x : ArithmeticAbelianHeightsCarrier_6 q j → Fin g, (∏ i, adjugateInProof_4 τ (q.2 i.1).2 (x i)) *
@@ -36,7 +36,7 @@ theorem adjugateMemUniv (hH : MatrixSiegelCondition_96) {τ : Matrix (Fin g) (Fi
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [Finset.prod_mul_distrib, ← map_prod, C_mul', map_smul, smul_eq_mul, ← hL, hmono]
 
-theorem powEqAdjugateUniv (hH : MatrixSiegelCondition_96) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
+theorem powEqAdjugateUniv (hH : ThetaProductDerivativeExpansion) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     (q : EvenCarrierCarrier g M s D) : (M : ℂ) ^ (g * D) * evalCexpMvPolynomial τ q = ∏ j, adjugateUniv q j τ := by
   have hcard : D = ∑ j : Fin s, Fintype.card (ArithmeticAbelianHeightsCarrier_6 q j) := by
     simp only [ArithmeticAbelianHeightsCarrier_6, Fintype.card_subtype]

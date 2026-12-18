@@ -10,10 +10,10 @@ def kappa39 (IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → 
   fun n d t => kappa38 (kappa37 IsUnitSubmonoidCondition C₃ finitePlace_24) C₃ C₇ (fun _ _ _ => 0) naturalInProof_49 n (n + 1) d t
 
 theorem computableCondition_4 {IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} {C₃ finitePlace_24 C₇ Cₛ : ℕ → ℕ → ℕ → ℕ} {naturalInProof_49 : ℕ → ℕ}
-    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : ArithmeticRothCondition_7) (hE : ComputableConditionArithmeticRoth)
+    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : PluckerHeightOfSteps) (hE : SubspaceInequalityOfSteps)
     (h1 : NumberFieldFinitePlaceCondition_7) (h3 : NumberFieldFinrankCondition_30 C₃) (he : NumberFieldFinrankCondition_39 finitePlace_24) (hcb : MatrixMatrixCondition_5) (hdm : AbsoluteValueMatrixCondition_3)
     (hdu : AbsoluteValueMaxCondition) (hw : NumberFieldLinearIndependent_2) (h7 : NumberFieldFinrankCondition_34 C₇) (hrh : NumberFieldSubmoduleCondition_2) (hn : NumberFieldSubmoduleCondition_3)
-    (hs : NumberFieldFinrankCondition_52 Cₛ) (hp : NumberFieldFinrankCondition_42 naturalInProof_49) : ComputableCondition_11 (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49) arithmeticRoth_21 :=
+    (hs : NumberFieldFinrankCondition_52 Cₛ) (hp : NumberFieldFinrankCondition_42 naturalInProof_49) : ComputableCondition_11 (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49) orthogonalHeightFactor :=
   hE _ C₃ C₇ Cₛ naturalInProof_49 h1 h3 h7 hrh hn hs hp (hG IsUnitSubmonoidCondition C₃ finitePlace_24 hH h3 he hcb hdm hdu hw)
 
 theorem computableConditionGtMax_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {B : ℕ → ℕ} (h : ComputableCondition_11 A B)
@@ -34,16 +34,16 @@ theorem computableConditionGtMax_2 {A : ℕ → ℕ → ℕ → ℕ → ℕ} {B 
   · exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right hmAImpl hh1Impl) hA
 
 theorem computableConditionGtMax {IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} {C₃ finitePlace_24 C₇ Cₛ : ℕ → ℕ → ℕ → ℕ} {naturalInProof_49 : ℕ → ℕ}
-    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : ArithmeticRothCondition_7) (hE : ComputableConditionArithmeticRoth)
+    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : PluckerHeightOfSteps) (hE : SubspaceInequalityOfSteps)
     (h1 : NumberFieldFinitePlaceCondition_7) (h3 : NumberFieldFinrankCondition_30 C₃) (he : NumberFieldFinrankCondition_39 finitePlace_24) (hcb : MatrixMatrixCondition_5) (hdm : AbsoluteValueMatrixCondition_3)
     (hdu : AbsoluteValueMaxCondition) (hw : NumberFieldLinearIndependent_2) (h7 : NumberFieldFinrankCondition_34 C₇) (hrh : NumberFieldSubmoduleCondition_2) (hn : NumberFieldSubmoduleCondition_3)
     (hs : NumberFieldFinrankCondition_52 Cₛ) (hp : NumberFieldFinrankCondition_42 naturalInProof_49) (hF : NumberFieldAffineHeightCondition_2) :
-    ComputableCondition_12 fun n R d t => max (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49 n R d t) (arithmeticRoth_21 n) :=
+    ComputableCondition_12 fun n R d t => max (matrixBlockSize IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ Cₛ naturalInProof_49 n R d t) (orthogonalHeightFactor n) :=
   computableConditionGtMax_2
     (computableCondition_4 hH hG hE h1 h3 he hcb hdm hdu hw h7 hrh hn hs hp) hF
 
 theorem computableCondition_2 {IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} {C₃ finitePlace_24 C₇ : ℕ → ℕ → ℕ → ℕ} {naturalInProof_49 : ℕ → ℕ}
-    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : ArithmeticRothCondition_7) (hE : ComputableConditionCondition_2)
+    (hH : NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition) (hG : PluckerHeightOfSteps) (hE : ComputableConditionCondition_2)
     (h1 : NumberFieldFinitePlaceCondition_7) (h3 : NumberFieldFinrankCondition_30 C₃) (he : NumberFieldFinrankCondition_39 finitePlace_24) (hcb : MatrixMatrixCondition_5) (hdm : AbsoluteValueMatrixCondition_3)
     (hdu : AbsoluteValueMaxCondition) (hw : NumberFieldLinearIndependent_2) (h7 : NumberFieldFinrankCondition_34 C₇) (hp : NumberFieldFinrankCondition_42 naturalInProof_49)
     (hsub : NumberFieldSubmoduleCondition_8) : ComputableCondition_6 (kappa39 IsUnitSubmonoidCondition C₃ finitePlace_24 C₇ naturalInProof_49) :=

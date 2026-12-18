@@ -112,7 +112,7 @@ private lemma logLeLogHeight_10 {c₀ submoduleFrame FP MvPolynomialSubringCondi
       (t : 𝒞.θ → L) (y : 𝒞.η → L') (D : PadicValNatData 𝒞 L L') (n : ℤ) (S : Finset ℕ),
       𝒞.FinrankIntermediateFieldCondition d K a₀ α t y → D.IntermediateFieldAdjoinCondition_7 g t y → D.ExpValuationIdentityCondition C₀ t y →
       (∀ v, logHeight ![(1 : L'), D.valuationIdentity_4 t y v] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1)) →
-      (∀ q ∈ S, q.Prime) → D.PrimeIsDedekindDomainCondition S n t y →
+      (∀ q ∈ S, q.Prime) → D.UnitsIntegralOutside S n t y →
       ∑ q ∈ S, Real.log q ≤ C₀ * (logHeightFinrank t + 1) →
       ∃ subringMvPowerSeries : PadicValNatData 𝒞 L L', subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y ∧ subringMvPowerSeries.PadicValNatAdjoinCondition S (c₀ N) t y ∧
         logHeight ![(1 : L'), subringMvPowerSeries.padicValNatInProof] / finrank ℚ L' ≤ C * (logHeightFinrank t + 1) ∧

@@ -22,7 +22,7 @@ namespace FilterExpCondition_2
 variable {D i u u' m m' : ℕ} {p : AddMonoidAlgebraData} {X X' A A' B J : Type} [Fintype A] [Fintype A'] [Fintype B] [Fintype J]
   {f : X → submoduleInProof_3} {f' : X → A → submoduleInProof_3} {n : X → A → Bool → ℕ}
 
-private lemma subEqSubmoduleSystem (h : FilterExpCondition_2 D i p u m f f' n) (x : X) : SubmoduleCondition_53 D i p (Fin u) m (f x) (f' x) (n x) := by
+private lemma apply_fin (h : FilterExpCondition_2 D i p u m f f' n) (x : X) : SubmoduleCondition_53 D i p (Fin u) m (f x) (f' x) (n x) := by
   obtain ⟨Y, U, iY, iU, L, I, g, hU, hL, hn, hg, hf, hk⟩ := h x
   refine SubmoduleCondition_53.fin (U := U) ⟨Y, iY, L, I, g, hL, hn, hg, hf, fun G => ?_⟩ hU
   have hSubmoduleConditionGt : SubmoduleConditionCondition_28 (fun t : Y × (U → addMonoidAlgebra) => submoduleCondition_18 t.2) (fun t => L t.1 * ∏ v, g t.1 v (t.2 v))
@@ -69,19 +69,19 @@ lemma inlMemInr {f : J → X → submoduleInProof_3} {f' : J → X → A → sub
     FilterExpCondition_2 D i p (card J * u) (card J * m) (fun x => ∏ j, f j x) (fun x (a : J → A) => ∏ j, f' j x (a j))
       fun x a c => ∑ j, n j x (a j) c := by
   refine funextIff (U := J × Fin u) (by simp) fun x => ?_
-  convert SubmoduleCondition_53.inlMemInr fun j => (h j).subEqSubmoduleSystem x using 2
+  convert SubmoduleCondition_53.inlMemInr fun j => (h j).apply_fin x using 2
   funext c
   rw [Finset.sum_apply]
 lemma comapAlgebraMap (h : FilterExpCondition_2 D i p u m f f' n) (M : X' → B → submoduleInProof_3) (r : X' → B → X) (he : ∀ x b, CoeffSupportCondition 0 i (M x b))
     (hn : ∀ x, ∑ b, idealEqLog D (M x b) ≤ 2 ^ m') : FilterExpCondition_2 D i p u (m' + m) (fun x => ∑ b, M x b * f (r x b))
       (fun x (a : B × A) => M x a.1 * f' (r x a.1) a.2) fun x a => n (r x a.1) a.2 :=
-  funextIff (U := Fin u) (by simp) fun x => SubmoduleCondition_53.comapAlgebraMap (fun b => h.subEqSubmoduleSystem (r x b)) (M x) (he x) (hn x)
+  funextIff (U := Fin u) (by simp) fun x => SubmoduleCondition_53.comapAlgebraMap (fun b => h.apply_fin (r x b)) (M x) (he x) (hn x)
 theorem rw {frameInProof : Frame} {Z T : Type} [Fintype Z] [Fintype T] {h h' c σ : ℕ} {f : Z × T × T → submoduleInProof_3}
     {f' : Z × T × T → A → submoduleInProof_3} {n} (H : FilterExpCondition_2 frameInProof.D i p u m f f' n) (hF : frameInProof.Flat i (i + 1) h')
     (hc : c + m + u * (p.m + 2) + frameInProof.s ≤ h') (hp : p.SignIdentityWittVectorCondition h' u σ) :
     SubmoduleSpanCondition_3 frameInProof h i 1 c (fun z a b => f (z, a, b))
       fun z a b => ∑ y, adjoinEqTop (∀ c, n (z, a, b) y c ≤ σ) * f' (z, a, b) y := by
-  choose Y iY L I g hL hn hg hf hG using H.subEqSubmoduleSystem
+  choose Y iY L I g hL hn hg hf hG using H.apply_fin
   have fibre {K : Type} [AddCommMonoid K] (x : Z × T × T) (Φ : (Σ x, Y x) → K) (h0 : ∀ y, y.1 ≠ x → Φ y = 0) :
       ∑ y, Φ y = ∑ y, Φ ⟨x, y⟩ := by
     rw [Fintype.sum_sigma]

@@ -17,7 +17,7 @@ theorem fieldInProof_9 : PrimcodableAlgebraicNumbersCondition_2 := subalgebraMat
 
 theorem fieldBGt_2 : PrimcodableAlgebraicNumbersCondition := fieldBGt fieldInProof_9
 
-theorem bGt_11 [Primcodable AlgebraicNumbers] (field : ComputableAlgebraicNumbersCondition) (h : Arithmetic.AbelianHeights.MatrixSiegelCondition_4) (b : ℕ) :
+theorem bGt_11 [Primcodable AlgebraicNumbers] (field : ComputableAlgebraicNumbersCondition) (h : Arithmetic.AbelianHeights.ThetaNullHeightBound) (b : ℕ) :
     AlgebraicNumbersComputableCondition fun _ => b := bGt_7 field fieldInProof_9 (.inr h) b
 
 end ExplicitAbelianVarieties

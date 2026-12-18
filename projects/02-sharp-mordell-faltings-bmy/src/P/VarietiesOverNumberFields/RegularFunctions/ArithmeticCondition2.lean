@@ -1,6 +1,6 @@
 module
 public import P.VarietiesOverNumberFields.RegularFunctions.ArithmeticCondition
-public import P.VarietiesOverNumberFields.RegularFunctions.AbcStatementPairConditionCondition
+public import P.VarietiesOverNumberFields.RegularFunctions.LogFormHeightInequality
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 
 @[expose] public section

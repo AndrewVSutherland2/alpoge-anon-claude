@@ -133,7 +133,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
   choose b' hb' using fun q i => natDegreeEqQ (b q i) i ((subset_iUnion (fun q => ((b q i).coeffs : Set AlgebraicNumbersImpl)) q).trans subset_union_right)
   choose L ev hL lieLeNorm using (va T).1 ⊥
   choose π hπ _ using (va T).2.1
-  choose ζ hζ using fun g l => (T.rangeIff _).2 ⟨1, _, _, subgroupInProof.matrixInProof_130 (g := g⁻¹) (m.z1Impl (ε.symm l)), T.hNeInProof_2.2, rfl⟩
+  choose ζ hζ using fun g l => (T.rangeIff _).2 ⟨1, _, _, subgroupInProof.matrixInProof_130 (g := g⁻¹) (m.z1Impl (ε.symm l)), T.nu_ne_zero_and_weight_one.2, rfl⟩
   choose c hc1 hc2Impl using fun i i' g => hk i i' g (π g) (hπ g)
   have R := fun i => coeffIffRange i N₀ n0 v1
   let algebraicNumbersOfBijective : T.G → T.F ≃ₐ[AlgebraicNumbersImpl] T.F := fun g => .ofBijective ⟨π g, fun q => T.φ.injective ((hπ g _).trans (by
@@ -153,7 +153,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
     rw [map_one] at this
     exact this.trans (by rw [← map_one o.mat, integrableGt]; simp)
   have wf : ∀ i, W.f i = δ (ε.symm i) ∘ m.z ∘ ε.symm := fun i => funext fun l => T.φ.injective ((map_div₀ _ _ _).trans (by
-    rw [z1Impl, z1Impl, div_div_div_cancel_right₀ (valueNeZero_63 T.hNeInProof_2.1), Function.comp_apply, Function.comp_apply, hδ _ _ _ (m.z1Impl _), pow_one]))
+    rw [z1Impl, z1Impl, div_div_div_cancel_right₀ (valueNeZero_63 T.nu_ne_zero_and_weight_one.1), Function.comp_apply, Function.comp_apply, hδ _ _ _ (m.z1Impl _), pow_one]))
   have mvPolynomialAddBound : ∀ i P, eval₂ W.κ (W.f i) P = δ (ε.symm i) (aeval (m.z ∘ ε.symm) (MvPolynomial.map κ P)) := fun i P => by
     rw [wf, MvPolynomial.comp_aeval_apply, MvPolynomial.aeval_def, MvPolynomial.eval₂_map]; rfl
   have isUnitInProof : ∀ i, aeval (m.z ∘ ε.symm) (MvPolynomial.map κ (W.U i)) = N₂ * (a i).u ^ (k i + 1) := fun i => by
@@ -179,7 +179,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
     exact algebraMapInProof_40 (B' := subringMvPolynomial (subInProof_6 (a i).tocontinuousOnFinsetSum (δ ((a i).I 0)) (κ ∘ γ)) N₀) gLePow (st i).1
   have q4Impl : IntegralAffineCharts.periodPair_4 o m ε W (.refl _) := ⟨⟨is, li, rfl⟩, algebraicNumbersEqAlgebraMap_2, sigmaInProof,
     fun g f => (congrArg (fun g => T.φ (π g f)) (integrableGt g)).trans (hπ g f), fun g l =>
-      (congrArg (fun g => T.φ (ζ g l) * T.ι T.ν) (integrableGt g)).trans (by rw [hζ, div_mul_cancel₀ _ (valueNeZero_63 T.hNeInProof_2.1)])⟩
+      (congrArg (fun g => T.φ (ζ g l) * T.ι T.ν) (integrableGt g)).trans (by rw [hζ, div_mul_cancel₀ _ (valueNeZero_63 T.nu_ne_zero_and_weight_one.1)])⟩
   have q5 : ∀ i, ∃ e, (W.U i).IsHomogeneous e := fun i => ⟨_, ((MvPolynomial.isHomogeneous_X _ _).mul
     (.prod _ _ (fun _ => 1) fun _ _ => MvPolynomial.isHomogeneous_X _ _)).mul (.of_map (f := κ) (j.injective.comp
       RingOfIntegers.coe_injective) ((congrArg (MvPolynomial.IsHomogeneous · _) (hQ' i)).mpr ((hQ i).C_mul _)))⟩

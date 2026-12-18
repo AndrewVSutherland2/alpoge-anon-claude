@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesCondition
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.PolynomialMvPolynomial
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.GalFixedField
 public import P.ArtinLFunctions.GaloisRepresentations.KeyHeightOneSpectrum
@@ -54,27 +54,27 @@ theorem differentiableOnGtGamma (F : ℂ → ℂ) (hF : Differentiable ℂ F) (e
   exact (((differentiableAt_id.pow e).mul ((hG s hs').pow a)).mul (hG1Impl.pow b)).mul (hF s)
 
 theorem differentiableEqGamma (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIsGaloisCondition) (H : Subgroup Gal(M/ℚ)) (ψ : H →* ℂˣ) (F : ℂ → ℂ) (hF : Differentiable ℂ F)
-    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ artinLSeries_14 ψ * Complex.exp (artinLSeries_6 (artinLSeries_3 H ψ) s))
+    (hSubIdentity_3 : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * Complex.exp (artinLSeries_6 (inducedLinearCharacter H ψ) s))
     (φ : M →+* ℂ) (τ : Gal(M/ℚ)) (hτ : ComplexEmbedding.IsConj φ τ) :
-    ∃ a b : ℕ, (a : ℂ) = (artinLSeries_3 H ψ 1 + artinLSeries_3 H ψ τ) / 2 ∧
-      (b : ℂ) = (artinLSeries_3 H ψ 1 - artinLSeries_3 H ψ τ) / 2 ∧
+    ∃ a b : ℕ, (a : ℂ) = (inducedLinearCharacter H ψ 1 + inducedLinearCharacter H ψ τ) / 2 ∧
+      (b : ℂ) = (inducedLinearCharacter H ψ 1 - inducedLinearCharacter H ψ τ) / 2 ∧
       ∃ Ξ : ℂ → ℂ, Differentiable ℂ Ξ ∧ ∀ s : ℂ, 0 < s.re →
-        Ξ s = s ^ artinLSeries_14 ψ * Gammaℝ s ^ a * Gammaℝ (s + 1) ^ b * F s := by
+        Ξ s = s ^ trivialCharIndicator ψ * Gammaℝ s ^ a * Gammaℝ (s + 1) ^ b * F s := by
   classical
-  obtain ⟨c, hCNotMemAdjoin, hcR⟩ := hR (fixedField H) M (GalIsDedekindDomainTheory.PadicAlgClCondition_2.galFixedField H ψ)
-  have hind : artinLSeries_3 H ψ =
-      artinLSeries_3 (subgroupGal (fixedField H) M) (subgroupGal_3 (GalIsDedekindDomainTheory.PadicAlgClCondition_2.galFixedField H ψ)) := by
-    rw [GalIsDedekindDomainTheory.PadicAlgClCondition_2.fixedFieldIdentity]
+  obtain ⟨c, hCNotMemAdjoin, hcR⟩ := hR (fixedField H) M (LogEulerProduct.PadicAlgClCondition_2.galFixedField H ψ)
+  have hind : inducedLinearCharacter H ψ =
+      inducedLinearCharacter (subgroupGal (fixedField H) M) (subgroupGal_3 (LogEulerProduct.PadicAlgClCondition_2.galFixedField H ψ)) := by
+    rw [LogEulerProduct.PadicAlgClCondition_2.fixedFieldIdentity]
     rfl
-  obtain ⟨ha, hb⟩ := GalIsDedekindDomainTheory.nrRealPlacesEqCard (GalIsDedekindDomainTheory.PadicAlgClCondition_2.galFixedField H ψ) c hcR φ τ hτ
+  obtain ⟨ha, hb⟩ := LogEulerProduct.nrRealPlacesEqCard (LogEulerProduct.PadicAlgClCondition_2.galFixedField H ψ) c hcR φ τ hτ
   refine ⟨nrRealPlaces (fixedField H) - c.infinitePlaceIsReal.card + nrComplexPlaces (fixedField H),
     c.infinitePlaceIsReal.card + nrComplexPlaces (fixedField H), by rw [hind]; exact ha,
     by rw [hind]; exact hb, ?_⟩
-  have hSubmoduleLeM : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ artinLSeries_14 ψ * c.lSeriesCoeff s := by
+  have hSubmoduleLeM : ∀ s : ℂ, 1 < s.re → F s = (s - 1) ^ trivialCharIndicator ψ * c.lSeriesCoeff s := by
     intro s hs
-    rw [hSubIdentity_3 s hs, GalIsDedekindDomainTheory.PadicAlgClCondition_2.fixedFieldIdentity,
-      GalIsDedekindDomainTheory.keyHeightOneSpectrum (K := fixedField H) (fun g => (GalIsDedekindDomainTheory.PadicAlgClCondition_2.galFixedField H ψ g : ℂ)) hs,
-      GalIsDedekindDomainTheory.expIdentity_72 (GalIsDedekindDomainTheory.PadicAlgClCondition_2.galFixedField H ψ) c hCNotMemAdjoin hs]
+    rw [hSubIdentity_3 s hs, LogEulerProduct.PadicAlgClCondition_2.fixedFieldIdentity,
+      LogEulerProduct.keyHeightOneSpectrum (K := fixedField H) (fun g => (LogEulerProduct.PadicAlgClCondition_2.galFixedField H ψ g : ℂ)) hs,
+      LogEulerProduct.expIdentity_72 (LogEulerProduct.PadicAlgClCondition_2.galFixedField H ψ) c hCNotMemAdjoin hs]
   have hG : ∀ s : ℂ, c.gammaNrRealPlaces s =
       Gammaℝ s ^ (nrRealPlaces (fixedField H) - c.infinitePlaceIsReal.card + nrComplexPlaces (fixedField H)) *
         Gammaℝ (s + 1) ^ (c.infinitePlaceIsReal.card + nrComplexPlaces (fixedField H)) := by
@@ -106,16 +106,16 @@ theorem differentiableEqGamma (hH : NumberFieldDifferentiableCondition) (hR : Nu
       intro h; rw [h, Complex.one_re] at hs; linarith
     have hs1' : s - 1 ≠ 0 := sub_ne_zero.mpr hs1
     by_cases hψ : ψ = 1
-    · have he : artinLSeries_14 ψ = 1 := by simp [artinLSeries_14, hψ]
+    · have he : trivialCharIndicator ψ = 1 := by simp [trivialCharIndicator, hψ]
       rw [if_pos hψ, hInlIdentity_6 s hs, hSubmoduleLeM s hs, hG s, he]
       ring
-    · have he : artinLSeries_14 ψ = 0 := by simp [artinLSeries_14, hψ]
-      have hψ' : GalIsDedekindDomainTheory.PadicAlgClCondition_2.galFixedField H ψ ≠ 1 := by
+    · have he : trivialCharIndicator ψ = 0 := by simp [trivialCharIndicator, hψ]
+      have hψ' : LogEulerProduct.PadicAlgClCondition_2.galFixedField H ψ ≠ 1 := by
         intro h'
         apply hψ
         refine MonoidHom.ext fun x => ?_
-        have := DFunLike.congr_fun h' ((GalIsDedekindDomainTheory.PadicAlgClCondition_2.galFixedField_2 H).symm x)
-        simpa [GalIsDedekindDomainTheory.PadicAlgClCondition_2.galFixedField] using this
+        have := DFunLike.congr_fun h' ((LogEulerProduct.PadicAlgClCondition_2.galFixedField_2 H).symm x)
+        simpa [LogEulerProduct.PadicAlgClCondition_2.galFixedField] using this
       have hP : ¬ c.CharZeroSchemeCondition := fun   hP => hψ' (oneIdentity_88 _ c hCNotMemAdjoin hP)
       obtain ⟨hValueEqZero_25, hFixedField_2⟩ := hValueNeZero_17 hP
       rw [if_neg hψ, dslope_of_ne _ hs1, slope_def_field, dslope_of_ne _ hs0, dslope_of_ne _ one_ne_zero,

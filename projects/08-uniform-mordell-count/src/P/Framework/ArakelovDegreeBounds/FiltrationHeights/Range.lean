@@ -2,7 +2,7 @@ module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogDegCondition
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.Shift
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 
 @[expose] public section
 

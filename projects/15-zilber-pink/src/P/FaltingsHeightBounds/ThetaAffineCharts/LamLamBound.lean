@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaAffineCharts.ArithmeticAbelianHeightsCondition2
+public import P.FaltingsHeightBounds.ThetaAffineCharts.ThetaEntireInZ
 
 noncomputable section
 
@@ -185,7 +185,7 @@ private lemma hasSumGtFactorial_3 (x : ℂ) :
   rw [Complex.exp_eq_exp_ℂ]
   exact NormedSpace.expSeries_div_hasSum_exp x
 
-public theorem lamLamBound : MatrixSiegelCondition := by
+public theorem lamLamBound : ThetaEntireInZ := by
   intro g M τ hτ c z₀ _
   obtain ⟨lam, hlam, hq⟩ := lamBound_15 _ hτ.2
   let shift : Fin g → ℝ := fun j => ((c.2 j : ℕ) : ℝ) / M

@@ -50,7 +50,7 @@ theorem pushNegHG : MvPolynomialCondition_10 := by
       nlinarith
   obtain ⟨logInProof_23, hLogInProof_9⟩ : ∃ logInProof_23 : ℝ, logInProof_23 = Real.log H := ⟨_, rfl⟩
   rw [← hLogInProof_9] at hT hcon
-  unfold arithmeticRoth_10 at hT
+  unfold vanishingThreshold at hT
   push_cast at hT
   have hA1 : (1 : ℝ) ≤ 1 + Real.log (IsOpenIsConnectedCondition F) := by linarith
   have hFinrankEqBy_2 : ((k : ℝ) + 1) ^ 2 ≤ ((J₀ : ℝ) + Q + 1) * ((k : ℝ) + 1) ^ 2 := by
@@ -174,8 +174,8 @@ theorem pushNegHG : MvPolynomialCondition_10 := by
     have h3 : J ≤ (k : ℝ) * J := le_mul_of_one_le_left hJ0Impl.le hLiouville_2
     linarith
   have hLe_54 : ∀ l, τ l = intLogHeight (matrixInProof_65 F x y l) / J := fun l => by rw [valuationInProof_91]
-  obtain ⟨p, hp, hPDvdM, hkp, hvan⟩ := hC J (matrixInProof_65 F x y) (mvPolynomialInProof_116 F) mvPolynomialInProof_170 (arithmeticRoth_34 K (3 * h)) τ
-    (arithmeticRoth_18 (lam * ((1 + s) * (K + e) - κ * ((t₀ : ℝ) - 1))) (lam * (4 * h * (1 + s)))) (x * y * D)
+  obtain ⟨p, hp, hPDvdM, hkp, hvan⟩ := hC J (matrixInProof_65 F x y) (mvPolynomialInProof_116 F) mvPolynomialInProof_170 (factorExponents K (3 * h)) τ
+    (gammaSeq (lam * ((1 + s) * (K + e) - κ * ((t₀ : ℝ) - 1))) (lam * (4 * h * (1 + s)))) (x * y * D)
     (by linarith)
     (fun l => ⟨(hMulEqDivMulCancel l).ge, le_of_mul_le_mul_right (by rw [hMulEqDivMulCancel l]; linarith [hzJ l]) hJ0Impl⟩)
     (fun i => ⟨mvPolynomialInProof_591 hF.1 hAddIdentity_47 hk1Impl hL1Impl (hQl.trans hLogEqBy_186) i, evalEqZero_105 F x y

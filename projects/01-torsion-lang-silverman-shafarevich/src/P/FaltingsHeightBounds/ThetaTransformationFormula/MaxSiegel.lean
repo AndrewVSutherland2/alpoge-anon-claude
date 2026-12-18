@@ -247,7 +247,7 @@ private theorem leRflEqZero (hS : MvPolynomialMatrixCondition_4) (hD : MatrixExp
     · exact mul_le_mul_of_nonneg_right hρ (Nat.cast_nonneg k)
     · simpa only [hvalImpl] using hbF τ' hτ'
 
-theorem maxSiegel : ArithmeticAbelianHeightsCondition_351 := by
+theorem frameForm_small_at_cusp : ArithmeticAbelianHeightsCondition_351 := by
   classical
   intro hS hD _ g M L _ hM hL ρ' hN
   refine ⟨max ρ' 0, fun c hc k G hk hG hE ε hε => ?_⟩

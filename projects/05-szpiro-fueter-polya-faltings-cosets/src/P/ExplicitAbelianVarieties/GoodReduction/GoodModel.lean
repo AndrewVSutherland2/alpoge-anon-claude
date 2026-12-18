@@ -297,7 +297,7 @@ private theorem monoDvdMulLeftEq (hq : Even q) (h' : ActionCondition X.Ω X.latt
       (h : MatrixAlgCondition (X.action σ) n a a') :
     σ.1 (F (explicitBounds_6 a)) = F' (explicitBounds_6 a') := by
   have n₁ : 2 * n ≠ 0 := by positivity
-  obtain ⟨x, hx⟩ := X.relativeInequalityAtGtInl σ n₁ a
+  obtain ⟨x, hx⟩ := X.exists_matrixAlgCondition σ n₁ a
   obtain ⟨l, hl, rfl⟩ := h.aEqAdd (hx.mono n₁ (dvd_mul_left _ _)) n₀
   obtain ⟨z, hz⟩ := X.zIdentity_9 hl (h.lMembership n₀ ha)
   obtain ⟨q, rfl⟩ := hq
@@ -468,9 +468,9 @@ theorem contInfinitePlace : NumberFieldAlgebraicNumbersCondition_11 := by
   · obtain ⟨n, Φ, hΦ, span⟩ := latticeLeSubmodule s₀ hs cont infinitePlaceInProof hκ
     have ev := hs.pow_of_ne_zero two_ne_zero
     choose v v₁ v₂ using fun (t : {a // ∃ j, r ^ j • a ∈ X.lattice}) i => (hΦ i).2.2 t
-    obtain ⟨m, A, B, rat, back, dual⟩ := abcAndLogarithmicRadicalBound E e v₁ (fun γ ⟨a, j, ha⟩ => by
+    obtain ⟨m, A, B, rat, back, dual⟩ := exists_rational_coords_of_unramified E e v₁ (fun γ ⟨a, j, ha⟩ => by
       obtain ⟨σ, hσ⟩ := lift γ
-      obtain ⟨a', h⟩ := X.relativeInequalityAtGtInl σ (r₀ j) a
+      obtain ⟨a', h⟩ := X.exists_matrixAlgCondition σ (r₀ j) a
       exact ⟨⟨a', j, h.lMembership (r₀ j) ha⟩, funext fun i => e.injective (by
         rw [Function.comp_apply, ← hσ, v₂, v₂,
           monoDvdMulLeftEq ev (hΦ i).1 ((hΦ i).2.1 σ) (r₀ j) ha h])⟩)

@@ -43,7 +43,7 @@ private theorem aevalIdentityLePow_3 {m : ℕ} (a : ℤ) (ha : |a| ≤ 2) (Z : F
 private theorem oneLePow_39 {Φ : Type} {m : ℕ} (v : SpecAlgebraicClosureCarrier) (hvImpl : v = some (-1) ∨ v = some (-2) ∨ v = none)
     (i : ℕ) (x : Φ × Fin (m + 1) → ℤ) (F₀ : ℤ) (hF₀ : 0 ≤ F₀) (hx : ∀ α, |x α| ≤ F₀)
     (p : Φ × {l : Fin (m + 1) // (l : ℕ) ≤ i}) :
-    |artinLSeriesFilter_3 v i x p| ≤ (m + 1) * 4 ^ m * F₀ := by
+    |truncatedShift v i x p| ≤ (m + 1) * 4 ^ m * F₀ := by
   rcases hvImpl with rfl | rfl | rfl
   · exact aevalIdentityLePow_3 (-1) (by norm_num) _ F₀ (fun j => hx _) _
   · exact aevalIdentityLePow_3 (-2) (by norm_num) _ F₀ (fun j => hx _) _
@@ -56,7 +56,7 @@ private theorem oneLePow_39 {Φ : Type} {m : ℕ} (v : SpecAlgebraicClosureCarri
 private theorem castLELeMatrix {κ m N : ℕ} [NeZero N] {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {qInProof : ℝ} (h1 : 1 ≤ qInProof)
     (hR : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) (v : SpecAlgebraicClosureCarrier) (hvImpl : v = some (-1) ∨ v = some (-2) ∨ v = none)
     (i : ℕ) (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (hX : IsUniformLocal X) :
-    H (fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o))) ≤
+    H (fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o))) ≤
       Real.log 2 + κ * (m + 1) * Real.log (3 * ((m + 1) * 4 ^ m * qInProof)) := by
   classical
   set F₀ : ℤ := ⌊qInProof⌋ with memIcc_4
@@ -65,15 +65,15 @@ private theorem castLELeMatrix {κ m N : ℕ} [NeZero N] {𝓔 : Finset (matrixI
   have hx : ∀ x α, |matrixInProof_47 𝓔 N x α| ≤ F₀ := fun x α =>
     Int.le_floor.mpr (by rw [Int.cast_abs]; exact hR x α)
   set F : ℤ := (m + 1) * 4 ^ m * F₀ with hArgIdentity
-  have hmem : ∀ x p, artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N x) p ∈ Finset.Icc (-F) F := by
+  have hmem : ∀ x p, truncatedShift v i (matrixInProof_47 𝓔 N x) p ∈ Finset.Icc (-F) F := by
     intro x p
     have h := oneLePow_39 v hvImpl i (matrixInProof_47 𝓔 N x) F₀ (by omega) (hx x) p
     rw [abs_le] at h
     exact Finset.mem_Icc.mpr h
   let g : CoeffEvalCondition 𝓔 N → (Fin κ × {l : Fin (m + 1) // (l : ℕ) ≤ i} → ↥(Finset.Icc (-F) F)) :=
-    fun x p => ⟨artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N x) p, hmem x p⟩
+    fun x p => ⟨truncatedShift v i (matrixInProof_47 𝓔 N x) p, hmem x p⟩
   have hLoc : Loc (fun o => g (X o)) := Loc.comp hX.1 g
-  have hfunImpl : H (fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o))) ≤ H (fun o => g (X o)) := by
+  have hfunImpl : H (fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o))) ≤ H (fun o => g (X o)) := by
     refine logIdentityCardBoundLe hLoc fun ω ω' h => ?_
     funext p
     have := congrArg Subtype.val (congrFun h p)
@@ -150,7 +150,7 @@ theorem logLeCoeffCondition : ∃ C : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
     have : (1 : ℝ) ≤ (m + 1) * 4 ^ m := by nlinarith
     nlinarith
   have hH : ∀ X : MixedSampleSpace → CoeffEvalCondition 𝓔 N, IsUniformLocal X → ∀ i < m,
-      H (fun o => artinLSeriesFilter_3 v i (matrixInProof_47 𝓔 N (X o))) ≤ σ ^ 2 := by
+      H (fun o => truncatedShift v i (matrixInProof_47 𝓔 N (X o))) ≤ σ ^ 2 := by
     intro X hX i _
     refine (castLELeMatrix h1 hR' v hvImpl i X hX).trans ?_
     have e1 : (κ : ℝ) * (m + 1) ≤ Θ * (Θ + 1) := mul_le_mul hLe_51 (by linarith) (by positivity) (by linarith)

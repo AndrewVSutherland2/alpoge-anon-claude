@@ -36,6 +36,6 @@ theorem unfoldMatrixIdealSubalgebra : NumberFieldMvPolynomialCondition_3 :=
         finrankEqCardBasisHomogeneous (matrixDiagonalTransvection linearMapSubtype finrankHomogeneousSubmodule matrixTransvection_6) matrixDet_22 inductionOnEmpty_3 supportCoeff_24
         sumIdentity_16)
       neIffCastNeZero)
-    comapSubmoduleIdentity_7 logInProof_46
+    limit_le_of_forall_pos logInProof_46
 
 end Arithmetic.TangentFormHeights

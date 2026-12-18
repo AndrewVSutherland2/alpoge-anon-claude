@@ -1,8 +1,8 @@
 module
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 public import P.WittLinearExtension.ProjectiveLineCones.SpanRangeGam2
 public import P.WittLinearExtension.TeichmullerFibres.AddIdentity
@@ -82,36 +82,36 @@ theorem zMod_8 {a b : FinSignTypeAttributeData r} (ha : MeasurableConditionCondi
   rw [addIdentity_40 S ha hb hZImpl w, h]
 
 theorem coneIdentity_51 (f f' g g' : ℝ → ℝ≥0) :
-    artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (f + f')) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (g + g')) =
-      artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g) + artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f') (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g') := by
+    affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (f + f')) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (g + g')) =
+      affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g) + affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f') (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g') := by
   funext i j μ
-  simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2, Pi.add_apply]
+  simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2, Pi.add_apply]
   split_ifs <;> simp [smul_add, Pi.add_apply] <;> ring
 
 theorem coneInProof_26 {f g : ℝ → ℝ≥0} (hf : Measurable f) (hg : Measurable g) (hfb : ∃ B : ℝ≥0, ∀ μ, f μ ≤ B)
-    (hgb : ∃ B : ℝ≥0, ∀ μ, g μ ≤ B) : MeasurableConditionCondition 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g)) := by
+    (hgb : ∃ B : ℝ≥0, ∀ μ, g μ ≤ B) : MeasurableConditionCondition 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 f) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 g)) := by
   obtain ⟨FInProof, hBf⟩ := hfb
   obtain ⟨KerIsOfFinAddOrderRangeKerData, hBg⟩ := hgb
   intro i
   refine ⟨fun m => ?_, ⟨(r : ℝ≥0) * FInProof + KerIsOfFinAddOrderRangeKerData, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
-  · simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2]
+  · simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2]
     split_ifs
     · exact (hf.const_smul _).add hg
     · exact ((measurable_const).const_smul _).add measurable_const
-  · simp only [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2]
+  · simp only [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2]
     split_ifs
     · rw [Pi.add_apply, Pi.smul_apply, nsmul_eq_mul]
       refine add_le_add (mul_le_mul (by exact_mod_cast Nat.sub_le r i) (hBf μ) zero_le zero_le) (hBg μ)
     · simp
   · have hm' : ¬ m + 1 < 1 := by omega
-    simp [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2, hm']
+    simp [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2, hm']
   · have hm' : ¬ m < 1 := by omega
-    simp [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2, hm']
+    simp [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2, hm']
 
 omit [Fact p.Prime] in
-theorem addApplySmulApply (ω c : ℕ → ℝ → ℝ≥0) : UnivFilterCondition_2 p (artinLSeries_15 r ω c) := by
+theorem addApplySmulApply (ω c : ℕ → ℝ → ℝ≥0) : UnivFilterCondition_2 p (affineProfileNsmul r ω c) := by
   intro i j μ _
-  simp only [artinLSeries_15, Pi.add_apply, Pi.smul_apply]
+  simp only [affineProfileNsmul, Pi.add_apply, Pi.smul_apply]
   refine add_le_add (nsmul_le_nsmul_left zero_le ?_) le_rfl
   simp only [Fin.val_succ, Fin.val_castSucc]
   omega

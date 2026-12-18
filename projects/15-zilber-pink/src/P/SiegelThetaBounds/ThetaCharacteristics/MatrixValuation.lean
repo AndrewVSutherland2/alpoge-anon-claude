@@ -23,7 +23,7 @@ lemma existsCoreCondition_2 {G N : ℕ} {a : matrixSymplecticGroup G ℤ} (h : C
   refine ⟨-(J (Fin G) ℤ * aᵀ * J (Fin G) ℤ), ?_⟩
   rw [coreConditionIffCastRingHom, map_mul, map_one, mul_eq_one_comm, ← map_mul, neg_mul, mul_assoc, mul_assoc, map_neg, map_mul,
     ← mul_assoc aᵀ, coreConditionIffCastRingHom.1 h, ← map_mul, J_squared, map_neg, map_one, neg_neg]
-lemma submoduleSystem_4 (a : matrixSymplecticGroup (g + r) ℤ) (c : LtImpl g) : pp (a *ᵥ inrGtEqMatrix c) = coeffMembership a *ᵥ c := by
+lemma proj_mulVec_extend (a : matrixSymplecticGroup (g + r) ℤ) (c : LtImpl g) : pp (a *ᵥ inrGtEqMatrix c) = coeffMembership a *ᵥ c := by
   ext i
   change ∑ j, a (e3Impl g r (.inl i)) j * inrGtEqMatrix c j = ∑ j, coeffMembership a i j * c j
   rw [← (e3Impl g r).sum_comp, Fintype.sum_sum_type]
@@ -82,7 +82,7 @@ lemma addEqAevalIdentity_4 {F : Type} [Field F] {ζ : ℤ → F} {u : LtImpl (g 
   obtain ⟨C, hC⟩ := matrixIff.1 h.1
   obtain ⟨n, hn⟩ := aevalIdentityIdentity_111 h.2.1 (inrGtEqMatrix ((L : ℤ) • c)) y
   have p : pp (a *ᵥ inrGtEqMatrix ((L : ℤ) • c) - inrGtEqMatrix ((L : ℤ) • c)) = (4 * (2 * L) : ℤ) • (4 : ℤ) • C *ᵥ c := by
-    rw [map_sub, submoduleSystem_4, addEqA, hC, add_mulVec, one_mulVec, smul_mulVec, mulVec_smul]; push_cast; module
+    rw [map_sub, proj_mulVec_extend, addEqA, hC, add_mulVec, one_mulVec, smul_mulVec, mulVec_smul]; push_cast; module
   have := S.centerInvariant (inrGtEqMatrix ((L : ℤ) • c) + a *ᵥ y) _ p (by rw [map_sub, inrNatAddEq h, sub_self])
   rw [aevalIdentityIdentity_10, aevalIdentityIdentity_55, p, aevalIdentityIdentity_20, hn] at this
   rw [mulVec_add, addCasesSym, ← mul_assoc, ← S.pure.addLePow_4, aevalIdentityIdentity_26 (inrGtEqMatrix _) (a *ᵥ y)]

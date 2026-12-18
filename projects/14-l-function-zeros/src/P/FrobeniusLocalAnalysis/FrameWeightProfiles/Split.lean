@@ -37,7 +37,7 @@ theorem split (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
       (∀ k k', k ≠ k' → detEqFromCols k = detEqFromCols k' → ∀ τ j, f k τ j ≠ 0 → f k' τ j = 0) →
     ∀ (r N : ℕ), (∀ b V, E.univRange (LocalResolutionData.univFilter_19 detEqFromCols f b) V ≤ r) →
       (r : ℝ) ≤ E.Z ^ 3 → E.NumberFieldCloseLogHeightSetupData m r q' → q' = N * E.P ^ r → N.Coprime E.P →
-      conePairing (E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) (E.submoduleInProof_159 detEqFromCols N X Xb) ≤ E.cardLog κ q + (E.Z ^ k)⁻¹ := by
+      conePairing (E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb) (E.submoduleInProof_159 detEqFromCols N X Xb) ≤ E.cardLog κ q + (E.Z ^ k)⁻¹ := by
   intro infinitePlaceInProof k
   obtain ⟨k', c₁, h₁⟩ := LocalResolutionData.localResolutionDataNeZero_3 (L := L) infinitePlaceInProof k
   obtain ⟨c₂, h₂⟩ := LocalResolutionData.localResolutionDataSubring hH k'
@@ -111,15 +111,15 @@ theorem split (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
       rwa [valueEqZero_20] at h0, fun c x hx => cardInProof_126.2.2 c x hx, fun x hx y hy => cardInProof_126.2.1 x y hx hy⟩
   have minpolyInProof_4 : IsPolarToInvariants (E.spanUniv_21 detEqFromCols f q' Xb) :=
     hMatrixConditionIdentity_3.spanInProof fun b _ => E.ℛ.topInProof_2 (Xb b) (initInProof_2 b) hHnormal (hUbImpl b)
-  have analyticAtInProof_74 : IsFixedByStabilizer T' (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := submoduleMatrix_3 hUT'.1
-  have hAN : IsPolarToInvariants (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := matrixCondition hUT'.1
+  have analyticAtInProof_74 : IsFixedByStabilizer T' (E.shiftedEntropyFiltration detEqFromCols X Xb) := submoduleMatrix_3 hUT'.1
+  have hAN : IsPolarToInvariants (E.shiftedEntropyFiltration detEqFromCols X Xb) := matrixCondition hUT'.1
   have hFixingSubgroup : IsFixedByStabilizer T (entropyFiltration E.w.W V) := IsFixedByStabilizer.mono (submoduleMatrix_3 hUV.1) hNormLeT_2
   have ratFunc_85 : IsPolarToInvariants (entropyFiltration E.w.W V) := matrixCondition hUV.1
   have overIndep_2 : ArithmeticProofFramework.ResidueGeometry.Indep V T' := (IsUniformLocal.pEqZero hUp).mono hNormLeT_2 (fun _ _ h => h)
-  have linkInProof_3 : E.submoduleInProof_159 detEqFromCols N X Xb = entropyFiltration E.w.W V ⊞₂ E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb := (entropyFiltration_pair_and_orthogonal_of_indep (W := E.w.W) overIndep_2).1
+  have linkInProof_3 : E.submoduleInProof_159 detEqFromCols N X Xb = entropyFiltration E.w.W V ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb := (entropyFiltration_pair_and_orthogonal_of_indep (W := E.w.W) overIndep_2).1
   have hsplit := ArtinLSeries.IsGaloisProdCongrTheory.submoduleMatrix_18 E.w hUp hOfAddIdentity hFixingSubgroup analyticAtInProof_74 analyticAtInProof_74 minpolyInProof_4 ratFunc_85 hAN hAN
-  have hnA : conePairing (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) (E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) = E.cardLog κ q := by
-    rw [matrixEqPow, show E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb = entropyFiltration E.w.W T' from rfl, LocalResolutionData.powEqLog E T' hUT',
+  have hnA : conePairing (E.shiftedEntropyFiltration detEqFromCols X Xb) (E.shiftedEntropyFiltration detEqFromCols X Xb) = E.cardLog κ q := by
+    rw [matrixEqPow, show E.shiftedEntropyFiltration detEqFromCols X Xb = entropyFiltration E.w.W T' from rfl, LocalResolutionData.powEqLog E T' hUT',
       LocalResolutionData.cardLog, Fintype.card_fun, Fintype.card_fun, ZMod.card]
     push_cast
     rw [Real.log_pow, Real.log_pow]

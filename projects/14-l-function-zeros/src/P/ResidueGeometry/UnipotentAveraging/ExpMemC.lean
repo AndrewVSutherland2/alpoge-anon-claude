@@ -48,7 +48,7 @@ theorem stepEqTop_7 (s : K) : ((expMemC hM hc U).fiber (s, 1)).step 0 = ⊤ := b
       (fun _ _ => L2Filtration.botEqZero) (s, 1) 1 one_ne_zero
     simpa [BinaryForms.valueEqZero_127 E₀ _ (valueNeZero_4 s)] using this
   have le : (E.saturatedFiltration.fiber (s, 1)).step 0 ≤ ((expMemC hM hc U).fiber (s, 1)).step 0 :=
-    BinaryForms.SaturatedFamily.iSupMonoSubmoduleSystemLe (BinaryForms.stepBoundInProof_12 E (dataInProof_2 c hc U) rfl (fun v a => by
+    BinaryForms.SaturatedFamily.fiber_mono (BinaryForms.stepBoundInProof_12 E (dataInProof_2 c hc U) rfl (fun v a => by
       simp only [E, dataInProof_2, L2Filtration.stepEqBot_2]; split_ifs <;> simp) 0) (s, 1)
   rw [zero, L2Filtration.stepEqBot] at le
   exact top_le_iff.1 (by simpa using le)

@@ -112,7 +112,7 @@ theorem rangeIdentity_6 {N n M r : ℕ} {κ : Type} [DecidableEq κ] (hn : 0 < n
       rw [Finset.sum_congr rfl htermImpl, Finset.sum_const, Finset.card_range]
     rw [h1, h2]
     funext j μ
-    simp [shiftedStepProfile, artinLSeries_2, nsmul_eq_mul, add_comm]
+    simp [shiftedStepProfile, affineProfile, nsmul_eq_mul, add_comm]
   · rw [if_neg hν]
     apply Finset.sum_eq_zero
     intro c _

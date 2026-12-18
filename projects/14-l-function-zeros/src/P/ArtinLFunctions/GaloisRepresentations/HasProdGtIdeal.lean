@@ -8,7 +8,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.NormLeC
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField IsDedekindDomain
 
@@ -75,4 +75,4 @@ theorem hasProdGtIdeal [IsGalois K L] {V : Type} [AddCommGroup V] [Module ℂ V]
       fun v => Complex.exp (∑' j, idealAbsNorm_4 (isCyclotomicExtensionGalEquivZMod ρ) s (v, j)) from funext key]
   exact hasProdGtExp (idealAbsNorm_4 (isCyclotomicExtensionGalEquivZMod ρ) s) (summableInProof (isCyclotomicExtensionGalEquivZMod ρ) hs)
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

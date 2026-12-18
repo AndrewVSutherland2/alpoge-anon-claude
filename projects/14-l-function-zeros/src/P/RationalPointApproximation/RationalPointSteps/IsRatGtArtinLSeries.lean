@@ -50,7 +50,7 @@ theorem logNonneg_99 {S : ℝ} (hS1 : 1 ≤ S) :
   · nlinarith [mul_le_mul_of_nonneg_left h1 hS0.le]
 
 set_option maxHeartbeats 800000 in
-theorem isRatGtArtinLSeries {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {y : w.W.M.F}
+theorem exists_isRat_toExtLeMatrix_step {w : PairMemDomUpperData L} {ω : TotalDegreeRegularCondition} {S G : ℝ} (hreg : w.UltrafilterFilterAtTopUniformOnData ω S G) {y : w.W.M.F}
     {R B : ℝ} (hy : w.IsRat y R B) (hR : R ≤ S ^ 7) (hB : B ≤ G) {x : ∀ P : Nat.Primes, (w.A.res P).M.F}
     {e δ : ℝ} (h : PrimeAlgebraicNumbersPadicAlgClMul w ω y x e δ) (evalFinrankIdentity : FamElimInrDepNilData) (topInProof_63 : radius (evalFinrankIdentity.top w.W) ^ 2 ≤ S ^ 2) {ϱ : ℝ≥0}
     (hLamBound_3 : (ϱ : ℝ) ≤ S) :

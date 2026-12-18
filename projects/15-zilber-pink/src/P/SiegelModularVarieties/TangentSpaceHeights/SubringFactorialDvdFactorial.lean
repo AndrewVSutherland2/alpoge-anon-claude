@@ -1,6 +1,6 @@
 import P.SiegelModularVarieties.TangentSpaceHeights.SymCond
 import P.SiegelModularVarieties.ProductLieSubalgebras.ToCFinSumFinEquiv
-import P.SiegelModularVarieties.TangentSpaceHeights.ArtinLSeries
+import P.SiegelModularVarieties.TangentSpaceHeights.TangentArcHeightSteps
 set_option autoImplicit false
 noncomputable section
 namespace MixedSiegelBounds.ThetaHeightBounds

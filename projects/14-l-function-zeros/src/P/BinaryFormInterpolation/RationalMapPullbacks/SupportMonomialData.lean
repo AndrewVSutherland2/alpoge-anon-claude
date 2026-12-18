@@ -80,7 +80,7 @@ theorem addBound_543 (D : BinaryForms.Data M k) {e N : ℕ} {m : Multiset (Fin k
   | empty => simp
   | cons w r ih =>
     rw [Multiset.add_cons]
-    exact ih.trans (ZeroFreeHalfPlane.submoduleSystemSubLe_2 D (by rw [Multiset.card_add]; omega) w)
+    exact ih.trans (ZeroFreeHalfPlane.comapSections_le_cons D (by rw [Multiset.card_add]; omega) w)
 
 theorem addEqMultiset (D : BinaryForms.Data M k) (e : ℕ) (a b : Multiset (Fin k)) (n : ℕ) :
     ZeroFreeHalfPlane.subInProof_77 D e (a + b) n =

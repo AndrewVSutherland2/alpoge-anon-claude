@@ -6,7 +6,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.Submodule
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+namespace ArithmeticProofFramework.DyadicCycleBound.KeyRanks
 open Finset hPowIdentity_7 Classical
 open W (F)
 open Comp (CompCondition normedFieldEqNorm valuationLeOne kIdentity powStrictBound injectiveInProof sumIdentity)
@@ -128,7 +128,7 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
       fun o a r => o = if a = 1 then r else cond z.2 1 0
   have f2 := cardGtAIdentity hX condCardInjective hd (k := fun x z => centerInvariant (c x) z.1) (p := fun x z i => u x z (.inr i))
     (fun _ _ => .existsArithmeticAbelianHeights _) fun _ _ => .existsArithmeticAbelianHeights _
-  have f3Impl := submoduleSystemIdentity_17 hX (T := fun x => elimInr_60 (σ + 2) (d x)) (S := fun x z (i : Fin (σ + 1)) => u x z (.inr i.succ))
+  have f3Impl := sumProductDefinableOn_cycleOrientation hX (T := fun x => elimInr_60 (σ + 2) (d x)) (S := fun x z (i : Fin (σ + 1)) => u x z (.inr i.succ))
     (r := fun x z => u x z (.inl false)) (r' := fun x z => u x z (.inr 0)) (o := fun x z => u x z (.inl true))
     (by
       rintro z (k | i)
@@ -212,4 +212,4 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
     · exact ⟨h.1, by rw [← h.2, h.1.2.1, add_sub_cancel_right]⟩
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+end ArithmeticProofFramework.DyadicCycleBound.KeyRanks

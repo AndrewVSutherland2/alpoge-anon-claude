@@ -41,7 +41,7 @@ variable (𝕜 : Type) [RCLike 𝕜] {E m n : Type} [NormedAddCommGroup E] [Norm
 def AnalyticOnNhdMatrixCondition (f : E → Matrix m n 𝕜) (s : Set E) : Prop := ∀ i j, AnalyticOnNhd 𝕜 (fun x => f x i j) s
 def matrixInProof_35 (f : E → Matrix m n 𝕜) (x v : E) : Matrix m n 𝕜 := of fun i j => fderiv 𝕜 (fun y => f y i j) x v
 end
-def relativeInequalityAtDet (f : ℂ → ℝ) (u : ℂ) : ℝ :=
+def laplacian (f : ℂ → ℝ) (u : ℂ) : ℝ :=
   fderiv ℝ (fun z => fderiv ℝ f z 1) u 1 + fderiv ℝ (fun z => fderiv ℝ f z I) u I
 def HsInProof : Set ℂ := {u | 0 < u.im}
 def halfPlaneWeight (u : ℂ) : ℝ := ‖u + I‖ ^ 2 / u.im

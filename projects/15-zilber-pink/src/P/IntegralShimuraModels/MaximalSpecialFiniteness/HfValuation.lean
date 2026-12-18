@@ -271,7 +271,7 @@ theorem matrixInProof_758 {T : subgroupInProof} (hG : ∀ f : T.R, (∀ x, T.ev 
       have hc : T.ι f' / T.ι g' * T.ι g' = T.ι f' := div_mul_cancel₀ _ hNeInProof
       linear_combination (T.ι (m.z (I 0)) ^ (T.k * (T.n + 1)) * T.ι T.ν) * hc
     have hdegImpl : T.matrixInProof_16 (1 * (T.k * (T.n + 1)) + 1 + j) (m.z (I 0) ^ (T.k * (T.n + 1)) * T.ν * f') :=
-      matrixInProof_806 (matrixInProof_806 (matrixInProof_776 (m.z1Impl _) _) T.hNeInProof_2.2) hf'
+      matrixInProof_806 (matrixInProof_806 (matrixInProof_776 (m.z1Impl _) _) T.nu_ne_zero_and_weight_one.2) hf'
     have := matrixInProof_697 hG hg' hg0 hdegImpl hP
     have he2Impl : 1 * (T.k * (T.n + 1)) + 1 + j - j = T.k * (T.n + 1) + 1 := by omega
     rwa [he2Impl] at this

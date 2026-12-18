@@ -24,7 +24,7 @@ structure PairMemDomUpperData {A : ArithmeticGaussianGeometry} (d : ArakelovDegr
   ζ : ∀ P : Nat.Primes, BotStepLinesCases (p := P) (A.res P) n
   ζ' : ∀ P : Nat.Primes, BotStepLinesCases (p := P) (A.res P) n
   logInProof_11 : PrimesResLargeErrData d b C J (cardFactorialLinearIndependent (1 / 2) (subringMembership J) (Real.log J ^ b)) ζ
-  comapSubmodule_3 : ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 →
+  side_at_prime : ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 →
     PrimePowerModules.SideWindowsTheory.PrimeNeZeroLamSideData (subringMembership J) (cardFactorialLinearIndependent (1 / 2) (subringMembership J) (Real.log J ^ b)) (leCeilPrimes b J) (ζ' P) (ζ P)
 
 namespace PairMemDomUpperData

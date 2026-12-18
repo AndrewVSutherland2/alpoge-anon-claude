@@ -5,7 +5,7 @@ public import P.EffectiveHeightBounds.LinearRecurrences.NumberFieldPolynomialCon
 
 namespace Arithmetic.Roth.Subspace
 
-theorem normPowMetric : ArithmeticRothCondition_20 := by
+theorem normPowMetric : TorusPowReturnsNearOne := by
   intro n x hx η hη M
   have hynImpl : ∀ (l : Fin n) (q : ℕ), ‖(x l ^ (M + 1)) ^ q‖ = 1 := by
     intro l q

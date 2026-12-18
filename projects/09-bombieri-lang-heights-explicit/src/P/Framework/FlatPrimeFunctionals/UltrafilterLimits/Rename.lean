@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.UltrafilterFlat
-import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.SValid
+import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.IsRestriction
 import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.Local
 
 @[expose] public section
@@ -49,7 +49,7 @@ variable {I : Finset BinaryIndex} {E : Finset ℝ} {f : ColumnFunctional BinaryI
 include h hs
 
 theorem infinitePlaceLeLogHeight {c : ρ → κ} (hc : ∀ j j', s.v j' (c j) = if j' = j then 1 else 0) : ∑ j, s.β (c j) ≤ f s := by
-  have filterInProof_3 : StepSubmoduleSystemCondition (FilteredColumnSystem.identitySystem (fun j => s.x (c j)) fun j => s.β (c j)) s (Equiv.refl ρ) c :=
+  have filterInProof_3 : IsRestriction (FilteredColumnSystem.identitySystem (fun j => s.x (c j)) fun j => s.β (c j)) s (Equiv.refl ρ) c :=
     ⟨fun j i => (Matrix.one_apply (α := ℤ)).trans (hc i j).symm, fun _ => rfl, fun _ => rfl⟩
   exact (h.2.2 _ _ fun j => hs.1 (c j)).ge.trans (filterInProof_3.le h.1.mono (isAdmissibleInProof (fun _ => hs.1 _) _) hs)
 

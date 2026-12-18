@@ -87,7 +87,7 @@ def TangentLiftCondition : Prop := EssFiniteTypeDualNumberCondition → TangentI
 def LiftLangCondition_5 : Prop := EssFiniteTypeDualNumberCondition → IsFractionRingEssFiniteTypeCondition → AbelianVarietySpecCondition
 def LiftLangCondition_2 : Prop := NumberFieldIsAlgClosureCondition → Lift → AbelianVarietySpecCondition → LangImpl
 def DepConditionLiouvilleCondition : Prop := Lift → NumberFieldFinrankCondition
-def EtaleCoordinatesLangCondition : Prop :=
+def PTorsionFiniteCharP : Prop :=
   PrimeCharPCondition_135 → ValuationSubringInjectiveCondition_2 → PointConditionSpecCondition → EtaleCoordinates_2 → LangImpl → NumberFieldFinrankCondition → PrimeCharPCondition_185
 def ArithmeticAbelianHeightsCondition_138 : Prop := SchemeSpecCondition → PointConditionCondition_9
 def ArithmeticAbelianHeightsCondition_157 : Prop := IsCommMonObjPointConditionCondition → PrimeCharPCondition_185 → PointConditionCondition_9 → IsCommMonObjIsOpenImmersionCondition → IsCommMonObjPointConditionCondition_2

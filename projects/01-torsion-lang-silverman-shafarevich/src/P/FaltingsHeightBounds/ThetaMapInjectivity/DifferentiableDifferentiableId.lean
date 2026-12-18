@@ -76,7 +76,7 @@ private lemma bornologyIsBounded_3 {g K : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ)
   rw [hper]
   exact hC _ ⟨(x, y), ⟨hx, hy⟩, rfl⟩
 
-theorem differentiableDifferentiableId : MatrixSiegelCondition_32 := by
+theorem differentiableDifferentiableId : QuasiPeriodicEntireMapIsAffine := by
   intro g K τ F hK hτ hF hper
   choose μ hμ using hper
   have haddImpl : ∀ z w, F (z + w) = F z + (F w - F 0) := by

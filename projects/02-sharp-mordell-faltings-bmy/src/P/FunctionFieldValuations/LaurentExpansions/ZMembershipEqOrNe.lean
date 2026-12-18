@@ -33,8 +33,8 @@ variable [CharZero K] {W : ValuationSubring K} {f : L} {m : ℕ} {Q : Fin m → 
   {k : ℕ} {z : L} (h : ValuationSubringData_7) (hW : ∀ q : ℚ, (q : K) ∈ W)
 include h hW
 
-theorem comapSubmoduleMembership_7 (ht : ν.ContinuousOnClosedBallCondition) (hz : z ∈ pImpl (k • mvPolynomialEqAeval (Q i))) (hV : z ∈ (ν.logLeLogHeight i).1.V) :
-    z * comapSubmodule_5 (Q i) f ^ k ∈ subringInProof_112 ν i := by
+theorem mul_subEv_pow_mem (ht : ν.ContinuousOnClosedBallCondition) (hz : z ∈ pImpl (k • mvPolynomialEqAeval (Q i))) (hV : z ∈ (ν.logLeLogHeight i).1.V) :
+    z * subEv (Q i) f ^ k ∈ subringInProof_112 ν i := by
   obtain ⟨⟨o, u, -⟩, -, p, -⟩ := h.valuationSubringInProof_24 K L W hW f m Q ν ht i
   obtain ⟨u1, primrecGtUnpair⟩ := (p _).1 u
   refine (p _).2 ⟨mul_mem hV (pow_mem u1 k), fun P hP => ?_⟩
@@ -50,14 +50,14 @@ theorem detLogIffSubring (hz : z ∈ pImpl (k • mvPolynomialEqAeval (Q i))) (h
   h.locality K L W hW f ν.tr U hU hf z (fun b hb _ => hV _ hb) fun P hP => finitePlaceLeOne hz fun e =>
     c (by rw [← hP, e]; exact (ν.centre i).symm)
 
-theorem aevalAevalEqZero (ht : ν.ContinuousOnClosedBallCondition) {J : L →ₐ[K] K⸨X⸩} (hJImpl : InfinitePlaceFinitePlaceCondition (Q i) (comapSubmodule_5 (Q i) f) J)
+theorem aevalAevalEqZero (ht : ν.ContinuousOnClosedBallCondition) {J : L →ₐ[K] K⸨X⸩} (hJImpl : InfinitePlaceFinitePlaceCondition (Q i) (subEv (Q i) f) J)
     (hz : z ∈ pImpl (k • mvPolynomialEqAeval (Q i))) (hV : ∀ V ∈ isReducedCompleteOrthogonal W f, z ∈ V.V) (hc : ∀ l ≤ 0, W.valuation ((J z).coeff l) < 1) :
     ∀ V ∈ isReducedCompleteOrthogonal W f, V.polynomialIdentity z = 0 := by
   obtain ⟨⟨-, u, o⟩, one, p, -⟩ := h.valuationSubringInProof_24 K L W hW f m Q ν ht i
   obtain ⟨_, _, bV, bbImpl, -⟩ := h.basic K L W hW
   have z0 := hV _ (ν.hMem_4 i)
   have a0 : (ν.logLeLogHeight i).2.1 ((ν.logLeLogHeight i).1.polynomialIdentity z) < 1 := by
-    have := ((h.valuationSubringInProof_52 K L W hW f m Q ν ht i J hJImpl _ (comapSubmoduleMembership_7 h hW ht hz z0)).2 (k + 1)).1 fun l hl => by
+    have := ((h.valuationSubringInProof_52 K L W hW f m Q ν ht i J hJImpl _ (mul_subEv_pow_mem h hW ht hz z0)).2 (k + 1)).1 fun l hl => by
       have := ((h.valuationSubringInProof_20 K L _ _).2 J hJImpl z).2.2 k (l - k)
       rw [zpow_natCast, sub_add_cancel] at this
       rw [this]
@@ -85,7 +85,7 @@ theorem aevalAevalEqZero (ht : ν.ContinuousOnClosedBallCondition) {J : L →ₐ
           rw [hb.2]; simp⟩))).2⟩
   exact fun V a => (this.ge a).2
 
-theorem zMembership_35 (ht : ν.ContinuousOnClosedBallCondition) {J : L →ₐ[K] K⸨X⸩} (hJImpl : InfinitePlaceFinitePlaceCondition (Q i) (comapSubmodule_5 (Q i) f) J)
+theorem zMembership_35 (ht : ν.ContinuousOnClosedBallCondition) {J : L →ₐ[K] K⸨X⸩} (hJImpl : InfinitePlaceFinitePlaceCondition (Q i) (subEv (Q i) f) J)
     (hz : z ∈ pImpl (k • mvPolynomialEqAeval (Q i))) (hc : ∀ l ≤ 0, (J z).coeff l ∈ W) : ∀ V ∈ isReducedCompleteOrthogonal W f, z ∈ V.V := by
   obtain ⟨-, -, bV, -⟩ := h.basic K L W hW
   obtain ⟨fin, ne, -⟩ := h.closure K L W hW f ν.tr
@@ -112,7 +112,7 @@ open InvMulLtOneLocalityTheory
 theorem zMembershipEqOrNe (h : ValuationSubringData_7) : LaurentExpansions.RealRangeCondition := by
   intro K L _ _ _ _ _ _ W hW f m Q ν ht i J hJImpl k z hz hc
   have hV := zMembership_35 h hW ht hJImpl hz hc
-  refine ⟨comapSubmoduleMembership_7 h hW ht hz (hV _ (ν.hMem_4 i)), fun j => ?_⟩
+  refine ⟨mul_subEv_pow_mem h hW ht hz (hV _ (ν.hMem_4 i)), fun j => ?_⟩
   rcases eq_or_ne j i with rfl | c
   · rcases le_or_gt ((Q j).1 z) 1 with e | e
     · have := ((h.valuationSubringInProof_20 K L _ _).2 J hJImpl z).2.1 0 e

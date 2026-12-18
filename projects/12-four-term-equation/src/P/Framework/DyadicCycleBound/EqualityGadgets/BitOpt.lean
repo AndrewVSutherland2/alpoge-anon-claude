@@ -38,7 +38,7 @@ end data
 def submoduleInProof_303 (π : D → Equiv.Perm X) (cl : intermediateFieldInProof_6 D IsSymmSubCondition → Bool → Fin 𝒜.z → Λ) (n : intermediateFieldInProof_6 D IsSymmSubCondition → X → (R → F) → ℕ)
     (bit : (TwoFamGenSymData D IsSymmSubCondition × X) × Fin 𝒜.z → Bool ⊕ Unit → R) (ψ : Bool ⊕ Bool → (Fin 4 → Fin 4 → 𝒜.W) → submoduleInProof_3)
     (ω : R → F) (a : X × FrameCondition D IsSymmSubCondition → Λ → 𝒜.W) : submoduleInProof_3 :=
-  adjoinEqTop (sumMemSubmodule_2 π cl (n · · ω) a) * ∏ g, ∏ o, mulIdentity_50 (𝓦 := 𝒜.relativeInequalityAt_3) ψ (toAffinePoint (injectiveInjective (n · · ω) o g))
+  adjoinEqTop (sumMemSubmodule_2 π cl (n · · ω) a) * ∏ g, ∏ o, mulIdentity_50 (𝓦 := 𝒜.tensorClass) ψ (toAffinePoint (injectiveInjective (n · · ω) o g))
     (ofNatCond_2 cl g (injectiveInjective (n · · ω) o g)) (fun j => encodeBound_2 (submoduleCard_2 bit o ω g j))
     (∀ j : Fin 𝒜.z, ActValidCondition (j < toAffinePoint (injectiveInjective (n · · ω) o g)) (submoduleCard_2 bit o ω g j)) fun v => a (injectiveInjective_2 π g v o)
 
@@ -69,7 +69,7 @@ lemma powerSeriesExpand {lab : R → Option (ℕ × Bool)} {ψ : Bool ⊕ Bool �
 variable {bit : (TwoFamGenSymData D IsSymmSubCondition × X) × Fin 𝒜.z → Bool ⊕ Unit → R} {G : (R → F) → Prop}
 
 lemma monoConditionGtSubmodule (A : IsCompactIsOpenCondition 𝒜.W) (o : X) (hμ : MonoCondition 𝒜.Γ c₁ (evalGtIdentity n bit o)) (g : TwoFamGenSymData D IsSymmSubCondition) (v : Fin 4) (j : Option (Fin 𝒜.z)) :
-    MonoCondition 𝒜.Γ (19 * c₁ + 6000) fun ω => submoduleInProof_256 (𝓦 := 𝒜.relativeInequalityAt_3) A (!opt (evalGtIdentity n bit o ω)) (toAffinePoint (injectiveInjective (n · · ω) o g))
+    MonoCondition 𝒜.Γ (19 * c₁ + 6000) fun ω => submoduleInProof_256 (𝓦 := 𝒜.tensorClass) A (!opt (evalGtIdentity n bit o ω)) (toAffinePoint (injectiveInjective (n · · ω) o g))
       (ofNatCond_2 cl g (injectiveInjective (n · · ω) o g)) (fun j => encodeBound_2 (submoduleCard_2 bit o ω g j))
       (∀ j : Fin 𝒜.z, ActValidCondition (j < toAffinePoint (injectiveInjective (n · · ω) o g)) (submoduleCard_2 bit o ω g j)) v j := by
   rcases j with _ | j
@@ -79,7 +79,7 @@ lemma monoConditionGtSubmodule (A : IsCompactIsOpenCondition 𝒜.W) (o : X) (h�
   · have maximalIdealEqLog := MonoCondition.pi fun i : Fin 8 => hμ.cardGt_12 (fun t : Fin 𝒜.z × Fin 8 => bit ((g, o), t.1))
       (fun t s b => (t.1 < toAffinePoint (s g).1 ∧ t.2 < elimRow (!opt s) (encodeBound_2 b)) ∧
         Fintype.equivFin _ t < Fintype.equivFin _ (j, i)) (subringInProof_5.fin.inlMemInr (subringInProof_5.coeffEqSupport _))
-    refine ((((hμ.evalEqZero (MonoCondition.cardGt_9 (bit ((g, o), j)))).evalEqZero maximalIdealEqLog).map fun s => submoduleInProof_262 (𝓦 := 𝒜.relativeInequalityAt_3) A (!opt s.1.1)
+    refine ((((hμ.evalEqZero (MonoCondition.cardGt_9 (bit ((g, o), j)))).evalEqZero maximalIdealEqLog).map fun s => submoduleInProof_262 (𝓦 := 𝒜.tensorClass) A (!opt s.1.1)
       (toAffinePoint (s.1.1 g).1) (ofNatCond_2 cl g (s.1.1 g).1) v j (encodeBound_2 s.1.2) s.2).mono (by simp; omega)).congr fun ω => ?_
     simp only [submoduleInProof_256, Option.elim, finrankLeMinpoly, ← depIdentity_3]; rfl
 
@@ -91,7 +91,7 @@ lemma mvPolynomialGtBit {A : IsCompactIsOpenCondition 𝒜.W} {ψ : Bool ⊕ Boo
       fun ω a => adjoinEqTop (InlInjectiveInjectiveCondition π cl (n · · ω) (evalGtIdentity n bit · ω) (fun o => opt (evalGtIdentity n bit o ω)) a) := by
   refine (mvPolynomialInProof_2.opMvPolynomial_2 (SubmoduleParSubalgebraMatrixBindData := fun ω a => adjoinEqTop (sumMemSubmodule_2 π cl (n · · ω) a)) ((subringInProof_5.coeffEqSupport Bool).inlMemInr subringInProof_5.fin) ?_ (injectiveInjective_2 π) (injectiveInjectiveInjective π)
     (fun g o v u => ?_) (fun g o => monoConditionGtSubmodule A o (hμ o) g)
-    (fun g o ω => mulIdentityRow (𝓦 := 𝒜.relativeInequalityAt_3) (hA _) (hψ _) ?_ _ _ _) (fun ω hω => ?_) h).congr fun ω a => (mulIdentity_11 ..).symm
+    (fun g o ω => mulIdentityRow (𝓦 := 𝒜.tensorClass) (hA _) (hψ _) ?_ _ _ _) (fun ω hω => ?_) h).congr fun ω a => (mulIdentity_11 ..).symm
   · have := 𝒜.hz.out; simp [subringInProof_5]; nlinarith [sq_nonneg 𝒜.z]
   · exact ((hμ o).map fun s => CondLenCondition (toAffinePoint (s g).1) ((s g).2 !opt s) v u).mono (by omega)
   · have := injectiveInjectiveBound (n := (n · · ω)) o g; have := hn (toAffinePoint_6 g) o ω; omega

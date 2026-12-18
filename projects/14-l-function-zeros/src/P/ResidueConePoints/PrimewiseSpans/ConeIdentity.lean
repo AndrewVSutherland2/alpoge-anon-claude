@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueConePoints.PrimewiseSpans.OnePointZMod
+public import P.ResidueConePoints.PrimewiseSpans.AffineProfile
 
 @[expose] public section
 
@@ -58,9 +58,9 @@ private theorem rangeEqSum_2 (r : ℕ) : ∑ i : Fin (r + 1), ProjectiveLineCone
 theorem coneIdentity_60 {n r : ℕ} {a : ℝ≥0} (ha : 0 < a) {b c : ℕ → ℝ → ℝ≥0}
     (hb : ZeroFreeHalfPlane.MeasurableCondition n b) (hc : ZeroFreeHalfPlane.MeasurableCondition n c) (hb01 : ∀ j μ, b j μ = 0 ∨ b j μ = 1)
     (hbs : ∀ j μ, b j μ ≠ 0 → μ ∈ windowRange p ∧ (a : ℝ) ≤ μ ∧ μ ≤ 1.4 * a) :
-    3 * coneInProof_3 p n (a • artinLSeries_2 r b c) ((3 * a) • matrixZModToNNReal r a b c) - matrixZModRange p n ((3 * a) • matrixZModToNNReal r a b c) =
+    3 * coneInProof_3 p n (a • affineProfile r b c) ((3 * a) • matrixZModToNNReal r a b c) - matrixZModRange p n ((3 * a) • matrixZModToNNReal r a b c) =
       coneInProof_3 p n ((3 * a) • matrixZModToNNReal r a b c) ((3 * a) • matrixZModToNNReal r a b c) := by
-  set K := a • artinLSeries_2 r b c with hK
+  set K := a • affineProfile r b c with hK
   set onePoint_31 := (3 * a) • matrixZModToNNReal r a b c with depInProof_136
   obtain ⟨hbmImpl, ⟨BbImpl, hBBound_6⟩, -, -⟩ := hb
   obtain ⟨hcmImpl, ⟨Bc, hBc⟩, -, -⟩ := hc

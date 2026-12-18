@@ -6,7 +6,7 @@ public import Mathlib.RingTheory.Frobenius
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField IsDedekindDomain
 open scoped Pointwise
@@ -71,4 +71,4 @@ theorem existsIsEulerFactor [IsGalois K L] {V : Type} [AddCommGroup V] [Module �
   exact ⟨fun z => LinearMap.det (1 - z • A), Q, inferInstance, hQ, σ, isIntegralInProof_184, A,
     fun x => rfl, fun z => rfl⟩
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

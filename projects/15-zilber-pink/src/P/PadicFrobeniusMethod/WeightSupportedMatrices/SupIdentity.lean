@@ -91,7 +91,7 @@ theorem bindEqAdd {n : ℕ} (d : (p : e.w.V) ∣ π) (T : MatrixMvPolynomialCond
   convert c i using 1
   simp only [Pi.sub_apply] at hb u
   linear_combination hb + u
-theorem evalDistinctEqComapSubmodule (γ : TwoFamGenSymData e.H e.μ e.w.V) (d : (p : e.w.V) ∣ π) {M : FlipCondition e.s.N e.w.V} (a : DerivationSubmoduleDiagonalCondition e.H ⊤ (1 + π • M)) (Λ : ChevalleyGroups.LtImpl e.l) :
+theorem exists_parabolic_exp_factorization (γ : TwoFamGenSymData e.H e.μ e.w.V) (d : (p : e.w.V) ∣ π) {M : FlipCondition e.s.N e.w.V} (a : DerivationSubmoduleDiagonalCondition e.H ⊤ (1 + π • M)) (Λ : ChevalleyGroups.LtImpl e.l) :
     ∃ ζ ω : MatrixMvPolynomialCondition e.s.N e.w.V → MatrixMvPolynomialCondition e.s.N e.w.V, ∀ z, SubmoduleCondition e.H e.μ Λ z → SubmoduleCondition e.H e.μ Λ (ζ z) ∧ SubmoduleCondition e.H e.μ ⊤ (ω z) ∧
       AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (ex e.H (-ω z) * (1 + π • M) * ex e.H (ζ z)) ∧
       (∀ i, (e.H.wt i ∈ Λ → ω z i = z i) ∧ π ∣ (ω z - z) i ∧ π ∣ (ζ z - z) i) ∧ ∀ t z', SubmoduleCondition e.H e.μ Λ z' →

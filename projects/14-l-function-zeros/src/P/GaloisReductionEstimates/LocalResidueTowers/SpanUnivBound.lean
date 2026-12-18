@@ -1,6 +1,6 @@
 module
 public import P.GaloisReductionEstimates.LocalResidueTowers.ToNNReal
-public import P.GaloisReductionEstimates.LocalResidueTowers.ToNNReal2
+public import P.GaloisReductionEstimates.LocalResidueTowers.PairsExceptWith
 
 @[expose] public section
 

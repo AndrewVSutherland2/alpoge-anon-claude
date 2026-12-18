@@ -1,4 +1,4 @@
-import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.ProveClosedDistanceConstraints
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.CommutatorBoundAndPairClosure
 set_option autoImplicit false
 noncomputable section
 namespace SiegelModularVarieties.GaloisOrbitLemmas.G

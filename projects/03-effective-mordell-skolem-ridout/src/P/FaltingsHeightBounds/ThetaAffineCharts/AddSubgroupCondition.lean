@@ -60,7 +60,7 @@ def LogFactorialCondition_4 : Prop :=
 
 def AddSubgroupCondition_10 : Prop :=
   ∀ (M₁ : ℕ → ℕ → ℕ) (C₁ : ℕ → ℕ → ℕ → ℕ → ℕ) (D : ℕ → ℕ → ℕ → ℕ) (addSubgroupInProof_2 : ℕ → ℕ → ℝ),
-    MatrixSiegelCondition_21 M₁ C₁ → IntermediateFieldAlgebraicClosure_25 D → IntermediateFieldAlgebraicClosure_34 addSubgroupInProof_2 →
+    ThetaNullHeightBoundWith M₁ C₁ → IntermediateFieldAlgebraicClosure_25 D → IntermediateFieldAlgebraicClosure_34 addSubgroupInProof_2 →
       IntermediateFieldAlgebraicClosure_22 (fun g n => 8 * M₁ (8 * g) n) D (addSubgroupRange C₁ D addSubgroupInProof_2)
 
 theorem existsNatOneDivLtHgood {M₀ : ℕ → ℕ → ℕ} {D : ℕ → ℕ → ℕ → ℕ} {C : ℕ → ℕ → ℕ → ℕ → ℝ}
@@ -92,7 +92,7 @@ theorem hgood_3 {D : ℕ → ℕ → ℕ → ℕ} (h : IntermediateFieldAlgebrai
 
 theorem logFactorialGt_3 (hS : AddSubgroupCondition_10)
     (hR : LogFactorialCondition_4) {M₁ : ℕ → ℕ → ℕ} {C₁ : ℕ → ℕ → ℕ → ℕ → ℕ}
-    {D : ℕ → ℕ → ℕ → ℕ} (hθ : MatrixSiegelCondition_21 M₁ C₁) (hA : IntermediateFieldAlgebraicClosure_25 D) :
+    {D : ℕ → ℕ → ℕ → ℕ} (hθ : ThetaNullHeightBoundWith M₁ C₁) (hA : IntermediateFieldAlgebraicClosure_25 D) :
     IntermediateFieldAlgebraicClosure_22 (fun g n => 8 * M₁ (8 * g) n) D
       (addSubgroupRange C₁ D fun D _ => logFactorial_5 D) :=
   hS M₁ C₁ D _ hθ hA hR

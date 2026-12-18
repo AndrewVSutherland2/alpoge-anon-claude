@@ -25,7 +25,7 @@ theorem ComputableMatrixCondition_2.linearUnitLowLevel (h : ComputableMatrixCond
   subalgebraMatrixComputable_3 hβ algebraMapAlgebraicNumbers linearUnit (h.linearUnit_2 hβ) (lowLevel hβ (h.factorialInProof_45 hβ))
     sMembership_13
 
-theorem levelBGt (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.MatrixSiegelCondition_4) : ComputableMatrixConditionCondition_3 :=
+theorem levelBGt (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.ThetaNullHeightBound) : ComputableMatrixConditionCondition_3 :=
   have ⟨_, _, h, level⟩ := factorialDivisibility h
   funPropGood fun b => (bGt_2 h level b).linearUnitLowLevel (.const b)
 

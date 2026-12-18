@@ -5,7 +5,7 @@ public import P.ResidueBoxProfiles.RampProfileBounds.EnvRLe
 public import P.ResidueBoxProfiles.RampProfileBounds.LogConditionGtCore
 public import P.ResidueBoxProfiles.RampProfileBounds.CoreMembership
 public import P.ResidueBoxProfiles.RampProfileBounds.MatrixConditionBound
-public import P.GaloisReductionEstimates.RationalBoxSums.MatrixBound2
+public import P.GaloisReductionEstimates.RationalBoxSums.IsUniformLocalOfPi
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.ValuePosDivPos
 public import P.ResidueBoxProfiles.SqrtDistanceBounds.Matrix2
 public import P.ResidueBoxFamilies.OrderReduction.MatrixInProofShift

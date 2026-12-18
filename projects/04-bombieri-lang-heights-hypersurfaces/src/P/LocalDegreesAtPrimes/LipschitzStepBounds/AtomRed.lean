@@ -1,7 +1,7 @@
 module
 
 public import P.LocalDegreesAtPrimes.LipschitzStepBounds.SublatticeSubCondition2
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 
 @[expose] public section
 

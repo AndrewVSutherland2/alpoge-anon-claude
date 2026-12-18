@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition2
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
 section
@@ -104,8 +104,8 @@ def WittSubstDegreeBound : Prop := PrimeSubmoduleCondition → PrimeRestrictSupp
 
 def CardMvPolynomialCondition_19 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
   Fintype.card φ ≤ k → 0 < n → n ≤ k →
-  ∀ (AevalIdentitySubmoduleSystem : ℕ) (J : ℝ) (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
-    (τ : ι → ℝ) (γ : ℕ → ℝ), 0 < J → ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ →
+  ∀ (argumentInProof_169 : ℕ) (J : ℝ) (z : ι → ℤ) (ρ : κ → MvPolynomial ι ℤ) (u : ℕ → φ → MvPolynomial ι ℤ) (g : ℕ → φ → ℕ)
+    (τ : ι → ℝ) (γ : ℕ → ℝ), 0 < J → ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ →
   (∀ l, 0 ≤ τ l ∧ (varWeight n k τ l : ℝ) ≤ mvPolynomialSupport n k * τ l + 1 ∧ varWeight n k τ l ≤ (n + 1) * k ^ 2) ∧
   (∀ i < s, 0 ≤ γ i ∧ γ i ≤ (k : ℝ) ^ 2 / 4 ∧ (mvPolynomialSupport n k : ℝ) * γ i + n * k ≤ arithmeticInProof_15 n k γ i ∧
     n * k + arithmeticInProof_15 n k γ i ≤ arithmeticInProof_29 n k ∧ subgroupInProof_14 n k * arithmeticInProof_15 n k γ i ≤ inrAevalIff_2 k γ i) ∧
@@ -113,4 +113,4 @@ def CardMvPolynomialCondition_19 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [F
 
 def ArithmeticCondition_330 : Prop := PrimeSubmoduleCondition → PrimeRestrictSupportCondition → MvPolynomialPrimeCondition_11 → NumberFieldGermCondition → MvPolynomialPrimeCondition_4 → MvPolynomialPrimeCondition_5 → CardMvPolynomialCondition_19 → CardMvPolynomialCondition_10
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

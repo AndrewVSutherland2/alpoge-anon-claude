@@ -6,7 +6,7 @@ public import P.BombieriLangHeights.ExplicitTowerBounds.DerivIdealSheafIteratePo
 noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
-open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftLangCondition Arithmetic.DivisorialModels Real
+open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Arithmetic.ExplicitHeights.LiftFormValueInequality Arithmetic.DivisorialModels Real
 
 namespace LiftCondition_35
 

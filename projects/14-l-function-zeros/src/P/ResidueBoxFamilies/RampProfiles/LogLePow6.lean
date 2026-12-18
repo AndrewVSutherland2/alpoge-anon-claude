@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ThinNEq
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.Quantitative
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.ResidueBoxFamilies.RampProfiles.PowBound
 public import P.ResidueBoxFamilies.RampProfiles.LogLeSqrt2
 public import P.ResidueBoxFamilies.RampProfiles.LogLeOfApply
@@ -31,7 +31,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 open Classical
 
 set_option maxHeartbeats 800000 in
-theorem logLePow_78 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ : ℝ, ∀ C : ℝ, C₀ ≤ C →
+theorem logLePow_78 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce → ∃ C₀ : ℝ, ∀ C : ℝ, C₀ ≤ C →
     ∀ A : ℝ, ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c →
     ∀ (Θ B x : ℝ) (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h η : ℝ) (m r : ℕ) (σ₀ : Type) [Fintype σ₀] [DecidableEq σ₀]
       (g : σ₀ → ℤ → ℕ) (q q' : ℕ) [NeZero q] [NeZero q'] (unpairPair : ℕ) (D R o ε U δ : ℝ),
@@ -232,10 +232,10 @@ theorem logLePow_78 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
     rcases v with _ | u <;> simp [ArtinLSeries.Filter.padicIntDistinct] <;> norm_num
   have hRangeDistinct_2 : 0 ≤ (r : ℝ) * Real.sqrt (r + 1) * equivRefl :=
     mul_nonneg (mul_nonneg (Nat.cast_nonneg r) (Real.sqrt_nonneg _)) hEquivReflEqBy_2
-  have hlab : ∀ i : Fin 3, CondSuccCondition (FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i))
-        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.artinLSeriesFilter_2 i) 0 (famBox_5 r S.st.y)))
-      (FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i))
-        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.artinLSeriesFilter_2 i) 0
+  have hlab : ∀ i : Fin 3, CondSuccCondition (FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.threePoints i))
+        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.threePoints i) 0 (famBox_5 r S.st.y)))
+      (FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.threePoints i))
+        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.threePoints i) 0
           (famBox_5 r (FamImpl.pi fun a => (J a).toNeZeroSubmoduleZModDigitsData.toFamImpl))))
       (4 * (r * Real.sqrt (r + 1) * equivRefl)) := fun i =>
     existsEqAddOfLeIterateAddApplySubset (CondSuccCondition.smul _ (ShiftedCoefficientFamilies.evalIdentity_33 (q' := fun _ : σ₀ × Fin (r + 1) => q') _ 0 hrows))
@@ -252,9 +252,9 @@ theorem logLePow_78 (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries
         ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') v 0 (famBox_5 r S.st.y))
       (3 * (4 * (C₄ * r ^ 2 * o + sc.T ^ (-(9 / 10 : ℝ))) + 4 / (2 / 5 * h))) := by
     have h0 := CondSuccCondition.smul 3 (pointsInProof_2 ArtinLSeries.Filter.injectiveInProof_2 hptImpl (by norm_num) hNNRealIdentity_2 hCardLeR
-      (fun i => FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.artinLSeriesFilter_2 i))
-        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.artinLSeriesFilter_2 i) 0 (famBox_5 r S.st.y)))
-      (fun i => by rw [hϖ]; exact hCoeffConditionFam (ArtinLSeries.Filter.artinLSeriesFilter_2 i)))
+      (fun i => FamImpl.smul (ArtinLSeries.Filter.padicIntDistinct (ArtinLSeries.Filter.threePoints i))
+        (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : σ₀ × Fin (r + 1) => q') (ArtinLSeries.Filter.threePoints i) 0 (famBox_5 r S.st.y)))
+      (fun i => by rw [hϖ]; exact hCoeffConditionFam (ArtinLSeries.Filter.threePoints i)))
     refine existsEqAddOfLeIterateAddApplySubset h0 (le_of_eq ?_)
     rw [hϖ]
     norm_num

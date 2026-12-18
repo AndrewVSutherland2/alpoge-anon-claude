@@ -1,7 +1,7 @@
 import P.AbcPolynomialMethod.PrimitiveElementConstants.BGtHeightRootFramesData
 import P.NumberFieldAbc.UniformEffectiveAlgebra.ArithmeticVariantsCondition2
 import P.NumberFieldAbc.UniformEffectiveAlgebra.MonotoneConditionCondition
-import P.NumberFieldAbc.UniformEffectiveAlgebra.LangCondition
+import P.NumberFieldAbc.UniformEffectiveAlgebra.FactorHeightBound
 import P.NumberFieldAbc.UniformEffectiveAlgebra.IteratedPreimage
 import P.NumberFieldAbc.UniformEffectiveAlgebra.Reindex
 import P.NumberFieldAbc.UniformEffectiveAlgebra.Point

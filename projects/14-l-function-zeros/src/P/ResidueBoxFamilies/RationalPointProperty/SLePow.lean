@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix
 public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.FamZMod
 public import P.ResidueBoxFamilies.RationalPointProperty.MinGt
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroLeLog

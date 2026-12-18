@@ -5,7 +5,7 @@ set_option autoImplicit false
 namespace SmoothHypersurfaces.EffectiveFormImpl
 open MvPolynomial NumberField IsDedekindDomain
 
-theorem szpiro_3.ackBound (fromBlocksIdentity : SmoothHypersurfacesEffectiveForm) (c : ℕ) {c₁ r b b' P : ℕ} {D : ℝ} (r1 : 1 ≤ r) (D1 : 1 ≤ D) (b0Impl : 0 < b) (hValuePos_42 : 0 < b') (P0 : 0 < P)
+theorem HeightParameterBound.ackBound (fromBlocksIdentity : SmoothHypersurfacesEffectiveForm) (c : ℕ) {c₁ r b b' P : ℕ} {D : ℝ} (r1 : 1 ≤ r) (D1 : 1 ≤ D) (b0Impl : 0 < b) (hValuePos_42 : 0 < b') (P0 : 0 < P)
     (h : (b : ℝ) ≤ valuationLePow c₁ r D) (h' : (b' : ℝ) ≤ valuationLePow c₁ r D) : ∃ H : ℝ, 1 ≤ H ∧ valuationLePow c r ((b * b' * P : ℕ) * D) ≤ H ∧
       r * Real.log H ≤ (2 * r) ^ (c + c + (c₁ + c₁) + 4) * (1 + Real.log P + Real.log D) := by
   have colIdentityMemValuationSubring : (1 : ℝ) ≤ P := Nat.one_le_cast.2 P0
@@ -81,7 +81,7 @@ theorem szpiro_4 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveFor
     refine SubgroupEqDivIffTheory.move constantCoeffEqAdd _ (SubgroupEqDivIffTheory.mvPolynomialIdentity _ (Units.ne_zero _) (mm _ w.1) (SubgroupEqDivIffTheory.addIdentity_21 _ primrecGtUnpair (mm _ w.2))) (fun i j => ⟨mm _ (hb v i j).1, ?_⟩) (powBoundInProof v fun m => i2Impl S v m wittVector)
     rw [mul_inv_rev, inv_inv]
     exact SubgroupEqDivIffTheory.addIdentity_21 _ u1 (mm _ (hb v i j).2)
-  obtain ⟨H, H1, H2, H3Impl⟩ := szpiro_3.ackBound matrixMeasure (cm (n + d)) Module.finrank_pos D1 b0Impl hValuePos_42 P0 fromBlocksIdentity bl'
+  obtain ⟨H, H1, H2, H3Impl⟩ := HeightParameterBound.ackBound matrixMeasure (cm (n + d)) Module.finrank_pos D1 b0Impl hValuePos_42 P0 fromBlocksIdentity bl'
   refine ⟨α, γ * h, fun β => ?_⟩
   have y := (sh K _).2.1 H H1 ⟨(hh β).1, fun ι => ((hh β).2 ι).trans H2⟩
   rw [SubgroupEqDivIffTheory.mulIdentity_596, (constantCoeffEqAdd n K F).2.1] at y

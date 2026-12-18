@@ -333,7 +333,7 @@ theorem aevalIdentity_758 {δ : FlipCondition n ℚ} (hδ : ∀ a, δ * ad L ℚ
     (hs : (minpoly ℚ δ).Separable) {P : ℚ[X]} (hP : AevalCondition_10 (rtImpl δ) P) :
     ∀ a, aeval δ P * ad L ℚ a = ad L ℚ (aeval δ P *ᵥ a) * aeval δ P := by
   set hAlgebraMapIdentity_37 := δ.map (algebraMap ℚ ℂ) with algebraMapInProof_201
-  set AevalIdentitySubmoduleSystem := aeval hAlgebraMapIdentity_37 P with hUnderNeBot
+  set argumentInProof_169 := aeval hAlgebraMapIdentity_37 P with hUnderNeBot
   have m0 := minpoly.ne_zero (isIntegralInProof_36 δ)
   have traceInProof_6 : ∀ z, hAlgebraMapIdentity_37 * ad L ℂ z = ad L ℂ (hAlgebraMapIdentity_37 *ᵥ z) * hAlgebraMapIdentity_37 := mulIdentity_1268 L (algebraMap ℚ ℂ) δ hδ
   have submoduleInProof_287 : ∀ (c : ℂ) (u : Fin n → ℂ), ad L ℂ (c • u) = c • ad L ℂ u := fun c u => (matrixInProof_859 L ℂ).map_smul c u
@@ -349,7 +349,7 @@ theorem aevalIdentity_758 {δ : FlipCondition n ℚ} (hδ : ∀ a, δ * ad L ℚ
     rw [Matrix.mulVec_mulVec, traceInProof_6, ← Matrix.mulVec_mulVec, hvImpl, hu, submoduleInProof_287, Matrix.mulVec_smul, Matrix.smul_mulVec,
       smul_smul, mul_comm]
   have logHeightLeFinrank : ∀ (μ ν : ℂ) (u v : Fin n → ℂ), hAlgebraMapIdentity_37 *ᵥ u = μ • u → hAlgebraMapIdentity_37 *ᵥ v = ν • v →
-      AevalIdentitySubmoduleSystem *ᵥ (ad L ℂ u *ᵥ v) = ad L ℂ (AevalIdentitySubmoduleSystem *ᵥ u) *ᵥ (AevalIdentitySubmoduleSystem *ᵥ v) := by
+      argumentInProof_169 *ᵥ (ad L ℂ u *ᵥ v) = ad L ℂ (argumentInProof_169 *ᵥ u) *ᵥ (argumentInProof_169 *ᵥ v) := by
     intro μ ν u v hu hvImpl
     rw [hUnderNeBot, aevalIdentity_163 hu, aevalIdentity_163 hvImpl, submoduleInProof_287, Matrix.mulVec_smul, Matrix.smul_mulVec, smul_smul]
     by_cases h0 : ad L ℂ u *ᵥ v = 0
@@ -369,15 +369,15 @@ theorem aevalIdentity_758 {δ : FlipCondition n ℚ} (hδ : ∀ a, δ * ad L ℚ
   have htop := (Module.End.isSemisimple_of_squarefree_aeval_eq_zero hsq hz).iSup_eigenspace_eq_top
   have powIff_10 : ∀ (μ : ℂ) (u : Fin n → ℂ), u ∈ Module.End.eigenspace (Matrix.toLinAlgEquiv' hAlgebraMapIdentity_37) μ → hAlgebraMapIdentity_37 *ᵥ u = μ • u := by
     intro μ u hu; rw [Module.End.mem_eigenspace_iff] at hu; simpa using hu
-  have h1 : ∀ (μ : ℂ) (u : Fin n → ℂ), hAlgebraMapIdentity_37 *ᵥ u = μ • u → matrixInProof_482 L AevalIdentitySubmoduleSystem u = 0 := by
+  have h1 : ∀ (μ : ℂ) (u : Fin n → ℂ), hAlgebraMapIdentity_37 *ᵥ u = μ • u → matrixInProof_482 L argumentInProof_169 u = 0 := by
     intro μ u hu
-    have hk : LinearMap.ker (Matrix.toLin' (matrixInProof_482 L AevalIdentitySubmoduleSystem u)) = ⊤ := by
+    have hk : LinearMap.ker (Matrix.toLin' (matrixInProof_482 L argumentInProof_169 u)) = ⊤ := by
       rw [eq_top_iff, ← htop, iSup_le_iff]
       intro ν v hvImpl
       rw [LinearMap.mem_ker, Matrix.toLin'_apply, matrixEqMul_39, Matrix.sub_mulVec, ← Matrix.mulVec_mulVec,
         ← Matrix.mulVec_mulVec, logHeightLeFinrank μ ν u v hu (powIff_10 ν v hvImpl), sub_self]
     exact Matrix.toLin'.injective (by rw [LinearMap.ker_eq_top.1 hk, map_zero])
-  have hF : matrixInProof_482 L AevalIdentitySubmoduleSystem = 0 := by
+  have hF : matrixInProof_482 L argumentInProof_169 = 0 := by
     refine LinearMap.ker_eq_top.1 (eq_top_iff.2 ?_)
     rw [← htop, iSup_le_iff]
     intro μ u hu
@@ -385,7 +385,7 @@ theorem aevalIdentity_758 {δ : FlipCondition n ℚ} (hδ : ∀ a, δ * ad L ℚ
   intro a
   have e := congrArg (fun F => F (fun i => algebraMap ℚ ℂ (a i))) hF
   simp only [matrixEqMul_39, LinearMap.zero_apply, sub_eq_zero] at e
-  have hQ : AevalIdentitySubmoduleSystem = (aeval δ P).map (algebraMap ℚ ℂ) := (aevalIdentity_234 δ P).symm
+  have hQ : argumentInProof_169 = (aeval δ P).map (algebraMap ℚ ℂ) := (aevalIdentity_234 δ P).symm
   rw [hQ, ← sumIdentityMapSumGt,
     show ((aeval δ P).map (algebraMap ℚ ℂ)) *ᵥ (fun i => algebraMap ℚ ℂ (a i)) =
       fun i => algebraMap ℚ ℂ ((aeval δ P *ᵥ a) i) from

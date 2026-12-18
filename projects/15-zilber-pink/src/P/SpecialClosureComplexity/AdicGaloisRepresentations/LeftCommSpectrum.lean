@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.SpecialClosureComplexity.AdicRootDecompositions.Submonoid
 
 set_option autoImplicit false

@@ -1,6 +1,6 @@
 module
 
-public import P.FrobeniusLocalAnalysis.IteratedBoxSums.NumberFieldIsGalois
+public import P.FrobeniusLocalAnalysis.IteratedBoxSums.Term
 
 @[expose] public section
 

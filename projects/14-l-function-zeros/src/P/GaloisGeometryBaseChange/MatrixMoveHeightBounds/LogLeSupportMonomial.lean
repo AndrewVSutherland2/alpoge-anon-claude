@@ -73,7 +73,7 @@ theorem multisetLeIffExistsAddLe {K : Type} [Field K] {M : FiniteMassSubmoduleSy
   | empty => simp
   | cons a w ih =>
     rw [Multiset.add_cons]
-    exact (ih (Multiset.le_add_right _ _)).trans (submoduleSystemSubLe_2 D (by omega) a)
+    exact (ih (Multiset.le_add_right _ _)).trans (comapSections_le_cons D (by omega) a)
 
 theorem supportMonomialIdentity_6 {h : SubmoduleMaskElimMaskData L} {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (hg : ∀ v, E.existsIsUnitFactorial v = !![1, ((v : ℕ) : 𝓞 L); 0, 1])
     {Q : ℕ} (hQ : 1 ≤ Q) {e : ℕ} (he : e ≤ 2 * E.sumR + 1) {m : Multiset (Fin k)} (hm : m ≤ multisetInProof E.toData) :
@@ -122,7 +122,7 @@ theorem supportMonomialBound_4 {k : ℕ} (E : h.SupportMonomialDataMatrixExtData
     have hO : BinaryForms.linearMulMatrix (1 : 𝓞 L) (-(Q : 𝓞 L)) d = toidealMvPowerSeries (BinaryForms.linearMulMatrix (1 : ℤ) (-(Q : ℤ)) d) := by
       rw [supportMonomialIdentity_14]; simp
     rw [hX, ← polynomialIdentity_5, hO, ← Matrix.map_mul, hs0, Matrix.map_one _ (map_zero _) (map_one _), matrixEqOne_12]
-  · exact OrderHomClass.mono (h.e _) (submoduleSystemSubLe_2 E.toData (by omega) v)
+  · exact OrderHomClass.mono (h.e _) (comapSections_le_cons E.toData (by omega) v)
   · rw [evalDistinctEqToF, evalDistinctEqToF, toFEqSupportMonomial_2, supportMonomialIdentity_6 E hg hQ hd ((Multiset.le_cons_self m v).trans hm),
       supportMonomialIdentity_6 E hg hQ hd hm]
   · rw [hX, evalDistinctEqToF, toFEqSupportMonomial_4]
@@ -172,7 +172,7 @@ theorem sumEqPrimes_2 {k : ℕ} (E : h.SupportMonomialDataMatrixExtData k) (hg :
   | cons v m ih =>
     obtain ⟨c, hc0, hcs, hτ⟩ := ih ((Multiset.le_cons_self m v).trans hm)
     have h01Impl := OrderHomClass.mono (h.e (Fin (d + 1)))
-      (submoduleSystemSubLe_2 E.toData (e := d + 1) (N := d + 1) (m := m) (by omega) v)
+      (comapSections_le_cons E.toData (e := d + 1) (N := d + 1) (m := m) (by omega) v)
     set Δ : ℝ := FiniteMassSubmoduleSystem.rank (h.e _ (subInProof_77 E.toData (d + 1) (v ::ₘ m) (d + 1))) -
       FiniteMassSubmoduleSystem.rank (h.e _ (subInProof_77 E.toData (d + 1) m (d + 1))) with hΔ
     have hValueNonneg_26 : 0 ≤ Δ := by rw [hΔ]; linarith [FiniteMassSubmoduleSystem.powLePowLeftSuccLeSuccLe h01Impl]

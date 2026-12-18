@@ -33,10 +33,10 @@ private theorem powBoundInProof_995 (hk : 1 ≤ k) (hnk : n ≤ k) {γ : ℕ →
     unfold explicitBounds_61
     omega
 
-theorem powBoundInProof_880 (hφ : Fintype.card φ ≤ k) (hn : 0 < n) (hnk : n ≤ k) {AevalIdentitySubmoduleSystem : ℕ} {J : ℝ}
+theorem powBoundInProof_880 (hφ : Fintype.card φ ≤ k) (hn : 0 < n) (hnk : n ≤ k) {argumentInProof_169 : ℕ} {J : ℝ}
     {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ}
     {u : ℕ → φ → MvPolynomial ι ℤ} {g : ℕ → φ → ℕ} {τ : ι → ℝ} {γ : ℕ → ℝ}
-    (hJImpl : 0 < J) (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ) :
+    (hJImpl : 0 < J) (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ) :
     (∀ l, 0 ≤ τ l ∧ (explicitBounds_20 n k τ l : ℝ) ≤ explicitBounds_26 n k * τ l + 1 ∧
       explicitBounds_20 n k τ l ≤ (n + 1) * k ^ 2) ∧
     (∀ i < s, 0 ≤ γ i ∧ γ i ≤ (k : ℝ) ^ 2 / 4 ∧ (explicitBounds_26 n k : ℝ) * γ i + n

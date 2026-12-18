@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 namespace UniformPoints.EssFiniteTypeIffFgTopIffTheory_2.C
 open IntermediateField UniformBounds UniformBounds.EssFiniteTypeIffFgTopIffTheory
-theorem uniformPoints_43 (linearIndependentInProof : UniformPoints.C.TrdegSubmoduleCondition_3) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (aevalIdentity_6 : UniformBounds.AlgebrCondition) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) (argumentInProof_164 : UniformBounds.ArtinLSeriesImpl) (ord : UniformBounds.BasisIntermediateFieldCondition) (completionIdentity : UniformBounds.OrderIntermediateFieldCondition) (isAlgebraicIff_2 : UniformBounds.MatrixZModCondition_3) (cn : UniformBounds.MvPowerSeriesOrderCondition) : UniformPoints.C.TrdegSubmoduleCondition_2 := by
+theorem uniformPoints_43 (linearIndependentInProof : UniformPoints.C.TrdegSubmoduleCondition_3) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (aevalIdentity_6 : UniformBounds.AlgebrCondition) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) (argumentInProof_164 : UniformBounds.InitialExponentsIsLowerSetBox) (ord : UniformBounds.BasisIntermediateFieldCondition) (completionIdentity : UniformBounds.OrderIntermediateFieldCondition) (isAlgebraicIff_2 : UniformBounds.MatrixZModCondition_3) (cn : UniformBounds.MvPowerSeriesOrderCondition) : UniformPoints.C.TrdegSubmoduleCondition_2 := by
   intro k K _ _ _ _ f aMemIntermediateField n aevalLeMul n0 U fU hMemOfMemNhdsWithinIdentity
   obtain ⟨n', t, ht, e⟩ := isTranscendenceBasisEqQ f
   obtain rfl : n' = n := Nat.cast_injective (e.symm.trans aevalLeMul)

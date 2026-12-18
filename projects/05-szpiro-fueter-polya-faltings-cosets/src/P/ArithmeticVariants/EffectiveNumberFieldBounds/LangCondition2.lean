@@ -1,6 +1,6 @@
 module
 
-public import P.ArithmeticVariants.EffectiveNumberFieldBounds.RootHeightLeParamHeight
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.HeightBoundByFormValues
 
 public section
 

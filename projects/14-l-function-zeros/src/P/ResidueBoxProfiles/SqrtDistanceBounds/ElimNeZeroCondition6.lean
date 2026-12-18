@@ -71,12 +71,12 @@ theorem setoidLeRangeIoi {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
     unfold setoidInProof
     rw [submoduleIdentity_65]
     have h1 := ShiftedCoefficientFamilies.submoduleBound_13 (q' := fun _ : SubringOrderExponentTestData Φ β r => Q) v (2 * r : ℝ≥0)
-      (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) P)
+      (FamImpl.smul (interpDenominator β r : ℝ≥0) P)
     rw [submoduleIdentity_65] at h1
-    by_cases hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) = 0
+    by_cases hρ : (interpDenominator β r : ℝ≥0) = 0
     · rw [hρ, inv_zero, NNReal.coe_zero, zero_mul]
       exact submoduleNonneg_2 _
-    · calc ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) * submoduleInProof_46 _ ≤ ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ : ℝ≥0) * ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) * submoduleInProof_46 P) :=
+    · calc ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * submoduleInProof_46 _ ≤ ((interpDenominator β r : ℝ≥0)⁻¹ : ℝ≥0) * ((interpDenominator β r : ℝ≥0) * submoduleInProof_46 P) :=
             mul_le_mul_of_nonneg_left h1 (NNReal.coe_nonneg _)
         _ = submoduleInProof_46 P := by
             rw [← mul_assoc, NNReal.coe_inv, inv_mul_cancel₀ (by exact_mod_cast hρ), one_mul]
@@ -162,9 +162,9 @@ theorem filterLeDist_2 : ElimNeZeroCondition_9 := by
       rw [Finset.univ_eq_empty, Finset.sum_empty]
     rw [hE]
     positivity
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator β r := by
     have h1 := SqrtBoxTheory.oneBound_111 hN
-    unfold artinLSeriesCutOutInWeight_2
+    unfold interpDenominator
     exact_mod_cast le_trans h1 (Nat.le_add_right _ _)
   have hR₁ := hR.mono (le_max_left c₁ 729)
   have hLogNonneg : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
@@ -187,12 +187,12 @@ theorem filterLeDist_2 : ElimNeZeroCondition_9 := by
   have hLogLePow_20 : Real.log realInProof_114 ≤ sc.T ^ (1 / 1000 : ℝ) := by linarith [hR.hUSLePow]
   have hA : IsUniformLocal A := FamilyOperations.comapGt FamilyOperations.toFunInvFunMap_2 _ hU
   have hl := SqrtBoxTheory.ofApplyFam hN hscImpl hR.env.hCardLePow J₂ labOfApply valuationAlgebraMap_5 elimInProof_179 hCardEqGcongr_2 hLogLePow_20 v A hA
-  have kInProof : (artinLSeriesCutOutInWeight_2 β r : ℝ) ≠ 0 := by positivity
-  have hδ : (artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) / (artinLSeriesCutOutInWeight_2 β r : ℝ) =
+  have kInProof : (interpDenominator β r : ℝ) ≠ 0 := by positivity
+  have hδ : (interpDenominator β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) / (interpDenominator β r : ℝ) =
       ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by field_simp
   have depInProof_131 := LogNegEqLogCeilZeroTheory.sqrtBound_71 coefficientNormInProof hR.env.hCardLePow
   have hExpIdentity_6 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by unfold ResidueFamilyEstimates.oneInProof; positivity
-  have hDivLeSelfIdentity_4 : ResidueFamilyEstimates.oneInProof sc 5 / (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ ResidueFamilyEstimates.oneInProof sc 5 := div_le_self hExpIdentity_6 algebraMapInProof_148
+  have hDivLeSelfIdentity_4 : ResidueFamilyEstimates.oneInProof sc 5 / (interpDenominator β r : ℝ) ≤ ResidueFamilyEstimates.oneInProof sc 5 := div_le_self hExpIdentity_6 algebraMapInProof_148
   rw [hδ] at hl
   set G : ℝ := ∑ x : SubringOrderExponentTestData Φ β r, rangeIoi sc.n ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η)
       ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η) with hGdef

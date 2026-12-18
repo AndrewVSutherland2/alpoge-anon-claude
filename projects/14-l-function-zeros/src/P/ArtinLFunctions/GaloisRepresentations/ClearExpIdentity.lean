@@ -64,7 +64,7 @@ theorem subIdentity_204 (φ ψ : Gal(L/K) → ℂ) {s : ℂ} (hs : 1 < s.re) :
         (if b then φ else ψ) g := by
     funext g
     simp [Fintype.sum_bool, sub_eq_add_neg]
-  rw [e, GalIsDedekindDomainTheory.sumIdentity_65 Finset.univ (fun b : Bool => if b then (1 : ℂ) else -1)
+  rw [e, LogEulerProduct.sumIdentity_65 Finset.univ (fun b : Bool => if b then (1 : ℂ) else -1)
     (fun b => if b then φ else ψ) hs]
   simp [Fintype.sum_bool, sub_eq_add_neg]
 
@@ -74,7 +74,7 @@ theorem addIdentity_984 (φ ψ : Gal(L/K) → ℂ) {s : ℂ} (hs : 1 < s.re) :
       fun g => ∑ b ∈ (Finset.univ : Finset Bool), (1 : ℂ) * (if b then φ else ψ) g := by
     funext g
     simp [Fintype.sum_bool]
-  rw [e, GalIsDedekindDomainTheory.sumIdentity_65 Finset.univ (fun _ : Bool => (1 : ℂ)) (fun b => if b then φ else ψ) hs]
+  rw [e, LogEulerProduct.sumIdentity_65 Finset.univ (fun _ : Bool => (1 : ℂ)) (fun b => if b then φ else ψ) hs]
   simp [Fintype.sum_bool]
 
 end Log
@@ -83,9 +83,9 @@ theorem dedekindZetaEqExp_2 {K M : Type} [Field K] [NumberField K] [Field M] [Nu
     [IsGalois ℚ M] [Algebra K M] [IsGalois K M] {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s =
       Complex.exp (artinLSeries_6 (K := ℚ) (L := M) (subtypeToMonoidHom (subgroupGal K M) (fun _ => 1)) s) := by
-  rw [← GalIsDedekindDomainTheory.expEqDedekindZeta (L := M) hs]
+  rw [← LogEulerProduct.expEqDedekindZeta (L := M) hs]
   congr 1
-  exact (GalIsDedekindDomainTheory.keyHeightOneSpectrum (M := M) (fun _ : Gal(M/K) => (1 : ℂ)) hs).symm
+  exact (LogEulerProduct.keyHeightOneSpectrum (M := M) (fun _ : Gal(M/K) => (1 : ℂ)) hs).symm
 
 theorem dedekindZetaEqExp_3 {M₀ M : Type} [Field M₀] [NumberField M₀] [Field M] [NumberField M]
     [Algebra M₀ M] [IsGalois ℚ M] (K : IntermediateField ℚ M₀) {s : ℂ} (hs : 1 < s.re) :
@@ -105,7 +105,7 @@ theorem expIdentity_260 (h : RegularizedArtinHolomorphy) {M : Type} [Field M] [N
   refine ⟨f, hf, fun s hs => ?_⟩
   have h1 := hprodImpl s hs
   rw [h0, pow_zero, div_one] at h1
-  exact (GalIsDedekindDomainTheory.hasProdGtIdeal ρ P hPv hs).unique h1
+  exact (LogEulerProduct.hasProdGtIdeal ρ P hPv hs).unique h1
 
 theorem haveIIsGalois (h : RegularizedArtinHolomorphy) : NumberFieldDifferentiableCondition_5 := by
   intro K L _ _ _ _ _

@@ -75,7 +75,7 @@ def mulEqIsOfFinOrder {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (M : ℕ) : (F
       Prod.snd_add, smul_eq_mul, Int.cast_add, mul_add, Finset.sum_add_distrib]
     ring
 
-theorem existsMatrixSiegel_2 (g N K : ℕ) (hN : 0 < N) (h2 : 2 ∣ N) : ∃ m : ℕ, 0 < m ∧ ∀ M : ℕ, 0 < M → m ∣ M →
+theorem exists_torsion_detects_thetaForms (g N K : ℕ) (hN : 0 < N) (h2 : 2 ∣ N) : ∃ m : ℕ, 0 < m ∧ ∀ M : ℕ, 0 < M → m ∣ M →
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ValuationSubringIntComputablePred.OverValuationCondition_2 (expInProof_9 N τ) (mulEqIsOfFinOrder τ M) K := by
   choose m hm h using fun k => HomBindEvenIffTwoDvdTheory.factorialMulPos g N (k + 1) hN h2 (Nat.succ_pos k)
   refine ⟨∏ k ∈ Finset.range K, m k, Finset.prod_pos fun k _ => hm k, fun M hM hd τ hτ k hk G hG hvImpl z => ?_⟩
@@ -113,12 +113,12 @@ theorem exists_liftImpl {g n : ℕ} (hn : 0 < n) (c : CharZeroDerivationRankGerm
     fun j => ⟨c.2 j * n, Nat.mul_lt_mul_of_pos_right (c.2 j).2 hn⟩), fun τ z => by
       simp only [expInProof_2, e]⟩
 
-theorem cardHprop : MatrixSiegelCondition_103 := by
+theorem cardHprop : ThetaNullFiberInCongruenceOrbit := by
   intro g
   obtain ⟨n, hn, hfam⟩ := matrixPos g
   have hN : 0 < 2 * n := by omega
   obtain ⟨k, hrel⟩ := monicEqZero g (2 * n) hN
-  obtain ⟨m, hm, hden⟩ := existsMatrixSiegel_2 g (2 * n) (Fintype.card (CharZeroDerivationRankGermData g (2 * n)) * k + k + 16) hN ⟨n, rfl⟩
+  obtain ⟨m, hm, hden⟩ := exists_torsion_detects_thetaForms g (2 * n) (Fintype.card (CharZeroDerivationRankGermData g (2 * n)) * k + k + 16) hN ⟨n, rfl⟩
   refine ⟨n * m, by positivity, fun M hM hdivImpl τ τ' hτ hτ' hprop => ?_⟩
   have h2 : 2 ∣ M := dvd_trans ⟨n * m, rfl⟩ hdivImpl
   have hmM : m ∣ M := dvd_trans ⟨2 * n, by ring⟩ hdivImpl

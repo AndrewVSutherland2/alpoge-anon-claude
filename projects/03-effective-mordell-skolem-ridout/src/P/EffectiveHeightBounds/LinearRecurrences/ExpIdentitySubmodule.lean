@@ -8,7 +8,7 @@ namespace Arithmetic.Roth.Subspace
 
 open Real Complex Matrix
 
-private lemma expIdentity_308 {n : ℕ} {x : Fin n → ℂ} (hx : ArithmeticRothCondition_2 x) :
+private lemma expIdentity_308 {n : ℕ} {x : Fin n → ℂ} (hx : OnUnitTorus x) :
     ∃ α : Fin n → ℝ, ∀ j, x j = Complex.exp (((2 * π * α j : ℝ) : ℂ) * I) := by
   refine ⟨fun j => Complex.arg (x j) / (2 * π), fun j => ?_⟩
   have h2 : (2 * π * (Complex.arg (x j) / (2 * π)) : ℝ) = Complex.arg (x j) := by
@@ -277,11 +277,11 @@ theorem expIdentitySubmodule : SubmoduleSpanCondition_17 := by
         refine ⟨q, hq, ?_⟩
         rw [smul_comm]
         exact S.smul_mem a h }
-  have hL : ∀ c, c ∈ L ↔ arithmeticRoth_11 ν c = 1 := fun c => (hrel c).symm
-  have hmono : ∀ c, arithmeticRoth_11 ν c =
+  have hL : ∀ c, c ∈ L ↔ laurentMonomial ν c = 1 := fun c => (hrel c).symm
+  have hmono : ∀ c, laurentMonomial ν c =
       Complex.exp (((2 * π * ∑ j, (c j : ℝ) * θ j : ℝ) : ℂ) * I) := by
     intro c
-    simp only [arithmeticRoth_11]
+    simp only [laurentMonomial]
     simp_rw [hθ]
     exact expIdentity_237 θ c
   have hsatImpl : ∀ (q : ℤ) (c : Fin n → ℤ), q ≠ 0 → q • c ∈ L → c ∈ L := by
@@ -300,7 +300,7 @@ theorem expIdentitySubmodule : SubmoduleSpanCondition_17 := by
   refine ⟨n, B, fun k => Complex.exp (((2 * π * φ k : ℝ) : ℂ) * I),
     le_rfl, fun k => Complex.norm_exp_ofReal_mul_I _, hBBound_6, ?_, ?_⟩
   · intro j
-    simp only [arithmeticRoth_11]
+    simp only [laurentMonomial]
     rw [expIdentity_237 φ (B j), hφ j, expIdentity_215, hθ j]
   · intro x hx c hc
     obtain ⟨α, hα⟩ := expIdentity_308 hx
@@ -338,7 +338,7 @@ theorem expIdentitySubmodule : SubmoduleSpanCondition_17 := by
             rw [Finset.sum_mul]
             exact Finset.sum_congr rfl fun j _ => by ring
         _ = 0 := by rw [h, zero_mul]
-    simp only [arithmeticRoth_11]
+    simp only [laurentMonomial]
     simp_rw [hinImpl]
     have h := expIdentity_237 (fun j => ∑ k, (B j k : ℝ) * α k) c
     rw [h, hs]

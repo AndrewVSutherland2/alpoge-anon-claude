@@ -6,9 +6,9 @@ set_option autoImplicit false
 
 open MvPolynomial SmoothHypersurfaces
 namespace ProjectiveVarieties
-open InjectiveOfMapAlgebraMapZeroExistTheory SkolemExistsIntegralMultiplesTheory
+open InjectiveOfMapAlgebraMapZeroExistTheory ValuationIntegralPoints
 
-theorem SkolemExistsIntegralMultiplesTheory.sMemEval (o : CramerGeneratesSolutionsGlobalData) {N n d a b : ℕ} {A K J : Type} [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K] [Fintype J]
+theorem ValuationIntegralPoints.sMemEval (o : CramerGeneratesSolutionsGlobalData) {N n d a b : ℕ} {A K J : Type} [CommRing A] [IsDomain A] [Field K] [Algebra A K] [IsFractionRing A K] [Fintype J]
     (G : J → AddSubmonoidSubmoduleCarrier N A) (fa : IsHomogeneousGenCondition n d a b (toAffinePoint (algebraMap A K) G)) (sp : IndexMatrixCondition (gen (toAffinePoint (algebraMap A K) G))) : ∃ w ≠ (0 : A),
       ∀ (L : Type) [Field L] (φ : A →+* L) (O : ValuationSubring L) (z : L), φ w ≠ 0 → (∀ c, φ c ∈ O) → z ∈ O →
         CondSuccCondition n a b O (φ w * z) (inrBound (gen (toAffinePoint φ G))) := by

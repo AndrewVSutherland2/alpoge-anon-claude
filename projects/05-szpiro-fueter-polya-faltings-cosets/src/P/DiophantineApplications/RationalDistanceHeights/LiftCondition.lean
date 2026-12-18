@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open NumberField IsDedekindDomain Module Polynomial AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open NumberField IsDedekindDomain Module Polynomial AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 def MetricSphereCondition (Γ : Set ℂ) : Prop :=
   (∃ a b c : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧ Γ = corollariesInProof_33 a b c) ∨

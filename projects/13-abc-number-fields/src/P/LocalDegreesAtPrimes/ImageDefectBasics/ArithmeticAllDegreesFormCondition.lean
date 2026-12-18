@@ -96,7 +96,7 @@ def RangeMaxCondition : Prop := ∀ (A : SubmoduleMaskElimMaskData) (y z : A.M.F
       ∑ i ∈ Finset.range (2 * R),
     max (FiniteMassSubmoduleSystem.rank (y.step ((R' : ℝ) - j)) - FiniteMassSubmoduleSystem.rank (z.step ((R : ℝ) - i))) 0
 
-def SubmoduleSystemSubCondition_3 : Prop := ∀ (A : SubmoduleMaskElimMaskData) {k R H N z} (C : A.MvPolynomialPolynomialConstBallData k R H N z) (s : A.idealMvPowerSeries) (Q : ℕ),
+def EvalFiltrationShape : Prop := ∀ (A : SubmoduleMaskElimMaskData) {k R H N z} (C : A.MvPolynomialPolynomialConstBallData k R H N z) (s : A.idealMvPowerSeries) (Q : ℕ),
     (∀ v, s ≠ N v * Q) → 0 < Q →
   A.RangeStepCondition (arithmeticAllDegreesForm_2 C s Q) ∧ BinaryForms.IsIntegerStepWithin (arithmeticAllDegreesForm_2 C s Q) (k * R) ∧ (arithmeticAllDegreesForm_2 C s Q).firstMoment = ∑ v, (z v).firstMoment ∧
   (∀ j : ℕ, C.E.sections (j + 1) ⊓ SubmoduleSystem.Sub.comap (mvPolynomialFractionRing (BinaryForms.monomialRow (s, (Q : A.idealMvPowerSeries)) (j + 1)))
@@ -131,10 +131,10 @@ def PrimesBelowCondition_2 : Prop := ∀ (A : SubmoduleMaskElimMaskData) {k R H 
 def MatrixConditionCondition_9 : Prop := IsCoprimeMatrixCondition → MatrixCondition_38 → PrimesSubCondition_22
 def ArithmeticAllDegreesFormCondition_73 : Prop := IsCoprimeMatrixCondition → PrimesSubCondition_21
 def ArithmeticAllDegreesFormCondition_74 : Prop := PrimesSubCondition_17 → PrimesSubCondition_8 → PrimesStepCondition_2 → NumberFieldPairwiseCondition →
-    RangeMaxCondition → SubmoduleSystemSubCondition_3 →
+    RangeMaxCondition → EvalFiltrationShape →
   IsCoprimePrimesCondition
 def ArithmeticAllDegreesFormCondition_65 : Prop := PrimesIntegralIdentityCondition_7 → PrimesIntegralIdentityCondition_6 → PrimesSubCondition_22 → PrimesSubCondition_21 →
-    SubmoduleSystemSubCondition_3 →
+    EvalFiltrationShape →
   IsCoprimePrimesCondition → PrimesBelowCondition_2 → ∀ A : SubmoduleMaskElimMaskData, ArithmeticAllDegreesFormCondition_28 A → FinSupportMonomialMvPolynomialData A 2000
 
 theorem frobBGt (h : NumberFieldCondition_23) (bGt : ∀ A : SubmoduleMaskElimMaskData, ArithmeticAllDegreesFormCondition_28 A → FinSupportMonomialMvPolynomialData A 2000) :

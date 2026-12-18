@@ -6,7 +6,7 @@ public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.UniformVariables.ActAct
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
-public import P.ResidueBoxFamilies.UniformVariables.ComapSubmodule
+public import P.ResidueBoxFamilies.UniformVariables.ShiftedResidueComparison
 public import P.GaloisPrimeEstimates.TruncatedTowers.MulBound2
 
 @[expose] public section
@@ -222,7 +222,7 @@ theorem actInProof_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
   classical
   have hj := ValAddOfLtCoeIcoTheory.zModGt_10 (Q₀ := Q₀) (Q := Q)
   have hMod := famGtCard hT hσ logInProof_167 J₀ (le_refl (∑ α, Real.log (Q₀ α)))
-  have hn := ValAddOfLtCoeIcoTheory.comapSubmodule_6 hT hσ hQ logInProof_167 J₀ J
+  have hn := ValAddOfLtCoeIcoTheory.comap_shift_close_comap_snd hT hσ hQ logInProof_167 J₀ J
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
   have isSymmInProof_32 : (0 : ℝ) ≤ Fintype.card σ * sc.T ^ (-4 : ℝ) := by positivity
   have hτ₁ : (Fintype.card σ : ℝ) * sc.T ^ (-4 : ℝ) ≤ 1 := by

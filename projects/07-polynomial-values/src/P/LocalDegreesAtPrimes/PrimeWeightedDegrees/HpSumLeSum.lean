@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MvPolynomialLog
-public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GaussianReal
 public import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.HasSumLogMulPadicValInt
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LogDegCondition

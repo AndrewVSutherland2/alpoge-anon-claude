@@ -18,7 +18,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
-private theorem iocExpEqArtinLSeries (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) :
+private theorem iocExp_eq_biUnion (g : TendstoFinsetSumCondition) (i₀ kl hMap : ℕ) :
     RLeIndicatorTheory.iocExp g i₀ kl hMap = ArtinLSeries.Filter.iocExp g i₀ kl hMap := by
   have hf : Monotone fun i : ℕ => g.β * Real.exp ((i : ℝ) * g.η) := fun a b hab =>
     mul_le_mul_of_nonneg_left
@@ -95,7 +95,7 @@ theorem famLeTrans {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc sc' : Ultrafi
       (Cone.coneInProof_2 sc'.n ((iocExp g i₀ kl hMap).indicator fun _ => (1 : ℝ≥0))) ≤ Θ * Θ := by
     have h := ArtinLSeries.FloorNonnegCardIccTheory_2.coneLeMul (g := g) (m := sc'.n) (n := sc'.n) (i₀ := i₀) le_rfl hS.nBound_2
       hS.ε_pos hS.cardDepLe hS.hLogIdentity hS.finCasesEq
-    rw [iocExpEqArtinLSeries] at h
+    rw [iocExp_eq_biUnion] at h
     refine h.trans ?_
     rw [hn]
     exact mul_le_mul hm hS.hLe_36 (inv_nonneg.mpr hS.ε_pos.le) hFrameIdentity_4

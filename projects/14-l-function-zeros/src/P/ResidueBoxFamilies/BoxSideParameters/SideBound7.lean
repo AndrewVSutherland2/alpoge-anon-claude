@@ -104,9 +104,9 @@ theorem sideBound_2 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     linarith
   have ha1Impl : a + 1 ≤ hasDerivAtGtAeval a := by unfold hasDerivAtGtAeval; linarith [le_max_left a 4]
   have hLtSuccIffIdentity : 6 ≤ hasDerivAtGtAeval a := by unfold hasDerivAtGtAeval; linarith [le_max_right a 4]
-  have hOneStrictBound_2 : carrierInProof_14 = x ^ hasDerivAtGtAeval a := by rw [hw.hArtinLSeriesIdentity]; rfl
-  have hTBound_3 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.hArtinLSeriesIdentity_2, hw.hArtinLSeriesIdentity]; rfl
-  have hPowEqLeTrans : hOrder_17 = hOneNeZero ^ kkImpl C A₁ := by rw [hw.hAevalDistinctIdentity, hw.hArtinLSeriesIdentity_2]; rfl
+  have hOneStrictBound_2 : carrierInProof_14 = x ^ hasDerivAtGtAeval a := by rw [hw.eq_firstScale]; rfl
+  have hTBound_3 : hOneNeZero = carrierInProof_14 ^ kkImpl C A₁ := by rw [hw.eq_secondScale, hw.eq_firstScale]; rfl
+  have hPowEqLeTrans : hOrder_17 = hOneNeZero ^ kkImpl C A₁ := by rw [hw.hAevalDistinctIdentity, hw.eq_secondScale]; rfl
   have hK : 2 * ⌈A₁⌉₊ + 28 ≤ kkImpl C A₁ := by unfold kkImpl; omega
   have hK2 : 2 ≤ kkImpl C A₁ := by unfold kkImpl; omega
   have hNInProof_6 : 100 ≤ carrierInProof_14 := by linarith
@@ -117,7 +117,7 @@ theorem sideBound_2 : ∀ (C cp ϑ A₁ a : ℝ) (c : ℕ), ∃ sideBound_14 : �
     rw [hOneStrictBound_2, ← Real.rpow_add_one (by linarith : x ≠ 0)]
     exact Real.rpow_le_rpow_of_exponent_le hx1Impl ha1Impl
   have inlInr : (N₀ : ℝ) ≤ carrierInProof_14 ^ 26 := by
-    have hN : N₀ = ⌈carrierInProof_14 ^ 25⌉₊ := by rw [hw.hProdIdentity, hw.hArtinLSeriesIdentity]; rfl
+    have hN : N₀ = ⌈carrierInProof_14 ^ 25⌉₊ := by rw [hw.hProdIdentity, hw.eq_firstScale]; rfl
     have hlt := Nat.ceil_lt_add_one (pow_nonneg hPowEqInvAnti 25)
     have hp : 1 ≤ carrierInProof_14 ^ 25 := one_le_pow₀ (by linarith)
     have hmarkedImpl := mul_le_mul_of_nonneg_left hNInProof_6 (by linarith : (0 : ℝ) ≤ carrierInProof_14 ^ 25)

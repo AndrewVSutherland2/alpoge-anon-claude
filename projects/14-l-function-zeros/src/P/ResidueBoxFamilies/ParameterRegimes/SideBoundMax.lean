@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.LogBound2
 public import P.ResidueBoxFamilies.BoxSideParameters.LeTransMaxBound
 public import P.ResidueBoxFamilies.ParameterRegimes.XALeLog
 public import P.ResidueBoxFamilies.BoxSideParameters.SideBound2
-public import P.ResidueBoxFamilies.ParameterRegimes.ACondition
+public import P.ResidueBoxFamilies.ParameterRegimes.RefinementStep
 
 @[expose] public section
 
@@ -17,7 +17,7 @@ namespace ArtinLSeries.ProductFamilyEstimates.PostCarrier
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition ArtinLSeries.RampProfiles
 
-theorem sideBoundMax (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ArtinLSeriesCondition) (hF : ArtinLSeries.Filter.LogCondition_11) :
+theorem sideBoundMax (hH : NeZeroMeasurableConditionCondition) (hT : ArtinLSeries.CoefficientNets.ExistsCoefficientNetWithTransfer) (hF : ArtinLSeries.Filter.LogCondition_11) :
     RpowLeRpowOfExponentLeRpowOneTheory.ACondition := by
   obtain ⟨hSide_7, C₁, hA⟩ := sideBound_3 hH hT hF
   obtain ⟨hPowBound_160, C₃', hLogBound_122, hB⟩ := logBound_268 hH

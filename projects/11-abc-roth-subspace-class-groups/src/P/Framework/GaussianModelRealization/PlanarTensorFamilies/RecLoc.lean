@@ -56,7 +56,7 @@ omit [Fintype A] in
 private theorem labGtRecGt (s : ℝ) (t : mvPolynomialMatrix B) (e : mvPolynomialMatrix A) (π : C → A) (c : C → M) (q : Q → EuclideanPlane) {q₀ : Q}
     (h₀ : q q₀ = 0) (k : B → C → ℚ) : (integralIdentityIdentity_2 s t (e.lab π c q) k).ZXCondition
       ((integralIdentityIdentity_2 s t (e.lab π c fun _ : Unit => 0) k).recGt (M := M) (.inr (.inr ())) (fun x => x) q) := by
-  refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule (Sum.elim (Sum.map id (Sum.map id fun _ => q₀)) fun p => .inr (.inr p)) ?_ (fun _ _ => 1)
+  refine kroneckerMapTraceEnd.ZXCondition.of_pullback (Sum.elim (Sum.map id (Sum.map id fun _ => q₀)) fun p => .inr (.inr p)) ?_ (fun _ _ => 1)
     (fun | .inl (.inl _) => id | .inl (.inr (.inl _)) => id | .inl (.inr (.inr _)) => id | .inr _ => id)
     (fun z => ?_) fun z _ => ?_
   · rintro ((l | l | l) | p)

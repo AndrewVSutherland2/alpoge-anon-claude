@@ -30,7 +30,7 @@ theorem valuationBound {k : ℕ} (detMatrix : ∀ n (f : _ → Fin n → ℂ), (
       cases i using Fin.cases <;> rfl⟩
     exact Nat.findGreatest_is_greatest (Nat.lt_succ_self _) (p.elim fun g u => detMatrix _ g u.1 u.2) p)
   exact ⟨c, fun y m => by simpa using (congrFun e ⟨y, m⟩).symm⟩
-theorem SubmoduleSystemMatrixCondition.wt (S : SubmoduleSystemMatrixCondition D M w z) (boundedDegreePolynomial : SubringBaseCondition) {n : ℕ} {η : _ → Fin n → ℂ} (h0 : 0 < h) (a : ∀ i, D.subringInProof_4 M (w * h) (η · i))
+theorem SeparatingFormTuple.wt (S : SeparatingFormTuple D M w z) (boundedDegreePolynomial : SubringBaseCondition) {n : ℕ} {η : _ → Fin n → ℂ} (h0 : 0 < h) (a : ∀ i, D.subringInProof_4 M (w * h) (η · i))
     (b : ∀ f, D.subringInProof_4 M (w * h) f → ∃ c : Fin n → ℂ, ∀ y ∈ D.X, f y = ∑ i, c i * η y i)
     (dec : ∀ j f, D.subringInProof_4 M (w * j) f → ∃ (m : ℕ) (d : Fin m → ℕ) (c : Fin m → MvPolynomial (Fin r) ℂ) (φ : Fin m → _ → ℂ),
       (∀ t, d t ≤ h ∧ (c t).IsHomogeneous (j - d t) ∧ D.subringInProof_4 M (w * d t) (φ t)) ∧ ∀ y ∈ D.X, f y = ∑ t, eval (z y) (c t) * φ t y) :
@@ -61,7 +61,7 @@ theorem SubmoduleSystemMatrixCondition.wt (S : SubmoduleSystemMatrixCondition D 
   exact ⟨_, IsHomogeneous.sum Finset.univ P _ fun t _ => u t, fun y m => by simp only [e2 y m, v _ y m, map_sum]⟩
 variable (c : subalgebraInProof_5 D β cd)
 include c
-theorem SubmoduleSystemMatrixCondition.existsMvPolynomialAeval_2 (S : SubmoduleSystemMatrixCondition D M w z) {A₀ : Matrix (Fin (existsFderivContDiff D + 1)) (Fin r) ℂ} (ind : AlgebraicIndependentIntermediate D.X fun y => A₀ *ᵥ z y)
+theorem SeparatingFormTuple.existsMvPolynomialAeval_2 (S : SeparatingFormTuple D M w z) {A₀ : Matrix (Fin (existsFderivContDiff D + 1)) (Fin r) ℂ} (ind : AlgebraicIndependentIntermediate D.X fun y => A₀ *ᵥ z y)
     (it : ∀ k f, D.subringInProof_4 M (w * k) f → Int D.X Set.univ k f fun y => A₀ *ᵥ z y) (hf : D.subringInProof_4 M (w * j) f)
     (dg : TotalDegreeTopCondition D.X (valuationSubringInProof_3 j) (fun y o => o.elim (f y) (z y)) (existsFderivContDiff D) Δ) : ∃ n ≤ Δ * (existsFderivContDiff D + 1) ^ existsFderivContDiff D, ∃ p : ℕ → MvPolynomial (Fin r) ℂ,
       (∀ i, (p i).IsHomogeneous ((n - i) * j)) ∧ ∀ y ∈ D.X, f y ^ n + ∑ i : Fin n, eval (z y) (p i) * f y ^ (i : ℕ) = 0 := by
@@ -85,7 +85,7 @@ theorem SubmoduleSystemMatrixCondition.existsMvPolynomialAeval_2 (S : SubmoduleS
   exact this
 theorem aevalEqRange {g : MatrixMvPolynomialCondition D.n ℝ → ℂ} (a : D.OpensDifferentiableAtToMulData f) (b : D.OpensDifferentiableAtToMulData g) (n : ∃ y ∈ D.X, g y ≠ 0) (e : ∀ y ∈ D.X, g y ≠ 0 → f y = 0) : ∀ y ∈ D.X, f y = 0 := by
   exact (c.vanishingIdealEqIdeal_2 a b fun y m => mul_eq_zero.2 (or_iff_not_imp_right.2 (e y m))).resolve_right fun k => n.elim fun y m => m.2 (k y m.1)
-theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondition D M w z) (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (relIndexNeZero : FixedLocusForms.DifferentiableContinuousCondition) (boundedDegreePolynomial : SubringBaseCondition) (f1 : FixedLocusForms.SubringMatrixCondition_4) {F : ℕ → ℕ} (g : submoduleCompletion F) {B m : ℕ}
+theorem SeparatingFormTuple.addLeVal (S : SeparatingFormTuple D M w z) (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (relIndexNeZero : FixedLocusForms.DifferentiableContinuousCondition) (boundedDegreePolynomial : SubringBaseCondition) (f1 : FixedLocusForms.SubringMatrixCondition_4) {F : ℕ → ℕ} (g : submoduleCompletion F) {B m : ℕ}
     (Q : SubgroupSubgroupOfCarrier F D B) (mBImpl : M ≤ B) (m0 : 0 < m) (m1 : m ≤ B) (w1Impl : w ≤ F^[4] B) (r1 : r ≤ F^[4] B) (va : Val F^[9] D B z) :
     ∃ (w r : ℕ) (η : _ → Fin r → ℂ), m ∣ w ∧ w + r ≤ casesZero F B ∧ BaseBaseInjAckData D M w η ∧ Val (casesZero F) D B η := by
   classical
@@ -164,12 +164,12 @@ theorem SubmoduleSystemMatrixCondition.addLeVal (S : SubmoduleSystemMatrixCondit
       rw [show mvPolynomialIsHomogeneous_2 ((n t - i) * h) _ = p t i from wittVector t (i.castLE (l t)), ← pow_mul_pow_sub (eval (z y) 𝒟) i.2.le]
       ring⟩ t1 N2.le logDetEqMax).elimBound (R := F^[26] B) ((monoMvPolynomial g factorialBoundIdentity).factorialBoundIdentity 26) ((Fintype.card_fin r).le.trans (r1.trans (matrixEqTrace g (by omega) B)))
     (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 26) (subgroupEquivEval (monoMvPolynomial g factorialBoundIdentity) _ 26) fun y i => s1 y i.1
-  obtain ⟨v3, gLePow, isDedekindDomainHeightOneSpectrum⟩ := v1.algebraicIndependentEqZero (x' := fun y : D.X => z y) t1 N2.le fun j l P a => (logDetEqMax j l P a).symm
+  obtain ⟨v3, gLePow, argumentInProof_181⟩ := v1.algebraicIndependentEqZero (x' := fun y : D.X => z y) t1 N2.le fun j l P a => (logDetEqMax j l P a).symm
   replace v3 : ∃ y ∈ D.X, eval (z y) (mvPolynomialIsHomogeneous_2 δ v₁) ≠ 0 := by simpa using v3
   have v6 : ∀ t, ∀ y ∈ D.X, ∀ τ, eval (z y) (mvPolynomialIsHomogeneous_2 δ v₁) ≠ 0 → eval (z y) (mvPolynomialIsHomogeneous_2 (δ + h) (v₂ t)) = τ * eval (z y) (mvPolynomialIsHomogeneous_2 δ v₁) →
       τ ^ n t + ∑ i : Fin (n t), eval (z y) (mvPolynomialIsHomogeneous_2 ((n t - i) * h) (v₃ t (i.castLE (l t)))) * τ ^ (i : ℕ) = 0 := fun t y m τ a e => by
     refine mul_right_cancel₀ (pow_ne_zero (n t) a) ?_
-    rw [zero_mul, ← isDedekindDomainHeightOneSpectrum t ⟨y, m⟩, add_mul, Finset.sum_mul]
+    rw [zero_mul, ← argumentInProof_181 t ⟨y, m⟩, add_mul, Finset.sum_mul]
     simp only [e, mul_pow]
     refine congrArg _ (Finset.sum_congr rfl fun i _ => ?_)
     rw [← pow_mul_pow_sub (eval (z y) (mvPolynomialIsHomogeneous_2 δ v₁)) i.2.le]

@@ -3,7 +3,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 @[expose] public section
 
-namespace Arithmetic.CompleteVarieties.LiftLangConditionCondition
+namespace Arithmetic.CompleteVarieties.LogJacobianPlaceSumBound
 open Arithmetic.V.EffectiveForm
 
 variable {G G' : ℕ → ℕ}
@@ -52,4 +52,4 @@ theorem powLeLog_2 (hL : Lift G G') (g d : ℕ) :
   refine logLeN_9 _ _ _ _ (hL.le (i := 6) (h.add_memInProof h₅ ?_) (by norm_num))
   exact h.up (factorialBound_13 h g d) (by norm_num)
 
-end Arithmetic.CompleteVarieties.LiftLangConditionCondition
+end Arithmetic.CompleteVarieties.LogJacobianPlaceSumBound

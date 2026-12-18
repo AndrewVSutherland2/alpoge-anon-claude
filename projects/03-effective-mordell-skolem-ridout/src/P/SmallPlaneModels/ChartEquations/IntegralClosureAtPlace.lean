@@ -100,16 +100,16 @@ theorem integralClosureAtPlaceIff {u : K} : u ∈ η.integralClosureAtPlace l �
     rw [eval₂_map, algebraMapEqValuationInteger, ← h0, aevalAevalEqEval, ← hqPImpl, eval₂_map]
     rfl
 
-private theorem subringLeAbcAndLogarithmicRadical : η.subringInProof_205 l ≤ η.integralClosureAtPlace l :=
+private theorem subring_le_integralClosureAtPlace : η.subringInProof_205 l ≤ η.integralClosureAtPlace l :=
   fun u hu => isIntegral_algebraMap (x := (⟨u, hu⟩ : η.subringInProof_205 l))
 
-theorem aevalMemAbcAndLogarithmicRadical {Q : F[X]} (hQ : ValuationCoeffCondition l Q) : aeval η.T Q ∈ η.integralClosureAtPlace l :=
-  subringLeAbcAndLogarithmicRadical (subringIffAeval.2 ⟨Q, hQ, rfl⟩)
+theorem aeval_mem_integralClosureAtPlace {Q : F[X]} (hQ : ValuationCoeffCondition l Q) : aeval η.T Q ∈ η.integralClosureAtPlace l :=
+  subring_le_integralClosureAtPlace (subringIffAeval.2 ⟨Q, hQ, rfl⟩)
 
-theorem abcAndLogarithmicRadicalBound_2 {c : F} (hc : l.valuation F c ≤ 1) {u : K} (hu : u ∈ η.integralClosureAtPlace l) :
+theorem smul_mem_integralClosureAtPlace {c : F} (hc : l.valuation F c ≤ 1) {u : K} (hu : u ∈ η.integralClosureAtPlace l) :
     c • u ∈ η.integralClosureAtPlace l := by
   rw [Algebra.smul_def]
-  exact mul_mem (subringLeAbcAndLogarithmicRadical (Subring.subset_closure (Or.inl ⟨c, hc, rfl⟩))) hu
+  exact mul_mem (subring_le_integralClosureAtPlace (Subring.subset_closure (Or.inl ⟨c, hc, rfl⟩))) hu
 
 private theorem subringLeAdjoin : η.subringInProof_205 l ≤ (Algebra.adjoin F {η.T}).toSubring := by
   refine Subring.closure_le.2 (Set.union_subset ?_ ?_)

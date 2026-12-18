@@ -127,7 +127,7 @@ theorem stepBoundInProof_30 (a : Fin k → ℝ) (p : K × K) : ⨅ v, (D.z v).st
   have hsum : ((∑ v, j v : ℕ) : ℤ) = D.sumR - ∑ v, ⌈a v⌉ := by simp [Data.sumR, iooCarrier_5, Finset.sum_sub_distrib]
   have hidx : 1 + ∑ v, j v ≤ D.sectionCoeffCountAt (∑ v, a v) := by rw [Data.sectionCoeffCountAt]; omega
   rw [iInf_congr hstepImpl, SaturatedFiltration.fiber, IsL2Filtration.stepEqApp]
-  exact (stepLeIsSaturated D j p).trans (SaturatedFamily.iSupMonoSubmoduleSystemLe (isSaturatedBound_2 D hidx) p)
+  exact (stepLeIsSaturated D j p).trans (SaturatedFamily.fiber_mono (isSaturatedBound_2 D hidx) p)
 
 end AntiSumRangeSuccTheory
 end BinaryForms

@@ -70,7 +70,7 @@ theorem divEqInvMulAevalIdentityGt (x : T.X) (k : m.κ) : T.ev x (m.z k) / T.ev 
 theorem mulIdentity_600 (i : Fin (C.r 3)) : T.φ (ψ (W.ζ 1 i)) * T.ι T.ν = T.ι (m.z (ε.symm i)) := by simpa using t.subringInProof_18 1 i
 theorem iffMapNeZeroIffMulIdentity : W.ζ 1 i ≠ 0 ↔ m.z (ε.symm i) ≠ 0 := by
   rw [← map_ne_zero_iff _ (injectiveInProof_4 (T := T)), ← mulIdentity_600 t]
-  simp [T.hNeInProof_2.1]
+  simp [T.nu_ne_zero_and_weight_one.1]
 theorem isHomogeneousEqEval (n : W.ζ 1 i ≠ 0) (g : T.G) (l : Fin (C.r 3)) :
     T.φ (ψ (W.ζ (o.mat g) l / W.ζ 1 i)) * T.ι (m.z (ε.symm i)) = T.ι (T.ρ g⁻¹ (m.z (ε.symm l))) := by
   rw [← t.subringInProof_18, ← mulIdentity_600 t, ← mul_assoc, ← map_mul, ← map_mul, div_mul_cancel₀ _ n]

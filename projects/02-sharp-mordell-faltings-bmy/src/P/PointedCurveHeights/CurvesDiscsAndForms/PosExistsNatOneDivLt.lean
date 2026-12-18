@@ -27,7 +27,7 @@ theorem logBoundSums (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinit
   exact ⟨E, inferInstance, inferInstance, inferInstance, χ, μ, ν, a, b, h₁, h₂, h₃,
     h₄.trans (logBound_43 argumentInProof_160 F S _ hε hB)⟩
 
-theorem posSums (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (descendsImpl : SubmoduleSystemBasisSubmoduleRetData) {G G' : ℕ → ℕ} (hL : Lift G G')
+theorem posSums (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (descendsImpl : DivisorHeightAtOfMarkedHeightAt) {G G' : ℕ → ℕ} (hL : Lift G G')
     (h : ∀ s g n : ℕ, 0 < g → g + n ≤ s → MarkedHeightAt g n s (1 / (s + 1)) (G s)) : PairHeightWith G' := by
   intro s g n pos le
   have hG := hL.1

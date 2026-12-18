@@ -1,5 +1,5 @@
-import P.AbcPolynomialMethod.NumberFieldAbcTriples.AbcStatementBound
-import P.AbcPolynomialMethod.NumberFieldAbcTriples.AbcStatementBound2
+import P.AbcPolynomialMethod.NumberFieldAbcTriples.HeightUnderQuadraticMap
+import P.AbcPolynomialMethod.NumberFieldAbcTriples.RadicalUnderQuadraticMap
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.Complex.ExponentialBounds

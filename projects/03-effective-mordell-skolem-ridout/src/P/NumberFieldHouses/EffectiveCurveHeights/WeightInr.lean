@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.DerivativeConstant
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial
 
 abbrev ArithmeticCarrier (ι φ : Type) (s : ℕ) : Type := ι ⊕ (Unit ⊕ (Fin s × φ) × Fin 4)
@@ -55,4 +55,4 @@ def mvPolynomialInProof_53 (n k : ℕ) (τ : ι → ℝ) (ρ : κ → MvPolynomi
       X (inrInProof j f 2) * X aevalIff_5 + X (inrInProof j f 3) * X (inrInProof j f 0) - 1] : Fin 2 → MvPolynomial (ArithmeticCarrier ι φ s) ℤ) a
 end
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

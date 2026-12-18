@@ -17,8 +17,8 @@ for n in names:
     for i in range(1, len(ps) + 1):
         q = '.'.join(ps[:i]); a, b = old(q), new(q)
         if a != b: changed[a] = b
-L3 = pickle.load(open(W2 + '/data/layout3.pkl', 'rb')); L2 = pickle.load(open(WORK + '/data/layout2.pkl', 'rb'))
-modch = {L2['path'][o]: L3['path'][o] for o in L3['changed']}
+L3 = pickle.load(open(W2 + ('/data/layout4.pkl' if os.path.exists(W2 + '/data/layout4.pkl') else '/data/layout3.pkl'), 'rb')); L2 = pickle.load(open(WORK + '/data/layout2.pkl', 'rb'))
+modch = {L2['path'][o]: L3['path'][o] for o in L3['path'] if L2['path'][o] != L3['path'][o]}
 pickle.dump(dict(names=changed, modules=modch), open(W2 + '/data/changed-names.pkl', 'wb'))
 print('qualified names (constants and prefixes) that change:', len(changed), '| modules:', len(modch))
 files = subprocess.run(['git', '-C', REPO, 'ls-tree', '-r', '--name-only', 'single-final'], capture_output=True, text=True, check=True).stdout.split('\n')

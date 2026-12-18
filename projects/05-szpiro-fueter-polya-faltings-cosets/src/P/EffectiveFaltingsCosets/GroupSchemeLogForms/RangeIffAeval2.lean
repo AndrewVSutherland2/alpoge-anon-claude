@@ -54,7 +54,7 @@ private theorem algebraicIffAeval (hψ : NumberFieldIdealCondition_2 T ψ) (X : 
   let J' : Ideal (MvPolynomial (Fin (r + 1)) K) := (PrimeSpectrum.vanishingIdeal Z).comap (Ideal.Quotient.mk _)
   obtain ⟨s, hs⟩ := IsNoetherian.noetherian J'
   refine ⟨s, fun P x h => ?_⟩
-  set φ := homogeneousLocalizationAway_2 x (T.relativeInequalityAtIff h).1 (T.relativeInequalityAtIff h).2
+  set φ := homogeneousLocalizationAway_2 x (T.eq_one_and_aeval_eq_zero h).1 (T.eq_one_and_aeval_eq_zero h).2
   have hP := toMulEqSpecMap ho hψ h
   obtain ⟨x₀⟩ : Nonempty (Spec (.of Algebraic)) := inferInstanceAs (Nonempty (PrimeSpectrum Algebraic))
   have hsub : Subsingleton (Spec (.of Algebraic)) := inferInstanceAs (Subsingleton (PrimeSpectrum Algebraic))

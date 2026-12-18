@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.NumberFieldMvPolynomialCondition
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open NumberField Module
-open Arithmetic.E.ConstantHAbcStatementCondition (traceEqMul mvPolynomialSupport_2 mvPolynomialSupport_3)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (traceEqMul mvPolynomialSupport_2 mvPolynomialSupport_3)
 
 namespace LogDivLogPosTheory
 

@@ -1,5 +1,5 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.SubmoduleSpan
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.ValuationSubring
 

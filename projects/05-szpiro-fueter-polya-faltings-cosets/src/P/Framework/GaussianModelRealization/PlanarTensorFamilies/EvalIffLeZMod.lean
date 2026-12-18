@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.UltrafilterRec
 public import P.Framework.GaussianModelRealization.PlanarTensorFamilies.TagKroneckerMap
-import P.Framework.GaussianModelRealization.PlanarTensorFamilies.RowColumn
+import P.Framework.GaussianModelRealization.PlanarTensorFamilies.IndicatorMulPi
 
 @[expose] public section
 

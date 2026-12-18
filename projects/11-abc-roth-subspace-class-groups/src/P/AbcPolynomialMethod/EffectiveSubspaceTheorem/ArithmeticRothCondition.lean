@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.NumberFieldMatrixCondition
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeCharPCondition3
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeInfinitePlaceCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.StepDegreeBound
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeCharPCondition2
 section
 
@@ -49,10 +49,10 @@ def subfieldInProof_60 (p : ℕ) [Fact p.Prime] (N q d t : ℕ) (h : Fin d → M
     idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1 :=
   grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (∏ i : Fin d, aeval ![X (InrCarrierCarrier.a, i), X (InrCarrierCarrier.comapIdentity, i)] (h i))
 
-def arithmeticRoth_15 (N q d t : ℕ) : ℕ :=
+def auxDegreeBound (N q d t : ℕ) : ℕ :=
   (kappa12 N q d t * (kappa13 N q d t + 1) + kappa14 N q d t + kappa15 N q t + kappa20 N q t + 4) ^ 4
 
-def arithmeticRoth_22 (N q d t u : ℕ) : ℕ := kappa22 N q d t u / 2
+def halfKappa22 (N q d t u : ℕ) : ℕ := kappa22 N q d t u / 2
 
 def PrimeWittVectorCondition_29 : Prop :=
   ∀ (N q d t u : ℕ), 2 ≤ N → 1 ≤ d → ∀ (p : ℕ) [Fact p.Prime], kappa22 N q d t u < p →
@@ -67,11 +67,11 @@ def PrimeWittVectorCondition_29 : Prop :=
         f)) P ∈
       submoduleDep_3 p _ _ (valuationLtOne_2 {j}) (kappa9 N q t * kappa12 N q d t)) →
     ∃ R' : idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) fun _ : InrCarrierCarrier N q d (kappa5 N t) × Fin d => kappa10 N q t + 1,
-      R' ∈ submoduleDep p _ _ 1 (arithmeticRoth_15 N q d t) ∧ R' ∈ submoduleDep p _ _ (fun x => inlInr_10 N q d t c h' x.1) (arithmeticRoth_5 N
+      R' ∈ submoduleDep p _ _ 1 (auxDegreeBound N q d t) ∧ R' ∈ submoduleDep p _ _ (fun x => inlInr_10 N q d t c h' x.1) (weightedDegreeBounds N
           q d t u h' 0 / d) ∧
       subfieldInProof_24 p N q d t (kappa10 N q t + 1) i a P - R' ∈
         submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
-          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) * submoduleDep p _ _ 1 (arithmeticRoth_15 N q d t)
+          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) * submoduleDep p _ _ 1 (auxDegreeBound N q d t)
 
 def PrimeWittVectorCondition_26 : Prop :=
   PrimeCharPCondition_110 → ∀ (N q d t u : ℕ), 2 ≤ N → 1 ≤ d → ∀ (p : ℕ) [Fact
@@ -92,7 +92,7 @@ def PrimeWittVectorCondition_26 : Prop :=
     subfieldInProof_24 p N q d t (kappa10 N q t + 1) i a P ∈
       (Submodule.span (ResidueGeometry.PrimeFieldClosure p) {grpOver p _ (ResidueGeometry.PrimeFieldClosure p) (X (InrCarrierCarrier.existsMatrixTrace, i)) ^ kappa12 N q d t} ⊔
         submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
-          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p _ _ 1 (arithmeticRoth_15 N q d t)
+          (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) * submoduleDep p _ _ 1 (auxDegreeBound N q d t)
 
 def PrimeWittVectorCondition_20 : Prop :=
   ∀ (N q d t u : ℕ), 2 ≤ N → 1 ≤ d → ∀ (p : ℕ) [Fact p.Prime], kappa22 N q d t u < p →
@@ -105,10 +105,10 @@ def PrimeWittVectorCondition_20 : Prop :=
     subfieldInProof_40 p N q d t * subfieldInProof_60 p N q d t h ∈
       (submoduleSubfield_14 p N q d (kappa5 N t) σ (kappa10 N q t + 1) (kappa22 N q d t u) (mvPolynomialInProof_40 N q d t R B finiteIndexInProof_15 M M₀ jjImpl
           j₁ j₂)
-          (inlInr_10 N q d t c h') (arithmeticRoth_5 N q d t u h') (arithmeticRoth_6 N q d t u) 1 ⊔
+          (inlInr_10 N q d t c h') (weightedDegreeBounds N q d t u h') (monomialExponents N q d t u) 1 ⊔
         submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
           (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))) *
-        submoduleDep p _ _ 1 (arithmeticRoth_22 N q d t u)
+        submoduleDep p _ _ 1 (halfKappa22 N q d t u)
 
 def PrimeWittVectorCondition_10 : Prop :=
   ∀ (N q d t u : ℕ) (p : ℕ) [Fact p.Prime] (R : Type) [CommRing R] (σ : Fin d → (R →+* WittVector
@@ -122,17 +122,17 @@ def PrimeWittVectorCondition_10 : Prop :=
       submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u)
         (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1))
 
-def ArithmeticRothCondition_21 : Prop :=
+def AuxBinaryFormsOfSteps : Prop :=
   PrimeCharPCondition_145 → PrimeCharPCondition_110 → PrimeCharPCondition_45 → PrimeCharPCondition_85 → PrimeWittVectorCondition_10
       → PrimeWittVectorCondition_29 → PrimeWittVectorCondition_26 →
       PrimeWittVectorCondition_20
 
-def ArithmeticRothCondition_26 : Prop :=
+def HalfKappa22Bounds : Prop :=
   ∀ (N q d t u : ℕ), 2 ≤ N → 1 ≤ d →
     (d * (kappa12 N q d t + kappa16 N q d t) : ℕ) +
-        4 * (kappa18 N q d t u (d + 1) + kappa19 N q d t u (d + 1) + kappa16 N q d t + 2) ≤ arithmeticRoth_22 N q d t u ∧
-      2 * arithmeticRoth_22 N q d t u ≤ kappa22 N q d t u
+        4 * (kappa18 N q d t u (d + 1) + kappa19 N q d t u (d + 1) + kappa16 N q d t + 2) ≤ halfKappa22 N q d t u ∧
+      2 * halfKappa22 N q d t u ≤ kappa22 N q d t u
 
-def ArithmeticRothCondition_29 : Prop := PrimeWittVectorCondition_20 → PrimeInfinitePlaceCondition → ArithmeticRothCondition_26 → PrimeWittVectorCondition_10 → PrimeWittVectorCondition_12
+def MonomialMemOfSteps : Prop := PrimeWittVectorCondition_20 → PrimeInfinitePlaceCondition → HalfKappa22Bounds → PrimeWittVectorCondition_10 → PrimeWittVectorCondition_12
 
 end ExplicitBounds.SubspaceTheorem

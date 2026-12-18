@@ -171,21 +171,21 @@ theorem linearIndependentGtEmbedding {x : Fin n → Fin n → K} (hx : LinearInd
   have h1 : IsUnit (Matrix.of x) := Matrix.linearIndependent_rows_iff_isUnit.mp hx
   exact Matrix.linearIndependent_rows_iff_isUnit.mpr (h1.map w.embedding.mapMatrix)
 
-def ArithmeticRothCondition_30 (M : Matrix (Fin n) (Fin n) ℂ) (X : Fin n → Fin n → ℂ) (π : Equiv.Perm (Fin n)) :
+def LeadingCoordsDominate (M : Matrix (Fin n) (Fin n) ℂ) (X : Fin n → Fin n → ℂ) (π : Equiv.Perm (Fin n)) :
     Prop :=
   ∀ (k : ℕ) (t : Fin n → ℂ), (∀ i : Fin n, k ≤ i.val → t i = 0) →
     ∀ j : Fin n, k ≤ j.val → ‖(M *ᵥ ∑ i, t i • X i) (π j)‖ ≤
       2 ^ (j.val - k) * ∑ i : Fin n, if i.val < k then ‖(M *ᵥ ∑ l, t l • X l) (π i)‖ else 0
 
-theorem ArithmeticRothCondition_30.subringBound_4 {M : Matrix (Fin n) (Fin n) ℂ} {X : Fin n → Fin n → ℂ}
-    {π : Equiv.Perm (Fin n)} (h : ArithmeticRothCondition_30 M X π) {k : ℕ} {u : Fin n → ℂ}
+theorem LeadingCoordsDominate.subringBound_4 {M : Matrix (Fin n) (Fin n) ℂ} {X : Fin n → Fin n → ℂ}
+    {π : Equiv.Perm (Fin n)} (h : LeadingCoordsDominate M X π) {k : ℕ} {u : Fin n → ℂ}
     (hu : u ∈ submoduleInProof_282 X k) (j : Fin n) (hj : k ≤ j.val) :
     ‖(M *ᵥ u) (π j)‖ ≤ 2 ^ (j.val - k) * ∑ i : Fin n, if i.val < k then ‖(M *ᵥ u) (π i)‖ else 0 := by
   obtain ⟨c, hc, rfl⟩ := sumIdentity_143 hu
   exact h k c hc j hj
 
 theorem aevalIdentity_30 {M : Matrix (Fin n) (Fin n) ℂ} {X : Fin n → Fin n → ℂ}
-    {π : Equiv.Perm (Fin n)} (hM : IsUnit M) (hX : LinearIndependent ℂ X) (hπ : ArithmeticRothCondition_30 M X π)
+    {π : Equiv.Perm (Fin n)} (hM : IsUnit M) (hX : LinearIndependent ℂ X) (hπ : LeadingCoordsDominate M X π)
     (J : Fin n) {μ : ℝ} (hμ0 : 0 ≤ μ) (hμ : ∀ r, ‖(M *ᵥ X J) r‖ ≤ μ) :
     ∃ u ∈ submoduleInProof_282 X J.val, (∀ i : Fin n, i.val < J.val → (M *ᵥ (X J + u)) (π i) = 0) ∧
       ∀ i : Fin n, ‖(M *ᵥ (X J + u)) (π i)‖ ≤ (1 + 2 ^ n * n) * μ := by

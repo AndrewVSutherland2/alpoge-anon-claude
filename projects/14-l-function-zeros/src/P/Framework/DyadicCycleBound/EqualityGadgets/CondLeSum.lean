@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.DyadicCycleBound.EqualityGadgets.Mem
+public import P.Framework.DyadicCycleBound.EqualityGadgets.LeveledTensorClass
 
 @[expose] public section
 

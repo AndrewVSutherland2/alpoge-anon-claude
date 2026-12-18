@@ -47,7 +47,7 @@ theorem monotoneSubLe {S T : J → M.Sub ι} (h : ∀ j, S j ≤ T j) : detEqFro
   Sub.iffIffConst.2 fun _ hx => iffIffSubSub.2 fun j => Sub.iffIffConst.1 (h j) (iffIffSubSub.1 hx j)
 
 theorem leAntisymmSupLeGt (S T : J → M.Sub ι) : detEqFromCols S ⊔ detEqFromCols T = detEqFromCols fun j => S j ⊔ T j := by
-  rw [subIdentity_151, subIdentity_151, subIdentity_151, ← Sub.subDirectSumSubmodules, Sub.subIdentity_10]
+  rw [subIdentity_151, subIdentity_151, subIdentity_151, ← Sub.map_sup, Sub.subIdentity_10]
 
 theorem subIdentity_29 (U : J → M.Sub Unit) : (Sub.pi U).mvPolynomialIffEval ι = detEqFromCols fun j => (U j).pow ι := by
   ext x

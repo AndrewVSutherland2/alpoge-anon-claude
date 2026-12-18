@@ -15,18 +15,18 @@ open FunctionFieldHeights (AlgebraicClosureCarrier)
 def preperiodicUpToScalar (f : EncPrimrecCondition K N e) : Set (MvPolynomialCarrier K N) := {x | x ≠ 0 ∧ ∃ (m n : ℕ) (c : K), m < n ∧ f.evalVec^[n] x = c • f.evalVec^[m] x}
 section
 variable {f : EncPrimrecCondition K N e}
-theorem arithmeticActionMemSubmoduleSystem (n : ℕ) : ∀ x ∈ preperiodicUpToScalar f, (f.isHomogeneousEqMatrix n).evalVec x ∈ preperiodicUpToScalar f := fun x ⟨a, i, j, c, b, d⟩ =>
+theorem iterate_mem_preperiodicUpToScalar (n : ℕ) : ∀ x ∈ preperiodicUpToScalar f, (f.isHomogeneousEqMatrix n).evalVec x ∈ preperiodicUpToScalar f := fun x ⟨a, i, j, c, b, d⟩ =>
   ⟨EncPrimrecCondition.arithmeticActionNeZero _ a, i, j, c ^ e ^ n, b, by
     rw [EncPrimrecCondition.arithmeticActionIdentity_35, ← Function.iterate_add_apply, ← Function.iterate_add_apply, add_comm j, add_comm i,
       Function.iterate_add_apply, Function.iterate_add_apply, d, ← EncPrimrecCondition.arithmeticActionIdentity_35, EncPrimrecCondition.actIdentity, EncPrimrecCondition.arithmeticActionIdentity_35]⟩
-theorem submoduleSystem_29 (n : ℕ) : (f.isHomogeneousEqMatrix n).IdealMvPolynomialBaseDenData (preperiodicUpToScalar f) (preperiodicUpToScalar f) := fun x a =>
-  ⟨1, one_ne_zero, by rw [one_smul]; exact arithmeticActionMemSubmoduleSystem n x a⟩
-theorem submoduleSystem_12 : f.IdealMvPolynomialBaseDenData (preperiodicUpToScalar f) (preperiodicUpToScalar f) := fun x a => by simpa [EncPrimrecCondition.arithmeticActionIdentity_35] using submoduleSystem_29 1 x a
-theorem submoduleSystemMembership_4 {c : K} (h : c ≠ 0) : ∀ x ∈ preperiodicUpToScalar f, c • x ∈ preperiodicUpToScalar f := fun x ⟨a, i, j, t, b, d⟩ =>
+theorem iterate_mapsTo_preperiodicUpToScalar (n : ℕ) : (f.isHomogeneousEqMatrix n).IdealMvPolynomialBaseDenData (preperiodicUpToScalar f) (preperiodicUpToScalar f) := fun x a =>
+  ⟨1, one_ne_zero, by rw [one_smul]; exact iterate_mem_preperiodicUpToScalar n x a⟩
+theorem mapsTo_preperiodicUpToScalar : f.IdealMvPolynomialBaseDenData (preperiodicUpToScalar f) (preperiodicUpToScalar f) := fun x a => by simpa [EncPrimrecCondition.arithmeticActionIdentity_35] using iterate_mapsTo_preperiodicUpToScalar 1 x a
+theorem smul_mem_preperiodicUpToScalar {c : K} (h : c ≠ 0) : ∀ x ∈ preperiodicUpToScalar f, c • x ∈ preperiodicUpToScalar f := fun x ⟨a, i, j, t, b, d⟩ =>
   ⟨smul_ne_zero h a, i, j, c ^ e ^ j * t / c ^ e ^ i, b, by
     simp only [← EncPrimrecCondition.arithmeticActionIdentity_35] at d ⊢
     rw [EncPrimrecCondition.actIdentity, EncPrimrecCondition.actIdentity, d, smul_smul, smul_smul, div_mul_cancel₀ _ (pow_ne_zero _ h)]⟩
-theorem submoduleSystemIdentity_53 (u : GL (Fin (N + 1)) K) : preperiodicUpToScalar (f.conj u u) = (u.1 *ᵥ ·) '' preperiodicUpToScalar f := by
+theorem preperiodicUpToScalar_conj (u : GL (Fin (N + 1)) K) : preperiodicUpToScalar (f.conj u u) = (u.1 *ᵥ ·) '' preperiodicUpToScalar f := by
   have i := mulVec_injective_iff_isUnit.2 u.isUnit
   ext y
   obtain ⟨x, rfl⟩ := mulVec_surjective_iff_isUnit.2 u.isUnit y
@@ -77,7 +77,7 @@ theorem Frame.totalDegreeEqAeval {ι : Type} {u : GL (Fin (N + 1)) K} (h : Frame
   rw [Pi.smul_apply, smul_eq_mul, ← div_eq_inv_mul, map_div₀, map_div₀, ← mul_div_mul_left _ _ t0, w, w,
     mul_div_mul_left _ _ (left_ne_zero_of_mul (w i ▸ mul_ne_zero t0 ((map_ne_zero _).2 hi)))]
 variable [NumberField K]
-theorem submoduleSystem_28 (e2 : 2 ≤ e) {C : ℝ} (h : ∀ z, z ≠ 0 → e * ht z ≤ ht (f.evalVec z) + C) : SubmoduleCondition C (preperiodicUpToScalar f) := by
+theorem ht_le_on_preperiodicUpToScalar (e2 : 2 ≤ e) {C : ℝ} (h : ∀ z, z ≠ 0 → e * ht z ≤ ht (f.evalVec z) + C) : SubmoduleCondition C (preperiodicUpToScalar f) := by
   rintro x ⟨a, i, j, c, b, d⟩
   refine ⟨a, not_lt.1 fun n => ?_⟩
   have z : ∀ n, f.evalVec^[n] x ≠ 0 := fun n => EncPrimrecCondition.arithmeticActionIdentity_35 f n x ▸ EncPrimrecCondition.arithmeticActionNeZero _ a
@@ -90,15 +90,15 @@ theorem submoduleSystem_28 (e2 : 2 ≤ e) {C : ℝ} (h : ∀ z, z ≠ 0 → e * 
 theorem lowEqZero_2 (e2 : 2 ≤ e) : ∃ U : ℕ, SubmoduleCondition U (preperiodicUpToScalar f) := by
   obtain ⟨C, h⟩ := FunctionFieldHeights.logHeightLeC f.F e f.hom f.wEqZero
   obtain ⟨U, hU⟩ := exists_nat_ge (C / finrank ℚ K)
-  refine ⟨U, submoduleSystem_28 e2 fun z _ => le_trans ?_ (add_le_add_right hU _)⟩
+  refine ⟨U, ht_le_on_preperiodicUpToScalar e2 fun z _ => le_trans ?_ (add_le_add_right hU _)⟩
   rw [ht, ht, ← mul_div_assoc, ← add_div]
   exact div_le_div_of_nonneg_right (neg_le_sub_iff_le_add.1 (abs_le.1 (h z)).1) (finrankStrictBound_2 K).le
 theorem restrictImpl_2 (e2 : 2 ≤ e) {V : ℝ} (o : subalgebraMvPolynomial k (preperiodicUpToScalar f) fun x => ht x ≤ V)
     (g : GeneralPositionImpl (2 * (ProjectiveDynamics.X.submoduleInProof_8 N e + e) + (k + e * k)) (preperiodicUpToScalar f)) : SubmoduleCondition (coeffEqSupport N (ProjectiveDynamics.X.submoduleInProof_8 N e + e) * (V + 1)) (preperiodicUpToScalar f) :=
-  submoduleSystem_28 e2 fun _ => mulLeArithmeticAction (Y := {x ∈ preperiodicUpToScalar f | ht x ≤ V}) (fun i => by
+  ht_le_on_preperiodicUpToScalar e2 fun _ => mulLeArithmeticAction (Y := {x ∈ preperiodicUpToScalar f | ht x ≤ V}) (fun i => by
       obtain ⟨A, -, w⟩ := ProjectiveDynamics.X.matrixInProof_125 f (by omega) (Nat.le_add_right _ _) (isHomogeneous_X_pow i _)
       exact Ideal.mem_span_range_iff_exists_fun.2 ⟨A, w.symm⟩)
-    (fun _ a => a.2.2) (g.aevalIdentity_24 (o.depGt (submoduleSystem_12.pull (by omega) o))) (fun _ a => ⟨a.1.1, a.2.1⟩) fun _ a => ⟨a.1.1, a.2⟩
+    (fun _ a => a.2.2) (g.aevalIdentity_24 (o.depGt (mapsTo_preperiodicUpToScalar.pull (by omega) o))) (fun _ a => ⟨a.1.1, a.2.1⟩) fun _ a => ⟨a.1.1, a.2⟩
 end
 
 theorem archDesc : CardConditionCondition_7 := by
@@ -117,14 +117,14 @@ theorem archDesc : CardConditionCondition_7 := by
     ⟨G, m, a, b, c, fun x y z => by_contra (d x ⟨y, z⟩)⟩
   intro g
   have ex : ∃ (U : ℕ) (u : GL (Fin 3) K), SubmoduleCondition U ((u.1 *ᵥ ·) '' preperiodicUpToScalar f₀.xIdentity_2) :=
-    (lowEqZero_2 derivationInProof_10).imp fun U h => ⟨1, submoduleSystemIdentity_53 (f := f₀.xIdentity_2) 1 ▸ h⟩
+    (lowEqZero_2 derivationInProof_10).imp fun U h => ⟨1, preperiodicUpToScalar_conj (f := f₀.xIdentity_2) 1 ▸ h⟩
   obtain ⟨u₀, lo⟩ := Nat.find_spec ex
   have aevalEqZero : ∀ (u v : GL (Fin 3) K) (V : ℕ), SubmoduleCondition V ((v.1 *ᵥ ·) '' ((u.1 *ᵥ ·) '' ((u₀.1 *ᵥ ·) '' preperiodicUpToScalar f₀.xIdentity_2))) →
       Nat.find ex ≤ V := fun u v V h => Nat.find_min' ex ⟨v * (u * u₀), by
     simpa only [Set.image_image, mulVec_mulVec, Units.val_mul] using h⟩
   replace g := g.natDegreeNeEval u₀
   generalize Nat.find ex = U at lo aevalEqZero
-  rw [← submoduleSystemIdentity_53] at lo aevalEqZero g
+  rw [← preperiodicUpToScalar_conj] at lo aevalEqZero g
   generalize f₀.xIdentity_2.conj u₀ u₀ = f at lo aevalEqZero g
   have d1 : 1 ≤ finrank ℚ K := Module.finrank_pos
   obtain ⟨a, a1, a2⟩ : ∃ a, w * finrank ℚ K ^ w ≤ δ ^ a ∧ δ ^ a ≤ δ * (w * finrank ℚ K ^ w) :=
@@ -133,8 +133,8 @@ theorem archDesc : CardConditionCondition_7 := by
   have le : ∀ x y, x ≤ w → y ≤ w → x * finrank ℚ K ^ y ≤ δ ^ a := fun x y p q =>
     (Nat.mul_le_mul p (Nat.pow_le_pow_right d1 q)).trans a1
   have analyticAtMatrix : w ≤ δ ^ a := by simpa using le w 0 le_rfl w.zero_le
-  have F : ∃ F : EncPrimrecCondition K 2 (δ ^ a), F.IdealMvPolynomialBaseDenData (preperiodicUpToScalar f) (preperiodicUpToScalar f) := ⟨_, submoduleSystem_29 a⟩
-  have F' : ∃ F : EncPrimrecCondition K 2 ((δ ^ a) ^ (k + 2)), F.IdealMvPolynomialBaseDenData (preperiodicUpToScalar f) (preperiodicUpToScalar f) := pow_mul δ a _ ▸ ⟨_, submoduleSystem_29 _⟩
+  have F : ∃ F : EncPrimrecCondition K 2 (δ ^ a), F.IdealMvPolynomialBaseDenData (preperiodicUpToScalar f) (preperiodicUpToScalar f) := ⟨_, iterate_mapsTo_preperiodicUpToScalar a⟩
+  have F' : ∃ F : EncPrimrecCondition K 2 ((δ ^ a) ^ (k + 2)), F.IdealMvPolynomialBaseDenData (preperiodicUpToScalar f) (preperiodicUpToScalar f) := pow_mul δ a _ ▸ ⟨_, iterate_mapsTo_preperiodicUpToScalar _⟩
   generalize δ ^ a = W at *
   obtain ⟨F, hF⟩ := F
   have uniformPointsIffValuationSubring : 1 ≤ W := by omega
@@ -164,7 +164,7 @@ theorem archDesc : CardConditionCondition_7 := by
       obtain ⟨m, -, -, -, m1, prodEqMul, -⟩ := r
       have := up δ k (by omega)
       have := Nat.mul_le_mul_left δ m1
-      exact bindIdentity_2 submoduleSystem_12 (by omega) _ _ prodEqMul o (g _ (by omega)))
+      exact bindIdentity_2 mapsTo_preperiodicUpToScalar (by omega) _ _ prodEqMul o (g _ (by omega)))
     refine ⟨A, o.mono le_rfl subset_rfl fun x y ⟨r, tendstoGtAtTop, z⟩ => ?_⟩
     replace z : ∀ i, eval (p.1.1 ∘ x) h * (A.1 *ᵥ (p.1.1 ∘ x)) i = r * p.1.2 (x i) := fun i => by
       rw [← z, e, map_mul, ← EncPrimrecCondition.arithmeticActionIdentity_33]; rfl
@@ -180,27 +180,27 @@ theorem archDesc : CardConditionCondition_7 := by
       simp [RingHom.mem_eqLocusField]
   replace t1 := t1 K₁ fun σ σ' h x y => Subfield.mem_iInf.1 y ⟨(σ, σ'), h⟩
   have powBoundInProof : subalgebraMvPolynomial (W ^ (k + 1)) (preperiodicUpToScalar (f.conj u u)) fun x => ∃ (c : K) (y : MvPolynomialCarrier K₁ 2), c ≠ 0 ∧ x = c • algebraMap K₁ K ∘ y :=
-    (oneMemPow.natDegreeNeEval u).mono le_rfl (submoduleSystemIdentity_53 u).le (by
+    (oneMemPow.natDegreeNeEval u).mono le_rfl (preperiodicUpToScalar_conj u).le (by
       rintro _ - ⟨x, y, z, rfl⟩
       obtain ⟨c, v, c0, e, h⟩ := fr.totalDegreeEqAeval _ _ A (fun p x h => h.2 p) ⟨y, z⟩ y.1
       exact ⟨c, fun i => ⟨v i, Subfield.mem_iInf.2 (h i)⟩, c0, e⟩)
   have U1Impl : (2 * C + 4 : ℝ) ≤ U := by exact_mod_cast (show 2 * C + 4 ≤ U by omega)
   have C0 := C.cast_nonneg (α := ℝ)
   have lo' : SubmoduleCondition (325 * U) (preperiodicUpToScalar (f.conj u u)) := fun x y => ⟨y.1, by
-    obtain ⟨x, z, rfl⟩ := (submoduleSystemIdentity_53 u).le y
+    obtain ⟨x, z, rfl⟩ := (preperiodicUpToScalar_conj u).le y
     have := powBoundInProof_757 fr (fun x y => lo x y.1) x
     norm_num at this
     linarith [(lo x z).2]⟩
   replace g := fun n h => (g n h).natDegreeNeEval u
   replace aevalEqZero := aevalEqZero u
-  rw [← submoduleSystemIdentity_53] at g aevalEqZero
+  rw [← preperiodicUpToScalar_conj] at g aevalEqZero
   generalize f.conj u u = f' at *
   generalize algebraMap K₁ K = ι at powBoundInProof
   have ddImpl : finrank ℚ K₁ ≤ finrank ℚ K := LinearMap.finrank_le_finrank_of_injective (f := K₁.val.toLinearMap)
     K₁.val.injective
   have s1 := up (δ ^ t) (k + 1) (by omega)
   obtain ⟨Φ, r, tendstoGtAtTop, hΦ⟩ := (f'.isHomogeneousEqMatrix t).sizeBound ι (X := {y | ∃ (c : K) (z : MvPolynomialCarrier K₁ 2), (f'.isHomogeneousEqMatrix t).evalVec (ι ∘ y) = c • ι ∘ z})
-    ((evalEqMonomial ι).1 (((g _ (by omega)).aevalIdentity_24 (powBoundInProof.depGt ((submoduleSystem_29 t).pull (by positivity) powBoundInProof))).smul (by
+    ((evalEqMonomial ι).1 (((g _ (by omega)).aevalIdentity_24 (powBoundInProof.depGt ((iterate_mapsTo_preperiodicUpToScalar t).pull (by positivity) powBoundInProof))).smul (by
       rintro _ ⟨-, ⟨c, y, c0, rfl⟩, c', c1, -, c'', z, -, e⟩
       rw [EncPrimrecCondition.actIdentity, smul_smul, ← eq_inv_smul_iff₀ (mul_ne_zero c1 (pow_ne_zero _ c0)), smul_smul] at e
       exact ⟨c⁻¹, inv_ne_zero c0, y, ⟨_, z, e⟩, (inv_smul_smul₀ c0 _).symm⟩))) fun _ h => h
@@ -219,20 +219,20 @@ theorem archDesc : CardConditionCondition_7 := by
       linarith [mul_le_mul_of_nonneg_right q3Impl (show (0 : ℝ) ≤ U / W + W ^ k by positivity), mul_div_cancel₀ (U : ℝ) submoduleInProof_24.ne'])
     (fun y h => ⟨1, one_ne_zero, by
       change ι ∘ _ ∈ preperiodicUpToScalar f'
-      convert submoduleSystemMembership_4 tendstoGtAtTop _ (arithmeticActionMemSubmoduleSystem t _ h) using 1
+      convert smul_mem_preperiodicUpToScalar tendstoGtAtTop _ (iterate_mem_preperiodicUpToScalar t _ h) using 1
       rw [one_smul]
       exact funext fun i => (evalEqAeval _ _ _).symm.trans (by rw [hΦ, map_mul, eval_C]; rfl)⟩) lo₁ lo₁
   have oneBound : subalgebraMvPolynomial (W ^ (k + 1 + 1)) (preperiodicUpToScalar (f'.conj (v.map ι) (v.map ι))) fun x => ht x ≤ (650 * (C + 1 : ℝ))⁻¹ * (325 * U) :=
     ((powBoundInProof.depGt (q := fun x => eval x (map ι G) ≠ 0) ⟨_, m, (map_ne_zero_iff _ (map_injective ι ι.injective)).2 n,
-      g1.map ι, g2, fun _ _ => id⟩).natDegreeNeEval (v.map ι)).mono (by omega) (submoduleSystemIdentity_53 _).le (by
+      g1.map ι, g2, fun _ _ => id⟩).natDegreeNeEval (v.map ι)).mono (by omega) (preperiodicUpToScalar_conj _).le (by
       rintro _ - ⟨_, h, ⟨⟨c, y, c0, rfl⟩, z⟩, rfl⟩
       rw [mvPolynomialIdentity_13 (g1.map ι), evalEqAeval] at z
       rw [mulVec_smul, logIdentity_2, logHeightSmulEqLogHeightLogHeightEq _ c0, ← show ι ∘ (v.1 *ᵥ y) = (v.map ι).1 *ᵥ (ι ∘ y) from
         funext (ι.map_mulVec _ y), divEqDivIffNeEq]
-      exact continuousLinearMapInProof y (inv_smul_smul₀ c0 (ι ∘ y) ▸ submoduleSystemMembership_4 (inv_ne_zero c0) _ h :) ((map_ne_zero ι).1 (right_ne_zero_of_mul z)))
+      exact continuousLinearMapInProof y (inv_smul_smul₀ c0 (ι ∘ y) ▸ smul_mem_preperiodicUpToScalar (inv_ne_zero c0) _ h :) ((map_ne_zero ι).1 (right_ne_zero_of_mul z)))
   have s2 := up δ (k + 1 + 1) (by omega)
-  have := restrictImpl_2 derivationInProof_10 oneBound (submoduleSystemIdentity_53 (f := f') (v.map ι) ▸ (g _ (by omega)).natDegreeNeEval _)
-  rw [submoduleSystemIdentity_53, ← hC] at this
+  have := restrictImpl_2 derivationInProof_10 oneBound (preperiodicUpToScalar_conj (f := f') (v.map ι) ▸ (g _ (by omega)).natDegreeNeEval _)
+  rw [preperiodicUpToScalar_conj, ← hC] at this
   have := aevalEqZero _ (U - 1) fun x y => ⟨(this x y).1, (this x y).2.trans (by
     have : C * ((650 * (C + 1 : ℝ))⁻¹ * (325 * U)) ≤ U / 2 := by
       rw [mul_left_comm, inv_mul_le_iff₀ (by positivity)]

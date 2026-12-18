@@ -4,7 +4,7 @@ import P.ClassFieldTheory.KummerIndexBounds.NumberFieldCondition
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.KummerIndexBounds.LocalIndex
 import P.ClassFieldTheory.KummerIndexBounds.AlgebraMapGalCondition
-import P.ClassFieldTheory.KummerIndexBounds.AbcAndLogarithmicRadicalBoundIff
+import P.ClassFieldTheory.KummerIndexBounds.ExistsMonoidHomKerLePUnits
 import P.ClassFieldTheory.KummerIndexBounds.BNeMvPolynomial
 import P.ClassFieldTheory.KummerIndexBounds.PowMonoidHomDistinct2
 import P.ClassFieldTheory.KummerIndexBounds.CardLeIdeal
@@ -32,7 +32,7 @@ theorem indexDistinct_5 {n : ℕ} (hn : 0 < n) {ζ : K} (hζ : IsPrimitiveRoot �
   have hz : IsPrimitiveRoot (⟨ζ, hζ.isIntegral hn⟩ : 𝓞 K) n :=
     IsPrimitiveRoot.of_map_of_injective (f := algebraMap (𝓞 K) K) hζ
       RingOfIntegers.coe_injective
-  obtain ⟨g, hg⟩ := ArithmeticCarrier_7.abcAndLogarithmicRadicalBoundIff_2 p hp
+  obtain ⟨g, hg⟩ := ArithmeticCarrier_7.exists_monoidHom_ker_le_pUnits p hp
   obtain ⟨f, hf⟩ := ArithmeticCarrier_7.bNeMvPolynomial p hp k
   have hpk : p ^ k ≠ ⊥ :=
     pow_ne_zero _ (Ideal.bot_lt_of_maximal p (RingOfIntegers.not_isField K)).ne'

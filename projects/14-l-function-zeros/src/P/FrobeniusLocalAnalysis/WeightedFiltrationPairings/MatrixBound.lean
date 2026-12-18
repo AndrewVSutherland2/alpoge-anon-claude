@@ -34,7 +34,7 @@ theorem localResolutionDataIdealInclusionEq (F : E.NeZeroSubmoduleExpIdentityMLe
         simp [Set.indicator_of_notMem hμ]
     · left
       rfl
-  · simp [artinLSeriesLocalResolutionData, hj]
+  · simp [singleAt, hj]
 
 theorem mulIdentity_1190 (F : E.NeZeroSubmoduleExpIdentityMLeNData) (τ : L ≃ₐ[ℚ] L) (k : ℕ) (μ : ℝ) :
     (F.y τ k μ : ℝ) * F.y τ k μ = F.y τ k μ := by

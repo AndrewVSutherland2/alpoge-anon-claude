@@ -16,13 +16,13 @@ namespace ArtinLSeries.ProductFamilyEstimates
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates
 
 def sqrtMulIdentity (sc : UltrafilterTendstoAtTopRepData) (G M mulIdentity δ δ' e₀ Λ S : ℝ) : ℝ :=
-  (Real.sqrt G + ((δ' + ResidueFamilyEstimates.artinLSeries_4 sc) * Real.sqrt M + e₀ + Λ * toFunToLex (M * (sc.T ^ 4)⁻¹) S)) ^ 2 - G +
-    20 * (δ + ResidueFamilyEstimates.artinLSeries_4 sc) * M * mulIdentity
+  (Real.sqrt G + ((δ' + ResidueFamilyEstimates.tRpowNegInv27 sc) * Real.sqrt M + e₀ + Λ * toFunToLex (M * (sc.T ^ 4)⁻¹) S)) ^ 2 - G +
+    20 * (δ + ResidueFamilyEstimates.tRpowNegInv27 sc) * M * mulIdentity
 
 theorem mulIdentityLePow_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {h η : ℝ} {m : ℕ} {k₀ k₁ : ℤ} {lo U zc : ℝ}
     {σ : Type} [Fintype σ] [DecidableEq σ] [Nonempty σ] {P : σ → MatrixInProof} {q q₂ q'' Q : σ → ℕ} [∀ α, NeZero (q α)]
     [∀ α, NeZero (q₂ α)] [∀ α, NeZero (q'' α)] [∀ α, NeZero (Q α)]
-    {R D o δ δ' S Λ e₀ SubmoduleSystemMatrixCondition S₁ realInProof_39 mulIdentity s : ℝ} (v : FamImpl w (∀ α, ZMod (q α))),
+    {R D o δ δ' S Λ e₀ argumentInProof_192 S₁ realInProof_39 mulIdentity s : ℝ} (v : FamImpl w (∀ α, ZMod (q α))),
     ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.e ≤ (sc.T ^ c)⁻¹ → NumberFieldFinrankCondition_9 w sc h η m k₀ k₁ lo (U + 30 * Real.log sc.T) zc →
     (∀ α, (P α).SubringLamCondition m k₀ k₁) → (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) →
     1 ≤ mulIdentity → mulIdentity ≤ sc.T ^ (1 / 1000 : ℝ) → (∀ α, rangeIoi sc.n (ofApply h η P α) (ofApply h η P α) ≤ mulIdentity ^ 2) →
@@ -35,16 +35,16 @@ theorem mulIdentityLePow_2 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
     (∀ ζ : ∀ α, NeZeroFamZModCellData w sc (q₂ α) (ofApply h η P α), (∀ α, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ α)) →
       Le zMod_2 v (FamImpl.pi fun α => (ζ α).toFamImpl) (δ' * Real.sqrt (Fintype.card σ))) →
     distLeAdd v S Λ e₀ →
-    ElimBoundHRData SubmoduleSystemMatrixCondition S₁ realInProof_39 → 1 ≤ s → s ≤ S₁ → Real.log (∏ α, (q α : ℝ)) ≤ s ^ 2 →
-    R + 20 * s * (1 + Real.log (s / realInProof_39)) + 2 ≤ S₁ → D ≤ SubmoduleSystemMatrixCondition / 10 ^ 9 →
-    ∃ st : mvPolynomialInProof_2 w sc h η P q'' (D + 2 * S₁ ^ 6 * Real.log SubmoduleSystemMatrixCondition) (R + 20 * s * (1 + Real.log (s / realInProof_39)) + 2)
+    ElimBoundHRData argumentInProof_192 S₁ realInProof_39 → 1 ≤ s → s ≤ S₁ → Real.log (∏ α, (q α : ℝ)) ≤ s ^ 2 →
+    R + 20 * s * (1 + Real.log (s / realInProof_39)) + 2 ≤ S₁ → D ≤ argumentInProof_192 / 10 ^ 9 →
+    ∃ st : mvPolynomialInProof_2 w sc h η P q'' (D + 2 * S₁ ^ 6 * Real.log argumentInProof_192) (R + 20 * s * (1 + Real.log (s / realInProof_39)) + 2)
         (o + 5 * realInProof_39)
         (Real.sqrt (sqrtMulIdentity sc (∑ α, rangeIoi sc.n (ofApply h η P α) (ofApply h η P α)) (Fintype.card σ) mulIdentity δ δ'
           e₀ Λ S / Fintype.card σ)),
       st.y = restrictImpl 1 q'' v ∧
-        ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η P) st.y lo (U - 10 * Real.log sc.T) (δ + ResidueFamilyEstimates.artinLSeries_4 sc) := by
+        ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η P) st.y lo (U - 10 * Real.log sc.T) (δ + ResidueFamilyEstimates.tRpowNegInv27 sc) := by
   refine ⟨0, ?_⟩
-  intro w sc h η m k₀ k₁ lo U zc σ _ _ _ P q q₂ q'' Q _ _ _ _ R D o δ δ' S Λ e₀ SubmoduleSystemMatrixCondition S₁ realInProof_39 mulIdentity s v hT _hc hSup epInProof_3
+  intro w sc h η m k₀ k₁ lo U zc σ _ _ _ P q q₂ q'' Q _ _ _ _ R D o δ δ' S Λ e₀ argumentInProof_192 S₁ realInProof_39 mulIdentity s v hT _hc hSup epInProof_3
     hσ hSqrtEqOneLeSqrt hMulIdentityLePow hgp hU hLogLeU hEIdentity_4 hLeTransIdentity_60 hzcImpl hQ hQl logHeightLeNum hMatrixGtOfApply submoduleZMod_125 hle hmodImpl hCardLeR hs1 hsS hH hRS hDS
   have coefficientNormInProof : 1 ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
   have hLogBound_37 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof

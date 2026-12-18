@@ -63,7 +63,7 @@ private lemma derivationIdentity_47 (q : matrixSymplecticGroup g ℚ) : ∃ (d :
   rw [← Rat.mul_den_eq_num]
   field_simp
 
-private lemma subEqSubmoduleSystem_3 (𝔷 : Lie g) : ∃ F₀ : Finset (matrixSymplecticGroup g ℤ), (∀ z ∈ F₀, matrixInProof_33 z ∈ submoduleInProof_2 𝔷) ∧
+private lemma exists_finset_int_spanning (𝔷 : Lie g) : ∃ F₀ : Finset (matrixSymplecticGroup g ℤ), (∀ z ∈ F₀, matrixInProof_33 z ∈ submoduleInProof_2 𝔷) ∧
     submoduleInProof_2 𝔷 ≤ Submodule.span ℝ (matrixInProof_33 '' (F₀ : Set (matrixSymplecticGroup g ℤ))) := by
   classical
   let S : Set (matrixSymplecticGroup g ℤ) := {z | derivationInProof z ∈ 𝔷}
@@ -141,7 +141,7 @@ theorem hcommSubmodule : RelBoundSubmoduleSubmoduleCondition := by
   obtain ⟨-, -, ⟨N, existsMemOfMeasureNeZeroOfAe⟩, -, ⟨A₀, hA₀, hcomm⟩, -⟩ := submoduleInProof_102 g 𝔩 τ₀ hN
   obtain ⟨-, -, -, hLogIdentity_13, -⟩ := submoduleIdentityLie g
   obtain ⟨𝔷, -, hFromBlocks⟩ := hLogIdentity_13 (𝔩 : Set (matrixSymplecticGroup g ℚ))
-  obtain ⟨F₀, hToR_8, hToR_7⟩ := subEqSubmoduleSystem_3 𝔷
+  obtain ⟨F₀, hToR_8, hToR_7⟩ := exists_finset_int_spanning 𝔷
   have hToREqSubmodule : ∀ B ∈ 𝔩, toR B ∈ submoduleInProof_2 𝔩 := fun B hB => Submodule.subset_span ⟨B, hB, rfl⟩
   have hcent : ∀ Y : matrixSymplecticGroup g ℝ, (∀ B ∈ 𝔩, Y * toR B = toR B * Y) →
       ∃ b : (↑(F₀ : Set (matrixSymplecticGroup g ℤ))) → ℝ, ∑ i, b i • matrixInProof_33 i.1 = Y := fun Y hY =>

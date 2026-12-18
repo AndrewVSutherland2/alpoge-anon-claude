@@ -31,7 +31,7 @@ theorem comapSubmoduleSubmoduleSystem {t : Matrix κ ι K} {t' : Matrix κ' ι' 
     subInProof_50 B' - subInProof_50 (M := M) (B'.comap t') ≤ subInProof_50 B - subInProof_50 (M := M) (B.comap t) := by
   have h₁ := comapSub_2 (M := M) J (map t' ⊤ ⊔ B')
   have h₂ : subInProof_50 (M := M) (comap J (map t' ⊤ ⊔ B')) ≤ subInProof_50 (M := M) (map t ⊤ ⊔ B) :=
-    subLeSubLeftMonotoneLe (comapIff.1 (by rw [SubmoduleSystem.Sub.subDirectSumSubmodules]; exact sup_le_sup ht hB))
+    subLeSubLeftMonotoneLe (comapIff.1 (by rw [SubmoduleSystem.Sub.map_sup]; exact sup_le_sup ht hB))
   rw [gEqInl, top_sup_eq, subInProof_50.eq_1 ⊤, sub_self, sub_zero] at h₁
   rw [comapSub_2, comapSub_2 t]
   linarith

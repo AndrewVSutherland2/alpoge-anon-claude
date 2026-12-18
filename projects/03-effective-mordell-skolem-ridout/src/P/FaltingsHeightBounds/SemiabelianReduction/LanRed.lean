@@ -222,7 +222,7 @@ theorem hrangeAlgHom (mvPolynomialLeFinrank : PrimeCharPCondition_135) (traceEqS
 
 end PrimeCharPCondition_185
 
-theorem lanRed : EtaleCoordinatesLangCondition := by
+theorem lanRed : PTorsionFiniteCharP := by
   intro mvPolynomialLeFinrank traceEqSum toOverInProof_4 sIdentity_11 lan red k _ _ p _ _ B
   rcases toOverInProof_4 k (.mk B.toOver) p ⟨inferInstance, inferInstance⟩ with
     h | ⟨R, _, _, j, f, hj, hjpImpl, hf⟩

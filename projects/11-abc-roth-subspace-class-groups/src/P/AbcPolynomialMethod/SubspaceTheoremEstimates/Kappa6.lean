@@ -16,7 +16,7 @@ def kappa12 (N q d t : ℕ) : ℕ := (4 * kappa10 N q t + 4) * (kappa10 N q t + 
     1) + 8 * kappa11 N q d t + 5
 def kappa13 (N q d t : ℕ) : ℕ := d * ((kappa10 N q t + 1) * N * (kappa9 N q t + kappa8 N q) + 1)
 def kappa14 (N q d t : ℕ) : ℕ := N * (kappa9 N q t + kappa8 N q) * kappa12 N q d t
-def arithmeticRoth_7 (N q t : ℕ) (g : InrCarrier_2 N q (kappa5 N t)) : ℕ :=
+def indexExponent (N q t : ℕ) (g : InrCarrier_2 N q (kappa5 N t)) : ℕ :=
   kappa9 N q t * ((∑ i, (g.2 i : ℕ)) - 1) - kappa8 N q
 def kappa15 (N q t : ℕ) : ℕ := kappa9 N q t * N * kappa5 N t
 def kappa16 (N q d t : ℕ) : ℕ := explicitBounds_39 (kappa10 N q t) (kappa14 N q d t)
@@ -30,7 +30,7 @@ def kappa18 (N q d t u : ℕ) : ℕ → ℕ
   | j + 2 => kappa18 N q d t u (j + 1) + kappa16 N q d t +
       (d - 1) * (4 * (kappa18 N q d t u (j + 1) + kappa16 N q d t) + 2 + kappa17 N q d t u)
 def kappa19 (N q d t u j : ℕ) : ℕ := 4 * (kappa18 N q d t u (j - 1) + kappa16 N q d t) + 2 + kappa17 N q d t u
-def arithmeticRoth_6 (N q d t u : ℕ) : ℕ → ℕ
+def monomialExponents (N q d t u : ℕ) : ℕ → ℕ
   | 0 => kappa12 N q d t
   | j + 1 => kappa19 N q d t u (j + 2)
 def kappa20 (N q t : ℕ) : ℕ := q * (kappa5 N t + 1) ^ N
@@ -56,7 +56,7 @@ def inlInr_10 (N q d t : ℕ) (c : Fin d → Fin N → ℝ) (h' : ℝ) : InrCarr
           : Fin 8 → ℝ) k
   | _ => kappa21 N q d t
 
-def arithmeticRoth_5 (N q d t u : ℕ) (h' : ℝ) : ℕ → ℝ
+def weightedDegreeBounds (N q d t u : ℕ) (h' : ℝ) : ℕ → ℝ
   | 0 => d * (2 * kappa11 N q d t * kappa13 N q d t + kappa11 N q d t + 1) * kappa12 N q d t
   | j + 1 => d * (kappa12 N q d t * ((2 * kappa11 N q d t + 1 / (2 * kappa13 N q d t)) * kappa13 N q d t + 2 * kappa11
       N q d t) +

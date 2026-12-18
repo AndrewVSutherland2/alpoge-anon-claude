@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.WittVectorTeichmuller
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 varWeight wittVector_5 aevalIdentityInl_3 depIdentity_18 coeffTruncatedWittVectorGt wittVectorGtToRingHom)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 varWeight wittVector_5 aevalIdentityInl_3 depIdentity_18 coeffTruncatedWittVectorGt wittVectorGtToRingHom)
 
 theorem subfieldAevalIdentity : PrimeSubfieldCondition_26 := by
   intro ι s n k τ p _ P x v _ hx hvImpl

@@ -94,7 +94,7 @@ theorem psiSizeBoundAt [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl D
   have natDegreeBound : ∀ a ∈ l, a ∣ l.prod := fun a => List.dvd_prod
   generalize hq : l.prod = q at q0 natDegreeBound
   simp only [hl, List.forall_mem_cons] at natDegreeBound
-  obtain ⟨v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin, hAlgebraMapIdentity_21, hResidue, v10, coreInProof_22, -⟩ := natDegreeBound
+  obtain ⟨v1, v2, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin, hAlgebraMapIdentity_21, hResidue, v10, coreInProof_22, -⟩ := natDegreeBound
   have algebraMapInProof : Lie.FiniteDimensionalStarCondition L := hL ▸ lieInProof_20 (lieInProof_62 rtImpl.pt.2.2) ⟨f₀, t₀⟩
   have eK : IntegralBoundLieCondition (L ⊓ existsEncArr) e := fun a b => ⟨memOfValuationLeOne (eL a b), congrFun₂ mvPolynomialSubring a b⟩
   have iK : ∀ {a b : Type} (A : Matrix a b ℂ), (∀ σ : ℂ ≃+* ℂ, ValuationAlgebraMapCondition F₀ σ (.refl ℂ) → e.map σ = e → A.map σ = A) →
@@ -136,9 +136,9 @@ theorem psiSizeBoundAt [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl D
   · have n1 : ∀ a : ℕ, v.ν a ≤ 1 := fun a => (pl 2).2.1 v _ (isIntegral_natCast a)
     replace o : v.ν p * v.ν p' = 1 := (map_mul _ _ _).symm.trans o
     exact ⟨⟨factorialDet pl v D q0 (by omega) (hk ▸ hCardEqCardFin), factorialDet pl v D' q0 (by omega) (hk' ▸ hAlgebraMapIdentity_21)⟩, ⟨psImpl, sl, sl'⟩,
-      matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples subringInProof_18 gLePow), matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples hSubring_10 ((dvd_mul_right _ _).trans isDedekindDomainHeightOneSpectrum)),
+      matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples subringInProof_18 gLePow), matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples hSubring_10 ((dvd_mul_right _ _).trans argumentInProof_181)),
       fun i => matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples (rtImpl.pr i).2.1 v1), fun i => matrixInProof_180 v pl q0 (.refl ℂ) (xMemZmultiples (valuePosCastPosEq.pr i).2.1 v2),
-      fun i => valuationLtOne pl v q0 isDedekindDomainHeightOneSpectrum ((n1 p).antisymm (o.ge.trans (mul_le_of_le_one_right (v.ν.nonneg _) (n1 p')))) psImpl.2.1.1 psImpl.2.2.2.1 hSubring_10
+      fun i => valuationLtOne pl v q0 argumentInProof_181 ((n1 p).antisymm (o.ge.trans (mul_le_of_le_one_right (v.ν.nonneg _) (n1 p')))) psImpl.2.1.1 psImpl.2.2.2.1 hSubring_10
         (grImpl _ (rtImpl.pr i).1 (pi _ R i)), fun i => valuationLtOne pl v q0 v6 ((n1 p').antisymm (o.ge.trans (mul_le_of_le_one_left (v.ν.nonneg _)
           (n1 p)))) psImpl.2.1.1 psImpl.2.2.2.1 hSubring_10 (hClsIdentity _ (valuePosCastPosEq.pr i).1 (pi _ R' i))⟩
   · have := congrArg (·.map σ) (hMulIdentity_169 σ.symm (ext fun a b => σ.symm_apply_eq.2 (congrFun₂ o a b).symm))

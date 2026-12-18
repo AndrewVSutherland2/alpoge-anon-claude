@@ -21,7 +21,7 @@ theorem bothMulZero : ArithmeticCondition_310 := SlopeInequality.bothMulZero ari
 
 theorem bothLogGt : LogDiscrCondition_4 := SlopeInequality.bothLogGt arithmeticInProof_280 genusEqLog rootIffScheme
 
-theorem valuationIdentityFieldSimp : NumberFieldSmoothCurveCondition_39 := SlopeInequality.valuationIdentityFieldSimp bothValuationIdentity rootIffScheme SmoothCurve.szpiroCount_7
+theorem valuationIdentityFieldSimp : NumberFieldSmoothCurveCondition_39 := SlopeInequality.valuationIdentityFieldSimp bothValuationIdentity rootIffScheme SmoothCurve.shafarevich_finiteness
 
 theorem castPosPosOfNeZero : NumberFieldSmoothCurveCondition_28 := SlopeInequality.castPosPosOfNeZero valuationIdentityFieldSimp
 

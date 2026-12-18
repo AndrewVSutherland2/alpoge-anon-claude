@@ -33,7 +33,7 @@ lemma MatrixPosCardBitsData.mono {ac : Bool → ValuationSubringValuationConditi
 
 variable {ac : X → Bool → ValuationSubringValuationCondition → Prop} {Pl : Fin (J + 1) → Type} [∀ j, Fintype (Pl j)]
 
-lemma MvPolynomialSubringCondition.isomorphicImpl {i j : ℕ} {v : X} (hi : MvPolynomialSubringCondition γ ac i v) (hj : MvPolynomialSubringCondition γ ac j v) : i = j := by
+lemma MvPolynomialSubringCondition.unique {i j : ℕ} {v : X} (hi : MvPolynomialSubringCondition γ ac i v) (hj : MvPolynomialSubringCondition γ ac j v) : i = j := by
   have k : ∀ i j, MvPolynomialSubringCondition γ ac i v → MvPolynomialSubringCondition γ ac j v → j ≤ i := fun i j a b => not_lt.1 fun l =>
     b.2.resolve_left (by omega) (a.1.mono (by omega))
   exact (k _ _ hj hi).antisymm (k _ _ hi hj)
@@ -71,7 +71,7 @@ lemma equivFinIdentity_2 (hγ : 1 ≤ γ) (h1 : card ValuationSubringValuationCo
   refine ⟨⟨j, (Fintype.equivFin _).symm ⟨_, (cardLtCardEquivFinLt hj).trans_le hcap⟩⟩, canonicalHeightsIff.2 ⟨hj, by simp⟩, ?_⟩
   rintro ⟨i, p⟩ h
   obtain ⟨hi, hp⟩ := canonicalHeightsIff.1 h
-  obtain rfl : i = j := Fin.ext (hi.isomorphicImpl hj)
+  obtain rfl : i = j := Fin.ext (hi.unique hj)
   exact congrArg _ ((Equiv.eq_symm_apply _).2 (Fin.ext hp.symm))
 
 lemma submoduleGtEquivFin {N q σ : ℕ} [Fact (2 ≤ q)] (ac : (R → F) → X → Bool → ValuationSubringValuationCondition → Prop) (polynomialMvPolynomial_3 : (R → F) → X → ValuationSubringValuationCondition → V → F)

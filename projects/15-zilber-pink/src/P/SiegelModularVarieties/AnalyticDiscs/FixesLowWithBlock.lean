@@ -22,7 +22,7 @@ theorem FixesLowWithBlock.mulEqSubring (h : FixesLowWithBlock γ γ₀) : ∃ b 
     rw [h.2, ← (((prodEqMul g r).1 ℚ).2.2 γ' h1 b c).1, ← e]
     rfl
   exact ⟨b, c, hc, e1 ▸ e⟩
-theorem existsSubmoduleSystem_3 (h : baseVarInProof γ) : ∃ γ₀, FixesLowWithBlock γ γ₀ :=
+theorem exists_fixesLowWithBlock (h : baseVarInProof γ) : ∃ γ₀, FixesLowWithBlock γ γ₀ :=
   let ⟨_, γ₀, _, _, e, _⟩ := (prodEqMul g r).2.2.1 γ h
   ⟨γ₀, h, e⟩
 include l2Impl
@@ -36,7 +36,7 @@ theorem FixesLowWithBlock.mul (h : FixesLowWithBlock γ γ₀) (h' : FixesLowWit
     (((prodEqMul g r).1 ℚ).2.2 _ (mul_mem ((l2Impl g).2.1 γ₀).1 ((l2Impl g).2.1 δ₀).1) _ _).1]
 theorem FixesLowWithBlock.fderivIdentity (h : FixesLowWithBlock γ γ₀) : FixesLowWithBlock γ⁻¹ γ₀⁻¹ := by
   obtain ⟨P, hP⟩ := (prodEqMul g r).2.1
-  obtain ⟨γ', h'⟩ := existsSubmoduleSystem_3 prodEqMul ((hP _).1 (P.inv_mem ((hP _).2 h.1)))
+  obtain ⟨γ', h'⟩ := exists_fixesLowWithBlock prodEqMul ((hP _).1 (P.inv_mem ((hP _).2 h.1)))
   have e := (h'.mul l2Impl prodEqMul h).2
   rw [inv_mul_cancel] at e
   have e1 : γ' * γ₀ = 1 := Subtype.ext (e.trans
@@ -131,8 +131,8 @@ theorem hEExpBound (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowups
   have powBoundInProof_2 : B ^ cBImpl ≤ B ^ (cBImpl + 1) := pow_le_pow_right₀ (by linarith) (Nat.le_succ _)
   have smImpl : ∀ e ≤ c₁ + c₂, (1 / 4) ^ n * (B ^ (cBImpl + 1)) ^ e ≤ 1 := fun e he =>
     (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (by linarith) he) (by positivity)).trans n2Impl
-  obtain ⟨γ₀, p0⟩ := existsSubmoduleSystem_3 prodEqMul hγ
-  obtain ⟨δ₀, p1⟩ := existsSubmoduleSystem_3 prodEqMul hδ
+  obtain ⟨γ₀, p0⟩ := exists_fixesLowWithBlock prodEqMul hγ
+  obtain ⟨δ₀, p1⟩ := exists_fixesLowWithBlock prodEqMul hδ
   have pp := p0.mul l2Impl prodEqMul p1
   have addBoundSel : ∀ t ∈ closedBall a.c (a.R / 18), a.β t ∈ submoduleInProof_11 (g + r) := fun t ht =>
     hok.2.2 (closedBall_subset_ball (by linarith [hok.1]) ht)

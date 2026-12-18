@@ -67,6 +67,7 @@ for r in R:
     if d1 != d0: stats['December descriptions with a name carried to its new form'] += 1
     add(r['original_qualified_name'], r['kind'], r['proposed_name'], q, r['source'], r['confidence'], r.get('variants', ''), d1, base)
 # ---- 2. the decisions of the review
+DEC17 = pickle.load(open(W2 + '/data/map-new.pkl.t10', 'rb'))['dec']
 KIND = {'ns': 'namespace', 'field': 'field'}
 for base, d in sorted(mp['dec'].items()):
     kind = M[base]['kind'] if base in M and d['kind'] != 'field' else KIND.get(d['kind'], 'def')
@@ -80,8 +81,11 @@ for base, d in sorted(mp['dec'].items()):
     if new != d['new']: print('map and decision disagree:', base, d['new'], new); stats['map/decision disagree'] += 1
     kept = d['new'] == d['cur']
     desc = fix_names(clean(mp['reason2'].get(base) or d['why']))
-    add(rel, kind, new, q, 'Inherited word, kept' if kept else 'Inherited word, renamed', d['conf'] or 'reviewed', variants(base, d['kind']), desc, base)
-    stats['review: kept' if kept else 'review: renamed'] += 1
+    second = base not in DEC17          # an item of the pass of 18 Dec: a machine-made name that mentions a published result or an identified word
+    basis = ('Machine-made name, kept' if kept else 'Machine-made name, renamed') if second else ('Inherited word, kept' if kept else 'Inherited word, renamed')
+    add(rel, kind, new, q, basis, d['conf'] or 'reviewed', variants(base, d['kind']), desc, base)
+    stats[('pass of 18 Dec: ' if second else 'review: ') + ('kept' if kept else 'renamed')] += 1
+    if not second and DEC17[base]['new'] != d['new']: stats['review: kept on 17 Dec, renamed on the second reading'] += 1
 # ---- 3. machine-made words built on a replaced word
 for base, x in sorted(mp['derived'].items()):
     if base not in mp['pre']: stats['derived name dropped'] += 1; continue
@@ -111,7 +115,7 @@ print('names carried in descriptions:', sum(nsub.values()), 'in', len(nsub), 'di
 bad = [r for r in rows.values() if '\t' in r['description'] or '\\' in r['description']]
 print('descriptions with a backslash or tab:', len(bad))
 # ---- final-modules.tsv
-L = pickle.load(open(W2 + '/data/layout3.pkl', 'rb')); T = pickle.load(open(WORK + '/data/modtable.pkl', 'rb'))['tab']
+L = pickle.load(open(W2 + ('/data/layout4.pkl' if os.path.exists(W2 + '/data/layout4.pkl') else '/data/layout3.pkl'), 'rb')); T = pickle.load(open(WORK + '/data/modtable.pkl', 'rb'))['tab']
 with open(OUT + '/final-modules.tsv', 'w', encoding='utf-8') as f:
     f.write('release_module\tpath\tprojects\tused_by_all_56_proofs\n')
     for o in sorted(L['path']):

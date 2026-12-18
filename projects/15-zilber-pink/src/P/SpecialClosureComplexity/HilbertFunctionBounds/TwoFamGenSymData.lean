@@ -2,7 +2,7 @@ import P.SpecialClosureComplexity.HilbertFunctionBounds.MemEigenspaceIffFiniteSp
 import P.SpecialClosureComplexity.HilbertFunctionBounds.GamMatrix
 import P.SpecialClosureComplexity.HilbertFunctionBounds.TotalDegreeSmulLeMemSup
 import P.SpecialClosureComplexity.HilbertFunctionBounds.OfNatLeCastRingHom
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 
 set_option autoImplicit false
 noncomputable section

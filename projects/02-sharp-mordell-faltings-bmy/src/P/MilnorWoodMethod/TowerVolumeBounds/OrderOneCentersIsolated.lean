@@ -167,13 +167,13 @@ def DisjointSubgroupEquivCondition : Prop := ∀ (n : ℕ) (X : Type) [Topologic
 def TopologicalSpaceLogCondition_2 : Prop := ∀ (X : Type) [TopologicalSpace X] (C : SpaceMvPolynomialIsCoveringMapOnData X 1) (κ θ : X → ℝ) (m : ℝ), C.MvPolynomialEvalCondition →
   C.IsCoveringMapOnCondition κ → C.ContinuousOnClosedBallCondition θ → 0 < m → (∀ σ a, C.PowerSeriesCoeffCondition σ → (∀ ξ, ∀ᶠ s in 𝓝[≠] (0 : ℂ), C.p (σ s) ≠ ξ) →
     LogCondition_2 σ θ a → a = 0 ∨ a ≤ -m) → C.eNNRealLeMetric (fun x => ENNReal.ofReal (Real.exp (κ x - θ x / m))) < ⊤ →
-    C.transcendentalEqFinrank κ - 2 * C.transcendentalEqFinrank θ / m ≤ 2 * C.genusImpl
+    C.transcendentalEqFinrank κ - 2 * C.transcendentalEqFinrank θ / m ≤ 2 * C.l2DimSubDegree
 
 def TopologicalSpaceSpaceCondition_3 : Prop := ∀ (n : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U V : SpaceMvPolynomialIsCoveringMapOnData X (n + 1)) (J : X → ℂ)
   (κ θ : X → ℝ), U.IsConnectedCondition → U.IsCoveringMapOnCondition κ → U.IsCoveringMapOnCondition θ → A.AtTopPullCondition U θ →
   (∀ ε > (0 : ℝ), U.eNNRealLeMetric (fun x => ENNReal.ofReal (Real.exp (κ x - ε * θ x))) < ⊤) → U.CoeffCondition_4 V J → ∀ η > (0 : ℝ),
     ∀ᶠ j in atTop, ∀ᶠ L in evalIdentity_9 n,
-      (A.N j).index * (n * V.asIdealEqP + (V.sSupEvalIdentity κ - η)) ≤ 2 * ((V.pull (A.proj j)).aevalNeIdeal L).genusImpl
+      (A.N j).index * (n * V.asIdealEqP + (V.sSupEvalIdentity κ - η)) ≤ 2 * ((V.pull (A.proj j)).aevalNeIdeal L).l2DimSubDegree
 
 def TagCondition_2 : Prop := ∀ (n m M : ℕ) (X : Type) [TopologicalSpace X] (A : CoveringTower X) (U V : SpaceMvPolynomialIsCoveringMapOnData X (n + 1))
   (ψ κ θ : X → ℝ) (v : ℤ × ℤ × ℤ), A.IsOpenIndepCondition U ψ κ θ m → U.BelowInProof V (U.normLeBoundedContinuousFunction ((m : ℝ) • ψ) κ v) → ∀ η > (0 : ℝ),

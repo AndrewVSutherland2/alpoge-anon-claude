@@ -173,8 +173,8 @@ theorem existsNeZeroMatrix_2 (hH : NeZeroMeasurableConditionCondition) : ∃ nat
     ζ hMinGt minInProof_12 minInProof_14 hζ hPowEqOne minInProof_13 minInProof_15 minInProof_17 minInProof_18 minInProof_20 minInProof_16 minInProof_19 minInProof_21 (fun _ => hPowIdentity_554) (fun _ => hQ) (fun _ => logInProof_156)
     hYInProof hYInProof_3 (fun _ : σ => Q₂) (fun _ => hQ₂) (fun _ => hLogIdentity_90) hYInProof_4
   have hOneBound_24 := ResidueFamilyEstimates.CondSuccCondition.famZMod_4 (q' := fun _ : σ => q₂) (1 / 2) valuationAlgebraMap_5
-  have hErrBound : ResidueFamilyEstimates.artinLSeries_4 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
-    unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof
+  have hErrBound : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := by
+    unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have hs : 0 ≤ Real.sqrt (Fintype.card σ) := Real.sqrt_nonneg _
   refine ⟨hMinGt, minInProof_12, hPowEqOne, minInProof_13, fun X hX => ?_⟩

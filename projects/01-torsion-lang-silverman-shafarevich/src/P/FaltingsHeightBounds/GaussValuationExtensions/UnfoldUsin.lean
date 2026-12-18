@@ -197,7 +197,7 @@ private lemma xMemO_5 {L K : Type} [Field L] [NumberField L] [Field K] [Algebra 
   exact y.2
 
 
-private lemma coeffGtCoord_2 (hFLeM_2 : CharZeroAlgebraMapCondition) (hIntegrableGtMul : MatrixSiegelCondition_95) {g M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ}
+private lemma coeffGtCoord_2 (hFLeM_2 : CharZeroAlgebraMapCondition) (hIntegrableGtMul : ExistsChartInValuationSubring) {g M : ℕ} (hM : 0 < M) {τ : Matrix (Fin g) (Fin g) ℂ}
     (hS : SiegelImpl τ) {L : Type} [Field L] [NumberField L] {i : L →+* ℂ} {F : Type} [Field F] [Algebra L F]
     {ρ : MvPolynomial (CharZeroDerivationRankGermData g M) L →ₐ[L] F} (hcone : RingHomKerCondition L i τ M F ρ) {E : Type} [Field E]
     [Algebra AlgebraicClosureCarrier E] {a : L →+* AlgebraicClosureCarrier} {ψ : intermediateFieldInProof_4 hM ρ →+* E} (hclImpl : IsCompositumAlgebraMapCondition a ψ)
@@ -266,10 +266,10 @@ end ArithmeticAbelianHeightsCondition_27
 open ArithmeticAbelianHeightsCondition_27 in
 public theorem unfoldUsin : ValuationConditionCondition_51 := by
   intro distCone hFLeM_2 hCoeffMemL hAB hSLImpl hAddOrderOfEqN primeCondition_23 injectiveAlgebraMap_25 hSA hCS hIntegrableGtMul
-  unfold MatrixSiegelCondition_72 at primeCondition_23
-  unfold MatrixSiegelCondition_71 at injectiveAlgebraMap_25
-  unfold MatrixSiegelCondition_116 at hSA
-  unfold MatrixSiegelCondition_58 at hCS
+  unfold ExistsRegularThetaModelOfRoots at primeCondition_23
+  unfold ThetaModelFormsProportional at injectiveAlgebraMap_25
+  unfold ThetaModelArchNormEqOfFormEq at hSA
+  unfold TopFormInChartSpanOfWedges at hCS
   choose M₁ hM₁ primeCondition_23 using primeCondition_23
   choose M₂ hM₂ injectiveAlgebraMap_25 using injectiveAlgebraMap_25
   choose M₃ hComputable hSA using hSA

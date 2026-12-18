@@ -11,12 +11,12 @@ namespace Arithmetic.Roth.Subspace
 open Polynomial
 
 private theorem addEqMul_46 {s : ℕ} {x : Fin s → ℂ} (hx : ∀ j, x j ≠ 0)
-    (v w : Fin s → ℤ) : arithmeticRoth_11 x (v + w) = arithmeticRoth_11 x v * arithmeticRoth_11 x w := by
-  simp only [arithmeticRoth_11, Pi.add_apply, zpow_add₀ (hx _), Finset.prod_mul_distrib]
+    (v w : Fin s → ℤ) : laurentMonomial x (v + w) = laurentMonomial x v * laurentMonomial x w := by
+  simp only [laurentMonomial, Pi.add_apply, zpow_add₀ (hx _), Finset.prod_mul_distrib]
 
 private theorem singleEqPow_2 {s : ℕ} (x : Fin s → ℂ) (j : Fin s) (k : ℤ) :
-    arithmeticRoth_11 x (Pi.single j k) = x j ^ k := by
-  unfold arithmeticRoth_11
+    laurentMonomial x (Pi.single j k) = x j ^ k := by
+  unfold laurentMonomial
   rw [Finset.prod_eq_single j]
   · simp
   · intro l _ hl
@@ -193,30 +193,30 @@ private theorem singleStrictBound {s : ℕ} (D D₀ : ℕ) (hD : (D : ℤ) = 2 *
   linarith
 
 private theorem addStrictBound_10 {s : ℕ} (D₀ : ℕ)
-    (a : Fin s → Fin (2 * arithmeticRoth_8 s D₀)) (f : Fin s → ℤ) (hf : ∀ l, |f l| ≤ D₀) :
-    maxUnivFilter (arithmeticRoth_8 s D₀) (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + f) <
-      (arithmeticRoth_14 s D₀ : ℤ) := by
-  have hD : ((arithmeticRoth_8 s D₀ : ℕ) : ℤ) = 2 * s * D₀ + 1 := by simp [arithmeticRoth_8]
-  have hptImpl : ∀ l, maxInProof_60 (arithmeticRoth_8 s D₀) ((finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + f) l) ≤
-      (arithmeticRoth_8 s D₀ : ℤ) + 2 * D₀ := by
+    (a : Fin s → Fin (2 * penaltyExponent s D₀)) (f : Fin s → ℤ) (hf : ∀ l, |f l| ≤ D₀) :
+    maxUnivFilter (penaltyExponent s D₀) (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + f) <
+      (matrixEntryDegBound s D₀ : ℤ) := by
+  have hD : ((penaltyExponent s D₀ : ℕ) : ℤ) = 2 * s * D₀ + 1 := by simp [penaltyExponent]
+  have hptImpl : ∀ l, maxInProof_60 (penaltyExponent s D₀) ((finsuppEquivFunOnFinite (penaltyExponent s D₀) a + f) l) ≤
+      (penaltyExponent s D₀ : ℤ) + 2 * D₀ := by
     intro l
     have h1 := (a l).isLt
     have h2 := hf l
     simp only [Pi.add_apply, finsuppEquivFunOnFinite, maxInProof_60]
     rcases abs_cases (f l) with h | h <;>
-      rcases abs_cases (((a l : ℕ) : ℤ) - (arithmeticRoth_8 s D₀ : ℤ) + f l) with h' | h' <;> omega
-  have hΦ : maxInProof_73 (arithmeticRoth_8 s D₀) (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + f) ≤
-      s * ((arithmeticRoth_8 s D₀ : ℤ) + 2 * D₀) := by
+      rcases abs_cases (((a l : ℕ) : ℤ) - (penaltyExponent s D₀ : ℤ) + f l) with h' | h' <;> omega
+  have hΦ : maxInProof_73 (penaltyExponent s D₀) (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + f) ≤
+      s * ((penaltyExponent s D₀ : ℤ) + 2 * D₀) := by
     unfold maxInProof_73
-    calc _ ≤ ∑ _l : Fin s, ((arithmeticRoth_8 s D₀ : ℤ) + 2 * D₀) := Finset.sum_le_sum fun l _ => hptImpl l
+    calc _ ≤ ∑ _l : Fin s, ((penaltyExponent s D₀ : ℤ) + 2 * D₀) := Finset.sum_le_sum fun l _ => hptImpl l
       _ = _ := by simp
-  have hout := univFilterLeS (arithmeticRoth_8 s D₀) (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + f)
+  have hout := univFilterLeS (penaltyExponent s D₀) (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + f)
   unfold maxUnivFilter
-  have hmul : maxInProof_73 (arithmeticRoth_8 s D₀) (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + f) * (s + 1) ≤
-      s * ((arithmeticRoth_8 s D₀ : ℤ) + 2 * D₀) * (s + 1) :=
+  have hmul : maxInProof_73 (penaltyExponent s D₀) (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + f) * (s + 1) ≤
+      s * ((penaltyExponent s D₀ : ℤ) + 2 * D₀) * (s + 1) :=
     mul_le_mul_of_nonneg_right hΦ (by positivity)
   rw [hD] at hmul
-  simp only [arithmeticRoth_14]
+  simp only [matrixEntryDegBound]
   push_cast
   nlinarith
 
@@ -260,10 +260,10 @@ private theorem evalIdentity_185 {K : Type} [Field K] {s m : ℕ} (D D₀ : ℕ)
     (hD : (D : ℤ) = 2 * s * D₀ + 1) (σ : K →+* ℂ) (c : Fin m → K) (e : Fin m → Fin s → ℤ)
     (he : ∀ i j, |e i j| ≤ D₀) (u : ℂ) (x : Fin s → ℂ) (hx : ∀ j, x j ≠ 0)
     (hrel : ∀ j, x j ^ (D : ℤ) - x j ^ (-(D : ℤ)) =
-      -u * ∑ i, (e i j : ℂ) * σ (c i) * arithmeticRoth_11 x (e i)) :
+      -u * ∑ i, (e i j : ℂ) * σ (c i) * laurentMonomial x (e i)) :
     ∀ (n : ℕ) (v : Fin s → ℤ), maxUnivFilter D v < n →
-      ∑ b, (singleToNat D c e n v b).eval₂ σ u * arithmeticRoth_11 x (finsuppEquivFunOnFinite D b) =
-        arithmeticRoth_11 x v := by
+      ∑ b, (singleToNat D c e n v b).eval₂ σ u * laurentMonomial x (finsuppEquivFunOnFinite D b) =
+        laurentMonomial x v := by
   intro n
   induction n with
   | zero =>
@@ -293,17 +293,17 @@ private theorem evalIdentity_185 {K : Type} [Field K] {s m : ℕ} (D D₀ : ℕ)
       rw [ih _ (lt_of_lt_of_le hmainImpl submoduleZMod_125)]
       have hsecImpl := fun i => ih _ (lt_of_lt_of_le (hCardBound_12 i) submoduleZMod_125)
       simp only [hsecImpl]
-      have hP : arithmeticRoth_11 x v =
-          arithmeticRoth_11 x (v + Pi.single j (-(D : ℤ))) * x j ^ (D : ℤ) := by
+      have hP : laurentMonomial x v =
+          laurentMonomial x (v + Pi.single j (-(D : ℤ))) * x j ^ (D : ℤ) := by
         rw [← singleEqPow_2 x j, ← addEqMul_46 hx, add_assoc, ← Pi.single_add]
         simp
-      have hM : arithmeticRoth_11 x (v + Pi.single j (-(2 * D : ℤ))) =
-          arithmeticRoth_11 x (v + Pi.single j (-(D : ℤ))) * x j ^ (-(D : ℤ)) := by
+      have hM : laurentMonomial x (v + Pi.single j (-(2 * D : ℤ))) =
+          laurentMonomial x (v + Pi.single j (-(D : ℤ))) * x j ^ (-(D : ℤ)) := by
         rw [← singleEqPow_2 x j, ← addEqMul_46 hx, add_assoc, ← Pi.single_add]
         congr 3
         ring
       have hr : x j ^ (D : ℤ) = x j ^ (-(D : ℤ)) +
-          -u * ∑ i, (e i j : ℂ) * σ (c i) * arithmeticRoth_11 x (e i) := by
+          -u * ∑ i, (e i j : ℂ) * σ (c i) * laurentMonomial x (e i) := by
         rw [← hrel j]
         ring
       rw [hP, hM, hr]
@@ -318,17 +318,17 @@ private theorem evalIdentity_185 {K : Type} [Field K] {s m : ℕ} (D D₀ : ℕ)
       rw [ih _ (lt_of_lt_of_le hmainImpl submoduleZMod_125)]
       have hsecImpl := fun i => ih _ (lt_of_lt_of_le (hCardBound_12 i) submoduleZMod_125)
       simp only [hsecImpl]
-      have hP : arithmeticRoth_11 x v =
-          arithmeticRoth_11 x (v + Pi.single j (D : ℤ)) * x j ^ (-(D : ℤ)) := by
+      have hP : laurentMonomial x v =
+          laurentMonomial x (v + Pi.single j (D : ℤ)) * x j ^ (-(D : ℤ)) := by
         rw [← singleEqPow_2 x j, ← addEqMul_46 hx, add_assoc, ← Pi.single_add]
         simp
-      have hM : arithmeticRoth_11 x (v + Pi.single j (2 * D : ℤ)) =
-          arithmeticRoth_11 x (v + Pi.single j (D : ℤ)) * x j ^ (D : ℤ) := by
+      have hM : laurentMonomial x (v + Pi.single j (2 * D : ℤ)) =
+          laurentMonomial x (v + Pi.single j (D : ℤ)) * x j ^ (D : ℤ) := by
         rw [← singleEqPow_2 x j, ← addEqMul_46 hx, add_assoc, ← Pi.single_add]
         congr 3
         ring
       have hr : x j ^ (-(D : ℤ)) = x j ^ (D : ℤ) +
-          u * ∑ i, (e i j : ℂ) * σ (c i) * arithmeticRoth_11 x (e i) := by
+          u * ∑ i, (e i j : ℂ) * σ (c i) * laurentMonomial x (e i) := by
         have := hrel j
         linear_combination -this
       rw [hP, hM, hr]
@@ -462,48 +462,48 @@ private theorem coeffLePow_7 {K : Type} [Field K] [NumberField K] {s m : ℕ}
 
 theorem natDegreeSumLeOfForallLeNatDegree : NumberFieldMatrixCondition_35 := by
   intro K _ _ σ s m D₀ h c e he hc
-  have hD : ((arithmeticRoth_8 s D₀ : ℕ) : ℤ) = 2 * s * D₀ + 1 := by simp [arithmeticRoth_8]
-  refine ⟨fun a b => ∑ i, C (c i) * singleToNat (arithmeticRoth_8 s D₀) c e (arithmeticRoth_14 s D₀)
-    (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + e i) b, ?_, ?_, ?_⟩
+  have hD : ((penaltyExponent s D₀ : ℕ) : ℤ) = 2 * s * D₀ + 1 := by simp [penaltyExponent]
+  refine ⟨fun a b => ∑ i, C (c i) * singleToNat (penaltyExponent s D₀) c e (matrixEntryDegBound s D₀)
+    (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + e i) b, ?_, ?_, ?_⟩
   · intro a b
     exact natDegree_sum_le_of_forall_le _ _ fun i _ =>
       (natDegree_C_mul_le _ _).trans (natDegreeLeN_11 _ _ _ _ _ _)
   · intro a b l
-    have hR := coeffLePow_7 (arithmeticRoth_8 s D₀) D₀ h c e he hc (arithmeticRoth_14 s D₀)
+    have hR := coeffLePow_7 (penaltyExponent s D₀) D₀ h c e he hc (matrixEntryDegBound s D₀)
     simp only [finsetSum_coeff, coeff_C_mul]
-    have htermImpl : ∀ i, formHeightInProof (c i * (singleToNat (arithmeticRoth_8 s D₀) c e (arithmeticRoth_14 s D₀)
-        (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + e i) b).coeff l) ≤
-        h + arithmeticRoth_14 s D₀ * ((m : ℝ) + 1) ^ arithmeticRoth_14 s D₀ * (h + D₀ + 1) :=
+    have htermImpl : ∀ i, formHeightInProof (c i * (singleToNat (penaltyExponent s D₀) c e (matrixEntryDegBound s D₀)
+        (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + e i) b).coeff l) ≤
+        h + matrixEntryDegBound s D₀ * ((m : ℝ) + 1) ^ matrixEntryDegBound s D₀ * (h + D₀ + 1) :=
       fun i => ((addDivDivLeDivOfNonnegRight heightIdentity_3) K _ _).1.trans
         (add_le_add (hc i) (hR _ _ _))
     have hsum := (valueNonnegLogBound K).1 (Fin m) Finset.univ (fun i => c i *
-      (singleToNat (arithmeticRoth_8 s D₀) c e (arithmeticRoth_14 s D₀)
-        (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + e i) b).coeff l)
+      (singleToNat (penaltyExponent s D₀) c e (matrixEntryDegBound s D₀)
+        (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + e i) b).coeff l)
     simp only [Finset.card_univ, Fintype.card_fin] at hsum
     have h2 := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => htermImpl i
     simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h2
     have h3 : (m : ℝ) * Real.log 2 ≤ m :=
       mul_le_of_le_one_right (Nat.cast_nonneg m) logLeOne
-    have hP : (0 : ℝ) ≤ ((m : ℝ) + 1) ^ arithmeticRoth_14 s D₀ := by positivity
-    have hinImpl : (h : ℝ) + arithmeticRoth_14 s D₀ * ((m : ℝ) + 1) ^ arithmeticRoth_14 s D₀ * (h + D₀ + 1)
-        + 1 ≤ ((m : ℝ) + 1) ^ arithmeticRoth_14 s D₀ * (arithmeticRoth_14 s D₀ * (h + D₀ + 1) + 1)
+    have hP : (0 : ℝ) ≤ ((m : ℝ) + 1) ^ matrixEntryDegBound s D₀ := by positivity
+    have hinImpl : (h : ℝ) + matrixEntryDegBound s D₀ * ((m : ℝ) + 1) ^ matrixEntryDegBound s D₀ * (h + D₀ + 1)
+        + 1 ≤ ((m : ℝ) + 1) ^ matrixEntryDegBound s D₀ * (matrixEntryDegBound s D₀ * (h + D₀ + 1) + 1)
           + h + 1 := by nlinarith
     have hout := mul_le_mul_of_nonneg_left hinImpl (Nat.cast_nonneg (α := ℝ) m)
-    unfold arithmeticRoth_17
+    unfold matrixCoeffHeightBound
     push_cast
     nlinarith
   · intro u x hx hrel a
     simp only [eval_map, eval₂_finsetSum, eval₂_mul, eval₂_C, Finset.sum_mul]
     rw [Finset.sum_comm]
     simp only [mul_assoc, ← Finset.mul_sum]
-    have hi : ∀ i, ∑ b, (singleToNat (arithmeticRoth_8 s D₀) c e (arithmeticRoth_14 s D₀)
-        (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + e i) b).eval₂ σ u *
-          arithmeticRoth_11 x (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) b) =
-        arithmeticRoth_11 x (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + e i) := fun i =>
-      evalIdentity_185 (arithmeticRoth_8 s D₀) D₀ hD σ c e he u x hx hrel _ _
+    have hi : ∀ i, ∑ b, (singleToNat (penaltyExponent s D₀) c e (matrixEntryDegBound s D₀)
+        (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + e i) b).eval₂ σ u *
+          laurentMonomial x (finsuppEquivFunOnFinite (penaltyExponent s D₀) b) =
+        laurentMonomial x (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + e i) := fun i =>
+      evalIdentity_185 (penaltyExponent s D₀) D₀ hD σ c e he u x hx hrel _ _
         (addStrictBound_10 D₀ a (e i) (he i))
     simp only [hi]
-    unfold arithmeticRoth_16
+    unfold laurentEval
     rw [Finset.sum_mul]
     exact Finset.sum_congr rfl fun i _ => by rw [addEqMul_46 hx]; ring
 

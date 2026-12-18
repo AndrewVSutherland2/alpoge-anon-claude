@@ -13,7 +13,7 @@ import P.TranscendenceValuations.UncountableBaseFields.Subgroup
 import P.TranscendenceValuations.UncountableBaseFields.Subalgebra
 import P.TranscendenceValuations.UncountableBaseFields.EvalEqFderiv
 import P.TranscendenceValuations.UncountableBaseFields.CanonicalHeights
-import P.TranscendenceValuations.UncountableBaseFields.FinSuccEquivGtScalarColumnImage
+import P.TranscendenceValuations.UncountableBaseFields.ExistsPolynomialUnitLocus
 import P.TranscendenceValuations.UncountableBaseFields.UniformPoints3
 import P.TranscendenceValuations.UncountableBaseFields.UniformPoints6
 import P.TranscendenceValuations.UncountableBaseFields.UniformPoints5
@@ -33,7 +33,7 @@ import P.TranscendenceValuations.UncountableBaseFields.AevalEqU
 import P.TranscendenceValuations.UncountableBaseFields.Top
 set_option autoImplicit false
 namespace UniformPoints.Top
-theorem uniformPoints_165 : UniformPoints.W.ComputableGeneralTypeCondition := UniformPoints.TowLtSuccSelfTheory.W.uniformPoints_35 UniformBounds.Top.uniformBounds_5 UniformBounds.Top.uniformBoundsAlgebrCondition UniformBounds.Top.uniformBounds_45 UniformBounds.Top.uniformBoundsArtinLSeries_2 UniformBounds.Top.uniformBounds_44 UniformBounds.Top.uniformBounds_39 UniformBounds.Top.uniformBounds_43 UniformBounds.Top.uniformBounds_41 UniformBounds.Top.uniformBounds_10 UniformBounds.Top.uniformBounds_34 UniformBounds.Top.uniformBounds_14 tow
+theorem uniformPoints_165 : UniformPoints.W.ComputableGeneralTypeCondition := UniformPoints.TowLtSuccSelfTheory.W.uniformPoints_35 UniformBounds.Top.uniformBounds_5 UniformBounds.Top.uniformBoundsAlgebrCondition UniformBounds.Top.uniformBounds_45 UniformBounds.Top.initialExponents_isLowerSet_box UniformBounds.Top.uniformBounds_44 UniformBounds.Top.uniformBounds_39 UniformBounds.Top.uniformBounds_43 UniformBounds.Top.uniformBounds_41 UniformBounds.Top.uniformBounds_10 UniformBounds.Top.uniformBounds_34 UniformBounds.Top.uniformBounds_14 tow
 theorem uniformPoints_51 : UniformPoints.W.RangeInsertCondition := UniformPoints.SupOfLeRightSupOfLeLeftTheory.W.uniformPoints_23
 theorem uniformPoints_45 : UniformPoints.W.IsAlgebraicAdjoinCondition := UniformPoints.DegreesMulEqVarsDefTheory.W.ht2Impl
 theorem uniformPoints_54 : UniformPoints.W.AddSubgroupRowCondition := UniformPoints.hPowIdentityIdentity.W.subgroupInProof_5 UniformBounds.Top.uniformBounds_5 UniformBounds.Top.uniformBounds_6 UniformBounds.Top.uniformBounds_17
@@ -41,7 +41,7 @@ theorem uniformPoints_47 : UniformPoints.W.SubalgebraValuationCondition_3 := Uni
 theorem uniformPoints_80 : UniformPoints.W.AddSubgroupPreCondition := UniformPoints.IsAlgebraicAdjoinSimpleLeIffTheory.W.uniformPoints_16 uniformPoints_45 uniformPoints_54 uniformPoints_47 UniformBounds.Top.uniformBounds_5
 theorem uniformPoints_68 : UniformPoints.W.SubringCharZeroCondition := UniformPoints.CountableToSetTopTheory.W.evalEqFderiv UniformBounds.Top.uniformBounds_5 UniformBounds.Top.uniformBounds_6 uniformPoints_45 uniformPoints_54 uniformPoints_47
 theorem uniformPoints_71 : UniformPoints.W.GroundNumberFieldCondition_4 := UniformPoints.ScaleRootsAevalEqZeroScaleRootsNeTheory.W.canonicalHeights_19
-theorem uniformPoints_65 : UniformPoints.W.MvPolynomialTotalDegreeCondition_26 := UniformPoints.TopEtaTheory.W.finSuccEquivGtScalarColumnImage UniformBounds.Top.uniformBounds_13 uniformPoints_27
+theorem uniformPoints_65 : UniformPoints.W.MvPolynomialTotalDegreeCondition_26 := UniformPoints.TopEtaTheory.W.exists_polynomial_unit_locus UniformBounds.Top.uniformBounds_13 uniformPoints_27
 theorem uniformPointsSubmoduleCondition_2 : UniformPoints.W.SubmoduleCondition_28 := UniformPoints.RangeSubsetIffTowerTopOfSubalgebraTheory.W.uniformPoints_24 uniformPoints_51 uniformPoints_80 uniformPoints_68 uniformPoints_71 uniformPoints_65 UniformBounds.Top.uniformBounds_13
 theorem uniformPointsSubmoduleCondition : UniformPoints.W.SubmoduleCondition_20 := UniformPoints.OneLePowIsEmptyIffIsAlgebraicTheory.W.varAtlas uniformPointsSubmoduleCondition_2
 theorem uniformPoints_252 : UniformPoints.W.SubmoduleCardCondition_14 := UniformPoints.ValueGroupValuationLeOneIffTheory.W.uniformPoints_69 UniformBounds.Top.uniformBounds_14

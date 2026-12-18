@@ -44,7 +44,7 @@ theorem mulEqSubring (finrankIdentity_2 : IsDomainIsDiscreteValuationRing_3) (fr
     obtain ⟨y, rfl⟩ := (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := F) x).2 fun σ => f σ.toRingEquiv
       ⟨fun f => σ.commutes ⟨_, (q _).2 ⟨0, Subfield.subset_closure (.inl ⟨f, rfl⟩)⟩⟩,
         fun j => σ.commutes ⟨_, (q _).2 ⟨j, Subfield.subset_closure (.inr (.inl rfl))⟩⟩⟩
-    exact ((q _).1 y.2).imp fun j => subEqSubmoduleSystem finrankIdentity_2 fr h2 a h j (one_pow _) m
+    exact ((q _).1 y.2).imp fun j => mem_closure_of_mem_fieldClosure finrankIdentity_2 fr h2 a h j (one_pow _) m
   refine ⟨k, fun u₀ s₀ w τ m => ?_⟩
   obtain ⟨σ, v, q⟩ := natDegreeEqQ p u e t O h2 a h s₀ (τ.toRingHom.comp s₀) fun x f => by
     obtain ⟨j, y⟩ := k _ x.2 f

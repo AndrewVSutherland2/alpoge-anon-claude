@@ -9,7 +9,7 @@ noncomputable section
 namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Real
 open Arithmetic.V.EffectiveForm.MvPolynomialBoundedDegreeCondition
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize quotOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16 addBound_4
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize quotOfSize pointEq algebraMapInProof_2 mvPolynomialIdentity_16 addBound_4
   powBoundInProof_6 addLeMax_3)
 
 namespace LiftCondition_38

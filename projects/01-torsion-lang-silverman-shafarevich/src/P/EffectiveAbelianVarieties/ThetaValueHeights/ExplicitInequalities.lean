@@ -139,7 +139,7 @@ def GrpCoverCondition : Prop := NumberFieldAlgebraicNumbersCondition_17 fun {_ _
 def PrimeAsIdealCondition : Prop := NumberFieldAlgebraicNumbersCondition_17 fun {K _ A _ _} c u => ∀ k (Z : MatrixLinearCoverActionData c u k) X S (w : MatrixSubmoduleArithmeticAction K), Z.MeasureMassUnivIntegrableData X →
   X.AlgebraicNumbersPrimeCondition S → (∀ p ∈ S, p.Prime → (p : 𝓞 K) ∉ w.asIdeal) → MvPolynomialSubtypeCondition A w
 
-def AbelianSettingSiegelCondition : Prop := ∀ g (Ω : AbelianSetting.SiegelImpl g) (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) y,
+def ThetaConstantsDegreeHeightBound : Prop := ∀ g (Ω : AbelianSetting.SiegelImpl g) (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) y,
   IdealSpanCondition i y (intermediateFieldInProof_3 8 Ω.1) → AbelianSetting.GroundNumberFieldCondition_3 Ω (128 * finrank ℚ L) (128 * logHeight y)
 
 def MatrixNumberFieldCondition : Prop := ∀ (g N : ℕ) (Ω : Matrix (Fin g) (Fin g) ℂ) (a : V (Fin g)) (L : Type) [Field L] [NumberField L]

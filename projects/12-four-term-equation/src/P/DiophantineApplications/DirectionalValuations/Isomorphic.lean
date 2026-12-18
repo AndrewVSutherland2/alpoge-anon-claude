@@ -359,7 +359,7 @@ theorem sigIdentity_8 (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F)
   · exact Or.inr ⟨hallImpl 0, hallImpl 1, hallImpl 2, hallImpl 3, h⟩
 
 set_option maxHeartbeats 800000 in
-theorem isomorphicImpl (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) {ζ : F}
+theorem pairing_unique (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F) (a : Fin 4 → F) {ζ : F}
     (hz : ζ ^ 8 = -1) (hs : SubMatrixRelEqCases D a) (q q' : Fin 3 × Bool) (h : ToMultisetCondition D w δ (subMemSubmodule a ζ q))
     (h' : ToMultisetCondition D w δ (subMemSubmodule a ζ q')) : q'.1 = q.1 := by
   have i1Impl := sigIdentity_8 D w δ a hz hs q h
@@ -711,8 +711,8 @@ theorem choiceCondition : ChoiceCondition := by
       obtain ⟨e1, e2⟩ := choiceCondition.withLpIdentity D w δ _ hb hw hap hq h0
       exact ⟨e1.symm, e2.symm⟩
     · exact ⟨rfl, rfl⟩
-  have hu := choiceCondition.isomorphicImpl D w δ a hz hs q hex.choose hq hex.choose_spec
-  refine ⟨?_, ?_, fun q' hq' => choiceCondition.isomorphicImpl D w δ a hz hs q q' hq hq'⟩
+  have hu := choiceCondition.pairing_unique D w δ a hz hs q hex.choose hq hex.choose_spec
+  refine ⟨?_, ?_, fun q' hq' => choiceCondition.pairing_unique D w δ a hz hs q q' hq hq'⟩
   · unfold xi2; rw [dite_eq_left_of_eq_true (eq_true hex)]; exact (key _ hex.choose_spec hu).1
   · unfold padicIntIffValuation; rw [dite_eq_left_of_eq_true (eq_true hex)]; exact (key _ hex.choose_spec hu).2
 

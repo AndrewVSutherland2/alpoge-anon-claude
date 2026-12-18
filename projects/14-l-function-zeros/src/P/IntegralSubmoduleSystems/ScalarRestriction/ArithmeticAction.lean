@@ -47,7 +47,7 @@ theorem submoduleSystemSub_34 {κ : Type} [Fintype κ] [DecidableEq κ] {S S' : 
   have h1 := h c
   have h2 := h' c
   simp only [subInProof_36, subInProof_33] at h1 h2 ⊢
-  rw [SubmoduleSystem.Sub.subDirectSumSubmodules]
+  rw [SubmoduleSystem.Sub.map_sup]
   exact sup_le_sup h1 h2
 
 theorem leInfSubmoduleSystem_2 {κ : Type} [Fintype κ] [DecidableEq κ] {S S' : T.Sub (κ × D)} (h : SubCondition_2 T ω S)

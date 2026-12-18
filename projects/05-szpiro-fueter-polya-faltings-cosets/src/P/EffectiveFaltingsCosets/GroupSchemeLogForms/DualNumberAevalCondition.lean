@@ -78,12 +78,12 @@ theorem logValueEqAeval_3 (hT : ∀ j, T.CommGroupTopologicalSpaceOpenData j) (h
     rw [LiftPairCondition.aevalEqAlgebraMap_2 hd, hZImpl, mul_zero]
   obtain ⟨Ξ, U, hDualNumber_2, hDualNumber_3, hWcImpl⟩ := hC (DualNumber L) l W hW1Impl hAevalIdentity_63
   have powerSeriesCoeff_13 : Ξ = fun m => inl (Ξ m).fst + inr (Ξ m).snd := funext fun m => by ext <;> simp
-  obtain ⟨Q, hQ⟩ := T.existsRelativeInequalityAt (hT l) hDualNumber_2 hDualNumber_3
+  obtain ⟨Q, hQ⟩ := T.exists_hasChartCoords (hT l) hDualNumber_2 hDualNumber_3
   have maximalIdealValuation_2 : ∀ m, W (coordImpl r t b m ε) = Ξ m * W (coordImpl r t b l ε) := fun m => by
     rw [hWcImpl, coordEqAeval, coordEqAeval, hDualNumber_2, one_mul]
     ring
   have hCoordEqDualNumber : ∀ j, W (coordImpl r t l l (some (j, true))) = (U j : DualNumber L) := fun j => by
-    rw [hWcImpl, coordEqAeval, hDualNumber_2, D.relativeInequalityAt_5 l _ Q Ξ hQ, one_mul, one_mul]
+    rw [hWcImpl, coordEqAeval, hDualNumber_2, D.aeval_H_self_eq_one l _ Q Ξ hQ, one_mul, one_mul]
     rfl
   have key := dualNumber_38 L (fun m => (Ξ m).fst) (fun m => (Ξ m).snd) U (by simp [hDualNumber_2]) (by simp [hDualNumber_2])
     (by rw [← powerSeriesCoeff_13]; exact hDualNumber_3)

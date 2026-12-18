@@ -47,14 +47,14 @@ private theorem zModCardLe {TrdegOverCondition : ℕ} [NeZero TrdegOverCondition
   simp
 
 private theorem xLeAdd_8 {sc : UltrafilterTendstoAtTopRepData} (hT : TendstoNhdsCondition sc) {G n x : ℝ} (hn : 0 ≤ n)
-    (hx : x ^ 2 ≤ G + n * (1 / sc.T)) : x ≤ √G + artinLSeries_4 sc / 2 * √n := by
+    (hx : x ^ 2 ≤ G + n * (1 / sc.T)) : x ≤ √G + tRpowNegInv27 sc / 2 * √n := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
-  have hc0 : 0 ≤ artinLSeries_4 sc := by
-    unfold artinLSeries_4 oneInProof
+  have hc0 : 0 ≤ tRpowNegInv27 sc := by
+    unfold tRpowNegInv27 oneInProof
     exact Real.rpow_nonneg hT0Impl.le _
-  have c3Impl : artinLSeries_4 sc ^ 2 = sc.T ^ (-(2 / 27 : ℝ)) := by
-    unfold artinLSeries_4 oneInProof
+  have c3Impl : tRpowNegInv27 sc ^ 2 = sc.T ^ (-(2 / 27 : ℝ)) := by
+    unfold tRpowNegInv27 oneInProof
     rw [← Real.rpow_natCast, ← Real.rpow_mul hT0Impl.le]
     norm_num
   have hPrimrecSuccEqTotalDegree : (84 : ℝ) ≤ sc.T ^ (1 / 5 : ℝ) := by
@@ -70,11 +70,11 @@ private theorem xLeAdd_8 {sc : UltrafilterTendstoAtTopRepData} (hT : TendstoNhds
     rw [← Real.rpow_add hT0Impl]; norm_num
   have hinv : 1 / sc.T = sc.T ^ (-1 : ℝ) := by rw [Real.rpow_neg_one, one_div]
   have hInvPosIdentity : 0 ≤ sc.T ^ (-1 : ℝ) := Real.rpow_nonneg hT0Impl.le _
-  have hcTImpl : 1 / sc.T ≤ (artinLSeries_4 sc / 2) ^ 2 := by
+  have hcTImpl : 1 / sc.T ≤ (tRpowNegInv27 sc / 2) ^ 2 := by
     rw [div_pow, c3Impl, hsplit, hinv]
     have h := mul_le_mul_of_nonneg_left (hPrimrecSuccEqTotalDegree.trans hb) hInvPosIdentity
     linarith
-  set c := artinLSeries_4 sc / 2 with hc
+  set c := tRpowNegInv27 sc / 2 with hc
   have hCoeffEqPosOfNeZero : 0 ≤ c := by rw [hc]; positivity
   have hsn := Real.sq_sqrt hn
   have hValueNonneg_143 := Real.sqrt_nonneg n
@@ -122,7 +122,7 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
     (hle : Le zMod_2 v (FamImpl.pi fun α => (rpowLeRpowOfExponentLe_3 α).toFamImpl) (δ' * √(Fintype.card σ))) (hmodImpl : distLeAdd v S Λ e₀)
     {X : MixedSampleSpace → ∀ α, ZMod (q' α)} (hX : IsUniformLocal X) :
     radius ((restrictImpl 1 q' v).Y X) ≤ √(∑ α, rangeIoi sc.n (p' α) (p' α)) +
-      ((δ' + artinLSeries_4 sc / 2) * √(Fintype.card σ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
+      ((δ' + tRpowNegInv27 sc / 2) * √(Fintype.card σ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
   classical
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num : (1 : ℝ) ≤ 10)) hT.1
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
@@ -254,7 +254,7 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
   have hlip := matrixLeDist u ((v.Y PrimeValuationSubringCondition ⊞₂ famProductSubmodules_9) ⊞₂ F') (v.Y X₂ ⊞₂ F')
   rw [hMatrixIdentity_58, sub_zero] at hlip
   rw [hHB'XIdentity] at hstep1
-  have hIsPrimitiveRootEqPowOfCoprime : radius famProductSubmodules_9 ≤ √(∑ α, rangeIoi sc.n (p' α) (p' α)) + artinLSeries_4 sc / 2 * √(Fintype.card σ) := by
+  have hIsPrimitiveRootEqPowOfCoprime : radius famProductSubmodules_9 ≤ √(∑ α, rangeIoi sc.n (p' α) (p' α)) + tRpowNegInv27 sc / 2 * √(Fintype.card σ) := by
     exact xLeAdd_8 hT (Nat.cast_nonneg _) (famLeCard_6 rpowLeRpowOfExponentLe_2 hValuationEqOne)
   set R := δ' * √(Fintype.card σ) + (e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) + radius famProductSubmodules_9 with hR
   have hR0Impl : 0 ≤ R := dist_nonneg.trans hdist
@@ -264,7 +264,7 @@ theorem restrictLeCard (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : 
       hstep1.trans (hlip.trans (mul_le_mul_of_nonneg_left hdist hu0))
     nlinarith
   have hfin : R ≤ √(∑ α, rangeIoi sc.n (p' α) (p' α)) +
-      ((δ' + artinLSeries_4 sc / 2) * √(Fintype.card σ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
+      ((δ' + tRpowNegInv27 sc / 2) * √(Fintype.card σ) + e₀ + Λ * toFunToLex (Fintype.card σ * (sc.T ^ 4)⁻¹) S) := by
     rw [hR]
     nlinarith [hIsPrimitiveRootEqPowOfCoprime]
   exact hmainImpl.trans hfin

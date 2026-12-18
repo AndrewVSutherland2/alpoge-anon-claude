@@ -25,33 +25,33 @@ def frameInProof_23 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) :
 def frameInProof_22 (g M : ℕ) : CharZeroDerivationRankGermData g M ⊕ Frame g M → ℕ :=
   Sum.elim (fun _ => 1) (fun _ => arithmeticAbelianHeights_2 g)
 
-def MatrixSiegelCondition_155 : Prop :=
+def GaussianFourierTransform : Prop :=
   ∀ (g : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ → ∃ h : ℂ, h ^ 2 = (-(I • τ)).det ∧
     ∀ ξ : Fin g → ℝ,
       ∫ x : Fin g → ℝ, exp (Real.pi * I * ((fun j => (x j : ℂ)) ⬝ᵥ τ *ᵥ fun j => (x j : ℂ)) -
           2 * Real.pi * I * ((fun j => (x j : ℂ)) ⬝ᵥ fun j => (ξ j : ℂ))) =
         h⁻¹ * exp (-(Real.pi * I * ((fun j => (ξ j : ℂ)) ⬝ᵥ τ⁻¹ *ᵥ fun j => (ξ j : ℂ))))
 
-def MatrixSiegelCondition_158 : Prop :=
+def ThetaPoissonSummation : Prop :=
   ∀ (g : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ → ∀ α β : Fin g → ℝ,
     expInProof_26 τ α β = ∑' m : Fin g → ℤ, ∫ x : Fin g → ℝ,
       exp (Real.pi * I * ((fun j => (x j : ℂ) + α j) ⬝ᵥ τ *ᵥ fun j => (x j : ℂ) + α j) +
         2 * Real.pi * I * ((fun j => (x j : ℂ) + α j) ⬝ᵥ fun j => (β j : ℂ)) -
         2 * Real.pi * I * ((fun j => (m j : ℂ)) ⬝ᵥ fun j => (x j : ℂ)))
 
-def MatrixSiegelCondition_94 : Prop :=
+def ThetaInversionFormula : Prop :=
   ∀ (g : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ → ∃ h : ℂ, h ^ 2 = (-(I • τ)).det ∧
     ∀ α β : Fin g → ℝ, expInProof_26 (-τ⁻¹) α β =
       h * exp (2 * Real.pi * I * (α ⬝ᵥ β : ℝ)) * expInProof_26 τ β (-α)
 
-def MatrixSiegelCondition_81 : Prop :=
+def ThetaTranslationFormula : Prop :=
   ∀ (g : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ → ∀ B : Matrix (Fin g) (Fin g) ℤ, B.IsSymm →
     ∀ α β : Fin g → ℝ, expInProof_26 (τ + B.map (Int.cast : ℤ → ℂ)) α β =
       exp (-(Real.pi * I * ((α ⬝ᵥ B.map (Int.cast : ℤ → ℝ) *ᵥ α : ℝ) +
           (α ⬝ᵥ fun j => (B j j : ℝ) : ℝ)))) *
         expInProof_26 τ α (β + B.map (Int.cast : ℤ → ℝ) *ᵥ α + fun j => (B j j : ℝ) / 2)
 
-def MatrixSiegelCondition_93 : Prop :=
+def ThetaUnimodularFormula : Prop :=
   ∀ (g : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ), SiegelImpl τ → ∀ U : Matrix (Fin g) (Fin g) ℤ,
     IsUnit U.det → ∀ α β : Fin g → ℝ,
       expInProof_26 (U.map (Int.cast : ℤ → ℂ) * τ * (U.map (Int.cast : ℤ → ℂ))ᵀ) α β =
@@ -114,36 +114,36 @@ def MvPolynomialFrameCondition_3 : Prop :=
       ∀ m τ, SiegelImpl τ →
         aeval (frameInProof_23 M τ) (weightedHomogeneousComponent (frameInProof_22 g M) m G) = 0
 
-def MatrixSiegelCondition_125 : Prop :=
+def ExistsThetaConstNeZero : Prop :=
   ∀ g M : ℕ, 2 ∣ M → 0 < M → ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∃ c : CharZeroDerivationRankGermData g M, expInProof M τ c ≠ 0
 
-def MatrixSiegelCondition_118 : Prop :=
+def FrameDetLeThetaConstPow : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, 0 < M → M₀ ∣ M → ∃ K : ℝ,
     ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∀ f : Frame g M,
       ∃ c : CharZeroDerivationRankGermData g M, ‖genFinsuppMembership M τ f‖ ≤ K * ‖expInProof M τ c‖ ^ arithmeticAbelianHeights_2 g
 
-def ArithmeticAbelianHeightsCondition_226 : Prop := MatrixSiegelCondition_155 → MatrixSiegelCondition_158 → MatrixSiegelCondition_94
+def ArithmeticAbelianHeightsCondition_226 : Prop := GaussianFourierTransform → ThetaPoissonSummation → ThetaInversionFormula
 
 def ArithmeticAbelianHeightsCondition_303 : Prop :=
-  MatrixSiegelCondition_94 → MatrixSiegelCondition_81 → MatrixSiegelCondition_93 → MatrixExpCondition_2 →
+  ThetaInversionFormula → ThetaTranslationFormula → ThetaUnimodularFormula → MatrixExpCondition_2 →
     SubgroupClosureCondition → MatrixSymplecticGroupCondition → SymplecticGroupMatrixCondition_3
 
 def ArithmeticAbelianHeightsCondition_271 : Prop :=
   SymplecticGroupMatrixCondition_3 → MvPolynomialEvalDualCondition → MatrixExpCondition → MatrixSymplecticGroupCondition →
-    MatrixSiegelCondition_125 → SymplecticGroupMatrixCondition
+    ExistsThetaConstNeZero → SymplecticGroupMatrixCondition
 
 def ArithmeticAbelianHeightsCondition_285 : Prop :=
-  MatrixSiegelCondition_94 → MatrixSiegelCondition_81 → MatrixExpCondition_2 → MatrixIsSymmCondition_10
+  ThetaInversionFormula → ThetaTranslationFormula → MatrixExpCondition_2 → MatrixIsSymmCondition_10
 
 def ArithmeticAbelianHeightsCondition_388 : Prop :=
-  MatrixIsSymmCondition_10 → MvPolynomialEvalDualCondition → MatrixExpCondition → MatrixSiegelCondition_125 →
+  MatrixIsSymmCondition_10 → MvPolynomialEvalDualCondition → MatrixExpCondition → ExistsThetaConstNeZero →
     MatrixIsSymmCondition_11
 
 def ArithmeticAbelianHeightsCondition_252 : Prop := MatrixIsSymmCondition_11 → MvPolynomialFrameCondition_3
 
 def ArithmeticAbelianHeightsCondition_253 : Prop :=
   SymplecticGroupMatrixCondition → MatrixSymplecticGroupCondition → MatrixSiegelCondition_8 → MatrixMvPolynomialCondition_12 →
-    MatrixExpCondition → MatrixSiegelCondition_118
+    MatrixExpCondition → FrameDetLeThetaConstPow
 
 end Arithmetic.AbelianHeights

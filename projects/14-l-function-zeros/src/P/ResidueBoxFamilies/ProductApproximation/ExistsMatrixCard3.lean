@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.ProductApproximation.PowBound
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog
 public import P.ResidueBoxFamilies.OrderReduction.ExistsMatrixDiagonal
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesEqLog
+public import P.ResidueBoxFamilies.ProductApproximation.SumIntegralEqMulWt
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix2
 public import P.ResidueBoxFamilies.ProductApproximation.FamGtSqrt
 public import P.ResidueBoxFamilies.ProductApproximation.MulBound
@@ -42,7 +42,7 @@ theorem existsMatrixCard_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
         (∀ p, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ p)) →
         Le zMod_2 v (FamImpl.pi fun p => (ζ p).toFamImpl) (δ₁ * Real.sqrt (Fintype.card (σ × Fin N))) := by
   obtain ⟨cr, hdr⟩ := existsNeZeroFrame hH
-  obtain ⟨hMatrixIdentity_241, hLeMaxIff_13, hmid⟩ := logArtinLSeries cr
+  obtain ⟨hMatrixIdentity_241, hLeMaxIff_13, hmid⟩ := parameterConditions_of_regime cr
   obtain ⟨hSubringConditionPowBound, hfr⟩ := matrixLog_9 cr
   obtain ⟨hPowBound_160, hLeMaxIff_8, hbig⟩ := zLeLog hH cr
   obtain ⟨hHcomap_2, hLeMaxIff_10, hcop⟩ := EnvRpowLeOneOfOneLeOfNonposTheory.mvPolynomialBound_14 hH
@@ -147,7 +147,7 @@ theorem existsMatrixCard_3 (hH : NeZeroMeasurableConditionCondition) : ∃ natur
       ∑ i, h * W i * ((e : ℝ) * Real.log 2 - Real.log ((2 ^ (5 * sc.n) : ℕ) : ℝ) -
         (2 * cr + 1) * Real.log (h * sc.T)) := by
     refine Finset.sum_congr rfl fun i _ => ?_
-    have h1 : ArtinLSeries.rangeIoi_8 sc.n (ofApply h η matrixInProof_55 (Sum.inr i)) = h * W i := artinLSeriesEqLog hh hη hm (minLeMinRightMinLeLeft θ hK i)
+    have h1 : ArtinLSeries.rangeIoi_8 sc.n (ofApply h η matrixInProof_55 (Sum.inr i)) = h * W i := sum_integral_eq_mul_wt hh hη hm (minLeMinRightMinLeLeft θ hK i)
     rw [h1, hβ]
     simp only [Sum.elim_inr]
     rw [hLogIdentity_3 e]

@@ -43,7 +43,7 @@ theorem hcongDvdTrans : MatrixSymplecticGroupCondition_14 := by
     rw [e] at e2
     simp only [hE]
     linear_combination e2
-  obtain ⟨c₁, hc₁⟩ := hzeroSiegel g M hMBound_9 hM τ hτ
+  obtain ⟨c₁, hc₁⟩ := exists_thetaConst_ne_zero g M hMBound_9 hM τ hτ
   set Φ : (Fin g → ℂ) → ℂ := fun z => expInProof_2 M (matrixInProof_64 γ τ) (P *ᵥ z) c₁ ^ 2 -
     d * E z * expInProof_2 M τ z c₁ ^ 2 with hΦ
   have hExpIdentity_79 : ∀ z, Φ z * expInProof_18 τ 0 0 z ^ 2 = 0 := by

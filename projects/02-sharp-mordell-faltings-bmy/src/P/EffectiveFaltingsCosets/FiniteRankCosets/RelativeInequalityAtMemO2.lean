@@ -80,7 +80,7 @@ theorem spaceNeZero (T : MvPolynomialGroupMapIdDualNumberData ρ) {B : Type} [Co
   exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ (hj i))
     (IsLocalization.Away.algebraMap_isUnit (g i : B))
 
-theorem relativeInequalityAtMemO (T : MvPolynomialGroupMapIdDualNumberData ρ) {B : Type} [CommRing B] [Algebra k B] (Q : T.Pt B) :
+theorem exists_finset_hasChartCoords_mem (T : MvPolynomialGroupMapIdDualNumberData ρ) {B : Type} [CommRing B] [Algebra k B] (Q : T.Pt B) :
     ∃ F : Finset B, ∀ (L : Type) [Field L] [Algebra k L] (O : ValuationSubring L) (ψ : B →ₐ[k] L),
       (∀ b ∈ F, ψ b ∈ O) → ∃ j x, T.CommGroupTopologicalSpaceOpenData j ∧ T.HasChartCoords (T.map ψ Q) j x ∧ ∀ l, x l ∈ O := by
   classical
@@ -100,7 +100,7 @@ theorem relativeInequalityAtMemO (T : MvPolynomialGroupMapIdDualNumberData ρ) {
   have hmapImpl : T.map ψ' (T.map (IsScalarTower.toAlgHom k B _) Q) = T.map ψ Q := by
     rw [T.map_map, show ψ'.comp (IsScalarTower.toAlgHom k B (Localization.Away (h i))) = ψ from
       AlgHom.ext fun b => hcomp b]
-  have hat := T.relativeInequalityAtIff_2 ψ' (hz i)
+  have hat := T.hasChartCoords_map ψ' (hz i)
   rw [hmapImpl] at hat
   refine ⟨j i, _, T.rangeInProof hat, hat, fun l => ha i l L O ψ'.toRingHom ?_ ?_⟩
   · simpa [hcomp] using ha' i l

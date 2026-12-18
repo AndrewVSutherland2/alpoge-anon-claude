@@ -99,7 +99,7 @@ theorem wMembership_26 {i : m.κ} (e : AbsInvData (m.z i) ε) (hc : ∀ c : Alge
 theorem powIdentity_773 (e : AbsInvData z ε) (I : Fin (T.n + 1) → m.κ) : T.φ (ε (m.J I)) = T.ι (m.J I) / T.ι z ^ (T.k * (T.n + 1) + 1) := by
   choose t ht using fun b : Fin T.n => matrixIdentity_3 (m.z1Impl (I b.succ)) (m.z1Impl (I 0))
   have q := (m.jac I t ht).trans (by rw [integralIdentity, ← mul_assoc, mul_comm, ← map_pow, ← map_mul])
-  have d := totalDegreeLeC (diagonalIdentity (m.z1Impl (I 0)) (T.k * (T.n + 1))) T.hNeInProof_2.2
+  have d := totalDegreeLeC (diagonalIdentity (m.z1Impl (I 0)) (T.k * (T.n + 1))) T.nu_ne_zero_and_weight_one.2
   rw [one_mul] at d
   rw [e.mul q, map_mul, e.2 _ _ d, q, mul_div_assoc]
 

@@ -14,17 +14,17 @@ namespace ArtinLSeries.CoefficientNets.NeZeroMeasureTheoryTheory_2.RowMeasureThe
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
 theorem subEqAdd_6 {m k d : ℕ} (factorialInProof_2 : k + (d + 1) = m) :
-    artinLSeries_30 m k ≤ 1 ∧ ((m - k : ℕ) : ℝ≥0) = (5 * m : ℝ≥0) * artinLSeries_30 m k ∧
-      ((4 * m + k : ℕ) : ℝ≥0) = (5 * m : ℝ≥0) * (1 - artinLSeries_30 m k) := by
+    degreeGapRatio m k ≤ 1 ∧ ((m - k : ℕ) : ℝ≥0) = (5 * m : ℝ≥0) * degreeGapRatio m k ∧
+      ((4 * m + k : ℕ) : ℝ≥0) = (5 * m : ℝ≥0) * (1 - degreeGapRatio m k) := by
   have hm : (0 : ℝ≥0) < 5 * m := mul_pos (by norm_num) (by exact_mod_cast (by omega : 0 < m))
-  have h2 : ((m - k : ℕ) : ℝ≥0) = (5 * m : ℝ≥0) * artinLSeries_30 m k := by
-    unfold artinLSeries_30
+  have h2 : ((m - k : ℕ) : ℝ≥0) = (5 * m : ℝ≥0) * degreeGapRatio m k := by
+    unfold degreeGapRatio
     first
     | (rw [mul_div_assoc', mul_div_cancel_left₀ _ hm.ne'])
     | (field_simp)
     | (rw [mul_div_cancel₀ _ hm.ne'])
   refine ⟨?_, h2, ?_⟩
-  · unfold artinLSeries_30
+  · unfold degreeGapRatio
     rw [div_le_one hm]
     exact_mod_cast (by omega : m - k ≤ 5 * m)
   · rw [mul_tsub, mul_one, ← h2]

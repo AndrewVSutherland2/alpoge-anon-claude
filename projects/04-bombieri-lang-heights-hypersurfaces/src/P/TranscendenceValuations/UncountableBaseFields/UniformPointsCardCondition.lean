@@ -76,7 +76,7 @@ theorem uniformPointsCardCondition (uniformPoints_23 : UniformPoints.W.RangeInse
   replace d1 : TrdegOverCondition ℂ z c₁ ξ := ((uniformPoints_23 ℂ K _ _ z ξ _ c₁).2.1 d1).1 (e1 ▸ Nat.mul_le_mul_right _ (by omega))
   have evalEqSuccAbove : ∀ {T : Set K}, range z ⊆ T → adjoin ℂ T = ⊤ := fun h => top_le_iff.1 (top.ge.trans (adjoin.mono _ _ _ h))
   obtain ⟨u₁, v₁⟩ := existsAnalyticAtMulPos v d1 c0 (Nat.le.intro e2)
-  obtain ⟨M, submoduleSystemCoprime, x, memFieldRange_4, d2, tm⟩ := hW s₂ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity ι ξ (evalEqSuccAbove hUniformPoints) (by omega) oneMemPow
+  obtain ⟨M, argumentInProof_190, x, memFieldRange_4, d2, tm⟩ := hW s₂ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity ι ξ (evalEqSuccAbove hUniformPoints) (by omega) oneMemPow
     (PowLePowRightPowLePowLeftTheory.rel (hR s₁ ℂ K isHomogeneousIdentity.fg _ _ D isHomogeneousIdentity ι ξ (evalEqSuccAbove hUniformPoints) (by omega) _ _ v₁) (by omega) subset_rfl le_rfl) fun O o => by
       obtain ⟨A, β, h, p, q, r⟩ := comapIffValuation O o
       rw [Finset.coe_empty] at r

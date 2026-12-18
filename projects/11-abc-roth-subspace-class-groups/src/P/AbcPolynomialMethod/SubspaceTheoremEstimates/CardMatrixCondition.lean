@@ -1,5 +1,5 @@
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.InrMulLeMulRight
-import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ExplicitBoundsCondition
+import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ShiftedThresholdCoeff
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.NumberFieldMatrixCondition
 
 noncomputable section
@@ -71,12 +71,12 @@ def NumberFieldFinrankCondition_140 (cF : ℕ → ℕ → ℕ → ℕ → ℕ �
     (y : Fin (N - 1) → Fin N → 𝓞 F), LinearIndependent F (fun b i => ((y b i : 𝓞 F) : F)) →
   ∀ (c : InfinitePlace F → Fin N → ℝ) (a : FinitePlace F → Fin N → ℕ) (J : ℝ),
     (∀ w i, c w i ≤ 1) → (∀ w i, -(2 * (d : ℝ) * N) ≤ c w i) →
-    (∀ f i, ∃ b, arithmeticRoth_3 B f i (fun j => ((y b j : 𝓞 F) : F)) ≠ 0) →
+    (∀ f i, ∃ b, matrixFormValue B f i (fun j => ((y b j : 𝓞 F) : F)) ≠ 0) →
     (∀ v ∈ T, 2 ≤ ∑ i, a v i) →
     (∀ v ∈ T, Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) ≤ ((d : ℝ) + 1) * J) →
     logIdeal_7 T a ≤ 6 * (d : ℝ) * N * J →
-    (∀ w i b, w (arithmeticRoth_3 B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F)) ≤ Real.exp (c w i * J)) →
-    (∀ v ∈ T, ∀ i b, v (arithmeticRoth_3 B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
+    (∀ w i b, w (matrixFormValue B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F)) ≤ Real.exp (c w i * J)) →
+    (∀ v ∈ T, ∀ i b, v (matrixFormValue B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a v i)⁻¹) →
     (∑ w : InfinitePlace F, ∑ i : Fin N, (w.mult : ℝ) * c w i) * J - logIdeal_3 T a ≤
       -((d : ℝ) * J / ((t : ℝ) + 1)) →

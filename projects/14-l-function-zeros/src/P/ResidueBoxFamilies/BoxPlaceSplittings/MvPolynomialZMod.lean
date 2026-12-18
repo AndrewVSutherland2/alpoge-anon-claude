@@ -97,7 +97,7 @@ theorem mvPolynomialZMod_4 {q Q : σ → ℕ} [∀ α, NeZero (q α)] [∀ α, N
     [∀ α, NeZero (e.matrixInProof_10 a Q α)] (ha : e.SignIdentityWittVectorCondition a q) (fixInProof_2 : e.SignIdentityWittVectorCondition a Q) (hqQ : ∀ α, q α ≤ Q α) (wi : ℤ)
     (b : Box (e.matrixInProof_10 a Q)) (c : Box (e.matrixInProof_10 a q)) (hno : ∀ π, e.boxInProof_2 a b π + e.boxInProof_2 a c π < Q (e.lo π)) :
     e.ex (q := Q) a wi (mvPolynomialInProof_92 e 0 (fun π => (a : ℤ) * q (e.up π) * e.boxInProof_9 a wi c π)
-      (mvPolynomialInProof_92 e 1 (artinLSeries_34 e a b c) (zMod_2 b c))) = zMod_2 (e.ex a wi b) (e.ex a wi c) := by
+      (mvPolynomialInProof_92 e 1 (addCarry e a b c) (zMod_2 b c))) = zMod_2 (e.ex a wi b) (e.ex a wi c) := by
   have ha1Impl : 0 < a := ha.1
   have eqnsInProof_3 : ∀ π, (e.ex (q := Q) a wi b (e.lo π)).val = e.boxInProof_2 a b π := fun π => by
     rw [mulEqComap, ZMod.val_natCast_of_lt (zModValLtLt e fixInProof_2 b π)]
@@ -141,7 +141,7 @@ theorem mvPolynomialZMod_4 {q Q : σ → ℕ} [∀ α, NeZero (q α)] [∀ α, N
     have h1 := hno π
     unfold InjectiveElimCondition.boxInProof_2 at h1
     rw [hZModIdentity_50 π, mvPolynomialEqZMod_2, mvPolynomialEqZMod_2, if_neg (by decide), if_pos rfl]
-    unfold zMod_2 artinLSeries_34 InjectiveElimCondition.boxInProof_2
+    unfold zMod_2 addCarry InjectiveElimCondition.boxInProof_2
     set M := e.matrixInProof_10 a Q (e.lo π) with hMdefImpl
     have hM : Q (e.lo π) = a * M := by
       obtain ⟨m, hm⟩ := fixInProof_2.2 π

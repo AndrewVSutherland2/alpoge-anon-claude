@@ -4,7 +4,7 @@ import P.BombieriLangHeights.DivisorialModels.LogNonneg
 noncomputable section
 
 namespace Arithmetic.MilnorWood.Cone
-open AbcStatement MvPolynomial NumberField Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftLangCondition
+open AbcStatement MvPolynomial NumberField Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 variable {n r : ℕ}
 

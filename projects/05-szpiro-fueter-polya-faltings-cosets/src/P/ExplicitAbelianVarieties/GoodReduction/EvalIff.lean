@@ -204,7 +204,7 @@ theorem MeasureMassUnivIntegrableData.evalIffGtMul {ι : Type} {ψ : ι → FinI
       rw [MatrixAlgCondition, smul_comm, smul_comm _ n, aIdentity_9 n₀, aIdentity_9 n₀, h.hActionIff, hx,
         hx']
       exact e
-    obtain ⟨y, hy⟩ := Y.relativeInequalityAtGtInl σ (mul_ne_zero two_ne_zero n₀) (n • x)
+    obtain ⟨y, hy⟩ := Y.exists_matrixAlgCondition σ (mul_ne_zero two_ne_zero n₀) (n • x)
     obtain ⟨l, hl, rfl⟩ := move.aEqAdd (hy.mono (by omega) (dvd_mul_left n 2)) n₀
     obtain ⟨z, hz⟩ := Y.zIdentity_9 hl (move.lMembership n₀ mem)
     beta_reduce

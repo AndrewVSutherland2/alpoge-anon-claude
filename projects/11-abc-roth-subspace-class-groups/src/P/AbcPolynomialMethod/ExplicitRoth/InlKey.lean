@@ -11,8 +11,8 @@ theorem inlKey_2 : PrimeMvPolynomialCondition_52 := by
   obtain ⟨α, β, hfac, hα, hαβ⟩ := coeffNeZero_9 p d F hd hF hp hsq
   refine ⟨α, β, fun j _ => ?_, fun i => Or.inl (hα i), hαβ⟩
   have key : wittVectorSubfield_2 p n F = eval₂Hom
-      (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (arithmeticRoth_2 n))))
-      (aevalIdentity p (arithmeticRoth_2 n) (ResidueGeometry.PrimeFieldClosure p))
+      (WittVector.map (algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (pairDep n))))
+      (aevalIdentity p (pairDep n) (ResidueGeometry.PrimeFieldClosure p))
           (MvPolynomial.map (Int.castRingHom (WittVector p (ResidueGeometry.PrimeFieldClosure p))) F) := by
     rw [wittVectorSubfield_2, coe_eval₂Hom, eval₂_map, aeval_def]
     congr 1

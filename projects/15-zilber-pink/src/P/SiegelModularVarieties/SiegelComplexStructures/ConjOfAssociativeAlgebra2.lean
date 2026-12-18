@@ -7,7 +7,7 @@ open Matrix Complex MvPolynomial
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 variable {g : ℕ}
 
-structure FaceProveClosedDistanceConstraints : Prop where
+structure ComplexStructureInputs : Prop where
   coefficientNormInProof_57 : SiegelModularVarieties.ComplexStructureFacts
   coefficientNormInProof_37 : SiegelModularVarieties.ComplexStructureFacts → SiegelModularVarieties.TendstoFilterCondition
   conjInProof_126 : SiegelModularVarieties.SubmoduleFinrankCondition
@@ -207,7 +207,7 @@ structure CoefficientNormConjData : Prop where
   coeffX_13 : SiegelModularVarieties.SubgroupOverCondition_2
   conjInProof_68 : SiegelModularVarieties.SubgroupOverCondition_3
 
-theorem coefficientNormInProof_58 (o : FaceProveClosedDistanceConstraints) (frameInProof_26 : SubringBaseCondition) (frameInProof_46 : SubmoduleIsHomogeneousCondition) (conjInProof_132 : USymplecticGroupCondition) (frameInProof_31 : CoreConditionToRCondition) (frameInProof_37 : CoreConditionRingEquivCondition) (conjInProof_133 : InlInrCondition_3) :
+theorem coefficientNormInProof_58 (o : ComplexStructureInputs) (frameInProof_26 : SubringBaseCondition) (frameInProof_46 : SubmoduleIsHomogeneousCondition) (conjInProof_132 : USymplecticGroupCondition) (frameInProof_31 : CoreConditionToRCondition) (frameInProof_37 : CoreConditionRingEquivCondition) (conjInProof_133 : InlInrCondition_3) :
     CoefficientNormConjData :=
   have hL1Impl : SiegelModularVarieties.ComplexStructureFacts := o.coefficientNormInProof_57
   have hL2 : SiegelModularVarieties.TendstoFilterCondition := o.coefficientNormInProof_37 hL1Impl
@@ -317,10 +317,10 @@ theorem coefficientNormInProof_58 (o : FaceProveClosedDistanceConstraints) (fram
    hFrameIdentity_30⟩
 
 theorem CoefficientNormConjData.vanishingIdealIff (f : CoefficientNormConjData) : CharZeroFamCondition := coreCondition_5 f.coeffX_16 f.conjInProof_119
-theorem CoefficientNormConjData.conj (f : CoefficientNormConjData) (o : FaceProveClosedDistanceConstraints) (hFPImpl : TorCondition) : LieValuationPrimesCondition_2 :=
+theorem CoefficientNormConjData.conj (f : CoefficientNormConjData) (o : ComplexStructureInputs) (hFPImpl : TorCondition) : LieValuationPrimesCondition_2 :=
   o.conjAllMap_2 f.coeffX_16 hFPImpl f.conjInProof_18 f.coeffX_10 f.conjInProof_53 f.coeffX_8 f.conjInProof_50 f.countableCondition_4 f.conjInProof_93 f.conjInProof_72 f.conjInProof_111 f.conjInProof_80 f.conjInProof_73
 
-theorem fieldIdentity (o : FaceProveClosedDistanceConstraints) (frameInProof_26 : SubringBaseCondition) (frameInProof_46 : SubmoduleIsHomogeneousCondition) (h1 : FromBlocksUCondition) (h2 : USymplecticGroupCondition) (h3 : CoreConditionToRCondition) (h4 : CoreConditionRingEquivCondition)
+theorem fieldIdentity (o : ComplexStructureInputs) (frameInProof_26 : SubringBaseCondition) (frameInProof_46 : SubmoduleIsHomogeneousCondition) (h1 : FromBlocksUCondition) (h2 : USymplecticGroupCondition) (h3 : CoreConditionToRCondition) (h4 : CoreConditionRingEquivCondition)
     (h5 : InlInrCondition_3) (hFPImpl : CoefficientNormConjData → TorCondition) (hASImpl : CoefficientNormConjData → SequenceOfBlowupsCondition) (hC : CoefficientNormConjData → LieSubDepCondition) (hX : CoefficientNormConjData → LieValuationPrimesCondition_2 → ToRCondition) :
     SubgroupFormsCondition :=
   have f := coefficientNormInProof_58 o frameInProof_26 frameInProof_46 h2 h3 h4 h5

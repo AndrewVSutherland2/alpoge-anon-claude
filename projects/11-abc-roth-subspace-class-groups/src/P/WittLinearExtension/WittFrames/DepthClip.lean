@@ -106,9 +106,9 @@ variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthDat
 def ζ (t : ℝ≥0) (Z : submoduleProjectiveVarieties) : W.X := W.K (fun _ : Unit => Z) fun p => top R.n t p.2
 def z2Impl : ℝ := R.n * W.κ
 def contDiffAtEqFderiv (𝔭 : valuationSubringInProof) (z x : W.X) : ℝ := W.limUnderAtTop 𝔭 z (W.ν 𝔭 x) - matrixInProof x z
-def ScalarColumnImageDepCondition (𝔭 : valuationSubringInProof) (S : Set W.X) : Prop := ∀ x ∈ S, ∀ z ∈ S, W.contDiffAtEqFderiv 𝔭 z x = 0
+def IsClean (𝔭 : valuationSubringInProof) (S : Set W.X) : Prop := ∀ x ∈ S, ∀ z ∈ S, W.contDiffAtEqFderiv 𝔭 z x = 0
 def RangeValuationSubringCondition (𝔭 : valuationSubringInProof) (𝔖 : Set (ℕ → ℝ)) : Prop :=
-  ∀ {σ : Type} [Fintype σ] (Z : σ → submoduleProjectiveVarieties) z, R.LocMeasureCondition_2 Z z → (∀ α, z α ∈ 𝔖) → W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))
+  ∀ {σ : Type} [Fintype σ] (Z : σ → submoduleProjectiveVarieties) z, R.LocMeasureCondition_2 Z z → (∀ α, z α ∈ 𝔖) → W.IsClean 𝔭 (Set.range (W.K Z))
 def MatrixTranslateIsSymmPhaseCases (𝔭 : valuationSubringInProof) (𝔖 : Set (ℕ → ℝ)) (w w' : ℕ → ℝ) : Prop :=
   ∀ {σ : Type} [Fintype σ] [DecidableEq σ] (Z : σ → submoduleProjectiveVarieties) z (α γ : σ) a, α ≠ γ → R.LocMeasureCondition_2 Z z → z α = w → z γ = w' →
     (∀ δ, δ ≠ α → δ ≠ γ → z δ ∈ 𝔖) → SubMembershipCondition (fun j => a (α, j)) (fun j => a (γ, j)) →
@@ -121,7 +121,7 @@ def ValuationCondition (𝔖 : Set (ℕ → ℝ)) (P : ℕ → ℕ) : Prop :=
   W.RangeValuationSubringCondition (.fin P) 𝔖 ∧
   (∀ (Z : Fin 2 → submoduleProjectiveVarieties) z, R.LocMeasureCondition_2 Z z → (∀ α, z α ∈ 𝔖) →
     (∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i)) →
-    W.ScalarColumnImageDepCondition (.fin P) (Set.range (W.K ![Z 0 + Z 1, Z 0]))) ∧
+    W.IsClean (.fin P) (Set.range (W.K ![Z 0 + Z 1, Z 0]))) ∧
   ∀ w ∈ 𝔖, ∀ w' ∈ 𝔖,
     (∀ᶠ i in (R.U : Filter ℕ), 2 * R.J i ^ 2 * R.P₀ i * Real.exp (w' i) ≤ Real.exp (w i)) → W.MatrixTranslateIsSymmPhaseCases (.fin P) 𝔖 w w'
 

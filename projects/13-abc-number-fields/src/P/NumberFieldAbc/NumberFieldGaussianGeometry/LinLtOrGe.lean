@@ -1,7 +1,7 @@
 import P.Framework.GaussianModels.StepRankIntegrals.SurjectiveIffValuation
 import P.GaussianGeometryExistence.Diophantine.BinaryGaussianModel
 import P.NumberFieldAbc.NumberFieldGaussianGeometry.AevalEqCoeff
-import P.NumberFieldAbc.NumberFieldGaussianGeometry.IsDedekindDomainLePadicValInt
+import P.NumberFieldAbc.NumberFieldGaussianGeometry.PrimePowRamificationDvdDiscr
 import P.NumberFieldAbc.NumberFieldGaussianGeometry.PrimeLift
 import P.NumberFieldAbc.NumberFieldGaussianGeometry.Closed
 import P.LocalDegreesAtPrimes.ImageDefectSums.MeasureBox

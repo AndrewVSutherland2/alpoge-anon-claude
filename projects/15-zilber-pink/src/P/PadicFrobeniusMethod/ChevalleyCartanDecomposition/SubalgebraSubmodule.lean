@@ -123,7 +123,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.idealEqLog (w : SubringCoun
     fun i j => ⟨(e.ι _).2, (e.ι _).2⟩
   exact ⟨θ, v, t2, t3Impl, by rw [t1, toExtInProof_22, nonsing_inv_mul_cancel_right _ _ u]; rfl, fun k => ChevalleyGroups.Decompositions.singleIdentity_13 v k ▸ v1 _,
     fun x => ⟨(pow_dvd_pow _ k.le_succ).trans (v3 x).1, fun b => (v3 x).2 fun σ => b σ _ (sigmaInProof σ)⟩⟩
-theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule (w : SubringCountableCondition) : PureShimuraBounds.subalgebraInProof_2.SubgroupTopCondition_3 (PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 · 33) SubmoduleSystemLogBoundCondition rfl := fun D C g s R₀ rootSubalgebra_2 => by
+theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule (w : SubringCountableCondition) : PureShimuraBounds.subalgebraInProof_2.SubgroupTopCondition_3 (PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 · 33) RationalTorusDensity rfl := fun D C g s R₀ rootSubalgebra_2 => by
   have hT := analyticAtEqSum rootSubalgebra_2.1
   have minpolyIdentity := mulNonsingInvIsUnitIffIsUnitDet
   obtain ⟨c, _ : c ≤ PureShimuraBounds.subalgebraInProof_2.submoduleInProof_12 R₀ 32, c0, finrankEqProd⟩ := PureShimuraBounds.subalgebraInProof_2.idealEqLog w D C g s R₀ rootSubalgebra_2

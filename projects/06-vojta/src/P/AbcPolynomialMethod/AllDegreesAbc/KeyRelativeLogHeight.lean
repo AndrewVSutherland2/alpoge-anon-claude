@@ -5,16 +5,16 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition.IsWeightedHomogeneousOneWeightedTheory
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.IsWeightedHomogeneousOneWeightedTheory
 
 namespace PrimeMvPolynomialCondition_25
 
 theorem wittVectorArithmetic {ι : Type} {s : ℕ} (p : ℕ) [Fact p.Prime] (n k : ℕ) (τ : ι → ℝ) (m : ℕ)
     (c : WittVector p (ResidueGeometry.PrimeFieldClosure p)) :
     WittVectorDegrees.AnalyticAtCondition (depInProof_18 (ι := ι) (φ := Unit) (s := s) p (ResidueGeometry.PrimeFieldClosure p) n k τ) 0 m
-      (WittVector.map (C : ResidueGeometry.PrimeFieldClosure p →+* idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : Arithmetic.E.ConstantHAbcStatementCondition.ArithmeticCarrier ι Unit s => n)) c) := by
+      (WittVector.map (C : ResidueGeometry.PrimeFieldClosure p →+* idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p) (fun _ : Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.ArithmeticCarrier ι Unit s => n)) c) := by
   have hk : ∀ x : ResidueGeometry.PrimeFieldClosure p, algebraMap (ResidueGeometry.PrimeFieldClosure p) (idealMvPowerSeries (ResidueGeometry.PrimeFieldClosure p)
-      (fun _ : Arithmetic.E.ConstantHAbcStatementCondition.ArithmeticCarrier ι Unit s => n)) x ∈
+      (fun _ : Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.ArithmeticCarrier ι Unit s => n)) x ∈
       (depInProof_18 (ι := ι) (φ := Unit) (s := s) p (ResidueGeometry.PrimeFieldClosure p) n k τ).F 0 := by
     intro x
     change _ ∈ weightedHomogeneousSubmodule _ _ _
@@ -34,7 +34,7 @@ theorem keyRelativeLogHeight : PrimeMvPolynomialCondition_25 := by
     rw [← coe_eval₂Hom, map_sum]
     refine WittVectorDegrees.AnalyticAtCondition.mprInProof fun a ha => ?_
     rw [coe_eval₂Hom, eval₂_monomial, Finsupp.prod]
-    refine ((wittVectorArithmetic p n k τ j _).mul (finsuppGtPow _ _ _ (fun v => (Arithmetic.E.ConstantHAbcStatementCondition.inlInr_14 n k τ v : ℤ))
+    refine ((wittVectorArithmetic p n k τ j _).mul (finsuppGtPow _ _ _ (fun v => (Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.inlInr_14 n k τ v : ℤ))
       fun v _ => depAevalIdentity p _ n k τ v j)).of_eqImpl ?_
     rw [zero_add, supportEqFinsupp_2, finsuppWeight_9 (φ := Unit) (s := s) n k τ _ a (hE i a ha)]
   have h := key j le_rfl

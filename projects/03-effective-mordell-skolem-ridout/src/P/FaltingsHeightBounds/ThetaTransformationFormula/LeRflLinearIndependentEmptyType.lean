@@ -206,7 +206,7 @@ theorem leRflLinearIndependentEmptyType : ArithmeticAbelianHeightsCondition_223 
             rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, hB, ← hA]
             ring
     rw [hP]
-    show Φ c ∈ vanishingIdeal ℂ (matrixSiegel_2 g M)
+    show Φ c ∈ vanishingIdeal ℂ (thetaConstantCone g M)
     rw [mem_vanishingIdeal_iff]
     rintro x ⟨τ, hτ, s, rfl⟩
     rw [aeval_eq_eval, evalEqRange_5]

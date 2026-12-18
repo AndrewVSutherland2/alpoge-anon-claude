@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.BoxPlaceSplittings.ArtinLSeries2
+public import P.ResidueBoxFamilies.BoxPlaceSplittings.UpperShiftAndCarryRange
 
 @[expose] public section
 

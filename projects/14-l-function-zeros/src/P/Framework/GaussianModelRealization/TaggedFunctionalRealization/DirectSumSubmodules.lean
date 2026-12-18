@@ -21,7 +21,7 @@ namespace SubInfinitePlaceBasicTagCases
 variable {e} {A B : N.toSubmoduleSystem.Sub ι} {A' B' : N'.toSubmoduleSystem.Sub ι} {C : N.toSubmoduleSystem.Sub κ} {C' : N'.toSubmoduleSystem.Sub κ}
 
 theorem zModIff (h : e.SubInfinitePlaceBasicTagCases A A') : A' ∈ N'.L ι := h.2 ▸ (e.e ι _).2
-theorem isomorphicImpl (h : e.SubInfinitePlaceBasicTagCases A A') (h' : e.SubInfinitePlaceBasicTagCases A B') : A' = B' := h.2.symm.trans h'.2
+theorem right_unique (h : e.SubInfinitePlaceBasicTagCases A A') (h' : e.SubInfinitePlaceBasicTagCases A B') : A' = B' := h.2.symm.trans h'.2
 
 theorem rel (hA : e.SubInfinitePlaceBasicTagCases A A') (hB : e.SubInfinitePlaceBasicTagCases B B') : N'.rel A' B' = N.rel A B := by
   obtain ⟨⟨_, rfl⟩, ⟨_, rfl⟩⟩ := And.intro hA hB
@@ -46,12 +46,12 @@ theorem map {t : Matrix κ ι R} (ht : ValuationSubringFintyCondition t) (hA : e
   obtain ⟨⟨ha, rfl⟩, ⟨s, hs⟩⟩ := And.intro hA (matrixIff_17.1 ht)
   exact ⟨_, e.map t ⟨A, ha⟩ ((N.map_mem' t s hs).1 A ha) ht⟩
 
-theorem subDirectSumSubmodules (t : Matrix κ ι R) (hA : e.SubInfinitePlaceBasicTagCases A A') (hC : e.SubInfinitePlaceBasicTagCases C C') :
+theorem map_sup (t : Matrix κ ι R) (hA : e.SubInfinitePlaceBasicTagCases A A') (hC : e.SubInfinitePlaceBasicTagCases C C') :
     e.SubInfinitePlaceBasicTagCases (A.map t ⊔ C) (A'.map t ⊔ C') := by
   classical
   have key : ∀ {M : SubmoduleSystem.{u} R} (X : M.Sub ι) (Y : M.Sub κ),
       (X.directSum Y).map (Matrix.fromCols t 1) = X.map t ⊔ Y := fun X Y => by
-    rw [directSumEqMatrix, SubmoduleSystem.Sub.subDirectSumSubmodules, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.hIdentity, Matrix.fromCols_mul_fromRows,
+    rw [directSumEqMatrix, SubmoduleSystem.Sub.map_sup, SubmoduleSystem.Sub.hIdentity, SubmoduleSystem.Sub.hIdentity, Matrix.fromCols_mul_fromRows,
       Matrix.fromCols_mul_fromRows]
     simp
   simpa only [key] using map (matrixFromCols t) (directSumSubmodules hA hC)
@@ -68,7 +68,7 @@ theorem unfoldUniv (v : Matrix ι κ R) {U : κ → N.toSubmoduleSystem.Sub Unit
     | insert i s _ ih =>
       intro B B' h
       simp only [Finset.sup_insert, sup_assoc]
-      exact subDirectSumSubmodules _ (hU i) (ih h)
+      exact map_sup _ (hU i) (ih h)
   exact step Finset.univ hA
 
 theorem shift (s : ℝ) (hA : e.SubInfinitePlaceBasicTagCases A A') :

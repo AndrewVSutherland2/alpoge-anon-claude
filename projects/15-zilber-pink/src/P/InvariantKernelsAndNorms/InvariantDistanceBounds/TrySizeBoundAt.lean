@@ -136,13 +136,13 @@ theorem trySizeBoundAt : MvPolynomialTopCondition_58 := fun n => by
     rw [hV, mulVec_smul, mulVec_add, mulVec_mulVec, ← matrixIdentity_125, primrecGtUnpair, show matrixInProof_6 1 = 1 from matrixEqOne, one_mulVec, add_comm]
   have gLePow : cardIdentity_2 V ∈ submoduleInProof_29 (elimInProof_5 P) a (- -1) := (Z.D _ _).2 fun z k => (C.symm _ _).trans (((N.A.submoduleDual_2 M R submoduleInProof_59).2 0 z).1
     ((N.A.submoduleIff_38 M R submoduleInProof_59).2 (st z k)) _ (N.A.xMemSubmodule_6 (by norm_num) (jMemSubmoduleMatrix.1 v1)))
-  have isDedekindDomainHeightOneSpectrum := totalDegreeIffEval Z gLePow fun i k => (Z.completionIdentity i none (by have := Z.z.1; omega)).trans_eq (by rw [Z.z.1, Z.z.2.1, sub_zero])
+  have argumentInProof_181 := totalDegreeIffEval Z gLePow fun i k => (Z.completionIdentity i none (by have := Z.z.1; omega)).trans_eq (by rw [Z.z.1, Z.z.2.1, sub_zero])
   have v6 : 𝐐[D, x] (cardIdentity_2 V) (cardIdentity_2 V) ≤ T ^ (2 * δ + 3 * n + 14) := by
     rw [hV, matrixIdentity_39]
     exact (forallFinTwoSignIdentityMap t (pow_le_pow_left₀ q'.le (Nat.cast_le.2 q1Impl) 2) ((a2 _).trans (forallFinTwoSignIdentityMap t (i := 2) (by linarith) (quantitativeInProof_4 j) (C.valueNonneg_12 _)))
       (C.valueNonneg_12 _)).trans (idealBound t (by omega))
-  rw [Real.exp_neg, ← Real.log_pow, Real.exp_log (by positivity), inv_pow, le_inv_mul_iff₀ (by positivity)] at isDedekindDomainHeightOneSpectrum
-  refine le_trans ?_ (isDedekindDomainHeightOneSpectrum.trans v6)
+  rw [Real.exp_neg, ← Real.log_pow, Real.exp_log (by positivity), inv_pow, le_inv_mul_iff₀ (by positivity)] at argumentInProof_181
+  refine le_trans ?_ (argumentInProof_181.trans v6)
   rw [matrixIdentity_37]
   exact mul_le_mul_of_nonneg_right (le_self_pow₀ (one_le_pow₀ (by linarith)) two_ne_zero) ((addBound_2 ((denProdPos D).mem _ _ B.1)).valueNonneg_12 _)
 end PureShimura.InvariantKernel.U

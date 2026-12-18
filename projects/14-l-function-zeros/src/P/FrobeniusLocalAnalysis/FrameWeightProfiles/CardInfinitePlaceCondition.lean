@@ -20,7 +20,7 @@ def submoduleExpIdentity_10 (detEqFromCols : κ → ι) {q q' : ℕ} (X : κ →
     κ → MixedSampleSpace → expIdentity E.w.D q :=
   fun k => E.w.submoduleSubfieldZMod 1 (X k) fun o => -E.w.submoduleInProof_5 1 (Xb (detEqFromCols k)) o
 
-def artinLSeriesLocalResolutionData_2 (detEqFromCols : κ → ι) {q q' : ℕ} (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q') :
+def shiftedEntropyFiltration (detEqFromCols : κ → ι) {q q' : ℕ} (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q') :
     E.w.W.M.F :=
   entropyFiltration E.w.W fun o => fun k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o
 
@@ -32,7 +32,7 @@ def cardLog (κ : Type) [Fintype κ] (q : ℕ) : ℝ := Fintype.card κ * Fintyp
 
 def spanUniv_23 (detEqFromCols : κ → ι) (Θ : ι → MeasurableBddAboveCarrier L) (s : ℝ) {q q' : ℕ} [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q)
     (Xb : ι → MixedSampleSpace → expIdentity E.w.D q') : E.w.W.M.F :=
-  boxSum Finset.univ (fun b => E.A • E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂ s.toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb
+  boxSum Finset.univ (fun b => E.A • E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂ s.toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb
 
 def CardInfinitePlaceCondition (infinitePlaceInProof : ℕ) (detEqFromCols : κ → ι) (m q q' : ℕ) [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q)
     (Xb : ι → MixedSampleSpace → expIdentity E.w.D q') : Prop :=

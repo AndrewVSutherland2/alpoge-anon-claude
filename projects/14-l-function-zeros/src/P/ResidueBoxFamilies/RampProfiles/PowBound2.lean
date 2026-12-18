@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
 public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 public import P.BoxTileEstimates.ModulusFrames.Frame
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesEqLog
+public import P.ResidueBoxFamilies.ProductApproximation.SumIntegralEqMulWt
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix2
 public import P.ResidueBoxFamilies.RampProfiles.MatrixLog
 public import P.ResidueBoxFamilies.RampProfiles.SqrtLePow
@@ -125,7 +125,7 @@ theorem powBoundInProof_339 : ∀ c₀ : ℕ, ∃ naturalInProof_34 : ℕ, ∀ C
           exact mul_le_mul (by exact_mod_cast h1) h2 (by positivity) (by positivity)
   have hIsSaturatedIdentity : ∑ i : σ₀, rangeIoi_8 sc.n ((MatrixInProof.matrixInProof_42 (g (Sum.inr i))).of_applyInProof h η) = h * S := by
     rw [hSdef, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun i _ => ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.artinLSeriesEqLog (by linarith) hValueNonneg_21 hmn
+    exact Finset.sum_congr rfl fun i _ => ArtinLSeries.ProductFamilyEstimates.SubringCondition_2.sum_integral_eq_mul_wt (by linarith) hValueNonneg_21 hmn
       (matrixLog_3 hValueNonneg_21 (hgm _) (hIcoInclusion _))
   have hl1Impl : Real.log ((2 ^ side : ℕ) : ℝ) = z := by
     rw [hz, Nat.cast_pow, Real.log_pow]; norm_num

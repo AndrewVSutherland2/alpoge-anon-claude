@@ -76,7 +76,7 @@ theorem columnImageBound (v : μ → ℚ) (U : M.Sub Unit) : columnImage v U ≤
   have h := arithmeticActionSumMemLe (fun i (_ : Unit) => v i) U
   rwa [nIdentity] at h
 
-theorem columnImageIdentity (v : μ → ℚ) (U V : M.Sub Unit) : columnImage v (U ⊔ V) = columnImage v U ⊔ columnImage v V := SubmoduleSystem.Sub.subDirectSumSubmodules _ U V
+theorem columnImageIdentity (v : μ → ℚ) (U V : M.Sub Unit) : columnImage v (U ⊔ V) = columnImage v U ⊔ columnImage v V := SubmoduleSystem.Sub.map_sup _ U V
 
 theorem bBoundSpanBoundLe (q : Matrix μ ι ℚ) {U : ι → M.Sub Unit} {A : M.Sub Unit} (h : ∀ i, U i ≤ A) :
     detNeZero_2 q U ≤ pow μ A := bBound_7 fun i => (columnImageBound _ _).trans (spanBound_2 (h i))
@@ -111,7 +111,7 @@ theorem bBoundSumSmulLe (q : Matrix μ ι ℚ) (q' : Matrix μ ι' ℚ) {U : ι 
   · rw [hj, zero_smul]; exact Submodule.zero_mem _
   refine Submodule.smul_mem _ _ ?_
   have h₁ : columnImage (fun m => q' m j) (U i) ≤ detNeZero_2 q' U' ⊔ pow μ K :=
-    (monoIdentity _ (hU j hj)).trans ((SubmoduleSystem.Sub.subDirectSumSubmodules _ _ _).le.trans (sup_le_sup (columnImageBound_4 q' U' j) (columnImageBound _ K)))
+    (monoIdentity _ (hU j hj)).trans ((SubmoduleSystem.Sub.map_sup _ _ _).le.trans (sup_le_sup (columnImageBound_4 q' U' j) (columnImageBound _ K)))
   exact h₁ (columnImageIff.2 ⟨y, hy, rfl⟩)
 
 def left (κ : Type) [Fintype κ] (S : M.Sub ι) : M.Sub (ι × κ) :=

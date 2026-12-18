@@ -11,7 +11,7 @@ private theorem arithmeticEffectiveForm_16 (i j k : ℕ) (h : i + j = k) :
     ClosedConditionDimCondition i (Arithmetic.V.EffectiveForm.jump^[j] (baseBound E.constantZero blockSize)) (Arithmetic.V.EffectiveForm.jump^[k] (baseBound E.constantZero blockSize)) :=
   ⟨effectiveFormValuationCondition.valuationConditionEffectiveForm j, fun b => le_of_eq (by rw [← h, Function.iterate_add_apply])⟩
 
-theorem vojtaConstArithmetic_4 : UnivCondition_5 := by
+theorem logJacobian_placeSum_le_uniform : UnivCondition_5 := by
   have hvImpl : vojtaConst = Arithmetic.V.EffectiveForm.jump^[7] (baseBound E.constantZero blockSize) := rfl
   have hgood : ValuationCondition vojtaConst := by rw [hvImpl]; exact effectiveFormValuationCondition.valuationConditionEffectiveForm 7
   have hsize : SizeCalculus.ModelCondition vojtaConst := by rw [hvImpl]; exact liftConditionHmonoHG _ _ (arithmeticEffectiveForm_16 3 4 7 rfl)

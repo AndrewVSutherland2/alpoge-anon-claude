@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition
 public import P.ResidueBoxFamilies.RampProfiles.OrderReductionHypotheses2
 public import P.ResidueBoxFamilies.RampProfiles.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.RampProfiles.LogLeOfApply3
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeries
+public import P.ResidueBoxFamilies.RampProfiles.RampProfileShape
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.NeZeroCard
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.FamSmul
@@ -301,12 +301,12 @@ theorem existsNeZeroMatrix_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (na
     rw [minUnfoldEq r H.hOneLeR η k₀ α.2]
     exact HjjCompAntitoneTheory.matrixEqOfApply_2 _ (fun x => 10 * min (1 / 2 * x) (1 / 10)) (by simp) h η
   have hMinInProof := HjjCompAntitoneTheory.famGtCard_2 (10 : ℝ≥0) (F := fun α => (hMulBoundIdentity_2 α).toFamImpl)
-    (G := fun α => (HjjCompAntitoneTheory.artinLSeries_53 (evalMemMul α) (hGInProof α)).toFamImpl)
+    (G := fun α => (HjjCompAntitoneTheory.castProfile (evalMemMul α) (hGInProof α)).toFamImpl)
     (fun α => ResidueFamilyEstimates.famSmul 10 (Q := q) H.hPowLeQ logInProof_150 hT (hAddIdentity_93 α).some (hAddIdentity_13 α).some (hAddIdentity_384 α).some (minInProof_30 α) (hPowIdentity_17 α)
-      (HjjCompAntitoneTheory.artinLSeries_58 (evalMemMul α) (subringInProof_516 α)))
+      (HjjCompAntitoneTheory.good_castProfile (evalMemMul α) (subringInProof_516 α)))
   have IsSymmMatrixCondition := actInProof_2 LieSubmoduleCondition hMinInProof
-  have hpi : (FamImpl.pi fun α => (HjjCompAntitoneTheory.artinLSeries_53 (evalMemMul α) (hGInProof α)).toFamImpl) = FamImpl.pi fun α => (hGInProof α).toFamImpl :=
-    congrArg FamImpl.pi (funext fun α => HjjCompAntitoneTheory.artinLSeriesIdentity_3 (evalMemMul α) (hGInProof α))
+  have hpi : (FamImpl.pi fun α => (HjjCompAntitoneTheory.castProfile (evalMemMul α) (hGInProof α)).toFamImpl) = FamImpl.pi fun α => (hGInProof α).toFamImpl :=
+    congrArg FamImpl.pi (funext fun α => HjjCompAntitoneTheory.toFamImpl_castProfile (evalMemMul α) (hGInProof α))
   rw [hpi] at IsSymmMatrixCondition
   refine actInProof IsSymmMatrixCondition ?_
   haveI : Nonempty (σ₀ × Fin (r + 1)) := by

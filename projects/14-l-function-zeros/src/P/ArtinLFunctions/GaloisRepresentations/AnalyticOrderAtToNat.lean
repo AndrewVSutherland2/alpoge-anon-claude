@@ -7,7 +7,7 @@ public import P.ArtinLFunctions.GaloisRepresentations.AnalyticOrderAtNeTop
 public import P.ArtinLFunctions.GaloisRepresentations.ArtinLSeriesUniv
 public import P.ArtinLFunctions.GaloisRepresentations.ProdInvariants
 public import P.ArtinLFunctions.GaloisRepresentations.FiniteDimensionalEqFinrank
-public import P.ArtinLFunctions.GaloisRepresentations.Isomorphic
+public import P.ArtinLFunctions.GaloisRepresentations.HomQuotientEquivInvariants
 public import P.ArtinLFunctions.GaloisRepresentations.OfMulActionMonoidAlgebra
 
 @[expose] public section

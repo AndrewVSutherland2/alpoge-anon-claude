@@ -102,7 +102,7 @@ theorem integrableOnGtRel : BindCondition := fun top => by
   · obtain ⟨G, m, a, b, c, z⟩ := not_not.1 (h K f.xIdentity_2 0 (by simp))
     obtain ⟨U, hU⟩ := lowEqZero_2 (f := f.xIdentity_2) d
     exact ⟨G, m, a, b, c, fun x y w => by_contra (z x ⟨y, U, fun n => by
-      rw [zero_mul, zero_add, ← EncPrimrecCondition.arithmeticActionIdentity_35]; exact (hU _ (arithmeticActionMemSubmoduleSystem n x ⟨y, w⟩)).2⟩)⟩
+      rw [zero_mul, zero_add, ← EncPrimrecCondition.arithmeticActionIdentity_35]; exact (hU _ (iterate_mem_preperiodicUpToScalar n x ⟨y, w⟩)).2⟩)⟩
 
 end
 end DynamicalSmallPoints

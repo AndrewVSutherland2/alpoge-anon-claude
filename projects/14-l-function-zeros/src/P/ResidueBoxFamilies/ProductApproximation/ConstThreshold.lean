@@ -8,7 +8,7 @@ public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsOneDivInvAnti
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.CoefficientNormLeTrans
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
 public import P.ResidueBoxFamilies.ProductApproximation.MulLePow
@@ -47,7 +47,7 @@ theorem expLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
     e' + 3 * stepCount β r + 2 * sc.n ≤ eq → e₂ + 2 * stepCount β r + 2 * sc.n ≤ eq₁ → e₂ + 2 * sc.n ≤ e' →
     r * Real.log (8 * Real.exp (-(k₀ * η))) + sc.n ≤ e₂ * Real.log 2 →
     ∃ u : MvPolynomialCardCondition_14 w sc h η β r Φ finiteIndexInProof_18 k₀ e' e₂
-        ((∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ)) * D + C * h * Fintype.card (SubringOrderExponentTestData Φ β r) * artinLSeriesCutOutInWeight_2 β r * (matrixE + 1))
+        ((∑ l, (interpWeight β r l : ℝ)) * D + C * h * Fintype.card (SubringOrderExponentTestData Φ β r) * interpDenominator β r * (matrixE + 1))
         (Θ ^ 6) (Θ * o + sc.T ^ (-(9 / 10 : ℝ))) (sc.T ^ (1 / 1000 : ℝ)) 2 (sc.T)⁻¹
         (3 * sc.n * Real.log sc.Y) (U - 3 * Θ) (δ + Real.sqrt η) (8 * δ₁ + Real.sqrt η),
       3 * sc.n * Real.log sc.Y ≤ e' * Real.log 2 → ∀ ζ : ∀ α : Φ × Fin (r + 1), NeZeroFamZModCellData w sc (2 ^ eq) ((finiteIndexInProof_18 α).of_applyInProof h η),
@@ -119,7 +119,7 @@ theorem expLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   have hFinrankLinearMap : (r : ℝ) ≤ sc.n := by exact_mod_cast hrn
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
   have hCastNonnegIdentity_10 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
-  have hρ : ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) = (stepCount β r : ℝ) + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
+  have hρ : ((interpDenominator β r : ℕ) : ℝ) = (stepCount β r : ℝ) + 2 * r := by unfold interpDenominator; push_cast; ring
   have hMPos : (1 : ℝ) ≤ (Fintype.card (Φ × Fin (r + 1)) : ℝ) := by exact_mod_cast Fintype.card_pos
   have hM' : (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) = (Fintype.card (Φ × Fin (r + 1)) : ℝ) * ((stepCount β r : ℝ) + 1) := by
     simp only [SubringOrderExponentTestData, Fintype.card_prod, Fintype.card_fin]; push_cast; ring
@@ -132,13 +132,13 @@ theorem expLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   have hPrimrecSuccIdentity : o ≤ 1 := hOLePow.trans (Real.rpow_le_one_of_one_le_of_nonpos coefficientNormInProof (by norm_num))
   obtain ⟨hValuationIdentity_27, hS₁, algebraMapInProof_148, hLe_69⟩ := b.sqrtBound hR0Impl hRBound_2 hONonneg_2 hPrimrecSuccIdentity hCastNonnegIdentity_10 hLeTransIdentity_8 hr1 hFinrankLinearMap hMPos hMBound_10 hz0Impl heq hValueNonneg_31 hρ
 
-  set A := artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * (FiniteDimensionalStarCondition * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * (eq * Real.log 2) + 1) *
+  set A := centerScale h * interpDenominator β r * (FiniteDimensionalStarCondition * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * (eq * Real.log 2) + 1) *
       Real.log sc.T) * (stepCount β r + 1) + FiniteDimensionalStarCondition * Real.sqrt (stepCount β r + 1) * (o + 1)) + 2 with hAEqAdd
-  have hAle : A ≤ 7 / 5 * h * ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) * (12 * intermediateFieldInProof_13 * Θ ^ 4) + 2 := by
-    have h0 : 0 ≤ artinLSeriesCutOutInWeight_3 h * ((artinLSeriesCutOutInWeight_2 β r : ℕ) : ℝ) :=
-      mul_nonneg (by unfold artinLSeriesCutOutInWeight_3; linarith [b.oneLeH]) (Nat.cast_nonneg _)
+  have hAle : A ≤ 7 / 5 * h * ((interpDenominator β r : ℕ) : ℝ) * (12 * intermediateFieldInProof_13 * Θ ^ 4) + 2 := by
+    have h0 : 0 ≤ centerScale h * ((interpDenominator β r : ℕ) : ℝ) :=
+      mul_nonneg (by unfold centerScale; linarith [b.oneLeH]) (Nat.cast_nonneg _)
     have := mul_le_mul_of_nonneg_left hValuationIdentity_27 h0
-    rw [hAEqAdd]; unfold artinLSeriesCutOutInWeight_3 at this ⊢; linarith
+    rw [hAEqAdd]; unfold centerScale at this ⊢; linarith
   obtain ⟨hLamBound_14, hMulBound_38⟩ := b.lamBound_12 algebraMapInProof_148 hLe_69 hAle
   have hDr := b.powBoundInProof_810 algebraMapInProof_148 hLe_69 hCastNonnegIdentity_10 hLeTransIdentity_8 hD0 hDLeMul_2
   have hPowIdentity_788 : ∀ k : ℕ, ((2 ^ k : ℕ) : ℝ) = (2 : ℝ) ^ k := fun k => by push_cast; rfl
@@ -209,15 +209,15 @@ theorem expLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
     · left; rw [h0]; simp
     · right; exact_mod_cast h0
   have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg _
-  have carrierInProof_15 := b.three_term_sum_le (a := artinLSeriesCutOutInWeight_3 h) (C₃ := C₃) rfl algebraMapInProof_148 hLe_69 hM' hMPos realInProof_32 hPowLeMul_3 hONonneg_2 hPrimrecSuccIdentity hCastNonnegIdentity_10 hLeTransIdentity_8 hHMM_2 hLamBound_14 hMulBound_38 hC₁
-  have hrange := b.rangeInclusion_5 (a := artinLSeriesCutOutInWeight_3 h) rfl algebraMapInProof_148 hLe_69 hLamBound_14 hCastNonnegIdentity_10 hLeTransIdentity_8 hONonneg_2 hPrimrecSuccIdentity hC₁
-  have hHMM_4 := b.sqrtLePow_10 (a := artinLSeriesCutOutInWeight_3 h) rfl algebraMapInProof_148 hCastNonnegIdentity_10 hLeTransIdentity_8 hONonneg_2 hC₁
+  have carrierInProof_15 := b.three_term_sum_le (a := centerScale h) (C₃ := C₃) rfl algebraMapInProof_148 hLe_69 hM' hMPos realInProof_32 hPowLeMul_3 hONonneg_2 hPrimrecSuccIdentity hCastNonnegIdentity_10 hLeTransIdentity_8 hHMM_2 hLamBound_14 hMulBound_38 hC₁
+  have hrange := b.rangeInclusion_5 (a := centerScale h) rfl algebraMapInProof_148 hLe_69 hLamBound_14 hCastNonnegIdentity_10 hLeTransIdentity_8 hONonneg_2 hPrimrecSuccIdentity hC₁
+  have hHMM_4 := b.sqrtLePow_10 (a := centerScale h) rfl algebraMapInProof_148 hCastNonnegIdentity_10 hLeTransIdentity_8 hONonneg_2 hC₁
   have hHMM_3 := b.logLeMul_19 hC₂ hLeTransIdentity_8
   have hSqrtBoundIdentity_4 := b.sqrtBound_50 hC₂ h9Impl hByIdentity_835 hUnfoldIdentity_13 hr0 hFinrankLinearMap hCastNonnegIdentity_10 hLeTransIdentity_8 hONonneg_2 hOLePow
   have hSqrtBoundIdentity_5 := b.sqrtBound_42 hValueNonneg_45 h9Impl hByIdentity_348 hUnfoldIdentity_32 hr0 hFinrankLinearMap hCastNonnegIdentity_10 hLeTransIdentity_8 hONonneg_2 hOLePow
   refine ⟨{ u := famBox_3 h (2 ^ e') ⌈A⌉₊ (valuationSubringInProof_9 (β := β) s.y)
             rat := rationalPoint logHeightLeNum hrange (by linarith only [carrierInProof_15]) hHMM_4
-            mod := hXValueNonneg hmodImpl le_rfl (b.mulBoundInProof_262 (a := artinLSeriesCutOutInWeight_3 h) rfl algebraMapInProof_148)
+            mod := hXValueNonneg hmodImpl le_rfl (b.mulBoundInProof_262 (a := centerScale h) rfl algebraMapInProof_148)
             abv := productApprox_mono (by linarith only [hHMM_3]) (by linarith only [hSqrtBoundIdentity_4]) hAlgebraMapIffValuation
             upper := fun ζ hζ => actInProof (hupImpl ζ hζ) (mul_le_mul_of_nonneg_right
               (by unfold ZeroFreeHalfPlane.toFunToLex; linarith only [hSqrtBoundIdentity_5]) (Real.sqrt_nonneg _)) }, ?_⟩
@@ -262,7 +262,7 @@ theorem expLeLog_2 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   have hfin := (H (ε + 2 / sc.T)).2.2.2.1 hLogIdentity_92 hYDvdQ J hDistIdentity_7 J'
   have hm : 1 ≤ Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := Real.one_le_sqrt.mpr (hMPos.trans hMM')
   have hIntegrableGtMul : |C₃| ≤ 9 * |C₁| + |C₃| + 2 := by linarith [abs_nonneg C₁]
-  have hbdImpl := b.sqrtBound_13 (a := artinLSeriesCutOutInWeight_3 h) (ρ := (artinLSeriesCutOutInWeight_2 β r : ℝ)) hValuePos_31 h9Impl hByIdentity_835 hUnfoldIdentity_13 hr0 hFinrankLinearMap hCastNonnegIdentity_10 hLeTransIdentity_8 hONonneg_2 hOLePow rfl algebraMapInProof_148 hε0 hm hIntegrableGtMul
+  have hbdImpl := b.sqrtBound_13 (a := centerScale h) (ρ := (interpDenominator β r : ℝ)) hValuePos_31 h9Impl hByIdentity_835 hUnfoldIdentity_13 hr0 hFinrankLinearMap hCastNonnegIdentity_10 hLeTransIdentity_8 hONonneg_2 hOLePow rfl algebraMapInProof_148 hε0 hm hIntegrableGtMul
   exact fun X hX => (hfin X hX).trans hbdImpl
 
 end ArtinLSeries.ProductFamilyEstimates.SubringCondition_2

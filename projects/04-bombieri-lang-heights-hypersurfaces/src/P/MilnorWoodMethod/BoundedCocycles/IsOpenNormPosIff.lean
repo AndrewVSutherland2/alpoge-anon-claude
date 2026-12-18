@@ -147,8 +147,8 @@ theorem isOpenNormPosIff : ArithmeticOrderCondition_9 := by
     rw [arithmeticOrder, hsq t ht, (hΦ t ht).1 i]
   · have logHeightLeFinrank : (fun w => Real.log (arithmeticOrder_5 f w)) =ᶠ[𝓝 t] fun w => Real.log (‖Φ w‖ ^ 2) :=
       Filter.eventually_of_mem (hO.mem_nhds ht) fun w hw => by simp only [hsq w hw]
-    have fderivInProof_20 : relativeInequalityAtDet (fun w => Real.log (arithmeticOrder_5 f w)) t = relativeInequalityAtDet (fun w => Real.log (‖Φ w‖ ^ 2)) t := by
-      simp only [relativeInequalityAtDet, logHeightLeFinrank.fderiv.fderiv_eq]
+    have fderivInProof_20 : laplacian (fun w => Real.log (arithmeticOrder_5 f w)) t = laplacian (fun w => Real.log (‖Φ w‖ ^ 2)) t := by
+      simp only [laplacian, logHeightLeFinrank.fderiv.fderiv_eq]
     rw [fderivInProof_20]
     exact fderivLeL Φ
       (hNatDegreeLeG.differentiableAt (hO.mem_nhds ht)).hasDerivAt (hNeInProof t ht)

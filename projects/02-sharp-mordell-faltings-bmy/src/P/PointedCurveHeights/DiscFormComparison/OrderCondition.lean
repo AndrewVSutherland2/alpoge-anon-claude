@@ -228,7 +228,7 @@ def toFunAlgebraMap_2 (L : Type) [Field L] [Algebra F L] : F⸨X⸩ →ₐ[F] L�
   { toFunAlgebraMap (algebraMap F L) with
     commutes' := fun c => by
       change (algebraMap F F⸨X⸩ c).map (algebraMap F L) = _
-      rw [algebraMapIdentity_297, algebraMapIdentity_297, submoduleSystemIdentity_3, Algebra.algebraMap_self,
+      rw [algebraMapIdentity_297, algebraMapIdentity_297, laurentSeries_map_smul, Algebra.algebraMap_self,
         RingHom.id_apply, ← arithmeticGenusEq, map_one] }
 
 theorem toSMulInProof (E L : Type) [Field E] [Field L] [Algebra F E] [Algebra F L] [Algebra E L]

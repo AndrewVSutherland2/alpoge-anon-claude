@@ -10,7 +10,7 @@ open Arithmetic.Roth.Subspace Polynomial
 variable {s : ℕ} {β : Fin s → ℂ} {Q : Fin s → ℂ[X]}
 
 theorem starRingEndIdentity_21 (hinj : Function.Injective β)
-    (hq : ArithmeticRothCondition β)
+    (hq : IsNondegenerateBases β)
     (hclImpl : ∀ i, ∃ j, β j = starRingEnd ℂ (β i) ∧ Q j = (Q i).map (starRingEnd ℂ))
     {i₀ j : Fin s} (hi₀ : β i₀ = (dominantModulus β : ℂ))
     (starRingEndInProof_7 : (Q i₀).natDegree = dominantDegree β Q) (hj : j ∈ dominantIndices β)
@@ -114,7 +114,7 @@ theorem dominantLeadEqDominantModulus {i₀ j j' : Fin s} (hρ : dominantModulus
     Complex.ofReal_re, Complex.ofReal_im]
   ring
 
-theorem cEqCoeff (hinj : Function.Injective β) (hq : ArithmeticRothCondition β)
+theorem cEqCoeff (hinj : Function.Injective β) (hq : IsNondegenerateBases β)
     (hclImpl : ∀ i, ∃ j, β j = starRingEnd ℂ (β i) ∧ Q j = (Q i).map (starRingEnd ℂ))
     {i₀ j : Fin s} (hi₀ : β i₀ = (dominantModulus β : ℂ))
     (starRingEndInProof_7 : (Q i₀).natDegree = dominantDegree β Q) (hj : j ∈ dominantIndices β)

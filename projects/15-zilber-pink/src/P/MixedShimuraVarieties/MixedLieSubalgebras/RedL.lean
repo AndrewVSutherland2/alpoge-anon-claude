@@ -148,8 +148,8 @@ theorem monoDepGt_2 (y₀ : SubgroupZModSpanIdentityDerivation) (l2Impl : Minpol
         n hV hε).imp fun C h s hs k N F n1 hF => ?_
       obtain ⟨γ₁, i₁, δ₁, d₁, r₁⟩ := red s hs
       refine h ⟨_, r₁⟩ k ⌊N⌋₊ N F n1 (Nat.floor_le (by linarith)) fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩
-      obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := hF p m
-      exact (nb _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, isDedekindDomainHeightOneSpectrum, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
+      obtain ⟨v, -, ⟨𝔮, n₁, v1, v2⟩, U, n₂, v3, gLePow, argumentInProof_181, v6, hCardEqCardFin⟩ := hF p m
+      exact (nb _ s hs p (wSubsetX_2 hV v) ⟨𝔮, n₁, Nat.cast_le.2 (Nat.le_floor v1), v2⟩ ⟨U, n₂, v3, gLePow, argumentInProof_181, Nat.cast_le.2 (Nat.le_floor v6), hCardEqCardFin⟩
         z u γ₁ γ i₁ i δ₁ d₁ δ d).imp fun _ w => ⟨w.1, rangePolynomialIdentityLe w.2.1 (Nat.pow_le_pow_right (by omega) n.le_succ), w.2.2⟩
     refine (evalEqSuccAbove _ _ (submoduleSubmoduleGt_2 a l1 D.symm fun β _ δ ε hε => toSubtypeValuationIdentity c0 hε ltMinMin cn M0 h3 hb PP) 0 hV hε).imp fun C h k N F n1 hF =>
       h () k N N F (Nat.one_le_cast.2 n1) le_rfl fun p m => ⟨(hF p m).1, (hF p m).2.1, fun z u γ i δ d => ?_⟩

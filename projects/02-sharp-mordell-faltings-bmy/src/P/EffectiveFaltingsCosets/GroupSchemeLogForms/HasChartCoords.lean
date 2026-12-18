@@ -164,7 +164,7 @@ theorem aevalEqZero_91 (hρ : Homogeneous ρ) {T : MvPolynomialGroupMapIdDualNum
     {P : T.Pt R} {c : Fin (F.r₁ + 1)} {z : Fin (F.r₁ + 1) → R} (h : F.HasChartCoords T P c z) (i : Fin F.cardInProof_74) :
     aeval z (F.valueEqZero_46 i) = 0 := by
   obtain ⟨-, x, u, hx, hz⟩ := h
-  obtain ⟨-, aevalInProof_83⟩ := T.relativeInequalityAtIff hx
+  obtain ⟨-, aevalInProof_83⟩ := T.eq_one_and_aeval_eq_zero hx
   have hz' : z = u • fun d => aeval x (F.Φ d) := funext fun d => by rw [hz d, Pi.smul_apply, smul_eq_mul]
   obtain ⟨e, he⟩ := F.existsIsHomogeneous_3 hρ ((Fintype.equivFin F.EqMulCarrier).symm i)
   change aeval z (F.hNeBoundedDegree _) = 0
@@ -193,7 +193,7 @@ theorem existsHasChartCoords {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT :
       rintro _ ⟨i, rfl⟩
       exact RingHom.mem_ker.2 (hx0 i)
     exact RingHom.mem_ker.1 (hle (F.mem_span j))
-  obtain ⟨P, hP⟩ := T.existsRelativeInequalityAt (hT (F.chartImpl c)) hxb hx
+  obtain ⟨P, hP⟩ := T.exists_hasChartCoords (hT (F.chartImpl c)) hxb hx
   refine ⟨P, hc, _, aeval z (F.natDegreeNeEval (F.chartImpl c) (F.chartImpl c)), hP, fun d => ?_⟩
   have := hrel (.inr (.inr (c, d)))
   simp only [hNeBoundedDegree, map_sub, map_mul, map_pow, aeval_X, hc, one_pow, mul_one, sub_eq_zero] at this
@@ -202,7 +202,7 @@ theorem existsHasChartCoords {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT :
 theorem xEqAeval {T : MvPolynomialGroupMapIdDualNumberData ρ} {R : Type} [CommRing R] [Algebra k R] {P : T.Pt R} {c : Fin (F.r₁ + 1)}
     {z : Fin (F.r₁ + 1) → R} {x : Fin (r + 1) → R} {u : R} (hx : T.HasChartCoords P (F.chartImpl c) x) (hc : z c = 1)
     (hz : ∀ d, z d = u * aeval x (F.Φ d)) : x = fun l => aeval z (F.coordImpl c l) := by
-  obtain ⟨hxb, aevalInProof_83⟩ := T.relativeInequalityAtIff hx
+  obtain ⟨hxb, aevalInProof_83⟩ := T.eq_one_and_aeval_eq_zero hx
   have hz' : z = u • fun d => aeval x (F.Φ d) := funext fun d => by rw [hz d, Pi.smul_apply, smul_eq_mul]
   have hu : u * aeval x (F.polynomialMvPolynomial_7 c) = 1 := by
     have := hz c

@@ -36,7 +36,7 @@ theorem regularGtSucc (j : SubmoduleSubalgebraSubringCondition) (hc : MvPolynomi
   obtain ⟨γ, hγ, σ, hσ, h1⟩ := hp p hS hb
   exact ⟨_, mvPowerSeries_2.arithmeticActionImpl j hc (hB σ hσ) hγ, h1.symm⟩
 
-theorem evalDistinctEqComapSubmodule (hc : MvPolynomialSubgroupMemZeroLocusData h S Γ) {w : d → ℂ} {σ : (d → ℂ) → ZModTailDistSigData g e} (hσ : ContinuousAt σ w)
+theorem eventually_apply_fst_eq_snd (hc : MvPolynomialSubgroupMemZeroLocusData h S Γ) {w : d → ℂ} {σ : (d → ℂ) → ZModTailDistSigData g e} (hσ : ContinuousAt σ w)
     (hS : ∀ᶠ y in 𝓝 w, (y, σ y) ∈ S) : ∀ᶠ p in 𝓝 (w, σ w), p ∈ S → σ p.1 = p.2 := by
   obtain ⟨W, hW, hi⟩ := hc.inj _ hS.self_of_nhds
   have h1 : ∀ᶠ y in 𝓝 w, (y, σ y) ∈ S ∩ W :=
@@ -45,9 +45,9 @@ theorem evalDistinctEqComapSubmodule (hc : MvPolynomialSubgroupMemZeroLocusData 
   filter_upwards [hW, h2.eventually h1] with p hp hp' hpS
   exact congrArg Prod.snd (hi hp' ⟨hpS, hp⟩ rfl)
 
-theorem mvPowerSeries_2.evalDistinctEqComapSubmodule (hc : MvPolynomialSubgroupMemZeroLocusData h S Γ) {D : Set (d → ℂ)} (hD : IsOpen D) {σ : (d → ℂ) → ZModTailDistSigData g e} (hσ : mvPowerSeries_2 S D σ)
+theorem mvPowerSeries_2.eventually_mem_and_apply_fst_eq_snd (hc : MvPolynomialSubgroupMemZeroLocusData h S Γ) {D : Set (d → ℂ)} (hD : IsOpen D) {σ : (d → ℂ) → ZModTailDistSigData g e} (hσ : mvPowerSeries_2 S D σ)
     {p : inrIdentitySubmodule g d e} (hw : p.1 ∈ D) (hp : σ p.1 = p.2) : ∀ᶠ q in 𝓝 p, q ∈ S → q.1 ∈ D ∧ σ q.1 = q.2 := by
-  have h1 := H.evalDistinctEqComapSubmodule hc (hσ.1 _ hw).continuousAt (Filter.mem_of_superset (hD.mem_nhds hw) hσ.2)
+  have h1 := H.eventually_apply_fst_eq_snd hc (hσ.1 _ hw).continuousAt (Filter.mem_of_superset (hD.mem_nhds hw) hσ.2)
   rw [hp] at h1
   filter_upwards [h1, (hD.preimage continuous_fst).mem_nhds hw] with q h2 h3 h4
   exact ⟨h3, h2 h4⟩
@@ -57,7 +57,7 @@ theorem mvPowerSeries_2.toPIdentity (hc : MvPolynomialSubgroupMemZeroLocusData h
     Set.EqOn σ σ' (ball finsuppStrictBound r) := by
   refine hσ.1.eqOn_of_preconnected_of_eventuallyEq hσ'.1 (convex_ball finsuppStrictBound r).isPreconnected hw ?_
   have h1 := (continuousAt_id.prodMk (hσ'.1 w hw).continuousAt).eventually
-    (hσ.evalDistinctEqComapSubmodule hc isOpen_ball (p := (w, σ' w)) hw he)
+    (hσ.eventually_mem_and_apply_fst_eq_snd hc isOpen_ball (p := (w, σ' w)) hw he)
   filter_upwards [h1, isOpen_ball.mem_nhds hw] with y h2 h3
   exact (h2 (hσ'.2 y h3)).2
 
@@ -86,7 +86,7 @@ theorem memBallSelfSwap : MvPolynomialSubgroupCondition_19 := by
   · intro i W hW
     refine ⟨fun ho => (ho.preimage (by fun_prop)).inter (isOpen_iff_mem_nhds.2 fun p hp' => ?_),
       fun ho => isOpen_iff_mem_nhds.2 fun w hw => ?_⟩
-    · exact (continuous_subtype_val.continuousAt.eventually ((hσ i).evalDistinctEqComapSubmodule hc isOpen_ball hp'.1 hp'.2)).mono
+    · exact (continuous_subtype_val.continuousAt.eventually ((hσ i).eventually_mem_and_apply_fst_eq_snd hc isOpen_ball hp'.1 hp'.2)).mono
         fun q hq => hq q.2
     · obtain ⟨O, hO, hO'⟩ := isOpen_induced_iff.1 ho
       have h1 : (w, σ i w) ∈ O := by
@@ -132,7 +132,7 @@ theorem haveIConvex : MvPolynomialSubgroupCondition_18 := by
     obtain ⟨σ, hσ, h1⟩ := hp _ (hS u hu) (mem_ball_self hr)
     refine (AnalyticAt.comp (f := f) (hσ.1 _ (mem_ball_self hr)) (hf u hu)).congr ?_
     filter_upwards [(hcont.continuousAt (isOpenInProof_7.mem_nhds hu)).eventually
-      (hσ.evalDistinctEqComapSubmodule hc isOpen_ball (mem_ball_self hr) h1), isOpenInProof_7.mem_nhds hu] with y h2 h3
+      (hσ.eventually_mem_and_apply_fst_eq_snd hc isOpen_ball (mem_ball_self hr) h1), isOpenInProof_7.mem_nhds hu] with y h2 h3
     exact (h2 (hS y h3)).2
   · have := congrArg Prod.snd (hβ ⟨u0, hu0⟩)
     rw [h0] at this
@@ -150,7 +150,7 @@ theorem hconnKey : MvPolynomialSubgroupCondition_14 := by
     have hZImpl : ∀ q : inrIdentitySubmodule g d e, q.1 ∈ ball p.1 r → σ q.1 = q.2 → (Z q ↔ ∀ w ∈ ball p.1 r, F (w, σ w) = 0) := by
       intro q hq hq'
       refine ⟨fun hz => han.eqOn_zero_of_preconnected_of_eventuallyEq_zero (convex_ball _ _).isPreconnected hq ?_,
-        fun hz => (hσ.evalDistinctEqComapSubmodule hc isOpen_ball hq hq').mono fun y hy hyS => ?_⟩
+        fun hz => (hσ.eventually_mem_and_apply_fst_eq_snd hc isOpen_ball hq hq').mono fun y hy hyS => ?_⟩
       · have h4 : Tendsto (fun w => (w, σ w)) (𝓝 q.1) (𝓝 q) := by
           have := (continuousAt_id.prodMk (hσ.1 _ hq).continuousAt).tendsto
           simp only [id, hq'] at this
@@ -159,12 +159,12 @@ theorem hconnKey : MvPolynomialSubgroupCondition_14 := by
         exact h5 (hσ.2 w h6Impl)
       · have := hz _ (hy hyS).1
         rwa [(hy hyS).2] at this
-    filter_upwards [mem_nhdsWithin_of_mem_nhds (hσ.evalDistinctEqComapSubmodule hc isOpen_ball (mem_ball_self hr) h3),
+    filter_upwards [mem_nhdsWithin_of_mem_nhds (hσ.eventually_mem_and_apply_fst_eq_snd hc isOpen_ball (mem_ball_self hr) h3),
       self_mem_nhdsWithin] with q h4 h5
     rw [hZImpl p (mem_ball_self hr) h3, hZImpl q (h4 h5).1 (h4 h5).2]
   have h0 : Z (finsuppStrictBound, hValueNonneg_29 finsuppStrictBound) := by
     have h4 : Tendsto (fun p : inrIdentitySubmodule g d e => p.1) (𝓝 (finsuppStrictBound, hValueNonneg_29 finsuppStrictBound)) (𝓝 finsuppStrictBound) := continuousAt_fst
-    filter_upwards [evalDistinctEqComapSubmodule hc h1 (h2.mono fun _ h => h.1), h4.eventually h2] with q h5 h6Impl h7
+    filter_upwards [eventually_apply_fst_eq_snd hc h1 (h2.mono fun _ h => h.1), h4.eventually h2] with q h5 h6Impl h7
     have := h6Impl.2
     rwa [h5 h7] at this
   intro p hp

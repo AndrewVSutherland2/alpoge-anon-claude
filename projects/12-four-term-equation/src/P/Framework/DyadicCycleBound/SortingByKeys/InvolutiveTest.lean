@@ -5,7 +5,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.InlIdentityInlCondition
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+namespace ArithmeticProofFramework.DyadicCycleBound.KeyRanks
 open Finset hPowIdentity_7 Classical
 open W (F)
 open Comp (CompCondition normedFieldEqNorm valuationLeOne kIdentity powStrictBound injectiveInProof sumIdentity)
@@ -94,7 +94,7 @@ lemma submoduleEqPowIdentity [Nonempty ι] {w e : ℕ} (he : e < 2 ^ w) {a b : (
   clear test
   grind
 
-lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subringInProof_43] {w : ℕ} (hX : card X < 2 ^ w) {T : (ι → F) → X → submoduleSubmonoidEnd → F}
+lemma sumProductDefinableOn_cycleOrientation [Fintype submoduleSubmonoidEnd] [Fintype subringInProof_43] {w : ℕ} (hX : card X < 2 ^ w) {T : (ι → F) → X → submoduleSubmonoidEnd → F}
     {S : (ι → F) → X → subringInProof_43 → F} {r r' o : (ι → F) → X → F} (hT : ∀ z k, CompCondition (T · z k)) (hS : ∀ z k, CompCondition (S · z k))
     (hr : ∀ z, CompCondition (r · z)) (hr' : ∀ z, CompCondition (r' · z)) (ho : ∀ z, CompCondition (o · z)) (μ σ : (ι → F) → X → X) :
     SumProductDefinableOn (fun x => FlipCondition (T x) (r x) (μ x) ∧ FlipCondition (S x) (r' x) (σ x))
@@ -104,9 +104,9 @@ lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subrin
   have : Nonempty ι := ⟨(ho z₀).choose⟩
   let U := fun (n : Fin 3) (x : ι ⊕ Fin 3 × X × Fin 3 × Fin w → F) z i => x (.inr (n, z, i))
   have u : ∀ n z i, CompCondition (U n · z i) := fun _ _ _ => .existsArithmeticAbelianHeights _
-  have f1 := submoduleSystemIdentity_21 hX.le (fun z k => (hT z k).supportEqAlgebraMap Sum.inl) (fun z => (hr z).supportEqAlgebraMap Sum.inl) (u 0) (u 1)
+  have f1 := sumProductDefinableOn_comp_flip hX.le (fun z k => (hT z k).supportEqAlgebraMap Sum.inl) (fun z => (hr z).supportEqAlgebraMap Sum.inl) (u 0) (u 1)
     fun x => μ fun i => x (.inl i)
-  have f2 := submoduleSystemIdentity_21 hX.le (fun z k => (hS z k).supportEqAlgebraMap Sum.inl) (fun z => (hr' z).supportEqAlgebraMap Sum.inl) (u 1) (u 2)
+  have f2 := sumProductDefinableOn_comp_flip hX.le (fun z k => (hS z k).supportEqAlgebraMap Sum.inl) (fun z => (hr' z).supportEqAlgebraMap Sum.inl) (u 1) (u 2)
     fun x => σ fun i => x (.inl i)
   have f3Impl := submoduleGt fun z => submoduleGt_3 (submoduleEqPowIdentity ((cardStrictBound_3 z).trans hX) (u 0 z) (u 2 z))
     (DyadicCycleBound.submoduleSubmoduleGt_5.submoduleGt_7 w (fun t => u 0 z (0, t)) (fun t => u 1 z (0, t)) (.const 0) ((ho z).supportEqAlgebraMap Sum.inl))
@@ -141,4 +141,4 @@ lemma submoduleSystemIdentity_17 [Fintype submoduleSubmonoidEnd] [Fintype subrin
     exact ⟨(a2 _).2 rfl z, h2 z⟩
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+end ArithmeticProofFramework.DyadicCycleBound.KeyRanks

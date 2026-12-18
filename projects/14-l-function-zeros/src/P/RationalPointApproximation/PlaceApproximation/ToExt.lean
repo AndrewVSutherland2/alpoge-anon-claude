@@ -219,9 +219,9 @@ theorem toExtInProof_4 (U : IndepCondition h p ℓ A ρ o) {γ : ℝ}
     have e : kInProof_2.firstMoment = 0 := hzcImpl
     show (A⁻¹ • kInProof_2).firstMoment = 0
     rw [L2Filtration.mulIdentity_2, e, mul_zero]
-  have hAdm : A • (A⁻¹ • kInProof_2) ∈ artinLSeries_12 h.toExt U.r' := by
+  have hAdm : A • (A⁻¹ • kInProof_2) ∈ centeredStepBall h.toExt U.r' := by
     rw [mvPolynomialCastRingHom_6]
-    simp only [artinLSeries_12, Set.mem_setOf_eq]
+    simp only [centeredStepBall, Set.mem_setOf_eq]
     refine ⟨hzcImpl, hzb, ?_, labOfApply, hfarImpl, hzJ⟩
     have t1 : radius kInProof_2 ≤ dist kInProof_2 (A • σ • (inlInProof_7 h.toExt).φ (k • w)) +
         radius (A • σ • (inlInProof_7 h.toExt).φ (k • w)) := dist_triangle kInProof_2 (A • σ • (inlInProof_7 h.toExt).φ (k • w)) 0

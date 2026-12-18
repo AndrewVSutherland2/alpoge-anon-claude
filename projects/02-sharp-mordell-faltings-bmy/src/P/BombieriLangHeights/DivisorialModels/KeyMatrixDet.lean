@@ -7,7 +7,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 noncomputable section
 namespace Arithmetic.DivisorialModels
-open AbcStatement NumberField Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights.LiftLangCondition Real
+open AbcStatement NumberField Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights.LiftFormValueInequality Real
 
 namespace LiftCondition_47
 

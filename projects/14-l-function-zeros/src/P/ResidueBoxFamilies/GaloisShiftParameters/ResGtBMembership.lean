@@ -31,7 +31,7 @@ theorem ofApplyLeOne (g : ℤ → ℕ) (h η : ℝ) (j : ℕ) (μ : ℝ) : Matri
   simp only [MatrixInProof.of_applyInProof, MatrixInProof.matrixInProof_42]
   split_ifs <;> simp
 
-theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : ArtinLSeriesCondition_3 β₀ η n g) (hη : 0 < η) (hh : 0 < h)
+theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : BoundedWindowProfile β₀ η n g) (hη : 0 < η) (hh : 0 < h)
     (k' : ℕ) {j : ℕ} {μ : ℝ} (hNeInProof : MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => g k - k') h η j μ ≠ 0) :
     j < n ∧ h < μ ∧ μ ≤ h * Real.exp β₀ := by
   simp only [MatrixInProof.of_applyInProof, MatrixInProof.matrixInProof_42] at hNeInProof
@@ -73,8 +73,8 @@ theorem jLtExp {β₀ η h : ℝ} {n : ℕ} {g : ℤ → ℕ} (hg : ArtinLSeries
     rw [div_le_iff₀ hh] at h1
     linarith
 
-theorem matrixLog_3 {β₀ η : ℝ} {n m : ℕ} {g : ℤ → ℕ} (hg : ArtinLSeriesCondition_3 β₀ η n g) (hη : 0 < η) (hnm : n ≤ m)
-    (k' : ℕ) : (MatrixInProof.matrixInProof_42 fun k => g k - k').SubringLamCondition m 0 (artinLSeries_8 β₀ η) := by
+theorem matrixLog_3 {β₀ η : ℝ} {n m : ℕ} {g : ℤ → ℕ} (hg : BoundedWindowProfile β₀ η n g) (hη : 0 < η) (hnm : n ≤ m)
+    (k' : ℕ) : (MatrixInProof.matrixInProof_42 fun k => g k - k').SubringLamCondition m 0 (windowSteps β₀ η) := by
   refine ⟨fun k a b hab => ?_, fun j k => ?_, fun j k hj => ?_, fun j k hNeInProof => ?_⟩
   · simp only [MatrixInProof.matrixInProof_42]
     split_ifs <;> first | exact le_rfl | exact zero_le_one | (exfalso; omega)
@@ -87,7 +87,7 @@ theorem matrixLog_3 {β₀ η : ℝ} {n m : ℕ} {g : ℤ → ℕ} (hg : ArtinLS
     by_cases hj : j < g k - k'
     · obtain ⟨hk0Impl, hSubmoduleIdentity_15⟩ := hg.2 k (by omega)
       refine ⟨hk0Impl, ?_⟩
-      unfold artinLSeries_8
+      unfold windowSteps
       rw [Int.lt_ceil, lt_div_iff₀ hη]
       linarith
     · rw [if_neg hj] at hNeInProof
@@ -112,9 +112,9 @@ theorem matrixOfApply_10 (r : ℕ) (β : Fin N × Fin n × Fin M) (i : Fin (r + 
     shiftedStepProfile (n := n) f h η r β i j μ =
       ((r - (i : ℕ) : ℕ) : ℝ≥0) * MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f β.1 k - β.2.1) h η j μ +
         ∑ k' : Fin n, MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f β.1 k - k') h η j μ := by
-  simp only [shiftedStepProfile, artinLSeries_2, matrixOfApply, matrixOfApply_2, Finset.sum_apply]
+  simp only [shiftedStepProfile, affineProfile, matrixOfApply, matrixOfApply_2, Finset.sum_apply]
 
-theorem expMatrix_2 {β₀ : ℝ} (hw : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t)) (hη : 0 < η) (hh : 0 < h) (r : ℕ)
+theorem expMatrix_2 {β₀ : ℝ} (hw : ∀ t, BoundedWindowProfile β₀ η n (f t)) (hη : 0 < η) (hh : 0 < h) (r : ℕ)
     (β : Fin N × Fin n × Fin M) (i : Fin (r + 1)) {j : ℕ} {μ : ℝ} (hNeInProof : shiftedStepProfile (n := n) f h η r β i j μ ≠ 0) :
     j < n ∧ h < μ ∧ μ ≤ h * Real.exp β₀ := by
   by_contra hc
@@ -143,7 +143,7 @@ theorem rangeInclusionMatrix (β : Fin N × Fin n × Fin M) (i : Fin (rangeInclu
     exact h5
   exact_mod_cast key
 
-theorem measurableCondition_73 {β₀ : ℝ} {m : ℕ} (hw : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t)) (hη : 0 < η) (hnm : n ≤ m) (r : ℕ)
+theorem measurableCondition_73 {β₀ : ℝ} {m : ℕ} (hw : ∀ t, BoundedWindowProfile β₀ η n (f t)) (hη : 0 < η) (hnm : n ≤ m) (r : ℕ)
     (β : Fin N × Fin n × Fin M) (i : Fin (r + 1)) : MeasurableCondition m (shiftedStepProfile (n := n) f h η r β i) := by
   have e : shiftedStepProfile (n := n) f h η r β i = ((r - (i : ℕ) : ℕ) : ℝ≥0) • matrixOfApply f h η β + matrixOfApply_2 (n := n) f h η β.1 := by
     funext j μ

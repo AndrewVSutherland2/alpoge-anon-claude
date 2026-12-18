@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.CardMvPolynomialCondition
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial
 
 section Height
@@ -240,10 +240,10 @@ end Values
 section Main
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ]
 
-theorem mvPolynomialInProof_797 {n s k AevalIdentitySubmoduleSystem Q' : ℕ} {J : ℝ} {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ}
+theorem mvPolynomialInProof_797 {n s k argumentInProof_169 Q' : ℕ} {J : ℝ} {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ}
     {u : ℕ → φ → MvPolynomial ι ℤ} {g : ℕ → φ → ℕ} {τ : ι → ℝ} {γ : ℕ → ℝ}
-    (hk : 1 ≤ k) (hnk : n ≤ k) (realInProof_73 : (Q' : ℝ) ≤ J) (hQ : Q' ≤ AevalIdentitySubmoduleSystem)
-    (hC : ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ) (i : ArithmeticCarrier_3 κ φ s) :
+    (hk : 1 ≤ k) (hnk : n ≤ k) (realInProof_73 : (Q' : ℝ) ≤ J) (hQ : Q' ≤ argumentInProof_169)
+    (hC : ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ) (i : ArithmeticCarrier_3 κ φ s) :
     CharZeroCondition (traceEqMul k) Q' (mvPolynomialSupport_2 k * J) (mvPolynomialInProof_53 n k τ ρ u i) := by
   have hAevalGtElim : (0 : ℝ) ≤ Q' := Nat.cast_nonneg _
   have hJ0Impl : 0 ≤ J := hAevalGtElim.trans realInProof_73
@@ -260,9 +260,9 @@ theorem mvPolynomialInProof_797 {n s k AevalIdentitySubmoduleSystem Q' : ℕ} {J
   have realInProof_51 : ∀ l, varWeight n k τ l ≤ (n + 1) * k ^ 2 := powLePowRightLeTransLe n k τ (fun l => (hC.1 l).2)
   have hdegImpl := powBoundInProof_1380 hk hnk
   have h2 := unfoldOneLePowLe hk
-  have hcoefImpl : ∀ P : MvPolynomial ι ℤ, CharZeroCondition k AevalIdentitySubmoduleSystem J P → ∀ a, (Q' : ℝ) * intLogHeight (P.coeff a) ≤ J := fun P hP a =>
+  have hcoefImpl : ∀ P : MvPolynomial ι ℤ, CharZeroCondition k argumentInProof_169 J P → ∀ a, (Q' : ℝ) * intLogHeight (P.coeff a) ≤ J := fun P hP a =>
     (mul_le_mul_of_nonneg_right (by exact_mod_cast hQ) (valueNonneg_15 _)).trans (hP.2 a)
-  have hhom : ∀ P : MvPolynomial ι ℤ, CharZeroCondition k AevalIdentitySubmoduleSystem J P →
+  have hhom : ∀ P : MvPolynomial ι ℤ, CharZeroCondition k argumentInProof_169 J P →
       (hom (φ := φ) (s := s) (varWeight n k τ) (supportSup (varWeight n k τ) P) P).totalDegree ≤ traceEqMul k ∧
       ∀ m, (Q' : ℝ) * intLogHeight ((hom (φ := φ) (s := s) (varWeight n k τ) (supportSup (varWeight n k τ) P) P).coeff m) ≤ J :=
     fun P hP => ⟨(totalDegreeSupportRename _ _ _ hP.1).trans ((Nat.add_le_add_left (supportSupLeMul _ realInProof_51 _ hP.1) k).trans hdegImpl),
@@ -288,9 +288,9 @@ theorem mvPolynomialInProof_797 {n s k AevalIdentitySubmoduleSystem Q' : ℕ} {J
           (inrInProof j f 2 : ArithmeticCarrier ι φ s) aevalIff_5 (inrInProof j f 3) (inrInProof j f 0) m) hAevalGtElim
         nlinarith
 
-theorem aevalEqZero_179 {n s k AevalIdentitySubmoduleSystem : ℕ} {J : ℝ} {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ}
+theorem aevalEqZero_179 {n s k argumentInProof_169 : ℕ} {J : ℝ} {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ}
     {u : ℕ → φ → MvPolynomial ι ℤ} {g : ℕ → φ → ℕ} {τ : ι → ℝ} {γ : ℕ → ℝ} (q : ℕ) (hq : q.Prime)
-    (hC : ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ) (i : ArithmeticCarrier_3 κ φ s) :
+    (hC : ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ) (i : ArithmeticCarrier_3 κ φ s) :
     aeval (fun l => (y' n k q J z u l : ℚ) / (q : ℚ) ^ e' n k q J τ z u l) (mvPolynomialInProof_53 n k τ ρ u i) = 0 := by
   have hq0Impl : (q : ℚ) ≠ 0 := by exact_mod_cast hq.ne_zero
   set x : ArithmeticCarrier ι φ s → ℚ := fun l => (y' n k q J z u l : ℚ) / (q : ℚ) ^ e' n k q J τ z u l
@@ -321,7 +321,7 @@ theorem evalDifPos {n k q : ℕ} {J : ℝ} {s : ℕ} (z : ι → ℤ) (u : ℕ �
 end Main
 
 theorem leMulOfPosLeftLeSucc : CardMvPolynomialCondition_16 := by
-  intro ι κ φ _ _ _ n s k _ _ _ hn hnk _ AevalIdentitySubmoduleSystem Q' J z ρ u g τ γ q hJImpl hQc hC hq _
+  intro ι κ φ _ _ _ n s k _ _ _ hn hnk _ argumentInProof_169 Q' J z ρ u g τ γ q hJImpl hQc hC hq _
   have hk : 1 ≤ k := by omega
   have hN : Q' ≤ (10 ^ 4 * k ^ 8 * (Q' + 1)) ^ 2 := by
     have h1 : Q' + 1 ≤ 10 ^ 4 * k ^ 8 * (Q' + 1) := Nat.le_mul_of_pos_left _ (by positivity)
@@ -330,4 +330,4 @@ theorem leMulOfPosLeftLeSucc : CardMvPolynomialCondition_16 := by
   exact ⟨fun i => ⟨mvPolynomialInProof_797 hk hnk realInProof_73 (by omega) hC i, aevalEqZero_179 q hq hC i⟩,
     fun j hj f => evalDifPos z u hj f⟩
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

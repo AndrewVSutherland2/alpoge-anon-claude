@@ -124,7 +124,7 @@ theorem normEqLog (S : Finset (Place k)) : ∃ R : ℕ+, (∀ v ∈ S, v.norm ((
 namespace Data
 variable (Δ : Data K D A g)
 
-theorem isClosedImpl (e : ℕ) : IsClosed (Δ.exceptionalDivisor e) := by
+theorem isClosed_exceptionalDivisor (e : ℕ) : IsClosed (Δ.exceptionalDivisor e) := by
   refine (((isClosedSupportIdentity K).union (isClosedSupportIdentity D)).union (isClosedSupportIdentity A)).union
     ((IsClosed.union ?_ (isOpenInProof_22 _).isClosed_compl).union ?_)
   · rw [Set.setOf_exists]
@@ -261,7 +261,7 @@ theorem atlasFactorialBound (atlas : NumberFieldEqnConditionCondition) (factoria
     (all : NumberFieldDimCondition_7 G (fun g j _ => T g j) fun g j d L => T g j * (d * (1 + Real.log d) ^ T g j + L)) :
     VojtaExplicitWith G T := by
   intro k _ _ V K D A hK hD hA
-  refine ⟨equivFinIdentity atlas factorialBound dual rank form hK hA, fun g Δ => ⟨fun e => ⟨Δ.isClosedImpl e, Δ.exceptionalDivisorNeUniv e⟩,
+  refine ⟨equivFinIdentity atlas factorialBound dual rank form hK hA, fun g Δ => ⟨fun e => ⟨Δ.isClosed_exceptionalDivisor e, Δ.exceptionalDivisorNeUniv e⟩,
     fun ε pos hXIdentity_3 logDiscr submoduleSubfield_3 => ⟨Δ.monicIffSum powMemO ε, fun N hN S F _ _ _ P B off => ?_⟩⟩⟩
   have one : (1 : ℝ) ≤ finrank ℚ F := Nat.one_le_cast.2 finrank_pos
   have L : 0 ≤ Real.log |(discr F : ℝ)| := by
@@ -298,7 +298,7 @@ theorem posClosed_2 {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (h : VojtaExplic
 
 open Arithmetic.V.SharpForm
 
-theorem towerAbcStatementLe (b b' j j' : ℕ) (hb : b ≤ b') (hj : j ≤ j') : threeFold b j ≤ threeFold b' j' := by
+theorem threeFold_mono (b b' j j' : ℕ) (hb : b ≤ b') (hj : j ≤ j') : threeFold b j ≤ threeFold b' j' := by
   have argumentInProof_163 (h : ℕ) {x y : ℕ} (le : x ≤ y) : AbcStatement.tower h x ≤ AbcStatement.tower h y := by
     induction h with
     | zero => exact le
@@ -311,7 +311,7 @@ theorem vojtaExplicit : VojtaExplicitWith fiveExponentials threeFold :=
   have atlas := hprimHcoord existsPrimitiveElementOneNeZero constantsToAlgebra rangeFromSpec
     (adjoinRange_2 rangeFromSpec)
   atlasFactorialBound atlas (isAlgebraicIsAlgebraicDef (finiteDimensionalIntermediateField ofFiniteIsAlgebraic valuationSubringValuation_2) atlas
-    basisAdjoinRange.dual hOScheme) basisAdjoinRange.dual smoothExistsIsStandardSmoothOf exteriorPowerAlternatingMapLinear towerAbcStatementLe
+    basisAdjoinRange.dual hOScheme) basisAdjoinRange.dual smoothExistsIsStandardSmoothOf exteriorPowerAlternatingMapLinear threeFold_mono
     adjoinRange.2 addGt_81 logGt_11
 
 theorem vojtaBothDegrees : VojtaBothDegrees := posClosed_2 vojtaExplicit

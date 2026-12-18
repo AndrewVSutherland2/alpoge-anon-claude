@@ -197,11 +197,11 @@ theorem existsSubalgebraEndSub {b a : M.Sub Unit} (h : b ≤ a) :
   have e := EvalApplyInjectiveMapQTheory.algebraMapInProof_29 h (R := K)
   refine ⟨{
       toFun := g
-      map_one' := (hg 1).isomorphicImpl (by simpa using e 1) (ha 1)
-      map_mul' := fun f f' => (hg _).isomorphicImpl ((hg f).mul (hg f') f'.2.1) (ha _)
-      map_zero' := (hg 0).isomorphicImpl (by simpa using e 0) (ha 0)
-      map_add' := fun f f' => (hg _).isomorphicImpl ((hg f).add (hg f') f.2.1 f'.2.1) (ha _)
-      commutes' := fun r => (hg _).isomorphicImpl (e r) (ha _) },
+      map_one' := (hg 1).unique (by simpa using e 1) (ha 1)
+      map_mul' := fun f f' => (hg _).unique ((hg f).mul (hg f') f'.2.1) (ha _)
+      map_zero' := (hg 0).unique (by simpa using e 0) (ha 0)
+      map_add' := fun f f' => (hg _).unique ((hg f).add (hg f') f.2.1 f'.2.1) (ha _)
+      commutes' := fun r => (hg _).unique (e r) (ha _) },
     fun f S hS => (hg f).subMonotoneLEq f.2.1 hS, fun f => (hg f).iffGIdentity f.2.1⟩
 end Matrix2g
 

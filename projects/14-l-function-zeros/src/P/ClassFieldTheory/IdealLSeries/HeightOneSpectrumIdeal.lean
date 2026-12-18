@@ -9,7 +9,7 @@ namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 noncomputable def heightOneSpectrumIdeal (K : Type*) [Field K] [NumberField K] (n : ℕ) : ℝ :=
   ({v : HeightOneSpectrum (𝓞 K) | Ideal.absNorm v.asIdeal = n}.ncard : ℝ)
@@ -143,6 +143,6 @@ theorem iicIdentity_4 (x : ℝ) (hx : 0 ≤ x) :
     rw [hS, Set.Finite.mem_toFinset, Set.mem_ofPred_eq] at hv'
     exact Finset.mem_coe.mpr (Finset.mem_Iic.mpr hv')
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
 end ClassFieldTheory

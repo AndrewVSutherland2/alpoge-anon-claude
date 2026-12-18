@@ -47,14 +47,14 @@ theorem matrixNeZero_12 {R : ℕ} (L : Fin R → Fin n → K) (hL : ∀ r j, IsI
 theorem matrixIdentity_186 (hCB : MatrixMatrixCondition_5) {R : ℕ} (L : Fin R → Fin n → K)
     (hL : ∀ r j, IsIntegral ℤ (L r j)) (s : ℕ) (φ : Fin n → Fin R) (hφ : (onePointZMod_19 L φ).det ≠ 0)
     (i : Fin (n.choose s)) (z : Fin (n.choose s) → K) :
-    arithmeticRoth_3 (matrixInProof_302 L hL s) (finFunctionFinEquiv φ) i z = (matrixInProof_120 s (onePointZMod_19 L φ) *ᵥ z) i := by
+    matrixFormValue (matrixInProof_302 L hL s) (finFunctionFinEquiv φ) i z = (matrixInProof_120 s (onePointZMod_19 L φ) *ᵥ z) i := by
   have hd : (matrixInProof_120 s (onePointZMod_19 L φ)).det ≠ 0 := matrixNeZero_14 hCB s _ hφ
   have hf : (matrixInProof_120 s (onePointZMod_19 L (finFunctionFinEquiv.symm (finFunctionFinEquiv φ)))).det ≠ 0 := by
     rw [Equiv.symm_apply_apply]
     exact hd
-  have h : arithmeticRoth_3 (matrixInProof_302 L hL s) (finFunctionFinEquiv φ) i z =
+  have h : matrixFormValue (matrixInProof_302 L hL s) (finFunctionFinEquiv φ) i z =
       (matrixInProof_120 s (onePointZMod_19 L (finFunctionFinEquiv.symm (finFunctionFinEquiv φ))) *ᵥ z) i := by
-    unfold arithmeticRoth_3 matrixInProof_302
+    unfold matrixFormValue matrixInProof_302
     rw [if_pos hf]
     rfl
   rw [h, Equiv.symm_apply_apply]

@@ -4,7 +4,7 @@ public import P.BombieriLangHeights.ExplicitHeights.Regular
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.ExplicitHeights.LiftLangCondition
+namespace Arithmetic.ExplicitHeights.LiftFormValueInequality
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm
 
 theorem boundedDegree {σ : Type} {g g' : ℕ} {p : MvPolynomial σ ℤ} (h : g ≤ g') (hp : Bounded g p) :
@@ -107,4 +107,4 @@ theorem logNonneg (F : Type) [Field F] [NumberField F] :
   rw [← Int.cast_abs]
   exact_mod_cast Int.one_le_abs (discr_ne_zero F)
 
-end Arithmetic.ExplicitHeights.LiftLangCondition
+end Arithmetic.ExplicitHeights.LiftFormValueInequality

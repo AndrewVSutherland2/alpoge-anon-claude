@@ -14,9 +14,9 @@ namespace Arithmetic.EffectiveFormImpl
 open Parshin FunctionFieldCurves
 
 structure BirationalData : Prop where
-  genSearchProcedure : TopConditionRothConditionCondition_2
-  embedShadow : TopConditionRothConditionCondition_3
-  matrixDimHx : TopConditionRothConditionCondition
+  genSearchProcedure : SearchCompactnessOfEmbedding
+  embedShadow : EmbeddingFactsOfComputability
+  matrixDimHx : NonsolutionCellOfCompactness
   outHgood : GroundAvoidsCentersCondition_2
   hcardCard_2 : ArithmeticCondition_71
   rangeAll : WitnessBoundOfCompactness

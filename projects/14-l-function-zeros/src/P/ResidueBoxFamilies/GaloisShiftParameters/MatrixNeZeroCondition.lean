@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.ExistsOneDivInvAnti
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.CoefficientNormLeTrans
 public import P.BoxTileEstimates.RationalApproximation.DistLeMul

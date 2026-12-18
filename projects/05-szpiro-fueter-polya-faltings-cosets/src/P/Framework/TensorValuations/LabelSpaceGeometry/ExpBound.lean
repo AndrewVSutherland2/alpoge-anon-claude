@@ -1,7 +1,7 @@
 module
 
 public import P.Framework.TensorValuations.DyadicCycleApproximation.OrderDualIntegral
-public import P.Framework.TensorValuations.LabelSpaceGeometry.ValuationIdentity
+public import P.Framework.TensorValuations.LabelSpaceGeometry.RestrictionsSpecializeTo
 
 @[expose] public section
 

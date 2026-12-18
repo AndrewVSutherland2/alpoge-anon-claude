@@ -45,7 +45,7 @@ theorem rEPredGtValuationCondition (T : BallEtaleSizedIteratesData) {E : α → 
         (Computable.snd.comp Computable.snd)) hC)).of_eq fun b => Iff.rfl
 
 omit [Primcodable α] in
-theorem existsValuationCondition_3 (T : BallEtaleSizedIteratesData) (hK : SearchProcedureCondition) (artinLSeries_19 : SearchProcedureCondition_2) (enumInProof : RealRangeCondition) (E : α → List SearchProcedure)
+theorem existsValuationCondition_3 (T : BallEtaleSizedIteratesData) (hK : SearchProcedureCondition) (argumentInProof_171 : SearchProcedureCondition_2) (enumInProof : RealRangeCondition) (E : α → List SearchProcedure)
     (a : α) : ∃ c, ValuationCondition E a c := by
   classical
   obtain ⟨G, -, hG⟩ := (searchProcedureGtSubalgebra T).2
@@ -58,7 +58,7 @@ theorem existsValuationCondition_3 (T : BallEtaleSizedIteratesData) (hK : Search
       apply hNeInProof
       have := hsecImpl (fun i => z (i + 1)) hA' hd' (z 0) oneLeExpExp c hc
       rwa [addEqZ] at this
-    · obtain ⟨A, d, hA, hd, hout⟩ := artinLSeries_19 (E a) x hx
+    · obtain ⟨A, d, hA, hd, hout⟩ := argumentInProof_171 (E a) x hx
       exact ⟨Sum.inr (A, d), fun x' h => hout x' h.1.1 h.1.2 h.2, And.intro hA hd⟩
   let E' : ℕ → List SearchProcedure := fun i =>
     (decode (α := RingExpCharProveClosedDistance ⊕ PostCarrier) i).elim [] fun s => if IsAdmissibleImpl E a s then G (centerInvariant s) else []

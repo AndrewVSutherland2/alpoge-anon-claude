@@ -16,7 +16,7 @@ theorem factorialRange_13 (h : NumberFieldIsGaloisCondition_9) : IntermediateFie
   factorialRange_8 intermediateFieldAlgebraicClosure_4 intermediateFieldInclusion_2
     intermediateFieldInclusion_3 castNeZeroToFinset htowerNumberField h
 
-theorem factorialRange_9 (hT : MatrixSiegelCondition_4) (hA : IntermediateFieldAlgebraicClosure_15)
+theorem factorialRange_9 (hT : ThetaNullHeightBound) (hA : IntermediateFieldAlgebraicClosure_15)
     (h : NumberFieldIsGaloisCondition_9) : IntermediateFieldAlgebraicClosure_12 :=
   dvdMulRightDvdMulLeft hT hA (factorialRange_13 h)
 

@@ -3,7 +3,7 @@ public import P.ResidueBoxFamilies.ProductApproximation.ExpLeLog
 public import P.ResidueBoxFamilies.ProductApproximation.SmallIndices
 public import P.ResidueBoxFamilies.ProductApproximation.OneBound
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardPosIff
-public import P.ResidueBoxFamilies.ProductApproximation.CardBound
+public import P.ResidueBoxFamilies.ProductApproximation.RangeConditionMonoUpper
 public import P.ResidueBoxFamilies.ProductApproximation.MatrixLeMul
 public import P.ResidueBoxProfiles.RampProfileBounds.EnvRLe
 public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
@@ -53,7 +53,7 @@ theorem expLeLog_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
     (10 : ℝ) ^ 5 ≤ 2 ^ h₀ → (2 : ℝ) ^ h₀ ≤ carrierInProof_13 → 100 * (h₀ + 1) * Real.log (h * sc.T) ≤ sc.n →
     K * (2 ^ h₀ * Real.sqrt (sc.n * (δ + δ₁ + Real.sqrt η)) + Real.sqrt (sc.n / 2 ^ h₀)) ≤ 1 →
     K * 2 ^ h₀ * (δ + Real.sqrt η) ≤ 1 →
-    ArtinLSeriesCondition_4 w sc h η sc.n (Λ := Fin N × ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀) (fun α => rangeFilter_12 η (1 / 20) sc.n h₀ α.2)
+    ExistsApproximant w sc h η sc.n (Λ := Fin N × StepLevelIndex Φ (1 / 20) sc.n h₀) (fun α => rangeFilter_12 η (1 / 20) sc.n h₀ α.2)
       (fun s => 6 * sc.n + (G + 1) * s) (K * (MatrixMulApplyCondition + sc.n * matrixE + sc.n)) sc.n
       (Real.sqrt N * Θ ^ 200 * (o + sc.T ^ (-(9 / 10 : ℝ))))
       (K * (2 ^ h₀ * Real.sqrt (sc.n * (δ + δ₁ + Real.sqrt η)) + Real.sqrt (sc.n / 2 ^ h₀)))
@@ -180,11 +180,11 @@ theorem expLeLog_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
     linarith only [extInProof, hPowNonnegIdentity 20 (by norm_num), pow_nonneg hEInProof_12 20]
   have hPowEqPowNonneg_10 : U - Θ ^ 20 ≤ sc.T ^ (1 / 1000 : ℝ) / 2 := by linarith only [hU2Impl, pow_nonneg hEInProof_12 20]
   have hLeTransIdentity_24 : 0 ≤ (stepCount (1 / 20) sc.n + 1) * D +
-      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * artinLSeriesCutOutInWeight_2 (1 / 20) sc.n * (matrixE + 1) :=
+      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * interpDenominator (1 / 20) sc.n * (matrixE + 1) :=
     add_nonneg (mul_nonneg (by positivity) hD0) (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg
       (by linarith only [hcomapImpl]) listHeightLog.le) (by positivity)) (by positivity)) (by linarith only [hValueNonneg_148]))
   have hEInProof_17 : (stepCount (1 / 20) sc.n + 1) * D +
-      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * artinLSeriesCutOutInWeight_2 (1 / 20) sc.n * (matrixE + 1) ≤ h * Θ ^ 40 := by
+      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * interpDenominator (1 / 20) sc.n * (matrixE + 1) ≤ h * Θ ^ 40 := by
     rw [RpowZeroLeSqrtTheory.mulIdentity_472, RpowZeroLeSqrtTheory.mulIdentity_659, hcWImpl]
     exact RpowZeroLeSqrtTheory.inrLeCard hΘ hcomapImpl shortInProof_3 hEInProof_16 (by positivity) hM listHeightLog.le hD0 hDLeMul_2 hValueNonneg_148 heInProof_3
   have hValueNonneg_85 : 0 ≤ Θ ^ 2 * o + 2 * sc.T ^ (-(9 / 10 : ℝ)) :=
@@ -229,10 +229,10 @@ theorem expLeLog_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   have hFinrankIdentity : h * sc.T ^ (1 / 1000 : ℝ) ≤ h * sc.T ^ 2 :=
     mul_le_mul_of_nonneg_left (by linarith only [htT, ht0Impl, hPowEqLeSelfPow_14]) listHeightLog.le
   have hValueEqZero_19 : 2 ^ h₀ * ((stepCount (1 / 20) sc.n + 1) * D +
-      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * artinLSeriesCutOutInWeight_2 (1 / 20) sc.n * (matrixE + 1) + h) ≤
+      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * interpDenominator (1 / 20) sc.n * (matrixE + 1) + h) ≤
       h * sc.T ^ 2 / 10 ^ 10 := by
     have hClosedBallMembership : 0 ≤ 2 ^ h₀ * ((stepCount (1 / 20) sc.n + 1) * D +
-      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * artinLSeriesCutOutInWeight_2 (1 / 20) sc.n * (matrixE + 1) + h) :=
+      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * interpDenominator (1 / 20) sc.n * (matrixE + 1) + h) :=
       mul_nonneg (by positivity) (add_nonneg hLeTransIdentity_24 listHeightLog.le)
     linarith only [hdk, hFinrankIdentity, hClosedBallMembership]
   have hLogLeU : Real.log ((2 ^ e' : ℕ) : ℝ) + 30 * Real.log sc.T ≤ U - Θ ^ 20 - Θ ^ 40 := by
@@ -290,15 +290,15 @@ theorem expLeLog_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
       _ ≤ 2 ^ e' := pow_le_pow_right₀ (by norm_num) hle
   have hLeTransIdentity_12 : (1 : ℝ) ≤ N := le_trans (one_le_pow₀ hEInProof_15) hN1
   have hLogEqDivLeSelf : 1 ≤ N := by exact_mod_cast hLeTransIdentity_12
-  have hLamIdentity_4 : (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ) * (eq * Real.log 2) ≤
+  have hLamIdentity_4 : (Fintype.card (StepLevelIndex Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ) * (eq * Real.log 2) ≤
       sc.T ^ (1 / 10 ^ 5 : ℝ) := by
     have e1 := mul_le_mul_of_nonneg_right hValueNonneg_33 hq0Impl
     have e2 : Θ ^ 110 ≤ Θ ^ 1000 := pow_le_pow_right₀ hEInProof_15 (by norm_num)
     linarith only [e1, hct, e2, hps, Real.rpow_nonneg hT0Impl.le (1 / 10 ^ 5 : ℝ)]
-  have hNt : (N * Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ) * (eq * Real.log 2) ≤
+  have hNt : (N * Fintype.card (StepLevelIndex Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ) * (eq * Real.log 2) ≤
       sc.T ^ (1 / 1000 : ℝ) := by
     rw [mul_assoc]; exact RpowZeroLeSqrtTheory.oneLtValuation coefficientNormInProof (Nat.cast_nonneg _) hN2 (mul_nonneg (by positivity) hq0Impl) hLamIdentity_4
-  have cardInProof_125 : (N * Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ) * (eq * Real.log 2) ≤
+  have cardInProof_125 : (N * Fintype.card (StepLevelIndex Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ) * (eq * Real.log 2) ≤
       sc.T := le_trans hNt (by linarith only [htT, ht0Impl])
   have hNS : (N : ℝ) ≤ sc.T := by
     refine le_trans hN2 ?_
@@ -320,7 +320,7 @@ theorem expLeLog_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   have hPowIdentity_611 : Θ ^ 40 * (Θ ^ 2 * o + 2 * sc.T ^ (-(9 / 10 : ℝ))) + sc.T ^ (-(9 / 10 : ℝ)) + 2 * sc.T⁻¹ ≤ 1 :=
     RpowZeroLeSqrtTheory.powLeOne_12 coefficientNormInProof_3 hΘ hPowEqPowLePowRight_13 hValueNonneg_85 hPowEqCoefficientNorm_2
   have sqrtLog_7 := RestrictRestrictContinuousOnInvTheory_2.submoduleSqrt hByIdentity hRingHomIdentity_10 hSt.hValuePos_2 (hSt.step.arithmeticPos.trans_eq (by norm_num)) hAddEqMulNonneg s₃
-  have frameInProof_5 : (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ) ≤ Θ ^ 4 := by
+  have frameInProof_5 : (Fintype.card (StepLevelIndex Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ) ≤ Θ ^ 4 := by
     have e1 : (Fintype.card (Φ × Fin (sc.n + 1)) : ℝ) * (1200 * sc.n + 1) * 2 ^ h₀ ≤ Θ * (1201 * Θ) * Θ := by
       gcongr; linarith only [hEInProof_16, hEInProof_15]
     have e2 : Θ * (1201 * Θ) * Θ ≤ Θ ^ 4 := by
@@ -334,27 +334,27 @@ theorem expLeLog_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   have hlg := RpowZeroLeSqrtTheory.logIdentity_6 coefficientNormInProof_3 hhT
   have hValueNonneg_53 : 0 ≤ Real.log (h * sc.T ^ 2) := Real.log_nonneg (one_le_mul_of_one_le_of_one_le hRingHomIdentity_10 (one_le_pow₀ coefficientNormInProof))
   have hEInProof_11 : (N : ℝ) * (2 ^ h₀ * ((stepCount (1 / 20) sc.n + 1) * D +
-      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * artinLSeriesCutOutInWeight_2 (1 / 20) sc.n * (matrixE + 1) + h) +
+      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * interpDenominator (1 / 20) sc.n * (matrixE + 1) + h) +
       sc.T ^ 6 * Real.log (h * sc.T ^ 2)) + sc.T ^ 5 * Real.log (h * sc.T ^ 2) ≤ h * sc.T ^ 2 / 10 ^ 10 := by
     have hClosedBallMembership : 0 ≤ 2 ^ h₀ * ((stepCount (1 / 20) sc.n + 1) * D +
-      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * artinLSeriesCutOutInWeight_2 (1 / 20) sc.n * (matrixE + 1) + h) :=
+      C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * interpDenominator (1 / 20) sc.n * (matrixE + 1) + h) :=
       mul_nonneg (by positivity) (add_nonneg hLeTransIdentity_24 listHeightLog.le)
     refine RpowZeroLeSqrtTheory.powBoundInProof_784 coefficientNormInProof (Nat.cast_nonneg _) hNS hClosedBallMembership ?_ hValueNonneg_53 hlg
     have hPowEqLeTrans_30 : sc.T ^ (1 / 1000 : ℝ) ≤ sc.T := by linarith only [htT, ht0Impl]
     calc _ ≤ (2 ^ h₀ * ((stepCount (1 / 20) sc.n + 1) * D +
-          C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * artinLSeriesCutOutInWeight_2 (1 / 20) sc.n * (matrixE + 1) + h) * 10 ^ 150) * sc.T := by
+          C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * interpDenominator (1 / 20) sc.n * (matrixE + 1) + h) * 10 ^ 150) * sc.T := by
           have := mul_le_mul_of_nonneg_left (show (10 : ℝ) ^ 20 ≤ 10 ^ 150 by norm_num) (mul_nonneg hClosedBallMembership hT0Impl.le)
           linarith only [this]
       _ ≤ (h * sc.T ^ (1 / 1000 : ℝ)) * sc.T := mul_le_mul_of_nonneg_right hdk hT0Impl.le
       _ ≤ (h * sc.T) * sc.T := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hPowEqLeTrans_30 listHeightLog.le) hT0Impl.le
       _ = h * sc.T ^ 2 := by ring
   have hOneLeSqrt : 1 ≤ (800 * (2 ^ h₀ * (Real.sqrt (400 * sc.n * (δ + δ₁ + Real.sqrt η)) + η) +
-      Real.sqrt (sc.n / 2 ^ h₀)) + o₁ sc) * Real.sqrt (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1))) +
-      Real.sqrt (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) * (sc.n + 1)) +
+      Real.sqrt (sc.n / 2 ^ h₀)) + o₁ sc) * Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1))) +
+      Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) * (sc.n + 1)) +
       (Θ ^ 40 * (Θ ^ 2 * o + 2 * sc.T ^ (-(9 / 10 : ℝ))) + sc.T ^ (-(9 / 10 : ℝ)) + 2 * sc.T⁻¹) := by
-    have hs1 : 1 ≤ Real.sqrt (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) * (sc.n + 1)) := by
+    have hs1 : 1 ≤ Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) * (sc.n + 1)) := by
       rw [Real.one_le_sqrt]; exact one_le_mul_of_one_le_of_one_le hl1Impl (by linarith only [hn0Impl])
-    have := mul_nonneg hAddEqMulNonneg (Real.sqrt_nonneg (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ))
+    have := mul_nonneg hAddEqMulNonneg (Real.sqrt_nonneg (Fintype.card (StepLevelIndex Φ (1 / 20) sc.n h₀ × Fin (sc.n + 1)) : ℝ))
     linarith only [hs1, this, hAddEqMulNonneg_6]
   have hLogEqBy_203 : Real.log ((2 ^ e' : ℕ) : ℝ) + 40 * Real.log sc.T ≤ U - Θ ^ 20 - Θ ^ 40 - 10 * Real.log sc.T := by
     linarith only [hqz, hPowEqInvAnti_3, hLogEqLogLeLog_5, extInProof, hPowIdentity_42, hPowNonnegIdentity 20 (by norm_num), hPowNonnegIdentity 40 (by norm_num), ht0Impl]
@@ -376,7 +376,7 @@ theorem expLeLog_4 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
       rw [e]; exact hlg
     exact le_of_mul_le_mul_right this hT2Impl
   haveI := cardCardPosIff (r := sc.n) hh1Impl
-  haveI : Nonempty (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) sc.n h₀) := inferInstanceAs (Nonempty (Φ × _))
+  haveI : Nonempty (StepLevelIndex Φ (1 / 20) sc.n h₀) := inferInstanceAs (Nonempty (Φ × _))
   obtain ⟨S', hKaehlerDifferentialIdentity_2⟩ := hSubalgebraIdentity_5 (e := fun s => 6 * sc.n + (G + 1) * s) N
     (E := 10 ^ 12 * (C + 1) * (MatrixMulApplyCondition + sc.n * matrixE + sc.n)) (ρ := sc.n)
     (o' := Real.sqrt N * Θ ^ 200 * (o + sc.T ^ (-(9 / 10 : ℝ))))

@@ -49,14 +49,14 @@ theorem houseMove : CardConditionCondition_15 := by
     ⟨h.1, h.2.trans (((mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (Nat.cast_le.2 card) zero_le_two)
       (Real.exp_pos _).le).trans un.arithmeticOrder).trans hp)⟩
-  have relativeInequalityAt_6 : ∑ β, min (o β) ((o ∘ Equiv.swap α γ) β) < ∑ β, o β :=
+  have argumentInProof_183 : ∑ β, min (o β) ((o ∘ Equiv.swap α γ) β) < ∑ β, o β :=
     Finset.sum_lt_sum (fun β _ => min_le_left _ _)
         ⟨α, Finset.mem_univ α, by simp only [Function.comp, Equiv.swap_apply_left]; omega⟩
   have hScIdentity_2 : valuationLtOne L.S (cardIffValuationIdentity (o ∘ Equiv.swap α γ)) 0 = valuationLtOne L.S (cardIffValuationIdentity o) 0 :=
     (pow_left_inj₀ (Real.sqrt_nonneg _) (Real.sqrt_nonneg _) two_ne_zero).1
         (sq'.trans (sum' ▸ sq.symm))
   obtain ⟨small, hSmallNorm, -⟩ := un.norm (valuationLtOne L.S (cardIffValuationIdentity o) 0) (Real.sqrt_nonneg _)
-    (sq ▸ le_mul_of_one_le_left mvPolynomialInProof (by exact_mod_cast Nat.one_le_of_lt relativeInequalityAt_6))
+    (sq ▸ le_mul_of_one_le_left mvPolynomialInProof (by exact_mod_cast Nat.one_le_of_lt argumentInProof_183))
         (sq ▸ mul_le_mul_of_nonneg_right hSumEqCastLe mvPolynomialInProof)
   have obj : A.FamIsClosedIInterData L.ρ L.top y := ⟨fin, lab, hD.trans (below D c logBound.ht (by linarith))⟩
   have powerSeries := h0.trans hT
@@ -218,7 +218,7 @@ theorem houseMove : CardConditionCondition_15 := by
       -L.S.κ + (L.S.lam : ℝ) ^ 2 / L.U / 10 := by
     have drop := mul_le_mul_of_nonneg_right
         (show ((∑ β, min (o β) ((o ∘ Equiv.swap α γ) β) : ℕ) : ℝ) + 1 ≤ (∑ β, o β : ℕ) by
-      exact_mod_cast relativeInequalityAt_6) mvPolynomialInProof
+      exact_mod_cast argumentInProof_183) mvPolynomialInProof
     rw [← sq] at drop
     generalize valuationLtOne L.S (cardIffValuationIdentity o) 0 = r at drop small hSmallNorm ny prod
     have e1 : 1 ≤ L.U * L.ε := by linarith

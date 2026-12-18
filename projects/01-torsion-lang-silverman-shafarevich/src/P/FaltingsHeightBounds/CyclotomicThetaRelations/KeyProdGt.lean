@@ -250,7 +250,7 @@ private lemma evalEqProd_4 (m : (CharZeroDerivationRankGermData g M ⊕ CharZero
   rw [eval_monomial, one_mul, Finsupp.prod_fintype _ _ fun _ => pow_zero _, Fintype.prod_sigma]
   simp
 
-theorem keyProdGt (g M : ℕ) : MatrixSiegelCondition_107 g M := by
+theorem keyProdGt (g M : ℕ) : MonomialThetaHasSum g M := by
   intro _ m τ z hτ
   have key := prodGt_40
     (fun s : ArithmeticAbelianHeightsCarrier m => cexpInProof M τ (if s.1.isRight then z else 0) (elimInProof_41 s))

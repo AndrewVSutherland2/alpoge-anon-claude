@@ -33,7 +33,7 @@ theorem genMulMembership_2 (lv : F.MemCongruenceSubgroupIff) (eq : AevalIdentity
   refine fun G _ ρ 𝒯 A B F gen hB s hs U N v hn hp hN sh => ⟨fun hSubmoduleEqSubmoduleMatrix ⟨b, hb⟩ ne => ?_, fun T hT h1 => ?_⟩
   · have st := mulMembership_9 (ρ := ρ) gen
     have constantCoeffEqAdd : Stab (Dd b b) (submonoidClosureMonoidHom ρ A) := uMembership_2 _ _ (submonoidClosureInductionLeftMem
-      (by rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, sub_self]; exact zero_mem _) fun j a y hy ih => proveClosedDistanceConstraints_2 lv F (st j) hb hy ih a)
+      (by rw [spanInsertEqOne, mulIdentity_55, mul_one, one_mul, sub_self]; exact zero_mem _) fun j a y hy ih => conj_mem_of_mem_span lv F (st j) hb hy ih a)
     refine (rr _ _ _ (aevalIdentity_36 ρ A) 1 B U _ N v hB (xLePow matrixInProof_122 (by linarith)) (by rintro _ ⟨_ | _, a, h, rfl⟩; exacts [sh a h, hSubmoduleEqSubmoduleMatrix a h])
       (by rintro _ ⟨j, a, h, rfl⟩; exact sh a h) hn hp hN fun y hy => subIdentity_12 _ _ b b y ▸
         add_mem (F.key false false _ (st false) s hs _ hb y hy) (constantCoeffEqAdd y hy)).imp

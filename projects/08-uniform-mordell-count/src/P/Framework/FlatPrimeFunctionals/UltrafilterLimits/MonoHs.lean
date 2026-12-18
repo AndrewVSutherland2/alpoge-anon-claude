@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.SValid
+public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.IsRestriction
 public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.GrothendieckAddGroupAddSubmonoid
 public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.Local
 
@@ -27,11 +27,11 @@ theorem tendstoBound_2 (hs : s.IsAdmissible (IsStepFiltration I E)) : ∃ (x : �
     ∀ q : ColumnFunctional BinaryIndex, MatrixIsAdmissibleCondition I E q → ValuationSubmonoidCondition (quotientOutInProof q) (idealInclusion (isAdmissibleInProof hx β)) (idealInclusion hs) 0 := by
   choose g hg using hs.2
   refine ⟨fun j => s.x (g j), fun j => s.β (g j), fun j => hs.1 _, fun q hq => idealInclusionHs hq _ _ fun t ht => ?_⟩
-  have h : StepSubmoduleSystemCondition (FilteredColumnSystem.identitySystem (fun j => s.x (g j)) fun j => s.β (g j)) s id g :=
+  have h : IsRestriction (FilteredColumnSystem.identitySystem (fun j => s.x (g j)) fun j => s.β (g j)) s id g :=
     ⟨fun j i => (Matrix.one_apply (α := ℤ)).trans (hg i j).symm, fun _ => rfl, fun _ => rfl⟩
   rw [add_zero]
-  exact StepSubmoduleSystemCondition.le hq (isAdmissibleInProof_3 (isAdmissibleInProof (fun j => hs.1 _) _) ht) (isAdmissibleInProof_3 hs ht)
-    (e := (Equiv.refl ρ).sumCongr (.refl _)) (h.mprInProof (StepSubmoduleSystemCondition.reflImpl t))
+  exact IsRestriction.le hq (isAdmissibleInProof_3 (isAdmissibleInProof (fun j => hs.1 _) _) ht) (isAdmissibleInProof_3 hs ht)
+    (e := (Equiv.refl ρ).sumCongr (.refl _)) (h.mprInProof (IsRestriction.reflImpl t))
 
 theorem relBound_11 (hq : MatrixIsAdmissibleCondition I E q) (hs : s.IsAdmissible (IsStepFiltration I E)) (hs' : s'.IsAdmissible (IsStepFiltration I E)) {p : Matrix ρ' ρ ℤ}
     {p' : Matrix ρ ρ' ℤ} {m : Matrix κ κ' ℤ} (h₁ : p * p' = 1) (h₂ : p' * p = 1) (hvImpl : s'.v = p * s.v * m)
@@ -57,7 +57,7 @@ theorem idealInclusionIsAdmissible (hq : MatrixIsAdmissibleCondition I E q) (htr
     {u : Matrix ρ κ' ℤ} (hu : (s.blockUpperTriangular u s').IsAdmissible (IsStepFiltration I E)) :
     ValuationSubmonoidCondition (quotientOutInProof q) (idealInclusion (isAdmissibleInProof_3 hs hs')) (idealInclusion hu) 0 := by
   refine idealInclusionHs hq _ _ fun {ρ₁ κ₁} _ _ _ t ht => ?_
-  have hiso : StepSubmoduleSystemCondition ((s.blockUpperTriangular u s').directSum t) (s.blockUpperTriangular (Matrix.fromCols u 0) (s'.directSum t)) (Equiv.sumAssoc _ _ _)
+  have hiso : IsRestriction ((s.blockUpperTriangular u s').directSum t) (s.blockUpperTriangular (Matrix.fromCols u 0) (s'.directSum t)) (Equiv.sumAssoc _ _ _)
       (Equiv.sumAssoc _ _ _) :=
     ⟨by rintro ((j | j) | j) ((i | i) | i) <;> rfl, by rintro ((i | i) | i) <;> rfl,
       by rintro ((i | i) | i) <;> rfl⟩

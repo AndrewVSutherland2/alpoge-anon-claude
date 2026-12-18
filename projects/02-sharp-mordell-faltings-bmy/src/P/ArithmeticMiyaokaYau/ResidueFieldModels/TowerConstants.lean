@@ -53,7 +53,7 @@ variable {n : ℕ} (B : Fin n → Subalgebra O K) (θ : Fin n → K) (ch : Valua
 def AevalNormCondition (h : Fin n → K) : Prop :=
   ∀ W, HermiteCondition O W → (∀ b ∈ B (ch W), d b / θ (ch W) ∈ W.nonunits) → h (ch W) ∈ W.nonunits
 
-structure UnivRelativeInequalityAtCondition (ν : ℕ) : Prop where
+structure LogChartAtlasWithCount (ν : ℕ) : Prop where
   patch : ∀ i, IsHomogeneousPtsSubringGenData O d (B i) (θ i)
   cover : ∀ W, HermiteCondition O W → (B (ch W) : Set K) ⊆ W
   count : ∀ h : Fin (ν + 1) → Fin n → K, (∀ k i, h k i ∈ B i) →
@@ -98,7 +98,7 @@ def AlgebraicNumbersGenusCondition : Prop := PerfectFieldOrderCondition fun {F K
   ∀ (N : ℕ) (h : Fin N → K), LinearIndependent F h → ∃ c : F, c ≠ 0 ∧ ∀ a : Fin N → F, ∑ j, a j • h j ∈ B →
     ∀ j, c * a j ∈ O
 
-def ModelSubmoduleCondition : Prop := PerfectFieldOrderCondition fun {F K} _ _ _ _ O d => ∀ (n ν : ℕ) (B : Fin n → _) θ ch, UnivRelativeInequalityAtCondition O d B θ ch ν →
+def ModelSubmoduleCondition : Prop := PerfectFieldOrderCondition fun {F K} _ _ _ _ O d => ∀ (n ν : ℕ) (B : Fin n → _) θ ch, LogChartAtlasWithCount O d B θ ch ν →
   ∀ (w N : ℕ) (e : Fin N → K), LinearIndependent F e → (∀ φ, CoeffEvalCondition d w φ ↔ φ ∈ Submodule.span F (.range e)) →
     ∃ G : Fin N → K, BijectiveOfRealCondition O d B θ w G
 
@@ -140,7 +140,7 @@ def GenData : Prop := ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve 
 
 def MatrixLinearIndependentCondition : Prop := ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F) (O : ValuationSubring F) (ν : ℕ)
   (d : Derivation F C.field C.field), O ≠ ⊤ → d ≠ 0 → SchemeIsIntegralCondition_2 C O ν →
-    ∃ (n : ℕ) (B : Fin n → _) (θ : _) (ch : _), UnivRelativeInequalityAtCondition O d B θ ch ν
+    ∃ (n : ℕ) (B : Fin n → _) (θ : _) (ch : _), LogChartAtlasWithCount O d B θ ch ν
 
 def NumberFieldSmoothCurveCondition_5 : Prop := ∀ (F : Type) [Field F] [NumberField F] (C : SmoothCurve F) (O : ValuationSubring F), O ≠ ⊤ →
   C.GrpOverCondition O → SchemeIsIntegralCondition_2 C O 0
@@ -176,7 +176,7 @@ def ValuationSubringAbsoluteValue : Prop := FrameDerivationCondition_4 fun {F K�
 
 def FinitePlaceValuationSubringCondition : Prop := FrameDerivationCondition_4 fun {F K₀ K} _ _ _ _ _ _ _ _ X d => ∀ (n' : ℕ) (C : ComputableIrreducibleCondition F K n') (l : FinitePlace F)
   (O : ValuationSubring F) (n ν : ℕ) (B : Fin n → _) θ ch, 2 ≤ genusImpl AlgebraicClosureCarrier K → (∀ a, a ∈ O ↔ l a ≤ 1) →
-  (∀ y, C.RationalPointInProof F y ↔ y ∈ Set.range (algebraMap K₀ K)) → UnivRelativeInequalityAtCondition O d B θ ch ν → DimSubmoduleCondition C X (genusImpl AlgebraicClosureCarrier K) l ν
+  (∀ y, C.RationalPointInProof F y ↔ y ∈ Set.range (algebraMap K₀ K)) → LogChartAtlasWithCount O d B θ ch ν → DimSubmoduleCondition C X (genusImpl AlgebraicClosureCarrier K) l ν
 
 def PolynomialAlgebraMapCondition_3 : Prop := FrameDerivationCondition_4 fun {F K₀ K} _ _ _ _ _ _ _ _ X _ => ∀ (σ : AlgebraicClosureCarrier →+* ℂ) (m i : ℕ) (φ t : K₀)
   (q p : Polynomial AlgebraicClosureCarrier), 2 ≤ m → 0 < i → algebraMap K₀ K t = X.x → Polynomial.aeval (AdjoinSimple.gen AlgebraicClosureCarrier X.x) p =

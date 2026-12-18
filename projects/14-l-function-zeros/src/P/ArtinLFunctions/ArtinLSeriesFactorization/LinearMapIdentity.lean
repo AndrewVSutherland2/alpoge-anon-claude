@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField IsDedekindDomain
 open scoped Pointwise
@@ -217,4 +217,4 @@ theorem linearMapIdentity_21 [IsGalois K L] {V : Type} [AddCommGroup V] [Module 
   rw [hSumIdentity_43]
   exact univIdentity_85 ρ v Q σ hσ A hA j
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

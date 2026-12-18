@@ -164,7 +164,7 @@ theorem integralBound : MvPolynomialAlgebraicNumbers ∧ C2Impl ∧ fEqFinrank �
   have ex := (subgroupZModModel_2 o)
   have fn := (PureShimuraProof.yUCondition o)
   have := R.aevalEqPolynomial; have := R.mvPolynomialEval_4; have := R.algebraizeAlgebraMap; have := R.tendstoGtCompletion; have := R.aevalIdentity_5; have := R.push; have := R.linearIndependentIdentity; have := R.residueEqZero_2
-  have := R.evalEqFderiv; have := R.submoduleSystem_5; have := R.powEqSub_2; have := R.lieInProof_23 ex; have := ProjectiveVarietiesCondition_5.mulEqSubring; have := ElemIsNoetherianIffOfBijectiveTheory.etaleLamSingleMembership; have := ExistsLtFinrankOfInfiniteTheory.etaleLamMvPolynomial; have := ExistsIsStandardEtaleIsEtaleAtTheory.instMaxInProof
+  have := R.evalEqFderiv; have := R.horizontal_lift_and_rigidity; have := R.powEqSub_2; have := R.lieInProof_23 ex; have := ProjectiveVarietiesCondition_5.mulEqSubring; have := ElemIsNoetherianIffOfBijectiveTheory.etaleLamSingleMembership; have := ExistsLtFinrankOfInfiniteTheory.etaleLamMvPolynomial; have := ExistsIsStandardEtaleIsEtaleAtTheory.instMaxInProof
   have := IntegralLieConnections.P.mulEqPosDef; have := IntegralLieConnections.P.nonsingInvMulCancelRightIsUnitIff; have := IntegralLieConnections.P.int; have := hkbImpl; have finsuppAntidiagIffDegree := matrixEqExp fn; have := mvPolynomialEqAeval
   have : SubringSubCondition := subMembership (valuationBound_5 ‹_› ‹_›) ‹_› ‹_›
   have : IsOfFinAddOrderLinearIndependent := by apply NumberFieldValuationCondition_3.idealMemAdjoin; assumption

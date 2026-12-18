@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.OrderReduction.OrderReductionHypotheses
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueBoxFamilies.OrderReduction.SqrtBound
 
 @[expose] public section

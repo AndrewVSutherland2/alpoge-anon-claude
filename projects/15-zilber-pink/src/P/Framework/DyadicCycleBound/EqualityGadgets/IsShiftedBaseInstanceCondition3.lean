@@ -83,7 +83,7 @@ lemma cardLePow_51 : card (submoduleInProof_6 l) ≤ 2 ^ 2 ^ l := by
   simp
 end
 
-abbrev isShiftedBaseInstanceMono {𝓜 : IntermediateFieldBaseSubmoduleSum l} {V : Val} (h : IsShiftedBaseInstanceSubmodule 𝓜 V) (D finsuppAntidiagIffDegree : ℕ) : ZeroRelativeInequalityAtSubmodule_2 where
+abbrev isShiftedBaseInstanceMono {𝓜 : IntermediateFieldBaseSubmoduleSum l} {V : Val} (h : IsShiftedBaseInstanceSubmodule 𝓜 V) (D finsuppAntidiagIffDegree : ℕ) : LeveledTensorClass where
   W := submoduleInProof_6 l
   Mem := IsShiftedBaseInstanceCondition_3 𝓜 D finsuppAntidiagIffDegree
   supportEqAlgebraMap := IsShiftedBaseInstanceCondition_3.supportEqAlgebraMap
@@ -141,7 +141,7 @@ theorem existsCardIntermediateField {H G : Type} [Fintype H] [Fintype G] [AddCom
       (∀ k, card (𝓜.NumberFieldFinrankCondition_4 k) ≤ vanishingIdealMvPolynomial.a + (16 + (2 * β + 2 * card G * (ld + 1 + 2 * β * card H)))) ∧
       (∀ k, @submoduleBinaryPolynomial V _ _ s (𝓜.base k)) ∧
       ∀ D' ≥ D, ∀ j, i₀ ≤ j → j < i₀ + m →
-        submoduleZModIdentity (isShiftedBaseInstanceMono h D' (2 * s)) p j ∧ RelativeInequalityAtEquivCondition (isShiftedBaseInstanceMono h D' (2 * s)) p j fl β ld := by
+        submoduleZModIdentity (isShiftedBaseInstanceMono h D' (2 * s)) p j ∧ HasShiftGadgets (isShiftedBaseInstanceMono h D' (2 * s)) p j fl β ld := by
   letI := V
   choose hX hR using fun j : Fin m => hg (i₀ + j) (by omega) (by omega)
   choose A hA1 hA2 using hX

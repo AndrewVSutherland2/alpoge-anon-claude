@@ -37,7 +37,7 @@ def CondSuccCondition (w : PairMemDomUpperData L) (ω : TotalDegreeRegularCondit
 def PrimePowersLe (ω : TotalDegreeRegularCondition) (S : ℝ) (n q : ℕ) : Prop := ∀ P ∈ ω.S, ((P : ℕ) : ℝ) ^ n * S ^ 80 ≤ q
 
 def AddMonoidAlgebraCondition (ω : TotalDegreeRegularCondition) (n k : ℕ) {N : ℕ} (f : Fin N → ℤ → ℕ) (β₀ h η : ℝ) : Prop :=
-  0 < h ∧ 0 < η ∧ 1 ≤ n ∧ k ≤ n ∧ (∀ t, ArtinLSeriesCondition_3 β₀ η k (f t)) ∧ β₀ ≤ 1 / 100 ∧ 1 ≤ h ∧
+  0 < h ∧ 0 < η ∧ 1 ≤ n ∧ k ≤ n ∧ (∀ t, BoundedWindowProfile β₀ η k (f t)) ∧ β₀ ≤ 1 / 100 ∧ 1 ≤ h ∧
     ∀ P ∈ ω.S, 2 * h ≤ ((P : ℕ) : ℝ)
 
 end ArtinLSeries.GaloisConjugateShifts

@@ -88,7 +88,7 @@ private theorem famEqComap (θ : ℝ≥0) (F : ∀ α, FamImpl w (ZMod (q α)))
       ((hC α).smul 2 _ (hx α))) fun α => (hC α).smul 2 _ (hu α)).2]
   rfl
 
-theorem famProductSubmodules_3 (θ : ℝ≥0) {F G : ∀ α, FamImpl w (ZMod (q α))} {e : σ → ℝ} (he : ∀ α, 0 ≤ e α)
+theorem closeness_famZMod_pi (θ : ℝ≥0) {F G : ∀ α, FamImpl w (ZMod (q α))} {e : σ → ℝ} (he : ∀ α, 0 ≤ e α)
     (h : ∀ α (Z : MixedSampleSpace → ZMod (q α)) (X' : MixedSampleSpace → ZMod (q' α)), IsUniformLocal (fun o => (Z o, X' o)) →
       dist (projFixedByStabilizer Z (aevalEqRange w.A.toGaussianGeometry 2
         ((F α).Y (fun o => Z o + ((X' o).val : ZMod (q α))) ⊞₂ θ • entropyFiltration w.A.toGaussianGeometry X' ⊞₂

@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.NullSpaceVanishing.LeTransLtOfLtOfLe2
 import P.AbcPolynomialMethod.TowerConstants.CardCondition4
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition2
+import P.AbcPolynomialMethod.TowerConstants.CriterionBudgetAndTowerSteps
 
 namespace Arithmetic.ConstantTuple.SizedImpl
 

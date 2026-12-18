@@ -77,9 +77,9 @@ def SubReadSurjReadData : Prop := ∀ (G : Set (ℕ × F)) (μ : ℝ) (κ π : K
 def IntermediateFieldValMaskMaskData : Prop := IndepCondition D a la ∧ Spec K (a 1) ∧ SubReadSurjReadData D a la
 
 variable (K)
-def StepSubmoduleSystemCondition (v : K) : Prop :=
+def HasCommonLeadingTerm (v : K) : Prop :=
   LtImpl K (a 1) (siImpl a - ι v * (1 + a 1)) ‖v‖ ∧ LtImpl K (a 1) (indepConditionFlow a - ι v * (1 + a 1)) ‖v‖
-def FilterCondition : Prop := ∃ v : K, ‖v‖ = 1 ∧ ‖v - 1‖ = 1 ∧ StepSubmoduleSystemCondition K a v
+def FilterCondition : Prop := ∃ v : K, ‖v‖ = 1 ∧ ‖v - 1‖ = 1 ∧ HasCommonLeadingTerm K a v
 def NormedAddCommGroupInnerProduct : Prop := LtImpl K (a 1) (siImpl a) 1 ∧ LtImpl K (a 1) (indepConditionFlow a) 1
 def AtTopHQCondition : Prop := ∃ (u : Valuation F Γ) (c : K), PlaceImpl K u ∧ u (a 0) < 1 ∧ u (a 1 - ι c) < 1 ∧ mvPolynomialInProof_3 (1 / 4) ≤ ‖c‖ ∧ ‖c‖ ≤ 1
 def DisjointSubgroupEquivCondition : Prop := Le K (a 1) (siImpl a) (mvPolynomialInProof_3 (1 / 4)) ∧ Le K (a 1) (indepConditionFlow a) (mvPolynomialInProof_3 (1 / 4))
@@ -90,7 +90,7 @@ def arithmeticAbelianHeights_3 (t x y z : F) (r : ℝ) : Prop := ∃ k c : K, �
   Le K t (x ^ 2 + ι k * y ^ 2 - ι c * z) r
 def CondSuccCondition (r : ℝ) : Prop := arithmeticAbelianHeights_3 K (a 1) (a 0) (a 1) (a 2) r ∧ arithmeticAbelianHeights_3 K (a 1) (a 2) 1 (a 0 * a 1) r
 variable {K}
-def PrimeAlgebraicNumbersPadicAlgClMul : Prop := (∃ v : K, ‖v ^ 8 - 2‖ < 1 / 2 ∧ StepSubmoduleSystemCondition K a v) ∧ (∃ s, LtImpl K (a 1) (s ^ 2 - a 1) 1) ∧
+def PrimeAlgebraicNumbersPadicAlgClMul : Prop := (∃ v : K, ‖v ^ 8 - 2‖ < 1 / 2 ∧ HasCommonLeadingTerm K a v) ∧ (∃ s, LtImpl K (a 1) (s ^ 2 - a 1) 1) ∧
   (∃ k k' : K, Le K (a 1) (a 2 ^ 8 - ι k * a 1 ^ 8 - ι k') (mvPolynomialInProof_3 (7 / 4))) ∧
   ∃ k : K, Le K (a 1) (natDegreeEqEval D a la 0 2 - ι k * a 0 * a 2) (mvPolynomialInProof_3 (3 / 2))
 

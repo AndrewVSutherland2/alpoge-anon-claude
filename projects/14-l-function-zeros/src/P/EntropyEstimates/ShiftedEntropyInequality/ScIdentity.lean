@@ -43,8 +43,8 @@ theorem rpowNonnegLe (v : SpecAlgebraicClosureCarrier) : (padicIntDistinct v : �
   | some a => simp [padicIntDistinct]; norm_num
 
 theorem finCasesEq_28 (i : Fin 3) :
-    artinLSeriesFilter_2 i = some (-1) ∨ artinLSeriesFilter_2 i = some (-2) ∨ artinLSeriesFilter_2 i = none := by
-  fin_cases i <;> simp [artinLSeriesFilter_2]
+    threePoints i = some (-1) ∨ threePoints i = some (-2) ∨ threePoints i = none := by
+  fin_cases i <;> simp [threePoints]
 
 theorem logLeCard_5 {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (hinj : Function.Injective (matrixInProof_47 𝓔 N))
     {qInProof Θ : ℝ} (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof) (differentiableOnEqExp : Real.log qInProof ≤ Θ ^ 2) (hΘ : 4 ≤ Θ)
@@ -83,7 +83,7 @@ theorem logLeCard_5 {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ
     _ ≤ Θ * (Θ + 1) * (2 + Θ ^ 2) := mul_le_mul realInProof_62 hLogIdentity_5 hpos (by positivity)
     _ ≤ (2 * Θ ^ 2) ^ 2 := hbig
 
-theorem artinLSeriesLog {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m → ℤ))
+theorem radius_famInProof_le {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m → ℤ))
     (hinj : Function.Injective (matrixInProof_47 𝓔 N)) {qInProof Θ : ℝ} (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof)
     (differentiableOnEqExp : Real.log qInProof ≤ Θ ^ 2) (hΘ : 4 ≤ Θ) (hκ : (κ : ℝ) ≤ Θ) (hm : (m : ℝ) ≤ Θ) (v : SpecAlgebraicClosureCarrier)
     (X : MixedSampleSpace → CoeffEvalCondition 𝓔 N) (hX : IsUniformLocal X) :
@@ -181,29 +181,29 @@ theorem scIdentity_4 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
     · nlinarith [pow_nonneg (show (0 : ℝ) ≤ g.β * sc.T by linarith) c0,
         (Nat.cast_nonneg (Q' (Fin.last m)) : (0 : ℝ) ≤ (Q' (Fin.last m) : ℝ))]
   have hLe : ∀ i : Fin 3, Le (zMod_19 (𝓔 := 𝓔) (N := N) (Q := Q') 1)
-      (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) K (artinLSeriesFilter_2 i)))
-      (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N))) (4 * ResidueFamilyEstimates.oneInProof sc 5) := by
+      (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) K (threePoints i)))
+      (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N))) (4 * ResidueFamilyEstimates.oneInProof sc 5) := by
     intro i
     have h := h0 w sc' g (hEImpl.mono (by omega)) 𝓔 qInProof matrixInProof_955 realInProof_62 Q' hScEqBy_19 hLogNonneg 1 hb sc'.n
-      (iocExp g i₀ kl hMap) K (artinLSeriesFilter_2 i) (RLeScTheory_2.finCasesEq_28 i)
+      (iocExp g i₀ kl hMap) K (threePoints i) (RLeScTheory_2.finCasesEq_28 i)
     rw [hErrBound] at h
     exact Le.lamInProof_2 (FamilyOperations.actSmul h _)
       (mul_le_mul_of_nonneg_right (RLeScTheory_2.rpowNonnegLe _) (valueNonneg_13 sc 5))
-  have hξ : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) K (artinLSeriesFilter_2 i))) (R' / ϖ)
+  have hξ : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) K (threePoints i))) (R' / ϖ)
       (ResidueFamilyEstimates.oneInProof sc 2) := by
     intro i
     have h := hh w sc' g (hEImpl.mono (by omega)) Θ hΘ
       (by rw [hT]; exact le_trans (pow_le_pow_right₀ hOneStrictBound_2 (by omega)) hS.hPowBound_7)
-      κ m hS.hOneLeM hm hκ ϖ R' (by rw [hT]; linarith) (by rw [hG]; exact hPowEqLeCeil) Q' _ K (artinLSeriesFilter_2 i)
+      κ m hS.hOneLeM hm hκ ϖ R' (by rw [hT]; linarith) (by rw [hG]; exact hPowEqLeCeil) Q' _ K (threePoints i)
     rwa [hErrBound] at h
-  have hy : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N)))
+  have hy : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N)))
       (R / ϖ) (ResidueFamilyEstimates.oneInProof sc 2) := by
     intro i
-    have h := ArtinLSeries.BelowInProof.coeffConditionFam_3 (w := w) (by omega) hS hinj matrixInProof_955 hLogLePow_15 hR1 hValueNeZero_16 hT (artinLSeriesFilter_2 i)
+    have h := ArtinLSeries.BelowInProof.coeffConditionFam_3 (w := w) (by omega) hS hinj matrixInProof_955 hLogLePow_15 hR1 hValueNeZero_16 hT (threePoints i)
     rwa [hErrBound] at h
   have hPolynomialMembership := FamilyOperations.actInProof_7 injectiveInProof_2 ArtinLSeries.FloorNonnegCardIccTheory_2.finCasesMap (by norm_num) hNNRealIdentity_2
-    (ξ := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) K (artinLSeriesFilter_2 i)))
-    (y := fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N))) hLe hξ hy
+    (ξ := fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) K (threePoints i)))
+    (y := fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N))) hLe hξ hy
   have hfin := FamilyOperations.actUnivCard (FamilyOperations.actSmul hPolynomialMembership 3) (5 * m)
   have hδ : ((3 : ℝ≥0) : ℝ) * (4 * ResidueFamilyEstimates.oneInProof sc 5 + 20 * ResidueFamilyEstimates.oneInProof sc 2 + 100 / (ϖ : ℝ)) ≤
       Θ ^ 8 * ResidueFamilyEstimates.oneInProof sc 5 := by
@@ -233,7 +233,7 @@ theorem scIdentity_4 (hH : NeZeroMeasurableConditionCondition) : ∃ C c : ℕ, 
   have hnuImpl : FamilyOperations.submoduleInProof_46 (mulNotMemNonunits (w := w) 𝓔 N ϖ R) ≤ Θ ^ 8 := by
     refine (RLeScTheory_2.submoduleLeAdd_11 hOneStrictBound_5 R (5 * m) (fun v => famInProof (w := w) m v (matrixInProof_47 𝓔 N))
       (F := 2 * Θ ^ 3) (by positivity)
-      (fun v X hX => RLeScTheory_2.artinLSeriesLog 𝓔 hinj matrixInProof_955 hLogLePow_15 (by linarith) hκ hm v X hX)).trans ?_
+      (fun v X hX => RLeScTheory_2.radius_famInProof_le 𝓔 hinj matrixInProof_955 hLogLePow_15 (by linarith) hκ hm v X hX)).trans ?_
     rw [hPowLeT_4]; norm_num at hk; linarith
   exact ⟨hZModEqFam, hLtOfLtOfLeIdentity_8, hnuImpl⟩
 

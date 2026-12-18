@@ -111,7 +111,7 @@ theorem finrankIdentitySubIdentity : SubmoduleConditionCondition_48 := fun cp ex
         rintro z (w | rfl | rfl)
         exacts [⟨.C ⟨z, Subring.subset_closure (.inl w)⟩, Polynomial.eval₂_C _ _⟩, ⟨.C ⟨_, Subring.subset_closure (.inr (.inl rfl))⟩,
           Polynomial.eval₂_C _ _⟩, ⟨.X, Polynomial.eval₂_X _ _⟩])
-        (subEqSubmoduleSystem finrankIdentity_2 fr h2 a h j (isPrimitiveRootMvPolynomial j).pow_eq_one ((n1 x).1 l) (by simpa only [coe_empty, Set.union_empty, Subfield.closure_eq] using v))
+        (mem_closure_of_mem_fieldClosure finrankIdentity_2 fr h2 a h j (isPrimitiveRootMvPolynomial j).pow_eq_one ((n1 x).1 l) (by simpa only [coe_empty, Set.union_empty, Subfield.closure_eq] using v))
       have c0 : ∀ (c : subringInProof_71 e (t j) 1) (g : subgroupInProof_8 u e t), g.1 c = c := fun c g =>
         (Subring.closure_le (t := g.1.toRingHom.eqLocus (RingHom.id ℂ))).2 (by
           rintro _ (⟨f, rfl⟩ | rfl | rfl)

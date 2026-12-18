@@ -92,7 +92,7 @@ def Top (r : ZMod n → L) (M : ℝ) (a : ZMod n) (s : ℝ) : Prop :=
 structure CondSuccCondition (r : ZMod n → L) (M : ℝ) : Prop where
   sum : ∑ a, r a = 0
   small : MatrixDerivationCondition v Z.x r M
-  relativeInequalityAt_6 : ∃ κ, 0 ≤ κ ∧ κ < M ∧ MatrixDerivationCondition v Z.B (Z.zMod_187 r) κ
+  small_sub_push : ∃ κ, 0 ≤ κ ∧ κ < M ∧ MatrixDerivationCondition v Z.B (Z.zMod_187 r) κ
 structure MvPolynomialReflMoveIntegerCases (idealMembership : ZMod n → ℝ) : Prop where
   val : ∀ a, ∃ s : L, s ≠ 0 ∧ v s = idealMembership a
   step : ∀ a, Z.rangeConditionImage v (Z.x a) (idealMembership a) = idealMembership (a + 1)

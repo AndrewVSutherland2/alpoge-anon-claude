@@ -32,7 +32,7 @@ theorem subInProof_142 : SubalgebraEndTopIntIdemData a b (⊥ : M.Sub ι) := fun
 theorem SubalgebraEndTopIntIdemData.submoduleEqTop {S T : M.Sub ι} (hS : SubalgebraEndTopIntIdemData a b S) (hT : SubalgebraEndTopIntIdemData a b T) : SubalgebraEndTopIntIdemData a b (S ⊔ T) :=
   fun e he => by rw [lSupEq]; exact sup_le_sup (hS e he) (hT e he)
 
-theorem scalarColumnImage_2 (v : ι → K) {U : M.Sub Unit} (hU : L2Filtration.PairingsCancelAt a b U) : SubalgebraEndTopIntIdemData a b (U.columnImage v) :=
+theorem columnImage_invariant (v : ι → K) {U : M.Sub Unit} (hU : L2Filtration.PairingsCancelAt a b U) : SubalgebraEndTopIntIdemData a b (U.columnImage v) :=
   fun e he => by rw [SubmoduleSystem.Sub.columnImage, Sub.subtypeSubmoduleEq]; exact monoIdentity _ (he.2 U hU)
 
 theorem topEqStep_3 (h : L2Filtration.IsOpposite a b) (t : ℝ) :
@@ -181,7 +181,7 @@ theorem columnImageIdentity_12 {κ : Type} [Fintype κ] (v : κ → ι → K) {U
     | empty => exact ⟨subInProof_142, d.subEqBot_9⟩
     | insert j s hj ih =>
       rw [Finset.sup_insert, Finset.sup_insert]
-      exact ⟨(scalarColumnImage_2 _ (hU j)).submoduleEqTop ih.1, by rw [sup _ _ (scalarColumnImage_2 _ (hU j)) ih.1, ih.2, columnImageIdentity_11]⟩
+      exact ⟨(columnImage_invariant _ (hU j)).submoduleEqTop ih.1, by rw [sup _ _ (columnImage_invariant _ (hU j)) ih.1, ih.2, columnImageIdentity_11]⟩
   simpa only [← Finset.sup_univ_eq_iSup] using key Finset.univ
 
 end Sum

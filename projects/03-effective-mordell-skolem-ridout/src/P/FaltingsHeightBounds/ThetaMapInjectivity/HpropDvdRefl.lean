@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition5
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ExistsCongruentThetaNullNeZeroTwo
 
 @[expose] public section
 
@@ -62,7 +62,7 @@ private lemma addGt_37 (R : Matrix (Fin g) (Fin g) ℂ) (b : Fin g → ℂ) :
     Differentiable ℂ fun z : Fin g → ℂ => R *ᵥ z + b :=
   (LinearMap.toContinuousLinearMap (Matrix.mulVecLin R)).differentiable.add_const b
 
-private lemma addIdentity_786 (hI : MatrixSiegelCondition_9) {τ : Matrix (Fin g) (Fin g) ℂ}
+private lemma addIdentity_786 (hI : ThetaFiberIsLatticeCosetTwo) {τ : Matrix (Fin g) (Fin g) ℂ}
     {z z' : Fin g → ℂ} (hτ : SiegelImpl τ) (h : ExpCondition_8 2 τ τ z z') :
     ∃ p q : Fin g → ℤ, z' = z + ((2 : ℕ) : ℂ) • toAffinePoint_3 τ p q := by
   obtain ⟨p, q, hpq⟩ := hI g τ z z' hτ h

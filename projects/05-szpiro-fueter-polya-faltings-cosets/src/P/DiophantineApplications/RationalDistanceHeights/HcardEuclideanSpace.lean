@@ -7,7 +7,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open Complex HeightOneSpectrumIsDedekindDomainTheory
+open Complex RationalDistanceHeights
 
 private def euclideanSpace_6 : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ := orthonormalBasisOneI.repr.symm
 

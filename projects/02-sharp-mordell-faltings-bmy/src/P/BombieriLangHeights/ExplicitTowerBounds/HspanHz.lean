@@ -7,7 +7,7 @@ public import P.BombieriLangHeights.DivisorialModels.HspanHz
 
 noncomputable section
 namespace Arithmetic.TowerFactorials
-open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftLangCondition
+open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace DerivationConditionCondition
 

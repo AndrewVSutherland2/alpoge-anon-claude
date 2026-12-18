@@ -16,11 +16,11 @@ theorem posSearchHeights : SearchHeightsCondition_2 := by
   obtain ⟨M, rfl⟩ : ∃ M, N = M + 1 := ⟨N - 1, by have := b.pos; omega⟩
   obtain ⟨n, s, hs⟩ := SearchHeights.HyperbolicCondition.existsHasTrdegIntermediateField k y
   have hV : HasTrdeg k (SearchHeights.HyperbolicCondition.dimKer k hb).functionFieldInProof n :=
-    ⟨_, (SearchHeights.HyperbolicCondition.isomorphicImpl_2 hb).symm.isTranscendenceBasis hs⟩
+    ⟨_, (SearchHeights.HyperbolicCondition.functionFieldEquivAdjoin hb).symm.isTranscendenceBasis hs⟩
   have hG : 0 < n → HasTrdegPluriFormCondition k (SearchHeights.HyperbolicCondition.dimKer k hb).functionFieldInProof n :=
     fun hn0Impl => hHyp k (SearchHeights.HyperbolicCondition.dimKer k hb) n hn0Impl hV
       (noEntireCurve (fun x hx => hy x hx.1 fun _ f hf hfy =>
         hx.2 f (SearchHeights.HyperbolicCondition.fMemRingHom k y hf hfy)) hS)
-  exact logHeightInProof_12.2 _ _ (SearchHeights.HyperbolicCondition.isomorphicImpl_2 hb).toRingEquiv (logHeightInProof_12.1 k _ n hV hG)
+  exact logHeightInProof_12.2 _ _ (SearchHeights.HyperbolicCondition.functionFieldEquivAdjoin hb).toRingEquiv (logHeightInProof_12.1 k _ n hV hG)
 
 end Arithmetic.ProjectiveHeights

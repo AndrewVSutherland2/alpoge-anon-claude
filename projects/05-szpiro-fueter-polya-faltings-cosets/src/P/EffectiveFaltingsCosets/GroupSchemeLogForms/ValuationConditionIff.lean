@@ -38,7 +38,7 @@ theorem opensEqTop_2 : ⨆ j : {j // T.CommGroupTopologicalSpaceOpenData j}, ope
   obtain ⟨L, _, _, f, hK, hmem⟩ := specMapIffTop_2 (G := G) x
   have hP := toMulInProof (ψ := ψ) f hK
   obtain ⟨j, y, hy⟩ := T.cover (algHomLiftEquiv (ψ := ψ) f hK)
-  have h := (toMulIffRelativeInequalityAt hψ _ j).2 ⟨y, hy⟩
+  have h := (top_le_preimage_iff_hasChartCoords hψ _ j).2 ⟨y, hy⟩
   rw [hP] at h
   exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨j, T.rangeInProof hy⟩, (hmem _).2 h⟩
 
@@ -64,8 +64,8 @@ theorem valueIdentity_52 {i : Fin (r + 1)} (hi : T.CommGroupTopologicalSpaceOpen
   letI : Algebra K R := (Spec.preimage (P ≫ G.X.hom)).hom.toAlgebra
   have hK : P ≫ G.X.hom = specMap (algebraMap K R) := (Spec.map_preimage _).symm
   have hP := toMulInProof (ψ := ψ) P hK
-  have hFromSpecResidueField := relativeInequalityAtGtValue hψ hj (algHomLiftEquiv (ψ := ψ) P hK) (by rw [hP]; exact hTopLeOpens)
-  have hFromSpecResidueField_2 := relativeInequalityAtGtValue hψ hi (algHomLiftEquiv (ψ := ψ) P hK) (by rw [hP]; exact h_i)
+  have hFromSpecResidueField := hasChartCoords_value hψ hj (algHomLiftEquiv (ψ := ψ) P hK) (by rw [hP]; exact hTopLeOpens)
+  have hFromSpecResidueField_2 := hasChartCoords_value hψ hi (algHomLiftEquiv (ψ := ψ) P hK) (by rw [hP]; exact h_i)
   rw [hP] at hFromSpecResidueField hFromSpecResidueField_2
   exact congrFun (T.hXIdentity hFromSpecResidueField hFromSpecResidueField_2) l
 
@@ -89,16 +89,16 @@ theorem etaleCoordinatesIff (P : T.Pt Algebraic) (y : Fin (r + 1) → Algebraic)
   constructor
   · rintro ⟨j, hy, hat⟩
     have hj := T.rangeInProof hat
-    have h := (toMulIffRelativeInequalityAt hψ P j).2 ⟨_, hat⟩
+    have h := (top_le_preimage_iff_hasChartCoords hψ P j).2 ⟨_, hat⟩
     refine ⟨⟨j, hj⟩, h, hy, fun i => ?_⟩
-    have e := congrFun (T.hXIdentity hat (relativeInequalityAtGtValue hψ hj P h)) i
+    have e := congrFun (T.hXIdentity hat (hasChartCoords_value hψ hj P h)) i
     simp only [Pi.smul_apply, smul_eq_mul] at e
     rw [inv_mul_cancel₀ hy, _root_.one_mul] at e
     change y i = y j * value _ _ (matrixIdentity_3 hψ hj i)
     rw [← e, ← _root_.mul_assoc, mul_inv_cancel₀ hy, _root_.one_mul]
   · rintro ⟨⟨j, hj⟩, h, hy, hvImpl⟩
     refine ⟨j, hy, ?_⟩
-    convert relativeInequalityAtGtValue hψ hj P h using 1
+    convert hasChartCoords_value hψ hj P h using 1
     funext i
     simp only [Pi.smul_apply, smul_eq_mul]
     rw [hvImpl i, ← _root_.mul_assoc, inv_mul_cancel₀ hy, _root_.one_mul]

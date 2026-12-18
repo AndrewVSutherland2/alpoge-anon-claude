@@ -11,7 +11,7 @@ public import P.ResidueBoxFamilies.BoxSideParameters.MulBound
 public import P.ResidueBoxFamilies.RationalPointProperty.MinGt
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroLeLog
 public import P.ResidueBoxFamilies.ProductApproximation.ProductApproxMono
-public import P.ResidueBoxFamilies.RampProfiles.LogLeArtinLSeries
+public import P.ResidueBoxFamilies.RampProfiles.WindowParameterBounds
 public import P.ResidueBoxFamilies.RampProfiles.OfApplyIdentity
 
 @[expose] public section
@@ -101,7 +101,7 @@ theorem matrixGt_26 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPr
       (fun α => matrixInProof_139 r η k₀ α.2) 0 (1 / 2) D R o ν e (3 * sc.n * Real.log sc.Y) U δ δ₁ subringInProof_5 neZeroSubring em,
     ResidueFamilyEstimates.AlgebraMapCondition_2 sc (fun α => (matrixInProof_197 r (g α.1) α.2).of_applyInProof h η) (famBox_8 q₁ Y.y) (3 * sc.n * Real.log sc.Y)
       (U - C * r - c * Real.log sc.T) (10 * δ + ResidueFamilyEstimates.oneInProof sc 9) := by
-  obtain ⟨mvPolynomialBound, hC⟩ := PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.logLeArtinLSeries_2 hH
+  obtain ⟨mvPolynomialBound, hC⟩ := PowLeNamesTheory.MinLeMinRightTsubLeTsubRightTheory.exists_measureFamily_and_goodCell hH
   refine ⟨max mvPolynomialBound 20, 0, fun ce hce => ?_⟩
   have hLeTransIdentity_113 : mvPolynomialBound ≤ ce := le_trans (le_max_left _ _) hce
   have hLeTransIdentity_26 : 20 ≤ ce := le_trans (le_max_right _ _) hce

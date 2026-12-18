@@ -24,7 +24,7 @@ def valuationBound_13 (p : ℕ) [Fact p.Prime] : LinearMap.BilinForm (ZMod p) (m
   LinearMap.mk₂ _ (fun Y X => zMod_12 X Y) (fun _ _ _ => addIdentity_206 _ _ _) (fun _ _ _ => mulIdentity_328 _ _ _)
     (fun _ _ _ => addIdentity_124 _ _ _) fun _ _ _ => by simp only [addIdentity_167, Matrix.smul_apply, smul_eq_mul]; ring
 def detOrthogonal (U : Sub p) : Sub p := (valuationBound_13 p).orthogonal U
-theorem submoduleSystemIff_8 : X ∈ detOrthogonal U ↔ NegZeroBoxCondition U X := Iff.rfl
+theorem mem_detOrthogonal_iff : X ∈ detOrthogonal U ↔ NegZeroBoxCondition U X := Iff.rfl
 theorem valuationBoundIsRefl : (valuationBound_13 p).IsRefl := fun _ _ h => (addIdentityEq _ _).trans h
 theorem valuationBoundNondegenerate : (valuationBound_13 p).Nondegenerate := (valuationBoundIsRefl (p := p)).nondegenerate_iff_separatingLeft.2 fun _ h =>
   by_contra fun k => (valueNeZero_268 k).elim fun Y a => a (h Y)
@@ -32,15 +32,15 @@ theorem finrankIdentity_25 (U : Sub p) : finrank (ZMod p) (detOrthogonal U) = 4 
   (LinearMap.BilinForm.finrank_orthogonal valuationBoundNondegenerate U).trans (by simp [finrank_matrix])
 theorem detIdentity_90 (X Y : matrixZMod_2 p) (k : ZMod p) : (X + k • Y).det = X.det + k * zMod_12 X Y + k ^ 2 * Y.det := by
   simp only [det_fin_two, addIdentity_167, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul]; ring
-theorem wLeSubmoduleSystem (h : ¬ ∃ B ∈ W, B.det ≠ 0) : W ≤ detOrthogonal W := fun X a Y b => by
+theorem le_detOrthogonal_of_forall_det_eq_zero (h : ¬ ∃ B ∈ W, B.det ≠ 0) : W ≤ detOrthogonal W := fun X a Y b => by
   push Not at h
   show zMod_12 X Y = 0
   simpa [h _ a, h _ b, h _ (W.add_mem a b)] using (detIdentity_90 X Y 1).symm
 theorem detDistinct (h : MvPolynomialSubringCondition i U) : (∃ B ∈ U, B.det ≠ 0) ∧ (i = 2 → ∃ B ∈ detOrthogonal U, B.det ≠ 0) := by
   have a : ∃ B ∈ U, B.det ≠ 0 := h.2.elim (fun a => by_contra fun k => by
-    have := Submodule.finrank_mono (wLeSubmoduleSystem k); rw [finrankIdentity_25, h.1, a.1] at this; omega) And.right
+    have := Submodule.finrank_mono (le_detOrthogonal_of_forall_det_eq_zero k); rw [finrankIdentity_25, h.1, a.1] at this; omega) And.right
   refine ⟨a, fun e => by_contra fun k => k ?_⟩
-  rwa [Submodule.eq_of_le_of_finrank_eq ((wLeSubmoduleSystem k).trans_eq (LinearMap.BilinForm.orthogonal_orthogonal valuationBoundNondegenerate valuationBoundIsRefl U))
+  rwa [Submodule.eq_of_le_of_finrank_eq ((le_detOrthogonal_of_forall_det_eq_zero k).trans_eq (LinearMap.BilinForm.orthogonal_orthogonal valuationBoundNondegenerate valuationBoundIsRefl U))
     (by rw [finrankIdentity_25, h.1, e])]
 
 theorem finrankIdentity_70 (W : Sub p) : (#{A | A ∈ W} : ℝ) = p ^ finrank (ZMod p) W := by
@@ -210,7 +210,7 @@ theorem iccLeCard {v ρ : ℝ} (hvImpl : 0 < v) (ackBound_4 : 0 ≤ ρ) (M : ℕ
 
 theorem matrixEqRange_3 {κ : Type} [Fintype κ] (f : κ → matrixZMod_2 p) (x : ℝ) : ∑ z, wt i y U (f z) x =
     exp (-(2 * π / √y * x)) * #{z | f z ∈ U} + y / p ^ (4 - i) * (exp (-(2 * π * √y / p ^ 2 * x)) * #{z | f z ∈ detOrthogonal U}) := by
-  simp only [wt, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul, submoduleSystemIff_8]
+  simp only [wt, sum_add_distrib, ← sum_filter, sum_const, nsmul_eq_mul, mem_detOrthogonal_iff]
   ring_nf
 
 end LargeGaloisImage.E

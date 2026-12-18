@@ -121,7 +121,7 @@ theorem depIndicatorLeSqrt (L : PolynomialAPosMeasurableCondition p n) {B : Set 
   by_cases hU : μ ∈ depInProof_20 L.a B e ∧ j < L.polynomialInProof_4
   · obtain ⟨hUnitsIdentity_2, hj⟩ := hU
     have hPolynomialIdentity_2 : μ ∈ B := hUnitsIdentity_2.1.1
-    have hArtinLSeriesIdentity_5 : μ ∉ artinLSeries_5 L.a := hUnitsIdentity_2.1.2
+    have hArtinLSeriesIdentity_5 : μ ∉ tailSet L.a := hUnitsIdentity_2.1.2
     have hUe : |(L.a : ℝ) - e * μ| < μ / 3 := hUnitsIdentity_2.2
     have hABound_4 : μ < 0.76 * L.a := by
       have : ¬ (0.76 * (L.a : ℝ) ≤ μ) := hArtinLSeriesIdentity_5
@@ -248,7 +248,7 @@ theorem coneEqRange_2 {r : ℕ} (a b : FinSignTypeAttributeData r) (ha : ∀ i j
   exact integrableGtMeasure_12 (ha i j) (hb i j) hOneIdentityIdentity_2 hAddEqBy_44
 
 theorem measurableSetDep {a : ℝ} {B : Set ℝ} (hB : MeasurableSet B) (e : ℕ) : MeasurableSet (depInProof_20 a B e) := by
-  unfold depInProof_20 artinLSeries_5
+  unfold depInProof_20 tailSet
   refine (hB.diff (measurableSet_le measurable_const measurable_id)).inter ?_
   exact measurableSet_lt (by fun_prop) (by fun_prop)
 

@@ -107,7 +107,7 @@ theorem valuationLtPow : ExpArithmeticActionCondition := fun D K k r θ B σ e �
   obtain ⟨m, m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof⟩ := existsReflOfReal (K := K) H d q hc
   obtain ⟨n, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, addLePow⟩ := existsReflOfReal (K := K) H d b mvPolynomialEqSum
   obtain ⟨x, x1, x2Impl, powBoundInProof_2, powBoundInProof_8, -, valuePos_6⟩ := (H.matrixIdentityEqToP D K n).2.2.2.2.2.2.1
-  obtain ⟨v, v1, v2, v3, gLePow, -, -, isDedekindDomainHeightOneSpectrum⟩ := (H.matrixIdentityEqToP D K m).2.2.2.2.2.2.2.1 d (maxLeMaxRightMap.trans f).symm
+  obtain ⟨v, v1, v2, v3, gLePow, -, -, argumentInProof_181⟩ := (H.matrixIdentityEqToP D K m).2.2.2.2.2.2.2.1 d (maxLeMaxRightMap.trans f).symm
   obtain ⟨w, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20, -, -, hValuationEqMax⟩ := (H.matrixIdentityEqToP D K v).2.2.2.2.2.2.2.1 x (x2Impl.trans ((toNNRealSubmodule.trans b1Impl).trans v3.symm))
   have j2Impl : K.idealInProof_4 d k (idealMatrix D α k θ) fun y i => (w.s / d.s) ^ k * idealInProof D β k (θ' · i) y := fun i => J_div_pow_smul_of_eq H (by rw [w1Impl, v1, x1, m1, n1]; rfl)
     (w2Impl.trans (v2.trans prodEqMul)) (submoduleExpSym.trans (powBoundInProof_2.trans n2Impl)) (by
@@ -115,7 +115,7 @@ theorem valuationLtPow : ExpArithmeticActionCondition := fun D K k r θ B σ e �
       refine (congrArg ((β.map ofReal)⁻¹ * ·) ?_).trans (nonsing_inv_mul_cancel_left _ _ (ofRealInProof_4 b.1).1)
       change g⁻¹.map ofReal * (matrixInProof_4 α).map ofReal = _ * g⁻¹.map ofReal
       rw [← comapIffValuation_2, ← comapIffValuation_2, ← mul_nonsing_inv_cancel_right g (matrixInProof_4 α) coeffIffRange.1.1, s, mul_assoc g, nonsing_inv_mul_cancel_left _ _ coeffIffRange.1.1])
-    (hValuationEqMax _ _ _ _ (isDedekindDomainHeightOneSpectrum _ _ _ _ (sizeInProof k _ (idealSubMembership H B (q.2 _ hc) i)) (j i)) ((valuePos_6 _ _ _).1 (addLePow k _ ((congrArg _ b1Impl).mpr (fIff H (j i)).2.1))))
+    (hValuationEqMax _ _ _ _ (argumentInProof_181 _ _ _ _ (sizeInProof k _ (idealSubMembership H B (q.2 _ hc) i)) (j i)) ((valuePos_6 _ _ _).1 (addLePow k _ ((congrArg _ b1Impl).mpr (fIff H (j i)).2.1))))
   have s0 := div_ne_zero w.ok.2.2.2.1 d.ok.2.2.2.1
   have P : ∀ v, GaloisConjugateDerivative K k θ _ (D.pm _ *ᵥ v) σ := fun v => (matrixEqZero_109 H B (t := t' * t⁻¹ / ((w.s / d.s) ^ k) ^ a) a0 q coeffIffRange b b1Impl s l1 l2Impl d l
     ((starEqMul H three_pos dvd_rfl B hc).cjImpl H j) e1 ((eventually_all.2 fun I => ((fIff H (idealAevalIdentity j2Impl I)).2.2 _).1 (u' I)).mono fun y h I => by
@@ -139,8 +139,8 @@ theorem valuationLtPow : ExpArithmeticActionCondition := fun D K k r θ B σ e �
   obtain ⟨c, rfl, rfl, c2, c3Impl⟩ := R x hx
   obtain ⟨δ, m, z⟩ := (o'.sep _ hy _ c.ok.1).1 (mapNeZeroInjectiveMap _ (mulNeZeroMulSmulMap z (mulNeZeroMulSmulMap ⟨_, t1, rfl⟩ (EqOfNhdsWithinFgIffTheory.powNeZeroIdeal H.matrixIdentityEqToP c3Impl))))
   obtain ⟨n, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩ := EqOfNhdsWithinFgIffTheory.matrixEqExp (K := K) H.ofRealIdentity H.matrixIdentityEqToP c (EqOfNhdsWithinFgIffTheory.subMembershipLePow onePoint_2 m) hy
-  obtain ⟨v, v1, v2, -, -, -, -, isDedekindDomainHeightOneSpectrum⟩ := (H.matrixIdentityEqToP D K n).2.2.2.2.2.2.2.1 c (z.trans toNNRealSubmodule.symm)
-  have := fun M k f f' (u : D.subringInProof_4 M k f) (o : δ ∈ D.subMembership M) => isDedekindDomainHeightOneSpectrum k f f f' (EqOfNhdsWithinFgIffTheory.eventuallyMemNhdsWithinMono H.matrixIdentityEqToP (powBoundInProof_3 k f (differentiableAtGtTop H u.1 (z ▸ c.ok.1)))
+  obtain ⟨v, v1, v2, -, -, -, -, argumentInProof_181⟩ := (H.matrixIdentityEqToP D K n).2.2.2.2.2.2.2.1 c (z.trans toNNRealSubmodule.symm)
+  have := fun M k f f' (u : D.subringInProof_4 M k f) (o : δ ∈ D.subMembership M) => argumentInProof_181 k f f f' (EqOfNhdsWithinFgIffTheory.eventuallyMemNhdsWithinMono H.matrixIdentityEqToP (powBoundInProof_3 k f (differentiableAtGtTop H u.1 (z ▸ c.ok.1)))
     (fun _ => EqOfNhdsWithinFgIffTheory.existsSubringIdeal H.cn u o) fun _ _ => rfl)
   exact ⟨v, by rw [v1, n1]; rfl, v2.trans n2Impl, fun i => this _ _ _ _ (B.2.2.1 i) (EqOfNhdsWithinFgIffTheory.subMembershipLePow onePoint_2 m) (c2 i), _, t1,
     fun i => this _ _ _ _ (B'.2.2.1 i) m (c3Impl i)⟩

@@ -26,7 +26,7 @@ theorem valuationLtOne_14 (hT : ∀ g d, 1 ≤ T g d) (hS : ∀ g, 4 * g + 2 ≤
       S g * ((L + T g d) / d + Real.log (N g) + 1)) : DivisorialModels.RegularPairCondition E := by
   intro g P T' m f hF hQ hI F _ _ y hy
   have hA : S g ≤ E g := sLeE (hT g 0) (hE g 0)
-  refine (h g P T' m f hF hQ hI F y hy).imp (Arithmetic.ExplicitHeights.LiftLangCondition.exceptionalInProof
+  refine (h g P T' m f hF hQ hI F y hy).imp (Arithmetic.ExplicitHeights.LiftFormValueInequality.exceptionalInProof
     (addLeE (hT g _) (by have := hS g; omega) (hE g _))) fun hH => hH.trans (add_le_add ?_ ?_)
   · exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 hA) (PairLiftTheory.valueNonneg_40 P y)
   · exact addBound_733 (hT g _) hA (hE g _) Module.finrank_pos (PairLiftTheory.logNonneg_2 F)
@@ -39,7 +39,7 @@ theorem addGt_47 (mono : Monotone E) (hE : ∀ g, E ((g + 2) ^ 2) ≤ E' g)
   have le : ∀ g d, E ((g + 2) ^ 2 + d) ≤ E' (g + d) := fun g d =>
     (mono (by nlinarith [Nat.zero_le (g * d), Nat.zero_le (d * d)])).trans (hE (g + d))
   intro g k _ _ θ V b hb n m T f w t h1 h2 h3 h4 h5 h6Impl F _ _ _ x hx hxb
-  exact (h g k θ V b hb n m T f h1 h2 h3 h4 h5 h6Impl F x hx hxb).imp (Arithmetic.ExplicitHeights.LiftLangCondition.exceptionalInProof (le g _))
+  exact (h g k θ V b hb n m T f h1 h2 h3 h4 h5 h6Impl F x hx hxb).imp (Arithmetic.ExplicitHeights.LiftFormValueInequality.exceptionalInProof (le g _))
     fun hH => hH.trans (add_le_add (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (hE g))
       (div_nonneg (PairLiftTheory.logNonneg_2 F) (Nat.cast_nonneg _))) (Nat.cast_le.2 (le g _)))
 

@@ -21,32 +21,32 @@ variable (E : LocalResolutionData L)
 
 theorem rangeIdentity_142 {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → MvPolynomialSubringCondition L} {n m F : ℕ} {Λ : ℝ}
     (h : E.NLeMDepthLeDisjointNLeMData f n m F Λ) (g : (L ≃ₐ[ℚ] L) × ℕ → ℕ → ℕ → ℝ) :
-    ∑ a, ∑ τ, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure, ∑ l ∈ Finset.range (f a τ j), g (E.logInProof_8 (τ, j)) (E.artinLSeriesLocalResolutionData_6 j) l =
-      ∑ V ∈ E.kernelInProof, ∑ k ∈ Finset.range (E.artinLSeriesLocalResolutionData_10 V), ∑ l ∈ Finset.range (E.artinLSeriesLocalResolutionData_9 (artinLSeriesLocalResolutionData_3 f) V k), g V k l := by
+    ∑ a, ∑ τ, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure, ∑ l ∈ Finset.range (f a τ j), g (E.logInProof_8 (τ, j)) (E.stepsToTop j) l =
+      ∑ V ∈ E.kernelInProof, ∑ k ∈ Finset.range (E.chainLength V), ∑ l ∈ Finset.range (E.chainValue (familySum f) V k), g V k l := by
   classical
   have hCardEqBy_15 : ∀ x : (L ≃ₐ[ℚ] L) × ℕ,
-      ∑ a, ∑ l ∈ Finset.range (f a x.1 x.2), g (E.logInProof_8 x) (E.artinLSeriesLocalResolutionData_6 x.2) l =
-        ∑ l ∈ Finset.range (artinLSeriesLocalResolutionData_3 f x.1 x.2), g (E.logInProof_8 x) (E.artinLSeriesLocalResolutionData_6 x.2) l := by
+      ∑ a, ∑ l ∈ Finset.range (f a x.1 x.2), g (E.logInProof_8 x) (E.stepsToTop x.2) l =
+        ∑ l ∈ Finset.range (familySum f x.1 x.2), g (E.logInProof_8 x) (E.stepsToTop x.2) l := by
     intro x
     by_cases h0 : ∀ a, f a x.1 x.2 = 0
-    · simp [artinLSeriesLocalResolutionData_3, h0]
+    · simp [familySum, h0]
     · push_neg at h0
       obtain ⟨a₀, ha₀⟩ := h0
       have hz : ∀ b, b ≠ a₀ → f b x.1 x.2 = 0 := fun b hb => (h.disjoint b a₀ hb x.1 x.2).resolve_right ha₀
       rw [Finset.sum_eq_single a₀ (fun b _ hb => by rw [hz b hb]; simp) (by simp)]
-      have hs : artinLSeriesLocalResolutionData_3 f x.1 x.2 = f a₀ x.1 x.2 :=
+      have hs : familySum f x.1 x.2 = f a₀ x.1 x.2 :=
         Finset.sum_eq_single a₀ (fun b _ hb => hz b hb) (by simp)
       rw [hs]
-  have e1 : ∑ a, ∑ τ, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure, ∑ l ∈ Finset.range (f a τ j), g (E.logInProof_8 (τ, j)) (E.artinLSeriesLocalResolutionData_6 j) l =
+  have e1 : ∑ a, ∑ τ, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure, ∑ l ∈ Finset.range (f a τ j), g (E.logInProof_8 (τ, j)) (E.stepsToTop j) l =
       ∑ x ∈ Finset.univ ×ˢ Finset.range E.intermediateFieldAlgebraicClosure,
-        ∑ l ∈ Finset.range (artinLSeriesLocalResolutionData_3 f x.1 x.2), g (E.logInProof_8 x) (E.artinLSeriesLocalResolutionData_6 x.2) l := by
+        ∑ l ∈ Finset.range (familySum f x.1 x.2), g (E.logInProof_8 x) (E.stepsToTop x.2) l := by
     rw [Finset.sum_product, Finset.sum_comm]
     refine Finset.sum_congr rfl fun τ _ => ?_
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun j _ => hCardEqBy_15 (τ, j)
   rw [e1]
   conv_rhs => rw [Finset.sum_sigma']
-  refine Finset.sum_nbij' (fun x : (L ≃ₐ[ℚ] L) × ℕ => (⟨E.logInProof_8 x, E.artinLSeriesLocalResolutionData_6 x.2⟩ : Σ _ : (L ≃ₐ[ℚ] L) × ℕ, ℕ))
+  refine Finset.sum_nbij' (fun x : (L ≃ₐ[ℚ] L) × ℕ => (⟨E.logInProof_8 x, E.stepsToTop x.2⟩ : Σ _ : (L ≃ₐ[ℚ] L) × ℕ, ℕ))
     (fun p : (Σ _ : (L ≃ₐ[ℚ] L) × ℕ, ℕ) => E.iteratedPreimageCoord p.1 p.2) ?_ ?_ ?_ ?_ ?_
   · intro x hx
     have hx2 : x.2 < E.intermediateFieldAlgebraicClosure := Finset.mem_range.1 (Finset.mem_product.1 hx).2
@@ -68,19 +68,19 @@ theorem rangeIdentity_142 {ι : Type} [Fintype ι] [DecidableEq ι] {f : ι → 
     obtain ⟨h2aImpl, h2b⟩ := h2
     have hk1Impl : k * E.m₁ ≤ V.2 := (Nat.le_div_iff_mul_le (by linarith [E.hOneBound_2])).1
       (Nat.lt_succ_iff.1 hp.2)
-    have hk2Impl : E.artinLSeriesLocalResolutionData_6 (E.iteratedPreimageCoord V k).2 * E.m₁ ≤ V.2 :=
+    have hk2Impl : E.stepsToTop (E.iteratedPreimageCoord V k).2 * E.m₁ ≤ V.2 :=
       (Nat.le_div_iff_mul_le (by linarith [E.hOneBound_2])).1 (Nat.lt_succ_iff.1 h2b)
     have hsnd := congrArg Prod.snd h2aImpl
     simp only [iteratedPreimageCoord] at hsnd hk2Impl
-    have hmul : E.artinLSeriesLocalResolutionData_6 (V.2 - k * E.m₁) * E.m₁ = k * E.m₁ := by omega
-    have hk : E.artinLSeriesLocalResolutionData_6 (V.2 - k * E.m₁) = k :=
+    have hmul : E.stepsToTop (V.2 - k * E.m₁) * E.m₁ = k * E.m₁ := by omega
+    have hk : E.stepsToTop (V.2 - k * E.m₁) = k :=
       Nat.eq_of_mul_eq_mul_right (by linarith [E.hOneBound_2]) hmul
     simp only [iteratedPreimageCoord, Sigma.mk.injEq, heq_eq_eq]
     exact ⟨hT, hk⟩
   · intro x hx
     have hx2 : x.2 < E.intermediateFieldAlgebraicClosure := Finset.mem_range.1 (Finset.mem_product.1 hx).2
     obtain ⟨h1, h2⟩ := E.logIdentity_59 x hx2
-    simp only [artinLSeriesLocalResolutionData_9, if_pos h2, h1]
+    simp only [chainValue, if_pos h2, h1]
 
 theorem idealInclusion_3 (g : MvPolynomialSubringCondition L) {m q : ℕ} (hg : ∀ τ j, g τ j ≤ m) (h1 : 1 ≤ m) (h2 : m ≤ E.sc.n)
     (h3 : (m : ℝ) ≤ E.Z) (hq : IntegralIdentityLogCondition E.w E.sc m q) : E.MatrixPosCardBitsData m (E.idealInclusion g) q := ⟨h1, h2, h3, IsGaloisNeZeroTheory_2.subringIdealInclusion E hg, hq⟩
@@ -107,10 +107,10 @@ theorem unfoldSumLeSumLe_2 {g g' : MvPolynomialSubringCondition L} (h : ∀ τ j
   exact Finset.sum_le_sum fun x _ => h x.1 x.2
 
 theorem idealInclusionEqZero_5 (τ : L ≃ₐ[ℚ] L) (j q : ℕ) [NeZero q] (X : MixedSampleSpace → expIdentity E.w.D q) :
-    E.ℛ.fractionRingAlgebraMap (E.idealInclusion (artinLSeriesLocalResolutionData τ j 0)) q X = 0 := by
-  have h0 : E.idealInclusion (artinLSeriesLocalResolutionData τ j 0) = 0 := by
+    E.ℛ.fractionRingAlgebraMap (E.idealInclusion (singleAt τ j 0)) q X = 0 := by
+  have h0 : E.idealInclusion (singleAt τ j 0) = 0 := by
     funext τ' k μ
-    simp [idealInclusion, artinLSeriesLocalResolutionData]
+    simp [idealInclusion, singleAt]
   rw [h0]
   exact E.ℛ.zero q X
 

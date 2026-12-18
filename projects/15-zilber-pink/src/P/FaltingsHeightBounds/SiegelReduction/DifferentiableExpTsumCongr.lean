@@ -258,7 +258,7 @@ private lemma cexpIdentity_39 {a : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ} (hτ :
   rw [hsym]
   ring
 
-theorem differentiableExpTsumCongr : MatrixSiegelCondition_42 := by
+theorem differentiableExpTsumCongr : ThetaBasisIsThetaFunction := by
   intro g a τ ha hτ u
   refine ⟨differentiableExp_4 ha hτ u, fun m z => ⟨?_, ?_⟩⟩
   · rw [expEqCexp]

@@ -56,7 +56,7 @@ theorem integralIdentityGt {s : X'.matrixSymplecticGroup ρ'} (w : X'.matrixSymp
   have := d.triImpl (X.word J) (X'.word J) (w J) hJImpl hJ'
   simp only [integralIdentity, Fintype.card_sum] at *
   linarith
-theorem submoduleSystemSubEq {ι ι' : Type} [Fintype ι] [Fintype ι'] (e : ι ≃ ι') {S : A.M.Sub ι}
+theorem rationalMapDegreeDefect_reindex {ι ι' : Type} [Fintype ι] [Fintype ι'] (e : ι ≃ ι') {S : A.M.Sub ι}
     {S' : A.M.Sub ι'}
     (hS : A.IsStepGenerated S) {t : Matrix ρ ι ℚ} {t' : Matrix ρ ι' ℚ} (hm : ∀ x, x ∈ S'.1 ↔ x ∘ e ∈ S.1)
     (ht : ∀ k i, t' k (e i) = t k i) : d.rationalMapDegreeDefect S' t' = d.rationalMapDegreeDefect S t := by

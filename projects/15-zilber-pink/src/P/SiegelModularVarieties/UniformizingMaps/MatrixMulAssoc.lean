@@ -133,10 +133,10 @@ theorem matrixMulAssoc_4 : AnalyticOnNhdCondition := by
   have p1 := aIdentity_45 hP (matrixInProof_35 ℝ y u0 1)
   have p2 := (aIdentity_45 hP (matrixInProof_35 ℝ y u0 I)).1
   have hs : 0 < 4 * √(1 + ψ u0) ^ 3 := by positivity
-  have key : 2 * (n1 + n2Impl) ≤ relativeInequalityAtDet (fun u => √(1 + ψ u)) u0 * (4 * √(1 + ψ u0) ^ 3) := by
+  have key : 2 * (n1 + n2Impl) ≤ laplacian (fun u => √(1 + ψ u)) u0 * (4 * √(1 + ψ u0) ^ 3) := by
     have e3Impl : fderiv ℝ (fun z => fderiv ℝ ψ z I) u0 I = n1 + n2Impl - fderiv ℝ (fun z => fderiv ℝ ψ z 1) u0 1 := by
       linarith
-    rw [relativeInequalityAtDet, fderivIdentity_111 analyticAtGtPolynomial p0, fderivIdentity_111 analyticAtGtPolynomial p0, ← add_div, div_mul_cancel₀ _ hs.ne', e3Impl]
+    rw [laplacian, fderivIdentity_111 analyticAtGtPolynomial p0, fderivIdentity_111 analyticAtGtPolynomial p0, ← add_div, div_mul_cancel₀ _ hs.ne', e3Impl]
     linarith
   refine ⟨nonneg_of_mul_nonneg_left (le_trans (by linarith [p1.1]) key) hs, fun h0 => p1.2 ?_⟩
   rw [h0, zero_mul] at key

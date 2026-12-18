@@ -61,9 +61,9 @@ private theorem tendstoGtAevalIff (I' : Finset BinaryIndex) {b : κ → Tag (Par
       (fun _ => (idealMembershipEqZero _).trans_le (add_nonneg (s0 j) (s1 j)))
     rw [adjoinIdentityIdentity, oneIdentity_13 F zero_le_one, mul_one] at h1 h2
     first
-    | exact h1.trans (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun k => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.2)
+    | exact h1.trans (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun k => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.2)
         (fun i => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.2) _) one_pos)
-    | exact (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun k => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.1)
+    | exact (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun k => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.1)
         (fun i => (mvPolynomialMatrix.ZXCondition.reflImpl _).mul aevalIff_13.1) _) one_pos).trans h2
 
 private theorem vIdentity_42 (hd : Disjoint I I') {b : κ → Tag (PartitionPath BinaryIndex)} {a : ι → Tag (PartitionPath BinaryIndex)}
@@ -198,9 +198,9 @@ theorem tagTranspose_3 {F F' : Flat} (hm : ExpMulCondition F F') {r} (h : TagMat
   have primeInProof : ∀ (e : mvPolynomialMatrix (UniformDyadicSample I j)) c, (e.up c).matrixGeneralLinearGroup = e.matrixGeneralLinearGroup.up c := fun _ _ => rfl
   simp only [Function.comp, Tag.existsCharZeroIsAlgClosed, neg_neg, primeInProof]
   exact le_antisymm
-    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun i => eqvInProof_12.2.up le_rfl) (fun k => eqvInProof_12.2.up le_rfl) _)
+    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun i => eqvInProof_12.2.up le_rfl) (fun k => eqvInProof_12.2.up le_rfl) _)
       one_pos)
-    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (fun i => eqvInProof_12.1.up le_rfl) (fun k => eqvInProof_12.1.up le_rfl) _)
+    (kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (fun i => eqvInProof_12.1.up le_rfl) (fun k => eqvInProof_12.1.up le_rfl) _)
       one_pos)
 
 end ArithmeticProofFramework.FlatRealization.FlatRecTheory

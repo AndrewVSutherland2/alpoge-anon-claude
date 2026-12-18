@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ExplicitFormula.CardCoef
+public import P.ArtinLFunctions.ExplicitFormula.RampWeightMellin
 public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.FrobeniusWeight
 
 @[expose] public section
@@ -19,7 +19,7 @@ theorem logNonneg_54 (hsh : ZeroFreeHalfPlane.PrimeCondition_3 sh) (σ : G) (pj 
   · exact mul_nonneg (Real.log_natCast_nonneg _) (Finset.sum_nonneg fun c _ => hsh.1 c _)
   · exact le_rfl
 
-theorem artinLSeriesBound (hsh : ZeroFreeHalfPlane.PrimeCondition_3 sh) (σ : G) (pj : ℕ × ℕ) :
+theorem primeLog_le_log (hsh : ZeroFreeHalfPlane.PrimeCondition_3 sh) (σ : G) (pj : ℕ × ℕ) :
     primeLog_2 sh σ pj ≤ Real.log pj.1 := by
   unfold primeLog_2
   split_ifs
@@ -215,7 +215,7 @@ theorem hLeHasSum (hsh : ZeroFreeHalfPlane.PrimeCondition_3 sh) (K0 : ℕ) : ∃
         primeLog_6 K0 ξ pj + primeLog_7 ξ h pj := by
     intro pj _
     have c0 := logNonneg_54 hsh σ pj
-    have c1 := artinLSeriesBound hsh σ pj
+    have c1 := primeLog_le_log hsh σ pj
     have t0 := valueNonneg_380 ξ h ((pj.1 : ℝ) ^ pj.2)
     have t1 := oneBound_328 ξ h ((pj.1 : ℝ) ^ pj.2)
     have hlpImpl : 0 ≤ Real.log (pj.1 : ℝ) := Real.log_natCast_nonneg _

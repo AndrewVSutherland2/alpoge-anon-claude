@@ -1,5 +1,5 @@
 import Mathlib
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.SpecialClosureComplexity.HilbertFunctionBounds.OfNatLeCastRingHom
 import P.PureShimuraVarieties.AdelicGaloisAction.IsAlgebraicFinrankBoundMap
 import P.PureShimuraVarieties.AdelicGaloisAction.Cardinal

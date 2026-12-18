@@ -44,7 +44,7 @@ theorem iicEqSum (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q : ℝ)
   have v3 : ∫ t, pairIdentity t = 0 := IsCompactContDiffCondition.integralEqZero_4 x hx
   have gLePow : ∫ t, h0 t = -(2 * Real.pi) * ∑' k : ℕ, coreInProof_7 x (-(2 * (k : ℂ) + ((0 : ℕ) : ℂ))) :=
     IsCompactContDiffCondition.logDerivEqSum x hx 0 (by norm_num)
-  have isDedekindDomainHeightOneSpectrum : ∫ t, h1 t = -(2 * Real.pi) * ∑' k : ℕ, coreInProof_7 x (-(2 * (k : ℂ) + ((1 : ℕ) : ℂ))) :=
+  have argumentInProof_181 : ∫ t, h1 t = -(2 * Real.pi) * ∑' k : ℕ, coreInProof_7 x (-(2 * (k : ℂ) + ((1 : ℕ) : ℂ))) :=
     IsCompactContDiffCondition.logDerivEqSum x hx 1 le_rfl
   have v6 : ∫ t, mvPolynomialInProof t = 2 * Real.pi * sumLePow F (coreInProof_7 x) :=
     IsCompactContDiffCondition.logDerivEqMul F hd hG hz x hx
@@ -72,7 +72,7 @@ theorem iicEqSum (F : ℂ → ℂ) (c : ℕ → ℂ) (m a b : ℕ) (Q : ℝ)
       ((Real.log Q : ℂ) / 2) * pairIdentity t + ((a : ℂ) * h0 t + (b : ℂ) * h1 t)) := hIntegrableGtAdd_4.add hIntegrableIdentity_9
   rw [integral_sub hIntegrableGtAdd_3 powDivisibility, integral_add hIntegrableGtAdd_4 hIntegrableIdentity_9, integral_add hIntegrableIdentity_13 hValuationSubringGtPowerSeries, integral_add j1Impl j2Impl,
     integral_add hPowerSeriesGt gcdCondition_10, integral_const_mul, integral_const_mul, integral_const_mul,
-    integral_const_mul, integral_const_mul, v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum, v6] at hP
+    integral_const_mul, integral_const_mul, v1, v2, v3, gLePow, argumentInProof_181, v6] at hP
   have hpi : (2 * (Real.pi : ℂ)) ≠ 0 := by
     have := Real.pi_pos
     exact mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr this.ne')

@@ -36,9 +36,9 @@ theorem existsSideCard (hH : NeZeroMeasurableConditionCondition) : ∃ naturalIn
       h * (Fintype.card Λ * (m + 1)) * E) ≤ h * sc.T / 4 → ρ ≤ Θ →
     0 ≤ ε → ε ≤ 1 / 4 → 0 ≤ o → o ≤ sc.T ^ (-(6 / 10 : ℝ)) → 0 ≤ δ →
     sc.T ^ (1 / 1000 : ℝ) / 10 ≤ U → U ≤ sc.T ^ (1 / 1000 : ℝ) / 2 →
-    ArtinLSeriesCondition_4 w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ →
-    Nonempty (NeZeroMvPolynomialMatrixBoxData w sc h η ((DerivationParCondition m r Λ × Fin N₀) × Fin κ) (fun α => artinLSeries_20 f α.1.1) (2 ^ side)
-      (h * (∑ α : (DerivationParCondition m r Λ × Fin N₀) × Fin κ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f α.1.1)) η m 0 (logInProof_3 η)) *
+    ExistsApproximant w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ →
+    Nonempty (NeZeroMvPolynomialMatrixBoxData w sc h η ((DerivationParCondition m r Λ × Fin N₀) × Fin κ) (fun α => shiftedProfile f α.1.1) (2 ^ side)
+      (h * (∑ α : (DerivationParCondition m r Λ × Fin N₀) × Fin κ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (shiftedProfile f α.1.1)) η m 0 (logInProof_3 η)) *
           (side * Real.log 2) +
         h * Fintype.card ((DerivationParCondition m r Λ × Fin N₀) × Fin κ) * X₁ C n m r side E ε)
       (Θ ^ C * ((N₀ * κ : ℕ) : ℝ)) (sqrtInProof_7 N₀ κ sc.T o) (C * ε + ResidueFamilyEstimates.oneInProof sc 9) (3 * sc.n * Real.log sc.Y)
@@ -76,9 +76,9 @@ theorem existsSideCard (hH : NeZeroMeasurableConditionCondition) : ∃ naturalIn
   let e : (DerivationParCondition m r Λ × Fin N₀) × Fin κ ≃ DerivationParCondition m r Λ × Fin (N₀ * κ) :=
     (Equiv.prodAssoc _ _ _).trans (Equiv.prodCongr (Equiv.refl _) finProdFinEquiv)
   obtain ⟨S'⟩ := hcardSqrtGt e S
-  have hsum : ∑ α : (DerivationParCondition m r Λ × Fin N₀) × Fin κ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f α.1.1)) η m 0 (logInProof_3 η) =
-      ∑ β : DerivationParCondition m r Λ × Fin (N₀ * κ), MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f β.1)) η m 0 (logInProof_3 η) :=
-    Equiv.sum_comp e (fun β : DerivationParCondition m r Λ × Fin (N₀ * κ) => MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f β.1)) η m 0 (logInProof_3 η))
+  have hsum : ∑ α : (DerivationParCondition m r Λ × Fin N₀) × Fin κ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (shiftedProfile f α.1.1)) η m 0 (logInProof_3 η) =
+      ∑ β : DerivationParCondition m r Λ × Fin (N₀ * κ), MatrixInProof.wt (MatrixInProof.matrixInProof_42 (shiftedProfile f β.1)) η m 0 (logInProof_3 η) :=
+    Equiv.sum_comp e (fun β : DerivationParCondition m r Λ × Fin (N₀ * κ) => MatrixInProof.wt (MatrixInProof.matrixInProof_42 (shiftedProfile f β.1)) η m 0 (logInProof_3 η))
   have hQ : 0 ≤ E + n ^ 2 + ε * n * (side * Real.log 2) ^ 2 + 1 := by positivity
   have hcard : (Fintype.card ((DerivationParCondition m r Λ × Fin N₀) × Fin κ) : ℝ) = Fintype.card Λ * (r + 1) * N₀ * κ := by
     simp only [Fintype.card_prod, Fintype.card_fin, cardIdentity_62 m r Λ hrm]

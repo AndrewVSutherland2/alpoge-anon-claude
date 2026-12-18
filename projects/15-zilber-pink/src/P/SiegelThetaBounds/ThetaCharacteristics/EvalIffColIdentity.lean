@@ -160,7 +160,7 @@ theorem evalIffColIdentity (withReducibleInProof_5 : SequenceOfBlowupsCondition.
     rw [← eRImpl] at c3Impl ofNatCond
     have ord : ∀ a η, addSubgroupInProof L a → mulNotMemNonunits L c₀ (tj true q.1) ((4 : ℤ) • a + (2 * L : ℤ) • inrGtEqMatrix η) ≠ 0 → ∃ σ : ℚ, ∀ (D : ℕ) (k : ℤ),
         (O.valuation (mulNotMemNonunits L c₀ (tj true q.1) ((4 : ℤ) • a + (2 * L : ℤ) • inrGtEqMatrix η)) ^ D = O.valuation (q.2 I.z) ^ k ↔
-          D * σ = k * s₀) ∧ (D * σ = k * s₀ → AevalIdentitySubmoduleSystem L ((ρ true (γ * R i * γ⁻¹)).1 - 1) (-2 * μ) a D k) := fun a η ha h0 => by
+          D * σ = k * s₀) ∧ (D * σ = k * s₀ → SymplecticFormCongruence L ((ρ true (γ * R i * γ⁻¹)).1 - 1) (-2 * μ) a D k) := fun a η ha h0 => by
       have algebraicIndependentElim := hIsLeftBound B' true _ _ (submoduleInProof_503 ha (2 * L) η) (.inr le_rfl)
       obtain ⟨σ, hValueNonneg_29, mulBoundInProof⟩ := matrixCastPos _ s y _ algebraicIndependentElim ⟨u₀, o.1, mul_ne_zero (pow_ne_zero _ finsuppStrictBound) h0⟩
       have v : VoImpl (O.valuation (s * ex u₀)) (O.valuation (s * ex u₀) ^ e₀ r *

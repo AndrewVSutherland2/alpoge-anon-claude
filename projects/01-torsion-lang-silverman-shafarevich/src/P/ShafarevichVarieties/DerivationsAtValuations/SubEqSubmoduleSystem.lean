@@ -36,7 +36,7 @@ theorem t2SpaceEqSource (R S : Type) [CommRing R] [IsDomain R] [IsIntegrallyClos
     show (r • s) ⊗ₜ[R] (1 : FractionRing R) = s ⊗ₜ[R] a.1
     rw [smul_tmul, ← hr, Algebra.algebraMap_eq_smul_one]
 
-theorem subEqSubmoduleSystem (k B : Type) [Field k] [CommRing B] [IsDomain B] [Algebra k B] [Algebra.Smooth k B] :
+theorem isIntegrallyClosed_of_smooth (k B : Type) [Field k] [CommRing B] [IsDomain B] [Algebra k B] [Algebra.Smooth k B] :
     IsIntegrallyClosed B := by
   obtain ⟨s, hs, h⟩ := Algebra.Smooth.exists_span_eq_top_isStandardSmooth k B
   refine IsIntegrallyClosed.of_localization_maximal fun p _ hp => ?_

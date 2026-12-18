@@ -173,7 +173,7 @@ private lemma univEqCls_2 {S : Type*} [Fintype S] [DecidableEq S]
   rw [hClosedBallEqClosedBallSubsetBall] at hdom
   linarith
 
-private lemma expMemSubmodule_2 (hMem : MatrixSiegelCondition_42) (clsInProof_10 : MatrixSiegelCondition_73)
+private lemma expMemSubmodule_2 (hMem : ThetaBasisIsThetaFunction) (clsInProof_10 : ThetaBasisMulExpansion)
     {a b : ℕ} (ha : 0 < a) (hb : 0 < b) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     (u : (Fin g → ZMod (a + b)) → Fin g → ℤ)
     (hsum : ∀ t, Summable fun d =>

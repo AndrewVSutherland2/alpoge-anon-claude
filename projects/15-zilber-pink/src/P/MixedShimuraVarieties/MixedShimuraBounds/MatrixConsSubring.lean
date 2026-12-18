@@ -94,7 +94,7 @@ theorem matrixConsSubring (a : SubmoduleFrameSubalgebraEmbGraphData) (y : Subgro
       fun q u => ⟨u.1, f.model.ne q u.1⟩, fun σ s s' q q' c m n => ?_, fun q u => ?_,
       fun A u R' v w T T' k _ z z' => idealMembership A u R' ((up 0 5 (by norm_num)).trans v) w _ T T' k z z' i.𝒟.symm,
       expIdentity_23 _ R finiteTypeEqSpec.2.1, addBound_54 _ R finiteTypeEqSpec.2.2.2.1, hyperfilterInProof_2 _ R finiteTypeEqSpec.2.1, subMembershipBound _ M R finiteTypeEqSpec.2.1 SubmoduleValuationConditionCondition, fun s u k N T submoduleMatrix v w o => ?_,
-      fun x u n k k₁ _ _ α' ω e1 e2 z t t0 v1 v2 v3 gLePow isDedekindDomainHeightOneSpectrum => ?_⟩
+      fun x u n k k₁ _ _ α' ω e1 e2 z t t0 v1 v2 v3 gLePow argumentInProof_181 => ?_⟩
     · simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]
       have := Nat.mul_le_mul_right ((S.C i.B.D).r M) finiteTypeEqSpec.1.2.1
       exact add_le_add hμ (Nat.mul_le_mul this this)
@@ -135,7 +135,7 @@ theorem matrixConsSubring (a : SubmoduleFrameSubalgebraEmbGraphData) (y : Subgro
       have := hb g M powerSeriesCardLe _ _ _ _ hZeroLeTwoIdentity.1 _ (by
         rw [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]; exact (add_le_add hμ le_rfl).trans k4) 𝒢'
         (fun G o => ⟨MixedSiegelBounds.P.submoduleInProof_170 (g1 G o).1 k3 k3, (g1 G o).2⟩) k k₁ _ x.1 (e3Impl.ge u) z t v1 v2 v3 gLePow
-        (e3Impl ▸ recInProof_15 g M lv _ _ _ M3Impl _ _ _ _ bs _ (cut.nontrivialTensorProduct (Set.subset_univ _)) x u n) isDedekindDomainHeightOneSpectrum
+        (e3Impl ▸ recInProof_15 g M lv _ _ _ M3Impl _ _ _ _ bs _ (cut.nontrivialTensorProduct (Set.subset_univ _)) x u n) argumentInProof_181
       rw [elimEqAdd_3] at this
       have := logDiscrNonneg_4 k
       have := valueNonneg_2 α'

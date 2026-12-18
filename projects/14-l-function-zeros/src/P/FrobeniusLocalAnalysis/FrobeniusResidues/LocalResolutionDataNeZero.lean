@@ -5,7 +5,7 @@ public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FoundationsLemmas
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.LocalResolutionDataStar
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.FrameIdentity
 public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ZMODLtPow
-public import P.FrobeniusLocalAnalysis.FrobeniusResidues.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.FrobeniusResidues.OtherIndices
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.GaloisReductionEstimates.ResidueInvariance.AlgebraMapMemCardIdentity
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixLePow
@@ -126,12 +126,12 @@ theorem localResolutionDataNeZero_10 (hH : GaloisPrimeEstimates.NeZeroMeasurable
       GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X x)) ∧ GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData toExtInProof ∧
       GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData (entropyFiltration E.w.W (X y)) ∧ GaloisPrimeEstimates.QuantitativeCondition E.w.toSubmoduleMaskElimMaskData oneLeMulOfOneLeOfOneLe ∧
       L2Filtration.IsOpposite (entropyFiltration E.w.W (X x)) toExtInProof ∧ L2Filtration.IsOpposite (entropyFiltration E.w.W (X y)) oneLeMulOfOneLeOfOneLe ∧
-      L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X x)) toExtInProof (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X) ∧ L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X x)) toExtInProof (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X) ∧
-      L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X y)) oneLeMulOfOneLeOfOneLe (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X) ∧ L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X y)) oneLeMulOfOneLeOfOneLe (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X) ∧
+      L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X x)) toExtInProof (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X) ∧ L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X x)) toExtInProof (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X) ∧
+      L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X y)) oneLeMulOfOneLeOfOneLe (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X) ∧ L2Filtration.PairingsCancelOnSteps (entropyFiltration E.w.W (X y)) oneLeMulOfOneLeOfOneLe (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X) ∧
       conePairing (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X) (entropyFiltration E.w.W (X x)) ≤ rangeIoi_6 m (E.idealInclusion (F (i + 1))) + (E.Z ^ k)⁻¹ ∧
       conePairing (E.spanUniv (fun z => E.idealInclusion (F (t z).1)) q X) (entropyFiltration E.w.W (X y)) ≤ rangeIoi_6 m (E.idealInclusion (F i)) + (E.Z ^ k)⁻¹ ∧
-      conePairing (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X) (entropyFiltration E.w.W (X x)) ≤ rangeIoi_6 m (E.idealInclusion (F' j)) + (E.Z ^ k)⁻¹ ∧
-      conePairing (E.spanUniv (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y) q X) (entropyFiltration E.w.W (X y)) ≤ rangeIoi_6 m (E.idealInclusion (F' (j + 1))) + (E.Z ^ k)⁻¹ := by
+      conePairing (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X) (entropyFiltration E.w.W (X x)) ≤ rangeIoi_6 m (E.idealInclusion (F' j)) + (E.Z ^ k)⁻¹ ∧
+      conePairing (E.spanUniv (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y) q X) (entropyFiltration E.w.W (X y)) ≤ rangeIoi_6 m (E.idealInclusion (F' (j + 1))) + (E.Z ^ k)⁻¹ := by
 
   intro κ k
   refine ⟨k + 8, ?_⟩
@@ -139,11 +139,11 @@ theorem localResolutionDataNeZero_10 (hH : GaloisPrimeEstimates.NeZeroMeasurable
     hSNonneg mulSemiringActionInProof_9 mulSemiringActionInProof_3 mulSemiringActionInProof_5 actInProof_38 hAdm hJImpl mulSemiringActionInProof_4 mulSemiringActionInProof_7 mulSemiringActionInProof_6 mulSemiringActionInProof_2 mulSemiringActionInProof_8
   have hIdealInclusionIdentity_4 : ∀ z, E.MatrixPosCardBitsData m (E.idealInclusion (F (t z).1)) (q z) := fun z =>
     ⟨hm1, hmn, realInProof_34, IsGaloisNeZeroTheory_2.subringIdealInclusion E (fun τ j => hF.2.2 _ (hle z).1 τ j), hAdm z⟩
-  have hIdealInclusionEqBy_4 : ∀ z, E.MatrixPosCardBitsData m (artinLSeriesLocalResolutionData_5 (fun z => E.idealInclusion (F' (t z).2)) x y z) (q z) := by
+  have hIdealInclusionEqBy_4 : ∀ z, E.MatrixPosCardBitsData m (swapEntries (fun z => E.idealInclusion (F' (t z).2)) x y z) (q z) := by
     intro z
     have hG : ∀ w, E.MatrixPosCardBitsData m (E.idealInclusion (F' (t w).2)) (q z) := fun w =>
       ⟨hm1, hmn, realInProof_34, IsGaloisNeZeroTheory_2.subringIdealInclusion E (fun τ j => hF'.2.2 _ (hle w).2 τ j), hAdm z⟩
-    unfold artinLSeriesLocalResolutionData_5
+    unfold swapEntries
     split_ifs <;> exact hG _
   have hXLeExp : ∀ z, IsUniformLocal (X z) := fun z => ((ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := X)).1 hJImpl).1 z
   obtain ⟨toExtInProof, hpX, hNLeX, hPrimrecSuccEqZero_7, hX⟩ := PiSplitAtMulSemiringActionTheory.matrixIdentity_1115 E m q X hJImpl x
@@ -161,10 +161,10 @@ theorem localResolutionDataNeZero_10 (hH : GaloisPrimeEstimates.NeZeroMeasurable
     simpa [intermediateFieldAdjoin_54] using this
   · rw [RadialMetricAction.matrixIdentity, hMulSemiringAction_2, RadialMetricAction.matrixIdentity]
     have := PiSplitAtMulSemiringActionTheory.matrixLePow_41 k E hE (hIdealInclusionEqBy_4 x) (hXLeExp x)
-    simpa [artinLSeriesLocalResolutionData_5, intermediateFieldAdjoin_54] using this
+    simpa [swapEntries, intermediateFieldAdjoin_54] using this
   · rw [RadialMetricAction.matrixIdentity, hMulSemiringAction_7, RadialMetricAction.matrixIdentity]
     have := PiSplitAtMulSemiringActionTheory.matrixLePow_41 k E hE (hIdealInclusionEqBy_4 y) (hXLeExp y)
-    simpa [artinLSeriesLocalResolutionData_5, Ne.symm hxy, htx] using this
+    simpa [swapEntries, Ne.symm hxy, htx] using this
 
 end ArtinLSeries.LocalResolutionData.MulSemiringActionHFTheory
 

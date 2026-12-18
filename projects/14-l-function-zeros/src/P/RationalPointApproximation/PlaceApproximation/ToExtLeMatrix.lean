@@ -34,7 +34,7 @@ theorem toExtLeMatrix (U : IndepCondition h p ℓ A ρ o) (hρ : 1 ≤ ρ) {γ :
   have hyg : dist y (g • (ℓ i).1) ≤ o := hHKK_2
   have hθ : 0 < U.θ := U.hValuePos_15
   have hmM : totalRank (h.W.M.Sub Unit) = 1 := U.s.toExtInProof_2.surjectiveIffValuation.totalRank_eq_one
-  have hΛ : U.s.mvPolynomialEqAeval ∈ (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (artinLSeries_12 h.toExt U.r') U.s.mvPolynomialEqAeval 2 := by
+  have hΛ : U.s.mvPolynomialEqAeval ∈ (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (centeredStepBall h.toExt U.r') U.s.mvPolynomialEqAeval 2 := by
     simp [MetricSpaceStepConditionConcaveOn.relationGt]
   have he : 0 ≤ U.e := by
     have := U.intermediateFieldAlgebraicNumbers.subBound_2 _ hΛ _ (U.mem i).1

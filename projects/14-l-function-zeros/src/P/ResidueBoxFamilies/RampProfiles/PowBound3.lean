@@ -51,7 +51,7 @@ theorem powBoundInProof_813 (hH : NeZeroMeasurableConditionCondition) : ∃ natu
       (Θ ^ C * N) (Real.sqrt N * o + sc.T ^ (-(9 / 10 : ℝ))) (C * ε + ResidueFamilyEstimates.oneInProof sc 9) (3 * sc.n * Real.log sc.Y)
       (U - side * Real.log 2 - c₀ * Real.log sc.T) (C * δ + ResidueFamilyEstimates.oneInProof sc 9)) := by
   obtain ⟨c₀, hRMembership⟩ := ProductFamilyEstimates.existsNeZeroFrame hH
-  obtain ⟨hSide_6, isLtInProof_6⟩ := NEqSqrtTheory.artinLSeriesGtOfApply c₀
+  obtain ⟨hSide_6, isLtInProof_6⟩ := NEqSqrtTheory.frameConditions_of_regime c₀
   obtain ⟨hBox_25, hJLeIsLocalRing⟩ := NEqSqrtTheory.qLePow hH c₀
   obtain ⟨hHcomap_2, hCm⟩ := ToExtBigOperatorsTheory.uLeMvPolynomial_3 hH
   obtain ⟨hMaxInProof_3, hMatrixBound_9⟩ := ToExtBigOperatorsTheory.powBoundInProof_339 c₀

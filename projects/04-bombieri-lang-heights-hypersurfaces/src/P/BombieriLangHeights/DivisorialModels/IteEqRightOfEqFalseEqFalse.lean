@@ -12,7 +12,7 @@ namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField Height MvPolynomial Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 open Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights Real
 
-namespace LiftLangCondition_4
+namespace LiftFormHeightOfPlaceSum
 
 variable {F : Type} [Field F] [NumberField F]
 
@@ -110,11 +110,11 @@ theorem aevalIdentity_40 {G : ℕ → ℕ} (hG : ValuationCondition G) (hS : Siz
   have ha : AlgOfSize (G g) (P.x ∘ T) (aeval P.x (P.g j)) :=
     (hS.2.1 ⟨P.K, Fin P.n, P.x ∘ T, hP.2.1⟩ g (Fin (P.M + 1))).1 P.x _ hP.2.2.1 hq
   have := (LiftCondition_4.valuationNeZero hG hS hP.2.1 hz ha hj).2.2.2
-  rwa [(LiftLangCondition.mvPolynomialIdentity_16 z P.x hx (P.g j)).2] at this
+  rwa [(LiftFormValueInequality.mvPolynomialIdentity_16 z P.x hx (P.g j)).2] at this
 
-end LiftLangCondition_4
+end LiftFormHeightOfPlaceSum
 
-namespace LiftLangCondition_4
+namespace LiftFormHeightOfPlaceSum
 
 theorem subgroupIffMatrix {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) :
     g ≤ G^[3] g ∧ G (G^[3] g) ≤ G' g ∧ 2 * (g + 1) * G g ≤ G^[3] g ∧ 2 * (g + 1) * g ≤ G' g ∧
@@ -137,10 +137,10 @@ theorem subgroupIffMatrix {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ) :
     hL.le (i := 1) (by simp) (by norm_num), hL.le (i := 2) (Function.iterate_succ_apply' G 1 g).ge (by norm_num),
     hL.le (hG.add_memInProof b4Impl pointSubmoduleLePow) (by norm_num)⟩
 
-end LiftLangCondition_4
+end LiftFormHeightOfPlaceSum
 
-open LiftLangCondition_4 in
-theorem errInProof_5 : LiftLangCondition_4 := by
+open LiftFormHeightOfPlaceSum in
+theorem errInProof_5 : LiftFormHeightOfPlaceSum := by
   intro hPL hC G G' hL hS errInProof_14 analyticAtInProof_74 e err flatAlgebraMap g P T m k N f distCone hD hf rEqZero F _ _ z hz
   have hG := hL.1
   obtain ⟨hg1, hLeAddLeftIdentity_3, hc1, hc2Impl, hFInProof, hHvalid, hfac⟩ := subgroupIffMatrix hL g
@@ -149,7 +149,7 @@ theorem errInProof_5 : LiftLangCondition_4 := by
   have hzAImpl : ∀ {l : ℕ}, l ≤ G' g → AlgOfSizeCondition l (P.x ∘ T) z := fun hl =>
     LiftCondition_4.liftCondition_20 (hl.trans (Nat.le_add_left _ _)) hz
   have hIteEqRightOfEqFalse : QuotOfSizeMatrixDetCondition g₁ P T m k f :=
-    ⟨LiftLangCondition.boundedDegree_9 hg1 distCone.1, distCone.2.1.trans hg1, fun i => LiftLangCondition.quotOfSize hg1 (distCone.2.2 i)⟩
+    ⟨LiftFormValueInequality.boundedDegree_9 hg1 distCone.1, distCone.2.1.trans hg1, fun i => LiftFormValueInequality.quotOfSize hg1 (distCone.2.2 i)⟩
   have hd : (0 : ℝ) < finrank ℚ F := by exact_mod_cast finrank_pos
   set a1 : Place F → ℝ := fun w => Real.log (⨆ i, w.norm (z.val (f i)))
   set a2 : Place F → ℝ := fun w => Real.log (⨆ b, w.norm (z.val (P.x b)))
@@ -171,7 +171,7 @@ theorem errInProof_5 : LiftLangCondition_4 := by
   have hX : 0 ≤ logHeight (z.val ∘ P.x) := by
     refine LiftCondition_4.logHeightNonneg hPL _ 0 ?_
     show z.val (P.x 0) = 1
-    rw [P.x_zero, LiftLangCondition.pointEq z (one_mem _)]
+    rw [P.x_zero, LiftFormValueInequality.pointEq z (one_mem _)]
     exact map_one z.φ
   set S := a1.support ∪ a2.support ∪ c.support ∪ mt.support ∪ B.support with hSd
   have hSfLeMul : S.Finite := (((ha1Impl.1.union ha2Impl.1).union hcf).union hSupportEqSupportGt).union hBf
@@ -253,7 +253,7 @@ theorem errInProof_5 : LiftLangCondition_4 := by
   ·
     have hM1 : (1 : ℝ) ≤ m := by exact_mod_cast hmpos
     have hM : (0 : ℝ) < m := by linarith
-    rcases flatAlgebraMap (G' g) P T (LiftLangCondition.boundedDegree_9 ((hG.valuationStrictBound_2 g).le.trans hFInProof) distCone.1) hD F z
+    rcases flatAlgebraMap (G' g) P T (LiftFormValueInequality.boundedDegree_9 ((hG.valuationStrictBound_2 g).le.trans hFInProof) distCone.1) hD F z
       (LiftCondition_4.liftCondition_20 (Nat.le_add_right _ _) hz) with hex | hfsImpl
     · exact Or.inl hex
     right

@@ -10,7 +10,7 @@ import P.BombieriLangHeights.DivisorialModels.AlgOfSizeMatrixDet
 noncomputable section
 namespace Arithmetic.DivisorialModels
 open AbcStatement NumberField MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize pointEq algebraMapInProof_2 boundedDegree_9)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize pointEq algebraMapInProof_2 boundedDegree_9)
 
 namespace LiftLiftConditionCondition_2
 

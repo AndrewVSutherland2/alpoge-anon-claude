@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.TaylorEmbeddings.MkFintypeSpanPow
 import P.TranscendenceValuations.TaylorEmbeddings.OfVectorSpaceAlgebraicIndependentIffInjectiveAeval
 
@@ -154,9 +154,9 @@ theorem matrixIdentity_3 {k K Ω L : Type} [Field k] [Field K] [Field Ω] [Field
 
 section frames
 variable {k K Ω L σ ι : Type} [Field k] [Field K] [Field Ω] [Field L] [Algebra k K] [Fintype σ] [DecidableEq σ]
-theorem iffRelativeInequalityAt {D : σ → Derivation k K K} {m : ℕ} {g : K} : g ∈ ratFuncSubmodule D m ↔ TwoFamGenSymData D m (fun _ => 1) g := submoduleIff_5
+theorem mem_ratFuncSubmodule_iff {D : σ → Derivation k K K} {m : ℕ} {g : K} : g ∈ ratFuncSubmodule D m ↔ TwoFamGenSymData D m (fun _ => 1) g := submoduleIff_5
 theorem valuationEqOne_2 [Fintype ι] {D : σ → Derivation k K K} {m : ℕ} {g : K} {x : ι → K} : TwoFamGenSymData D m (fun O => (ht x O)⁻¹) g ↔ ∀ o : Option ι, g * o.elim 1 x ∈ ratFuncSubmodule D m := by
-  refine ⟨fun h o => iffRelativeInequalityAt.2 fun O d => ?_, fun h O d => ?_⟩
+  refine ⟨fun h o => mem_ratFuncSubmodule_iff.2 fun O d => ?_, fun h O d => ?_⟩
   · rw [mul_comm]
     refine (h O d).smul (mul_inv_le_one_of_le₀ ?_ zero_le)
     cases o with
@@ -166,10 +166,10 @@ theorem valuationEqOne_2 [Fintype ι] {D : σ → Derivation k K K} {m : ℕ} {g
     obtain ⟨o, rfl⟩ : ∃ o : Option ι, o.elim 1 x = β := by
       rcases depInProof_7 with rfl | ⟨i, rfl⟩
       exacts [⟨none, rfl⟩, ⟨some i, rfl⟩]
-    have := (iffRelativeInequalityAt.1 (h o) O d).smul (g' := (o.elim 1 x)⁻¹) (γ' := (ht x O)⁻¹) (by rw [map_inv₀, v, mul_one])
+    have := (mem_ratFuncSubmodule_iff.1 (h o) O d).smul (g' := (o.elim 1 x)⁻¹) (γ' := (ht x O)⁻¹) (by rw [map_inv₀, v, mul_one])
     rwa [mul_comm, mul_inv_cancel_right₀ hValuePos_27] at this
 theorem aevalElim [Fintype ι] {D : σ → Derivation k K K} {m w c : ℕ} {g G : K} {x : ι → K} (h : TwoFamGenSymData D m (fun O => (ht x O)⁻¹) g) (h' : TwoFamGenSymData D w (fun O => ht x O ^ c) G) :
-    g ^ c * G ∈ ratFuncSubmodule D (w + c * m) := iffRelativeInequalityAt.2 fun O d => by
+    g ^ c * G ∈ ratFuncSubmodule D (w + c * m) := mem_ratFuncSubmodule_iff.2 fun O d => by
   have := (h' O d).mul ((h O d).pow c)
   rwa [← mul_pow, mul_inv_cancel₀ (valuePos_14 x O).ne', one_pow, mul_comm G] at this
 theorem evalIff (D : σ → Derivation k K K) {c : σ → k} (c0 : ∀ i, c i ≠ 0) (m : ℕ) : ratFuncSubmodule (fun a => algebraMap k K (c a) • D a) m = ratFuncSubmodule D m := by
@@ -179,7 +179,7 @@ theorem evalIff (D : σ → Derivation k K K) {c : σ → k} (c0 : ∀ i, c i �
       (IsUnit.of_mul_eq_one ⟨_, d.2 (c a)⁻¹⟩ (Subtype.ext (by simp [c0 a])))
     rw [this, map_mul, map_prod, Finset.prod_eq_one fun a _ => v a, one_mul]
   ext g
-  simp only [iffRelativeInequalityAt, TwoFamGenSymData, BoundedByJacobianPow]
+  simp only [mem_ratFuncSubmodule_iff, TwoFamGenSymData, BoundedByJacobianPow]
   exact forall₂_congr fun O d => by simp only [e O d]
 theorem rel (uniformBounds_7 : SubringSpanCondition) [CharZero k] [Algebra k Ω] [Algebra Ω L] [Algebra k L] [IsScalarTower k Ω L] {j : K →ₐ[k] L} (ge : NumberFieldHeightOneSpectrum k K) (fr : LeadInlCarrier Ω j) {z : σ → K}
     {D : σ → Derivation k K K} (f : subringInProof_4 z D) {Y : σ → L} {D' : σ → Derivation Ω L L} (f' : subringInProof_4 Y D') (h : ∀ i, ∃ c ≠ (0 : Ω), ∃ c' : Ω, Y i = c • j (z i) + algebraMap Ω L c') (m : ℕ) :

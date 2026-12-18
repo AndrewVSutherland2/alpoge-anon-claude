@@ -98,7 +98,7 @@ theorem distIdentity_20 (c : s.σ.Γ) {e' : Fin (corollariesLogCotangent s.σ.g 
     show arithmeticInProof_10 (fun i => algebraMap X.K X.L (arithmeticInProof_11 e (la c) i)) = algebraMap X.K X.L (C.toAffinePoint_5 c) from
       (map_div₀ _ _ _).symm] at hRangeIdentity_49
   obtain rfl : G₀ = C.G c :=
-    map_injective _ (map_injective _ (algebraMap X.F X.existsCharZeroIsAlgClosed_2).injective) (hReduction.isomorphicImpl hRangeIdentity_49)
+    map_injective _ (map_injective _ (algebraMap X.F X.existsCharZeroIsAlgClosed_2).injective) (hReduction.unique hRangeIdentity_49)
   have hdegImpl : (C.G c).natDegree = s.σ.irredInProof := (C.rangeInProof c).natDegreeEqDegree s.σ.two_le
   rw [hdegImpl, hx1, hy1] at hfr
   rw [hx1, hy1] at hvImpl

@@ -245,7 +245,7 @@ theorem powLtOne_15 (hN : ∀ x, InfDetFinDimData K (C.S x).finsuppStrictBound) 
         exact (Valuation.map_sub _ _ _).trans_lt (max_lt (xl d) hvImpl)
       exact (Valuation.map_sub _ _ _).trans_lt (max_lt (xl d') (valuationIff_14 _ cl d'))
     · have hmax' : ∀ z', existsMatrixTrace (C.S z') g t k ≤ existsMatrixTrace (C.S z) g t k := fun z' => (hmax z').trans hp.symm.le
-      have hHmaxIdentity := relativeInequalityAt_15 C k hg0 ht0Impl hmax' hflatImpl hz hb hT hgl
+      have hHmaxIdentity := dirOrderDefect_eq_zero_of_max C k hg0 ht0Impl hmax' hflatImpl hz hb hT hgl
       have x1 : ∀ d'', (C.S z).w d'' (g / m ^ k) ≤ 1 := fun d'' =>
         aLeOne (valuationLeOne _ x0) (by rw [(C.S z).size, hlg, hp]) (by rw [subgroupZMod_3, hHmaxIdentity])
       obtain ⟨c', hc'⟩ := (C.S z).regular _ x1

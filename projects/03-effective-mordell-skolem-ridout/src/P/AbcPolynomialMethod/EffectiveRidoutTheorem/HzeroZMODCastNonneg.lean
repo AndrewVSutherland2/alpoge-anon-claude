@@ -5,7 +5,7 @@ public import P.AbcPolynomialMethod.EffectiveRidoutTheorem.MinConditionCondition
 
 namespace Arithmetic.Roth
 
-theorem hzeroZMODCastNonneg : ArithmeticRothCondition_48 := by
+theorem hzeroZMODCastNonneg : DegreeBudgetInequality := by
   intro d K e t₀ k κ β η s L M lieSubalgebraLieSpan G hzeroZMOD hs hzeroZMOD_2 hLe_63 hSupportMembership_2 hL hMNonneg hM ht₀ algebraMapInProof_179 hlu hG hκ
   have hAddEqHzeroZMOD : (0 : ℝ) < (K : ℝ) + e := by exact_mod_cast hzeroZMOD
   have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K

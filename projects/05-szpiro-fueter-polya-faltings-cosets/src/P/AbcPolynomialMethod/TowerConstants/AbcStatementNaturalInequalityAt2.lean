@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition2
+import P.AbcPolynomialMethod.TowerConstants.CriterionBudgetAndTowerSteps
 import P.GaussianGeometryMethod.DependencyMatrices.ConstantMConditionAuxiliary
 import P.AbcPolynomialMethod.TowerConstants.Below
 

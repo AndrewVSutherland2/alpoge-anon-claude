@@ -95,7 +95,7 @@ theorem aevalIdentityIdentity_57 (hγ : IsBoundedWeight p γ) : D.univIciIndicat
   have sumMembership_55 := repGtSpan Finset.univ submatrixInProof
   have two : (boxSum Finset.univ fun l : Fin 2 => D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, l⟩)) =
       D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, 0⟩) ⊞₂ D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, 1⟩) :=
-    L2Filtration.Flat.isomorphicImpl (by simpa only [Fin.sum_univ_two] using sumMembership_55) (Φ.add r₀ r₁)
+    L2Filtration.Flat.rep_unique (by simpa only [Fin.sum_univ_two] using sumMembership_55) (Φ.add r₀ r₁)
   have supportIdentity : conePairing (D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, 0⟩)) (D.weightedFiltration (γ ∘ aevalIdentity_12 p √2) (E' ⟨none, 1⟩)) = 0 :=
     D.matrixEqZero_20 hr hEImpl (i := fun _ : Unit => ⟨none, 1⟩) (by simp)
       (((D.eqv _ hr).aevalEqU (hEImpl.ackMembership _)).mono fun _ _ e => congrFun e ())

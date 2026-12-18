@@ -1172,7 +1172,7 @@ theorem algebraMapIdentity_561 {τ : Type} (j₀ : Φ →+* L) (μ : τ → L)
   have hbij : Function.Bijective G := ⟨G.injective, hsurj⟩
   refine ⟨RingEquiv.ofBijective G hbij, ?_, ?_⟩ <;> intro _ <;>
     simp only [RingEquiv.ofBijective_apply, G, IsFractionRing.lift_algebraMap] <;> simp
-theorem SubMatrixRelEqCases.isomorphicImpl {L' : Type} [Field L'] {j' : Φ →+* L'} {mvPolynomialInProof_1020 : σ → L'} (hx : ∀ i, ∃ s, π s = i ∧ x s ≠ 0)
+theorem SubMatrixRelEqCases.exists_ringEquiv {L' : Type} [Field L'] {j' : Φ →+* L'} {mvPolynomialInProof_1020 : σ → L'} (hx : ∀ i, ∃ s, π s = i ∧ x s ≠ 0)
     (h : SubMatrixRelEqCases j π x lam) (h' : SubMatrixRelEqCases j' π x mvPolynomialInProof_1020) : ∃ e : L ≃+* L', (∀ a, e (j a) = j' a) ∧ ∀ s, e (lam s) = mvPolynomialInProof_1020 s := by
   choose b hb using hx
   obtain ⟨hrel, hind, hgen⟩ := (lamIff_3 b hb).mp h
@@ -1655,7 +1655,7 @@ theorem trdegSSupEqFinrank {π : σ → Fin l.length} (hl : ∀ c ∈ l, PlaceWi
     simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
     constructor
     · rintro ⟨L2, _, _, j2Impl, getInProof_2, hs2Impl, rfl⟩
-      obtain ⟨e, he1, he2Impl⟩ := SubMatrixRelEqCases.isomorphicImpl hnz hs' hs2Impl
+      obtain ⟨e, he1, he2Impl⟩ := SubMatrixRelEqCases.exists_ringEquiv hnz hs' hs2Impl
       rw [← hf']
       exact (finrankIdentity_95 j' j2Impl mvPolynomialInProof_1020 getInProof_2 e he1 he2Impl).symm
     · rintro rfl

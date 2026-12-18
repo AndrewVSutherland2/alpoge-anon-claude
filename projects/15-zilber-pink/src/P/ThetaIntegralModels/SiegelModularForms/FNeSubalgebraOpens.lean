@@ -1,6 +1,6 @@
 module
 public import P.ThetaIntegralModels.SiegelModularForms.OpensLeExp
-public import P.ThetaIntegralModels.SiegelModularForms.SiegelAct
+public import P.ThetaIntegralModels.SiegelModularForms.ThetaTransformationPullback
 public import P.ThetaIntegralModels.SiegelModularForms.InfG
 
 @[expose] public section
@@ -176,9 +176,9 @@ theorem fNeSubalgebraOpens {g M : ℕ} {c : ℝ} (hL : FactorialConditionConditi
     rw [h0, norm_zero, zero_div] at hy
     linarith
   obtain ⟨Γ', hLe_67⟩ := hred (matrixInProof_68 y.1) y.2
-  obtain ⟨G, hGT, errInProof_15⟩ := hT (Γ'.siegelAct_2 Γ₁)
+  obtain ⟨G, hGT, errInProof_15⟩ := hT (Γ'.compose Γ₁)
   have hPreimageIdentity : Γ'.preimageImpl G = G₁ :=
-    Γ₁.injectivePreimage (by rw [← ContDiffOnContDiffOnOpensPermData.siegelActEqPreimage, errInProof_15, hSubMembershipBound])
+    Γ₁.injectivePreimage (by rw [← ContDiffOnContDiffOnOpensPermData.preimageImpl_compose, errInProof_15, hSubMembershipBound])
   have hMvPolynomialEqZero := hIdealEqTop_3 G hGT
   obtain ⟨f, hf⟩ := submoduleSpanInduction_15 hMvPolynomialEqZero
   let y' : opensInProof g := ⟨Γ'.map y.1, Γ'.mapsTo y.2⟩
@@ -200,7 +200,7 @@ theorem fNeSubalgebraOpens {g M : ℕ} {c : ℝ} (hL : FactorialConditionConditi
     rw [polynomialEval_19, show ‖fun a => (expInProof_5 M a).1 y'‖ = ‖fun a => (expInProof_5 M a).1 y‖ from
       Γ'.expIdentity_61 y]
     exact hy2
-  refine ⟨Γ'.siegelAct_2 Γ₁, G, x₀, S, hMvPolynomialEqZero, errInProof_15, hMatrixIdentity_237, ?_, right_ne_zero_of_mul hEvalNeZero, ?_, fun z => ?_⟩
+  refine ⟨Γ'.compose Γ₁, G, x₀, S, hMvPolynomialEqZero, errInProof_15, hMatrixIdentity_237, ?_, right_ne_zero_of_mul hEvalNeZero, ?_, fun z => ?_⟩
   · rw [hMatrixIdentity_238, hMatrixEqAct_2]
     exact hLe_67
   · refine le_of_mul_le_mul_left ?_ hκ

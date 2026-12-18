@@ -26,7 +26,7 @@ theorem univEqAevalIdentity (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat
     (hbs : ∀ β j μ, b β j μ ≠ 0 → μ ∈ windowRange (P : ℕ) ∧ (a : ℝ) ≤ μ ∧ μ ≤ 1.4 * a)
     (hcb : ∀ β j μ, b β j μ + c β (j + 1) μ ≤ c β j μ) (z : OnePoint (AlgebraicClosureZMod P) → (w.A.res P).M.F)
     (hz : ∀ v : Fin 3, z ((((v.val + 1 : ℕ) : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) =
-      w.lNeCard P n (fun x : 𝔅 × Fin (r + 1) => (a • artinLSeries_2 r (b x.1) (c x.1)) x.2)
+      w.lNeCard P n (fun x : 𝔅 × Fin (r + 1) => (a • affineProfile r (b x.1) (c x.1)) x.2)
         fun x ω => aevalIdentity_6 (((v.val + 1 : ℕ) : ℤ) : ZMod ((P : ℕ) ^ n)) (Z ω x.1) x.2) (s : ℤ) :
     frobeniusLimit (P : ℕ) (Finset.univ.image fun v : Fin 3 => ((((v.val + 1 : ℕ) : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) z
         (((s : AlgebraicClosureZMod P)) : OnePoint (AlgebraicClosureZMod P)) =
@@ -48,7 +48,7 @@ theorem univEqAevalIdentity (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat
     apply (algebraMap (ZMod (P : ℕ)) (AlgebraicClosure (ZMod (P : ℕ)))).injective
     simpa [map_intCast] using h
   set X : ℤ → (w.core P).W'.M.F := fun t =>
-    boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) t with hX
+    boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) t with hX
   have maxNonnegative_9 : ∀ v : Fin 3, z ((((v.val + 1 : ℕ) : ℤ) : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P)) = (w.core P).evalEqZero_2 (X (cc v)) := by
     intro v
     rw [hz v]

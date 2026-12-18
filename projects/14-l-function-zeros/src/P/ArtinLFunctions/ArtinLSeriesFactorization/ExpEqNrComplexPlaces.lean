@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesCondition
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
 public import P.ArtinLFunctions.GaloisRepresentations.KeyHeightOneSpectrum
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ExpEqDedekindZeta2
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.DualNumber
@@ -24,8 +24,8 @@ theorem intermediateFieldIdentity_26 (K' : Subgroup Gal(M/ℚ)) :
   rw [mem_fixingSubgroup_iff]
   exact ⟨fun h y hy => h ⟨y, hy⟩, fun h x => h x x.2⟩
 
-theorem artinLSeriesIdentity_12 {H H' : Subgroup Gal(M/ℚ)} (h : H = H') :
-    artinLSeries_3 H (1 : H →* ℂˣ) = artinLSeries_3 H' (1 : H' →* ℂˣ) := by
+theorem inducedLinearCharacter_one_congr {H H' : Subgroup Gal(M/ℚ)} (h : H = H') :
+    inducedLinearCharacter H (1 : H →* ℂˣ) = inducedLinearCharacter H' (1 : H' →* ℂˣ) := by
   subst h
   rfl
 
@@ -47,18 +47,18 @@ theorem expEqNrComplexPlaces (hR : NumberFieldIsGaloisCondition) (K' : Subgroup 
     (τ : Gal(M/ℚ)) (hτ : ComplexEmbedding.IsConj φ τ) :
     ∃ (M' : Type) (_ : Field M') (_ : NumberField M'),
       (∀ s : ℂ, 1 < s.re →
-        Complex.exp (artinLSeries_6 (artinLSeries_3 K' (1 : K' →* ℂˣ)) s) = dedekindZeta M' s) ∧
+        Complex.exp (artinLSeries_6 (inducedLinearCharacter K' (1 : K' →* ℂˣ)) s) = dedekindZeta M' s) ∧
       ((nrRealPlaces M' + nrComplexPlaces M' : ℕ) : ℂ) =
-        (artinLSeries_3 K' (1 : K' →* ℂˣ) 1 + artinLSeries_3 K' (1 : K' →* ℂˣ) τ) / 2 ∧
+        (inducedLinearCharacter K' (1 : K' →* ℂˣ) 1 + inducedLinearCharacter K' (1 : K' →* ℂˣ) τ) / 2 ∧
       ((nrComplexPlaces M' : ℕ) : ℂ) =
-        (artinLSeries_3 K' (1 : K' →* ℂˣ) 1 - artinLSeries_3 K' (1 : K' →* ℂˣ) τ) / 2 := by
+        (inducedLinearCharacter K' (1 : K' →* ℂˣ) 1 - inducedLinearCharacter K' (1 : K' →* ℂˣ) τ) / 2 := by
   refine ⟨IntermediateField.fixedField K', inferInstance, inferInstance, ?_⟩
   have hsub := intermediateFieldIdentity_26 K'
-  have hind : artinLSeries_3 K' (1 : K' →* ℂˣ) = subtypeToMonoidHom (subgroupGal (IntermediateField.fixedField K') M)
+  have hind : inducedLinearCharacter K' (1 : K' →* ℂˣ) = subtypeToMonoidHom (subgroupGal (IntermediateField.fixedField K') M)
       (galInProof_3 (fun _ : Gal(M/IntermediateField.fixedField K') => (1 : ℂ))) := by
-    rw [← artinLSeriesIdentity_12 hsub]
+    rw [← inducedLinearCharacter_one_congr hsub]
     funext g
-    simp only [artinLSeries_3, MonoidHom.one_apply, Units.val_one]
+    simp only [inducedLinearCharacter, MonoidHom.one_apply, Units.val_one]
     rfl
   obtain ⟨c, -, hc⟩ := hR (IntermediateField.fixedField K') M
     (1 : Gal(M/IntermediateField.fixedField K') →* ℂˣ)
@@ -67,17 +67,17 @@ theorem expEqNrComplexPlaces (hR : NumberFieldIsGaloisCondition) (K' : Subgroup 
     intro v hvImpl
     obtain ⟨φ', τ', hφ', hτ'⟩ := algebraMapEqEmbedding_3 (M := M) v
     exact (hc v φ' τ' hφ' hτ').1 hvImpl (MonoidHom.one_apply τ')
-  have hch : artinLSeries_3 (subgroupGal (IntermediateField.fixedField K') M)
+  have hch : inducedLinearCharacter (subgroupGal (IntermediateField.fixedField K') M)
       (subgroupGal_3 (1 : Gal(M/IntermediateField.fixedField K') →* ℂˣ)) =
-        artinLSeries_3 K' (1 : K' →* ℂˣ) := by
+        inducedLinearCharacter K' (1 : K' →* ℂˣ) := by
     rw [show subgroupGal_3 (1 : Gal(M/IntermediateField.fixedField K') →* ℂˣ) = 1 from
       MonoidHom.one_comp _]
-    exact artinLSeriesIdentity_12 hsub
-  obtain ⟨g1, g2⟩ := GalIsDedekindDomainTheory.nrRealPlacesEqCard (1 : Gal(M/IntermediateField.fixedField K') →* ℂˣ)
+    exact inducedLinearCharacter_one_congr hsub
+  obtain ⟨g1, g2⟩ := LogEulerProduct.nrRealPlacesEqCard (1 : Gal(M/IntermediateField.fixedField K') →* ℂˣ)
     c hc φ τ hτ
   rw [hRealEqTrue, Nat.sub_zero, hch] at g1
   rw [hRealEqTrue, zero_add, hch] at g2
   refine ⟨fun s hs => ?_, g1, g2⟩
-  rw [hind, GalIsDedekindDomainTheory.keyHeightOneSpectrum _ hs, GalIsDedekindDomainTheory.expEqDedekindZeta hs]
+  rw [hind, LogEulerProduct.keyHeightOneSpectrum _ hs, LogEulerProduct.expEqDedekindZeta hs]
 
 end ArtinLSeries.FiniteDimensionalSubalgebraCondition.NrRealPlacesDedekindZetaTheory

@@ -116,11 +116,11 @@ theorem mulEqMax (l n s : ℕ) :
     · have hsl' : (l : ℝ) * ((n : ℝ) - 1) < s := by rw [← h1]; exact_mod_cast hslImpl
       rw [Nat.sub_eq_zero_of_le hslImpl.le, Nat.cast_zero, max_eq_left (by linarith)]
 
-theorem sumLeSumIsLeLe (N q t : ℕ) (g : InrCarrier_2 N q (kappa5 N t)) : arithmeticRoth_7 N q t g ≤ kappa15 N q t := by
+theorem sumLeSumIsLeLe (N q t : ℕ) (g : InrCarrier_2 N q (kappa5 N t)) : indexExponent N q t g ≤ kappa15 N q t := by
   have h1 : ∑ i, (g.2 i : ℕ) ≤ N * kappa5 N t := by
     calc ∑ i, (g.2 i : ℕ) ≤ ∑ _i : Fin N, kappa5 N t := Finset.sum_le_sum fun i _ => Fin.is_le (g.2 i)
       _ = N * kappa5 N t := by simp
-  unfold arithmeticRoth_7 kappa15
+  unfold indexExponent kappa15
   calc kappa9 N q t * (∑ i, (g.2 i : ℕ) - 1) - kappa8 N q ≤ kappa9 N q t * (∑ i, (g.2 i : ℕ) - 1) := Nat.sub_le _ _
     _ ≤ kappa9 N q t * (N * kappa5 N t) := Nat.mul_le_mul_left _ (le_trans (Nat.sub_le _ _) h1)
     _ = kappa9 N q t * N * kappa5 N t := by ring

@@ -23,7 +23,7 @@ import P.FunctionFieldValuations.LaurentExpansions.UniformCondition
 import P.FunctionFieldValuations.LaurentExpansions.Const
 import P.FunctionFieldValuations.LaurentExpansions.LtOrGtOfNeInl
 import P.FunctionFieldValuations.LaurentExpansions.FiniteOut
-import P.FunctionFieldValuations.LaurentExpansions.BasicHuniq
+import P.FunctionFieldValuations.LaurentExpansions.SubEvSubAlgebraMap
 import P.FunctionFieldValuations.LaurentExpansions.RegSurj
 import P.FunctionFieldValuations.LaurentExpansions.QuantitativeGeneralPosition
 import P.FunctionFieldValuations.LaurentExpansions.MapOneHahnSeries

@@ -10,7 +10,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open NumberField IsDedekindDomain Module AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open NumberField IsDedekindDomain Module AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 variable {F : Type} [Field F] [NumberField F]
 

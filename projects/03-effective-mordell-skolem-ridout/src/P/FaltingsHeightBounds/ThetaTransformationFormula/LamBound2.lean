@@ -89,7 +89,7 @@ theorem hconnMatrixMatrixContinuous : MatrixContinuousOnCondition_2 :=
   hconnMatrix mvPolynomialInductionOn_8 matrixContinuous
     isPreconnectedOfForallPair
 
-theorem arithmeticAbelianHeights_232 : MatrixSiegelCondition_94 :=
+theorem arithmeticAbelianHeights_232 : ThetaInversionFormula :=
   detNegSmul idealOfRealHom expPosContinuous
 
 theorem addIdentity_473 (hA : MatrixSymplecticGroupCondition) : SymplecticGroupMatrixCondition_3 :=
@@ -103,20 +103,20 @@ theorem addIdentity_549 (hA : MatrixSymplecticGroupCondition) :
 
 theorem addIdentityLamBound (hA : MatrixSymplecticGroupCondition) : SymplecticGroupMatrixCondition :=
   arithmeticAbelianHeights_189 (addIdentity_473 hA) lamBound_66
-    lamBound_65 hA hzeroSiegel
+    lamBound_65 hA exists_thetaConst_ne_zero
 
 theorem addIdentityLamBound_2 (hA : MatrixSymplecticGroupCondition) : SymplecticGroupToEmbeddingCondition_2 :=
   zeroPowZeroNeOne (addIdentity_549 hA) lamBound_66
-    lamBound_65 hA hzeroSiegel
+    lamBound_65 hA exists_thetaConst_ne_zero
 
 theorem hshiftHconstAddIdentity : MvPolynomialFrameCondition_3 :=
   frameWeightedHomogeneousComponent (hTsubCHunit
     (hshiftHconst arithmeticAbelianHeights_232 unfoldExp
       addIdentity_356)
-    lamBound_66 lamBound_65 hzeroSiegel)
+    lamBound_66 lamBound_65 exists_thetaConst_ne_zero)
 
 theorem lamBound_69 (hA : MatrixSymplecticGroupCondition) (hR : MatrixSiegelCondition_8) :
-    MatrixSiegelCondition_118 :=
+    FrameDetLeThetaConstPow :=
   normBoundDvd (addIdentityLamBound hA) hA hR maxFactorialMatrixCondition
     lamBound_65
 
@@ -125,7 +125,7 @@ theorem lamBoundLog (hA : MatrixSymplecticGroupCondition) (hR : MatrixSiegelCond
   hTsubCKey (mulPowOneMul (addIdentityLamBound_2 hA))
     (frameFrame_2 lamBound_47 mvPolynomialInductionOn_8) hA
     detIsEmptyOrNonempty hR hcontMatrix logInProof_101
-    (maxSiegel lamBound_45 lamBound_65
+    (frameForm_small_at_cusp lamBound_45 lamBound_65
       maxFactorialMatrixCondition)
 
 theorem arithmeticAbelianHeights_230 (hA : MatrixSymplecticGroupCondition) (hR : MatrixSiegelCondition_8) :

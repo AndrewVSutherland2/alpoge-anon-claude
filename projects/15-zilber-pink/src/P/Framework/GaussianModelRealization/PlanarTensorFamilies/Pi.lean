@@ -74,53 +74,53 @@ open Classical in
   wt p := (Y p.1).wt p.2
   finsuppStrictBound := ∑ m, (Y m).finsuppStrictBound
 
-theorem productSubmodulesEqSum {M : Type} [Fintype M] (Y : M → kroneckerMapTraceEnd) (z : ∀ p, (pi Y).X p) :
+theorem supportLeUniv_pi {M : Type} [Fintype M] (Y : M → kroneckerMapTraceEnd) (z : ∀ p, (pi Y).X p) :
     (pi Y).supportLeUniv z = ∑ m, (Y m).supportLeUniv fun l => z ⟨m, l⟩ := by
   simp [supportLeUniv, Fintype.sum_sigma, sum_add_distrib]
 
-theorem productSubmodulesNeZero {M : Type} [Fintype M] {Y : M → kroneckerMapTraceEnd} (h : ∀ m, (Y m).T ≠ 0) :
+theorem T_pi_ne_zero {M : Type} [Fintype M] {Y : M → kroneckerMapTraceEnd} (h : ∀ m, (Y m).T ≠ 0) :
     (pi Y).T ≠ 0 := by
   choose x hx using fun m => Function.ne_iff.1 (h m)
   exact Function.ne_iff.2 ⟨fun p => x p.1 p.2, prod_ne_zero_iff.2 fun m _ => hx m⟩
 
-theorem productSubmodulesGt_4 {M M' : Type} [Fintype M] [Fintype M'] (e : M' ≃ M) (Y : M → kroneckerMapTraceEnd) :
+theorem pi_step_comp_equiv {M M' : Type} [Fintype M] [Fintype M'] (e : M' ≃ M) (Y : M → kroneckerMapTraceEnd) :
     (pi Y).MatrixTranslateIsSymmPhaseCases (pi fun m => Y (e m)) := by
   refine MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (fun p => ⟨e p.1, p.2⟩) (fun _ => rfl) (fun _ _ => True) (fun _ x => x)
     (fun z _ => (e.prod_comp fun m => (Y m).T fun l => z ⟨m, l⟩).symm) (fun _ _ _ => trivial)
     fun z _ => ?_
-  rw [productSubmodulesEqSum, productSubmodulesEqSum]
+  rw [supportLeUniv_pi, supportLeUniv_pi]
   exact (e.sum_comp fun m => (Y m).supportLeUniv fun l => z ⟨m, l⟩).ge
 
-private def productSubmodules_4 {M : Type} [Fintype M] (Y : Option M → kroneckerMapTraceEnd) :
+private def piOptionSplitVar {M : Type} [Fintype M] (Y : Option M → kroneckerMapTraceEnd) :
     (pi Y).V → ((Y none).mul (pi fun m => Y (some m))).V
   | ⟨none, l⟩ => .inl l
   | ⟨some m, l⟩ => .inr ⟨m, l⟩
 
-private def productSubmodules_5 {M : Type} [Fintype M] (Y : Option M → kroneckerMapTraceEnd) :
-    ∀ p, ((Y none).mul (pi fun m => Y (some m))).X (productSubmodules_4 Y p) → (pi Y).X p
+private def piOptionSplitCoord {M : Type} [Fintype M] (Y : Option M → kroneckerMapTraceEnd) :
+    ∀ p, ((Y none).mul (pi fun m => Y (some m))).X (piOptionSplitVar Y p) → (pi Y).X p
   | ⟨none, _⟩, x => x
   | ⟨some _, _⟩, x => x
 
-theorem productSubmodulesIdentity_4 {M : Type} [Fintype M] (Y : Option M → kroneckerMapTraceEnd) (h : ∀ m, (Y m).T ≠ 0) :
+theorem val_pi_option {M : Type} [Fintype M] (Y : Option M → kroneckerMapTraceEnd) (h : ∀ m, (Y m).T ≠ 0) :
     (pi Y).zMod_7 F = ((Y none).mul (pi fun m => Y (some m))).zMod_7 F := by
-  refine le_antisymm (MatrixTranslateIsSymmPhaseCases.zModBound F ?_ (productSubmodulesNeZero h))
-    (MatrixTranslateIsSymmPhaseCases.zModBound F ?_ (valueNeZero_20 (h none) (productSubmodulesNeZero fun m => h (some m))))
+  refine le_antisymm (MatrixTranslateIsSymmPhaseCases.zModBound F ?_ (T_pi_ne_zero h))
+    (MatrixTranslateIsSymmPhaseCases.zModBound F ?_ (valueNeZero_20 (h none) (T_pi_ne_zero fun m => h (some m))))
   · refine MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (Sum.elim (fun l => ⟨none, l⟩) fun p => ⟨some p.1, p.2⟩)
       (fun v => by cases v <;> rfl) (fun _ _ => True)
       (Sum.rec (motive := fun v => (pi Y).X (Sum.elim (fun l => ⟨none, l⟩)
         (fun p => ⟨some p.1, p.2⟩) v) → ((Y none).mul (pi fun m => Y (some m))).X v)
         (fun _ => id) fun _ => id)
       (fun z _ => Fintype.prod_option _) (fun _ _ _ => trivial) fun z _ => by
-      rw [inlIdentity_4, productSubmodulesEqSum, Fintype.sum_option]
-      exact add_le_add le_rfl (productSubmodulesEqSum (fun m => Y (some m)) fun p => z ⟨some p.1, p.2⟩).ge
-  · refine MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (productSubmodules_4 Y) (fun p => by rcases p with ⟨_ | m, l⟩ <;> rfl)
-      (fun _ _ => True) (productSubmodules_5 Y) (fun z _ => (Fintype.prod_option fun o =>
-        (Y o).T fun l => productSubmodules_5 Y ⟨o, l⟩ (z (productSubmodules_4 Y ⟨o, l⟩))).symm)
+      rw [inlIdentity_4, supportLeUniv_pi, Fintype.sum_option]
+      exact add_le_add le_rfl (supportLeUniv_pi (fun m => Y (some m)) fun p => z ⟨some p.1, p.2⟩).ge
+  · refine MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (piOptionSplitVar Y) (fun p => by rcases p with ⟨_ | m, l⟩ <;> rfl)
+      (fun _ _ => True) (piOptionSplitCoord Y) (fun z _ => (Fintype.prod_option fun o =>
+        (Y o).T fun l => piOptionSplitCoord Y ⟨o, l⟩ (z (piOptionSplitVar Y ⟨o, l⟩))).symm)
       (fun _ _ _ => trivial) fun z _ => by
-      rw [inlIdentity_4, productSubmodulesEqSum Y, Fintype.sum_option]
-      exact add_le_add le_rfl (productSubmodulesEqSum _ _).le
+      rw [inlIdentity_4, supportLeUniv_pi Y, Fintype.sum_option]
+      exact add_le_add le_rfl (supportLeUniv_pi _ _).le
 
-theorem productSubmodulesEqSum_2 {M : Type} [Fintype M] (Y : M → kroneckerMapTraceEnd) (h : ∀ m, (Y m).T ≠ 0) :
+theorem val_pi {M : Type} [Fintype M] (Y : M → kroneckerMapTraceEnd) (h : ∀ m, (Y m).T ≠ 0) :
     (pi Y).zMod_7 F = ∑ m, (Y m).zMod_7 F := by
   revert Y
   refine Fintype.induction_empty_option
@@ -128,16 +128,16 @@ theorem productSubmodulesEqSum_2 {M : Type} [Fintype M] (Y : M → kroneckerMapT
     ?_ ?_ ?_ M
   · intro α β _ e ih Y h
     let : Fintype α := Fintype.ofEquiv β e.symm
-    have h1 := MatrixTranslateIsSymmPhaseCases.zModBound F (productSubmodulesGt_4 e Y) (productSubmodulesNeZero h)
-    have h2 := MatrixTranslateIsSymmPhaseCases.zModBound F (productSubmodulesGt_4 e.symm fun m => Y (e m)) (productSubmodulesNeZero fun _ => h _)
+    have h1 := MatrixTranslateIsSymmPhaseCases.zModBound F (pi_step_comp_equiv e Y) (T_pi_ne_zero h)
+    have h2 := MatrixTranslateIsSymmPhaseCases.zModBound F (pi_step_comp_equiv e.symm fun m => Y (e m)) (T_pi_ne_zero fun _ => h _)
     simp only [Equiv.apply_symm_apply] at h2
     rw [le_antisymm h1 h2, ih _ fun _ => h _]
     exact Fintype.sum_equiv e _ _ fun _ => rfl
   · intro Y h
-    rw [subsingletonElimEq (a := pi Y) F ⟨fun p => p.1.elim⟩ (productSubmodulesNeZero h)]
+    rw [subsingletonElimEq (a := pi Y) F ⟨fun p => p.1.elim⟩ (T_pi_ne_zero h)]
     simp
   · intro α _ ih Y h
-    rw [productSubmodulesIdentity_4 F Y h, submatrixIdentity_7 F (h none) (productSubmodulesNeZero fun _ => h _), ih _ fun _ => h _,
+    rw [val_pi_option F Y h, submatrixIdentity_7 F (h none) (T_pi_ne_zero fun _ => h _), ih _ fun _ => h _,
       Fintype.sum_option]
 
 @[reducible] def pow (a : kroneckerMapTraceEnd) (n : ℕ) : kroneckerMapTraceEnd where

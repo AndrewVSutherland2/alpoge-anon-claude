@@ -51,7 +51,7 @@ private theorem lSeriesLeArithmeticFunction (d : ℝ) (f : ℕ → ℂ)
 
 private theorem normLeFinrank_9 (c : NumberFieldToFunIdealModulusData K) (n : ℕ) :
     ‖c.heightOneSpectrumIcc n‖ ≤ Module.finrank ℚ K * ArithmeticFunction.vonMangoldt n :=
-  (c.normBoundInProof_48 n).trans (InfinitePlaceIsDedekindDomainTheory.finrankBound_17 n)
+  (c.normBoundInProof_48 n).trans (DedekindZetaLogDeriv.finrankBound_17 n)
 
 theorem lSeriesSummable (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) :
     LSeriesSummable c.heightOneSpectrumIcc s := by
@@ -61,7 +61,7 @@ theorem lSeriesSummable (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs :
 
 theorem expIdentity_44 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) :
     c.lSeriesCoeff s = exp (LSeries (fun n ↦ c.heightOneSpectrumIcc n / (Real.log n : ℂ)) s) := by
-  exact (InfinitePlaceIsDedekindDomainTheory.lSeriesEqExp c.coeffEqOne_6 (fun s hs ↦ c.lSeriesSummableCoeff hs)
+  exact (DedekindZetaLogDeriv.lSeriesEqExp c.coeffEqOne_6 (fun s hs ↦ c.lSeriesSummableCoeff hs)
     (fun s hs ↦ c.lSeriesSummable hs) c.divisorsEqCoeff hs).1
 
 theorem valueNeZero_187 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) : c.lSeriesCoeff s ≠ 0 := by
@@ -70,7 +70,7 @@ theorem valueNeZero_187 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs :
 
 theorem derivEqLSeries (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) :
     -deriv c.lSeriesCoeff s / c.lSeriesCoeff s = LSeries c.heightOneSpectrumIcc s := by
-  exact (InfinitePlaceIsDedekindDomainTheory.lSeriesEqExp c.coeffEqOne_6 (fun s hs ↦ c.lSeriesSummableCoeff hs)
+  exact (DedekindZetaLogDeriv.lSeriesEqExp c.coeffEqOne_6 (fun s hs ↦ c.lSeriesSummableCoeff hs)
     (fun s hs ↦ c.lSeriesSummable hs) c.divisorsEqCoeff hs).2
 
 theorem differentiableAtInProof_10 (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs : 1 < s.re) :
@@ -86,7 +86,7 @@ theorem lSeriesLeFinrank (c : NumberFieldToFunIdealModulusData K) {s : ℂ} (hs 
 
 end NumberFieldToFunIdealModulusData
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 variable {K : Type*} [Field K] [NumberField K]
 
@@ -132,6 +132,6 @@ theorem lSeriesLeFinrank_2 {s : ℂ} (hs : 1 < s.re) :
   rw [ackMembershipIdentity_8 K]
   exact (NumberFieldToFunIdealModulusData.ackMembership K).lSeriesLeFinrank hs
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
 end ClassFieldTheory

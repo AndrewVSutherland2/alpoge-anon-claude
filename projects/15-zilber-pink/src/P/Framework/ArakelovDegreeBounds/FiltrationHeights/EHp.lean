@@ -1,6 +1,6 @@
 module
 public import P.Framework.ArakelovDegreeBounds.FiltrationHeights.GeneralTypeAdjoin
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.Framework.ArakelovDegreeBounds.FiltrationHeights.SubBound
 
 @[expose] public section

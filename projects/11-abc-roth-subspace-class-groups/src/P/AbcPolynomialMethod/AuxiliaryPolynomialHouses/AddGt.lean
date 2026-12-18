@@ -10,7 +10,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoo
 theorem addGt_58 {B cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ}
     (hO : ∀ N q d t u, 2 ≤ N → 1 ≤ d → NumberFieldFinrankCondition_11 d (InrCarrier N q d) (InrCarrierCarrier_3 N q d) (explicitBounds_10 N q t + 1) (d + 1)
       (5 * primeWittVector N q d t u ^ 2) (B N q d t u) (B N q d t u))
-    (hW : ArithmeticRothCondition_11) (hP : CardMatrixCondition_4) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_140 cF) (hA : PrimeWittVectorCondition_21) :
+    (hW : PrimeVanishingRescaling) (hP : CardMatrixCondition_4) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_140 cF) (hA : PrimeWittVectorCondition_21) :
     NumberFieldFinrankCondition_217 fun N q d t u => (B N q d t u + 1) * (cF N q d t u + 1) := by
   intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl
       hT ξ hξ hMonoIdentity_5

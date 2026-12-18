@@ -68,7 +68,7 @@ theorem chartHcomapEq : ExplicitBoundsCondition_30 := by
   intro naturalInProof_51 chartImpl hcomapEq hprimInProof_4 integerInProof_17 modelCondition_11 hDiv
   intro N q d t u hN hd p _ hp R _ σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ hjj hj hM hOneBound_23 hdetImpl c h' hc hh'
   classical
-  obtain ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, hOnePointDistinct_2, finrankEqProd, hNormAddLe⟩ := arithmeticRothBound (N := N) (q := q) (d := d) (t := t)
+  obtain ⟨n1, n2Impl, toNNRealSubmodule, powBoundInProof_3, hOnePointDistinct_2, finrankEqProd, hNormAddLe⟩ := kappa22_bounds (N := N) (q := q) (d := d) (t := t)
       (u := u) hN hd
   have hT0Impl : (0 : ℝ) ≤ explicitBounds_8 N q d t := Nat.cast_nonneg _
   have hAddEqUnfold : (4 * explicitBounds_10 N q t + 4) * (explicitBounds_10 N q t + 1) * (matrixZModEqProd N q t + 1) ≤ explicitBounds_8 N q d t := by

@@ -37,7 +37,7 @@ lemma maximalIdealAdjoinRoot {h : O[X]} (hr : Irreducible (h.map (residue O))) :
   rw [Ideal.Quotient.maximal_ideal_iff_isField_quotient]
   exact MulEquiv.isField (Field.toIsField _) (adjoinRootMaximalIdeal h).toMulEquiv
 
-lemma isomorphicImpl {h : O[X]} (hm : h.Monic) (hr : Irreducible (h.map (residue O)))
+lemma eq_map_maximalIdeal {h : O[X]} (hm : h.Monic) (hr : Irreducible (h.map (residue O)))
     (M : Ideal (AdjoinRoot h)) (hM : M.IsMaximal) :
     M = (maximalIdeal O).map (AdjoinRoot.of h) := by
   have := valuationLeMul hm
@@ -58,7 +58,7 @@ theorem hwMemSingletonIff : RingAutAlgebraicNumbersCondition := by
   set J := (IsLocalRing.maximalIdeal O).map (AdjoinRoot.of h) with hJImpl
   have hJLeIsLocalRing : J.IsMaximal := hwMemSingletonIff.maximalIdealAdjoinRoot hr
   have hloc : IsLocalRing (AdjoinRoot h) :=
-    IsLocalRing.of_unique_max_ideal ⟨J, hJLeIsLocalRing, fun M hM => hwMemSingletonIff.isomorphicImpl hm hr M hM⟩
+    IsLocalRing.of_unique_max_ideal ⟨J, hJLeIsLocalRing, fun M hM => hwMemSingletonIff.eq_map_maximalIdeal hm hr M hM⟩
   have hJeq : J = IsLocalRing.maximalIdeal (AdjoinRoot h) := IsLocalRing.eq_maximalIdeal hJLeIsLocalRing
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible O
   have hinj := AdjoinRoot.of.injective_of_degree_ne_zero (hwMemSingletonIff.degreeNeZero hm hr)

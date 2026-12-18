@@ -14,7 +14,7 @@ theorem differentiableInProof_22 : Differentiable ℂ (mvPolynomialDiscr hFE K) 
   have hd : ((|(discr K : ℝ)| : ℝ) : ℂ) ≠ 0 := by
     have := NumberField.discr_ne_zero K
     exact_mod_cast (abs_pos.mpr (by exact_mod_cast this : (discr K : ℝ) ≠ 0)).ne'
-  refine (((InfinitePlaceIsDedekindDomainTheory.differentiableMvPolynomial hFE K).mul ?_).mul
+  refine (((DedekindZetaLogDeriv.differentiableMvPolynomial hFE K).mul ?_).mul
     (differentiable_Gammaℝ_inv.pow _)).mul (differentiable_Gammaℂ_inv.pow _)
   intro s
   exact ((differentiable_id.neg.div_const (2 : ℂ)) s).const_cpow (Or.inl hd)

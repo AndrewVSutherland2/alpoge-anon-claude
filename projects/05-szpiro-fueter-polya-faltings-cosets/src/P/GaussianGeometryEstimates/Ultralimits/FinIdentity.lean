@@ -32,7 +32,7 @@ theorem Top.logHeightLeFinrank_3 {W : ConeActMulActionDepthData R} (hWeightedHom
   refine le_of_mul_le_mul_left ?_ (NNReal.coe_pos.2 pos)
   linarith [upper (Θ ⊞ ς • x), sq_nonneg (idealEqLog (Θ ⊞ ς • x) - idealEqLog Θ)]
 
-private theorem distEqMul_7 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (hc : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) (a b)
+private theorem distEqMul_7 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (hc : W.IsClean 𝔭 (Set.range (W.K Z))) (a b)
     {s t : ℝ≥0} (hst : s ≤ t) :
     dist (W.ν 𝔭 (W.K Z (a + s • b))) (W.ν 𝔭 (W.K Z (a + t • b))) = (t - s) * idealEqLog (W.K Z b) := by
   have nonneg : 0 ≤ ((t : ℝ) - s) * idealEqLog (W.K Z b) := mul_nonneg (sub_nonneg.2 hst) dist_nonneg
@@ -40,7 +40,7 @@ private theorem distEqMul_7 (hWeightedHomogeneousComponent : 𝔭.SubringLamCond
   simp only [Finset.mul_sum, Pi.add_apply, Pi.smul_apply, smul_eq_mul, NNReal.coe_add, NNReal.coe_mul]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
-theorem matrixPos_3 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (hc : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) (a b) :
+theorem matrixPos_3 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z) (hc : W.IsClean 𝔭 (Set.range (W.K Z))) (a b) :
     W.SubmoduleMatrixCondition_3 𝔭 (W.K Z a) (W.K Z b) := by
   intro x
   refine AsymptoticsMeasureRealNonnegTheory.xLeY_5 (W.limUnderAtTop 𝔭 x (W.ν 𝔭 (W.K Z a)) - matrixInProof x (W.K Z a)) fun ε pos le => ?_

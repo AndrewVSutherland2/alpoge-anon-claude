@@ -213,6 +213,13 @@ nxt = max(used_n) + 1; local = {}
 for w in sorted(LU['loc'], key=lambda w: (w.lower(), w)):
     if w in KEEP_LOCAL: continue
     local[w] = f'argumentInProof_{nxt}'; nxt += 1
+# words of the pass of 18 Dec that are also local names (data/localuses3.pkl, from a scan like the first): they take the
+# next numbers, so that the local words of 17 Dec keep theirs. `hU2Impl` reads as a hypothesis name and stays.
+l3 = W2 + '/data/localuses3.pkl'; local3 = {}
+if os.path.exists(l3):
+    for w in sorted(pickle.load(open(l3, 'rb'))['loc'], key=lambda w: (w.lower(), w)):
+        if w in local or w in KEEP_LOCAL or w == 'hU2Impl': continue
+        local[w] = local3[w] = f'argumentInProof_{nxt}'; nxt += 1
 # project-12 words used as local names in project 12: they read as the same local does in the other projects
 gp = W2 + '/data/scoped12-general.pkl'; local12 = {}
 if os.path.exists(gp):
@@ -229,7 +236,7 @@ labels = {}
 for w in LABELS:
     r_, k_ = bw.get(w, [0, 0])
     if r_ + k_ and r_ / (r_ + k_) >= 0.8: labels[w] = 'Auxiliary'
-print('local words:', len(local) - len(local12), '| project-12 words as local names:', len(local12), '| labels renamed:', sorted(labels), '| labels kept:', sorted(set(LABELS) - set(labels)))
+print('local words:', len(local) - len(local12) - len(local3), '| local words of 18 Dec:', len(local3), '| project-12 words as local names:', len(local12), '| labels renamed:', sorted(labels), '| labels kept:', sorted(set(LABELS) - set(labels)))
 # local notations whose word is false of them (found by scanning every `notation "word"`, macro and syntax line for the
 # words under review): `local notation "artinLSeries_9" => (Polynomial.X : Polynomial ℕ)` in two files of zilber-pink.
 # Kept: `AlgebraicNumbersImpl` (notation for AlgebraicClosure ℚ, true) and the tactic macro `proveClosedDistanceConstraints`.

@@ -120,7 +120,7 @@ theorem polynomialIdentity_2 {p : K × K} (hp : p ≠ 0) (a b : ℝ) :
   · exact inf_le_left.trans ((bot D).trans_le bot_le)
   rcases hb : D'.sectionCoeffCountAt b with _ | d'
   · exact inf_le_right.trans ((bot D').trans_le bot_le)
-  refine (h.ringHomBound hp d d').trans (SaturatedFamily.iSupMonoSubmoduleSystemLe (D''.monotoneInProof_18 ?_) p)
+  refine (h.ringHomBound hp d d').trans (SaturatedFamily.fiber_mono (D''.monotoneInProof_18 ?_) p)
   have ceil := Int.ceil_add_le a b
   have dEqAdd := h.dEqAdd
   simp only [Data.sectionCoeffCountAt] at ha hb ⊢

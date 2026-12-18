@@ -1,6 +1,6 @@
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.StabEqv
 import P.PureShimuraVarieties.HermitianSymmetricDomains.MulVecMemOfMulVecSingleMem
-import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.ProveClosedDistanceConstraints
+import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.CommutatorBoundAndPairClosure
 import P.SiegelModularVarieties.ArithmeticSubgroupGrowth.IdealIdentity
 
 set_option autoImplicit false

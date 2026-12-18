@@ -4,7 +4,7 @@ public import P.Framework.DyadicCycleBound.SparseCompaction.SumFinEqSumRangeExte
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+namespace ArithmeticProofFramework.DyadicCycleBound.KeyRanks
 open Finset hPowIdentity_7 Classical
 open W (F)
 open Comp (CompCondition normedFieldEqNorm valuationLeOne kIdentity powStrictBound injectiveInProof sumIdentity)
@@ -81,7 +81,7 @@ lemma eq_of_key_eq_of_bit_eq {x y : X} (a : T x = T y) (b : r x = r y) : x = y :
   rw [← h.xIdentity_14 y, (h x _).1 ⟨a.trans k.1, b ▸ k.2⟩, h.xIdentity_14]
 end FlipCondition
 
-lemma submoduleSystemIdentity_21 [Fintype X] [Fintype submoduleSubmonoidEnd] [Fintype Kv] {w : ℕ} (hX : card X ≤ 2 ^ w) {T : (ι → F) → X → submoduleSubmonoidEnd → F}
+lemma sumProductDefinableOn_comp_flip [Fintype X] [Fintype submoduleSubmonoidEnd] [Fintype Kv] {w : ℕ} (hX : card X ≤ 2 ^ w) {T : (ι → F) → X → submoduleSubmonoidEnd → F}
     {r : (ι → F) → X → F} {v o : (ι → F) → X → Kv → F} (hT : ∀ z k, CompCondition (T · z k)) (hr : ∀ z, CompCondition (r · z))
     (hvImpl : ∀ z k, CompCondition (v · z k)) (ho : ∀ z k, CompCondition (o · z k)) (φ : (ι → F) → X → X) :
     SumProductDefinableOn (fun x => FlipCondition (T x) (r x) (φ x)) (2000 * card X * (card submoduleSubmonoidEnd + card Kv + 2) * (w + 2) ^ 2)
@@ -108,4 +108,4 @@ lemma submoduleSystemIdentity_21 [Fintype X] [Fintype submoduleSubmonoidEnd] [Fi
   · rw [h.eq_of_key_eq_of_bit_eq e.1 e.2]
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+end ArithmeticProofFramework.DyadicCycleBound.KeyRanks

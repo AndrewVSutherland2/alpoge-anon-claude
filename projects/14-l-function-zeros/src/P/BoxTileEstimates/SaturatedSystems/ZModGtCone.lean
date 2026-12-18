@@ -38,10 +38,10 @@ private theorem measurableConditionIsSaturated_4 {f : ℝ → ℕ} (hfm : Measur
     exact absurd h (by omega)
 
 private theorem isSaturated_12 {f : ℝ → ℕ} (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) {q : ℕ} (c : Fin (q + 1) → ℕ)
-    (t : ℝ≥0) : MeasurableConditionCondition n (t • ProfileConeEstimates.artinLSeriesIsSaturated c f) := fun i => by
-  have : (t • ProfileConeEstimates.artinLSeriesIsSaturated c f) i = (t * (c i : ℝ≥0)) • ProfileConeEstimates.adjoinEqTop f := by
+    (t : ℝ≥0) : MeasurableConditionCondition n (t • ProfileConeEstimates.scaledStepProfile c f) := fun i => by
+  have : (t • ProfileConeEstimates.scaledStepProfile c f) i = (t * (c i : ℝ≥0)) • ProfileConeEstimates.adjoinEqTop f := by
     funext j μ
-    simp [ProfileConeEstimates.artinLSeriesIsSaturated, nsmul_eq_mul, mul_assoc]
+    simp [ProfileConeEstimates.scaledStepProfile, nsmul_eq_mul, mul_assoc]
   rw [this]
   exact measurableCondition_2 (measurableConditionIsSaturated_4 hfm hfnImpl) _
 

@@ -4,11 +4,11 @@ public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealDat
 public import P.ResidueBoxFamilies.OrderReduction.RationalPointGtSqrt
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardProdGt
 public import P.ResidueBoxFamilies.ProductApproximation.FamIdentity
-public import P.ResidueBoxFamilies.ProductApproximation.FamProductSubmodules
+public import P.ResidueBoxFamilies.ProductApproximation.DistLeAddPi
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.FamilyOperations.ActGt
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
 
@@ -131,7 +131,7 @@ theorem NeZeroMatrixToNNRealData.existsMatrixDiagonal {sc : UltrafilterTendstoAt
     filterLeB := ?_
     abv := ?_
     upper := ?_
-    mod := comapSubmodule_4 hbx (ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3.famProductSubmodules fun _ => I.mod)
+    mod := distLeAdd_comap hbx (ArtinLSeries.ProductFamilyEstimates.EnvBoxTheory_3.distLeAdd_pi fun _ => I.mod)
     hPowLeQ := I.hPowLeQ }, ?_⟩
   ·
     by_cases hX : ∃ X : MixedSampleSpace → BoxShearEstimates.Box (fun _ : (Φ × Fin N) × Fin (r + 1) => q), IsUniformLocal X

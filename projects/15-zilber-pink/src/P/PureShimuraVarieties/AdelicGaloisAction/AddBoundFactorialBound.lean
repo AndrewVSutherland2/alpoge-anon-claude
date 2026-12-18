@@ -55,7 +55,7 @@ theorem existsIsIntegralStar {D : Dt} {E} (p : Top.submoduleInProof_22 D E) (q :
       (g _ _ ⟨j, σ.trans τ, x, a, congrArg τ b, congrArg (S τ) s⟩).symm))
   choose w hw using fun i j => mem_bot.1 (aIdentity_16 ⊥ fun τ _ => congrFun₂ (r τ) i j)
   obtain rfl : (of w).map (algebraMap ℚ ℂ) = ω := Matrix.ext hw
-  have h := (scalarColumnImageEqToReal _ _ _).2 fun i => g _ _ (f i)
+  have h := (mul_eq_mul_diagonal_iff _ _ _).2 fun i => g _ _ (f i)
   have u := @Matrix.map_injective (Fin D.n) (Fin D.n) _ _ _ (algebraMap ℚ ℂ).injective
   refine ⟨of w, fun x => u (Matrix.map_mul.trans (Eq.trans ?_ Matrix.map_mul.symm)), u ((aevalIdentity_47 _ _ _).trans
     (((aevalIffEval_3 e h).2 fun i => ?_).trans (Matrix.map_zero _ (map_zero _)).symm)), fun μ v a b => ?_⟩

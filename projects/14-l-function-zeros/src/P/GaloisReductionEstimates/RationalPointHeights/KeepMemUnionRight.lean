@@ -37,26 +37,26 @@ def sumMemSubmodule_2 (h : RenamingKeepKeepData g I I') (ω : MixedSampleSpace) 
     have e : ∀ n ∈ I ∪ I', linearIndependentIdentity I' ω (submoduleSize I' (g.1 (linearIndependentIdentity I' ω x))) n = g.1 (linearIndependentIdentity I' ω x) n := by
       intro n hn
       by_cases h' : n ∈ I'
-      · rw [artinLSeriesEq_2 _ _ h']
+      · rw [overwrite_apply_of_mem _ _ h']
         rfl
       · have hI : n ∈ I := (Finset.mem_union.1 hn).resolve_right h'
-        rw [artinLSeriesEq_3 _ _ h', h.keep _ n hI, artinLSeriesEq_3 _ _ h']
+        rw [overwrite_apply_of_notMem _ _ h', h.keep _ n hI, overwrite_apply_of_notMem _ _ h']
     funext m
     have e' := h.realZMODCondition e m.1 (Finset.mem_union_right _ m.2)
     show g.1.symm (linearIndependentIdentity I' ω (submoduleSize I' (g.1 (linearIndependentIdentity I' ω x)))) m.1 = x m
-    rw [e', Equiv.symm_apply_apply, artinLSeriesEq_2 _ _ m.2]
+    rw [e', Equiv.symm_apply_apply, overwrite_apply_of_mem _ _ m.2]
   right_inv x := by
     have e : ∀ n ∈ I ∪ I', linearIndependentIdentity I' ω (submoduleSize I' (g.1.symm (linearIndependentIdentity I' ω x))) n = g.1.symm (linearIndependentIdentity I' ω x) n := by
       intro n hn
       by_cases h' : n ∈ I'
-      · rw [artinLSeriesEq_2 _ _ h']
+      · rw [overwrite_apply_of_mem _ _ h']
         rfl
       · have hI : n ∈ I := (Finset.mem_union.1 hn).resolve_right h'
-        rw [artinLSeriesEq_3 _ _ h', h.keepEquivMem _ n hI, artinLSeriesEq_3 _ _ h']
+        rw [overwrite_apply_of_notMem _ _ h', h.keepEquivMem _ n hI, overwrite_apply_of_notMem _ _ h']
     funext m
     have e' := h.congr e m.1 (Finset.mem_union_right _ m.2)
     show g.1 (linearIndependentIdentity I' ω (submoduleSize I' (g.1.symm (linearIndependentIdentity I' ω x)))) m.1 = x m
-    rw [e', Equiv.apply_symm_apply, artinLSeriesEq_2 _ _ m.2]
+    rw [e', Equiv.apply_symm_apply, overwrite_apply_of_mem _ _ m.2]
 
 theorem RenamingKeepKeepData.submoduleSizeIdentity_20 (h : RenamingKeepKeepData g I I') (ω : MixedSampleSpace) : submoduleSize I' (g.1 ω) = sumMemSubmodule_2 h ω (submoduleSize I' ω) := by
   show submoduleSize I' (g.1 ω) = submoduleSize I' (g.1 (linearIndependentIdentity I' ω (submoduleSize I' ω)))
@@ -67,17 +67,17 @@ theorem RenamingKeepKeepData.algEq (h : RenamingKeepKeepData g I I') {ω ω' : M
   have e : ∀ n ∈ I ∪ I', linearIndependentIdentity I' ω x n = linearIndependentIdentity I' ω' x n := by
     intro n hn
     by_cases h' : n ∈ I'
-    · rw [artinLSeriesEq_2 _ _ h', artinLSeriesEq_2 _ _ h']
-    · rw [artinLSeriesEq_3 _ _ h', artinLSeriesEq_3 _ _ h']
+    · rw [overwrite_apply_of_mem _ _ h', overwrite_apply_of_mem _ _ h']
+    · rw [overwrite_apply_of_notMem _ _ h', overwrite_apply_of_notMem _ _ h']
       exact hω n ((Finset.mem_union.1 hn).resolve_right h')
   exact congrArg Fin.val (h.congr e m.1 (Finset.mem_union_right _ m.2))
 
 theorem RenamingKeepKeepData.submoduleSizeIdentity_17 (h : RenamingKeepKeepData g I I') (ω : MixedSampleSpace) : g.1 ω = linearIndependentIdentity I' ω (sumMemSubmodule_2 h ω (submoduleSize I' ω)) := by
   funext n
   by_cases h' : n ∈ I'
-  · rw [artinLSeriesEq_2 _ _ h', ← h.submoduleSizeIdentity_20]
+  · rw [overwrite_apply_of_mem _ _ h', ← h.submoduleSizeIdentity_20]
     rfl
-  · rw [artinLSeriesEq_3 _ _ h']
+  · rw [overwrite_apply_of_notMem _ _ h']
     by_cases hI : n ∈ I
     · exact h.keep ω n hI
     · exact h.keepEq ω (by simp [hI, h'])

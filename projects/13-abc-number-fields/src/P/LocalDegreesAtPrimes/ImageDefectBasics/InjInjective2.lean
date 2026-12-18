@@ -15,18 +15,18 @@ namespace Arithmetic.AllDegreesForm.GaussianGeometryEstimates.SubBigOperatorsThe
 theorem subIdentityGrpOver : MatrixSubCondition :=
   hqNatCastNeZero (ElimConditionValuationCondition.divisorsBoundMatrixIdentity (ElimConditionValuationCondition.grpOverSubmoduleSystem ElimConditionValuationCondition.subIdentity_23)) (ElimConditionValuationCondition.evalDistinctMulLeMulOfNonnegLeft ElimConditionValuationCondition.degIdentityEquivFin)
     (ElimConditionValuationCondition.cutDirectSum ElimConditionValuationCondition.degIdentityEquivFin)
-    (ElimConditionValuationCondition.submoduleSystemSub_15 (ElimConditionValuationCondition.matrixGrpOver ElimConditionValuationCondition.subIdentity_23)
+    (ElimConditionValuationCondition.integralMapDegreeDefect_smul_inclRight (ElimConditionValuationCondition.matrixGrpOver ElimConditionValuationCondition.subIdentity_23)
         (ElimConditionValuationCondition.castRingHomMatrix ElimConditionValuationCondition.subIdentity_23) ElimConditionValuationCondition.degIdentityEquivFin)
     (ElimConditionValuationCondition.unfoldTsumCongrMap (ElimConditionValuationCondition.grpOver_4 ElimConditionValuationCondition.subIdentity_23))
 
-theorem arithmeticAllDegreesForm_18 : PrimesLogCondition_2 := oneBoundOneLePow (subDirectSumSubmodules_2 subIdentityGrpOver submoduleSystemInf_2) lamDegIdentity
+theorem arithmeticAllDegreesForm_18 : PrimesLogCondition_2 := oneBoundOneLePow (le_deg_comap subIdentityGrpOver deg_graph_le_deg_comap) lamDegIdentity
 
 theorem arithmeticAllDegreesForm_27 : PadicValIntENNRealTheory.LogDegCondition_2 := PadicValIntENNRealTheory.gamSumEmpty arithmeticAllDegreesForm_18
 
 theorem arithmeticAllDegreesForm_32 : InjectiveSupportMonomialCondition := detCastDet
 
 theorem finInProof_9 : LogFinrankLogCondition :=
-  fiberSumMap finInProof_10 integralFinsetSumIntegrable submoduleSystemSub_10 matrixFinCases logLogBound arithmeticAllDegreesForm_18
+  fiberSumMap finInProof_10 integralFinsetSumIntegrable deg_eq_zero_of_fin_zero matrixFinCases logLogBound arithmeticAllDegreesForm_18
 
 theorem injInjective_4 : PrimesBelowCondition :=
   valueNonnegUnit pairwiseSubDivisibility subNonnegTransGe distLeRange injInjective_2 arithmeticAllDegreesForm_18

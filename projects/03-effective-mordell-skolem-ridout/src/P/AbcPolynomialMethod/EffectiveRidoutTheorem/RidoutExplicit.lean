@@ -19,13 +19,13 @@ theorem ridoutWith_3 {C C' : ℕ → ℕ → ℕ} (h : ∀ d t, 2 ≤ d → C d 
     have h₂ : 0 ≤ logSum S := Finset.sum_nonneg fun l _ => Real.log_natCast_nonneg l
     linarith)) hY
 
-theorem explicitConstantsFormPoly (d t : ℕ) : D.ExplicitConstantsFormImpl.Poly (d + t) 30 (arithmeticRoth_13 (logInProof_29 (d + 2) t) (d + 2) (arithmeticRoth_9 t) + 1) := by
+theorem explicitConstantsFormPoly (d t : ℕ) : D.ExplicitConstantsFormImpl.Poly (d + t) 30 (auxParamE (logInProof_29 (d + 2) t) (d + 2) (twelveFoldIndex t) + 1) := by
   have differentiableOnEqExp : Nat.log 2 (d + 2) < d + 2 := Nat.lt_two_pow_self.trans_le (Nat.pow_log_le_self 2 (by omega))
   have hd : D.ExplicitConstantsFormImpl.Poly (d + t) 1 d := by rw [D.ExplicitConstantsFormImpl.Poly, pow_one]; omega
   have ht : D.ExplicitConstantsFormImpl.Poly (d + t) 1 t := by rw [D.ExplicitConstantsFormImpl.Poly, pow_one]; omega
   have hl : D.ExplicitConstantsFormImpl.Poly (d + t) 1 (Nat.log 2 (d + 2)) := by rw [D.ExplicitConstantsFormImpl.Poly, pow_one]; omega
   generalize d + t = y at hd ht hl ⊢
-  delta arithmeticRoth_13 logInProof_29 arithmeticRoth_9
+  delta auxParamE logInProof_29 twelveFoldIndex
   apply D.ExplicitConstantsFormImpl.Poly.mono
   case h =>
     repeat' with_reducible first
@@ -49,7 +49,7 @@ theorem logLePow_107 (d t : ℕ) : 2 ^ (2 * (logInProof_29 (d + 2) t - 1)) ≤ (
   exact Nat.mul_le_mul (Nat.pow_le_pow_left hL _) (Nat.pow_le_pow_left (by omega) _)
 
 theorem explicitConstantsFormPoly_2 (d t : ℕ) : D.ExplicitConstantsFormImpl.Poly ((d + t + 2) ^ (2 * d + 4) ^ (24 * (t + 1) ^ 2 + 2)) 30
-    (factorialInProof_5 (2 * (logInProof_29 (d + 2) t - 1)) (arithmeticRoth_13 (logInProof_29 (d + 2) t) (d + 2) (arithmeticRoth_9 t))) := by
+    (factorialInProof_5 (2 * (logInProof_29 (d + 2) t - 1)) (auxParamE (logInProof_29 (d + 2) t) (d + 2) (twelveFoldIndex t))) := by
   rw [D.ExplicitConstantsFormImpl.Poly, factorialInProof_5]
   exact (((Nat.pow_le_pow_left (explicitConstantsFormPoly d t) _).trans
     (Nat.pow_le_pow_right (by positivity) (logLePow_107 d t))).trans_eq (pow_right_comm _ _ _)).trans
@@ -65,9 +65,9 @@ theorem ridoutExplicitBound (d t : ℕ) : logInProof_48 (factorialInProof_72 Dep
   have hd : D.ExplicitConstantsFormImpl.Poly z 1 d := by rw [D.ExplicitConstantsFormImpl.Poly, pow_one]; omega
   have ht : D.ExplicitConstantsFormImpl.Poly z 1 t := by rw [D.ExplicitConstantsFormImpl.Poly, pow_one]; omega
   have hl : D.ExplicitConstantsFormImpl.Poly z 1 (Nat.log 2 (d + 2)) := by rw [D.ExplicitConstantsFormImpl.Poly, pow_one]; omega
-  delta logInProof_48 factorialInProof_72 arithmeticRoth_20 arithmeticRoth_10 DepZMODTheory.sizeMvPolynomial factorialInProof_37 factorialInProof_27 factorialInProof_9
-  generalize factorialInProof_5 (2 * (logInProof_29 (d + 2) t - 1)) (arithmeticRoth_13 (logInProof_29 (d + 2) t) (d + 2) (arithmeticRoth_9 t)) = m at hOneIdentity_13 ⊢
-  delta arithmeticRoth_12 arithmeticRoth_13 arithmeticRoth_23 arithmeticRoth_24 logInProof_29 arithmeticRoth_9
+  delta logInProof_48 factorialInProof_72 generalPairThreshold vanishingThreshold DepZMODTheory.sizeMvPolynomial factorialInProof_37 factorialInProof_27 factorialInProof_9
+  generalize factorialInProof_5 (2 * (logInProof_29 (d + 2) t - 1)) (auxParamE (logInProof_29 (d + 2) t) (d + 2) (twelveFoldIndex t)) = m at hOneIdentity_13 ⊢
+  delta auxParamK auxParamE auxParamR auxParamNu logInProof_29 twelveFoldIndex
   apply D.ExplicitConstantsFormImpl.ExpCondition_11.mono
   case h =>
     repeat' with_reducible first

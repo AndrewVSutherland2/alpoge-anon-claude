@@ -1,5 +1,5 @@
 module
-public import P.ThetaIntegralModels.ThetaConstants.Siegel
+public import P.ThetaIntegralModels.ThetaConstants.ThetaWithCharacteristics
 public import P.ThetaIntegralModels.KrullDimension.ArithmeticAbelianHeightsCondition
 
 @[expose] public section
@@ -30,7 +30,7 @@ abbrev idealMvPolynomial_3 (M : ℕ) (E : ε → Matrix (Fin g) (Fin g) ℂ → 
 abbrev MvPolynomialFrameCarrier (M : ℕ) (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) : Type :=
   MvPolynomial (CharZeroDerivationRankGermData g M ⊕ (Frame g M ⊕ ε)) ℚ ⧸ idealMvPolynomial_3 M E
 
-def MatrixSiegelCondition (g M : ℕ) (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) (heightOneSpectrum_37 : ε → ℕ) : Prop :=
+def GoodThetaFrameRelations (g M : ℕ) (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) (heightOneSpectrum_37 : ε → ℕ) : Prop :=
   ∃ _ : (idealMvPolynomial_3 M E).IsPrime,
     (∀ P ∈ idealMvPolynomial_3 M E, ∀ m,
       weightedHomogeneousComponent (frameInProof_49 g M heightOneSpectrum_37) m P ∈ idealMvPolynomial_3 M E) ∧
@@ -82,7 +82,7 @@ def IdealMvPolynomialCondition_86 (g M : ℕ) : Prop :=
 
 def MatrixCondition_51 : Prop :=
   IdealMvPolynomialCondition_33 → ∀ (g M : ℕ) (ε : Type) [Finite ε]
-    (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) (heightOneSpectrum_37 : ε → ℕ), MatrixSiegelCondition g M E heightOneSpectrum_37 →
+    (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) (heightOneSpectrum_37 : ε → ℕ), GoodThetaFrameRelations g M E heightOneSpectrum_37 →
     IdealMvPolynomialCondition_86 g M
 
 def ArithmeticAbelianHeightsCondition_243 : Prop :=
@@ -90,7 +90,7 @@ def ArithmeticAbelianHeightsCondition_243 : Prop :=
 
 theorem arithmeticAbelianHeights_171 (h₁ : MatrixCondition_51) (h₂ : ArithmeticAbelianHeightsCondition_243)
     (hN : IdealMvPolynomialCondition_33) (g M : ℕ) (ε : Type) [Finite ε]
-    (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) (heightOneSpectrum_37 : ε → ℕ) (hA : MatrixSiegelCondition g M E heightOneSpectrum_37) :
+    (E : ε → Matrix (Fin g) (Fin g) ℂ → ℂ) (heightOneSpectrum_37 : ε → ℕ) (hA : GoodThetaFrameRelations g M E heightOneSpectrum_37) :
     IdealMvPolynomialCondition_73 g M :=
   h₂ g M (h₁ hN g M ε E heightOneSpectrum_37 hA)
 

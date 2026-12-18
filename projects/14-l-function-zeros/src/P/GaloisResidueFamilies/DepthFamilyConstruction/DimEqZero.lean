@@ -67,9 +67,9 @@ theorem valueEqZero_1371 {m q : ℕ} [NeZero q] {b : MeasurableBddAboveCarrier L
 
 theorem distLePow_62 (hc : 1 ≤ c) (hc2Impl : 2 ≤ c) {g : TendstoFinsetSumCondition} {m q : ℕ} [NeZero q] {b : MeasurableBddAboveCarrier L}
     {X : MixedSampleSpace → expIdentity w.D q} (hb : MeasurableBddAboveCarrier.subringInProof_3 g m b) (tb : lamInProof w sc c B m b)
-    (isTranscendenceBasisEmpty : lamInProof w sc c B m (NatFloorMeasurableFromNatTheory.artinLSeries_54 ⟨sc.e, sc.valuePos.le⟩ b)) (hq : IntegralIdentityLogCondition w sc m q) (hX : IsUniformLocal X)
+    (isTranscendenceBasisEmpty : lamInProof w sc c B m (NatFloorMeasurableFromNatTheory.quantize ⟨sc.e, sc.valuePos.le⟩ b)) (hq : IntegralIdentityLogCondition w sc m q) (hX : IsUniformLocal X)
     (hA : (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * m * (g.K * g.η) ≤ sc.T ^ 4) :
-    dist (R.fractionRingAlgebraMap b q X) (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ⟨sc.e, sc.valuePos.le⟩ b) q X) ≤ 2 * (sc.e * sc.T ^ 2) := by
+    dist (R.fractionRingAlgebraMap b q X) (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ⟨sc.e, sc.valuePos.le⟩ b) q X) ≤ 2 * (sc.e * sc.T ^ 2) := by
   have h1 := R.distLePow_27 hc hc2Impl tb isTranscendenceBasisEmpty hq hX
   have h2 := NatFloorMeasurableFromNatTheory.cardBound_198 hb (ε := ⟨sc.e, sc.valuePos.le⟩) sc.valuePos
   have h3 : (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * m * (((⟨sc.e, sc.valuePos.le⟩ : ℝ≥0) : ℝ)) ^ 2 * (g.K * g.η) ≤
@@ -80,8 +80,8 @@ theorem distLePow_62 (hc : 1 ≤ c) (hc2Impl : 2 ≤ c) {g : TendstoFinsetSumCon
       _ ≤ sc.e ^ 2 * sc.T ^ 4 := mul_le_mul_of_nonneg_left hA (sq_nonneg _)
       _ = (sc.e * sc.T ^ 2) ^ 2 := by ring
   have he0 := sc.valuePos
-  have h4 : √(rangeIoi_12 m b (NatFloorMeasurableFromNatTheory.artinLSeries_54 ⟨sc.e, sc.valuePos.le⟩ b)) ≤ sc.e * sc.T ^ 2 := by
-    calc √(rangeIoi_12 m b (NatFloorMeasurableFromNatTheory.artinLSeries_54 ⟨sc.e, sc.valuePos.le⟩ b)) ≤ √((sc.e * sc.T ^ 2) ^ 2) :=
+  have h4 : √(rangeIoi_12 m b (NatFloorMeasurableFromNatTheory.quantize ⟨sc.e, sc.valuePos.le⟩ b)) ≤ sc.e * sc.T ^ 2 := by
+    calc √(rangeIoi_12 m b (NatFloorMeasurableFromNatTheory.quantize ⟨sc.e, sc.valuePos.le⟩ b)) ≤ √((sc.e * sc.T ^ 2) ^ 2) :=
           Real.sqrt_le_sqrt (h2.trans h3)
       _ = sc.e * sc.T ^ 2 := Real.sqrt_sq (by positivity)
   linarith
@@ -174,8 +174,8 @@ theorem dimEqZero (g : TendstoFinsetSumCondition) (hc : 1 ≤ c) (hc2Impl : 2 �
       ∃ (m : ℕ) (a a' : MeasurableBddAboveCarrier L) (X : MixedSampleSpace → expIdentity w.D ((i.2.2 : ℕ) + 1)), 1 ≤ m ∧ m ≤ sc.n ∧ MeasurableBddAboveCarrier.subringInProof_3 g m a ∧
         MeasurableBddAboveCarrier.subringInProof_3 g m a' ∧ IntegralIdentityLogCondition w sc m ((i.2.2 : ℕ) + 1) ∧ IsUniformLocal X ∧ NatFloorMeasurableFromNatTheory.encodeBound_2 g sc.n N ε a = i.1 ∧
         NatFloorMeasurableFromNatTheory.encodeBound_2 g sc.n N ε a' = i.2.1 ∧
-        dist p.1 (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a) ((i.2.2 : ℕ) + 1) X) ≤ sc.e / sc.T ^ 2 ∧
-        dist p.2 (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a') ((i.2.2 : ℕ) + 1) X) ≤ sc.e / sc.T ^ 2
+        dist p.1 (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a) ((i.2.2 : ℕ) + 1) X) ≤ sc.e / sc.T ^ 2 ∧
+        dist p.2 (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a') ((i.2.2 : ℕ) + 1) X) ≤ sc.e / sc.T ^ 2
   let ℓ : C × C × Fin (Q + 1) → w.W.M.F × w.W.M.F := fun i =>
     if h : ∃ p, Spec i p then h.choose else (0, 0)
   have hℓ : ∀ i, (∃ p, Spec i p) → Spec i (ℓ i) := fun i h => by
@@ -221,8 +221,8 @@ theorem dimEqZero (g : TendstoFinsetSumCondition) (hc : 1 ≤ c) (hc2Impl : 2 �
       omega
     have ta : lamInProof w sc c B m a := ⟨hm, hmn, g, hg, hB, ha⟩
     have hLamEqHa : lamInProof w sc c B m a' := ⟨hm, hmn, g, hg, hB, ha'⟩
-    have t0 : lamInProof w sc c B m (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a) := ⟨hm, hmn, g, hg, hB, NatFloorMeasurableFromNatTheory.subringInProof_307 ε ha⟩
-    have hZeroLtOneDistinct : lamInProof w sc c B m (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a') := ⟨hm, hmn, g, hg, hB, NatFloorMeasurableFromNatTheory.subringInProof_307 ε ha'⟩
+    have t0 : lamInProof w sc c B m (NatFloorMeasurableFromNatTheory.quantize ε a) := ⟨hm, hmn, g, hg, hB, NatFloorMeasurableFromNatTheory.subringInProof_307 ε ha⟩
+    have hZeroLtOneDistinct : lamInProof w sc c B m (NatFloorMeasurableFromNatTheory.quantize ε a') := ⟨hm, hmn, g, hg, hB, NatFloorMeasurableFromNatTheory.subringInProof_307 ε ha'⟩
     let i : C × C × Fin (Q + 1) := (NatFloorMeasurableFromNatTheory.encodeBound_2 g sc.n N ε a, NatFloorMeasurableFromNatTheory.encodeBound_2 g sc.n N ε a', ⟨k, hk⟩)
     have hi : ∃ p, Spec i p := by
       obtain ⟨y, hyr, distInProof_13⟩ := R.approx X t0 hq hX
@@ -231,15 +231,15 @@ theorem dimEqZero (g : TendstoFinsetSumCondition) (hc : 1 ≤ c) (hc2Impl : 2 �
       obtain ⟨n2Impl, p2⟩ := R.polynomialIffBound_5 hc hc2Impl hZeroLtOneDistinct hq hX hd y' hDistIdentity_11
       exact ⟨(y, y'), hyr, hArithmeticIdentity_9, n1, n2Impl, p1, p2, m, a, a', X, hm, hmn, ha, ha', hq, hX, rfl, rfl, distInProof_13, hDistIdentity_11⟩
     obtain ⟨-, -, -, -, -, -, m₁, a₁, a₁', X₁, -, hm₁, ha₁, hIsRat_9, -, hX₁, hc₁, hMaxEqLeTrans_3, hd₁, hDistEqMulLeMulOfNonnegLeft⟩ := hℓ i hi
-    have he₁ : NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a₁ = NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a := NatFloorMeasurableFromNatTheory.artinLSeriesIdentity_4 le_rfl ha₁ ha hm₁ hmn hc₁
-    have hTMemRange_2 : NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a₁' = NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a' :=
-      NatFloorMeasurableFromNatTheory.artinLSeriesIdentity_4 le_rfl hIsRat_9 ha' hm₁ hmn hMaxEqLeTrans_3
+    have he₁ : NatFloorMeasurableFromNatTheory.quantize ε a₁ = NatFloorMeasurableFromNatTheory.quantize ε a := NatFloorMeasurableFromNatTheory.quantize_eq_of_encode_eq le_rfl ha₁ ha hm₁ hmn hc₁
+    have hTMemRange_2 : NatFloorMeasurableFromNatTheory.quantize ε a₁' = NatFloorMeasurableFromNatTheory.quantize ε a' :=
+      NatFloorMeasurableFromNatTheory.quantize_eq_of_encode_eq le_rfl hIsRat_9 ha' hm₁ hmn hMaxEqLeTrans_3
     rw [he₁] at hd₁
     rw [hTMemRange_2] at hDistEqMulLeMulOfNonnegLeft
     obtain ⟨γ, hγ⟩ := conj' hX₁.1 hX.1 (fun x => (hX₁.2 x).trans (hX.2 x).symm)
-    have algebraMapInProof_147 : γ • R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a) (k + 1) X₁ = R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a) (k + 1) X := by
+    have algebraMapInProof_147 : γ • R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a) (k + 1) X₁ = R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a) (k + 1) X := by
       rw [R.eqv t0 hq γ X₁ hX₁, hγ]
-    have hOfReal : γ • R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a') (k + 1) X₁ = R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a') (k + 1) X := by
+    have hOfReal : γ • R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a') (k + 1) X₁ = R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a') (k + 1) X := by
       rw [R.eqv hZeroLtOneDistinct hq γ X₁ hX₁, hγ]
     have hA : (Fintype.card (L ≃ₐ[ℚ] L) : ℝ) * m * (g.K * g.η) ≤ sc.T ^ 4 := by
       have hMulEqMulNonneg_18 : 0 ≤ (g.K : ℝ) * g.η := mul_nonneg (Nat.cast_nonneg _) g.hValuePos_2.le
@@ -257,8 +257,8 @@ theorem dimEqZero (g : TendstoFinsetSumCondition) (hc : 1 ≤ c) (hc2Impl : 2 �
     have hpos : 0 ≤ sc.e * sc.T ^ 2 := by positivity
     refine ⟨R.valueEqZero_1371 ta hq hX, R.valueEqZero_1371 hLamEqHa hq hX, i, γ, ?_, ?_⟩
     · calc dist (R.fractionRingAlgebraMap a (k + 1) X) (γ • (ℓ i).1)
-          ≤ dist (R.fractionRingAlgebraMap a (k + 1) X) (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a) (k + 1) X) +
-              dist (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a) (k + 1) X) (γ • (ℓ i).1) := dist_triangle _ _ _
+          ≤ dist (R.fractionRingAlgebraMap a (k + 1) X) (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a) (k + 1) X) +
+              dist (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a) (k + 1) X) (γ • (ℓ i).1) := dist_triangle _ _ _
         _ ≤ 2 * (sc.e * sc.T ^ 2) + sc.e / sc.T ^ 2 := by
           gcongr
           · exact R.distLePow_62 hc hc2Impl ha ta t0 hq hX hA
@@ -266,8 +266,8 @@ theorem dimEqZero (g : TendstoFinsetSumCondition) (hc : 1 ≤ c) (hc2Impl : 2 �
             exact hd₁
         _ ≤ 10 * (sc.e * sc.T ^ 2) := by linarith
     · calc dist (R.fractionRingAlgebraMap a' (k + 1) X) (γ • (ℓ i).2)
-          ≤ dist (R.fractionRingAlgebraMap a' (k + 1) X) (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a') (k + 1) X) +
-              dist (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.artinLSeries_54 ε a') (k + 1) X) (γ • (ℓ i).2) := dist_triangle _ _ _
+          ≤ dist (R.fractionRingAlgebraMap a' (k + 1) X) (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a') (k + 1) X) +
+              dist (R.fractionRingAlgebraMap (NatFloorMeasurableFromNatTheory.quantize ε a') (k + 1) X) (γ • (ℓ i).2) := dist_triangle _ _ _
         _ ≤ 2 * (sc.e * sc.T ^ 2) + sc.e / sc.T ^ 2 := by
           gcongr
           · exact R.distLePow_62 hc hc2Impl ha' hLamEqHa hZeroLtOneDistinct hq hX hA

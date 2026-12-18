@@ -19,7 +19,7 @@ theorem columnImageInclusion (v : σ → ℚ) {U U' : M.Sub Unit} (h : U ≤ U')
   monoIdentity _ h
 
 theorem columnImageIdentity (v : σ → ℚ) (U U' : M.Sub Unit) : columnImage v (U ⊔ U') = columnImage v U ⊔ columnImage v U' :=
-  Sub.subDirectSumSubmodules _ _ _
+  Sub.map_sup _ _ _
 
 theorem columnImageBound (v : σ → ℚ) (U : M.Sub Unit) : columnImage v U ≤ pow σ U := by
   have h := arithmeticActionSumMemLe (M := M) (Matrix.of fun (i : σ) (_ : Unit) => v i) U

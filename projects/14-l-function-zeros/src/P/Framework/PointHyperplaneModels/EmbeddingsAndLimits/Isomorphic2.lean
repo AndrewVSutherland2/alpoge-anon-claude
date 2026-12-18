@@ -18,7 +18,7 @@ theorem stepIff_3 {x : ∀ i, (M i).F} {y : M'.F} :
   rw [h a]
   exact iInf_congr fun b => iInf_congr fun _ => congrArg (U.hom.app Unit)
     (SubmoduleSystem.Sub.ext fun w => SubmoduleSystem.iffSubmoduleMemIInf_2.trans (hA b w).symm)
-theorem StepIciData.isomorphicImpl {x : ∀ i, (M i).F} {y y' : M'.F} (h : StepIciData U x y) (h' : StepIciData U x y') : y = y' :=
+theorem StepIciData.unique {x : ∀ i, (M i).F} {y y' : M'.F} (h : StepIciData U x y) (h' : StepIciData U x y') : y = y' :=
   L2Filtration.ext (funext fun a => (stepIff_3.1 h a).trans (stepIff_3.1 h' a).symm)
 theorem ofForallLamIdentity {x : ∀ i, (M i).F} {R : ℝ≥0} (h : ∀ i, (x i).LowStepFtopData R) : FilterDistCondition 𝒰 x :=
   L2Filtration.FilterDistCondition.lowInt R (.of_forall fun i => (h i).lamIdentity_2)

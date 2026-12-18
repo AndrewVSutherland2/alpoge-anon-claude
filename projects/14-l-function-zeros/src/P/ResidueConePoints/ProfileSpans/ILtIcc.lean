@@ -1,6 +1,6 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 import P.ResidueConePoints.ProfileSpans.OfBlowupDataOfSeq
 import P.ResidueConePoints.ProfileSpans.SqrtBound
@@ -59,17 +59,17 @@ private theorem measurableCondition_66 {a : ℕ → ℝ → ℝ≥0} (ha : ZeroF
   · simp [hz i hi]
 
 private theorem isSaturatedIdentity_3 {q : ℕ} (c : Fin (q + 1) → ℕ) (t : ℝ≥0) (i : Fin (q + 1)) :
-    (t • ProfileConeEstimates.artinLSeriesIsSaturated c f) i = (t * (c i : ℝ≥0)) • ProfileConeEstimates.adjoinEqTop f := by
+    (t • ProfileConeEstimates.scaledStepProfile c f) i = (t * (c i : ℝ≥0)) • ProfileConeEstimates.adjoinEqTop f := by
   funext j μ
-  simp [ProfileConeEstimates.artinLSeriesIsSaturated, nsmul_eq_mul, mul_assoc]
+  simp [ProfileConeEstimates.scaledStepProfile, nsmul_eq_mul, mul_assoc]
 
 private theorem isSaturated_11 (hfm : Measurable f) (hfnImpl : ∀ μ, f μ ≤ n) {q : ℕ} (c : Fin (q + 1) → ℕ) (t : ℝ≥0) :
-    MeasurableConditionCondition n (t • ProfileConeEstimates.artinLSeriesIsSaturated c f) := fun i => by
+    MeasurableConditionCondition n (t • ProfileConeEstimates.scaledStepProfile c f) := fun i => by
   rw [isSaturatedIdentity_3]
   exact measurableCondition_66 (measurableConditionIsSaturated_3 hfm hfnImpl) _
 
 private theorem isSaturatedLeMul {q : ℕ} (c : Fin (q + 1) → ℕ) (K : ℕ) (hc : ∀ i, c i ≤ K) (t : ℝ≥0)
-    (i : Fin (q + 1)) (μ : ℝ) : (t • ProfileConeEstimates.artinLSeriesIsSaturated c f) i 0 μ ≤ t * (K : ℝ≥0) := by
+    (i : Fin (q + 1)) (μ : ℝ) : (t • ProfileConeEstimates.scaledStepProfile c f) i 0 μ ≤ t * (K : ℝ≥0) := by
   rw [isSaturatedIdentity_3]
   simp only [Pi.smul_apply, smul_eq_mul, mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ zero_le
@@ -162,9 +162,9 @@ private theorem isSaturatedGtMul (hϖ : 0 < ϖ) (hfm : Measurable f) (hfnImpl : 
   intro E E' hE
   have hT₁ := isSaturated_11 hfm hfnImpl (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) ϖ
   have hT₃ := isSaturated_11 hfm hfnImpl (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) ϖ
-  have hb₁ : ∀ i, ∀ μ ∈ windowRange p, (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f) i 0 μ ≤
+  have hb₁ : ∀ i, ∀ μ ∈ windowRange p, (ϖ • ProfileConeEstimates.scaledStepProfile (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f) i 0 μ ≤
       ϖ * ((0 : ℕ) : ℝ≥0) := fun i μ _ => isSaturatedLeMul _ _ (fun i => by omega) ϖ i μ
-  have hMulIdentity_15 : ∀ i, ∀ μ ∈ windowRange p, (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) f) i 0 μ ≤
+  have hMulIdentity_15 : ∀ i, ∀ μ ∈ windowRange p, (ϖ • ProfileConeEstimates.scaledStepProfile (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) f) i 0 μ ≤
       ϖ * ((4 * r : ℕ) : ℝ≥0) := fun i μ _ => isSaturatedLeMul _ _ (fun i => by omega) ϖ i μ
   have hS : IsUniformLocal (pairVariables (fun ω => E ω + E' ω) E') := IndepIsDenseTheory.addGt_2 hE
   have hT : IsUniformLocal E' := ExportDependsOnTheory.submoduleHASubmodule hE
@@ -175,9 +175,9 @@ private theorem isSaturatedGtMul (hϖ : 0 < ϖ) (hfm : Measurable f) (hfnImpl : 
   obtain ⟨h₁₂, h₁₃, h₂₃⟩ := idealInclusionDistinct_2 (p := p)
   let c : OnePoint (ZMod p) → ℝ≥0 := fun v =>
     if v = SpecAlgebraicClosureCarrier.idealInclusion p none then ϖ * ((4 * r : ℕ) : ℝ≥0) else ϖ * ((0 : ℕ) : ℝ≥0)
-  let L := ProfileConeEstimates.onePointZMod_8 S n (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f)
-    (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f)
-    (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) f)
+  let L := ProfileConeEstimates.onePointZMod_8 S n (ϖ • ProfileConeEstimates.scaledStepProfile (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f)
+    (ϖ • ProfileConeEstimates.scaledStepProfile (fun i : Fin (0 + 1) => 3 * (0 - (i : ℕ))) f)
+    (ϖ • ProfileConeEstimates.scaledStepProfile (fun i : Fin (0 + 1) => 4 * (0 - (i : ℕ) + r)) f)
   have hlab : ∀ v, L (fun ω => E ω + E' ω) v ⊞₂ c v • entropyFiltration W E' = L E v ⊞₂ c v • entropyFiltration W E' := by
     intro v
     dsimp only [L, c]

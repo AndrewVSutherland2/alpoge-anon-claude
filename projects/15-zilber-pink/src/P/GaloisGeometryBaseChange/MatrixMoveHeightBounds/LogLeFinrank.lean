@@ -149,7 +149,7 @@ theorem logLeFinrank_4 : ∃ c : ℝ, ∀ {k : ℕ} (E : h.SupportMonomialDataMa
       ring
     have hle := Finset.sum_le_sum fun P (hP : P ∈ T) =>
       mul_le_mul_of_nonneg_left
-        (ToRealSumSumProdDistribTheory.sumLeSubmoduleSystem h P E hW (s.filter fun p => p.1.P = P)
+        (ToRealSumSumProdDistribTheory.sum_rank_sub_le_localImageDefect h P E hW (s.filter fun p => p.1.P = P)
           (fun p hp => (Finset.mem_filter.1 hp).2) e g (fun p hp => hg p (Finset.mem_filter.1 hp).1))
         (div_nonneg (Real.log_nonneg (by exact_mod_cast P.2.one_lt.le)) (by positivity) :
           0 ≤ Real.log (P : ℕ) / (Fintype.card h.D : ℝ))

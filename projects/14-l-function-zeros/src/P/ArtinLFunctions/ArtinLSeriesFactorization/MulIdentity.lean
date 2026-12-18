@@ -4,7 +4,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscr
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.NormLeC
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ToFunIdentity
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.GalIdentity
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeries
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.FiniteEulerProduct
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.HasSumGt
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.GalFixedField
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.HeightOneSpectrumEqAsIdeal
@@ -13,7 +13,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.PrimeDiscrIdentity
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField IsDedekindDomain
 
@@ -69,7 +69,7 @@ theorem hasSumGtIdeal_2 (hR : NumberFieldIsGaloisCondition) (H : Subgroup Gal(M/
       (∃ c : ℝ, 0 < c ∧ ∀ s : ℂ, 2 ≤ s.re → c ≤ ‖E s‖) ∧
       ∀ s : ℂ, 1 < s.re → HasSum (fun vj : HeightOneSpectrum (𝓞 ℚ) × ℕ =>
         if ((Ideal.absNorm vj.1.asIdeal : ℕ) : ℤ) ∣ discr M then
-          idealGalNcard (K := ℚ) (artinLSeries_3 H ψ) vj.1 (vj.2 + 1) *
+          idealGalNcard (K := ℚ) (inducedLinearCharacter H ψ) vj.1 (vj.2 + 1) *
             Complex.log (Ideal.absNorm vj.1.asIdeal : ℂ) *
             (Ideal.absNorm vj.1.asIdeal : ℂ) ^ (-(((vj.2 : ℂ) + 1) * s))
         else 0) (deriv E s / E s) := by
@@ -81,7 +81,7 @@ theorem hasSumGtIdeal_2 (hR : NumberFieldIsGaloisCondition) (H : Subgroup Gal(M/
   set T := (heightOneSpectrumEqAsIdeal_3 (K := IntermediateField.fixedField H) hB).toFinset with hT
   have hN : ∀ w ∈ T, 2 ≤ Ideal.absNorm w.asIdeal := fun w _ => idealBound_3 w
   have ha : ∀ w ∈ T, ‖c.toFun w.asIdeal‖ ≤ 1 := fun w _ => c.norm_le_one _
-  set E₀ := artinLSeries_57 T (fun w => Ideal.absNorm w.asIdeal) (fun w => c.toFun w.asIdeal) with distInProof_12
+  set E₀ := finiteEulerProduct T (fun w => Ideal.absNorm w.asIdeal) (fun w => c.toFun w.asIdeal) with distInProof_12
   refine ⟨E₀, differentiableInProof_13 _ _ _ hN, fun s hs => valueNeZero_254 _ _ _ hN ha hs,
     normLeC_16 _ _ _ hN ha, cLeNorm_2 _ _ _ hN ha, fun s hs => ?_⟩
   have h1 := hasSumGtLog_3 T (fun w => Ideal.absNorm w.asIdeal)
@@ -123,19 +123,19 @@ theorem sumEqDeriv (hR : NumberFieldIsGaloisCondition) (H : Subgroup Gal(M/ℚ))
     ∃ E : ℂ → ℂ, Differentiable ℂ E ∧ (∀ s : ℂ, 0 < s.re → E s ≠ 0) ∧
       (∃ C : ℝ, ∀ s : ℂ, 0 ≤ s.re → ‖E s‖ ≤ C) ∧
       (∃ c : ℝ, 0 < c ∧ ∀ s : ℂ, 2 ≤ s.re → c ≤ ‖E s‖) ∧
-      ∀ s : ℂ, 1 < s.re → ∑ σ, artinLSeries_3 H ψ σ * primeDiscr_2 σ s =
-        -deriv (artinLSeries_6 (artinLSeries_3 H ψ)) s - deriv E s / E s := by
+      ∀ s : ℂ, 1 < s.re → ∑ σ, inducedLinearCharacter H ψ σ * primeDiscr_2 σ s =
+        -deriv (artinLSeries_6 (inducedLinearCharacter H ψ)) s - deriv E s / E s := by
   obtain ⟨E, hE, hE0, hEb, hNormLeMul, submoduleSpanInProof_53⟩ := hasSumGtIdeal_2 hR H ψ
   refine ⟨E, hE, hE0, hEb, hNormLeMul, fun s hs => ?_⟩
-  have hsum := (hasSumGtIdeal_3 (artinLSeries_3 H ψ) hs).add (submoduleSpanInProof_53 s hs)
+  have hsum := (hasSumGtIdeal_3 (inducedLinearCharacter H ψ) hs).add (submoduleSpanInProof_53 s hs)
   have hfull : HasSum (fun vj : HeightOneSpectrum (𝓞 ℚ) × ℕ =>
-      idealGalNcard (K := ℚ) (artinLSeries_3 H ψ) vj.1 (vj.2 + 1) * Complex.log (Ideal.absNorm vj.1.asIdeal : ℂ) *
+      idealGalNcard (K := ℚ) (inducedLinearCharacter H ψ) vj.1 (vj.2 + 1) * Complex.log (Ideal.absNorm vj.1.asIdeal : ℂ) *
         (Ideal.absNorm vj.1.asIdeal : ℂ) ^ (-(((vj.2 : ℂ) + 1) * s)))
-      (∑ σ, artinLSeries_3 H ψ σ * primeDiscr_2 σ s + deriv E s / E s) := by
+      (∑ σ, inducedLinearCharacter H ψ σ * primeDiscr_2 σ s + deriv E s / E s) := by
     convert hsum using 1
     funext vj
     by_cases h : ((Ideal.absNorm vj.1.asIdeal : ℕ) : ℤ) ∣ discr M <;> simp [h]
-  rw [(hasDerivAtHeightOneSpectrum (artinLSeries_3 H ψ) hs).deriv, hfull.tsum_eq]
+  rw [(hasDerivAtHeightOneSpectrum (inducedLinearCharacter H ψ) hs).deriv, hfull.tsum_eq]
   ring
 
 theorem mulIdentity_822 (σ τ : Gal(M/ℚ)) (s : ℂ) :
@@ -161,4 +161,4 @@ theorem mulIdentity_822 (σ τ : Gal(M/ℚ)) (s : ℂ) :
       group
   · rfl
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

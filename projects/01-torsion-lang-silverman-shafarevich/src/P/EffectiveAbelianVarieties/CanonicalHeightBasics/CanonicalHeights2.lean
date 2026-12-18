@@ -17,11 +17,11 @@ theorem CanonicalHeights.P.canonicalHeights_30 (canonicalHeights_28 : CanonicalH
   letI : Algebra AlgebraicClosureCarrier ℂ := s.e.toAlgebra
   have g1 : 0 < A.dim := Nat.pos_of_ne_zero g0Impl
   have analyticAtInProof_75 : SiegelAlgebraMapCondition s.X.Ω := am _ _ _ s.ε _ s.X.minpolyIdentity
-  have artinLSeriesCutOutInWeight_3 : SiegelAlgebraMapCondition s.W := am _ _ _ s.ε _ s.minpolyIdentity
+  have argumentInProof_172 : SiegelAlgebraMapCondition s.W := am _ _ _ s.ε _ s.minpolyIdentity
   obtain ⟨n, u, n0, hu, hk⟩ := mulNotMemNonunits K s.M A s.ε _ s.X s.π s.un.factorialBoundIdentity
   obtain ⟨T, hT⟩ := sh _ s.l s.X.Ω s.W s.π.ker s.φ u.ker s.X.minpolyIdentity.sg s.un.sg s.un.iso s.un.gEqInl s.mvPolynomialDvdAeval hu.low hk
-  obtain ⟨F, Ψ, _, _, _, _, ψ, φ₀, x₀, x', φ₁, x₁, d, k1Impl, k2Impl, k3, k4, k5, d0, k6, frameInProof_6⟩ := finrankEqProd _ n _ intermediateFieldFrame K A _ _ u s.W T g1 n0 MapMulMapPCondition analyticAtInProof_75 artinLSeriesCutOutInWeight_3 hu hT
-  obtain ⟨L, _, _, b, y, F', _, _, ρ, ψ', t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, -⟩ := tendstoGtCoeff _ _ intermediateFieldFrame s.W MapMulMapPCondition artinLSeriesCutOutInWeight_3 Ψ x' k3 (Nat.mul_pos (by omega) g1) (insert φ₁ (Finset.univ.image x₁))
+  obtain ⟨F, Ψ, _, _, _, _, ψ, φ₀, x₀, x', φ₁, x₁, d, k1Impl, k2Impl, k3, k4, k5, d0, k6, frameInProof_6⟩ := finrankEqProd _ n _ intermediateFieldFrame K A _ _ u s.W T g1 n0 MapMulMapPCondition analyticAtInProof_75 argumentInProof_172 hu hT
+  obtain ⟨L, _, _, b, y, F', _, _, ρ, ψ', t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, -⟩ := tendstoGtCoeff _ _ intermediateFieldFrame s.W MapMulMapPCondition argumentInProof_172 Ψ x' k3 (Nat.mul_pos (by omega) g1) (insert φ₁ (Finset.univ.image x₁))
   obtain ⟨φ', rfl⟩ := powBoundInProof_10 (Finset.mem_insert_self _ _)
   choose z hz using fun j => powBoundInProof_10 (Finset.mem_insert_of_mem (Finset.mem_image_of_mem x₁ (Finset.mem_univ j)))
   obtain rfl : ψ' ∘ z = x₁ := funext hz
@@ -32,7 +32,7 @@ theorem CanonicalHeights.P.canonicalHeights_30 (canonicalHeights_28 : CanonicalH
     obtain ⟨τ, rfl⟩ := (sl L b).2.2.1 σ
     rw [← a']
     exact k4.2.2 τ
-  have constantCoeffEqAdd := (smImpl _).2 _ intermediateFieldFrame mvPowerSeries s.W artinLSeriesCutOutInWeight_3.1 L _ y t1 t2 t3Impl F' ρ univPiFinset m' r' (matrixInProof_8 L _ Ψ b ψ' ltOfLeOfNeSubAddCancel _ m' k5)
+  have constantCoeffEqAdd := (smImpl _).2 _ intermediateFieldFrame mvPowerSeries s.W argumentInProof_172.1 L _ y t1 t2 t3Impl F' ρ univPiFinset m' r' (matrixInProof_8 L _ Ψ b ψ' ltOfLeOfNeSubAddCancel _ m' k5)
   have hb := nb L _ y t1
   have h0 : 0 ≤ 2 * Height.logHeight y / Module.finrank ℚ L := div_nonneg (mul_nonneg zero_le_two (Height.logHeight_nonneg y)) (Nat.cast_nonneg _)
   obtain ⟨hMonoIdentity_23, hAlgebraMapIdentity_104⟩ := valuationBound_14 al differentiableOnIdentity k1Impl ω

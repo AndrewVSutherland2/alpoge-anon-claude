@@ -38,18 +38,18 @@ open AbcStatement Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSet
 
 theorem compactnessRegSpecialise : DomIntegralIdentityFinFaceData where
   sizes := DivisorialModels.schemeSetting_4
-  langInProof_4 := DivisorialModels.factorialVars
+  exists_bounded_pderiv_unit := DivisorialModels.factorialVars
   fraction := DivisorialModels.evalIdentityAeval
   cardIffValuationIdentity := DivisorialModels.hcompHdense
   descend := DivisorialModels.sizeBoundDownMap
-  langInProof_3 := DivisorialModels.eqRatCastIsUnit
+  isDivisorial_of_coord := DivisorialModels.eqRatCastIsUnit
   formallyUnramifiedLocalization := DivisorialModels.neZeroEqOrNe DivisorialModels.schemeSetting_4 DivisorialModels.evalIdentityAeval DivisorialModels.hcompHdense
     (DivisorialModels.hliftHO (SpaceAnalyticAtCondition.simpleMatrix SpaceAnalyticAtCondition.strictValuation SpaceAnalyticAtCondition.valuationMapMul SpaceAnalyticAtCondition.derivationEqn)
       SpaceAnalyticAtCondition.formallyEtaleAlgebraicClosure) DivisorialModels.topInjMap
-  langInProof_5 := DivisorialModels.optionEquivLeftAeval
-  langInProof_2 := DivisorialModels.updateIdentity_6
+  quotOfSize_iterate_deriv := DivisorialModels.optionEquivLeftAeval
+  jacobianDet_update_dual := DivisorialModels.updateIdentity_6
   hTrueGt := CharZeroIntermediateFieldCondition_4.imageIntermediateField (CharZeroIntermediateFieldCondition_4.liftCondition_71 DerivationCharZeroTheory.injectiveAeval CharZeroIntermediateFieldCondition_4.hunitNotLt_2)
-  langInProof := IdealSheafHeights.gCondition DerivationCharZeroTheory.injectiveAeval CharZeroIntermediateFieldCondition_4.hunitNotLt_2 IdealSheafHeights.comapAlgebraMap_4
+  exists_divisorial_not_mem := IdealSheafHeights.gCondition DerivationCharZeroTheory.injectiveAeval CharZeroIntermediateFieldCondition_4.hunitNotLt_2 IdealSheafHeights.comapAlgebraMap_4
   base := IdealSheafHeights.algebraMapResidueField
   closure := SpaceAnalyticAtCondition.formallyEtaleAlgebraicClosure
   maximalIdealEqLog := basisAdjoinRange.maximalIdealEqLog
@@ -60,15 +60,15 @@ theorem compactnessRegSpecialise : DomIntegralIdentityFinFaceData where
   basic := SizeCalculus.hnoneInProof
   monic := SizeCalculus.optionEquivLeftHPdef
   charpoly := SizeCalculus.cardMatrix_3
-  langInProof_8 := SizeCalculus.polynomialMvPolynomial_47
-  langInProof_7 := SizeCalculus.mapZeroBoundedDegree
+  exists_charpoly_add_mul := SizeCalculus.polynomialMvPolynomial_47
+  algOfSize_of_mul_root := SizeCalculus.mapZeroBoundedDegree
   arithmeticInProof := boundedParameters.arithmeticInProof_17
   root := boundedParameters.root 0 _ _ ⟨(boundedParameters.arithmeticInProof_17 0).1, fun _ => le_rfl⟩
   height := boundedParameters.quot 0 _ _ ⟨(boundedParameters.arithmeticInProof_17 0).1, fun _ => le_rfl⟩
   sized := hGGIndepHspanHsize.sized
   reg := hGGIndepHspanHsize.reg
   regular := adjoinRange_3 hGGIndepHspanHsize.reg hGGIndepHspanHsize.dependent
-  transfer := langCondition_5 basisAdjoinRange.maximalIdealEqLog hGGIndepHspanHsize.reg hGGIndepHspanHsize.kerEqIdeal
+  transfer := placeNonvanishingBound basisAdjoinRange.maximalIdealEqLog hGGIndepHspanHsize.reg hGGIndepHspanHsize.kerEqIdeal
 
 theorem towerGt_2 : NumberFieldGermCondition_3 (fun n β d => towerInProof (n + d) β) fun n β d L => L + towerInProof (n + d) β :=
   hlengthErr basisAdjoinRange.maximalIdealEqLog hGGIndepHspanHsize.reg hGGIndepHspanHsize.linear hGGIndepHspanHsize.dependent _ _ towerCondition_5

@@ -37,12 +37,12 @@ theorem dslopeEqDedekindZeta {s : ℂ} (hs : 1 < s.re) :
   have c1 := discrNeZero_4 K (s / 2)
   have hGammaNePowNeZero_2 : Gammaℝ s ^ nrRealPlaces K ≠ 0 := pow_ne_zero _ g1
   have hGammaNePowNeZero : Gammaℂ s ^ nrComplexPlaces K ≠ 0 := pow_ne_zero _ g2
-  rw [dslopeIdentity hFE K hs0, mvPolynomialDiscr, InfinitePlaceIsDedekindDomainTheory.mvPolynomialEqDiscr hFE K hs, inv_pow, inv_pow,
+  rw [dslopeIdentity hFE K hs0, mvPolynomialDiscr, DedekindZetaLogDeriv.mvPolynomialEqDiscr hFE K hs, inv_pow, inv_pow,
     neg_div, cpow_neg]
   field_simp
 
 theorem mvPolynomialIff_17 {s : ℂ} (hs : 0 < s.re) :
-    mvPolynomialDiscr hFE K s = 0 ↔ InfinitePlaceIsDedekindDomainTheory.mvPolynomialInProof_38 hFE K s = 0 := by
+    mvPolynomialDiscr hFE K s = 0 ↔ DedekindZetaLogDeriv.mvPolynomialInProof_38 hFE K s = 0 := by
   have g1 : Gammaℝ s ≠ 0 := Gammaℝ_ne_zero_of_re_pos hs
   have g2 : Gammaℂ s ≠ 0 := gammaNeZero_2 hs
   have c1 := discrNeZero_4 K (-s / 2)

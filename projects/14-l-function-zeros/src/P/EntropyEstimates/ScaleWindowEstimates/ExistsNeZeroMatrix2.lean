@@ -72,7 +72,7 @@ theorem existsNeZeroMatrix_9 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMem
     rw [e]
     have hB : IsUniformLocal fun o => zMod_19 (𝓔 := 𝓔) (N := N) 1 (C o) (X o) :=
       FamilyOperations.comapGt zModToFun (pairVariables C X) hCX
-    have hpi := RpowLeRpowRLeTheory.famProductSubmodules_2 hE.subfieldIdentity_2 hS J _ hB
+    have hpi := RpowLeRpowRLeTheory.radius_pi_le_pow_four hE.subfieldIdentity_2 hS J _ hB
     have hCuImpl : IsUniformLocal C := (indepIff.1 hCX).1
     have hF := SumMapLeLogIffExpLeTheory.powLeLog_12 w.A.toGaussianGeometry hCuImpl (Z := C) (fun _ _ h => h)
     have hMap_2 : radius (entropyFiltration w.A.toGaussianGeometry C) ≤ sc.T ^ (1 / 1000 : ℝ) / 2 := by

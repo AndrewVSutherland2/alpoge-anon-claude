@@ -5,7 +5,7 @@ open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 varWeight wittVector_5 inrInl_8 pNeTotalDegree wittVector_26 aevalIdentityInl_3 tendstoAtTop inrInl_22 inrInl_23 inrInl_25 wittVectorTruncate_2
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 varWeight wittVector_5 inrInl_8 pNeTotalDegree wittVector_26 aevalIdentityInl_3 tendstoAtTop inrInl_22 inrInl_23 inrInl_25 wittVectorTruncate_2
   aevalXIfPos aevalXIfNegEq wittVector_58)
 
 namespace PrimeMvPolynomialCondition_24

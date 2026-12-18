@@ -64,21 +64,21 @@ lemma existsCardIntermediateField {M : Type} [Fintype M] [Nonempty M] (hM : card
       rintro _ rfl; congr 1; funext k; rw [Fin.append_left]; exact (e _).injective.extend_apply _ _ _
     exact (congrArg (mono i) (key _ hd)).symm
 
-def evalDistinctEqComapSubmodule {subalgebraInProof_5 E : Type} (f : (subalgebraInProof_5 → F) → E → F) (y : subalgebraInProof_5 ⊕ E → F) : SignType × ℤ :=
+def graphIndicator {subalgebraInProof_5 E : Type} (f : (subalgebraInProof_5 → F) → E → F) (y : subalgebraInProof_5 ⊕ E → F) : SignType × ℤ :=
   if (fun k => y (.inr k)) = f fun k => y (.inl k) then (1, 0) else (0, 0)
-lemma valueEqZero_251 {subalgebraInProof_5 E : Type} (f : (subalgebraInProof_5 → F) → E → F) (y : subalgebraInProof_5 ⊕ E → F) : (evalDistinctEqComapSubmodule f y).2 = 0 := by
-  unfold evalDistinctEqComapSubmodule; split_ifs <;> rfl
+lemma valueEqZero_251 {subalgebraInProof_5 E : Type} (f : (subalgebraInProof_5 → F) → E → F) (y : subalgebraInProof_5 ⊕ E → F) : (graphIndicator f y).2 = 0 := by
+  unfold graphIndicator; split_ifs <;> rfl
 lemma monoIdentity_11 {subalgebraInProof_5 E : Type} (i : ℕ) (f : (subalgebraInProof_5 → F) → E → F) (c : subalgebraInProof_5 → F) (a : E → F) :
-    mono i (evalDistinctEqComapSubmodule f (Sum.elim c a)) = adjoinEqTop (a = f c) := by
-  by_cases h : a = f c <;> simp [evalDistinctEqComapSubmodule, h, oneIdentity_2, valueEqZero_9, monoEqSubmodule_2]
+    mono i (graphIndicator f (Sum.elim c a)) = adjoinEqTop (a = f c) := by
+  by_cases h : a = f c <;> simp [graphIndicator, h, oneIdentity_2, valueEqZero_9, monoEqSubmodule_2]
 
 variable [V : Val] {ι subalgebraInProof_5 E Bl J : Type} {s i : ℕ}
 
-lemma submoduleGtElim [Nonempty ι] [Fintype Bl] [Fintype E] {f : (subalgebraInProof_5 → F) → E → F} (hf : SubmoduleMonoCondition V i (evalDistinctEqComapSubmodule f))
+lemma submoduleGtElim [Nonempty ι] [Fintype Bl] [Fintype E] {f : (subalgebraInProof_5 → F) → E → F} (hf : SubmoduleMonoCondition V i (graphIndicator f))
     {cd : (ι → F) → Bl → subalgebraInProof_5 → F} (hc : ∀ b k, CompCondition (cd · b k)) {Φ : (ι ⊕ Bl × E → F) → submoduleInProof_3} (h : submoduleInProof_14 s Φ) :
     submoduleInProof_14 (card (Bl × E) + (card Bl + s)) fun x => Φ (Sum.elim x fun p => f (cd x p.1) p.2) := by
   have hb : ∀ b : Bl, submoduleInProof_14 1 fun y : ι ⊕ Bl × E → F =>
-      mono i (evalDistinctEqComapSubmodule f (Sum.elim (cd (fun j => y (.inl j)) b) fun e => y (.inr (b, e)))) := fun b =>
+      mono i (graphIndicator f (Sum.elim (cd (fun j => y (.inl j)) b) fun e => y (.inr (b, e)))) := fun b =>
     hf _ _ (by
       rintro (k | e)
       · simpa using (hc b k).supportEqAlgebraMap Sum.inl

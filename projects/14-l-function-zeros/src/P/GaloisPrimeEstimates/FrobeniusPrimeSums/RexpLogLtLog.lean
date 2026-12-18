@@ -1,7 +1,7 @@
 module
 
 public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.PrimeLog
-public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.DiscrNatAbs
+public import P.GaloisPrimeEstimates.FrobeniusPrimeSums.SplitPrimeTerm
 
 @[expose] public section
 
@@ -21,7 +21,7 @@ theorem iccNonneg_4 (x A B : ℝ) (m : ℕ) : 0 ≤ icc_11 L x A B m := by
 
 theorem mulLeRexp {x A B ε M : ℝ} (hx : 1 < x) (hA : 0 < A) (hB : 0 < B) (hε : 0 < ε)
     (hM : 1 ≤ M) (m : ℕ) :
-    dedekindZetaInProof L ε m - dedekindZetaInProof L (M * ε) m ≤
+    splitPrimeTerm L ε m - splitPrimeTerm L (M * ε) m ≤
       M * ε * rexp 1 * primeLog_3 (1 / (A * Real.log x)) m + icc_11 L x A B m +
         1 / (B * Real.log x) * primeLog_3 ε m := by
   classical
@@ -32,13 +32,13 @@ theorem mulLeRexp {x A B ε M : ℝ} (hx : 1 < x) (hA : 0 < A) (hB : 0 < B) (hε
   have h3 := mul_nonneg (by positivity : (0 : ℝ) ≤ 1 / (B * Real.log x)) (primeLogNonneg ε m)
   by_cases hs : m ∈ identityFrobeniusPrimes L
   swap
-  · simp only [dedekindZetaInProof, hs, ↓reduceIte, sub_zero]
+  · simp only [splitPrimeTerm, hs, ↓reduceIte, sub_zero]
     linarith
   have hp : m.Prime := hs.1
   have hm0 : (0 : ℝ) < m := by exact_mod_cast hp.pos
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hp.one_lt.le
   have hlm : 0 < Real.log m := Real.log_pos (by exact_mod_cast hp.one_lt)
-  simp only [dedekindZetaInProof, hs, ↓reduceIte]
+  simp only [splitPrimeTerm, hs, ↓reduceIte]
   have hLogEqMulDivAssoc : (0 : ℝ) ≤ (m : ℝ) ^ (-(1 + M * ε)) := by positivity
   have hle1 : (m : ℝ) ^ (-(1 + ε)) ≤ 1 / m := by
     rw [one_div, ← Real.rpow_neg_one]

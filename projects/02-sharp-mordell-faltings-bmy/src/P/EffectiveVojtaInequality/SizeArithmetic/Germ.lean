@@ -163,6 +163,6 @@ def DualConditionLiftConditionCondition_2 : Prop := GrowthSteps.MonotoneConditio
 def DualConditionLiftConditionCondition : Prop := CharZeroIsTranscendenceBasis_3 → CharZeroGermCondition_7
 def DualConditionLiftConditionCondition_4 : Prop := CharZeroPointCondition → DualCondition_2 → DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3 → CharZeroMvPolynomialCondition_47 → CharZeroGermCondition_4
 def LiftCondition_9 : Prop := CharZeroMvPolynomialCondition_8 → CharZeroGermCondition → CharZeroGermCondition_4 → EtaleCoordinatesCardCondition
-def UnivDualConditionCondition : Prop := One.NumberFieldRelativeInequalityAt → MatrixCondition_19 → CharZeroGermCondition → PrimeCharPCondition_4 → InrInlCarrier → MatrixDetNumberFieldCondition
+def UnivDualConditionCondition : Prop := One.ExplicitVanishingPolynomial → MatrixCondition_19 → CharZeroGermCondition → PrimeCharPCondition_4 → InrInlCarrier → MatrixDetNumberFieldCondition
 
 end Arithmetic.V.SharpForm

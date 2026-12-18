@@ -90,7 +90,7 @@ theorem stepEqIcc {x y : L2Filtration L} (hx : ∀ t, x.step t ∈ 𝒟) (hy : �
   rw [L2Filtration.stepEqIcc, iInf_subtype']
   exact h.limInfMem fun _ => h.limSupMem fun b => h.inf _ (hx b) _ (hy _)
 
-theorem isClosedImpl : IsClosed {y : L2Filtration L | ∀ t, y.step t ∈ 𝒟} :=
+theorem isClosed_setOf_step_mem : IsClosed {y : L2Filtration L | ∀ t, y.step t ∈ 𝒟} :=
   L2Filtration.isClosedMembership fun a ha => h.lim a ha
 end TopBotSupIInfSubtypeData
 

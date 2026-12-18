@@ -29,7 +29,7 @@ theorem evalIffIdentity_6 (t : ℝ) : (mvPolynomialMatrix.subInProof_9 A).evalIf
 theorem idealMembershipEqZero : (mvPolynomialMatrix.subInProof_9 A).idealMembership = 0 := by
   simp only [mvPolynomialMatrix.idealMembership, mvPolynomialMatrix.subInProof_9, norm_zero, ciSup_const]
 
-theorem productSubmodulesIdentity {P : Type} [Fintype P] {B : P → Type} (e : ∀ p, mvPolynomialMatrix (B p)) (c : P → ℝ) :
+theorem pi_up {P : Type} [Fintype P] {B : P → Type} (e : ∀ p, mvPolynomialMatrix (B p)) (c : P → ℝ) :
     (mvPolynomialMatrix.pi fun p => (e p).up (c p)) = (mvPolynomialMatrix.pi e).up (∑ p, c p) := by
   simp only [mvPolynomialMatrix.pi, mvPolynomialMatrix.up, sum_add_distrib]
   rfl

@@ -35,9 +35,9 @@ theorem hcomapOneLeRpow (hsh : ZeroFreeHalfPlane.PrimeCondition_3 sh) (hD : None
     have := Complex.reCLM.hasSum hP
     simp only [Complex.reCLM_apply, Complex.ofReal_re] at this
     exact this
-  have hzJ : z = artinLSeries_17 ξ h 1 / Fintype.card G + J := D.cardCoefEqCard σ hValueNeZero_17 hh
+  have hzJ : z = rampWeightMellin ξ h 1 / Fintype.card G + J := D.cardCoefEqCard σ hValueNeZero_17 hh
   have hCardIdentity_37 : z.re = (ξ + h / 2) / Fintype.card G + J.re := by
-    have e : artinLSeries_17 ξ h 1 / (Fintype.card G : ℂ) =
+    have e : rampWeightMellin ξ h 1 / (Fintype.card G : ℂ) =
         (((ξ + h / 2) / Fintype.card G : ℝ) : ℂ) := by
       rw [addIdentity_539 hh.ne']
       push_cast

@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.ProductApproximation.ULeLog2
 public import P.ResidueBoxFamilies.GaloisShiftParameters.MaxBoundValuePos
 

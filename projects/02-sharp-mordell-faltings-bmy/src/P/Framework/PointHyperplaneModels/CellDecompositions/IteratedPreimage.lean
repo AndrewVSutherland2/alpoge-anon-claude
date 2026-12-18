@@ -91,9 +91,9 @@ theorem MatrixZModCondition.stepLeReal [Infinite K] {Λ : Frobenius K} (h : Matr
   rw [← hS.aevalEqC]
   refine ξ.stepLeMul j s c c' (hS.isComplLinearMap hT).symm
     (fun a => ⟨split (h.z a), split (h.z' a), split (h'.z a), split (h'.z' a)⟩) (fun a => ⟨?_, ?_⟩) a
-  · refine ((h.z a).degreeOfLeN hT).isomorphicImpl (((h'.z a).degreeOfLeN hT).congr (Set.ext fun ω => and_congr_left fun hω => ?_))
+  · refine ((h.z a).degreeOfLeN hT).unique (((h'.z a).degreeOfLeN hT).congr (Set.ext fun ω => and_congr_left fun hω => ?_))
     simp only [mem_ofPred_eq, eq ω hω]
-  · refine ((h.z' a).degreeOfLeN hT).isomorphicImpl (((h'.z' a).degreeOfLeN hT).congr (Set.ext fun ω => and_congr_left fun hω => ?_))
+  · refine ((h.z' a).degreeOfLeN hT).unique (((h'.z' a).degreeOfLeN hT).congr (Set.ext fun ω => and_congr_left fun hω => ?_))
     simp only [mem_ofPred_eq, eq ω hω]
 
 end ArithmeticProofFramework.ResidueGeometry

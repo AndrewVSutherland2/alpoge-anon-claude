@@ -15,7 +15,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 
 open Classical in
 theorem revCone {N k M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ}
-    (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h) (hη : 0 < η)
+    (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h) (hη : 0 < η)
     {r : ℕ} (hr : r = 50 * k) (hk : 1 ≤ k) {D : ℕ} (hD : 0 < D) (derivationAlgebraicClosure : η ≤ 1 / D)
     (p n : ℕ) [Fact p.Prime] (hknImpl : k ≤ n) {T : Type} [Fintype T] [DecidableEq T] (τ : T)
     (A : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × Fin D → T → ℕ → ℝ → ℝ≥0)
@@ -24,9 +24,9 @@ theorem revCone {N k M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ}
       A x τ' = MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun _ => 0) h η)
     (hA₁ : ∀ x τ', (x.1.2, x.2) ∉ univFilter_18 k r D (64 * k) →
       A x τ' = MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k)
-        (artinLSeries_7 (n := k) f h η r h x.1.1 (if τ' = τ then x.1.2 else Fin.rev x.1.2)) x.2) h η n)) h η) :
+        (tiltedStepProfile (n := k) f h η r h x.1.1 (if τ' = τ then x.1.2 else Fin.rev x.1.2)) x.2) h η n)) h η) :
     ∑ x : (((Fin N × Fin k × Fin M) × Fin (r + 1)) × Fin D) × T, ZeroFreeHalfPlane.Cone.finrankZMod p n
-        (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h x.1.1.1
+        (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h x.1.1.1
           (if x.2 = τ then x.1.1.2 else Fin.rev x.1.1.2)) x.1.2) (A x.1 x.2) ≤
       (N : ℝ) * k * M * (r + 1) * Fintype.card T * 4 * k := by
   classical
@@ -44,11 +44,11 @@ theorem revCone {N k M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ}
   have hself : ∀ a : ℕ → ℝ → ℝ≥0, ZeroFreeHalfPlane.Cone.finrankZMod p n a a = 0 := fun a =>
     Finset.sum_eq_zero fun _ _ => by simp [ArithmeticProofFramework.PrimePowerModules.hasSumGtSum]
   have htermImpl : ∀ (x : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × Fin D) (τ' : T),
-      ZeroFreeHalfPlane.Cone.finrankZMod p n (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h x.1.1
+      ZeroFreeHalfPlane.Cone.finrankZMod p n (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h x.1.1
           (if τ' = τ then x.1.2 else Fin.rev x.1.2)) x.2) (A x τ') ≤
-        ZeroFreeHalfPlane.Cone.finrankZMod p n (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h x.1.1
+        ZeroFreeHalfPlane.Cone.finrankZMod p n (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h x.1.1
           (if τ' = τ then x.1.2 else Fin.rev x.1.2)) x.2)
-          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h x.1.1
+          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h x.1.1
             (if τ' = τ then x.1.2 else Fin.rev x.1.2)) x.2) h η n)) h η) := by
     intro x τ'
     by_cases hx : (x.1.2, x.2) ∈ univFilter_18 k r D (64 * k)
@@ -63,22 +63,22 @@ theorem revCone {N k M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ h η : ℝ}
           sliceInProof_8 f hIcoInclusion hβ₀ hh hη hr x.1.1 x.1.2 hi (by positivity) hD _ hα, hz]
     · rw [hA₁ x τ' hx]
   calc _ ≤ ∑ x : (((Fin N × Fin k × Fin M) × Fin (r + 1)) × Fin D) × T, ZeroFreeHalfPlane.Cone.finrankZMod p n
-          (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h x.1.1.1
+          (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h x.1.1.1
             (if x.2 = τ then x.1.1.2 else Fin.rev x.1.1.2)) x.1.2)
-          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h x.1.1.1
+          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h x.1.1.1
             (if x.2 = τ then x.1.1.2 else Fin.rev x.1.1.2)) x.1.2) h η n)) h η) :=
         Finset.sum_le_sum fun x _ => htermImpl x.1 x.2
     _ = ∑ y : (Fin N × Fin k × Fin M) × Fin (r + 1), ∑ τ' : T, ∑ α : Fin D, ZeroFreeHalfPlane.Cone.finrankZMod p n
-          (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h y.1 (if τ' = τ then y.2 else Fin.rev y.2)) α)
-          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h y.1
+          (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h y.1 (if τ' = τ then y.2 else Fin.rev y.2)) α)
+          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h y.1
             (if τ' = τ then y.2 else Fin.rev y.2)) α) h η n)) h η) := by
         rw [Fintype.sum_prod_type, Fintype.sum_prod_type]
         exact Finset.sum_congr rfl fun y _ => Finset.sum_comm
     _ ≤ ∑ _y : (Fin N × Fin k × Fin M) × Fin (r + 1), ∑ rangeIoi_17 : T, (4 * k : ℝ) := by
         refine Finset.sum_le_sum fun y _ => Finset.sum_le_sum fun τ' _ => ?_
         exact (Fin.sum_univ_eq_sum_range (fun a : ℕ => ZeroFreeHalfPlane.Cone.finrankZMod p n
-          (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h y.1 (if τ' = τ then y.2 else Fin.rev y.2)) a)
-          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h y.1
+          (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h y.1 (if τ' = τ then y.2 else Fin.rev y.2)) a)
+          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h y.1
             (if τ' = τ then y.2 else Fin.rev y.2)) a) h η n)) h η)) D).le.trans
           (sumMemRange_3 f hIcoInclusion hβ₀ hh hη hr hk y.1 _ hD derivationAlgebraicClosure p n hknImpl).1
     _ = _ := by

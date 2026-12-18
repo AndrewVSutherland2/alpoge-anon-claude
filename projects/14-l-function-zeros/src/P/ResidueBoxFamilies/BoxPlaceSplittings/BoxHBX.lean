@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.BoxPlaceSplittings.ArtinLSeries
+public import P.ResidueBoxFamilies.BoxPlaceSplittings.PlaceShiftAndCarryDigits
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.MatrixCondition
 public import P.Framework.PointHyperplaneModels.EmbeddingsAndLimits.Setoid
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat
@@ -35,7 +35,7 @@ theorem notBoxCondition (π : Pl) : ¬ e.BoxCondition_3 (e.up π) := by
   have := congrArg e.symm h
   simp [InjectiveElimCondition.lo, InjectiveElimCondition.up] at this
 
-theorem artinLSeriesEq_4 {π π' : Pl} (h : e.lo π' = e.lo π) : π' = π := by
+theorem eq_of_lo_eq {π π' : Pl} (h : e.lo π' = e.lo π) : π' = π := by
   have := congrArg e.symm h
   simpa [InjectiveElimCondition.lo] using this
 

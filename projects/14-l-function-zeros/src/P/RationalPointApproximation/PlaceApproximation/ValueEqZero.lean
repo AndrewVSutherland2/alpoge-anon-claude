@@ -85,11 +85,11 @@ theorem matrixBound_142 (U : IndepCondition h p ℓ A ρ o) (i : ι) {J : Finset
   have hToExtEqBy : radius (σ • (inlInProof_7 h.toExt).φ (L2Filtration.ofLatticeElement (x.step a))) ≤ 1 := by
     rw [hφ, ArtinLSeries.LamDenseIsDenseLamData.PeelDisjointOfSubsetRightTheory.distSmulHgEq, ArtinLSeries.LamDenseIsDenseLamData.PeelDisjointOfSubsetRightTheory.distSmulHgEq]
     exact ArithmeticProofFramework.ResidueGeometry.ExpectSumCommExpectConstTheory.oneBound_3 hm1 _
-  have hA : (σ • (inlInProof_7 h.toExt).φ (L2Filtration.ofLatticeElement (x.step a))).shiftByNegFirstMoment ∈ artinLSeries_12 h.toExt U.r' := by
+  have hA : (σ • (inlInProof_7 h.toExt).φ (L2Filtration.ofLatticeElement (x.step a))).shiftByNegFirstMoment ∈ centeredStepBall h.toExt U.r' := by
     refine ⟨L2Filtration.valueEqZero_13 hm1 _, ⟨_, extInProof_6.natAbsInProof _⟩, ?_, labOfApply, hfarImpl, unfoldInProof_27 (hSigEqMulLeMulOfNonnegRight _ hind)⟩
     exact (L2Filtration.rBound_2 hm1 _).trans (hToExtEqBy.trans U.one_le)
   have hμ : (PairCondition.subInProof_54 (h.detEqFromCols p)).R U.s.mvPolynomialEqAeval (σ • (inlInProof_7 h.toExt).φ (L2Filtration.ofLatticeElement (x.step a))).shiftByNegFirstMoment ∈
-      (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (artinLSeries_12 h.toExt U.r') U.s.mvPolynomialEqAeval 2 :=
+      (PairCondition.subInProof_54 (h.detEqFromCols p)).relationGt (centeredStepBall h.toExt U.r') U.s.mvPolynomialEqAeval 2 :=
     Or.inl (Or.inr ⟨U.s.mvPolynomialEqAeval, Set.mem_singleton _, _, hA, rfl⟩)
   have key := U.intermediateFieldAlgebraicNumbers.subBound_2 _ hμ _ (U.mem i).1
   have houseCoeff : (PairCondition.subInProof_54 (h.detEqFromCols p)).R U.s.mvPolynomialEqAeval (σ • (inlInProof_7 h.toExt).φ (L2Filtration.ofLatticeElement (x.step a))).shiftByNegFirstMoment =

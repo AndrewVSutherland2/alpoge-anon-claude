@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField IsDedekindDomain
 
@@ -226,4 +226,4 @@ theorem normLeC_13 (φ : Gal(L/K) → ℂ) : ∃ C : ℝ, ∀ s : ℂ, 2 ≤ s.r
   exact ⟨_, fun s hs => tsum_of_norm_bounded hb.hasSum
     (normLeIdeal φ (by norm_num) hs)⟩
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

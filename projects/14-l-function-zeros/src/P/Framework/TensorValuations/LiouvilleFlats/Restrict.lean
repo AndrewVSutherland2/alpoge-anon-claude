@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.TensorValuations.LiouvilleFlats.CutAndInteriorCoordinatesLe
+public import P.Framework.TensorValuations.LiouvilleFlats.CellIndicatorLowerBound
 public import P.Framework.TensorValuations.LiouvilleFlats.EuclideanSpaceSingle
 import P.Framework.TensorValuations.LiouvilleFlats.HuvNeOfMemOfNotMem
 import P.Framework.TensorValuations.LiouvilleFlats.AccCard
@@ -21,7 +21,7 @@ def TensorValuation.AtTopExpCondition {P : Type} (F : TensorValuation P) (x : (�
     (∀ z, |θ * tensorPower l x z - D z - Z z| ≤ Real.exp (-c * l)) ∧ (∀ z, |(D z : ℝ)| ≤ Real.exp (H * l)) ∧
       F.val (labelledTensor D y) ≤ s * l
 
-private theorem cutAndInteriorCoordinates_4 (Q : Type) [DecidableEq Q] (l : ℕ) :
+private theorem tensorPower_cellIndicator (Q : Type) [DecidableEq Q] (l : ℕ) :
     tensorPower l (cellIndicator Q) = cellIndicator (Fin l → Q) := by
   funext z
   simp only [tensorPower, cellIndicator, funext_iff]
@@ -65,7 +65,7 @@ private theorem cellIndicatorPos (F : Flat) (pos : Λ → EuclideanPlane) (e : w
       _ = _ := by rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add, ← Real.exp_add]; ring_nf
   have H1 := TensorValuation.CondSuccCondition.accCard_2 h fun θ => (ha θ).ofIsomorphicEquiv_2 hb hb'
   have H2 := (H1.intermediateFieldGt (S := push e (cellIndicator (Fin l → Q))) (fun _ w i k => w k i)
-    fun z => (congrFun (cutAndInteriorCoordinates_4 Q l) _).symm).fillPush e (fun _ _ => Classical.arbitrary Q)
+    fun z => (congrFun (tensorPower_cellIndicator Q l) _).symm).fillPush e (fun _ _ => Classical.arbitrary Q)
   refine H2.mono (add_le_add le_rfl ((key (-c)).trans_eq (by rw [← sub_eq_add_neg]))) (key H) ?_
   nlinarith [mul_le_mul_of_nonneg_left hJ' (F.valueNonneg_17 pos)]
 

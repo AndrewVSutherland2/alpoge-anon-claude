@@ -31,11 +31,11 @@ structure IntegerSimpleRootIffGateData : Prop where
   matrixCard : NumberFieldMatrixCondition_6
   step : LiftCondition
   algebraicIndependentGtIdeal : SharpInequalityOfSteps
-  bound : AbcStatementTowerCondition_4
+  bound : IteratedSizeConstantLeTower
 
 theorem computableCurves (s : IntegerSimpleRootIffGateData) (bGt : MonotoneConditionCondition) (gate : ∀ a, NumberFieldCardCondition a (existsLogCard a 8)) (symbols : MvPolynomialEffectiveFormCondition)
     (hD : ArithmeticSubmoduleMatrixCondition_2 PrimeCharPCondition.arithmeticSubmoduleMatrix_3) (hZImpl : NumberFieldFinrankCondition_28 arithmeticSubmoduleMatrix_4) (hM : ArithmeticSubmoduleMatrixCondition_4) :
-    (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (abcStatementSharpInequalityAll d n)) ∧ AbcStatement.SharpInequalityAtTowerCondition :=
+    (∀ d n : ℕ, AbcStatement.SharpInequalityAt d (1 / (n + 1)) (iteratedSizeConstant d n)) ∧ AbcStatement.SharpInequalityAtTowerCondition :=
   have main := s.algebraicIndependentGtIdeal hD hZImpl hM (s.step s.simple (s.iooNeHasDerivAt s.rootIff s.relation) s.matrixCard s.height s.mono symbols
     (s.submoduleLeSum bGt s.integer gate))
   ⟨main, fun d n F _ _ hF x h0 h1 => (main d n F hF x h0 h1).trans (add_le_add le_rfl (Nat.cast_le.2 (s.bound d n)))⟩

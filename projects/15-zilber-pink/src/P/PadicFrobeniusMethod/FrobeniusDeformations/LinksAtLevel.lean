@@ -17,18 +17,18 @@ def SubringSubmoduleCondition_2 (P : Pt e) (x : a.R →+* e.W) (h : FlipConditio
 def FrameCastCondition (N : ℕ) (κ : FlipCondition D.n (expAevalIdentity p)) (j : e.W →+* A) (x : a.R →+* A) (x'' : a'.R →+* A) (Γ : FlipCondition e.s.N A) : Prop :=
   ∃ x' Y, SubringSubtypeCondition_2 a' (Ideal.span {(p : A)}) x'' x' Y ∧ matrixPowerSeries e N a a' κ j x x' (Y * Γ)
 variable (r : subringPadicAlgCl e.toLoc)
-def PrimeOverCondition (P : Pt e) (h : FlipCondition e.s.N e.K) (G : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)) (f : a.R →+* SubmoduleSystemMatrixCondition 1 e.W) (k : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)) : Prop :=
+def PrimeOverCondition (P : Pt e) (h : FlipCondition e.s.N e.K) (G : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)) (f : a.R →+* FinMvPowerSeries 1 e.W) (k : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)) : Prop :=
   MatrixLiftCondition_3 a r.φ₁ G f k ∧ SubringSubmoduleCondition_2 a P (constantCoeff.comp f) h (k.map constantCoeff)
-def ToLocCondition (N : ℕ) (κ : FlipCondition D.n (expAevalIdentity p)) (f : a.R →+* SubmoduleSystemMatrixCondition 1 e.W) (f' : a'.R →+* SubmoduleSystemMatrixCondition 1 e.W) (Γ : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)) : Prop :=
+def ToLocCondition (N : ℕ) (κ : FlipCondition D.n (expAevalIdentity p)) (f : a.R →+* FinMvPowerSeries 1 e.W) (f' : a'.R →+* FinMvPowerSeries 1 e.W) (Γ : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)) : Prop :=
   FrameCastCondition a a' N κ (r.ι.comp C) (r.ι.comp f) (r.ι.comp f') (Γ.map r.ι)
 end
 structure AdImpl (r : subringPadicAlgCl e.toLoc) (N : ℕ) where
   b : FlipCondition e.s.N e.K
   h : FlipCondition e.s.N e.K
   h' : FlipCondition e.s.N e.K
-  G : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)
-  G' : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)
-  Γ : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)
+  G : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)
+  G' : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)
+  Γ : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)
   ok : SubtypePairCondition e.toLoc r ⊤ N b h h' G G' Γ
 def frameInProof (P : Pt e) (h b : FlipCondition e.s.N e.K) : Prop := ∃ k ∈ ChevalleyGroups.G e.H ⊤ e.W.toSubring, AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧ intermediateFieldMatrix P (h * k) b
 variable {r : subringPadicAlgCl e.toLoc} {N : ℕ} (𝔞 : AdImpl r N)
@@ -66,7 +66,7 @@ def NumberFieldMulVecCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e 
     a.subringInProof_3 x P.y E → ∃ x₀ k, x = e.ι.comp x₀ ∧ SubringSubmoduleCondition_2 a P x₀ h k ∧ MatrixLiftCondition_3 a e.toRingHomSubtype G₀ x₀ k
 def CoprimeMvPolynomialCondition : Prop := XCondition_2 fun {_ _ p _} e r _ => InjectiveInlCondition e → ∀ M : ℕ, M.Coprime p → ∀ a ∈ e.𝒜 (3 * M), ∀ a' ∈ e.𝒜 (3 * M),
   ∀ N κ f f' Γ k k' j d, ToLocCondition a a' r N κ f f' (k'⁻¹ * Γ * k) → mvPolynomialInProof_6 p e.H ⊤ (2 * N) Γ → (∀ l ∈ ({k, k'} : Set _), DerivationSubmoduleDiagonalCondition e.H ⊤ l ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ l) →
-  r.ArithmeticCardConditionCarrier ⊤ j Γ → 2 * j ≤ d → ∀ (i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A d) (u π : r.A d), (r.A d).subtype.comp i = r.ι → u.1 = p * r.τ⁻¹.1 ^ d →
+  r.ArithmeticCardConditionCarrier ⊤ j Γ → 2 * j ≤ d → ∀ (i : FinMvPowerSeries 1 e.W →+* r.A d) (u π : r.A d), (r.A d).subtype.comp i = r.ι → u.1 = p * r.τ⁻¹.1 ^ d →
   π.1 = p * r.τ⁻¹.1 ^ j → ∃ x' Y, distLeAdd (Ideal.span {π}) (i.comp f') x' ∧ SubringSubtypeCondition_2 a' (Ideal.span {u}) (i.comp f') x' Y ∧
     matrixPowerSeries e N a a' κ (r.ι.comp C) (r.ι.comp f) ((r.A d).subtype.comp x') ((Y * (k'⁻¹ * Γ * k).map i).map (r.A d).subtype) ∧
     ∀ t ev, r.subringInProof_10 d t ev → ∃ α y, ConstVarSaturationData e N a a' κ α y (ev.comp (i.comp f)) (ev.comp x') ((Y * (k'⁻¹ * Γ * k).map i).map ev)

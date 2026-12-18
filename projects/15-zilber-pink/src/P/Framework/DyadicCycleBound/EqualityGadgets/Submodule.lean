@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] Val.aevalEqZero_2
-variable {𝓦 : ZeroRelativeInequalityAtSubmodule} {Λ : Type} {z : ℕ} [hz : Fact (2 ≤ z)]
+variable {𝓦 : TensorClass} {Λ : Type} {z : ℕ} [hz : Fact (2 ≤ z)]
 
 lemma elimRowBound (row s) : elimRow row s ≤ 8 := by
   rcases s with (_ | _) | _ <;> cases row <;> simp [elimRow]
@@ -180,7 +180,7 @@ lemma submoduleIdentity_111 (h : ∀ s x, ψ s x =
 lemma mulIdentityRow (hA : ∀ s side, 𝓦.Mem _ (A row s side))
     (h : ∀ s x, ψ s x = ∑ θ, ∏ side, A row s side (Sum.elim (fun p => x (condSide row side p.1) p.2) θ))
     (hc : 8 * c ≤ z) (cl : Fin 4 → ℕ → Λ) (st : Fin z → Bool ⊕ Bool) (ok : Prop) :
-    RelativeInequalityAtFinrankCondition (U := Bool × Fin z) (52 * c + 4) (mulIdentity_50 ψ c cl st ok) (CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl)
+    SumProductWithConstraint (U := Bool × Fin z) (52 * c + 4) (mulIdentity_50 ψ c cl st ok) (CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl)
       (CondLenCondition c (subgroupEquivEval (RowSubmoduleCondition row c st))) (submoduleInProof_256 A row c cl st ok) := by
   refine ⟨fun v j => ?_, (sum_le_card_nsmul _ _ (13 * c + 1) fun v _ => ?_).trans (by simp; omega),
     fun x => submoduleIdentity_111 h hc ok⟩
@@ -190,7 +190,7 @@ lemma mulIdentityRow (hA : ∀ s side, 𝓦.Mem _ (A row s side))
     · unfold submoduleInProof_256 submoduleInProof_262
       by_cases hq : (v = 0 ∨ v = 2) ∧ (j : ℕ) < c
       · simp only [Option.elim_some, if_pos hq]
-        exact ZeroRelativeInequalityAtSubmodule.comp (hA _ _) _
+        exact TensorClass.comp (hA _ _) _
       · simp only [Option.elim_some, if_neg hq]
         exact 𝓦.coeffEqSupport 1 (.inr rfl)
   · have h1 : subgroupEquivEval (CondLenCondition (z := z) c (subgroupEquivEval (RowSubmoduleCondition row c st)) v) ≤ 12 * c := by

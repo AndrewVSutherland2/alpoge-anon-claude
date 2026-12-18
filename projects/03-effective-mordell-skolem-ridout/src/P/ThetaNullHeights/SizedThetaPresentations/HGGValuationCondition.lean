@@ -1,5 +1,5 @@
 module
-public import P.ThetaNullHeights.SizedThetaPresentations.RootSharpMordellConjecture2
+public import P.ThetaNullHeights.SizedThetaPresentations.ConeFrameChartOfLift
 public import P.ThetaNullHeights.SizedThetaPresentations.DerivationEqAlgebraMap
 
 @[expose] public section

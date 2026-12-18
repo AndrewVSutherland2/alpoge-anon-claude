@@ -9,7 +9,7 @@ namespace Arithmetic.Roth.Subspace
 open NumberField Matrix
 
 set_option maxHeartbeats 1600000 in
-theorem lamLogDiscr : ArithmeticRothCondition_15 := by
+theorem lamLogDiscr : MinimaGapHeightOfSteps := by
   intro IsUnitSubmonoidCondition C₃ finitePlace_24 hH hM hE hCB hclosedInProof_2 hDU argumentInProof_12 n R d s u hn K _ _ hd L h₁ hL hh₁ T infinitePlaceInProof_42 submoduleZMod_2 hLinearIndependentGt a b x lam
     hminImpl h S₀ hCardIdentity_4 hb hV k hk hk1Impl hMatrixBound hG
   classical
@@ -490,7 +490,7 @@ theorem lamLogDiscr : ArithmeticRothCondition_15 := by
     rw [hInfMatrixEqMult] at subgroupInProof_2
     linarith [hExpBound_14, g1, g2, continuousLinearMapInProof, subgroupInProof_2]
   have hfin : ∀ v ∈ T, ∀ (I : Fin (n.choose (n - k))) (c' : Fin (n.choose (n - k) - 1)),
-      v (arithmeticRoth_3 (matrixInProof_302 L hIntervalIntegrableEqBy (n - k)) (finFunctionFinEquiv (submoduleZMod_2 v)) I
+      v (matrixFormValue (matrixInProof_302 L hIntervalIntegrableEqBy (n - k)) (finFunctionFinEquiv (submoduleZMod_2 v)) I
         fun j => ((y' c' j : 𝓞 K) : K)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a' v I)⁻¹ := by
     intro v hvImpl I c'

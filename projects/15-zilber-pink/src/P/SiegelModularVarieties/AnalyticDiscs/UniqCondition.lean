@@ -79,14 +79,14 @@ theorem movePush (j1Impl : SequenceOfBlowupsCondition.LamAlgebraicNumbersConditi
 theorem addBoundPos (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_2 : LieValuationPrimesCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (colLeSpan : ContainsSpecialLinearCardCondition)
     (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (uniqInProof_5 : MapsToCondition) (submoduleCondition_4 : MvPolynomialSubgroupCondition_36) (specialisesElim : ComputableTrdegCondition) (ha2Impl : BallEqvCondition) (valuationEqOne_5 : AevalIdentityArithmeticAction) (ch : EqvSymCondition)
     (mvPolynomialAeval_4 : MvPolynomialSubmonoidCondition) (vanishingIdealEqIdeal : SubmonoidClosureCondition) (pos : LinearIndependentCondition_4) (gram : LinearIndependentCondition_3) (gp : CoreConditionSpanInsertCondition_2) (t1 : CoreConditionSpanInsertCondition) (aevalEqSpan : LinearMapBilinFormCondition) (idealIdentity_2 : LinearMapBilinFormCondition_2)
-    (t2 : CoefficientNormLieCondition_2) (t3Impl : CoefficientNormLieCondition) (idealIdentityCard : FamClosureCondition_2) (proveClosedDistanceConstraints_2 : CoefficientNormCoreCondition) (r1 : CoefficientNormFamCondition_2) (r2 : CoefficientNormFamCondition) (en : CoefficientNormCondition) (algebraMapIdentity_3 : DifferentiableOnBallCondition_2)
+    (t2 : CoefficientNormLieCondition_2) (t3Impl : CoefficientNormLieCondition) (idealIdentityCard : FamClosureCondition_2) (argumentInProof_182 : CoefficientNormCoreCondition) (r1 : CoefficientNormFamCondition_2) (r2 : CoefficientNormFamCondition) (en : CoefficientNormCondition) (algebraMapIdentity_3 : DifferentiableOnBallCondition_2)
     (prop : UniqCondition_2) (ops : DifferentiableCondition_3) (baseSuppIdentity : CoefficientNormExpCondition_2) (addBoundCard : FamSubmonoidCondition_2) (gramCard : CoefficientNormExpCondition) (genIdentity : ArithmeticActionCondition_4) (matrixEqArithmeticAction_2 : ExpArithmeticActionCondition_2)
     (wittVector_7 : ExpCondition_24) (valuationLtPow : UniqCondition_3) (aMemIntermediateField : UniqCondition) : IdealMvPolynomialCondition_8 :=
   have s := aevalEqSpan t1
   have hCLeMax := t2 l1 t1
   have hDLeMax := t3Impl l1 expLeNorm logLeMul addBound_3 t1 hCLeMax
   have cg := idealIdentityCard idealIdentity_2 hCLeMax hDLeMax
-  have traceEqZero := proveClosedDistanceConstraints_2 l1 l2Impl t1
+  have traceEqZero := argumentInProof_182 l1 l2Impl t1
   have maxLeTotalMem := gp (pos mvPolynomialAeval_4 vanishingIdealEqIdeal) gram
   have e := en l1 l2Impl expLeNorm logLeMul addBound_3 dimInProof_3 dimInProof_2 dimInProof_5 mulVecLinArithmeticAction colLeSpan
   have n := genIdentity j2Impl logLeMul dimInProof_5 valuationEqOne_5 ch hDLeMax (prop ha2Impl valuationEqOne_5 ch algebraMapIdentity_3) (baseSuppIdentity l1 valuationEqOne_5 t1 ops) (addBoundCard addBound_3 dimInProof_5 ha2Impl valuationEqOne_5 hDLeMax)

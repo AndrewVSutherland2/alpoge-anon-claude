@@ -187,7 +187,7 @@ theorem cardLeRfl (st : BirationalData) {T : FinDecDepRulesData} {a : ℕ} (hT :
     (injectiveAlgebraMap_26 r hr)
   exact ht.trans (add_le_add le_rfl hErrBound)
 
-open ConstantTuple ConstantHAbcStatementCondition in
+open ConstantTuple IntegerCriterionBudgetOfCoprimeBudget in
 theorem leTransConstantSizeC_2 (st : BirationalData) : CardComputableCondition constantTupleConstantSizeC := by
   intro ι κ φ _ _ _ n s k hι hκ hφ hn hnk hs J pl w g τ γ M hJImpl hτ hplImpl hM hMJ
   have hk1Impl : 1 ≤ k := le_trans hn hnk

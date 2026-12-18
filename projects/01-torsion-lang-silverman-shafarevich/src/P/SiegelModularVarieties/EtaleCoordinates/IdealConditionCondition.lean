@@ -13,13 +13,13 @@ def NormedAddCommGroupNormedSpace_3 : Prop := ∀ (p : Type) [Fintype p] [Decida
       ∃ C : Matrix (Fin r) (Fin r) ℤ, M * B = B * C ∧ C.det ^ 2 = 1
 structure SubmoduleAnalyticOnNhdAnalyticAtIs {g : ℕ} (φ : submoduleInProof_9 g → ℝ) : Prop where
   analyticAtGtPolynomial : AnalyticOnNhd ℝ φ (submoduleInProof_11 g)
-  sub : ∀ (τ : ℂ → submoduleInProof_9 g) (u : ℂ), AnalyticAt ℂ τ u → τ u ∈ submoduleInProof_11 g → 0 ≤ relativeInequalityAtDet (fun z => φ (τ z)) u
+  sub : ∀ (τ : ℂ → submoduleInProof_9 g) (u : ℂ), AnalyticAt ℂ τ u → τ u ∈ submoduleInProof_11 g → 0 ≤ laplacian (fun z => φ (τ z)) u
   matrixEqFinitePlace : ∃ C : ℝ, 0 ≤ C ∧ ∀ v ∈ submoduleInProof_11 g, ∀ X : ℝ, 2 ≤ X → (∀ i j, |castAddNatAdd v i j| ≤ X) → φ v ≤ C * Real.log X
 def NormedAddCommGroupNormedSpace_10 : Prop := ∀ (g : ℕ) (p r : Type) [Fintype p] [DecidableEq p] [Fintype r] [DecidableEq r]
   (R : MatrixMatrixMvPolynomialSymData g p) (B : Matrix p r ℝ), Function.Injective B.mulVec →
     SubmoduleAnalyticOnNhdAnalyticAtIs (fun v => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd v)) B) ∧
     ∀ (τ : ℂ → submoduleInProof_9 g) (u : ℂ), AnalyticAt ℂ τ u → τ u ∈ submoduleInProof_11 g →
-      relativeInequalityAtDet (fun z => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (τ z))) B) u = 0 →
+      laplacian (fun z => logDet_2 (matrixMvPolynomial_6 R.Hp (castAddNatAdd (τ z))) B) u = 0 →
       ∃ C : Matrix r r ℝ, R.matrixInProof_114 (matrixInProof_35 ℝ (fun z => castAddNatAdd (τ z)) u 1) * B = B * C
 def existsBoundOfContinuousOnMap : Prop := U1Impl → IdealCondition → submoduleMatrix_9 → NormedAddCommGroupNormedSpace_10
 def MvPolynomialSubgroupCondition_35 : Prop := ∀ (g : ℕ) (d e : Type) [Fintype d] [Fintype e] (h : MvPolynomial d ℂ)

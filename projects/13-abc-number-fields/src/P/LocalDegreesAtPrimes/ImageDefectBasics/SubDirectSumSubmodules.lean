@@ -61,7 +61,7 @@ theorem natAbsLeN {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq κ] {t :
 end MatrixSubCondition_3
 
 open MatrixSubCondition_3 in
-theorem subDirectSumSubmodules_2 (volume : MatrixSubCondition) (graph : MatrixSubCondition_5) : MatrixSubCondition_3 := by
+theorem le_deg_comap (volume : MatrixSubCondition) (graph : MatrixSubCondition_5) : MatrixSubCondition_3 := by
   intro A ι κ _ _ _ _ t Λ N s hΛ hN ht
   have hS : A.B.toGaussianGeometry.IsStepGenerated ((⊤ : A.M.Sub ι).directSum Λ) := SubmoduleSystem.GeneratedBy.directSumSubmodules (SubmoduleSystem.GeneratedBy.top ι) hΛ
   have integralIdentity := volume A (RedDisjointEmptyLeftTheory.evalDistinctElim t) _ N hS (by omega) (natAbsLeN hN ht)

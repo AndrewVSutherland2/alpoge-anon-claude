@@ -81,7 +81,7 @@ theorem logInProof_10 (hH : NeZeroMeasurableConditionCondition) : ∃ hScIdentit
     Real.exp (-(k₀ * η)) ≤ sc.T → (h * Real.exp (k₀ * η))⁻¹ ≤ sc.τ → Real.exp (k₁ * η) ≤ sc.T → ((k₁ - k₀ : ℤ) : ℝ) ≤ sc.T → m ≤ sc.n →
     ((sc.n : ℝ) + 2) * Real.log sc.Y + cS * Real.log sc.T ≤ lo → U ≤ sc.T / 4 →
     NumberFieldFinrankCondition_9 w sc h η m k₀ k₁ lo U (m * Real.log q₀ + cS * Real.log sc.T) := by
-  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.logLeArtinLSeries hH
+  obtain ⟨mvPolynomialBound, hC⟩ := ArtinLSeries.MatrixDimDimData.exists_goodCell hH
   refine ⟨mvPolynomialBound, fun ce hce => ?_⟩
   obtain ⟨cF, hF⟩ := MeasurableCeilLtSelfPowTheory.existsNeZeroMeasurableCondition hH ce
   refine ⟨2 * (cF + mvPolynomialBound) + 2, fun c hc => ?_⟩

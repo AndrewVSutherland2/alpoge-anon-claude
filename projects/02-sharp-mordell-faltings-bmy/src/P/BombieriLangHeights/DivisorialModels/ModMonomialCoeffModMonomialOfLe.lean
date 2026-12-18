@@ -8,7 +8,7 @@ public import P.BombieriLangHeights.DivisorialModels.LogNonneg
 
 noncomputable section
 namespace Arithmetic.DivisorialModels
-open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights.LiftLangCondition
+open MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.CompleteVarieties Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace LiftCondition_39
 

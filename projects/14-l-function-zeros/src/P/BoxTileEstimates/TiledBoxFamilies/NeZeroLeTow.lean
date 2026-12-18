@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -113,7 +113,7 @@ theorem neZeroLeTow (hS : NeZeroMeasurableConditionCondition) :
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) (u : ℤ), (|u| : ℝ) ≤ H →
     ∀ (ζ : ∀ α, NeZeroFamZModCellData w sc (N α) (st α)) (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData →
-      ArtinLSeriesCondition_2 e N (|u| * CoprimeSupportSupMatrixToEData) 1 →
+      SideRatioBound e N (|u| * CoprimeSupportSupMatrixToEData) 1 →
       FamilyOperations.CondSuccCondition (subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u N) (famBox e (fun α => (ζ α).toFamImpl) u)
         (√(Fintype.card σ) * (5 * √(10 * Real.log CoprimeSupportSupMatrixToEData / CoprimeSupportSupMatrixToEData) + 10 / sc.T)) := by
   refine ⟨10, ?_⟩

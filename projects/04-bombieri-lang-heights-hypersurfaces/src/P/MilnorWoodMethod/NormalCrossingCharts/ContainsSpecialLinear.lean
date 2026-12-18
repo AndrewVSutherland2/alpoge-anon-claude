@@ -151,7 +151,7 @@ variable (R) in
 def PosMatrixSubData : Prop := ∀ (ι : Type) [Fintype ι] (g : ι → K) (f : K), (∀ i, g i ∈ R) → f ∈ R → DominatesImpl k g f →
   ∃ B : ℝ, ∀ φ : MvPolynomialAevalCondition R, ‖φ.val f‖ ^ 2 ≤ B * detIdentity (φ.inlIdentity g)
 
-def SubmoduleSystemBasisSubmoduleRetData : Prop := ∀ h, U.MvPolynomialEvalCondition_3 h → (∃ φ ∈ U.Ω, h φ ≠ 0) → ∃ f ≠ (0 : K), ∀ (ι : Type) [Fintype ι] [Nonempty ι]
+def DominatesOfNormBound : Prop := ∀ h, U.MvPolynomialEvalCondition_3 h → (∃ φ ∈ U.Ω, h φ ≠ 0) → ∃ f ≠ (0 : K), ∀ (ι : Type) [Fintype ι] [Nonempty ι]
   (g : ι → K) (s : K) (B : ℝ), (∀ i, g i ∈ R) → s ∈ R → (∀ φ ∈ U.Ω, ‖h φ * φ.val s‖ ^ 2 ≤ B * detIdentity (φ.inlIdentity g)) →
     DominatesImpl k g (f * s)
 
@@ -163,7 +163,7 @@ structure DerivationDimKerIsClopenFormallyData (ξ : Fin n → K) (D : Fin n →
   detIdentityZeroLeOne : ∀ s ∈ R, U.MvPolynomialEvalCondition_3 (MvPolynomialAevalCondition.val s)
   fderivCondition : FderivCondition_3 U D
   normLeEval : PosMatrixSubData R
-  descendsImpl : SubmoduleSystemBasisSubmoduleRetData U
+  descendsImpl : DominatesOfNormBound U
 
 def GenIndexLocRedData.expBound {y : Fin d → K} (A : GenIndexLocRedData k y n) (c : ℕ) (φ : MvPolynomialAevalCondition R) : ℝ :=
   Real.log (detIdentity (φ.inlIdentity fun b => A.σ b ^ c * A.integralIdentity_3 b)) - c * U.α φ
@@ -196,7 +196,7 @@ def DerivationFderivConditionCondition : Prop := SubmonoidCondition_4 fun {k K} 
 
 def SubalgebraCondition_14 : Prop := SubmonoidCondition_4 fun ξ t Δ _ => PosMatrixSubData (subalgebraInProof_43 ξ t Δ)
 
-def TopFormModelValuationSubring : Prop := SubmonoidCondition_4 fun ξ t Δ _ => ∀ Ω, IsClopen Ω → SubmoduleSystemBasisSubmoduleRetData (subalgebraInProof_148 ξ t Δ Ω)
+def TopFormModelValuationSubring : Prop := SubmonoidCondition_4 fun ξ t Δ _ => ∀ Ω, IsClopen Ω → DominatesOfNormBound (subalgebraInProof_148 ξ t Δ Ω)
 
 def DerivationModelCondition : Prop := ∀ (k K ι : Type) [Field k] [Algebra k ℂ] [Field K] [Algebra k K] [Finite ι] (n : ℕ)
   (ξ : Fin n → K) (D : Fin n → Derivation k K K) (u : ι → K), Nonempty (Model k K) → IsTranscendenceBasis k ξ →
@@ -239,7 +239,7 @@ def ElimConditionCondition : Prop := SubalgebraInjectiveCondition fun A U _ => �
 
 def InlIdentityElimConditionCondition : Prop := SubalgebraInjectiveCondition fun {_ _} _ _ _ _ {_ _ y _} A U c => U.ContinuousInjectiveCondition (MvPolynomialAevalCondition.inlIdentity y) ∧
   ∀ (N : ℕ) (b : Fin N → Fin A.N) (T : Fin N → ValuationAlgebraMapNatTraceDualData _ _), ElimCondition_2 U T → (∀ γ, A.DifferentiableOnBallCondition (b γ) (T γ)) →
-    UnivRelativeInequalityAtCondition U (MvPolynomialAevalCondition.inlIdentity y) (A.expBound U c) T (fun γ => MvPolynomialAevalCondition.val (A.σ (b γ))) (A.a ∘ b) c
+    MonomialChartAtlas U (MvPolynomialAevalCondition.inlIdentity y) (A.expBound U c) T (fun γ => MvPolynomialAevalCondition.val (A.σ (b γ))) (A.a ∘ b) c
 
 def ModelSubmoduleCondition_3 : Prop := SubalgebraInjectiveCondition fun {k K} _ _ _ _ {_ _ y _} A U c => ∀ q : ℕ, 0 < q →
   U.IsEffective (A.expBound U c - maxLeRange (MvPolynomialAevalCondition.inlIdentity y) + (q : ℝ)⁻¹ • U.α) → ∃ (e : ℕ) (f : K), 0 < e ∧ f ≠ 0 ∧

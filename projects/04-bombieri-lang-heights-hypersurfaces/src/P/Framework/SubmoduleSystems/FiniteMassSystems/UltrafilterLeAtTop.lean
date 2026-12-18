@@ -29,8 +29,8 @@ theorem L2Filtration.FilterDistCondition.rootFilterEventuallyLeConst (hx : L2Fil
     L2Filtration.FilterDistCondition 𝒰 x' := .rootFilter fun _ hε =>
   ⟨x, hx, (h.eventually_le_const hε).mono fun _ hi => (dist_comm _ _).trans_le hi⟩
 
-namespace CompleteRankLattice.UltrafilterSubmoduleSystemProduct
-variable (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N)
+namespace CompleteRankLattice.Ultraproduct
+variable (U : CompleteRankLattice.Ultraproduct 𝒰 L N)
 theorem distEqZeroTendstoNhdsUniqueEq (hx : L2Filtration.FilterDistCondition 𝒰 x) (h : Tendsto (fun i => dist (x i) (x' i)) 𝒰 (𝓝 0)) :
     U.mvPolynomialIffHyperfilter x = U.mvPolynomialIffHyperfilter x' :=
   dist_eq_zero.1 (tendsto_nhds_unique (U.tendstoGtDist hx (hx.rootFilterEventuallyLeConst h)) h)
@@ -44,7 +44,7 @@ theorem clsInProof_6 (hx : L2Filtration.FilterDistCondition 𝒰 x) (hx' : L2Fil
   rw [L2Filtration.PairingsCancelAt, ← (U.clsIdentity_3 S).2]
   exact tendsto_nhds_unique ((U.tendstoGtLim (U.clsIdentity_3 S).1 hx).add (U.tendstoGtLim (U.clsIdentity_3 S).1 hx'))
     (tendsto_const_nhds.congr fun i => Eq.symm (h i))
-end CompleteRankLattice.UltrafilterSubmoduleSystemProduct
+end CompleteRankLattice.Ultraproduct
 end Lattice
 
 namespace FiniteMassSubmoduleSystem
@@ -76,7 +76,7 @@ theorem posCardGt (hx : L2Filtration.FilterDistCondition 𝒰 x) : L2Filtration.
 theorem UltrafilterSubmoduleSystemProduct.subIdentityPowGt (U : UltrafilterSubmoduleSystemProduct 𝒰 P N) (hx : L2Filtration.FilterDistCondition 𝒰 x) :
     subInProof_49 ι (U.mvPolynomialIffHyperfilter x) = (U.subInProof_35 ι).mvPolynomialIffHyperfilter fun i => subInProof_49 ι (x i) := by
   refine L2Filtration.ext (funext fun a => ?_)
-  rw [stepIdentity_9, CompleteRankLattice.UltrafilterSubmoduleSystemProduct.stepEqIio _ hx, CompleteRankLattice.UltrafilterSubmoduleSystemProduct.stepEqIio _ (posCardGt hx)]
+  rw [stepIdentity_9, CompleteRankLattice.Ultraproduct.stepEqIio _ hx, CompleteRankLattice.Ultraproduct.stepEqIio _ (posCardGt hx)]
   simp only [subIdentity_177, UltrafilterSubmoduleSystemProduct.clsEqIdealInclusion, stepIdentity_9, U.idealInclusionIdentity_9]
 end Pow
 

@@ -20,15 +20,15 @@ theorem arithmeticEffectiveForm_20 (j : ℕ) (h : 2 < j := by norm_num) : MvPoly
     (lawEquivFin _ _ (valuationConditionEffectiveForm 1 2) (hcardCoeffHeight _ _ (vojtaConstArithmetic_2 1))) (valuationConditionFactorial _ _ (valuationConditionEffectiveForm 1 2) (hGGIndepHspanHsize 1))
 
 theorem arithmeticEffectiveForm_40 : GroundNumberFieldCondition_18 (Arithmetic.V.EffectiveForm.jump^[8] vojtaConst) :=
-  presentationResize_2 additivePointAddEquiv (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard) abelianSetting _ _ (valuationConditionEffectiveForm 7 8)
+  presentationResize_2 additivePointAddEquiv (hgoodMono originRedHringSecond invariantForms_closed equivFinCard) abelianSetting _ _ (valuationConditionEffectiveForm 7 8)
     (arithmeticEffectiveForm_20 7) arithmeticEffectiveForm_26
 
 theorem arithmeticEffectiveForm_47 : GroundNumberFieldCondition_19 (Arithmetic.V.EffectiveForm.jump^[8] vojtaConst) :=
-  presentationResize_3 additivePointAddEquiv (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard) abelianSetting homogeneousSpanning_3
+  presentationResize_3 additivePointAddEquiv (hgoodMono originRedHringSecond invariantForms_closed equivFinCard) abelianSetting homogeneousSpanning_3
     homogeneousSpanning_2 _ _ (valuationConditionEffectiveForm 7 8) (arithmeticEffectiveForm_20 7) arithmeticEffectiveForm_30.1
 
 theorem arithmeticEffectiveForm_44 : GroundNumberFieldCondition_22 (Arithmetic.V.EffectiveForm.jump^[8] vojtaConst) :=
-  cutPresentation_5 additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond derivationRelativeInequalityAt equivFinCard) abelianSetting
+  cutPresentation_5 additivePointAddEquiv mvPolynomialAevalIdentity (hgoodMono originRedHringSecond invariantForms_closed equivFinCard) abelianSetting
     homogeneousSpanning_3 homogeneousSpanning_2 _ _ (valuationConditionEffectiveForm 7 8) (arithmeticEffectiveForm_20 7) arithmeticEffectiveForm_30.2
 
 theorem hspanSubmodule_5 : GroundNumberFieldCondition_24 := hspanSubmodule_4 additionLawsExist

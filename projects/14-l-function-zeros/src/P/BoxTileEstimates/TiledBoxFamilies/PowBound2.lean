@@ -1,5 +1,5 @@
 module
-public import P.BoxTileEstimates.TiledBoxFamilies.BoxZMod
+public import P.BoxTileEstimates.TiledBoxFamilies.ShearOverflow
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ variable {Pl rInProof_4 σ : Type} (e : InjectiveElimCondition Pl rInProof_4 σ)
 
 theorem powBoundInProof_512 [Fintype σ] [DecidableEq σ] [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] {B' : MixedSampleSpace → Box Q}
     {Z : MixedSampleSpace → Box N} (h : IsUniformLocal (pairVariables B' Z)) {T : ℝ} (hT : 0 < T) (hQ : ∀ α, (N α : ℝ) * T ^ 8 ≤ Q α) (π : Pl) :
-    eventProbability (fun o => artinLSeries_32 e (B' o) (Z o) π = true) ≤ (T ^ 8)⁻¹ := by
+    eventProbability (fun o => lowAddCarry e (B' o) (Z o) π = true) ≤ (T ^ 8)⁻¹ := by
   classical
   let f : Box Q × Box N →+ ZMod (Q (e.lo π)) × ZMod (N (e.lo π)) :=
     { toFun := fun p => (p.1 (e.lo π), p.2 (e.lo π)), map_zero' := rfl, map_add' := fun _ _ => rfl }
@@ -26,10 +26,10 @@ theorem powBoundInProof_512 [Fintype σ] [DecidableEq σ] [∀ α, NeZero (N α)
   have hU : IsUniformLocal (⇑f ∘ pairVariables B' Z) := h.comp (cardEqFintypeCardCardSubtype f hf)
   have h2 := ExportDependsOnTheory.filterIdentityUnivGt hU
     (fun p : ZMod (Q (e.lo π)) × ZMod (N (e.lo π)) => Q (e.lo π) ≤ p.1.val + p.2.val)
-  have h3 : eventProbability (fun o => artinLSeries_32 e (B' o) (Z o) π = true) =
+  have h3 : eventProbability (fun o => lowAddCarry e (B' o) (Z o) π = true) =
       ArithmeticProofFramework.ContinuousDifferentiableCondition.degreeOfEqMinpoly (fun p : ZMod (Q (e.lo π)) × ZMod (N (e.lo π)) => Q (e.lo π) ≤ p.1.val + p.2.val) := by
     rw [← h2]
-    exact ExportDependsOnTheory.propextSubmoduleEq fun o => by simp [artinLSeries_32, f]
+    exact ExportDependsOnTheory.propextSubmoduleEq fun o => by simp [lowAddCarry, f]
   have key : ∀ (inst : DecidablePred fun p : ZMod (Q (e.lo π)) × ZMod (N (e.lo π)) =>
       Q (e.lo π) ≤ p.1.val + p.2.val),
       ((Finset.univ.filter fun p : ZMod (Q (e.lo π)) × ZMod (N (e.lo π)) =>

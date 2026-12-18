@@ -6,7 +6,7 @@ open Matrix PadicFrobenius PadicFrobenius.K PadicFrobenius.A PadicFrobenius.Frob
 open Lie (IsUnitCondition)
 open Ideal (mem_span_singleton)
 
-def S2Impl : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => ∀ N, ∃ s : Finset (submoduleSystemCoprime e), ↑s ⊆ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N ∧ MatrixLiftCondition_4 e (4 * N + 1) fun {L _ U _} I =>
+def S2Impl : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => ∀ N, ∃ s : Finset (WMatrix e), ↑s ⊆ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N ∧ MatrixLiftCondition_4 e (4 * N + 1) fun {L _ U _} I =>
   ∀ a' ∈ e.𝒜 L, ∀ κ (z : U.S →+* e.W) x' Γ, SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' Γ → ∃ n ∈ s, ∃ g, IsUnit g ∧ Γ = g * n * I.e.map z
 theorem valuationBound_18 (w : SubringCountableCondition) (idealMvPolynomial : SubalgebraEvalGtCondition) (matrixInProof_23 : MatrixLiftCondition_2) (fb : MvPolynomialSubringCondition_2) (cn : IsUnitSubringCondition) (existsCastSubmatrix : ValuationSubringIsHomogeneous) (lt : SubmoduleCondition_11) (rtImpl : LogHeightCondition) : S2Impl := submoduleAbsLeGt (toE idealMvPolynomial) <| submoduleAbsLeGt matrixInProof_23 <|
     submoduleAbsLeGt (toE (toP fb)) <| submoduleAbsLeGt (toE (toP cn)) <| submoduleAbsLeGt (toE existsCastSubmatrix) <| submoduleAbsLeGt (toE lt) <| submoduleAbsLeGt rtImpl <|

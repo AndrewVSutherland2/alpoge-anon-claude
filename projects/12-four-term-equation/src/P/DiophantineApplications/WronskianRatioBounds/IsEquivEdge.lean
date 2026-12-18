@@ -67,7 +67,7 @@ theorem algebraMapIdentity_26 (C : Complex 2 K F D B T) (k : K) (h : ∀ δ, alg
 def TotalDegreeCondition (D : Derivation K F F) (b : Fin 4 → F) (k : K) (w : Valuation F Γ) : Prop :=
   (∀ i j, w (coordinateWronskian D b i j) ≤ w (algebraMap K F k * b 3 ^ 2)) ∧ ∃ i j, w (algebraMap K F k * b 3 ^ 2) ≤ w (coordinateWronskian D b i j)
 variable {b : Fin 4 → F} {k : K} {w w' : Valuation F Γ}
-theorem TotalDegreeCondition.isomorphicImpl_2 (h : TotalDegreeCondition D b k w) (e : w'.IsEquiv w) : TotalDegreeCondition D b k w' :=
+theorem TotalDegreeCondition.of_isEquiv (h : TotalDegreeCondition D b k w) (e : w'.IsEquiv w) : TotalDegreeCondition D b k w' :=
   ⟨fun i j => (e _ _).2 (h.1 i j), h.2.imp fun _ z => z.imp fun _ z => (e _ _).2 z⟩
 theorem TotalDegreeCondition.maxWronskianRatio (h : TotalDegreeCondition D b k w) (h0 : b 3 ≠ 0) (h3 : w (b 3) = maxCoordinateValuation w b) : maxWronskianRatio D w b = w (algebraMap K F k) := by
   obtain ⟨h1, i, j, h2⟩ := h
@@ -197,7 +197,7 @@ theorem interCondition_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMem
     obtain ⟨y, hy⟩ := comapIffValuation _ hw0
     have hX : ∀ x, (C.S x).finsuppStrictBound (algebraMap K F (k 0)) ^ 2 = X := fun x => by
       obtain ⟨g1, g2⟩ := powIdentity_557 p1 p2 (C.S y) hPowIdentity_39 hs (hd y) (hO y) hw0 hy
-      rw [ce, ← ce 0 y, ← (hz0Impl.isomorphicImpl_2 hy).maxWronskianRatio (hs.ne 3) g1, g2]
+      rw [ce, ← ce 0 y, ← (hz0Impl.of_isEquiv hy).maxWronskianRatio (hs.ne 3) g1, g2]
     have mv : ∀ {polynomialMvPolynomial padicValNatInProof : Fin 4 → K} {v : Valuation F Γ}, (∀ y : K, ‖y‖ < 1 → v (algebraMap K F y) < 1) →
         AlgebraMapMvPolynomialCondition D a (k 0) polynomialMvPolynomial v → (∀ i, ‖polynomialMvPolynomial i - padicValNatInProof i‖ < 1) → AlgebraMapMvPolynomialCondition D a (k 0) padicValNatInProof v := fun hvImpl h r i j hi hj => by
       convert Valuation.map_sub_lt _ (Valuation.map_add_lt _ (h i j hi hj) (hvImpl _ (r j))) (hvImpl _ (r i)) using 2
@@ -243,7 +243,7 @@ theorem interCondition_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMem
     obtain ⟨y, hy⟩ := evalEqFderiv i _ (hw i)
     have hL : ∀ x, (C.S x).finsuppStrictBound (algebraMap K F (k i)) = L := fun x => by
       obtain ⟨g1, g2, -⟩ := subInProof_11 y ⟨_, hw i, hy⟩
-      rw [ce, ← ce i y, ← ((hz i).isomorphicImpl_2 hy).maxWronskianRatio (s.ne 3) (g1 3), g2]
+      rw [ce, ← ce i y, ← ((hz i).of_isEquiv hy).maxWronskianRatio (s.ne 3) (g1 3), g2]
     obtain ⟨⟨m, m1⟩, hm⟩ := caImpl K F D _ _ C {m : K // ‖m‖ = 1} (fun x θ => MaxMvPolynomialCondition D (b i) (k i) θ.1 (C.S x).finsuppStrictBound)
       (fun e θ => MaxMvPolynomialCondition D (b i) (k i) θ.1 ((C.S e.1).w e.2)) (fun θ θ' => ‖θ.1 - θ'.1‖ < 1)
       ⟨fun _ => by simp, fun h => by rwa [norm_sub_rev], triImpl⟩

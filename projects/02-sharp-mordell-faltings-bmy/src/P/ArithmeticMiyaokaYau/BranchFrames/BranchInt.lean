@@ -119,7 +119,7 @@ variable (k : SchemeBranchSmoothCurveIntegralData) (no : GenusConditionCondition
   (branchInProof_27 : GenusConditionMatrixCondition) (xiImpl : GenusCondition_3) (valuationSubringInProof_3 : FrameGenusCondition) (ixImpl : CardCarrier)
 include k no polynomialMvPolynomial_3 hp mapMulMulNeZeroEq sp branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl
 
-theorem comapSubmoduleIdentity_7 (U : Ultrafilter ℕ) (c : ℕ → FrameDimFixedBranchData g n N s A₀) {ε : ℝ} (hε : 0 < ε) :
+theorem exists_eventually_postCarrier (U : Ultrafilter ℕ) (c : ℕ → FrameDimFixedBranchData g n N s A₀) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, ∀ᶠ i in U, PostCarrier g (33 * N ^ 2) (c i).X (c i).b (ε * ht (c i).a + C) := by
   have re := hcardHunit k.aevalEqAlgebraMap polynomialMvPolynomial_3.cardIffValuationIdentity
   have evalIdentity_4 := idealBoundTwo k.aevalEqAlgebraMap polynomialMvPolynomial_3.valuationInProof_4 re (powBoundEvalDistinct k.aevalEqAlgebraMap polynomialMvPolynomial_3 re)
@@ -193,7 +193,7 @@ theorem iocLeB (hA : 0 ≤ A₀) {ε : ℝ} (hε : 0 < ε) (s : ℕ) :
   choose c hc using fun i : ℕ => hc (ε + i)
   set κ : ℝ := Fintype.card ((Fin (n + 1) × Fin (n + 1)) ⊕ Fin s) * (A₀ + 1) with hκ
   have hValueNonneg_22 : 0 ≤ κ := by positivity
-  obtain ⟨C, hC⟩ := comapSubmoduleIdentity_7 k no polynomialMvPolynomial_3 hp mapMulMulNeZeroEq sp branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl (hyperfilter ℕ) c (ε := ε / (κ + 1)) (by positivity)
+  obtain ⟨C, hC⟩ := exists_eventually_postCarrier k no polynomialMvPolynomial_3 hp mapMulMulNeZeroEq sp branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl (hyperfilter ℕ) c (ε := ε / (κ + 1)) (by positivity)
   obtain ⟨i, h1, h2⟩ := (hC.and (cLeI C)).exists
   have h3 : 0 ≤ (c i).C.H := valueNonneg_2 hp _
   have h4 := submoduleSpanInProof hp (disjointUnionUnion polynomialMvPolynomial_3.valuationInProof_4 hp) _ (c i).a ((A₀ + 1) * ((c i).C.H + 1)) (by

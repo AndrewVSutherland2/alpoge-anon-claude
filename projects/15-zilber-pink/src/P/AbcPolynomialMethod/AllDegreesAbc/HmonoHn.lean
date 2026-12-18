@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 theorem arithmeticAllDegreesForm_29 (h : NumberFieldInfinitePlaceCondition) : NumberFieldInfinitePlaceCondition_31 :=
   fun F _ _ a u hu => h F a u hu
@@ -19,7 +19,7 @@ theorem hmonoHn (hT : NumberFieldLogCondition) (hR : NumberFieldInfinitePlaceCon
   classical
   obtain ⟨-, hmono, hgeImpl, -, -⟩ := hT F
   obtain ⟨hι', hκ', -, hn', hs', hkkImpl, hk1Impl⟩ :=
-    Arithmetic.E.ConstantHAbcStatementCondition.cardCondition ι κ Unit n s k hι hκ (by simp only [Fintype.card_unit]; omega) hn hnk hs
+    Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.cardCondition ι κ Unit n s k hι hκ (by simp only [Fintype.card_unit]; omega) hn hnk hs
   have hBle : B (traceEqMul k) + 1 ≤ E.constantH B k := by
     unfold E.constantH traceEqMul
     have hA1 : 1 ≤ 10 ^ 4 * k ^ 8 := Nat.one_le_iff_ne_zero.2 (by positivity)

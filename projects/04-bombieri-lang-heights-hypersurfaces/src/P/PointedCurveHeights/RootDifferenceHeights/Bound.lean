@@ -6,7 +6,7 @@ namespace Arithmetic.MilnorWood.CoversAndRothBounds
 
 open NumberField Height Module Polynomial
 
-namespace rothCondition_2
+namespace rootDiffRadBoundOfDiffHeight
 
 lemma algebraMapLeOne_3 {K : Type} [Field K] [NumberField K] (w : FinitePlace K) (n : ℤ) :
     w (n : K) ≤ 1 := by
@@ -219,10 +219,10 @@ lemma bound {E : Type} [Field E] [NumberField E] (hdpImpl : CharZeroFaithfulSMul
   calc ‖z1Impl - z2Impl‖ = Real.exp (Real.log ‖z1Impl - z2Impl‖) := (Real.exp_log hcpos).symm
     _ ≤ _ := Real.exp_le_exp.mpr (by rw [← hL]; linarith)
 
-end rothCondition_2
+end rootDiffRadBoundOfDiffHeight
 
 
-theorem rothCondition_2 : RothCondition_3 := by
+theorem rootDiffRadBoundOfDiffHeight : RootDiffRadBoundOfDiffHeight := by
   intro hdpImpl hmonicInProof hdivImpl d ε hε
   obtain ⟨argumentInProof_141, hB0⟩ := hdivImpl d 1 ε hε
   refine ⟨Real.exp argumentInProof_141, (Real.exp_pos _).le, ?_⟩
@@ -234,7 +234,7 @@ theorem rothCondition_2 : RothCondition_3 := by
     rw [show algebraMap ℤ E = (algebraMap ℚ E).comp (algebraMap ℤ ℚ) from RingHom.ext_int _ _,
       ← Polynomial.map_map]
     exact SplittingField.splits _
-  exact rothCondition_2.bound hdpImpl hmonicInProof ε argumentInProof_141 hε f N q
+  exact rootDiffRadBoundOfDiffHeight.bound hdpImpl hmonicInProof ε argumentInProof_141 hε f N q
     (fun mvPolynomialEval_2 α => hB0 ℚ E (by simp) mvPolynomialEval_2 α) hD hN hq (hw E) hs z1Impl z2Impl hz1Impl hz2
 
 end Arithmetic.MilnorWood.CoversAndRothBounds

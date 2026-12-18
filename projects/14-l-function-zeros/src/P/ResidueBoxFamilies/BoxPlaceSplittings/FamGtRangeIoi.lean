@@ -28,21 +28,21 @@ theorem rangeIoiLeMatrix_5 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card �
     (hQl : ∀ α, lo ≤ Real.log (Q α) ∧ Real.log (Q α) ≤ U) (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ))
     (coeNonneg : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α)) (p1InProof : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α))
     {ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (g α)} (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α)) {X : MixedSampleSpace → ∀ α, ZMod (q α)} (hX : IsUniformLocal X) :
-    ∑ α, rangeIoi sc.n (p α) (g α) - 10 * (δ + artinLSeries_4 sc) * Fintype.card σ * mulIdentity ≤
+    ∑ α, rangeIoi sc.n (p α) (g α) - 10 * (δ + tRpowNegInv27 sc) * Fintype.card σ * mulIdentity ≤
       conePairing (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) := by
   classical
   have hle := h Q hQ hQl coeNonneg
   have key := mulIdentityLeMatrix_3 hT hσ hMulIdentityEqSqrt hMulIdentityLePow hgp hgg coeNonneg y hy hle hQ hLogLePow_11 p1InProof hζ hX
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
-  have he : oneInProof sc 1 ≤ artinLSeries_4 sc := by
-    unfold artinLSeries_4 oneInProof
+  have he : oneInProof sc 1 ≤ tRpowNegInv27 sc := by
+    unfold tRpowNegInv27 oneInProof
     exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-  have hc0 : 0 ≤ artinLSeries_4 sc := by
-    unfold artinLSeries_4 oneInProof
+  have hc0 : 0 ≤ tRpowNegInv27 sc := by
+    unfold tRpowNegInv27 oneInProof
     exact Real.rpow_nonneg (by linarith) _
-  have heImpl : oneInProof sc 1 ≤ 10 * artinLSeries_4 sc * mulIdentity := by nlinarith
+  have heImpl : oneInProof sc 1 ≤ 10 * tRpowNegInv27 sc * mulIdentity := by nlinarith
   have hcard : (0 : ℝ) ≤ Fintype.card σ := Nat.cast_nonneg _
-  have h2 : oneInProof sc 1 * Fintype.card σ ≤ 10 * artinLSeries_4 sc * mulIdentity * Fintype.card σ :=
+  have h2 : oneInProof sc 1 * Fintype.card σ ≤ 10 * tRpowNegInv27 sc * mulIdentity * Fintype.card σ :=
     mul_le_mul_of_nonneg_right heImpl hcard
   nlinarith
 
@@ -57,7 +57,7 @@ theorem famGtRangeIoi (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
     (coeNonneg : ∀ α, w.AtTopMeasureCondition sc (Q α) (p α)) {ζ : ∀ α, NeZeroFamZModCellData w sc (q α) (p α)} (hζ : ∀ α, NeZeroSubmoduleZModData (ζ α)) :
     CondSuccCondition y (FamImpl.pi fun α => (ζ α).toFamImpl)
       √(2 * e₀ * √(∑ α, rangeIoi sc.n (p α) (p α)) + e₀ ^ 2 + Fintype.card σ / sc.T +
-        20 * (δ + artinLSeries_4 sc) * Fintype.card σ * mulIdentity) := by
+        20 * (δ + tRpowNegInv27 sc) * Fintype.card σ * mulIdentity) := by
   classical
   intro X hX
   have hip := rangeIoiLeMatrix_5 hT hσ hMulIdentityEqSqrt hMulIdentityLePow hgp hgp y h hy hQ hQl hLogLePow_11 coeNonneg coeNonneg hζ hX
@@ -90,7 +90,7 @@ theorem famGtRangeIoi (hT : TendstoNhdsCondition sc) (hσ : (Fintype.card σ : �
   have hd := integrableOnEqIoi (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X)
   have hd2Impl : dist (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) ^ 2 ≤
       2 * e₀ * √G + e₀ ^ 2 + Fintype.card σ / sc.T +
-        20 * (δ + artinLSeries_4 sc) * Fintype.card σ * mulIdentity := by
+        20 * (δ + tRpowNegInv27 sc) * Fintype.card σ * mulIdentity := by
     rw [hd]
     linarith
   exact (le_abs_self _).trans (Real.abs_le_sqrt hd2Impl)

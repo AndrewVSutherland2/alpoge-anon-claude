@@ -1,6 +1,6 @@
 import P.MixedShimuraVarieties.CutOutByForms.SubmoduleCompletionContainsSpecial
 import P.MixedShimuraVarieties.ThetaFormComparison.NeZeroPowLaw
-import P.MixedShimuraVarieties.ThetaFormComparison.SubmoduleSystemMatrixConditionMono
+import P.MixedShimuraVarieties.ThetaFormComparison.RhoSizeBoundMono
 import P.MixedShimuraVarieties.ThetaFormComparison.FreeAlgebraLePow
 import P.MixedShimuraVarieties.DatumProducts.Subalgebra
 

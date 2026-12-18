@@ -26,8 +26,8 @@ theorem oneBound_52 (v : FinitePlace K) (k : ℤ) : v (k : K) ≤ 1 := by
 
 omit [NumberField K] in
 theorem infiniteNormIdentity_4 {n : ℕ} (w : InfinitePlace K) (x : Fin n → ℤ) :
-    infiniteNorm w (fun i => (x i : K)) = arithmeticRoth_4 x := by
-  unfold infiniteNorm arithmeticRoth_4
+    infiniteNorm w (fun i => (x i : K)) = intSupNorm x := by
+  unfold infiniteNorm intSupNorm
   simp only [infinitePlaceNormEmbeddingEqEq]
 
 theorem prodLeOne {α : Type} {g : α → ℝ} (h0 : ∀ a, 0 ≤ g a)
@@ -38,13 +38,13 @@ theorem prodLeOne {α : Type} {g : α → ℝ} (h0 : ∀ a, 0 ≤ g a)
   · rw [finprod_of_infinite_mulSupport hs]
 
 theorem relativeLogHeightLeFinrank {n : ℕ} (x : Fin n → ℤ) :
-    relativeLogHeight (fun i => (x i : K)) ≤ arithmeticRoth_4 x ^ Module.finrank ℚ K := by
-  have hS : 0 ≤ arithmeticRoth_4 x := Real.iSup_nonneg fun i => abs_nonneg _
+    relativeLogHeight (fun i => (x i : K)) ≤ intSupNorm x ^ Module.finrank ℚ K := by
+  have hS : 0 ≤ intSupNorm x := Real.iSup_nonneg fun i => abs_nonneg _
   have hfin : ∏ᶠ v : FinitePlace K, finiteNorm v (fun i => (x i : K)) ≤ 1 :=
     prodLeOne (fun v => Real.iSup_nonneg fun i => valueNonneg_70 v _)
       fun v => Real.iSup_le (fun i => oneBound_52 v (x i)) zero_le_one
   have hinf : ∏ w : InfinitePlace K, infiniteNorm w (fun i => (x i : K)) ^ w.mult =
-      arithmeticRoth_4 x ^ Module.finrank ℚ K := by
+      intSupNorm x ^ Module.finrank ℚ K := by
     simp only [infiniteNormIdentity_4]
     rw [Finset.prod_pow_eq_pow_sum, InfinitePlace.sum_mult_eq]
   unfold relativeLogHeight
@@ -223,26 +223,26 @@ theorem hdiscFinrank : AdjoinMembershipCondition_2 := by
     intro w i
     rw [← InfinitePlace.norm_embedding_eq, show infinitePlaceInProof_42 w i = P (f i, subInProof_6 w) from rfl, hL']
     simp only [dotProduct, xM, map_sum, map_mul, map_intCast, hEvalEqZero, hτ']
-  have hnI : ∀ w : InfinitePlace M, infiniteNorm w xM = arithmeticRoth_4 x := fun w => infiniteNormIdentity_4 w x
+  have hnI : ∀ w : InfinitePlace M, infiniteNorm w xM = intSupNorm x := fun w => infiniteNormIdentity_4 w x
   have hlhs : lhs L' ∅ infinitePlaceInProof_42 submoduleZMod_2 xM =
-      (∏ i, ‖∑ j : Fin n, σ (L (f i) j) * (x j : ℂ)‖ / arithmeticRoth_4 x) ^ e := by
+      (∏ i, ‖∑ j : Fin n, σ (L (f i) j) * (x j : ℂ)‖ / intSupNorm x) ^ e := by
     unfold lhs
     rw [Finset.prod_empty, mul_one]
     simp only [hvalImpl, hnI, Finset.prod_pow]
     rw [Finset.prod_pow_eq_pow_sum, InfinitePlace.sum_mult_eq, he]
-  have hS1 : 1 ≤ arithmeticRoth_4 x := by
+  have hS1 : 1 ≤ intSupNorm x := by
     have h1 : (1 : ℝ) ≤ |(x i₀ : ℝ)| := by exact_mod_cast Int.one_le_abs hi₀
-    exact h1.trans (by unfold arithmeticRoth_4; exact Finite.le_ciSup_of_le i₀ le_rfl)
-  have hSPos : 0 < arithmeticRoth_4 x := one_pos.trans_le hS1
-  have hAevalGtElim : 0 ≤ ∏ i, ‖∑ j : Fin n, σ (L (f i) j) * (x j : ℂ)‖ / arithmeticRoth_4 x :=
+    exact h1.trans (by unfold intSupNorm; exact Finite.le_ciSup_of_le i₀ le_rfl)
+  have hSPos : 0 < intSupNorm x := one_pos.trans_le hS1
+  have hAevalGtElim : 0 ≤ ∏ i, ‖∑ j : Fin n, σ (L (f i) j) * (x j : ℂ)‖ / intSupNorm x :=
     Finset.prod_nonneg fun i _ => div_nonneg (norm_nonneg _) hSPos.le
-  have hleInProof : ∏ i, ‖∑ j : Fin n, σ (L (f i) j) * (x j : ℂ)‖ / arithmeticRoth_4 x ≤
-      arithmeticRoth_4 x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) := by
+  have hleInProof : ∏ i, ‖∑ j : Fin n, σ (L (f i) j) * (x j : ℂ)‖ / intSupNorm x ≤
+      intSupNorm x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) := by
     rw [Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
       show -((n : ℝ) + 1 / ((t : ℝ) + 1)) = -(1 / ((t : ℝ) + 1)) + -(n : ℝ) by ring,
       Real.rpow_add hSPos, Real.rpow_neg hSPos.le (n : ℝ), Real.rpow_natCast, ← div_eq_mul_inv]
     exact div_le_div_of_nonneg_right hP (pow_nonneg hSPos.le n)
-  have hrel : relativeLogHeight xM ≤ arithmeticRoth_4 x ^ e := by
+  have hrel : relativeLogHeight xM ≤ intSupNorm x ^ e := by
     have h := relativeLogHeightLeFinrank (K := M) x
     rwa [he] at h
   obtain ⟨-, -, hpos, -, -, -, hbasic, -⟩ := heightLogHeight_2
@@ -253,8 +253,8 @@ theorem hdiscFinrank : AdjoinMembershipCondition_2 := by
     linarith
   have hineq : lhs L' ∅ infinitePlaceInProof_42 submoduleZMod_2 xM ≤ relativeLogHeight xM ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) := by
     rw [hlhs]
-    calc _ ≤ (arithmeticRoth_4 x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1)))) ^ e := pow_le_pow_left₀ hAevalGtElim hleInProof e
-      _ = (arithmeticRoth_4 x ^ e) ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) := by
+    calc _ ≤ (intSupNorm x ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1)))) ^ e := pow_le_pow_left₀ hAevalGtElim hleInProof e
+      _ = (intSupNorm x ^ e) ^ (-((n : ℝ) + 1 / ((t : ℝ) + 1))) := by
         rw [← Real.rpow_mul_natCast hSPos.le, ← Real.rpow_natCast_mul hSPos.le, mul_comm]
       _ ≤ _ := Real.rpow_le_rpow_of_nonpos hRelativeLogHeightIdentity hrel hz
   obtain ⟨y, hy0, hyx, hyh⟩ : ∃ y : Fin n → M, y ≠ 0 ∧ y ⬝ᵥ xM = 0 ∧

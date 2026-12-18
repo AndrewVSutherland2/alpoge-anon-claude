@@ -54,11 +54,11 @@ theorem addIdentity_142 {φ : Γ →+ Δ} (hφ : Function.Surjective φ) {χ : �
     rw [map_sub, map_sub, sub_eq_zero] at this
     simp only [map_add, this]
     exact congrArg (· + _) e₂
-  have relativeInequalityAt_6 : IsDeterminedBy (pairVariables (χ ∘ E') (φ ∘ E)) (pairVariables E (χ ∘ E')) := fun _ _ e =>
+  have argumentInProof_183 : IsDeterminedBy (pairVariables (χ ∘ E') (φ ∘ E)) (pairVariables E (χ ∘ E')) := fun _ _ e =>
     congrArg (fun a => (a.2, φ a.1)) e
   have split : entropyFiltration W (fun ω => E ω + μ (E' ω)) =
       entropyFiltration W (fun ω => ψ (E ω + μ (E' ω))) ⊞₂ entropyFiltration W fun ω => φ (E ω + μ (E' ω)) := by
-    rw [← (entropyFiltration_pair_and_orthogonal_of_indep (high.mono (fun _ _ e => e) fun _ _ e => low _ _ (relativeInequalityAt_6 _ _ e))).1]
+    rw [← (entropyFiltration_pair_and_orthogonal_of_indep (high.mono (fun _ _ e => e) fun _ _ e => low _ _ (argumentInProof_183 _ _ e))).1]
     exact leAntisymmSetoidBoundEq (fun _ _ e => bij.1 e) fun _ _ e => congrArg (fun x => (ψ x, φ x)) e
   have ind := (indepInProof_20 hE.computableGt bij (hE.pEqZero.symm.mono (fun _ _ e => congrArg χ e) fun _ _ e => e)).2
   have zMemF := (submoduleMatrixIsClosed _).1.smul c _ ((submoduleMatrix_3 (W := W) (ind.2.1.of_isDeterminedBy low)).mono low)
@@ -69,8 +69,8 @@ theorem addIdentity_142 {φ : Γ →+ Δ} (hφ : Function.Surjective φ) {χ : �
   have zero : IsPolarToInvariants (0 : W.M.F) := fun u _ => (matrixEqZero_2 u).le
   have drop := distBoundUIdentityEq (Z := φ ∘ E) ind (fun _ _ e => congrArg Prod.snd e) zero (submoduleMatrixIsClosed _).1.zero fix
   rw [xIdentity, xIdentity] at drop
-  rw [split, boxIdentity, ← (distIdentity_3 high topInProof_2 fix' (IsFixedByStabilizer.mono zMemF relativeInequalityAt_6) (hSubmoduleMatrixEqMono_11.mono relativeInequalityAt_6)).2,
-    projectionToBaseCongrMatrixEq high (fun _ _ e => congrArg Prod.fst e) topInProof_2 fix' (IsFixedByStabilizer.mono fix relativeInequalityAt_6), ← drop]
+  rw [split, boxIdentity, ← (distIdentity_3 high topInProof_2 fix' (IsFixedByStabilizer.mono zMemF argumentInProof_183) (hSubmoduleMatrixEqMono_11.mono argumentInProof_183)).2,
+    projectionToBaseCongrMatrixEq high (fun _ _ e => congrArg Prod.fst e) topInProof_2 fix' (IsFixedByStabilizer.mono fix argumentInProof_183), ← drop]
   exact projMonoEq (fun _ _ e => bij.1 e) (fun _ _ e => congrArg (fun x => (ψ x, φ x)) e) _
 
 theorem hEIndGt {φ : Γ →+ Δ} (hφ : Function.Surjective φ) {y : (MixedSampleSpace → Δ) → W.M.F} (hy : Eqv y) (c : ℝ≥0)

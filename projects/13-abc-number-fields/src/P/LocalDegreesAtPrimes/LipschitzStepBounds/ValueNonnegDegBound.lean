@@ -1,6 +1,6 @@
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.PadicValIntPrimes
 import P.Framework.ArakelovDegreeBounds.MapDegreeDefects.AddBound
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.RelGrpOver
 
 open scoped NNReal ENNReal BigOperators

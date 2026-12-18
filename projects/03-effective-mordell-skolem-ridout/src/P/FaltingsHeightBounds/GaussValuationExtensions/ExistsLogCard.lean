@@ -12,7 +12,7 @@ noncomputable def existsLogCard (g n : ℕ) : ℕ :=
 theorem valuePos_15 (g n : ℕ) : 0 < existsLogCard g n :=
   Nat.mul_pos (Nat.mul_pos (by omega) (ackGt_13 _ n).1) (Nat.mul_pos (ackBoundValuePos _).1 (ackBoundValuePos _).1)
 
-theorem mulGt_28 : MatrixSiegelCondition_75 (fun g => expSubringMinFactorial g * expSubringMinFactorial g) fun g M => factorialInProof_161 g M :=
+theorem mulGt_28 : ThetaModelDegreeBelowThetaNullHeight (fun g => expSubringMinFactorial g * expSubringMinFactorial g) fun g M => factorialInProof_161 g M :=
   (mulPosHmult (intermediateFieldInProof_54 locInProof_2.algebraicIndependentIdentity locInProof_2.spanBound_3 locInProof_2.form valuationSubringInProof_21 hindepHspan
     (proCondition locInProof_2.algebraicIndependentIdentity valuationSubringInProof_21) (arithmeticAbelianHeights_140 locInProof_2.abelianSetting_2 (neron_2 valuationSubringInProof_21)))
     hmultHy haveIOfAlgebraMapEq _ _ _ _ _ ackBoundValuePos (fun g => (ackBoundValuePos g).1) fun g M hM hd =>
@@ -67,7 +67,7 @@ theorem factorialLeAck (g n d : ℕ) : factorialInProof_95 existsLogCard (fun t 
     (fun g => up (ackBoundAckMonoLeft g) (by omega)) (fun t => up le_rfl (by omega)) g n d rfl) (by omega)).trans
       (ackBound_8 27 5 _)
 
-theorem submoduleInProof_56 : MatrixSiegelCondition_72 ∧ MatrixSiegelCondition_71 ∧ MatrixSiegelCondition_116 :=
+theorem submoduleInProof_56 : ExistsRegularThetaModelOfRoots ∧ ThetaModelFormsProportional ∧ ThetaModelArchNormEqOfFormEq :=
   ⟨dvdDvdHclosedHcone_2 valuePosLt_2.2 valuePosLt_2.1 arithmeticAbelianHeights_125
       twoPosUnfoldNe, hformDifferentiableHquotCIdentity valuePosLt_2.2 arithmeticAbelianHeights_125,
     hconeInProof (dvdDvdHclosedHcone valuePosLt_2.1 arithmeticAbelianHeights_125

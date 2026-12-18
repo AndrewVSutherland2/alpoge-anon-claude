@@ -8,7 +8,7 @@ public import P.EntropyEstimates.ScaleWindowEstimates.ZModGt
 public import P.ResidueBoxFamilies.UniformVariables.ActMemRange
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.OrderReduction.ActAevalIff
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.UniformVariables.FamGtCard2
 public import P.GaloisPrimeEstimates.ParameterInequalities.ParWidthFactorialBoundTestDataMono
 
@@ -119,7 +119,7 @@ theorem mulIdentity_818 (hH : NeZeroMeasurableConditionCondition) (hR : PrimesCa
     (by positivity) hν (by positivity)
     (by have := hS.sizeLePow_2; push_cast at this; linarith only [this])
   have h1 := FamilyOperations.actGt_3 hle (ValLtAddMulDivLeftTheory.topInProof_29 (κ := κ) hknImpl)
-  have hM := FamilyOperations.comapSubmodule_4 (FamilyOperations.uniqueApplySymmApply (ValLtAddMulDivLeftTheory.topInProof_29 (κ := κ) hknImpl))
+  have hM := FamilyOperations.distLeAdd_comap (FamilyOperations.uniqueApplySymmApply (ValLtAddMulDivLeftTheory.topInProof_29 (κ := κ) hknImpl))
     (FamilyOperations.smulInProof (5 * m : ℝ≥0) (ResidueFamilyEstimates.famGtCard (sc := sc') hEImpl.subfieldIdentity_2 (by rwa [hT'] at hσ ⊢)
       (Q := fun α : matrixInProof_2 κ m => 2 ^ k α.2) (fun α => by linarith only [hLogLePow_12 α, hScEqRpowNonneg]) (fun α => J α.2) le_rfl))
   have h2 := FamilyOperations.actInProof_9 h1 (ValLtAddMulDivLeftTheory.bijectiveGtTop 𝓔 N) inlInProof_57 hτ1

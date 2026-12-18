@@ -229,7 +229,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule_2 (w : 
       rw [s1, x1, subIdentity_40, sub_vecMul, smul_vecMul, ← sigmaInProof i k a₀, ← dotProduct_mulVec, q.evalEqFderiv sigmaInProof a₀ ci (r.arithmeticActionIdentity_3 k f₀)]
     · rw [← e.hH.2.2, ← e.hH.2.2, x1, singleIdentity_24, isHomogeneousIdentity, mul_zero, sub_zero]
   obtain ⟨measureInProof_22, rfl, x1, -⟩ := q.lift sigmaInProof ν₂
-  obtain ⟨θ, v, v1, v2, v3, gLePow, -, isDedekindDomainHeightOneSpectrum, v6, hCardEqCardFin⟩ := t.polynomialMvPolynomial r rangeLeStar flipCondition hT nm (measureInProof_22 := measureInProof_22) (fun a σ u => by
+  obtain ⟨θ, v, v1, v2, v3, gLePow, -, argumentInProof_181, v6, hCardEqCardFin⟩ := t.polynomialMvPolynomial r rangeLeStar flipCondition hT nm (measureInProof_22 := measureInProof_22) (fun a σ u => by
     have x0 := (sigmaInProof.inlIdentity_2 a₀ measureInProof_22).trans kroneckerMapEqTrace.1
     rcases submoduleExpSym σ with ⟨o, z, x2Impl, powBoundInProof_2⟩ | x2Impl
     · obtain rfl := d.iEqK_2 u (d.subalgebraInProof_32 powBoundInProof_2) f₀
@@ -253,7 +253,7 @@ theorem _root_.PureShimuraBounds.subalgebraInProof_2.subalgebraSubmodule_2 (w : 
     have powBoundInProof_2 : Commute (padicIntDistinct e (logBound_4 e.H₀ v)) (padicIntDistinct e (logBound_4 e.H₀ u)) := by
       change _ * _ = _ * _
       rw [← mulIdentity_33, ← mulIdentity_33, Decompositions.logBoundIdentity, Decompositions.logBoundIdentity, mul_comm]
-    have powBoundInProof_8 := (((isDedekindDomainHeightOneSpectrum g g1).mul_right powBoundInProof_2).mul_right (isDedekindDomainHeightOneSpectrum g' g2)).eq
+    have powBoundInProof_8 := (((argumentInProof_181 g g1).mul_right powBoundInProof_2).mul_right (argumentInProof_181 g' g2)).eq
     rw [castEqMatrix, castEqMatrix, t1, x2Impl]
     linear_combination (norm := noncomm_ring) e.P₀ * powBoundInProof_8 * e.P₀⁻¹            + e.P₀ * padicIntDistinct e (logBound_4 e.H₀ v) * d.natDegreeEqQ * g * padicIntDistinct e (logBound_4 e.H₀ u) * g' * e.P₀⁻¹ -
       e.P₀ * g * padicIntDistinct e (logBound_4 e.H₀ u) * g' * d.natDegreeEqQ * padicIntDistinct e (logBound_4 e.H₀ v) * e.P₀⁻¹

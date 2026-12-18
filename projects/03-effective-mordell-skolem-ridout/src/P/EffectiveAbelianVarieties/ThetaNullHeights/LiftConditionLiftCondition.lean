@@ -22,7 +22,7 @@ def EquivPermCondition_5 : Prop := ∀ g M, 0 < M → 4 ∣ M → ∀ T : SymMap
   (π : Equiv.Perm (EvenCarrier g M)), (∀ e, (π e).1 = s.map e.1) ∧
     ∀ Ω W κ, SiegelImpl Ω → SiegelImpl W → T.MatrixDetCondition_2 Ω W κ → ∃ A, IteratedPreimageCoordCondition s Ω W κ A
 
-def MatrixSiegelCondition_96 : Prop := ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (c : CharZeroDerivationRankGermData g M × CharZeroDerivationRankGermData g M),
+def ThetaProductDerivativeExpansion : Prop := ∀ (g M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ) (c : CharZeroDerivationRankGermData g M × CharZeroDerivationRankGermData g M),
   SiegelImpl τ → IsLinearMap ℂ (evalCexp τ c) ∧ ∀ (ι : Type) [DecidableEq ι] (s : Finset ι) (l : ι → Fin g),
     evalCexp τ c (∏ i ∈ s, X (l i)) = ∑ t ∈ s.powerset, Complex.I ^ (s \ t).card *
       (prodCexp (t.val.map l) M τ 0 c.1 * prodCexp ((s \ t).val.map l) M τ 0 c.2)
@@ -59,13 +59,13 @@ def SizedFibreCondition : Prop := MatrixFactorialCondition fun g M k n A δ _ Φ
     (∀ s ξ, X.fibre s ξ = 1) ∧ X.denominator = 0 ∧ ∃ s, ∀ Ω, SiegelImpl Ω → ∃ ξ ∈ X.domain,
       X.base s ξ = expInProof M Ω ∧ X.form s ξ = fun j => (n * Φ Ω j) ^ 4
 
-def SiegelNumberFieldCondition_2 : Prop := MatrixFactorialCondition fun g M k _ A δ _ Φ => ∀ τ, SiegelImpl τ → ∀ (L : Type) [Field L] [NumberField L]
+def FormValueHeightUpperBound : Prop := MatrixFactorialCondition fun g M k _ A δ _ Φ => ∀ τ, SiegelImpl τ → ∀ (L : Type) [Field L] [NumberField L]
   (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L), ArithmeticAbelianHeightsCondition i (expInProof M τ) y →
     ∃ (L' : Type) (_ : Field L') (_ : NumberField L') (_ : Algebra L L') (i' : L' →+* ℂ) (w : δ → L'),
       i'.comp (algebraMap L L') = i ∧ ArithmeticAbelianHeightsCondition i' (Φ τ) w ∧
         logHeightFinrank_3 L w ≤ (k + 1) * logHeight y + G (g + M + k + A) * finrank ℚ L
 
-def SiegelNumberFieldCondition_3 : Prop := MatrixFactorialCondition fun g M k _ A δ _ Φ => ∀ (e : ℕ) (r : ℝ), ExpVectorCondition Φ r →
+def FormValueHeightLowerBound : Prop := MatrixFactorialCondition fun g M k _ A δ _ Φ => ∀ (e : ℕ) (r : ℝ), ExpVectorCondition Φ r →
   4 ^ g * (e + 1) * (4 * r) < Real.pi / (32 * (g + 1)!) → ∀ τ, SiegelImpl τ → Φ τ ≠ 0 ∧ ∀ (L : Type) [Field L]
     [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L) (w : δ → L), ArithmeticAbelianHeightsCondition i (expInProof M τ) y →
       ArithmeticAbelianHeightsCondition i (Φ τ) w →
@@ -83,10 +83,10 @@ def factorialInProof_114 (M₁ : ℕ → ℕ → ℕ) (N : ℕ → ℕ) (g n : �
   M₁ g n * (4 * (factorialInProof g + 128 * 4 ^ g * (n + 1) * (g + 1)! * N g))
 
 def LiftCondition_219 : Prop := ∀ G G', Lift G G' → SizedFibreCondition G'
-def LiftLiftConditionCondition_8 : Prop := ∀ G G', Lift G G' → SizedFibreCondition G → SiegelNumberFieldCondition_2 G'
-def LiftLiftConditionCondition_11 : Prop := ∀ G G', Lift G G' → SizedFibreCondition G → SiegelNumberFieldCondition_3 G'
-def LiftLiftConditionCondition_12 : Prop := EquivPermCondition_5 → MatrixSiegelCondition_96 → ArithmeticAbelianHeightsCondition_418
-def LiftLiftConditionCondition_5 : Prop := MatrixSiegelCondition_96 → ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_432 G'
+def LiftLiftConditionCondition_8 : Prop := ∀ G G', Lift G G' → SizedFibreCondition G → FormValueHeightUpperBound G'
+def LiftLiftConditionCondition_11 : Prop := ∀ G G', Lift G G' → SizedFibreCondition G → FormValueHeightLowerBound G'
+def LiftLiftConditionCondition_12 : Prop := EquivPermCondition_5 → ThetaProductDerivativeExpansion → ArithmeticAbelianHeightsCondition_418
+def LiftLiftConditionCondition_5 : Prop := ThetaProductDerivativeExpansion → ∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_432 G'
 def LiftConditionLiftCondition_8 : Prop := LiftCondition_219 → LiftLiftConditionCondition_8 → LiftLiftConditionCondition_11 → ArithmeticAbelianHeightsCondition_418 →
   (∀ G G', Lift G G' → ArithmeticAbelianHeightsCondition_432 G') → ∀ M₁ N, MvPolynomialTotalDegreeCondition_20 M₁ → ArithmeticAbelianHeightsCondition_416 N →
     LiftPositivityCondition_3 (factorialInProof_114 M₁ N)

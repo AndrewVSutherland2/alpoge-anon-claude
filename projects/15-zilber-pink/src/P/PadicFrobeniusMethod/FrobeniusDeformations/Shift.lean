@@ -34,16 +34,16 @@ theorem swap (h : IsAdicComplete (Ideal.span {π}) B) {N M : ℕ} (a : π ∣ z 
       (Nat.le_mul_of_pos_left _ N.succ_pos))).trans ((sMODIffPow_2 _ _ _).2 ((pow_dvd_pow_of_dvd b n).trans ?_))⟩
     rw [← pow_mul]
     exact (sMODIffPow_2 _ _ _).1 (l _)
-theorem valueEqZero_81 (F : SubmoduleSystemMatrixCondition 1 B) : ∃ F', F = C (constantCoeff F) + X 0 * F' := by
+theorem valueEqZero_81 (F : FinMvPowerSeries 1 B) : ∃ F', F = C (constantCoeff F) + X 0 * F' := by
   obtain ⟨F', e⟩ := (X_dvd_iff (s := 0) (φ := F - C (constantCoeff F))).2 fun m h => by
     obtain rfl : m = 0 := Finsupp.ext fun i => Subsingleton.elim 0 i ▸ h
     simp
   exact ⟨F', sub_eq_iff_eq_add'.1 e⟩
-theorem shift (c : B) (F : SubmoduleSystemMatrixCondition 1 B) (j : ℕ) : coeff (Finsupp.single 0 (j + 1)) (C c + X 0 * F) = coeff (Finsupp.single 0 j) F := by
+theorem shift (c : B) (F : FinMvPowerSeries 1 B) (j : ℕ) : coeff (Finsupp.single 0 (j + 1)) (C c + X 0 * F) = coeff (Finsupp.single 0 j) F := by
   classical
   rw [map_add, coeff_C, if_neg (Finsupp.single_ne_zero.2 j.succ_ne_zero), zero_add, add_comm, Finsupp.single_add]
   exact (coeff_add_monomial_mul _ _ _ 1).trans (one_mul _)
-theorem mvPolynomialInProof_42 (h : ∀ c, ¬ π ∣ c → IsUnit c) (j : ℕ) (s : SubmoduleSystemMatrixCondition 1 B) (n : ¬ π ∣ coeff (Finsupp.single 0 j) s) :
+theorem mvPolynomialInProof_42 (h : ∀ c, ¬ π ∣ c → IsUnit c) (j : ℕ) (s : FinMvPowerSeries 1 B) (n : ¬ π ∣ coeff (Finsupp.single 0 j) s) :
     ∃ i ≤ j, ∃ v s', IsUnit v ∧ s = X 0 ^ i * v + C π * s' := by
   induction j generalizing s with
   | zero => exact ⟨0, le_rfl, s, 0, isUnit_iff_constantCoeff.2 (h _ (by simpa using n)), by simp⟩
@@ -57,7 +57,7 @@ theorem mvPolynomialInProof_42 (h : ∀ c, ¬ π ∣ c → IsUnit c) (j : ℕ) (
 theorem mvPowerSeriesIff {σ : Type} {s : MvPowerSeries σ B} (h : ∀ m, π ∣ coeff m s) : C π ∣ s := by
   choose c e using h
   exact ⟨c, MvPowerSeries.ext fun m => (e m).trans (coeff_C_mul m c π).symm⟩
-theorem isUnitEqPow (h : ∀ c, ¬ π ∣ c → IsUnit c) {s : SubmoduleSystemMatrixCondition 1 B} (n : ¬ C π ∣ s) : ∃ i v s', IsUnit v ∧ s = X 0 ^ i * v + C π * s' := by
+theorem isUnitEqPow (h : ∀ c, ¬ π ∣ c → IsUnit c) {s : FinMvPowerSeries 1 B} (n : ¬ C π ∣ s) : ∃ i v s', IsUnit v ∧ s = X 0 ^ i * v + C π * s' := by
   obtain ⟨m, e⟩ := not_forall.1 (mt mvPowerSeriesIff n)
   obtain ⟨i, -, q⟩ := mvPolynomialInProof_42 h (m 0) s (by rwa [show Finsupp.single 0 (m 0) = m from (Finsupp.unique_single m).symm])
   exact ⟨i, q⟩

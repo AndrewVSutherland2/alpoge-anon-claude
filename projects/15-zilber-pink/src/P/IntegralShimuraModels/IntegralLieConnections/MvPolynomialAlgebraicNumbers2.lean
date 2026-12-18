@@ -475,7 +475,7 @@ theorem matrixIdentity_627 (m : T.AlgebraicNumbersMatrixIntermediate) (I : Fin (
   have hMapZeroIdentity_2 : T.matrixInProof_16 (T.k * (T.n + 1) + 1) (m.J I) := by
     apply matrixInProof_698 hg10 hg1
     rw [hMulIdentity_10, show T.k * (T.n + 1) + 1 + j1Impl = 1 * (T.k * (T.n + 1)) + (1 + j1Impl) by ring]
-    exact matrixInProof_449 (matrixInProof_602 (m.z1Impl (I 0)) _) (matrixInProof_449 T.hNeInProof_2.2 hf1)
+    exact matrixInProof_449 (matrixInProof_602 (m.z1Impl (I 0)) _) (matrixInProof_449 T.nu_ne_zero_and_weight_one.2 hf1)
   have hMatrixEqBy_13 : T.matrixInProof_16 (T.k * (T.n + 1) + 1) tendstoGtAtTop := by
     obtain ⟨j2Impl, f2, g2, hf2, hg2, he2Impl⟩ := (T.rangeIff _).1 (RingHom.mem_range_self T.φ (d i u))
     by_cases hPowIdentity_37 : g2 = 0
@@ -601,7 +601,7 @@ theorem matrixInProof_682 (m : T.AlgebraicNumbersMatrixIntermediate) (I : Fin (T
     rw [map_mul, hj, map_mul, map_pow, map_mul, mul_assoc, mul_assoc, div_mul_cancel₀ _ hMapNeZeroIffDistinct_4]
   apply matrixInProof_698 hg10 hg1
   rw [hMulIdentity_10, show T.k * (T.n + 1) + 1 + j1Impl = 1 * (T.k * (T.n + 1)) + (1 + j1Impl) by ring]
-  exact matrixInProof_449 (matrixInProof_602 (m.z1Impl (I 0)) _) (matrixInProof_449 T.hNeInProof_2.2 hf1)
+  exact matrixInProof_449 (matrixInProof_602 (m.z1Impl (I 0)) _) (matrixInProof_449 T.nu_ne_zero_and_weight_one.2 hf1)
 
 end aInProof_16
 

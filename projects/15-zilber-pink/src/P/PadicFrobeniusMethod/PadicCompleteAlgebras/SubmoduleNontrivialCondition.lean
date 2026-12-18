@@ -15,7 +15,7 @@ theorem polyInProof_5 {p : ℕ} {e : Loc p} {r : subringPadicAlgCl e} {R : Type}
   forall_congr' fun _ => r.res.2.2.2 _
 section
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {L N k : ℕ} {a b : MvPolynomialTotalDegreeCondition e L} {κ : FlipCondition D.n (expAevalIdentity p)} {U V T : supportSup e}
-  {φ : a.R →+* a.R} {I : subringMvPowerSeries_4 a U φ k} {n : submoduleSystemCoprime e}
+  {φ : a.R →+* a.R} {I : subringMvPowerSeries_4 a U φ k} {n : WMatrix e}
 theorem matrixCons {π} (h : MvPolynomialIsHomogeneousCondition U V π) : (n.map U.j).map π = n.map V.j := congrArg (fun f : _ →+* _ => n.map f) h.1
 theorem submoduleInProof_500 (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) {π y g ρ} (s : submoduleInProof_7 N b κ I n V π y g) (h : MvPolynomialIsHomogeneousCondition V T ρ) :
     submoduleInProof_7 N b κ I n T (ρ.comp π) (ρ.comp y) (g.map ρ) := ⟨s.1, s.2.1, s.2.2.1.comp h, (aevalIdentity_7 (coeffGt s.2.2.2.1) ρ).1, by
@@ -29,7 +29,7 @@ theorem submoduleIff_60 {I' : subringMvPowerSeries_4 a T φ k} {τ ω y g} (P : 
 end
 
 def submoduleBinaryPolynomial : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => ∀ (r : subringPadicAlgCl e.toLoc) N, MatrixLiftCondition_4 e (4 * N + 1) fun {_ _ U _} I => ∀ n ∈ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N,
-  ∀ b κ V π y g, submoduleInProof_7 N b κ I n V π y g → ∀ (f : U.S →+* PadicFrobenius.SubmoduleSystemMatrixCondition 1 e.W) (F : V.S →+* r.O), f.comp U.j = C → F.comp π = r.ι.comp f →
+  ∀ b κ V π y g, submoduleInProof_7 N b κ I n V π y g → ∀ (f : U.S →+* PadicFrobenius.FinMvPowerSeries 1 e.W) (F : V.S →+* r.O), f.comp U.j = C → F.comp π = r.ι.comp f →
     baseVarInProof r.ρ (F.comp y) → submoduleInProof_12 π (constantCoeff.comp f) (Set.range y ∪ {u | ∃ i j, u = g i j})
 theorem finrankEqSubmodule (w : SubringCountableCondition) (valuationEqMinpoly : CoprimeSubalgebraConditionCondition) (matrixInProof_23 : MatrixLiftCondition_2) (psImpl : InjectiveCondition) (cn : IsUnitSubringCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition) (hc : FiniteIndexCondition) (ld : SubsemiringDepAevalIffCondition_3) : submoduleBinaryPolynomial :=
   submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt (toE (toP PureShimura.FrobeniusLifts.starIdentity_3)) <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt (toE (toP cn)) <| submoduleAbsLeGt isHomogeneousIdentity <| submoduleAbsLeGt hc <| submoduleAbsLeGt (toE ld) <| submoduleAbsLeGt (toE (toP isHomogeneousMemAlgebraMap)) <|

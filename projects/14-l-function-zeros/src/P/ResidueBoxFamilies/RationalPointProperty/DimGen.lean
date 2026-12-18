@@ -4,7 +4,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.LeAddRightGood
 public import P.ResidueBoxFamilies.RationalPointProperty.Choice
 public import P.ResidueBoxFamilies.RampProfiles.AddBoundThinThinData
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 
 @[expose] public section
@@ -19,7 +19,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 open Classical
 
-theorem dimGen (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT : CoefficientNets.ArtinLSeriesCondition) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce →
+theorem dimGen (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT : CoefficientNets.ExistsCoefficientNetWithTransfer) : ∃ naturalInProof_34 : ℕ, ∀ ce : ℕ, naturalInProof_34 ≤ ce →
     ∀ C₀ β : ℝ, 0 < C₀ → 0 < β → β ≤ 1 / 20 → ∃ realInProof_101 : ℝ, 0 < realInProof_101 ∧ ∀ PosLinMonLinData : ℝ,
     ∃ C C' : ℝ, PosLinMonLinData ≤ C ∧ 0 < C' ∧ ∀ ϑ A : ℝ, 0 < ϑ → ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ a : ℝ,
     ∃ (a' : ℝ) (c : ℕ), ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
@@ -31,10 +31,10 @@ theorem dimGen (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) (hT :
       sc.T ^ (1 / 1000 : ℝ) / 4 ≤ U → U ≤ 2 / 5 * sc.T ^ (1 / 1000 : ℝ) →
     Nonempty (NeZeroMatrixToNNRealData w sc h η β n (Fin ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ × Fin N) (2 ^ eq) (2 ^ eq₁)
         (matrixInProof_355 η n) ⌊Real.log ((n : ℝ) ^ (-realInProof_101)) / η⌋
-        (C' * h * Fintype.card (ArtinLSeriesBaseCarrier ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ N n) * n ^ 2 * Real.log n)
-        ((n : ℝ) ^ 2 * Real.sqrt (Fintype.card (ArtinLSeriesBaseCarrier ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ N n)))
+        (C' * h * Fintype.card (GridLevelIndex ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ N n) * n ^ 2 * Real.log n)
+        ((n : ℝ) ^ 2 * Real.sqrt (Fintype.card (GridLevelIndex ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ N n)))
         (sc.T ^ (-(4 / 5 : ℝ)))
-        (Real.sqrt (C' * Fintype.card (ArtinLSeriesBaseCarrier ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ N n) * n * Real.log n))
+        (Real.sqrt (C' * Fintype.card (GridLevelIndex ⌈((n : ℝ) ^ (-realInProof_101))⁻¹ ^ 2⌉₊ N n) * n * Real.log n))
         (3 * sc.n * Real.log sc.Y) U (x ^ (-A)) ((n : ℝ) ^ (-C₀))
         (sc.T ^ (1 / 1000 : ℝ)) (sc.T ^ (1 / 100 : ℝ)) (sc.T ^ (-(1 / 2 : ℝ)))) := by
   obtain ⟨naturalInProof_34, hW⟩ := leAddRightGood hH hT

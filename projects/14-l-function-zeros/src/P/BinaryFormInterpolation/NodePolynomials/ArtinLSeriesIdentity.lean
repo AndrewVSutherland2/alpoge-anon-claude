@@ -13,7 +13,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.ArithmeticGaussianGeometr
 
 variable {A : ArithmeticGaussianGeometry} {k : ℕ}
 
-theorem artinLSeriesEqPolynomial (c : ℤ) (b N : ℕ) (f : ℤ[X]) (hf : f.natDegree < N) (a : Fin b) :
+theorem sum_choose_mul_coeff_eq_coeff_comp (c : ℤ) (b N : ℕ) (f : ℤ[X]) (hf : f.natDegree < N) (a : Fin b) :
     ∑ n : Fin N, ArtinLSeries.NodeInterpolation.NodePrimesTheory.matrixInProof_304 c b N a n * f.coeff n =
       (f.comp (Polynomial.X + Polynomial.C c)).coeff a := by
   rw [Polynomial.comp_eq_sum_left, Polynomial.sum_over_range' _ (fun n => by simp) N hf,
@@ -46,7 +46,7 @@ theorem polynomialLtMul (F : NodeInjInjectiveNodeData A k) (j : Fin (2 * F.inter
     ring
   omega
 
-theorem artinLSeriesIdentity_2 (F : NodeInjInjectiveNodeData A k) (v : Fin k) :
+theorem exists_lowerTriangular_shift_mul_eq (F : NodeInjInjectiveNodeData A k) (v : Fin k) :
     ∃ T : Matrix (Fin (2 * F.intermediateFieldFrame)) (Fin (2 * F.intermediateFieldFrame)) ℤ, (∀ i j, i < j → T i j = 0) ∧
       (∀ i, T i i = F.metricStrictBound v ^ (2 * F.intermediateFieldFrame)) ∧
       ArtinLSeries.NodeInterpolation.NodePrimesTheory.matrixInProof_304 (F.node v) (2 * F.intermediateFieldFrame) (k * (2 * F.intermediateFieldFrame)) * F.matrixInProof_40 =
@@ -65,7 +65,7 @@ theorem artinLSeriesIdentity_2 (F : NodeInjInjectiveNodeData A k) (v : Fin k) :
   · ext a ⟨j, w⟩
     rw [Matrix.mul_apply, Matrix.mul_apply]
     simp only [NodeInjInjectiveNodeData.matrixInProof_40, Matrix.of_apply]
-    rw [artinLSeriesEqPolynomial _ _ _ _ (polynomialLtMul F j w)]
+    rw [sum_choose_mul_coeff_eq_coeff_comp _ _ _ _ (polynomialLtMul F j w)]
     simp only [selImpl, Prod.mk.injEq]
     by_cases hw : w = v
     · subst hw

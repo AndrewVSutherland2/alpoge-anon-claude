@@ -43,14 +43,14 @@ theorem aevalEqZero_178 {p : ℕ} {K S : Type} [CommRing K] [CommRing S] [Algebr
 
 theorem subfieldWittVector_2 : PrimeMvPolynomialCondition_49 := by
   intro p _ n k R F z P _ hz hP
-  set φ := ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : ArithmeticRothCarrier R => n) (wittVector_2 p (ResidueGeometry.PrimeFieldClosure p) z) with hφ
+  set φ := ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : RadicalSystemVar R => n) (wittVector_2 p (ResidueGeometry.PrimeFieldClosure p) z) with hφ
   have h0 : submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_19 p n R F) ≤ LinearMap.ker φ.toLinearMap := by
     rintro _ ⟨Q, hQ, rfl⟩
     rw [LinearMap.mem_ker]
     exact aevalEqZero_178 φ _
       (fun v => wittVectorEqZero_10 z _ (hz v.1.1) v.2) Q (Submodule.mem_inf.1 hQ).1
   have hle : submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) n k (subfieldInProof_19 p n R F) *
-      submoduleDep p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k ≤ LinearMap.ker φ.toLinearMap := by
+      submoduleDep p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k ≤ LinearMap.ker φ.toLinearMap := by
     refine Submodule.mul_le.2 fun a ha b _ => ?_
     have ha' := h0 ha
     rw [LinearMap.mem_ker] at ha' ⊢

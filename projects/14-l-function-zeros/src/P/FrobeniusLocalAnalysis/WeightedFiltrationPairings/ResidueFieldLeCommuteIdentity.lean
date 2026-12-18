@@ -7,7 +7,7 @@ public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ZModMatrix
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.DistLePow4
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ExpIdentityBound2
 public import P.FrobeniusLocalAnalysis.LowDigitEstimates.PowBound4
-public import P.FrobeniusLocalAnalysis.LowDigitEstimates.ArtinLSeriesLocalResolutionData
+public import P.FrobeniusLocalAnalysis.LowDigitEstimates.IndicatorBelow
 public import P.RationalPointApproximation.StepIntegrals.IntegralIdentityEqBoundedDegree
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 

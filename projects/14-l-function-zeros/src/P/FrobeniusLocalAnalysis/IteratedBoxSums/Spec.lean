@@ -51,7 +51,7 @@ theorem aIdentityLeCard (F : E.LocalLogConditionRLeTopLeData) {k : ℕ} (hk : k 
   · have := i.isLt; simp only [aIdentity]; omega
   · simp only [aIdentity]; omega
 
-theorem artinLSeriesLocalResolutionDataEq (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) : eisensteinSeriesUpperHalfPlane F k k = F.X.X k := by
+theorem hybrid_apply_self (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) : eisensteinSeriesUpperHalfPlane F k k = F.X.X k := by
   simp [eisensteinSeriesUpperHalfPlane]
 
 theorem addIdentity_412 (F : E.LocalLogConditionRLeTopLeData) (k : ℕ) : eisensteinSeriesUpperHalfPlane F (k + 1) k = F.X.X' k := by

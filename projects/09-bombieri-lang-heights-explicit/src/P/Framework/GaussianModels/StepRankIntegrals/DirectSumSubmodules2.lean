@@ -24,7 +24,7 @@ theorem smulIff {q : R} {S : M.Sub ι} {y} : y ∈ (S.smul q).1 ↔ ∃ x ∈ S.
 theorem smulLeS (q : R) (S : M.Sub ι) : S.smul q ≤ S := fun _ hy =>
   let ⟨_, hx, e⟩ := smulIff.1 hy
   e ▸ S.1.smul_mem q hx
-theorem smulIdentity_12 (q : R) (S S' : M.Sub ι) : (S ⊔ S').smul q = S.smul q ⊔ S'.smul q := subDirectSumSubmodules _ S S'
+theorem smulIdentity_12 (q : R) (S S' : M.Sub ι) : (S ⊔ S').smul q = S.smul q ⊔ S'.smul q := map_sup _ S S'
 theorem smulEqS (S : M.Sub ι) : S.smul 1 = S := by classical rw [smulEqMatrix, one_smul, matrixEqS]
 theorem smulIdentity_13 (p q : R) (S : M.Sub ι) : S.smul (p * q) = (S.smul q).smul p := by
   classical simp only [smulEqMatrix, hIdentity, Matrix.smul_mul, Matrix.one_mul, smul_smul]

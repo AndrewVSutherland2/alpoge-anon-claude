@@ -88,8 +88,8 @@ private theorem computableGt_132 {A : ℕ → ℕ} (hA : Computable A) {s L H : 
 
 private theorem computableGt_189 {A : ℕ → ℕ} (hA : Computable A) {s L H : α → ℕ}
     (hs : Computable s) (hL : Computable L) (hH : Computable H) :
-    Computable fun a => arithmeticRoth_73 A (s a) (L a) (H a) := by
-  unfold arithmeticRoth_73
+    Computable fun a => linearRhsBound A (s a) (L a) (H a) := by
+  unfold linearRhsBound
   have expInProof_149 := computableGt_6 hH (Computable.const 1)
   exact computableGt_6 expInProof_149 (computableGt_5 (computableGt_5 hs expInProof_149)
     (computableGt_7 expInProof_149 (computableGt_132 hA hs hL hH)))

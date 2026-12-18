@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.HJCoeOne
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial ConstantTuple ConstantTuple.DivLeDivOfNonnegLeftHQTheory
 
 theorem mulLeJ {Q Q' a J : ℝ} (hQ : 0 ≤ Q) (hQQ' : Q ≤ Q') (hJImpl : 0 ≤ J) (h : Q' * a ≤ J) :
@@ -133,4 +133,4 @@ theorem hJInProof : CardMvPoCondition := by
     · refine List.pairwise_map.2 ?_
       exact List.Pairwise.imp (fun hab => (hw i i.2).2 hab) (List.Nodup.filter _ (Finset.nodup_toList _))
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

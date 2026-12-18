@@ -32,8 +32,8 @@ theorem unfoldMulLeMu_2 : FactorialConditionCondition_13 := by
   obtain ⟨ha0, hsq⟩ := hAdjoinMembership p hDvdMulOfDvdRightIdentity
   obtain ⟨α, β, depInProof_134, hprim, hind⟩ := splittingFieldInProof p n d F (by omega) hF.1 ha0 hsq
   obtain ⟨Q, hAevalGtElim, hQ, hQMemSubfield⟩ := boundsInProof p α β hprim
-  have hS : ∑ l : Fin 2, (arithmeticRoth_2 n l - 1) ≤ 2 * (n - 1) := by simp [arithmeticRoth_2, Fin.sum_univ_two]
-  obtain ⟨f, δ, rEqZero, hfh, hδ, hSubfieldArithmeticRoth⟩ := naturalInProof_54 (2 * (n - 1)) e p (by omega) (ResidueGeometry.PrimeFieldClosure p) (Fin 2) (arithmeticRoth_2 n) Q e
+  have hS : ∑ l : Fin 2, (pairDep n l - 1) ≤ 2 * (n - 1) := by simp [pairDep, Fin.sum_univ_two]
+  obtain ⟨f, δ, rEqZero, hfh, hδ, hSubfieldArithmeticRoth⟩ := naturalInProof_54 (2 * (n - 1)) e p (by omega) (ResidueGeometry.PrimeFieldClosure p) (Fin 2) (pairDep n) Q e
     (fun _ => hn) hS hAevalGtElim hQ le_rfl
   refine ⟨grpOver p _ _ (X 0 * X 1) ^ (2 * h), ?_, hNV p n h F x y hn hpxy⟩
   refine grpOverMemNull hprimInProof_4 hn rEqZero hfh (by omega) hMulEqMulLeMul hQ hSubfieldArithmeticRoth (fun I hI => ?_) hAddBound_31 hAddBound_30

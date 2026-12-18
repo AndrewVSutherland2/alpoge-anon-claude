@@ -81,7 +81,7 @@ theorem matrixGt_26 (hH : NeZeroMeasurableConditionCondition) : ∃ naturalInPro
       (comap (Equiv.sumPiEquivProdPi fun s : σ ⊕ σ => ZMod (Sum.elim (fun _ : σ => q) (fun _ : σ => q₂) s))
         (ResidueGeometry.uniqueApplySymmApply _) (ResidueFamilyEstimates.famZMod_4 (1 / 2) (fun _ : σ => q₂) Y.y))
       (3 * sc.n * Real.log sc.Y) (U - c * Real.log sc.T) (δ + ResidueFamilyEstimates.oneInProof sc 9) := by
-  obtain ⟨mvPolynomialBound, hC⟩ := MinLeMinRightTsubLeTsubRightTheory.logLeArtinLSeries_2 hH
+  obtain ⟨mvPolynomialBound, hC⟩ := MinLeMinRightTsubLeTsubRightTheory.exists_measureFamily_and_goodCell hH
   refine ⟨max mvPolynomialBound 20, fun ce hce => ?_⟩
   have hLeTransIdentity_113 : mvPolynomialBound ≤ ce := le_trans (le_max_left _ _) hce
   have hLeTransIdentity_26 : 20 ≤ ce := le_trans (le_max_right _ _) hce

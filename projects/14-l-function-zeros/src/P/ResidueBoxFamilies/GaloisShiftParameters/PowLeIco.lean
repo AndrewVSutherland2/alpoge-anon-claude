@@ -78,8 +78,8 @@ theorem oneBound_195 {N n M g : ℕ} (hN : 1 ≤ N) (hn : 1 ≤ n) (hM : 1 ≤ M
   nlinarith
 
 theorem equivFinLeTrans_2 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β₀ η : ℝ}
-    (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t)) (t : Fin (cardInProof_47 N n M g)) :
-    ArtinLSeriesCondition_3 β₀ η n (cardInProof_44 (n := n) (M := M) f g t) := by
+    (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η n (f t)) (t : Fin (cardInProof_47 N n M g)) :
+    BoundedWindowProfile β₀ η n (cardInProof_44 (n := n) (M := M) f g t) := by
   obtain ⟨h1, h2⟩ := hIcoInclusion ((Fintype.equivFin _).symm t).1.1
   refine ⟨fun k => ?_, fun k hk => h2 k ?_⟩
   · exact le_trans (Nat.sub_le _ _) (h1 k)
@@ -88,9 +88,9 @@ theorem equivFinLeTrans_2 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {�
     simp only [cardInProof_44, h0, Nat.zero_sub]
 
 theorem leCeilOnePos {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) {β₀ η x : ℝ}
-    (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t)) (hLe_68 : β₀ ≤ 1 / 100) (hη : 0 < η) (derivationAlgebraicClosure : η ≤ 1 / (2 : ℝ) ^ g)
+    (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η n (f t)) (hLe_68 : β₀ ≤ 1 / 100) (hη : 0 < η) (derivationAlgebraicClosure : η ≤ 1 / (2 : ℝ) ^ g)
     (hn : 1 ≤ n) (hnx : (n : ℝ) ≤ x) (t : Fin (cardInProof_42 N n M g)) (b : Bool) :
-    ArtinLSeriesCondition_3 β₀ η n (cardInProof_46 (n := n) (M := M) f g η x t b) := by
+    BoundedWindowProfile β₀ η n (cardInProof_46 (n := n) (M := M) f g η x t b) := by
   have hD : 0 < 2 ^ g := by positivity
   have hPowIdentity_261 : η ≤ 1 / ((2 ^ g : ℕ) : ℝ) := by push_cast; exact derivationAlgebraicClosure
   have hknImpl : n ≤ ⌈x⌉₊ := by
@@ -107,11 +107,11 @@ theorem finProdFinEquivEqSum_2 {N n M : ℕ} (f : Fin N → ℤ → ℕ) (k : �
       ((Equiv.prodCongr finProdFinEquiv.symm (Equiv.refl (Fin M))).trans (Equiv.prodAssoc _ _ _))) _ _
     (fun _ => rfl)
 
-theorem powLeIco_3 {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η c₁ : ℝ} (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t))
+theorem powLeIco_3 {N n M : ℕ} (f : Fin N → ℤ → ℕ) {β₀ η c₁ : ℝ} (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η n (f t))
     (hβ₀ : 0 < β₀) (hη : 0 < η) (hN : 1 ≤ N) (hn : 1 ≤ n) (hM : 1 ≤ M) (hc₁ : 0 ≤ c₁)
     (hf : c₁ * n ≤ icoInProof_2 β₀ η f) :
     ((N * n * M : ℕ) : ℝ) * (c₁ ^ 2 * n / (4 * β₀)) ≤
-      η * ∑ β : Fin N × Fin n × Fin M, ∑ k ∈ Finset.Ico 0 (artinLSeries_8 β₀ η), ((f β.1 k - β.2.1 : ℕ) : ℝ) := by
+      η * ∑ β : Fin N × Fin n × Fin M, ∑ k ∈ Finset.Ico 0 (windowSteps β₀ η), ((f β.1 k - β.2.1 : ℕ) : ℝ) := by
   have h := powLeK_2 (k := n) f hIcoInclusion hβ₀ hη hN hM hn hc₁ hf
   have hpos : (0 : ℝ) < ((N * n * M : ℕ) : ℝ) := by
     have : 0 < N * n * M := by positivity
@@ -131,7 +131,7 @@ theorem cardSumEquiv {N n M : ℕ} (f : Fin N → ℤ → ℕ) (g : ℕ) (k : �
   simp [Finset.sum_const, nsmul_eq_mul]
 
 theorem powLeIco {N n M : ℕ} (f : Fin N → ℤ → ℕ) {g : ℕ} {β₀ η c₁ : ℝ}
-    (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η n (f t)) (hβ₀ : 0 < β₀) (hη : 0 < η) (hN : 1 ≤ N) (hn : 1 ≤ n) (hM : 1 ≤ M)
+    (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η n (f t)) (hβ₀ : 0 < β₀) (hη : 0 < η) (hN : 1 ≤ N) (hn : 1 ≤ n) (hM : 1 ≤ M)
     (hg : 10 ≤ g) (hc₁ : 0 ≤ c₁) (hf : c₁ * n ≤ icoInProof_2 β₀ η f) :
     c₁ ^ 2 * n / (4 * β₀) ≤ icoInProof_2 β₀ η (cardInProof_44 (n := n) (M := M) f g) := by
   have h := powLeIco_3 f hIcoInclusion hβ₀ hη hN hn hM hc₁ hf

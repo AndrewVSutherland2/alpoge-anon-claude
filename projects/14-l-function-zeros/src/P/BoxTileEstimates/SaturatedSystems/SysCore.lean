@@ -2,7 +2,7 @@ module
 public import P.BoxTileEstimates.RationalApproximation.FilterIndicator
 public import P.ResidueBoxProfiles.ShiftedFamilyCores.MulVec
 public import P.ResidueConePoints.ProfileSpans.IntermediateFieldGt
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 
 @[expose] public section
 
@@ -16,14 +16,14 @@ open Classical in
 def rangeInProof_7 (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) : ℝ → ℕ := fun μ =>
   ∑ i ∈ Finset.range g.K, if μ ∈ g.tendstoGtElimDistinct i then f i else 0
 
-def artinLSeriesFull (k : ℕ) : SpecAlgebraicClosureCarrier → ℝ≥0
+def infinityWeight (k : ℕ) : SpecAlgebraicClosureCarrier → ℝ≥0
   | none => k
   | some _ => 0
 
 def famZMod_6 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {a : ℕ → ℝ → ℝ≥0} {q : ℕ} [NeZero q] (m k : ℕ)
     (J : w.AtTopMeasureCondition sc q a) (q' : ℕ) [NeZero q'] (ϖ : ℝ≥0) (R : ℕ) : FamImpl w (Unit × Fin (m + 1) → ZMod q') :=
-  famInProof_3 ϖ R fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') v (artinLSeriesFull k v)
-    (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (artinLSeriesFull k v) fun _ => J)
+  famInProof_3 ϖ R fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') v (infinityWeight k v)
+    (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (infinityWeight k v) fun _ => J)
 
 def coreInProof {w : ZeroFreeHalfPlane.PairMemDomUpperData} (n : ℕ) (ϖ : ℝ≥0) (m k : ℕ) (g : TendstoFinsetSumCondition) (f : ℕ → ℕ) (P : Nat.Primes)
     (E : MixedSampleSpace → Unit × Fin (m + 1) → ZMod ((P : ℕ) ^ n)) : (w.core P).W'.M.F :=

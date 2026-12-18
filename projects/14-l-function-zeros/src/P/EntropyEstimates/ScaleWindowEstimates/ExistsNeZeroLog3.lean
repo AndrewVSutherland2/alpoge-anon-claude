@@ -89,10 +89,10 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
     unfold ResidueFamilyEstimates.oneInProof
     exact Real.rpow_le_one_of_one_le_of_nonpos (by linarith) (by norm_num)
   have hActIdentity_4 := hB w sc g (hMaxEqBy_2.mono hCBound_2) ϖ R hLe_57 hScEqBy_2 hRpowNonneg isOfFinAddOrderInProof_5
-    (fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) J (artinLSeriesFilter_2 i))) hUnfoldIdentity_2 hLogEqBy_7
-    (fun i => hC w sc g (hMaxEqBy_2.mono hcCImpl) Θ hΘ (hPowIdentity_43 mvPolynomialBound hcCImpl) κ m hm1 hMBound_6 hLe_51 ϖ R hLe_57 hRpowNonneg Q a J (artinLSeriesFilter_2 i))
+    (fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) J (threePoints i))) hUnfoldIdentity_2 hLogEqBy_7
+    (fun i => hC w sc g (hMaxEqBy_2.mono hcCImpl) Θ hΘ (hPowIdentity_43 mvPolynomialBound hcCImpl) κ m hm1 hMBound_6 hLe_51 ϖ R hLe_57 hRpowNonneg Q a J (threePoints i))
     (fun i => hDr w sc g (hMaxEqBy_2.mono hComputableGt) Θ hΘ (hPowIdentity_43 continuousGtFderiv hComputableGt) κ m hm1 hMBound_6 hLe_51 ϖ R hLe_57 hScEqBy_2 hRpowNonneg isOfFinAddOrderInProof_5 Q
-      (hPowIdentity_646 continuousGtFderiv hComputableGt) differentiableOnEqExp a J (artinLSeriesFilter_2 i)) le_rfl B hBuImpl
+      (hPowIdentity_646 continuousGtFderiv hComputableGt) differentiableOnEqExp a J (threePoints i)) le_rfl B hBuImpl
   have hRealEqBy : (100 : ℝ) ^ 27 ≤ sc.T :=
     le_trans (pow_le_pow_left₀ (by norm_num) hΘ 27) (hPowIdentity_43 27 (by omega))
   refine TotalDegreeRegularCondition.EvalGtNcardCondition.mono _ (TotalDegreeRegularCondition.EvalGtNcardCondition.depGt _ hCardIdentity_16 hActIdentity_4) (by norm_num) fun P _ hP => ?_
@@ -108,11 +108,11 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
   have hZModNeLinearCombination : (-2 : (ZMod (P : ℕ))) ≠ -1 := fun h => h10Impl (by linear_combination -h)
   let powBoundCastInjective : SpecAlgebraicClosureCarrier → (w.core P).W'.M.F := fun v => boxSum Finset.univ fun k : Fin κ =>
     coneRev (w.sys P h7) sc.n (fun i : Fin (m + 1) => ((m : ℕ) - (i : ℕ)) • a) (fun o i => E (k, i) o) v
-  let y : Fin 3 → (w.core P).W'.M.F := fun i => padicIntDistinct (artinLSeriesFilter_2 i) • powBoundCastInjective (artinLSeriesFilter_2 i)
+  let y : Fin 3 → (w.core P).W'.M.F := fun i => padicIntDistinct (threePoints i) • powBoundCastInjective (threePoints i)
   let IsIntegralSubgroupCondition : (OnePoint (ZMod (P : ℕ))) → (w.core P).W'.M.F := fun x => (ϖ * padicIntDistinct (mulEqZero (idealInclusion_2 (P : ℕ) x))) • powBoundCastInjective (mulEqZero (idealInclusion_2 (P : ℕ) x))
   let z' : (OnePoint (ZMod (P : ℕ))) → (w.core P).W'.M.F := fun u =>
     if u = ((0 : (ZMod (P : ℕ))) : (OnePoint (ZMod (P : ℕ)))) then ϖ • y 0 else if u = ((1 : (ZMod (P : ℕ))) : (OnePoint (ZMod (P : ℕ)))) then ϖ • y 1 else ϖ • y 2
-  have hbase : ∀ i : Fin 3, artinLSeriesFilter_2 i = mulEqZero (![2, 1, 0] i) := by
+  have hbase : ∀ i : Fin 3, threePoints i = mulEqZero (![2, 1, 0] i) := by
     intro i
     fin_cases i <;> rfl
   have algebraMapInProof_149 : ∀ v : SpecAlgebraicClosureCarrier, (padicIntDistinct v : ℝ) ≤ 4 := by
@@ -120,7 +120,7 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
     cases v <;> norm_num [padicIntDistinct]
   have hy0 : ∀ i, (y i).firstMoment = 0 := by
     intro i
-    show (padicIntDistinct (artinLSeriesFilter_2 i) • powBoundCastInjective (artinLSeriesFilter_2 i)).firstMoment = 0
+    show (padicIntDistinct (threePoints i) • powBoundCastInjective (threePoints i)).firstMoment = 0
     rw [L2Filtration.mulIdentity_2, hbase i,
       show (powBoundCastInjective (mulEqZero (![2, 1, 0] i))).firstMoment = 0 from (hL h7 E hE (![2, 1, 0] i)).2, mul_zero]
   have hz0Impl : z' ((0 : (ZMod (P : ℕ))) : (OnePoint (ZMod (P : ℕ)))) = ϖ • y 0 := by simp [z']
@@ -152,14 +152,14 @@ theorem existsNeZeroLog_5 : ∃ C c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDom
   have hinv : ϖ⁻¹ = (3 : ℝ≥0) * (3 * ϖ)⁻¹ := by
     rw [mul_inv, ← mul_assoc, mul_inv_cancel₀ (by norm_num), one_mul]
   show dist (w.A.reduceFiltration P ((3 : ℝ≥0) • (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R
-      fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) J (artinLSeriesFilter_2 i))).Y B))
+      fun i => FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) J (threePoints i))).Y B))
     ((w.core P).evalEqZero_2 (ϖ⁻¹ • fibZMod (P : ℕ) (onePointZMod_16 (P : ℕ)) IsIntegralSubgroupCondition (SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some 0)))) ≤ ResidueFamilyEstimates.oneInProof sc 3
   rw [hPowBound_4, hIdealInclusionEqZMod, ← hHasStrictDerivAtSmulIdentity, hinv, mul_smul, Core.isometryDistEqEq, ArithmeticGaussianGeometry.resIdentity, ArtinLSeries.GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory.distIdentity_41]
-  have hlab : ∀ i : Fin 3, dist (w.A.reduceFiltration P ((FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) J (artinLSeriesFilter_2 i))).Y B))
+  have hlab : ∀ i : Fin 3, dist (w.A.reduceFiltration P ((FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) J (threePoints i))).Y B))
       ((w.core P).evalEqZero_2 (y i)) ≤ 4 * ResidueFamilyEstimates.oneInProof sc 2 := by
     intro i
-    show dist (w.A.reduceFiltration P (padicIntDistinct (artinLSeriesFilter_2 i) • (famInProof_7 (κ := κ) J (artinLSeriesFilter_2 i)).Y B))
-      ((w.core P).evalEqZero_2 (padicIntDistinct (artinLSeriesFilter_2 i) • powBoundCastInjective (artinLSeriesFilter_2 i))) ≤ 4 * ResidueFamilyEstimates.oneInProof sc 2
+    show dist (w.A.reduceFiltration P (padicIntDistinct (threePoints i) • (famInProof_7 (κ := κ) J (threePoints i)).Y B))
+      ((w.core P).evalEqZero_2 (padicIntDistinct (threePoints i) • powBoundCastInjective (threePoints i))) ≤ 4 * ResidueFamilyEstimates.oneInProof sc 2
     rw [ArithmeticGaussianGeometry.resIdentity, Core.isometryDistEqEq, ArtinLSeries.GaloisConjugateShifts.MeasureTheoryBigOperatorsTheory.distIdentity_41, hbase i]
     have h := (hL h7 E hE (![2, 1, 0] i)).1
     exact mul_le_mul (algebraMapInProof_149 _) h dist_nonneg (by norm_num)

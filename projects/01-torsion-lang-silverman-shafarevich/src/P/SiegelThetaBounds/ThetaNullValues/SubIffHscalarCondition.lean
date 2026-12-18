@@ -23,7 +23,7 @@ def SubringLieCondition_3 : Prop := ∀ g M, subringInProof g M → ∀ (c₀ : 
   (O : ValuationSubring ℂ) (z π : ℂ), subalgebraInProof M k τ → spanBound M τ c₀ ≠ 0 → LieValuationPrimesCondition_3 𝔥 τ → AddSubmonoidFormIsHomogeneousData 𝔥 N₀ v → l.Prime → M + 2 * g < l →
   O.valuation (M * l : ℂ) = 1 → π ∈ k → π ≠ 0 → O.valuation π < 1 →
   (∀ x ∈ k, O.valuation x < 1 → O.valuation x ≤ O.valuation π) → O.valuation z = O.valuation π ^ a₁ → ¬ l ∣ a₁ →
-  ∃ N s, ¬ (l : ℤ) ∣ s ∧ idealInProof_8 l v N ∧ ∀ a η D j, submoduleInProof_25 l z (detNeAlgebraMap l c₀ τ) O a η D j → AevalIdentitySubmoduleSystem l N s a D j
+  ∃ N s, ¬ (l : ℤ) ∣ s ∧ idealInProof_8 l v N ∧ ∀ a η D j, submoduleInProof_25 l z (detNeAlgebraMap l c₀ τ) O a η D j → SymplecticFormCongruence l N s a D j
 def SubringCharZeroCondition_8 : Prop := ∀ g M m n, subringInProof g M → ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ t τ τ' S X Z (T : Fin (n + 1) → L) ξ ev N
   (l : ℕ) (G : ThetaRatioPair g L) v v' (w : ValuationSubring ℂ) (O : ValuationSubring L), CardSubMembershipCondition I c₀ t τ τ' S X Z T ξ ev N →
   l.Prime → Odd l → G.SubringLamCondition I c₀ l ξ → G.MatrixGeneralPositionCondition c₀ l (val ev) τ τ' → S I.z ≠ 0 → w.valuation (2 * N : ℂ) = 1 → (∀ i, S i ∈ w) →

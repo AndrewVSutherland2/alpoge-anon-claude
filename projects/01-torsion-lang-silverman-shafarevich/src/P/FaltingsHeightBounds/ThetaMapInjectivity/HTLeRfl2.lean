@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition5
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ExistsCongruentThetaNullNeZeroTwo
 
 @[expose] public section
 

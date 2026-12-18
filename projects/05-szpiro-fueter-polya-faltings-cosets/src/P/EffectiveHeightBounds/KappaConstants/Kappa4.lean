@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.Roth.Subspace
 open NumberField Arithmetic
 
-def arithmeticRoth_37 {N : ℕ} (q t : ℕ) (c : Fin N → ℝ) : ℝ := kappa9 N q t * ∑ i, c i + N * kappa8 N q
+def infPlaceExponentTerm {N : ℕ} (q t : ℕ) (c : Fin N → ℝ) : ℝ := kappa9 N q t * ∑ i, c i + N * kappa8 N q
 
 section Field
 variable {F : Type} [Field F] [NumberField F]
@@ -23,7 +23,7 @@ structure MatrixInfinitePlaceNumNumData (N q d t : ℕ) (B : Fin q → Matrix (F
   hMulBound_15 : modularFormCard.varLocalHeight θ ≤ 2 * kappa11 N q d t * J
   hNumBound_2 : ∀ w i b, modularFormCard.varLocalHeight (ε (num w) * ∑ j, B (infinitePlaceInProof_42 w) i j * y b j) ≤
     (2 * kappa11 N q d t + c w i + 1 / (2 * kappa13 N q d t)) * J
-  hNumLeAdd : ∀ w, modularFormCard.varLocalHeight (ε (num w) * θ) ≤ (3 * kappa11 N q d t - arithmeticRoth_37 q t (c w) + 1 / (2 * kappa13 N q d t)) * J
+  hNumLeAdd : ∀ w, modularFormCard.varLocalHeight (ε (num w) * θ) ≤ (3 * kappa11 N q d t - infPlaceExponentTerm q t (c w) + 1 / (2 * kappa13 N q d t)) * J
   hSumBound : modularFormCard.varLocalHeight ((∑ ρ, ε ρ) ^ kappa13 N q d t * θ) ≤
     ((2 * kappa11 N q d t + 1 / (2 * kappa13 N q d t)) * kappa13 N q d t + 2 * kappa11 N q d t) * J
   valueNeZero_46 : (∑ ρ, ε ρ) ^ kappa13 N q d t * θ ≠ 0
@@ -39,12 +39,12 @@ structure MatrixFinitePlaceNumData (N q d t : ℕ) (B : Fin q → Matrix (Fin N)
   hOBound_2 : intLogHeight M ≤ o
   valueNeZero_17 : ∀ g, u g ≠ 0
   hSumEqPow : ∀ g i b, (M : 𝓞 F) ^ kappa5 N t * ∑ j, B g.1 i j * y b j = u g ^ (g.2 i : ℕ) * y' (g, i, b)
-  hUnivEqPow : ∑ g, A g * ∏ g' ∈ Finset.univ.erase g, u g' ^ arithmeticRoth_7 N q t g' = (M : 𝓞 F) ^ kappa15 N q t
+  hUnivEqPow : ∑ g, A g * ∏ g' ∈ Finset.univ.erase g, u g' ^ indexExponent N q t g' = (M : 𝓞 F) ^ kappa15 N q t
   hAddBound_7 : ∀ g, modularFormCard.varLocalHeight (u g) ≤ (8 * (d : ℝ) * N + 8) * J
   hMulBound_6 : ∀ x, modularFormCard.varLocalHeight (y' x) ≤ kappa21 N q d t * J
   hMulBound_10 : ∀ g, modularFormCard.varLocalHeight (A g) ≤ kappa21 N q d t * J
   mvPolynomialInProof_4 : kappa9 N q t * logIdeal_3 T a - kappa9 N q t * d * J / (4 * ((t : ℝ) + 1)) - 6 * d * N * kappa8 N q * J ≤
-    ∑ g, (arithmeticRoth_7 N q t g : ℝ) * Real.log |(Algebra.norm ℤ (u g) : ℝ)|
+    ∑ g, (indexExponent N q t g : ℝ) * Real.log |(Algebra.norm ℤ (u g) : ℝ)|
 
 structure PMembershipSubgroupNumData (N q d t u : ℕ) (y : Fin (N - 1) → Fin N → 𝓞 F) (o J : ℝ) (j₁ j₂ : Fin N) (jjImpl : ℕ)
     (M₀ : ℤ) (a cc g s₀ t₀ : 𝓞 F) (h' : ℝ) : Prop where
@@ -74,7 +74,7 @@ def NumberFieldFinrankCondition_125 (spanBoundSubmodule : ℕ → ℕ → ℕ �
   ∀ (infinitePlaceInProof_42 : InfinitePlace F → Fin q) (y : Fin (N - 1) → Fin N → 𝓞 F),
     LinearIndependent F (fun b i => ((y b i : 𝓞 F) : F)) →
   ∀ (c : InfinitePlace F → Fin N → ℝ) (J : ℝ), (∀ w i, c w i ≤ 1) → (∀ w i, -(2 * (d : ℝ) * N) ≤ c w i) →
-    (∀ w i b, w (arithmeticRoth_3 B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F)) ≤ Real.exp (c w i * J)) →
+    (∀ w i b, w (matrixFormValue B (infinitePlaceInProof_42 w) i fun j => ((y b j : 𝓞 F) : F)) ≤ Real.exp (c w i * J)) →
     (spanBoundSubmodule N q d t u : ℝ) * logDiscr_3 B ≤ J →
     ∃ (num : InfinitePlace F → Fin d) (ε : Fin d → 𝓞 F) (θ : 𝓞 F), MatrixInfinitePlaceNumNumData N q d t B infinitePlaceInProof_42 y c J num ε θ
 
@@ -85,11 +85,11 @@ def NumberFieldFinrankCondition_156 (cN : ℕ → ℕ → ℕ → ℕ → ℕ �
   ∀ (T : Finset (FinitePlace F)) (submoduleZMod_2 : FinitePlace F → Fin q) (y : Fin (N - 1) → Fin N → 𝓞 F),
     LinearIndependent F (fun b i => ((y b i : 𝓞 F) : F)) →
   ∀ (a : FinitePlace F → Fin N → ℕ) (J : ℝ),
-    (∀ f i, ∃ b, arithmeticRoth_3 B f i (fun j => ((y b j : 𝓞 F) : F)) ≠ 0) →
+    (∀ f i, ∃ b, matrixFormValue B f i (fun j => ((y b j : 𝓞 F) : F)) ≠ 0) →
     (∀ v ∈ T, 2 ≤ ∑ i, a v i) →
     (∀ v ∈ T, Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) ≤ ((d : ℝ) + 1) * J) →
     logIdeal_7 T a ≤ 6 * (d : ℝ) * N * J →
-    (∀ v ∈ T, ∀ i b, v (arithmeticRoth_3 B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
+    (∀ v ∈ T, ∀ i b, v (matrixFormValue B (submoduleZMod_2 v) i fun j => ((y b j : 𝓞 F) : F)) ≤
       ((Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) ^ a v i)⁻¹) →
     (∀ b i, modularFormCard.varLocalHeight (y b i) ≤ (1 + 1 / (8 * (N : ℝ))) * J) →
     (cN N q d t u : ℝ) * logDiscr_3 B ≤ J →
@@ -107,25 +107,25 @@ def NumberFieldFinrankCondition_131 (countablePolynomial : ℕ → ℕ → ℕ �
     ∃ (j₁ j₂ : Fin N) (jjImpl : ℕ) (M₀ : ℤ) (a cc g s₀ t₀ : 𝓞 F) (h' : ℝ),
       PMembershipSubgroupNumData N q d t u y ((countablePolynomial N q d t u : ℝ) * logDiscr_3 B) J j₁ j₂ jjImpl M₀ a cc g s₀ t₀ h'
 
-def ArithmeticRothCondition_28 : Prop :=
+def WeightedDegreeBoundAtZero : Prop :=
   ∀ (N q d t u : ℕ) (S E restrictDegreeInProof_2 submoduleCompletionLen x J : ℝ), 2 ≤ N → 1 ≤ d → 0 < J →
     S * J - E ≤ -((d : ℝ) * J / ((t : ℝ) + 1)) →
     ((d : ℝ) * (2 * kappa11 N q d t * kappa13 N q d t + kappa11 N q d t) - kappa9 N q t * S - d * N * kappa8 N q - d) * J ≤ restrictDegreeInProof_2 →
     kappa9 N q t * E - kappa9 N q t * d * J / (4 * ((t : ℝ) + 1)) - 6 * d * N * kappa8 N q * J ≤ submoduleCompletionLen →
     restrictDegreeInProof_2 + submoduleCompletionLen ≤ x →
-    0 ≤ arithmeticRoth_5 N q d t u 0 0 ∧ arithmeticRoth_5 N q d t u 0 0 + 1 / (kappa22 N q d t u : ℝ) ≤ arithmeticRoth_6 N q d t u 0 * (x / J)
+    0 ≤ weightedDegreeBounds N q d t u 0 0 ∧ weightedDegreeBounds N q d t u 0 0 + 1 / (kappa22 N q d t u : ℝ) ≤ monomialExponents N q d t u 0 * (x / J)
 
-def ArithmeticRothCondition_25 : Prop :=
+def WeightedDegreeBoundAtPos : Prop :=
   ∀ (N q d t u : ℕ) (h' x J : ℝ), 2 ≤ N → 1 ≤ d → 0 < J → 1 < ((u : ℝ) + 1) * ((N : ℝ) - 1) * h' → h' ≤ N →
     ((d : ℝ) - 1 / 4) * h' * J ≤ x →
     ∀ j, 1 ≤ j → j ≤ d →
-      0 ≤ arithmeticRoth_5 N q d t u h' j ∧ arithmeticRoth_5 N q d t u h' j + 1 / (kappa22 N q d t u : ℝ) ≤ arithmeticRoth_6 N q d t u j * (x / J)
+      0 ≤ weightedDegreeBounds N q d t u h' j ∧ weightedDegreeBounds N q d t u h' j + 1 / (kappa22 N q d t u : ℝ) ≤ monomialExponents N q d t u j * (x / J)
 
 def kappa23 (spanBoundSubmodule cN countablePolynomial : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ) (N q d t u : ℕ) : ℕ :=
   (kappa15 N q t + kappa5 N t + kappa13 N q d t * d + d + 4) * (spanBoundSubmodule N q d t u + cN N q d t u + countablePolynomial N q d t u + 1)
 
 def CountablePolynomialCondition : Prop :=
-  ∀ spanBoundSubmodule cN countablePolynomial : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ, NumberFieldFinrankCondition_125 spanBoundSubmodule → NumberFieldFinrankCondition_156 cN → NumberFieldFinrankCondition_131 countablePolynomial → ArithmeticRothCondition_28 → ArithmeticRothCondition_25 →
+  ∀ spanBoundSubmodule cN countablePolynomial : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ, NumberFieldFinrankCondition_125 spanBoundSubmodule → NumberFieldFinrankCondition_156 cN → NumberFieldFinrankCondition_131 countablePolynomial → WeightedDegreeBoundAtZero → WeightedDegreeBoundAtPos →
     NumberFieldFinrankCondition_171 → NumberFieldFinrankCondition_46 (kappa23 spanBoundSubmodule cN countablePolynomial)
 
 def kappa24 (N d : ℕ) : ℕ := 16 * (d + 1) ^ 2 + (d + 1) * N ^ 2 + (d + 1) * N + 2 * N + d + 3

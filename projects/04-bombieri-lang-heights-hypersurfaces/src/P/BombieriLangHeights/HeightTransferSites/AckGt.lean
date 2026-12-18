@@ -19,7 +19,7 @@ theorem jumpInProof_43 {G : ℕ → ℕ} (h : ValuationCondition G) : ChainLiftV
   have h₀ := t.good
   have e := TupleHeightInequality.filterInProof_2
   have p := Cone.filterInProof_2
-  have detMatrix := p.divisors p.present (e.liftCondition_59 t.langInProof_3 t.generatorInProof t.langInProof_2)
+  have detMatrix := p.divisors p.present (e.liftCondition_59 t.isDivisorial_of_coord t.generatorInProof t.jacobianDet_update_dual)
     (e.liftCondition_62 t.generatorInProof t.dual t.ext)
   have ul := h₀.liftInProof_3 0 fun _ h => e.liftCondition_68 t.conductor _ _ h (t.bGt.at h₀ 0) (t.generator.at h₀ 0)
   have psImpl := h₀.liftInProof_3 0 fun _ h => e.submoduleInProof_58 t.pole _ _ h (t.bGt.at h₀ 0) (t.generator.at h₀ 0)

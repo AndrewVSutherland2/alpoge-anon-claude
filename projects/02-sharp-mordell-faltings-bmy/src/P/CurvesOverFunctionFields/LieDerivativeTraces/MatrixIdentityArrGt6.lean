@@ -7,7 +7,7 @@ open scoped Classical NNReal
 
 theorem matrixIdentityArrGt : RedConditionCondition := by
   intro cl ad matrixIdentity_5 arrGt L Ω F _ _ _ _ _ _ t ht hg X b S M hM
-  refine ⟨fun c => ⟨(ad.mean L Ω t ht).residue b c, fun ⟨_, h⟩ => h.le⟩, fun _ _ _ => CondSuccCondition.isomorphicImpl,
+  refine ⟨fun c => ⟨(ad.mean L Ω t ht).residue b c, fun ⟨_, h⟩ => h.le⟩, fun _ _ _ => CondSuccCondition.unique,
     fun _ _ _ _ h h' => ⟨h.add h', h.mul h'⟩, fun _ _ _ _ => polynomialIdentityEqResidue hM, fun i f g n hf hg => ?_,
     fun i _ s f h => (hM.toValuationAlgebraMapInjRedData.polynomialIdentityEqIsLocalRing s f h).symm, fun β n q => ?_, pushIdentity_6 M, pushEqSingle M, fun D₀ => ?_⟩
   · rw [hM.polynomialIdentityIdentity i _ _ hf (by simp [hg]), hM.toValuationAlgebraMapInjRedData.redIdentity_6 hg]

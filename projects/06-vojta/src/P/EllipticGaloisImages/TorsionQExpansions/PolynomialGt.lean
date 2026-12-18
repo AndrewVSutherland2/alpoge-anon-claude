@@ -168,7 +168,7 @@ theorem polynomialGt_2 (formalMultilinearSeries_3 : CorollariesCondition_7) {p :
   have h₁ := hP.shift A
   have h₂ := ha.shift M
   rw [Nat.add_comm A M] at h₂
-  have hu := h₁.isomorphicImpl h₂
+  have hu := h₁.unique h₂
   have hu' : ∀ n, (if A ≤ n then c (n - A) else 0) = (if M ≤ n then a (n - M) else 0) := by
     intro n
     have hn := congrFun hu n

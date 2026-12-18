@@ -147,7 +147,7 @@ theorem valuePos_22 (p : PrImpl m ι q) : 0 < m := Nat.pos_of_ne_zero fun e => p
   exact (Ne.isUnit fun z => p.prime.ne_zero (by rw [this, z, map_zero])).map C)
 def submoduleInProof_12 (f : EncPrimrecCondition κ 2) (b : ℕ) (ι : Fin 3 → addSubmonoidInProof K 1) : Prop := ∀ n, ∃ m' ι' q' e, m' ≤ b ∧ PrImpl m' ι' q' ∧ f.d ^ n ≤ e * b ∧
   (f.pow n).eNNRealIdentity ι = fun i => bind₁ (fun k => X k ^ e) (ι' i)
-theorem subEqSubmoduleSystem {m : ℕ → ℕ} {ι : ℕ → Fin 3 → addSubmonoidInProof K 1} {q : ℕ → addSubmonoidInProof K 2} {φ : ℕ → EncPrimrecCondition K 1} (h : AddSubmonoidStepPullPullData f b m ι q φ)
+theorem exists_reparam_iterate_eq_pow {m : ℕ → ℕ} {ι : ℕ → Fin 3 → addSubmonoidInProof K 1} {q : ℕ → addSubmonoidInProof K 2} {φ : ℕ → EncPrimrecCondition K 1} (h : AddSubmonoidStepPullPullData f b m ι q φ)
     (h3 : ∀ n, ¬ SubIffFamCondition_2 (comp φ n)) : ∃ (M : Matrix (Fin 2) (Fin 2) K) (ι₀ : Fin 3 → addSubmonoidInProof K 1), M.det ≠ 0 ∧
       PrImpl (m 0) ι₀ (q 0) ∧ (∀ s : Fin 2 → K, mvPolynomialEqAeval ι₀ s = mvPolynomialEqAeval (ι 0) (M *ᵥ s)) ∧ submoduleInProof_12 f b ι₀ := by
   obtain ⟨M, M0, hM⟩ := starIdentity (S := fun n t => eval t (comp φ n).arithmeticEqMvPolynomial = 0) (fun n n' t l z => by

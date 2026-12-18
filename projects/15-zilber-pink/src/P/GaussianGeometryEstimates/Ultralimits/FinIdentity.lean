@@ -54,7 +54,7 @@ theorem Top.logHeightLeFinrank_3 {W : ConeActMulActionDepthData R} (hWeightedHom
   linarith
 
 private theorem distEqMul_7 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z)
-    (hc : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) (a b)
+    (hc : W.IsClean 𝔭 (Set.range (W.K Z))) (a b)
     {s t : ℝ≥0} (hst : s ≤ t) :
     dist (W.ν 𝔭 (W.K Z (a + s • b))) (W.ν 𝔭 (W.K Z (a + t • b))) = (t - s) * idealEqLog (W.K Z b) := by
   have ht : a + t • b = (a + s • b) + (t - s) • b := by
@@ -90,7 +90,7 @@ private theorem distEqMul_7 (hWeightedHomogeneousComponent : 𝔭.SubringLamCond
       exact le_of_mul_le_mul_right (by linarith) h0
 
 theorem matrixPos_3 (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) {Z : σ → submoduleProjectiveVarieties} (h : FamImpl R Z)
-    (hc : W.ScalarColumnImageDepCondition 𝔭 (Set.range (W.K Z))) (a b) :
+    (hc : W.IsClean 𝔭 (Set.range (W.K Z))) (a b) :
     W.SubmoduleMatrixCondition_3 𝔭 (W.K Z a) (W.K Z b) := by
   intro x
   let γ : ℝ≥0 → W.B 𝔭 := fun u => W.ν 𝔭 (W.K Z (a + u • b))

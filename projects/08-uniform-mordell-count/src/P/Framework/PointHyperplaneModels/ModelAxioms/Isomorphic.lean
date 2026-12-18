@@ -159,7 +159,7 @@ theorem finrankZModMem (h : BotStepLinesCases Q B x) : ∀ d ∈ B, d ≠ 0 → 
     rw [h.xEqY_62 hQ lines (split ▸ hz.step hw'), hz.swap hQ hw' (split.symm ▸ hvImpl)]
     linarith [matrixBound (Q.F (r • v + u)) (Q.F w) (Q.F v ⊞₂ z), valueNonneg_95 Q d0 (dNeZero hw'),
       matrixIdentity (Q.F v ⊞₂ z) (Q.F (r • v + u))]
-theorem isomorphicImpl (h : BotStepLinesCases Q B x) (h' : BotStepLinesCases Q B y) : x = y := h.xEqY_62 hQ (h.finrankZModMem hQ) h'
+theorem unique (h : BotStepLinesCases Q B x) (h' : BotStepLinesCases Q B y) : x = y := h.xEqY_62 hQ (h.finrankZModMem hQ) h'
 end BotStepLinesCases
 
 end ArithmeticProofFramework.ResidueGeometry.Top

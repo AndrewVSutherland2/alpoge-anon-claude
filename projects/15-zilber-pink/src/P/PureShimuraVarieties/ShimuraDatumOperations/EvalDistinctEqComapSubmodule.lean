@@ -15,7 +15,7 @@ theorem idealSpanIff_3 {G : CoeffConstantZeroCondition E.n} (g : submoduleComple
     exact ⟨fun ⟨_, a, b⟩ => by rw [(injectiveGt_5.1 b).1, (injectiveGt_5.1 b).2]; exact ⟨a, rfl⟩, fun ⟨a, b⟩ => ⟨_, a, by rw [b]⟩⟩
   exact ⟨fun h => ⟨fun φ => ((k φ).1 (h φ)).1, totalDegreeEqAeval_2 fun φ => ((k φ).1 (h φ)).2⟩, fun h φ => (k φ).2 ⟨h.1 φ, by rw [h.2]⟩⟩
 
-theorem evalDistinctEqComapSubmodule (m0 : modelInProof_2) (addBound_2 : TorsionValuationSubringCondition) (hx : SubalgebraSubmoduleSubmodule) (canonicalHeights_4 : TypCondition) : PairSubalgebraCondition := by
+theorem exists_conj_graph_of_pair (m0 : modelInProof_2) (addBound_2 : TorsionValuationSubringCondition) (hx : SubalgebraSubmoduleSubmodule) (canonicalHeights_4 : TypCondition) : PairSubalgebraCondition := by
   rintro D D' T T' σ U α y y' u y₁ famZMod_33 v ⟨E, e, P, h, i, co⟩ r m m'
   obtain ⟨g1, g2, continuousLinearMapInProof⟩ := canonicalHeights_4 D D' E e h
   obtain ⟨G, g⟩ := g1 U α

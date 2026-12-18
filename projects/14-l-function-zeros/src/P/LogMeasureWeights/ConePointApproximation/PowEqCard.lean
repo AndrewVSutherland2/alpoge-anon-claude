@@ -1,5 +1,5 @@
 module
-public import P.LogMeasureWeights.ConePointApproximation.ArtinLSeriesCondition
+public import P.LogMeasureWeights.ConePointApproximation.WeightNormSqSum
 public import P.LogMeasureWeights.WeightFamilyBounds.SubmoduleZMod
 
 @[expose] public section
@@ -71,7 +71,7 @@ theorem powEqCard_5 (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0} (ha : Me
     (hd : ∀ m, ∀ μ ∈ windowRange p, a m μ = c m μ ∨ (2 * μ / N.card ≤ (a m μ : ℝ) - c m μ ∧ (a m μ : ℝ) - c m μ ≤ μ))
     (hE : IsUniformLocal (pairVariables E₁ E₂)) (s : OnePoint (ZMod p)) :
     radius (fibZMod p N (fun v => labSpanRange S n a c E₁ E₂ v) s) ^ 2 =
-      (N.card : ℝ) ^ 2 * artinLSeries_11 p n a c - 2 * N.card * rangeMeasure_2 p n a c +
+      (N.card : ℝ) ^ 2 * weightNormSqSum p n a c - 2 * N.card * rangeMeasure_2 p n a c +
         2 * (N.card : ℝ) ^ 2 * cardEqT p n (toNNRealInProof_6 N.card a c) (toNNRealInProof_6 N.card a c) := by
   have hZImpl : Indep (pairVariables E₁ E₂) (fun _ : MixedSampleSpace => ()) := AbsSubLeExpectEqSumDivCardTheory.indepGt hE.1
   have hy : ∀ v ∈ N, IsFixedByStabilizer (fun _ : MixedSampleSpace => ()) ((fun _ => (0 : W.M.F)) v) := fun _ _ => by
@@ -125,7 +125,7 @@ theorem powEqCard_5 (hW : IooCondition) {a c : ℕ → ℝ → ℝ≥0} (ha : Me
   rw [hX, MvPolynomialPolynomialConstBallData.powEqAdd S hB₁ hB₂ hE s]
   have hk2Impl : ((k : ℝ)) ^ 2 = (N.card : ℝ) ^ 2 := by simp [hLogHeight_12]
   rw [hk2Impl]
-  simp only [artinLSeries_11, rangeMeasure_2, cardEqT, ← Finset.sum_add_distrib, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  simp only [weightNormSqSum, rangeMeasure_2, cardEqT, ← Finset.sum_add_distrib, Finset.mul_sum, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hT : ∀ μ, (ZeroFreeHalfPlane.aevalEqRange p (b₁ i) μ : ℝ) = ZeroFreeHalfPlane.aevalEqRange p (a i) μ - ZeroFreeHalfPlane.aevalEqRange p (t i) μ := fun μ => by
     by_cases hμ : μ ∈ windowRange p

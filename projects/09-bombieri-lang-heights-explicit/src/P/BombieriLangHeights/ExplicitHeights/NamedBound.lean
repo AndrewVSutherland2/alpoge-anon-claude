@@ -18,13 +18,13 @@ namespace Arithmetic.ExplicitHeights
 open Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives AbcStatement
 
 theorem computableCurves_2 (hcardToFinset : HeightTransferImpl.LiftCondition_25) (transfer : HeightTransferImpl.LiftCondition_30)
-    (sections : PairHeightBounds.LangCondition_6) (computableConst : ComputableJumpCondition)
+    (sections : PairHeightBounds.HeightBoundByFormValues) (computableConst : ComputableJumpCondition)
     (centerInvariant_2 : ValuationConditionAckCondition) : ArithmeticCondition_14 :=
   (linearIndependentIdentity hcardToFinset transfer sections computableConst leRflExistsMax algebraicIndependentSized hqAeval hgHgg
     hGGHmono hGGHcard_4 hcountDiscr).1 centerInvariant_2
 
 theorem computableCurves (hcardToFinset : HeightTransferImpl.LiftCondition_25) (transfer : HeightTransferImpl.LiftCondition_30)
-    (sections : PairHeightBounds.LangCondition_6) (computableConst : ComputableJumpCondition)
+    (sections : PairHeightBounds.HeightBoundByFormValues) (computableConst : ComputableJumpCondition)
     (centerInvariant_2 : ValuationConditionJumpAckCondition) : CosSinDistCondition :=
   (linearIndependentIdentity hcardToFinset transfer sections computableConst leRflExistsMax algebraicIndependentSized hqAeval hgHgg
     hGGHmono hGGHcard_4 hcountDiscr).2 centerInvariant_2

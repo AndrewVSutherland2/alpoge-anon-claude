@@ -173,7 +173,7 @@ theorem aevalIdentityIdentity_57 (hγ : IsBoundedWeight p γ) : D.univIciIndicat
   have hB : boxSum Finset.univ b = RadialMetricAction.box (b 0) (b 1) := by
     have := repGtSpan Finset.univ hb
     simp only [Fin.sum_univ_two] at this
-    exact L2Filtration.Flat.isomorphicImpl this (Φ.add (hb 0) (hb 1))
+    exact L2Filtration.Flat.rep_unique this (Φ.add (hb 0) (hb 1))
   have hSubmoduleMatrixIdentity_39 : IsFixedByStabilizer (fun ω (_ : Unit) => E' (i 1 none) ω) (b 1) :=
     IsFixedByStabilizer.mono (Eqv.aevalEqU (D.eqv aevalIdentity_912 minConditionMatrix) (IsUniformLocal.ackMembership hEImpl _))
       fun _ _ hω => congrFun hω ()

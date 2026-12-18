@@ -1,5 +1,5 @@
 module
-public import P.ArithmeticVariants.SharpInequalityAssembly.VariantsConditionCondition
+public import P.ArithmeticVariants.SharpInequalityAssembly.UniqueTangentQuotOfSize
 public import P.EffectiveVojtaInequality.VojtaBoundAssembly.AevalDistinct
 
 @[expose] public section
@@ -8,7 +8,7 @@ noncomputable section
 namespace Arithmetic.Variants.Toolkit.PrimeCharPCondition
 open MvPolynomial Arithmetic.V.EffectiveForm
 
-namespace MatrixRelativeInequalityAtCondition
+namespace UniqueTangentQuotOfSize
 
 theorem powBoundInProof_1648 {a : ℕ} {G G' : ℕ → ℕ} (hS : Arithmetic.V.GrowthSteps.MatrixTranslateIsSymmPhaseCases a G G') (g : ℕ) :
     4 * g ^ 3 + 4 * g ^ 2 + 4 * g ≤ G' g := by
@@ -34,10 +34,10 @@ theorem powBoundInProof_1648 {a : ℕ} {G G' : ℕ → ℕ} (hS : Arithmetic.V.G
           (by have := Nat.pow_le_pow_left (show 10 ≤ a + 10 by omega) 2; omega)
   exact h4.trans (hfaImpl.trans ((hS.1.2 g).trans (frameInProof_17.trans (hS.2 g))))
 
-end MatrixRelativeInequalityAtCondition
+end UniqueTangentQuotOfSize
 
-open MatrixRelativeInequalityAtCondition LiftCardConditionCondition_3 in
-theorem hcardAeval_2 : MatrixRelativeInequalityAtCondition := by
+open UniqueTangentQuotOfSize LiftCardConditionCondition_3 in
+theorem hcardAeval_2 : UniqueTangentQuotOfSize := by
   intro a G G' hS g σ ν F _ _ _ _ _ ρ x v hcard hρ hT
   have hD : aeval x (matrixDependent ρ).det ≠ 0 := by rw [aevalEqMatrix_2]; exact hT.2.1
   rw [Fintype.card_sum] at hcard

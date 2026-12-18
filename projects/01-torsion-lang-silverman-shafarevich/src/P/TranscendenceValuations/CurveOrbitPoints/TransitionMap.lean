@@ -229,14 +229,14 @@ theorem ProjectiveDynamics.CurveOrbitUltraproduct.dvdRflPull : ProjectiveDynamic
   have submoduleZMod : SubfieldWittVectorCondition E := (SubfieldWittVectorCondition.totalDegreeEqM f.isHomogeneousInProof_2 f.valueNeZero_18).1.actionInProof hJImpl
   choose V v1 v2 v3 using fun i => (cp.1 κ 2 (f.pow i)).1 E hE
   have gLePow := fun i => (v3 i _).2 dvd_rfl
-  have isDedekindDomainHeightOneSpectrum : ∀ s t, s < t → ¬ E ∣ (f.pow t).pull (V s) := fun s t hl k => by
+  have argumentInProof_181 : ∀ s t, s < t → ¬ E ∣ (f.pow t).pull (V s) := fun s t hl k => by
     obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le hl.le
     exact hP ⟨submoduleZMod, fun E' a b => ⟨V s, s, ⟨v1 s, v2 s submoduleZMod, r, by omega, (v3 s _).1 (by rwa [← pullIdentity_5])⟩, b.trans (gLePow s)⟩⟩
   obtain ⟨a₀, ha⟩ := subgroupIffMatrix (f := f) v1 (fun i r i' k => by
     have k' := (v3 i _).2 k
     rw [← pullIdentity_5] at k'
-    exact (not_lt.1 fun l => isDedekindDomainHeightOneSpectrum _ _ l ((v3 _ _).2 ((v1 _).associated_of_dvd (v1 _) ((v3 _ _).1 k')).symm.dvd)).antisymm
-      (not_lt.1 fun l => isDedekindDomainHeightOneSpectrum _ _ l k')) f.valueNeZero_18
+    exact (not_lt.1 fun l => argumentInProof_181 _ _ l ((v3 _ _).2 ((v1 _).associated_of_dvd (v1 _) ((v3 _ _).1 k')).symm.dvd)).antisymm
+      (not_lt.1 fun l => argumentInProof_181 _ _ l k')) f.valueNeZero_18
   obtain ⟨a, j', a1, a2⟩ : ∃ a j' : ℕ, a₀ < a ∧ (j' : ℤ) = j + a := ⟨a₀ + 1 + j.natAbs, (j + (a₀ + 1 + j.natAbs : ℕ)).toNat, by omega⟩
   choose U u1 primrecGtUnpair using fun u => (f.pow u).pullDivisibility (SubfieldWittVectorCondition.totalDegreeEqM f.isHomogeneousInProof_2 f.valueNeZero_18).1
   obtain ⟨Γ, g1, g2⟩ : ∃ Γ, SubfieldWittVectorCondition Γ ∧ ∀ u ≤ 2 * a, U u ∣ Γ := ⟨∏ u ∈ Finset.range (2 * a + 1), U u, Finset.prod_induction_nonempty _ SubfieldWittVectorCondition

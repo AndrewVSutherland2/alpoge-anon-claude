@@ -46,7 +46,7 @@ private theorem LamSubMonoShiftData.valuedLeMultiplicative {τ : PreorderMonoton
     have := (self φ').submoduleEqTop (e.subtypeShift φ)
     rwa [sup_assoc, sup_eq_right.2 (DepCondition.antitoneGt h), ← ClosedSubmoduleSystem.appIdentity_8] at this
   obtain ⟨V, hV, hIcoInclusion⟩ := C.limit (fun n : ℕ => (e.e Unit ⟨_, P.gen.1 (l, n)⟩).1) (fun n => (self n).zModIff)
-    fun n => (self n).isomorphicImpl (step n (n + 1 : ℕ) (Nat.cast_le.2 n.le_succ))
+    fun n => (self n).right_unique (step n (n + 1 : ℕ) (Nat.cast_le.2 n.le_succ))
   refine ⟨V, hV, fun φ => ?_⟩
   have := step φ ⌈φ⌉₊ (Nat.le_ceil φ)
   rwa [← hIcoInclusion, sup_assoc, sup_eq_right.2 (ClosedSubmoduleSystem.subAddCancelSubNonnegLe (Nat.le_ceil φ) ClosedSubmoduleSystem.hSSIdentityMem)] at this
@@ -61,10 +61,10 @@ theorem LamSubMonoShiftData.localResolutionDataNeZero_2 {τ : PreorderMonotoneMo
   · have ho : P.U τ.o = P.N.o.pow Unit := by
       rw [← DepCondition.negZeroEq, ← P.unitInProof, neg_zero]
       exact le_antisymm (P.mono (τ.lBound_2 0 le_rfl _)) (P.mono (τ.lBound _))
-    refine ClosedSubmoduleSystem.sIdentity_16 (mem _) (SubmoduleSystem.Sub.nIdentity C.o ▸ ClosedSubmoduleSystem.hSSIdentityMem) fun φ => (hV τ.o φ).isomorphicImpl ?_
+    refine ClosedSubmoduleSystem.sIdentity_16 (mem _) (SubmoduleSystem.Sub.nIdentity C.o ▸ ClosedSubmoduleSystem.hSSIdentityMem) fun φ => (hV τ.o φ).right_unique ?_
     rw [ho, ClosedSubmoduleSystem.subInProof, ClosedSubmoduleSystem.appIdentity_8]
     simpa only [SubmoduleSystem.Sub.nIdentity] using e.subtypeInProof.submoduleEqTop (e.subtypeShift (ι := Unit) φ)
-  · refine ClosedSubmoduleSystem.sIdentity_16 (mem _) (C.scale_mem_C _ _ (mem l)) fun φ => (hV _ φ).isomorphicImpl ?_
+  · refine ClosedSubmoduleSystem.sIdentity_16 (mem _) (C.scale_mem_C _ _ (mem l)) fun φ => (hV _ φ).right_unique ?_
     have := (hV l (φ - -ϑ)).shift ϑ
     rw [P.shift, show φ - -ϑ - ϑ = φ by ring, ← neg_neg ϑ, ← C.scale_eq_shift_neg] at this
     rw [ClosedSubmoduleSystem.subIdentity_22 _ _ (mem l)]

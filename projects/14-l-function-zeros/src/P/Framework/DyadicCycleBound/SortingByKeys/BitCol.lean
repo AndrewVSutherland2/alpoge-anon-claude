@@ -3,7 +3,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.CenterInvariant
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+namespace ArithmeticProofFramework.DyadicCycleBound.KeyRanks
 open Finset hPowIdentity_7 Classical
 open W (F)
 open Comp (CompCondition normedFieldEqNorm valuationLeOne kIdentity powStrictBound injectiveInProof sumIdentity)
@@ -120,4 +120,4 @@ lemma powBoundInProof_345 {n k σ η : ℕ} (hη : η ≤ σ) :
     _ = 10 ^ 12 * n * β ^ 5 := by ring
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+end ArithmeticProofFramework.DyadicCycleBound.KeyRanks

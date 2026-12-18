@@ -14,7 +14,7 @@ def kappa29 (B : ℕ → ℕ) (cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ)
 theorem addGt_189 {B cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ}
     (hO : ∀ N q d t u, 2 ≤ N → 1 ≤ d → NumberFieldFinrankCondition_11 d (InrCarrierCarrier N q d (kappa5 N t)) (InrCarrierCarrier_2 N q d (kappa5 N t))
       (kappa10 N q t + 1) (d + 1) (5 * kappa22 N q d t u ^ 2) (B N q d t u) (B N q d t u))
-    (hW : ArithmeticRothCondition_11) (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) :
+    (hW : PrimeVanishingRescaling) (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) :
     NumberFieldFinrankCondition_148 fun N q d t u => (B N q d t u + 1) * (cF N q d t u + 1) := by
   intro N q d t u hN F _ _ hd matrixInProof_20 hB T infinitePlaceInProof_42 submoduleZMod_2 y hy c a J hc hclImpl mulLeAdd ha2Impl differentiableOnEqExp matrixSubmoduleZMod_4 heightLeFinrank hordImpl hvol hJImpl
       ξ hξ hMonoIdentity_5
@@ -55,8 +55,8 @@ theorem addGt_189 {B cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ}
   rw [← hQ] at torsionPoints_3
   obtain ⟨p, hp, σ, hPDvdM, hkp, hσ, hkill⟩ := hW d (InrCarrierCarrier N q d (kappa5 N t)) (InrCarrierCarrier_2 N q d (kappa5 N
       t)) (kappa10 N q t + 1) (d + 1) (kappa22 N q d t u) Q Q
-    hk0Impl torsionPoints_3 F hd J z (mvPolynomialInProof_40 N q d t (𝓞 F) matrixInProof_20 finiteIndexInProof_15 M M₀ jjImpl j₁ j₂) comapIdentity_9 (arithmeticRoth_6 N q d t u)
-    (inlInr_10 N q d t c' h') (arithmeticRoth_5 N q d t u h') (normComapIdentity z matrixInProof_20 M M₀) isCoprimeIdeal_4 hValuationEqValuationLeOneIff (fun l => ⟨fd.size l,
+    hk0Impl torsionPoints_3 F hd J z (mvPolynomialInProof_40 N q d t (𝓞 F) matrixInProof_20 finiteIndexInProof_15 M M₀ jjImpl j₁ j₂) comapIdentity_9 (monomialExponents N q d t u)
+    (inlInr_10 N q d t c' h') (weightedDegreeBounds N q d t u h') (normComapIdentity z matrixInProof_20 M M₀) isCoprimeIdeal_4 hValuationEqValuationLeOneIff (fun l => ⟨fd.size l,
         fd.weight l⟩)
     (fun i => ⟨hdegImpl _ _ _ _ _ _ _ _ i,
       fun a => (mul_le_mul_of_nonneg_left (fd.coeff i a) hAevalGtElim).trans hIsOpenEqErase, fd.rel i⟩)
@@ -84,7 +84,7 @@ theorem addGt_189 {B cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ}
     (pow_ne_zero _ (pow_ne_zero _ (inlInrSubmodule i)))) (pow_ne_zero _ (pow_ne_zero _ (submoduleInProof_54 i)))) hz
 
 theorem matrixPushNeg {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hO : CardCondition_16 B)
-    (hW : ArithmeticRothCondition_11) (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) :
+    (hW : PrimeVanishingRescaling) (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) :
     NumberFieldFinrankCondition_148 (kappa29 B cF) := by
   refine addGt_189 (fun N q d t u hN hd => ?_) hW hP hD hF hA
   obtain ⟨hL, hR, hd, hm, -⟩ := hP N q d t u hN hd
@@ -93,15 +93,15 @@ theorem matrixPushNeg {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → �
   exact hO d _ _ _ _ _ (hL.trans h) (hR.trans h) (by omega) (Nat.succ_pos _) (hm.trans h)
     (hd.trans h)
 
-theorem arithmeticRoth_82 {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hO : CardCondition_16 B) (hW : ArithmeticRothCondition_11)
-    (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) (hR : ArithmeticRothCondition_13) :
+theorem affineHeight_orthogonal_le_of_steps {B : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hO : CardCondition_16 B) (hW : PrimeVanishingRescaling)
+    (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF) (hA : PrimeWittVectorCondition_12) (hR : NormalHeightOfNormalized) :
     NumberFieldFinrankCondition_25 (kappa30 (kappa29 B cF)) :=
   hR _ (matrixPushNeg hO hW hP hD hF hA)
 
 theorem blockSizeInProof_3 {B blockSizeImpl : ℕ → ℕ} {cF : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ} (hB : CardCondition_5 B) (hO :
     BlockSizeCardCondition blockSizeImpl)
-    (torsionPoints_3 : BlockSizeCardConditionCondition) (hW : ArithmeticRothCondition_11) (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF)
-    (hA : PrimeWittVectorCondition_12) (hR : ArithmeticRothCondition_13) : NumberFieldFinrankCondition_25 (kappa30 (kappa29 (kappa31 B blockSizeImpl) cF)) :=
-  arithmeticRoth_82 (torsionPoints_3 B blockSizeImpl hB hO) hW hP hD hF hA hR
+    (torsionPoints_3 : BlockSizeCardConditionCondition) (hW : PrimeVanishingRescaling) (hP : CardCondition_23) (hD : NumberFieldMatrixCondition_10) (hF : NumberFieldFinrankCondition_46 cF)
+    (hA : PrimeWittVectorCondition_12) (hR : NormalHeightOfNormalized) : NumberFieldFinrankCondition_25 (kappa30 (kappa29 (kappa31 B blockSizeImpl) cF)) :=
+  affineHeight_orthogonal_le_of_steps (torsionPoints_3 B blockSizeImpl hB hO) hW hP hD hF hA hR
 
 end ExplicitBounds.SubspaceTheorem

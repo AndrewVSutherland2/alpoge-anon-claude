@@ -34,7 +34,7 @@ theorem tendstoGtAtTop_93 {N₀ m : ℕ} (hm : 0 < m) :
 end ContinuousDifferentiableAtCondition
 
 open ContinuousDifferentiableAtCondition in
-theorem comapSubmoduleIdentity_7 : ContinuousDifferentiableAtCondition := by
+theorem limit_le_of_forall_pos : ContinuousDifferentiableAtCondition := by
   intro q k m N₀ h S K₁ K₂ hm hineq
   set e : ℕ → ℝ := fun a => ((N₀ : ℝ) + a * m)⁻¹ with he
   set g : ℕ → ℝ := fun a => (a : ℝ) / (N₀ + a * m) with hg

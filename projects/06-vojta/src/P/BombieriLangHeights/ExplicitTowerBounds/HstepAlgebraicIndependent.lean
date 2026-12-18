@@ -7,7 +7,7 @@ public import P.EffectiveFunctionFields.DivisorialForms.BoundedDegree
 
 noncomputable section
 namespace Arithmetic.TowerFactorials
-open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftLangCondition Arithmetic.CharZeroIntermediateFieldCondition_4.LogDerivativeIntegrality
+open AbcStatement MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.ExplicitHeights.LiftFormValueInequality Arithmetic.CharZeroIntermediateFieldCondition_4.LogDerivativeIntegrality
 open Fintype (card)
 
 namespace ArithmeticCondition_78

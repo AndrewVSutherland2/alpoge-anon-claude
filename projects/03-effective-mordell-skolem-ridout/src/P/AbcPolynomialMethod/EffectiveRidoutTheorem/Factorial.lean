@@ -62,20 +62,20 @@ theorem factorialInProof_132 : RangeConditionFactorialCondition := by
   intro hC n d t hn hd κ hκ hβ
   obtain ⟨hCardBound_13, lamInProof_90⟩ := hκ
   set β : ℝ := 1 / ((t : ℝ) + 1) with hAddIdentity_9
-  set e : ℕ := arithmeticRoth_13 n d t with he
-  set K : ℕ := arithmeticRoth_12 n d t with hK
+  set e : ℕ := auxParamE n d t with he
+  set K : ℕ := auxParamK n d t with hK
   set h : ℕ := factorialInProof_9 n d t with hh
-  set r : ℕ := arithmeticRoth_23 n d t with hr
+  set r : ℕ := auxParamR n d t with hr
   set k : ℕ := factorialInProof_37 n d t with hk
   have hEEqPow : e = 32 * n * d ^ 2 * (t + 1) := rfl
   have hKEqAdd : K = (d - 1) * (n + 2) * (e + 1) := rfl
   have hHEqFactorial : h = factorialInProof_5 (2 * (n - 1)) e + K + 4 * n := rfl
   have hFactorialEqAdd : factorialInProof_27 n d t = 6 * h + e + 8 * (d + 2) := rfl
   have hREqAdd : r = 2 * n * (d + 1) * (t + 1) := rfl
-  have hKEqFactorial : k = (r ^ 2 + 1) * (factorialInProof_27 n d t + (d + 2 * arithmeticRoth_24 d t + 2) ^ 8 + 1) + 2 * r ^ 2 + 7 := rfl
+  have hKEqFactorial : k = (r ^ 2 + 1) * (factorialInProof_27 n d t + (d + 2 * auxParamNu d t + 2) ^ 8 + 1) + 2 * r ^ 2 + 7 := rfl
   have hFactorialEqBy_8 : (r ^ 2 + 1) * factorialInProof_27 n d t ≤ k := by
     have := Nat.mul_le_mul_left (r ^ 2 + 1)
-      (show factorialInProof_27 n d t ≤ factorialInProof_27 n d t + (d + 2 * arithmeticRoth_24 d t + 2) ^ 8 + 1 by omega)
+      (show factorialInProof_27 n d t ≤ factorialInProof_27 n d t + (d + 2 * auxParamNu d t + 2) ^ 8 + 1 by omega)
     omega
   have hLeTransIdentity_90 : factorialInProof_27 n d t ≤ k := le_trans (Nat.le_mul_of_pos_left _ (Nat.succ_pos _)) hFactorialEqBy_8
   have hr2Impl : 2 ≤ r := by
@@ -192,7 +192,7 @@ theorem factorialInProof_132 : RangeConditionFactorialCondition := by
   have hcountImpl := powLtOne_21 hC (d := d) (by omega) hCardBound_13 lamInProof_90 hByIdentity_77 lamInProof_91 hValueNonneg_21
     (by positivity) hs1
   refine ⟨K, h, e, t₀, ν, ?_, ?_, by omega, by omega, hcountImpl⟩
-  · unfold ArithmeticRothCondition_9
+  · unfold RadicalBoundParams
     refine ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega,
       le_trans (Nat.mul_le_mul_left _ (show K + e ≤ factorialInProof_27 n d t by omega)) hFactorialEqBy_8,
       le_trans (Nat.mul_le_mul_left d (Nat.sub_le t₀ 1)) (by omega), hr2Impl, filterInProof_54, ?_, by linarith, ?_⟩

@@ -17,7 +17,7 @@ def LamAlgebraMapCondition (Y : S.G.Point K) (D : Derivation S.E K₀ K₀) (δ 
     ∑ a, lam a • S.homogeneousRestrictScalars D δ a = 0
 
 
-theorem iffLam {Y : S.G.Point K} {δ : S.G.Point K₀} : S.StepSubmoduleSystemCondition Y δ ↔ ∀ D, LamAlgebraMapCondition S Y D δ :=
+theorem iffLam {Y : S.G.Point K} {δ : S.G.Point K₀} : S.SatisfiesLogFormRelations Y δ ↔ ∀ D, LamAlgebraMapCondition S Y D δ :=
   ⟨fun h D lam hlam => h lam hlam D, fun h lam hlam D => h D lam hlam⟩
 
 theorem addIdentity_102 (D : Derivation S.E K₀ K₀) (A B : S.G.Point K₀) :
@@ -52,8 +52,8 @@ theorem const (c : S.G.Point S.E) : LamAlgebraMapCondition S Y D (S.const K₀ c
 
 end LamAlgebraMapCondition
 
-theorem filterEqMvPolynomial {Y : S.G.Point K} {δ : S.G.Point K₀} (h : S.StepSubmoduleSystemCondition Y δ) (f : K₀ ≃ₐ[S.E] K₀) :
-    S.StepSubmoduleSystemCondition Y (S.G.map S.homogeneous ((f : K₀ →ₐ[S.E] K₀).restrictScalars S.k) δ) := by
+theorem filterEqMvPolynomial {Y : S.G.Point K} {δ : S.G.Point K₀} (h : S.SatisfiesLogFormRelations Y δ) (f : K₀ ≃ₐ[S.E] K₀) :
+    S.SatisfiesLogFormRelations Y (S.G.map S.homogeneous ((f : K₀ →ₐ[S.E] K₀).restrictScalars S.k) δ) := by
   rw [iffLam] at h ⊢
   intro D lam hlam
   have hvImpl : ∀ a, S.homogeneousRestrictScalars D (S.G.map S.homogeneous ((f : K₀ →ₐ[S.E] K₀).restrictScalars S.k) δ) a =

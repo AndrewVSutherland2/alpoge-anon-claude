@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries
+public import P.ResidueBoxFamilies.GaloisShiftParameters.SlopeInterceptFibres
 public import P.ResidueBoxFamilies.GaloisShiftParameters.QuantitativeLogCondition
 
 @[expose] public section
@@ -11,25 +11,25 @@ open ZeroFreeHalfPlane ZeroFreeHalfPlane.Field.GaloisPrimeEstimates
 
 variable {F : Type} [Field F] [Fintype F] [DecidableEq F]
 
-noncomputable def toNatInProof_7 (β₁ η : ℝ) : ℕ := (artinLSeries_8 β₁ η).toNat
+noncomputable def toNatInProof_7 (β₁ η : ℝ) : ℕ := (windowSteps β₁ η).toNat
 
 theorem toNatNonneg {β₁ η : ℝ} (hβ₁ : 0 < β₁) (hη : 0 < η) {n : ℕ} {f : ℤ → ℕ}
-    (hf : ArtinLSeriesCondition_3 β₁ η n f) :
+    (hf : BoundedWindowProfile β₁ η n f) :
     (∀ k, f k ≠ 0 → 0 ≤ k ∧ k < toNatInProof_7 β₁ η) ∧ (toNatInProof_7 β₁ η : ℝ) * η < β₁ + η := by
   have hpos : (0 : ℝ) < β₁ / η := div_pos hβ₁ hη
-  have hT : (0 : ℤ) < artinLSeries_8 β₁ η := by unfold artinLSeries_8; exact Int.ceil_pos.mpr hpos
-  have hE : ((toNatInProof_7 β₁ η : ℕ) : ℤ) = artinLSeries_8 β₁ η := by unfold toNatInProof_7; exact Int.toNat_of_nonneg hT.le
+  have hT : (0 : ℤ) < windowSteps β₁ η := by unfold windowSteps; exact Int.ceil_pos.mpr hpos
+  have hE : ((toNatInProof_7 β₁ η : ℕ) : ℤ) = windowSteps β₁ η := by unfold toNatInProof_7; exact Int.toNat_of_nonneg hT.le
   refine ⟨fun k hk => ?_, ?_⟩
   · obtain ⟨h0, hk1Impl⟩ := hf.2 k hk
     refine ⟨h0, ?_⟩
     rw [hE]
     have h2 : ((k : ℝ) + 1) ≤ β₁ / η := (le_div_iff₀ hη).mpr hk1Impl
-    unfold artinLSeries_8
+    unfold windowSteps
     rw [Int.lt_ceil]
     linarith
-  · have hR : ((toNatInProof_7 β₁ η : ℕ) : ℝ) = ((artinLSeries_8 β₁ η : ℤ) : ℝ) := by rw [← hE, Int.cast_natCast]
+  · have hR : ((toNatInProof_7 β₁ η : ℕ) : ℝ) = ((windowSteps β₁ η : ℤ) : ℝ) := by rw [← hE, Int.cast_natCast]
     rw [hR]
-    unfold artinLSeries_8
+    unfold windowSteps
     have h1 := mul_lt_mul_of_pos_right (Int.ceil_lt_add_one (β₁ / η)) hη
     have h2 : β₁ / η * η = β₁ := div_mul_cancel₀ _ hη.ne'
     rw [add_mul, h2, one_mul] at h1
@@ -61,19 +61,19 @@ theorem univIdentity_99 (D : InjectiveNumData F) (n : ℕ) (t : Fin (D.CutOutInW
 
 theorem valueNonneg_192 {G : Type*} (D : InjectiveNumData F) (naturalInProof_56 : ℕ)
     (hg : ∀ n t k, D.g n t k ≤ n) (τ : G) (b n j : ℕ) :
-    0 ≤ cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ τ b n j ∧
-      cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ τ b n j ≤ n := by
+    0 ≤ cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ τ b n j ∧
+      cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ τ b n j ≤ n := by
   have htermImpl : ∀ o : Option (Fin (D.CutOutInWeightContainsSpecial n)),
-      0 ≤ artinLSeries_31 (artinLSeries_18 D naturalInProof_56 n) o j ∧ artinLSeries_31 (artinLSeries_18 D naturalInProof_56 n) o j ≤ n := by
+      0 ≤ optionZeroExtend (revCoeff D naturalInProof_56 n) o j ∧ optionZeroExtend (revCoeff D naturalInProof_56 n) o j ≤ n := by
     rintro (_ | t)
-    · simp [artinLSeries_31]
-    · simp only [artinLSeries_31, artinLSeries_18, evalEqZero_8]
+    · simp [optionZeroExtend]
+    · simp only [optionZeroExtend, revCoeff, evalEqZero_8]
       exact ⟨by positivity, by exact_mod_cast hg n t _⟩
   have hF : (0 : ℝ) < Fintype.card F := by exact_mod_cast Fintype.card_pos
   simp only [cardInProof_34]
   constructor
   · exact mul_nonneg (by positivity) (Finset.sum_nonneg fun y _ => (htermImpl _).1)
-  · calc (Fintype.card F : ℝ)⁻¹ * ∑ y, artinLSeries_31 (artinLSeries_18 D naturalInProof_56 n) (D.ρ n y) j
+  · calc (Fintype.card F : ℝ)⁻¹ * ∑ y, optionZeroExtend (revCoeff D naturalInProof_56 n) (D.ρ n y) j
           ≤ (Fintype.card F : ℝ)⁻¹ * ∑ _y : F, (n : ℝ) := by
             gcongr with y
             exact (htermImpl _).2
@@ -83,7 +83,7 @@ theorem valueNonneg_192 {G : Type*} (D : InjectiveNumData F) (naturalInProof_56 
 
 theorem sumEqZeroMulZero {G : Type*} (D : InjectiveNumData F) (naturalInProof_56 : ℕ)
     (hg : ∀ n t k, D.g n t k ≠ 0 → 0 ≤ k) (τ : G) (b n j : ℕ) (hj : naturalInProof_56 ≤ j) :
-    cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D naturalInProof_56) D.ρ τ b n j = 0 := by
+    cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D naturalInProof_56) D.ρ τ b n j = 0 := by
   simp only [cardInProof_34]
   rw [Finset.sum_eq_zero, mul_zero]
   intro y _
@@ -91,7 +91,7 @@ theorem sumEqZeroMulZero {G : Type*} (D : InjectiveNumData F) (naturalInProof_56
   cases o with
   | none => rfl
   | some t =>
-    simp only [artinLSeries_31, artinLSeries_18, evalEqZero_8]
+    simp only [optionZeroExtend, revCoeff, evalEqZero_8]
     have : D.g n t ((naturalInProof_56 : ℤ) - 1 - j) = 0 := by
       by_contra h
       have := hg n t _ h
@@ -102,17 +102,17 @@ theorem sumMemRange_11 {G : Type*} (D : InjectiveNumData F) {β₁ η : ℝ} (h�
     (hg : ∀ t k, D.g n t k ≠ 0 → 0 ≤ k ∧ k < toNatInProof_7 β₁ η) (hK : 1 ≤ D.CutOutInWeightContainsSpecial n) (J : ℕ)
     (hJImpl : toNatInProof_7 β₁ η ≤ J + 1) (τ : G) (b : ℕ) :
     η * ∑ j ∈ Finset.range (J + 1),
-        cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D (toNatInProof_7 β₁ η)) D.ρ τ b n j =
+        cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D (toNatInProof_7 β₁ η)) D.ρ τ b n j =
       (D.Q n * D.CutOutInWeightContainsSpecial n : ℕ) / (Fintype.card F : ℝ) * icoInProof_2 β₁ η (D.g n) := by
   classical
   let f : ℤ → ℝ := fun k => ∑ t, (D.g n t k : ℝ)
   have hF : (0 : ℝ) < Fintype.card F := by exact_mod_cast Fintype.card_pos
   have hKc : (D.CutOutInWeightContainsSpecial n : ℝ) ≠ 0 := by exact_mod_cast (by omega : D.CutOutInWeightContainsSpecial n ≠ 0)
-  have ha : ∀ j, cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (artinLSeries_18 D (toNatInProof_7 β₁ η)) D.ρ τ b n j =
+  have ha : ∀ j, cardInProof_34 (G := G) (fun n => Fin (D.CutOutInWeightContainsSpecial n)) (revCoeff D (toNatInProof_7 β₁ η)) D.ρ τ b n j =
       (Fintype.card F : ℝ)⁻¹ * (D.Q n * f ((toNatInProof_7 β₁ η : ℤ) - 1 - j)) := by
     intro j
     simp only [cardInProof_34]
-    rw [sumIdentity_260 (univIdentity_99 D n) (fun o => artinLSeries_31 (artinLSeries_18 D (toNatInProof_7 β₁ η) n) o j) rfl]
+    rw [sumIdentity_260 (univIdentity_99 D n) (fun o => optionZeroExtend (revCoeff D (toNatInProof_7 β₁ η) n) o j) rfl]
     rfl
   have h0 : ∀ k : ℤ, k < 0 → f k = 0 := by
     intro k hk
@@ -136,7 +136,7 @@ theorem sumMemRange_11 {G : Type*} (D : InjectiveNumData F) {β₁ η : ℝ} (h�
     show f _ = f _
     congr 1
     omega
-  have s3Impl : ∑ j ∈ Finset.range (toNatInProof_7 β₁ η), f j = ∑ k ∈ Finset.Ico 0 (artinLSeries_8 β₁ η), f k := by
+  have s3Impl : ∑ j ∈ Finset.range (toNatInProof_7 β₁ η), f j = ∑ k ∈ Finset.Ico 0 (windowSteps β₁ η), f k := by
     refine Finset.sum_nbij' (fun j : ℕ => (j : ℤ)) (fun k : ℤ => k.toNat) ?_ ?_ ?_ ?_ ?_ <;>
       intros <;> simp_all [Finset.mem_Ico, Finset.mem_range, toNatInProof_7]
   simp only [ha]

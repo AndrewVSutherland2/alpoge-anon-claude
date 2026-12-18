@@ -2,7 +2,7 @@ module
 
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ResidueField
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.Subring2
-public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsLocalResolutionDataArtin
+public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExistsAdmReduced
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.ExpIdentityLePow
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.PowEqRange
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.MatrixLePow
@@ -26,7 +26,7 @@ theorem expIdentityLeSpanUniv (hH : GaloisPrimeEstimates.NeZeroMeasurableConditi
       E.S.b (spanUniv_25 F X₀) (E.mLeN_2 (E.ℛ.fractionRingAlgebraMap F.residueIdentity F.q X₀ ⊞₂ spanUniv_13 F)) - E.g.β * (E.Z ^ k)⁻¹ ≤
         E.S.b (spanUniv_25 F X₀) (E.mLeN_2 (residueFieldInProof F X₀)) := by
   intro κ k
-  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.existsLocalResolutionDataArtin (L := L)
+  obtain ⟨c₁, hc₁⟩ := IsGaloisMeasureTheoryTheory.exists_adm_reduced (L := L)
   obtain ⟨c₂, hc₂⟩ := IsGaloisMeasureTheoryTheory.expIdentityLePow_5 (L := L) κ
   refine ⟨c₁ + c₂ + κ + k + 8, ?_⟩
   intro E hE F hM X₀ hU

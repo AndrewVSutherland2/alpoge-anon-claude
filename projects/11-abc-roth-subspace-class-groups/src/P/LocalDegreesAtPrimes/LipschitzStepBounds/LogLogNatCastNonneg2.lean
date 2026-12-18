@@ -1,6 +1,6 @@
 import P.LocalDegreesAtPrimes.LipschitzStepBounds.StepConditionEvalIdentityLipschitz
 import P.Framework.GaussianModels.StepRankIntegrals.GrpOverStep
-import P.Framework.ArakelovDegreeBounds.FiltrationHeights.MeasureLeScalarColumnImage
+import P.Framework.ArakelovDegreeBounds.FiltrationHeights.LocalBoxSumDefectBound
 
 open MeasureTheory
 open scoped NNReal ENNReal BigOperators

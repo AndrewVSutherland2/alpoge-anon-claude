@@ -31,7 +31,7 @@ theorem tendstoGtCompletion_2 (A : ℕ → S →L[ℂ] S) (C : ℝ) (h : ∀ k s
     exact (norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left (subgroupEquivEval _ C (h k) _) (norm_nonneg _))
   · simpa only [ContinuousLinearMap.completion_apply_coe, Completion.inner_coe] using h0 s t
 
-theorem evalDistinctEqComapSubmodule (X : Module.End ℂ S) (u : Completion S) (h : ∀ a b : Completion S,
+theorem exists_seq_tendsto_of_graph_perp (X : Module.End ℂ S) (u : Completion S) (h : ∀ a b : Completion S,
     (∀ s : S, ⟪a, (s : Completion S)⟫_ℂ + ⟪b, ((X s : S) : Completion S)⟫_ℂ = 0) → ⟪a, u⟫_ℂ = 0) : ∃ s : ℕ → S,
     Tendsto (fun j => (s j : Completion S)) atTop (𝓝 u) ∧ Tendsto (fun j => ((X (s j) : S) : Completion S)) atTop (𝓝 0) := by
   let ι : S →ₗ[ℂ] Completion S := Completion.toComplₗᵢ.toLinearMap

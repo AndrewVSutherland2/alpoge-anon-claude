@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth7
+public import P.EffectiveHeightBounds.FormHeights.ManyTermAbcWithCoefficients
 
 @[expose] public section
 

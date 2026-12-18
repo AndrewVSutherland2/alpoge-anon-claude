@@ -1,16 +1,16 @@
 module
 public import P.BoxTileEstimates.SaturatedSystems.SysCore
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeriesCondition2
+public import P.ResidueBoxFamilies.RampProfiles.ExistsCoefficientNetWithTransfer
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.BoxTileEstimates.SaturatedSystems.TransitionMap
 public import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp3
 public import P.ResidueBoxFamilies.RationalPointProperty.ExistsLogExp
 public import P.BoxTileEstimates.SaturatedSystems.ExistsLogExp
-public import P.BoxTileEstimates.SaturatedSystems.RationalPointFromBlocks
+public import P.BoxTileEstimates.SaturatedSystems.PadicIntDistinctLeFour
 public import P.ResidueBoxProfiles.RampProfileBounds.FullGtCore
 public import P.BoxTileEstimates.SaturatedSystems.ZModGtCone
 public import P.BoxTileEstimates.SaturatedSystems.IsSaturatedPolynomial
-public import P.BoxTileEstimates.SaturatedSystems.NeZeroLeLog
+public import P.BoxTileEstimates.SaturatedSystems.LamConditionZero
 public import P.BoxTileEstimates.SaturatedSystems.MvPolynomial
 public import P.ResidueBoxFamilies.UniformVariables.ZModGtCard2
 public import P.BoxTileEstimates.SaturatedSystems.PowBound3
@@ -26,7 +26,7 @@ namespace ArtinLSeries.CoreApproximation.HQQHchainTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction IsCompleteCAT0 ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter ArtinLSeries.CoreApproximation
 
 set_option maxHeartbeats 800000 in
-theorem order (hTS : CoefficientNets.ArtinLSeriesCondition) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
+theorem order (hTS : CoefficientNets.ExistsCoefficientNetWithTransfer) (hdropHyp : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : ∃ c₀ : ℕ, ∀ ce : ℕ, c₀ ≤ ce → ∀ A : ℕ,
     ∃ A' c : ℕ,
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (g : TendstoFinsetSumCondition), ParWidthFactorialBoundTestData c₀ sc g →
     SubringOrderExponentTestData c sc g sc.T → (g.β * sc.T) ^ c ≤ sc.G → ResidueFamilyEstimates.TendstoNhdsCondition sc → sc.G ^ c ≤ sc.ω.Λ → sc.e = (sc.T ^ ce)⁻¹ →

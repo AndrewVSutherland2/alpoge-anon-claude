@@ -6,7 +6,7 @@ import P.PointedCurveHeights.CellHeightBounds.CoreBGt
 import P.PointedCurveHeights.CellHeightBounds.HtableHgood
 import P.PointedCurveHeights.CellHeightBounds.IsIntegralNeZeroMap
 import P.PointedCurveHeights.CellHeightBounds.SumsBGt
-import P.PointedCurveHeights.CellHeightBounds.CharZeroRingHom
+import P.PointedCurveHeights.CellHeightBounds.Unique
 import P.PointedCurveHeights.CellHeightBounds.HcoefComap
 import P.PointedCurveHeights.CellHeightBounds.CellsMaximal
 import P.PointedCurveHeights.CellHeightBounds.HwMemSingletonIff

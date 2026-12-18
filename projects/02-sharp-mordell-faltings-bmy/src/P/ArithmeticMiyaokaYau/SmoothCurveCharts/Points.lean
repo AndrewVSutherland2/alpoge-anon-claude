@@ -74,18 +74,18 @@ def NumberFieldDerivationCondition_3 (P : ∀ {E K L K' : Type} [Field E] [Numbe
   IntermediateField.adjoin L (Set.range (algebraMap K K')) = ⊤ → (∀ a, d' (algebraMap K K' a) = algebraMap K K' (d a)) →
   (∀ u, D L K' u = d' u • D L K' (algebraMap K K' t)) → P d d' t m
 
-def NumberFieldIsDedekindDomainCondition_4 (P : ∀ {E A : Type} [Field E] [NumberField E] [CommRing A] [Algebra A E] (C : SmoothCurve E)
+def ForAllModels (P : ∀ {E A : Type} [Field E] [NumberField E] [CommRing A] [Algebra A E] (C : SmoothCurve E)
     [Algebra A C.field] {𝒳 : Scheme.{0}} (_ : 𝒳 ⟶ Spec (.of A)) (_ : C.X ⟶ 𝒳), Prop) : Prop := ∀ (E A : Type) [Field E]
   [NumberField E] [CommRing A] [IsDedekindDomain A] [Algebra A E] [IsFractionRing A E] (C : SmoothCurve E)
   [Algebra A C.field] [IsScalarTower A E C.field] (𝒳 : Scheme.{0}) (f : 𝒳 ⟶ Spec (.of A)) (i : C.X ⟶ 𝒳),
     IsModel C f i → P C f i
 
-def Integral : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ {𝒳} f i => ∃ (_ : IsIntegral 𝒳) (e : 𝒳.functionField ≃+* C.field),
+def Integral : Prop := ForAllModels fun {E A} _ _ _ _ C _ {𝒳} f i => ∃ (_ : IsIntegral 𝒳) (e : 𝒳.functionField ≃+* C.field),
   i (genericPoint C.X) = genericPoint 𝒳 ∧ (∀ a, e (constants f a) = algebraMap A C.field a) ∧
     (∀ U g h a, e (𝒳.presheaf.germ U _ g a) = restrictImpl C i U h a) ∧ (∀ x φ, e φ ∈ localRing x ↔ φ ∈ localRing (i x)) ∧
       ∀ y, y ∈ Set.range i ↔ (f y).asIdeal = ⊥
 
-def UniformlyEncardCondition : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ U : 𝒳 → 𝒳.Opens, (∀ y, y ∈ U y) → ∃ (n : ℕ)
+def UniformlyEncardCondition : Prop := ForAllModels fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ U : 𝒳 → 𝒳.Opens, (∀ y, y ∈ U y) → ∃ (n : ℕ)
   (y : Fin n → 𝒳), ∀ W : ValuationSubring C.field, SmoothCurve.Over A W → ∃ j, ∀ h a, restrictImpl C i (U (y j)) h a ∈ W
 
 def PointIntegralEqEmbedding : Prop := ∀ (E : Type) [Field E] [NumberField E] (C : SmoothCurve E) (a : ℝ≥0) (σ : E →+* ℂ) (m n : ℕ)
@@ -151,10 +151,10 @@ def SchemeSpecCondition_3 : Prop := ∀ (A : Type) [CommRing A] (𝒳 : Scheme.{
 def EtaleCoordinatesSourceCondition : Prop := ∀ (T 𝒳 : Scheme.{0}) [IsIntegral 𝒳] (f : 𝒳 ⟶ T) U U' θ θ' (y : 𝒳), IsNodalChart f U θ →
   IsNodalChart f U' θ' → y ∈ U → y ∈ U' → (∃ a, D (Base f) 𝒳.functionField a ≠ 0) → ∃ c, IsUnitAt y c ∧ θ = c • θ'
 
-def StalkMapFormallySmoothCondition : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ U δ, IsChart f U δ → ∀ y ∈ U,
+def StalkMapFormallySmoothCondition : Prop := ForAllModels fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ U δ, IsChart f U δ → ∀ y ∈ U,
   ((f.stalkMap y).hom.FormallySmooth ↔ ∃ a, y ∈ 𝒳.basicOpen (δ a)) ∧ ((f y).asIdeal = ⊥ → ∃ a, y ∈ 𝒳.basicOpen (δ a))
 
-def NonSmoothPointsEmbedNodes : Prop := NumberFieldIsDedekindDomainCondition_4 fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ (k : Type) [Field k] (o : Spec (.of k) ⟶ Spec (.of A))
+def NonSmoothPointsEmbedNodes : Prop := ForAllModels fun {E A} _ _ _ _ C _ {𝒳} f i => ∀ (k : Type) [Field k] (o : Spec (.of k) ⟶ Spec (.of A))
   (P : PrimeSpectrum A), NodalFamilyLemmas.comapAlgebraMap o = P → ∃ e : {p : Spec (.of k) ⟶ 𝒳 // p ≫ f = o ∧ ¬(f.stalkMap (NodalFamilyLemmas.comapAlgebraMap p)).hom.FormallySmooth} ↪
     Node f P.asIdeal, ∀ p, NodalFamilyLemmas.comapAlgebraMap (e p).1.1 = NodalFamilyLemmas.comapAlgebraMap p.1
 

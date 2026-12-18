@@ -6,8 +6,8 @@ open Set Filter Topology
 
 namespace Arithmetic.MilnorWood.Order
 
-private lemma unfoldFderivEq_2 {f g : ℂ → ℝ} {t : ℂ} (h : f =ᶠ[𝓝 t] g) : relativeInequalityAtDet f t = relativeInequalityAtDet g t := by
-  unfold relativeInequalityAtDet
+private lemma unfoldFderivEq_2 {f g : ℂ → ℝ} {t : ℂ} (h : f =ᶠ[𝓝 t] g) : laplacian f t = laplacian g t := by
+  unfold laplacian
   rw [h.fderiv.fderiv_eq]
 
 private lemma unfoldFderivEqEq_3 {f g : ℂ → ℂ →L[ℝ] ℝ} {t : ℂ} (h : f =ᶠ[𝓝 t] g) : fderivInProof_7 f t = fderivInProof_7 g t := by
@@ -15,7 +15,7 @@ private lemma unfoldFderivEqEq_3 {f g : ℂ → ℂ →L[ℝ] ℝ} {t : ℂ} (h 
   rw [h.fderiv_eq]
 
 private lemma sumIdentity_540 {ι : Type} (s : Finset ι) (f : ι → ℂ → ℝ) {t : ℂ}
-    (h : ∀ i ∈ s, ContDiffAt ℝ 2 (f i) t) : relativeInequalityAtDet (fun y => ∑ i ∈ s, f i y) t = ∑ i ∈ s, relativeInequalityAtDet (f i) t := by
+    (h : ∀ i ∈ s, ContDiffAt ℝ 2 (f i) t) : laplacian (fun y => ∑ i ∈ s, f i y) t = ∑ i ∈ s, laplacian (f i) t := by
   have hdiff : ∀ᶠ y in 𝓝 t, ∀ i ∈ s, DifferentiableAt ℝ (f i) y :=
     (eventually_all_finset s).2 fun i hi =>
       ((h i hi).eventually (by simp)).mono fun y hy => hy.differentiableAt (by norm_num)
@@ -24,7 +24,7 @@ private lemma sumIdentity_540 {ι : Type} (s : Finset ι) (f : ι → ℂ → �
       show fderiv ℝ (fun y => ∑ i ∈ s, f i y) y = ∑ i ∈ s, fderiv ℝ (f i) y
       rw [← Finset.sum_fn]
       exact fderiv_sum hy
-  unfold relativeInequalityAtDet
+  unfold laplacian
   rw [logHeightLeFinrank.fderiv_eq, ← Finset.sum_fn, fderiv_sum fun i hi =>
     ((h i hi).fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)]
   simp [Finset.sum_add_distrib]
@@ -36,7 +36,7 @@ private lemma sumIdentity_854 {ι : Type} (s : Finset ι) (a : ι → ℂ → �
   simp [Finset.sum_sub_distrib]
 
 private lemma continuousOnInProof_2 {f : ℂ → ℝ} {O : Set ℂ} (hO : IsOpen O) (hf : ContDiffOn ℝ 2 f O) :
-    ContinuousOn (relativeInequalityAtDet f) O := by
+    ContinuousOn (laplacian f) O := by
   have h1 : ContDiffOn ℝ 1 (fderiv ℝ f) O := hf.fderiv_of_isOpen hO (by norm_num)
   have h2 : ContinuousOn (fderiv ℝ (fderiv ℝ f)) O := h1.continuousOn_fderiv_of_isOpen hO le_rfl
   exact ((h2.clm_apply continuousOn_const).clm_apply continuousOn_const).add

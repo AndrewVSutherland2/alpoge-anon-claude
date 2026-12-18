@@ -220,7 +220,7 @@ theorem detNePow (T : Subgroup ℂˣ) (hT : ∀ u ∈ T, ∀ d, 0 < d → u ^ d 
   obtain ⟨c, m, c', r, i, o, k⟩ := idealEqLog gp cl cjImpl a algebraicIndependentElim m
   have t1 := matrixInProof_71 D.mem.1
   have t2 := matrixEqOne_6 D.mem.1
-  obtain ⟨n1, d⟩ := subEqSubmoduleSystem (matrixPosDef_2 D.mem) (c := ofRealIdentity c) (c' := ofRealIdentity (matrixInProof_21 D.L D.y₀ * c' * matrixInProof_21 D.L D.y₀)) (by
+  obtain ⟨n1, d⟩ := eigen_star_and_eigenspan_of_posDef (matrixPosDef_2 D.mem) (c := ofRealIdentity c) (c' := ofRealIdentity (matrixInProof_21 D.L D.y₀ * c' * matrixInProof_21 D.L D.y₀)) (by
     rw [matrixConjOfRealEq, ← map_mul, ← map_mul, matrixInProof_17]
     congr 1
     linear_combination (norm := noncomm_ring) isKillingDistinct D.L ℝ * t2 * c' * matrixInProof_21 D.L D.y₀ + cᵀ * isKillingDistinct D.L ℝ * i * matrixInProof_21 D.L D.y₀ -

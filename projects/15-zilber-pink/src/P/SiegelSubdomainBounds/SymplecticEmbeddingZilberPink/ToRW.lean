@@ -114,7 +114,7 @@ theorem existsMapZeroZeroAdd (z : a ∈ subgroupInProof_19 c.prodMemF) (w : Fin 
 variable (c) in
 theorem existsSubgroupCoreCondition (expLeNorm : SubmoduleFinrankCondition) : ∃ N : ℕ, 0 < N ∧ ∀ a ∈ subgroupInProof_19 c.prodMemF, CoreCondition N a.1 1 →
     ∃ X : Matrix (Fin n) (Fin n) ℤ, subalgebraInProof_9 c a (X.map (Int.cast : ℤ → ℝ)) := by
-  obtain ⟨π, hπ⟩ := productSubmodulesEqProd_2 (R := ℚ) c h₀
+  obtain ⟨π, hπ⟩ := exists_linear_left_inverse_mod_range (R := ℚ) c h₀
   obtain ⟨D, k, D0Impl, hk⟩ := cardIdentityEqSingle fun p : Fin n × idealMvPowerSeries_2 g × idealMvPowerSeries_2 g => c.ρ p.1 p.2.1 p.2.2
   obtain ⟨E, l, subalgebraInProof_4, hl⟩ := cardIdentityEqSingle fun p : Fin n × idealMvPowerSeries_2 g × idealMvPowerSeries_2 g => π (single p.2.1 p.2.2 1) p.1
   refine ⟨E * D, mul_pos subalgebraInProof_4 D0Impl, fun a z h => ?_⟩

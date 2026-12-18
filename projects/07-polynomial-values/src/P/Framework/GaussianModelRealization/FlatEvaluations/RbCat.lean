@@ -85,7 +85,7 @@ theorem adjoinIdentityBound_13 (F : Flat) [Nonempty A] [Nonempty B] [Nonempty N]
     hR rb' ra' (fun _ => (idealMembershipEqZero N).trans_le hR) fun _ => (idealMembershipEqZero N).trans_le hR).1
   have down := (adjoinIdentityMatrix F (s := 1) one_pos b a m (fun _ : Unit => evalEqZero_13 N' M q δ)
     (fun _ : Unit => evalEqZero_13 N' M q δ) 1 hR normLeC aevalMemSubmodule (fun _ => idealMembershipLeR hR hq δ) fun _ => idealMembershipLeR hR hq δ).2
-  have mid := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (s := 1) (fun k : κ × Unit => hb k.1) (fun i : ι × Unit => ha i.1)
+  have mid := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (s := 1) (fun k : κ × Unit => hb k.1) (fun i : ι × Unit => ha i.1)
     (Matrix.kroneckerMap (· * ·) m (1 : Matrix Unit Unit ℚ))) one_pos
   have cat : (evalEqZero 1 (evalEqZero_13 N' M q δ) (evalEqZero_13 N' M q δ)).ex F 1 ≤
       Real.exp ((2 * δ + 2 * Real.pi * R * Real.log (Fintype.card M)) / 1) := by
@@ -125,7 +125,7 @@ theorem adjoinIdentityLeExp (F : Flat) [Nonempty A] [Nonempty B] [Nonempty N] [N
   choose a₁ a₂ ha₁ ha₂ ha₃ rbInProof_2 rbInProof_5 using ha
   choose b₃ hMulIdentity_15 hNormLtOne using hMulIdentity_15
   choose a₃ ha₃ hHahnSeriesIdentity_3 using ha₃
-  have h₁ := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (matrixComapSubmodule (s := 1) hb₁ ha₁ m) one_pos
+  have h₁ := kroneckerMapTraceEnd.ZXCondition.sumLeCard F (zXCondition_adjoinIdentity (s := 1) hb₁ ha₁ m) one_pos
   have h₂ := adjoinIdentityBound_13 F hφ hR hq hb₂ ha₂ rbInProof_4 rbInProof_2 rbInProof_3 rbInProof_5 m
   have h₃ := expBound_35 F (s := 1) one_pos hR hMulIdentity_15 ha₃ m
   have h₄ := expIdentityMulLeMulOfNonnegLeftLe F (s := 1) one_pos hNormLtOne hHahnSeriesIdentity_3 m

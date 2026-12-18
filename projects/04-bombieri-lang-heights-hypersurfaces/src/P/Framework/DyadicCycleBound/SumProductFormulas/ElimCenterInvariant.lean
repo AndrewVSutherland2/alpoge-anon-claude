@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 
-lemma iffStatementEqProofTypeNeNoneIff {J N T V : Type} (nm : J → Option N) (natDegreeEqQ : J → Prop) (cd : N → T) (hcd : cd.Injective)
+lemma pairing_iff_forall_eq_val {J N T V : Type} (nm : J → Option N) (natDegreeEqQ : J → Prop) (cd : N → T) (hcd : cd.Injective)
     {ac : J → Prop} {toPArithmeticAction : J → F} {tg : J → T} {polynomialMvPolynomial_3 : J → V} (val : N → V)
     (hac : ∀ i, ac i ↔ nm i ≠ none) (hro : ∀ i n, nm i = some n → toPArithmeticAction i = adjoinEqTop (natDegreeEqQ i))
     (eqnCutSubIff : ∀ i n, nm i = some n → tg i = cd n)

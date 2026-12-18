@@ -1,6 +1,6 @@
 module
 
-public import P.BinaryFormInterpolation.InterpolationDegreeBounds.AbsAddLeGcongr
+public import P.BinaryFormInterpolation.InterpolationDegreeBounds.FloorToMultiple
 public import P.BinaryFormInterpolation.InterpolationDegreeBounds.MinMax
 public import P.Framework.SubmoduleSystems.L2Filtrations.MemLpGtMeasure
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MatrixIdentity
@@ -107,14 +107,14 @@ theorem minMaxEqIccImage {κ : ℝ} (hκ : 0 < κ) {b intermediateFieldFrame : �
 
 theorem minMaxIdentity_2 {κ : ℝ} (hκ : 0 < κ) {b intermediateFieldFrame : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_16 : b ∣ 2 * intermediateFieldFrame) {θ a : ℝ}
     (h0 : -κ * ((intermediateFieldFrame : ℝ) + θ) ≤ a) (h1 : a < κ * ((intermediateFieldFrame : ℝ) + b - θ)) :
-    artinLSeriesMatrix_2 κ b intermediateFieldFrame θ a = minMax_5 κ b intermediateFieldFrame θ a := by
+    floorToMultiple κ b intermediateFieldFrame θ a = minMax_5 κ b intermediateFieldFrame θ a := by
   obtain ⟨PriorityBleLeOfBleEqTrueBleClass, hK⟩ := finiteIndexInProof_16
   have hb0Impl : (0 : ℝ) < b := by exact_mod_cast hb
   have hMulDistinct_2 : (b : ℝ) * PriorityBleLeOfBleEqTrueBleClass = 2 * (intermediateFieldFrame : ℝ) := by
     have : ((2 * intermediateFieldFrame : ℕ) : ℝ) = ((b * PriorityBleLeOfBleEqTrueBleClass : ℕ) : ℝ) := by rw [hK]
     push_cast at this
     linarith
-  unfold artinLSeriesMatrix_2 minMax_5
+  unfold floorToMultiple minMax_5
   set y : ℝ := a / κ + intermediateFieldFrame + θ with hy
   have hy0 : 0 ≤ y := by
     have : -((intermediateFieldFrame : ℝ) + θ) ≤ a / κ := by
@@ -171,11 +171,11 @@ theorem powEqIccImage (hM : M.mass = 1) (c : SaturatedFiltration M) {g : Matrix 
   have hnot : ∀ᵐ a ∂x.rankMeasure, a ∉ Set.Iio (-κ * ((intermediateFieldFrame : ℝ) + θ)) ∪ Set.Ici (κ * ((intermediateFieldFrame : ℝ) + b - θ)) := by
     rw [MeasureTheory.ae_iff]
     simpa only [not_not, Set.setOf_mem_eq] using mvPolynomialInProof_1019
-  have hae : ∀ᵐ a ∂x.rankMeasure, artinLSeriesMatrix_2 κ b intermediateFieldFrame θ a ^ 2 = minMax_5 κ b intermediateFieldFrame θ a ^ 2 := by
+  have hae : ∀ᵐ a ∂x.rankMeasure, floorToMultiple κ b intermediateFieldFrame θ a ^ 2 = minMax_5 κ b intermediateFieldFrame θ a ^ 2 := by
     filter_upwards [hnot] with a ha
     simp only [Set.mem_union, Set.mem_Iio, Set.mem_Ici, not_or, not_lt] at ha
     rw [minMaxIdentity_2 hκ hb finiteIndexInProof_16 ha.1 (not_le.1 ha.2)]
-  have hmeas : Measurable (artinLSeriesMatrix_2 κ b intermediateFieldFrame θ) := (unfoldGcongr_2 hκ b intermediateFieldFrame θ).1.measurable
+  have hmeas : Measurable (floorToMultiple κ b intermediateFieldFrame θ) := (unfoldGcongr_2 hκ b intermediateFieldFrame θ).1.measurable
   rw [L2Filtration.powEqIntegral, xiImpl, L2Filtration.IntegralMapAemeasurableTheory.monoMeasurableEq,
     MeasureTheory.integral_map hmeas.aemeasurable (continuous_pow 2).aestronglyMeasurable,
     MeasureTheory.integral_congr_ae hae]

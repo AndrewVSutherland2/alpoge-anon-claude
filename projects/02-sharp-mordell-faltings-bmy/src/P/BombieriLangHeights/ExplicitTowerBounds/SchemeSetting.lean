@@ -4,7 +4,7 @@ import P.BombieriLangHeights.DivisorialModels.LogNonneg
 import P.BombieriLangHeights.DivisorialModels.RelevantExistsPrimitiveElement
 
 namespace Arithmetic.TowerFactorials
-open AbcStatement NumberField Module Arithmetic.V Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftLangCondition
+open AbcStatement NumberField Module Arithmetic.V Arithmetic.DivisorialModels Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 theorem arithmeticInProof_217 {P : Pair} {m k t N : ℕ} {u : Fin t → P.K} {f : Fin N → P.K}
     (h : ExplicitHeights.EqnCondition_2 P m k u f) (i : Fin N) : ValuationSubringIsDivisorial P m k (f i) := fun O b hO hx =>

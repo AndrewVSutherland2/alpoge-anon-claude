@@ -9,7 +9,7 @@ open Matrix Complex
 
 variable {g M : ℕ}
 
-private def MatrixSiegelCondition_193 (M : ℕ) (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) : Prop :=
+private def HasThetaTransformLaw (M : ℕ) (γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) : Prop :=
   ∃ (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ζ : CharZeroDerivationRankGermData g M → ℂ),
     (∀ c, ‖ζ c‖ = 1) ∧ ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
       ∃ h : ℂ, h ^ 2 = (matrixInProof_79 γ τ).det ∧
@@ -141,7 +141,7 @@ private lemma hinjInjective (hS : MatrixExpCondition_2) (hM : 0 < M)
       ∃ h : ℂ, h ^ 2 = (matrixInProof_79 γ τ).det ∧ ∀ c,
         expInProof M (matrixInProof_70 γ τ) c =
           h * isOfFinOrderInProof_8 c * expInProof_26 τ (fun j => (u c j : ℝ) / M) (fun j => (v c j : ℝ) / M)) :
-    MatrixSiegelCondition_193 M γ := by
+    HasThetaTransformLaw M γ := by
   choose ζ₁ hζ₁ hred using fun c => normEqMatrix hS hM (u c) (v c)
   have hinjImpl : Function.Injective
       fun c => (toNatEmodNonneg_3 M hM (u c), toNatEmodNonneg_3 M hM (v c)) := by
@@ -157,8 +157,8 @@ private lemma hinjInjective (hS : MatrixExpCondition_2) (hM : 0 < M)
 
 private lemma normMulOneMul (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
     {γ₁ γ₂ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (h₁ : γ₁ ∈ symplecticGroup (Fin g) ℤ)
-    (h₂ : γ₂ ∈ symplecticGroup (Fin g) ℤ) (P₁ : MatrixSiegelCondition_193 M γ₁)
-    (P₂ : MatrixSiegelCondition_193 M γ₂) : MatrixSiegelCondition_193 M (γ₁ * γ₂) := by
+    (h₂ : γ₂ ∈ symplecticGroup (Fin g) ℤ) (P₁ : HasThetaTransformLaw M γ₁)
+    (P₂ : HasThetaTransformLaw M γ₂) : HasThetaTransformLaw M (γ₁ * γ₂) := by
   obtain ⟨σ₁, ζ₁, hζ₁, hθ₁⟩ := P₁
   obtain ⟨σ₂, ζ₂, hζ₂, hStarTrivial⟩ := P₂
   refine ⟨σ₁.trans σ₂, fun c => ζ₁ c * ζ₂ (σ₁ c),
@@ -173,8 +173,8 @@ private lemma normMulOneMul (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
 
 private lemma normInvInvOne (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
     {γ γ' : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ} (hγ : γ ∈ symplecticGroup (Fin g) ℤ)
-    (hγ' : γ' ∈ symplecticGroup (Fin g) ℤ) (hmul : γ * γ' = 1) (P : MatrixSiegelCondition_193 M γ) :
-    MatrixSiegelCondition_193 M γ' := by
+    (hγ' : γ' ∈ symplecticGroup (Fin g) ℤ) (hmul : γ * γ' = 1) (P : HasThetaTransformLaw M γ) :
+    HasThetaTransformLaw M γ' := by
   obtain ⟨σ, ζ, hζ, hθ⟩ := P
   refine ⟨σ.symm, fun c => (ζ (σ.symm c))⁻¹, fun c => by rw [norm_inv, hζ, inv_one],
     fun τ hτ => ?_⟩
@@ -201,7 +201,7 @@ private lemma normInvInvOne (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
     field_simp
 
 private lemma matrixInProof_944 :
-    MatrixSiegelCondition_193 M (1 : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) :=
+    HasThetaTransformLaw M (1 : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ) :=
   ⟨Equiv.refl _, fun _ => 1, fun _ => norm_one, fun τ _ => ⟨1, by
     rw [matrixEqOne_117, Matrix.det_one, one_pow], fun c => by
     rw [matrixIdentity_1185, Equiv.refl_apply, one_mul, one_mul]⟩⟩
@@ -217,8 +217,8 @@ private lemma matrixIdentity_1248 (τ : Matrix (Fin g) (Fin g) ℂ) :
     matrixInProof_79 (J (Fin g) ℤ) τ = τ := by
   simp [matrixInProof_79, Matrix.J]
 
-private lemma hinjInjectiveExp (hInv : MatrixSiegelCondition_94) (hS : MatrixExpCondition_2)
-    (hM : 0 < M) : MatrixSiegelCondition_193 M (J (Fin g) ℤ) := by
+private lemma hinjInjectiveExp (hInv : ThetaInversionFormula) (hS : MatrixExpCondition_2)
+    (hM : 0 < M) : HasThetaTransformLaw M (J (Fin g) ℤ) := by
   obtain ⟨w, hw, hw1⟩ := powEqNorm_5 (I ^ g) (by simp)
   have hw0 : w ≠ 0 := by
     rintro rfl
@@ -262,9 +262,9 @@ private lemma castInProof_23 (L : Matrix (Fin g) (Fin g) ℤ) (w : Fin g → ℤ
   simp only [mulVec, dotProduct, Matrix.map_apply, Int.cast_sum, Int.cast_mul, Finset.sum_div,
     mul_div_assoc]
 
-private lemma fromBlocksInProof_8 (hTr : MatrixSiegelCondition_81) (hS : MatrixExpCondition_2)
+private lemma fromBlocksInProof_8 (hTr : ThetaTranslationFormula) (hS : MatrixExpCondition_2)
     (hM2 : 2 ∣ M) (hM : 0 < M) (B : Matrix (Fin g) (Fin g) ℤ) (hB : B.IsSymm) :
-    MatrixSiegelCondition_193 M (fromBlocks 1 B 0 1) := by
+    HasThetaTransformLaw M (fromBlocks 1 B 0 1) := by
   obtain ⟨m, rfl⟩ := hM2
   have hm : (m : ℝ) ≠ 0 := by
     have : 0 < m := by omega
@@ -309,9 +309,9 @@ private lemma mDvdSub (L K : Matrix (Fin g) (Fin g) ℤ) (hKL : K * L = 1)
   simp only [mulVec, dotProduct]
   exact Finset.dvd_sum fun k _ => Dvd.dvd.mul_left (by simpa [mulVec, dotProduct] using h k) _
 
-private lemma fromBlocksInProof_11 (eReal_12 : MatrixSiegelCondition_93) (hS : MatrixExpCondition_2)
+private lemma fromBlocksInProof_11 (eReal_12 : ThetaUnimodularFormula) (hS : MatrixExpCondition_2)
     (hM : 0 < M) (U : Matrix (Fin g) (Fin g) ℤ) (hU : IsUnit U.det) :
-    MatrixSiegelCondition_193 M (fromBlocks U 0 0 (U⁻¹)ᵀ) := by
+    HasThetaTransformLaw M (fromBlocks U 0 0 (U⁻¹)ᵀ) := by
   have hUV : U * U⁻¹ = 1 := Matrix.mul_nonsing_inv U hU
   have hVU : U⁻¹ * U = 1 := Matrix.nonsing_inv_mul U hU
   have hdet' : (((U⁻¹)ᵀ).map (Int.cast : ℤ → ℂ)).det = ((U⁻¹).det : ℂ) := by
@@ -357,7 +357,7 @@ private lemma fromBlocksInProof_11 (eReal_12 : MatrixSiegelCondition_93) (hS : M
 
 public theorem keySymplecticGroup_2 : ArithmeticAbelianHeightsCondition_303 := by
   intro hInv hTr eReal_12 hS leMaxRight toBlocksInProof_3 g M hM2 hM γ hγ
-  suffices key : ∀ x : symplecticGroup (Fin g) ℤ, MatrixSiegelCondition_193 M x.1 from key ⟨γ, hγ⟩
+  suffices key : ∀ x : symplecticGroup (Fin g) ℤ, HasThetaTransformLaw M x.1 from key ⟨γ, hγ⟩
   intro x
   have hx := (Subgroup.eq_top_iff' _).mp (leMaxRight g) x
   induction hx using Subgroup.closure_induction with

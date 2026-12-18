@@ -125,7 +125,7 @@ private theorem arithmeticActionSumMemLe (t : Matrix ι' ι R) (U : M.Sub Unit) 
 
 theorem subSupLeSupLe (t : Matrix ι' ι R) (S : M.Sub ι) (a b : M.Sub Unit) :
     (S ⊓ a.pow ι ⊔ b.pow ι).map t ≤ S.map t ⊓ a.pow ι' ⊔ b.pow ι' := by
-  rw [Sub.subDirectSumSubmodules]
+  rw [Sub.map_sup]
   exact sup_le_sup
     (le_inf (monoIdentity _ inf_le_left) ((monoIdentity _ inf_le_right).trans (arithmeticActionSumMemLe t a)))
     (arithmeticActionSumMemLe t b)

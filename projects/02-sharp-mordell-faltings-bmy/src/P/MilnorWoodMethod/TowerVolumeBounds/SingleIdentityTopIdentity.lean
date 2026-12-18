@@ -130,7 +130,7 @@ theorem singleIdentityTopIdentity : ModelConditionCondition_32 := by
   simp only [Nat.cast_one, one_smul, zero_add, d0] at hg
   have hsum := Finset.sum_le_sum (fun i (_ : i ∈ Finset.univ) => hstepImpl i)
   rw [← Finset.sum_div, ← Finset.mul_sum, Finset.sum_add_distrib] at hsum
-  unfold SpaceMvPolynomialIsCoveringMapOnData.genusImpl
+  unfold SpaceMvPolynomialIsCoveringMapOnData.l2DimSubDegree
   rw [hSumIdentity_6, groupInProof_4]
   push_cast
   have e2 : (2 * -∑ i, hSubalgebraEqAevalIdentity i) / m = -((2 * ∑ i, hSubalgebraEqAevalIdentity i) / m) := by ring

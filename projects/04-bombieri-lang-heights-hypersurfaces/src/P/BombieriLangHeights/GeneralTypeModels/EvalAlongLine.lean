@@ -137,7 +137,7 @@ theorem dimKerEqIntermediateField (hb : y b = 1) : (dimKer k hb).functionFieldIn
     erw [liftIdentity_42]
     rw [hb, map_one, div_one]
 
-def isomorphicImpl_2 (hb : y b = 1) : (dimKer k hb).functionFieldInProof ≃ₐ[k] IntermediateField.adjoin k (Set.range y) :=
+def functionFieldEquivAdjoin (hb : y b = 1) : (dimKer k hb).functionFieldInProof ≃ₐ[k] IntermediateField.adjoin k (Set.range y) :=
   ((IntermediateField.equivMap _ (lift hb)).trans
     (IntermediateField.equivOfEq (dimKerEqIntermediateField hb))).trans
     (IntermediateField.equivMap _ (valueEqZero_23 k)).symm
@@ -164,7 +164,7 @@ theorem posHasTrdeg : HyperbolicCondition := by
   open HyperbolicCondition in
   obtain ⟨n, s, hs⟩ := existsHasTrdegIntermediateField k y
   have hV : HasTrdeg k (HyperbolicCondition.dimKer k hb).functionFieldInProof n :=
-    ⟨_, (HyperbolicCondition.isomorphicImpl_2 hb).symm.isTranscendenceBasis hs⟩
+    ⟨_, (HyperbolicCondition.functionFieldEquivAdjoin hb).symm.isTranscendenceBasis hs⟩
   have : CharZero (HyperbolicCondition.dimKer k hb).functionFieldInProof :=
     charZero_of_injective_algebraMap (algebraMap k _).injective
   have hG : 0 < n → HasTrdegPluriFormCondition k (HyperbolicCondition.dimKer k hb).functionFieldInProof n :=
@@ -173,6 +173,6 @@ theorem posHasTrdeg : HyperbolicCondition := by
       (HyperbolicCondition.impInl
         (fun x hx => hS x hx.1 fun _ f hf hfy => hx.2 f (HyperbolicCondition.fMemRingHom k y hf hfy))
         (fun x hx => hΔ x hx) hHyp)
-  exact logHeightInProof_12.2 _ _ (HyperbolicCondition.isomorphicImpl_2 hb).toRingEquiv (logHeightInProof_12.1 k _ n hV hG)
+  exact logHeightInProof_12.2 _ _ (HyperbolicCondition.functionFieldEquivAdjoin hb).toRingEquiv (logHeightInProof_12.1 k _ n hV hG)
 
 end Arithmetic.SearchHeights

@@ -101,7 +101,7 @@ def term (ω : SubGenBotBotMemCases g k j) (x : mvPolynomialMatrix g → Fin j �
 
 theorem valueIdentity_20 (h : L 0 + L 1 + L 2 = cellIndicator Q) (x : mvPolynomialMatrix g → Fin j → Fin k → Q) :
     tensorPower j (evalIdentity_9 g (Fin k → Q)) x = ∑ ω : SubGenBotBotMemCases g k j, term L ω x := by
-  rw [← cellIndicatorEqEval, cutAndInteriorCoordinates_3 L h, algPolynomialGt]
+  rw [← cellIndicatorEqEval, cellIndicator_pi_eq_sum L h, algPolynomialGt]
   simp only [tensorPower, Finset.sum_apply, term]
   rw [Fintype.prod_sum]
 

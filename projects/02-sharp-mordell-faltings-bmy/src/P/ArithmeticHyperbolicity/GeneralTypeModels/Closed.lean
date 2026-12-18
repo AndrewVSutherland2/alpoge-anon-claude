@@ -1,5 +1,5 @@
 import P.ArithmeticHyperbolicity.GeneralTypeModels.ModelIndependentRatiosCondition
-import P.ArithmeticHyperbolicity.GeneralTypeModels.IsOpenContDiffOnCondition
+import P.ArithmeticHyperbolicity.GeneralTypeModels.ExactTopFormOnCompactAtlas
 import P.ArithmeticHyperbolicity.GeneralTypeModels.PrimeSpectrumOneLeMul
 
 noncomputable section

@@ -145,10 +145,10 @@ private theorem siegelMatrix_2 : SiegelImpl (Complex.I • (1 : Matrix (Fin g) (
   rw [e]
   exact PosDef.one
 
-theorem matrixSiegel_5 : ArithmeticAbelianHeightsCondition_98 := by
+theorem isPrime_vanishingIdeal_universalThetaCone_of_contDiff : ArithmeticAbelianHeightsCondition_98 := by
   intro hs g M
   have hmem : ∀ {s r : ℂ} {τ : Matrix (Fin g) (Fin g) ℂ} {z : Fin g → ℂ}, SiegelImpl τ →
-      elimInProof_35 M s r τ z ∈ matrixSiegel g M := fun {s r τ z} hτ => ⟨τ, hτ, z, s, r, rfl⟩
+      elimInProof_35 M s r τ z ∈ universalThetaCone g M := fun {s r τ z} hτ => ⟨τ, hτ, z, s, r, rfl⟩
   refine Ideal.isPrime_iff.2 ⟨fun htop => ?_, fun {P Q} hPQ => ?_⟩
   · have h1 : (1 : MvPolynomial (CharZeroDerivationRankGermData g M ⊕ CharZeroDerivationRankGermData g M) ℂ) ∈
         idealMvPolynomial_10 g M := htop ▸ Submodule.mem_top

@@ -19,7 +19,7 @@ private lemma finitePlaceEqSum {K : Type} [Field K] [NumberField K] {S : Finset 
 
 private lemma keyToFinsetEq {K : Type} [Field K] [NumberField K] {S : Finset ℕ}
     (hS : ∀ q ∈ S, q.Prime) {ι : Type} [Finite ι] {l : K} {x : ι → K} (hl : l ≠ 0)
-    (hprim : ∀ q ∈ S, IsDedekindDomainHeightOneSpectrum q (fun i => l * x i)) :
+    (hprim : ∀ q ∈ S, IsPrimitiveAbove q (fun i => l * x i)) :
     finitePlaceFinitePlace_2 S l = -finitePlaceFinitePlace S x := by
   have key : ∀ w ∈ (finitePlace_10 (K := K) hS).toFinset,
       Real.log (w l) = -Real.log (⨆ i, w (x i)) := by
@@ -37,7 +37,7 @@ private lemma keyToFinsetEq {K : Type} [Field K] [NumberField K] {S : Finset ℕ
 
 private lemma addIdentity_288 {K : Type} [Field K] [NumberField K] {S : Finset ℕ}
     (hS : ∀ q ∈ S, q.Prime) {ι : Type} [Finite ι] {l G : K} {W : ι → K} (hl : l ≠ 0)
-    (hG : G ≠ 0) (k : ℕ) (hprim : ∀ q ∈ S, IsDedekindDomainHeightOneSpectrum q (fun i => l ^ k * W i / G)) :
+    (hG : G ≠ 0) (k : ℕ) (hprim : ∀ q ∈ S, IsPrimitiveAbove q (fun i => l ^ k * W i / G)) :
     finitePlaceFinitePlace_2 S G = k * finitePlaceFinitePlace_2 S l + finitePlaceFinitePlace S W := by
   have key : ∀ w ∈ (finitePlace_10 (K := K) hS).toFinset,
       Real.log (w G) = k * Real.log (w l) + Real.log (⨆ i, w (W i)) := by

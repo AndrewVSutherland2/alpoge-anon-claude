@@ -48,7 +48,7 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
     (E : MixedSampleSpace → Unit × Fin (r + 1) → ZMod ((P : ℕ) ^ n)) (hE : IsUniformLocal E) :
     coreInProof n ϖ m k g f P (submoduleZMod_63 k m E) = (3 : ℝ≥0) • ((((3 : ℕ) : ℝ≥0) * ϖ)⁻¹ •
             fibZMod (P : ℕ) (Finset.univ.image fun i => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) i)))
-              (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] artinLSeriesFilter_2 ϖ (fun i => padicIntDistinct (artinLSeriesFilter_2 i)) 0 (consInProof_20 g f r m k) E)
+              (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] threePoints ϖ (fun i => padicIntDistinct (threePoints i)) 0 (consInProof_20 g f r m k) E)
               (ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (1, 0))) := by
   haveI : Fact (P : ℕ).Prime := ⟨P.2⟩
   set Z : MixedSampleSpace → Fin (r + 1) → ZMod ((P : ℕ) ^ n) := fun o l => E o ((), l) with spaceInProof_38
@@ -84,9 +84,9 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
       intro v; fin_cases v <;> simp <;> omega
     have := aEqB_80 (hlt j) (hlt u) h'
     fin_cases j <;> fin_cases u <;> simp_all
-  have hlab : ∀ u : Fin 3, ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] artinLSeriesFilter_2 ϖ (fun i => padicIntDistinct (artinLSeriesFilter_2 i)) 0
+  have hlab : ∀ u : Fin 3, ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n ![0, 1, 2] threePoints ϖ (fun i => padicIntDistinct (threePoints i)) 0
       (consInProof_20 g f r m k) E (SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) u))) =
-      (ϖ * padicIntDistinct (artinLSeriesFilter_2 u)) • coneRev (w.sys P h7) n (ShiftedCoefficientFamilies.mulVecInProof 0 (consInProof_20 g f r m k u) ()) Z (artinLSeriesFilter_2 u) := by
+      (ϖ * padicIntDistinct (threePoints u)) • coneRev (w.sys P h7) n (ShiftedCoefficientFamilies.mulVecInProof 0 (consInProof_20 g f r m k u) ()) Z (threePoints u) := by
     intro u
     have hex : ∃ i, SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) i)) =
         SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some ((![0, 1, 2] : Fin 3 → ℤ) u)) := ⟨u, rfl⟩
@@ -97,8 +97,8 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
     simp only [Pi.zero_apply]
     unfold ShiftedCoefficientFamilies.coreInProof_5
     rw [dif_pos h7, Finset.univ_unique, spanIdentity_8]
-  have hMatrixIdentity_46 : ∀ u : Fin 3, u ≠ 0 → ((ϖ * padicIntDistinct (artinLSeriesFilter_2 u)) • ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k u) () :
-      FinSignTypeAttributeData r) = ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (m := m) (fun i => 3 * (m - i)) (rangeInProof_7 g f)) := by
+  have hMatrixIdentity_46 : ∀ u : Fin 3, u ≠ 0 → ((ϖ * padicIntDistinct (threePoints u)) • ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k u) () :
+      FinSignTypeAttributeData r) = ProfileConeEstimates.centerInvariantNeNoneIffExists r k (ϖ • ProfileConeEstimates.scaledStepProfile (m := m) (fun i => 3 * (m - i)) (rangeInProof_7 g f)) := by
     intro u hu
     funext i j μ
     have hi := i.isLt
@@ -107,7 +107,7 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
       · exact absurd rfl hu
       · rfl
       · rfl
-    have hcu : padicIntDistinct (artinLSeriesFilter_2 u) = 3 := by
+    have hcu : padicIntDistinct (threePoints u) = 3 := by
       fin_cases u
       · exact absurd rfl hu
       · rfl
@@ -119,24 +119,24 @@ theorem coreSubmoduleZMod {w : ZeroFreeHalfPlane.PairMemDomUpperData} {g : Tends
           Pi.zero_apply, mul_zero]
       · have h1 : k ≤ (i : ℕ) ∧ (i : ℕ) - k ≤ m := ⟨by omega, by omega⟩
         simp only [ShiftedCoefficientFamilies.mulVecInProof, Pi.smul_apply, smul_eq_mul, rangeIndicator_4, if_neg hik, ProfileConeEstimates.centerInvariantNeNoneIffExists, dif_pos h1,
-          ProfileConeEstimates.artinLSeriesIsSaturated, nsmul_eq_mul, hIsSaturatedIdentity, add_zero]
+          ProfileConeEstimates.scaledStepProfile, nsmul_eq_mul, hIsSaturatedIdentity, add_zero]
         rw [show m - ((i : ℕ) - k) = r - (i : ℕ) by omega]
         simp
         push_cast
         ring
-  have hRangeLagrangeBound : ((ϖ * padicIntDistinct (artinLSeriesFilter_2 0)) • ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k 0) () : FinSignTypeAttributeData r) =
-      ϖ • ProfileConeEstimates.artinLSeriesIsSaturated (m := r) (fun i => if (i : ℕ) ≤ m then 4 * (r - i) else 0) (rangeInProof_7 g f) := by
+  have hRangeLagrangeBound : ((ϖ * padicIntDistinct (threePoints 0)) • ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k 0) () : FinSignTypeAttributeData r) =
+      ϖ • ProfileConeEstimates.scaledStepProfile (m := r) (fun i => if (i : ℕ) ≤ m then 4 * (r - i) else 0) (rangeInProof_7 g f) := by
     funext i j μ
     simp only [consIdentity_5]
     by_cases himImpl : (i : ℕ) ≤ m
     · simp only [ShiftedCoefficientFamilies.mulVecInProof, Pi.smul_apply, smul_eq_mul, rangeIndicator_6, if_neg (not_lt.mpr himImpl), if_pos himImpl,
-        ProfileConeEstimates.artinLSeriesIsSaturated, nsmul_eq_mul, hIsSaturatedIdentity, add_zero, padicIntDistinct, artinLSeriesFilter_2]
+        ProfileConeEstimates.scaledStepProfile, nsmul_eq_mul, hIsSaturatedIdentity, add_zero, padicIntDistinct, threePoints]
       simp
       push_cast
       ring
     · have hmi : m < (i : ℕ) := by omega
       simp only [ShiftedCoefficientFamilies.mulVecInProof, Pi.smul_apply, smul_eq_mul, rangeIndicator_6, if_pos hmi, if_neg himImpl,
-        ProfileConeEstimates.artinLSeriesIsSaturated, Pi.zero_apply, mul_zero, zero_smul]
+        ProfileConeEstimates.scaledStepProfile, Pi.zero_apply, mul_zero, zero_smul]
   have hT : ∀ u : Fin 3, MeasurableConditionCondition n (ShiftedCoefficientFamilies.mulVecInProof (r := r) 0 (consInProof_20 g f r m k u) ()) :=
     fun u i => measurableCondition_69 (hst u ((), i)) _
   have hZModDistinct_2 : ((-1 : ZMod P) : OnePoint (ZMod P)) ≠ ((-2 : ZMod P) : OnePoint (ZMod P)) := by

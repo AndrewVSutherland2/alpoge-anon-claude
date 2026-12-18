@@ -64,7 +64,7 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
   choose d₃ d3 e3Impl using fun i => (a i).ok.2.2
   obtain ⟨rationalInProof_4, mulLePow, e4⟩ := existsMvPolynomialTotalDegree K
   have detBound : ∀ (S : Type) [CommRing S], (isKillingDistinct s.L S).det = ((isKillingDistinct s.L ℤ).det : ℤ) := fun S _ => (Int.cast_det (isKillingDistinct s.L ℤ)).symm
-  obtain ⟨N₀, n0, v0, v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum⟩ : ∃ N₀, 0 < N₀ ∧ N ∣ N₀ ∧ d₀ ∣ N₀ ∧ 2 ∣ N₀ ∧ (isKillingDistinct s.L ℤ).det.natAbs ∣ N₀ ∧ rationalInProof_4 ∣ N₀ ∧
+  obtain ⟨N₀, n0, v0, v1, v2, v3, gLePow, argumentInProof_181⟩ : ∃ N₀, 0 < N₀ ∧ N ∣ N₀ ∧ d₀ ∣ N₀ ∧ 2 ∣ N₀ ∧ (isKillingDistinct s.L ℤ).det.natAbs ∣ N₀ ∧ rationalInProof_4 ∣ N₀ ∧
       ∀ i, d₁ i ∣ N₀ ∧ d₂ i ∣ N₀ ∧ d₃ i ∣ N₀ := by
     have := Int.natAbs_pos.2 (Int.cast_ne_zero.1 ((detBound ℚ).symm.trans_ne (sh.hasFDerivAtIdentity.1 ▸ sh.hasFDerivAtIdentity.2.1.isKillingDistinct)))
     refine ⟨_, (N + d₀ + 2 + (isKillingDistinct s.L ℤ).det.natAbs + rationalInProof_4 + ∑ i, (d₁ i + d₂ i + d₃ i)).factorial_pos, Nat.dvd_factorial inlInr_2 (by omega),
@@ -83,7 +83,7 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
   choose b' hb' using fun q i => natDegreeEqQ (b q i) i ((subset_iUnion (fun q => ((b q i).coeffs : Set AlgebraicNumbersImpl)) q).trans subset_union_right)
   choose L ev hL lieLeNorm using (va T).1 ⊥
   choose π hπ _ using (va T).2.1
-  choose ζ hζ using fun g l => (T.rangeIff _).2 ⟨1, _, _, subgroupInProof.matrixInProof_130 (g := g⁻¹) (m.z1Impl (ε.symm l)), T.hNeInProof_2.2, rfl⟩
+  choose ζ hζ using fun g l => (T.rangeIff _).2 ⟨1, _, _, subgroupInProof.matrixInProof_130 (g := g⁻¹) (m.z1Impl (ε.symm l)), T.nu_ne_zero_and_weight_one.2, rfl⟩
   choose c hc1 hc2Impl using fun i i' g => hk i i' g (π g) (hπ g)
   have R := fun i => coeffIffRange i N₀ n0 v1
   let algebraicNumbersOfBijective : T.G → T.F ≃ₐ[AlgebraicNumbersImpl] T.F := fun g => .ofBijective ⟨π g, fun q => T.φ.injective ((hπ g _).trans (by
@@ -103,7 +103,7 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
     rw [map_one] at this
     exact this.trans (by rw [← map_one o.mat, integrableGt]; simp)
   have wf : ∀ i, W.f i = δ (ε.symm i) ∘ m.z ∘ ε.symm := fun i => funext fun l => T.φ.injective ((map_div₀ _ _ _).trans (by
-    rw [z1Impl, z1Impl, div_div_div_cancel_right₀ (valueNeZero_63 T.hNeInProof_2.1), Function.comp_apply, Function.comp_apply, hδ _ _ _ (m.z1Impl _), pow_one]))
+    rw [z1Impl, z1Impl, div_div_div_cancel_right₀ (valueNeZero_63 T.nu_ne_zero_and_weight_one.1), Function.comp_apply, Function.comp_apply, hδ _ _ _ (m.z1Impl _), pow_one]))
   have mvPolynomialAddBound : ∀ i P, eval₂ W.κ (W.f i) P = δ (ε.symm i) (aeval (m.z ∘ ε.symm) (MvPolynomial.map κ P)) := fun i P => by
     rw [wf, MvPolynomial.comp_aeval_apply, MvPolynomial.aeval_def, MvPolynomial.eval₂_map]; rfl
   have isUnitInProof : ∀ i, aeval (m.z ∘ ε.symm) (MvPolynomial.map κ (W.U i)) = N₀ * (a i).u ^ (k i + 1) := fun i => by
@@ -123,11 +123,11 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
   have q2Impl : ∀ i, subfieldInProof_2 s (W.S i) := fun i => ⟨isUnit_of_dvd_unit ((Nat.cast_two (R := W.S i)).symm.dvd.trans (Nat.cast_dvd_cast v2))
     (un i), isUnit_of_dvd_unit ((detBound _).dvd.trans ((Int.cast_dvd_cast _ _ (Int.natAbs_dvd.1 (Int.natCast_dvd_natCast.2 v3))).trans
       (Int.cast_natCast N₀).dvd)) (un i)⟩
-  have q3Impl : ∀ i, IntegralAffineCharts.SubmoduleSubalgebraMonoConditionData (W.P i).t := fun i => e1 i N₀ n0 (isDedekindDomainHeightOneSpectrum i).1 _ _
+  have q3Impl : ∀ i, IntegralAffineCharts.SubmoduleSubalgebraMonoConditionData (W.P i).t := fun i => e1 i N₀ n0 (argumentInProof_181 i).1 _ _
     (fun z => (map_intCast (W.S i).subtype z).trans (map_intCast (algebraMap ℚ T.F) z).symm) fun e => (hasImpl i e).1
   have q4Impl : IntegralAffineCharts.periodPair_4 o m ε W (.refl _) := ⟨⟨is, li, rfl⟩, algebraicNumbersEqAlgebraMap_2, sigmaInProof,
     fun g f => (congrArg (fun g => T.φ (π g f)) (integrableGt g)).trans (hπ g f), fun g l =>
-      (congrArg (fun g => T.φ (ζ g l) * T.ι T.ν) (integrableGt g)).trans (by rw [hζ, div_mul_cancel₀ _ (valueNeZero_63 T.hNeInProof_2.1)])⟩
+      (congrArg (fun g => T.φ (ζ g l) * T.ι T.ν) (integrableGt g)).trans (by rw [hζ, div_mul_cancel₀ _ (valueNeZero_63 T.nu_ne_zero_and_weight_one.1)])⟩
   have q5 : ∀ i, ∃ e, (W.U i).IsHomogeneous e := fun i => ⟨_, ((MvPolynomial.isHomogeneous_X _ _).mul
     (.prod _ _ (fun _ => 1) fun _ _ => MvPolynomial.isHomogeneous_X _ _)).mul (.of_map (f := κ) (j.injective.comp
       RingOfIntegers.coe_injective) ((congrArg (MvPolynomial.IsHomogeneous · _) (hQ' i)).mpr ((hQ i).C_mul _)))⟩
@@ -136,7 +136,7 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
   refine ⟨s, l, H, -ν, N₀, K, W, .refl _, q6, v0, le, q4Impl, fun p hp q => e4 p hp fun z => q (z.trans gLePow), fun _ =>
     ⟨⟨submoduleZMod_8, (hE _ (.inl rfl)).1, n0, fun f q e => congrArg (algebraMap AlgebraicNumbersImpl T.F) (Subtype.ext ((hj _).trans e.symm))⟩,
       fun i => ⟨?_, ?_, q5 i, A i, hA i, dvd_mul_right _ _⟩, fun B p i z => ⟨2, M (B, i), b' (B, i), ?_⟩,
-      fun i => ⟨q3Impl i, q1Impl i, q2Impl i, fun _ _ => rfl, fun κ' h => e2 i N₀ n0 (isDedekindDomainHeightOneSpectrum i).2.1 κ' _ h fun e => (hasImpl i e).1⟩,
+      fun i => ⟨q3Impl i, q1Impl i, q2Impl i, fun _ _ => rfl, fun κ' h => e2 i N₀ n0 (argumentInProof_181 i).2.1 κ' _ h fun e => (hasImpl i e).1⟩,
       fun i p e hp e0 F _ _ _ x h => ?_, fun i y e h => ?_, fun i y e₀ w h subringInProof_25 finsuppStrictBound => ?_, fun i i' d α h => ?_⟩⟩
   · rw [isWeightedHomogeneousIffFilter, wf, show W.i i = ε _ from rfl, ε.symm_apply_apply, ← Function.comp_assoc, ε.symm.surjective.range_comp]
     exact (R i).2.2.2.2 _ (u0 i)
@@ -153,7 +153,7 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
     exact Finset.sum_congr rfl fun _ _ => by rw [map_mul]; ring
   · have := Fact.mk hp
     obtain ⟨R₁, _, ι, g, y, h1, h2, h3, h4⟩ := e3Impl i p e hp (fun z => ((un i).map x).ne_zero ((map_natCast x _).trans
-      ((CharP.cast_eq_zero_iff F p _).2 (z.trans (isDedekindDomainHeightOneSpectrum i).2.2)))) e0 F (x.comp (Subring.inclusion (R i).2.1)) fun f => h _
+      ((CharP.cast_eq_zero_iff F p _).2 (z.trans (argumentInProof_181 i).2.2)))) e0 F (x.comp (Subring.inclusion (R i).2.1)) fun f => h _
     obtain ⟨R₂, _, ι', ψ, y', p1, p2, p3Impl, primrecGtPair⟩ := push _ ι h1 x y h3 (iterateFrobenius F p e) h h4
     exact ⟨R₂, _, ι', g.map ψ, y', p1, subsemiringDepIff.2 (p2 ▸ existsSubsemiringDepUnits h2 ψ), p3Impl, primrecGtPair⟩
   · obtain ⟨x, rfl⟩ := o.im.1.ge (h 0).1

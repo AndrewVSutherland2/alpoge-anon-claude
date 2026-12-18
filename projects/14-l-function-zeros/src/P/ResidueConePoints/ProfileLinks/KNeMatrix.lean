@@ -21,9 +21,9 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 
 
 theorem coneIdentity_98 (t : ℝ≥0) (γ : ℝ → ℝ≥0) :
-    t • coneInProof_6 r n γ = artinLSeries_21 r (t • ZeroFreeHalfPlane.Cone.coneInProof_2 n γ) 0 := by
+    t • coneInProof_6 r n γ = affineProfileNsmul r (t • ZeroFreeHalfPlane.Cone.coneInProof_2 n γ) 0 := by
   funext i j μ
-  simp only [coneInProof_6, artinLSeries_21, Pi.smul_apply, Pi.zero_apply, add_zero, smul_eq_mul, nsmul_eq_mul, Pi.mul_apply,
+  simp only [coneInProof_6, affineProfileNsmul, Pi.smul_apply, Pi.zero_apply, add_zero, smul_eq_mul, nsmul_eq_mul, Pi.mul_apply,
     Pi.natCast_apply]
   ring
 
@@ -81,7 +81,7 @@ theorem subMembershipLeLog_2 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n
     (fun _ => 0) (fun _ => measurableConditionGt_3 hJImpl _) (fun _ => measurableCondition_21) (onePoint_19 p) idealInclusionEqX_2 hy s
   have hEqImpl : fibZMod p (onePointZMod_16 p) (fun x => coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) •
         coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0))) Z (mulEqZero (idealInclusion_2 p x)) ⊞₂ y x) s =
-      fibZMod p (onePointZMod_16 p) (fun v => coneRev S n (artinLSeries_21 r ((subMembership * (coeffGt (idealInclusion_2 p v)).toNNReal) •
+      fibZMod p (onePointZMod_16 p) (fun v => coneRev S n (affineProfileNsmul r ((subMembership * (coeffGt (idealInclusion_2 p v)).toNNReal) •
         ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) 0) Z (onePoint_19 p v) ⊞₂ y v) s := by
     refine memMapInvFunEq (fun x hx => ?_) _
     rw [onePoint_19, if_pos hx, ← coneIdentity_98]

@@ -4,7 +4,7 @@ import P.BombieriLangHeights.DivisorialModels.LogNonneg
 noncomputable section
 namespace Arithmetic.TowerFactorials
 open AbcStatement NumberField MvPolynomial Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SharpForm Arithmetic.ExplicitHeights Arithmetic.DivisorialModels
-open Arithmetic.ExplicitHeights.LiftLangCondition (algOfSize)
+open Arithmetic.ExplicitHeights.LiftFormValueInequality (algOfSize)
 
 private theorem valueNonneg_2 {E : Type} [Field E] [NumberField E] (x : E) : 0 ≤ ht x :=
   div_nonneg (Height.zero_le_logHeight₁ x) (Nat.cast_nonneg _)
@@ -30,7 +30,7 @@ private theorem quotBase {a : ℕ} {G G' : ℕ → ℕ} (h : ∀ g, G g ≤ G' g
     intro g D x h1 h2
     exact algOfSize (h g) (hG.deriv g D x h1 h2)
 
-private theorem langInProof_11 {G G' : ℕ → ℕ} (h : ∀ g, G g ≤ G' g) (hG : PairHeightBounds.NumberFieldPolynomialCondition G) :
+private theorem rootHeightBound_mono {G G' : ℕ → ℕ} (h : ∀ g, G g ≤ G' g) (hG : PairHeightBounds.NumberFieldPolynomialCondition G) :
     PairHeightBounds.NumberFieldPolynomialCondition G' := by
   intro g F τ _ _ _ w x R hR hk hx
   refine (hG g F τ w x R hR hk hx).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast h g) ?_)
@@ -91,12 +91,12 @@ private theorem powBoundInProof_1325 (hF : GrowthSteps.MonotoneConditionConditio
     _ = 2 ^ (4 * (2 * 9)) := by rw [← pow_mul]
     _ ≤ 2 ^ (10 ^ 5 * (a + 1)) := powLeExp a (by omega)
 
-theorem powBoundMonotone : TowerFactorials.LangCondition_20 := by
+theorem powBoundMonotone : TowerFactorials.IterateSizeRulesOfComponents := by
   intro hF phiInProof_4 logMax_19 hR hQ a i hi
   have hle := powBoundInProof_955 a hi
   refine ⟨(monotoneInProof_57 a).iterate i, fun b => (powBoundInProof_1592 a b).trans (hle b),
     arithmeticInProof_362 (fun g => (powBoundInProof_1538 a g).trans (hle g)) phiInProof_4, ?_,
-    langInProof_11 (fun g => (powBoundInProof_1325 hF a g).trans (hle g)) hR,
+    rootHeightBound_mono (fun g => (powBoundInProof_1325 hF a g).trans (hle g)) hR,
     mulLeMulOfNonnegRightAddNonneg (fun g => (powBoundInProof_1325 hF a g).trans (hle g)) hQ⟩
   intro K _ _ n z hz hn
   exact quotBase hle (logMax_19 a K n z hz hn)

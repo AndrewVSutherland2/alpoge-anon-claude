@@ -25,11 +25,11 @@ theorem supportIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
       E.NumberFieldCloseLogHeightSetupData m r q → E.NumberFieldCloseLogHeightSetupData m r q' → (r : ℝ) ≤ E.Z ^ 3 → s ≤ E.A → E.g.β ≤ s →
     ∀ (a : MeasurableBddAboveCarrier L) (k₁ : κ), E.MatrixPosCardBitsData m a q →
       conePairing (E.S.polynomialIdentity (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁))) (E.S.polynomialIdentity (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-               (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb)) -
+               (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb)) -
                conePairing (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-               (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) ≤ (E.Z ^ k)⁻¹ ∧
+               (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb) ≤ (E.Z ^ k)⁻¹ ∧
       -(E.Z ^ k)⁻¹ ≤ conePairing (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-          (s / E.A).toNNReal • E.artinLSeriesLocalResolutionData_2 detEqFromCols X Xb) := by
+          (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb) := by
   intro infinitePlaceInProof k
   obtain ⟨k', cr, hr⟩ := IsGaloisREqTheory.infinitePlaceLocalResolutionData_2 (L := L) infinitePlaceInProof (k + 1)
   obtain ⟨cl, hl⟩ := IsGaloisREqTheory.matrixBound_101 (L := L) infinitePlaceInProof

@@ -93,14 +93,14 @@ def CardConditionCondition_14 : Prop := MatrixLinearIndependentCondition → Res
 def RegularModelCondition : Prop := PrimePadicAlgClCondition_2 → ModelInProof
 def ModelValuationConditionCondition : Prop := PrimePadicAlgClCondition → ModelInProof → OverValuationConditionCondition → ValuationCondition → OrderOfFinInfCondition → CardCondition_21 → FilterCondition_3
 def TaylorExpansionCondition_3 : Prop := CastPosDefCondition → CharZeroTrdegCondition → BinaryPolynomialNatDegreeCondition
-def MordellCondition : Prop := ModelIntermediateFieldCondition → NumberFieldMvPolynomialCondition_9 fun _ _ _ _ _ => True
+def DiagonalPointsOnCurveOfNonDense : Prop := ModelIntermediateFieldCondition → NumberFieldMvPolynomialCondition_9 fun _ _ _ _ _ => True
 def AddSubmonoidProjectiveVarieties_5 : Prop := (NumberFieldMvPolynomialCondition_9 fun _ _ _ _ _ => True) → MordellImpl → BinaryPolynomialNatDegreeCondition → MvPolynomialPolynomialConstBallData
 
 theorem neZeroEval (h0 : PrimePadicAlgClCondition) (h1 : DepTauCardDepData) (h2 : OverSubmoduleCondition) (h3 : SpaceAnalyticAtCondition) (h4 : GermCondition) (h5 : RestrictIsOpenBaseSecData) (h6Impl : OverValuationCondition_4)
     (h7 : OverValuationConditionCondition) (h8Impl : BaseValuationConditionCondition) (h9Impl : CardConditionCondition_14) (h10Impl : CardCondition_21) (h11Impl : PrimePadicAlgClCondition_2) (h12 : RegularModelCondition) (h13 : ModelValuationConditionCondition) : FilterCondition_3 :=
   h13 h0 (h12 h11Impl) h7 (h8Impl (h4 h1 h2 h3) h5 h6Impl h7) (h9Impl (h4 h1 h2 h3) h5 h6Impl h7) h10Impl
 
-theorem mvPolynomialIff_13 (i1Impl : ModelIntermediateFieldCondition) (i2Impl : MordellImpl) (i3Impl : CastPosDefCondition) (i4Impl : CharZeroTrdegCondition) (h1 : TaylorExpansionCondition_3) (h2 : MordellCondition)
+theorem mvPolynomialIff_13 (i1Impl : ModelIntermediateFieldCondition) (i2Impl : MordellImpl) (i3Impl : CastPosDefCondition) (i4Impl : CharZeroTrdegCondition) (h1 : TaylorExpansionCondition_3) (h2 : DiagonalPointsOnCurveOfNonDense)
     (h3 : AddSubmonoidProjectiveVarieties_5) : MvPolynomialPolynomialConstBallData := h3 (h2 i1Impl) i2Impl (h1 i3Impl i4Impl)
 
 end Arithmetic.PadicValuationGraphs

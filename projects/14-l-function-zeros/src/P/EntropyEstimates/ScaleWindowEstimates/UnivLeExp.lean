@@ -182,7 +182,7 @@ theorem univLeExp {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstim
     (hR1 : 1 ≤ qInProof) (matrixInProof_955 : ∀ x α, |(matrixInProof_47 𝓔 N x α : ℝ)| ≤ qInProof)
     (realInProof_62 : (κ : ℝ) * (m + 1) * (1 + Real.log qInProof) ≤ sc.T ^ (1 / 2000 : ℝ))
     (v : SpecAlgebraicClosureCarrier) (hvImpl : v = some (-1) ∨ v = some (-2) ∨ v = none) (i' : ℕ) :
-    ((Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)).card : ℝ) ≤ Real.exp sc.T := by
+    ((Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => truncatedShift v i' (matrixInProof_47 𝓔 N x)).card : ℝ) ≤ Real.exp sc.T := by
   classical
   set R : ℕ := ⌈qInProof⌉₊ with hSubmoduleConditionEqMaxSubmodule
   set B : ℕ := (m + 1) * 4 ^ m * R with hBdefImpl
@@ -192,7 +192,7 @@ theorem univLeExp {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstim
     have h2 : qInProof ≤ (R : ℝ) := Nat.le_ceil _
     have : ((|matrixInProof_47 𝓔 N x α| : ℤ) : ℝ) ≤ ((R : ℤ) : ℝ) := by push_cast; linarith
     exact_mod_cast this
-  have hNormLeX : ∀ x p, |artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x) p| ≤ (B : ℤ) := by
+  have hNormLeX : ∀ x p, |truncatedShift v i' (matrixInProof_47 𝓔 N x) p| ≤ (B : ℤ) := by
     intro x p
     have hR0Impl : (0 : ℤ) ≤ R := by positivity
     have hB1 : (R : ℤ) ≤ B := by
@@ -202,18 +202,18 @@ theorem univLeExp {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstim
       push_cast [hBdefImpl]
       nlinarith
     rcases hvImpl with rfl | rfl | rfl
-    · simp only [artinLSeriesFilter_3, revAevalIdentity]
+    · simp only [truncatedShift, revAevalIdentity]
       have := aevalIdentityLePow_2 (m := m) (-1) (by norm_num) (fun l => matrixInProof_47 𝓔 N x (p.1, l)) R
         (fun j => hZImpl x _) p.2
       push_cast [hBdefImpl]; exact this
-    · simp only [artinLSeriesFilter_3, revAevalIdentity]
+    · simp only [truncatedShift, revAevalIdentity]
       have := aevalIdentityLePow_2 (m := m) (-2) (by norm_num) (fun l => matrixInProof_47 𝓔 N x (p.1, l)) R
         (fun j => hZImpl x _) p.2
       push_cast [hBdefImpl]; exact this
-    · simp only [artinLSeriesFilter_3, revAevalIdentity, Function.comp]
+    · simp only [truncatedShift, revAevalIdentity, Function.comp]
       exact (hZImpl x _).trans hB1
   set TrdegOverCondition := Fin κ × {l : Fin (m + 1) // (l : ℕ) ≤ i'}
-  have hsub : (Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)) ⊆
+  have hsub : (Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => truncatedShift v i' (matrixInProof_47 𝓔 N x)) ⊆
       Fintype.piFinset fun _ : TrdegOverCondition => Finset.Icc (-(B : ℤ)) B := by
     intro f hf
     obtain ⟨x, -, rfl⟩ := Finset.mem_image.1 hf
@@ -223,7 +223,7 @@ theorem univLeExp {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstim
   have hCardEqBy_18 : Fintype.card TrdegOverCondition ≤ κ * (m + 1) := by
     simp only [TrdegOverCondition, Fintype.card_prod, Fintype.card_fin]
     exact Nat.mul_le_mul_left _ ((Fintype.card_subtype_le _).trans (by simp))
-  have hcard : (Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)).card ≤
+  have hcard : (Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => truncatedShift v i' (matrixInProof_47 𝓔 N x)).card ≤
       (2 * B + 1) ^ Fintype.card TrdegOverCondition := by
     refine (Finset.card_le_card hsub).trans (le_of_eq ?_)
     rw [Fintype.card_piFinset, Finset.prod_const, Finset.card_univ, Int.card_Icc]
@@ -267,7 +267,7 @@ theorem univLeExp {sc : UltrafilterTendstoAtTopRepData} (hT : ResidueFamilyEstim
   have hn : (Fintype.card TrdegOverCondition : ℝ) ≤ κ * (m + 1) := by exact_mod_cast hCardEqBy_18
   have hexpImpl : ((2 * B + 1 : ℕ) : ℝ) ^ Fintype.card TrdegOverCondition = Real.exp (Fintype.card TrdegOverCondition * Real.log (2 * B + 1)) := by
     rw [← Real.log_pow, Real.exp_log (by positivity)]; push_cast; ring
-  calc ((Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)).card : ℝ)
+  calc ((Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => truncatedShift v i' (matrixInProof_47 𝓔 N x)).card : ℝ)
       ≤ ((2 * B + 1 : ℕ) : ℝ) ^ Fintype.card TrdegOverCondition := by exact_mod_cast hcard
     _ = Real.exp (Fintype.card TrdegOverCondition * Real.log (2 * B + 1)) := hexpImpl
     _ ≤ Real.exp T := by

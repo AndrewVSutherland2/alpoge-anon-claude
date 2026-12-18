@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.ExistsNeZeroLog3
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
 public import P.ResidueBoxFamilies.RationalPointProperty.LogBound
 
@@ -291,7 +291,7 @@ theorem existsNeZeroMatrix_8 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
   refine ⟨?_, ?_⟩
   ·
     unfold famMatrix
-    refine hXValueNonneg (smulInProof ((5 * m : ℝ≥0)⁻¹) (pushInProof_5 (comapSubmodule_4 (FamilyOperations.uniqueApplySymmApply _)
+    refine hXValueNonneg (smulInProof ((5 * m : ℝ≥0)⁻¹) (pushInProof_5 (distLeAdd_comap (FamilyOperations.uniqueApplySymmApply _)
       (hXDist (5 * m : ℝ≥0) Prod.fst hCardEqFinrank hMod)))) ?_ ?_
     · simpa only [NNReal.coe_inv, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat] using hmodImpl.1
     · simpa only [NNReal.coe_inv, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat] using hmodImpl.2

@@ -1,5 +1,5 @@
 import P.MumfordTateHeights.SymplecticBlockEmbeddings.SubmoduleCompletionSubmodule
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries2
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisStepExponentVariants
 
 set_option autoImplicit false
 namespace PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory

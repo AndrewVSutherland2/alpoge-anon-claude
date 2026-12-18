@@ -1,6 +1,6 @@
 import P.ArtinLFunctions.GaloisRepresentations.ArtinConjecture
 import P.ArtinLFunctions.BrauerInduction.HaveISubgroup2
-import P.ArtinLFunctions.ArtinHolomorphy.Deduction
+import P.ArtinLFunctions.ArtinHolomorphy.TransferCharacter
 
 namespace ArtinLSeries.Classical
 

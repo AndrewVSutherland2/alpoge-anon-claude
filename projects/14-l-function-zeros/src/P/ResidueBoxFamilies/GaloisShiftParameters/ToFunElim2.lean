@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.GaloisShiftParameters.ArtinLSeries2
+public import P.ResidueBoxFamilies.GaloisShiftParameters.ModulusExponentRaising
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ScIndepConditionCondition2
 public import P.ResidueBoxFamilies.GaloisShiftParameters.ScIndepConditionCondition
 public import P.ResidueBoxFamilies.GaloisShiftParameters.MatrixNeZeroCondition2
@@ -25,9 +25,9 @@ def ScIndepConditionCondition : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ ≤
       (q : ℝ) * sc.T ^ 10 ≤ 2 ^ EsImpl → (2 : ℝ) ^ EsImpl ≤ 2 * q * sc.T ^ 10 →
       0 ≤ E → E ≤ x ^ 6 → 0 ≤ ρ → ρ ≤ x ^ a₄ → 0 ≤ o → o ≤ sc.T ^ (-(1 / 2 : ℝ)) → 0 ≤ ε →
       ε ≤ x ^ (-(A + 1)) →
-      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (artinLSeries_16 e₀ EsImpl) E + h ≤ D →
+      matrixMatrix_3 (h * Real.exp (-(k₀ * η))) η r (fun α : Fin N × Fin M' => g α.1) (initThenConst e₀ EsImpl) E + h ≤ D →
       x ^ (3 * a₄ + 10) ≤ R →
-      MvPolynomialMatrixCarrier_2 w sc' (h * Real.exp (-(k₀ * η))) η r (Λ := Fin N × Fin M') (fun α => g α.1) (artinLSeries_16 e₀ EsImpl) E ρ o ε →
+      MvPolynomialMatrixCarrier_2 w sc' (h * Real.exp (-(k₀ * η))) η r (Λ := Fin N × Fin M') (fun α => g α.1) (initThenConst e₀ EsImpl) E ρ o ε →
         (Real.log q ≤ sc'.T ^ (1 / 1000 : ℝ)) ∧
       (∀ α : Fin N × Fin n × Fin M', MeasurableCondition n ((MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1).of_applyInProof h η)) ∧
       (∀ α : Fin N × Fin n × Fin M', ∃ Q : ℕ, ∃ _ : NeZero Q, (q : ℝ) * sc'.T ^ 10 ≤ Q ∧

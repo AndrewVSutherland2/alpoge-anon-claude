@@ -1,7 +1,7 @@
 module
 public import P.ResidueBoxFamilies.ParameterRegimes.IntermediateFieldMvPolynomial
 public import P.ResidueBoxFamilies.OrderReduction.NeZeroMatrixCondition
-public import P.ResidueBoxFamilies.OrderReduction.RBound
+public import P.ResidueBoxFamilies.OrderReduction.CastModulus
 
 @[expose] public section
 
@@ -32,7 +32,7 @@ theorem ltSuccIffIsLt_2 {η : ℝ} (hη : 0 < η) {m : ℕ} {Λ : Type} {f : Λ 
     (hIcoInclusion : AddMonoidAlgebraCondition η f) (hf : ∀ ℓ k, f ℓ k ≤ m) (α : Λ × Fin (m + 1)) :
     (matrixInProof_119 A (matrixInProof_106 m f) α).SubringLamCondition m 0 (logInProof_3 η) := by
   have hs : (α.2 : ℕ) ≤ m := Nat.lt_succ_iff.mp α.2.isLt
-  unfold MatrixInProof.SubringLamCondition matrixInProof_119 matrixInProof_106 artinLSeries_10 MatrixInProof.matrixInProof_42
+  unfold MatrixInProof.SubringLamCondition matrixInProof_119 matrixInProof_106 shiftedProfile MatrixInProof.matrixInProof_42
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro k j j' hjj
     dsimp only
@@ -69,6 +69,6 @@ theorem aevalCondition_4 {m : ℕ} {Λ : Type} {f : Λ → ℤ → ℕ} (hf : �
   intro j k
   have hfkImpl := hf α.1 k
   have hn : ¬ j < f α.1 k + (α.2 : ℕ) - m := by omega
-  simp [matrixInProof_119, matrixInProof_106, artinLSeries_10, MatrixInProof.matrixInProof_42, hn]
+  simp [matrixInProof_119, matrixInProof_106, shiftedProfile, MatrixInProof.matrixInProof_42, hn]
 
 end ArtinLSeries.FilterExpCondition.LtCeilCoeNonnegTheory

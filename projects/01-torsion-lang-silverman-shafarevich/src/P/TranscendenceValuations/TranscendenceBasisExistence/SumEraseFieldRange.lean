@@ -266,7 +266,7 @@ theorem size (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (rel : Unifo
     ext ((i | i) | i)
     exacts [rfl, e' _ _, rfl]
   have : IsScalarTower k (⨆ i, ((j i).comp (IsScalarTower.toAlgHom F W L)).fieldRange :) M := .of_algebraMap_eq fun _ => rfl
-  have h := differentiableAtEqToP vEqZero mvPolynomialLam f₂ (relativeInequalityAt_16 ε (up f₁ f₃ (H _ j' P' D₁ f₁) comapInProof (supportEqUpdate _ _)))
+  have h := differentiableAtEqToP vEqZero mvPolynomialLam f₂ (boundedByJacobianPow_of_comp_equiv ε (up f₁ f₃ (H _ j' P' D₁ f₁) comapInProof (supportEqUpdate _ _)))
   rw [detEqFromCols rel f₀ submoduleZMod mvPolynomialLam, finrankEqSubmodule subringInProof_8 j submoduleZMod, valuationLeOne_11 f₀.dual, map_one, one_mul, Algebra.smul_def, map_mul, colIdentityEqAlgebraMap j _ j' (x := fun i => algebraMap W L (ψ i)) fun _ _ => e' _ _] at h
   rw [colIdentityIdentity, Algebra.smul_def, mul_left_comm, pow_mul _ _ m]
   simp only [map_pow, Finset.prod_pow]

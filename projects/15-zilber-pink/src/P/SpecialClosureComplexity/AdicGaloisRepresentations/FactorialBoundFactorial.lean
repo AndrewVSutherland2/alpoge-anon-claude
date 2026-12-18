@@ -173,7 +173,7 @@ theorem addLeM_2 (valuationBound : NormedFieldCharZeroCondition) (log : EncArrCo
 end
 variable {S : EvenAevalIdentityValuationData}
 theorem factorialBoundFactorial_2 (dimInProof_2 : F.LieValuationPrimesCondition) (valuationBound : NormedFieldCharZeroCondition) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (log : EncArrCondition) (fullCondition_66 : CenLieCondition) (submoduleBound_3 : MatrixPrimeCondition) (powMemIdeal : MatrixIsIntegralCondition) (commuteRefl : ValuationConditionLieCondition) (idealMvPolynomial : ValuationPrimesAevalIdentity_2)
-    (extInProof_123 : Ext S → SubmoduleSubalgebraCondition_5 S) : ExtArtinLSeriesCondition_2 S := fun x rk D U₀ s => by
+    (extInProof_123 : Ext S → SubmoduleSubalgebraCondition_5 S) : FrobeniusIntegralityStep S := fun x rk D U₀ s => by
   obtain ⟨r₀, _, r2, factorialBound⟩ := x.prodEqZero.1 D U₀ s
   obtain ⟨c, c', ζ, c0, az, prodEqZero⟩ := x.prodEqZero.2.1 D (topInProof_11 s) r₀ r2
   obtain ⟨c₁, valuationLtOne⟩ := x.ar.2.2.2.1 D

@@ -128,7 +128,7 @@ private theorem expBound_160 : Real.exp (1 / 5) ≤ 5 / 4 := by
   have : (5 / 4 : ℝ) ^ 5 ≤ Real.exp (1 / 5) ^ 5 := pow_le_pow_left₀ (by norm_num) hlt.le 5
   linarith
 
-theorem artinLSeries_37 {C c c₀ : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} (hE : padicAlgCl c sc g) {ε Θ : ℝ} {r κ m N : ℕ} {ϖ : ℝ≥0}
+theorem windowConditions_of_prime {C c c₀ : ℕ} {sc : UltrafilterTendstoAtTopRepData} {g : TendstoFinsetSumCondition} (hE : padicAlgCl c sc g) {ε Θ : ℝ} {r κ m N : ℕ} {ϖ : ℝ≥0}
     {i₀ kl hMap : ℕ} (hS : PairFilterLogUpdateCommData C c sc g ε Θ r κ m N ϖ i₀ kl hMap) (hC : 10 ≤ C) (hc : c₀ + 2 ≤ c) {q₀ : ℕ}
     (hq₀ : q₀.Prime) (hLe_120 : 4 / ε ≤ q₀) (realInProof_141 : (q₀ : ℝ) ≤ 10 / ε) (α : matrixInProof_2 κ m) :
     ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero c₀ sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N := by

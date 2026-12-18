@@ -15,15 +15,15 @@ def SubmoduleZModCondition_23 : Prop := PrimeSubfieldCondition_2 → ModFibreTra
   PrimeNeZeroCondition_5 fun {p} _ _ {_} {n} ζ ξ κ => SubmoduleZModCondition_4 ξ → BaseSubmoduleZModBotData ζ ξ κ → SubmoduleZModCondition_8 ζ ξ κ →
     ∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (α γ : A) (j : Fin n)
       (F : Finset (ResidueGeometry.PrimeFieldClosure p)), α ≠ γ → IsUniformLocal (fun ω α => Z α ω) →
-      ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c
+      ∃ c, IsTransvectionFamily ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c
 
 def SubmoduleZModCondition_24 : Prop := PrimeSubfieldCondition_2 →
   PrimeNeZeroCondition_5 fun {p} _ _ {_} {n} ζ ξ κ => SubmoduleZModCondition_4 ξ → BaseSubmoduleZModBotData ζ ξ κ →
     (∀ {A : Type} [Fintype A] [DecidableEq A] (Z : A → MixedSampleSpace → ZMod (p ^ n)) (α γ : A) (j : Fin n)
       (F : Finset (ResidueGeometry.PrimeFieldClosure p)), α ≠ γ → IsUniformLocal (fun ω α => Z α ω) →
-      ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c) →
+      ∃ c, IsTransvectionFamily ξ κ Z (1 : Matrix A A (WittVectorSubfieldCarrier p)) α γ (arithmeticAllDegreesForm_8 α γ j) F c) →
     ∀ {A σ : Type} [Fintype A] [DecidableEq A] [Fintype σ] [DecidableEq σ] (Z : A → MixedSampleSpace → ZMod (p ^ n))
       (w : Matrix σ A (WittVectorSubfieldCarrier p)) (α γ : σ) (j : Fin n) (F : Finset (ResidueGeometry.PrimeFieldClosure p)), α ≠ γ →
-      IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → ∃ c, IsUnitRelativeInequalityAtCondition ξ κ Z w α γ (arithmeticAllDegreesForm_8 α γ j) F c
+      IsUniformLocal (fun ω α => Z α ω) → OrthonormalCondition w → ∃ c, IsTransvectionFamily ξ κ Z w α γ (arithmeticAllDegreesForm_8 α γ j) F c
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData.InnerProductAndFibreBounds

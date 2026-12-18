@@ -99,6 +99,6 @@ theorem matrixConditionEqLab (hq : O.Lift (hiEndNNReal η l) (windowTent η l) q
   obtain ⟨q', hq', e⟩ := O.liftEqLab h hG hS hA hx
   refine ⟨by simpa using (hx.spanUnivGeMatrixCondition h hG hE (onePointZMod_5 p) (LevelLift.cardIdentity_4 h).ge
     (LevelLift.zModNotMem h)).2 0, ?_⟩
-  rw [e E₁ E₂ hE, lab, lab, hq'.isomorphicImpl h hG hq (ae_eq_refl _) (zModInfty hE _).1.computableGt]
+  rw [e E₁ E₂ hE, lab, lab, hq'.apply_eq_of_ae_eq h hG hq (ae_eq_refl _) (zModInfty hE _).1.computableGt]
 
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.PrimeCharPCondition_3

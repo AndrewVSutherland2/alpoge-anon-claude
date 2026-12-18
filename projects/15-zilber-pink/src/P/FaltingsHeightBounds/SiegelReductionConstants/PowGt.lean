@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.SiegelReductionConstants.MaxCondition
+public import P.FaltingsHeightBounds.SiegelReductionConstants.ExistsFrameDetNeZeroOfDvd
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeightsCondition2
 
@@ -187,7 +187,7 @@ private lemma summableInProof_4 {g : ℕ} {r r₀ : ℝ} (hr0 : 0 ≤ r) (hr1 : 
   nlinarith
 
 public theorem powGt_44 :
-    ThetaEmbeddingBounds.MatrixSiegelCondition_129 fun g c => ((g : ℝ) + 3 * ((g : ℝ) + 1)) / c ^ 2 := by
+    ThetaEmbeddingBounds.ReducedGaussianTailLt fun g c => ((g : ℝ) + 3 * ((g : ℝ) + 1)) / c ^ 2 := by
   intro g c hc
   have hgeom := expStrictBound_18 g
   have hnGe : 0 < 3 * ((g : ℝ) + 1) := by positivity

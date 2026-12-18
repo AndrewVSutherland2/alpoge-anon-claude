@@ -5,7 +5,7 @@ noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial NumberField
 open Arithmetic.modularFormCard (varLocalHeight)
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport mvPolynomialSupport_3 varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 aevalIff_5 inrInProof mvPolynomialSupport mvPolynomialSupport_3 varWeight traceEqMul mvPolynomialSupport_2 subgroupInProof_14 inlSubgroup inrAevalIff_2 inrAevalIff logMvPolynomial)
 
 private theorem logNonneg_5 {F : Type} [Field F] [NumberField F] {x : 𝓞 F} {t J : ℝ} (hJImpl : 0 < J)
     (h : varLocalHeight x ≤ t * J) : 0 ≤ t := by
@@ -42,9 +42,9 @@ theorem leTransHz (hN : NumberFieldPrimeCondition_22) (hH : NumberFieldMaxCondit
     · exact hHzIdentity_2 j 3 (Or.inr rfl)
 
 theorem arithmeticAllDegreesForm_28 (hS : NumberFieldMvPolynomialCondition_73) (hV : NumberFieldMvPolynomialCondition_50) : NumberFieldCardCondition_6 := by
-  intro F _ _ ι κ _ _ n s k _ _ hn hnk _ AevalIdentitySubmoduleSystem Q' J z ρ u τ q c hJImpl hQ hτ hρ hq
+  intro F _ _ ι κ _ _ n s k _ _ hn hnk _ argumentInProof_169 Q' J z ρ u τ q c hJImpl hQ hτ hρ hq
   obtain ⟨hvan, hplImpl⟩ := hV F ι κ n s k J z ρ u τ q c hq fun i => (hρ i).2
-  exact ⟨fun i => ⟨hS F ι κ n s k hn hnk AevalIdentitySubmoduleSystem Q' J ρ u τ hJImpl hQ hτ (fun i => (hρ i).1) i, hvan i⟩, hplImpl⟩
+  exact ⟨fun i => ⟨hS F ι κ n s k hn hnk argumentInProof_169 Q' J ρ u τ hJImpl hQ hτ (fun i => (hρ i).1) i, hvan i⟩, hplImpl⟩
 
 theorem supportSupFinCases (hM : MvPolynomialCondition_24) (hW : NumberFieldMvPolynomialCondition_70) : NumberFieldMvPolynomialCondition_33 := by
   intro F _ _ ι κ _ _ n s k τ ρ u R _ σ hτ hρ

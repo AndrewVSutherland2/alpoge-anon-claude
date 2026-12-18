@@ -131,8 +131,8 @@ theorem valuationBound_44 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCan
     rw [ofRealIdentity_8, prodMemF, prodMemF, mul_diagonal, diagonal_mul]
     exact MixedShimuraBounds.E.pNeNatDegree_3 this.1 this.2
   · obtain ⟨β, depInProof_7, δ, mδ, r1, r2⟩ := G.2.1 γ m
-    obtain ⟨κ, 𝒯, RelativeInequalityAtElimCondition⟩ := go g M lv
-    have submoduleInProof_8 := a.b.extInProof_2 g r M κ 𝒯 RelativeInequalityAtElimCondition
+    obtain ⟨κ, 𝒯, argumentInProof_184⟩ := go g M lv
+    have submoduleInProof_8 := a.b.extInProof_2 g r M κ 𝒯 argumentInProof_184
     have countableMvPolynomial : (c : ℤ) ∣ M := Int.natCast_dvd_natCast.2 ((Nat.dvd_factorial c0 ((hc.trans (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by omega) _)).trans l)).trans natDegreeBound)
     have c2 : (c : ℤ) ∣ (2 * M : ℕ) := countableMvPolynomial.trans (Int.natCast_dvd_natCast.2 (dvd_mul_left M 2))
     obtain ⟨ε, u, o, w⟩ : ∃ ε : ℤ, (ε : ℚ) * ε = 1 ∧ (Fin r → ε = 1) ∧ ∀ i j, (c : ℤ) ∣ (OptimalSubvarieties.coeffMembership β.1 - ε • (1 : matrixSymplecticGroup g ℤ)) i j := by

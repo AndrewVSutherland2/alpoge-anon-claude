@@ -226,7 +226,7 @@ theorem logIdealIff (p : valuationSubringInProof L) {σ : L ≃ₐ[ℚ] L}
     have hP2 := hPp.two_le
     nlinarith
 
-theorem subEqSubmoduleSystem_2 (h : SubmoduleMaskElimMaskData L) {algebraMapInProof : ℝ} {m0 : ℕ} (hS : h.IdealSpanCondition_8 algebraMapInProof m0) (hm0 : 0 < m0)
+theorem exists_house_le_span_pow_eq (h : SubmoduleMaskElimMaskData L) {algebraMapInProof : ℝ} {m0 : ℕ} (hS : h.IdealSpanCondition_8 algebraMapInProof m0) (hm0 : 0 < m0)
     (hc : (m0 : ℝ) ≤ algebraMapInProof) (p : valuationSubringInProof L) (hP : algebraMapInProof < (p.1.P : ℕ)) :
     ∃ π : 𝓞 L, π ∈ p.1.isPrimeIffEval ∧ NumberField.house (π : L) ≤ algebraMapInProof * (p.1.P : ℕ) ∧
       ∀ e : ℕ, 1 ≤ e → Ideal.span {π, ((p.1.P : ℕ) : 𝓞 L) ^ e} = p.1.isPrimeIffEval := by

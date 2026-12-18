@@ -9,9 +9,9 @@ noncomputable section
 namespace ExplicitBounds.SubspaceTheorem
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
-abbrev ArithmeticRothCarrier_5 (K : Type) [Field K] (m N : ℕ) : Type := idealMvPowerSeries K fun _ : Fin (N + 1) => m + 1
+abbrev WittCoordRing (K : Type) [Field K] (m N : ℕ) : Type := idealMvPowerSeries K fun _ : Fin (N + 1) => m + 1
 
-abbrev ArithmeticRothCarrier_4 (K : Type) [Field K] (m N : ℕ) : Type := idealMvPowerSeries (ArithmeticRothCarrier_5 K m N) fun _ : Fin N => m + 1
+abbrev IteratedWittCoordRing (K : Type) [Field K] (m N : ℕ) : Type := idealMvPowerSeries (WittCoordRing K m N) fun _ : Fin N => m + 1
 
 def mvPolynomialIcc (m N : ℕ) : elimInr fun _ : Fin (N + 1) => m + 1 := ⟨(0, 0), Nat.succ_pos m⟩
 
@@ -97,8 +97,8 @@ theorem powPosOut_2 : PrimeCharPCondition_110 := by
   have hp : (0 : ℝ) < (p : ℝ) ^ m := pow_pos (by exact_mod_cast (Fact.out : p.Prime).pos) m
   set R := (m + 1) * r₁ with hR
   set k := ⌈σ * (p : ℝ) ^ m⌉₊
-  set t : ArithmeticRothCarrier_5 K m N := X (mvPolynomialIcc m N) with ht
-  set Q : ArithmeticRothCarrier_5 K m N := ev K _ (aevalIdentitySucc p K m N e) (ev K _ (wittVectorAevalIdentity p K m N subringMvPolynomial_2) P) with hQEqAdd
+  set t : WittCoordRing K m N := X (mvPolynomialIcc m N) with ht
+  set Q : WittCoordRing K m N := ev K _ (aevalIdentitySucc p K m N e) (ev K _ (wittVectorAevalIdentity p K m N subringMvPolynomial_2) P) with hQEqAdd
   have hQa : Q ∈ Ideal.span ((fun s => monomial s (1 : K)) '' {Finsupp.single (mvPolynomialIcc m N) k}) := by
     rw [mem_ideal_span_monomial_image]
     rw [submoduleInProof_130, mem_restrictSupport_iff] at hQ
@@ -106,29 +106,29 @@ theorem powPosOut_2 : PrimeCharPCondition_110 := by
     refine ⟨_, rfl, Finsupp.single_le_iff.2 (Nat.ceil_le.2 ?_)⟩
     have h := hQ (Finset.mem_coe.2 ha)
     exact (le_div_iff₀ hp).1 h
-  set ι₀ : ArithmeticRothCarrier_5 K m N →ₐ[K] ArithmeticRothCarrier_4 K m N := IsScalarTower.toAlgHom K _ _
+  set ι₀ : WittCoordRing K m N →ₐ[K] IteratedWittCoordRing K m N := IsScalarTower.toAlgHom K _ _
   have hTruncate : ∀ b, ι₀ b = C b := fun b => rfl
-  set subInProof_14 : WittVector p (ArithmeticRothCarrier_4 K m N) :=
-    WittVector.map (ι₀ : ArithmeticRothCarrier_5 K m N →+* ArithmeticRothCarrier_4 K m N) (aevalIdentity p (fun _ : Fin (N + 1) => m + 1) K
+  set subInProof_14 : WittVector p (IteratedWittCoordRing K m N) :=
+    WittVector.map (ι₀ : WittCoordRing K m N →+* IteratedWittCoordRing K m N) (aevalIdentity p (fun _ : Fin (N + 1) => m + 1) K
         0) with algebraMapRatFunc_6
-  set normBoundInProof : Fin N → WittVector p (ArithmeticRothCarrier_4 K m N) := fun j =>
-    WittVector.map (ι₀ : ArithmeticRothCarrier_5 K m N →+* ArithmeticRothCarrier_4 K m N) (aevalIdentity p (fun _ : Fin (N + 1) => m + 1) K
+  set normBoundInProof : Fin N → WittVector p (IteratedWittCoordRing K m N) := fun j =>
+    WittVector.map (ι₀ : WittCoordRing K m N →+* IteratedWittCoordRing K m N) (aevalIdentity p (fun _ : Fin (N + 1) => m + 1) K
         j.succ)
-  set τ : WittVector p (ArithmeticRothCarrier_4 K m N) := WittVector.teichmuller p (ι₀ t) with hτ
-  set subgroupEquiv_3 : Matrix (Fin N) (Fin N) (WittVector p (ArithmeticRothCarrier_4 K m N)) :=
-    subringMvPolynomial_2.map (WittVector.map (algebraMap K (ArithmeticRothCarrier_4 K m N)))
-  set ε : Pt p (Fin N) (ArithmeticRothCarrier_4 K m N) := aevalIdentity p (fun _ : Fin N => m + 1) (ArithmeticRothCarrier_5 K m N)
-  set ε' : Fin N → WittVector p (ArithmeticRothCarrier_4 K m N) := Matrix.mulVec subgroupEquiv_3⁻¹ ε with hε'
-  set Y : Fin N → WittVector p (ArithmeticRothCarrier_4 K m N) := fun j =>
+  set τ : WittVector p (IteratedWittCoordRing K m N) := WittVector.teichmuller p (ι₀ t) with hτ
+  set subgroupEquiv_3 : Matrix (Fin N) (Fin N) (WittVector p (IteratedWittCoordRing K m N)) :=
+    subringMvPolynomial_2.map (WittVector.map (algebraMap K (IteratedWittCoordRing K m N)))
+  set ε : Pt p (Fin N) (IteratedWittCoordRing K m N) := aevalIdentity p (fun _ : Fin N => m + 1) (WittCoordRing K m N)
+  set ε' : Fin N → WittVector p (IteratedWittCoordRing K m N) := Matrix.mulVec subgroupEquiv_3⁻¹ ε with hε'
+  set Y : Fin N → WittVector p (IteratedWittCoordRing K m N) := fun j =>
     normBoundInProof j + τ ^ ((m + 1) * (r₁ - e j)) * wittVector_17 p (m + 1) subInProof_14 ^ e j * ε' j with hY
-  set W : Pt p (Fin (N + 1)) (ArithmeticRothCarrier_4 K m N) := Fin.cons subInProof_14 Y
-  set η : Pt p (Fin N) (ArithmeticRothCarrier_4 K m N) := fun l =>
-    WittVector.teichmuller p (C (t ^ R) : ArithmeticRothCarrier_4 K m N) * aevalIdentity p (fun _ : Fin N => m + 1) (ArithmeticRothCarrier_5 K
+  set W : Pt p (Fin (N + 1)) (IteratedWittCoordRing K m N) := Fin.cons subInProof_14 Y
+  set η : Pt p (Fin N) (IteratedWittCoordRing K m N) := fun l =>
+    WittVector.teichmuller p (C (t ^ R) : IteratedWittCoordRing K m N) * aevalIdentity p (fun _ : Fin N => m + 1) (WittCoordRing K
         m N) l with hη
-  set hEMembership_4 : Pt p (Fin N) (ArithmeticRothCarrier_4 K m N) :=
-    Pt.map (ev K (fun _ : Fin N => m + 1) (Pt.map (ι₀ : ArithmeticRothCarrier_5 K m N →+* ArithmeticRothCarrier_4 K m N) (aevalIdentitySucc p K
+  set hEMembership_4 : Pt p (Fin N) (IteratedWittCoordRing K m N) :=
+    Pt.map (ev K (fun _ : Fin N => m + 1) (Pt.map (ι₀ : WittCoordRing K m N →+* IteratedWittCoordRing K m N) (aevalIdentitySucc p K
         m N e)) :
-      (idealMvPowerSeries K fun _ : Fin N => m + 1) →+* ArithmeticRothCarrier_4 K m N) (wittVectorAevalIdentity p K m N subringMvPolynomial_2) with hEIdentity_2
+      (idealMvPowerSeries K fun _ : Fin N => m + 1) →+* IteratedWittCoordRing K m N) (wittVectorAevalIdentity p K m N subringMvPolynomial_2) with hEIdentity_2
   have hCoeffIdentity_33 : subInProof_14.coeff 0 = ι₀ t := by
     rw [algebraMapRatFunc_6, WittVector.map_coeff, ht]
     exact congrArg _ (DepWittVectorTheory.aevalIdentityEqZero (p := p) (K := K) (mvPolynomialIcc m N))
@@ -139,7 +139,7 @@ theorem powPosOut_2 : PrimeCharPCondition_110 := by
     intro j hj
     rw [wittVectorTeichmuller_3 p _ (m + 1) subInProof_14 j hj, hCoeffIdentity_33, hτ]
   have hunit : IsUnit subgroupEquiv_3.det := by
-    have h : subgroupEquiv_3.det = WittVector.map (algebraMap K (ArithmeticRothCarrier_4 K m N)) subringMvPolynomial_2.det := (RingHom.map_det _
+    have h : subgroupEquiv_3.det = WittVector.map (algebraMap K (IteratedWittCoordRing K m N)) subringMvPolynomial_2.det := (RingHom.map_det _
         subringMvPolynomial_2).symm
     rw [h]
     exact (WittVector.isUnit_of_coeff_zero_ne_zero _ hdetImpl).map _
@@ -162,14 +162,14 @@ theorem powPosOut_2 : PrimeCharPCondition_110 := by
     simp only [hY, mul_add, map_add, map_mul, map_pow]
     rw [hWittVectorIdentity_8]
     ring
-  have hWittVectorIdentity_8 : WittVector.teichmuller p (C (t ^ R) : ArithmeticRothCarrier_4 K m N) = τ ^ R := by
-    have h : (C (t ^ R) : ArithmeticRothCarrier_4 K m N) = ι₀ t ^ R := by rw [hTruncate, map_pow]
+  have hWittVectorIdentity_8 : WittVector.teichmuller p (C (t ^ R) : IteratedWittCoordRing K m N) = τ ^ R := by
+    have h : (C (t ^ R) : IteratedWittCoordRing K m N) = ι₀ t ^ R := by rw [hTruncate, map_pow]
     rw [h, map_pow]
   have hptImpl : ∀ i, WittVector.truncate (m + 1)
       (Pt.map (ev K (fun _ : Fin N => m + 1)
-        (Pt.map (ev K (fun _ : Fin (N + 1) => m + 1) W : ArithmeticRothCarrier_5 K m N →+* ArithmeticRothCarrier_4 K m N) (aevalIdentitySucc p
+        (Pt.map (ev K (fun _ : Fin (N + 1) => m + 1) W : WittCoordRing K m N →+* IteratedWittCoordRing K m N) (aevalIdentitySucc p
             K m N e)) :
-          (idealMvPowerSeries K fun _ : Fin N => m + 1) →+* ArithmeticRothCarrier_4 K m N) (wittVectorAevalIdentity p K m N subringMvPolynomial_2) i) =
+          (idealMvPowerSeries K fun _ : Fin N => m + 1) →+* IteratedWittCoordRing K m N) (wittVectorAevalIdentity p K m N subringMvPolynomial_2) i) =
       WittVector.truncate (m + 1) ((hEMembership_4 + η) i) := by
     intro i
     have hz : WittVector.truncate (m + 1) (hEMembership_4 i) =
@@ -207,12 +207,12 @@ theorem powPosOut_2 : PrimeCharPCondition_110 := by
     rw [← X_pow_eq_monomial, map_pow, map_pow, depEqCoeff]
     congr 1
   have hMvPolynomialIdentity_27 : ev K (fun _ : Fin N => m + 1) (hEMembership_4 + η) P ∈
-      Ideal.map (C : ArithmeticRothCarrier_5 K m N →+* ArithmeticRothCarrier_4 K m N)
+      Ideal.map (C : WittCoordRing K m N →+* IteratedWittCoordRing K m N)
         (Ideal.span ((fun s => monomial s (1 : K)) '' {Finsupp.single (mvPolynomialIcc m N) k})) := by
     have hWLePow : ev K (fun _ : Fin (N + 1) => m + 1) W Q ∈
-        Ideal.map (C : ArithmeticRothCarrier_5 K m N →+* ArithmeticRothCarrier_4 K m N)
+        Ideal.map (C : WittCoordRing K m N →+* IteratedWittCoordRing K m N)
           (Ideal.span ((fun s => monomial s (1 : K)) '' {Finsupp.single (mvPolynomialIcc m N) k})) := by
-      have hQs : Q ∈ Ideal.span {(monomial (Finsupp.single (mvPolynomialIcc m N) k) 1 : ArithmeticRothCarrier_5 K m N)} := by
+      have hQs : Q ∈ Ideal.span {(monomial (Finsupp.single (mvPolynomialIcc m N) k) 1 : WittCoordRing K m N)} := by
         rw [← Set.image_singleton (f := fun s => monomial s (1 : K))]
         exact hQa
       obtain ⟨f, hf⟩ := Ideal.mem_span_singleton'.1 hQs

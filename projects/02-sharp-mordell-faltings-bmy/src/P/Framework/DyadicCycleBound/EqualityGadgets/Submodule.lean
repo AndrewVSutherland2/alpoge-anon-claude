@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] Val.aevalEqZero_2
-variable {𝓦 : ZeroRelativeInequalityAtSubmodule} {Λ : Type} {z : ℕ} [hz : Fact (2 ≤ z)]
+variable {𝓦 : TensorClass} {Λ : Type} {z : ℕ} [hz : Fact (2 ≤ z)]
 
 lemma elimRowBound (row s) : elimRow row s ≤ 8 := by rcases s with (_ | _) | _ <;> cases row <;> simp [elimRow]
 
@@ -164,14 +164,14 @@ lemma submoduleIdentity_111 (h : ∀ s x, ψ s x = ∑ θ, ∏ side, A row s sid
 lemma mulIdentityRow (hA : ∀ s side, 𝓦.Mem _ (A row s side))
     (h : ∀ s x, ψ s x = ∑ θ, ∏ side, A row s side (Sum.elim (fun p => x (condSide row side p.1) p.2) θ))
     (hc : 8 * c ≤ z) (cl : Fin 4 → ℕ → Λ) (st : Fin z → Bool ⊕ Bool) (ok : Prop) :
-    RelativeInequalityAtFinrankCondition (U := Bool × Fin z) (52 * c + 4) (mulIdentity_50 ψ c cl st ok) (CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl)
+    SumProductWithConstraint (U := Bool × Fin z) (52 * c + 4) (mulIdentity_50 ψ c cl st ok) (CondSideRowCondition row c (subgroupEquivEval (RowSubmoduleCondition row c st)) cl)
       (CondLenCondition c (subgroupEquivEval (RowSubmoduleCondition row c st))) (submoduleInProof_256 A row c cl st ok) := by
   have hS := rowLeMul (row := row) (c := c) (st := st) (by omega)
   refine ⟨?_, (sum_le_card_nsmul _ _ (12 * c + (1 + c)) fun v _ => add_le_add ?_ ?_).trans (by simp; omega),
     fun x => submoduleIdentity_111 h hc ok⟩
   · rintro v (_ | j)
     · exact 𝓦.coeffEqSupport (adjoinEqTop _) (by rw [indepInProof_5]; split_ifs <;> simp)
-    · unfold submoduleInProof_256 submoduleInProof_262; dsimp only [Option.elim]; split_ifs; exacts [ZeroRelativeInequalityAtSubmodule.comp (hA ..) _, 𝓦.coeffEqSupport _ (.inr rfl)]
+    · unfold submoduleInProof_256 submoduleInProof_262; dsimp only [Option.elim]; split_ifs; exacts [TensorClass.comp (hA ..) _, 𝓦.coeffEqSupport _ (.inr rfl)]
   · refine (candLe fun _ h => h.2).trans ?_
     generalize subgroupEquivEval (RowSubmoduleCondition row c st) = r at *
     rw [sumIdentity_30]; simp [depIdentity_3, Fin.card_filter_val_lt]; omega

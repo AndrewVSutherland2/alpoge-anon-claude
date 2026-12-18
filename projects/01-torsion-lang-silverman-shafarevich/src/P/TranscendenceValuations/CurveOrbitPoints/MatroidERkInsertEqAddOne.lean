@@ -206,7 +206,7 @@ theorem qDvdG (d2 : 2 ≤ f.d) (b : ℕ) (h : AddSubmonoidAevalCondition κ x) :
     obtain ⟨v, hvImpl⟩ := P'.valuationEqIdeal (fun c => h.evalIffFilter 0 (congrFun c 0)) (z0 a'.symm.dvd e)
     have le := o.cardBound_22 (finrankBound o.φ v) (S.filter fun z => eval z q = 0) fun w hw => by
       obtain ⟨z, hz⟩ := w.aevalEqMvPolynomial P'.valueNeZero_94
-      obtain ⟨c, hc⟩ := (hw ▸ o.valuationLtOne_4 hz).isomorphicImpl (o.valuationLtOne_4 hvImpl)
+      obtain ⟨c, hc⟩ := (hw ▸ o.valuationLtOne_4 hz).exists_eq_smul (o.valuationLtOne_4 hvImpl)
       obtain ⟨t, rfl⟩ := IsAlgClosed.exists_pow_nat_eq c g.d_pos
       rw [aevalMapAlgebraMapMvPolynomialEq, aevalMapAlgebraMapMvPolynomialEq, ← g.powIdentity_11] at hc
       have p := subringInProof_22 _ hc.symm

@@ -83,7 +83,7 @@ theorem powLeAdd_37 {g G R A T E : ℝ} (hg0 : 0 ≤ g) (hG : 0 ≤ G) (hDerivat
 
 omit [Fact p.Prime] in
 theorem nsmulEqMulEq (L : PolynomialAPosMeasurableCondition p n) :
-    L.a • artinLSeries_2 r L.b L.c = artinLSeries_21 r (L.a • L.b) (L.a • L.c) := by
+    L.a • affineProfile r L.b L.c = affineProfileNsmul r (L.a • L.b) (L.a • L.c) := by
   funext i j μ
   show L.a * (((r - (i : ℕ) : ℕ) : ℝ≥0) * L.b j μ + L.c j μ) =
     (r - (i : ℕ)) • (L.a * L.b j μ) + L.a * L.c j μ
@@ -162,7 +162,7 @@ theorem eNNRealBound_4 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (L :
   have isPreconnectedInProof_12 : 0 ≤ ∑ i : Fin (r + 1), (indicatorToNNReal_2 r L.a L.lo L.b L.c B i j μ : ℝ) ^ 2 :=
     Finset.sum_nonneg fun i _ => sq_nonneg _
   obtain ⟨e', heImpl, hgeImpl⟩ := oddLeMax_2 hW hp L hN j hμ
-  by_cases hhi : μ ∈ artinLSeries_5 (L.a : ℝ)
+  by_cases hhi : μ ∈ tailSet (L.a : ℝ)
   ·
     have hLtOfLtOfLeIdentity_2 : 19 / 25 * (L.a : ℝ) ≤ μ := by
       have h := (show 0.76 * (L.a : ℝ) ≤ μ from hhi)

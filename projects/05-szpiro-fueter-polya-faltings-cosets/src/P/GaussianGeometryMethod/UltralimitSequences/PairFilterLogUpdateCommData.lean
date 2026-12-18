@@ -38,7 +38,7 @@ theorem updateIdentity_23 (W : ConeActMulActionDepthData R) (h : ConeActMulActio
 structure PairFilterLogUpdateCommData (R : UltrafilterFilterAtTopUniformOnData) (u : ℕ → ℕ) (z : ρ → ℕ → ℝ) (α p q γ : ρ) : Prop where
   hPDistinct : α ≠ p
   hQDistinct_2 : α ≠ q
-  hNeInProof_3 : α ≠ γ
+  alpha_ne_gamma : α ≠ γ
   natDegreeEqEval : p ≠ q
   hQDistinct : q ≠ γ
   pair : ∀ᶠ i in (R.U : Filter ℕ), z p i = z q i + 2 * Real.log (R.J i) ∧ Real.log (u i) + Real.log (R.J i) ≤ z q i
@@ -115,11 +115,11 @@ theorem infIdentity_4 (hn : 0 < R.n) (hu : (valuationSubringInProof.inf u).Subri
   have low : ∀ {V' : ρ → submoduleProjectiveVarieties}, R.LocMeasureCondition_2 V' z → W.K (update V' q (V' q + V' γ)) w = W.K V' w := fun h' =>
     updateIdentity_23 W.toConeActMulActionDepthData (.famInProof_2 h') s.hQDistinct
       ⟨_, by simpa only [update_self] using (updateInProof_4 h' s.hQDistinct s.low).addGtLog q⟩ fun l => by simp only [updateComm_2, le_refl]
-  have h' := updateInProof_4 h s.hNeInProof_3 s.signIdentity
+  have h' := updateInProof_4 h s.alpha_ne_gamma s.signIdentity
   rw [← infIdentity_7 W hn hu s h' hpq updateComm, ← low (s.updateInProof_12 hu h'), ← low h,
     ← infIdentity_7 W hn hu s (updateInProof_4 h s.hQDistinct s.low) hpq updateComm]
   congr 2
-  simp only [update_self, update_idem, update_of_ne s.hPDistinct.symm, update_of_ne s.hQDistinct_2.symm, update_of_ne s.hNeInProof_3.symm,
+  simp only [update_self, update_idem, update_of_ne s.hPDistinct.symm, update_of_ne s.hQDistinct_2.symm, update_of_ne s.alpha_ne_gamma.symm,
     update_of_ne s.hQDistinct_2, update_of_ne s.natDegreeEqEval, update_comm s.hQDistinct_2]
   congr 1
   abel

@@ -188,7 +188,7 @@ theorem hprimeHaveI : AbelianVarietyCondition_4 := by
         rw [hzeroImpl j₀ l] at hvImpl
         have hLevelMapEqBy_2 : A.ToOverOpensCondition (A.levelMapImpl u N M) (0 : A.functionField) (fun _ => 0) MvPolynomialHasSumCondition := by
           simpa using A.algebraMapGt_5 (A.levelMapImpl u N M) (0 : K) MvPolynomialHasSumCondition
-        exact hvImpl.isomorphicImpl A _ hLevelMapEqBy_2 z hz
+        exact hvImpl.unique A _ hLevelMapEqBy_2 z hz
       have hRangeEqSumNonneg := hHfDim hf' hh j₀ z
       simp only [hG, mul_zero, Finset.sum_const_zero] at hRangeEqSumNonneg
       have h1 := hContDiffOnIdentity (Fin.castAdd m j₀)
@@ -292,7 +292,7 @@ theorem hprimeHaveI : AbelianVarietyCondition_4 := by
           (fun z => ∑ k, i (a k) * h' k z) V' := by
         refine ⟨X c, X (arithmeticAbelianHeights_5 hM), rfl, fun z hz => ⟨hSubmodule_30 z (hHf_14 (hVBound hz)), ?_⟩⟩
         have e1 : ∀ k, h' k z = h k z := fun k =>
-          (hh' k).1.isomorphicImpl A _ ((hf k).mono A _ hVBound) z hz
+          (hh' k).1.unique A _ ((hf k).mono A _ hVBound) z hz
         simp only [e1, evalIdentity_285]
         rw [← hrel z (hVBound hz)]
         rfl

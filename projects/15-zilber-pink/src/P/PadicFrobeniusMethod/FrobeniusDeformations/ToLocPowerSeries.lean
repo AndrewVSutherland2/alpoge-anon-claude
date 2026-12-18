@@ -37,7 +37,7 @@ def MvPolynomialTopCondition_45 : Prop := SubgroupTopCondition (naturalInProof_3
     SubringSubtypeCondition_2 a I x x' Y → SubringSubtypeCondition_2 b I (x.comp η) (x'.comp η) (g.1.map x' * Y * g⁻¹.1.map x)
 def MvPolynomialTopCondition_32 : Prop := ToLocCondition_2 (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 5)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ _ p _} e r _ => InjectiveInlCondition e → ∀ M : ℕ, M.Coprime p → ∀ a ∈ e.𝒜 (3 * M), ∀ a' ∈ e.𝒜 (3 * M),
   ∀ N κ f f' Γ k k' j d, ToLocCondition a a' r N κ f f' (k'⁻¹ * Γ * k) → mvPolynomialInProof_6 p e.H ⊤ (2 * N) Γ → (∀ l ∈ ({k, k'} : Set _), DerivationSubmoduleDiagonalCondition e.H ⊤ l ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ l) →
-  r.ArithmeticCardConditionCarrier ⊤ j Γ → 2 * j ≤ d → ∀ (i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A d) (u π : r.A d), (r.A d).subtype.comp i = r.ι → u.1 = p * r.τ⁻¹.1 ^ d →
+  r.ArithmeticCardConditionCarrier ⊤ j Γ → 2 * j ≤ d → ∀ (i : FinMvPowerSeries 1 e.W →+* r.A d) (u π : r.A d), (r.A d).subtype.comp i = r.ι → u.1 = p * r.τ⁻¹.1 ^ d →
   π.1 = p * r.τ⁻¹.1 ^ j → ∃ x' Y, distLeAdd (Ideal.span {π}) (i.comp f') x' ∧ SubringSubtypeCondition_2 a' (Ideal.span {u}) (i.comp f') x' Y ∧
     matrixPowerSeries e N a a' κ (r.ι.comp C) (r.ι.comp f) ((r.A d).subtype.comp x') ((Y * (k'⁻¹ * Γ * k).map i).map (r.A d).subtype) ∧
     ∀ t ev, r.subringInProof_10 d t ev → ∃ α y, ConstVarSaturationData e N a a' κ α y (ev.comp (i.comp f)) (ev.comp x') ((Y * (k'⁻¹ * Γ * k).map i).map ev)

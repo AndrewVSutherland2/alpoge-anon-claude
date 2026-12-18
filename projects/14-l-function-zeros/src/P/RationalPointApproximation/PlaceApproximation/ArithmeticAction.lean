@@ -22,7 +22,7 @@ variable {h : SubmoduleMaskElimMaskData L} {p : valuationSubringInProof L} (s : 
 
 def detEqFromCols : PairCondition L (𝓞 L) h.W.M p.1.P p.1.isPrimeIffEval :=
   ((h.detEqFromCols p).isTranscendenceBasisInProof s.mvPolynomialEqAeval.pt.1 s.elimMemRange.2).comp (renameEqCoeff (denseInProof_6 h.toExt))
-    (artinLSeries_27 (denseInProof_6 h.toExt))
+    (rank_renameEqCoeff_app (denseInProof_6 h.toExt))
 
 def localAct : s.detEqFromCols.T.Action (renamingGroup MixedAlphabetIndex) := appMem_2 s.elimMemRange.2 (h.aevalEqValuationSubring p) supIdentity s.aevalEqU
 
@@ -88,7 +88,7 @@ theorem inlIdentity_95 (y : h.W.M.F) {n : s.detEqFromCols.surjectiveIffValuation
     s.detEqFromCols.surjectiveIffValuation.b y n = (h.surjectiveIffValuation p).b ((inlInProof_7 h.toExt).φ y) (algebraicIndependentEqZero s.elimMemRange.2 n) -
       (h.surjectiveIffValuation p).b ((inlInProof_7 h.toExt).φ y) s.mvPolynomialEqAeval := by
   have e1 := coneIdentity_54 ((h.detEqFromCols p).isTranscendenceBasisInProof s.mvPolynomialEqAeval.pt.1 s.elimMemRange.2) (renameEqCoeff (denseInProof_6 h.toExt))
-    (artinLSeries_27 (denseInProof_6 h.toExt)) y n
+    (rank_renameEqCoeff_app (denseInProof_6 h.toExt)) y n
   have e2 := subIdentity_89 s.elimMemRange.2 s.elimMemRange.1 ((inlInProof_7 h.toExt).φ y) (integralIdentityEqZero_7 s hn)
   have e3Impl : (algebraicIndependentEqZero s.elimMemRange.2).symm (algebraicIndependentEqZero s.elimMemRange.2 n) = n := (algebraicIndependentEqZero s.elimMemRange.2).symm_apply_apply n
   refine e1.trans (Eq.trans ?_ e2)
@@ -129,7 +129,7 @@ theorem distUnfold_2 (y y' : h.W.M.F) (hy : y.firstMoment = 0) (hy' : y'.firstMo
   simp only [GeometryPlace.valueEqZero_16, sub_zero] at hl
   have hiso : dist a a' = dist y y' := by
     show dist (coneInProof_23 _ y) (coneInProof_23 _ y') = dist y y'
-    exact (FiniteMassSubmoduleSystem.isometryCone _ (fun A => artinLSeries_27 (denseInProof_6 h.toExt) Unit A)).dist_eq y y'
+    exact (FiniteMassSubmoduleSystem.isometryCone _ (fun A => rank_renameEqCoeff_app (denseInProof_6 h.toExt) Unit A)).dist_eq y y'
   have hc : dist a.shiftByNegFirstMoment a'.shiftByNegFirstMoment ≤ dist y y' := by
     have e := L2Filtration.distIdentity_12 (h.surjectiveIffValuation p).totalRank_eq_one a a'
     rw [hiso] at e
@@ -142,7 +142,7 @@ theorem distUnfold_2 (y y' : h.W.M.F) (hy : y.firstMoment = 0) (hy' : y'.firstMo
 
 theorem valueNeZero_57 : s.existsMvPolynomialAeval 0 = 0 := by
   have e : (inlInProof_7 h.toExt).φ (0 : h.W.M.F) = 0 :=
-    FiniteMassSubmoduleSystem.coneEqZero _ (fun A => artinLSeries_27 (denseInProof_6 h.toExt) Unit A)
+    FiniteMassSubmoduleSystem.coneEqZero _ (fun A => rank_renameEqCoeff_app (denseInProof_6 h.toExt) Unit A)
   have h0 : (h.surjectiveIffValuation p).b ((inlInProof_7 h.toExt).φ 0) s.mvPolynomialEqAeval = 0 := by
     rw [e]
     exact valueEqZero_221 s.elimMemRange.1
@@ -194,7 +194,7 @@ theorem toExtEqInl (z : h.W.M.F) :
     algebraicIndependentEqZero s.elimMemRange.2 (s.toExtInProof_2.isUnitIffEval z) = mvPolynomialEqLam (h.detEqFromCols p) s.mvPolynomialEqAeval ((inlInProof_7 h.toExt).φ z) := by
   rw [unfoldDifPosEq s.elimMemRange.2]
   exact congrArg (algebraicIndependentEqZero s.elimMemRange.2) (coneIdentity_35 ((h.detEqFromCols p).isTranscendenceBasisInProof s.mvPolynomialEqAeval.pt.1 s.elimMemRange.2)
-    (renameEqCoeff (denseInProof_6 h.toExt)) (artinLSeries_27 (denseInProof_6 h.toExt)) z)
+    (renameEqCoeff (denseInProof_6 h.toExt)) (rank_renameEqCoeff_app (denseInProof_6 h.toExt)) z)
 
 theorem toExtEqPairCondition (y : h.W.M.F) {m : s.toExtInProof_2.X} (hm : s.toExtInProof_2.integralIdentity m = 0) :
     s.toExtInProof_2.b y m = (PairCondition.subInProof_54 (h.detEqFromCols p)).mvPolynomialInProof_4 s.mvPolynomialEqAeval ((inlInProof_7 h.toExt).φ y) (algebraicIndependentEqZero s.elimMemRange.2 m) := by

@@ -15,7 +15,7 @@ open RadialMetricAction IsCompleteCAT0
 namespace SubMatrixWordWordData
 open ArithmeticGaussianGeometry
 variable {A : ArithmeticGaussianGeometry} {σ : UltrafilterFilterAtTopExpNonnegData} {d : ArakelovDegree A} (R : (linearIndependentEqInl d σ).Real)
-  {𝔏 : Type} [CompleteRankLattice 𝔏] (𝔘 : CompleteRankLattice.UltrafilterSubmoduleSystemProduct σ.𝒰 (fun _ => A.M.Sub Unit) 𝔏)
+  {𝔏 : Type} [CompleteRankLattice 𝔏] (𝔘 : CompleteRankLattice.Ultraproduct σ.𝒰 (fun _ => A.M.Sub Unit) 𝔏)
 
 theorem rangeLeAdd (A : ArithmeticGaussianGeometry) (_J : ℕ) : totalRank (A.M.Sub Unit) ≤ 1 := A.mass.le
 def idealInclusion (lam : ℕ → ℕ) (y : ℕ → A.M.F) : L2Filtration 𝔏 :=

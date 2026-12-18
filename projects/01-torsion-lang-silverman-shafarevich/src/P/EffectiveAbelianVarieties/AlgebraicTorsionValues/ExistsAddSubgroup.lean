@@ -14,6 +14,6 @@ theorem CanonicalHeights.P.existsAddSubgroup (prodIdentity_2 : CanonicalHeights.
   obtain ⟨Y, hY⟩ := (argumentInProof_154 _ _ _ L' toExtInProof_23).1 Δ
   obtain ⟨b, hb⟩ := CanonicalHeights.P.submoduleInProof_4.linearIndependentMemSubmodule Λ f.base.weierstrassPIdentity.1 f.base.weierstrassPIdentity.2
   obtain ⟨b', hb'⟩ := CanonicalHeights.P.submoduleInProof_4.linearIndependentMemSubmodule Λ' f'.base.weierstrassPIdentity.1 f'.base.weierstrassPIdentity.2
-  exact CanonicalHeights.P.ExistsEqGraphSubDefTheory.evalDistinctEqComapSubmodule b hb b' hb' f.base.gEqInl f'.base.gEqInl f.base.ker.1 f'.base.ker f'.base.tor hp Γ Y (fun a q => hY.ge fun _ _ h => h _ (m a q))
+  exact CanonicalHeights.P.ExistsEqGraphSubDefTheory.exists_matrix_lattice_compat b hb b' hb' f.base.gEqInl f'.base.gEqInl f.base.ker.1 f'.base.ker f'.base.tor hp Γ Y (fun a q => hY.ge fun _ _ h => h _ (m a q))
     (fun c q => mulLeCast c ((congrArg (CanonicalHeights.isAlgClosedIsLocalRing (CanonicalHeights.matrixLog x s)) hΔ).le (hY.le q))) U n0 rtImpl (fun z p q v => hY.ge ((hU z p q).1 v)) (fun z a q v => (hU z _ v).2 (m a q))
     fun V r d => sub g G e Λ u f.base I H ϑ x V n f.aevalMemSubmodule_2 f.ne f.val f.inj n0 r fun c j p h => den c j p fun a q => h a (d a q)

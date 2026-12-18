@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial
 
 theorem mvPolynomialInProof_464 (hS : CardCondition_43) (hP : CardMvPolynomialCondition_3) (hVa : CardMvPolynomialCondition_17) (hVbImpl : CardMvPolynomialCondition_16) (hK : CardMvPolynomialCondition_4) (naturalInProof_48 : ℕ → ℕ)
@@ -31,22 +31,22 @@ theorem mvPolynomialInProof_464 (hS : CardCondition_43) (hP : CardMvPolynomialCo
   exact hK ι κ φ n s k hι hκ hφ hn hnk hs (constantH naturalInProof_48 k) J z ρ u g τ γ q hIdealEqBy hH p
     (fun h => hHkillMvPolynomial (Dvd.dvd.mul_right h _)) hkill
 
-theorem arithmeticInProof_369 (hS : CardCondition_43) (hP : CardMvPolynomialCondition_3) (hVa : CardMvPolynomialCondition_17) (hVbImpl : CardMvPolynomialCondition_16) (hK : CardMvPolynomialCondition_4) : Arithmetic.E.ConstantHAbcStatementCondition :=
+theorem arithmeticInProof_369 (hS : CardCondition_43) (hP : CardMvPolynomialCondition_3) (hVa : CardMvPolynomialCondition_17) (hVbImpl : CardMvPolynomialCondition_16) (hK : CardMvPolynomialCondition_4) : Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget :=
   fun naturalInProof_48 hQ => mvPolynomialInProof_464 hS hP hVa hVbImpl hK naturalInProof_48 hQ
 
 theorem arithmeticInProof_341 (hS : CardCondition_43) (hP : CardMvPolynomialCondition_3) (hVa : CardMvPolynomialCondition_17) (hVbImpl : CardMvPolynomialCondition_16) (hKc : CardMvPolynomialCondition_10) (hzeroZMOD : MvPolynomialPrimeCondition_12) (hKs : ArithmeticCondition_329) :
-    Arithmetic.E.ConstantHAbcStatementCondition :=
+    Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget :=
   arithmeticInProof_369 hS hP hVa hVbImpl (hKs hKc hzeroZMOD)
 
 theorem arithmeticInProof_355 (hS : CardCondition_43) (hP : CardMvPolynomialCondition_3) (hVa : CardMvPolynomialCondition_17) (hVbImpl : CardMvPolynomialCondition_16) (h1 : PrimeSubmoduleCondition) (h2 : PrimeRestrictSupportCondition)
     (h3 : MvPolynomialPrimeCondition_11) (h4 : NumberFieldGermCondition) (h5 : MvPolynomialPrimeCondition_4) (hBC : MvPolynomialPrimeCondition_5) (hCNImpl : CardMvPolynomialCondition_19) (hC : ArithmeticCondition_330)
-    (hzeroZMOD : MvPolynomialPrimeCondition_12) (hKs : ArithmeticCondition_329) : Arithmetic.E.ConstantHAbcStatementCondition :=
+    (hzeroZMOD : MvPolynomialPrimeCondition_12) (hKs : ArithmeticCondition_329) : Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget :=
   arithmeticInProof_341 hS hP hVa hVbImpl (hC h1 h2 h3 h4 h5 hBC hCNImpl) hzeroZMOD hKs
 
 theorem arithmeticInProof_218 (hS : CardCondition_43) (hP : CardMvPolynomialCondition_3) (hVa : CardMvPolynomialCondition_17) (hVbImpl : CardMvPolynomialCondition_16) (h1 : PrimeSubmoduleCondition) (h2 : PrimeRestrictSupportCondition) (hB : PrimeWittVectorCondition_5)
     (hW : PrimeWittVectorCondition_7) (hRP : MvPolynomialPrimeCondition_6) (nhdsInProof : MvPolynomialPrimeCondition_8) (hRT : ArithmeticCondition_230) (hBC : MvPolynomialPrimeCondition_5) (hPdimT : WittSubstDegreeBound)
-    (h5 : MvPolynomialPrimeCondition_4) (hCNImpl : CardMvPolynomialCondition_19) (hC : ArithmeticCondition_330) (hzeroZMOD : MvPolynomialPrimeCondition_12) (hKs : ArithmeticCondition_329) : Arithmetic.E.ConstantHAbcStatementCondition :=
+    (h5 : MvPolynomialPrimeCondition_4) (hCNImpl : CardMvPolynomialCondition_19) (hC : ArithmeticCondition_330) (hzeroZMOD : MvPolynomialPrimeCondition_12) (hKs : ArithmeticCondition_329) : Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget :=
   arithmeticInProof_341 hS hP hVa hVbImpl
     (hC h1 h2 (hRT h1 h2 hB hW hRP nhdsInProof) (hPdimT h1 h2 hBC) h5 hBC hCNImpl) hzeroZMOD hKs
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

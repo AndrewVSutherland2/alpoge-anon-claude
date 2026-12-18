@@ -91,8 +91,8 @@ private theorem measurableIcoRow_2 (k row j : ℕ) : Measurable (icoRow_2 g i₀
   · simp only [if_neg hc]
     exact measurable_const
 
-private theorem oneStrictBound_57 (m k : ℕ) : artinLSeries_30 m k < 1 := by
-  unfold artinLSeries_30
+private theorem oneStrictBound_57 (m k : ℕ) : degreeGapRatio m k < 1 := by
+  unfold degreeGapRatio
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp
   · have hm' : (0 : ℝ≥0) < m := by exact_mod_cast hm
@@ -100,16 +100,16 @@ private theorem oneStrictBound_57 (m k : ℕ) : artinLSeries_30 m k < 1 := by
     have : m - k < 5 * m := by omega
     exact_mod_cast this
 
-private theorem addEqOne_28 (m k : ℕ) : artinLSeries_30 m k + (1 - artinLSeries_30 m k) = 1 :=
+private theorem addEqOne_28 (m k : ℕ) : degreeGapRatio m k + (1 - degreeGapRatio m k) = 1 :=
   add_tsub_cancel_of_le (oneStrictBound_57 m k).le
 
-private theorem unfoldGcongrLe_6 {m k k' : ℕ} (hk : k ≤ k') : artinLSeries_30 m k' ≤ artinLSeries_30 m k := by
-  unfold artinLSeries_30
+private theorem unfoldGcongrLe_6 {m k k' : ℕ} (hk : k ≤ k') : degreeGapRatio m k' ≤ degreeGapRatio m k := by
+  unfold degreeGapRatio
   gcongr
 
 private theorem icoRowEqRow (d row j : ℕ) (μ : ℝ) : icoRow g i₀ kl hMap m (d + 1) row j μ =
     if row ≤ m - (d + 1) ∧ icoRow g i₀ kl hMap m d row j μ = 1 then
-      artinLSeries_30 m (m - (d + 1)) + (1 - artinLSeries_30 m (m - (d + 1))) * icoRow_2 g i₀ kl hMap (m - (d + 1)) row j μ
+      degreeGapRatio m (m - (d + 1)) + (1 - degreeGapRatio m (m - (d + 1))) * icoRow_2 g i₀ kl hMap (m - (d + 1)) row j μ
     else icoRow g i₀ kl hMap m d row j μ := rfl
 
 private theorem icoRowBound_3 (d row j : ℕ) (μ : ℝ) :
@@ -119,7 +119,7 @@ private theorem icoRowBound_3 (d row j : ℕ) (μ : ℝ) :
   | succ d ih =>
     rw [icoRowEqRow]
     split_ifs with h
-    · calc _ ≤ artinLSeries_30 m (m - (d + 1)) + (1 - artinLSeries_30 m (m - (d + 1))) * 1 := by
+    · calc _ ≤ degreeGapRatio m (m - (d + 1)) + (1 - degreeGapRatio m (m - (d + 1))) * 1 := by
             gcongr; exact icoRowLeOne _ _ _ _
         _ = 1 := by rw [mul_one]; exact addEqOne_28 _ _
         _ = icoRow g i₀ kl hMap m d row j μ := h.2.symm
@@ -130,10 +130,10 @@ private theorem icoRowLeOne_2 (d row j : ℕ) (μ : ℝ) : icoRow g i₀ kl hMap
   (icoRowBound_3 d row j μ).trans (icoRowLeOne _ _ _ _)
 
 private theorem icoRowIdentity_5 (d row j : ℕ) (μ : ℝ) :
-    icoRow g i₀ kl hMap m d row j μ = 1 ∨ icoRow g i₀ kl hMap m d row j μ ≤ artinLSeries_30 m (m - d) := by
+    icoRow g i₀ kl hMap m d row j μ = 1 ∨ icoRow g i₀ kl hMap m d row j μ ≤ degreeGapRatio m (m - d) := by
   induction d with
   | zero =>
-    show icoRow_2 g i₀ kl hMap m row j μ = 1 ∨ icoRow_2 g i₀ kl hMap m row j μ ≤ artinLSeries_30 m (m - 0)
+    show icoRow_2 g i₀ kl hMap m row j μ = 1 ∨ icoRow_2 g i₀ kl hMap m row j μ ≤ degreeGapRatio m (m - 0)
     rcases icoRowIdentity_3 (g := g) (i₀ := i₀) (kl := kl) (hMap := hMap) m row j μ with h | h
     · right; rw [h]; exact zero_le
     · left; exact h
@@ -198,7 +198,7 @@ private theorem measurableIcoRow (d row j : ℕ) : Measurable (icoRow g i₀ kl 
         exact MeasurableSet.empty
     have he : icoRow g i₀ kl hMap m (d + 1) row j = fun μ =>
         if row ≤ m - (d + 1) ∧ icoRow g i₀ kl hMap m d row j μ = 1 then
-          artinLSeries_30 m (m - (d + 1)) + (1 - artinLSeries_30 m (m - (d + 1))) * icoRow_2 g i₀ kl hMap (m - (d + 1)) row j μ
+          degreeGapRatio m (m - (d + 1)) + (1 - degreeGapRatio m (m - (d + 1))) * icoRow_2 g i₀ kl hMap (m - (d + 1)) row j μ
         else icoRow g i₀ kl hMap m d row j μ := funext fun μ => icoRowEqRow d row j μ
     rw [he]
     exact Measurable.ite hs (measurable_const.add (measurable_const.mul (measurableIcoRow_2 _ _ _))) ih
@@ -221,7 +221,7 @@ private theorem icoRowEqRow_2 {k row j i' : ℕ} {μ : ℝ} (hμ : μ ∈ g.tend
 private theorem icoRowEqRow_3 {i' : ℕ} {μ : ℝ} (hμ : μ ∈ g.tendstoGtElimDistinct i') (hb : i' ∈ Finset.Ico (i₀ - kl) (i₀ + hMap))
     (hh : i₀ ≤ i') (d row j : ℕ) :
     icoRow g i₀ kl hMap m d row j μ =
-      if m ≤ row + j then 0 else if m - d ≤ row + j then artinLSeries_30 m (row + j) else 1 := by
+      if m ≤ row + j then 0 else if m - d ≤ row + j then degreeGapRatio m (row + j) else 1 := by
   induction d with
   | zero =>
     show icoRow_2 g i₀ kl hMap m row j μ = _
@@ -232,7 +232,7 @@ private theorem icoRowEqRow_3 {i' : ℕ} {μ : ℝ} (hμ : μ ∈ g.tendstoGtEli
     by_cases h0 : m ≤ row + j
     · simp [h0]
     · by_cases h1 : m - d ≤ row + j
-      · have hl : artinLSeries_30 m (row + j) ≠ 1 := (oneStrictBound_57 _ _).ne
+      · have hl : degreeGapRatio m (row + j) ≠ 1 := (oneStrictBound_57 _ _).ne
         have h1Impl : m - (d + 1) ≤ row + j := by omega
         simp only [h0, h1, h1Impl, if_false, if_true, hl, and_false]
       · have h1Impl : ¬ m - (d + 1) ≤ row + j ∨ m - (d + 1) = row + j := by omega
@@ -277,16 +277,16 @@ theorem measurableConditionLeIcoRow (hK : i₀ + hMap ≤ g.K) {n : ℕ} (hmn : 
   · exact le_antisymm ((icoRowBound_3 d row j μ).trans (le_of_eq (hs.2.1.2 j μ hμ))) (zero_le)
 
 theorem rowIdentity_8 {k d row : ℕ} (factorialInProof_2 : k + (d + 1) = m) (mulLeAdd : row ≤ k) :
-    icoRow g i₀ kl hMap m d row = rowInProof_4 m k (icoRow g i₀ kl hMap m d) row + (1 - artinLSeries_30 m k) • oneGt_2 (icoRow g i₀ kl hMap m d) row ∧
+    icoRow g i₀ kl hMap m d row = rowInProof_4 m k (icoRow g i₀ kl hMap m d) row + (1 - degreeGapRatio m k) • oneGt_2 (icoRow g i₀ kl hMap m d) row ∧
     icoRow g i₀ kl hMap m (d + 1) row =
-      rowInProof_4 m k (icoRow g i₀ kl hMap m d) row + (1 - artinLSeries_30 m k) • icoRow_2 g i₀ kl hMap k row ∧
+      rowInProof_4 m k (icoRow g i₀ kl hMap m d) row + (1 - degreeGapRatio m k) • icoRow_2 g i₀ kl hMap k row ∧
     (∀ j μ, icoRow_2 g i₀ kl hMap k row j μ ≤ oneGt_2 (icoRow g i₀ kl hMap m d) row j μ) ∧
-    (∀ j μ, rowInProof_4 m k (icoRow g i₀ kl hMap m d) row j μ ≤ artinLSeries_30 m k) ∧
-    (∀ j μ, oneGt_2 (icoRow g i₀ kl hMap m d) row j μ ≠ 0 → rowInProof_4 m k (icoRow g i₀ kl hMap m d) row j μ = artinLSeries_30 m k) := by
+    (∀ j μ, rowInProof_4 m k (icoRow g i₀ kl hMap m d) row j μ ≤ degreeGapRatio m k) ∧
+    (∀ j μ, oneGt_2 (icoRow g i₀ kl hMap m d) row j μ ≠ 0 → rowInProof_4 m k (icoRow g i₀ kl hMap m d) row j μ = degreeGapRatio m k) := by
   have hk : m - (d + 1) = k := by omega
   have hS : ∀ j μ, icoRow_2 g i₀ kl hMap k row j μ = 1 → icoRow g i₀ kl hMap m d row j μ = 1 :=
     fun j μ h => icoRowEqOne d row j μ (by omega) h
-  have hJImpl : ∀ j μ, icoRow g i₀ kl hMap m d row j μ ≠ 1 → icoRow g i₀ kl hMap m d row j μ ≤ artinLSeries_30 m k :=
+  have hJImpl : ∀ j μ, icoRow g i₀ kl hMap m d row j μ ≠ 1 → icoRow g i₀ kl hMap m d row j μ ≤ degreeGapRatio m k :=
     fun j μ h => ((icoRowIdentity_5 d row j μ).resolve_left h).trans (unfoldGcongrLe_6 (by omega))
   refine ⟨funext fun j => funext fun μ => ?_, funext fun j => funext fun μ => ?_, fun j μ => ?_,
     fun j μ => ?_, fun j μ h => ?_⟩
@@ -332,7 +332,7 @@ theorem icoRowLeIcoIndicator {κ : ℕ} (α : matrixInProof_2 κ m) (j : ℕ) (�
       · rw [if_pos hh, icoRowEqRow_3 hi' hb hh]
         split_ifs with h1 h2
         · exact zero_le
-        · unfold artinLSeries_30
+        · unfold degreeGapRatio
           rw [Nat.sub_sub]
         · omega
       · rw [if_neg hh]

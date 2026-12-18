@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth8
+public import P.EffectiveHeightBounds.FormHeights.SimultaneousApproximationSetup
 
 @[expose] public section
 
@@ -7,8 +7,8 @@ noncomputable section
 namespace Arithmetic.Roth.Subspace
 open NumberField
 
-theorem computableCondition_26 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hQ : ArithmeticRothCondition_4 A) (hF : NumberFieldLinearIndependent_3)
-    (shiftInProof_6 : NumberFieldConsRoundCondition) (isIntegralInProof_182 : NumberFieldLinearIndependent_5) (hR : NumberFieldLinearIndependent_4) (hB : NumberFieldFormHeightCondition) : ComputableCondition_35 (arithmeticRoth_47 A) := by
+theorem computableCondition_26 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hQ : IntSubspaceWith A) (hF : NumberFieldLinearIndependent_3)
+    (shiftInProof_6 : NumberFieldConsRoundCondition) (isIntegralInProof_182 : NumberFieldLinearIndependent_5) (hR : NumberFieldLinearIndependent_4) (hB : NumberFieldFormHeightCondition) : ComputableCondition_35 (simultaneousApproxConst A) := by
   intro n d t F _ _ hd σ α hind q hq
   obtain ⟨hα0, logHeightInProof_15⟩ := hB.1 F n α
   have hh1Impl : 1 ≤ formHeightLog α := by linarith
@@ -23,9 +23,9 @@ theorem computableCondition_26 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hQ : A
   have hd0Impl : (0 : ℝ) ≤ d := Nat.cast_nonneg d
   have hn0Impl : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   have hAevalGtElim : (0 : ℝ) ≤ A (n + 1) (n + 1) d (2 * t + 1) := Nat.cast_nonneg _
-  have hcast : (arithmeticRoth_47 A n d t : ℝ) = (1 + d) + n * d * (3 + d + (((n : ℝ) + 1) +
+  have hcast : (simultaneousApproxConst A n d t : ℝ) = (1 + d) + n * d * (3 + d + (((n : ℝ) + 1) +
       A (n + 1) (n + 1) d (2 * t + 1) + d * (n + 2 + A (n + 1) (n + 1) d (2 * t + 1)))) := by
-    simp only [arithmeticRoth_47]; push_cast; ring
+    simp only [simultaneousApproxConst]; push_cast; ring
   rw [hcast]
   set supportFilter_10 : ℝ := (A (n + 1) (n + 1) d (2 * t + 1) : ℝ) with negYInProof
   set Bc : ℝ := ((n : ℝ) + 1) + supportFilter_10 + d * (n + 2 + supportFilter_10) with hBc
@@ -51,10 +51,10 @@ theorem computableCondition_26 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hQ : A
   set x := consRound σ α q with hxdef
   have hx0 : x 0 = q := by simp [hxdef, consRound]
   have hxneImpl : x ≠ 0 := fun h => hq (by rw [← hx0, h]; rfl)
-  have hArithmeticRothIdentity_4 : 1 ≤ arithmeticRoth_4 x := hB.2 _ x hxneImpl
-  have evalDerivative_2 : |(q : ℝ)| ≤ arithmeticRoth_4 x := by
+  have hArithmeticRothIdentity_4 : 1 ≤ intSupNorm x := hB.2 _ x hxneImpl
+  have evalDerivative_2 : |(q : ℝ)| ≤ intSupNorm x := by
     have := le_ciSup (Set.finite_range fun i => |((x i : ℤ) : ℝ)|).bddAbove 0
-    simpa [arithmeticRoth_4, hx0] using this
+    simpa [intSupNorm, hx0] using this
   set E : ℝ := 2 * Real.exp ((d : ℝ) * formHeight α) with hE
   have hE1 : 1 ≤ E := by
     have : 1 ≤ Real.exp ((d : ℝ) * formHeight α) := Real.one_le_exp (by positivity)
@@ -79,7 +79,7 @@ theorem computableCondition_26 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hQ : A
     have h3 : Real.log E * (-e2) = -(Real.log E * e2) := by ring
     rw [h3]; linarith
   have hOfRealHom : ∏ i : Fin (n + 1), ‖∑ j : Fin (n + 1), (Complex.ofRealHom.comp σ) (consSingle α (id i) j) *
-      (x j : ℂ)‖ ≤ arithmeticRoth_4 x ^ (-e2) := by
+      (x j : ℂ)‖ ≤ intSupNorm x ^ (-e2) := by
     rw [hprodImpl]
     have hsplit : |(q : ℝ)| * ∏ i, roundInProof ((q : ℝ) * σ (α i)) =
         |(q : ℝ)| ^ (-(1 / ((t : ℝ) + 1))) *
@@ -94,26 +94,26 @@ theorem computableCondition_26 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hQ : A
           apply mul_le_mul _ hpreimageSub (by positivity) (by positivity)
           exact Real.rpow_le_rpow_of_exponent_le hq1Impl (by rw [hExpEqBy]; linarith)
       _ = (E * |(q : ℝ)|) ^ (-e2) := by rw [hMLeR_2]; ring
-      _ ≤ arithmeticRoth_4 x ^ (-e2) :=
+      _ ≤ intSupNorm x ^ (-e2) :=
           Real.rpow_le_rpow_of_nonpos (by linarith) prodMulDistribHprod (by linarith)
   have logInProof_150 : Real.log |(q : ℝ)| ≤ Bc * formHeightLog α := by
-    have hLogEqLogLeLog_36 : Real.log |(q : ℝ)| ≤ Real.log (arithmeticRoth_4 x) := Real.log_le_log hCastPosIdentity evalDerivative_2
+    have hLogEqLogLeLog_36 : Real.log |(q : ℝ)| ≤ Real.log (intSupNorm x) := Real.log_le_log hCastPosIdentity evalDerivative_2
     have multinomialInProof_2 : supportFilter_10 * listHeightLog_2 (consSingle α) ≤ supportFilter_10 * formHeightLog α := mul_le_mul_of_nonneg_left hHprod_2 hAevalGtElim
-    by_cases hbig : supportFilter_10 * listHeightLog_2 (consSingle α) < Real.log (arithmeticRoth_4 x)
+    by_cases hbig : supportFilter_10 * listHeightLog_2 (consSingle α) < Real.log (intSupNorm x)
     · obtain ⟨y, hy0, hyx, hHhh⟩ :=
         hQ (n + 1) (n + 1) d (2 * t + 1) (by omega) F hd (Complex.ofRealHom.comp σ) (consSingle α) id
           hlinImpl x hxneImpl hOfRealHom hbig
       have hrel := hR F n α σ hind q hq y hy0 hyx
       rw [hd] at hrel
-      have hy1 : 1 ≤ arithmeticRoth_4 y := hB.2 _ y hy0
+      have hy1 : 1 ≤ intSupNorm y := hB.2 _ y hy0
       have hln : Real.log ((n : ℝ) + 1) ≤ (n : ℝ) + 1 :=
         (Real.log_le_sub_one_of_pos (by positivity)).trans (by linarith)
-      have hLogIdentity_312 : Real.log (((n : ℝ) + 1) * arithmeticRoth_4 y) = Real.log ((n : ℝ) + 1) + Real.log (arithmeticRoth_4 y) :=
+      have hLogIdentity_312 : Real.log (((n : ℝ) + 1) * intSupNorm y) = Real.log ((n : ℝ) + 1) + Real.log (intSupNorm y) :=
         Real.log_mul (by positivity) (by linarith)
       rw [hLogIdentity_312] at hrel
       have hAddEqLeMulOfOneLeRight : (n : ℝ) + 1 ≤ ((n : ℝ) + 1) * formHeightLog α := le_mul_of_one_le_right (by positivity) hh1Impl
-      have hyh : Real.log (arithmeticRoth_4 y) ≤ supportFilter_10 * formHeightLog α := hHhh.trans multinomialInProof_2
-      have hinner : formHeight α + (Real.log ((n : ℝ) + 1) + Real.log (arithmeticRoth_4 y)) ≤
+      have hyh : Real.log (intSupNorm y) ≤ supportFilter_10 * formHeightLog α := hHhh.trans multinomialInProof_2
+      have hinner : formHeight α + (Real.log ((n : ℝ) + 1) + Real.log (intSupNorm y)) ≤
           (n + 2 + supportFilter_10) * formHeightLog α := by linarith
       have := mul_le_mul_of_nonneg_left hinner hd0Impl
       rw [hBc]; linarith
@@ -127,10 +127,10 @@ theorem computableCondition_26 {A : ℕ → ℕ → ℕ → ℕ → ℕ} (hQ : A
     have hl := isIntegralInProof_182 F n α σ hind q hq i
     rw [hd] at hl
     refine le_trans (Real.exp_le_exp.mpr ?_) hl
-    have hMulMemLattice : Real.log (2 * arithmeticRoth_4 x) ≤ Real.log 2 + Real.log E + Real.log |(q : ℝ)| := by
+    have hMulMemLattice : Real.log (2 * intSupNorm x) ≤ Real.log 2 + Real.log E + Real.log |(q : ℝ)| := by
       rw [← Real.log_mul (by norm_num) (by linarith), ← Real.log_mul (by positivity) (by linarith)]
       exact Real.log_le_log (by positivity) (by linarith)
-    have hinImpl : formHeight α + Real.log (2 * arithmeticRoth_4 x) ≤ (3 + d + Bc) * formHeightLog α := by linarith
+    have hinImpl : formHeight α + Real.log (2 * intSupNorm x) ≤ (3 + d + Bc) * formHeightLog α := by linarith
     have := mul_le_mul_of_nonneg_left hinImpl hd0Impl
     rw [hc]; linarith
   have hPolynomialEqBy_2 : Real.exp (-((n : ℝ) * c * formHeightLog α)) ≤ ∏ i, roundInProof ((q : ℝ) * σ (α i)) := by

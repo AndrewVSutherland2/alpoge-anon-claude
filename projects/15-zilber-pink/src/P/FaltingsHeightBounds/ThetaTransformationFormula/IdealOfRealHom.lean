@@ -103,7 +103,7 @@ private theorem integralEqDet {n : Type*} [Fintype n] [DecidableEq n]
     _ = _ := by
         rw [hmapImpl, integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _), abs_inv]
 
-theorem idealOfRealHom : MatrixSiegelCondition_155 := by
+theorem idealOfRealHom : GaussianFourierTransform := by
   intro g τ hτ
   obtain ⟨P, μ, hP, rfl⟩ := detNeOfRealHom hτ
   set idealInProof_3 := P.map ofRealHom with hPc

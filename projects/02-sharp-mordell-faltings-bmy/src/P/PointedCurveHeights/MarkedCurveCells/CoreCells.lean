@@ -64,7 +64,7 @@ private lemma CellData.powIff_39 {M M' : CellData R g n} {μ : Rˣ} :
     · exact hc j w
     · simpa [CellData.evalIdentity_2, CardCarrier.expBound] using hvImpl i j
 
-private lemma MvPolynomialPolynomialConstBallData.OrderTacticData.isomorphicImpl {C C' C'' : MvPolynomialPolynomialConstBallData R g} {μ : Rˣ} (h' : C.OrderTacticData μ C')
+private lemma MvPolynomialPolynomialConstBallData.OrderTacticData.unique {C C' C'' : MvPolynomialPolynomialConstBallData R g} {μ : Rˣ} (h' : C.OrderTacticData μ C')
     (h'' : C.OrderTacticData μ C'') : C' = C'' := by
   obtain ⟨G', f'⟩ := C'
   obtain ⟨G'', f''⟩ := C''
@@ -81,12 +81,12 @@ private lemma MvPolynomialPolynomialConstBallData.OrderTacticData.isomorphicImpl
   subst hf
   rw [hg', hAlgebraicIndependentEqBy]
 
-private lemma CellData.OrderTacticData.isomorphicImpl {M M' M'' : CellData R g n} {μ : Rˣ} (h' : M.OrderTacticData μ M')
+private lemma CellData.OrderTacticData.unique {M M' M'' : CellData R g n} {μ : Rˣ} (h' : M.OrderTacticData μ M')
     (h'' : M.OrderTacticData μ M'') : M' = M'' := by
   obtain ⟨C', v'⟩ := M'
   obtain ⟨C'', v''⟩ := M''
   rw [CellData.powIff_39] at h' h''
-  have hc : C' = C'' := MvPolynomialPolynomialConstBallData.OrderTacticData.isomorphicImpl h'.1 h''.1
+  have hc : C' = C'' := MvPolynomialPolynomialConstBallData.OrderTacticData.unique h'.1 h''.1
   subst hc
   have hvImpl : v' = v'' := by
     funext i j
@@ -209,8 +209,8 @@ private lemma CellData.SmoothMatrixMembershipCondition.evalIff (cells : TopIntSm
   obtain ⟨C₁, mvPolynomialPadicAlgCl, -, hC₁, hisoC, coeffInProof_58, -, -, -⟩ := (cells.rootIff.genusInProof R g M.toMvPolynomialPolynomialConstBallData hM.1).2.2.2.2.1 μ
   obtain ⟨D₁, hDifferentiableAtEqBy, hCells_14, hPowBound_73, hCells_12, hNatDegreeLeG, hCells_15, transcendentalZMod, -⟩ :=
     (cells.rootIff.genusInProof R g D.toMvPolynomialPolynomialConstBallData hDv.1).2.2.2.2.1 μ
-  obtain rfl := MvPolynomialPolynomialConstBallData.OrderTacticData.isomorphicImpl hM'.1 hC₁
-  obtain rfl := MvPolynomialPolynomialConstBallData.OrderTacticData.isomorphicImpl hD'.1 hPowBound_73
+  obtain rfl := MvPolynomialPolynomialConstBallData.OrderTacticData.unique hM'.1 hC₁
+  obtain rfl := MvPolynomialPolynomialConstBallData.OrderTacticData.unique hD'.1 hPowBound_73
   have hframesInProof := cells.rootIff.genusInProof_2 R
   have hsymm := ((hframesInProof.2 μ).2 mvPolynomialPadicAlgCl hisoC.1).1
   have h1 := ((hframesInProof.2 1).2 Φ hiso.1).2.1 μ hDifferentiableAtEqBy hCells_12.1
@@ -332,7 +332,7 @@ private lemma CellData.SmoothMatrixMembershipCondition.map (pl : MetricDistPData
 theorem coreCells : ArithmeticGeneratorsCondition_35 := by
   intro coreInProof_3 pl R _ g n M hg hM
   have cells := coreInProof_3.cells
-  refine ⟨CellData.subsemiringDepAlgEquiv pl cells hM, CellData.genEqAlgebraMap pl cells hM, fun _ _ _ => CellData.OrderTacticData.isomorphicImpl,
+  refine ⟨CellData.subsemiringDepAlgEquiv pl cells hM, CellData.genEqAlgebraMap pl cells hM, fun _ _ _ => CellData.OrderTacticData.unique,
     fun D μ Φ hD h => ⟨CellData.subsemiringDep.symm pl cells hM hD h, CellData.subsemiringDep.hcommCells pl cells hM hD h,
       CellData.subsemiringDep.supportLeLog pl hM hD h, fun D' ν Ψ hD' h' => CellData.subsemiringDep.trans pl cells hD hD' h h'⟩,
     fun _ _ _ _ _ _ hM' hD' hs => CellData.SmoothMatrixMembershipCondition.evalIff cells hM hM' hD' hs,

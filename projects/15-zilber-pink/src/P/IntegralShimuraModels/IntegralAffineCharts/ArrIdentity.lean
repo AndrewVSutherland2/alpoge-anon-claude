@@ -50,13 +50,13 @@ theorem arrIdentity (a1 : submoduleMatrix_10) (finsuppAntidiagIffDegree : PtsCar
   have subringInProof_18 : ∀ l, T.φ (ψ (W.ζ 1 l)) = T.ι (m.z (ε.symm l)) / T.ι T.ν := fun l => by
     have := tendstoGtCoeff.subringInProof_18 1 l
     rw [map_one, inv_one, map_one] at this
-    exact eq_div_of_mul_eq ((map_ne_zero_iff _ injectiveInProof_4).2 T.hNeInProof_2.1) this
+    exact eq_div_of_mul_eq ((map_ne_zero_iff _ injectiveInProof_4).2 T.nu_ne_zero_and_weight_one.1) this
   refine ⟨Ψ, fun c c' e => ψ.injective (T.φ.injective ?_), fun i l => ψ.injective (T.φ.injective ?_), fun M l a =>
     ⟨⟨fun h => subringIffSubMembership.2 fun γ g => ?_, fun h => subringIffSubMembership.2 fun γ g => (valuationBound_4 a _ {a} M l.1 fun x x' v e mk c => ?_).symm⟩, coreCondition_6 l⟩,
     fun d α β x₁ x₁' u₁ h h' m₁ l₁ i l => ?_⟩
   · rw [hΨ, tendstoGtCoeff.cs, tendstoGtCoeff.cs, isFractionRingRingEquivOfRingEquivEq]
     exact congrArg _ (fIdentity_2 fun x => (smImpl.1 c x).trans (e.symm.trans (AlgHom.commutes (T.ev x) c').symm))
-  · rw [hΨ, DetIdentityAlgAlgebraicNumbersToData.f, map_div₀, map_div₀, subringInProof_18, subringInProof_18, div_div_div_cancel_right₀ ((map_ne_zero_iff _ injectiveInProof_4).2 T.hNeInProof_2.1), map_div₀, isFractionRingRingEquivOfRingEquivEq, isFractionRingRingEquivOfRingEquivEq, valuationSubringValuation, valuationSubringValuation]
+  · rw [hΨ, DetIdentityAlgAlgebraicNumbersToData.f, map_div₀, map_div₀, subringInProof_18, subringInProof_18, div_div_div_cancel_right₀ ((map_ne_zero_iff _ injectiveInProof_4).2 T.nu_ne_zero_and_weight_one.1), map_div₀, isFractionRingRingEquivOfRingEquivEq, isFractionRingRingEquivOfRingEquivEq, valuationSubringValuation, valuationSubringValuation]
   · obtain ⟨M₁, l₁, q⟩ := maxIdentity a
     obtain ⟨x, t, e⟩ := den {a, W.π (isAlgebraicIff γ.1) a, W.π (isAlgebraicIff γ.1) a - a}
     obtain ⟨z₁, e1, -⟩ := e a (by simp)

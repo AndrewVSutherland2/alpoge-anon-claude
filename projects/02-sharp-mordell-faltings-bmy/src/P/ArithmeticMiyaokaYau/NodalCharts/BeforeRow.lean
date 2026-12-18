@@ -22,7 +22,7 @@ theorem placeDistinct : SubmoduleFieldFieldCondition ∧ ValuationSubringIsDiscr
   ⟨arithmeticSchemeSetting_10 subalgebraInProof_35, hqAlgebraize_2 subalgebraInProof_35, fibreFlatIntegralCondition_2 subalgebraInProof_35, fibreFlatIntegralCondition subalgebraInProof_35, appIdentityFibreFlat_2 subalgebraInProof_35, arithmeticSchemeSetting_7 subalgebraInProof_35⟩
 
 theorem row : PosMatrixSubData ∧ NumberFieldSmoothCurveCondition_41 ∧ IntermediateFieldAlgebraicClosure :=
-  arithmeticSchemeSetting_17 subalgebraInProof_35 rootIffScheme Parshin.exact genusEqLog szpiroConjectureSharpOverFieldDone doneScheme_2 doneScheme schemeRootIff
+  arithmeticSchemeSetting_17 subalgebraInProof_35 rootIffScheme Parshin.exact genusEqLog node_count_le doneScheme_2 doneScheme schemeRootIff
 
 theorem globalModel : GlobalModel := squarefreeMonicIdentity subalgebraInProof_35 SectionsConesFramesSeparatesData.rootIff_2.1 SectionsConesFramesSeparatesData.rootIff_2.2.1
 

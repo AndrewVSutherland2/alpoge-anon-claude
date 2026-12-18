@@ -83,11 +83,11 @@ private theorem grpOverMemSubmoduleDep_11 {p : ℕ} [Fact p.Prime] {K : Type} [F
 section addLtCard
 variable (N q d t u : ℕ)
 
-theorem arithmeticRothEqExplicitBounds : ∀ j, arithmeticRoth_33 d (explicitBounds_25 N q d t) (explicitBounds_31 N q d t u) j = explicitBounds_30 N q d t u j
+theorem stepDegreeBound_eq_explicit : ∀ j, stepDegreeBound d (explicitBounds_25 N q d t) (explicitBounds_31 N q d t u) j = explicitBounds_30 N q d t u j
   | 0 => rfl
   | 1 => rfl
   | j + 2 => by
-    rw [arithmeticRoth_33, explicitBounds_30, arithmeticRothEqExplicitBounds (j + 1)]
+    rw [stepDegreeBound, explicitBounds_30, stepDegreeBound_eq_explicit (j + 1)]
     rfl
 
 theorem oneBound_227 : 1 ≤ primeWittVector N q d t u := by
@@ -185,9 +185,9 @@ theorem explicitBounds_89 : ExplicitBoundsCondition_16 := by
     (fun j hj1 _ => by
       obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
       refine ⟨rfl, rfl, ?_⟩
-      rw [hwa, hwc, max_self, arithmeticRothEqExplicitBounds]
+      rw [hwa, hwc, max_self, stepDegreeBound_eq_explicit]
       exact le_rfl)
-    (by rw [arithmeticRothEqExplicitBounds]; exact hkkImpl) hk
+    (by rw [stepDegreeBound_eq_explicit]; exact hkkImpl) hk
     (fun i => grpOverMemSubmodule_6 hR p N q d t u R σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ i) hDegrees
     (grpOverMemSubmoduleDep_11 _ _ _ _ _ (by
       simp only [Pi.one_apply, mul_one, Finset.sum_const, Finset.card_univ, Fintype.card_fin,

@@ -8,7 +8,7 @@ open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank 
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {L M N d : ℕ} {r : subringPadicAlgCl e.toLoc} {𝔞 : AdImpl r N}
   {P P' Q Q' Q₁ Q₂ : Pt e} {γ : memPts D.n}
 variable (𝔞) in
-structure mvPowerSeries (i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A d) (I : Ideal (r.A d)) (π : r.A d) : Prop where
+structure mvPowerSeries (i : FinMvPowerSeries 1 e.W →+* r.A d) (I : Ideal (r.A d)) (π : r.A d) : Prop where
   hi : (r.A d).subtype.comp i = r.ι
   pd : RangeIsAlgClosedCondition p I π
   ex : ∃ t ev, r.subringInProof_10 d t ev
@@ -62,7 +62,7 @@ theorem triv : P.y = algebraicIndependentEqZero 1 P.y ∧ P.a = matrixInProof_10
 theorem matrixIdentity_378 : P.y = algebraicIndependentEqZero 1 P.y ∧ P.a = matrixInProof_10 p 1 * P.a * 1 ∧ P.E * idealEqFinrank (1 : FlipCondition D.n ℚ) = P.E := ⟨triv.1, triv.2.1.trans (mul_one _).symm, triv.2.2⟩
 theorem xIdentity_15 {R : Type} [CommRing R] {x x' : R →+* e.W} (h : e.ι.comp x = e.ι.comp x') : x = x' :=
   RingHom.ext fun r => injectiveInProof_4 _ (DFunLike.congr_fun h r)
-theorem relativeInequalityAt_12 (h : 𝔞.LinksAtLevel M P Q) (u : Eq P P') (v : Eq Q Q') : 𝔞.LinksAtLevel M P' Q' :=
+theorem linksAtLevel_congr (h : 𝔞.LinksAtLevel M P Q) (u : Eq P P') (v : Eq Q Q') : 𝔞.LinksAtLevel M P' Q' :=
   let ⟨_, _, a, a', x, x', s, t, w⟩ := h; ⟨_, _, a, a', x, x', mulLeftMulIdentity (mulIdentityAdjoinIff u) s, mulLeftMulIdentity (mulIdentityAdjoinIff v) t, w⟩
 theorem subringElim (h : 𝔞.LinksAtLevel M P Q) : Q.SubringLamCondition :=
   let ⟨_, _, _, _, _, _, _, t, w⟩ := h; traceIdentityDualPair (mulIdentityAdjoinIff t) ⟨(subringInProof_134 w).2.elim fun _ => evalEqZero_7, w.2.2.2.1.1⟩
@@ -74,7 +74,7 @@ theorem evalEqFderiv (cp : L.Coprime p) (ha : a ∈ e.𝒜 _) (hb : b ∈ e.𝒜
   obtain ⟨c, h, η, η₂, g, g₂, w, v, v₂, rfl, rfl, E₂, o₂⟩ := e.matrixInProof_50.meet _ a ha c' h' _ _ _ _ _ o o₁
   exact ⟨c, h, c', h', η, g, η₂, g₂, η₁, g₁, w, E₂, v, v₂, v₁, o₂, rfl, rfl⟩
 variable (a Q x 𝔞) in
-def rangeInProof_4 (i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A d) (I : Ideal (r.A d)) (π : r.A d) (f : a.R →+* SubmoduleSystemMatrixCondition 1 e.W) (k : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)) (z : a.R →+* r.A d)
+def rangeInProof_4 (i : FinMvPowerSeries 1 e.W →+* r.A d) (I : Ideal (r.A d)) (π : r.A d) (f : a.R →+* FinMvPowerSeries 1 e.W) (k : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)) (z : a.R →+* r.A d)
     (Y : FlipCondition e.s.N (r.A d)) : Prop := constantCoeff.comp f = x ∧ DerivationSubmoduleDiagonalCondition e.H ⊤ k ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ k ∧
   SubringSubmoduleCondition_2 a Q x (e.matrixMvPolynomial_3 𝔞.b N 𝔞.h') (k.map constantCoeff) ∧ distLeAdd (Ideal.span {π}) (i.comp f) z ∧ SubringSubtypeCondition_2 a I (i.comp f) z Y
 theorem mvPowerSeries.finrankEqProd {i I π} (R : mvPowerSeries (d := d) 𝔞 i I π) {f k z Y} (h : rangeInProof_4 𝔞 Q a x i I π f k z Y) {t ev} (v : r.subringInProof_10 d t ev) :

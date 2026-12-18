@@ -21,7 +21,7 @@ theorem AevalIdentityCondition.algebraMapEqA_7 (h : AevalIdentityCondition C P u
     rw [Affine.specIdentity_7, ← C.comp, ← Category.assoc, ← h]
     exact Over.w P)
 
-theorem AevalIdentityCondition.isomorphicImpl (h : AevalIdentityCondition C P u) (h' : AevalIdentityCondition C P v) : u = v :=
+theorem AevalIdentityCondition.unique (h : AevalIdentityCondition C P u) (h' : AevalIdentityCondition C P v) : u = v :=
   Affine.wIdentity_13 C.ι (h.symm.trans h')
 
 theorem AevalIdentityCondition.eq (h : AevalIdentityCondition C P u) (h' : AevalIdentityCondition C Q u) : P = Q :=
@@ -119,8 +119,8 @@ theorem AevalIdentityCondition.mul {J : Ideal R} (hJImpl : ∀ x ∈ J, ∀ y �
   rw [_root_.one_mul] at e₂
   obtain ⟨W, hW⟩ := (ho.congr e₁.symm).lift surjectiveMulVec nil
   refine ⟨_, (hW.map _ s₃).congr e₃, fun x => ?_⟩
-  rw [hu.isomorphicImpl ((hW.map _ s₀).congr e₀), ho.isomorphicImpl ((hW.map _ s₁).congr e₁),
-    hvImpl.isomorphicImpl ((hW.map _ s₂).congr e₂)]
+  rw [hu.unique ((hW.map _ s₀).congr e₀), ho.unique ((hW.map _ s₁).congr e₁),
+    hvImpl.unique ((hW.map _ s₂).congr e₂)]
   exact hσ _
 
 theorem AevalIdentityCondition.pow {J : Ideal R} (hJImpl : ∀ x ∈ J, ∀ y ∈ J,
@@ -167,12 +167,12 @@ theorem pEqOne [IsProper G.hom] [IsLocalRing R] {n : ℕ} (hn : IsUnit (n : R))
     (Submodule.fg_span (Set.finite_range _)) (Ideal.span_le.2 (by
       rintro _ ⟨l, rfl⟩
       have := hw' ((C j).x l)
-      rw [hw.isomorphicImpl h₁, sub_self, ← map_natCast π, eq_comm, (hn.map π).mul_right_eq_zero,
+      rw [hw.unique h₁, sub_self, ← map_natCast π, eq_comm, (hn.map π).mul_right_eq_zero,
         sub_eq_zero] at this
       exact Ideal.Quotient.eq.1 this)) (Ideal.span_le.2 (by
       rintro _ ⟨l, rfl⟩
       rw [IsLocalRing.jacobson_eq_maximalIdeal _ bot_ne_top]
-      exact Ideal.Quotient.eq.1 (RingHom.congr_fun ((hu.map _ rfl).isomorphicImpl ho') _)))
+      exact Ideal.Quotient.eq.1 (RingHom.congr_fun ((hu.map _ rfl).unique ho') _)))
   exact hu.eq ((RingHom.ext fun x => sub_eq_zero.1 ((bot ▸ mem x :) : _ ∈ (⊥ : Ideal R)) : u = o) ▸
     ho)
 

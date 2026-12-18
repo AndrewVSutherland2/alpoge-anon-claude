@@ -36,7 +36,7 @@ theorem powNonnegInd (h : GenerateGenerateContractData) : DepStdCondition := by
   have eeImpl : ∀ i, Δ.e i / Δ.η = e i := fun i => mul_div_cancel_left₀ _ H.ne
   refine ⟨Δ, H.algebraicIndependentEqZero, ind.map' (LinearMap.mulLeft K η) (LinearMap.ker_eq_bot.2 (mul_right_injective₀ H.ne)),
     fun C' hC' => ?_, fun b => ⟨(h1 b _).2 ⟨?_, fun V _ => ?_⟩, (ring b).ge (genLeSubring _ _ (genMembership rfl))⟩, int,
-    fun b => subEqSubmoduleSystem h hW (H' b).algebraicIndependentEqZero (ring b), fun b c hc => ?_, fun b => ?_, fun b => ?_, ?_⟩
+    fun b => integralClosure_top_le_gen h hW (H' b).algebraicIndependentEqZero (ring b), fun b c hc => ?_, fun b => ?_, fun b => ?_, ?_⟩
   · obtain rfl : C' = C := Finsupp.ext fun P => (hC' P).trans (hC P).symm
     change Submodule.span K (Set.range (LinearMap.mulLeft K η ∘ e)) = _
     rw [Set.range_comp, Submodule.span_image, sp]

@@ -6,7 +6,7 @@ public import P.EffectiveHeightBounds.SkolemAndPositivity.SkolemZerosPeriodic
 namespace Arithmetic.Roth.Subspace
 open NumberField Polynomial
 
-theorem hRootHlast : ArithmeticRothCondition_47 := by
+theorem hRootHlast : RecSeqExpPolyFormOfSteps := by
   classical
   intro arithmeticLevelSeven_35 hB hRoot hI K _ _ N M c u0 hlast hc hu hcard
   set g := (revInProof_2 (N + 1) c).map (Int.castRingHom K) with hg

@@ -5,7 +5,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.HaveICharP
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier ArithmeticCarrier_3 inrInProof aevalIff_5 traceEqMul subfieldInProof_16 mvPolynomialInProof_53 inrInl_9 haveICharP_3 finsuppEqOne_2)
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier ArithmeticCarrier_3 inrInProof aevalIff_5 traceEqMul subfieldInProof_16 mvPolynomialInProof_53 inrInl_9 haveICharP_3 finsuppEqOne_2)
 
 private theorem coeffMemAdd {σ ι : Type} (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (m k' : ℕ)
     (hk : 1 ≤ k') (r : Pt p σ (idealMvPowerSeries K fun _ : ι => m + 1)) (i : σ) :

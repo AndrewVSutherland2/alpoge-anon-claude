@@ -108,7 +108,7 @@ theorem eNNRealLeRel_2 {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Arithmeti
     rw [hbkImpl, hMatrixIdentity_228]
     exact (PadicValIntPureTheory.addBound_21 _ _ _).trans (sup_le_sup ((SubmoduleSystem.Sub.matrixLeS _ _ _).trans h1) h2')
   have hmainImpl := eNNRealLeRel_9 hX.1 hY.1
-    ((A.realize ℓ).monotone (submoduleSystemSubLe_2 E.toData (by omega) v)) (monomialRow p (d + 1)) (Nat.cast_nonneg _) hK
+    ((A.realize ℓ).monotone (comapSections_le_cons E.toData (by omega) v)) (monomialRow p (d + 1)) (Nat.cast_nonneg _) hK
   rwa [hX.2, hY.2] at hmainImpl
 
 end ZeroFreeHalfPlane

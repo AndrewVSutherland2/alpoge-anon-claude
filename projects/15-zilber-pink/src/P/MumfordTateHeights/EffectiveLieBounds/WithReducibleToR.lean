@@ -840,9 +840,9 @@ theorem submoduleExt_7 : ThetaValueBounds.Ext → submoduleField → PolynomialM
     rcases v p.2 with b | b
     · exact ⟨0, by simp [e, b, B.oneIdentity]⟩
     · exact ⟨1, by simp [e, a, b]⟩
-  obtain ⟨v₀, -, -, -, isDedekindDomainHeightOneSpectrum⟩ := shift (M := M) maxLeMaxRightMap t₀ (hLogInProof_6.neg.add hIsSymmIdentity_2)
+  obtain ⟨v₀, -, -, -, argumentInProof_181⟩ := shift (M := M) maxLeMaxRightMap t₀ (hLogInProof_6.neg.add hIsSymmIdentity_2)
   have vAddRingChar : co M (T₀ + distBound_6 g₀ (-S₁ + S₂)) = fun i => co M (T₀ + distBound_6 g₀ (-S₁)) i * ∏ p, e p i := funext fun i => by
-    rw [isDedekindDomainHeightOneSpectrum, (shift maxLeMaxRightMap t₀ hLogInProof_6.neg).2.2.2.2, B.fderivGtIdentity, add_div, B.addEqMul, mul_assoc]
+    rw [argumentInProof_181, (shift maxLeMaxRightMap t₀ hLogInProof_6.neg).2.2.2.2, B.fderivGtIdentity, add_div, B.addEqMul, mul_assoc]
     congr 2
     simp only [e, ex, ← exp_sum, Fintype.sum_prod_type, fderivGt, dotProduct, mulVec, Finset.mul_sum, Finset.sum_div]
   have hUnivEqMul_2 : (Finset.univ : Finset (Fin r × Fin r)).card = r * r := by simp

@@ -55,9 +55,9 @@ theorem comapGt_6 {Γ Γ' : Type} [Fintype Γ] [Fintype Γ'] {k : ℕ} {ν : Fin
 theorem gcdCondition_5 : FamilyOperations.GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) :=
   ⟨by decide, fun v => by simp⟩
 
-theorem finCasesLe (i : Fin 3) : ∀ u : ℤ, artinLSeriesFilter_2 i = some u → |u| ≤ 2 := by
+theorem finCasesLe (i : Fin 3) : ∀ u : ℤ, threePoints i = some u → |u| ≤ 2 := by
   intro u hu
-  fin_cases i <;> simp [artinLSeriesFilter_2] at hu <;> subst hu <;> norm_num
+  fin_cases i <;> simp [threePoints] at hu <;> subst hu <;> norm_num
 
 end FoldrToListTheory
 
@@ -71,22 +71,22 @@ theorem matrixGt_22 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFami
     (differentiableOnEqExp : Real.log q + Real.log q' ≤ sc.T ^ (1 / 1000 : ℝ))
     (hq' : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * q') {ϖ : ℝ≥0} (hLe_57 : sc.T ≤ ϖ) (realInProof_86 : (ϖ : ℝ) ≤ sc.G)
     {R' R₁ : ℕ} (hR' : (ϖ : ℝ) * sc.G ^ 2 ≤ R') (hR₁ : Fintype.card Φ * R' ≤ R₁) :
-    CondSuccCondition (famInProof_3 ϖ R₁ fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Φ × Fin (m + 1) => q') v (artinLSeriesFull k v)
-        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Φ × Fin (m + 1) => q) (artinLSeriesFull k v) fun α => J α.1))
+    CondSuccCondition (famInProof_3 ϖ R₁ fun v => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Φ × Fin (m + 1) => q') v (infinityWeight k v)
+        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Φ × Fin (m + 1) => q) (infinityWeight k v) fun α => J α.1))
       (comap (ShiftedCoefficientFamilies.boxInProof_5 fun _ : Φ × Fin (m + 1) => q')
         (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : Φ × Fin (m + 1) => q'))
         (FamImpl.pi fun φ => famZMod_6 m k (J φ) q' ϖ R'))
       (ResidueFamilyEstimates.oneInProof sc 6) ∧
     ∀ v : SpecAlgebraicClosureCarrier, (∀ u : ℤ, v = some u → |u| ≤ 2) →
-      CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Φ × Fin (m + 1) => q') v (artinLSeriesFull k v)
-        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Φ × Fin (m + 1) => q) (artinLSeriesFull k v) fun α => J α.1))) (R₁ / ϖ) (ResidueFamilyEstimates.oneInProof sc 5) := by
+      CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Φ × Fin (m + 1) => q') v (infinityWeight k v)
+        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Φ × Fin (m + 1) => q) (infinityWeight k v) fun α => J α.1))) (R₁ / ϖ) (ResidueFamilyEstimates.oneInProof sc 5) := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hscImpl.1
   have hValueNeZero_16 : (0 : ℝ) < ϖ := by linarith
   have hNNRealIdentity_11 : (0 : ℝ≥0) < ϖ := by exact_mod_cast hValueNeZero_16
   have hk0Impl : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-  have algebraMapInProof_149 : ∀ v : SpecAlgebraicClosureCarrier, ((padicIntDistinct v : ℝ≥0) : ℝ) + m + ((artinLSeriesFull k v : ℝ≥0) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
+  have algebraMapInProof_149 : ∀ v : SpecAlgebraicClosureCarrier, ((padicIntDistinct v : ℝ≥0) : ℝ) + m + ((infinityWeight k v : ℝ≥0) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     intro v
-    cases v <;> simp [padicIntDistinct, artinLSeriesFull] <;> linarith
+    cases v <;> simp [padicIntDistinct, infinityWeight] <;> linarith
   have hCardEqBy_143 : (Fintype.card (Unit × Fin (m + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by
     simp only [Fintype.card_prod, Fintype.card_unit, Fintype.card_fin, one_mul, Nat.cast_add, Nat.cast_one]
     linarith
@@ -98,45 +98,45 @@ theorem matrixGt_22 {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFami
     hG'.trans (div_le_div_of_nonneg_right (by exact_mod_cast hCardLeR) hValueNeZero_16.le)
   refine ⟨?_, fun v hvImpl => ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4
     (ShiftedCoefficientFamilies.coeffConditionFam (Q := fun _ : Φ × Fin (m + 1) => q) (Q' := fun _ : Φ × Fin (m + 1) => q') hscImpl v hvImpl
-      (artinLSeriesFull k v) (padicIntDistinct v) (algebraMapInProof_149 v) (fun α => J α.1) (fun _ => hq') (fun _ => differentiableOnEqExp) hnm) hG₁⟩
-  have hz : ∀ (i : Fin 3) (φ : Φ), CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-      (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') (artinLSeriesFilter_2 i) (artinLSeriesFull k (artinLSeriesFilter_2 i))
-        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (artinLSeriesFull k (artinLSeriesFilter_2 i)) fun _ => J φ)))
+      (infinityWeight k v) (padicIntDistinct v) (algebraMapInProof_149 v) (fun α => J α.1) (fun _ => hq') (fun _ => differentiableOnEqExp) hnm) hG₁⟩
+  have hz : ∀ (i : Fin 3) (φ : Φ), CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i))
+      (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') (threePoints i) (infinityWeight k (threePoints i))
+        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (infinityWeight k (threePoints i)) fun _ => J φ)))
       ((R' : ℝ) / ϖ) (ResidueFamilyEstimates.oneInProof sc 5) := fun i φ =>
     ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4
       (ShiftedCoefficientFamilies.coeffConditionFam (Q := fun _ : Unit × Fin (m + 1) => q) (Q' := fun _ : Unit × Fin (m + 1) => q') hscImpl
-        (artinLSeriesFilter_2 i) (finCasesLe i) (artinLSeriesFull k (artinLSeriesFilter_2 i)) (padicIntDistinct (artinLSeriesFilter_2 i)) (algebraMapInProof_149 _) (fun _ => J φ)
+        (threePoints i) (finCasesLe i) (infinityWeight k (threePoints i)) (padicIntDistinct (threePoints i)) (algebraMapInProof_149 _) (fun _ => J φ)
         (fun _ => hq') (fun _ => differentiableOnEqExp) hCardEqBy_143) hG'
   have h1 : ∀ v : SpecAlgebraicClosureCarrier, CondSuccCondition
-      (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Φ × Fin (m + 1) => q') v (artinLSeriesFull k v)
-        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Φ × Fin (m + 1) => q) (artinLSeriesFull k v) fun α => J α.1)))
+      (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Φ × Fin (m + 1) => q') v (infinityWeight k v)
+        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Φ × Fin (m + 1) => q) (infinityWeight k v) fun α => J α.1)))
       (comap (ShiftedCoefficientFamilies.boxInProof_5 fun _ : Φ × Fin (m + 1) => q')
         (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : Φ × Fin (m + 1) => q'))
-        (FamImpl.pi fun φ => FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') v (artinLSeriesFull k v)
-          (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (artinLSeriesFull k v) fun _ => J φ)))) 0 := by
+        (FamImpl.pi fun φ => FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') v (infinityWeight k v)
+          (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (infinityWeight k v) fun _ => J φ)))) 0 := by
     intro v
-    have e1 := ShiftedCoefficientFamilies.evalIdentity_33 (q' := fun _ : Φ × Fin (m + 1) => q') v (artinLSeriesFull k v)
+    have e1 := ShiftedCoefficientFamilies.evalIdentity_33 (q' := fun _ : Φ × Fin (m + 1) => q') v (infinityWeight k v)
       (famGt_3 (q := fun _ : Φ × Fin (m + 1) => q)
-        (fun α => FamImpl.smul (((m - (α.2 : ℕ) : ℕ) : ℝ≥0) + artinLSeriesFull k v) (J α.1).toNeZeroSubmoduleZModDigitsData.toFamImpl))
+        (fun α => FamImpl.smul (((m - (α.2 : ℕ) : ℕ) : ℝ≥0) + infinityWeight k v) (J α.1).toNeZeroSubmoduleZModDigitsData.toFamImpl))
     have e2 := ShiftedCoefficientFamilies.evalIdentityGt (q := fun _ : Φ × Fin (m + 1) => q) (q' := fun _ : Φ × Fin (m + 1) => q') v
-      (artinLSeriesFull k v) (fun φ => FamImpl.pi fun β : Unit × Fin (m + 1) =>
-        FamImpl.smul (((m - (β.2 : ℕ) : ℕ) : ℝ≥0) + artinLSeriesFull k v) (J φ).toNeZeroSubmoduleZModDigitsData.toFamImpl)
+      (infinityWeight k v) (fun φ => FamImpl.pi fun β : Unit × Fin (m + 1) =>
+        FamImpl.smul (((m - (β.2 : ℕ) : ℕ) : ℝ≥0) + infinityWeight k v) (J φ).toNeZeroSubmoduleZModDigitsData.toFamImpl)
     have e3Impl := CondSuccCondition.smul (padicIntDistinct v) (yInProof_2 e1 e2)
     have e4 := yInProof_2 e3Impl (famGt_9 (padicIntDistinct v) _ (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : Φ × Fin (m + 1) => q'))
-      (fun φ => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') v (artinLSeriesFull k v)
-        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (artinLSeriesFull k v) fun _ => J φ)))
+      (fun φ => ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') v (infinityWeight k v)
+        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (infinityWeight k v) fun _ => J φ)))
     exact sqrtInProof_11 e4 (by simp)
-  have s2 := CondSuccCondition.smul 3 (CondSuccCondition.aevalEqAlgebraMap injectiveInProof_2 gcdCondition_5 (by norm_num) hNNRealIdentity_11 R₁ fun i => h1 (artinLSeriesFilter_2 i))
+  have s2 := CondSuccCondition.smul 3 (CondSuccCondition.aevalEqAlgebraMap injectiveInProof_2 gcdCondition_5 (by norm_num) hNNRealIdentity_11 R₁ fun i => h1 (threePoints i))
   have s3Impl := CondSuccCondition.smul 3 (comapGt_6 injectiveInProof_2 (1, 0) ϖ R₁ _
     (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : Φ × Fin (m + 1) => q'))
-    fun i => FamImpl.pi fun φ => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') (artinLSeriesFilter_2 i)
-      (artinLSeriesFull k (artinLSeriesFilter_2 i)) (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (artinLSeriesFull k (artinLSeriesFilter_2 i)) fun _ => J φ)))
+    fun i => FamImpl.pi fun φ => FamImpl.smul (padicIntDistinct (threePoints i)) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') (threePoints i)
+      (infinityWeight k (threePoints i)) (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (infinityWeight k (threePoints i)) fun _ => J φ)))
   have s4Impl := CondSuccCondition.smul 3 (CondSuccCondition.comap (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : Φ × Fin (m + 1) => q'))
     (famGt injectiveInProof_2 gcdCondition_5 (by norm_num) hNNRealIdentity_11 hR₁ _ fun i φ => hz i φ))
   have cardGt := famGt_9 3 _ (FamilyOperations.uniqueApplySymmApply (ShiftedCoefficientFamilies.boxInProof_5 fun _ : Φ × Fin (m + 1) => q'))
-    (fun φ => FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R' fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-      (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') (artinLSeriesFilter_2 i) (artinLSeriesFull k (artinLSeriesFilter_2 i))
-        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (artinLSeriesFull k (artinLSeriesFilter_2 i)) fun _ => J φ)))
+    (fun φ => FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R' fun i => FamImpl.smul (padicIntDistinct (threePoints i))
+      (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (m + 1) => q') (threePoints i) (infinityWeight k (threePoints i))
+        (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (m + 1) => q) (infinityWeight k (threePoints i)) fun _ => J φ)))
   refine sqrtInProof_11 (yInProof_2 (yInProof_2 (yInProof_2 s2 s3Impl) s4Impl) cardGt) ?_
   obtain ⟨pointSubmoduleLePow, b1Impl, -, -, -, -⟩ := ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.powBoundInProof_161 hscImpl
   have hExpIdentity_6 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := by rw [ShiftedCoefficientFamilies.MeasureTheoryBigOperatorsTheory_2.powIdentity_166]; exact Real.rpow_nonneg (by linarith) _

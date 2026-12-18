@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.SValid
+public import P.Framework.FlatPrimeFunctionals.UltrafilterLimits.IsRestriction
 
 @[expose] public section
 

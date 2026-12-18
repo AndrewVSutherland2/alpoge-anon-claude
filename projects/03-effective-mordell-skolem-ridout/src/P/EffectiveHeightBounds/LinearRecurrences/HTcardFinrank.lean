@@ -157,7 +157,7 @@ theorem hTcardFinrank : NumberFieldFinrankCondition_86 := by
   set L := logHeight₁ x
   have hL0Impl : 0 ≤ L := zero_le_logHeight₁ x
   have finsuppSingle_53 : L * (4 * d * N) < 1 := by
-    rw [heightIdentity_3.1 K x, arithmeticRoth_29] at hh
+    rw [heightIdentity_3.1 K x, rootOfUnityHeightDenom] at hh
     rw [div_lt_div_iff₀ hdR (by positivity)] at hh
     have hh' : L * (4 * (d : ℝ) ^ 2 * N) < d := by
       simpa [hN] using hh

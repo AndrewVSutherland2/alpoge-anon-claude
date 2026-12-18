@@ -58,13 +58,13 @@ theorem absoluteValueEqNorm (_ : F.MemCongruenceSubgroupIff) (_ : F.LieSubmodule
   have : RangeFilterMatrixCondition := by apply subgroupInProof_6.impHa <;> with_reducible assumption
   have : DetDiagonalFMembershipCondition := by apply MonoCondition.submoduleCastPos <;> with_reducible assumption
   have : Ext S → SubmoduleSubalgebraCondition_5 S := by apply B.topFactorialBound <;> with_reducible assumption
-  have : ExtArtinLSeriesCondition S := by apply B.polynomialIdentityLog <;> with_reducible assumption
-  have : ExtArtinLSeriesCondition_2 S := by apply B.factorialBoundFactorial_2 <;> with_reducible assumption
+  have : SmallFrobeniusPrimeStep S := by apply B.polynomialIdentityLog <;> with_reducible assumption
+  have : FrobeniusIntegralityStep S := by apply B.factorialBoundFactorial_2 <;> with_reducible assumption
   have : CasesZeroCondition S := by apply MvPowerSeriesMonomialCondition.factorialBoundCut <;> with_reducible assumption
   have : IsProbabilityMeasureCondition S := by apply MonoCondition.fixedFieldMemIcc <;> with_reducible assumption
   have : FrobeniusCongruenceStep S := by apply subgroupInProof_6.exists_frobenius_congruence_class <;> with_reducible assumption
-  have : ArtinLSeriesCondition_8 S := by apply subgroupInProof_6.valuationBound_5 <;> with_reducible assumption
-  have : ArtinLSeriesCondition_10 S := by apply MvPowerSeriesMonomialCondition.matrixAckMembership <;> with_reducible assumption
+  have : FrobeniusLevelBoundStep S := by apply subgroupInProof_6.valuationBound_5 <;> with_reducible assumption
+  have : FrobeniusDataTransferStep S := by apply MvPowerSeriesMonomialCondition.matrixAckMembership <;> with_reducible assumption
   have : GaloisRepresentations.CoefficientNormFamCondition_2 S := by apply MvPowerSeriesMonomialCondition.residueIffSub <;> with_reducible assumption
   have : GaloisRepresentations.ExtSubalgebraCondition_3 S := by apply MvPowerSeriesMonomialCondition.absoluteValueEqNorm <;> with_reducible assumption
   apply algebraicIndependentAlgebraic S <;> with_reducible assumption

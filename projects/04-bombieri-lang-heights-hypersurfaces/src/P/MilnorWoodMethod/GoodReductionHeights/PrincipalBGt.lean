@@ -233,7 +233,7 @@ private theorem expIdentity_112 (bound : TopologicalSpaceContinuousOn_2) {U : Sp
 
 private theorem expLeNorm_13 (bGt : ModelCondition) (point : TopologicalSpaceCharpolyIdentity) (common : TopologicalSpaceCoeffCondition)
     (bound : TopologicalSpaceContinuousOn_2) {d N c : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X n} {y : X → Space d} {κ : X → ℝ} {T : Fin N → ValuationAlgebraMapNatTraceDualData X n}
-    {σ : Fin N → X → ℂ} {a : Fin N → Fin n → ℕ} (hU : U.IsConnectedCondition) (hA : UnivRelativeInequalityAtCondition U y κ T σ a c) {Λ : X → ℝ}
+    {σ : Fin N → X → ℂ} {a : Fin N → Fin n → ℕ} (hU : U.IsConnectedCondition) (hA : MonomialChartAtlas U y κ T σ a c) {Λ : X → ℝ}
     (hc₁ : ContinuousOn (fun x => Λ x + ((c * (n + 1) : ℕ) : ℝ) * U.α x) U.Ω)
     (hp₁ : ∀ γ, (T γ).CharZeroSchemeCondition (fun x => Λ x + ((c * (n + 1) : ℕ) : ℝ) * U.α x))
     (hc₂ : ContinuousOn (fun x => Λ x + ((c * (n + 2) : ℕ) : ℝ) * U.α x) U.Ω) :

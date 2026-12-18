@@ -14,7 +14,7 @@ theorem atomSup : ArithmeticAtom := by
     push_cast
     linarith
   | sup x y ih ih' =>
-    have hxy : x.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T v a) ∧ y.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T v a) := hx
+    have hxy : x.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T v a) ∧ y.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T v a) := hx
     have hw' : subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y ≤ w := hw
     have hok : (submoduleInProof_6.inf x y).ForAllDataInProof (Atom.SubringLamCondition T m) :=
       (⟨hxy.1.mono fun _ h => h.1, hxy.2.mono fun _ h => h.1⟩ :
@@ -28,7 +28,7 @@ theorem atomSup : ArithmeticAtom := by
     push_cast
     linarith
   | inf x y ih ih' =>
-    have hxy : x.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T v a) ∧ y.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T v a) := hx
+    have hxy : x.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T v a) ∧ y.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T v a) := hx
     have hw' : subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 y ≤ w := hw
     have hok : (submoduleInProof_6.sup x y).ForAllDataInProof (Atom.SubringLamCondition T m) :=
       (⟨hxy.1.mono fun _ h => h.1, hxy.2.mono fun _ h => h.1⟩ :
@@ -44,7 +44,7 @@ theorem atomSup : ArithmeticAtom := by
 
 theorem hxSubmodule : ArithmeticCondition_169 := by
   intro hT T s m dp w ε L hε v x x' hx hx' hw
-  have hok : ∀ y : submoduleInProof_6 (Atom T), y.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T v a) → y.ForAllDataInProof (Atom.SubringLamCondition T m) :=
+  have hok : ∀ y : submoduleInProof_6 (Atom T), y.ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T v a) → y.ForAllDataInProof (Atom.SubringLamCondition T m) :=
     fun y hy => hy.mono fun _ h => h.1
   have hsup : L.Ψ v (x.eval L.val ⊔ x'.eval L.val) ≤ ε :=
     L.top v (submoduleInProof_6.sup x x') (⟨hok x hx, hok x' hx'⟩ : x.ForAllDataInProof (Atom.SubringLamCondition T m) ∧ x'.ForAllDataInProof (Atom.SubringLamCondition T m)) hw

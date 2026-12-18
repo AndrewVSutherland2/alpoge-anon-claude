@@ -3,7 +3,7 @@ public import P.WittLinearExtension.TeichmullerFibres.SubfieldDistinct
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.Submodule
 public import P.Framework.ArakelovDegreeBounds.BoundedStepFiltrations.MidLeDist
 public import P.WittLinearExtension.TeichmullerFibres.LamGamCondition
-public import P.WittLinearExtension.TeichmullerFibres.SubfieldEqMatrix
+public import P.WittLinearExtension.TeichmullerFibres.AdjoinRootPow
 public import P.WittLinearExtension.TeichmullerFibres.KeyStep
 public import P.WittLinearExtension.TeichmullerFibres.HyPos
 public import P.Framework.PointHyperplaneModels.ProjectiveLineConfigurations.StarPosSpec

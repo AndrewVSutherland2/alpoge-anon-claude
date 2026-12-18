@@ -182,7 +182,7 @@ theorem addEqMin (ha : MeasurableCondition n a) {θ T : ℝ≥0} (hT : ∀ μ �
     have h := (distIdentity_2 hIndepIdentity_103 hAddLeX.1 distInProof_15.1 (by rw [← hcoordEach]; exact hAStrictBound_2) hAddLeX.2 distInProof_15.2 hSubmoduleMatrixIdentity_11 hFract.1.zero).2.2
     rw [boxEqTop, boxEqTop] at h
     rw [hcoordEach, ← h, NumberFieldLamCondition]
-  have RelativeInequalityAtEquivCondition : (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ T • entropyFiltration W E) ⊞₂
+  have argumentInProof_185 : (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ T • entropyFiltration W E) ⊞₂
         (spanRange S n (fun i μ => a i μ - θ) E' ⊞₂ θ • entropyFiltration W E') =
       (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ θ • entropyFiltration W E') ⊞₂
         (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω) ⊞₂ T • entropyFiltration W E) := by
@@ -250,7 +250,7 @@ theorem addEqMin (ha : MeasurableCondition n a) {θ T : ℝ≥0} (hT : ∀ μ �
     have h1 := matrixBound ((spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ T • entropyFiltration W E) ⊞₂ (spanRange S n (fun i μ => a i μ - θ) E' ⊞₂ θ • entropyFiltration W E')) ((spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ θ • entropyFiltration W E') ⊞₂ spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) (T • entropyFiltration W E)
     have h2 := matrixBound ((spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ T • entropyFiltration W E) ⊞₂ (spanRange S n (fun i μ => a i μ - θ) E' ⊞₂ θ • entropyFiltration W E')) (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ θ • entropyFiltration W E') (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω))
     have h3 := matrixBound (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ θ • entropyFiltration W E') (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω) ⊞₂ T • entropyFiltration W E)
-    rw [← RelativeInequalityAtEquivCondition] at h3
+    rw [← argumentInProof_185] at h3
     rw [matrixIdentity_2, e12Impl] at h1
     rw [e8, intermediateFieldIndepConditionMap, subNeZero] at h2
     rw [matrixIdentity (spanRange S n (fun i μ => a i μ - θ) (fun ω => E ω + E' ω)) (spanRange S n (fun i μ => min (a i μ) θ) E ⊞₂ θ • entropyFiltration W E'), e6] at h3

@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.FormHeights.ComputableComputableCondition2
+public import P.EffectiveHeightBounds.FormHeights.IsNondegenerateBases
 public import P.EffectiveHeightBounds.FormHeights.AlgebraMap3
 
 @[expose] public section
@@ -42,7 +42,7 @@ def rangeSup_5 (R : ℕ → ℕ → ℕ → ℕ) (n e d : ℕ) : ℕ := (Finset.
 def NumberFieldFinrankCondition_200 : Prop :=
   ∀ R : ℕ → ℕ → ℕ → ℕ, ComputableCondition_10 R →
     ∀ (K : Type) [Field K] [NumberField K] (n e d : ℕ), Module.finrank ℚ K = d →
-      ∀ (α : Fin n → K) (P : Fin n → Polynomial K), ArithmeticRothCondition α →
+      ∀ (α : Fin n → K) (P : Fin n → Polynomial K), IsNondegenerateBases α →
         (∀ i, (P i).natDegree ≤ e) → ∀ k : ℕ,
           ((rangeSup_5 R n e d : ℝ) + 1) * (1 + formHeightCoeff e α P + Real.log |(discr K : ℝ)|) ≤ k →
           (∃ i, (P i).eval (k : K) ≠ 0) →
@@ -55,7 +55,7 @@ def NumberFieldFinrankCondition_200 : Prop :=
 def AlgebraMapNumberFieldCondition : Prop :=
   ∀ algebraMapInProof : ℕ → ℕ, NumberFieldFinrankCondition_65 algebraMapInProof →
     ∀ (K : Type) [Field K] [NumberField K] (n e d : ℕ), Module.finrank ℚ K = d → 2 ≤ n →
-      ∀ (α : Fin n → K) (P : Fin n → Polynomial K), ArithmeticRothCondition α →
+      ∀ (α : Fin n → K) (P : Fin n → Polynomial K), IsNondegenerateBases α →
         (∀ i, (P i).natDegree ≤ e) → ∀ (k m : ℕ) (ι : Fin m → Fin n), Function.Injective ι →
           (∀ l, (P (ι l)).eval (k : K) ≠ 0) →
           1 ≤ (algebraMapInProof d : ℝ) * affineHeight α ∧
@@ -72,12 +72,12 @@ def AlgebraMapNumberFieldCondition : Prop :=
           logInProof_86 e α P k ≤
             (1 + e) * (1 + formHeightCoeff e α P + Real.log |(discr K : ℝ)|) + e * Real.log ((k : ℝ) + 1)
 
-def arithmeticRoth_71 (s c n e d t : ℕ) : ℕ :=
+def evalArgThreshold (s c n e d t : ℕ) : ℕ :=
   (2 * (6 * c * (t + 1) * d * n ^ 3 * (1 + e)) + (6 * c * (t + 1) * d * n ^ 3 * e) ^ 2 + 1) +
     (2 * (c * s + 2 * c * (1 + e)) + (2 * c * e) ^ 2 + 1)
 
 def LogCondition_26 : Prop :=
-  ∀ (a s c n e d t m : ℕ) (k X E Y ha hy N : ℝ), arithmeticRoth_71 s c n e d t ≤ a → (a : ℝ) * X ≤ k →
+  ∀ (a s c n e d t m : ℕ) (k X E Y ha hy N : ℝ), evalArgThreshold s c n e d t ≤ a → (a : ℝ) * X ≤ k →
     1 ≤ d → 1 ≤ m → m ≤ n → 1 ≤ X → 0 ≤ E → 0 ≤ Y → E + Y ≤ (1 + e) * X + e * Real.log (k + 1) →
     1 ≤ (c : ℝ) * ha → hy ≤ k * ha + m * E → (2 ≤ m → k ≤ c * (hy + 2 * E)) → N ≤ 4 * d * m * (E + Y) →
       (2 ≤ m → (s : ℝ) * X < hy) ∧
@@ -87,6 +87,6 @@ def rangeSup_6 (A : ℕ → ℕ → ℕ → ℕ) (n d t : ℕ) : ℕ :=
   (Finset.range (n + 1)).sup fun m => A m d (4 * d * (t + 1))
 
 def rangeSupAlgebraMap (A R : ℕ → ℕ → ℕ → ℕ) (algebraMapInProof : ℕ → ℕ) (n e d t : ℕ) : ℕ :=
-  arithmeticRoth_71 (rangeSup_6 A n d t) (algebraMapInProof d) n e d t + rangeSup_5 R n e d + 1
+  evalArgThreshold (rangeSup_6 A n d t) (algebraMapInProof d) n e d t + rangeSup_5 R n e d + 1
 
 end Arithmetic.Roth.Subspace

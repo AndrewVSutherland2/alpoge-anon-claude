@@ -71,10 +71,10 @@ private theorem coneIffStep {f : M.toSubmoduleSystem.subalgebraEnd} {φ : M.toSu
 
 private theorem linearEquivOfBijective_2 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Function.Bijective f.1) :
     M.toSubmoduleSystem.InrInlCondition_6 (LinearEquiv.ofBijective f.1 hf).symm.toLinearMap := by
-  refine ⟨((SubmoduleSystem.evalDistinctEqComapSubmodule f).comap (selImpl R Sum.swap)).1, ((SubmoduleSystem.evalDistinctEqComapSubmodule f).comap (selImpl R Sum.swap)).2,
+  refine ⟨((SubmoduleSystem.endGraph f).comap (selImpl R Sum.swap)).1, ((SubmoduleSystem.endGraph f).comap (selImpl R Sum.swap)).2,
     fun x => ?_⟩
-  change arithmeticAction M.W (selImpl R Sum.swap) x ∈ (SubmoduleSystem.evalDistinctEqComapSubmodule f).1 ↔ _
-  rw [SubmoduleSystem.comapSubmoduleIffInr, arithmeticActionIdentity_7]
+  change arithmeticAction M.W (selImpl R Sum.swap) x ∈ (SubmoduleSystem.endGraph f).1 ↔ _
+  rw [SubmoduleSystem.mem_endGraph, arithmeticActionIdentity_7]
   simp [LinearEquiv.eq_symm_apply, eq_comm]
 
 private def subalgebraEnd_13 {f : M.toSubmoduleSystem.subalgebraEnd} (hf : Function.Bijective f.1) : M.toSubmoduleSystem.subalgebraEndˣ where

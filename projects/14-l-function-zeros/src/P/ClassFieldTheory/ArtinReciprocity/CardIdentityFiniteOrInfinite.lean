@@ -3,7 +3,7 @@ import P.ClassFieldTheory.ArtinReciprocity.OrderReductionHypotheses
 import P.ClassFieldTheory.ArtinReciprocity.NumberFieldIsGaloisCondition
 import P.ClassFieldTheory.ArtinReciprocity.CardLeLog
 import P.ClassFieldTheory.ArtinReciprocity.TopNeBotIdealSubset
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainStrictBound2
+import P.ClassFieldTheory.ArtinReciprocity.PrimeUnder
 import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainStrictBound
 import P.ClassFieldTheory.IdealLSeries.DedekindZetaEqLog
 import P.ClassFieldTheory.ArtinReciprocity.DedekindZetaIdentity
@@ -14,7 +14,7 @@ import P.ClassFieldTheory.ArtinReciprocity.QuotientCarrier
 import P.ClassFieldTheory.ArtinReciprocity.SumEqCard
 import P.ClassFieldTheory.ArtinReciprocity.PrimeIdealZetaSumBound
 import P.ClassFieldTheory.ArtinReciprocity.QuotientCarrierEqIsCoprime
-import P.ClassFieldTheory.ArtinReciprocity.IsDedekindDomainHeightOneSpectrum
+import P.ClassFieldTheory.ArtinReciprocity.RelNormPrimes
 import P.ClassFieldTheory.ArtinReciprocity.ToFunArithmeticFunction
 import P.ClassFieldTheory.IdealLSeries.LSeriesLeFinrank
 
@@ -64,8 +64,8 @@ private lemma cardLeFinrank_8 (hH : NumberFieldDifferentiableCondition) (K M : T
   obtain ⟨C₁, hC₁⟩ := AlgebraMapCondition_5.dedekindZetaIdentity K
   obtain ⟨C₂, hC₂⟩ := AlgebraMapCondition_5.dedekindZetaIdentity M
   obtain ⟨C₃, hValuePos_31⟩ := AlgebraMapCondition_5.dedekindZetaEqLog M
-  obtain ⟨C₄, hValueNonneg_45⟩ := AlgebraMapCondition_5.isDedekindDomainStrictBound (K := K) (M := M) hm
-  obtain ⟨C₅, hOneBound_52⟩ := AlgebraMapCondition_5.isDedekindDomainStrictBound_2 M
+  obtain ⟨C₄, hValueNonneg_45⟩ := AlgebraMapCondition_5.primeIdealZetaSum_primeNorm_le (K := K) (M := M) hm
+  obtain ⟨C₅, hOneBound_52⟩ := AlgebraMapCondition_5.primeIdealZetaSum_nonPrimeNorm_le M
   obtain ⟨C₆, hValueNonneg_59⟩ := sLeQuotientCarrier hH K M m hm
   set h : ℝ := (Nat.card (AlgebraMapCondition_5.QuotientCarrier K M m) : ℝ) with hHEqSum
   set n : ℝ := (Module.finrank K M : ℝ) with denInProof_13
@@ -96,7 +96,7 @@ private lemma cardLeFinrank_8 (hH : NumberFieldDifferentiableCondition) (K M : T
   have i1Impl := mul_le_mul_of_nonneg_left (show Real.log (1 / (s - 1)) ≤
     Real.log (dedekindZeta M s).re + C₂ by linarith) hh
   have i2Impl := mul_le_mul_of_nonneg_left (show Real.log (dedekindZeta M s).re ≤
-    n * (AlgebraMapCondition_5.isDedekindDomainHeightOneSpectrum_2 K M m).primeIdealZetaSum s + C₃ + C₄ + C₅ by linarith) hh
+    n * (AlgebraMapCondition_5.relNormPrimes K M m).primeIdealZetaSum s + C₃ + C₄ + C₅ by linarith) hh
   have i3Impl := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hd hn) hh
   have i4Impl := mul_le_mul_of_nonneg_left (he.trans hf) hn
   have powBoundInProof_12 := mul_le_mul_of_nonneg_left (show Real.log (dedekindZeta K s).re ≤

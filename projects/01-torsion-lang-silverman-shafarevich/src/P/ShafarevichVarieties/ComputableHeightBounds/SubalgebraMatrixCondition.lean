@@ -88,7 +88,7 @@ theorem sizedHeightTransfer : ConductorLevelGenConditionSearchData where
   hMap_84 := submoduleMatrixImageEqRangeMap
   conductor := topInjMap
   level := conSatMap
-  shafarevichVarietiesIffRoot := ringHomGenMap
+  local_jacobian_gen_iff_truncated := ringHomGenMap
   hMap_113 := subringGenMap
   genCondition := genCondition_2
   irredGenCondition := irredGenCondition_2

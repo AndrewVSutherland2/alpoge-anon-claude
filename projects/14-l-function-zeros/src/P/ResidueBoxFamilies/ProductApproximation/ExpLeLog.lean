@@ -57,7 +57,7 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
     sc.n * Real.log (8 * Real.exp (-(k₀ * η))) + sc.n ≤ e'' * Real.log 2 →
     ∃ s : mvPolynomialInProof_2 w sc h η (matrixInProof_167 (Φ := Φ) (β := 1 / 20) (r := sc.n) h η) (fun _ => 2 ^ e'')
         ((stepCount (1 / 20) sc.n + 1) * D +
-          C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * artinLSeriesCutOutInWeight_2 (1 / 20) sc.n * (matrixE + 1))
+          C * h * Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) * interpDenominator (1 / 20) sc.n * (matrixE + 1))
         (Θ ^ 40) (Θ ^ 2 * o + 2 * sc.T ^ (-(9 / 10 : ℝ))) (Real.sqrt (400 * sc.n * (δ + δ₁ + Real.sqrt η))),
       ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η (matrixInProof_167 (Φ := Φ) (β := 1 / 20) (r := sc.n) h η)) s.y (3 * sc.n * Real.log sc.Y)
         (U - Θ ^ 20) (δ + 2 * Real.sqrt η) := by
@@ -191,10 +191,10 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   have hValuePos_26 : (0 : ℝ) ≤ ((cexpInProof_2 (1 / 20) sc.n).toNNReal : ℝ) := NNReal.coe_nonneg _
   have hrange := OneSubInvLeLogOfPosLeSqrtTheory.sqrtBound_4 hValuePos_26 hOneLeExp hs1 hSBound_4 coefficientNormInProof hLogIdentity_138 hΘ
   have hSqrtEqMulNonneg_4 : Θ ^ 13 ≤ sc.T := hPowIdentity_589 13 (by omega)
-  have hSubmoduleNonneg_3 : (0 : ℝ) ≤ ∑ l, (artinLSeriesCutOutInWeight_4 (1 / 20) sc.n l : ℝ) := Finset.sum_nonneg fun _ _ => by positivity
-  have hWt : ∑ l, (artinLSeriesCutOutInWeight_4 (1 / 20) sc.n l : ℝ) ≤ (stepCount (1 / 20) sc.n : ℝ) + 1 := sumLeAdd hN
-  have hρ : (artinLSeriesCutOutInWeight_2 (1 / 20) sc.n : ℝ) ≤ 2 * Θ := by
-    unfold artinLSeriesCutOutInWeight_2; push_cast
+  have hSubmoduleNonneg_3 : (0 : ℝ) ≤ ∑ l, (interpWeight (1 / 20) sc.n l : ℝ) := Finset.sum_nonneg fun _ _ => by positivity
+  have hWt : ∑ l, (interpWeight (1 / 20) sc.n l : ℝ) ≤ (stepCount (1 / 20) sc.n : ℝ) + 1 := sumLeAdd hN
+  have hρ : (interpDenominator (1 / 20) sc.n : ℝ) ≤ 2 * Θ := by
+    unfold interpDenominator; push_cast
     have : (2 : ℝ) * sc.n ≤ carrierInProof_13 := le_trans (mul_le_mul_of_nonneg_right (by norm_num) hn0Impl |>.trans_eq (mul_comm _ _))
       hNBound_8
     linarith
@@ -293,7 +293,7 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
   have hSqrtEqOneLeSqrt : (1 : ℝ) ≤ Real.sqrt sc.n := Real.one_le_sqrt.mpr (by exact_mod_cast (by omega : 1 ≤ sc.n))
   have hSqrtEqLeRfl : Real.sqrt sc.n ≤ sc.n := OneSubInvLeLogOfPosLeSqrtTheory.sqrtLeT (by exact_mod_cast (by omega : 1 ≤ sc.n)) le_rfl
   have hBijectiveKerEqSpanEq : (0 : ℝ) ≤ ResidueFamilyEstimates.oneInProof sc 4 := by unfold ResidueFamilyEstimates.oneInProof; positivity
-  have hce : (0 : ℝ) ≤ ResidueFamilyEstimates.artinLSeries_4 sc := by unfold ResidueFamilyEstimates.artinLSeries_4 ResidueFamilyEstimates.oneInProof; positivity
+  have hce : (0 : ℝ) ≤ ResidueFamilyEstimates.tRpowNegInv27 sc := by unfold ResidueFamilyEstimates.tRpowNegInv27 ResidueFamilyEstimates.oneInProof; positivity
   have hValueNonneg_22 : (0 : ℝ) ≤ toFunToLex ((Fintype.card (SubringOrderExponentTestData Φ (1 / 20) sc.n) : ℝ) * (sc.T ^ 4)⁻¹) (sc.T ^ (1 / 1000 : ℝ)) := by
     unfold toFunToLex; exact Real.sqrt_nonneg _
   have hε : Real.sqrt (sqrtMulIdentity sc (∑ α, rangeIoi sc.n (ofApply h η (matrixInProof_167 (Φ := Φ) (β := 1 / 20) (r := sc.n) h η) α)
@@ -308,8 +308,8 @@ theorem expLeLog_3 (hH : NeZeroMeasurableConditionCondition) : ∃ (naturalInPro
       (by positivity) (by linarith)).trans ?_
     exact mul_le_mul_of_nonneg_left (InvRpowSqrtLeOneTheory.mulIdentityLeSqrt (Real.sqrt_nonneg _) hSqrtEqLeRfl hValueNonneg hValueNonneg_65 hN.hValuePos_2.le
       hSqrtBoundCoefficientNorm_2 hPowEqBy_5 hSqrtBoundCoefficientNorm hκ) (by linarith)
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 (1 / 20) sc.n := by
-    exact_mod_cast (show 1 ≤ artinLSeriesCutOutInWeight_2 (1 / 20) sc.n by unfold artinLSeriesCutOutInWeight_2; omega)
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator (1 / 20) sc.n := by
+    exact_mod_cast (show 1 ≤ interpDenominator (1 / 20) sc.n by unfold interpDenominator; omega)
   obtain ⟨st', hst'⟩ := mvPolynomialInProof_2.mono
     (InvRpowSqrtLeOneTheory.submoduleLeAdd_9 hWt hD0 (le_trans (by norm_num) hC₁) hM1 algebraMapInProof_148 hE0 hΘ hPowEqPowLePowRight_17 hPowEqPowLePowRight_74 hLogIdentity_3)
     (hrange.trans (pow_le_pow_right₀ hOneStrictBound_2 (by norm_num : 13 ≤ 40)))

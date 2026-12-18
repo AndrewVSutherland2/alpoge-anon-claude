@@ -36,14 +36,14 @@ theorem dualNumberEqInl {L : Type} [CommRing L] [Algebra k L] (D : Derivation k 
 theorem xEqY_13 {R : Type} [CommRing R] [Algebra k R] {P : T.Pt R} {j} {x y : Fin (r + 1) → R}
     (hx : T.HasChartCoords P j x) (hy : T.HasChartCoords P j y) : x = y := by
   have h := T.hXIdentity hx hy
-  rwa [(T.relativeInequalityAtIff hx).1, one_smul] at h
+  rwa [(T.eq_one_and_aeval_eq_zero hx).1, one_smul] at h
 
 theorem eqUpdateIffEq {R : Type} [CommRing R] [Algebra k R] {P : T.Pt R} {j} {x y : Fin (r + 1) → R}
     (hx : T.HasChartCoords P j x) (h : x = y) : T.HasChartCoords P j y := h ▸ hx
 
-theorem relativeInequalityAtGtAlgebraMap {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 : T.HasChartCoords (0 : T.Pt k) o e) (R : Type) [CommRing R]
+theorem hasChartCoords_zero_algebraMap {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 : T.HasChartCoords (0 : T.Pt k) o e) (R : Type) [CommRing R]
     [Algebra k R] : T.HasChartCoords (0 : T.Pt R) o fun l => algebraMap k R (e l) := by
-  have h := T.relativeInequalityAtIff_2 (Algebra.ofId k R) h0
+  have h := T.hasChartCoords_map (Algebra.ofId k R) h0
   rwa [map_zero] at h
 
 theorem xEqY_19 {R : Type} [CommRing R] [Algebra k R] {P Q : T.Pt R} {j} {x y : Fin (r + 1) → R}
@@ -55,7 +55,7 @@ theorem mapMapAlgHomEq {R S U : Type} [CommRing R] [Algebra k R] [CommRing S] [A
   rw [T.map_map]; have : f'.comp f = g := AlgHom.ext h
   rw [this]
 
-theorem existsRelativeInequalityAt_4 {R S : Type} [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] (π : S →ₐ[k] R)
+theorem exists_hasChartCoords_of_nilpotent_map {R S : Type} [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] (π : S →ₐ[k] R)
     (hπ : Function.Surjective π) (hnil : ∀ s, π s = 0 → IsNilpotent s) (P : T.Pt S) {j}
     (h : ∃ y, T.HasChartCoords (T.map π P) j y) : ∃ y, T.HasChartCoords P j y := by
   obtain ⟨I, hI⟩ := T.isOpen P j
@@ -98,20 +98,20 @@ def dualNumber_26 (R : Type) [CommRing R] [Algebra k R] : DualNumber R →ₐ[k]
 theorem dualNumber_19 (R : Type) [CommRing R] [Algebra k R] (u : DualNumber R) :
     dualNumber_26 (k := k) R u = inl u.fst + inr (-u.snd) := rfl
 
-theorem relativeInequalityAtGtInl_2 {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 : T.HasChartCoords (0 : T.Pt k) o e) (ht : T.DualNumberRelativeInequalityAt_2 o e)
+theorem hasChartCoords_sub_of_tangent_at_zero {o : Fin (r + 1)} {e : Fin (r + 1) → k} (h0 : T.HasChartCoords (0 : T.Pt k) o e) (ht : T.DualNumberAddCoords o e)
     {R : Type} [CommRing R] [Algebra k R] {m m' : Fin (r + 1) → R} {P Q : T.Pt (DualNumber R)}
     (hP : T.HasChartCoords P o fun a => inl (algebraMap k R (e a)) + inr (m a))
     (hQ : T.HasChartCoords Q o fun a => inl (algebraMap k R (e a)) + inr (m' a)) :
     T.HasChartCoords (P - Q) o fun a => inl (algebraMap k R (e a)) + inr (m a - m' a) := by
   have hN : T.HasChartCoords (T.map (dualNumber_26 R) Q) o fun a => inl (algebraMap k R (e a)) + inr (-m' a) :=
-    eqUpdateIffEq T (T.relativeInequalityAtIff_2 _ hQ) (by funext a; simp [dualNumber_19])
+    eqUpdateIffEq T (T.hasChartCoords_map _ hQ) (by funext a; simp [dualNumber_19])
   have hz : Q + T.map (dualNumber_26 R) Q = 0 :=
-    xEqY_19 T (ht R m' (fun a => -m' a) Q _ hQ hN) (relativeInequalityAtGtAlgebraMap T h0 _) (by funext a; ext <;> simp [algebraMap_eq_inl'])
+    xEqY_19 T (ht R m' (fun a => -m' a) Q _ hQ hN) (hasChartCoords_zero_algebraMap T h0 _) (by funext a; ext <;> simp [algebraMap_eq_inl'])
   have h := ht R m (fun a => -m' a) P _ hP hN
   rw [← neg_eq_of_add_eq_zero_right hz, ← sub_eq_add_neg] at h
   exact eqUpdateIffEq T h (by funext a; simp [sub_eq_add_neg])
 
-theorem relativeInequalityAt_19 {R : Type} [CommRing R] [Algebra k R] {P : T.Pt R} {j} {x : Fin (r + 1) → R}
+theorem hasChartCoords_of_not_admissible {R : Type} [CommRing R] [Algebra k R] {P : T.Pt R} {j} {x : Fin (r + 1) → R}
     (hP : T.HasChartCoords P j x) (hj : ¬T.CommGroupTopologicalSpaceOpenData j) (Q : T.Pt R) (i) (y : Fin (r + 1) → R) : T.HasChartCoords Q i y := by
   have : Subsingleton R := not_nontrivial_iff_subsingleton.mp fun h => hj (T.rangeInProof hP)
   obtain ⟨I, hI⟩ := T.isOpen Q i

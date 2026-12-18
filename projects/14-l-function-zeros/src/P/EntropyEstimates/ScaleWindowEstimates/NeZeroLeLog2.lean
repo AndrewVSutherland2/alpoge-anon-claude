@@ -50,7 +50,7 @@ theorem neZeroLeLog_5 (hH : NeZeroMeasurableConditionCondition) (c₁ : ℕ) : �
       have h4 : (10 : ℝ) / ε = 2 * (4 / ε) + 2 / ε := by ring
       linarith
   have hArtinLSeriesIdentity_4 : ∀ α : matrixInProof_2 κ m, ArtinLSeries.InvAntiPowLeOfLeOneTheory.UltrafilterTendstoTendstoCharZero cF sc g q₀ (i₀ - kl) (kl + hMap) m (icoIndicator_2 g i₀ kl hMap α) N :=
-    fun α => ArtinLSeries.HgoalCoprimeOneLeftTheory.artinLSeries_37 hE hS hC (by omega) hExistsPrimeLtAndLeTwoMulExp hLe_120 realInProof_141 α
+    fun α => ArtinLSeries.HgoalCoprimeOneLeftTheory.windowConditions_of_prime hE hS hC (by omega) hExistsPrimeLtAndLeTwoMulExp hLe_120 realInProof_141 α
   have hEqInProof_35 : (10 : ℝ) ^ 12 ≤ sc.T :=
     le_trans (pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 10) (by norm_num : 12 ≤ 5000)) hE.subfieldIdentity_2.1
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := le_trans (by norm_num) hEqInProof_35

@@ -57,9 +57,9 @@ theorem finrankIdentity_49 : finrank ℂ (integralBound U) = finrank ℚ U := by
 def rangeLeStar (s : Set (MatrixMvPolynomialCondition n ℂ)) : Submodule ℂ (MatrixMvPolynomialCondition n ℂ) := Submodule.span ℂ {y | ∃ σ, ∃ x ∈ s, S σ x = y}
 theorem subgroupSubfieldSubset (h : ∀ σ, ∀ x ∈ s, S σ x ∈ V) : rangeLeStar s ≤ V := Submodule.span_le.2 (by rintro _ ⟨σ, x, m, rfl⟩; exact h σ x m)
 theorem submoduleSubsetSpanMem_5 (σ : valuationSubringArithmeticAction) (h : x ∈ s) : S σ x ∈ rangeLeStar s := Submodule.subset_span ⟨σ, x, h, rfl⟩
-theorem comapSubmodule_16 : SubalgebraInsertCondition (rangeLeStar s) := fun σ _ m => subgroupSubfieldSubset (V := (rangeLeStar s).comap (S σ)) (fun ρ _ a => submoduleSubsetSpanMem_5 (ρ.trans σ) a) m
-theorem comapSubmoduleSubmoduleMem (σ : valuationSubringArithmeticAction) (h : x ∈ Submodule.span ℂ s) : S σ x ∈ rangeLeStar s :=
-  comapSubmodule_16 σ x (Submodule.span_le.2 (fun _ m => submoduleSubsetSpanMem_5 (.refl ℂ) m) h)
+theorem rangeLeStar_galoisStable : SubalgebraInsertCondition (rangeLeStar s) := fun σ _ m => subgroupSubfieldSubset (V := (rangeLeStar s).comap (S σ)) (fun ρ _ a => submoduleSubsetSpanMem_5 (ρ.trans σ) a) m
+theorem conj_mem_rangeLeStar_of_mem_span (σ : valuationSubringArithmeticAction) (h : x ∈ Submodule.span ℂ s) : S σ x ∈ rangeLeStar s :=
+  rangeLeStar_galoisStable σ x (Submodule.span_le.2 (fun _ m => submoduleSubsetSpanMem_5 (.refl ℂ) m) h)
 theorem nMembership_9 {M : Type} [AddCommGroup M] [Module ℂ M] (f : MatrixMvPolynomialCondition n ℂ →ₗ[ℂ] M) {N : Submodule ℂ M} {ι : Type} {g : ι → MatrixMvPolynomialCondition n ℂ}
     (h : ∀ σ i, f (S σ (g i)) ∈ N) (m : y ∈ rangeLeStar (Set.range g)) : f y ∈ N :=
   subgroupSubfieldSubset (V := N.comap f) (fun σ => Set.forall_mem_range.2 (h σ)) m

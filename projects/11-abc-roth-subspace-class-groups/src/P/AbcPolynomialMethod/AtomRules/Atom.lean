@@ -14,7 +14,7 @@ abbrev Atom : Type := G.DepTightData T.dep (Pt T)
 def Atom.SubringLamCondition (m : ℕ) (a : Atom T) : Prop := (∀ β, a.s β ≤ 1 ∧ a.t β ≤ 1) ∧ (∃ β, 1 / 2 ≤ a.s β ∨ 1 / 2 ≤ a.t β) ∧
   |a.β| ≤ 2 * (m : ℝ) ^ 3 ∧ (a.y.2 = false → a.y.1 ∈ T.small)
 def Atom.DistCondition (a : Atom T) : Prop := a.y = 0 ∧ a.s ≤ a.t
-def Atom.relativeInequalityAt_2 : Option T.V → Atom T → Prop
+def Atom.MatchesPoint : Option T.V → Atom T → Prop
   | some z, a => a.y = (z, true) ∨ Atom.DistCondition T a
   | none, a => a.y.2 = false
 def up (s : UltrafilterTendstoAtTopRepData) (b : Bool) (x : submoduleInProof_6 (Arithmetic.IhCases T.ι T.V)) : submoduleInProof_6 (Atom T) :=
@@ -37,11 +37,11 @@ structure AtomArithmeticData (s : UltrafilterTendstoAtTopRepData) (m : ℕ) (dp 
   top : ∀ v (x : submoduleInProof_6 (Atom T)), x.ForAllDataInProof (Atom.SubringLamCondition T m) → subalgebraMvPolynomial_2 x ≤ w → Ψ v (x.eval val) ≤ ε
   fromColsBound : ∀ v (x x' : submoduleInProof_6 (Atom T)), Ψ v (x.eval val) + Ψ v (x'.eval val) + io (x.eval val) (x'.eval val) ≤
     Ψ v (x.eval val ⊔ x'.eval val) + Ψ v (x.eval val ⊓ x'.eval val) + ε
-  valuationPrimesMulVecLin : ∀ v a, Atom.SubringLamCondition T m a → Atom.relativeInequalityAt_2 T v a → -ε ≤ Ψ v (val a)
+  valuationPrimesMulVecLin : ∀ v a, Atom.SubringLamCondition T m a → Atom.MatchesPoint T v a → -ε ≤ Ψ v (val a)
   con : ∀ r ∈ T.rules, ∀ f ∈ r.pl, ixImpl r f (val (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s ((r.z, true) : Pt T) {f.ϖ} r.θ))
     (val (G.UltrafilterTendstoAtTopRepData.isOpenMemTarget T.dep s (0 : Pt T) {f.ϖ} (f.g + r.θ))) ≤ ε
-  bLeFinrank : ∀ r ∈ T.rules, ∀ x x' : submoduleInProof_6 (Atom T), x.ForAllDataInProof (Atom.SubringLamCondition T m) → x'.ForAllDataInProof (Atom.SubringLamCondition T m) → x.ForAllDataInProof (Atom.relativeInequalityAt_2 T (some r.z)) →
-    x'.ForAllDataInProof (Atom.relativeInequalityAt_2 T none) → subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 x' ≤ w →
+  bLeFinrank : ∀ r ∈ T.rules, ∀ x x' : submoduleInProof_6 (Atom T), x.ForAllDataInProof (Atom.SubringLamCondition T m) → x'.ForAllDataInProof (Atom.SubringLamCondition T m) → x.ForAllDataInProof (Atom.MatchesPoint T (some r.z)) →
+    x'.ForAllDataInProof (Atom.MatchesPoint T none) → subalgebraMvPolynomial_2 x + subalgebraMvPolynomial_2 x' ≤ w →
     (∀ β, x.eval val ≤ val ⟨0, 0, Pi.single β 1, 0⟩) →
     (x.eval val ⊔ x'.eval val) ⊓ val (G.UltrafilterTendstoAtTopRepData.aevalEqRange T.dep s r.ω r.γ) ≤ x'.eval val →
     ((r.pl.map fun f => dp r.z f.ϖ * (f.g * s.N)).sum - r.γ * s.N) * RealValuedLattice.rel (x.eval val) (x'.eval val) ≤

@@ -95,10 +95,10 @@ def ErrDimLogCondition : Prop := ∀ e err, MvPolynomialCardCondition_34 e err �
     fun g j d L => err g (dimLog g j) d L + (d * tower 4 (dimInProof g 4) : ℕ)
 
 def ErrCondition_4 : Prop := NumberFieldPlaceCondition → CharZeroGermCondition → PrimeCharPCondition_4 → InrInlCarrier → ∀ e err, MvPolynomialCardCondition_34 e err → NumberFieldGermCondition_3 e err
-def LangConditionCondition_3 : Prop := CharZeroGermCondition → InrInlCarrier → CharZeroGermCondition_5
-def LangCondition_18 : Prop := CharZeroGermCondition → PrimeCharPCondition_4 → CharZeroGermCondition_11
+def MemRingOfSized : Prop := CharZeroGermCondition → InrInlCarrier → CharZeroGermCondition_5
+def RangeDerivationSizeBound : Prop := CharZeroGermCondition → PrimeCharPCondition_4 → CharZeroGermCondition_11
 def PlaceNonvanishingBound : Prop := NumberFieldPlaceCondition → CharZeroGermCondition → CharZeroIsTranscendenceBasis_3 → NumberFieldGermCondition
-def LangCondition_14 : Prop := NumberFieldPlaceCondition → CharZeroGermCondition → NumberFieldGermCondition → NumberFieldGermCondition_7
+def ExistsChartBoundedAtPlace : Prop := NumberFieldPlaceCondition → CharZeroGermCondition → NumberFieldGermCondition → NumberFieldGermCondition_7
 def PlaceLogJacobianBound : Prop := NumberFieldPlaceCondition → CharZeroGermCondition → PrimeCharPCondition_4 → NumberFieldGermCondition → NumberFieldGermCondition_4
 def HeightLePlaceSum : Prop := NumberFieldPlaceCondition → MonotoneConditionCondition → MvPolynomialBoundedDegreeCondition → IntermediateFieldSubmoduleMatrixData PairHeightBounds.NumberFieldPolynomialCondition → CharZeroGermCondition → InrInlCarrier →
   NumberFieldGermCondition → NumberFieldGermCondition_2

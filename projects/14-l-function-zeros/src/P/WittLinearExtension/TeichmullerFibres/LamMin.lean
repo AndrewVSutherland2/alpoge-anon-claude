@@ -5,7 +5,7 @@ public import P.WittLinearExtension.TeichmullerFibres.LamGamCondition
 public import P.WittLinearExtension.TeichmullerFibres.Matrix2
 public import P.WittLinearExtension.TeichmullerFibres.RevUpdateRow
 public import P.WittLinearExtension.TeichmullerFibres.FromBlocksApplyBlocks
-public import P.GaloisReductionEstimates.RationalBoxSums.ArtinLSeries
+public import P.GaloisReductionEstimates.RationalBoxSums.RowwisePairingLowerBound
 public import P.WittLinearExtension.TeichmullerFibres.DiagonalTransvection
 public import P.LogMeasureWeights.ConePointApproximation.MeasurableCondition
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.IsCenteredEquivariant

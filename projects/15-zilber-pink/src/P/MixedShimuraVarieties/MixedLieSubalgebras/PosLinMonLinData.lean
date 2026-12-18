@@ -82,11 +82,11 @@ theorem aevalNeEval {α : Type} [Fintype α] {η : SiegelModularVarieties.Pt (g 
   obtain ⟨y, y', rfl⟩ := uIdentity_2 e y
   obtain ⟨v2, v3⟩ := (q.2.1 _ _).1 w.2
   obtain ⟨T, T', rfl⟩ : ∃ s p, T = boundedDegreeMembership s p := ⟨_, _, by_contra fun v => by
-    obtain ⟨⟨i, gLePow⟩, j, isDedekindDomainHeightOneSpectrum⟩ := And.intro (Function.ne_iff.1 (hb.model.ne _ v2)) (Function.ne_iff.1 (hb.model.ne _ v3))
+    obtain ⟨⟨i, gLePow⟩, j, argumentInProof_181⟩ := And.intro (Function.ne_iff.1 (hb.model.ne _ v2)) (Function.ne_iff.1 (hb.model.ne _ v3))
     have := u (.inl (i, j))
     rw [Sum.elim_inl, eval_X, intermediateFieldIdentity, blockProductFamily, Option.elim, if_neg v, one_mul] at this
     simp only [AdelicGaloisAction.intermediateFieldIdentity, inlIdentity_8, inrIdentity_3] at this
-    exact mul_ne_zero gLePow isDedekindDomainHeightOneSpectrum this⟩
+    exact mul_ne_zero gLePow argumentInProof_181 this⟩
   obtain ⟨hCardEqCardFin, hAlgebraMapIdentity_21⟩ := ((a.l.lieCondition g r g r).1 _ _).1.1 w.1
   change ∀ k, eval (intermediateFieldIdentity _ _ (jjImpl e (T, y) (T', y'))) _ = 0 at u
   obtain ⟨⟨i, v1⟩, ⟨i', v6⟩, j, hResidue⟩ := And.intro (n0 s hs) (And.intro (n0 (T, y) ⟨hCardEqCardFin, v2⟩) (n0 (T', y') ⟨hAlgebraMapIdentity_21, v3⟩))
@@ -96,9 +96,9 @@ theorem aevalNeEval {α : Type} [Fintype α] {η : SiegelModularVarieties.Pt (g 
       simp only [Sum.elim_inr, map_sub, map_mul, eval_C, eval_X, e1] at this
       rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff v1]
       exact mul_right_cancel₀ hResidue (by linear_combination this)
-    obtain ⟨v6, isDedekindDomainHeightOneSpectrum⟩ := neIffMulNeZeroIff (u := η s.1) (v := θ s.2) ⟨_, fun v => v6 (by rw [gLePow, v, zero_smul]; rfl), gLePow⟩ (n1 _ hCardEqCardFin)
+    obtain ⟨v6, argumentInProof_181⟩ := neIffMulNeZeroIff (u := η s.1) (v := θ s.2) ⟨_, fun v => v6 (by rw [gLePow, v, zero_smul]; rfl), gLePow⟩ (n1 _ hCardEqCardFin)
       (hb.model.ne _ v2)
-    obtain ⟨⟨γ, -, hAlgebraMapIdentity_21⟩, γ', -, hResidue⟩ := And.intro (s1 _ hs.1 _ hCardEqCardFin v6) ((hb.sep _ hs.2 _ v2).1 isDedekindDomainHeightOneSpectrum)
+    obtain ⟨⟨γ, -, hAlgebraMapIdentity_21⟩, γ', -, hResidue⟩ := And.intro (s1 _ hs.1 _ hCardEqCardFin v6) ((hb.sep _ hs.2 _ v2).1 argumentInProof_181)
     exact ⟨(γ, γ'), Prod.ext hAlgebraMapIdentity_21.symm hResidue.symm⟩
   · have := u (.inr (.inl (i', ⟨P, m⟩)))
     rw [Sum.elim_inr, Sum.elim_inl, e2] at this

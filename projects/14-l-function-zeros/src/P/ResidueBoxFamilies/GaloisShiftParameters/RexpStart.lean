@@ -18,7 +18,7 @@ noncomputable def iicRexp_2 (sh : G → ℕ → ℝ) (K0 : ℕ) (T : ℝ) (f g :
       Real.log p * ∑ c : G, sh c p * ∑ τ : G,
         ∫ u in (0 : ℝ)..T, f τ (u - j * Real.log p) * g (c ^ j * τ) u * rexp (-u)
 
-theorem artinLSeriesEqIicRexp (sh : G → ℕ → ℝ) (K0 : ℕ) (T : ℝ) (f : G → ℝ → ℝ) :
+theorem iicRexp_eq_iicRexp_2_self (sh : G → ℕ → ℝ) (K0 : ℕ) (T : ℝ) (f : G → ℝ → ℝ) :
     ArtinLSeries.iicRexp sh K0 T f = iicRexp_2 sh K0 T f f := rfl
 
 def lamInProof (f : G → ℝ → ℝ) : Prop :=

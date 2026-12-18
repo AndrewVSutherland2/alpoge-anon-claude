@@ -59,7 +59,7 @@ private theorem mulEqAdd_165 (e R : ℕ) (p : Fin (2 * R) × Fin e) :
   simp [finProdFinEquivFinCongr, finProdFinEquiv]
   ring
 
-private theorem submoduleSystemEqOne (w₀ : K[X]) (hw₀ : w₀.coeff 0 ≠ 0) (e R : ℕ) :
+private theorem exists_mul_coeffMatrix_eq_one (w₀ : K[X]) (hw₀ : w₀.coeff 0 ≠ 0) (e R : ℕ) :
     ∃ Ψ : Matrix (Fin (2 * R) × Fin e) (Fin (2 * (e * R))) K,
       Ψ * matrixInProof_926 (X ^ e * w₀) e R (2 * (e * R)) = 1 := by
   classical
@@ -329,7 +329,7 @@ theorem matrixOnePoint (hFG : IsCoprime F G) (hδ : 1 ≤ maxNatDegree F G) (hψ
   have hw₀ : w₀.coeff 0 ≠ 0 := by
     rw [ofComplexInProof_10, Polynomial.mul_coeff_zero]
     exact mul_ne_zero hMulZeroDistinct hCoeffDistinct_10
-  obtain ⟨Ψ, hΨ⟩ := submoduleSystemEqOne w₀ hw₀ e R
+  obtain ⟨Ψ, hΨ⟩ := exists_mul_coeffMatrix_eq_one w₀ hw₀ e R
   set A : Fin e → M.Sub (Fin (2 * R)) := fun r => 𝔟.supportMemIdeal (toZeroMatrix ((0 : K) : OnePoint K)) (2 * R) ⊓ mulEqPrime (v r) R
     with hA
   set Φ := matrixInProof_926 (X ^ e * w₀) e R (2 * (e * R)) with hΦ

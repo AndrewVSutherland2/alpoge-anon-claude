@@ -399,7 +399,7 @@ private theorem yMembership_23 {K F ι : Type} [Field K] [CharZero K] [Field F]
   rw [htop] at hle
   exact hle trivial
 
-theorem adjoinRange_3 : LangConditionCondition_3 := by
+theorem adjoinRange_3 : MemRingOfSized := by
   intro updateInProof_19 integralNormalizationInProof F ι _ _ _ 𝒢 a X L t hr ht htop f hf
   refine ⟨?_, hf⟩
   set R := Algebra.adjoin ℚ (Set.range 𝒢.T) with hSubmoduleConditionEqMaxSubmodule

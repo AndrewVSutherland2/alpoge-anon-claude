@@ -5,7 +5,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroMatrixToNNRealData
 public import P.ResidueBoxFamilies.RationalPointProperty.SubmoduleLeAdd
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictLog
 public import P.ResidueBoxFamilies.RationalPointProperty.ZModRpowNonneg
 public import P.ResidueBoxFamilies.RationalPointProperty.RestrictGtCard
@@ -24,7 +24,7 @@ namespace ArtinLSeries.Base.SubringMatrixCondition_2.NatCastCeilEqCeilToNNRealOn
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.ResidueFamilyEstimates ArtinLSeries.RampProfiles ArtinLSeries.Filter
 
-private theorem artinLSeriesLog_2 {m : ℕ} (hm : 1 ≤ m) {η : ℝ} (hη : 0 < η) (kl i : ℕ) :
+private theorem subringLamCondition_rampMatrix {m : ℕ} (hm : 1 ≤ m) {η : ℝ} (hη : 0 < η) (kl i : ℕ) :
     (ArtinLSeries.RampProfiles.logbPrimeSmul m η (-(kl : ℤ)) i).SubringLamCondition m (-(kl : ℤ)) ⌈Real.log 2 / η⌉ := by
   have hr0 : (0 : ℝ) < m := Nat.cast_pos.2 (by omega)
   have hE : (0 : ℤ) ≤ ⌈Real.log 2 / η⌉ :=
@@ -92,7 +92,7 @@ theorem ofApplyLeLog {h η ε : ℝ} (hh : 0 < h) (hη : 0 < η) (existsCongr : 
       (∀ j μ, (logbPrimeSmul m η (-(kl : ℤ)) i).of_applyInProof h η j μ ≤ 1) ∧
       ∀ n : ℕ, m ≤ n → rangeIoi n ((logbPrimeSmul m η (-(kl : ℤ)) i).of_applyInProof h η) ((logbPrimeSmul m η (-(kl : ℤ)) i).of_applyInProof h η) ≤
         m * (Real.log ε⁻¹ + 2) := by
-  have hP : (logbPrimeSmul m η (-(kl : ℤ)) i).SubringLamCondition m (-(kl : ℤ)) ⌈Real.log 2 / η⌉ := artinLSeriesLog_2 hm hη kl i
+  have hP : (logbPrimeSmul m η (-(kl : ℤ)) i).SubringLamCondition m (-(kl : ℤ)) ⌈Real.log 2 / η⌉ := subringLamCondition_rampMatrix hm hη kl i
   have h0 : 0 ≤ Real.log 2 / η := div_nonneg (Real.log_nonneg one_le_two) hη.le
   have hLogIdentity_403 : (⌈Real.log 2 / η⌉ : ℤ) = (hMap : ℤ) := by
     rw [hLogIdentity_7]

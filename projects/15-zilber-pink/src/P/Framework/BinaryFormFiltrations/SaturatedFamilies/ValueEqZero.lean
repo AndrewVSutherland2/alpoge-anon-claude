@@ -107,11 +107,11 @@ private theorem matrixZModIdentity_29 (e : ℕ) {p : K × K} (hp : p ≠ 0) :
       FiniteMassSubmoduleSystem.rank (M := M) ((D.saturatedHull e).fiber p ⊓ (D.saturatedFiltration.fiber p).step (D.sumR - i)) =
         FiniteMassSubmoduleSystem.rank (M := M) ((D.saturatedFiltration.fiber p).step (D.sumR - i)) := fun i hi => by
     rw [stepEqAdd_2,
-      inf_eq_right.2 (SaturatedFamily.iSupMonoSubmoduleSystemLe (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by simp at hi; omega)) p)]
+      inf_eq_right.2 (SaturatedFamily.fiber_mono (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by simp at hi; omega)) p)]
   have h3 : ∀ i ∈ Finset.range (2 * D.sumR),
       FiniteMassSubmoduleSystem.rank (M := M) ((D.saturatedHull e).fiber p ⊓ (D.saturatedFiltration.fiber p).step (D.sumR - (e + i : ℕ))) =
         D.matrixZMod e := fun i _ => by
-    rw [stepEqAdd_2, inf_eq_left.2 (SaturatedFamily.iSupMonoSubmoduleSystemLe (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by omega)) p),
+    rw [stepEqAdd_2, inf_eq_left.2 (SaturatedFamily.fiber_mono (AntiSumRangeSuccTheory.isSaturatedBound_2 D (by omega)) p),
       SaturatedFamily.tendstoNhdsUniqueEq _ hp, isSaturatedEqMatrixZMod]
   rw [Finset.sum_congr rfl h2, ← D.rangeIdentity_12 hp, Finset.sum_congr rfl h3, Finset.sum_const,
     Finset.card_range, nsmul_eq_mul, SaturatedFamily.tendstoNhdsUniqueEq _ hp, isSaturatedEqMatrixZMod] at h1

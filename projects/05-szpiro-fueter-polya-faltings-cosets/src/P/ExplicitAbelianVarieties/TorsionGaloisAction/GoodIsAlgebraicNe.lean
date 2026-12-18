@@ -81,7 +81,7 @@ theorem vMemSubmodule_7 {p : ℕ} [Fact p.Prime] {ι : AlgebraicClosureCarrier �
   exact (inv_smul_smul₀ (fun o : u = 0 => by
     rw [o, map_zero, norm_zero] at one; exact one.not_gt one_pos) v).symm
 
-theorem abcAndLogarithmicRadicalBound {w : heightOneSpectrum_2 K} (E : CharZeroIsAlgClosedCondition_7 w) (e : AlgebraicClosureCarrier →+* ℂ) {T : Type}
+theorem exists_rational_coords_of_unramified {w : heightOneSpectrum_2 K} (E : CharZeroIsAlgClosedCondition_7 w) (e : AlgebraicClosureCarrier →+* ℂ) {T : Type}
     {v : T → Fin n → AlgebraicClosureCarrier}
     (int : ∀ t i, v t i ∈ padicEmbeddingValuationSubring E.e) (intermediateFieldAlgebraicNumbers : ∀ (γ : explicitBoundsDimCondition K) t, ∃ t',
       γ.1 ∘ v t = v t')

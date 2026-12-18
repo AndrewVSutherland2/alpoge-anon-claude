@@ -161,7 +161,7 @@ def ConeNumberFieldCondition_19 (F : ℕ → ℕ) : Prop :=
       (∀ v, logHeight ![(1 : L'), D.valuationIdentity_4 t y v] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1)) →
       logHeight ![(1 : L'), D.G] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1) →
       0 < n → Real.log n ≤ C₀ * (logHeightFinrank t + 1) →
-      ∃ S : Finset ℕ, (∀ q ∈ S, q.Prime) ∧ D.PrimeIsDedekindDomainCondition S n t y ∧
+      ∃ S : Finset ℕ, (∀ q ∈ S, q.Prime) ∧ D.UnitsIntegralOutside S n t y ∧
         ∑ q ∈ S, Real.log q ≤ F N * (logHeightFinrank t + 1)
 
 def ConeNumberFieldCondition_13 (c₀ F : ℕ → ℕ) : Prop :=
@@ -171,7 +171,7 @@ def ConeNumberFieldCondition_13 (c₀ F : ℕ → ℕ) : Prop :=
       (t : 𝒞.θ → L) (y : 𝒞.η → L') (D : PadicValNatData 𝒞 L L') (n : ℤ) (S : Finset ℕ),
       𝒞.FinrankIntermediateFieldCondition d K a₀ α t y → D.IntermediateFieldAdjoinCondition_7 g t y → D.ExpValuationIdentityCondition C₀ t y →
       (∀ v, logHeight ![(1 : L'), D.valuationIdentity_4 t y v] / finrank ℚ L' ≤ C₀ * (logHeightFinrank t + 1)) →
-      (∀ q ∈ S, q.Prime) → D.PrimeIsDedekindDomainCondition S n t y → ∑ q ∈ S, Real.log q ≤ C₀ * (logHeightFinrank t + 1) →
+      (∀ q ∈ S, q.Prime) → D.UnitsIntegralOutside S n t y → ∑ q ∈ S, Real.log q ≤ C₀ * (logHeightFinrank t + 1) →
       ∃ subringMvPowerSeries : PadicValNatData 𝒞 L L', subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y ∧ subringMvPowerSeries.PadicValNatAdjoinCondition S (c₀ N) t y ∧
         logHeight ![(1 : L'), subringMvPowerSeries.padicValNatInProof] / finrank ℚ L' ≤ F N * (logHeightFinrank t + 1) ∧
         logHeight ![(1 : L), subringMvPowerSeries.polynomialMvPolynomial] / finrank ℚ L ≤ F N * (logHeightFinrank t + 1) ∧
@@ -233,7 +233,7 @@ def ConeNumberFieldCondition_15 (F : ℕ → ℕ → ℕ) : Prop :=
     ∀ (L L' : Type) [Field L] [NumberField L] [Field L'] [NumberField L'] [Algebra L L']
       (t : 𝒞.θ → L) (y : 𝒞.η → L') (D subringMvPowerSeries : PadicValNatData 𝒞 L L') (n boxSubmoduleZMod : ℤ) (S : Finset ℕ),
       𝒞.FinrankIntermediateFieldCondition d K a₀ α t y → D.IntermediateFieldAdjoinCondition_7 g t y → D.ExpValuationIdentityCondition C₀ t y →
-      (∀ q ∈ S, q.Prime) → D.PrimeIsDedekindDomainCondition S n t y → 0 < n →
+      (∀ q ∈ S, q.Prime) → D.UnitsIntegralOutside S n t y → 0 < n →
       subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y → subringMvPowerSeries.PadicValNatAdjoinCondition S c₀ t y → 0 < boxSubmoduleZMod →
       (∀ q ∈ S, padicValInt q boxSubmoduleZMod ≤ padicValNat q c₀) →
       (a' : ℝ) * Real.log n + a * finrank ℚ L' * (g * (logHeight

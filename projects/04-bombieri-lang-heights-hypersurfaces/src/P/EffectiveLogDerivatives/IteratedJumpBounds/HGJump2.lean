@@ -1,4 +1,4 @@
-import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 import P.EffectiveLogDerivatives.IteratedJumpBounds.ComputableFinrankBound
 import P.EffectiveVojtaInequality.ModelProximityRelations.VojtaConst
 

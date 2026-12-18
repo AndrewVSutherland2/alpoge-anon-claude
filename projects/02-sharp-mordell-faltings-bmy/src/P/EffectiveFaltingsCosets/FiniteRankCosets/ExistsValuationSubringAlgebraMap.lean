@@ -22,7 +22,7 @@ theorem localizationEqOfMul {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : �
   have hfieldImpl : ∀ (L : Type) [Field L] [Algebra k L] (ψ : Localization.Away h →ₐ[k] L),
       E.proj (E.map (ψ.comp ι) P) = 0 → T.HasChartCoords (0 : T.Pt L) j fun l => ψ (z l) := by
     intro L _ _ ψ hψ
-    have h1 := T.relativeInequalityAtIff_2 ψ hz
+    have h1 := T.hasChartCoords_map ψ hz
     rwa [← E.proj_map, E.map_map, hψ] at h1
   have hlift : ∀ (L : Type) [Field L] [Algebra k L] (ψ : B →ₐ[k] L), ψ h ≠ 0 →
       ∃ ψ' : Localization.Away h →ₐ[k] L, ψ'.comp ι = ψ := by
@@ -43,10 +43,10 @@ theorem localizationEqOfMul {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : �
   obtain ⟨j₀, e, he⟩ := T.cover (0 : T.Pt k)
   have hej : e j ≠ 0 := by
     intro hej
-    have hELeL := T.relativeInequalityAtIff_2 (Algebra.ofId k L) he
+    have hELeL := T.hasChartCoords_map (Algebra.ofId k L) he
     rw [map_zero] at hELeL
     have h2 := congrFun (T.hXIdentity hELeL hRepIdentity_2) j₀
-    have h3 := (T.relativeInequalityAtIff hELeL).1
+    have h3 := (T.eq_one_and_aeval_eq_zero hELeL).1
     simp only [Algebra.ofId_apply, hej, map_zero, Pi.smul_apply, smul_eq_mul, zero_mul] at h2 h3
     rw [h2] at h3
     exact zero_ne_one h3
@@ -60,10 +60,10 @@ theorem localizationEqOfMul {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : �
       by_cases hSubalgebraIdentity_7 : ψ h = 0
       · rw [map_mul, hSubalgebraIdentity_7, mul_zero]
       obtain ⟨ψ', hψ'⟩ := hlift L ψ hSubalgebraIdentity_7
-      have hELeL := T.relativeInequalityAtIff_2 (Algebra.ofId k L) heImpl
+      have hELeL := T.hasChartCoords_map (Algebra.ofId k L) heImpl
       rw [map_zero] at hELeL
       have h2 := congrFun (T.hXIdentity (hfieldImpl L ψ' (by rw [hψ']; exact hψ)) hELeL) l
-      rw [(T.relativeInequalityAtIff hz).1, map_one, one_smul] at h2
+      rw [(T.eq_one_and_aeval_eq_zero hz).1, map_one, one_smul] at h2
       have h3 : ψ' (IsLocalization.mk' (Localization.Away h) a (⟨h ^ N, N, rfl⟩ : Submonoid.powers h)) = 0 := by
         rw [ha, map_sub, h2, AlgHom.commutes, Algebra.ofId_apply, sub_self]
       have h4 := congrArg ψ' (IsLocalization.mk'_spec (Localization.Away h) a
@@ -75,7 +75,7 @@ theorem localizationEqOfMul {T : MvPolynomialGroupMapIdDualNumberData ρ} {t : �
     rw [← sub_eq_zero, ← ha, IsLocalization.mk'_eq_zero_iff]
     exact ⟨⟨h, Submonoid.mem_powers h⟩, by rw [mul_comm]; exact integerInProof_19⟩
   have hBallEqMemBallSelf : T.HasChartCoords (0 : T.Pt (Localization.Away h)) j z := by
-    have h1 := T.relativeInequalityAtIff_2 (Algebra.ofId k (Localization.Away h)) heImpl
+    have h1 := T.hasChartCoords_map (Algebra.ofId k (Localization.Away h)) heImpl
     rw [map_zero] at h1
     rwa [show z = fun l => Algebra.ofId k _ (((e j)⁻¹ • e) l) from funext fun l => by
       rw [hzlImpl l, Algebra.ofId_apply]]
@@ -116,15 +116,15 @@ theorem existsValuationSubringAlgebraMap_5 {T : MvPolynomialGroupMapIdDualNumber
   have hkill : ∀ p, π p = 0 ↔ ∀ (L : Type) [Field L] [Algebra k L] (u : Fin t → Lˣ) (y : Fin (r' + 1) → L),
       T'.HasChartCoords (φ L (E.submoduleLeSum (.ofMul u))) o y → aeval y p = 0 := fun p => by
     rw [Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem, hJImpl]
-  obtain ⟨PB, logHeightInProof_8⟩ := T'.existsRelativeInequalityAt (x := fun l => π (X l)) ho
+  obtain ⟨PB, logHeightInProof_8⟩ := T'.exists_hasChartCoords (x := fun l => π (X l)) ho
     (by
       rw [← sub_eq_zero, ← map_one π, ← map_sub, hkill]
       intro L _ _ u y hy
-      simp [(T'.relativeInequalityAtIff hy).1])
+      simp [(T'.eq_one_and_aeval_eq_zero hy).1])
     (fun i => by
       rw [hAevalEqDFunLike_2, hkill]
       intro L _ _ u y hy
-      exact (T'.relativeInequalityAtIff hy).2 i)
+      exact (T'.eq_one_and_aeval_eq_zero hy).2 i)
   set P := (φ _).symm PB
   have hψ : ∀ (L : Type) [Field L] [Algebra k L] (u : Fin t → Lˣ) (y : Fin (r' + 1) → L),
       T'.HasChartCoords (φ L (E.submoduleLeSum (.ofMul u))) o y →
@@ -137,7 +137,7 @@ theorem existsValuationSubringAlgebraMap_5 {T : MvPolynomialGroupMapIdDualNumber
       DFunLike.congr_fun (Ideal.Quotient.liftₐ_comp J (aeval y) fun p hp => (hJImpl p).1 hp L u y hy) p
     refine ⟨ψ, hMapNeZeroIffDistinct_2, (φ L).injective ?_⟩
     rw [hφ, show φ _ P = PB from (φ _).apply_symm_apply PB]
-    have h1 := T'.relativeInequalityAtIff_2 ψ logHeightInProof_8
+    have h1 := T'.hasChartCoords_map ψ logHeightInProof_8
     rw [show (fun l => ψ (π (X l))) = y from funext fun l => by rw [hMapNeZeroIffDistinct_2, aeval_X]] at h1
     exact T'.ext h1 hy
   have hdetImpl : ∀ b : MvPolynomial (Fin (r' + 1)) k ⧸ J, (∀ (L : Type) [Field L] [Algebra k L]

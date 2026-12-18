@@ -57,7 +57,7 @@ theorem univLeMatrix_2 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Prim
     rw [hr, zModOnePoint]
   have e1 : conePairing (fibZMod (P : ℕ) C zc (((s : ℤ) : ZMod (P : ℕ)) : OnePoint (ZMod (P : ℕ)))) pointSubmodule_2 =
       conePairing (frobeniusLimit (P : ℕ) submoduleInProof_18 z' ((s : AlgebraicClosureZMod P) : OnePoint (AlgebraicClosureZMod P))) ((w.core P).evalEqZero_2 pointSubmodule_2) := by
-    rw [ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition.matrixIdentity_308 w P C zc _ pointSubmodule_2, hC, hs]
+    rw [ArtinLSeries.BoxTileEstimates.IntegerPointFiber.matrixIdentity_308 w P C zc _ pointSubmodule_2, hC, hs]
   have hValueNonneg_5 : 0 ≤ δ' := dist_nonneg.trans hy
   have elimNode : ∀ v, dist (z (onePoint_8 P ν v)) (z' (onePoint_8 P ν v)) ≤ d v := by
     intro v
@@ -98,7 +98,7 @@ theorem univLeMatrix_2 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (P : Nat.Prim
 
 open Classical in
 theorem cardLeMatrix_8 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (e : InjectiveElimCondition Pl rInProof_4 σ) (st : σ → ℕ → ℝ → ℝ≥0) (n : ℕ)
-    (hst : ∀ α, MeasurableCondition n (st α)) (onePoint_33 : ArtinLSeriesCondition_5 e st) (hle : ∀ α j μ, st α j μ ≤ 1)
+    (hst : ∀ α, MeasurableCondition n (st α)) (onePoint_33 : ProfilesInterlace e st) (hle : ∀ α j μ, st α j μ ≤ 1)
     {lo hi Lp : ℝ} (hsupp : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) (hlo : 1 ≤ lo) (hlh : lo ≤ hi)
     (hhi : hi ≤ 19 / 10 * lo) (hs1 : ∀ α j μ, st α j μ ≠ 0 → 1 < μ ∧ μ < Lp)
     (P : Nat.Primes) [Fact (P : ℕ).Prime] (naturalInProof_35 : 7 ≤ (P : ℕ)) (hLp : Lp ≤ P)

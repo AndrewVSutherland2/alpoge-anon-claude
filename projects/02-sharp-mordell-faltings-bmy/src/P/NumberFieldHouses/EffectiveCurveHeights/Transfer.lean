@@ -5,7 +5,7 @@ import P.AbcPolynomialMethod.GradedOperatorSlices.PrimeConditionDepCoeff
 import P.ResidueGeometry.ResidueBoundAssembly.Arithmetic
 import P.NumberFieldHouses.EffectiveCurveHeights.CardConditionConstantTuple
 import P.NumberFieldHouses.EffectiveCurveHeights.Factorial2
-import P.NumberFieldHouses.EffectiveCurveHeights.HcoefExpPrimePrime
+import P.NumberFieldHouses.EffectiveCurveHeights.ExistsAuxiliarySystemOfHeightGt
 import P.NumberFieldHouses.EffectiveCurveHeights.LeSelfPowMulLeMulLeft
 import P.NumberFieldHouses.EffectiveCurveHeights.HaMulLeMul
 import P.NumberFieldHouses.EffectiveCurveHeights.AddGt
@@ -20,7 +20,7 @@ namespace Arithmetic.SinglePowerCurveHeights
 open NumberField Polynomial D E EffectiveCurveHeights
 
 def sizeMvPolynomial (a N d : ℕ) : ℕ := AbcPolynomialMethod.towerConstantsSize_3 (AbcPolynomialMethod.constantFamilyComparisonConstant_2 AbcPolynomialMethod.arithmeticInProof_7) (10 * d) 1 2
-  (ConstantHAbcStatementCondition.traceEqMul (blockSizeMax a N d))
+  (IntegerCriterionBudgetOfCoprimeBudget.traceEqMul (blockSizeMax a N d))
 
 theorem maxInProof_9 (a N d : ℕ) (hd : 1 ≤ d) : NumberFieldFinrankCondition_11 d (Fin 5) (Fin 2) 2 1 (primeWittVector a N d)
     (max (sizeMvPolynomial a N d) ((10 ^ 4 * blockSizeMax a N d ^ 8 * (sizeMvPolynomial a N d + 1)) ^ 2))
@@ -31,13 +31,13 @@ theorem maxInProof_9 (a N d : ℕ) (hd : 1 ≤ d) : NumberFieldFinrankCondition_
   have lamInProof_92 := mulBoundInProof_32 a N d
   have hKBound : primeWittVector a N d ≤ blockSizeMax a N d := le_trans (Nat.le_self_pow (by norm_num) _) (blockSizeInProof.1 _)
   have hPowEqLeSelfPow_23 : blockSizeMax a N d ≤ blockSizeMax a N d ^ 8 := Nat.le_self_pow (by norm_num) _
-  have hkH : 1000 * blockSizeMax a N d ≤ ConstantHAbcStatementCondition.traceEqMul (blockSizeMax a N d) := by unfold ConstantHAbcStatementCondition.traceEqMul; omega
-  have hι : Fintype.card (ConstantHAbcStatementCondition.ArithmeticCarrier (Fin 5 × Fin d) Unit 1) = 5 * d + 5 := by
+  have hkH : 1000 * blockSizeMax a N d ≤ IntegerCriterionBudgetOfCoprimeBudget.traceEqMul (blockSizeMax a N d) := by unfold IntegerCriterionBudgetOfCoprimeBudget.traceEqMul; omega
+  have hι : Fintype.card (IntegerCriterionBudgetOfCoprimeBudget.ArithmeticCarrier (Fin 5 × Fin d) Unit 1) = 5 * d + 5 := by
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_unit]
-  have hκ : Fintype.card (ConstantHAbcStatementCondition.ArithmeticCarrier_3 (Fin 2 × Fin d) Unit 1) = 2 * d + 2 := by
+  have hκ : Fintype.card (IntegerCriterionBudgetOfCoprimeBudget.ArithmeticCarrier_3 (Fin 2 × Fin d) Unit 1) = 2 * d + 2 := by
     simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_unit]
-  have hQ := iteratedPreimageIsPullback (ConstantHAbcStatementCondition.ArithmeticCarrier (Fin 5 × Fin d) Unit 1) (ConstantHAbcStatementCondition.ArithmeticCarrier_3 (Fin 2 × Fin d) Unit 1) Unit 2 1 (10 * d)
-    (ConstantHAbcStatementCondition.traceEqMul (blockSizeMax a N d)) (by omega) (by omega) (by rw [Fintype.card_unit]; omega) (by omega) (by omega)
+  have hQ := iteratedPreimageIsPullback (IntegerCriterionBudgetOfCoprimeBudget.ArithmeticCarrier (Fin 5 × Fin d) Unit 1) (IntegerCriterionBudgetOfCoprimeBudget.ArithmeticCarrier_3 (Fin 2 × Fin d) Unit 1) Unit 2 1 (10 * d)
+    (IntegerCriterionBudgetOfCoprimeBudget.traceEqMul (blockSizeMax a N d)) (by omega) (by omega) (by rw [Fintype.card_unit]; omega) (by omega) (by omega)
     (by norm_num) (by omega) (by omega)
   have hC := cardConditionConstantTuple (Fin 5 × Fin d) (Fin 2 × Fin d) Unit 2 1 (blockSizeMax a N d) _ _
     (by rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_fin]; omega)

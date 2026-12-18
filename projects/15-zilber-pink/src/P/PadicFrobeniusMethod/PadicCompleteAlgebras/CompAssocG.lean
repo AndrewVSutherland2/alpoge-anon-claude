@@ -201,7 +201,7 @@ theorem valueEqZero_259 (h : DenEqvCondition D D d α) {x : MatrixMvPolynomialCo
   have t : idealEqFinrank α⁻¹ *ᵥ comapIdentity y = comapIdentity (algebraicIndependentEqZero α⁻¹ y) := funext fun i => by simp [idealEqFinrank, algebraicIndependentEqZero, comapIdentity, mulVec, dotProduct]
   rw [Dt.ofRealIdentity_2, ← one_mulVec (comapIdentity y), ← mulEqOne_7 h, ← mulVec_mulVec, mulVec_mulVec x, ← k, ← mulVec_mulVec, t]
   exact (congrArg _ i).trans (mulVec_zero _)
-theorem mulVecMulVecSubmoduleSystem (h : DenEqvCondition D D d β) (u : DisjointRenamingCondition e.w D α) (v : DisjointRenamingCondition e.w D β) : DisjointRenamingCondition e.w D (α * β) := fun x c => by
+theorem preservesIntegral_mul (h : DenEqvCondition D D d β) (u : DisjointRenamingCondition e.w D α) (v : DisjointRenamingCondition e.w D β) : DisjointRenamingCondition e.w D (α * β) := fun x c => by
   rw [castEqMatrix, ← mulVec_mulVec]
   exact (v x c).trans (u _ (valueEqZero_259 h c))
 theorem sumMemMulMem_3 (h : PIntegralAutomorphism D p β) : DisjointRenamingCondition e.w D β := by
@@ -220,7 +220,7 @@ theorem sumMemMulMem_3 (h : PIntegralAutomorphism D p β) : DisjointRenamingCond
 theorem coprimeOneLeftSucc (h : DenEqvCondition D D d α) (u : DisjointRenamingCondition e.w D α) (N : ℕ) : DenEqvCondition D D (d ^ N) (α ^ N) ∧ DisjointRenamingCondition e.w D (α ^ N) := by
   induction N with
   | zero => exact ⟨botLtIdentity, sumMemMulMem_3 ⟨1, Nat.coprime_one_left p, botLtIdentity⟩⟩
-  | succ N ih => rw [pow_succ, pow_succ]; exact ⟨mulApplyOfRealAdd ih.1 h, mulVecMulVecSubmoduleSystem h ih.2 u⟩
+  | succ N ih => rw [pow_succ, pow_succ]; exact ⟨mulApplyOfRealAdd ih.1 h, preservesIntegral_mul h ih.2 u⟩
 theorem mulIdentityMatIdentityEq {β' τ h} (k : matrixInProof_3.DimFinrankCondition e.w e.𝔱 3 h τ) (u : α * β = β' * (τ * e.δ ^ N)) : algebraicIndependentEqZero α (algebraicIndependentEqZero β D.y₀) = algebraicIndependentEqZero β' D.y₀ := by
   rw [← mulIdentity_6, u, mulIdentity_6, matIdentity (e := e) fun x m => ?_]
   rw [← mulVec_mulVec, show e.δ ^ N *ᵥ x = x from N.rec (one_mulVec x) fun N ih => by
@@ -242,7 +242,7 @@ theorem submonoidClosure {E₀ M} {a a' : MvPolynomialTotalDegreeCondition e (3 
   have k := coprimeOneLeftSucc f.del.1 f.del.2 N
   refine ⟨?_, x, x', ε, ε', ν, s, hs, e1, f1, l, Matrix.map_injective e.w.V.subtype_injective (gIdentity u ?_), ⟨e2, e3Impl, e5⟩, f2, f3Impl, f5⟩
   · rw [← mul_one α, ← mulEqOne_3 hb, ← mul_assoc, powBoundInProof_18]
-    exact mulVecMulVecSubmoduleSystem (addIff hb) (mulVecMulVecSubmoduleSystem (mulApplyOfRealAdd powBoundInProof k.1) (sumMemMulMem_3 ⟨d, cd, hb'⟩) (mulVecMulVecSubmoduleSystem k.1 q k.2)) (sumMemMulMem_3 ⟨d, cd, addIff hb⟩)
+    exact preservesIntegral_mul (addIff hb) (preservesIntegral_mul (mulApplyOfRealAdd powBoundInProof k.1) (sumMemMulMem_3 ⟨d, cd, hb'⟩) (preservesIntegral_mul k.1 q k.2)) (sumMemMulMem_3 ⟨d, cd, addIff hb⟩)
   obtain ⟨t, rfl⟩ := gEqDiagonal ht
   obtain ⟨s, rfl⟩ := gEqDiagonal hs.1
   have cm : diagonal t * padicIntDistinct e (diagonal s * sumSubDistribSubEqAddNegGt p e.H e.μ N ν e.W) = padicIntDistinct e (diagonal s * sumSubDistribSubEqAddNegGt p e.H e.μ N ν e.W) * diagonal t := by

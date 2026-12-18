@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries2
+public import P.ResidueBoxFamilies.OrderReduction.BinaryFormNodeApproximation
 public import P.ResidueBoxFamilies.OrderReduction.SqrtLePow
 public import P.ResidueBoxFamilies.OrderReduction.LogBound2
 
@@ -40,8 +40,8 @@ theorem existsLogSqrt (C : ℝ) (mvPolynomialBound cN : ℕ) : ∃ c₀ : ℕ, �
         (sD + Real.log a * endInProof +
                  12 * R₀ * k ^ 2 * Real.log (2 * ⌈Hn⌉₊) *
                    (2 * ((t : ℝ) * (o + 3 * realInProof_39) + 4 + t * (ε + 9 * ϖ + 20 / T) * Real.sqrt M +
-                     Real.sqrt (artinLSeries_47 mvPolynomialBound Θ M ⌊T ^ (1 / 100 : ℝ)⌋₊ h ϖ t T) / ⌊T ^ (1 / 100 : ℝ)⌋₊) + b) +
-                 4 * R₀ * k ^ 2 * Real.log (2 * ⌈Hn⌉₊) * artinLSeries_47 mvPolynomialBound Θ M ⌊T ^ (1 / 100 : ℝ)⌋₊ h ϖ t T /
+                     Real.sqrt (errorTerm mvPolynomialBound Θ M ⌊T ^ (1 / 100 : ℝ)⌋₊ h ϖ t T) / ⌊T ^ (1 / 100 : ℝ)⌋₊) + b) +
+                 4 * R₀ * k ^ 2 * Real.log (2 * ⌈Hn⌉₊) * errorTerm mvPolynomialBound Θ M ⌊T ^ (1 / 100 : ℝ)⌋₊ h ϖ t T /
                    ((⌊T ^ (1 / 100 : ℝ)⌋₊ : ℝ) * b) +
                  C * k * (2 * R₀ : ℕ) ^ 2 * Real.log (Real.exp 1 * k) +
                  C * k ^ 2 * (2 * R₀ : ℕ) * Real.log (2 * a * ⌈Hn⌉₊ * k * (2 * R₀ : ℕ))) / (k * t) ≤
@@ -128,9 +128,9 @@ theorem existsLogSqrt (C : ℝ) (mvPolynomialBound cN : ℕ) : ∃ c₀ : ℕ, �
   have h32 : (t : ℝ) ^ ((3 : ℝ) / 2) = s ^ 3 := by
     rw [hs_defImpl, Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul (NNReal.coe_nonneg t)]
     norm_num
-  set err := artinLSeries_47 mvPolynomialBound Θ M mvPolynomialIff h ϖ t T with errArtinLSeries
+  set err := errorTerm mvPolynomialBound Θ M mvPolynomialIff h ϖ t T with errArtinLSeries
   have hErrBound : err = Θ ^ mvPolynomialBound * M * (mvPolynomialIff * h * t * ϖ + h ^ 2 + M * mvPolynomialIff ^ 2 * s ^ 3 + mvPolynomialIff ^ 2 * t ^ 2 / T) := by
-    rw [errArtinLSeries, artinLSeries_47, h32]
+    rw [errArtinLSeries, errorTerm, h32]
   have hUnfoldIdentity_2 : 0 ≤ err := by
     rw [hErrBound]
     apply mul_nonneg (mul_nonneg (pow_nonneg hFrameIdentity_4.le _) (Nat.cast_nonneg _))

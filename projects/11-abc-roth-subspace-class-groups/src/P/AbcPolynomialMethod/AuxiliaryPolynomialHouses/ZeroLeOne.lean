@@ -166,9 +166,9 @@ theorem supportHouseLeMul {t : ℕ} (hN : 2 ≤ N) (B : Fin q → Matrix (Fin N)
         zero_le_one zero_le_one hF1Impl hDe coefficientNormInProof hH hM1 hExpEqOneLeExp_2
       exact hb.trans (by nlinarith)
     · show supportHouse_4 (X InrCarrierCarrier.existsMatrixTrace - X InrCarrierCarrier.maxLeRange * ∏ g : InrCarrier_2 N q (kappa5 N t), X (InrCarrierCarrier.u g) ^
-        arithmeticRoth_7 N q t g :
+        indexExponent N q t g :
         MvPolynomial (InrCarrierCarrier N q d (kappa5 N t)) (𝓞 F)) ≤ _
-      have hp : supportHouse_4 (∏ g : InrCarrier_2 N q (kappa5 N t), X (InrCarrierCarrier.u g) ^ arithmeticRoth_7 N q t g :
+      have hp : supportHouse_4 (∏ g : InrCarrier_2 N q (kappa5 N t), X (InrCarrierCarrier.u g) ^ indexExponent N q t g :
           MvPolynomial (InrCarrierCarrier N q d (kappa5 N t)) (𝓞 F)) ≤ 1 :=
         (supportHouseBound_9 _ _).trans (Finset.prod_le_one₀ (fun _ _ => supportHouseNonneg_2 _)
           (fun g _ => OneLeExpHouseTheory.supportHouseLeOne_4 _ _))
@@ -194,9 +194,9 @@ theorem supportHouseLeMul {t : ℕ} (hN : 2 ≤ N) (B : Fin q → Matrix (Fin N)
         (N : ℝ) * 1 * 1 * maxHouse B * Real.exp (Arithmetic.intLogHeight M) ^ kappa5 N t * 1 := by ring
     exact hb.trans (by rw [e]; nlinarith)
   · fin_cases k
-    · show supportHouse_4 ((∑ g : InrCarrier_2 N q (kappa5 N t), X (InrCarrierCarrier.A g) * mvPolynomialInProof_131 (𝓞 F) (arithmeticRoth_7 N q t) g) -
+    · show supportHouse_4 ((∑ g : InrCarrier_2 N q (kappa5 N t), X (InrCarrierCarrier.A g) * mvPolynomialInProof_131 (𝓞 F) (indexExponent N q t) g) -
         C (M : 𝓞 F) ^ kappa15 N q t : MvPolynomial (InrCarrierCarrier N q d (kappa5 N t)) (𝓞 F)) ≤ _
-      have hs : supportHouse_4 (∑ g : InrCarrier_2 N q (kappa5 N t), X (InrCarrierCarrier.A g) * mvPolynomialInProof_131 (𝓞 F) (arithmeticRoth_7 N q t)
+      have hs : supportHouse_4 (∑ g : InrCarrier_2 N q (kappa5 N t), X (InrCarrierCarrier.A g) * mvPolynomialInProof_131 (𝓞 F) (indexExponent N q t)
           g :
           MvPolynomial (InrCarrierCarrier N q d (kappa5 N t)) (𝓞 F)) ≤ kappa20 N q t :=
         (supportHouseBound_8 _ _).trans ((Finset.sum_le_sum fun g _ =>

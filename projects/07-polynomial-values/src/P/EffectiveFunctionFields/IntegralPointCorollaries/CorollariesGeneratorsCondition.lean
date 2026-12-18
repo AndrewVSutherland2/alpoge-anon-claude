@@ -1,7 +1,7 @@
 module
 public import P.EffectiveFunctionFields.IntegralPointCorollaries.LiftCondition
 public import P.DiophantineApplications.RationalDistanceSets.RationalDistanceNearLineOrCircle
-public import P.EffectiveLogDerivatives.AckermannBounds.ValuationConditionJumpAckCondition
+public import P.EffectiveLogDerivatives.AckermannBounds.HeightBoundSteps
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 
 @[expose] public section

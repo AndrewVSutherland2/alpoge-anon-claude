@@ -1,6 +1,6 @@
 module
 public import P.EffectiveHeightBounds.FormHeights.RangeSupAlgebraMap
-public import P.EffectiveHeightBounds.FormHeights.ArithmeticRoth6
+public import P.EffectiveHeightBounds.FormHeights.SimultaneousApproximationForms
 public import P.EffectiveHeightBounds.FormHeights.UnfoldLogNonneg
 
 @[expose] public section
@@ -44,13 +44,13 @@ private theorem unfoldFormHeightLe {n r : ℕ} (e : ℕ) (α : Fin n → K) (P :
   linarith
 
 private theorem evalNeZero_64 {R : ℕ → ℕ → ℕ → ℕ} (hR : ComputableCondition_10 R) {n e d : ℕ}
-    (hd : Module.finrank ℚ K = d) (α : Fin n → K) (P : Fin n → Polynomial K) (hα : ArithmeticRothCondition α)
+    (hd : Module.finrank ℚ K = d) (α : Fin n → K) (P : Fin n → Polynomial K) (hα : IsNondegenerateBases α)
     (hdegImpl : ∀ i, (P i).natDegree ≤ e) {k : ℕ}
     (hk : ((rangeSup_5 R n e d : ℝ) + 1) * (1 + formHeightCoeff e α P + Real.log |(discr K : ℝ)|) ≤ k)
     {r : ℕ} (g : Fin r → Fin n) (hg : Function.Injective g) (hNeInProof : ∀ j, (P (g j)).eval (k : K) ≠ 0)
     (hr : 0 < r) : ∑ j, (P (g j)).eval (k : K) * α (g j) ^ k ≠ 0 := by
   intro h0
-  have hα' : ArithmeticRothCondition (α ∘ g) :=
+  have hα' : IsNondegenerateBases (α ∘ g) :=
     ⟨fun j => hα.1 _, fun i j hij q hq => hα.2 _ _ (hg.ne hij) q hq⟩
   have hb := hR r e d K hd (α ∘ g) (P ∘ g) hα' (fun j => hdegImpl _) (k : ℤ)
     (by simpa [Function.comp_apply, zpow_natCast] using h0) ⟨⟨0, hr⟩, by simpa using hNeInProof _⟩

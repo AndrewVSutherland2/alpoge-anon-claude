@@ -9,7 +9,7 @@ open Finset hPowIdentity_7 Classical
 open Fintype (card)
 set_option linter.unusedSectionVars false
 noncomputable section
-variable {𝓦 : ZeroRelativeInequalityAtSubmodule} {V P S J E H G Λ : Type} [Fintype V] [Fintype S] [Fintype J] [Fintype E]
+variable {𝓦 : TensorClass} {V P S J E H G Λ : Type} [Fintype V] [Fintype S] [Fintype J] [Fintype E]
   [Fintype H] [Fintype G]
 
 lemma mvPolynomialEqZero_2 (t : Prop) (l : Λ) : 𝓦.Mem Λ fun a => adjoinEqTop (t → a l = 0) := by

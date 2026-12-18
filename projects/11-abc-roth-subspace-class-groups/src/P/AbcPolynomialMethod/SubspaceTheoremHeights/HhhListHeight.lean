@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.SubspaceTheoremHeights.ArithmeticRoth
+import P.AbcPolynomialMethod.SubspaceTheoremHeights.SubspaceTheoremHyperplaneForm
 import P.AbcPolynomialMethod.SubspaceTheoremHeights.HeightLogHeight
 import P.AbcPolynomialMethod.SubspaceTheoremHeights.FinitePlaceMult
 import P.AbcPolynomialMethod.SubspaceTheoremHeights.PowNonneg

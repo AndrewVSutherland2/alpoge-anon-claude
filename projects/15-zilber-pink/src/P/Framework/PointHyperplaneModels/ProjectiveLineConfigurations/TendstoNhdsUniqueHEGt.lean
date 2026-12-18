@@ -50,7 +50,7 @@ theorem onePointLab {n n' : OneCoordFiltration M} (hn : L2Filtration.IsOpposite 
     L2Filtration.PairingsCancelOnSteps n n' (frobeniusLimit p N z s) := fun a =>
   stepMembership_4 p N (𝒟 := {S | L2Filtration.PairingsCancelAt n n' S}) hn.supClosedInclusion.2.1 hn.supClosedInclusion.1
     hn.supClosedInclusion.2.2.2.2 (fun D hD q hq b =>
-        wordSubmoduleSystem n n' hn D (fun v => hD v) q hq b) hk s a
+        pairingsCancelOnSteps_saturatedFiltration n n' hn D (fun v => hD v) q hq b) hk s a
 
 omit [Infinite K] in
 private theorem stepIdentity_93 {φ : ℝ → ℝ} (h : L2Filtration.PrimesPminLogPminData φ) (x : OneCoordFiltration M) {a c : ℝ}

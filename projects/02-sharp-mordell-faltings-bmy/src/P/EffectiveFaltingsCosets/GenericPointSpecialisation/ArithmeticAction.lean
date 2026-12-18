@@ -68,7 +68,7 @@ def MvPolynomialIsHomogeneousCondition_8 (A : Set (S.G.Point S.E)) (δ : S.G.Poi
 
 def MvPolynomialEvalCondition_8 (P : S.G.Point K) (A : Set (S.G.Point S.E)) : Prop := A ⊆ S.supportMatrix P ∧ S.MvPolynomialIsHomogeneousCondition_8 A P
 
-def StepSubmoduleSystemCondition (P : S.G.Point K) (δ : S.G.Point L) : Prop :=
+def SatisfiesLogFormRelations (P : S.G.Point K) (δ : S.G.Point L) : Prop :=
   ∀ lam : Fin S.ω.g → S.E,
     (∀ v : Fin S.ω.g → S.E, (∃ D, S.homogeneousRestrictScalars D P = fun a => algebraMap S.E K (v a)) → ∑ a, lam a * v a = 0) →
     ∀ D : Derivation S.E L L, ∑ a, lam a • S.homogeneousRestrictScalars D δ a = 0

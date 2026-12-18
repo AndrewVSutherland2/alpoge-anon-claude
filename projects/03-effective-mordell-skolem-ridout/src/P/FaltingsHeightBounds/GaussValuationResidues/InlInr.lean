@@ -5,7 +5,7 @@ public import P.FaltingsHeightBounds.GaussValuationExtensions.ArithmeticAbelianH
 
 noncomputable section
 
-namespace Arithmetic.AbelianHeights.Dual.MatrixSiegelCondition_74
+namespace Arithmetic.AbelianHeights.Dual.ThetaCharTranslateMul
 
 open Matrix Complex
 
@@ -195,4 +195,4 @@ public theorem _root_.Arithmetic.AbelianHeights.Dual.neMvPolynomial : FilterCond
     field_simp
     ring
 
-end Arithmetic.AbelianHeights.Dual.MatrixSiegelCondition_74
+end Arithmetic.AbelianHeights.Dual.ThetaCharTranslateMul

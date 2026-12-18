@@ -240,7 +240,7 @@ private theorem labLeExp_2 {M Q : Type} [Fintype M] [Fintype Q] (lab : A → M) 
     exact fun v hvImpl w hw => (key v hvImpl).trans (key w hw).symm
   have himgImpl : (integralIdentityIdentity_2 s t (u.labGtRec (fun _ => M) (fun _ => lab) q) k).ZXCondition (a.recGt (.inr l₀) (c
       (.inr l₀)) q) := by
-    refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule (fun v => match v with
+    refine kroneckerMapTraceEnd.ZXCondition.of_pullback (fun v => match v with
         | .inl (.inl l) => .inl l | .inl (.inr l) => .inr (.inl l) | .inr p => .inr (.inr p))
       (by rintro ((l | l) | p) <;> rfl) (fun _ _ => 1)
       (fun v => match v with

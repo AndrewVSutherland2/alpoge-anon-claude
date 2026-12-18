@@ -4,7 +4,7 @@ import P.BombieriLangHeights.DivisorialModels.LogNonneg
 
 noncomputable section
 namespace Arithmetic.ErrSizeTheory
-open NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.IdealSheafHeights Arithmetic.ExplicitHeights.LiftLangCondition
+open NumberField Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.SchemeSetting Arithmetic.CompleteVarieties Arithmetic.CompleteVarieties.IdealSheafHeights Arithmetic.ExplicitHeights.LiftFormValueInequality
 
 namespace RulesConditionUniformCondition
 

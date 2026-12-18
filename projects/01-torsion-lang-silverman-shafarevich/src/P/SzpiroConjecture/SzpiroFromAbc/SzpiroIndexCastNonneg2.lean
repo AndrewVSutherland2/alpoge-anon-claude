@@ -46,7 +46,7 @@ private lemma one_add_mul_inv_eq_two_add (c : ℝ) (hc : 0 < c) :
   field_simp
   ring
 
-theorem szpiroIndexCastNonneg_2 : CorollariesCondition_94 := by
+theorem abs_le_cube_sub_sq_pow_of_naturalInequalityAt : CorollariesCondition_94 := by
   intro hInt isIntegralInProof_181 K hK m x y hxy
   set ε : ℝ := 1 / ((szpiroIndex m : ℝ) + 1) with hε
   have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m

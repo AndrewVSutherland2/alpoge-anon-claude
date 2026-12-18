@@ -106,20 +106,20 @@ variable (s : ℝ) (u : mvPolynomialMatrix A) (m : ℕ)
 def indexNodePow : kroneckerMapTraceEnd := IteNeRightIffFlatTheory.pi fun _ : Fin m => submoduleMatrixSubmodule s (mvPolynomialMatrix.subInProof_9 A) u
 
 variable {m} in
-def cutAndInteriorCoordinates_2 (ω : Fin m → A) (x : Fin m → ∀ v, u.X v) : ∀ v, (indexNodePow s u m).X v :=
+def indexNodePowCoords (ω : Fin m → A) (x : Fin m → ∀ v, u.X v) : ∀ v, (indexNodePow s u m).X v :=
   fun p => cutOutInWeightGt s u (ω p.1) (x p.1) p.2
 
-theorem indexNodePowEqProd (ω x) : (indexNodePow s u m).T (cutAndInteriorCoordinates_2 s u ω x) = ∏ p, u.T (ω p) (x p) :=
+theorem indexNodePowEqProd (ω x) : (indexNodePow s u m).T (indexNodePowCoords s u ω x) = ∏ p, u.T (ω p) (x p) :=
   Fintype.prod_congr (fun p => (submoduleMatrixSubmodule s (mvPolynomialMatrix.subInProof_9 A) u).T (cutOutInWeightGt s u (ω p) (x p))) _ fun p => inlIdentitySumCongrEq s u (ω p) (x p)
 
-theorem indexNodePowEqSum (ω x) : (indexNodePow s u m).supportLeUniv (cutAndInteriorCoordinates_2 s u ω x) = ∑ p, u.supportLeUniv (x p) :=
-  (IteNeRightIffFlatTheory.productSubmodulesEqSum ..).trans (sum_congr rfl fun p _ => inlIdentityZeroAddEq s u (ω p) (x p))
+theorem indexNodePowEqSum (ω x) : (indexNodePow s u m).supportLeUniv (indexNodePowCoords s u ω x) = ∑ p, u.supportLeUniv (x p) :=
+  (IteNeRightIffFlatTheory.supportLeUniv_pi ..).trans (sum_congr rfl fun p _ => inlIdentityZeroAddEq s u (ω p) (x p))
 
 variable {u}
-theorem indexNodePowNeZero (hu : ∃ ω, u.T ω ≠ 0) : (indexNodePow s u m).T ≠ 0 := IteNeRightIffFlatTheory.productSubmodulesNeZero fun _ => valueNeZero_56 s hu
+theorem indexNodePowNeZero (hu : ∃ ω, u.T ω ≠ 0) : (indexNodePow s u m).T ≠ 0 := IteNeRightIffFlatTheory.T_pi_ne_zero fun _ => valueNeZero_56 s hu
 
 theorem indexNodePowEqZMod (hu : ∃ ω, u.T ω ≠ 0) : (indexNodePow s u m).zMod_7 F = m * (submoduleMatrixSubmodule s (mvPolynomialMatrix.subInProof_9 A) u).zMod_7 F := by
-  rw [indexNodePow, IteNeRightIffFlatTheory.productSubmodulesEqSum_2 F _ fun _ => valueNeZero_56 s hu, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
+  rw [indexNodePow, IteNeRightIffFlatTheory.val_pi F _ fun _ => valueNeZero_56 s hu, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
 end cutAndInteriorCoordinates
 
 theorem zModEqLog [Nonempty A] {s : ℝ} (hs : 0 ≤ s) :

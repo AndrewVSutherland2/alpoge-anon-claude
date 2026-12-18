@@ -18,7 +18,7 @@ def CardFintCondition : Prop :=
     {Θ z lo U envInProof US zc : ℝ} {S' : ℝ},
     PowBoundAddBoundLamSqLeData h η β r k₀ → ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc 0 0 0 0 0 → 1 ≤ (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) → 0 ≤ S' →
     S' ≤ Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (1 / 1000 : ℝ) →
-    2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) + 2 * ZeroFreeHalfPlane.toFunToLex (Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (-10 : ℝ)) S' ≤
+    2 / (centerScale h * interpDenominator β r) + 2 * ZeroFreeHalfPlane.toFunToLex (Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (-10 : ℝ)) S' ≤
       C * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))
 
 theorem cardHMdef : CardFintCondition := by
@@ -33,13 +33,13 @@ theorem cardHMdef : CardFintCondition := by
   have hLogLePow_14 : M ≤ T ^ (1 : ℝ) :=
     hR.card_le.trans (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))
   have intermediateFieldInProof_131 : T ≤ h := by simpa using hR.env.maxBound
-  have ha : 2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) ≤ 2 / T := by
-    rcases Nat.eq_zero_or_pos (artinLSeriesCutOutInWeight_2 β r) with h0 | hpos
+  have ha : 2 / (centerScale h * interpDenominator β r) ≤ 2 / T := by
+    rcases Nat.eq_zero_or_pos (interpDenominator β r) with h0 | hpos
     · rw [h0, Nat.cast_zero, mul_zero, div_zero]
       positivity
-    · have hρ : (1 : ℝ) ≤ (artinLSeriesCutOutInWeight_2 β r : ℝ) := by exact_mod_cast hpos
-      have hle : T ≤ artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := by
-        unfold artinLSeriesCutOutInWeight_3
+    · have hρ : (1 : ℝ) ≤ (interpDenominator β r : ℝ) := by exact_mod_cast hpos
+      have hle : T ≤ centerScale h * interpDenominator β r := by
+        unfold centerScale
         nlinarith [mul_nonneg (le_trans hT0Impl.le intermediateFieldInProof_131) (sub_nonneg.2 hρ)]
       exact div_le_div_of_nonneg_left (by norm_num) hT0Impl hle
   have inlInProof_57 : 0 ≤ M * T ^ (-10 : ℝ) := mul_nonneg hM0Impl (Real.rpow_nonneg hT0Impl.le _)
@@ -79,7 +79,7 @@ theorem cardHMdef : CardFintCondition := by
   have he0 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 8 := le_trans (Real.rpow_nonneg hT0Impl.le _) he
   have hOneLeSM : 1 ≤ Real.sqrt M := Real.one_le_sqrt.2 hM1
   have hPowEqLeTrans_3 : 2 / T = 2 * T ^ (-1 : ℝ) := by rw [hinv]; ring
-  calc 2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) + 2 * ZeroFreeHalfPlane.toFunToLex (M * T ^ (-10 : ℝ)) S'
+  calc 2 / (centerScale h * interpDenominator β r) + 2 * ZeroFreeHalfPlane.toFunToLex (M * T ^ (-10 : ℝ)) S'
       ≤ 2 / T + 2 * (2 * T ^ (-3 : ℝ)) := add_le_add ha (by linarith [hk])
     _ ≤ 6 * ResidueFamilyEstimates.oneInProof sc 8 := by rw [hPowEqLeTrans_3]; nlinarith
     _ = 6 * ResidueFamilyEstimates.oneInProof sc 8 * 1 := by ring

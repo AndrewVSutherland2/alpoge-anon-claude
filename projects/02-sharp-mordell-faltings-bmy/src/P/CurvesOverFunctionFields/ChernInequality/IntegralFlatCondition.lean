@@ -216,7 +216,7 @@ theorem sSupGt_2 (arrGt : SubgroupCoreConditionCondition) (pderivGt : PairSubCon
   have comb : ∀ (c : Fin r → Ω) (l : Fin r → L), (∀ j, CondSuccCondition b.1 (c j) (l j)) → ∀ i, _ := fun c l h i =>
     sumIdentity_92 hM (n := n) (i := i) Finset.univ fun j _ => etaleCoordinatesSmulDivAssocLe hM (h j) (submoduleMatrix_20 j i)
   refine ⟨Fintype.linearIndependent_iff.2 fun l hl j => ?_, le_antisymm (Submodule.span_le.2 ?_) fun y hy => ?_⟩
-  · refine (algebraMapInProof_17 (b := b) (l j)).isomorphicImpl ?_
+  · refine (algebraMapInProof_17 (b := b) (l j)).unique ?_
     rw [CondSuccCondition, map_zero, sub_zero]
     refine ((sumBound_8 hon).2 (fun j => algebraMap L Ω (l j)) j).trans_lt ?_
     rw [(arrGt L Ω F t ht hg X b S M hM).2.2.2.1 n (by omega) _

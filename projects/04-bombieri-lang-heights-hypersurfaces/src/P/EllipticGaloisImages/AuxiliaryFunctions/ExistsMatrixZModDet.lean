@@ -286,7 +286,7 @@ theorem DetModularGroupCondition.existsMatrixZModDet_2 (hF : PrimeMatrixConditio
   ·
     intro ψ s hψ hs
     obtain ⟨G₂, hG₂⟩ := H.mvPowerSeriesIdentity_5 hψ s hs
-    have hSLeSubmoduleCompletion : S ψ = mvPowerSeriesSubring c ψ m₀ * G ψ := HasSumMvPowerSeriesCondition.isomorphicImpl (hT ψ hψ).1 (hG ψ hψ)
+    have hSLeSubmoduleCompletion : S ψ = mvPowerSeriesSubring c ψ m₀ * G ψ := HasSumMvPowerSeriesCondition.unique (hT ψ hψ).1 (hG ψ hψ)
     refine ⟨subringInProof_48 p, G ψ * G₂, rfl, fun x => ?_⟩
     rw [hm ψ hψ, finsuppEqE, hSLeSubmoduleCompletion, hG₂]
     congr 2

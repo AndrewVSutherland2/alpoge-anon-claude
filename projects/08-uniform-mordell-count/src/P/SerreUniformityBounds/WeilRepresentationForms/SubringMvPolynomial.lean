@@ -204,7 +204,7 @@ section Integral
 
 variable {L : Subfield ℂ} {v : AbsoluteValue L ℝ} (hvImpl : IsNonarchimedean v)
 
-theorem zModMemAbcAndLogarithmicRadical (hζ : (ZMod.stdAddChar (1 : ZMod p) : ℂ) ∈ L) :
+theorem stdAddChar_mem_unitClosedBallSubringInComplex (hζ : (ZMod.stdAddChar (1 : ZMod p) : ℂ) ∈ L) :
     (ZMod.stdAddChar (1 : ZMod p) : ℂ) ∈ ArithmeticConditionCondition_17.unitClosedBallSubringInComplex hvImpl := by
   refine ⟨⟨_, hζ⟩, rfl, le_of_eq ?_⟩
   have hpowImpl : ((ZMod.stdAddChar (1 : ZMod p) : ℂ)) ^ p = 1 := by
@@ -213,11 +213,11 @@ theorem zModMemAbcAndLogarithmicRadical (hζ : (ZMod.stdAddChar (1 : ZMod p) : �
   have hv1 : v ⟨_, hζ⟩ ^ p = 1 := by rw [← map_pow, hL, map_one]
   exact (pow_eq_one_iff_of_nonneg (v.nonneg _) (Fact.out : p.Prime).ne_zero).1 hv1
 
-theorem abcAndLogarithmicRadicalBound_6 (hW : SubringZModCondition ρ) (hζ : (ZMod.stdAddChar (1 : ZMod p) : ℂ) ∈ L)
+theorem rep_apply_mem_unitClosedBallSubring (hW : SubringZModCondition ρ) (hζ : (ZMod.stdAddChar (1 : ZMod p) : ℂ) ∈ L)
     (hpvImpl : ∀ a : L, (a : ℂ) = p → v a = 1) (g : SL(2, ZMod p)) (x y : ZMod p) :
     ρ g x y ∈ ArithmeticConditionCondition_17.unitClosedBallSubringInComplex hvImpl := by
   have hc : subringInProof_6 p ≤ ArithmeticConditionCondition_17.unitClosedBallSubringInComplex hvImpl :=
-    Subring.closure_le.2 (Set.singleton_subset_iff.2 (zModMemAbcAndLogarithmicRadical hvImpl hζ))
+    Subring.closure_le.2 (Set.singleton_subset_iff.2 (stdAddChar_mem_unitClosedBallSubringInComplex hvImpl hζ))
   obtain ⟨a, ha, hav⟩ := hc (hW.2.1 g x y)
   have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
   have hp1 : v (p : L) = 1 := hpvImpl _ (by simp)
@@ -341,7 +341,7 @@ theorem corollariesLeTrans : ArithmeticConditionCondition_80 := by
     rw [h2, Pi.add_apply] at h1
     linear_combination -h1 / 2
   obtain ⟨L, v, hvImpl, algebraMapCoordBlowupChartRing, hζ, hOneBound_32, hpvImpl, S, hRootsIdentity, hQExpansion_4⟩ := absoluteValueInProof_13 F φ j w p (p ^ 7) hwp hw
-  have hMem_27 := abcAndLogarithmicRadicalBound_6 ρ hvImpl hW hζ hpvImpl
+  have hMem_27 := rep_apply_mem_unitClosedBallSubring ρ hvImpl hW hζ hpvImpl
   have hBoundaryEqCanonicalHeights := fun h : SL(2, ZMod p) =>
     qExpansionInProof_3 p n s (2 * m) κ ρ (matrixZMod_33 J h) (R.image fun g => h⁻¹ * g * h) h L v hp hT hS hW
       (matrixZMod_31 hJImpl h).1 (detDistinct_8 (matrixZMod_31 hJImpl h)).1

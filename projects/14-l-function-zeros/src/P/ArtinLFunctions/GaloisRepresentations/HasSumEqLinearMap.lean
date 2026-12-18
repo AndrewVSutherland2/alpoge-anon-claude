@@ -14,7 +14,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open Complex
 
@@ -86,4 +86,4 @@ theorem hasSumEqLinearMap {W : Type} [AddCommGroup W] [Module ℂ W] [FiniteDime
     refine Finset.prod_congr rfl fun i _ => ?_
     rw [Complex.exp_neg, Complex.exp_log (hNeInProof i)]
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

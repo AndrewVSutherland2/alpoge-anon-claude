@@ -87,7 +87,7 @@ private theorem expGt_14 (M : ℕ) (a : Fin g → ℤ) :
     (continuous_fst.matrix_mulVec continuous_const))).neg.sub
     (continuous_const.mul (continuous_const.dotProduct continuous_snd)))
 
-theorem siegelDvdTrans : ArithmeticAbelianHeightsCondition_367 := by
+theorem thetaMapNearbyPreimage_of_dvd : ArithmeticAbelianHeightsCondition_367 := by
   intro hInj hC g K K₂ hExpSymNonneg hT M hM hdivImpl τ z₀ hτ hz₀ p hp hfp ε hε
   obtain ⟨matrixInProof_967, logDetEqMax, s, r⟩ := p
   change SiegelImpl matrixInProof_967 at hp

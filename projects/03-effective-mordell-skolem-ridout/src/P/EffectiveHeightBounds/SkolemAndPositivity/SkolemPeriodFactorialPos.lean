@@ -39,7 +39,7 @@ theorem skolemPeriodFactorialPos : ComputableConditionCondition_8 := by
   exfalso
   have hN : 0 < N := by omega
   have hR1 : 1 ≤ skolemPeriodFactorial N M := by
-    unfold skolemPeriodFactorial arithmeticRoth_31 factorialInProof_57
+    unfold skolemPeriodFactorial classCoeffBound factorialInProof_57
     have := Nat.factorial_pos N
     exact Nat.succ_le_of_lt (by positivity)
   have hToNNRealEqBy_2 : (1 : ℝ) ≤ skolemPeriodFactorial N M := by exact_mod_cast hR1

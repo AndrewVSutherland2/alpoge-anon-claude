@@ -256,7 +256,7 @@ private lemma mulDivCancelLeft {g M K : ℕ} (hM : 0 < M) (hK : 0 < K)
 
 private lemma matrixDistinct_7 {g M : ℕ}
     (symplecticGroupInProof_21 : MatrixSymplecticGroupCondition_5) (hA : MatrixSymplecticGroupCondition)
-    (hNZ : MatrixSiegelCondition_3) (hM : 0 < M) (hM2 : 2 ∣ M) :
+    (hNZ : ThetaVectorNeZeroEven) (hM : 0 < M) (hM2 : 2 ∣ M) :
     ∃ L : ℕ, 0 < L ∧ ∀ δ ∈ symplecticGroup (Fin g) ℤ, ArithmeticAbelianHeightsCondition_3 L δ →
       ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∃ A : Matrix (Fin g) (Fin g) ℂ,
         ∀ z : Fin g → ℂ, ∃ μ : ℂ, μ ≠ 0 ∧
@@ -373,8 +373,8 @@ private lemma normLeElim {g M : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) (z : Fin 
     norm_le_pi_norm (elimInProof_13 M τ z s r) (Sum.inr c)
 
 theorem dvdTransDvdMulRight (symplecticGroupInProof_19 : ContinuousOnMatrixCondition)
-    (symplecticGroupInProof_21 : MatrixSymplecticGroupCondition_5) (hNZ : MatrixSiegelCondition_3) :
-    MatrixSiegelCondition_153 := by
+    (symplecticGroupInProof_21 : MatrixSymplecticGroupCondition_5) (hNZ : ThetaVectorNeZeroEven) :
+    ThetaMapCompactLocalPreimage := by
   have hA : MatrixSymplecticGroupCondition := castToBlocks_2
   have hRed : MatrixSiegelCondition_8 := arithmeticAbelianHeights_122 castToBlocks_2
     tupleSortSucc eqZeroOrPosOneMem minLtMin_2

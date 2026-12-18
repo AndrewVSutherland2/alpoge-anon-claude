@@ -3,7 +3,7 @@ public import P.ResidueBoxFamilies.RationalPointProperty.Matrix2
 public import P.ResidueBoxFamilies.RationalPointProperty.Matrix
 public import P.ResidueBoxFamilies.RationalPointProperty.SubringIdentityIdentity
 public import P.ResidueBoxFamilies.OrderReduction.ElimBoundHRData
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 public import P.ResidueBoxFamilies.RationalPointProperty.FamZMod
 public import P.ResidueBoxFamilies.RationalPointProperty.MinGt
 public import P.ResidueBoxFamilies.RationalPointProperty.NeZeroLeLog
@@ -13,7 +13,7 @@ public import P.ResidueBoxFamilies.ResidueFamilyEstimates.FamSmul
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.CoefficientNormLeTrans
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
-public import P.ResidueBoxFamilies.RampProfiles.ArtinLSeries
+public import P.ResidueBoxFamilies.RampProfiles.RampProfileShape
 public import P.ResidueBoxFamilies.RationalPointProperty.LogLeOfApply
 public import P.ResidueBoxFamilies.RationalPointProperty.UnfoldDsimp
 

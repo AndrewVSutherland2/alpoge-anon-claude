@@ -1,4 +1,4 @@
-import P.MilnorWoodMethod.BranchedCoverFunctions.EvalDistinctEqComapSubmodule
+import P.MilnorWoodMethod.BranchedCoverFunctions.AffineGraph
 
 noncomputable section
 
@@ -21,14 +21,14 @@ theorem addMemO (n : ℕ) (O : Set (Space (n + 1))) (hO : IsOpen O) (hNeInProof 
     simp [Fin.fin_one_eq_zero j]
   | succ n ih =>
     obtain ⟨ξ, hξ⟩ := hNeInProof
-    have hA : IsOpen {a : Space (n + 2) | evalDistinctEqComapSubmodule a (Fin.tail ξ) ∈ O} :=
+    have hA : IsOpen {a : Space (n + 2) | affineGraph a (Fin.tail ξ) ∈ O} :=
       hO.preimage (differentiableGt_4 _).continuous
-    have hpos : volume {a : Space (n + 2) | evalDistinctEqComapSubmodule a (Fin.tail ξ) ∈ O} ≠ 0 :=
+    have hpos : volume {a : Space (n + 2) | affineGraph a (Fin.tail ξ) ∈ O} ≠ 0 :=
       (hA.measure_pos _ ⟨Pi.single 0 (ξ 0), by rwa [mem_ofPred_eq, singleIdentity_65]⟩).ne'
     intro h
     simp only [evalIdentity_9, eventually_bind, eventually_map] at h
     obtain ⟨a, ha, h⟩ := ((frequently_ae_mem_iff.2 hpos).and_eventually h).exists
-    refine ih (evalDistinctEqComapSubmodule a ⁻¹' O) (hO.preimage (differentiableInProof_3 a).continuous) ⟨_, ha⟩ (h.mono ?_)
+    refine ih (affineGraph a ⁻¹' O) (hO.preimage (differentiableInProof_3 a).continuous) ⟨_, ha⟩ (h.mono ?_)
     rintro L hL ⟨s, hs⟩
     rw [mem_preimage, addEqCons] at hs
     exact hL ⟨s, hs⟩

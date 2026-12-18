@@ -7,10 +7,10 @@ noncomputable section
 namespace Arithmetic.Roth
 open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial
 
-def elimInr_88 (R : ℕ) {n : ℕ} (v : elimInr fun _ : Option (Fin 3) => n) : elimInr fun _ : ArithmeticRothCarrier_2 R => n :=
+def elimInr_88 (R : ℕ) {n : ℕ} (v : elimInr fun _ : Option (Fin 3) => n) : elimInr fun _ : RadicalSystemRel R => n :=
   ⟨(Sum.inl 0, v.1.2), v.2⟩
 
-def elimInr_36 (R : ℕ) {n : ℕ} (v : elimInr fun _ : Option (Fin 3) => n) : elimInr fun _ : ArithmeticRothCarrier R => n :=
+def elimInr_36 (R : ℕ) {n : ℕ} (v : elimInr fun _ : Option (Fin 3) => n) : elimInr fun _ : RadicalSystemVar R => n :=
   ⟨(Option.elim v.1.1 (inlCastSucc_2 R 0) (inlCastSucc_2 R), v.1.2), v.2⟩
 
 private theorem finsuppIdentity_5 {p : ℕ} [Fact p.Prime] {ι ι' : Type} {dep : ι → ℕ} {naturalInProof_37 : ι' → ℕ} (ω : ι → ℝ) (ω' : ι' → ℝ)
@@ -24,15 +24,15 @@ private theorem finsuppIdentity_5 {p : ℕ} [Fact p.Prime] {ι ι' : Type} {dep 
   exact Finsupp.sum_congr fun v hvImpl => by rw [hf v hvImpl]
 
 private theorem filterIdentity_62 {p : ℕ} [Fact p.Prime] {n : ℕ} (a : ProjectiveVarietiesCondition fun _ : Option (Fin 3) => n) :
-    asIdealEqP p arithmeticRoth_65 (a.filter fun v => v.1.1 = none) = asIdealEqP p arithmeticRoth_65 a := by
+    asIdealEqP p weightNone (a.filter fun v => v.1.1 = none) = asIdealEqP p weightNone a := by
   classical
   conv_rhs => rw [← Finsupp.filter_add_filter_not a (fun v => v.1.1 = none)]
   rw [mLeAdd]
-  suffices h : asIdealEqP p arithmeticRoth_65 (a.filter fun v => ¬ v.1.1 = none) = 0 by rw [h, add_zero]
+  suffices h : asIdealEqP p weightNone (a.filter fun v => ¬ v.1.1 = none) = 0 by rw [h, add_zero]
   simp only [asIdealEqP, Finsupp.weight_apply, Finsupp.sum]
   refine Finset.sum_eq_zero fun v hvImpl => ?_
   rw [Finsupp.support_filter, Finset.mem_filter] at hvImpl
-  have h0 : arithmeticRoth_65 v.1.1 = 0 := by simp [arithmeticRoth_65, hvImpl.2]
+  have h0 : weightNone v.1.1 = 0 := by simp [weightNone, hvImpl.2]
   rw [h0, zero_mul, smul_zero]
 
 theorem submoduleMemInf_4 : PrimeMvPolynomialCondition_50 := by
@@ -40,26 +40,26 @@ theorem submoduleMemInf_4 : PrimeMvPolynomialCondition_50 := by
   intro p _ n d k R F Q E hd _ naturalInProof_42 hQ
   obtain ⟨hE, hg⟩ := Submodule.mem_inf.1 hQ
   have hd' : (1 : ℝ) ≤ d := by exact_mod_cast hd
-  have hEvalEqZero : ∀ l, arithmeticRoth_65 l ≤ arithmeticRoth_45 d l := fun l => by
-    unfold arithmeticRoth_65 arithmeticRoth_45; split_ifs <;> linarith
-  have hw1 : ∀ l, (1 : Option (Fin 3) → ℝ) l ≤ arithmeticRoth_45 d l := fun l => by
-    unfold arithmeticRoth_45; split_ifs <;> simp [hd']
-  have hw0 : ∀ l, 0 ≤ arithmeticRoth_45 d l := fun l => by
-    unfold arithmeticRoth_45; split_ifs <;> linarith
+  have hEvalEqZero : ∀ l, weightNone l ≤ weightDNoneTwo d l := fun l => by
+    unfold weightNone weightDNoneTwo; split_ifs <;> linarith
+  have hw1 : ∀ l, (1 : Option (Fin 3) → ℝ) l ≤ weightDNoneTwo d l := fun l => by
+    unfold weightDNoneTwo; split_ifs <;> simp [hd']
+  have hw0 : ∀ l, 0 ≤ weightDNoneTwo d l := fun l => by
+    unfold weightDNoneTwo; split_ifs <;> linarith
   rw [Q.as_sum, map_sum]
   refine Submodule.sum_mem _ fun a ha => ?_
   have hsmImpl : monomial a (Q.coeff a) = Q.coeff a • monomial a (1 : ResidueGeometry.PrimeFieldClosure p) := by
     rw [smul_monomial, smul_eq_mul, mul_one]
   rw [hsmImpl, map_smul]
   refine Submodule.smul_mem _ _ ?_
-  have haE : asIdealEqP p (arithmeticRoth_45 d) a = E := depIffSupport_2.1 hE a ha
-  have hagImpl : 1 ≤ asIdealEqP p arithmeticRoth_65 a := depIffSupport_3.1 hg a ha
+  have haE : asIdealEqP p (weightDNoneTwo d) a = E := depIffSupport_2.1 hE a ha
+  have hagImpl : 1 ≤ asIdealEqP p weightNone a := depIffSupport_3.1 hg a ha
   set elimMono := a.filter fun v => v.1.1 = none with elimMonoFilter
   set maximalSubsetQ := a.filter fun v => ¬ v.1.1 = none with filterInProof_62
-  have hsplit : asIdealEqP p (arithmeticRoth_45 d) a = asIdealEqP p (arithmeticRoth_45 d) elimMono + asIdealEqP p (arithmeticRoth_45 d) maximalSubsetQ := by
+  have hsplit : asIdealEqP p (weightDNoneTwo d) a = asIdealEqP p (weightDNoneTwo d) elimMono + asIdealEqP p (weightDNoneTwo d) maximalSubsetQ := by
     rw [← mLeAdd, elimMonoFilter, filterInProof_62, Finsupp.filter_add_filter_not]
-  have hElimMonoEqDegreeNonneg : 0 ≤ asIdealEqP p (arithmeticRoth_45 d) elimMono := degreeNonneg hw0 elimMono
-  have hElimMonoEqBy : asIdealEqP p arithmeticRoth_65 elimMono ≤ k := by
+  have hElimMonoEqDegreeNonneg : 0 ≤ asIdealEqP p (weightDNoneTwo d) elimMono := degreeNonneg hw0 elimMono
+  have hElimMonoEqBy : asIdealEqP p weightNone elimMono ≤ k := by
     rw [filterIdentity_62]
     exact (supportIdentitySumLeSumLe hEvalEqZero a).trans (haE.trans_le naturalInProof_42)
   have hByIdentity_813 : asIdealEqP p 1 maximalSubsetQ ≤ k := by
@@ -69,10 +69,10 @@ theorem submoduleMemInf_4 : PrimeMvPolynomialCondition_50 := by
     ← Finsupp.prod_filter_mul_prod_filter_not (fun v => v.1.1 = none)]
   refine Submodule.mul_mem_mul ?_ ?_
   ·
-    have hdegImpl : asIdealEqP p 1 (Finsupp.mapDomain (elimInr_88 R) elimMono) = asIdealEqP p arithmeticRoth_65 elimMono := by
-      refine finsuppIdentity_5 arithmeticRoth_65 1 (elimInr_88 R (n := n)) elimMono fun v hvImpl => ?_
+    have hdegImpl : asIdealEqP p 1 (Finsupp.mapDomain (elimInr_88 R) elimMono) = asIdealEqP p weightNone elimMono := by
+      refine finsuppIdentity_5 weightNone 1 (elimInr_88 R (n := n)) elimMono fun v hvImpl => ?_
       rw [elimMonoFilter, Finsupp.support_filter, Finset.mem_filter] at hvImpl
-      have h1 : arithmeticRoth_65 v.1.1 = 1 := by simp [arithmeticRoth_65, hvImpl.2]
+      have h1 : weightNone v.1.1 = 1 := by simp [weightNone, hvImpl.2]
       rw [h1, Pi.one_apply]
       rfl
     refine Submodule.mem_map.2 ⟨monomial (Finsupp.mapDomain (elimInr_88 R) elimMono) 1,
@@ -94,7 +94,7 @@ theorem submoduleMemInf_4 : PrimeMvPolynomialCondition_50 := by
       rfl
   ·
     have key : monomial (Finsupp.mapDomain (elimInr_36 R) maximalSubsetQ) (1 : ResidueGeometry.PrimeFieldClosure p) ∈
-        submoduleDep p (fun _ : ArithmeticRothCarrier R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
+        submoduleDep p (fun _ : RadicalSystemVar R => n) (ResidueGeometry.PrimeFieldClosure p) 1 k := by
       refine depIffSupport.2 fun b hb => ?_
       rw [support_monomial, if_neg one_ne_zero, Finset.mem_singleton] at hb
       subst hb

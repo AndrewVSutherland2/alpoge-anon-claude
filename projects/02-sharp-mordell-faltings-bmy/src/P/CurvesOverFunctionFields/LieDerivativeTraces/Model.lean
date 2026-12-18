@@ -75,10 +75,10 @@ def PlaceValuationIdentityCondition_11 : Prop := ∀ (k₀ k F : Type) [Field k�
 
 def Sub : Prop := ∀ (k₀ k F : Type) [Field k₀] [Field k] [Field F] [Algebra k₀ k] [Algebra k F] [Algebra k₀ F]
   [IsScalarTower k₀ k F] [IrreducibleSubmoduleCondition k F] [IsAlgClosed k₀] (U : Finset F), adjoin k (U : Set F) = ⊤ →
-  (∀ u ∈ U, ∀ v ∈ U, ¬LinearIndependent k₀ fun p : ℕ × ℕ => u ^ p.1 * v ^ p.2) → SubmoduleSystemBasisSubmoduleRetData k₀ k F
+  (∀ u ∈ U, ∀ v ∈ U, ¬LinearIndependent k₀ fun p : ℕ × ℕ => u ^ p.1 * v ^ p.2) → DefinedOver k₀ k F
 
 def FamCardCondition : Prop := ∀ (k F : Type) [Field k] [Field F] [Algebra k F] [IrreducibleSubmoduleCondition k F] (d : Derivation ℤ k k),
-  ∃ k₀ : Subfield k, IsAlgClosed k₀ ∧ (∀ a, d a = 0 → a ∈ k₀) ∧ (SubmoduleSystemBasisSubmoduleRetData k₀ k F → FieldOfModuli.Flat F d)
+  ∃ k₀ : Subfield k, IsAlgClosed k₀ ∧ (∀ a, d a = 0 → a ∈ k₀) ∧ (DefinedOver k₀ k F → FieldOfModuli.Flat F d)
 
 def DistCondition : Prop := ∀ (k Ω F : Type) [Field k] [Field Ω] [Field F] [Algebra k Ω] [Algebra Ω F] (χ : Set Ω), χ.Finite →
   (∀ (Ω' F' : Type) [Field Ω'] [Field F'] [Algebra k Ω'] [Algebra Ω' F'] [IsAlgClosed Ω'] (i e : Ω →ₐ[k] Ω')
@@ -87,7 +87,7 @@ def DistCondition : Prop := ∀ (k Ω F : Type) [Field k] [Field Ω] [Field F] [
 
 def ModelInProof : Prop := AlgebraMapCondition fun k F _ _ _ _ X => 2 ≤ genusImpl k F → ∃ n : ℕ, 2 ≤ n ∧ (formallySmoothIsLocalRing X n).Finite ∧
   (mvPolynomialGtBit X (formallySmoothIsLocalRing X n)).Finite ∧ ∀ (k₀ : Type) [Field k₀] [Algebra k₀ k] [IsAlgClosed k₀],
-    mvPolynomialGtBit X (formallySmoothIsLocalRing X n) ⊆ Set.range (algebraMap k₀ k) → SubmoduleSystemBasisSubmoduleRetData k₀ k F
+    mvPolynomialGtBit X (formallySmoothIsLocalRing X n) ⊆ Set.range (algebraMap k₀ k) → DefinedOver k₀ k F
 
 def NodeConditionFrameConditionCondition_2 : Prop := DerivationPderivDivisibility
 def NodeConditionFrameConditionCondition : Prop := DerivationPderivDivisibility → DerivationSubmoduleCondition_3

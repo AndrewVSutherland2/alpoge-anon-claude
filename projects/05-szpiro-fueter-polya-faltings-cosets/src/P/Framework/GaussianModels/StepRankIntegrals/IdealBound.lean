@@ -2,7 +2,7 @@ module
 
 public import P.Framework.GaussianModels.StepRankIntegrals.SubmoduleSystemIdentity2
 import P.Framework.GaussianModels.StepRankIntegrals.InrBoundBound
-import P.Framework.GaussianModels.StepRankIntegrals.ScalarColumnImageLeS
+import P.Framework.GaussianModels.StepRankIntegrals.ColumnImageLeS
 import P.Framework.GaussianModels.CentralLimitModels.LimConstAddLe
 import P.Framework.GaussianModels.StepRankIntegrals.CellIffAddBoundEq
 

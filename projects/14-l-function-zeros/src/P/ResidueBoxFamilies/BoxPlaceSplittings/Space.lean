@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.BoxPlaceSplittings.ArtinLSeries
+public import P.ResidueBoxFamilies.BoxPlaceSplittings.PlaceShiftAndCarryDigits
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.DistBound
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.PowIdentityLogBoundLe
 public import P.GaloisPrimeEstimates.ScaleParameters.DistLeAdd2
@@ -26,7 +26,7 @@ theorem xIdentity_75 {A : ArithmeticGaussianGeometry} (x : A.M.F) : (0 : A.M.F) 
 variable {σ Pl rInProof_4 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl] [DecidableEq Pl] (e : InjectiveElimCondition Pl rInProof_4 σ)
 
 def spaceInProof_6 (a : ℕ) (q : σ → ℕ) (S : Finset Pl) (c : Pl → Fin 3) : Pl → ℤ := fun π =>
-  if π ∈ S then -((a : ℤ) * q (e.up π) * artinLSeries_59 (c π)) else 0
+  if π ∈ S then -((a : ℤ) * q (e.up π) * balancedTernaryDigit (c π)) else 0
 
 theorem spaceEqZero_4 (a : ℕ) (q : σ → ℕ) (c : Pl → Fin 3) : spaceInProof_6 e a q ∅ c = 0 := by
   funext π
@@ -85,12 +85,12 @@ theorem mvPolynomialGt_11 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
   have isSymmInProof_32 : (sc.T ^ 10)⁻¹ ≤ 1 / 4 := by
     have h1 := inv_anti₀ (by norm_num : (0 : ℝ) < 4) hcoordEach_2
     simpa [one_div] using h1
-  have hκ : ∀ (π₀ : Pl) (c : Pl → Fin 3), |(((-((a : ℤ) * q (e.up π₀) * artinLSeries_59 (c π₀))) : ℤ) : ℝ)| ≤
+  have hκ : ∀ (π₀ : Pl) (c : Pl → Fin 3), |(((-((a : ℤ) * q (e.up π₀) * balancedTernaryDigit (c π₀))) : ℤ) : ℝ)| ≤
       (sc.T ^ 10)⁻¹ * (e.matrixInProof_10 a Q (e.up π₀) : ℝ) := by
     intro π₀ c
-    have hd : |((artinLSeries_59 (c π₀) : ℤ) : ℝ)| ≤ 1 := by
+    have hd : |((balancedTernaryDigit (c π₀) : ℤ) : ℝ)| ≤ 1 := by
       generalize c π₀ = i
-      fin_cases i <;> simp [artinLSeries_59]
+      fin_cases i <;> simp [balancedTernaryDigit]
     have hq : (q (e.up π₀) : ℝ) ≤ (sc.T ^ 10)⁻¹ * Q (e.up π₀) := by
       rw [le_inv_mul_iff₀ (by positivity)]
       linarith [hQ (e.up π₀)]
@@ -99,13 +99,13 @@ theorem mvPolynomialGt_11 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
     rw [matrixEqMul_19 e a Q π₀]
     push_cast
     rw [abs_neg, abs_mul, abs_mul, abs_of_nonneg ha0, abs_of_nonneg hq0Impl]
-    calc (a : ℝ) * q (e.up π₀) * |((artinLSeries_59 (c π₀) : ℤ) : ℝ)| ≤ a * q (e.up π₀) * 1 := by gcongr
+    calc (a : ℝ) * q (e.up π₀) * |((balancedTernaryDigit (c π₀) : ℤ) : ℝ)| ≤ a * q (e.up π₀) * 1 := by gcongr
       _ ≤ a * ((sc.T ^ 10)⁻¹ * Q (e.up π₀)) := by rw [mul_one]; gcongr
       _ = (sc.T ^ 10)⁻¹ * (a * Q (e.up π₀)) := by ring
   have hstepImpl : ∀ (S : Finset Pl) (π₀ : Pl), π₀ ∉ S →
       dist (frameInProof.Y (B S) ⊞₂ entropyFiltration w.A.toGaussianGeometry β) (frameInProof.Y (B (insert π₀ S)) ⊞₂ entropyFiltration w.A.toGaussianGeometry β) ≤ c0 := by
     intro S π₀ hπ₀
-    set k : (Pl → Fin 3) → ℤ := fun c => -((a : ℤ) * q (e.up π₀) * artinLSeries_59 (c π₀)) with factorialInProof_2
+    set k : (Pl → Fin 3) → ℤ := fun c => -((a : ℤ) * q (e.up π₀) * balancedTernaryDigit (c π₀)) with factorialInProof_2
     have hk : ∀ c, (a : ℤ) ∣ k c := fun c => by
       simp only [factorialInProof_2]
       exact (Dvd.dvd.mul_right (Dvd.dvd.mul_right (dvd_refl _) _) _).neg_right

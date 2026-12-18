@@ -2,7 +2,7 @@ import P.AbcPolynomialMethod.AllDegreesAbc.ArithmeticCondition
 
 open scoped BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial
 
 section
@@ -108,7 +108,7 @@ theorem mulBoundInProof_116 {n k : ℕ} {γ : ℕ → ℝ} {i : ℕ} (hk : 1 ≤
   exact div_nonneg (by linarith) hS.le
 
 theorem valueNonnegMulNonneg : CardMvPolynomialCondition_19 := by
-  intro ι κ φ _ _ _ n s k hφ hn hnk AevalIdentitySubmoduleSystem J z ρ u g τ γ hJImpl h
+  intro ι κ φ _ _ _ n s k hφ hn hnk argumentInProof_169 J z ρ u g τ γ hJImpl h
   have hk : 1 ≤ k := by omega
   have hk0Impl : 0 < k := by omega
   refine ⟨fun l => ?_, fun i hi => ?_, ?_⟩
@@ -149,4 +149,4 @@ theorem valueNonnegMulNonneg : CardMvPolynomialCondition_19 := by
     unfold traceEqMul
     linarith
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

@@ -5,7 +5,7 @@ set_option autoImplicit false
 
 open MvPolynomial NumberField SmoothHypersurfaces
 namespace ProjectiveVarieties.E
-open hPowBound_120 SkolemExistsIntegralMultiplesTheory
+open hPowBound_120 ValuationIntegralPoints
 
 theorem hPowBound_120.sMemEval (o : CramerGeneratesSolutionsGlobalData) (fs : InjectiveRangeCondition_5) {N n d a b k e' : ℕ} {A K L J : Type} [CommRing A] [Field K] [Field L] [Fintype J] (j : A →+* K) (φ : K →+* L) (inj : Function.Injective j)
     {D : A} (D0Impl : D ≠ 0) {G : J → AddSubmonoidSubmoduleCarrier N A} {γ : singleIdentityLeD N n a L} {Z : Set L} (nN : n + 1 ≤ N) (hG : ∀ t, (G t).IsHomogeneous d) (hZImpl : ∀ t ∈ Z, ∃ x, φ.comp j x = φ.comp j D * t)

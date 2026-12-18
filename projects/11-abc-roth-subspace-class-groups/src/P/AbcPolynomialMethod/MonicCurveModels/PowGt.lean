@@ -4,7 +4,7 @@ import P.AbcPolynomialMethod.MonicCurveModels.ChartSupport
 import P.AbcPolynomialMethod.MonicCurveModels.IrreducibleLift
 import P.AbcPolynomialMethod.MonicCurveModels.JLeSubring
 import P.AbcPolynomialMethod.MonicCurveModels.SupportCoeffLePow
-import P.AbcPolynomialMethod.MonicCurveModels.AbcStatementIdentity
+import P.AbcPolynomialMethod.MonicCurveModels.HtDivLeOrExistsChartRoot
 import P.AbcPolynomialMethod.CurveHouseBounds.LogLeAdd
 
 noncomputable section

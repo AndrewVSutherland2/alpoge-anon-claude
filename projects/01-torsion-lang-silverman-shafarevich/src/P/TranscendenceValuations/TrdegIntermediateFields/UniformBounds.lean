@@ -30,7 +30,7 @@ theorem existsIsDiscreteValuationRingExists (h : IsDiscreteValuationRing O) : �
   rw [show a = π * c from congrArg Subtype.val e, map_mul]
   exact mul_le_of_le_one_right' (O.valuation_le_one c)
 
-theorem relativeInequalityAt_10 {D : σ → Derivation k K K} {m a b : ℕ} {g π : K} {γ : O.ValueGroup} (u : IooCarrierCondition O π) (h : BoundedByJacobianPow D O m (g * π ^ a) γ) (l : a ≤ b) :
+theorem boundedByJacobianPow_mul_pow_of_le {D : σ → Derivation k K K} {m a b : ℕ} {g π : K} {γ : O.ValueGroup} (u : IooCarrierCondition O π) (h : BoundedByJacobianPow D O m (g * π ^ a) γ) (l : a ≤ b) :
     BoundedByJacobianPow D O m (g * π ^ b) γ := by
   obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le l
   rw [pow_add, ← mul_assoc, mul_comm]
@@ -39,8 +39,8 @@ theorem relativeInequalityAt_10 {D : σ → Derivation k K K} {m a b : ℕ} {g �
 theorem uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition := by
   intro k K _ _ _ _ _ σ _ _ z D _ μ m w
   refine ⟨⟨⨅ (O) (o : KillKillData k O) (π) (_ : IooCarrierCondition O π), (submoduleInProof_104 D m (w O) k o.2).comap (LinearMap.mulRight k (π ^ (m - m ⌈/⌉ μ O))), fun g => ?_⟩,
-    fun g h O o π u => relativeInequalityAt_10 u (a := 0) (by simpa using h O o) (Nat.zero_le _), fun g h => ⟨fun m' w' g' h' O o π u => ?_,
-      fun w' μ' q O o π u => (relativeInequalityAt_10 u (h O o π u) (Nat.sub_le_sub_left (ceilDivLeIffLeMulTransLeLe m (q O).2) m)).mono (q O).1, fun n x q O o => ?_⟩⟩
+    fun g h O o π u => boundedByJacobianPow_mul_pow_of_le u (a := 0) (by simpa using h O o) (Nat.zero_le _), fun g h => ⟨fun m' w' g' h' O o π u => ?_,
+      fun w' μ' q O o π u => (boundedByJacobianPow_mul_pow_of_le u (h O o π u) (Nat.sub_le_sub_left (ceilDivLeIffLeMulTransLeLe m (q O).2) m)).mono (q O).1, fun n x q O o => ?_⟩⟩
   · simp only [Submodule.mem_iInf]
     rfl
   · have := (h O o π u).mul (h' O o π u)
@@ -48,7 +48,7 @@ theorem uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition := by
     have a := mBound_2 m (μ O)
     have b := mBound_2 m' (μ O)
     have c := addBound_338 m m' (μ O)
-    exact relativeInequalityAt_10 u this (by omega)
+    exact boundedByJacobianPow_mul_pow_of_le u this (by omega)
   · obtain ⟨π, u⟩ := existsIsDiscreteValuationRingExists o.1
     by_cases c : ∀ i, x i ∈ O
     · have := h O o π u
@@ -57,7 +57,7 @@ theorem uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition := by
     · obtain ⟨i, c⟩ := not_forall.1 c
       have l := not_le.1 (mt (O.valuation_le_one_iff _).1 c)
       have r := inv_le_of_inv_le₀ (one_pos.trans l) ((map_inv₀ _ _).symm.trans_le (u.2.2 (x i)⁻¹ ((map_inv₀ _ _).trans_lt (inv_lt_one_of_one_lt₀ l))))
-      have := (relativeInequalityAt_10 u (h O o π u) (Nat.sub_le _ _)).smul (g' := π⁻¹ ^ m) (γ' := w O * ht x O ^ m) (by
+      have := (boundedByJacobianPow_mul_pow_of_le u (h O o π u) (Nat.sub_le _ _)).smul (g' := π⁻¹ ^ m) (γ' := w O * ht x O ^ m) (by
         rw [map_pow, map_inv₀, mul_comm]
         exact mul_le_mul' le_rfl (pow_le_pow_left' (r.trans (heightBound x O i)) m))
       rwa [mul_left_comm, ← mul_pow, inv_mul_cancel₀ u.1, one_pow, mul_one] at this

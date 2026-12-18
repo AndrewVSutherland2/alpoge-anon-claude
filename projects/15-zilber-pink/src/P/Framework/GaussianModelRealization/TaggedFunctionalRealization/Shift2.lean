@@ -39,7 +39,7 @@ theorem matrixEqInl (v : Matrix ι κ R) (v' : Matrix ι κ' R) (U : κ ⊕ κ' 
 theorem unfoldUniv (v : Matrix ι κ R) (U V : κ → M.Sub Unit) :
     (isUnitGtElim v fun i => U i ⊔ V i) = isUnitGtElim v U ⊔ isUnitGtElim v V := by
   delta Sub.isUnitGtElim
-  simp only [columnImage, Sub.subDirectSumSubmodules]
+  simp only [columnImage, Sub.map_sup]
   exact Finset.sup_sup (f := fun i => (U i).map (Matrix.of fun j (_ : Unit) => v j i))
     (g := fun i => (V i).map (Matrix.of fun j (_ : Unit) => v j i))
 

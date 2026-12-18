@@ -33,7 +33,7 @@ theorem subalgebraBound_21 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.Ne
     haveI := subalgebraInProof.neZeroInProof
     ∀ X : MixedSampleSpace → expIdentity subalgebraInProof.w.D subalgebraInProof.q, IsUniformLocal X →
       (Real.sqrt (R.L' p).N₁)⁻¹ * ∑ k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b}, ∑ τ, ∑ j ∈ Finset.range (R.L' p).intermediateFieldAlgebraicClosure,
-          radius ((R.L' p).ℛ.fractionRingAlgebraMap ((R.L' p).idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j ((R.L' p).flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X) *
+          radius ((R.L' p).ℛ.fractionRingAlgebraMap ((R.L' p).idealInclusion (LocalResolutionData.singleAt τ j ((R.L' p).flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X) *
             radius ((R.L' p).icoInProof (σ ((R.L' p).logInProof_8 (τ, j))) (subalgebraInProof.mvPolynomialInProof_5 / 2) X) +
         (R.L' p).g.β * ((R.L' p).Z ^ k')⁻¹ ≤ subalgebraInProof.bMembership p.1 * subalgebraInProof.x ^ (-8 : ℝ) / 2 := by
   classical
@@ -180,12 +180,12 @@ theorem subalgebraBound_21 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.Ne
     hSubringGtMvPolynomial ▸ CoeToNNRealSumMapToListTheory.icoLeSqrt E _ (algebraMapInProof_146 _) (hσ _) X hX
   have hP0 : 0 ≤ Pm := le_trans (valueNonneg _) (hπ 1 0)
   have hy : ∀ (k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b}) (τ : L ≃ₐ[ℚ] L) (j : ℕ),
-      radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X) ≤
+      radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.singleAt τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X) ≤
         Real.sqrt (E.flat subalgebraInProof.a₀ (R.S k.1) τ j) * Real.sqrt (E.N₁ * E.g.η) + (E.sc.T)⁻¹ := by
     intro k τ j
-    have elimSym_2 : E.MatrixPosCardBitsData subalgebraInProof.mvPolynomialInProof_5 (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q := by
+    have elimSym_2 : E.MatrixPosCardBitsData subalgebraInProof.mvPolynomialInProof_5 (E.idealInclusion (LocalResolutionData.singleAt τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q := by
       refine ⟨hAStrictBound, hmn, realInProof_34, LocalResolutionData.IsGaloisNeZeroTheory_2.subringIdealInclusion E (fun τ' j' => ?_), hAdm⟩
-      unfold LocalResolutionData.artinLSeriesLocalResolutionData
+      unfold LocalResolutionData.singleAt
       split_ifs
       · exact (hfleImpl k τ j).trans (Nat.div_le_self _ _)
       · exact Nat.zero_le _
@@ -196,8 +196,8 @@ theorem subalgebraBound_21 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.Ne
     have hvImpl : ((E.sc.T)⁻¹) ^ 2 = (E.sc.T ^ 2)⁻¹ := inv_pow _ _
     have hu0 : 0 ≤ Real.sqrt (E.flat subalgebraInProof.a₀ (R.S k.1) τ j) * Real.sqrt (E.N₁ * E.g.η) := by positivity
     have hv0Impl : 0 ≤ (E.sc.T)⁻¹ := inv_nonneg.2 hLtOfLtOfLeIdentity.le
-    have hy0 := valueNonneg (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X)
-    calc _ = Real.sqrt (radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X) ^ 2) :=
+    have hy0 := valueNonneg (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.singleAt τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X)
+    calc _ = Real.sqrt (radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.singleAt τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X) ^ 2) :=
           (Real.sqrt_sq hy0).symm
       _ ≤ Real.sqrt ((Real.sqrt (E.flat subalgebraInProof.a₀ (R.S k.1) τ j) * Real.sqrt (E.N₁ * E.g.η) + (E.sc.T)⁻¹) ^ 2) := by
           refine Real.sqrt_le_sqrt ?_
@@ -205,7 +205,7 @@ theorem subalgebraBound_21 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.Ne
           linarith [mul_nonneg hu0 hv0Impl]
       _ = _ := Real.sqrt_sq (add_nonneg hu0 hv0Impl)
   have hsum : ∑ k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b}, ∑ τ, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure,
-      radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X) *
+      radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.singleAt τ j (E.flat subalgebraInProof.a₀ (R.S k.1) τ j))) subalgebraInProof.q X) *
         radius (E.icoInProof (σ (E.logInProof_8 (τ, j))) (subalgebraInProof.mvPolynomialInProof_5 / 2) X) ≤
       (∑ k : {k : R.cardCharZero // R.subalgebraInProof_18 k = b}, ∑ τ : L ≃ₐ[ℚ] L, ∑ j ∈ Finset.range E.intermediateFieldAlgebraicClosure,
           Real.sqrt (E.flat subalgebraInProof.a₀ (R.S k.1) τ j)) * (Real.sqrt (E.N₁ * E.g.η) * Pm) +

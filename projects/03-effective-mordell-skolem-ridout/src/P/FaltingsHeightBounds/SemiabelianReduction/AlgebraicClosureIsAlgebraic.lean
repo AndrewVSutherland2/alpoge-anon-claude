@@ -53,7 +53,7 @@ theorem powMemAdjoin_2 {k : Type} [Field k] {u b : ValuationSubringIdealConditio
   rw [e]
   exact mul_mem (pow_mem (Algebra.self_mem_adjoin_singleton k u) _) h
 
-theorem powMemAbcAndLogarithmicRadical {k : Type} [Field k] {u : ValuationSubringIdealCondition_2 k} (hu : u ≠ 0) {z : ValuationSubringIdealCondition_2 k}
+theorem exists_pow_mul_mem_integralClosureAdjoin {k : Type} [Field k] {u : ValuationSubringIdealCondition_2 k} (hu : u ≠ 0) {z : ValuationSubringIdealCondition_2 k}
     (hz : z ∈ integralClosureAdjoin u⁻¹) : ∃ j : ℕ, u ^ j * z ∈ integralClosureAdjoin u := by
   obtain ⟨P, hSubringGtMvPolynomial, hPz⟩ := hz
   set Q := P.map (algebraMap (Algebra.adjoin k {u⁻¹}) (ValuationSubringIdealCondition_2 k)) with hQ
@@ -359,7 +359,7 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
   have hAbcAndLogarithmicRadicalBound_2 : (existsArithmeticAbelianHeights k)⁻¹ ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)⁻¹ :=
     isIntegralAdjoin_70 (Algebra.self_mem_adjoin_singleton k (existsArithmeticAbelianHeights k)⁻¹)
   have isIntegralAdjoin_72 : ∀ x, ∃ N : ℕ, (existsArithmeticAbelianHeights k)⁻¹ ^ N * g x ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)⁻¹ := fun x =>
-    powMemAbcAndLogarithmicRadical (inv_ne_zero ht0Impl) (by rw [inv_inv]; exact (hg x).1)
+    exists_pow_mul_mem_integralClosureAdjoin (inv_ne_zero ht0Impl) (by rw [inv_inv]; exact (hg x).1)
   choose Nf hEvalEqNorm using isIntegralAdjoin_72
   let N := Finset.univ.sup Nf
   let v : Finset (ValuationSubringIdealCondition_2 k) :=
@@ -427,7 +427,7 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
       rw [e]
       exact ValuationCondition.smul_mem c (hmono x _)
   intro y hy y' hy' hfix
-  obtain ⟨j, hj⟩ := powMemAbcAndLogarithmicRadical ht0Impl hy'
+  obtain ⟨j, hj⟩ := exists_pow_mul_mem_integralClosureAdjoin ht0Impl hy'
   have hj' : existsArithmeticAbelianHeights k ^ j * (y - y') ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k) := by
     rw [mul_sub]
     exact sub_mem (mul_mem (pow_mem indicatorInProof_20 _) hy) hj

@@ -19,7 +19,7 @@ theorem mulMemTop_2 (E : ackIterateSuccApply e) (psImpl : PrimeLiftCondition) {b
     (relIndexNeZero : SubalgebraLocCondition_2 ofRealEqZero e) {atTopMemSubMembership : MvPolynomialTopCondition_15} (mulIdentity_5 : SubalgebraLocCondition_2 atTopMemSubMembership e) {matrixMulVec : MvPolynomialTopCondition_26} (nb : PrimeSubalgebraCondition matrixMulVec e.toLoc) (notBallCountable : PureShimura.E.SubfieldExplicitInequalities D) (ψ : InjectiveInlCondition e) (𝔟 : AdImpl r N)
     (st : 𝔟.mvPolynomialInProof_2 P' Q') (primeWittVector_2 : P'.a ∈ existsSingle D p 3) (hExistsSingleMembership : Q'.a ∈ existsSingle D p 3) (Δ : ValuationAlgebraMapNatTraceDualData Λ P) (Δ' : ValuationAlgebraMapNatTraceDualData Λ Q) (toLocInProof_2 : KillingFormToSubmoduleCondition P P') (powIdentity_18 : KillingFormToSubmoduleCondition Q Q')
     (pr : Pair p e.H e.μ Λ r.φ₁ (2 * N) 𝔟.G (𝔟.G'.map (r.φ₁ ^ N : _ →+* _)) (constInProof r.φ₁ 𝔟.G 𝔟.Γ N)) (polynomialInProof_123 : polynomialInProof_3 (2 * N) Λ (constInProof r.φ₁ 𝔟.G 𝔟.Γ N))
-    {ξ : SubmoduleSystemMatrixCondition Δ.m e.W →+* SubmoduleSystemMatrixCondition 1 e.W} {finiteIndexInProof : SubmoduleSystemMatrixCondition Δ'.m e.W →+* SubmoduleSystemMatrixCondition 1 e.W} {κ κ'} (a : DerivationSubmoduleDiagonalCondition e.H Λ κ) (a' : DerivationSubmoduleDiagonalCondition e.H Λ κ') (f' : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ κ')
+    {ξ : FinMvPowerSeries Δ.m e.W →+* FinMvPowerSeries 1 e.W} {finiteIndexInProof : FinMvPowerSeries Δ'.m e.W →+* FinMvPowerSeries 1 e.W} {κ κ'} (a : DerivationSubmoduleDiagonalCondition e.H Λ κ) (a' : DerivationSubmoduleDiagonalCondition e.H Λ κ') (f' : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ κ')
     (polynomialInProof_122 : polynomialInProof_3 0 Λ κ) (polynomialInProof_124 : polynomialInProof_3 0 Λ κ') (m : distLeAdd (Ideal.span {(p : e.W)}) constantCoeff (constantCoeff.comp ξ))
     (m' : distLeAdd (Ideal.span {(p : e.W)}) constantCoeff (constantCoeff.comp finiteIndexInProof)) (t : PrimeOverCondition Δ.c r P' 𝔟.h 𝔟.G (ξ.comp Δ.F) (κ * Δ.k.map ξ))
     (t' : PrimeOverCondition Δ'.c r Q' (e.matrixMvPolynomial_3 𝔟.b N 𝔟.h') (𝔟.G'.map (r.φ₁ ^ N : _ →+* _)) (finiteIndexInProof.comp Δ'.F) (κ' * Δ'.k.map finiteIndexInProof)) {j n : ℕ}
@@ -34,7 +34,7 @@ theorem mulMemTop_2 (E : ackIterateSuccApply e) (psImpl : PrimeLiftCondition) {b
   rw [← s3Impl]
   have sp : s ∣ p := s1 ▸ dvd_pow_self s (Nat.zero_lt_of_lt l).ne'
   have smImpl : s ∈ maximalIdeal e.w.V := (e.w.V.valuation_lt_one_iff _).2 (e.toLoc.valuationStrictBound_2.2 s2)
-  obtain ⟨i, hi⟩ : ∃ i : SubmoduleSystemMatrixCondition 1 e.W →+* r.A (2 * j), (r.A (2 * j)).subtype.comp i = r.ι := ⟨r.ι.codRestrict _ (mem _), rfl⟩
+  obtain ⟨i, hi⟩ : ∃ i : FinMvPowerSeries 1 e.W →+* r.A (2 * j), (r.A (2 * j)).subtype.comp i = r.ι := ⟨r.ι.codRestrict _ (mem _), rfl⟩
   have lieLeNorm : ∀ x, i x = ⟨r.ι x, mem _ x⟩ := fun x => Subtype.ext (RingHom.congr_fun hi x)
   have iX : ∀ b, ev (i (X b)) = s := fun b => by
     rw [Subsingleton.elim b 0, lieLeNorm, ← v.2.2.2 (r.finrankEqSubmodule.2.2 ▸ mem _ _)]; exact congrArg ev (Subtype.ext r.finrankEqSubmodule.2.2.symm)

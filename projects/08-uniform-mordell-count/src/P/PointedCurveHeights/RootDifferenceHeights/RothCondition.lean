@@ -87,12 +87,12 @@ def PointsCondition_6 : Prop := CharZeroFaithfulSMulCondition → NumberFieldFin
 def PointsCondition_5 : Prop := NumberFieldLogHeightCondition_7 → NumberFieldFinitePlaceCondition → NumberFieldIsGaloisCondition_22 → NumberFieldInjectiveCondition_9 → NumberFieldIsGaloisCondition_40 → DiffHeightBound →
   NumberFieldFinrankCondition_112
 def SubmoduleMatrixCoreCondition_3 : Prop := NumberFieldFinitePlaceCondition → DiffHeightBound → InjectiveUnivCondition
-def RothConditionCondition : Prop := CharZeroFaithfulSMulCondition → CharZeroAbsoluteValueCondition_10
-def RothCondition_3 : Prop := CharZeroFaithfulSMulCondition → NumberFieldFinitePlaceCondition → NumberFieldFinrankCondition_112 → NatDegreeDiscrCondition_10
+def LocalDiscrBoundsOfDiscr : Prop := CharZeroFaithfulSMulCondition → CharZeroAbsoluteValueCondition_10
+def RootDiffRadBoundOfDiffHeight : Prop := CharZeroFaithfulSMulCondition → NumberFieldFinitePlaceCondition → NumberFieldFinrankCondition_112 → NatDegreeDiscrCondition_10
 def SizeBoundsOfDiscr : Prop := CharZeroFaithfulSMulCondition → AddSubmonoidCoeffCondition
-def RothUniformConditionCondition : Prop := CharZeroFaithfulSMulCondition → AddSubmonoidCoeffCondition → CharZeroAbsoluteValueCondition_10 → NatDegreeDiscrCondition_10 → NatDegreeDiscrCondition_4
-def RothUniformConditionCondition_4 : Prop := AddSubmonoidCoeffCondition → NatDegreeDiscrCondition_4 → MonicNatDegreeCondition_6
-def RothUniformConditionCondition_3 : Prop := CharZeroFaithfulSMulCondition → NatDegreeIsCoprimeCondition
+def RootDiffMinDiscrBoundOfRadBound : Prop := CharZeroFaithfulSMulCondition → AddSubmonoidCoeffCondition → CharZeroAbsoluteValueCondition_10 → NatDegreeDiscrCondition_10 → NatDegreeDiscrCondition_4
+def MonicRootDiffBoundOfMinDiscr : Prop := AddSubmonoidCoeffCondition → NatDegreeDiscrCondition_4 → MonicNatDegreeCondition_6
+def BinaryFormRootTransformOfDiscr : Prop := CharZeroFaithfulSMulCondition → NatDegreeIsCoprimeCondition
 def RothUniformConditionCondition_2 : Prop := AddSubmonoidCoeffCondition → NatDegreeIsCoprimeCondition → NatDegreeDiscrCondition_4 → RothImpl
 def UniformConditionCondition_2 : Prop := CharZeroFaithfulSMulCondition → AddSubmonoidCoeffCondition → NatDegreeIsCoprimeCondition → MaxIoiCondition_2 → NatDegreeDiscrCondition_4 → NatDegreeDiscrCondition_2
 def ArithmeticAllDegreesFormCondition_4 : Prop := CharZeroFaithfulSMulCondition → ValuationFilterCondition
@@ -102,8 +102,8 @@ def RothCondition : Prop := NumberFieldFinrankCondition_112 ∧ InjectiveUnivCon
 
 theorem rothCondition_4 (mvPolynomialNorm : AbelianHeights.NumberFieldIsGaloisCondition_28) (discr : CharZeroFaithfulSMulCondition) (ext : NumberFieldLogHeightCondition_7)
     (argumentInProof_160 : NumberFieldFinitePlaceCondition) (elimInProof_3 : AbelianHeightsPointsCondition) (good : PointsCondition_6) (valuationIdentity_20 : NumberFieldIsGaloisCondition_40)
-    (divisors : PointsCondition_5) (integers : SubmoduleMatrixCoreCondition_3) (loc : RothConditionCondition) (complex : RothCondition_3) (size : SizeBoundsOfDiscr)
-    (generatorInProof_3 : RothUniformConditionCondition) (monic : RothUniformConditionCondition_4) (transform : RothUniformConditionCondition_3) (arithmeticInProof_148 : RothUniformConditionCondition_2) (generatorInProof_4 : MaxIoiCondition_2)
+    (divisors : PointsCondition_5) (integers : SubmoduleMatrixCoreCondition_3) (loc : LocalDiscrBoundsOfDiscr) (complex : RootDiffRadBoundOfDiffHeight) (size : SizeBoundsOfDiscr)
+    (generatorInProof_3 : RootDiffMinDiscrBoundOfRadBound) (monic : MonicRootDiffBoundOfMinDiscr) (transform : BinaryFormRootTransformOfDiscr) (arithmeticInProof_148 : RothUniformConditionCondition_2) (generatorInProof_4 : MaxIoiCondition_2)
     (generatorInProof_5 : UniformConditionCondition_2) (mvPolynomialDvdAeval : ArithmeticAllDegreesFormCondition_4) (integralInProof_7 : UniformCondition_2) (points : DiffHeightBound) : RothCondition :=
   have hd := divisors ext argumentInProof_160 (elimInProof_3 mvPolynomialNorm argumentInProof_160) (good discr argumentInProof_160) valuationIdentity_20 points
   have hs := size discr

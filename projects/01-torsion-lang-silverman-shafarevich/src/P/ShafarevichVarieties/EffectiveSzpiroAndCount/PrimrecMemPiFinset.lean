@@ -2,7 +2,7 @@ import P.ShafarevichVarieties.EffectiveSzpiroAndCount.HeightTransfer
 set_option autoImplicit false
 
 open MvPolynomial NumberField IsDedekindDomain Module
-namespace SmoothHypersurfaces.EffectiveFormImpl.szpiroCount_2
+namespace SmoothHypersurfaces.EffectiveFormImpl.PolynomialBoxCount
 theorem box {K : Type} [CommRing K] (n d : ℕ) (T : Finset K) : ∃ U : Finset (MvPolynomial (Fin n) K), U.card ≤ T.card ^ (d + 1) ^ n ∧
     ∀ P : MvPolynomial (Fin n) K, P.totalDegree ≤ d → (∀ α, P.coeff α ∈ T) → P ∈ U := by
   classical
@@ -23,7 +23,7 @@ theorem ackBound {n d r : ℕ} (h : 0 < r) : (d + 1) ^ n * (16 * r ^ 2) ≤ (2 *
 theorem hom {K : Type} [CommRing K] {n d : ℕ} {F : MvPolynomial (Fin n) K} (h : F.IsHomogeneous d) (a : K) (g : Fin n → Fin n → K) :
     (C a * aeval (fun i => ∑ j, C (g i j) * X j) F : MvPolynomial (Fin n) K).totalDegree ≤ d :=
   ((h.aeval _ fun i => IsHomogeneous.sum _ _ 1 fun j _ => isHomogeneous_C_mul_X (g i j) j).C_mul a).totalDegree_le.trans_eq (one_mul d)
-end SmoothHypersurfaces.EffectiveFormImpl.szpiroCount_2
+end SmoothHypersurfaces.EffectiveFormImpl.PolynomialBoxCount
 
 theorem SmoothHypersurfaces.EffectiveFormImpl.smoothHypersurfacesEffectiveForm_7 : SmoothHypersurfaces.EffectiveFormImpl.PrimrecFactorialCondition → SmoothHypersurfaces.EffectiveFormImpl.NumberFieldCardCondition_9 → SmoothHypersurfaces.EffectiveFormImpl.SzpiroImpl → SmoothHypersurfaces.EffectiveFormImpl.CountImpl := by
   intro evalEqPow no ⟨G, cG, sz⟩
@@ -33,10 +33,10 @@ theorem SmoothHypersurfaces.EffectiveFormImpl.smoothHypersurfacesEffectiveForm_7
     (le_add_of_nonneg_right (by rw [Real.log_abs]; exact Real.log_intCast_nonneg _))
   have B1Impl := one_le_mul_of_one_le_of_one_le (one_le_pow₀ (n := G (n + d)) (show (1 : ℝ) ≤ 2 * finrank ℚ K by exact_mod_cast (show 1 ≤ 2 * finrank ℚ K by omega))) c1
   obtain ⟨T, gam_2, hT⟩ := no K _ B1Impl
-  obtain ⟨U, cUImpl, hU⟩ := SmoothHypersurfaces.EffectiveFormImpl.szpiroCount_2.box n d T
-  refine ⟨U, (Nat.cast_le.2 cUImpl).trans ?_, fun F h o => (sz n d d3 K S F h o).imp fun a => Exists.imp fun g p => hU _ (SmoothHypersurfaces.EffectiveFormImpl.szpiroCount_2.hom h _ _) fun α => hT _ (p α)⟩
+  obtain ⟨U, cUImpl, hU⟩ := SmoothHypersurfaces.EffectiveFormImpl.PolynomialBoxCount.box n d T
+  refine ⟨U, (Nat.cast_le.2 cUImpl).trans ?_, fun F h o => (sz n d d3 K S F h o).imp fun a => Exists.imp fun g p => hU _ (SmoothHypersurfaces.EffectiveFormImpl.PolynomialBoxCount.hom h _ _) fun α => hT _ (p α)⟩
   rw [Nat.cast_pow]
   refine (pow_le_pow_left₀ (Nat.cast_nonneg _) gam_2 _).trans ((Real.exp_nat_mul _ _).ge.trans (Real.exp_le_exp.2 ?_))
   refine (mul_assoc _ _ _).ge.trans ((mul_le_mul_of_nonneg_right (b := ((d + 1) ^ n : ℕ) * (16 * (finrank ℚ K : ℝ) ^ 2)) (c := (2 * (finrank ℚ K : ℝ)) ^ ((n + d) * (n + d) + 4))
-    (by exact_mod_cast SmoothHypersurfaces.EffectiveFormImpl.szpiroCount_2.ackBound tendstoGtAtTop) (zero_le_one.trans B1Impl)).trans_eq ?_)
+    (by exact_mod_cast SmoothHypersurfaces.EffectiveFormImpl.PolynomialBoxCount.ackBound tendstoGtAtTop) (zero_le_one.trans B1Impl)).trans_eq ?_)
   rw [← mul_assoc, ← pow_add]

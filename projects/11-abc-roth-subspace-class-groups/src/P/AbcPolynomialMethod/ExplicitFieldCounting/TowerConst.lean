@@ -81,11 +81,11 @@ theorem filterInProof_2 : BirationalData :=
     bGtProduct_2, bGtSpeed, radicalStrict, minpolyFactorial, replaceCastLe,
     discriminantGenerated_2, explicitBoundsCountingFieldsBounds_3⟩
 
-theorem germCoeff (submoduleLeSum : NumberFieldAbc.FinalStage.NumberFieldRelativeInequalityAt) : DerivationSubalgebraCondition :=
+theorem germCoeff (submoduleLeSum : NumberFieldAbc.FinalStage.ExplicitVanishingPolynomial) : DerivationSubalgebraCondition :=
   dimLogLeTrans countingFieldsBoundsTowerConstants (matrixCardMvPolynomial filterDistinctEquivFin
     (finitePlaceLog_5 PadicNormAbsoluteValueTheory.ContinuousDifferentiableAtCondition.finitePlaceEquivHeightOneSpectrum) germInProof_3 coeffInProof_16 submoduleLeSum)
 
-theorem countingFieldsBoundsAllCountsWith (bGt : MvPolynomialBoundedDegreeCondition) (submoduleLeSum : NumberFieldAbc.FinalStage.NumberFieldRelativeInequalityAt) :
+theorem countingFieldsBoundsAllCountsWith (bGt : MvPolynomialBoundedDegreeCondition) (submoduleLeSum : NumberFieldAbc.FinalStage.ExplicitVanishingPolynomial) :
     CountingFieldsBounds.AllCountsWith towerConst :=
   bGtShort (locInProof_2 bGt) filterInProof_2 submoduleLeSum
 

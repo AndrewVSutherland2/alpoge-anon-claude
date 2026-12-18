@@ -180,7 +180,7 @@ theorem powBoundInProof_778 : ∃ C₁ c₁ : ℕ, ∀ C c : ℕ, C₁ ≤ C →
     rw [abs_of_nonneg (Nat.cast_nonneg _)]
     exact_mod_cast (ZMod.val_lt _).le
   have hCardEqBy : ∀ v, Le (matrixSubmodule_5 𝓔 N ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18) (famInProof (w := w) m v (matrixInProof_47 𝓔 N))
-      (FamilyOperations.distDistBound (artinLSeries_26 m 0 v) id (famInProof (w := w) 0 v (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18))) (ResidueFamilyEstimates.oneInProof sc 7) :=
+      (FamilyOperations.distDistBound (degreeGapWeight m 0 v) id (famInProof (w := w) 0 v (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18))) (ResidueFamilyEstimates.oneInProof sc 7) :=
     fun v => matrixSubmoduleSubmodule_2 hByIdentity (by omega) hinj hinj0 hB0 hSubmoduleEqBy_18 hLogIdentity_147 hMulLeOne_3 v
   obtain ⟨hNNRealIdentity_2, hPowEqLeTrans_2⟩ := OneLeIffNeZeroNeZeroTheory.valuePos_257 sc g i₀ hLeTransIdentity_133 hϖ invLeInv.1.2
   have valuationAlgebraMap_7 : 0 < ϖ := by exact_mod_cast hNNRealIdentity_2

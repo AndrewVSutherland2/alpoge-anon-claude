@@ -4,8 +4,8 @@ import P.AbcPolynomialMethod.AllDegreesAbc.DetNeZMod
 open scoped BigOperators
 noncomputable section
 namespace Arithmetic.AllDegreesForm.WeightedHomogenization
-open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField Arithmetic.E.ConstantHAbcStatementCondition.OneMonomialZeroTheory
-open Arithmetic.E.ConstantHAbcStatementCondition (ArithmeticCarrier aevalIff_5 mvPolynomialSupport varWeight traceEqMul inlInr_3 supportMonomial_2 aevalIdentityInl_3 submoduleInProof_111 submoduleInProof_141 pNeTotalDegree PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5 PrimeWittVectorCondition_7 arithmeticInProof_29 wittVector_5 inrInl_8)
+open ArithmeticProofFramework ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials MvPolynomial ConstantTuple ConstantTuple.ContainsSpecialLinearNumberField Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.OneMonomialZeroTheory
+open Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget (ArithmeticCarrier aevalIff_5 mvPolynomialSupport varWeight traceEqMul inlInr_3 supportMonomial_2 aevalIdentityInl_3 submoduleInProof_111 submoduleInProof_141 pNeTotalDegree PrimeSubmoduleCondition PrimeRestrictSupportCondition PrimeWittVectorCondition_5 PrimeWittVectorCondition_7 arithmeticInProof_29 wittVector_5 inrInl_8)
 
 theorem powPosCastPos : ArithmeticAllDegreesFormCondition_57 := by
   classical
@@ -15,7 +15,7 @@ theorem powPosCastPos : ArithmeticAllDegreesFormCondition_57 := by
   have hk : 1 ≤ k := by omega
   have hp : (0 : ℝ) < (p : ℝ) ^ m := pow_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) m
   have law := hH ι Unit (m + 1) s k hn τ p (ResidueGeometry.PrimeFieldClosure p)
-  have hAddIdentity_83 := fun l => Arithmetic.E.ConstantHAbcStatementCondition.CardMvPolynomialCondition_3.powLePowRightLeTransLe (m + 1) k τ l (hτ l).2
+  have hAddIdentity_83 := fun l => Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget.CardMvPolynomialCondition_3.powLePowRightLeTransLe (m + 1) k τ l (hτ l).2
   have hw : ∀ i, ∀ a ∈ (ρ i).support, Finsupp.weight (varWeight (m + 1) k τ) a ≤ E i := fun i => (hρ i).2.1
   obtain ⟨dA, hHasFDerivAtContinuousLinear⟩ := (hΦ ι Unit (m + 1) s k hn τ p (ResidueGeometry.PrimeFieldClosure p) A).2.2.1 k (((m + 1 + 1) * k ^ 2 : ℕ) * k) hA
     (depIffSupport.2 fun a ha => (supportIdentitySumLeSumLe (ω' := fun _ => (((m + 1 + 1) * k ^ 2 : ℕ) : ℝ))

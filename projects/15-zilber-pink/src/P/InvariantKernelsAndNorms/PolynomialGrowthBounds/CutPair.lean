@@ -252,13 +252,13 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
   have E2 := hDa_2 (CardBoxCondition eCImpl) d0
   have hcoordEach := (hSubmoduleMembership_3 (CardBoxCondition subalgebraMatrixGt) (CardBoxCondition subalgebraMatrixGt)).symm.trans (congrArg θ e1)
   have NumberFieldLamCondition := hDa_2 (CardBoxCondition subalgebraMatrixGt) e2
-  have GenDirectSumSubmodulesMatrixSubCases := (hSubmoduleMembership_3 (CardBoxCondition subalgebraMatrixGt) (CardBoxCondition eCImpl)).symm.trans (congrArg θ eeImpl)
-  have primePadicAlgCl_2 : θ (e₀ i) * θ e₁ = θ e₁ := by simpa only [sk.mul, E2, NumberFieldLamCondition] using congrArg (ringHomEqSupport ψ) GenDirectSumSubmodulesMatrixSubCases
+  have argumentInProof_178 := (hSubmoduleMembership_3 (CardBoxCondition subalgebraMatrixGt) (CardBoxCondition eCImpl)).symm.trans (congrArg θ eeImpl)
+  have primePadicAlgCl_2 : θ (e₀ i) * θ e₁ = θ e₁ := by simpa only [sk.mul, E2, NumberFieldLamCondition] using congrArg (ringHomEqSupport ψ) argumentInProof_178
   have hCommuteIdentity_2 : ∀ {y}, y ∈ H'.X → Commute (Jy ρ z (matrixInProof_4 (φ * φ') *ᵥ y + c')) (θ (e₀ i)) := fun r =>
     (commuteInProof_7 p (hCommuteEqDep _).symm ((cr _).1 (fx ⟨_, r, rfl⟩).2)).symm
   have lab_2 : ∀ y, Commute (Jy ρ z y) (up ℝ a) := fun y => (commuteInProof_7 p (Commute.refl _) (commuteElimCard p y).symm).symm
   have SubmoduleExpSymCondition_2 := MatrixSuccCondition _ subalgebraMatrixGt (by rw [e1, e1])
-  have equivFinInProof := commuteGtMul sk g1 g2 E2 (hCommuteIdentity_2 hx) continuousLinearMapInProof GenDirectSumSubmodulesMatrixSubCases primePadicAlgCl_2 (SubmoduleExpSymCondition_2 x') psImpl (SubmoduleExpSymCondition_2 x) inlInr_2 morSubalgebraEndGt eg hCastRingHomIdentity_8 hCorePair (by
+  have equivFinInProof := commuteGtMul sk g1 g2 E2 (hCommuteIdentity_2 hx) continuousLinearMapInProof argumentInProof_178 primePadicAlgCl_2 (SubmoduleExpSymCondition_2 x') psImpl (SubmoduleExpSymCondition_2 x) inlInr_2 morSubalgebraEndGt eg hCastRingHomIdentity_8 hCorePair (by
     have l := trdegBound_4 sk psImpl hcoordEach NumberFieldLamCondition (.one_right _) (SubmoduleExpSymCondition_2 x) (.one_left _)
     simp only [one_mul, sk.ackMembership, trace_one, Fintype.card_fin] at l
     exact (mul_le_mul_of_nonneg_left l two_pos.le).trans_lt (by exact_mod_cast (by omega : 2 * m < Q)))
@@ -286,7 +286,7 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
       have primrecGtUnpair : θ b * θ e₁ = θ b := (hSubmoduleMembership_3 (CardBoxCondition r) (CardBoxCondition subalgebraMatrixGt)).symm.trans (congrArg θ (by rw [← k, mul_assoc, e1]))
       rw [mEqZero, ← hConeIdentity, ← equivFinInProof.eq, add_mul, sub_mul, one_mul, mul_assoc _ _ (θ b), u1, sub_self, zero_add, mul_assoc, mul_add, mul_sub,
         ← mul_assoc _ _ g, primrecGtUnpair, mul_one, sub_self, zero_add, ← mul_assoc]
-      exact evalInProof sk g1 g2 E2 (hCommuteIdentity_2 hx) continuousLinearMapInProof (by rw [← primrecGtUnpair, mul_assoc, GenDirectSumSubmodulesMatrixSubCases]) (by rw [← u1, ← mul_assoc, primePadicAlgCl_2]) (MatrixSuccCondition b r k x')⟩
+      exact evalInProof sk g1 g2 E2 (hCommuteIdentity_2 hx) continuousLinearMapInProof (by rw [← primrecGtUnpair, mul_assoc, argumentInProof_178]) (by rw [← u1, ← mul_assoc, primePadicAlgCl_2]) (MatrixSuccCondition b r k x')⟩
   have tendstoGtAtTop := mulMemLinearMap p (matrixInj R.cut.1)
   simp only [matrixEqOne, mulVecLin_one, LinearMap.comp_id] at tendstoGtAtTop
   obtain rfl : l = α * t i * α⁻¹ := by rw [← hl, mul_assoc, projectiveVarieties hInjectiveIdentity_3, mul_one]

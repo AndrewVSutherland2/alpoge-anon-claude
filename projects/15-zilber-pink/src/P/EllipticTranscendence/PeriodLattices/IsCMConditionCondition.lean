@@ -118,7 +118,7 @@ theorem minpolyMem {K : Type} [Field K] [Algebra K ℂ] {n : ℕ}
     (p : Ideal (MvPolynomial (Fin n) K)) (y : Fin n → K) (hy : y ∈ mvPolynomialEval_8 p) : submoduleConditionGtMvPolynomial y ∈ mvPolynomialAeval_3 p :=
   algebraMapMembership_19 p y hy
 
-theorem hcomapSubmoduleMatrix_2 (h2 : IsCMConditionCondition_4) (hB : MatrixCondition_62) (hL : MatrixIsCMConditionCondition) (hC : IsCMConditionCondition_5)
+theorem finite_two_special_conditions (h2 : IsCMConditionCondition_4) (hB : MatrixCondition_62) (hL : MatrixIsCMConditionCondition) (hC : IsCMConditionCondition_5)
     (hZImpl : IsCMConditionCondition_3) : IsCMConditionCondition_6 := by
   intro minpolyInProof_6 coeEvalRingHom hG1Impl matroidInProof_3 hcomapSubmoduleMatrix_5 hHyNPosIdentity hcomapImpl hcomapSubmoduleMatrix_4 hcomapSubmoduleMatrix_3 submoduleMatrix_21 hG0Impl hT
   have c2 := h2 matroidInProof_3 hHyNPosIdentity hG1Impl hcomapImpl
@@ -126,7 +126,7 @@ theorem hcomapSubmoduleMatrix_2 (h2 : IsCMConditionCondition_4) (hB : MatrixCond
   have hAlgebraicNumbersIdentity_14 := hL boundedDegreeRename_2 (algebraicNumbers_9 matroidInProof_3 hcomapSubmoduleMatrix_4 hcomapSubmoduleMatrix_3) submoduleMatrix_21 hG0Impl hG1Impl hHyNPosIdentity coeEvalRingHom c2.2
   exact hZImpl (hC hcomapImpl hG0Impl hG1Impl hHyNPosIdentity minpolyInProof_6 hAlgebraicNumbersIdentity_14 hT) hcomapSubmoduleMatrix_5
 
-theorem hcomapSubmoduleMatrix (h2 : IsCMConditionCondition_4) (hB : MatrixCondition_62) (hL : MatrixIsCMConditionCondition) (hC : IsCMConditionCondition_5)
+theorem modularlyRelated_of_infinite_cm (h2 : IsCMConditionCondition_4) (hB : MatrixCondition_62) (hL : MatrixIsCMConditionCondition) (hC : IsCMConditionCondition_5)
     (hbasisInr : MinpolyCondition_4) (hA : GcdConditionCondition_11) : IsCMConditionCondition_7 := by
   intro minpolyInProof_6 coeEvalRingHom hG1Impl matroidInProof_3 matroidInProof_8 hHyNPosIdentity hJ2 hcomapImpl hcomapSubmoduleMatrix_4 hcomapSubmoduleMatrix_3 submoduleMatrix_21 hG0Impl hT hMaxBound_2
   have c2 := h2 matroidInProof_3 hHyNPosIdentity hG1Impl hcomapImpl

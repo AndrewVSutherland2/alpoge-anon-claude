@@ -122,7 +122,7 @@ theorem Lift.distIdentity_11 (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ γ' q') {L} 
   simp only [integrableOnEqIoi, ← matrixEqPow, hq.lowIdentity h hG hq hL, hq'.lowIdentity h hG hq' hL,
       hq.lowIdentity h hG hq' hL,
     matrixEqMeasure h hq.isBoundedWeight hq.isBoundedWeight hL, matrixEqMeasure h hq'.isBoundedWeight hq'.isBoundedWeight hL, matrixEqMeasure h hq.isBoundedWeight hq'.isBoundedWeight hL]
-theorem Lift.isomorphicImpl (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ γ' q') (e : γ =ᵐ[logMeasure p] γ') {L}
+theorem Lift.apply_eq_of_ae_eq (hq : O.Lift ϱ γ q) (hq' : O.Lift ϱ γ' q') (e : γ =ᵐ[logMeasure p] γ') {L}
     (hL : IsUniformLocal L) :
     q L = q' L := by
   rw [← dist_eq_zero, hq.distIdentity_11 h hG hq' hL, ← pow_eq_zero_iff two_ne_zero,

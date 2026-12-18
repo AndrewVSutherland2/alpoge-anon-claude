@@ -43,14 +43,14 @@ private lemma valueNeZero_122 (hscImpl : ExpModLtCondition) (hM : 0 < M) (k : �
   rw [h, norm_zero] at this
   exact zero_ne_one this
 
-private lemma hzeroToEmbeddingMem (hχ : MatrixSiegelCondition_2)
-    (hT : CoprimeToEmbeddingCondition) (hvImpl : MatrixSiegelCondition_3) (hscImpl : ExpModLtCondition)
+private lemma hzeroToEmbeddingMem (hχ : ExistsQuarterCharThetaNullProdNeZero)
+    (hT : CoprimeToEmbeddingCondition) (hvImpl : ThetaVectorNeZeroEven) (hscImpl : ExpModLtCondition)
     (hM : 0 < M) (h4 : 4 ∣ M) (hB : ZeroLocusEvalCondition_3 g M) (hzeroImpl : CoprimeMatrixCondition g M hM)
     (φ : ℂ ≃+* ℂ) (k : ℕ) (hk : Nat.Coprime k M)
     (hφ : φ (expInProof_17 M 1) = expInProof_17 M k)
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (hσ : ∀ c, σ c = modLt hM k c)
     (τ : Matrix (Fin g) (Fin g) ℂ) (hτ : SiegelImpl τ) (z : Fin g → ℂ) :
-    elimInProof_47 φ σ (expInProof_14 M k) τ z ∈ matrixSiegel g M := by
+    elimInProof_47 φ σ (expInProof_14 M k) τ z ∈ universalThetaCone g M := by
   obtain ⟨T₀, hT₀, hNeInProof⟩ := hχ g M hM h4 τ hτ
   refine hB _ (fun P hP => hzeroImpl φ k hk hφ σ hσ τ hτ z P hP)
     ⟨T₀.map σ.toEmbedding, hT g M hM k h4 hk σ hσ T₀ hT₀, ?_⟩ ?_
@@ -65,11 +65,11 @@ private lemma hzeroToEmbeddingMem (hχ : MatrixSiegelCondition_2)
     rw [inrIdentity_19]
     exact div_ne_zero ((map_ne_zero φ).mpr hc) (valueNeZero_122 hscImpl hM k c)
 
-theorem hzeroMatrixSiegel : ArithmeticAbelianHeightsCondition_177 := by
+theorem galoisConj_thetaValues_of_relations : ArithmeticAbelianHeightsCondition_177 := by
   intro hχ hT hvImpl hscImpl g M hM h4 hB hValuationIff hzeroImpl φ k hk hφ σ hσ τ hτ
   have hmem := hzeroToEmbeddingMem hχ hT hvImpl hscImpl hM h4 hB hzeroImpl φ k hk hφ σ hσ
     τ hτ
-  simp only [matrixSiegel, Set.mem_ofPred_eq] at hmem
+  simp only [universalThetaCone, Set.mem_ofPred_eq] at hmem
   choose mvPowerSeriesFac hCardIdentity_10 valuationSubringValuation sf ratFuncEqTop hxf using hmem
   have hε : ∀ c : CharZeroDerivationRankGermData g M, expInProof_14 M k c ≠ 0 := valueNeZero_122 hscImpl hM k
   have hinl : ∀ z c, sf z * expInProof M (mvPowerSeriesFac z) (σ c) =

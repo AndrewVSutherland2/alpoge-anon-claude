@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.ProductApproximation.PowLeNames
-public import P.ResidueBoxFamilies.ProductApproximation.ArtinLSeriesCutOutInWeight
+public import P.ResidueBoxFamilies.ProductApproximation.StepLevelIndex
 public import P.ResidueBoxFamilies.ProductApproximation.Matrix
 public import P.ResidueBoxProfiles.RampProfileBounds.MulLeMatrix
 public import P.ResidueBoxFamilies.ProductApproximation.CardCardPosIff

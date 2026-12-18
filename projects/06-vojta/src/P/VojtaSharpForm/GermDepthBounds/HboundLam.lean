@@ -36,8 +36,8 @@ theorem algOfSize_47 (hF : MatrixUpdateCondition a G z) {g d m : ℕ} (hdm : d +
   have h2 : g ≤ 2 * g + 1 := by omega
   refine hF.quot (2 * g + 1) (Fin 4) ![κ, φ, h, j] _ (addLePow_106 a (by simp)) (fun l => ?_) ?_
   · fin_cases l
-    exacts [ExplicitHeights.LiftLangCondition.algOfSize h2 hκ, ExplicitHeights.LiftLangCondition.algOfSize h2 hφ,
-      ExplicitHeights.LiftLangCondition.algOfSize h2 hh, ExplicitHeights.LiftLangCondition.algOfSize h2 hj]
+    exacts [ExplicitHeights.LiftFormValueInequality.algOfSize h2 hκ, ExplicitHeights.LiftFormValueInequality.algOfSize h2 hφ,
+      ExplicitHeights.LiftFormValueInequality.algOfSize h2 hh, ExplicitHeights.LiftFormValueInequality.algOfSize h2 hj]
   · refine ⟨MvPolynomial.X 0 ^ d * MvPolynomial.X 2 ^ m, MvPolynomial.X 1 ^ d * MvPolynomial.X 3 ^ d,
       boundedDegreeMvPolynomial_62 _ _ (by omega),
       boundedDegreeMvPolynomial_62 _ _ (by omega), ?_, ?_⟩
@@ -102,7 +102,7 @@ theorem hboundLam : DepthCondition_4 := by
     mul_ne_zero (pow_ne_zero _ (div_ne_zero hValueNonneg_22 (mul_ne_zero hConstantCoeffEqZero hjl))) (pow_ne_zero _ hi₀)
   have hLog : AlgOfSizeValuationSubringCondition_2 (rankLePow (g + 1) x₀) (pairInProof_4 𝒜 aevalEqPolynomial) (dimInProof_9 𝒜) c.den (𝒜.t i) b :=
     ⟨pairDim_2 h𝒜 (by omega) aevalEqPolynomial, pairDim 𝒜 aevalEqPolynomial hderImpl, by omega,
-      fun l' => ExplicitHeights.LiftLangCondition.algOfSize (by omega) (h𝒜.2 i l'), hbs, ⟨i₀, hb0Impl⟩,
+      fun l' => ExplicitHeights.LiftFormValueInequality.algOfSize (by omega) (h𝒜.2 i l'), hbs, ⟨i₀, hb0Impl⟩,
       fun O' hO' hArithmeticConditionIdentity_2 => hO l hjl O' hO' hArithmeticConditionIdentity_2⟩
   obtain ⟨u, i', ⟨hu, -⟩, hvImpl⟩ := hQuot_11 _ _ _ _ _ _ _ _ naturalInProof_44 hLog O hHt'sIdentity
   refine ⟨u, i', ?_⟩
@@ -112,21 +112,21 @@ theorem hboundLam : DepthCondition_4 := by
   have hJImpl : AlgOfSize ((rankLePow (g + 1))^[N + 5] x₀) 𝒜.τ ((pairInProof_4 𝒜 aevalEqPolynomial).matrixDet u) := by
     have := t1.algOfSizeGen naturalInProof_44 (pairDim 𝒜 aevalEqPolynomial hderImpl) hu'
     rw [← Function.iterate_add_apply] at this
-    exact ExplicitHeights.LiftLangCondition.algOfSize (t1.powBoundInProof_6 (by omega) le_rfl) this
+    exact ExplicitHeights.LiftFormValueInequality.algOfSize (t1.powBoundInProof_6 (by omega) le_rfl) this
   have hstart := t1.addLeMax (N + 5) x₀
   -- `rw` rather than `simpa` here: the term `simpa` built made lean4lean compare the two sides by unfolding
   -- `rankLePow (g + 1) x₀ = (x₀ + 2) ^ 2 ^ (10 ^ 5 * (g + 2))`, which it did not finish ("deterministic timeout")
   have hbiImpl : AlgOfSize ((rankLePow (g + 1))^[N + 5] x₀) 𝒜.τ (b i') := by
     have e1 := t1.powBoundInProof_6 (i := 1) (j := N + 5) (by omega) (le_refl x₀)
     rw [Function.iterate_one] at e1
-    exact ExplicitHeights.LiftLangCondition.algOfSize e1 (hbs i')
+    exact ExplicitHeights.LiftFormValueInequality.algOfSize e1 (hbs i')
   have hprodImpl := algOfSize_96 hF1Impl (d := c.den) (by omega) hbiImpl hJImpl
   have hΦ : ∀ {m : ℕ} {f : V.K}, m ≤ N + 9 → AlgOfSize ((rankLePow (g + 1))^[m] x₀) 𝒜.τ f →
       AlgOfSize (size (existsLogCard g)) 𝒜.τ f := fun hm hf =>
-    ExplicitHeights.LiftLangCondition.algOfSize ((t1.powBoundInProof_6 hm le_rfl).trans hbound) hf
+    ExplicitHeights.LiftFormValueInequality.algOfSize ((t1.powBoundInProof_6 hm le_rfl).trans hbound) hf
   rw [← matrixIdentity_251 𝒜 aevalEqPolynomial u] at hJImpl hprodImpl hvImpl
   have h6Impl : AlgOfSize ((rankLePow (g + 1))^[N + 6] x₀) 𝒜.τ (b i' * matrixDet_2 aevalEqPolynomial u ^ c.den) :=
-    ExplicitHeights.LiftLangCondition.algOfSize (t1.powBoundInProof_4 le_rfl) hprodImpl
+    ExplicitHeights.LiftFormValueInequality.algOfSize (t1.powBoundInProof_4 le_rfl) hprodImpl
   exact ⟨fun a => hΦ (m := N + 1) (by omega) (hu' a), hΦ (m := N + 5) (by omega) hJImpl,
     hΦ (m := N + 6) (by omega) h6Impl, hvImpl⟩
 

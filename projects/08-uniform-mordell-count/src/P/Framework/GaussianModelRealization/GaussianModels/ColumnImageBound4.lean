@@ -17,7 +17,7 @@ variable {M : SubmoduleSystem.{0} ℚ} {ι κ σ : Type} [Fintype ι] [Fintype �
 
 theorem columnImageInclusion (v : σ → ℚ) {U U' : M.Sub Unit} (h : U ≤ U') : columnImage v U ≤ columnImage v U' := monoIdentity _ h
 
-theorem columnImageIdentity (v : σ → ℚ) (U U' : M.Sub Unit) : columnImage v (U ⊔ U') = columnImage v U ⊔ columnImage v U' := Sub.subDirectSumSubmodules _ _ _
+theorem columnImageIdentity (v : σ → ℚ) (U U' : M.Sub Unit) : columnImage v (U ⊔ U') = columnImage v U ⊔ columnImage v U' := Sub.map_sup _ _ _
 
 theorem columnImageBound (v : σ → ℚ) (U : M.Sub Unit) : columnImage v U ≤ pow σ U := by
   simpa only [nIdentity, columnImage] using arithmeticActionSumMemLe (Matrix.of fun i (_ : Unit) => v i) U

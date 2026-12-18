@@ -9,7 +9,7 @@ open NumberField
 
 def formHeightInProof {K : Type} [Field K] [NumberField K] (a : K) : ℝ := formHeight ![a]
 
-def arithmeticRoth_134 {K : Type} [Field K] [NumberField K] (u w : K) : ℝ := logRadical ![1, u, w]
+def logRadicalTriple {K : Type} [Field K] [NumberField K] (u w : K) : ℝ := logRadical ![1, u, w]
 
 def finitePlaceLog_8 {K : Type} [Field K] [NumberField K] (a : K) : ℝ :=
   (∑ᶠ v : FinitePlace K, if v a ≠ 1 then Real.log (Ideal.absNorm v.maximalIdeal.asIdeal : ℝ) else 0) /
@@ -38,12 +38,12 @@ def NumberFieldFormHeightCondition_14 : Prop :=
 def NumberFieldFormHeightCondition_13 : Prop :=
   ∀ (K : Type) [Field K] [NumberField K] (a : K), a ≠ 0 → finitePlaceLog_8 a ≤ 2 * formHeightInProof a
 
-def ArithmeticRothCondition_57 : Prop := NumberFieldFormHeightCondition_15 ∧ NumberFieldFormHeightCondition_12 ∧ NumberFieldFormHeightCondition_14 ∧ NumberFieldFormHeightCondition_13
+def HeightBasicProperties : Prop := NumberFieldFormHeightCondition_15 ∧ NumberFieldFormHeightCondition_12 ∧ NumberFieldFormHeightCondition_14 ∧ NumberFieldFormHeightCondition_13
 
-def ArithmeticRothCondition_52 : Prop := NumberFieldFormHeightCondition_10 → NumberFieldFormHeightCondition_15
-def ArithmeticRothCondition_49 : Prop := NumberFieldFormHeightCondition_10 → NumberFieldFormHeightCondition_12
-def ArithmeticRothCondition_55 : Prop := NumberFieldFormHeightCondition_10 → NumberFieldFormHeightCondition_14
-def ArithmeticRothCondition_54 : Prop := NumberFieldFormHeightCondition_10 → NumberFieldFormHeightCondition_13
+def HeightMulAddBoundOfLogHeight : Prop := NumberFieldFormHeightCondition_10 → NumberFieldFormHeightCondition_15
+def HeightZPowOfLogHeight : Prop := NumberFieldFormHeightCondition_10 → NumberFieldFormHeightCondition_12
+def HeightDivLeOfLogHeight : Prop := NumberFieldFormHeightCondition_10 → NumberFieldFormHeightCondition_14
+def NonUnitPlacesLogLeOfLogHeight : Prop := NumberFieldFormHeightCondition_10 → NumberFieldFormHeightCondition_13
 
 def ComputableConditionCondition_26 (A : ℕ → ℕ → ℕ → ℕ) : Prop := ManyTermAbcWith A → NumberFieldFinrankCondition_266 A
 

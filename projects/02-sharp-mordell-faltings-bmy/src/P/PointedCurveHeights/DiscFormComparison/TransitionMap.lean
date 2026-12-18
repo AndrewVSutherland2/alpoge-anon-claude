@@ -95,7 +95,7 @@ private theorem existsAlgebraMap_4 {g n n' : ℕ} {A : Subalgebra F F⸨X⸩} (h
       Finsupp.sum_mapRange_index (h := fun a (c : L) => c • ι' (φ a)) (fun _ => zero_smul _ _),
       Finsupp.sum, Finsupp.sum, map_sum]
     refine Finset.sum_congr rfl fun a _ => ?_
-    rw [hι' a, arithmeticGenusEq, submoduleSystemIdentity_3]
+    rw [hι' a, arithmeticGenusEq, laurentSeries_map_smul]
     rfl
   have hvalImpl : ∀ (d : A →₀ E') (i : Fin n),
       ((d.mapRange (algebraMap E' L) (map_zero _)).mapDomain φ).sum (fun a c => c * algebraMap E L (χ' i a)) =

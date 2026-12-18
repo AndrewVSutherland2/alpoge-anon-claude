@@ -3,7 +3,7 @@ import P.AbcPolynomialMethod.AtomRules.LeRflValuePos
 import P.AbcPolynomialMethod.AtomRules.UnfoldAtom
 import P.AbcPolynomialMethod.AtomRules.EqZeroOrPosAbsurd
 import P.AbcPolynomialMethod.AtomRules.HxSubmodule
-import P.AbcPolynomialMethod.AtomRules.HokRelativeInequalityAt
+import P.AbcPolynomialMethod.AtomRules.TranslatedAtomBounds
 import P.AbcPolynomialMethod.AtomRules.RuleUnfold
 import P.AbcPolynomialMethod.AtomRules.UnivDep
 import P.AbcPolynomialMethod.AtomRules.AtomMemMap

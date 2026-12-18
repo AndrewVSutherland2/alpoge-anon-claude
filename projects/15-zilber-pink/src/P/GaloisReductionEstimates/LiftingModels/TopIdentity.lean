@@ -28,11 +28,11 @@ theorem topIdentity_28 {w : PairMemDomUpperData L} {c cF : ℕ} {sc : Ultrafilte
     (hGt_11 : BallEvalCondition.LocSetoidCondition (fun o γ => X γ o))
     (hRangeGt : TrdegSubmoduleCondition.LocSetoidCondition (fun o => ((fun γ : {γ // γ ∉ Set.range pos} => X γ.1 o), fun α => W α o))) (t : κ → ℝ≥0) (ht : ∀ α, t α ≤ 1) :
     k • BallEvalCondition.top (w.A.res p.1.P) = BallEvalCondition.top (w.A.res p.1.P) ∧
-    ∃ artinLSeriesCutOutInWeight_3 C : (w.A.res p.1.P).M.F, ExpIdentitySpanCondition w p W C ∧ artinLSeriesCutOutInWeight_3 ⊞₂ C = BallEvalCondition.top (w.A.res p.1.P) ∧
+    ∃ argumentInProof_172 C : (w.A.res p.1.P).M.F, ExpIdentitySpanCondition w p W C ∧ argumentInProof_172 ⊞₂ C = BallEvalCondition.top (w.A.res p.1.P) ∧
       radius (BallEvalCondition.top (w.A.res p.1.P)) ^ 2 - ∑ α, (t α : ℝ) * Real.log (Nat.card (𝓞 L ⧸ RingHom.ker p.1.ι)) ≤
         conePairing (BallEvalCondition.top (w.A.res p.1.P)) C ∧
-      L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) artinLSeriesCutOutInWeight_3 ∧ L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) (BallEvalCondition.top (w.A.res p.1.P)) ∧
-      dist (k • resInProof_3 w p X pos t ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P)) (artinLSeriesCutOutInWeight_3 ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P)) ≤
+      L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) argumentInProof_172 ∧ L2Filtration.PairingsCancelOnSteps (TrdegSubmoduleCondition.top (w.A.res p.1.P)) (TrdegSubmoduleCondition.existsCharZeroIsAlgClosed (w.A.res p.1.P)) (BallEvalCondition.top (w.A.res p.1.P)) ∧
+      dist (k • resInProof_3 w p X pos t ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P)) (argumentInProof_172 ⊞₂ TrdegSubmoduleCondition.top (w.A.res p.1.P)) ≤
         Fintype.card κ * (2 * binEntropyBound (sc.τ / 4) sc.T) ∧
       0 ≤ conePairing (BallEvalCondition.top (w.A.res p.1.P)) (resInProof_3 w p X pos t) := by
   have hWr : BallEvalCondition.top (w.A.res p.1.P) = entropyFiltration (w.A.res p.1.P) (fun o α => W α o) := by

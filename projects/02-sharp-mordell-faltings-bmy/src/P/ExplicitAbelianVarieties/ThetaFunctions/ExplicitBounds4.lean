@@ -234,11 +234,11 @@ theorem existsDifferentiableAt_2 (h : LawMvPolynomialIsWeightedData_2 2 p)
         simp only [succ_nsmul, ← hd', ← e1]
         exact (c1.tendsto _).comp (hd.prodMk_nhds v3)
     obtain ⟨d, hd⟩ := gLePow n
-    have isDedekindDomainHeightOneSpectrum : ((n : ℂ)⁻¹ • z, p a) ∈ closure Γ := mem_closure_of_tendsto
+    have argumentInProof_181 : ((n : ℂ)⁻¹ • z, p a) ∈ closure Γ := mem_closure_of_tendsto
       ((Tendsto.const_smul hU _).prodMk_nhds v3) (.of_forall fun w => ⟨_, hα _, _, rfl⟩)
     obtain ⟨e, he⟩ := (par (α z) (n • a)).2 (by
       have := hn (α _ - a) (show (0, _) ∈ closure Γ by
-        simpa using (g2 (g1 (hα ((n : ℂ)⁻¹ • z))) isDedekindDomainHeightOneSpectrum).2)
+        simpa using (g2 (g1 (hα ((n : ℂ)⁻¹ • z))) argumentInProof_181).2)
       simpa [smul_sub] using add_mem (submoduleEqM (hα z) (nn z)) this)
     rw [he] at hi
     beta_reduce

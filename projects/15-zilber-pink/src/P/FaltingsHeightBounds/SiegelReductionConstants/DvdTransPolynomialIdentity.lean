@@ -16,7 +16,7 @@ noncomputable section
 namespace SiegelModularVarieties.N
 open SiegelModularVarieties.ThetaCharacteristicMaps Arithmetic.AbelianHeights Matrix Complex MvPolynomial
 
-theorem polynomialIdentityGt_2 : ThetaEmbeddingBounds.MatrixSiegelCondition_143 fun g => 2 * tsumLeOfSumLe_2 g (polynomialIdentity g) := by
+theorem polynomialIdentityGt_2 : ThetaEmbeddingBounds.ExistsFrameDetNeZeroOfDvd fun g => 2 * tsumLeOfSumLe_2 g (polynomialIdentity g) := by
   have h := maxCondition_4 _
     (fun g c => max (ThetaEmbeddingBounds.cardExp g c) (tsumLeOfSumLe_2 g (polynomialIdentity g))) castToBlocks_2 addBoundZModGt
     (fun g c hc M hM => expTsumNonneg_2 g c hc M ((le_max_left _ _).trans hM))
@@ -29,7 +29,7 @@ theorem maxConditionMax : ThetaEmbeddingBounds.ZeroLocusEvalCondition_5 polynomi
   have h := maxCondition_12 _ (fun g c => max (ThetaEmbeddingBounds.expInProof_28 g c) (tsumLeOfSumLe g (polynomialIdentity g)))
     castToBlocks_2 addBoundZModGt arithmeticAbelianHeights_17 sumBoundCard_2
     fun g c hc M hM => expTsumNonneg_3 g c hc M ((le_max_left _ _).trans hM)
-  have h' : ThetaEmbeddingBounds.ClosureMatrixSiegelCondition fun g => 2 * tsumLeOfSumLe g (polynomialIdentity g) := by
+  have h' : ThetaEmbeddingBounds.ThetaConstantConeClosedOffProductZerosWith fun g => 2 * tsumLeOfSumLe g (polynomialIdentity g) := by
     convert h using 3 with g
     rw [max_eq_right (show _ ≤ tsumLeOfSumLe g (polynomialIdentity g) from IntRecTsumLeOfSumLeTheory.expBound_102 g (polynomialIdentityPos g)), max_eq_left (Nat.succ_pos _)]
   exact hprimeHclosed _ _ (mvPolynomialSubmodule_3 sumBoundCard_2)

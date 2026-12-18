@@ -82,7 +82,7 @@ theorem symBound (hc : ∃ ω, c.T ω ≠ 0) (hu : ∃ ω, u.T ω ≠ 0) (q' : E
 
 theorem symZXCondition : (sym c u n l !₂[0, l]).ZXCondition ((submoduleMatrixSubmodule l (mvPolynomialMatrix.subInProof_9 A) u).mul (indexNodePow l c n)) := by
   refine keyProdIteZero (fun z => Sum.rec (cutOutInWeightGt l u (top z (comapDistinct z)) (numMemSpan z))
-    (cutAndInteriorCoordinates_2 l c (fun p => top z ((comapDistinct z).succAbove p)) (mulEqSubring z))) ?_ (fun z => ?_) fun z _ => ?_
+    (indexNodePowCoords l c (fun p => top z ((comapDistinct z).succAbove p)) (mulEqSubring z))) ?_ (fun z => ?_) fun z _ => ?_
   · have hloc (x₁ x₂ : ∀ v, (sym c u n l !₂[0, l]).X v)
         (h : ∀ v, (sym c u n l !₂[0, l]).y v = 0 + !₂[0, l] → x₁ v = x₂ v) : top x₁ = top x₂ ∧ comapDistinct x₁ = comapDistinct x₂ :=
       ⟨h (.inl (.inl true)) (zero_add _).symm, h (.inl (.inl false)) (zero_add _).symm⟩
@@ -115,7 +115,7 @@ theorem zXConditionCutAndInterior : (symRecGt_2 c n l).ZXCondition ((cardLeMul c
     ⟨funext fun v => by simp only [w, h v, Fin.insertNth_apply_same],
       fun p => funext fun v => by simp only [w, h v, Fin.insertNth_apply_succAbove]⟩
   have hT (z) : (symRecGt_2 c n l).T z = aevalIdentity_3 (∀ v, i z v = comapDistinct (s z)) * (sym c c n l 0).T (s z) := aevalIdentityIdentity_5 _
-  refine keyProdIteZero (fun z => Sum.rec (Option.rec (comapDistinct (s z)) (i z)) (cutAndInteriorCoordinates_2 l c (top (s z)) (w z)))
+  refine keyProdIteZero (fun z => Sum.rec (Option.rec (comapDistinct (s z)) (i z)) (indexNodePowCoords l c (top (s z)) (w z)))
     ?_ (fun z => ?_) fun z hz => ?_
   · rintro ((_ | v) | ⟨j, _ | v⟩) x₁ x₂ h
     · exact h (.inl (.inl (.inl false))) rfl

@@ -57,7 +57,7 @@ theorem ioiEqPow_2 {d : ℕ} (l : Fin d → ℂ) :
 
 end leadingCoeffMvPolynomial
 
-theorem leadingCoeffMvPolynomial : RothUniformConditionCondition_3 := by
+theorem leadingCoeffMvPolynomial : BinaryFormRootTransformOfDiscr := by
   intro hD f d x y V α hd hr hxy hV hV0
   have hf := leadingCoeffMvPolynomial.mvPolynomialEqAlgebraMap_39 (S := ℂ) f d α hd hr (x : ℂ) (y : ℂ)
   have hVC : (V : ℂ) = f.leadingCoeff * ∏ i, ((x : ℂ) - α i * y) := by

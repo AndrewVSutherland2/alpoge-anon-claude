@@ -94,9 +94,9 @@ private theorem aevalIdentity_111 {L : Type} [Field L] [Algebra S.k L] [Algebra 
 variable {K K₀ : Type} [Field K] [Algebra S.k K] [Algebra S.E K] [IsScalarTower S.k S.E K]
   [Field K₀] [Algebra S.k K₀] [Algebra S.E K₀] [IsScalarTower S.k S.E K₀]
 
-theorem cardEqValue (SL : LieSubNormalizerClsData) (Y : S.G.Point K) (hY : S.GeneratesInProof Y) (ecInProof_3 : S.StepSubmoduleSystemCondition Y Y) (Z : S.G.Point K₀)
+theorem cardEqValue (SL : LieSubNormalizerClsData) (Y : S.G.Point K) (hY : S.GeneratesInProof Y) (ecInProof_3 : S.SatisfiesLogFormRelations Y Y) (Z : S.G.Point K₀)
     (hZImpl : S.GeneratesInProof Z) :
-    ∃ (n : ℕ) (Ψ : S.G.Point K₀), n ≠ 0 ∧ S.StepSubmoduleSystemCondition Y (Ψ - n • Z) ∧
+    ∃ (n : ℕ) (Ψ : S.G.Point K₀), n ≠ 0 ∧ S.SatisfiesLogFormRelations Y (Ψ - n • Z) ∧
       ∃ (b : Fin (S.r + 1)) (y : Fin (S.r + 1) → K₀), Ψ.SrcCompatAevalIffTgtData y ∧ y b = 1 ∧
         ∀ D : Derivation S.E K₀ K₀, LamAlgebraMapCondition S Y D Z → ∀ l, D (y l) = 0 := by
   classical

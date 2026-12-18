@@ -3,7 +3,7 @@ module
 public import P.ResidueBoxFamilies.OrderReduction.BoxEvalAddMonoidHom
 public import P.ResidueBoxFamilies.OrderReduction.BoxNatCastZmodVal
 public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondition
-public import P.ResidueBoxFamilies.BoxPlaceSplittings.ComapSubmoduleGt
+public import P.ResidueBoxFamilies.BoxPlaceSplittings.EmptyPlacesCloseness
 
 @[expose] public section
 
@@ -44,7 +44,7 @@ private theorem coeffCondition_20 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {s
     rfl
   simpa [hY] using hd
 
-private theorem artinLSeries_78 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} [NeZero q] [NeZero q'] (h : q = q')
+private theorem nonempty_of_modulus_eq {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {q q' : ℕ} [NeZero q] [NeZero q'] (h : q = q')
     {s : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc q s) : Nonempty (w.AtTopMeasureCondition sc q' s) := by
   subst h
   exact ⟨J⟩
@@ -213,7 +213,7 @@ theorem logLePow_34 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDat
   have onePoint_33 : ∀ π, dist (x (.inl π)) (x' (.inl π)) ≤ stInProof_2 := by
     intro π
     have hq : e.matrixInProof_10 a Q (e.up π) = e₂.matrixInProof_10 a (blockModuli e Q π) (e₂.up ()) := matrixIdentity_52 e Q a π (.inl ((), 0))
-    obtain ⟨idealMvPowerSeries_5⟩ := artinLSeries_78 hq (J' (e.up π))
+    obtain ⟨idealMvPowerSeries_5⟩ := nonempty_of_modulus_eq hq (J' (e.up π))
     have hH := hch e₂ (Q := blockModuli e Q π) (algebraicNumbers_8 e ha π) ha2Impl hν hk hkT realInProof_57 wi hw0 hwH hptImpl hHn (hQ π) t ht hValueNonneg_27
       R'' hR'' (fun α => hMatrixIdentity_15 (inj e π α)) idealMvPowerSeries_5 (famZMod_32 π) δ₀ (primeInProof_32 π) heImpl
     have hInlIdentity_30 : IsUniformLocal fun o => W o (.inl π) := hIsUnitEqBy.1 (.inl π)

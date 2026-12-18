@@ -10,7 +10,7 @@ development is a code such as `w911996` or `P.M00010`; those archives are kept u
 7 December 2026 and published as Lean files at <https://alpo.ge/statements_only.tar.gz>; a copy is in
 [`statements/`](statements/). This repository is a readable edition of the proofs:
 
-* every coded identifier and module name is replaced by a readable one ([`names/`](names/)). For 3,438
+* every coded identifier and module name is replaced by a readable one ([`names/`](names/)). For 4,901
   declarations, namespaces and fields a name was chosen individually ([`names/renames.tsv`](names/renames.tsv)):
   504 are the names the published statements give to the same definitions, and the others were chosen by reading
   the declaration and what it is used for, each with a written description. All other names are machine-made: a
@@ -167,8 +167,8 @@ of the 56 proofs, as their entries say; the others by none.
 
 * [`ArtinGeneralizedRiemannHypothesis`](further/statements/ArtinGeneralizedRiemannHypothesis.lean). Proves RegularizedArtinGRH: for every finite-dimensional complex representation of a finite Galois group of number fields, (s − 1)^(dim V^G) L(s, ρ) is entire with all zeros in Re s > 0 on the critical line. *Source:* `ArtinLSeries.Unconditional.regularizedArtinGRH`, project [14](projects/14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/RegularizedArtinHolomorphy.lean) ([explore](https://math.mit.edu/~drew/alpoge-anon-claude/explorer/explore.html?s=ArtinHolomorphy#d=ArtinLSeries.Unconditional.regularizedArtinGRH)).
 * [`ArtinRegularizedHolomorphy`](further/statements/ArtinRegularizedHolomorphy.lean). Proves RegularizedArtinHolomorphy: Euler factors exist and (s − 1)^(dim V^G) L(s, ρ) is entire for every finite-dimensional complex representation of a finite Galois group of number fields. Used by 2 of the 56 proofs. *Source:* `ArtinLSeries.Unconditional.regularizedArtinHolomorphy`, project [14](projects/14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/RegularizedArtinHolomorphy.lean) ([explore](https://math.mit.edu/~drew/alpoge-anon-claude/explorer/explore.html?s=ArtinHolomorphy#d=ArtinLSeries.Unconditional.regularizedArtinHolomorphy)).
-* No standalone statement. RegularizedArtinGRH, assuming h : GaloisPrimeEstimateInputs and hq : ArtinLSeriesCondition_7. Conditional version of the theorem of the same name in `ArtinLSeries.Unconditional`. *Source:* `ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH`, project [14](projects/14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/ArtinHolomorphy.lean) ([explore](https://math.mit.edu/~drew/alpoge-anon-claude/explorer/explore.html?s=ArtinHolomorphy#d=ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH)).
-* No standalone statement. RegularizedArtinHolomorphy, assuming h : GaloisPrimeEstimateInputs and hq : ArtinLSeriesCondition_7. Conditional version of the theorem of the same name in `ArtinLSeries.Unconditional`. Used by 2 of the 56 proofs. *Source:* `ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy`, project [14](projects/14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/ArtinHolomorphy.lean) ([explore](https://math.mit.edu/~drew/alpoge-anon-claude/explorer/explore.html?s=ArtinHolomorphy#d=ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy)).
+* No standalone statement. RegularizedArtinGRH, assuming h : GaloisPrimeEstimateInputs and hq : ExistsProfileFamily. Conditional version of the theorem of the same name in `ArtinLSeries.Unconditional`. *Source:* `ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH`, project [14](projects/14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/ArtinHolomorphy.lean) ([explore](https://math.mit.edu/~drew/alpoge-anon-claude/explorer/explore.html?s=ArtinHolomorphy#d=ArtinLSeries.ArithmeticCondition_6.regularizedArtinGRH)).
+* No standalone statement. RegularizedArtinHolomorphy, assuming h : GaloisPrimeEstimateInputs and hq : ExistsProfileFamily. Conditional version of the theorem of the same name in `ArtinLSeries.Unconditional`. Used by 2 of the 56 proofs. *Source:* `ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy`, project [14](projects/14-l-function-zeros/src/P/ArtinLFunctions/ArtinHolomorphy/ArtinHolomorphy.lean) ([explore](https://math.mit.edu/~drew/alpoge-anon-claude/explorer/explore.html?s=ArtinHolomorphy#d=ArtinLSeries.ArithmeticCondition_6.regularizedArtinHolomorphy)).
 
 **Resolution of singularities**
 
@@ -288,6 +288,11 @@ imports.
 
 ## Verification
 
+> **Draft of 18 December 2026, for review.** The names changed on 18 December (see
+> [How this edition was made](#how-this-edition-was-made), step 5) have not yet been built and checked. What
+> follows describes the verification of 17 December, of the tree before those changes; it will be repeated. The
+> explorer's data is also that of 17 December until then.
+
 Every project was built from this repository's files, and every proof checked by several independent checkers:
 con-leche and con-ron (each also comparing the proof against the published statement), nanoda, Lean's default and
 paranoid kernels, and `lake comparator`, plus whole-closure replays by Lean's kernel and by lean4lean. All 448 checks
@@ -384,39 +389,64 @@ its declarations.
    were affected; they play no part in any check.
 
    On 17 December every declaration, namespace and structure field that carries such a word, or a machine-made
-   word built from a published name, was read against the Lean source: 2,290 items carrying 414 words. A first
-   reader decided for each whether the word is true of it (it is the declaration the word was written for, a
-   parallel copy of it, or an accurate description) and otherwise named it from what its code says; a second
-   reader then checked every decision, name and description independently, changed 45 names and corrected 763
-   descriptions. 1,246 items were renamed and 1,044 keep their word; both are in
+   word that names a published result and sits on two or more declarations, was read against the Lean source:
+   2,290 items carrying 414 words. A first reader decided for each whether the word is true of it (it is the
+   declaration the word was written for, a parallel copy of it, or an accurate description) and otherwise named
+   it from what its code says; a second reader then checked every decision, name and description independently,
+   changed 45 names and corrected 763 descriptions. 1,246 items were renamed and 1,044 kept their word, and the
+   whole verification was repeated on that tree.
+
+   On 18 December the review was extended to three things it had left unread:
+
+   * **Machine-made names that mention a published result or one of the 480 words.** A program built these
+     names from one declaration's signature or from the namespace it sits in: hundreds of declarations in the
+     namespace `ArtinLSeries` were called `artinLSeries_N` whatever they are, and one of them is `⌈β₀ / η⌉`.
+     The review of 17 December had read such a word only where it sat on two or more declarations. The 2,301
+     names of this kind that remained (2,192 declarations, 84 structure fields and 25 namespaces) were read by
+     a stricter rule: a name may mention a published result, a notion or one of the 480 words only if the item
+     is about it, with that object in its statement; lying in a namespace, project or file called after the
+     result is not enough. 1,350 were renamed and 951 kept. The 341 machine-made names that the review of
+     17 December had kept were read again by the same rule, and 113 of them were renamed. A second reader
+     checked all of these decisions, changed 211 names and corrected 510 descriptions.
+   * **File names.** 165 files were still named with one of the reviewed words without being named after a
+     declaration that carries it. Each was read by two readers: 135 were renamed after what they contain and 30
+     kept their name.
+   * **Files that no proof file imports.** Lean's records of the builds do not reach the 137 library files that
+     no proof file imports ([`VERIFICATION.md`](VERIFICATION.md#files-that-no-proof-file-imports)), so their
+     528 declarations had been in no list. Twelve of them have a name of the kind above. They were read, and
+     four were renamed, among them `abcAndLogarithmicRadicalBoundIff_2`, now `exists_monoidHom_ker_le_pUnits`.
+
+   In all 4,591 items have been read: 2,709 are renamed and 1,882 keep their name. Both are in
    [`names/renames.tsv`](names/renames.tsv) with their descriptions. With them:
 
    * 608 machine-made words that were built on a replaced word follow the new name of the declaration they refer
      to, where every declaration they depend on that carried the word received the same new name;
-   * a word that names a local variable or a hypothesis in a proof says nothing about it: in about 14,700 places
-     such uses now have a neutral machine-style word (`argumentInProof_130`), four section labels became
+   * a word that names a local variable or a hypothesis in a proof says nothing about it: in about 17,600 places
+     such uses now have a neutral machine-style word (`argumentInProof_130`), five section labels became
      `Auxiliary`, and one local notation was renamed;
    * project 12 has 17 words of its own ([`names/scoped.tsv`](names/scoped.tsv)). They also sat on 17 declarations
      that project 12 shares with other projects and on local names; those are now spelled as in the other
      projects. One namespace was `FourTermSeventhPowers` in project 12 and `ChildParentTheory` in project 04; it
      is `ValuationComplexes` in both;
-   * 397 files that were named after a declaration that was renamed are renamed with it
-     ([`names/final-modules.tsv`](names/final-modules.tsv)); the directories are unchanged;
+   * 698 files are renamed in all ([`names/final-modules.tsv`](names/final-modules.tsv)): the 135 above, and the
+     others because they were named after a declaration that was renamed; the directories are unchanged;
    * eight of the standalone statements in [`further/`](further/) copy a definition that was renamed in the
-     source (`evalVec`); the copies and their bridges follow.
+     source (`evalVec`), a ninth copies a local name that was replaced, and two bridges refer to a namespace that
+     was renamed; the copies and their bridges follow.
 
    The names were applied as in step 4, per occurrence and from the tree before the final names
    ([`tools/inherited-words/`](tools/inherited-words/README.md)), and
    [`tools/check_final.py`](tools/check_final.py) again reproduces all 100,481 files from the release and the
-   tables: 103,959 lines in 25,241 files differ from the edition of 16 December, in identifier words and module
-   names only. The whole verification was then repeated on these files on 17 December; those are the results
-   reported under [Verification](#verification).
+   tables: 138,375 lines in 30,689 files differ from the edition of 16 December, in identifier words and module
+   names only. **Draft of 18 December: the verification has not yet been repeated on these files. The results
+   reported under [Verification](#verification) are those of 17 December, for the tree before the changes of
+   18 December.**
 
-   What this review did not cover: machine-made words that were not built from an identified declaration (each
-   was inferred from one signature or role, and it can still fit one declaration better than another); the
-   declarations of the 137 library files that no proof file imports, which Lean's records of the builds do not
-   reach ([`VERIFICATION.md`](VERIFICATION.md#files-that-no-proof-file-imports)); and file names, except where a
-   file is named after a declaration that was renamed.
+   What this review did not cover: machine-made words that mention neither a published result nor one of the
+   480 words (each was inferred from one signature or role, and it can still fit one declaration better than
+   another); 148 machine-made names inside the proof files, which name the equalities between published and
+   internal definitions (`bogomolovMiyaokaYauEqArithmetic_16`); the other declarations of the 137 library files
+   that no proof file imports; and file names that are machine-made words of other kinds.
 
 ## License
 

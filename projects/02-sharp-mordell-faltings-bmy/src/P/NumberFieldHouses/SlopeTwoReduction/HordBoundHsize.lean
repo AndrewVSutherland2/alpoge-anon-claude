@@ -49,7 +49,7 @@ theorem hordBoundHsize : FactorialOrderCondition := by
       idealNeZero a b habc, idealInclusion hcc hr2Impl a b, up hcc hr2Impl θ a b t, (fun v => .inr (low a b v)),
       evalNeTop hcc hr2Impl θ a b t, 250000 * r + 1, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, rfl, fun i => ?_, ?_⟩
   · refine ⟨hb.le.2.2.2, topLePow r (by omega), fun l => ?_⟩
-    obtain ⟨hw0, hwk⟩ := (idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (numberFieldAbcStatement r) (.inr 0) hT hk).1 l
+    obtain ⟨hw0, hwk⟩ := (idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (complexityBound r) (.inr 0) hT hk).1 l
     refine ⟨hw0, hwk, ?_⟩
     rcases l with i | ⟨f, i⟩
     · fin_cases i
@@ -57,18 +57,18 @@ theorem hordBoundHsize : FactorialOrderCondition := by
       · exact ⟨idealAbsNorm_9 h2 hloc hb.mem.2, by simpa [valuationIdentity_4, expBound] using hb.le.2.1⟩
     · exact ⟨((ht f).1.flat.2 i).1, by simpa [valuationIdentity_4, expBound] using ((ht f).1.flat.2 i).2⟩
   · intro f
-    refine ⟨(idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (numberFieldAbcStatement r) f hT hk).2.1, ?_⟩
+    refine ⟨(idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (complexityBound r) f hT hk).2.1, ?_⟩
     rw [aevalEqAlgebraMap_13 a b t f (renameIdentity_20 f)]
     exact (ht f).1.rel
   · intro f
-    refine ⟨(idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (numberFieldAbcStatement r) f hT hk).2.2.1, ?_, ?_⟩
+    refine ⟨(idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (complexityBound r) f hT hk).2.2.1, ?_, ?_⟩
     · rw [map_pow]; exact pow_ne_zero _ (coeffNeZero_4 θ a b t (ht f).1)
     · rw [map_pow]
       calc varLocalHeight (aeval (valuationIdentity_4 a b t) f.lead ^ existsSubalgebraAlgebraicIndependent r) ≤ existsSubalgebraAlgebraicIndependent r * varLocalHeight (aeval (valuationIdentity_4 a b t) f.lead) := powEqMul_9 _ _
         _ ≤ existsSubalgebraAlgebraicIndependent r * (f.shiftExpBound * θ) := by gcongr; exact aevalLeMul_2 θ a b t (ht f).1 hValuePos_26
         _ = _ := by push_cast; ring
   · intro f ψ _
-    refine ⟨(idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (numberFieldAbcStatement r) f hT hk).2.2.2.2 ψ, ?_⟩
+    refine ⟨(idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (complexityBound r) f hT hk).2.2.2.2 ψ, ?_⟩
     rw [map_prod]
     refine (prodEqSum_9 _ _).trans ?_
     push_cast
@@ -199,11 +199,11 @@ theorem hordBoundHsize : FactorialOrderCondition := by
       rw [depIffSupport] at this ⊢
       intro m hm
       refine (this m hm).trans ?_
-      have : (existsSubalgebraAlgebraicIndependent r : ℝ) * 3 ≤ numberFieldAbcStatement r := by exact_mod_cast (by
+      have : (existsSubalgebraAlgebraicIndependent r : ℝ) * 3 ≤ complexityBound r := by exact_mod_cast (by
           have h8Impl : 3 ≤ symbolInProof r := by unfold symbolInProof; nlinarith [Nat.one_le_pow 3 (r + 1) (by omega)]
           have := addBound_105 r (by omega)
           have := Nat.mul_le_mul_left (existsSubalgebraAlgebraicIndependent r) h8Impl
-          omega : existsSubalgebraAlgebraicIndependent r * 3 ≤ numberFieldAbcStatement r)
+          omega : existsSubalgebraAlgebraicIndependent r * 3 ≤ complexityBound r)
       exact_mod_cast this
     · have hO := hstepImpl p r f {w : PlaceImpl F // placeInProof_11 hcc hr2Impl a b (idealNeZero a b habc) f w}
         (fun w => updateBound θ a b t f w.1) (fun w => mvPolynomialInProof_4 hcc hr2Impl θ a b t f w.1) (B f.fieldIdentity) (A f.fieldIdentity) hp2
@@ -211,12 +211,12 @@ theorem hordBoundHsize : FactorialOrderCondition := by
       rw [hP f] at hO
       have hmem := Submodule.mem_inf.1 hO.2
       refine hmono p (IhCases r) (FrameTopSideSideData r) {w : PlaceImpl F // placeInProof_11 hcc hr2Impl a b (idealNeZero a b habc) f w} (expBound r)
-        (fun f => f.hNeBoundedDegree) f.natDegreeIdentity f.inlInProof_13 (fun w => updateBound θ a b t f w.1) (symbolInProof r) (existsSubalgebraAlgebraicIndependent r) (numberFieldAbcStatement r)
+        (fun f => f.hNeBoundedDegree) f.natDegreeIdentity f.inlInProof_13 (fun w => updateBound θ a b t f w.1) (symbolInProof r) (existsSubalgebraAlgebraicIndependent r) (complexityBound r)
         (250000 * r + 1 + existsSubalgebraAlgebraicIndependent r * f.shiftExpBound) (f.shiftExpBound + 5 / 2 + 1 / (2 * p))
         (fun w => f.leastShift (updateBound θ a b t f w.1) + mvPolynomialInProof_4 hcc hr2Impl θ a b t f w.1 +
           (1 / 2 - 1 / (2 * p)) * updateBound θ a b t f w.1 1) f.lead P (use hcc hr2Impl θ a b (idealNeZero a b habc) t f)
         (fun w s => (updateBoundMvPolynomial hcc hr2Impl θ a b _ t ht f w.1 w.2).nonneg s)
-        (fun s => (idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (numberFieldAbcStatement r) f hT hk).2.2.2.1 s) hmem.1 hmem.2 ?_ hk3 ?_
+        (fun s => (idealSpan_48 r (existsSubalgebraAlgebraicIndependent r) (complexityBound r) f hT hk).2.2.2.1 s) hmem.1 hmem.2 ?_ hk3 ?_
       · have hp' : (existsSubalgebraAlgebraicIndependent r : ℝ) < p := by exact_mod_cast hPowEqPolynomial.trans_le' (Nat.le_mul_of_pos_right _ (by unfold symbolInProof; positivity))
         have h1 : (existsSubalgebraAlgebraicIndependent r : ℝ) * (1 / (2 * p)) ≤ 1 := by
           rw [mul_one_div, div_le_one (by linarith [(by positivity : (0 : ℝ) ≤ existsSubalgebraAlgebraicIndependent r)])]; linarith

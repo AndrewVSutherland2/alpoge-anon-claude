@@ -16,7 +16,7 @@ def evalGtAddSubgroup := PureShimuraBounds.ValInvImpTheory.evalGt_3 fun h : Fixe
 def evalGtCutOutInWeight_2 (c : ℕ) := PureShimuraBounds.ValInvImpTheory.evalGt_3 (fun h : InvariantKernel.IsAlgClosedAlgCondition ∧ 0 < w₀ ∧ InvariantKernel.FixingInvolutionPair D₀ y₀ t₀ => h.1 w₀ h.2.1 D₀ y₀ t₀ h.2.2 n) c ()
 def evalGtCutOutInWeight_3 (c : ℕ) := PureShimuraBounds.ValInvImpTheory.evalGt_3 (fun h : InvariantKernel.EvalExpCondition ∧ InvariantKernel.FixingInvolutionPair D₀ y₀ t₀ => h.1 D₀ y₀ t₀ h.2 n) c ()
 def evalGtCutOutInWeight (c : ℕ) := PureShimuraBounds.ValInvImpTheory.evalGt_3 (fun h : FixedLocusForms.IsNoetherianRingSubmoduleCondition ∧ InvariantKernel.FixingInvolutionPair D₀ y₀ t₀ => h.1 D₀ y₀ t₀ h.2 n) c ()
-def matrixCondition_87 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : W.ProConditionRelativeInequalityAt => h n
+def matrixCondition_87 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : W.BoundedJacobianScaling => h n
 def subgroupSubalgebraSubmonoid := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : ValuationSubringOverCondition_4 => h n
 def CardMvPolynomialCondition_10 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : W.LamDetCondition => h n
 def matrixCondition_68 := PureShimuraBounds.ValInvImpTheory.valuationLePow fun h : InvariantKernel.ForAllDataIdealCondition => h n
@@ -45,7 +45,7 @@ theorem addLePow_217 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
 end PureShimura.AlgebraicCoordinates.T
 namespace PureShimura.AlgebraicCoordinates.T
 open Matrix PureShimura.IsAlgebraicSubringCondition_2.Q PureShimura.AlgebraicCoordinates.K
-open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition SubringLamCondition_2 matrixInProof_7 submoduleRatFunc ZsImpl Int AlgebraicIndependentIntermediate MvPolynomialExpCondition ProConditionRelativeInequalityAt existsFderivContDiff)
+open W (aevalIff_2 PrimeMatrixCondition IsStarProjectionCondition PowLePowRightOneLeTwoCondition CardCondition KeepKeepData RankMatrixCondition SubringLamCondition_2 matrixInProof_7 submoduleRatFunc ZsImpl Int AlgebraicIndependentIntermediate MvPolynomialExpCondition BoundedJacobianScaling existsFderivContDiff)
 open InvariantKernel (addSubgroupInProof_2 FixingInvolutionPair)
 open InvariantKernel.J (arithmeticActionIff subMembership_6 maxIdentity)
 variable {D₀ : Dt} {y₀ : MatrixMvPolynomialCondition D₀.n ℝ} {t₀ : Fin 2 → FlipCondition D₀.n ℚ} {n w₀ : ℕ}

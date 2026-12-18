@@ -182,16 +182,16 @@ theorem curve_function_field_facts : EffectiveCaseTorsionCondition := filterInPr
 
 theorem functionFieldGenusAndPoints : FunctionFieldGenusAndPoints := curve_function_field_facts.functionFieldGenusAndPoints
 
-theorem szpiroCount_3 : PerfectFieldSmoothCurveCondition := curve_function_field_facts.szpiroCount_3
+theorem points_laurentExpansions : PerfectFieldSmoothCurveCondition := curve_function_field_facts.points_laurentExpansions
 
-theorem szpiroCount_4 : NumberFieldSmoothCurveCondition_2 := curve_function_field_facts.szpiroCount_4
+theorem goodReduction_iff_functionField : NumberFieldSmoothCurveCondition_2 := curve_function_field_facts.goodReduction_iff_functionField
 
 theorem detCastDet : InjectiveSupportMonomialCondition := curve_function_field_facts.detCastDet
 
-theorem szpiroCount_6 : PerfectFieldSmoothCurveCondition_3 := curve_function_field_facts.szpiroCount_6
+theorem finrank_cech_eq_genus : PerfectFieldSmoothCurveCondition_3 := curve_function_field_facts.finrank_cech_eq_genus
 
 theorem birationalGtAck : BirationalImpl := curve_function_field_facts.birational
 
-theorem szpiroCount_5 : PerfectFieldIsFunctionFieldCondition := curve_function_field_facts.szpiroCount_5
+theorem genus_iff_finrank_differentials : PerfectFieldIsFunctionFieldCondition := curve_function_field_facts.genus_iff_finrank_differentials
 
 end Arithmetic.SmoothCurve

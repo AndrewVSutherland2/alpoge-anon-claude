@@ -149,7 +149,7 @@ structure BirationalData : Prop where
   core : ExplicitBoundsCountingFieldsBounds_8
   all : ExplicitBoundsCountingFieldsBounds_10
 
-theorem bGtShort (k : DualDualConditionExpansionData) (s : BirationalData) (submoduleLeSum : NumberFieldAbc.FinalStage.NumberFieldRelativeInequalityAt) :
+theorem bGtShort (k : DualDualConditionExpansionData) (s : BirationalData) (submoduleLeSum : NumberFieldAbc.FinalStage.ExplicitVanishingPolynomial) :
     CountingFieldsBoundsAllCountsWith :=
   have clusterInProof := s.clusterInProof k.bGt k.short
       (s.frames s.cut (s.step s.matrixCard (s.mvPolynomialInProof_4 k.idealNeZero) k.mono s.height submoduleLeSum))

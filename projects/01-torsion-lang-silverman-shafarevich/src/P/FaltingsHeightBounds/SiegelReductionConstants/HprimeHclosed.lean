@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.SiegelReductionConstants.MaxCondition
+public import P.FaltingsHeightBounds.SiegelReductionConstants.ExistsFrameDetNeZeroOfDvd
 
 public import P.FaltingsHeightBounds.SiegelReduction.ArithmeticAbelianHeightsCondition3
 
@@ -39,8 +39,8 @@ private theorem evalIdentity_103 {ι σ : Type} (y : ι → ℂ) (q : σ → MvP
   | add p r hp hr => rw [map_add, map_add, map_add, hp, hr]
   | mul_X p j hp => rw [map_mul, map_mul, map_mul, hp, aeval_X, eval_X]
 
-private theorem matrixSiegelSubsetZeroLocus (g M : ℕ) :
-    matrixSiegel_2 g M ⊆ zeroLocus ℂ (idealMvPolynomial_17 g M) :=
+private theorem thetaConstantCone_subset_zeroLocus (g M : ℕ) :
+    thetaConstantCone g M ⊆ zeroLocus ℂ (idealMvPolynomial_17 g M) :=
   fun _ hx _ hp => hp _ hx
 
 private theorem evalEqZero_51 {g M : ℕ} {T : Finset (CharZeroDerivationRankGermData g M)}
@@ -117,16 +117,16 @@ private theorem wSubsetK {X : Type*} [TopologicalSpace X] {W K : Set X}
   have hyS : (⟨y, hy⟩ : W) ∈ S := huniv ▸ Set.mem_univ _
   exact hyS
 
-private theorem zeroLocusSubsetMatrixSiegel_2 {g M d : ℕ} (hsmImpl : MatrixSiegelCondition_5)
+private theorem exists_nhds_zeroLocus_inter_subset_thetaConstantCone {g M d : ℕ} (hsmImpl : MatrixSiegelCondition_5)
     (zeroLocusInProof : IdealMvPolynomialCondition_15) {h : MvPolynomial (CharZeroDerivationRankGermData g M) ℂ}
     {𝒢 : CoordMvPolynomialSepEqnData (CharZeroDerivationRankGermData g M) d} (h𝒢 : 𝒢.EqnMonicCondition (idealMvPolynomial_17 g M) h)
     (hd : d ≤ g * (g + 1) / 2 + 1) (h0 : eval 0 h = 0)
     (hjacImpl : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → ∃ f : Frame g M, genFinsuppMembership M τ f ≠ 0)
-    {x : CharZeroDerivationRankGermData g M → ℂ} (hxK : x ∈ matrixSiegel_2 g M)
+    {x : CharZeroDerivationRankGermData g M → ℂ} (hxK : x ∈ thetaConstantCone g M)
     (hxD : eval (𝒢.imLmEqReLm x) 𝒢.metricStrictBound ≠ 0) :
-    ∃ O ∈ nhds x, zeroLocus ℂ (idealMvPolynomial_17 g M) ∩ O ⊆ matrixSiegel_2 g M := by
+    ∃ O ∈ nhds x, zeroLocus ℂ (idealMvPolynomial_17 g M) ∩ O ⊆ thetaConstantCone g M := by
   obtain ⟨τ, hτ, s, rfl⟩ := hxK
-  have hxZImpl := matrixSiegelSubsetZeroLocus g M ⟨τ, hτ, s, rfl⟩
+  have hxZImpl := thetaConstantCone_subset_zeroLocus g M ⟨τ, hτ, s, rfl⟩
   have hs : s ≠ 0 := by
     rintro rfl
     exact (h𝒢.2.2.2.2.2.2.1 _ hxZImpl hxD).1 (by rw [zero_smul]; exact h0)
@@ -199,7 +199,7 @@ private theorem zeroLocusSubsetMatrixSiegel_2 {g M d : ℕ} (hsmImpl : MatrixSie
     contDiffOn_pi.2 fun c => contDiffOn_fst.mul ((hsmooth c).comp contDiffOn_snd fun w hw => hw.2)
   have hmaps : ∀ w ∈ Set.univ ×ˢ Metric.ball (0 : arithmeticAbelianHeights g → ℂ) ε,
       Φ w ∈ zeroLocus ℂ (idealMvPolynomial_17 g M) := fun w hw =>
-    matrixSiegelSubsetZeroLocus g M
+    thetaConstantCone_subset_zeroLocus g M
       ⟨matrixInProof_77 τ w.2, hchart _ (mem_ball_zero_iff.1 hw.2), w.1, hΦ w⟩
   have hdim : d ≤ Module.finrank ℂ (ℂ × (arithmeticAbelianHeights g → ℂ)) := by
     rw [Module.finrank_prod, Module.finrank_self, Module.finrank_fintype_fun_eq_card,
@@ -227,10 +227,10 @@ theorem hprimeHclosed : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition_1
   have hRenameIdentity_2 : mvPolynomialInProof_24 T ∉ idealMvPolynomial_17 g M := fun hmem => hEvalGtInl (hx _ hmem)
   obtain ⟨d, 𝒢, h𝒢⟩ := hBallContinuousOn _ (idealMvPolynomial_17 g M) hP (mvPolynomialInProof_24 T) hRenameIdentity_2
   have hAlgebraMapNeNeEq : zeroLocus ℂ (idealMvPolynomial_17 g M) ∩ {y | eval (𝒢.imLmEqReLm y) 𝒢.metricStrictBound ≠ 0} ⊆
-      matrixSiegel_2 g M := by
+      thetaConstantCone g M := by
     refine wSubsetK (isPreconnectedDistinct hmcImpl h𝒢) ?_ ?_ ?_
     · rintro y ⟨⟨-, hyDImpl⟩, hIsIntegralIdentity⟩
-      obtain ⟨O, hO, hOSubsetK⟩ := zeroLocusSubsetMatrixSiegel_2 hsmImpl zeroLocusInProof h𝒢 (dLeAdd htrImpl h𝒢)
+      obtain ⟨O, hO, hOSubsetK⟩ := exists_nhds_zeroLocus_inter_subset_thetaConstantCone hsmImpl zeroLocusInProof h𝒢 (dLeAdd htrImpl h𝒢)
         (evalEqZero_51 hT) (hZeroLocus_2 M hM hDvdTransIdentity) hIsIntegralIdentity hyDImpl
       exact ⟨O, hO, fun z hz => hOSubsetK ⟨hz.1.1, hz.2⟩⟩
     · rintro y ⟨⟨hyZ, hyDImpl⟩, hSubfieldIdentity_2⟩
@@ -238,7 +238,7 @@ theorem hprimeHclosed : ThetaEmbeddingBounds.ArithmeticAbelianHeightsCondition_1
     · have hNeInProof : aeval 𝒢.coord 𝒢.metricStrictBound ∉ idealMvPolynomial_17 g M := h𝒢.2.2.2.1 _ h𝒢.2.2.1
       simp only [idealMvPolynomial_17, mem_vanishingIdeal_iff, not_forall] at hNeInProof
       obtain ⟨y, hIsIntegralIdentity, hy⟩ := hNeInProof
-      refine ⟨y, ⟨matrixSiegelSubsetZeroLocus g M hIsIntegralIdentity, ?_⟩, hIsIntegralIdentity⟩
+      refine ⟨y, ⟨thetaConstantCone_subset_zeroLocus g M hIsIntegralIdentity, ?_⟩, hIsIntegralIdentity⟩
       intro h0
       apply hy
       rw [aevalEqEval_12, evalIdentity_103]

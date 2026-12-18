@@ -196,11 +196,11 @@ theorem zModGeRangeIdentity : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDom
     (logInProof_68 hN i (Nat.lt_succ_iff.1 l.isLt)) hh hη hLe_62).1 hrn
   have hbT : MeasurableConditionCondition sc.n b := fun _ => measurableCondition_60 h η k₀ hrn
   have hAddIdentity_431 : MeasurableConditionCondition sc.n (s + b) := fun l => ZeroFreeHalfPlane.FrameRangeBoundCondition.measurableConditionGtAdd (hsTImpl l) (hbT l)
-  have hρ : (0 : ℝ) < (artinLSeriesCutOutInWeight_2 β r : ℝ) := by
-    unfold artinLSeriesCutOutInWeight_2; exact_mod_cast (by omega : 0 < stepCount β r + 2 * r)
-  have ht0Impl : (0 : ℝ) < artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_3; positivity
+  have hρ : (0 : ℝ) < (interpDenominator β r : ℝ) := by
+    unfold interpDenominator; exact_mod_cast (by omega : 0 < stepCount β r + 2 * r)
+  have ht0Impl : (0 : ℝ) < centerScale h * interpDenominator β r := by unfold centerScale; positivity
   set t3Impl : ℝ≥0 := ((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r with addBound_7
-  have hMulIdentity_372 : (t3Impl : ℝ) = 3 * (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := by
+  have hMulIdentity_372 : (t3Impl : ℝ) = 3 * (centerScale h * interpDenominator β r) := by
     rw [addBound_7, NNReal.coe_mul, rangeIdentity_4, Real.coe_toNNReal _ ht0Impl.le]; push_cast; ring
   have hIndicatorApply : t3Impl ≠ 0 := by
     intro h0
@@ -208,8 +208,8 @@ theorem zModGeRangeIdentity : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDom
     simp only [hMulIdentity_372, NNReal.coe_zero] at this
     linarith
   have hm : toNNRealOfApply h η β r k₀ i = t3Impl • (s + b) := by
-    have valuationIdentity_252 : 0 ≤ 3 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) := by nlinarith [ht0Impl]
-    have hMulEqMulPos_11 : 0 ≤ 30 * artinLSeriesCutOutInWeight_3 h * (artinLSeriesCutOutInWeight_2 β r : ℝ) * η := by have := mul_pos ht0Impl hη; nlinarith
+    have valuationIdentity_252 : 0 ≤ 3 * centerScale h * (interpDenominator β r : ℝ) := by nlinarith [ht0Impl]
+    have hMulEqMulPos_11 : 0 ≤ 30 * centerScale h * (interpDenominator β r : ℝ) * η := by have := mul_pos ht0Impl hη; nlinarith
     have hMulLeU_2 : 0 ≤ 10 * η := by linarith
     funext l j μ
     apply NNReal.eq

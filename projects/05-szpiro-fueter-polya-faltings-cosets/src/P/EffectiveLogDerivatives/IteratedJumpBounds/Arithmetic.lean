@@ -6,7 +6,7 @@ namespace Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory
 open Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives mvPolynomialMatrix
 
 private theorem baseZeroAdd {A G : ℕ → ℕ} (base : ValuationConditionLocalCondition A) (k : ℕ)
-    (hG : ∀ b, jump^[k] A b ≤ G b) : ExistsLiftAllPowGtLangData G :=
+    (hG : ∀ b, jump^[k] A b ≤ G b) : HeightBoundSteps G :=
   base.2.1 G fun b => by
     have h := base.1.jumpLeRoot 0 k b
     rw [Nat.zero_add] at h
@@ -23,8 +23,8 @@ theorem arithmeticInProof_259 : JumpConditionCondition → Arithmetic.V.Effectiv
   intro all algebraicIndependentIdentity A base G' hG'
   have hK : ValuationCondition (jump^[9] A) := base.1.valuationConditionEffectiveForm 9
   have subfieldImp : ArithmeticCondition_20 (jump^[9] A) := all A base _ fun _ => le_rfl
-  have hJumpEqBase : ExistsLiftAllPowGtLangData (jump^[9] A) := baseZeroAdd base 9 fun _ => le_rfl
-  have hJumpIdentity_7 : ExistsLiftAllPowGtLangData (jump^[9] A)^[99] :=
+  have hJumpEqBase : HeightBoundSteps (jump^[9] A) := baseZeroAdd base 9 fun _ => le_rfl
+  have hJumpIdentity_7 : HeightBoundSteps (jump^[9] A)^[99] :=
     baseZeroAdd base 9 fun b => by
       have h := hK.powLeSize (i := 1) (j := 99) (b := b) (b' := b) (by norm_num) le_rfl
       rw [Function.iterate_one] at h

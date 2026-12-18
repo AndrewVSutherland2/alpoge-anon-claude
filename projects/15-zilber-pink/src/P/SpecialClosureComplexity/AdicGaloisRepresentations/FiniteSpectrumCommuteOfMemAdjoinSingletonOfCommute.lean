@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisRepresentationSteps
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.FiniteSpectrumSpectrum
 import P.PureShimuraVarieties.AdelicGaloisAction.ArithmeticAction
 import P.PureShimuraVarieties.HermitianSymmetricDomains.ExpMembership

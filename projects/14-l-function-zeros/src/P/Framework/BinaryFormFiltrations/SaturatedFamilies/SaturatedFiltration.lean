@@ -49,10 +49,10 @@ theorem stepGt {L : Type*} [CompleteRankLattice L] (f : SaturatedFamily M → L)
   obtain ⟨ε, hε, h⟩ := c.left a
   exact ⟨ε, hε, fun s hs => congrArg f (h s hs)⟩
 theorem stepGt_2 (p : K × K) : IsL2Filtration fun a => (c.step a).fiber p :=
-  c.stepGt (SaturatedFamily.fiber · p) (fun _ _ h => SaturatedFamily.iSupMonoSubmoduleSystemLe h p) (SaturatedFamily.constEqS _ p) (SaturatedFamily.constEqS _ p)
+  c.stepGt (SaturatedFamily.fiber · p) (fun _ _ h => SaturatedFamily.fiber_mono h p) (SaturatedFamily.constEqS _ p) (SaturatedFamily.constEqS _ p)
 def fiber (p : K × K) : M.F := (c.stepGt_2 p).toL2Filtration
 theorem stepGt_21 (g : Matrix (Fin 2) (Fin 2) K) (hg : g.det ≠ 0) (q : ℕ) : IsL2Filtration fun a => (c.step a).supportMemIdeal g q :=
-  c.stepGt (SaturatedFamily.supportMemIdeal · g q) (fun _ _ h => SaturatedFamily.iSupMonoSubmoduleSystemLe_2 h g q) (by rw [SaturatedFamily.constIdentity _ hg, subEqTop])
+  c.stepGt (SaturatedFamily.supportMemIdeal · g q) (fun _ _ h => SaturatedFamily.supportMemIdeal_mono h g q) (by rw [SaturatedFamily.constIdentity _ hg, subEqTop])
     (by rw [SaturatedFamily.constIdentity _ hg, subEqBot_6])
 def supportMemIdeal (g : Matrix (Fin 2) (Fin 2) K) (hg : g.det ≠ 0) (q : ℕ) : L2Filtration (M.Sub (Fin q)) := (c.stepGt_21 g hg q).toL2Filtration
 def ringHomEqSupport : ℝ := ∫ a, (c.step a).degree

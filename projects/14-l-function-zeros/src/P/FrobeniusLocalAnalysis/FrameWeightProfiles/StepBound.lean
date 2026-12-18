@@ -4,9 +4,9 @@ public import P.FrobeniusLocalAnalysis.FrameWeightProfiles.LogToNNReal
 public import P.GaloisPrimeEstimates.ResidueMeasureConditions.AlgebraMapLogCondition
 public import P.GaloisReductionEstimates.LocalResidueTowers.AddIdentity
 public import P.FrobeniusLocalAnalysis.IteratedBoxSums.LocalResolutionDataBound3
-public import P.FrobeniusLocalAnalysis.IteratedBoxSums.LocalResolutionDataBound2
+public import P.FrobeniusLocalAnalysis.IteratedBoxSums.RangeDistBoundMono
 public import P.GaloisReductionEstimates.LocalResidueTowers.LocalResolutionDataLeUnivErase2
-public import P.GaloisReductionEstimates.LocalResidueTowers.LocalResolutionDataLeIco
+public import P.GaloisReductionEstimates.LocalResidueTowers.RangeDistBoundMono
 
 @[expose] public section
 

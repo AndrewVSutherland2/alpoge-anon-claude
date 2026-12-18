@@ -1,7 +1,7 @@
 module
 public import P.EffectiveHeightBounds.KappaConstants.FinrankDim2
 public import P.EffectiveHeightBounds.KappaConstants.MatrixDetApply
-public import P.EffectiveHeightBounds.KappaConstants.ArithmeticRoth3
+public import P.EffectiveHeightBounds.KappaConstants.SubspaceTheoremHyperplaneForm
 
 @[expose] public section
 

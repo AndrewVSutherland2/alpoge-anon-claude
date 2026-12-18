@@ -20,7 +20,7 @@ private lemma finitePlaceEqSum {K : Type} [Field K] [NumberField K] {S : Finset 
 
 private lemma keyToFinsetEq {K : Type} [Field K] [NumberField K] {S : Finset ℕ}
     (hS : ∀ q ∈ S, q.Prime) {ι : Type} [Finite ι] {l : K} {x : ι → K} (hl : l ≠ 0)
-    (hprim : ∀ q ∈ S, IsDedekindDomainHeightOneSpectrum q (fun i => l * x i)) :
+    (hprim : ∀ q ∈ S, IsPrimitiveAbove q (fun i => l * x i)) :
     finitePlaceFinitePlace_2 S l = -finitePlaceFinitePlace S x := by
   have key : ∀ w ∈ (finitePlace_10 (K := K) hS).toFinset,
       Real.log (w l) = -Real.log (⨆ i, w (x i)) := by
@@ -38,7 +38,7 @@ private lemma keyToFinsetEq {K : Type} [Field K] [NumberField K] {S : Finset ℕ
 
 private lemma addIdentity_288 {K : Type} [Field K] [NumberField K] {S : Finset ℕ}
     (hS : ∀ q ∈ S, q.Prime) {ι : Type} [Finite ι] {l G : K} {W : ι → K} (hl : l ≠ 0)
-    (hG : G ≠ 0) (k : ℕ) (hprim : ∀ q ∈ S, IsDedekindDomainHeightOneSpectrum q (fun i => l ^ k * W i / G)) :
+    (hG : G ≠ 0) (k : ℕ) (hprim : ∀ q ∈ S, IsPrimitiveAbove q (fun i => l ^ k * W i / G)) :
     finitePlaceFinitePlace_2 S G = k * finitePlaceFinitePlace_2 S l + finitePlaceFinitePlace S W := by
   have key : ∀ w ∈ (finitePlace_10 (K := K) hS).toFinset,
       Real.log (w G) = k * Real.log (w l) + Real.log (⨆ i, w (W i)) := by
@@ -173,7 +173,7 @@ private theorem logBound_369 (𝒞 : Cone) (g e d : ℕ) (K C₀ : ℝ) (c₀ : 
     (L L' : Type) [Field L] [NumberField L] [Field L'] [NumberField L'] [Algebra L L']
     (t : 𝒞.θ → L) (y : 𝒞.η → L') (D subringMvPowerSeries : PadicValNatData 𝒞 L L') (n boxSubmoduleZMod : ℤ) (S : Finset ℕ)
     (hgood : 𝒞.FinrankIntermediateFieldCondition d K a₀ α t y) (hD : D.IntermediateFieldAdjoinCondition_7 g t y)
-    (hDb : D.ExpValuationIdentityCondition C₀ t y) (hS : ∀ q ∈ S, q.Prime) (hout : D.PrimeIsDedekindDomainCondition S n t y)
+    (hDb : D.ExpValuationIdentityCondition C₀ t y) (hS : ∀ q ∈ S, q.Prime) (hout : D.UnitsIntegralOutside S n t y)
     (hn : 0 < n) (hDS : subringMvPowerSeries.IntermediateFieldAdjoinCondition_7 g t y) (hprim : subringMvPowerSeries.PadicValNatAdjoinCondition S c₀ t y) (hnS : 0 < boxSubmoduleZMod)
     (hvalImpl : ∀ q ∈ S, padicValInt q boxSubmoduleZMod ≤ padicValNat q c₀) :
     (a' : ℝ) * Real.log n + a * finrank ℚ L' * (g * (logHeight

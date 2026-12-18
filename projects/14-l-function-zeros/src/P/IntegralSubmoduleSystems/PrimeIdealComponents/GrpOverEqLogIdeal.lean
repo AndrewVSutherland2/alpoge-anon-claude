@@ -58,7 +58,7 @@ theorem leSupLeftSubmoduleSystemLe {κ : Type} [Fintype κ] [DecidableEq κ] {P 
   have h1 : v κ ≤ subInProof_36 T ω (η N) (T.o.pow (κ × D)) ⊔ T.scale N (T.o.pow (κ × D)) := by
     rw [← ((hvImpl κ).2 N)]; exact le_sup_left
   refine (SubmoduleSystem.Sub.monoIdentity _ h1).trans ?_
-  rw [SubmoduleSystem.Sub.subDirectSumSubmodules]
+  rw [SubmoduleSystem.Sub.map_sup]
   change subInProof_36 T ω a (subInProof_36 T ω (η N) (T.o.pow (κ × D))) ⊔ _ ≤ _
   rw [mulIdentity_550]
   refine sup_le ?_ (StrictSupLeSupRightTheory.supEqRightSubmoduleSystemLe (T := T) (N : ℝ) (idealMemAdjoin ω (a • (1 : Matrix κ κ O))))
@@ -126,7 +126,7 @@ theorem relIdentity_89 [IsDedekindDomain O] {P : Nat.Primes} (hT : T.SubmoduleSy
     exact this
   have hX : B.map (idealMemAdjoin ω (ε 1 • t)) = subInProof_33 T ω t (B ⊓ u κ) ⊔ (B ⊓ u' κ).map (idealMemAdjoin ω (ε 1 • t)) := by
     conv_lhs => rw [coeffEqSupport_2 T ω hT hε hu hu' B hB hBs isOpenInProof_33]
-    rw [SubmoduleSystem.Sub.subDirectSumSubmodules, hX1]
+    rw [SubmoduleSystem.Sub.map_sup, hX1]
   have hAevalEqMvPolynomial_2 : B.map (idealMemAdjoin ω (ε 1 • t)) ∈ T.C (κ' × D) := T.map_mem_C _ B hB
   have hXs : SubCondition_2 T ω (B.map (idealMemAdjoin ω (ε 1 • t))) := matrixSmulMul (ε 1 • t) hBs
   have hPrimrecSuccEqZero_3 : B.map (idealMemAdjoin ω (ε 1 • t)) ≤ T.o.pow (κ' × D) :=

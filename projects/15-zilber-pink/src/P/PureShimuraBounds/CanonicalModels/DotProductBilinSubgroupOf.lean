@@ -1,4 +1,4 @@
-import P.PureShimuraBounds.CanonicalModels.IsWeightedHomogeneousXSome
+import P.PureShimuraBounds.CanonicalModels.SeparatingFormTuple
 import P.PureShimuraBounds.CanonicalModels.SubmoduleCompletionCondition
 import P.PureShimuraBounds.CanonicalModels.MonotoneIterateOfIdLeVal
 import P.PureShimuraBounds.ZariskiClosureBounds.PriorityExample
@@ -115,7 +115,7 @@ theorem submoduleZModEqAlg (L : Γ.relIndex (D.subMembership M) ≠ 0) (l : Γ.r
         (by rw [pow_succ']; exact Nat.mul_le_mul_right _ (Nat.le_succ _))) q
   exact ⟨γ, castLeSubgroup a (Nat.pow_le_pow_right (Nat.succ_pos _) l), by simpa using b⟩
 theorem numMemSpan (cn : AutomorphicForms.BasisAevalIdentityCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (argumentInProof_167 : IsHomogeneousCondition_3) (addBoundLieClosure : AlgebraicNumbersCondition_3) (g : submoduleCompletion F) (sd : mvPowerSeries_3 D B) (v : subringInProof M B) (ge : SubMembershipSubgroupCondition D M (F B)) (l : Γ ≤ D.subMembership M)
-    (S : PullAddSubmonoidCondition F D B Γ k u) : ∃ (w r : ℕ) (z : _ → Fin r → ℂ), SubmoduleSystemMatrixCondition D M w z ∧ w ≤ F^[4] B ∧ r ≤ F^[4] B ∧ Val F^[9] D B z := by
+    (S : PullAddSubmonoidCondition F D B Γ k u) : ∃ (w r : ℕ) (z : _ → Fin r → ℂ), SeparatingFormTuple D M w z ∧ w ≤ F^[4] B ∧ r ≤ F^[4] B ∧ Val F^[9] D B z := by
   obtain ⟨⟨L, sz, va⟩, ⟨isHomogeneousIdentity, hDotProductBilin⟩, g2⟩ := S
   obtain ⟨u0, valuationLePow⟩ := argumentInProof_167 D k _ u hDotProductBilin
   have SubmoduleValuationConditionCondition := FixedLocusForms.ModCastBetaReduceTheory.maxIdentity (D := D) v.1 v.2.1

@@ -152,7 +152,7 @@ theorem matrixLeSubmoduleSystem_2 (ℓ : Nat.Primes) (𝔟 : SaturatedFamily A.M
     refine BinaryForms.ComapEqTruncTheory.eqZeroOrPosSubsingletonLe 𝔟.sat.mul fun j hj => ?_
     exact lt_of_le_of_lt (by simpa using Polynomial.natDegree_map_le)
       (univFilterLtE F b he m j hj)
-  rw [SubmoduleSystem.Sub.subDirectSumSubmodules]
+  rw [SubmoduleSystem.Sub.map_sup]
   refine sup_le ?_ ?_
   · have h1 : (A.realize ℓ (𝔟.b e')).map (F.matrixInProof_231 b e * polyMulMatrix (univFilter_50 F b m) e' e) ≤ subInProof_133 F ℓ 𝔟 b e := by
       unfold subInProof_133

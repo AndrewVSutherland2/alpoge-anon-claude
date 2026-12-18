@@ -252,7 +252,7 @@ theorem mulIdentity_248 (t : Matrix μ κ (𝓞 𝔽)) (s : Matrix κ ι (𝓞 �
 
 theorem mapSupSubmoduleSystemEq (t : Matrix κ ι (𝓞 𝔽)) (X X' : T'.Sub ι) :
     h.subInProof_88 ω t (X ⊔ X') = h.subInProof_88 ω t X ⊔ h.subInProof_88 ω t X' := by
-  rw [subInProof_88, subInProof_88, subInProof_88, (h.e ι).map_sup, SubmoduleSystem.Sub.subDirectSumSubmodules, (h.e κ).symm.map_sup]
+  rw [subInProof_88, subInProof_88, subInProof_88, (h.e ι).map_sup, SubmoduleSystem.Sub.map_sup, (h.e κ).symm.map_sup]
 
 theorem addBound_109 (t t' : Matrix κ ι (𝓞 𝔽)) (X : T'.Sub ι) :
     h.subInProof_88 ω (t + t') X ≤ h.subInProof_88 ω t X ⊔ h.subInProof_88 ω t' X := by

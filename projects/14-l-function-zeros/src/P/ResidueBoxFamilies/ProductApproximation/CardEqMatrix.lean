@@ -26,7 +26,7 @@ theorem mvPolynomialGt_20 {h₀ N₂ N₃ N₄ : ℕ} (F : ℕ → ℕ) {D R o �
       (fun p => 2 ^ F (p.2.1.2 : ℕ)) D R o ε) :
     Nonempty (mvPolynomialInProof_2 w sc h η
       (FilterExpCondition.matrixInProof_106 r fun t : Fin (PostCarrier.topEqMatrix_2 β r h₀) × Fin (Fintype.card Φ * N₂ * N₃ * N₄) => PostCarrier.rangeFilter_10 η β r h₀ t.1)
-      (FilterExpCondition.artinLSeries_13 r F) D R o ε) := by
+      (FilterExpCondition.dyadicModulus r F) D R o ε) := by
   classical
   obtain ⟨eK⟩ : Nonempty (((Φ × Fin N₂) × Fin N₃) × Fin N₄ ≃ Fin (Fintype.card Φ * N₂ * N₃ * N₄)) :=
     ⟨((((((Fintype.equivFin Φ).prodCongr (Equiv.refl (Fin N₂))).trans finProdFinEquiv).prodCongr

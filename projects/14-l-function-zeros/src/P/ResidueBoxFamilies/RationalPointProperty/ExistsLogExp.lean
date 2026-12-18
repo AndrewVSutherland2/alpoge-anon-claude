@@ -227,13 +227,13 @@ theorem existsLogExp_2 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
   have hPowEqLeTrans_79 : 10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * Q' := le_trans hτ (mul_le_mul_of_nonneg_left hLeTransIdentity_42 sc.valuePos_2.le)
   have hnm : (Fintype.card (Unit × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ) := by simp; linarith
   have algebraMapInProof_149 : ∀ v : SpecAlgebraicClosureCarrier, ((padicIntDistinct v : ℝ≥0) : ℝ) ≤ 4 := fun v => by cases v <;> norm_num [padicIntDistinct]
-  have h0 : ∀ v : SpecAlgebraicClosureCarrier, artinLSeriesFull 0 v = 0 := fun v => by cases v <;> simp [artinLSeriesFull]
+  have h0 : ∀ v : SpecAlgebraicClosureCarrier, infinityWeight 0 v = 0 := fun v => by cases v <;> simp [infinityWeight]
   have hExpIdentity_6 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 5 := Real.rpow_nonneg hT0Impl.le _
   have hE : ∀ v : SpecAlgebraicClosureCarrier, (∀ u : ℤ, v = some u → |u| ≤ 2) → ∀ {g' : Unit × Fin (r + 1) → ℕ → ℝ → ℝ≥0},
       (∀ α m μ, g' α m μ ≤ rangeIndicator_2 g f m μ) → ∀ submoduleSubmoduleZMod : ∀ α, w.AtTopMeasureCondition sc Q (g' α),
       Le zMod_2 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => Q') v 0 (ShiftedCoefficientFamilies.famZMod (Q := fun _ => Q) 0 submoduleSubmoduleZMod)))
-        (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') v (artinLSeriesFull 0 v)
-          (ShiftedCoefficientFamilies.famZMod (Q := fun _ => q) (artinLSeriesFull 0 v) fun _ => J))) (4 * (2 * ResidueFamilyEstimates.oneInProof sc 5)) := by
+        (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') v (infinityWeight 0 v)
+          (ShiftedCoefficientFamilies.famZMod (Q := fun _ => q) (infinityWeight 0 v) fun _ => J))) (4 * (2 * ResidueFamilyEstimates.oneInProof sc 5)) := by
     intro v hvImpl g' hab submoduleSubmoduleZMod
     rw [h0 v]
     refine FamilyOperations.actInProof (FamilyOperations.actSmul (RpowNonnegRpowSubOneTheory.matrixGt_96 hT hx realInProof_164 hqQ realInProof_54 hLogLePow_12 hab submoduleSubmoduleZMod J v hvImpl) _) ?_
@@ -249,8 +249,8 @@ theorem existsLogExp_2 : ∃ c : ℕ, ∀ (w : ZeroFreeHalfPlane.PairMemDomUpper
     simp only [NNReal.coe_zero, add_zero]
     linarith
   have hCardEqPowMem : ∀ v : SpecAlgebraicClosureCarrier, (∀ u : ℤ, v = some u → |u| ≤ 2) →
-      FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') v (artinLSeriesFull 0 v)
-          (ShiftedCoefficientFamilies.famZMod (Q := fun _ => q) (artinLSeriesFull 0 v) fun _ => J))) ((R : ℝ) / (ϖ : ℝ)) (ResidueFamilyEstimates.oneInProof sc 5) := by
+      FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (r + 1) => q') v (infinityWeight 0 v)
+          (ShiftedCoefficientFamilies.famZMod (Q := fun _ => q) (infinityWeight 0 v) fun _ => J))) ((R : ℝ) / (ϖ : ℝ)) (ResidueFamilyEstimates.oneInProof sc 5) := by
     intro v hvImpl
     rw [h0 v]
     refine ProductFamilyEstimates.MeasureTheoryMonoTheory.coeffCondition_4 (ShiftedCoefficientFamilies.coeffConditionFam (Q' := fun _ => q') hT v hvImpl 0 (padicIntDistinct v) ?_ (fun _ => J)

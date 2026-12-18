@@ -55,7 +55,7 @@ theorem monoIdentity (t : Matrix κ ι R) {A B : M.Sub ι} (h : A ≤ B) : A.map
   (galoisConnectionSub_2 t).monotone_l h
 theorem monotoneSetoid (t : Matrix κ ι R) {A B : M.Sub κ} (h : A ≤ B) : A.comap t ≤ B.comap t :=
   (galoisConnectionSub_2 t).monotone_u h
-theorem subDirectSumSubmodules (t : Matrix κ ι R) (A B : M.Sub ι) : (A ⊔ B).map t = A.map t ⊔ B.map t :=
+theorem map_sup (t : Matrix κ ι R) (A B : M.Sub ι) : (A ⊔ B).map t = A.map t ⊔ B.map t :=
   (galoisConnectionSub_2 t).l_sup
 theorem comapIdentity_3 (t : Matrix κ ι R) (A B : M.Sub κ) : (A ⊓ B).comap t = A.comap t ⊓ B.comap t :=
   (galoisConnectionSub_2 t).u_inf

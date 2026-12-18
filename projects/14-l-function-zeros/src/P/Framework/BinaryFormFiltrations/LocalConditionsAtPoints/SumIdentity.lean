@@ -113,7 +113,7 @@ theorem stepDistinct (D : Data M k) (f : M.toSubmoduleSystem.subalgebraEnd) (hf 
   rw [Data.stepIdentity_4]
   exact SubSatTheory.iSupMonoTransLeLe (𝔟 := D.saturatedHull (D.sectionCoeffCountAt a)) (limInProof_3 := D.saturatedHull (D.sectionCoeffCountAt a)) (h₂ _) p
 
-theorem wordSubmoduleSystem (n n' : M.F) (hn : L2Filtration.IsOpposite n n') (D : Data M k) (hk : ∀ v, L2Filtration.PairingsCancelOnSteps n n' (D.z v))
+theorem pairingsCancelOnSteps_saturatedFiltration (n n' : M.F) (hn : L2Filtration.IsOpposite n n') (D : Data M k) (hk : ∀ v, L2Filtration.PairingsCancelOnSteps n n' (D.z v))
     (p : K × K) (hp : p ≠ 0) : L2Filtration.PairingsCancelOnSteps n n' (D.saturatedFiltration.fiber p) := fun a => by
   have hw := (D.submoduleSystem_2 (𝒰 := {S | L2Filtration.PairingsCancelAt n n' S}) (fun v b => .gen (hk v b)) (D.sectionCoeffCountAt a) (D.sectionCoeffCountAt a)).1
   have h := FiniteMassSubmoduleSystem.genXIdentity hn (fun U hU => hU) (hw.map (monomialRow p _))

@@ -15,7 +15,7 @@ open RadialMetricAction BinaryForms SubmoduleSystem FiniteMassSubmoduleSystem
 section Ultra
 universe u
 variable {I : Type} {𝒰 : Ultrafilter I} {L : I → Type u} [∀ i, CompleteRankLattice (L i)] {N : Type u} [CompleteRankLattice N]
-  (U : CompleteRankLattice.UltrafilterSubmoduleSystemProduct 𝒰 L N) {x y z : ∀ i, L2Filtration (L i)} (hx : L2Filtration.FilterDistCondition 𝒰 x)
+  (U : CompleteRankLattice.Ultraproduct 𝒰 L N) {x y z : ∀ i, L2Filtration (L i)} (hx : L2Filtration.FilterDistCondition 𝒰 x)
 include hx
 
 theorem limIdentityConstIdentity (hy : L2Filtration.FilterDistCondition 𝒰 y) (h : ∀ i, L2Filtration.IsOpposite (x i) (y i)) : L2Filtration.IsOpposite (U.mvPolynomialIffHyperfilter x) (U.mvPolynomialIffHyperfilter y) := by

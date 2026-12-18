@@ -30,19 +30,19 @@ inductive weierstrassCurveSubmodule (L : Type) : Type
 namespace weierstrassCurveSubmodule
 variable {L : Type}
 
-def isomorphicImpl_2 (L : Type) : Option (Option (Option L)) ≃ weierstrassCurveSubmodule L where
+def optionOptionOptionEquiv (L : Type) : Option (Option (Option L)) ≃ weierstrassCurveSubmodule L where
   toFun | none => o | some none => z | some (some none) => t | some (some (some l)) => hidImpl l
   invFun | o => none | z => some none | t => some (some none) | hidImpl l => some (some (some l))
   left_inv := by rintro (_ | _ | _ | _) <;> rfl
   right_inv := by rintro (_ | _ | _ | _) <;> rfl
 
-instance [Fintype L] : Fintype (weierstrassCurveSubmodule L) := Fintype.ofEquiv _ (isomorphicImpl_2 L)
+instance [Fintype L] : Fintype (weierstrassCurveSubmodule L) := Fintype.ofEquiv _ (optionOptionOptionEquiv L)
 
 @[to_additive]
 theorem prod_eq [Fintype L] {M : Type} [CommMonoid M] (f : weierstrassCurveSubmodule L → M) :
     ∏ v, f v = f o * f z * f t * ∏ l, f (hidImpl l) := by
-  rw [← (isomorphicImpl_2 L).prod_comp]
-  simp [Fintype.prod_option, isomorphicImpl_2, mul_assoc]
+  rw [← (optionOptionOptionEquiv L).prod_comp]
+  simp [Fintype.prod_option, optionOptionOptionEquiv, mul_assoc]
 
 @[reducible] def evalEqZero_3 (O Z K : Type) (X : L → Type) : weierstrassCurveSubmodule L → Type := weierstrassCurveSubmodule.rec O Z K X
 

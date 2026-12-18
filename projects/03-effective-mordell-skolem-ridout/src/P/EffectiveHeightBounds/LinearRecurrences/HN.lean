@@ -1,5 +1,5 @@
 module
-public import P.EffectiveHeightBounds.LinearRecurrences.ArithmeticRoth2
+public import P.EffectiveHeightBounds.LinearRecurrences.SimplePositivityThresholds
 public import P.EffectiveHeightBounds.LinearRecurrences.RecurrenceStep
 
 public section

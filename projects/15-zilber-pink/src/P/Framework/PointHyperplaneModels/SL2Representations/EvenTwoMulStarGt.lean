@@ -1,7 +1,7 @@
 module
 public import P.Framework.PointHyperplaneModels.SL2Representations.UnivIdentity
 public import P.Framework.PointHyperplaneModels.SL2Representations.OnePointCondition
-import P.Framework.PointHyperplaneModels.SL2Representations.ToNatIdentity
+import P.Framework.PointHyperplaneModels.SL2Representations.IsIntegerStepWithinSubalgebraEndStep
 
 @[expose] public section
 

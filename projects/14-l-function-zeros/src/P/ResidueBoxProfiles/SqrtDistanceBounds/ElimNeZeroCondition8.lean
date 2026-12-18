@@ -100,9 +100,9 @@ theorem matrixLogBound_2 : ElimNeZeroCondition_14 := by
     rcases le_or_gt 0 (sc.Y ^ sc.n) with hY | hY
     · nlinarith [mul_nonneg hY (by nlinarith : (0 : ℝ) ≤ sc.T ^ 2 - sc.T)]
     · nlinarith [mul_neg_of_neg_of_pos hY hT0Impl, mul_pos sc.valuePos_2 hAevalGtElim]
-  set ρ : ℝ≥0 := (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) with hMaxSqrtEqMax
+  set ρ : ℝ≥0 := (interpDenominator β r : ℝ≥0) with hMaxSqrtEqMax
   have algebraMapInProof_148 : (1 : ℝ) ≤ (ρ : ℝ) := by
-    have : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by have := hN.hOneLeR; unfold artinLSeriesCutOutInWeight_2; omega
+    have : 1 ≤ interpDenominator β r := by have := hN.hOneLeR; unfold interpDenominator; omega
     rw [hMaxSqrtEqMax]
     exact_mod_cast this
   have kInProof : (0 : ℝ) < (ρ : ℝ) := by linarith
@@ -183,7 +183,7 @@ theorem matrixLogBound_2 : ElimNeZeroCondition_14 := by
   set ξ := ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q) (some (onePointZMod_3 v)) (2 * r : ℝ≥0) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)
     with hξ
   have valuationAlgebraMap_5 : CondSuccCondition (setoidInProof (β := β) (some (onePointZMod_3 v)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ξ.smul ρ⁻¹)
-      ((ρ⁻¹ : ℝ≥0) * ((artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)))) :=
+      ((ρ⁻¹ : ℝ≥0) * ((interpDenominator β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)))) :=
     CondSuccCondition.smul _ (ShiftedCoefficientFamilies.evalIdentity_33 _ _ hMatrixConditionGt)
   have hd := valuationAlgebraMap_5 X hX
   set F := entropyFiltration w.A.toGaussianGeometry B' with hF
@@ -198,11 +198,11 @@ theorem matrixLogBound_2 : ElimNeZeroCondition_14 := by
   rw [RadialMetricAction.matrixIdentity F, RadialMetricAction.matrixIdentity F] at L
   have L' := sub_le_iff_le_add'.mp L
   have hx₁ : conePairing ((ξ.smul ρ⁻¹).Y X) F = ((ρ⁻¹ : ℝ≥0) : ℝ) * conePairing (ξ.Y X) F := matrixIdentity_4 _ _ _
-  have hρr : ((ρ : ℝ≥0) : ℝ) = (artinLSeriesCutOutInWeight_2 β r : ℝ) := by rw [hMaxSqrtEqMax]; simp
+  have hρr : ((ρ : ℝ≥0) : ℝ) = (interpDenominator β r : ℝ) := by rw [hMaxSqrtEqMax]; simp
   have hdist : dist ((setoidInProof (β := β) (some (onePointZMod_3 v)) Q (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)).Y X)
       ((ξ.smul ρ⁻¹).Y X) ≤ ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
     refine hd.trans (le_of_eq ?_)
-    have hr0 : (artinLSeriesCutOutInWeight_2 β r : ℝ) ≠ 0 := by rw [← hρr]; linarith
+    have hr0 : (interpDenominator β r : ℝ) ≠ 0 := by rw [← hρr]; linarith
     rw [NNReal.coe_inv, hρr]
     field_simp
   set S := Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) * Real.log Q) with hSdef

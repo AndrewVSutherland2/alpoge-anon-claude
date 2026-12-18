@@ -14,7 +14,7 @@ variable {N : ℕ} [NeZero N] {K : Type*} [Field K] [NumberField K] [IsCyclotomi
 
 theorem powEqOrderOf {p k : ℕ} (hp : p.Prime) (coprimeCard : ¬ p ∣ N)
     (hk : 1 ≤ k) :
-    InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2 K (p ^ k) =
+    DedekindZetaLogDeriv.heightOneSpectrumIcc_2 K (p ^ k) =
       if orderOf (p : ZMod N) ∣ k then (N.totient : ℝ) * Real.log p else 0 := by
   classical
   have hcard := heightOneSpectrumEqTotient (K := K) hp coprimeCard
@@ -71,7 +71,7 @@ theorem powEqOrderOf {p k : ℕ} (hp : p.Prime) (coprimeCard : ¬ p ∣ N)
       rw [if_neg]
       intro h
       exact hvImpl (asIdealMembership_2 v hp (Finset.mem_Icc.mp hj).1 h)
-  rw [InfinitePlaceIsDedekindDomainTheory.heightOneSpectrumIcc_2, finsum_congr hinner]
+  rw [DedekindZetaLogDeriv.heightOneSpectrumIcc_2, finsum_congr hinner]
   rw [finsum_eq_sum_of_support_subset (s := hS.toFinset)]
   · rw [Finset.sum_congr rfl (g := fun _ => if f ∣ k then (f : ℝ) * Real.log p else 0)
       (fun v hvImpl => if_pos (show (p : 𝓞 K) ∈ v.asIdeal from (Set.Finite.mem_toFinset hS).mp hvImpl))]

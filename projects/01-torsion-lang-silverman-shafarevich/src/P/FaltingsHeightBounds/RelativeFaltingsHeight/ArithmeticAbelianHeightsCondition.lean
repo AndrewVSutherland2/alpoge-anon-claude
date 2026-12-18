@@ -21,7 +21,7 @@ def expInProof_14 (M k : ℕ) (c : CharZeroDerivationRankGermData g M) : ℂ :=
   Complex.exp (2 * Real.pi * Complex.I *
     ∑ j, ((c.1 j : ℕ) : ℂ) * ((k * (c.2 j : ℕ) / M : ℕ) : ℂ) / M)
 
-def MatrixSiegelCondition_195 (g M : ℕ) (hM : 0 < M) : Prop :=
+def GaloisConjugateThetaPoint (g M : ℕ) (hM : 0 < M) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
       ArithmeticAbelianHeightsCondition i (expInProof M τ) y → (∃ ζ : L, IsPrimitiveRoot ζ (M ^ 2)) →
@@ -34,7 +34,7 @@ def MatrixSiegelCondition_195 (g M : ℕ) (hM : 0 < M) : Prop :=
             RingHom.ker ρ = idealMvPolynomial_7 L s τ' M σ (expInProof_14 M k) ∧
             (fun c => expInProof_14 M k c * expInProof M τ' (σ c)) = κ • (s ∘ y)
 
-def MatrixSiegelCondition_23 (g M : ℕ) (hM : 0 < M) : Prop :=
+def ExistsThetaModelNormalizedAtConjugates (g M : ℕ) (hM : 0 < M) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
       ArithmeticAbelianHeightsCondition i (expInProof M τ) y → (∃ ζ : L, IsPrimitiveRoot ζ (M ^ 2)) →
@@ -50,7 +50,7 @@ def MatrixSiegelCondition_23 (g M : ℕ) (hM : 0 < M) : Prop :=
               ∀ᵐ z, mvPolynomialCoeff hM m₀ s τ' σ (expInProof_14 M k) z =
                 κ ^ 2 * (2 * Real.pi * Complex.I) ^ g
 
-def MatrixSiegelCondition_61 (g M : ℕ) (hM : 0 < M) (N₁ : ℕ) : Prop :=
+def NormalizedThetaModelIntegral (g M : ℕ) (hM : 0 < M) (N₁ : ℕ) : Prop :=
   ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
     ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L) (κ : ℂ),
       expInProof M τ = κ • (i ∘ y) → (∃ ζ : L, IsPrimitiveRoot ζ (M ^ 2)) →
@@ -62,11 +62,11 @@ def MatrixSiegelCondition_61 (g M : ℕ) (hM : 0 < M) (N₁ : ℕ) : Prop :=
 
 def ArithmeticAbelianHeightsCondition_460 : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → ∃ N₁ : ℕ, 0 < N₁ ∧
-    MatrixSiegelCondition_195 g M hM ∧ MatrixSiegelCondition_23 g M hM ∧ MatrixSiegelCondition_61 g M hM N₁
+    GaloisConjugateThetaPoint g M hM ∧ ExistsThetaModelNormalizedAtConjugates g M hM ∧ NormalizedThetaModelIntegral g M hM N₁
 
 def ArithmeticAbelianHeightsCondition_21 : Prop :=
   ∀ g : ℕ, ∃ M₀ : ℕ, 0 < M₀ ∧ ∀ M : ℕ, ∀ hM : 0 < M, M₀ ∣ M → ∃ N₁ : ℕ, 0 < N₁ ∧
-    MatrixSiegelCondition_86 g M hM N₁
+    ExistsNormalizedThetaModelOverDegreeLeFourExtension g M hM N₁
 
 def IsPrimitiveRootExpCondition : Prop :=
   ∀ (M : ℕ), 0 < M → ∀ (L : Type) [Field L] (i s : L →+* ℂ),
@@ -90,8 +90,8 @@ def MatrixEquivCondition_3 : Prop :=
 
 def ArithmeticAbelianHeightsCondition_135 : Prop :=
   IsPrimitiveRootExpCondition → CoprimeModLtCondition → ExpModLtCondition → MatrixEquivCondition_3 →
-    ∀ (g M : ℕ) (hM : 0 < M) (N₁ : ℕ), MatrixSiegelCondition_195 g M hM → MatrixSiegelCondition_23 g M hM →
-      MatrixSiegelCondition_61 g M hM N₁ → MatrixSiegelCondition_86 g M hM N₁
+    ∀ (g M : ℕ) (hM : 0 < M) (N₁ : ℕ), GaloisConjugateThetaPoint g M hM → ExistsThetaModelNormalizedAtConjugates g M hM →
+      NormalizedThetaModelIntegral g M hM N₁ → ExistsNormalizedThetaModelOverDegreeLeFourExtension g M hM N₁
 
 def NumberFieldCondition_17 : Prop :=
   ∀ (L : Type) [Field L] [NumberField L] (i s : L →+* ℂ), ∃ φ : ℂ ≃+* ℂ, ∀ a, φ (i a) = s a
@@ -109,6 +109,6 @@ def CoprimeExpCondition (g M : ℕ) (hM : 0 < M) : Prop :=
 
 def ArithmeticAbelianHeightsCondition_139 : Prop :=
   IsPrimitiveRootExpCondition → NumberFieldCondition_17 →
-    ∀ (g M : ℕ) (hM : 0 < M), CoprimeExpCondition g M hM → MatrixSiegelCondition_195 g M hM
+    ∀ (g M : ℕ) (hM : 0 < M), CoprimeExpCondition g M hM → GaloisConjugateThetaPoint g M hM
 
 end Arithmetic.AbelianHeights

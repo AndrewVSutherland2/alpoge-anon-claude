@@ -39,7 +39,7 @@ theorem sIdentity_40 (hS : NeZeroMeasurableConditionCondition) (c₂ : ℕ) :
       sc₂.ω = sc.ω → sc₂.n = sc.n → sc₂.lo = sc.lo → sc₂.Y = sc.Y → sc.T ≤ sc₂.T → sc.e ≤ sc₂.e →
       sc₂.G = sc.G → sc₂.τ = sc.τ → ∀ c' : ℕ, c₀ ≤ c' → ParWidthFactorialBoundTestData c' sc₂ g →
       (∀ α, (Q α : ℝ) * sc.T ^ c ≤ Q₂ α) → (∀ α, Real.log (Q₂ α) ≤ 2 * sc.T) →
-      ArtinLSeriesCondition_2 e Q₂ (H * (g.β * sc.T) ^ c) 1 →
+      SideRatioBound e Q₂ (H * (g.β * sc.T) ^ c) 1 →
     ∀ (B' : MixedSampleSpace → Box Q) (Z : MixedSampleSpace → Box N) (D : MixedSampleSpace → Box Q₂), IsUniformLocal (fun o => (B' o, Z o, D o)) →
       dist ((famBox e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) u).Y (fun o => zMod_2 (B' o) (Z o)) ⊞₂
           entropyFiltration w.A.toGaussianGeometry D)

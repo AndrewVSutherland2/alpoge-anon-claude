@@ -11,7 +11,7 @@ public section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open NumberField IsDedekindDomain Module Polynomial AbcStatement Arithmetic.V.EffectiveForm HeightOneSpectrumIsDedekindDomainTheory
+open NumberField IsDedekindDomain Module Polynomial AbcStatement Arithmetic.V.EffectiveForm RationalDistanceHeights
 
 variable {F : Type} [Field F] [NumberField F]
 

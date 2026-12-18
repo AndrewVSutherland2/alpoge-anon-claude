@@ -1,6 +1,6 @@
 module
 
-public import P.ArtinLFunctions.ArtinLSeriesFactorization.ArtinLSeriesCondition
+public import P.ArtinLFunctions.ArtinLSeriesFactorization.TrivialCharIndicator
 public import P.ArtinLFunctions.GaloisRepresentations.AlgEquivRestrictNormalHom
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.ExpEqDedekindZeta2
 public import P.ArtinLFunctions.ArtinLSeriesFactorization.GalFinrank
@@ -41,11 +41,11 @@ theorem expEqDedekindZeta_3 {F M : Type} [Field F] [NumberField F] [Field M]
     congr 1
     funext vj
     unfold idealAbsNorm_4
-    rw [GalIsDedekindDomainTheory.algEquivRestrictNormalHom (L := IntermediateField.fixedField H)
+    rw [LogEulerProduct.algEquivRestrictNormalHom (L := IntermediateField.fixedField H)
       (fun x : Gal(IntermediateField.fixedField H/F) =>
         if x = 1 then (Module.finrank F (IntermediateField.fixedField H) : ℂ) else 0)
       vj.1 (vj.2 + 1) (by omega)]
   rw [differentiableOnEqExp, AbsNormEqPowInertiaDeg'OfLiesOverTheory.galFinrank_2 hs,
-    GalIsDedekindDomainTheory.expEqDedekindZeta (K := IntermediateField.fixedField H) (L := IntermediateField.fixedField H) hs]
+    LogEulerProduct.expEqDedekindZeta (K := IntermediateField.fixedField H) (L := IntermediateField.fixedField H) hs]
 
 end ArtinLSeries.FiniteDimensionalSubalgebraCondition.NormalAutEquivQuotientRestrictTheory

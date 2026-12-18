@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.SmoothHypersurfaceCharts.TransitionMap3
+import P.TranscendenceValuations.SmoothHypersurfaceCharts.ComapValuationIsEquiv
 set_option autoImplicit false
 
 open UniformBounds Set IntermediateField

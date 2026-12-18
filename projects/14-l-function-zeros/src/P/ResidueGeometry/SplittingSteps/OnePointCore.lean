@@ -9,7 +9,7 @@ public import P.ResidueGeometry.SplittingSteps.FibClip
 
 noncomputable section
 
-namespace ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition
+namespace ArtinLSeries.BoxTileEstimates.IntegerPointFiber
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory
 
@@ -245,4 +245,4 @@ theorem powLeMatrix_37 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (ω : TotalDe
   rw [zero_add] at hD
   linarith [hD]
 
-end ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition
+end ArtinLSeries.BoxTileEstimates.IntegerPointFiber

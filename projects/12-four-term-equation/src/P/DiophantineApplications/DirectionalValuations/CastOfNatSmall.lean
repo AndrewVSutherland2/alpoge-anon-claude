@@ -71,7 +71,7 @@ theorem oneStrictBound_13 [CharZero K] {D : Derivation K F F} (S : DualNumberInP
 end castOfNatSmall
 
 theorem castOfNatSmall : PlaceMaxPadicAlgClCondition := by
-  intro liftCondition_216 hNu artinLSeries_19 hO hArithmeticIdentity_10 K F _ _ _ _ _ D u aevalElim_16 S q0 q hb rEqZero hf
+  intro liftCondition_216 hNu argumentInProof_171 hO hArithmeticIdentity_10 K F _ _ _ _ _ D u aevalElim_16 S q0 q hb rEqZero hf
   have h0 : S.finsuppStrictBound 2 < 1 := by simpa only [Nat.cast_ofNat] using S.small
   by_cases hlowImpl : SubmoduleCondition D S.finsuppStrictBound S.δ0 q0 u
   · by_cases hz : NonnegativeMaxNonnegativeCondition D S.finsuppStrictBound u
@@ -95,7 +95,7 @@ theorem castOfNatSmall : PlaceMaxPadicAlgClCondition := by
       rwa [e] at h
     · by_cases ho : ArithmeticLevelSevenCondition S.finsuppStrictBound u
       · exact (hO K F D u aevalElim_16 S q0 q hb rEqZero hf hlowImpl hz ho).1
-      · exact (artinLSeries_19 K F D u aevalElim_16 S q0 q hb rEqZero hf hlowImpl hz ho).1
+      · exact (argumentInProof_171 K F D u aevalElim_16 S q0 q hb rEqZero hf hlowImpl hz ho).1
   · exact hNu K F D u aevalElim_16 S q0 q hb rEqZero hf hlowImpl
 
 end Arithmetic.LevelSeven

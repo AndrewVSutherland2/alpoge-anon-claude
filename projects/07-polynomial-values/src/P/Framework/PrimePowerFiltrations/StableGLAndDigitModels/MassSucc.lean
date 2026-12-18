@@ -32,7 +32,7 @@ private theorem sumGt_9 (j : σ) : MeasureMeasurableIntIsFiniteData ν fun ω =>
   have schemeSetting := fun α => D.submatrixFlat (hγ α) (hE.ackMembership α) (rep α)
   (MeasureMeasurableIntIsFiniteData.mprInProof _ fun α _ => schemeSetting α).intermediateFieldGt (schemeSetting j)
 
-private theorem comapSubmodule_5 (j : σ) (n : ℕ) : ∫ ω, X j ω * (∑ i, X i ω - X j ω) ^ n ∂ν = 0 := by
+private theorem integral_mul_sum_sub_pow_eq_zero (j : σ) (n : ℕ) : ∫ ω, X j ω * (∑ i, X i ω - X j ω) ^ n ∂ν = 0 := by
   have valuationIdentity_2 := hE.reindexImpl (Subtype.val_injective (p := (· ≠ j)))
   have fix := D.submoduleMatrixGt_3 (fun i : {i // i ≠ j} => hγ i) valuationIdentity_2
   have supportIdentity := D.matrixEqZero_20 (hγ j) hE (fun i : {i // i ≠ j} => i.2) fix
@@ -53,7 +53,7 @@ private theorem sumLeIndicatorIdentity (hp : 3 ≤ p) {δ : ℝ} (hδ : 0 < δ) 
         (1 + δ⁻¹) ^ (2 * m) * ∑ j, ∫ t, t ^ (2 * m + 2) ∂(D.weightedFiltration (γ j) (E j)).rankMeasure) := by
   simp only [fun j => L2Filtration.Flat.integralEqSSup (rep j) (F := fun t => t ^ (2 * m + 2)) (by fun_prop)]
   exact sumBound_39 (fun α => D.submatrixFlat (hγ α) (hE.ackMembership α) (rep α)) (fun _ => sq_nonneg _) hδ m
-    (D.comapSubmodule_5 hγ hE rep) fun j => D.sumLeDist_2 hγ hE rep hp j _
+    (D.integral_mul_sum_sub_pow_eq_zero hγ hE rep) fun j => D.sumLeDist_2 hγ hE rep hp j _
 end Flat
 
 theorem integrableGtPow_3 (n : ℕ) : Integrable (fun t : ℝ => t ^ n) (D.boundedDegreeMembership γ E).rankMeasure := by

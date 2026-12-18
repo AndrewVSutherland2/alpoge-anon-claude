@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 
 set_option autoImplicit false
 noncomputable section
@@ -98,7 +98,7 @@ theorem spanBound_6 [IsScalarTower k F K] (j : ℕ) : U ^ j ≤ (span F (U : Set
     rw [restrictScalars_mem] at this ⊢
     exact mul_mem_mul this (subset_span q)
 end
-theorem valuationIdentity (aevalIdentity_6 : UniformBounds.AlgebrCondition) (valuationBound_4 : UniformBounds.UniformBoundsCondition_4) (argumentInProof_164 : UniformBounds.ArtinLSeriesImpl) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) : UniformBounds.BasisIntermediateFieldCondition := by
+theorem valuationIdentity (aevalIdentity_6 : UniformBounds.AlgebrCondition) (valuationBound_4 : UniformBounds.UniformBoundsCondition_4) (argumentInProof_164 : UniformBounds.InitialExponentsIsLowerSetBox) (ptsLeDetIdentity : UniformBounds.SubmoduleTrdegCondition) : UniformBounds.BasisIntermediateFieldCondition := by
   intro k K _ _ _ _ aMemIntermediateField n t D τ U T fU
   have := zeroLocusGt k K
   have starIdentity_2 : ∀ {m : ℕ} (u c : Fin m → K), freeAlgebraLePow τ u c = ∑ i, C (u i) * τ (c i) := fun u c => by simp [freeAlgebraLePow]

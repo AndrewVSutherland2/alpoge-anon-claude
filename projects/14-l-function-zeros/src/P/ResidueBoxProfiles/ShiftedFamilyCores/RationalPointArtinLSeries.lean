@@ -112,7 +112,7 @@ private theorem distLeMul_75 {σ : Type} (u v : σ → w.A.M.F) {e : ℝ} :
 private theorem spanEqToList {σ : Type} (s : Finset σ) (u : σ → w.A.M.F) :
     boxSum s u = (s.toList.map u).foldr (· ⊞₂ ·) 0 := rfl
 
-theorem rationalPointArtinLSeries {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) (ρ₀ : ℝ≥0) (hρ : (r : ℝ) + ρ₀ ≤ sc.T ^ (1 / 1000 : ℝ))
+theorem isRat_approximable_weightedFamily {sc : UltrafilterTendstoAtTopRepData} (hscImpl : ResidueFamilyEstimates.TendstoNhdsCondition sc) (ρ₀ : ℝ≥0) (hρ : (r : ℝ) + ρ₀ ≤ sc.T ^ (1 / 1000 : ℝ))
     {g : Φ × Fin (r + 1) → ℕ → ℝ → ℝ≥0} (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (g α))
     (hnm : (Fintype.card (Φ × Fin (r + 1)) : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) :
     FamilyOperations.RationalPointInProof (ArtinLSeries.ShiftedCoefficientFamilies.famZMod ρ₀ J) (sc.T ^ (1 / 100 : ℝ) * sc.G) (sc.T ^ (1 / 100 : ℝ) * sc.G ^ 2) (2 / sc.T ^ 2) := by

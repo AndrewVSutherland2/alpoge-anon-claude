@@ -423,7 +423,7 @@ private theorem isDomainFractionRing_2 (M : ℕ) (τ : Matrix (Fin g) (Fin g) �
     rw [map_mul, ht0Impl]
     simpa [ev] using mul_ne_zero ha hJImpl
 
-theorem mulPosDvdTrans_5 : MatrixSiegelCondition_91 := by
+theorem mulPosDvdTrans_5 : LocalCoordsGenerateMaximalIdeal := by
   intro ofSymmApply hTr g
   obtain ⟨M₁, hM₁, hD⟩ := ofSymmApply g
   obtain ⟨M₂, hM₂, hT⟩ := hTr g

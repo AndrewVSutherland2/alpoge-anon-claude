@@ -18,7 +18,7 @@ public import P.Framework.PrimePowerFiltrations.GoodRuleTowers.AddEqMatrix
 public import P.Framework.SubmoduleSystems.MeasuredSystems.ActionCompHom
 public import P.Framework.SubmoduleSystems.MeasuredSystems.RealValuedLattice
 public import P.Framework.SubmoduleSystems.MeasuredSystems.DirectedPartialSups
-public import P.Framework.SubmoduleSystems.MeasuredSystems.UltrafilterSubmoduleSystemProduct
+public import P.Framework.SubmoduleSystems.MeasuredSystems.Ultraproduct
 public import P.Framework.SubmoduleSystems.L2Filtrations.L2Filtration
 public import P.Framework.SubmoduleSystems.L2Filtrations.CompStep
 public import P.Framework.SubmoduleSystems.L2Filtrations.JointRankMeasure

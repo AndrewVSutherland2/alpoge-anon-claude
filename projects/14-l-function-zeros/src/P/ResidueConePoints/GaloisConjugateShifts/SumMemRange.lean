@@ -30,7 +30,7 @@ theorem measurableMatrix_3 (P : MatrixInProof) (h η : ℝ) (j : ℕ) : Measurab
   exact (measurable_from_top (f := fun z : ℤ => P j (z - 1))).comp (Int.measurable_ceil.comp hg)
 
 theorem measurableSlice {r : ℕ} (β : Fin N × Fin k × Fin M) (i : Fin (r + 1)) (D : ℕ) (Θ : ℝ) (α j : ℕ) :
-    Measurable (slice D Θ (artinLSeries_7 (n := k) f h η r h β i) α j) := by
+    Measurable (slice D Θ (tiltedStepProfile (n := k) f h η r h β i) α j) := by
   have hc : Measurable (matrixOfApply_2 (n := k) f h η β.1 j) := by
     have : matrixOfApply_2 (n := k) f h η β.1 j = fun μ => ∑ k' : Fin k, MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k'' => f β.1 k'' - k') h η j μ := by
       funext μ
@@ -40,7 +40,7 @@ theorem measurableSlice {r : ℕ} (β : Fin N × Fin k × Fin M) (i : Fin (r + 1
   have hb : Measurable (matrixOfApply f h η β j) := measurableMatrix_3 _ _ _ _
   have hcoefImpl : Measurable fun μ : ℝ => ((r : ℝ) / 2 + (1 - 2 * μ / (3 * h)) * ProjectiveLineCones.matrixZMod r i).toNNReal := by
     fun_prop
-  have mulLeAdd : Measurable (artinLSeries_7 (n := k) f h η r h β i j) := by
+  have mulLeAdd : Measurable (tiltedStepProfile (n := k) f h η r h β i j) := by
     show Measurable fun μ => matrixOfApply_2 (n := k) f h η β.1 j μ +
       ((r : ℝ) / 2 + (1 - 2 * μ / (3 * h)) * ProjectiveLineCones.matrixZMod r i).toNNReal * matrixOfApply f h η β j μ
     exact hc.add (hcoefImpl.mul hb)
@@ -85,35 +85,35 @@ theorem measureBound_6 (p : ℕ) [Fact p.Prime] (hh : 0 < h) (hβ₀ : β₀ ≤
     rw [hW]
     simp
 
-theorem sumMemRange_3 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h)
+theorem sumMemRange_3 (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h)
     (hη : 0 < η) {r : ℕ} (hr : r = 50 * k) (hk : 1 ≤ k) (β : Fin N × Fin k × Fin M) (i : Fin (r + 1))
     {D : ℕ} (hD : 0 < D) (derivationAlgebraicClosure : η ≤ 1 / D) (p n : ℕ) [Fact p.Prime] (hknImpl : k ≤ n) :
-    ∑ α ∈ Finset.range D, ZeroFreeHalfPlane.Cone.finrankZMod p n (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α)
-        (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η) ≤
+    ∑ α ∈ Finset.range D, ZeroFreeHalfPlane.Cone.finrankZMod p n (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α)
+        (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η) ≤
       4 * k ∧
-    ∀ α, ArtinLSeriesCondition_3 β₀ η k (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n) := by
+    ∀ α, BoundedWindowProfile β₀ η k (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n) := by
   refine ⟨?_, fun α => HbEqJTheory.rangeFilterSlice_2 f hIcoInclusion hβ₀ hh hη hr hk β i hD derivationAlgebraicClosure n hknImpl α⟩
   classical
   have hIooIdentity : MeasurableSet (ArithmeticProofFramework.PrimePowerModules.windowRange p) := by unfold ArithmeticProofFramework.PrimePowerModules.windowRange; exact measurableSet_Ioo
   let F : ℕ → ℕ → ℝ → ℝ := fun α j μ =>
-    ((ZeroFreeHalfPlane.aevalEqRange p ((slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) j) μ : ℝ) -
-      (ZeroFreeHalfPlane.aevalEqRange p (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η j) μ : ℝ)) ^ 2
+    ((ZeroFreeHalfPlane.aevalEqRange p ((slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) j) μ : ℝ) -
+      (ZeroFreeHalfPlane.aevalEqRange p (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η j) μ : ℝ)) ^ 2
   have hCutEqMin : ∀ (g : ℝ → ℝ≥0) (μ : ℝ), (ZeroFreeHalfPlane.aevalEqRange p g μ : ℝ) = if μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange p then (g μ : ℝ) else 0 := by
     intro g μ
     by_cases hμ : μ ∈ ArithmeticProofFramework.PrimePowerModules.windowRange p <;> simp [ZeroFreeHalfPlane.aevalEqRange, Set.indicator, hμ]
   have hF1Impl : ∀ α j μ, 0 ≤ F α j μ ∧ F α j μ ≤ 1 := by
     intro α j μ
-    have ha := sliceLeOne D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α j μ
-    have hb := matrixLeOne_7 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n) h η j μ
-    have ha0 : (0 : ℝ) ≤ ((slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) j μ : ℝ) := NNReal.coe_nonneg _
-    have hb0Impl : (0 : ℝ) ≤ (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) := NNReal.coe_nonneg _
+    have ha := sliceLeOne D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α j μ
+    have hb := matrixLeOne_7 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n) h η j μ
+    have ha0 : (0 : ℝ) ≤ ((slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) j μ : ℝ) := NNReal.coe_nonneg _
+    have hb0Impl : (0 : ℝ) ≤ (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) := NNReal.coe_nonneg _
     refine ⟨sq_nonneg _, ?_⟩
     simp only [F, hCutEqMin]
     split_ifs <;> nlinarith
   have hMeasurableEqBy_7 : ∀ α j, Measurable (F α j) := by
     intro α j
     have h1 := ((measurableSlice (h := h) (η := η) f β i D (64 * k) α j).indicator hIooIdentity)
-    have h2 := ((measurableMatrix_3 (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η j).indicator hIooIdentity)
+    have h2 := ((measurableMatrix_3 (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η j).indicator hIooIdentity)
     exact ((measurable_coe_nnreal_real.comp h1).sub (measurable_coe_nnreal_real.comp h2)).pow_const 2
   have hIsIntegralEqBy_15 : ∀ α j, Integrable (F α j) (logMeasure p) := fun α j =>
     Integrable.mono' (integrable_const (1 : ℝ)) (hMeasurableEqBy_7 α j).aestronglyMeasurable
@@ -147,8 +147,8 @@ theorem sumMemRange_3 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k
     · rw [integral_indicator_const _ measurableSet_Ioc, smul_eq_mul]
       nlinarith
     · simp
-  calc ∑ α ∈ Finset.range D, ZeroFreeHalfPlane.Cone.finrankZMod p n (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α)
-          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η)
+  calc ∑ α ∈ Finset.range D, ZeroFreeHalfPlane.Cone.finrankZMod p n (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α)
+          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η)
         = ∑ j ∈ Finset.range n, ∫ μ, (∑ α ∈ Finset.range D, F α j μ) ∂logMeasure p := by
           simp only [ZeroFreeHalfPlane.Cone.finrankZMod]
           rw [Finset.sum_comm]
@@ -168,15 +168,15 @@ theorem sumMemRange_3 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k
 theorem expIdentity_262 (hh : 0 < h) (t : ℝ) : (h * Real.exp β₀ - h) * (t * 2 / h) = t * (2 * (Real.exp β₀ - 1)) := by
   field_simp
 
-theorem sumMemRange_9 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h)
+theorem sumMemRange_9 (hIcoInclusion : ∀ t, BoundedWindowProfile β₀ η k (f t)) (hβ₀ : β₀ ≤ 1 / 100) (hh : 0 < h)
     (hη : 0 < η) {r : ℕ} (hr : r = 50 * k) (hk : 1 ≤ k) (β : Fin N × Fin k × Fin M) (i : Fin (r + 1))
     {D : ℕ} (hD : 0 < D) (derivationAlgebraicClosure : η ≤ 1 / D) (n : ℕ) (hknImpl : k ≤ n) :
-    ∑ α ∈ Finset.range D, rangeIoc (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h β₀ n ≤
+    ∑ α ∈ Finset.range D, rangeIoc (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h β₀ n ≤
       ∑ α ∈ Finset.range D,
-        MatrixInProof.wt (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) η n 0
-          (artinLSeries_8 β₀ η) + 4 * k := by
+        MatrixInProof.wt (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) η n 0
+          (windowSteps β₀ η) + 4 * k := by
   classical
-  have hValueNonneg_64 : ∀ α, 0 ≤ MatrixInProof.wt (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) η n 0 (artinLSeries_8 β₀ η) := by
+  have hValueNonneg_64 : ∀ α, 0 ≤ MatrixInProof.wt (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) η n 0 (windowSteps β₀ η) := by
     intro α
     unfold MatrixInProof.wt
     refine Finset.sum_nonneg fun j _ => Finset.sum_nonneg fun k' _ => mul_nonneg (NNReal.coe_nonneg _) ?_
@@ -188,12 +188,12 @@ theorem sumMemRange_9 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k
       refine Set.Ioc_eq_empty fun hlt => ?_
       have : Real.exp β₀ ≤ 1 := (Real.exp_le_exp.2 hβ).trans_eq Real.exp_zero
       nlinarith
-    have h0 : ∀ α, rangeIoc (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h β₀ n = 0 := fun α => by simp [rangeIoc, hW]
+    have h0 : ∀ α, rangeIoc (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h β₀ n = 0 := fun α => by simp [rangeIoc, hW]
     simp only [h0, Finset.sum_const_zero]
     have := Finset.sum_nonneg fun α (_ : α ∈ Finset.range D) => hValueNonneg_64 α
     linarith
-  have hst : ∀ α, rangeIoc (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η) h β₀ n =
-      MatrixInProof.wt (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) η n 0 (artinLSeries_8 β₀ η) := fun α =>
+  have hst : ∀ α, rangeIoc (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η) h β₀ n =
+      MatrixInProof.wt (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) η n 0 (windowSteps β₀ η) := fun α =>
     rangeIocEqMatrix _ hh hη hβ n fun j k' hNeInProof => by
       refine (HbEqJTheory.rangeFilterSlice_2 f hIcoInclusion hβ₀ hh hη hr hk β i hD derivationAlgebraicClosure n hknImpl α).2 k' fun h0 => hNeInProof ?_
       simp [MatrixInProof.matrixInProof_42, h0]
@@ -206,22 +206,22 @@ theorem sumMemRange_9 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k
       (Filter.Eventually.of_forall fun μ => ?_)
     rw [Real.norm_eq_abs, abs_of_nonneg (div_nonneg (NNReal.coe_nonneg _) hh.le)]
     exact div_le_div_of_nonneg_right (hg1 μ) hh.le
-  have hia : ∀ α j, Integrable (fun μ => ((slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) j μ : ℝ) / h) (volume.restrict (Set.Ioc h (h * Real.exp β₀))) := fun α j =>
+  have hia : ∀ α j, Integrable (fun μ => ((slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) j μ : ℝ) / h) (volume.restrict (Set.Ioc h (h * Real.exp β₀))) := fun α j =>
     hbdImpl _ (measurableSlice (h := h) (η := η) f β i D (64 * k) α j) (sliceLeOne _ _ _ α j)
-  have hib : ∀ α j, Integrable (fun μ => (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h)
+  have hib : ∀ α j, Integrable (fun μ => (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h)
       (volume.restrict (Set.Ioc h (h * Real.exp β₀))) := fun α j =>
     hbdImpl _ (measurableMatrix_3 _ h η j) (matrixLeOne_7 _ h η j)
   have hvol : volume.real (Set.Ioc h (h * Real.exp β₀)) = h * Real.exp β₀ - h :=
     Real.volume_real_Ioc_of_le (le_mul_of_one_le_right hh.le (Real.one_le_exp hβ.le))
-  have hjb : ∀ j, j < n → ∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D, ((slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) j μ : ℝ) / h) ≤
-      (∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D, (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h)) +
+  have hjb : ∀ j, j < n → ∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D, ((slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) j μ : ℝ) / h) ≤
+      (∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D, (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h)) +
         (if j < k then 1 else 0) * (2 * (Real.exp β₀ - 1)) := by
     intro j hjn
     have hc : Integrable (fun _ : ℝ => (if j < k then (1 : ℝ) else 0) * 2 / h) (volume.restrict (Set.Ioc h (h * Real.exp β₀))) :=
       integrable_const _
-    calc ∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D, ((slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) j μ : ℝ) / h)
+    calc ∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D, ((slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) j μ : ℝ) / h)
         ≤ ∫ μ in Set.Ioc h (h * Real.exp β₀), ((∑ α ∈ Finset.range D,
-            (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h) + (if j < k then (1 : ℝ) else 0) * 2 / h) := by
+            (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h) + (if j < k then (1 : ℝ) else 0) * 2 / h) := by
           refine integral_mono (integrable_finset_sum _ fun α _ => hia α j)
             ((integrable_finset_sum _ fun α _ => hib α j).add hc) fun μ => ?_
           have hptImpl := HbEqJTheory.infinitePlaceLeLogHeight f hIcoInclusion hβ₀ hh hη hr hk β i hD derivationAlgebraicClosure n hknImpl hjn μ
@@ -233,7 +233,7 @@ theorem sumMemRange_9 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k
           rw [← add_div]
           exact div_le_div_of_nonneg_right (by linarith) hh.le
       _ = (∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D,
-            (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h)) +
+            (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h)) +
             (if j < k then 1 else 0) * (2 * (Real.exp β₀ - 1)) := by
           rw [integral_add (integrable_finset_sum _ fun α _ => hib α j) hc, setIntegral_const, hvol, smul_eq_mul]
           rw [expIdentity_262 hh]
@@ -242,17 +242,17 @@ theorem sumMemRange_9 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k
     have h1 : Real.exp β₀ ≤ Real.exp 1 := Real.exp_le_exp.2 (by linarith)
     linarith
   have he1 : 1 ≤ Real.exp β₀ := Real.one_le_exp hβ.le
-  calc ∑ α ∈ Finset.range D, rangeIoc (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h β₀ n
-      = ∑ j ∈ Finset.range n, ∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D, ((slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) j μ : ℝ) / h) := by
+  calc ∑ α ∈ Finset.range D, rangeIoc (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h β₀ n
+      = ∑ j ∈ Finset.range n, ∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D, ((slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) j μ : ℝ) / h) := by
         simp only [rangeIoc]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [integral_finset_sum _ fun α _ => hia α j]
     _ ≤ ∑ j ∈ Finset.range n, ((∫ μ in Set.Ioc h (h * Real.exp β₀), (∑ α ∈ Finset.range D,
-          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h)) +
+          (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η j μ : ℝ) / h)) +
           (if j < k then 1 else 0) * (2 * (Real.exp β₀ - 1))) :=
         Finset.sum_le_sum fun j hj => hjb j (Finset.mem_range.1 hj)
-    _ = ∑ α ∈ Finset.range D, rangeIoc (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η) h β₀ n +
+    _ = ∑ α ∈ Finset.range D, rangeIoc (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η) h β₀ n +
           ((Finset.range n).filter (· < k)).card * (2 * (Real.exp β₀ - 1)) := by
         rw [Finset.sum_add_distrib, ← Finset.sum_mul, Finset.sum_boole]
         congr 1
@@ -260,7 +260,7 @@ theorem sumMemRange_9 (hIcoInclusion : ∀ t, ArtinLSeriesCondition_3 β₀ η k
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [integral_finset_sum _ fun α _ => hib α j]
-    _ ≤ ∑ α ∈ Finset.range D, rangeIoc (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (artinLSeries_7 (n := k) f h η r h β i) α) h η n)) h η) h β₀ n + 4 * k := by
+    _ ≤ ∑ α ∈ Finset.range D, rangeIoc (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (rangeFilter_8 (slice D (64 * k) (tiltedStepProfile (n := k) f h η r h β i) α) h η n)) h η) h β₀ n + 4 * k := by
         have hcard : (((Finset.range n).filter (· < k)).card : ℝ) ≤ k := by
           exact_mod_cast (Finset.card_le_card (t := Finset.range k) fun j hj => by
             simp only [Finset.mem_filter, Finset.mem_range] at hj ⊢; exact hj.2).trans (Finset.card_range k).le

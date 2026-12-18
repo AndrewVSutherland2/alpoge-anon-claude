@@ -56,7 +56,7 @@ variable (T : ClosedSubmoduleSystem) (ω : Module.Basis D ℤ O) {κ : Type} [Fi
 theorem unfoldSubmoduleSystem_2 {S S' : T.Sub (κ × D)} (h : SubCondition_2 T ω S) (h' : SubCondition_2 T ω S') :
     SubCondition_2 T ω (S ⊔ S') := fun a => by
   unfold subInProof_36 subInProof_33 at *
-  rw [SubmoduleSystem.Sub.subDirectSumSubmodules]
+  rw [SubmoduleSystem.Sub.map_sup]
   exact sup_le_sup (h a) (h' a)
 
 theorem unfoldLeInf {S S' : T.Sub (κ × D)} (h : SubCondition_2 T ω S) (h' : SubCondition_2 T ω S') :

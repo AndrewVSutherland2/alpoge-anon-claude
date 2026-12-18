@@ -8,7 +8,7 @@ open ArithmeticProofFramework.PrimePowerModules (submoduleInProof_6)
 open ArithmeticProofFramework.PrimePowerModules.WittCellGeometry (subalgebraMvPolynomial_2)
 open ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials (elimInr)
 
-section HeightOneSpectrumIsDedekindDomainTheory
+section RationalDistanceHeights
 variable {L : Type} [CompleteRankLattice L]
 
 private theorem addBound_200 (a a' b b' : L) :
@@ -26,7 +26,7 @@ private theorem addBound_156 (a a' b b' : L) :
 private theorem relIdentity_102 {a b : L} (h : b ≤ a) : RealValuedLattice.rankDistance a b = RealValuedLattice.rel a b := by
   rw [RealValuedLattice.relIdentity_2, RealValuedLattice.relEqZero h, add_zero]
 
-end HeightOneSpectrumIsDedekindDomainTheory
+end RationalDistanceHeights
 
 theorem lenSignIdentity : LiftConditionCondition_29 := by
   intro _ len signIdentity isOpenMemTarget p _ ι _ _ dep n a e σ S K hK

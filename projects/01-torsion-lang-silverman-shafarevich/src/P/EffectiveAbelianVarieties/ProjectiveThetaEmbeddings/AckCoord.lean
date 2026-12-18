@@ -22,7 +22,7 @@ theorem factorialBound {g C : ℕ} (g0Impl : g ≠ 0) (h : C + 1 ≤ ack 28 (g +
   have a : 28 + 1 + n < ack (28 + 1) n := add_lt_ack _ _
   have b : n + 1 + 5 ≤ ack (28 + 1) n := le_trans (show n + 1 + 5 ≤ 28 + 1 + n by omega) a.le
   exact h.trans ((ack_mono_right 28 b).trans ((ack_succ_succ 28 n).ge.trans (ack_mono_left (n + 1) (show 28 + 1 ≤ 31 by omega))))
-def PrimesPminLogPminData : Prop := ∃ (R M₂ : ℕ → ℕ) (C₂ : ℕ → ℕ → ℕ), (MatrixSiegelCondition_75 M₂ fun g M => C₂ g M) ∧
+def PrimesPminLogPminData : Prop := ∃ (R M₂ : ℕ → ℕ) (C₂ : ℕ → ℕ → ℕ), (ThetaModelDegreeBelowThetaNullHeight M₂ fun g M => C₂ g M) ∧
   ∀ g, 0 < R g ∧ Even (R g) ∧ M₂ (8 * g) ∣ R g ∧ C₂ (8 * g) (R g) + 1 ≤ ack 28 (g + 5)
 end AddLtAckCoeffNeZeroTheory
 end CanonicalHeights.P

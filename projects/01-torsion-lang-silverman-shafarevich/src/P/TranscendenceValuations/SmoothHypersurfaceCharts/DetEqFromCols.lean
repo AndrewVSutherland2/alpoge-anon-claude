@@ -41,14 +41,14 @@ variable [Algebra k K] [Fintype σ] [DecidableEq σ] [Fintype σ'] [DecidableEq 
   {O : ValuationSubring K} {m : ℕ} {g : K} {γ : O.ValueGroup}
 theorem compEquivDual (h : subringInProof_4 z D) (e : σ' ≃ σ) : subringInProof_4 (k := k) (z ∘ e) (D ∘ e) :=
   ⟨h.fg, h.tb.comp_equiv e, fun _ _ => (h.dual _ _).trans (if_congr e.injective.eq_iff rfl rfl)⟩
-theorem relativeInequalityAt_16 (e : σ' ≃ σ) (h : BoundedByJacobianPow (D ∘ e) O m g γ) : BoundedByJacobianPow D O m g γ := by
+theorem boundedByJacobianPow_of_comp_equiv (e : σ' ≃ σ) (h : BoundedByJacobianPow (D ∘ e) O m g γ) : BoundedByJacobianPow D O m g γ := by
   obtain ⟨u, p, q⟩ := h
   refine ⟨u ∘ e.symm, fun i => p _, ?_⟩
   have : evalInProof D (u ∘ e.symm) = evalInProof (D ∘ e) u := by
     rw [evalInProof, evalInProof, ← Matrix.det_submatrix_equiv_self e]
     exact congrArg _ (Matrix.ext fun a b => by simp)
   rwa [this]
-theorem relativeInequalityAt_11 (h : ∀ a, BoundedByJacobianPow D O 1 a 1) (p : 0 < m) (g : K) : BoundedByJacobianPow D O m g 1 := by
+theorem boundedByJacobianPow_of_forall_one (h : ∀ a, BoundedByJacobianPow D O 1 a 1) (p : 0 < m) (g : K) : BoundedByJacobianPow D O m g 1 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero p.ne'
   simpa using ((h 1).pow m).mul (h g)
 theorem boundedByJacobianPowIff_3 {β : K} (h : BoundedByJacobianPow D O m (g * β) 1) (p : 0 < γ) (l : γ ≤ O.valuation β) : BoundedByJacobianPow D O m g γ⁻¹ := by

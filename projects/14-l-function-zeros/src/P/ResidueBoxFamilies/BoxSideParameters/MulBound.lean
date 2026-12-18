@@ -101,13 +101,13 @@ theorem matrixLog_6 {η : ℝ} {r : ℕ} (hη : 0 < η) (hr : 1 ≤ r) {k₀ : �
       | exact ⟨by omega, by omega⟩
 
 theorem expConditionGt_2 {cp η : ℝ} {m r : ℕ} {Λ : Type} {f : Λ → ℤ → ℕ} (hP : ExpCondition_14 cp m η f)
-    (hf : ∀ ℓ k, f ℓ k ≤ m) : ExpCondition_2 η m (fun α : DerivationParCondition m r Λ => artinLSeries_20 f α) := by
+    (hf : ∀ ℓ k, f ℓ k ≤ m) : ExpCondition_2 η m (fun α : DerivationParCondition m r Λ => shiftedProfile f α) := by
   refine ⟨fun α k => ?_, fun α k hNeInProof => ?_⟩
-  · simp only [artinLSeries_20]
+  · simp only [shiftedProfile]
     have := hf α.1.1 k
     have := α.1.2.isLt
     omega
-  · simp only [artinLSeries_20] at hNeInProof
+  · simp only [shiftedProfile] at hNeInProof
     have rEqZero : f α.1.1 k ≠ 0 := by
       have := α.1.2.isLt
       omega
@@ -115,7 +115,7 @@ theorem expConditionGt_2 {cp η : ℝ} {m r : ℕ} {Λ : Type} {f : Λ → ℤ �
 
 theorem mulBoundInProof_206 {cp η β : ℝ} {m : ℕ} {Λ : Type} {f : Λ → ℤ → ℕ} (hcp : 0 < cp) (hη : 0 < η)
     (hOneBound_22 : η ≤ 1 / 10000) (hβ : 0 < β) (hAddBound_15 : β ≤ 1 / 500) (hP : ExpCondition_14 cp m η f) :
-    ∀ (α : DerivationParCondition m ⌊cp * m / 2⌋₊ Λ) (k : ℤ), ExpCondition_12 η β k → ⌊cp * m / 2⌋₊ ≤ artinLSeries_20 f α k := by
+    ∀ (α : DerivationParCondition m ⌊cp * m / 2⌋₊ Λ) (k : ℤ), ExpCondition_12 η β k → ⌊cp * m / 2⌋₊ ≤ shiftedProfile f α k := by
   intro α k hk
   obtain ⟨hlo, hhi⟩ := hk
   have depCondition_6 : (1.4 : ℝ) = 7 / 5 := by norm_num
@@ -151,7 +151,7 @@ theorem mulBoundInProof_206 {cp η β : ℝ} {m : ℕ} {Λ : Type} {f : Λ → �
     have : ((2 * ⌊cp * m / 2⌋₊ : ℕ) : ℝ) ≤ (f α.1.1 k : ℝ) := by push_cast; linarith
     exact_mod_cast this
   have edgeInProof_6 := α.2
-  simp only [artinLSeries_20]
+  simp only [shiftedProfile]
   omega
 
 end ArtinLSeries.RampProfiles.NSideTheory

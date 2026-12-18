@@ -29,7 +29,7 @@ def factorialBlockSize : ℕ → ℕ → ℕ → ℕ :=
   arithmeticInProof_8 (arithmeticInProof_44 (arithmeticInProof_33 factorialInProof_39) arithmeticInProof_37)
     (arithmeticInProof_26 (arithmeticInProof_38 factorialInProof_39) arithmeticInProof_31) (arithmeticAbelianHeights_9 factorialInProof_39)
 def blockSizeMax (a N d : ℕ) : ℕ := blockSize (primeWittVector a N d)
-def maxInProof_4 (a N d : ℕ) : ℕ := arithmeticLiftCondition_3 (24 * d + 28) (ConstantHAbcStatementCondition.traceEqMul (blockSizeMax a N d))
+def maxInProof_4 (a N d : ℕ) : ℕ := arithmeticLiftCondition_3 (24 * d + 28) (IntegerCriterionBudgetOfCoprimeBudget.traceEqMul (blockSizeMax a N d))
 def maxValuationIdentity (a N d : ℕ) : ℕ := constantFamilyComparisonConstant_5 (24 * d + 28) 2 (maxInProof_4 a N d)
 def arithmeticCurveHeights (a N d : ℕ) : ℕ := (arithmeticArithmetic (maxValuationIdentity a N d) + 1) * maxInProof_4 a N d
 def valuationIdentity_5 (a N d : ℕ) : ℕ := factorialBlockSize a N d * ((arithmeticCurveHeights a N d + 1 + 1) * blockSizeMax a N d + 1)
@@ -77,7 +77,7 @@ def ArithmeticCondition_617 : Prop := ∀ r b k : ℕ, 1000 ≤ k → r ≤ k �
 def CardMaxCondition : Prop :=
   ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k J₀ Q : ℕ), Fintype.card ι ≤ k →
     Fintype.card κ ≤ k → Fintype.card φ ≤ k → 0 < n → n ≤ k → s ≤ k →
-    PairwiseIsCoprimeCondition (ConstantHAbcStatementCondition.ArithmeticCarrier ι φ s) (ConstantHAbcStatementCondition.ArithmeticCarrier_3 κ φ s) φ n s (ConstantHAbcStatementCondition.traceEqMul k) J₀ Q →
+    PairwiseIsCoprimeCondition (IntegerCriterionBudgetOfCoprimeBudget.ArithmeticCarrier ι φ s) (IntegerCriterionBudgetOfCoprimeBudget.ArithmeticCarrier_3 κ φ s) φ n s (IntegerCriterionBudgetOfCoprimeBudget.traceEqMul k) J₀ Q →
     IntegerPrimeVanishingCriterion ι κ φ n s k (max J₀ ((10 ^ 4 * k ^ 8 * (Q + 1)) ^ 2)) (Q + 1)
 
 def ShiftCondition_5 : Prop := ∀ a N d : ℕ,
@@ -123,7 +123,7 @@ end Field
 
 section NumberFieldLogHeightCondition
 def SizeDepthCondition : Prop := ∀ a N d : ℕ, 1 ≤ a → 2 ≤ N → 1 ≤ d → blockSizeMax a N d ≤ (15 * a * N * d) ^ 36 ∧
-  48 * d + 56 ≤ ConstantHAbcStatementCondition.traceEqMul (blockSizeMax a N d) ∧ 2 * ConstantHAbcStatementCondition.traceEqMul (blockSizeMax a N d) + 2 ≤ (15 * a * N * d) ^ 288
+  48 * d + 56 ≤ IntegerCriterionBudgetOfCoprimeBudget.traceEqMul (blockSizeMax a N d) ∧ 2 * IntegerCriterionBudgetOfCoprimeBudget.traceEqMul (blockSizeMax a N d) + 2 ≤ (15 * a * N * d) ^ 288
 def MaxSubmoduleValuationIdentity : Prop := ∀ b R : ℕ, 52 ≤ b → (2 * b) ^ (7 * b) ≤ R → constantFamilyComparisonConstant_5 b 2 R ≤ R ^ (602 * b ^ 2)
 def MaxSubmoduleValuationIdentity_2 : Prop := 200 * maxSubmodule 2000 2 ^ 2 ≤ 11 * 10 ^ 25
 def ValuationIdentityShiftCondition : Prop := ∀ a N d : ℕ, 1 ≤ a → 2 ≤ N → 1 ≤ d → factorialBlockSize a N d ≤ (15 * a * N * d) ^ 40

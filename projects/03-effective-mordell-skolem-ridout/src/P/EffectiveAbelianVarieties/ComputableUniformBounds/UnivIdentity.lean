@@ -98,7 +98,7 @@ theorem univIdentity_9 {τ : ℂ} (h : 0 < τ.im) : ∃ c : ℂ, c ≠ 0 ∧ ∀
       map_add' _ _ := rfl
       map_smul' _ _ := rfl }
   have hs : ∀ a b, ∑ i, sym (T i a) (T i b) = sym a b := fun a b => by simp [T, sym, dotProduct]
-  obtain ⟨c, hc⟩ := h₂.isomorphicImpl (OpensDifferentiableAtToMulData.inlMemInr h₂ (k := 1) (fun _ => h₁) (fun _ => h₁.differentiableAtGtTop) T
+  obtain ⟨c, hc⟩ := h₂.exists_eq_smul_theta (OpensDifferentiableAtToMulData.inlMemInr h₂ (k := 1) (fun _ => h₁) (fun _ => h₁.differentiableAtGtTop) T
     (fun i => of fun _ => Pi.single i 1) (fun i a => by ext; simp [T, mapsToIdentity, ofRealIdentity, mulVec])
     (by simpa using hs)) fun l => funext fun a => by
       have e : ∀ i, T i (weierstrassPIdentity l) = weierstrassPIdentity (fun _ => l.1 i, fun _ => l.2 i) := fun i => rfl

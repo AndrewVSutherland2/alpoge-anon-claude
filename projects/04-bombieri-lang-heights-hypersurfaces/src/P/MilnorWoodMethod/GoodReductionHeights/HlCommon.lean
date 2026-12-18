@@ -11,8 +11,8 @@ open Hyperbolic (Space)
 
 variable {X : Type} {n : ℕ}
 
-private lemma isomorphicGtPow (T : ValuationAlgebraMapNatTraceDualData X n) {φ φ' : X → ℝ} {l l' : Space n → ℂ} (e : ℤ) (h : T.IsomorphicImpl_2 φ l)
-    (h' : T.IsomorphicImpl_2 φ' l') : T.IsomorphicImpl_2 (φ + (e : ℝ) • φ') fun ζ => l ζ * l' ζ ^ e := by
+private lemma isomorphicGtPow (T : ValuationAlgebraMapNatTraceDualData X n) {φ φ' : X → ℝ} {l l' : Space n → ℂ} (e : ℤ) (h : T.BoundedDiffLogNormSq φ l)
+    (h' : T.BoundedDiffLogNormSq φ' l') : T.BoundedDiffLogNormSq (φ + (e : ℝ) • φ') fun ζ => l ζ * l' ζ ^ e := by
   obtain ⟨C, hC⟩ := h
   obtain ⟨C', hC'⟩ := h'
   refine ⟨C + |(e : ℝ)| * C', fun ζ hζ => ?_⟩
@@ -90,7 +90,7 @@ private lemma arithmeticCone_2 {U : SpaceMvPolynomialIsCoveringMapOnData X n} {�
 
 private lemma hlHC (common : TopologicalSpaceCoeffCondition) {U : SpaceMvPolynomialIsCoveringMapOnData X n} {φ φ' : X → ℝ} {N : ℕ} {T : Fin N → ValuationAlgebraMapNatTraceDualData X n}
     (hU : U.IsConnectedCondition) (hT : ElimCondition_2 U T) (hφ : ContinuousOn φ U.Ω) (hφ' : ContinuousOn φ' U.Ω)
-    (h : ∀ γ, ∃ l, (T γ).IsomorphicImpl_2 φ l ∧ (T γ).IsomorphicImpl_2 φ' l) : U.Le φ φ' := by
+    (h : ∀ γ, ∃ l, (T γ).BoundedDiffLogNormSq φ l ∧ (T γ).BoundedDiffLogNormSq φ' l) : U.Le φ φ' := by
   choose l hl hl' using h
   choose C hC using hl
   choose C' hC' using hl'

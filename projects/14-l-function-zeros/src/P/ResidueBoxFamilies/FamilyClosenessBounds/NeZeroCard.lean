@@ -4,10 +4,10 @@ public import P.ResidueBoxFamilies.ResidueFamilyEstimates.EtaleCoordinatesCondit
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
 public import P.ResidueBoxFamilies.FamilyOperations.FamProductSubmodules
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLeMul2
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.CondSuccConditionAddOfAddEq
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound4
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound9
-public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound5
+public import P.ResidueBoxFamilies.FamilyClosenessBounds.AbsConePairingSubRangeIoiLe
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistLePow2
 public import P.ResidueBoxFamilies.FamilyOperations.ComputableGtHXEq
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.DistBound10
@@ -219,7 +219,7 @@ theorem neZeroCard : ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultra
   have hRpowNonnegIdentity : 0 ≤ oneInProof sc 3 := Real.rpow_nonneg (le_trans (by positivity) hT.1) _
   have hmainImpl : CondSuccCondition (famZMod_2 θ q' (FamImpl.pi fun α => (ζ α).toFamImpl)) (FamImpl.pi fun α => (hMinGt α).toFamImpl)
       (√(∑ _α : σ, oneInProof sc 3 ^ 2)) := by
-    refine TilesHXTheory.famProductSubmodules_3 θ (e := fun _ => oneInProof sc 3) (fun _ => hRpowNonnegIdentity) (fun α Z X' setoidInProof_19 => ?_)
+    refine TilesHXTheory.closeness_famZMod_pi θ (e := fun _ => oneInProof sc 3) (fun _ => hRpowNonnegIdentity) (fun α Z X' setoidInProof_19 => ?_)
     obtain ⟨lab_2, Jm, hSubGt_5⟩ := hJImpl α
     obtain ⟨hZeroGe_18, hZeroGe_13, hZeroGe_17⟩ := hTLeH α
     exact PowLtPowLeftOneLeRpowTheory.distBound_303 hθ hOneLeExp hT (hq α) (hQ α) (hLogLePow_11 α) (hQ₂ α) (hLogLePow_18 α) lab_2.some Jm.some hSubGt_5.some

@@ -1,6 +1,6 @@
 module
 
-public import P.ResidueBoxFamilies.BoxPlaceSplittings.ArtinLSeries
+public import P.ResidueBoxFamilies.BoxPlaceSplittings.PlaceShiftAndCarryDigits
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.BoxLoop
 public import P.ResidueBoxFamilies.BoxPlaceSplittings.PowIdentityLogBoundLe
 
@@ -50,7 +50,7 @@ theorem mvPolynomialGt_33 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
     (boxInProof_31 : ∀ π, Hn * sc.T ^ 4 * Q (e.lo π) ≤ Q (e.up π)) (hQ : ∀ α, (q α : ℝ) * sc.T ^ 10 ≤ Q α)
     (hLogLePow_11 : ∀ α, Real.log (Q α) ≤ sc.T ^ (1 / 1000 : ℝ)) {st' : σ → ℕ → ℝ → ℝ≥0}
     (J' : ∀ α, w.AtTopMeasureCondition sc (e.matrixInProof_10 a Q α) (st' α)) (famZMod_32 : ∀ π, w.AtTopMeasureCondition sc (Q (e.lo π)) (st' (e.lo π))) (Z : FamImpl w (Box q)) :
-    Le (fun b c => mvPolynomialInProof_92 e 1 (fun π => -artinLSeries_35 e a b c π) b)
+    Le (fun b c => mvPolynomialInProof_92 e 1 (fun π => -subCarry e a b c π) b)
       (distDistBound 1 e.boxInProof_4 (FamImpl.pi fun α => (J' α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (distDistBound 1 e.boxInProof_4 (distDistBound 1 (e.boxInProof_6 a wi) (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)))
       (ResidueFamilyEstimates.oneInProof sc 2 * Real.sqrt (Fintype.card σ)) := by
@@ -63,7 +63,7 @@ theorem mvPolynomialGt_33 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
   have hPowEqLeSelfPow_50 : sc.T ≤ sc.T ^ 10 := le_self_pow₀ coefficientNormInProof (by norm_num)
   refine ⟨fun d => ?_, fun A X modInProof => ?_⟩
   · refine Function.bijective_iff_has_inverse.mpr
-      ⟨fun b => mvPolynomialInProof_92 e 1 (fun π => artinLSeries_35 e a b d π) b, fun b => ?_, fun b => ?_⟩
+      ⟨fun b => mvPolynomialInProof_92 e 1 (fun π => subCarry e a b d π) b, fun b => ?_, fun b => ?_⟩
     · simp only [mvPolynomialIdentity_193, HB'XStepTheory.mvPolynomialIdentity_52]
       convert HB'XStepTheory.bIdentity_3 e b using 2
       funext π
@@ -148,11 +148,11 @@ theorem mvPolynomialGt_33 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultr
     obtain ⟨-, hd⟩ := boxLeCard e J' (distDistBound 1 (e.boxInProof_6 a wi) (comap (e.ex a wi) (e.bijectiveBijectiveIffInjectiveAnd ha wi) Z)) ha1Impl
       (A := A) (X := X) modInProof varsX_2 hδ hH Finset.univ
     have hfunImpl : (fun o => boxInProof_25 e a Finset.univ (A o) (X o)) =
-        fun o => mvPolynomialInProof_92 e 1 (fun π => -artinLSeries_35 e a (A o) (X o) π) (A o) :=
+        fun o => mvPolynomialInProof_92 e 1 (fun π => -subCarry e a (A o) (X o) π) (A o) :=
       funext fun o => boxEqMvPolynomial e a (A o) (X o)
     rw [hfunImpl, Finset.card_univ] at hd
     have hPl : Fintype.card Pl ≤ Fintype.card σ :=
-      Fintype.card_le_of_injective (fun π => e.lo π) (fun _ _ h => HB'XStepTheory.artinLSeriesEq_4 e h)
+      Fintype.card_le_of_injective (fun π => e.lo π) (fun _ _ h => HB'XStepTheory.eq_of_lo_eq e h)
     exact hd.trans (powLeMul_18 sc hT hPl Fintype.card_pos hσ)
 
 end ArtinLSeries.BoxShearEstimates.BoxStTheory

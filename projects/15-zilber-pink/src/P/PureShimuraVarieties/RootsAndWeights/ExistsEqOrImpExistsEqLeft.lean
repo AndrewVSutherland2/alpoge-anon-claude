@@ -28,12 +28,12 @@ structure CoeffConstantZeroCondition (T : AddSubgroup (ι → ℤ)) (Ψ : (ι �
     ∀ u, (∀ x ∈ Y, u ⬝ᵥ x = 0) → ∀ x ∈ T, u ⬝ᵥ x = 0
 variable {ω} {T : AddSubgroup (ι → ℤ)} {Ψ : (ι → ℤ) → (ι → ℤ) → Prop} {g d : ℤ} {v v' y y' x μ μ' : ι → ℤ}
 omit [DecidableEq ι] in
-theorem AevalIdentitySubmoduleSystem (x y : ι → ℤ) : Q ω x y = Q ω y x := sum_congr rfl fun _ _ => mul_comm _ _
+theorem Q_comm (x y : ι → ℤ) : Q ω x y = Q ω y x := sum_congr rfl fun _ _ => mul_comm _ _
 omit [DecidableEq ι] in
 theorem LatticeSubmoduleCondition (x : ι → ℤ) : 0 ≤ Q ω x x := sum_nonneg fun _ _ => mul_self_nonneg _
 omit [DecidableEq ι] in
 theorem subringInProof_41 (x y : ι → ℤ) (a b : ℤ) : Q ω (a • x - b • y) (a • x - b • y) = a * a * Q ω x x - 2 * a * b * Q ω y x + b * b * Q ω y y := by
-  simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, AevalIdentitySubmoduleSystem x y]; ring
+  simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, Q_comm x y]; ring
 omit [DecidableEq ι] in
 theorem SubalgebraMatrixCondition_3 (y : ι → ℤ) : ∃ u, ∀ x, u ⬝ᵥ x = Q ω y x := ⟨∑ k, (ω k ⬝ᵥ y) • ω k, fun x => by
   simp only [sum_dotProduct, smul_dotProduct]; rfl⟩
@@ -62,7 +62,7 @@ theorem CoeffConstantZeroCondition.reflImpl (h : CoeffConstantZeroCondition ω T
   · simp only [sub_dotProduct, dotProduct_sub, smul_dotProduct, dotProduct_smul, smul_eq_mul, a.2.1, b.2.1]; ring
   rw [a.reflImpl b.1]
   simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, sub_dotProduct, smul_dotProduct]
-  linear_combination b.2.2 x m - (v ⬝ᵥ y') * a.2.2 x m + (v ⬝ᵥ x) * (a.2.2 _ b.1 - b.2.2 _ a.1 + 2 * AevalIdentitySubmoduleSystem (ω := ω) y' y)
+  linear_combination b.2.2 x m - (v ⬝ᵥ y') * a.2.2 x m + (v ⬝ᵥ x) * (a.2.2 _ b.1 - b.2.2 _ a.1 + 2 * Q_comm (ω := ω) y' y)
 omit s [DecidableEq ι] in
 theorem CoeffConstantZeroCondition.aevalEqZero (h : CoeffConstantZeroCondition ω T Ψ) (a : Ψ v y) (m : x ∈ T) (n : IntermediateFieldBaseSubmoduleSum ω x) : IntermediateFieldBaseSubmoduleSum ω (x - (v ⬝ᵥ x) • y) ∧ -1 ≤ v ⬝ᵥ x ∧ v ⬝ᵥ x ≤ 1 := by
   obtain ⟨k, e⟩ := (h.du _ _ a).2.2
@@ -133,7 +133,7 @@ theorem matrixInProof_7.evalEqZero (a : Ψ v y) (b : Ψ v' y') (a1 : Q ω y y = 
   have r := LatticeSubmoduleCondition (ω := ω) ((2 : ℤ) • μ - (1 : ℤ) • (y + y'))
   have := a.2.2 _ m.1; have := b.2.2 _ m.1; have t := a.2.2 _ b.1
   rw [subringInProof_41, E.idealEqLog m.2.1 m.2.2] at r
-  simp only [map_add, LinearMap.add_apply, AevalIdentitySubmoduleSystem y' y, a1, b1Impl, a2, b2Impl] at *
+  simp only [map_add, LinearMap.add_apply, Q_comm y' y, a1, b1Impl, a2, b2Impl] at *
   by_contra c
   rw [show v ⬝ᵥ y' = 0 by omega] at t
   omega
@@ -168,7 +168,7 @@ theorem matrixInProof_7.mulIdentity_75 (e : ∃ v y, Ψ v y ∧ Q ω y y = n) : 
   obtain ⟨u, q⟩ := SubalgebraMatrixCondition_3 (ω := ω) (((#J : ℤ) + 1) • μ - ∑ y ∈ J, y)
   have z : ∀ v y, Ψ v y → ((#J : ℤ) + 1) * v ⬝ᵥ μ = ∑ y ∈ J, v ⬝ᵥ y → u ⬝ᵥ y = 0 := fun v y a b => by
     have := (h.du _ _ a).1.2.2 _ t
-    rw [dotProduct_sub, dotProduct_smul, dotProduct_sum, smul_eq_mul, b, AevalIdentitySubmoduleSystem, ← q] at this
+    rw [dotProduct_sub, dotProduct_smul, dotProduct_sum, smul_eq_mul, b, Q_comm, ← q] at this
     simpa using this
   refine q _ ▸ sp u (fun y k => ?_) (fun v y a _ b c => z v y a (by rw [b, sum_eq_zero c, mul_zero])) _ t
   obtain ⟨v, a, b, c⟩ := (j y).1 k
@@ -255,7 +255,7 @@ theorem matrixInProof_7.rangeEqIdeal (h : CoeffConstantZeroCondition ω T Ψ) (m
     rw [sum_eq_zero fun y' k => ?_, mul_eq_zero] at this
     · have r : Q ω (μ + μ') (μ + μ') = 4 * d := by
         have := E.idealEqLog m'.2.1 m'.2.2
-        simp only [map_add, LinearMap.add_apply, AevalIdentitySubmoduleSystem μ μ']
+        simp only [map_add, LinearMap.add_apply, Q_comm μ μ']
         omega
       obtain z | ⟨k, z⟩ := E.mprInProof m.2.1 m'.2.1 r.le
       · have := E.idealEqLog z fun z => by rw [z, map_zero] at r; omega
@@ -299,7 +299,7 @@ theorem matrixInProof_7.rangeEqIdeal (h : CoeffConstantZeroCondition ω T Ψ) (m
     have := (v1 y a).2; have := (v1 z b).2
     rw [p2 z b, if_neg q] at u
     rw [r2] at t u'
-    simp only [map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply, AevalIdentitySubmoduleSystem μ z] at t u'
+    simp only [map_add, map_sub, LinearMap.add_apply, LinearMap.sub_apply, Q_comm μ z] at t u'
     rcases N with ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩
     · omega
     obtain rfl : n = 144 := by omega

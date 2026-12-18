@@ -69,10 +69,10 @@ theorem ZXCondition.reflImpl (a : kroneckerMapTraceEnd) : a.ZXCondition a := Rel
 theorem ZXCondition.trans (h : a.ZXCondition b) (h' : b.ZXCondition c) : a.ZXCondition c := Relation.ReflTransGen.trans h h'
 theorem MatrixTranslateIsSymmPhaseCases.evalDistinct (h : a.MatrixTranslateIsSymmPhaseCases b) : a.ZXCondition b := Relation.ReflTransGen.single h
 
-theorem ZXCondition.locComapSubmodule (h : b.V → a.V) (hy : ∀ v, b.y v = a.y (h v)) (f : ∀ v, a.X v → ℚ)
+theorem ZXCondition.of_pullback (h : b.V → a.V) (hy : ∀ v, b.y v = a.y (h v)) (f : ∀ v, a.X v → ℚ)
     (r : ∀ v, a.X (h v) → b.X v) (hT : ∀ z, a.T z = (∏ v, f v (z v)) * b.T fun v => r v (z (h v)))
     (hw : ∀ z, a.T z ≠ 0 → a.supportLeUniv z ≤ b.supportLeUniv fun v => r v (z (h v))) : a.ZXCondition b :=
-  (IteNeRightIffFlatTheory.MatrixTranslateIsSymmPhaseCases.locComapSubmodule h hy f r hT hw).evalDistinct
+  (IteNeRightIffFlatTheory.MatrixTranslateIsSymmPhaseCases.of_pullback h hy f r hT hw).evalDistinct
 
 private theorem ZXCondition.both (h : a.ZXCondition b) (h0 : a.T ≠ 0) : b.T ≠ 0 ∧ a.zMod_7 F ≤ b.zMod_7 F := by
   induction h with

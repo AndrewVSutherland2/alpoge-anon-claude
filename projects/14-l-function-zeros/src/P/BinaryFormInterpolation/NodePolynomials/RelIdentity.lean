@@ -15,7 +15,7 @@ open scoped ENNReal
 
 variable {A : ArithmeticGaussianGeometry} {ι κ : Type} [Fintype ι] [Fintype κ]
 
-theorem submoduleSystemSubLe_8 (ℓ : Nat.Primes) {P : Matrix κ ι ℤ} (hP : Function.Injective P.mulVec)
+theorem localImageDefectENNReal_le_of_le (ℓ : Nat.Primes) {P : Matrix κ ι ℤ} (hP : Function.Injective P.mulVec)
     {S S' : A.M.Sub ι} (h : S' ≤ S) : A.localImageDefectENNReal ℓ P S' ≤ A.localImageDefectENNReal ℓ P S := by
   classical
   have hkerImpl : S ⊓ SubmoduleSystem.Sub.comap (intMatrixCast ℚ P) ⊥ = ⊥ := by
@@ -164,7 +164,7 @@ theorem relIdentity_8 (T : ClosedSubmoduleSystem) {A' B : T.Sub ι} (hA : A' ∈
     rw [inf_comm, sup_inf_assoc_of_le _ h, inf_comm]
   have h1 : T.rel (A'.map r : T.Sub κ) (B.map r) = T.rel A' (B ⊔ (A' ⊓ SubmoduleSystem.Sub.comap r ⊥)) := by
     have e0 := T.rel_map r A' (B.map r)
-    rw [← SubmoduleSystem.Sub.subDirectSumSubmodules, sup_eq_left.mpr h, SubmoduleSystem.Sub.algebraMapEqI] at e0
+    rw [← SubmoduleSystem.Sub.map_sup, sup_eq_left.mpr h, SubmoduleSystem.Sub.algebraMapEqI] at e0
     rw [e0, ← T.rel_inf A' (B ⊔ SubmoduleSystem.Sub.comap r ⊥), hmodImpl]
   have h2 : T.rel (B ⊔ (A' ⊓ SubmoduleSystem.Sub.comap r ⊥)) B =
       T.rel (A' ⊓ SubmoduleSystem.Sub.comap r ⊥) (B ⊓ SubmoduleSystem.Sub.comap r ⊥) := by

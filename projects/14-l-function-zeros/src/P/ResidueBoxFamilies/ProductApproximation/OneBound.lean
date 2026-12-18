@@ -186,19 +186,19 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     rw [Fintype.card_prod, Fintype.card_fin]
     push_cast
     ring
-  have hArtinLSeriesIdentity_19 : ∀ p : Fin N × (Λ × Fin (m + 1)), (artinLSeries_13 m e p.2 : ℝ) * sc.T ^ 4 ≤ ((fun _ => qs) p : ℕ) :=
+  have hArtinLSeriesIdentity_19 : ∀ p : Fin N × (Λ × Fin (m + 1)), (dyadicModulus m e p.2 : ℝ) * sc.T ^ 4 ≤ ((fun _ => qs) p : ℕ) :=
     fun p => by
-      simp only [artinLSeries_13]
+      simp only [dyadicModulus]
       push_cast
       exact hqe _ (Nat.lt_succ_iff.mp p.2.2.isLt)
-  have hLogIdentity_315 : ∀ p : Fin N × (Λ × Fin (m + 1)), zc ≤ Real.log (artinLSeries_13 m e p.2) := fun p => by
-    simp only [artinLSeries_13]
+  have hLogIdentity_315 : ∀ p : Fin N × (Λ × Fin (m + 1)), zc ≤ Real.log (dyadicModulus m e p.2) := fun p => by
+    simp only [dyadicModulus]
     rw [Nat.cast_pow, Real.log_pow]
     push_cast
     exact hSubringMemDep _ (Nat.lt_succ_iff.mp p.2.2.isLt)
   have hpos : 0 < Fintype.card (Fin N × (Λ × Fin (m + 1))) :=
     Fintype.card_pos_iff.mpr ⟨(⟨0, hN1⟩, Classical.arbitrary Λ, 0)⟩
-  obtain ⟨s2, -, hMulSmulIdentity⟩ := hc₂ (q' := fun p : Fin N × (Λ × Fin (m + 1)) => artinLSeries_13 m e p.2) hByIdentity memAppendLeft hSup
+  obtain ⟨s2, -, hMulSmulIdentity⟩ := hc₂ (q' := fun p : Fin N × (Λ × Fin (m + 1)) => dyadicModulus m e p.2) hByIdentity memAppendLeft hSup
     (fun p => epInProof_3 p.2) (fun _ => hzcImpl) (fun _ => hqz) hz1Impl (by rw [hcard2]; exact hcTImpl) hAddLeFoldl hR1
     (by rw [hcard2]; exact hcSImpl) hDS (fun _ => hLogIdentity_130) hLogBound_83 hLogBound_56 hUT hArtinLSeriesIdentity_19 hLogIdentity_315 hpos s1
   obtain ⟨s3Impl, hEquivProdAssoc⟩ := ofApplyGt (Equiv.prodAssoc (Fin N) Λ (Fin (m + 1))) s2
@@ -219,7 +219,7 @@ theorem oneBound_137 : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperDa
     (by
       rw [hcard3, hcard2]
       exact hρ)
-    ho' (by linarith) (show mvPolynomialInProof_2 w sc h η (matrixInProof_106 m fun α : Fin N × Λ => f α.2) (artinLSeries_13 m e) _ _ _ _ from s3Impl)
+    ho' (by linarith) (show mvPolynomialInProof_2 w sc h η (matrixInProof_106 m fun α : Fin N × Λ => f α.2) (dyadicModulus m e) _ _ _ _ from s3Impl)
   refine ⟨s4Impl, fun δ hA => ?_⟩
   have h1 : ResidueFamilyEstimates.AlgebraMapCondition_2 sc (ofApply h η fun p : Fin N × (Λ × Fin (m + 1)) => matrixInProof_106 m f p.2) s1.y lo U δ := by
     rw [hMatrix_47]

@@ -13,7 +13,7 @@ open Ideal.Quotient (mk)
 
 section
 variable {p m n l : ℕ} {W A : Type} [CommRing W] [CommRing A] {U V : PadEtaleLamMvPolynomialMvPowerData p W m} {H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l}
-theorem comapSubmoduleIdentity_7 (w : valuationSubringInProof_5 p W) (mvPolynomialSubring : ProdSymCondition) (e3Impl : IsHausdorffCondition) (el : IdealIsAdicCompleteCondition) {π} (a : MvPolynomialIsHomogeneousCondition U V π) (singleMembership : π.Finite) {𝒪 : Set (V.S →+* W)} {y} (s : y ∈ U.mvPowerSeries_2)
+theorem exists_lift_mem_modPClosure (w : valuationSubringInProof_5 p W) (mvPolynomialSubring : ProdSymCondition) (e3Impl : IsHausdorffCondition) (el : IdealIsAdicCompleteCondition) {π} (a : MvPolynomialIsHomogeneousCondition U V π) (singleMembership : π.Finite) {𝒪 : Set (V.S →+* W)} {y} (s : y ∈ U.mvPowerSeries_2)
     (h : ∀ f, (∀ z ∈ 𝒪, (p : W) ∣ z (π f)) → (p : W) ∣ y f) : ∃ z ∈ V.mvPowerSeries_2, z.comp π = y ∧ ∀ f, (∀ z ∈ 𝒪, (p : W) ∣ z f) → (p : W) ∣ z f := by
   algebraize [π]
   have := w.2.2.1.isPrime
@@ -44,7 +44,7 @@ end
 
 variable {D : Dt} {𝒞 : D.BaseBaseIsAlgebraicYData} {p : ℕ} [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {L L' M : ℕ} {a : MvPolynomialTotalDegreeCondition e L} {c : MvPolynomialTotalDegreeCondition e L'} {θ : FlipCondition D.n ℚ}
   {y : MatrixMvPolynomialCondition D.n ℝ} {E : subringInProof_4 e}
-theorem submoduleSystem_6 {S} (h : matrixInProof_3.StepSubmoduleSystemCondition D e.r 3 S θ) : PIntegralAutomorphism D p θ := let ⟨j, h⟩ := h.1
+theorem pIntegralAutomorphism_of_congruenceStep {S} (h : matrixInProof_3.IsCongruenceStep D e.r 3 S θ) : PIntegralAutomorphism D p θ := let ⟨j, h⟩ := h.1
   ⟨_, (((mvPolynomialIsHomogeneous (p := p)).coprime_iff_not_dvd.2 fun d => e.fix.1 ((d.mul_left 3).trans e.addGtCard.2.2.1)).symm).pow_left j, h⟩
 theorem xIdentity_133 (eps : EtaleIsNoetherianRingCondition) (ha : a ∈ e.𝒜 L) : ∃ (n : ℕ) (u v : Fin n → a.R), (∀ x : a.R →+* e.w.V, IsUnit (∑ l, x (u l) * x (v l))) ∧
     ∀ x x' y E E', a.subringInProof_3 x y E → a.subringInProof_3 x' y E' → IsUnit (∑ l, x (u l) * x' (v l)) → x = x' := by

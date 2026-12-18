@@ -87,7 +87,7 @@ private lemma idealBound_38 {K : Type*} [Field K] [NumberField K]
   rw [he]
   exact_mod_cast Nat.pow_le_pow_right hq.pos hf2
 
-theorem isDedekindDomainStrictBound_2 (M : Type*) [Field M] [NumberField M] :
+theorem primeIdealZetaSum_nonPrimeNorm_le (M : Type*) [Field M] [NumberField M] :
     ∃ C : ℝ, ∀ s : ℝ, 1 < s →
       {P : IsDedekindDomain.HeightOneSpectrum (𝓞 M) | ¬ (Ideal.absNorm P.asIdeal).Prime}.primeIdealZetaSum s ≤ C := by
   classical

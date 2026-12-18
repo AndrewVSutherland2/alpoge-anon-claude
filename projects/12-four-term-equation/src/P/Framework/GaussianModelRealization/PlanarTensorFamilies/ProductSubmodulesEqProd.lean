@@ -36,7 +36,7 @@ theorem mulIdentity_289 (t : mvPolynomialMatrix B) (u : mvPolynomialMatrix A) (t
       (integralIdentityIdentity_2 s t u k).ex F G * (integralIdentityIdentity_2 s t' u' k').ex F G := by
   rw [← kroneckerMapTraceEnd.mulIdentity_46]
   refine kroneckerMapTraceEnd.notNotIteTrueEq F G ?_ ?_
-  · refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule (Sum.elim (Sum.map .inl .inl) (Sum.map .inr .inr)) ?_ (fun _ _ => 1)
+  · refine kroneckerMapTraceEnd.ZXCondition.of_pullback (Sum.elim (Sum.map .inl .inl) (Sum.map .inr .inr)) ?_ (fun _ _ => 1)
       (fun | .inl (.inl _) => id | .inl (.inr _) => id | .inr (.inl _) => id | .inr (.inr _) => id)
       (fun z => ?_) fun z _ => ?_
     · rintro ((l | l) | (l | l)) <;> rfl
@@ -44,7 +44,7 @@ theorem mulIdentity_289 (t : mvPolynomialMatrix B) (u : mvPolynomialMatrix A) (t
       exact mulEqInl_2 s t u t' u' k k' z
     · rw [inlIdentity_114, inlIdentity_102]
       rfl
-  · refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule (Sum.elim (Sum.map .inl .inl) (Sum.map .inr .inr)) ?_ (fun _ _ => 1)
+  · refine kroneckerMapTraceEnd.ZXCondition.of_pullback (Sum.elim (Sum.map .inl .inl) (Sum.map .inr .inr)) ?_ (fun _ _ => 1)
       (fun | .inl (.inl _) => id | .inl (.inr _) => id | .inr (.inl _) => id | .inr (.inr _) => id)
       (fun z => ?_) fun z _ => ?_
     · rintro ((l | l) | (l | l)) <;> rfl
@@ -78,9 +78,9 @@ theorem mulIdentity_69 (t u : mvPolynomialMatrix A) (t' u' : mvPolynomialMatrix 
   simp only [withLpIdentity, kroneckerMapTraceEnd.expIdentity_8, expIdentity_49, Prod.ext_iff, aevalIdentityIdentity_4]
   rw [mulIdentity_289 F s G t u t' u' (fun β α => aevalIdentity_3 (β = α)) fun β α => aevalIdentity_3 (β = α), mul_mul_mul_comm]
 
-theorem productSubmodulesEqProd_2 (Y : P → kroneckerMapTraceEnd) : (IteNeRightIffFlatTheory.pi Y).ex F G = ∏ p, (Y p).ex F G := by
+theorem ex_pi (Y : P → kroneckerMapTraceEnd) : (IteNeRightIffFlatTheory.pi Y).ex F G = ∏ p, (Y p).ex F G := by
   by_cases h : ∀ p, (Y p).T ≠ 0
-  · simp only [kroneckerMapTraceEnd.expIdentity_20 F G (IteNeRightIffFlatTheory.productSubmodulesNeZero h), kroneckerMapTraceEnd.expIdentity_20 F G (h _), IteNeRightIffFlatTheory.productSubmodulesEqSum_2 F Y h, sum_div,
+  · simp only [kroneckerMapTraceEnd.expIdentity_20 F G (IteNeRightIffFlatTheory.T_pi_ne_zero h), kroneckerMapTraceEnd.expIdentity_20 F G (h _), IteNeRightIffFlatTheory.val_pi F Y h, sum_div,
       Real.exp_sum]
   · obtain ⟨p, hp⟩ := not_forall.1 h
     rw [prod_eq_zero (mem_univ p) (kroneckerMapTraceEnd.valueEqZero_84 F G (not_not.1 hp))]
@@ -89,38 +89,38 @@ theorem productSubmodulesEqProd_2 (Y : P → kroneckerMapTraceEnd) : (IteNeRight
 variable [DecidableEq P] {𝒜 ℬ : P → Type} [∀ p, Fintype (𝒜 p)] [∀ p, Fintype (ℬ p)]
   (t : ∀ p, mvPolynomialMatrix (ℬ p)) (u : ∀ p, mvPolynomialMatrix (𝒜 p)) (k : ∀ p, ℬ p → 𝒜 p → ℚ)
 
-private theorem productSubmodulesEqInl (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) fun β α => ∏ p, k p (β p) (α p)).T z =
+private theorem T_pairing_pi (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) fun β α => ∏ p, k p (β p) (α p)).T z =
     ∏ p, ∑ β, ∑ α, k p β α * (t p).T β (fun l => z (.inl ⟨p, l⟩)) * (u p).T α fun l => z (.inr ⟨p, l⟩) := by
   refine Eq.symm ((Fintype.prod_sum _).trans (sum_congr rfl fun β _ => (Fintype.prod_sum _).trans
     (sum_congr rfl fun α _ => ?_)))
   exact prod_mul_distrib.trans (congrArg (· * _) prod_mul_distrib)
 
-private theorem productSubmodulesEqInl_3 (K) (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) K).supportLeUniv z =
+private theorem supportLeUniv_pairing_pi (K) (z) : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) K).supportLeUniv z =
     ∑ p, ((t p).supportLeUniv (fun l => z (.inl ⟨p, l⟩)) + (u p).supportLeUniv fun l => z (.inr ⟨p, l⟩)) :=
-  (inlIdentity_5 ..).trans ((congrArg₂ (· + ·) (mvPolynomialMatrix.productSubmodulesEqSum ..) (mvPolynomialMatrix.productSubmodulesEqSum ..)).trans sum_add_distrib.symm)
+  (inlIdentity_5 ..).trans ((congrArg₂ (· + ·) (mvPolynomialMatrix.supportLeUniv_pi ..) (mvPolynomialMatrix.supportLeUniv_pi ..)).trans sum_add_distrib.symm)
 
 omit [DecidableEq P] in
-private theorem productSubmodulesEqInl_2 (z) : (IteNeRightIffFlatTheory.pi fun p => integralIdentityIdentity_2 s (t p) (u p) (k p)).supportLeUniv z =
+private theorem supportLeUniv_pi_pairing (z) : (IteNeRightIffFlatTheory.pi fun p => integralIdentityIdentity_2 s (t p) (u p) (k p)).supportLeUniv z =
     ∑ p, ((t p).supportLeUniv (fun l => z ⟨p, .inl l⟩) + (u p).supportLeUniv fun l => z ⟨p, .inr l⟩) :=
-  (IteNeRightIffFlatTheory.productSubmodulesEqSum ..).trans (sum_congr rfl fun _ _ => inlIdentity_5 ..)
+  (IteNeRightIffFlatTheory.supportLeUniv_pi ..).trans (sum_congr rfl fun _ _ => inlIdentity_5 ..)
 
-theorem productSubmodulesEqProd_3 : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) fun β α => ∏ p, k p (β p) (α p)).ex F G =
+theorem ex_pairing_pi : (integralIdentityIdentity_2 s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u) fun β α => ∏ p, k p (β p) (α p)).ex F G =
     ∏ p, (integralIdentityIdentity_2 s (t p) (u p) (k p)).ex F G := by
-  rw [← productSubmodulesEqProd_2]
+  rw [← ex_pi]
   refine kroneckerMapTraceEnd.notNotIteTrueEq F G ?_ ?_
-  · refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule (fun | ⟨p, .inl l⟩ => .inl ⟨p, l⟩ | ⟨p, .inr l⟩ => .inr ⟨p, l⟩) ?_ (fun _ _ => 1)
+  · refine kroneckerMapTraceEnd.ZXCondition.of_pullback (fun | ⟨p, .inl l⟩ => .inl ⟨p, l⟩ | ⟨p, .inr l⟩ => .inr ⟨p, l⟩) ?_ (fun _ _ => 1)
       (fun | ⟨_, .inl _⟩ => id | ⟨_, .inr _⟩ => id) (fun z => ?_) fun z _ => ?_
     · rintro ⟨p, l | l⟩ <;> rfl
     · rw [prod_const_one, one_mul]
-      exact productSubmodulesEqInl s t u k z
-    · rw [productSubmodulesEqInl_3, productSubmodulesEqInl_2]
+      exact T_pairing_pi s t u k z
+    · rw [supportLeUniv_pairing_pi, supportLeUniv_pi_pairing]
       rfl
-  · refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule (fun | .inl ⟨p, l⟩ => ⟨p, .inl l⟩ | .inr ⟨p, l⟩ => ⟨p, .inr l⟩) ?_ (fun _ _ => 1)
+  · refine kroneckerMapTraceEnd.ZXCondition.of_pullback (fun | .inl ⟨p, l⟩ => ⟨p, .inl l⟩ | .inr ⟨p, l⟩ => ⟨p, .inr l⟩) ?_ (fun _ _ => 1)
       (fun | .inl ⟨_, _⟩ => id | .inr ⟨_, _⟩ => id) (fun z => ?_) fun z _ => ?_
     · rintro (l | l) <;> rfl
     · rw [prod_const_one, one_mul]
-      exact Eq.symm ((productSubmodulesEqInl ..).trans rfl)
-    · rw [productSubmodulesEqInl_3, productSubmodulesEqInl_2]
+      exact Eq.symm ((T_pairing_pi ..).trans rfl)
+    · rw [supportLeUniv_pairing_pi, supportLeUniv_pi_pairing]
       rfl
 
 theorem expIdentity_56 (h : ∀ p, Nonempty (𝒜 p)) : Real.exp (-(s * Real.log (Fintype.card (∀ p, 𝒜 p))) / G) =
@@ -128,11 +128,11 @@ theorem expIdentity_56 (h : ∀ p, Nonempty (𝒜 p)) : Real.exp (-(s * Real.log
   rw [Fintype.card_pi, Nat.cast_prod, Real.log_prod fun _ _ => Nat.cast_ne_zero.2 Fintype.card_ne_zero, mul_sum,
     ← sum_neg_distrib, sum_div, Real.exp_sum]
 
-theorem productSubmodulesEqProd (t u : ∀ p, mvPolynomialMatrix (𝒜 p)) :
+theorem ex_evalEqZero_pi (t u : ∀ p, mvPolynomialMatrix (𝒜 p)) :
     (evalEqZero s (mvPolynomialMatrix.pi t) (mvPolynomialMatrix.pi u)).ex F G = ∏ p, (evalEqZero s (t p) (u p)).ex F G := by
   by_cases h : ∀ p, Nonempty (𝒜 p)
   · simp only [withLpIdentity, kroneckerMapTraceEnd.expIdentity_8, expIdentity_56 s G h, funext_iff, aevalIdentityIdentity_16, prod_mul_distrib]
-    rw [productSubmodulesEqProd_3 F s G t u fun _ β α => aevalIdentity_3 (β = α)]
+    rw [ex_pairing_pi F s G t u fun _ β α => aevalIdentity_3 (β = α)]
   · obtain ⟨p, hp⟩ := not_forall.1 h
     have := not_nonempty_iff.1 hp
     have : IsEmpty (∀ p, 𝒜 p) := ⟨fun ω => this.elim (ω p)⟩

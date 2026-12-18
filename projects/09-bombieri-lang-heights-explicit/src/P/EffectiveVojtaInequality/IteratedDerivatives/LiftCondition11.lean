@@ -112,8 +112,8 @@ private theorem subgroupIffMatrix {G G' : ℕ → ℕ} (hL : Lift G G') (g : ℕ
     h.add_memInProof (h.up (j := 7) s2 (by norm_num)) frameInProof_6
   have hMulLeMulOfNonnegRightIdentity := h.add_memInProof hLamIdentity_5 hPowIdentity_528
   have hMulEqMulLeMul_2 := h.powBoundInProof_4 hMulLeMulOfNonnegRightIdentity
-  have artinLSeriesFilter_4 := h.add_memInProof (h.up (j := 10) e1 (by norm_num)) hMulEqMulLeMul_2
-  exact ⟨hL.le frameInProof_6 (by norm_num), hL.le artinLSeriesFilter_4 (by norm_num), hL.le c1 (by norm_num)⟩
+  have argumentInProof_173 := h.add_memInProof (h.up (j := 10) e1 (by norm_num)) hMulEqMulLeMul_2
+  exact ⟨hL.le frameInProof_6 (by norm_num), hL.le argumentInProof_173 (by norm_num), hL.le c1 (by norm_num)⟩
 
 theorem liftCondition_108 : LiftCondition_19 := by
   intro G G' hL values foldrInProof_3 degree g

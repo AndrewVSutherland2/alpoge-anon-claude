@@ -31,7 +31,7 @@ theorem logBound_349 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
       (st : σ → ℕ → ℝ → ℝ≥0) (m l L q₀ : ℕ) (N Q : σ → ℕ) [∀ α, NeZero (N α)] [∀ α, NeZero (Q α)] (H : ℝ),
       PrimePrimeLogPosTilesData c sc g e st m l L q₀ N Q H →
     ∀ (lo hi : ℝ), (∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi) → hi ≤ 19 / 10 * lo → lo ≤ hi →
-    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → ArtinLSeriesCondition_2 e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
+    ∀ (CoprimeSupportSupMatrixToEData : ℝ), 2 ≤ CoprimeSupportSupMatrixToEData → SideRatioBound e N 1 CoprimeSupportSupMatrixToEData → ∀ Θ : ℝ, (m : ℝ) ≤ Θ → (∀ α, Real.log (Q α) ≤ Θ) →
     ∀ (J : ∀ α, w.AtTopMeasureCondition sc (Q α) (st α)) {k : ℕ} (ν : Fin k → ℤ), Function.Injective ν → 3 ≤ k → (k : ℝ) ≤ sc.T ^ ((1 : ℝ) / 100) →
       (∀ u, (|ν u| : ℝ) ≤ H) → ∀ (σ' : ℝ≥0), 1 ≤ σ' → (σ' : ℝ) ≤ lo → 4 * hi ≤ k * σ' → ((σ' : ℝ) * sc.G * sc.T) ^ c ≤ sc.ω.Λ →
     ∀ R : ℕ, ((σ' : ℝ) + hi) * sc.G + 2 ≤ R → (σ' : ℝ) * sc.G ^ 5 + 2 ≤ R → (R : ℝ) ≤ sc.G ^ 7 →
@@ -229,8 +229,8 @@ theorem logBound_349 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     have h3 := div_le_div_of_nonneg_right h2 hValueNonneg_23.le
     linarith
   have hε := DivDivEqMulDivInvEqOneDivTheory.powLtOne_3 (o := o) (T := sc.T) (G := sc.G) (σ' := σ') (k := k) (dEqAdd := dEqAdd) (NF := radius lastCasesInProof_4)
-    (S := S) (K := K) (Λ := sc.ω.Λ) (hSumEqBy := ∑ v, w.d.D (D'.z v)) (existsLinearMapMkContinuous := SubmoduleSystemSubCondition.existsLinearMapMkContinuous w D' sc.T)
-    (frameIsForm := SubmoduleSystemSubCondition.logInProof_47 w D' sc.T) c₁ c hT hIndepGt hLastCases (Nat.cast_nonneg _) hLastCases_3 inlLogInr dirInProof_9 hCardLeR (valueNonneg _) hIdealInclusionIdentity_3
+    (S := S) (K := K) (Λ := sc.ω.Λ) (hSumEqBy := ∑ v, w.d.D (D'.z v)) (existsLinearMapMkContinuous := IntegerPointFiber.existsLinearMapMkContinuous w D' sc.T)
+    (frameIsForm := IntegerPointFiber.logInProof_47 w D' sc.T) c₁ c hT hIndepGt hLastCases (Nat.cast_nonneg _) hLastCases_3 inlLogInr dirInProof_9 hCardLeR (valueNonneg _) hIdealInclusionIdentity_3
     rfl rfl hValueNonneg_125 hSLeMul_2 rfl rfl (by omega) hΛ hsh
   have hfin' := OnePointCoreTheory.powLeMatrix_16 w sc.ω D' ν hg' hfin hLogBound_73 s zMod_271 (logInProof_157 _ realInProof_43) hymImpl hyA hONonneg_2 hS hS' hK hDepGtIdentity hε
   clear_value K S dEqAdd

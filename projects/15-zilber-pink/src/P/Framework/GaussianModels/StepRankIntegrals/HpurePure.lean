@@ -110,7 +110,7 @@ theorem relBound_58 (hValuePos_4 : 0 ≤ ϑ) (t : ℝ) :
         refine (D.R.T.toMeasuredSubmoduleSystem.relBound _ ?_).trans
           ((D.R.T.toMeasuredSubmoduleSystem.relIdentity_21 _ _ _).trans_le
             (D.R.T.toMeasuredSubmoduleSystem.relBound _ le_sup_left))
-        rw [ClosedSubmoduleSystem.subInProof, SubmoduleSystem.Sub.subDirectSumSubmodules]
+        rw [ClosedSubmoduleSystem.subInProof, SubmoduleSystem.Sub.map_sup]
         refine sup_le (le_sup_of_le_left (le_sup_of_le_left ?_)) (le_sup_of_le_right ?_)
         · rw [← D.hGrpOverIdentity_3 _ _ (hx j)]
           refine (grpOverBound_6 D.grpOverPrimes_2 (fun j' => (1 : Matrix ρ ρ ℤ) j' j) _).trans

@@ -155,8 +155,8 @@ theorem BaseRedAlgebraMapOnFunData.matrixCharpolyIdentity {s : BasisBranchData} 
       (natDegreeLeadingCoeff (2 * (8 * s.σ.g - 8) ^ 2) (resultantDerivative (8 * s.σ.g - 8) G₀)) ∧ C.a = a := by
   classical
   choose G hG using hchart
-  have hG₀ : G (s.σ.base 0) = G₀ := (hG _).fieldIdentity_2.isomorphicImpl h₀.fieldIdentity_2
-  have hG₁ : G (s.σ.base 1) = G₁ := (hG _).fieldIdentity_2.isomorphicImpl h₁.fieldIdentity_2
+  have hG₀ : G (s.σ.base 0) = G₀ := (hG _).fieldIdentity_2.unique h₀.fieldIdentity_2
+  have hG₁ : G (s.σ.base 1) = G₁ := (hG _).fieldIdentity_2.unique h₁.fieldIdentity_2
   obtain ⟨hmonImpl, hbrImpl⟩ := h₀.valuationIdentityEqOne_12 s.σ.two_le hvalImpl
   refine ⟨⟨G, matrixCharpoly (2 * (8 * s.σ.g - 8) ^ 2)
       (natDegreeLeadingCoeff (2 * (8 * s.σ.g - 8) ^ 2) (resultantDerivative (8 * s.σ.g - 8) G₀)), a,

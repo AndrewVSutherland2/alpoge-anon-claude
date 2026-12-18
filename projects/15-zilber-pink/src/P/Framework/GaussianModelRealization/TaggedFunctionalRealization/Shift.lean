@@ -1,6 +1,6 @@
 module
 
-public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.Isomorphic
+public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.EvalPairClosure
 public import P.Framework.GaussianModelRealization.TaggedFunctionalRealization.ShiftPreorder
 
 @[expose] public section
@@ -37,12 +37,12 @@ def submoduleInProof_228 (s : ℝ) (S : X.L ι) : X.L ι :=
     evalIdentityMem ((X.isom s).existsIsomSMembership S.2).choose_spec⟩
 
 theorem submoduleMembership_110 (s : ℝ) (S : X.L ι) :
-    (S.1, (X.submoduleInProof_228 s S).1) ∈ evalDistinctEqComapSubmodule X.U (X.U ∘ X.σ s) ι := by
+    (S.1, (X.submoduleInProof_228 s S).1) ∈ evalPairClosure X.U (X.U ∘ X.σ s) ι := by
   exact ((X.isom s).existsIsomSMembership S.2).choose_spec
 theorem submoduleIdentity_162 {s : ℝ} {S : X.L ι} {S' : M.toSubmoduleSystem.Sub ι}
-    (h : (S.1, S') ∈ evalDistinctEqComapSubmodule X.U (X.U ∘ X.σ s) ι) :
+    (h : (S.1, S') ∈ evalPairClosure X.U (X.U ∘ X.σ s) ι) :
     (X.submoduleInProof_228 s S).1 = S' := by
-  exact (X.isom s).isomorphicImpl (X.submoduleMembership_110 s S) h
+  exact (X.isom s).right_unique (X.submoduleMembership_110 s S) h
 theorem submoduleIdentity_69 (s t : ℝ) (S : X.L ι) :
     X.submoduleInProof_228 (s + t) S = X.submoduleInProof_228 s (X.submoduleInProof_228 t S) := by
   have h := (X.isom s).sMembership_6 (X.submoduleMembership_110 t S) (X.submoduleMembership_110 s _)

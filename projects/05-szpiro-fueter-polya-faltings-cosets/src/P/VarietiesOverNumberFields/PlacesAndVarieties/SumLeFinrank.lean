@@ -1,11 +1,11 @@
 module
-public import P.BombieriLangHeights.ExplicitHeights.LiftLangConditionConditionFrames
+public import P.BombieriLangHeights.ExplicitHeights.LogJacobianPlaceSumBoundFrames
 public import P.VojtaSharpForm.GermDepthBounds.SumLeInl
 
 @[expose] public section
 
 noncomputable section
-namespace Arithmetic.CompleteVarieties.LiftLangConditionCondition
+namespace Arithmetic.CompleteVarieties.LogJacobianPlaceSumBound
 open AbcStatement NumberField Height Module Arithmetic.V Arithmetic.V.EffectiveForm Arithmetic.V.EffectiveLogDerivatives Arithmetic.V.EffectiveLogDerivatives.HeightTransferImpl
 
 variable {G : ℕ → ℕ} {g : ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}
@@ -31,4 +31,4 @@ theorem sumLeFinrank (hPL : NumberFieldPlaceCondition) (hG : ValuationCondition 
   rw [hcast] at key
   linarith
 
-end Arithmetic.CompleteVarieties.LiftLangConditionCondition
+end Arithmetic.CompleteVarieties.LogJacobianPlaceSumBound

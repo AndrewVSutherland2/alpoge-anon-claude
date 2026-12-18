@@ -27,7 +27,7 @@ theorem bijectiveInProof_22 {κ m N : ℕ} {𝓔 : Finset (matrixInProof_2 κ m 
   have := congrFun h α
   simpa [zMod_19] using this
 
-theorem artinLSeriesIdentity_7 {Γ Γ' : Type} [Fintype Γ] [Fintype Γ'] (f : Γ' → Γ) (hf : SubmoduleCondition_3 f)
+theorem partialSum_comap_Y {Γ Γ' : Type} [Fintype Γ] [Fintype Γ'] (f : Γ' → Γ) (hf : SubmoduleCondition_3 f)
     (t : ℕ → FamImpl w Γ) (n : ℕ) (X : MixedSampleSpace → Γ') :
     (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i => FamilyOperations.comap f hf (t i)) n).Y X =
       (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval t n).Y (fun o => f (X o)) := by
@@ -39,11 +39,11 @@ theorem artinLSeriesIdentity_7 {Γ Γ' : Type} [Fintype Γ] [Fintype Γ'] (f : �
     rw [ih]
 
 def univImage_31 {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (v : SpecAlgebraicClosureCarrier) (i' : ℕ) (x : CoeffEvalCondition 𝓔 N) :
-    ↥(Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)) :=
-  ⟨artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x), Finset.mem_image_of_mem _ (Finset.mem_univ x)⟩
+    ↥(Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => truncatedShift v i' (matrixInProof_47 𝓔 N x)) :=
+  ⟨truncatedShift v i' (matrixInProof_47 𝓔 N x), Finset.mem_image_of_mem _ (Finset.mem_univ x)⟩
 
 def matrixZMod_8 {κ m N : ℕ} [NeZero N] (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (v : SpecAlgebraicClosureCarrier) (i' : ℕ) (b : ℤ) (α : matrixInProof_2 κ m)
-    (θ : ↥(Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x))) : ℤ :=
+    (θ : ↥(Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => truncatedShift v i' (matrixInProof_47 𝓔 N x))) : ℤ :=
   if h : (α.2 : ℕ) ≤ i' then b * θ.1 (α.1, ⟨α.2, h⟩) else 0
 
 theorem zModCard_2 {sc : UltrafilterTendstoAtTopRepData} {κ m N : ℕ} [NeZero N] {𝓔 : Finset (matrixInProof_2 κ m → ℤ)} {Q : Fin (m + 1) → ℕ}
@@ -60,7 +60,7 @@ theorem zModCard_2 {sc : UltrafilterTendstoAtTopRepData} {κ m N : ℕ} [NeZero 
       eventProbability (fun o => lieLeNorm (fun o => f (A o) α + ((b * revAevalIdentity v (fun l => matrixInProof_47 𝓔 N (X o) (α.1, l)) α.2 : ℤ) :
         ZMod (q' α))) o ≠ b * revAevalIdentity v (fun l => matrixInProof_47 𝓔 N (X o) (α.1, l)) α.2 + lieLeNorm (fun o => f (A o) α) o) ≤
         sc.τ / 4)
-    (hrows : ∀ i', ((Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)).card : ℝ) ≤
+    (hrows : ∀ i', ((Finset.univ.image fun x : CoeffEvalCondition 𝓔 N => truncatedShift v i' (matrixInProof_47 𝓔 N x)).card : ℝ) ≤
       Real.exp sc.T) :
     Le (zMod_19 (𝓔 := 𝓔) (N := N) b)
       (FamilyOperations.comap f hbal_2 (FamImpl.pi fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (castAddNatAdd α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
@@ -74,24 +74,24 @@ theorem zModCard_2 {sc : UltrafilterTendstoAtTopRepData} {κ m N : ℕ} [NeZero 
     have : 0 ≤ binEntropyBound (2 * p + 2 * sc.τ) sc.T := Real.sqrt_nonneg _
     positivity
   have nonnegativeLeMax : ∀ i' < m, Le (zMod_19 (𝓔 := 𝓔) (N := N) b) (FamilyOperations.comap f hbal_2 (famZMod_21 FractionRingMvPolynomialCarrier i'))
-      (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.famInProof_11 1 fun x => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)) (((κ * (m + 1) : ℕ) : ℝ) * δ₁) := by
+      (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.famInProof_11 1 fun x => truncatedShift v i' (matrixInProof_47 𝓔 N x)) (((κ * (m + 1) : ℕ) : ℝ) * δ₁) := by
     intro i' _
     have h := actComap_4 (sc := sc) f hbal_2 hCardIdentity_30 (zMod_19 b) (bijectiveInProof_22 b)
       (Finset.univ.filter fun α : matrixInProof_2 κ m => (α.2 : ℕ) ≤ i')
       (fun α => if (α.2 : ℕ) ≤ i' then FractionRingMvPolynomialCarrier α else FamilyOperations.aevalIff)
       (fun α hα => by simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hα; simp [hα])
       st castAddNatAdd (fun α hα => by simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hα; simp [hα, hKf]; rfl)
-      (fun x => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)) (univImage_31 𝓔 v i')
+      (fun x => truncatedShift v i' (matrixInProof_47 𝓔 N x)) (univImage_31 𝓔 v i')
       (fun x x' => by simp [univImage_31])
       (by simpa using hrows i') (matrixZMod_8 𝓔 v i' b) hp (hinj)
       (fun A X modInProof α hα => by
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hα
         have := hcar A X modInProof α
-        simpa [matrixZMod_8, univImage_31, hα, artinLSeriesFilter_3] using this)
+        simpa [matrixZMod_8, univImage_31, hα, truncatedShift] using this)
       (fun A X modInProof α hα => by
         simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hα
         have := hInrGt_2 A X modInProof α
-        simpa [matrixZMod_8, univImage_31, hα, artinLSeriesFilter_3] using this)
+        simpa [matrixZMod_8, univImage_31, hα, truncatedShift] using this)
     refine FamilyOperations.actInProof h ?_
     have hc : ((Finset.univ.filter fun α : matrixInProof_2 κ m => (α.2 : ℕ) ≤ i').card : ℝ) ≤ ((κ * (m + 1) : ℕ) : ℝ) := by
       exact_mod_cast (Finset.card_filter_le _ _).trans (by simp [Fintype.card_prod])
@@ -101,10 +101,10 @@ theorem zModCard_2 {sc : UltrafilterTendstoAtTopRepData} {κ m N : ℕ} [NeZero 
   have hN1 : FamilyOperations.CondSuccCondition (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i' => FamilyOperations.comap f hbal_2 (famZMod_21 FractionRingMvPolynomialCarrier i')) m)
       (FamilyOperations.comap f hbal_2 (FamImpl.pi fun α => FamImpl.smul ((m : ℝ≥0) - (α.2 : ℕ)) (FractionRingMvPolynomialCarrier α))) 0 := by
     intro X hX
-    rw [artinLSeriesIdentity_7, dist_comm]
+    rw [partialSum_comap_Y, dist_comm]
     exact famGt_10 FractionRingMvPolynomialCarrier _ (FamilyOperations.comapGt hbal_2 X hX)
   have hN2 : FamilyOperations.CondSuccCondition (ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.differentialEqAevalAeval (fun i' => ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.famInProof_11 (w := w) 1
-      fun x => artinLSeriesFilter_3 v i' (matrixInProof_47 𝓔 N x)) m) (famInProof (w := w) m v (matrixInProof_47 𝓔 N)) 0 := by
+      fun x => truncatedShift v i' (matrixInProof_47 𝓔 N x)) m) (famInProof (w := w) m v (matrixInProof_47 𝓔 N)) 0 := by
     intro X hX
     rw [dist_comm]
     exact ArtinLSeries.CoefficientNets.InjIffRangeAddOneTheory.famInProof_16 (w := w) m v (matrixInProof_47 𝓔 N) X hX

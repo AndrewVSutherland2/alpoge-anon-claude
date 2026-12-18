@@ -2,7 +2,7 @@ import P.BombieriLangHeights.DivisorialModels.AbcStatementPair
 import P.BombieriLangHeights.IdealSheafHeights.DualPole2
 
 namespace Arithmetic.MilnorWood.Cone
-open Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftLangCondition
+open Arithmetic.V Arithmetic.V.EffectiveForm TupleHeightInequality Arithmetic.ExplicitHeights.LiftFormValueInequality
 open Arithmetic.CompleteVarieties.IdealSheafHeights.LiftLiftConditionCondition (algOfSize_7 algOfSizeAeval_2)
 
 theorem presentDual : LiftHeightTransferCondition_9 := by

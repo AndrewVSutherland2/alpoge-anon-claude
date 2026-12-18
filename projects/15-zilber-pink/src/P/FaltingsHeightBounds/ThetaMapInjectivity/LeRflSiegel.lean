@@ -1,6 +1,6 @@
 module
 
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition5
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ExistsCongruentThetaNullNeZeroTwo
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition7
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.CexpIdentityTsumMulLeft
 public import P.FaltingsHeightBounds.ThetaMapInjectivity.CastToBlocks
@@ -88,7 +88,7 @@ private theorem expGt_14 (M : ℕ) (a : Fin g → ℤ) :
     (continuous_fst.matrix_mulVec continuous_const))).neg.sub
     (continuous_const.mul (continuous_const.dotProduct continuous_snd)))
 
-theorem leRflSiegel : ArithmeticAbelianHeightsCondition_52 := by
+theorem thetaMapFibreNearbyParams_of_steps : ArithmeticAbelianHeightsCondition_52 := by
   intro reflInProof_12 hInj hX hC g
   obtain ⟨K, hK, hExpSymNonneg⟩ := reflInProof_12 g
   obtain ⟨K₂, hK₂, hT⟩ := hX g 2 le_rfl

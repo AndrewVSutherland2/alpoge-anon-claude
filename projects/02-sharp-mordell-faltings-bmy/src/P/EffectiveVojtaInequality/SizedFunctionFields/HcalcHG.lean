@@ -1,5 +1,5 @@
 module
-public import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+public import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 public import P.EffectiveVojtaInequality.FunctionFieldDerivations.Arithmetic2
 public import P.EffectiveVojtaInequality.SizedFunctionFields.HGGHcard
 public import P.EffectiveVojtaInequality.SizedFunctionFields.RingHomKer

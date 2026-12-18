@@ -24,7 +24,7 @@ def MvPolynomialHomogeneousCondition_7 : Prop :=
     (ω : LogForms ρ') (h : ω.g = r' + 1), Homogeneous ρ' ∧
     (∀ (R S : Type) [CommRing R] [Algebra k R] [CommRing S] [Algebra k S] (f : R →ₐ[k] S) (P : X.Pt R),
       φ S (X.map f P) = T'.map f (φ R P)) ∧
-    T'.HasChartCoords (0 : T'.Pt k) o e ∧ (∀ b, ω.Λ b = ∅ ↔ T'.CommGroupTopologicalSpaceOpenData b) ∧ T'.DualNumberRelativeInequalityAt o e fun a => ω.c (a.cast h.symm)
+    T'.HasChartCoords (0 : T'.Pt k) o e ∧ (∀ b, ω.Λ b = ∅ ↔ T'.CommGroupTopologicalSpaceOpenData b) ∧ T'.DualNumberSubCoords o e fun a => ω.c (a.cast h.symm)
 
 end GroupMapIdProjData
 end Corollaries.LogCotangent

@@ -109,7 +109,7 @@ def UnivFilterCondition_5 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fi
 
 theorem zModGt_92 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (r + 1) → ℤ) {Θ : ℕ → Type}
     (h : ∀ i, (Φ × Fin (r + 1) → ℤ) → Θ i) (g : ∀ i, Θ i → Φ × {l : Fin (r + 1) // (l : ℕ) ≤ i} → ℤ)
-    (hg : ∀ i x, artinLSeriesFilter_3 v i x = g i (h i x)) {τ H : ℝ} (hR : UnivFilterCondition_5 v T q q' τ H) :
+    (hg : ∀ i x, truncatedShift v i x = g i (h i x)) {τ H : ℝ} (hR : UnivFilterCondition_5 v T q q' τ H) :
     Le (zMod_175 v T)
       (differentialEqAevalAeval (fun i => famInProof_11 1 fun p : (∀ α, ZMod (q' α)) × (∀ α, ZMod (q α)) => zMod_37 i p.2) r)
       (differentialEqAevalAeval (fun i => famInProof_11 1 fun γ => h i (T γ)) r : FamImpl w Γ) (r * (2 * toFunToLex τ H)) := by
@@ -133,8 +133,8 @@ theorem zModGtFam_2 (v : SpecAlgebraicClosureCarrier) (T : Γ → Φ × Fin (r +
 
 omit [Fintype Φ] [DecidableEq Φ] [∀ α, NeZero (q' α)] in
 theorem zModIffLift (i : ℕ) (A B : ∀ α, ZMod (q α)) :
-    zMod_37 i A = zMod_37 i B ↔ artinLSeriesFilter_3 (some 0) i (lift A) = artinLSeriesFilter_3 (some 0) i (lift B) := by
-  have e : ∀ C : ∀ α, ZMod (q α), artinLSeriesFilter_3 (some 0) i (lift C) = fun j => ((C (j.1, j.2.1)).val : ℤ) := by
+    zMod_37 i A = zMod_37 i B ↔ truncatedShift (some 0) i (lift A) = truncatedShift (some 0) i (lift B) := by
+  have e : ∀ C : ∀ α, ZMod (q α), truncatedShift (some 0) i (lift C) = fun j => ((C (j.1, j.2.1)).val : ℤ) := by
     intro C
     funext j
     change aevalIdentity_6 (0 : ℤ) (fun l => lift C (j.1, l)) j.2 = _
@@ -153,14 +153,14 @@ theorem zModIffLift (i : ℕ) (A B : ∀ α, ZMod (q α)) :
 
 theorem famZMod_17 (v : SpecAlgebraicClosureCarrier) (ρ₀ : ℝ≥0) (Y : FamImpl w (∀ α, ZMod (q α))) (T : Γ → Φ × Fin (r + 1) → ℤ)
     {Θ : ℕ → Type} (h : ∀ i, (Φ × Fin (r + 1) → ℤ) → Θ i)
-    (g : ∀ i, Θ i → Φ × {l : Fin (r + 1) // (l : ℕ) ≤ i} → ℤ) (hg : ∀ i x, artinLSeriesFilter_3 v i x = g i (h i x))
+    (g : ∀ i, Θ i → Φ × {l : Fin (r + 1) // (l : ℕ) ≤ i} → ℤ) (hg : ∀ i x, truncatedShift v i x = g i (h i x))
     {τ H : ℝ} (hR : UnivFilterCondition_5 v T q q' τ H) :
     Le (zMod_175 v T) (famZMod_10 (q' := q') v ρ₀ Y)
       (add (differentialEqAevalAeval (fun i => famInProof_11 1 fun γ => h i (T γ)) r) (famInProof_11 ρ₀ T) : FamImpl w Γ)
       ((r + ρ₀) * (2 * toFunToLex τ H)) := by
   have mulLeAdd : ∀ i, CondSuccCondition (w := w)
       (famInProof_11 1 fun p : (∀ α, ZMod (q' α)) × (∀ α, ZMod (q α)) => zMod_37 i p.2)
-      (famInProof_11 1 fun p => artinLSeriesFilter_3 (some 0) i (lift p.2)) 0 := fun i => leAntisymmTransEq_2 fun X _ => by
+      (famInProof_11 1 fun p => truncatedShift (some 0) i (lift p.2)) 0 := fun i => leAntisymmTransEq_2 fun X _ => by
     simp only [famInProof_13]
     rw [leAntisymmSetoidBoundEq X _ _ fun a a' => zModIffLift i a.2 a'.2]
   have hC := valuationStrictBound_3 (succAddZero mulLeAdd r)

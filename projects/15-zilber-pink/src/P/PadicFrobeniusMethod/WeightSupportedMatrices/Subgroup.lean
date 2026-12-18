@@ -51,7 +51,7 @@ theorem toLocMvPowerSeries (psImpl : PrimeLiftCondition) (bij : Function.Bijecti
   generalize hs : MvPowerSeries.map e.toRingHomSubtype = s at c ⊢
   have maxInProof_6 : ∀ g : FlipCondition e.s.N e.W, (g.map e.toRingHomSubtype).map C = (g.map C).map s := fun g => by
     rw [← hs]; exact Matrix.ext fun i j => (map_C e.toRingHomSubtype (g i j)).symm
-  have hh : ∀ {G : FlipCondition e.s.N (SubmoduleSystemMatrixCondition 1 e.W)}, (p : SubmoduleSystemMatrixCondition 1 e.W) ∣ coeffEqSum e.H e.μ (G.map s) → (p : SubmoduleSystemMatrixCondition 1 e.W) ∣ coeffEqSum e.H e.μ G := fun {G} d => by
+  have hh : ∀ {G : FlipCondition e.s.N (FinMvPowerSeries 1 e.W)}, (p : FinMvPowerSeries 1 e.W) ∣ coeffEqSum e.H e.μ (G.map s) → (p : FinMvPowerSeries 1 e.W) ∣ coeffEqSum e.H e.μ G := fun {G} d => by
     have := map_dvd (MvPowerSeries.map (RingEquiv.ofBijective _ bij).symm.toRingHom) (dvd_trans d (dvd_of_eq
       (show coeffEqSum e.H e.μ (G.map s) = s (coeffEqSum e.H e.μ G) from (s.map_det _).symm)))
     rwa [map_natCast, ← hs, show ∀ f, MvPowerSeries.map (RingEquiv.ofBijective _ bij).symm.toRingHom (MvPowerSeries.map e.toRingHomSubtype f) = f

@@ -90,8 +90,8 @@ variable {w : ZeroFreeHalfPlane.PairMemDomUpperData} {κ submoduleInProof_18 : �
 
 private lemma distInProof_11 (hϖ : 0 < ϖ) (X : MixedSampleSpace → CoeffEvalCondition ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18) (hX : IsUniformLocal X) :
     dist ((MvPolynomialIsHomogeneousCondition (w := w) ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18 ϖ R).Y X) 0 ≤ 66 / ϖ := by
-  have hl : (fun i : Fin 3 => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-      (famInProof (w := w) 0 (artinLSeriesFilter_2 i) (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18))) =
+  have hl : (fun i : Fin 3 => FamImpl.smul (padicIntDistinct (threePoints i))
+      (famInProof (w := w) 0 (threePoints i) (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18))) =
       fun _ => (FamilyOperations.aevalIff : FamImpl w (CoeffEvalCondition ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18)) :=
     funext fun i => famSmul_8 _ _ _
   have h2 : FamilyOperations.CondSuccCondition (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R
@@ -101,8 +101,8 @@ private lemma distInProof_11 (hϖ : 0 < ϖ) (X : MixedSampleSpace → CoeffEvalC
   have e2 := h2 X hX
   have hz : (FamilyOperations.aevalIff : FamImpl w (CoeffEvalCondition ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18)).Y X = 0 := rfl
   rw [hz] at e2
-  show dist ((3 : ℝ≥0) • (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-      (famInProof (w := w) 0 (artinLSeriesFilter_2 i) (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18))).Y X) 0 ≤ _
+  show dist ((3 : ℝ≥0) • (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i => FamImpl.smul (padicIntDistinct (threePoints i))
+      (famInProof (w := w) 0 (threePoints i) (matrixInProof_47 ({0} : Finset (matrixInProof_2 κ 0 → ℤ)) submoduleInProof_18))).Y X) 0 ≤ _
   rw [hl, ← distIdentity_171, valuationIdentity_3, distIdentity_171]
   have e3Impl : (66 : ℝ) / ϖ = 3 * (22 / ϖ) := by ring
   rw [e3Impl]

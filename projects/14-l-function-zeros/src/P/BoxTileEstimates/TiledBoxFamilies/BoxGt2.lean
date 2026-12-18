@@ -1,6 +1,6 @@
 module
 
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.TowerConstants
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
@@ -10,7 +10,7 @@ public import P.BoxTileEstimates.TiledBoxFamilies.ExistsNeZeroPrime
 public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZModFinrankIdentity
 public import P.RationalPointApproximation.BoxShearEstimates.PowBound3
 public import P.EntropyEstimates.ScaleWindowEstimates.ExistsPrimeExp
-public import P.ResidueConePoints.TransvectionCones.MatrixBound
+public import P.ResidueConePoints.TransvectionCones.IsUniformLocalOfPi
 public import P.GaloisPrimeEstimates.ParameterInequalities.ParWidthFactorialBoundTestDataMono
 public import P.GaloisPrimeEstimates.ModulusChanges.CardStrictBound
 public import P.GaloisPrimeEstimates.ResidueVariableSplitting.MatrixEqZero

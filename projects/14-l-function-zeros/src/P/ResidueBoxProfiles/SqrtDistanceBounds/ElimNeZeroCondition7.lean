@@ -125,17 +125,17 @@ theorem algebraMapSublatticeSub : ElimNeZeroCondition_3 := by
       exact (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num : (1 / 1000 + 1 / 1000 : ℝ) ≤ 1)).trans
         (Real.rpow_one _).le
     exact (mul_le_mul hMle hLogLePow_25 hLogEqLogNonneg_139 (by positivity)).trans e
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
-    have : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; have := hN.hOneLeR; omega
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator β r := by
+    have : 1 ≤ interpDenominator β r := by unfold interpDenominator; have := hN.hOneLeR; omega
     exact_mod_cast this
-  have hErrEqMulLeMulOfNonnegRight : ResidueFamilyEstimates.oneInProof sc 5 / (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ ResidueFamilyEstimates.oneInProof sc 5 := div_le_self e5 algebraMapInProof_148
+  have hErrEqMulLeMulOfNonnegRight : ResidueFamilyEstimates.oneInProof sc 5 / (interpDenominator β r : ℝ) ≤ ResidueFamilyEstimates.oneInProof sc 5 := div_le_self e5 algebraMapInProof_148
   have hSqrtIdentity_7 : ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt M ≤ ResidueFamilyEstimates.oneInProof sc 5 * Real.sqrt M :=
     mul_le_mul_of_nonneg_right (EnvBoxTheory_2.unfoldRpowLeRpowOfExponentLeLe sc) (Real.sqrt_nonneg _)
   have t1 : 2 * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt M ≤ 2 * ResidueFamilyEstimates.oneInProof sc 5 * Real.sqrt M := by
     rw [mul_assoc, mul_assoc]; exact mul_le_mul_of_nonneg_left hSqrtIdentity_7 (by norm_num)
   have t2 : 8 * toFunToLex (sc.T ^ (-3 : ℝ)) (M * Real.log realInProof_114) ≤ 8 * ResidueFamilyEstimates.oneInProof sc 5 :=
     mul_le_mul_of_nonneg_left hκ₁ (by norm_num)
-  have t3Impl : 2 * ResidueFamilyEstimates.oneInProof sc 5 / (artinLSeriesCutOutInWeight_2 β r : ℝ) ≤ 2 * ResidueFamilyEstimates.oneInProof sc 5 := by
+  have t3Impl : 2 * ResidueFamilyEstimates.oneInProof sc 5 / (interpDenominator β r : ℝ) ≤ 2 * ResidueFamilyEstimates.oneInProof sc 5 := by
     rw [mul_div_assoc]; exact mul_le_mul_of_nonneg_left hErrEqMulLeMulOfNonnegRight (by norm_num)
   have univPiFinset : 2 * toFunToLex (M * elimInProof_9 / Q) (M * Real.log realInProof_114) ≤ 2 * ResidueFamilyEstimates.oneInProof sc 5 :=
     mul_le_mul_of_nonneg_left hκ₂ (by norm_num)

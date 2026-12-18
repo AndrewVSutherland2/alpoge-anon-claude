@@ -74,7 +74,7 @@ variable (t : periodPair_4 o m ε W ψ)
 include t
 theorem zzImpl (g g' : T.G) (l i) : T.φ (ψ (W.ζ (o.mat g) l / W.ζ (o.mat g') i)) =
     T.ι (T.ρ g⁻¹ (m.z (ε.symm l))) / T.ι (T.ρ g'⁻¹ (m.z (ε.symm i))) := by
-  rw [map_div₀, map_div₀, ← t.subringInProof_18, ← t.subringInProof_18, mul_div_mul_right _ _ (valueNeZero_63 T.hNeInProof_2.1)]
+  rw [map_div₀, map_div₀, ← t.subringInProof_18, ← t.subringInProof_18, mul_div_mul_right _ _ (valueNeZero_63 T.nu_ne_zero_and_weight_one.1)]
 theorem z1Impl (g : T.G) (l i) : T.φ (ψ (W.ζ (o.mat g) l / W.ζ 1 i)) = T.ι (T.ρ g⁻¹ (m.z (ε.symm l))) / T.ι (m.z (ε.symm i)) := by
   have := zzImpl t g 1 l i
   rwa [map_one o.mat, inv_one, map_one T.ρ] at this
@@ -85,7 +85,7 @@ theorem iffMapNeZeroIffMulIdentity : W.ζ 1 i ≠ 0 ↔ m.z (ε.symm i) ≠ 0 :=
   have := t.subringInProof_18 1 i
   rw [map_one o.mat, inv_one, map_one T.ρ, AlgEquiv.one_apply] at this
   rw [← map_ne_zero_iff _ injectiveInProof_4 (x := m.z _), ← this]
-  simp [T.hNeInProof_2.1]
+  simp [T.nu_ne_zero_and_weight_one.1]
 theorem inlEqOne (n : W.ζ 1 i ≠ 0) : ∃ e, MatrixIffCondition ψ (m.z (ε.symm i)) e :=
   let ⟨e, h⟩ := GradedRingModels.subgroupInProof.inlEqOne (m.z1Impl _) ((iffMapNeZeroIffMulIdentity t).1 n)
   ⟨ψ.symm.toRingHom.comp e, h.1, fun j f d => (congrArg T.φ (ψ.apply_symm_apply _)).trans (h.2 j f d)⟩
@@ -100,14 +100,14 @@ theorem toSubringMembership_6 : ∀ f ∈ m.A V ⊤, e f ∈ W.Z V.toSubring i :
   (fun c u => show e _ ∈ _ from (algebraMapIdentity_203 t h c).symm ▸ le_sup_left (a := coeffEqSupport _ _) (supportedMembership u))
   fun k => show e (m.z k) ∈ W.Z _ i by rw [← ε.symm_apply_apply k, injRangeIdentityEq t h]; exact leSupRightSubsetClosureMem _
 theorem toSubringMembership_5 (u : IsIntegral (m.A V ⊤) f) : e f ∈ W.toSubringIff (W.Z V.toSubring i) := u.map_of_comp_eq (e.restrict _ _ (toSubringMembership_6 t h)) e rfl
-theorem submoduleSystemIdentity_26 (k : g ∈ m.Γ) (f : T.R) : W.π (o.mat g) (e f) = e (T.ρ g⁻¹ f) := by
+theorem pi_mat_apply_eq_rho_inv (k : g ∈ m.Γ) (f : T.R) : W.π (o.mat g) (e f) = e (T.ρ g⁻¹ f) := by
   obtain ⟨N, c, u, rfl⟩ := T.grImpl f
   simp only [map_sum]
   refine Finset.sum_congr rfl fun j _ => ((h.iff (matrixInProof_130 (u j))).1 ?_).symm
   have := matIdentity_6 t ((congrArg _ (map_pow T.ι _ j)).trans ((h.iff (u j)).2 rfl)) g
   rwa [map_pow, m.fMembership_2 _ _ (inv_mem k), map_pow] at this
 theorem toSubringValuationBound (v : PrimesPminLogPminData M) (L : MatrixZModCondition (D' := D) o 1 M A) : ∀ f ∈ m.B V A, e f ∈ W.B V.toSubring M i := fun f u =>
-  ⟨(isTranscendenceBasisNeMul L).2 fun g k => by rw [submoduleSystemIdentity_26 t h (xLePow_26 t.is.1 v L k), (m.valuationBound_12.1 u).1 _ (inv_mem k)], toSubringMembership_5 t h (m.valuationBound_12.1 u).2⟩
+  ⟨(isTranscendenceBasisNeMul L).2 fun g k => by rw [pi_mat_apply_eq_rho_inv t h (xLePow_26 t.is.1 v L k), (m.valuationBound_12.1 u).1 _ (inv_mem k)], toSubringMembership_5 t h (m.valuationBound_12.1 u).2⟩
 theorem matrixEqA_5 (u : a ∈ W.Z V.toSubring i) : ∃ j, ∃ f ∈ m.A V ⊤, T.matrixInProof_16 j f ∧ e f = a := by
   obtain ⟨f, k, rfl⟩ := sBound_2 (S := (m.A V ⊤).map e) (powLeAdd_2 fun c v => ⟨_, m.supportedMembership v, algebraMapIdentity_203 t h c⟩) (fun l => ⟨_, m.lamMembership V _, injRangeIdentityEq t h l⟩) u
   obtain ⟨N, b, p, q⟩ := evalDistinct_2 (fun _ => m.gamMemTop) ⟨_, m.lamMembership V (ε.symm i)⟩ (m.z1Impl _) ⟨f, k⟩
@@ -128,7 +128,7 @@ theorem isIntegralEqA (u : a ∈ W.toSubringIff (W.Z V.toSubring i)) : ∃ j f, 
 theorem toSubringMatrix (v : PrimesPminLogPminData M) (L : MatrixZModCondition (D' := D) o 1 M A) (u : a ∈ W.B V.toSubring M i) : ∃ j, ∃ f ∈ m.B V A, T.matrixInProof_16 j f ∧ e f = a := by
   obtain ⟨j, f, p, q, rfl⟩ := isIntegralEqA t h u.2
   refine ⟨j, f, m.valuationBound_12.2 ⟨fun g k => injectiveInProof_4 (((h.iff (matrixInProof_130 q)).2 ?_).symm.trans ((h.iff q).2 rfl)), p⟩, q, rfl⟩
-  rw [← (isTranscendenceBasisNeMul L).1 u.1 _ (inv_mem k), submoduleSystemIdentity_26 t h (xLePow_26 t.is.1 v L (inv_mem k)), inv_inv]
+  rw [← (isTranscendenceBasisNeMul L).1 u.1 _ (inv_mem k), pi_mat_apply_eq_rho_inv t h (xLePow_26 t.is.1 v L (inv_mem k)), inv_inv]
 omit t h
 theorem sumMemMap : SubMembershipIsFormCondition := fun _ _ _ _ _ _ m _ _ _ _ _ _ t _ _ n _ =>
   let ⟨_, h⟩ := inlEqOne t n

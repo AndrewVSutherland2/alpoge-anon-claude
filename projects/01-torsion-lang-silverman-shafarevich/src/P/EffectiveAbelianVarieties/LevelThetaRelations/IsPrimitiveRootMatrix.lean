@@ -6,7 +6,7 @@ namespace ExplicitAbelianVarieties
 
 open ThetaCharacteristics.K Matrix Arithmetic.AbelianHeights MvPolynomial
 
-def MatrixSiegelCondition_26 (g M : ℕ) : Prop := ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
+def ThetaNullGaloisConjugates (g M : ℕ) : Prop := ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ →
   ∀ (L : Type) [Field L] [NumberField L] (i : L →+* ℂ) (y : CharZeroDerivationRankGermData g M → L),
     ArithmeticAbelianHeightsCondition i (expInProof M τ) y → (∃ ζ : L, IsPrimitiveRoot ζ (M ^ 2)) →
       Ideal.map (map i) (idealMvPolynomial_3 L i τ M) = idealMvPolynomial_3 ℂ (RingHom.id ℂ) τ M ∧
@@ -17,7 +17,7 @@ def MatrixSiegelCondition_26 (g M : ℕ) : Prop := ∀ τ : Matrix (Fin g) (Fin 
 
 def factorialInProof_23 (g : ℕ) : ℕ := factorialInProof g * factorialInProof_6 g
 
-def FactorialCondition_10 : Prop := ∀ g M : ℕ, ∀ hM : 0 < M, factorialInProof_23 g ∣ M → MatrixSiegelCondition_26 g M ∧ MatrixSiegelCondition_10 g M hM
+def FactorialCondition_10 : Prop := ∀ g M : ℕ, ∀ hM : 0 < M, factorialInProof_23 g ∣ M → ThetaNullGaloisConjugates g M ∧ ThetaFieldAeConstantInBase g M hM
 
 variable {g : ℕ}
 

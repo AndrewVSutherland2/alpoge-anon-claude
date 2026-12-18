@@ -1,4 +1,4 @@
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition2
+import P.AbcPolynomialMethod.TowerConstants.CriterionBudgetAndTowerSteps
 import P.AbcPolynomialMethod.AbcNullCertificates.ComputableCondition2
 import P.AbcPolynomialMethod.AbcNullCertificates.Arithmetic2
 import P.NumberFieldHouses.IdealNormBounds.Arithmetic

@@ -15,7 +15,7 @@ open Lie (IsUnitCondition)
 open Ideal (mem_span_singleton)
 def MvPolynomialTopCondition_183 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 23)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ _ p _} e _ => ∀ N, MatrixLiftCondition_4 e (4 * N + 1) fun {L a U _} I =>
   (∀ ψ, matrixInProof_3.Lift a ψ → IsUnit (coeffEqSum e.H e.μ ((e.Φ a ψ).map I.x))) ∧ ∀ n ∈ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N, ∀ a' ∈ e.𝒜 L, ∀ κ (z : U.S →+* e.W) x' g θ,
-    IsUnitCondition e.H.L g → SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' (g * n * I.e.map z) → U.matrixInProof_7 z θ → ∃ y, ∃ k : FlipCondition e.s.N (PadicFrobenius.SubmoduleSystemMatrixCondition e.s.m e.W), constantCoeff.comp y = x' ∧ k.map constantCoeff = g ∧
+    IsUnitCondition e.H.L g → SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' (g * n * I.e.map z) → U.matrixInProof_7 z θ → ∃ y, ∃ k : FlipCondition e.s.N (PadicFrobenius.FinMvPowerSeries e.s.m e.W), constantCoeff.comp y = x' ∧ k.map constantCoeff = g ∧
       IsUnitCondition e.H.L k ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (k * n.map C * I.e.map θ) ∧ dualNumber a a' (θ.comp I.x) y (k * n.map C * I.e.map θ)
 theorem matrixSubmodule_15 (w : SubringCountableCondition) (psImpl : PrimeLiftCondition) (mvPolynomialSubring : IsHausdorffCondition) (idealMvPolynomial : MvPolynomialTopCondition_147) (h : MvPolynomialTopCondition_116) (matrixInProof_23 : MvPolynomialTopCondition_12) (fb : MvPolynomialTopCondition_2) (cm : MvPolynomialTopCondition_70) (lw : MvPolynomialTopCondition_104) (sumLeIsNonarchimedean : MvPolynomialTopCondition_14) (nb : MvPolynomialTopCondition_26) (ty : MvPolynomialTopCondition_4)
     (nat : MvPolynomialTopCondition_9) (idealIdentity : MvPolynomialTopCondition_6) (rtImpl : MvPolynomialTopCondition_22) : MvPolynomialTopCondition_183 := PureShimura.PadicFrobenius.SubgroupTopCondition.up ( mvPolynomialDepGt (mvPolynomialToLoc idealMvPolynomial) <| mvPolynomialDepGt h <| mvPolynomialDepGt matrixInProof_23 <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax fb)) <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax cm)) <|
@@ -99,7 +99,7 @@ theorem submoduleMatrixSubring_4 (w : SubringCountableCondition) (psImpl : Prime
     have inj := injectiveInProof_19 st V.pad pd.1
     obtain ⟨Y, hY⟩ := (valuationIdentity_14 (mvPolynomialInProof_73 (idealMvPolynomial.2.2 N n hn).1 V.j) (mvPolynomialInProof_100 (aevalIdentity_7 (coeffGt I.fr.1.1) π))).2.1
     rw [← x1.1, RingHom.coe_comp, ← Matrix.map_map, mul_assoc, ← Matrix.map_mul] at x2Impl
-    have e : (Γ * Y).map θ = (p : PadicFrobenius.SubmoduleSystemMatrixCondition e.s.m e.W) ^ (2 * (2 * N + 0)) • k := by
+    have e : (Γ * Y).map θ = (p : PadicFrobenius.FinMvPowerSeries e.s.m e.W) ^ (2 * (2 * N + 0)) • k := by
       rw [Matrix.map_mul, x2Impl, mul_assoc, ← Matrix.map_mul, hY, Matrix.map_smul' _ _ _ (map_mul θ),
         Matrix.map_one _ (map_zero θ) (map_one θ), mul_smul_comm, mul_one, map_pow, map_natCast]
     choose g hg using fun i j => powDvdA st pd.1 _ ((Γ * Y) i j) ⟨_, congrFun₂ e i j⟩

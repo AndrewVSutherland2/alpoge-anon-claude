@@ -170,9 +170,9 @@ theorem sumLeRel (hH : OrderReductionHypotheses T s m) (hl : ∀ r ∈ T.rules, 
     nlinarith [mul_nonneg h0 (sub_nonneg.2 h2)]
   have hAStrictBound : 1 ≤ m := by exact_mod_cast hm1
   have injRingHom := hH.k
-  have hForAllDataIdentity_4 : (up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T (some r.z) a) :=
+  have hForAllDataIdentity_4 : (up T s true (srcStrictBound maxIdentity r)).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T (some r.z) a) :=
     hokAtom T s m hH r.z r.T _ (ruleInProof hH hl hr)
-  have hForAllDataIdentity : (up T s false (r.K T.o)).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T none a) :=
+  have hForAllDataIdentity : (up T s false (r.K T.o)).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T none a) :=
     atomDistCondition T s m hH (r.K T.o) (hH.wf.rule r hr).2.1
   have hPowEqBy_10 : subalgebraMvPolynomial_2 (up T s true (srcStrictBound maxIdentity r)) ≤ 7 * m ^ 2 := by
     simpa [srcStrictBound, subalgebraMvPolynomial_2] using cardDep T s m hH true (srcStrictBound maxIdentity r)

@@ -112,25 +112,25 @@ private theorem coeffLeMul_9 {s m : ℕ} (D : ℕ) (c : Fin m → S[X])
 
 theorem matrixLeAdd_5 {s m : ℕ} (D₀ E : ℕ) (c : Fin m → S[X])
     (e : Fin m → Fin s → ℤ) (hc : ∀ i, (c i).natDegree ≤ E)
-    (a b : Fin s → Fin (2 * arithmeticRoth_8 s D₀)) (l : ℕ) :
-    ((matrixInProof_309 D₀ c e a b).coeff l).natDegree ≤ (arithmeticRoth_14 s D₀ + 1) * E := by
+    (a b : Fin s → Fin (2 * penaltyExponent s D₀)) (l : ℕ) :
+    ((matrixInProof_309 D₀ c e a b).coeff l).natDegree ≤ (matrixEntryDegBound s D₀ + 1) * E := by
   rw [matrixInProof_309, finset_sum_coeff]
   refine natDegree_sum_le_of_forall_le _ _ fun i _ => ?_
   rw [coeff_C_mul]
-  calc _ ≤ (c i).natDegree + ((singleToNat (arithmeticRoth_8 s D₀) c e (arithmeticRoth_14 s D₀)
-        (finsuppEquivFunOnFinite (arithmeticRoth_8 s D₀) a + e i) b).coeff l).natDegree := natDegree_mul_le
-    _ ≤ E + arithmeticRoth_14 s D₀ * E :=
+  calc _ ≤ (c i).natDegree + ((singleToNat (penaltyExponent s D₀) c e (matrixEntryDegBound s D₀)
+        (finsuppEquivFunOnFinite (penaltyExponent s D₀) a + e i) b).coeff l).natDegree := natDegree_mul_le
+    _ ≤ E + matrixEntryDegBound s D₀ * E :=
         Nat.add_le_add (hc i) (coeffLeMul_9 _ c e hc _ _ _ l)
-    _ = (arithmeticRoth_14 s D₀ + 1) * E := by ring
+    _ = (matrixEntryDegBound s D₀ + 1) * E := by ring
 
 theorem natDegreeLePow_2 {s m : ℕ} (D₀ E : ℕ) (c : Fin m → S[X])
     (e : Fin m → Fin s → ℤ) (hc : ∀ i, (c i).natDegree ≤ E) :
     (matrixLeadingCoeff D₀ c e).natDegree ≤
-      (2 * arithmeticRoth_8 s D₀) ^ s * ((arithmeticRoth_14 s D₀ + 1) * E) := by
+      (2 * penaltyExponent s D₀) ^ s * ((matrixEntryDegBound s D₀ + 1) * E) := by
   have hdetImpl : polynomialInProof_14 (matrixInProof_309 D₀ c e) = (Matrix.of fun a b =>
       (if a = b then (C X : S[X][X][X]) else 0) - (matrixInProof_309 D₀ c e a b).map C).det := rfl
   rw [matrixLeadingCoeff, trailingCoeff, leadingCoeff, hdetImpl]
-  refine (detLeCard_26 _ (D := (arithmeticRoth_14 s D₀ + 1) * E)
+  refine (detLeCard_26 _ (D := (matrixEntryDegBound s D₀ + 1) * E)
     (fun a b i j => ?_) _ _).trans (le_of_eq ?_)
   · rw [Matrix.of_apply]
     exact coeffLeD_2 (matrixInProof_309 D₀ c e)

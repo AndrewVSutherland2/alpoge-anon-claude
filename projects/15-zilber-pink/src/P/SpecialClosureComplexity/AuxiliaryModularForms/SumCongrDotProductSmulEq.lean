@@ -92,7 +92,7 @@ theorem idealEqLog (m0 : modelInProof_2) {y} (h : ∀ g ∈ subfieldOneMem l C k
   obtain ⟨g, k, rfl⟩ := gIdentity_16 (adjugateMatrix_3 ⟨u, q, t⟩)
   have gp : g ∈ stabilizerModPow m D.L 𝔥 := ⟨k, matrixInProof_472 (h _ ⟨u, q, t⟩)⟩
   have s := (normLeHouse (by positivity)).2 (normBoundInProof_40 r t p d' expSym_3)
-  have o : (memPts_2 l β * g)⁻¹ * (g * memPts_2 l γ) ∈ stabilizerModPow m D.L 𝔥 := mulMemSubmoduleSystem (mul_mem (memPtsMemIntermediateField b) k) (mul_mem k (memPtsMemIntermediateField w.1)) (by
+  have o : (memPts_2 l β * g)⁻¹ * (g * memPts_2 l γ) ∈ stabilizerModPow m D.L 𝔥 := inv_mul_mem_stabilizerModPow (mul_mem (memPtsMemIntermediateField b) k) (mul_mem k (memPtsMemIntermediateField w.1)) (by
     rw [Units.val_mul, Units.val_mul, memPtsIdentity, memPtsIdentity]
     refine triImpl (triImpl ?_ ((normLeHouse (by positivity)).2 (expSymIffNorm.1 (expSym_4 d' e)))) ?_
     · rw [mulIdentity_413, ← sub_mul]; exact (finrankEqProd (nz γ.1) _).trans s
@@ -121,7 +121,7 @@ theorem mulIdentity_765 (ul : PrimeCoprimeCondition) (x : submoduleZModEqCol ι)
     (memPtsIdentity _).trans (x.expIdentity_6 (Int.castRingHom ℚ_[l]) γ.1)⟩
   rw [show ι.map _ *ᵥ _ = aevalIff_2 ι D₀.y₀ from rfl, ← aevalIffIdentity, r, aevalIffIdentity, aevalIffEqArithmeticAction_4]
   exact a.2 _ (arithmeticActionMembership w y0Impl)
-theorem submoduleSystemMembership_8 {c : ε ∈ prodGt D.L ℚ_[l]} {i : ε * ε = ε} (z : 0 < m) {u : subgroupInProof_24 l D.L} (d : ‖ε * (u.1.1 - 1)‖ ≤ ‖(l : ℚ_[l])‖ ^ m) :
+theorem mem_stabilizerModPow_of_norm_le {c : ε ∈ prodGt D.L ℚ_[l]} {i : ε * ε = ε} (z : 0 < m) {u : subgroupInProof_24 l D.L} (d : ‖ε * (u.1.1 - 1)‖ ≤ ‖(l : ℚ_[l])‖ ^ m) :
     IsAlgebraicSubringCondition_2 c i u ∈ stabilizerModPow m D.L 𝔥 := by
   rw [show ε * (u.1.1 - 1) = (IsAlgebraicSubringCondition_2 c i u).1 - 1 from show _ = epImpl ε _ - 1 by rw [epImpl]; noncomm_ring] at d
   obtain ⟨g', j, a, b⟩ := unfoldInl (d.trans_lt (pow_lt_one₀ tendstoGtAtTop.le residueIffSub z.ne'))
@@ -168,7 +168,7 @@ theorem sumCongrDotProductSmulEq (c : ε ∈ prodGt D.L ℚ_[l]) (i : ε * ε = 
     rw [← conj_inv, ← q, ← map_inv] at this
     rwa [← coe_units_inv]
   · rw [map_mul, map_mul]
-    refine mul_mem (mul_mem (submoduleSystemMembership_8 z ?_) (submoduleSystemMembership_8 z ((nlImpl e1 _).trans (n.trans (pow_le_pow_of_le_one tendstoGtAtTop.le residueIffSub.le (by omega))))))
+    refine mul_mem (mul_mem (mem_stabilizerModPow_of_norm_le z ?_) (mem_stabilizerModPow_of_norm_le z ((nlImpl e1 _).trans (n.trans (pow_le_pow_of_le_one tendstoGtAtTop.le residueIffSub.le (by omega))))))
       ⟨intermediateFieldMembership_7 e1 (normLeOneInProof_6 e1 subringInProof_22.1.2.1) (normLeOneInProof_6 e1 subringInProof_22.1.2.2), (matrixIff_32 h).2 subringInProof_22.2⟩
     rw [mul_sub, ← coefficientNormIffAddSubgroup.1 (subgroupMembership_3 rNeEval).2 ε c, show (AdicIndexBounds.existsCastSubmatrix l b).1 * ε = _ from k3, mul_one, ← sub_one_mul]
     exact (finrankEqProd e1 _).trans k1Impl.le

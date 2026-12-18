@@ -48,7 +48,7 @@ theorem finitePlaceIffMaximalIdeal (w : FinitePlace L) (v : FinitePlace K) :
     ext1
     exact h
 
-theorem bijOnEqIsDedekindDomain (v : FinitePlace K) :
+theorem bijOn_maximalIdeal_primesOver (v : FinitePlace K) :
     Set.BijOn (fun w : FinitePlace L => w.maximalIdeal.asIdeal) {w | finitePlace_3 K w = v}
       (IsDedekindDomain.primesOverFinset v.maximalIdeal.asIdeal (𝓞 L) : Set (Ideal (𝓞 L))) := by
   have hp0 : v.maximalIdeal.asIdeal ≠ ⊥ := v.maximalIdeal.ne_bot
@@ -67,8 +67,8 @@ theorem bijOnEqIsDedekindDomain (v : FinitePlace K) :
     · simp only [FinitePlace.maximalIdeal_mk]
 
 theorem finitePlaceIdentity_3 (v : FinitePlace K) : {w : FinitePlace L | finitePlace_3 K w = v}.Finite :=
-  Set.Finite.of_finite_image ((Finset.finite_toSet _).subset (bijOnEqIsDedekindDomain v).mapsTo.image_subset)
-    (bijOnEqIsDedekindDomain v).injOn
+  Set.Finite.of_finite_image ((Finset.finite_toSet _).subset (bijOn_maximalIdeal_primesOver v).mapsTo.image_subset)
+    (bijOn_maximalIdeal_primesOver v).injOn
 
 theorem sumMembership_43 (v : FinitePlace K) :
     ∑ w ∈ (finitePlaceIdentity_3 (L := L) v).toFinset, arithmeticSubmoduleMatrix_6 K w = finrank K L := by
@@ -81,7 +81,7 @@ theorem sumMembership_43 (v : FinitePlace K) :
       Ideal.sum_ramification_inertia_eq_finrank, IsFractionRing.finrank_eq (𝓞 K) K (𝓞 L) L]
   rw [← finsum_mem_eq_finite_toFinset_sum,
     finsum_mem_eq_of_bijOn (f := arithmeticSubmoduleMatrix_6 K) (g := fun P : Ideal (𝓞 L) => P.ramificationIdx (𝓞 K) * P.inertiaDeg (𝓞 K)) _
-      (bijOnEqIsDedekindDomain v) (fun _ _ => rfl), finsum_mem_coe_finset, hsum]
+      (bijOn_maximalIdeal_primesOver v) (fun _ _ => rfl), finsum_mem_coe_finset, hsum]
 
 omit [NumberField K] [NumberField L] in
 theorem comapIffLiesOver (w : InfinitePlace L) (v : InfinitePlace K) :

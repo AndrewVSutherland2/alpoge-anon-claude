@@ -7,7 +7,7 @@ namespace Arithmetic.AbelianHeights.ThetaNullHeight
 
 open MvPolynomial
 
-namespace MatrixSiegelCondition_96
+namespace ThetaProductDerivativeExpansion
 
 variable {g M : ℕ}
 
@@ -80,10 +80,10 @@ theorem summableEvalCexp {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     rw [evalCexpIdentity_3]
     exact hP.add hQ
 
-end MatrixSiegelCondition_96
+end ThetaProductDerivativeExpansion
 
-open MatrixSiegelCondition_96 in
-theorem tsumAddSmulEqCMul : MatrixSiegelCondition_96 := by
+open ThetaProductDerivativeExpansion in
+theorem tsumAddSmulEqCMul : ThetaProductDerivativeExpansion := by
   intro g M τ c hτ
   refine ⟨⟨fun P Q => ?_, fun a P => ?_⟩, fun ι _ s l => ?_⟩
   · rw [evalCexpIdentity_2, evalCexpIdentity_2, evalCexpIdentity_2, evalCexpIdentity_3]

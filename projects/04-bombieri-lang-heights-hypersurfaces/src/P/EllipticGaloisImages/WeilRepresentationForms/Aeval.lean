@@ -311,7 +311,7 @@ theorem powerSeriesEqZero_5 {g : ℍ → ℂ} {A : ℕ} {ψ : PowerSeries ℂ}
           (ZMod.stdAddChar a * g τ) = c * (Function.Periodic.qParam p τ ^ A * g τ) by
         rw [hc, mul_pow]
         ring, ← mul_assoc, inv_mul_cancel₀ hc0, one_mul]
-  have huniq := congrArg (PowerSeries.coeff n) (hq.isomorphicImpl hp h2)
+  have huniq := congrArg (PowerSeries.coeff n) (hq.unique hp h2)
   rw [PowerSeries.coeff_mk, eq_mul_inv_iff_mul_eq₀ hc0] at huniq
   by_contra h0
   apply hn
@@ -328,8 +328,8 @@ theorem powerSeriesIdentity_53 {g : ℍ → ℂ} {A A' : ℕ} {χ ψ : PowerSeri
   have h1 := hψ.powerSeries_6 A
   have h2 := hContinuousOnGt_3.powerSeries_6 A
   rw [Nat.add_comm A' A] at h1 h2
-  have e1 := (hχ.powerSeries_6 A').isomorphicImpl hp h1
-  have e2 := (hχ.powerSeries_6 A').isomorphicImpl hp h2
+  have e1 := (hχ.powerSeries_6 A').unique hp h1
+  have e2 := (hχ.powerSeries_6 A').unique hp h2
   refine mul_left_cancel₀ (pow_ne_zero A' PowerSeries.X_ne_zero) ?_
   calc PowerSeries.X ^ A' * PowerSeries.map (σ : ℂ →+* ℂ) χ
       = PowerSeries.map (σ : ℂ →+* ℂ) (PowerSeries.X ^ A' * χ) := by simp

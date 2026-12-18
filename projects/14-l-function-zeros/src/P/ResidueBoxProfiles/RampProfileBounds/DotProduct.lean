@@ -16,7 +16,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable (h η β : ℝ) (r : ℕ) (k₀ : ℤ)
 
-def rangeIdentity_4 : ℝ≥0 := Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)
+def rangeIdentity_4 : ℝ≥0 := Real.toNNReal (centerScale h * interpDenominator β r)
 
 def matrixInProof_329 (i l : ℕ) : MatrixInProof := fun j k =>
   (((stepCount β r - l : ℕ) : ℝ≥0) * matrixInProof_86 h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k + countablePolynomial h η β r k₀ (RampProfiles.logbPrimeSmul r η k₀ i) j k) /
@@ -39,13 +39,13 @@ def boxInProof_5 (Φ : Type) (Q : ℕ) :
   left_inv _ := rfl
   right_inv _ := rfl
 
-def artinLSeriesCutOutInWeight_6 (sc : UltrafilterTendstoAtTopRepData) : ℕ := ⌈artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2⌉₊ + 2
+def radiusParam (sc : UltrafilterTendstoAtTopRepData) : ℕ := ⌈centerScale h * interpDenominator β r * sc.G ^ 2⌉₊ + 2
 
 def detEqFromCols {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {Φ : Type} [Fintype Φ] [DecidableEq Φ] {FixMemMvPolynomialSymplecticGroup : ℕ} [NeZero FixMemMvPolynomialSymplecticGroup] (Q : ℕ) [NeZero Q]
     (J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup (dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ))) (α : Φ × Fin (r + 1)) :
     FamImpl w (BoxShearEstimates.Box fun _ : Unit × Fin (stepCount β r + 1) => Q) :=
-  FamilyOperations.aevalEqAlgebraMap injectiveInProof_13 (0, 1) (rangeIdentity_4 h β r) (artinLSeriesCutOutInWeight_6 h β r sc) fun v =>
-    FamImpl.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)
+  FamilyOperations.aevalEqAlgebraMap injectiveInProof_13 (0, 1) (rangeIdentity_4 h β r) (radiusParam h β r sc) fun v =>
+    FamImpl.smul ((interpDenominator β r : ℝ≥0)⁻¹)
       (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : Unit × Fin (stepCount β r + 1) => Q) (some (onePointZMod_3 v)) (2 * r : ℝ≥0)
         (ShiftedCoefficientFamilies.famZMod (Q := fun _ : Unit × Fin (stepCount β r + 1) => FixMemMvPolynomialSymplecticGroup) (2 * r : ℝ≥0) fun b => J (α, b.2)))
 
@@ -54,7 +54,7 @@ def coreInProof_34 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (n i : ℕ) (P : 
     (E : MixedSampleSpace → Unit × Fin (stepCount β r + 1) → ZMod ((P : ℕ) ^ n)) : (w.core P).W'.M.F :=
   (((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ •
     fibZMod (P : ℕ) (Finset.univ.image fun v : Fin 3 => SpecAlgebraicClosureCarrier.idealInclusion (P : ℕ) (some (onePointZMod_3 v)))
-      (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n onePointZMod_3 (fun v => some (onePointZMod_3 v)) (rangeIdentity_4 h β r) (fun _ => (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)
+      (ShiftedCoefficientFamilies.onePointZMod_20 (w := w) P n onePointZMod_3 (fun v => some (onePointZMod_3 v)) (rangeIdentity_4 h β r) (fun _ => (interpDenominator β r : ℝ≥0)⁻¹)
         (fun _ => (2 * r : ℝ≥0)) (fun _ b => dotProductInProof h η β r k₀ i (b.2 : ℕ)) E)
       (ShiftedCoefficientFamilies.onePointZMod_21 (P : ℕ) (0, 1))
 

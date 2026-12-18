@@ -1,5 +1,5 @@
 module
-public import P.ResidueBoxFamilies.CoefficientNets.ArtinLSeries
+public import P.ResidueBoxFamilies.CoefficientNets.CoeffIndexAndShifts
 public import P.ResidueBoxFamilies.UniformVariables.ActGt
 public import P.ResidueBoxFamilies.RationalPointProperty.ZsAct
 public import P.ResidueBoxFamilies.FamilyClosenessBounds.Pi
@@ -25,10 +25,10 @@ theorem existsSubmoduleNeZero : ∃ C : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemD
     {δ δ' o e S τ : ℝ}, ResidueFamilyEstimates.TendstoNhdsCondition sc → k < m → 0 < ϖ → 100 / (ϖ : ℝ) ≤ o → S ≤ sc.T ^ (1 / 1000 : ℝ) →
     Function.Injective (matrixInProof_47 𝓔 N) → Function.Injective (matrixInProof_47 matrixInProof_962 submoduleInProof_18) → matrixInProof_962.Nonempty →
     (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (famInProof (w := w) m v (matrixInProof_47 𝓔 N))) (R / ϖ) o) →
-    (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (FamilyOperations.distDistBound (artinLSeries_26 m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))) (R / ϖ) o) →
+    (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (FamilyOperations.distDistBound (degreeGapWeight m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))) (R / ϖ) o) →
     (∀ v, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct v) (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) (R / ϖ) o) → 0 ≤ δ' → 0 ≤ δ → 0 ≤ e →
     (∀ v, Le (matrixSubmodule_5 𝓔 N matrixInProof_962 submoduleInProof_18) (famInProof (w := w) m v (matrixInProof_47 𝓔 N))
-      (FamilyOperations.distDistBound (artinLSeries_26 m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) δ') →
+      (FamilyOperations.distDistBound (degreeGapWeight m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) δ') →
     FamilyOperations.distLeAdd (mulNotMemNonunits (w := w) 𝓔 N ϖ R) S (100 * m) e → 0 ≤ τ → τ ≤ 1 → ((κ * (k + 1) * N₁ : ℕ) : ℝ) ≤ τ * submoduleInProof_18 →
     FamilyOperations.CoeffCondition_3 (FamImpl.filterLocal (w := w) (Γ := CoeffEvalCondition matrixInProof_962 submoduleInProof_18) 1) (R₀ / ϖ) o →
     FamilyOperations.CondSuccCondition (MvPolynomialIsHomogeneousCondition (w := w) matrixInProof_962 submoduleInProof_18 ϖ R) (FamilyOperations.distDistBound (5 * k : ℝ≥0) id (mulNotMemNonunits matrixInProof_962 submoduleInProof_18 ϖ R)) o →
@@ -45,27 +45,27 @@ theorem existsSubmoduleNeZero : ∃ C : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemD
   have ho : 0 < o := lt_of_lt_of_le (by positivity) hAevalMembershipEqMulNonneg
   have hptImpl : FamilyOperations.GcdCondition (![0, 1, 2] : Fin 3 → ℤ) (1, 0) := ⟨by norm_num, fun v => by simp⟩
   have hL : ∀ i : Fin 3, Le (matrixSubmodule_5 𝓔 N matrixInProof_962 submoduleInProof_18)
-      (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N)))
-      (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (FamilyOperations.distDistBound (artinLSeries_26 m k (artinLSeriesFilter_2 i)) id
-        (famInProof (w := w) k (artinLSeriesFilter_2 i) (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))) (4 * δ') := by
+      (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N)))
+      (FamImpl.smul (padicIntDistinct (threePoints i)) (FamilyOperations.distDistBound (degreeGapWeight m k (threePoints i)) id
+        (famInProof (w := w) k (threePoints i) (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))) (4 * δ') := by
     intro i
     refine FamilyOperations.actInProof (FamilyOperations.actSmul (hle _) _) ?_
-    have hc : ((padicIntDistinct (artinLSeriesFilter_2 i) : ℝ≥0) : ℝ) ≤ 4 := by
-      fin_cases i <;> simp [padicIntDistinct, artinLSeriesFilter_2] <;> norm_num
+    have hc : ((padicIntDistinct (threePoints i) : ℝ≥0) : ℝ) ≤ 4 := by
+      fin_cases i <;> simp [padicIntDistinct, threePoints] <;> norm_num
     exact mul_le_mul_of_nonneg_right hc hLe_2
   have h1 : Le (matrixSubmodule_5 𝓔 N matrixInProof_962 submoduleInProof_18) (MvPolynomialIsHomogeneousCondition (w := w) 𝓔 N ϖ R)
-      (famInProof_3 ϖ R fun v => FamilyOperations.distDistBound (artinLSeries_26 m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))
+      (famInProof_3 ϖ R fun v => FamilyOperations.distDistBound (degreeGapWeight m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))
       ((3 : ℝ≥0) * (4 * δ' + 20 * o + 100 / ϖ)) :=
     FamilyOperations.actSmul (FamilyOperations.actInProof_7 injectiveInProof_2 hptImpl (by norm_num) hϖ hL (fun i => submoduleInProof_709 _) (fun i => submoduleInProof_702 _)) 3
   set ρ : Fin 3 → ℕ := ![0, 3 * (m - k), 3 * (m - k)] with hρ
   set z : Fin 3 → FamImpl w (CoeffEvalCondition matrixInProof_962 submoduleInProof_18) := fun i =>
-    FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) k (artinLSeriesFilter_2 i) (matrixInProof_47 matrixInProof_962 submoduleInProof_18)) with hz
-  have hMap_293 : ∀ i, FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (FamilyOperations.distDistBound (artinLSeries_26 m k (artinLSeriesFilter_2 i)) id
-      (famInProof (w := w) k (artinLSeriesFilter_2 i) (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) = FamilyOperations.distDistBound (ρ i : ℝ≥0) id (z i) := by
+    FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) k (threePoints i) (matrixInProof_47 matrixInProof_962 submoduleInProof_18)) with hz
+  have hMap_293 : ∀ i, FamImpl.smul (padicIntDistinct (threePoints i)) (FamilyOperations.distDistBound (degreeGapWeight m k (threePoints i)) id
+      (famInProof (w := w) k (threePoints i) (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) = FamilyOperations.distDistBound (ρ i : ℝ≥0) id (z i) := by
     intro i
     rw [YTsubAddCancelOfLeTheory.famIdentity_8]
     congr 1
-    fin_cases i <;> simp [hρ, padicIntDistinct, artinLSeries_26, artinLSeriesFilter_2]
+    fin_cases i <;> simp [hρ, padicIntDistinct, degreeGapWeight, threePoints]
   have hN1 := ArtinLSeries.ShiftedCoefficientFamilies.subInProof_123 injectiveInProof_2 hptImpl (by norm_num) hϖ ρ z (fun i => hchainInProof_5 _)
     (fun i => by rw [← hMap_293 i]; exact submoduleInProof_702 _) hF
   have hsum : (∑ v, ρ v) = 6 * (m - k) := by
@@ -77,10 +77,10 @@ theorem existsSubmoduleNeZero : ∃ C : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemD
     have : s = ((∑ v, ρ v : ℕ) : ℝ) := by rw [hs]; push_cast; rfl
     rw [this, hsum]
     exact_mod_cast Nat.mul_le_mul_left 6 (Nat.sub_le m k)
-  have hInjBound : (famInProof_3 ϖ R fun v => FamilyOperations.distDistBound (artinLSeries_26 m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) =
+  have hInjBound : (famInProof_3 ϖ R fun v => FamilyOperations.distDistBound (degreeGapWeight m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18))) =
       FamImpl.smul 3 (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i => FamilyOperations.distDistBound (ρ i : ℝ≥0) id (z i)) := by
-    show FamImpl.smul 3 (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i => FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i))
-      (FamilyOperations.distDistBound (artinLSeries_26 m k (artinLSeriesFilter_2 i)) id (famInProof (w := w) k (artinLSeriesFilter_2 i) (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))) = _
+    show FamImpl.smul 3 (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R fun i => FamImpl.smul (padicIntDistinct (threePoints i))
+      (FamilyOperations.distDistBound (degreeGapWeight m k (threePoints i)) id (famInProof (w := w) k (threePoints i) (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))) = _
     simp only [hMap_293]
   have hLinearMapEqInfEqRight : MvPolynomialIsHomogeneousCondition (w := w) matrixInProof_962 submoduleInProof_18 ϖ R = FamImpl.smul 3 (FamilyOperations.aevalEqAlgebraMap injectiveInProof_2 (1, 0) ϖ R z) := rfl
   have hcoefImpl : (3 : ℝ≥0) * (((∑ v, ρ v : ℕ) : ℝ≥0) / ((3 : ℕ) : ℝ≥0)) = ((6 * (m - k) : ℕ) : ℝ≥0) := by
@@ -88,7 +88,7 @@ theorem existsSubmoduleNeZero : ∃ C : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemD
     apply NNReal.eq
     push_cast
     ring
-  have h2 : FamilyOperations.CondSuccCondition (famInProof_3 ϖ R fun v => FamilyOperations.distDistBound (artinLSeries_26 m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))
+  have h2 : FamilyOperations.CondSuccCondition (famInProof_3 ϖ R fun v => FamilyOperations.distDistBound (degreeGapWeight m k v) id (famInProof (w := w) k v (matrixInProof_47 matrixInProof_962 submoduleInProof_18)))
       (FamilyOperations.distDistBound ((6 * (m - k) : ℕ) : ℝ≥0) id (MvPolynomialIsHomogeneousCondition (w := w) matrixInProof_962 submoduleInProof_18 ϖ R))
       ((3 : ℝ≥0) * (10 * (1 + s) * o + 100 * (1 + s) / ϖ)) := by
     have := FamilyOperations.CondSuccCondition.smul 3 hN1

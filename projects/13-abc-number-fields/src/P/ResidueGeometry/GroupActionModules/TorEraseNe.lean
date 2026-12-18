@@ -95,11 +95,11 @@ theorem aevalIffIdentity_9 (h : SubIffFamCondition a b c d) (hi : i ≤ m) (t : 
       aevalIff_5 X a c (primrecGtUnpair_2 i a b s) D t ⊞₂ X.ζ (natDegreeNeEval_2 (p ^ (m + 1 - i)) c d) ⊞₂ X.ζ (natDegreeNeEval_2 1 c d) := by
   have fix : ∀ q, subgroupSub ((X.powBoundInProof_16 (starIdentity a c)).tor p D t)⁻¹ • X.ζ (natDegreeNeEval_2 q c d) = X.ζ (natDegreeNeEval_2 q c d) := fun q =>
     torEqY_2 (X.powBoundInProof_24 (.inl aevalIdentitySup_2) (finsuppSingleSupLe _)) D t
-  have finSuccEquivGtScalarColumnImage : Disjoint (primrecGtUnpair_2 i a b s) (natDegreeNeEval_2 ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d) :=
+  have argumentInProof_177 : Disjoint (primrecGtUnpair_2 i a b s) (natDegreeNeEval_2 ((p : ZMod (p ^ (m + 1))) ^ (m + 1 - i)) c d) :=
     (isComplSubring h.cd).disjoint.symm.mono
       (le_inf (supLeLe_2 h.ac.symm h.toAffinePoint.symm) (supLeLe_2 h.ad.symm h.valuationLePow.symm)) oneSmulSupLeSupLe
   rw [← fix 1, ← fix (p ^ (m + 1 - i)), aevalIff_5, aevalIff_5, ← subgroupInProof_17.boxIdentity, ← subgroupInProof_17.boxIdentity, ← subgroupInProof_17.boxIdentity,
-    ← X.aevalIdentityIdentity_11 (.inl (aevalIdentitySup _ _ _ _)) (.inl aevalIdentitySup_2) finSuccEquivGtScalarColumnImage,
+    ← X.aevalIdentityIdentity_11 (.inl (aevalIdentitySup _ _ _ _)) (.inl aevalIdentitySup_2) argumentInProof_177,
     X.bGt.mod _ _ (.inl (iffNIdentityInvMulCancel.2 (aevalIdentitySup _ _ _ _))) (.inl aevalIdentitySup_2),
     X.bGt.mod (_ ⊔ _) _ (.inl ((aevalIdentitySup _ _ _ _).sup aevalIdentitySup_2)) (.inl aevalIdentitySup_2), subgroupZModIdentity_4 h, subgroupZModEqZMod h hi, disjointMonoLeftEq h,
     sup_assoc, sup_eq_right.2 oneSmulSupLeSupLe]

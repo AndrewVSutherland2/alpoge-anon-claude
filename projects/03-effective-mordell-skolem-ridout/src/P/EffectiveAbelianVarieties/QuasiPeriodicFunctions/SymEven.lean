@@ -39,7 +39,7 @@ theorem arrIdentityIdentity_3 [NeZero m] (h : subringMvPolynomial Ω) (hm : Even
     congr 3
     push_cast
     ring
-  obtain ⟨c, hc⟩ := h.isomorphicImpl (h₁.algebraicIndependentEqZero h (-β)) fun l => by
+  obtain ⟨c, hc⟩ := h.exists_eq_smul_theta (h₁.algebraicIndependentEqZero h (-β)) fun l => by
     have e := congrArg (algebraicIndependentEqZero 1 (-β)) (h₂ l)
     rw [symIdentity_6, symEq_3, symEq_3, mulEqPow, smul_comm, ← inv_smul_eq_iff₀ (valueNeZero _)] at e
     rw [← e, symIdentity_6, add_comm, smul_smul, symIdentity_4 (weierstrassPIdentity l), symIdentity_10]

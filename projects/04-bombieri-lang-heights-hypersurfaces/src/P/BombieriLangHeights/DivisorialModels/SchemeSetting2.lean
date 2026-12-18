@@ -44,24 +44,24 @@ theorem localResolutionDataNeZero : ExplicitInequalitiesImpl := explicitInequali
 theorem ackGt_36 : RegularConditionCondition fun g => ack 17 (g + 5) := by
   intro g P T m k N f p q hf hd hp hq F _ _ y hy
   refine (localResolutionDataNeZero.1.2.1 g P T m k N f p q hf hd hp hq F y hy).imp
-    (ExplicitHeights.LiftLangCondition.exceptionalInProof (ackBound_18 g)) fun h => h.trans (add_le_add le_rfl ?_)
+    (ExplicitHeights.LiftFormValueInequality.exceptionalInProof (ackBound_18 g)) fun h => h.trans (add_le_add le_rfl ?_)
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (ackBound_18 _))
-    (add_nonneg zero_le_one (ExplicitHeights.LiftLangCondition.logNonneg F))
+    (add_nonneg zero_le_one (ExplicitHeights.LiftFormValueInequality.logNonneg F))
 
 theorem langVojtaWith_ack : LangVojtaWith fun g => ack 17 (g + 5) := by
   intro g P T m f hf hd hi F _ _ y hy
   refine (localResolutionDataNeZero.1.2.2.1 g P T m f hf hd hi F y hy).imp
-    (ExplicitHeights.LiftLangCondition.exceptionalInProof (ackBound_18 g)) fun h => h.trans (add_le_add ?_ ?_)
+    (ExplicitHeights.LiftFormValueInequality.exceptionalInProof (ackBound_18 g)) fun h => h.trans (add_le_add ?_ ?_)
   · exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (ackBound_18 _)) (ExplicitHeights.PairLiftTheory.valueNonneg_40 P y)
   · exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (ackBound_18 _))
-      (add_nonneg zero_le_one (ExplicitHeights.LiftLangCondition.logNonneg F))
+      (add_nonneg zero_le_one (ExplicitHeights.LiftFormValueInequality.logNonneg F))
 
 theorem bombieriLangWith_ack : SchemeSetting.BombieriLangWith fun g => ack 17 (g + 5) := by
   intro g k _ _ θ V b hb n m T f w t hθ hg ht hw hf hbig F _ _ _ x hx hxb
   refine (localResolutionDataNeZero.1.2.2.2 g k θ V b hb n m T f hθ hg ht hw hf hbig F x hx hxb).imp
-    (ExplicitHeights.LiftLangCondition.exceptionalInProof (ackBound_18 g)) fun h => h.trans ?_
+    (ExplicitHeights.LiftFormValueInequality.exceptionalInProof (ackBound_18 g)) fun h => h.trans ?_
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.2 (ackBound_18 _))
-    (add_nonneg zero_le_one (ExplicitHeights.LiftLangCondition.logNonneg F))
+    (add_nonneg zero_le_one (ExplicitHeights.LiftFormValueInequality.logNonneg F))
 
 theorem bombieriLang : SchemeSetting.BombieriLang := SchemeSetting.relevantExistsPrimitiveElement _ bombieriLangWith_ack
 

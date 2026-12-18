@@ -68,7 +68,7 @@ theorem valuationBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
     valuationBound_48 _ rfl ((logHeightBound_2 (by rintro _ ⟨i, rfl⟩; exact ⟨.inr i, rfl⟩)).trans eβ.ge)
   refine boundedByJacobianPowIff_3 (β := algebraMap Ω R β ^ N) ?_ (pow_pos (valuePos_14 _ _) _) ((pow_le_pow_left' hb N).trans_eq (map_pow _ _ _).symm)
   rcases valuationIff k R f'.fg _ _ D' f' O comapInProof with h | ⟨v, i, hvImpl, -⟩
-  · exact relativeInequalityAt_11 h (by positivity) _
+  · exact boundedByJacobianPow_of_forall_one h (by positivity) _
   rcases uniformBounds_20 k Ω R f'.fg τ κ t v O i permInProof_13.tb hvImpl with o | ⟨u, w, i₀, hd, hd₀, hUniformBoundsResolveLeft, mapDomainEqDegree⟩
   · have hComapIdentity_4 : KillKillData Ω O := ⟨comapInProof.1, o⟩
     refine ((pderivGt rel submoduleZMod_10 f').2 O hComapIdentity_4 _ _ _).2 ?_
@@ -120,7 +120,7 @@ theorem ackMembership (model : UniformBounds.GeneralTypeCardCondition) (init : U
   obtain ⟨j, rfl⟩ := minpolyIdentity.mem hf
   rw [← ha]
   refine sum_mem (S := submoduleInProof_104 D' e _ k comapInProof.2) fun i _ => ?_
-  have h := relativeInequalityAt_16 ε (hc R _ P (fun _ => i) _ subringInProof_8 O comapInProof)
+  have h := boundedByJacobianPow_of_comp_equiv ε (hc R _ P (fun _ => i) _ subringInProof_8 O comapInProof)
   simp only [mul_one, add_zero, Finset.univ_unique, Finset.prod_singleton, AlgHom.id_apply] at h
   rw [Algebra.smul_def]
   refine h.smul ((mul_le_mul' ?_ (pow_le_pow_left' (logHeightBound_2 ?_) c)).trans_eq (pow_succ' _ _).symm)

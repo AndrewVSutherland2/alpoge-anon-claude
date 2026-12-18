@@ -159,7 +159,7 @@ private lemma sumEqZero_16 {M : ℕ} (hM : 0 < M) {Φ : (Fin g → ℤ) → ℂ}
   simp_rw [htermImpl, tsum_mul_left] at key
   exact (mul_eq_zero.1 key).resolve_left (pow_ne_zero _ hMc)
 
-theorem ltOfLtOfLeSuccPos : MatrixSiegelCondition_139 := by
+theorem ltOfLtOfLeSuccPos : ExistsThetaJacobianNeZeroOfReduced := by
   intro g c hc
   refine ⟨dimCondition g c, fun M hM τ hτ hred z => ?_⟩
   have hM0Impl : 0 < M := lt_of_lt_of_le (Nat.succ_pos _) hM

@@ -8,7 +8,7 @@ namespace ClassFieldTheory
 
 open NumberField NumberField.InfinitePlace IsDedekindDomain Complex
 
-namespace InfinitePlaceIsDedekindDomainTheory
+namespace DedekindZetaLogDeriv
 
 theorem mvPolynomialLeExp (hFE : NumberFieldDifferentiableCondition_2) (hO : NumberFieldDifferentiableCondition_4) (K : Type) [Field K] [NumberField K] :
     ∃ C : ℝ, ∀ s : ℂ, ‖mvPolynomialInProof_38 hFE K s‖ ≤ C * Real.exp (C * ‖s‖ ^ (3 / 2 : ℝ)) := by
@@ -91,6 +91,6 @@ theorem mvPolynomialLeExp (hFE : NumberFieldDifferentiableCondition_2) (hO : Num
         refine mul_le_mul (by linarith) ?_ (Real.exp_pos _).le (by linarith)
         exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right (by linarith) ht)
 
-end InfinitePlaceIsDedekindDomainTheory
+end DedekindZetaLogDeriv
 
 end ClassFieldTheory

@@ -475,7 +475,7 @@ theorem matrixIdentity_893 (m : T.AlgebraicNumbersMatrixIntermediate) (I : Fin (
   have hMapZeroIdentity_2 : T.matrixInProof_16 (T.k * (T.n + 1) + 1) (m.J I) := by
     apply matrixInProof_912 hg10 hg1
     rw [hMulIdentity_10, show T.k * (T.n + 1) + 1 + j1Impl = 1 * (T.k * (T.n + 1)) + (1 + j1Impl) by ring]
-    exact matrixInProof_769 (matrixInProof_895 (m.z1Impl (I 0)) _) (matrixInProof_769 T.hNeInProof_2.2 hf1)
+    exact matrixInProof_769 (matrixInProof_895 (m.z1Impl (I 0)) _) (matrixInProof_769 T.nu_ne_zero_and_weight_one.2 hf1)
   have hMatrixEqBy_13 : T.matrixInProof_16 (T.k * (T.n + 1) + 1) tendstoGtAtTop := by
     obtain ⟨j2Impl, f2, g2, hf2, hg2, he2Impl⟩ := (T.rangeIff _).1 (RingHom.mem_range_self T.φ (d i u))
     by_cases hPowIdentity_37 : g2 = 0

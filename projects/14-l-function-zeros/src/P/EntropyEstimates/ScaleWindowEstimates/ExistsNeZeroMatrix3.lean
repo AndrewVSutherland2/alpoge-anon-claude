@@ -170,11 +170,11 @@ theorem existsNeZeroMatrix_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C 
   have hQR : ∀ i, qInProof * (g'.β * sc'.T) ^ c ≤ (((2 ^ k i : ℕ)) : ℝ) := by
     intro i; push_cast; exact hValueEqZero_15 i
   have hLe : ∀ i : Fin 3, Le (zMod_19 (𝓔 := 𝓔) (N := N) (Q := fun i => 2 ^ k i) (1 : ℤ))
-      (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) J (artinLSeriesFilter_2 i)))
-      (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N))) (4 * ResidueFamilyEstimates.oneInProof sc' 5) := by
+      (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) J (threePoints i)))
+      (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N))) (4 * ResidueFamilyEstimates.oneInProof sc' 5) := by
     intro i
-    have elimNode : artinLSeriesFilter_2 i = some (-1) ∨ artinLSeriesFilter_2 i = some (-2) ∨ artinLSeriesFilter_2 i = none := by
-      fin_cases i <;> simp [artinLSeriesFilter_2]
+    have elimNode : threePoints i = some (-1) ∨ threePoints i = some (-2) ∨ threePoints i = none := by
+      fin_cases i <;> simp [threePoints]
     have differentiableOnEqExp : (κ : ℝ) * (m + 1) * (1 + Real.log qInProof) ≤ sc'.T ^ (1 / 2000 : ℝ) := by
       have h5 := powBoundInProof_718 (c := c) hΘ (by omega) hLeSelfPowIdentity_2
       have hk0Impl : (0 : ℝ) ≤ κ * (m + 1) := by positivity
@@ -189,19 +189,19 @@ theorem existsNeZeroMatrix_16 (hH : NeZeroMeasurableConditionCondition) : ∃ C 
       exact powLeQ_5 hLeTransIdentity_43 (Nat.cast_nonneg _) (by omega) (hQR _)
     have h := hh w sc' g' (hEImpl.mono (by omega)) 𝓔 qInProof matrixInProof_955 differentiableOnEqExp (fun i => 2 ^ k i)
       (hF.mono (pow_le_pow_right₀ hLeTransIdentity_43 (by omega))) hLogEqMulLeMulOfNonnegLeft 1 hb sc'.n
-      (Set.Ioc g'.β (g'.β * Real.exp (g'.K * g'.η))) J (artinLSeriesFilter_2 i) elimNode
-    exact FamilyOperations.actInProof (FamilyOperations.actSmul h (padicIntDistinct (artinLSeriesFilter_2 i)))
+      (Set.Ioc g'.β (g'.β * Real.exp (g'.K * g'.η))) J (threePoints i) elimNode
+    exact FamilyOperations.actInProof (FamilyOperations.actSmul h (padicIntDistinct (threePoints i)))
       (mul_le_mul_of_nonneg_right (rpowNonnegLe _) (valueNonneg_13 sc' 5))
   have hG1Impl : g'.β * sc'.T ≤ sc'.G := le_trans (le_self_pow₀ hLeTransIdentity_43 (by omega)) hEImpl.factorialBound
   rw [hβ'] at hG1Impl
   obtain ⟨R', hPowEqLeCeil, hHRIdentity⟩ := filterLePow hOneStrictBound_5 hScEqHT hG1Impl
-  have rationalPoint_11 : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof_7 (κ := κ) J (artinLSeriesFilter_2 i)))
+  have rationalPoint_11 : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof_7 (κ := κ) J (threePoints i)))
       (R' / ϖ) (ResidueFamilyEstimates.oneInProof sc' 2) := fun i =>
     hs w sc' g' (hEImpl.mono (by omega)) Θ hΘ (le_trans (pow_le_pow_right₀ hOneStrictBound_2 (by omega)) hLeSelfPowIdentity_2) κ m hm1 hMBound_6 hLe_51
-      ϖ R' hScIdentity_22 hPowEqLeCeil (fun i => 2 ^ k i) _ J (artinLSeriesFilter_2 i)
-  have hyR : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (artinLSeriesFilter_2 i)) (famInProof (w := w) m (artinLSeriesFilter_2 i) (matrixInProof_47 𝓔 N)))
+      ϖ R' hScIdentity_22 hPowEqLeCeil (fun i => 2 ^ k i) _ J (threePoints i)
+  have hyR : ∀ i : Fin 3, FamilyOperations.CoeffCondition_3 (FamImpl.smul (padicIntDistinct (threePoints i)) (famInProof (w := w) m (threePoints i) (matrixInProof_47 𝓔 N)))
       (R / ϖ) (ResidueFamilyEstimates.oneInProof sc' 2) := fun i =>
-    BelowInProof.coeffConditionFam_3 (c := c) (by omega) hLogLeZ hinj matrixInProof_955 hLogLePow_15 hR1 hValueNeZero_16 hTT (artinLSeriesFilter_2 i)
+    BelowInProof.coeffConditionFam_3 (c := c) (by omega) hLogLeZ hinj matrixInProof_955 hLogLePow_15 hR1 hValueNeZero_16 hTT (threePoints i)
   have hPolynomialMembership := FamilyOperations.actInProof_7 injectiveInProof_2 finCasesMap (by norm_num) hNNRealIdentity_11 hLe rationalPoint_11 hyR
   have h3 := FamilyOperations.actSmul hPolynomialMembership 3
   have valuationAlgebraMap_5 := hn w sc' g' (hEImpl.mono (by omega)) Θ hΘ (le_trans (pow_le_pow_right₀ hOneStrictBound_2 (by omega)) hLeSelfPowIdentity_2)

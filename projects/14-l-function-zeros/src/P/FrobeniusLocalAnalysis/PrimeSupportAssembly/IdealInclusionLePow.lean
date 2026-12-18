@@ -24,16 +24,16 @@ namespace ClsPrimesCondition
 open Classical
 
 theorem idealInclusionLocalResolutionData (E : LocalResolutionData L) (τ : L ≃ₐ[ℚ] L) (j f : ℕ) (τ' : L ≃ₐ[ℚ] L) (d : ℕ) (μ : ℝ) :
-    (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j f) τ' d μ : ℝ) =
+    (E.idealInclusion (LocalResolutionData.singleAt τ j f) τ' d μ : ℝ) =
       if τ' = τ ∧ d < f ∧ j < E.intermediateFieldAlgebraicClosure then (E.framePre_2 j).indicator (1 : ℝ → ℝ) μ else 0 := by
-  have h : ∀ j' : ℕ, (if d < LocalResolutionData.artinLSeriesLocalResolutionData τ j f τ' j' then (E.framePre_2 j').indicator (1 : ℝ → ℝ≥0) μ
+  have h : ∀ j' : ℕ, (if d < LocalResolutionData.singleAt τ j f τ' j' then (E.framePre_2 j').indicator (1 : ℝ → ℝ≥0) μ
       else 0) = if j' = j then (if τ' = τ ∧ d < f then (E.framePre_2 j).indicator (1 : ℝ → ℝ≥0) μ else 0)
       else 0 := by
     intro j'
     by_cases hj : j' = j
     · subst hj
-      by_cases hτ : τ' = τ <;> simp [LocalResolutionData.artinLSeriesLocalResolutionData, hτ]
-    · simp [LocalResolutionData.artinLSeriesLocalResolutionData, hj]
+      by_cases hτ : τ' = τ <;> simp [LocalResolutionData.singleAt, hτ]
+    · simp [LocalResolutionData.singleAt, hj]
   simp only [LocalResolutionData.idealInclusion]
   rw [Finset.sum_congr rfl fun j' _ => h j']
   simp only [Finset.sum_ite_eq', Finset.mem_range]
@@ -46,8 +46,8 @@ theorem valueNonneg_449 (E : LocalResolutionData L) : 0 ≤ E.localResolutionDat
   exact mul_nonneg (by linarith) E.g.hValuePos_2.le
 
 theorem ioiIdentity_26 (E : LocalResolutionData L) (τ : L ≃ₐ[ℚ] L) (j f : ℕ) (τ' : L ≃ₐ[ℚ] L) (d : ℕ) :
-    ∫ μ in Set.Ioi (0 : ℝ), (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j f) τ' d μ : ℝ) *
-        E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j f) τ' d μ / μ =
+    ∫ μ in Set.Ioi (0 : ℝ), (E.idealInclusion (LocalResolutionData.singleAt τ j f) τ' d μ : ℝ) *
+        E.idealInclusion (LocalResolutionData.singleAt τ j f) τ' d μ / μ =
       if τ' = τ ∧ d < f ∧ j < E.intermediateFieldAlgebraicClosure then E.localResolutionData_2 else 0 := by
   simp_rw [idealInclusionLocalResolutionData]
   by_cases h : τ' = τ ∧ d < f ∧ j < E.intermediateFieldAlgebraicClosure
@@ -64,7 +64,7 @@ theorem ioiIdentity_26 (E : LocalResolutionData L) (τ : L ≃ₐ[ℚ] L) (j f :
   · simp only [if_neg h, mul_zero, zero_div, integral_zero]
 
 theorem idealInclusionLeMul (E : LocalResolutionData L) (τ : L ≃ₐ[ℚ] L) (j f m : ℕ) :
-    rangeIoi_5 m (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j f)) (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j f)) ≤
+    rangeIoi_5 m (E.idealInclusion (LocalResolutionData.singleAt τ j f)) (E.idealInclusion (LocalResolutionData.singleAt τ j f)) ≤
       f * ((E.N₁ : ℝ) * E.g.η) := by
   have hlen := valueNonneg_449 E
   unfold rangeIoi_5 rangeIoi
@@ -92,14 +92,14 @@ end ClsPrimesCondition
 
 theorem idealInclusionLePow : ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
     ∀ (m q : ℕ) [NeZero q] (τ : L ≃ₐ[ℚ] L) (j f : ℕ) (X : MixedSampleSpace → expIdentity E.w.D q),
-      E.MatrixPosCardBitsData m (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j f)) q → IsUniformLocal X →
-      radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j f)) q X) ^ 2 ≤
+      E.MatrixPosCardBitsData m (E.idealInclusion (LocalResolutionData.singleAt τ j f)) q → IsUniformLocal X →
+      radius (E.ℛ.fractionRingAlgebraMap (E.idealInclusion (LocalResolutionData.singleAt τ j f)) q X) ^ 2 ≤
         f * ((E.N₁ : ℝ) * E.g.η) + (E.sc.T ^ 2)⁻¹ := by
   refine ⟨4, ?_⟩
   intro E hE m q _ τ j f X hF hX
   have hc4Impl : 4 ≤ E.matrixInProof_11 := hE.1
   have hc2Impl : 2 ≤ E.matrixInProof_11 := by omega
-  have addBoundCls : lamInProof E.w E.sc E.matrixInProof_11 E.B m (E.idealInclusion (LocalResolutionData.artinLSeriesLocalResolutionData τ j f)) :=
+  have addBoundCls : lamInProof E.w E.sc E.matrixInProof_11 E.B m (E.idealInclusion (LocalResolutionData.singleAt τ j f)) :=
     ⟨hF.1, hF.2.1, E.g, E.logBound, E.hMulLeB, hF.2.2.2.1⟩
   have h1 := ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.matrixLePow E.ℛ (by omega) hc2Impl addBoundCls addBoundCls hF.2.2.2.2 hX
   rw [RadialMetricAction.matrixEqPow] at h1

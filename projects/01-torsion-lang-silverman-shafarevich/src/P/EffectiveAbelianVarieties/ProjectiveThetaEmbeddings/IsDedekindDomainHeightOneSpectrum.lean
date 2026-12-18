@@ -11,7 +11,7 @@ theorem asIdealEqP {L K L' : Type} [Field L] [NumberField L] [Field K] [Algebra 
 theorem eventually_degreeBelow_mono {L K : Type} [Field L] [NumberField L] [Field K] [Algebra L K] {g : ℕ} {m : TopFormModel L K g} {H H' : ℝ}
     (h : H ≤ H') : EventuallyDegreeBelowCondition m H → EventuallyDegreeBelowCondition m H' := fun ⟨L₁, i, j, a, k⟩ => ⟨L₁, i, j, a, fun L' K' _ _ _ _ _ b hb => asIdealEqP h (k L' K' b hb)⟩
 
-theorem isDedekindDomainHeightOneSpectrum_5 (lb : NumberFieldTopFormModelCondition_5) (ssImpl : SmoothPlaces.IntermediateFieldAlgebraicClosure_13) (toAffinePoint : NumberFieldAbelianVarietyCondition_3) : GroundNumberFieldCondition_4 := by
+theorem below_mono_and_criterion (lb : NumberFieldTopFormModelCondition_5) (ssImpl : SmoothPlaces.IntermediateFieldAlgebraicClosure_13) (toAffinePoint : NumberFieldAbelianVarietyCondition_3) : GroundNumberFieldCondition_4 := by
   intro K _ A H H'
   have main : ∀ {H H' : ℝ} (S : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 K))), 1 ≤ H → (∀ w ∉ S, A.AlgebraicClosureIsInertiaAtCondition w) →
       ∑ w ∈ S, Real.log (Ideal.absNorm w.asIdeal) ≤ H → H' ≤ H →

@@ -48,17 +48,17 @@ private theorem oneLeLog_30 {S S₁ δ : ℝ} (hr : FamilyOperations.ElimBoundHR
   have := Real.exp_one_lt_d9
   linarith
 
-private theorem sumLeAdd (β : ℝ) (r : ℕ) : ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ (stepCount β r : ℝ) + 1 := by
-  have h1 : ∀ l : Fin (stepCount β r + 1), (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ 1 := by
+private theorem sumLeAdd (β : ℝ) (r : ℕ) : ∑ l, (interpWeight β r l : ℝ) ≤ (stepCount β r : ℝ) + 1 := by
+  have h1 : ∀ l : Fin (stepCount β r + 1), (interpWeight β r l : ℝ) ≤ 1 := by
     intro l
-    unfold artinLSeriesCutOutInWeight_4
+    unfold interpWeight
     rw [NNReal.coe_div, NNReal.coe_natCast, NNReal.coe_natCast]
-    rcases (Nat.cast_nonneg (artinLSeriesCutOutInWeight_2 β r) : (0 : ℝ) ≤ _).eq_or_lt with h | h
+    rcases (Nat.cast_nonneg (interpDenominator β r) : (0 : ℝ) ≤ _).eq_or_lt with h | h
     · rw [← h, div_zero]; norm_num
     · rw [div_le_one h]
-      have : stepCount β r - (l : ℕ) + r ≤ artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_2; omega
+      have : stepCount β r - (l : ℕ) + r ≤ interpDenominator β r := by unfold interpDenominator; omega
       exact_mod_cast this
-  calc ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ ∑ _l : Fin (stepCount β r + 1), (1 : ℝ) := Finset.sum_le_sum fun l _ => h1 l
+  calc ∑ l, (interpWeight β r l : ℝ) ≤ ∑ _l : Fin (stepCount β r + 1), (1 : ℝ) := Finset.sum_le_sum fun l _ => h1 l
     _ = (stepCount β r : ℝ) + 1 := by simp
 
 
@@ -162,20 +162,20 @@ private theorem rationalPointSetoid_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData
     (y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q)) {R D o mvPolynomialIdeal_2 S₁ realInProof_39 z : ℝ}
     (hnum : PowBoundAddBoundLamSqLeData h η β r k₀) (hr : FamilyOperations.ElimBoundHRData mvPolynomialIdeal_2 S₁ realInProof_39) (hy : RationalPointInProof y R D o)
     (hq : Real.log q ≤ z) (hz : 1 ≤ z)
-    (hC : (10 : ℝ) ^ 12 * (artinLSeriesCutOutInWeight_2 β r : ℝ) *
+    (hC : (10 : ℝ) ^ 12 * (interpDenominator β r : ℝ) *
       (R + 1 + Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1) * Real.log S₁) * ((stepCount β r : ℝ) + 1) ≤ S₁)
-    (hD : (artinLSeriesCutOutInWeight_2 β r : ℝ) * ((stepCount β r : ℝ) + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10) (i : Fin 3) :
+    (hD : (interpDenominator β r : ℝ) * ((stepCount β r : ℝ) + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10) (i : Fin 3) :
     RationalPointInProof (setoidInProof (β := β) (some (onePointZMod_3 i)) q' (valuationSubringInProof_9 (β := β) y))
       ((10 : ℝ) ^ 12 * (R + 1 + Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1) * Real.log S₁) *
         ((stepCount β r : ℝ) + 1))
       (mvPolynomialIdeal_2 / 10 ^ 8) ((10 : ℝ) ^ 12 * (Real.sqrt ((stepCount β r : ℝ) + 1) * o + realInProof_39)) := by
   obtain ⟨hR0Impl, hONonneg_2⟩ := intermediateFieldAlgebraMap hy
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hnum.hOneLeR
-  have hUnfoldIdentity_10 : (artinLSeriesCutOutInWeight_2 β r : ℝ) = (stepCount β r : ℝ) + 2 * r := by simp [artinLSeriesCutOutInWeight_2]
+  have hUnfoldIdentity_10 : (interpDenominator β r : ℝ) = (stepCount β r : ℝ) + 2 * r := by simp [interpDenominator]
   have hValueNonneg_55 : (0 : ℝ) ≤ stepCount β r := Nat.cast_nonneg _
-  have algebraMapInProof_151 : (2 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by rw [hUnfoldIdentity_10]; linarith
-  have kInProof : (0 : ℝ) < artinLSeriesCutOutInWeight_2 β r := by linarith
-  have hAddBound_48 : (stepCount β r : ℝ) + 2 ≤ artinLSeriesCutOutInWeight_2 β r := by rw [hUnfoldIdentity_10]; linarith
+  have algebraMapInProof_151 : (2 : ℝ) ≤ interpDenominator β r := by rw [hUnfoldIdentity_10]; linarith
+  have kInProof : (0 : ℝ) < interpDenominator β r := by linarith
+  have hAddBound_48 : (stepCount β r : ℝ) + 2 ≤ interpDenominator β r := by rw [hUnfoldIdentity_10]; linarith
   have hS₁ : (10 : ℝ) ^ 9 ≤ S₁ := hr.hPowBound_6
   have hMulNonnegIdentity : (0 : ℝ) < S₁ := by linarith
   have hValueNonneg : 0 < realInProof_39 := lt_of_lt_of_le (by positivity) hr.hLe_9
@@ -195,12 +195,12 @@ private theorem rationalPointSetoid_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData
       (Fintype.card (Φ × Fin (r + 1)) : ℝ) * z + 1 := Real.sq_sqrt (by linarith)
   have hy' : RationalPointInProof y R (max D 0) o := rationalPoint hy le_rfl (le_max_left D 0) le_rfl
   have hPolynomialNonneg : 0 ≤ max D 0 := le_max_right D 0
-  have hAdjoinMembership : (artinLSeriesCutOutInWeight_2 β r : ℝ) * ((stepCount β r : ℝ) + 1) ^ 2 * max D 0 ≤ mvPolynomialIdeal_2 / 10 ^ 10 := by
+  have hAdjoinMembership : (interpDenominator β r : ℝ) * ((stepCount β r : ℝ) + 1) ^ 2 * max D 0 ≤ mvPolynomialIdeal_2 / 10 ^ 10 := by
     rcases le_total D 0 with hD0 | hD0
     · rw [max_eq_right hD0, mul_zero]; positivity
     · rw [max_eq_left hD0]; exact hD
-  have hSEqRange : ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ (stepCount β r : ℝ) + 1 := sumLeAdd β r
-  have hSubmoduleSubgroupNonneg : 0 ≤ ∑ l, (artinLSeriesCutOutInWeight_4 β r l : ℝ) := Finset.sum_nonneg fun l _ => (artinLSeriesCutOutInWeight_4 β r l).2
+  have hSEqRange : ∑ l, (interpWeight β r l : ℝ) ≤ (stepCount β r : ℝ) + 1 := sumLeAdd β r
+  have hSubmoduleSubgroupNonneg : 0 ≤ ∑ l, (interpWeight β r l : ℝ) := Finset.sum_nonneg fun l _ => (interpWeight β r l).2
   have hσ2 : Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * ((stepCount β r : ℝ) + 1) * z + 1) ^ 2 =
       (Fintype.card (Φ × Fin (r + 1)) : ℝ) * ((stepCount β r : ℝ) + 1) * z + 1 := Real.sq_sqrt (by positivity)
   have hσ1 : 1 ≤ Real.sqrt ((Fintype.card (Φ × Fin (r + 1)) : ℝ) * ((stepCount β r : ℝ) + 1) * z + 1) := by
@@ -243,7 +243,7 @@ private theorem rationalPointSetoid_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData
   obtain ⟨c1, c2, -, ofNatCond, ofNatCond_2, dvdRflAlg, dvdRflMk, htFinrankBound, mkHu, valuePosOneNeZero, arithmeticConstantTuple_3⟩ := addLePolynomial_2 (o := o) algebraMapInProof_151 hAddBound_48 hValueNonneg_55 hR0Impl hs1 hL1Impl hValueNonneg
     hδ1 hSR hPolynomialGtAlgebraMap hK hSubmoduleSubgroupNonneg hSEqRange hPolynomialNonneg hAdjoinMembership hC hBBound_11 hσ1 hℓ hValueNonneg_25 hONonneg_2 hsN
   have hw := ArtinLSeries.ProductFamilyEstimates.CoeUnionCoeImageTheory.rationalPointValuationSubring (β := β) hr (by linarith only [c1]) (by linarith only [c2]) hy'
-  have h1 := rationalPointSmul hr (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (by rw [NNReal.coe_natCast]; exact ofNatCond) (by linarith only [ofNatCond_2])
+  have h1 := rationalPointSmul hr (interpDenominator β r : ℝ≥0) (by rw [NNReal.coe_natCast]; exact ofNatCond) (by linarith only [ofNatCond_2])
     (by linarith only [dvdRflAlg]) hw
   simp only [NNReal.coe_natCast] at h1
   have h2 := ArtinLSeries.ShiftedCoefficientFamilies.logLeSqrt (q' := fun _ : SubringOrderExponentTestData Φ β r => q') hr (some (onePointZMod_3 i)) (2 * r : ℝ≥0)
@@ -251,9 +251,9 @@ private theorem rationalPointSetoid_3 {w : ZeroFreeHalfPlane.PairMemDomUpperData
     (by push_cast; rw [← hUnfoldIdentity_10]; linarith only [dvdRflMk]) (by linarith only [htFinrankBound]) h1
   push_cast at h2
   rw [← hUnfoldIdentity_10] at h2
-  have h3 := rationalPointSmul hr ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹) (by
+  have h3 := rationalPointSmul hr ((interpDenominator β r : ℝ≥0)⁻¹) (by
       rw [NNReal.coe_inv, NNReal.coe_natCast]
-      have : ((artinLSeriesCutOutInWeight_2 β r : ℝ))⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
+      have : ((interpDenominator β r : ℝ))⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by linarith)
       linarith) (by linarith only [dvdRflMk]) (by linarith only [htFinrankBound]) h2
   rw [NNReal.coe_inv, NNReal.coe_natCast] at h3
   refine rationalPoint h3 ?_ ?_ ?_
@@ -268,8 +268,8 @@ theorem existsNeZeroFam : ∃ C : ℝ, 0 < C ∧ ∀ {w : ZeroFreeHalfPlane.Pair
     {q q' : ℕ} [NeZero q] [NeZero q'] (y : FamImpl w (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q))
     {R D o mvPolynomialIdeal_2 S₁ realInProof_39 z : ℝ}, PowBoundAddBoundLamSqLeData h η β r k₀ → FamilyOperations.ElimBoundHRData mvPolynomialIdeal_2 S₁ realInProof_39 → RationalPointInProof y R D o →
     Real.log q ≤ z → 1 ≤ z →
-    C * artinLSeriesCutOutInWeight_2 β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) ≤ S₁ →
-    artinLSeriesCutOutInWeight_2 β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10 → ∀ i : Fin 3,
+    C * interpDenominator β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) ≤ S₁ →
+    interpDenominator β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10 → ∀ i : Fin 3,
     RationalPointInProof (setoidInProof (β := β) (some (onePointZMod_3 i)) q' (valuationSubringInProof_9 (β := β) y))
       (C * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1))
       (mvPolynomialIdeal_2 / 10 ^ 8) (C * (Real.sqrt (stepCount β r + 1) * o + realInProof_39)) := by

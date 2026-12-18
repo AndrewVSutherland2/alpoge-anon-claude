@@ -37,7 +37,7 @@ theorem arithmeticEffectiveForm_31 : ChainLiftValidData (Arithmetic.V.EffectiveF
   have hnInProof : Field.FamGenCondition vojtaConst := vojtaConstInProof_6 _ fun _ => le_rfl
   exact ⟨vojtaConstInProof_2 G' hle, Field.aevalIff_11, vojtaConstInProof_6 G' hle,
     vojtaConstInProof_5 G' hle, Field.liftCondition _ _ hL hsize hquot, finrankFinrankPos_3 _ _ hL,
-    PairHeightBounds.hliftHquot _ _ hL hquot, PairHeightBounds.langCondition _ _ hL hsize hnInProof oneLeExpExp,
+    PairHeightBounds.hliftHquot _ _ hL hquot, PairHeightBounds.heightBoundByFormValues _ _ hL hsize hnInProof oneLeExpExp,
     HeightBounds.indepCardLeOfInjective _ _ hL hsize logHeightLeNum vojtaConstInProof⟩
 
 theorem arithmeticEffectiveForm_33 {i j : ℕ} (hij : i < j) :

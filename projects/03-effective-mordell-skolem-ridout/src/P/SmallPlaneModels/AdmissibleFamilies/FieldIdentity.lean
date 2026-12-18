@@ -162,7 +162,7 @@ theorem fieldIdentityMembership {l : HeightOneSpectrum (𝓞 X.F)} {η : s.Arith
       refine add_mem (one_mem _) (mul_mem (hC _ ?_) (X_mem_lifts _))
       rw [Valuation.map_neg]
       exact valuationLeOne_90 (hw.2.2.2.2 m hm).2
-  refine Frame.aevalMemAbcAndLogarithmicRadical (η := C.fieldIdentity (.inr w)) fun i => ?_
+  refine Frame.aeval_mem_integralClosureAtPlace (η := C.fieldIdentity (.inr w)) fun i => ?_
   obtain ⟨q, hq⟩ := (mem_lifts _).1 hL
   rw [← hq, coeff_map]
   exact (q.coeff i).2

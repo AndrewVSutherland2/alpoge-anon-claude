@@ -5,7 +5,7 @@ public import P.Framework.DyadicCycleBound.SortingByKeys.Submodule
 
 @[expose] public section
 
-namespace ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+namespace ArithmeticProofFramework.DyadicCycleBound.KeyRanks
 open Finset hPowIdentity_7 Classical
 open W (F)
 open Comp (CompCondition normedFieldEqNorm valuationLeOne kIdentity powStrictBound injectiveInProof sumIdentity)
@@ -209,7 +209,7 @@ lemma inlEqInlCond {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) (π : (J × ((Bool �
   have h2 := cardGtAIdentity (ι := (J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)))
     (h := card (Bool ⊕ Kg)) hX condCardInjective hdl (k := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) y => centerInvariant (fun i => z (.inl (.inl i))) y.1)
     (p := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) y t => z (.inr (y, .inr t))) (fun _ _ => ⟨_, id, fun _ => rfl⟩) (fun _ _ => ⟨_, id, fun _ => rfl⟩)
-  have h3 := submoduleSystemIdentity_17 (ι := (J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)))
+  have h3 := sumProductDefinableOn_cycleOrientation (ι := (J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)))
     (submoduleSubmonoidEnd := submoduleSubmonoidEnd ⊕ Fin (σ + 2)) (subringInProof_43 := Fin (σ + 1)) hX
     (T := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) y => elimInr_60 (σ + 2) (fun j k => z (.inl (.inl (j, .inl k)))) y)
     (S := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) y i => z (.inr (y, .inr i.succ))) (r := fun (z : ((J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kg) ⊕ J) ⊕ (J × Bool) × (Bool ⊕ Fin (σ + 2)) → F)) y => z (.inr (y, .inl false)))
@@ -382,4 +382,4 @@ lemma inlBound {σ : ℕ} (hJImpl : card J ≤ 2 ^ σ) : ∃ t : (J × ((Bool �
       ring
 
 end
-end ArithmeticProofFramework.DyadicCycleBound.GalIsDedekindDomainTheory
+end ArithmeticProofFramework.DyadicCycleBound.KeyRanks

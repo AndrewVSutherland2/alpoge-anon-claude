@@ -188,7 +188,7 @@ lemma valuationIdentity_188 (N : ℕ) (hN : 0 < N) (a : G.K) :
   rw [← zpow_natCast, ← zpow_natCast (_ ^ n), ← zpow_mul, ← zpow_mul, mul_comm]
 
 lemma existsRangePowOne (R : Type) [CommRing R] (ρ : ℂ → R →+* ℂ)
-    (hρ : ∀ a, MeromorphicAt (fun s => ρ s a) 0) : ∃ ρ', G.StepSubmoduleSystemCondition ρ 1 ρ' := by
+    (hρ : ∀ a, MeromorphicAt (fun s => ρ s a) 0) : ∃ ρ', G.IsGermLiftPow ρ 1 ρ' := by
   have hex : ∀ a, ∃ b, G.ι b = (fun s => ρ (s ^ 1) a : ℂ → ℂ) := fun a =>
     (G.range _).2 (by simpa only [pow_one] using hρ a)
   let ρ' : R →+* G.K :=

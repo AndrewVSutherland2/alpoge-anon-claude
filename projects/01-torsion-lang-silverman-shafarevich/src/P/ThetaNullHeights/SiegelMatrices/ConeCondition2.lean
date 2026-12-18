@@ -67,7 +67,7 @@ theorem coneCondition_19 {M₀ : ℕ → ℕ} {s b : ℕ → ℕ → ℕ} {p₀ 
 
 
 def ConeCondition_4 (M₀ : ℕ → ℕ) : Prop :=
-  ∀ g : ℕ, 2 ≤ g → 0 < M₀ g ∧ ∀ M : ℕ, 0 < M → M₀ g ∣ M → MatrixSiegelCondition_82 g M
+  ∀ g : ℕ, 2 ≤ g → 0 < M₀ g ∧ ∀ M : ℕ, 0 < M → M₀ g ∣ M → FrameDetsDefinedOverExtension g M
 
 theorem coneInProof_42 {M₀ : ℕ → ℕ} (h : ConeCondition_4 M₀) : ArithmeticAbelianHeightsCondition_30 :=
   fun g hg => ⟨M₀ g, (h g hg).1, (h g hg).2⟩

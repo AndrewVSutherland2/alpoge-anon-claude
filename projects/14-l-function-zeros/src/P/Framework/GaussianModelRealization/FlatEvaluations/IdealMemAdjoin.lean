@@ -84,13 +84,13 @@ private theorem mulMemIcc_2 {n : ℕ} {e : Fin n → ℝ} (he : Monotone e) (h0 
   · exact ⟨mul_nonneg (h0 α) hw, mul_le_mul_of_nonneg_right (he h) hw⟩
   · exact ⟨le_rfl, mul_nonneg (h0 i) hw⟩
 
-private theorem productSubmodulesLeExp (F : Flat) {s G : ℝ} (hs : 0 < s) (hG : 0 < G) {n : ℕ}
+private theorem ex_pi_le_prod_exp (F : Flat) {s G : ℝ} (hs : 0 < s) (hG : 0 < G) {n : ℕ}
     {e e' : Fin n → ℝ} (he : Monotone e) (h0 : ∀ i, 0 ≤ e i) (heImpl : Monotone e')
     (h0Impl : ∀ i, 0 ≤ e' i) {N : Fin n → ℕ} [Nonempty (∀ i, Fin (N i))] {C : ℝ}
     (hN : ∀ i, Real.log (N i) ≤ 2 ^ j * C) :
     (evalEqZero s (mvPolynomialMatrix.pi (idealMemAdjoin e N j)) (mvPolynomialMatrix.pi (idealMemAdjoin e' N j))).ex F G ≤
       ∏ i, Real.exp ((e' i - e i) ^ 2 / (2 * s) * C / G) := by
-  refine (productSubmodulesLeProd F hs.le hG (fun i => elimPosGt _ _ _) fun i => elimPosGt _ _ _).trans
+  refine (ex_pi_le_prod F hs.le hG (fun i => elimPosGt _ _ _) fun i => elimPosGt _ _ _).trans
     (prod_le_prod₀ (fun i _ => kroneckerMapTraceEnd.valueNonneg_16 _ _ _) fun i _ => ?_)
   have : Nonempty (Fin (N i)) := ⟨Classical.arbitrary (∀ i, Fin (N i)) i⟩
   have hw := (valuePos_10 j).le
@@ -115,9 +115,9 @@ private theorem existsExpLog (F : Flat) (hx : TagCondition I x) {s G : ℝ} (hs 
   have : Nonempty (∀ i, Fin (N i)) := have := UniformDyadicSample.nonempty_of_isPushforward hj; ⟨f (Classical.arbitrary _)⟩
   constructor
   · refine ((matrixInProof_132 hq hp).sumLeCard F hG).trans ((comapIdentity_34 F f _ _).trans_le ?_)
-    exact (productSubmodulesLeExp F hs hG monotone_const (fun _ => le_rfl) he h0 hN).trans_eq (by simp)
+    exact (ex_pi_le_prod_exp F hs hG monotone_const (fun _ => le_rfl) he h0 hN).trans_eq (by simp)
   · refine ((matrixInProof_132 hp hq).sumLeCard F hG).trans ((comapIdentity_34 F f _ _).trans_le ?_)
-    exact (productSubmodulesLeExp F hs hG he h0 monotone_const (fun _ => le_rfl) hN).trans_eq (by simp)
+    exact (ex_pi_le_prod_exp F hs hG he h0 monotone_const (fun _ => le_rfl) hN).trans_eq (by simp)
 
 theorem atTopLeB (F : Flat) {x y : PartitionPath BinaryIndex} (hx : TagCondition I x) (hy : TagCondition I y) {s : ℝ}
     (hs : 0 < s) : ∃ B, ∀ᶠ j in atTop, (evalEqZero s (cMFieldProperties_2 I j y) (cMFieldProperties_2 I j x)).ex F s ≤ B := by

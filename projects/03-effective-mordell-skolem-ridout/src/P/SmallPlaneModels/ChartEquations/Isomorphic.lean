@@ -75,7 +75,7 @@ theorem existsCoeffCondition (j : Fin 3) :
   obtain ⟨N, hN, hT, he⟩ := (C.rangeInProof A).evalEqDerivative s.σ.two_le hs
   exact ⟨N, ⟨hN, he.symm⟩, hT⟩
 
-theorem DegreeLtDegreeAevalAevalReduction.isomorphicImpl {N N' : X.F[X][Y]} {u : X.K} (h : C.DegreeLtDegreeAevalAevalReduction A N u)
+theorem DegreeLtDegreeAevalAevalReduction.unique {N N' : X.F[X][Y]} {u : X.K} (h : C.DegreeLtDegreeAevalAevalReduction A N u)
     (h' : C.DegreeLtDegreeAevalAevalReduction A N' u) : N = N' := by
   refine sub_eq_zero.1 ((C.fieldIdentity_2 A).uEqZero ?_ (by rw [map_sub, h.eq, h'.eq, sub_self]))
   rw [C.natDegreeIdentity_24 A]

@@ -18,7 +18,7 @@ structure PairMemDomUpperData {A : ArithmeticGaussianGeometry} (d : ArakelovDegr
   ζ : ∀ P : Nat.Primes, BotStepLinesCases (p := P) (A.res P) n
   ζ' : ∀ P : Nat.Primes, BotStepLinesCases (p := P) (A.res P) n
   logInProof_11 : PrimesResLargeErrData d b C J t (cardFactorialLinearIndependent (1 / 2) (subringMembership t) (t ^ b)) ζ
-  comapSubmodule_3 : ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 →
+  side_at_prime : ∀ P : Nat.Primes, J ^ 10 ≤ (P : ℕ) → (P : ℕ) ≤ 2 * J ^ 10 →
     PrimePowerModules.SideWindowsTheory.PrimeNeZeroLamSideData (subringMembership t) (cardFactorialLinearIndependent (1 / 2) (subringMembership t) (t ^ b)) (leCeilPrimes b t) (ζ' P) (ζ P)
 
 def PairMemDomUpperData.Λ {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} (W : PairMemDomUpperData d n) : Finset ℝ := cardFactorialLinearIndependent (1 / 2) (subringMembership W.t) (W.t ^ W.b)

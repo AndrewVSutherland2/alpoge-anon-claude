@@ -34,9 +34,9 @@ theorem leRflValuePos : ArithmeticCondition_189 := by
     nlinarith [mul_nonneg h0 (sub_nonneg.2 h2)]
   have hAStrictBound : 1 ≤ m := by exact_mod_cast hm1
   have injRingHom := hH.k
-  have hForAllDataIdentity_4 : (up T s true r.S).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T (some r.z) a) :=
+  have hForAllDataIdentity_4 : (up T s true r.S).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T (some r.z) a) :=
     hZInProof T s m hH r.z r.T r.θ (hH.wf.rule r hr).1
-  have hForAllDataIdentity : (up T s false (r.K T.o)).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.relativeInequalityAt_2 T none a) :=
+  have hForAllDataIdentity : (up T s false (r.K T.o)).ForAllDataInProof (fun a => Atom.SubringLamCondition T m a ∧ Atom.MatchesPoint T none a) :=
     hValuationIdentity_2 T s m hH (r.K T.o) (hH.wf.rule r hr).2.1
   have hPowEqBy_10 : subalgebraMvPolynomial_2 (up T s true r.S) ≤ 7 * m ^ 2 := by
     simpa [Arithmetic.SubmoduleAtomRulesData.S, subalgebraMvPolynomial_2] using hWs T s m hH true r.S

@@ -150,7 +150,7 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 structure MvPolynomialSmallAevalIsLeftData (h : SubmoduleMaskElimMaskData L) (p : valuationSubringInProof L) where
   logDetEqMax : List h.W.M.F
-  comapSubmodule_5 : ∀ z ∈ logDetEqMax, CardFilterCondition z
+  firstMoment_eq_zero : ∀ z ∈ logDetEqMax, CardFilterCondition z
   bdd : ∀ z ∈ logDetEqMax, StepConditionCondition z
   signIdentity : ∀ z ∈ logDetEqMax, ∃ I : Finset MixedAlphabetIndex, AtTopHQCondition I ∧ RenamingDisjointCondition I z
 
@@ -175,16 +175,16 @@ theorem aevalEqU (g : renamingGroup MixedAlphabetIndex) : (h.aevalEqValuationSub
     (FoldlNilBlockTheory.foldlIdentity_4 (supIdentity g) (fun z hz => FoldlNilBlockTheory.inrIdentityEqZ g (s.signIdentity z hz)) ((h.aevalEqValuationSubring p).baseIdentityMulActionEq (supIdentity g)))
 
 theorem distLeAdd_17 : dist s.mvPolynomialEqAeval L2Point.o ≤ s.lengthInProof := by
-  have := FoldlNilBlockTheory.distBound_125 s.comapSubmodule_5 s.bdd (FoldlNilBlockTheory.closedNIdentityMem (B := h.detEqFromCols p))
+  have := FoldlNilBlockTheory.distBound_125 s.firstMoment_eq_zero s.bdd (FoldlNilBlockTheory.closedNIdentityMem (B := h.detEqFromCols p))
   rw [dist_self, zero_add] at this
   exact this
 
 theorem polynomialIffLeInl {y : h.W.M.F} (hy : y.firstMoment = 0) :
     -(radius (polynomialIff y) * s.lengthInProof) ≤ (h.surjectiveIffValuation p).b ((inlInProof_7 h.toExt).φ y) s.mvPolynomialEqAeval := by
   have hc : CardFilterCondition ((inlInProof_7 h.toExt).φ y) := (FoldlNilBlockTheory.inlIdentity_112 h.toExt y).trans hy
-  exact FoldlNilBlockTheory.sumLeFoldl_2 s.comapSubmodule_5 s.bdd hc (radius (polynomialIff y)) fun z hz => by
+  exact FoldlNilBlockTheory.sumLeFoldl_2 s.firstMoment_eq_zero s.bdd hc (radius (polynomialIff y)) fun z hz => by
     obtain ⟨J, hJImpl, hzJ⟩ := s.signIdentity z hz
-    exact ExtContinuousDistTheory.polynomialIffLeMatrix_2 h.toExt hy (s.comapSubmodule_5 z hz) hJImpl hzJ
+    exact ExtContinuousDistTheory.polynomialIffLeMatrix_2 h.toExt hy (s.firstMoment_eq_zero z hz) hJImpl hzJ
 
 theorem inlNonpos {x x' : PartitionPath MixedAlphabetIndex} (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration)
     (ihInProof_2 : L2Filtration.IsOpposite (h.W.F x) (h.W.F x')) (n : (h.surjectiveIffValuation p).T.toLatticeSystem.X) (hn : (h.surjectiveIffValuation p).integralIdentity n = 0) :
@@ -218,7 +218,7 @@ theorem inlNonneg {x x' : PartitionPath MixedAlphabetIndex} (hx : x.IsFinitelySu
     intro u hu
     have hc : CardFilterCondition ((inlInProof_7 h.toExt).φ (h.W.F u)) :=
       (FoldlNilBlockTheory.inlIdentity_112 h.toExt _).trans (h.W.normIdentity hu).1
-    have := FoldlNilBlockTheory.sumLeFoldl_2 (B := h.detEqFromCols p) s.comapSubmodule_5 s.bdd hc 0
+    have := FoldlNilBlockTheory.sumLeFoldl_2 (B := h.detEqFromCols p) s.firstMoment_eq_zero s.bdd hc 0
       (fun z hz => by rw [FoldlNilBlockTheory.matrixEqZero_169 h.toExt hu (s.signIdentity z hz)]; simp)
     rw [zero_mul, neg_zero] at this
     exact this

@@ -2,7 +2,7 @@ module
 public import P.ThetaNullHeights.SiegelMatrices.MvPolynomialMatrixCondition
 public import P.EffectiveHeightBounds.DiscriminantHeightBounds.LogBoundCard
 public import P.ThetaNullHeights.SiegelMatrices.ConeEqn
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames
 public import P.EffectiveHeightBounds.WittVectorHeights.HeightEqFinrank
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 

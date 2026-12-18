@@ -58,20 +58,20 @@ theorem rangeIdentityBound : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomU
   have hNNRealEqBy : Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n) ≤ 2 * Θ ^ 2 := by
     rw [Real.sqrt_le_iff]
     exact ⟨by positivity, by nlinarith [pow_pos (by linarith : (0 : ℝ) < Θ) 4]⟩
-  have hρ : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by
-    unfold artinLSeriesCutOutInWeight_2; push_cast
+  have hρ : (1 : ℝ) ≤ interpDenominator β r := by
+    unfold interpDenominator; push_cast
     have : (0 : ℝ) ≤ r := by positivity
     linarith
   have hh : 0 < h := hN.h_pos
-  have hpos : 0 < artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := by unfold artinLSeriesCutOutInWeight_3; positivity
-  have hcoe : (((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ : ℝ≥0) : ℝ) = (3 * (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))⁻¹ := by
+  have hpos : 0 < centerScale h * interpDenominator β r := by unfold centerScale; positivity
+  have hcoe : (((((3 : ℕ) : ℝ≥0) * rangeIdentity_4 h β r)⁻¹ : ℝ≥0) : ℝ) = (3 * (centerScale h * interpDenominator β r))⁻¹ := by
     rw [NNReal.coe_inv, NNReal.coe_mul, rangeIdentity_4, Real.coe_toNNReal _ hpos.le]
     push_cast; ring
-  have hden : 4 * h ≤ 3 * (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := by
-    unfold artinLSeriesCutOutInWeight_3; nlinarith
+  have hden : 4 * h ≤ 3 * (centerScale h * interpDenominator β r) := by
+    unfold centerScale; nlinarith
   rw [hcoe]
   have hT0Impl : 0 < sc.T := by linarith
-  calc (3 * (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r))⁻¹ * Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n)
+  calc (3 * (centerScale h * interpDenominator β r))⁻¹ * Real.sqrt (leTransPushNeg (P : ℕ) (stepCount β r) sc.n)
       ≤ (4 * h)⁻¹ * (2 * Θ ^ 2) := by
         apply mul_le_mul (inv_anti₀ (by positivity) hden) hNNRealEqBy (Real.sqrt_nonneg _) (by positivity)
     _ ≤ (4 * sc.T ^ 2)⁻¹ * (2 * sc.T) := by

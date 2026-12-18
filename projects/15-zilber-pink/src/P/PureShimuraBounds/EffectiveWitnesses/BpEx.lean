@@ -174,7 +174,7 @@ theorem top (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) : HIm
   have starIdentity_2 := matrixCondition_49 (n := n) colIdentity starIdentity_2 cut
   have em := matrixInj_2 em cut finsuppStrictBound zp
   have submoduleInProof_2 := submoduleEqZero_3 colIdentity re zp em (matrixInProof_576 colIdentity zp starIdentity_2)
-  obtain ⟨C₀, valuationLtOne⟩ := intermediateFieldIff colIdentity logDetEqMax cut.existsMvPolynomialIdeal.2.1 zp starIdentity_2 em submoduleInProof_2 (valuationRelativeInequalityAt colIdentity la (matrixInProof_576 colIdentity zp starIdentity_2))
+  obtain ⟨C₀, valuationLtOne⟩ := intermediateFieldIff colIdentity logDetEqMax cut.existsMvPolynomialIdeal.2.1 zp starIdentity_2 em submoduleInProof_2 (exists_bounded_derivative_values colIdentity la (matrixInProof_576 colIdentity zp starIdentity_2))
   obtain ⟨C₁, hInjectiveDistinct, mvPolynomialIff⟩ := mvPolynomialIff addBound_2 colIdentity aevalMemSubmodule hk avImpl mulIdentity_9 cut submoduleInProof_2 valuationLtOne
   obtain ⟨c₁, ch⟩ := ch n
   obtain ⟨c₂, fa⟩ := fa n

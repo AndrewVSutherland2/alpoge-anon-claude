@@ -107,8 +107,8 @@ theorem matrixConditionSubmoduleMatrix {x : W.M.F} (hx : x ∈ coneImpl T E) : I
   obtain ⟨y, hx⟩ := hx
   obtain ⟨_, G, inv⟩ := exists_span_eq_maximalIdeal_card_eq_ringKrullDim T hE h
   refine ⟨?_, hx.isIntegralGtPow_2 (submoduleMatrixIsClosed E).1 fun _ _ hS => hS.aevalEqU hE⟩
-  obtain ⟨γ, hγ, rfl⟩ := G.submoduleSystemMembership hx
-  simpa using (G.genRefl hx).topInProof_2 G.topInProof (G.comapBound _ (G.submoduleSystemMembership hx)) ((spanRange_5 hγ).isCentered E hE) inv 0
+  obtain ⟨γ, hγ, rfl⟩ := G.mem_of_span hx
+  simpa using (G.genRefl hx).topInProof_2 G.topInProof (G.comapBound _ (G.mem_of_span hx)) ((spanRange_5 hγ).isCentered E hE) inv 0
 
 variable (T)
 theorem matrixEqMin_4 (l l' : Λ) {j j' : ℕ} (hj : j ≤ n) (hj' : j' ≤ n) :

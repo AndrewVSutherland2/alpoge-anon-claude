@@ -26,7 +26,7 @@ def NeZeroCondition_5 : Prop :=
     4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * Q ≤ FixMemMvPolynomialSymplecticGroup → h * sc.T ^ 2 * Q₂ ≤ Q → envInProof ≤ Real.log FixMemMvPolynomialSymplecticGroup →
     Real.log FixMemMvPolynomialSymplecticGroup ≤ US → 2 * Real.log FixMemMvPolynomialSymplecticGroup ≤ sc.T ^ (1 / 1000 : ℝ) → zc ≤ Real.log Q₂ → envInProof ≤ Real.log Q₂ →
     Real.log Q₂ ≤ US → 10 * sc.Y ^ sc.n * sc.T ^ 2 ≤ sc.τ * Q₂ → zc ≤ Real.log q₂ → (q₂ : ℝ) * sc.T ^ 10 ≤ Q₂ →
-    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
+    centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ R₀ → (R₀ : ℝ) ≤ sc.G ^ 4 →
     ∀ J : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc FixMemMvPolynomialSymplecticGroup ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η),
       ∀ ζ₂ : ∀ x : SubringOrderExponentTestData Φ β r, NeZeroFamZModCellData w sc q₂ ((matrixInProof_145 (β := β) h η k₀ x).of_applyInProof h η), (∀ x, ResidueFamilyEstimates.NeZeroSubmoduleZModData (ζ₂ x)) →
         Le zMod_2 (famBox_3 h Q R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (FamImpl.pi fun x => (ζ₂ x).toFamImpl)
@@ -46,9 +46,9 @@ theorem gamSublatticeSub : NeZeroCondition_5 := by
   obtain ⟨h1, -, h3⟩ := hH hN nhdsInProof hOneLeMul_3 hQ hA1 hA2 hA3 hB1 hB2 frameInProof_3 hY hR₀ hPowBound_89 J
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hMod := hrUnfold (q' := Q) hN.h_pos hN.hOneLeR R₀ (FamImpl.pi fun x => (J x).toNeZeroSubmoduleZModDigitsData.toFamImpl) le_rfl
-  have ha : 0 ≤ 2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := by
+  have ha : 0 ≤ 2 / (centerScale h * interpDenominator β r) := by
     have hh := hN.h_pos
-    unfold artinLSeriesCutOutInWeight_3
+    unfold centerScale
     positivity
   have hTsubC := isOpenInProof_32 (σ := SubringOrderExponentTestData Φ β r) (g := matrixInProof_145 (β := β) h η k₀) hRT.env hRT.logInProof_10
     (fun x => PermCondition.ltSuccIffIsLt_3 hN.h_pos hN.hValuePos_2 hN.hValuePos hN.hLe_12 hN.hOneLeR hN.hValueNonpos x)
@@ -89,7 +89,7 @@ theorem gamSublatticeSub : NeZeroCondition_5 := by
   have a2 : EqvSymCondition * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
       |EqvSymCondition| * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hp) hs
-  have a3 : TorsionValuationSubringCondition * (2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) + 2 * ZeroFreeHalfPlane.toFunToLex (Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (-10 : ℝ))
+  have a3 : TorsionValuationSubringCondition * (2 / (centerScale h * interpDenominator β r) + 2 * ZeroFreeHalfPlane.toFunToLex (Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (-10 : ℝ))
         (Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (FixMemMvPolynomialSymplecticGroup : ℝ)))) ≤
       |TorsionValuationSubringCondition| * (sublatticeSub * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ)) :=
     (mul_le_mul_of_nonneg_right (le_abs_self _) (by positivity)).trans

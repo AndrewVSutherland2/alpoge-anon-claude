@@ -20,9 +20,9 @@ theorem finrankBound_38 (e : P * P' = 1) (h : A * P = P * diagonal d) (z : ∀ i
   rw [mulVec_smul]
   exact smul_eq_zero.2 ((mul_eq_zero.1 ((mulVec_diagonal _ _ j).symm.trans (congrFun this j))).symm.imp_right (z j))
 theorem valueEqZero_204 {d'} (e : P * P' = 1) (h : A * P = P * diagonal d) (h' : B * P = P * diagonal d') (z : ∀ i, d i = 0 → d' i = 0)
-    (a : A *ᵥ v = 0) : B *ᵥ v = 0 := finrankBound_38 e h (fun i p => by rw [(scalarColumnImageEqToReal _ _ _).1 h', z i p, zero_smul]) a
+    (a : A *ᵥ v = 0) : B *ᵥ v = 0 := finrankBound_38 e h (fun i p => by rw [(mul_eq_mul_diagonal_iff _ _ _).1 h', z i p, zero_smul]) a
 theorem evalGt (e : P * P' = 1) (h : A * P = P * diagonal d) {i} : A *ᵥ Pᵀ i = 0 ↔ d i = 0 := by
-  rw [(scalarColumnImageEqToReal _ _ _).1 h, smul_eq_zero_iff_left (inlNeZero e i)]
+  rw [(mul_eq_mul_diagonal_iff _ _ _).1 h, smul_eq_zero_iff_left (inlNeZero e i)]
 theorem powEqDiagonal (h : A * P = P * diagonal d) (m : ℕ) : A ^ m * P = P * diagonal (d ^ m) :=
   diagonal_pow d m ▸ (SemiconjBy.pow_right h.symm m).symm
 theorem mulEqDiagonal_6 (h : A * P = P * diagonal d) : (A - 1) * P = P * diagonal (d - 1) := by
@@ -165,7 +165,7 @@ theorem StarIdentityConstantCoeffCondition.vIdentity_7 [IsAlgClosed k] {t : ι �
   refine lamInjEq h.inj e (fun i => Additive.ofMul (Units.mk0 _ (n i))) (fun i q m m0 w => q (Units.ext (f' i (t1 i m m0 (congrArg Units.val w)))))
     (fun i a' b' q => ⟨Units.ext ((existsNeZeroInjective e f (v := 0) ?_ q).trans (add_zero _)), fun w => ?_⟩) hg
     (fun a' b' q => by_contra fun w => q (Units.ext (show γ a' = γ b' by simpa using existsNeZeroInjective e f (u := 1) (v := 0) (by simpa using r) w))) i (Units.ext (f' i p))
-  · rw [hm, (scalarColumnImageEqToReal _ _ _).1 f, matrixIdentity_243, map_smul, smul_mul_assoc, zero_smul, add_zero]; rfl
+  · rw [hm, (mul_eq_mul_diagonal_iff _ _ _).1 f, matrixIdentity_243, map_smul, smul_mul_assoc, zero_smul, add_zero]; rfl
   · have w := (evalGt e a).2 (t1 i 1 one_pos ((pow_one _).trans (congrArg Units.val w)))
     obtain ⟨γ', y, -⟩ := singleEqDiagonal e a b (μ := 0) (h.comapIffValuation_2 w) fun v p => by rw [differentiableOnIdentity _ v w p, zero_smul]
     exact by_contra fun x => q (by rw [valuationIdentity_10 e y, diagonal_apply_ne _ x])
@@ -182,7 +182,7 @@ theorem StarIdentityConstantCoeffCondition.matrixMembership (e : P * P' = 1) (gr
   obtain ⟨u, rfl⟩ : ∃ u, x = P *ᵥ u := ⟨P' *ᵥ x, by rw [mulVec_mulVec, e, one_mulVec]⟩
   rw [show P *ᵥ u = ∑ j, u j • Pᵀ j by ext; simp [mulVec, dotProduct, mul_comm]]
   simp only [mulVec_sum, mulVec_smul, matrixIdentity_243, map_sum, map_smul, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib,
-    mul_smul_comm, smul_mul_assoc, ← smul_sub, (scalarColumnImageEqToReal _ _ _).1 f]
+    mul_smul_comm, smul_mul_assoc, ← smul_sub, (mul_eq_mul_diagonal_iff _ _ _).1 f]
   refine Finset.sum_congr rfl fun i _ => congrArg _ ?_
   have : d i • (P' * matrixInProof_158 c k (Pᵀ i) * P) = diagonal d * (P' * matrixInProof_158 c k (Pᵀ i) * P) - P' * matrixInProof_158 c k (Pᵀ i) * P * diagonal d := by
     ext a b
@@ -223,7 +223,7 @@ theorem StarIdentityConstantCoeffCondition.powEqZero_2 {δ : Matrix ι ι K} (hm
           have := congrArg (Matrix.map · φ) (hm x)
           simp only [Matrix.map_mul, algebraMapIdentity_2, mapMatrixIdentity_7] at this
           exact this) (iffSubtypeExistsLeftInverseOf.2 fun _ => trivial)
-    rw [this, (scalarColumnImageEqToReal _ _ _).1 f, matrixIdentity_243, map_smul, smul_mul_assoc, zero_smul, add_zero]; rfl
+    rw [this, (mul_eq_mul_diagonal_iff _ _ _).1 f, matrixIdentity_243, map_smul, smul_mul_assoc, zero_smul, add_zero]; rfl
   have q := fun v => valueEqZero_204 (v := v) e hy (p _) fun i z => sub_eq_zero.2 (by_contra fun w =>
     hl i (fun m m0 x => w (t i m m0 (congrArg Units.val x))) (Rat.cast_eq_zero.1 z))
   exact (totalDegreeIffEval φ).1 (q _ (h.equivPerm (algebraMapIdentity_2 φ b ▸ toAffinePoint (fun v x => h.equivPerm (a v x)) y (q y (h.fderivIdentity_5 y)))))

@@ -17,7 +17,7 @@ import P.AbcPolynomialMethod.NullSpaceVanishing.Arithmetic
 open scoped NNReal BigOperators
 noncomputable section
 namespace Arithmetic.ConstantTuple.RuleSystem
-open ArithmeticProofFramework MvPolynomial Arithmetic.E Arithmetic.E.ConstantHAbcStatementCondition
+open ArithmeticProofFramework MvPolynomial Arithmetic.E Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 theorem leTransLtOfLtOfLe_2 [CardNatAbsCondition] (span : C2Impl) {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k Q : ℕ}
     (hι : Fintype.card ι ≤ k) (hκ : Fintype.card κ ≤ k) (hφ : Fintype.card φ ≤ k) (hn : 0 < n) (hnk : n ≤ k)

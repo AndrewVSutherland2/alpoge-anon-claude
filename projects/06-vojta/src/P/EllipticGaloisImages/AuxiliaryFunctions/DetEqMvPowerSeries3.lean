@@ -168,7 +168,7 @@ theorem DetModularGroupCondition.detEqMvPowerSeries_2 (H : DetModularGroupCondit
       simp [mul_assoc]
   · let u : ℕ × ZMod p × ℕ ≃ ℕ × ZMod p × ℕ :=
       (Equiv.refl ℕ).prodCongr ((Equiv.mulLeft₀ s hs).prodCongr (Equiv.refl ℕ))
-    refine ((hP ψ).map σ.toRingHom).isomorphicImpl ?_
+    refine ((hP ψ).map σ.toRingHom).unique ?_
     convert (hP _).algebraicNumbers_2 u using 2 with x
     obtain ⟨a, b, d⟩ := x
     let g : GL (Fin 2) (ZMod p) := ⟨!![1, 0; 0, s⁻¹], !![1, 0; 0, s],

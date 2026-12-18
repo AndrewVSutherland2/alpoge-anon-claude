@@ -63,7 +63,7 @@ private def massIdealInclusion (l : Lift T K) : T.DepSubalgebraEndDegreeDepData 
     exact sup_sup_distrib_right _ _ _
   matrixInProof_369 t S hS ho := l.above.injective <| by
     rw [aboveIdentity_4 l (T.map_mem_C t S hS) (monoIdentityLe t ho), l.map, aboveIdentity_4 l hS ho, subInProof, subInProof,
-      SubmoduleSystem.Sub.subDirectSumSubmodules,
+      SubmoduleSystem.Sub.map_sup,
       sup_assoc, sup_eq_right.2 (lowBound_5 t)]
   matrixInProof_553 t S hS ho B hB ho' := l.above.injective <| by
     rw [aboveIdentity_4 l (T.inf_comap_mem_C t _ (hSMem hS) _ (hSMem hB)) (inf_le_of_left_le (matrixGt_10 ho)),

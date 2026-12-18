@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IntermediateFieldAlgebraicClosure
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.IsThetaUniformization
 import P.FaltingsHeightBounds.RelativeFaltingsHeight.IntermediateField
 import P.FaltingsHeightBounds.RelativeFaltingsHeight.ENNRealLeSum
 import Mathlib.MeasureTheory.Function.Jacobian

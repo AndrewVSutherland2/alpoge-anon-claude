@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.RelativeFaltingsHeight.MatrixSiegelCondition
+public import P.FaltingsHeightBounds.RelativeFaltingsHeight.ThetaTopFormModelRegularity
 import P.FaltingsHeightBounds.RelativeFaltingsHeight.ENNRealLeSum
 
 @[expose] public section
@@ -263,7 +263,7 @@ private theorem valueNeZero_179 (hM : 0 < M)
   exact zero_ne_one h2
 
 private theorem subalgebraIdentity_8 (hM : 0 < M) (hτ : SiegelImpl τ)
-    (hshift : MatrixSiegelCondition_70) (hBInProof_4 : MatrixSiegelCondition_68)
+    (hshift : ExistsLatticeTranslateMemPeriodBox) (hBInProof_4 : ThetaVectorLatticeTranslateSmul)
     (hkerImpl : RingHom.ker ρ = idealMvPolynomial_7 L s τ M σ ε)
     (hhom : ∀ P ∈ RingHom.ker ρ, ∀ d, homogeneousComponent d P ∈ RingHom.ker ρ)
     (himage : RingHomKerCondition_2 ρ s τ σ ε) {m : TopFormModel L (intermediateFieldInProof_4 hM ρ) g}

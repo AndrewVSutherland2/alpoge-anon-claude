@@ -15,7 +15,7 @@ namespace AlgebraMapCondition_5
 
 open NumberField NumberField.InfinitePlace Filter Topology
 
-open IsDedekindDomain InfinitePlaceIsDedekindDomainTheory
+open IsDedekindDomain DedekindZetaLogDeriv
 
 private noncomputable def iocIdeal {K : Type*} [Field K] [NumberField K] (n : ℕ)
     (v : HeightOneSpectrum (𝓞 K)) : ℝ :=
@@ -197,7 +197,7 @@ theorem dedekindZetaEqLog (M : Type*) [Field M] [NumberField M] :
     · simp only [hb, Complex.ofReal_div, Complex.ofReal_cpow (Nat.cast_nonneg (α := ℝ) n),
         Complex.ofReal_natCast]
   have hz : dedekindZeta M s = ((Real.exp (∑' n, b n) : ℝ) : ℂ) := by
-    rw [InfinitePlaceIsDedekindDomainTheory.dedekindZetaEqExp (by simpa using hs), hE, Complex.ofReal_exp]
+    rw [DedekindZetaLogDeriv.dedekindZetaEqExp (by simpa using hs), hE, Complex.ofReal_exp]
   rw [hz, Complex.ofReal_re, Complex.ofReal_im, Real.log_exp]
   refine ⟨Real.exp_pos _, rfl, ?_⟩
   have hc := hasSumGtIdeal (K := M) Set.univ hs

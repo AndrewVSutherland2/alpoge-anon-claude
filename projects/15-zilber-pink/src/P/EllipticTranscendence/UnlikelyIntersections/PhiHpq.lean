@@ -7,7 +7,7 @@ set_option maxSynthPendingDepth 3
 
 namespace ModularOptimalSubvarieties
 
-namespace AbcRadicalMonoTheory
+namespace PhiGenerators
 
 open ModularRelationBounds JInvariantUnlikelyIntersections UnlikelyIntersections MvPolynomial
 
@@ -130,9 +130,9 @@ theorem unfoldInProof_13 {X Y : ℝ} {x : ℂ} (h : DiscriminantCondition_3 X x)
 
 end
 
-end AbcRadicalMonoTheory
+end PhiGenerators
 
-open ModularRelationBounds JInvariantUnlikelyIntersections UnlikelyIntersections MvPolynomial AbcRadicalMonoTheory
+open ModularRelationBounds JInvariantUnlikelyIntersections UnlikelyIntersections MvPolynomial PhiGenerators
 
 attribute [local instance] Classical.propDecidable in
 theorem adjoinEqTop_3 : IntermediateFieldIdealCondition_3 → IdealMvPolynomialCondition_5 → MvPolynomialAevalCondition_5 → IntermediateFieldIdealCondition → IntermediateFieldIdealCondition_2 := by

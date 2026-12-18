@@ -22,7 +22,7 @@ theorem uniformBounds_18 : UniformBounds.IsAlgClosedGeneralTypeCondition := by
     cases o
     exacts [totalDegree_one.trans_le δ.zero_le, (ha n _).trans d]
   have hb1 (n) := (hb n).trans d
-  obtain ⟨η, hη⟩ := evalDistinctEqComapSubmodule (B := fun _ => K) (ξ := fun _ => ξ) hPowLeG ρ h ha1Impl hb1 b0Impl hy
+  obtain ⟨η, hη⟩ := exists_lift_div_of_totalDegree_le (B := fun _ => K) (ξ := fun _ => ξ) hPowLeG ρ h ha1Impl hb1 b0Impl hy
   have f := detLogIff (B := fun _ => K) (ξ := fun _ => ξ) (Y := fun _ => {x | ∀ A ∈ T, eval x A = 0}) l ρ h (fun _ => hξ) (T := fun _ => T) (fun _ => hT) (fun _ => rfl) ha1Impl hb1 b0Impl none
     (fun _ => rfl) hη
   have g := generalTypeAdjoin_2 (B := fun _ => K) sub evalEqZero_3 l hPowLeG ρ h hk hη f (fun i => .inr (some i)) hW subalgebraEqTop

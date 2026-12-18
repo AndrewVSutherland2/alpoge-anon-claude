@@ -8,11 +8,11 @@ structure BallEtaleSizedIteratesData (G : ℕ → ℕ) : Prop where
   pole : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_12
   dual : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_5
   ext : DerivationCharZeroTheory.CharZeroIntermediateFieldCondition_3
-  langInProof : CompleteVarieties.IdealSheafHeights.CharZeroMvPolynomialCondition_7
-  langInProof_3 : CharZeroValuationSubringCondition_12
+  exists_divisorial_not_mem : CompleteVarieties.IdealSheafHeights.CharZeroMvPolynomialCondition_7
+  isDivisorial_of_coord : CharZeroValuationSubringCondition_12
   generatorInProof : CharZeroValuationSubringCondition_10
-  langInProof_2 : EtaleCoordinatesAlgOfSizeCondition
-  langInProof_4 : CharZeroValuationSubringCondition_8
+  jacobianDet_update_dual : EtaleCoordinatesAlgOfSizeCondition
+  exists_bounded_pderiv_unit : CharZeroValuationSubringCondition_8
   conductor : IntermediateFieldAdjoinCondition_5
   lift : CharZeroMvPolynomialCondition_5
   etale : MvPolynomialSpecialisesCondition
@@ -74,16 +74,16 @@ theorem jumpInProof_17 (t : BallEtaleSizedIteratesData G) (p : BirationalData) (
   have h₂ := h₁.jumpImpl
   have h₃ := h₂.jumpImpl
   have h₄ := h₃.jumpImpl
-  have pl := p.liftCondition_59 t.langInProof_3 t.generatorInProof t.langInProof_2
+  have pl := p.liftCondition_59 t.isDivisorial_of_coord t.generatorInProof t.jacobianDet_update_dual
   have ul := h₀.liftInProof_3 0 fun _ h => p.liftCondition_68 t.conductor _ _ h (t.bGt.at h₀ 0) (t.generator.at h₀ 0)
   have psImpl := h₀.liftInProof_3 0 fun _ h => p.submoduleInProof_58 t.pole _ _ h (t.bGt.at h₀ 0) (t.generator.at h₀ 0)
   have fs := h₀.liftInProof_3 1 fun _ h =>
     p.generatorInProof_8 pl _ _ h (t.bGt.at h₀ 1) (p.denominator t.pole pl _ (ul.at h₀ 1)) (psImpl.at h₀ 1)
   have isUnitComap := h₀.liftInProof_3 0 fun _ h => p.cut _ _ h (t.bGt.at h₀ 0)
-  have toPArithmeticAction := h₀.liftInProof_3 0 fun _ h => p.round t.langInProof_2 (p.liftCondition_148 t.langInProof_4) _ _ h (t.bGt.at h₀ 0)
+  have toPArithmeticAction := h₀.liftInProof_3 0 fun _ h => p.round t.jacobianDet_update_dual (p.liftCondition_148 t.exists_bounded_pderiv_unit) _ _ h (t.bGt.at h₀ 0)
     (t.isTranscendenceBasisInProof.at h₀ 0) (t.intermediateFieldAlgebraicNumbers.at h₀ 0)
   have l₁ := t.bGt.next h₀
-  have sf := h₁.liftInProof_3 0 fun _ h => p.generatorInProof_7 t.dual t.ext t.langInProof _ _ h (l₁.at h₁ 0)
+  have sf := h₁.liftInProof_3 0 fun _ h => p.generatorInProof_7 t.dual t.ext t.exists_divisorial_not_mem _ _ h (l₁.at h₁ 0)
     ((t.hcardToFinset.next h₀).at h₁ 0) (t.isAlgebraicAdjoin.at h₁ 0) (t.model.at h₁ 0)
   have lw := h₁.liftInProof_3 1 fun _ h => p.generatorInProof_9 _ _ h (l₁.at h₁ 1) ((t.hcardToFinset.next h₀).at h₁ 1) (sf.at h₁ 1)
     (p.generatorInProof_2 t.pole _ ((t.finiteDimensionalIffFg.next h₀).at h₁ 1))

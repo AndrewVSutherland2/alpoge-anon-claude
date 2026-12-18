@@ -5,7 +5,7 @@ namespace Arithmetic.V.SharpForm
 open NumberField Module Height Arithmetic.V.EffectiveForm
 open Fintype (card)
 
-namespace LangCondition_12
+namespace ExceptionalOrDiscrBoundOfLargeHeight
 
 theorem sizeBound_2 {L L' : ℕ} (h : L ≤ L') : size L ≤ size L' :=
   Nat.pow_le_pow_right (by norm_num) (Nat.pow_le_pow_right (by norm_num) h)
@@ -58,11 +58,11 @@ theorem powBoundInProof_1011 (hM : LogFinInfCondition) (a β : ℕ) : a ^ 2 ≤ 
   ((powBoundInProof_646 a β).trans (unfoldLeRflLe_4 hM a β)).trans
     (Nat.le_mul_of_pos_left _ (Nat.pow_pos (depthPos hM a β)))
 
-end LangCondition_12
+end ExceptionalOrDiscrBoundOfLargeHeight
 
-open LangCondition_12 in
-theorem unfoldHJdef : LangCondition_12 := by
-  unfold LangCondition_12
+open ExceptionalOrDiscrBoundOfLargeHeight in
+theorem unfoldHJdef : ExceptionalOrDiscrBoundOfLargeHeight := by
+  unfold ExceptionalOrDiscrBoundOfLargeHeight
   intro hMin _ sumElimInProof_5 hM depthInProof_20 hTypeInProof_9
   unfold NumberFieldMvPolynomialCondition_112
   intro F σ _ _ _ _ a β r R x V hP hJImpl

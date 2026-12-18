@@ -188,15 +188,15 @@ private lemma supportLeTotalDegree {n E : ℕ} (R : MvPolynomial (Fin n) ℤ) (h
           ((MvPolynomial.degreeOf_le_totalDegree R i).trans hR))
     _ = (E + 1) ^ n := by simp
 
-private lemma mvPolynomialEval_26 {n E RelativeInequalityAtEquivCondition : ℕ} {R : MvPolynomial (Fin n) ℤ}
-    (hR : HasDegreeCoeffBound E RelativeInequalityAtEquivCondition R) (y : Fin n → ℤ) {X : ℝ} (hX : 1 ≤ X) (hy : ∀ i, |(y i : ℝ)| ≤ X) :
-    |((MvPolynomial.eval y R : ℤ) : ℝ)| ≤ ((E : ℝ) + 1) ^ n * RelativeInequalityAtEquivCondition * X ^ E := by
+private lemma mvPolynomialEval_26 {n E argumentInProof_185 : ℕ} {R : MvPolynomial (Fin n) ℤ}
+    (hR : HasDegreeCoeffBound E argumentInProof_185 R) (y : Fin n → ℤ) {X : ℝ} (hX : 1 ≤ X) (hy : ∀ i, |(y i : ℝ)| ≤ X) :
+    |((MvPolynomial.eval y R : ℤ) : ℝ)| ≤ ((E : ℝ) + 1) ^ n * argumentInProof_185 * X ^ E := by
   refine (mvPolynomialLePow R y hX hy).trans ?_
-  have hsum : ∑ m ∈ R.support, |(R.coeff m : ℝ)| ≤ ((E : ℝ) + 1) ^ n * RelativeInequalityAtEquivCondition := by
-    calc ∑ m ∈ R.support, |(R.coeff m : ℝ)| ≤ ∑ _m ∈ R.support, (RelativeInequalityAtEquivCondition : ℝ) :=
+  have hsum : ∑ m ∈ R.support, |(R.coeff m : ℝ)| ≤ ((E : ℝ) + 1) ^ n * argumentInProof_185 := by
+    calc ∑ m ∈ R.support, |(R.coeff m : ℝ)| ≤ ∑ _m ∈ R.support, (argumentInProof_185 : ℝ) :=
           sum_le_sum fun m _ => by exact_mod_cast hR.2 m
-      _ = #R.support * (RelativeInequalityAtEquivCondition : ℝ) := by rw [sum_const, nsmul_eq_mul]
-      _ ≤ ((E : ℝ) + 1) ^ n * RelativeInequalityAtEquivCondition := by
+      _ = #R.support * (argumentInProof_185 : ℝ) := by rw [sum_const, nsmul_eq_mul]
+      _ ≤ ((E : ℝ) + 1) ^ n * argumentInProof_185 := by
           refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
           exact_mod_cast supportLeTotalDegree R hR.1
   have hpowImpl : X ^ R.totalDegree ≤ X ^ E := pow_le_pow_right₀ hX hR.1
@@ -238,7 +238,7 @@ private lemma iooBound {z : ℕ} (hz : 1 ≤ z) (N : ℕ) :
 
 theorem hsizeInProof : CorollariesUpdateConditionCondition_29 := by
   classical
-  intro hZImpl n R G E RelativeInequalityAtEquivCondition e hR hsize hG a z hz X hX lo hi hB
+  intro hZImpl n R G E argumentInProof_185 e hR hsize hG a z hz X hX lo hi hB
   obtain ⟨η, antidiagonalTupleInProof_5⟩ : ∃ η : ℝ, 1 / ((a : ℝ) + 1) = η := ⟨_, rfl⟩
   rw [antidiagonalTupleInProof_5] at hB
   have hη : 0 < η := by rw [← antidiagonalTupleInProof_5]; positivity
@@ -247,19 +247,19 @@ theorem hsizeInProof : CorollariesUpdateConditionCondition_29 := by
   simp only [hTailInProof_8] at hZp hZ0
   have hzcImpl : 0 ≤ zc := hTailInProof_8 ▸ Nat.cast_nonneg _
   obtain ⟨K, hLogIdentity_4⟩ : ∃ K : ℕ, (a + 1) * (E + 1) = K := ⟨_, rfl⟩
-  have hconst : (corollariesUpdateCondition_19 n E RelativeInequalityAtEquivCondition e a : ℝ) =
-      RelativeInequalityAtEquivCondition + 2 * e * zc + zc + 2 * e * ((K : ℝ) + 1) := by
+  have hconst : (corollariesUpdateCondition_19 n E argumentInProof_185 e a : ℝ) =
+      argumentInProof_185 + 2 * e * zc + zc + 2 * e * ((K : ℝ) + 1) := by
     rw [← hTailInProof_8, ← hLogIdentity_4]; simp only [corollariesUpdateCondition_19]; push_cast; ring
   have hz0Impl : (0 : ℝ) < z := by exact_mod_cast hz
-  have hFieldTermLeMul : (z : ℝ) ^ (a + 1) + ((E : ℝ) + 1) ^ n * RelativeInequalityAtEquivCondition * 2 ^ E + 1 ≤ X := by
+  have hFieldTermLeMul : (z : ℝ) ^ (a + 1) + ((E : ℝ) + 1) ^ n * argumentInProof_185 * 2 ^ E + 1 ≤ X := by
     have h := hX
     simp only [corollariesUpdateCondition_16] at h
     push_cast at h
     exact h
   have hpowImpl : (0 : ℝ) ≤ (z : ℝ) ^ (a + 1) := by positivity
   have hPowEqOneLeTwoPow : (1 : ℝ) ≤ 2 ^ E := one_le_pow₀ (by norm_num)
-  have hNatDegreeEqCastNonneg : (0 : ℝ) ≤ ((E : ℝ) + 1) ^ n * RelativeInequalityAtEquivCondition := by positivity
-  have hXLePow : ((E : ℝ) + 1) ^ n * RelativeInequalityAtEquivCondition < X := by nlinarith
+  have hNatDegreeEqCastNonneg : (0 : ℝ) ≤ ((E : ℝ) + 1) ^ n * argumentInProof_185 := by positivity
+  have hXLePow : ((E : ℝ) + 1) ^ n * argumentInProof_185 < X := by nlinarith
   have hX1 : 1 ≤ X := by nlinarith
   have maxNonnegative_9 : (z : ℝ) ≤ X ^ η := by
     have h1 : (z : ℝ) ^ (a + 1) ≤ X := by nlinarith
@@ -269,20 +269,20 @@ theorem hsizeInProof : CorollariesUpdateConditionCondition_29 := by
           rw [mul_one_div_cancel (by positivity), Real.rpow_one]
       _ ≤ X ^ η := Real.rpow_le_rpow hpowImpl h1 hη.le
   have hL : 0 < X ^ η := hz0Impl.trans_le maxNonnegative_9
-  by_cases hHsizeIdentity_2 : z < RelativeInequalityAtEquivCondition
-  · have cardFinset : (1 : ℝ) ≤ RelativeInequalityAtEquivCondition / z := by
+  by_cases hHsizeIdentity_2 : z < argumentInProof_185
+  · have cardFinset : (1 : ℝ) ≤ argumentInProof_185 / z := by
       rw [one_le_div hz0Impl]; exact_mod_cast hHsizeIdentity_2.le
-    have scaleInProof_6 : (RelativeInequalityAtEquivCondition : ℝ) ≤ corollariesUpdateCondition_19 n E RelativeInequalityAtEquivCondition e a := by
+    have scaleInProof_6 : (argumentInProof_185 : ℝ) ≤ corollariesUpdateCondition_19 n E argumentInProof_185 e a := by
       rw [hconst]
       have h1 : (0 : ℝ) ≤ 2 * e * zc := by positivity
       have h2 : (0 : ℝ) ≤ 2 * e * ((K : ℝ) + 1) := by positivity
       linarith
     refine le_trans (Nat.cast_le.2 (card_filter_le _ _)) ?_
-    calc (#(Icc lo hi) : ℝ) ≤ RelativeInequalityAtEquivCondition / z * #(Icc lo hi) :=
+    calc (#(Icc lo hi) : ℝ) ≤ argumentInProof_185 / z * #(Icc lo hi) :=
           le_mul_of_one_le_left (Nat.cast_nonneg _) cardFinset
-      _ ≤ corollariesUpdateCondition_19 n E RelativeInequalityAtEquivCondition e a / z * #(Icc lo hi) :=
+      _ ≤ corollariesUpdateCondition_19 n E argumentInProof_185 e a / z * #(Icc lo hi) :=
           mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right scaleInProof_6 hz0Impl.le) (Nat.cast_nonneg _)
-  have hNotLtIdentity : RelativeInequalityAtEquivCondition ≤ z := not_lt.1 hHsizeIdentity_2
+  have hNotLtIdentity : argumentInProof_185 ≤ z := not_lt.1 hHsizeIdentity_2
   obtain ⟨m₁, hm₁⟩ : ∃ m, R.coeff m ≠ 0 := by
     by_contra h
     push Not at h
@@ -294,9 +294,9 @@ theorem hsizeInProof : CorollariesUpdateConditionCondition_29 := by
       simp only [MvPolynomial.coeff_map, eq_intCast] at this
       exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 (this.trans (by simp))
     have h1 := Nat.le_of_dvd (Int.natAbs_pos.2 hm₁) (Int.ofNat_dvd_left.1 hc)
-    have h2 : ((R.coeff m₁).natAbs : ℤ) ≤ RelativeInequalityAtEquivCondition := by
+    have h2 : ((R.coeff m₁).natAbs : ℤ) ≤ argumentInProof_185 := by
       rw [Int.natCast_natAbs]; exact hsize.2 m₁
-    have h3 : (R.coeff m₁).natAbs ≤ RelativeInequalityAtEquivCondition := by exact_mod_cast h2
+    have h3 : (R.coeff m₁).natAbs ≤ argumentInProof_185 := by exact_mod_cast h2
     omega
   obtain ⟨g, hg⟩ : ∃ g : (Fin n → ℤ) → ℤ[X],
       ∀ y, g y = (MvPolynomial.finSuccEquiv ℤ n G).map (MvPolynomial.eval y) :=
@@ -305,7 +305,7 @@ theorem hsizeInProof : CorollariesUpdateConditionCondition_29 := by
     rw [hg]
     exact natDegree_map_le.trans ((MvPolynomial.natDegree_finSuccEquiv G).le.trans
       ((MvPolynomial.degreeOf_le_totalDegree G 0).trans hG))
-  have hK : ∀ N : ℤ, N ≠ 0 → |(N : ℝ)| ≤ ((E : ℝ) + 1) ^ n * RelativeInequalityAtEquivCondition * X ^ E →
+  have hK : ∀ N : ℤ, N ≠ 0 → |(N : ℝ)| ≤ ((E : ℝ) + 1) ^ n * argumentInProof_185 * X ^ E →
       #(N.natAbs.primeFactors.filter fun p : ℕ => X ^ η < (p : ℝ)) ≤ K := by
     intro N hN hNX
     have h := natAbsLeAdd_2 hN hη hX1 hXLePow hNX
@@ -523,7 +523,7 @@ theorem hsizeInProof : CorollariesUpdateConditionCondition_29 := by
         exact_mod_cast (card_union_le _ _).trans (Nat.add_le_add_right (card_union_le _ _) _)
     _ ≤ zc * #B' / X ^ η * h + 2 * e * zc / z * #(Icc lo hi) +
           ∑ y ∈ B', (K : ℝ) * (e * (2 * h / X ^ η)) := add_le_add (add_le_add hA hM) containsSpecialLinearLog
-    _ ≤ corollariesUpdateCondition_19 n E RelativeInequalityAtEquivCondition e a / z * #(Icc lo hi) := by
+    _ ≤ corollariesUpdateCondition_19 n E argumentInProof_185 e a / z * #(Icc lo hi) := by
         rw [sum_const, nsmul_eq_mul, prodMulDistribHprod, hconst]
         have hnum : 0 ≤ zc + 2 * K * e := add_nonneg hzcImpl (by positivity)
         have key : (zc + 2 * K * e) / X ^ η ≤ (zc + 2 * K * e) / z :=
@@ -533,10 +533,10 @@ theorem hsizeInProof : CorollariesUpdateConditionCondition_29 := by
         have hprodImpl : (zc + 2 * K * e) / X ^ η * (h * #B') ≤
             (zc + 2 * K * e) / z * (h * #B') :=
           mul_le_mul_of_nonneg_right key (mul_nonneg listHeightLog hMulNonneg_3)
-        have e2 : (RelativeInequalityAtEquivCondition + 2 * e * zc + zc + 2 * e * ((K : ℝ) + 1)) / z * (h * #B') =
+        have e2 : (argumentInProof_185 + 2 * e * zc + zc + 2 * e * ((K : ℝ) + 1)) / z * (h * #B') =
             (zc + 2 * K * e) / z * (h * #B') + 2 * e * zc / z * (h * #B') +
-              (RelativeInequalityAtEquivCondition + 2 * e) / z * (h * #B') := by ring
-        have hrestImpl : 0 ≤ (RelativeInequalityAtEquivCondition + 2 * e) / z * (h * #B') :=
+              (argumentInProof_185 + 2 * e) / z * (h * #B') := by ring
+        have hrestImpl : 0 ≤ (argumentInProof_185 + 2 * e) / z * (h * #B') :=
           mul_nonneg (div_nonneg (by positivity) hz0Impl.le) (mul_nonneg listHeightLog hMulNonneg_3)
         linarith
 

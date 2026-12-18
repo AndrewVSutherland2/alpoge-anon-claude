@@ -44,7 +44,7 @@ theorem addLeMultiset {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Arithmetic
     rw [hcons]
     have h01Impl : ZeroFreeHalfPlane.subInProof_77 E.toData (d + 1) (m + Multiset.replicate r v) (d + 1) ≤
         ZeroFreeHalfPlane.subInProof_77 E.toData (d + 1) (v ::ₘ (m + Multiset.replicate r v)) (d + 1) :=
-      ZeroFreeHalfPlane.submoduleSystemSubLe_2 E.toData (by omega) v
+      ZeroFreeHalfPlane.comapSections_le_cons E.toData (by omega) v
     refine ⟨hle.trans h01Impl, ?_⟩
     have hstepImpl := ZeroFreeHalfPlane.eNNRealLeRel_2 E hp hoff ℓ d v (m + Multiset.replicate r v)
     rw [relIdentity_10 ℓ (monomialRow p (d + 1)) hle h01Impl]

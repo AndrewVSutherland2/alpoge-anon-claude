@@ -145,7 +145,7 @@ theorem distInlCondition (hn : 0 < R.n) (F : S.ProjectiveVarietiesRealConditionD
     rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, MetricSpaceZeroMulActionCombClass.powEqFinrank, MetricSpaceZeroMulActionCombClass.powEqFinrank]
     exact (S.valuationLePow_3.matrixEqMin (evalEqZero_3.mvPolynomialDvdAeval hNeInProof h₂ unit hL) w w).trans (S.valuationLePow_3.matrixEqMin evalEqZero_3 w w).symm
   have evalBoundInProof := distBound_135 S hN (fun v p => S.A.reduceFiltration p.2 ((F.E p.1).z v)) (fun v => updateZMod_2 S E α γ w (N v)) s₁ s₂
-  obtain ⟨lower, isOpenMemTarget⟩ := comapSubmoduleIdentity_7 hk hx hz (evalBoundInProof.mono fun _ hp => hp.1) (F.tendstoGtDist_12 hZImpl hNeInProof hE)
+  obtain ⟨lower, isOpenMemTarget⟩ := limit_pairing_ge_and_dist_le hk hx hz (evalBoundInProof.mono fun _ hp => hp.1) (F.tendstoGtDist_12 hZImpl hNeInProof hE)
     (by simpa only [← sub_div] using (tendstoGtLam_4 S fun j => w (α, j)).sub (tendstoGtLam_4 S fun j => w (γ, j)))
     (univBound_2 S w hE hNeInProof hN h₂ unit) (updateZModBound S w hn hE hNeInProof hN hw h₂ unit)
   refine ⟨x, y, rep, fibre, ?_, ?_, isOpenMemTarget⟩

@@ -41,10 +41,10 @@ theorem idealSpan_32 (h3 : 3 < p) (o : Δ.subringInProof_3 ρ U ev g) {t : e.w.V
 theorem NormedAddCommGroupNormedSpaceAddData.on (E : NormedAddCommGroupNormedSpaceAddData e) (N : mulIdentity_60 e.toLoc Δ.a (subMemSubmodule Δ.c) Δ.F Δ.k⁻¹) (r1 : (p : ℝ)⁻¹ ≤ ρ) (o : Δ.subringInProof_3 ρ U ev g) {Y Z}
     (y : PrimrecPrimrecRelCondition e.H Δ.a (Ideal.span {(p : e.w.V)}) ev evalEqZero_5 Y) (t : ad e.H.L _ Z ^ 3 = 0) (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (ex e.H (-Z) * 1 * Y⁻¹)) :
     (∃ Q, ElimInrCondition_2 U g (morGt e Z) Q) ∧ ∀ Q, ElimInrCondition_2 U g (morGt e Z) Q → Δ.subringInProof_3 ρ Q evalEqZero_5 (g * comapIffValuation e Y⁻¹) := by
-  obtain ⟨r, v1, v2, v3, gLePow, isDedekindDomainHeightOneSpectrum⟩ := o
+  obtain ⟨r, v1, v2, v3, gLePow, argumentInProof_181⟩ := o
   have w := E.elimBound.2 p e.toLoc
   have ackBound_6 : DerivationSubmoduleDiagonalCondition e.H ⊤ Δ.k := ⟨Δ.iso.1, fun _ _ _ => trivial⟩
-  obtain ⟨Y', y', -⟩ := ((E.K ⊤).ty _ _ _ (subalgebraSubring isDedekindDomainHeightOneSpectrum.1) _ _ _ (ev.comp Δ.F) (evalEqZero_5.comp Δ.F) E.idealSpan fun f => y.1 _).1
+  obtain ⟨Y', y', -⟩ := ((E.K ⊤).ty _ _ _ (subalgebraSubring argumentInProof_181.1) _ _ _ (ev.comp Δ.F) (evalEqZero_5.comp Δ.F) E.idealSpan fun f => y.1 _).1
   have q := N _ _ _ _ _ Y Y' E.idealSpan y.1 y y'
   rw [evalIff_3 (analyticAtGtDet ackBound_6), evalIff_3 (analyticAtGtDet ackBound_6)] at q
   replace q := congrArg (·⁻¹) q
@@ -54,7 +54,7 @@ theorem NormedAddCommGroupNormedSpaceAddData.on (E : NormedAddCommGroupNormedSpa
   have gi := mul_mem gLePow ((E.subgroupEquiv_2 e.ι (E.subgroupEquiv_2 e.ι (matrixValuationSubring.isOpenMemTarget (map_natCast e.ι _ ▸ isUnitMemMaximalIdeal.map e.ι) ay.1 ay.2)).2.1).2.2 e.w.V.subtype)
   have pf := perfectFieldResidueField (x := e.ι) (x' := evalEqZero_5.comp MvPowerSeries.C) w.2.2.2.1 w.2.2.2.2.1.2 E.v fun x => by rw [← v1]; exact y.1 _
   rw [mul_one] at fl
-  refine (E.mk' t (E.subgroupEquiv_2 (e.K.subtype.comp e.W.subtype) gLePow).1.1.1 (aevalIdentity_7 ackBound_6 ev) (kerRange Δ.iso.2.1 _) isDedekindDomainHeightOneSpectrum y' (by
+  refine (E.mk' t (E.subgroupEquiv_2 (e.K.subtype.comp e.W.subtype) gLePow).1.1.1 (aevalIdentity_7 ackBound_6 ev) (kerRange Δ.iso.2.1 _) argumentInProof_181 y' (by
     rw [mul_assoc, q, ← mul_assoc]; exact mulEqSubmodule fl (kerRange Δ.iso.2.1 _))).imp_right fun m Q s =>
     ⟨powBoundInProof_82 E.submoduleSubgroup r s.1.1, DFunLike.congr_fun pf, fun j => ?_, v3, gi, ?_⟩
   · rw [← sub_add_cancel (evalEqZero_5 _) (ev (X j))]

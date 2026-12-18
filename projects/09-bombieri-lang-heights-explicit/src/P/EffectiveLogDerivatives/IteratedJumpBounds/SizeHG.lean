@@ -1,5 +1,5 @@
 module
-public import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+public import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 public import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 public import P.EffectiveVojtaInequality.ModelProximityRelations.LiftCondition10
 

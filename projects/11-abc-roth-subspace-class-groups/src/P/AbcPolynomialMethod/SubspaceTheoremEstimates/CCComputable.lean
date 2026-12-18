@@ -15,7 +15,7 @@ import P.AbcPolynomialMethod.SubspaceTheoremEstimates.BlockSizePowTwo
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.OneLeCastCastNonneg
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.InlInr
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.MvPolynomial
-import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ArithmeticRoth2
+import P.AbcPolynomialMethod.SubspaceTheoremEstimates.SubspaceConstantInequality
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.FinrankPosLogDiscr
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.NumberFieldEqInfinitePlace
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.MatrixMulVecLin
@@ -26,7 +26,7 @@ import P.AbcPolynomialMethod.SubspaceTheoremEstimates.EqZeroOrPosEquiv
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.LamIsUnit
 import P.AbcPolynomialMethod.SubspaceTheoremHeights.LamDim
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.FinitePlaceMaximalIdeal
-import P.AbcPolynomialMethod.SubspaceTheoremEstimates.ArithmeticRoth
+import P.AbcPolynomialMethod.SubspaceTheoremEstimates.GaloisClosureDiscriminantBound
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.OrderEmbOfFinRangeOrderEmbOfFin
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.FinrankDim
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.FinrankSubmodule
@@ -61,11 +61,11 @@ def explicitBounds_103 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ := kappa30
     (kappa29 (kappa31 explicitBounds_48 DiscrNeZeroZsmulEqMulTheory.explicitBounds_14)
     kappa28)
 
-def arithmeticRothExplicitBounds_2 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ := arithmeticRoth_26 explicitBounds_103
+def explicitThresholdCoeff : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ := fullExponentConstant explicitBounds_103
 
 def maxInProof_89 (n R d t : ℕ) : ℕ :=
   max (matrixBlockSize explicitBounds_103 kappa34 (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d =>
-      d) kappa36 n R d t) (arithmeticRoth_21 n)
+      d) kappa36 n R d t) (orthogonalHeightFactor n)
 
 theorem hcArithmetic_5 : PrimeWittVectorCondition_20 :=
   hcomapEqHh_2 hcArithmetic powPosOut_2 powPosOut
@@ -89,7 +89,7 @@ theorem normLePadicAlgCl : NumberFieldFinrankCondition_32 (kappa35 kappa34) := l
 section
 
 theorem hcArithmetic_4 : PrimeWittVectorCondition_12 :=
-  inlInr_52 hcArithmetic_5 infinitePlaceHaveI arithmeticRoth_41 elimInrHsupp
+  inlInr_52 hcArithmetic_5 infinitePlaceHaveI halfKappa22_bounds elimInrHsupp
 
 theorem blockSizeCardCondition : NumberFieldFinrankCondition_25 explicitBounds_103 :=
   blockSizeInProof_3 cardCondition_19 DiscrNeZeroZsmulEqMulTheory.arithmeticInProof_72
@@ -98,18 +98,18 @@ theorem blockSizeCardCondition : NumberFieldFinrankCondition_25 explicitBounds_1
     logDiscr_10 finrankPosHsmulHbasic (hcArithmetic_4)
         finrankPos_4
 
-theorem logDiscr_20 : NumberFieldFinrankCondition_19 arithmeticRothExplicitBounds_2 := logDiscr_11 _ (blockSizeCardCondition)
+theorem logDiscr_20 : NumberFieldFinrankCondition_19 explicitThresholdCoeff := logDiscr_11 _ (blockSizeCardCondition)
 
-theorem logDiscrLamLogGt_2 : ArithmeticRothCondition_6 (matrixBlockSize arithmeticRothExplicitBounds_2 kappa34 (kappa33
+theorem logDiscrLamLogGt_2 : SubspaceWith (matrixBlockSize explicitThresholdCoeff kappa34 (kappa33
     kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) :=
-  arithmeticRoth_40 (logDiscr_20) lamLogDiscr hhhListHeight infMatrixIsUnit lamLog_3
+  exists_hyperplane_of_steps (logDiscr_20) lamLogDiscr hhhListHeight infMatrixIsUnit lamLog_3
       explicitBounds_90 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv normLePadicAlgCl
           finrankDim_3 finrankSubmodule dGt
     logDiscr_8
 
-theorem explicitBounds_93 : ArithmeticRothCondition_18 := fun n R d t hn => ⟨_, logDiscrLamLogGt_2 n R d t hn⟩
+theorem explicitBounds_93 : QualitativeSubspace := fun n R d t hn => ⟨_, logDiscrLamLogGt_2 n R d t hn⟩
 
-theorem adjoinMembershipGtFactorial_2 : ArithmeticRothCondition_4 (adjoinMembership_6 arithmeticRothExplicitBounds_2 kappa34 (kappa33
+theorem adjoinMembershipGtFactorial_2 : IntSubspaceWith (adjoinMembership_6 explicitThresholdCoeff kappa34 (kappa33
     kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36 factorialInProof_55) :=
   adjoinMembership_7 (logDiscr_20) lamLogDiscr hhhListHeight infMatrixIsUnit lamLog_3
       explicitBounds_90 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv normLePadicAlgCl
@@ -117,30 +117,30 @@ theorem adjoinMembershipGtFactorial_2 : ArithmeticRothCondition_4 (adjoinMembers
     logDiscr_8 hdiscFinrank factorialInProof_110
     toAlgebraInProof toAlgebraInProof_2 neIffHy
 
-theorem explicitBounds_100 : ArithmeticRothCondition_31 := fun n R d t hn => ⟨_, adjoinMembershipGtFactorial_2 n R d t hn⟩
+theorem explicitBounds_100 : QualitativeIntSubspace := fun n R d t hn => ⟨_, adjoinMembershipGtFactorial_2 n R d t hn⟩
 
-theorem logDiscrLamLogGt : ArithmeticRothCondition_10 (matrixBlockSize arithmeticRothExplicitBounds_2 kappa34 (kappa33
-    kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) arithmeticRoth_64 :=
-  arithmeticRoth_42 (logDiscr_20) lamLogDiscr submoduleZMod_72 infMatrixIsUnit lamLog_3
+theorem logDiscrLamLogGt : SubspaceSmallHyperplaneWith (matrixBlockSize explicitThresholdCoeff kappa34 (kappa33
+    kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) hyperplaneHeightFactor :=
+  exists_hyperplane_listHeight_of_steps (logDiscr_20) lamLogDiscr submoduleZMod_72 infMatrixIsUnit lamLog_3
       explicitBounds_90 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv normLePadicAlgCl
           finrankDim finrankSubmodule
     dGt logDiscr_8 heightLogHeight_2
 
-theorem arithmeticRoth_125 : ArithmeticRothCondition_27 :=
-  ⟨arithmeticRoth_64, fun n R d t hn => ⟨_, logDiscrLamLogGt n R d t hn⟩⟩
+theorem exists_subspaceBound_listHeight : QualitativeSubspaceSmallHyperplane :=
+  ⟨hyperplaneHeightFactor, fun n R d t hn => ⟨_, logDiscrLamLogGt n R d t hn⟩⟩
 
 theorem computableConditionGt_3 : ComputableCondition_11 (matrixBlockSize explicitBounds_103 kappa34
-    (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) arithmeticRoth_21 :=
-  computableCondition_4 (blockSizeCardCondition) lamLogDiscr_2 submoduleZModArithmeticRoth infMatrixIsUnit
+    (kappa33 kappa32) (kappa35 kappa34) (fun _ _ d => d) kappa36) orthogonalHeightFactor :=
+  computableCondition_4 (blockSizeCardCondition) lamLogDiscr_2 subspaceInequality_of_steps infMatrixIsUnit
       lamLog_3 explicitBounds_90 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv
           normLePadicAlgCl finrankDim
     finrankSubmodule dGt logDiscr_8
 
 theorem computableCondition_95 : ComputableCondition_26 :=
-  ⟨arithmeticRoth_21, fun n R d t hn => ⟨_, computableConditionGt_3 n R d t hn⟩⟩
+  ⟨orthogonalHeightFactor, fun n R d t hn => ⟨_, computableConditionGt_3 n R d t hn⟩⟩
 
 theorem computableConditionMax_3 : ComputableCondition_12 (maxInProof_89) :=
-  computableConditionGtMax (blockSizeCardCondition) lamLogDiscr_2 submoduleZModArithmeticRoth infMatrixIsUnit
+  computableConditionGtMax (blockSizeCardCondition) lamLogDiscr_2 subspaceInequality_of_steps infMatrixIsUnit
       lamLog_3 explicitBounds_90 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv
           normLePadicAlgCl finrankDim
     finrankSubmodule dGt logDiscr_8 heightLogHeight_2
@@ -236,7 +236,7 @@ theorem computableGt_149 :
   computableInProof_9 _ kappa28 computableInProof_136 computableCondition_11
 
 theorem computableGt_146 :
-    Computable fun p : ℕ × ℕ × ℕ × ℕ × ℕ => arithmeticRothExplicitBounds_2 p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 :=
+    Computable fun p : ℕ × ℕ × ℕ × ℕ × ℕ => explicitThresholdCoeff p.1 p.2.1 p.2.2.1 p.2.2.2.1 p.2.2.2.2 :=
   coeffIdentity (computableGt_30 (C := explicitBounds_103) computableGt_149 Computable.fst (Computable.fst.comp
       Computable.snd)
       (Computable.fst.comp (Computable.snd.comp Computable.snd))
@@ -296,7 +296,7 @@ theorem computableCondition_116 : ComputableCondition_19 :=
 theorem computableGtComputable_8 : ComputableComputableCondition_3 :=
   computableGtComputable computableGt_149 computableGt_52 computableGt_121 computableGt_73
       computableGt_97 computableInProof_35 (blockSizeCardCondition) lamLogDiscr_2
-    submoduleZModArithmeticRoth infMatrixIsUnit lamLog_3 explicitBounds_90 matrixIdentity_99 matrixDetApply
+    subspaceInequality_of_steps infMatrixIsUnit lamLog_3 explicitBounds_90 matrixIdentity_99 matrixDetApply
         matrixDetApply_2 cardUniv normLePadicAlgCl finrankDim
             finrankSubmodule dGt
     logDiscr_8

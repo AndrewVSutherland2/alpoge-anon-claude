@@ -1,6 +1,6 @@
 module
 public import P.EffectiveHeightBounds.KappaConstants.ComputableConditionCondition
-public import P.EffectiveHeightBounds.KappaConstants.SubmoduleZModArithmeticRoth
+public import P.EffectiveHeightBounds.KappaConstants.SubspaceInequalityOfSteps
 @[expose] public section
 
 noncomputable section

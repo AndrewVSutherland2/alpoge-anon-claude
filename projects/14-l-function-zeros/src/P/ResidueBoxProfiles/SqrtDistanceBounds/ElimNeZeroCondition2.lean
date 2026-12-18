@@ -70,30 +70,30 @@ theorem mvPolynomialDvdAeval : ElimNeZeroCondition_11 := by
   obtain ⟨labOfApply, hMatrixConditionGt⟩ := hK hN hRK hl hLLeU J
   obtain ⟨hBox_24, hBox_26⟩ := hK hN hRK hl₂ hLogIdentity_355 J₂
   clear hK
-  have hρ : ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0) : ℝ) ≠ 0 := by
-    have : artinLSeriesCutOutInWeight_2 β r ≠ 0 := by
-      unfold artinLSeriesCutOutInWeight_2
+  have hρ : ((interpDenominator β r : ℝ≥0) : ℝ) ≠ 0 := by
+    have : interpDenominator β r ≠ 0 := by
+      unfold interpDenominator
       have := hN.hOneLeR
       omega
     exact_mod_cast this
   have valuationAlgebraMap_5 : ∀ {q hNeZero_2 : ℕ} [NeZero q] [NeZero hNeZero_2]
       (hMatrixIdentity_15 : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc hNeZero_2 ((matrixInProof_93 (β := β) h η k₀ x).of_applyInProof h η))
       (artinLSeriesCutOutInWeight_11 : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc hNeZero_2 (ArtinLSeries.ProductFamilyEstimates.matrixInProof_102.dotProductInProof h η β r k₀ (x.1.2 : ℕ) (x.2 : ℕ))),
-      FamilyOperations.CondSuccCondition (FamImpl.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) (FamImpl.pi fun x => (hMatrixIdentity_15 x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) artinLSeriesCutOutInWeight_11)
-          ((artinLSeriesCutOutInWeight_2 β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) →
+      FamilyOperations.CondSuccCondition (FamImpl.smul (interpDenominator β r : ℝ≥0) (FamImpl.pi fun x => (hMatrixIdentity_15 x).toNeZeroSubmoduleZModDigitsData.toFamImpl)) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) artinLSeriesCutOutInWeight_11)
+          ((interpDenominator β r : ℝ) * ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) →
         FamilyOperations.CondSuccCondition (setoidInProof (Φ := Φ) (β := β) (r := r) (some (onePointZMod_3 v)) q (FamImpl.pi fun x => (hMatrixIdentity_15 x).toNeZeroSubmoduleZModDigitsData.toFamImpl))
-          (FamImpl.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)
+          (FamImpl.smul ((interpDenominator β r : ℝ≥0)⁻¹)
             (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => q) (some (onePointZMod_3 v)) (2 * r : ℝ≥0) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) artinLSeriesCutOutInWeight_11)))
           (ResidueFamilyEstimates.oneInProof sc 1 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) := by
     intro q hNeZero_2 _ _ hMatrixIdentity_15 artinLSeriesCutOutInWeight_11 hJq X hX
-    have hn := FamilyOperations.CondSuccCondition.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)
+    have hn := FamilyOperations.CondSuccCondition.smul ((interpDenominator β r : ℝ≥0)⁻¹)
       (ShiftedCoefficientFamilies.evalIdentity_33 (q' := fun _ : SubringOrderExponentTestData Φ β r => q) (some (onePointZMod_3 v)) (2 * r : ℝ≥0) hJq)
-    have hLeTransIdentity_4 : (artinLSeriesCutOutInWeight_2 β r : ℝ) ≠ 0 := by exact_mod_cast hρ
+    have hLeTransIdentity_4 : (interpDenominator β r : ℝ) ≠ 0 := by exact_mod_cast hρ
     refine (hn X hX).trans (le_of_eq ?_)
     rw [NNReal.coe_inv, NNReal.coe_natCast, ← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hLeTransIdentity_4, one_mul]
   have hS := hP hN hRP hOneLeMul_3 elimInProof_179 hY hAddBound_19 hl hLLeU hl₂ hLogIdentity_355 labOfApply hBox_24 v A B hAB
   clear hP
-  set realInProof_142 : ℝ≥0 := (artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹ with integrableInProof_22
+  set realInProof_142 : ℝ≥0 := (interpDenominator β r : ℝ≥0)⁻¹ with integrableInProof_22
   set x₂ := (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q₂) (some (onePointZMod_3 v)) (2 * r : ℝ≥0) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) hBox_24)).Y A
   set y₁ := (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q) (some (onePointZMod_3 v)) (2 * r : ℝ≥0) (ShiftedCoefficientFamilies.famZMod (2 * r : ℝ≥0) labOfApply)).Y B
   set y₂ := (ShiftedCoefficientFamilies.evalIdentity_2 (fun _ : SubringOrderExponentTestData Φ β r => Q₂) (some (onePointZMod_3 v)) (2 * r : ℝ≥0)
@@ -101,8 +101,8 @@ theorem mvPolynomialDvdAeval : ElimNeZeroCondition_11 := by
   have algebraMapInProof_148 : (realInProof_142 : ℝ) ≤ 1 := by
     rw [integrableInProof_22, NNReal.coe_inv]
     refine inv_le_one_of_one_le₀ ?_
-    have : 1 ≤ artinLSeriesCutOutInWeight_2 β r := by
-      unfold artinLSeriesCutOutInWeight_2
+    have : 1 ≤ interpDenominator β r := by
+      unfold interpDenominator
       have := hN.hOneLeR
       omega
     exact_mod_cast this

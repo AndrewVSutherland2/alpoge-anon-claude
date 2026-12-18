@@ -130,7 +130,7 @@ theorem nNeAddSubgroup (a : ZmultiplesCarrier (Fin g)) : ∃ n ≠ 0, n • a �
 theorem zIdentity_9 (ha : a ∈ X.lattice) (hb : b ∈ X.lattice) : ∃ z : ℤ, subIsSymm a b = z :=
   ExplicitAbelianVarieties.zIdentity_9 (X.le ha) (X.le hb)
 
-theorem relativeInequalityAtGtInl (σ : Γ) (n₀ : n ≠ 0) (a : ZmultiplesCarrier (Fin g)) : ∃ a', MatrixAlgCondition (X.action σ) n a a' := by
+theorem exists_matrixAlgCondition (σ : Γ) (n₀ : n ≠ 0) (a : ZmultiplesCarrier (Fin g)) : ∃ a', MatrixAlgCondition (X.action σ) n a a' := by
   obtain ⟨y, hy⟩ := QuotientAddGroup.mk_surjective (X.action σ ((n : ℚ)⁻¹ • a : ZmultiplesCarrier (Fin g)))
   exact ⟨n • y, by rw [MatrixAlgCondition, smul_comm, aIdentity_9 n₀, hy]⟩
 
@@ -142,7 +142,7 @@ theorem actionInProof_10 (h : MatrixAlgCondition (X.action σ) n a a') : MatrixA
 
 theorem latticeMembership (σ : Γ) (n₀ : n ≠ 0) (a' : ZmultiplesCarrier (Fin g)) :
     ∃ a, MatrixAlgCondition (X.action σ) n a a' ∧ ∀ m : ℕ, m • a' ∈ X.lattice → m • a ∈ X.lattice :=
-  (relativeInequalityAtGtInl σ⁻¹ n₀ a').imp fun _ h => ⟨by simpa only [inv_inv] using actionInProof_10 h, fun _ => h.lMembership n₀⟩
+  (exists_matrixAlgCondition σ⁻¹ n₀ a').imp fun _ h => ⟨by simpa only [inv_inv] using actionInProof_10 h, fun _ => h.lMembership n₀⟩
 
 theorem pairingMonoEq {b b' : ZmultiplesCarrier (Fin g)} (n₀ : n ≠ 0) (ha : n • a ∈ X.lattice) (hb : n • b ∈ X.lattice)
     (h : MatrixAlgCondition (X.action σ) (2 * n) a a') (h' : MatrixAlgCondition (X.action σ) (2 * n) b b') :
@@ -150,8 +150,8 @@ theorem pairingMonoEq {b b' : ZmultiplesCarrier (Fin g)} (n₀ : n ≠ 0) (ha : 
   obtain ⟨m, m₀, e⟩ := X.pairing σ a b
   have n₁ : 2 * n ≠ 0 := by positivity
   have N₀ : 2 * n * m ≠ 0 := by positivity
-  obtain ⟨x, hx⟩ := relativeInequalityAtGtInl (X := X) σ N₀ a
-  obtain ⟨y, hy⟩ := relativeInequalityAtGtInl (X := X) σ N₀ b
+  obtain ⟨x, hx⟩ := exists_matrixAlgCondition (X := X) σ N₀ a
+  obtain ⟨y, hy⟩ := exists_matrixAlgCondition (X := X) σ N₀ b
   rw [e x y (hx.mono N₀ (dvd_mul_left _ _)) (hy.mono N₀ (dvd_mul_left _ _))]
   obtain ⟨l, hl, rfl⟩ := h.aEqAdd (hx.mono N₀ (dvd_mul_right _ _)) n₁
   obtain ⟨l', hl', rfl⟩ := h'.aEqAdd (hy.mono N₀ (dvd_mul_right _ _)) n₁

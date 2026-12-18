@@ -31,7 +31,7 @@ theorem sumLeFinrank_2 (hB : ElimInrCondition x θ a b) {g : HeightOneSpectrum (
         have := valuationIdentityLeLog h0 S
         nlinarith
 
-theorem subEqSubmoduleSystem_2 (hP : NumberFieldIdealCondition) (hB : ElimInrCondition x θ a b)
+theorem exists_small_with_valuations (hP : NumberFieldIdealCondition) (hB : ElimInrCondition x θ a b)
     (hS : ∀ v ∈ S, a * b * (a + b) ∈ v.asIdeal ∧ valuationIdentity v (![a, b, a + b] f.fieldIdentity) = valuationIdentity v (![b, a, a] f.fieldIdentity) + m v ∧
       SignIdentityWittVectorCondition f (m v) (multiplicityAsIdeal v) (y v)) :
     ∃ π : 𝓞 F, π ≠ 0 ∧ varLocalHeight π ≤ 7 * θ ∧ (∀ v ∈ S, valuationIdentity v π = y v) ∧
@@ -369,7 +369,7 @@ theorem zModIdentity_25 (hR : ArithmeticAllDegreesFormCondition_7) (hT : Kaehler
           valuationIdentity v L ≤ valuationIdentity v (![b, a, a] f.fieldIdentity) + multiplicityAsIdeal v + 1) := by
   have hθ := valueNonneg_50 hB
   obtain ⟨hAlgebraMapNeZero, hValueNeZero_41, hPosLog_2, hFieldIdentity_13, -⟩ := addNeHeightOneSpectrum hB f.fieldIdentity
-  obtain ⟨π, hπ, hMulBound_43, hAbsNormEqZeroIff_2, hAbsNormEqZeroIff_3⟩ := subEqSubmoduleSystem_2 hP hB hS
+  obtain ⟨π, hπ, hMulBound_43, hAbsNormEqZeroIff_2, hAbsNormEqZeroIff_3⟩ := exists_small_with_valuations hP hB hS
   obtain ⟨A, hA0Impl, hIndexNeSubgroup, linearMapFstAdd, sAImpl, specInProof, basisInProof_18⟩ : ∃ A : 𝓞 F, (f.shift = false → A = 0) ∧
       (if f.shift then ![a, b, a + b] f.fieldIdentity - A * ![b, a, a] f.fieldIdentity else ![a, b, a + b] f.fieldIdentity) ≠ 0 ∧
       varLocalHeight (if f.shift then ![a, b, a + b] f.fieldIdentity - A * ![b, a, a] f.fieldIdentity else ![a, b, a + b] f.fieldIdentity) ≤

@@ -11,7 +11,7 @@ import P.AbcPolynomialMethod.AuxiliaryPolynomialHouses.HsmulHbasic
 import P.AbcPolynomialMethod.AuxiliaryPolynomialHouses.Ideal
 import P.AbcPolynomialMethod.AuxiliaryPolynomialHouses.CountablePolynomialHNsubH
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.ExplicitBounds
-import P.AbcPolynomialMethod.AuxiliaryPolynomialHouses.ArithmeticRoth
+import P.AbcPolynomialMethod.AuxiliaryPolynomialHouses.SubspaceConstantInequality
 import P.AbcPolynomialMethod.AuxiliaryPolynomialWeights.HhSubmoduleRangeDsimp
 import P.AbcPolynomialMethod.AuxiliaryPolynomialWeights.Subfield2
 import P.AbcPolynomialMethod.AuxiliaryPolynomialHouses.ChartHcomapEq
@@ -31,11 +31,11 @@ theorem arithmeticInProof_39 (aux : PrimeCharPCondition_106) (chartImpl : Matrix
   explicitBounds_89 (chartHcomapEq aux chartImpl powPosOut monotoneDepFactorial
       elimInrHsupp_2
     hhSubmoduleRangeDsimp_2 chartHcomapEq_2) infinitePlaceHaveI
-        arithmeticRoth_41
+        halfKappa22_bounds
     elimInrHsupp_2
 
 def explicitBounds_109 : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
-  arithmeticRothExplicitBounds (kappa30 fun N q d t u => (2 ^ explicitBounds_88 N q d t u + 1) * (kappa28Impl N q d t u + 1))
+  shiftedThresholdCoeff (kappa30 fun N q d t u => (2 ^ explicitBounds_88 N q d t u + 1) * (kappa28Impl N q d t u + 1))
 
 theorem logDiscrArithmetic (alg : PrimeWittVectorCondition_21) : NumberFieldFinrankCondition_19 explicitBounds_109 := by
   refine logDiscr_15 _ (replacePLift_2 _
@@ -152,7 +152,7 @@ theorem singleBoundBound {n R d t : ℕ} (hn : 2 ≤ n) : matrixBlockSize explic
 
 theorem arithmeticAux (aux : PrimeCharPCondition_106) (chartImpl : MatrixLinearIndependentCondition_3) : SingleBoundCondition :=
   fun n R d t hn K _ _ hd L T infinitePlaceInProof_42 submoduleZMod_2 hF x hx h₁ h₂ =>
-    arithmeticRoth_42 (logDiscrArithmetic (arithmeticInProof_39 aux chartImpl)) lamLogDiscr
+    exists_hyperplane_listHeight_of_steps (logDiscrArithmetic (arithmeticInProof_39 aux chartImpl)) lamLogDiscr
         submoduleZMod_72
     infMatrixIsUnit lamLog_3 explicitBounds_90 matrixIdentity_99 matrixDetApply matrixDetApply_2 cardUniv normLePadicAlgCl
     finrankDim finrankSubmodule dGt

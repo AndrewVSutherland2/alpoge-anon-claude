@@ -28,7 +28,7 @@ theorem admissibleInProof (o : Ω) : (V.X o).SpanEqSubmoduleSpanReductionData (V
 theorem evalIdentity_32 (c : s.σ.Γ) : ∃ G : V.SubringCarrier[X][Y], G.Monic ∧
     ∀ o, (V.C o).G c = G.map (mapRingHom (subringInProof_31.valueImpl o)) := by
   obtain ⟨G, hm, -, hG⟩ := existsSubringMonic s.σ.two_le V.admissibleInProof (V.mapRingHomIdentity_12 c)
-  exact ⟨G, hm, fun o => ((V.C o).rangeInProof c).fieldIdentity_2.isomorphicImpl (hG o).fieldIdentity_2⟩
+  exact ⟨G, hm, fun o => ((V.C o).rangeInProof c).fieldIdentity_2.unique (hG o).fieldIdentity_2⟩
 
 theorem subringBound_23 (c c' : s.σ.Γ) : V.subringInProof_187 c ≤ V.subringInProof_187 c' := by
   obtain ⟨hx, hy⟩ := laGt s.σ.two_le V.admissibleInProof (V.mapRingHomIdentity_12 c') (V.normLePow c)

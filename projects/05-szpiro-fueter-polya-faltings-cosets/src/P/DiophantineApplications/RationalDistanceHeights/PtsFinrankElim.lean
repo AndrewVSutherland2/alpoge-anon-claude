@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Corollaries.EffectiveNumberFieldBounds
 
-open Polynomial Arithmetic.V.EffectiveForm AbcStatement HeightOneSpectrumIsDedekindDomainTheory
+open Polynomial Arithmetic.V.EffectiveForm AbcStatement RationalDistanceHeights
 
 variable {F : Type} [Field F]
 
@@ -90,7 +90,7 @@ private theorem powBoundInProof_946 {G : ℕ → ℕ} (h : ValuationCondition G)
 theorem ptsFinrankElim : LiftCondition_166 := by
   intro G G' hG hUnivIdentity_2 g F _ _ x y hx hy
   obtain ⟨A₀, B₀, hAB₀, hA₀, hB₀, h₀⟩ :=
-    HeightOneSpectrumIsDedekindDomainTheory.ptsFinrank F 20 10 (fun i ↦ (x i, y i)) (by norm_num)
+    RationalDistanceHeights.ptsFinrank F 20 10 (fun i ↦ (x i, y i)) (by norm_num)
   set v₀ : Fin 11 ⊕ Fin 11 → F := Sum.elim (fun k ↦ A₀.coeff k) fun k ↦ B₀.coeff k
   obtain ⟨j, hj⟩ : ∃ j, v₀ j ≠ 0 := by
     by_contra! hvImpl

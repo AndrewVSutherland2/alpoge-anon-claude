@@ -1,7 +1,7 @@
 module
 
 public import P.ResidueBoxFamilies.ProductApproximation.FamZMod3
-public import P.ResidueBoxFamilies.RationalPointProperty.ZModGtRestrict
+public import P.ResidueBoxFamilies.RationalPointProperty.DistLeAddComap
 
 @[expose] public section
 

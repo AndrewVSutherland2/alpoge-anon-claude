@@ -148,7 +148,7 @@ theorem MatrixTranslateIsSymmPhaseCases.eqvInProof_13 (S : ZModPlaceHpRecData Pr
     exact (sum_eq_zero fun x' _ => not_not.1 fun h2 =>
       h ⟨x', (ite_ne_right_iff.1 h2).2, (ite_ne_right_iff.1 h2).1⟩).symm
 
-theorem MatrixTranslateIsSymmPhaseCases.locComapSubmodule (h : b.V → a.V) (hy : ∀ v, b.y v = a.y (h v)) (f : ∀ v, a.X v → ℚ)
+theorem MatrixTranslateIsSymmPhaseCases.of_pullback (h : b.V → a.V) (hy : ∀ v, b.y v = a.y (h v)) (f : ∀ v, a.X v → ℚ)
     (r : ∀ v, a.X (h v) → b.X v) (hT : ∀ z, a.T z = (∏ v, f v (z v)) * b.T fun v => r v (z (h v)))
     (hw : ∀ z, a.T z ≠ 0 → a.supportLeUniv z ≤ b.supportLeUniv fun v => r v (z (h v))) : a.MatrixTranslateIsSymmPhaseCases b := by
   classical
@@ -172,7 +172,7 @@ theorem MatrixTranslateIsSymmPhaseCases.finiteRangeBddAbove (h : b.V → a.V) (h
     (h0 : ∀ z, a.T z ≠ 0 → ∀ v, p v (z v))
     (hw : ∀ z, a.T z ≠ 0 → a.supportLeUniv z ≤ b.supportLeUniv fun v => r v (z (h v))) : a.MatrixTranslateIsSymmPhaseCases b := by
   classical
-  refine MatrixTranslateIsSymmPhaseCases.locComapSubmodule h hy (fun v x => if p v x then 1 else 0) r (fun z => ?_) hw
+  refine MatrixTranslateIsSymmPhaseCases.of_pullback h hy (fun v x => if p v x then 1 else 0) r (fun z => ?_) hw
   rw [Fintype.prod_boole]
   split_ifs with hz
   · rw [one_mul, hT z hz]

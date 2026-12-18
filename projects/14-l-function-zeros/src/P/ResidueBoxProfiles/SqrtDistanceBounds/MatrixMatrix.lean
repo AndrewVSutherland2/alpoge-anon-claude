@@ -1,5 +1,5 @@
 module
-public import P.ResidueConePoints.TransvectionCones.MatrixBound
+public import P.ResidueConePoints.TransvectionCones.IsUniformLocalOfPi
 public import P.ResidueBoxProfiles.ShiftedFamilyCores.MulVec
 
 @[expose] public section

@@ -7,7 +7,7 @@ public import P.ArtinLFunctions.ArtinLSeriesFactorization.Ideal
 
 @[expose] public section
 
-namespace ArtinLSeries.GalIsDedekindDomainTheory
+namespace ArtinLSeries.LogEulerProduct
 
 open NumberField IsDedekindDomain
 
@@ -39,4 +39,4 @@ theorem expIdentity_72 [IsGalois K L] (ψ : Gal(L/K) →* ℂˣ) (c : NumberFiel
     ← e.tsum_eq (fun P => -Complex.log (1 - ExpTsumPrimesLogEqTsumNatCastMulTheory.idealInProof_37 c s P.1))]
   rfl
 
-end ArtinLSeries.GalIsDedekindDomainTheory
+end ArtinLSeries.LogEulerProduct

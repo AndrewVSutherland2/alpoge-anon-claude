@@ -1,11 +1,11 @@
 module
 
 public import P.ResidueBoxFamilies.OrderReduction.BoxValCastOfLt
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.BoxTileEstimates.TiledBoxFamilies.PrimePrimeLogPosTilesData
 public import P.GaloisPrimeEstimates.ScaleParameters.LamCondition
 public import P.BoxTileEstimates.ShearedBoxEstimates.BoxNeZero
-public import P.ResidueBoxFamilies.OrderReduction.ArtinLSeries3
+public import P.ResidueBoxFamilies.OrderReduction.ShearCarryBounds
 
 @[expose] public section
 

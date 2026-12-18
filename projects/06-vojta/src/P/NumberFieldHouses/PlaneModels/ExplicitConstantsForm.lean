@@ -10,7 +10,7 @@ import P.NumberFieldHouses.PlaneModels.AevalDistinct
 import P.NumberFieldHouses.PlaneModels.UnfoldHderivLift
 import P.NumberFieldHouses.PlaneModels.ValueAlgebraMap
 import P.NumberFieldHouses.PlaneModels.ValueAlgebraMap2
-import P.NumberFieldHouses.PlaneModels.RootSharpMordellConjecture
+import P.NumberFieldHouses.PlaneModels.PlaneBoundOfModelBound
 
 noncomputable section
 namespace Arithmetic.PlaneModel

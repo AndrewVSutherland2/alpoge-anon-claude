@@ -99,7 +99,7 @@ theorem isAlgebraicInProof_107 (K E : IntermediateField k Ω) (hle : K ≤ E) (y
   rw [Finset.sum_eq_single p.natDegree (fun i _ hi => by simp [h4, Polynomial.coeff_X_pow, hi.symm]) (by simp)] at h3
   simp [h4, p0] at h3
 attribute [local instance] MvPolynomial.algebraMvPolynomial in
-theorem proveClosedDistanceConstraints_3 [Fintype ι] (E : IntermediateField k Ω) (y : ι → Ω) :
+theorem finite_colLeSpan_relAlgClosure [Fintype ι] (E : IntermediateField k Ω) (y : ι → Ω) :
     {J | ∃ y' : ι → Ω, colLeSpan E y' = colLeSpan E y ∧ J = colLeSpan (relAlgClosure E) y'}.Finite := by
   show {J : Ideal (MvPolynomial ι (algebraicClosure E Ω)) |
     ∃ y' : ι → Ω, colLeSpan E y' = colLeSpan E y ∧ J = colLeSpan (algebraicClosure E Ω) y'}.Finite
@@ -168,13 +168,13 @@ theorem aevalBound_5 {ι' : Type} (E : IntermediateField k Ω) (F : ι' → MvPo
   ext P
   have := SetLike.ext_iff.1 h (bind₁ (fun i => MvPolynomial.map (algebraMap k E) (F i)) P)
   simpa only [colLeSpan, RingHom.mem_ker, aeval_bind₁, aeval_map_algebraMap] using this
-theorem proveClosedDistanceConstraints_6 {E : IntermediateField k Ω} {τ : Ω ≃ₐ[k] Ω} (h : BelowValuationSubringCondition τ E) : BelowValuationSubringCondition τ (relAlgClosure E) := by
+theorem relAlgClosure_stable_of_stable {E : IntermediateField k Ω} {τ : Ω ≃ₐ[k] Ω} (h : BelowValuationSubringCondition τ E) : BelowValuationSubringCondition τ (relAlgClosure E) := by
   have H : ∀ (τ : Ω ≃ₐ[k] Ω), (∀ a ∈ E, τ a ∈ E) → ∀ a ∈ relAlgClosure E, τ a ∈ relAlgClosure E := fun τ h1 a ha => relAlgClosureIff.2
     (IsAlgebraic.ringHom_of_comp_eq (f := ((τ : Ω →+* Ω).comp (algebraMap E Ω)).codRestrict E fun x => h1 _ x.2)
       (g := (τ : Ω →+* Ω)) (relAlgClosureIff.1 ha) (RingHom.injective _) (by ext; rfl))
   refine fun a => ⟨fun ha => ?_, H τ (fun a ha => (h a).2 ha) a⟩
   simpa using H τ.symm (fun a ha => (h _).1 (by simpa using ha)) _ ha
-theorem proveClosedDistanceConstraints_5 {K E : IntermediateField k Ω} (hle : K ≤ E) (h : ∀ a ∈ E, IsAlgebraic K a) : relAlgClosure K = relAlgClosure E := by
+theorem relAlgClosure_eq_of_isAlgebraic {K E : IntermediateField k Ω} (hle : K ≤ E) (h : ∀ a ∈ E, IsAlgebraic K a) : relAlgClosure K = relAlgClosure E := by
   ext a
   rw [relAlgClosureIff, relAlgClosureIff]
   exact ⟨isAlgebraicInProof_28 hle, isAlgebraicIntermediateField_2 h⟩

@@ -153,11 +153,11 @@ private lemma dvdTransDvd {ι : Type} [DecidableEq ι] {γ : Matrix ι ι ℤ}
   fun i j => dvd_trans (by push_cast; exact Dvd.intro 2 rfl) (h i j)
 
 theorem haffineHT_2 (hB : MatrixIsSymmCondition_2)
-    (hE : MatrixSiegelCondition_67) (liftInProof_39 : MatrixSiegelCondition_48) (hdescInProof_3 : MatrixSiegelCondition_52)
-    (haffine : MatrixSiegelCondition_32) (hInj : MatrixSiegelCondition_17) (hJImpl : MatrixSiegelCondition_36)
-    (hT : MatrixSymplecticGroupCondition_5) (hC : MatrixSiegelCondition_41)
-    (hV : MatrixSiegelCondition_12) (hS : MatrixSymplecticGroupCondition_11) :
-    MatrixSiegelCondition_44 := by
+    (hE : ThetaTorsionMatchExtends) (liftInProof_39 : ThetaMatchHolomorphicLift) (hdescInProof_3 : ThetaMatchLiftQuasiPeriodic)
+    (haffine : QuasiPeriodicEntireMapIsAffine) (hInj : ThetaFiberIsLatticeCoset) (hJImpl : AffineThetaMatchSymplectic)
+    (hT : MatrixSymplecticGroupCondition_5) (hC : ExistsCongruentThetaNullNeZero)
+    (hV : ThetaVectorNeZero) (hS : MatrixSymplecticGroupCondition_11) :
+    ScaledThetaJacobianWellDefined := by
   intro g
   obtain ⟨K₁, hK₁, hN⟩ := matrixIdentity_375 hB hE liftInProof_39 hdescInProof_3 haffine hInj hJImpl g
   obtain ⟨K₂, hK₂, hT'⟩ := hT g 2 le_rfl

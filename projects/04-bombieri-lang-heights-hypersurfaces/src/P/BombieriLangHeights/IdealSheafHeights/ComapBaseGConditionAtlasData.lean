@@ -11,7 +11,7 @@ structure ComapBaseGConditionAtlasData : Prop where
   atlasInProof_3 : AffineOpensValuationSubringCondition
   comap : CharZeroValuationSubringCondition_24
   base : NumberFieldCharZeroCondition_5
-  langInProof : GCondition_8
+  exists_divisorial_of_not_isIntegral : GCondition_8
   liftCondition_86 : LiftCondition_154
   generators : IdealSheafDataSupportCondition
   arithmeticInProof_95 : ArithmeticCondition_33
@@ -36,10 +36,10 @@ theorem jumpInProof_14 (k : CharZeroIntermediateFieldCondition_4.DualDualConditi
   have finsuppAntidiagIffDegree := h₁.effectiveFormJump fun _ h => l.model _ _ h ((bGt.next h₀).at h₁ 0) ((al.next h₀).at h₁ 0) ((siImpl.next h₀).at h₁ 0)
   have differentiableOnIdentity := h₁.effectiveFormJump fun _ h => k.isAlgebraicAdjoin _ _ h ((bGt.next h₀).at h₁ 0) ((toPArithmeticAction.next h₀).at h₁ 0)
     ((auxTerm.next h₀).at h₁ 0)
-  exact h₂.liftInProof_3 0 fun _ h => p.tagInProof_2 k.dual k.ext (p.langInProof k.pole l.place p.comap) _ _ h
+  exact h₂.liftInProof_3 0 fun _ h => p.tagInProof_2 k.dual k.ext (p.exists_divisorial_of_not_isIntegral k.pole l.place p.comap) _ _ h
     (((bGt.next h₀).next h₁).at h₂ 0) (((ce.next h₀).next h₁).at h₂ 0) (differentiableOnIdentity.at h₂ 0) (finsuppAntidiagIffDegree.at h₂ 0)
 
-theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) (p : ComapBaseGConditionAtlasData) {H : ℕ → ℕ} (h₁ : ValuationCondition H) (tendstoGtCoeff : ChainLiftValidData H^[99 ^ 0] ExistsLiftAllPowGtLangData)
+theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) (p : ComapBaseGConditionAtlasData) {H : ℕ → ℕ} (h₁ : ValuationCondition H) (tendstoGtCoeff : ChainLiftValidData H^[99 ^ 0] HeightBoundSteps)
     (fr : ChainLiftValidData H^[99 ^ 1] PairAlgOfSizeCondition_3) :
     ArithmeticCondition_186 (jump H) ∧ (ChainLiftValidData H^[99 ^ 0] mvPolynomialMatrix.PairCardCondition_2 → ArithmeticCondition_60 (jump H)) := by
   have bGt : ∀ i, SizeCalculus.ModelCondition H^[99 ^ i] := fun i => (tendstoGtCoeff.at h₁ i (Nat.zero_le i)).existsLift.1
@@ -49,7 +49,7 @@ theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) 
     k.sections _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.2.1 (tendstoGtCoeff.at h₁ 0).encardInProof
   have gp := h₁.liftInProof_3 0 fun _ h => s.genericPoint _ _ h (bGt 0)
   have pt := h₁.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (wittVector_6.at h₁ 1)
-  have submoduleInProof_37 := h₁.liftInProof_3 1 fun _ h => (s.infinitePlaceMult s.maximalIdealEqLog _ _ h (bGt 1) (ce.at h₁ 1)).2 (tendstoGtCoeff.at h₁ 1).vojtaConstArithmetic
+  have submoduleInProof_37 := h₁.liftInProof_3 1 fun _ h => (s.infinitePlaceMult s.maximalIdealEqLog _ _ h (bGt 1) (ce.at h₁ 1)).2 (tendstoGtCoeff.at h₁ 1).logJacobian_placeSum_le
   have pa := h₁.liftInProof_3 2 fun _ h => p.atlasInProof s.maximalIdealEqLog _ _ h (bGt 2) (ce.at h₁ 2) (pt.at h₁ 2) (fr.at h₁ 2)
   have arithmeticActionDistBound := h₁.liftInProof_3 2 fun _ h => s.weakInProof_8 s.maximalIdealEqLog _ _ h (bGt 2) (pt.at h₁ 2)
   have hb := h₁.liftInProof_3 2 fun _ h => s.weakInProof_9 s.maximalIdealEqLog _ _ h (bGt 2) (pt.at h₁ 2) (hs.at h₁ 2)
@@ -71,7 +71,7 @@ theorem explicitInequalities (k : DualDualConditionExpansionData) (k' : CharZero
     (jumpInProof_14 k' l p e.1 fun _ h => (e.2.2 _ h).weak.existsLift.1)
   unfold ExplicitInequalitiesImpl finrankBound_6 ackInProof
   rw [three, three]
-  exact ⟨⟨k.computablePredGtPrime _ (k.computablePredGtPrime _ (k.computablePredGtPrime _ e.2.1)), b.2 (up e.1 fun _ h => (e.2.2 _ h).vojtaConstArithmetic)⟩,
+  exact ⟨⟨k.computablePredGtPrime _ (k.computablePredGtPrime _ (k.computablePredGtPrime _ e.2.1)), b.2 (up e.1 fun _ h => (e.2.2 _ h).logJacobian_placeSum_le)⟩,
     k.computablePredGtPrime _ (k.computablePredGtPrime _ (k.computablePredGtPrime _ w.2.1)), a.1⟩
 
 theorem atlasValueIdentity_2 (k : DualDualConditionExpansionData) (s : BoundCondition) (p : ComapBaseGConditionAtlasData) (h₀ : CompleteVarieties.ExplicitInequalitiesImpl) (h : ExplicitInequalitiesImpl) :

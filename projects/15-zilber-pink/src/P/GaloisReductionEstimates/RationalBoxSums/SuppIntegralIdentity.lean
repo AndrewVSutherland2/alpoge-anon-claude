@@ -35,11 +35,11 @@ theorem submoduleSystem_16 {R : Type} [CommRing R] {M : SubmoduleSystem R} {𝒰
 theorem existsSubToFinset (h : Ext L) {y : h.W.M.F} (hy : h.RangeStepCondition y) : ∃ I : Finset MixedAlphabetIndex, RenamingDisjointCondition I y := by
   classical
   let f : h.W.M.Sub Unit → Finset MixedAlphabetIndex := fun S =>
-    if hS : h.W.IsStepGenerated S then (existsSubmoduleSystem (W := h.W) hS).choose else ∅
+    if hS : h.W.IsStepGenerated S then (exists_finset_generatedBy (W := h.W) hS).choose else ∅
   refine ⟨hy.1.toFinset.biUnion f, moveIdentity_3 fun t => FiniteMassSubmoduleSystem.aMembership_7 ?_⟩
   have hw : h.W.IsStepGenerated (y.step t) := hy.2 t
   have hf : SubmoduleSystem.GeneratedBy (stepSubspacesOn PartitionPath.IsFinitelySupportedFiltration h.W.F (f (y.step t))) Unit (y.step t) := by
-    simp only [f, hw, ↓reduceDIte]; exact (existsSubmoduleSystem (W := h.W) hw).choose_spec
+    simp only [f, hw, ↓reduceDIte]; exact (exists_finset_generatedBy (W := h.W) hw).choose_spec
   exact submoduleSystem_16 (moveSubset (W := h.W) (Finset.subset_biUnion_of_mem f
     (hy.1.mem_toFinset.mpr ⟨t, rfl⟩))) hf
 

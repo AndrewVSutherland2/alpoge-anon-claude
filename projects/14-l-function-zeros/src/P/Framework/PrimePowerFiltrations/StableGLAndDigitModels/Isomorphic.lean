@@ -73,7 +73,7 @@ theorem congr (h : CharZeroCondition_2 P x φ) (e : ∀ z ∈ P, φ z = ψ z) : 
     rw [e' z hz, e z hz]⟩
 
 omit [IsCompleteCAT0 X] in
-theorem isomorphicImpl (h : CharZeroCondition_2 P x φ) (h' : CharZeroCondition_2 P y ψ) (e : ∀ z ∈ P, φ z = ψ z) : x = y :=
+theorem eq_of_eqOn (h : CharZeroCondition_2 P x φ) (h' : CharZeroCondition_2 P y ψ) (e : ∀ z ∈ P, φ z = ψ z) : x = y :=
   xEqY_60 h.mem h'.mem fun z hz => by rw [h.lowIdentity z hz, h'.lowIdentity z hz, e z hz]
 
 theorem matrixBound (h : CharZeroCondition_2 P x φ) (hu : u ∈ P) (hz : z ∈ P) :

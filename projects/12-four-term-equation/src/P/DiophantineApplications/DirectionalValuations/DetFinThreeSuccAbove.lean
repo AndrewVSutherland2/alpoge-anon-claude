@@ -163,7 +163,7 @@ include hw
 lemma supNonnegative_2 (a : Fin 4 → F) : Z (maxCoordinateValuation w a) := supInProof_3 _ _ fun _ => hw _
 lemma supSupNonnegative (a : Fin 4 → F) : Z (maxWronskianRatio D w a) :=
   divEqMulInvSucc (supInProof_3 _ _ fun _ => hw _) (succPowSucc_15 (supNonnegative_2 w hw a) _)
-lemma nonnegativeInProof_8 (a : Fin 4 → F) : Z (pairedWronskianRatio D w a) := divEqMulInvSucc (maxInProof_69 (hw _) (hw _)) (succPowSucc_15 (supNonnegative_2 w hw a) _)
+lemma Z_pairedWronskianRatio (a : Fin 4 → F) : Z (pairedWronskianRatio D w a) := divEqMulInvSucc (maxInProof_69 (hw _) (hw _)) (succPowSucc_15 (supNonnegative_2 w hw a) _)
 lemma maxSupNonnegative (a : Fin 4 → F) : Z (firstPairValuationRatio w a) := divEqMulInvSucc (maxInProof_69 (hw _) (hw _)) (supNonnegative_2 w hw a)
 lemma supNonnegative (a : Fin 4 → F) : Z (eighthPowerGapRatio w a) := divEqMulInvSucc (hw _) (succPowSucc_15 (supNonnegative_2 w hw a) _)
 lemma supNonnegativeSup (a : Fin 4 → F) : Z (firstWronskianRatio D w a) := divEqMulInvSucc (hw _) (succPowSucc_15 (supNonnegative_2 w hw a) _)
@@ -432,7 +432,7 @@ lemma aevalMembership_14 (finsuppStrictBound w' : Valuation F Γ) (δ0 δ' : F �
     have hMapOneIdentity_3 : L (firstPairValuationRatio w' b) = 1 := by rw [mapDivMaxIdentityEq finsuppStrictBound w' H, e1, map_one]
     have hMapOneIdentity_4 : L (firstPairValuationRatio w' (existsFrameFlat b)) = 1 := by rw [mapDivMaxIdentityEq finsuppStrictBound w' H, tendstoGtAtTop, map_one]
     have hNonnegativeEqBy_10 : L (pairedWronskianRatio D w' b) < L (maxWronskianRatio D w' b) := by
-      rw [nonnegativeIdentity_28 finsuppStrictBound w' H, mapDivMapPowEq finsuppStrictBound w' H]; exact withZeroRecZeroCoeLt (nonnegativeInProof_8 finsuppStrictBound hZImpl b) (supSupNonnegative finsuppStrictBound hZImpl b) r2
+      rw [nonnegativeIdentity_28 finsuppStrictBound w' H, mapDivMapPowEq finsuppStrictBound w' H]; exact withZeroRecZeroCoeLt (Z_pairedWronskianRatio finsuppStrictBound hZImpl b) (supSupNonnegative finsuppStrictBound hZImpl b) r2
     have hByIdentity_394 : L (maxScaledMinorRatio D w' δ' b) < L (maxWronskianRatio D w' b) := by
       rw [supIdentityEq finsuppStrictBound w' H, mapDivMapPowEq finsuppStrictBound w' H]; exact withZeroRecZeroCoeLt (supInProof_4 finsuppStrictBound hZImpl δ' b) (supSupNonnegative finsuppStrictBound hZImpl b) hjm
     have hNonnegativeEqMonotone : L (firstWronskianRatio D w' b) ≤ L (pairedWronskianRatio D w' b) := monotoneInProof_35 (nonnegativeBound_14 w' b)
@@ -2364,7 +2364,7 @@ theorem algebraMapIdentity_292 (K F : Type) [Field K] [IsAlgClosed K] [CharZero 
         max (max ((pairedWronskianRatio D S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 2) (weightedWronskianRatio D S.finsuppStrictBound c))
           ((firstPairValuationRatio S.finsuppStrictBound c * maxWronskianRatio D S.finsuppStrictBound c) ^ 4) := by
       have hb := hB (S.w d) (S.δ d) c h2InProof_3 (S.ap d) hscImpl hInsertNotMem hLeAntisymmIdentity_6 hPowIdentity_156
-      apply xLeY_20 (succPowSucc_15 (hZImpl _) 2) (maxInProof_69 (maxInProof_69 (succPowSucc_15 (unfoldMapMul_2 (nonnegativeInProof_8 _ hZImpl _)
+      apply xLeY_20 (succPowSucc_15 (hZImpl _) 2) (maxInProof_69 (maxInProof_69 (succPowSucc_15 (unfoldMapMul_2 (Z_pairedWronskianRatio _ hZImpl _)
         (supSupNonnegative _ hZImpl _)) 2) hAlgebraMapEqBy_3) (succPowSucc_15 (unfoldMapMul_2 (maxSupNonnegative _ hZImpl _) (supSupNonnegative _ hZImpl _)) 4))
       have := monotoneInProof_35 hb
       simp only [maxIdentity_118, map_pow, map_mul, nonnegativeIdentity_28 _ _ H, mapDivMapPowEq _ _ H, mapDivMapMulEq _ _ H, mapDivMaxIdentityEq _ _ H,

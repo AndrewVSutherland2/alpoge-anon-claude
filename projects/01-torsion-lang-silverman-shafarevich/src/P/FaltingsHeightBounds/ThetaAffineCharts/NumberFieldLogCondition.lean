@@ -1,6 +1,6 @@
 module
 public import P.FaltingsHeightBounds.HeightConjectureDefs.AbelianVariety
-public import P.ThetaNullHeights.SiegelMatrices.MatrixSiegelCondition
+public import P.ThetaNullHeights.SiegelMatrices.ThetaNullBoundFromFrames
 public import P.PointedCurveHeights.RootDifferenceHeights.ArithmeticAbelianHeightsCondition
 
 @[expose] public section

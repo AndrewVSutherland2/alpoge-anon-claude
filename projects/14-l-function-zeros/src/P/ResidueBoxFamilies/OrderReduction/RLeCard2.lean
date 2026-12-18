@@ -208,8 +208,8 @@ theorem rLeCard : ∃ c : ℕ, ∀ {w : ZeroFreeHalfPlane.PairMemDomUpperData} {
   have hExpEqCastPow : ∀ α, lo ≤ Real.log (hExpLog α) := fun α => by linarith [hLeMaxLeftIdentity_21 α, hLogIdentity_178 α]
   have hLogIdentity_26 : ∀ α, Real.log (hExpLog α) ≤ U + 30 * Real.log sc.T := fun α => by
     linarith [hLogIdentity_208 α, hMU α]
-  have hErrBound : ResidueFamilyEstimates.artinLSeries_4 sc ≤ o₁ sc := by
-    unfold ResidueFamilyEstimates.artinLSeries_4 o₁ ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
+  have hErrBound : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ o₁ sc := by
+    unfold ResidueFamilyEstimates.tRpowNegInv27 o₁ ResidueFamilyEstimates.oneInProof; exact Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
   have ho₁ : 0 ≤ o₁ sc := by unfold o₁ ResidueFamilyEstimates.oneInProof; positivity
   choose minInProof_14 minInProof_15 using fun α => matrixSubmoduleSubmodule _ (monotoneConditionGtSub θ) α (q α) (hzcImpl α) (logInProof_150 α)
   choose minInProof_17 minInProof_16 using fun α => matrixSubmoduleSubmodule _ monotoneConditionGtMul α (q α) (hzcImpl α) (logInProof_150 α)

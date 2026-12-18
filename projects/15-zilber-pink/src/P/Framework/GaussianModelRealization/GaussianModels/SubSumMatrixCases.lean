@@ -34,7 +34,7 @@ private theorem submoduleSystemSub_30 (hU : ∀ j, U j ∈ B ∨ U j = ⊤) (t :
   rw [e]
   exact .ker t (fun p => U p.2) fun p => hU p.2
 
-private theorem comapSubmodule_17 {ι κ : Type} [Fintype ι] [Fintype κ] {T : M.Sub κ}
+private theorem singleIdentityCondition_of_generatedBy {ι κ : Type} [Fintype ι] [Fintype κ] {T : M.Sub κ}
     (h : ∀ {ρ : Type} [Fintype ρ] (S : M.Sub ρ), SubSumMatrixCases B ρ S → KernelsElementsTheory.SingleIdentityCondition T S)
     {S : M.Sub ι} (hS : SubmoduleSystem.GeneratedBy B ι S) :
     KernelsElementsTheory.SingleIdentityCondition T S := by
@@ -52,8 +52,8 @@ theorem singleIdentitySub {M : FiniteMassSubmoduleSystem.{0} ℚ} (B B' : Set (M
   have h1 : ∀ {ρ : Type} [Fintype ρ] (T' : M.Sub ρ), SubSumMatrixCases B' ρ T' →
       KernelsElementsTheory.SingleIdentityCondition S T' := fun T' hT' => by
     rw [KernelsElementsTheory.SingleIdentityCondition, KernelsElementsTheory.singleIdentity_32, mul_comm]
-    exact comapSubmodule_17 (fun S' hS' => h S' T' hS' hT') hS
+    exact singleIdentityCondition_of_generatedBy (fun S' hS' => h S' T' hS' hT') hS
   rw [← KernelsElementsTheory.singleIdentity_32, mul_comm]
-  exact comapSubmodule_17 h1 hT
+  exact singleIdentityCondition_of_generatedBy h1 hT
 
 end ArithmeticProofFramework.FlatRealization

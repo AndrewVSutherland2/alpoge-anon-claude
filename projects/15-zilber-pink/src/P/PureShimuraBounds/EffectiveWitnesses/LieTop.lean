@@ -25,7 +25,7 @@ def submoduleInProof_25 (L : LieLattice n) : Prop := IsLarge R ∧ MatrixDerivat
 def SubringCoeffCondition (U : CoeffConstantZeroCondition n) : Prop := U ≤ Submodule.span ℚ {x ∈ U | submoduleInProof_32 R x}
 def SubringMonoCondition (E : dualNumber) : Prop := E ≤ IntermediateField.adjoin ℚ {z ∈ E | IsAlgebraicSubringCondition R z}
 def submoduleAddSubmonoid {L : LieLattice n} {J E r U} {A : ElimZeroCondition r} (P : IntermediateFieldMatrixSubmoduleData L J E A U) : Prop := SubringMonoCondition R E ∧ ∀ i, submoduleInProof_32 R (P.e i) ∧ submoduleInProof_32 R (P.f i)
-def SubmoduleSystemMatrixCondition {L : LieLattice n} {J E} {ι : Type} [Fintype ι] [DecidableEq ι] (Q : LT.M.InlCondition L J E ι) : Prop :=
+def RepresentationComplexityLe {L : LieLattice n} {J E} {ι : Type} [Fintype ι] [DecidableEq ι] (Q : LT.M.InlCondition L J E ι) : Prop :=
   Fintype.card ι ≤ R ∧ submoduleInProof_32 R Q.h ∧ ∀ k, subringInProof_5 R (Q.ρ (Pi.single k 1))
 variable (D : Dt)
 def SubmoduleTopCondition_4 (E : dualNumber) (P : submoduleInProof_22 D E → Prop) : Prop := mvPowerSeries_3 D R ∧ SubringMonoCondition R E ∧ ∃ p : submoduleInProof_22 D E, P p ∧ ∀ j, submoduleAddSubmonoid R (p.P j)
@@ -94,7 +94,7 @@ def PtsMatrixCondition : Prop := UniformBoundsCondition fun D E' _ A P' R => ∀
   subringInProof_5 (F R) φ ∧ RankMatrixCondition D'.L D.L φ ∧ D'.y₀ = matrixInProof_65 φ *ᵥ D.y₀ ∧
   (⊤ ≤ Submodule.span ℚ {v | ∃ ω ∈ W.TrdegOverCondition_2 D', ∃ x, v = ω *ᵥ φ.map (Int.cast : ℤ → ℚ) *ᵥ x}) ∧
   ∃ P : IntermediateFieldMatrixSubmoduleData D'.L D'.y₀ E A ⊤, P.ConjugatesCommute ∧ P.μ = P'.μ ∧ submoduleAddSubmonoid (F R) P
-def LieRangeCondition : Prop := UniformBoundsCondition fun D E r A P R => Lie.Ab A (Set.range P.μ) → ∃ s : Finset (Fin r → ℤ), s.Nonempty ∧ ∃ Q : LT.M.InlCondition D.L D.y₀ E s, SubmoduleSystemMatrixCondition (F R) Q
+def LieRangeCondition : Prop := UniformBoundsCondition fun D E r A P R => Lie.Ab A (Set.range P.μ) → ∃ s : Finset (Fin r → ℤ), s.Nonempty ∧ ∃ Q : LT.M.InlCondition D.L D.y₀ E s, RepresentationComplexityLe (F R) Q
 def LieFullCondition : Prop := UniformBoundsCondition fun D E _ A P R => D.y₀ ≠ 0 → Lie.Ab A (Set.range P.μ) → ∃ D' α, KInProof D D' α 0 ∧ subalgebraInProof_3 (F R) α ∧ SubmoduleTopCondition_4 (F R) D' E fun _ => True
 def SubringCharZeroCondition : Prop := UniformBoundsCondition fun D _ _ A P R => D.y₀ = 0 ∨ Lie.Ab A (Set.range P.μ) → ∃ g ≤ F R, ∃ m ≤ F R, ∃ c : SymplecticEmbeddingZilberPink.UniformlyEncardCondition D.L D.y₀ g m,
   (∀ i, subalgebraInProof_3 (F R) (c.ρ i)) ∧ (∀ i, subalgebraInProof_3 (F R) (c.z i)) ∧ submoduleInProof_32 (F R) c.t

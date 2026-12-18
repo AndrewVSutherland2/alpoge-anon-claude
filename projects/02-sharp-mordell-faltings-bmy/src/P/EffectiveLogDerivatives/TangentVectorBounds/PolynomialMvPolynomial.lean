@@ -209,7 +209,7 @@ lemma exceptionalGtX_3 {G G' : ℕ → ℕ} (hL : Lift G G') (hM : EffectiveLogD
 
 end NumberFieldFinrankCondition_286
 
-theorem iterateOne : LiftLangCondition_6 := by
+theorem iterateOne : LiftSizeHeightComparison := by
   intro hM G G' hL hR g F _ _ x
   refine ⟨fun hd hx => NumberFieldFinrankCondition_286.exceptionalGtX_3 hL hM g x hd hx, fun h => ?_⟩
   have h1 := NumberFieldFinrankCondition_286.boundedDegreeEmptyLe hR g x h

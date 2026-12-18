@@ -9,7 +9,7 @@ noncomputable section
 
 namespace ArtinLSeries.BoxTileEstimates.BotEqZeroGoodReductionTheory
 
-open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory ArtinLSeries.BoxTileEstimates.SubmoduleSystemSubCondition
+open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction BinaryForms ZeroFreeHalfPlane.WiExistsFinSuccTheory ArtinLSeries.BoxTileEstimates.IntegerPointFiber
 
 private def matrixInProof_760 : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; -1, 0]
 

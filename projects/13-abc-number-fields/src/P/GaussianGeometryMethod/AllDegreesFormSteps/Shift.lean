@@ -208,13 +208,13 @@ theorem topEqLam {A : SubmoduleMaskElimMaskData} {n : ℕ} {L : LiftData A n} (h
   · rw [LiftData.ε]
     field_simp
   · nlinarith
-  · have szpiro_3 : (4 : ℝ) ≤ (L.U : ℝ) ^ 15 := by
+  · have argumentInProof_193 : (4 : ℝ) ≤ (L.U : ℝ) ^ 15 := by
       nlinarith [one_le_pow₀ (M₀ := ℝ) (a := (L.U : ℝ)) (n := 14) (by linarith),
         pow_succ (L.U : ℝ) 14]
     have e : (L.U : ℝ) ^ 15 = (L.U : ℝ) ^ 14 * L.U := pow_succ _ 14
     have hMap_56 := pow_pos U0Impl 14
     have NumberFieldIsCMCondition := sq_nonneg L.J
-    have a1 : 4 * L.J ^ 2 ≤ L.μ₁ := (mul_le_mul_of_nonneg_right szpiro_3 NumberFieldIsCMCondition).trans hJ2
+    have a1 : 4 * L.J ^ 2 ≤ L.μ₁ := (mul_le_mul_of_nonneg_right argumentInProof_193 NumberFieldIsCMCondition).trans hJ2
     rcases le_or_gt L.S.lamBinEntropy_2 0 with h | h
     · nlinarith [mul_nonpos_of_nonneg_of_nonpos hMap_56.le h]
     · have a2 : 2 * ((L.U : ℝ) ^ 14 * L.S.lamBinEntropy_2) ≤ (L.U : ℝ) ^ 15 * L.S.lamBinEntropy_2 := by
@@ -229,7 +229,7 @@ theorem expBound_94 {A : SubmoduleMaskElimMaskData} {n : ℕ} {L : LiftData A n}
   have U1Impl : (100 : ℝ) ≤ L.U := by exact_mod_cast hU
   have submoduleMatrix : (1 : ℝ) ≤ L.N := by exact_mod_cast hN
   have hm' : (m : ℝ) ≤ L.N + (L.U : ℝ) ^ 15 := by exact_mod_cast hm
-  have szpiro_3 : (1 : ℝ) ≤ (L.U : ℝ) ^ 15 := one_le_pow₀ (by linarith)
+  have argumentInProof_193 : (1 : ℝ) ≤ (L.U : ℝ) ^ 15 := one_le_pow₀ (by linarith)
   have hMap_41 : (4 : ℝ) ≤ (L.U : ℝ) ^ 5 :=
     le_trans (by linarith) (le_self_pow₀ (by linarith) (by norm_num))
   have hPowEqBy_312 : 4 * (L.U : ℝ) ^ 15 ≤ (L.U : ℝ) ^ 20 := by

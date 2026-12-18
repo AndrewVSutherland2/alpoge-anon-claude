@@ -64,7 +64,7 @@ theorem cardIdentity_18 {P : Set M.F} (hP : SmulBoxSpanDisjointUnionRightData P)
       · simp [hvImpl, ha]
       · simp [hvImpl]
   obtain ⟨y', hy', e⟩ := part C subset_rfl
-  rw [hy.isomorphicImpl hy' fun _ _ => rfl, ← e]
+  rw [hy.eq_of_eqOn hy' fun _ _ => rfl, ← e]
   exact memMapInvFunEq fun v hvImpl => (ite_eq_left hvImpl).symm
 
 end ArithmeticProofFramework.ResidueGeometry.RenamingSupportSingleSubsetTheory

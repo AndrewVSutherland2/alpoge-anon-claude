@@ -123,7 +123,7 @@ theorem addBound_34 (base : Set F) (T : A.I × K → Set F) (T' : K → Set F) (
     toFunInvFun := fun x b => if b then (hubImpl Q x).top else (hubImpl Q x).totalDegreeIffEval 0
     height := fun x => (Q.G.filter fun g => ‖g‖ < ‖x.1.2‖).card
     side := ?_
-    hNeInProof_4 := ?_
+    port_side := ?_
     subCard := ?_
     full := ?_
     marks := ?_ }⟩

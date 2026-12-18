@@ -45,14 +45,14 @@ def SubmonoidSubmoduleCondition : Prop := ∃ γ : submoduleAddSubmonoid g, subm
 def idealInProof_8 (N : matrixSymplecticGroup g ℤ) : Prop := Dv l (Nᵀ * J (Fin g) ℤ + J (Fin g) ℤ * N) ∧ Dv l (kroneckerMapCast N * v - v * kroneckerMapCast N)
 def submoduleInProof_25 (a η : LtImpl g) (D k : ℕ) : Prop :=
   0 < D ∧ O.valuation (U ((4 : ℤ) • a + (2 * l : ℤ) • η)) ^ D = O.valuation z ^ k
-def AevalIdentitySubmoduleSystem (N : matrixSymplecticGroup g ℤ) (s : ℤ) (a : LtImpl g) (D k : ℕ) : Prop :=
+def SymplecticFormCongruence (N : matrixSymplecticGroup g ℤ) (s : ℤ) (a : LtImpl g) (D k : ℕ) : Prop :=
   ∃ b t : ℤ, ¬ (l : ℤ) ∣ t ∧ t * (s * l ^ 2 * k - D * aevalIdentity_2 (N *ᵥ a) a) = D * l * b
 def ThetaSymplecticWitness : PrimrecPrimrecRelCondition g M → Prop
   | .inl _ => ∃ γ : submoduleAddSubmonoid g, submonoidInProof_3 32 γ.1 ∧ ValuationSubmonoidCondition ω U U' O γ.1 ∧ Dv l (kroneckerMapCast_2 γ * v - v' * kroneckerMapCast_2 γ)
-  | .inr _ => ∃ N s, ¬ (l : ℤ) ∣ s ∧ idealInProof_8 l v N ∧ ∀ a, ∃ η D k, submoduleInProof_25 l z U O a η D k ∧ AevalIdentitySubmoduleSystem l N s a D k
+  | .inr _ => ∃ N s, ¬ (l : ℤ) ∣ s ∧ idealInProof_8 l v N ∧ ∀ a, ∃ η D k, submoduleInProof_25 l z U O a η D k ∧ SymplecticFormCongruence l N s a D k
 def subalgebraInProof_6 : PrimrecPrimrecRelCondition g M → Prop
   | .inl _ => ∀ γ : submoduleAddSubmonoid g, submonoidInProof_3 32 γ.1 → ValuationSubmonoidCondition ω U U' O γ.1 → Dv l (kroneckerMapCast_2 γ * v - v' * kroneckerMapCast_2 γ)
-  | .inr _ => ∃ N s, ¬ (l : ℤ) ∣ s ∧ idealInProof_8 l v N ∧ ∀ a η D k, submoduleInProof_25 l z U O a η D k → AevalIdentitySubmoduleSystem l N s a D k
+  | .inr _ => ∃ N s, ¬ (l : ℤ) ∣ s ∧ idealInProof_8 l v N ∧ ∀ a η D k, submoduleInProof_25 l z U O a η D k → SymplecticFormCongruence l N s a D k
 end
 def IsAlgebraicValuationCondition (O : ValuationSubring ℂ) (σ : ℂ ≃+* ℂ) : Prop :=
   ∀ a, IsAlgebraic ℚ a → a ∈ O → O.valuation (σ a - a) < 1

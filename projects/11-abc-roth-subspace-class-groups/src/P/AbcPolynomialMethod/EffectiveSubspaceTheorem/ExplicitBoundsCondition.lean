@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.SubspaceTheoremEstimates.CardMatrixCondition
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeCharPCondition3
-import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.PrimeInfinitePlaceCondition
+import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.StepDegreeBound
 import P.AbcPolynomialMethod.EffectiveSubspaceTheorem.WittWeight
 
 noncomputable section

@@ -38,7 +38,7 @@ theorem fieldIdentity (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Inter
       c₀ • shiftedStepProfile (n := k) f h η r ν.1 ν.2.1) (fun _ => q₁ * m * m) B₁ e₁)
     (τ : L ≃ₐ[ℚ] L) :
     SubmoduleExpIdentityCondition w ω S n (fun _ (ν : ((Fin N × Fin k × Fin M) × Fin (r + 1)) × (L ≃ₐ[ℚ] L)) =>
-        c₀ • artinLSeries_7 (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
+        c₀ • tiltedStepProfile (n := k) f h η r h ν.1.1 (if ν.2 = τ then ν.1.2 else Fin.rev ν.1.2))
       (fun _ => q₁)
       (B₁ + S ^ 31 + Classical.choose (aevalEqAlgebraMap w₀ hgen hconj elimNode) *
         (h / c₀ * (ν + 3 * (e₁ + 1 / S) + 2) ^ 2 + S ^ 5 * Real.log (2 * h * S ^ 5 / c₀)) + S ^ 40)

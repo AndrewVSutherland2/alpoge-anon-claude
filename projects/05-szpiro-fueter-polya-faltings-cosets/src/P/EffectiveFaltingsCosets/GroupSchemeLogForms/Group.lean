@@ -49,7 +49,7 @@ theorem spaceNeZero {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j, T
         IsUnit (aeval x (g i)) → ∃ Q : E.Pt R, E.proj Q = P := by
   classical
   obtain ⟨hProjMap, hx₀⟩ := idealEqZero ρ b
-  obtain ⟨P₀, hP₀⟩ := T.existsRelativeInequalityAt (hT b) hProjMap hx₀
+  obtain ⟨P₀, hP₀⟩ := T.exists_hasChartCoords (hT b) hProjMap hx₀
   obtain ⟨s, hs, hQ⟩ := E.lift P₀
   obtain ⟨t', htsImpl, ht1Impl⟩ := Submodule.mem_span_finite_of_mem_span ((Ideal.eq_top_iff_one _).1 hs)
   obtain ⟨c, hc⟩ := Submodule.mem_span_finset'.1 ht1Impl
@@ -63,7 +63,7 @@ theorem spaceNeZero {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j, T
     simp only [smul_eq_mul, map_mul]
     exact Fintype.sum_equiv e.symm _ _ fun i => rfl
   · intro i R _ _ P x hx hu
-    obtain ⟨hxb, aevalInProof_91⟩ := T.relativeInequalityAtIff hx
+    obtain ⟨hxb, aevalInProof_91⟩ := T.eq_one_and_aeval_eq_zero hx
     obtain ⟨Q, hQ'⟩ := hQ _ (htsImpl (e.symm i).2)
     have logHeightLeFinrank : IsUnit (mvPolynomialInProof_429 ρ b x hxb aevalInProof_91 (e.symm i).1) := by
       rw [← (Ideal.Quotient.mk_surjective (e.symm i).1).choose_spec, mvPolynomialEqAeval_44]
@@ -75,7 +75,7 @@ theorem spaceNeZero {T : MvPolynomialGroupMapIdDualNumberData ρ} (hT : ∀ j, T
       simp [φ, IsLocalization.Away.liftAlgHom_apply]
     refine ⟨E.map φ Q, ?_⟩
     rw [E.proj_map, hQ', T.map_map, hφ]
-    have h := T.relativeInequalityAtIff_2 (mvPolynomialInProof_429 ρ b x hxb aevalInProof_91) hP₀
+    have h := T.hasChartCoords_map (mvPolynomialInProof_429 ρ b x hxb aevalInProof_91) hP₀
     have hxx : (fun l => mvPolynomialInProof_429 ρ b x hxb aevalInProof_91 (Ideal.Quotient.mk _ (MvPolynomial.X l))) = x :=
       funext fun l => by rw [mvPolynomialEqAeval_44, aeval_X]
     rw [hxx] at h
@@ -103,7 +103,7 @@ theorem groupInProof_2 (F : AevalToRingHomCondition ρ) (hρ : Homogeneous ρ) {
     (groupInProof F hρ hT E).PrimeWittVectorCondition_13 := by
   intro d
   obtain ⟨distMvPolynomial, hz⟩ := idealEqZero F.valueEqZero_46 d
-  obtain ⟨P₀, hP₀⟩ := (F.group hρ T hT).existsRelativeInequalityAt trivial distMvPolynomial hz
+  obtain ⟨P₀, hP₀⟩ := (F.group hρ T hT).exists_hasChartCoords trivial distMvPolynomial hz
   obtain ⟨-, x, u, hx, hzu⟩ := id hP₀
   have hu : IsUnit (aeval x (F.Φ d)) := IsUnit.of_mul_eq_one_right u (by rw [← hzu d]; exact distMvPolynomial)
   obtain ⟨Q₀, inrInProof_38⟩ := hE d _ P₀ x hx hu
@@ -111,7 +111,7 @@ theorem groupInProof_2 (F : AevalToRingHomCondition ρ) (hρ : Homogeneous ρ) {
   · intro R _ _ z
     change (F.group hρ T hT).HasChartCoords (E.proj (E.map _ Q₀)) d z.1
     rw [E.proj_map, inrInProof_38]
-    have h := (F.group hρ T hT).relativeInequalityAtIff_2 (mvPolynomialInProof_429 F.valueEqZero_46 d z.1 z.2.1 z.2.2) hP₀
+    have h := (F.group hρ T hT).hasChartCoords_map (mvPolynomialInProof_429 F.valueEqZero_46 d z.1 z.2.1 z.2.2) hP₀
     have hzzImpl : (fun l => mvPolynomialInProof_429 F.valueEqZero_46 d z.1 z.2.1 z.2.2 (Ideal.Quotient.mk _ (MvPolynomial.X l))) = z.1 :=
       funext fun l => by rw [mvPolynomialEqAeval_44, aeval_X]
     rw [hzzImpl] at h
@@ -130,7 +130,7 @@ theorem coverEqZeroOrPos {T : MvPolynomialGroupMapIdDualNumberData ρ} {m : Fin 
     (hga : ∀ b (R : Type) [CommRing R] [Algebra k R] (x : Fin (r + 1) → R), x b = 1 → (∀ j, aeval x (ρ j) = 0) →
       ∑ i, aeval x (a b i) * aeval x (g b i) = 1) : Nonempty (Σ b, Fin (m b)) := by
   obtain ⟨j, x, hx⟩ := T.cover (0 : T.Pt k)
-  obtain ⟨hxj, aevalInProof_91⟩ := T.relativeInequalityAtIff hx
+  obtain ⟨hxj, aevalInProof_91⟩ := T.eq_one_and_aeval_eq_zero hx
   have h := hga j k x hxj aevalInProof_91
   rcases Nat.eq_zero_or_pos (m j) with h0 | h0
   · haveI : IsEmpty (Fin (m j)) := by rw [h0]; infer_instance
@@ -152,7 +152,7 @@ theorem GroupMapIdProjData.mvPolynomialIdentity_182 (hρ : Homogeneous ρ) {T : 
     fun R _ _ => AddEquiv.refl _, F.homogeneousInProof hρ, fun _ => trivial, fun _ _ _ _ _ _ _ _ => rfl, ?_⟩
   refine CorollariesLogCotangentCondition_27.groupInProof_2 F hρ hT X fun d R _ _ P x hx hu => ?_
   obtain ⟨i, hi⟩ := hF d
-  obtain ⟨h, hh⟩ := hi R x (T.relativeInequalityAtIff hx).1
+  obtain ⟨h, hh⟩ := hi R x (T.eq_one_and_aeval_eq_zero hx).1
   exact hlift _ i R P x hx (isUnit_of_mul_isUnit_left (hh ▸ hu))
 
 end Corollaries.LogCotangent

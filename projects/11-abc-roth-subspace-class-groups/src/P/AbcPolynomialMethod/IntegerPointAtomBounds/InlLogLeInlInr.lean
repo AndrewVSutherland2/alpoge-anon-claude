@@ -123,16 +123,16 @@ private lemma supportLeCard_2 (U : MvPolynomial ι ℤ) {k : ℕ}
 
 omit [Fintype ι] in
 private lemma mvPolynomialLePow (U : MvPolynomial ι ℤ) (z : ι → ℤ) (w : ι → ℕ) {B : ℝ} (hB : 1 ≤ B)
-    (hz : ∀ l, |(z l : ℝ)| ≤ B ^ w l) {AevalIdentitySubmoduleSystem : ℕ} {J : ℝ} (hQc : 0 < AevalIdentitySubmoduleSystem)
-    (hc : ∀ a, (AevalIdentitySubmoduleSystem : ℝ) * Arithmetic.intLogHeight (U.coeff a) ≤ J) :
-    |((eval z U : ℤ) : ℝ)| ≤ U.support.card * (Real.exp (J / AevalIdentitySubmoduleSystem) * B ^ supportSup_4 w U) := by
+    (hz : ∀ l, |(z l : ℝ)| ≤ B ^ w l) {argumentInProof_169 : ℕ} {J : ℝ} (hQc : 0 < argumentInProof_169)
+    (hc : ∀ a, (argumentInProof_169 : ℝ) * Arithmetic.intLogHeight (U.coeff a) ≤ J) :
+    |((eval z U : ℤ) : ℝ)| ≤ U.support.card * (Real.exp (J / argumentInProof_169) * B ^ supportSup_4 w U) := by
   rw [MvPolynomial.eval_eq]
   push_cast
   refine (Finset.abs_sum_le_sum_abs _ _).trans
     ((Finset.sum_le_card_nsmul _ _ _ ?_).trans (nsmul_eq_mul _ _).le)
   intro d hd
   rw [abs_mul, Finset.abs_prod]
-  have hcd : Arithmetic.intLogHeight (U.coeff d) ≤ J / AevalIdentitySubmoduleSystem := by
+  have hcd : Arithmetic.intLogHeight (U.coeff d) ≤ J / argumentInProof_169 := by
     rw [le_div_iff₀ (by exact_mod_cast hQc)]; linarith [hc d]
   refine mul_le_mul ((expBound_31 _).trans (Real.exp_le_exp.2 hcd)) ?_
     (Finset.prod_nonneg fun i _ => abs_nonneg _) (Real.exp_pos _).le
@@ -246,12 +246,12 @@ private lemma logLeArithmetic_5 {Q' q : ℕ} {J : ℝ} (hk : 1 ≤ k) (hq : 1 < 
   linarith [show (1 / (explicitBounds_26 n k : ℝ) + 2 * explicitBounds_49 k) * J =
     J / explicitBounds_26 n k + 2 * (explicitBounds_49 k * J) by ring]
 
-private lemma logLeSupportSup {Q' AevalIdentitySubmoduleSystem q : ℕ} {J : ℝ} (hk : 1 ≤ k) (hq : 1 < q)
+private lemma logLeSupportSup {Q' argumentInProof_169 q : ℕ} {J : ℝ} (hk : 1 ≤ k) (hq : 1 < q)
     (hι : Fintype.card ι ≤ k) (hL : 0 < Real.log q) (hJImpl : 0 ≤ J)
     (hr : (0 : ℝ) < explicitBounds_26 n k)
     (hI : (logInProof_61 n k q J : ℝ) * Real.log q ≤ explicitBounds_47 n k * (explicitBounds_33 k * J))
-    (realInProof_53 : (Q' : ℝ) * k ^ 2 ≤ J) (hAddBound_19 : Q' + 1 ≤ AevalIdentitySubmoduleSystem) {τ : ι → ℝ} {z : ι → ℤ}
-    (hz : ∀ l, Arithmetic.intLogHeight (z l) ≤ τ l * J) {U : MvPolynomial ι ℤ} (toNatInProof_17 : Arithmetic.CharZeroCondition k AevalIdentitySubmoduleSystem J U)
+    (realInProof_53 : (Q' : ℝ) * k ^ 2 ≤ J) (hAddBound_19 : Q' + 1 ≤ argumentInProof_169) {τ : ι → ℝ} {z : ι → ℤ}
+    (hz : ∀ l, Arithmetic.intLogHeight (z l) ≤ τ l * J) {U : MvPolynomial ι ℤ} (toNatInProof_17 : Arithmetic.CharZeroCondition k argumentInProof_169 J U)
     (hU : 0 < eval z U) :
     ((logInProof_61 n k q J * supportSup_4 (explicitBounds_20 n k τ) U : ℕ) : ℝ) * Real.log q ≤
         (supportSup_4 (explicitBounds_20 n k τ) U : ℝ) * explicitBounds_47 n k * (explicitBounds_33 k * J) ∧
@@ -263,7 +263,7 @@ private lemma logLeSupportSup {Q' AevalIdentitySubmoduleSystem q : ℕ} {J : ℝ
   set E := supportSup_4 (explicitBounds_20 n k τ) U
   have hq0Impl : 0 < q := by omega
   have hMulLeM : (0 : ℝ) < q := by exact_mod_cast hq0Impl
-  have hQc : 0 < AevalIdentitySubmoduleSystem := by omega
+  have hQc : 0 < argumentInProof_169 := by omega
   have hB : (1 : ℝ) ≤ (q : ℝ) ^ I := one_le_pow₀ (by exact_mod_cast hq.le)
   have hBBound_8 : ∀ l, |(z l : ℝ)| ≤ ((q : ℝ) ^ I) ^ explicitBounds_20 n k τ l := by
     intro l
@@ -273,13 +273,13 @@ private lemma logLeSupportSup {Q' AevalIdentitySubmoduleSystem q : ℕ} {J : ℝ
     exact_mod_cast (supportLeCard_2 U toNatInProof_17.1).trans
       (Nat.pow_le_pow_right (Nat.succ_pos k) hι)
   have hUInclusion : (0 : ℝ) < ((eval z U : ℤ) : ℝ) := by exact_mod_cast hU
-  have hpos : (0 : ℝ) < Real.exp (J / AevalIdentitySubmoduleSystem) * ((q : ℝ) ^ I) ^ E := by positivity
-  have h2 : ((eval z U : ℤ) : ℝ) ≤ ((k : ℝ) + 1) ^ k * (Real.exp (J / AevalIdentitySubmoduleSystem) * ((q : ℝ) ^ I) ^ E) :=
+  have hpos : (0 : ℝ) < Real.exp (J / argumentInProof_169) * ((q : ℝ) ^ I) ^ E := by positivity
+  have h2 : ((eval z U : ℤ) : ℝ) ≤ ((k : ℝ) + 1) ^ k * (Real.exp (J / argumentInProof_169) * ((q : ℝ) ^ I) ^ E) :=
     (le_abs_self _).trans ((mvPolynomialLePow U z _ hB hBBound_8 hQc toNatInProof_17.2).trans
       (mul_le_mul_of_nonneg_right hcard hpos.le))
   have h3 : Real.log ((eval z U : ℤ) : ℝ) ≤
-      k * Real.log ((k : ℝ) + 1) + (J / AevalIdentitySubmoduleSystem + ((I * E : ℕ) : ℝ) * Real.log q) := by
-    calc _ ≤ Real.log (((k : ℝ) + 1) ^ k * (Real.exp (J / AevalIdentitySubmoduleSystem) * ((q : ℝ) ^ I) ^ E)) :=
+      k * Real.log ((k : ℝ) + 1) + (J / argumentInProof_169 + ((I * E : ℕ) : ℝ) * Real.log q) := by
+    calc _ ≤ Real.log (((k : ℝ) + 1) ^ k * (Real.exp (J / argumentInProof_169) * ((q : ℝ) ^ I) ^ E)) :=
           Real.log_le_log hUInclusion h2
       _ = _ := by
         rw [Real.log_mul (by positivity) hpos.ne', Real.log_mul (Real.exp_pos _).ne'
@@ -292,23 +292,23 @@ private lemma logLeSupportSup {Q' AevalIdentitySubmoduleSystem q : ℕ} {J : ℝ
   have h7 : k * Real.log ((k : ℝ) + 1) ≤ k * k := by
     gcongr
     linarith [Real.log_le_sub_one_of_pos (show (0 : ℝ) < k + 1 by positivity)]
-  have h8Impl : (Q' : ℝ) * (J / AevalIdentitySubmoduleSystem) ≤ J := by
-    have hToNat : (0 : ℝ) < AevalIdentitySubmoduleSystem := by exact_mod_cast hQc
-    calc (Q' : ℝ) * (J / AevalIdentitySubmoduleSystem) ≤ AevalIdentitySubmoduleSystem * (J / AevalIdentitySubmoduleSystem) := by gcongr; exact_mod_cast (by omega : Q' ≤ AevalIdentitySubmoduleSystem)
+  have h8Impl : (Q' : ℝ) * (J / argumentInProof_169) ≤ J := by
+    have hToNat : (0 : ℝ) < argumentInProof_169 := by exact_mod_cast hQc
+    calc (Q' : ℝ) * (J / argumentInProof_169) ≤ argumentInProof_169 * (J / argumentInProof_169) := by gcongr; exact_mod_cast (by omega : Q' ≤ argumentInProof_169)
       _ = J := by field_simp
   have h9Impl : Arithmetic.intLogHeight ((q : ℤ) ^ Nat.log q (eval z U).toNat) - ((I * E : ℕ) : ℝ) * Real.log q ≤
-      k ^ 2 + J / AevalIdentitySubmoduleSystem := by
+      k ^ 2 + J / argumentInProof_169 := by
     rw [sq]; linarith
   have hk1Impl : (1 : ℝ) ≤ k := by exact_mod_cast hk
-  calc _ ≤ (Q' : ℝ) * (k ^ 2 + J / AevalIdentitySubmoduleSystem) := mul_le_mul_of_nonneg_left h9Impl (Nat.cast_nonneg _)
+  calc _ ≤ (Q' : ℝ) * (k ^ 2 + J / argumentInProof_169) := mul_le_mul_of_nonneg_left h9Impl (Nat.cast_nonneg _)
     _ ≤ J + J := by rw [mul_add]; exact add_le_add realInProof_53 h8Impl
     _ ≤ explicitBounds_33 k * J := by unfold explicitBounds_33; push_cast; nlinarith
 
 theorem inlLogLeInlInr (hι : Fintype.card ι ≤ k) (hκ : Fintype.card κ ≤ k)
-    (hφ : Fintype.card φ ≤ k) (hn : 0 < n) (hnk : n ≤ k) (hs : s ≤ k) {AevalIdentitySubmoduleSystem Q' : ℕ} {J : ℝ}
+    (hφ : Fintype.card φ ≤ k) (hn : 0 < n) (hnk : n ≤ k) (hs : s ≤ k) {argumentInProof_169 Q' : ℕ} {J : ℝ}
     {z : ι → ℤ} {ρ : κ → MvPolynomial ι ℤ} {u : ℕ → φ → MvPolynomial ι ℤ} {g : ℕ → φ → ℕ}
     {τ : ι → ℝ} {γ : ℕ → ℝ} {q : ℕ} (hJImpl : ((10 ^ 4 * k ^ 8 * (Q' + 1)) ^ 2 : ℕ) ≤ J)
-    (hQ : Q' + 1 ≤ AevalIdentitySubmoduleSystem) (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k AevalIdentitySubmoduleSystem J z ρ u g τ γ) (hq : q.Prime)
+    (hQ : Q' + 1 ≤ argumentInProof_169) (hC : Arithmetic.ConstantTuple.EvalPairwiseCondition s k argumentInProof_169 J z ρ u g τ γ) (hq : q.Prime)
     (realInProof_60 : (q : ℝ) ≤ 2 * (explicitBounds_33 k * J) ^ 10) (l : ExplicitBoundsCarrier_3 ι φ s) :
     inlLog n k q J τ z u l * Real.log q ≤ inlInr_40 n k τ u l * (explicitBounds_33 k * J) ∧
       Q' * (Arithmetic.intLogHeight (inlInr_43 n k q J z u l) - inlLog n k q J τ z u l * Real.log q) ≤

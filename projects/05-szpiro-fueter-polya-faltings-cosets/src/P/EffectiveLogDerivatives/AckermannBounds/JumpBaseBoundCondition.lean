@@ -1,4 +1,4 @@
-import P.EffectiveLogDerivatives.AckermannBounds.ValuationConditionJumpAckCondition
+import P.EffectiveLogDerivatives.AckermannBounds.HeightBoundSteps
 import P.EffectiveLogDerivatives.AckermannBounds.VojtaBoundBlockSize
 
 namespace Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory

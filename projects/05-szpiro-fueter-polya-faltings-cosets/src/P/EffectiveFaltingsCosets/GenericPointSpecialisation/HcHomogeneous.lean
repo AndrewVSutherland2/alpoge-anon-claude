@@ -107,7 +107,7 @@ theorem specialisesToAlgHom {ω : LogForms ρ} {E K K' : Type} [Field E] [Field 
 variable (S : UltrafilterTendstoTendstoCharZero) {K L : Type} [Field K] [Algebra S.k K] [Algebra S.E K] [IsScalarTower S.k S.E K]
   [Field L] [Algebra S.k L] [Algebra S.E L] [IsScalarTower S.k S.E L]
 
-theorem homogeneousMemSubmodule {P : S.G.Point K} {δ : S.G.Point L} (halImpl : S.StepSubmoduleSystemCondition P δ) {m p : ℕ}
+theorem homogeneousMemSubmodule {P : S.G.Point K} {δ : S.G.Point L} (halImpl : S.SatisfiesLogFormRelations P δ) {m p : ℕ}
     {e : Fin m → Fin S.ω.g → S.E} {lam : Fin p → Fin S.ω.g → S.E}
     (hN : ∀ v, (∃ D, S.homogeneousRestrictScalars D P = fun a => algebraMap S.E K (v a)) ↔ v ∈ Submodule.span S.E (Set.range e))
     (hlam : ∀ (M : Type) [Field M] [Algebra S.E M] (v : Fin S.ω.g → M), (∀ i, ∑ a, lam i a • v a = 0) ↔
@@ -131,7 +131,7 @@ theorem homogeneousMemSubmodule {P : S.G.Point K} {δ : S.G.Point L} (halImpl : 
   have := congrArg j (hδ D' i)
   simpa only [LinearMap.proj_apply, map_sum, map_smul, AlgHom.map_smul_of_tower, map_zero] using this
 
-theorem constSpecialises_2 {P : S.G.Point K} {δ : S.G.Point L} (hgen : S.GeneratesInProof P) (halImpl : S.StepSubmoduleSystemCondition P δ)
+theorem constSpecialises_2 {P : S.G.Point K} {δ : S.G.Point L} (hgen : S.GeneratesInProof P) (halImpl : S.SatisfiesLogFormRelations P δ)
     {c c' : S.G.Point S.E} (hc : δ.Specialises S.E c) (hc' : δ.Specialises S.E c') :
     (P - S.const K c).Specialises S.E (P - S.const K c') := by
   classical

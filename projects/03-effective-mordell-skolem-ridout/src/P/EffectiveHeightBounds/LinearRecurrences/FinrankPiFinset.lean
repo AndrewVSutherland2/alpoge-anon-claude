@@ -145,13 +145,13 @@ private theorem prodEqOne_7 (monoidWithZeroHomClassInProof : NumberFieldFinrankC
     (hxw : ∀ w : InfinitePlace K, ∑ j, x j * Real.log (w (μ j)) = 0)
     (hxv : ∀ v : FinitePlace K, ∑ j, x j * Real.log (v (μ j)) = 0) {q : ℝ} {b : Fin n → ℤ}
     (hb : ∀ j, |q * x j - b j| ≤
-      1 / ((n * h * arithmeticRoth_29 (Module.finrank ℚ K) + 2 * n + 2 : ℕ) : ℝ)) :
+      1 / ((n * h * rootOfUnityHeightDenom (Module.finrank ℚ K) + 2 * n + 2 : ℕ) : ℝ)) :
     ∃ m : ℕ, 0 < m ∧ (∏ j, μ j ^ b j) ^ m = 1 := by
   have hy0 : (∏ j, μ j ^ b j) ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => zpow_ne_zero _ (hμ j)
   apply monoidWithZeroHomClassInProof K _ hy0
   have hd : 0 < Module.finrank ℚ K := Module.finrank_pos
-  have hL : (0 : ℝ) < arithmeticRoth_29 (Module.finrank ℚ K) := by
-    unfold arithmeticRoth_29
+  have hL : (0 : ℝ) < rootOfUnityHeightDenom (Module.finrank ℚ K) := by
+    unfold rootOfUnityHeightDenom
     positivity
   have hle := prodLeMul_2 ihxInProof_3 hμ formHeightInProof_9 hxw hxv (by positivity) hb
   refine hle.trans_lt ?_
@@ -165,7 +165,7 @@ private theorem wEqZero_19 (monoidWithZeroHomClassInProof : NumberFieldFinrankCo
     (formHeightInProof_9 : ∀ j, formHeightInProof (μ j) ≤ h) {w : Fin n → ℝ}
     (hww : ∀ p : InfinitePlace K, ∑ j, w j * Real.log (p (μ j)) = 0)
     (hwv : ∀ p : FinitePlace K, ∑ j, w j * Real.log (p (μ j)) = 0)
-    (hYIdentity_2 : ∀ b : Fin n → ℤ, (∀ j, |b j| ≤ arithmeticRoth_19 n (Module.finrank ℚ K) h) →
+    (hYIdentity_2 : ∀ b : Fin n → ℤ, (∀ j, |b j| ≤ multRelationBound n (Module.finrank ℚ K) h) →
       (∃ m : ℕ, 0 < m ∧ (∏ j, μ j ^ b j) ^ m = 1) → ∑ j, (b j : ℝ) * w j = 0) :
     w = 0 := by
   by_contra hw
@@ -188,7 +188,7 @@ private theorem wEqZero_19 (monoidWithZeroHomClassInProof : NumberFieldFinrankCo
     rw [hsum, hww p, zero_div]
   have hxv : ∀ p : FinitePlace K, ∑ j, x j * Real.log (p (μ j)) = 0 := fun p => by
     rw [hsum, hwv p, zero_div]
-  set Q := n * h * arithmeticRoth_29 (Module.finrank ℚ K) + 2 * n + 2 with hQ
+  set Q := n * h * rootOfUnityHeightDenom (Module.finrank ℚ K) + 2 * n + 2 with hQ
   have hAevalGtElim : 0 < Q := by omega
   have negYInProof : (0 : ℝ) < Q := by exact_mod_cast hAevalGtElim
   obtain ⟨q, hq, hqleImpl, b, hb⟩ := mulStrictBound_33 hAevalGtElim x
@@ -198,7 +198,7 @@ private theorem wEqZero_19 (monoidWithZeroHomClassInProof : NumberFieldFinrankCo
     rw [div_le_one negYInProof]
     exact_mod_cast hAevalGtElim
   have hqle' : (q : ℝ) ≤ (Q ^ n : ℕ) := by exact_mod_cast hqleImpl
-  have hbnd : ∀ j, |b j| ≤ arithmeticRoth_19 n (Module.finrank ℚ K) h := by
+  have hbnd : ∀ j, |b j| ≤ multRelationBound n (Module.finrank ℚ K) h := by
     intro j
     have h1 := abs_le.1 (hb' j)
     have h2 := abs_le.1 (hx1 j)
@@ -209,7 +209,7 @@ private theorem wEqZero_19 (monoidWithZeroHomClassInProof : NumberFieldFinrankCo
       push_cast at hqle' ⊢
       rw [abs_le]
       constructor <;> linarith
-    have h6Impl : ((|b j| : ℤ) : ℝ) ≤ ((arithmeticRoth_19 n (Module.finrank ℚ K) h : ℤ) : ℝ) := by
+    have h6Impl : ((|b j| : ℤ) : ℝ) ≤ ((multRelationBound n (Module.finrank ℚ K) h : ℤ) : ℝ) := by
       rw [Int.cast_abs]
       exact_mod_cast h5
     exact_mod_cast h6Impl
@@ -266,7 +266,7 @@ private theorem existsSubmoduleSpan_6 {n : ℕ} (S : Finset (Fin n → ℤ)) {c 
 private theorem submoduleSpanInProof_43 (monoidWithZeroHomClassInProof : NumberFieldFinrankCondition_86) (ihxInProof_3 : NumberFieldFinrankCondition_102)
     {K : Type} [Field K] [NumberField K] {n : ℕ} {μ : Fin n → K} {h : ℕ} (hμ : ∀ j, μ j ≠ 0)
     (formHeightInProof_9 : ∀ j, formHeightInProof (μ j) ≤ h) (S : Finset (Fin n → ℤ))
-    (hS : ∀ b : Fin n → ℤ, (∀ j, |b j| ≤ arithmeticRoth_19 n (Module.finrank ℚ K) h) →
+    (hS : ∀ b : Fin n → ℤ, (∀ j, |b j| ≤ multRelationBound n (Module.finrank ℚ K) h) →
       (∃ m : ℕ, 0 < m ∧ (∏ j, μ j ^ b j) ^ m = 1) → b ∈ S)
     {c : Fin n → ℤ} (hc : ∃ m : ℕ, 0 < m ∧ (∏ j, μ j ^ c j) ^ m = 1) :
     (fun j => (c j : ℚ)) ∈
@@ -320,10 +320,10 @@ private theorem submoduleSpanInProof_43 (monoidWithZeroHomClassInProof : NumberF
     simp [fun j => congrFun hzeroImpl j]
   exact hfc (by rw [hf]; exact_mod_cast h0)
 
-theorem finrankPiFinset : ArithmeticRothCondition_41 := by
+theorem finrankPiFinset : MultiplicativeRelationsBoundOfSteps := by
   intro monoidWithZeroHomClassInProof ihxInProof_3 _ K _ _ n μ h hμ formHeightInProof_9
   classical
-  set B := arithmeticRoth_19 n (Module.finrank ℚ K) h
+  set B := multRelationBound n (Module.finrank ℚ K) h
   set S : Finset (Fin n → ℤ) := (Fintype.piFinset fun _ => Finset.Icc (-(B : ℤ)) B).filter
     fun c => ∃ m : ℕ, 0 < m ∧ (∏ j, μ j ^ c j) ^ m = 1 with hSdef
   have hmemS : ∀ c, c ∈ S ↔ (∀ j, |c j| ≤ B) ∧ ∃ m : ℕ, 0 < m ∧ (∏ j, μ j ^ c j) ^ m = 1 := by

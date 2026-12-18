@@ -20,7 +20,7 @@ def arithmeticDual : ℕ → ℕ → ℕ := arithmeticInProof_12 dualInProof_17
 
 def constantZeroJump : ℕ → ℕ → ℕ → ℕ → ℕ := constantZeroInProof_4 jumpRangeRangeSlope jumpInProof_3 (jump (jump jumpInProof_3))
 
-theorem leRflConstantZero : MatrixSiegelCondition_21 arithmeticDual constantZeroJump :=
+theorem leRflConstantZero : ThetaNullHeightBoundWith arithmeticDual constantZeroJump :=
   have l := (relationsInProof_4.hGGIndepHspanHsize.2.2.2.2 _ fun _ => le_rfl).2.1
   constantZeroInProof_3 l.2.2.2.2.1 l.2.2.1 (relationsInProof_4.dualInProof_10 relationsInProof_4.hGGIndepHspanHsize.2.1 _ fun _ => le_rfl) coneCondition_16
 

@@ -199,8 +199,8 @@ theorem existsNeZeroMatrix_7 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
     linarith
   have hONonneg_2 : 0 < o₁ sc := Real.rpow_pos_of_pos hT0Impl _
   have hPrimrecSuccIdentity : o₁ sc ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos coefficientNormInProof (by norm_num)
-  have hce : ResidueFamilyEstimates.artinLSeries_4 sc ≤ o₁ sc := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
-  have hCeNonneg : 0 ≤ ResidueFamilyEstimates.artinLSeries_4 sc := (Real.rpow_pos_of_pos hT0Impl _).le
+  have hce : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ o₁ sc := Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num)
+  have hCeNonneg : 0 ≤ ResidueFamilyEstimates.tRpowNegInv27 sc := (Real.rpow_pos_of_pos hT0Impl _).le
   have hLogLePow_14 : (Fintype.card σ : ℝ) / sc.T ≤ o₁ sc ^ 2 := by
     have h1 : (Fintype.card σ : ℝ) / sc.T ≤ sc.T ^ (1 / 1000 - 1 : ℝ) := by
       rw [Real.rpow_sub hT0Impl, Real.rpow_one]
@@ -273,7 +273,7 @@ theorem existsNeZeroMatrix_7 (hS : ZeroFreeHalfPlane.NeZeroMeasurableConditionCo
     hgp (e.famBox_7 hH.inj wi t R'' hH.completionIdentityGt (FamImpl.pi fun α => (ζ α).toFamImpl)) hAb hy hValueNonneg_51 hPowBound_116 hLogBound hQ
     (fun α => ⟨hPosOfNeZeroIdentity α, mvPowerSeriesPderiv_2 α⟩) hLogLePow_11 MatrixCenDecData hζ'
   refine fun X hX => (valuationAlgebraMap_5 X hX).trans ?_
-  have hδ : Θ * Real.sqrt η + 3 * o₁ sc + ResidueFamilyEstimates.artinLSeries_4 sc ≤ 5 * Θ * s ^ 2 := by
+  have hδ : Θ * Real.sqrt η + 3 * o₁ sc + ResidueFamilyEstimates.tRpowNegInv27 sc ≤ 5 * Θ * s ^ 2 := by
     have : Θ * Real.sqrt η ≤ Θ * s ^ 2 := mul_le_mul_of_nonneg_left hSupportMembership_2 (by linarith)
     have : o₁ sc ≤ Θ * s ^ 2 := le_trans heightOneSpectrum_6 (le_mul_of_one_le_left (sq_nonneg s) hOneStrictBound_2)
     linarith

@@ -2,7 +2,7 @@ module
 public import P.BoxTileEstimates.TiledBoxFamilies.NeZeroFamZModCellData
 public import P.GaloisPrimeEstimates.ScaleParameters.SpanIdentity
 public import P.ResidueBoxFamilies.FamilyOperations.Restrict
-public import P.BoxTileEstimates.TiledBoxFamilies.SubmoduleZMod2
+public import P.BoxTileEstimates.TiledBoxFamilies.ProfilesInterlace
 public import P.ResidueBoxFamilies.FamilyOperations.ActZMod
 public import P.Framework.PrimePowerFiltrations.EquivariantRules.DistMeasureIdentity
 public import P.GaussianGeometryEstimates.BoundedFiltrationIntegrals.IsRat

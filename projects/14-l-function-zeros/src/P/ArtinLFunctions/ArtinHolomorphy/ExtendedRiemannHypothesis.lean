@@ -1,6 +1,6 @@
 import P.ArtinLFunctions.GaloisRepresentations.ExtendedRiemannHypothesis
 import P.ArtinLFunctions.BrauerInduction.HaveISubgroup2
-import P.ArtinLFunctions.ArtinHolomorphy.Deduction
+import P.ArtinLFunctions.ArtinHolomorphy.TransferCharacter
 import P.ArtinLFunctions.GaloisRepresentations.ExistsIsEulerFactor
 import P.GaloisGaussianGeometry.BaseGeometryExistence.GaloisPrimeEstimateInputs
 
@@ -19,6 +19,6 @@ theorem heightOneSpectrumIsEulerFactor (K L : Type) [Field K] [NumberField K] [F
     [Algebra K L] [IsGalois K L] (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     (ρ : Representation ℂ Gal(L/K) V) :
     ∀ v : HeightOneSpectrum (𝓞 K), ∃ P : ℂ → ℂ, IsEulerFactor ρ v P :=
-  fun v => GalIsDedekindDomainTheory.existsIsEulerFactor ρ v
+  fun v => LogEulerProduct.existsIsEulerFactor ρ v
 
 end ArtinLSeries.RepresentationGalTheory

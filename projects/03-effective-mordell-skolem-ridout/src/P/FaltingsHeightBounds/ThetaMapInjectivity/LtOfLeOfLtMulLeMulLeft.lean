@@ -96,7 +96,7 @@ theorem zIdentity_30 {Ω : Matrix (Fin g) (Fin g) ℂ} (h : subringMvPolynomial 
   obtain ⟨P, hP⟩ := h.algebraMapEqAeval
   exact ⟨P.symm z, by rw [← hP]; simp⟩
 
-theorem zIdentityNeIff : MatrixSiegelCondition_3 := by
+theorem zIdentityNeIff : ThetaVectorNeZeroEven := by
   intro g N τ z hN hN2 hτ
   have h : subringMvPolynomial τ := hτ
   obtain ⟨a, rfl⟩ := zIdentity_30 h z
@@ -107,7 +107,7 @@ theorem zIdentityNeIff : MatrixSiegelCondition_3 := by
   simp only [expInProof_9, Pi.zero_apply] at e'
   rw [belowEqIsLeft h, e', mul_zero, Pi.zero_apply]
 
-theorem neIffTwoPos : MatrixSiegelCondition_28 := by
+theorem neIffTwoPos : ExistsLevelTwoThetaNeZero := by
   intro g τ hτ z
   exact Function.ne_iff.1 (zIdentityNeIff g 2 τ z two_pos dvd_rfl hτ)
 
@@ -140,7 +140,7 @@ open Complex Matrix ThetaCharacteristics.K ExplicitAbelianVarieties MvPolynomial
 
 variable {g : ℕ}
 
-theorem differentiableDifferentiableOnUniv : MatrixSiegelCondition_7 := by
+theorem differentiableDifferentiableOnUniv : ThetaJetLinearIndependentEven := by
   intro g N τ z hN hN2 hτ
   have h : subringMvPolynomial τ := hτ
   have natDegreeBound : Differentiable ℂ (periodPair 2 τ) := differentiableOn_univ.1

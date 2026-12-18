@@ -13,7 +13,7 @@ theorem matrixInProof_448 (e : padicAlgCl D 𝒞 p) : matrixInProof_3.MvPolynomi
 theorem numberFieldEqOne {Q : ∀ {n l : ℕ}, SubgroupZModCondition.SingleSubmoduleSpanCoprimeData n l → ℕ → ChevalleyGroups.LtImpl l → Prop} (h : ChevalleyGroups.ForAllDataInProof Q) : ChevalleyGroups.ForAllDataInProof fun H c _ => Q H c ⊥ :=
   fun n l H σ => (h n l H σ).imp fun _ h => ⟨h.1, fun _ => h.2 ⊥⟩
 
-theorem rtImpl (k : subringInProof_10 submoduleSubmonoidEnd) (aut : ChevalleyGroups.SubfieldCountableCondition) (lang : ChevalleyGroups.ForAllDataIsLocalRingCondition_2) (etaleLam : ElimInrBindCondition) (subalgebraSubmodule : SubmoduleSystemLogBoundCondition) (autDepGt : SubringSubalgebraCondition_11) : LogHeightCondition := ((mulLeCast k aut).depGt
+theorem rtImpl (k : subringInProof_10 submoduleSubmonoidEnd) (aut : ChevalleyGroups.SubfieldCountableCondition) (lang : ChevalleyGroups.ForAllDataIsLocalRingCondition_2) (etaleLam : ElimInrBindCondition) (subalgebraSubmodule : RationalTorusDensity) (autDepGt : SubringSubalgebraCondition_11) : LogHeightCondition := ((mulLeCast k aut).depGt
     ((subringGtTop (numberFieldEqOne lang)).depGt (subringInProof_10.depGt etaleLam (subringInProof_10.depGt subalgebraSubmodule autDepGt)))).mono fun {D _ p _} e ⟨κ, ⟨_, l₁, lang⟩, ⟨F, f⟩, subalgebraSubmodule, autDepGt⟩ => by
   obtain ⟨-, θ, l, s, sl⟩ := subalgebraSubmodule F f
   have c1 := Nat.coprime_one_left p

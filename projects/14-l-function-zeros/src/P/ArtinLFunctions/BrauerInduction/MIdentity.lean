@@ -12,7 +12,7 @@ open Module
 
 
 theorem mIdentity_19 {G : Type*} [Group G] [Fintype G] (H : Subgroup G) (g : G) :
-    ∃ m : ℕ, artinLSeries_3 H 1 g = m := by
+    ∃ m : ℕ, inducedLinearCharacter H 1 g = m := by
   have hconj : ∀ x : G, ∀ h ∈ H, ((x * h)⁻¹ * g * (x * h) ∈ H ↔ x⁻¹ * g * x ∈ H) := by
     intro x h hh
     have e : (x * h)⁻¹ * g * (x * h) = h⁻¹ * (x⁻¹ * g * x) * h := by simp [mul_assoc]
@@ -36,7 +36,7 @@ theorem mIdentity_19 {G : Type*} [Group G] [Fintype G] (H : Subgroup G) (g : G) 
       (QuotientGroup.preimageMkEquivSubgroupProdSet H t))
   refine ⟨Nat.card t, ?_⟩
   have hH : (Nat.card H : ℂ) ≠ 0 := by exact_mod_cast Nat.card_pos.ne'
-  simp only [artinLSeries_3, subtypeToMonoidHom, MonoidHom.one_apply, Units.val_one, dite_eq_ite]
+  simp only [inducedLinearCharacter, subtypeToMonoidHom, MonoidHom.one_apply, Units.val_one, dite_eq_ite]
   rw [Finset.sum_boole, ← Fintype.card_subtype, ← Nat.card_eq_fintype_card, hcard]
   push_cast
   rw [← mul_assoc, inv_mul_cancel₀ hH, one_mul]

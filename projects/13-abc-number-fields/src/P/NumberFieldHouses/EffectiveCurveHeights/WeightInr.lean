@@ -4,7 +4,7 @@ section
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial
 
 abbrev ArithmeticCarrier (ι φ : Type) (s : ℕ) : Type := ι ⊕ (Unit ⊕ (Fin s × φ) × Fin 4)
@@ -44,7 +44,7 @@ def mvPolynomialInProof_53 (n k : ℕ) (τ : ι → ℝ) (ρ : κ → MvPolynomi
       X (inrInProof j f 2) * X aevalIff_5 + X (inrInProof j f 3) * X (inrInProof j f 0) - 1] : Fin 2 → MvPolynomial (ArithmeticCarrier ι φ s) ℤ) a
 end
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
@@ -54,7 +54,7 @@ section
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial
 
 def CardCondition_43 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [Fintype φ] (n s k : ℕ),
@@ -63,13 +63,13 @@ def CardCondition_43 : Prop := ∀ (ι κ φ : Type) [Fintype ι] [Fintype κ] [
       traceEqMul k ∧ s ≤ traceEqMul k ∧
     k < traceEqMul k ∧ 1 ≤ k
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 
 end
 
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 theorem cardCondition : CardCondition_43 := by
   intro ι κ φ _ _ _ n s k hι hκ hφ hn hnk hsk
@@ -80,13 +80,13 @@ theorem cardCondition : CardCondition_43 := by
   simp only [traceEqMul, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_unit]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, hk⟩ <;> nlinarith
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 section
 
 open scoped NNReal BigOperators
 noncomputable section
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 open ArithmeticProofFramework MvPolynomial
 
 namespace CardMvPolynomialCondition_3
@@ -104,7 +104,7 @@ theorem powLePowRightLeTransLe {ι : Type} (n k : ℕ) (τ : ι → ℝ) (l : ι
 
 end CardMvPolynomialCondition_3
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 end
 

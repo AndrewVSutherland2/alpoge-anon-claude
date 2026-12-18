@@ -170,7 +170,7 @@ theorem powLeS0 {M T S s0 : ℝ} (hT : 1 ≤ T) (hM0Impl : 0 ≤ M) (hM : M ≤ 
 
 theorem sqrtBound_6 {sc : UltrafilterTendstoAtTopRepData} {η P : ℝ} (hT : 1 ≤ sc.T) (hValueNonneg_21 : 0 < η) (hOneBound_22 : η ≤ 1) (hP : 160000 ≤ P)
     (hP' : P * ResidueFamilyEstimates.oneInProof sc 9 ≤ η) :
-    ResidueFamilyEstimates.oneInProof sc 4 ≤ Real.sqrt η / 200 ∧ ResidueFamilyEstimates.artinLSeries_4 sc ≤ Real.sqrt η / 200 ∧ sc.T⁻¹ ≤ Real.sqrt η / 200 ∧
+    ResidueFamilyEstimates.oneInProof sc 4 ≤ Real.sqrt η / 200 ∧ ResidueFamilyEstimates.tRpowNegInv27 sc ≤ Real.sqrt η / 200 ∧ sc.T⁻¹ ≤ Real.sqrt η / 200 ∧
       4 * sc.T ^ (-(3 / 4 : ℝ)) ≤ (Real.sqrt η / 200) ^ 2 := by
   have hT0Impl : 0 < sc.T := by linarith
   have he0 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 9 := by unfold ResidueFamilyEstimates.oneInProof; positivity
@@ -187,7 +187,7 @@ theorem sqrtBound_6 {sc : UltrafilterTendstoAtTopRepData} {η P : ℝ} (hT : 1 �
   have hTi : sc.T⁻¹ ≤ sc.T ^ (-(3 / 4 : ℝ)) := by
     rw [← Real.rpow_neg_one]; exact Real.rpow_le_rpow_of_exponent_le hT (by norm_num)
   have h4 : ResidueFamilyEstimates.oneInProof sc 4 ≤ ResidueFamilyEstimates.oneInProof sc 9 := RpowNegOneStopTheory.analyticAtBound hT (by norm_num)
-  have h3 : ResidueFamilyEstimates.artinLSeries_4 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := RpowNegOneStopTheory.analyticAtBound hT (by norm_num)
+  have h3 : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ ResidueFamilyEstimates.oneInProof sc 9 := RpowNegOneStopTheory.analyticAtBound hT (by norm_num)
   refine ⟨by linarith, by linarith, by linarith, ?_⟩
   rw [div_pow, hsq]
   linarith

@@ -1,4 +1,4 @@
-import P.SpecialClosureComplexity.AdicGaloisRepresentations.ArtinLSeries2
+import P.SpecialClosureComplexity.AdicGaloisRepresentations.GaloisStepExponentVariants
 import P.SpecialClosureComplexity.AdicGaloisRepresentations.ExistsSubmoduleSubalgebra
 
 set_option autoImplicit false
@@ -14,7 +14,7 @@ open AdicIndexBounds (Val matrixInProof_25 valuationSubringInProof subIffIdeal)
 open PureShimura.LT (linearMapCompLeft algebraMapIdentity_14 algebraMapMapMulVecEq)
 open InvariantKernel (matrixInProof_8)
 open scoped IntermediateField
-theorem existsSubmoduleSubalgebra_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (argumentInProof_164 : subgroupInProof_6.N.ArtinLSeriesImpl S) {mm : ℕ} {D U₀ D' factInProof_3} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c)
+theorem existsSubmoduleSubalgebra_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) {S : EvenAevalIdentityValuationData} (fullCondition_65 : NumberFieldMatrixCondition) (mk : SubalgebraPrimeCondition_3) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) (argumentInProof_164 : subgroupInProof_6.N.ExistsFrobeniusCongruenceClass S) {mm : ℕ} {D U₀ D' factInProof_3} (memSupportIffCoeffSum : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D c)
     (mf' : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.primeInProof_6 S D' c) (polynomialIdentityLog : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt_2 S D D' c) (factorialBoundFactorial_2 : ∃ N ≤ submoduleInProof_30, ∃ ζ, PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ ∧ ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt S D U₀ c N ζ)
     (hSubmoduleBound_6 : ∃ N ≤ submoduleInProof_30, ∃ ζ, PureShimuraBounds.IsAlgebraicSubringCondition submoduleInProof_30 ζ ∧ ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.sizedMatrixEvalGt S D' factInProof_3 c N ζ) {f n₀ : ℕ} (_ : n₀ ≤ submoduleInProof_30)
     (factorialBoundCut : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.evalGtSel S D U₀ mm c n₀) (valuationBound_5 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.selMinpolyIdentity S D mm f c) (out : PureShimuraBounds.ValInvImpTheory.selMinpolyIdentity_2 S D D' mm 1) : ∃ c ≤ PureShimuraBounds.A 70 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.subalgebraInProof_45 S D D' U₀ factInProof_3 f c := by

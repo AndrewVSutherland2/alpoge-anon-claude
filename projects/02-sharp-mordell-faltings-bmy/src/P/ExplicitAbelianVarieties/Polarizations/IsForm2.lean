@@ -123,7 +123,7 @@ structure InrInlCondition_4 (d : ℕ) (S : Set (C × C')) : Prop where
   dense : Y.IsDense (denseInProof_5 g q d) (Prod.fst '' S)
   hMap_36 : ∃ G, Y.ArithmeticAbelianHeightsCondition_4 Y' d S G
 
-def evalDistinctEqComapSubmodule (U : FinInProof (Fin g) →ₗ[ℝ] FinInProof (Fin g)) : Set (C × C') :=
+def graph (U : FinInProof (Fin g) →ₗ[ℝ] FinInProof (Fin g)) : Set (C × C') :=
   Set.range fun a => (Y.cover.map a, Y'.cover.map (U a))
 
 end SubgroupRingAutCoverCoverData

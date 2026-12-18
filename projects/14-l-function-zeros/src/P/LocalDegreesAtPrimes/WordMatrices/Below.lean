@@ -25,7 +25,7 @@ theorem iffSub {e : ι ≃ κ} {S : A.M.Sub ι} {x : κ → A.M.W} : x ∈ (rein
   · rintro ⟨z, hz, rfl⟩
     simpa [key, Function.comp_def] using hz
   · simp [key, Function.comp_def]
-theorem submoduleSystemSubEq (d : ArakelovDegree A) (e : ι ≃ ι') {S : A.M.Sub ι} {S' : A.M.Sub ι'} (hS : A.IsStepGenerated S)
+theorem rationalMapDegreeDefect_reindex (d : ArakelovDegree A) (e : ι ≃ ι') {S : A.M.Sub ι} {S' : A.M.Sub ι'} (hS : A.IsStepGenerated S)
     {t : Matrix κ ι ℚ} {t' : Matrix κ ι' ℚ} (hm : ∀ x, x ∈ S'.1 ↔ x ∘ e ∈ S.1)
     (ht : ∀ k i, t' k (e i) = t k i) :
     d.rationalMapDegreeDefect S' t' = d.rationalMapDegreeDefect S t := by
@@ -140,7 +140,7 @@ theorem belowIff_2 {φ : ℝ} {w r n} : mvPolynomialPolynomial_2 (-φ) o ≤ (su
 theorem equivFinEquivEq (d : ArakelovDegree A) {w r n} (J : ℕ) :
     d.rationalMapDegreeDefect ((subringLinearMap S t w r n : SubMatrixWordWordData A σ).S J) ((subringLinearMap S t w r n : SubMatrixWordWordData A σ).t J) =
       d.rationalMapDegreeDefect (S J) (t J) := by
-  exact submoduleSystemSubEq d (Fintype.equivFin (ι J)) (w J)
+  exact rationalMapDegreeDefect_reindex d (Fintype.equivFin (ι J)) (w J)
     (fun _ => iffSub) fun _ i => congrArg (t J _) (Equiv.symm_apply_apply _ i)
 end BelowInProof
 
@@ -169,7 +169,7 @@ theorem tendstoGtMatrix_20 (φ : ℝ) (l : κ → SubMatrixWordWordData A σ) {�
   have span : SubmoduleSystem.Sub.isUnitGtElim (fun _ _ => (1 : ℤ) : Matrix Unit κ ℤ) (fun i => R.U (l i)) =
       Finset.univ.sup fun i => R.U (l i) := Finset.sup_congr rfl fun i _ => SubmoduleSystem.Sub.matrixEqS _
   rw [← span, R.value φ (fun _ _ => (1 : ℤ) : Matrix Unit κ ℤ) l]
-  refine (tendstoGtMatrix_9 d φ _ l).congr fun J => congrArg (· / σ.u J) (submoduleSystemSubEq d
+  refine (tendstoGtMatrix_9 d φ _ l).congr fun J => congrArg (· / σ.u J) (rationalMapDegreeDefect_reindex d
     (Equiv.sumCongr (e J) (Equiv.refl Unit)) (wordInProof_4 l J) (fun x => SubmoduleSystem.Sub.directSumIffInl.trans
       ((and_iff_left (SubmoduleSystem.Sub.xMemSub _)).trans ((hS J _).trans
         (inlIff_4 l J (x ∘ Equiv.sumCongr (e J) (Equiv.refl Unit))).symm))) ?_).symm

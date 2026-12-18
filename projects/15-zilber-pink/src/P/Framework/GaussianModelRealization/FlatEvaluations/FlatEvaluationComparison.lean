@@ -129,7 +129,7 @@ include hL
 theorem singleIdentityBound_2 (hE : ∀ i, RenamingCondition_2 (s.x i) E) :
     (adjoinIdentityCMFieldProperties s I j L fun i => singleIdentity_5 (s.x i)).ex F L ≤ (inlInrInl s I E j L).ex F L := by
   have hp : (adjoinIdentityCMFieldProperties s I j L fun i => singleIdentity_5 (s.x i)).ZXCondition (adjoinIdentityCMFieldProperties s I j L fun _ => E) :=
-    matrixComapSubmodule (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) (fun i => (detLogEvalDistinct (eInclusion (hE i))).up le_rfl) _
+    zXCondition_adjoinIdentity (fun _ => mvPolynomialMatrix.ZXCondition.reflImpl _) (fun i => (detLogEvalDistinct (eInclusion (hE i))).up le_rfl) _
   exact (hp.trans (zXConditionGt_2 s I E j L)).sumLeCard F hL
 
 theorem singleIdentityBound (hx : ∀ i, (s.x i).IsFinitelySupportedFiltration) (hE : ∀ e ∈ E, 0 < e) {R : ℝ} (h0 : 0 ≤ R)
@@ -165,8 +165,8 @@ theorem singleIdentityEqAdjoinIdentity (hF : F.IsPositivelyHomogeneous) (hx : �
   have hu (e : mvPolynomialMatrix (UniformDyadicSample I j)) : e.up (-0) = e := by simp [mvPolynomialMatrix.up]
   rw [hu, adjoinIdentityCMFieldProperties, ← evalIffIdentity_3 F hF ht, one_div_mul_cancel hL.ne']
   simp only [TagTransposeTransposeTheory.evalIffIdentity_5]
-  refine kroneckerMapTraceEnd.notNotIteTrueEq F 1 (matrixComapSubmodule (fun _ => ?_) (fun i => ?_) _)
-    (matrixComapSubmodule (fun _ => ?_) (fun i => ?_) _)
+  refine kroneckerMapTraceEnd.notNotIteTrueEq F 1 (zXCondition_adjoinIdentity (fun _ => ?_) (fun i => ?_) _)
+    (zXCondition_adjoinIdentity (fun _ => ?_) (fun i => ?_) _)
   · exact (mvPolynomialMatrix.evalIff_14 _).1.trans aevalIff_13.2
   · exact (eqvEvalIff (hx i) ht.le).2.up le_rfl
   · exact aevalIff_13.1.trans (mvPolynomialMatrix.evalIff_14 _).2

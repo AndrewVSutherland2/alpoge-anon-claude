@@ -7,7 +7,7 @@ public import P.SzpiroConjecture.SzpiroFromAbc.EqZeroOrPosDivisorsZero
 public import P.SzpiroConjecture.SzpiroFromAbc.LogHcond
 public import P.SzpiroConjecture.SzpiroFromAbc.CastNonnegMax
 public import P.SzpiroConjecture.SzpiroFromAbc.SzpiroIndexCastNonneg
-public import P.SzpiroConjecture.SzpiroFromAbc.SzpiroIndex
+public import P.SzpiroConjecture.SzpiroFromAbc.SzpiroBoundsFromRelativeAbc
 public import P.SzpiroConjecture.SzpiroFromAbc.SzpiroIndexMax
 public import P.SzpiroConjecture.SzpiroFromAbc.SzpiroIndexCastNonneg2
 public import P.SzpiroConjecture.SzpiroFromAbc.ComputableCondition
@@ -25,7 +25,7 @@ public import P.SzpiroConjecture.SzpiroFromAbc.NatAbsNatAbsNeZero
 
 namespace Corollaries
 
-theorem corollariesInProof_274 : NaturalInequalityAtCondition_11 := corollariesInProof_336 szpiroIndexCastNonneg_2
+theorem corollariesInProof_274 : NaturalInequalityAtCondition_11 := corollariesInProof_336 abs_le_cube_sub_sq_pow_of_naturalInequalityAt
 
 theorem corollariesInProof_93 : NaturalInequalityAtCondition_9 :=
   corollariesInProof_332 divLeOneCastNonneg_2

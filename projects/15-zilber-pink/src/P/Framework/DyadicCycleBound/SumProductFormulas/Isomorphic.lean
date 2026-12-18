@@ -36,7 +36,7 @@ lemma MatrixPosCardBitsData.mono {ac : Bool → ValuationSubringValuationConditi
 
 variable {ac : X → Bool → ValuationSubringValuationCondition → Prop} {Pl : Fin (J + 1) → Type} [∀ j, Fintype (Pl j)]
 
-lemma MvPolynomialSubringCondition.isomorphicImpl {i j : ℕ} {v : X} (hi : MvPolynomialSubringCondition γ ac i v) (hj : MvPolynomialSubringCondition γ ac j v) : i = j := by
+lemma MvPolynomialSubringCondition.unique {i j : ℕ} {v : X} (hi : MvPolynomialSubringCondition γ ac i v) (hj : MvPolynomialSubringCondition γ ac j v) : i = j := by
   by_contra hNeInProof
   rcases Nat.lt_or_gt_of_ne hNeInProof with l | l
   · exact hj.2.resolve_left (by omega) (hi.1.mono (by omega))
@@ -80,7 +80,7 @@ lemma equivFinIdentity_2 (hγ : 1 ≤ γ) (h1 : card ValuationSubringValuationCo
     (Nat.mul_pos (Nat.two_pow_pos _) hγ)
   refine ⟨⟨j, (Fintype.equivFin _).symm ⟨_, (cardLtCardEquivFinLt hj).trans_le hc⟩⟩, canonicalHeightsIff.2 ⟨hj, by simp⟩, ?_⟩
   rintro ⟨j', x⟩ h
-  obtain rfl := Fin.ext (MvPolynomialSubringCondition.isomorphicImpl (canonicalHeightsIff.1 h).1 hj)
+  obtain rfl := Fin.ext (MvPolynomialSubringCondition.unique (canonicalHeightsIff.1 h).1 hj)
   simp only [Sigma.mk.injEq, heq_eq_eq, true_and]
   exact (Fintype.equivFin _).injective (Fin.ext (by simpa using (canonicalHeightsIff.1 h).2.symm))
 

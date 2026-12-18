@@ -1,4 +1,4 @@
-import P.EffectiveHeightBounds.SkolemAndPositivity.FactorialSkolemPeriod
+import P.EffectiveHeightBounds.SkolemAndPositivity.ClassFormIntegralBound
 
 noncomputable section
 
@@ -48,7 +48,7 @@ theorem skolemPeriodEqOne_2 {k H : ℕ} {a : Fin k → ℤ} {u : ℕ → ℤ}
     unfold expPolySum
     refine Fintype.sum_equiv π _ _ fun i => ?_
     simp only [hMulDistinct_5, hStarRingEndIdentity_6]
-  have hvan := arithmeticRoth_50 ℂ k n γ (fun i => R i - (R (π i)).map (starRingEnd ℂ))
+  have hvan := eq_zero_of_expPolySum_eq_zero ℂ k n γ (fun i => R i - (R (π i)).map (starRingEnd ℂ))
     hInjectiveEqGermToFunctionField hMapNeZeroDistinct_7 (by
       rw [← hμ]
       refine Finset.sum_le_sum fun i _ => ?_
@@ -82,7 +82,7 @@ theorem isClassFormEqStarRingEnd {u : ℕ → ℤ} {n k L : ℕ} {γ : Fin n →
     (hπ : ∀ i, γ (π i) = starRingEnd ℂ (γ i) ∧ R (π i) = (R i).map (starRingEnd ℂ)) (hL : 0 < L)
     (oneLeExpExp : ∀ i j, (∃ M : ℕ, 0 < M ∧ (γ i / γ j) ^ M = 1) → (γ i / γ j) ^ L = 1) (r : ℕ) :
     ∃ (s : ℕ) (β : Fin s → ℂ) (Q : Fin s → ℂ[X]), IsClassForm u L r β Q ∧
-      ∑ i, ((Q i).natDegree + 1) ≤ k ∧ ArithmeticRothCondition β ∧
+      ∑ i, ((Q i).natDegree + 1) ≤ k ∧ IsNondegenerateBases β ∧
         ∀ i, ∃ j, β j = starRingEnd ℂ (β i) ∧ Q j = (Q i).map (starRingEnd ℂ) := by
   classical
   set q : ℂ[X] := C (L : ℂ) * X + C (r : ℂ) with hq
@@ -193,7 +193,7 @@ theorem isClassFormEqStarRingEnd {u : ℕ → ℤ} {n k L : ℕ} {γ : Fin n →
     simp only [Equiv.apply_symm_apply]
     exact hStarRingEndIdentity_8 _
 
-theorem hformFactorialPos : IsRecurrenceSkolemPeriodCondition_2 := by
+theorem hformFactorialPos : ExistsNondegenerateClassForm := by
   intro k H a u hu r _
   obtain ⟨n, γ, μ, R, π, hinj, hNeInProof, hμ, hR, hform, hπ, oneLeExpExp⟩ := skolemPeriodEqOne_2 hu
   exact isClassFormEqStarRingEnd π hinj hNeInProof hμ hR hform hπ (Nat.factorial_pos _) oneLeExpExp r

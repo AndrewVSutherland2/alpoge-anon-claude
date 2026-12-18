@@ -20,7 +20,7 @@ theorem impImpLeft {f} (h : SubringMonoCondition m R f) (l : R ≤ R') : Subring
 theorem minpolyIdentityActEq (e : Ext m m') (y i) : inlEqPow m' y i = inlEqPow m (e.x y) (e.κ i) := (congrArg _ (e.minpolyIdentity.1 i)).trans ((e.act y).2.2 _)
 theorem notForallPts (e : Ext m m') (h : ModelElimCondition m R) : ModelElimCondition m' R := by
   obtain ⟨⟨h1, h2, h3, h4, h5, h6Impl⟩, h7⟩ := h
-  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T'.hNeInProof_2.1)
+  obtain ⟨x, -⟩ := not_forall.1 (mt gEqZero_2 T'.nu_ne_zero_and_weight_one.1)
   obtain ⟨c, k, -⟩ := ((m'.pts _).1 ⟨x, rfl⟩).1
   obtain ⟨I, n, -⟩ := m'.imm x
   have j := aevalEqDiagonal (IntegralExpansions.P.matrixInProof_181 I) (.mk0 2 two_ne_zero) x

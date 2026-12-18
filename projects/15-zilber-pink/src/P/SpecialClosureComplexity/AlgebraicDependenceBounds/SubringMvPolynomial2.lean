@@ -13,9 +13,9 @@ open E (snocLast)
 open scoped IntermediateField
 variable {κ ι : Type} {B B' H : ℝ} {w w' p : ℕ} {a a' s : ℂ} {b : κ → ℂ}
 
-theorem submoduleSystemSubMem {O : ValuationSubring ℂ} (h : IsIntegral O a) : a ∈ O :=
+theorem mem_of_isIntegral {O : ValuationSubring ℂ} (h : IsIntegral O a) : a ∈ O :=
   let ⟨b, e⟩ := IsIntegrallyClosed.isIntegral_iff.1 h; e ▸ b.2
-theorem isIntegralGtPow (O : ValuationSubring ℂ) (h : IsIntegral ℤ a) : a ∈ O := submoduleSystemSubMem h.tower_top
+theorem isIntegralGtPow (O : ValuationSubring ℂ) (h : IsIntegral ℤ a) : a ∈ O := mem_of_isIntegral h.tower_top
 theorem bMemO (h : ∀ O : ValuationSubring ℂ, a ∈ O) : IsIntegral ℤ a := by
   by_contra n
   obtain ⟨V, -, hV⟩ := Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn (x := a)
@@ -99,7 +99,7 @@ theorem valueNonposIsIntegral {A : Type} {X : Set A} {a : A → ℂ} {b : A → 
   · obtain ⟨Q, e, -, m'⟩ := Polynomial.lifts_and_natDegree_eq_and_monic (f := algebraMap O ℂ)
       ((Polynomial.lifts_iff_coeff_lifts _).2 fun n => ⟨⟨_, eval_mem (fun μ _ => isIntegralGtPow O ((c n).2 μ)) q⟩,
         (Polynomial.coeff_map (p := P) (eval fun i => ρ * b y i) n).symm⟩) (m.map (eval fun i => ρ * b y i))
-    refine submoduleSystemSubMem ⟨Q, m', ?_⟩
+    refine mem_of_isIntegral ⟨Q, m', ?_⟩
     rw [Polynomial.eval₂_eq_eval_map, e, ← Polynomial.eval₂_eq_eval_map]
     exact (W.MonicScaleRootsIffCoeffScaleRootsTheory.evalEqNatDegree (RingHom.id ℂ) (fun n => (c n).1) ρ _ _).trans (mul_eq_zero_of_right _ (z y hy))
   · rw [show eval₂Hom φ.toRingHom (φ ∘ b y) = φ.toRingHom.comp (eval (b y)) from ringHom_ext (by simp) (by simp)]

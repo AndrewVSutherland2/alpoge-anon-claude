@@ -21,7 +21,7 @@ theorem subringGt_26 (y : LieCanonicalHeightsAddBoundGraphData) (w : W ⊆ B.X r
   ((p _ ⟨_, (w m.self_of_nhds).2, rfl⟩).comp (f := fun v => B.D.co B.D.y₀ (Φ v).2)
     (analyticAt_pi_iff.2 fun i => analyticAt_pi_iff.1 h (.inr i))).congr (m.mono fun _ m => (q _ (w m).2).symm)
 def smImpl (T : SiegelModularVarieties.Pt (g + r)) : ℝ := ∑ p : Fin r × Fin r, |(ssImpl T p.1 p.2).im|
-theorem expEqC (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ pts D) {q σ} (N : LamMatrixCondition e q σ) {b δ k : ℕ} (sr : SubmoduleSystemMatrixCondition e b) {Γ}
+theorem expEqC (a : SubmoduleFrameSubalgebraEmbGraphData) (auImpl : SubfieldCountableCondition) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) (h₀ : μ₀ ∈ pts D) {q σ} (N : LamMatrixCondition e q σ) {b δ k : ℕ} (sr : RhoSizeBound e b) {Γ}
     {s : Finset (MatrixMvPolynomialCondition n ℚ)} {f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ} (hf : ∀ χ ∈ s, matrixInProof_38 δ χ ∧ IsForm D μ₀ Γ k χ (f χ)) : ∃ C c : ℝ, ∀ μ ∈ hermitianDomain D μ₀, ∃ F,
       IsFrame D μ₀ μ F ∧ ‖∑ χ ∈ s, f χ F‖ ≤ C * Real.exp (smImpl (e.σ μ).1) ^ (8 * b * δ * b) ∧
         ‖mvPolynomialInProof_9 σ (of F)‖ ^ 2 * (detLaw (e.σ μ).1 * cardEqT B.D (e.σ μ).2 ^ q) = c := by

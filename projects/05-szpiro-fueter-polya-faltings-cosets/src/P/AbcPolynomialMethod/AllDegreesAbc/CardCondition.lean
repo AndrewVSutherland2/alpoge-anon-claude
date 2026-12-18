@@ -1,6 +1,6 @@
 import P.AbcPolynomialMethod.AllDegreesAbc.CardMvPolynomialCondition
 
-namespace Arithmetic.E.ConstantHAbcStatementCondition
+namespace Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget
 
 theorem cardCondition : CardCondition_43 := by
   intro ι κ φ _ _ _ n s k hι hκ hφ hn hnk hsk
@@ -11,4 +11,4 @@ theorem cardCondition : CardCondition_43 := by
   simp only [traceEqMul, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, Fintype.card_unit]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, hk⟩ <;> nlinarith
 
-end Arithmetic.E.ConstantHAbcStatementCondition
+end Arithmetic.E.IntegerCriterionBudgetOfCoprimeBudget

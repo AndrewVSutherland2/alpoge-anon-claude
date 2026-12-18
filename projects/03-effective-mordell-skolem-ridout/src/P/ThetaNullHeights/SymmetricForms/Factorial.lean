@@ -111,10 +111,10 @@ theorem ackBound_31 (g n : ℕ) : factorialInProof_156 g n ≤ ack 6 (g + n + 5)
     | exact h.up ‹_› (by omega) | exact xLePow_5 h (by decide) (by omega) | apply factorialLePow_10 h | apply h.add_memInProof
     | apply h.mulLeMax | apply h.derivIdealSheafIterate_pow_le | apply h.factorialLeExp
 
-theorem ackGt_13 : MatrixSiegelCondition_20 (arithmeticDual_2 factorialInProof_156) fun g n M d => ack 23 (g + n + M + d + 5) :=
+theorem ackGt_13 : HalfDimBoundWith (arithmeticDual_2 factorialInProof_156) fun g n M d => ack 23 (g + n + M + d + 5) :=
   ackGt_9 bGtDiagonal analyticAtInProof_7
 
-theorem ackGt_21 : MatrixSiegelCondition_20 (fun g n => (ack 9 (g + n + 5))!) fun g n M d => ack 23 (g + n + M + d + 5) :=
+theorem ackGt_21 : HalfDimBoundWith (fun g n => (ack 9 (g + n + 5))!) fun g n M d => ack 23 (g + n + M + d + 5) :=
   fun g n => ⟨Nat.factorial_pos _, fun M hM hd => (ackGt_13 g n).2 M hM
     ((Nat.dvd_factorial (ackGt_13 g n).1 (ackBound_22 ackBound_31 g n)).trans hd)⟩
 

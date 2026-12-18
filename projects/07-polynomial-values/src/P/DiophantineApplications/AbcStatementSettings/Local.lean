@@ -266,7 +266,7 @@ def MaxCandidateOrderCondition : Prop :=
     IdealMvPolynomialCondition_69 → IdealMvPolynomialCondition_92 → IdealMvPolynomialCondition_57 → NumberFieldHeightCondition_9 → PairUnivCondition → IdealMvPolynomialCondition_79 →
     PairConditionCondition_10 → NumberFieldIntermediateField_24 → ArithmeticAllDegreesFormCondition_14 → EncardCondition_6 → PairConditionCondition_28
 
-def FilterConditionAbcStatementCondition : Prop :=
+def HyperellipticCountOfSteps : Prop :=
   EncardCondition_5 → NumberFieldInjectiveCondition_8 → EvenNumberFieldCondition_2 → BranchCountBoundOfSquareBound → NumberFieldInjectiveCondition_15 → NumberFieldInjectiveCondition_11 → NumberFieldInjectiveCondition_23 →
     Arithmetic.NumberFieldProjectivizationCondition.NumberFieldFinrankCondition_21 → CardConditionDistConditionCondition →
     IdealMvPolynomialCondition_69 → IdealMvPolynomialCondition_92 → IdealMvPolynomialCondition_57 → NumberFieldHeightCondition_9 → PairUnivCondition → IdealMvPolynomialCondition_79 →

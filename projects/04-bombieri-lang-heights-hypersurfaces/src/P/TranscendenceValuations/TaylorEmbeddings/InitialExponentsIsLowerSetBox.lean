@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.TaylorEmbeddings.ToDegLexDegLex
 
 set_option autoImplicit false
@@ -52,7 +52,7 @@ theorem natDegreeEqCoeff {K ι : Type} [Field K] {q : ℕ} (T : Finset ι) {s : 
   | empty => rw [Finset.prod_empty, Finset.sum_empty]; exact subLeMvPolynomial
   | insert a T ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha]; exact (h a).mul ih
 
-theorem initialExponents_isLowerSet_box : UniformBounds.ArtinLSeriesImpl := by
+theorem initialExponents_isLowerSet_box : UniformBounds.InitialExponentsIsLowerSetBox := by
   intro k F K _ _ _ _ _ _ _ _ _ _ q t D τ U T _
   haveI := zeroLocusGt k K
   have low : IsLowerSet (coeffToDegLex τ (U : Set K)) := by

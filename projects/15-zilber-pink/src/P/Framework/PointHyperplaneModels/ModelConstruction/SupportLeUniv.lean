@@ -19,15 +19,15 @@ theorem epsilonSpec (Q : SubDegLowFlagData a) (B : submoduleAddSubmonoid p) [Fin
 
 variable (hQ : Q.AtTopHQCondition)
 include hQ
-theorem botEqZero_5 : supportLeUniv Q ⊥ = 0 := (epsilonSpec Q ⊥).isomorphicImpl hQ .bot
+theorem botEqZero_5 : supportLeUniv Q ⊥ = 0 := (epsilonSpec Q ⊥).unique hQ .bot
 theorem epsilonSpecIsomorphicEq [FiniteDimensional (ZMod p) B] (hd : d ∉ B) :
     supportLeUniv Q (aevalNeIdeal d ⊔ B) = Q.F d ⊞₂ supportLeUniv Q B := by
-  exact (epsilonSpec Q _).isomorphicImpl hQ ((epsilonSpec Q B).step hd)
+  exact (epsilonSpec Q _).unique hQ ((epsilonSpec Q B).step hd)
 theorem finiteDimensionalZModEq_2 (hd : d ≠ 0) : supportLeUniv Q (aevalNeIdeal d) = Q.F d := by
   simpa [botEqZero_5 hQ] using epsilonSpecIsomorphicEq hQ (B := ⊥) (by simpa using hd)
 theorem toLinearMapIdentity_3 (g : eventuallyFixingGL p) (B : submoduleAddSubmonoid p) [FiniteDimensional (ZMod p) B] :
     a.smul g (supportLeUniv Q B) = supportLeUniv Q (B.map g.1.toLinearMap) := by
-  exact ((epsilonSpec Q B).map g).isomorphicImpl hQ (epsilonSpec Q _)
+  exact ((epsilonSpec Q B).map g).unique hQ (epsilonSpec Q _)
 theorem powEqFinrank_3 (B : submoduleAddSubmonoid p) [FiniteDimensional (ZMod p) B] :
     radius (supportLeUniv Q B) ^ 2 = sNeMass Q * finrank (ZMod p) B := (epsilonSpec Q B).powEqFinrank hQ
 theorem matrixBound_213 [FiniteDimensional (ZMod p) B] (le : C ≤ B) {t : ℝ}

@@ -18,8 +18,8 @@ theorem kroneckerMapTraceEnd.ZXCondition.up {a b : kroneckerMapTraceEnd} (h : a.
 theorem kroneckerMapTraceEnd.zXConditionEq (G : ℝ) (a : kroneckerMapTraceEnd) (wt : ∀ v, a.X v → ℝ) (finsuppStrictBound : ℝ) (h : ∀ x, (a.leftInvSourceEq a.y wt finsuppStrictBound).supportLeUniv x = a.supportLeUniv x) :
     (a.leftInvSourceEq a.y wt finsuppStrictBound).ex F G = a.ex F G :=
   kroneckerMapTraceEnd.notNotIteTrueEq F G
-    (kroneckerMapTraceEnd.ZXCondition.locComapSubmodule id (fun _ => rfl) (fun _ _ => 1) (fun _ => id) (fun _ => by simp; rfl) fun z _ => (h z).le)
-    (kroneckerMapTraceEnd.ZXCondition.locComapSubmodule id (fun _ => rfl) (fun _ _ => 1) (fun _ => id) (fun _ => by simp; rfl) fun z _ => (h z).ge)
+    (kroneckerMapTraceEnd.ZXCondition.of_pullback id (fun _ => rfl) (fun _ _ => 1) (fun _ => id) (fun _ => by simp; rfl) fun z _ => (h z).le)
+    (kroneckerMapTraceEnd.ZXCondition.of_pullback id (fun _ => rfl) (fun _ _ => 1) (fun _ => id) (fun _ => by simp; rfl) fun z _ => (h z).ge)
 
 theorem kroneckerMapTraceEnd.shiftIdentity_6 (G : ℝ) (a : kroneckerMapTraceEnd) (c : EuclideanPlane) : (a.shift c).ex F G = a.ex F G := by
   by_cases h : a.T = 0
@@ -92,7 +92,7 @@ theorem zXConditionGt (s : ℝ) (t : mvPolynomialMatrix B) (u : mvPolynomialMatr
 private theorem shiftGt_5 (s : ℝ) (t : mvPolynomialMatrix B) (u : mvPolynomialMatrix A) (k : B → A → ℚ) (p q : EuclideanPlane)
     (h : !₂[0, s] + p = q) (h' : p = !₂[0, -s] + q) :
     ((integralIdentityIdentity_2 s t u k).shift p).ZXCondition ((integralIdentityIdentity_2 (-s) u t fun α β => k β α).shift q) := by
-  refine kroneckerMapTraceEnd.ZXCondition.locComapSubmodule Sum.swap ?_ (fun _ _ => 1) (Sum.rec (fun _ => id) fun _ => id) (fun z => ?_) fun z _ => ?_
+  refine kroneckerMapTraceEnd.ZXCondition.of_pullback Sum.swap ?_ (fun _ _ => 1) (Sum.rec (fun _ => id) fun _ => id) (fun z => ?_) fun z _ => ?_
   · rintro (l | l)
     · exact (add_assoc ..).trans (congrArg _ h'.symm)
     · exact ((add_assoc ..).trans (congrArg _ h)).symm

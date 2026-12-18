@@ -37,7 +37,7 @@ omit [CharZero K] in
 private lemma WeierstrassCurveLaurentSeriesShort.renameIdentity_15 (hg : WeierstrassCurveLaurentSeriesShort W W₀) {x y : LaurentSeries K}
     {a b : K} (h : W.toAffine.Equation x y) (hx : AlgebraMapSurjectiveCondition x a) (hy : AlgebraMapSurjectiveCondition y b) :
     b ^ 2 = a ^ 3 + W₀.a₄ * a + W₀.a₆ :=
-  (hy.pow 2).isomorphicImpl (by
+  (hy.pow 2).unique (by
     rw [powIdentity_988 hg.short h]
     exact ((hx.pow 3).add (hg.shortInProof.mul hx)).add hg.shortInProof_2)
 
@@ -131,7 +131,7 @@ private lemma addIdentity_1025 (hg : WeierstrassCurveLaurentSeriesShort W W₀)
           rcases mul_eq_zero.1 hm with h | h
           · exact sub_eq_zero.1 h
           · exact absurd (eq_neg_of_add_eq_zero_left h) hy
-        have hbbImpl : b₁ = b₂ := shortInProof_6.isomorphicImpl (by rw [hyyImpl]; exact shortInProof_5)
+        have hbbImpl : b₁ = b₂ := shortInProof_6.unique (by rw [hyyImpl]; exact shortInProof_5)
         have hb : b₁ = 0 := by
           have h2b : (2 : K) * b₁ = 0 := by linear_combination hbbImpl + H₀.2
           simpa using h2b
@@ -162,7 +162,7 @@ private lemma addIdentity_1025 (hg : WeierstrassCurveLaurentSeriesShort W W₀)
               linear_combination e₂ - e₁ + (y₁ - y₂) * h0
             rcases mul_eq_zero.1 hm with h | h
             · exact hd h
-            · exact hc (lamIdentityMatrix.isomorphicImpl (by rw [h]; exact laurentSeries_2))
+            · exact hc (lamIdentityMatrix.unique (by rw [h]; exact laurentSeries_2))
           refine ⟨x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₄, y₁ + y₂, _, ?_, lamIdentityMatrix, hc,
             by simpa [hb, hb₂] using shortInProof_6.add shortInProof_5, hD⟩
           rw [div_eq_div_iff hd hD]
@@ -177,7 +177,7 @@ private lemma addIdentity_1025 (hg : WeierstrassCurveLaurentSeriesShort W W₀)
     have H : ¬(x₁ = x₂ ∧ y₁ = W.toAffine.negY x₂ y₂) := by
       rw [toAffineIdentity_15 hg.short]
       rintro ⟨hx, hy⟩
-      exact H₀ ⟨shortInProof_4.isomorphicImpl (by rw [hx]; exact shortInProof_7), shortInProof_6.isomorphicImpl (by rw [hy]; exact shortInProof_5.existsCharZeroIsAlgClosed)⟩
+      exact H₀ ⟨shortInProof_4.unique (by rw [hx]; exact shortInProof_7), shortInProof_6.unique (by rw [hy]; exact shortInProof_5.existsCharZeroIsAlgClosed)⟩
     rw [Affine.Point.add_some H, Affine.Point.add_some hToAffineIdentity_2]
     have submoduleInProof_2 : AlgebraMapSurjectiveCondition (W.toAffine.slope x₁ x₂ y₁ y₂) (W₀.toAffine.slope a₁ a₂ b₁ b₂) := by
       by_cases ha : a₁ = a₂
@@ -196,7 +196,7 @@ private lemma addIdentity_1025 (hg : WeierstrassCurveLaurentSeriesShort W W₀)
           rw [← hbbImpl, hb', neg_zero]
         rw [toAffineEqPow_3 hg.hEqInProof_31 ha hb]
         by_cases hx : x₁ = x₂
-        · have hy : y₁ ≠ -y₂ := fun hy => hb (shortInProof_6.isomorphicImpl (by rw [hy]; exact shortInProof_5.existsCharZeroIsAlgClosed))
+        · have hy : y₁ ≠ -y₂ := fun hy => hb (shortInProof_6.unique (by rw [hy]; exact shortInProof_5.existsCharZeroIsAlgClosed))
           rw [toAffineEqPow_3 hg.short hx hy]
           exact ((addBound.mul (shortInProof_4.pow 2)).add hg.shortInProof).evalLePow (r2.mul shortInProof_6) hb0Impl
         · have hD : AlgebraMapSurjectiveCondition (y₁ + y₂) (2 * b₁) := by
@@ -215,7 +215,7 @@ private lemma addIdentity_1025 (hg : WeierstrassCurveLaurentSeriesShort W W₀)
             convert h' using 1
             ring
           exact lamIdentityMatrix.evalLePow hD hb0Impl
-      · have hx : x₁ ≠ x₂ := fun hx => ha (shortInProof_4.isomorphicImpl (by rw [hx]; exact shortInProof_7))
+      · have hx : x₁ ≠ x₂ := fun hx => ha (shortInProof_4.unique (by rw [hx]; exact shortInProof_7))
         rw [Affine.slope_of_X_ne hx, Affine.slope_of_X_ne ha]
         exact (shortInProof_6.intermediateFieldGt shortInProof_5).evalLePow (shortInProof_4.intermediateFieldGt shortInProof_7) (sub_ne_zero.2 ha)
     apply coeffReduceDIteEq

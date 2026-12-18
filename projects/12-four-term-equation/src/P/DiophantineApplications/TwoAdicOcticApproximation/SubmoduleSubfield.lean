@@ -192,7 +192,7 @@ theorem submoduleSubfieldIff_3 (hs : IndepCondition D a la) : NormedAddCommGroup
   rw [submoduleSubfieldIdentity_14 hs, iffExistsCongrAndCongrRight_2 1 (submoduleSubfieldEqPow hs), iffExistsCongrAndCongrRight_2 1 (submoduleSubfieldEqPow_3 hs)]
   exact and_comm
 
-theorem submoduleSubfieldIff_4 (hs : IndepCondition D a la) (v : K) : StepSubmoduleSystemCondition K (submoduleSubfield_11 a) v ↔ StepSubmoduleSystemCondition K a v := by
+theorem submoduleSubfieldIff_4 (hs : IndepCondition D a la) (v : K) : HasCommonLeadingTerm K (submoduleSubfield_11 a) v ↔ HasCommonLeadingTerm K a v := by
   have a1 := hs.bindEqAdd.ne 1
   have e1 : siImpl (submoduleSubfield_11 a) - ι v * (1 + (a 1)⁻¹) = (indepConditionFlow a - ι v * (1 + a 1)) / a 1 ^ 1 := by
     simp only [siImpl, indepConditionFlow, submoduleSubfield_11, valueEqZero_1288]
@@ -200,7 +200,7 @@ theorem submoduleSubfieldIff_4 (hs : IndepCondition D a la) (v : K) : StepSubmod
   have e2 : indepConditionFlow (submoduleSubfield_11 a) - ι v * (1 + (a 1)⁻¹) = (siImpl a - ι v * (1 + a 1)) / a 1 ^ 1 := by
     simp only [siImpl, indepConditionFlow, submoduleSubfield_11, constantCoeffMembership, singleInProof_4, hs.one]
     field_simp <;> ring
-  unfold StepSubmoduleSystemCondition
+  unfold HasCommonLeadingTerm
   rw [submoduleSubfieldIdentity_14 hs, iffExistsCongrAndCongrRight_2 1 e1, iffExistsCongrAndCongrRight_2 1 e2]
   exact and_comm
 

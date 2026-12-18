@@ -52,7 +52,7 @@ theorem powIdentity_518 (d : B → ℕ) (x : submoduleInProof_39 p j s → M.toS
 
 def repMem (I : submoduleInProof_39 p j s) (h : B → ℕ) : B → ℕ := fun β => h β * p ^ j β + s β - WittCoordinatePolynomials.mapDomainEqDegree p I.1 β
 
-theorem statementEqProofTypeMemOfPredEqEq (d : B → ℕ) (x : submoduleInProof_39 p j s → M.toSubmoduleSystem.W) (I : submoduleInProof_39 p j s) :
+theorem linearMapProj_apply_eq_repMem (d : B → ℕ) (x : submoduleInProof_39 p j s → M.toSubmoduleSystem.W) (I : submoduleInProof_39 p j s) :
     linearMapProj (w.ringHomEqSupport s d) x I = (w.G.degreeOfEqMinpoly {h | repMem I h = d}).1 (x I) := by
   have argumentInProof_159 : {h : B → ℕ | ∀ β, h β * p ^ j β + s β = d β + WittCoordinatePolynomials.mapDomainEqDegree p I.1 β} = {h | repMem I h = d} := by
     ext h
@@ -77,15 +77,15 @@ theorem repIdentity_15 (hA : ∀ d, A.subInProof_34 (w.ringHomEqSupport s d) ≤
   have off : ∀ d, g d ≠ 0 → d ∈ D := fun d => Not.imp_symm fun hd => Z.gIdentity_11 fun y => funext fun I => by
     have zero : w.G.degreeOfEqMinpoly {h | repMem I h = d} = 0 := valueEqZero_213 w.G fun h hh (e : repMem I h = d) =>
       hd (e ▸ Finset.mem_image₂_of_mem (Finset.mem_univ I) hh)
-    rw [hg, statementEqProofTypeMemOfPredEqEq, zero]
+    rw [hg, linearMapProj_apply_eq_repMem, zero]
     exact (congrFun Z.rep.map_zero I).symm
   have mul : ∀ d d' y I, Z.rep ((g d * g d').1 y) I =
       (w.G.degreeOfEqMinpoly ({h | repMem I h = d} ∩ {h | repMem I h = d'})).1 (Z.rep y I) := fun d d' y I => by
-    rw [← interIdentity_4, ← statementEqProofTypeMemOfPredEqEq, ← statementEqProofTypeMemOfPredEqEq, ← hg, ← hg]
+    rw [← interIdentity_4, ← linearMapProj_apply_eq_repMem, ← linearMapProj_apply_eq_repMem, ← hg, ← hg]
     rfl
   refine ⟨⟨Finsupp.onFinset D g off, fun d => Z.gIdentity_11 fun y => funext fun I => ?_,
     fun d d' hd => Z.gIdentity_11 fun y => funext fun I => ?_, Z.gIdentity_11 fun y => funext fun I => ?_⟩, hg⟩
-  · rw [Finsupp.onFinset_apply, mul, Set.inter_self, hg, statementEqProofTypeMemOfPredEqEq]
+  · rw [Finsupp.onFinset_apply, mul, Set.inter_self, hg, linearMapProj_apply_eq_repMem]
   · have empty : {h | repMem I h = d} ∩ {h | repMem I h = d'} = ∅ :=
       Set.eq_empty_of_forall_notMem fun h hh => hd (hh.1.symm.trans hh.2)
     rw [Finsupp.onFinset_apply, Finsupp.onFinset_apply, mul, empty, emptyEqZero]
@@ -93,7 +93,7 @@ theorem repIdentity_15 (hA : ∀ d, A.subInProof_34 (w.ringHomEqSupport s d) ≤
   · have total := sumEqOne_2 w.G (repMem I) (D := D) fun h hh => Finset.mem_image₂_of_mem (Finset.mem_univ I) hh
     rw [Finsupp.onFinset_sum _ fun _ => rfl, AddSubmonoidClass.coe_finsetSum, LinearMap.sum_apply, map_sum,
       Finset.sum_apply]
-    simp only [hg, statementEqProofTypeMemOfPredEqEq]
+    simp only [hg, linearMapProj_apply_eq_repMem]
     rw [← LinearMap.sum_apply, ← AddSubmonoidClass.coe_finsetSum, total]
     rfl
 end Degree

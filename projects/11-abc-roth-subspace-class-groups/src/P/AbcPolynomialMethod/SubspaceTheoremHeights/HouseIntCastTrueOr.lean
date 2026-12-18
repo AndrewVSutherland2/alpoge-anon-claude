@@ -1,5 +1,5 @@
 import P.AbcPolynomialMethod.SubspaceTheoremHeights.ComputableConditionCondition
-import P.AbcPolynomialMethod.SubspaceTheoremHeights.SubmoduleZModArithmeticRoth
+import P.AbcPolynomialMethod.SubspaceTheoremHeights.SubspaceInequalityOfSteps
 section
 
 noncomputable section

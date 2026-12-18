@@ -2,7 +2,7 @@ module
 
 public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.Vright
 public import P.FrobeniusLocalAnalysis.WeightedFiltrationPairings.SubmoduleMatrixGtSpan
-public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.SubmoduleEqvEqZero
+public import P.FrobeniusLocalAnalysis.PrimeSupportAssembly.IsUniformLocalLeft
 
 @[expose] public section
 
@@ -30,9 +30,9 @@ theorem submoduleZModEqSubalgebra (R : SubalgebraGamPrimitiveElementData subalge
     have h1 : IsUniformLocal (pairVariables (fun o k => X k o) (fun o b => Xb b o)) := hX
     exact ExportDependsOnTheory.submoduleSubmoduleHA h1
   have hN : ∀ k, IsPolarToInvariants (R.ℛ.fractionRingAlgebraMap (logInProof_24 subalgebraInProof.a₀ (R.S k)) subalgebraInProof.q (X k)) := fun k =>
-    R.ℛ.topInProof_2 (X k) (hT k) hA (R.artinLSeries_28 hX k)
+    R.ℛ.topInProof_2 (X k) (hT k) hA (R.isUniformLocal_left hX k)
   have hF : ∀ k, IsFixedByStabilizer (X k) (R.ℛ.fractionRingAlgebraMap (logInProof_24 subalgebraInProof.a₀ (R.S k)) subalgebraInProof.q (X k)) := fun k =>
-    R.ℛ.fix (X k) (hT k) hA (R.artinLSeries_28 hX k)
+    R.ℛ.fix (X k) (hT k) hA (R.isUniformLocal_left hX k)
   refine ⟨?_, ?_, ?_⟩
   · exact QuantitativeNeZeroSubmoduleDepthData.spanIdentity_75 (Γ := fun _ => expIdentity subalgebraInProof.w.D subalgebraInProof.q) hU _ hN hF
   · exact SubalgebraGamPrimitiveElementData.matrixConditionSpan_4 subalgebraInProof.w _ _ fun k _ => hN k

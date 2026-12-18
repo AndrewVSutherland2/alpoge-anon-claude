@@ -82,7 +82,7 @@ theorem optionEquivLeftEqAeval {w : K} {z : F} (a : SpecializesTo x y w z) : ev 
   have := h (p * q' - p' * q) (by rw [map_sub, map_mul, map_mul, ← e, ← e']; ring)
   rw [map_sub, map_mul, map_mul, ← f, ← f'] at this
   exact mul_left_cancel₀ (mul_ne_zero n n') (by linear_combination -this)
-theorem relativeInequalityAt_13 {u : MvPolynomial ι ℚ} (n : aeval y u ≠ 0) (w : detLog x u) : SpecializesTo x y w (ev x y w) := by
+theorem specializesTo_ev {u : MvPolynomial ι ℚ} (n : aeval y u ≠ 0) (w : detLog x u) : SpecializesTo x y w (ev x y w) := by
   obtain ⟨p, m, e⟩ := w.2
   have n' : aeval y (u ^ m) ≠ 0 := by rw [map_pow]; exact pow_ne_zero _ n
   have a : SpecializesTo x y w (aeval y p / aeval y (u ^ m)) := ⟨p, _, n', e, mul_div_cancel₀ _ n'⟩
@@ -92,14 +92,14 @@ def hom {u : MvPolynomial ι ℚ} (n : aeval y u ≠ 0) : detLog x u →+* F whe
   map_one' := optionEquivLeftEqAeval h ⟨1, 1, by simp, by simp, by simp⟩
   map_zero' := optionEquivLeftEqAeval h ⟨0, 1, by simp, by simp, by simp⟩
   map_mul' a b := by
-    obtain ⟨p, q, o, e, f⟩ := relativeInequalityAt_13 h n a
-    obtain ⟨p', q', o', e', f'⟩ := relativeInequalityAt_13 h n b
+    obtain ⟨p, q, o, e, f⟩ := specializesTo_ev h n a
+    obtain ⟨p', q', o', e', f'⟩ := specializesTo_ev h n b
     refine optionEquivLeftEqAeval h ⟨p * p', q * q', by rw [map_mul]; exact mul_ne_zero o o', ?_, ?_⟩
     · rw [map_mul, map_mul, ← e, ← e', Subalgebra.coe_mul]; ring
     · rw [map_mul, map_mul, ← f, ← f']; ring
   map_add' a b := by
-    obtain ⟨p, q, o, e, f⟩ := relativeInequalityAt_13 h n a
-    obtain ⟨p', q', o', e', f'⟩ := relativeInequalityAt_13 h n b
+    obtain ⟨p, q, o, e, f⟩ := specializesTo_ev h n a
+    obtain ⟨p', q', o', e', f'⟩ := specializesTo_ev h n b
     refine optionEquivLeftEqAeval h ⟨p * q' + p' * q, q * q', by rw [map_mul]; exact mul_ne_zero o o', ?_, ?_⟩
     · rw [map_mul, map_add, map_mul, map_mul, ← e, ← e', Subalgebra.coe_add]; ring
     · rw [map_mul, map_add, map_mul, map_mul, ← f, ← f']; ring

@@ -6,7 +6,7 @@ public import P.EffectiveHeightBounds.LinearRecurrences.ComputableCondition
 namespace Arithmetic.Roth.Subspace
 
 private lemma normIdentity_118 {n : ℕ} (z : Fin n → ℂ) {R : ℝ} (hR : 0 < R) :
-    ArithmeticRothCondition_2 (fun s => if ‖z s‖ = R then z s / (R : ℂ) else 1) := by
+    OnUnitTorus (fun s => if ‖z s‖ = R then z s / (R : ℂ) else 1) := by
   intro s
   by_cases h : ‖z s‖ = R
   · simp only [h, ite_true, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hR]
@@ -27,7 +27,7 @@ private lemma univFilterIdentity_9 {n : ℕ} (e z : Fin n → ℂ) {R : ℝ} (hR
         rw [hpowImpl, pow_add]; ring
     _ = (R : ℂ) ^ p * (e s * z s ^ m₁ + e s * z s ^ m₁ * ((z s / (R : ℂ)) ^ p - 1)) := by ring
 
-theorem univFilter_44 : ArithmeticRothCondition_40 := by
+theorem univFilter_44 : DominantNegFrequentlyOfTorusReturn := by
   intro hTR n e z R hR _ m₁ hneg M
   set F := Finset.univ.filter (fun s => ‖z s‖ = R)
   set V := univFilter_7 e z R m₁ with hV

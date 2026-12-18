@@ -85,7 +85,7 @@ theorem smulApplyGe (n : ℕ) (t : ℝ≥0) : (t • coneInProof_2 n fun _ => (1
 open Classical in
 theorem cardLeMatrix_9 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) {Pl rInProof_4 σ : Type} [Fintype Pl] [Fintype rInProof_4] [Fintype σ]
     [DecidableEq σ] (e : InjectiveElimCondition Pl rInProof_4 σ) (st : σ → ℕ → ℝ → ℝ≥0)
-    (hst : ∀ α, MeasurableCondition sc.n (st α)) (hle : ∀ α j μ, st α j μ ≤ 1) (hplImpl : ArtinLSeriesCondition_5 e st)
+    (hst : ∀ α, MeasurableCondition sc.n (st α)) (hle : ∀ α j μ, st α j μ ≤ 1) (hplImpl : ProfilesInterlace e st)
     (lo hi : ℝ) (hsupp : ∀ α j μ, st α j μ ≠ 0 → lo ≤ μ ∧ μ ≤ hi)
     (hs1 : ∀ α j μ, st α j μ ≠ 0 → 1 < μ) (hhi : hi ≤ 19 / 10 * lo) (hlh : lo ≤ hi)
     (σ' : ℝ≥0) (hσ1 : 1 ≤ σ') (realInProof_65 : (σ' : ℝ) ≤ lo)
@@ -210,9 +210,9 @@ theorem cardLeMatrix_9 (w : ZeroFreeHalfPlane.PairMemDomUpperData) (sc : Ultrafi
     fun α => coneEqRangeIoi_2 w.window_spec hSys (hSupportGt α) (hSupportGt α)
   have hm : ∀ α, ZeroFreeHalfPlane.Cone.eNNRealLeMetric (P : ℕ) sc.n (st α) = rangeIoi_2 sc.n (st α) :=
     fun α => coneEqRangeIoi_3 w.window_spec hSys (hSupportGt α)
-  have transvectionInProof_6 : ∑ π, artinLSeries_11 (P : ℕ) sc.n (st (e.up π)) (st (e.lo π)) +
+  have transvectionInProof_6 : ∑ π, weightNormSqSum (P : ℕ) sc.n (st (e.up π)) (st (e.lo π)) +
       ∑ i, cardEqT (P : ℕ) sc.n (st (e (Sum.inr i))) (st (e (Sum.inr i))) = rangeIoi_4 sc.n st := by
-    unfold rangeIoi_4 artinLSeries_11
+    unfold rangeIoi_4 weightNormSqSum
     simp only [hg]
     rw [← e.sum_comp, Fintype.sum_sum_type, Fintype.sum_prod_type]
     simp [Fin.sum_univ_two, InjectiveElimCondition.up, InjectiveElimCondition.lo]

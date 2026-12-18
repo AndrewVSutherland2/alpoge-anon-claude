@@ -75,7 +75,7 @@ theorem ComputableMatrixCondition_2.existsComputable_7 (field : ComputableAlgebr
   ExplicitAbelianVarieties.existsComputable_7 field covers (coversMulIdentity_2 hβ algebraMapAlgebraicNumbers linearUnit covers
     (computableFactorial_5 hβ (h.factorialInProof_45 hβ)) lowInfinitePlace numberFieldDiscrDivisibility keyIntermediateField)
 
-theorem existsComputable_8 (field : ComputableAlgebraicNumbersCondition) (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.MatrixSiegelCondition_4) (b : ℕ) :
+theorem existsComputable_8 (field : ComputableAlgebraicNumbersCondition) (h : IsWeightedHomogeneousLogHeightTheory.valuationInProof ∨ Arithmetic.AbelianHeights.ThetaNullHeightBound) (b : ℕ) :
     ∃ R, Computable R ∧ AlgebraicNumbersNumberFieldCondition_2 R b :=
   have ⟨_, _, h, level⟩ := factorialDivisibility h
   ((bGt_2 h level b).existsComputable_7 field (.const b)).imp fun _ k => ⟨k.1, k.2 b fun _ _ => le_rfl⟩

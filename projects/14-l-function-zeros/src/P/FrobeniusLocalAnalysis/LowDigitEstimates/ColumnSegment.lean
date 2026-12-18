@@ -10,7 +10,7 @@ namespace ArtinLSeries.NsmulSingletonConsAddTheory
 
 def SignIdentityWittVectorCondition (r₁ r₂ N : ℕ) (M : Multiset (ℕ × ℕ)) : Prop := (∀ t ∈ M, t.1 ≤ r₁ ∧ t.2 ≤ r₂) ∧ Multiset.card M ≤ N
 
-theorem artinLSeries_62 {r₁ r₂ N : ℕ} {S : Multiset (ℕ × ℕ)} (h1 : ∀ t ∈ S, t.1 ≤ r₁ ∧ t.2 ≤ r₂)
+theorem signIdentityWittVectorCondition_of_le {r₁ r₂ N : ℕ} {S : Multiset (ℕ × ℕ)} (h1 : ∀ t ∈ S, t.1 ≤ r₁ ∧ t.2 ≤ r₂)
     (h2 : Multiset.card S ≤ N) : SignIdentityWittVectorCondition r₁ r₂ N S :=
   And.intro h1 h2
 
@@ -37,7 +37,7 @@ theorem hahnSeriesCoeffAdd {r₁ r₂ : ℕ} {S T : Multiset (ℕ × ℕ)} (hS :
   · exact hS u hu
   · exact hT u hu
 
-theorem scalarColumnImage_3 {r₁ r₂ c k : ℕ} (hc : c ≤ r₁) (hk : k ≤ r₂) :
+theorem mem_columnSegment_le {r₁ r₂ c k : ℕ} (hc : c ≤ r₁) (hk : k ≤ r₂) :
     ∀ u ∈ columnSegment c k, u.1 ≤ r₁ ∧ u.2 ≤ r₂ := by
   intro u hu
   simp only [columnSegment, Multiset.mem_map, Multiset.mem_range] at hu
@@ -53,7 +53,7 @@ theorem inlMemCone {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) �
   | succ k ih =>
     have h1 := ih (by omega) (by omega)
     have h2 := haddImpl (X + columnSegment c k) (c, k + 1)
-      (artinLSeries_62 (multisetMemConsMem hc hk (hahnSeriesCoeffAdd hX (scalarColumnImage_3 hc (by omega))))
+      (signIdentityWittVectorCondition_of_le (multisetMemConsMem hc hk (hahnSeriesCoeffAdd hX (mem_columnSegment_le hc (by omega))))
         (by simp only [Multiset.card_cons, Multiset.card_add, multisetEqK_2]; omega))
     rw [columnSegmentIdentity_15, Multiset.add_cons]
     push_cast
@@ -70,13 +70,13 @@ theorem shift {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) → ℝ
   induction k generalizing X with
   | zero =>
     have h1 := haddImpl ((c + 1, 1) ::ₘ X) (c, 0)
-      (artinLSeries_62 (multisetMemConsMem (by omega) (by omega) (multisetMemConsMem hc (by omega) hX))
+      (signIdentityWittVectorCondition_of_le (multisetMemConsMem (by omega) (by omega) (multisetMemConsMem hc (by omega) hX))
         (by simp only [Multiset.card_cons]; omega))
     have h2 := hswap X c 0
-      (artinLSeries_62 (multisetMemConsMem hc hk (multisetMemConsMem (by omega) (by omega) hX))
+      (signIdentityWittVectorCondition_of_le (multisetMemConsMem hc hk (multisetMemConsMem (by omega) (by omega) hX))
         (by simp only [Multiset.card_cons]; omega))
     have h3 := hrem ((c, 1) ::ₘ X) (c + 1, 0)
-      (artinLSeries_62 (multisetMemConsMem hc (by omega) (multisetMemConsMem (by omega) (by omega) hX))
+      (signIdentityWittVectorCondition_of_le (multisetMemConsMem hc (by omega) (multisetMemConsMem (by omega) (by omega) hX))
         (by simp only [Multiset.card_cons]; omega)) (Or.inr rfl)
     rw [Multiset.cons_swap] at h1
     rw [columnSegmentIdentity_15]
@@ -84,8 +84,8 @@ theorem shift {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) → ℝ
     linarith
   | succ k ih =>
     have hMulMemAdjoin := hswap (X + columnSegment c k) c (k + 1)
-      (artinLSeries_62 (multisetMemConsMem hc hk (multisetMemConsMem (by omega) (by omega)
-        (hahnSeriesCoeffAdd hX (scalarColumnImage_3 (by omega) (by omega)))))
+      (signIdentityWittVectorCondition_of_le (multisetMemConsMem hc hk (multisetMemConsMem (by omega) (by omega)
+        (hahnSeriesCoeffAdd hX (mem_columnSegment_le (by omega) (by omega)))))
         (by simp only [Multiset.card_cons, Multiset.card_add, multisetEqK_2]; omega))
     have hi := ih (by omega) ((c, k + 1 + 1) ::ₘ X) (multisetMemConsMem (by omega) hk hX)
       (by simp only [Multiset.card_cons]; omega)
@@ -145,7 +145,7 @@ theorem clear {r₁ r₂ N : ℕ} {δ : ℝ} {φ : Multiset (ℕ × ℕ) → ℝ
   | zero => simp [columnSegmentEqBot]
   | succ b ih =>
     have h1 := hrem (X + columnSegment 0 b) (0, b + 1)
-      (artinLSeries_62 (multisetMemConsMem (Nat.zero_le _) hb (hahnSeriesCoeffAdd hX (scalarColumnImage_3 (Nat.zero_le _)
+      (signIdentityWittVectorCondition_of_le (multisetMemConsMem (Nat.zero_le _) hb (hahnSeriesCoeffAdd hX (mem_columnSegment_le (Nat.zero_le _)
         (by omega)))) (by simp only [Multiset.card_cons, Multiset.card_add, multisetEqK_2]; omega))
       (Or.inl rfl)
     have h2 := ih (by omega) (by omega)
@@ -164,7 +164,7 @@ theorem powBoundInProof_1115 {r₁ r₂ n : ℕ} {δ : ℝ} (hδ : 0 ≤ δ) {φ
   have hr1 : (0 : ℝ) ≤ r₁ := Nat.cast_nonneg _
   have hr2Impl : (0 : ℝ) ≤ r₂ := Nat.cast_nonneg _
   by_cases h0 : r₁ = 0 ∨ r₂ = 0
-  · have h := hrem X (r₁, r₂) (artinLSeries_62 (multisetMemConsMem le_rfl le_rfl hX)
+  · have h := hrem X (r₁, r₂) (signIdentityWittVectorCondition_of_le (multisetMemConsMem le_rfl le_rfl hX)
       (by simp only [Multiset.card_cons]; omega)) h0
     have hC : (1 : ℝ) ≤ 4 * (r₁ + 1) * (r₂ + 1) ^ 2 := by
       nlinarith [mul_nonneg hr1 hr2Impl, mul_nonneg hr2Impl hr2Impl, mul_nonneg hr1 (mul_nonneg hr2Impl hr2Impl)]

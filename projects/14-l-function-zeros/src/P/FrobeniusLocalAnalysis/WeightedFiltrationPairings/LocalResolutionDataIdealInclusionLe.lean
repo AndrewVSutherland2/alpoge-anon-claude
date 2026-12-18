@@ -36,11 +36,11 @@ private theorem logNeI {E : LocalResolutionData L} {τ : L ≃ₐ[ℚ] L} {i : �
   omega
 
 private theorem addBound_627 {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIdentityMLeNData) (τ' : L ≃ₐ[ℚ] L) (j : ℕ) :
-    (artinLSeriesLocalResolutionData F.τ F.i F.f + artinLSeriesLocalResolutionData F.V.1 F.V.2 F.r) τ' j ≤ F.m := by
+    (singleAt F.τ F.i F.f + singleAt F.V.1 F.V.2 F.r) τ' j ≤ F.m := by
   have hNeInProof : F.V.2 ≠ F.i := logNeI (E := E) (τ := F.τ) F.fderivIdentityLtPow
   have hf := F.valuationLeOne_2
   have hr := F.r_le
-  simp only [Pi.add_apply, artinLSeriesLocalResolutionData]
+  simp only [Pi.add_apply, singleAt]
   by_cases h1 : τ' = F.τ ∧ j = F.i
   · have h2 : ¬ (τ' = F.V.1 ∧ j = F.V.2) := fun h2 => hNeInProof (h2.2.symm.trans h1.2)
     rw [if_pos h1, if_neg h2]
@@ -52,7 +52,7 @@ private theorem subringInProof_81 {E : LocalResolutionData L} (F : E.NeZeroSubmo
   have hf := F.valuationLeOne_2
   have hr := F.r_le
   refine IsGaloisNeZeroTheory_2.subringIdealInclusion E fun τ' j => ?_
-  simp only [artinLSeriesLocalResolutionData]
+  simp only [singleAt]
   split_ifs <;> omega
 
 private theorem subringInProof_113 {E : LocalResolutionData L} (F : E.NeZeroSubmoduleExpIdentityMLeNData) : MeasurableBddAboveCarrier.subringInProof_3 E.g F.m F.s :=
@@ -166,8 +166,8 @@ theorem localResolutionDataIdealInclusionLe {E : LocalResolutionData L} (F : E.N
   refine Finset.sum_le_sum fun j _ => ?_
   by_cases hc : (τ, j) = F.V ∧ k < F.r
   · have hMulNonneg := hc.2
-    have hV : artinLSeriesLocalResolutionData F.V.1 F.V.2 F.r τ j = F.r := by
-      unfold artinLSeriesLocalResolutionData
+    have hV : singleAt F.V.1 F.V.2 F.r τ j = F.r := by
+      unfold singleAt
       rw [if_pos ⟨congrArg Prod.fst hc.1, congrArg Prod.snd hc.1⟩]
     have h1 := oneBound_146 F τ j k
     split_ifs with hk

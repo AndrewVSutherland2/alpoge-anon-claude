@@ -54,7 +54,7 @@ theorem uEqZero_12 {g r M n : ℕ} {k : snocLast} {X α : Type} [Fintype X] {D :
   exact congrArg Subtype.val ((injective_iff_map_eq_zero f).1 this ⟨u, hu⟩ (funext fun j => by simp [f, EncArrTopEncData.submoduleInProof, h0]))
 
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower in
-theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 20)) (t0 : SubringMvPolynomialCondition_4) (i2Impl : SubringCardCondition_3) (t2 : SubringRangeCondition) (en : SubfieldAddSubmonoidCondition) (mulBoundInProof : ArtinLSeriesImpl) (constantCoeffEqAdd : AddSubgroupRowCondition) : SubringPullCondition := by
+theorem sMemEval (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 20)) (t0 : SubringMvPolynomialCondition_4) (i2Impl : SubringCardCondition_3) (t2 : SubringRangeCondition) (en : SubfieldAddSubmonoidCondition) (mulBoundInProof : SmallTangentVectorOrBasis) (constantCoeffEqAdd : AddSubgroupRowCondition) : SubringPullCondition := by
   intro g r M k _ X α _ _ _ _ D N _ ok _ t hW
   obtain ⟨p1, p2, -⟩ := logDiscrNonneg k hW
   have p3Impl : (1 : ℝ) ≤ Module.finrank ℚ k := Nat.one_le_cast.2 Module.finrank_pos

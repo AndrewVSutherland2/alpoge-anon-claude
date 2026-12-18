@@ -60,12 +60,12 @@ theorem matrixEqMul_67 {h η : ℝ} (hh : 0 < h) (hη : 0 < η) {r : ℕ} {Λ : 
     · have hs := α.2.isLt
       have hd : f α.1 k ≠ 0 := by
         intro h0
-        unfold artinLSeries_10 at hj
+        unfold shiftedProfile at hj
         rw [h0] at hj
         omega
       obtain ⟨hk0Impl, hk1Impl⟩ := hW α.1 k hd
-      have hdl : artinLSeries_10 r f α k ≤ r := by
-        unfold artinLSeries_10
+      have hdl : shiftedProfile r f α k ≤ r := by
+        unfold shiftedProfile
         have := hf α.1 k
         omega
       have formHeightInProof_9 : 0 < μ / h := div_pos hμ hh
@@ -137,8 +137,8 @@ theorem submoduleSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
     [DecidableEq Φ] {qs : ℕ} [NeZero qs] {D R o ε : ℝ} (hT : ResidueFamilyEstimates.TendstoNhdsCondition sc) (hh : 1 ≤ h) (hη : 0 < η)
     (existsCongr : η ≤ 1 / 10 ^ 4) (hε : 0 ≤ ε)
     (s : ArtinLSeries.BoxShearEstimates.mvPolynomialInProof_2 w sc h η (ArtinLSeries.FilterExpCondition.matrixInProof_106 n (rangeFilter_12 η (1 / 20) n h₀ (Φ := Φ))) (fun _ => qs) D R o ε) :
-    FamilyOperations.submoduleInProof_46 s.y ≤ ε * Real.sqrt (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1))) +
-      Real.sqrt (Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1)) * (n + 1)) := by
+    FamilyOperations.submoduleInProof_46 s.y ≤ ε * Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1))) +
+      Real.sqrt (Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1)) * (n + 1)) := by
   have coefficientNormInProof : 1 / sc.T ≤ 1 := by
     have h1 : (1 : ℝ) ≤ sc.T := le_trans (one_le_pow₀ (by norm_num)) hT.1
     exact (div_le_one (by linarith)).2 h1
@@ -160,10 +160,10 @@ theorem submoduleSqrt {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : Ultrafil
   split_ifs with hX
   · have hy := s.isOpenMemTarget _ hX.choose_spec
     have hp := hpi _ hX.choose_spec
-    have hz : (FamImpl.pi fun _ : ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1) => (FamilyOperations.aevalIff : FamImpl w (ZMod qs))).Y
+    have hz : (FamImpl.pi fun _ : StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1) => (FamilyOperations.aevalIff : FamImpl w (ZMod qs))).Y
         hX.choose = 0 := spanEqZero_9 _
-    have hsum : ∑ _ : ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1), Real.sqrt (n + 1) ^ 2 =
-        Fintype.card (ArtinLSeriesCutOutInWeightCarrier Φ (1 / 20) n h₀ × Fin (n + 1)) * ((n : ℝ) + 1) := by
+    have hsum : ∑ _ : StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1), Real.sqrt (n + 1) ^ 2 =
+        Fintype.card (StepLevelIndex Φ (1 / 20) n h₀ × Fin (n + 1)) * ((n : ℝ) + 1) := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Real.sq_sqrt (by positivity)]
     rw [hz, hsum] at hp
     calc radius (s.y.Y hX.choose) = dist (s.y.Y hX.choose) 0 := rfl

@@ -24,7 +24,7 @@ theorem maxIdentity_4 (e : mvPolynomialMatrix A) (e' : mvPolynomialMatrix B) : (
     fun l => (normBoundInProof_6 e' l).trans (le_max_right _ _)⟩) ((valueNonneg_30 e).trans (le_max_left _ _)))
     (max_le (Real.iSup_le (fun l => normBoundInProof_6 (e.mul e') (.inl l)) (valueNonneg_30 _))
       (Real.iSup_le (fun l => normBoundInProof_6 (e.mul e') (.inr l)) (valueNonneg_30 _)))
-theorem productSubmodulesLeSum {P : Type} [Fintype P] {A : P → Type} (e : ∀ p, mvPolynomialMatrix (A p)) : (pi e).idealMembership ≤ ∑ p, (e
+theorem idealMembership_pi_le_sum {P : Type} [Fintype P] {A : P → Type} (e : ∀ p, mvPolynomialMatrix (A p)) : (pi e).idealMembership ≤ ∑ p, (e
     p).idealMembership := by
   have h0 : ∀ p, 0 ≤ (e p).idealMembership := fun p => Real.iSup_nonneg fun _ => norm_nonneg _
   refine Real.iSup_le (fun l => ?_) (sum_nonneg fun p _ => h0 p)
@@ -69,7 +69,7 @@ theorem ZXCondition.reflImpl (e : mvPolynomialMatrix A) : e.ZXCondition e := Rel
 omit [Fintype A] in
 theorem ZXCondition.trans {e e' e'' : mvPolynomialMatrix A} (h : e.ZXCondition e') (h' : e'.ZXCondition e'') : e.ZXCondition e'' :=
     Relation.ReflTransGen.trans h h'
-theorem ZXCondition.locComapSubmodule {e e' : mvPolynomialMatrix A} (h : e'.L → e.L) (hd : ∀ l, e'.d l = e.d (h l))
+theorem ZXCondition.of_pullback {e e' : mvPolynomialMatrix A} (h : e'.L → e.L) (hd : ∀ l, e'.d l = e.d (h l))
     (hn : ∀ l, e.d l = 0 ∨ ∃ l', e'.d l' = e.d l) (f : ∀ l, e.X l → ℚ) (r : ∀ l, e.X (h l) → e'.X l)
     (hT : ∀ ω z, e.T ω z = (∏ l, f l (z l)) * e'.T ω fun l => r l (z (h l)))
     (hw : ∀ ω z, e.T ω z ≠ 0 → e.supportLeUniv z ≤ e'.supportLeUniv fun l => r l (z (h l))) : e.ZXCondition e' := by
@@ -124,7 +124,7 @@ theorem inlInr_58 : ((subInProof_9 A).mul (subInProof_9 B)).MvPolynomialLenData 
       fun x => funext (Sum.forall.2 ⟨fun _ => rfl, fun _ => rfl⟩), fun _ => rfl⟩ fun ω x => by
     show _ = aevalIdentity_3 ((x (.inl ()), x (.inr ())) = ω)
     simp only [mul, subInProof_9, aevalIdentity_3, Prod.ext_iff]; split_ifs <;> simp_all [Prod.ext_iff]
-theorem productSubmodulesGt_2 {P : Type} [Fintype P] [DecidableEq P] (A : P → Type) [∀ p, Fintype (A p)] :
+theorem pi_indicator_eqv {P : Type} [Fintype P] [DecidableEq P] (A : P → Type) [∀ p, Fintype (A p)] :
     (pi fun p => subInProof_9 (A p)).MvPolynomialLenData := mulOneHp _ (fun _ => rfl) (fun _ => by simp [supportLeUniv, pi,
              subInProof_9])
     ⟨fun x p => x ⟨p, ()⟩, fun a l => a l.1, fun _ => rfl, fun _ => rfl⟩
@@ -142,7 +142,7 @@ end mvPolynomialMatrix
 
 theorem matrixInProof_132 {s : ℝ} {t t' u u' : mvPolynomialMatrix A} (h : t.ZXCondition t') (h' : u.ZXCondition u') : (evalEqZero s t u).ZXCondition
     (evalEqZero s t' u') := (zXCondition_4 h h' _).up _
-theorem matrixComapSubmodule {s : ℝ} {b b' : κ → mvPolynomialMatrix A} {a a' : ι → mvPolynomialMatrix A} (h : ∀ k, (b k).ZXCondition (b' k))
+theorem zXCondition_adjoinIdentity {s : ℝ} {b b' : κ → mvPolynomialMatrix A} {a a' : ι → mvPolynomialMatrix A} (h : ∀ k, (b k).ZXCondition (b' k))
     (h' : ∀ i, (a i).ZXCondition (a' i)) (m : Matrix κ ι ℚ) : (adjoinIdentity s b a m).ZXCondition (adjoinIdentity s b' a' m) :=
         (zXCondition_4 (mvPolynomialMatrix.relationReflTransGen h) (mvPolynomialMatrix.relationReflTransGen h') _).up _
 theorem comapIdentity_15 (e : B ≃ A) (s G : ℝ) (b : κ → mvPolynomialMatrix A) (a : ι → mvPolynomialMatrix A) (m : Matrix κ ι ℚ) :
@@ -181,7 +181,7 @@ theorem oneIdentity_13 [Nonempty A] {s : ℝ} (hs : 0 ≤ s) (G : ℝ) :
       hV,
     ← Real.exp_add, neg_div, neg_add_cancel, Real.exp_zero]
   all_goals
-    refine .locComapSubmodule id (fun _ => rfl) (fun _ _ => 1) (Sum.rec (fun _ => id) fun _ => id)
+    refine .of_pullback id (fun _ => rfl) (fun _ _ => 1) (Sum.rec (fun _ => id) fun _ => id)
       (fun z => ?_) fun z _ => by rw [inlIdentity_5]; simp [mvPolynomialMatrix.supportLeUniv, mvPolynomialMatrix.subInProof_9, kroneckerMapTraceEnd.mvPolynomialIdentity, kroneckerMapTraceEnd.supportLeUniv]
   · rw [prod_const_one, one_mul]; exact Eq.symm ((hU _).trans (hL _ _).symm)
   · rw [prod_const_one, one_mul]; exact (hU _).trans (hL _ _).symm
@@ -253,9 +253,9 @@ theorem TagMatrixCondition_3.congr {𝒰 : Filter S} {s : ℝ} (hs : 0 < s) {u u
   refine (h b a m).congr' ?_
   filter_upwards [eventually_all.2 fun i => hu (a i).c, eventually_all.2 fun k => ht (b k).c] with
       σ h1 h2
-  exact kroneckerMapTraceEnd.notNotIteTrueEq F s (matrixComapSubmodule (fun k => (h2 k).1.up le_rfl) (fun i => (h1 i).1.up le_rfl)
+  exact kroneckerMapTraceEnd.notNotIteTrueEq F s (zXCondition_adjoinIdentity (fun k => (h2 k).1.up le_rfl) (fun i => (h1 i).1.up le_rfl)
       m)
-    (matrixComapSubmodule (fun k => (h2 k).2.up le_rfl) (fun i => (h1 i).2.up le_rfl) m)
+    (zXCondition_adjoinIdentity (fun k => (h2 k).2.up le_rfl) (fun i => (h1 i).2.up le_rfl) m)
 
 def Tag.tagInProof {C C' : Type} (f : C → C') : Tag C →o Tag C' := ⟨Tag.map f, fun _ _ h => ⟨congrArg f
     h.1, h.2⟩⟩

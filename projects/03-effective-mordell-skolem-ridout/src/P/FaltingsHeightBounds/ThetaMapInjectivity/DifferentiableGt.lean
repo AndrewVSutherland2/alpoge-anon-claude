@@ -1,5 +1,5 @@
 module
-public import P.FaltingsHeightBounds.ThetaMapInjectivity.ArithmeticAbelianHeightsCondition6
+public import P.FaltingsHeightBounds.ThetaMapInjectivity.ThetaFunctionDifferentiable
 
 public section
 
@@ -216,7 +216,7 @@ private theorem differentiableGt_8 {τ : Matrix (Fin g) (Fin g) ℂ}
 
 end idxInProof_3
 
-theorem differentiableGt_2 : MatrixSiegelCondition_122 :=
+theorem differentiableGt_2 : ThetaFunctionDifferentiable :=
   fun _ _ _ c hτ => differentiableGt_8 hτ.2 c
 
 end Arithmetic.AbelianHeights

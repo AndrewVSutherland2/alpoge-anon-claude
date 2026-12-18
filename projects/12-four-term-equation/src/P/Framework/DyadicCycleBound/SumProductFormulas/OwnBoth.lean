@@ -110,10 +110,10 @@ lemma submoduleInProof_22.both (H : submoduleInProof_22 frameInProof i c p f g) 
     hL.supportEqAlgebraMap _, fun x => hn _, ?_, fun h => ?_⟩
   · rintro (j | j)
     exacts [.existsArithmeticAbelianHeights _, (hr j).supportEqAlgebraMap _]
-  · have comapSubmodule_3 := SubmoduleSpanCondition_3.frameGtSum_2 (c := c) (m := 0) (hR h)
+  · have argumentInProof_175 := SubmoduleSpanCondition_3.frameGtSum_2 (c := c) (m := 0) (hR h)
       (fun (z : zMod T → κ' ⊕ ι → F) (_ : Unit) => k fun g j => z g (.inl j)) (fun z _ g j => z g (.inr j))
       (fun z _ => (hk _).epImpl) fun z => by simpa using (hk _).filterLeB
-    refine comapSubmodule_3.congr (fun z _ _ => ?_) fun z _ _ => ?_
+    refine argumentInProof_175.congr (fun z _ _ => ?_) fun z _ _ => ?_
     · simp only [DyadicCycleBound.both, Fintype.sum_unique]
     · simp only [DyadicCycleBound.both, Fintype.sum_unique, hOwnEqElim, Sum.elim_inl, Sum.elim_inr, mul_sum, mul_left_comm]
 end

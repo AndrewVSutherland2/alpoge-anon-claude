@@ -136,7 +136,7 @@ theorem matrixDetEqMul {x : Fin 2 ⊕ Fin 4 → ℚ} {v : Fin 2 → Fin 2 ⊕ Fi
 
 def imLmEqReLm (G₁ G₂ : MvPolynomial (Fin 2) ℤ) : Fin 4 → MvPolynomial (Fin 2) ℤ := ![X 0 + 1, X 1 + 1, G₁, G₂]
 
-def evalDistinctEqComapSubmodule (P : Fin 4 → MvPolynomial (Fin 2) ℤ) (j : Fin 4) : MvPolynomial (Fin 2 ⊕ Fin 4) ℤ :=
+def graphEquations (P : Fin 4 → MvPolynomial (Fin 2) ℤ) (j : Fin 4) : MvPolynomial (Fin 2 ⊕ Fin 4) ℤ :=
   X (Sum.inr j) - rename Sum.inl (P j)
 
 def lift (P : Fin 4 → MvPolynomial (Fin 2) ℤ) (z : ℤ × ℤ) : Fin 2 ⊕ Fin 4 → ℚ :=
@@ -153,17 +153,17 @@ theorem aevalEqEval_58 (P : Fin 4 → MvPolynomial (Fin 2) ℤ) (z : ℤ × ℤ)
   rw [aeval_rename, h, aevalEqEval_16]
 
 theorem tangentLift (P : Fin 4 → MvPolynomial (Fin 2) ℤ) (z : ℤ × ℤ) :
-    TangentImpl (evalDistinctEqComapSubmodule P) (lift P z) (tangentImpl P z) := by
+    TangentImpl (graphEquations P) (lift P z) (tangentImpl P z) := by
   refine ⟨fun i => ?_, ?_, fun s t => rfl, fun s i => ?_⟩
-  · rw [evalDistinctEqComapSubmodule, map_sub, aevalEqEval_58, aeval_X]
+  · rw [graphEquations, map_sub, aevalEqEval_58, aeval_X]
     simp [lift]
-  · have h : (Matrix.of fun i j => aeval (lift P z) (pderiv (Sum.inr j) (evalDistinctEqComapSubmodule P i))) = 1 := by
+  · have h : (Matrix.of fun i j => aeval (lift P z) (pderiv (Sum.inr j) (graphEquations P i))) = 1 := by
       ext i j
-      simp [evalDistinctEqComapSubmodule, pderivEqZero_4, pderiv_X, Pi.single_apply, Matrix.one_apply, eq_comm]
+      simp [graphEquations, pderivEqZero_4, pderiv_X, Pi.single_apply, Matrix.one_apply, eq_comm]
     rw [h, Matrix.det_one]
     exact one_ne_zero
   · rw [Fintype.sum_sum_type]
-    simp only [evalDistinctEqComapSubmodule, map_sub, pderiv_X, pderivEqZero_4,
+    simp only [graphEquations, map_sub, pderiv_X, pderivEqZero_4,
       pderiv_rename Sum.inl_injective, aevalEqEval_58, tangentImpl]
     simp [Pi.single_apply]
 
@@ -189,9 +189,9 @@ theorem binaryPolynomialPderiv : MatrixFderivPositivityCondition_2 := by
   set Dt : ℕ := ∑ l, Dg l with hDt
   have hA : ∀ l, 0 ≤ A l := fun l => Finset.sum_nonneg fun _ _ => abs_nonneg _
   have hSumNonnegIdentity_3 : 0 ≤ K₁ := Finset.sum_nonneg fun l _ => Real.log_nonneg (by linarith [hA l])
-  obtain ⟨g, hGcdEqLeOfDvd, hgB, hLeCeilIdentity⟩ : ∃ g : ℕ, 6 ≤ g ∧ (∀ i, Bounded g (evalDistinctEqComapSubmodule P i)) ∧ (Dt : ℝ) ≤ ε * (g + 1) := by
+  obtain ⟨g, hGcdEqLeOfDvd, hgB, hLeCeilIdentity⟩ : ∃ g : ℕ, 6 ≤ g ∧ (∀ i, Bounded g (graphEquations P i)) ∧ (Dt : ℝ) ≤ ε * (g + 1) := by
     obtain ⟨g, h1, h2, h3⟩ := ((eventually_ge_atTop 6).and ((eventually_all.2 fun i =>
-      atTopBoundedDegree (evalDistinctEqComapSubmodule P i)).and (eventually_ge_atTop ⌈(Dt : ℝ) / ε⌉₊))).exists
+      atTopBoundedDegree (graphEquations P i)).and (eventually_ge_atTop ⌈(Dt : ℝ) / ε⌉₊))).exists
     refine ⟨g, h1, h2, ?_⟩
     have h4 : (Dt : ℝ) / ε ≤ g := (Nat.le_ceil _).trans (by exact_mod_cast h3)
     rw [div_le_iff₀ hε] at h4
@@ -215,7 +215,7 @@ theorem binaryPolynomialPderiv : MatrixFderivPositivityCondition_2 := by
   set x := lift P z with hx
   set v := tangentImpl P z with hvImpl
   have hcard : Fintype.card (Fin 2 ⊕ Fin 4) ≤ g := by simp; omega
-  rcases hFW g (Fin 2) (Fin 4) (evalDistinctEqComapSubmodule P) hcard hgB ℚ x v (tangentLift P z) with
+  rcases hFW g (Fin 2) (Fin 4) (graphEquations P) hcard hgB ℚ x v (tangentLift P z) with
     ⟨R, hR0Impl, hRb, hR⟩ | hallImpl
   ·
     exfalso

@@ -22,15 +22,15 @@ def NeZeroMatrixCondition_6 : Prop :=
     ∀ s : RampProfiles.NeZeroMatrixToNNRealData w sc h η β r Φ q q₁ finiteIndexInProof_18 k₀ D R o ν lo U δ δ₁ S Λ e,
     4 ^ stepCount β r * (stepCount β r + 1) * sc.T ^ 10 * q' ≤ q → sc.T ^ C ≤ q' →
     FamilyOperations.ElimBoundHRData mvPolynomialIdeal_2 S₁ realInProof_39 → Real.log q ≤ z → envInProof ≤ Real.log q → 1 ≤ z →
-    artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * (C * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) + C * Real.sqrt (stepCount β r + 1) * (o + 1)) + 2 ≤ R₀ → (R₀ : ℝ) ≤ h * sc.T →
-    C * artinLSeriesCutOutInWeight_2 β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) ≤ S₁ → artinLSeriesCutOutInWeight_2 β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10 →
+    centerScale h * interpDenominator β r * (C * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) + C * Real.sqrt (stepCount β r + 1) * (o + 1)) + 2 ≤ R₀ → (R₀ : ℝ) ≤ h * sc.T →
+    C * interpDenominator β r * (R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁) * (stepCount β r + 1) ≤ S₁ → interpDenominator β r * (stepCount β r + 1) ^ 2 * D ≤ mvPolynomialIdeal_2 / 10 ^ 10 →
     ParWidthFactorialBoundTestData c Θ w sc h η β r Φ k₀ z lo U envInProof US zc δ δ₁ o e Λ →
     10 * sc.Y ^ sc.n * sc.T ≤ sc.τ * (q' : ℝ) →
     ∀ J : ∀ α : Φ × Fin (r + 1), w.AtTopMeasureCondition sc q ((finiteIndexInProof_18 α).of_applyInProof h η),
       CondSuccCondition s.y (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) (ε * Real.sqrt (Fintype.card (Φ × Fin (r + 1)))) →
       ∀ J' : ∀ x : SubringOrderExponentTestData Φ β r, w.AtTopMeasureCondition sc q' ((matrixInProof_144 (β := β) h η finiteIndexInProof_18 x).of_applyInProof h η),
         CondSuccCondition (famBox_3 h q' R₀ (valuationSubringInProof_9 (β := β) s.y)) (FamImpl.pi fun x => (J' x).toNeZeroSubmoduleZModDigitsData.toFamImpl)
-          ((C * ε + C * ResidueFamilyEstimates.oneInProof sc 7 + C * η * Real.sqrt (r * Θ) + C * Real.sqrt (stepCount β r + 1) * o + C * realInProof_39) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) + C * (Real.sqrt (stepCount β r + 1) * (o + realInProof_39) + 1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) + ResidueFamilyEstimates.oneInProof sc 7))
+          ((C * ε + C * ResidueFamilyEstimates.oneInProof sc 7 + C * η * Real.sqrt (r * Θ) + C * Real.sqrt (stepCount β r + 1) * o + C * realInProof_39) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) + C * (Real.sqrt (stepCount β r + 1) * (o + realInProof_39) + 1 / (centerScale h * interpDenominator β r) + ResidueFamilyEstimates.oneInProof sc 7))
 
 set_option maxHeartbeats 800000 in
 theorem maxInProof_65 : NeZeroMatrixCondition_6 := by
@@ -47,11 +47,11 @@ theorem maxInProof_65 : NeZeroMatrixCondition_6 := by
   have hCardEqMono := invLeInv.env
   have hr1 : (1 : ℝ) ≤ r := by exact_mod_cast hN.hOneLeR
   have hh1Impl : 1 ≤ h := le_trans (one_le_pow₀ coefficientNormInProof) hCardEqMono.maxBound
-  have hρ : (artinLSeriesCutOutInWeight_2 β r : ℝ) = stepCount β r + 2 * r := by unfold artinLSeriesCutOutInWeight_2; push_cast; ring
-  have algebraMapInProof_148 : (1 : ℝ) ≤ artinLSeriesCutOutInWeight_2 β r := by rw [hρ]; have := (Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ _); linarith
-  have ht : (0 : ℝ) < artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := mul_pos (by unfold artinLSeriesCutOutInWeight_3; linarith) (by linarith)
-  set t : ℝ≥0 := Real.toNNReal (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) with adicAbvAddLeMax_2
-  have normAddLe : (t : ℝ) = artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r := Real.coe_toNNReal _ ht.le
+  have hρ : (interpDenominator β r : ℝ) = stepCount β r + 2 * r := by unfold interpDenominator; push_cast; ring
+  have algebraMapInProof_148 : (1 : ℝ) ≤ interpDenominator β r := by rw [hρ]; have := (Nat.cast_nonneg (stepCount β r) : (0 : ℝ) ≤ _); linarith
+  have ht : (0 : ℝ) < centerScale h * interpDenominator β r := mul_pos (by unfold centerScale; linarith) (by linarith)
+  set t : ℝ≥0 := Real.toNNReal (centerScale h * interpDenominator β r) with adicAbvAddLeMax_2
+  have normAddLe : (t : ℝ) = centerScale h * interpDenominator β r := Real.coe_toNNReal _ ht.le
   have htposImpl : 0 < t := Real.toNNReal_pos.mpr ht
   have hptImpl : GcdCondition onePointZMod_3 (0, 1) := ⟨by simp, fun v => by fin_cases v <;> norm_num [onePointZMod_3]⟩
   obtain ⟨X₀, -, -, hValuationIdentity_3, -⟩ := finsuppIdentity (BoxShearEstimates.Box fun _ : Φ × Fin (r + 1) => q) ∅
@@ -67,19 +67,19 @@ theorem maxInProof_65 : NeZeroMatrixCondition_6 := by
     rw [hW, Real.sqrt_mul (Nat.cast_nonneg _)]
   have hSqrtEqBy_6 : 0 ≤ ε * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
     rw [hSqrtIdentity_4, ← mul_assoc]; exact mul_nonneg hSqrtEqLeTrans (Real.sqrt_nonneg _)
-  have hwt : ∀ l : Fin (stepCount β r + 1), (artinLSeriesCutOutInWeight_4 β r l : ℝ) ≤ 1 := by
+  have hwt : ∀ l : Fin (stepCount β r + 1), (interpWeight β r l : ℝ) ≤ 1 := by
     intro l
-    have : artinLSeriesCutOutInWeight_4 β r l ≤ 1 := by
-      unfold artinLSeriesCutOutInWeight_4
+    have : interpWeight β r l ≤ 1 := by
+      unfold interpWeight
       refine div_le_one_of_le₀ ?_ (by positivity)
-      exact_mod_cast (show stepCount β r - (l : ℕ) + r ≤ artinLSeriesCutOutInWeight_2 β r by unfold artinLSeriesCutOutInWeight_2; omega)
+      exact_mod_cast (show stepCount β r - (l : ℕ) + r ≤ interpDenominator β r by unfold interpDenominator; omega)
     exact_mod_cast this
   have hIsIntegralIdentity_3 : Real.sqrt (∑ l : Fin (stepCount β r + 1),
-      ((artinLSeriesCutOutInWeight_4 β r l : ℝ) * (ε * Real.sqrt (Fintype.card (Φ × Fin (r + 1))))) ^ 2) ≤
+      ((interpWeight β r l : ℝ) * (ε * Real.sqrt (Fintype.card (Φ × Fin (r + 1))))) ^ 2) ≤
       ε * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
     rw [Real.sqrt_le_iff]
     refine ⟨hSqrtEqBy_6, ?_⟩
-    calc ∑ l : Fin (stepCount β r + 1), ((artinLSeriesCutOutInWeight_4 β r l : ℝ) * (ε * Real.sqrt (Fintype.card (Φ × Fin (r + 1))))) ^ 2
+    calc ∑ l : Fin (stepCount β r + 1), ((interpWeight β r l : ℝ) * (ε * Real.sqrt (Fintype.card (Φ × Fin (r + 1))))) ^ 2
         ≤ ∑ _l : Fin (stepCount β r + 1), (ε * Real.sqrt (Fintype.card (Φ × Fin (r + 1)))) ^ 2 := by
           refine Finset.sum_le_sum fun l _ => ?_
           rw [mul_pow]
@@ -92,22 +92,22 @@ theorem maxInProof_65 : NeZeroMatrixCondition_6 := by
   have hw : CondSuccCondition (valuationSubringInProof_9 (β := β) s.y) (valuationSubringInProof_9 (β := β) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))
       (ε * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) := by
     have h0 : CondSuccCondition (valuationSubringInProof_9 (β := β) s.y) (valuationSubringInProof_9 (β := β) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)) _ :=
-      CondSuccCondition.comap _ (CondSuccCondition.pi fun l : Fin (stepCount β r + 1) => CondSuccCondition.smul (artinLSeriesCutOutInWeight_4 β r l) hε)
+      CondSuccCondition.comap _ (CondSuccCondition.pi fun l : Fin (stepCount β r + 1) => CondSuccCondition.smul (interpWeight β r l) hε)
     intro X hX
     exact (h0 X hX).trans hIsIntegralIdentity_3
-  have kInProof : (artinLSeriesCutOutInWeight_2 β r : ℝ) ≠ 0 := by linarith
+  have kInProof : (interpDenominator β r : ℝ) ≠ 0 := by linarith
   have hValueNeZero_21 : ∀ i : Fin 3, CondSuccCondition (setoidInProof (β := β) (some (onePointZMod_3 i)) q' (valuationSubringInProof_9 (β := β) s.y))
       (setoidInProof (β := β) (some (onePointZMod_3 i)) q' (valuationSubringInProof_9 (β := β) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl)))
       (ε * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r))) := by
     intro i
-    have h3 := CondSuccCondition.smul ((artinLSeriesCutOutInWeight_2 β r : ℝ≥0)⁻¹)
+    have h3 := CondSuccCondition.smul ((interpDenominator β r : ℝ≥0)⁻¹)
       (ShiftedCoefficientFamilies.evalIdentity_33 (q' := fun _ : SubringOrderExponentTestData Φ β r => q') (some (onePointZMod_3 i)) (2 * r : ℝ≥0)
-        (CondSuccCondition.smul (artinLSeriesCutOutInWeight_2 β r : ℝ≥0) hw))
+        (CondSuccCondition.smul (interpDenominator β r : ℝ≥0) hw))
     intro X hX
     refine (h3 X hX).trans (le_of_eq ?_)
     push_cast
     exact inv_mul_cancel_left₀ kInProof _
-  set R₀' : ℕ := max R₀ (⌈artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2⌉₊ + 2) with hPowBound_89
+  set R₀' : ℕ := max R₀ (⌈centerScale h * interpDenominator β r * sc.G ^ 2⌉₊ + 2) with hPowBound_89
   have hUnivEqCardUniv : R₀ ≤ R₀' := le_max_left _ _
   have hhT : 100 ≤ h * sc.T := by nlinarith
   have hG2Impl : (h * sc.T) ^ 2 ≤ sc.G :=
@@ -143,25 +143,25 @@ theorem maxInProof_65 : NeZeroMatrixCondition_6 := by
     have h4 := invLeInv.mulLeDim
     have h5 : 0 ≤ Real.log sc.T := Real.log_nonneg coefficientNormInProof
     linarith
-  have hMulEqMulNonneg_3 : artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r ≤ 5 * (h * sc.T) := by
-    rw [hρ]; unfold artinLSeriesCutOutInWeight_3
+  have hMulEqMulNonneg_3 : centerScale h * interpDenominator β r ≤ 5 * (h * sc.T) := by
+    rw [hρ]; unfold centerScale
     have hx : (stepCount β r : ℝ) + 2 * r ≤ 3 * sc.T := by linarith [invLeInv.realInProof_8]
     have := mul_le_mul_of_nonneg_left hx (by linarith : (0 : ℝ) ≤ h)
     linarith
-  have hR1 : artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 + 2 ≤ (R₀' : ℝ) := by
+  have hR1 : centerScale h * interpDenominator β r * sc.G ^ 2 + 2 ≤ (R₀' : ℝ) := by
     rw [hPowBound_89, Nat.cast_max]
     refine le_max_of_le_right ?_
     push_cast
-    linarith [Nat.le_ceil (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2)]
+    linarith [Nat.le_ceil (centerScale h * interpDenominator β r * sc.G ^ 2)]
   have hR2Impl : (R₀' : ℝ) ≤ sc.G ^ 4 := by
     rw [hPowBound_89, Nat.cast_max]
     have subgroupInProof_13 : sc.G ≤ sc.G ^ 4 := le_self_pow₀ hG1Impl (by norm_num)
     refine max_le (by linarith) ?_
     push_cast
-    have hx0 : 0 ≤ artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 := by positivity
+    have hx0 : 0 ≤ centerScale h * interpDenominator β r * sc.G ^ 2 := by positivity
     have := Nat.ceil_lt_add_one hx0
-    have ha : artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r ≤ sc.G := by linarith
-    have hx1 : artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r * sc.G ^ 2 ≤ sc.G * sc.G ^ 2 :=
+    have ha : centerScale h * interpDenominator β r ≤ sc.G := by linarith
+    have hx1 : centerScale h * interpDenominator β r * sc.G ^ 2 ≤ sc.G * sc.G ^ 2 :=
       mul_le_mul_of_nonneg_right ha (by positivity)
     have hG3 : sc.G ≤ sc.G ^ 3 := le_self_pow₀ hG1Impl (by norm_num)
     have hPowIdentity_939 : 2 * sc.G ^ 3 ≤ sc.G * sc.G ^ 3 :=
@@ -172,16 +172,16 @@ theorem maxInProof_65 : NeZeroMatrixCondition_6 := by
   set A : ℝ := R + 1 + Real.sqrt (Fintype.card (Φ × Fin (r + 1)) * z + 1) * Real.log S₁ with hA
   have hs1 : 0 ≤ Real.sqrt (stepCount β r + 1) := Real.sqrt_nonneg _
   have hCastNonnegIdentity_10 : (0 : ℝ) ≤ stepCount β r + 1 := by positivity
-  have hSqrtCard : C₂ * artinLSeriesCutOutInWeight_2 β r * A * (stepCount β r + 1) ≤ S₁ := by
+  have hSqrtCard : C₂ * interpDenominator β r * A * (stepCount β r + 1) ≤ S₁ := by
     have hS1 := hCardLeR.hPowBound_6
     rcases le_or_gt 0 A with hA0Impl | hA0Impl
     · have hC0Impl : 0 ≤ C := by linarith [le_max_right C₁ 0]
-      have h2 : 0 ≤ artinLSeriesCutOutInWeight_2 β r * A * (stepCount β r + 1) := by
-        have : (0 : ℝ) ≤ artinLSeriesCutOutInWeight_2  β r := by linarith
+      have h2 : 0 ≤ interpDenominator β r * A * (stepCount β r + 1) := by
+        have : (0 : ℝ) ≤ interpDenominator  β r := by linarith
         exact mul_nonneg (mul_nonneg this hA0Impl) hCastNonnegIdentity_10
       have := mul_le_mul_of_nonneg_right hLeMaxRightIdentity_14 h2
       linarith
-    · have hCoeffNeHX : (0 : ℝ) < artinLSeriesCutOutInWeight_2 β r := by linarith
+    · have hCoeffNeHX : (0 : ℝ) < interpDenominator β r := by linarith
       have := mul_le_mul_of_nonneg_right
         (mul_neg_of_pos_of_neg (mul_pos hC₂       hCoeffNeHX) hA0Impl).le hCastNonnegIdentity_10
       linarith
@@ -233,7 +233,7 @@ theorem maxInProof_65 : NeZeroMatrixCondition_6 := by
   have hValueNonneg_56 : 0 ≤ ResidueFamilyEstimates.oneInProof sc 7 := by unfold ResidueFamilyEstimates.oneInProof; positivity
   have hsWImpl : 0 ≤ Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := Real.sqrt_nonneg _
   have hSupportMembership_2 : 0 ≤ η * Real.sqrt (r * Θ) := mul_nonneg hN.hValuePos_2.le (Real.sqrt_nonneg _)
-  have hinv : 0 < 1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) := one_div_pos.mpr ht
+  have hinv : 0 < 1 / (centerScale h * interpDenominator β r) := one_div_pos.mpr ht
   have dt := dist_triangle4 ((famBox_3 h q' R₀ (valuationSubringInProof_9 (β := β) s.y)).Y X)
     ((famBox_3 h q' R₀' (valuationSubringInProof_9 (β := β) s.y)).Y X)
     ((famBox_3 h q' R₀' (valuationSubringInProof_9 (β := β) (FamImpl.pi fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl))).Y X)
@@ -244,13 +244,13 @@ theorem maxInProof_65 : NeZeroMatrixCondition_6 := by
     have h4 : 4 * C₂ ≤ C := by linarith only [le_max_left C₁ 0, le_max_right C₁ 0, hC, hC₂]
     have := mul_le_mul_of_nonneg_right h4 hX
     linarith only [this]
-  have k2Impl : C₁ * (1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)) + 6 * (1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)) ≤ C * (1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)) := by
+  have k2Impl : C₁ * (1 / (centerScale h * interpDenominator β r)) + 6 * (1 / (centerScale h * interpDenominator β r)) ≤ C * (1 / (centerScale h * interpDenominator β r)) := by
     have h6Impl : C₁ + 6 ≤ C := by linarith only [le_max_left C₁ 0, le_max_right C₁ 0, hC, hC₂]
     have := mul_le_mul_of_nonneg_right h6Impl hinv.le
     linarith only [this]
-  have q4Impl : 4 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) = 4 * (1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)) := by ring
-  have q2Impl : 2 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) = 2 * (1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)) := by ring
-  have mvPolynomialGt : C₁ / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r) = C₁ * (1 / (artinLSeriesCutOutInWeight_3 h * artinLSeriesCutOutInWeight_2 β r)) := by ring
+  have q4Impl : 4 / (centerScale h * interpDenominator β r) = 4 * (1 / (centerScale h * interpDenominator β r)) := by ring
+  have q2Impl : 2 / (centerScale h * interpDenominator β r) = 2 * (1 / (centerScale h * interpDenominator β r)) := by ring
+  have mvPolynomialGt : C₁ / (centerScale h * interpDenominator β r) = C₁ * (1 / (centerScale h * interpDenominator β r)) := by ring
   have k3 : ε * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) ≤ C * ε * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r)) := by
     rw [mul_assoc]
     have hLeMaxLeftIdentity_13 : 1 ≤ C := by linarith only [le_max_left C₁ 0, le_max_right C₁ 0, hC, hC₂]

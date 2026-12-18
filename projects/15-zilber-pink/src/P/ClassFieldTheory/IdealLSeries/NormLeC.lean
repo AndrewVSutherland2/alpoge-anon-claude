@@ -14,7 +14,7 @@ theorem normLeC_15 {K : Type*} [Field K] [NumberField K] (c : NumberFieldToFunId
     ∃ C : ℝ, ∀ s : ℂ, 2 ≤ s.re → ‖c.lSeriesCoeff s‖ ≤ C := by
   set N : ℕ → ℂ := fun n ↦ (Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = n} : ℂ) with hN
   have hS : LSeriesSummable N 2 :=
-    ClassFieldTheory.InfinitePlaceIsDedekindDomainTheory.lSeriesSummableIdentity (K := K) (s := 2) (by norm_num)
+    ClassFieldTheory.DedekindZetaLogDeriv.lSeriesSummableIdentity (K := K) (s := 2) (by norm_num)
   have hSn : Summable (fun n ↦ ‖LSeries.term N 2 n‖) := hS.norm
   refine ⟨∑' n, ‖LSeries.term N 2 n‖, fun s hs => ?_⟩
   have hbound : ∀ n, ‖LSeries.term c.coeff s n‖ ≤ ‖LSeries.term N 2 n‖ := by

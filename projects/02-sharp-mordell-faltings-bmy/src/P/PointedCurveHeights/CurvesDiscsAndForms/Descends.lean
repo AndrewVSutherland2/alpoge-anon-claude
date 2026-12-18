@@ -13,7 +13,7 @@ import P.PointedCurveHeights.CurvesDiscsAndForms.SumsExtension
 namespace Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData
 open CoversAndRothBounds
 
-theorem descendsImpl : SubmoduleSystemBasisSubmoduleRetData :=
+theorem descendsImpl : DivisorHeightAtOfMarkedHeightAt :=
   lastSums subalgebraExistsLift smoothOrderIff cellsSums algebraMapXSubCNeZero isReducedIdeal_2
     hspanMaximalIdeal isGaloisGroupOfIsFractionRing hdiscHspan_2 sumsExtension
     PointedCurveNormalForms.NormalForms.filterInProof_2.top univIdentity_4 (sumsHSfin mvPolynomialNorm univIdentity_4)

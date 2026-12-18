@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.BinaryFormValueBounds.ArithmeticRothCondition
+public import P.AbcPolynomialMethod.BinaryFormValueBounds.AuxParamNu
 public import P.AbcPolynomialMethod.BinaryFormValueBounds.ComputableHT
 
 @[expose] public section
@@ -66,38 +66,38 @@ theorem existsNatOneDivLtLogBound (hP : RowIdentityCondition) (hL : MvPolynomial
 
 theorem posFactorialBound {B : ℕ → ℕ} (hB : CardCondition_5 B) (hP : RowIdentityCondition) (hL : MvPolynomialDataCondition_3) {a b δ n : ℕ}
     (hn : 1 / ((n : ℝ) + 1) ≤ δ - rowIdentity_2 a b δ) (Φ : MvPolynomial (Fin 2) ℤ) (hΦ : DataImpl a b δ Φ) :
-    NumberFieldFinrankCondition_5 a b δ (1 / ((n : ℝ) + 1)) (arithmeticRoth_54 B a b δ n) (arithmeticRoth_61 B a b δ n) Φ := by
+    NumberFieldFinrankCondition_5 a b δ (1 / ((n : ℝ) + 1)) (weightedFormC0 B a b δ n) (weightedFormC1 B a b δ n) Φ := by
   obtain ⟨K, e, μ, hG, hN⟩ := hP a b δ n hΦ.pos hΦ.le hΦ.factorialBound hn
-  have hk3 : 3 ≤ arithmeticRoth_58 δ n := hG.1
-  have hC := hB (Fin 3) Unit Unit 2 1 (arithmeticRoth_58 δ n) (by rw [Fintype.card_fin]; omega)
+  have hk3 : 3 ≤ weightedPrimeThreshold δ n := hG.1
+  have hC := hB (Fin 3) Unit Unit 2 1 (weightedPrimeThreshold δ n) (by rw [Fintype.card_fin]; omega)
     (by rw [Fintype.card_unit]; omega) (by rw [Fintype.card_unit]; omega) (by norm_num) (by omega) (by omega)
   have := hL a b δ n _ K _ _ e μ hΦ.pos hΦ.le hΦ.factorialBound hG hN hC Φ hΦ
-  simpa [arithmeticRoth_54, arithmeticRoth_61] using this
+  simpa [weightedFormC0, weightedFormC1] using this
 
-theorem arithmeticRoth_99 {B : ℕ → ℕ} (hB : CardCondition_5 B) (hP : RowIdentityCondition) (hL : MvPolynomialDataCondition_3) : RowIdentityMvPolynomialCondition_2 (arithmeticRoth_54 B) (arithmeticRoth_61 B) :=
+theorem weightedFormBound_of_budget {B : ℕ → ℕ} (hB : CardCondition_5 B) (hP : RowIdentityCondition) (hL : MvPolynomialDataCondition_3) : RowIdentityMvPolynomialCondition_2 (weightedFormC0 B) (weightedFormC1 B) :=
   fun _ _ _ _ hn Φ hΦ => posFactorialBound hB hP hL hn Φ hΦ
 
-theorem computableGt_123 : Computable fun q : ℕ × ℕ × ℕ × ℕ => arithmeticRoth_58 q.2.2.1 q.2.2.2 := by
+theorem computableGt_123 : Computable fun q : ℕ × ℕ × ℕ × ℕ => weightedPrimeThreshold q.2.2.1 q.2.2.2 := by
   have hδ : Computable fun q : ℕ × ℕ × ℕ × ℕ => q.2.2.1 :=
     Computable.fst.comp (Computable.snd.comp Computable.snd)
   have hn : Computable fun q : ℕ × ℕ × ℕ × ℕ => q.2.2.2 :=
     Computable.snd.comp (Computable.snd.comp Computable.snd)
   exact computableGtPow (coeffIdentity (coeffIdentity hδ (coeffMemW (coeffIdentity (coeffMemW (computableGtC 3) hδ) (computableGtC 4)) (coeffIdentity hn (computableGtC 1)))) (computableGtC 2)) (computableGtC 8)
 
-theorem computableGt_91 : Computable fun q : ℕ × ℕ => arithmeticRoth_58 q.1 q.2 :=
+theorem computableGt_91 : Computable fun q : ℕ × ℕ => weightedPrimeThreshold q.1 q.2 :=
   computableGtPow (coeffIdentity (coeffIdentity Computable.fst (coeffMemW (coeffIdentity (coeffMemW (computableGtC 3) Computable.fst) (computableGtC 4))
     (coeffIdentity Computable.snd (computableGtC 1)))) (computableGtC 2)) (computableGtC 8)
 
-theorem computableCoeffIdentity_2 {B : ℕ → ℕ} (cBImpl : Computable B) (h : RowIdentityMvPolynomialCondition_2 (arithmeticRoth_54 B) (arithmeticRoth_61 B)) : ComputableRowIdentityCondition := by
-  have c0 : Computable fun q : ℕ × ℕ × ℕ × ℕ => arithmeticRoth_54 B q.1 q.2.1 q.2.2.1 q.2.2.2 := coeffIdentity (cBImpl.comp computableGt_123) (computableGtC 1)
-  have c1 : Computable fun q : ℕ × ℕ × ℕ × ℕ => arithmeticRoth_61 B q.1 q.2.1 q.2.2.1 q.2.2.2 := coeffIdentity (cBImpl.comp computableGt_123) (computableGtC 1)
+theorem computableCoeffIdentity_2 {B : ℕ → ℕ} (cBImpl : Computable B) (h : RowIdentityMvPolynomialCondition_2 (weightedFormC0 B) (weightedFormC1 B)) : ComputableRowIdentityCondition := by
+  have c0 : Computable fun q : ℕ × ℕ × ℕ × ℕ => weightedFormC0 B q.1 q.2.1 q.2.2.1 q.2.2.2 := coeffIdentity (cBImpl.comp computableGt_123) (computableGtC 1)
+  have c1 : Computable fun q : ℕ × ℕ × ℕ × ℕ => weightedFormC1 B q.1 q.2.1 q.2.2.1 q.2.2.2 := coeffIdentity (cBImpl.comp computableGt_123) (computableGtC 1)
   exact ⟨_, _, c0, c1, fun a b δ n hn Φ hΦ => h a b δ n hn Φ hΦ⟩
 
-theorem computableCoeffIdentity {B : ℕ → ℕ} (cBImpl : Computable B) (h : SqrtCondition_2 (arithmeticRoth_57 (arithmeticRoth_54 B)) (arithmeticRoth_56 (arithmeticRoth_61 B))) : ComputableSqrtCondition := by
-  have c0 : Computable fun q : ℕ × ℕ => arithmeticRoth_57 (arithmeticRoth_54 B) q.1 q.2 :=
+theorem computableCoeffIdentity {B : ℕ → ℕ} (cBImpl : Computable B) (h : SqrtCondition_2 (homogeneousFormC0 (weightedFormC0 B)) (homogeneousFormC1 (weightedFormC1 B))) : ComputableSqrtCondition := by
+  have c0 : Computable fun q : ℕ × ℕ => homogeneousFormC0 (weightedFormC0 B) q.1 q.2 :=
     coeffIdentity (coeffIdentity (coeffIdentity (cBImpl.comp computableGt_91) (computableGtC 1)) (coeffMemW (coeffMemW (computableGtC 4) Computable.fst) (coeffIdentity Computable.snd (computableGtC 1))))
       (computableGtC 4)
-  have c1 : Computable fun q : ℕ × ℕ => arithmeticRoth_56 (arithmeticRoth_61 B) q.1 q.2 :=
+  have c1 : Computable fun q : ℕ × ℕ => homogeneousFormC1 (weightedFormC1 B) q.1 q.2 :=
     coeffIdentity (coeffIdentity (cBImpl.comp computableGt_91) (computableGtC 1)) (coeffMemW (coeffMemW (computableGtC 4) (coeffIdentity Computable.fst (computableGtC 1)))
       (coeffIdentity Computable.snd (computableGtC 1)))
   exact ⟨_, _, c0, c1, fun d n hd hn => h d n hd hn⟩
@@ -113,14 +113,14 @@ theorem hscalarMulEqZero {β xNeZeroIsHomogeneousXNotMem : ℝ} (hX : SqrtCondit
   have hs := powEqHscalar c x y
   have hNeInProof : 4 * H3Impl c x y ^ 3 ≠ MvPolynomialIdealCondition c x y ^ 2 := by
     intro he
-    have h0 : 27 * arithmeticRoth_60 c * hscalarImpl c x y ^ 2 = 0 := by rw [← hs, he]; ring
+    have h0 : 27 * cubicFormDisc c * hscalarImpl c x y ^ 2 = 0 := by rw [← hs, he]; ring
     rcases mul_eq_zero.1 h0 with h1 | h1
     · rcases mul_eq_zero.1 h1 with h2 | h2
       · norm_num at h2
       · exact hD h2
     · exact hF (pow_eq_zero_iff (by norm_num) |>.1 h1)
   have key := (hX (H3Impl c x y) (MvPolynomialIdealCondition c x y)).2 hNeInProof hClosedBallMembership
-  have e2 : ((4 * H3Impl c x y ^ 3 - MvPolynomialIdealCondition c x y ^ 2 : ℤ) : ℝ) = 27 * (arithmeticRoth_60 c : ℝ) * (hscalarImpl c x y : ℝ) ^ 2 := by
+  have e2 : ((4 * H3Impl c x y ^ 3 - MvPolynomialIdealCondition c x y ^ 2 : ℤ) : ℝ) = 27 * (cubicFormDisc c : ℝ) * (hscalarImpl c x y : ℝ) ^ 2 := by
     rw [hs]; push_cast; ring
   rw [mulEqSqrt]
   refine lt_of_lt_of_eq key ?_

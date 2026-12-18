@@ -57,7 +57,7 @@ theorem existsLift {B : ℕ → ℕ} (hB : HermiteCondition B) {M₃ : ℕ → �
     have le : ∀ b, B b ≤ jump (jump B) b := fun b => (h₀.xLeJump b).trans (h₁.xLeJump b)
     generalize jump (jump B) = H at h₂ L₁ le hG
     have lt := h₂.valuationStrictBound_2 (g + M + s₀)
-    have hrel : MatrixSiegelCondition_26 g M (H (g + M + s₀)) := powLePowRightTwoPos_4 ((hB.relations (g + M) s₀ 0).trans (le _))
+    have hrel : BoundedThetaRelations g M (H (g + M + s₀)) := powLePowRightTwoPos_4 ((hB.relations (g + M) s₀ 0).trans (le _))
       (hR.2 M hM ((Dvd.intro_left _ rfl).trans hd))
     have lt₁ := h₂.valuationStrictBound_2 (H (g + M + s₀))
     have lt₂ := h₂.valuationStrictBound_2 (H (H (g + M + s₀)))
@@ -77,7 +77,7 @@ theorem existsLift {B : ℕ → ℕ} (hB : HermiteCondition B) {M₃ : ℕ → �
 def arithmeticDual_2 (M₃ : ℕ → ℕ → ℕ) : ℕ → ℕ → ℕ := arithmeticInProof_12 dualInProof_17 (fun g n => 4 * factorialMatrixMatrix g (n + 1)) M₃
 
 theorem jumpGt_2 {B : ℕ → ℕ} (hB : HermiteCondition B) (S : BirationalData) {M₃ : ℕ → ℕ → ℕ} (hA : LiftPositivityCondition_3 M₃) :
-    MatrixSiegelCondition_20 (arithmeticDual_2 M₃) fun g n M d => jump^[6] (jump^[3] B) (g + n + M + d) :=
+    HalfDimBoundWith (arithmeticDual_2 M₃) fun g n M d => jump^[6] (jump^[3] B) (g + n + M + d) :=
   jumpGt_3 S (hB.good.valuationConditionEffectiveForm 3) (existsLift hB hA)
 
 end Arithmetic.AckermannBounds.AckWithReducibleTheory_2

@@ -1,7 +1,7 @@
 module
 
 public import P.WittLinearExtension.TeichmullerWords.EvalEqZero
-public import P.ResidueConePoints.PrimewiseSpans.OnePointZMod
+public import P.ResidueConePoints.PrimewiseSpans.AffineProfile
 public import P.ResidueConePoints.ProfileLinks.OnePointLeSum
 public import P.ResidueConePoints.PrimewiseSpans.PowLeMatrix
 public import P.GaloisReductionEstimates.EquivariantFamilies.SpanLeSum
@@ -27,7 +27,7 @@ theorem onePointEqSpan (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlan
     (hbs : ∀ β j μ, b β j μ ≠ 0 → μ ∈ windowRange p ∧ (a : ℝ) ≤ μ ∧ μ ≤ 1.4 * a)
     (hcb : ∀ β j μ, b β j μ + c β (j + 1) μ ≤ c β j μ) (s : ℤ) :
     fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3}
-        (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
+        (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
         (OnePoint.some (s : ZMod p)) =
       boxSum Finset.univ fun β => coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s := by
   haveI : Fact (1 < p) := ⟨by omega⟩
@@ -47,42 +47,42 @@ theorem onePointEqSpan (S : PrimePowerFiltrationSystem D) (hW : ZeroFreeHalfPlan
     show (((3 : ZMod p).val : ℕ) : ℤ) = 3
     rw [this]
     rfl
-  have hK : ∀ β i j μ, artinLSeries_2 r (b β) (c β) i j μ = ((r - (i : ℕ) : ℕ) : ℝ≥0) * b β j μ + c β j μ :=
+  have hK : ∀ β i j μ, affineProfile r (b β) (c β) i j μ = ((r - (i : ℕ) : ℕ) : ℝ≥0) * b β j μ + c β j μ :=
     fun _ _ _ _ => rfl
   have depInProof_136 : ∀ β i j μ, matrixZModToNNReal r a (b β) (c β) i j μ =
       c β j μ + ((r : ℝ) / 2 + (1 - 2 * μ / (3 * a)) * matrixZMod r i).toNNReal * b β j μ := fun _ _ _ _ => rfl
   have hN : radius (fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3}
-      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
+      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
       (OnePoint.some (s : ZMod p))) ^ 2 ≤ ∑ β, radius (coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) ^ 2 :=
-    NodupConsNodupToListTheory.onePointLeSum S hW hn hp hrp hZImpl ha b c hb hc hb01 hbs hcb (fun β => artinLSeries_2 r (b β) (c β))
+    NodupConsNodupToListTheory.onePointLeSum S hW hn hp hrp hZImpl ha b c hb hc hb01 hbs hcb (fun β => affineProfile r (b β) (c β))
       (fun β => matrixZModToNNReal r a (b β) (c β)) hK depInProof_136 onePointZMod_34 h1 h2 h3 s
   have hP : ∀ β, radius (coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) ^ 2 ≤ conePairing (fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3}
-      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
+      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
       (OnePoint.some (s : ZMod p))) (coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) := fun β =>
-    NodupConsNodupToListTheory.powLeMatrix_29 S hW hn hp hrp hZImpl ha b c hb hc hb01 hbs hcb (fun β => artinLSeries_2 r (b β) (c β))
+    NodupConsNodupToListTheory.powLeMatrix_29 S hW hn hp hrp hZImpl ha b c hb hc hb01 hbs hcb (fun β => affineProfile r (b β) (c β))
       (fun β => matrixZModToNNReal r a (b β) (c β)) hK depInProof_136 onePointZMod_34 h1 h2 h3 s β
   have hB : radius (boxSum Finset.univ fun β => coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) ^ 2 ≤ ∑ β, radius (coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) ^ 2 :=
-    NodupConsNodupToListTheory.spanLeSum_3 S hW hn hp hrp hZImpl ha b c hb hc hb01 hbs hcb (fun β => artinLSeries_2 r (b β) (c β))
+    NodupConsNodupToListTheory.spanLeSum_3 S hW hn hp hrp hZImpl ha b c hb hc hb01 hbs hcb (fun β => affineProfile r (b β) (c β))
       (fun β => matrixZModToNNReal r a (b β) (c β)) hK depInProof_136 s
   have hI : ∑ β, conePairing (fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3}
-      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
+      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
       (OnePoint.some (s : ZMod p))) (coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) ≤ conePairing (fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3}
-      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
+      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
       (OnePoint.some (s : ZMod p))) (boxSum Finset.univ fun β => coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) :=
     ArithmeticProofFramework.ResidueGeometry.matrixBound_2 _ Finset.univ _
   have hS : ∑ β, radius (coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) ^ 2 ≤ conePairing (fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3}
-      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
+      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
       (OnePoint.some (s : ZMod p))) (boxSum Finset.univ fun β => coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) :=
     (Finset.sum_le_sum fun β _ => hP β).trans hI
   have hd : dist (fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3}
-      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
+      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
       (OnePoint.some (s : ZMod p))) (boxSum Finset.univ fun β => coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) ^ 2 ≤ 0 := by
     rw [RadialMetricAction.integrableOnEqIoi]
     linarith
   have h0 : dist (fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3}
-      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
+      (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v))
       (OnePoint.some (s : ZMod p))) (boxSum Finset.univ fun β => coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s) = 0 :=
-    le_antisymm (by nlinarith [dist_nonneg (x := fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3} (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • artinLSeries_2 r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v)) (OnePoint.some (s : ZMod p))) (y := boxSum Finset.univ fun β => coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s)]) dist_nonneg
+    le_antisymm (by nlinarith [dist_nonneg (x := fibZMod p {OnePoint.some 1, OnePoint.some 2, OnePoint.some 3} (fun v => boxSum Finset.univ fun β => coneAevalIdentity S n (a • affineProfile r (b β) (c β)) (fun ω => Z ω β) (onePointZMod_34 v)) (OnePoint.some (s : ZMod p))) (y := boxSum Finset.univ fun β => coneAevalIdentity S n ((3 * a) • matrixZModToNNReal r a (b β) (c β)) (fun ω => Z ω β) s)]) dist_nonneg
   exact dist_eq_zero.mp h0
 
 end ArtinLSeries.GaloisConjugateShifts

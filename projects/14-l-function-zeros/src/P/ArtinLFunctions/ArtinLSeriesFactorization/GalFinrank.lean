@@ -63,9 +63,9 @@ theorem powIdentity_660 (a b j n : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b)
   congr 1
   linear_combination (-s) * differentiableOnEqExp
 
-theorem artinLSeriesAsIdeal (w : HeightOneSpectrum (𝓞 E)) (k : ℕ) :
+theorem idealGalNcard_const_one (w : HeightOneSpectrum (𝓞 E)) (k : ℕ) :
     idealGalNcard (K := E) (L := E) (fun _ => (1 : ℂ)) w k = 1 := by
-  have hfin := ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory.asIdealIsMaximal (K := E) (L := E) w k
+  have hfin := ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory.asIdealIsMaximal (K := E) (L := E) w k
   have hNeInProof : (idealGal (K := E) (L := E) w k).Nonempty := by
     refine ⟨(w.asIdeal, 1), w.isPrime, ?_, fun y => ?_⟩
     · ext x
@@ -90,7 +90,7 @@ open scoped Classical in
 theorem galFinrank_2 [IsGalois F E] {s : ℂ} (hs : 1 < s.re) :
     artinLSeries_6 (L := E) (fun x : Gal(E/F) => if x = 1 then (Module.finrank F E : ℂ) else 0) s =
       artinLSeries_6 (K := E) (L := E) (fun _ => (1 : ℂ)) s := by
-  have ht := (ArtinLSeries.GalIsDedekindDomainTheory.summableInProof (K := E) (L := E) (fun _ => (1 : ℂ)) hs).hasSum
+  have ht := (ArtinLSeries.LogEulerProduct.summableInProof (K := E) (L := E) (fun _ => (1 : ℂ)) hs).hasSum
   let below : HeightOneSpectrum (𝓞 E) → HeightOneSpectrum (𝓞 F) := fun w =>
     (asIdealIdentity (F := F) w).choose
   have hbelow : ∀ w : HeightOneSpectrum (𝓞 E),
@@ -135,7 +135,7 @@ theorem galFinrank_2 [IsGalois F E] {s : ℂ} (hs : 1 < s.re) :
       simp only [π, hc]
       rw [hN, Nat.log_pow hv1, Nat.add_sub_cancel]
   have hfin : F'.Finite := by
-    refine ((ArtinLSeries.GalIsDedekindDomainTheory.AbsNormApplyCardQuotApplyTheory.heightOneSpectrumEqAsIdeal_3 E v).prod (Set.finite_Iio (n + 1))).subset ?_
+    refine ((ArtinLSeries.LogEulerProduct.AbsNormApplyCardQuotApplyTheory.heightOneSpectrumEqAsIdeal_3 E v).prod (Set.finite_Iio (n + 1))).subset ?_
     rintro ⟨w, k⟩ ⟨hwv, hN⟩
     refine ⟨hwv, ?_⟩
     obtain ⟨f, hf1, hf⟩ := idealIdentity_117 w v hwv
@@ -178,7 +178,7 @@ theorem galFinrank_2 [IsGalois F E] {s : ℂ} (hs : 1 < s.re) :
   refine finsum_mem_congr rfl (fun b hb => ?_)
   have hc := powIdentity_660 (Ideal.absNorm b.1.asIdeal) (Ideal.absNorm v.asIdeal) b.2 n
     (idealBound_48 _) hv2Impl hb.2 s
-  simp only [idealAbsNorm_4, artinLSeriesAsIdeal]
+  simp only [idealAbsNorm_4, idealGalNcard_const_one]
   rw [hc]
   push_cast
   ring

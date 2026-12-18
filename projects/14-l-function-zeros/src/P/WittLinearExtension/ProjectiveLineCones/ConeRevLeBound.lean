@@ -1,8 +1,8 @@
 module
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 
-public import P.WittLinearExtension.ProjectiveLineCones.Bound
+public import P.WittLinearExtension.ProjectiveLineCones.AffineProfileNsmul
 public import P.WittLinearExtension.ProjectiveLineCones.GamSubmoduleZMod
 public import P.WittLinearExtension.ProjectiveLineCones.MatrixNonpos
 public import P.WittLinearExtension.ProjectiveLineCones.ConeRevIdentity
@@ -164,7 +164,7 @@ theorem coneRevLeBound_2 (hW : ZeroFreeHalfPlane.IooCondition) {κ : Type} [Fint
     (a b : OnePoint (ZMod p) → κ → ℝ≥0) (ι : ℕ ↪ ℕ) (ℓ : OnePoint (ZMod p) → SpecAlgebraicClosureCarrier) (hℓ : ∀ v, (ℓ v).idealInclusion p = v)
     {Δ : Type} {Z' : MixedSampleSpace → Δ} (hZ' : (FamElimInrDepNilData.cardLeMul (coordIndices (p ^ (0 + 1)) ι (r + 1))).LocSetoidCondition Z')
     {y : OnePoint (ZMod p) → W.M.F} (hy : ∀ v ∈ N, IsFixedByStabilizer Z' (y v)) (s : OnePoint (ZMod p)) :
-    radius (fibZMod p N (fun v => coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, a v k • gam (U k)))
+    radius (fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, a v k • gam (U k)))
             (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, b v k • gam (U k)))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) s) ^ 2 ≤
       bound p r N (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, a v k • gam (U k)))
         (fun v => ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k, b v k • gam (U k))) 0 + radius (fibZMod p N y s) ^ 2 := by
@@ -174,10 +174,10 @@ theorem coneRevLeBound_2 (hW : ZeroFreeHalfPlane.IooCondition) {κ : Type} [Fint
   have hEqInProof_35 : ∀ (c : κ → ℝ≥0) (T : Finset κ), Measurable (∑ k ∈ T, c k • gam (U k)) ∧
       ∃ B : ℝ≥0, ∀ μ, (∑ k ∈ T, c k • gam (U k)) μ ≤ B := fun c T => NatCastApplyNsmulLeNsmulLeftTheory.measurableGeGam U hUo c T
   have coefficientNormInProof : ∀ (v : OnePoint (ZMod p)) (T : Finset κ),
-      MeasurableConditionCondition 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ T, a v k • gam (U k))) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ T, b v k • gam (U k)))) :=
+      MeasurableConditionCondition 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ T, a v k • gam (U k))) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ T, b v k • gam (U k)))) :=
     fun v T => NatCastApplyNsmulLeNsmulLeftTheory.coneInProof_26 (hEqInProof_35 (a v) T).1 (hEqInProof_35 (b v) T).1 (hEqInProof_35 (a v) T).2 (hEqInProof_35 (b v) T).2
   have key : ∀ T : Finset κ,
-      radius (fibZMod p N (fun v => coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ T, a v k • gam (U k)))
+      radius (fibZMod p N (fun v => coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ T, a v k • gam (U k)))
         (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ T, b v k • gam (U k)))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v) s) ^ 2 =
       ∑ k ∈ T, coneInProof_3 p 1 (coneGam_3 r (U k) (onePointZMod_7 N fun v => a v k) (∑ v ∈ N, (b v k + (r : ℝ≥0) * a v k / 2)))
         (coneGam_3 r (U k) (onePointZMod_7 N fun v => a v k) (∑ v ∈ N, (b v k + (r : ℝ≥0) * a v k / 2))) +
@@ -186,26 +186,26 @@ theorem coneRevLeBound_2 (hW : ZeroFreeHalfPlane.IooCondition) {κ : Type} [Fint
     induction T using Finset.induction_on with
     | empty =>
       have hU' : IsUniformLocal (submoduleZMod_53 (p := p) ι r) := IsOpenIsDenseTheory.subgroupZModFinrankIdentity (ι := ι)
-      have e0 : ∀ v ∈ N, coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ (∅ : Finset κ), a v k • gam (U k)))
+      have e0 : ∀ v ∈ N, coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ (∅ : Finset κ), a v k • gam (U k)))
           (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ (∅ : Finset κ), b v k • gam (U k)))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v = y v := by
         intro v _
-        have ht : artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ (∅ : Finset κ), a v k • gam (U k)))
+        have ht : affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ (∅ : Finset κ), a v k • gam (U k)))
             (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ (∅ : Finset κ), b v k • gam (U k))) =
-            (0 : ℝ≥0) • artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ (∅ : Finset κ), a v k • gam (U k)))
+            (0 : ℝ≥0) • affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ (∅ : Finset κ), a v k • gam (U k)))
               (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ k ∈ (∅ : Finset κ), b v k • gam (U k))) := by
           funext i j μ
-          simp [artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2]
+          simp [affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2]
         rw [ht, coneRevEq S (coefficientNormInProof v ∅) 0 hU', RadialMetricAction.valueEqZero_3, boxMidIdentityEq, boxEqTop]
       rw [memMapInvFunEq e0 s]
       simp
     | insert k T hk ih =>
       obtain ⟨lam, hok⟩ := (hU k).2.2
-      set sumMemSubmodule_2 : OnePoint (ZMod p) → FinSignTypeAttributeData r := fun v => artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ j ∈ T, a v j • gam (U j)))
+      set sumMemSubmodule_2 : OnePoint (ZMod p) → FinSignTypeAttributeData r := fun v => affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ j ∈ T, a v j • gam (U j)))
         (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ j ∈ T, b v j • gam (U j))) with hrestImpl
       have hr : ∀ v, MeasurableConditionCondition 1 (sumMemSubmodule_2 v) := fun v => coefficientNormInProof v T
       have hrUImpl : ∀ v, ∀ i j, ∀ μ ∈ U k, sumMemSubmodule_2 v i j μ = 0 := by
         intro v i j μ hμ
-        simp only [hrestImpl, artinLSeries_15, ZeroFreeHalfPlane.Cone.coneInProof_2]
+        simp only [hrestImpl, affineProfileNsmul, ZeroFreeHalfPlane.Cone.coneInProof_2]
         split_ifs
         · simp only [Pi.add_apply, Pi.smul_apply, NatCastApplyNsmulLeNsmulLeftTheory.gamEqZero_9 U hdisj (a v) hk μ hμ,
             NatCastApplyNsmulLeNsmulLeftTheory.gamEqZero_9 U hdisj (b v) hk μ hμ, add_zero]
@@ -213,13 +213,13 @@ theorem coneRevLeBound_2 (hW : ZeroFreeHalfPlane.IooCondition) {κ : Type} [Fint
         · simp
       have hrf : ∀ v, UnivFilterCondition_2 p (sumMemSubmodule_2 v) := fun v => NatCastApplyNsmulLeNsmulLeftTheory.addApplySmulApply _ _
       set x : OnePoint (ZMod p) → W.M.F := fun v => coneRev S 1 (sumMemSubmodule_2 v) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v with hx
-      have hsingle : ∀ v, MeasurableConditionCondition 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v k • gam (U k))) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v k • gam (U k)))) := by
+      have hsingle : ∀ v, MeasurableConditionCondition 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (a v k • gam (U k))) (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (b v k • gam (U k)))) := by
         intro v
         have h := coefficientNormInProof v {k}
         simpa using h
-      have e1 : ∀ v ∈ N, coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ j ∈ insert k T, a v j • gam (U j)))
+      have e1 : ∀ v ∈ N, coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ j ∈ insert k T, a v j • gam (U j)))
           (ZeroFreeHalfPlane.Cone.coneInProof_2 1 (∑ j ∈ insert k T, b v j • gam (U j)))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ y v =
-          coneRev S 1 (artinLSeries_15 r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ((fun v => a v k) v • gam (U k)))
+          coneRev S 1 (affineProfileNsmul r (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ((fun v => a v k) v • gam (U k)))
             (ZeroFreeHalfPlane.Cone.coneInProof_2 1 ((fun v => b v k) v • gam (U k)))) (submoduleZMod_53 ι r) (ℓ v) ⊞₂ x v := by
         intro v hvImpl
         rw [Finset.sum_insert hk, Finset.sum_insert hk, NatCastApplyNsmulLeNsmulLeftTheory.coneIdentity_51]

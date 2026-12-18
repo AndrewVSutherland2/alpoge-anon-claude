@@ -75,7 +75,7 @@ theorem exists_apply_eq_of_isIntegralElem {L M : Type} [Field L] [Field M] [IsAl
   letI := f.toAlgebra
   exact minpoly.degree_eq_one_iff.1 (IsAlgClosed.degree_eq_one_of_irreducible L (minpoly.irreducible h))
 variable [IsDomain A]
-theorem subEqSubmoduleSystem (A ι : Type) [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [Finite ι] :
+theorem isIntegrallyClosed_mvPolynomial (A ι : Type) [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [Finite ι] :
     IsIntegrallyClosed (MvPolynomial ι A) := by
   induction ι using Finite.induction_empty_option with
   | of_equiv e ih => exact .of_equiv (renameEquiv A e).toRingEquiv
@@ -185,7 +185,7 @@ theorem neZeroIffMvPolynomial_2 : IsAlgClosedMvPolynomialCondition_2 := fun k ι
     simp [coeff_map, e] at this
   obtain ⟨a, b, lt, e⟩ := evalIdentity_154 (infinitePlaceInProof := κ) G ξ y
   have f1 := fin (valuationBoundIsHomogeneous_2 g1 a) (valuationBoundIsHomogeneous_2 g1 b) (Nat.pow_lt_pow_right hF.two lt) (g2.valuationBound_10 a)
-  haveI := subEqSubmoduleSystem O ι
+  haveI := isIntegrallyClosed_mvPolynomial O ι
   haveI := RingHom.ker_isPrime (eval₂Hom ξ y)
   haveI := RingHom.ker_isPrime (constantCoeff : MvPolynomial ι O →+* O)
   obtain ⟨P, p1, p2, p3Impl⟩ := valuationLtOne _ f1 (RingHom.ker (eval₂Hom ξ y)) (RingHom.ker constantCoeff) (by

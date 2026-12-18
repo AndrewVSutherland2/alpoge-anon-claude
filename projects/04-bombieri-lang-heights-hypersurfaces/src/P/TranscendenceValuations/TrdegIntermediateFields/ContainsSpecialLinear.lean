@@ -28,10 +28,10 @@ def freeAlgebraLePow (z : ι → K) (m c : ℕ) : Submodule k K := Submodule.spa
 def ValuationSubringRelativeInequality (c : ℕ) (z : ι → K) : Prop := ∀ m > 0, freeAlgebraLePow D μ z m c ≠ ⊥
 def CanonicalGeHyperplane (l : ℕ) (z : ι → K) : Prop := 0 < l ∧ ∃ u ≠ 0, subalgebraInProof_8 D μ l (fun O => (ht z O)⁻¹) u
 variable (k) in
-def RelativeInequalityAtElimCondition (s : ℕ) (x : ι → K) (O : ValuationSubring K) (b : ι) (J : σ → ι) : Prop := let y := fun a => x (J a) / x b
+def IsGoodChartAt (s : ℕ) (x : ι → K) (O : ValuationSubring K) (b : ι) (J : σ → ι) : Prop := let y := fun a => x (J a) / x b
   RangeIsAlgClosedCondition k x σ O b ∧ (SubringUnivCondition k O y ∧ μ O = 1 ∨ μ O ≤ s ∧ range y ⊆ range x ∧ ∃ i, IsTranscendenceBasisValuation k O y i)
 def matrixInProof_24 (s : ℕ) (z : κ → K) (x : ι → K) : Prop := (∀ O, Over k O → ∃ e, O.valuation e * ht z O = ht x O ∧ ∀ O', Over k O' → O'.valuation e * ht z O' ≤ ht x O') ∧
-  ∀ m c g, (∀ O b (J : σ → ι), RelativeInequalityAtElimCondition k μ s x O b J → matrixInProof_19 D μ O m g (ht z O ^ c)) → g ∈ freeAlgebraLePow D μ z m c
+  ∀ m c g, (∀ O b (J : σ → ι), IsGoodChartAt k μ s x O b J → matrixInProof_19 D μ O m g (ht z O ^ c)) → g ∈ freeAlgebraLePow D μ z m c
 end Auxiliary
 
 def SubringEvalCondition : Prop := FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => ∀ μ O (h : σ → K) D' m g (e : K), KillKillData k O → subringInProof_4 (k := k) h D' → (∀ i, h i ∈ O) → e ≠ 0 → let G := g * ((∏ i, h i) / evalInProof D h) ^ m / e
@@ -63,10 +63,10 @@ def IsTranscendenceBasisSubringCondition (s : ℕ) (p : ∀ (k K σ : Type) [Fie
   FrameElimCondition_2 fun k K σ _ _ _ _ _ _ D => IsAlgClosed k → Nonempty σ → ∀ μ (κ : Type) [Fintype κ] (z : κ → K), ∀ M ≤ s, ∀ c ≤ s, ∀ (x : Fin M → K) l l', 1 ∈ range x → adjoin k (range x) = ⊤ → matrixInProof_24 D μ s z x → ValuationSubmonoidCondition k s x →
     TrdegOverCondition k z c x → ValuationSubringRelativeInequality D μ c z → CanonicalGeHyperplane D μ l' z → (∀ j > 0, (freeAlgebraLePow D μ z (l * j) (2 * c * j)).FG ∧ finrank k (freeAlgebraLePow D μ z (l * j) (2 * c * j)) ≤ (s * j) ^ card σ) → 0 < l →
       p k K σ D μ M x l c fun O π => ∀ j, ∀ t ∈ freeAlgebraLePow D μ z (l * j) (2 * c * j), matrixInProof_19 D μ O (l * j) t (O.valuation π ^ j * ht z O ^ (2 * c * j))
-def CardValuationCondition : Prop := affineHeightIdeal fun s e => IsTranscendenceBasisSubringCondition s fun k K σ _ _ _ _ _ D μ M x l c Γ => ∀ m > 0, m < l → ∀ O b (J : σ → Fin M) π, RelativeInequalityAtElimCondition k μ s x O b J → IooCarrierCondition O π → Γ O π ∨
+def CardValuationCondition : Prop := affineHeightIdeal fun s e => IsTranscendenceBasisSubringCondition s fun k K σ _ _ _ _ _ D μ M x l c Γ => ∀ m > 0, m < l → ∀ O b (J : σ → Fin M) π, IsGoodChartAt k μ s x O b J → IooCarrierCondition O π → Γ O π ∨
   ∃ r ≤ (e + 1) * (2 * s + 3), ((SubringUnivCondition k O fun a => x (J a) / x b) → μ O = 1 → r = 0) ∧ ∃ g ∈ freeAlgebraLePow D μ x (m + 2 * e) (c + 4 * card σ * e), ∀ u : σ → K, (∀ j, u j ∈ O) →
     O.valuation (π ^ r * x b ^ (c + 4 * card σ * e) * evalInProof D u ^ (m + 2 * e)) ≤ O.valuation (g * π ^ (m + 2 * e - (m + 2 * e) ⌈/⌉ μ O))
-def CharZeroIsAlgClosedCondition : Prop := ∀ s, IsTranscendenceBasisSubringCondition s fun k K σ _ _ _ _ _ _ μ M x _ _ Γ => ∀ f : K, (∀ O b (J : σ → Fin M) π, RelativeInequalityAtElimCondition k μ s x O b J → IooCarrierCondition O π → Γ O π ∨ f ∈ O) → IsAlgebraic k f
+def CharZeroIsAlgClosedCondition : Prop := ∀ s, IsTranscendenceBasisSubringCondition s fun k K σ _ _ _ _ _ _ μ M x _ _ Γ => ∀ f : K, (∀ O b (J : σ → Fin M) π, IsGoodChartAt k μ s x O b J → IooCarrierCondition O π → Γ O π ∨ f ∈ O) → IsAlgebraic k f
 def SubringPullCondition : Prop := affineHeightIdeal fun s B => IsTranscendenceBasisSubringCondition s fun _ _ _ _ _ _ _ _ _ _ _ _ l _ _ => l ≤ B
 def filterInProof_5 (s l : ℕ) {k K σ ι : Type} [Field k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] [Fintype ι] (D : σ → Derivation k K K) (μ : ValuationSubring K → ℕ) (z : ι → K) (p : K) : Prop :=
   CanonicalGeHyperplane D μ l z ∧ ValuationSubringRelativeInequality D μ s z ∧ (∀ j > 0, (freeAlgebraLePow D μ z (l * j) 0).FG ∧ finrank k (freeAlgebraLePow D μ z (l * j) 0) ≤ (s * j) ^ card σ) ∧ ∀ O, (∀ i, z i ∈ O) → O.valuation p = 1 → μ O = 1

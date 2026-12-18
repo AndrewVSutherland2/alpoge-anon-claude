@@ -30,7 +30,7 @@ private lemma ringHomIffEval {L : Type} [Field L] (s : L →+* ℂ)
   rw [idealMvPolynomial_7, RingHom.mem_ker, funext_iff]
   simp only [mulIdentity_176, Pi.zero_apply]
 
-private lemma analyticOnNhdUniv_5 (hAn : MatrixSiegelCondition) {L : Type} [Field L]
+private lemma analyticOnNhdUniv_5 (hAn : ThetaEntireInZ) {L : Type} [Field L]
     (s : L →+* ℂ) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     (σ : CharZeroDerivationRankGermData g M ≃ CharZeroDerivationRankGermData g M) (ε : CharZeroDerivationRankGermData g M → ℂ)
     (R : MvPolynomial (CharZeroDerivationRankGermData g M) L) :

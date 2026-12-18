@@ -274,7 +274,7 @@ private theorem aevalEqEval_27 (M : ℕ) (τ : Matrix (Fin g) (Fin g) ℂ)
   | add p q hp hq => simp [hp, hq]
   | mul_X p c hp => simp [hp, chartDomain_2, expInProof_109]
 
-theorem mulPosDvd_3 : MatrixSiegelCondition_78 := by
+theorem mulPosDvd_3 : RegularAtPointOfAnalyticDivisibility := by
   intro hAn overIndep_2 hDiv g
   obtain ⟨M₁, hM₁, overIndep_2⟩ := overIndep_2 g
   obtain ⟨M₂, hM₂, hDiv⟩ := hDiv g

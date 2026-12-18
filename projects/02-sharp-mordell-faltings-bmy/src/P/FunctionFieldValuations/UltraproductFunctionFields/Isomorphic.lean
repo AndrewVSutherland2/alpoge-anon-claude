@@ -41,7 +41,7 @@ theorem R.pow (hO : Over K O) (h : R O x c) (n : ℕ) : R O (x ^ n) (c ^ n) := b
   | zero => simp [R]
   | succ n ih => rw [pow_succ, pow_succ]; exact ih.mul hO h
 
-theorem R.isomorphicImpl (hO : Over K O) (h : R O x c) (h' : R O x d) : c = d := by
+theorem R.unique (hO : Over K O) (h : R O x c) (h' : R O x d) : c = d := by
   by_contra ne
   have := O.valuation.map_sub_lt h' h
   rw [sub_sub_sub_cancel_left, ← map_sub, algebraMapIdentity_26 hO (sub_ne_zero.2 ne)] at this
@@ -124,6 +124,6 @@ theorem haHb_3 (_h : ValuationData_8) : GenusSubmoduleCondition := by
   obtain ⟨G, ⟨c, m, r⟩, e⟩ := e i j'
   have r₁ := R.mul o pderivGt (((aevalMemSubmodule i).pow o k').mul o ((rb' j').pow o k))
   rw [e] at r₁
-  exact ⟨c, m, r₁.isomorphicImpl o (r.mul o (((normLeC j).pow o k').mul o ((ra' i').pow o k)))⟩
+  exact ⟨c, m, r₁.unique o (r.mul o (((normLeC j).pow o k').mul o ((ra' i').pow o k)))⟩
 
 end Arithmetic.FunctionFieldValuations.SubringMapsCondition

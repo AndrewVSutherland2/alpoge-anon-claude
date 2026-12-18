@@ -1,7 +1,7 @@
 module
-public import P.EffectiveLogDerivatives.IteratedJumpBounds.LangCondition
+public import P.EffectiveLogDerivatives.IteratedJumpBounds.StepBoundsAtIteratedJumps
 public import P.ArithmeticVariants.EffectiveNumberFieldBounds.LangCondition2
-public import P.ArithmeticVariants.EffectiveNumberFieldBounds.LangCondition3
+public import P.ArithmeticVariants.EffectiveNumberFieldBounds.HeightBoundByFormValues2
 public import P.ArithmeticVariants.EffectiveNumberFieldBounds.HliftHquot
 public import P.EffectiveVojtaInequality.SizedFunctionFields.LiftCondition
 public import P.EffectiveVojtaInequality.SizedFunctionFields.FinrankFinrankPos
@@ -33,7 +33,7 @@ theorem langCondition_18 (size : ModelConditionCondition_7) (all : ArithmeticVar
   have quot : NumberFieldQuotOfSizeCondition (jump^[5] G) := finrankFinrankPos_3 _ _ (liftJump hG 4 fun _ => le_rfl)
   have root : PairHeightBounds.NumberFieldPolynomialCondition (jump^[6] G) := hliftHquot _ _ (liftJump hG 5 fun _ => le_rfl) quot
   have sections : PairHeightBounds.PairAlgebraicIndependentCondition_2 (jump^[7] G) :=
-    langCondition _ _ (liftJump hG 6 fun _ => le_rfl) hJumpEqSize_2 point root
+    heightBoundByFormValues _ _ (liftJump hG 6 fun _ => le_rfl) hJumpEqSize_2 point root
   have impArithmeticGt : AbcStatementPairCondition (jump^[7] G) (atSum (jump^[7] G)) := (all G hG hC _ fun _ => le_rfl).2.2.2.2.2
   exact langCondition_10 _ _ (liftJump hG 7 hG') sections impArithmeticGt
 

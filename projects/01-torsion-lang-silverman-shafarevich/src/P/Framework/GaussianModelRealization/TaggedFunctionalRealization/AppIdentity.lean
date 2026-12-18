@@ -14,7 +14,7 @@ variable {M N : SubmoduleSystem.{0} ℚ} {ι ι' κ μ : Type} [Fintype ι] [Fin
 
 theorem mulIdentity_217 (p : Matrix κ μ ℚ) (q : Matrix μ ι ℚ) (U : ι → M.Sub Unit) : (detNeZero_2 q U).map p = detNeZero_2 (p * q) U := by
   unfold detNeZero_2
-  rw [Finset.apply_sup_eq_sup_comp (Sub.map p) (Sub.subDirectSumSubmodules p) (Sub.subEqBot_2 p)]
+  rw [Finset.apply_sup_eq_sup_comp (Sub.map p) (Sub.map_sup p) (Sub.subEqBot_2 p)]
   refine Finset.sup_congr rfl fun i _ => ?_
   exact Sub.hIdentity p _ (U i)
 

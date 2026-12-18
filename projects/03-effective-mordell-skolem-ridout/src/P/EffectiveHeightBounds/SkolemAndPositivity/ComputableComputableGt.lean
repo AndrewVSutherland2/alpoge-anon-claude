@@ -70,8 +70,8 @@ private theorem computableGtFactorial_20 {N M : α → ℕ} (hN : Computable N)
 
 private theorem computableGt_276 {N M L R : α → ℕ} (hN : Computable N)
     (hM : Computable M) (hL : Computable L) (hR : Computable R) :
-    Computable fun a => arithmeticRoth_31 (N a) (M a) (L a) (R a) := by
-  unfold arithmeticRoth_31
+    Computable fun a => classCoeffBound (N a) (M a) (L a) (R a) := by
+  unfold classCoeffBound
   exact computableGt_5 (computableGt_5 (computableGt_5 (computableGt_7 hN (.const 2))
     (computableGt_7 (computableGt_6 hM (.const 1)) hL))
     (computableGt_7 (computableGt_5 (.const 2) hL) hN)) hR

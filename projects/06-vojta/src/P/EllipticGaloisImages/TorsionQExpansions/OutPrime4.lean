@@ -156,7 +156,7 @@ theorem outPrime_8 : PrimeZModCondition_7 := by
     intro t β hβ
     have hq : HasSumPowerSeriesCondition p p (fun τ => (corollariesInProof_2 0 p : ℂ) * periodPair_2 0 p ![t, -1] τ)
         (PowerSeries.mk β) := fun τ => by simpa only [PowerSeries.coeff_mk] using hβ.2 τ
-    have e := HasSumPowerSeriesCondition.isomorphicImpl hp hq (powerSeriesGt_4 p _ (hvImpl t) A hA)
+    have e := HasSumPowerSeriesCondition.unique hp hq (powerSeriesGt_4 p _ (hvImpl t) A hA)
     have c₀ := congrArg (PowerSeries.coeff 0) e
     have c₁ := congrArg (PowerSeries.coeff 1) e
     have hLtOfLtOfLeDistinct : PowerSeries.coeff 0 A = 1 := by

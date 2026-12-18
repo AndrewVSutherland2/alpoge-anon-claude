@@ -54,7 +54,7 @@ private theorem matrixEqLog_5 (smul : PrimesMatrixCondition_5) (split : PrimesMa
       ENNReal.toReal_ofReal (mul_nonneg (Nat.cast_nonneg _) (FiniteMassSubmoduleSystem.valueNonneg_5 _)), mul_assoc]
   rw [NumberFieldPrimesPlaceDegData.rankLeMinpoly, funext term, ((hasSum_log_mul_padicValInt q).mul_right (FiniteMassSubmoduleSystem.rank K)).tsum_eq, mul_comm]
 
-theorem submoduleSystemSub_15 (smul : PrimesMatrixCondition_5) (split : PrimesMatrixCondition_8) (zero : DegSubCondition) : SubMatrixCondition := by
+theorem integralMapDegreeDefect_smul_inclRight (smul : PrimesMatrixCondition_5) (split : PrimesMatrixCondition_8) (zero : DegSubCondition) : SubMatrixCondition := by
   intro A ι κ _ _ K q hK hq
   rw [addLeCard, submoduleSystemEqBot_7 hq, matrixIdentity_475, SubmoduleSystem.Sub.smulMemMapSmulEq (Int.cast_ne_zero.2 hq).isUnit,
     matrixEqLog_5 smul split hq, matrixEqSub_2, A.dg.directSumSubmodules _ _ (SubmoduleSystem.GeneratedBy.bot κ) hK, (zero A).1,

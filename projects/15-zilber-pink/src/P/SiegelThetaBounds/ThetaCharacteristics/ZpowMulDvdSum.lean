@@ -60,7 +60,7 @@ theorem mPosDvd (hA : SubgroupCoreConditionCondition_2) (H : MatrixCoreCondition
     (hR : mvPolynomialInProof_2 M R) (sq : (R.1 - 1) * (R.1 - 1) = 0) (analyticAtInProof : 0 < L) (countableMvPolynomial : IsCoprime (2 * M : ℤ) L)
     (hu : ∀ u ∈ HsInProof, τ u ∈ detEqUniv g r ∧ OptimalSubvarieties.co M (τ u) (none, c₀) ≠ 0 ∧ τ (u + e) = arithmeticActionImpl R.1 (τ u)) {s₀ ρ : ℚ} {μ k : ℤ} {D : ℕ}
     (hm : s₀ * e = μ) {a : LtImpl (g + r)} {η : LtImpl g} (hGt_34 : TendstoComapCondition (fun u => mulNotMemNonunits L c₀ (τ u) ((4 : ℤ) • a + (2 * L : ℤ) • inrGtEqMatrix η)) ρ)
-    (e1 : D * ρ = k * s₀) : AevalIdentitySubmoduleSystem L (R.1 - 1) (-2 * μ) a D k := by
+    (e1 : D * ρ = k * s₀) : SymplecticFormCongruence L (R.1 - 1) (-2 * μ) a D k := by
   have M0 := mPos lw
   obtain ⟨q, hq⟩ : 4 ∣ M := Dvd.dvd.trans (by norm_num) lw.1
   obtain ⟨-, pm, κ, hκ⟩ := hA g r M lw c₀ R hR.1 fun a b => dvd_trans (by norm_num) (hR.2 a b)
@@ -104,8 +104,8 @@ theorem mPosDvd (hA : SubgroupCoreConditionCondition_2) (H : MatrixCoreCondition
   simp only [mulVec_add, mulVec_smul, SiegelModularVarieties.hPowIdentity_8.aevalIdentityIdentity_12, SiegelModularVarieties.hPowIdentity_8.aevalIdentityIdentity_10, SiegelModularVarieties.hPowIdentity_8.aevalIdentityIdentity_9, SiegelModularVarieties.hPowIdentity_8.aevalIdentityIdentity_13, hq] at e3Impl ⊢
   push_cast at e3Impl ⊢
   linear_combination -e3Impl
-theorem aevalIdentityDivisibility {L D : ℕ} {N N' : matrixSymplecticGroup (g + r) ℤ} {s s' k : ℤ} {a : LtImpl (g + r)} (D0Impl : 0 < D) (h : AevalIdentitySubmoduleSystem L N s a D k)
-    (h' : AevalIdentitySubmoduleSystem L N' s' a D k) : (L : ℤ) ∣ aevalIdentity_2 ((s' • N - s • N') *ᵥ a) a := by
+theorem aevalIdentityDivisibility {L D : ℕ} {N N' : matrixSymplecticGroup (g + r) ℤ} {s s' k : ℤ} {a : LtImpl (g + r)} (D0Impl : 0 < D) (h : SymplecticFormCongruence L N s a D k)
+    (h' : SymplecticFormCongruence L N' s' a D k) : (L : ℤ) ∣ aevalIdentity_2 ((s' • N - s • N') *ᵥ a) a := by
   obtain ⟨b, t, h1, h2⟩ := h
   obtain ⟨b', t', k1Impl, k2Impl⟩ := h'
   refine (h1.mul_left k1Impl).symm.dvd_of_dvd_mul_left ⟨t * s * b' - t' * s' * b, mul_left_cancel₀

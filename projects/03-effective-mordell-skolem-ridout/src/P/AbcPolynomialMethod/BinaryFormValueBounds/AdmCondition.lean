@@ -1,5 +1,5 @@
 module
-public import P.AbcPolynomialMethod.BinaryFormValueBounds.SqrtConditionCondition
+public import P.AbcPolynomialMethod.BinaryFormValueBounds.RadicalSystemVar
 
 @[expose] public section
 

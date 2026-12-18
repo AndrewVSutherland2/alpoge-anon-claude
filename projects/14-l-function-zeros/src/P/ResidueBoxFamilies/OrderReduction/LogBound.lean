@@ -135,8 +135,8 @@ theorem ofApplyIdentity_14 {σ : Type} (θ : ℝ≥0) (P : σ → MatrixInProof)
   simp only [MatrixInProof.of_applyInProof, matrixInProof_194]
   split_ifs <;> simp
 
-theorem unfoldRpowLeRpowOfExponentLeLe_3 {sc : UltrafilterTendstoAtTopRepData} (hT : 1 ≤ sc.T) : ResidueFamilyEstimates.artinLSeries_4 sc ≤ o₁ sc := by
-  unfold ResidueFamilyEstimates.artinLSeries_4 o₁ ResidueFamilyEstimates.oneInProof
+theorem unfoldRpowLeRpowOfExponentLeLe_3 {sc : UltrafilterTendstoAtTopRepData} (hT : 1 ≤ sc.T) : ResidueFamilyEstimates.tRpowNegInv27 sc ≤ o₁ sc := by
+  unfold ResidueFamilyEstimates.tRpowNegInv27 o₁ ResidueFamilyEstimates.oneInProof
   exact Real.rpow_le_rpow_of_exponent_le hT (by norm_num)
 
 
@@ -156,11 +156,11 @@ theorem comapGtZMod_2 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ : Type} [F
     rfl
   rw [heq, dist_self]
 
-theorem artinLSeriesEq_18 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [NeZero q] {a b : ℕ → ℝ → ℝ≥0} (e : a = b)
+theorem eqRec_cellData {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [NeZero q] {a b : ℕ → ℝ → ℝ≥0} (e : a = b)
     (ζ : NeZeroFamZModCellData w sc q a) (hζ : ResidueFamilyEstimates.NeZeroSubmoduleZModData ζ) : ResidueFamilyEstimates.NeZeroSubmoduleZModData (e ▸ ζ) ∧ (e ▸ ζ).toFamImpl = ζ.toFamImpl := by
   subst e; exact ⟨hζ, rfl⟩
 
-theorem artinLSeries_67 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {Q : ℕ} [NeZero Q] {a b : ℕ → ℝ → ℝ≥0} (e : a = b)
+theorem atTopMeasureCondition_nonempty_of_eq {w : ZeroFreeHalfPlane.PairMemDomUpperData} {sc : UltrafilterTendstoAtTopRepData} {Q : ℕ} [NeZero Q] {a b : ℕ → ℝ → ℝ≥0} (e : a = b)
     (h : Nonempty (w.AtTopMeasureCondition sc Q a)) : Nonempty (w.AtTopMeasureCondition sc Q b) := by
   subst e; exact h
 

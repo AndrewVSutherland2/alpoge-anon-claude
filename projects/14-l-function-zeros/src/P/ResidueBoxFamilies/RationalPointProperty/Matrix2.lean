@@ -64,10 +64,10 @@ def matrixZMod_14 {κ m : ℕ} (𝓔 : Finset (matrixInProof_2 κ m → ℤ)) (N
     matrixInProof_2 κ m → ZMod Q :=
   fun α => a α + ((matrixInProof_47 𝓔 N x α : ℤ) : ZMod Q)
 
-abbrev ArtinLSeriesBaseCarrier (κ N n : ℕ) : Type := (Fin κ × Fin N) × Fin (n + 1)
+abbrev GridLevelIndex (κ N n : ℕ) : Type := (Fin κ × Fin N) × Fin (n + 1)
 
 open Classical in
-def matrixInProof_355 {κ N : ℕ} (η : ℝ) (n : ℕ) (α : ArtinLSeriesBaseCarrier κ N n) : MatrixInProof := fun j k =>
+def matrixInProof_355 {κ N : ℕ} (η : ℝ) (n : ℕ) (α : GridLevelIndex κ N n) : MatrixInProof := fun j k =>
   if RampProfiles.ExpCondition_6 η k then RampProfiles.subringIdentity n α.2 j k else 0
 
 end ArtinLSeries.Base

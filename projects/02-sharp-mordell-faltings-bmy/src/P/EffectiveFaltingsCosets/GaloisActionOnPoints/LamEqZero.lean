@@ -94,7 +94,7 @@ theorem lamEqZero_4 (tInProof_3 : PointGeneratesCondition) {G : ℕ → ℕ} (hG
   have hstab : S.addSubgroupPoint P = S.addSubgroupPoint P₀ := by
     unfold UltrafilterTendstoTendstoCharZero.addSubgroupPoint
     rw [hloc]
-  have halImpl : S.StepSubmoduleSystemCondition P₀ δ := tInProof_3 S K₀ Ω₁ P₀ δ intermediateFieldAdjoin_55 (hstab ▸ hclImpl)
+  have halImpl : S.SatisfiesLogFormRelations P₀ δ := tInProof_3 S K₀ Ω₁ P₀ δ intermediateFieldAdjoin_55 (hstab ▸ hclImpl)
   have hsum := halImpl (Ψ.lam b) (fun v hvImpl => by
     have h1 := (S.derivationIff K₀.val P₀ v).2 hvImpl
     rw [hP₀] at h1

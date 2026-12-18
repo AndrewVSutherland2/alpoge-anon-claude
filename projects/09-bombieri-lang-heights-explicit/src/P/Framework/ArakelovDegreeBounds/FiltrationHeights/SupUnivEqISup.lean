@@ -34,7 +34,7 @@ theorem submatrixIdentity_27 {ι' κ' : Type} [Fintype ι'] [Fintype κ'] (r : �
   rw [FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker (matrixInProof_76 K r) (subInProof_89 t A), ker, inf_bot_eq, FiniteMassSubmoduleSystem.rank_bot, add_zero]
   congr 1
   rw [subInProof_89, subInProof_89, ← s.iSup_comp, ← Finset.sup_univ_eq_iSup, ← Finset.sup_univ_eq_iSup,
-    Finset.apply_sup_eq_sup_comp (SubmoduleSystem.Sub.map (matrixInProof_76 K r)) (SubmoduleSystem.Sub.subDirectSumSubmodules _) (SubmoduleSystem.Sub.subEqBot_2 _)]
+    Finset.apply_sup_eq_sup_comp (SubmoduleSystem.Sub.map (matrixInProof_76 K r)) (SubmoduleSystem.Sub.map_sup _) (SubmoduleSystem.Sub.subEqBot_2 _)]
   refine congrArg _ (funext fun i => ?_)
   rw [Function.comp_apply, Function.comp_apply, SubmoduleSystem.Sub.columnImageIdentity_3]
   congr 1

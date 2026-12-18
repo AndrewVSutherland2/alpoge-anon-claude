@@ -86,7 +86,7 @@ def IntermediateFieldAlgebraicClosure_8 : Prop :=
         h z = eval (fun c => expInProof_2 M Ω z c) P / eval (fun c => expInProof_2 M Ω z c) Q
 
 def AbelianVarietyCondition_4 : Prop :=
-  MatrixSiegelCondition_22 → MatrixSiegelCondition_62 → MatrixSiegelCondition_34 → AbelianVarietyToOverCondition_5 →
+  ThetaDifferentiableOnLines → ThetaRelationIdealIsPrime → ThetaZeroNotMemRelationIdeal → AbelianVarietyToOverCondition_5 →
     IntermediateFieldAlgebraicClosure_9 → IntermediateFieldAlgebraicClosure_8 → AbelianVarietyFunctionFieldCondition →
     IntermediateFieldAlgebraicClosure_4
 
@@ -102,7 +102,7 @@ def IntermediateFieldAlgebraicClosure_5 : Prop :=
       IdealMvPolynomialCondition_10 L i Ω M
 
 def AbelianVarietyCondition_5 : Prop :=
-  MatrixSiegelCondition_22 → MatrixSiegelCondition_29 → AbelianVarietyToOverCondition_5 → IntermediateFieldAlgebraicClosure_9 →
+  ThetaDifferentiableOnLines → ThetaRelationIdealHomogeneous → AbelianVarietyToOverCondition_5 → IntermediateFieldAlgebraicClosure_9 →
     AbelianVarietyFunctionFieldCondition → IntermediateFieldAlgebraicClosure_5
 
 end Arithmetic.AbelianHeights

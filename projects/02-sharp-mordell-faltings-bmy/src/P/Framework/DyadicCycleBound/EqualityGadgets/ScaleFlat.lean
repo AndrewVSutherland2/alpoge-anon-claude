@@ -107,7 +107,7 @@ private lemma valDual {l D₀ finsuppAntidiagIffDegree z k k' km σ₁ valInProo
     exact (Nat.mul_le_mul_left 2 (c2 κ hκ)).trans h6Impl
   · exact LatticeIndexCardCarrierCoordinate.sum_constraint_eq_sum_gadgets π cl (m · · κ) (st · · κ) (op · · κ) x
 
-private lemma measurableSetLeVolume {hyp : ZeroRelativeInequalityAtSubmodule_2 → AddMonoidAlgebraData → ℕ → Prop} {D : Type} [Fintype D] {c f e a : ℕ} (hD : 4 ≤ card D)
+private lemma measurableSetLeVolume {hyp : LeveledTensorClass → AddMonoidAlgebraData → ℕ → Prop} {D : Type} [Fintype D] {c f e a : ℕ} (hD : 4 ≤ card D)
     (h : InjInjectivePadicValNatData hyp D c f e) (a1 : (c + 3) * (2 * c + 2 * card D + 20) ≤ a) (a2 : (5 * c + 1) * (card D * 2) ≤ a)
     (a3 : c + f ≤ a) {l s I : ℕ} {𝓜 : IntermediateFieldBaseSubmoduleSum l} {vanishingIdealMvPolynomial : Val} (hM : IsShiftedBaseInstanceSubmodule 𝓜 vanishingIdealMvPolynomial) {p : AddMonoidAlgebraData} {P : FrameFrameNormData}
     (hV : vanishingIdealMvPolynomial.SubringLamCondition P.frameInProof.D 0 P.i₀) (hs : 2 ^ l ≤ s) (hI : 1 ≤ I) (hα : vanishingIdealMvPolynomial.a + 3 ≤ 2 ^ I)

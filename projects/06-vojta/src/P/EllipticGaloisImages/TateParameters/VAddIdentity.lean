@@ -295,7 +295,7 @@ theorem vAddIdentity_6
       intro τ
       rw [e1]
       simpa using hβ'.2 τ
-    have h2 := HasSumPowerSeriesCondition.isomorphicImpl hp0 (hS (k, b)) h1
+    have h2 := HasSumPowerSeriesCondition.unique hp0 (hS (k, b)) h1
     intro r
     apply Subtype.ext
     have h3 := congrArg (PowerSeries.coeff r) h2

@@ -7,7 +7,7 @@ noncomputable section
 namespace Arithmetic.Roth.Subspace
 open NumberField Arithmetic
 
-theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ArithmeticRothCondition_14) : NumberFieldFinrankCondition_156 kappa26 := by
+theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ScaledExponentSumBound) : NumberFieldFinrankCondition_156 kappa26 := by
   classical
   intro N q d t u hN F _ _ hd B _hB T submoduleZMod_2 y _hy a J submoduleZMod_138 ha2Impl submoduleZMod_140 hordImpl hvalImpl submoduleZMod_139 hJImpl
   have hN1 : 1 ≤ N := by omega
@@ -195,8 +195,8 @@ theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ArithmeticRot
         have he : (g.2 i : ℕ) = univSup_8 (kappa4 N t) (a v) i := by rw [← hValuationIdentity_4]; rfl
         have h1 := hvalImpl v hvT i b
         rw [hf] at h1
-        have hArithmeticRothEqSum : arithmeticRoth_3 B g.1 i (fun j => ((y b j : 𝓞 F) : F)) = ((∑ j, B g.1 i j * y b j : 𝓞 F) : F) := by
-          simp only [arithmeticRoth_3, RingOfIntegers.coe_eq_algebraMap, map_sum, map_mul]
+        have hArithmeticRothEqSum : matrixFormValue B g.1 i (fun j => ((y b j : 𝓞 F) : F)) = ((∑ j, B g.1 i j * y b j : 𝓞 F) : F) := by
+          simp only [matrixFormValue, RingOfIntegers.coe_eq_algebraMap, map_sum, map_mul]
         rw [hArithmeticRothEqSum] at h1
         have castHomIdentity : univSup_6 (kappa4 N t) (a v) * (g.2 i : ℕ) ≤ a v i := by
           rw [he]
@@ -213,10 +213,10 @@ theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ArithmeticRot
     exact Ideal.span_singleton_dvd_span_singleton_iff_dvd.mp hdivImpl
   choose matrixInProof_43 hyyImpl using hrel
   have hW : ∀ v : FinitePlace F, ∃ g, v (((M ^ kappa15 N q t : ℤ) : 𝓞 F) : F) ≤
-      v ((∏ g' ∈ Finset.univ.erase g, mvPolynomialEqDet g' ^ arithmeticRoth_7 N q t g' : 𝓞 F) : F) := by
+      v ((∏ g' ∈ Finset.univ.erase g, mvPolynomialEqDet g' ^ indexExponent N q t g' : 𝓞 F) : F) := by
     intro v
     refine ⟨ltSuccOfLe N q t hN1 submoduleZMod_2 a v, ?_⟩
-    have hnot : ¬ (∏ g' ∈ Finset.univ.erase (ltSuccOfLe N q t hN1 submoduleZMod_2 a v), idealInProof_26 N q t hN1 T submoduleZMod_2 a g' ^ arithmeticRoth_7 N q t g') ≤
+    have hnot : ¬ (∏ g' ∈ Finset.univ.erase (ltSuccOfLe N q t hN1 submoduleZMod_2 a v), idealInProof_26 N q t hN1 T submoduleZMod_2 a g' ^ indexExponent N q t g') ≤
         v.maximalIdeal.asIdeal := by
       intro hle
       obtain ⟨g', hg', hle'⟩ := (Ideal.IsPrime.prod_le v.maximalIdeal.isPrime).mp hle
@@ -225,18 +225,18 @@ theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ArithmeticRot
       exact (Finset.mem_erase.mp hg').1 (Finset.mem_filter.mp hvImpl).2.symm
     obtain ⟨z, hzUImpl, hzPImpl⟩ := SetLike.not_le_iff_exists.mp hnot
     apply idealMemSpanSingletonLe v z _ _ hzPImpl
-    have e1 : ∀ g', Ideal.span {mvPolynomialEqDet g' ^ arithmeticRoth_7 N q t g'} =
-        idealInProof_26 N q t hN1 T submoduleZMod_2 a g' ^ arithmeticRoth_7 N q t g' * m g' ^ arithmeticRoth_7 N q t g' := by
+    have e1 : ∀ g', Ideal.span {mvPolynomialEqDet g' ^ indexExponent N q t g'} =
+        idealInProof_26 N q t hN1 T submoduleZMod_2 a g' ^ indexExponent N q t g' * m g' ^ indexExponent N q t g' := by
       intro g'
       rw [← Ideal.span_singleton_pow, hm g', mul_pow]
-    have hdivImpl : Ideal.span {∏ g' ∈ Finset.univ.erase (ltSuccOfLe N q t hN1 submoduleZMod_2 a v), mvPolynomialEqDet g' ^ arithmeticRoth_7 N q t g'} ∣
-        (∏ g' ∈ Finset.univ.erase (ltSuccOfLe N q t hN1 submoduleZMod_2 a v), idealInProof_26 N q t hN1 T submoduleZMod_2 a g' ^ arithmeticRoth_7 N q t g') *
+    have hdivImpl : Ideal.span {∏ g' ∈ Finset.univ.erase (ltSuccOfLe N q t hN1 submoduleZMod_2 a v), mvPolynomialEqDet g' ^ indexExponent N q t g'} ∣
+        (∏ g' ∈ Finset.univ.erase (ltSuccOfLe N q t hN1 submoduleZMod_2 a v), idealInProof_26 N q t hN1 T submoduleZMod_2 a g' ^ indexExponent N q t g') *
           Ideal.span {((M ^ kappa15 N q t : ℤ) : 𝓞 F)} := by
       rw [← Ideal.prod_span_singleton]
       simp_rw [e1]
       rw [Finset.prod_mul_distrib]
       apply mul_dvd_mul_left
-      calc ∏ g' ∈ Finset.univ.erase (ltSuccOfLe N q t hN1 submoduleZMod_2 a v), m g' ^ arithmeticRoth_7 N q t g'
+      calc ∏ g' ∈ Finset.univ.erase (ltSuccOfLe N q t hN1 submoduleZMod_2 a v), m g' ^ indexExponent N q t g'
           ∣ ∏ g' ∈ Finset.univ.erase (ltSuccOfLe N q t hN1 submoduleZMod_2 a v), Ideal.span {((Ideal.absNorm (m g') : ℤ) : 𝓞 F)} ^ kappa15 N q t :=
             Finset.prod_dvd_prod_of_dvd _ _ fun g' _ =>
               (pow_dvd_pow_of_dvd (hIdealIdentity_25 g') _).trans (pow_dvd_pow _ (sumLeSumIsLeLe N q t g'))
@@ -247,7 +247,7 @@ theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ArithmeticRot
             push_cast
             rfl
     exact Ideal.dvd_iff_le.mp hdivImpl (Ideal.mul_mem_mul hzUImpl (Ideal.mem_span_singleton_self _))
-  obtain ⟨A, hPolynomialIdentity_7, hSizedLogIdentity⟩ := hDv d F hd (InrCarrier_2 N q (kappa5 N t)) (fun g => mvPolynomialEqDet g ^ arithmeticRoth_7 N q t g)
+  obtain ⟨A, hPolynomialIdentity_7, hSizedLogIdentity⟩ := hDv d F hd (InrCarrier_2 N q (kappa5 N t)) (fun g => mvPolynomialEqDet g ^ indexExponent N q t g)
     (M ^ kappa15 N q t) (fun g => pow_ne_zero _ (hUNeDivNeZero g)) (pow_ne_zero _ hByIdentity_121.ne') hW
 
   have hValueNonnegIdentity_5 : ∀ g, 0 ≤ modularFormCard.varLocalHeight (mvPolynomialEqDet g) := fun g => valueNonneg_91 (mvPolynomialEqDet g)
@@ -266,8 +266,8 @@ theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ArithmeticRot
   have hAlgOfSizeIdentity_7 : ∀ g, modularFormCard.varLocalHeight (A g) ≤ kappa21 N q d t * J := by
     intro g
     have h1 := hSizedLogIdentity g
-    have hV : ∑ g', modularFormCard.varLocalHeight (mvPolynomialEqDet g' ^ arithmeticRoth_7 N q t g') ≤ kappa15 N q t * (kappa20 N q t * logDiscr_4 F d + 6 * N * J) := by
-      calc ∑ g', modularFormCard.varLocalHeight (mvPolynomialEqDet g' ^ arithmeticRoth_7 N q t g') ≤ ∑ g', (kappa15 N q t : ℝ) * modularFormCard.varLocalHeight (mvPolynomialEqDet g') :=
+    have hV : ∑ g', modularFormCard.varLocalHeight (mvPolynomialEqDet g' ^ indexExponent N q t g') ≤ kappa15 N q t * (kappa20 N q t * logDiscr_4 F d + 6 * N * J) := by
+      calc ∑ g', modularFormCard.varLocalHeight (mvPolynomialEqDet g' ^ indexExponent N q t g') ≤ ∑ g', (kappa15 N q t : ℝ) * modularFormCard.varLocalHeight (mvPolynomialEqDet g') :=
             Finset.sum_le_sum fun g' _ => (powLeMul_10 _ _).trans
               (mul_le_mul_of_nonneg_right (by exact_mod_cast sumLeSumIsLeLe N q t g') (hValueNonnegIdentity_5 g'))
         _ = kappa15 N q t * ∑ g', modularFormCard.varLocalHeight (mvPolynomialEqDet g') := by rw [Finset.mul_sum]
@@ -386,7 +386,7 @@ theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ArithmeticRot
     linarith
 
   have hSphereMembership : (kappa9 N q t : ℝ) * logIdeal_3 T a - kappa9 N q t * d * J / (4 * ((t : ℝ) + 1)) -
-      6 * d * N * kappa8 N q * J ≤ ∑ g, (arithmeticRoth_7 N q t g : ℝ) * Real.log |(Algebra.norm ℤ (mvPolynomialEqDet g) : ℝ)| := by
+      6 * d * N * kappa8 N q * J ≤ ∑ g, (indexExponent N q t g : ℝ) * Real.log |(Algebra.norm ℤ (mvPolynomialEqDet g) : ℝ)| := by
     have hΔ : 24 * (N : ℝ) * (N + 1) ≤ 1 / ((t : ℝ) + 1) * (kappa4 N t : ℝ) := by
       have e : 1 / ((t : ℝ) + 1) * (kappa4 N t : ℝ) = 24 * N * (N + 1) := by
         rw [div_mul_eq_mul_div, one_mul, div_eq_iff (by positivity)]
@@ -416,25 +416,25 @@ theorem finrankPos_6 (hDv : NumberFieldFinrankCondition_58) (hTS : ArithmeticRot
       refine Finset.sum_congr rfl fun v hvImpl => ?_
       have h2 := ha2Impl v hvImpl
       rw [Nat.cast_sub (by omega), Nat.cast_one]
-    have evalRingHomInProof_6 : ∀ v, (arithmeticRoth_7 N q t (ltSuccOfLe N q t hN1 submoduleZMod_2 a v) : ℝ) = max 0 ((kappa9 N q t : ℝ) *
+    have evalRingHomInProof_6 : ∀ v, (indexExponent N q t (ltSuccOfLe N q t hN1 submoduleZMod_2 a v) : ℝ) = max 0 ((kappa9 N q t : ℝ) *
         (((∑ i, univSup_8 (kappa4 N t) (a v) i : ℕ) : ℝ) - 1) - kappa8 N q) := fun v =>
       mulEqMax (kappa9 N q t) (∑ i, univSup_8 (kappa4 N t) (a v) i) (kappa8 N q)
-    have hExteriorPowerMembership : ∑ g, (arithmeticRoth_7 N q t g : ℝ) * Real.log (Ideal.absNorm (idealInProof_26 N q t hN1 T submoduleZMod_2 a g)) = ∑ v ∈ T,
+    have hExteriorPowerMembership : ∑ g, (indexExponent N q t g : ℝ) * Real.log (Ideal.absNorm (idealInProof_26 N q t hN1 T submoduleZMod_2 a g)) = ∑ v ∈ T,
         max 0 ((kappa9 N q t : ℝ) * (((∑ i, univSup_8 (kappa4 N t) (a v) i : ℕ) : ℝ) - 1) - kappa8 N q) *
           (univSup_6 (kappa4 N t) (a v) : ℝ) * Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) := by
-      calc ∑ g, (arithmeticRoth_7 N q t g : ℝ) * Real.log (Ideal.absNorm (idealInProof_26 N q t hN1 T submoduleZMod_2 a g)) = ∑ g, ∑ v ∈ T.filter (fun v => ltSuccOfLe N q t hN1 submoduleZMod_2 a v = g),
-            (arithmeticRoth_7 N q t (ltSuccOfLe N q t hN1 submoduleZMod_2 a v) : ℝ) * (univSup_6 (kappa4 N t) (a v) : ℝ) *
+      calc ∑ g, (indexExponent N q t g : ℝ) * Real.log (Ideal.absNorm (idealInProof_26 N q t hN1 T submoduleZMod_2 a g)) = ∑ g, ∑ v ∈ T.filter (fun v => ltSuccOfLe N q t hN1 submoduleZMod_2 a v = g),
+            (indexExponent N q t (ltSuccOfLe N q t hN1 submoduleZMod_2 a v) : ℝ) * (univSup_6 (kappa4 N t) (a v) : ℝ) *
               Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) := by
             refine Finset.sum_congr rfl fun g _ => ?_
             rw [hLogEqFilter g, Finset.mul_sum]
             refine Finset.sum_congr rfl fun v hvImpl => ?_
             rw [(Finset.mem_filter.mp hvImpl).2]
             ring
-        _ = ∑ v ∈ T, (arithmeticRoth_7 N q t (ltSuccOfLe N q t hN1 submoduleZMod_2 a v) : ℝ) * (univSup_6 (kappa4 N t) (a v) : ℝ) *
+        _ = ∑ v ∈ T, (indexExponent N q t (ltSuccOfLe N q t hN1 submoduleZMod_2 a v) : ℝ) * (univSup_6 (kappa4 N t) (a v) : ℝ) *
               Real.log (Ideal.absNorm v.maximalIdeal.asIdeal) := Finset.sum_fiberwise T (ltSuccOfLe N q t hN1 submoduleZMod_2 a) _
         _ = _ := Finset.sum_congr rfl fun v _ => by rw [evalRingHomInProof_6 v]
-    have hUuImpl : ∑ g, (arithmeticRoth_7 N q t g : ℝ) * Real.log (Ideal.absNorm (idealInProof_26 N q t hN1 T submoduleZMod_2 a g)) ≤
-        ∑ g, (arithmeticRoth_7 N q t g : ℝ) * Real.log |(Algebra.norm ℤ (mvPolynomialEqDet g) : ℝ)| := by
+    have hUuImpl : ∑ g, (indexExponent N q t g : ℝ) * Real.log (Ideal.absNorm (idealInProof_26 N q t hN1 T submoduleZMod_2 a g)) ≤
+        ∑ g, (indexExponent N q t g : ℝ) * Real.log |(Algebra.norm ℤ (mvPolynomialEqDet g) : ℝ)| := by
       refine Finset.sum_le_sum fun g _ => mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
       rw [hnorm]
       exact Real.log_le_log (hIdealEqBy_9 g) (le_mul_of_one_le_right (hIdealEqBy_9 g).le (hIdealIdentity_34 g))

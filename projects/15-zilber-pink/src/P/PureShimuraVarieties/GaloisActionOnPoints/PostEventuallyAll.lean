@@ -132,24 +132,24 @@ theorem distIdentity_6 (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMu
           rintro _ ⟨x, b, rfl⟩
           show matrixInProof_4 g *ᵥ (matrixInProof_4 g)⁻¹ *ᵥ x ∈ _
           rw [mulVec_mulVec, mul_nonsing_inv _ (aevalMemSubmodule a).1.1, one_mulVec]; exact c3Impl b)),
-      u1.eventually ((ofRealIdentity D K _ (ofRealInProof_9 (aevalMemSubmodule a)) p cm.1 _ (((cn D).2.1 _ (aevalMemSubmodule a)).2 p cm.1)).2.1 O hO).curry] with σ v1 v2 v3 gLePow isDedekindDomainHeightOneSpectrum v6 hCardEqCardFin
+      u1.eventually ((ofRealIdentity D K _ (ofRealInProof_9 (aevalMemSubmodule a)) p cm.1 _ (((cn D).2.1 _ (aevalMemSubmodule a)).2 p cm.1)).2.1 O hO).curry] with σ v1 v2 v3 gLePow argumentInProof_181 v6 hCardEqCardFin
     filter_upwards [hCardEqCardFin, (hMulEqMono_2 p ⟨subalgebraUnits, _, mp, caImpl p⟩).2] with x w1Impl w2Impl
-    refine ⟨w1Impl v1.1, fun i => (vanishingIdealEqIdeal_2 D _).2.2 _ _ hMulEqMono_2 pc (fun y b => ⟨gLePow i y (injectiveIdentity b.1), ?_⟩) _ isDedekindDomainHeightOneSpectrum (v2 i) w2Impl⟩
+    refine ⟨w1Impl v1.1, fun i => (vanishingIdealEqIdeal_2 D _).2.2 _ _ hMulEqMono_2 pc (fun y b => ⟨gLePow i y (injectiveIdentity b.1), ?_⟩) _ argumentInProof_181 (v2 i) w2Impl⟩
     have := v6 v1.1 y (Set.image_mono c2 b.2)
     exact ((ofRealIdentity D K _ v1.1 y b.1.1 _ this.1).2.2.2 k _ (v3 i _ this.2)).1
   have t2 : ∀ g, SubsemiringDepSubringCondition D g → ∀ q ∈ fromBlocksIdentity D p ρ', matrixInProof_4 g *ᵥ q ∈ fromBlocksIdentity D p ρ' → matrixInProof_4 g *ᵥ p ∈ fromBlocksIdentity D p ρ' → ∀ᶠ σ in finrankEqProd,
       μ g q σ * e.map ofReal = μ g p σ * e.map ofReal := fun g a q m m₁ mp => by
     obtain ⟨O, oneMemPow, powBoundInProof⟩ := (T.existsNumberFieldFinrank _ (injectiveIdentity mp)).2.2.2.2
-    filter_upwards [powBoundInProof, t1 g a mp O oneMemPow q m m₁, t1 g a mp O oneMemPow p subalgebraUnits mp, (t0 g a q m m₁).2.1, (t0 g a p subalgebraUnits mp).2.1] with σ v1 v2 v3 gLePow isDedekindDomainHeightOneSpectrum
-    have := ((epsilonMulVecMulVec D e he).2.2.2 p cm.1).2 _ (endMulApply (isUnitNonsingInvDetIsUnit isDedekindDomainHeightOneSpectrum.1) gLePow.1) (by
+    filter_upwards [powBoundInProof, t1 g a mp O oneMemPow q m m₁, t1 g a mp O oneMemPow p subalgebraUnits mp, (t0 g a q m m₁).2.1, (t0 g a p subalgebraUnits mp).2.1] with σ v1 v2 v3 gLePow argumentInProof_181
+    have := ((epsilonMulVecMulVec D e he).2.2.2 p cm.1).2 _ (endMulApply (isUnitNonsingInvDetIsUnit argumentInProof_181.1) gLePow.1) (by
       filter_upwards [v2, v3, self_mem_nhdsWithin] with x w1Impl w2Impl hx
       have j1Impl := pow_ne_zero k ((cn D).1 _ gLePow.1 x hx _ w1Impl.1.1).1
-      have j2Impl := pow_ne_zero k ((cn D).1 _ isDedekindDomainHeightOneSpectrum.1 x hx _ w2Impl.1.1).1
-      refine (mulIdentity_6 auImpl hx gLePow.1 (isUnitNonsingInvDetIsUnit isDedekindDomainHeightOneSpectrum.1) w1Impl.1.1).1 ?_
+      have j2Impl := pow_ne_zero k ((cn D).1 _ argumentInProof_181.1 x hx _ w2Impl.1.1).1
+      refine (mulIdentity_6 auImpl hx gLePow.1 (isUnitNonsingInvDetIsUnit argumentInProof_181.1) w1Impl.1.1).1 ?_
       rw [v1 _ w1Impl.1.2 _ w2Impl.1.2 ⟨_, div_ne_zero j2Impl j1Impl, funext fun i => ((div_eq_iff j2Impl).1 ((w2Impl.2 i).symm.trans (w1Impl.2 i))).trans (by
         rw [isHomogeneousEqEval_3, Pi.smul_apply, smul_eq_mul]; ring)⟩]
-      exact transcendentalInProof_9 auImpl hx isDedekindDomainHeightOneSpectrum.1 w2Impl.1.1)
-    rw [← mul_nonsing_inv_cancel_left (μ g p σ) (_ * _) isDedekindDomainHeightOneSpectrum.1.1, ← mul_assoc (_⁻¹), this]
+      exact transcendentalInProof_9 auImpl hx argumentInProof_181.1 w2Impl.1.1)
+    rw [← mul_nonsing_inv_cancel_left (μ g p σ) (_ * _) argumentInProof_181.1.1, ← mul_assoc (_⁻¹), this]
   obtain ⟨u, u1, primrecGtUnpair, wittVector⟩ := ar D e _ finrankEqProd (fun q σ => (d q σ).h) p he cm _ (o' p subalgebraUnits).2 (fun _ b => b.1) (fun q m =>
     ⟨(T.existsNumberFieldFinrank q (injectiveIdentity m)).2.2.1, by
       filter_upwards [(T.existsNumberFieldFinrank q (injectiveIdentity m)).1, (mem_inf_of_left (mem_principal_self _) : ∀ᶠ σ in finrankEqProd, ∀ z, IsAlgebraic ℚ z → σ z = z)] with σ a b
@@ -171,8 +171,8 @@ theorem distIdentity_6 (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMu
     have k := (t0 δ d2 q m (d3.symm ▸ m)).2.1
     rw [d3] at k
     filter_upwards [primrecGtUnpair, wittVector δ d2 (o' _ valuationIdentity_8).2, t2 δ d2 q m (d3.symm ▸ m) valuationIdentity_8, k, ((EventuallyMemNhdsWithinIffEqOrNeTheory.tendstoGt_10 u1).prodMk (ty q m)).eventually
-      ((ofRealIdentity D K 1 ⟨by simp, by simp⟩ q c.1 q (trdegEqAdd c.1)).2.1 O oneMemPow)] with σ v1 v2 v3 gLePow isDedekindDomainHeightOneSpectrum
-    obtain ⟨w1Impl, w2Impl⟩ := isDedekindDomainHeightOneSpectrum (isUnitNonsingInvDetIsUnit v1.1)
+      ((ofRealIdentity D K 1 ⟨by simp, by simp⟩ q c.1 q (trdegEqAdd c.1)).2.1 O oneMemPow)] with σ v1 v2 v3 gLePow argumentInProof_181
+    obtain ⟨w1Impl, w2Impl⟩ := argumentInProof_181 (isUnitNonsingInvDetIsUnit v1.1)
     have submoduleExpSym := transcendentalInProof_9 auImpl (d q σ).ok.2.1 (isUnitNonsingInvDetIsUnit v1.1) w1Impl
     rw [nonsing_inv_nonsing_inv _ v1.1.1] at submoduleExpSym
     have submoduleInProof_20 := (mulIdentity_6 auImpl w1Impl.1 (ofRealInProof_9 (aevalMemSubmodule d2)) v1.1 (((cn D).2.1 _ (aevalMemSubmodule d2)).2 _ w1Impl.1)).2 (comapIdentityOfReal he (by
@@ -187,14 +187,14 @@ theorem distIdentity_6 (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMu
       (∀ w f f', K.J (d p σ) w f f' → K.J c w f (isHomogeneousEqEval_3 D (u σ) w f')) →
       K.J c w (idealInProof D (matrixInProof_4 g) w f) (idealInProof D (matrixInProof_4 g) w (isHomogeneousEqEval_3 D (u σ) w (S σ w f))) := fun g a m w f k1Impl k2Impl => by
     filter_upwards [primrecGtUnpair, wittVector g a (o' _ m).2, arithmeticActionDistBound, t3Impl p subalgebraUnits cm, (t0 g a p subalgebraUnits m).2.1, (t0 g a p subalgebraUnits m).2.2 w f k1Impl k2Impl,
-      (T.existsNumberFieldFinrank p (injectiveIdentity subalgebraUnits)).2.2.2.1 w _ k1Impl (submoduleInProof_2 k1Impl k2Impl a)] with σ v1 v2 v3 gLePow isDedekindDomainHeightOneSpectrum v6 hCardEqCardFin c c1 c2
+      (T.existsNumberFieldFinrank p (injectiveIdentity subalgebraUnits)).2.2.2.1 w _ k1Impl (submoduleInProof_2 k1Impl k2Impl a)] with σ v1 v2 v3 gLePow argumentInProof_181 v6 hCardEqCardFin c c1 c2
     rw [submoduleEqM matrixIdentityEqToP (c2 _ _ _ hCardEqCardFin), c1]
-    filter_upwards [mvPolynomialEqAeval_18 (K := K) ofRealIdentity v1.1 cm.1 gLePow (v6.and (mvPolynomialEqAeval_18 (K := K) ofRealIdentity isDedekindDomainHeightOneSpectrum.1 gLePow.1 isDedekindDomainHeightOneSpectrum.2 (.of_forall fun _ => trivial))),
+    filter_upwards [mvPolynomialEqAeval_18 (K := K) ofRealIdentity v1.1 cm.1 gLePow (v6.and (mvPolynomialEqAeval_18 (K := K) ofRealIdentity argumentInProof_181.1 gLePow.1 argumentInProof_181.2 (.of_forall fun _ => trivial))),
       ((continuous_const.matrix_mulVec continuous_id).continuousWithinAt.tendsto_nhdsWithin (aevalMemSubmodule a).2).eventually (o' _ m).2,
       self_mem_nhdsWithin] with x w1Impl w2Impl hx
     have := ((epsilonMulVecMulVec D e he).2.2.2 x hx).1 _ _ v2
     rw [← ofRealEqIdeal (K := K) cn ofRealIdentity (aevalMemSubmodule a) hx, mulIdentity_1224 (K := K) cn auImpl ofRealIdentity hx (ofRealInProof_9 (aevalMemSubmodule a)) v1.1 (((cn D).2.1 _ (aevalMemSubmodule a)).2 x hx) (v3 _ w2Impl).1, isHomogeneousEqEval_3,
-      w1Impl.2.1, ← isHomogeneousEqEval_3, mulIdentity_1224 (K := K) cn auImpl ofRealIdentity hx v1.1 isDedekindDomainHeightOneSpectrum.1 w1Impl.1 w1Impl.2.2.1, isHomogeneousEqEval_3, isHomogeneousEqEval_3, this.1, this.2]
+      w1Impl.2.1, ← isHomogeneousEqEval_3, mulIdentity_1224 (K := K) cn auImpl ofRealIdentity hx v1.1 argumentInProof_181.1 w1Impl.1 w1Impl.2.2.1, isHomogeneousEqEval_3, isHomogeneousEqEval_3, this.1, this.2]
     rfl
   refine ⟨_, (o' p subalgebraUnits).2, fun ι _ j f 𝒢 hf fg hg Q aLePow algebraMapIdentity_5 hq => ?_⟩
   have iq : ∀ q ∈ insert p Q, q ∈ fromBlocksIdentity D p ρ' ∧ D.FiniteDimensionalStarCondition q := Set.forall_mem_insert.2 ⟨⟨subalgebraUnits, cm⟩, fun q b => ⟨aLePow b, hq q b⟩⟩
@@ -202,14 +202,14 @@ theorem distIdentity_6 (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMu
       (T.existsNumberFieldFinrank q (injectiveIdentity (iq q b).1)).1).and ((eventually_all.2 fun i => (T.existsNumberFieldFinrank q (injectiveIdentity (iq q b).1)).2.2.2.1 k _ dvd_rfl (tendstoGtAtTop i)).and
         (eventually_all.2 fun i => (T.existsNumberFieldFinrank q (injectiveIdentity (iq q b).1)).2.2.2.1 _ _ (dvd_mul_right k _) (hf i))),
     (eventually_all_finite fg).2 fun g b => (eventually_all.2 fun i => univPiFinset g (hg g b).1 (hg g b).2 k _ dvd_rfl (tendstoGtAtTop i)).and
-      (eventually_all.2 fun i => univPiFinset g (hg g b).1 (hg g b).2 _ _ (dvd_mul_right k _) (hf i))] with σ v1 v2 v3 gLePow isDedekindDomainHeightOneSpectrum
+      (eventually_all.2 fun i => univPiFinset g (hg g b).1 (hg g b).2 _ _ (dvd_mul_right k _) (hf i))] with σ v1 v2 v3 gLePow argumentInProof_181
   refine ⟨fun y i => isHomogeneousEqEval_3 D (u σ) k (S σ k (θ · i)) y, fun i => isHomogeneousEqEval_3 D (u σ) (k * j i) (S σ (k * j i) (f i)), fun x hx => ?_⟩
   by_cases b : x ∈ insert p Q
   · obtain ⟨⟨w1Impl, w2Impl, submoduleExpSym, -⟩, submoduleInProof_20, hValuationEqMax⟩ := gLePow x b
     obtain ⟨c, k1Impl, k2Impl, k3, k4⟩ := post (K := K) matrixIdentityEqToP (d x σ) v1.1 hx.1 w1Impl
     refine ⟨c, ⟨k1Impl.trans w2Impl, k3, fun i => k4 _ _ _ (submoduleInProof_20 i)⟩, fun _ => k2Impl.trans submoduleExpSym, fun i => k4 _ _ _ (hValuationEqMax i), ?_⟩
     rintro rfl g a
-    exact ⟨fun i => (isDedekindDomainHeightOneSpectrum g a).1 i c k3 k4, fun i => (isDedekindDomainHeightOneSpectrum g a).2 i c k3 k4⟩
+    exact ⟨fun i => (argumentInProof_181 g a).1 i c k3 k4, fun i => (argumentInProof_181 g a).2 i c k3 k4⟩
   · obtain ⟨a, ⟨a1, a2, a3⟩, a4Impl⟩ := v3 _ (v2 x hx).2
     obtain ⟨c, c1, -, c3Impl, ofNatCond⟩ := post (K := K) matrixIdentityEqToP a v1.1 hx.1 (a2.symm ▸ (v2 x hx).1)
     exact ⟨c, ⟨c1.trans a1, c3Impl, fun i => ofNatCond _ _ _ (a3 i)⟩, fun z => absurd (.inr z) b, fun i => ofNatCond _ _ _ (a4Impl i),

@@ -84,7 +84,7 @@ theorem comapIdentity_102 {ι κ : Type} [Fintype ι] [Fintype κ] {t : Matrix �
   calc ((T ⊔ K₀.map t).comap t : M.Sub ι)
       = ((((T ⊔ K₀.map t).comap t : M.Sub ι).map t).comap t : M.Sub ι) := (hinj _).symm
     _ = (((T.comap t ⊔ K₀ : M.Sub ι)).map t).comap t := by
-        rw [SubmoduleSystem.Sub.comapEqSub, SubmoduleSystem.Sub.subDirectSumSubmodules, SubmoduleSystem.Sub.comapEqSub,
+        rw [SubmoduleSystem.Sub.comapEqSub, SubmoduleSystem.Sub.map_sup, SubmoduleSystem.Sub.comapEqSub,
           (inf_sup_assoc_of_le T (SubmoduleSystem.Sub.monoIdentity t (le_top : K₀ ≤ ⊤)))]
     _ = T.comap t ⊔ K₀ := hinj _
 
@@ -174,7 +174,7 @@ theorem comapIdentity_50 {b : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_16 : b ∣
       rcases le_or_gt i j with hij | hji
       · refine le_sup_of_le_left ?_
         rw [SubmoduleSystem.Sub.comapIff, comapIdentity_104 (B i) hg hjR]
-        exact SaturatedFamily.iSupMonoSubmoduleSystemLe_2 (hB hij) _ _
+        exact SaturatedFamily.supportMemIdeal_mono (hB hij) _ _
       · refine le_sup_of_le_right ?_
         have hMatrixBound := addLeI hj hi hji
         calc _ ≤ ((⊤ : A.M.Sub (Fin j)).map (polyMulMatrix ((Polynomial.X : ℚ[X]) ^ (2 * F.intermediateFieldFrame - j)) j (2 * F.intermediateFieldFrame)) :
@@ -197,7 +197,7 @@ theorem comapIdentity_50 {b : ℕ} (hb : 1 ≤ b) (finiteIndexInProof_16 : b ∣
             (trunc ℚ b i) : A.M.Sub (Fin b)) :=
           SubmoduleSystem.Sub.monoIdentity _ ((SubmoduleSystem.Sub.monotoneSetoid _ key).trans hK.le)
       _ ≤ _ := by
-          rw [SubmoduleSystem.Sub.subDirectSumSubmodules, (B i).truncIdentity hg hbiImpl]
+          rw [SubmoduleSystem.Sub.map_sup, (B i).truncIdentity hg hbiImpl]
           exact sup_le le_rfl (((SubmoduleSystem.Sub.comapIff (B := ⊥)).2 le_rfl).trans bot_le)
   · rw [← (B i).truncIdentity hg hbiImpl]
     refine SubmoduleSystem.Sub.monoIdentity _ (SubmoduleSystem.Sub.comapIff.1 ?_)

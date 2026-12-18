@@ -1,6 +1,6 @@
 import P.AbcRelativeForms.TaylorHenselLifting.IsAdmissible
 import P.FixedDegreeWittMethod.BlowupSubstitution.Shift
-import P.AbcPolynomialMethod.TowerConstants.AbcStatementTowerCondition
+import P.AbcPolynomialMethod.TowerConstants.LogRadicalCutoffLeTowerOfSteps
 import P.AbcPolynomialMethod.DerivativeIdealElimination.FactorialCondition
 
 namespace Arithmetic.V.GrowthSteps

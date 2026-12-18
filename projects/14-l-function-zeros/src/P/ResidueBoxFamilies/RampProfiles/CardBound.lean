@@ -31,7 +31,7 @@ theorem valueNonneg_240 {h η : ℝ} {m : ℕ} {Λ : Type} [Fintype Λ] (f : Λ 
 theorem sideEqMatrix {h η : ℝ} {m r : ℕ} {Λ : Type} [Fintype Λ] [DecidableEq Λ] (f : Λ → ℤ → ℕ) (e₀ side : ℕ)
     (E : ℝ) (hf : ∀ ℓ k, f ℓ k ≤ m) (hr : r < m) :
     matrixMatrix_3 h η m f (fun s => if s = 0 then e₀ else side) E =
-      h * (∑ α : DerivationParCondition m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f α)) η m 0 (logInProof_3 η)) * (side * Real.log 2) +
+      h * (∑ α : DerivationParCondition m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (shiftedProfile f α)) η m 0 (logInProof_3 η)) * (side * Real.log 2) +
         h * (∑ i : MiddleShifts m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (elimInProof_38 f (Sum.inr i))) η m 0 (logInProof_3 η)) *
           (side * Real.log 2) +
         h * Fintype.card (Λ × Fin (m + 1)) * E := by
@@ -42,8 +42,8 @@ theorem sideEqMatrix {h η : ℝ} {m r : ℕ} {Λ : Type} [Fintype Λ] [Decidabl
         MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) * (side * Real.log 2) else 0) := by
     intro α
     by_cases h0 : (α.2 : ℕ) = 0
-    · have hd : ∀ k, artinLSeries_10 m f α k = 0 := fun k => by
-        simp only [artinLSeries_10]
+    · have hd : ∀ k, FilterExpCondition.shiftedProfile m f α k = 0 := fun k => by
+        simp only [FilterExpCondition.shiftedProfile]
         have := hf α.1 k
         omega
       have hz : MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) = 0 := by
@@ -60,7 +60,7 @@ theorem sideEqMatrix {h η : ℝ} {m r : ℕ} {Λ : Type} [Fintype Λ] [Decidabl
         ring
   have hK : ∑ α ∈ Finset.univ.filter (fun α : Λ × Fin (m + 1) => m ≤ (α.2 : ℕ) + r),
       MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) * (side * Real.log 2) =
-      (∑ α : DerivationParCondition m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f α)) η m 0 (logInProof_3 η)) * (side * Real.log 2) := by
+      (∑ α : DerivationParCondition m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (shiftedProfile f α)) η m 0 (logInProof_3 η)) * (side * Real.log 2) := by
     rw [Finset.sum_mul, Finset.sum_subtype (p := fun α : Λ × Fin (m + 1) => m ≤ (α.2 : ℕ) + r) _
       (fun α => by simp)]
     rfl
@@ -72,7 +72,7 @@ theorem sideEqMatrix {h η : ℝ} {m r : ℕ} {Λ : Type} [Fintype Λ] [Decidabl
     rfl
   have hsum : ∑ α : Λ × Fin (m + 1), MatrixInProof.wt (matrixInProof_106 m f α) η m 0 (logInProof_3 η) *
       ((if (α.2 : ℕ) = 0 then e₀ else side : ℕ) : ℝ) * Real.log 2 =
-      (∑ α : DerivationParCondition m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (artinLSeries_20 f α)) η m 0 (logInProof_3 η)) * (side * Real.log 2) +
+      (∑ α : DerivationParCondition m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (shiftedProfile f α)) η m 0 (logInProof_3 η)) * (side * Real.log 2) +
       (∑ i : MiddleShifts m r Λ, MatrixInProof.wt (MatrixInProof.matrixInProof_42 (elimInProof_38 f (Sum.inr i))) η m 0 (logInProof_3 η)) * (side * Real.log 2) := by
     rw [Finset.sum_congr rfl (fun α _ => hSubringIdentityNeValuation α), Finset.sum_add_distrib, ← Finset.sum_filter,
       ← Finset.sum_filter, hK, hD]

@@ -5,7 +5,7 @@ public import P.DiophantineApplications.ConsecutiveSquareValues.IsRationalDistan
 
 noncomputable section
 
-namespace Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+namespace Corollaries.RationalDistanceHeights
 
 open NumberField IsDedekindDomain Module Polynomial AbcStatement
 
@@ -77,4 +77,4 @@ def CorollariesCondition_530 : Prop := CastRingHomSeparableCondition_2 → Eucli
 
 def CorollariesCondition_532 : Prop := EuclideanSpaceDistConditionCondition_6 → CastRingHomSeparableCondition_2 → EuclideanSpaceDistConditionCondition_7
 
-end Corollaries.HeightOneSpectrumIsDedekindDomainTheory
+end Corollaries.RationalDistanceHeights

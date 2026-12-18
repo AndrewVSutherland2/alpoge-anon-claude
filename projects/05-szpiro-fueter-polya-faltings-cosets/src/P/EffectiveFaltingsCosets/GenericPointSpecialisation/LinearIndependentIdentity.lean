@@ -98,7 +98,7 @@ private theorem submoduleMembership_168 {P : S.G.Point K} (ι : K₀ →ₐ[S.k]
   rw [hvImpl]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨b₀ i, rfl⟩)
 
-private theorem rangeMembership_41 {P : S.G.Point K} (hA : S.StepSubmoduleSystemCondition P P) (ι : K₀ →ₐ[S.k] K) {o : Fin (S.r + 1)}
+private theorem rangeMembership_41 {P : S.G.Point K} (hA : S.SatisfiesLogFormRelations P P) (ι : K₀ →ₐ[S.k] K) {o : Fin (S.r + 1)}
     {ξ : Fin (S.r + 1) → K₀} (hξ : S.ω.AevalCondition o ξ) (hadj : IntermediateField.adjoin S.k (Set.range ξ) = ⊤)
     (homogeneousInProof_2 : P.SrcCompatAevalIffTgtData fun l => ι (ξ l)) {m : ℕ} (u : Fin m → Fin S.ω.g → K₀) (σ : Fin m → Fin S.ω.g)
     (sumApply : ∀ s s', u s (σ s') = if s = s' then 1 else 0)
@@ -207,7 +207,7 @@ private theorem rangeMembership_41 {P : S.G.Point K} (hA : S.StepSubmoduleSystem
   simp only [hz, zero_smul, Finset.sum_const_zero] at h0
   exact ⟨x a, (congrFun (sub_eq_zero.1 h0) a).symm⟩
 
-theorem linearIndependentIdentity_5 {P : S.G.Point K} (hA : S.StepSubmoduleSystemCondition P P)
+theorem linearIndependentIdentity_5 {P : S.G.Point K} (hA : S.SatisfiesLogFormRelations P P)
     (ι : K₀ →ₐ[S.k] K) {o : Fin (S.r + 1)} {ξ : Fin (S.r + 1) → K₀}
     (hξ : S.ω.AevalCondition o ξ) (hadj : IntermediateField.adjoin S.k (Set.range ξ) = ⊤)
     (homogeneousInProof_2 : P.SrcCompatAevalIffTgtData fun l => ι (ξ l)) (halg : ∀ c : K₀, IsAlgebraic S.k c → c ∈ Set.range (algebraMap S.k K₀)) :

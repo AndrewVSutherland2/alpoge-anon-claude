@@ -1,2 +1,2 @@
 import Mathlib
-import P.ThetaIntegralModels.ThetaConstants.Siegel
+import P.ThetaIntegralModels.ThetaConstants.ThetaWithCharacteristics

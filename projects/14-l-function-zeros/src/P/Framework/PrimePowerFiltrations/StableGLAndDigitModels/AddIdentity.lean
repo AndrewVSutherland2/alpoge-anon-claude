@@ -32,14 +32,14 @@ theorem lamEqFinrankIdentity {a c : (MixedSampleSpace → Γ) → W.M.F} (ha : I
   have u1 := submoduleSubmoduleHA hE
   have primrecGtUnpair := submoduleHASubmodule hE
   have ind := indepInProof_6 hE
-  have artinLSeriesLocalResolutionData_8 := (indepInProof_6 (addGt_12 hE)).symm
+  have argumentInProof_174 := (indepInProof_6 (addGt_12 hE)).symm
   have hIndepIdentity_104 := indepInProof_6 (addGt_2 hE)
   obtain ⟨B, hB, -⟩ := IsUniformLocal.rangeIdentity hE (Z := fun _ : MixedSampleSpace => ()) (by
     obtain ⟨I, hI⟩ := hE.1
     exact indepInProof (I' := ∅) hI (fun _ _ _ => rfl) (Finset.disjoint_empty_right I))
   obtain ⟨B₁, hB₁, hTopIdentity_4⟩ := IsUniformLocal.rangeIdentity u1 ind
   obtain ⟨B₂, hB₂, hCanonicalHeightsFinrankBound⟩ := IsUniformLocal.rangeIdentity primrecGtUnpair (Indep.symm ind)
-  obtain ⟨B₃, hEncardLePow, hPowApply_3⟩ := IsUniformLocal.rangeIdentity primrecGtUnpair (Indep.symm artinLSeriesLocalResolutionData_8)
+  obtain ⟨B₃, hEncardLePow, hPowApply_3⟩ := IsUniformLocal.rangeIdentity primrecGtUnpair (Indep.symm argumentInProof_174)
   obtain ⟨B₄, hHW_6, hRangeIdentity_65⟩ := IsUniformLocal.rangeIdentity u1 hIndepIdentity_104
   have submoduleZMod_2 := submoduleMatrix_3 (W := W) u1.1
   have hLamEqLamSubmodule := matrixCondition (W := W) u1.1
@@ -80,7 +80,7 @@ theorem lamEqFinrankIdentity {a c : (MixedSampleSpace → Γ) → W.M.F} (ha : I
           simp only [pairVariables, Prod.mk.injEq] at e ⊢
           exact ⟨by rw [e.2] at e; exact add_right_cancel e.1, e.2⟩)
         (fun _ _ e => by simp_all [pairVariables]),
-      matrixIdentity_850 artinLSeriesLocalResolutionData_8 hb, ← hxc, split]
+      matrixIdentity_850 argumentInProof_174 hb, ← hxc, split]
     linarith [zero hEncardLePow (ha.isCentered E' primrecGtUnpair) (ha.eqv.aevalEqU primrecGtUnpair) (IsFixedByStabilizer.existsMvPolynomialAeval hb hPowApply_3),
       zero hEncardLePow (hc.isCentered E' primrecGtUnpair) (hc.eqv.aevalEqU primrecGtUnpair) (IsFixedByStabilizer.existsMvPolynomialAeval hb hPowApply_3),
       zero hHW_6 (ha.isCentered E u1) (ha.eqv.aevalEqU u1) (IsFixedByStabilizer.existsMvPolynomialAeval hb hRangeIdentity_65),

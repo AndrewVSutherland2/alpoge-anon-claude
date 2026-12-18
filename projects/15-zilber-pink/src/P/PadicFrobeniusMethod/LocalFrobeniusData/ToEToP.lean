@@ -8,7 +8,7 @@ open Ideal (mem_span_singleton)
 
 def idealMvPowerSeries_3 : Prop := SubgroupTopCondition_2 fun {_ _ p _} e _ => ∀ N, MatrixLiftCondition_4 e (4 * N + 1) fun {L a U _} I =>
   (∀ ψ, matrixInProof_3.Lift a ψ → IsUnit (coeffEqSum e.H e.μ ((e.Φ a ψ).map I.x))) ∧ ∀ n ∈ PeriodPairMatrixPrimData p e.H e.μ e.toRingHomSubtype N, ∀ a' ∈ e.𝒜 L, ∀ κ (z : U.S →+* e.W) x' g θ,
-    IsUnitCondition e.H.L g → SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' (g * n * I.e.map z) → U.matrixInProof_7 z θ → ∃ y, ∃ k : FlipCondition e.s.N (PadicFrobenius.SubmoduleSystemMatrixCondition e.s.m e.W), constantCoeff.comp y = x' ∧ k.map constantCoeff = g ∧
+    IsUnitCondition e.H.L g → SubmonoidExistsSingleCondition N a' κ (z.comp I.x) x' (g * n * I.e.map z) → U.matrixInProof_7 z θ → ∃ y, ∃ k : FlipCondition e.s.N (PadicFrobenius.FinMvPowerSeries e.s.m e.W), constantCoeff.comp y = x' ∧ k.map constantCoeff = g ∧
       IsUnitCondition e.H.L k ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (k * n.map C * I.e.map θ) ∧ dualNumber a a' (θ.comp I.x) y (k * n.map C * I.e.map θ)
 theorem univIdentity_2 (w : SubringCountableCondition) (psImpl : PrimeLiftCondition) (mvPolynomialSubring : IsHausdorffCondition) (idealMvPolynomial : SubalgebraEvalGtCondition) (h : filterInProof_11) (matrixInProof_23 : MatrixLiftCondition_2) (fb : MvPolynomialSubringCondition_2) (cm : RingHomLiftCondition) (lw : SubringLiftCondition) (sumLeIsNonarchimedean : DerivationConditionMvPowerSeries) (nb : DerivationConditionMCondition) (ty : PointsUniformCondition)
     (nat : MatrixConditionMatrixCondition) (idealIdentity : ValuationConditionInlCondition) (rtImpl : LogHeightCondition) : idealMvPowerSeries_3 := submoduleAbsLeGt (toE idealMvPolynomial) <| submoduleAbsLeGt h <| submoduleAbsLeGt matrixInProof_23 <| submoduleAbsLeGt (toE (toP fb)) <| submoduleAbsLeGt (toE (toP cm)) <|
@@ -93,7 +93,7 @@ theorem gen (w : SubringCountableCondition) (psImpl : PrimeLiftCondition) (toAff
     have inj := injectiveInProof_19 st V.pad pd.1
     obtain ⟨Y, hY⟩ := (valuationIdentity_14 (mvPolynomialInProof_73 (idealMvPolynomial.2.2 N n hn).1 V.j) (mvPolynomialInProof_100 (aevalIdentity_7 (coeffGt I.fr.1.1) π))).2.1
     rw [← x1.1, RingHom.coe_comp, ← Matrix.map_map, mul_assoc, ← Matrix.map_mul] at x2Impl
-    have e : (Γ * Y).map θ = (p : PadicFrobenius.SubmoduleSystemMatrixCondition e.s.m e.W) ^ (2 * (2 * N + 0)) • k := by
+    have e : (Γ * Y).map θ = (p : PadicFrobenius.FinMvPowerSeries e.s.m e.W) ^ (2 * (2 * N + 0)) • k := by
       rw [Matrix.map_mul, x2Impl, mul_assoc, ← Matrix.map_mul, hY, Matrix.map_smul' _ _ _ (map_mul θ),
         Matrix.map_one _ (map_zero θ) (map_one θ), mul_smul_comm, mul_one, map_pow, map_natCast]
     choose g hg using fun i j => powDvdA st pd.1 _ ((Γ * Y) i j) ⟨_, congrFun₂ e i j⟩

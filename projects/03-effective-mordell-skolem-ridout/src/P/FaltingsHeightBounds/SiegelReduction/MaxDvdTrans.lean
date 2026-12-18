@@ -309,7 +309,7 @@ private lemma strictMonoEqB {M : ℕ} (hM : 0 < M)
   exact Prod.ext_iff.mp h
 
 private lemma xMembership_36 (toBlocksInProof_3 : MatrixSymplecticGroupCondition)
-    (hValuationIdentity_2 : MatrixSiegelCondition_6) (argumentInProof_16 : MatrixSiegelCondition_28) {c₀ : ℝ} (hc₀ : 0 < c₀)
+    (hValuationIdentity_2 : MatrixSiegelCondition_6) (argumentInProof_16 : ExistsLevelTwoThetaNeZero) {c₀ : ℝ} (hc₀ : 0 < c₀)
     {M : ℕ} (hM : 0 < M) (h2 : 2 ∣ M) {C δ : ℝ} (hδ : 0 < δ)
     (hB : ∀ τ : Matrix (Fin g) (Fin g) ℂ, SiegelImpl τ → MinCondition c₀ τ →
       (∃ c' : CharZeroDerivationRankGermData g M, δ ≤ ‖expInProof M τ c'‖) ∧
@@ -333,7 +333,7 @@ private lemma xMembership_36 (toBlocksInProof_3 : MatrixSymplecticGroupCondition
       (r k • fun c => expInProof_2 M (τ k) (z k) c)) atTop (𝓝 x))
     {T : Finset (CharZeroDerivationRankGermData g M)} (hT : BijOnCondition M T)
     (hEvalGtInl : eval (fun c => x (Sum.inl c)) (mvPolynomialInProof_24 T) ≠ 0) :
-    x ∈ matrixSiegel g M := by
+    x ∈ universalThetaCone g M := by
   set U := fun k => Sum.elim (s k • expInProof_4 M (τ k))
     (r k • fun c => expInProof_2 M (τ k) (z k) c) with hU
   choose σ A N hσ hA hN using fun k => hform k (τ k) (hτ k)

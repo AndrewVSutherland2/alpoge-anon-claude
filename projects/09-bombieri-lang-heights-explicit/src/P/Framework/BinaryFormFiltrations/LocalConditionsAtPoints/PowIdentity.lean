@@ -87,7 +87,7 @@ theorem powIdentity_303 (hq : ExpandCondition K q) (D D' : Data M k) (hg : ∀ v
     have le : D'.saturatedHull (D'.sectionCoeffCountAt a) ≤ 𝔟 := by
       refine D'.isSaturatedBound ((famIdentity_21 hq D D' hg hz hR _).trans_le (pullBound_2 fun r hr => D.leRflMonotoneLe ?_))
       exact Nat.le_of_lt_succ (Nat.lt_of_not_le fun h => by have := (addIff_16 hr _ _).1 h; omega)
-    exact (SaturatedFamily.iSupMonoSubmoduleSystemLe le p).trans (iSup_le fun e => pullLeS hq.1 p e fun n =>
+    exact (SaturatedFamily.fiber_mono le p).trans (iSup_le fun e => pullLeS hq.1 p e fun n =>
       le_iSup (fun n => ((D.saturatedHull (D.sectionCoeffCountAt (a / q))).b n).map (monomialRow (p.1 ^ q, p.2 ^ q) n)) n)
   · simp only [L2Filtration.mulIdentity_2, D.sumIdentity_3 hp', D'.sumIdentity_3 hp, hz, Finset.mul_sum, le_refl]
 

@@ -56,7 +56,7 @@ lemma mvPowerSeriesEqOne [DecidableEq σ] {f : ι → MvPowerSeries σ A} {k : �
     rw [h]
     simp
 
-lemma AtTopMvPowerSeriesCondition.isomorphicImpl {f : ι → MvPowerSeries σ A} {P Q : MvPowerSeries σ A}
+lemma AtTopMvPowerSeriesCondition.unique {f : ι → MvPowerSeries σ A} {P Q : MvPowerSeries σ A}
     (hP : AtTopMvPowerSeriesCondition f P) (hQ : AtTopMvPowerSeriesCondition f Q) : P = Q := by
   classical
   ext e

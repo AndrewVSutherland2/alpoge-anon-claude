@@ -39,7 +39,7 @@ private theorem ratFuncMembership_4 {s : OnePoint K} {S : Submodule K W} (f : Mo
   | zero => simp
   | add a b _ _ ha hb => rw [map_add]; exact add_mem ha hb
   | smul k a _ ha => rw [LinearMap.map_smul_of_tower]; exact ContractIntDegreeNegTheory.ratFuncSmulEqCMulMem _ ha
-theorem OnePointSubmoduleCondition.isomorphicImpl {c : K} {w : RatFunc K ⊗[K] W} {x x' : W} (h : OnePointSubmoduleCondition c w x) (h' : OnePointSubmoduleCondition c w x') :
+theorem OnePointSubmoduleCondition.unique {c : K} {w : RatFunc K ⊗[K] W} {x x' : W} (h : OnePointSubmoduleCondition c w x) (h' : OnePointSubmoduleCondition c w x') :
     x = x' := by
   obtain ⟨u, hu, rfl⟩ := h
   obtain ⟨u', hu', e⟩ := h'

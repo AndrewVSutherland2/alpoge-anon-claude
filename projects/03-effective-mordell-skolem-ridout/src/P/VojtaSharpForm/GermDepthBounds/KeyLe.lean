@@ -7,7 +7,7 @@ open MvPolynomial NumberField Module Matrix Height Arithmetic.V.GrowthSteps Arit
 open Arithmetic.WittVectorMethod.NumberFieldSide (MatrixDerivationCondition)
 open Fintype (card)
 
-namespace LangCondition_17
+namespace ExceptionalOrDiscrBound
 
 theorem injectiveNeZero {K : Type} [Field K] {m s : ℕ} (B : Matrix (Fin m) (Fin s) K)
     (hB : B.rank = s) : ∃ I : Fin s → Fin m, (B.submatrix I id).det ≠ 0 := by
@@ -129,10 +129,10 @@ theorem powLeJ_6 {a β : ℕ} {T Q naturalInProof_3 J : ℝ} (hcast : (a : ℝ) 
     _ ≤ Q * naturalInProof_3 := mul_le_mul_of_nonneg_right hcast (by linarith)
     _ ≤ J := hQ
 
-end LangCondition_17
+end ExceptionalOrDiscrBound
 
-open LangCondition_17 in
-theorem langCondition_11 : LangCondition_17 := by
+open ExceptionalOrDiscrBound in
+theorem exceptionalOrDiscrBound : ExceptionalOrDiscrBound := by
   intro hB hR hM hRA hRoot logHeightInProof_8 cInProof_3 hC hSB F σ _ _ _ _ a β X L r J R x V 𝒢 c hT hD isPreconnectedInProof_12 hc
   have hL0Impl : 0 < L := hD.2.2.1
   have hABound_2 := unfoldLeRflLe_4 hM a β

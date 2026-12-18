@@ -47,7 +47,7 @@ variable [TopologicalSpace X]
 private lemma fwdDiffEqGenus (hl : ModelCondition) (hc : GeneratorsCondition) (hU : U.MvPolynomialEvalCondition) {B : X → ℝ}
     (hB : U.LinearIndependentCondition B) : ∀ᶠ L in evalIdentity_9 n, ∀ m : ℕ, 1 ≤ m →
       (fwdDiff 1)^[n] (fun k : ℕ => (dim (U.countableLeIntermediateField (B + (k : ℝ) • U.α)) : ℝ)) m =
-        m * U.asIdealEqP + (U.aevalNeIdeal L).transcendentalEqFinrank B + (U.aevalNeIdeal L).genusImpl := by
+        m * U.asIdealEqP + (U.aevalNeIdeal L).transcendentalEqFinrank B + (U.aevalNeIdeal L).l2DimSubDegree := by
   filter_upwards [(hl.line n).2.2.2.2.2 X U hU, hc.saturationInProof_2 n X U B hU hB] with L hL hG m hm
   obtain ⟨hspImpl, hdegImpl, -, -, transcendentalAlgebraMap_9, -⟩ := hL
   have h := congrFun (fwdDiffIdentity_6 (Int.castAddHom ℝ) n
@@ -107,7 +107,7 @@ theorem indAdjoinMap : GeneratorsConditionCondition_4 := by
     rw [← h1]
     exact (hl.degree X (U.aevalNeIdeal L) hspImpl).2.2.2.1 B (transcendentalAlgebraMap_9 B hB)
   · obtain ⟨L, h1⟩ := (fwdDiffEqGenus hl hc hU hB).exists
-    exact ((hd n _).1 U.asIdealEqP ((U.aevalNeIdeal L).transcendentalEqFinrank B + (U.aevalNeIdeal L).genusImpl) fun m hm => by
+    exact ((hd n _).1 U.asIdealEqP ((U.aevalNeIdeal L).transcendentalEqFinrank B + (U.aevalNeIdeal L).l2DimSubDegree) fun m hm => by
       rw [h1 m hm, add_assoc]).1
   · have h0 := fwdDiffEqGenus hl hc hU ((hl.detIdentityZeroLeOne (n + 1) X U hU).2.2.2.2.2.1)
     obtain ⟨L, h1, h2, h3, h4⟩ := ((fwdDiffEqGenus hl hc hU hB).and

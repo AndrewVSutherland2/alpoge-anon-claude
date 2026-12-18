@@ -42,7 +42,7 @@ theorem grpOverMemSubmodule_8 (hL : PrimeWittVectorCondition_8) (hS : PrimeCharP
         ev (ResidueGeometry.PrimeFieldClosure p) (fun _ : Fin N => kappa10 N q t + 1) (subfieldInProof_14 p N q d t (kappa10 N q t + 1) i a) P -
       subfieldCarrier_4 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ i ρ₀ cn W a P ∈
       submoduleInProof_15 p (ResidueGeometry.PrimeFieldClosure p) (kappa10 N q t + 1) (kappa22 N q d t u) (subfieldInProof_9 p N q d t σ B finiteIndexInProof_15 M M₀ jjImpl j₁ j₂ (kappa10 N q t + 1)) *
-        submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) 1 (arithmeticRoth_15 N q d t) := by
+        submoduleDep p _ (ResidueGeometry.PrimeFieldClosure p) 1 (auxDegreeBound N q d t) := by
   classical
   have isPreconnectedInProof_12 : kappa12 N q d t ≤ cn ρ₀ := by omega
   have hWleImpl : (kappa10 N q t + 1) * W ≤ p ^ kappa10 N q t * (cn ρ₀ - kappa12 N q d t) := by
@@ -153,7 +153,7 @@ theorem grpOverMemSubmodule_8 (hL : PrimeWittVectorCondition_8) (hS : PrimeCharP
     try push_cast
     try ring
   have hValuedStrictBound := addBound_144 N q d t
-  have hArithmeticRothIdentity : (kappa12 N q d t : ℝ) * (kappa13 N q d t + 1) + kappa14 N q d t + 1 ≤ arithmeticRoth_15 N q d t := by exact_mod_cast hValuedStrictBound
+  have hArithmeticRothIdentity : (kappa12 N q d t : ℝ) * (kappa13 N q d t + 1) + kappa14 N q d t + 1 ≤ auxDegreeBound N q d t := by exact_mod_cast hValuedStrictBound
   have coefficientNormInProof : (1 : ℝ) ≤ kappa12 N q d t := by
     have := addBound_155 N q d t
     have h4 : 1 ≤ kappa12 N q d t := by omega
@@ -248,7 +248,7 @@ theorem hhSubmodule (hL : PrimeWittVectorCondition_8) (hS : PrimeCharPCondition_
   have heR : (0 : ℝ) < kappa13 N q d t := by exact_mod_cast he1
   have hcoordEach_2 : (4 : ℝ) + 4 * d * N ≤ kappa12 N q d t := by exact_mod_cast addBound_155 N q d t
   have hValuedStrictBound := addBound_144 N q d t
-  have hArithmeticRothIdentity : (kappa12 N q d t : ℝ) * (kappa13 N q d t + 1) + kappa14 N q d t + 1 ≤ arithmeticRoth_15 N q d t := by exact_mod_cast hValuedStrictBound
+  have hArithmeticRothIdentity : (kappa12 N q d t : ℝ) * (kappa13 N q d t + 1) + kappa14 N q d t + 1 ≤ auxDegreeBound N q d t := by exact_mod_cast hValuedStrictBound
   have hCardIdentity_18 : γ ≤ kappa14 N q d t := hγ
   have hAddIdentity_84 : (kappa14 N q d t : ℝ) = N * (kappa9 N q t + kappa8 N q) * kappa12 N q d t := by
     unfold kappa14; push_cast; ring

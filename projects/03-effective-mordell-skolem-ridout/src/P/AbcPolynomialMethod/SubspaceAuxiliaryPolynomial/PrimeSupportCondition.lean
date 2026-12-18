@@ -29,9 +29,9 @@ def elimInr_15 (v : elimInr fun _ : Fin 2 => m + 1) : elimInr fun _ : Fin N => m
 
 variable (p : ℕ)
 
-def arithmeticRoth_39 (v : elimInr fun _ : Fin N => m + 1) : ℕ := if v.1.1 = j₁ ∨ v.1.1 = j₂ then 0 else p ^ v.1.2
+def offPairWeight (v : elimInr fun _ : Fin N => m + 1) : ℕ := if v.1.1 = j₁ ∨ v.1.1 = j₂ then 0 else p ^ v.1.2
 
-def heightOneSpectrumValuation_6 (a : ProjectiveVarietiesCondition fun _ : Fin N => m + 1) : ℕ := Finsupp.weight (arithmeticRoth_39 m j₁ j₂ p) a
+def heightOneSpectrumValuation_6 (a : ProjectiveVarietiesCondition fun _ : Fin N => m + 1) : ℕ := Finsupp.weight (offPairWeight m j₁ j₂ p) a
 
 variable (K : Type) [Field K]
 

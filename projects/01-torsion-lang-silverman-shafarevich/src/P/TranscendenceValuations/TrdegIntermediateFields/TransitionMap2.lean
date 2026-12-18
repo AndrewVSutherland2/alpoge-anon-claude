@@ -1,4 +1,4 @@
-import P.TranscendenceValuations.TaylorEmbeddings.ArtinLSeries
+import P.TranscendenceValuations.TaylorEmbeddings.TaylorEmbeddingStatements
 import P.TranscendenceValuations.TranscendenceBasisValuations.IsTranscendenceBasisValuation
 import P.TranscendenceValuations.DerivativeValuationBounds.VarsMkFintype
 set_option autoImplicit false

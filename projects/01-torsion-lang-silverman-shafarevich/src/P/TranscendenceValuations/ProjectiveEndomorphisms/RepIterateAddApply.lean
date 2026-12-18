@@ -85,7 +85,7 @@ theorem placeIffFinrankBound {g' : FunctionFieldHeights.EncPrimrecCondition k 2}
   refine ⟨fun ⟨x, s, t⟩ => ⟨_, o.valuationLtOne_4 s, by rw [h, ← one_smul k (_^[r] x)]; exact (matrixIff_39 one_ne_zero r x).2 t⟩,
     fun ⟨x', s, t⟩ => ?_⟩
   obtain ⟨x, hx⟩ := v.aevalEqMvPolynomial P'.valueNeZero_94
-  obtain ⟨c, rfl⟩ := (o.valuationLtOne_4 hx).isomorphicImpl s
+  obtain ⟨c, rfl⟩ := (o.valuationLtOne_4 hx).exists_eq_smul s
   exact ⟨x, hx, (matrixIff_39 (left_ne_zero_of_smul s.1) r x).1 (h x ▸ t)⟩
 end
 

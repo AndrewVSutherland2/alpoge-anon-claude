@@ -85,7 +85,7 @@ theorem xLeY (hu : F⟮u⟯ = ⊤) (o : Over F W) (o' : Over F W') (h : u ∈ W)
   obtain ⟨p, q, hq, rfl⟩ := mvPolynomialEqEval hu o h hf
   exact presheafMemLocalRing (by rw [H q hq, W'.valuation_le_one_iff]; exact aevalMemAdjoin o' h' p)
 
-theorem isomorphicImpl (hu : F⟮u⟯ = ⊤) (o : Over F W) (o' : Over F W') (h : W.valuation u < 1) (h' : W'.valuation u < 1) :
+theorem valuationSubring_eq_of_valuation_lt_one (hu : F⟮u⟯ = ⊤) (o : Over F W) (o' : Over F W') (h : W.valuation u < 1) (h' : W'.valuation u < 1) :
     W = W' :=
   le_antisymm (xLeY hu o o' (algebraMapMemV_2 h) (algebraMapMemV_2 h') fun q e => (valuationIffCoeff o' h' q).2 ((valuationIffCoeff o h q).1 e))
     (xLeY hu o' o (algebraMapMemV_2 h') (algebraMapMemV_2 h) fun q e => (valuationIffCoeff o h q).2 ((valuationIffCoeff o' h' q).1 e))
@@ -142,11 +142,11 @@ theorem matrixIdentity_3 {w : K} (hu : F⟮u⟯ = ⊤) (hw : F⟮w⟯ = ⊤) (o 
     (h2 : W.valuation w < 1) (h3 : W'.valuation u⁻¹ < 1) (h4 : W'.valuation w⁻¹ < 1) (V : ValuationSubring K)
     (v : Over F V) : u / w ∈ V := by
   by_cases a : V.valuation w < 1
-  · obtain rfl := isomorphicImpl hw v o a h2
+  · obtain rfl := valuationSubring_eq_of_valuation_lt_one hw v o a h2
     exact presheafMemLocalRing (valuationIdentity_2 hw v h2 h1)
   by_cases b : u ∈ V
   · exact presheafMemLocalRing (((V.valuation_le_one_iff _).2 b).trans (not_lt.1 a))
-  obtain rfl := isomorphicImpl (topIdentity_56 hu) v o' (valuationLtOne_20 b) h3
+  obtain rfl := valuationSubring_eq_of_valuation_lt_one (topIdentity_56 hu) v o' (valuationLtOne_20 b) h3
   simpa [div_eq_mul_inv, mul_comm] using presheafMemLocalRing (valuationIdentity_2 (topIdentity_56 hu) v h3 h4)
 
 theorem aevalBound (o : Over F W) (p : F[X]) :

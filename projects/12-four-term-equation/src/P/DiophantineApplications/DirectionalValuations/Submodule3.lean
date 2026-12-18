@@ -159,7 +159,7 @@ theorem sMemEval (h : submoduleInProof_66 w δ) (hc : w 2 ≤ 1) (x0 x1 x2Impl p
   have aclInProof : w E8 ≤ c * M := e8.trans cM'
   have reindexFromBlocks : w NumberFieldIndepConditionCondition_4 ≤ c * (M * M) := intermediateFieldIndepConditionMap.trans (mul_le_mul' le_rfl (max_le hyb hzb))
   have hMulEqMulLeMul_2 : w hAdjugate ≤ c * (M * M) := subNeZero.trans (mul_le_mul' le_rfl (mul_le_mul' h0 h3))
-  have artinLSeriesFilter_4 : w mulLeMul ≤ c * (M * M) := e11.trans (mul_le_mul' le_rfl (mul_le_mul' h1 h2))
+  have argumentInProof_173 : w mulLeMul ≤ c * (M * M) := e11.trans (mul_le_mul' le_rfl (mul_le_mul' h1 h2))
   refine w.map_add_le (w.map_sub_le (w.map_sub_le (w.map_add_le (w.map_add_le (w.map_sub_le
     (w.map_sub_le (w.map_sub_le (w.map_sub_le ?_ ?_) ?_) ?_) ?_) ?_) ?_) ?_) ?_) ?_
   · rw [Valuation.map_mul, Valuation.map_pow, pow_two]
@@ -196,7 +196,7 @@ theorem sMemEval (h : submoduleInProof_66 w δ) (hc : w 2 ≤ 1) (x0 x1 x2Impl p
       _ = c * c * (M * M) := by ac_rfl
   · rw [Valuation.map_mul]
     calc c * w (NumberFieldIndepConditionCondition_4 + hAdjugate - mulLeMul) ≤ c * (c * (M * M)) :=
-          mul_le_mul' le_rfl (w.map_sub_le (w.map_add_le reindexFromBlocks hMulEqMulLeMul_2) artinLSeriesFilter_4)
+          mul_le_mul' le_rfl (w.map_sub_le (w.map_add_le reindexFromBlocks hMulEqMulLeMul_2) argumentInProof_173)
       _ = c * c * (M * M) := (mul_assoc _ _ _).symm
 
 theorem cardInProof_30 (h : submoduleInProof_66 w δ) (hc : w 2 ≤ 1) (a : F) :

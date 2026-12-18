@@ -4,18 +4,18 @@ import P.GaloisPrimeEstimates.ArithmeticDegree.ArithDegree
 
 namespace ArtinLSeries.ArithmeticCondition_6
 
-theorem numberFieldIsGalois_3 (h : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs) (hq : ArtinLSeriesCondition_7) :
+theorem numberFieldIsGalois_3 (h : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs) (hq : ExistsProfileFamily) :
     ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L],
       Nonempty (MatrixInProof_3 (ZeroFreeHalfPlane.frobeniusWeight L)) → PowerSeriesCondition (ZeroFreeHalfPlane.frobeniusWeight L) :=
   fun L _ _ _ hD => primeDiscr_4 L (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.arithDegree h L) hq hD
 
-theorem regularizedArtinHolomorphy (h : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs) (hq : ArtinLSeriesCondition_7) : RegularizedArtinHolomorphy :=
+theorem regularizedArtinHolomorphy (h : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs) (hq : ExistsProfileFamily) : RegularizedArtinHolomorphy :=
   ArtinLSeries.Classical.deductionInProof_2 (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.all_regularizedZeta_zeroFree_of_primeEstimateInputs h) (numberFieldIsGalois_3 h hq)
 
-theorem regularizedArtinGRH (h : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs) (hq : ArtinLSeriesCondition_7) : RegularizedArtinGRH :=
+theorem regularizedArtinGRH (h : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs) (hq : ExistsProfileFamily) : RegularizedArtinGRH :=
   ArtinLSeries.Classical.deductionInProof_4 (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.all_regularizedZeta_zeroFree_of_primeEstimateInputs h) (numberFieldIsGalois_3 h hq)
 
-theorem artinHolomorphy (h : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs) (hq : ArtinLSeriesCondition_7) : ArtinConjectureImpl :=
+theorem artinHolomorphy (h : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.GaloisPrimeEstimateInputs) (hq : ExistsProfileFamily) : ArtinConjectureImpl :=
   ArtinLSeries.Classical.artinConjecture (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.all_regularizedZeta_zeroFree_of_primeEstimateInputs h) (numberFieldIsGalois_3 h hq)
 
 end ArtinLSeries.ArithmeticCondition_6

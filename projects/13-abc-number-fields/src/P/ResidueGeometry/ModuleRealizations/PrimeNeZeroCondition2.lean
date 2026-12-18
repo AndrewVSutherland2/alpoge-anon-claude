@@ -1,4 +1,4 @@
-import P.ResidueGeometry.ModuleRealizations.IsUnitRelativeInequalityAtCondition
+import P.ResidueGeometry.ModuleRealizations.IsTransvectionFamily
 
 open Filter
 open scoped NNReal BigOperators

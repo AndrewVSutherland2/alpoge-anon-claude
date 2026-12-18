@@ -73,7 +73,7 @@ theorem existsUnivImage (overIndep_2 : InjectiveExpPolySumCondition) {u : ℕ �
     exact ⟨j, hj, by rw [← unfoldSumEqSingleEq_2 Q' h'.1 j, hj, heq]⟩
   · exact absurd (heq.symm.trans (valueEqZero_959 Q' hb)) (h.2.2.1 i)
 
-theorem hformHconj : ArithmeticRothCondition_37 := by
+theorem hformHconj : ClassFormNondegenerateOfSteps := by
   intro overIndep_2 hBd k H a u hu r hr s β Q hform
   obtain ⟨s', β', Q', hCoeffIdentity_5, hdegImpl, oneLeExpExp, hconj⟩ := hBd k H a u hu r hr
   have back : ∀ j, ∃ i, β i = β' j ∧ Q i = Q' j := existsUnivImage overIndep_2 hCoeffIdentity_5 hform

@@ -7,7 +7,7 @@ noncomputable section
 
 namespace Arithmetic.AbelianHeights
 
-section MatrixSiegelCondition_136
+section ThetaDifferentiable
 
 open Complex Matrix Real
 
@@ -214,7 +214,7 @@ private lemma differentiableGt (M : ℕ) {τ : Matrix (Fin g) (Fin g) ℂ} (hτ 
     hz₀).differentiableAt
 
 
-end MatrixSiegelCondition_136
+end ThetaDifferentiable
 
 section piFinSuccAboveInProof
 
