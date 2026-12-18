@@ -13,12 +13,17 @@ holds; otherwise the program reports why on stderr and ends with status 1, havin
     constant without a counterpart must be, or hang below, a declaration that has lines written by the patch (a
     lemma the edit added, the helper constants of a proof it replaced);
   * no name-based match is of another kind, and none sits on other lines or in another module, except in an edited
-    file or where the repository declares that name twice, in two different files, on exactly the lines the two
-    builds give (one declaration in two files that no proof imports together: each build's extraction records one);
+    file or for one of the declarations listed in declared-twice.tsv: a theorem that stands in two files which no
+    proof imports together, so that each build's extraction records one of them. The table gives the two files and
+    the lines, and the repository must have the declaration, under its full name, at both;
   * only names that Lean generates (an instance without a name, a helper of a macro or a notation, a hygienic name)
     are matched by position, each with one of the same kind of generated name, in the same module, of the same kind,
-    on the same lines; none is paired by the order of the names. A declaration somebody named is matched by the name
-    the map gives it or not at all, and what hangs below a generated name is matched only if kind and place agree;
+    on the same lines; none is paired by the order of the names. That a name is generated is not taken from how it
+    begins: in the release it must be put together from other names (it has a code of the release, or the name of
+    its module, inside it, where a name somebody wrote is one code or a word left as it is), and in the final build
+    it must not be written anywhere on the lines of its declaration in the repository's file. A declaration
+    somebody named is matched by the name the map gives it or not at all, and what hangs below a generated name is
+    matched only if kind and place agree;
   * the module paths agree with names/final-modules.tsv.
 
 usage: orig_names_final2.py <project> <tag> > out.tsv      (lines: kind <TAB> final name <TAB> release name; report on stderr)
@@ -99,11 +104,37 @@ def generated(x):
     if re.match(r'^inst(?:[A-Z_]|$)', last): return 'instance'
     if re.match(r'^«?term', last): return 'notation'
     return None
+def last_component(x):
+    m_ = PRIV.match(x); return re.findall(r'«[^»]*»|[^.«]+', m_.group(3) if m_ else x)[-1]
+_src = {}
+def source(mod, lines):
+    """The text of those lines (the first line is 1) of the repository's file of a final module, or None."""
+    if mod not in _src:
+        f_ = f'{REPO}/projects/{PD_[P]}/src/{mod.replace(".", "/")}.lean'
+        _src[mod] = open(f_, encoding='utf-8').read().split('\n') if os.path.isfile(f_) and not os.path.islink(f_) else None
+    return None if _src[mod] is None or lines is None else '\n'.join(_src[mod][lines[0] - 1:lines[1]])
+CODE = r'[A-Za-z]\d{6}'
+def gen_rel(n):
+    """Is the release name n generated? Not by its beginning alone: it must be put together from other names, so it
+    has a code of the release, or the name of its module, inside it and is more than one code."""
+    g = generated(n)
+    if g in (None, 'hygienic'): return g
+    last = last_component(n)
+    return g if (re.search(CODE, last) or re.search(r'[A-Z]_M\d{5}', last)) and not re.fullmatch(CODE, last) else None      # P_M12345, Q_M12345: a module
+def gen_fin(f):
+    """Is the name f of the final build generated? Not by its beginning alone: it must not be written on the lines of
+    its declaration in the repository's file (`theorem termGt` is written there; `termNatPolyX`, made by a notation,
+    and the name Lean gives an instance without one, are not)."""
+    g = generated(f)
+    if g in (None, 'hygienic'): return g
+    text = source(fin[f][0], fin[f][2])
+    if text is None: return None
+    return None if re.search(r"(?<![A-Za-z0-9_'!?«])" + re.escape(last_component(f).strip('«»')) + r"(?![A-Za-z0-9_'!?»])", text) else g
 ia = collections.defaultdict(list); ib = collections.defaultdict(list)
 for n, v in rel_left.items():
-    if v[2] is not None and generated(n): ia[v].append(n)
+    if v[2] is not None and gen_rel(n): ia[v].append(n)
 for f, v in fin_left.items():
-    if v[2] is not None and generated(f): ib[v].append(f)
+    if v[2] is not None and gen_fin(f): ib[v].append(f)
 bypos = 0; amb = 0; pairs = {}
 guessed = 0
 def shape(x):
@@ -151,9 +182,9 @@ for f in list(fin_left):
 # what is left without source lines: one on each side in a module, of the same kind (names that embed a hash of the module)
 ja = collections.defaultdict(list); jb = collections.defaultdict(list)
 for n, v in rel_left.items():
-    if generated(n): ja[(v, generated(n))].append(n)
+    if generated(n) == 'hygienic': ja[v].append(n)
 for f, v in fin_left.items():
-    if generated(f): jb[(v, generated(f))].append(f)
+    if generated(f) == 'hygienic': jb[v].append(f)
 bylast = 0
 for key, fs in jb.items():
     ns = ja.get(key, [])
@@ -167,14 +198,33 @@ DECL = re.compile(r"^[ \t]*(?:@\[[^\]\n]*\][ \t\n]*)*(?:(?:private|protected|non
                   r"(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)[ \t]+([^\s:({\[⦃]+)", re.M)
 def declared_at(mod, lines, name):
     """Does the repository's file of that module declare this name on exactly those lines (the first line is 1)? The
-    first declaration that begins on them must be of this name, written out in full or by its last components."""
-    f = f'{REPO}/projects/{PD_[P]}/src/{mod.replace(".", "/")}.lean'
-    if lines is None or os.path.islink(f) or not os.path.isfile(f): return False
-    m_ = DECL.search('\n'.join(open(f, encoding='utf-8').read().split('\n')[lines[0] - 1:lines[1]]))
-    x_ = PRIV.match(name); body = x_.group(3) if x_ else name
-    return m_ is not None and (body == m_.group(1) or body.endswith('.' + m_.group(1)))
-# declared twice: in two different files, and the repository has the declaration at both places, on the lines each build gives
-twice = [x for x in badex if x[3][0] not in edited and x[2][0] != x[3][0] and declared_at(x[2][0], x[2][2], x[1]) and declared_at(x[3][0], x[3][2], x[1])]
+    first declaration that begins on them must have this full name: the namespaces open at that line, read from the
+    `namespace`, `section` and `end` lines above it, followed by the name as it is written there."""
+    text = source(mod, lines)
+    if text is None: return False
+    m_ = DECL.search(text)
+    if m_ is None: return False
+    stack = []                                           # (keyword, name) of what is open above the declaration
+    for l in _src[mod][:lines[0] - 1 + text[:m_.start()].count('\n')]:
+        o_ = re.match(r'^(namespace|section)(?:[ \t]+(\S+))?[ \t]*(?:--.*)?$', l); e_ = re.match(r'^end(?:[ \t]+(\S+))?[ \t]*(?:--.*)?$', l)
+        if o_: stack.append((o_.group(1), o_.group(2) or ''))
+        elif e_:
+            if not stack or stack[-1][1] != (e_.group(1) or ''): return False      # not the plain nesting this reading understands
+            stack.pop()
+    written = m_.group(1)
+    full = written[len('_root_.'):] if written.startswith('_root_.') else '.'.join([n_ for k_, n_ in stack if k_ == 'namespace'] + [written])
+    x_ = PRIV.match(name); return full == (x_.group(3) if x_ else name)
+# declared twice: only the declarations of declared-twice.tsv (release name; the two release modules with their lines),
+# and only if the repository has the declaration, under its full name, at both places, on the lines the builds give
+from stage import table
+TWICE = {r['release_name']: {(r['release_module_1'], r['lines_1']), (r['release_module_2'], r['lines_2'])}
+         for r in table(W2 + '/data/declared-twice.tsv', ['release_name', 'release_module_1', 'lines_1', 'release_module_2', 'lines_2', 'note'])}
+def listed_twice(x):
+    n, f, (em, k, r), (fm_, fk, fr) = x
+    if r is None or fr is None or em == fm_: return False
+    here = {(rel[n][0], f'{r[0]}-{r[1]}'), (allmods.get(fm_, fm_), f'{fr[0]}-{fr[1]}')}
+    return TWICE.get(n) == here and declared_at(em, r, f) and declared_at(fm_, fr, f)
+twice = [x for x in badex if x[3][0] not in edited and listed_twice(x)]
 moved = [x for x in badex if x[3][0] not in edited and x not in twice]
 # what the patch wrote: for each edited file of this project (by its final module), the lines of the file that are the
 # patch's. The patch is in the layout and the names of before the final renaming, which moves files and keeps lines.
@@ -218,7 +268,7 @@ if stray_fin: failures.append(f'{len(stray_fin)} constants of the final build ha
 if stray_rel: failures.append(f'{len(stray_rel)} constants of the release are not found and are not of a declaration the patch of edits wrote, e.g. {sorted(stray_rel)[:3]}')
 if dup: failures.append(f'{len(dup)} release names are given to more than one constant, e.g. {dup[:3]}')
 if bad_kind: failures.append(f'{bad_kind} name matches are of another kind')
-if moved: failures.append(f'{len(moved)} name matches outside the edited files sit on other lines or in another module, and the repository does not declare the name there too, e.g. {[x[1] for x in moved[:3]]}')
+if moved: failures.append(f'{len(moved)} name matches outside the edited files sit on other lines or in another module, and are not a declaration of declared-twice.tsv that the repository has at both places, e.g. {[x[1] for x in moved[:3]]}')
 if guessed: failures.append(f'{guessed} constants on the same lines could be paired only by the order of their names')
 if badmod: failures.append(f'{badmod} module paths disagree with names/final-modules.tsv')
 if not failures:
