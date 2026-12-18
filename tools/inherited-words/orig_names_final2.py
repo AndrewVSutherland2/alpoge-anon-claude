@@ -7,12 +7,14 @@ other names (instances without a name, macro helpers, and whatever hangs below t
 final build; those are matched by position instead: same module, kind and source lines, then by parent.
 The result is checked against the extraction of the final build, and the mappings are printed only if the check
 holds; otherwise the program reports why on stderr and ends with status 1, having printed no mapping:
-  * both extractions are there and not empty;
+  * both extractions are there and not empty. Where a project has several extraction files (one for each proof
+    file), every record of a constant is kept, not the last one read: a declaration that stands in two files which
+    different proofs import has two places, and the two builds must have it of one kind and at the same places;
   * every constant of the final build gets a release name and every constant of the release is found, each once;
     no two constants of the release come to one final name. The one exception is what edits/edits.patch changed: a
     constant without a counterpart must be, or hang below, a declaration that has lines written by the patch (a
     lemma the edit added, the helper constants of a proof it replaced);
-  * no name-based match is of another kind, and none sits on other lines or in another module, except in an edited
+  * no match is of another kind, and none sits on other lines or in another module, except in an edited
     file or for one of the declarations listed in declared-twice.tsv: a theorem that stands in two files which no
     proof imports together, so that each build's extraction records one of them. The table gives the two files and
     the lines, and the repository must have the declaration, under its full name, at both;
@@ -56,7 +58,7 @@ def final(n, m):
     if x: return f'_private.{finmod(x.group(1)) if x.group(1) == m else mm.get(lay.get(x.group(1), x.group(1)), lay.get(x.group(1), x.group(1)))}.{x.group(2)}.{N.rename(x.group(3))}'
     return N.rename(r)
 def read(pat):
-    out = {}; files = sorted(glob.glob(pat))
+    out = {}; allrec = collections.defaultdict(set); files = sorted(glob.glob(pat))
     if not files: sys.exit(f'FAILED: no extraction at {pat}: nothing can be matched, and no mapping is printed')
     for x in files:
         names = None; consts = []
@@ -64,25 +66,34 @@ def read(pat):
             o = json.loads(l)
             if 'names' in o: names = o['names']
             elif 'i' in o and 'm' in o: consts.append(o)
-        for c in consts: out[names[c['i']]] = (c['m'], c['k'], tuple(c['r'][i] for i in (0, 2)) if 'r' in c else None)
+        for c in consts:
+            nm = names[c['i']]; rec = (c['m'], c['k'], tuple(c['r'][i] for i in (0, 2)) if 'r' in c else None)
+            allrec[nm].add(rec); out.setdefault(nm, rec)       # every record is kept; the first one read stands for the name where one is needed
     if not out: sys.exit(f'FAILED: the extraction at {pat} has no constant: no mapping is printed')
-    return out
+    return out, allrec
 edited = set(subprocess.run(['python3', W2 + '/tool/edited_final2.py', P, TAG], capture_output=True, text=True, check=True).stdout.split())
-rel = read(f'{L}/v2/results/{P}/explore/extract*.jsonl.zst'); fin = read(f'{L}/v6/results/{P}/explore/extract*.jsonl.zst')
+(rel, rel_all), (fin, fin_all) = read(f'{L}/v2/results/{P}/explore/extract*.jsonl.zst'), read(f'{L}/v6/results/{P}/explore/extract*.jsonl.zst')
+allmods = {}                                         # final module -> release module (names/final-modules.tsv)
+for l in list(open(f'{NAMES}/final-modules.tsv', encoding='utf-8'))[1:]:
+    rm, path = l.split('\t')[:2]; allmods[path[:-5].replace('/', '.')] = rm
+# the declarations that stand in two files which no proof imports together (release name; the two release modules, lines)
+from stage import table
+TWICE = {r['release_name']: {(r['release_module_1'], r['lines_1']), (r['release_module_2'], r['lines_2'])}
+         for r in table(W2 + '/data/declared-twice.tsv', ['release_name', 'release_module_1', 'lines_1', 'release_module_2', 'lines_2', 'note'])}
 out = {}; mods = {}
-for n, (m, k, r) in rel.items():
-    mods[finmod(m)] = m
+for n, recs in rel_all.items():
+    for m, k, r in recs: mods[finmod(m)] = m
 bad_pos = 0; rel_left = {}; byname = 0; badex = []; bad_kind = 0; aux_moved = 0; collide = []
 def check(n, f):
-    """A match that rests on the names (by name, or below a matched parent): the two constants must be of one kind and
-    stand at one place. What is not is counted here and decides at the end whether any mapping is printed."""
+    """A match of two constants: they must be of one kind and stand at the same places, that is in the same modules on
+    the same lines. A constant has more than one place when it has more than one record (see above); then the sets of
+    places must be the same. What is not so is counted here and decides at the end whether any mapping is printed."""
     global bad_kind, aux_moved, bad_pos
-    m, k, r = rel[n]; fm, fk, fr = fin[f]
-    if fk != k: bad_kind += 1
-    elif r is None and fr is None:
-        if fm != finmod(m): aux_moved += 1          # generated on demand (equation lemmas, congruence lemmas): made in another module
-    elif fm != finmod(m) or r != fr:
-        bad_pos += 1; badex.append((n, f, (finmod(m), k, r), fin[f]))
+    A = rel_all[n]; B = fin_all[f]
+    if len({k for _, k, _ in A} | {k for _, k, _ in B}) != 1: bad_kind += 1; return
+    PA = {(finmod(m), r) for m, _, r in A if r is not None}; PB = {(m, r) for m, _, r in B if r is not None}
+    if PA != PB: bad_pos += 1; badex.append((n, f, PA, PB))
+    elif not PA and {finmod(m) for m, _, _ in A} != {m for m, _, _ in B}: aux_moved += 1     # without source lines: made where it was first needed (equation lemmas, congruence lemmas), in another module
 for n, (m, k, r) in rel.items():
     f = final(n, m)
     if f in fin:
@@ -163,7 +174,7 @@ for key, fs in ib.items():
         else:
             for f, n in zip(sorted(fs), sorted(ns)): pairs[f] = n
             guessed += len(fs)
-for f, n in pairs.items(): out[f] = n; bypos += 1; fin_left.pop(f); rel_left.pop(n)
+for f, n in pairs.items(): out[f] = n; bypos += 1; fin_left.pop(f); rel_left.pop(n); check(n, f)
 # by parent: what hangs below a positionally matched name (its equation lemmas, matchers, proofs, projections)
 def split(x):
     m = PRIV.match(x); return (f'_private.{m.group(1)}.{m.group(2)}.', m.group(3)) if m else ('', x)
@@ -188,10 +199,7 @@ for f, v in fin_left.items():
 bylast = 0
 for key, fs in jb.items():
     ns = ja.get(key, [])
-    if len(fs) == 1 and len(ns) == 1: out[fs[0]] = ns[0]; bylast += 1; fin_left.pop(fs[0]); rel_left.pop(ns[0])
-allmods = {}
-for l in list(open(f'{NAMES}/final-modules.tsv', encoding='utf-8'))[1:]:
-    rm, path = l.split('\t')[:2]; allmods[path[:-5].replace('/', '.')] = rm
+    if len(fs) == 1 and len(ns) == 1: out[fs[0]] = ns[0]; bylast += 1; fin_left.pop(fs[0]); rel_left.pop(ns[0]); check(ns[0], fs[0])
 badmod = sum(1 for fm, m in mods.items() if allmods.get(fm, fm) != m)
 # ---- the check: what must hold before any mapping is printed
 DECL = re.compile(r"^[ \t]*(?:@\[[^\]\n]*\][ \t\n]*)*(?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t]+)*"
@@ -216,16 +224,13 @@ def declared_at(mod, lines, name):
     x_ = PRIV.match(name); return full == (x_.group(3) if x_ else name)
 # declared twice: only the declarations of declared-twice.tsv (release name; the two release modules with their lines),
 # and only if the repository has the declaration, under its full name, at both places, on the lines the builds give
-from stage import table
-TWICE = {r['release_name']: {(r['release_module_1'], r['lines_1']), (r['release_module_2'], r['lines_2'])}
-         for r in table(W2 + '/data/declared-twice.tsv', ['release_name', 'release_module_1', 'lines_1', 'release_module_2', 'lines_2', 'note'])}
+def differs(x): return {mod for mod, _ in x[2] ^ x[3]}         # the modules of the places that one build has and the other has not
 def listed_twice(x):
-    n, f, (em, k, r), (fm_, fk, fr) = x
-    if r is None or fr is None or em == fm_: return False
-    here = {(rel[n][0], f'{r[0]}-{r[1]}'), (allmods.get(fm_, fm_), f'{fr[0]}-{fr[1]}')}
-    return TWICE.get(n) == here and declared_at(em, r, f) and declared_at(fm_, fr, f)
-twice = [x for x in badex if x[3][0] not in edited and listed_twice(x)]
-moved = [x for x in badex if x[3][0] not in edited and x not in twice]
+    n, f, PA, PB = x; places = PA | PB
+    return (n in TWICE and len(places) == 2 and {(allmods.get(mod, mod), f'{r[0]}-{r[1]}') for mod, r in places} == TWICE[n]
+            and all(declared_at(mod, r, f) for mod, r in places))
+twice = [x for x in badex if not differs(x) <= edited and listed_twice(x)]
+moved = [x for x in badex if not differs(x) <= edited and x not in twice]
 # what the patch wrote: for each edited file of this project (by its final module), the lines of the file that are the
 # patch's. The patch is in the layout and the names of before the final renaming, which moves files and keeps lines.
 added = collections.defaultdict(set); cur = None; old_left = new_left = 0; line_no = 0
@@ -276,9 +281,11 @@ if not failures:
         if fm != m: print(f'm\t{fm}\t{m}')
     for f, n in sorted(out.items()):
         if f != n: print(f'c\t{f}\t{n}')
+_files = set().union(*[differs(x) for x in badex]) if badex else set()
+_multi = sum(1 for f, recs in fin_all.items() if len({(m, r) for m, _, r in recs if r is not None}) > 1)
 print(f'{P}: {len(fin)} constants in the final build, {len(rel)} in the build of the release; matched by name {byname}, '
       f'by position {bypos} ({amb} of them several on the same lines, told apart by the kind of helper; {guessed} paired in name order), by parent {byparent}, as the one left in its module {bylast}; modules whose path disagrees with final-modules.tsv {badmod}; without a release name {len(fin_left)}; '
-      f'release constants not found {len(rel_left)}; name matches of another kind {bad_kind}, on different lines {bad_pos} in {len({x[3][0] for x in badex})} files (edited: {sorted({x[3][0] for x in badex} & edited)}; others: {sorted({x[3][0] for x in badex} - edited)[:5]}), generated lemmas made in another module {aux_moved}; modules {len(mods)}', file=sys.stderr)
+      f'release constants not found {len(rel_left)}; matches of another kind {bad_kind}, at other places {bad_pos} in {len(_files)} files (edited: {sorted(_files & edited)}; others: {sorted(_files - edited)[:5]}), generated lemmas made in another module {aux_moved}; constants with more than one place {_multi}; modules {len(mods)}', file=sys.stderr)
 for f in sorted(fin_left)[:8]: print('   final only:', f, fin_left[f], file=sys.stderr)
 for n in sorted(rel_left)[:8]: print('   release only:', n, rel_left[n], file=sys.stderr)
 for x in twice[:8]: print('   declared in two files:', x[1], x[2], x[3], file=sys.stderr)

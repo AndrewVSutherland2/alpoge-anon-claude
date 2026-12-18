@@ -151,18 +151,29 @@ SAME = mp['same']                                # data/same-name.tsv as the mer
 assert set(shared) == set(SAME), ('qualified names on more than one row', sorted(set(shared) ^ set(SAME)))
 for q, r in SAME.items():
     assert shared[q] == set(r['release_names'].split(' | ')), (q, shared[q])
-    if r['case'] == 'private copies':                # every declaration of that name in the tree is private, and each file has one
-        last = q.rpartition('.')[2]; pat = re.compile(r'^(private )?(?:theorem|lemma|def|abbrev|instance) ' + re.escape(last) + r'\b', re.M)
+    if r['case'] == 'private copies':
+        # Every file of the tree that has this name in it at all is looked at by itself: it must declare the name exactly
+        # once, and that declaration must be private. A declaration is recognised with attributes before it, with any
+        # modifiers and any white space between the words; and a file that has the name but no declaration that is
+        # recognised fails as well, so that a way of writing a declaration that this reading does not know cannot pass
+        # for "no declaration here".
+        last = q.rpartition('.')[2]
+        word = re.compile(r"(?<![A-Za-z0-9_'!?])" + re.escape(last) + r"(?![A-Za-z0-9_'!?])")
+        decl = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t\n]*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t\n]+)*)"
+                          r"(?:theorem|lemma|def|abbrev|instance|opaque|axiom|structure|class|inductive)[ \t\n]+(?:[A-Za-z0-9_'!?]+\.)*"
+                          + re.escape(last) + r"(?![A-Za-z0-9_'!?.])", re.M)
         def _stop(e): raise e                   # a directory that cannot be listed stops the check
-        hits = []
+        copies = 0
         for d_, _, fs_ in os.walk(WT + '/projects', onerror=_stop):
-            for f_ in fs_:
-                if f_.endswith('.lean'):
-                    t_ = open(os.path.join(d_, f_), encoding='utf-8').read()
-                    if last in t_ and pat.search(t_): hits.append(os.path.join(d_, f_))
-        assert hits, q
-        for f in hits:
-            m = pat.findall(open(f, encoding='utf-8').read()); assert m == ['private '], (q, f, m)
+            for f_ in sorted(fs_):
+                if not f_.endswith('.lean'): continue
+                t_ = open(os.path.join(d_, f_), encoding='utf-8').read()
+                if last not in t_ or not word.search(t_): continue
+                found = [m_.group(1).split() for m_ in decl.finditer(t_)]
+                assert len(found) == 1 and 'private' in found[0], (q, os.path.join(d_, f_), 'declarations of the name, with their modifiers:', found)
+                copies += 1
+        assert copies >= 2, (q, copies)
+        print(f'private copies of {q}: {copies} files, each with one private declaration')
         desc = {(x['kind'], x['basis'], x['description']) for x in rows.values() if x['qualified_name'] == q}; assert len(desc) == 1, (q, desc)
 print('qualified names on more than one row, all listed in same-name.tsv:', len(shared))
 with written(OUT + '/renames.tsv', encoding='utf-8', newline='') as f:
