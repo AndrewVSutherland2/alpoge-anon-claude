@@ -1,8 +1,10 @@
 """Name tables after the review of inherited words: names/renames.tsv (the December rows with their qualified names
 recomputed, plus a row for every decision of the review, every name that follows one, and the project-12 copies),
 names/final-modules.tsv, and the per-project records of replacements (names/occurrences/).
-The records are those of the regeneration whose tree is given by its tag: the tree must verify against its seal
-(seal_tree.py --verify), and the seal must hold the record archives of all 15 projects.
+Everything that can change from one regeneration to the next is taken from the regeneration whose tree is given by its
+tag: the tree must verify against its seal (seal_tree.py --verify), which holds the hash of the map the tree was
+regenerated with (trees/<tag>/.map.pkl, with the layout of the files and the tables of names read by hand inside it)
+and of the record archives of all 15 projects. data/map-new.pkl and the layout files beside it are not read.
 usage: gen_names2.py <output directory holding names/> <tag>"""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
@@ -17,6 +19,12 @@ _PD = [l.split('\t')[0] for l in open('/home/claude/alpoge-lean-readable/tools/p
 r_ = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seal_tree.py'), TAG, '--verify'], capture_output=True, text=True)
 if r_.returncode: sys.exit(f'refused: trees/{TAG} does not verify against its seal: {r_.stderr.strip()}')
 sealed = {l.rstrip('\n').split('  ', 1)[1] for l in open(f'{W2}/trees/{TAG}/.manifest', encoding='utf-8')}
+sealed_hash = {l.rstrip('\n').split('  ', 1)[1]: l.split('  ', 1)[0] for l in open(f'{W2}/trees/{TAG}/.manifest', encoding='utf-8')}
+if '@map' not in sealed: sys.exit(f'refused: the seal of trees/{TAG} does not hold its map (seal_tree.py {TAG})')
+import hashlib, pickle as _pickle
+_raw = open(f'{W2}/trees/{TAG}/.map.pkl', 'rb').read()      # read once: the bytes that have the sealed hash are the map that is used
+if hashlib.sha256(_raw).hexdigest() != sealed_hash['@map']: sys.exit(f'refused: trees/{TAG}/.map.pkl is not the map that was sealed with the tree')
+SEALED_MAP = _pickle.loads(_raw); del _raw
 if not all(f'@occ/{p}.jsonl.gz' in sealed for p in _PD): sys.exit(f'refused: the seal of trees/{TAG} does not hold the records of all 15 projects (regen.sh {TAG} --record)')
 
 
@@ -34,7 +42,7 @@ def written(path, mode='w', **kw):
         if os.path.exists(tmp): os.unlink(tmp)
         raise
 R = json.load(open(WORK + '/data/review.json'))
-mp = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
+mp = SEALED_MAP; F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))      # the sealed map of this tree
 M = load_master(); VAR = pickle.load(open(WORK + '/data/variants.pkl', 'rb'))
 code2word, ev = load_ids(); word2code = {v: k for k, v in code2word.items()}
 N0 = Namer({k: v[0] for k, v in F['pre'].items()}, {}); N1 = Namer({k: v[0] for k, v in mp['pre'].items()}, {})
@@ -113,7 +121,7 @@ for base, d in sorted(mp['dec'].items()):
     stats[('pass of 18 Dec: ' if second else 'review: ') + ('kept' if kept else 'renamed')] += 1
     if not second and DEC17[base]['new'] != d['new']: stats['review: kept on 17 Dec, renamed on the second reading'] += 1
 # ---- 3. machine-made words built on a replaced word
-DERIVED_READ = {r['release_name']: r for r in csv.DictReader(open(W2 + '/data/derived-overrides.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE) if r.get('basis')}
+DERIVED_READ = mp['derived_read']                # data/derived-overrides.tsv as the merge read it
 for base, x in sorted(mp['derived'].items()):
     if base not in mp['pre']: stats['derived name dropped'] += 1; continue
     q = N1.rename(base)
@@ -137,7 +145,7 @@ cols = ['release_name', 'kind', 'name', 'qualified_name', 'basis', 'confidence',
 byq = collections.defaultdict(set)
 for r in rows.values(): byq[(r['qualified_name'], r['kind'] == 'namespace')].add(r['release_name'])
 shared = {q: v for (q, _), v in byq.items() if len(v) > 1}
-SAME = {r['qualified_name']: r for r in csv.DictReader(open(W2 + '/data/same-name.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)}
+SAME = mp['same']                                # data/same-name.tsv as the merge read it
 assert set(shared) == set(SAME), ('qualified names on more than one row', sorted(set(shared) ^ set(SAME)))
 for q, r in SAME.items():
     assert shared[q] == set(r['release_names'].split(' | ')), (q, shared[q])
@@ -167,7 +175,7 @@ print('names carried in descriptions:', sum(nsub.values()), 'in', len(nsub), 'di
 bad = [r for r in rows.values() if '\t' in r['description'] or '\\' in r['description']]
 print('descriptions with a backslash or tab:', len(bad))
 # ---- final-modules.tsv
-L = pickle.load(open(W2 + ('/data/layout4.pkl' if os.path.exists(W2 + '/data/layout4.pkl') else '/data/layout3.pkl'), 'rb')); T = pickle.load(open(WORK + '/data/modtable.pkl', 'rb'))['tab']
+L = mp['layout']; T = pickle.load(open(WORK + '/data/modtable.pkl', 'rb'))['tab']
 with written(OUT + '/final-modules.tsv', encoding='utf-8') as f:
     f.write('release_module\tpath\tprojects\tused_by_all_56_proofs\n')
     for o in sorted(L['path']):

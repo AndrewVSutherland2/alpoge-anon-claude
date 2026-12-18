@@ -195,7 +195,9 @@ def _stop(e): raise e                               # a directory that cannot be
 def main():
     selftest()
     TAG = sys.argv[1]
-    mp = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
+    mapfile = f'{W2}/trees/{TAG}/.map.pkl'               # the map this tree was regenerated with (regen.sh), not data/map-new.pkl
+    if os.path.islink(mapfile) or not os.path.isfile(mapfile): sys.exit(f'refused: trees/{TAG} has no map of its own (.map.pkl)')
+    mp = pickle.load(open(mapfile, 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
     NOTATION = mp.get('notation', {})                 # the local notations renamed by the review: old word -> new word
     RECORDED = frozenset((d['cur'], d['new']) for d in mp['dec'].values() if d['new'] != d['cur'])    # declarations and fields
     tot = collections.Counter(); bad = []

@@ -1,5 +1,8 @@
 #!/bin/bash
 # usage: regen.sh <tag> [--record]   regenerate all 15 projects from the tree before the final renaming with data/map-new.pkl
+# The map is copied once, before the first project, to trees/<tag>/.map.pkl: every project is regenerated with that
+# copy, and the later steps for this tag (shape.py, seal_tree.py, which seals it, and gen_names2.py) read it and not
+# data/map-new.pkl, which another remap.sh may have replaced in the meantime.
 # Stops at the first project that fails, with status 1. trees/<tag>/.complete is written only when every project has
 # been regenerated, and apply_tree.sh refuses a tree without it: an incomplete tree is never copied over the sources.
 set -euo pipefail
@@ -15,19 +18,25 @@ T="$W/trees/$TAG"
 for part in "$W/trees" "$T"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
 L="$W/logs/tool-$TAG"; SCAN="$W/data/localscan"
 OCC="$W/data/occ/$TAG"                             # where --record writes the records of this run, by its tag
+MAP="$T/.map.pkl"                                  # the map of this run
 REC=0; [ $# -eq 1 ] && REC=1
 for part in "$W/logs" "$L" "$W/data" "$SCAN" "$W/data/occ" "$OCC" "$OCC/.recorded"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
 mkdir -p "$T" "$L" "$SCAN"
 if [ "$REC" -eq 1 ]; then mkdir -p "$OCC"; fi
 [ "$(realpath "$T")" = "$(realpath "$W/trees")/$TAG" ] || { echo "refused: trees/$TAG does not resolve to a directory directly under trees/" >&2; exit 1; }
-for f in "$T/.complete" "$T/.manifest"; do [ ! -L "$f" ] || { echo "refused: $f is a symbolic link" >&2; exit 1; }; done
+for f in "$T/.complete" "$T/.manifest" "$MAP"; do [ ! -L "$f" ] || { echo "refused: $f is a symbolic link" >&2; exit 1; }; done
+{ [ -f "$W/data/map-new.pkl" ] && [ ! -L "$W/data/map-new.pkl" ]; } || { echo "refused: data/map-new.pkl is missing or is not a regular file (remap.sh)" >&2; exit 1; }
 # the projects: the table's first column must be exactly these 15 names, in this order; only this fixed list is used below
 PROJECTS="project-01 project-02 project-03 project-04 project-05 project-06 project-07 project-08 project-09 project-10 project-11 project-12 project-13 project-zeros project-zilber-pink"
 [ "$(cut -f1 /home/claude/alpoge-lean-readable/tools/projects.tsv | tr '\n' ' ' | sed 's/ $//')" = "$PROJECTS" ] || { echo "refused: tools/projects.tsv does not list the 15 projects" >&2; exit 1; }
 for p in $PROJECTS; do
   [ ! -L "$T/$p" ] || { echo "refused: trees/$TAG/$p is a symbolic link" >&2; exit 1; }
 done
-rm -f "$T/.complete" "$T/.manifest"
+rm -f "$T/.complete" "$T/.manifest" "$MAP"
+tmp=$(mktemp "$T/.map.pkl.XXXXXXXX")              # the map of this run: a copy of its own, then moved into place
+cat "$W/data/map-new.pkl" > "$tmp"
+chmod 644 "$tmp"
+mv -fT "$tmp" "$MAP"
 # records of an earlier run under this tag do not stay: without --record there are then none, and a run that fails
 # leaves no mark that its records are whole
 rm -f "$OCC/.recorded"
@@ -37,7 +46,7 @@ for p in $PROJECTS; do
   rm -rf "$W/trees/$TAG/$p"; log="$L/$p.log"
   # the log is written to a file of its own and moved into place: a link standing at its name is replaced, never followed
   tmplog=$(mktemp "$L/.$p.log.XXXXXXXX")
-  if ! python3 "$W/tool/run_project.py" "$p" "$W/data/map-new.pkl" "$W/trees/$TAG/$p" --verbose "$@" --dumplog "$SCAN/$TAG-$p.pkl" > "$tmplog" 2>&1; then
+  if ! python3 "$W/tool/run_project.py" "$p" "$MAP" "$W/trees/$TAG/$p" --verbose "$@" --dumplog "$SCAN/$TAG-$p.pkl" > "$tmplog" 2>&1; then
     mv -fT "$tmplog" "$log"                 # -T: the name itself is replaced, also if it is a link to a directory
     echo "FAILED: $p (see $log); nothing is marked complete" >&2; tail -3 "$log" >&2; exit 1
   fi

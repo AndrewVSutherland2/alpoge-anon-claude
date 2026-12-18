@@ -1,17 +1,32 @@
 """File names after the file-name review (18 Dec 2026): a delta over layout3 (the tree verified on 17 Dec). Only the files
 of data/file-names.tsv with decision `rename` move, each inside its directory; every other file keeps its path.
-Writes data/layout4.pkl {'path': {release module: dotted path}, 'changed': [...]} and the per-project module maps into
-data/map-new.pkl (the map as it was is kept once as data/map-new.pkl.t10).   usage: layout4.py"""
+Run by remap.sh as its last step: writes layout4.pkl {'path': {release module: dotted path}, 'changed': [...]} and puts
+the per-project module maps and the layout itself (`layout`) into the map, both in the directory remap.sh gives. With
+this step the map is whole: it is the one file the regeneration and the name tables are made from. (The map of
+17 December is kept as data/map-new.pkl.t10.)"""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
-import shutil
-W2 = '/home/claude/grh/levent/rename2'
+from stage import stage, need, table, put
+W2 = '/home/claude/grh/levent/rename2'; STAGE = stage()
 T = pickle.load(open(WORK + '/data/modtable.pkl', 'rb')); tab = T['tab']
-L3 = pickle.load(open(W2 + '/data/layout3.pkl', 'rb')); path = L3['path']
+L3 = pickle.load(open(need(STAGE + '/layout3.pkl'), 'rb')); path = L3['path']
 F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
-assert os.path.exists(W2 + '/data/map-new.pkl.t10')
-mp_ = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); old3 = dict(mp_['modmap'])     # the merged map, with layout3's module maps
-rows = [r for r in csv.DictReader(open(W2 + '/data/file-names.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE) if r['decision'] == 'rename']
+need(W2 + '/data/map-new.pkl.t10')
+mp_ = pickle.load(open(need(STAGE + '/map-new.pkl'), 'rb')); old3 = dict(mp_['modmap'])     # the merged map, with layout3's module maps
+FILE_COLUMNS = ['id', 'release_module', 'present_path', 'present_name', 'decision', 'new_name', 'confidence', 'contents', 'reason', 'first_name', 'check', 'check_note', 'reader', 'checker']
+allrows = table(W2 + '/data/file-names.tsv', FILE_COLUMNS)
+# the table is the 244 file names that were read, each once, each with a reader, a second check that came to a verdict,
+# and a name that is kept exactly or replaced by a file name: a row lost or cut short would leave a file as it was
+def bad_row(r):
+    if not r['reader'] or not r['checker'] or r['check'] not in ('ok', 'name', 'description'): return 'not read and checked'
+    if r['confidence'] not in ('high', 'medium', 'low') or not r['contents'] or not r['reason']: return 'no confidence, contents or reason'
+    if not re.fullmatch(r'[A-Z][A-Za-z0-9]{2,39}', r['new_name']): return 'not a file name'
+    if r['decision'] not in ('rename', 'keep') or (r['decision'] == 'keep') != (r['new_name'] == r['present_name']): return 'decision and name disagree'
+    return None
+badrows = [(r['id'], bad_row(r)) for r in allrows if bad_row(r)]
+if badrows or len(allrows) != 244 or len({r['id'] for r in allrows}) != 244 or len({r['release_module'] for r in allrows}) != 244:
+    sys.exit(f'refused: data/file-names.tsv is not the table of the 244 file names read ({len(allrows)} rows; {badrows[:5]})')
+rows = [r for r in allrows if r['decision'] == 'rename']
 want = {r['release_module']: r['new_name'] for r in rows}
 assert all(o in path for o in want)
 bydir = collections.defaultdict(set)
@@ -36,6 +51,6 @@ for pr in PD:
     modmap[pr] = mm
     assert set(mm) == set(old3[pr]), pr
     diff += sum(1 for b in mm if mm[b] != t10[pr][b])
-mp_['modmap'] = modmap
-pickle.dump(mp_, open(W2 + '/data/map-new.pkl', 'wb')); pickle.dump(dict(path=newpath, changed=changed), open(W2 + '/data/layout4.pkl', 'wb'))
+mp_['modmap'] = modmap; mp_['layout'] = dict(path=newpath, changed=changed)
+put(mp_, STAGE + '/map-new.pkl'); put(dict(path=newpath, changed=changed), STAGE + '/layout4.pkl')
 print('project module entries that change against the tree of 17 Dec:', diff)

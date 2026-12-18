@@ -1,17 +1,21 @@
 """Merge the readers' decisions (rename2/out/h-*.tsv) into the name map of the final renaming.
 Keys of the readers are names in the published tree; the map is keyed by names in the tree before the final renaming,
-reached through the release name.  Writes rename2/data/map-new.pkl (pre, word, local, modmap, kept2, reason2) and
-rename2/data/decisions.tsv; prints issues.   usage: merge2.py [--quiet]"""
+reached through the release name. Run by remap.sh, in the directory it gives (REMAP_STAGE, see stage.py): with
+--no-derived it writes map-pass1.pkl there, for derive.py; without, map-new.pkl (pre, word, local, modmap, kept2,
+reason2, ...), decisions.tsv and issues.pkl. It writes nothing if it finds an issue that is not listed in
+data/accepted-issues.tsv, and every input is required.   usage (inside remap.sh): merge2.py [--no-derived] [--quiet]"""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
 from layers import renamer
+from stage import stage, need, table, put
+STAGE = stage()
 W2 = '/home/claude/grh/levent/rename2'; P3 = '/home/claude/grh/levent/pr3review/mine'
 M = load_master(); rel = pickle.load(open(W2 + '/data/relmap.pkl', 'rb'))
 ent = pickle.load(open(P3 + '/entities.pkl', 'rb'))
 code2word, ev = load_ids()
 F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb')); pre = dict(F['pre'])
-SCOPED12 = set(pickle.load(open(W2 + '/data/scoped12-general.pkl', 'rb'))) if os.path.exists(W2 + '/data/scoped12-general.pkl') else set()   # the words of project 12 (names/scoped.tsv)
-R12 = pickle.load(open(W2 + '/data/relmap12.pkl', 'rb')) if os.path.exists(W2 + '/data/relmap12.pkl') else dict(rel12={}, relo={})
+SCOPED12 = set(pickle.load(open(need(W2 + '/data/scoped12-general.pkl'), 'rb')))   # the words of project 12 (names/scoped.tsv)
+R12 = pickle.load(open(need(W2 + '/data/relmap12.pkl'), 'rb'))
 final2rel = collections.defaultdict(set)
 for x, e in ent.items():
     for fq in e['fq']: final2rel[fq].add(x)
@@ -19,6 +23,17 @@ KEYWORDS = set('end at from fun open in with do then else if let have show by ma
 PAD = re.compile(r'(Impl|InProof)$|_\d+$')
 twin12 = set()     # project-12 copies of a namespace that has another name in another project
 issues = []; stats = collections.Counter(); dec = {}       # base key -> dict
+def answers(f, pid, columns):
+    """The rows of an answer file, as dicts. A file whose header is not exactly these columns is not applied at all, and
+    a row without exactly as many fields is left out; each is an issue, which stops the merge (see the end)."""
+    with open(f, encoding='utf-8', newline='') as g: raw = list(csv.reader(g, delimiter='\t', quoting=csv.QUOTE_NONE))
+    if not raw or raw[0] != columns: issues.append((pid, 'answers without the right columns', pid, ' '.join(raw[0]) if raw else '')); return []
+    rows = []
+    for i, r in enumerate(raw[1:], 2):
+        if len(r) != len(columns): issues.append((pid, 'malformed answer', r[0] if r and r[0] else f'line {i}', f'line {i}: {len(r)} fields, not {len(columns)}')); continue
+        rows.append(dict(zip(columns, r)))
+    return rows
+VERDICTS = ('ok', 'name', 'description', 'unsure')          # what the second check may answer
 # the packets that were given out are the ones that must have come back: a packet without its answers, or answers without
 # a packet, is an issue, and no issue passes unless it is listed in data/accepted-issues.tsv (see the end)
 exp_h = {os.path.basename(f)[:-len('.keymap.tsv')] for f in glob.glob(W2 + '/packets/h-*.keymap.tsv')}
@@ -28,7 +43,7 @@ for pid in sorted(got_h - exp_h): issues.append((pid, 'answers without a packet'
 for f in sorted(W2 + f'/out/{pid}.tsv' for pid in exp_h & got_h):
     pid = os.path.basename(f)[:-4]
     km = dict(l.rstrip('\n').split('\t') if '\t' in l.rstrip('\n') else (l.rstrip('\n'), '') for l in open(f'{W2}/packets/{pid}.keymap.tsv', encoding='utf-8'))
-    rows = list(csv.DictReader(open(f, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE))
+    rows = answers(f, pid, ['key', 'new_name', 'confidence', 'reason'])
     got = collections.Counter(r['key'] for r in rows)
     miss = [k for k in km if k not in got]; extra = [k for k in got if k not in km]; dup = [k for k, c in got.items() if c > 1]
     if miss: issues.append((pid, 'missing keys', len(miss), miss[:3]))
@@ -39,6 +54,7 @@ for f in sorted(W2 + f'/out/{pid}.tsv' for pid in exp_h & got_h):
         if k not in km: continue
         kind, _, name = k.partition(':'); new = (r.get('new_name') or '').strip(); conf = (r.get('confidence') or '').strip(); why = re.sub(r'\s+', ' ', r.get('reason') or '').strip()
         cur = name.rpartition('.')[2]
+        if conf not in ('high', 'medium', 'low') or not why: issues.append((pid, 'malformed answer', k, f'confidence {conf!r}, reason of {len(why)} characters')); continue
         if not re.match(r"^[A-Za-z_][A-Za-z0-9_']*$", new): issues.append((pid, 'not an identifier', k, new)); continue
         if new in KEYWORDS: issues.append((pid, 'keyword', k, new)); continue
         if kind == 'field':
@@ -82,7 +98,7 @@ if '--no-check' not in sys.argv:
     for f in sorted(W2 + f'/out/{pid}.tsv' for pid in exp_c & got_c):
         pid = os.path.basename(f)[:-4]
         keys = [l.strip() for l in open(f'{W2}/packets/{pid}.keys', encoding='utf-8') if l.strip()]
-        rows = list(csv.DictReader(open(f, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE))
+        rows = answers(f, pid, ['key', 'verdict', 'name', 'description', 'note'])
         got = collections.Counter(r['key'] for r in rows)
         miss = [k for k in keys if k not in got]; extra = [k for k in got if k not in set(keys)]; dup = [k for k, c in got.items() if c > 1]
         if miss: issues.append((pid, 'missing keys', len(miss), miss[:3]))
@@ -92,6 +108,8 @@ if '--no-check' not in sys.argv:
             b = bykey0.get(r['key'])
             if b is None: issues.append((pid, 'unknown key', r['key'], '')); continue
             d = dec[b]; v = (r.get('verdict') or '').strip(); nm = (r.get('name') or '').strip(); ds = re.sub(r'\s+', ' ', r.get('description') or '').strip()
+            # an answer is a verdict the check may give, with the name and the description it stands for: anything less is not a check
+            if v not in VERDICTS or not nm or not ds: issues.append((pid, 'malformed answer', r['key'], f'verdict {v!r}, name {nm!r}, description of {len(ds)} characters')); continue
             cstats[v] += 1; d['check'] = v; d['check_pid'] = pid; d['check_note'] = (r.get('note') or '').strip()
             if ds and ds != d['why']: d['why1'] = d['why']; d['why'] = ds; cstats['description changed'] += 1
             if v == 'name' and nm and nm != d['new']:
@@ -102,18 +120,18 @@ if '--no-check' not in sys.argv:
     if cstats: print('second check:', dict(cstats))
 # ---- decisions of the orchestrator (data/reconcile2.tsv: key, new_name, note), applied after the readers
 rp = W2 + '/data/reconcile2.tsv'
-if os.path.exists(rp):
+if need(rp):
     bykey = {d['key']: b for b, d in dec.items()}
-    for r in csv.DictReader(open(rp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE):
+    for r in table(rp, ['key', 'new_name', 'note']):
         b = bykey.get(r['key'])
         if b is None: issues.append(('reconcile', 'unknown key', r['key'], '')); continue
         dec[b]['was'] = dec[b]['new']; dec[b]['new'] = r['new_name']; dec[b]['pid'] = 'reconciled'; stats['reconciled'] += 1
         if r.get('note'): dec[b]['note'] = r['note']
 # ---- descriptions corrected by the orchestrator (data/desc-fixes.tsv: key, description, note); names are untouched
 dp = W2 + '/data/desc-fixes.tsv'
-if os.path.exists(dp):
+if need(dp):
     bykey = {d['key']: b for b, d in dec.items()}
-    for r in csv.DictReader(open(dp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE):
+    for r in table(dp, ['key', 'description', 'note']):
         b = bykey.get(r['key'])
         if b is None: issues.append(('desc-fixes', 'unknown key', r['key'], '')); continue
         dec[b]['why0'] = dec[b]['why']; dec[b]['why'] = r['description']; stats['descriptions corrected by hand'] += 1
@@ -132,12 +150,12 @@ for b, d in dec.items():
     else: new_pre[b] = (d['new'], d['pid'])
 # ---- machine-made words built on a replaced word (data/derived-names.tsv, from derive.py): they follow it
 DERIVED_READ = {}
-if os.path.exists(W2 + '/data/derived-overrides.tsv'):
-    DERIVED_READ = {r['release_name']: r for r in csv.DictReader(open(W2 + '/data/derived-overrides.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE) if r.get('basis')}
+if need(W2 + '/data/derived-overrides.tsv'):
+    DERIVED_READ = {r['release_name']: r for r in table(W2 + '/data/derived-overrides.tsv', ['release_name', 'new_name', 'follows', 'basis', 'description', 'note']) if r.get('basis')}
 derived = {}
-dp = W2 + '/data/derived-names.tsv'
-if os.path.exists(dp) and '--no-derived' not in sys.argv:
-    for r in csv.DictReader(open(dp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE):
+dp = STAGE + '/derived-names.tsv'                       # written by derive.py from the map of the first pass
+if '--no-derived' not in sys.argv:
+    for r in table(dp, ['release_name', 'base_name', 'current_word', 'new_name', 'stem', 'follows', 'final_name']):
         b = r['base_name']
         if b in new_pre or b in dec: continue
         derived[b] = r
@@ -149,8 +167,8 @@ if os.path.exists(dp) and '--no-derived' not in sys.argv:
 # ---- project-12 words on shared declarations (data/scoped-follow.tsv): in project 12 they take the name the other projects have
 follow12 = {}
 fp = W2 + '/data/scoped-follow.tsv'
-if os.path.exists(fp):
-    for r in csv.DictReader(open(fp, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE):
+if need(fp):
+    for r in table(fp, ['release_name', 'base_name_in_project_12', 'base_name_elsewhere', 'word_in_project_12']):
         b12, bo = r['base_name_in_project_12'], r['base_name_elsewhere']
         tgt = new_pre[bo][0] if bo in new_pre else bo.rpartition('.')[2]
         if tgt == r['word_in_project_12']: continue
@@ -168,8 +186,7 @@ def under12(n):
 old = renamer({}, pre)
 names_all = set(M)
 for pr in PD:
-    p = f'{WORK}/data/index-{pr}.pkl'
-    if os.path.exists(p): names_all |= pickle.load(open(p, 'rb'))[0]
+    names_all |= pickle.load(open(need(f'{WORK}/data/index-{pr}.pkl'), 'rb'))[0]      # the constants of every project
 # a derived name that collides is dropped (the declaration keeps its machine word)
 for _ in range(5):
     col_ = collisions(new_pre); drop = set()
@@ -192,8 +209,8 @@ newcol = {k: v for k, v in col.items() if len({old(x) for x in v}) > 1}
 # one name for two declarations of the release, by decision (data/same-name.tsv: qualified_name, release_names, case, note).
 # `different projects`: checked here against the constants of each project; `private copies`: checked on the tree by gen_names2.py.
 SAME = {}
-if os.path.exists(W2 + '/data/same-name.tsv'):
-    SAME = {r['qualified_name']: r for r in csv.DictReader(open(W2 + '/data/same-name.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)}
+if need(W2 + '/data/same-name.tsv'):
+    SAME = {r['qualified_name']: r for r in table(W2 + '/data/same-name.tsv', ['qualified_name', 'release_names', 'case', 'note'])}
     lacking = [pr for pr in PD if not os.path.exists(f'{WORK}/data/index-{pr}.pkl')]
     if lacking: sys.exit(f'merge2: no index of constants for {lacking}: the names shared by decision cannot be checked against every project')
     per_project = {pr: pickle.load(open(f'{WORK}/data/index-{pr}.pkl', 'rb'))[0] for pr in PD}
@@ -241,7 +258,7 @@ for c, bs in bycode.items():
             if len(gg) > 1 and len({dec[b]['new'] for b in gg}) > 1:
                 incons += 1; issues.append(('merge', 'same statement, different names', ' | '.join(f"{dec[b]['final']} -> {dec[b]['new']}" for b in gg[:4]), ''))
 stats['same-statement inconsistencies'] = incons
-with open(W2 + '/data/decisions.tsv', 'w', encoding='utf-8') as f:
+with open(STAGE + '/decisions.tsv', 'w', encoding='utf-8') as f:
     f.write('packet\tkind\tfinal_name\trelease_name\tcurrent_word\tnew_name\tdecision\tconfidence\treason\n')
     for b, d in sorted(dec.items(), key=lambda x: (x[1]['cur'].lower(), x[1]['final'])):
         f.write('\t'.join([d['pid'], d['kind'], d['final'], d['release'], d['cur'], d['new'], 'kept' if d['new'] == d['cur'] else 'renamed', d['conf'], d['why']]) + '\n')
@@ -258,10 +275,10 @@ for w in sorted(LU['loc'], key=lambda w: (w.lower(), w)):
 # next numbers, so that the local words of 17 Dec keep theirs. The scan covers the words of renamed fields too: a
 # word that is both a renamed field and a local name must be handled as a local name where a proof binds it.
 l3 = W2 + '/data/localuses3.pkl'; local3 = {}
-if os.path.exists(l3):
+if need(l3):
     fixed = {}                                         # assignments already made (data/local3-assign.tsv) stay
-    if os.path.exists(W2 + '/data/local3-assign.tsv'):
-        fixed = {r['word']: r['local_name'] for r in csv.DictReader(open(W2 + '/data/local3-assign.tsv'), delimiter='\t')}
+    if need(W2 + '/data/local3-assign.tsv'):
+        fixed = {r['word']: r['local_name'] for r in table(W2 + '/data/local3-assign.tsv', ['word', 'local_name'])}
         for w, v in fixed.items(): local[w] = local3[w] = v
         nxt = max([nxt] + [int(v.rsplit('_', 1)[1]) + 1 for v in fixed.values()])
     for w in sorted(pickle.load(open(l3, 'rb'))['loc'], key=lambda w: (w.lower(), w)):
@@ -271,14 +288,14 @@ if os.path.exists(l3):
 # that mention a published result or one of the 480 words: neutral words too, by the fixed table data/local4-assign.tsv
 # (written by tool/localwords4.py from the dictionary and the finished tree)
 l4 = W2 + '/data/local4-assign.tsv'; local4 = {}
-if os.path.exists(l4):
-    for r in csv.DictReader(open(l4, encoding='utf-8', newline=''), delimiter='\t'):
+if need(l4):
+    for r in table(l4, ['word', 'local_name']):
         assert r['word'] not in local and r['word'] in ev, r['word']
         assert r['local_name'] not in set(local.values()) and r['local_name'] not in ev, r['local_name']
         local[r['word']] = local4[r['word']] = r['local_name']
 # project-12 words used as local names in project 12: they read as the same local does in the other projects
 gp = W2 + '/data/scoped12-general.pkl'; local12 = {}
-if os.path.exists(gp):
+if need(gp):
     for w, g in pickle.load(open(gp, 'rb')).items():
         if w[0].isupper(): continue                      # the two namespaces
         local12[w] = local.get(g, g)
@@ -299,17 +316,17 @@ print('local words:', len(local) - len(local12) - len(local3) - len(local4), '| 
 NOTATION = {'artinLSeries_9': 'natPolyX'}
 # ---- nothing is written unless every issue is one that was looked at and listed (data/accepted-issues.tsv: packet, kind,
 # key, note): a missing packet, missing or unknown keys, a collision or any other issue stops the merge here
-ACC = W2 + '/data/accepted-issues.tsv'; accepted = set()
-if os.path.exists(ACC):
-    accepted = {(r['packet'], r['kind'], r['key']) for r in csv.DictReader(open(ACC, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)}
+ACC = W2 + '/data/accepted-issues.tsv'
+accepted = {(r['packet'], r['kind'], r['key']) for r in table(ACC, ['packet', 'kind', 'key', 'note'])}
 found_issues = {(str(i[0]), str(i[1]), str(i[2])) for i in issues}
 unlisted = sorted(found_issues - accepted)
-if unlisted and '--no-derived' not in sys.argv:      # the first of the two runs (before the derived names) only prepares the second
+if unlisted:                                          # in the first pass as in the second
     for i in unlisted[:20]: print('ISSUE not listed as accepted:', ' | '.join(i))
     sys.exit(f'merge2: {len(unlisted)} issues are not in data/accepted-issues.tsv: the map is not written')
 for i in sorted(accepted - found_issues): print('note: listed as accepted but not found:', ' | '.join(i))
-pickle.dump(dict(pre=new_pre, word={}, local=local, local_only=sorted(local4), labels=labels, notation=NOTATION, derived=derived, follow12=follow12, modmap=F.get('modmap', {}), kept=F.get('kept', {}), reason=F.get('reason', {}), kept2=kept2, reason2=reason2, dec=dec),
-            open(W2 + '/data/map-new.pkl', 'wb'))
+# the tables that the name tables are written from go into the map, so that gen_names2.py reads them as they were here
+put(dict(derived_read=DERIVED_READ, same=SAME, pre=new_pre, word={}, local=local, local_only=sorted(local4), labels=labels, notation=NOTATION, derived=derived, follow12=follow12, modmap=F.get('modmap', {}), kept=F.get('kept', {}), reason=F.get('reason', {}), kept2=kept2, reason2=reason2, dec=dec),
+    STAGE + ('/map-pass1.pkl' if '--no-derived' in sys.argv else '/map-new.pkl'))
 print('packets merged:', len(glob.glob(W2 + '/out/h-*.tsv')), '| decisions:', len(dec), dict(stats))
 print('confidence of renames:', dict(collections.Counter(d['conf'] for d in dec.values() if d['new'] != d['cur'])))
 kinds = collections.Counter(i[1] for i in issues); print('issues:', dict(kinds))
@@ -318,4 +335,4 @@ if '--quiet' not in sys.argv:
     for i in issues:
         seen[i[1]] += 1
         if seen[i[1]] <= 12: print('  ', i[0], '|', i[1], '|', ' | '.join(str(x)[:150] for x in i[2:]))
-pickle.dump(issues, open(W2 + '/data/issues.pkl', 'wb'))
+put(issues, STAGE + '/issues.pkl')

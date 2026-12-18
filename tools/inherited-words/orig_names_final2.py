@@ -8,10 +8,10 @@ final build; those are matched by position instead: same module, kind and source
 The result is checked against the extraction of the final build (the v5 run): every project constant there must get
 a release name, and every name-based match that has source lines must sit on the same lines in both builds.
 
-usage: orig_names_final2.py <project> > out.tsv      (lines: kind <TAB> final name <TAB> release name; report on stderr)
+usage: orig_names_final2.py <project> <tag> > out.tsv      (lines: kind <TAB> final name <TAB> release name; report on stderr)
 
 v6 copy of rename/tool/orig_names_final.py (17 Dec, inherited-words pass). Differences: the names/ tables of the
-worktree rename2/wt, the name map rename2/data/map-new.pkl and the namer of rename2/tool (run_project.build_namer,
+worktree rename2/wt, the name map of the regeneration whose tag is given (rename2/trees/<tag>/.map.pkl) and the namer of rename2/tool (run_project.build_namer,
 which still imports the December common.py), edited files from edited_final2.py, and the final build is the v6 run
 (levent/v6/results) instead of v5. The matching and the report are unchanged."""
 import sys, glob, json, subprocess, collections
@@ -20,11 +20,12 @@ sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')      # rename2's run_
 from common import *
 from run_project import build_namer
 from readable import Edition
-P = sys.argv[1]; L = '/home/claude/grh/levent'; NAMES = '/home/claude/grh/levent/rename2/wt/names'
+if len(sys.argv) != 3: sys.exit('usage: orig_names_final2.py <project> <tag>')
+P = sys.argv[1]; TAG = sys.argv[2]; L = '/home/claude/grh/levent'; NAMES = '/home/claude/grh/levent/rename2/wt/names'
 W2 = '/home/claude/grh/levent/rename2'
 ed = Edition(NAMES, P)
 lay = dict(l.rstrip('\n').split('\t') for l in list(open(f'{NAMES}/directory-layout.tsv'))[1:])
-mp = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); pre = {k: v[0] for k, v in mp['pre'].items()}
+mp = pickle.load(open(f'{W2}/trees/{TAG}/.map.pkl', 'rb')); pre = {k: v[0] for k, v in mp['pre'].items()}
 N = build_namer(P, pre, {})[0]; mm = mp['modmap'].get(P, {})
 PRIV = re.compile(r'^_private\.((?:[A-Za-z0-9_]+\.)*?[A-Za-z0-9_]+)\.(\d+)\.(.*)$')
 def oldmod(m): e = ed.module(m); return lay.get(e, e)
@@ -43,7 +44,7 @@ def read(pat):
             elif 'i' in o and 'm' in o: consts.append(o)
         for c in consts: out[names[c['i']]] = (c['m'], c['k'], tuple(c['r'][i] for i in (0, 2)) if 'r' in c else None)
     return out
-edited = set(subprocess.run(['python3', W2 + '/tool/edited_final2.py', P], capture_output=True, text=True, check=True).stdout.split())
+edited = set(subprocess.run(['python3', W2 + '/tool/edited_final2.py', P, TAG], capture_output=True, text=True, check=True).stdout.split())
 rel = read(f'{L}/v2/results/{P}/explore/extract*.jsonl.zst'); fin = read(f'{L}/v6/results/{P}/explore/extract*.jsonl.zst')
 out = {}; mods = {}
 for n, (m, k, r) in rel.items():

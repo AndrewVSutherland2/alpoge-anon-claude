@@ -1,14 +1,16 @@
 """Machine-made words built on a replaced word follow it where the referent is clear: a declaration whose word contains
 an affected word (`relativeInequalityAt_8`, `iffRelativeInequalityAt`) and which depends on carriers of that word that
-all got ONE new name (now or in December) gets the new name substituted. Writes data/derived-names.tsv.
+all got ONE new name (now or in December) gets the new name substituted. Run by remap.sh between the two passes of
+merge2.py: it reads the map of the first pass and writes derived-names.tsv, both in the directory remap.sh gives.
 Names set by hand where the rule finds the wrong referent, and the three names that still mentioned a reviewed word
 after following and were therefore read by two readers, are in data/derived-overrides.tsv (release_name, new_name,
 follows, basis, description, note) and replace the rule's result for those rows; a row that the rule does not produce
 is an error. Where `basis` is given the row was read: merge2.py and gen_names2.py take its basis and description."""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
-W2 = '/home/claude/grh/levent/rename2'
-D = pickle.load(open(W2 + '/data/derived.pkl', 'rb')); mp_ = pickle.load(open(W2 + '/data/map-new.pkl', 'rb'))
+from stage import stage, need, table
+W2 = '/home/claude/grh/levent/rename2'; STAGE = stage()
+D = pickle.load(open(need(W2 + '/data/derived.pkl'), 'rb')); mp_ = pickle.load(open(need(STAGE + '/map-pass1.pkl'), 'rb'))
 dec = mp_['dec']; rel = pickle.load(open(W2 + '/data/relmap.pkl', 'rb')); code2word, ev = load_ids()
 F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb')); pre_old = F['pre']
 inv = pickle.load(open(W2 + '/data/inventory.pkl', 'rb')); code_of = {v['word']: c for c, v in inv['words'].items()}
@@ -50,12 +52,12 @@ for o, d in sorted(D.items()):
     if neww == w: stats['unchanged'] += 1; continue
     out.append((o, b, w, neww, d['stem'], N, d['final'])); stats['follows'] += 1
 ov = W2 + '/data/derived-overrides.tsv'
-if os.path.exists(ov):
-    O = {r['release_name']: r for r in csv.DictReader(open(ov, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)}
+if need(ov):
+    O = {r['release_name']: r for r in table(ov, ['release_name', 'new_name', 'follows', 'basis', 'description', 'note'])}
     missing = set(O) - {r[0] for r in out}; assert not missing, ('derived-overrides.tsv names rows the rule does not produce', sorted(missing))
     out = [(o, b, w, O[o]['new_name'], stem, O[o]['follows'], fin) if o in O else (o, b, w, neww, stem, N, fin) for o, b, w, neww, stem, N, fin in out]
     stats['set by hand (derived-overrides.tsv)'] = len(O)
-with open(W2 + '/data/derived-names.tsv', 'w', encoding='utf-8') as f:
+with open(STAGE + '/derived-names.tsv', 'w', encoding='utf-8') as f:
     f.write('release_name\tbase_name\tcurrent_word\tnew_name\tstem\tfollows\tfinal_name\n')
     for r in out: f.write('\t'.join(r) + '\n')
 print(dict(stats)); print('by stem:', collections.Counter(r[4] for r in out).most_common(15))

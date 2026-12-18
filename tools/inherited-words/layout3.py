@@ -3,15 +3,16 @@
     name, or
 (b) its name is an affected word and the declaration of the module that carried the word was renamed (or none of the
     module's declarations carries the word any more).
-Everything else keeps its published path. Writes rename2/data/layout3.pkl {'path': {release module: dotted path}} and
-the per-project module maps into rename2/data/map-new.pkl.   usage: layout3.py"""
+Everything else keeps its published path. Run by remap.sh after the merge: writes layout3.pkl {'path': {release module:
+dotted path}} and the per-project module maps into the map, both in the directory remap.sh gives."""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
 from rename import Namer
-W2 = '/home/claude/grh/levent/rename2'
+from stage import stage, need, put
+W2 = '/home/claude/grh/levent/rename2'; STAGE = stage()
 T = pickle.load(open(WORK + '/data/modtable.pkl', 'rb')); tab = T['tab']
 L = pickle.load(open(WORK + '/data/layout2.pkl', 'rb')); path = dict(L['path'])
-mp_ = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
+mp_ = pickle.load(open(need(STAGE + '/map-new.pkl'), 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
 pre_new = {k: (v[0] if isinstance(v, tuple) else v) for k, v in mp_['pre'].items()}
 pre_old = {k: (v[0] if isinstance(v, tuple) else v) for k, v in F['pre'].items()}
 Nn = Namer(pre_new, {}); No = Namer(pre_old, {})
@@ -73,7 +74,7 @@ for pr in PD:
         if b not in mm: mm[b] = f_
     modmap[pr] = mm
 mp_['modmap'] = modmap
-pickle.dump(mp_, open(W2 + '/data/map-new.pkl', 'wb')); pickle.dump(dict(path=newpath, changed=sorted(changed)), open(W2 + '/data/layout3.pkl', 'wb'))
+put(mp_, STAGE + '/map-new.pkl'); put(dict(path=newpath, changed=sorted(changed)), STAGE + '/layout3.pkl')
 # sanity: unchanged modules map as published
 bad = sum(1 for pr in PD for b, f_ in F['modmap'].get(pr, {}).items() if modmap[pr].get(b) != f_ and tab_o not in changed for tab_o in [None]) if False else 0
 diff = sum(1 for pr in PD for b, f_ in F['modmap'].get(pr, {}).items() if modmap[pr].get(b) != f_)
