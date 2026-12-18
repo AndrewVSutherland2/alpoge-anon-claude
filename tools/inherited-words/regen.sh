@@ -16,6 +16,12 @@ W=/home/claude/grh/levent/rename2; TAG=$1; shift
 case "$TAG" in ''|-*|*[!A-Za-z0-9_-]*) echo "refused: the tag must be letters, digits, - or _, and not begin with -" >&2; exit 1;; esac
 T="$W/trees/$TAG"
 for part in "$W/trees" "$T"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
+# the lock of the tag, exclusive and held until this script ends: no step verifies, copies or reads this tree while it is
+# being regenerated (apply_tree.sh, seal_tree.py and the others take the same lock, shared or exclusive)
+LOCK="$W/trees/.lock.$TAG"
+{ [ -d "$W/trees" ] && [ ! -L "$LOCK" ]; } || { echo "refused: $W/trees is missing or $LOCK is a symbolic link" >&2; exit 1; }
+exec 9>>"$LOCK"
+flock -n -x 9 || { echo "refused: trees/$TAG is in use by another step (one that is reading or writing it); nothing was done" >&2; exit 1; }
 L="$W/logs/tool-$TAG"; SCAN="$W/data/localscan"
 OCC="$W/data/occ/$TAG"                             # where --record writes the records of this run, by its tag
 MAP="$T/.map.pkl"                                  # the map of this run

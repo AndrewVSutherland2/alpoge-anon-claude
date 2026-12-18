@@ -12,7 +12,7 @@ from stage import table
 if len(sys.argv) != 2: sys.exit('usage: ' + os.path.basename(__file__) + ' <tag>')
 # before anything is opened: the tag is a plain name, and its tree and its records are real directories of this tag,
 # marked whole by regen.sh --record
-TAG = checked_tag(sys.argv[1], records=True)
+TAG = checked_tag(sys.argv[1], records=True, exclusive=True)      # this step writes the tree and the records: no other step reads them meanwhile
 
 def write_lean(path, text):
     """Replace a Lean file of the regenerated tree. The tag is a plain name, nothing from trees/ down to the file may be

@@ -208,16 +208,17 @@ for key, fs in jb.items():
     if len(fs) == 1 and len(ns) == 1: out[fs[0]] = ns[0]; bylast += 1; fin_left.pop(fs[0]); rel_left.pop(ns[0]); check(ns[0], fs[0])
 badmod = sum(1 for fm, m in mods.items() if allmods.get(fm, fm) != m)
 # ---- the check: what must hold before any mapping is printed
-DECL = re.compile(r"^[ \t]*(?:@\[[^\]\n]*\][ \t\n]*)*(?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t]+)*"
-                  r"(?:theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)[ \t]+([^\s:({\[⦃]+)", re.M)
+DECL = re.compile(r"^[ \t]*(?:@\[[^\]\n]*\][ \t\n]*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t]+)*)"
+                  r"(theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)[ \t]+([^\s:({\[⦃]+)", re.M)
 def declared_at(mod, lines, name):
-    """Does the repository's file of that module declare this name on exactly those lines (the first line is 1)? The
-    first declaration that begins on them must have this full name: the namespaces open at that line, read from the
-    `namespace`, `section` and `end` lines above it, followed by the name as it is written there."""
+    """Does the repository's file of that module declare this name, as a theorem that is not private, on exactly those
+    lines (the first line is 1)? The first declaration that begins on them must be a `theorem` or `lemma` without
+    `private` and have this full name: the namespaces open at that line, read from the `namespace`, `section` and
+    `end` lines above it, followed by the name as it is written there."""
     text = source(mod, lines)
     if text is None: return False
     m_ = DECL.search(text)
-    if m_ is None: return False
+    if m_ is None or m_.group(2) not in ('theorem', 'lemma') or 'private' in m_.group(1).split(): return False
     stack = []                                           # (keyword, name) of what is open above the declaration
     for l in _src[mod][:lines[0] - 1 + text[:m_.start()].count('\n')]:
         o_ = re.match(r'^(namespace|section)(?:[ \t]+(\S+))?[ \t]*(?:--.*)?$', l); e_ = re.match(r'^end(?:[ \t]+(\S+))?[ \t]*(?:--.*)?$', l)
@@ -225,7 +226,7 @@ def declared_at(mod, lines, name):
         elif e_:
             if not stack or stack[-1][1] != (e_.group(1) or ''): return False      # not the plain nesting this reading understands
             stack.pop()
-    written = m_.group(1)
+    written = m_.group(3)
     full = written[len('_root_.'):] if written.startswith('_root_.') else '.'.join([n_ for k_, n_ in stack if k_ == 'namespace'] + [written])
     x_ = PRIV.match(name); return full == (x_.group(3) if x_ else name)
 # declared twice: only the declarations of declared-twice.tsv (release name; the two release modules with their lines),
@@ -233,7 +234,8 @@ def declared_at(mod, lines, name):
 def differs(x): return {mod for mod, _ in x[2] ^ x[3]}         # the modules of the places that one build has and the other has not
 def listed_twice(x):
     n, f, PA, PB = x; places = PA | PB
-    return (n in TWICE and len(places) == 2 and {(allmods.get(mod, mod), f'{r[0]}-{r[1]}') for mod, r in places} == TWICE[n]
+    return (n in TWICE and len(places) == 2 and {k for _, k, _ in rel_all[n]} | {k for _, k, _ in fin_all[f]} == {'thm'}
+            and {(allmods.get(mod, mod), f'{r[0]}-{r[1]}') for mod, r in places} == TWICE[n]
             and all(declared_at(mod, r, f) for mod, r in places))
 twice = [x for x in badex if not differs(x) <= edited and listed_twice(x)]
 moved = [x for x in badex if not differs(x) <= edited and x not in twice]

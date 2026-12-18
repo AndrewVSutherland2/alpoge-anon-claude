@@ -29,6 +29,9 @@ def map_hash(): return hashlib.sha256(map_bytes()).hexdigest()
 # the tag names a real directory directly under trees/, and the tree's own two files are regular files: a symbolic link
 # at the manifest would be followed when it is written, and one at the tree would seal or verify some other tree
 if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]*', TAG): fail('the tag must be letters, digits, - or _, and not begin with -')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tagdirs import lock_tag
+lock_tag(TAG, exclusive=not verify)              # sealing writes the manifest; verifying reads: held until this program ends
 for p in (W2 + '/trees', root):
     if os.path.islink(p) or not os.path.isdir(p): fail(p, 'is missing or is a symbolic link')
 if os.path.realpath(root) != os.path.join(os.path.realpath(W2 + '/trees'), TAG): fail(f'trees/{TAG} does not resolve to a directory directly under trees/')

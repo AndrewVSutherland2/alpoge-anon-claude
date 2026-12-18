@@ -5,14 +5,35 @@ import os, re, sys
 W2 = '/home/claude/grh/levent/rename2'
 
 
-def checked_tag(tag, records=False, complete=True):
+_held = []                                           # the locks this program holds, kept open until it ends
+
+
+def lock_tag(tag, exclusive):
+    """Take the lock of a tag (trees/.lock.<tag>) and hold it until this program ends: exclusive for a step that writes
+    the tree, its records or its seal (regen.sh, the patch steps, sealing), shared for a step that reads them
+    (verifying the seal, copying into the repository, comparing, writing the tables). If it cannot be had at once the
+    program stops: no step reads a tree that another is writing, and none writes one that another is reading."""
+    import fcntl
+    if not isinstance(tag, str) or not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]*', tag): sys.exit('refused: the tag must be letters, digits, - or _, and not begin with -')
+    top = W2 + '/trees'; p = f'{top}/.lock.{tag}'
+    if os.path.islink(top) or not os.path.isdir(top) or os.path.islink(p): sys.exit(f'refused: {p}, or the directory it is in, is a symbolic link or missing')
+    fd = os.open(p, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o644)
+    try: fcntl.flock(fd, (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit(f'refused: trees/{tag} is in use by another step (one that is {"reading or writing" if exclusive else "writing"} it); nothing was done')
+    _held.append(fd)
+
+
+def checked_tag(tag, records=False, complete=True, exclusive=False):
     """Returns the tag if it is a plain name (letters, digits, - or _; no path, no leading -) and trees/<tag> is a real
     directory directly under a real trees/, marked complete by regen.sh (complete=False: a tree of before that mark was
     introduced, which is only read). With records=True the same is required of the
     record directory data/occ/<tag>, marked by regen.sh --record as holding the records of all 15 projects. Otherwise
-    the program stops: no step reaches the tree or the records of another tag, or anything behind a symbolic link."""
+    the program stops: no step reaches the tree or the records of another tag, or anything behind a symbolic link.
+    The lock of the tag is taken first and held until the program ends: shared, or exclusive for a step that writes."""
     if not isinstance(tag, str) or not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_-]*', tag):
         sys.exit('refused: the tag must be letters, digits, - or _, and not begin with -')
+    lock_tag(tag, exclusive)
     need = [(W2 + '/trees', True), (f'{W2}/trees/{tag}', True)] + ([(f'{W2}/trees/{tag}/.complete', False)] if complete else [])
     if records: need += [(W2 + '/data', True), (W2 + '/data/occ', True), (f'{W2}/data/occ/{tag}', True), (f'{W2}/data/occ/{tag}/.recorded', False)]
     for p, is_dir in need:
