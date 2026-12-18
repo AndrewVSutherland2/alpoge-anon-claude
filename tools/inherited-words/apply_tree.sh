@@ -10,7 +10,10 @@
 #   may be a symbolic link, and each must resolve to projects/<directory>/src of the work tree: the copy follows a
 #   linked destination and would remove files somewhere else.
 # The lock of the tag is taken, shared, before the tree is verified and held until the copy is done: regen.sh, the patch
-# steps and the sealing take it exclusively, so the tree that is copied is the tree that was verified.
+# steps and the sealing take it exclusively, so the tree that is copied is the tree that was verified. The work tree
+# has a lock too (on its directory projects/ itself, so nothing is added to the checkout), taken exclusively for the
+# same time: two copies into one work tree, of two different regenerations, do not run side by side and leave it with
+# projects of both; gen_names2.py, which writes the tables there, takes the same lock.
 set -euo pipefail
 [ $# -eq 2 ] || { echo "usage: apply_tree.sh <tag> <repository work tree>" >&2; exit 1; }
 W=/home/claude/grh/levent/rename2; TAG=$1; WT=$2
@@ -19,6 +22,9 @@ LOCK="$W/trees/.lock.$TAG"
 { [ -d "$W/trees" ] && [ ! -L "$W/trees" ] && [ ! -L "$LOCK" ]; } || { echo "refused: $W/trees is missing or a symbolic link, or $LOCK is one" >&2; exit 1; }
 exec 9>>"$LOCK"
 flock -n -s 9 || { echo "refused: trees/$TAG is in use by another step (one that is writing it); nothing was copied" >&2; exit 1; }
+{ [ -d "$WT/projects" ] && [ ! -L "$WT" ] && [ ! -L "$WT/projects" ]; } || { echo "refused: $WT/projects is missing or a symbolic link" >&2; exit 1; }
+exec 8< "$WT/projects"
+flock -n -x 8 || { echo "refused: the work tree $WT is in use by another step that writes it; nothing was copied" >&2; exit 1; }
 SEALED_WITH=/home/claude/alpoge-lean-readable/tools/projects.tsv          # what common.py reads as PD
 python3 "$W/tool/seal_tree.py" "$TAG" --verify
 # the table of projects was sealed with the tree (its hash is in the manifest): the work tree's table must be that table,

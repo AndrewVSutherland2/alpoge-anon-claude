@@ -12,8 +12,9 @@ from rename import Namer
 import shutil
 W2 = '/home/claude/grh/levent/rename2'; WT = sys.argv[1]; OUT = WT + '/names'; os.makedirs(OUT, exist_ok=True)
 if len(sys.argv) != 3: sys.exit('usage: gen_names2.py <output directory holding names/> <tag>')
-from tagdirs import checked_tag, tag_map
+from tagdirs import checked_tag, tag_map, lock_worktree
 TAG = checked_tag(sys.argv[2], records=True)         # before anything of the tag is opened
+lock_worktree(WT)                                    # the tables are written into this work tree, from its files: no copy into it meanwhile
 import re, subprocess, csv, collections, contextlib, tempfile
 # before anything is written: the tree of that tag verifies against its seal, and the seal holds the records of all 15 projects
 _PD = [l.split('\t')[0] for l in open('/home/claude/alpoge-lean-readable/tools/projects.tsv', encoding='utf-8') if l.strip()]

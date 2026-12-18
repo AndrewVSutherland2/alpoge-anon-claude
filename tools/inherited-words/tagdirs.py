@@ -24,6 +24,19 @@ def lock_tag(tag, exclusive):
     _held.append(fd)
 
 
+def lock_worktree(wt):
+    """Take the lock of a repository work tree, exclusively, and hold it until this program ends: the lock is on its
+    directory projects/ itself, so no file is added to the checkout. apply_tree.sh takes the same lock for its copy, so
+    that two steps do not write one work tree at the same time and leave it with the files of two regenerations."""
+    import fcntl
+    d = os.path.join(wt, 'projects')
+    if os.path.islink(wt) or os.path.islink(d) or not os.path.isdir(d): sys.exit(f'refused: {d} is missing or is a symbolic link')
+    fd = os.open(d, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try: fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError: sys.exit(f'refused: the work tree {wt} is in use by another step that writes it; nothing was done')
+    _held.append(fd)
+
+
 def checked_tag(tag, records=False, complete=True, exclusive=False):
     """Returns the tag if it is a plain name (letters, digits, - or _; no path, no leading -) and trees/<tag> is a real
     directory directly under a real trees/, marked complete by regen.sh (complete=False: a tree of before that mark was

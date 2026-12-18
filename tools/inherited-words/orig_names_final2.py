@@ -208,8 +208,9 @@ for key, fs in jb.items():
     if len(fs) == 1 and len(ns) == 1: out[fs[0]] = ns[0]; bylast += 1; fin_left.pop(fs[0]); rel_left.pop(ns[0]); check(ns[0], fs[0])
 badmod = sum(1 for fm, m in mods.items() if allmods.get(fm, fm) != m)
 # ---- the check: what must hold before any mapping is printed
-DECL = re.compile(r"^[ \t]*(?:@\[[^\]\n]*\][ \t\n]*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t]+)*)"
-                  r"(theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)[ \t]+([^\s:({\[⦃]+)", re.M)
+# a declaration as Lean reads it: attributes, modifiers, the keyword and the name, with any white space or line breaks between them
+DECL = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t\n]*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t\n]+)*)"
+                  r"(theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)[ \t\n]+([^\s:({\[⦃]+)", re.M)
 def declared_at(mod, lines, name):
     """Does the repository's file of that module declare this name, as a theorem that is not private, on exactly those
     lines (the first line is 1)? The first declaration that begins on them must be a `theorem` or `lemma` without
