@@ -3,7 +3,9 @@
 Sealing (after regen.sh and the patches, before apply_tree.sh) first checks the tree against what it was made from:
 regen.sh marked it complete, and for each of the 15 projects the Lean files are exactly the modules of the tree
 before the final renaming, each at the place the map gives it (data/map-new.pkl), no more and no fewer. Then it writes
-the manifest. Verifying (--verify, which apply_tree.sh runs before it copies anything) checks that the tree still has
+the manifest, in which it also records the hash of each project's record archive (data/occ/<tag>/, written by a
+run with --record and extended by the patch steps), so that the records copied into the repository are those of this
+tree. Verifying (--verify, which apply_tree.sh runs before it copies anything) checks that the tree still has
 exactly the files of the manifest, each with its hash, and that tools/projects.tsv, which says where each project
 goes and whose hash the manifest records too, is still the table of the sealing: a file removed, added or changed
 since sealing is reported, a table changed since then as well,
@@ -61,6 +63,10 @@ if verify:
     if not os.path.isfile(man): fail(f'trees/{TAG} has no manifest (seal_tree.py {TAG})')
     want = dict(l.rstrip('\n').split('  ', 1)[::-1] for l in open(man, encoding='utf-8'))
     sealed_table = want.pop('@tools/projects.tsv', None)
+    for k in [k for k in want if k.startswith('@occ/')]:      # the records of the run, if it was recorded: sealed with the tree
+        q = f'{W2}/data/occ/{TAG}/{k[5:]}'; h = want.pop(k)
+        if os.path.islink(q) or not os.path.isfile(q) or hashlib.sha256(open(q, 'rb').read()).hexdigest() != h:
+            fail(f'the record archive data/occ/{TAG}/{k[5:]} is not the one that was sealed with the tree')
     if sealed_table is None: fail(f'the manifest of trees/{TAG} does not record the table of projects (seal it again)')
     if sealed_table != table_hash(): fail('tools/projects.tsv is not the table the tree was sealed with')
     have = listing()
@@ -84,6 +90,14 @@ else:
     fd, tmp = tempfile.mkstemp(prefix='.manifest.', dir=root)     # a new regular file of its own, then moved into place in one step
     with os.fdopen(fd, 'w', encoding='utf-8') as f:
         f.write(f'{table_hash()}  @tools/projects.tsv\n')         # the table of projects is sealed with the tree
+        occ = f'{W2}/data/occ/{TAG}'                             # and, if the run was recorded, its records of replacements
+        if os.path.lexists(occ + '/.recorded'):
+            for p_ in (occ, occ + '/.recorded'):
+                if os.path.islink(p_): fail(p_, 'is a symbolic link')
+            for pr in PD:
+                q = f'{occ}/{pr}.jsonl.gz'
+                if os.path.islink(q) or not os.path.isfile(q): fail('no record archive', q)
+                f.write(f"{hashlib.sha256(open(q, 'rb').read()).hexdigest()}  @occ/{pr}.jsonl.gz\n")
         for p in sorted(L): f.write(f'{L[p]}  {p}\n')
     os.chmod(tmp, 0o644); os.replace(tmp, man)
     print(f'sealed trees/{TAG}: {total} Lean files in {len(PD)} projects, each a module of the tree before the final renaming at its place')

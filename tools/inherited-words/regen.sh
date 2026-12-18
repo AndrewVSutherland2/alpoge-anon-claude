@@ -14,8 +14,11 @@ case "$TAG" in ''|-*|*[!A-Za-z0-9_-]*) echo "refused: the tag must be letters, d
 T="$W/trees/$TAG"
 for part in "$W/trees" "$T"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
 L="$W/logs/tool-$TAG"; SCAN="$W/data/localscan"
-for part in "$W/logs" "$L" "$W/data" "$SCAN" "$W/data/occ"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
-mkdir -p "$T" "$L" "$SCAN" "$W/data/occ"          # data/occ: where --record writes the records of each project
+OCC="$W/data/occ/$TAG"                             # where --record writes the records of this run, by its tag
+REC=0; [ $# -eq 1 ] && REC=1
+for part in "$W/logs" "$L" "$W/data" "$SCAN" "$W/data/occ" "$OCC" "$OCC/.recorded"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
+mkdir -p "$T" "$L" "$SCAN"
+if [ "$REC" -eq 1 ]; then mkdir -p "$OCC"; fi
 [ "$(realpath "$T")" = "$(realpath "$W/trees")/$TAG" ] || { echo "refused: trees/$TAG does not resolve to a directory directly under trees/" >&2; exit 1; }
 for f in "$T/.complete" "$T/.manifest"; do [ ! -L "$f" ] || { echo "refused: $f is a symbolic link" >&2; exit 1; }; done
 # the projects: the table's first column must be exactly these 15 names, in this order; only this fixed list is used below
@@ -25,6 +28,10 @@ for p in $PROJECTS; do
   [ ! -L "$T/$p" ] || { echo "refused: trees/$TAG/$p is a symbolic link" >&2; exit 1; }
 done
 rm -f "$T/.complete" "$T/.manifest"
+# records of an earlier run under this tag do not stay: without --record there are then none, and a run that fails
+# leaves no mark that its records are whole
+rm -f "$OCC/.recorded"
+for p in $PROJECTS; do rm -f "$OCC/$p.jsonl.gz"; done
 n=0
 for p in $PROJECTS; do
   rm -rf "$W/trees/$TAG/$p"; log="$L/$p.log"
@@ -45,4 +52,11 @@ date -u +"%Y-%m-%dT%H:%M:%SZ $n projects" > "$tmp"        # three commands, each
 chmod 644 "$tmp"
 mv -fT "$tmp" "$T/.complete"
 [ -f "$T/.complete" ] && [ ! -L "$T/.complete" ] || { echo "FAILED: the completion marker was not written" >&2; exit 1; }
+if [ "$REC" -eq 1 ]; then                           # the records of all 15 projects are there: mark them as those of this run
+  for p in $PROJECTS; do [ -f "$OCC/$p.jsonl.gz" ] && [ ! -L "$OCC/$p.jsonl.gz" ] || { echo "FAILED: no record archive for $p" >&2; exit 1; }; done
+  tmp=$(mktemp "$OCC/.recorded.XXXXXXXX")
+  cat "$T/.complete" > "$tmp"
+  chmod 644 "$tmp"
+  mv -fT "$tmp" "$OCC/.recorded"
+fi
 echo regenerated $TAG

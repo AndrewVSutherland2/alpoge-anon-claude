@@ -1,13 +1,23 @@
 """Name tables after the review of inherited words: names/renames.tsv (the December rows with their qualified names
 recomputed, plus a row for every decision of the review, every name that follows one, and the project-12 copies),
 names/final-modules.tsv, and the per-project records of replacements (names/occurrences/).
-usage: gen_names2.py <output directory holding names/>"""
+The records are those of the regeneration whose tree is given by its tag: the tree must verify against its seal
+(seal_tree.py --verify), and the seal must hold the record archives of all 15 projects.
+usage: gen_names2.py <output directory holding names/> <tag>"""
 import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.insert(0, '/home/claude/grh/levent/rename2/tool')
 from common import *
 from rename import Namer
 import shutil
 W2 = '/home/claude/grh/levent/rename2'; WT = sys.argv[1]; OUT = WT + '/names'; os.makedirs(OUT, exist_ok=True)
+if len(sys.argv) != 3: sys.exit('usage: gen_names2.py <output directory holding names/> <tag>')
+TAG = sys.argv[2]
 import re, subprocess, csv, collections, contextlib, tempfile
+# before anything is written: the tree of that tag verifies against its seal, and the seal holds the records of all 15 projects
+_PD = [l.split('\t')[0] for l in open('/home/claude/alpoge-lean-readable/tools/projects.tsv', encoding='utf-8') if l.strip()]
+r_ = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'seal_tree.py'), TAG, '--verify'], capture_output=True, text=True)
+if r_.returncode: sys.exit(f'refused: trees/{TAG} does not verify against its seal: {r_.stderr.strip()}')
+sealed = {l.rstrip('\n').split('  ', 1)[1] for l in open(f'{W2}/trees/{TAG}/.manifest', encoding='utf-8')}
+if not all(f'@occ/{p}.jsonl.gz' in sealed for p in _PD): sys.exit(f'refused: the seal of trees/{TAG} does not hold the records of all 15 projects (regen.sh {TAG} --record)')
 
 
 @contextlib.contextmanager
@@ -133,7 +143,13 @@ for q, r in SAME.items():
     assert shared[q] == set(r['release_names'].split(' | ')), (q, shared[q])
     if r['case'] == 'private copies':                # every declaration of that name in the tree is private, and each file has one
         last = q.rpartition('.')[2]; pat = re.compile(r'^(private )?(?:theorem|lemma|def|abbrev|instance) ' + re.escape(last) + r'\b', re.M)
-        hits = subprocess.run(['grep', '-rlE', '--include=*.lean', r'^(private )?(theorem|lemma|def|abbrev|instance) ' + last + r'\b', WT + '/projects'], capture_output=True, text=True).stdout.split()
+        def _stop(e): raise e                   # a directory that cannot be listed stops the check
+        hits = []
+        for d_, _, fs_ in os.walk(WT + '/projects', onerror=_stop):
+            for f_ in fs_:
+                if f_.endswith('.lean'):
+                    t_ = open(os.path.join(d_, f_), encoding='utf-8').read()
+                    if last in t_ and pat.search(t_): hits.append(os.path.join(d_, f_))
         assert hits, q
         for f in hits:
             m = pat.findall(open(f, encoding='utf-8').read()); assert m == ['private '], (q, f, m)
@@ -157,7 +173,7 @@ with written(OUT + '/final-modules.tsv', encoding='utf-8') as f:
     for o in sorted(L['path']):
         f.write(f"{o}\t{L['path'][o].replace('.', '/')}.lean\t{len(T[o]['paths'])}\t{'yes' if T[o].get('nviews') == 56 else ''}\n")
 # ---- the records of replacements: one archive for each of the 15 projects, or none is copied
-srcs = {p: f'{W2}/data/occ/{p}.jsonl.gz' for p in PD}
+srcs = {p: f'{W2}/data/occ/{TAG}/{p}.jsonl.gz' for p in PD}
 lacking = [p for p, s in srcs.items() if os.path.islink(s) or not os.path.isfile(s)]
 if lacking or len(srcs) != 15: sys.exit(f'refused: {len(srcs)} projects, and no record archive for {lacking}: nothing was copied to names/occurrences/')
 if os.path.islink(OUT + '/occurrences'): sys.exit('refused: names/occurrences is a symbolic link')

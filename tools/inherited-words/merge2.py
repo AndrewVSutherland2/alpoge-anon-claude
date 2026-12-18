@@ -19,7 +19,13 @@ KEYWORDS = set('end at from fun open in with do then else if let have show by ma
 PAD = re.compile(r'(Impl|InProof)$|_\d+$')
 twin12 = set()     # project-12 copies of a namespace that has another name in another project
 issues = []; stats = collections.Counter(); dec = {}       # base key -> dict
-for f in sorted(glob.glob(W2 + '/out/h-*.tsv')):
+# the packets that were given out are the ones that must have come back: a packet without its answers, or answers without
+# a packet, is an issue, and no issue passes unless it is listed in data/accepted-issues.tsv (see the end)
+exp_h = {os.path.basename(f)[:-len('.keymap.tsv')] for f in glob.glob(W2 + '/packets/h-*.keymap.tsv')}
+got_h = {os.path.basename(f)[:-4] for f in glob.glob(W2 + '/out/h-*.tsv')}
+for pid in sorted(exp_h - got_h): issues.append((pid, 'a packet has no answers', pid, ''))
+for pid in sorted(got_h - exp_h): issues.append((pid, 'answers without a packet', pid, ''))
+for f in sorted(W2 + f'/out/{pid}.tsv' for pid in exp_h & got_h):
     pid = os.path.basename(f)[:-4]
     km = dict(l.rstrip('\n').split('\t') if '\t' in l.rstrip('\n') else (l.rstrip('\n'), '') for l in open(f'{W2}/packets/{pid}.keymap.tsv', encoding='utf-8'))
     rows = list(csv.DictReader(open(f, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE))
@@ -69,13 +75,19 @@ for f in sorted(glob.glob(W2 + '/out/h-*.tsv')):
 check = {}; cstats = collections.Counter()
 if '--no-check' not in sys.argv:
     bykey0 = {d['key']: b for b, d in dec.items()}
-    for f in sorted(glob.glob(W2 + '/out/c-*.tsv')):
+    exp_c = {os.path.basename(f)[:-len('.keys')] for f in glob.glob(W2 + '/packets/c-*.keys')}
+    got_c = {os.path.basename(f)[:-4] for f in glob.glob(W2 + '/out/c-*.tsv')}
+    for pid in sorted(exp_c - got_c): issues.append((pid, 'a packet has no answers', pid, ''))
+    for pid in sorted(got_c - exp_c): issues.append((pid, 'answers without a packet', pid, ''))
+    for f in sorted(W2 + f'/out/{pid}.tsv' for pid in exp_c & got_c):
         pid = os.path.basename(f)[:-4]
         keys = [l.strip() for l in open(f'{W2}/packets/{pid}.keys', encoding='utf-8') if l.strip()]
         rows = list(csv.DictReader(open(f, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE))
         got = collections.Counter(r['key'] for r in rows)
-        miss = [k for k in keys if k not in got]
+        miss = [k for k in keys if k not in got]; extra = [k for k in got if k not in set(keys)]; dup = [k for k, c in got.items() if c > 1]
         if miss: issues.append((pid, 'missing keys', len(miss), miss[:3]))
+        if extra: issues.append((pid, 'unknown keys', len(extra), extra[:3]))
+        if dup: issues.append((pid, 'duplicate keys', len(dup), dup[:3]))
         for r in rows:
             b = bykey0.get(r['key'])
             if b is None: issues.append((pid, 'unknown key', r['key'], '')); continue
@@ -285,6 +297,17 @@ print('local words:', len(local) - len(local12) - len(local3) - len(local4), '| 
 # words under review): `local notation "artinLSeries_9" => (Polynomial.X : Polynomial ℕ)` in two files of zilber-pink.
 # Kept: `AlgebraicNumbersImpl` (notation for AlgebraicClosure ℚ, true) and the tactic macro `proveClosedDistanceConstraints`.
 NOTATION = {'artinLSeries_9': 'natPolyX'}
+# ---- nothing is written unless every issue is one that was looked at and listed (data/accepted-issues.tsv: packet, kind,
+# key, note): a missing packet, missing or unknown keys, a collision or any other issue stops the merge here
+ACC = W2 + '/data/accepted-issues.tsv'; accepted = set()
+if os.path.exists(ACC):
+    accepted = {(r['packet'], r['kind'], r['key']) for r in csv.DictReader(open(ACC, encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)}
+found_issues = {(str(i[0]), str(i[1]), str(i[2])) for i in issues}
+unlisted = sorted(found_issues - accepted)
+if unlisted and '--no-derived' not in sys.argv:      # the first of the two runs (before the derived names) only prepares the second
+    for i in unlisted[:20]: print('ISSUE not listed as accepted:', ' | '.join(i))
+    sys.exit(f'merge2: {len(unlisted)} issues are not in data/accepted-issues.tsv: the map is not written')
+for i in sorted(accepted - found_issues): print('note: listed as accepted but not found:', ' | '.join(i))
 pickle.dump(dict(pre=new_pre, word={}, local=local, local_only=sorted(local4), labels=labels, notation=NOTATION, derived=derived, follow12=follow12, modmap=F.get('modmap', {}), kept=F.get('kept', {}), reason=F.get('reason', {}), kept2=kept2, reason2=reason2, dec=dec),
             open(W2 + '/data/map-new.pkl', 'wb'))
 print('packets merged:', len(glob.glob(W2 + '/out/h-*.tsv')), '| decisions:', len(dec), dict(stats))

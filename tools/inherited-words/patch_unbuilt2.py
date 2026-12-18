@@ -37,7 +37,7 @@ def apply(text, rec):
         lines[i] = ' ' * sh + line if sh > 0 else line[-sh:] if sh < 0 else line
     return '\n'.join(lines)
 for proj in sorted({f['project'] for f in FIX}):
-    op = f'{W2}/data/occ/{proj}.jsonl.gz'
+    op = f'{W2}/data/occ/{TAG}/{proj}.jsonl.gz'           # the records of this tag's run
     recs = [json.loads(l) for l in gzip.open(op, 'rt', encoding='utf-8')]
     for fx in [f for f in FIX if f['project'] == proj]:
         mod, ln, old, new = fx['base_module'], int(fx['line']), fx['old'], fx['new']

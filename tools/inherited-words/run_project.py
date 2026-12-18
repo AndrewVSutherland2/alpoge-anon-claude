@@ -279,7 +279,9 @@ if __name__ == '__main__':
     G['unbuilt_defs'] = frozenset(ud)
     G.update(project=project, src=src, out=None if out == '-' else out, namer=namer, ns=ns, consts=consts, structs=structs,
              modmap=mp_.get('modmap', {}).get(project, {}), affected=affected, audit='--audit' in sys.argv,
-             record=(f'/home/claude/grh/levent/rename2/data/occ/{project}.jsonl.gz' if '--record' in sys.argv else None))
+             # the records of a run are kept by its tag (the tree is trees/<tag>/<project>): data/occ/<tag>/<project>.jsonl.gz
+             record=(os.path.join('/home/claude/grh/levent/rename2/data/occ', os.path.basename(os.path.dirname(os.path.abspath(out))), f'{project}.jsonl.gz')
+                     if '--record' in sys.argv and out != '-' else None))
     # project-wide record of what each written field access x.f resolves to (independent of the name map; cached)
     gp = f'{WORK}/data/gfield-{project}.pkl'
     if os.path.exists(gp): gfield = pickle.load(open(gp, 'rb'))
