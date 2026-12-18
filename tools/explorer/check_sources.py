@@ -163,7 +163,8 @@ def main():
     for group in (absent, unusable, badpath, notfile, differ, misfit): problems[0] += max(0, len(group) - 5)
     problems[0] += len(missing) + len(own_missing - missing)
 
-    have = glob.glob(os.path.join(data, 'src', '*', '*'))
+    def _stop(e): raise e                           # a directory that cannot be listed stops the program
+    have = [os.path.join(d, f) for d, ds, fs in os.walk(os.path.join(data, 'src'), onerror=_stop) for f in fs + [x for x in ds if d != os.path.join(data, 'src')]]
     names = {os.path.basename(f)[:-8] for f in have if f.endswith('.json.gz')}
     odd = [f for f in have if not (f.endswith('.json.gz') and HASH.fullmatch(os.path.basename(f)[:-8]) and os.path.basename(os.path.dirname(f)) == os.path.basename(f)[:2])]
     for f in odd[:5]: problem('not a payload in its place:', os.path.relpath(f, repo))

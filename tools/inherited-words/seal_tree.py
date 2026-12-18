@@ -25,6 +25,10 @@ for p in (W2 + '/trees', root):
 if os.path.realpath(root) != os.path.join(os.path.realpath(W2 + '/trees'), TAG): fail(f'trees/{TAG} does not resolve to a directory directly under trees/')
 for p in (root + '/.complete', man):
     if os.path.islink(p) or (os.path.lexists(p) and not os.path.isfile(p)): fail(p, 'is a symbolic link or not a regular file')
+def _stop(e): raise e                               # a directory that cannot be listed stops the program: it is not skipped
+def lean_files(top):
+    """The Lean files below top, relative to it; any error while listing a directory is raised."""
+    return {os.path.relpath(os.path.join(d, f), top) for d, _, fs in os.walk(top, onerror=_stop) for f in fs if f.endswith('.lean')}
 def listing():
     """Every file of the tree with its hash. A symbolic link or anything that is not a regular file or a directory is
     refused, here as in sealing: the copy would carry a link over as a link, whatever it points to today."""
@@ -32,7 +36,7 @@ def listing():
     for pr in PD:
         top = f'{root}/{pr}'
         if os.path.islink(top) or not os.path.isdir(top): fail(f'trees/{TAG}/{pr} is missing or is a symbolic link')
-        for d, ds, fs in os.walk(top):
+        for d, ds, fs in os.walk(top, onerror=_stop):
             for x in ds:
                 if os.path.islink(os.path.join(d, x)): fail('a symbolic link in the tree:', os.path.relpath(os.path.join(d, x), root))
             for f in fs:
@@ -59,9 +63,9 @@ else:
     modmap = pickle.load(open(W2 + '/data/map-new.pkl', 'rb'))['modmap']; total = 0
     for pr in PD:
         src = f'{WORK}/base/projects/{PD[pr]}/src'
-        base = {os.path.relpath(f, src)[:-5].replace('/', '.') for f in glob.glob(src + '/**/*.lean', recursive=True)}
+        base = {f[:-5].replace('/', '.') for f in lean_files(src)}
         want = {modmap.get(pr, {}).get(m, m).replace('.', '/') + '.lean' for m in base}
-        have = {os.path.relpath(f, f'{root}/{pr}') for f in glob.glob(f'{root}/{pr}/**/*.lean', recursive=True)}
+        have = lean_files(f'{root}/{pr}')
         if not base or len(want) != len(base): fail(pr, 'the tree before the final renaming has', len(base), 'modules and the map sends them to', len(want), 'files')
         if have != want: fail(pr, f'{len(want - have)} files are missing and {len(have - want)} are not expected', sorted(want ^ have)[:3])
         total += len(have)

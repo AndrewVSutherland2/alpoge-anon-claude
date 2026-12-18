@@ -189,6 +189,9 @@ def selftest():
     assert cut('#check foo') == (['foo'], ['#check ', '']) and line_problem('#check foo', '#check bar') is None
 
 
+def _stop(e): raise e                               # a directory that cannot be listed stops the program: it is not skipped
+
+
 def main():
     selftest()
     TAG = sys.argv[1]
@@ -203,7 +206,7 @@ def main():
         for b in set(mo) | set(mn):
             pairs[mo.get(b, b).replace('.', '/') + '.lean'] = mn.get(b, mo.get(b, b)).replace('.', '/') + '.lean'
         seen = set(); nold = 0
-        for root, ds, fs in os.walk(old):
+        for root, ds, fs in os.walk(old, onerror=_stop):
             for f in fs:
                 if not f.endswith('.lean'): continue
                 nold += 1
@@ -230,7 +233,7 @@ def main():
                     else: tot['names changed'] += sum(u != v for u, v in zip(ca[i][0], cb[i][0]))
         if not os.path.isdir(old) or not os.path.isdir(new) or nold == 0: bad.append((pr, 'a tree is missing or has no Lean file'))
         extra = 0
-        for root, ds, fs in os.walk(new):
+        for root, ds, fs in os.walk(new, onerror=_stop):
             for f in fs:
                 if f.endswith('.lean') and os.path.relpath(os.path.join(root, f), new) not in seen: extra += 1
         if extra: bad.append((pr, 'extra files', extra))

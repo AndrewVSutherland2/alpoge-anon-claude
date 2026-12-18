@@ -251,9 +251,12 @@ def selftest():
     assert unimported(files)[1:] == (['P/A.lean'], [], []), unimported(files)
 
 
+def _stop(e): raise e                               # a directory that cannot be listed stops the program: it is not skipped
+
+
 def read_project(src):
     files = {}
-    for d, _, fs in os.walk(src):
+    for d, _, fs in os.walk(src, onerror=_stop):
         for f in fs:
             if f.endswith('.lean'):
                 p = os.path.join(d, f)
@@ -266,7 +269,7 @@ def check_project(repo, proj):
     root = os.path.join(repo, 'projects', proj); src = os.path.join(root, 'src'); problems = []
     files = read_project(src) if os.path.isdir(src) else {}
     if not files: problems.append('no Lean file under src/')
-    for d, ds, fs in os.walk(root):                 # Lean files of the project outside src/ (.lake is Lake's own)
+    for d, ds, fs in os.walk(root, onerror=_stop):  # Lean files of the project outside src/ (.lake is Lake's own)
         if d == root: ds[:] = [x for x in ds if x not in ('src', '.lake')]
         problems += [f'a Lean file outside src/: {os.path.relpath(os.path.join(d, f), root)}' for f in fs if f.endswith('.lean')]
     declared = []

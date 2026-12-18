@@ -18,7 +18,7 @@ mA = pickle.load(open(pA, 'rb'))['modmap']; mB = pickle.load(open(pB, 'rb'))['mo
 allow = collections.defaultdict(set)
 u = W2 + '/data/unbuilt-renames.tsv'
 if os.path.exists(u):
-    for r in csv.DictReader(open(u, encoding='utf-8', newline=''), delimiter='\t'): allow[(r['project'], r['base_module'])].add(int(r['line']))
+    for r in csv.DictReader(open(u, encoding='utf-8', newline=''), delimiter='\t'): allow[(r['project'], tuple(r['base_module'].split('.')))].add(int(r['line']))
 def expected(text, a2b):
     """The text that B must have for A's text: the same, with each imported module that moved replaced by its new
     name where it stands. The imports are found by the header reader of tools/check_unimported.py, so an import with
@@ -34,14 +34,15 @@ assert expected('import /- note -/ P.Old\nimport P.Old-- note\nimport «P».Old\
 # a module is its components: `«P.Old»` is the file P.Old.lean, not P/Old.lean, and is not the module that moved
 assert expected('import «P.Old»\nimport P.Old\n', {('P', 'Old'): ('P', 'New')}) == ('import «P.Old»\nimport P.New\n', 1)
 tot = collections.Counter(); bad = []
+def _stop(e): raise e                               # a directory that cannot be listed stops the program: it is not skipped
 def files(root):
     out = set()
-    for d, _, fs in os.walk(root):
+    for d, _, fs in os.walk(root, onerror=_stop):
         for f in fs:
             if f.endswith('.lean'): out.add(tuple(os.path.relpath(os.path.join(d, f), root)[:-5].split(os.sep)))     # the module, as components
     return out
 for pr in PD:
-    a2b = {comps(mA[pr][b]): comps(mB[pr][b]) for b in mA[pr]}; base_of = {comps(mB[pr][b]): b for b in mB[pr]}
+    a2b = {comps(mA[pr][b]): comps(mB[pr][b]) for b in mA[pr]}; base_of = {comps(mB[pr][b]): comps(b) for b in mB[pr]}
     da, db = f'{W2}/trees/{A}/{pr}', f'{W2}/trees/{B}/{pr}'
     fa, fb = files(da), files(db)
     if not os.path.isdir(da) or not os.path.isdir(db) or not fa or not fb:      # nothing to compare is not agreement
@@ -57,7 +58,7 @@ for pr in PD:
         tb = open(f'{W2}/trees/{B}/{pr}/{"/".join(y)}.lean', encoding='utf-8', newline='').read().split('\n')
         tot['files'] += 1; tot['moved'] += x != y; tot['imports of a moved module'] += nrep
         if len(ta) != len(tb): bad.append((pr, '/'.join(x), 'line count')); continue
-        ok_lines = allow.get((pr, base_of.get(y, '.'.join(y))), set())
+        ok_lines = allow.get((pr, base_of.get(y, y)), set())      # the listed lines of that module, by its components
         for i, (la, lw, lb) in enumerate(zip(ta, tw, tb)):
             if lb == lw: tot['import lines changed'] += lw != la; continue                 # the line B must have
             if i + 1 in ok_lines: tot['listed lines in files no proof imports'] += 1; continue

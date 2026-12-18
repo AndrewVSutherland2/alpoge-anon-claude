@@ -209,7 +209,8 @@ if __name__ == '__main__':
     namer, ns, need, toparent, consts, structs = build_namer(project, pre, word)
     local = dict(mp_.get('local', {})); namer.local = local; namer.labels = dict(mp_.get('labels', {})); namer.notation = dict(mp_.get('notation', {}))
     src = f'{SRC}/projects/{PD[project]}/src'
-    mods = sorted(os.path.relpath(f, src)[:-5] for f in glob.glob(src + '/**/*.lean', recursive=True))
+    def _stop(e): raise e                   # a directory that cannot be listed stops the run: glob would skip it silently
+    mods = sorted(os.path.relpath(os.path.join(d_, f_), src)[:-5] for d_, _, fs_ in os.walk(src, onerror=_stop) for f_ in fs_ if f_.endswith('.lean'))
     code2word, ev = load_ids()
     affected = {k.rpartition('.')[2] for k in pre if k.rpartition('.')[2] in ev} | set(word) | set(local) | set(namer.labels)
     affected |= {'to' + w for w in namer.struct_last if any(namer.last(c) != w for c in namer.struct_last[w])}
