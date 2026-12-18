@@ -11,9 +11,18 @@ usage: seal_tree.py <tag> [--verify]"""
 import sys, os, glob, hashlib, pickle
 sys.path.insert(0, '/home/claude/grh/levent/rename/tool')
 from common import *
+import re
 W2 = '/home/claude/grh/levent/rename2'; TAG = sys.argv[1]; verify = '--verify' in sys.argv[2:]
 root = f'{W2}/trees/{TAG}'; man = root + '/.manifest'
 def fail(*a): print('REFUSED:', *a, file=sys.stderr); sys.exit(1)
+# the tag names a real directory directly under trees/, and the tree's own two files are regular files: a symbolic link
+# at the manifest would be followed when it is written, and one at the tree would seal or verify some other tree
+if not re.fullmatch(r'[A-Za-z0-9_-]+', TAG): fail('the tag must be letters, digits, - or _')
+for p in (W2 + '/trees', root):
+    if os.path.islink(p) or not os.path.isdir(p): fail(p, 'is missing or is a symbolic link')
+if os.path.realpath(root) != os.path.join(os.path.realpath(W2 + '/trees'), TAG): fail(f'trees/{TAG} does not resolve to a directory directly under trees/')
+for p in (root + '/.complete', man, man + '.tmp'):
+    if os.path.islink(p) or (os.path.lexists(p) and not os.path.isfile(p)): fail(p, 'is a symbolic link or not a regular file')
 def listing():
     """Every file of the tree with its hash. A symbolic link or anything that is not a regular file or a directory is
     refused, here as in sealing: the copy would carry a link over as a link, whatever it points to today."""
@@ -50,6 +59,9 @@ else:
         total += len(have)
     L = listing()
     if len(L) != total: fail('the tree holds', len(L) - total, 'files that are not Lean files')
-    with open(man, 'w', encoding='utf-8') as f:
+    tmp = man + '.tmp'                                 # written beside as a new regular file, then moved into place in one step
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_NOFOLLOW', 0), 0o644)
+    with os.fdopen(fd, 'w', encoding='utf-8') as f:
         for p in sorted(L): f.write(f'{L[p]}  {p}\n')
+    os.replace(tmp, man)
     print(f'sealed trees/{TAG}: {total} Lean files in {len(PD)} projects, each a module of the tree before the final renaming at its place')

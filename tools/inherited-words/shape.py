@@ -11,8 +11,14 @@ text. For a changed line the check is:
 
 * the text around the names is the same, byte for byte, in the two lines, at the same places (hence the same number
   of names): no difference of spacing, punctuation, number, string or comment passes;
-* no name that changed is a reserved word of Lean, before or after: a keyword replaced by another word, or a word
-  by a keyword, is not a renaming.
+* no name that changed is a keyword of Lean, before or after: neither a token of Lean's token table nor a word that
+  begins a tactic or another kind of syntax (`trivial`, `admit`, `simp`), as Lean itself lists them with Mathlib
+  imported (lean-keywords.tsv, written by TokenDump.lean). A keyword replaced by another word, or a word by a
+  keyword, is not a renaming. The one exception, counted apart: a declaration or field that the review itself
+  renamed to a word that is also a keyword (`congr`), by the pair (old word, new word) recorded in the map.
+
+An interpolated string (`s!"..."`) is refused as not supported, since code and further strings stand inside it; the
+tree has none.
 
 One kind of line is excepted and counted apart: the declaration of a local notation that the review renamed
 (`notation "old" => ...` becoming `notation "new" => ...` for a pair recorded in the map, the rest of the line
@@ -26,11 +32,13 @@ sys.path.insert(0, '/home/claude/grh/levent/rename/tool')
 from common import *
 W2 = '/home/claude/grh/levent/rename2'
 
-RESERVED = set('''theorem lemma def abbrev instance structure class inductive namespace section end open variable universe
-import private protected noncomputable by fun let have show from at with using in if then else match do where deriving
-extends set_option attribute local scoped export mutual partial unsafe opaque axiom example macro syntax notation infix
-infixl infixr prefix postfix calc suffices Type Sort Prop forall sorry this public meta module prelude termination_by
-decreasing_by omit include hiding renaming mut for return universe variables macro_rules elab initialize'''.split())
+# Lean's keywords with Mathlib imported, as Lean itself lists them (lean-keywords.tsv, written by TokenDump.lean in a built
+# project): the tokens of the parser's token table, and the words that begin a parser of some syntax category. The second
+# list is where the names of tactics are (`trivial`, `admit`, `simp`, ...): they are not tokens of the table.
+HERE = os.path.dirname(os.path.abspath(__file__))
+KEYWORDS = {w for _, w in (l.rstrip('\n').split('\t') for l in open(os.path.join(HERE, 'lean-keywords.tsv'), encoding='utf-8'))
+            if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_'!?]*", w)}
+assert {'theorem', 'by', 'sorry', 'admit', 'trivial', 'simp', 'exact'} <= KEYWORDS and len(KEYWORDS) > 900, len(KEYWORDS)
 
 
 # Lean's identifier characters (Lean.isIdFirst, Lean.isIdRest), as character classes; the ranges are those of rename.py
@@ -50,12 +58,19 @@ TOKEN = re.compile(
 NEST = re.compile(r'/-|-/')
 
 
+class Unsupported(Exception): pass
+
+
 def name_spans(text):
-    """The (start, end) of every name of a Lean text that stands in code: not in a comment, a string or a character."""
+    """The (start, end) of every name of a Lean text that stands in code: not in a comment, a string or a character.
+    Raises Unsupported for an interpolated string (`s!"..."`, `m!"..."`, ...): the code inside its braces, with strings
+    of its own, is not read here, and the tree has none."""
     out = []; i = 0; n = len(text)
     while True:
         m = TOKEN.search(text, i)
         if not m: return out
+        if m.lastgroup in ('str', 'raw') and out and out[-1][1] == m.start() and text[out[-1][1] - 1] == '!':
+            raise Unsupported('an interpolated string at character %d' % m.start())
         if m.lastgroup == 'block':
             depth = 1; i = m.end()
             while depth:
@@ -81,16 +96,19 @@ def cut_lines(text):
 def cut(line): return cut_lines(line)[0]
 
 
-def pair_problem(cx, cy):
-    """None if a changed line is the old one with names replaced, else what is wrong; cx, cy as cut_lines gives them."""
+def pair_problem(cx, cy, recorded=frozenset()):
+    """None if a changed line is the old one with names replaced, else what is wrong; cx, cy as cut_lines gives them.
+    recorded: the (old word, new word) pairs that the review decided for declarations and fields."""
     (nx, bx), (ny, by) = cx, cy
     if bx != by: return 'the text between the names differs'
     for u, v in zip(nx, ny):
-        if u != v and (u in RESERVED or v in RESERVED): return f'a reserved word changes: {u} -> {v}'
+        if u != v and (u in KEYWORDS or v in KEYWORDS) and (u, v) not in recorded: return f'a keyword of Lean changes: {u} -> {v}'
     return None
 
 
-def line_problem(x, y): return pair_problem(cut(x), cut(y))
+def line_problem(x, y, recorded=frozenset()):
+    try: return pair_problem(cut(x), cut(y), recorded)
+    except Unsupported as e: return str(e)
 
 
 def selftest():
@@ -104,18 +122,24 @@ def selftest():
     bad = [('def x : ℚ := 1.2', 'def x : ℚ := 12'),              # a number
            ('def x : ℚ := 1.2', 'def y : ℚ := 1.3'), ('a 1 2', 'b 12'), ('f x', 'f  y'), ('  exact h', ' exact g'),      # spacing
            ('theorem a : P := h', 'lemma a : P := h'), ('h a', 'by a'), ('x.1', 'y.2'), ('Aᵀ', 'Bᴴ'), ('a + b', 'a * c'),
+           ('example : True := by trivial', 'example : True := by admit'), ('  exact foo h', '  apply foo h'), ('  exact foo', '  exact sorry'),
+           ('  simp [foo]', '  simp_all [foo]'), ('theorem foo : P := h', 'theorem congr : P := h'),          # keywords, tactics included
            ('foo bar', 'foo.bar'), ('f (x)', 'f x'), ('f 2', 'f 3'), ('x^2', 'x^3'),
            ('def x := "one1"', 'def x := "two2"'), ('def x := "a \\" one"', 'def x := "a \\" two"'),       # inside a string
            ("def c := 'a'", "def c := 'b'"), ('f x -- uses one', 'f x -- uses two'), ('/- see one -/ f', '/- see two -/ f'),
            ('f 0x1f', 'f 0x2f'), ('f 12a', 'f 12b'),
            ('def x := r#"say "one" now"#', 'def x := r#"say "two" now"#'), ('def x := r"one"', 'def x := r"two"'),          # raw strings
-           ('def x := r##"a "# one"##', 'def x := r##"a "# two"##'), ('f s!"{one}"', 'f s!"{two}"')]
+           ('def x := r##"a "# one"##', 'def x := r##"a "# two"##'), ('f s!"{one}"', 'f s!"{two}"'),
+           ('def f := s!"{f "one"}"', 'def f := s!"{f "two"}"'), ('throwError m!"a {b}"', 'throwError m!"a {c}"')]       # interpolated: refused
     for x, y in bad: assert line_problem(x, y) is not None, (x, y)
     assert cut('12a 3') == ([], ['12a 3']) and cut('') == ([], ['']) and cut('a.2.b') == (['a', 'b'], ['', '.2.', ''])
     # a string and a comment that run over lines: the names inside are text on every line they cover
     t = 'def a := "one\ntwo" b\n/- c /- d -/\ne -/ f -- g\nh'
     assert [n for n, _ in cut_lines(t)] == [['def', 'a'], ['b'], [], ['f'], ['h']], cut_lines(t)
     assert cut("x' 'y' z") == (["x'", 'z'], ['', " 'y' ", ''])
+    # a keyword as a new name passes only as a renaming the review recorded for a declaration or field
+    assert line_problem('theorem foo : P := h', 'theorem congr : P := h', {('foo', 'congr')}) is None
+    assert line_problem('  exact foo', '  exact sorry', {('foo', 'congr')}) is not None
     assert cut('bar"one" r"two" xr') == (['bar', 'xr'], ['', '"one" r"two" ', ''])        # r begins a raw string only as a word of its own
 
 
@@ -124,6 +148,7 @@ def main():
     TAG = sys.argv[1]
     mp = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
     NOTATION = mp.get('notation', {})                 # the local notations renamed by the review: old word -> new word
+    RECORDED = frozenset((d['cur'], d['new']) for d in mp['dec'].values() if d['new'] != d['cur'])    # declarations and fields
     tot = collections.Counter(); bad = []
     for pr in PD:
         new = f'{W2}/trees/{TAG}/{pr}'; old = f'{WORK}/trees/final/{pr}'
@@ -146,11 +171,13 @@ def main():
                 tot['files changed'] += 1
                 la = a.split('\n'); lb = b.split('\n')
                 if len(la) != len(lb): bad.append((pr, ro, f'line count {len(la)} -> {len(lb)}')); continue
-                ca = cut_lines(a); cb = cut_lines(b)
+                try: ca = cut_lines(a); cb = cut_lines(b)
+                except Unsupported as e: bad.append((pr, ro, str(e))); continue
                 for i, (x, y) in enumerate(zip(la, lb)):
                     if x == y: continue
                     tot['lines changed'] += 1
-                    why = pair_problem(ca[i], cb[i])
+                    why = pair_problem(ca[i], cb[i], RECORDED)
+                    if not why: tot['keywords as names, by a recorded renaming'] += sum(u != v and (u in KEYWORDS or v in KEYWORDS) for u, v in zip(ca[i][0], cb[i][0]))
                     if why and any(f'notation "{o}" =>' in x and x.replace(f'notation "{o}" =>', f'notation "{n}" =>') == y for o, n in NOTATION.items()):
                         tot['declarations of a renamed notation'] += 1; continue      # its name is the string of its declaration
                     if why: bad.append((pr, ro, i + 1, why, x[:120], y[:120]))

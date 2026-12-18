@@ -4,8 +4,19 @@
 # been regenerated, and apply_tree.sh refuses a tree without it: an incomplete tree is never copied over the sources.
 set -euo pipefail
 W=/home/claude/grh/levent/rename2; TAG=$1; shift
-mkdir -p "$W/trees/$TAG" "$W/logs/tool-$TAG" "$W/data/localscan"
-rm -f "$W/trees/$TAG/.complete"
+# Projects of an earlier run under this tag are removed below. So the tag is a plain name, and trees/<tag> is a real
+# directory directly under trees/ (not a symbolic link, which would lead the removal into another tree), as is each
+# project directory that is removed; all of this is checked before anything is removed.
+case "$TAG" in ''|*[!A-Za-z0-9_-]*) echo "refused: the tag must be letters, digits, - or _" >&2; exit 1;; esac
+T="$W/trees/$TAG"
+for part in "$W/trees" "$T"; do [ ! -L "$part" ] || { echo "refused: $part is a symbolic link" >&2; exit 1; }; done
+mkdir -p "$T" "$W/logs/tool-$TAG" "$W/data/localscan"
+[ "$(realpath "$T")" = "$(realpath "$W/trees")/$TAG" ] || { echo "refused: trees/$TAG does not resolve to a directory directly under trees/" >&2; exit 1; }
+for f in "$T/.complete" "$T/.manifest"; do [ ! -L "$f" ] || { echo "refused: $f is a symbolic link" >&2; exit 1; }; done
+for p in $(cut -f1 /home/claude/alpoge-lean-readable/tools/projects.tsv); do
+  [ ! -L "$T/$p" ] || { echo "refused: trees/$TAG/$p is a symbolic link" >&2; exit 1; }
+done
+rm -f "$T/.complete" "$T/.manifest"
 n=0
 for p in $(cut -f1 /home/claude/alpoge-lean-readable/tools/projects.tsv); do
   rm -rf "$W/trees/$TAG/$p"; log="$W/logs/tool-$TAG/$p.log"
@@ -16,5 +27,5 @@ for p in $(cut -f1 /home/claude/alpoge-lean-readable/tools/projects.tsv); do
   head -2 "$log" | cut -c1-300; n=$((n+1))
 done
 [ "$n" -eq 15 ] || { echo "FAILED: $n projects regenerated, not 15" >&2; exit 1; }
-date -u +"%Y-%m-%dT%H:%M:%SZ $n projects" > "$W/trees/$TAG/.complete"
+date -u +"%Y-%m-%dT%H:%M:%SZ $n projects" > "$T/.complete.tmp" && mv -f "$T/.complete.tmp" "$T/.complete"
 echo regenerated $TAG
