@@ -6,7 +6,8 @@ import sys; sys.path.insert(0, '/home/claude/grh/levent/rename/tool'); sys.path.
 from common import *
 from rename import Namer
 import shutil
-W2 = '/home/claude/grh/levent/rename2'; OUT = sys.argv[1] + '/names'; os.makedirs(OUT, exist_ok=True)
+W2 = '/home/claude/grh/levent/rename2'; WT = sys.argv[1]; OUT = WT + '/names'; os.makedirs(OUT, exist_ok=True)
+import re, subprocess, csv, collections
 R = json.load(open(WORK + '/data/review.json'))
 mp = pickle.load(open(W2 + '/data/map-new.pkl', 'rb')); F = pickle.load(open(WORK + '/data/map-final.pkl', 'rb'))
 M = load_master(); VAR = pickle.load(open(WORK + '/data/variants.pkl', 'rb'))
@@ -103,6 +104,22 @@ for b12, x in sorted(mp.get('follow12', {}).items()):
     add(x['release'], M[x['other']]['kind'] if x['other'] in M else 'def', q.rpartition('.')[2], q, 'Project 12: as in the other projects', '', '', desc, b12)
     stats['project-12 rows'] += 1
 cols = ['release_name', 'kind', 'name', 'qualified_name', 'basis', 'confidence', 'differs_between_projects', 'description']
+# ---- a qualified name on more than one row: only the cases decided and listed in data/same-name.tsv
+byq = collections.defaultdict(set)
+for r in rows.values(): byq[(r['qualified_name'], r['kind'] == 'namespace')].add(r['release_name'])
+shared = {q: v for (q, _), v in byq.items() if len(v) > 1}
+SAME = {r['qualified_name']: r for r in csv.DictReader(open(W2 + '/data/same-name.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)}
+assert set(shared) == set(SAME), ('qualified names on more than one row', sorted(set(shared) ^ set(SAME)))
+for q, r in SAME.items():
+    assert shared[q] == set(r['release_names'].split(' | ')), (q, shared[q])
+    if r['case'] == 'private copies':                # every declaration of that name in the tree is private, and each file has one
+        last = q.rpartition('.')[2]; pat = re.compile(r'^(private )?(?:theorem|lemma|def|abbrev|instance) ' + re.escape(last) + r'\b', re.M)
+        hits = subprocess.run(['grep', '-rlE', '--include=*.lean', r'^(private )?(theorem|lemma|def|abbrev|instance) ' + last + r'\b', WT + '/projects'], capture_output=True, text=True).stdout.split()
+        assert hits, q
+        for f in hits:
+            m = pat.findall(open(f, encoding='utf-8').read()); assert m == ['private '], (q, f, m)
+        desc = {(x['kind'], x['basis'], x['description']) for x in rows.values() if x['qualified_name'] == q}; assert len(desc) == 1, (q, desc)
+print('qualified names on more than one row, all listed in same-name.tsv:', len(shared))
 with open(OUT + '/renames.tsv', 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f, delimiter='\t', lineterminator='\n', quoting=csv.QUOTE_NONE, escapechar='\\')
     w.writerow(cols)

@@ -11,7 +11,8 @@ This program starts from what the page asks for. For every view of views.json an
 
 * the view is marked ready, its graph exists and names the view's project, and explorer/data/views/ holds the
   directories of the listed views and no other;
-* the payload of the file exists;
+* the payload of the file exists and can be read whole: the complete gzip stream, as JSON, with a path and with
+  links in fours whose targets are in its two lists;
 * the payload's path is a relative path below projects/, written without `.` or `..`, and is
   projects/<a project>/src/<the view's file>.lean;
 * the Lean file at that path exists (a link that leads out of projects/ does not count);
@@ -57,13 +58,21 @@ if len(set(ids)) != len(ids): problem('views.json lists a view twice')
 on_disk = sorted(os.listdir(os.path.join(data, 'views')))
 if on_disk != sorted(set(map(str, ids))): problem('explorer/data/views/ holds', len(on_disk), 'directories and views.json lists', len(ids), 'views, not the same ones')
 
-payload_path = {}                                   # hash -> the path its payload names, or None if there is no payload
+payload_path = {}                # hash -> the path its payload names; None if there is no payload, False if it cannot be used
 def path_of(h):
+    """Reads the whole payload, as the page does: the complete gzip stream, as JSON, with a path (or the text itself)
+    and the links, in fours, pointing into its two lists of targets."""
     if h not in payload_path:
         f = os.path.join(data, 'src', h[:2], h + '.json.gz'); payload_path[h] = None
         if os.path.isfile(f):
-            with gzip.open(f, 'rt', encoding='utf-8') as g: m = re.match(r'\{\s*"path"\s*:\s*("(?:[^"\\]|\\.)*")', g.read(4000))
-            payload_path[h] = json.loads(m.group(1)) if m else False
+            try:
+                with gzip.open(f, 'rt', encoding='utf-8') as g: d = json.load(g)
+                links, tg, ext = d['links'], d['tg'], d['ext']
+                ok = (isinstance(d, dict) and isinstance(d.get('path'), str) and isinstance(links, list) and len(links) % 4 == 0
+                      and isinstance(tg, list) and isinstance(ext, list) and all(isinstance(x, int) for x in links)
+                      and all(-len(ext) <= t < len(tg) for t in links[3::4]))
+            except (OSError, EOFError, ValueError, KeyError, TypeError) as e: ok = False
+            payload_path[h] = d['path'] if ok else False
     return payload_path[h]
 
 
@@ -90,7 +99,7 @@ for v in views:
         elif digest(p) is not None and digest(own) != digest(p): differ.add((own, p))
 
 for h in sorted(absent)[:5]: problem('a view asks for the payload', h, 'which does not exist')
-for h in sorted(nopath)[:5]: problem('no path at the head of the payload', h)
+for h in sorted(nopath)[:5]: problem('the payload', h, 'cannot be read whole, or has no path or links that do not fit')
 for h, p in sorted(badpath)[:5]: problem('not a Lean file below projects/:', p, 'in the payload', h)
 for vid, rel, p in sorted(notfile)[:5]: problem('view', vid, 'asks for', rel, 'and the payload names', p)
 for own, p in sorted(differ)[:5]: problem(own, 'is not the same text as', p, 'which the payload names')
@@ -104,7 +113,7 @@ for f in odd[:5]: problem('not a payload in its place:', os.path.relpath(f, repo
 problems += max(0, len(odd) - 5)
 
 print(f'views: {len(views)} | their files: {nfiles} | payloads they ask for: {len(asked)} | absent: {len(absent)}')
-print(f'paths of those payloads: unreadable {len(nopath)} | not a Lean file below projects/ {len(badpath)} | not the file the view asks for {len(notfile)}')
+print(f'payloads that cannot be read whole: {len(nopath)} | paths: not a Lean file below projects/ {len(badpath)} | not the file the view asks for {len(notfile)}')
 print(f'Lean files the payloads name: {len({p for p in payload_path.values() if p}) } | missing: {len(missing)}')
 print(f"files missing from the view's own project: {len(own_missing)} | there with a text other than the payload's file: {len(differ)}")
 print(f'payloads that no view names: {len(names - asked)} of {len(names)}')

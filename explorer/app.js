@@ -1105,7 +1105,8 @@ function renderDecl(i) {
 // names.  The descriptions are editorial summaries, shown here and not in the Lean files.
 const namesP = loadGz('data/names.json.gz').catch(() => ({d: {}, ns: {}, f: {}}));
 function descHtml(N, i) {
-  const n = G.name[i], d = N.d[n], fs = N.f[n]; let h = '';
+  const n = G.name[i], fs = N.f[n]; let d = N.d[n], h = '';
+  if (d && !Array.isArray(d)) d = d[G.orig[i]];       // one name for several declarations of the release: the entry of this one
   if (d) h += `<div class="note desc">${esc(d[2])} <span class="basis" title="How the name was chosen. The description is an editorial summary, not the authors’.">name: ${esc(d[1].toLowerCase())}</span></div>`;
   if (fs) h += `<details class="desc"><summary>Fields · ${fs.length}</summary><ul class="list">` + fs.map(([a, t]) => `<li><code>${esc(a)}</code> ${esc(t)}</li>`).join('') + '</ul></details>';
   const ps = n.split('.');

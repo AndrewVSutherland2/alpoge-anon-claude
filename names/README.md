@@ -64,7 +64,13 @@ editorial summaries, written and checked against the source by Claude readers; t
 Lean text is the authority. No docstrings or comments were added to the Lean files. Some descriptions still spell a
 name as it was before the final renaming. One namespace has one row for two words: the edition called it
 `FourTermSeventhPowers` in project 12 and `ChildParentTheory` in project 04, and it is now `ValuationComplexes` in
-both.
+both. A qualified name stands on two rows in two cases, where two declarations of the release now have one name
+([`tools/inherited-words/same-name.tsv`](../tools/inherited-words/same-name.tsv)):
+`ArithmeticProofFramework.SubmoduleSystem.ClosedImpl.pi` is one private theorem that has one release name in
+projects 01 to 13 and another in projects 14 and 15, and no project has both; and
+`Arithmetic.AbelianHeights.continuousOn_theta` is a private lemma of which projects 01, 03 and 15 hold copies with
+the same statement in different files, under two release names. `release_name` identifies a row; `qualified_name`
+does not in these two cases.
 
 **`final-modules.tsv`** (35,420 rows; steps 4 and 5). Columns `release_module`, `path`, `projects`, `used_by_all_56_proofs`.
 Each distinct `P`, `Q` and `R` module of the release, its path under `src/` in every project that contains it, the

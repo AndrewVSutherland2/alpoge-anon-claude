@@ -173,7 +173,22 @@ for n in names_all:
     if not under12(n): img[ren(n)].append(n)
 col = {k: v for k, v in img.items() if len(v) > 1}
 newcol = {k: v for k, v in col.items() if len({old(x) for x in v}) > 1}
-for k, v in sorted(newcol.items()): issues.append(('merge', 'collision', k, ' <= ' + ' | '.join(sorted(v)[:4])))
+# one name for two declarations of the release, by decision (data/same-name.tsv: qualified_name, release_names, case, note).
+# `different projects`: checked here against the constants of each project; `private copies`: checked on the tree by gen_names2.py.
+SAME = {}
+if os.path.exists(W2 + '/data/same-name.tsv'):
+    SAME = {r['qualified_name']: r for r in csv.DictReader(open(W2 + '/data/same-name.tsv', encoding='utf-8', newline=''), delimiter='\t', quoting=csv.QUOTE_NONE)}
+    per_project = {pr: pickle.load(open(f'{WORK}/data/index-{pr}.pkl', 'rb'))[0] for pr in PD if os.path.exists(f'{WORK}/data/index-{pr}.pkl')}
+for k, v in sorted(newcol.items()):
+    r = SAME.get(k); rel = {dec[x]['release'] for x in v if x in dec}
+    if r and len(rel) == len(v) and rel == set(r['release_names'].split(' | ')):
+        if r['case'] == 'different projects':
+            both = sorted(pr for pr, names in per_project.items() if sum(x in names for x in v) > 1)
+            if both: issues.append(('merge', 'same name, but in one project', k, ' '.join(both))); continue
+        elif r['case'] != 'private copies': issues.append(('merge', 'same name: unknown case', k, r['case'])); continue
+        stats['one name for two declarations, by decision'] += 1; continue
+    issues.append(('merge', 'collision', k, ' <= ' + ' | '.join(sorted(v)[:4])))
+for k in sorted(set(SAME) - set(newcol)): issues.append(('merge', 'same-name.tsv lists a name that is not shared', k, ''))
 if follow12 or twin12:
     img12 = collections.defaultdict(list)
     for n in pickle.load(open(WORK + '/data/index-project-12.pkl', 'rb'))[0]: img12[ren(n)].append(n)
