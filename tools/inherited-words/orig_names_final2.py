@@ -117,12 +117,18 @@ def generated(x):
     return None
 def last_component(x):
     m_ = PRIV.match(x); return re.findall(r'«[^»]*»|[^.«]+', m_.group(3) if m_ else x)[-1]
+from shape import code_only                      # the lexer of shape.py: comments, strings and characters blanked, lines kept
 _src = {}
+def read_source(path):
+    """The lines of a Lean file as code: what stands in a comment, a string or a character is blanked, so that a
+    declaration that is commented out is none; and the marks « » are taken off, so that a name written between them
+    reads as the name it is. Every test below that asks what a file declares or writes goes through this."""
+    return code_only(open(path, encoding='utf-8').read()).replace('«', '').replace('»', '').split('\n')
 def source(mod, lines):
-    """The text of those lines (the first line is 1) of the repository's file of a final module, or None."""
+    """The code on those lines (the first line is 1) of the repository's file of a final module, or None."""
     if mod not in _src:
         f_ = f'{REPO}/projects/{PD_[P]}/src/{mod.replace(".", "/")}.lean'
-        _src[mod] = open(f_, encoding='utf-8').read().split('\n') if os.path.isfile(f_) and not os.path.islink(f_) else None
+        _src[mod] = read_source(f_) if os.path.isfile(f_) and not os.path.islink(f_) else None
     return None if _src[mod] is None or lines is None else '\n'.join(_src[mod][lines[0] - 1:lines[1]])
 CODE = r'[A-Za-z]\d{6}'
 def gen_rel(n):
@@ -133,14 +139,14 @@ def gen_rel(n):
     last = last_component(n)
     return g if (re.search(CODE, last) or re.search(r'[A-Z]_M\d{5}', last)) and not re.fullmatch(CODE, last) else None      # P_M12345, Q_M12345: a module
 def gen_fin(f):
-    """Is the name f of the final build generated? Not by its beginning alone: it must not be written on the lines of
+    """Is the name f of the final build generated? Not by its beginning alone: it must not be written in the code on the lines of
     its declaration in the repository's file (`theorem termGt` is written there; `termNatPolyX`, made by a notation,
     and the name Lean gives an instance without one, are not)."""
     g = generated(f)
     if g in (None, 'hygienic'): return g
     text = source(fin[f][0], fin[f][2])
     if text is None: return None
-    return None if re.search(r"(?<![A-Za-z0-9_'!?«])" + re.escape(last_component(f).strip('«»')) + r"(?![A-Za-z0-9_'!?»])", text) else g
+    return None if re.search(r"(?<![A-Za-z0-9_'!?])" + re.escape(last_component(f).strip('«»')) + r"(?![A-Za-z0-9_'!?])", text) else g      # written there, with or without « »
 ia = collections.defaultdict(list); ib = collections.defaultdict(list)
 for n, v in rel_left.items():
     if v[2] is not None and gen_rel(n): ia[v].append(n)
