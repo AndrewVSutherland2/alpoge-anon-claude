@@ -17,7 +17,8 @@ holds; otherwise the program reports why on stderr and ends with status 1, havin
   * no match is of another kind, and none sits on other lines or in another module, except in an edited
     file or for one of the declarations listed in declared-twice.tsv: a theorem that stands in two files which no
     proof imports together, so that each build's extraction records one of them. The table gives the two files and
-    the lines, and the repository must have the declaration, under its full name, at both;
+    the lines, and Lean's own record of the final build (the .ilean of each of the two files) must list the
+    declaration, under its full name, on exactly those lines;
   * only names that Lean generates (an instance without a name, a helper of a macro or a notation, a hygienic name)
     are matched by position, each with one of the same kind of generated name, in the same module, of the same kind,
     on the same lines; none is paired by the order of the names. That a name is generated is not taken from how it
@@ -208,36 +209,33 @@ for key, fs in jb.items():
     if len(fs) == 1 and len(ns) == 1: out[fs[0]] = ns[0]; bylast += 1; fin_left.pop(fs[0]); rel_left.pop(ns[0]); check(ns[0], fs[0])
 badmod = sum(1 for fm, m in mods.items() if allmods.get(fm, fm) != m)
 # ---- the check: what must hold before any mapping is printed
-# a declaration as Lean reads it: attributes, modifiers, the keyword and the name, with any white space or line breaks between them
-DECL = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t\n]*)*((?:(?:private|protected|noncomputable|unsafe|partial|nonrec|scoped|local)[ \t\n]+)*)"
-                  r"(theorem|lemma|def|abbrev|instance|structure|class|inductive|opaque|axiom)[ \t\n]+([^\s:({\[⦃]+)", re.M)
-def declared_at(mod, lines, name):
-    """Does the repository's file of that module declare this name, as a theorem that is not private, on exactly those
-    lines (the first line is 1)? The first declaration that begins on them must be a `theorem` or `lemma` without
-    `private` and have this full name: the namespaces open at that line, read from the `namespace`, `section` and
-    `end` lines above it, followed by the name as it is written there."""
-    text = source(mod, lines)
-    if text is None: return False
-    m_ = DECL.search(text)
-    if m_ is None or m_.group(2) not in ('theorem', 'lemma') or 'private' in m_.group(1).split(): return False
-    stack = []                                           # (keyword, name) of what is open above the declaration
-    for l in _src[mod][:lines[0] - 1 + text[:m_.start()].count('\n')]:
-        o_ = re.match(r'^(namespace|section)(?:[ \t]+(\S+))?[ \t]*(?:--.*)?$', l); e_ = re.match(r'^end(?:[ \t]+(\S+))?[ \t]*(?:--.*)?$', l)
-        if o_: stack.append((o_.group(1), o_.group(2) or ''))
-        elif e_:
-            if not stack or stack[-1][1] != (e_.group(1) or ''): return False      # not the plain nesting this reading understands
-            stack.pop()
-    written = m_.group(3)
-    full = written[len('_root_.'):] if written.startswith('_root_.') else '.'.join([n_ for k_, n_ in stack if k_ == 'namespace'] + [written])
-    x_ = PRIV.match(name); return full == (x_.group(3) if x_ else name)
+_ilean = {}
+def lean_decls(mod):
+    """What Lean itself recorded as declared in a module of the final build: the full name of each declaration with its
+    first and last line (lines from 1), from the module's .ilean in the build's archive; None if there is no such
+    record. A private declaration stands there under its private name, one in another namespace under that name, and
+    one in a comment not at all: no reading of the source by patterns is needed, or done."""
+    if mod not in _ilean:
+        z = subprocess.Popen(['zstd', '-dc', f'{L}/v6/results/{P}/explore/ileans.tar.zst'], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        t = subprocess.run(['tar', '-xOf', '-', './' + mod.replace('.', '/') + '.ilean'], stdin=z.stdout, capture_output=True)
+        z.stdout.close(); z.wait()
+        _ilean[mod] = None
+        if t.returncode == 0:
+            try:
+                d_ = json.loads(t.stdout.decode('utf-8'))
+                if d_.get('module') == mod: _ilean[mod] = {n_: (v_[0] + 1, v_[2] + 1) for n_, v_ in d_['decls'].items()}
+            except (ValueError, KeyError, TypeError, IndexError): pass
+    return _ilean[mod]
+def lean_declares(mod, lines, name):
+    d_ = lean_decls(mod); return d_ is not None and lines is not None and d_.get(name) == tuple(lines)
 # declared twice: only the declarations of declared-twice.tsv (release name; the two release modules with their lines),
-# and only if the repository has the declaration, under its full name, at both places, on the lines the builds give
+# and only if Lean's record of the final build has the declaration, under its full name, in both files on those lines
 def differs(x): return {mod for mod, _ in x[2] ^ x[3]}         # the modules of the places that one build has and the other has not
 def listed_twice(x):
     n, f, PA, PB = x; places = PA | PB
     return (n in TWICE and len(places) == 2 and {k for _, k, _ in rel_all[n]} | {k for _, k, _ in fin_all[f]} == {'thm'}
             and {(allmods.get(mod, mod), f'{r[0]}-{r[1]}') for mod, r in places} == TWICE[n]
-            and all(declared_at(mod, r, f) for mod, r in places))
+            and all(lean_declares(mod, r, f) for mod, r in places))
 twice = [x for x in badex if not differs(x) <= edited and listed_twice(x)]
 moved = [x for x in badex if not differs(x) <= edited and x not in twice]
 # what the patch wrote: for each edited file of this project (by its final module), the lines of the file that are the
@@ -289,7 +287,7 @@ if stray_fin: failures.append(f'{len(stray_fin)} constants of the final build ha
 if stray_rel: failures.append(f'{len(stray_rel)} constants of the release are not found and are not of a declaration the patch of edits wrote, e.g. {sorted(stray_rel)[:3]}')
 if dup: failures.append(f'{len(dup)} release names are given to more than one constant, e.g. {dup[:3]}')
 if bad_kind: failures.append(f'{bad_kind} name matches are of another kind')
-if moved: failures.append(f'{len(moved)} name matches outside the edited files sit on other lines or in another module, and are not a declaration of declared-twice.tsv that the repository has at both places, e.g. {[x[1] for x in moved[:3]]}')
+if moved: failures.append(f'{len(moved)} name matches outside the edited files sit on other lines or in another module, and are not a declaration of declared-twice.tsv that Lean recorded in both of its files, e.g. {[x[1] for x in moved[:3]]}')
 if guessed: failures.append(f'{guessed} constants on the same lines could be paired only by the order of their names')
 if badmod: failures.append(f'{badmod} module paths disagree with names/final-modules.tsv')
 if not failures:
