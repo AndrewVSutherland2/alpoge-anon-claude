@@ -8,7 +8,7 @@ noncomputable section
 namespace Corollaries.Curves.OfAdjoinSimpleEqTopTraceTheory
 open NumberField Module Polynomial IntermediateField Arithmetic.V Arithmetic.V.EffectiveForm AbcStatement Corollaries.ModelValuationSubringFieldAdjoinData
 
-section CoeffCondition
+section Auxiliary
 variable {F : Type} [Field F] [NumberField F]
 
 def CorollariesCurvesCondition_20 (G : ℕ → ℕ) (g k : ℕ) (H : ℝ) (p : F[X]) : Prop :=
@@ -237,6 +237,6 @@ theorem leRflAddMem_6 (hG : IsGrowthFunction G) (hH : 0 ≤ H) {D N Q : F[X]} {k
         mul_le_mul_of_nonneg_left hc (by positivity)
     _ = _ := by push_cast; ring
 
-end CoeffCondition
+end Auxiliary
 
 end Corollaries.Curves.OfAdjoinSimpleEqTopTraceTheory

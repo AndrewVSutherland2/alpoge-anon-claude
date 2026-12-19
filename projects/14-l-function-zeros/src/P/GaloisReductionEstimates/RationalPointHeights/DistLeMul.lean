@@ -48,7 +48,7 @@ theorem submoduleMatrix_160 {I J : Finset MixedAlphabetIndex} (hIJ : Disjoint I 
 
 end IntermediateFieldAlgebraicCondition_2
 
-section CondSuccCondition
+section Auxiliary
 
 variable {X : Type} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] [MulAction mixedRenamingGroup X] [IsIsometricSMul mixedRenamingGroup X]
   [SMulCommClass mixedRenamingGroup ℝ≥0 X] {Γ G : Type} [Fintype Γ] [AddCommGroup G] [Fintype G]
@@ -83,6 +83,6 @@ theorem distLeMul_66 {I J : Finset MixedAlphabetIndex} (hIJ : Disjoint I J) {T :
     _ = dist p u := dist_comm _ _
     _ ≤ 4 * δ := hpu
 
-end CondSuccCondition
+end Auxiliary
 
 end ArtinLSeries.FamilyOperations

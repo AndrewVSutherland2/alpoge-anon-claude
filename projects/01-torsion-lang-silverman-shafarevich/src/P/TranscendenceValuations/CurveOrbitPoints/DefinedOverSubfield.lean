@@ -99,7 +99,7 @@ theorem cutOutInWeightGtFalse : DefinedOverSubfield k₀ g fun _ => False :=
   ⟨1, (SubfieldWittVectorCondition.totalDegreeEqM (isHomogeneous_one _ _) one_ne_zero).1, fun _ => by simp⟩
 theorem DefinedOverSubfield.instLogDetMax_2 {p q : MvPolynomialCarrier L 2 → Prop} : DefinedOverSubfield k₀ g p → DefinedOverSubfield k₀ g q → DefinedOverSubfield k₀ g fun y => p y ∨ q y := fun ⟨G, a, b⟩ ⟨G', c, d⟩ =>
   ⟨G * G', a.mul c, fun y => by rw [map_mul, map_mul, mul_eq_zero, b, d]⟩
-theorem existsCutOutInWeightAeval (den : IsAlgClosedMvPolynomialCondition_2) (mapsToIdentity : AnalyticOnNhdMapsToCondition) [IsAlgClosed K] [IsAlgClosed L] [CharZero L] [Algebra K L] (c : IsAlgebraicSubfieldCondition k₀)
+theorem existsCutOutInWeightAeval (den : IsAlgClosedMvPolynomialCondition_2) (argumentInProof_484 : AnalyticOnNhdMapsToCondition) [IsAlgClosed K] [IsAlgClosed L] [CharZero L] [Algebra K L] (c : IsAlgebraicSubfieldCondition k₀)
     (f : FunctionFieldHeights.EncPrimrecCondition K 2) (d2 : 2 ≤ f.d)
     (h : ∀ (y : MvPolynomialCarrier L 2) a b, b < a → f.eNNRealIdentity^[a] y = f.eNNRealIdentity^[b] y → ∀ i j, (g.1 *ᵥ y) i / (g.1 *ᵥ y) j ∈ k₀)
     (A : ModelEmbZetaZetaData K 2) (A0Impl : A ≠ 0) (hA : ∀ E, Prime E → E ∣ A → ∃ q m, CurveOrbitUltraproduct.PderivGtCondition f q ∧ E ∣ (f.pow m).pull q) :
@@ -156,7 +156,7 @@ theorem existsCutOutInWeightAeval (den : IsAlgClosedMvPolynomialCondition_2) (ma
       (q2Impl.2.map (algebraMap K L)).aeval _ (EncPrimrecCondition.natDegreeNeEval g⁻¹).hom
     have v := primeBind g⁻¹ (ValuationHeightToolkit.ChowForms.irreducibleAlgebraMap (L := L) q1Impl.irreducible).prime
     obtain ⟨w, hw⟩ := it l
-    obtain ⟨r, tendstoGtAtTop, hr⟩ := mapsToIdentity L _ k₀ _ c v (.inr ⟨_, _, distIdentity_6 ((F.map k₀.subtype).isHomogeneousEqMatrix l)
+    obtain ⟨r, tendstoGtAtTop, hr⟩ := argumentInProof_484 L _ k₀ _ c v (.inr ⟨_, _, distIdentity_6 ((F.map k₀.subtype).isHomogeneousEqMatrix l)
       (d2.trans (Nat.le_self_pow analyticAtInProof.ne' _)), fun i α => by rw [← mapPowMapXEq, coeff_map]; exact Subtype.prop _,
       C (w ^ (1 * q.totalDegree)) * bind₁ (EncPrimrecCondition.natDegreeNeEval g⁻¹).F (map (algebraMap K L) s), MvPolynomial.funext fun y => by
         obtain ⟨y, rfl⟩ := mulVec_surjective_iff_isUnit.2 g.isUnit y

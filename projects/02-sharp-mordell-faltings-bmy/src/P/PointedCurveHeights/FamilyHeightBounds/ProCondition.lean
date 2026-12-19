@@ -169,12 +169,12 @@ theorem proCondition_2 : ProCondition_2 := by
   intro hG pull convergent clear rootIff g m M N hg
   obtain ⟨c, hc1, hc⟩ := rootIff (2 * g) m M N (by omega)
   refine ⟨c, hc1, ?_⟩
-  intro F K _ _ _ _ logHeightInProof_9 E _ _ j n pts σ ι μ s τ hτ hOrderDistinct hdisc fMembership primeFactorsInProof_6
+  intro F K _ _ _ _ logHeightInProof_9 E _ _ j n argumentInProof_498 σ ι μ s τ hτ hOrderDistinct hdisc fMembership primeFactorsInProof_6
   have hgen := ((hG.dimensionInProof_7 F K).1 _).2 ⟨logHeightInProof_9, rfl⟩
   obtain ⟨hA, -⟩ := hG.haveIPrime F K _ j hgen ⟨τ, hτ⟩
   obtain ⟨-, -, hfr⟩ := hG.cardLeDistBound F K _ j hgen ⟨τ, hτ⟩
   have hvImpl : ∀ x, (InfinitePlace.mk σ).1 x = ‖σ x‖ := fun x => InfinitePlace.apply σ x
-  obtain ⟨hModularFormIdentity, y, a, e, hHclearHdisc, hyWImpl, ha, hclear⟩ := clear F E g n m _ pts (InfinitePlace.mk σ).1 ι μ _ hdisc fMembership
+  obtain ⟨hModularFormIdentity, y, a, e, hHclearHdisc, hyWImpl, ha, hclear⟩ := clear F E g n m _ argumentInProof_498 (InfinitePlace.mk σ).1 ι μ _ hdisc fMembership
   obtain ⟨Ψ, J, y₀, z₀, hΨ, hchain, hvalImpl, pairInProof_27⟩ := pull F E g _ (InfinitePlace.mk σ).1 ι μ hg hOrderDistinct hModularFormIdentity
   obtain ⟨B, ev, hconv⟩ := existsArithmeticSmoothCurve convergent
   obtain ⟨hNormLeOne, hMulDistinct_3, hB⟩ := id hconv

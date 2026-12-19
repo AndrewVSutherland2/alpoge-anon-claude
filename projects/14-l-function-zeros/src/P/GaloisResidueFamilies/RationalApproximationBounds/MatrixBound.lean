@@ -7,13 +7,13 @@ public import Mathlib
 noncomputable section
 namespace ArtinLSeries.QuantitativeNeZeroSubmoduleDepthData.InvEqOneDivInvNonnegTheory
 
-theorem matrixBound_156 {d algebraMapInProof submoduleInProof_30 BbImpl e₁ e G Λ M S₀ matrixInProof_38 S : ℝ} (hd1Impl : 1 ≤ d) (hdc : d ≤ algebraMapInProof) (hcM : algebraMapInProof ≤ M)
+theorem matrixBound_156 {d algebraMapInProof submoduleInProof_30 BbImpl e₁ e G Λ M S₀ argumentInProof_485 S : ℝ} (hd1Impl : 1 ≤ d) (hdc : d ≤ algebraMapInProof) (hcM : algebraMapInProof ≤ M)
     (hR1 : 1 ≤ submoduleInProof_30) (primeCondition_23 : submoduleInProof_30 ≤ M) (hB0 : 0 ≤ BbImpl) (hMBound_8 : BbImpl ≤ M) (he₁ : 0 < e₁) (hOneBound_63 : e₁ ≤ 1)
     (hOneLePow_2 : 1 ≤ e₁ * M ^ 3) (he : 0 < e) (he1 : e ≤ 1) (hOneLeMul_6 : 1 ≤ e * M) (hG0Impl : 0 ≤ G) (hGLeMul : G ≤ M) (hM : 100 ≤ M)
     (hΛ : M ^ 20 ≤ Λ) (hCardIdentity_4 : S₀ = d * (submoduleInProof_30 + 2))
-    (hHt : matrixInProof_38 = d * BbImpl + algebraMapInProof * d * S₀ * Real.log (2 * S₀ / e₁)) (hS : S = 2 * S₀ + G + 2 * e) :
-    d * (8 * S₀ * d ^ 3 * matrixInProof_38) / e ^ 3 ≤ Λ ∧
-      d * (matrixInProof_38 + G + algebraMapInProof * S * (2 * S / e)) / (e ^ 2 / (8 * S) * Λ) ≤ 1 / 2 := by
+    (hHt : argumentInProof_485 = d * BbImpl + algebraMapInProof * d * S₀ * Real.log (2 * S₀ / e₁)) (hS : S = 2 * S₀ + G + 2 * e) :
+    d * (8 * S₀ * d ^ 3 * argumentInProof_485) / e ^ 3 ≤ Λ ∧
+      d * (argumentInProof_485 + G + algebraMapInProof * S * (2 * S / e)) / (e ^ 2 / (8 * S) * Λ) ≤ 1 / 2 := by
   have hM1 : 1 ≤ M := by linarith
   have hM0Impl : 0 < M := by linarith
   have hd0Impl : 0 ≤ d := by linarith
@@ -35,8 +35,8 @@ theorem matrixBound_156 {d algebraMapInProof submoduleInProof_30 BbImpl e₁ e G
       _ = 6 * M ^ 5 := by ring
   have argumentInProof_397 : Real.log (2 * S₀ / e₁) ≤ 6 * M ^ 5 := by
     have := Real.log_le_sub_one_of_pos hq0Impl; linarith
-  have hMatrixIdentity_11 : 0 ≤ matrixInProof_38 := by rw [hHt]; positivity
-  have hMatrixEqBy_31 : matrixInProof_38 ≤ 19 * M ^ 9 := by
+  have hMatrixIdentity_11 : 0 ≤ argumentInProof_485 := by rw [hHt]; positivity
+  have hMatrixEqBy_31 : argumentInProof_485 ≤ 19 * M ^ 9 := by
     rw [hHt]
     have h1 : d * BbImpl ≤ M * M := mul_le_mul hMulBound_28 hMBound_8 hB0 hM0Impl.le
     have h2 : algebraMapInProof * d * S₀ * Real.log (2 * S₀ / e₁) ≤ M * M * (3 * M ^ 2) * (6 * M ^ 5) :=
@@ -47,11 +47,11 @@ theorem matrixBound_156 {d algebraMapInProof submoduleInProof_30 BbImpl e₁ e G
     have h4 : M * M * (3 * M ^ 2) * (6 * M ^ 5) = 18 * M ^ 9 := by ring
     linarith
   constructor
-  · have hnum : d * (8 * S₀ * d ^ 3 * matrixInProof_38) ≤ M * (8 * (3 * M ^ 2) * M ^ 3 * (19 * M ^ 9)) :=
+  · have hnum : d * (8 * S₀ * d ^ 3 * argumentInProof_485) ≤ M * (8 * (3 * M ^ 2) * M ^ 3 * (19 * M ^ 9)) :=
       mul_le_mul hMulBound_28 (mul_le_mul (mul_le_mul (by linarith) (pow_le_pow_left₀ hd0Impl hMulBound_28 3) (by positivity)
         (by positivity)) hMatrixEqBy_31 hMatrixIdentity_11 (by positivity)) (by positivity) hM0Impl.le
     have hPowIdentity_476 : (456 : ℝ) ≤ M ^ 2 := by nlinarith
-    calc d * (8 * S₀ * d ^ 3 * matrixInProof_38) / e ^ 3 = d * (8 * S₀ * d ^ 3 * matrixInProof_38) * e⁻¹ ^ 3 := by
+    calc d * (8 * S₀ * d ^ 3 * argumentInProof_485) / e ^ 3 = d * (8 * S₀ * d ^ 3 * argumentInProof_485) * e⁻¹ ^ 3 := by
           rw [div_eq_mul_inv, inv_pow]
       _ ≤ (M * (8 * (3 * M ^ 2) * M ^ 3 * (19 * M ^ 9))) * M ^ 3 :=
           mul_le_mul hnum (pow_le_pow_left₀ hInvNonnegIdentity_7 hie 3) (by positivity) (by positivity)
@@ -72,14 +72,14 @@ theorem matrixBound_156 {d algebraMapInProof submoduleInProof_30 BbImpl e₁ e G
       mul_le_mul (mul_le_mul hcM    hSM hS0.le hM0Impl.le) hPowEqLeRfl hMulIdentity_399 (by positivity)
     have frameInProof_17 : G ≤ M ^ 9 := hGLeMul.trans (le_self_pow₀ hM1 (by norm_num))
     have hLogEqMulLeMulOfNonnegLeft_3 : M ^ 6 ≤ M ^ 9 := pow_le_pow_right₀ hM1 (by norm_num)
-    have hinImpl : matrixInProof_38 + G + algebraMapInProof * S * (2 * S / e) ≤ 148 * M ^ 9 := by nlinarith
-    have hLogEqAddNonneg : 0 ≤ matrixInProof_38 + G + algebraMapInProof * S * (2 * S / e) := by positivity
-    have hA : d * (matrixInProof_38 + G + algebraMapInProof * S * (2 * S / e)) ≤ M * (148 * M ^ 9) := mul_le_mul hMulBound_28 hinImpl hLogEqAddNonneg hM0Impl.le
+    have hinImpl : argumentInProof_485 + G + algebraMapInProof * S * (2 * S / e) ≤ 148 * M ^ 9 := by nlinarith
+    have hLogEqAddNonneg : 0 ≤ argumentInProof_485 + G + algebraMapInProof * S * (2 * S / e) := by positivity
+    have hA : d * (argumentInProof_485 + G + algebraMapInProof * S * (2 * S / e)) ≤ M * (148 * M ^ 9) := mul_le_mul hMulBound_28 hinImpl hLogEqAddNonneg hM0Impl.le
     have hCardIdentity_13 : (2 * 9472 : ℝ) ≤ M ^ 6 := by
       have : (100 : ℝ) ^ 6 ≤ M ^    6 := pow_le_pow_left₀ (by norm_num) hM 6
       linarith
-    have key : d * (matrixInProof_38 + G + algebraMapInProof * S * (2 * S / e)) * (8 * S) * e⁻¹ ^ 2 ≤ Λ / 2 := by
-      calc d * (matrixInProof_38 + G + algebraMapInProof * S * (2 * S / e)) * (8 * S) * e⁻¹ ^ 2
+    have key : d * (argumentInProof_485 + G + algebraMapInProof * S * (2 * S / e)) * (8 * S) * e⁻¹ ^ 2 ≤ Λ / 2 := by
+      calc d * (argumentInProof_485 + G + algebraMapInProof * S * (2 * S / e)) * (8 * S) * e⁻¹ ^ 2
           ≤ (M * (148 * M ^ 9))     * (8 * (8 * M ^ 2)) * M ^ 2 :=
             mul_le_mul (mul_le_mul  hA (by linarith) (by positivity) (by positivity))
               (pow_le_pow_left₀     hInvNonnegIdentity_7 hie 2) (by positivity) (by positivity)
@@ -93,7 +93,7 @@ theorem matrixBound_156 {d algebraMapInProof submoduleInProof_30 BbImpl e₁ e G
     have hSneImpl : S ≠ 0 := hS0.ne'
     rw [div_le_iff₀ (by positivity)]
     have hk : 0 ≤ e ^ 2 / (8 * S)   := by positivity
-    generalize d * (matrixInProof_38 + G + algebraMapInProof * S * (2 * S / e)) = A at key ⊢
+    generalize d * (argumentInProof_485 + G + algebraMapInProof * S * (2 * S / e)) = A at key ⊢
     have hidImpl : A = A * (8 * S) * e⁻¹ ^ 2 * (e ^ 2 / (8 * S)) := by
       field_simp
     calc A = A * (8 * S) * e⁻¹ ^    2 * (e ^ 2 / (8 * S)) := hidImpl

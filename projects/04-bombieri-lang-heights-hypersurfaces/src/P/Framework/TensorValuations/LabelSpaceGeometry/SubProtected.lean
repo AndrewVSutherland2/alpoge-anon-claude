@@ -80,11 +80,11 @@ theorem subLeRexp [Nonempty V] {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → 
       rw [hφ.pow, hφ.pow]
       exact pow_le_pow_left₀ (hφ.valueNonneg_3 _) (matrixBound_171 h0 h hφ) k
   refine ⟨m, J, hm, hJImpl, ?_⟩
-  have evalEqFderiv : MvPolynomialSubmoduleSubgroupData J (tensorPower m (tensorPower k (push id S))) (tensorPower m (tensorPower k (push id T))) := by
+  have argumentInProof_463 : MvPolynomialSubmoduleSubgroupData J (tensorPower m (tensorPower k (push id S))) (tensorPower m (tensorPower k (push id T))) := by
     have := IsRationalTensorRestriction.mprInProof (S := R) (T := tensorPower m (tensorPower k (push id T))) hR
     rw [← hsum] at this
     exact this
-  exact (evalEqFderiv.left ((ofIsomorphicEquiv S m k).1.finrankBound.trans (((pushInProof_6 S).finrankEqSubmodule k).finrankEqSubmodule m))).right
+  exact (argumentInProof_463.left ((ofIsomorphicEquiv S m k).1.finrankBound.trans (((pushInProof_6 S).finrankEqSubmodule k).finrankEqSubmodule m))).right
     ((((pushInProof_9 T).finrankEqSubmodule k).finrankEqSubmodule m).trans (ofIsomorphicEquiv T m k).2.finrankBound)
 
 theorem MvPolynomialSubmoduleSubgroupData.detGtFromBlocks [Nonempty V] {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (h0 : T ≠ 0) {N J : ℕ}

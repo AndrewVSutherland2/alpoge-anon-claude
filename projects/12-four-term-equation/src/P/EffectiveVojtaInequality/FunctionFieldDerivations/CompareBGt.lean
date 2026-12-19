@@ -172,7 +172,7 @@ private lemma subgroupIffMatrix {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g :
     convert a4Impl using 2; ring
 
 theorem compareBGt : LiftEffectiveFormCondition_2 := by
-  intro compare G G' hL logHeightInProof_12 mvPolynomialDistinct contraction gate g X τ γ μ _ _ _ y c w hS K₀ _ _ hfg ι n aevalEqPolynomial T₀ hT B _ u
+  intro compare G G' hL logHeightInProof_12 argumentInProof_488 contraction gate g X τ γ μ _ _ _ y c w hS K₀ _ _ hfg ι n aevalEqPolynomial T₀ hT B _ u
     hnB hu hj
   classical
   have hG := hL.1
@@ -181,7 +181,7 @@ theorem compareBGt : LiftEffectiveFormCondition_2 := by
   let E : FieldCharZeroCharZeroQuotData := { K := X.K, τ := τ, y := y, indep := hS.indep }
   obtain ⟨ψ, S, hMemUnionLeft_11, hFc, hAbsoluteValue_5, hHinfty_2, hcon⟩ := contraction g X τ γ μ y c w hS K₀ hfg ι n aevalEqPolynomial T₀ hT B u hnB hu hj
   have flatAlgebraMap : FormsNcardCondition (G g) y S := cardLeCard hFc hHinfty_2
-  obtain ⟨hIndep_14, hF1Impl, hR1⟩ := mvPolynomialDistinct E (G g) γ c S
+  obtain ⟨hIndep_14, hF1Impl, hR1⟩ := argumentInProof_488 E (G g) γ c S
     ⟨by change card τ ≤ G^[1] g; omega, by change card γ ≤ G^[1] g; omega,
       fun j => algOfSize (hS.size.1 j) (by change g ≤ G^[1] g; omega)⟩ flatAlgebraMap
     (fun f hf => hS.base ▸ hAbsoluteValue_5 f hf)
@@ -201,7 +201,7 @@ theorem compareBGt : LiftEffectiveFormCondition_2 := by
   obtain ⟨hHgateGate, hFg, hgate⟩ := mvPolynomialDistinct_11 hG gate (sizedInProof hS hIdealDistinct_5) B' ξ hB'
     (fun β i => algOfSize (hu _ _) hIdealDistinct_5) (fun β => β.2)
   have hAddBoundIdentity_4 : g0Impl ≤ G g0Impl := by have := addBound_4 hG g0Impl; omega
-  obtain ⟨hIndepElim, hMap_2, hR2Impl⟩ := mvPolynomialDistinct E (G g0Impl) (γ ⊕ μ) (Sum.elim c w) hHgateGate
+  obtain ⟨hIndepElim, hMap_2, hR2Impl⟩ := argumentInProof_488 E (G g0Impl) (γ ⊕ μ) (Sum.elim c w) hHgateGate
     ⟨by change card τ ≤ G g0Impl; omega, by rw [Fintype.card_sum]; omega, fun l => by
       rcases l with j | l
       exacts [algOfSize (hS.size.1 j) (by omega), algOfSize (hS.size.2.1 l) (by omega)]⟩ hFg

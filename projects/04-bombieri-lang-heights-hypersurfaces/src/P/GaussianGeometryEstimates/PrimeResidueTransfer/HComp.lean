@@ -27,11 +27,11 @@ theorem hCompInProof (hV : SubmoduleConditionZSubmodule) (hZN : SubmodulePrimesC
     simpa using hg
   have h1Impl := onePointInfty_2 _ _ _ _ _ _ h1 hoff
   have h2 := hComp _ _ _ _ hE (IsBigOReflAsymptoticsTheory.only α)
-  have isOpenMemTarget := hZN S (fun _ : Unit => Z α) P (fun u => moveVar g (subalgebraInProof_4 u)) (E ∘ IsBigOReflAsymptoticsTheory.only α) (S.realInProof_14 + π) p
+  have argumentInProof_479 := hZN S (fun _ : Unit => Z α) P (fun u => moveVar g (subalgebraInProof_4 u)) (E ∘ IsBigOReflAsymptoticsTheory.only α) (S.realInProof_14 + π) p
     (Pi.single ((), j) 1) hP h1Impl h2 (by linarith)
   have hs : (∑ x, ((Pi.single ((), j) (1 : ℝ≥0) : Unit × Fin n → ℝ≥0) x : ℝ)) = 1 := by
     rw [← NNReal.coe_sum]; simp
-  rw [hs, one_mul] at isOpenMemTarget
+  rw [hs, one_mul] at argumentInProof_479
   have valuationEqOne_5 : g • S.ζ P subalgebraInProof_4 (Pi.single ((), j) 1) = S.ζ P (fun u => moveVar g (subalgebraInProof_4 u)) (Pi.single ((), j) 1) :=
     hZP.zMod_5 subalgebraInProof_4 _ g hE0.1
   have logDetEqMax : S.ζ P E (Pi.single (α, j) 1) = S.ζ P (E ∘ IsBigOReflAsymptoticsTheory.only α) (Pi.single ((), j) 1) :=
@@ -57,7 +57,7 @@ theorem hCompInProof (hV : SubmoduleConditionZSubmodule) (hZN : SubmodulePrimesC
           dist (g • S.ζ P subalgebraInProof_4 (Pi.single ((), j) 1)) (S.ζ P (E ∘ IsBigOReflAsymptoticsTheory.only α) (Pi.single ((), j) 1)) :=
           dist_triangle _ _ _
       _ ≤ S.eL + S.binEntropyBound (S.realInProof_14 + π + p) := by
-          exact add_le_add iso (by rw [valuationEqOne_5]; exact isOpenMemTarget)
+          exact add_le_add iso (by rw [valuationEqOne_5]; exact argumentInProof_479)
   calc dist (A.reduceFiltration P y) (S.ζ P E (Pi.single (α, j) ξ))
       ≤ dist (A.reduceFiltration P y) (A.reduceFiltration P (ξ • A.toGaussianGeometry.actFiltration g (S.lift (z α) j))) +
         dist (A.reduceFiltration P (ξ • A.toGaussianGeometry.actFiltration g (S.lift (z α) j))) (S.ζ P E (Pi.single (α, j) ξ)) :=

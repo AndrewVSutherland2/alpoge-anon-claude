@@ -165,7 +165,7 @@ theorem sMemEval (vEqZero : MatrixIsHomogeneousCondition) (natDegreeBound : Upda
   generalize hJImpl : y ^ 2 * evalInProof E ξ = J at hSigIdentity_2 J0Impl hG
   generalize hA : 1 + ∑ i, a i = A at hG
   have idealInProof_4 : algebraMap K M (G * G) * y ^ (2 * A) = J * J := by rw [hG, map_mul]; ring
-  have subgroupEquiv : G * G ∈ R (2 * A) := (hU _ _).2 fun O m => idealInProof_4 ▸ mul_mem (hSigIdentity_2 O m) (hSigIdentity_2 O m)
+  have argumentInProof_505 : G * G ∈ R (2 * A) := (hU _ _).2 fun O m => idealInProof_4 ▸ mul_mem (hSigIdentity_2 O m) (hSigIdentity_2 O m)
   have EvalEvalCondition := left_ne_zero_of_mul (idealInProof_4.trans_ne (mul_ne_zero J0Impl J0Impl))
   have γ : ∀ i, ξ i * Δ i J / J ∈ algebraMap K M '' {a | ∃ g ∈ R (2 * A), ∃ g' ∈ R (2 * A), a = g / g'} := fun i => by
     have u : y ^ 2 * evalInProof E (Function.update ξ i J) = J * Δ i J := by
@@ -183,12 +183,12 @@ theorem sMemEval (vEqZero : MatrixIsHomogeneousCondition) (natDegreeBound : Upda
       rw [Finset.sum_update_of_mem (Finset.mem_univ i), Finset.sdiff_singleton_eq_erase]
       omega
     have w : ξ i * (J * Δ i J) = algebraMap K M (g i * H) * y ^ (2 * A) := by rw [← u, hH, e i, map_mul, ← s, pow_add]; ring
-    refine ⟨_, ⟨g i * H, (hU _ _).2 fun O m => w ▸ mul_mem (sigInProof O m i) (u ▸ optionEquivLeftInProof_2 _ O m ((Function.forall_update_iff ξ fun _ x => x ∈ O).2 ⟨hSigIdentity_2 O m, fun l _ => sigInProof O m l⟩)), _, subgroupEquiv, rfl⟩, ?_⟩
+    refine ⟨_, ⟨g i * H, (hU _ _).2 fun O m => w ▸ mul_mem (sigInProof O m i) (u ▸ optionEquivLeftInProof_2 _ O m ((Function.forall_update_iff ξ fun _ x => x ∈ O).2 ⟨hSigIdentity_2 O m, fun l _ => sigInProof O m l⟩)), _, argumentInProof_505, rfl⟩, ?_⟩
     rw [map_div₀, div_eq_div_iff EvalEvalCondition J0Impl]
     refine mul_right_cancel₀ (pow_ne_zero (2 * A) y0Impl) ?_
     linear_combination -(ξ i * Δ i J) * idealInProof_4 - J * w
   refine ⟨2 * A, Nat.mul_le_mul_left 2 (hA ▸ Nat.add_le_add_left (by simpa using Finset.sum_le_card_nsmul Finset.univ a c fun i _ => ac i) 1), by omega,
-    (Submodule.ne_bot_iff _).2 ⟨_, subgroupEquiv, (map_ne_zero _).1 EvalEvalCondition⟩, by_contra fun sumLeMul => ?_⟩
+    (Submodule.ne_bot_iff _).2 ⟨_, argumentInProof_505, (map_ne_zero _).1 EvalEvalCondition⟩, by_contra fun sumLeMul => ?_⟩
   obtain ⟨i, algebraicIndependentElim⟩ : ∃ i, a i ≠ 0 := not_forall.1 fun q => n0 (Matrix.det_eq_zero_of_row_eq_zero none fun i => by
     rw [Matrix.of_apply, e i, q i, pow_zero, mul_one, algebraMapIdentity_6 isHomogeneousIdentity submoduleZMod]
     exact map_zero _)

@@ -137,11 +137,11 @@ theorem existsMatrixDep_2 [Fintype ρ] [Fintype κ] (hd : Disjoint I I') {x : κ
     have := mul_le_mul (hC.lastBound he) logInProof_153 (Real.log_natCast_nonneg m) (by positivity)
     simp only [logSampleCard] at *
     linarith [(hKj i).2, mul_le_mul_of_nonneg_left lc.2 hL.le]
-  · have totalDegreeIffEval := C.matrixDepBound_4 τ hτ (fun _ _ => Prod.ext_iff.2) hLoNonneg_2
+  · have argumentInProof_518 := C.matrixDepBound_4 τ hτ (fun _ _ => Prod.ext_iff.2) hLoNonneg_2
       (fun ⟨a, a'⟩ => by convert (hcnt a a').1)
       (fun i => β i - ioiLogUniv (x i) I j + L * (logSampleCard (I ∪ I') j - logSampleCard I j) - γ - L * Real.log lo)
-    simp only [hC.topIdentityEqRootIff he hL, sub_add_cancel, hγ] at totalDegreeIffEval
-    refine sub_le_iff_le_add'.2 (totalDegreeIffEval.trans (C.matrixDepBound_3 _ (by positivity) fun i => ?_))
+    simp only [hC.topIdentityEqRootIff he hL, sub_add_cancel, hγ] at argumentInProof_518
+    refine sub_le_iff_le_add'.2 (argumentInProof_518.trans (C.matrixDepBound_3 _ (by positivity) fun i => ?_))
     have := mul_le_mul_of_nonneg_right (hC.univLeLast he hL) (Real.log_natCast_nonneg m)
     have : 0 ≤ K * (dyadicScale j * (j + 1)) + e (Fin.last n) ^ 2 * Real.log (Fintype.card (SymbolAssignment I')) / L :=
       by positivity

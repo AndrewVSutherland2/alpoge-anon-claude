@@ -28,8 +28,8 @@ def MatrixCastAddCondition : Prop := ∀ (d n : ℕ) (R : (Fin d → ℤ) → (F
   (a : (Fin d → ℤ) → ℂ),
   (∀ p ∈ piFinsetIcc_2 d n, ∀ q ∈ piFinsetIcc_2 d n, ({submoduleInProof_2 : (Fin d → ℤ) × (Fin d → ℤ) |
     submoduleInProof_2.1 ∈ piFinsetIcc_2 d n ∧ submoduleInProof_2.2 ∈ piFinsetIcc_2 d n ∧ R p q submoduleInProof_2.1 submoduleInProof_2.2}.ncard : ℝ) ≤ K) →
-  (∀ r ∈ piFinsetIcc_2 d n, ∀ s ∈ piFinsetIcc_2 d n, ({natDegreeEqEval : (Fin d → ℤ) × (Fin d → ℤ) |
-    natDegreeEqEval.1 ∈ piFinsetIcc_2 d n ∧ natDegreeEqEval.2 ∈ piFinsetIcc_2 d n ∧ R natDegreeEqEval.1 natDegreeEqEval.2 r s}.ncard : ℝ) ≤ K) →
+  (∀ r ∈ piFinsetIcc_2 d n, ∀ s ∈ piFinsetIcc_2 d n, ({argumentInProof_493 : (Fin d → ℤ) × (Fin d → ℤ) |
+    argumentInProof_493.1 ∈ piFinsetIcc_2 d n ∧ argumentInProof_493.2 ∈ piFinsetIcc_2 d n ∧ R argumentInProof_493.1 argumentInProof_493.2 r s}.ncard : ℝ) ≤ K) →
   arithmeticInProof_49 d n R a ≤ K * arithmeticInProof_42 d n a ^ 2
 
 def ArithmeticCondition_70 : Prop := ∀ (d n : ℕ) (R S : (Fin d → ℤ) → (Fin d → ℤ) → (Fin d → ℤ) → (Fin d → ℤ) → Prop)

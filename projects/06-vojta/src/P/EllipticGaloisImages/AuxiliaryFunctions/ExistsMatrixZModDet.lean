@@ -225,14 +225,14 @@ theorem DetModularGroupCondition.existsMatrixZModDet_2 (hF : PrimeMatrixConditio
           (!![1, 0; 0, s] * !![1, 0; 0, s⁻¹]) * ψ * (!![1, 0; 0, s] * !![1, 0; 0, s⁻¹]) := by
         simp only [D, D', Matrix.mul_assoc]
       rw [h, hd₂, Matrix.one_mul, Matrix.mul_one]
-    let mapDomainEqDegree : {ψ : matrixZMod_2 p // ψ.det = t} × Fin (K + 1) ≃
+    let argumentInProof_483 : {ψ : matrixZMod_2 p // ψ.det = t} × Fin (K + 1) ≃
         {ψ : matrixZMod_2 p // ψ.det = t} × Fin (K + 1) :=
       { toFun := fun x => (⟨D x.1.1, (hDetIdentity_14 _).trans x.1.2⟩, x.2)
         invFun := fun x => (⟨D' x.1.1, (hDetIdentity_13 _).trans x.1.2⟩, x.2)
         left_inv := fun x => Prod.ext (Subtype.ext (hQParamNeZero _)) rfl
         right_inv := fun x => Prod.ext (Subtype.ext (hDD' _)) rfl }
-    let u : Equiv.Perm (Fin r) := (e.trans mapDomainEqDegree).trans e.symm
-    have hu : ∀ i, e (u i) = mapDomainEqDegree (e i) := fun i => by simp [u]
+    let u : Equiv.Perm (Fin r) := (e.trans argumentInProof_483).trans e.symm
+    have hu : ∀ i, e (u i) = argumentInProof_483 (e i) := fun i => by simp [u]
     have hMulEqMulLeMulOfNonnegLeft_3 : ∀ i k, σ (β i k) = β (u i) k := by
       intro i k
       have hmapImpl := H.mvPowerSeriesIdentity_4 ht (e i).1.2 σ hs hσ (hT _ (e i).1.2).1

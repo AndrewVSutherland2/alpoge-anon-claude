@@ -104,11 +104,11 @@ theorem rothCondition_4 (mvPolynomialNorm : AbelianHeights.NumberFieldIsGaloisCo
     (argumentInProof_160 : NumberFieldFinitePlaceCondition) (elimInProof_3 : AbelianHeightsPointsCondition) (good : PointsCondition_6) (valuationIdentity_20 : NumberFieldIsGaloisCondition_40)
     (divisors : PointsCondition_5) (integers : SubmoduleMatrixCoreCondition_3) (loc : LocalDiscrBoundsOfDiscr) (complex : RootDiffRadBoundOfDiffHeight) (size : SizeBoundsOfDiscr)
     (generatorInProof_3 : RootDiffMinDiscrBoundOfRadBound) (monic : MonicRootDiffBoundOfMinDiscr) (transform : BinaryFormRootTransformOfDiscr) (arithmeticInProof_148 : RothUniformConditionCondition_2) (generatorInProof_4 : MaxIoiCondition_2)
-    (generatorInProof_5 : UniformConditionCondition_2) (mvPolynomialDvdAeval : ArithmeticAllDegreesFormCondition_4) (integralInProof_7 : UniformCondition_2) (points : DiffHeightBound) : RothCondition :=
+    (generatorInProof_5 : UniformConditionCondition_2) (argumentInProof_489 : ArithmeticAllDegreesFormCondition_4) (integralInProof_7 : UniformCondition_2) (points : DiffHeightBound) : RothCondition :=
   have hd := divisors ext argumentInProof_160 (elimInProof_3 mvPolynomialNorm argumentInProof_160) (good discr argumentInProof_160) valuationIdentity_20 points
   have hs := size discr
   have hw := generatorInProof_3 discr hs (loc discr) (complex discr argumentInProof_160 hd)
   have ht := generatorInProof_5 discr hs (transform discr) generatorInProof_4 hw
-  ⟨hd, integers argumentInProof_160 points, hw, monic hs hw, arithmeticInProof_148 hs (transform discr) hw, ht, integralInProof_7 hs (mvPolynomialDvdAeval discr) ht⟩
+  ⟨hd, integers argumentInProof_160 points, hw, monic hs hw, arithmeticInProof_148 hs (transform discr) hw, ht, integralInProof_7 hs (argumentInProof_489 discr) ht⟩
 
 end Arithmetic.MilnorWood.CoversAndRothBounds

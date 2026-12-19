@@ -36,9 +36,9 @@ theorem submoduleSubmoduleIdentity_2 (traceMemSpan : BaseVarSubMembershipConditi
       minpolyIdentity (lieInProof_2 𝔲 (valuationStrictBound γ δ x)) (valuationStrictBound γ δ x) = minpolyIdentity (lieInProof_2 𝔲 x) x := by
   obtain ⟨η, -, -, t1, t2⟩ := (traceMemSpan g r B).1 γ h δ h'
   obtain ⟨l', -, -, -, t3Impl⟩ := t2 (lieInProof_2 𝔲 x)
-  obtain ⟨-, -, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := t3Impl x (((l1 g r B).2 _ x).1 ((l1 g r B).1 𝔲 subIsSymm x hx).1).1
-  rw [powBoundInProof_10 𝔲 rfl] at univPiFinset ltOfLeOfNeSubAddCancel
-  exact ⟨(t1 x hx).1, univPiFinset, ltOfLeOfNeSubAddCancel⟩
+  obtain ⟨-, -, univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := t3Impl x (((l1 g r B).2 _ x).1 ((l1 g r B).1 𝔲 subIsSymm x hx).1).1
+  rw [powBoundInProof_10 𝔲 rfl] at univPiFinset argumentInProof_482
+  exact ⟨(t1 x hx).1, univPiFinset, argumentInProof_482⟩
 theorem SubmoduleFinAttributeCandData.submoduleInProof_25.move {l : B.L r} {lieInProof_139 t} {x z : B.P r} {x'} (l1 : LieMinpolyIdentityCondition) (h : submoduleInProof_25 l lieInProof_139 t x x') (hz : z ∈ submoduleSubmodule l x) : submoduleInProof_25 l lieInProof_139 t z x' :=
   ⟨((((l1 g r B).2 l x).2 h.1).2.2.1 z hz).1, ⟨h.2.1.1, by simpa using sub_mem h.2.1.2 hz.1.2⟩, h.2.2.1,
     ⟨h.2.2.2.1.1, by simpa using sub_mem h.2.2.2.1.2 hz.2.2⟩, h.2.2.2.2⟩

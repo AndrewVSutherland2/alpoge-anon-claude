@@ -386,10 +386,10 @@ theorem hcardInProof_4 : UnlikelyIntersections.GL.SequenceOfBlowupsSubmoduleCond
   have hcomapImpl : (1 : ℝ) ≤ max C 1 := le_max_right _ _
   let φ : ℕ → X D.n 0 → Fin D.n → ℤ × ℤ :=
     fun m x i => if i ∈ I then (g m x i 0 0, g m x i 1 1) else (0, 0)
-  let evalEqFderiv : ℕ → Finset (Finset (X D.n 0)) :=
+  let argumentInProof_463 : ℕ → Finset (Finset (X D.n 0)) :=
     fun m => ((S m).image (φ m)).image (fun v => (S m).filter (fun x => φ m x = v))
-  have hcov : ∀ᶠ m in filterInProof_5, ((evalEqFderiv m).card : ℝ) ≤ T m ^ (η / 2) ∧
-      ∀ x ∈ S m, ∃ B ∈ evalEqFderiv m, x ∈ B := by
+  have hcov : ∀ᶠ m in filterInProof_5, ((argumentInProof_463 m).card : ℝ) ≤ T m ^ (η / 2) ∧
+      ∀ x ∈ S m, ∃ B ∈ argumentInProof_463 m, x ∈ B := by
     have hT2Impl := hTT.1.eventually_ge_atTop 2
     have hTendstoRpowAtTopIdentity := ((tendsto_rpow_atTop (by positivity : (0 : ℝ) < η / 8)).comp hTT.1).eventually_ge_atTop
       ((2 * max C 1) ^ D.n)
@@ -433,17 +433,17 @@ theorem hcardInProof_4 : UnlikelyIntersections.GL.SequenceOfBlowupsSubmoduleCond
         · simp only [φ, if_neg hi]
           exact Finset.mem_singleton_self _
       have hcnt := sumEqNcard (T m) η _ (max C 1) h2 isNilpotentInProof_21 hε.le hcomapImpl hAlgebraMapEqMapPow_2 (N m) hNle hτ I
-      have hc1 : (evalEqFderiv m).card ≤ ((S m).image (φ m)).card := Finset.card_image_le
+      have hc1 : (argumentInProof_463 m).card ≤ ((S m).image (φ m)).card := Finset.card_image_le
       have hc2Impl := Finset.card_le_card hsub
-      have hc3 : ((evalEqFderiv m).card : ℝ) ≤
+      have hc3 : ((argumentInProof_463 m).card : ℝ) ≤
           ((Fintype.piFinset (fun i => if i ∈ I then divisorsImageImage (N m i) else {((0 : ℤ), (0 : ℤ))})).card : ℝ) := by
         exact_mod_cast hc1.trans hc2Impl
       exact hc3.trans hcnt
     · have hS0 : S m = ∅ := Finset.not_nonempty_iff_eq_empty.mp hNeInProof
-      have hcvImpl : evalEqFderiv m = ∅ := by simp [evalEqFderiv, hS0]
+      have hcvImpl : argumentInProof_463 m = ∅ := by simp [argumentInProof_463, hS0]
       rw [hcvImpl, Finset.card_empty, Nat.cast_zero]
       exact Real.rpow_nonneg (by linarith) _
-  obtain ⟨S', hsub, hbig, logHeightLeFinrank⟩ := hPc (X D.n 0) T hTT.1 S η hη hcard evalEqFderiv hcov
+  obtain ⟨S', hsub, hbig, logHeightLeFinrank⟩ := hPc (X D.n 0) T hTT.1 S η hη hcard argumentInProof_463 hcov
   let morGt : ℕ → Fin D.n → ℤ × ℤ := fun m =>
     if h : ∃ v, S' m ⊆ (S m).filter (fun x => φ m x = v) then h.choose else fun _ => (0, 0)
   refine ⟨S', fun m i => (morGt m i).1, fun m i => (morGt m i).2, hsub, hbig, ?_⟩

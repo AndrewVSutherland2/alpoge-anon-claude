@@ -10,7 +10,7 @@ open SmoothHypersurfaces.MatrixNatCastNatAbsTheory (HFCondition)
 
 theorem aevalHGGIndepMap : CramerGeneratesSolutionsGlobalData → NumberFieldFinrankCondition_16 → NumberFieldFinrankCondition_164 → NumberFieldValuationSubringCondition_6 → NumberFieldFinrankCondition_12 := by
   intro o differentiableOnGtEval valuationLtIsAlgebraic ms s N n d a b r ha hb
-  have submoduleInProof_8 := o.aevalInProof
+  have argumentInProof_510 := o.aevalInProof
   obtain ⟨c₁, h1⟩ := valuationLtIsAlgebraic N r
   refine ⟨c₁, fun c₀ => ?_⟩
   obtain ⟨c₂, h2⟩ := ms s N n d a b c₀ ha
@@ -39,11 +39,11 @@ theorem aevalHGGIndepMap : CramerGeneratesSolutionsGlobalData → NumberFieldFin
   obtain ⟨D, D0Impl, IdealBindTheory, io⟩ := h3 K M F g Y hr.le hMap_4 hF hG hg'
   obtain ⟨γ, t, t0, t1, hLeRfl_4, hγ⟩ := h1 K hr M D g D0Impl io
   refine ⟨g * γ, t, t0, t1, hLeRfl_4, fun α => ?_⟩
-  have mu := ((submoduleInProof_8 s N K F).2.2.2.1 d hF.valueEqZero_17).1 g.val
+  have mu := ((argumentInProof_510 s N K F).2.2.2.1 d hF.valueEqZero_17).1 g.val
   have q := (h4 K _ (Y + c₁ * (c₃ * Y ^ c₃ * X) ^ c₁) mu (hMap_4.trans (le_add_of_nonneg_right (by positivity)))).1 ((D : K) • γ.val)
     (fun α => NsmulGeneralLinearGroupTheory.mono (hg' α) (le_add_of_nonneg_right (by positivity))) (fun i j => NsmulGeneralLinearGroupTheory.mono (hγ i j) (le_add_of_nonneg_of_le ContainsSpecialLinearPtsCondition
       (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) (mul_le_mul IdealBindTheory l2Impl (abs_nonneg _) (by positivity)) _) c₁.cast_nonneg))) α
-  rw [((submoduleInProof_8 s N K _).2.2.2.1 d mu).2.1, (submoduleInProof_8 s N K F).2.1, coeff_C_mul, ← Nat.cast_pow, ← Units.val_mul] at q
+  rw [((argumentInProof_510 s N K _).2.2.2.1 d mu).2.1, (argumentInProof_510 s N K F).2.1, coeff_C_mul, ← Nat.cast_pow, ← Units.val_mul] at q
   refine ⟨⟨_, pow_pos D0Impl _, le_trans ?_ k, q.1⟩, fun ι => le_trans ?_ (((q.2 ι).trans (le_add_of_nonneg_right (by positivity))).trans k)⟩
   · rw [Nat.cast_pow]
     exact le_add_of_nonneg_of_le (by positivity) (pow_le_pow_left₀ D.cast_nonneg IdealBindTheory _)

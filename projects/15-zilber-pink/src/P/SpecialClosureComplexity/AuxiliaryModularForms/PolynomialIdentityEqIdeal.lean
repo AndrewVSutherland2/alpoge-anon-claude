@@ -72,7 +72,7 @@ theorem polynomialIdentityEqIdeal (fractionRingAlgebraMap : SubmoduleIsHomogeneo
     have := Nat.ceil_lt_add_one (zero_le_two.trans x2Impl)
     exact ⟨_, Nat.le_ceil _, Nat.cast_le.1 (x2Impl.trans (Nat.le_ceil _) :), by nlinarith⟩
   have z0 : 0 < Z := by omega
-  have aevalEqZero : ∀ U, PushLamCondition D U y → IntermediateFieldBaseSubmoduleSum D y U → ∃ N ≤ Z ^ c, D.MatrixSubmoduleCondition U N := fun U ex m => by
+  have argumentInProof_447 : ∀ U, PushLamCondition D U y → IntermediateFieldBaseSubmoduleSum D y U → ∃ N ≤ Z ^ c, D.MatrixSubmoduleCondition U N := fun U ex m => by
     choose γ g1 g2 using fun j => wittVector j y k η U Z (Z ^ (n + 1)) i h ex z1Impl (Nat.pow_le_pow_right z0 (by have := hn j j; omega))
     have continuousLinearMapInProof : ∀ j, (¬ ∀ a ∈ U, (algebraMapIffMul (γ j) * α j) *ᵥ a = 0) → PosSubmoduleEquivTendstoLocallyData S U y (𝒰 j) (algebraMapIffMul (γ j) * α j) (Z ^ (n + 1)) := fun j d =>
       g2 j ((mvPolynomialNeZero_4 addBound_3 dimInProof_3 dimInProof_2 sp (a1 j).1 m).resolve_right fun z => d fun a u => by rw [← mulVec_mulVec, z a u, mulVec_zero])
@@ -92,7 +92,7 @@ theorem polynomialIdentityEqIdeal (fractionRingAlgebraMap : SubmoduleIsHomogeneo
     · exact ⟨1, Nat.one_le_pow _ _ (by positivity), one_pos, fun a => ⟨0, aevalIff_16 ▸ zero_mem U, fun x u => by
         rw [show x = 0 from d.le u, mulVec_zero, dotProduct_zero]⟩⟩
     obtain ⟨V, V', v1, v2, v3, rfl, argumentInProof_181⟩ := split addBound_3 dimInProof_3 dimInProof_2 ex.1 ex.2.1 d
-    obtain ⟨N, n1, n2Impl⟩ := aevalEqZero V (evalLeRange ex v1.1.1 le_sup_left) v1
+    obtain ⟨N, n1, n2Impl⟩ := argumentInProof_447 V (evalLeRange ex v1.1.1 le_sup_left) v1
     obtain ⟨N', toNNRealSubmodule, powBoundInProof_3⟩ := ih V' argumentInProof_181 (evalLeRange ex v2 argumentInProof_181.le)
     exact ⟨N' * N, (Nat.mul_le_mul toNNRealSubmodule n1).trans (Nat.pow_le_pow_right (i := _ + 1) (by positivity) (Submodule.finrank_lt_finrank_of_lt argumentInProof_181)),
       supLeLeSupLeft (denIdentity n2Impl powBoundInProof_3.1) (mul_comm N N' ▸ denIdentity powBoundInProof_3 n2Impl.1) ((dimInProof_2 D V y).2 v1.1.1).2.1 v3⟩

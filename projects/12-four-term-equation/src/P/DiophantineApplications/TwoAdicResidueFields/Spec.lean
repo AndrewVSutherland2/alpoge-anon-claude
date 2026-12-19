@@ -18,10 +18,10 @@ def twoPowNeg (q : ℝ) : ℝ := (2 : ℝ) ^ (-q)
 
 variable {K}
 def SubringOrderExponentTestData (D : Derivation K F F) : Prop :=
-  ∀ (base : Set F) (algebraMapIff : (F → F) → Set F), base.Finite → (∀ δ, (algebraMapIff δ).Finite) →
-    ∃ C : Complex 2 K F D base algebraMapIff, Nonempty (Core C) ∧ (∀ x, LevelSeven.PrimrecSuccBaseCondition (C.S x) ∅ ∧ IsNormCompatible K (C.S x).baseValuation) ∧
+  ∀ (base : Set F) (argumentInProof_450 : (F → F) → Set F), base.Finite → (∀ δ, (argumentInProof_450 δ).Finite) →
+    ∃ C : Complex 2 K F D base argumentInProof_450, Nonempty (Core C) ∧ (∀ x, LevelSeven.PrimrecSuccBaseCondition (C.S x) ∅ ∧ IsNormCompatible K (C.S x).baseValuation) ∧
       (∀ g ∈ base, ∀ h ∈ base, ∀ w ∈ valuationInProof K (g / h), ∃ x, (C.S x).baseValuation.IsEquiv w) ∧
-      ∀ e e', C.Edge e e' → ∀ g ∈ algebraMapIff ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
+      ∀ e e', C.Edge e e' → ∀ g ∈ argumentInProof_450 ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
         (C.S e.1).w e.2 (g - ι c) < 1 → (C.S e'.1).w e'.2 (g - ι c) < 1
 
 structure Frame (D : Derivation K F F) (t : F) where

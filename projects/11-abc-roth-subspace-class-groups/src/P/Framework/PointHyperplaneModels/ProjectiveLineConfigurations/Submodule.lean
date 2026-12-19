@@ -105,14 +105,14 @@ theorem distCard_2 {M' : FiniteMassSubmoduleSystem.{0} K} (d : FiniteMassSubmodu
       √(2 * (N.card - 2) * (S * (S' - S))) + √(S' ^ 2 - S ^ 2) := by
   intro S S'
   have key := submoduleLeMatrix_2 p N z d h3 hs
-  have aevalEqAlgebraMap := distLeSubmodule_2 p N z d
-  rw [submoduleIdentity_7 p N z s, submoduleIdentity_7 p N _ s] at key aevalEqAlgebraMap
+  have argumentInProof_446 := distLeSubmodule_2 p N z d
+  rw [submoduleIdentity_7 p N z s, submoduleIdentity_7 p N _ s] at key argumentInProof_446
   refine (dist_triangle _ (((submoduleInProof_34 p N z).valueNonnegPolynomialLe d).ringHomBound s) _).trans
     (add_le_add (Real.le_sqrt_of_sq_le ?_) (Real.le_sqrt_of_sq_le ?_))
   · rw [integrableOnEqIoi, d.matrixIdentityEq_3, submonoidEnd.matrixIdentityMatrixEq, (submonoidEnd.matrixIdentity_322 _ (submoduleInProof_34 p N z) d).2, submoduleIdentity_7 p N z s]
     linarith
   · rw [← submoduleIdentity_2]
-    exact (pow_le_pow_left₀ dist_nonneg (submonoidEnd.distBound_21 ..) 2).trans aevalEqAlgebraMap
+    exact (pow_le_pow_left₀ dist_nonneg (submonoidEnd.distBound_21 ..) 2).trans argumentInProof_446
 theorem distCardLeAntisymmGt {M' : FiniteMassSubmoduleSystem.{0} K} (d : FiniteMassSubmoduleSystem.LaxHom M M') (h3 : 3 ≤ N.card) {s : OnePoint K} (hs : s ∉ N)
     (h : radius (frobeniusLimit p N (fun v => d.mapFiltration (z v)) s) ≤ radius (frobeniusLimit p N z s)) :
     d.mapFiltration (frobeniusLimit p N z s) = frobeniusLimit p N (fun v => d.mapFiltration (z v)) s := by

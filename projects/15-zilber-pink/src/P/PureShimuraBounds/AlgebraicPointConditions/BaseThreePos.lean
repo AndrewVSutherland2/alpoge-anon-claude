@@ -16,7 +16,7 @@ theorem starIdentityBound_2 {R : ℕ} (b : IsLarge R) : (starIdentity_4 0 b).mvP
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le' (show 19 ≤ R from le_trans (by decide) b)
   refine (k 20).trans ((ack_mono_right 5 ?_).trans_eq (ack_succ_succ 5 (r + 18)).symm)
   exact le_trans (by simp only [ack_two]; omega) (ack_mono_left (r + 18) (show 2 ≤ 6 by omega))
-theorem baseThreePos (v : padicAlgCl) (ch : BasisDifferentiableCondition) (fx : SiegelOptimalBounds.subgroupRingAut) : FrameContainsSpecialLinearCondition := fun D C b c _ _ _ _ g N _ _ _ _ mvPolynomialLeFinrank V w => by
+theorem baseThreePos (v : padicAlgCl) (ch : BasisDifferentiableCondition) (fx : SiegelOptimalBounds.subgroupRingAut) : FrameContainsSpecialLinearCondition := fun D C b c _ _ _ _ g N _ _ _ _ argumentInProof_491 V w => by
   have B := (C.base 3 three_pos dvd_rfl).1
   have h := subringInProof_30 v B
   obtain ⟨d, d0, d1, d2, d3⟩ := AlgebraicNumbersMatrixIntermediate.subfieldIff (Γ := D.subMembership 3) v.lv v.fr v.ho h.g1
@@ -29,7 +29,7 @@ theorem baseThreePos (v : padicAlgCl) (ch : BasisDifferentiableCondition) (fx : 
     exact ⟨δ, _, fun _ => And.right, e.trans (Subset.antisymm (fun J j => ⟨j.1, fun f a => j.2 f a.1⟩) fun J j =>
       ⟨j.1, fun f a => (t f a).elim fun k b => (m ⟨δ + k, rfl⟩ (fun J j => ⟨j.1, fun f a => j.2 f
         ⟨a.1, a.2.imp fun _ z => ⟨z.1.trans le_self_add, z.2⟩⟩⟩) j).2 f ⟨a, k, le_add_self, b⟩⟩)⟩
-  obtain ⟨w1Impl, w2Impl, submoduleExpSym⟩ := mvPolynomialLeFinrank δ V ⟨{P | SiegelOptimalBounds.SubfieldWittVectorCondition univ δ P ∧ ∀ y ∈ V, eval (C.θ 3 y) P = 0}, fun _ => And.left, Subset.antisymm
+  obtain ⟨w1Impl, w2Impl, submoduleExpSym⟩ := argumentInProof_491 δ V ⟨{P | SiegelOptimalBounds.SubfieldWittVectorCondition univ δ P ∧ ∀ y ∈ V, eval (C.θ 3 y) P = 0}, fun _ => And.left, Subset.antisymm
     (fun y u => ⟨(e.le u).1, fun P p => p.2 y u⟩) fun y u => e.ge ⟨u.1, fun f i G j => by
       obtain ⟨n, l, o⟩ := t f i
       obtain ⟨φ, ⟨a1, a2, a3⟩, a⟩ := d2 f n o

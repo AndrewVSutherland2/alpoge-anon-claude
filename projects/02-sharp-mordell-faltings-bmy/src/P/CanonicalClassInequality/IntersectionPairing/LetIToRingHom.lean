@@ -55,10 +55,10 @@ theorem algebraMapIdentity_234 (k : SchemeBranchSmoothCurveIntegralData) (Q : Pl
   have h3 : (1 : ℤ) ≤ (Q.hasDerivAtEqEta F : ℤ) := by exact_mod_cast valuePos_288 k Q
   exact Q.leTransInProof (by linarith) h2
 
-theorem lowIdentity_24 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (Q : PlaceImpl Ω F') :
+theorem lowIdentity_24 (k : SchemeBranchSmoothCurveIntegralData) (argumentInProof_464 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (Q : PlaceImpl Ω F') :
     low (algebraMap F F' ∘ s) Q = Q.hasDerivAtEqEta F * low s (Q.finitePlaceEqFinrank F) := by
-  obtain ⟨-, hgeImpl, ⟨i, hi, e⟩, -⟩ := (evalEqZero_3 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)
-  obtain ⟨-, hAlgebraMapEqNotLt, ⟨i', hi', e'⟩, -⟩ := (evalEqZero_3 L Ω F' t ht ι _ (valueNeZero_120 (algebraMap F F') hs)).1 Q
+  obtain ⟨-, hgeImpl, ⟨i, hi, e⟩, -⟩ := (argumentInProof_464 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)
+  obtain ⟨-, hAlgebraMapEqNotLt, ⟨i', hi', e'⟩, -⟩ := (argumentInProof_464 L Ω F' t ht ι _ (valueNeZero_120 (algebraMap F F') hs)).1 Q
   have hr : (0 : ℤ) ≤ Q.hasDerivAtEqEta F := Int.natCast_nonneg _
   have hi'0 : s i' ≠ 0 := fun h => hi' (by simp [h])
   apply le_antisymm
@@ -68,26 +68,26 @@ theorem lowIdentity_24 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 :
   · rw [← e', Function.comp_apply, valuationIdentityIdentity_57 k Q hi'0]
     exact mul_le_mul_of_nonneg_left ((hgeImpl i').resolve_left hi'0) hr
 
-theorem algebraMapEqMul_8 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (Q : PlaceImpl Ω F') :
+theorem algebraMapEqMul_8 (k : SchemeBranchSmoothCurveIntegralData) (argumentInProof_464 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (Q : PlaceImpl Ω F') :
     aMemB Ω (algebraMap F F' ∘ s) Q = Q.hasDerivAtEqEta F * aMemB Ω s (Q.finitePlaceEqFinrank F) := by
-  rw [((evalEqZero_3 L Ω F' t ht ι _ (valueNeZero_120 (algebraMap F F') hs)).1 Q).1, ((evalEqZero_3 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)).1,
-    lowIdentity_24 k evalEqZero_3 ht hs Q]
+  rw [((argumentInProof_464 L Ω F' t ht ι _ (valueNeZero_120 (algebraMap F F') hs)).1 Q).1, ((argumentInProof_464 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)).1,
+    lowIdentity_24 k argumentInProof_464 ht hs Q]
   ring
 
-theorem evalGtIdentity_2 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) {σ : F} (hσ : σ ≠ 0)
+theorem evalGtIdentity_2 (k : SchemeBranchSmoothCurveIntegralData) (argumentInProof_464 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) {σ : F} (hσ : σ ≠ 0)
     (Q : PlaceImpl Ω F') :
     evalGt Ω (algebraMap F F' ∘ s) (algebraMap F F' σ) Q = Q.hasDerivAtEqEta F * evalGt Ω s σ (Q.finitePlaceEqFinrank F) := by
-  have hh := ((evalEqZero_3 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)).1
-  have hh' := ((evalEqZero_3 L Ω F' t ht ι _ (valueNeZero_120 (algebraMap F F') hs)).1 Q).1
+  have hh := ((argumentInProof_464 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)).1
+  have hh' := ((argumentInProof_464 L Ω F' t ht ι _ (valueNeZero_120 (algebraMap F F') hs)).1 Q).1
   simp only [evalGt, Finsupp.coe_add, Pi.add_apply, hh, hh', FunctionFieldCurves.valuationIdentityIdentity_4 k.aevalEqAlgebraMap.ratFunc_4 hσ,
     FunctionFieldCurves.valuationIdentityIdentity_4 k.aevalEqAlgebraMap.ratFunc_4 ((map_ne_zero (algebraMap F F')).2 hσ), valuationIdentityIdentity_57 k Q hσ,
-    lowIdentity_24 k evalEqZero_3 ht hs Q]
+    lowIdentity_24 k argumentInProof_464 ht hs Q]
   ring
 
-theorem cNeValuation_2 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (Q : PlaceImpl Ω F') :
+theorem cNeValuation_2 (k : SchemeBranchSmoothCurveIntegralData) (argumentInProof_464 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (Q : PlaceImpl Ω F') :
     ∃ c : Ω, c ≠ 0 ∧ ∀ b : Valuation Ω ℝ≥0, detLog (algebraMap F F' ∘ s) Q b = b c * detLog s (Q.finitePlaceEqFinrank F) b := by
   have hC := k.aevalEqAlgebraMap
-  obtain ⟨-, hgeImpl, -⟩ := (evalEqZero_3 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)
+  obtain ⟨-, hgeImpl, -⟩ := (argumentInProof_464 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)
   have hp := (Q.finitePlaceEqFinrank F).aevalIffNeZero hC.ratFunc_3
   have hq := Q.aevalIffNeZero hC.ratFunc_3
   have hAevalIdentity_39 : algebraMap F F' (Q.finitePlaceEqFinrank F).aevalIff_4 ≠ 0 := (map_ne_zero _).2 hp
@@ -101,7 +101,7 @@ theorem cNeValuation_2 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 :
   refine ⟨Q.val (u ^ low s (Q.finitePlaceEqFinrank F)),
     (Q.valuationIdentityIff_2 hC (zpow_ne_zero _ hu0) (Or.inr hum.ge)).2 hum, fun b => ?_⟩
   unfold detLog
-  rw [lowIdentity_24 k evalEqZero_3 ht hs Q, Finset.mul_sup₀]
+  rw [lowIdentity_24 k argumentInProof_464 ht hs Q, Finset.mul_sup₀]
   refine Finset.sup_congr rfl fun i _ => ?_
   have hsi : (Q.finitePlaceEqFinrank F).oneLeFinrank 0 (s i / (Q.finitePlaceEqFinrank F).aevalIff_4 ^ low s (Q.finitePlaceEqFinrank F)) := by
     rcases hgeImpl i with h | h
@@ -121,10 +121,10 @@ theorem cNeValuation_2 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 :
   rw [key, Q.algebraMapInProof_2 hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 hg (Or.inr hum.ge), algebraMapIdentity_234 k Q hsi, map_mul]
   exact mul_comm _ _
 
-theorem affineHeightIdentity_17 (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (Q : PlaceImpl Ω F') :
+theorem affineHeightIdentity_17 (k : SchemeBranchSmoothCurveIntegralData) (argumentInProof_464 : FamImpl) (ht : ElimInrCondition L t) {s : ι → F} (hs : s ≠ 0) (Q : PlaceImpl Ω F') :
     heightAt L (algebraMap F F' ∘ s) t Q = heightAt L s t (Q.finitePlaceEqFinrank F) := by
-  obtain ⟨c, hc, hl⟩ := cNeValuation_2 k evalEqZero_3 ht hs Q
-  obtain ⟨-, -, -, hNeInProof, mvPolynomialInProof_1025, -⟩ := (evalEqZero_3 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)
+  obtain ⟨c, hc, hl⟩ := cNeValuation_2 k argumentInProof_464 ht hs Q
+  obtain ⟨-, -, -, hNeInProof, mvPolynomialInProof_1025, -⟩ := (argumentInProof_464 L Ω F t ht ι s hs).1 (Q.finitePlaceEqFinrank F)
   have hm := k.meanInProof ht
   have hp := hm.product c hc
   unfold heightAt
@@ -193,17 +193,17 @@ theorem sumEqFinrank_5 (k : SchemeBranchSmoothCurveIntegralData) {R : Type} [Com
   · intro P _ P' _ hNeInProof
     exact Finset.disjoint_left.2 fun Q h1 h2 => hNeInProof (((hS P Q).2 h1).symm.trans ((hS P' Q).2 h2))
 
-theorem ackBoundEqFinrank (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_3 : FamImpl) (ly : ValuationSubringCondition_13) (ht : ElimInrCondition L t) {κ : Type} [Fintype κ] {s : ι → F}
+theorem ackBoundEqFinrank (k : SchemeBranchSmoothCurveIntegralData) (argumentInProof_464 : FamImpl) (ly : ValuationSubringCondition_13) (ht : ElimInrCondition L t) {κ : Type} [Fintype κ] {s : ι → F}
     {s' : κ → F} (hs : s ≠ 0) (hs' : s' ≠ 0) {σ : F} (hσ : σ ≠ 0) :
     ackBound L t (algebraMap F F' ∘ s') (algebraMap F F' ∘ s) (algebraMap F F' σ) = finrank F F' * ackBound L t s' s σ := by
   have h1 : (evalGt Ω (algebraMap F F' ∘ s) (algebraMap F F' σ)).sum
       (fun Q n => (n : ℝ) * heightAt L (algebraMap F F' ∘ s') t Q) =
       (finrank F F' : ℝ) * (evalGt Ω s σ).sum (fun P n => (n : ℝ) * heightAt L s' t P) := by
-    rw [← sumEqFinrank_5 k (evalGt Ω s σ) (evalGt Ω (algebraMap F F' ∘ s) (algebraMap F F' σ)) (evalGtIdentity_2 k evalEqZero_3 ht hs hσ)
+    rw [← sumEqFinrank_5 k (evalGt Ω s σ) (evalGt Ω (algebraMap F F' ∘ s) (algebraMap F F' σ)) (evalGtIdentity_2 k argumentInProof_464 ht hs hσ)
       (heightAt L s' t)]
-    exact Finsupp.sum_congr fun Q _ => by simp only [affineHeightIdentity_17 k evalEqZero_3 ht hs' Q]
+    exact Finsupp.sum_congr fun Q _ => by simp only [affineHeightIdentity_17 k argumentInProof_464 ht hs' Q]
   have h2 : (aMemB Ω (algebraMap F F' ∘ s')).asIdealEqP = finrank F F' * (aMemB Ω s').asIdealEqP := by
-    have := sumEqFinrank_5 k (R := ℤ) (aMemB Ω s') (aMemB Ω (algebraMap F F' ∘ s')) (algebraMapEqMul_8 k evalEqZero_3 ht hs') fun _ => 1
+    have := sumEqFinrank_5 k (R := ℤ) (aMemB Ω s') (aMemB Ω (algebraMap F F' ∘ s')) (algebraMapEqMul_8 k argumentInProof_464 ht hs') fun _ => 1
     simpa [EqnLocallyOpensToBaseData.asIdealEqP] using this
   have h3 : arithmeticInProof_9 (fun b : FieldPointAbsoluteValueStrictData L t => sInfValuationSubring (algebraMap F F' ∘ s) 1 b.1) (algebraMap F F' σ) =
       arithmeticInProof_9 (fun b : FieldPointAbsoluteValueStrictData L t => sInfValuationSubring s 1 b.1) σ := by
@@ -219,7 +219,7 @@ theorem ackBoundEqFinrank (k : SchemeBranchSmoothCurveIntegralData) (evalEqZero_
 end hi'0InProof_2
 
 theorem letIToRingHom : FamIndepCondition := by
-  intro k evalEqZero_3 ly L Ω F _ _ _ _ _ _ t ht F' _ _ _ j y hy
+  intro k argumentInProof_464 ly L Ω F _ _ _ _ _ _ t ht F' _ _ _ j y hy
   have hC := k.aevalEqAlgebraMap
   letI : Algebra F F' := j.toRingHom.toAlgebra
   haveI : IsScalarTower Ω F F' := IsScalarTower.of_algebraMap_eq fun c => (j.commutes c).symm
@@ -240,8 +240,8 @@ theorem letIToRingHom : FamIndepCondition := by
       rfl
     rw [e]
     exact Submodule.smul_mem _ _ (Submodule.subset_span (Finset.mem_coe.2 (Finset.mem_image_of_mem _ (Finset.mem_univ i))))
-  refine ⟨finrank F F', Module.finrank_pos, ?_, fun ι _ s hs => ⟨fun Q => ⟨Q.finitePlaceEqFinrank F, affineHeightIdentity_17 k evalEqZero_3 ht hs Q⟩,
-    fun κ _ s' σ hs' hσ => ackBoundEqFinrank k evalEqZero_3 ly ht hs hs' hσ⟩⟩
+  refine ⟨finrank F F', Module.finrank_pos, ?_, fun ι _ s hs => ⟨fun Q => ⟨Q.finitePlaceEqFinrank F, affineHeightIdentity_17 k argumentInProof_464 ht hs Q⟩,
+    fun κ _ s' σ hs' hσ => ackBoundEqFinrank k argumentInProof_464 ly ht hs hs' hσ⟩⟩
   letI : Algebra Ω⟮y⟯ F' := ((algebraMap F F').comp (algebraMap Ω⟮y⟯ F)).toAlgebra
   haveI : IsScalarTower Ω⟮y⟯ F F' := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have hmapImpl : Ω⟮y⟯.map j = Ω⟮j y⟯ := by rw [IntermediateField.adjoin_map, Set.image_singleton]

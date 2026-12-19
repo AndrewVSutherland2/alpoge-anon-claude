@@ -50,7 +50,7 @@ theorem existsHasHomogeneousCoordsXIdentity {F k G J : Type} [Field F] [Field k]
   have : IsIntegral X.left := GeometricallyIntegral.isIntegral_of_subsingleton X.hom
   obtain ⟨_, _⟩ := isIntegralLocallyOfFiniteType X X
   obtain ⟨_, _⟩ := isIntegralLocallyOfFiniteType (X ⊗ X) X
-  have aevalEqZero : ∀ (T : Over (Spec (.of F))) [LocallyOfFiniteType T.hom],
+  have argumentInProof_447 : ∀ (T : Over (Spec (.of F))) [LocallyOfFiniteType T.hom],
       IsClosedIsOpenCondition ((·.left) '' (Set.univ : Set (spec i ⟶ T))) := fun T _ => by
     rw [Set.image_univ]
     exact lNeCard _ T
@@ -59,7 +59,7 @@ theorem existsHasHomogeneousCoordsXIdentity {F k G J : Type} [Field F] [Field k]
     · exact mvPolynomialInProof_9 g a.1
     · exact mvPolynomialInProof_9 g a.2, by
     simpa only [← map_sub] using (mvPolynomialInProof_9 g (a.1 - a.2)).imp fun _ h => h.2⟩
-  obtain ⟨s, hs⟩ := toRingHomEqAlgebraMap c (aevalEqZero (X ⊗ X))
+  obtain ⟨s, hs⟩ := toRingHomEqAlgebraMap c (argumentInProof_447 (X ⊗ X))
     (fun P => θ.symm (θ (P.1 ≫ fst X X) - θ (P.1 ≫ snd X X))) fun P =>
       (topLeSpec h₁ ![fst X X, snd X X] ackMembershipLeCard P.1).imp fun _ a => a.imp fun _ b => ⟨b.1, fun Q => b.2 Q.1⟩
   obtain ⟨z, hz⟩ : ∃ z : 𝟙_ (Over (Spec (.of F))) ⟶ X, θ (toUnit _ ≫ z) = 0 := by
@@ -81,7 +81,7 @@ theorem existsHasHomogeneousCoordsXIdentity {F k G J : Type} [Field F] [Field k]
       Equiv.apply_symm_apply]
   obtain ⟨grp, hg⟩ := liftEqAdd_3 θ s z (fun P Q => by
       rw [hs ⟨lift P Q, trivial⟩, Equiv.apply_symm_apply, lift_fst, lift_snd]) hz
-    (fun f g e => hom_ext_of_comp_eq (aevalEqZero X) fun P _ => e P) fun f g e => hom_ext_of_comp_eq (aevalEqZero _) fun P _ => e P
+    (fun f g e => hom_ext_of_comp_eq (argumentInProof_447 X) fun P _ => e P) fun f g e => hom_ext_of_comp_eq (argumentInProof_447 _) fun P _ => e P
   exact ⟨⟨X, grp, inferInstance, inferInstance⟩, c, ⟨Additive.toMul.trans θ, hg⟩, h₁⟩
 
 open MvPolynomial in

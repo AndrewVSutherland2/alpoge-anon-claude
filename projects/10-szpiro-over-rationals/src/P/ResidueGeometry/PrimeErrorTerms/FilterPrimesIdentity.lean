@@ -20,7 +20,7 @@ theorem resLim {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R) 
     (lim : Tendsto (fun i => mvPolynomialIff i / (S.lam i : ℝ) ^ 2) (R.U : Filter ℕ) (𝓝 S.κ))
     (hTendstoGtLam_3 : Tendsto (fun i => naturalInProof_20 i / S.lam i) (R.U : Filter ℕ) (𝓝 S.κ₁))
     (zeta : ∀ᶠ p in R.filterPrimes, SubmoduleZModSmulOnePointData (ζ p) (mvPolynomialIff p.1) (naturalInProof_20 p.1) (S.lam p.1))
-    (isOpenMemTarget : ∀ ε > 0, ∀ᶠ p in R.filterPrimes, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
+    (argumentInProof_479 : ∀ ε > 0, ∀ᶠ p in R.filterPrimes, ∀ {σ : Type} [Fintype σ] [DecidableEq σ]
       (E : σ → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)) (a : σ × Fin R.n → ℝ≥0), IsUniformLocal (fun ω α => E α ω) →
       dist (ζ p E a) (S.ζ p E a) ≤ ε * (∑ q, (a q : ℝ)) * S.lam p.1) :
     ∃ S' : IndepCondition R, S'.κ = S.κ ∧ S'.κ₁ = S.κ₁ ∧ S'.mvPolynomialIff = mvPolynomialIff ∧
@@ -33,10 +33,10 @@ theorem resLim {R : UltrafilterFilterAtTopUniformOnData} (S : IndepCondition R) 
       hTendstoGtLam_2 := hTendstoGtLam_3
       ζ := ζ
       lamInProof_3 := zeta
-      rangeInProof_3 := fun _ _ _ k _ hNeInProof ha hε => SideWindowsTheory.filterPrimesLam lim isOpenMemTarget k hNeInProof ha hε
+      rangeInProof_3 := fun _ _ _ k _ hNeInProof ha hε => SideWindowsTheory.filterPrimesLam lim argumentInProof_479 k hNeInProof ha hε
       lift := fun z hz j => by
         obtain ⟨L, y, E, size, adm, height, hat, red⟩ := S.lift z hz j
-        exact ⟨L, y, E, size, adm, height, hat, SideWindowsTheory.distEqFilterPrimes isOpenMemTarget hat.1 red⟩ },
+        exact ⟨L, y, E, size, adm, height, hat, SideWindowsTheory.distEqFilterPrimes argumentInProof_479 hat.1 red⟩ },
     rfl, rfl, rfl, fun _ h => h⟩
 
 theorem filterPrimesIdentity_2 {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C} (hA : d.NumberFieldAlgebraMapCondition C) {θ : ℝ} (h0 : 1 / 2 ≤ θ) (h1 : θ < 1)

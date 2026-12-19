@@ -26,7 +26,7 @@ theorem expPos {d d' Y c : ℕ} {l R : ℝ} (intermediateFieldFrame : 0 ≤ R) (
   linarith [mul_le_mul_of_nonneg_right k (show 0 ≤ R + 1 by linarith), mul_nonneg (mul_nonneg d'.cast_nonneg Y.cast_nonneg) intermediateFieldFrame]
 
 theorem logDiscrBound (f1 : ThetaFunctions.hcoordEach) (hasDerivAtEqEta : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition) (r2 : NumberFieldValuationSubringCondition_3) (ga : FiniteDimensionalFinrankCondition) (fl : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (fr : PureShimuraBounds.Z.SubMembershipNotInPrimeCondition) : PureShimuraBounds.Z.NumberFieldSubalgebraCondition_22 := by
-  intro D C b M a 𝒜 B addSubgroupInProof y k _ R I idealMembership x m p c₀
+  intro D C b M a 𝒜 B addSubgroupInProof y k _ R I argumentInProof_477 x m p c₀
   classical
   have L := addSubgroupInProof.lv.1
   have M3Impl := aevalIdentity_8 L
@@ -63,9 +63,9 @@ theorem logDiscrBound (f1 : ThetaFunctions.hcoordEach) (hasDerivAtEqEta : Siegel
     sup_le (adjoin_le_iff.2 (Set.range_subset_iff.2 K2)) (le_sup_right.trans K0)
   haveI := FiniteDimensional.of_injective (inclusion le).toLinearMap (inclusion le).injective
   haveI existsNumberFieldFinrank : NumberField ↥(adjoin ℚ (Set.range (subringMembership C M 𝒜 c₀ x)) ⊔ E) := {}
-  have logLeNatAbs : ∀ q : ℕ, 0 ≤ Real.log q := Real.log_natCast_nonneg
+  have argumentInProof_481 : ∀ q : ℕ, 0 ≤ Real.log q := Real.log_natCast_nonneg
   refine ⟨_, existsNumberFieldFinrank, fun j => le_sup_left (b := E) (subset_adjoin _ _ ⟨j, rfl⟩), fun z w => le_sup_right (b := E) (e1 z w),
-    expPos (Y := A 31 b) (Finset.sum_empty.ge.trans (idealMembership ∅ (by simp))) finrank_pos ((LinearMap.finrank_le_finrank_of_injective
+    expPos (Y := A 31 b) (Finset.sum_empty.ge.trans (argumentInProof_477 ∅ (by simp))) finrank_pos ((LinearMap.finrank_le_finrank_of_injective
       (f := (inclusion le).toLinearMap) (inclusion le).injective).trans (K1.trans ((Nat.mul_le_mul (finrank_sup_le _ _)
         Finset.card_image_le).trans ((mul_assoc _ _ _).trans_le (Nat.mul_le_mul_left _ IsOpenConvexCondition)))))
       ((SiegelModularVarieties.hPowIdentity_8.NormedFieldIsUltrametricDistTheory.P.logLeFinrank_2 _).trans (mul_le_mul_of_nonneg_left ?_ (by positivity)))
@@ -73,9 +73,9 @@ theorem logDiscrBound (f1 : ThetaFunctions.hcoordEach) (hasDerivAtEqEta : Siegel
         (by rw [addIdentity_20]; exact monotoneIterateOfIdLeLtAckRightLe_2 (by omega) b))⟩
   rw [← Finset.sum_filter_add_sum_filter_not _ fun q : ℕ => (q : ℤ) ∣ discr k ∨
     ∃ O : ValuationSubring ℂ, O.valuation (q : ℂ) < 1 ∧ notInPrime C y O]
-  refine add_le_add (idealMembership _ fun q h => (Finset.mem_filter.1 h).imp_left Nat.prime_of_mem_primeFactors)
+  refine add_le_add (argumentInProof_477 _ fun q h => (Finset.mem_filter.1 h).imp_left Nat.prime_of_mem_primeFactors)
     ((Finset.sum_le_sum_of_subset_of_nonneg (t := ((A 30 b).factorial * (discr E).natAbs).primeFactors) (fun q h => ?_)
-      fun q _ _ => logLeNatAbs q).trans ?_)
+      fun q _ _ => argumentInProof_481 q).trans ?_)
   swap
   · rw [← Real.log_prod fun q h => Nat.cast_ne_zero.2 (Nat.pos_of_mem_primeFactors h).ne', ← Nat.cast_prod]
     exact (Real.log_le_self (Nat.cast_nonneg _)).trans (Nat.cast_le.2

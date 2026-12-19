@@ -8,13 +8,13 @@ variable {K L V ι : Type} [Field K] [Field L] [AddCommGroup V] [Module K V]
 theorem rangeEqTop [Finite ι] (O : ValuationSubring K) (v : ι → V) : ∃ T : Finset ι, LinearIndependent K (fun i : T => v i) ∧ ∀ i, v i ∈ Submodule.span O.toSubring (v '' T) := by
   classical
   have := Fintype.ofFinite ι
-  obtain ⟨T, hT, aevalEqZero⟩ := (measure Finset.card).wf.has_min {T : Finset ι | ∀ i, v i ∈ Submodule.span O.toSubring (v '' T)}
+  obtain ⟨T, hT, argumentInProof_447⟩ := (measure Finset.card).wf.has_min {T : Finset ι | ∀ i, v i ∈ Submodule.span O.toSubring (v '' T)}
     ⟨Finset.univ, fun i => Submodule.subset_span ⟨i, Finset.mem_coe.2 (Finset.mem_univ i), rfl⟩⟩
   refine ⟨T, Fintype.linearIndependent_iff.2 fun g e i => by_contra fun gi => ?_, hT⟩
   obtain ⟨a, -, ha⟩ := Finset.exists_max_image Finset.univ (fun i => O.valuation (g i)) ⟨i, Finset.mem_univ i⟩
   have p : 0 < O.valuation (g a) := (O.valuation.pos_iff.2 gi).trans_le (ha i (Finset.mem_univ i))
   have a0 := O.valuation.pos_iff.1 p
-  refine aevalEqZero (T.erase a) (fun i => Submodule.span_le.2 ?_ (hT i)) (Finset.card_erase_lt_of_mem a.2)
+  refine argumentInProof_447 (T.erase a) (fun i => Submodule.span_le.2 ?_ (hT i)) (Finset.card_erase_lt_of_mem a.2)
   rintro _ ⟨b, hb, rfl⟩
   by_cases h : b = a
   · have : v a = -∑ i ∈ Finset.univ.erase a, (g i / g a) • v i := by

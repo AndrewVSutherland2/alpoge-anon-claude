@@ -129,7 +129,7 @@ theorem stepBoundInProof_23 (V : M.F) {η : ℝ} (hη : 0 < η) : ∃ (C : M.Sub
   set δ := η / 2 / (√(ArithmeticProofFramework.totalRank (M.Sub Unit)) + 1) with hLe_2
   have hδ : 0 < δ := by positivity
   set Z := (V.truncate n).discretize δ 0 hδ with hZImpl
-  have isOpenMemTarget : dist V Z ≤ η := by
+  have argumentInProof_479 : dist V Z ≤ η := by
     have h₁ := dist_triangle V (V.truncate n) Z
     have h₂ := L2Filtration.distLeMul (θ := 0) hδ (V.truncate n)
     have h₃ : δ * √(ArithmeticProofFramework.totalRank (M.Sub Unit)) ≤ η / 2 := by
@@ -157,7 +157,7 @@ theorem stepBoundInProof_23 (V : M.F) {η : ℝ} (hη : 0 < η) : ∃ (C : M.Sub
     split_ifs
     exacts [.inl rfl, .inr (.inr ⟨_, rfl⟩), .inr (.inl rfl)]
   · rw [radius, ← C.valueEqZero_704 (z := Z) (fun j a ha => Z.anti ha) fun j a ha => ?_]
-    · exact (C.distBound_243 _ _ _).trans isOpenMemTarget
+    · exact (C.distBound_243 _ _ _).trans argumentInProof_479
     · change Z.step a ≤ Z.step (δ * (((j : ℕ) + 1 : ℕ) - r : ℤ))
       rw [normLePow, step]
       refine (V.truncate n).anti (mul_le_mul_of_nonneg_left (Int.cast_le.2 ?_) hδ.le)

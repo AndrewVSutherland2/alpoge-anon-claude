@@ -34,11 +34,11 @@ theorem canonicalHeightsMemPts {F : ℕ → ℕ} (g : PureShimuraBounds.submodul
   replace c2 : ((killingMatrix D.L ℤ).det * c).natAbs ≤ PureShimuraBounds.casesZero F R := (Int.natAbs_mul _ _).trans_le ((g.mul (F (F (F R))) c2).trans (by omega))
   have κ : ∀ (A : Type) [CommRing A], (killingMatrix D.L A).det = ((killingMatrix D.L ℤ).det : ℤ) := fun A _ => ((Int.castRingHom A).map_det (killingMatrix D.L ℤ)).symm
   replace c0 : (killingMatrix D.L ℤ).det * c ≠ 0 := mul_ne_zero (fun z => detNeZero (R := ℚ) D.mem (by simp [κ ℚ, z])) c0
-  refine ⟨_, c2, Int.natAbs_pos.2 c0, fun p v a N₁ i δ u u' hp e1 ⟨t0, _, β, hβ, b, b', totalDegreeIffEval⟩ _ _ w zeroLocusGt => ?_⟩
+  refine ⟨_, c2, Int.natAbs_pos.2 c0, fun p v a N₁ i δ u u' hp e1 ⟨t0, _, β, hβ, b, b', argumentInProof_518⟩ _ _ w zeroLocusGt => ?_⟩
   obtain ⟨Δ, d1⟩ : ∃ Δ, onePointSubfield ℚ Δ = p ^ i • δ := ⟨of fun a b => _, Matrix.ext fun a b =>
-    (Rat.coe_int_num_of_den_eq_one (totalDegreeIffEval a b).1).trans (nsmul_eq_mul _ _).symm⟩
+    (Rat.coe_int_num_of_den_eq_one (argumentInProof_518 a b).1).trans (nsmul_eq_mul _ _).symm⟩
   obtain ⟨Δ', d2⟩ : ∃ Δ, onePointSubfield ℚ Δ = p ^ i • β := ⟨of fun a b => _, Matrix.ext fun a b =>
-    (Rat.coe_int_num_of_den_eq_one (totalDegreeIffEval b a).2).trans (nsmul_eq_mul _ _).symm⟩
+    (Rat.coe_int_num_of_den_eq_one (argumentInProof_518 b a).2).trans (nsmul_eq_mul _ _).symm⟩
   have k : ∀ (A : Type) [CommRing A] (N : ℕ) (π : FlipCondition D.n A), 0 < N → (N : A) = 0 → (∀ v, Commute π (ad D.L A v)) → Commute π (onePointSubfield A (u N)) →
       Commute π (onePointSubfield A Δ') → (∀ γ ∈ D.subMembership M, Commute π (onePointSubfield A γ.1) ∧ ∃ d d' : memPts D.n, onePointSubfield A ((d⁻¹ * γ ^ 1).1 - 1) * π = 0 ∧ algebraMapIffMul d' * δ = δ * algebraMapIffMul d ∧
         onePointSubfield A (u N * d.1 - d'.1 * u N) * π = 0) → onePointSubfield A (((killingMatrix D.L ℤ).det * c * (p ^ i) ^ 5) • (p ^ i • u N - Δ)) * π = 0 := fun A _ N π inlInr_2 z p1 p2 p3Impl h => by

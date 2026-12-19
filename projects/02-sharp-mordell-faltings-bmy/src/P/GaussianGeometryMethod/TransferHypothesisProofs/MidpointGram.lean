@@ -11,7 +11,7 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 
 namespace ExplicitInequalitiesCondition
 variable {A : SubmoduleMaskElimMaskData} {q : Nat.Primes}
-theorem mulBoundInProof_265 (midpoint : PlaceMatrixCondition) {c : ℝ} (mapDomainEqDegree : PrimesSubgroupEquivPolynomialData A c) {U T : A.M.F} {h : mixedRenamingGroup} {R N : ℕ} {μ : ℝ≥0}
+theorem mulBoundInProof_265 (midpoint : PlaceMatrixCondition) {c : ℝ} (argumentInProof_483 : PrimesSubgroupEquivPolynomialData A c) {U T : A.M.F} {h : mixedRenamingGroup} {R N : ℕ} {μ : ℝ≥0}
     {B θ η ε : ℝ} (fin : A.RangeStepCondition U) (lab : BinaryForms.IsIntegerStepWithin U R) (hθ : 0 < θ) (hθ₁ : θ ≤ 1) (hN : (N : ℝ) * θ ^ 4 = 1)
     (hB : μ * radius U.shiftByNegFirstMoment ≤ B) (hη : μ * η ≤ B ^ 2 * θ ^ 4 / 2) (c₁ : A.B.localBoxSumDefect q ((N : ℝ≥0) • U) (h • U) ≤ η)
     (c₂ : A.B.localBoxSumDefect q ((N : ℝ≥0) • h • U) U ≤ η) (hT : dist T (h • T) ≤ ε) :
@@ -27,7 +27,7 @@ theorem mulBoundInProof_265 (midpoint : PlaceMatrixCondition) {c : ℝ} (mapDoma
       (A.integralIdentityIdentity_3 q h L2Point.o).2]
   have cross : ∀ w Θ : A.M.F, A.RangeStepCondition w → A.RangeStepCondition Θ → BinaryForms.IsIntegerStepWithin w R → BinaryForms.IsIntegerStepWithin Θ R → radius Θ.shiftByNegFirstMoment = radius U.shiftByNegFirstMoment →
       A.B.localBoxSumDefect q ((N : ℝ≥0) • w) Θ ≤ η → A.B.matrixSupportMonomial q (μ • Θ) (μ • w) ≤ B ^ 2 * θ ^ 4 := fun w Θ f f' l l' e hc => by
-    refine (mapDomainEqDegree.cross q w Θ R N μ f f' l l' inlInr_2).trans ?_
+    refine (argumentInProof_483.cross q w Θ R N μ f f' l l' inlInr_2).trans ?_
     have inv : (2 * N : ℝ)⁻¹ = θ ^ 4 / 2 := inv_eq_of_mul_eq_one_right (by linarith)
     have h₁ := mul_le_mul_of_nonneg_left hc μ.coe_nonneg
     have h₂ := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ s0 hB 2) (pow_pos hθ 4).le

@@ -56,13 +56,13 @@ theorem fibreWide : ArithmeticCondition_89 := by
   choose g hg using fun v : Fin k => hg (existsIdealMvPolynomial k v) (by
     simpa [existsIdealMvPolynomial] using (Nat.cast_le.2 v.2.le).trans argumentInProof_398)
   choose E' hEImpl using hEImpl
-  choose E₁ E₂ valuationIdentity_2 isOpenMemTarget hu using fun p => hloc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j 1) ((𝒮 p).T.G j) _ _
+  choose E₁ E₂ valuationIdentity_2 argumentInProof_479 hu using fun p => hloc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j 1) ((𝒮 p).T.G j) _ _
     (expSubIff z) (E' p) (icc_5 _ hj m₁) (zero p ▸ icc_5 _ hj m₀) (loLe _ hj m₁) (zero p ▸ loLe _ hj m₀) nonnegativeStarIdentity.detLog sY.detLog
     (mulEqCard z _ (by linarith) linearMapFstAdd) (hEImpl p).1 (hEImpl p).2.1 (hEImpl p).2.2
   obtain ⟨y₁, r₁, l₁⟩ := h₁ _ nonnegativeStarIdentity
   obtain ⟨y₂, r₂, l₂⟩ := h₂ _ sY
   let U : Arithmetic.ScaleRegime.IndepCondition d 𝒮 j k 1 ε₁ ε₂ D₁ D₂ := ⟨_, _, nonnegativeStarIdentity.detLog, sY.detLog, y₁, y₂, r₁, r₂, one ▸ l₁, l₂, g, E₁, E₂,
-    valuationIdentity_2, fun p v => locInProof_15 (by linarith) (valuationIdentity_2 p) (isOpenMemTarget p) (hg v)⟩
+    valuationIdentity_2, fun p v => locInProof_15 (by linarith) (valuationIdentity_2 p) (argumentInProof_479 p) (hg v)⟩
   obtain ⟨w, logHeightLeNum, hred⟩ := fibre (Q := expSubIff z) U hA wide hSubmoduleLeM hj hQ (by linarith) hε₁ hε₂ hPowBound_73 hPowBound_75
   have t1 : 1 ≤ sumIffAeval s := by linarith
   have hSupportEqSumLeCardNsmul := powBoundInProof_838 t1

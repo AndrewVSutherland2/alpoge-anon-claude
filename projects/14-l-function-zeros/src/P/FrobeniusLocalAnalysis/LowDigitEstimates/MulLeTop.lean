@@ -57,18 +57,18 @@ theorem mulLeTop_5 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData
   set W : ∀ i, MixedSampleSpace → expIdentity E.w.D E.top := fun i => E.coeffIdentity (D'' i) (X' i)
   set IsIntegralSubgroupCondition : MixedSampleSpace → ∀ i, expIdentity E.w.D (q i) := fun ω i => X' i ω
   set Dt : MixedSampleSpace → ι → expIdentity E.w.D (E.P ^ r) := fun ω i => D i ω
-  set matrixInProof_38 : MixedSampleSpace → ι → expIdentity E.w.D (E.localResolutionData r) := fun ω i => H i ω
+  set argumentInProof_485 : MixedSampleSpace → ι → expIdentity E.w.D (E.localResolutionData r) := fun ω i => H i ω
   set submoduleInProof_3 : MixedSampleSpace → ι → expIdentity E.w.D E.top := fun ω i => W i ω
   set submoduleExpIdentity_37 : MixedSampleSpace → ι → expIdentity E.w.D E.top := fun ω i => D'' i ω
   obtain ⟨hVa, hVbImpl, hVc, hres, hiv, hHZ, hTotalDegreeEqBy⟩ :=
     hV E (hE.mono (by omega)) m r q X D H hι hr hCardBound_12 htop hU
-  have hPowLeQ_3 : IsUniformLocal (pairVariables IsIntegralSubgroupCondition (pairVariables Dt matrixInProof_38)) := hVa
+  have hPowLeQ_3 : IsUniformLocal (pairVariables IsIntegralSubgroupCondition (pairVariables Dt argumentInProof_485)) := hVa
   have hUbImpl : IsUniformLocal (pairVariables IsIntegralSubgroupCondition submoduleInProof_3) := hVbImpl
   have hUc : IsUniformLocal (pairVariables submoduleExpIdentity_37 IsIntegralSubgroupCondition) := hVc
-  have hJX : E.LocalResolutionDataCondition X := ExportDependsOnTheory.submoduleSubmoduleHA (show IsUniformLocal (pairVariables (fun ω (i : ι) => X i ω) (pairVariables Dt matrixInProof_38)) from hU)
+  have hJX : E.LocalResolutionDataCondition X := ExportDependsOnTheory.submoduleSubmoduleHA (show IsUniformLocal (pairVariables (fun ω (i : ι) => X i ω) (pairVariables Dt argumentInProof_485)) from hU)
   have hPullIdentity_3 : E.LocalResolutionDataCondition W := ExportDependsOnTheory.submoduleHASubmodule hUbImpl
   have hZu : IsUniformLocal IsIntegralSubgroupCondition := ExportDependsOnTheory.submoduleSubmoduleHA hPowLeQ_3
-  have hMatrixIdentity_29 : IsUniformLocal (pairVariables Dt matrixInProof_38) := ExportDependsOnTheory.submoduleHASubmodule hPowLeQ_3
+  have hMatrixIdentity_29 : IsUniformLocal (pairVariables Dt argumentInProof_485) := ExportDependsOnTheory.submoduleHASubmodule hPowLeQ_3
   have hValuationEqOne : IsUniformLocal Dt := ExportDependsOnTheory.submoduleSubmoduleHA hMatrixIdentity_29
   have hDInProof : IsUniformLocal submoduleExpIdentity_37 := ExportDependsOnTheory.submoduleSubmoduleHA hUc
   have hDInProof_2 : ∀ i, IsUniformLocal (X' i) := fun i => ((ArithmeticProofFramework.ResidueGeometry.iffCardSubmoduleIndep (E := X')).1 hZu).1 i
@@ -101,7 +101,7 @@ theorem mulLeTop_5 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData
     show E.submoduleExpIdentity_3 r (D i) (H i) E.top o j = E.submoduleExpIdentity_3 r (D i) (H i) E.top o' j
     simp only [LocalResolutionData.submoduleExpIdentity_3]
     rw [RingHomSurjectiveValCastOfLtTheory.isLocalRingIffValuation_2 E r (D i) o j, RingHomSurjectiveValCastOfLtTheory.isLocalRingIffValuation_2 E r (D i) o' j, h1, h2]
-  have hSubmoduleMatrixIdentity_45 : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables Dt matrixInProof_38) (E.spanUniv c (fun _ => E.top) D'') :=
+  have hSubmoduleMatrixIdentity_45 : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables Dt argumentInProof_485) (E.spanUniv c (fun _ => E.top) D'') :=
     ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.submoduleMatrixSpan E.w _ fun i _ =>
       (E.ℛ.fix (D'' i) (initInProof_2 (hTopIdentity_22 i)) (hTopIdentity_22 i).2.2.2.2 (hDIdentity_4 i)).mono (fun o o' h =>
         hDIdentity_3 i o o' (congrArg (fun p => p.1 i) h) (congrArg (fun p => p.2 i) h))
@@ -109,7 +109,7 @@ theorem mulLeTop_5 : ∀ κ k : ℕ, ∃ k' c : ℕ, ∀ E : LocalResolutionData
     ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.FrobeniusPrimeWitnesses.WeightsMapCongrLeftTheory.matrixConditionSpan_3 E.w _ fun i _ =>
       E.ℛ.topInProof_2 (D'' i) (initInProof_2 (hTopIdentity_22 i)) (hTopIdentity_22 i).2.2.2.2 (hDIdentity_4 i)
   have hDloc : ArithmeticProofFramework.ResidueGeometry.Loc Dt := hValuationEqOne.1
-  have hcomapEq : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables Dt matrixInProof_38) (entropyFiltration E.w.W Dt) :=
+  have hcomapEq : ArithmeticProofFramework.ResidueGeometry.IsFixedByStabilizer (pairVariables Dt argumentInProof_485) (entropyFiltration E.w.W Dt) :=
     (ArithmeticProofFramework.ResidueGeometry.submoduleMatrix_3 hDloc).mono (fun o o' h => congrArg Prod.fst h)
   have hMatrixConditionEqQuantitative : IsPolarToInvariants (entropyFiltration E.w.W Dt) := (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.setoidKer_2 (h := E.w.toSubmoduleMaskElimMaskData) hDloc).topInProof_2
   have hLocIdentity_17 : ArithmeticProofFramework.ResidueGeometry.Loc IsIntegralSubgroupCondition := hZu.1

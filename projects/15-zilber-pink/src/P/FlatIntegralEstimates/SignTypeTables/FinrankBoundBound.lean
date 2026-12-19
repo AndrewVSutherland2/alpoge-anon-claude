@@ -16,7 +16,7 @@ variable {R : UltrafilterFilterAtTopUniformOnData} {δ : ℝ} {a b c : ℕ → �
   (ha : (valuationSubringInProof.fin a).depth R < k.hZeroGe) (F : FinValuationSubringDepthAtomData R k.r₀ a b c)
 
 private def LogMaxCondition_7 (R : UltrafilterFilterAtTopUniformOnData) (t : ℝ≥0) (u : IntSeq) : Prop :=
-  R.FilterExpCondition_2 u ∧ R.powAddTwo (fun i => Real.log (max 1 |(u i : ℝ)|)) < t
+  R.FilterExpCondition_2 u ∧ R.scaledUltralimit (fun i => Real.log (max 1 |(u i : ℝ)|)) < t
 
 private theorem notMemNil {t : ℝ≥0} (ht : 0 < t) : LogMaxCondition_7 R t 0 := by
   simpa [LogMaxCondition_7] using tendstoFilterGt R (τ := fun _ => t) (fun _ => ht) 0 0
@@ -87,24 +87,24 @@ theorem forAllData_5 : ∀ q ∈ k.algebraMapMemEval a b :: k.mvPolynomialLeCard
     (q.1.ForAllDataInProof fun x => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R k.τ) ∧ q.2.ForAllDataInProof fun x => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R k.τ := by
   obtain ⟨h₁, h₂, hf, hvImpl⟩ := toSubmoduleInProof_6 h hk ha F
   have hθ := hk.θ.le
-  have leftInvSourceEq : ∀ {z T θ}, IntegralIdentityLogCondition R k.τ z → T.Nonempty → 0 ≤ θ →
+  have argumentInProof_480 : ∀ {z T θ}, IntegralIdentityLogCondition R k.τ z → T.Nonempty → 0 ≤ θ →
       (submoduleInProof_6.atom (IhCases.t z T θ)).ForAllDataInProof fun x : IhCases (Pt IntSeq) => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R k.τ :=
     fun hz hT hθ => (submoduleInProof_6.atomIff _ _).2 ⟨⟨hT, hθ⟩, hz⟩
   have hH : (k.h : submoduleInProof_6 (IhCases (Pt IntSeq))).ForAllDataInProof fun x => x.SubringLamCondition ∧ x.IntegralIdentityLogCondition R k.τ :=
     (submoduleInProof_6.atomIff _ _).2 ⟨FrameElimCondition.expIdentity_121 hθ, trivial⟩
   have hU := Finset.univ_nonempty (α := Fin 7)
-  refine List.forall_mem_cons.2 ⟨⟨leftInvSourceEq h₂ hU hθ, hk.forAllDataGt R hk.forAllData_7⟩, iffMemProductMemRange F (fun f _ q hq => ?_) (fun v q hq => ?_)⟩
+  refine List.forall_mem_cons.2 ⟨⟨argumentInProof_480 h₂ hU hθ, hk.forAllDataGt R hk.forAllData_7⟩, iffMemProductMemRange F (fun f _ q hq => ?_) (fun v q hq => ?_)⟩
   · simp only [FrameElimCondition.submoduleInProof_289, List.mem_cons, List.not_mem_nil, or_false] at hq
     rcases hq with rfl | rfl | rfl
-    · exact ⟨leftInvSourceEq h₁ ackMembership_2 (by linarith), forAllDataIff_3.2 ⟨leftInvSourceEq (hf f) ackMembership_2 (by linarith), hH⟩⟩
-    · exact ⟨leftInvSourceEq (hf f) ackMembership_2 (by linarith), hk.forAllDataGt R (hk.forAllData_2 _ _)⟩
-    · exact ⟨leftInvSourceEq (hf f) ackMembership_2 (by linarith), leftInvSourceEq (hf f) (Finset.singleton_nonempty _) (by linarith)⟩
+    · exact ⟨argumentInProof_480 h₁ ackMembership_2 (by linarith), forAllDataIff_3.2 ⟨argumentInProof_480 (hf f) ackMembership_2 (by linarith), hH⟩⟩
+    · exact ⟨argumentInProof_480 (hf f) ackMembership_2 (by linarith), hk.forAllDataGt R (hk.forAllData_2 _ _)⟩
+    · exact ⟨argumentInProof_480 (hf f) ackMembership_2 (by linarith), argumentInProof_480 (hf f) (Finset.singleton_nonempty _) (by linarith)⟩
   · simp only [FrameElimCondition.submoduleInProof_316, List.mem_cons, List.not_mem_nil, or_false] at hq
     rcases hq with rfl | rfl | rfl | rfl
-    · exact ⟨leftInvSourceEq h₂ hU hθ, forAllDataIff_3.2 ⟨leftInvSourceEq (hvImpl v) hU (by linarith), hH⟩⟩
-    · exact ⟨leftInvSourceEq (hvImpl v) hU (by linarith), forAllDataIff_3.2 ⟨leftInvSourceEq h₁ ackMembership_2 (by linarith), hH⟩⟩
-    · exact ⟨leftInvSourceEq (hvImpl v) hU (by linarith), hk.forAllDataGt R (hk.forAllData_9 v)⟩
-    · exact ⟨leftInvSourceEq (hvImpl v) hU (by linarith), leftInvSourceEq (hvImpl v) (Finset.singleton_nonempty _) (by linarith)⟩
+    · exact ⟨argumentInProof_480 h₂ hU hθ, forAllDataIff_3.2 ⟨argumentInProof_480 (hvImpl v) hU (by linarith), hH⟩⟩
+    · exact ⟨argumentInProof_480 (hvImpl v) hU (by linarith), forAllDataIff_3.2 ⟨argumentInProof_480 h₁ ackMembership_2 (by linarith), hH⟩⟩
+    · exact ⟨argumentInProof_480 (hvImpl v) hU (by linarith), hk.forAllDataGt R (hk.forAllData_9 v)⟩
+    · exact ⟨argumentInProof_480 (hvImpl v) hU (by linarith), argumentInProof_480 (hvImpl v) (Finset.singleton_nonempty _) (by linarith)⟩
 
 variable {D : primeSubmodule} {p : ℕ} [Fact p.Prime] {N : ℝ} (hF : k.DualDualConeConditionFreeRingData D p N) (i : ℕ)
 

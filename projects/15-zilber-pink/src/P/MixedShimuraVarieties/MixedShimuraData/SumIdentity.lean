@@ -74,14 +74,14 @@ theorem summableGtExp : ∃ (F' : MatrixMvPolynomialCondition n ℂ → FrameMat
   refine mul_le_mul_of_nonneg_left ((norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)) (norm_nonneg _)
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_left (by simpa [comapIdentity] using norm_le_pi_norm (t (ν u)) i) (norm_nonneg _)
-variable (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) {Γ} (gp : e.SubgroupSubMembershipCondition M Γ) {c hMinpolyIdentityPar hBaseInProof_4} (valuationLtOne : OptimalSubvarieties.ValuationCondition g M c hMinpolyIdentityPar) (b : B.D.Base M θ hBaseInProof_4) (k : ℕ)
+variable (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (argumentInProof_518 : IsAlgClosedMvPolynomialCondition_2) {Γ} (gp : e.SubgroupSubMembershipCondition M Γ) {c hMinpolyIdentityPar hBaseInProof_4} (valuationLtOne : OptimalSubvarieties.ValuationCondition g M c hMinpolyIdentityPar) (b : B.D.Base M θ hBaseInProof_4) (k : ℕ)
   (s : Finset (MatrixMvPolynomialCondition n ℚ)) {G : MonodromyFramework.MatrixMvPolynomialMatrixZeroLocus} {Φ π} (h : subalgebraInProof_8 M (e.σ '' hermitianDomain D μ₀) G Φ π)
-include a y totalDegreeIffEval gp valuationLtOne b h
+include a y argumentInProof_518 gp valuationLtOne b h
 theorem sumIdentity_306 {c₀ : OptimalSubvarieties.elimAddCases g r M × κ} {𝒰 : Finset _} {U} (c : c₀ ∈ 𝒰) (o : Loc θ Φ c₀ 𝒰 U) : ∃ Ψ : _ → ℂ, MonodromyFramework.lamInProof U Ψ ∧ ∀ f : MatrixMvPolynomialCondition n ℚ → FrameMatrix D μ₀ → ℂ,
     (∀ χ ∈ s, IsForm D μ₀ Γ k χ (f χ)) → ∃ φ : _ → ℂ, (AnalyticOnNhd ℂ φ U.Ω ∧ (∀ v ∈ U.Ω, ∀ v' ∈ U.Ω, U.x v = U.x v' → φ v' = φ v) ∧
       ∃ C : ℝ, ∀ v ∈ U.Ω, ‖φ v‖ ≤ C * ‖Ψ v‖) ∧ ∀ v ∈ U.Ω, ∀ μ F, IsFrame D μ₀ μ F → Φ v = e.σ μ →
       (φ v = 0 ↔ ∑ χ ∈ s, f χ F = 0) := by
-  obtain ⟨q, σ, q0, d1, d2⟩ := totalDegreeIffEval n D μ₀ h₀ g r B 𝔲 e
+  obtain ⟨q, σ, q0, d1, d2⟩ := argumentInProof_518 n D μ₀ h₀ g r B 𝔲 e
   obtain ⟨l, C, hi⟩ := im n D μ₀ h₀ g r B 𝔲 e
   obtain ⟨E, subalgebraInProof_4, hE⟩ := mvPolynomialMemEval a (a.b.extInProof_2 g r M _ hMinpolyIdentityPar valuationLtOne)
   obtain ⟨j, j0Impl, hj⟩ := b.full

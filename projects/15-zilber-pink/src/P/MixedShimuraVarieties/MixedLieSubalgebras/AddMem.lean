@@ -107,7 +107,7 @@ theorem cutHs (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvP
   have hV : F.ClosedImpl (upperLeftSiegelDomain g r) D.isHomogeneousIdentity V := cut.nontrivialTensorProduct subset_rfl
   have hd : 2 ∣ M := dvd_trans ⟨2, rfl⟩ hg.maxIdentity.2.1
   have X := basicInProof G l b
-  have submoduleInProof_8 := b.extInProof_2 g r M _ _ hg
+  have argumentInProof_510 := b.extInProof_2 g r M _ _ hg
   have hs := (ha r 𝔲 D).1
   obtain ⟨Γ, hCardEqSubmonoid, hΓ⟩ := X.baseVarMemSubgroup (g := g) (r := r) lv.1 hd
   have s2 := (b.conjInProof_11 g r M _ _ hg 𝔲 D).2
@@ -122,7 +122,7 @@ theorem cutHs (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvP
   obtain ⟨B, eB⟩ : ∃ B, B = 4 * ((g₁ + g + (r₁ + r)) * (g₁ + g + (r₁ + r))) + 1 := ⟨_, rfl⟩
   have hB : ∀ U (T : Pt (g₁ + g + (r₁ + r))), bMemV U T < B ∧ rNeDistBound U T < B := eB ▸ cardLtCardEquivFinLt
   have hEvalDistinctEqPull : ∀ γ : Γ.filter baseVarInProof, baseVarInProof γ.1 := fun γ => (Finset.mem_filter.1 γ.2).2
-  choose Z powMemAddSubmonoid hZImpl using fun (γ : Γ.filter baseVarInProof) (o : Ox r → toLexInProof g M) => degreeMemSubgroup G l X lv.1 hd submoduleInProof_8 (Z₀ o) (hEvalDistinctEqPull γ)
+  choose Z powMemAddSubmonoid hZImpl using fun (γ : Γ.filter baseVarInProof) (o : Ox r → toLexInProof g M) => degreeMemSubgroup G l X lv.1 hd argumentInProof_510 (Z₀ o) (hEvalDistinctEqPull γ)
   obtain ⟨γ₁, r1, -, r2⟩ := yEqZero_3 G l finrankIdentity_2 hR (gg.trans matrixGeneralLinearGroup_2) hs'
   obtain ⟨K, hK⟩ : ∃ K, K = intermediateFieldInProof_13 (Fintype.card (rangeNatDegree_2 (g₁ + g + (r₁ + r)))) (R * R + 4 * M + (B + B + 1) * 3 + (m + 1) * e) R :=
     ⟨_, rfl⟩
@@ -147,7 +147,7 @@ theorem cutHs (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvP
         ∀ T ∈ upperLeftSiegelDomain g r, IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership (arithmeticActionImpl γ₁.1 s) T) → T ∈ D.aevalIdentity_2 (arithmeticActionImpl x.1.1.1.1 q)) (fun p hp => by
     obtain ⟨a1, a2, 𝔥, a3, a4Impl, ackBound_2⟩ := h1 p hp
     have m := wSubsetX_2 hV a1
-    choose o ho using (submoduleInProof_8.off p m).2
+    choose o ho using (argumentInProof_510.off p m).2
     obtain ⟨b3Impl, -, -, _, -, b4Impl⟩ := s2 _ p (z2Impl o p m ho)
     obtain ⟨-, n1, -, n2Impl⟩ := ((l.extInProof_3 g r).2.2 p m).2.2.2.2.2 𝔲 D.symm
     obtain ⟨q, q1Impl, q2Impl⟩ : ∃ q ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) p, q ∈ (Z₀ o).Z :=

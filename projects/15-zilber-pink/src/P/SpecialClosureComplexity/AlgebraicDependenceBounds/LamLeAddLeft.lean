@@ -20,13 +20,13 @@ def coeffEqSign (e c c' c'' : ℕ) (Y : ℝ) : ℝ := atTopElim e c c' Y + b3Imp
   (e + 1 + (e + 1).factorial * ((Y + 2) ^ c) ^ (e + 1)) + 2 * Y
 
 set_option maxHeartbeats 800000 in
-theorem iioElim (bs : SubringBaseCondition) (colIdentity : ElimMvPolynomialCondition) (pr : InvariantKernel.ClosureRangeCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (mapDomainEqDegree : TendstoFilterCondition_2) (ch : AlgebraicCoordinates.ValuationSubringOverCondition_4) (ratFuncEqTop : SubringElimCondition) (analyticAtGtPolynomial : SummableAnalyticAtCondition) (logLeNatAbs : LogCondition_5) :
+theorem iioElim (bs : SubringBaseCondition) (colIdentity : ElimMvPolynomialCondition) (pr : InvariantKernel.ClosureRangeCondition) (argumentInProof_518 : IdealMvPolynomialCondition_14) (argumentInProof_483 : TendstoFilterCondition_2) (ch : AlgebraicCoordinates.ValuationSubringOverCondition_4) (ratFuncEqTop : SubringElimCondition) (analyticAtGtPolynomial : SummableAnalyticAtCondition) (argumentInProof_481 : LogCondition_5) :
     H.FrameCardCondition := fun n => by
   classical
   obtain ⟨c₁, ch⟩ := ch n
   obtain ⟨c₃, ratFuncEqTop⟩ := ratFuncEqTop n
-  choose c₂ mapDomainEqDegree using mapDomainEqDegree
-  choose c₄ logLeNatAbs using fun e => logLeNatAbs e (e + 2)
+  choose c₂ argumentInProof_483 using argumentInProof_483
+  choose c₄ argumentInProof_481 using fun e => argumentInProof_481 e (e + 2)
   obtain ⟨diagonalInProof_6, h₅⟩ := valuationIdentity_2 (P := fun e c => ∀ x : ℝ, x ≥ 0 → |coeffEqSign e (c₂ e) c₃ (c₄ e) x| ≤ (x + 2) ^ c) (fun e =>
     show valuationSubringInProof fun x => coeffEqSign e (c₂ e) c₃ (c₄ e) x by
     simp only [coeffEqSign, b3Impl, atTopElim]
@@ -35,7 +35,7 @@ theorem iioElim (bs : SubringBaseCondition) (colIdentity : ElimMvPolynomialCondi
     (Filter.eventually_ge_atTop c₁)).exists
   refine ⟨c, fun D r M w z Δ hn hM E β lam B argumentInProof_141 ⟨l1, analyticAtInProof, S, l2Impl, expLeNorm⟩ => ?_⟩
   obtain ⟨cd, cc⟩ := ex colIdentity l1
-  obtain ⟨s, P, ⟨⟨A₀, a1, a2⟩, ⟨d₁, hZModIdentity_16, hDistBound_14, derivationMatrixGt⟩, p1, p2, p3Impl, primrecGtPair, evalEqFderiv⟩, ⟨h, -, -, primrecGt⟩, d₂, hAdjoinSimple, hPowIdentity_165, hDistEqBy_18⟩ := ch D r M w z Δ hn hM E β lam
+  obtain ⟨s, P, ⟨⟨A₀, a1, a2⟩, ⟨d₁, hZModIdentity_16, hDistBound_14, derivationMatrixGt⟩, p1, p2, p3Impl, primrecGtPair, argumentInProof_463⟩, ⟨h, -, -, primrecGt⟩, d₂, hAdjoinSimple, hPowIdentity_165, hDistEqBy_18⟩ := ch D r M w z Δ hn hM E β lam
     B argumentInProof_141 ⟨l1, analyticAtInProof, S, ⟨l2Impl.1, fun k u => l2Impl.2 k (u.trans (Nat.pow_le_pow_right (by omega) l₁))⟩, expLeNorm⟩ {D.y₀} (by simpa using AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨Y, y1Impl, y2, hRLeY⟩ : ∃ Y : ℕ, (Δ + B + Real.log (1 + ({D.y₀} : Finset _).card) + 2) ^ c₁ ≤ Y ∧ Δ ≤ Y ∧
       coeffEqSign (existsFderivContDiff D) (c₂ (existsFderivContDiff D)) c₃ (c₄ (existsFderivContDiff D)) Y ≤ (Δ + B + 2) ^ c := by
@@ -53,7 +53,7 @@ theorem iioElim (bs : SubringBaseCondition) (colIdentity : ElimMvPolynomialCondi
   obtain ⟨-, M0, -, argumentInProof_399, wr'⟩ := E.pos
   replace primrecGtPair := primrecGtPair _ (Finset.mem_singleton_self _)
   obtain ⟨p, p0, mulVecAddMulVecSmul, baseInProof, powBoundInProof_23⟩ := pNeTotalDegree p2 (fun z => primrecGtPair (by rw [z, map_zero])) p3Impl
-  obtain ⟨U, q₀, u1, primrecGtUnpair, wittVector, u4⟩ := mapDomainEqDegree _ p Y (Y + Y) p0 (mulVecAddMulVecSmul.trans (Nat.cast_le.1 (p1.trans y1Impl))) (by positivity)
+  obtain ⟨U, q₀, u1, primrecGtUnpair, wittVector, u4⟩ := argumentInProof_483 _ p Y (Y + Y) p0 (mulVecAddMulVecSmul.trans (Nat.cast_le.1 (p1.trans y1Impl))) (by positivity)
     fun μ => ConsInjectiveIffLinearIndependentTheory.mono (baseInProof μ) (by linarith)
   obtain ⟨q, hq⟩ := mvPolynomialIdentity_6 wittVector
   obtain ⟨T, T', t1, t2, t3Impl, univPiFinset⟩ := detEqFromCols U u1 (c := (Y + 2) ^ c₂ (existsFderivContDiff D)) (Nat.one_le_pow _ _ (by omega)) fun i j => by
@@ -120,13 +120,13 @@ theorem iioElim (bs : SubringBaseCondition) (colIdentity : ElimMvPolynomialCondi
   have starIdentitySubEqAddNeg := div_ne_zero (mul_ne_zero hAdjoinSimple (g0Impl y₀ v₀)) (pow_ne_zero (w * (existsFderivContDiff D + 1) + 1) s0)
   have comapIffValuation : IsCoveringMapOn (fun p : D.X × ℂˣ => (p.2 : ℂ) • sAImpl z A p.1) {x | eval (T.map Int.cast *ᵥ x) P ≠ 0} := by
     simp only [e1, ← mulVec_smul]
-    exact evalEqFderiv.homeomorph_comp ⟨⟨(T'.map Int.cast *ᵥ ·), (T.map Int.cast *ᵥ ·), i1Impl, fun v => by
+    exact argumentInProof_463.homeomorph_comp ⟨⟨(T'.map Int.cast *ᵥ ·), (T.map Int.cast *ᵥ ·), i1Impl, fun v => by
       beta_reduce; rw [mm, mul_eq_one_comm.1 t1, Matrix.map_one _ Int.cast_zero Int.cast_one, one_mulVec]⟩,
       continuous_const.matrix_mulVec continuous_id, continuous_const.matrix_mulVec continuous_id⟩
-  choose d d0 d1 d2 using fun i => logLeNatAbs _ _ (aevalMembership w z β A lam d₁ d₂ i y₀) (some ∘ some) (some none) none q Q w B₃ (by simp)
+  choose d d0 d1 d2 using fun i => argumentInProof_481 _ _ (aevalMembership w z β A lam d₁ d₂ i y₀) (some ∘ some) (some none) none q Q w B₃ (by simp)
     ⟨⟨Nat.succ_pos'.trans_le hExistsSingleMembership, ((Nat.le_mul_of_pos_right _ (Nat.succ_pos _)).trans (Nat.le_of_succ_le divisorsImageInr)).trans hExistsSingleMembership, b0Impl⟩, ⟨ind, starIdentitySubEqAddNeg⟩, al i,
       fun j => ⟨sz j, valueNeZero_198 ind (hq j).1, fun v c u => by rw [(hq j).2.2.2, u]; fin_cases c <;> simp⟩,
-      prodLeNorm bs totalDegreeIffEval pr analyticAtGtPolynomial cc E singleMembership comapIffValuation (fun y m l u o => u (by
+      prodLeNorm bs argumentInProof_518 pr analyticAtGtPolynomial cc E singleMembership comapIffValuation (fun y m l u o => u (by
         rw [mulVec_smul, ← e2]
         exact (NsmulLeNsmulLeftAddNsmulTheory.evalIdentity_28 (RingHom.id ℂ) p2 l _).trans (mul_eq_zero_of_right _ ((primrecGt y m).trans (by rw [← vAddRingChar y m, o, mul_zero]))))) (C := (Y + 2) ^ c₂ (existsFderivContDiff D)) (fun x u => by
         obtain ⟨ρ, ψ, a, b, c, e, f⟩ := u4 x fun j => left_ne_zero_of_mul ((hq j).2.2.2 x ▸ u j)

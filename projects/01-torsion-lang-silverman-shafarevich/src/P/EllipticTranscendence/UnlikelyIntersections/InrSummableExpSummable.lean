@@ -67,7 +67,7 @@ theorem algebraicIndependentGtIdeal {ι : Type} [DecidableEq ι] (Λ : Finset ι
 
 end D
 
-theorem inrSummableExpSummable (al : MaxSynthPendingDepthDifferentiableTheory.CharZeroFamCondition) (coeffEqSupport : SubmodulePiecewiseCondition) (low : SubringSubCondition_3) : SubmoduleCardCondition_6 := by
+theorem inrSummableExpSummable (al : MaxSynthPendingDepthDifferentiableTheory.CharZeroFamCondition) (argumentInProof_455 : SubmodulePiecewiseCondition) (low : SubringSubCondition_3) : SubmoduleCardCondition_6 := by
   classical
   intro c K ι _ _ S L g Λ T P hD
   obtain ⟨hOutInProof, hι, -⟩ := K.out hD.1
@@ -96,7 +96,7 @@ theorem inrSummableExpSummable (al : MaxSynthPendingDepthDifferentiableTheory.Ch
       obtain ⟨P', h1, h2⟩ := low c K ι S _ L g Λ J T P a e1 e2 b e f
       refine ⟨P', h1, h2.imp_right ?_⟩
       rintro ⟨p', h3, h4⟩
-      exact_mod_cast coeffEqSupport c K ι S L g Λ T P' (D.hpInProof a h1.1) p' h3 h4) (2 ^ S) P hD
+      exact_mod_cast argumentInProof_455 c K ι S L g Λ T P' (D.hpInProof a h1.1) p' h3 h4) (2 ^ S) P hD
     ((Finset.card_filter_le _ _).trans (by
       rw [Finset.card_powerset]
       exact Nat.pow_le_pow_right (by norm_num) ((Finset.card_le_univ Λ).trans hι)))

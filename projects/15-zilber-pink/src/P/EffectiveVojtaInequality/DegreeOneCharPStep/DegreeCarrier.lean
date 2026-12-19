@@ -72,7 +72,7 @@ theorem boundedDegreeDen {γ α β σ μ : Type} (den : MvPolynomial (γ ⊕ α)
       (boundedDegree (by omega : 1 + 1 ≤ g + 1) h2)
     exact boundedDegree (by omega) (boundedDegree_21 (boundedDegree (by omega : 1 ≤ g + 1 + 1) (boundedDegreeMvPolynomial _)) h3)
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ} {b i j x y : ℕ}
 
 theorem addLeMax_27 (h : IsGrowthFunction G) (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x + y ≤ G^[max i j + 1] b :=
@@ -86,7 +86,7 @@ theorem powLeMax_18 (h : IsGrowthFunction G) (hx : x ≤ G^[i] b) (hy : y ≤ G^
 
 theorem powBoundInProof_1067 (h : IsGrowthFunction G) (hx : x ≤ G^[i] b) : G x ≤ G^[i + 1] b := h.powBoundInProof_4 hx
 
-end CoeffCondition
+end Auxiliary
 
 theorem rangeLeMul_2 (A W r : ℝ) (d B Q : ℕ) (Γ : ℕ → ℕ) (hΓ : ∀ j, Γ j = B * Q ^ j)
     (hB : A ≤ r / 4 * B) (hQ : W * d ≤ r / 4 * ((Q : ℝ) - 1)) (j : ℕ) :

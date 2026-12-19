@@ -216,7 +216,7 @@ theorem tendstoGtLam_8 (hl : ScaleGrowth σ lam) (hy : A.SubmoduleSubmoduleCondi
   obtain ⟨δ, hδ, hFieldSimp⟩ : ∃ δ : ℝ, 0 < δ ∧ K * δ = c + 1 := ⟨(c + 1) / K, by positivity, by field_simp⟩
   have δ₁ : δ ≤ 1 := le_of_mul_le_mul_left (by rw [hFieldSimp, mul_one]; exact hK') hLtOfLtOfLeIdentity_26
   rw [← hFieldSimp, mul_assoc, mul_div_cancel_left₀ _ hLtOfLtOfLeIdentity_26.ne'] at small
-  have isOpenMemTarget := v.iocGrpOver (idealInclusionLam 𝔘 hl hy) hδ hφ h0 hb
+  have argumentInProof_479 := v.iocGrpOver (idealInclusionLam 𝔘 hl hy) hδ hφ h0 hb
     (C := fun i => 𝔘.cls fun J => (y J).step (i * δ * lam J))
     (fun i => idealInclusionLeCls 𝔘 hl hy (by push_cast; linarith)) (fun i => clsLeIdealInclusion 𝔘 hl hy _) (K := K) (by linarith)
   have argumentInProof_160 := (tendsto_finsetSum (Finset.Ioc (-(K : ℤ)) K) fun i _ =>
@@ -230,8 +230,8 @@ theorem tendstoGtLam_8 (hl : ScaleGrowth σ lam) (hy : A.SubmoduleSubmoduleCondi
   have m : totalRank (A.M.Sub Unit) = 1 := A.mass
   simp only [L2Filtration.stepIdentity_33 ne _ (_ * δ), m, mul_add δ, e] at h₂
   rw [Real.dist_eq, abs_lt] at h₁ ⊢
-  rw [abs_le] at h₂ isOpenMemTarget
-  constructor <;> linarith [h₁.1, h₁.2, h₂.1, h₂.2, isOpenMemTarget.1, isOpenMemTarget.2]
+  rw [abs_le] at h₂ argumentInProof_479
+  constructor <;> linarith [h₁.1, h₁.2, h₂.1, h₂.2, argumentInProof_479.1, argumentInProof_479.2]
 end Sum
 
 theorem tendstoGtIoc_3 (hl : ScaleGrowth σ lam) {r : ℕ → ℕ} (hr : ∀ J, r J ≤ c * lam J) {a : ℕ → ℝ}

@@ -121,7 +121,7 @@ def MetricSpaceCountablePolynomialDep.succImpl [SFinite ν] (S : MetricSpaceCoun
     have := (isometryCone (zMod_33 S.N) zModApp).dist_eq (S.T s) (mapFiltration S.φ S.hAppIdentity_2 (L s))
     exact (add_le_add (distEqMul_10 S.mass s).le (this.trans_le (S.dist_le s))).trans (by linarith)
   tail s A := by
-    obtain ⟨y, hy, isOpenMemTarget⟩ := S.tail s A
+    obtain ⟨y, hy, argumentInProof_479⟩ := S.tail s A
     refine ⟨mapFiltration (zMod_33 S.N) zModApp y ⊞₂ ((p : ℝ≥0) ^ i)⁻¹ • normLeN S.N s,
       (LowStepFtopData.box (LowStepFtopData.isometryOfDistEq _ _ _ hy) ((lowIteEqLeft_2 _).smul _)).mono (by linarith), (distBound ..).trans ?_⟩
     rwa [dist_self, add_zero, (isometryCone _ _).dist_eq]

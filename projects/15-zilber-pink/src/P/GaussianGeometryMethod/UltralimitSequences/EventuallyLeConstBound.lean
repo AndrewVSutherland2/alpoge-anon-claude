@@ -82,13 +82,13 @@ theorem distNonnegLeOfForallPosLeAddLe_2 (hn : 0 < R.n) (d : BaseRedAlgebraMapOn
     rw [e]
     exact UltrafilterFilterAtTopUniformOnData.cGt 1
   have hx : 0 ≤ idealEqLog x := dist_nonneg
-  have isOpenMemTarget : ∀ ε > 0, W.submoduleRatFunc d x ≤ W.D x + 2 * ε * idealEqLog x := fun ε hε => by
+  have argumentInProof_479 : ∀ ε > 0, W.submoduleRatFunc d x ≤ W.D x + 2 * ε * idealEqLog x := fun ε hε => by
     obtain ⟨τ, -, hb, -, hg⟩ := hC _ one (fun _ => one_pos) ε hε
     have := mul_le_mul_of_nonneg_right hb hx
     linarith [W.hMvPolynomialLeBound τ x, hg x]
   refine le_of_forall_pos_le_add fun δ hδ => ?_
   have hpos : 0 < 2 * idealEqLog x + 1 := by linarith
-  have h := isOpenMemTarget (δ / (2 * idealEqLog x + 1)) (div_pos hδ hpos)
+  have h := argumentInProof_479 (δ / (2 * idealEqLog x + 1)) (div_pos hδ hpos)
   have : 2 * (δ / (2 * idealEqLog x + 1)) * idealEqLog x ≤ δ := by
     rw [show 2 * (δ / (2 * idealEqLog x + 1)) * idealEqLog x = δ * (2 * idealEqLog x) / (2 * idealEqLog x + 1) by ring,
       div_le_iff₀ hpos]

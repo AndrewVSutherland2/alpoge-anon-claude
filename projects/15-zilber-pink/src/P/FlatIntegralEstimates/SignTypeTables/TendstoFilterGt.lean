@@ -57,11 +57,11 @@ theorem hasSumGtIdeal_2 (h : ¬ RationalAbcWithUnspecifiedConstant) : ∃ (R : U
 
 private theorem tendstoMemIcc {R : UltrafilterFilterAtTopUniformOnData} {f : ℕ → ℝ} {lo hi : ℝ}
     (h : ∀ i, f i / R.J i ∈ Set.Icc lo hi) :
-    Tendsto (fun i => f i / R.J i) (R.U : Filter ℕ) (𝓝 (R.powAddTwo f)) ∧ R.powAddTwo f ∈ Set.Icc lo hi := by
+    Tendsto (fun i => f i / R.J i) (R.U : Filter ℕ) (𝓝 (R.scaledUltralimit f)) ∧ R.scaledUltralimit f ∈ Set.Icc lo hi := by
   obtain ⟨x, hx, hU⟩ := isCompact_Icc.ultrafilter_le_nhds (R.U.map fun i => f i / R.J i)
     (by rw [le_principal_iff, Ultrafilter.coe_map, Filter.mem_map]; exact Filter.univ_mem' h)
   have hT : Tendsto (fun i => f i / R.J i) (R.U : Filter ℕ) (𝓝 x) := hU
-  have e : R.powAddTwo f = x := hT.limUnder_eq
+  have e : R.scaledUltralimit f = x := hT.limUnder_eq
   exact ⟨e ▸ hT, e ▸ hx⟩
 
 private theorem sumIdentity_522 {ι : Type} [Fintype ι] {d : ι → ℝ} (hd : ∀ f, 0 ≤ d f) (g : ι → ℝ)
@@ -122,10 +122,10 @@ private theorem ratFuncMembership {u : ℕ → ℕ} (hu : ∀ i, 0 < u i ∧ u i
     _ = 1 / 2 * R.J i := h.logEqMul_4 i
 
 theorem valuationSubringIdentity_7 {u : ℕ → ℕ} (hu : ∀ i, 0 < u i ∧ u i ≤ c i) : R.FilterExpCondition_2 (castNatSeq u) ∧ 0 ≤ (valuationSubringInProof.fin u).depth R ∧
-    (valuationSubringInProof.fin u).depth R ≤ 1 / 2 ∧ R.powAddTwo (fun i => Real.log (max 1 |(castNatSeq u i : ℝ)|)) = (valuationSubringInProof.fin u).depth R := by
+    (valuationSubringInProof.fin u).depth R ≤ 1 / 2 ∧ R.scaledUltralimit (fun i => Real.log (max 1 |(castNatSeq u i : ℝ)|)) = (valuationSubringInProof.fin u).depth R := by
   obtain ⟨-, h0, h1⟩ := tendstoMemIcc (h.ratFuncMembership hu)
   refine ⟨monoLeTrans h.expIdentity_26 fun i => (hu i).2, h0, h1, ?_⟩
-  refine congrArg R.powAddTwo (funext fun i => ?_)
+  refine congrArg R.scaledUltralimit (funext fun i => ?_)
   have : (1 : ℝ) ≤ u i := by exact_mod_cast (hu i).1
   simp [max_eq_right this, valuationSubringInProof.u]
 
@@ -185,7 +185,7 @@ private theorem logBound_12 {r : ℕ} (hr : 1 ≤ r) (i : ℕ) :
   have e0 := logBound_234 (m := a i) hr
   have e1 := logBound_234 (m := b i) hr
   have e2 := logBound_234 (m := c i) hr
-  have hradImpl := h.labelRadius i
+  have hradImpl := h.idealMembership i
   rw [logIdentity_55 (Nat.coprime_mul_iff_left.2 ⟨h.coprimeInProof_3 i, h.coprimeInProof_2 i⟩),
     logIdentity_55 (h.isRelPrimeBind i)] at hradImpl
   have hr0 : (0 : ℝ) ≤ 2 / r := by positivity
@@ -227,7 +227,7 @@ theorem valuationSubringBound_5 {r₀ : ℕ} (hr : 1 ≤ r₀) : ∃ F : FinValu
       le_of_eq_of_le ?_ ((div_le_iff₀ (h.valuePos_3 i)).2 (h.infinitePlaceLeLogHeight (r := r₀) i))
     rw [Finset.sum_div]
     exact Finset.sum_congr rfl fun f _ => by ring
-  · show 1 / 2 + R.powAddTwo (fun i => Real.log (a i)) + δ / 2 - 3 / r₀ ≤
+  · show 1 / 2 + R.scaledUltralimit (fun i => Real.log (a i)) + δ / 2 - 3 / r₀ ≤
       ∑ f : {f // 0 < d f}, d f * ((ex r₀ f.1.2 : ℝ) - 1)
     rw [sumIdentity_522 hd (fun f => (ex r₀ f.2 : ℝ) - 1)]
     have ha := (tendstoMemIcc (h.ratFuncMembership (u := a) fun i =>
@@ -257,7 +257,7 @@ theorem tendstoFilterGt (R : UltrafilterFilterAtTopUniformOnData) {τ : Fin 7 �
         (R.U : Filter ℕ) (𝓝 0) := by
       simp only [Pi.intCast_apply, Int.cast_id]
       exact tendsto_const_nhds.div_atTop hJImpl
-    rw [show R.powAddTwo _ = 0 from this.limUnder_eq]
+    rw [show R.scaledUltralimit _ = 0 from this.limUnder_eq]
     exact_mod_cast hτ l
 
 end ArithmeticProofFramework.PrimePowerModules

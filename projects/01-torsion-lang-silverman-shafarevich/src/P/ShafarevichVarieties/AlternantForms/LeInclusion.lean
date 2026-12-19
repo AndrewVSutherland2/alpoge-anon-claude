@@ -32,11 +32,11 @@ theorem bound (fl : SmoothHypersurfaces.PairSpaceCondition) (co : ArithmeticAbel
   obtain ⟨Ψ, rfl, h2⟩ := IsSymmMatrixCondition.lift e hD φ Φ isOpen_ball (fun s hs => ⟨(h1 s hs).1, (h1 s hs).2 e u he
     ((IsLocalization.Away.algebraMap_isUnit e).map φ).ne_zero⟩) fun a => by rw [h0]; rfl
   have p : 0 < B * R ^ r := by positivity
-  obtain ⟨-, evalEqZero_3, matrixInProof_91⟩ := (co 1 k A J J (ball 0 (B * R ^ r)⁻¹) (fun z => Ψ (z 0)) isOpen_ball fun x z hz =>
+  obtain ⟨-, argumentInProof_464, matrixInProof_91⟩ := (co 1 k A J J (ball 0 (B * R ^ r)⁻¹) (fun z => Ψ (z 0)) isOpen_ball fun x z hz =>
     AnalyticAt.comp (g := fun t => Ψ t x) (f := fun z : Fin 1 → ℂ => z 0) (DifferentiableOn.analyticOnNhd (fun t ht => (h2 t ht x).differentiableAt.differentiableWithinAt)
       isOpen_ball _ (mem_ball_zero_iff.2 ((norm_le_pi_norm z 0).trans_lt (mem_ball_zero_iff.1 hz)))) ((ContinuousLinearMap.proj (R := ℂ) 0).analyticAt z)).1
     N n d 0 0 G hF
-  have := equivPerm N n d 0 0 _ c _ θ _ m (inv_pos.2 p) evalEqZero_3
+  have := equivPerm N n d 0 0 _ c _ θ _ m (inv_pos.2 p) argumentInProof_464
   rw [polynomialMvPolynomial, matrixInProof_91 1 (fun _ => D) (fun _ => 1) 0 _ fun x => by
     have := ((h2 0 (mem_ball_self (inv_pos.2 p)) x).comp_hasFDerivAt (0 : Fin 1 → ℂ) (hasFDerivAt_apply (𝕜 := ℂ) 0 0)).fderiv
     rw [Function.comp_def] at this
@@ -96,14 +96,14 @@ theorem finRangeMap : CramerGeneratesSolutionsGlobalData → ArithmeticAbelianHe
   choose G hG using fun j => transitionMapImpl (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) (G₀ j) fun α => mem _ (hA _ (Or.inl (Set.mem_iUnion.2 ⟨j, α, rfl⟩)))
   have cG : ∀ j α, (G₀ j).coeff α = (((G j).coeff α : LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) : E) := fun j α => by rw [← hG, coeff_map]; rfl
   have cF : ∀ j α, (G₀ j).coeff α = (((F j).coeff α : A) : E) := fun j α => by rw [← logHeightInProof_9, toAffinePoint, coeff_map]; rfl
-  have evalEqZero_3 := hT (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA).val.toRingHom G Subtype.val_injective (fun t ht => ⟨⟨t, mem _ (hA _ (Or.inr ht))⟩, rfl⟩)
+  have argumentInProof_464 := hT (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA).val.toRingHom G Subtype.val_injective (fun t ht => ⟨⟨t, mem _ (hA _ (Or.inr ht))⟩, rfl⟩)
     (_root_.funext fun β => MvPolynomial.ext _ _ fun α => by rw [toAffinePoint, coeff_map, cG]; rfl)
   obtain ⟨q, y, y0Impl, hy⟩ := rangeEqTop A' fg
   let _ := (Subalgebra.inclusion (LieSubmoduleSubmoduleCondition_5.le A' eA)).toRingHom.toAlgebra
   have : IsScalarTower k A' (LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have := LieSubmoduleSubmoduleCondition_5.detLog A' eA e0
   choose m B hB using fun j => FlowCompHasFDerivAtTheory.bound o.flow co o.normLePow_2 (A := LieSubmoduleSubmoduleCondition_5.localizationAwayMap A' eA) y ⟨e, eA⟩ ⟨_, (hD j).2⟩ (finrankBound A' (D j) (hD j).1)
-    (finrankBound _ (D j) (LieSubmoduleSubmoduleCondition_5.intermediateFieldAlgebraicNumbers A' eA e0 _ (hD j).1 (hD j).2)) G hθ hy (Subtype.ext (mul_div_cancel₀ (D j e) e0).symm) (fun _ => rfl) evalEqZero_3
+    (finrankBound _ (D j) (LieSubmoduleSubmoduleCondition_5.intermediateFieldAlgebraicNumbers A' eA e0 _ (hD j).1 (hD j).2)) G hθ hy (Subtype.ext (mul_div_cancel₀ (D j e) e0).symm) (fun _ => rfl) argumentInProof_464
   refine ⟨q + 1, fun i => Subalgebra.inclusion le (y i ^ (∑ j, m j)), (∑ j, |B j|) ^ 2, fun i => (y i ^ (∑ j, m j)).2, fun φ b => ?_⟩
   have le' := LieSubmoduleSubmoduleCondition_5.oneLeFinrank A' eA le e0 hi
   have h1 := FlowCompHasFDerivAtTheory.algebraicIndependentEqZero θ (Subalgebra.inclusion le') G F (fun β α => Subtype.ext ((cG β α).symm.trans (cF β α)))

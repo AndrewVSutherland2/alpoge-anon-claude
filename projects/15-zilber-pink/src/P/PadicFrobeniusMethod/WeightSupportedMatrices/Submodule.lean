@@ -621,7 +621,7 @@ theorem integralClosureDistinct (hValuePos_44 : Finset K) (hint : ∀ ν ∈ hVa
 
 end NF
 
-section ValuationCondition
+section Auxiliary
 variable (p : ℕ) (s : K)
 def ValuationCondition (z : K) : Prop :=
   z ≠ 0 ∧ (∃ r ∈ subsemiringMvPolynomial (K := K) p, z = 1 + s * r) ∧ ∃ r ∈ subsemiringMvPolynomial (K := K) p, z⁻¹ = 1 + s * r
@@ -658,7 +658,7 @@ theorem valuationConditionProd (hp : p.Prime) (hs : s ∈ subsemiringMvPolynomia
   | insert i t hi ih =>
     rw [Finset.prod_insert hi]
     exact valuationCondition_4 hp hs (h i (Finset.mem_insert_self _ _)) (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-end ValuationCondition
+end Auxiliary
 end
 
 section Char

@@ -40,7 +40,7 @@ theorem mulEqZero {a : V (Fin g)} (h : ∀ b, sym a b = 0) : a = 0 :=
 end CanonicalHeights.P.ProjectiveVarietiesCondition
 
 open CanonicalHeights CanonicalHeights.P.ProjectiveVarietiesCondition in
-theorem CanonicalHeights.P.optionEquivLeftEqZero (canonicalHeights_5 : CanonicalHeights.AddSubgroupMatrixCondition_4) (factorialBoundIdentity : CanonicalHeights.NumberFieldSubringCondition_4) (valFderiv : CanonicalHeights.AddSubgroupMatrixCondition_3) (alg : CanonicalHeights.CharZeroFamCondition) (addGt_7 : CanonicalHeights.SubringMonomialTypConditionCondition) (pts : CanonicalHeights.FamIsAlgClosedCondition) : CanonicalHeights.SubmoduleCondition_7 := by
+theorem CanonicalHeights.P.optionEquivLeftEqZero (canonicalHeights_5 : CanonicalHeights.AddSubgroupMatrixCondition_4) (factorialBoundIdentity : CanonicalHeights.NumberFieldSubringCondition_4) (valFderiv : CanonicalHeights.AddSubgroupMatrixCondition_3) (alg : CanonicalHeights.CharZeroFamCondition) (addGt_7 : CanonicalHeights.SubringMonomialTypConditionCondition) (argumentInProof_498 : CanonicalHeights.FamIsAlgClosedCondition) : CanonicalHeights.SubmoduleCondition_7 := by
   intro K _ A m c s T _ x τ ρ p ψ _ f C ind ⟨N, hN, smImpl⟩ P
   obtain ⟨H, ϑ, aevalMemSubmodule_2, hs, ne, val, inj, -⟩ := s.emb.polynomialMvPolynomial
   have boundedDegreePolynomial := s.emb.base
@@ -83,7 +83,7 @@ theorem CanonicalHeights.P.optionEquivLeftEqZero (canonicalHeights_5 : Canonical
   obtain ⟨U, t, w, N₀, ex, d₀, h₀⟩ := s.emb.tr.exp
   obtain ⟨M, _, X, π, e, -⟩ := factorialBoundIdentity K (avImpl A) s.e s.ε _ Ω j s.minpolyIdentity.ex ⟨s.emb.tr.dim, sg, ⟨fun a h => k1Impl a ((j0Impl a).1 h), n, n0, fun l h => (j0Impl _).2 (k2Impl l h)⟩,
     U, t, w, N₀ * N', ex, (det_mul N₀ N').trans_ne (mul_ne_zero d₀ dt), fun a => by rw [hj, h₀, valuationLtOne_3, mulVec_mulVec]⟩
-  obtain ⟨-, T', _, x', τ', ρ', p'⟩ := pts _ s.e Ω X.c s.ε X.θ (e ▸ X.minpolyIdentity)
+  obtain ⟨-, T', _, x', τ', ρ', p'⟩ := argumentInProof_498 _ s.e Ω X.c s.ε X.θ (e ▸ X.minpolyIdentity)
   have lieLeNorm : ∀ z, N' *ᵥ (N'⁻¹ *ᵥ z) = z := fun z => by rw [mulVec_mulVec, mul_nonsing_inv _ dt.isUnit, one_mulVec]
   obtain ⟨H₂, hValFderivInjectiveIdentity, hValFderivInjectiveIdentity_2, hs₂, v₂⟩ := valFderiv _ _ s.Λ Ω N'⁻¹ sg fun l m => (injectiveIdentity sg _).imp fun b q => ⟨k1Impl b (by rwa [q, lieLeNorm]), q⟩
   have al := alg _ _ s.e s.Λ s.u boundedDegreePolynomial _ _ H H₂ ϑ hValFderivInjectiveIdentity s.y aevalMemSubmodule_2 hValFderivInjectiveIdentity_2 (fun z => ⟨ne z, valuationLeOne sg v₂ z⟩) val inj fun z i i0 q => by

@@ -24,14 +24,14 @@ private theorem secondIdentity {first : V →+* K} {second : V → K} {ε : K}
     ∃ ξ : A →+* V, ∀ a, first (ξ a) = π a ∧ second (ξ a) = δ a := by
   choose f hf using fun a => hbij.2 (π a, δ a)
   simp only [Prod.ext_iff] at hf
-  have finitePlaceMaximalIdealInjEq {v w : V} (h₁ : first v = first w) (h₂ : second v = second w) : v = w :=
+  have argumentInProof_471 {v w : V} (h₁ : first v = first w) (h₂ : second v = second w) : v = w :=
     hbij.1 (Prod.ext h₁ h₂)
   refine ⟨{
       toFun := f
-      map_one' := finitePlaceMaximalIdealInjEq ?_ ?_
-      map_mul' a b := finitePlaceMaximalIdealInjEq ?_ ?_
-      map_zero' := finitePlaceMaximalIdealInjEq ?_ ?_
-      map_add' a b := finitePlaceMaximalIdealInjEq ?_ ?_ }, hf⟩ <;>
+      map_one' := argumentInProof_471 ?_ ?_
+      map_mul' a b := argumentInProof_471 ?_ ?_
+      map_zero' := argumentInProof_471 ?_ ?_
+      map_add' a b := argumentInProof_471 ?_ ?_ }, hf⟩ <;>
   simp only [hf, map_one, map_mul, map_zero, map_add, hV.matrixEqS, hV.map_mul, hV.toFunEqZero,
     hV.map_add, hδ.matrixEqS, hδ.map_mul, hδ.toFunEqZero, hδ.map_add]
 
@@ -40,7 +40,7 @@ theorem primeOut_8 : ArithmeticAbelianHeightsCondition_297 := by
   have hp : p.Prime := Fact.out
   obtain ⟨δ₀, hlift, heq⟩ := idealSpan_48
   obtain ⟨V, _, first, second, hV, hbij⟩ := secondInProof p K 1
-  have finitePlaceMaximalIdealInjEq {v w : V} (h₁ : first v = first w) (h₂ : second v = second w) : v = w :=
+  have argumentInProof_471 {v w : V} (h₁ : first v = first w) (h₂ : second v = second w) : v = w :=
     hbij.1 (Prod.ext h₁ h₂)
   set K₀ := (algebraMap R K).range
   obtain ⟨τ₀, isSymmInProof_32⟩ := hbij.2 (algebraMap R K t, algebraMap R K z)
@@ -49,7 +49,7 @@ theorem primeOut_8 : ArithmeticAbelianHeightsCondition_297 := by
   simp only [Prod.ext_iff] at isSymmInProof_32 hτ₁
   have hMulIdentity_239 : τ₀ * τ₁ = 1 := by
     have ht : (t : R) ^ p * (↑t⁻¹ : R) ^ p = 1 := by rw [← mul_pow, Units.mul_inv, one_pow]
-    refine finitePlaceMaximalIdealInjEq ?_ ?_
+    refine argumentInProof_471 ?_ ?_
     · rw [map_mul, isSymmInProof_32.1, hτ₁.1, ← map_mul, Units.mul_inv, map_one, map_one]
     · rw [hV.map_mul, isSymmInProof_32.1, isSymmInProof_32.2, hτ₁.1, hτ₁.2, hV.matrixEqS, ← map_pow, ← map_pow, ← map_mul,
         ← map_mul, ← map_add]

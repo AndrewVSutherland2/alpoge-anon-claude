@@ -74,11 +74,11 @@ theorem charPIsLocalRing [CharZero k] {i : toLexInProof n 4} (i0 : i ≠ 0) : �
 end CanonicalHeights.P.EqZeroOfMulEqSelfLeftMapModNatTheory
 
 open CanonicalHeights.P.EqZeroOfMulEqSelfLeftMapModNatTheory ChartsAndUniformization Matrix in
-theorem CanonicalHeights.P.canonicalHeights_16 (pts : CanonicalHeights.FamIsAlgClosedCondition) : CanonicalHeights.SubringSubmoduleCondition_4 := by
+theorem CanonicalHeights.P.canonicalHeights_16 (argumentInProof_498 : CanonicalHeights.FamIsAlgClosedCondition) : CanonicalHeights.SubringSubmoduleCondition_4 := by
   intro g e W c ε θ minpolyIdentity k lv
   have c0 : c ≠ 0 := fun z => minpolyIdentity.sg.valueNeZero_10 (m := 4) (by decide) (by norm_num) (existsEncArr 0) (funext fun b => by rw [ThetaConstants.lab_2.inlIdentityEqMul minpolyIdentity, z, zero_mul]; rfl)
   have h : EvenSubmoduleCardZmultiplesData 2 ε θ := EvenSubmoduleCardZmultiplesData.keyMvPolynomial e.injective (RingHom.id _) c0 (by simpa only [minpolyIdentity.ex, ← minpolyIdentity.polynomialMvPolynomial] using intermediateFieldGt_2 minpolyIdentity.sg two_ne_zero)
-  refine ⟨⟨(pts g e W c ε θ minpolyIdentity).1, fun a => ?_, fun s a b => ?_, 0, _, fun j => natDegreeEqEval ((Fintype.equivFin (ThetaCharacteristics.K.toLexInProof (Fin g) 4)).symm j), Fintype.card_pos,
+  refine ⟨⟨(argumentInProof_498 g e W c ε θ minpolyIdentity).1, fun a => ?_, fun s a b => ?_, 0, _, fun j => natDegreeEqEval ((Fintype.equivFin (ThetaCharacteristics.K.toLexInProof (Fin g) 4)).symm j), Fintype.card_pos,
     by convert contDiffAtEqFderiv g, fun a i => ⟨a + (4 : ℚ)⁻¹ • natDegreeEqEval i, _, arrGt h (subIsSymm (natDegreeEqEval i) (4 • a)), ?_⟩, fun a => ?_⟩, fun s N U a _ A f u => arithmeticActionImpl h (map_mul s) A f u⟩
   · obtain ⟨N, n, u⟩ := PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap a
     exact EqZeroOfMulEqSelfLeftMapModNatTheory.fin n (prodIdentity_2 h u)

@@ -86,10 +86,10 @@ theorem valuePos_6 : ExistsAddMulEqMax → subIff → finitePlaceLeHeight → aL
       have pos : 0 < max 1 (x ^ D / w (Λ.p w : L)) := by positivity
       have q : max 1 (x ^ D / w (Λ.p w : L)) * w (Λ.p w : L) = max (x ^ D) (w (Λ.p w : L)) := by
         rw [max_mul_of_nonneg _ _ wp.le, one_mul, div_mul_cancel₀ _ wp.ne', max_comm]
-      have logLeNatAbs : b w (pt i) - Λ.submatrixIdentity w = Real.log (max (x ^ D) (w (Λ.p w : L))) := by
+      have argumentInProof_481 : b w (pt i) - Λ.submatrixIdentity w = Real.log (max (x ^ D) (w (Λ.p w : L))) := by
         rw [← q, Real.log_mul pos.ne' wp.ne', SrcSubMembershipConstSrcData.submatrixIdentity, sub_neg_eq_add]; rfl
       refine ⟨?_, Real.log_nonneg (le_max_left _ _), ?_⟩
-      · rw [logLeNatAbs, Real.exp_nat_mul, Real.exp_log (by positivity), ← FinitePlace.coe_apply]
+      · rw [argumentInProof_481, Real.exp_nat_mul, Real.exp_log (by positivity), ← FinitePlace.coe_apply]
         simp only [Pi.pow_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_assoc]
         rw [← div_pow, map_pow, map_div₀, h₃ i, map_mul, map_pow, map_pow, ← max_div_div_right (pow_pos (countableInProof i) D).le,
           mul_div_cancel_right₀ _ (pow_pos (countableInProof i) D).ne', ← div_pow, e₁]

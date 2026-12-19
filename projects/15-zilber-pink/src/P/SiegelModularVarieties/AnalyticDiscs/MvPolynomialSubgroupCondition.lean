@@ -72,8 +72,8 @@ theorem submoduleInProof_22.valuationStrictBound (P : submoduleInProof_22 c₀ R
       ⟨⟨_, (mulVecLinIff (α false) ⟨b1Impl, b2Impl⟩).1, (mulVecLinIff (α false) ⟨b1Impl, b2Impl⟩).2, TorCondition.mulVecLinInProof (subgroupEquiv_2 _) b3Impl⟩, b4Impl⟩⟩
 theorem subsetClosureMemMem (c : MvPolynomialSubgroupMemZeroLocusData h S Γ) {p : inrIdentitySubmodule g d e} (m : p ∈ S) : (R.pt · p.2.1) ∈ asIdealLeFinrank R S :=
   ⟨subset_closure ⟨p, m, rfl⟩, fun j => (R.mem j _ (memOneMem c p m)).1⟩
-theorem submoduleInProof_22.valuationLtOne (P : submoduleInProof_22 c₀ R h S Γ A a Y) (evalEqZero_3 : MvPolynomialSubgroupCondition_3) : TwoFamGenSymData c₀ R Γ (asIdealLeFinrank R S) A a Y :=
-  ⟨P.two, evalEqZero_3 D g R d e h S Γ P.evalEqFderiv.1 P.evalEqFderiv.2 P.four, P.gen, ⟨P.base.1, P.base.2.1, P.base.2.2.1, fun t m =>
+theorem submoduleInProof_22.valuationLtOne (P : submoduleInProof_22 c₀ R h S Γ A a Y) (argumentInProof_464 : MvPolynomialSubgroupCondition_3) : TwoFamGenSymData c₀ R Γ (asIdealLeFinrank R S) A a Y :=
+  ⟨P.two, argumentInProof_464 D g R d e h S Γ P.evalEqFderiv.1 P.evalEqFderiv.2 P.four, P.gen, ⟨P.base.1, P.base.2.1, P.base.2.2.1, fun t m =>
     let ⟨_, a, b⟩ := P.base.2.2.2 t m; b ▸ subsetClosureMemMem P.evalEqFderiv.1 a⟩, P.ch, P.evalMemMul⟩
 
 theorem isOpenMemTarget (c : MvPolynomialSubgroupMemZeroLocusData h S Γ) {b : d → ℂ} (hb : eval b h ≠ 0) : ∃ ε > 0, ∀ w ∈ ball b ε, ∀ q, (w, q) ∈ S →
@@ -97,7 +97,7 @@ theorem powLeExp_5 {x V : ℝ} {n : ℕ} (x0 : 0 ≤ x) (h : n * x ≤ V) : (x +
 def MvPolynomialSubgroupCondition_36 : Prop := ∀ (D : Dt) (c₀ : ℕ), ∃ c : ℕ, ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (R : PrImpl D g) (d e : Type) [Fintype d] [Fintype e] (X : ℝ)
   (h : MvPolynomial (Option d) ℤ) (S : Set (inrIdentitySubmodule g (Option d) e)) (Γ : Subgroup (submoduleAddSubmonoid g)), 2 ≤ X → CardNatAbsCondition X h →
   MvPolynomial.X none ∣ h → MvPolynomialSubgroupMemZeroLocusData (mvPolynomialInProof_16 h) S Γ → IsConnected S → (∀ γ ∈ Γ, ∀ j, expSym 4 (R.ρ j γ).1.1 1) → CardInrIdentityCondition X S Γ →
-  LieSymCondition R c₀ X S → ∃ r y n β mapsToIdentity T A a, MvPolynomialSubgroupIndKroneckerData R (mvPolynomialInProof_16 h) S Γ X r y n β mapsToIdentity T ∧ submoduleInProof_22 c₀ R (mvPolynomialInProof_16 h) S Γ A a (X ^ c) ∧ X ≤ X ^ c ∧
+  LieSymCondition R c₀ X S → ∃ r y n β argumentInProof_484 T A a, MvPolynomialSubgroupIndKroneckerData R (mvPolynomialInProof_16 h) S Γ X r y n β argumentInProof_484 T ∧ submoduleInProof_22 c₀ R (mvPolynomialInProof_16 h) S Γ A a (X ^ c) ∧ X ≤ X ^ c ∧
     (∃ α : D.subMembership 3, ‖arithmeticAction α.1 (R.pt false (a.β 0))‖ ≤ Real.exp (X ^ c)) ∧
     ∀ i j, Eqv D (Real.exp (X ^ c)) (R.pt j (a.β 0)) (arithmeticAction (R.ρ j (T i)).1 (R.pt j (a.β 0))) ∧
       ∀ b, subfieldInProof_3 D (fun u => R.pt j (β i u).1) b → Eqv D (Real.exp (X ^ c)) (R.pt j (a.β 0)) b
@@ -176,14 +176,14 @@ theorem submoduleCondition_4 (powBoundLeTrans : MonodromyFramework.MatrixInterme
     exact eqvInProof_4 (hm _ h₀ j) (hm _ (hS.intermediateFieldAlgebraicNumbers γ hγ _ hq) j) hk3 (eqvY (by positivity) (by positivity) e2 e4)
   choose β γ hγ hβ hWeightNotMem hNotMemEraseIdentity using h1
   have h2 := fun i => (hbrImpl _ (hβ i)).2
-  choose mapsToIdentity T hT hp0 hpX hper using h2
-  have hM := fun i j => prodEqOne (mapsToIdentity i) (fun u => R.pt j (β i u).1) (R.ρ j (T i)) (fun u hu => hm _ ((hβ i).2 u hu) j)
+  choose argumentInProof_484 T hT hp0 hpX hper using h2
+  have hM := fun i j => prodEqOne (argumentInProof_484 i) (fun u => R.pt j (β i u).1) (R.ρ j (T i)) (fun u hu => hm _ ((hβ i).2 u hu) j)
     ((R.analyticAtGtPolynomial j).comp (analyticOnNhdGt_2 (hβ i).1) fun u hu => hH _ ((hβ i).2 u hu)) (hp0 i) (h4 _ (hT i) j) fun u hu => by
       beta_reduce
       rw [hper i u hu]
       exact hact _ ((hβ i).2 u hu) (T i) j
   have hs₀ : ∀ j, R.pt j (a₀.β 0) ∈ D.X := hm _ h₀
-  refine ⟨r, y, T₀.card, β, mapsToIdentity, fun i => ⟨T i, hT i⟩, _, a₀,
+  refine ⟨r, y, T₀.card, β, argumentInProof_484, fun i => ⟨T i, hT i⟩, _, a₀,
     ⟨hind, hr, hBallSubsetBallIdentity, hT₀, hβ, fun β' hβ' => ?_, hFieldTermLeMul, fun i => ⟨hp0 i, hpX i, hper i⟩,
       fun i j => (hM i j).1, fun i j => (hM i j).2.1, fun i j => (hM i j).2.2.1⟩,
     ⟨by linarith, ⟨hS, hcon⟩, h4, hgen, ⟨hok, hc0, le_trans (Real.exp_le_exp.2 (by linarith)) hR, fun t ht =>
@@ -208,7 +208,7 @@ theorem submoduleCondition_4 (powBoundLeTrans : MonodromyFramework.MatrixInterme
     obtain ⟨α, m, hα⟩ := (hA _ hx0 _ h₀ this).2
     exact ⟨⟨α, m⟩, hα.trans (Real.exp_le_exp.2 n2Impl)⟩
   · have hsIImpl := hm _ ((hβ i).2 I iMembership) j
-    have hp : ((mapsToIdentity i : ℝ) + 2) ^ c₄ ≤ Real.exp V := by
+    have hp : ((argumentInProof_484 i : ℝ) + 2) ^ c₄ ≤ Real.exp V := by
       rw [← one_add_one_eq_two, ← add_assoc]
       exact powLeExp_5 (by positivity) ((mul_le_mul_of_nonneg_left (by linarith [hpX i]) c₄.cast_nonneg).trans hV4)
     exact ⟨eqvInProof_4 (hs₀ j) (arithmeticActionMembership _ (hs₀ j)) hVW (eqvY (by positivity) hV0 (eqvY hV0 hV0 (hNotMemEraseIdentity i j) (eqvInProof_4 hsIImpl

@@ -122,7 +122,7 @@ theorem zilberPinkConjectureEqClosed : @ZilberPinkConjecture.OptimalSubvarieties
 theorem zilberPinkConjectureIdentity : @ZilberPinkConjecture.OptimalSubvarieties.Optimal = @OptimalSubvarieties.Optimal := rfl
 theorem zilberPinkConjectureIdentity_2 : @ZilberPinkConjecture.OptimalSubvarieties.ZilberPinkHolds = @OptimalSubvarieties.ZilberPinkHolds := rfl
 
-section upperLeftSiegelDomain
+section Auxiliary
 variable (D : ZilberPinkConjecture.MixedShimura.Datum n) (μ₀ : Fin n → ℂ) (Γ : Subgroup (GL (Fin n) ℤ))
 
 theorem zilberPinkConjectureEqPts : ZilberPinkConjecture.MixedShimura.periodPoints D = MixedShimura.periodPoints (toD D) := rfl
@@ -177,7 +177,7 @@ theorem zilberPinkConjectureEqToD_4 :
   rewrite [zilberPinkConjectureEqForms D μ₀ Γ, zilberPinkConjectureEqToD_5 D μ₀ Γ, zilberPinkConjectureEqToD D μ₀, zilberPinkConjectureEqToD_2 D μ₀, zilberPinkConjectureIdentity_2]
   exact rfl
 
-end upperLeftSiegelDomain
+end Auxiliary
 
 theorem zilberPinkConjectureIff : ZilberPinkConjecture.PureShimura.ZilberPink ↔ PureShimura.ZilberPink :=
   ⟨fun h n L J₀ Γ a b => (zilberPinkConjecturePureShimura_2 (zilberPinkConjecturePureShimura L) J₀ Γ).mp (h n (zilberPinkConjecturePureShimura L) J₀ Γ a b),

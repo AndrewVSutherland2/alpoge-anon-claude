@@ -323,7 +323,7 @@ private theorem subMembershipStep {z : L2Filtration L} (h : ∀ a, C.MeasurableS
   (C.sEqStep_2 _).2 fun k =>
     (C.subMembership_10 k).stepInProof (fun b => (C.sEqStep_2 _).1 (h b) k) (C.subMembership_11 k f) a
 
-section GridEdge
+section Auxiliary
 variable {z : L2Filtration L} {μ : Measure (Ω × ℝ)} [IsFiniteMeasure μ]
   (measurableSetReal : ∀ E a, MeasurableSet E → μ.real (E ×ˢ Set.Ici a) = val (C.cell E ⊓ z.step a))
   (g : Lp ℝ 2 C.ν) {g' : Ω → ℝ} (hg : Measurable g') (eg : g =ᵐ[C.ν] g')
@@ -397,7 +397,7 @@ private theorem realEqCell_2 (h : ∀ a, C.MeasurableSetCellCondition (z.step a)
   rw [Set.union_compl_self, C.hCellEqTop, inf_top_eq] at split
   rw [inf_comm] at l1 l2Impl ⊢
   linarith
-end GridEdge
+end Auxiliary
 
 theorem realEqCell {z : L2Filtration L} (h : ∀ a, C.MeasurableSetCellCondition (z.step a)) :
     ∃ μ : Measure (Ω × ℝ), IsFiniteMeasure μ ∧

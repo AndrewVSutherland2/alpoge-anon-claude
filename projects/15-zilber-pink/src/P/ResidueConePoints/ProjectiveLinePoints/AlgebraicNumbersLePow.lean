@@ -260,7 +260,7 @@ theorem matrixCardLeCard {T β matrixInProof_981 : ℝ} {card k : ℕ} (hT : 100
       have : (1 : ℝ) ≤ β ^ 2 := one_le_pow₀ hAddBound_15
       have pointsInProof_17 : (1 : ℝ) ≤ T ^ 29 := one_le_pow₀ coefficientNormInProof
       nlinarith
-    have ltOfLeOfNeSubAddCancel : 5 * (β ^ 2 * T ^ 29) ≤ β ^ 2 * T ^ 30 := by
+    have argumentInProof_482 : 5 * (β ^ 2 * T ^ 29) ≤ β ^ 2 * T ^ 30 := by
       have hc : (5 : ℝ) * T ^ 29 ≤ T ^ 30 := powBoundInProof_25 (m := 29) (n := 1) hT0Impl.le (by simp; linarith)
       calc 5 * (β ^ 2 * T ^ 29) = β ^ 2 * (5 * T ^ 29) := by ring
         _ ≤ β ^ 2 * T ^ 30 := by gcongr

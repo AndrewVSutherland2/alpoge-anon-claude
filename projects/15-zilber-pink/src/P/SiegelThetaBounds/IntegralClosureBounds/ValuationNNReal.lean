@@ -64,13 +64,13 @@ theorem evalEqZero_167 {σ L : Type} [Field L] [CharZero L] {T : σ → L} {a : 
   rw [← Polynomial.eval_map, h, Polynomial.eval_map, ← Polynomial.aeval_def, minpoly.aeval]
 
 theorem indAMembership (h3 : H3Impl) : CharZeroIsAlgClosedCondition_4 := by
-  intro σ L _ _ _ _ T hT F _ ev a D Y n Z ind hs totalDegreeIffEval h1 h2 e
+  intro σ L _ _ _ _ T hT F _ ev a D Y n Z ind hs argumentInProof_518 h1 h2 e
   obtain ⟨p, -, -, hm, hc⟩ := h3 σ L T hT a hs.1
   have e1 := aevalEqPow_3 ev hs.aMembership (evalEqZero_167 hm)
   rw [e, Polynomial.eval₂_at_zero] at e1
-  have e2 := ind _ ((hc D _ (one_le_pow₀ one_le_two) hs 0).mono ((Nat.mul_le_mul_right D totalDegreeIffEval).trans h1) (by
+  have e2 := ind _ ((hc D _ (one_le_pow₀ one_le_two) hs 0).mono ((Nat.mul_le_mul_right D argumentInProof_518).trans h1) (by
     rw [← pow_succ', ← pow_mul, mul_comm]
-    exact pow_le_pow_right₀ one_le_two ((Nat.mul_le_mul_right _ totalDegreeIffEval).trans h2))) e1
+    exact pow_le_pow_right₀ one_le_two ((Nat.mul_le_mul_right _ argumentInProof_518).trans h2))) e1
   have e3Impl := congrArg (·.coeff 0) hm
   simp only [Polynomial.coeff_map, e2, map_zero] at e3Impl
   exact (minpoly.coeff_zero_eq_zero (hT.isAlgebraic_field.isAlgebraic a).isIntegral).1

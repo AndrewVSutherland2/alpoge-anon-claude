@@ -64,8 +64,8 @@ theorem matrixContainsSpecialLinear (a : SubmoduleFrameSubalgebraEmbGraphData) (
     ((Fintype.card_fin _).symm.trans (Fintype.card_congr ε)).trans_le ((SiegelOptimalBounds.up (cardBound_4 b u v)).trans w), fun i => (d i).trans_le (PureShimuraBounds.K.P.starIdentity s.1.1), bot_le⟩, s⟩⟩
 attribute [local irreducible] PureShimuraBounds.A SiegelOptimalBounds.E
 variable (a : SubmoduleFrameSubalgebraEmbGraphData) (fx : SiegelOptimalBounds.subgroupRingAut) (p1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (coeffEqSign : SubringAddSubmonoidCondition) (colLeSpan : ContainsSpecialLinearCardCondition) (denIsIntegral : IsIntegralFactorialCondition) (detIdentity_2 : ContainsSpecialLinearNcardCondition) (finrankEqSubmodule : PureShimuraBounds.U.submoduleBinaryPolynomial) (sl : LinearMapRangeCondition) (bL : OptimalSubvarieties.matrixInProof_45.CharZeroGeneralTypeCondition)
-  (lm : SubringBaseCondition_2) (pxImpl : MatrixSubmoduleCondition_12) (mapDomainEqDegree : MatrixUnivCondition) (x : MvPolynomialCarrier_2 F S) (fa : ForAllDataIdealCondition F S) (zp : SubringConditionCondition F S)
-include a fx p1 coeffEqSign colLeSpan denIsIntegral detIdentity_2 finrankEqSubmodule sl bL lm pxImpl mapDomainEqDegree x fa zp
+  (lm : SubringBaseCondition_2) (pxImpl : MatrixSubmoduleCondition_12) (argumentInProof_483 : MatrixUnivCondition) (x : MvPolynomialCarrier_2 F S) (fa : ForAllDataIdealCondition F S) (zp : SubringConditionCondition F S)
+include a fx p1 coeffEqSign colLeSpan denIsIntegral detIdentity_2 finrankEqSubmodule sl bL lm pxImpl argumentInProof_483 x fa zp
 theorem pow {B : SubmoduleFinAttributeCandData g} (lv : MixedSiegelBounds.subringInProof 9 g M) {Q j : ℕ} (u : g + r ≤ Q) (v : M ≤ Q) (s : genSubgroupEquiv B Q) (l : j ≤ Q) : ∃ setInProof_3 hEqInProof_40,
     submoduleInProof_12 (B.X r) (intermediateFieldIdentity (OptimalSubvarieties.co M) ((S.C B.D).θ M)) (subMembershipSubalgebra M ⊥) (submoduleInProof_61 M ⊥) j ((g + r) ^ 2 + B.E.n) setInProof_3 hEqInProof_40 ∧ ∀ R ≤ Q, ∀ 𝒢, MatrixAttributeFromColsData R 𝒢 →
       NcardUnivCondition_2 (MvPolynomialSubgroupCondition_13.pXImpl j (B.X r)) (MvPolynomialSubgroupCondition_13.finrankEqSubmodule (intermediateFieldIdentity (OptimalSubvarieties.co M) ((S.C B.D).θ M))) setInProof_3 (F^[30] Q)
@@ -102,13 +102,13 @@ theorem pow {B : SubmoduleFinAttributeCandData g} (lv : MixedSiegelBounds.subrin
   have matrixInProof_58 := ((cardBound_4 b u v).trans (ackBoundPowBound (m := 0) γ b le_rfl)).trans (up (n := 5) (by omega))
   have matrixSubmodule_3 := l.trans (up (m := 0) (n := 5) (by omega))
   have traceEqZero : ∀ {n c}, n ≤ c → Fintype.card (Fin n) ≤ c := (Fintype.card_fin _).trans_le
-  have submoduleInProof_8 : ∀ z ∈ MvPolynomialSubgroupCondition_13.pXImpl j (B.X r), fromBlocksIdentity e z ∈ B'.X (r * j) := fun z m => ⟨(hπ _ fun i => (m i trivial).1).1, (p.2.1 _).2 fun i => (m i trivial).2⟩
+  have argumentInProof_510 : ∀ z ∈ MvPolynomialSubgroupCondition_13.pXImpl j (B.X r), fromBlocksIdentity e z ∈ B'.X (r * j) := fun z m => ⟨(hπ _ fun i => (m i trivial).1).1, (p.2.1 _).2 fun i => (m i trivial).2⟩
   have gp : ElimCardValuationSubringCondition (F^[10] Q) (MatrixCardCondition (MvPolynomialSubgroupCondition_13.pXImpl j (B.X r)) (MvPolynomialSubgroupCondition_13.finrankEqSubmodule (intermediateFieldIdentity (OptimalSubvarieties.co M) ((S.C B.D).θ M))) fun z => f.aevalIdentity_2.θ (fromBlocksIdentity e z)) := by
     refine PureShimuraBounds.K.P.eqvAddSubmonoid ((congrArg (ElimCardValuationSubringCondition _) (funext fun z => propext ⟨?_, ?_⟩)).mpr (constPrimrec coeffEqSign (factorialBoundIdentity γ b 5) matrixSubmodule_3 matrixInProof_58 (traceEqZero hOfRealEqDet) (traceEqZero (t₁.1.2.1.trans (up (by omega))))
       (traceEqZero r2) (traceEqZero (t₂.1.2.1.trans (up (by omega)))) (traceEqZero addBound) c₁ c₂ G (ε₁.symm ∘ ι) fun i => ε₁.symm ∘ π i ∘ ε)) (mulBoundInProof γ 5 le_rfl)
     · rintro ⟨z, m, t, t', t0, t1, rfl⟩
-      refine ⟨⟨_, submoduleInProof_8 z m, t', t1, rfl⟩, fun i => ptrInProof.θ (z i).1, fun i => (S.C B.D).θ M' (z i).2, fun i => (S.C B.D).θ M (z i).2,
-        t' • (S.C B'.D).θ M' (fromBlocksIdentity e z).2, t, t0, fun i => ⟨⟨z i, m i trivial, 1, one_ne_zero, (one_smul _ _).symm⟩, _, (submoduleInProof_8 z m).2, t', 1, t1,
+      refine ⟨⟨_, argumentInProof_510 z m, t', t1, rfl⟩, fun i => ptrInProof.θ (z i).1, fun i => (S.C B.D).θ M' (z i).2, fun i => (S.C B.D).θ M (z i).2,
+        t' • (S.C B'.D).θ M' (fromBlocksIdentity e z).2, t, t0, fun i => ⟨⟨z i, m i trivial, 1, one_ne_zero, (one_smul _ _).symm⟩, _, (argumentInProof_510 z m).2, t', 1, t1,
           one_ne_zero, Prod.ext rfl ((congrArg _ (equivSymmApplyApplyGt (fun i => (z i).2) i).symm).trans (one_smul _ _).symm)⟩, fun c => ?_, fun k => ?_⟩
       · simp only [e₁, Function.comp, Equiv.apply_symm_apply, ← hι]; rfl
       · simp only [e₁, Function.comp, Equiv.apply_symm_apply, ← (hπ _ fun i => (m i trivial).1).2, ← e₂]
@@ -149,22 +149,22 @@ theorem pow {B : SubmoduleFinAttributeCandData g} (lv : MixedSiegelBounds.subrin
   obtain ⟨finiteSet, measurableGtMvPolynomial⟩ := MvPolynomialSubgroupCondition_13.xLePow_6 finsuppAntidiagIffDegree j
   obtain ⟨x1, x2Impl⟩ := pxImpl g r j B B' e p M _ _ _ _ _ d h h'
   refine ⟨_, _, x1, fun R lR 𝒢 i => ?_⟩
-  have cl := (mapDomainEqDegree g r j B B' e p M _ _ _ _ _ d h h').1 _ (closedInProof_8 i)
+  have cl := (argumentInProof_483 g r j B B' e p M _ _ _ _ _ d h h').1 _ (closedInProof_8 i)
   replace x2Impl := fun W => x2Impl _ W (closedInProof_8 i)
   obtain ⟨U, u1, primrecGtUnpair⟩ := matrixEqEval_2 (X := MvPolynomialSubgroupCondition_13.pXImpl j (B.X r)) (θ := MvPolynomialSubgroupCondition_13.finrankEqSubmodule (intermediateFieldIdentity (OptimalSubvarieties.co M) ((S.C B.D).θ M))) p1 i
     ((mulEqDiagonal γ b 0 (Le.pow Le.of_le_65536 (Le.subInProof_2 lR))).trans (up (n := 10) (by omega)))
   rw [ringHomEqMatrix] at cl x2Impl
   have ratFuncEqTop : ∀ {κ} (v : κ → ℂ), IdealIndRenameBindData v v := fun v => ⟨1, one_ne_zero, (one_smul _ _).symm⟩
-  obtain ⟨𝒢', c, g1, ⟨K, existsNumberFieldFinrank, c', g2, continuousLinearMapInProof, subgroupInProof_2⟩, decayLog⟩ := indexDistinct_3 coeffEqSign (factorialBoundIdentity γ b 10) (n₁.trans (up (by omega))) (n₂.trans (up (by omega))) colLeSpan gp denIsIntegral detIdentity_2 u1 cl
+  obtain ⟨𝒢', c, g1, ⟨K, argumentInProof_468, c', g2, continuousLinearMapInProof, subgroupInProof_2⟩, decayLog⟩ := indexDistinct_3 coeffEqSign (factorialBoundIdentity γ b 10) (n₁.trans (up (by omega))) (n₂.trans (up (by omega))) colLeSpan gp denIsIntegral detIdentity_2 u1 cl
     (fun w m => by
       obtain ⟨γ, a, δ, c, _, ⟨z, n, rfl⟩, o⟩ := id m
-      obtain ⟨t, t0, o'⟩ := (h'.sep _ (submoduleInProof_8 z n.1) w (cl.elim fun _ u => (u.2.le m).1)).2 ⟨γ, a, δ, c, _, rfl, o⟩
+      obtain ⟨t, t0, o'⟩ := (h'.sep _ (argumentInProof_510 z n.1) w (cl.elim fun _ u => (u.2.le m).1)).2 ⟨γ, a, δ, c, _, rfl, o⟩
       exact ⟨z, primrecGtUnpair ▸ n, t, t0, _root_.funext fun k => (eeImpl w k).trans ((congrFun o' (ε k.1, k.2)).trans
         (congrArg (t * ·) (eeImpl _ k).symm))⟩)
-    fun z n => ⟨_, let ⟨γ, a, δ, c, _, w, o⟩ := (h'.sep _ (submoduleInProof_8 z n.1) _ (submoduleInProof_8 z n.1)).1 (ratFuncEqTop _); ⟨γ, a, δ, c, _, ⟨z, primrecGtUnpair.ge n, w.symm⟩, o⟩, rfl⟩
+    fun z n => ⟨_, let ⟨γ, a, δ, c, _, w, o⟩ := (h'.sep _ (argumentInProof_510 z n.1) _ (argumentInProof_510 z n.1)).1 (ratFuncEqTop _); ⟨γ, a, δ, c, _, ⟨z, primrecGtUnpair.ge n, w.symm⟩, o⟩, rfl⟩
   have hPowEqMulBound_2 : A 20 (F^[10] Q) ≤ F^[13] Q := mulBoundInProof γ 3 le_rfl
   obtain ⟨ω, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20⟩ := zp _ M' natAbsInProof_2 _ f _ (matrixCastNeZero t₂ ((up (n := 10) (by omega)).trans (PureShimuraBounds.AckLeAckLtAckRightTheory.rBound_3 20 _))) 1
-    (PureShimuraBounds.K.P.starIdentity ((factorialBoundIdentity γ b 10).trans (PureShimuraBounds.AckLeAckLtAckRightTheory.rBound_3 20 _))) 𝒢' g1 c _ _ ⟨K, existsNumberFieldFinrank, c', g2, continuousLinearMapInProof, subgroupInProof_2⟩
+    (PureShimuraBounds.K.P.starIdentity ((factorialBoundIdentity γ b 10).trans (PureShimuraBounds.AckLeAckLtAckRightTheory.rBound_3 20 _))) 𝒢' g1 c _ _ ⟨K, argumentInProof_468, c', g2, continuousLinearMapInProof, subgroupInProof_2⟩
   have hLogEqBy_63 : ∀ {j}, Le j (F^[14] Q) (A 19 (F^[10] Q)) := Le.subInProof_2 (mulBoundInProof γ 4 le_rfl)
   replace w1Impl : ω ≤ F^[15] Q := le_trans (by exact_mod_cast w1Impl) (mulEqDiagonal γ b 14 (((hLogEqBy_63.add hLogEqBy_63).add (Le.of_le_65536 (a := 2))).pow (Le.subInProof_2 (powBoundInProof_66 γ hPowEqMulBound_2))))
   rw [decayLog] at x2Impl
@@ -177,7 +177,7 @@ theorem pow {B : SubmoduleFinAttributeCandData g} (lv : MixedSiegelBounds.subrin
   refine MixedSiegelBounds.A.MvPolynomialUnivCondition.mono (isAlgebraicInProof_9 (V := {z ∈ MvPolynomialSubgroupCondition_13.pXImpl j (B.X r) | fromBlocksIdentity e z ∈ W'}) (W := totalDegreeIffEval e M W') coeffEqSign (factorialBoundIdentity γ b 16) (n₂.trans (up (by omega))) (n₁.trans (up (by omega))) colLeSpan
     (PureShimuraBounds.K.P.eqvAddSubmonoid (mulIdentityCard_3 (factorialBoundIdentity γ b 10) (n₁.trans (up (by omega))) (n₂.trans (up (by omega))) gp) (mulBoundInProof γ 6 le_rfl))
     ⟨Z, fun P m => admValuationBound (z1Impl P m) (mulEqDiagonal γ b 15 ((Le.subInProof_2 le_rfl).pow ((Le.pow Le.of_le_65536 ((N.add Le.of_le_65536).mul (N.add Le.of_le_65536))).mul
-      ((N.add Le.of_le_65536).pow Le.of_le_65536)))), Set.ext fun z => and_congr_right fun m => (Set.ext_iff.1 z2Impl _).trans (and_iff_right (submoduleInProof_8 z m))⟩
+      ((N.add Le.of_le_65536).pow Le.of_le_65536)))), Set.ext fun z => and_congr_right fun m => (Set.ext_iff.1 z2Impl _).trans (and_iff_right (argumentInProof_510 z m))⟩
     (fun z m => ⟨z, fun i => ⟨m.1 i trivial, (h.sep _ (m.1 i trivial) _ (m.1 i trivial)).1 (ratFuncEqTop _)⟩, m.2⟩) (fun q m => ?_) dg) (mulBoundInProof γ 13 (mulBoundInProof γ 1 le_rfl))
   obtain ⟨z, m1, prodEqMul⟩ := id m
   exact ⟨z, ⟨fun i _ => (m1 i).1, prodEqMul⟩, PureShimuraBounds.U.MapBindKerTheory.evalIffAeval fun i => (h.sep _ (m1 i).1 _ ((o.2.1 m).1 i trivial)).2 (m1 i).2⟩
@@ -209,7 +209,7 @@ theorem rBound_27 (y : LieCanonicalHeightsAddBoundGraphData) (t : BaseVarSubMemb
   refine monoModel (traceIdentity_3 fx _ _ _ _ 𝒯 _ β _ finsuppAntidiagIffDegree (top a t l1 h) b1Impl b2Impl d (fun x z l => am 3 (Nat.add_le_add_right (Nat.add_le_add (c1 (am 3
     (Nat.add_le_add_right l β))) l) β)) pairIdentity (grpOverEqSpan _ _ _ _ 𝒯 _ _ β _ finsuppAntidiagIffDegree (modMvPolynomial a t l1 h) (submoduleInProof_305 a y t l1 h)
       (fun Z ⟨l, x, n, e⟩ => ⟨l, x, (((l1 g r B).2 l x).1 n).1, e⟩) b1Impl b2Impl c1 fun R' j l => ?_) δ V cVImpl) ?_
-  · obtain ⟨S', s', k, k'⟩ := pow a fx p1 coeffEqSign colLeSpan denIsIntegral detIdentity_2 finrankEqSubmodule sl bL lm pxImpl mapDomainEqDegree x fa zp (Q := R' + R) lv (finiteTypeEqSpec.2.trans le_add_self) (v.trans le_add_self)
+  · obtain ⟨S', s', k, k'⟩ := pow a fx p1 coeffEqSign colLeSpan denIsIntegral detIdentity_2 finrankEqSubmodule sl bL lm pxImpl argumentInProof_483 x fa zp (Q := R' + R) lv (finiteTypeEqSpec.2.trans le_add_self) (v.trans le_add_self)
       (matrixInProof_221 s le_add_self) (l.trans le_self_add)
     exact ⟨S', s', ⟨k.sub, k.logLeFinrank, fun Y Z p i1Impl i2Impl T i3Impl i4Impl => (k.up Y Z p i1Impl i2Impl T i3Impl i4Impl).imp fun _ v =>
       ⟨v.1, v.2.trans (add_le_add (Nat.cast_le.2 b4Impl) le_rfl)⟩, k.low⟩, k' R' le_self_add⟩
@@ -229,7 +229,7 @@ theorem rBound_27 (y : LieCanonicalHeightsAddBoundGraphData) (t : BaseVarSubMemb
   have z2Impl := (mulEqDiagonal γ powBoundCastInjective 7 ((Le.subInProof_2 pointSubmoduleLePow).add (Le.subInProof_2 pointSubmoduleLePow))).trans (powBoundInProof_28 (n := 99) γ (by omega) _)
   refine (f2 _ _ le_add_self).trans (((γ.mono.iterate _ z1Impl).trans_eq (Function.iterate_add_apply F _ _ _).symm).trans ((powBoundInProof_28 γ
     (n := 99 * F^[99] (δ + R)) (by unfold IsLarge at b1Impl; omega) _).trans_eq (congrFun (Function.iterate_mul F 99 _) _)))
-omit a fx p1 coeffEqSign colLeSpan denIsIntegral detIdentity_2 finrankEqSubmodule sl bL lm pxImpl mapDomainEqDegree x fa zp
-theorem singleIdentity_6 (ch : N.EqvSymCondition) (cn : PureShimura.AutomorphicForms.BasisAevalIdentityCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (S : EvenAevalIdentityValuationData) : LinearMapRangeCondition := fun _ m0 maxLeMaxRightMap D _ _ _ h p q =>
-  ((PureShimuraBounds.U.MapBindKerTheory.modelIffSubMembership ch cn lv maxLeMaxRightMap base evalGt dq m0 (S.C D) h).2.2.2 p q).1
+omit a fx p1 coeffEqSign colLeSpan denIsIntegral detIdentity_2 finrankEqSubmodule sl bL lm pxImpl argumentInProof_483 x fa zp
+theorem singleIdentity_6 (ch : N.EqvSymCondition) (cn : PureShimura.AutomorphicForms.BasisAevalIdentityCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (base : SubringBaseCondition) (argumentInProof_465 : CharZeroFamCondition_2) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (S : EvenAevalIdentityValuationData) : LinearMapRangeCondition := fun _ m0 maxLeMaxRightMap D _ _ _ h p q =>
+  ((PureShimuraBounds.U.MapBindKerTheory.modelIffSubMembership ch cn lv maxLeMaxRightMap base argumentInProof_465 dq m0 (S.C D) h).2.2.2 p q).1
 end MixedShimuraBounds.subringInProof_2

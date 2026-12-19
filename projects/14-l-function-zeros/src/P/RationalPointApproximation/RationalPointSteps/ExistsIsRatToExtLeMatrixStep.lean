@@ -175,7 +175,7 @@ theorem exists_isRat_toExtLeMatrix_step {w : PairMemDomUpperData L} {ω : TotalD
       have := mul_le_mul hLamBound_3 (show dist (w.polynomialIdentity P t0) (entropyFiltration (w.A.res P) (submoduleSize evalFinrankIdentity.I)) ≤ S⁻¹ ^ 14 from hQuantitativeSetoidKer P hPs)
         dist_nonneg hS0.le
       linarith
-    have totalDegreeIffEval : dist (w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • n0))) (ϱ • evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≤ S⁻¹ ^ 13 := by
+    have argumentInProof_518 : dist (w.polynomialIdentity P (ϱ • (evalFinrankIdentity.g • n0))) (ϱ • evalFinrankIdentity.smulNegCoordinateFiltration (w.A.res P)) ≤ S⁻¹ ^ 13 := by
       rw [hrn, RenamedBlock.smulNegCoordinateFiltration, RadialMetricAction.distIdentity, _root_.dist_smul]
       have := mul_le_mul hLamBound_3 (hQuantitative_2 P hPs) dist_nonneg hS0.le
       linarith

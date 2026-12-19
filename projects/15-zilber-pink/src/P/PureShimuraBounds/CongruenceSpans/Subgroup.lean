@@ -18,9 +18,9 @@ theorem sumLeCard_39 {κ : Type} [Fintype κ] (a b : κ → ℤ) (B : ℕ) (ha :
     _ = ((Fintype.card κ * B * B : ℕ) : ℤ) := by
         rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; push_cast; ring
 
-def matrixInProof_715 (v : ι → Matrix (Fin n) (Fin n) ℤ) : Matrix (Fin n × Fin n) ι ℤ := fun natDegreeEqEval i => v i natDegreeEqEval.1 natDegreeEqEval.2
+def matrixInProof_715 (v : ι → Matrix (Fin n) (Fin n) ℤ) : Matrix (Fin n × Fin n) ι ℤ := fun argumentInProof_493 i => v i argumentInProof_493.1 argumentInProof_493.2
 
-def ackInProof_21 (T : Matrix (Fin n) (Fin n) ℤ) : Fin n × Fin n → ℤ := fun natDegreeEqEval => T natDegreeEqEval.1 natDegreeEqEval.2
+def ackInProof_21 (T : Matrix (Fin n) (Fin n) ℤ) : Fin n × Fin n → ℤ := fun argumentInProof_493 => T argumentInProof_493.1 argumentInProof_493.2
 
 theorem castInProof_69 {α β : Type} [Fintype β] (M : Matrix α β ℤ) (w : β → ℤ) :
     M.map (Int.cast : ℤ → ℚ) *ᵥ (fun i => (w i : ℚ)) = fun i => ((M *ᵥ w) i : ℚ) := by
@@ -46,11 +46,11 @@ theorem existsCardFactorial_4 (v : ι → Matrix (Fin n) (Fin n) ℤ) (T : Matri
     ext i j
     simp [Matrix.mul_apply]
   obtain ⟨x₀, hx₀⟩ := (Submodule.mem_span_range_iff_exists_fun ℚ).1 hmem
-  have hSubalgebraIdentity_42 : subalgebraInProof_20 *ᵥ x₀ = fun natDegreeEqEval => (ackInProof_21 T natDegreeEqEval : ℚ) := by
-    funext natDegreeEqEval
-    have := congrFun (congrFun hx₀ natDegreeEqEval.1) natDegreeEqEval.2
+  have hSubalgebraIdentity_42 : subalgebraInProof_20 *ᵥ x₀ = fun argumentInProof_493 => (ackInProof_21 T argumentInProof_493 : ℚ) := by
+    funext argumentInProof_493
+    have := congrFun (congrFun hx₀ argumentInProof_493.1) argumentInProof_493.2
     simp only [Matrix.sum_apply, Matrix.smul_apply, Matrix.map_apply, smul_eq_mul] at this
-    rw [show ((ackInProof_21 T natDegreeEqEval : ℤ) : ℚ) = ((T natDegreeEqEval.1 natDegreeEqEval.2 : ℤ) : ℚ) from rfl, ← this]
+    rw [show ((ackInProof_21 T argumentInProof_493 : ℤ) : ℚ) = ((T argumentInProof_493.1 argumentInProof_493.2 : ℤ) : ℚ) from rfl, ← this]
     simp [hALeAdd, hA, matrixInProof_715, mulVec, dotProduct, mul_comm]
   have hInjectiveEqIsLocalization : ∀ x : ι → ℚ, subalgebraInProof_20 *ᵥ x = 0 → x = 0 := by
     intro x hx
@@ -76,15 +76,15 @@ theorem existsCardFactorial_4 (v : ι → Matrix (Fin n) (Fin n) ℤ) (T : Matri
     exact hx0 (hInjectiveIdentity_27 x hx)
   have hBaseMembership : ∀ i j, |G i j| ≤ ((n * n * B * B : ℕ) : ℤ) := by
     intro i j
-    have h := sumLeCard_39 (fun natDegreeEqEval : Fin n × Fin n => A natDegreeEqEval i) (fun natDegreeEqEval => A natDegreeEqEval j) B
-      (fun natDegreeEqEval => hvImpl i natDegreeEqEval.1 natDegreeEqEval.2) (fun natDegreeEqEval => hvImpl j natDegreeEqEval.1 natDegreeEqEval.2)
-    have e : G i j = ∑ natDegreeEqEval : Fin n × Fin n, A natDegreeEqEval i * A natDegreeEqEval j := by simp [hG, Matrix.mul_apply]
+    have h := sumLeCard_39 (fun argumentInProof_493 : Fin n × Fin n => A argumentInProof_493 i) (fun argumentInProof_493 => A argumentInProof_493 j) B
+      (fun argumentInProof_493 => hvImpl i argumentInProof_493.1 argumentInProof_493.2) (fun argumentInProof_493 => hvImpl j argumentInProof_493.1 argumentInProof_493.2)
+    have e : G i j = ∑ argumentInProof_493 : Fin n × Fin n, A argumentInProof_493 i * A argumentInProof_493 j := by simp [hG, Matrix.mul_apply]
     rw [e]; refine h.trans (le_of_eq ?_); simp [Fintype.card_prod, Fintype.card_fin]
   have hyb : ∀ i, |y i| ≤ ((n * n * B * B : ℕ) : ℤ) := by
     intro i
-    have h := sumLeCard_39 (fun natDegreeEqEval : Fin n × Fin n => A natDegreeEqEval i) (fun natDegreeEqEval => ackInProof_21 T natDegreeEqEval) B
-      (fun natDegreeEqEval => hvImpl i natDegreeEqEval.1 natDegreeEqEval.2) (fun natDegreeEqEval => hT natDegreeEqEval.1 natDegreeEqEval.2)
-    have e : y i = ∑ natDegreeEqEval : Fin n × Fin n, A natDegreeEqEval i * ackInProof_21 T natDegreeEqEval := by simp [hy, mulVec, dotProduct]
+    have h := sumLeCard_39 (fun argumentInProof_493 : Fin n × Fin n => A argumentInProof_493 i) (fun argumentInProof_493 => ackInProof_21 T argumentInProof_493) B
+      (fun argumentInProof_493 => hvImpl i argumentInProof_493.1 argumentInProof_493.2) (fun argumentInProof_493 => hT argumentInProof_493.1 argumentInProof_493.2)
+    have e : y i = ∑ argumentInProof_493 : Fin n × Fin n, A argumentInProof_493 i * ackInProof_21 T argumentInProof_493 := by simp [hy, mulVec, dotProduct]
     rw [e]; refine h.trans (le_of_eq ?_); simp [Fintype.card_prod, Fintype.card_fin]
   have hdetImpl : ∀ M : Matrix ι ι ℤ, (∀ i j, |M i j| ≤ ((n * n * B * B : ℕ) : ℤ)) →
       |M.det| ≤ (((Fintype.card ι).factorial * (n * n * B * B) ^ Fintype.card ι : ℕ) : ℤ) := by
@@ -438,7 +438,7 @@ theorem yBoundIterateAddApplyLe {F : ℕ → ℕ} (g : submoduleCompletion F) (R
   exact Function.id_le_iterate_of_id_le hidImpl 97 _
 
 theorem genRed (F G : ℕ → ℕ) (g : submoduleCompletion F) (hG : ∀ R, casesZero F R ≤ G R) (red : SubmoduleIsHomogeneousCondition F)
-    (toLexIdentity : PureShimura.IntegralExpansions.ValuationPrimesSubmoduleCondition) : ValuationPrimesSubmoduleCondition G := by
+    (argumentInProof_514 : PureShimura.IntegralExpansions.ValuationPrimesSubmoduleCondition) : ValuationPrimesSubmoduleCondition G := by
   intro D M R hSd basisInProof_18 hTi i
   obtain ⟨containsSpecialLinearLog, argumentInProof_2, hy⟩ := hSd
   obtain ⟨hn, hc⟩ := argumentInProof_2
@@ -457,7 +457,7 @@ theorem genRed (F G : ℕ → ℕ) (g : submoduleCompletion F) (hG : ∀ R, case
   have hmem : (D.L.c i).map (Int.cast : ℤ → ℚ) ∈
       Submodule.span ℚ (matrixInProof_766 '' (Subgroup.closure EvalEvalCondition : Set (PureShimura.memPts D.n))) := by
     rw [← hT']
-    refine Submodule.span_mono ?_ (toLexIdentity D M basisInProof_18.1 basisInProof_18.2.1 hTi (Pi.single i 1))
+    refine Submodule.span_mono ?_ (argumentInProof_514 D M basisInProof_18.1 basisInProof_18.2.1 hTi (Pi.single i 1))
     first
     | exact Set.image_mono fun γ hγ => gen.1 hγ
     | (rintro _ ⟨γ, hγ, rfl⟩; exact ⟨γ, gen.1 hγ, rfl⟩)
@@ -499,8 +499,8 @@ theorem genRed (F G : ℕ → ℕ) (g : submoduleCompletion F) (hG : ∀ R, case
   · rw [hT', heq]
     rfl
 
-theorem genRedLeRfl (F : ℕ → ℕ) (g : submoduleCompletion F) (red : SubmoduleIsHomogeneousCondition F) (toLexIdentity : PureShimura.IntegralExpansions.ValuationPrimesSubmoduleCondition) : ValuationPrimesSubmoduleCondition (casesZero F) :=
-  genRed F (casesZero F) g (fun _ => le_rfl) red toLexIdentity
+theorem genRedLeRfl (F : ℕ → ℕ) (g : submoduleCompletion F) (red : SubmoduleIsHomogeneousCondition F) (argumentInProof_514 : PureShimura.IntegralExpansions.ValuationPrimesSubmoduleCondition) : ValuationPrimesSubmoduleCondition (casesZero F) :=
+  genRed F (casesZero F) g (fun _ => le_rfl) red argumentInProof_514
 
 end Final
 

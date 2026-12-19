@@ -26,7 +26,7 @@ theorem sumMemMap (lv : F.MemCongruenceSubgroupIff) (fr : SubringAddSubgroupCond
       exact hC y _ (h y u).1
     · obtain ⟨w, argumentInProof_399, w1Impl, -⟩ := ((h y u).2.2.2.2.2 F b).2
       exact (congrArg f w1Impl).trans ((mul_eq_zero_iff_right (pow_ne_zero k argumentInProof_399)).1 ((a.wt _ _ (h y u).1 w argumentInProof_399).trans z))
-  have totalDegreeIffEval : ∀ f, D.OpensDifferentiableAtToMulData f → matrixInProof_18 D Γ k f → Bd D k f → ∃ f', IsForm D.L D.y₀ Γ k f' ∧ ∀ y ∈ D.X, f y = 0 ↔ f' (starIdentity_3 D B y) = 0 := by
+  have argumentInProof_518 : ∀ f, D.OpensDifferentiableAtToMulData f → matrixInProof_18 D Γ k f → Bd D k f → ∃ f', IsForm D.L D.y₀ Γ k f' ∧ ∀ y ∈ D.X, f y = 0 ↔ f' (starIdentity_3 D B y) = 0 := by
     rintro f a l ⟨C, hC⟩
     obtain ⟨φ, p1, p2⟩ := ((ho D).2.1 f a).2.1
     have v : ∀ y F, IsFrame D.L D.y₀ y F → φ (T F) = f y ∧ d F ≠ 0 := fun y F b =>
@@ -57,6 +57,6 @@ theorem sumMemMap (lv : F.MemCongruenceSubgroupIff) (fr : SubringAddSubgroupCond
       ring
     · simp only [(v y _ (h y u).1).1, div_eq_zero_iff, pow_ne_zero k (v y _ (h y u).1).2, or_false]
   exact ⟨fun ⟨f, a, e⟩ => ⟨_, (up f a).1.1, (up f a).1.2.1, (up f a).1.2.2, e.trans (Set.ext fun y => and_congr_right fun u =>
-    ((up f a).2 y u).symm)⟩, fun ⟨f, a, l, b, e⟩ => (totalDegreeIffEval f a l b).imp fun f' w => ⟨w.1, e.trans (Set.ext fun y => and_congr_right fun u =>
+    ((up f a).2 y u).symm)⟩, fun ⟨f, a, l, b, e⟩ => (argumentInProof_518 f a l b).imp fun f' w => ⟨w.1, e.trans (Set.ext fun y => and_congr_right fun u =>
       (w.2 y u).trans ((up f' w.1).2 y u))⟩⟩
 end PureShimuraBounds.B

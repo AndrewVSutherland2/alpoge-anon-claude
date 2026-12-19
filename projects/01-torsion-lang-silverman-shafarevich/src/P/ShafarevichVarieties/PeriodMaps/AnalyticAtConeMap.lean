@@ -14,8 +14,8 @@ theorem analyticAtConeMap : DepConditionSourceData → ProjectiveVarietiesAnalyt
   intro o pa σ J J' _ _ D hD p U G G' P hc s O Φ A c₀ c φ Q hO hm q hq
   have evalAtomInProof : ∀ q ∈ A, q.2 ∈ O := fun q hq => (hm.sub hq).2
   have aQ : ∀ q ∈ A, AnalyticAt ℂ Q (φ q, q.2) := fun q hq => (hm.eq ⟨q.2, evalAtomInProof q hq⟩ q.1 hq).2.2.2.1
-  have countableAlgebraicNumbers : Q (φ q, q.2) ∈ coneImpl (G' q.2) := (hm.eq ⟨q.2, evalAtomInProof q hq⟩ q.1 hq).2.2.2.2.1.self_of_nhds
-  obtain ⟨β, hβ⟩ := ((hc.patch q.2 (hO (evalAtomInProof q hq))).pts ℂ (RingHom.id ℂ) _ ((o.sourceInProof_3 _ _ (G' q.2) _).1.2 countableAlgebraicNumbers)).1
+  have argumentInProof_456 : Q (φ q, q.2) ∈ coneImpl (G' q.2) := (hm.eq ⟨q.2, evalAtomInProof q hq⟩ q.1 hq).2.2.2.2.1.self_of_nhds
+  obtain ⟨β, hβ⟩ := ((hc.patch q.2 (hO (evalAtomInProof q hq))).pts ℂ (RingHom.id ℂ) _ ((o.sourceInProof_3 _ _ (G' q.2) _).1.2 argumentInProof_456)).1
   have subalgebraInProof_272 : ∀ q ∈ A, ContDiffAt ℝ ∞ (fun q : E (σ.r * σ.n) × E p => (φ q, q.2)) q := fun q hq =>
     (hm.smooth.contDiffAt (hm.isOpen.mem_nhds hq)).prodMk contDiffAt_snd
   have depInProof_5 : ∀ q ∈ A, AnalyticAt ℂ (fun z : E (σ.r * σ.n) × E p => (Q z, z.2)) (φ q, q.2) := fun q hq =>

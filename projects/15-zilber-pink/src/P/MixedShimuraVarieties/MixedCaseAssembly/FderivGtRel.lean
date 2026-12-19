@@ -63,7 +63,7 @@ theorem injectivePolynomialMid (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
     ⟨_, fun p hp => ⟨((l1 g r B).1 ⊥ 𝒟.symm p hp).2.1, ?_⟩⟩ (fun _ _ => xMembership) (fun l p => (Set.countable_range
       fun t : SiegelModularVarieties.submoduleAddSubmonoid (g + r) × memPts B.D.n => valuationStrictBound t.1 t.2 p).mono fun z u => ?_) G.op (fun _ => elimMemRange G)
     (fun i v u => (analyticAtGt_4 _ (((hH _).1 (co M i.1)).1 _ u.1)).mul (analyticAtGt_4 _ ((evalDistinct_7 x.idealIdentity m0 h3 b G.c MonodromyFramework.AlgImpl.memConnectedComponentInMemMem).elim
-      fun _ ⟨_, _, h⟩ => h.2.2.1 i.2 _ u.2))) (fun y₁ hy => ?_) (fun W W' c₀ l z hW hW' evalEqOne h0 n evalEqFderiv => ?_)
+      fun _ ⟨_, _, h⟩ => h.2.2.1 i.2 _ u.2))) (fun y₁ hy => ?_) (fun W W' c₀ l z hW hW' evalEqOne h0 n argumentInProof_463 => ?_)
     (fun c₀ β Q n hβ hQ rk cl ne => ?_) hV
   · rintro _ ⟨γ, c1, δ, c2, z, c3Impl, rfl⟩
     obtain rfl := wbImpl p hp z c3Impl
@@ -77,7 +77,7 @@ theorem injectivePolynomialMid (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
   · obtain ⟨⟨c₁, _⟩, n₁⟩ := Function.ne_iff.1 (finsuppAntidiagIffDegree.ne _ hy)
     replace n₁ := left_ne_zero_of_mul n₁
     obtain ⟨c₂, k, h, g1, g2, -, continuousLinearMapInProof, subgroupInProof_2⟩ := evalDistinct_7 x.idealIdentity m0 h3 b G.c hy.2
-    obtain ⟨L, -, -, 𝒞, f, evalEqFderiv⟩ := atlas r c₁
+    obtain ⟨L, -, -, 𝒞, f, argumentInProof_463⟩ := atlas r c₁
     have submoduleGt_4 : ∀ z : B.P r, eval (intermediateFieldIdentity (OptimalSubvarieties.co M) θ z) (.X (c₁, c₂) * rename (c₁, ·) h) =
         OptimalSubvarieties.co M z.1 c₁ * θ z.2 c₂ * (OptimalSubvarieties.co M z.1 c₁ ^ k * eval (θ z.2) h) := fun z => by
       rw [map_mul, eval_X, eval_rename, ← hom g1]; rfl
@@ -87,10 +87,10 @@ theorem injectivePolynomialMid (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
       Set.forall_mem_image.2 fun Y _ => ⟨fun v u => ⟨⟨Y.mu.mem _ u.1, u.2.1⟩, mul_ne_zero (Y.rat _ u.1).1
         (continuousLinearMapInProof _ (G.c.bij.1 _ u.2.1).1 u.2.2)⟩, ?_⟩⟩
     · rw [submoduleGt_4] at n
-      obtain ⟨Y, c1, c2⟩ := evalEqFderiv _ u.1 (left_ne_zero_of_mul (left_ne_zero_of_mul n))
+      obtain ⟨Y, c1, c2⟩ := argumentInProof_463 _ u.1 (left_ne_zero_of_mul (left_ne_zero_of_mul n))
       exact ⟨_, ⟨Y, c1, rfl⟩, c2, u.2, right_ne_zero_of_mul (right_ne_zero_of_mul n)⟩
     · exact (congrArg (HasDerivAtCondition _ · _ _ _) (funext fun v => funext fun k => div_mul_div_comm _ _ _ _)).mp ((symGt a j Y).inlMemInr subgroupInProof_2)
-  · obtain ⟨l', z', c1, c2, c3Impl, i, s, ofNatCond, ofNatCond_2, dvdRflAlg⟩ := rangeMembership_2 a x j traceMemSpan expLeNorm valuationLtOne G m0 h3 b rfl finsuppAntidiagIffDegree hW hW' evalEqOne h0 n evalEqFderiv
+  · obtain ⟨l', z', c1, c2, c3Impl, i, s, ofNatCond, ofNatCond_2, dvdRflAlg⟩ := rangeMembership_2 a x j traceMemSpan expLeNorm valuationLtOne G m0 h3 b rfl finsuppAntidiagIffDegree hW hW' evalEqOne h0 n argumentInProof_463
     rw [← hU l z n, ← c2]
     obtain ⟨q, η, R, d1, d2, d3⟩ := analyticAtEqFderivGt a x l2Impl G c1
     have dvdRflMk := dvdRflAlg.self_of_nhds.1

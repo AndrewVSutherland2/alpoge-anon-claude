@@ -10,7 +10,7 @@ open scoped Nat
 
 variable {g M s D : ℕ}
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ} {b : ℕ}
 
 private theorem add_le' (h : IsGrowthFunction G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
@@ -72,7 +72,7 @@ theorem powLeCard_18 (h : IsGrowthFunction G) (hg : g ≤ b) (hM : M ≤ b) (hs 
         (hc 1 (by norm_num))) hD0) h12) (hc 2 (by norm_num)))))) hs0
   exact ⟨h.up ha (by norm_num), h.up hb (by norm_num), h.up hd (by norm_num)⟩
 
-end CoeffCondition
+end Auxiliary
 
 theorem powBoundInProof_1660 : Fintype.card (Fin g → EvenCarrier g M) ≤ (M ^ g * M ^ g) ^ g := by
   rw [Fintype.card_fun, Fintype.card_fin]

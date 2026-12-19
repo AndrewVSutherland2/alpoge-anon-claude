@@ -112,10 +112,10 @@ theorem degreeEqPow (e : ℕ) {δ : ℝ} (hδ : 0 < δ) (Ψ : (Fin e → ℂ) �
       (add_le_add a2 a3)))]
 
 theorem differentialEqAevalAeval {G ι : Type} [TopologicalSpace G] {K : Set G} (hp : IsPreconnected K) (T : Finset ι) (U : ι → Set G)
-    (hU : ∀ i, IsOpen (U i)) (evalEqFderiv : ∀ x ∈ K, ∃ i ∈ T, x ∈ U i) {v : G → ℂ} {ε : ℝ} (e0 : 0 ≤ ε)
+    (hU : ∀ i, IsOpen (U i)) (argumentInProof_463 : ∀ x ∈ K, ∃ i ∈ T, x ∈ U i) {v : G → ℂ} {ε : ℝ} (e0 : 0 ≤ ε)
     (h : ∀ i ∈ T, ∀ x ∈ K ∩ U i, ∀ p ∈ K ∩ U i, ‖v p - v x‖ ≤ ε) : ∀ o ∈ K, ∀ p ∈ K, ‖v p - v o‖ ≤ T.card * ε := fun o ho => by
   classical
-  obtain ⟨i, hi, sumMemMulCommMem⟩ := evalEqFderiv o ho
+  obtain ⟨i, hi, sumMemMulCommMem⟩ := argumentInProof_463 o ho
   obtain ⟨S, hS, valuationBound⟩ := (T.powerset.filter fun S => i ∈ S ∧ ∀ j ∈ S, ∀ p ∈ K ∩ U j, ‖v p - v o‖ ≤ S.card * ε).exists_max_image card
     ⟨{i}, by simpa [hi] using h i hi o ⟨ho, sumMemMulCommMem⟩⟩
   simp only [Finset.mem_filter, Finset.mem_powerset] at hS valuationBound
@@ -125,9 +125,9 @@ theorem differentialEqAevalAeval {G ι : Type} [TopologicalSpace G] {K : Set G} 
     (s3Impl j a p ⟨m, b⟩).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (card_le_card s1)) e0)
   by_contra n
   obtain ⟨q, q1Impl, q2Impl, q3Impl⟩ := hp (⋃ j ∈ S, U j) (⋃ j ∈ T \ S, U j) (isOpen_biUnion fun j _ => hU j) (isOpen_biUnion fun j _ => hU j)
-    (fun x hx => let ⟨j, a, b⟩ := evalEqFderiv x hx; (em (j ∈ S)).imp (fun c => mem_iUnion₂.2 ⟨j, c, b⟩)
+    (fun x hx => let ⟨j, a, b⟩ := argumentInProof_463 x hx; (em (j ∈ S)).imp (fun c => mem_iUnion₂.2 ⟨j, c, b⟩)
       fun c => mem_iUnion₂.2 ⟨j, Finset.mem_sdiff.2 ⟨a, c⟩, b⟩) ⟨o, ho, mem_iUnion₂.2 ⟨i, s2, sumMemMulCommMem⟩⟩
-    (let ⟨j, a, b⟩ := evalEqFderiv p m; ⟨p, m, mem_iUnion₂.2 ⟨j, Finset.mem_sdiff.2 ⟨a, fun c => n ⟨j, c, b⟩⟩, b⟩⟩)
+    (let ⟨j, a, b⟩ := argumentInProof_463 p m; ⟨p, m, mem_iUnion₂.2 ⟨j, Finset.mem_sdiff.2 ⟨a, fun c => n ⟨j, c, b⟩⟩, b⟩⟩)
   obtain ⟨a, a1, a2⟩ := mem_iUnion₂.1 q2Impl
   obtain ⟨b, b1Impl, b2Impl⟩ := mem_iUnion₂.1 q3Impl
   obtain ⟨b3Impl, b4Impl⟩ := Finset.mem_sdiff.1 b1Impl

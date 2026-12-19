@@ -53,7 +53,7 @@ lemma inrLeMul_5 : wt (inrInProof_22 n none) ≤ 4 * n := by
   exact Prod.ext (by rw [k1Impl, k2Impl, k.1]) k.2
 
 lemma signTypeSubmodule {X : Type} {p : ℕ} (hp : p ≤ n) {t : (Fin 4 → X) → ℤ}
-    (h : SignTypeCondition (weierstrassCurveSubmodule := fun _ => X) resultantIffRoots ![p, p, n - p, n - p] t) :
+    (h : SignTypeCondition (argumentInProof_522 := fun _ => X) resultantIffRoots ![p, p, n - p, n - p] t) :
     ∃ T : Fin 4 → X → (snocLast n → F) → SignType, ∀ x, (t x : submoduleInProof_3) =
       ∑ d : Fin 4 → snocLast n → F, adjoinEqTop (MaskCondition (inlCond n p) d) * ∏ v, (T v (x v) (d v) : submoduleInProof_3) := by
   obtain ⟨A, h1, h2⟩ := h
@@ -157,7 +157,7 @@ lemma isRightLeMul {Bl : Type} [Fintype Bl] {κ : ℕ} {st : Bl → BsImpl J z} 
   · fin_cases c <;> simp_all
 
 theorem existsDenCof {B : FamElimInrDepNilData (Fin 4 → Fin (2 ^ n)) J z} {lo hi acc R : ℕ} {I : (Fin 4 → Fin (2 ^ n)) → Prop}
-    (hG : ∀ j, ∃ p ≤ n, SignTypeCondition (weierstrassCurveSubmodule := fun _ => Fin (2 ^ n)) resultantIffRoots ![p, p, n - p, n - p] (B.t j))
+    (hG : ∀ j, ∃ p ≤ n, SignTypeCondition (argumentInProof_522 := fun _ => Fin (2 ^ n)) resultantIffRoots ![p, p, n - p, n - p] (B.t j))
     (hB : B.Spec lo hi acc I) (h1 : lo ≤ R) (h2 : hi + z ≤ R) :
     ∃ S : MaskedFourVertexModel (BsImpl J z) (snocLast n) (Fin 3 ⊕ Bool) (Fin n), S.flag = elimInr_19 ∧
       (∀ i st x, S.term i st x = B.term lo hi i I (fun v => binaryWordEquivFin n (x v)) st) ∧

@@ -222,14 +222,14 @@ theorem addSubgroupBound_5 (h : MatrixLinearFormSymData Ω Ω' T) : addSubgroupI
   (h.integral a l hl.symm).imp fun _ => Eq.symm
 
 theorem addSubgroupIdentity_2 (h : MatrixLinearFormSymData Ω Ω' T) (he : MatrixLinearAdjointSymData Ω e) (δ₀ : δ ≠ 0)
-    (mvPolynomialDistinct : ∀ l, ∃ l', δ • e (explicitBounds_2 l) = explicitBounds_2 l')
+    (argumentInProof_488 : ∀ l, ∃ l', δ • e (explicitBounds_2 l) = explicitBounds_2 l')
       (range : LinearMap.range T = LinearMap.range e) :
     (∀ l, δ • explicitBounds_2 l ∈ addSubgroupInProof_33 T) ∧ ∀ b ∈ addSubgroupInProof_15 (addSubgroupInProof_33 T), ∃ l,
       T b = e (explicitBounds_2 l) := by
   let D := ((addSubgroupInProof_7 g).map (δ • e).toAddMonoidHom).comap T.toAddMonoidHom
   have le (y) (hy : y ∈ D) : ∃ l, y = explicitBounds_2 l := by
     obtain ⟨_, ⟨l, rfl⟩, hl⟩ := hy
-    exact (mvPolynomialDistinct l).elim fun l' hl' => h.integral y l' (hl.symm.trans hl')
+    exact (argumentInProof_488 l).elim fun l' hl' => h.integral y l' (hl.symm.trans hl')
   have key {x} (hx : DetIdentityCondition D x) : δ • x ∈ addSubgroupInProof_33 T := by
     refine addSubgroupIff_11.2 (xIdentity_33 fun l => ?_)
     obtain ⟨a, ha⟩ := range.ge ⟨δ • explicitBounds_2 l, rfl⟩
@@ -362,14 +362,14 @@ theorem castNeZeroClosed : MatrixAddSubgroupCondition_3 := by
     · simpa using (hvImpl 1).2
     · rintro _ ⟨k, l, rfl⟩
       exact ⟨⟨low l, by simp [he.idempotent]⟩, _, k, rfl⟩
-  have mvPolynomialDistinct (l) :
+  have argumentInProof_488 (l) :
     ∃ l', δ • (LinearMap.id - e : _ →ₗ[ℝ] _) (explicitBounds_2 l) = explicitBounds_2 l' :=
     (hδ l).elim fun l' hl =>
     ⟨(δ : ℤ) • l + (-1 : ℤ) • l', by
       rw [addIdentity_14, explicitBoundsEq, explicitBoundsEq, ← hl]
       simp [sub_eq_add_neg, Nat.cast_smul_eq_nsmul]⟩
-  obtain ⟨c, hc, Ω', T, hT, range⟩ := he.fromBlocksIdentity_5.matrixEqLinearMap mvPowerSeriesPderiv δ₀ mvPolynomialDistinct
-  obtain ⟨exponent, dual⟩ := hT.addSubgroupIdentity_2 he.fromBlocksIdentity_5 δ₀ mvPolynomialDistinct range
+  obtain ⟨c, hc, Ω', T, hT, range⟩ := he.fromBlocksIdentity_5.matrixEqLinearMap mvPowerSeriesPderiv δ₀ argumentInProof_488
+  obtain ⟨exponent, dual⟩ := hT.addSubgroupIdentity_2 he.fromBlocksIdentity_5 δ₀ argumentInProof_488 range
   let H' := H.comap ((N : ℝ) • T).toAddMonoidHom
   have le : addSubgroupInProof_33 T ≤ H' := fun a ⟨l, hl⟩ => (congrArg ((N : ℝ) • · ∈ H) hl).mp (period l)
   have finite := relIndexNeZero_2 δ₀ (H := H')

@@ -7,7 +7,7 @@ noncomputable section
 namespace PureShimuraBounds.ReplaceNormAddLeOfLeTheory.EquivFinOfCardPosMaxSizeTheory
 open PureShimura PureShimura.SpecialClosureComplexity PureShimura.SpecialClosureComplexity.NeZeroOfFiniteExistsIsGreatestOfTheory Matrix
 
-theorem inrBound {m n N : ℕ} (aevalEqZero : m ≤ n) (n0 : 0 < n) {V : Set (Fin m → ℤ)} (hV : ∀ x ∈ V, ∀ k, |x k| ≤ n) {w u : Fin m → ℤ}
+theorem inrBound {m n N : ℕ} (argumentInProof_447 : m ≤ n) (n0 : 0 < n) {V : Set (Fin m → ℤ)} (hV : ∀ x ∈ V, ∀ k, |x k| ≤ n) {w u : Fin m → ℤ}
     (hw : ∀ k, |w k| ≤ n) (hN : n.factorial * n ^ n < N) (h : w - (N.factorial : ℤ) • u ∈ Submodule.span ℤ V) :
     w ∈ Submodule.span ℤ V := by
   classical
@@ -15,7 +15,7 @@ theorem inrBound {m n N : ℕ} (aevalEqZero : m ≤ n) (n0 : 0 < n) {V : Set (Fi
     have a := det_le (abv := AbsoluteValue.abs) (x := (n : ℤ)) h
     rw [Fintype.card_fin, AbsoluteValue.abs_apply, nsmul_eq_mul, ← Int.natCast_natAbs] at a
     replace a : M.det.natAbs ≤ m.factorial * n ^ m := by exact_mod_cast a
-    exact a.trans_lt ((Nat.mul_le_mul (Nat.factorial_le aevalEqZero) (Nat.pow_le_pow_right n0 aevalEqZero)).trans_lt hN)
+    exact a.trans_lt ((Nat.mul_le_mul (Nat.factorial_le argumentInProof_447) (Nat.pow_le_pow_right n0 argumentInProof_447)).trans_lt hN)
   have up (M : Matrix (Fin m) (Fin m) ℤ) (h : ∀ i j, |M i j| ≤ n) (k) (x : Fin m → ℤ) (hx : ∀ k, |x k| ≤ n) (i j) :
       |M.updateRow k x i j| ≤ n := by
     rw [updateRow_apply]; split_ifs; exacts [hx j, h i j]
@@ -58,16 +58,16 @@ theorem inrBound {m n N : ℕ} (aevalEqZero : m ≤ n) (n0 : 0 < n) {V : Set (Fi
   rw [e, mul_comm, mul_smul]
   exact Submodule.smul_mem _ _ d
 
-theorem charPIsLocalRing : FactorialPrimeCondition := fun n => ⟨Nat.factorial_pos _, fun m aevalEqZero v S i hvImpl hi => by
+theorem charPIsLocalRing : FactorialPrimeCondition := fun n => ⟨Nat.factorial_pos _, fun m argumentInProof_447 v S i hvImpl hi => by
   classical
-  have n0 : 0 < n := i.pos.trans_le aevalEqZero
+  have n0 : 0 < n := i.pos.trans_le argumentInProof_447
   have hN : n.factorial * n ^ n < n.factorial * (n + 1) ^ (n + 1) := Nat.mul_lt_mul_of_pos_left
     ((Nat.pow_le_pow_left n.le_succ n).trans_lt (Nat.pow_lt_pow_right (by omega) n.lt_succ_self)) n.factorial_pos
   generalize n.factorial * (n + 1) ^ (n + 1) = N at hN ⊢
   obtain ⟨q, q0, ν, a, b⟩ := existsMkQSubmodule (Submodule.span ℤ (v '' S) ⊔
       LinearMap.range ((N.factorial : ℤ) • LinearMap.id (R := ℤ) (M := Fin m → ℤ))) (v i) fun h => by
     obtain ⟨x, hx, _, ⟨u, rfl⟩, e⟩ := Submodule.mem_sup.1 h
-    exact hi (inrBound aevalEqZero n0 (Set.forall_mem_image.2 fun j _ => hvImpl j) (hvImpl i) hN (u := u) (by rw [← e]; simpa using hx))
+    exact hi (inrBound argumentInProof_447 n0 (Set.forall_mem_image.2 fun j _ => hvImpl j) (hvImpl i) hN (u := u) (by rw [← e]; simpa using hx))
   choose μ e using fun k => b _ (Submodule.mem_sup_right ⟨Pi.single k 1, rfl⟩)
   have q1Impl : (q : ℤ) ≠ 0 := by exact_mod_cast q0.ne'
   have pairIdentity : (N.factorial : ℤ) ≠ 0 := by exact_mod_cast N.factorial_ne_zero

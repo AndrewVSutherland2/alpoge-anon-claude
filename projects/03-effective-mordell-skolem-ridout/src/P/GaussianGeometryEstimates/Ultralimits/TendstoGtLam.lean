@@ -14,7 +14,7 @@ namespace ArithmeticProofFramework.Ultralimits.PrimesMassTheory
 variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {k : ℕ} {x z : S.X} {u h w : S.TorCondition} {δ μ : ℕ × Nat.Primes → ℝ} {tendstoGtCoeff m : ℝ}
 
 private theorem powLeMatrix_23 (hk : 0 < k) (hx : S.KillingFormToSubmoduleCondition x u) (hz : S.KillingFormToSubmoduleCondition z w)
-    (isOpenMemTarget : ∀ᶠ p in R.filterPrimes, dist (u p) (h p) ≤ δ p)
+    (argumentInProof_479 : ∀ᶠ p in R.filterPrimes, dist (u p) (h p) ≤ δ p)
     (hδ : Tendsto (fun p => δ p / S.lam p.1) R.filterPrimes (𝓝 (k * tendstoGtCoeff)))
     (hμ : Tendsto (fun p => μ p / (S.lam p.1 : ℝ) ^ 2) R.filterPrimes (𝓝 m))
     (norm : ∀ᶠ p in R.filterPrimes, RadialMetricAction.radius (h p) ≤ k * RadialMetricAction.radius (w p)) {ε : ℝ}
@@ -23,8 +23,8 @@ private theorem powLeMatrix_23 (hk : 0 < k) (hx : S.KillingFormToSubmoduleCondit
   have powNeZero : ∀ᶠ p in R.filterPrimes, (0 : ℝ) < S.lam p.1 ∧
       k * RadialMetricAction.radius (w p) ^ 2 - (μ p + ε * (S.lam p.1 : ℝ) ^ 2) - δ p * RadialMetricAction.radius (w p) ≤ RadialMetricAction.conePairing (u p) (w p) ∧
       dist ((k : ℝ≥0)⁻¹ • u p) (w p) ≤ δ p / k + √(2 * (μ p + ε * (S.lam p.1 : ℝ) ^ 2) / k) := by
-    filter_upwards [isOpenMemTarget, norm, c2, R.tendstoFilterPrimes.eventually (TransIsBigOCeilLtAddOneTheory.lamBound_3 S)] with p isOpenMemTarget norm c2 one
-    exact ⟨by linarith, powLeMatrix_10 hk norm rfl (by rwa [← sub_sub]) isOpenMemTarget⟩
+    filter_upwards [argumentInProof_479, norm, c2, R.tendstoFilterPrimes.eventually (TransIsBigOCeilLtAddOneTheory.lamBound_3 S)] with p argumentInProof_479 norm c2 one
+    exact ⟨by linarith, powLeMatrix_10 hk norm rfl (by rwa [← sub_sub]) argumentInProof_479⟩
   constructor
   · refine le_of_tendsto_of_tendsto ((((hz.tendstoGtLam.pow 2).const_mul (k : ℝ)).sub (hμ.add_const ε)).sub
       (hδ.mul hz.tendstoGtLam)) (hx.tendstoGtLim hz) (powNeZero.mono fun p ⟨pos, prod, _⟩ => ?_)
@@ -39,14 +39,14 @@ private theorem powLeMatrix_23 (hk : 0 < k) (hx : S.KillingFormToSubmoduleCondit
     simp only [root]
     rw [Real.sqrt_div' _ (sq_nonneg _), Real.sqrt_sq pos.le, add_div, div_right_comm]
 
-theorem limit_pairing_ge_and_dist_le (hk : 0 < k) (hx : S.KillingFormToSubmoduleCondition x u) (hz : S.KillingFormToSubmoduleCondition z w) (isOpenMemTarget : ∀ᶠ p in R.filterPrimes, dist (u p) (h p) ≤ δ p)
+theorem limit_pairing_ge_and_dist_le (hk : 0 < k) (hx : S.KillingFormToSubmoduleCondition x u) (hz : S.KillingFormToSubmoduleCondition z w) (argumentInProof_479 : ∀ᶠ p in R.filterPrimes, dist (u p) (h p) ≤ δ p)
     (hδ : Tendsto (fun p => δ p / S.lam p.1) R.filterPrimes (𝓝 (k * tendstoGtCoeff)))
     (hμ : Tendsto (fun p => μ p / (S.lam p.1 : ℝ) ^ 2) R.filterPrimes (𝓝 m))
     (norm : ∀ᶠ p in R.filterPrimes, RadialMetricAction.radius (h p) ≤ k * RadialMetricAction.radius (w p))
     (c2 : ∀ ε > 0, ∀ᶠ p in R.filterPrimes,
       k * RadialMetricAction.radius (w p) ^ 2 - μ p - ε * (S.lam p.1 : ℝ) ^ 2 ≤ RadialMetricAction.conePairing (h p) (w p)) :
     k * idealEqLog z ^ 2 - m - k * tendstoGtCoeff * idealEqLog z ≤ matrixInProof x z ∧ dist ((k : ℝ≥0)⁻¹ • x) z ≤ tendstoGtCoeff + √(2 * m / k) := by
-  have all := fun ε hε => powLeMatrix_23 hk hx hz isOpenMemTarget hδ hμ norm (c2 ε hε)
+  have all := fun ε hε => powLeMatrix_23 hk hx hz argumentInProof_479 hδ hμ norm (c2 ε hε)
   refine ⟨le_of_forall_pos_le_add fun ε hε => by linarith [(all ε hε).1], ?_⟩
   have cont : Tendsto (fun ε : ℝ => tendstoGtCoeff + √(2 * (m + ε) / k)) (𝓝 0) (𝓝 (tendstoGtCoeff + √(2 * m / k))) :=
     (by fun_prop : Continuous fun ε : ℝ => tendstoGtCoeff + √(2 * (m + ε) / k)).tendsto' 0 _ (by rw [add_zero])

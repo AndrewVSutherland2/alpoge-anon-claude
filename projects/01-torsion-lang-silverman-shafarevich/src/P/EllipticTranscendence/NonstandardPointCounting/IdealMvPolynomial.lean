@@ -968,7 +968,7 @@ theorem andFilter {M : ModelInProof} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 
   rw [hC, hz, map_zero]
 
 theorem decayLogSubgroup : UnlikelyIntersections.ModelPointCounting.SubgroupModelCondition_4 := by
-  intro mapDomainEqDegree mvPolynomialNeAeval pf pc n1 zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 M T hM fr S g k J0Impl hT hR hB hK hk
+  intro argumentInProof_483 mvPolynomialNeAeval pf pc n1 zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 M T hM fr S g k J0Impl hT hR hB hK hk
   subst hk
   classical
   obtain ⟨S1, hs1, hB1, hc1⟩ := zetaInProof_6 pf M T S g J0Impl.card J0Impl hT hR hB hK rfl
@@ -1002,7 +1002,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.ModelPointCounting.SubgroupMode
     rw [hUnivIdentity_17]
     exact monoInProof_13 hlc hEmb_3
   obtain ⟨hordle, hInt, hpullImpl⟩ := zetaInProof_11 M T CharZeroSubmoduleCondition g (UnlikelyIntersections.GL.Loc T mvPolynomialInProof_18) Pm frameInProof hT hF
-  obtain ⟨S', hs', hB', hex⟩ := mapDomainEqDegree frameInProof.PrimrecPredEncCondition frameInProof.ℓ frameInProof.sumLeMul frameInProof.naturalInProof_11 J0Impl.card T hT.1 (frameInProof.toRingHomInProof CharZeroSubmoduleCondition) (hordle integerInProof_24)
+  obtain ⟨S', hs', hB', hex⟩ := argumentInProof_483 frameInProof.PrimrecPredEncCondition frameInProof.ℓ frameInProof.sumLeMul frameInProof.naturalInProof_11 J0Impl.card T hT.1 (frameInProof.toRingHomInProof CharZeroSubmoduleCondition) (hordle integerInProof_24)
     hF.base frameInProof.f hF.frameInProof_30 hF.hSubringIdentity frameInProof.h hF.hFrameBound (frameInProof.eg ∘ finiteIndexInProof_26) (hF.injectiveFrame.comp hJi)
     (hInt J0Impl.card finiteIndexInProof_26)
   obtain ⟨hps, hpB⟩ := hpullImpl S' hs' hB'

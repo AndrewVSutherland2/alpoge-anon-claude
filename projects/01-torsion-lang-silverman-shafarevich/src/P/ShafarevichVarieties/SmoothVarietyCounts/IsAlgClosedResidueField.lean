@@ -153,7 +153,7 @@ theorem idealConditionFixedDegree : BGtProperSummandNaturalData → IdealConditi
 
 open IsLocalRing in
 theorem genConditionFixedDegree : BGtProperSummandNaturalData → GenCondition_2 → ArithmeticCondition → SpecialFibrePrimeEqSaturation → IsAlgClosedIdealCondition_3 → MvPolynomialIsPreconnectedCondition := by
-  intro o logLeNatAbs sp cl pu N n K _ _ O π I natDegreeBound ir smImpl mulBoundInProof ho sj _ k _ φ
+  intro o argumentInProof_481 sp cl pu N n K _ _ O π I natDegreeBound ir smImpl mulBoundInProof ho sj _ k _ φ
   have fb : ∀ {k₁ k₂ : Type} [Field k₁] [Field k₂] (ψ : k₁ →+* k₂) (T : Ideal (AddSubmonoidSubmoduleCarrier N k₁)), (T.map (map ψ)).comap (map ψ) = T ∧ inrBound (T.map (map ψ)) = (inrBound T).map (map ψ) :=
     fun {k₁ k₂} _ _ ψ T => by
       let _ := ψ.toAlgebra
@@ -162,7 +162,7 @@ theorem genConditionFixedDegree : BGtProperSummandNaturalData → GenCondition_2
   have hSubtypeEqClosure : J.map (map O.subtype) = I := hJImpl ▸ (o.closure N K K O O (RingHom.id O) I fun _ => rfl).1
   have hj : Hom J := hJImpl ▸ fun f m j => Ideal.mem_comap.2 ((homogeneousComponentIdentity_18 O.subtype j f).symm ▸ ho _ m j)
   obtain ⟨q, G, hG⟩ := Submodule.fg_iff_exists_fin_generating_family.1 (IsNoetherian.noetherian J)
-  have sc := logLeNatAbs N n K O π I natDegreeBound ir smImpl mulBoundInProof ho sj q G (hG.trans hJImpl)
+  have sc := argumentInProof_481 N n K O π I natDegreeBound ir smImpl mulBoundInProof ho sj q G (hG.trans hJImpl)
   rw [← hJImpl] at sj ⊢
   by_cases i : RingHom.ker φ = ⊥
   · obtain ⟨ψ, rfl⟩ : ∃ ψ : K →+* k, ψ.comp O.subtype = φ :=

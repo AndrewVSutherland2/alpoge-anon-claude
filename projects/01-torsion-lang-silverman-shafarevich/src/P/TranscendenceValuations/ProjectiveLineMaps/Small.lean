@@ -19,14 +19,14 @@ theorem mvPolynomialDistinct_8 {K : Type} [Field K] [NumberField K] {de : ℕ} (
   obtain ⟨-, -, -, -, -, hact, -, ne, -⟩ := M.mvPolynomialModel K de g
   let row : T → Fin 2 × Fin (de + 1) → K := fun x p =>
     ![homogeneousCoords (evalDistinct g x) 1, -homogeneousCoords (evalDistinct g x) 0] p.1 * M.rowInProof_5 de (homogeneousCoords x.1) p.2
-  have bindEqAdd : ∀ (x : T) c, row x ⬝ᵥ c = 0 ↔ M.BinaryFormsMapTo de c (homogeneousCoords x.1) (homogeneousCoords (evalDistinct g x)) := fun x c => by
+  have argumentInProof_452 : ∀ (x : T) c, row x ⬝ᵥ c = 0 ↔ M.BinaryFormsMapTo de c (homogeneousCoords x.1) (homogeneousCoords (evalDistinct g x)) := fun x c => by
     refine Iff.trans (Eq.congr_left ?_) sub_eq_zero
     rw [sum_mul, sum_mul, sub_eq_add_neg, ← sum_neg_distrib, dotProduct, Fintype.sum_prod_type, Fin.sum_univ_two]
     refine congrArg₂ _ (sum_congr rfl fun k _ => ?_) (sum_congr rfl fun k _ => ?_) <;>
       simp only [row, M.rowInProof_5, Matrix.cons_val_zero, Matrix.cons_val_one] <;> ring
   have own : ∀ x ∈ T, M.BinaryFormsMapTo de (formCoeffs de ![g.F, g.G]) (homogeneousCoords x) (homogeneousCoords (evalDistinct g x)) := fun x _ => by
     rw [M.BinaryFormsMapTo, ← hact, ← hact]; exact M.mulIdentity_826 _ _ rfl
-  have toFunInvFun : ∀ y : Option K, logHeight ![homogeneousCoords y 1, -homogeneousCoords y 0] = logHeight (homogeneousCoords y) := fun y => by
+  have argumentInProof_513 : ∀ y : Option K, logHeight ![homogeneousCoords y 1, -homogeneousCoords y 0] = logHeight (homogeneousCoords y) := fun y => by
     rw [logHeight_swap]
     cases y with
     | none => rw [← logHeight_neg]; congr 1; funext i; fin_cases i <;> simp [homogeneousCoords]
@@ -35,14 +35,14 @@ theorem mvPolynomialDistinct_8 {K : Type} [Field K] [NumberField K] {de : ℕ} (
     (fun x => by
       have a := logHeight_mul_le (fun p : Fin 2 × Fin (de + 1) => ![homogeneousCoords (evalDistinct g x) 1, -homogeneousCoords (evalDistinct g x) 0] p.1)
         fun p => M.rowInProof_5 de (homogeneousCoords x.1) p.2
-      have a₁ := (logHeight_comp_le (Prod.fst : Fin 2 × Fin (de + 1) → Fin 2) _).trans ((toFunInvFun _).le.trans (h x x.2).2)
+      have a₁ := (logHeight_comp_le (Prod.fst : Fin 2 × Fin (de + 1) → Fin 2) _).trans ((argumentInProof_513 _).le.trans (h x x.2).2)
       have a₂ := (logHeight_comp_le (Prod.snd : Fin 2 × Fin (de + 1) → _) _).trans ((M.localResolutionDataMatrix de (Pt.valueNeZero_10 x.1)).trans
         (mul_le_mul_of_nonneg_left (h x x.2).1 (Nat.cast_nonneg _)))
       exact a.trans ((add_le_add a₁ a₂).trans (le_of_eq (by ring))))
     (fun h0 => ne _ (Pt.valueNeZero_10 none) (funext fun i => by rw [hact, h0]; simp))
-    fun x => (bindEqAdd x _).2 (own x x.2)
+    fun x => (argumentInProof_452 x _).2 (own x x.2)
   obtain ⟨μ, rfl⟩ := M.cEqSupport M.mvPolynomialModel g T id Function.injective_id (fun x => homogeneousCoords (evalDistinct g x))
-    (fun x _ => Pt.valueNeZero_10 _) hT own c fun x hx => (bindEqAdd ⟨x, hx⟩ c).1 (hc _)
+    (fun x _ => Pt.valueNeZero_10 _) hT own c fun x hx => (argumentInProof_452 ⟨x, hx⟩ c).1 (hc _)
   rw [logHeight_smul_eq_logHeight _ (left_ne_zero_of_smul c0)] at hh
   refine hh.trans (le_of_eq ?_)
   simp only [Fintype.card_prod, Fintype.card_fin]
@@ -50,14 +50,14 @@ theorem mvPolynomialDistinct_8 {K : Type} [Field K] [NumberField K] {de : ℕ} (
   ring
 
 theorem high (modelInProof : NumberFieldValuationCondition) {K : Type} [Field K] [NumberField K] {de : ℕ} (hde : 2 ≤ de) (f : ProjectiveLineEndomorphism K de) {p q r : K}
-    (natDegreeEqEval : p ≠ q) (pr : p ≠ r) (matrixInProof_4 : q ≠ r) (T : Finset (Option K)) (J : ℝ) (hJImpl : 0 ≤ J)
+    (argumentInProof_493 : p ≠ q) (pr : p ≠ r) (matrixInProof_4 : q ≠ r) (T : Finset (Option K)) (J : ℝ) (hJImpl : 0 ≤ J)
     (hs : finrank ℚ K + ((2 * de + 2) * (de + 1) * J + finrank ℚ K * (2 * de + 2) ^ 2) < size f) :
     T.card ≤ 2 * de +
       (((T ∪ T.image (evalDistinct f)).eraseNone.filter fun z => J ≤ logHeight₁ (fderivEqZero p q r z)).card + 1) * (de + 1) := by
   have d : (!![q - r, -p * (q - r); q - p, -r * (q - p)] : Matrix (Fin 2) (Fin 2) K).det ≠ 0 := by
     rw [Matrix.det_fin_two_of, show (q - r) * (-r * (q - p)) - -p * (q - r) * (q - p) = (q - r) * (q - p) * (p - r) by
       ring]
-    exact mul_ne_zero (mul_ne_zero (sub_ne_zero.2 matrixInProof_4) (sub_ne_zero.2 natDegreeEqEval.symm)) (sub_ne_zero.2 pr)
+    exact mul_ne_zero (mul_ne_zero (sub_ne_zero.2 matrixInProof_4) (sub_ne_zero.2 argumentInProof_493.symm)) (sub_ne_zero.2 pr)
   obtain ⟨u, hu⟩ : ∃ u : GL (Fin 2) K, ∀ x, logHeight (homogeneousCoords (Pt.valuationStrictBound u (some x))) = logHeight₁ (fderivEqZero p q r x) := by
     refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ d, fun x => ?_⟩
     have v0 : (Matrix.GeneralLinearGroup.mkOfDetNeZero _ d).1.mulVec ![x, 1] 0 = (x - p) * (q - r) := by

@@ -12,7 +12,7 @@ theorem leRflLam : ThetaGaloisOrbits.LinearOrderedCommGroupWithZeroLam := by
   refine ⟨6, le_rfl, fun 𝔸 Λ Γ _ _ _ j H K lam φ ψ S h0 => ?_⟩
   have le1Impl : ∀ a b m, b = a + j m → φ b ≤ ψ a := fun a b m e => e ▸ S.le a m
   have le2Impl : ∀ a b m, b = -(a + j m) → φ b ≤ ψ a := fun a b m e => by rw [e, S.even]; exact S.le a m
-  have mapsToIdentity : ∀ a m, ψ (a + j m) = ψ a := fun a m => le_antisymm
+  have argumentInProof_484 : ∀ a m, ψ (a + j m) = ψ a := fun a m => le_antisymm
     (by obtain ⟨k, hk⟩ := S.ex (a + j m); rw [← hk]; exact le1Impl _ _ (m + k) (by rw [map_add, add_assoc]))
     (by obtain ⟨k, hk⟩ := S.ex a; rw [← hk]; exact le1Impl _ _ (k - m) (by rw [map_sub]; abel))
   have ev : ∀ a, ψ (-a) ≤ ψ a := fun a => by
@@ -71,7 +71,7 @@ theorem leRflLam : ThetaGaloisOrbits.LinearOrderedCommGroupWithZeroLam := by
     fun P x n hn ⟨m, hm⟩ => ?_, fun P n => ⟨?_, ?_⟩, fun r p B m n B1Impl h1 h2 hm => ?_⟩
   · rw [← logLePow (h0 _) (by simp [h0, c0]), mulBoundInProof_5 (by simp [c0]) (h0 _), subEqCard_2 c0]
     have := Q.tor hn (x := x) (fun a k => by
-      rw [mul_comm, mul_smul, natCast_zsmul, ← hm, ← map_zsmul, mapsToIdentity]) P
+      rw [mul_comm, mul_smul, natCast_zsmul, ← hm, ← map_zsmul, argumentInProof_484]) P
     linear_combination (norm := (apply le_of_eq; module)) this
   · rw [← logLePow (by simp [h0]) (by simp [h0, c0]), mulBoundInProof_5 (by simp [c0]) (h0 _), subEqCard_2 c0, subEqCard_2 (h0 _)]
     linear_combination (norm := (apply le_of_eq; module)) Q.existsCharZeroIsAlgClosed.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))
@@ -237,10 +237,10 @@ open OptimalSubvarieties.ThetaValueBounds (polynomialMvPolynomial_3 dNotMemAdjoi
 open SiegelModularVarieties.IntegralClosureBounds (PbImpl)
 variable {g r M : ℕ}
 theorem submoduleExt_12 : ThetaValueBounds.Ext → EffectiveLieBounds.ElimCardPolynomialCondition := by
-  rintro ⟨-, -, -, -, -, ⟨-, -, -, -, submoduleInProof_8, gc⟩, -, continuousLinearMapInProof, -⟩ g
+  rintro ⟨-, -, -, -, -, ⟨-, -, -, -, argumentInProof_510, gc⟩, -, continuousLinearMapInProof, -⟩ g
   rintro M ⟨c, 𝒯, G⟩ r T k σ ⟨hT, _, hz, hk⟩ hσ
   have hM := G.maxIdentity.1
-  have B := submoduleInProof_8 g r M c 𝒯 G
+  have B := argumentInProof_510 g r M c 𝒯 G
   obtain ⟨T₁, u, m, -, -, s, s0, hs⟩ := gc g r M hM G.overSpec σ (by
     rw [SiegelModularVarieties.InrInlCondition.mvPolynomialEqPow, map_pow]; exact congrArg (· ^ 4) (hσ _ hz)) T hT
   obtain ⟨c₀, n0⟩ := (B.off T hT).2 none
@@ -419,8 +419,8 @@ theorem hqnImpl : Ext → submoduleField → PolynomialMonicCondition → OnePoi
   obtain ⟨c₁, matrixInProof_11, b₁⟩ := (((((ElimInlCondition_2.const (2 * M)).mul (ElimInlCondition_2.idImpl.pow 2)).add ElimInlCondition_2.starIdentity).pow c).add
     (((ElimInlCondition_2.const (c * (r ^ 2 + 1))).mul (ElimInlCondition_2.const (C + 1 + Fintype.card (elimAddCases g r M)))).add
       ((ElimInlCondition_2.starIdentity.mul ElimInlCondition_2.idImpl).pow (Fintype.card (idealMvPowerSeries_2 g))))).matrixAckMembership (SiegelOptimalBounds.polynomialIdentity_2 (k := 2) hR (by repeat' first | (apply SiegelOptimalBounds.Le.succPos; with_reducible assumption) | (apply SiegelOptimalBounds.Le.primrecGtUnpair_3; with_reducible assumption; decide) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.Le.cardInProof_13 | apply SiegelOptimalBounds.Le.cardInProof_14 | apply SiegelOptimalBounds.Le.cardInProof_16 | apply SiegelOptimalBounds.Le.cardInProof_17 | apply SiegelOptimalBounds.Le.cardInProof_15 | apply SiegelOptimalBounds.Le.cardInProof_12)))
-  refine ⟨c₁, matrixInProof_11, fun T k α D mulIdentity_5 natDegreeEqEval ⟨D0Impl, A, hA⟩ => ?_⟩
-  obtain ⟨γ, hγ, b, s, hs, rfl⟩ := (((E.matrixIdentity_5.2.1 g r).1 ℚ).1 α).1 natDegreeEqEval
+  refine ⟨c₁, matrixInProof_11, fun T k α D mulIdentity_5 argumentInProof_493 ⟨D0Impl, A, hA⟩ => ?_⟩
+  obtain ⟨γ, hγ, b, s, hs, rfl⟩ := (((E.matrixIdentity_5.2.1 g r).1 ℚ).1 α).1 argumentInProof_493
   have hT := mulIdentity_5.1
   have hτ : rankLeMinpoly T ∈ pNeEval g := hT.2
   obtain ⟨eT, hTMembership, -⟩ := (E.matrixIdentity_5.2.2.1 g r).1 T hT

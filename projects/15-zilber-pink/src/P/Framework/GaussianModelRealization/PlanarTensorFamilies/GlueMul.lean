@@ -15,18 +15,18 @@ theorem locInProof_47 (n : ∀ i, (∀ l, (c i).X l) → ∀ l, e.X l)
     (hw : ∀ i y, e.totalWeight (n i y) ≤ (c i).totalWeight y)
     (g : (Σ i, (c i).L) → e.L) (hd : ∀ q, e.d (g q) = (c q.1).d q.2)
     (r : ∀ q, (c q.1).X q.2 → e.X (g q))
-    (hr : ∀ i y l, n i y (g ⟨i, l⟩) = r ⟨i, l⟩ (y l)) (fromBlocksIdentity : ∀ l, ι → e.X l)
-    (hbl : ∀ l, e.d l = 0 ∨ ∀ i j, fromBlocksIdentity l i = fromBlocksIdentity l j)
-    (hn : ∀ i y l, (∀ l', g ⟨i, l'⟩ ≠ l) → n i y l = fromBlocksIdentity l i) :
+    (hr : ∀ i y l, n i y (g ⟨i, l⟩) = r ⟨i, l⟩ (y l)) (argumentInProof_473 : ∀ l, ι → e.X l)
+    (hbl : ∀ l, e.d l = 0 ∨ ∀ i j, argumentInProof_473 l i = argumentInProof_473 l j)
+    (hn : ∀ i y l, (∀ l', g ⟨i, l'⟩ ≠ l) → n i y l = argumentInProof_473 l i) :
     e.Loc (glue c) := by
   refine Loc.locInProof_28 n hT hw (Sum.elim (fun q => e.d (g q)) e.d)
     (Sum.elim (fun q x x' => ∀ v, x' (some q) = some v → x (g q) = r q v)
-      fun l x x' => (∀ q, g q = l → x' (some q) = none) → x l = fromBlocksIdentity l (x' none))
+      fun l x x' => (∀ q, g q = l → x' (some q) = none) → x l = argumentInProof_473 l (x' none))
     (fun j x₁ x₂ x₁' x₂' h h' => ?_) fun i y x => ⟨fun H => funext fun l => ?_, ?_⟩
   · rcases j with q | l
     · simp only [Sum.elim_inl, h (g q) rfl, h' (some q) (hd q).symm]
     · have eq (q) (hq : g q = l) := h' (some q) ((hd q).symm.trans (congrArg e.d hq))
-      have evalIdentity := (hbl l).elim (fun h0 => congrArg (fromBlocksIdentity l) (h' none h0.symm)) fun hc => hc _ _
+      have evalIdentity := (hbl l).elim (fun h0 => congrArg (argumentInProof_473 l) (h' none h0.symm)) fun hc => hc _ _
       simp only [Sum.elim_inr, h l rfl, evalIdentity]
       exact propext (imp_congr (forall₂_congr fun q hq => by rw [eq q hq]) Iff.rfl)
   · by_cases hl : ∃ l', g ⟨i, l'⟩ = l

@@ -98,7 +98,7 @@ def boundInProof_2 (e : ℕ → ℕ) (g N r : ℕ) : ℕ := bound e (denseInProo
 def denseInProof_10 (g N : ℕ) : ℕ := (depthBoundDepth (denseInProof_4 g N) g N + 1) * denseInProof_4 g N + 1
 
 theorem AddLeAddLeftCondition.logHeightBound_16 {e : ℕ → ℕ} {s : ℕ → ℝ} {τ : ℝ} (dense : AddLeAddLeftCondition N (boundInProof_2 e g N r) Ω t)
-    (algebraicIndependentIdentity : MvPolynomialCardCondition_27 F e s) (hτ : ∀ m < bound e (denseInProof_8 g N r), s m ≤ τ) (mvPolynomialInProof_4 : NumberFieldMatrixCondition_5 g N c) (h : subringMvPolynomial Ω)
+    (argumentInProof_448 : MvPolynomialCardCondition_27 F e s) (hτ : ∀ m < bound e (denseInProof_8 g N r), s m ≤ τ) (argumentInProof_490 : NumberFieldMatrixCondition_5 g N c) (h : subringMvPolynomial Ω)
     (N₀ : N ≠ 0) (hN : Even N) (hx : ∀ l, IdealSpanCondition i (x l) (valuationIdentity_4 N Ω (t l))) (μ₀ : 0 ≤ μ)
     (low : ∀ l, logHeight (x l) ≤ μ) {y : toLexInProof (Fin g) N → F} (hy : IdealSpanCondition i y (intermediateFieldInProof_3 N Ω)) :
     r * (logHeight y - c * finrank ℚ F) ≤ denseInProof_10 g N * (μ + finrank ℚ F) + τ := by
@@ -117,7 +117,7 @@ theorem AddLeAddLeftCondition.logHeightBound_16 {e : ℕ → ℕ} {s : ℕ → �
     exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) hk)
   have hom (b) := isHomogeneousInProof_4 (f := f) b (ρ b)
   have main := mulLeCard_11 (n := denseInProof_8 g N r) (r := r) (R := existsMvPolynomialAeval_3 d f) (z := fun s : _ × _ => ρ s.1 s.2)
-    (η := logHeight y - c * finrank ℚ F) algebraicIndependentIdentity inj (by rw [cardEqPts, denseInProof_8]; omega) (by rw [denseInProof_8]; omega)
+    (η := logHeight y - c * finrank ℚ F) argumentInProof_448 inj (by rw [cardEqPts, denseInProof_8]; omega) (by rw [denseInProof_8]; omega)
     (fun b _ => isLeftInProof (by rw [denseInProof_8]; omega) b) μ₀ (by
       rintro _ ⟨⟨l, rfl⟩, ne⟩
       rw [map_prod, Finset.prod_ne_zero_iff] at ne
@@ -129,7 +129,7 @@ theorem AddLeAddLeftCondition.logHeightBound_16 {e : ℕ → ℕ} {s : ℕ → �
       have := submatrixIdentity_8 i hκ z hvImpl (fieldIdentity N Ω (t l)) fun b hb j => by
         rw [← q, ← pderivGt_2]
         exact leftNeZeroOfMulRightNeZeroOfMul g N d Ω _ h ((hom b).map i) (hρ b hb).1 _ j
-      have := mvPolynomialInProof_4 F i Ω (t l) y _ _ h hy (hx l)
+      have := argumentInProof_490 F i Ω (t l) y _ _ h hy (hx l)
         ⟨_, fun o => twoDvdRightNeZeroOfMul N₀ hN Ω h (t l) (this.trans (by rw [o, zero_smul])), this⟩
       rw [Fintype.card_option, Fintype.card_fin]
       push_cast

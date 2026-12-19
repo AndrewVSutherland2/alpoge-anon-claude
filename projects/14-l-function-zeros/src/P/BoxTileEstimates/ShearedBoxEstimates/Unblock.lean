@@ -231,7 +231,7 @@ theorem stepCondition_27 {L : Type} [CompleteRankLattice L] {x y : L2Filtration 
 
 end Range
 
-section SampleClassTuple
+section Auxiliary
 
 theorem coeffCondition_20 {sc : UltrafilterTendstoAtTopRepData} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (J : w.AtTopMeasureCondition sc q a) {ρ : ℝ}
     (hρ : sc.G ≤ ρ) : FamilyOperations.CoeffCondition_3 J.toNeZeroSubmoduleZModDigitsData.toFamImpl ρ (2 * sc.e) := by
@@ -255,7 +255,7 @@ theorem coeffConditionGtMul_2 {sc : UltrafilterTendstoAtTopRepData} {Q : Fin 2 �
     rw [Fin.sum_univ_two]
     linarith [hd 0, hd 1]
 
-end SampleClassTuple
+end Auxiliary
 
 theorem powBoundInProof_673 (T : ℝ) (hT : 100 ≤ T) {c₁ c : ℕ} (hc : c₁ + 4 ≤ c) : 12 * T * (T ^ c)⁻¹ ≤ (T ^ c₁)⁻¹ := by
   have hT0Impl : 0 < T := by linarith

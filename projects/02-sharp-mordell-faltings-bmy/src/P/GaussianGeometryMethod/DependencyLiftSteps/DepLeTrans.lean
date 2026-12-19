@@ -63,9 +63,9 @@ theorem depLeTrans : DepConditionCondition_8 := by
     · exact Or.inl (by simp [h, RealDepData.val])
     · have h' := not_or.1 (mt (hz _) h)
       exact Or.inr fun l => (congrArg (subMembership · l) (depIdentity_29 hR ω β (not_not.1 h'.1) (not_not.1 h'.2))).le
-  have evalEqZero_3 : K.S.FamImpl R.Z ((10 : ℕ) * K.π) :=
+  have argumentInProof_464 : K.S.FamImpl R.Z ((10 : ℕ) * K.π) :=
     ((liouvilleInProof_5 K hK).2 R.Z (logHeightLeFinrank_2 K dep τ) R.hElimGt hR.card.1).1 (fun α => (hR.size α).2) 10 (by norm_num)
-  have hd := liouvilleInProof_3 K hK R.Z _ _ _ _ _ _ _ 99 100 _ _ evalEqZero_3 algebraMapEqSingle subringInProof_507 (by norm_num) (by norm_num) h6Impl
+  have hd := liouvilleInProof_3 K hK R.Z _ _ _ _ _ _ _ 99 100 _ _ argumentInProof_464 algebraMapEqSingle subringInProof_507 (by norm_num) (by norm_num) h6Impl
   have one_le := hK.oneBound_7 (i := 60) (by norm_num)
   have hDistBound_9 : dist (g • (R.y₀ ⊞₂ R.Θ ω)) (R.y₀ ⊞₂ R.Θ ω) ≤ 7 * K.erImpl 60 := by
     have := (abs_le.1 hd.1).2

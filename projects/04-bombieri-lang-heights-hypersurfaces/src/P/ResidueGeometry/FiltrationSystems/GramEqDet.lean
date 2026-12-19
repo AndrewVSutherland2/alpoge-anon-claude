@@ -116,23 +116,23 @@ private theorem spanGe_2 (hγ : IsWindowRangeWeight p γ) (hE : IsUniformLocal f
       have d₁ : digitAt p 0 (1 : ZMod (p ^ (m + 1))) = 1 := by simp [digitAt, ZMod.val_one]
       funext ω
       simp [submoduleZMod_14, natDegreeNeEval, Matrix.one_apply, apply_ite (digitAt p 0), d₀, d₁]
-    choose δ coneAckMembershipNe isOpenMemTarget using fun α => S.matrixGe hγ (valuationIdentity_2 α) fun j => a (α, j)
+    choose δ coneAckMembershipNe argumentInProof_479 using fun α => S.matrixGe hγ (valuationIdentity_2 α) fun j => a (α, j)
     have := chartImpl hE 1 isUnit_one δ coneAckMembershipNe (fun α => S.aevalNeIdeal γ (m + 1) (fun j => a (α, j)) (E α))
-      (fun α => by rw [one]; exact (S.eqvSpanIdentity_2 hγ _).eqv.aevalEqU (valuationIdentity_2 α)) (fun α => by rw [one]; exact isOpenMemTarget α) hp
+      (fun α => by rw [one]; exact (S.eqvSpanIdentity_2 hγ _).eqv.aevalEqU (valuationIdentity_2 α)) (fun α => by rw [one]; exact argumentInProof_479 α) hp
     simp only [zModEqOne_2] at this
     exact ⟨_, δ, coneAckMembershipNe, this⟩
 
 theorem spanGeDigits (hγ : IsWindowRangeWeight p γ) (hE : IsUniformLocal fun ω α => E α ω) (a : σ × Fin n → ℝ≥0) :
     SubMatrixLowRelEqCases (S.gramEqDet γ n E a) := by
-  obtain ⟨Ξ, δ, hδ, isOpenMemTarget⟩ := S.spanGe_2 hγ hE a
+  obtain ⟨Ξ, δ, hδ, argumentInProof_479⟩ := S.spanGe_2 hγ hE a
   have digits := IsDenseHjTheory.zModGt hE
   obtain ⟨𝒦, flat, mem, -⟩ := D.flat (E := fun q : σ × Fin n => digitAt p q.2 ∘ E q.1) digits
   have outPrime := spanGtIndicatorIdentity_2 D (le_trans (by norm_num) S.seven_le) (E := fun q : σ × Fin n => digitAt p q.2 ∘ E q.1) digits
     (fun q => δ q.1 q.2) fun q => hδ _ _
   rw [flat.spanIdentity_15 fun q => mem _ q (hδ _ _)] at outPrime
   rw [spanIdentity (u := fun α => digitFiltration D n (δ α) (E α)) fun α _ =>
-    flat.spanIdentity_38 fun i hi => mem _ (α, ⟨i, hi⟩) (hδ α i)] at isOpenMemTarget
-  rwa [SubMatrixLowRelEqCases, isOpenMemTarget.castGtNeSec.1, isOpenMemTarget.castGtNeSec.2.1]
+    flat.spanIdentity_38 fun i hi => mem _ (α, ⟨i, hi⟩) (hδ α i)] at argumentInProof_479
+  rwa [SubMatrixLowRelEqCases, argumentInProof_479.castGtNeSec.1, argumentInProof_479.castGtNeSec.2.1]
 
 theorem lamInProof_3 (hγ : IsWindowRangeWeight p γ) (le : ∀ μ, γ μ ≤ lam) : Ultralimits.SubmoduleZModSmulOnePointData (S.gramEqDet γ n) (weightInner p γ γ) (weightMass p γ) lam where
   add _ a b hE := S.addIdentity_7 hγ hE a b

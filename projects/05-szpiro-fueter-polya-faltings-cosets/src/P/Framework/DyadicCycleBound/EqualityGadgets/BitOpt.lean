@@ -161,7 +161,7 @@ lemma bitLeCard {δ Ψ : ℝ} (hδ : 0 < δ) {σ : ℕ} {ω : R → F} (hn : ∀
     rw [finInfEqDim, sumIdentity_117]
     simp only [evalGtIdentity, injectiveInjective] at h1 ⊢
     linarith
-  have mvPolynomialLeFinrank : ∑ o, ∑ g, (inlInProof_11 n bit o ω g : ℝ) ^ 2 ≤ 2 * (𝒜.z * σ) := by exact_mod_cast inlLeCard h
+  have argumentInProof_491 : ∑ o, ∑ g, (inlInProof_11 n bit o ω g : ℝ) ^ 2 ≤ 2 * (𝒜.z * σ) := by exact_mod_cast inlLeCard h
   rw [sum_comm] at hΨ ⊢
   refine (sum_le_sum fun o _ => node o).trans ?_
   simp only [sum_add_distrib, ← mul_sum, ← sum_div, sum_const, card_univ, nsmul_eq_mul, mul_comm (card X : ℝ)]

@@ -84,7 +84,7 @@ variable {D : PrimeDigitModel W} {η l : ℝ} (h : IsAdmissibleWindow p η l) {G
   {c c' : Prop} [Decidable c] [Decidable c'] {L : MixedSampleSpace → ZMod (p ^ (j + 1))}
 include h hG
 theorem matrixConditionIfCongr (hL : IsUniformLocal L) : SubmoduleTopMatrixConditionFixData L (mvPolynomialEqAeval G c L) (mvPolynomialEqAeval G c' L) := by
-  have detEqUniv : IsPolarToInvariants (lowDigitExtension G L ⊞₂ G.up (j + 1) L) := by simpa using (hG.matrixIdentity_57 h hL).2.2 1 1
+  have argumentInProof_459 : IsPolarToInvariants (lowDigitExtension G L ⊞₂ G.up (j + 1) L) := by simpa using (hG.matrixIdentity_57 h hL).2.2 1 1
   refine ⟨(elimMemRange h hG hL).1, (elimMemRange h hG hL).1, ?_, (elimMemRange h hG hL).2, (elimMemRange h hG hL).2⟩
   by_cases e : c ↔ c'
   · rw [show mvPolynomialEqAeval G c' L = mvPolynomialEqAeval G c L from if_congr e.symm rfl rfl]
@@ -93,11 +93,11 @@ theorem matrixConditionIfCongr (hL : IsUniformLocal L) : SubmoduleTopMatrixCondi
     · rwa [iteEqLeftIteEqRightEq G hc, addIdentity_53 G (by tauto)]
     · rwa [addIdentity_53 G hc, iteEqLeftIteEqRightEq G (by tauto), boxMidIdentityEq]
 theorem logIdentity_10 (hL : IsUniformLocal L) : conePairing (mvPolynomialEqAeval G c L) (mvPolynomialEqAeval G c' L) = j * windowMass η + if c ∧ c' then Real.log p else 0 := by
-  have detEqUniv := (hG.matrixIdentity_57 h hL).1
+  have argumentInProof_459 := (hG.matrixIdentity_57 h hL).1
   by_cases hc : c <;> by_cases hc' : c' <;> simp only [mvPolynomialEqAeval, hc, hc', ite_true, ite_false, and_true, and_false]
   · rw [matrixEqPow, (hG.matrixEqLog h hL).2, add_comm]
-  · rw [detEqUniv, add_zero]
-  · rw [matrixIdentity, detEqUniv, add_zero]
+  · rw [argumentInProof_459, add_zero]
+  · rw [matrixIdentity, argumentInProof_459, add_zero]
   · rw [matrixEqPow, hG.powEqFinrank h (hL.comp (polynomialIdentityZMod j.le_succ)), add_zero]
 theorem matrixEqLog_2 (hL : IsUniformLocal L) : conePairing (mvPolynomialEqAeval G c L) (entropyFiltration W L) = j * windowMass η + if c then Real.log p else 0 := by
   by_cases hc : c <;> simp only [mvPolynomialEqAeval, hc, ite_true, ite_false]

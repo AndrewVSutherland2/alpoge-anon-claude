@@ -126,14 +126,14 @@ theorem existsMatrixDet (subIsSymm : ∀ m, ∃ c, numberFieldInProof m c) (m d 
   · exact (pMemZeroLocus modularFormDiscriminant_2 subIffAsIdeal hG b (algebraMapIdentity_3 _ t3Impl) (by omega) (by omega) (by omega) (hk _ (by omega)).2.1 (hp i) ((m1 _ (hp i)).mono (hk _ (by omega)).1) (prodEqMul _ (hp i))
       (maxLeMaxRightMap _ (hp i))).imp_right (.imp_right fun z A m => (z A m).imp_left (·.trans (by
         exact_mod_cast (pow_mul (X + 2) k 8).ge.trans (Nat.pow_le_pow_right (by omega) (by omega)))))
-  obtain ⟨univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := tb (X + B + 2) (by omega)
+  obtain ⟨univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := tb (X + B + 2) (by omega)
   have k1Impl := (hk (X + B + 2) (by omega)).2.2.2
   have k2Impl := Nat.pow_le_pow_left (by omega : X + 2 ≤ X + B + 2) k
   have submoduleIffSubalgebra : t (X + B + 2) ≤ (t (X + B + 2) ^ 2 * 2) ^ m := le_trans (by nlinarith) (Nat.le_self_pow (by omega) _)
-  have t8 : X ≤ t (X + B + 2) := le_trans (by nlinarith) ltOfLeOfNeSubAddCancel
+  have t8 : X ≤ t (X + B + 2) := le_trans (by nlinarith) argumentInProof_482
   obtain ⟨φ, φ', a1, a2, a3, a4Impl, ackBound_2⟩ := sMemEval (W := (X + B + 2) ^ k) (T := t (X + B + 2)) subIffAsIdeal hG b hψ u0.isUnit
     ((isUnit_iff_isUnit_det _).1 ((isUnit_iff_isUnit_det _).2 (isUnit_det_J (Fin g) ℚ)).neg) (by omega) (P 0) (P 1) ((m1 _ (hp 0)).mono ((hk _ (by omega)).1.trans k2Impl))
-    ((m1 _ (hp 1)).mono ((hk _ (by omega)).1.trans k2Impl)) (by simp; omega) (le_trans (by nlinarith) ltOfLeOfNeSubAddCancel) (by omega) (by omega) (by omega) (by simp; omega) h sj (x 0) (x 1)
+    ((m1 _ (hp 1)).mono ((hk _ (by omega)).1.trans k2Impl)) (by simp; omega) (le_trans (by nlinarith) argumentInProof_482) (by omega) (by omega) (by omega) (by simp; omega) h sj (x 0) (x 1)
     (fun π y p0 p1 => by
       rw [Fintype.card_fin] at y
       obtain ⟨K, Y, s, z, z'⟩ := aevalNeIdeal s2 ir uniformPointsSucc hψ u0 mulBoundInProof (g2.trans (two_mul g).symm) toSubringInProof subIffAsIdeal (algebraMapIdentity_3 _ (powBoundInProof_10.trans submoduleIffSubalgebra)) (subRightInProof.mono (t8.trans submoduleIffSubalgebra))

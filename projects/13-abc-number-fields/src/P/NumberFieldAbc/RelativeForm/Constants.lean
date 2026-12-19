@@ -48,24 +48,24 @@ theorem constantsImpl {G : ℕ → ℕ} {g₀ g n k b a' κ E m c₀ W Γ h k' y
   have o : ∀ x, (h : x ≤ z + 2 := by omega) → BGtIsAdmissibleSubData Q z 1 x := fun _ => lamInProof_2
   have app : ∀ {i x}, BGtIsAdmissibleSubData Q z i x → BGtIsAdmissibleSubData Q z (max i 1 + 1 + 1) (G x) := fun h =>
     le_trans (matrixEqFinitePlace _) ((h.add (o 2)).pow (by omega))
-  have logLeNatAbs : BGtIsAdmissibleSubData Q z 2 g := hg ▸ ((o g₀).add (j := 0) ((Nat.le_succ _).trans (pow_one _).ge)).mono
+  have argumentInProof_481 : BGtIsAdmissibleSubData Q z 2 g := hg ▸ ((o g₀).add (j := 0) ((Nat.le_succ _).trans (pow_one _).ge)).mono
       (by decide)
   have lm := (app (o m)).mono (j := 3) (by decide)
-  have liftInProof_8 := ((((((logLeNatAbs.add (o n)).add (o k)).add (o b)).add (o a')).add (o κ)).add (o E)).mono
+  have liftInProof_8 := ((((((argumentInProof_481.add (o n)).add (o k)).add (o b)).add (o a')).add (o κ)).add (o E)).mono
       (j := 8) (by decide)
   have lc := (mul (le_trans hc (app liftInProof_8)) (o k)).mono (j := 11) (by decide)
   have liftInProof : BGtIsAdmissibleSubData Q z 5 W := hW ▸ ((((o κ).mul (o k)).add lm).add (o 2)).mono (by decide)
-  have hLiftIdentity_2 : BGtIsAdmissibleSubData Q z 14 Γ := hΓ ▸ (((o 2).mul logLeNatAbs).mul
+  have hLiftIdentity_2 : BGtIsAdmissibleSubData Q z 14 Γ := hΓ ▸ (((o 2).mul argumentInProof_481).mul
       ((lc.add ((o a').mul (liftInProof.add (o 1)))).add (o 1))).mono (by decide)
-  have prodEqZero := ((app logLeNatAbs).mul (o (k + 1))).mono (j := 5) (by decide)
-  have varLocalHeight : BGtIsAdmissibleSubData Q z 5 h := hh ▸ (((logLeNatAbs.mul logLeNatAbs).add logLeNatAbs).add (o 4)).mono (by decide)
+  have prodEqZero := ((app argumentInProof_481).mul (o (k + 1))).mono (j := 5) (by decide)
+  have varLocalHeight : BGtIsAdmissibleSubData Q z 5 h := hh ▸ (((argumentInProof_481.mul argumentInProof_481).add argumentInProof_481).add (o 4)).mono (by decide)
   have natDegreeEqQ : BGtIsAdmissibleSubData Q z 2 m.factorial := (Nat.factorial_le_pow m).trans ((o m).pow (by omega))
   have l₁ := ((((lc.add (o 4)).add ((o E).mul prodEqZero)).add ((o 2).mul liftInProof)).add lm).mono (j := 15)
       (by decide)
   have l₂ := (((((l₁.add (o k)).add prodEqZero).add ((o m).mul (liftInProof.add lm))).add natDegreeEqQ).add varLocalHeight).mono (j := 20)
       (by decide)
   have hAppIdentity_4 : BGtIsAdmissibleSubData Q z 21 k' := hk ▸ ((app (liftInProof_8.add hLiftIdentity_2)).add l₂).mono (by decide)
-  exact ⟨(((o 2).mul logLeNatAbs).mul (lm.add (o 1))).mono (by decide),
+  exact ⟨(((o 2).mul argumentInProof_481).mul (lm.add (o 1))).mono (by decide),
     ((app varLocalHeight).mul ((hAppIdentity_4.add (o 2)).pow (by omega))).mono (by decide)⟩
 
 end BirationalData.BGtIsAdmissibleSubData

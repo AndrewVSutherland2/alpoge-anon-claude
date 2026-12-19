@@ -84,7 +84,7 @@ private theorem existsCardEquivFin {R α : Type} [Zero R] [Fintype α] (h : α �
   · refine ⟨⟨equivFin α a, (equivFin α a).2.trans_le hn⟩, ?_⟩
     simp
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ} (h : IsGrowthFunction G) {i j b x y : ℕ}
 include h
 
@@ -97,7 +97,7 @@ private theorem mulLeMax_6 (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x * y ≤
 private theorem powLeMax_14 (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) : x ^ y ≤ G^[max i j + 1] b :=
   h.pow_le_iterate_succ (h.up hx (le_max_left _ _)) (h.up hy (le_max_right _ _))
 
-end CoeffCondition
+end Auxiliary
 
 theorem relationIdeal_bounded_generators : LiftEtaleCoordinatesCondition_5 := by
   intro G G' hL hgateInProof coeApply E g ι _ w hw
@@ -128,13 +128,13 @@ theorem relationIdeal_bounded_generators : LiftEtaleCoordinatesCondition_5 := by
     have := congrFun (congrFun hAB i) j
     rw [Matrix.mul_apply] at this
     exact this
-  let rangeEqTop : ι ⊕ Fin m → MvPolynomial ι ℤ := Sum.elim M.mvPolynomialInProof_550 fun j => M.powerSeriesExpand fun β => B (.inl β) j
+  let argumentInProof_499 : ι ⊕ Fin m → MvPolynomial ι ℤ := Sum.elim M.mvPolynomialInProof_550 fun j => M.powerSeriesExpand fun β => B (.inl β) j
   have hm : m ≤ G g1 := by have := hBs.1; simp only [Fintype.card_fin] at this; omega
   have hcountImpl : card (ι ⊕ Fin m) ≤ G' g := by
     rw [Fintype.card_sum, Fintype.card_fin]
     exact hupImpl (hG.up (addLeMax_8 hG castInProof_2 (hB1.trans' hm)) (by norm_num))
-  obtain ⟨f, argumentInProof_438, hf1⟩ := existsCardEquivFin rangeEqTop hcountImpl
-  have submoduleSpanInProof_54 : ∀ a, rangeEqTop a ∈ Ideal.span (Set.range f) := fun a => by
+  obtain ⟨f, argumentInProof_438, hf1⟩ := existsCardEquivFin argumentInProof_499 hcountImpl
+  have submoduleSpanInProof_54 : ∀ a, argumentInProof_499 a ∈ Ideal.span (Set.range f) := fun a => by
     obtain ⟨k, hk⟩ := hf1 a
     exact Ideal.subset_span ⟨k, hk⟩
   refine ⟨f, fun k => ?_, fun F hF => ?_⟩

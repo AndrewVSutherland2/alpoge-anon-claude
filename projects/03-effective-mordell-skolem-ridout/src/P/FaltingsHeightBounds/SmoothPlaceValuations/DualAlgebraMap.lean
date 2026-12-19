@@ -21,8 +21,8 @@ private theorem regularOn_4 (h : CharZeroAlgebraMapCondition) {L K F : Type} [Fi
 
 public theorem dualAlgebraMap_2 : ValuationConditionCondition_52 := by
   intro K₀ hP hQ hG hN hM K _ A m hm
-  obtain ⟨F, _, _, ψ, G, hψ, evalEqFderiv, inv, comp⟩ := hG K A m hm
-  refine ⟨F, _, _, ψ, hψ, evalEqFderiv, fun 𝒩 h c hc s => ?_⟩
+  obtain ⟨F, _, _, ψ, G, hψ, argumentInProof_463, inv, comp⟩ := hG K A m hm
+  refine ⟨F, _, _, ψ, hψ, argumentInProof_463, fun 𝒩 h c hc s => ?_⟩
   obtain ⟨w, hw⟩ := (K₀.dualInProof_11 K (algebraMap K AlgebraicClosureCarrier)).2.1 s
   have actionInProof_13 : ∀ d : K, ψ (algebraMap K _ d) = algebraMap AlgebraicClosureCarrier F (algebraMap K AlgebraicClosureCarrier d) := RingHom.congr_fun hψ.1
   have key : ∀ (v : Valuation F ℝ≥0) t z, ArithmeticConditionCondition s v (natDegreeIdentity AlgebraicClosureCarrier (ψ m.coeff) fun j => ψ (m.coord j)) t →
@@ -36,7 +36,7 @@ public theorem dualAlgebraMap_2 : ValuationConditionCondition_52 := by
   obtain h | h := h
   · obtain ⟨z, O, k, φ, k₀, hz, hO, differentiableOnIdentity, mul, fix⟩ := hP K A 𝒩 w s.p s.prime.pos h
     obtain ⟨T, hT⟩ := ArithmeticAbelianHeightsCondition_12.haveIEssFiniteType_2 K _ _ w O _ m.isTranscendenceBasis hO differentiableOnIdentity
-    obtain ⟨ν, v, j, hν, j₀, mapsToIdentity, hvImpl, fr, cut⟩ := hQ K _ F _ ψ hψ _ s w O T φ hw hT
+    obtain ⟨ν, v, j, hν, j₀, argumentInProof_484, hvImpl, fr, cut⟩ := hQ K _ F _ ψ hψ _ s w O T φ hw hT
       (((K₀.dualInProof_6 K _ _ _).2.2 ((K₀.dualInProof_8 K _ _).1 m).1).2.1 T hT.indep) fix
     obtain ⟨χ, e, -⟩ := ((K₀.dualInProof_6 AlgebraicClosureCarrier F _ _).2.2 fr.basis).1 (natDegreeIdentity AlgebraicClosureCarrier (ψ m.coeff) fun j => ψ (m.coord j))
     have finrankEqSubmodule : ∀ i : ℕ, G.pt (ν ^ i) = s.p ^ (k * i) • G.pt (AlgHom.id AlgebraicClosureCarrier F) := fun i => by
@@ -45,10 +45,10 @@ public theorem dualAlgebraMap_2 : ValuationConditionCondition_52 := by
       | succ i ih =>
         rw [pow_succ, show ν ^ i * ν = (ν ^ i).comp ν from rfl, ← G.map_pt, comp _ φ ν mul hν, map_nsmul, G.map_pt,
           AlgHom.comp_id, ih, smul_smul, ← pow_add, mul_add, mul_one, add_comm]
-    obtain ⟨n, n₀, hn⟩ := (hN F s _ _ _).2 evalEqFderiv
+    obtain ⟨n, n₀, hn⟩ := (hN F s _ _ _).2 argumentInProof_463
     have fin : valuationInProof_3 s (ψ m.coeff) (fun j => ψ (m.coord j)) < ⊤ := lt_top_iff_ne_top.2 fun q => by
       simpa [q, n₀.ne'] using hn s
-    refine (mul_le_mul_right (hM F G s _ _ _ _ _ v _ inv fin (Nat.mul_pos k₀ j₀) (finrankEqSubmodule j) mapsToIdentity ⟨hvImpl, _, χ, fr, e, rfl⟩) _).trans ?_
+    refine (mul_le_mul_right (hM F G s _ _ _ _ _ v _ inv fin (Nat.mul_pos k₀ j₀) (finrankEqSubmodule j) argumentInProof_484 ⟨hvImpl, _, χ, fr, e, rfl⟩) _).trans ?_
     exact_mod_cast key v _ z ⟨hvImpl, _, χ, fr, e, rfl⟩ fun y hy => (cut y).1 (by rwa [hz] at hy)
   · simp only [valuationInProof_3, ENNReal.mul_iSup]
     refine iSup₂_le fun v t => iSup_le fun ht => ?_

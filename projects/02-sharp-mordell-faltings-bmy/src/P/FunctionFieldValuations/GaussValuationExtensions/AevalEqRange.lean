@@ -78,7 +78,7 @@ theorem comapEqValuation (hJImpl : FunctionFieldValuations.ExpSymSubmoduleValuat
   have hSubIdentity_31 : ∀ P, P ∉ S → ¬ pImpl (aevalEqRange E S) ≤ pImpl (E - mvPolynomialEqAeval P) := fun P hP =>
     subBound_72 hJImpl (by rw [mulIdentity_65, if_neg hP]) hd
   have lt : ∀ P : valuationSubringInProof k F, WithZero.exp (E P - 2) < WithZero.exp (E P) := fun P => WithZero.exp_lt_exp.2 (by omega)
-  have supportMemIdeal : ∀ a : valuationSubringInProof k F → F, (∀ P ∈ S, P.1 (a P) ≤ WithZero.exp (E P)) →
+  have argumentInProof_512 : ∀ a : valuationSubringInProof k F → F, (∀ P ∈ S, P.1 (a P) ≤ WithZero.exp (E P)) →
       ∃ x ∈ pImpl E, ∀ P ∈ S, P.1 (x - a P) ≤ WithZero.exp (E P - 2) := by
     intro a ha
     have hα : (fun P => if P ∈ S then a P else 0) ∈ AdImpl E := fun P => by
@@ -92,8 +92,8 @@ theorem comapEqValuation (hJImpl : FunctionFieldValuations.ExpSymSubmoduleValuat
     simpa [hP, mulIdentity_65] using h'
   have u1 : ∀ P : valuationSubringInProof k F, P.1 (1 + P.u) = 1 := fun P =>
     Valuation.map_one_add_of_lt _ (by rw [P.withZeroIdentity.1, ← WithZero.exp_zero]; exact WithZero.exp_lt_exp.2 (by omega))
-  obtain ⟨x₀, hx₀, j₀⟩ := supportMemIdeal τ fun P hP => (hτ P hP).le
-  obtain ⟨x₁, hx₁, j₁⟩ := supportMemIdeal (fun P => τ P * (1 + P.u)) fun P hP => by rw [map_mul, u1, mul_one, hτ P hP]
+  obtain ⟨x₀, hx₀, j₀⟩ := argumentInProof_512 τ fun P hP => (hτ P hP).le
+  obtain ⟨x₁, hx₁, j₁⟩ := argumentInProof_512 (fun P => τ P * (1 + P.u)) fun P hP => by rw [map_mul, u1, mul_one, hτ P hP]
   have e₀ : ∀ P ∈ S, P.1 x₀ = WithZero.exp (E P) := fun P hP => by
     rw [← hτ P hP]; exact Valuation.map_eq_of_sub_lt _ ((j₀ P hP).trans_lt (by rw [hτ P hP]; exact lt P))
   have e₁ : ∀ P ∈ S, P.1 x₁ = WithZero.exp (E P) := fun P hP => by

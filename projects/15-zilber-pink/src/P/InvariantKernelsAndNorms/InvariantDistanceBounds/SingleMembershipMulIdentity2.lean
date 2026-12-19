@@ -44,9 +44,9 @@ theorem singleMembershipMulIdentity_2 (mulIdentityAckMonoRight : PureShimuraBoun
   have dt := toAffinePoint.2.2.2.2.1
   have i1Impl : D.subsemiringDep D 1 := (show algebraMapIffMul (1 : memPts D.n) = 1 from Matrix.map_one _ Int.cast_zero Int.cast_one) ▸
     (lv D 3).2 1 (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg (D.subMembership 3).one_mem)
-  have totalDegreeIffEval : ∀ B, 0 < B → DenMatrixCondition B (1 : FlipCondition D.n ℚ) := fun B p => ⟨1, one_pos, p, fun i j => by rw [one_apply]; split_ifs <;> simp⟩
+  have argumentInProof_518 : ∀ B, 0 < B → DenMatrixCondition B (1 : FlipCondition D.n ℚ) := fun B p => ⟨1, one_pos, p, fun i j => by rw [one_apply]; split_ifs <;> simp⟩
   have l1 : MatrixZModCondition D (D.subMembership 3) 1 := ⟨le_rfl, by simp, by simp⟩
-  obtain ⟨y₁, -, t₁, -⟩ := H₄ D X hn siImpl dt 1 1 _ i1Impl (totalDegreeIffEval 1 one_pos) (aIdentity_5.ge mvPolynomialEqSum)
+  obtain ⟨y₁, -, t₁, -⟩ := H₄ D X hn siImpl dt 1 1 _ i1Impl (argumentInProof_518 1 one_pos) (aIdentity_5.ge mvPolynomialEqSum)
   beta_reduce
   obtain ⟨u₀, u1, primrecGtUnpair, wittVector⟩ := hHlift_7 D X hn siImpl dt _ ((X + 2 + (X + 2 + 1) ^ c₄) ^ c₆ + 1) y₁ 1 0 t₁
     (le_add_right (congrArg (· ^ c₆) (add_right_comm _ _ _)).le) (by simp) (by simp)
@@ -88,9 +88,9 @@ theorem singleMembershipMulIdentity_2 (mulIdentityAckMonoRight : PureShimuraBoun
     (mul_eq_zero_of_left ((Finset.sum_apply _ _ _).symm.trans (congrFun hu (⟨p, o⟩, ⟨a, o'⟩))) _)
   generalize (z • fun x => (∑ i, u i * f i x) * u₀ x) = F at f1 f2 f3Impl v0
   obtain ⟨y, t, q⟩ := H₁ D ι X _ _ F siImpl hn toAffinePoint K0 f1.1 f2 x (by_contra fun oneLtValuation => (f3Impl.trans_le (hHlift_8 D X hn siImpl dt _ 1 1 1 _ 1 F l1 i1Impl
-    (mul_one _) (totalDegreeIffEval 1 one_pos) K0 (subringIdentitySubMembership le_rfl f1) (fun y m => f2 y m.1) x (aIdentity_5.ge m) oneLtValuation)).not_gt (by
+    (mul_one _) (argumentInProof_518 1 one_pos) K0 (subringIdentitySubMembership le_rfl f1) (fun y m => f2 y m.1) x (aIdentity_5.ge m) oneLtValuation)).not_gt (by
       rw [Nat.cast_one]; linarith [Real.exp_neg_one_lt_d9]))
-  obtain ⟨γ, i, p, hp, -, -, cl⟩ := s2 1 y i1Impl (totalDegreeIffEval _ (by omega)) (aIdentity_5.ge t.1).2 (mulLeMulOfNonnegRightCastLe_3 t (Nat.le_add_right _ _))
+  obtain ⟨γ, i, p, hp, -, -, cl⟩ := s2 1 y i1Impl (argumentInProof_518 _ (by omega)) (aIdentity_5.ge t.1).2 (mulLeMulOfNonnegRightCastLe_3 t (Nat.le_add_right _ _))
   have := detLog cn normLeR (fun x m y m' => let h := H₂ D hn x m y m'; ⟨h.1, h.2.1, h.2.2.1⟩) (hc _ cl.1) f1.1 f2 (fun r d => e3Impl _ r d
     fun a o => by rw [comapIffValuation, v0 p hp a o, zero_mul, zero_div]) (arithmeticActionMembership (MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg i) t.1)
       ((mul_le_mul_of_nonneg_left cl.2 c₃.cast_nonneg).trans (by

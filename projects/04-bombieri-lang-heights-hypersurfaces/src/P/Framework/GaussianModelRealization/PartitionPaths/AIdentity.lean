@@ -51,7 +51,7 @@ private theorem projIdentity_11 (h : (MulAction.fixedPoints (renamingGroup Mixed
 omit [IsCompleteCAT0 X] in
 private theorem distBound_54 {g s : renamingGroup MixedAlphabetIndex} {q q'' : X} (hq : (s * g * s⁻¹) • q = q) (hs : s • q'' = q'') :
     dist (g • q) q ≤ 4 * dist q'' q := by
-  have isOpenMemTarget : dist (s • q) q ≤ 2 * dist q'' q := by
+  have argumentInProof_479 : dist (s • q) q ≤ 2 * dist q'' q := by
     have triImpl := dist_triangle (s • q) (s • q'') q
     rw [_root_.dist_smul, dist_comm q q'', hs] at triImpl
     linarith

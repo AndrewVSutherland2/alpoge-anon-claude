@@ -66,7 +66,7 @@ theorem andFilter {n : ℕ} {T : ℕ → ℝ} {S : SequenceOfBlowups_2 n 0} {g :
   rw [hC, hz, map_zero]
 
 theorem decayLogSubgroup : UnlikelyIntersections.GL.SubgroupModelCondition_4 := by
-  intro mapDomainEqDegree decayLog pf pc decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 D T N S g k J0Impl hT hR hB hK hk
+  intro argumentInProof_483 decayLog pf pc decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 D T N S g k J0Impl hT hR hB hK hk
   subst hk
   classical
   obtain ⟨S1, hs1, hB1, hc1⟩ := zetaInProof_6 pf D T N S g J0Impl.card J0Impl hT hR hB hK rfl
@@ -132,7 +132,7 @@ theorem decayLogSubgroup : UnlikelyIntersections.GL.SubgroupModelCondition_4 := 
     rw [hUnivIdentity_17]
     exact monoInProof_13 hlc hEmb_3
   obtain ⟨hordle, hInt, hpullImpl⟩ := zetaInProof_11 D T N CharZeroSubmoduleCondition g (Loc T NumberFieldFinrankCondition_7) Pm frameInProof hT hF
-  obtain ⟨S', hs', hB', hex⟩ := mapDomainEqDegree frameInProof.PrimrecPredEncCondition frameInProof.ℓ frameInProof.sumLeMul frameInProof.naturalInProof_11 J0Impl.card T hT.1 (frameInProof.toRingHomInProof CharZeroSubmoduleCondition) (hordle integerInProof_24)
+  obtain ⟨S', hs', hB', hex⟩ := argumentInProof_483 frameInProof.PrimrecPredEncCondition frameInProof.ℓ frameInProof.sumLeMul frameInProof.naturalInProof_11 J0Impl.card T hT.1 (frameInProof.toRingHomInProof CharZeroSubmoduleCondition) (hordle integerInProof_24)
     hF.base frameInProof.f hF.frameInProof_30 hF.hSubringIdentity frameInProof.h hF.hFrameBound (frameInProof.eg ∘ finiteIndexInProof_26) (hF.injectiveFrame.comp hJi)
     (hInt J0Impl.card finiteIndexInProof_26)
   obtain ⟨hps, hpB⟩ := hpullImpl S' hs' hB'

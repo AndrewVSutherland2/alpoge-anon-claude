@@ -63,7 +63,7 @@ theorem SubmoduleMatrixCondition_3.submoduleZModGt_11 (R : SubmoduleMatrixCondit
 
 theorem SubmoduleMatrixCondition_3.submoduleZMod_89 (R : SubmoduleMatrixCondition_3 W j d Ξ hyInProof_2) (hp : 3 ≤ p) {m m' : ℕ} (hm : 2 ≤ m ∧ 2 ≤ m' ∧ m ≠ m') (hd : m < d ∧ m' < d)
     {u b : W.M.F} (hu : IsFixedByStabilizer (submoduleZMod_9 p j 0 1) u) (hb : IsFixedByStabilizer (submoduleZMod_9 p j 0 1) b) (cardFactorial : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 b)
-    (isOpenMemTarget : IsAsymptotic (matrixSubmoduleZMod_2 W j) u b) (θ : ℝ≥0) :
+    (argumentInProof_479 : IsAsymptotic (matrixSubmoduleZMod_2 W j) u b) (θ : ℝ≥0) :
     IsAsymptotic Ξ (u ⊞₂ θ • submoduleZMod_24 W j m m') (b ⊞₂ θ • submoduleZModMatrix_2 W j m m') ∧ L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (b ⊞₂ θ • submoduleZModMatrix_2 W j m m') := by
   have g₀ := generalPositionSubmoduleZMod (p := p) (j := j) zero_ne_one
   have g₁ := generalPositionSubmoduleZMod (p := p) (j := j) hm.2.2
@@ -96,7 +96,7 @@ theorem SubmoduleMatrixCondition_3.submoduleZMod_89 (R : SubmoduleMatrixConditio
       (eB.2.trans eA.2.symm).le
   have nu : IsAsymptotic Ξ u b := by
     rw [IsAsymptotic, R.two 0 (by omega) 1 (by omega) zero_ne_one _ _ (g₀.renamingZIdentity hu) (g₀.renamingZIdentity hb)]
-    exact isOpenMemTarget
+    exact argumentInProof_479
   have n₁ : IsAsymptotic Ξ (u ⊞₂ θ • entropyFiltration W A) (b ⊞₂ θ • entropyFiltration W A') := (matrixInProof_107 R.topInProof cardFactorial powEqMul nu (subfieldGe hTransformedPairCondition θ)).2 (by
     rw [matrixIdentity_2, matrixIdentity_2, matrixIdentity, matrixIdentity u, matrixEqZero_3 iA (matrixCondition powMemMem.1) (submoduleMatrix_3 powMemMem.1) hu,
       matrixEqZero_3 hIndepIdentity_7 (matrixCondition hNegNeZeroIdentity.1) (submoduleMatrix_3 hNegNeZeroIdentity.1) hb])
@@ -137,7 +137,7 @@ theorem boxZeroNeOne {u : W.M.F} (hu : IsFixedByStabilizer (submoduleZMod_9 p j 
 
 theorem logHeightLeFinrank_3 (D : PrimeDigitModel W) (hp : 3 ≤ p) {γ γ' : ℕ → ℝ → ℝ≥0} (hγ : ∀ i, IsBoundedWeight p (γ i)) (hγ' : ∀ i, IsBoundedWeight p (γ' i))
     (θ : ℝ≥0) {u ξ : W.M.F} (hu : IsFixedByStabilizer (submoduleZMod_9 p j 0 1) u)
-    (isOpenMemTarget : IsAsymptotic (matrixSubmoduleZMod_2 W j) u (digitFiltration D (j + 1) γ (submoduleZMod_6 p j 0) ⊞₂ digitFiltration D (j + 1) γ' (submoduleZMod_6 p j 1)))
+    (argumentInProof_479 : IsAsymptotic (matrixSubmoduleZMod_2 W j) u (digitFiltration D (j + 1) γ (submoduleZMod_6 p j 0) ⊞₂ digitFiltration D (j + 1) γ' (submoduleZMod_6 p j 1)))
     (hξ : ξ = digitFiltration D (j + 1) (γ - fun _ _ => θ) (submoduleZMod_6 p j 0) ⊞₂ digitFiltration D (j + 1) (γ' - fun _ _ => θ) (submoduleZMod_6 p j 1)) :
     ∃ C : ℝ, ∀ m N : ℕ, ∃ r, 0 ≤ r ∧ radius (grpOver (fun i => submoduleZModMatrix j θ u (m + i)) N) ^ 2 + r ^ 2 ≤ radius ξ ^ 2 + C / (N + 1) ∧
       ∀ x, RenamingDisjointCondition (flatInProof p j 0 1) x →
@@ -178,7 +178,7 @@ theorem logHeightLeFinrank_3 (D : PrimeDigitModel W) (hp : 3 ≤ p) {γ γ' : �
   have cone := evalIffSmul R.topInProof
   have step := fun i => R.submoduleZMod_89 hp (m := 2 * (m + min i N) + 2) (m' := 2 * (m + min i N) + 3) (by omega)
     (by omega) hu (submoduleMatrix_18 (spanRange_5 hγ).eqv (spanRange_5 hγ').eqv g₀.valuationIdentity_2)
-    (cone.box _ (R.submoduleZMod_35 D hγ (by omega)) _ (R.submoduleZMod_35 D hγ' (by omega))) isOpenMemTarget θ
+    (cone.box _ (R.submoduleZMod_35 D hγ (by omega)) _ (R.submoduleZMod_35 D hγ' (by omega))) argumentInProof_479 θ
   have d3 := grpOverBound_2 R.topInProof (fun i => (step i).2) (fun i => (step i).1) N
   rw [unfoldFderivEqEq (v := fun i => submoduleZModMatrix j θ u (m + i)) fun i hi => by rw [min_eq_left hi, submoduleZModMatrix],
     unfoldFderivEqEq (u := fun i => _ ⊞₂ θ • submoduleZModMatrix_2 W j _ _) fun i hi => by rw [min_eq_left hi]] at d3

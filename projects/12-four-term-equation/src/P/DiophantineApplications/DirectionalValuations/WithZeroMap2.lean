@@ -487,18 +487,18 @@ theorem symbolLeMul_4 {K F : Type} [Field K] [Field F] [Algebra K F]
   rw [div_div, div_le_iff₀ (zero_lt_iff.mpr hPowIdentity_15)]
   exact hE
 
-theorem powLeMax_32 {M L S aevalEqZero Y p2 t2 univPiFinset t8 a x CardDetCondition sAImpl : Γ}
-    (hmn : aevalEqZero ≤ M ^ 2 * max sAImpl (t8 * max L CardDetCondition)) (locInProof_63 : CardDetCondition ≤ L)
+theorem powLeMax_32 {M L S argumentInProof_447 Y p2 t2 univPiFinset t8 a x CardDetCondition sAImpl : Γ}
+    (hmn : argumentInProof_447 ≤ M ^ 2 * max sAImpl (t8 * max L CardDetCondition)) (locInProof_63 : CardDetCondition ≤ L)
     (hsA : sAImpl ≤ max S (L * max t2 (max a x))) (h8Impl : t8 ≤ t2) (hY : Y = M ^ 4 * L * S)
     (hp : univPiFinset < a → p2 = (M * (M * L)) ^ 4 * a) (hx : x ≤ t2 ∨ a = x ^ 2) (ha : a ≤ 1)
     (h4 : univPiFinset = t2 ^ 2) :
-    (M * (M * L) * aevalEqZero) ^ 2 ≤ max (max (Y ^ 2) p2) ((t2 * (M * (M * L)) ^ 2) ^ 2) := by
+    (M * (M * L) * argumentInProof_447) ^ 2 ≤ max (max (Y ^ 2) p2) ((t2 * (M * (M * L)) ^ 2) ^ 2) := by
   have hX : max sAImpl (t8 * max L CardDetCondition) ≤ max S (L * max t2 (max a x)) := by
     refine max_le hsA (le_trans ?_ (le_max_right _ _))
     rw [max_eq_left locInProof_63, mul_comm]
     exact mul_le_mul_right (le_trans h8Impl (le_max_left _ _)) _
-  have h1 : M * (M * L) * aevalEqZero ≤ max Y ((M * (M * L)) ^ 2 * max t2 (max a x)) := by
-    calc M * (M * L) * aevalEqZero ≤ M * (M * L) * (M ^ 2 * max S (L * max t2 (max a x))) :=
+  have h1 : M * (M * L) * argumentInProof_447 ≤ max Y ((M * (M * L)) ^ 2 * max t2 (max a x)) := by
+    calc M * (M * L) * argumentInProof_447 ≤ M * (M * L) * (M ^ 2 * max S (L * max t2 (max a x))) :=
           mul_le_mul_right (le_trans hmn (mul_le_mul_right hX _)) _
       _ = max Y ((M * (M * L)) ^ 2 * max t2 (max a x)) := by
         rw [mul_max, mul_max, hY]
@@ -506,7 +506,7 @@ theorem powLeMax_32 {M L S aevalEqZero Y p2 t2 univPiFinset t8 a x CardDetCondit
         all_goals
           (simp only [pow_succ, pow_zero, one_mul]
            try simp only [mul_comm, mul_left_comm, mul_assoc])
-  have h2' : (M * (M * L) * aevalEqZero) ^ 2 ≤
+  have h2' : (M * (M * L) * argumentInProof_447) ^ 2 ≤
       max (Y ^ 2) (((M * (M * L)) ^ 2 * max t2 (max a x)) ^ 2) := by
     rcases le_total Y ((M * (M * L)) ^ 2 * max t2 (max a x)) with h | h
     · rw [max_eq_right h] at h1
@@ -6361,7 +6361,7 @@ theorem xStrictBound_2 (arithmeticAllDegreesForm : ValuationSubmonoidCondition) 
     unfold lamSymbolLam minorWronskianQuotientAtZero
     rw [hm, hPowIdentity_46, hLtOfLeOfLtIdentity_3, a0, a1, a2]
     simp only [lamInProof_60, symbolLam, lamInProof_63, lam, hMulEqZeroIdentity]
-    generalize deletedCoordinateMinor D c (S.δ d ∘ c) 2 = aevalEqZero
+    generalize deletedCoordinateMinor D c (S.δ d ∘ c) 2 = argumentInProof_447
     generalize symbol D (S.δ d) (c 0 / c 1) (c 1 / c 3) = subIsSymm
     generalize coordinateWronskian D c 0 1 = Q
     generalize coordinateWronskian D c 3 1 = P at hSymbol_8 ⊢

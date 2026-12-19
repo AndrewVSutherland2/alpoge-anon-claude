@@ -28,10 +28,10 @@ theorem genIdentityIndMap : BombieriLang.NumberFieldModelCondition_4 → CoeffEv
   refine ⟨u, w, u0, hw, fun r => ?_⟩
   obtain ⟨C, h⟩ := h r
   refine ⟨2 * m * r + |C|, fun F _ _ y N hr inlInr_2 on n good a => ?_⟩
-  obtain ⟨t1, t2, t3Impl, -, ltOfLeOfNeSubAddCancel⟩ := t F y _ rfl on n
+  obtain ⟨t1, t2, t3Impl, -, argumentInProof_482⟩ := t F y _ rfl on n
   have b := supportLeLog F y N inlInr_2 on good
   rw [hr] at b
-  rw [ltOfLeOfNeSubAddCancel]
+  rw [argumentInProof_482]
   exact finitePlaceLeHeight.bound (h F hr _ ⟨t1, fun P _ _ => t2 P⟩ t3Impl) b a
 
 end SmoothHypersurfaces

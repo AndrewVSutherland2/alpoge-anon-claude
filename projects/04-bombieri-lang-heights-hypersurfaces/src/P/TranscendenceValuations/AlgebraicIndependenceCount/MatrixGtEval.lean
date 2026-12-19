@@ -19,7 +19,7 @@ theorem matrixGtEval (uniformPoints_50 : UniformPoints.S.MvPolynomialTotalDegree
   · exact ((ENat.card_eq_zero_iff_empty _).2 e).trans_le zero_le
   have fg := UniformBounds.IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 top
   have := mp k L W fg gt
-  obtain ⟨d, sumSubDistribSubEqAddNegGt, w, tb, mapDomainEqDegree, h⟩ := uniformPoints_25 va k L N δ X ξ isUnitComap id top W gt ⟨j₀⟩
+  obtain ⟨d, sumSubDistribSubEqAddNegGt, w, tb, argumentInProof_483, h⟩ := uniformPoints_25 va k L N δ X ξ isUnitComap id top W gt ⟨j₀⟩
   obtain ⟨c, polynomialEqMvPolynomial⟩ : ∃ c, (δ + 2) ^ 2 ^ (N + 16) = c := ⟨_, rfl⟩
   obtain ⟨n1, n2Impl⟩ := dNotMemAdjoin sumSubDistribSubEqAddNegGt polynomialEqMvPolynomial
   refine le_trans ?_ (Nat.cast_le.2 n2Impl)
@@ -35,7 +35,7 @@ theorem matrixGtEval (uniformPoints_50 : UniformPoints.S.MvPolynomialTotalDegree
   obtain ⟨R, r1, -, r2⟩ := r (algebraicIndependentElim j₀) fun q => sumLeMul (.of_comp j₀ q)
   have addBound : ∀ P, aeval w P = 0 ↔ R ∣ P := fun P => (argInProof j₀ P).symm.trans ((SetLike.ext_iff.1 r1 P).trans Ideal.mem_span_singleton)
   have tendstoGtAtTop : R ≠ 0 := fun q => sumLeMul (algebraicIndependent_iff.2 fun P z => zero_dvd_iff.1 (q ▸ (addBound P).1 z))
-  have residueEqZero : Prime R := (Ideal.span_singleton_prime tendstoGtAtTop).1 (r1 ▸ (RingHom.ker_isPrime _ : (ValuationHeightToolkit.colLeSpan k fun o => j₀ (w o)).IsPrime))
+  have argumentInProof_503 : Prime R := (Ideal.span_singleton_prime tendstoGtAtTop).1 (r1 ▸ (RingHom.ker_isPrime _ : (ValuationHeightToolkit.colLeSpan k fun o => j₀ (w o)).IsPrime))
   obtain ⟨β, hβ⟩ : ∃ β : (Fin N → Fin (c + 1)) → L, ∀ a : MvPolynomial (Fin N) k, a.totalDegree ≤ c → ∃ t : _ → k, ∑ l, t l • β l = aeval ξ a := ⟨_, optionEquivLeftEqZero ξ⟩
   have : ∀ j : W →ₐ[k] L, ∃ p : Option (Option (Fin d)) × (Fin N → Fin (c + 1)) → k, ev p (natDegreeEqQ β none) ≠ 0 ∧ ∀ o, ev p (natDegreeEqQ β (some o)) / ev p (natDegreeEqQ β none) = j (w o) := fun j => by
     choose t ht using fun o => hβ _ (a1 j o)
@@ -56,13 +56,13 @@ theorem matrixGtEval (uniformPoints_50 : UniformPoints.S.MvPolynomialTotalDegree
   refine (ENat.card_le_card_of_injective (f := fun j => (⟨Z j, m1 j⟩ : 𝒵)) fun j j' q => ?_).trans z1Impl
   obtain ⟨κ, _, z, tendstoGtAtTop_2⟩ := existsIsTranscendenceBasisElim_2 fg (algebraicIndependentElim j)
   obtain ⟨D, isHomogeneousIdentity, -⟩ := (vEqZero k L fg _ _ tendstoGtAtTop_2).1
-  obtain ⟨g, hg⟩ := ackMembership β (w := w) (powMemAddSubmonoid _ (m1 j)) (fun x m n i => mvPolynomialEqT w mapDomainEqDegree _
-    (aevalIff_2 (r := fun o => ev x (natDegreeEqQ β (some o)) / ev x (natDegreeEqQ β none)) addBound residueEqZero i ((h2 _ n).1 ((t2 x).2 (z2Impl.le (mem_sUnion.2 ⟨_, m1 j, m⟩)) ())))) (prodEqMul j) (p0 j) (fun s => D (.inl s)) fun s t => by
+  obtain ⟨g, hg⟩ := ackMembership β (w := w) (powMemAddSubmonoid _ (m1 j)) (fun x m n i => mvPolynomialEqT w argumentInProof_483 _
+    (aevalIff_2 (r := fun o => ev x (natDegreeEqQ β (some o)) / ev x (natDegreeEqQ β none)) addBound argumentInProof_503 i ((h2 _ n).1 ((t2 x).2 (z2Impl.le (mem_sUnion.2 ⟨_, m1 j, m⟩)) ())))) (prodEqMul j) (p0 j) (fun s => D (.inl s)) fun s t => by
       rw [hp]
       exact (isHomogeneousIdentity.dual (.inl s) (.inl t)).trans (if_congr Sum.inl_injective.eq_iff rfl rfl)
   have u : ∀ i : W →ₐ[k] L, p i ∈ Z j → ∀ o, i (w o) = g (w o) := fun i m o => by rw [← hp, hg _ m, mul_div_cancel_right₀ _ (p0 i)]
   refine AlgHom.ext fun x => ?_
-  obtain ⟨s, t, rfl⟩ := (IntermediateField.mem_adjoin_range_iff k w x).1 (mapDomainEqDegree.ge trivial)
+  obtain ⟨s, t, rfl⟩ := (IntermediateField.mem_adjoin_range_iff k w x).1 (argumentInProof_483.ge trivial)
   rw [map_div₀, map_div₀, comp_aeval_apply, comp_aeval_apply, comp_aeval_apply, comp_aeval_apply, _root_.funext (u j (prodEqMul j)),
     _root_.funext (u j' ((congrArg Subtype.val q : Z j = Z j').ge (prodEqMul j')))]
 end UniformPoints.RangeSubsetIffTowerTopOfSubalgebraTheory.S

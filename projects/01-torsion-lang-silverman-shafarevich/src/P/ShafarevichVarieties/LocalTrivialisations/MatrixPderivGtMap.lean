@@ -29,16 +29,16 @@ theorem continuousOnCons {P : E n × E k → E N} {φ : X → E n} (hφ : Contin
 end submonoidCondition_3
 
 theorem matrixPderivGtMap : SubmoduleZModSourceData → AddSubmonoidIdealCondition_2 → IsOpenHomeomorphCondition → IsOpenSourceCondition → SubmonoidCondition_7 → HomeomorphReflCondition → IsOpenCondition → ElimGtCondition_2 := by
-  intro _ valuationLtOne_3 matrixInProof_6 finsuppAntidiagIffDegree pderivGt finrankIdentity_2 matrixIdentity_5 n N k d a b J _ U G Z ε evalEqZero_3 pj b0Impl Γ hΓ s hs
+  intro _ valuationLtOne_3 matrixInProof_6 finsuppAntidiagIffDegree pderivGt finrankIdentity_2 matrixIdentity_5 n N k d a b J _ U G Z ε argumentInProof_464 pj b0Impl Γ hΓ s hs
   subst b0Impl
-  obtain ⟨e, γ, ho, caImpl⟩ := evalEqZero_3.canonical
+  obtain ⟨e, γ, ho, caImpl⟩ := argumentInProof_464.canonical
   have : ∀ t, ∃ Γ' : (Z t).M → ℂ, t ∈ U → EtaleCoordinatesSourceCondition_2 a (Z t) Γ' ∧ EtaleCoordinatesEvalCondition a e (G t) (γ t) (ε t) Γ' := fun t => by
     by_cases h : t ∈ U
     · exact (valuationLtOne_3 n N d a e J _ _ _ _ (hΓ s hs).1 (pj t h) (caImpl t h)).imp fun _ x _ => x
     · exact ⟨0, fun x => (h x).elim⟩
   choose Γ' h' using this
-  obtain ⟨O, topIdentity_2, isOpenInProof_34, injectiveIdentity, Φ, ratFuncEqTop, mv⟩ := matrixInProof_6 n N k d a 0 J U G Z ε evalEqZero_3 pj s hs
-  obtain ⟨μ, mt, cbImpl⟩ := finsuppAntidiagIffDegree n N k d a 0 J U G Z ε evalEqZero_3 pj s O Φ isOpenInProof_34 topIdentity_2 injectiveIdentity mv
+  obtain ⟨O, topIdentity_2, isOpenInProof_34, injectiveIdentity, Φ, ratFuncEqTop, mv⟩ := matrixInProof_6 n N k d a 0 J U G Z ε argumentInProof_464 pj s hs
+  obtain ⟨μ, mt, cbImpl⟩ := finsuppAntidiagIffDegree n N k d a 0 J U G Z ε argumentInProof_464 pj s O Φ isOpenInProof_34 topIdentity_2 injectiveIdentity mv
   have finrankEqProd := finrankIdentity_2 n a (E k) O Z ⟨s, topIdentity_2⟩ Φ Γ' ratFuncEqTop (fun t h => (h' t (injectiveIdentity h)).1) fun x => by
     obtain ⟨D, c₀, c, φ, P, m, xs, subfieldInProof_10⟩ := mv x s topIdentity_2
     have q := fun (t : O) y (h : (y, t.1) ∈ D) => (h' t (injectiveIdentity t.2)).2 (c t) _ _ (m.differentiableAtGtTop t) (m.eq t y h).2.1

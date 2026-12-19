@@ -169,8 +169,8 @@ private theorem comapLeAdd (hs : s ≤ p ^ D) (d : B → ℕ) (hd : g.a.G.π d �
     PrimePowerModules.WittCellGeometry.comapInProof p j D d β ≤ P.R + P.Δ + 2 := by
   by_contra! hβ
   have empty : P.subringPadicAlgCl ∩ {ω : subringInProof B | ∀ β, |P.y ω β - PrimePowerModules.WittCellGeometry.comapInProof p j D d β| ≤ 2} = ∅ := by
-    refine Set.eq_empty_of_forall_notMem fun ω ⟨hω, isOpenMemTarget⟩ => ?_
-    have h₁ := (abs_le.1 (isOpenMemTarget β)).1
+    refine Set.eq_empty_of_forall_notMem fun ω ⟨hω, argumentInProof_479⟩ => ?_
+    have h₁ := (abs_le.1 (argumentInProof_479 β)).1
     have h₂ := (hω.1 β).1
     simp only [IdealIndRenameBindData.y, morGt] at h₁ h₂
     linarith [(hω.2 β).2]

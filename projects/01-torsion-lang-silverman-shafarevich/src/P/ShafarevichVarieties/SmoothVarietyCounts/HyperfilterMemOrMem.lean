@@ -69,7 +69,7 @@ theorem rangeEqIdeal {N : ℕ} {O s : Type} [CommRing O] [IsDomain O] [IsDiscret
     simp only [map_sum, map_monomial]
     exact ((f t).as_sum.trans (Finset.sum_subset (fun α u => Finset.mem_finsuppAntidiag.2 ⟨(Finsupp.degree_eq_sum α).symm.trans
       (by_contra fun v => mem_support_iff.1 u ((f1 t).coeff_eq_zero v)), Finset.subset_univ _⟩) fun α _ u => by rw [notMem_support_iff.1 u, map_zero])).symm⟩
-  have totalDegreeIffEval : ∀ W : AddSubmonoidSubmoduleCarrier N (ℕ → O), map ψ W ∈ J.map (map (ψ.comp (Pi.constRingHom ℕ O))) → ∃ d, ψ d ≠ 0 ∧ ∀ r, ∀ᶠ t in hyperfilter ℕ, C (d t) * map (Pi.evalRingHom (fun _ => O) t) W ∈ J ⊔ Ideal.span {C π ^ r} := fun W u => by
+  have argumentInProof_518 : ∀ W : AddSubmonoidSubmoduleCarrier N (ℕ → O), map ψ W ∈ J.map (map (ψ.comp (Pi.constRingHom ℕ O))) → ∃ d, ψ d ≠ 0 ∧ ∀ r, ∀ᶠ t in hyperfilter ℕ, C (d t) * map (Pi.evalRingHom (fun _ => O) t) W ∈ J ⊔ Ideal.span {C π ^ r} := fun W u => by
     obtain ⟨d, V, d0, v, e⟩ := Submodule.span_induction (p := fun w _ => ∃ d V, ψ d ≠ 0 ∧ (∀ t, map (Pi.evalRingHom (fun _ => O) t) V ∈ J) ∧ C (ψ d) * w = map ψ V)
       (by rintro _ ⟨a, u, rfl⟩; exact ⟨1, map (Pi.constRingHom ℕ O) a, by simp, fun t => by rw [MvPolynomial.map_map]; exact (MvPolynomial.map_id a).symm ▸ u, by simp [MvPolynomial.map_map]⟩)
       ⟨1, 0, by simp, by simp, by simp⟩
@@ -81,12 +81,12 @@ theorem rangeEqIdeal {N : ℕ} {O s : Type} [CommRing O] [IsDomain O] [IsDiscret
       rw [← coeff_map, map_sub, map_mul, map_C, e, sub_self]; rfl) r).mono fun t w => Submodule.mem_sup.2 ⟨_, v t, map (Pi.evalRingHom (fun _ => O) t) (C d * W - V), ?_, by simp⟩⟩
     rw [Ideal.mem_span_singleton, ← C_pow, C_dvd_iff_dvd_coeff]
     exact fun α => by rw [coeff_map]; exact (em _).elim (w α) fun u => by rw [notMem_support_iff.1 u]; exact dvd_zero _
-  have rangeMeasure : ∀ e, X l ^ e ∉ P := fun e u => hl (p.mem_of_pow_mem e u)
+  have argumentInProof_501 : ∀ e, X l ^ e ∉ P := fun e u => hl (p.mem_of_pow_mem e u)
   obtain ⟨e, u | ⟨u, u0, c, v⟩⟩ := al L (ψ.comp (Pi.constRingHom ℕ O)) ((injective_iff_map_eq_zero _).2 fun a u => by_contra fun a0 =>
     (FiniteMultiplicity.of_not_isUnit i.not_isUnit a0).elim fun r v => ((z _).1 u (r + 1)).exists.elim fun _ => v) (map ψ F)
-  · obtain ⟨d, d0, hd⟩ := totalDegreeIffEval (X l ^ e * F) (by rwa [map_mul, map_pow, map_X])
+  · obtain ⟨d, d0, hd⟩ := argumentInProof_518 (X l ^ e * F) (by rwa [map_mul, map_pow, map_X])
     obtain ⟨r, hr⟩ := nz d d0
-    obtain ⟨k, hk⟩ := fMemIdeal (J := J) (x := C π ^ r * X l ^ e) (fun u => (‹J.IsPrime›.mem_or_mem u).elim (fun u => n (‹J.IsPrime›.mem_of_pow_mem r u)) fun u => rangeMeasure e (le (Ideal.mem_sup_left u))) (C π)
+    obtain ⟨k, hk⟩ := fMemIdeal (J := J) (x := C π ^ r * X l ^ e) (fun u => (‹J.IsPrime›.mem_or_mem u).elim (fun u => n (‹J.IsPrime›.mem_of_pow_mem r u)) fun u => argumentInProof_501 e (le (Ideal.mem_sup_left u))) (C π)
     obtain ⟨t, a, b⟩ := (hr.and (hd k)).exists
     obtain ⟨w, q⟩ := (ValuationRing.dvd_total _ _).resolve_left a
     refine f2 t (hk _ ?_)
@@ -95,7 +95,7 @@ theorem rangeEqIdeal {N : ℕ} {O s : Type} [CommRing O] [IsDomain O] [IsDiscret
     ring
   obtain ⟨d₁, U, d1, e1⟩ := den ψ fr u
   obtain ⟨d₂, V, d2, e2⟩ := den ψ fr c
-  obtain ⟨d, d0, hd⟩ := totalDegreeIffEval (X l ^ e * (C d₂ * rename y U - C d₁ * V * F)) (by
+  obtain ⟨d, d0, hd⟩ := argumentInProof_518 (X l ^ e * (C d₂ * rename y U - C d₁ * V * F)) (by
     convert Ideal.mul_mem_left _ (C (ψ d₁) * C (ψ d₂)) v using 1
     simp only [map_mul, map_sub, map_pow, map_X, map_C, map_rename, ← e1, ← e2, rename_C]
     ring)
@@ -103,7 +103,7 @@ theorem rangeEqIdeal {N : ℕ} {O s : Type} [CommRing O] [IsDomain O] [IsDiscret
   obtain ⟨r, hr⟩ := nz (d * d₂ * U.coeff α) (by rw [map_mul, map_mul, ← coeff_map]; exact mul_ne_zero (mul_ne_zero d0 d2) hα)
   obtain ⟨t, a, b, w⟩ := (hr.and ((hd r).and ((eventually_ge_atTop r).filter_mono Nat.hyperfilter_le_atTop))).exists
   have rc : (rename y).toRingHom (C π) = (C π : AddSubmonoidSubmoduleCarrier N O) := rename_C y π
-  have k := algebraicIndependentIdentity (rename y).toRingHom (J := J) (P := P) (π := C π) (by rwa [rc]) (by rwa [rc]) h (H := g t * X l ^ e) (fun u => (p.mem_or_mem u).elim (g1 t) (rangeMeasure e)) r
+  have k := algebraicIndependentIdentity (rename y).toRingHom (J := J) (P := P) (π := C π) (by rwa [rc]) (by rwa [rc]) h (H := g t * X l ^ e) (fun u => (p.mem_or_mem u).elim (g1 t) (argumentInProof_501 e)) r
     (C (d t * d₂ t) * map (Pi.evalRingHom (fun _ => O) t) U) (by
       rw [rc]
       convert Ideal.add_mem _ (Ideal.mul_mem_left _ (g t) b) (Ideal.mul_mem_left _ (C (d t) * X l ^ e * C (d₁ t) * map (Pi.evalRingHom (fun _ => O) t) V)
@@ -114,7 +114,7 @@ theorem rangeEqIdeal {N : ℕ} {O s : Type} [CommRing O] [IsDomain O] [IsDiscret
   have k2Impl := k α
   rw [coeff_C_mul, coeff_map] at k2Impl
   exact a k2Impl
-theorem vanishingIdealIff (uniformPointsSucc : SmoothHypersurfaces.CharZeroIsAlgebraicCondition) {N c : ℕ} {L : Type} [Field L] [CharZero L] (G : Fin c → AddSubmonoidSubmoduleCarrier N L) (κ : Fin c → Fin N) (Q : Ideal (AddSubmonoidSubmoduleCarrier N L)) [Q.IsPrime] (hG : ∀ j, G j ∈ Q) (aevalEqZero : adjugateEqPerm G id κ ∉ Q)
+theorem vanishingIdealIff (uniformPointsSucc : SmoothHypersurfaces.CharZeroIsAlgebraicCondition) {N c : ℕ} {L : Type} [Field L] [CharZero L] (G : Fin c → AddSubmonoidSubmoduleCarrier N L) (κ : Fin c → Fin N) (Q : Ideal (AddSubmonoidSubmoduleCarrier N L)) [Q.IsPrime] (hG : ∀ j, G j ∈ Q) (argumentInProof_447 : adjugateEqPerm G id κ ∉ Q)
     (F : AddSubmonoidSubmoduleCarrier N L) : F ∈ Q ∨ ∃ u ≠ (0 : MvPolynomial {i // i ∉ Set.range κ} L), ∃ c, rename Subtype.val u - F * c ∈ Q := by
   refine or_iff_not_imp_left.2 fun n => by_contra fun z => ?_
   let β := IsScalarTower.toAlgHom L (AddSubmonoidSubmoduleCarrier N L) Q.ResidueField
@@ -125,7 +125,7 @@ theorem vanishingIdealIff (uniformPointsSucc : SmoothHypersurfaces.CharZeroIsAlg
     | add p q a b => simp only [map_add, a, b, add_mul, Finset.sum_add_distrib]
     | mul_X p j a => simp only [map_mul, Derivation.leibniz, a, smul_eq_mul, map_add, add_mul, Finset.sum_add_distrib, pderiv_X, Pi.single_apply, apply_ite β, map_one, map_zero, mul_assoc,
         ← Finset.mul_sum, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-  have dt : (Matrix.of fun i j => β (pderiv (κ j) (G i))).det ≠ 0 := fun e => aevalEqZero ((b0Impl _).1 ((β.toRingHom.map_det _).trans e))
+  have dt : (Matrix.of fun i j => β (pderiv (κ j) (G i))).det ≠ 0 := fun e => argumentInProof_447 ((b0Impl _).1 ((β.toRingHom.map_det _).trans e))
   have condInrFilterGt : Function.Injective κ := fun a b e => by_contra fun u => dt (Matrix.det_zero_of_column_eq u fun k => by rw [Matrix.of_apply, Matrix.of_apply, e])
   have a1 := ((uniformPointsSucc L Q.ResidueField).1 (Set.range fun i : {i // i ∉ Set.range κ} => β (X i)) (β F)).2 fun D h => by
     have h1 : ∀ i ∉ Set.range κ, D (β (X i)) = 0 := fun i u => h _ ⟨⟨i, u⟩, rfl⟩

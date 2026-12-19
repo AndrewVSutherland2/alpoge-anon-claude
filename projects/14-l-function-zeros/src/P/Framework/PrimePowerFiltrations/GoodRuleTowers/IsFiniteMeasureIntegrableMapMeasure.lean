@@ -172,10 +172,10 @@ private theorem powBoundInProof_750 (m : ℕ) (v x : ℝ) :
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · simp
   have ev := even_two_mul m
-  have primrecSucc : Odd (2 * m - 1) := ⟨m - 1, by omega⟩
+  have argumentInProof_497 : Odd (2 * m - 1) := ⟨m - 1, by omega⟩
   wlog hvImpl : 0 ≤ v generalizing v x
   · have := this (-v) (-x) (by linarith)
-    rwa [← neg_add, ev.neg_pow, ev.neg_pow, primrecSucc.neg_pow, neg_mul_neg] at this
+    rwa [← neg_add, ev.neg_pow, ev.neg_pow, argumentInProof_497.neg_pow, neg_mul_neg] at this
   rcases le_or_gt 0 (2 * v + x) with h | h
   · have := pow_add_mul_le_add_pow hvImpl h (2 * m)
     push_cast at this

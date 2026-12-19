@@ -30,11 +30,11 @@ theorem finIdentity_4 (hn : 0 < R.n) (h : (valuationSubringInProof.fin u).Subrin
     W.ν (.fin u) (W.K (Function.update Z α (Z α + castNatSeq u • Z γ)) w) = W.ν (.fin u) (W.K Z w) := by
   obtain ⟨hdt, heightLeFinrank, -, hIntermediateFieldMembership⟩ := hP.logIdentity_32
   have hL := hP.addGtLog_3 ()
-  have evalEqZero_3 := (FamImpl.famInProof_2 hZImpl).mvPolynomialDvdAeval hNeInProof (β := 1) (χ := castNatSeq u) (UltrafilterFilterAtTopUniformOnData.cGt 1) (by simp)
+  have argumentInProof_464 := (FamImpl.famInProof_2 hZImpl).mvPolynomialDvdAeval hNeInProof (β := 1) (χ := castNatSeq u) (UltrafilterFilterAtTopUniformOnData.cGt 1) (by simp)
     ⟨_, by rwa [one_smul]⟩
-  rw [one_smul] at evalEqZero_3
+  rw [one_smul] at argumentInProof_464
   refine updateIdentity_9 W hn h hP.depth hZImpl hNeInProof (hP.idealQuotient.mono fun _ h => h.ge) heightLeFinrank hdt hw hL hIntermediateFieldMembership (hZImpl.addGtLog γ) rfl
-    (by rw [Function.update_eq_self]; rfl) evalEqZero_3.2 ?_ rfl
+    (by rw [Function.update_eq_self]; rfl) argumentInProof_464.2 ?_ rfl
   have un := subfieldGt_3 hZImpl hNeInProof (hL.1 ()) (hZImpl.1 γ) hP.subfieldGtElim
   rwa [Function.update_eq_self] at un
 
@@ -44,7 +44,7 @@ theorem infIdentity_3 (hn : 0 < R.n) (h : (valuationSubringInProof.inf u).Subrin
     W.ν (.inf u) (W.K (Function.update Z α (castNatSeq u • Z α + Z γ)) w) = W.ν (.inf u) (W.K Z w) := by
   obtain ⟨hdt, heightLeFinrank, hIntermediateFieldMembership, -⟩ := hP.logIdentity_32
   have hL := hP.addGtLog_2 ()
-  have evalEqZero_3 : FamImpl R (Function.update (Function.update Z γ (Z α)) α (castNatSeq u • Z α + Z γ)) := by
+  have argumentInProof_464 : FamImpl R (Function.update (Function.update Z γ (Z α)) α (castNatSeq u • Z α + Z γ)) := by
     have mvPolynomialInProof_342 := ((FamImpl.famInProof_2 hZImpl).comp (Equiv.swap α γ).toEmbedding).mvPolynomialDvdAeval hNeInProof (β := 1) (χ := castNatSeq u)
       (UltrafilterFilterAtTopUniformOnData.cGt 1) (by simp) ⟨_, by simpa [add_comm] using hL⟩
     convert mvPolynomialInProof_342 using 1
@@ -55,10 +55,10 @@ theorem infIdentity_3 (hn : 0 < R.n) (h : (valuationSubringInProof.inf u).Subrin
       · simp [h₂, hNeInProof.symm]
       · simp [h₁, h₂, Equiv.swap_apply_of_ne_of_ne]
   refine updateIdentity_9 W hn h hP.depth hZImpl hNeInProof (hP.idealQuotient.mono fun _ h => h.ge) heightLeFinrank hdt hw hL hIntermediateFieldMembership (hZImpl.addGtLog α) heightLeFinrank
-    rfl evalEqZero_3.2 (subfieldGt_3 hZImpl hNeInProof (hL.1 ()) (hZImpl.1 α) hP.subfieldGtElim_3) ?_
-  have mvPolynomialDvdAeval := W.updateIdentity_2 _ γ α (-castNatSeq u) 1 w hNeInProof.symm evalEqZero_3.1 evalEqZero_3.2 h.2.1.neg (UltrafilterFilterAtTopUniformOnData.cGt 1)
+    rfl argumentInProof_464.2 (subfieldGt_3 hZImpl hNeInProof (hL.1 ()) (hZImpl.1 α) hP.subfieldGtElim_3) ?_
+  have argumentInProof_489 := W.updateIdentity_2 _ γ α (-castNatSeq u) 1 w hNeInProof.symm argumentInProof_464.1 argumentInProof_464.2 h.2.1.neg (UltrafilterFilterAtTopUniformOnData.cGt 1)
     (h.1.mono fun i (hi : 2 ≤ u i) => by simp; omega) ⟨_, by simpa [hNeInProof.symm] using hZImpl.addGtLog γ⟩ fun l => (hw l).1
-  refine Eq.trans (congrArg (W.K · w) ?_) mvPolynomialDvdAeval
+  refine Eq.trans (congrArg (W.K · w) ?_) argumentInProof_489
   rw [Function.update_comm hNeInProof, Function.update_idem]
   simp [hNeInProof.symm, valuationSubringInProof.natDegreeIdentity]
 

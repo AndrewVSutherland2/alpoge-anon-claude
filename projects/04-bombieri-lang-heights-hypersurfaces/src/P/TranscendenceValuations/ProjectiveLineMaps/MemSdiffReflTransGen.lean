@@ -128,7 +128,7 @@ theorem e4 : distIdentityEqFilter → AlgebraicNumbersCondition → E3 → SubPa
     · push_cast; linarith
     · push_cast; nlinarith [mul_le_mul_of_nonneg_left t₁ hTn]
     · push_cast; nlinarith [mul_le_mul_of_nonneg_left t₂ hTn]
-  have isOpenMemTarget : ∀ (b : ℝ) (j : ℕ), j ≤ S.P.m → S.P.T * b ≤ 2 * j * S.Λ.wt → 8 * b ≤ S.Λ.wt := by
+  have argumentInProof_479 : ∀ (b : ℝ) (j : ℕ), j ≤ S.P.m → S.P.T * b ≤ 2 * j * S.Λ.wt → 8 * b ≤ S.Λ.wt := by
     intro b j hj h
     have a : (16 : ℝ) * S.P.m ≤ S.P.T := by exact_mod_cast hT
     have a' : (j : ℝ) ≤ S.P.m := by exact_mod_cast hj
@@ -143,7 +143,7 @@ theorem e4 : distIdentityEqFilter → AlgebraicNumbersCondition → E3 → SubPa
       obtain ⟨x, hx, rfl⟩ := mem_image.1 hvImpl
       obtain ⟨hx, hb⟩ := mem_filter.1 hx
       obtain ⟨j, hj, h⟩ := hI x hx _ le_rfl b hb
-      exact ⟨(hI0 x hx).2.2.1, isOpenMemTarget _ j hj h.2.2.2.1⟩
+      exact ⟨(hI0 x hx).2.2.1, argumentInProof_479 _ j hj h.2.2.2.1⟩
     · calc _ ≤ 3 * S.P.m * S.P.oneLeMulOfOneLeOfOneLe * S.P.m := Nat.mul_le_mul_right _ hB
         _ = _ := by unfold IdealIndRenameBindData.fail; ring
   · intro x hx hF
@@ -154,7 +154,7 @@ theorem e4 : distIdentityEqFilter → AlgebraicNumbersCondition → E3 → SubPa
       obtain ⟨j, hj, h⟩ := hI x hx _ le_rfl v hvImpl
       refine ⟨h.2.2.1, ?_⟩
       rw [(dist _ _ 0).2.1]
-      exact isOpenMemTarget _ j hj h.2.2.2.1
+      exact argumentInProof_479 _ j hj h.2.2.2.1
     obtain ⟨i, hi, hs⟩ := powNonneg_2 casesZero notInPrime (S.s x) _ hcard
     have hsub := monotoneRelationGt casesZero notInPrime (S.s x) hi.le
     refine ⟨relationGt casesZero notInPrime (S.s x) i, fun v => ?_, (card_le_card hsub).trans hcard, fun v hvImpl => ?_⟩

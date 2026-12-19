@@ -123,11 +123,11 @@ theorem prodNeZeroIffImp {g r M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M)
   exact ⟨⟨T, hT, Finset.prod_ne_zero_iff.2 fun c hc => hx _ (h1 c hc)⟩, fun o => (h2 o).imp fun c hc => hx _ hc⟩
 
 theorem goodPairIdentity : ToBlocksCondition_2 := by
-  intro good symInProof_5 submoduleInProof_8 cl exactsSubmoduleIdentity pairIdentity_2 mulNotMemNonunits root subringCondition goodSubmodule_2 least g
+  intro good symInProof_5 argumentInProof_510 cl exactsSubmoduleIdentity pairIdentity_2 mulNotMemNonunits root subringCondition goodSubmodule_2 least g
   obtain ⟨M₀, hM0Impl, hlev⟩ := good g
   refine ⟨M₀, hM0Impl, fun M hM hd r W hW => ?_⟩
   obtain ⟨c, 𝒯, hG⟩ := hlev M hM hd
-  have hB := submoduleInProof_8 g r M c 𝒯 hG
+  have hB := argumentInProof_510 g r M c 𝒯 hG
   have hWs : ∀ T ∈ W, T ∈ upperLeftSiegelDomain g r := fun T h => by
     obtain ⟨_, -, rfl⟩ := hW.1
     exact h.1

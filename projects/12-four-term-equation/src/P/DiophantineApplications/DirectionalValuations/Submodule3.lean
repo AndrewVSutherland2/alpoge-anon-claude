@@ -305,10 +305,10 @@ theorem genSubmodule : ValuationSubmonoidCondition := by
     set Bd := max (w (2 * q)) (max (w 4) (w (Q * (Q + 2)))) with hBd
     have hMulEqLeMaxOfLeRight : c * c ≤ Bd := h4 ▸ le_max_of_le_right (le_max_left _ _)
     have hMulEqValuation : c * w q ≤ Bd := by rw [← Valuation.map_mul]; exact le_max_left _ _
-    have mapDomainEqDegree : ∀ Y : F, w Y ≤ Bd → w (2 * Y) ≤ c * Bd := fun Y hY => by
+    have argumentInProof_483 : ∀ Y : F, w Y ≤ Bd → w (2 * Y) ≤ c * Bd := fun Y hY => by
       rw [Valuation.map_mul]; exact mul_le_mul' le_rfl hY
     refine w.map_add_le (w.map_add_le (w.map_add_le (w.map_add_le (w.map_add_le (w.map_sub_le
-      (mapDomainEqDegree _ ?_) (mapDomainEqDegree _ ?_)) (mapDomainEqDegree _ ?_)) (mapDomainEqDegree _ ?_)) (mapDomainEqDegree _ ?_)) (mapDomainEqDegree _ ?_)) ?_
+      (argumentInProof_483 _ ?_) (argumentInProof_483 _ ?_)) (argumentInProof_483 _ ?_)) (argumentInProof_483 _ ?_)) (argumentInProof_483 _ ?_)) (argumentInProof_483 _ ?_)) ?_
     · rw [Valuation.map_mul]
       exact (mul_le_of_le_one_right' (subalgebraInProof_4.trans hc)).trans (hOneBound_37.trans hMulEqLeMaxOfLeRight)
     · rw [Valuation.map_mul]

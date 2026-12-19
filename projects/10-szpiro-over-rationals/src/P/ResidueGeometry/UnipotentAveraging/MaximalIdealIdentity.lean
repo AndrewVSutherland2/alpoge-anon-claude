@@ -55,16 +55,16 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.aevalIdentity_8 {j : ℕ} (
   refine ⟨B.naturalInProof_2, w, hw, ((shadow.depGt hSmall_7).depGt isRelPrimeBind).mono ?_ ?_⟩
   · linarith [hs.addBound_26 a', hs.powLePowOfLeOneInvPosLe (show a' + 1 ≤ a₁ + a' + 2 + r by omega), hs.valuePos_4 (a' + 1),
       hs.powLePowOfLeOneInvPosLe_2 (show 1 ≤ 4 by omega)]
-  rintro p ⟨⟨⟨sh, mapsToIdentity, isOpenMemTarget⟩, hp₁⟩, hp₂⟩
+  rintro p ⟨⟨⟨sh, argumentInProof_484, argumentInProof_479⟩, hp₁⟩, hp₂⟩
   have weight : s.t ^ r * dist (A.reduceFiltration p.1 y) ((𝒮 p).evalEqZero_2 (yo p B.X)) ≤ s.erImpl (a₁ + a' + 2) * s.lam := by
     rw [← hs.powIdentity_20 r, mul_assoc]
-    exact mul_le_mul_of_nonneg_left isOpenMemTarget (pow_pos hs.valuePos_5 r).le
+    exact mul_le_mul_of_nonneg_left argumentInProof_479 (pow_pos hs.valuePos_5 r).le
   have hMulLeMulOfNonnegRightIdentity_21 := mul_le_mul_of_nonneg_right (hs.powLePowOfLeOneInvPosLe (show a₁ + a' + 2 ≤ a₁ + a' + 2 + r by omega)) hl.le
   have hMulLeMulOfNonnegRightIdentity_4 := mul_le_mul_of_nonneg_right (hs.mulBoundInProof_8 (show a₁ < a₁ + a' + 2 by omega)) hl.le
   have hMulLeMulOfNonnegRightIdentity_3 := mul_le_mul_of_nonneg_right (hs.mulBoundInProof_8 (show a' + 1 < a₁ + a' + 2 by omega)) hl.le
   have hMulEqMulNonneg_7 := mul_le_mul_of_nonneg_right (hs.addBound_26 a') hl.le
   obtain ⟨yh, mid, hyh⟩ := hloc p (𝒮 p).W (𝒮 p).T j hj (yo p) B.X B.Y (sh.mono (by linarith))
-    ((hper p (𝒮 p).W (𝒮 p).T j hj _ _ sh mapsToIdentity).mono (by linarith)) hXY (by linarith [hs.oneBound_14 4])
+    ((hper p (𝒮 p).W (𝒮 p).T j hj _ _ sh argumentInProof_484).mono (by linarith)) hXY (by linarith [hs.oneBound_14 4])
   refine ⟨yh, mid.mono (by linarith), fun E hE => (dist_triangle _ _ _).trans (le_trans (add_le_add hp₁ ?_)
     (show _ + s.erImpl (a' + 1) * s.lam ≤ _ by linarith))⟩
   rw [LamDenseIsDenseLamData.distIdentity_8]
@@ -128,7 +128,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.castAddEqV {j : ℕ} (hj : 
   refine ⟨B.naturalInProof_3, w, hw, EvalGtNcardCondition.mono (((shadow.depGt lift).depGt hRedEqVerts).depGt hSmall_7) ?_ ?_⟩
   · linarith [hs.addBound_26 a', hs.powLePowOfLeOneInvPosLe (show a' + 1 ≤ a₁ + a' + 2 by omega), hs.valuePos_4 (a' + 1),
       hs.powLePowOfLeOneInvPosLe_2 (show 1 ≤ 4 by omega)]
-  rintro p ⟨⟨⟨⟨mid, isOpenMemTarget⟩, lift⟩, hp₁⟩, hp₂, hp₃, hp₄⟩ E hE
+  rintro p ⟨⟨⟨⟨mid, argumentInProof_479⟩, lift⟩, hp₁⟩, hp₂, hp₃, hp₄⟩ E hE
   obtain ⟨close, last⟩ := hzo p mid
   obtain ⟨E₁, hCoeffMemExpBound⟩ := hat _ B.naturalInProof_3 (Nat.le_add_left 1 _) p
   obtain ⟨E₂, monicInProof_35⟩ := hat 1 B.naturalInProof_2 le_rfl p
@@ -139,7 +139,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.castAddEqV {j : ℕ} (hj : 
       (s.lamIdentity • (𝒮 p).evalEqZero_2 ((𝒮 p).T.G j E₂))
     rw [ArithmeticGaussianGeometry.resIdentity, RadialMetricAction.distIdentity, hs.lamIdentity, ← ArithmeticGaussianGeometry.resIdentity] at h₂
     have h₃ := mul_le_mul_of_nonneg_left (lift E₂ monicInProof_35) hl.le
-    linarith [isOpenMemTarget E₁ hCoeffMemExpBound, hs.oneBound_14 4, dist_triangle4 (A.reduceFiltration p.1 z) (A.reduceFiltration p.1 y ⊞₂ A.reduceFiltration p.1 (s.lamIdentity • G))
+    linarith [argumentInProof_479 E₁ hCoeffMemExpBound, hs.oneBound_14 4, dist_triangle4 (A.reduceFiltration p.1 z) (A.reduceFiltration p.1 y ⊞₂ A.reduceFiltration p.1 (s.lamIdentity • G))
       ((𝒮 p).evalEqZero_2 (yh p E₁) ⊞₂ s.lamIdentity • (𝒮 p).evalEqZero_2 ((𝒮 p).T.G j E₂)) ((𝒮 p).evalEqZero_2 (valueNonpos p))]
   have hMulLeMulOfNonnegRightIdentity_4 := mul_le_mul_of_nonneg_right (hs.mulBoundInProof_8 (show a₁ < a₁ + a' + 2 by omega)) hl.le
   have hMulLeMulOfNonnegRightIdentity_3 := mul_le_mul_of_nonneg_right (hs.mulBoundInProof_8 (show a' + 1 < a₁ + a' + 2 by omega)) hl.le

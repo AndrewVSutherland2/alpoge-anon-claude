@@ -26,7 +26,7 @@ theorem distLeAdd_36 [Infinite K] (D D' : BinaryForms.Data M k) (b : Fin k) (hg 
     { g := D.g ∘ b.succAbove, det := fun v => D.det _,
       pairwise_point_ne := fun v w h => D.pairwise_point_ne (b.succAbove_right_injective.ne h),
       z := D.z ∘ b.succAbove, R := D.R ∘ b.succAbove, int := fun v => D.int _ }
-  have isOpenMemTarget : ∀ E : BinaryForms.Data M (j + 1), dist (E.saturatedFiltration.fiber p) ((drop E).saturatedFiltration.fiber p) ≤ radius (E.z b) := fun E => by
+  have argumentInProof_479 : ∀ E : BinaryForms.Data M (j + 1), dist (E.saturatedFiltration.fiber p) ((drop E).saturatedFiltration.fiber p) ≤ radius (E.z b) := fun E => by
     refine (BinaryForms.distBound_11 E (drop E) rfl p hp).trans_eq ?_
     rw [Finset.sum_eq_single b (fun a _ ha => by simp [drop, Function.update_of_ne ha]) (by simp)]
     simp [drop, radius]
@@ -41,8 +41,8 @@ theorem distLeAdd_36 [Infinite K] (D D' : BinaryForms.Data M k) (b : Fin k) (hg 
     simpa using this
   have e₁ := left D (fun _ _ => rfl) (fun _ _ => rfl)
   have e₂ := left D' (fun a ha => (hg a ha).symm) (fun a ha => (hz a ha).symm)
-  have n₁ := isOpenMemTarget D
-  have n₂ := isOpenMemTarget D'
+  have n₁ := argumentInProof_479 D
+  have n₂ := argumentInProof_479 D'
   rw [e₁] at n₁
   rw [e₂] at n₂
   linarith [dist_triangle_right (D.saturatedFiltration.fiber p) (D'.saturatedFiltration.fiber p) (sumMemSubmodule_2.saturatedFiltration.fiber p)]
@@ -114,7 +114,7 @@ theorem neZeroSupportMonomial : CharZeroSupportMonomialCondition := by
   have deg : ∀ σ, G σ ≤ ∑ b, f b σ := fun σ => dataLeMatrix z hz (existsIdealMvPolynomial σ) (injectiveGtOnePoint σ)
   have move : ∀ σ b i, f b (Function.update σ b i) - q σ b i ≤ 2 * r ^ 2 := fun σ b i => by
     refine (matrixLeDist _ _ _).trans ?_
-    have isOpenMemTarget : dist (h (Function.update σ b i) (existsIdealMvPolynomial (Function.update σ b i) b))
+    have argumentInProof_479 : dist (h (Function.update σ b i) (existsIdealMvPolynomial (Function.update σ b i) b))
         (h σ (existsIdealMvPolynomial (Function.update σ b i) b)) ≤ r + r :=
       (distLeAdd_36 (D (Function.update σ b i)) (D σ) b
         (fun a ha => by simp [D, dataInProof, updateIdentity_14 σ ha])

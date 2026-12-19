@@ -132,9 +132,9 @@ theorem centerInvariant (valuationLtOne : FinrankValuationConditionCondition) (i
       rw [map_mul, map_mul, b, ← mul_assoc, ← map_mul, ← c, ← map_mul, mul_assoc, γ.mul_inv, mul_one]) (fun i => by
     rw [eg _ ((gam is).2 ⟨_, hγ, e⟩), eg _ ((gam is).2 ⟨_, hβ, e'⟩), z1Impl]) _ r', T.algebraicNumbersIdentity, sub_self]
 
-theorem submoduleSubfieldSubgroup (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (valuationLtOne : FinrankValuationConditionCondition) (logLeNatAbs : SubmoduleCompletionCoprimeCondition) : ExpSymCoprimeCondition := fun D C M T o m M0 M3Impl is => by
-  refine impOnePos (maxGt_3 (comapIffValuation_2 epImpl D) (logLeNatAbs D C M T o m M0 M3Impl is).2.1) fun p V hp _ ⟨cm, logLeNatAbs⟩ lt σ y y' u Ψ N j A k _ a cN l => ?_
-  obtain ⟨A', l', submoduleSubfield_3, -⟩ := logLeNatAbs lt N j cN
+theorem submoduleSubfieldSubgroup (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (valuationLtOne : FinrankValuationConditionCondition) (argumentInProof_481 : SubmoduleCompletionCoprimeCondition) : ExpSymCoprimeCondition := fun D C M T o m M0 M3Impl is => by
+  refine impOnePos (maxGt_3 (comapIffValuation_2 epImpl D) (argumentInProof_481 D C M T o m M0 M3Impl is).2.1) fun p V hp _ ⟨cm, argumentInProof_481⟩ lt σ y y' u Ψ N j A k _ a cN l => ?_
+  obtain ⟨A', l', submoduleSubfield_3, -⟩ := argumentInProof_481 lt N j cN
   obtain rfl : A = A' := Subgroup.ext fun g => (l g).trans (l' g).symm
   obtain ⟨u', wf, k', -⟩ := (matrixEqZero_4 D (linExpSym C) σ y y' u k).1
   have inlInr_2 := Nat.mul_pos (Nat.pos_of_ne_zero fun z : N = 0 => hp.ne_one (by simpa [z] using cN)) (pow_pos hp.pos j)

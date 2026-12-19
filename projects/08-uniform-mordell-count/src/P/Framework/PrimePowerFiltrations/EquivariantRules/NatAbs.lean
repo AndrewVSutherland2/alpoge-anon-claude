@@ -163,7 +163,7 @@ theorem stepWord {I : Finset MixedAlphabetIndex} {U : W.M.Sub Unit} (hU : U ∈ 
     rw [← matrixIdentity_250, natAbsIdentity_29, SubmoduleSystem.Sub.nIdentity, stepIdentity_84 h' h hd.symm, sub_self]
   have le : rank U ≤ 1 := (powLePowLeftSuccLeSuccLe le_top).trans_eq W.mass
   refine sub_eq_zero.1 (abs_nonpos_iff.1 (le_of_forall_pos_le_add fun ε hε => ?_))
-  obtain ⟨T, hT, isOpenMemTarget⟩ := hS (ε / 2) (half_pos hε)
+  obtain ⟨T, hT, argumentInProof_479⟩ := hS (ε / 2) (half_pos hε)
   have h₁ := RealValuedLattice.subBound_30 (L := W.M.Sub ι) (U.pow ι) S T
   have h₂ := RealValuedLattice.subBound_33 S T
   simp only [subCardEq, inf_comm (U.pow ι), word T hT] at h₁ h₂

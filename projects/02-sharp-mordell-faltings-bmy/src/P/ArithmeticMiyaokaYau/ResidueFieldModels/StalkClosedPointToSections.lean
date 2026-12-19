@@ -134,7 +134,7 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
     (fun x => (U x).isOpen) (fun x _ => Set.mem_iUnion.2 ⟨x, (hch x).1⟩)
   obtain ⟨n, pt, hptImpl⟩ : ∃ (n : ℕ) (pt : Fin n → 𝒳), ∀ x ∈ S₀ ∪ Finset.univ.image fun j => p j (closedPoint k),
       ∃ l, pt l = x := ⟨_, fun l => ((Finset.equivFin _).symm l).1, fun x hx => ⟨Finset.equivFin _ ⟨x, hx⟩, by simp⟩⟩
-  have evalEqFderiv : ∀ x, ∃ l, x ∈ U (pt l) := fun x => by
+  have argumentInProof_463 : ∀ x, ∃ l, x ∈ U (pt l) := fun x => by
     obtain ⟨y, hy, hxy⟩ := Set.mem_iUnion₂.1 (hCardIdentity_4 (Set.mem_univ x))
     obtain ⟨l, rfl⟩ := hptImpl y (Finset.mem_union_left _ hy)
     exact ⟨l, hxy⟩
@@ -142,7 +142,7 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
     refine ⟨fun l => hB _, fun W hW => ?_, fun _ _ => rfl, fun l Q => ?_, fun l W hW hBMemW => ?_, fun l l' => ⟨?_,
       fun W h h' => ?_⟩, fun W hW => ?_⟩
     · obtain ⟨x, -, hx⟩ := cenImpl W fun a => (hW a).2 a.2
-      exact (evalEqFderiv x).imp fun l hl => b1Impl _ ▸ (hx _ (existsDifferentiableOnMetric _)).2 hl
+      exact (argumentInProof_463 x).imp fun l hl => b1Impl _ ▸ (hx _ (existsDifferentiableOnMetric _)).2 hl
     · obtain ⟨V, hUV, g, hPowLeQ_3, hVa, hrestImpl⟩ := (hch (pt l)).2.1
       let _ := (t.appLE V _ hUV).hom.toAlgebra
       obtain ⟨δ, hNormLeD, hPowBound_86, hδ⟩ := hrestImpl
@@ -217,7 +217,7 @@ theorem valuationConditionIff (hK : CMFieldPropertiesCentreSmoothCurve) (hc : Ca
       (fun j => (Scheme.stalkClosedPointTo (p j)).hom.comp (ψ j))
       (fun j => ⟨⟨fun a h => by_contra fun hu => (hp j).2 ?_⟩, fun a => ?_, fun b => by_contra fun h => (hp j).2 ?_⟩)
       fun j j' h => pi ?_, hμ⟩
-  · obtain ⟨l, hl⟩ := evalEqFderiv z
+  · obtain ⟨l, hl⟩ := argumentInProof_463 z
     rw [lamGt_3 _ (pt l), ← hs]
     exact mul_mem (hloc _ _ hl _ (g l j).2) (univInProof_5 ((hch _).2.2.2 z hl) 2).2.1
   · rw [← (hp j).1, ← schemeIdentity] at h

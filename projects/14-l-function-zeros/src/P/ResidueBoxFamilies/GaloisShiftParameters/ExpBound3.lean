@@ -14,33 +14,33 @@ namespace ArtinLSeries.GaloisConjugateShifts.LogbRpowAddTheory
 
 open ZeroFreeHalfPlane
 
-theorem expBound_90 : ∃ subringInProof_20 : ℕ, ∀ countableAlgebraicNumbers c : ℕ, (countableAlgebraicNumbers + 1) * subringInProof_20 ≤ c → 20 * (countableAlgebraicNumbers + 2) ≤ c →
+theorem expBound_90 : ∃ subringInProof_20 : ℕ, ∀ argumentInProof_456 c : ℕ, (argumentInProof_456 + 1) * subringInProof_20 ≤ c → 20 * (argumentInProof_456 + 2) ≤ c →
     ∀ (w : ZeroFreeHalfPlane.PairMemDomUpperData) {B x : ℝ} {sc sc' : UltrafilterTendstoAtTopRepData} {h : ℝ}, IndepCondition c B x sc h →
-    sc'.ω = sc.ω → sc'.n = sc.n → sc'.T = sc.T → sc'.e = (sc.T ^ (countableAlgebraicNumbers + 1))⁻¹ → sc'.τ = sc.τ →
+    sc'.ω = sc.ω → sc'.n = sc.n → sc'.T = sc.T → sc'.e = (sc.T ^ (argumentInProof_456 + 1))⁻¹ → sc'.τ = sc.τ →
     sc'.G = sc.G → sc'.lo = sc.lo → sc'.Y = sc.Y →
     ∀ {β₀ η : ℝ} {n N M : ℕ} (f : Fin N → ℤ → ℕ), 0 < β₀ → β₀ ≤ 1 / 100 → 0 < η → η ≤ 1 / 50 →
     ((windowSteps β₀ η : ℤ) : ℝ) ≤ sc.T → (∀ t, BoundedWindowProfile β₀ η n (f t)) → n ≤ sc.n →
-    ∀ (q : ℕ) [NeZero q], sc.Y ^ sc.n * (h * sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20 ≤ q → (q : ℝ) ≤ Real.exp sc.T →
+    ∀ (q : ℕ) [NeZero q], sc.Y ^ sc.n * (h * sc.T ^ (argumentInProof_456 + 1)) ^ subringInProof_20 ≤ q → (q : ℝ) ≤ Real.exp sc.T →
     Nonempty (∀ α : Fin N × Fin n × Fin M,
       w.AtTopMeasureCondition sc' q (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) h η)) := by
   obtain ⟨subringInProof_20, hJImpl⟩ := ArtinLSeries.expBound_115
   refine ⟨subringInProof_20, ?_⟩
-  intro countableAlgebraicNumbers c hc1 _ w B x sc sc' h hs hω hn hT he hτ hG hlo hY β₀ η n N M f filterInProof_54 _ hValueNonneg_21 hOneBound_22 hK hW hnn
+  intro argumentInProof_456 c hc1 _ w B x sc sc' h hs hω hn hT he hτ hG hlo hY β₀ η n N M f filterInProof_54 _ hValueNonneg_21 hOneBound_22 hK hW hnn
     q _ hq1Impl hq2Impl
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
   have isPreconnectedInProof_12 : (1 : ℝ) ≤ sc.T ^ c := one_le_pow₀ coefficientNormInProof
   have hh1Impl : (1 : ℝ) ≤ h := isPreconnectedInProof_12.trans hs.hPowLeH
-  have hcJ : subringInProof_20 ≤ c := le_trans (Nat.le_mul_of_pos_left subringInProof_20 (Nat.succ_pos countableAlgebraicNumbers)) hc1
-  have hTT' : sc.T ≤ sc.T ^ (countableAlgebraicNumbers + 1) := le_self_pow₀ coefficientNormInProof (Nat.succ_ne_zero countableAlgebraicNumbers)
-  have hSubringEqBy_26 : (sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20 ≤ sc.T ^ c := by
+  have hcJ : subringInProof_20 ≤ c := le_trans (Nat.le_mul_of_pos_left subringInProof_20 (Nat.succ_pos argumentInProof_456)) hc1
+  have hTT' : sc.T ≤ sc.T ^ (argumentInProof_456 + 1) := le_self_pow₀ coefficientNormInProof (Nat.succ_ne_zero argumentInProof_456)
+  have hSubringEqBy_26 : (sc.T ^ (argumentInProof_456 + 1)) ^ subringInProof_20 ≤ sc.T ^ c := by
     rw [← pow_mul]
     exact pow_le_pow_right₀ coefficientNormInProof hc1
-  have hSubringEqPowPos_2 : 0 < (sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20 := pow_pos (pow_pos hT0Impl _) _
-  have logInProof_149 : (h * sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20 ≤ (h * sc.T) ^ c := by
+  have hSubringEqPowPos_2 : 0 < (sc.T ^ (argumentInProof_456 + 1)) ^ subringInProof_20 := pow_pos (pow_pos hT0Impl _) _
+  have logInProof_149 : (h * sc.T ^ (argumentInProof_456 + 1)) ^ subringInProof_20 ≤ (h * sc.T) ^ c := by
     rw [mul_pow, mul_pow]
     exact mul_le_mul (pow_le_pow_right₀ hh1Impl hcJ) hSubringEqBy_26 hSubringEqPowPos_2.le (pow_nonneg (by linarith) _)
-  have hinv : (sc.T ^ c)⁻¹ ≤ ((sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20)⁻¹ := inv_anti₀ hSubringEqPowPos_2 hSubringEqBy_26
+  have hinv : (sc.T ^ c)⁻¹ ≤ ((sc.T ^ (argumentInProof_456 + 1)) ^ subringInProof_20)⁻¹ := inv_anti₀ hSubringEqPowPos_2 hSubringEqBy_26
   have hNormEqNormPosIff_5 : 0 ≤ windowSteps β₀ η := by
     unfold windowSteps
     exact Int.ceil_nonneg (div_pos filterInProof_54 hValueNonneg_21).le
@@ -56,7 +56,7 @@ theorem expBound_90 : ∃ subringInProof_20 : ℕ, ∀ countableAlgebraicNumbers
     have h3 := mul_lt_mul_of_pos_right h1 hValueNonneg_21
     linarith
   let g : TendstoFinsetSumCondition := ⟨h, η, (windowSteps β₀ η).toNat, by linarith, hValueNonneg_21, hOneBound_22⟩
-  have hStepIdentity_2 : SubringOrderExponentTestData subringInProof_20 sc' g (sc.T ^ (countableAlgebraicNumbers + 1)) := by
+  have hStepIdentity_2 : SubringOrderExponentTestData subringInProof_20 sc' g (sc.T ^ (argumentInProof_456 + 1)) := by
     unfold SubringOrderExponentTestData
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · show (((windowSteps β₀ η).toNat : ℕ) : ℝ) ≤ _
@@ -81,7 +81,7 @@ theorem expBound_90 : ∃ subringInProof_20 : ℕ, ∀ countableAlgebraicNumbers
       exact mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _)
     · rw [hY, hlo]
       exact hs.powBoundInProof_17
-  have hτ' : sc'.τ ≤ ((sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20)⁻¹ := by
+  have hτ' : sc'.τ ≤ ((sc.T ^ (argumentInProof_456 + 1)) ^ subringInProof_20)⁻¹ := by
     rw [hτ]
     have he0 := sc.valuePos
     have hd0Impl : 0 ≤ sc.e / sc.T := div_nonneg he0.le hT0Impl.le
@@ -118,13 +118,13 @@ theorem expBound_90 : ∃ subringInProof_20 : ℕ, ∀ countableAlgebraicNumbers
       have h4 : k + 1 ≤ windowSteps β₀ η := by exact_mod_cast h3
       omega
   have hk : windowSteps β₀ η ≤ (g.K : ℤ) := Int.self_le_toNat _
-  have hResDistinct : sc'.Y ^ sc'.n * (g.β * sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20 ≤ q := by
+  have hResDistinct : sc'.Y ^ sc'.n * (g.β * sc.T ^ (argumentInProof_456 + 1)) ^ subringInProof_20 ≤ q := by
     rw [hY, hn]
     exact hq1Impl
   have hExpEqBy_2 : (q : ℝ) ≤ Real.exp sc'.T := by
     rw [hT]
     exact hq2Impl
-  exact hJImpl w sc' g (sc.T ^ (countableAlgebraicNumbers + 1)) (by rw [hT]; exact hTT') (by rw [he]) hStepIdentity_2
+  exact hJImpl w sc' g (sc.T ^ (argumentInProof_456 + 1)) (by rw [hT]; exact hTT') (by rw [he]) hStepIdentity_2
     (by rw [hG]; exact logInProof_149.trans hs.hPowBound_5) hτ' (by rw [hτ]; exact hs.hLe_13)
     (fun α : Fin N × Fin n × Fin M => MatrixInProof.matrixInProof_42 fun k => f α.1 k - α.2.1) (windowSteps β₀ η) epInProof_3 hk
     q hResDistinct hExpEqBy_2

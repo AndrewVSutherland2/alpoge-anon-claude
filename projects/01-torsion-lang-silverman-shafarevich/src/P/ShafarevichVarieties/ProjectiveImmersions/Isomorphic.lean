@@ -96,7 +96,7 @@ theorem aevalIffArithmeticAction {G : J → addSubmonoidInProof N} (hom : ∀ j,
   simp only [matrixInProof_140, matrixEqStar_8, matrixIdentity_1311]
   field_simp
 
-theorem detLog (fl : PosDefMatrixCondition) (logLeNatAbs : ContDiffAtDifferentiableAtCondition) {G : E k → J → addSubmonoidInProof N} {Ω D O l L P} (g : InrInlCondition_4 (n := n) G Ω D O l L P) {s : E k}
+theorem detLog (fl : PosDefMatrixCondition) (argumentInProof_481 : ContDiffAtDifferentiableAtCondition) {G : E k → J → addSubmonoidInProof N} {Ω D O l L P} (g : InrInlCondition_4 (n := n) G Ω D O l L P) {s : E k}
     (hom : ∀ j, (G s j).IsHomogeneous d) {y₀ : E n} (hy : y₀ ∈ D) (hs : s ∈ O) (im : AnalyticAtFderivCondition_2 (fun y => P (y, s)) y₀) :
     ∃ (D₁ : Set (E n × E k)) (D' : Set (E n)) (φ : E n × E k → E n), IsOpen D₁ ∧ D' ∈ 𝓝 y₀ ∧ (y₀, s) ∈ D₁ ∧ φ (y₀, s) = y₀ ∧
       ContDiffOn ℝ ∞ φ D₁ ∧ (∀ q ∈ D₁, DifferentiableAt ℂ (fun t => φ (q.1, t)) q.2 ∧
@@ -110,7 +110,7 @@ theorem detLog (fl : PosDefMatrixCondition) (logLeNatAbs : ContDiffAtDifferentia
   have matrixLog : ∀ x z : E N, x ≠ 0 → matrixInProof_140 x z x = 0 ∧ matrixInProof_140 x x z = 0 := fun x z h => by
     have := matrixNeInl h
     constructor <;> rw [matrixInProof_140] <;> field_simp <;> ring
-  obtain ⟨D₁, D', φ, h1, h2, h3, h4, h5, h6Impl, h7⟩ := logLeNatAbs n k
+  obtain ⟨D₁, D', φ, h1, h2, h3, h4, h5, h6Impl, h7⟩ := argumentInProof_481 n k
     (fun q l => matrixInProof_140 (P (q.1, s)) (P (q.2.2, q.2.1)) (natAbsEqFactorial (fun y => P (y, s)) q.1 l)) y₀ s
     (mem_of_superset (prod_mem_nhds boundRange (prod_mem_nhds (g.opensImpl.2.2.mem_nhds hs) boundRange)) fun q hq => by
       have a2 := g.analyticAtGtPolynomial (q.2.2, q.2.1) ⟨hq.2.2, hq.2.1⟩
@@ -149,9 +149,9 @@ theorem detLog (fl : PosDefMatrixCondition) (logLeNatAbs : ContDiffAtDifferentia
   obtain ⟨c, u, rfl⟩ := (m w).1 hw
   rw [matrixEqStar_4, (matrixLog _ _ (ne _ a.2.1 s hs)).1, matrixEqZero_149 (congrFun h), mul_zero, add_zero]
 
-theorem existsIdealWellFoundedGt {a b : ℕ} [Fintype J] {U : Set (E k)} {G : E k → J → addSubmonoidInProof N} (evalEqZero_3 : ProjectiveVarieties.AddSubmonoidIsOpenIsOpenAnalyticOn n d a b U G) {s : E k} (hs : s ∈ U)
+theorem existsIdealWellFoundedGt {a b : ℕ} [Fintype J] {U : Set (E k)} {G : E k → J → addSubmonoidInProof N} (argumentInProof_464 : ProjectiveVarieties.AddSubmonoidIsOpenIsOpenAnalyticOn n d a b U G) {s : E k} (hs : s ∈ U)
     (A : Set (Fin N → Fin N → ℂ)) (hA : IsOpen A) (h : ∀ x ∈ coneImpl (G s), continuousLinearMapProj x ∈ A) : ∀ᶠ t in 𝓝 s, ∀ x ∈ coneImpl (G t), continuousLinearMapProj x ∈ A := by
-  have instIsUltrametricDistMatrix := evalEqZero_3.isOpen.mem_nhds hs
+  have instIsUltrametricDistMatrix := argumentInProof_464.isOpen.mem_nhds hs
   filter_upwards [instIsUltrametricDistMatrix, (isCompact_sphere (0 : E N) 1).eventually_forall_of_forall_eventually (x₀ := s)
     (P := fun t x => (∀ j, eval x (G t j) = 0) → continuousLinearMapProj x ∈ A) fun x hx => by
       have x0 : x ≠ 0 := Metric.ne_of_mem_sphere hx one_ne_zero
@@ -159,11 +159,11 @@ theorem existsIdealWellFoundedGt {a b : ℕ} [Fintype J] {U : Set (E k)} {G : E 
       · exact (((continuousAtInProof_4 x0).comp_of_eq (continuousAt_snd (p := (s, x))) rfl).eventually (hA.mem_nhds (h x ⟨x0, c⟩))).mono
           fun _ k _ => k
       · obtain ⟨j, c⟩ := not_forall.1 c
-        exact ((evalGt_6 (mem_of_superset instIsUltrametricDistMatrix fun t a => evalEqZero_3.form t a j) (fun α => (evalEqZero_3.holo j α s hs).continuousAt) x).eventually_ne c).mono
+        exact ((evalGt_6 (mem_of_superset instIsUltrametricDistMatrix fun t a => argumentInProof_464.form t a j) (fun α => (argumentInProof_464.holo j α s hs).continuousAt) x).eventually_ne c).mono
           fun _ k m => absurd (m j) k] with t nInProof_4 ht x hx
   have n0 := norm_ne_zero_iff.2 hx.1
   rw [← matrixStarEq hx.1 (inv_ne_zero (Complex.ofReal_ne_zero.2 n0))]
-  exact ht _ (by simp [norm_smul, n0]) fun j => by rw [hsmImpl (evalEqZero_3.form t nInProof_4 j), hx.2 j, mul_zero]
+  exact ht _ (by simp [norm_smul, n0]) fun j => by rw [hsmImpl (argumentInProof_464.form t nInProof_4 j), hx.2 j, mul_zero]
 
 section
 theorem exists_equiv_of_existsUnique {A B : Type} (ρ : A → B → Prop) (h : ∀ x, ∃! z, ρ x z) (h' : ∀ z, ∃! x, ρ x z) :
@@ -223,7 +223,7 @@ end
 variable {a b : ℕ} [Fintype J] {U : Set (E k)} {G : E k → J → addSubmonoidInProof N} {Z : E k → submonoidInProof_2 n}
   {ε : ∀ t, (Z t).M → Fin N → Fin N → ℂ} {s : E k}
 
-theorem existsMvPolynomialIdeal (fl : PosDefMatrixCondition) (ge : AddSubmonoidProjectiveVarieties) (gc : AddSubmonoidIsOpenCondition) (logLeNatAbs : ContDiffAtDifferentiableAtCondition) (evalEqZero_3 : ProjectiveVarieties.AddSubmonoidIsOpenIsOpenAnalyticOn n d a b U G)
+theorem existsMvPolynomialIdeal (fl : PosDefMatrixCondition) (ge : AddSubmonoidProjectiveVarieties) (gc : AddSubmonoidIsOpenCondition) (argumentInProof_481 : ContDiffAtDifferentiableAtCondition) (argumentInProof_464 : ProjectiveVarieties.AddSubmonoidIsOpenIsOpenAnalyticOn n d a b U G)
     (pj : ∀ t ∈ U, AddSubmonoidFormIsHomogeneousData d (G t) (Z t) (ε t)) (hs : s ∈ U) (x : (Z s).M) :
     ((∃ A ∈ 𝓝 (ε s x), ∀ᶠ t in 𝓝 s, ∀ x ∈ range (ε s) ∩ A, ∀ x' ∈ range (ε s) ∩ A, ∀ z ∈ range (ε t) ∩ A, ∀ z' ∈ range (ε t) ∩ A,
       ValuationSubmonoidCondition (G s) x z → ValuationSubmonoidCondition (G s) x' z' → (x = x' ↔ z = z')) ∧ ∀ A ∈ 𝓝 (ε s x), ∃ A' ∈ 𝓝 (ε s x), ∀ᶠ t in 𝓝 s,
@@ -236,11 +236,11 @@ theorem existsMvPolynomialIdeal (fl : PosDefMatrixCondition) (ge : AddSubmonoidP
         IdealIndRenameBindData (G t) (ε t) (c t h) (fun y' => P (y', t)) ((c t h).symm (φ (y, t))) ∧ IdealIndRenameBindData (G s) (ε s) c₀ (fun y' => P (y', s)) (c₀.symm y) ∧
         AnalyticAt ℂ P (φ (y, t), t) ∧ (∀ᶠ q in 𝓝 (φ (y, t), t), P q ∈ coneImpl (G q.2)) ∧ matrixInProof (P (y, s)) (P (φ (y, t), t)) ≠ 0 := by
   obtain ⟨x₀, h₀, e₀⟩ := (pj s hs).lines.2.le ⟨x, rfl⟩
-  obtain ⟨Ω, D, O, l, L, P, g, g1, overSpec_2, hEvalIdentity_4, g2⟩ := ge n N k d a b J U G evalEqZero_3 s hs x₀ h₀
+  obtain ⟨Ω, D, O, l, L, P, g, g1, overSpec_2, hEvalIdentity_4, g2⟩ := ge n N k d a b J U G argumentInProof_464 s hs x₀ h₀
   obtain ⟨subfieldInProof_31, submoduleZMod_12⟩ := g.gEqInl s overSpec_2 x₀ ⟨h₀, g1⟩ g2
   generalize L x₀ = y₀ at subfieldInProof_31 submoduleZMod_12
   obtain ⟨A, smulVecMul, f, cf, ch⟩ := gc n N k d J G Ω D O l L P g ⟨y₀, subfieldInProof_31⟩
-  choose c c1 c2 c3Impl using fun t (h : t ∈ O) => ch t h (evalEqZero_3.form t (hEvalIdentity_4 h)) _ (ε t) (pj t (hEvalIdentity_4 h)).lines
+  choose c c1 c2 c3Impl using fun t (h : t ∈ O) => ch t h (argumentInProof_464.form t (hEvalIdentity_4 h)) _ (ε t) (pj t (hEvalIdentity_4 h)).lines
   have subIsSymm : ∀ t h, ∀ y ∈ D, (c t h).symm y ∈ (c t h).source ∧ c t h ((c t h).symm y) = y ∧ ε t ((c t h).symm y) = degreeOfEqMinpoly (P (y, t)) :=
     fun t h y m => by
       have m' := (c1 t h).ge m
@@ -249,18 +249,18 @@ theorem existsMvPolynomialIdeal (fl : PosDefMatrixCondition) (ge : AddSubmonoidP
       exact ⟨(c t h).map_target m', (c t h).right_inv m', this⟩
   obtain ⟨s1, s2, s3Impl⟩ := subIsSymm s overSpec_2 y₀ subfieldInProof_31
   obtain rfl : x = (c s overSpec_2).symm y₀ := (pj s hs).lines.1.injective (e₀.symm.trans (by rw [s3Impl, submoduleZMod_12]; rfl))
-  obtain ⟨D₁, D', φ, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl⟩ := detLog fl logLeNatAbs g (evalEqZero_3.form s hs) subfieldInProof_31 overSpec_2
+  obtain ⟨D₁, D', φ, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl⟩ := detLog fl argumentInProof_481 g (argumentInProof_464.form s hs) subfieldInProof_31 overSpec_2
     (by have := (c3Impl s overSpec_2 _ s1).2.2.2.self_of_nhds.1; rwa [s2] at this)
   have boundRange := g.opensImpl.2.1.mem_nhds subfieldInProof_31
   have hEventuallyMemIdentity := g.opensImpl.2.2.mem_nhds overSpec_2
   have countablePolynomial := (g.analyticAtGtPolynomial (y₀, s) ⟨subfieldInProof_31, overSpec_2⟩).continuousAt
   have P0 : P (y₀, s) ≠ 0 := (g.mem y₀ subfieldInProof_31 s overSpec_2).1.1.1
-  have countableAlgebraicNumbers : ContinuousAt (fun q => degreeOfEqMinpoly (P q)) (y₀, s) := (continuousAtInProof_4 P0).comp countablePolynomial
+  have argumentInProof_456 : ContinuousAt (fun q => degreeOfEqMinpoly (P q)) (y₀, s) := (continuousAtInProof_4 P0).comp countablePolynomial
   have twoInProof_2 := h5.continuousOn.continuousAt (h1.mem_nhds h3)
   refine ⟨?_, fun δ δ0 => ?_⟩
   · rw [s3Impl]
     refine isOpenMemTarget (M := fun t => range (ε t)) (Q := fun q => degreeOfEqMinpoly (P q)) (A := A) (f := f) smulVecMul cf boundRange hEventuallyMemIdentity h2
-      (h1.mem_nhds h3) countableAlgebraicNumbers twoInProof_2 h4 ?_ (fun t h y m => ?_) h7 h8Impl h9Impl
+      (h1.mem_nhds h3) argumentInProof_456 twoInProof_2 h4 ?_ (fun t h y m => ?_) h7 h8Impl h9Impl
     · rintro t h _ ⟨⟨z, rfl⟩, m⟩
       have m' := (c2 t h).ge m
       obtain ⟨e1, e2, -⟩ := c3Impl t h z m'
@@ -273,7 +273,7 @@ theorem existsMvPolynomialIdeal (fl : PosDefMatrixCondition) (ge : AddSubmonoidP
   have nb : {q | q ∈ D₁ ∩ D ×ˢ O ∧ φ q ∈ D ∧ dist (degreeOfEqMinpoly (P (q.1, s))) (degreeOfEqMinpoly (P (φ q, q.2))) < δ ∧
       matrixInProof (P (q.1, s)) (P (φ q, q.2)) ≠ 0} ∈ 𝓝 (y₀, s) :=
     inter_mem (inter_mem (h1.mem_nhds h3) (prod_mem_nhds boundRange hEventuallyMemIdentity)) (inter_mem (twoInProof_2.preimage_mem_nhds (h4.symm ▸ boundRange)) (inter_mem
-      (((countableAlgebraicNumbers.comp_of_eq u1 rfl).dist (countableAlgebraicNumbers.comp_of_eq primrecGtUnpair wittVector)).eventually_lt_const (by simpa [h4] using δ0))
+      (((argumentInProof_456.comp_of_eq u1 rfl).dist (argumentInProof_456.comp_of_eq primrecGtUnpair wittVector)).eventually_lt_const (by simpa [h4] using δ0))
       ((continuousAtGtMatrix_2 (countablePolynomial.comp_of_eq u1 rfl) (countablePolynomial.comp_of_eq primrecGtUnpair wittVector)).eventually_ne (by simpa [h4] using matrixNeInl P0))))
   have hc := fun t h => ((pj t (hEvalIdentity_4 h)).differentiableAtGtTop (c t h)).2 fun x m => ⟨_, (c3Impl t h x m).2.2⟩
   refine ⟨_, O, c s overSpec_2, c, φ, P, isOpen_interior, s1, s2.symm ▸ mem_interior_iff_mem_nhds.2 nb, hc s overSpec_2, hc,
@@ -290,13 +290,13 @@ namespace ProjectiveVarieties.Hodge
 
 open IsCompactRangeMemNhdsProdIffTheory in
 theorem keyIsOpenMap_2 : PosDefMatrixCondition → TopologicalSpaceAddSubmonoid → AddSubmonoidProjectiveVarieties → AddSubmonoidIsOpenCondition → ContDiffAtDifferentiableAtCondition → MetricSpaceTopologicalSpaceCondition → IsOpenSourceCondition_2 := by
-  intro fl _ ge gc logLeNatAbs nb n N k d a b J _ U G Z ε evalEqZero_3 pj s hs
+  intro fl _ ge gc argumentInProof_481 nb n N k d a b J _ U G Z ε argumentInProof_464 pj s hs
   classical
-  have key := existsMvPolynomialIdeal fl ge gc logLeNatAbs evalEqZero_3 pj hs
-  have instIsUltrametricDistMatrix := evalEqZero_3.isOpen.mem_nhds hs
+  have key := existsMvPolynomialIdeal fl ge gc argumentInProof_481 argumentInProof_464 pj hs
+  have instIsUltrametricDistMatrix := argumentInProof_464.isOpen.mem_nhds hs
   obtain ⟨δ, δ0, ev⟩ := nb (Fin N → Fin N → ℂ) (E k) (fun t => range (ε t)) (ValuationSubmonoidCondition (G s)) s
     (isCompact_range (pj s hs).lines.1.continuous) (fun A smulVecMul h => by
-      filter_upwards [instIsUltrametricDistMatrix, existsIdealWellFoundedGt evalEqZero_3 hs A smulVecMul fun x m => h ((pj s hs).lines.2.ge ⟨x, m, rfl⟩)] with t nInProof_4 ht z m
+      filter_upwards [instIsUltrametricDistMatrix, existsIdealWellFoundedGt argumentInProof_464 hs A smulVecMul fun x m => h ((pj s hs).lines.2.ge ⟨x, m, rfl⟩)] with t nInProof_4 ht z m
       obtain ⟨x, m', rfl⟩ := (pj t nInProof_4).lines.2.le m
       exact ht x m') (by rintro _ ⟨x, rfl⟩; exact (key x).1)
   choose D O c₀ c φ P h1 h2 h3 h4 h5 h6Impl h7 using fun x => (key x).2 δ δ0

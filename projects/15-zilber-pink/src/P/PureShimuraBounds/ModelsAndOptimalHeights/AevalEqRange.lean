@@ -21,8 +21,8 @@ theorem canonicalHeightsMvPolynomial_3 (lv : PureShimura.F.MemCongruenceSubgroup
     (((logDet.subringLinearMap (s := sAImpl B) supportEqUpdate).comp (Unit × (ι → ℂ)) (·.2) _).up (by decide)).h
   have I : vanishingIdeal ℂ (addSubgroupLam D.X Z) = Ideal.span {f ∈ vanishingIdeal ℂ (addSubgroupLam D.X Z) | matrixInProof_9 ((sAImpl B).mvPolynomialInProof_3 14) f} :=
     ((colLeSpan Unit ι _ _ () ((sAImpl B).factorialBoundIdentity 5) (le_seq_of_le (sAImpl B) _ 5) (le_seq_of_le (sAImpl B) _ 5) d').2 _ (Set.mem_insert _ _)).2 fun j => j.elim
-  obtain ⟨d, d0, derivationRatFunc_2, up, totalDegreeIffEval⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
-  choose θ f1 f2 using fun s => totalDegreeIffEval _ _ (isHomogeneousIdentity (e s)).1 (isHomogeneousIdentity (e s)).2.1 (isHomogeneousIdentity (e s)).2.2
+  obtain ⟨d, d0, derivationRatFunc_2, up, argumentInProof_518⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
+  choose θ f1 f2 using fun s => argumentInProof_518 _ _ (isHomogeneousIdentity (e s)).1 (isHomogeneousIdentity (e s)).2.1 (isHomogeneousIdentity (e s)).2.2
   have res : ∀ y (t : ℂ), (t • Z y ∘ e) ∘ e.symm = t • Z y := fun y t => funext fun i => congrArg (t * Z y ·) (e.apply_symm_apply i)
   have argumentInProof_399 := fun y F h => pow_ne_zero w (d0 y F h)
   have f3Impl : ∀ y F, IsFrame D.L D.y₀ y F → (θ · F) = (d F ^ w)⁻¹ • Z y ∘ e := fun y F h =>
@@ -34,8 +34,8 @@ theorem canonicalHeightsMvPolynomial_3 (lv : PureShimura.F.MemCongruenceSubgroup
   have nz : ∀ y ∈ D.X, ∀ t : ℂ, t ≠ 0 → ∃ p ∈ S, (t • Z y ∘ e) (e.symm p) ≠ 0 := fun y u t t0 => (s1 y u).imp fun p h =>
     ⟨h.1, (congrFun (res y t) p).trans_ne (mul_ne_zero t0 h.2)⟩
   choose H h1 h2 using fun s => finrankIdentity_2 (X s) (AckLeAckLtAckRightTheory.matrixMvPolynomial_2 (PureShimuraBounds.K.P.starIdentity ((sAImpl B).factorialBoundIdentity 14)) s)
-  have fromBlocksIdentity := AckLeAckLtAckRightTheory.rBound_3 20 b
-  refine ⟨θ, ⟨(le_of_add_le_right l).trans fromBlocksIdentity, ⟨w, mvPolynomialInProof, (le_of_add_le_left l).trans fromBlocksIdentity, f1, fun j f hf x hx => ?_⟩, fun h => ?_,
+  have argumentInProof_473 := AckLeAckLtAckRightTheory.rBound_3 20 b
+  refine ⟨θ, ⟨(le_of_add_le_right l).trans argumentInProof_473, ⟨w, mvPolynomialInProof, (le_of_add_le_left l).trans argumentInProof_473, f1, fun j f hf x hx => ?_⟩, fun h => ?_,
     fun J a J' a' h => ?_, algebraMapEqZero_3 (AckLeAckLtAckRightTheory.subringMono a1 ((sAImpl B).up (i := 15) (j := 20))),
     {H | SizeAtMost (A 20 b) H ∧ ∀ y ∈ D.X, ∀ t : ℂ, t ≠ 0 → aeval (fun o => o.elim ζ (t • Z y ∘ e)) H = 0}, (H ∘ e.symm) '' S, ?_,
     Set.ext fun x => (cn _ x).trans ⟨?_, ?_⟩⟩, fun y u => Set.ext fun x => (cn _ x).trans

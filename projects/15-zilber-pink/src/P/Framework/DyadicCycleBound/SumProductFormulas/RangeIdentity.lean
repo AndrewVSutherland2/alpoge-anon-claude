@@ -130,7 +130,7 @@ lemma rankLeCoreCondition {X : Type} [Fintype X] {s h k₀ k₁ k₂ r : ℕ} {�
 lemma accAcc {X : Type} [Fintype X] [Nonempty X] {s h r n R Δ : ℕ} (hX : card X = 2 ^ n) (A : Matrix X X ℚ)
     (hA : (A.rank : ℝ) ≤ R * card X / 2 ^ Δ) (ha : ∀ x y, |A x y| ≤ 2 ^ (h + 1 + r))
     (hc : ∀ x y, CoreCondition (2 * r / 2 ^ s) (adjoinEqTop (x = y) / 2) (A x y)) (acc : 64 * r * 2 ^ n ≤ 2 ^ s)
-    (mvPolynomialInProof_4 : R * (h + r + n + 9) < 2 ^ Δ) : False := by
+    (argumentInProof_490 : R * (h + r + n + 9) < 2 ^ Δ) : False := by
   have hc' : ∀ x y, CoreCondition (1 / (16 * card X)) (adjoinEqTop (x = y) / 2) (A x y) := by
     refine fun x y => (hc x y).mono ?_
     have hacc : (64 * r * 2 ^ n : ℚ) ≤ 2 ^ s := by exact_mod_cast acc
@@ -142,7 +142,7 @@ lemma accAcc {X : Type} [Fintype X] [Nonempty X] {s h r n R Δ : ℕ} (hX : card
   have k1Impl : (2 : ℝ) ^ n ≤ A.rank * ((h + r + n + 9 : ℕ) : ℝ) := by exact_mod_cast key
   rw [hX] at hA
   push_cast at hA k1Impl
-  have hg : ((R * (h + r + n + 9) : ℕ) : ℝ) < 2 ^ Δ := by exact_mod_cast mvPolynomialInProof_4
+  have hg : ((R * (h + r + n + 9) : ℕ) : ℝ) < 2 ^ Δ := by exact_mod_cast argumentInProof_490
   push_cast at hg
   have k2Impl := k1Impl.trans (mul_le_mul_of_nonneg_right hA (by positivity))
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity)] at k2Impl

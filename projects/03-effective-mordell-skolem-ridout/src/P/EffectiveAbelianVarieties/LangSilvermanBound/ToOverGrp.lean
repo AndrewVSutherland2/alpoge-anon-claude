@@ -37,10 +37,10 @@ theorem toOverGrp_2 : MonotoneFactorialCondition := by
   letI := e.toAlgebra
   obtain ⟨ε, hε⟩ := ThetaConstants.K.algebraicNumbersIdentity_2 e
   obtain ⟨M, _, X, π, factorialBoundIdentity⟩ := existsNumberField (g := A.dim) (comapIffValuation B) hε rfl
-  obtain ⟨W, φ, l, z, lift, mvPolynomialDvdAeval⟩ := coeUnitOfCoprime K M (comapIffValuation B) e ε A.dim X π factorialBoundIdentity
+  obtain ⟨W, φ, l, z, lift, argumentInProof_489⟩ := coeUnitOfCoprime K M (comapIffValuation B) e ε A.dim X π factorialBoundIdentity
   obtain ⟨m, u, m0, aevalIdentity, ker⟩ := eReal_12 K M A ε A.dim X π factorialBoundIdentity
   obtain ⟨c, θ, minpolyIdentity, -⟩ := z.castGtNeSec
-  obtain ⟨T, hT⟩ := hzInProof_2 A.dim l X.Ω W π.ker φ u.ker X.minpolyIdentity.sg z.sg z.iso z.gEqInl mvPolynomialDvdAeval
+  obtain ⟨T, hT⟩ := hzInProof_2 A.dim l X.Ω W π.ker φ u.ker X.minpolyIdentity.sg z.sg z.iso z.gEqInl argumentInProof_489
     (fun w hw => aevalIdentity.low w hw) ker
   have hMinpolyIdentityIdentity_3 : SiegelAlgebraMapCondition W := hAlg _ W c ε θ minpolyIdentity
   refine ⟨e.toAlgebra, X.Ω, m, u, W, T, m0, hAlg _ X.Ω X.c ε X.θ X.minpolyIdentity, hMinpolyIdentityIdentity_3, aevalIdentity, hT, fun S good => ?_⟩

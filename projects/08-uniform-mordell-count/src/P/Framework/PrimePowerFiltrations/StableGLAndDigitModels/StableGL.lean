@@ -162,8 +162,8 @@ theorem stableGL.atTopSubgroup {R : Type} [CommRing R] (g : stableGL R) : ∀ᶠ
   let T := (Finset.range N).biUnion fun l => (g.1 (Finsupp.single l 1)).support
   filter_upwards [eventually_ge_atTop N, eventually_gt_atTop (T.sup id)] with n signIdentity factorialBound
   refine ⟨fun l hl => hN l (signIdentity.trans hl), fun l hl k hk => Finset.mem_range.2 ?_⟩
-  rcases lt_or_ge l N with isOpenMemTarget | fixed
-  · exact (Finset.le_sup (f := id) (Finset.mem_biUnion.2 ⟨l, Finset.mem_range.2 isOpenMemTarget, hk⟩)).trans_lt factorialBound
+  rcases lt_or_ge l N with argumentInProof_479 | fixed
+  · exact (Finset.le_sup (f := id) (Finset.mem_biUnion.2 ⟨l, Finset.mem_range.2 argumentInProof_479, hk⟩)).trans_lt factorialBound
   · rw [hN l fixed] at hk
     exact Finset.mem_singleton.1 (Finsupp.support_single_subset hk) ▸ hl
 variable (q : ℕ) (ι : ℕ ↪ ℕ)
@@ -251,14 +251,14 @@ theorem subgroupIdentity : ∃ b : stableGL (ZMod (p ^ (n + 1))) →* stableGL (
 private theorem finsuppIdentity_137 {σ : Type} [Finite σ] (a : σ → ℕ →₀ ZMod (p ^ (n + 1)))
     (h : LinearIndependent (ZMod p) fun i => reduceModP (a i)) (i : σ ↪ ℕ) :
     ∃ g : stableGL (ZMod (p ^ (n + 1))), ∀ l, g.1 (Finsupp.single (i l) 1) = a l := by
-  obtain ⟨g₀, signIdentity, isOpenMemTarget⟩ := SymmCompCompSymmTheory.atTopIdentity_3 _ h i
+  obtain ⟨g₀, signIdentity, argumentInProof_479⟩ := SymmCompCompSymmTheory.atTopIdentity_3 _ h i
   let v : ℕ → ℕ →₀ ZMod (p ^ (n + 1)) := Function.extend i a fun l => (maximalIdealIdentity p n).lift (g₀ (Finsupp.single l 1))
   have off : ∀ l, (¬∃ k, i k = l) → v l = (maximalIdealIdentity p n).lift (g₀ (Finsupp.single l 1)) :=
     fun l hl => Function.extend_apply' _ _ l hl
   have hvImpl : ∀ l, SymmCompCompSymmTheory.grpOver (zMod_112 p n) (v l) = g₀ (Finsupp.single l 1) := fun l => by
     by_cases hl : ∃ k, i k = l
     · obtain ⟨k, rfl⟩ := hl
-      rw [isOpenMemTarget, zModIdentity_352, show v (i k) = a k from i.injective.extend_apply _ _ k]
+      rw [argumentInProof_479, zModIdentity_352, show v (i k) = a k from i.injective.extend_apply _ _ k]
     · rw [off l hl, SymmCompCompSymmTheory.SecNilIsNilpotentSecData.grpOverEqA]
   obtain ⟨g, -, col⟩ := (maximalIdealIdentity p n).algebraMapEqAeval g₀ v hvImpl
   refine ⟨⟨g, ?_⟩, fun l => (col _).trans (i.injective.extend_apply _ _ l)⟩

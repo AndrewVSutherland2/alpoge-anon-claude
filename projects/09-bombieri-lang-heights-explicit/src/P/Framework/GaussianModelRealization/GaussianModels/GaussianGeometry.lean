@@ -179,9 +179,9 @@ theorem valueEqZero_97 (prod : IndependentRanksMultiply PartitionPath.IsFinitely
   have mass : ArithmeticProofFramework.totalRank (A.M.Sub Unit) = 1 := A.mass
   have fix : ∀ g, A.actFiltration g y.shiftByNegFirstMoment = y.shiftByNegFirstMoment := fun g => by rw [L2Filtration.shiftByNegFirstMoment, A.natAbsIdentity_3, h]
   refine iffDistEqZeroDistIdentity.1 (le_antisymm (le_of_forall_pos_le_add fun ε hε => ?_) (valueNonneg _))
-  obtain ⟨z, isOpenMemTarget, fin, argumentInProof_166⟩ := Metric.dense_iff.1 (L2Filtration.denseMembership (𝒟 := {S | SubmoduleSystem.GeneratedBy A.stepSubspaces Unit S})
+  obtain ⟨z, argumentInProof_479, fin, argumentInProof_166⟩ := Metric.dense_iff.1 (L2Filtration.denseMembership (𝒟 := {S | SubmoduleSystem.GeneratedBy A.stepSubspaces Unit S})
     (.top _) (.bot _) (fun _ a _ b => a.sup b) dense) y (ε / 3) (by positivity)
-  have valuationIff_2 : dist z.shiftByNegFirstMoment y.shiftByNegFirstMoment ≤ ε / 3 := (L2Filtration.distBound_2 mass z y).trans (Metric.mem_ball.1 isOpenMemTarget).le
+  have valuationIff_2 : dist z.shiftByNegFirstMoment y.shiftByNegFirstMoment ≤ ε / 3 := (L2Filtration.distBound_2 mass z y).trans (Metric.mem_ball.1 argumentInProof_479).le
   obtain ⟨g, signIdentity⟩ := A.atTopIdentity prod (y := z.shiftByNegFirstMoment) (fin.subset fun _ ⟨_, e⟩ => ⟨_, e⟩)
     (fun _ => argumentInProof_166 _) (L2Filtration.valueEqZero_13 mass z)
   have close : dist z.shiftByNegFirstMoment (A.actFiltration g z.shiftByNegFirstMoment) ≤ 2 * (ε / 3) := by

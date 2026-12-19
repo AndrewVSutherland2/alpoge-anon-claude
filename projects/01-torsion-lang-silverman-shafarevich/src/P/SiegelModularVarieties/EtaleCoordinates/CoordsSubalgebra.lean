@@ -59,7 +59,7 @@ theorem coordsSubalgebra : InlInrElimCondition := by
   let coords : d → subalgebraInProof_190 D a h0 := fun i =>
     ⟨fun w => a w i, fun w => a w i, ha i,
       by simpa using (h0 E d D a).2.1 (MvPolynomial.X i), fun _ => rfl⟩
-  let rangeEqTop : κ → subalgebraInProof_190 D a h0 := fun k =>
+  let argumentInProof_499 : κ → subalgebraInProof_190 D a h0 := fun k =>
     ⟨fun w => ξ w k, fun w => ξ w k, (hξ k).1, (hξ k).2, fun _ => rfl⟩
   let _ : Algebra (MvPolynomial d ℂ) (subalgebraInProof_190 D a h0) :=
     (MvPolynomial.aeval coords).toRingHom.toAlgebra
@@ -71,11 +71,11 @@ theorem coordsSubalgebra : InlInrElimCondition := by
     simp only [RingHom.coe_comp, Function.comp_apply, hnInProof, RingHom.algebraMap_toAlgebra,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     exact mvPolynomialIdentity_498 _ coords P w
-  have submoduleSpanInProof_54 : ∀ w, (point w).comp (MvPolynomial.aeval rangeEqTop).toRingHom =
+  have submoduleSpanInProof_54 : ∀ w, (point w).comp (MvPolynomial.aeval argumentInProof_499).toRingHom =
       MvPolynomial.eval (ξ w) := fun w => RingHom.ext fun P => by
     simp only [RingHom.coe_comp, Function.comp_apply, hnInProof, AlgHom.toRingHom_eq_coe,
       RingHom.coe_coe]
-    exact mvPolynomialIdentity_498 _ rangeEqTop P w
+    exact mvPolynomialIdentity_498 _ argumentInProof_499 P w
   have arithmeticCondition_167 : ∀ (w : D) (p : Polynomial (MvPolynomial d ℂ)) (x : subalgebraInProof_190 D a h0),
       (Polynomial.aeval x p).1 w = subInProof_4 p (a w) (x.1 w) := by
     intro w p x
@@ -87,7 +87,7 @@ theorem coordsSubalgebra : InlInrElimCondition := by
     refine ⟨P, hP0, Subtype.ext (funext fun w => ?_)⟩
     rw [arithmeticCondition_167, iooCarrier]
     exact hP w w.2
-  set f := R.map (MvPolynomial.aeval rangeEqTop).toRingHom with hf
+  set f := R.map (MvPolynomial.aeval argumentInProof_499).toRingHom with hf
   have hPreEqConstantCoeff : ∀ w, f.map (point w) = R.map (MvPolynomial.eval (ξ w)) := fun w => by
     rw [hf, Polynomial.map_map, submoduleSpanInProof_54]
   have argumentInProof_438 : f ≠ 0 := by

@@ -19,7 +19,7 @@ theorem ackBound {n d m B t : ℕ} (argumentInProof_141 : 0 < B) (t0 : 0 < t) (h
   omega
 
 theorem ackMembership (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (elimEqMonomial : UniformBounds.IntermediateFieldInrInlCondition) (integralIdentity : UniformPoints.C.ValuationSubringContainsSpecial) (uniformPoints_55 : UniformPoints.C.LamBoxCondition) (fib : UniformPoints.C.IdealMvPolynomialCondition_3) (valuationBound_15 : UniformPoints.C.ValuationSubringMvPolynomial_2) (existsFiniteDimensionalFinrank : UniformPoints.C.IsAlgClosedCharZeroCondition_8) : UniformPoints.C.SubringPullCondition_2 := by
-  intro k K M _ _ _ _ _ _ _ _ σ _ _ z D y E subringInProof_8 ty submoduleZMod _ μ l F _ _ _ _ algebraMapIdentity_5 matrixValuationSubring m0 singleMembership lw d B t w N equivFinInProof aevalLeMul totalDegreeIffEval argumentInProof_141 hp argumentInProof_399 wt powBoundCastInjective
+  intro k K M _ _ _ _ _ _ _ _ σ _ _ z D y E subringInProof_8 ty submoduleZMod _ μ l F _ _ _ _ algebraMapIdentity_5 matrixValuationSubring m0 singleMembership lw d B t w N equivFinInProof aevalLeMul argumentInProof_518 argumentInProof_141 hp argumentInProof_399 wt powBoundCastInjective
   have mul := fun c c' => ((integralIdentity k K M σ z D y E subringInProof_8 ty submoduleZMod μ l singleMembership lw).1 c c').2
   replace uniformPoints_55 := fun (F : Type) [Field F] [Algebra k F] [Algebra F M] [IsScalarTower k F M] => uniformPoints_55 k K M σ z D y E subringInProof_8 ty submoduleZMod μ l F algebraMapIdentity_5 matrixValuationSubring m0 singleMembership lw
   have mono : ∀ c c', c ≤ c' → submoduleInProof_184 D μ y c ≤ submoduleInProof_184 D μ y c' := fun c c' h => span_mono fun f ⟨a, p, q⟩ => ⟨a, p.trans h, q⟩
@@ -40,8 +40,8 @@ theorem ackMembership (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (el
   rcases d with _ | d
   · have : Algebra.IsAlgebraic F M := trdeg_eq_zero_iff.1 (aevalLeMul.trans Nat.cast_zero)
     obtain ⟨m, a, b⟩ := valuationBound_15 k K M σ z D y E subringInProof_8 ty submoduleZMod μ _ m0 (c1 fun a => IntermediateField.mem_bot.1 (equivFinInProof a (this.isAlgebraic a)))
-    exact ⟨m, a.trans (le_trans (Nat.mul_le_mul_left 2 (Nat.add_le_add_left (Nat.mul_le_mul_left _ (by omega)) 1)) (ackBound (d := 0) (m := 0) argumentInProof_141 t0 totalDegreeIffEval (Nat.zero_le _))), b⟩
-  obtain ⟨w₀, q, b, f, m, p0, p1, p2, p3Impl, primrecGtPair⟩ := fib k K M σ z D y E subringInProof_8 ty submoduleZMod μ l F algebraMapIdentity_5 matrixValuationSubring m0 singleMembership lw d B (hp d rfl) totalDegreeIffEval aevalLeMul
+    exact ⟨m, a.trans (le_trans (Nat.mul_le_mul_left 2 (Nat.add_le_add_left (Nat.mul_le_mul_left _ (by omega)) 1)) (ackBound (d := 0) (m := 0) argumentInProof_141 t0 argumentInProof_518 (Nat.zero_le _))), b⟩
+  obtain ⟨w₀, q, b, f, m, p0, p1, p2, p3Impl, primrecGtPair⟩ := fib k K M σ z D y E subringInProof_8 ty submoduleZMod μ l F algebraMapIdentity_5 matrixValuationSubring m0 singleMembership lw d B (hp d rfl) argumentInProof_518 aevalLeMul
   obtain ⟨w', c2⟩ := c2 _ _ b f w₀ m p0 p2 primrecGtPair
   obtain ⟨θ, valueNeZero_6, c2⟩ := c2 ((d + 1) * (w' + 1))
   have : CharZero F := charZero_of_injective_algebraMap (algebraMap k F).injective
@@ -53,5 +53,5 @@ theorem ackMembership (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (el
   have e : w' ≤ w * (w' + 1) := (Nat.le_succ w').trans (Nat.le_mul_of_pos_left _ argumentInProof_399)
   obtain ⟨m', a, c⟩ := valuationBound_15 k K M σ z D y E subringInProof_8 ty submoduleZMod μ _ m0 ((uniformPoints_55 M (2 * (t + (2 * t + 1) * m * (d + 1) + 1)) (w * (w' + 1)) (by positivity)
     (sc M _ _ _ _ 2 two_pos le_rfl ((Nat.mul_le_mul_left 2 (Nat.add_le_add_left (Nat.add_le_add_left e _) _)).trans_eq (by ring)) b3Impl)).1 Function.surjective_id)
-  exact ⟨m', a.trans (ackBound argumentInProof_141 t0 totalDegreeIffEval p1), c⟩
+  exact ⟨m', a.trans (ackBound argumentInProof_141 t0 argumentInProof_518 p1), c⟩
 end UniformPoints.AddOneMulCardSetTheory.C

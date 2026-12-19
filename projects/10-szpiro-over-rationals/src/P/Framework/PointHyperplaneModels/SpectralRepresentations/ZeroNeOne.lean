@@ -59,9 +59,9 @@ def SetoidCondition_3 (Z X : PointHyperplaneModel a) : Prop := ∀ s t u, s ≠ 
 theorem setoidIdentity_14 (h : Compatible Z X) {s t u} (hst : s ≠ t) (hsuImpl : s ≠ u)
     (hN : -conePairing (X.pointFiltration u) (Z.pointFiltration s ⊞₂ X.pointFiltration t) ≤ (pairing Z X - pairing X X) / 2) :
     Z.pointFiltration s ⊞₂ X.pointFiltration t = Z.pointFiltration s ⊞₂ X.pointFiltration u := by
-  have topInProof := X.setoidInProof_4 hsuImpl
-  refine topInProof.equivEqZero ((topInProof.sEqStep _).2 (le_antisymm (topInProof.matrixNonpos _) ?_))
-    (topInProof.stepInProof (h.setoidInProof_9 hsuImpl).1 topInProof.constSmulConst) ?_
+  have argumentInProof_516 := X.setoidInProof_4 hsuImpl
+  refine argumentInProof_516.equivEqZero ((argumentInProof_516.sEqStep _).2 (le_antisymm (argumentInProof_516.matrixNonpos _) ?_))
+    (argumentInProof_516.stepInProof (h.setoidInProof_9 hsuImpl).1 argumentInProof_516.constSmulConst) ?_
   · rw [matrixEqSub_6 h hst, matrixIdentity]
     linarith
   · rw [setoidIdentity_22 h hst, setoidIdentity_22 h hsuImpl]

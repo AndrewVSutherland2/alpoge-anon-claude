@@ -43,11 +43,11 @@ theorem cardBound_90 {R μ n : ℕ} (hAckBound : IsLarge R) (hg : g ≤ R) (hr :
   repeat' first | (apply Le.succPos; with_reducible assumption) | (apply Le.subInProof_2; with_reducible assumption) | (apply Le.of_le_65536'; decide) | (with_reducible first | apply Le.add | apply Le.mul | apply Le.cardInProof_13 | apply Le.cardInProof_14 | apply Le.cardInProof_16 | apply Le.cardInProof_17 | apply Le.cardInProof_15 | apply Le.cardInProof_12)
 
 attribute [local irreducible] SiegelOptimalBounds.E SiegelOptimalBounds.iteratedTower in
-theorem top (h0 : submoduleField) (submoduleInProof_8 : MBImpl) (go : InfinitePlaceValuationCondition 7) (subalgebraInProof_78 : ContainsSpecialLinearAevalIdentity_2) (supportMemIdeal : ContainsSpecialLinearSpanBound) (expEqSum : ContainsSpecialLinearAbsoluteValue) (aevalIdentity_3 : SubContainsSpecialLinearCondition) (par : SubContainsSpecialLinearCondition_2) (polySubmoduleCompletion : SubringNumberFieldCondition_6)
+theorem top (h0 : submoduleField) (argumentInProof_510 : MBImpl) (go : InfinitePlaceValuationCondition 7) (subalgebraInProof_78 : ContainsSpecialLinearAevalIdentity_2) (argumentInProof_512 : ContainsSpecialLinearSpanBound) (expEqSum : ContainsSpecialLinearAbsoluteValue) (aevalIdentity_3 : SubContainsSpecialLinearCondition) (par : SubContainsSpecialLinearCondition_2) (polySubmoduleCompletion : SubringNumberFieldCondition_6)
     (inv : IdealValuationSubringCondition) (tan : SubringNumberFieldCondition_7) : HImageDisjointAckConditionCondition := by
   classical
-  rintro core g M lv r 𝔲 D R finiteTypeEqSpec μ hμ 𝒢 pr k k₁ _ _ a T IsCMConditionUniformBoundsCondition y t aevalIdentity_14 rk pts ⟨s, c, b1Impl, b2Impl, b3Impl⟩ sumLeMul wt
-  have hT : T ∈ upperLeftSiegelDomain g r := pts.1
+  rintro core g M lv r 𝔲 D R finiteTypeEqSpec μ hμ 𝒢 pr k k₁ _ _ a T IsCMConditionUniformBoundsCondition y t aevalIdentity_14 rk argumentInProof_498 ⟨s, c, b1Impl, b2Impl, b3Impl⟩ sumLeMul wt
+  have hT : T ∈ upperLeftSiegelDomain g r := argumentInProof_498.1
   have CoreConditionGeneralPosition : M ≤ R := (rBound 95 M).trans finiteTypeEqSpec.1.1
   have hAckBound : IsLarge R := lv.arithmeticAllDegreesForm_3.mono CoreConditionGeneralPosition
   have matrixGeneralLinearGroup_2 : g ≤ R := (Nat.le_add_right g r).trans finiteTypeEqSpec.1.2
@@ -55,7 +55,7 @@ theorem top (h0 : submoduleField) (submoduleInProof_8 : MBImpl) (go : InfinitePl
   have h4 : 4 ∣ M := lv.aDvdM (by norm_num) (le_trans (by norm_num) ((subringInProof.factorialBound g).E 7))
   obtain ⟨c₀, nm⟩ : ∃ c₀ : expSym M T, ∀ m ∈ s, OptimalSubvarieties.co M T (some m, c₀.1 (some m)) = OptimalSubvarieties.co M T (none, c₀.1 none) := by
     obtain ⟨_, 𝒯, hg⟩ := go g M lv
-    choose c' hc' using ((submoduleInProof_8 g r M _ 𝒯 hg).off T hT).2
+    choose c' hc' using ((argumentInProof_510 g r M _ 𝒯 hg).off T hT).2
     refine ⟨⟨fun o => if OptimalSubvarieties.co M T (o, c o) = 0 then c' o else c o, fun o => ?_⟩, fun m hm => ?_⟩
     · dsimp only
       split_ifs with h
@@ -85,7 +85,7 @@ theorem top (h0 : submoduleField) (submoduleInProof_8 : MBImpl) (go : InfinitePl
       fun A h => ⟨fun a b => (h.1 a b).trans (pow_le_pow_right₀ a1.1 f2), h.2⟩
   obtain ⟨v, v1, v2⟩ := triv k
   choose A _ hA using fun o => om v 1 c₀ o ⟨le_rfl, Real.exp_zero ▸ v2⟩ (v1 _) (fun _ => ⟨v1 _, v1 _⟩) fun _ => v1 _
-  obtain ⟨𝒟, W, sq, jt⟩ := supportMemIdeal g M R h4 lv.1 hAckBound matrixGeneralLinearGroup_2 CoreConditionGeneralPosition {c | spanBound M (rankLeMinpoly T) c = 0} (c₀.1 none)
+  obtain ⟨𝒟, W, sq, jt⟩ := argumentInProof_512 g M R h4 lv.1 hAckBound matrixGeneralLinearGroup_2 CoreConditionGeneralPosition {c | spanBound M (rankLeMinpoly T) c = 0} (c₀.1 none)
   have ok : EncArrTopEncData.SubringLamCondition ⟨T, c₀, Sum.elim e₁ e₂, 𝒟, W, a, ⟨_, aevalIdentity_14⟩, fun b => x (c₀, .inl (none, b)), x, A, DimFinrankCondition M 𝔲 T⟩ (E 11 R) := by
     refine ⟨hAckBound.E 11, f1, hT, rfl, elimMvPolynomial, hx, jt _ hT.2 rfl fun h => c₀.2 none ((cn _).trans h),
       fun c => ⟨(subalgebraInProof_78 _ _ _ _ 0).1 (sq c).1 f2, fun a b => (subalgebraInProof_78 _ _ _ _ 0).1 ((sq c).2 a b) f2⟩,
@@ -116,7 +116,7 @@ theorem top (h0 : submoduleField) (submoduleInProof_8 : MBImpl) (go : InfinitePl
         fun s h => (e _).1 h
   have e1 : ht x ≤ _ := core g r M k _ _ _ _ _ _ ok subset_rfl t wt
   obtain ⟨p1, p2, p3Impl⟩ := logDiscrNonneg k wt
-  have e2 := (decreasingByLeNatAbs (c₀ := c₀.1) h0 pts.2.2 c₀.2 (fun χ => (pp χ).1) (fun j => x (c₀, j)) (hx c₀)).2 (by
+  have e2 := (decreasingByLeNatAbs (c₀ := c₀.1) h0 argumentInProof_498.2.2 c₀.2 (fun χ => (pp χ).1) (fun j => x (c₀, j)) (hx c₀)).2 (by
     rintro (_ | m)
     · exact .inl rfl
     by_cases hm : m ∈ s

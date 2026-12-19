@@ -157,7 +157,7 @@ theorem valueEqZero_301 {𝒰 : Set (M.Sub Unit)} {x : M.F} (hm : x.firstMoment 
     (le : ∀ (ι : Type) [Fintype ι] (S : M.Sub ι), GeneratedBy 𝒰 ι S → stepSub x S ≤ 0) (gen : ∀ U ∈ 𝒰, stepSub x U = 0)
     {S : M.Sub ι} (hS : GeneratedBy 𝒰 ι S) : stepSub x S = 0 := by
   have top : ∀ (ι : Type) [Fintype ι], stepSub x (⊤ : M.Sub ι) = 0 := fun ι _ => by rw [subEqCard_5, hm, mul_zero]
-  have weierstrassPIdentity : ∀ (ι : Type) [Fintype ι] (A B : M.Sub ι), GeneratedBy 𝒰 ι A → GeneratedBy 𝒰 ι B → stepSub x A = 0 → stepSub x B = 0 →
+  have argumentInProof_523 : ∀ (ι : Type) [Fintype ι] (A B : M.Sub ι), GeneratedBy 𝒰 ι A → GeneratedBy 𝒰 ι B → stepSub x A = 0 → stepSub x B = 0 →
       stepSub x (A ⊔ B) = 0 ∧ stepSub x (A ⊓ B) = 0 := fun ι _ A B a b ha hb => by
     have h₁ := addBound_281 x A B
     have h₂ := le _ _ (a.sup b)
@@ -172,13 +172,13 @@ theorem valueEqZero_301 {𝒰 : Set (M.Sub Unit)} {x : M.F} (hm : x.firstMoment 
   induction hS with
   | gen h => exact gen _ h
   | bot => exact subEqZero_17 x
-  | inf a b ha hb => exact (weierstrassPIdentity _ _ _ a b ha hb).2
-  | sup a b ha hb => exact (weierstrassPIdentity _ _ _ a b ha hb).1
+  | inf a b ha hb => exact (argumentInProof_523 _ _ _ a b ha hb).2
+  | sup a b ha hb => exact (argumentInProof_523 _ _ _ a b ha hb).1
   | map t a ha => exact evalDistinct _ _ t _ a ha
   | @comap ι κ _ _ t B b hb =>
     have h₀ := evalDistinct _ _ t ⊤ (.top ι) (top ι)
     have h₁ := subLeComap x t B
-    have h₂ := (weierstrassPIdentity _ _ _ b ((GeneratedBy.top ι).map t) hb h₀).2
+    have h₂ := (argumentInProof_523 _ _ _ b ((GeneratedBy.top ι).map t) hb h₀).2
     have h₃ := le _ _ (b.comap t)
     have h₄ := top ι
     linarith
@@ -188,11 +188,11 @@ theorem matrixEqZero_56 {𝒰 : Set (M.Sub Unit)} {x : M.F} (hm : x.firstMoment 
   have step : ∀ a, conePairing (L2Filtration.ofLatticeElement (y.step a)) x = 0 := fun a => by
     refine abs_nonpos_iff.1 (le_of_forall_pos_le_add fun ε hε => ?_)
     have hn : 0 < radius x + 1 := by linarith [valueNonneg x]
-    obtain ⟨S, hS, isOpenMemTarget⟩ := hy a ((ε / (radius x + 1)) ^ 2) (by positivity)
+    obtain ⟨S, hS, argumentInProof_479⟩ := hy a ((ε / (radius x + 1)) ^ 2) (by positivity)
     have h₁ := matrixLeDist_2 x (L2Filtration.ofLatticeElement (y.step a)) (L2Filtration.ofLatticeElement S)
     rw [matrixIdentity x (L2Filtration.ofLatticeElement S), ← matrixIdentity_250, h S hS, sub_zero, matrixIdentity] at h₁
-    rw [← L2Filtration.distIdentity_19] at isOpenMemTarget
-    have h₂ := (lt_div_iff₀ hn).1 (lt_of_pow_lt_pow_left₀ 2 (by positivity) isOpenMemTarget)
+    rw [← L2Filtration.distIdentity_19] at argumentInProof_479
+    have h₂ := (lt_div_iff₀ hn).1 (lt_of_pow_lt_pow_left₀ 2 (by positivity) argumentInProof_479)
     nlinarith [dist_nonneg (x := L2Filtration.ofLatticeElement (y.step a)) (y := L2Filtration.ofLatticeElement S)]
   simp [matrixIdentity x, L2Filtration.integrableEqStep y, step, hm]
 

@@ -94,8 +94,8 @@ private theorem resIdentity_32 {A : SubmoduleMaskElimMaskData} (P : A.PrImpl) (y
   rw [SubmoduleMaskElimMaskData.resIdentity_2, ← SubmoduleMaskElimMaskData.resIdentity_9, SubmoduleMaskElimMaskData.resIdentity_3]
 
 theorem levelFree : HeightTransferCondition_56 := by
-  intro algebraMapGt A n S 𝒜 _ _ F I₀ I g y e p m m' levelInProof free
-  refine (algebraMapGt S).mono ((algebraMapGt S).and levelInProof free) le_rfl fun P _ ⟨hx, E, hE, Γ, V, hV, fix⟩ => ?_
+  intro argumentInProof_449 A n S 𝒜 _ _ F I₀ I g y e p m m' levelInProof free
+  refine (argumentInProof_449 S).mono ((argumentInProof_449 S).and levelInProof free) le_rfl fun P _ ⟨hx, E, hE, Γ, V, hV, fix⟩ => ?_
   obtain ⟨x, hfix, hd⟩ := hx E hE
   have hr : A.resInProof P (g • y) = g • A.resInProof P y := SubmoduleMaskElimMaskData.resIdentity_5 P g y
   have hd' : dist (g • A.resInProof P y) (g • x) ≤ e := by rwa [_root_.dist_smul]

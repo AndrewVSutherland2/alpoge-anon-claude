@@ -51,8 +51,8 @@ theorem subringCore (n1 : submoduleMatrix) (t1 : SiegelModularVarieties.ElimPoly
     fun i j => (hP.hBallGt i j).imp fun _ x => ⟨x.1, fun w h => x.2 w (constantCoeffEqAdd h)⟩⟩
   obtain ⟨R⟩ := coreInProof_25 _ _ s t U _ C _ _ a hP
   obtain ⟨X⟩ := coreInProof_28 _ _ s t U _ C _ _ a hP R
-  obtain ⟨u, hu, S, Γ, 𝔥, E, -, evalEqFderiv, cn, -, sec, -, lie, matrixEqExp, hE, logHeightLeFinrank⟩ := core _ _ s t U _ C _ _ a hP X
-  obtain ⟨V, hV⟩ := mon D c M a₀ ρ₀ TotalDegreeValuationSubringCondition matrixInProof_24 h₁ h₂ integrableGt _ _ _ S Γ evalEqFderiv cn
+  obtain ⟨u, hu, S, Γ, 𝔥, E, -, argumentInProof_463, cn, -, sec, -, lie, matrixEqExp, hE, logHeightLeFinrank⟩ := core _ _ s t U _ C _ _ a hP X
+  obtain ⟨V, hV⟩ := mon D c M a₀ ρ₀ TotalDegreeValuationSubringCondition matrixInProof_24 h₁ h₂ integrableGt _ _ _ S Γ argumentInProof_463 cn
   have b1Impl : ∀ u ∈ X.Δ, u ∈ ball (0 : ℂ) 1 := fun u h => ball_subset_ball (min_le_right _ _) (X.sub h)
   have hS := fun u (h : u ∈ X.Δ) => (congrArg c.pt (X.valuationBound_9 u h)).trans (bjImpl u (b1Impl u h)).2.1
   have minpolyIdentity := (top D c M a₀ ρ₀ TotalDegreeValuationSubringCondition matrixInProof_24 h₁ h₂ integrableGt _ Γ V 𝔥 E _ (bjImpl u (b1Impl u hu)).1 · hV lie matrixEqExp logHeightLeFinrank rfl)

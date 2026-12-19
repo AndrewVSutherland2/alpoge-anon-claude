@@ -16,8 +16,8 @@ open scoped nonZeroDivisors
 
 namespace ArithmeticAbelianHeightsCondition_12
 
-theorem logHeightBound_3 {n z P Q E logLeNatAbs : ℝ} (hE : 0 < E) (hQ : 0 < Q) (hP : 0 ≤ P) (hlg : 0 ≤ logLeNatAbs)
-    (h : E * n ≤ -z) : n * P / Q * logLeNatAbs ≤ -(z * P / (E * Q)) * logLeNatAbs := by
+theorem logHeightBound_3 {n z P Q E argumentInProof_481 : ℝ} (hE : 0 < E) (hQ : 0 < Q) (hP : 0 ≤ P) (hlg : 0 ≤ argumentInProof_481)
+    (h : E * n ≤ -z) : n * P / Q * argumentInProof_481 ≤ -(z * P / (E * Q)) * argumentInProof_481 := by
   have e1 : n * P / Q = (E * n) * P / (E * Q) := by
     field_simp
   rw [e1, show -(z * P / (E * Q)) = (-z) * P / (E * Q) by ring]

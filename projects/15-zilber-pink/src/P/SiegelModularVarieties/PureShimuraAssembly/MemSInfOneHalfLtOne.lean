@@ -40,9 +40,9 @@ theorem generalPositionEqOne (h : C.subalgebraInProof k y) : ∃ k₀, H.IsField
   exact ⟨_, ⟨h.1, .of_injective (IntermediateField.inclusion (l k h)).toLinearMap (IntermediateField.inclusion_injective (l k h)),
     IntermediateField.mem_sInf.2 fun _ a => a.2.2.1, fun i j => IntermediateField.mem_sInf.2 fun _ a => a.2.2.2 i j⟩, l⟩
 
-theorem ht : SubIffHscalarCondition := fun S sz idealMembership D => by
+theorem ht : SubIffHscalarCondition := fun S sz argumentInProof_477 D => by
   obtain ⟨c, sz⟩ := sz D
-  obtain ⟨c', idealMembership⟩ := idealMembership D
+  obtain ⟨c', argumentInProof_477⟩ := argumentInProof_477 D
   refine ⟨(c + 2) * (c' + 3), fun y k N hk hN => or_iff_not_imp_right.2 fun no => ?_⟩
   obtain ⟨k₀, g⟩ := generalPositionEqOne hk
   haveI := hk.2.1
@@ -73,7 +73,7 @@ theorem ht : SubIffHscalarCondition := fun S sz idealMembership D => by
     induction n with
     | zero => exact lmulInProof h le_rfl (by rw [pow_zero, mul_one]; exact le_add_of_nonneg_right (by positivity))
     | succ n ih =>
-      refine lmulInProof (sz y k₀ _ g.1 ((idealMembership y k₀ N _ A g hN ih a1).resolve_right fun ⟨U, X, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩ =>
+      refine lmulInProof (sz y k₀ _ g.1 ((argumentInProof_477 y k₀ N _ A g hN ih a1).resolve_right fun ⟨U, X, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩ =>
         no ⟨U, X, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow.trans (pow_le_pow_right₀ (by linarith) (by omega))⟩)) le_rfl ?_
       have := ih.1
       refine (mul_le_mul_of_nonneg_right ((le_div_iff₀' two_pos).2 a2) (by positivity)).trans_eq ?_

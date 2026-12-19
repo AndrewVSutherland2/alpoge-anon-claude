@@ -14,11 +14,11 @@ def PrimrecSuccBaseCondition (X : Set S.Dir) : Prop := ∃ t, FieldCharZeroCharZ
 def SubalgebraBaseCondition (q : F → F) (base : Set F) (d : S.Dir) : Prop :=
   ∃ R : Subalgebra K F, (∀ g ∈ base, g ∈ R ∧ g⁻¹ ∈ R) ∧
     ∀ g ∈ R, D g ∈ R ∧ S.δ d g ∈ R ∧ q g ∈ R ∧ 0 ≤ ord (S.w d g)
-def ValuationPlaceCondition (q : F → F) (algebraMapIff : Set F) (d : S.Dir) : Prop :=
+def ValuationPlaceCondition (q : F → F) (argumentInProof_450 : Set F) (d : S.Dir) : Prop :=
   ∃ v : Valuation F Γ, PlaceImpl K v ∧ (∃ t, ord (v t) = 1) ∧
     (∀ g, D g ≠ 0 → (0 ≤ ord (v g) → 0 ≤ ord (v (D g))) ∧ -1 ≤ ord (v (D g)) - ord (v g)) ∧
     (∀ g, v (S.δ d g) ≤ v g ∧ v (q g) ≤ v g ^ 2) ∧
-    ∀ g ∈ algebraMapIff, ord (S.w d g) = ord (v g) ∧ (S.w d g ≤ 1 → v g ≤ 1)
+    ∀ g ∈ argumentInProof_450, ord (S.w d g) = ord (v g) ∧ (S.w d g ≤ 1 → v g ≤ 1)
 
 variable (D) in
 structure ValuationEvalCondition (base : Set F) (T : (F → F) → (F → F) → Set F) where

@@ -194,7 +194,7 @@ theorem idealEqComap_2 (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (mv
   exact ⟨ξ, fun z => g.map (ξ z) * W.E j (w z), rfl, rfl, h.mono fun z h => ⟨⟨h.1, rfl⟩, h.2⟩⟩
 omit A
 
-theorem ballContinuousAt (cmp : IntermediateFieldGeneralType) (evalEqFderiv : SubringCharZeroCondition) (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (imp : EtaleNhdsCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (pt : SubmoduleCondition_6) (reg : IsOfFinAddOrderLinearIndependent) (commuteIff : SubmoduleMatrixSubringCondition)
+theorem ballContinuousAt (cmp : IntermediateFieldGeneralType) (argumentInProof_463 : SubringCharZeroCondition) (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (imp : EtaleNhdsCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (pt : SubmoduleCondition_6) (reg : IsOfFinAddOrderLinearIndependent) (commuteIff : SubmoduleMatrixSubringCondition)
     (conn : IntegralLieConnections.ClosureIsPreconnectedCondition) : PlaceMaxPrimeCondition := fun D C s K W l H N A G => by
   have k : ∀ j (𝔪 : MaximalSpectrum (W.S j)), ∃ (a : DomIsDomainIsUnitSubringData C s K N) (φ : _) (g : _), W.EtaleLamEtaleSubsemiringDepToData a j φ g ∧
       ∃ q : Ideal a.R, q.IsPrime ∧ q.comap φ = 𝔪.asIdeal := fun j 𝔪 => by
@@ -210,7 +210,7 @@ theorem ballContinuousAt (cmp : IntermediateFieldGeneralType) (evalEqFderiv : Su
     have := idealEqComap_2 A aevalEqPolynomial mvPolynomialEval_4 imp pt conn (RingHom.Etale.stableUnderComposition _ _ a e3Impl) (existsSubsemiringDepUnits b η) _ (RingHom.ker_isPrime y')
     rwa [RingHom.comap_ker, ← RingHom.comp_assoc, c, x0] at this
   choose a φ g h1 h2 using k
-  choose E hE using fun j => (evalEqFderiv _ _ (fun 𝔪 => (a j 𝔪).R) (φ j) fun 𝔪 => (h1 j 𝔪).etaleLam.1).2 ⊥ fun 𝔪 m _ => ⟨⟨𝔪, m⟩, h2 j _⟩
+  choose E hE using fun j => (argumentInProof_463 _ _ (fun 𝔪 => (a j 𝔪).R) (φ j) fun 𝔪 => (h1 j 𝔪).etaleLam.1).2 ⊥ fun 𝔪 m _ => ⟨⟨𝔪, m⟩, h2 j _⟩
   obtain ⟨𝒢, ok⟩ : ∃ 𝒢, W.IsAlgClosedSubringCondition_2 N 𝒢 := ⟨⋃ j, a j '' E j, Set.finite_iUnion fun j => (E j).finite_toSet.image _, fun _ m =>
     (Set.mem_iUnion.1 m).imp fun j ⟨𝔪, _, e⟩ => e ▸ ⟨_, _, h1 j 𝔪⟩, fun j k _ _ x => by
       obtain ⟨𝔪, m, y, e⟩ := hE j k x fun _ z => (congrArg x z).trans x.map_zero

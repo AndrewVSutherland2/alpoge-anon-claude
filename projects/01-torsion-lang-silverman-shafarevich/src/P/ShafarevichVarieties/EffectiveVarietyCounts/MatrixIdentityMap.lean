@@ -23,7 +23,7 @@ theorem DegreeEqOneIffMulEqZeroIffRightTheory.toPIdentity {Ω R R' : Type} [Fiel
       (top_unique (h'.2.ge.trans (adjoin.mono _ _ _ fun w ⟨i, j, a⟩ => ⟨i, by simp [a, (z i).1 (k i)]⟩))) fun f => by simp
 
 theorem matrixIdentityMap : ConductorGenConditionEffectiveData → IdealBirationalCaseCondition → IdealCardCondition_2 → IdealAlgebraicClosureCondition → NumberFieldIsAlgClosureCondition_4 → CharZeroIsAlgClosureCondition → ComputableSizedCondition_2.ComputableNumberFieldCondition := by
-  intro o ⟨c₁, p₁, h₁⟩ ⟨c₂, p₂, h₂⟩ ⟨c₃, p₃, h₃⟩ ⟨c₄, p₄, h₄⟩ mapDomainEqDegree
+  intro o ⟨c₁, p₁, h₁⟩ ⟨c₂, p₂, h₂⟩ ⟨c₃, p₃, h₃⟩ ⟨c₄, p₄, h₄⟩ argumentInProof_483
   have ad := fun f g a b => ((o.searchInProof f g).2 a b).1
   have matrixIdentity_5 := fun f g a b => ((o.searchInProof f g).2 a b).2.1
   refine ⟨fun σ => c₁ σ + (c₂ σ + (c₄ (σ + c₃ σ) * (2 * c₃ σ + 1) + c₃ σ * c₃ σ)), ad _ _ p₁ (ad _ _ p₂ (ad _ _ (matrixIdentity_5 _ _ (p₄.comp (ad _ _ .id p₃))
@@ -52,13 +52,13 @@ theorem matrixIdentityMap : ConductorGenConditionEffectiveData → IdealBiration
   have a2 : Nat.card (R ≃ₐ[AlgebraicClosure K] R) ≤ c₃ σ := by rw [ENat.card_eq_coe_natCard] at a1; exact_mod_cast a1
   have m0 := Nat.mul_pos (Nat.card_pos (α := R ≃ₐ[AlgebraicClosure K] R)) mvPolynomialInProof
   obtain ⟨𝓛, l1, l2Impl⟩ := h₄ (σ + c₃ σ) K (AlgebraicClosure K) _ (by omega) m0
-  have totalDegreeIffEval : ∀ {I : Ideal (AddSubmonoidSubmoduleCarrier N K)} {x : Fin N → R} {W : IntermediateField K R}, IsFunctionField (I.map (map (algebraMap K (AlgebraicClosure K)))) x →
+  have argumentInProof_518 : ∀ {I : Ideal (AddSubmonoidSubmoduleCarrier N K)} {x : Fin N → R} {W : IntermediateField K R}, IsFunctionField (I.map (map (algebraMap K (AlgebraicClosure K)))) x →
       W = adjoin K {w | ∃ i j, w = x i / x j} → ∃ y : Fin N → W, IsFunctionField (I.map (map (algebraMap K K))) y :=
     fun h w => transitionMapImpl h (o.field N K _ _).1 (fun f m q c => CardCondition_7.submoduleMemSubring q c _) w
   obtain ⟨U, u1, primrecGtUnpair⟩ := comapEqValuation (p := fun (I : Ideal (AddSubmonoidSubmoduleCarrier N K)) (W : IntermediateField K R) => IsSmoothIsSaturatedCondition n d S I ∧ ∃ x : Fin N → R,
       IsFunctionField (I.map (map (algebraMap K (AlgebraicClosure K)))) x ∧ W = adjoin K {w | ∃ i j, w = x i / x j})
-    (mapDomainEqDegree K (AlgebraicClosure K) R _ _ (c₃ σ) 𝓛 (fun L r => l2Impl L (r.trans (Nat.cast_le.2 le_add_self))) a1
-      (fun W ⟨I, _, x, h, w⟩ => ⟨(totalDegreeIffEval h w).elim fun y q => CardCondition_7.intermediateFieldEqTop_2 q.2, fun a q => by
+    (argumentInProof_483 K (AlgebraicClosure K) R _ _ (c₃ σ) 𝓛 (fun L r => l2Impl L (r.trans (Nat.cast_le.2 le_add_self))) a1
+      (fun W ⟨I, _, x, h, w⟩ => ⟨(argumentInProof_518 h w).elim fun y q => CardCondition_7.intermediateFieldEqTop_2 q.2, fun a q => by
           obtain ⟨b, r⟩ := aMemIntermediateField h (q.algHom W.val) (IntermediateFieldSubgroupEquiv.mvPolynomialEqEval (w.le a.2))
           exact mem_bot.2 ⟨b, Subtype.ext r⟩, top_unique (h.2.ge.trans (adjoin.mono _ _ _ fun r m => w.ge (subset_adjoin _ _ m)))⟩)
       fun W ⟨I, g, x, h, w⟩ W' ⟨I', g', x', h', w'⟩ O τ α β q i c a b => o.effectiveInProof_11 N n d K _ R S I I' x x' O τ α β g g' h h' (by
@@ -69,8 +69,8 @@ theorem matrixIdentityMap : ConductorGenConditionEffectiveData → IdealBiration
   refine ⟨U, ackBound (abs_nonneg _) k1Impl k2Impl a2 l1 u1, fun I g ⟨R', _, _, x, x', h, h'⟩ => ?_⟩
   obtain ⟨e⟩ := DegreeEqOneIffMulEqZeroIffRightTheory.toPIdentity h' hz
   obtain ⟨I', m, -, y, q, w⟩ := primrecGtUnpair I _ ⟨g, _, valuationStrictBound e h, rfl⟩
-  obtain ⟨s, s1⟩ := totalDegreeIffEval (valuationStrictBound e h) rfl
-  obtain ⟨s', s2⟩ := totalDegreeIffEval q w
+  obtain ⟨s, s1⟩ := argumentInProof_518 (valuationStrictBound e h) rfl
+  obtain ⟨s', s2⟩ := argumentInProof_518 q w
   exact ⟨I', m, _, _, _, s, s', s1, s2⟩
 
 end ProjectiveVarieties.C

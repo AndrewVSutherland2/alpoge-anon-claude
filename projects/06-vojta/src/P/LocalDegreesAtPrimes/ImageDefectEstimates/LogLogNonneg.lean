@@ -181,7 +181,7 @@ theorem logLogNonneg : PrimesIntegralIdentityCondition_6 := by
     have argumentInProof_397 := PadicValIntENNRealTheory.LogDegCondition_2.logNonneg_19 E.H E.sumR hR
     have hsq : 0 ≤ (E.sumR : ℝ) ^ 2 := sq_nonneg _
     have factorialBound := mul_nonneg hsq argumentInProof_397
-    have mapDomainEqDegree := mul_le_mul_of_nonneg_left twist hL
+    have argumentInProof_483 := mul_le_mul_of_nonneg_left twist hL
     rw [degLog]
     nlinarith
 

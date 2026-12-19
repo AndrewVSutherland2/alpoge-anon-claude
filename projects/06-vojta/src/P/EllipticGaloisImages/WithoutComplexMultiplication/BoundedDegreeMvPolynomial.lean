@@ -243,15 +243,15 @@ theorem logBound_326 (hp : 0 < p) (h : MDiff f) (fd : τ ∈ ModularGroup.fd) {�
     have := ModularGroup.three_le_four_mul_im_sq_of_mem_fd fd
     nlinarith [τ.im_pos]
   have maxNonnegative := (abs_le.1 (cardCondition_2.2.2.1 τ fd)).1
-  have fromBlocksIdentity : ∀ w ∈ Metric.closedBall (τ : ℂ) (1 / 4), 1 / 2 ≤ w.im ∧ w.im ≤ τ.im + 1 / 4 := fun w hw => by
+  have argumentInProof_473 : ∀ w ∈ Metric.closedBall (τ : ℂ) (1 / 4), 1 / 2 ≤ w.im ∧ w.im ≤ τ.im + 1 / 4 := fun w hw => by
     have := abs_le.1 ((Complex.abs_im_le_norm (w - τ)).trans (mem_closedBall_iff_norm.1 hw))
     rw [Complex.sub_im, coe_im] at this
     constructor <;> linarith
   have c1 := Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le (f := fun z => f (ofComplex z))
     (c := τ) (R := 1 / 4) (C := exp (K * (log⁺ ‖modularFormDiscriminant τ‖ + 110000 + l))) μ (by norm_num)
     (DifferentiableOn.diffContOnCl_ball (UpperHalfPlane.mdifferentiable_iff.1 h) fun w hw =>
-      lt_of_lt_of_le (by norm_num) (fromBlocksIdentity w hw).1) fun w hw => by
-      obtain ⟨w1Impl, w2Impl⟩ := fromBlocksIdentity w (Metric.sphere_subset_closedBall hw)
+      lt_of_lt_of_le (by norm_num) (argumentInProof_473 w hw).1) fun w hw => by
+      obtain ⟨w1Impl, w2Impl⟩ := argumentInProof_473 w (Metric.sphere_subset_closedBall hw)
       rw [ofComplex_apply_of_im_pos (show 0 < w.im by linarith)]
       generalize hvImpl : (⟨w, _⟩ : ℍ) = v
       rw [show w.im = v.im by rw [← hvImpl]; rfl] at w1Impl w2Impl

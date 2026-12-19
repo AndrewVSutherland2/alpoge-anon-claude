@@ -91,9 +91,9 @@ theorem matrixBound_218 (h2 : 2 ≤ N.card) {s : OnePoint K} (hs : s ∉ N) {ξ 
 
 theorem tendstoGtAtTop_81 (η : submonoidEnd Λ M) : ∃ (f : ℕ → ℕ) (c : ℕ → SaturatedFiltration M), Tendsto f atTop atTop ∧
     Tendsto (fun n => (c n).submonoidEnd_3 Λ (f n)) atTop (𝓝 η) := by
-  choose f hf c _ isOpenMemTarget _ using fun n : ℕ => η.isAdmissibleEqRange η (Nat.one_div_pos_of_nat (n := n)) n
+  choose f hf c _ argumentInProof_479 _ using fun n : ℕ => η.isAdmissibleEqRange η (Nat.one_div_pos_of_nat (n := n)) n
   refine ⟨f, c, tendsto_atTop_mono hf tendsto_id, tendsto_iff_dist_tendsto_zero.2 ?_⟩
-  exact squeeze_zero (fun _ => dist_nonneg) (fun n => (dist_comm _ _).trans_le (isOpenMemTarget n))
+  exact squeeze_zero (fun _ => dist_nonneg) (fun n => (dist_comm _ _).trans_le (argumentInProof_479 n))
     tendsto_one_div_add_atTop_nhds_zero_nat
 
 theorem matrixBound_86 {h : submonoidEnd Λ M} (hh : Tendsto (eNNRealIdentity Λ N z) atTop (𝓝 h)) (h2 : 2 ≤ N.card) {s : OnePoint K}

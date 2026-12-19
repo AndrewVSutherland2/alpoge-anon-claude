@@ -49,11 +49,11 @@ theorem sizeBound (n : ℕ) : ∀ c : σ → ℚ, (Finset.univ.filter fun s => c
     · push Not at q
       obtain ⟨r, hr⟩ := q
       have tendstoGtAtTop : 0 < a r := (c0 r).trans_lt hr
-      obtain ⟨m, hm, aevalEqZero⟩ := (Finset.univ.filter fun s => 0 < a s).exists_min_image (fun s => c s / a s) ⟨r, by simpa using tendstoGtAtTop⟩
+      obtain ⟨m, hm, argumentInProof_447⟩ := (Finset.univ.filter fun s => 0 < a s).exists_min_image (fun s => c s / a s) ⟨r, by simpa using tendstoGtAtTop⟩
       have m0 : 0 < a m := by simpa using hm
       have t0 : 0 ≤ c m / a m := div_nonneg (c0 m) m0.le
       refine (ih _ ((Finset.card_lt_card ?_).trans_eq hn) (c - (c m / a m) • a) rfl (fun s => ?_) (smImpl _)).imp fun c' k =>
-        ⟨k.1, k.2.trans (line _ t0 ((aevalEqZero r (by simpa using tendstoGtAtTop)).trans ((div_le_one tendstoGtAtTop).2 hr.le)))⟩
+        ⟨k.1, k.2.trans (line _ t0 ((argumentInProof_447 r (by simpa using tendstoGtAtTop)).trans ((div_le_one tendstoGtAtTop).2 hr.le)))⟩
       · refine (Finset.ssubset_iff_of_subset fun s => ?_).2 ⟨m, ?_, ?_⟩
         · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           exact fun h z => h (by simp [z, ha.2 s z])
@@ -62,7 +62,7 @@ theorem sizeBound (n : ℕ) : ∀ c : σ → ℚ, (Finset.univ.filter fun s => c
         · simp [m0.ne']
       · rw [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, sub_nonneg]
         by_cases p : 0 < a s
-        · exact (le_div_iff₀ p).1 (aevalEqZero s (by simpa using p))
+        · exact (le_div_iff₀ p).1 (argumentInProof_447 s (by simpa using p))
         · exact (mul_nonpos_of_nonneg_of_nonpos t0 (not_lt.1 p)).trans (c0 s)
 
 theorem natDegreeEqZeroLocus [Nonempty σ] : ∃ c : σ → ℚ, (∀ s, 0 ≤ c s) ∧ ∑ s, c s = 1 ∧
@@ -76,10 +76,10 @@ theorem natDegreeEqZeroLocus [Nonempty σ] : ∃ c : σ → ℚ, (∀ s, 0 ≤ c
     · rintro _ ⟨c, k, rfl⟩
       exact Set.mem_iUnion.2 ⟨_, c, k, rfl, rfl⟩
   obtain ⟨c₀, k₀, -⟩ := sizeBound L _ (Pi.single (Classical.arbitrary σ) 1) rfl (fun s => by rw [Pi.single_apply]; positivity) (by simp)
-  obtain ⟨_, ⟨c, k, rfl⟩, aevalEqZero⟩ := Set.exists_min_image _ id fin ⟨_, c₀, k₀, rfl⟩
+  obtain ⟨_, ⟨c, k, rfl⟩, argumentInProof_447⟩ := Set.exists_min_image _ id fin ⟨_, c₀, k₀, rfl⟩
   refine ⟨c, k.1, k.2.1, fun d d0 d1 => ?_⟩
   obtain ⟨d', k', le⟩ := sizeBound L _ d rfl d0 d1
-  exact (aevalEqZero _ ⟨d', k', rfl⟩).trans le
+  exact (argumentInProof_447 _ ⟨d', k', rfl⟩).trans le
 end ProjectiveVarieties.K.LieCastCondition
 
 namespace ProjectiveVarieties.K
@@ -88,11 +88,11 @@ open LieCastCondition
 theorem linearCombinationKey : ProjectiveVarietiesCondition_28 := by
   intro ι σ _ _ _ w
   classical
-  obtain ⟨c, c0, c1, aevalEqZero⟩ := natDegreeEqZeroLocus (Fintype.linearCombination ℚ w)
+  obtain ⟨c, c0, c1, argumentInProof_447⟩ := natDegreeEqZeroLocus (Fintype.linearCombination ℚ w)
   refine ⟨c, c0, c1, fun t => ?_⟩
   have key : ∀ ε : ℚ, 0 ≤ ε → ε ≤ 1 → (∑ s, c s • w s) ⬝ᵥ (∑ s, c s • w s) ≤
       ((∑ s, c s • w s) + ε • (w t - ∑ s, c s • w s)) ⬝ᵥ ((∑ s, c s • w s) + ε • (w t - ∑ s, c s • w s)) := fun ε e0 e1 => by
-    have := aevalEqZero (c + ε • (Pi.single t 1 - c)) (fun s => by
+    have := argumentInProof_447 (c + ε • (Pi.single t 1 - c)) (fun s => by
       have : (0 : ℚ) ≤ (Pi.single t 1 : σ → ℚ) s := by rw [Pi.single_apply]; positivity
       simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
       nlinarith [mul_nonneg e0 this, mul_nonneg (sub_nonneg.2 e1) (c0 s)])

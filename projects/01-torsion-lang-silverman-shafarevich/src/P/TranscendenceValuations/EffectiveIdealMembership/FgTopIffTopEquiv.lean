@@ -61,13 +61,13 @@ theorem logLeFinrank {n m v : ℕ} (m0 : 0 < m) {s : R} (hs : s ∈ S m) (s0 : s
   obtain ⟨J, hJImpl⟩ := eventually_atTop.1 hvImpl
   obtain ⟨a, singleIdentity, lab_2⟩ : ∃ a, e ≤ a ∧ J ≤ a := ⟨e + J, by omega, by omega⟩
   let g : Fin e × (Fin n → Fin a) → Fin (n + 1) →₀ ℕ := fun γ => Finsupp.equivFunOnFinite.symm (l.insertNth (α := fun _ => ℕ) γ.1 fun i => γ.2 i)
-  have existsCastSubmatrix : ∀ γ, g γ l = γ.1 := fun γ => by simp [g]
+  have argumentInProof_466 : ∀ γ, g γ l = γ.1 := fun γ => by simp [g]
   have valuationLtIsAlgebraic : ∀ γ i, g γ (l.succAbove i) = γ.2 i := fun γ i => by simp [g]
   have ga : ∀ γ i, g γ i ≤ a := fun γ i => by
     refine Fin.succAboveCases l ?_ (fun i => ?_) i
-    · rw [existsCastSubmatrix]; exact γ.1.2.le.trans singleIdentity
+    · rw [argumentInProof_466]; exact γ.1.2.le.trans singleIdentity
     · rw [valuationLtIsAlgebraic]; exact (γ.2 i).2.le
-  have gi : Function.Injective g := fun γ γ' h => Prod.ext (Fin.ext (by rw [← existsCastSubmatrix, h, existsCastSubmatrix])) (funext fun i => Fin.ext (by rw [← valuationLtIsAlgebraic, h, valuationLtIsAlgebraic]))
+  have gi : Function.Injective g := fun γ γ' h => Prod.ext (Fin.ext (by rw [← argumentInProof_466, h, argumentInProof_466])) (funext fun i => Fin.ext (by rw [← valuationLtIsAlgebraic, h, valuationLtIsAlgebraic]))
   have mem : ∀ γ, (s ^ a) ^ (n + 1) * aeval w (monomial (g γ) (1 : K)) ∈ S ((n + 1) * (a * m)) := fun γ => by
     have := prodMemCard_8 S h1 hm Finset.univ (fun i => s ^ a * w i ^ g γ i) (a * m) fun i => by
       have p := hm _ _ _ _ (powMemMul_5 S h1 hm hs (a - g γ i)) (powMemMul_5 S h1 hm (hw i) (g γ i))
@@ -86,7 +86,7 @@ theorem logLeFinrank {n m v : ℕ} (m0 : 0 < m) {s : R} (hs : s ∈ S m) (s0 : s
       by_contra q
       refine (he _ z q).not_gt ((degreeOf_lt_iff e0).2 fun α hα => ?_)
       obtain ⟨γ, -, hγ⟩ := Finset.mem_biUnion.1 (support_sum hα)
-      rw [Finset.mem_singleton.1 (support_monomial_subset (support_smul hγ)), existsCastSubmatrix]
+      rw [Finset.mem_singleton.1 (support_monomial_subset (support_smul hγ)), argumentInProof_466]
       exact γ.1.2
     exact Fintype.linearIndependent_iff.1 ((basisMonomials (Fin (n + 1)) K).linearIndependent.comp g gi) c (by simpa using q)
   have k := li.cardinal_le_rank.trans (hJImpl _ (lab_2.trans (by nlinarith [Nat.le_mul_of_pos_right a m0])))

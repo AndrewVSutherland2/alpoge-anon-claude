@@ -175,7 +175,7 @@ theorem mvPolynomialLeValuationSubring (hc : Lie.PtsBijOnCondition) : UniformBou
   · rintro (_ | k)
     exacts [((hA c₀ v hvImpl.1).pow _).div (hπ v hvImpl.1) hvImpl.2.2, (hA k v hvImpl.1).div (hA c₀ v hvImpl.1) (hNeInProof v hvImpl)]
   · obtain ⟨R, hR⟩ := hK.isBounded.exists_norm_le
-    obtain ⟨𝒞, fin, evalEqFderiv, low⟩ := hB.low
+    obtain ⟨𝒞, fin, argumentInProof_463, low⟩ := hB.low
     choose! b hb using fun a ha => (low a ha).elim fun Θ x => evalLeK c hM hT hTMembership ((2 + R) ^ (𝒰.card + 1)) x.1 x.2
     obtain ⟨b₀, b1Impl⟩ := (fin.image b).bddAbove
     have sub : c.cd '' (closedBall 0 b₀ ∩ D.X) ⊆ c.Ω := by rintro _ ⟨y, hy, rfl⟩; exact (c.bij.2 y hy.2).1
@@ -184,7 +184,7 @@ theorem mvPolynomialLeValuationSubring (hc : Lie.PtsBijOnCondition) : UniformBou
       (((isCompact_closedBall 0 b₀).inter_right (hc _ _ _ D.mem).2.2.2.1).image_of_continuousOn
         (c.analyticAtGtPolynomial.2.mono Set.inter_subset_right)) (continuousOn_pi.2 fun k => (hA k).continuousOn.mono sub) 𝒰
       ((2 + R) ^ (𝒰.card + 1)), fun v hvImpl hx => ?_⟩
-    obtain ⟨γ, hγ, q, hq, m⟩ := evalEqFderiv _ hvImpl.2.1
+    obtain ⟨γ, hγ, q, hq, m⟩ := argumentInProof_463 _ hvImpl.2.1
     have le : ∀ k ∈ 𝒰, ‖θ (c.pt (a ⟨γ, hγ⟩ v))‖ ≤ (2 + R) ^ (𝒰.card + 1) * ‖θ (c.pt (a ⟨γ, hγ⟩ v)) k‖ := fun k hk =>
       (normIff_9 (pr _ v hvImpl.1)).2 (((normLeElimCard hc₀ hvImpl.2).2 k hk).trans (by gcongr; exact hR _ hx))
     refine ⟨⟨γ, hγ⟩, trivial, ?_⟩

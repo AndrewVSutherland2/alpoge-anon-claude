@@ -72,12 +72,12 @@ theorem subtypeGt_3 (uniformPoints_7 : MvPolynomialTotalDegreeCondition_11) (bas
   have bs := (C.base 3 three_pos dvd_rfl).1
   have nz := casesZero.and ((analyticAtGtPolynomial _ (bs.differentiableAtGtTop i)).continuousAt.eventually_ne z0)
   obtain ⟨κ, wt⟩ := bs.full
-  have existsNumberFieldFinrank := (uniformPoints_7 D C p e.v κ M wt L.1 L.2.1).1
-  obtain ⟨m, G, instLogDetMax, hG⟩ := baseMvPolynomial D C κ M n φ i s wt L.1 L.2.1 ((existsNumberFieldFinrank n φ).1 isHomogeneousIdentity) _ casesZero.self_of_nhds z0
+  have argumentInProof_468 := (uniformPoints_7 D C p e.v κ M wt L.1 L.2.1).1
+  obtain ⟨m, G, instLogDetMax, hG⟩ := baseMvPolynomial D C κ M n φ i s wt L.1 L.2.1 ((argumentInProof_468 n φ).1 isHomogeneousIdentity) _ casesZero.self_of_nhds z0
   have : ∀ b, ∃ T, SubringDerivationMvPowerSeriesData (fun ζ => G b (w ζ) / C.θ 3 (w ζ) i ^ (n + m)) T ∧
       (T, fun ev => G b (y ev) / C.θ 3 (y ev) i ^ (n + m)) ∈ BSImpl e.w.V := fun b => by
     obtain ⟨isHomogeneousIdentity, R, r1, r2⟩ := hG b
-    obtain ⟨β, b0Impl, hUniformBoundsEqBy⟩ := (existsNumberFieldFinrank _ _).2 isHomogeneousIdentity
+    obtain ⟨β, b0Impl, hUniformBoundsEqBy⟩ := (argumentInProof_468 _ _).2 isHomogeneousIdentity
     obtain ⟨T, h0, hT⟩ := val _ _ hUniformBoundsEqBy
     have q : ∀ {y} {v : ℂ}, (β • G b) y / C.θ 3 y i ^ (n + m) = v → β⁻¹ * v = G b y / C.θ 3 y i ^ (n + m) := fun v => by
       rw [← v, Pi.smul_apply, smul_eq_mul, mul_div_assoc, inv_mul_cancel_left₀ b0Impl]
@@ -229,12 +229,12 @@ theorem aevalNeIdeal : YUConditionCondition := fun _ _ _ lx uniformPoints_7 base
       mulIdentity_465 (aevalIdentity_7 (isAlgebraicValuation a) _), mulVec_neg, mulVec_smul, ringHomMapMulVecEq, mulVec_smul, Matrix.mul_assoc, ← Matrix.mul_assoc _ _ F₀,
       show j⁻¹.map _ * comapIffValuation e j = _ from (map_mul (comapIffValuation e) _ _).symm, nonsing_inv_mul _ (analyticAtGtDet a), map_one, Matrix.one_mul] at this)⟩
   rw [pow_one] at ln ⊢
-  obtain ⟨ψ, rfl, -, bindEqAdd, hEvalIdentity_13⟩ := h2 c.R (subMemSubmodule c) x _ (subalgebraSubring matrixInProof_8) t'
+  obtain ⟨ψ, rfl, -, argumentInProof_452, hEvalIdentity_13⟩ := h2 c.R (subMemSubmodule c) x _ (subalgebraSubring matrixInProof_8) t'
   clear h2 u₀ finiteIndexInProof_14 v
   obtain ⟨ψ', a1, a2, hAevalIdentity_237, aevalIdentity_6⟩ := matrixZeroSmul D C e.tosubmoduleInProof_7 _ _ g ξ y F₀ _ w rationalPointAlgebraicNumbersMem ln
   have a0 : ∀ r, ((ψ (ι r)).map e.w.V.subtype).constantCoeff = ξ r := fun r => congrArg Subtype.val (DFunLike.congr_fun hx r)
   obtain rfl := toPIdentityMapMul D C e.tosubmoduleInProof_7 _ _ g _ ψ' _ (fun r => (a0 r).trans (a1 r).symm) (fun b => (coeffEqSupport _ (map_isIntegral_int g.o
-    (NumberField.RingOfIntegers.isIntegral b))).trans ((congrArg _ (a0 _)).trans (a2 b).symm)) (aevalIdentity_55 E.valuationLtOne _ ι ht bindEqAdd) hAevalIdentity_237
+    (NumberField.RingOfIntegers.isIntegral b))).trans ((congrArg _ (a0 _)).trans (a2 b).symm)) (aevalIdentity_55 E.valuationLtOne _ ι ht argumentInProof_452) hAevalIdentity_237
   have co : matrixInProof_3.OverSpecOpensData c g.i (ι ∘ g.f) := fun x y F o => by
     obtain ⟨m, -, v, -⟩ := g.fr _ _ _ ((on _ _ _).1 o)
     have z : C.θ 3 y g.i ≠ 0 := fun z => bs.model.ne y m (funext fun j => (v j).symm.trans (mul_eq_zero_of_right _ z))

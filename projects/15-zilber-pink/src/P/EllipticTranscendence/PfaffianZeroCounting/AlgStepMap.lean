@@ -10,8 +10,8 @@ open Finset
 
 theorem algStepMap : CharZeroFamCondition → SubmoduleIsSaturatedCondition → SubmoduleCardCondition_2 := by
   classical
-  intro alg step c K m ι A μ _ _ _ S κ ρ L H IdealIndRenameBindData F pt P hs hb hm hκ tendstoGtAtTop r1
-  induction m generalizing ι μ S L H IdealIndRenameBindData F pt P with
+  intro alg step c K m ι A μ _ _ _ S κ ρ L H argumentInProof_476 F pt P hs hb hm hκ tendstoGtAtTop r1
+  induction m generalizing ι μ S L H argumentInProof_476 F pt P with
   | zero =>
     rcases P.eq_empty_or_nonempty with rfl | hP
     · exact ⟨∅, ⟨subset_rfl, by simp⟩, ⊥, by simp, by simp⟩
@@ -25,7 +25,7 @@ theorem algStepMap : CharZeroFamCondition → SubmoduleIsSaturatedCondition → 
   | succ m ih =>
     rcases P.eq_empty_or_nonempty with rfl | hP
     · exact ⟨∅, ⟨subset_rfl, by simp⟩, ⊥, by simp, by simp⟩
-    obtain ⟨L', H', finiteSet_12, F', pt', P', h1, h2, h3, h4, h5⟩ := step c K ι A μ S κ ρ L H IdealIndRenameBindData F pt P hs hb
+    obtain ⟨L', H', finiteSet_12, F', pt', P', h1, h2, h3, h4, h5⟩ := step c K ι A μ S κ ρ L H argumentInProof_476 F pt P hs hb
       (card_pos.1 (by omega)) hκ tendstoGtAtTop r1 hP
     obtain ⟨P'', h6Impl, V, h7, h8Impl⟩ := ih _ _ _ L' H' finiteSet_12 F' pt' P' h2 h3 (by omega)
       (hκ.trans Nat.lt_two_pow_self)

@@ -141,7 +141,7 @@ theorem distLeE_3 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponen
   rw [zero_add, add_zero] at lim
   refine ge_of_tendsto' lim fun j => ?_
   obtain ⟨y, S, S', hS, hS', hN, supportIdentity, ⟨Γ, Γ', c, c', hc, hc', rfl, rfl, hy⟩, he⟩ := h (2 ^ j)
-  have isOpenMemTarget := SumRangeAddCombTheory.distLePow_18 c j (Pi.single none 1) (fun l => Pi.single (some l) 1) (N := N)
+  have argumentInProof_479 := SumRangeAddCombTheory.distLePow_18 c j (Pi.single none 1) (fun l => Pi.single (some l) 1) (N := N)
     (by simpa only [(hy _).1] using hN) (by simpa only [(hy _).1] using supportIdentity)
   have valuationIff_2 := SumRangeAddCombTheory.distLePow_18 c' j (Pi.single none 1) (fun l => Pi.single (some l) 1) (N := N)
     (by simpa only [(hy _).2] using hN) (by simpa only [(hy _).2] using supportIdentity)
@@ -149,7 +149,7 @@ theorem distLeE_3 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponen
     (W.combEqMid hWeightedHomogeneousComponent hS c hc) (W.combEqMid hWeightedHomogeneousComponent hS' c' hc') j
     (fun l => Pi.single none 1 + Pi.single (some l) 1) (fun l => Pi.single none 1 + Pi.single (some l) 1)
     (by simpa only [c.addIdentity_7, c'.addIdentity_7, (hy _).1, (hy _).2] using he)
-  refine (dist_triangle4 _ _ _ _).trans (add_le_add (add_le_add ((W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans isOpenMemTarget) meanInProof) ?_)
+  refine (dist_triangle4 _ _ _ _).trans (add_le_add (add_le_add ((W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans argumentInProof_479) meanInProof) ?_)
   rw [dist_comm]
   exact (W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans valuationIff_2
 theorem distBound_112 {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (x' x'' ω : W.X) (h : matrixInProof x' ω ≤ matrixInProof x'' ω) :

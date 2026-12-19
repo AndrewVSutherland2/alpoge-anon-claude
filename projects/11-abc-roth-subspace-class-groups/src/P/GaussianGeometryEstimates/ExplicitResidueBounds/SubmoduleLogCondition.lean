@@ -99,9 +99,9 @@ theorem elimNodeEval : SubmoduleLogCondition := by
     obtain ⟨b₁, b₂⟩ := abs_le.1 (F.abs_le w)
     exact F.injective (Int.eq_of_sub_eq_zero
       (Int.eq_zero_of_abs_lt_dvd hdvd (abs_lt.2 ⟨by omega, by omega⟩))).symm
-  have isOpenMemTarget := PrimesMassTheory.distRes F.dataExtIff F.hEqInProof_27 P (b := 4 * (k * ρ) * S.η)
+  have argumentInProof_479 := PrimesMassTheory.distRes F.dataExtIff F.hEqInProof_27 P (b := 4 * (k * ρ) * S.η)
     (fun E' hred hoff => ((completionIdentity P E' hred).2 s hoff).trans <| by rw [hCardLeR]; gcongr) hinj hunit
     hZModDistinct_11
-  exact ⟨hdvd, hinj, hZModDistinct_11, Real.le_sqrt_of_sq_le isOpenMemTarget⟩
+  exact ⟨hdvd, hinj, hZModDistinct_11, Real.le_sqrt_of_sq_le argumentInProof_479⟩
 
 end ExplicitBounds.TranslationMassTheory

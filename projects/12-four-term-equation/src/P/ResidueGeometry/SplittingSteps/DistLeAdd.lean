@@ -24,7 +24,7 @@ theorem distLeAdd_8 {π P τ ϑ R m : ℝ} {N : ℕ} {x pointSubmodule z : ι �
     (hκ : P ^ 2 ≤ N * τ ^ 2) (hε : 16 * π * N ^ 2 * P ^ 4 ≤ τ ^ 2) (hE : IsUniformLocal E) (hi : Indep E Z)
     (hx : ∀ i, IsPolarToInvariants (x i) ∧ IsFixedByStabilizer E (x i) ∧ StepCondition (pointSubmodule i) R ∧ dist (pointSubmodule i) (x i) ≤ τ) (n₀ : IsPolarToInvariants x₀) (f₀ : IsFixedByStabilizer E x₀)
     (hz : ∀ i, IsFixedByStabilizer Z (z i) ∧ StepCondition (z i) R ∧ radius (z i) ≤ m) (hχ : StepCondition χ R) (fin : L.stepSub_2 χ ≠ ∞)
-    (stepSub_4 : ϑ * (L.stepSub_2 χ).toReal ≤ 1) (isOpenMemTarget : ∀ i, dist (L.evalIdentity_14 (ν i) χ) (x i) ≤ 3) (distLeMul_2 : dist (L.evalIdentity_14 c₀ χ) x₀ ≤ 3)
+    (stepSub_4 : ϑ * (L.stepSub_2 χ).toReal ≤ 1) (argumentInProof_479 : ∀ i, dist (L.evalIdentity_14 (ν i) χ) (x i) ≤ 3) (distLeMul_2 : dist (L.evalIdentity_14 c₀ χ) x₀ ≤ 3)
     (h₀ : L.StepSubSubalgebraEndCondition ν ϑ z mvPolynomialInProof_1018) (r₀ : StepCondition mvPolynomialInProof_1018 R) (submoduleMatrixEvalIdentity : ∀ c, IsFixedByStabilizer Z (L.evalIdentity_14 c mvPolynomialInProof_1018))
     (h : L.StepSubSubalgebraEndCondition ν ϑ (fun i => pointSubmodule i ⊞₂ z i) ξ) (r : StepCondition ξ (2 * R)) :
     dist (L.evalIdentity_14 c₀ ξ) (x₀ ⊞₂ L.evalIdentity_14 c₀ mvPolynomialInProof_1018) ^ 2 ≤ 100 * (m + 1) := by
@@ -50,7 +50,7 @@ theorem distLeAdd_8 {π P τ ϑ R m : ℝ} {N : ℕ} {x pointSubmodule z : ι �
       _ ≤ 16 * π * N ^ 2 * P ^ 4 := by gcongr
       _ ≤ (1 / 2) ^ 2 := by nlinarith
   have up := aevalEqZero_3 (β := 7 / 2) hν hLeTransIdentity_21 hR (by norm_num) (fun i => (hz i).2.2) hχ fin (x := pointSubmodule) (fun i => by
-    linarith [dist_triangle_right (pointSubmodule i) (L.evalIdentity_14 (ν i) χ) (x i), (hx i).2.2.2, isOpenMemTarget i]) h₀ r₀ (by norm_num) drop
+    linarith [dist_triangle_right (pointSubmodule i) (L.evalIdentity_14 (ν i) χ) (x i), (hx i).2.2.2, argumentInProof_479 i]) h₀ r₀ (by norm_num) drop
   obtain ⟨ζ, hLow_2, low⟩ := finitePlaceEqFinrank L (κ := 3 * τ) (ε := τ) hν hπ hLeTransIdentity_21 (by linarith) hE hi
     (fun i => ⟨(hx i).1, (hx i).2.1, (hx i).2.2.2⟩) (fun i => (hz i).1) hPointSubmoduleIdentity_5 h r hN (by positivity)
     (by rw [div_le_iff₀ (by positivity)]; nlinarith) isSymmInProof_32 <|
@@ -61,7 +61,7 @@ theorem distLeAdd_8 {π P τ ϑ R m : ℝ} {N : ℕ} {x pointSubmodule z : ι �
     have h₁ := h.2 _ (toRealDistinct hχ r₀ fin h₀.1).1
     have h₂ := h₀.2 ζ hLow_2
     nlinarith [sq_nonneg (dist ζ mvPolynomialInProof_1018)]
-  have fib := distLePow_14 hν hR hχ fin r₀ h₀.1 (mBound_10 h₀ hLeTransIdentity_21 fun i => (hz i).2.2) isOpenMemTarget distLeMul_2
+  have fib := distLePow_14 hν hR hχ fin r₀ h₀.1 (mBound_10 h₀ hLeTransIdentity_21 fun i => (hz i).2.2) argumentInProof_479 distLeMul_2
     (fun i => (matrixIdentity _ _).trans (matrixEqZero_3 hi (hx i).1 (hx i).2.1 (submoduleMatrixEvalIdentity _)))
     ((matrixIdentity _ _).trans (matrixEqZero_3 hi n₀ f₀ (submoduleMatrixEvalIdentity _))) drop
   refine le_trans (pow_le_pow_left₀ dist_nonneg ?_ 2) (powLeAdd_21 hm close (fib.trans (by linarith)))

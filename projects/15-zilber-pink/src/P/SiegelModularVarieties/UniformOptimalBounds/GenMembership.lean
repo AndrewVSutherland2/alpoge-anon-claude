@@ -6,7 +6,7 @@ noncomputable section
 namespace SiegelOptimalBounds.U.SubfieldSubringCondition
 open SiegelModularVarieties
 
-theorem genMembership_3 (f : subgroupRingAut) : SubringContainsSpecialLinear_7 := fun detEqFromCols g j M W K l1 l2Impl _ _ hW => by
+theorem genMembership_3 (f : subgroupRingAut) : SubringContainsSpecialLinear_7 := fun argumentInProof_458 g j M W K l1 l2Impl _ _ hW => by
   have m1 := f.coeffX_7 g M _ l1.1
   have prodEqMul := f.coeffX_7 _ M _ l2Impl.1
   have n1 := (f.submoduleMatrix_13 _ _ _ (f.coeffX_2 _ _ _ _ _ m1).1).2.2.2.2
@@ -16,7 +16,7 @@ theorem genMembership_3 (f : subgroupRingAut) : SubringContainsSpecialLinear_7 :
       (F.dim (pNeEval (j * g)) (F.isHomogeneousIdentity (spanBound M))) fromBlocksIdentity fun c i => c ∘ Sum.map (idealInProof i) (idealInProof i) := by
     refine ⟨fun W K a b => ((f.binaryPolynomial _ _ _ _ _ m1).1 W K a b).imp fun p c => ⟨c.1, fun τ h => (c.2 h).2⟩,
       fun W a => ⟨a.2.1, a.1⟩, fun W d a b => ?_, m1.ne, (f.coeffX_3 _ _ _ _ _ prodEqMul).1, fun W W' a => (n2Impl.2 W a).2 W',
-      fun τ h => ⟨((detEqFromCols g j).1 τ h).1, ((detEqFromCols g j).1 τ h).2 M⟩, fun u => ⟨Sum.elim
+      fun τ h => ⟨((argumentInProof_458 g j).1 τ h).1, ((argumentInProof_458 g j).1 τ h).2 M⟩, fun u => ⟨Sum.elim
         (fun a => u (finProdFinEquiv.symm a).1 (.inl (finProdFinEquiv.symm a).2))
         fun a => u (finProdFinEquiv.symm a).1 (.inr (finProdFinEquiv.symm a).2), ?_⟩⟩
     · have h := (n1 W a).1.1

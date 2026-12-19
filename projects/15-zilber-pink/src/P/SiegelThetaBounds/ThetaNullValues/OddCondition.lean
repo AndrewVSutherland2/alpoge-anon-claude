@@ -78,9 +78,9 @@ theorem oddCondition (withReducibleInProof_5 : SequenceOfBlowupsCondition.Submod
   obtain ⟨MatrixCenDecData, 𝒮, Γ, ρ, hC, s, hs, s1, rfl, rfl, s4Impl⟩ :=
     modInProof_9 𝕃 I c₀ t T₁ T₂ S X Z T ξ ev N hD isIntegralInProof_181 ((finrankEqSubmodule (by omega)).trans hZImpl)
   replace hC := sizeExpLeExp hC (finrankEqSubmodule (Nat.le_add_right c1 1))
-  obtain ⟨s₀, y, k, β, mapsToIdentity, R, hP, hG⟩ := intCard_5 (Fin m) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ ρ
+  obtain ⟨s₀, y, k, β, argumentInProof_484, R, hP, hG⟩ := intCard_5 (Fin m) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ ρ
     ⟨MvPolynomial.rename (finSuccEquiv n) MatrixCenDecData, by simp [mvPolynomialInProof_26]⟩ hC.comapIffValuation
-  have hL := conjInProof_10 g r M m n lw 𝕃 I c₀ C' t S X Z T ξ ev N c1 _ MatrixCenDecData 𝒮 Γ ρ s₀ y k β mapsToIdentity R hD hC hP
+  have hL := conjInProof_10 g r M m n lw 𝕃 I c₀ C' t S X Z T ξ ev N c1 _ MatrixCenDecData 𝒮 Γ ρ s₀ y k β argumentInProof_484 R hD hC hP
   have hκ : ∀ i, ∃ κ, (∃ q, 0 < q ∧ TendstoComapCondition (fun u => (β i u).2 I.z) q) → endInProof ρ (fun u => (β i u).1) κ (R i) t := fun i => by
     by_cases h : ∃ q, 0 < q ∧ TendstoComapCondition (fun u => (β i u).2 I.z) q
     · exact ((hL i).2 h).imp fun _ h _ => h
@@ -149,7 +149,7 @@ theorem oddCondition (withReducibleInProof_5 : SequenceOfBlowupsCondition.Submod
     rw [map_one] at this
     exact absurd h (not_lt.2 this))
   have colIdentityReplace := fun i (γ : Γ) n₁ 𝓗 (h : SubgroupConditionCondition.valuation ((β i u₀).2 I.z) < 1) =>
-    modInProof_8 g r M m n lw 𝕃 I c₀ C' t S X Z T ξ ev N c1 _ MatrixCenDecData 𝒮 Γ ρ s₀ y k β mapsToIdentity R i γ (κ i) u₀ SubgroupConditionCondition l n₁ 𝓗 hD hC hP hOrdNonneg h
+    modInProof_8 g r M m n lw 𝕃 I c₀ C' t S X Z T ξ ev N c1 _ MatrixCenDecData 𝒮 Γ ρ s₀ y k β argumentInProof_484 R i γ (κ i) u₀ SubgroupConditionCondition l n₁ 𝓗 hD hC hP hOrdNonneg h
       (colIdentity i h) lp LowGenExceptionalUncurryData
   have hDown_2 := fun i γ => colIdentityReplace i γ 1
   simp only [pow_one] at hDown_2

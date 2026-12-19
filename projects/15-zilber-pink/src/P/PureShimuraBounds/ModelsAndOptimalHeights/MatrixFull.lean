@@ -45,7 +45,7 @@ theorem ackMembership {B ι μ : Type} [Finite ι] {Y : Set B} {ξ : B → ι �
 theorem matrixFull (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynomialInProof_2.SubringAddSubgroupCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (ch : mvPolynomialInProof_2.BasisDifferentiableCondition) (nu : mvPolynomialInProof_2.PrimrecPrimrecRelCondition_2) (psImpl : mvPolynomialInProof_2.SubMembershipClosedCondition) : CardSubMembershipCondition_2 := by
   rintro D M k n θ 𝒯 M0 - b wt on Γ lm j m η r θ' s R ζ j0Impl natDegreeBound B matrixInProof_54 ⟨-, hSubringIdentity_5, full⟩ ⟨E, hE⟩ minpolyIdentity
   have le : Γ ≤ D.subMembership 1 := fun _ u => mvPolynomialInProof_2.subMembershipMembership lv (mvPolynomialInProof_2.subgroupEquiv_2 lv (lm u))
-  obtain ⟨d, d0, derivationRatFunc_2, up, totalDegreeIffEval⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
+  obtain ⟨d, d0, derivationRatFunc_2, up, argumentInProof_518⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
   obtain ⟨k', k1Impl, hLe_87, f1, f2⟩ := minpolyIdentity.form
   obtain ⟨c, hj⟩ := (Nat.dvd_factorial k1Impl hLe_87).trans natDegreeBound
   obtain ⟨l, hl⟩ := Nat.exists_eq_add_one.2 (Nat.mul_pos wt.1 (Nat.pos_of_mul_pos_left (hj ▸ j0Impl : 0 < k' * c)))
@@ -75,7 +75,7 @@ theorem matrixFull (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPolynom
       rw [Finset.prod_singleton] at o
       obtain ⟨z, hz⟩ := Nat.exists_eq_add_of_lt lt
       refine ⟨fun z => minpolyIdentity.ne (z ▸ mem x u), mt ((h' x u).2 t v) o, fun y => θ y t ^ (z + 1), pow_ne_zero _ o, fun i => ?_⟩
-      obtain ⟨f, q1Impl, q2Impl⟩ := totalDegreeIffEval (fun y => θ y t ^ (z + 1) * ξ y i) (k * (w + z + 1)) (mul_mem (pow_mem (polynomialMvPolynomial t).1 _) (h i).1 : _ ∈ mvPolynomialInProof_2.differentiableAtGtTop D)
+      obtain ⟨f, q1Impl, q2Impl⟩ := argumentInProof_518 (fun y => θ y t ^ (z + 1) * ξ y i) (k * (w + z + 1)) (mul_mem (pow_mem (polynomialMvPolynomial t).1 _) (h i).1 : _ ∈ mvPolynomialInProof_2.differentiableAtGtTop D)
         (fun γ g y v => by have := prodIdentity_5 wt t γ (lm g) y v; have := (h i).2 γ g y v; simp only [*]; ring) (valuationLePow lv ch nu M0 b wt v (E := E) fun y v => by
           rw [norm_mul, norm_pow, pow_succ', mul_assoc, pow_add, ← mul_assoc E, mul_comm (E * _)]
           exact mul_le_mul_of_nonneg_left (mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm _ t) _) ((h' y v).1 i) (norm_nonneg _)

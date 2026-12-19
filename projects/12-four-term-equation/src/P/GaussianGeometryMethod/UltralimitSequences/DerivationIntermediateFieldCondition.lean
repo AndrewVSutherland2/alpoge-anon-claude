@@ -47,13 +47,13 @@ theorem mvPolynomialIdentity_10 (W : ConeActMulActionDepthData R) {Z : σ → In
     (hG : ∀ g ∈ G, ∀ α, R.RealZMODCondition (fun i => (∏ P ∈ Ps i, P) ^ k α) (Z α) (g • Z α)) :
     ∃ p : W.B (.fin fun i => ∏ P ∈ Ps i, P), (∀ g ∈ G, g • p = p) ∧ dist p (W.ν _ (W.K Z a)) ≤ e := by
   have : IsIsometricSMul G (W.B (.fin fun i => ∏ P ∈ Ps i, P)) := ⟨fun g => isometry_smul _ (g : RenamingSeq)⟩
-  obtain ⟨p, fix, isOpenMemTarget⟩ := IsCompleteCAT0.distLeR (G := G) (W.ν (.fin fun i => ∏ P ∈ Ps i, P) (W.K Z a)) e
+  obtain ⟨p, fix, argumentInProof_479⟩ := IsCompleteCAT0.distLeR (G := G) (W.ν (.fin fun i => ∏ P ∈ Ps i, P) (W.K Z a)) e
     fun g => by
       rw [Subgroup.smul_def, ← W.subgroupEquiv_5 _ _ _ ok, W.impSmulGt _ _ _ fun α => ⟨_, h.addGtLog α⟩, dist_comm]
       refine W.distLeE Ps _ _ _ (fun i P hP => (Finset.mem_filter.1 (hIcoInclusion i hP)).2) ok fun P hP => ?_
       refine st P _ (hP.mono fun i hi => hIcoInclusion i hi) (hgood P hP) (h.smul g) fun α => ?_
       exact realZMODCondition_5 (hG g g.2 α) (hP.mono fun i hi => pow_dvd_pow_of_dvd (Finset.dvd_prod_of_mem _ hi) _)
-  exact ⟨p, fun g hg => fix ⟨g, hg⟩, isOpenMemTarget⟩
+  exact ⟨p, fun g hg => fix ⟨g, hg⟩, argumentInProof_479⟩
 
 theorem unionEqNumberField {a' b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a' b c) {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z) {k : σ → ℕ}
     {a : σ × Fin R.n → ℝ≥0} {e : ℝ} (st : DerivationIntermediateFieldCondition W.toConeActMulActionDepthData Z z k a e) (hk : ∀ α, 0 < k α) (m : ℕ) {w : ℝ}
@@ -75,9 +75,9 @@ theorem unionEqNumberField {a' b c : ℕ → ℕ} (W : DistGtValuationSubringFil
     (fun i => (hPs β i).trans (hIcoInclusion i)) (fun P hP => hgood P (hP.mono fun i hi => hPs β i hi))
     (finInProof_6 hw (hTendstoGtLog β)) G fun g hg α => hcongrImpl β g (hG ▸ hg) α).imp fun p hp =>
       And.intro (fun g (hg : g ∈ H β) => hp.1 g (by rwa [← hG] at hg)) hp.2
-  choose pt fix isOpenMemTarget using point
+  choose pt fix argumentInProof_479 using point
   refine ⟨fun β i => ∏ P ∈ Ps β i, P, pt, fun β => ⟨finInProof_6 hw (hTendstoGtLog β), UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity (hTendstoGtLog β)⟩, hcop,
-    fun β i => ?_, ⟨H, hH, fix⟩, isOpenMemTarget⟩
+    fun β i => ?_, ⟨H, hH, fix⟩, argumentInProof_479⟩
   refine Finset.squarefree_prod_of_pairwise_isCoprime (fun P hP P' hP' h => ?_)
     fun P hP => (prime β i P hP).squarefree
   exact Nat.coprime_iff_isRelPrime.1 ((Nat.coprime_primes (prime β i P hP) (prime β i P' hP')).2 h)

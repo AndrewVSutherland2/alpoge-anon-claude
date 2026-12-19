@@ -163,7 +163,7 @@ theorem isUnitGtElim {S : EvenAevalIdentityValuationData} (aut : SiegelModularVa
     ((by ring : q' * (e * w) = w * (q' * e)) ▸ (maxAbsoluteValue _ _).2 ⟨_, (hP i₀).1.pow w, fun _ _ => rfl⟩)
   have g0Impl : g * x 0 ≠ 0 := mul_ne_zero (fun o => pow_ne_zero w n₀ (by rw [← map_pow, ← hg ⟨y₀, m₀⟩, o, map_zero]))
     ((pEqZero hLeTransIdentity_32).ne_zero 0)
-  have totalDegreeIffEval : ∀ r : subringPadicAlgCl D M w, (∀ y : D.X, eval (C.θ 3 y) (P i₀) ≠ 0 → s y 0 ≠ 0 → ∀ t, mvPolynomialGerm y t r = 0) → r = 0 := fun r a => by
+  have argumentInProof_518 : ∀ r : subringPadicAlgCl D M w, (∀ y : D.X, eval (C.θ 3 y) (P i₀) ≠ 0 → s y 0 ≠ 0 → ∀ t, mvPolynomialGerm y t r = 0) → r = 0 := fun r a => by
     have k : ∀ t, ∀ y : D.X, mvPolynomialGerm y 1 (g * x 0) * mvPolynomialGerm y t r = 0 := fun t y => mul_eq_zero.2 (or_iff_not_imp_left.2 fun o => by
       rw [map_mul, hg, map_pow, mul_eq_zero, not_or] at o
       exact a y (ne_zero_pow argumentInProof_399.ne' o.1) (congrFun (castInProof_7 dl y) 0 ▸ o.2) t)
@@ -201,12 +201,12 @@ theorem isUnitGtElim {S : EvenAevalIdentityValuationData} (aut : SiegelModularVa
       rw [← q2Impl, map_pow, xs, one_mul, map_pow, show τ _ = b y' * s y' i from congrFun (evalIdentity y' n) i] at this
       rw [g2, xs, div_mul_eq_mul_div, eq_div_iff (pow_ne_zero _ (a0 y' n))]
       linear_combination (exp := 1) -t ^ q * this
-    obtain ⟨c, hc⟩ := coeffEqSupport hLeTransIdentity_32 0 g1 fun j => sub_eq_zero.1 (totalDegreeIffEval _ fun y' n _ t => by
+    obtain ⟨c, hc⟩ := coeffEqSupport hLeTransIdentity_32 0 g1 fun j => sub_eq_zero.1 (argumentInProof_518 _ fun y' n _ t => by
       simp only [map_sub, map_mul, map_pow, k y' n]; ring)
     replace hc : ∀ y' : D.X, eval (C.θ 3 y') (P i₀) ≠ 0 → s y' 0 ≠ 0 → c = b y' ^ q / a y' ^ w := fun y' n n' =>
       mul_right_cancel₀ (pow_ne_zero q n') (by simpa [hc, xs] using k y' n 1 0)
-    refine ⟨c⁻¹, inv_ne_zero fun o => one_ne_zero (totalDegreeIffEval 1 fun y' n n' _ => absurd ((hc y' n n').symm.trans o)
-      (div_ne_zero (pow_ne_zero _ (b0Impl y' n)) (pow_ne_zero _ (a0 y' n)))), fun i R o => totalDegreeIffEval _ fun y' n n' l => ?_⟩
+    refine ⟨c⁻¹, inv_ne_zero fun o => one_ne_zero (argumentInProof_518 1 fun y' n n' _ => absurd ((hc y' n n').symm.trans o)
+      (div_ne_zero (pow_ne_zero _ (b0Impl y' n)) (pow_ne_zero _ (a0 y' n)))), fun i R o => argumentInProof_518 _ fun y' n n' l => ?_⟩
     have := congrArg (τ.toRingHom.comp (mvPolynomialGerm (y y') (τ.symm (l / b y'))).toRingHom) o
     rw [map_zero, Polynomial.hom_eval₂] at this
     refine (Polynomial.hom_eval₂ _ _ (mvPolynomialGerm y' l).toRingHom _).trans (.trans ?_ this)

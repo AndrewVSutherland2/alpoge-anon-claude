@@ -67,10 +67,10 @@ theorem NullCondition.moveIdentity_8 (hu : NullCondition u B B') (hd : Disjoint 
     ∃ h, Renaming h (B ∪ B') ∧ ∀ x : PartitionPath MixedAlphabetIndex, x.IsFiltrationOn B → x.move h = x.move u := by
   have inv := involutiveInProof hu hd
   have on : ∀ Y : SamplePartition MixedAlphabetIndex, Y.IsSupportedOn B → Y.move inv.toPerm = Y.move u := fun Y hY => by
-    have isOpenMemTarget : ∀ ω, Y (imageInvFunOn u B B' ω) (u⁻¹ ω) := fun ω => hY (valuationBoundIff.2 fun n hn => iteEqRightDisjointLeftEq hd hn ω)
+    have argumentInProof_479 : ∀ ω, Y (imageInvFunOn u B B' ω) (u⁻¹ ω) := fun ω => hY (valuationBoundIff.2 fun n hn => iteEqRightDisjointLeftEq hd hn ω)
     ext ω ω'
-    exact ⟨fun e => Y.trans' (Y.symm' (isOpenMemTarget ω)) (Y.trans' e (isOpenMemTarget ω')),
-      fun e => Y.trans' (isOpenMemTarget ω) (Y.trans' e (Y.symm' (isOpenMemTarget ω')))⟩
+    exact ⟨fun e => Y.trans' (Y.symm' (argumentInProof_479 ω)) (Y.trans' e (argumentInProof_479 ω')),
+      fun e => Y.trans' (argumentInProof_479 ω) (Y.trans' e (Y.symm' (argumentInProof_479 ω')))⟩
   have away : (outsidePartition B).move inv.toPerm = outsidePartition B' := by
     ext ω ω'
     change outsidePartition B (imageInvFunOn u B B' ω) (imageInvFunOn u B B' ω') ↔ _

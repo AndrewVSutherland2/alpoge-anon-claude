@@ -184,7 +184,7 @@ theorem polynomialIdentity_2 (φ : E →ₐ[k] L) {O : PlaceImpl k L} {x : L} {z
     rwa [eval₂_map, φ.comp_algebraMap] at primrecGtPair
   refine ⟨le, fun ge => ?_⟩
   choose α β e using fun i => h'.natDegreeNeEval (mulVecAddMulVecSmul i).1 (ge.trans (mulVecAddMulVecSmul i).2)
-  have aevalEqZero : ∀ α' β' : ℕ → k, ∑ i ∈ Finset.range p.natDegree, (α' i • φ z + algebraMap k L (β' i)) * x ^ i = 0 →
+  have argumentInProof_447 : ∀ α' β' : ℕ → k, ∑ i ∈ Finset.range p.natDegree, (α' i • φ z + algebraMap k L (β' i)) * x ^ i = 0 →
       ∀ i < p.natDegree, α' i = 0 ∧ β' i = 0 := fun α' β' r i hi => by
     have h1 := congrArg (coeff · i) (primrecGt (∑ i ∈ Finset.range p.natDegree, C (α' i • z + algebraMap k E (β' i)) * X ^ i)
       (by rw [Finset.sum_range, degree_eq_natDegree p1.ne_zero]; exact degree_sum_fin_lt _)
@@ -195,7 +195,7 @@ theorem polynomialIdentity_2 (φ : E →ₐ[k] L) {O : PlaceImpl k L} {x : L} {z
   have rel : x ^ p.natDegree + ∑ i ∈ Finset.range p.natDegree, (α i • φ z + algebraMap k L (β i)) * x ^ i = 0 := by
     rw [p1.as_sum] at primrecGtPair
     simpa [eval₂_finset_sum, e] using primrecGtPair
-  refine ⟨_, α, β, m0, p3Impl, fun e1 => ?_, rel, aevalEqZero, fun c r r' => ?_⟩
+  refine ⟨_, α, β, m0, p3Impl, fun e1 => ?_, rel, argumentInProof_447, fun c r r' => ?_⟩
   · rw [e1, Finset.sum_range_one, pow_one, pow_zero, mul_one, add_eq_zero_iff_neg_eq] at rel
     have a0 : α 0 ≠ 0 := fun n => by simpa [n, h.neg.ne] using congrArg O.valuationIdentity rel
     obtain ⟨-, a2⟩ := h'.existsDifferentiableOnMetric a0 (β 0)

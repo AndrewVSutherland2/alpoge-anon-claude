@@ -118,12 +118,12 @@ theorem existsSubalgebra_2 (s₀ : IsStarProjectionCondition D₀) (b : PrimeMat
       (congrArg (AddSubmonoidTotalDegreeCondition_2 F) (mul_comm _ _)).trans (LinearMap.BilinForm.apply_toDual_symm_apply (hB := traceForm_nondegenerate ℚ F) _ f)⟩
   have ho : ∀ f, H * mvPolynomialInProof_5 F (ω f) = f • H := fun f => aEqB_78 fun g => by
     rw [← Matrix.smul_mul, mvPolynomialEqMul_4, smul_smul, hH, hH, map_mul, Matrix.mul_assoc]
-  have mapDomainEqDegree : ∀ A₀ A A₀' A', ι * A₀' = A' * ι → A₀'ᵀ * killingMatrix D₀.L ℚ = killingMatrix D₀.L ℚ * A₀ → A'ᵀ * killingMatrix D.L ℚ = killingMatrix D.L ℚ * A →
+  have argumentInProof_483 : ∀ A₀ A A₀' A', ι * A₀' = A' * ι → A₀'ᵀ * killingMatrix D₀.L ℚ = killingMatrix D₀.L ℚ * A₀ → A'ᵀ * killingMatrix D.L ℚ = killingMatrix D.L ℚ * A →
       (∀ f, ω f * A = A * ω f) → H * mvPolynomialInProof_5 F A = mvPolynomialInProof_5 F A₀ * H := fun A₀ A A₀' A' e e₀ e₁ k => aEqB_78 fun f => by
     rw [← Matrix.smul_mul, ← Matrix.mul_smul, mvPolynomialEqMul_4, mvPolynomialEqMul_3, hH, Matrix.mul_assoc, k, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
       ← nonsing_inv_mul_cancel_left _ (M * A) u, ← Matrix.mul_assoc _ M, hM, Matrix.mul_assoc ιᵀ, ← e₁, ← Matrix.mul_assoc ιᵀ, ← transpose_mul, ← e,
       transpose_mul, Matrix.mul_assoc A₀'ᵀ, ← hM, ← Matrix.mul_assoc A₀'ᵀ, e₀, Matrix.mul_assoc _ A₀, nonsing_inv_mul_cancel_left _ _ u]
-  have ha : ∀ x, H * mvPolynomialInProof_5 F (ad D.L ℚ (ι *ᵥ x)) = mvPolynomialInProof_5 F (ad D₀.L ℚ x) * H := fun x => mapDomainEqDegree _ _ (-_) (-_)
+  have ha : ∀ x, H * mvPolynomialInProof_5 F (ad D.L ℚ (ι *ᵥ x)) = mvPolynomialInProof_5 F (ad D₀.L ℚ x) * H := fun x => argumentInProof_483 _ _ (-_) (-_)
     (by rw [Matrix.mul_neg, Matrix.neg_mul, b.2.2.1 x]) (by rw [transpose_neg, neg_mul, mulIdentity_13, neg_neg])
     (by rw [transpose_neg, neg_mul, mulIdentity_13, neg_neg]) fun f => c f _
   have hi : ∀ x, H *ᵥ subIffIdeal F x = 0 → x = 0 := fun x e => eq_zero_of_mulVec_eq_zero (detNeZero D.mem) (dotProduct_eq_zero _ fun v =>
@@ -142,7 +142,7 @@ theorem existsSubalgebra_2 (s₀ : IsStarProjectionCondition D₀) (b : PrimeMat
   have : ∀ a ∈ prodGt D₀.L ℚ, ∃ f : F, mvPolynomialInProof_5 F a * H = f • H := fun a m => by
     obtain ⟨w, m', e⟩ := Bc.mulIdentity_102 s₀ b (mvPolynomialIff_2.1 m)
     obtain ⟨f, rfl⟩ := (h w).1 m'
-    exact ⟨f, (mapDomainEqDegree _ _ _ _ e (Bc.ofRealIdentity_6 (mvPolynomialIff_2.1 m)).isKillingDistinct (Bc.ofRealIdentity_6 m').isKillingDistinct fun g => by rw [← map_mul, mul_comm, map_mul]).symm.trans (ho f)⟩
+    exact ⟨f, (argumentInProof_483 _ _ _ _ e (Bc.ofRealIdentity_6 (mvPolynomialIff_2.1 m)).isKillingDistinct (Bc.ofRealIdentity_6 m').isKillingDistinct fun g => by rw [← map_mul, mul_comm, map_mul]).symm.trans (ho f)⟩
   choose! j hj using this
   obtain ⟨ε, e1, e2, e3Impl, e4, e5⟩ := E.TraceCompCommExtIffMulVecTheory.traceLeCard s₀ j (smul_left_injective F h0 ((hj 1 (one_mem _)).symm.trans (by simp [mvPolynomialEqOne])))
     fun a p a' q => ⟨smul_left_injective F h0 ((hj _ (add_mem p q)).symm.trans (by

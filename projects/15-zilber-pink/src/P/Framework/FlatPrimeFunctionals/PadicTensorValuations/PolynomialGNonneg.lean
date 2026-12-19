@@ -139,9 +139,9 @@ theorem sSupBound_12 {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ} (hS :
   have t2 : gNonneg wt τ' = ∑ v, ∑ i, wt v (z v i).2 := sumIdentity_38 (c := fun _ a => a) (z := fun v i
       => (z v i).2) wt
     fun v => rfl
-  have mapDomainEqDegree : gNonneg (fun v a => ws v a.1 + wt v a.2) σ = gNonneg ws τ + gNonneg wt τ' := by
+  have argumentInProof_483 : gNonneg (fun v a => ws v a.1 + wt v a.2) σ = gNonneg ws τ + gNonneg wt τ' := by
     rw [sumIdentity_38 _ hσ, t1, t2]; simp [sum_add_distrib]
-  rw [mapDomainEqDegree, mul_add]
+  rw [argumentInProof_483, mul_add]
   linarith [φ.mono hR hp, φ.leAntisymmKerEq hS' hT', φ.addLeSSup (fun _ a => a) ws S n τ hS',
     φ.addLeSSup (fun _ a => a) wt T n τ' hT']
 

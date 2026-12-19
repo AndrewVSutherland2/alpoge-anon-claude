@@ -218,9 +218,9 @@ theorem matrixLeLog_3 {σ : Type} [Fintype σ] [DecidableEq σ] {q Ω v : σ →
       (w.A.toGaussianGeometry.normIdentity (setoidKer hVMemL)).1
     rw [L2Filtration.addIdentity, L2Filtration.mulIdentity_2, PiCommSMulCommClassTheory.spanEqZero_5 w.A.toGaussianGeometry _ _ fun α => hS0 α _ (hXLeExp α), hV0]
     simp
-  set detEqFromCols := PiCommSMulCommClassTheory.submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 with hAddBound_18
-  have hreg : y ⊞₂ entropyFiltration w.A.toGaussianGeometry submoduleInProof_3 = boxSum Finset.univ detEqFromCols := PiCommSMulCommClassTheory.zMod_8 w hq S hS hS0 hSubmoduleEqIndepIff
-  set ω := boxSum Finset.univ detEqFromCols with expInProof_161
+  set argumentInProof_458 := PiCommSMulCommClassTheory.submoduleZModSubmodule_2 w Ω v S X submoduleInProof_3 with hAddBound_18
+  have hreg : y ⊞₂ entropyFiltration w.A.toGaussianGeometry submoduleInProof_3 = boxSum Finset.univ argumentInProof_458 := PiCommSMulCommClassTheory.zMod_8 w hq S hS hS0 hSubmoduleEqIndepIff
+  set ω := boxSum Finset.univ argumentInProof_458 with expInProof_161
   set v0 := boxSum Finset.univ fun α => siImpl α • entropyFiltration (w.A.res P) (pairVariables (submoduleInProof_2 (P : ℕ) (lieLeNorm (X α))) (submoduleZMod_21 (Ω α) (v α) (X α)))
     with elimInrInr
   set toOverBaseChange := 2 * binEntropyBound (2 * τ) T with argumentInProof_407

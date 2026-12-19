@@ -50,12 +50,12 @@ theorem valGt : SubmoduleValuationConditionCondition := by
   have key : ∀ r, ∃ D : distLeAdd g r M ⊥, (∀ K : Subfield ℂ, F.mvPolynomialIsHomogeneous_3 (co M) K = F.mvPolynomialIsHomogeneous_3 D.θ K) ∧
       ∀ K, ∀ T ∈ upperLeftSiegelDomain g r, finrankLeMinpoly K (D.θ T) = finrankLeMinpoly K (co M T) := fun r => by
     obtain ⟨finiteSet, md'⟩ := (b.conjInProof_5 g r M _ _ hg).1
-    have submoduleInProof_8 := b.extInProof_2 g r M _ _ hg
-    obtain ⟨D, e, -, d⟩ := MixedSiegelBounds.BaseSubalgebraCondition.matrixGt_7 l.extInProof_3 submoduleInProof_8 md'
+    have argumentInProof_510 := b.extInProof_2 g r M _ _ hg
+    obtain ⟨D, e, -, d⟩ := MixedSiegelBounds.BaseSubalgebraCondition.matrixGt_7 l.extInProof_3 argumentInProof_510 md'
     have d' : ∀ T i, co M T i = D.θ T (e.symm i) := fun T i => by rw [d, e.apply_symm_apply]
     exact ⟨D, fun K => (renameRenameIsHomogeneousSubset _ d' K).antisymm (renameRenameIsHomogeneousSubset _ d K), fun K T t =>
-      (unfoldAlgebraicIndependentLe k.hRK (finsuppSupportedIUnionNe submoduleInProof_8 t) (D.evalIffFilter t) (isAlgebraicAlgebraMapXIdentity fun c₀ c => ⟨_, _, by rw [d, d]⟩)).antisymm
-        (unfoldAlgebraicIndependentLe k.hRK (D.evalIffFilter t) (finsuppSupportedIUnionNe submoduleInProof_8 t) (isAlgebraicAlgebraMapXIdentity fun c₀ c => ⟨_, _, by rw [d', d']⟩))⟩
+      (unfoldAlgebraicIndependentLe k.hRK (finsuppSupportedIUnionNe argumentInProof_510 t) (D.evalIffFilter t) (isAlgebraicAlgebraMapXIdentity fun c₀ c => ⟨_, _, by rw [d, d]⟩)).antisymm
+        (unfoldAlgebraicIndependentLe k.hRK (D.evalIffFilter t) (finsuppSupportedIUnionNe argumentInProof_510 t) (isAlgebraicAlgebraMapXIdentity fun c₀ c => ⟨_, _, by rw [d', d']⟩))⟩
   refine ⟨⟨hg, fun r 𝔥 T a => ?_, fun r K hK p hp => ?_⟩, fun r 𝔥 T a => ?_⟩
   · obtain ⟨D, e, -⟩ := key r
     have al : D.AlgImpl := alg g M addLePow_2 r ⊥ D
@@ -73,35 +73,35 @@ theorem valGt : SubmoduleValuationConditionCondition := by
     simp only [submoduleInProof_32, algDim, differentiableOnGtEval, e1, e2, sd, ← e3Impl, ← erImpl K p hp]
     exact ⟨((G.f.binaryPolynomial _ _ _ D.θ D.𝒯 D.model).2 d0 K hK p hp).1, ((q K).2.2 p hp).2.2.1 hK,
       ((G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model al.1).2.1 K hK p hp).2⟩
-  · have submoduleInProof_8 := b.extInProof_2 g r M _ _ hg
+  · have argumentInProof_510 := b.extInProof_2 g r M _ _ hg
     obtain ⟨𝔮, s1, s2, s3Impl⟩ := factorialBound l a
     obtain ⟨lieInProof_139, subInProof_23, -, sl, -⟩ := l.hSLImpl g r 𝔮 𝔥 ⊥ T s1 s2 s3Impl (botBound l 𝔥)
     obtain ⟨a', w, s4Impl, -⟩ := sl.ex T s1
     obtain ⟨𝒬, h1, h2⟩ := (pr g M lv r 𝔮 𝔥 lieInProof_139 subInProof_23 T a' sl s1 w s4Impl).2
-    have r1 := uNeFinrank G l k b.hB1 submoduleInProof_8 a b.conjInProof hg sl (botBound l 𝔥) s1 w s4Impl h1 h2
+    have r1 := uNeFinrank G l k b.hB1 argumentInProof_510 a b.conjInProof hg sl (botBound l 𝔥) s1 w s4Impl h1 h2
     have toXInProof := countableDetIdentity F.AlgebraicNumbersImpl (co M a')
     refine ⟨{h ∈ F.isHomogeneousIdentity (co M) | ∀ y ∈ submoduleSubmodule 𝔥 T, h y = 0}, fun _ h => h.1, Set.Subset.antisymm ?_ fun y hy => ?_⟩
     · rintro _ ⟨γ, hγ, y, hy, rfl⟩
-      exact ⟨arithmeticActionMembership G l (baseVarInProof_2 l hγ) hy.1, fun h m => (evalIff_2 m.1 (((submoduleInProof_8.mem γ).1 hγ).2 y hy.1)).2 (m.2 y hy)⟩
-    · obtain ⟨z, hz, p⟩ := inlMemCone G l k b.hB1 submoduleInProof_8 a _ r1 _ (submoduleInProof_8.off y hy.1) fun n P h z =>
+      exact ⟨arithmeticActionMembership G l (baseVarInProof_2 l hγ) hy.1, fun h m => (evalIff_2 m.1 (((argumentInProof_510.mem γ).1 hγ).2 y hy.1)).2 (m.2 y hy)⟩
+    · obtain ⟨z, hz, p⟩ := inlMemCone G l k b.hB1 argumentInProof_510 a _ r1 _ (argumentInProof_510.off y hy.1) fun n P h z =>
         hy.2 _ ⟨⟨n, P, h, fun _ => trivial, rfl⟩, z⟩
-      obtain ⟨γ, hγ, e⟩ := submoduleInProof_8.sep z hz.1 y hy.1 p
+      obtain ⟨γ, hγ, e⟩ := argumentInProof_510.sep z hz.1 y hy.1 p
       exact ⟨γ, hγ, z, hz, e⟩
 
 omit l in
-theorem goodMaxIdentity (fromBlocksIdentity : CharZeroGeneralTypeCondition) : MatrixAlgebraicNumbersCondition := by
+theorem goodMaxIdentity (argumentInProof_473 : CharZeroGeneralTypeCondition) : MatrixAlgebraicNumbersCondition := by
   refine ⟨fun g r M M' L L' d T t c₀ c => ?_, fun g₁ r₁ g r M K L₁ L s hs T t => ?_⟩
   · have M0 := L'.good.maxIdentity.1
-    obtain ⟨ι, hι⟩ := (fromBlocksIdentity g r 0 M).2 M' M0 d
-    have submoduleInProof_8 := b.extInProof_2 g r M _ _ L.good
+    obtain ⟨ι, hι⟩ := (argumentInProof_473 g r 0 M).2 M' M0 d
+    have argumentInProof_510 := b.extInProof_2 g r M _ _ L.good
     refine (G.f.coeffX_4 _ (countableDetIdentity F.AlgebraicNumbersImpl (co M T))).2.1 _ ((Set.countable_range fun γ : submoduleAddSubmonoid (g + r) =>
       co M' (arithmeticActionImpl γ.1 T) c / co M' (arithmeticActionImpl γ.1 T) c₀).mono ?_)
     rintro _ ⟨σ, fx, rfl⟩
     obtain ⟨T', u, -, -, t', p⟩ := b.conjInProof g r M' M0 L'.good.overSpec σ
       (fx _ (le_sup_left (a := F.AlgebraicNumbersImpl) (powMemAlgebraicNumbers M0))) T t
-    obtain ⟨i, hi⟩ := Function.ne_iff.1 (finsuppSupportedIUnionNe submoduleInProof_8 t)
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 (finsuppSupportedIUnionNe argumentInProof_510 t)
     have h1 : σ (co M T i) ≠ 0 := (map_ne_zero σ).2 hi
-    obtain ⟨γ, -, rfl⟩ := submoduleInProof_8.sep T t T' t' (by
+    obtain ⟨γ, -, rfl⟩ := argumentInProof_510.sep T t T' t' (by
       obtain ⟨s, s0, e⟩ := p
       refine ⟨s * (σ (co M T i) / co M T i), mul_ne_zero s0 (div_ne_zero h1 hi), funext fun j => ?_⟩
       have := fx _ (xIdentity_106 F.AlgebraicNumbersImpl (co M T) i j)
@@ -139,7 +139,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
     have i0 := ih (Fin.init p) (fun i h => naturalInProof_57 i (by omega)) (fun i => hp _)
       (ind.comp (Prod.map Fin.castSucc id) ((Fin.castSucc_injective j).prodMap fun _ _ h => h))
     obtain ⟨ι, hι⟩ := (hb g r 0 M).2 M' L'.good.maxIdentity.1 d
-    have submoduleInProof_8 := b.extInProof_2 g r M _ _ L.good
+    have argumentInProof_510 := b.extInProof_2 g r M _ _ L.good
     have mb' := b.extInProof_2 g r M' _ _ L'.good
     obtain ⟨𝒯, finsuppAntidiagIffDegree⟩ := (b.conjInProof_5 g r M _ _ L.good).1
     obtain ⟨finiteSet, modelInProof_6⟩ := (b.conjInProof_5 g r M' _ _ L'.good).1
@@ -174,7 +174,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
       refine SiegelOptimalBounds.subalgebraInProof_13.aMemAlgebraicClosure_2 (y i.castSucc)
         (fun x h => isAlgebraic_algebraMap (⟨x, ContainsSpecialLinearIsGalois h⟩ : F₀)) (fun a => IntermediateField.subset_adjoin _ _ ⟨(i, a), rfl⟩)
         (ind.comp (fun a => (i.castSucc, a)) (Prod.mk_right_injective _)) _ fun h => ?_
-      have x0 := finsuppSupportedIUnionNe submoduleInProof_8 (pxImpl i.castSucc)
+      have x0 := finsuppSupportedIUnionNe argumentInProof_510 (pxImpl i.castSucc)
       have := ((k.hRK _ _ K _ _ x0 x0).1 c₀ (hp _).2 _).2 ⟨Fin.cons c I, by
         convert h using 1
         funext a
@@ -191,8 +191,8 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
     have t := pxImpl (Fin.last j)
     have tV := (hp (Fin.last j)).1
     have r1 : algDim M V ≤ finrankLeMinpoly K₁ (co M' (p (Fin.last j))) :=
-      (((k.hRK _ _ K₁ _ _ (finsuppSupportedIUnionNe submoduleInProof_8 t) (finsuppSupportedIUnionNe submoduleInProof_8 t)).1 c₀ (hp _).2 _).2 ⟨I, i1Impl⟩).trans
-        (unfoldAlgebraicIndependentLe k.hRK (finsuppSupportedIUnionNe mb' t) (finsuppSupportedIUnionNe submoduleInProof_8 t) (isAlgebraicAlgebraMapXIdentity fun c₀ c => ⟨_, _, by rw [hι, hι]⟩))
+      (((k.hRK _ _ K₁ _ _ (finsuppSupportedIUnionNe argumentInProof_510 t) (finsuppSupportedIUnionNe argumentInProof_510 t)).1 c₀ (hp _).2 _).2 ⟨I, i1Impl⟩).trans
+        (unfoldAlgebraicIndependentLe k.hRK (finsuppSupportedIUnionNe mb' t) (finsuppSupportedIUnionNe argumentInProof_510 t) (isAlgebraicAlgebraMapXIdentity fun c₀ c => ⟨_, _, by rw [hι, hι]⟩))
     generalize p (Fin.last j) = T at t tV r1
     let Z := fun 𝔥 : Lie (g * j + g + (r * j + r)) => fixedFieldMemIcc (subgroupInProof_5 g r M) {T' | IntegralIdentityLogCondition 𝔥 (boundedDegreeMembership s T')}
     have : ∀ 𝔥, ∃ u : Finset ℂ, F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) (Z 𝔥) →
@@ -210,7 +210,7 @@ theorem low (hb : CharZeroGeneralTypeCondition) (fb : AddSubgroupCondition_8) (d
     have r2 : algDim M V ≤ algDim M (prodIdentity_3 M K' T') := by
       rw [z2Impl]
       refine r1.trans (y2.ge.trans (((G.f.submoduleMatrix_13 _ _ _ (G.f.coeffX_2 _ _ _ _ _ modelInProof_6).1).2.2.2.1 _ _ t2).trans
-        ((L'.gen r K' k4 T' t1.1).2.1.le.trans (unfoldAlgebraicIndependentLe k.hRK (finsuppSupportedIUnionNe submoduleInProof_8 t1.1) (finsuppSupportedIUnionNe mb' t1.1) fun c c' =>
+        ((L'.gen r K' k4 T' t1.1).2.1.le.trans (unfoldAlgebraicIndependentLe k.hRK (finsuppSupportedIUnionNe argumentInProof_510 t1.1) (finsuppSupportedIUnionNe mb' t1.1) fun c c' =>
           isAlgebraicAdjoin_9 (sup_le_sup_right (algebraicClosureLeMvPolynomial K') _) (differentiableOnIdentity.1 g r M M' L L' d _ t1.1 c c')))))
     have eVImpl : prodIdentity_3 M K' T' = V := by_contra fun h => absurd ((n2Impl _ z1Impl).2 V hV
       ((detLogIdentity (closedInProof (k₁.trans k1Impl) cVImpl) t3Impl).ssubset_of_ne h)) (not_lt.2 r2)

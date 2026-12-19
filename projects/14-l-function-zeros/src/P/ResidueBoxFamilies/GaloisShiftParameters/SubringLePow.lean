@@ -126,23 +126,23 @@ theorem logLePow_45 (B c₀ x varLocalHeight : ℝ) (hx : 1 ≤ x) (hlh : varLoc
   have h1 : varLocalHeight ≤ |B| * log x := le_trans hlh (mul_le_mul_of_nonneg_right (le_abs_self B) hL)
   nlinarith
 
-theorem subringLePow_5 (B x hLeibnizLieIdentity varLocalHeight locInProof_64 : ℝ) (countableAlgebraicNumbers subringInProof_20 k : ℕ) (hx : 2 ≤ x) (hLogBound_48 : hLeibnizLieIdentity ≤ B * log x)
+theorem subringLePow_5 (B x hLeibnizLieIdentity varLocalHeight locInProof_64 : ℝ) (argumentInProof_456 subringInProof_20 k : ℕ) (hx : 2 ≤ x) (hLogBound_48 : hLeibnizLieIdentity ≤ B * log x)
     (hlh : varLocalHeight ≤ B * log x) (hLogBound_42 : locInProof_64 ≤ B * log x) (hk : (k : ℝ) ≤ x + 1)
-    (hB : 4 * |B| * log x ≤ x) (hJImpl : 2 * ((subringInProof_20 : ℝ) * ((countableAlgebraicNumbers : ℝ) + 2)) * |B| * log x ≤ x) :
-    k * hLeibnizLieIdentity + subringInProof_20 * (varLocalHeight + (countableAlgebraicNumbers + 1) * locInProof_64) ≤ x ^ 2 := by
+    (hB : 4 * |B| * log x ≤ x) (hJImpl : 2 * ((subringInProof_20 : ℝ) * ((argumentInProof_456 : ℝ) + 2)) * |B| * log x ≤ x) :
+    k * hLeibnizLieIdentity + subringInProof_20 * (varLocalHeight + (argumentInProof_456 + 1) * locInProof_64) ≤ x ^ 2 := by
   have hL : 0 ≤ log x := log_nonneg (by linarith)
   have hk0Impl : (0 : ℝ) ≤ k := by positivity
   have hJ0Impl : (0 : ℝ) ≤ subringInProof_20 := by positivity
-  have hAevalGtElim : (0 : ℝ) ≤ (countableAlgebraicNumbers : ℝ) + 1 := by positivity
+  have hAevalGtElim : (0 : ℝ) ≤ (argumentInProof_456 : ℝ) + 1 := by positivity
   have hAlgebraMapIdentity_8 : 0 ≤ |B| * log x := mul_nonneg (abs_nonneg B) hL
   have up : ∀ y : ℝ, y ≤ B * log x → y ≤ |B| * log x := fun y hy =>
     le_trans hy (mul_le_mul_of_nonneg_right (le_abs_self B) hL)
   have h2 : (k : ℝ) * hLeibnizLieIdentity ≤ k * (|B| * log x) := mul_le_mul_of_nonneg_left (up _ hLogBound_48) hk0Impl
   have h3 : (k : ℝ) * (|B| * log x) ≤ (x + 1) * (|B| * log x) := mul_le_mul_of_nonneg_right hk hAlgebraMapIdentity_8
   have h4 : (x + 1) * (4 * |B| * log x) ≤ (x + 1) * x := mul_le_mul_of_nonneg_left hB (by linarith)
-  have h5 : varLocalHeight + (countableAlgebraicNumbers + 1) * locInProof_64 ≤ |B| * log x + (countableAlgebraicNumbers + 1) * (|B| * log x) :=
+  have h5 : varLocalHeight + (argumentInProof_456 + 1) * locInProof_64 ≤ |B| * log x + (argumentInProof_456 + 1) * (|B| * log x) :=
     add_le_add (up _ hlh) (mul_le_mul_of_nonneg_left (up _ hLogBound_42) hAevalGtElim)
-  have h6Impl : (subringInProof_20 : ℝ) * (varLocalHeight + (countableAlgebraicNumbers + 1) * locInProof_64) ≤ subringInProof_20 * (|B| * log x + (countableAlgebraicNumbers + 1) * (|B| * log x)) :=
+  have h6Impl : (subringInProof_20 : ℝ) * (varLocalHeight + (argumentInProof_456 + 1) * locInProof_64) ≤ subringInProof_20 * (|B| * log x + (argumentInProof_456 + 1) * (|B| * log x)) :=
     mul_le_mul_of_nonneg_left h5 hJ0Impl
   nlinarith
 

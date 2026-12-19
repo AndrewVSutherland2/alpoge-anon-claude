@@ -279,11 +279,11 @@ theorem snocLast.existsSubalgebraAlgebraicIndependent {ν : ℕ} (hV : Derivatio
     (fun β => mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ e => hU i _ (β.1 i).2 (Subtype.ext e))
       (Finset.prod_ne_zero_iff.2 fun l _ => argumentInProof_399 _ l)) ?_ ?_ ?_
   rotate_left
-  · have fromBlocksIdentity : ∀ A : Matrix (Fin n × Fin ν ⊕ t) (Fin n × Fin ν ⊕ t) F.σ.Q, (∀ q l, A (.inl q) (.inr l) = 0) →
+  · have argumentInProof_473 : ∀ A : Matrix (Fin n × Fin ν ⊕ t) (Fin n × Fin ν ⊕ t) F.σ.Q, (∀ q l, A (.inl q) (.inr l) = 0) →
         A.det = A.toBlocks₁₁.det * A.toBlocks₂₂.det := fun A h => by
       conv_lhs => rw [← Matrix.fromBlocks_toBlocks A, show A.toBlocks₁₂ = 0 from Matrix.ext h]
       exact Matrix.det_fromBlocks_zero₁₂ _ _ _
-    rw [fromBlocksIdentity _ fun q l => _root_.div_eq_zero_iff.2 (.inl (k1Impl q _ (hHyperfilter_4 (β.2 l) l))), ← Matrix.det_diagonal (n := t)]
+    rw [argumentInProof_473 _ fun q l => _root_.div_eq_zero_iff.2 (.inl (k1Impl q _ (hHyperfilter_4 (β.2 l) l))), ← Matrix.det_diagonal (n := t)]
     congr 1
     · have e : ∀ i, (aevalInProof_3 (D i) (β.1 i).1).1 =
           (Matrix.of fun b b' => (D i b ((β.1 i).1 b')).1 / ((β.1 i).1 b').1).det := fun i =>

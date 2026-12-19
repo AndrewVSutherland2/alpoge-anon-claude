@@ -24,13 +24,13 @@ end PrimeNeZeroCondition_80
 open PrimeNeZeroCondition_80 in
 theorem depTransport (h₁ : PrimeNeZeroCondition_67) (h₂ : SubmoduleLatticeHomCondition) : PrimeNeZeroCondition_80 := by
   intro p _ _ W n ζ ξ κ l ι A _ _ _ _ dep Z w σ x hc hZImpl hw
-  obtain ⟨E, hE, isOpenMemTarget⟩ := hc.transport (τ := fun _ : Fin (isomRelIdentity x).length => G.matrixInProof_2 dep) Z (Matrix.of w)
+  obtain ⟨E, hE, argumentInProof_479⟩ := hc.transport (τ := fun _ : Fin (isomRelIdentity x).length => G.matrixInProof_2 dep) Z (Matrix.of w)
     (fun i => matrixMatrix_11 dep ((isomRelIdentity x).get i).y)
     (fun i => G.wt dep ((isomRelIdentity x).get i).s ((isomRelIdentity x).get i).t) hZImpl hw fun i => (h₁ p dep _ w).1
   refine ⟨E, hE, (h₂ x (fun a => ξ E (matrixMatrix_11 dep a.y) (G.wt dep a.s a.t))
     (fun a => ξ Z (Matrix.of (G.finrankIdentity dep a.y w)) (G.wt dep a.s a.t)) (fun a => a.β * σ) ?_).symm⟩
   intro ε hε
-  obtain ⟨Φ, -, hΦ, -, -, hn⟩ := isOpenMemTarget ε hε
+  obtain ⟨Φ, -, hΦ, -, -, hn⟩ := argumentInProof_479 ε hε
   refine ⟨(Φ.app Unit : _), fun u => hΦ Unit u, (forAllDataMembership x).mono fun a ha c => ?_⟩
   obtain ⟨i, rfl⟩ := List.get_of_mem ha
   have hi := hn i

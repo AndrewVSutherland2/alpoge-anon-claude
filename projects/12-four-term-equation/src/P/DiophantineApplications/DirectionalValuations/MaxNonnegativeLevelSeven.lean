@@ -48,7 +48,7 @@ theorem maxNonnegativeLevelSeven (hD : SubmonoidEndNonnegativeCondition) : Place
   replace cardIdentityEqZero := fun d => (cardIdentityEqZero d).trans_eq (unfoldProdCongrEq _ u σ).symm
   replace maxNonnegative_2 := maxNonnegative_2.trans_eq (unfoldProdCongrEq _ u σ).symm
   have hInjectiveIdentity_35 := fun e => edgeLePrimrecSucc s hB C sub e (i := σ 0) (j := σ 1) (σ.injective.ne (by decide))
-  have measureInProof_2 := fun δ => mMemUnivImage one_pos (addMembership_21 (D := D) δ u (σ 0) (σ 1))
+  have argumentInProof_487 := fun δ => mMemUnivImage one_pos (addMembership_21 (D := D) δ u (σ 0) (σ 1))
   have valuationIdentity_7 := fun w => maxIdentityEq w u σ
   have zMod_11 := primrecSuccDistinct s.ne f hB C sub
   have mu := fun δ a => mMemUnivImage one_pos (levelSevenMembership D δ u (σ a))
@@ -71,18 +71,18 @@ theorem maxNonnegativeLevelSeven (hD : SubmonoidEndNonnegativeCondition) : Place
     exacts [e.trans (w1Impl.trans submoduleExpSym), w1Impl.trans submoduleExpSym, (back x d (o.mvPolynomialIdentity mvPolynomialInProof_9).1).trans submoduleExpSym, submoduleExpSym]
   have existsAnalyticAtQParam : ¬ subringAlgebraicNumbers (C.S x0).baseValuation v := fun o => nm 3 (fun d =>
     (subringAlgebraicNumbers.mvPolynomialIdentity mvPolynomialInProof_9 ⟨DualNumberInProof.eqOrNeZeroLtIffLt _ d o.1, DualNumberInProof.eqOrNeZeroLtIffLt _ d o.2⟩).2.trans (valuationIdentity_7 _)) m
-  obtain ⟨d0, hPrimrecSuccEqZero⟩ : ∃ d, subringAlgebraicNumbers ((C.S x0).w d) v := by
+  obtain ⟨d0, argumentInProof_475⟩ : ∃ d, subringAlgebraicNumbers ((C.S x0).w d) v := by
     by_contra c
     exact nm 1 (fun d => ((maxIdentityTransEqLt mvPolynomialInProof_9 (hD K F D _ mvPolynomialInProof_9 _ (cardIdentityEqZero d)).1).resolve_right fun p =>
       c ⟨d, p.1.trans_eq p.2.2.2.symm, p.2.1.trans_eq p.2.2.2.symm⟩).2.trans (valuationIdentity_7 _)) m
   obtain ⟨hAevalEqDFunLike, tendstoGtAtTop⟩ := hD K F D _ mvPolynomialInProof_9 _ maxNonnegative_2
   have pu := (maxIdentityTransEqLt mvPolynomialInProof_9 hAevalEqDFunLike).resolve_right fun p => existsAnalyticAtQParam ⟨p.1.trans_eq p.2.2.2.symm, p.2.1.trans_eq p.2.2.2.symm⟩
-  have un := units x0 d0 hPrimrecSuccEqZero existsAnalyticAtQParam (pu.1.trans pu.2.symm)
+  have un := units x0 d0 argumentInProof_475 existsAnalyticAtQParam (pu.1.trans pu.2.symm)
   have ne : analyticAtIdentity D v 0 1 3 ≠ 0 ∧ analyticAtIdentity D v 1 3 3 ≠ 0 := by
-    constructor <;> intro z <;> exact xNeZeroIsHomogeneousXNotMem (by rw [← (intermediateFieldAlgebraicNumbers_2 x0 d0 hPrimrecSuccEqZero).1, z]; simp)
+    constructor <;> intro z <;> exact xNeZeroIsHomogeneousXNotMem (by rw [← (intermediateFieldAlgebraicNumbers_2 x0 d0 argumentInProof_475).1, z]; simp)
   have hP0NeP1 : subringIdentity D (v 0 / v 1) ≠ 0 := fun z => ne.1 (by simp [analyticAtIdentity, z])
   have hP1Distinct : subringIdentity D (v 1 / v 3) ≠ 0 := fun z => ne.2 (by simp [analyticAtIdentity, z])
-  have idealMembership : ∀ x d, subringAlgebraicNumbers ((C.S x).w d) v → (C.S x).w d (subringIdentity D (v 0 / v 1)) < (C.S x).w d (subringIdentity D (v 0 / v 3)) →
+  have argumentInProof_477 : ∀ x d, subringAlgebraicNumbers ((C.S x).w d) v → (C.S x).w d (subringIdentity D (v 0 / v 1)) < (C.S x).w d (subringIdentity D (v 0 / v 3)) →
       (C.S x).w d (subringIdentity D (v 1 / v 3)) = (C.S x).w d (subringIdentity D (v 0 / v 3)) ∧ (C.S x).w d (v 0) = (C.S x).w d (v 1) :=
     fun x d o r => by
       have a : (C.S x).w d (subringIdentity D (v 1 / v 3)) = (C.S x).w d (subringIdentity D (v 0 / v 3)) :=
@@ -102,7 +102,7 @@ theorem maxNonnegativeLevelSeven (hD : SubmonoidEndNonnegativeCondition) : Place
     have N : CondSuccCondition D (C.S x0).baseValuation (v ∘ τ) := ⟨by rwa [unfoldProdCongrEq _ v τ, pairedWronskianRatio, unfoldValuationEq _ v τ 0 1, unfoldValuationEq _ v τ 2 3, t0, t1, t2, t3Impl, max_comm],
       by simpa [t0, t1, un] using evalIdentity, by simpa [t0, t1, t3Impl, un] using evalIdentity⟩
     have a := valuationEqOne_39 hL.2.1 (mvPolynomialInProof_9.cardLeFactorial τ) (smallDualNumberLt _).1 (C.S x0).base_isApproximateDerivation (hq x0) N (fun i => (un _).trans (maxIdentityEq _ v τ).symm)
-      (by rw [(hMvPolynomialIdentity_107 x0).2.1, elimInr_10, ← c0 x0 d0 hPrimrecSuccEqZero, unfoldProdCongrEq _ v τ, map_mul, ← unfoldMapPowEq (un 3), ← unfoldMapPowEq (un 3),
+      (by rw [(hMvPolynomialIdentity_107 x0).2.1, elimInr_10, ← c0 x0 d0 argumentInProof_475, unfoldProdCongrEq _ v τ, map_mul, ← unfoldMapPowEq (un 3), ← unfoldMapPowEq (un 3),
             show 14 = 2 * 7 from rfl, pow_mul, sq]
           exact pow_lt_pow_left₀ ((mul_le_mul_right (leSupMemUnivLe_3 _ _ _ _) _).trans_lt (mul_lt_mul_of_pos_right
             ((le_max_left _ _).trans_lt maxNonnegative_2) (zero_le'.trans_lt maxNonnegative_2))) zero_le' (by norm_num))
@@ -121,12 +121,12 @@ theorem maxNonnegativeLevelSeven (hD : SubmonoidEndNonnegativeCondition) : Place
     rw [sub_sub_sub_cancel_left] at c
     rw [← ((C.S x0).w d0).map_eq_of_sub_lt (DualNumberInProof.eqOrNeZeroLtIffLt _ d0 c), ← map_pow _ _ 7, ← map_mul,
       show subringIdentity D (v 3 / v 1) = -subringIdentity D (v 1 / v 3) by rw [subringIdentityIdentity_6 v3 v1, subringIdentityIdentity_6 v1 v3]; ring, Fin.prod_univ_four] at matrixZModEqEval
-    obtain ⟨-, hPermIdentity⟩ := idealMembership x0 d0 hPrimrecSuccEqZero (DualNumberInProof.eqOrNeZeroLtIffLt _ d0 (tendstoGtAtTop un))
-    have epsInProof_12 := (hPrimrecSuccEqZero.mvPolynomialIdentity mvPolynomialInProof_9).1
-    have p := (intermediateFieldAlgebraicNumbers_2 x0 d0 hPrimrecSuccEqZero).1
+    obtain ⟨-, hPermIdentity⟩ := argumentInProof_477 x0 d0 argumentInProof_475 (DualNumberInProof.eqOrNeZeroLtIffLt _ d0 (tendstoGtAtTop un))
+    have epsInProof_12 := (argumentInProof_475.mvPolynomialIdentity mvPolynomialInProof_9).1
+    have p := (intermediateFieldAlgebraicNumbers_2 x0 d0 argumentInProof_475).1
     have oneBound : (v 0 + v 1) * subringIdentity D (v 1 / v 3) = -(v 2 * subringIdentity D (v 2 / v 3) + v 0 * subringIdentity D (v 0 / v 1)) := by
       rw [oneMemPow]; linear_combination powBoundInProof
-    have hZeroLe := hPrimrecSuccEqZero.2
+    have hZeroLe := argumentInProof_475.2
     have p1 := pos ((C.S x0).w d0) v1; have p3Impl := pos ((C.S x0).w d0) v3; have pyImpl := pos ((C.S x0).w d0) hP1Distinct
     have pt := pos ((C.S x0).w d0) hP0NeP1
     have eq := (pow_left_inj₀ zero_le' zero_le' (by norm_num)).1 (matrixZModEqEval.trans p.symm)
@@ -178,20 +178,20 @@ theorem maxNonnegativeLevelSeven (hD : SubmonoidEndNonnegativeCondition) : Place
       rw [valuationIdentity, ← toNNRealSubmodule] at k
       change ord ((C.S x).w d (v 1)) - ord ((C.S x).w d (v 3)) = 0 ∨ 7 ≤ ord ((C.S x).w d (v 1)) - ord ((C.S x).w d (v 3)) at k
       change min (ord ((C.S x).w d (v 0))) (ord ((C.S x).w d (v 1))) ≤ ord ((C.S x).w d (v 0 + v 1)) at h4
-      rw [(idealMembership x d p.1 p.2).2, min_self] at h4
+      rw [(argumentInProof_477 x d p.1 p.2).2, min_self] at h4
       simp only [val, if_pos p]
       rw [map_pow, primrecSuccIdentity_2 (by simp [g0Impl]), hg, map_mul, map_mul, map_pow, map_pow, map_pow,
         primrecSuccIdentity (by simp [hValuePos_27, v3]) (by simp [ne, v1, v3]), primrecSuccIdentity (by simp [ne]) (by simp [v1, v3]), primrecSuccIdentity_2 (by simp [hValuePos_27, v3]),
         primrecSuccIdentity_2 (by simp [ne]), primrecSuccIdentity_2 (by simp [v1, v3]), primrecSuccIdentity_5 hValuePos_27 v3, primrecSuccIdentity_5 v3 v1]
       push_cast; omega
-  have p0 : P ((C.S x0).w d0) := ⟨hPrimrecSuccEqZero, DualNumberInProof.eqOrNeZeroLtIffLt _ d0 (tendstoGtAtTop un)⟩
+  have p0 : P ((C.S x0).w d0) := ⟨argumentInProof_475, DualNumberInProof.eqOrNeZeroLtIffLt _ d0 (tendstoGtAtTop un)⟩
   have q0 : (C.S x0).w d0 ((v 3 / v 1) ^ 7) ≠ 0 := by simp [v1, v3]
   have powerSeriesCardLe : logSize ((C.S x0).w d0 ((v 3 / v 1) ^ 7)) = 0 := by
     rw [(C.S x0).size, map_pow, map_div₀, (un 3).trans (un 1).symm, div_self (pos _ v1).ne', one_pow, valueEqZero_15]
   have analyticAtInProof : logSize (val ⟨x0, d0⟩) = logSize X := by simp only [val, if_pos p0]; rw [start, mulBoundInProof_5 xNeZeroIsHomogeneousXNotMem q0, powerSeriesCardLe, add_zero]
   have starIdentitySubEqAddNeg : ord (val ⟨x0, d0⟩) < 0 := by
     have : 1 < (C.S x0).w d0 ((v 3 / v 1) ^ 7) := by
-      rw [map_pow, map_div₀]; exact one_lt_pow₀ ((one_lt_div₀ (pos _ v1)).2 hPrimrecSuccEqZero.2) (by norm_num)
+      rw [map_pow, map_div₀]; exact one_lt_pow₀ ((one_lt_div₀ (pos _ v1)).2 argumentInProof_475.2) (by norm_num)
     rw [primrecSuccIff one_ne_zero q0, powerSeriesCardLe, valueEqZero_15, normRightCongrRight] at this
     simp only [val, if_pos p0]; rw [start, primrecSuccIdentity xNeZeroIsHomogeneousXNotMem q0, hImageMonoIdentity, zero_add]
     exact (this.resolve_left (lt_irrefl _)).2
@@ -207,7 +207,7 @@ theorem maxNonnegativeLevelSeven (hD : SubmonoidEndNonnegativeCondition) : Place
   have pc : P (C.S x).baseValuation := by
     by_contra k
     refine absurd (powLePowLeftSuccLeSuccLe (a := (C.S x).baseValuation (g ^ 7)) (b := X) (by simp [g0Impl]) ?_) (not_le.2 ((C.S x).size d _ ▸ b))
-    obtain ⟨a1, a2⟩ := idealMembership x d p.1 p.2
+    obtain ⟨a1, a2⟩ := argumentInProof_477 x d p.1 p.2
     have a1 := back x d a1; have a2 := back x d a2
     have hAddEqMapAddLe : (C.S x).baseValuation (v 0 + v 1) ≤ (C.S x).baseValuation (v 1) := (C.S x).baseValuation.map_add_le a2.le le_rfl
     rw [map_pow]

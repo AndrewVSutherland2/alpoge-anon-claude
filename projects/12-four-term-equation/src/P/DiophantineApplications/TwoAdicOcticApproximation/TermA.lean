@@ -28,13 +28,13 @@ theorem qEqMul {t S S' J q e e' : κ} (ht : t ∉ G.C) (hJImpl : J ∈ G.C) (hS 
         _ ≤ G.v d t * (G.v d t)⁻¹ := mul_le_mul' a le_rfl
         _ = 1 := mul_inv_cancel₀ hZeroLtOneDistinct
     · rcases lt_or_ge (G.v d (1 + t)) 1 with c | c
-      · have fderivEqAdd : G.v d t = 1 := by
+      · have argumentInProof_470 : G.v d t = 1 := by
           refine le_antisymm b ?_
           have := (G.v d).map_sub (1 + t) t
           rw [add_sub_cancel_right, map_one] at this
           exact (le_max_iff.1 this).resolve_left (not_le.2 c)
         have a := h1 d
-        rw [fderivEqAdd, max_self, pow_one, map_mul, fderivEqAdd, mul_one] at a
+        rw [argumentInProof_470, max_self, pow_one, map_mul, argumentInProof_470, mul_one] at a
         exact a
       · have a := congrArg (G.v d) key
         rw [map_mul, map_mul, map_pow] at a
@@ -62,13 +62,13 @@ theorem nonnegativeLeR_2 {f c w : A} {r : ℝ} (hc : subringNorm c ≤ r) (hw : 
     (hr : 0 ≤ r) : subringNorm f ≤ r := by
   by_contra b
   push_neg at b
-  have existsNumberFieldFinrank : subringNorm (f ^ 2) = subringNorm f ^ 2 := primrecSuccNonneg_2 f 2
-  have b2Impl : r ^ 2 < subringNorm (f ^ 2) := by rw [existsNumberFieldFinrank]; nlinarith
+  have argumentInProof_468 : subringNorm (f ^ 2) = subringNorm f ^ 2 := primrecSuccNonneg_2 f 2
+  have b2Impl : r ^ 2 < subringNorm (f ^ 2) := by rw [argumentInProof_468]; nlinarith
   have e2 : subringNorm (f ^ 2 + c * f - w) = subringNorm (f ^ 2) := nonnegativeIdentity_2 (by
     have e3Impl : f ^ 2 + c * f - w - f ^ 2 = c * f - w := by ring
     rw [e3Impl]
     refine nonnegativeLtR_2 (lt_of_le_of_lt (primrecSuccNonneg_3 c f) ?_) (lt_of_le_of_lt hw b2Impl)
-    rw [existsNumberFieldFinrank]; nlinarith [isOfFinOrderLeSpan f, isOfFinOrderLeSpan c])
+    rw [argumentInProof_468]; nlinarith [isOfFinOrderLeSpan f, isOfFinOrderLeSpan c])
   linarith
 
 end Arithmetic.TwoAdicEighthPowers

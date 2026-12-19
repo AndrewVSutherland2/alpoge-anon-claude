@@ -109,7 +109,7 @@ theorem distLeB_3 {r : MixedSampleSpace → castAddSubmodule} {B'' : MixedSample
   have hSubmoduleMatrixEqMono_9 : IsFixedByStabilizer (pairVariables B'' X') z := hzf.mono (submoduleInjective_2 _ _)
   have hSubmoduleMatrixEqMono_8 : IsFixedByStabilizer (pairVariables X' c) y := hyf.mono hFDivisibility
   have hSubmoduleMatrixEqMono_19 : IsFixedByStabilizer (pairVariables X' c) z := hzf.mono (submoduleInjective _ _)
-  have existsNumberFieldFinrank : IsPolarToInvariants f := matrixCondition_2 argumentInProof_438
+  have argumentInProof_468 : IsPolarToInvariants f := matrixCondition_2 argumentInProof_438
   have casesZero : IsPolarToInvariants x := matrixCondition_2 hx0
   have ny : IsPolarToInvariants y := matrixCondition_2 hy0
   have nz : IsPolarToInvariants z := matrixCondition_2 hz0Impl
@@ -251,7 +251,7 @@ theorem distLeB_3 {r : MixedSampleSpace → castAddSubmodule} {B'' : MixedSample
     (x ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c))) (z ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c)))
   have univPiFinset := dist_triangle ((y ⊞₂ entropyFiltration A.toGaussianGeometry B') ⊞₂ entropyFiltration A.toGaussianGeometry c)
     (f ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c))) ((x ⊞₂ entropyFiltration A.toGaussianGeometry r) ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables B'' c))
-  have ltOfLeOfNeSubAddCancel := dist_triangle ((y ⊞₂ entropyFiltration A.toGaussianGeometry B') ⊞₂ entropyFiltration A.toGaussianGeometry c)
+  have argumentInProof_482 := dist_triangle ((y ⊞₂ entropyFiltration A.toGaussianGeometry B') ⊞₂ entropyFiltration A.toGaussianGeometry c)
     ((x ⊞₂ entropyFiltration A.toGaussianGeometry r) ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables B'' c)) (z ⊞₂ entropyFiltration A.toGaussianGeometry (pairVariables r (pairVariables B'' c)))
   rw [dist_comm] at hPrimrecGtZip
   linarith

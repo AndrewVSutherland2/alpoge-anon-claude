@@ -33,7 +33,7 @@ set_option autoImplicit false
 namespace PureShimura.PadicEtaleCharts
 open PadicFrobenius
 theorem frobeniusLiftProperties_of_steps (w : SubringCountableCondition) (ty : MvPolynomialTopCondition_4) (nat : MvPolynomialTopCondition_9) (idealIdentity : MvPolynomialTopCondition_6) (fb : MvPolynomialTopCondition_2) (sumLeIsNonarchimedean : MvPolynomialTopCondition_14) (matrixMulVec : MvPolynomialTopCondition_26) (sr : PrimeLiftCondition) (mulIdentity_5 : MvPolynomialTopCondition_42) (coeffIffRange : MvPolynomialTopCondition_39) (bddSigmaLe : MvPolynomialTopCondition_41)
-    (matrixInProof_23 : MvPolynomialTopCondition_12) (gp : MvPolynomialTopCondition_7) (psImpl : MvPolynomialTopCondition_15) (minpolyIdentity : AlgebraicNumbersIsAlgebraicCondition) (co : DetMatrixCondition_3) (topEquivFin : SubalgebraStdCondition) (minAnalyticAt : SpecialPointFrobenius.MvPolynomialTopCondition_56) (rel : ChevalleyGroups.MvPolynomialTopCondition_23) (aut : ChevalleyGroups.MvPolynomialTopCondition_3) (logLeNatAbs : ChevalleyGroups.MvPolynomialTopCondition_36)
+    (matrixInProof_23 : MvPolynomialTopCondition_12) (gp : MvPolynomialTopCondition_7) (psImpl : MvPolynomialTopCondition_15) (minpolyIdentity : AlgebraicNumbersIsAlgebraicCondition) (co : DetMatrixCondition_3) (topEquivFin : SubalgebraStdCondition) (minAnalyticAt : SpecialPointFrobenius.MvPolynomialTopCondition_56) (rel : ChevalleyGroups.MvPolynomialTopCondition_23) (aut : ChevalleyGroups.MvPolynomialTopCondition_3) (argumentInProof_481 : ChevalleyGroups.MvPolynomialTopCondition_36)
     (lb : ChevalleyGroups.MvPolynomialTopCondition_67) (re : ChevalleyGroups.MvPolynomialTopCondition_24) (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (etaleLam : MvPolynomialTopCondition_107) (logBound_4 : MvPolynomialTopCondition_110) : MvPolynomialTopCondition_60 ∧ MvPolynomialTopCondition_33 :=
   have e2 := padEtaleLam analyticAtIdentity padEtaleLam_2
   have e3Impl := padEtaleLam_3 analyticAtIdentity
@@ -41,13 +41,13 @@ theorem frobeniusLiftProperties_of_steps (w : SubringCountableCondition) (ty : M
   have un := MvPolynomialTotalDegreeCondition_10.existsMvPolynomialTotalDegree analyticAtIdentity ex
   have cl := MvPowerSeriesSliceCondition.pow_dvd_eval2_of_etaleChart analyticAtIdentity
   have cn := IsOpenConvexCondition.xIdentity_101 analyticAtIdentity e3Impl
-  have nb := N.matrixSubringElimBound_3 w analyticAtIdentity toAffinePoint inlEqOne padEtaleLam_2 e2 e3Impl (GMemOfEqOfMemTheory.twoInProof_6 aut) cn (GMemOfEqOfMemTheory.valuationSubringInProof_85 aut logLeNatAbs ex analyticAtIdentity toAffinePoint cn padEtaleLam_2 e3Impl fb)
+  have nb := N.matrixSubringElimBound_3 w analyticAtIdentity toAffinePoint inlEqOne padEtaleLam_2 e2 e3Impl (GMemOfEqOfMemTheory.twoInProof_6 aut) cn (GMemOfEqOfMemTheory.valuationSubringInProof_85 aut argumentInProof_481 ex analyticAtIdentity toAffinePoint cn padEtaleLam_2 e3Impl fb)
   have sp := N.matrixSubringElimBound_5 w toAffinePoint padEtaleLam_2 e3Impl
   have existsSubalgebraIsAlgebraic := N.matrixSubringElimBound_4 w toAffinePoint padEtaleLam_2 e2 e3Impl minpolyIdentity
   have ta := GMemOfEqOfMemTheory.minpolyIdentitySubalgebra_2 w SplitTorusWeights.mulNonsingInvIsUnitIffIsUnitDet (GMemOfEqOfMemTheory.idealEqLog w SplitTorusWeights.mulNonsingInvIsUnitIffIsUnitDet (GMemOfEqOfMemTheory.comapIdentityCastHom a2) (GMemOfEqOfMemTheory.degreeEqPow a2 (GMemOfEqOfMemTheory.impIsPrime w)))
   have k := PureShimura.PadicFrobenius.X.matrixSubring ty nat idealIdentity fb w
   have topIdentity_2 := CommuteDiagonalDiagonalMapTheory.mvPolynomialTop_19 k aut lb re minAnalyticAt
-  have r := CommuteDiagonalDiagonalMapTheory.mvPolynomialTop_21 k aut logLeNatAbs etaleLam ta topIdentity_2
+  have r := CommuteDiagonalDiagonalMapTheory.mvPolynomialTop_21 k aut argumentInProof_481 etaleLam ta topIdentity_2
   have c := EpsPadTheory.subalgebraSubmoduleMatrixSubring w padEtaleLam_2 o analyticAtIdentity inlEqOne matrixInProof_23 cn nb sp ta
   have integrableGt := EpsPadTheory.incRowIdentity w padEtaleLam_2 o analyticAtIdentity inlEqOne matrixInProof_23 cn nb sp (GMemOfEqOfMemTheory.twoInProof_6 aut) (ChevalleyGroups.matrixSubringLeRfl w) c (CommuteDiagonalDiagonalMapTheory.mvPolynomialTop_29 k aut matrixMvPolynomial co topEquivFin analyticAtIdentity inlEqOne padEtaleLam_2 e3Impl cn nb logBound_4 topIdentity_2 c) matrixMvPolynomial co topEquivFin
   have h := matrixInProof_503 ty matrixInProof_23

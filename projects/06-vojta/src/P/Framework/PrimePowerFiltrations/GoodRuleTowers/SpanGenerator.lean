@@ -37,11 +37,11 @@ theorem matrixEqMul_22 (hp : 7 ≤ p) (hE : IsUniformLocal E) (h : IsBoundedWeig
 
 variable (D) in
 theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim (hp : 7 ≤ p) (hE : IsUniformLocal E) : ∃ hyInProof_2, FlatComapBoundMemSpanData (truncEntropySum W n E) hyInProof_2 (IsDenseHjTheory.spanRange_7 D E) (SpanGenerator D E) := by
-  obtain ⟨hyInProof_2, topInProof, comapBound⟩ := lamEqFinrankIdentity D hE
+  obtain ⟨hyInProof_2, argumentInProof_516, comapBound⟩ := lamEqFinrankIdentity D hE
   have mass : ∀ {η l : ℝ} (h : ResidueGeometry.IsAdmissibleWindow p η l) (L : GoodRuleTower D η l) {j : ℕ} (hj : j ≤ n),
       conePairing (entropyFiltration W E) (low D n (windowIndicator η l) j E) = conePairing (entropyFiltration W E) ((L.G j).up n E) := fun h L j hj => by
     rw [matrixEqMul_22 hp hE (indicatorBase_2 _ _) hj, ((L.good j).matrixGtIndicatorBase h hj).2.2.2.2.1 E hE, weightMass, h.indicatorBaseIdentity.1]
-  refine ⟨hyInProof_2, topInProof, IsDenseHjTheory.spanRange_9 hE, comapBound, fun x y hx => ?_, fun x y hx => ?_, fun x y x' y' hx hx' => ?_⟩
+  refine ⟨hyInProof_2, argumentInProof_516, IsDenseHjTheory.spanRange_9 hE, comapBound, fun x y hx => ?_, fun x y hx => ?_, fun x y x' y' hx hx' => ?_⟩
   · cases hx with
     | supportMemIdeal h hI L hj => exact lowMembership (indicatorBase_2 _ _) _
     | top => exact ⟨_, fun _ => IsDenseHjTheory.constIndicatorBase, (spanRangeIdentity_2 hE).symm⟩

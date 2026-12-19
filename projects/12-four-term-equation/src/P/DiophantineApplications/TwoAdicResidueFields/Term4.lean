@@ -37,10 +37,10 @@ theorem normLeOneInProof_21 (S : DirectionalSystem 2 K F D) (hN : IsNormCompatib
   rwa [norm_one] at this
 
 section
-variable {base : Set F} {algebraMapIff : (F → F) → Set F} (C : Complex 2 K F D base algebraMapIff)
+variable {base : Set F} {argumentInProof_450 : (F → F) → Set F} (C : Complex 2 K F D base argumentInProof_450)
 
 theorem maxBound_188 {t g : F} (k : ℕ) (ht0Impl : t ≠ 0) (hg0 : g ≠ 0) (hb : g ∈ base ∧ t ∈ base)
-    (hT : ∀ δ, g ∈ algebraMapIff δ ∧ t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ) (hgl : g ∈ placeMax K t k)
+    (hT : ∀ δ, g ∈ argumentInProof_450 δ ∧ t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ) (hgl : g ∈ placeMax K t k)
     (hmax : ∀ z, existsMatrixTrace (C.S z) g t k ≤ 0) {x : C.V} (hx : ValuationCondition_21 C t x) (hle : (C.S x).baseValuation g ≤ 1)
     (d : (C.S x).Dir) : (C.S x).w d g ≤ max 1 ((C.S x).w d t) ^ k := by
   have genIdentity : ∀ (S : DirectionalSystem 2 K F D) d, S.w d g ≠ 0 := fun S d => (Valuation.ne_zero_iff _).2 hg0
@@ -116,7 +116,7 @@ theorem singleTail {α : Type*} {r : α → α → Prop} {P : α → Prop} (h : 
   | tail _ hs ih => exact h _ _ hs ih
 
 section steps
-variable [IsUltrametricDist K] [IsAlgClosed K] {base : Set F} {algebraMapIff : (F → F) → Set F} (C : Complex 2 K F D base algebraMapIff)
+variable [IsUltrametricDist K] [IsAlgClosed K] {base : Set F} {argumentInProof_450 : (F → F) → Set F} (C : Complex 2 K F D base argumentInProof_450)
 
 theorem oneBound_394 {v : Valuation F Γ} {t : F} (ht0Impl : t ≠ 0) (h : v t⁻¹ ≤ 1) : 1 ≤ v t :=
   calc (1 : Γ) = v (t * t⁻¹) := by rw [mul_inv_cancel₀ ht0Impl, Valuation.map_one]
@@ -131,7 +131,7 @@ theorem inv_le_one' {v : Valuation F Γ} {t : F} (ht0Impl : t ≠ 0) (h : 1 ≤ 
   rw [← Valuation.map_mul, mul_inv_cancel₀ ht0Impl, Valuation.map_one] at this
   exact lt_irrefl _ this
 
-theorem maxIdentity_31 (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) {t m : F} (ht0Impl : t ≠ 0) (tendstoFilter_6 : ∀ δ, t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ)
+theorem maxIdentity_31 (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) {t m : F} (ht0Impl : t ≠ 0) (tendstoFilter_6 : ∀ δ, t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ)
     (hm : m = 1 ∨ m = t) {e1 e2 : Σ x, (C.S x).Dir} (hs : MatrixTranslateIsSymmPhaseCases C t e1 e2)
     (h : (C.S e1.1).w e1.2 m = max 1 ((C.S e1.1).w e1.2 t)) :
     (C.S e2.1).w e2.2 m = max 1 ((C.S e2.1).w e2.2 t) := by
@@ -216,9 +216,9 @@ theorem cNePolynomial (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) {t 
     · rw [primrecSuccIdentity_145 k (valuationLeOne _ hg0) (valuationLeOne _ ht0Impl), if_pos hl]
 
 theorem powLtOne_15 (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) {t g m : F} (k : ℕ) (ht0Impl : t ≠ 0) (hg0 : g ≠ 0)
-    (hb : g ∈ base ∧ t ∈ base) (hT : ∀ δ, g ∈ algebraMapIff δ ∧ t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ)
-    (hEvalGtInl : ∀ δ, g / m ^ k ∈ algebraMapIff δ) (hgl : g ∈ placeMax K t k) (hmax : ∀ z, existsMatrixTrace (C.S z) g t k ≤ 0)
-    (hlast : ∀ e e', C.Edge e e' → ∀ g ∈ algebraMapIff ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
+    (hb : g ∈ base ∧ t ∈ base) (hT : ∀ δ, g ∈ argumentInProof_450 δ ∧ t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ)
+    (hEvalGtInl : ∀ δ, g / m ^ k ∈ argumentInProof_450 δ) (hgl : g ∈ placeMax K t k) (hmax : ∀ z, existsMatrixTrace (C.S z) g t k ≤ 0)
+    (hlast : ∀ e e', C.Edge e e' → ∀ g ∈ argumentInProof_450 ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
       (C.S e.1).w e.2 (g - ι c) < 1 → (C.S e'.1).w e'.2 (g - ι c) < 1)
     (hm : m = 1 ∨ m = t) {c : K} (hc : ‖c‖ ≤ 1) {e1 e2 : Σ x, (C.S x).Dir} (hs : MatrixTranslateIsSymmPhaseCases C t e1 e2)
     (hI : (C.S e1.1).w e1.2 m = max 1 ((C.S e1.1).w e1.2 t))
@@ -260,20 +260,20 @@ theorem powLtOne_15 (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) {t g 
 end steps
 
 section mulEqCard
-variable [IsUltrametricDist K] [IsAlgClosed K] {base : Set F} {algebraMapIff : (F → F) → Set F}
-  {C : Complex 2 K F D base algebraMapIff}
+variable [IsUltrametricDist K] [IsAlgClosed K] {base : Set F} {argumentInProof_450 : (F → F) → Set F}
+  {C : Complex 2 K F D base argumentInProof_450}
 
 theorem completionIdentityGt (core : Core C) (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) (hc : ∀ x, LevelSeven.PrimrecSuccBaseCondition (C.S x) ∅) {t : F}
     (hcov : ∀ w ∈ valuationInProof K t, ∃ x, (C.S x).baseValuation.IsEquiv w) (x0 : {x // ValuationCondition_21 C t x}) (G : Set (ℕ × F))
     (hD : D t ≠ 0) (h1 : (1 : F) ∈ base) (htbImpl : t ∈ base) (hBaseMembership : ∀ s ∈ G, s.2 ∈ base)
-    (hT : ∀ δ, t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ ∧ ∀ s ∈ G, s.2 ∈ algebraMapIff δ ∧ s.2 / t ^ s.1 ∈ algebraMapIff δ)
-    (hlast : ∀ e e', C.Edge e e' → ∀ g ∈ algebraMapIff ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
+    (hT : ∀ δ, t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ ∧ ∀ s ∈ G, s.2 ∈ argumentInProof_450 δ ∧ s.2 / t ^ s.1 ∈ argumentInProof_450 δ)
+    (hlast : ∀ e e', C.Edge e e' → ∀ g ∈ argumentInProof_450 ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
       (C.S e.1).w e.2 (g - ι c) < 1 → (C.S e'.1).w e'.2 (g - ι c) < 1) :
     (fieldIdentity hc hcov x0).ConstantSectionsCompatible G := by
   rintro ⟨k, g⟩ hs hgl hle
   dsimp only at hgl hle ⊢
   have ht0Impl : t ≠ 0 := fun h => hD (by rw [h, map_zero])
-  have tendstoFilter_6 : ∀ δ, t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ := fun δ => ⟨(hT δ).1, (hT δ).2.1⟩
+  have tendstoFilter_6 : ∀ δ, t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ := fun δ => ⟨(hT δ).1, (hT δ).2.1⟩
   have hDirRelation : ∀ {m : F}, m = 1 ∨ m = t → ∀ {e1 e2 : Σ x, (C.S x).Dir}, Relation.TransGen (MatrixTranslateIsSymmPhaseCases C t) e1 e2 →
       (C.S e1.1).w e1.2 m = max 1 ((C.S e1.1).w e1.2 t) → (C.S e2.1).w e2.2 m = max 1 ((C.S e2.1).w e2.2 t) :=
 by
@@ -287,7 +287,7 @@ by
     refine ⟨fun x d => by rw [Valuation.map_zero]; exact zero_le', fun e e' he m hm h => ⟨hDirRelation (mem hm) he h, 0, ?_, ?_⟩⟩
     · rw [zero_div, map_zero, sub_zero, Valuation.map_zero]; exact zero_lt_one
     · rw [zero_div, map_zero, sub_zero, Valuation.map_zero]; exact zero_lt_one
-  have hExpIdentity_3 : ∀ δ, g ∈ algebraMapIff δ ∧ t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ := fun δ => ⟨((hT δ).2.2 _ hs).1, (hT δ).1, (hT δ).2.1⟩
+  have hExpIdentity_3 : ∀ δ, g ∈ argumentInProof_450 δ ∧ t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ := fun δ => ⟨((hT δ).2.2 _ hs).1, (hT δ).1, (hT δ).2.1⟩
   have hb : g ∈ base ∧ t ∈ base := ⟨hBaseMembership _ hs, htbImpl⟩
   have le1Impl : ∀ x, ValuationCondition_21 C t x → (C.S x).baseValuation g ≤ 1 := fun x hx => by
     have := hle _ hx 1 (by rw [norm_one]); rwa [map_one, Valuation.map_one] at this
@@ -302,7 +302,7 @@ by
     (C.S e.1.1).w e.2 (g / m ^ k - ι c) < 1 ∧ (C.S e'.1.1).w e'.2 (g / m ^ k - ι c) < 1
   have hm' := mem hm
   have m0 : m ≠ 0 := by rcases hm' with rfl | rfl; exacts [one_ne_zero, ht0Impl]
-  have hEvalGtInl : ∀ δ, g / m ^ k ∈ algebraMapIff δ := fun δ => by
+  have hEvalGtInl : ∀ δ, g / m ^ k ∈ argumentInProof_450 δ := fun δ => by
     rcases hm' with rfl | rfl
     · rw [one_pow, div_one]; exact ((hT δ).2.2 _ hs).1
     · exact ((hT δ).2.2 _ hs).2

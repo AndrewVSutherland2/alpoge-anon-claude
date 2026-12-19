@@ -163,7 +163,7 @@ theorem slopeMax : ProConditionAvoidsCentersCondition := by
     ((Finset.card_union_le _ _).trans (add_le_add (Finset.card_image_le.trans hZImpl) (Finset.card_image_le.trans hZImpl)))
   lift y to B using hB.1 y hy.2
   lift z to B using hB.1 z hz.2
-  obtain ⟨S, hS, pts⟩ := integrableOnEqIoi_2 hB Θ fun f => by
+  obtain ⟨S, hS, argumentInProof_498⟩ := integrableOnEqIoi_2 hB Θ fun f => by
     have sub : Algebra.adjoin ℂ {y.1, z.1} ≤ B := Algebra.adjoin_le (Set.pair_subset y.2 z.2)
     obtain ⟨a, ha, b, hb, e⟩ := mem_adjoin_iff_div.mp (hΘ f)
     by_cases b0Impl : b = 0
@@ -174,7 +174,7 @@ theorem slopeMax : ProConditionAvoidsCentersCondition := by
   have good : ∀ s, ‖s‖ = r → s ∉ S → ‖h s‖ ≤ N * (c + c) ^ m := by
     intro s hs hsS
     obtain ⟨hQ, e⟩ := hh s (by linarith) (by linarith)
-    obtain ⟨χ, key⟩ := pts s (sMemMetric (by linarith) (by linarith)) hsS
+    obtain ⟨χ, key⟩ := argumentInProof_498 s (sMemMetric (by linarith) (by linarith)) hsS
     obtain ⟨x, hxZImpl, hle⟩ := hχ χ fun f a hf => by
       simpa using key f (algebraMap ℂ B a) 1 (by rw [hf]; simp)
     obtain ⟨hu, -, existsCongr⟩ := hx x hxZImpl

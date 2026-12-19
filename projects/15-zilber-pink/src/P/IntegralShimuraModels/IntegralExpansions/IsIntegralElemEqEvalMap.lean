@@ -76,7 +76,7 @@ theorem hom {σ : Type} (x : σ → T.R) (hx : ∀ i, T.matrixInProof_16 1 (x i)
   generalize Algebra.adjoin AlgebraicNumbersImpl (Set.range x) = B at *
   have mvPolynomialInProof_5 := minpoly.monic i
   have q0 := minpoly.aeval B θ
-  have aevalEqZero := fun U => minpoly.IsIntegrallyClosed.degree_le_of_ne_zero (R := B) (s := θ) (p := U)
+  have argumentInProof_447 := fun U => minpoly.IsIntegrallyClosed.degree_le_of_ne_zero (R := B) (s := θ) (p := U)
   generalize minpoly B θ = Q at *
   have finrankEqSubmodule : ∀ n, T.matrixInProof_16 n (θ ^ n) := fun n => by simpa using diagonalIdentity hθ n
   let q : ℕ → B := fun n => ⟨_, co _ (Q.coeff n).2 (Q.natDegree - n)⟩
@@ -92,7 +92,7 @@ theorem hom {σ : Type} (x : σ → T.R) (hx : ∀ i, T.matrixInProof_16 1 (x i)
     conv_rhs => rw [← Nat.sub_add_cancel (Finset.mem_range.1 k).le, coeff_mul_monomial]
   have u0 : ∑ n ∈ Finset.range Q.natDegree, monomial n (Q.coeff n - q n) = 0 := by
     by_contra n0
-    refine (aevalEqZero _ n0 ?_).not_gt ?_
+    refine (argumentInProof_447 _ n0 ?_).not_gt ?_
     · simp only [map_sum, aeval_monomial, ← Algebra.smul_def, sub_smul, Finset.sum_sub_distrib]
       rw [eq_neg_of_add_eq_zero_left q0, eq_neg_of_add_eq_zero_left q1Impl, sub_self]
     · rw [degree_eq_natDegree mvPolynomialInProof_5.ne_zero]

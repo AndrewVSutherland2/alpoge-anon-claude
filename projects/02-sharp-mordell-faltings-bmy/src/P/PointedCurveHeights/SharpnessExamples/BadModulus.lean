@@ -33,7 +33,7 @@ theorem unfoldPowAdd {Λ : Type} [CommRing Λ] {N : Λ} {G : Λ[X]} {a : ℕ} (h
   rw [pow_add, C_mul]
   exact Ideal.mul_mem_right _ _ h
 
-theorem existsNonnegativeFinsuppMembership (rev : ReflectSeparableCondition) (idealMembership : IsAlgClosedSubringCondition) (reflectMap_2 : FinsuppMembershipDerivativeCondition) :
+theorem existsNonnegativeFinsuppMembership (rev : ReflectSeparableCondition) (argumentInProof_477 : IsAlgClosedSubringCondition) (reflectMap_2 : FinsuppMembershipDerivativeCondition) :
     ∃ e : ℕ, ∀ t : ℤ, UnivSupCondition_2 (badModulus t ^ e) (finsuppMembership t) ∧ UnivSupCondition_2 (badModulus t ^ e) (reflect 6 (finsuppMembership t)) := by
   set N : ℤ[X] := 6 * X * (X + 1) * (3 * X - 1) * (X - 3) with hN
   have hgood : ∀ (κ : Type) [Field κ] (ρ : ℤ[X] →+* κ), ρ N ≠ 0 →
@@ -45,8 +45,8 @@ theorem existsNonnegativeFinsuppMembership (rev : ReflectSeparableCondition) (id
       ring
     rw [hWideBound] at hρ
     exact (reflectMap_2 κ (ρ X) (left_ne_zero_of_mul hρ)).1 (right_ne_zero_of_mul hρ)
-  obtain ⟨e₁, h₁⟩ := idealMembership ℤ[X] (finsuppMembership X) N fun κ _ ρ h => (hgood κ ρ h).2.1
-  obtain ⟨e₂, h₂⟩ := idealMembership ℤ[X] (reflect 6 (finsuppMembership X)) N fun κ _ ρ h => by
+  obtain ⟨e₁, h₁⟩ := argumentInProof_477 ℤ[X] (finsuppMembership X) N fun κ _ ρ h => (hgood κ ρ h).2.1
+  obtain ⟨e₂, h₂⟩ := argumentInProof_477 ℤ[X] (reflect 6 (finsuppMembership X)) N fun κ _ ρ h => by
     rw [← reflect_map]
     exact (rev κ κ 2 _ (hgood κ ρ h)).1
   refine ⟨e₁ + e₂, fun t => ?_⟩
@@ -251,8 +251,8 @@ theorem valuationInProof_75 (measureTor : SpecAlgebraicClosureCarrier) (reflectM
 end revIdealMembership_2
 
 theorem revIdealMembership_2 : HeightBelowElimConditionCondition_3 := by
-  intro rev idealMembership res measureTor reflectMap_2 spanBoundLeK
-  obtain ⟨e, hk⟩ := revIdealMembership_2.existsNonnegativeFinsuppMembership rev idealMembership reflectMap_2
+  intro rev argumentInProof_477 res measureTor reflectMap_2 spanBoundLeK
+  obtain ⟨e, hk⟩ := revIdealMembership_2.existsNonnegativeFinsuppMembership rev argumentInProof_477 reflectMap_2
   refine ⟨48 ^ e, by positivity, fun t L _ D O x y ht hy hxy => ?_⟩
   have hR : ((48 ^ e : ℕ) : L) ∈ O := natCast_mem O _
   by_cases h6Impl : O.valuation (6 : L) < 1

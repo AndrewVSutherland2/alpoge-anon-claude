@@ -98,11 +98,11 @@ theorem addLeENNReal {f : ℝ → ℝ} (hf : Continuous f) (hg : Continuous g) {
   obtain ⟨θ, mem, ξ, hHgate, ζ, hKposInProof_3, sum⟩ :=
     iccEqMul (fun x => (hg.integral_hasStrictDerivAt 0 x).hasDerivAt) a δpos hτ k
   rw [topIdentity] at hKposInProof_3
-  have isOpenMemTarget : ∀ {x y η : ℝ}, x ∈ Icc y (y + δ) → δ < η → dist x y < η := fun h h' => by
+  have argumentInProof_479 : ∀ {x y η : ℝ}, x ∈ Icc y (y + δ) → δ < η → dist x y < η := fun h h' => by
     rw [Real.dist_eq, abs_lt]; constructor <;> linarith [h.1, h.2]
-  have e₁ := abs_lt.1 (h₁ (isOpenMemTarget (x := a + θ) ⟨by linarith [mem.1], by linarith [mem.2]⟩ k₁))
-  have e₂ := abs_lt.1 (h₂ (isOpenMemTarget hHgate k₂))
-  have e₃ := abs_lt.1 (h₃ (isOpenMemTarget hKposInProof_3 k₃))
+  have e₁ := abs_lt.1 (h₁ (argumentInProof_479 (x := a + θ) ⟨by linarith [mem.1], by linarith [mem.2]⟩ k₁))
+  have e₂ := abs_lt.1 (h₂ (argumentInProof_479 hHgate k₂))
+  have e₃ := abs_lt.1 (h₃ (argumentInProof_479 hKposInProof_3 k₃))
   refine ⟨a + θ, δ, k, δpos, k₄.le, by linarith [mem.2], by linarith [mem.1], ?_⟩
   rw [sum]
   nlinarith [mul_le_mul_of_nonneg_left (show g ζ - g ξ ≤ g b - g a + 2 * ε / 3 by linarith [e₂.1, e₃.2]) hτ.1,

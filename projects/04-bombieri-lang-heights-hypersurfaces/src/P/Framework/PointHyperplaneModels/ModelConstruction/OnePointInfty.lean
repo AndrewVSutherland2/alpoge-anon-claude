@@ -44,11 +44,11 @@ theorem OnePointZModCondition.comapBound (hz : OnePointZModCondition B z) (δ s)
   ((setoidInProof_15 B _ (setoidMembership_5 B δ s)).sEqStep _).2 (by rw [(hz δ s).1, (hz δ s).2, add_zero])
 theorem OnePointZModCondition.topSetoidMembershipEq (hz : OnePointZModCondition B z) (σ : MvPolynomialSmallAevalIsLeftData (setoidInProof_18 B)) (ψ s) :
     conePairing (σ.d.mapFiltration (z s)) (σ.d.mapFiltration (B.ofWeight ψ).V) = conePairing (σ.d.mapFiltration (z s)) (σ.d.mapFiltration ((B.ofWeight ψ).F (pointVector s))) := by
-  have topInProof := σ.topInProof _ (setoidMembership_5 B ψ s)
-  have h₁ := matrixIdentity_36 σ.d topInProof (hz.comapBound ψ s)
-  have h₂ := matrixIdentity_36 σ.d topInProof (inlSetoid B ψ ψ s)
+  have argumentInProof_516 := σ.topInProof _ (setoidMembership_5 B ψ s)
+  have h₁ := matrixIdentity_36 σ.d argumentInProof_516 (hz.comapBound ψ s)
+  have h₂ := matrixIdentity_36 σ.d argumentInProof_516 (inlSetoid B ψ ψ s)
   rw [submoduleIdentityEqvEq _ s, (σ.continuousContinuousEq (setoidMembership_5 B ψ s) (inlSetoid B ψ ψ s)).1,
-    ConePairingsCancelAt.matrixBound topInProof ((topInProof.sEqStep _).1 h₂.1) ((topInProof.sEqStep _).1 h₁.1), h₁.2.1, (hz ψ s).1, add_zero]
+    ConePairingsCancelAt.matrixBound argumentInProof_516 ((argumentInProof_516.sEqStep _).1 h₂.1) ((argumentInProof_516.sEqStep _).1 h₁.1), h₁.2.1, (hz ψ s).1, add_zero]
 theorem OnePointZModCondition.setoidBound_6 (hz : OnePointZModCondition B z) (σ : MvPolynomialSmallAevalIsLeftData (setoidInProof_18 B)) (ψ s) :
     conePairing (σ.d.mapFiltration (z s)) (σ.d.mapFiltration (B.ofWeight ψ).V) / 2 ≤ conePairing (σ.d.mapFiltration (z s)) (σ.d.mapFiltration ((B.ofWeight ψ).pointFiltration s)) := by
   have h₁ := matrixBound (σ.d.mapFiltration (z s)) (σ.d.mapFiltration ((B.ofWeight ψ).F (pointVector s))) (σ.d.mapFiltration ((B.ofWeight ψ).H (pointCovector s)))

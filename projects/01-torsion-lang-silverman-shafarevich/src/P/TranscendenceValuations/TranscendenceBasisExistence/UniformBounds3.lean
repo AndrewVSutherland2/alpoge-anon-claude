@@ -8,7 +8,7 @@ namespace UniformBounds.TopInvMulMulSelfTheory
 open Filter MvPolynomial Set IntermediateField GT UniformBounds.SubsetAdjoinRangeSubsetIffTheory
 
 theorem uniformBounds_18 : UniformBounds.IsAlgClosedGeneralTypeCondition := by
-  intro sub _ evalEqZero_3 ambientImpl_2 distIdentity_6 k K _ _ _ _ _ fg
+  intro sub _ argumentInProof_464 ambientImpl_2 distIdentity_6 k K _ _ _ _ _ fg
   by_contra H
   obtain ⟨V, v, hV⟩ := ambientImpl_2 k K inferInstance fg
   obtain ⟨σ, _, ξ, top, le⟩ := rangeEqTop fg v
@@ -25,7 +25,7 @@ theorem uniformBounds_18 : UniformBounds.IsAlgClosedGeneralTypeCondition := by
   obtain ⟨η, hη⟩ := exists_lift_div_of_totalDegree_le (B := fun _ => K) (ξ := fun _ => ξ) hPowLeG ρ h ha1Impl hb1 b0Impl hy
   have f := detLogIff (B := fun _ => K) (ξ := fun _ => ξ) (Y := fun _ => {x | ∀ A ∈ T, eval x A = 0}) l ρ h (fun _ => hξ) (T := fun _ => T) (fun _ => hT) (fun _ => rfl) ha1Impl hb1 b0Impl none
     (fun _ => rfl) hη
-  have g := generalTypeAdjoin_2 (B := fun _ => K) sub evalEqZero_3 l hPowLeG ρ h hk hη f (fun i => .inr (some i)) hW subalgebraEqTop
+  have g := generalTypeAdjoin_2 (B := fun _ => K) sub argumentInProof_464 l hPowLeG ρ h hk hη f (fun i => .inr (some i)) hW subalgebraEqTop
   obtain ⟨j, hj, fr⟩ := adjoinEqTrdeg_2 l hPowLeG ρ h hk top hy top'
   obtain ⟨C, e⟩ := distIdentity_6 k F E K j inferInstance fg fr _ g
   obtain ⟨C', e⟩ := exists_eventually_adjoin_eq l hPowLeG ρ h j hj (w := fun n i => aeval ξ (a n i) / aeval ξ (b n)) (fun i => hη (.inr (some i))) e

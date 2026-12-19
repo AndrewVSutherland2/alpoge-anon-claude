@@ -162,7 +162,7 @@ private theorem existsAlgebraicIndependentIs (P : Pair) :
     exact hT.isAlgebraic.isAlgebraic y
 
 theorem hquotAtTop_3 : PairConditionCondition_6 := by
-  intro e coeffEqSupport hV P m k N f hf ε hε
+  intro e argumentInProof_455 hV P m k N f hf ε hε
   classical
   obtain ⟨T, hind, halg⟩ := existsAlgebraicIndependentIs P
   let 𝒞 := (PairForm.hunitPrimeSpectrum P m k N f hf).some
@@ -201,7 +201,7 @@ theorem hquotAtTop_3 : PairConditionCondition_6 := by
     ((Set.finite_range _).union (Set.finite_range _)).union ((hS.image _).insert _)
   let U : P.SubalgebraPairData f := ⟨Algebra.adjoin ℚ gen, ⟨hgen.toFinset, by rw [hgen.coe_toFinset]⟩,
     fun i => Algebra.subset_adjoin (by simp [gen]), fun i => Algebra.subset_adjoin (by simp [gen])⟩
-  refine ⟨U, fun d => ⟨coeffEqSupport g d, fun F _ _ hd φ => ?_⟩⟩
+  refine ⟨U, fun d => ⟨argumentInProof_455 g d, fun F _ _ hd φ => ?_⟩⟩
   subst hd
   let z : Fin (P.M + 1) → U.A := fun i => ⟨P.x i, U.singleMemAntidiagonalTupleMem i⟩
   let y : Fin (P.M + 1) → F := fun i => φ (z i)

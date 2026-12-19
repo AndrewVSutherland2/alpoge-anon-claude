@@ -121,7 +121,7 @@ theorem flatLeCard {Γ : Type} {N q l₁ l₂ : ℕ} [NeZero N] (hq : 2 ≤ q) (
       Indep (fun ω => (Y ω : ZMod N)) (pairVariables (fun ω => Y ω / N) (sigmaInProof q l₂)) ∧ Indep E (pairVariables Y (sigmaInProof q l₂)) ∧
       eventProbability (fun ω => sigmaInProof q l₁ ω ≠ Y ω) ≤ N / q := by
   have inlInr := NeZero.pos N
-  obtain ⟨Y, hu, hY, isOpenMemTarget⟩ := pderivEqAeval (M := q / N * N) (Nat.mul_pos (Nat.div_pos hN inlInr) inlInr)
+  obtain ⟨Y, hu, hY, argumentInProof_479⟩ := pderivEqAeval (M := q / N * N) (Nat.mul_pos (Nat.div_pos hN inlInr) inlInr)
     (Nat.div_mul_le_self q N) (neZeroInj hq hl) (hi.mono (fun _ _ e => e) fun ω ω' e => by
       simp only [pairVariables, Prod.mk.injEq, wfDvdMonoidComap, Fin.mk.injEq] at e ⊢
       exact e)
@@ -133,7 +133,7 @@ theorem flatLeCard {Γ : Type} {N q l₁ l₂ : ℕ} [NeZero N] (hq : 2 ≤ q) (
     (E' := pairVariables (fun ω => (Y ω).divNat) (wfDvdMonoidComap hq l₂))).1 (submoduleIndep hu e)
   simp only [res] at h₁ h₂
   refine ⟨fun ω => Y ω, fun ω => (Y ω).2.trans_le (Nat.div_mul_le_self q N), h₁,
-    h₂.mono (fun _ _ e => e) fun ω ω' e => ?_, hY.mono (fun _ _ e => e) fun ω ω' e => ?_, isOpenMemTarget.trans ?_⟩
+    h₂.mono (fun _ _ e => e) fun ω ω' e => ?_, hY.mono (fun _ _ e => e) fun ω ω' e => ?_, argumentInProof_479.trans ?_⟩
   · simpa only [pairVariables, Prod.mk.injEq, wfDvdMonoidComap, Fin.ext_iff, Fin.coe_divNat] using e
   · simpa only [pairVariables, Prod.mk.injEq, wfDvdMonoidComap, Fin.ext_iff] using e
   · gcongr

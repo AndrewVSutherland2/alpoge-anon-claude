@@ -52,13 +52,13 @@ theorem cardIdentity_18 {P : Set M.F} (hP : SmulBoxSpanDisjointUnionRightData P)
     | insert a D ha ih =>
       intro hD
       obtain ⟨y, hy, e⟩ := ih ((Finset.subset_insert a D).trans hD)
-      obtain ⟨n', topInProof, par⟩ := (hx a).lamEqFinrankIdentity
+      obtain ⟨n', argumentInProof_516, par⟩ := (hx a).lamEqFinrankIdentity
       have mem : ∀ v ∈ C, (if v ∈ D then z v ⊞₂ x v else z v) ∈ P := fun v hvImpl => by
         split_ifs
         exacts [hP.box _ (hz v hvImpl) _ (hx v).mem, hz v hvImpl]
       refine ⟨y ⊞₂ x a, (hy.box hP (hx a)).congr fun u _ => by rw [Finset.sum_insert ha, add_comm], ?_⟩
-      rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof topInProof (cardIdentity_13 topInProof fun v hvImpl => par _ (hz v hvImpl)).1 (par y hy.mem), ← e,
-        ← (cardIdentity_13 topInProof fun v hvImpl => par _ (mem v hvImpl)).2 a (hD (Finset.mem_insert_self a D))]
+      rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof argumentInProof_516 (cardIdentity_13 argumentInProof_516 fun v hvImpl => par _ (hz v hvImpl)).1 (par y hy.mem), ← e,
+        ← (cardIdentity_13 argumentInProof_516 fun v hvImpl => par _ (mem v hvImpl)).2 a (hD (Finset.mem_insert_self a D))]
       refine memMapInvFunEq fun v _ => ?_
       by_cases hvImpl : v = a
       · simp [hvImpl, ha]

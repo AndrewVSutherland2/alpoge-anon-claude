@@ -38,7 +38,7 @@ theorem distGt (hn : 0 < R.n) :
   rw [mul_zero] at tail'
   obtain ⟨a, ha₁, ha₂⟩ :=
     ((tail.eventually_le_const (half_pos hε)).and (tail'.eventually_le_const (half_pos hε))).exists
-  obtain ⟨x, isOpenMemTarget, elimBound_4⟩ := IsCoprimeOneLeftIsCoprimeOneRightTheory.polynomialIdentity_2 (S := S) hn hNeInProof hZImpl hz' hWeightedHomogeneousComponent hw hL k a
+  obtain ⟨x, argumentInProof_479, elimBound_4⟩ := IsCoprimeOneLeftIsCoprimeOneRightTheory.polynomialIdentity_2 (S := S) hn hNeInProof hZImpl hz' hWeightedHomogeneousComponent hw hL k a
   rw [mul_div_assoc] at hk₂
   exact ⟨x, by linarith, le_trans (by linarith) elimBound_4⟩
 

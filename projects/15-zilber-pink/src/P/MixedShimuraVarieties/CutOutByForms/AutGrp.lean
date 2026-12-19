@@ -29,15 +29,15 @@ theorem setHasMaximalIffNoetherianIs {A κ : Type} [Fintype κ] (X : Set A) (θ 
   refine m _ ⟨Y, y, rfl⟩ (lt_of_le_not_ge (biInf_mono l) fun e => p ?_)
   exact (e.trans (biInf_le _ u)) (by simpa only [Submodule.mem_iInf, RingHom.mem_ker] using q)
 def FormsEmbCondition : Prop := ValuationSubringIsTranscendenc fun _ D μ₀ => ∀ Γ, Arithmetic D μ₀ Γ → ClosedMinimalCondition (hermitianDomain D μ₀) (forms D μ₀ Γ)
-theorem embSubMembership (mu : OptimalSubvarieties.SubIsSymmCondition_2) (boundedDegreePolynomial : SubringBaseCondition) (emb : MinpolyIdentityFinrankCondition) (grp : AddSubgroupMatrixCondition) (evalGt : InfinitePlaceClosedCondition) (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) : FormsEmbCondition := fun n D μ₀ p Γ a => by
+theorem embSubMembership (mu : OptimalSubvarieties.SubIsSymmCondition_2) (boundedDegreePolynomial : SubringBaseCondition) (emb : MinpolyIdentityFinrankCondition) (grp : AddSubgroupMatrixCondition) (argumentInProof_465 : InfinitePlaceClosedCondition) (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) : FormsEmbCondition := fun n D μ₀ p Γ a => by
   obtain ⟨g, r, B, 𝔲, ⟨e⟩⟩ := emb n D μ₀ p
-  obtain ⟨M, M0, h⟩ := subMembership (subMembership (grp n D μ₀ p g r B 𝔲 e) (evalGt g)) (mu g)
-  obtain ⟨⟨⟨Γ₀, gp⟩, evalGt⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
+  obtain ⟨M, M0, h⟩ := subMembership (subMembership (grp n D μ₀ p g r B 𝔲 e) (argumentInProof_465 g)) (mu g)
+  obtain ⟨⟨⟨Γ₀, gp⟩, argumentInProof_465⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
   obtain ⟨𝒟⟩ := mu r 𝔲 e.subIsSymm.1
   obtain ⟨_, θ, _, bs⟩ := boundedDegreePolynomial B.D _ (mul_pos three_pos M0) (dvd_mul_right 3 M)
   obtain ⟨Λ, l, b, nm⟩ := (aut _ D μ₀ p).2.2 Γ Γ₀ a gp.1
   exact fun 𝒞 ne cl => (valuationIdentity_6 aut psImpl p gp.1 b (l.trans inf_le_right) nm).finClosed (fun 𝒞 ne cl => setHasMaximalIffNoetherianIs _ _ 𝒞 ne fun Y y =>
-    evalGt r 𝔲 𝒟 (dvd_mul_right 3 M) B _ _ _ bs n D μ₀ e Γ₀ p gp Y (cl Y y)) 𝒞 ne fun Y y =>
+    argumentInProof_465 r 𝔲 𝒟 (dvd_mul_right 3 M) B _ _ _ bs n D μ₀ e Γ₀ p gp Y (cl Y y)) 𝒞 ne fun Y y =>
       (((valuationIdentity_6 aut psImpl p a b (l.trans inf_le_left) nm).cl Y).1 (cl Y y)).1
 
 def CoeffWeightedHomogeneousComponent (a b : ℕ) (χ : MatrixMvPolynomialCondition n ℚ) : Prop := ∀ i, (χ i).den ∣ a ∧ |χ i| ≤ b
@@ -271,6 +271,6 @@ theorem factorialBoundMatrix (aut : SubfieldCountableCondition) (sp : ClosedCond
     (integralBoundEqMin (IsLarge.mono factorialBound (Nat.le_add_left _ _)) l).trans (ackBound_13 (by omega) (by omega))
   exact s (((f.pow Le.of_le_65536).mul ((Le.pow Le.of_le_65536 (Le.lamInProof_2 q1Impl f)).mul ((Le.lamInProof_2 q1Impl f).mul (Le.subInProof_2 ((finsuppAntidiagIffDegree
     (s (((f.pow Le.of_le_65536).mul (Le.subInProof_2 (Nat.le_add_right _ _))).add Le.of_le_65536).factorial)).trans (Nat.le_add_right _ _)))))).add Le.of_le_65536).factorial
-theorem comapDistinct (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (emb : MinpolyIdentityFinrankCondition) (grp : AddSubgroupMatrixCondition) (evalGt : InfinitePlaceClosedCondition) (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (sp : ClosedConditionFormsCondition) : OneCardCondition :=
-  factorialBoundMatrix aut sp (embSubMembership a.b.conjInProof_8 x.base emb grp evalGt aut psImpl)
+theorem comapDistinct (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (emb : MinpolyIdentityFinrankCondition) (grp : AddSubgroupMatrixCondition) (argumentInProof_465 : InfinitePlaceClosedCondition) (aut : SubfieldCountableCondition) (psImpl : ClosedFormsCondition) (sp : ClosedConditionFormsCondition) : OneCardCondition :=
+  factorialBoundMatrix aut sp (embSubMembership a.b.conjInProof_8 x.base emb grp argumentInProof_465 aut psImpl)
 end MixedShimuraBounds

@@ -26,12 +26,12 @@ theorem CoeffConditionCondition.unique (hF : SubalgebraCoeffConditionCondition) 
   exact (hD A γ k φ f hA hk hu.1 hu.2.1).1.unique ⟨monicInProof_2 _, hu.2.2.2⟩ ⟨monicInProof_2 _, hvImpl.2.2.2⟩
 
 theorem haIsEmptyOrNonempty : ArithmeticCondition_476 := by
-  intro cl existsCastSubmatrix fl dl residueEqZero isHomogeneousIdentity g k d P S G C a a' hk hg hd hC hc ha ha'
+  intro cl argumentInProof_466 fl dl argumentInProof_503 isHomogeneousIdentity g k d P S G C a a' hk hg hd hC hc ha ha'
   rcases isEmpty_or_nonempty P with hP | hP
   · have hS : ∀ F : P → ℂ, F ∈ S := fun F => Subsingleton.elim 0 F ▸ S.zero_mem
     exact ⟨isEmptyElim, fun _ => hS _, fun _ => hS _, hS _, fun p => isEmptyElim p⟩
   obtain ⟨C₀, hC₀, hmapImpl⟩ := isHomogeneousIdentity g P S G C hC hc
-  obtain ⟨c, hc₀, H⟩ := residueEqZero g k d hk hd
+  obtain ⟨c, hc₀, H⟩ := argumentInProof_503 g k d hk hd
   let a₀ : Fin k → S := fun j => ⟨_, ha j⟩
   let subringInProof_504 : Fin (k + 1) → S := fun j => ⟨_, ha' j⟩
   obtain ⟨h₁, h₂⟩ := ((cl g S C₀ hC₀).2.2.2.1 k hg (shift C₀ k a₀)).2 ⟨_, rfl⟩
@@ -54,7 +54,7 @@ theorem haIsEmptyOrNonempty : ArithmeticCondition_476 := by
       simp only [coeff_map, coeff_C_mul, coeffIdentity_47] at h
       change _ = (c : ℂ)⁻¹ * ev p (D.coeff i)
       rw [h, inv_mul_cancel_left₀ (Int.cast_ne_zero.2 hc₀)])
-    exact ⟨fun hvImpl => (hvImpl.unique fl dl (existsCastSubmatrix.1 g _ ((cl g S C₀ hC₀).2.2.2.2 ℂ (ev p)).1) hk hu).trans h,
+    exact ⟨fun hvImpl => (hvImpl.unique fl dl (argumentInProof_466.1 g _ ((cl g S C₀ hC₀).2.2.2.2 ℂ (ev p)).1) hk hu).trans h,
       fun hvImpl => hvImpl.trans h.symm ▸ hu⟩
 
 end Arithmetic.MilnorWood.PointedCurveAlgebra

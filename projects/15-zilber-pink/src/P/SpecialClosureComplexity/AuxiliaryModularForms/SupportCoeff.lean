@@ -431,7 +431,7 @@ theorem supportCoeffBound_42 (τ : ℂ ≃+* ℂ) (𝔇 : MvPolynomial σ ℂ) (
       (supportCoeffBound_49 τ n _).trans (mul_le_mul_of_nonneg_left ((supportCoeffBound_46 τ _ _).trans
         (mul_le_mul_of_nonneg_right hpd (supportCoeffNonneg_6 τ _))) (Nat.cast_nonneg n))
     have univPiFinset := supportCoeffBound_63 τ (pderiv i (P b) * 𝔇 + ∑ a, P a * Q i a b) (n • (pderiv i 𝔇 * P b))
-    have ltOfLeOfNeSubAddCancel := supportCoeffBound_67 τ (pderiv i (P b) * 𝔇) (∑ a, P a * Q i a b)
+    have argumentInProof_482 := supportCoeffBound_67 τ (pderiv i (P b) * 𝔇) (∑ a, P a * Q i a b)
     calc _ ≤ N * supportCoeff_25 τ (P b) * A + ∑ a, supportCoeff_25 τ (P a) * supportCoeff_25 τ (Q i a b) + n * ((d + 1) * A * supportCoeff_25 τ (P b)) := by
           linarith
       _ = _ := by ring

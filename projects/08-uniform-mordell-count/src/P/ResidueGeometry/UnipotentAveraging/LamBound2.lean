@@ -147,7 +147,7 @@ private theorem _root_.Arithmetic.AbsoluteValueCastCondition.errGtLam (a' : ℕ)
             ((𝒮 p).evalEqZero_2 u) ≤ √(err σ) + (ε * s.lam + hiN s.subringMembership s.lam * ς + 3 * s.tiImpl 16) + 1) := fun p => by
     by_cases hp : p.1.1 ∈ supportLeLog
     · exact ⟨0, 0, fun _ => le_rfl, by simpa using by positivity, fun h => absurd hp h⟩
-    obtain ⟨⟨⟨yo, sh, range, isOpenMemTarget⟩, lift⟩, red⟩ := good p hp
+    obtain ⟨⟨⟨yo, sh, range, argumentInProof_479⟩, lift⟩, red⟩ := good p hp
     have size : radius (yo B.X) ≤ s.t ^ 2 * s.lam := by
       have h₁ := distBound_15 ((𝒮 p).evalEqZero_2 (yo B.X)) (A.reduceFiltration p.1 y)
       rw [((𝒮 p).coneIdentityMatrixIdentityEq _).2, (resIdentity_2 p.1 y).2, dist_comm] at h₁
@@ -276,7 +276,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.lamBound_26 (a' : ℕ)
   have mean : (ξ 0).firstMoment = z₀.firstMoment := injectiveDataIdentity A.mass pos inj z₀ hz.cellInProof (fun i a => A.rank_act _ _ _) 0
   have small : |(ξ 0).firstMoment| ≤ 2 * s.tiImpl 16 := mean ▸ hz.mean
   have range : StepCondition (ξ 0) (r * s.polynomialMvPolynomial 16) := stepConditionInjectiveData A.mass σ 0
-  obtain ⟨y', rat, isOpenMemTarget, lift⟩ := proj 𝒮 B.X (ξ 0).shiftByNegFirstMoment _ _ uo ⟨_, dependsOnCoord _ _⟩ (IsRat.isMaximalIffAlgebraMap hA fin range)
+  obtain ⟨y', rat, argumentInProof_479, lift⟩ := proj 𝒮 B.X (ξ 0).shiftByNegFirstMoment _ _ uo ⟨_, dependsOnCoord _ _⟩ (IsRat.isMaximalIffAlgebraMap hA fin range)
     (by linarith [finrankEqSubmodule (show 4 ≤ 16 by norm_num)]) (by linarith [hz.ht, pow_nonneg l₀.le (C₁ + 42)])
   refine ⟨y', 𝔼 i : Fin (s.boxSubmoduleZMod C₀ + 1), dist (B.g (i + 1) • z₀) (ξ (boxSubmoduleZMod_2 ℚ i)) ^ 2,
     Finset.expect_nonneg fun _ _ => sq_nonneg _, ⟨rat.mono (by linarith [hz.high]) ?_, ?_, ?_⟩, ?_, ?_⟩
@@ -284,7 +284,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.lamBound_26 (a' : ℕ)
     linarith [hz.ht, finrankEqSubmodule (show C₁ + 42 ≤ C₁ + C₂ + 42 by omega), finrankEqSubmodule (show C₂ ≤ C₁ + C₂ + 42 by omega),
       pow_nonneg l₀.le C₂]
   · exact (IsCompleteCAT0.distBound_14 ((submoduleMatrixIsClosed B.X).1.projIdentitySmul (submoduleMatrixIsClosed B.X).2) y' (submoduleMatrix_11 B.X _)).trans
-      (isOpenMemTarget.trans (anti.2.2.2 (by norm_num)))
+      (argumentInProof_479.trans (anti.2.2.2 (by norm_num)))
   ·
     have valuationIdentity_2 : IsUniformLocal B.X := (indepIff.1 (B.valuationIdentity_2 (s.leAddLeftLamIdentityLe ..) (s.leAddLeftLamIdentityLe ..))).1
     refine (((shadow.depGt good).depGt red).depGt lift).mono ?_ fun p ⟨⟨⟨⟨h₁, h₂, h₃⟩, h₄, h₅, h₆⟩, h₇⟩, h₈⟩ => ?_
@@ -307,18 +307,18 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.lamBound_26 (a' : ℕ)
       matrixBound_38 A.mass pos inj z₀ _ hz.cellInProof (fun i a => by
         rw [stepIdentity_22, ← matrixIdentity_11 (B.g (i + 1)) (L2Filtration.ofLatticeElement (z₀.step a)), submoduleMatrix_11 B.Y G _ (B.mvPolynomialInl_2 _)]) 0
     refine (drop 𝒮 j hj B G y z₀ (ξ 0) y' R D _ ε _ r hG hy hz hn ((range.filterLeB A.mass).1.trans hr') mean product
-      isOpenMemTarget (psi.trans_le (by linarith))).trans ?_
+      argumentInProof_479 (psi.trans_le (by linarith))).trans ?_
     linarith [mul_le_mul_of_nonneg_right erImpl (sq_nonneg s.lam)]
   ·
     obtain ⟨count, -, -, prime⟩ := sizes r hr'
     refine ((good.depGt red).depGt hz.red).mono ?_ fun p ⟨⟨⟨_, h₁, _⟩, h₂⟩, h₃⟩ => ?_
     · linarith [anti.2.2.2 (show 1 ≤ 16 by norm_num), anti.2.2.2 (show 1 ≤ 21 by norm_num), anti.2.2.1 1]
-    have mvPolynomialLeFinrank : 8 * (2 * r) ≤ (p.1 : ℕ) := by
+    have argumentInProof_491 : 8 * (2 * r) ≤ (p.1 : ℕ) := by
       have : ((8 * (2 * r) : ℕ) : ℝ) ≤ (p.1 : ℕ) := by
         push_cast
         linarith [(prime p).1, finrankEqSubmodule (show 20 ≤ 52 by norm_num)]
       exact_mod_cast this
-    have move := distBound_56 p.1 mvPolynomialLeFinrank (prime p).2 B.g_add z₀ ξ _ _ (h₂ h₁)
+    have move := distBound_56 p.1 argumentInProof_491 (prime p).2 B.g_add z₀ ξ _ _ (h₂ h₁)
     refine (dist_triangle4 _ (B.g p.1 • A.reduceFiltration p.1 z₀) (A.reduceFiltration p.1 z₀) _).trans ?_
     rw [_root_.dist_smul, dist_comm _ (A.reduceFiltration p.1 z₀)]
     linarith [hMulIdentity_85 21 (by norm_num)]

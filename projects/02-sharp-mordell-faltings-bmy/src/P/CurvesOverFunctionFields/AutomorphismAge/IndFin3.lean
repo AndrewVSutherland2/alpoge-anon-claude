@@ -41,7 +41,7 @@ theorem indFin : IsCMConditionCardConditionCondition_2 := by
     induction i with
     | zero => simp
     | succ i ih => rw [Nat.succ_mul, add_right_comm]; exact (step _).trans ih
-  have mapsToIdentity : ∀ i ∈ range (o + 2), ∀ j, finInf ζ T U (i * m + j) = finInf ζ T U j := fun i hi j =>
+  have argumentInProof_484 : ∀ i ∈ range (o + 2), ∀ j, finInf ζ T U (i * m + j) = finInf ζ T U j := fun i hi j =>
     (steps i j).antisymm (le_of_eq_of_le (by
       rw [← add_assoc, ← add_mul, Nat.sub_add_cancel (mem_range.1 hi).le, finInf, finInf, pow_add, h.prim.pow_eq_one,
         one_mul]) (steps (o + 2 - i) _))
@@ -56,12 +56,12 @@ theorem indFin : IsCMConditionCardConditionCondition_2 := by
     refine sum_le_sum fun i hi => ?_
     rw [sum_div, mul_sum]
     refine sum_le_sum fun a _ => ?_
-    rw [mapsToIdentity i hi, ← mul_div_assoc, mul_comm, mul_div_assoc, ← mul_div_mul_right _ _ m0.ne']
+    rw [argumentInProof_484 i hi, ← mul_div_assoc, mul_comm, mul_div_assoc, ← mul_div_mul_right _ _ m0.ne']
     push_cast
     gcongr
     exact le_add_of_nonneg_right (Nat.cast_nonneg a)
   have s1 := congrArg (Nat.cast (R := ℝ)) (sum_range_id_mul_two (o + 2))
-  rw [← (hE L V _ ζ T U h).1, Nat.cast_sum, cut, sum_congr rfl fun i hi => sum_congr rfl fun a _ => by rw [mapsToIdentity i hi],
+  rw [← (hE L V _ ζ T U h).1, Nat.cast_sum, cut, sum_congr rfl fun i hi => sum_congr rfl fun a _ => by rw [argumentInProof_484 i hi],
     sum_const, card_range, nsmul_eq_mul]
   push_cast at s1 ⊢
   rw [← sum_mul, eq_div_of_mul_eq two_ne_zero s1] at low

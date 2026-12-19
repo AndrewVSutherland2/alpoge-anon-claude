@@ -56,15 +56,17 @@ machine-made name that mentions a published result or one of the 480 identified 
 declaration is about what the name mentions), `Follows a renamed declaration` (590: 570 machine-made words built
 on a word that was replaced, changed to match, and the 20 helper lemmas that the edits added beside a theorem
 which was renamed, `…_gen` and `…_e1`, each spelled as its theorem with a suffix; these were not read individually
-and have no confidence), and from the third reading `Third review, renamed` (735) and `Third review, kept` (40).
+and have no confidence), and from the third reading `Third review, renamed` (733) and `Third review, kept` (42).
 The third reading read 944 declarations, fields and namespaces (README, step 5; every decision is in
 [`tools/inherited-words/third-pass.tsv`](../tools/inherited-words/third-pass.tsv)). A name that it replaced has the
-basis `Third review, renamed` whatever the row had before: 605 of these rows are new, and 130 had another basis (51
+basis `Third review, renamed` whatever the row had before: 603 of these rows are new, and 130 had another basis (51
 `Machine-made name, kept`, 33 `Follows a renamed declaration`, 23 `Machine-made name, renamed`, 13 of the 16 rows
 `Project 12: as in the other projects`, 4 `Inherited word, kept`, 3 `Inherited word, renamed`, 3 `Read from the
 source`), so the counts above are those of the rows it left as they were. An item that it read and kept keeps the
-row of its earlier reading; `Third review, kept` marks the 35 that no one had read before and five that had only
-followed a rule (2 `Follows a renamed declaration` and the other 3 of project 12). Four declarations and one namespace in files that no proof file
+row of its earlier reading; `Third review, kept` marks the 37 that no one had read before and five that had only
+followed a rule (2 `Follows a renamed declaration` and the other 3 of project 12). Two of the 37 are theorems of a
+file under `src/Statements/` (`rootIff_3`): the reading found the word false of them, and they keep it because no name
+in those files is changed. Four declarations and one namespace in files that no proof file
 imports were renamed too; they are in no index, so they have no row here, and
 [`tools/inherited-words/unbuilt-renames.tsv`](../tools/inherited-words/unbuilt-renames.tsv) lists them.
 `confidence` is the confidence (`high`, `medium` or `low`) stated by the reader whose name the row has; for a name

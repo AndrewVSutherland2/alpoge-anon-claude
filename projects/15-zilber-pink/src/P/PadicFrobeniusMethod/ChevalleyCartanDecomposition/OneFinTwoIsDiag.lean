@@ -144,7 +144,7 @@ variable (F) in
 def SubgroupIsDiagCondition : Prop := ∀ G : Subgroup (GL (Fin 2) F), (∀ g : GL (Fin 2) F, g.1.IsDiag → g ∈ G) →
   (∃ h ∈ G, h.1.trace ≠ 0 ∧ ∀ a : F, (h.1 - a • (1 : FlipCondition 2 F)).det ≠ 0) → G = ⊤
 include γ δ c hΛ
-theorem rNeDistBound [Finite F] (existsCastSubmatrix : SubgroupIsDiagCondition F) {S : Submonoid (FlipCondition n F)} (h1 : S ≤ G H Λ ⊤) (h2 : T H ⊤ ≤ S) (χ : F →+* k) (hg : g ∈ S) {v : MatrixMvPolynomialCondition n k} {z : k}
+theorem rNeDistBound [Finite F] (argumentInProof_466 : SubgroupIsDiagCondition F) {S : Submonoid (FlipCondition n F)} (h1 : S ≤ G H Λ ⊤) (h2 : T H ⊤ ≤ S) (χ : F →+* k) (hg : g ∈ S) {v : MatrixMvPolynomialCondition n k} {z : k}
     (v0 : v ≠ 0) (hvImpl : χ.mapMatrix g *ᵥ v = z • v) (no : ¬∃ y : Fˣ, χ y = z ^ 2) (a) : x H i a ∈ S := by
   obtain ⟨r, h, tendstoGtAtTop, h0, a1, a2, a3⟩ := γ.pderivGt c
   obtain ⟨η, hη⟩ := γ.hasFDerivAtIdentity.monicEqAlgebraMap c.differentiableAtGtIntegral
@@ -184,7 +184,7 @@ theorem rNeDistBound [Finite F] (existsCastSubmatrix : SubgroupIsDiagCondition F
       (fun o => v0 (by rw [← one_mulVec v, ← map_one χ.mapMatrix, ← e1, map_mul, ← mulVec_mulVec, o, mulVec_zero]))
       (by rw [mulVec_mulVec, ← map_mul, mul_assoc, e1, mul_one, map_mul, ← mulVec_mulVec, hvImpl, mulVec_smul]))
   obtain ⟨B, b1Impl, -⟩ := a1 1
-  obtain ⟨y, y2, y1Impl⟩ := (hS B).1 ((existsCastSubmatrix S' g1 ⟨A, (hS A).2 ⟨g, hg, hA⟩, g2, continuousLinearMapInProof⟩).ge (Subgroup.mem_top B))
+  obtain ⟨y, y2, y1Impl⟩ := (hS B).1 ((argumentInProof_466 S' g1 ⟨A, (hS A).2 ⟨g, hg, hA⟩, g2, continuousLinearMapInProof⟩).ge (Subgroup.mem_top B))
   obtain ⟨t, t1, b, rfl⟩ := γ.existsNumberFieldFinrank δ c hΛ (h1 y2) (subringInProof_24 y1Impl (by simp [b1Impl]))
   obtain ⟨t', t2, -, t3Impl⟩ := mulEqOne_12 t1
   have b2Impl := mul_mem (h2 t2) y2

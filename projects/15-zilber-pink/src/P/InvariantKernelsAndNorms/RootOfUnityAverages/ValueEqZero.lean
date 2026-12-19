@@ -25,7 +25,7 @@ theorem valueEqZero_705 (D : Dt) : ∀ x ∈ D.X, ∀ v, (400 : ℕ) * derivLogD
     by_contra o
     nlinarith
   have cf : Continuous fun z => -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) := (continuous_id.dotProduct continuous_const).neg
-  obtain ⟨y, ⟨hy, y1Impl⟩, aevalEqZero⟩ := (existsValuationSubringAlgebraMap (matrixPosDef h) ((1 + N x) ^ 2) (S := {z ∈ D.X | -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)})
+  obtain ⟨y, ⟨hy, y1Impl⟩, argumentInProof_447⟩ := (existsValuationSubringAlgebraMap (matrixPosDef h) ((1 + N x) ^ 2) (S := {z ∈ D.X | -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v) ≤ -(x ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)})
     ((isClosedIdentity D.mem).2.inter (isClosed_le cf continuous_const)) fun z hz => (m.sq z).ge.trans (pow_le_pow_left₀ (apply_nonneg _ _) (by
       have := map_add_le_add N (z - x) x
       rw [sub_add_cancel] at this
@@ -38,7 +38,7 @@ theorem valueEqZero_705 (D : Dt) : ∀ x ∈ D.X, ∀ v, (400 : ℕ) * derivLogD
         simp only [smul_mulVec, smul_dotProduct, smul_neg, RingHom.id_apply]⟩ fun s => by
       rw [smul_zero, NormedSpace.exp_zero, mul_one, mul_one, ← matrixMapSmulEq]
       refine (congrArg (fun z => -(z ⬝ᵥ killingMatrix D.L ℝ *ᵥ v)) (one_mulVec y)).trans_le ?_
-      exact (le_total _ _).elim (fun o => aevalEqZero ⟨expMembership _ hy, o⟩) y1Impl.trans
+      exact (le_total _ _).elim (fun o => argumentInProof_447 ⟨expMembership _ hy, o⟩) y1Impl.trans
     rwa [mul_one, mul_zero, add_zero, mulVecDotProductEq, neg_dotProduct, neg_neg, vecMulTransposeDotProductMulVecEq, neg_eq_zero, dotProduct_comm] at this)
   have maxInProof : ad D.L ℝ v *ᵥ y = 0 := by rw [mulVecDotProductEq, hRLeY, neg_zero]
   obtain ⟨N', m'⟩ := existsMatrix_4 h'

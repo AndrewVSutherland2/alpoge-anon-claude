@@ -63,12 +63,12 @@ private theorem distBound_307 {B : RenamedBlock} {T₁ : MixedSampleSpace → Γ
     dist (aevalEqRange W θ (u₁ ⊞₂ lamSubmodule)) (aevalEqRange W θ u₁ ⊞₂ aevalEqRange W θ lamSubmodule) ^ 2 ≤
       2 * dist (u₁ ⊞₂ θ • B.smulNegCoordinateFiltration W) (aevalEqRange W θ u₁) * radius (polynomialIff (aevalEqRange W θ lamSubmodule)) := by
   obtain ⟨A, hA⟩ := (hZImpl.1.locInProof B.g⁻¹).existsElimInrSubring
-  have evalEqFderiv : outsidePartition B.I ≤ Setoid.ker (moveVar B.g⁻¹ Z) := by
+  have argumentInProof_463 : outsidePartition B.I ≤ Setoid.ker (moveVar B.g⁻¹ Z) := by
     rw [← SamplePartition.moveIff B.g.1, setoidEqElimInr, ← SamplePartition.move_mul, ← Subgroup.coe_mul, mul_inv_cancel]
     exact hZImpl.2
   have hBoxIdentity : RenamingDisjointCondition B.I (B.g⁻¹ • u₁) := h₁.on hB.ge
   have hLamIdentity_9 : RenamingDisjointCondition (A \ B.I) (B.g⁻¹ • lamSubmodule) :=
-    (h₂.smul B.g⁻¹).renamingZIdentity (dependsOnIffElimInr.2 ((valuationBoundIdentity_8 A B.I).le.trans (sup_le hA evalEqFderiv)))
+    (h₂.smul B.g⁻¹).renamingZIdentity (dependsOnIffElimInr.2 ((valuationBoundIdentity_8 A B.I).le.trans (sup_le hA argumentInProof_463)))
   have p₁ := h₁.impMono hB.detLog
   have p₂ := h₂.impMono hZImpl.1
   have p : SubmoduleMatrixSubmoduleSize (u₁ ⊞₂ lamSubmodule) := IsFixedByStabilizer.impMono ((submoduleMatrixIsClosed _).1.box _ (h₁.mono (DependsOnIndATheory.submoduleInjective T₁ Z)) _
@@ -151,13 +151,13 @@ theorem liftLeCard {y : (MixedSampleSpace → Γ) → W.M.F} (hy : Eqv y) (l : �
   obtain ⟨E', hEImpl, algebraicIndependentNeZero⟩ := isRatLeSqrt Γ h.1
   have t : DependsOnIndATheory.LeadInlCarrier E D E' := ⟨hE, hD, (algebraicIndependentNeZero.elimInProof ind).2.mono (DependsOnIndATheory.submoduleInjectiveSubmodule E)
     (DependsOnIndATheory.dependsOnGt Prod.swap (pairVariables E' D)), (DependsOnIndATheory.indepInProof_13 algebraicIndependentNeZero).symm⟩
-  have mvPolynomialDvdAeval : ∀ A : MixedSampleSpace → Γ, IsDeterminedBy (pairVariables D fun ω => A ω + D ω) (pairVariables D A) ∧
+  have argumentInProof_489 : ∀ A : MixedSampleSpace → Γ, IsDeterminedBy (pairVariables D fun ω => A ω + D ω) (pairVariables D A) ∧
       IsDeterminedBy (pairVariables D A) (pairVariables D fun ω => A ω + D ω) := fun A =>
     ⟨DependsOnIndATheory.dependsOnGt (fun p : Γ × Γ => (p.1, p.2 + p.1)) (pairVariables D A), fun ω ω' e => by
       obtain ⟨e₁, e₂⟩ := Prod.ext_iff.1 e
       exact Prod.ext e₁ (add_right_cancel (e₂.trans (congrArg _ e₁.symm)))⟩
   have sum : (fun ω => E ω + D ω + E' ω) = fun ω => E ω + E' ω + D ω := funext fun _ => add_right_comm _ _ _
   rw [boxMidIdentityEq, boxMidIdentityEq (shiftProj W l y E), eIdentity_19 hy l t hEImpl, eIdentity_19 hy l (t.left Prod.fst) hEImpl, sum,
-    projMonoEq (mvPolynomialDvdAeval E).1 (mvPolynomialDvdAeval E).2, leAntisymmSetoidBoundEq (mvPolynomialDvdAeval fun ω => E ω + E' ω).1 (mvPolynomialDvdAeval _).2]
+    projMonoEq (argumentInProof_489 E).1 (argumentInProof_489 E).2, leAntisymmSetoidBoundEq (argumentInProof_489 fun ω => E ω + E' ω).1 (argumentInProof_489 _).2]
 
 end ArithmeticProofFramework.ResidueGeometry

@@ -8,7 +8,7 @@ noncomputable section
 namespace ArithmeticProofFramework.PrimePowerModules.WittCoordinatePolynomials.SigDepTheory
 open MvPolynomial WittVectorDegrees
 
-section isOpenMemTarget
+section Auxiliary
 variable {p : ℕ} [Fact p.Prime] {S : Type} [CommRing S] {Φ : WittVectorDegrees.MulCompatibleAddSubgroups S} {m : ℕ} {a a' b b' : WittVector p S}
 
 structure DegreeZeroApprox (Φ : WittVectorDegrees.MulCompatibleAddSubgroups S) (m : ℕ) (a b : WittVector p S) : Prop where
@@ -34,7 +34,7 @@ theorem DegreeZeroApprox.pow (hm : Monotone Φ.F) (h : DegreeZeroApprox Φ m a b
   induction e with
   | zero => exact ⟨by simpa using AnalyticAtCondition.ackMembership, by simpa using AnalyticAtCondition.aevalIff⟩
   | succ e ih => rw [pow_succ, pow_succ]; exact ih.mul hm h
-end isOpenMemTarget
+end Auxiliary
 
 def evalIffAeval (v : Fin 3) : Fin 3 → Fin 7 := ![![1, 0, 1] v, 4, 5]
 

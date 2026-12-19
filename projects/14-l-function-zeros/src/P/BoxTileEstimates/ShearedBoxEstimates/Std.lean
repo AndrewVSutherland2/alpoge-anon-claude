@@ -169,9 +169,9 @@ theorem fLeColIdentity (h : Std k σ lo hi M Θ T ϖ s Φ K) {S Dg F stdInProof_
   linarith
 
 theorem mvPolynomialLePow_8 (h : Std k σ lo hi M Θ T ϖ s Φ K) (mvPolynomialBound_4 : ℝ) (hcXImpl : 0 ≤ mvPolynomialBound_4) (hK : 16 * mvPolynomialBound_4 + 3 ≤ K)
-    {S mulIdentityNatAbs_2 existsNumberFieldFinrank evalTaylor_4 mvPolynomialInProof_4 : ℝ} (hnCImpl : mulIdentityNatAbs_2 ^ 2 ≤ S + T⁻¹) (hnfImpl : 2 * (k * σ) * evalTaylor_4 - (k * σ) ^ 2 * mulIdentityNatAbs_2 ^ 2 ≤ existsNumberFieldFinrank ^ 2)
-    (hip : k * σ * S + mvPolynomialInProof_4 - (mvPolynomialBound_4 * Θ ^ 2 * (M * (hi * ϖ + k) + (k + 1) * (2 + σ / T ^ 2) * √M) + k * σ * T⁻¹) ≤ evalTaylor_4) :
-    k ^ 2 * (σ ^ 2 * S) + 2 * k * σ * mvPolynomialInProof_4 - K * Φ * M * colIdentity k σ hi M T ϖ s ≤ existsNumberFieldFinrank ^ 2 := by
+    {S mulIdentityNatAbs_2 argumentInProof_468 evalTaylor_4 argumentInProof_490 : ℝ} (hnCImpl : mulIdentityNatAbs_2 ^ 2 ≤ S + T⁻¹) (hnfImpl : 2 * (k * σ) * evalTaylor_4 - (k * σ) ^ 2 * mulIdentityNatAbs_2 ^ 2 ≤ argumentInProof_468 ^ 2)
+    (hip : k * σ * S + argumentInProof_490 - (mvPolynomialBound_4 * Θ ^ 2 * (M * (hi * ϖ + k) + (k + 1) * (2 + σ / T ^ 2) * √M) + k * σ * T⁻¹) ≤ evalTaylor_4) :
+    k ^ 2 * (σ ^ 2 * S) + 2 * k * σ * argumentInProof_490 - K * Φ * M * colIdentity k σ hi M T ϖ s ≤ argumentInProof_468 ^ 2 := by
   obtain ⟨hk, hσ, hhi, hM, ht0Impl, ht1Impl, natAddInProof_6, hStd, hMulEqOneLeMulOfOneLeOfOneLe_6, hs1, hMulBound_45, hStd_2, logHeightInProof_8⟩ := h.algebraMapMapRingHom
   obtain ⟨b1Impl, -, b3Impl, b4Impl⟩ := h.mulLeColIdentity_3
   obtain ⟨t1, -, t3Impl, univPiFinset⟩ := h.algebraMapIff
@@ -258,10 +258,10 @@ theorem powLeColIdentity (h : Std k σ lo hi M Θ T ϖ s Φ K) {ny hLamEqLamSubm
 
 theorem xLeSqrt {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 ≤ b ^ 2) : a ≤ b := by nlinarith
 
-theorem mulLeColIdentity_2 (h : Std k σ lo hi M Θ T ϖ s Φ K) {S Dg existsNumberFieldFinrank stdInProof_6 : ℝ} (hS0 : 0 ≤ S) (hS : S ≤ M * Θ)
-    (hCastSuccIdentity : -(M * Θ * hi) ≤ Dg) (hValueNonneg_112 : 0 ≤ stdInProof_6) (hLe_122 : stdInProof_6 ≤ Φ) (polyMemSymplecticGroup : 0 ≤ existsNumberFieldFinrank)
-    (hnfImpl : existsNumberFieldFinrank ^ 2 ≤ k ^ 2 * σ ^ 2 * S - 2 * k * σ * Dg + stdInProof_6 * M * (hi ^ 2 + M * k ^ 2 * s + k ^ 2 * σ ^ 2 / T)) :
-    2 * existsNumberFieldFinrank ≤ K * Φ * M * colIdentity k σ hi M T ϖ s := by
+theorem mulLeColIdentity_2 (h : Std k σ lo hi M Θ T ϖ s Φ K) {S Dg argumentInProof_468 stdInProof_6 : ℝ} (hS0 : 0 ≤ S) (hS : S ≤ M * Θ)
+    (hCastSuccIdentity : -(M * Θ * hi) ≤ Dg) (hValueNonneg_112 : 0 ≤ stdInProof_6) (hLe_122 : stdInProof_6 ≤ Φ) (polyMemSymplecticGroup : 0 ≤ argumentInProof_468)
+    (hnfImpl : argumentInProof_468 ^ 2 ≤ k ^ 2 * σ ^ 2 * S - 2 * k * σ * Dg + stdInProof_6 * M * (hi ^ 2 + M * k ^ 2 * s + k ^ 2 * σ ^ 2 / T)) :
+    2 * argumentInProof_468 ≤ K * Φ * M * colIdentity k σ hi M T ϖ s := by
   obtain ⟨hk, hσ, hhi, hM, ht0Impl, ht1Impl, natAddInProof_6, hStd, hMulEqOneLeMulOfOneLeOfOneLe_6, hs1, hMulBound_45, hStd_2, logHeightInProof_8⟩ := h.algebraMapMapRingHom
   obtain ⟨-, -, b3Impl, -⟩ := h.mulLeColIdentity_3
   obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := h.algebraMapIff
@@ -294,7 +294,7 @@ theorem mulLeColIdentity_2 (h : Std k σ lo hi M Θ T ϖ s Φ K) {S Dg existsNum
   have hK2 : (10000 : ℝ) ≤ K ^ 2 := by
     have := mul_le_mul h.hOneLeK h.hOneLeK (by norm_num) (by linarith [h.hOneLeK]); linarith
   have addSubmonoidInProof_2 := mul_le_mul_of_nonneg_right hK2 (sq_nonneg (Φ * M * colIdentity k σ hi M T ϖ s))
-  have hsq : (2 * existsNumberFieldFinrank) ^ 2 ≤ (K * Φ * M * colIdentity k σ hi M T ϖ s) ^ 2 := by linarith
+  have hsq : (2 * argumentInProof_468) ^ 2 ≤ (K * Φ * M * colIdentity k σ hi M T ϖ s) ^ 2 := by linarith
   have hW : 0 ≤ K * Φ * M * colIdentity k σ hi M T ϖ s := by
     have := h.colIdentityBound (c := 0) (by linarith [h.hOneLeK]); linarith
   exact xLeSqrt hW hsq

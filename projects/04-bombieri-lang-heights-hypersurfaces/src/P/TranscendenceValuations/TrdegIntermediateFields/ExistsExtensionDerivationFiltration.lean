@@ -92,9 +92,9 @@ theorem uniformPoints_55 (uniformBounds_42 : UniformBounds.BoxConditionBoxCondit
     refine H inferInstance _ fun i => ?_
     obtain ⟨g, q1Impl, q2Impl, q3Impl, q4Impl⟩ := vMembership_4 rfl hHasFiniteSupportIdentity injectiveIdentity hValueNeZero_37 submoduleInProof_24 subringInProof_18.1 subringInProof_18.2 i
     exact q4Impl _ (differentiableOnIdentity.ext _ 1 g W 1 lam (lam * W) 0 q1Impl submoduleInProof_24 rfl 0 (by simp) (by rwa [mul_comm W lam, mul_zero]) q3Impl)
-  · obtain ⟨κ', _, v, fderivEqAdd⟩ := UniformBounds.StopLinTheory.existsIsTranscendenceBasis ptsImage
+  · obtain ⟨κ', _, v, argumentInProof_470⟩ := UniformBounds.StopLinTheory.existsIsTranscendenceBasis ptsImage
     have := Fintype.ofFinite κ'
-    obtain ⟨Dv, stepSub, -⟩ := (vEqZero F M ptsImage _ _ fderivEqAdd).1
+    obtain ⟨Dv, stepSub, -⟩ := (vEqZero F M ptsImage _ _ argumentInProof_470).1
     obtain ⟨S, τ, _, _, _, _, _, _, _, _, ξ, Δ, a, c, hHasFiniteSupportIdentity, a0, hValueNeZero_37, tr, H⟩ := exists_extension_derivationFiltration uniformBounds_42 canonicalHeights_17 valueNeZero_48 uniformPoints_38 vEqZero pderivGt uniformBounds f top submoduleZMod fkImpl ge singleMembership powBoundCastInjective existsSubalgebraIsAlgebraic stepSub
     obtain ⟨N, x, hUniformPointsPtsImage⟩ := uniformPoints_17 F M ptsImage κ' v Dv stepSub ι κ _ b g m (uniformPoints_6 F M ptsImage κ' v Dv stepSub ι κ _ b g m m0 hValueNeZero_37 fun O d j h => ⟨fun π u => by
       rw [mul_pow, ← mul_assoc, mul_right_comm]

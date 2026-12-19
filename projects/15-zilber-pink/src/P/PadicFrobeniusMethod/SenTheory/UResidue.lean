@@ -73,7 +73,7 @@ theorem detIdentity_2 [Algebra (𝕎 k) K] [IsFractionRing (𝕎 k) K] (h : subm
 theorem zIdentity_32 [IsUltrametricDist K] [CompleteSpace K] (u' : mvPolynomialInProof_6 p) {f g : K →+* ℂ} (f1 : ∀ a, u.v.ν (f a) = ‖a‖)
     (f2 : ∀ a, (∃ b, f b = a) ↔ a ∈ u.K) (g1 : ∀ a, u'.v.ν (g a) = ‖a‖) (g2 : ∀ a, (∃ b, g b = a) ↔ a ∈ u'.K) :
     ∃ τ, subsemiringDep u u' τ ∧ ∀ a, τ (f a) = g a := by
-  have totalDegreeIffEval : ∀ (u : mvPolynomialInProof_6 p) (f : K →+* ℂ), (∀ a, (∃ b, f b = a) ↔ a ∈ u.K) → ∀ (C : Type) [NormedField C] (J : ℂ ≃+* C),
+  have argumentInProof_518 : ∀ (u : mvPolynomialInProof_6 p) (f : K →+* ℂ), (∀ a, (∃ b, f b = a) ↔ a ∈ u.K) → ∀ (C : Type) [NormedField C] (J : ℂ ≃+* C),
       (∀ a, ‖J a‖ = u.v.ν a) → Dense (AlgImpl (J.toRingHom.comp f)) := fun u f c C _ J e a => Metric.mem_closure_iff.2 fun ε l => by
     obtain ⟨a, rfl⟩ := J.surjective a
     obtain ⟨b, b1Impl, b2Impl⟩ := u.den a ε l
@@ -81,7 +81,7 @@ theorem zIdentity_32 [IsUltrametricDist K] [CompleteSpace K] (u' : mvPolynomialI
   obtain ⟨C, _, _, _, J, e⟩ := cardIdentity u.v.ν fun x c => (u.tendstoGtCompletion x c).imp fun _ => And.left
   obtain ⟨C', _, _, _, J', e'⟩ := cardIdentity u'.v.ν fun x c => (u'.tendstoGtCompletion x c).imp fun _ => And.left
   obtain ⟨T, a, b⟩ := ext (J.toRingHom.comp f) (J'.toRingHom.comp g) (fun x => (e _).trans (f1 x)) (fun x => (e' _).trans (g1 x))
-    (totalDegreeIffEval u f f2 C J e) (totalDegreeIffEval u' g g2 C' J' e')
+    (argumentInProof_518 u f f2 C J e) (argumentInProof_518 u' g g2 C' J' e')
   obtain ⟨τ, c, d⟩ : ∃ τ : valuationSubringArithmeticAction, (∀ x, u'.v.ν (τ x) = u.v.ν x) ∧ ∀ x, τ (f x) = g x := ⟨J.trans (T.trans J'.symm), fun x =>
     (e' _).symm.trans ((congrArg norm (J'.apply_symm_apply _)).trans ((a _).trans (e x))), fun x => J'.symm_apply_eq.2 (b x)⟩
   exact ⟨τ, ⟨c, fun x => (g2 _).symm.trans (Iff.trans (exists_congr fun y => by rw [← d, τ.injective.eq_iff]) (f2 x))⟩, d⟩

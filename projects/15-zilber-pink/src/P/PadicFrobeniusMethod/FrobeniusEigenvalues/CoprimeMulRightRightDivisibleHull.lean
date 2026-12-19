@@ -60,13 +60,13 @@ theorem small (n : ℕ) : ∃ c : ℕ, ∀ (p m B Q : ℕ) (δ : FlipCondition n
       ∃ i ∈ s, ∃ j ∈ s, i ≠ j ∧ ∀ q : primesSubringMonomial p, ¬ q.1.1 ∣ F i * F j → PosLinMonLinData q 1 (aLePow p ((x i)⁻¹ * x j)).1) →
     ∃ F Δ : ℕ, 0 < F ∧ F.Coprime Q ∧ F ≤ (Q * B * m) ^ c ∧ 0 < Δ ∧ Δ ≤ (Q * B * m) ^ c ∧
       ∀ q : primesSubringMonomial p, ¬ q.1.1 ∣ F → ∀ o ∈ submonoidInProof_24 δ, PosLinMonLinData q 1 ((Δ : expAevalIdentity p) • matrixInProof_10 p o) := by
-  obtain ⟨c, evalEqZero_3⟩ := PureShimura.hMap_11.evalEqZero_3 rangeIdentity_2 n
+  obtain ⟨c, argumentInProof_464⟩ := PureShimura.hMap_11.evalEqZero_3 rangeIdentity_2 n
   refine ⟨((2 * c + 3) * c * 2 + 1) * (n * n + 1), fun p m B Q δ s c3Impl m0 argumentInProof_141 valuationSubringInProof_4 h cn => ?_⟩
   obtain ⟨V, _, _, l, l1, l2Impl⟩ := detNePow c3Impl
   have matrixInProof_11 : (SubmoduleMatrixCondition δ).card ≤ n := (Set.ncard_eq_toFinset_card _ _).symm.trans_le ((ncard_rootSet_le _ _).trans
     ((natDegree_le_of_dvd δ.minpoly_dvd_charpoly δ.charpoly_monic.ne_zero).trans_eq (δ.charpoly_natDegree_eq_dim.trans (Fintype.card_fin n))))
   have hR := fun (σ : ℂ ≃+* ℂ) b (m : b ∈ SubmoduleMatrixCondition δ) => matrixInProof_60.2 (SpecialPointFrobenius.onePointSubfield_5 σ (matrixInProof_60.1 m))
-  obtain ⟨θ, F, f⟩ := evalEqZero_3 _ m V l matrixInProof_11 hR m0 h l1 l2Impl
+  obtain ⟨θ, F, f⟩ := argumentInProof_464 _ m V l matrixInProof_11 hR m0 h l1 l2Impl
   have z2Impl : ∀ i, 2 ≤ Q * (i + 1) := fun i => valuationSubringInProof_4.trans (Nat.le_mul_of_pos_right _ i.succ_pos)
   choose f1 f2 f3Impl f4 f5 pairIdentity_2 valueEqZero_24 using fun i => f _ (z2Impl i)
   choose P hP using fun i => mvPolynomialEqEval_4 (f4 i)

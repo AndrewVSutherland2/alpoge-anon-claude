@@ -202,13 +202,13 @@ theorem powIdentityBound {b : Pt (g + r)} (matrixInProof_6 : MorGtSubmoduleCondi
     (ad : OptimalSubvarieties.IntegralIdentityLogCondition (closedBallMembership ⊥ (powIdentity_2 a)) (powIdentity_2 fun _ => b)) {𝔞 : Lie (g + r)} (sumLeMul : OptimalSubvarieties.SubSubmoduleCondition 𝔞 (a true))
     (x1 : grImpl (a true) - grImpl (a false) ∈ OptimalSubvarieties.integralBound 𝔞) : ∃ 𝔫, SubringAlgebraMapCondition (closedBallMembership ⊥ (powIdentity_2 a)) 1 𝔫 ∧ SubmoduleSpanCondition 𝔫.toSubmodule
       (valuationLePow (g + r) X (Fintype.card (idealMvPowerSeries_2 ((g + g) + (r + r)) × idealMvPowerSeries_2 ((g + g) + (r + r))) * X₃)) ∧ 𝔫 ≤ 𝔞 := by
-  have measureInProof_2 := F.fromRowsEq ha
-  obtain ⟨𝔠, c1, c2, c3Impl, ofNatCond⟩ := subMemIntegralBound_2 F addBound_3 dimInProof_2 h1 h2 h3 measureInProof_2.1 (((F.hCardBound_3 g r g r).1 b b).2.1 c matrixInProof_6 matrixInProof_6) ad sz
+  have argumentInProof_487 := F.fromRowsEq ha
+  obtain ⟨𝔠, c1, c2, c3Impl, ofNatCond⟩ := subMemIntegralBound_2 F addBound_3 dimInProof_2 h1 h2 h3 argumentInProof_487.1 (((F.hCardBound_3 g r g r).1 b b).2.1 c matrixInProof_6 matrixInProof_6) ad sz
   rw [← mul_assoc] at ofNatCond
   generalize Fintype.card (idealMvPowerSeries_2 ((g + g) + (r + r)) × idealMvPowerSeries_2 ((g + g) + (r + r))) * X₃ = Z at ofNatCond ⊢
-  have cf : 𝔠 ≤ ringHomBound 1 𝔞 := c1.trans (sup_le (F.subDepLeU measureInProof_2.1 (measureInProof_2.2 ▸ integralBoundIff_7.2 ⟨integralBoundLeLinearMap ((F.subDepIff sumLeMul.1 sumLeMul.2.1).1 sumLeMul)
+  have cf : 𝔠 ≤ ringHomBound 1 𝔞 := c1.trans (sup_le (F.subDepLeU argumentInProof_487.1 (argumentInProof_487.2 ▸ integralBoundIff_7.2 ⟨integralBoundLeLinearMap ((F.subDepIff sumLeMul.1 sumLeMul.2.1).1 sumLeMul)
     (F.subDep_2 sumLeMul.1).2.2, by rwa [xIdentity_13]⟩)) (botBound _))
-  have mulIdentity_5 : ∀ A ∈ 𝔠, ∃ t, ConeCondition t A := fun A h => aevalIff_7.1 ((F.lieInProof_15 measureInProof_2.1 subInProof_68).2.1 A (c1 h))
+  have mulIdentity_5 : ∀ A ∈ 𝔠, ∃ t, ConeCondition t A := fun A h => aevalIff_7.1 ((F.lieInProof_15 argumentInProof_487.1 subInProof_68).2.1 A (c1 h))
   have sp : ∀ (φ : matrixSymplecticGroup ((g + g) + (r + r)) ℚ →ₗ[ℚ] matrixSymplecticGroup (g + r) ℚ) (V : Submodule ℚ _), 𝔠.toSubmodule.map φ ≤ V →
       (∀ B : matrixSymplecticGroup _ ℤ, (∀ i j, |B i j| ≤ (Z * X : ℕ)) → ∃ B' : matrixSymplecticGroup _ ℤ, (∀ i j, |B' i j| ≤ (2 * (Z * X) : ℕ)) ∧ derivationInProof B' = φ (derivationInProof B)) →
       𝔠.toSubmodule.map φ ≤ Submodule.span ℚ {A ∈ V | ∃ B : matrixSymplecticGroup _ ℤ, (∀ i j, |B i j| ≤ (2 * (Z * X) : ℕ)) ∧
@@ -246,14 +246,14 @@ theorem powIdentityBound {b : Pt (g + r)} (matrixInProof_6 : MorGtSubmoduleCondi
       · exact (cf h).2.2.1) u hu.1, ((mulIdentity_5 A h).choose_spec.constantCoeffEqAdd s).colIdentity hu.2⟩
   refine ⟨lieInProof_8 (· ∈ U) (zero_mem _) (fun _ _ => add_mem) (fun t _ => U.smul_mem t) fun x y p q => hToSubmoduleEqLow p y q,
     ⟨fun A h => (MatrixSubfieldCondition_3 h).2, fun T h k => ?_⟩, u4, fun A h => (MatrixSubfieldCondition_3 h).1⟩
-  have submoduleInProof_8 := F.fromRowsEq (T := fun _ => b) fun _ => matrixInProof_6.1
+  have argumentInProof_510 := F.fromRowsEq (T := fun _ => b) fun _ => matrixInProof_6.1
   have d : ∀ l : ℂ →ₗ[ℚ] ℚ, ∃ A ∈ 𝔠, ∀ s, constantCoeffEqAdd s s A = (grImpl (T s)).map l - (grImpl b).map l := fun l =>
     ⟨_, algebraMapIff_5.1 (c3Impl _ k) l, fun s => by
-      rw [(F.fromRowsEq h).2, submoduleInProof_8.2, subIdentity_76, mulIdentityEq _ (map_zero l), mulIdentityEq _ (map_zero l), subIdentity_42, mulIdentitySubmatrixApplyEq, mulIdentitySubmatrixApplyEq, if_pos rfl, if_pos rfl]⟩
+      rw [(F.fromRowsEq h).2, argumentInProof_510.2, subIdentity_76, mulIdentityEq _ (map_zero l), mulIdentityEq _ (map_zero l), subIdentity_42, mulIdentitySubmatrixApplyEq, mulIdentitySubmatrixApplyEq, if_pos rfl, if_pos rfl]⟩
   refine ⟨algebraMapIff_5.2 fun l => normalizerIffMul_2.2 ?_, algebraMapIff_5.2 fun l => ?_⟩
   · obtain ⟨A, x, e⟩ := d l
     have j := normalizerIffMul_2.1 (c2 (algebraMapIff_5.1 ad.2.2 l))
-    rw [submoduleInProof_8.2, mulIdentityEq _ (map_zero l)] at j
+    rw [argumentInProof_510.2, mulIdentityEq _ (map_zero l)] at j
     generalize (grImpl b).map l = y at e j
     have finValuation : ∀ s, ∀ A, constantCoeffEqAdd s s (mvPolynomialIdentity_20 (fun _ => y) * A - A * mvPolynomialIdentity_20 fun _ => y) = y * constantCoeffEqAdd s s A - constantCoeffEqAdd s s A * y := fun s A => by
       rw [subIdentity_42, mulIdentity_202, mulIdentity_330]

@@ -131,14 +131,14 @@ theorem isFractionRingInjective_3 (s : E ⟶ S) [IsSeparated s] [S.IsSeparated] 
     rw [← pullback.lift_fst a b k, Category.assoc, ext s (f := pullback.fst _ _ ≫ g) (g := pullback.snd _ _ ≫ φ) (by
       rw [Category.assoc, o, pullback.condition_assoc, Category.assoc, hφ]) (pullback.lift γ ι w) (by
       rw [pullback.lift_fst_assoc, pullback.lift_snd_assoc, hg]), pullback.lift_snd_assoc]
-  choose U κ g op evalEqFderiv o c using loc
+  choose U κ g op argumentInProof_463 o c using loc
   have cp : ∀ a b, pullback.fst (κ a) (κ b) ≫ g a = pullback.snd _ _ ≫ g b := fun a b => ext s (by
     rw [Category.assoc, Category.assoc, o, o, pullback.condition_assoc]) (pullback.fst (pullback.fst _ _ ≫ κ a) j) (by
       rw [← Category.assoc, ← Category.assoc, c a _ _ (pullback.snd _ _) ((Category.assoc _ _ _).trans
           pullback.condition),
         c b _ _ (pullback.snd _ _) ((Category.assoc _ _ _).trans ((congrArg _ pullback.condition.symm).trans
           pullback.condition))])
-  let 𝒰 : Y.OpenCover := Scheme.Cover.mkOfCovers Y U κ (fun x => ⟨x, evalEqFderiv x⟩) op
+  let 𝒰 : Y.OpenCover := Scheme.Cover.mkOfCovers Y U κ (fun x => ⟨x, argumentInProof_463 x⟩) op
   have e : ∀ a : Y, κ a ≫ _ = g a := 𝒰.ι_glueMorphisms g cp
   exact ⟨_, 𝒰.hom_ext _ _ fun a => ((reassoc_of% (e a)) s).trans (o a), Scheme.Cover.hom_ext (𝒰.pullback₁
       j) _ _ fun a =>

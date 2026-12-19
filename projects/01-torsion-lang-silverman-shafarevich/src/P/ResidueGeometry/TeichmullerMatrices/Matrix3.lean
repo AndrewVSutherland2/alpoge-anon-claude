@@ -58,7 +58,7 @@ end MatrixDetCondition_9
 
 open MatrixDetCondition_9 in
 theorem ruleEquiv : MatrixDetCondition_9 := by
-  intro traceEqZero p _ _ W n ζ ξ κ _ _ _ rule atTopAlgebraMap A σ I τ _ _ _ _ _ _ Z w L a hZImpl hw hL
+  intro traceEqZero p _ _ W n ζ ξ κ _ _ _ rule argumentInProof_451 A σ I τ _ _ _ _ _ _ Z w L a hZImpl hw hL
   classical
   obtain ⟨i, g, hdetImpl, hg⟩ := traceEqZero p A σ w hw
   obtain ⟨V, hZV, -, -⟩ := rule.indepFunGt (B := Unit) Z Z hZImpl hZImpl
@@ -73,7 +73,7 @@ theorem ruleEquiv : MatrixDetCondition_9 := by
     · rw [show Sum.inl l = Sum.inl ((Function.Embedding.refl A) l) from rfl, inlIdentity_47]
       simp [g', e, P, Matrix.mul_apply, matrixInProof_505, (hg α).2 l]
     · simp [g', e, P, Q, Matrix.mul_apply, matrixInProof_505, (hg α).1]
-  obtain ⟨-, algebraMapInProof_147⟩ := atTopAlgebraMap g' hdet'
+  obtain ⟨-, algebraMapInProof_147⟩ := argumentInProof_451 g' hdet'
   obtain ⟨E, hE, valuationAlgebraMap_5⟩ := algebraMapInProof_147 (Sum.elim Z V) (fun j => L j * P) a hZV fun j => matrixCast_7 i (hL j)
   have hsub : IsUniformLocal fun ω α => E (Sum.inl (i α)) ω := by
     have hinj : Function.Injective fun α => (Sum.inl (i α) : A ⊕ Unit) :=

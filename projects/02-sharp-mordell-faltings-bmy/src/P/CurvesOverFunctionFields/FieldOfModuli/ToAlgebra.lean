@@ -141,20 +141,20 @@ theorem dEqZero_8 (hL : CardInjectiveSupportMonomialPrimes) (hP : FrameDerivatio
   let b : B → Ω := (↑)
   obtain ⟨p, hexpImpl⟩ := derivationEqKaehlerDifferential hD hB
   obtain ⟨-, θ, mulIdentity_8, hflatImpl, -⟩ := hP Ω F X
-  let evalEqZero_3 : B → Module.Dual Ω (X.R 2 0) := fun i => θ (p i)
+  let argumentInProof_464 : B → Module.Dual Ω (X.R 2 0) := fun i => θ (p i)
   have hDifferentiableAtEqDifferentiable : ∀ d : Derivation ℤ Ω Ω, (∀ c, d (algebraMap ℂ Ω c) = 0) →
-      θ d = ∑ i, d (b i) • evalEqZero_3 i := by
+      θ d = ∑ i, d (b i) • argumentInProof_464 i := by
     intro d hd
     conv_lhs => rw [hexpImpl d hd]
     rw [map_sum]
     simp only [map_smul]
     rfl
-  let W : Submodule Ω (Module.Dual Ω (X.R 2 0)) := Submodule.span Ω (Set.range evalEqZero_3)
+  let W : Submodule Ω (Module.Dual Ω (X.R 2 0)) := Submodule.span Ω (Set.range argumentInProof_464)
   have hcoImpl : W.dualCoannihilator = ⊥ := by
     rw [eq_bot_iff]
     intro q hq
     rw [Submodule.mem_dualCoannihilator] at hq
-    have hq' : ∀ i, evalEqZero_3 i q = 0 := fun i => hq _ (Submodule.subset_span ⟨i, rfl⟩)
+    have hq' : ∀ i, argumentInProof_464 i q = 0 := fun i => hq _ (Submodule.subset_span ⟨i, rfl⟩)
     have h0 := hvImpl q.1 q.2 fun d a hd ha => by
       rw [mulIdentity_8 d a ha q, hDifferentiableAtEqDifferentiable d hd]
       simp [hq']
@@ -164,7 +164,7 @@ theorem dEqZero_8 (hL : CardInjectiveSupportMonomialPrimes) (hP : FrameDerivatio
     have h := Subspace.finrank_add_finrank_dualCoannihilator_eq W
     rw [hcoImpl, finrank_bot, add_zero, finiteDimensionalEqGenus hL X hg] at h
     exact h
-  obtain ⟨κ, a, ha, hspanImpl, hli⟩ := exists_linearIndependent' Ω evalEqZero_3
+  obtain ⟨κ, a, ha, hspanImpl, hli⟩ := exists_linearIndependent' Ω argumentInProof_464
   have : Finite κ := Finite.of_injective a ha
   have : Fintype κ := Fintype.ofFinite κ
   have hcard : Fintype.card κ = 3 * genusImpl Ω F - 3 := by
@@ -178,7 +178,7 @@ theorem dEqZero_8 (hL : CardInjectiveSupportMonomialPrimes) (hP : FrameDerivatio
   have hAlgebraMapIdentity_274 : ∀ c, d (algebraMap ℂ Ω c) = 0 := fun c => hdψ _ (hRange_8 c)
   have hout : ∀ i ∉ Set.range a, d (b i) = 0 := fun i hi => hdψ _ (hAlgebraMapEqBy_7 i hi)
   have hValuePos_26 : θ d = 0 := (hflatImpl d).2 hfl
-  have hsum : ∑ k, d (b (a k)) • (evalEqZero_3 ∘ a) k = 0 := by
+  have hsum : ∑ k, d (b (a k)) • (argumentInProof_464 ∘ a) k = 0 := by
     rw [← hValuePos_26, hDifferentiableAtEqDifferentiable d hAlgebraMapIdentity_274]
     exact Fintype.sum_of_injective a ha _ _ (fun i hi => by simp [hout i hi]) fun k => rfl
   have hallImpl : ∀ i, d (b i) = 0 := by

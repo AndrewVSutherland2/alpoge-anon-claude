@@ -145,9 +145,9 @@ theorem ex_mul_le_ex_up_val [Nonempty M] (t : PlanarTensorFamily B) (k : B → �
       exact Eq.symm ((inlIdentity_5 ..).trans (congrArg _ (addIdentity_224 a (fun i => (Y (c i)).flatValue F) _)))
   have step := (shiftUncurry (s := s) (Loc.reflImpl t) (glue_mulConst_loc a c Y hc) k).evalDistinct.trans (comapIdentityZXCondition a
       c Y t k)
-  have isOpenMemTarget := zModBound_30 F (kernelPairing s t (glue a) k) (.inr none) c Y hY hR
+  have argumentInProof_479 := zModBound_30 F (kernelPairing s t (glue a) k) (.inr none) c Y hY hR
     (fun m v => (dist_zero_right _).trans_le (hq m v)) hG
-  exact ((step.sumLeCard F hG).trans isOpenMemTarget).trans
+  exact ((step.sumLeCard F hG).trans argumentInProof_479).trans
     (mul_le_mul_of_nonneg_right (WeightedLabelledTensor.ZXCondition.sumLeCard F argumentInProof_27 hG) (Real.exp_pos _).le)
 
 private def ackMembership : WeightedLabelledTensor := { WeightedLabelledTensor.mvPolynomialIdentity Unit (Empty.elim : Empty → EuclideanPlane) with T := fun _ => 1 }

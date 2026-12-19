@@ -29,7 +29,7 @@ def ContainsSpecialLinearMvPolynomial_3 : Prop := ∀ (g c₀ : ℕ), ∀ R₀ :
   (h : MvPolynomial (Option d) ℤ) (S : Set (inrIdentitySubmodule (g + g) (Option d) e)) (Γ : Subgroup (submoduleAddSubmonoid (g + g)))
   (ρ : Bool → Γ →* submoduleAddSubmonoid g), 2 ≤ X → CardNatAbsCondition X h → MvPolynomial.X none ∣ h → MvPolynomialSubgroupMemZeroLocusData (mvPolynomialInProof_16 h) S Γ → SubgroupCardCondition S → IsConnected S →
   FamElimInrDepNilData S Γ ρ → (∀ γ ∈ Γ, CoreCondition 4 γ.1 1) → CardInrIdentityCondition X S Γ → LieSymCondition c₀ X S →
-  ∃ r y n β mapsToIdentity T A a τ₀, MvPolynomialSubgroupIndKroneckerData (mvPolynomialInProof_16 h) S Γ ρ X r y n β mapsToIdentity T ∧ TwoFamGenSymData c₀ ρ (asIdealLeFinrank S) A a τ₀ (X ^ c) ∧ X ≤ X ^ c ∧
+  ∃ r y n β argumentInProof_484 T A a τ₀, MvPolynomialSubgroupIndKroneckerData (mvPolynomialInProof_16 h) S Γ ρ X r y n β argumentInProof_484 T ∧ TwoFamGenSymData c₀ ρ (asIdealLeFinrank S) A a τ₀ (X ^ c) ∧ X ≤ X ^ c ∧
     (∃ α : submoduleAddSubmonoid g, Bd (Real.exp (X ^ c)) (ofRealIdentity (arithmeticActionImpl α.1 (τ₀ false)))) ∧
     ∀ i j, Eqv (Real.exp (X ^ c)) (τ₀ j) (arithmeticActionImpl (ρ j (T i)).1 (τ₀ j)) ∧
       ∀ b, subfieldInProof_3 (fun u => symSubmatrix j (β i u).1) b → Eqv (Real.exp (X ^ c)) (τ₀ j) (sym b)

@@ -79,7 +79,7 @@ theorem powIdentity_974 (y : MatrixMvPolynomialCondition n R) (h3 : ad L R y ^ 3
   have hu1 : A *ᵥ (A *ᵥ u1) = -u1 := by simp only [u1, Matrix.mulVec_neg, a3, neg_neg]
   have hv1 : A *ᵥ (A *ᵥ v1) = -v1 := by simp only [v1, Matrix.mulVec_neg, a3, neg_neg]
   have submoduleInProof_36 : (1 + (2 : R) • A ^ 2) *ᵥ u = u0 - u1 := by rw [polynomialMvPolynomial]; simp only [u0, u1]; module
-  have fderivEqAdd : (1 + (2 : R) • A ^ 2) *ᵥ v = v0 - v1 := by rw [polynomialMvPolynomial]; simp only [v0, v1]; module
+  have argumentInProof_470 : (1 + (2 : R) • A ^ 2) *ᵥ v = v0 - v1 := by rw [polynomialMvPolynomial]; simp only [v0, v1]; module
   have k := addIdentityEq_5 L y h3 u1 v1 hu1 hv1
   have z0 : ad L R (0 : MatrixMvPolynomialCondition n R) = 0 := by simp [ad]
   have mulIdentity_22 : A *ᵥ (A *ᵥ (ad L R u0 *ᵥ v0)) = 0 := by rw [d u0 v0, hu0, hv0Impl, z0, Matrix.zero_mulVec, Matrix.mulVec_zero, add_zero, Matrix.mulVec_zero]
@@ -107,7 +107,7 @@ theorem powIdentity_974 (y : MatrixMvPolynomialCondition n R) (h3 : ad L R y ^ 3
     abel
   have L1 : ad L R u *ᵥ v = ad L R u0 *ᵥ v0 + ad L R u0 *ᵥ v1 + ad L R u1 *ᵥ v0 + ad L R u1 *ᵥ v1 := by
     rw [← hbrImpl, ← hu, ← hvImpl]
-  rw [submoduleInProof_36, fderivEqAdd, hbs, polynomialMvPolynomial, L1]
+  rw [submoduleInProof_36, argumentInProof_470, hbs, polynomialMvPolynomial, L1]
   simp only [Matrix.mulVec_add]
   rw [mulIdentity_22, hPermIdentity, argumentInProof_440, e11]
   module

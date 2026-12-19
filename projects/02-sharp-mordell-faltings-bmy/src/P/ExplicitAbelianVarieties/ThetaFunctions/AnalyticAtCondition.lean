@@ -373,7 +373,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensiona
 theorem closedBallIdentity {A : Finset E} {r : E → ℝ} {q : E → E →
     ℂ} {T : Set E} (tendstoGtAtTop : ∀ a, 0 < r a)
     (analyticAtGtPolynomial : ∀ a, ∀ w ∈ closedBall a (3 * r a), AnalyticAt ℂ (q a) w ∧ ∃ᶠ z in 𝓝 w, q a z ≠ 0)
-    (evalEqFderiv : ∀ z, ∃ l ∈ T, ∃ a ∈ A, z + l ∈ ball a (r a)) :
+    (argumentInProof_463 : ∀ z, ∃ l ∈ T, ∃ a ∈ A, z + l ∈ ball a (r a)) :
     ∃ L : ℕ, ∀ (D : ℕ) (H : E → ℂ) (G : E → E → ℂ), (∀ l ∈ T, ∀ w, H (w + l) = H w) →
       (∀ a, ∀ w ∈ closedBall a (3 * r a), AnalyticAt ℂ (G a) w ∧
         (q a w ≠ 0 → G a w = q a w ^ D * H w)) →
@@ -389,7 +389,7 @@ theorem closedBallIdentity {A : Finset E} {r : E → ℝ} {q : E → E →
         AnalyticAt ℂ (G a) w ∧ (q a w ≠ 0 → G a w = q a w ^ D * H w)) →
       (∀ b ∈ A, ∀ w ∈ closedBall b (r b), ‖G b w‖ ≤ m) → δ ^ D * ‖G a w‖ ≤ m := fun a _ => by
     refine (isCompact_closedBall a _).eventually_forall_of_forall_eventually fun w hw => ?_
-    obtain ⟨l, t, b, m, o⟩ := evalEqFderiv w
+    obtain ⟨l, t, b, m, o⟩ := argumentInProof_463 w
     obtain ⟨a₁, a₂⟩ := analyticAtGtPolynomial a w (ball_subset_closedBall (s₂ a hw))
     obtain ⟨b₁, b₂⟩ := analyticAtGtPolynomial b _ (s₁ b (ball_subset_closedBall o))
     have tendstoGtCoeff : AnalyticAt ℂ (· + l) w := analyticAt_id.add analyticAt_const
@@ -473,9 +473,9 @@ theorem evalEqZero_89 {κ : Type} [Fintype κ] (c : Module.finrank ℂ E < Finty
   replace tendstoGtAtTop (a) : 0 < r a := by linarith [tendstoGtAtTop a]
   obtain ⟨A, -, hA⟩ :=
     k.elim_nhds_subcover (fun a => ball a (r a)) fun a _ => ball_mem_nhds a (tendstoGtAtTop a)
-  have evalEqFderiv (z) : ∃ l ∈ {l | ∀ w, F (w + l) = F w}, ∃ a ∈ A, z + l ∈ ball a (r a) :=
+  have argumentInProof_463 (z) : ∃ l ∈ {l | ∀ w, F (w + l) = F w}, ∃ a ∈ A, z + l ∈ ball a (r a) :=
     (p z).imp fun l t => ⟨t.2, by simpa using hA t.1⟩
-  obtain ⟨L, H⟩ := closedBallIdentity tendstoGtAtTop (fun a w m => (hr a m).1) evalEqFderiv
+  obtain ⟨L, H⟩ := closedBallIdentity tendstoGtAtTop (fun a w m => (hr a m).1) argumentInProof_463
   obtain ⟨d, hd⟩ : ∃ d, Fintype.card κ = d := ⟨_, rfl⟩
   obtain ⟨n, hn⟩ : ∃ n, A.card * (L * d + 1) ^ Module.finrank ℂ E = n := ⟨_, rfl⟩
   let g : E → (κ → Fin (n + 1)) → E → ℂ := fun a β z => ∏ j, q a z ^ (n - β j) * s a z j ^ (β j).1
@@ -520,7 +520,7 @@ theorem evalEqZero_89 {κ : Type} [Fintype κ] (c : Module.finrank ℂ E < Finty
       analyticAt_const.mul (ga a β w m), v a w m⟩) fun a m => hD a y fun α =>
         (Finset.sum_congr rfl fun β _ => mul_comm _ _).trans
           (congrFun (LinearMap.mem_ker.1 y₁) (⟨a, m⟩, α))
-  obtain ⟨l, t, a, m, o⟩ := evalEqFderiv z
+  obtain ⟨l, t, a, m, o⟩ := argumentInProof_463 z
   have constantCoeffEqAdd : ball a (r a) ⊆ closedBall a (3 * r a) :=
     ball_subset_closedBall.trans (closedBall_subset_closedBall (by linarith [tendstoGtAtTop a]))
   have f := (hr a (constantCoeffEqAdd o)).1.2.and_eventually (isOpen_ball.mem_nhds o)

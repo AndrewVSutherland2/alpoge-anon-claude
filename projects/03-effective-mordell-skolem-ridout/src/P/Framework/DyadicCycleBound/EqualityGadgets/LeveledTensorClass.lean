@@ -219,22 +219,22 @@ def SumProductWithConstraint {𝓦 : TensorClass} {Λ U C : Type} [Fintype U] [F
     ∀ x, g x = ∑ y : FinrankCondition → U → 𝓦.W, (∏ v, adjoinEqTop (∀ u, ¬ lv v u → y v u = 0) *
       ∏ c, op v c (Sum.elim (x v) (y v))) * adjoinEqTop (g' fun v => Sum.elim (x v) (y v))
 lemma mvPolynomialInProof_2.opMvPolynomial_2 {U C' : Type} [Fintype U] [Fintype C'] (hU : subringInProof_5 𝒜.z c₂ U) (hC : subringInProof_5 𝒜.z c₂ C')
-    (wittVector_6 : Q → FinrankCondition → valuationSubringInProof_14 → X) (hvImpl : ∀ q v, (wittVector_6 q v).Injective)
+    (argumentInProof_524 : Q → FinrankCondition → valuationSubringInProof_14 → X) (hvImpl : ∀ q v, (argumentInProof_524 q v).Injective)
     {g : Q → valuationSubringInProof_14 → (R → F) → (FinrankCondition → Λ → 𝒜.W) → submoduleInProof_3} {g' : Q → valuationSubringInProof_14 → (R → F) → (FinrankCondition → Λ ⊕ U → 𝒜.W) → Prop}
     {m : Q → valuationSubringInProof_14 → (R → F) → ℕ}
     {lv : Q → valuationSubringInProof_14 → (R → F) → FinrankCondition → U → Prop} {op' : Q → valuationSubringInProof_14 → (R → F) → FinrankCondition → C' → (Λ ⊕ U → 𝒜.W) → submoduleInProof_3}
     (oneMemPow : ∀ q o v u, MonoCondition 𝒜.Γ c₁ (lv q o · v u)) (powBoundInProof : ∀ q o v u, MonoCondition 𝒜.Γ c₁ (op' q o · v u))
     (hg : ∀ q o ω, SumProductWithConstraint (𝓦 := 𝒜.tensorClass) (m q o ω) (g q o ω) (g' q o ω) (lv q o ω) (op' q o ω))
     (hm : ∀ ω, TwoFamGenSymData ω → ∑ q, ∑ o, m q o ω ≤ N')
-    (h : mvPolynomialInProof_2 𝒜 c N TwoFamGenSymData V fun ω a => SubmoduleParSubalgebraMatrixBindData ω a * ∏ q, ∏ o, g q o ω fun v => a (wittVector_6 q v o)) :
+    (h : mvPolynomialInProof_2 𝒜 c N TwoFamGenSymData V fun ω a => SubmoduleParSubalgebraMatrixBindData ω a * ∏ q, ∏ o, g q o ω fun v => a (argumentInProof_524 q v o)) :
     mvPolynomialInProof_2 𝒜 (c + card (Q × FinrankCondition) + c₁ + c₂ + 2) (N + N') TwoFamGenSymData V
       fun ω (a : X → Λ ⊕ (Q × FinrankCondition) × U → 𝒜.W) => SubmoduleParSubalgebraMatrixBindData ω (fun x l => a x (.inl l)) *
-        adjoinEqTop (∀ q o, g' q o ω fun v l => a (wittVector_6 q v o) (l.map id ((q, v), ·))) := by
+        adjoinEqTop (∀ q o, g' q o ω fun v l => a (argumentInProof_524 q v o) (l.map id ((q, v), ·))) := by
   obtain ⟨C, _, st, op, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl⟩ := h
-  let pl : (Q × valuationSubringInProof_14) × FinrankCondition → X × Q × FinrankCondition := fun s => (wittVector_6 s.1.1 s.2 s.1.2, s.1.1, s.2)
+  let pl : (Q × valuationSubringInProof_14) × FinrankCondition → X × Q × FinrankCondition := fun s => (argumentInProof_524 s.1.1 s.2 s.1.2, s.1.1, s.2)
   have hi : pl.Injective := by
     rintro ⟨⟨q, o⟩, v⟩ ⟨⟨q', o'⟩, v'⟩ h
-    obtain ⟨h, rfl, rfl⟩ : wittVector_6 q v o = wittVector_6 q' v' o' ∧ q = q' ∧ v = v' := by simpa [pl] using h
+    obtain ⟨h, rfl, rfl⟩ : argumentInProof_524 q v o = argumentInProof_524 q' v' o' ∧ q = q' ∧ v = v' := by simpa [pl] using h
     rw [hvImpl _ _ h]
   have k : ∀ (A B : Type) [Fintype A] [Fintype B], card A ≤ 𝒜.Γ.logHeightLeFinrank_2 c → subringInProof_5 𝒜.z c₂ B →
       card (A ⊕ (Q × FinrankCondition) × B) ≤ 𝒜.Γ.logHeightLeFinrank_2 (c + card (Q × FinrankCondition) + c₁ + c₂ + 2) := fun A B _ _ a b => by
@@ -294,7 +294,7 @@ lemma mvPolynomialInProof_2.opMvPolynomial_2 {U C' : Type} [Fintype U] [Fintype 
   have : Inhabited 𝒜.W := ⟨0⟩
   have := mvPolynomialIffValuation 0 pl hi _ (fun s w => adjoinEqTop (∀ u, ¬ (L s ω).1 u → w u = 0) * ∏ j, (L s ω).2 j (Sum.elim (a s.1) w))
     (fun _ => rfl) (fun s h w => by simp [L2 s h])
-    fun y => ∏ s : Q × valuationSubringInProof_14, adjoinEqTop (g' s.1 s.2 ω fun v => Sum.elim (a (wittVector_6 s.1 v s.2)) (y (s, v)))
+    fun y => ∏ s : Q × valuationSubringInProof_14, adjoinEqTop (g' s.1 s.2 ω fun v => Sum.elim (a (argumentInProof_524 s.1 v s.2)) (y (s, v)))
   simp only [L1, Fintype.prod_prod_type (α₁ := Q × valuationSubringInProof_14), ← prod_mul_distrib] at this
   rw [this, mul_sum, mul_sum]
   refine sum_congr rfl fun y _ => ?_
@@ -306,32 +306,32 @@ lemma mvPolynomialInProof_2.opMvPolynomial_2 {U C' : Type} [Fintype U] [Fintype 
     Fintype.prod_prod_type (α₁ := Q × FinrankCondition), Prod.forall (α := Q × FinrankCondition), ← prodIdentity (X := Q × FinrankCondition),
     Fintype.prod_prod_type (α₁ := Q) (α₂ := valuationSubringInProof_14), ← prodIdentity (X := Q), ← prodIdentity (X := valuationSubringInProof_14), pl]
   rw [prod_congr rfl fun q _ => prod_congr rfl fun o _ => congrArg (fun w => adjoinEqTop (g' q o ω w))
-    (funext fun v => e2 (wittVector_6 q v o) (q, v))]
+    (funext fun v => e2 (argumentInProof_524 q v o) (q, v))]
   ring
 
 lemma mvPolynomialInProof_2.opMvPolynomial {U C' : Type} [Fintype U] [Fintype C'] (hU : subringInProof_5 𝒜.z c₂ U) (hC : subringInProof_5 𝒜.z c₂ C')
-    (wittVector_6 : Q → FinrankCondition → valuationSubringInProof_14 → X) (hvImpl : ∀ q v, (wittVector_6 q v).Injective) (cl : P × Fin 𝒜.z → U)
+    (argumentInProof_524 : Q → FinrankCondition → valuationSubringInProof_14 → X) (hvImpl : ∀ q v, (argumentInProof_524 q v).Injective) (cl : P × Fin 𝒜.z → U)
     {g : Q → valuationSubringInProof_14 → (R → F) → (FinrankCondition → Λ → 𝒜.W) → submoduleInProof_3} {ld : Q → valuationSubringInProof_14 → (R → F) → P → ℕ} {m : Q → valuationSubringInProof_14 → (R → F) → ℕ}
     {lv : Q → valuationSubringInProof_14 → (R → F) → FinrankCondition → U → Prop} {op' : Q → valuationSubringInProof_14 → (R → F) → FinrankCondition → C' → (Λ ⊕ U → 𝒜.W) → submoduleInProof_3}
     (oneMemPow : ∀ q o v u, MonoCondition 𝒜.Γ c₁ (lv q o · v u)) (powBoundInProof : ∀ q o v u, MonoCondition 𝒜.Γ c₁ (op' q o · v u))
     (hg : ∀ q o ω, SumProductWithCopies (𝓦 := 𝒜.tensorClass) (m q o ω) en (ld q o ω) (g q o ω) cl (lv q o ω) (op' q o ω))
     (hm : ∀ ω, TwoFamGenSymData ω → ∑ q, ∑ o, m q o ω ≤ N')
-    (h : mvPolynomialInProof_2 𝒜 c N TwoFamGenSymData V fun ω a => SubmoduleParSubalgebraMatrixBindData ω a * ∏ q, ∏ o, g q o ω fun v => a (wittVector_6 q v o)) :
+    (h : mvPolynomialInProof_2 𝒜 c N TwoFamGenSymData V fun ω a => SubmoduleParSubalgebraMatrixBindData ω a * ∏ q, ∏ o, g q o ω fun v => a (argumentInProof_524 q v o)) :
     mvPolynomialInProof_2 𝒜 (c + card (Q × FinrankCondition) + c₁ + c₂ + 2) (N + N') TwoFamGenSymData V
       fun ω (a : X → Λ ⊕ (Q × FinrankCondition) × U → 𝒜.W) => SubmoduleParSubalgebraMatrixBindData ω (fun x l => a x (.inl l)) *
-        adjoinEqTop (∀ q o, submoduleCompletion en (ld q o ω) fun v s => a (wittVector_6 q v o) (.inr ((q, v), cl s))) :=
-  mvPolynomialInProof_2.opMvPolynomial_2 (g' := fun q o ω w => submoduleCompletion en (ld q o ω) fun v s => w v (.inr (cl s))) hU hC wittVector_6 hvImpl oneMemPow powBoundInProof hg hm h
+        adjoinEqTop (∀ q o, submoduleCompletion en (ld q o ω) fun v s => a (argumentInProof_524 q v o) (.inr ((q, v), cl s))) :=
+  mvPolynomialInProof_2.opMvPolynomial_2 (g' := fun q o ω w => submoduleCompletion en (ld q o ω) fun v s => w v (.inr (cl s))) hU hC argumentInProof_524 hvImpl oneMemPow powBoundInProof hg hm h
 
-lemma mvPolynomialInProof_2.rw {T : Type} (wittVector_6 : Q → FinrankCondition → valuationSubringInProof_14 → X) (hvImpl : ∀ q v, (wittVector_6 q v).Injective)
+lemma mvPolynomialInProof_2.rw {T : Type} (argumentInProof_524 : Q → FinrankCondition → valuationSubringInProof_14 → X) (hvImpl : ∀ q v, (argumentInProof_524 q v).Injective)
     {ν : Q → valuationSubringInProof_14 → (R → F) → T} (hν : ∀ q o, MonoCondition 𝒜.Γ c₁ (ν q o))
     (g : Q → T → (FinrankCondition → Λ → 𝒜.W) → submoduleInProof_3) (ld : Q → T → P → ℕ) (m : Q → T → ℕ)
     (hg : ∀ q o ω, (∀ p, ld q (ν q o ω) p ≤ 𝒜.z) ∧ m q (ν q o ω) ≤ 𝒜.z ∧
       subsemiringMvPolynomial (𝓦 := 𝒜.tensorClass) (m q (ν q o ω)) en (ld q (ν q o ω)) (g q (ν q o ω)))
     (hm : ∀ ω, TwoFamGenSymData ω → ∑ q, ∑ o, m q (ν q o ω) ≤ N')
-    (h : mvPolynomialInProof_2 𝒜 c N TwoFamGenSymData V fun ω a => SubmoduleParSubalgebraMatrixBindData ω a * ∏ q, ∏ o, g q (ν q o ω) fun v => a (wittVector_6 q v o)) :
+    (h : mvPolynomialInProof_2 𝒜 c N TwoFamGenSymData V fun ω a => SubmoduleParSubalgebraMatrixBindData ω a * ∏ q, ∏ o, g q (ν q o ω) fun v => a (argumentInProof_524 q v o)) :
     mvPolynomialInProof_2 𝒜 (c + card (Q × FinrankCondition) + c₁ + card P + 5) (N + card FinrankCondition * N') TwoFamGenSymData V
       fun ω (a : X → Λ ⊕ (Q × FinrankCondition) × (P × Fin 𝒜.z ⊕ Fin 𝒜.z) → 𝒜.W) => SubmoduleParSubalgebraMatrixBindData ω (fun x l => a x (.inl l)) *
-        adjoinEqTop (∀ q o, submoduleCompletion en (ld q (ν q o ω)) fun v s => a (wittVector_6 q v o) (.inr ((q, v), .inl s))) := by
+        adjoinEqTop (∀ q o, submoduleCompletion en (ld q (ν q o ω)) fun v s => a (argumentInProof_524 q v o) (.inr ((q, v), .inl s))) := by
   choose lv op H using fun q n => show ∃ lv, ∃ op : FinrankCondition → Fin 𝒜.z → _, (∃ o ω, ν q o ω = n) →
       SumProductWithCopies (𝓦 := 𝒜.tensorClass) (U := P × Fin 𝒜.z ⊕ Fin 𝒜.z) (card FinrankCondition * m q n) en (ld q n) (g q n) Sum.inl lv op by
     by_cases hn : ∃ o ω, ν q o ω = n
@@ -339,7 +339,7 @@ lemma mvPolynomialInProof_2.rw {T : Type} (wittVector_6 : Q → FinrankCondition
       obtain ⟨lv, op, h⟩ := (hg q o ω).2.2.matrixAckMembership (hg q o ω).1 (hg q o ω).2.1
       exact ⟨lv, op, fun _ => h⟩
     · exact ⟨default, default, fun h => absurd h hn⟩
-  exact mvPolynomialInProof_2.opMvPolynomial (((subringInProof_5.coeffEqSupport P).inlMemInr subringInProof_5.fin).mprInProof subringInProof_5.fin) (subringInProof_5.fin.mono (by omega)) wittVector_6 hvImpl _
+  exact mvPolynomialInProof_2.opMvPolynomial (((subringInProof_5.coeffEqSupport P).inlMemInr subringInProof_5.fin).mprInProof subringInProof_5.fin) (subringInProof_5.fin.mono (by omega)) argumentInProof_524 hvImpl _
     (fun q o v u => (hν q o).map (lv q · v u)) (fun q o v u => (hν q o).map (op q · v u))
     (fun q o ω => H _ _ ⟨o, ω, rfl⟩)
     (fun ω hω => by simp only [← mul_sum]; exact Nat.mul_le_mul_left _ (hm ω hω)) h

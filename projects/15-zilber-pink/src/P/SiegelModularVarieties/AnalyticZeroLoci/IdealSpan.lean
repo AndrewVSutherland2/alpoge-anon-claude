@@ -11,14 +11,14 @@ open OptimalSubvarieties (OverEvalCondition)
 open OptimalSubvarieties.ThetaGaloisOrbits (sInfAlg logDiscr_2)
 open Module (finrank)
 
-theorem idealSpan_18 : SubmoduleFieldHscalarCondition := fun lim h0 dq f3Impl valuationBoundImage plus subMembership existsMvPolynomialTotalDegree S D => by
+theorem idealSpan_18 : SubmoduleFieldHscalarCondition := fun lim h0 dq f3Impl valuationBoundImage plus argumentInProof_508 existsMvPolynomialTotalDegree S D => by
   classical
   generalize S.C D = C
   refine by_contra fun h => ?_
   have h' : ∀ m : ℕ, ∃ (y : MatrixMvPolynomialCondition D.n ℝ) (k : snocLast) (_ : NumberField k) (R : ℝ), C.subalgebraInProof k y ∧ ToMultisetCondition C k y R ∧
       ¬ C.DerivationMvPolynomialCondition k y ((finrank ℚ k + 2) ^ m * (R + 1)) :=
-    fun m => by_contra fun n => h ⟨m, fun y k existsNumberFieldFinrank R a b => by_contra fun c => n ⟨y, k, existsNumberFieldFinrank, R, a, b, c⟩⟩
-  choose y k existsNumberFieldFinrank R hi hr hh using h'
+    fun m => by_contra fun n => h ⟨m, fun y k argumentInProof_468 R a b => by_contra fun c => n ⟨y, k, argumentInProof_468, R, a, b, c⟩⟩
+  choose y k argumentInProof_468 R hi hr hh using h'
   have intermediateFieldFrame : ∀ m, 0 ≤ R m := fun m => by simpa using hr m ∅ (by simp)
   have ne : ∀ᶠ m in (hyperfilter ℕ : Filter ℕ), ∃ c, C.θ 3 (y m) c ≠ 0 := .of_forall fun m =>
     Function.ne_iff.1 ((C.base 3 three_pos dvd_rfl).1.model.ne _ (hi m).1)
@@ -26,7 +26,7 @@ theorem idealSpan_18 : SubmoduleFieldHscalarCondition := fun lim h0 dq f3Impl va
   obtain ⟨ξ, l⟩ := (lim _ AlgebraicNumbersImpl (hyperfilter ℕ) (fun m => totalDegreeEqAeval (C.θ 3) c₁ (y m)) algebraicNumbersCountable).1
   obtain ⟨p, hp, p1, rfl⟩ := existsBaseThreePos C dq (fun m => (hi m).1) n l
   obtain ⟨M, a, s, 𝒜, c₀, I, A0Impl, lv, p0, bas, inrGt_2⟩ := plus D C p hp c₁ p1
-  obtain ⟨x, l2Impl, hx⟩ := lift C lim subMembership n hp p1 l A0Impl lv p0
+  obtain ⟨x, l2Impl, hx⟩ := lift C lim argumentInProof_508 n hp p1 l A0Impl lv p0
   obtain ⟨c, hc⟩ := existsMvPolynomialTotalDegree D C M _ 𝒜 lv
   have e1 : ∀ᶠ m in (hyperfilter ℕ : Filter ℕ), ∃ k' : {k' : snocLast // NumberField k'}, (∀ j, subringMembership C M 𝒜 c₀ (x m) j ∈ k'.1) ∧
       @logDiscr_2 k'.1 k'.2 + finrank ℚ k'.1 ≤ (finrank ℚ (k m) + 2) ^ c * (R m + 1) := hx.mono fun m b =>

@@ -56,14 +56,14 @@ theorem sMemEval : PositivityCountCondition := by
   let φ := algebraMap K₀ K
   let c := algebraMap AlgebraicClosureCarrier K
   let A (j : Fin n) := ring K (B j : Set K₀) Q
-  have mapDomainEqDegree : ∀ a, φ (algebraMap F K₀ a) = c (algebraMap F AlgebraicClosureCarrier a) := fun a =>
+  have argumentInProof_483 : ∀ a, φ (algebraMap F K₀ a) = c (algebraMap F AlgebraicClosureCarrier a) := fun a =>
     (IsScalarTower.algebraMap_apply F K₀ K a).symm.trans (IsScalarTower.algebraMap_apply F AlgebraicClosureCarrier K a)
   have mBImpl : ∀ j, ∀ b ∈ B j, φ b ∈ A j := fun j b k => Subring.subset_closure (.inl ⟨b, k, rfl⟩)
   have mQ : ∀ j, ∀ a ∈ Q, c a ∈ A j := fun j b k => Subring.subset_closure (.inr ⟨b, k, rfl⟩)
   have le : ∀ j (T : Subring K), (∀ b ∈ B j, φ b ∈ T) → (∀ a ∈ Q, c a ∈ T) → A j ≤ T := fun j T a b =>
     Subring.closure_le.2 (Set.union_subset (fun _ ⟨x, k, e⟩ => e ▸ a x k) fun _ ⟨x, k, e⟩ => e ▸ b x k)
   have differentiableOnIdentity : ∀ W : ValuationSubring K, Scheme.HermiteCondition Q W → Scheme.HermiteCondition O (W.comap φ) := fun W h a =>
-    (show φ _ ∈ W ↔ _ from mapDomainEqDegree a ▸ h _).trans (hQ a)
+    (show φ _ ∈ W ↔ _ from argumentInProof_483 a ▸ h _).trans (hQ a)
   have cm : ∀ (W : ValuationSubring K) a, φ a ∈ W.nonunits ↔ a ∈ (W.comap φ).nonunits := fun W a =>
     algebraMapIffNonunits fun _ => Iff.rfl
   have t0 : ∀ j, φ (θ j) ≠ 0 := fun j => (map_ne_zero φ).2 (S.patch j).ne
@@ -75,7 +75,7 @@ theorem sMemEval : PositivityCountCondition := by
   have aevalEqPolynomial : ∀ j (b : B j), X.D (φ b) / φ (θ j) = φ (δ j b) := fun j b => by rw [S.aevalEqPolynomial, map_div₀, hd]
   have gen : ∀ j (P : PlaceImpl AlgebraicClosureCarrier K), (A j : Set K) ⊆ P.R → (∃ b : B j, φ (δ j b) ∉ P.R.nonunits) ∧
       P.valuationIdentity (φ (θ j)) = -X.K P := fun j P h => by
-    have o : SmoothCurve.Over F (P.R.comap φ) := fun a => show φ _ ∈ P.R from mapDomainEqDegree a ▸ P.hAlgebraMapMemR _
+    have o : SmoothCurve.Over F (P.R.comap φ) := fun a => show φ _ ∈ P.R from argumentInProof_483 a ▸ P.hAlgebraMapMemR _
     have h' : (B j : Set K₀) ⊆ P.R.comap φ := fun x l => h (mBImpl j x l)
     obtain ⟨b, b1Impl, b2Impl⟩ := S.gen j _ o h'
     rw [← cm, map_div₀, ← hd] at b2Impl
@@ -94,7 +94,7 @@ theorem sMemEval : PositivityCountCondition := by
     rw [← nonunitsIff hL, P.valuationIdentityIff (div_ne_zero finCasesExacts (t0 j)), P.valuationIdentityIdentity_2 hL.unfoldVAdd finCasesExacts (t0 j)] at this
     omega
   let _ : Algebra O Q := ι.toAlgebra
-  have hAlgebraMapIdentity_31 : ∀ j (a : O), φ (algebraMap O (B j) a) = c (ι a) := fun j a => (mapDomainEqDegree a).trans (congrArg c (hι a).symm)
+  have hAlgebraMapIdentity_31 : ∀ j (a : O), φ (algebraMap O (B j) a) = c (ι a) := fun j a => (argumentInProof_483 a).trans (congrArg c (hι a).symm)
   let μ (j : Fin n) : Q ⊗[O] B j →ₐ[O] K := Algebra.TensorProduct.productMap
     { c.comp Q.subtype with commutes' := fun a => (congrArg c (hι a)).trans (IsScalarTower.algebraMap_apply F _ K a).symm }
     { φ.comp (B j).val.toRingHom with commutes' := fun a => (IsScalarTower.algebraMap_apply F K₀ K a).symm }
@@ -207,11 +207,11 @@ theorem sMemEval : PositivityCountCondition := by
       obtain ⟨u, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 ((hG.2.1 y).1 k)
       rw [← e, map_sum]
       refine sum_mem fun j _ => ?_
-      rw [Algebra.smul_def, map_mul, mapDomainEqDegree, ← Algebra.smul_def]
+      rw [Algebra.smul_def, map_mul, argumentInProof_483, ← Algebra.smul_def]
       exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩))
     (fun q j => by simpa only [hg, map_div₀, map_pow] using (p q).h (g _ j)) fun j => by
       simpa using congrArg Q.subtype (congrFun rel j)
-  have toFunInvFun : ∀ i j z, f * φ (θ j) * z = φ (θ j) / φ (θ i) * (f * φ (θ i) * z) := fun i j z => by
+  have argumentInProof_513 : ∀ i j z, f * φ (θ j) * z = φ (θ j) / φ (θ i) * (f * φ (θ i) * z) := fun i j z => by
     have := t0 i
     field_simp
   refine algebraMapMemEval (Q := Q) (fun k => hO (eq_top_iff.2 fun a _ => (hQ a).1 (k.ge trivial))) A (fun j => φ (θ j)) f
@@ -238,7 +238,7 @@ theorem sMemEval : PositivityCountCondition := by
       rw [← hL.placeCondition_2]
       by_cases k : P ∈ Set.range fun q => (p q).P
       · obtain ⟨q, rfl⟩ := k
-        exact toFunInvFun _ j z ▸ mul_mem (ratio _ _ _ h' (hNonunits q)) ((elimIdentity_7 (f2 q z (z2Impl q h'))).2 (mul_mem ((p q).P.hAlgebraMapMemR _)
+        exact argumentInProof_513 _ j z ▸ mul_mem (ratio _ _ _ h' (hNonunits q)) ((elimIdentity_7 (f2 q z (z2Impl q h'))).2 (mul_mem ((p q).P.hAlgebraMapMemR _)
           (supportedMembership_2 hL (t0 _) (gen _ _ (hNonunits q)).2 (h' z1Impl))))
       · exact mul_mem ((hL.placeCondition_2 ..).2 (add_neg_cancel (X.K P) ▸ P.algebraMapInProof_3 hL.unfoldVAdd (f1 P k) (.inr (gen j P h').2.ge)))
           (h' z1Impl)
@@ -247,7 +247,7 @@ theorem sMemEval : PositivityCountCondition := by
       have ⟨_, _, a, a1, a2, _⟩ := l (mBImpl j b b1Impl); b2Impl a a1 a2⟩
   · have e : ∀ z, ((c (a q) / φ (θ (p q).i)) • X.D) z = c (a q) * (X.D z / φ (θ (p q).i)) := fun z => by
       rw [Derivation.smul_apply, smul_eq_mul, div_mul_eq_mul_div, mul_div_assoc]
-    refine toFunInvFun _ j z ▸ mulMemNonunits (ratio _ _ _ k (on _)) ((sMODIffPow (hyperfilterInProof (hV _).le (f2 q z z2Impl))).2 (e z ▸
+    refine argumentInProof_513 _ j z ▸ mulMemNonunits (ratio _ _ _ k (on _)) ((sMODIffPow (hyperfilterInProof (hV _).le (f2 q z z2Impl))).2 (e z ▸
       (relBound_6 j _ _ _ k (on (p q)) (isSaturatedFlat _) (le _ _ (fun b l => ⟨on _ (mBImpl _ b l), ?_⟩) fun a l =>
         ⟨on _ (mQ _ a l), by simp [c]⟩) z1Impl).2))
     rw [e, aevalEqPolynomial _ ⟨b, l⟩]

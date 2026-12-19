@@ -62,7 +62,7 @@ theorem arithmeticActionEqSub_2 (α β : K) {e : ℕ} (x : Fin e → M.W) (i : F
 
 end Frame
 
-section CoeffCondition
+section Auxiliary
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 theorem addMembership_51 {S : M.Sub Unit} {u w : M.W} (hu : (fun _ : Unit => u) ∈ S.1)
@@ -142,9 +142,9 @@ theorem submoduleSystemIdentity_16 (z : M.F) (c : ℤ) (e : ℕ) :
       · rw [zero_smul]; exact zeroMemMem_2 _
       · exact zeroMemMem_2 _
 
-end CoeffCondition
+end Auxiliary
 
-section InvSmulStepsMemDisjointStepClosure
+section Auxiliary
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 theorem submoduleSystemIdentity_23 (z : M.F) (c : ℤ) (e : ℕ) (α : K) {β : K} (hβ : β ≠ 0) :
@@ -190,7 +190,7 @@ theorem submoduleSystemIdentity_23 (z : M.F) (c : ℤ) (e : ℕ) (α : K) {β : 
   intro j
   exact key j j.2
 
-end InvSmulStepsMemDisjointStepClosure
+end Auxiliary
 
 section Transport
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}

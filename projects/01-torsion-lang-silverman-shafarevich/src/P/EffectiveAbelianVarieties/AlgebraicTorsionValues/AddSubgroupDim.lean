@@ -16,10 +16,10 @@ theorem SuccNsmulCastSmulEqNsmulTheory.intermediateFieldGt {K : Ground} {A : Abe
   have r : ∀ p q : ZmultiplesCarrier (Fin (8 * A.dim)), existsEncArr (p - q) = existsEncArr p - existsEncArr q := fun p q => by ext <;> simp [existsEncArr]
   rw [sub_mulVec, ← h1, ← h3, LinearMap.sub_apply, r, ← hP, map_sub]
 
-theorem den (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (filterLab : CanonicalHeights.AckNormedAddCommGroupCondition) (indexDistinct_3 : CanonicalHeights.LieFinrankCondition) (canonicalHeights_21 : CanonicalHeights.CanonicalHeightsCondition_3) (pts : CanonicalHeights.FamIsAlgClosedCondition) (gMemAdjoin : CanonicalHeights.FiniteDimensionalSubringCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition)
+theorem den (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (filterLab : CanonicalHeights.AckNormedAddCommGroupCondition) (indexDistinct_3 : CanonicalHeights.LieFinrankCondition) (canonicalHeights_21 : CanonicalHeights.CanonicalHeightsCondition_3) (argumentInProof_498 : CanonicalHeights.FamIsAlgClosedCondition) (gMemAdjoin : CanonicalHeights.FiniteDimensionalSubringCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition)
     (mulEqDiagonal_2 : CanonicalHeights.MatrixDimCondition) (ind : CanonicalHeights.BallAlgebraicIndependentCondition) (mvPolynomialInProof_127 : CanonicalHeights.ToOverIsMonHomCondition) (derivationEqTop : CanonicalHeights.AlgebraicNumbersIsAlgebraicCondition) (rat : CanonicalHeights.MvPolynomialAnalyticOnNhdCondition) : CanonicalHeights.IsAlgClosedMvPolynomialCondition_2 := by
   intro K _ A m c s hA B t lw ⟨n, n0, ge⟩
-  obtain ⟨⟨L, hL⟩, T, _, x, τ, ρ, pt⟩ := pts _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
+  obtain ⟨⟨L, hL⟩, T, _, x, τ, ρ, pt⟩ := argumentInProof_498 _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
   have minpolyIdentity := derivationEqTop K A m c s T x τ ρ pt hA
   obtain ⟨ψ, e1, e2, -, e4, e5⟩ := mulEqDiagonal_2 K A m c s
   obtain ⟨F, hF⟩ := ind K A m c s T x τ ρ pt

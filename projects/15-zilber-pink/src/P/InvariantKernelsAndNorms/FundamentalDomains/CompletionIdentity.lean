@@ -92,14 +92,14 @@ theorem completionIdentity : OrderIntermediateFieldCondition := by
     | succ n ih =>
       intro v H
       rw [Function.iterate_succ_apply']
-      refine primrecEqAdd hG (Subgroup.zpowers (x 2)) (fun y => (Subgroup.zpowers_le (H := MulAction.stabilizer G y)).symm) (hQ _) fun a measureInProof_2 => ?_
+      refine primrecEqAdd hG (Subgroup.zpowers (x 2)) (fun y => (Subgroup.zpowers_le (H := MulAction.stabilizer G y)).symm) (hQ _) fun a argumentInProof_487 => ?_
       rw [← hG a⁻¹, inv_smul_smul]
       refine primrecEqAdd hG (Subgroup.closure {x 0, x 1}) (fun y => ((Subgroup.closure_le (MulAction.stabilizer G y)).trans
-        Set.pair_subset_iff).symm) (hP _) fun b submoduleInProof_8 => ?_
+        Set.pair_subset_iff).symm) (hP _) fun b argumentInProof_510 => ?_
       rw [← hG b⁻¹, inv_smul_smul]
       refine ih _ fun s l ms => ?_
       rw [← hG b, smul_inv_smul, ← hG a, smul_inv_smul, ← mul_smul, ← mul_smul]
-      exact H ((a, b) :: s) (congrArg Nat.succ l) (List.forall_mem_cons.2 ⟨⟨measureInProof_2, submoduleInProof_8⟩, ms⟩)
+      exact H ((a, b) :: s) (congrArg Nat.succ l) (List.forall_mem_cons.2 ⟨⟨argumentInProof_487, argumentInProof_510⟩, ms⟩)
   by_contra! H
   have e := abs_real_inner_le_norm ((fun a => Q (P a))^[j + 1] u - u₀) v
   rw [inner_sub_left, wd _ v H, zero_sub, abs_neg] at e

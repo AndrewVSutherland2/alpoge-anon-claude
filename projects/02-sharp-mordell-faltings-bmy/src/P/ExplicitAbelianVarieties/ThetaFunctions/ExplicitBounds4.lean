@@ -314,7 +314,7 @@ end AlgImpl
 
 theorem detNeMul_3 {E : Matrix (Fin g) (Fin g) ℂ} (h : H.PosDef) {c : ℝ}
     (hc : 0 < c)
-    (rangeIdentity_3 : ∀ i j, ((Nᴴ * H * N) i j).im = 0) (eeImpl : ∀ i j, ((Eᴴ * H * E) i j).im = 0)
+    (argumentInProof_500 : ∀ i j, ((Nᴴ * H * N) i j).im = 0) (eeImpl : ∀ i j, ((Eᴴ * H * E) i j).im = 0)
     (efImpl : ∀ i j, ((Nᴴ * H * E) i j).im = if i = j then c else 0) :
     N.det ≠ 0 ∧ IsSymmPosDefCondition (N⁻¹ * E) := by
   have real : ∀ {A : Matrix (Fin g) (Fin g) ℂ}, (∀ i j, (A i j).im = 0) → A.map star = A :=
@@ -335,7 +335,7 @@ theorem detNeMul_3 {E : Matrix (Fin g) (Fin g) ℂ} (h : H.PosDef) {c : ℝ}
     ring
   have inj : ∀ z, N *ᵥ z = 0 → z = 0 := fun z hz => by
     have h1 : (Nᴴ * H * N) *ᵥ star z = 0 := by
-      rw [← real rangeIdentity_3, ← cjImpl, ← mulVec_mulVec, hz, mulVec_zero, star_zero]
+      rw [← real argumentInProof_500, ← cjImpl, ← mulVec_mulVec, hz, mulVec_zero, star_zero]
     have h2 : N *ᵥ star z = 0 := by
       by_contra hn
       have := h.dotProduct_mulVec_pos hn
@@ -366,7 +366,7 @@ theorem detNeMul_3 {E : Matrix (Fin g) (Fin g) ℂ} (h : H.PosDef) {c : ℝ}
     simp only [conjTranspose_mul, Matrix.mul_assoc]
   rw [e1] at matrixInProof_35
   rw [e2] at eeImpl
-  have grImpl := real rangeIdentity_3
+  have grImpl := real argumentInProof_500
   generalize Nᴴ * H * N = G at *
   have valuationLtIsAlgebraic : Gᵀ = G := by rw [← grImpl, ← addBound_2, hG.1.eq, grImpl]
   rw [mm, grImpl] at matrixInProof_35

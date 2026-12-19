@@ -192,9 +192,9 @@ theorem MatrixInProof_3.finitePlaceLeLog (D : MatrixInProof_3 sh) : ∃ C : ℝ,
     have hInvZpow : c.im = t + 1 / 2 := by simp [c]
     obtain ⟨n, ρ, hn, hρ, hE⟩ := hL k c hSeparable
     rw [hInvZpow] at hn hE
-    set logLeNatAbs := Real.log (2 + |t + 1 / 2|) with logInProof_202
-    have hValueNonneg_53 : 0 ≤ logLeNatAbs := Real.log_nonneg (by linarith [abs_nonneg (t + 1 / 2)])
-    have hLogEqBy_38 : logLeNatAbs ≤ 2 * Real.log (2 + |t|) := by
+    set argumentInProof_481 := Real.log (2 + |t + 1 / 2|) with logInProof_202
+    have hValueNonneg_53 : 0 ≤ argumentInProof_481 := Real.log_nonneg (by linarith [abs_nonneg (t + 1 / 2)])
+    have hLogEqBy_38 : argumentInProof_481 ≤ 2 * Real.log (2 + |t|) := by
       have ht := abs_add_le t (1 / 2)
       have ht0Impl := abs_nonneg t
       rw [logInProof_202, ← Real.log_rpow (by linarith)]
@@ -210,7 +210,7 @@ theorem MatrixInProof_3.finitePlaceLeLog (D : MatrixInProof_3 sh) : ∃ C : ℝ,
       have hpos : ∀ u : ℝ, 0 < (1 / 2 + δ - (ρ i).re) ^ 2 + (u - (ρ i).im) ^ 2 :=
         fun u => by have := hai i; positivity
       exact continuous_const.div (by fun_prop) (fun u => (hpos u).ne')
-    have hptImpl : ∀ u ∈ Set.Icc t (t + 1), |D.expBound k δ u| ≤ ∑ i, P i u + L * logLeNatAbs := by
+    have hptImpl : ∀ u ∈ Set.Icc t (t + 1), |D.expBound k δ u| ≤ ∑ i, P i u + L * argumentInProof_481 := by
       intro u hu
       set s : ℂ := 1 / 2 + δ + u * I with hsdef
       have hr : (s - c).re = δ - 3 / 2 := by simp [s, c]; ring
@@ -235,7 +235,7 @@ theorem MatrixInProof_3.finitePlaceLeLog (D : MatrixInProof_3 sh) : ∃ C : ℝ,
       simp only [hreImpl]
       calc |∑ i, P i u + (logDeriv (D.fn k) s - ∑ i, (s - ρ i)⁻¹).re|
           ≤ |∑ i, P i u| + |(logDeriv (D.fn k) s - ∑ i, (s - ρ i)⁻¹).re| := abs_add_le _ _
-        _ ≤ ∑ i, P i u + L * logLeNatAbs := by
+        _ ≤ ∑ i, P i u + L * argumentInProof_481 := by
           rw [abs_of_nonneg (Finset.sum_nonneg fun i _ => hProdEqProdNonneg i u)]
           exact add_le_add le_rfl ((Complex.abs_re_le_norm _).trans hEImpl)
     have hIntervalIntegrableIdentity_3 : IntervalIntegrable (fun u => ∑ i, P i u) volume t (t + 1) :=
@@ -244,20 +244,20 @@ theorem MatrixInProof_3.finitePlaceLeLog (D : MatrixInProof_3 sh) : ∃ C : ℝ,
       ConeSpaceCondition.integralBound_32 _ _ t (hai i)
     calc ∫ s in t..t + 1, |D.expBound k δ s| ≤ ‖∫ s in t..t + 1, |D.expBound k δ s|‖ :=
           Real.le_norm_self _
-      _ ≤ ∫ u in t..t + 1, (∑ i, P i u + L * logLeNatAbs) := by
+      _ ≤ ∫ u in t..t + 1, (∑ i, P i u + L * argumentInProof_481) := by
           apply intervalIntegral.norm_integral_le_of_norm_le (by linarith)
           · exact Filter.Eventually.of_forall fun u hu => by
               rw [Real.norm_eq_abs, abs_abs]; exact hptImpl u ⟨hu.1.le, hu.2⟩
           · exact hIntervalIntegrableIdentity_3.add intervalIntegrable_const
-      _ = (∑ i, ∫ u in t..t + 1, P i u) + L * logLeNatAbs := by
+      _ = (∑ i, ∫ u in t..t + 1, P i u) + L * argumentInProof_481 := by
           rw [intervalIntegral.integral_add hIntervalIntegrableIdentity_3 intervalIntegrable_const,
             intervalIntegral.integral_finset_sum fun i _ => (hcont i).intervalIntegrable _ _,
             intervalIntegral.integral_const, add_sub_cancel_left, one_smul]
-      _ ≤ (∑ _i : Fin n, Real.pi) + L * logLeNatAbs := by
+      _ ≤ (∑ _i : Fin n, Real.pi) + L * argumentInProof_481 := by
           gcongr with i
           exact hIsIntegralIdentity_12 i
-      _ = n * Real.pi + L * logLeNatAbs := by simp
-      _ ≤ (Real.pi + 1) * (L * logLeNatAbs) := by nlinarith
+      _ = n * Real.pi + L * argumentInProof_481 := by simp
+      _ ≤ (Real.pi + 1) * (L * argumentInProof_481) := by nlinarith
       _ ≤ (Real.pi + 1) * (L * (2 * Real.log (2 + |t|))) := by gcongr
       _ = 2 * (Real.pi + 1) * L * Real.log (2 + |t|) := by ring
   · intro k δ s hδ hδ1 hs1 hs2Impl
@@ -283,18 +283,18 @@ theorem MatrixInProof_3.finitePlaceLeLog (D : MatrixInProof_3 sh) : ∃ C : ℝ,
             calc δ ≤ (s - ρ i).re := by rw [sub_re]; linarith [hρ i]
               _ ≤ ‖s - ρ i‖ := Complex.re_le_norm _
         _ = n / δ := by simp [div_eq_mul_inv]
-    set logLeNatAbs := Real.log (2 + |s.im|) with logInProof_202
-    have hlg : 0 ≤ logLeNatAbs := Real.log_nonneg (by linarith [abs_nonneg s.im])
-    have hMulEqMulNonneg_84 : 0 ≤ L * logLeNatAbs := mul_nonneg hL0Impl hlg
+    set argumentInProof_481 := Real.log (2 + |s.im|) with logInProof_202
+    have hlg : 0 ≤ argumentInProof_481 := Real.log_nonneg (by linarith [abs_nonneg s.im])
+    have hMulEqMulNonneg_84 : 0 ≤ L * argumentInProof_481 := mul_nonneg hL0Impl hlg
     calc ‖logDeriv (D.fn k) s‖
         = ‖(logDeriv (D.fn k) s - ∑ i, (s - ρ i)⁻¹) + ∑ i, (s - ρ i)⁻¹‖ := by
           rw [sub_add_cancel]
-      _ ≤ L * logLeNatAbs + n / δ := (norm_add_le _ _).trans (add_le_add hEImpl hsum)
-      _ ≤ L * logLeNatAbs / δ + L * logLeNatAbs / δ := by
+      _ ≤ L * argumentInProof_481 + n / δ := (norm_add_le _ _).trans (add_le_add hEImpl hsum)
+      _ ≤ L * argumentInProof_481 / δ + L * argumentInProof_481 / δ := by
           gcongr
           exact le_div_self hMulEqMulNonneg_84 hδ hδ1
-      _ = 2 * (L * logLeNatAbs) / δ := by ring
-      _ ≤ 2 * (Real.pi + 1) * L * logLeNatAbs / δ := by
+      _ = 2 * (L * argumentInProof_481) / δ := by ring
+      _ ≤ 2 * (Real.pi + 1) * L * argumentInProof_481 / δ := by
           rw [div_eq_mul_inv, div_eq_mul_inv]
           exact mul_le_mul_of_nonneg_right (by nlinarith [mul_nonneg hpi.le hMulEqMulNonneg_84])
             (inv_nonneg.mpr hδ.le)

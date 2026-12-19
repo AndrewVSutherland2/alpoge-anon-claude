@@ -101,10 +101,10 @@ theorem evalEqZero_22 {δ m N b l : ℕ} (F : EncPrimrecCondition L 2 δ) {ι : 
   rw [map_mul, a1, map_prod, mul_eq_zero, or_iff_not_imp_left]
   intro nb
   refine ((hT t ht).2 ?_).elim fun c z => Finset.prod_eq_zero z.1 ((a2 _ _).trans z.2)
-  obtain ⟨y0Impl, a, p, c, p0, mapsToIdentity⟩ := pre t ht
+  obtain ⟨y0Impl, a, p, c, p0, argumentInProof_484⟩ := pre t ht
   have on := (hT t ht).1
   generalize (fun i => eval (Sum.elim (mvPolynomialEqAeval ι t) t) (A i)) = s at on ⊢
-  generalize mvPolynomialEqAeval ι t = y at on y0Impl mapsToIdentity nb
+  generalize mvPolynomialEqAeval ι t = y at on y0Impl argumentInProof_484 nb
   have f1 : ∀ k, EvalElimCondition R P (F.evalVec^[l * k] y) (ψ^[k] s) := fun k => by
     induction k with
     | zero => exact on
@@ -130,7 +130,7 @@ theorem evalEqZero_22 {δ m N b l : ℕ} (F : EncPrimrecCondition L 2 δ) {ι : 
   refine ⟨_, _, fun k => a + k * p, h₁.accCard (fun j => isHomogeneous_C _ (F.evalVec^[a + i] y j)) (isHomogeneous_X L),
     fun z => n₁ ((a3 _).symm.trans (by rw [z, map_zero])),
     fun _ _ lt => Nat.add_lt_add_left (Nat.mul_lt_mul_of_pos_right lt p0) _, fun k => (a3 _).trans ?_⟩
-  obtain ⟨c', q⟩ := arithmeticActionIdentity_119 F mapsToIdentity i (l * k)
+  obtain ⟨c', q⟩ := arithmeticActionIdentity_119 F argumentInProof_484 i (l * k)
   have w := f1 (a + k * p) i₁ r₁
   rw [mul_add, hi, ← mul_assoc, q] at w
   exact (mul_eq_zero.1 ((h₁.smul _ _ _).symm.trans w)).resolve_left (pow_ne_zero _ (left_ne_zero_of_smul

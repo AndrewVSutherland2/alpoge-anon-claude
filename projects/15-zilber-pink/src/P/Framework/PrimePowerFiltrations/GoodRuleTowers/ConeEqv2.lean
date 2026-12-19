@@ -102,10 +102,10 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O u Φ) {a a' : ℝ → 
     rw [← eqv g _ u₀, ← hDLeG g _ u₀, matrixIdentity_11, hEqv_8,
       ← matrixIdentity_27 ind.symm a₁ b₁ argumentInProof_444 (hDLeG.aevalEqU u₀), ← sp,
       ← (distIdentity_9 h hG O.T (prodMapInProof.uMembership hΦ.isUnitComap) (U 0)).2.2]
-    have topInProof := O.Z.topInProof hψ (finsuppLapply_2 0) (d := reduceModP (basisVec 0 : VectorModPow p j)) (by simp [zModEqFinsupp])
+    have argumentInProof_516 := O.Z.topInProof hψ (finsuppLapply_2 0) (d := reduceModP (basisVec 0 : VectorModPow p j)) (by simp [zModEqFinsupp])
     have k := O.succCondition_2 h hG (zModNeZero_2 (p := p) (j := j) 0)
     change conePairing (O.embed Φ) (O.G' (basisVec 0)) = _
-    rw [hΦ.grImpl, zModSubmoduleZMod, matrixIdentity, RadialMetricAction.ConePairingsCancelAt.matrixBound topInProof (finsuppLapply_4 hψ (O.Z.succCondition.cone.smul _ _
+    rw [hΦ.grImpl, zModSubmoduleZMod, matrixIdentity, RadialMetricAction.ConePairingsCancelAt.matrixBound argumentInProof_516 (finsuppLapply_4 hψ (O.Z.succCondition.cone.smul _ _
         (succCondition_3 O h hG (zModNeZero_2 0) (zModNeZero_2 1))) (by simp [zModEqFinsupp]))
         (finsuppLapply_4 hψ k (by simp [zModEqFinsupp])), (k.coneAckMembershipNe hψ).1 _ (zModNeZero_2 0), matrixIdentity_2,
       boxMidIdentityEq,
@@ -155,15 +155,15 @@ theorem subfieldInProof_3.lift (hΦ : subfieldInProof_3 O u Φ) {a a' : ℝ → 
       rw [← O.T.huMatrixEq, sp]
       exact (distIdentity_9 h hG O.T ((isClosedInProof_3 h hG 1).1.smul _ _ (U 1))
         (hEqv_8 ▸ xMembership_3 (finsuppSingle_4 h hG 1 0 eqv le hMatrixEqMul_2))).2.1
-    obtain ⟨topInProof, comapBound⟩ := O.finrankIdentityEqZero h hG 1 1
+    obtain ⟨argumentInProof_516, comapBound⟩ := O.finrankIdentityEqZero h hG 1 1
     have off : ∀ {x : W.M.F}, IsFixedByStabilizer (submoduleZMod_6 p j 0) x → (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) 1).InvSmulStepsMemDisjointStepClosure W x := fun hx => by
       rw [matrixZModSubgroupZMod, map_one]
       exact iffInvOneOneSmul.2 (((generalPositionSubmoduleZMod_2 0).renamingZIdentity hx).existsMvPolynomialAeval (by simp [iffInjectivePrime]))
-    have par := fun {x} hx => (evalIffSmul_2 (x := x) topInProof hx).stepCondition (hiEndNNReal η l)
+    have par := fun {x} hx => (evalIffSmul_2 (x := x) argumentInProof_516 hx).stepCondition (hiEndNNReal η l)
     rw [hΦ.grImpl, zModSubmoduleZMod, boxIdentity, ← dFunLikeNeIffEq hψ (coverInProof_2 0) (coverInProof_2 1) (zModNeZero_2 0), boxMidIdentityEq _ (O.embed y)] at e
-    rw [hEqv_8, ← zModEqFinsupp (j := j), ← dist_eq_zero, ← RadialMetricAction.ConePairingsCancelAt.distBound (valueEqZero_12 topInProof (hiEndNNReal η l))
-      (par (comapBound _ (off argumentInProof_444)).1) (par ((evalIffSmul topInProof).box _
-        ((evalIffSmul topInProof).smul _ _ (comapBound _ (off (hDLeG.aevalEqU u₀))).1) _
+    rw [hEqv_8, ← zModEqFinsupp (j := j), ← dist_eq_zero, ← RadialMetricAction.ConePairingsCancelAt.distBound (valueEqZero_12 argumentInProof_516 (hiEndNNReal η l))
+      (par (comapBound _ (off argumentInProof_444)).1) (par ((evalIffSmul argumentInProof_516).box _
+        ((evalIffSmul argumentInProof_516).smul _ _ (comapBound _ (off (hDLeG.aevalEqU u₀))).1) _
         (O.finrankIdentityEqZero_2 h hG hψ 1 1 (zModNeZero_2 0)).1)), dist_eq_zero]
     exact e.symm
   · obtain ⟨g, rfl⟩ := algebraicNumbersEqConj u₀ hL

@@ -299,13 +299,13 @@ theorem linearIndependentIdentity (l2Impl : TendstoFilterCondition) (j2Impl : Se
 
 theorem inlBoth (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (c0 : SequenceOfBlowupsCondition.addSubgroupToAffine) (ci : SequenceOfBlowupsCondition.AnalyticAtInjectiveCondition) (c2 : SequenceOfBlowupsCondition.MatrixIntermediateFieldCondition) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring)
     (matrixInProof_30 : IntegralClosureBounds.PtsMatrixCondition) (h3 : IntegralClosureBounds.H3Impl) (dq : GaloisOrbitLemmas.SubfieldCountableCondition_3) (re : GaloisOrbitLemmas.MvPolynomialCardCondition) (aevalNeEval : GaloisOrbitLemmas.CharZeroIsAlgClosedCondition_11) (op : GaloisOrbitLemmas.CharZeroIsAlgClosedCondition_5) (subgroupInProof_2 : MumfordTateBounds.subgroupInProof_6) (decayLog : MumfordTateBounds.AddValuationCondition)
-    (f2 : ThetaFunctions.NumberFieldLamCondition) (c1 : ThetaFunctions.MvPolynomialAlgebraicNumbers) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (hCardBound_3 : LieCondition) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl)
+    (f2 : ThetaFunctions.NumberFieldLamCondition) (c1 : ThetaFunctions.MvPolynomialAlgebraicNumbers) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) (hCardBound_3 : LieCondition) (b1Impl : B1Impl) (argumentInProof_510 : MBImpl)
     (gc : MvPolynomialCondition) (cl : IsDomainHenselianLocalRingCondition) : CharZeroIsAlgClosedCondition_65 := fun g r M m n ⟨_, lv, lc⟩ => by
   obtain ⟨c', 𝒯, valuationLtOne, hT⟩ := lv g (.inl rfl)
-  have b := submoduleInProof_8 g r M c' 𝒯 valuationLtOne
+  have b := argumentInProof_510 g r M c' 𝒯 valuationLtOne
   obtain ⟨𝔭, -, hp⟩ := (sizeInProof g r).2.1
   obtain ⟨C, C', C0, lo⟩ := finitePlaceEqFinrank (m := m) maxLeMaxRightMap b1Impl b hT
-  obtain ⟨C2Impl, mapDomainEqDegree⟩ := both (m := m) b hT
+  obtain ⟨C2Impl, argumentInProof_483⟩ := both (m := m) b hT
   obtain ⟨fEqFinrank, e, ar⟩ := isIntegralDistinct (m := m) l2Impl subgroupInProof_2 decayLog f2 c1 prodEqMul maxLeMaxRightMap modelInProof hCardBound_3 b1Impl valuationLtOne b lc
   obtain ⟨e', he⟩ := GaloisOrbitLemmas.R.dLePow m 0 fEqFinrank
   choose 𝓔 E1Impl E2 using existsMvPolynomialAeval_2 dq (Y := upperLeftSiegelDomain g r) (θ := OptimalSubvarieties.co M) (ζ := ThetaGaloisOrbits.mvPolynomialInProof_7 M)
@@ -379,7 +379,7 @@ theorem inlBoth (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCon
       ⟨h.1.trans (Nat.cast_le.2 ((Nat.mul_le_mul_left _ (Nat.lt_pow_self x2Impl).le).trans
         ((pow_add _ _ _).ge.trans (finsuppAntidiagIffDegree (by omega))))), h.2⟩, fun p hp R hR hw j => lo I X t _ _ _ j _ _ (evalFderiv p hp j).1
       (finrankEqProd p hp).1 (finrankEqProd p hp).2.1 (one hR) ((finrankEqProd p hp).2.2 R hR hw).1 (evalFderiv p hp j).2.1 (evalFderiv p hp j).2.2 ?_,
-    ⟨C2Impl * (2 * X + X * A), fun p hp R hR hw hh j i i' => (mapDomainEqDegree I C X t _ _ _ j _ _ (evalFderiv p hp j).1 (finrankEqProd p hp).1 C0
+    ⟨C2Impl * (2 * X + X * A), fun p hp R hR hw hh j i i' => (argumentInProof_483 I C X t _ _ _ j _ _ (evalFderiv p hp j).1 (finrankEqProd p hp).1 C0
       (finrankEqProd p hp).2.1 (one hR) ((finrankEqProd p hp).2.2 R hR hw).1 (evalFderiv p hp j).2.1 (evalFderiv p hp j).2.2
       (((finrankEqProd p hp).2.2 R hR hw).2 hh) i i').trans_eq (by ring)⟩, fun W hW p hp h => ?_⟩,
     fun j γ => (s4Impl γ).2.2 j, fun p hp => ⟨(cardGt p hp).2.2, (cardGt p hp).1.2⟩, q6⟩, synthInstanceCheckSynthOrder⟩

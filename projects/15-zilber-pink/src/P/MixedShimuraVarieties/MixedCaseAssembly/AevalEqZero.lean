@@ -188,9 +188,9 @@ theorem submoduleLeSum (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
     have hk := hn k
     generalize X' + lowerRightBlock g (∑ j, w k j • matrixInProof_12 (matrixInProof_4 (E j))) = X at c1 c2 c3Impl ofNatCond hk
     obtain ⟨v₀, s₀, hs₀, hw₀⟩ := (l.extInProof_23 g r X c1).1
-    have natDegreeEqEval : mapMatrixIdentity_2 (mulMembership 1 v₀ s₀) := (((l.extInProof_10 g r).1 ℚ).1 _).2 ⟨1, one_mem _, v₀, s₀, hs₀, rfl⟩
-    obtain ⟨-, t1, t2, -⟩ := l.extInProof_20 g r _ natDegreeEqEval
-    have m1 := ((l.extInProof_9 g r X c1).2.2.2 _ natDegreeEqEval).1
+    have argumentInProof_493 : mapMatrixIdentity_2 (mulMembership 1 v₀ s₀) := (((l.extInProof_10 g r).1 ℚ).1 _).2 ⟨1, one_mem _, v₀, s₀, hs₀, rfl⟩
+    obtain ⟨-, t1, t2, -⟩ := l.extInProof_20 g r _ argumentInProof_493
+    have m1 := ((l.extInProof_9 g r X c1).2.2.2 _ argumentInProof_493).1
     have A1 := (((l.extInProof_3 g r).2.2 _ m1).2.2.2.2.2 𝔲 hu).1
     have w1Impl : submatrixIdentity_2 g r ∈ lieInProof_2 𝔲 (castToBlocks (mulMembership 1 v₀ s₀) X) := (le_sup_left : _ ≤ lieInProof_2 𝔲 _) hw₀
     obtain ⟨triImpl, le, eq, -⟩ := (l.extInProof_23 g r _ m1).2.2.1 _ A1.2.1 (LieSubalgebra.le_normalizer _ w1Impl)

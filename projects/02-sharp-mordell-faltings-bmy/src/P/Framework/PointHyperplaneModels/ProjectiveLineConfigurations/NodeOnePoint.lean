@@ -31,13 +31,13 @@ theorem labGe (f : ℕ) (z : M.F) : IsIntegerStepWithin ((p : ℝ≥0) ^ f • l
 
 theorem distBound_122 (f : ℕ) (z : M.F) : dist (lab p f z) z ≤ √M.mass / p ^ f + dist z (z.truncate f) := by
   have round : dist (lab p f z) (z.truncate f) ≤ √M.mass / p ^ f := by
-    have isOpenMemTarget := L2Filtration.distLeMul (θ := 0) one_pos ((p : ℝ≥0) ^ f • z.truncate f)
+    have argumentInProof_479 := L2Filtration.distLeMul (θ := 0) one_pos ((p : ℝ≥0) ^ f • z.truncate f)
     conv_lhs => rw [← inv_smul_smul₀ (algebraMapNeZero_3 p f) (z.truncate f)]
     rw [lab, RadialMetricAction.distIdentity, roundedTruncation, Nat.cast_mul, Nat.cast_pow, L2Filtration.mulIdentity_66 (algebraMapNeZero_3 p f), dist_comm,
       div_eq_inv_mul]
     push_cast
     gcongr
-    exact isOpenMemTarget.trans_eq (one_mul _)
+    exact argumentInProof_479.trans_eq (one_mul _)
   linarith [dist_triangle_right (lab p f z) z (z.truncate f)]
 
 theorem tendstoGtLab (z : M.F) : Tendsto (fun f => lab p f z) atTop (𝓝 z) := by

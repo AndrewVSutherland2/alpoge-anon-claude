@@ -32,10 +32,10 @@ def NumberFieldIdealCondition_17 : Prop := ∀ (F R : Type) [Field F] [NumberFie
 
 def GenusCondition_13 : Prop := PointedCurveNormalForms.NormalForms.TopIntSmulSubData → PlaneCurves.IsDomainIsIntegrallyClosedCondition_2 → NumberFieldSubalgebraCondition_31
 
-theorem posEventuallyCofinite (existsSubalgebraDistCondition : NumberFieldSubalgebraCondition_31) (points : NumberFieldAdjoinCondition_2) (divisor : NumberFieldIdealCondition_17) (finrankEqA : SubalgebraIsIntegrallyClosed_3) :
+theorem posEventuallyCofinite (argumentInProof_469 : NumberFieldSubalgebraCondition_31) (points : NumberFieldAdjoinCondition_2) (divisor : NumberFieldIdealCondition_17) (finrankEqA : SubalgebraIsIntegrallyClosed_3) :
     NumberFieldSubalgebraCondition_16 := by
   intro F _ _ g A pos hA
-  obtain ⟨T, hT, h⟩ := existsSubalgebraDistCondition F g A pos hA
+  obtain ⟨T, hT, h⟩ := argumentInProof_469 F g A pos hA
   refine ⟨fun n χ hχ => eventually_cofinite.1 ?_, fun I h₀ hI => eventually_cofinite.1 ?_⟩
   · filter_upwards [h, points F A T n χ hT hχ] with w ⟨ι, O, a, b, c, d, e⟩ h'
     exact ⟨ι, 1, O, _, a, b, c, d, e, h' O b⟩

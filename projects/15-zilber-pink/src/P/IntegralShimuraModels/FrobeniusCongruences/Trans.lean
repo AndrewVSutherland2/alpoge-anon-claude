@@ -144,7 +144,7 @@ theorem valuationIdentity_187 (d : T.matrixInProof_16 j f) (u : V.valuation t.1 
 
 theorem matrixEqN (normedFieldEqNorm : cardOnePoint) (ge : SubfieldSubringCondition) (ijImpl : ValuationSubringAevalCondition) (finrankEqProd : PtsTailGtCondition) (evalEqOne : ValuationSubringMvPowerSeries) (existsSubalgebraIsAlgebraic : RationalPointAlgebraicNumbers) : submoduleMatrix := by
   classical
-  intro T m V p G 𝓗 δ s Φ x I τ Δ B a b fx c r totalDegreeIffEval h
+  intro T m V p G 𝓗 δ s Φ x I τ Δ B a b fx c r argumentInProof_518 h
   have ⟨_, _, _, _, K⟩ := G.2
   obtain ⟨S, -, hS⟩ := B.2
   let Y : T.G → Set T.X := fun t => {y | ∃ η η' γ, ∃ u : ℂˣ, intermediateFieldAlgebraicClosure m V (.zpowers η) ∧ intermediateFieldAlgebraicClosure m V (.zpowers η') ∧ t * γ ∈ 𝓗 ∧
@@ -156,7 +156,7 @@ theorem matrixEqN (normedFieldEqNorm : cardOnePoint) (ge : SubfieldSubringCondit
     choose f f1 f2 using fun t => show ∃ a : m.A V ⊤, (∀ y ∈ Y t, V.valuation (T.ev y a.1) < 1) ∧ a ∉ m.aevalIdentity_2 V ⊤ from
       by_contra fun z => n ⟨t, fun a k => by_contra fun l => z ⟨a, k, l⟩⟩
     have := K.adjoinMembership_2
-    obtain ⟨t, -, k⟩ := Ideal.IsPrime.prod_mem_iff.1 (totalDegreeIffEval (∏ t ∈ S, f t) fun η l u v => by
+    obtain ⟨t, -, k⟩ := Ideal.IsPrime.prod_mem_iff.1 (argumentInProof_518 (∏ t ∈ S, f t) fun η l u v => by
       obtain ⟨η', k, k', q, z⟩ := h η l
       obtain ⟨t, t1, t2⟩ := hS _ q
       have y : _ ∈ Y t := ⟨η, η', _, u, k, k', by simpa using q, z, t2, by group, v, rfl⟩

@@ -72,21 +72,21 @@ theorem signIdentity_4 : L2Filtration.PairingsCancelOnSteps (ζ (finsuppEqAdd g)
 theorem submoduleLeAdd_5 :
     radius (submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 (ζ (.span _ {ResidueGeometry.column g 0})) (ζ (subringInProof_63 g 1)) (ζ (.span _ {ResidueGeometry.column g 1})))) ^ 2 ≤
       (8 * m + 5) * κ := by
-  have topInProof := spanZMod g h 0
+  have argumentInProof_516 := spanZMod g h 0
   have comapBound := signIdentity_5 g h (spanBound_18 g 0)
-  rw [zero_smul, add_zero] at topInProof comapBound
+  rw [zero_smul, add_zero] at argumentInProof_516 comapBound
   rw [spanIdentity_100 g h, ← subringEqAdd g h 1]
   exact pow_le_pow_left₀ (valueNonneg _)
-    (cardBoundSubfieldDistinctLe (signIdentity_6 g h) comapBound (signIdentity_5 g h (subringBound_14 g 1)) (signIdentity_4 g h) topInProof) 2
+    (cardBoundSubfieldDistinctLe (signIdentity_6 g h) comapBound (signIdentity_5 g h (subringBound_14 g 1)) (signIdentity_4 g h) argumentInProof_516) 2
 
 theorem submoduleLeAdd_4 :
     radius (submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 (ζ (subringInProof_63 g 0)) (ζ (.span _ {ResidueGeometry.column g 0 + ResidueGeometry.column g 1})) (ζ (.span _ {ResidueGeometry.column g 1})))) ^ 2 ≤
       (8 * m + 5) * κ := by
-  have topInProof := spanZMod g h 1
+  have argumentInProof_516 := spanZMod g h 1
   have comapBound := signIdentity_5 g h (spanBound_18 g 1)
-  rw [one_smul] at topInProof comapBound
+  rw [one_smul] at argumentInProof_516 comapBound
   rw [spanIdentity_100 g h, ← subringEqAdd g h 0]
   exact pow_le_pow_left₀ (valueNonneg _)
-    (cardBoundSubfieldDistinctLe_2 (signIdentity_6 g h) (signIdentity_5 g h (subringBound_14 g 0)) comapBound (signIdentity_4 g h) topInProof) 2
+    (cardBoundSubfieldDistinctLe_2 (signIdentity_6 g h) (signIdentity_5 g h (subringBound_14 g 0)) comapBound (signIdentity_4 g h) argumentInProof_516) 2
 
 end ArithmeticProofFramework.PrimePowerModules.IncludeFinTwoArrowEquivTheory

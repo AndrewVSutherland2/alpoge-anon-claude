@@ -41,7 +41,7 @@ namespace PureShimura.PadicEtaleCharts
 open PadicFrobenius
 
 theorem top (w : SubringCountableCondition) (ty : PointsUniformCondition) (nat : MatrixConditionMatrixCondition) (idealIdentity : ValuationConditionInlCondition) (fb : MvPolynomialSubringCondition_2) (sumLeIsNonarchimedean : DerivationConditionMvPowerSeries) (matrixMulVec : DerivationConditionMCondition) (sr : PrimeLiftCondition) (mulIdentity_5 : PairCondition_5) (coeffIffRange : MatrixConditionMonotoneCondition_2) (bddSigmaLe : MatrixConditionSubringCondition_2)
-    (matrixInProof_23 : MatrixLiftCondition_2) (gp : AddSubgroupMatrixCondition) (psImpl : InjectiveCondition) (minpolyIdentity : AlgebraicNumbersIsAlgebraicCondition) (co : SubLieCondition) (topEquivFin : IntegralBoundCenCondition) (minAnalyticAt : SpecialPointFrobenius.IsUnitMatrixCondition) (rel : ChevalleyGroups.MvPolynomialCardCondition) (aut : ChevalleyGroups.SubfieldCountableCondition) (logLeNatAbs : ChevalleyGroups.ForAllDataIsLocalRingCondition_2)
+    (matrixInProof_23 : MatrixLiftCondition_2) (gp : AddSubgroupMatrixCondition) (psImpl : InjectiveCondition) (minpolyIdentity : AlgebraicNumbersIsAlgebraicCondition) (co : SubLieCondition) (topEquivFin : IntegralBoundCenCondition) (minAnalyticAt : SpecialPointFrobenius.IsUnitMatrixCondition) (rel : ChevalleyGroups.MvPolynomialCardCondition) (aut : ChevalleyGroups.SubfieldCountableCondition) (argumentInProof_481 : ChevalleyGroups.ForAllDataIsLocalRingCondition_2)
     (lb : ChevalleyGroups.IsAlgClosedLamCondition) (re : ChevalleyGroups.IsOfFinAddOrderLinearIndependent) (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (etaleLam : ElimInrBindCondition) (logBound_4 : logBound_19) : RangeAlgebraMapCondition ∧ MatrixOverCondition_2 :=
   have e2 := padEtaleLam analyticAtIdentity padEtaleLam_2
   have e3Impl := padEtaleLam_3 analyticAtIdentity
@@ -49,13 +49,13 @@ theorem top (w : SubringCountableCondition) (ty : PointsUniformCondition) (nat :
   have un := MvPolynomialTotalDegreeCondition_10.existsMvPolynomialTotalDegree analyticAtIdentity ex
   have cl := MvPowerSeriesSliceCondition.pow_dvd_eval2_of_etaleChart analyticAtIdentity
   have cn := IsOpenConvexCondition.subringEqRingHom analyticAtIdentity e3Impl
-  have nb := N.etaleChart_constants_and_lifts w analyticAtIdentity toAffinePoint inlEqOne padEtaleLam_2 e2 e3Impl (GMemOfEqOfMemTheory.evalEqZero_2 aut) cn (GMemOfEqOfMemTheory.valuationSubringInProof_39 aut logLeNatAbs ex analyticAtIdentity toAffinePoint cn padEtaleLam_2 e3Impl fb)
+  have nb := N.etaleChart_constants_and_lifts w analyticAtIdentity toAffinePoint inlEqOne padEtaleLam_2 e2 e3Impl (GMemOfEqOfMemTheory.evalEqZero_2 aut) cn (GMemOfEqOfMemTheory.valuationSubringInProof_39 aut argumentInProof_481 ex analyticAtIdentity toAffinePoint cn padEtaleLam_2 e3Impl fb)
   have sp := N.isUnitGtElim w toAffinePoint padEtaleLam_2 e3Impl
   have existsSubalgebraIsAlgebraic := N.mulIdentityCard w toAffinePoint padEtaleLam_2 e2 e3Impl minpolyIdentity
   have ta := GMemOfEqOfMemTheory.minpolyIdentitySubalgebra w SplitTorusWeights.mulNonsingInvIsUnitIffIsUnitDet (GMemOfEqOfMemTheory.idealEqLog w SplitTorusWeights.mulNonsingInvIsUnitIffIsUnitDet (GMemOfEqOfMemTheory.comapIdentityCastHom a2) (GMemOfEqOfMemTheory.degreeEqPow a2 (GMemOfEqOfMemTheory.impIsPrime w)))
   have k := PureShimura.PadicFrobenius.X.subfieldInProof_5 ty nat idealIdentity fb w
   have topIdentity_2 := CommuteDiagonalDiagonalMapTheory.autDepGt k aut lb re minAnalyticAt
-  have r := CommuteDiagonalDiagonalMapTheory.rtImpl k aut logLeNatAbs etaleLam ta topIdentity_2
+  have r := CommuteDiagonalDiagonalMapTheory.rtImpl k aut argumentInProof_481 etaleLam ta topIdentity_2
   have c := EpsPadTheory.rowIdentity_4 w padEtaleLam_2 o analyticAtIdentity inlEqOne matrixInProof_23 cn nb sp ta
   have integrableGt := EpsPadTheory.toEToP_2 w padEtaleLam_2 o analyticAtIdentity inlEqOne matrixInProof_23 cn nb sp (GMemOfEqOfMemTheory.evalEqZero_2 aut) (ChevalleyGroups.leRflElimBound w) c (CommuteDiagonalDiagonalMapTheory.autDepGt_2 k aut matrixMvPolynomial co topEquivFin analyticAtIdentity inlEqOne padEtaleLam_2 e3Impl cn nb logBound_4 topIdentity_2 c) matrixMvPolynomial co topEquivFin
   have h := relIndexIdentity ty matrixInProof_23

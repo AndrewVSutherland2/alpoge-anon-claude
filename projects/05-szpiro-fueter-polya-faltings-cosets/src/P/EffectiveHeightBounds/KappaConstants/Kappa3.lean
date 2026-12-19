@@ -77,10 +77,10 @@ def fullExponentConstant (IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ
 def NormalHeightFullOfShifted : Prop := ∀ IsUnitSubmonoidCondition : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ, NumberFieldFinrankCondition_25 IsUnitSubmonoidCondition → NumberFieldFinrankCondition_19 (fullExponentConstant IsUnitSubmonoidCondition)
 
 def ScaledExponentSumBound : Prop :=
-  ∀ (N d r : ℕ) (l s₃ Δ J : ℝ) (ι : Type) [Fintype ι] (a : ι → Fin N → ℕ) (logLeNatAbs : ι → ℝ), 2 ≤ r →
-    0 ≤ l → 0 ≤ s₃ → 0 < Δ → 0 ≤ J → (∀ P, 0 ≤ logLeNatAbs P) → 24 * (N : ℝ) * (N + 1) ≤ Δ * r →
-    ∑ P, ((∑ i, a P i : ℕ) : ℝ) * logLeNatAbs P ≤ 6 * (d : ℝ) * N * J →
-    l * ∑ P, (((∑ i, a P i : ℕ) : ℝ) - 1) * logLeNatAbs P - l * d * Δ * J / 4 - 6 * (d : ℝ) * N * s₃ * J ≤
-      ∑ P, max 0 (l * (((∑ i, univSup_8 r (a P) i : ℕ) : ℝ) - 1) - s₃) * (univSup_6 r (a P) : ℝ) * logLeNatAbs P
+  ∀ (N d r : ℕ) (l s₃ Δ J : ℝ) (ι : Type) [Fintype ι] (a : ι → Fin N → ℕ) (argumentInProof_481 : ι → ℝ), 2 ≤ r →
+    0 ≤ l → 0 ≤ s₃ → 0 < Δ → 0 ≤ J → (∀ P, 0 ≤ argumentInProof_481 P) → 24 * (N : ℝ) * (N + 1) ≤ Δ * r →
+    ∑ P, ((∑ i, a P i : ℕ) : ℝ) * argumentInProof_481 P ≤ 6 * (d : ℝ) * N * J →
+    l * ∑ P, (((∑ i, a P i : ℕ) : ℝ) - 1) * argumentInProof_481 P - l * d * Δ * J / 4 - 6 * (d : ℝ) * N * s₃ * J ≤
+      ∑ P, max 0 (l * (((∑ i, univSup_8 r (a P) i : ℕ) : ℝ) - 1) - s₃) * (univSup_6 r (a P) : ℝ) * argumentInProof_481 P
 
 end Arithmetic.Roth.Subspace

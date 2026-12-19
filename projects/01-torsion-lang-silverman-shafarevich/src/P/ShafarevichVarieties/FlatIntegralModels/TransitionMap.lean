@@ -76,7 +76,7 @@ theorem detLog [PerfectField k] (constantCoeffEqAdd : IdealInrBoundCondition) (l
     refine ⟨fun z => o.1 (_root_.funext fun l => ?_), fun f m => (aeval_def y f).symm.trans ((y0Impl f).2 (s1 m))⟩
     have := o' (X l) ((y0Impl _).1 (by rw [aeval_X, z]; rfl))
     rwa [eval₂_X] at this
-  have existsCastSubmatrix : gen G ≤ I := Ideal.span_le.2 (range_subset_iff.2 hG)
+  have argumentInProof_466 : gen G ≤ I := Ideal.span_le.2 (range_subset_iff.2 hG)
   obtain ⟨w, li, sp⟩ := s.smooth L _ y matrixIndicatorIdentity.1 matrixIndicatorIdentity.2
   have tg : ∀ i, w i ∈ tangent P (algebraMap k L) y := fun i => by
     rw [(s2 L _ y).2 matrixIndicatorIdentity, ← sp]
@@ -84,7 +84,7 @@ theorem detLog [PerfectField k] (constantCoeffEqAdd : IdealInrBoundCondition) (l
   choose D hD using fun i => de N k L y (w i) top fun f z => tg i f ((y0Impl f).1 z)
   have le : ∀ f ∈ Q, f ∈ P := fun f m => by
     obtain ⟨h, a, b⟩ := (q2Impl f).1 m
-    exact (p.mem_or_mem (s1 (existsCastSubmatrix b))).resolve_left fun z => a (o' h z)
+    exact (p.mem_or_mem (s1 (argumentInProof_466 b))).resolve_left fun z => a (o' h z)
   exact (q2Impl f).1 (mvPolynomialEqAdjoin Q y D G κ (fun t => (q2Impl _).2 ⟨1, by simp, by rw [one_mul]; exact Ideal.subset_span ⟨t, rfl⟩⟩) (fun z => h0 (o' _ (le _ z))) (by omega)
     (fun f m => (y0Impl f).2 (le f m)) (by simpa only [hD] using li) f ((y0Impl f).2 (s1 m)))
 

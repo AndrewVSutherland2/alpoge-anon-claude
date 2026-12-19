@@ -9,10 +9,10 @@ open CategoryTheory AlgebraicGeometry AlgebraicNumberSetting ComplexTori.T Theta
 open Arithmetic.AbelianHeights (AbelianVariety)
 
 theorem canonicalHeights_29 (canonicalHeights_23 : CanonicalHeights.AckCondition_3) (canonicalHeights_10 : CanonicalHeights.FinrankAddSubgroupCondition) (mod : CanonicalHeights.CharZeroCardCondition) (argumentInProof_154 : CanonicalHeights.ValuationSubringCondition_2) (canonicalHeights_25 : CanonicalHeights.SubmoduleEncardCondition) (singleMembership : CanonicalHeights.MvPolynomialEvalCondition_4) (inv : CanonicalHeights.IdealValuationSubringCondition)
-    (iso : CanonicalHeights.ContainsSpecialLinearCardCondition_2) (canonicalHeights_21 : CanonicalHeights.CanonicalHeightsCondition_3) (pts : CanonicalHeights.FamIsAlgClosedCondition) (gMemAdjoin : CanonicalHeights.FiniteDimensionalSubringCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition) (mulEqDiagonal_2 : CanonicalHeights.MatrixDimCondition) (ind : CanonicalHeights.BallAlgebraicIndependentCondition) (mvPolynomialInProof_127 : CanonicalHeights.ToOverIsMonHomCondition)
+    (iso : CanonicalHeights.ContainsSpecialLinearCardCondition_2) (canonicalHeights_21 : CanonicalHeights.CanonicalHeightsCondition_3) (argumentInProof_498 : CanonicalHeights.FamIsAlgClosedCondition) (gMemAdjoin : CanonicalHeights.FiniteDimensionalSubringCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition) (mulEqDiagonal_2 : CanonicalHeights.MatrixDimCondition) (ind : CanonicalHeights.BallAlgebraicIndependentCondition) (mvPolynomialInProof_127 : CanonicalHeights.ToOverIsMonHomCondition)
     (derivationEqTop : CanonicalHeights.AlgebraicNumbersIsAlgebraicCondition) (rat : CanonicalHeights.MvPolynomialAnalyticOnNhdCondition) : CanonicalHeights.DimGeneratesCondition := by
   intro K _ A m c s hA t ⟨n, n0, ge⟩
-  obtain ⟨⟨L, hL⟩, T, _, x, τ, ρ, pt⟩ := pts _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
+  obtain ⟨⟨L, hL⟩, T, _, x, τ, ρ, pt⟩ := argumentInProof_498 _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
   have minpolyIdentity := derivationEqTop K A m c s T x τ ρ pt hA
   obtain ⟨ψ, e1, e2, -, e4, e5⟩ := mulEqDiagonal_2 K A m c s
   obtain ⟨F, hF⟩ := ind K A m c s T x τ ρ pt

@@ -80,9 +80,9 @@ theorem ackBoundIsHomogeneous_2 (cr : MatrixMvPolynomialCondition_2) {d : ℕ} (
   exact u.mul (detIsHomogeneous fun a b => (h.mul (e _ (s _ _))).sub ((s _ _).mul (e _ h)))
 
 theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) [Fintype J] [Fintype J'] {G : J → AddSubmonoidSubmoduleCarrier σ.N A} {G' : J' → AddSubmonoidSubmoduleCarrier σ.N' A} {y : Fin σ.r → Fin σ.N → k} {d : ℕ}
-    (evalEqZero_3 : IsHomogeneousGenCondition (σ.r * σ.n) σ.d' 0 0 G') (hG : ∀ j, (G j).IsHomogeneous d) (hom : ∀ β, (P.h β).IsHomogeneous σ.e ∧ (P.u β).IsHomogeneous σ.e ∧
+    (argumentInProof_464 : IsHomogeneousGenCondition (σ.r * σ.n) σ.d' 0 0 G') (hG : ∀ j, (G j).IsHomogeneous d) (hom : ∀ β, (P.h β).IsHomogeneous σ.e ∧ (P.u β).IsHomogeneous σ.e ∧
       ∀ i, P.ψ β i (σ.l β i) = P.h β ∧ ∀ j, (P.ψ β i j).IsHomogeneous σ.e)
-    (evalEqFderiv : ∀ (K : Type) [Field K] (ψ : A →+* K) z, subringInProof_3 (gen G') ψ z → ∃ β, eval₂ ψ z (P.h β) ≠ 0) (on : subringInProof_3 (gen G') φ x)
+    (argumentInProof_463 : ∀ (K : Type) [Field K] (ψ : A →+* K) z, subringInProof_3 (gen G') ψ z → ∃ β, eval₂ ψ z (P.h β) ≠ 0) (on : subringInProof_3 (gen G') φ x)
     (V : ∀ (f : AddSubmonoidSubmoduleCarrier σ.N' A) t, f.IsHomogeneous t → eval₂ φ x f = 0 → ∀ (K : Type) [Field K] (ψ : A →+* K) z, subringInProof_3 (gen G') ψ z → eval₂ ψ z f = 0)
     (val : ∀ β, eval₂ φ x (P.h β) ≠ 0 ∧ ∀ i, P.mvPolynomialEqAeval φ β x i = (y i (σ.l β i))⁻¹ • y i) (hy : ∀ i j, eval₂ φ (y i) (G j) = 0)
     (subInProof_11 : ∀ w : Fin σ.r × Fin σ.n → _, (∀ a j, natDegreeBound φ x (w a) (G' j) = 0) → ∃ t, ∀ β, P.natDegreeIdentity φ β x w = t) : IsHomogeneousPtsSubringGenData G G' P := by
@@ -94,7 +94,7 @@ theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) [Fintype J] [Fintype J
     rw [← powerSeries.submoduleMemSubring ψ _ _ (hG j)]
     refine (eval₂Hom_bind₁ ψ z (P.ψ β i) (G j)).trans (congrArg (eval₂ ψ · (G j)) (funext fun t => ?_))
     exact (mul_div_cancel₀ _ h).symm
-  refine ⟨hom, fun K _ ψ z aevalMembership => ⟨evalEqFderiv K ψ z aevalMembership, fun β h => ⟨fun i => ((o.gen _ A J G).1 K ψ _).1.2
+  refine ⟨hom, fun K _ ψ z aevalMembership => ⟨argumentInProof_463 K ψ z aevalMembership, fun β h => ⟨fun i => ((o.gen _ A J G).1 K ψ _).1.2
     ⟨fun e => one_ne_zero ((one ψ z β i h).symm.trans (congrFun e _)), fun j => ?_⟩, fun β' h' => ⟨fun i => ⟨P.mvPolynomialEqAeval ψ β' z i (σ.l β i), funext fun j => ?_⟩,
       fun w hw => ?_⟩⟩⟩⟩
   · refine (mul_eq_zero.1 ((ev ψ z β i j h).symm.trans (V _ _ ((hG j).aeval _ ((hom β).2.2 i).2) ?_ K ψ z aevalMembership))).resolve_left (pow_ne_zero _ h)
@@ -109,7 +109,7 @@ theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) [Fintype J] [Fintype J
     have t := one φ x β i (val β).1
     simp only [(val _).2, Pi.smul_apply, smul_eq_mul] at t ⊢
     linear_combination -((y i (σ.l β' i))⁻¹ * y i j) * t
-  · obtain ⟨ι, κ, g, -, h4⟩ := evalEqZero_3.2.1 K ψ z aevalMembership
+  · obtain ⟨ι, κ, g, -, h4⟩ := argumentInProof_464.2.1 K ψ z aevalMembership
     rw [eval₂_mul, mul_ne_zero_iff] at h4
     obtain ⟨μ₀, -, h9Impl, -⟩ := hInlGt.fieldIdentity (Matrix.of fun r s => eval₂ ψ z (pderiv s (G' (ι r)))) κ
       (fun h0 => h4.2 ((RingHom.map_det (eval₂Hom ψ z) _).trans h0)) rfl (fun j s => eval₂ ψ z (detEqUpdate (G' ∘ ι) κ j (X s))) _ h4.2
@@ -120,13 +120,13 @@ theorem sMemEval (o : CramerGeneratesSolutionsGlobalData) [Fintype J] [Fintype J
         split_ifs
         exacts [rfl, eval₂_zero _ _]
     refine matrixIdentity_5 (fun μ => ?_) fun a => (h9Impl (w a)).2 (funext fun r => hw a _ (Ideal.subset_span ⟨ι r, rfl⟩))
-    obtain ⟨_, _, can⟩ := evalEqZero_3.2.2
+    obtain ⟨_, _, can⟩ := argumentInProof_464.2.2
     obtain ⟨v, _, v1, v2, -⟩ := can.2 k φ x on.1 on.2
     obtain ⟨t, ht⟩ := subInProof_11 (fun a i => eval₂ φ x (detEqUpdate (G' ∘ ι) κ ((μ₀ ∘ μ) a) (X i))) fun a j => (evalIdentity_188 φ x cr _ κ _ _).trans
       (Eq.trans (congrArg (eval₂ φ x) (congrArg Matrix.det (Matrix.ext fun r q => by cases r using Fin.cases <;> rfl)))
         (((((o.gen _ A J' G').1 k φ x).2 on).2 _ v ⟨v1, v2⟩).2.2 (Fin.cons j ι) (Fin.cons (μ₀ (μ a)) κ)))
     have e := (ht β').trans (ht β).symm
-    have closedBallMembership := fun β => ackBoundIsHomogeneous_2 P β (G' ∘ ι) κ (μ₀ ∘ μ) cr (fun i => evalEqZero_3.1 _) (hom β).1 (hom β).2.1 fun i => ((hom β).2.2 i).2
+    have closedBallMembership := fun β => ackBoundIsHomogeneous_2 P β (G' ∘ ι) κ (μ₀ ∘ μ) cr (fun i => argumentInProof_464.1 _) (hom β).1 (hom β).2.1 fun i => ((hom β).2.2 i).2
     refine (evalIdentity_262 P ψ β' z (G' ∘ ι) κ (μ₀ ∘ μ) cr).trans (Eq.trans ?_ (evalIdentity_262 P ψ β z (G' ∘ ι) κ (μ₀ ∘ μ) cr).symm)
     rw [evalIdentity_262 P φ β' x _ _ _ cr, evalIdentity_262 P φ β x _ _ _ cr, div_eq_div_iff (by rw [eval₂_pow]; exact pow_ne_zero _ (val β').1)
       (by rw [eval₂_pow]; exact pow_ne_zero _ (val β).1), ← eval₂_mul, ← eval₂_mul, ← sub_eq_zero, ← eval₂_sub] at e
@@ -212,15 +212,15 @@ end ProjectiveVarieties.DeriveCompLinearMapTheory
 namespace ProjectiveVarieties
 open DeriveCompLinearMapTheory in
 theorem mvPolynomialClearMap : CramerGeneratesSolutionsGlobalData → CardFilterCardCondition → ProjectiveVarietiesCondition_37 := by
-  intro o va k E L J _ _ _ _ _ _ _ _ _ N n d a b e r m p κ τ δ y A₀ G G₀ γ γ₀ l₀ S₀ x D ω _ hb _ e1 _ hG _ mvPolynomialInProof_4 N' d' q e' q' l S G' P z hp
+  intro o va k E L J _ _ _ _ _ _ _ _ _ N n d a b e r m p κ τ δ y A₀ G G₀ γ γ₀ l₀ S₀ x D ω _ hb _ e1 _ hG _ argumentInProof_490 N' d' q e' q' l S G' P z hp
   clear e1
   have := RingHom.charZero (algebraMap k ℂ)
   have := charZero_of_injective_algebraMap (algebraMap k E).injective
   obtain ⟨z, c, zc, hp⟩ := DeriveCompLinearMapTheory.norm hp
-  have subInProof_11 := algebraMapEqT_3 hp o zc mvPolynomialInProof_4.basis (fun u t => by
+  have subInProof_11 := algebraMapEqT_3 hp o zc argumentInProof_490.basis (fun u t => by
     rw [((o.smoothHypersurfaces k L).2.2 E).2 p τ δ hb.basis hb.dual]
-    exact Finset.sum_eq_zero fun i _ => mul_eq_zero_of_right _ ((mvPolynomialInProof_4.dual (.inr u) (.inl i)).trans (if_neg Sum.inr_ne_inl)))
-    fun u v => (mvPolynomialInProof_4.dual (.inr u) (.inr v)).trans (if_congr Sum.inr_injective.eq_iff rfl rfl)
+    exact Finset.sum_eq_zero fun i _ => mul_eq_zero_of_right _ ((argumentInProof_490.dual (.inr u) (.inl i)).trans (if_neg Sum.inr_ne_inl)))
+    fun u v => (argumentInProof_490.dual (.inr u) (.inr v)).trans (if_congr Sum.inr_injective.eq_iff rfl rfl)
   obtain ⟨T₁, f₁, h₁⟩ := o.hMap_13 _ _ _ _ _ E _ G' hp.evalEqZero_3
   obtain ⟨T₂, f₂, h₂⟩ := hPowEqLtOfLtOfLe.nz (fun J _ F f h => (o.sat N' E (gen F)).2.2.2.2.1 f fun k _ φ x t => h k φ x (((o.gen _ E J F).1 k φ x).1.1 t))
     (F₀ := G') (H₀ := P.h) fun K _ φ w t => hp.cover K φ w (((o.gen _ E _ G').1 K φ w).1.2 t)
@@ -228,15 +228,15 @@ theorem mvPolynomialClearMap : CramerGeneratesSolutionsGlobalData → CardFilter
   have i : Function.Injective (A.val : A →+* E) := Subtype.val_injective
   have s : T₁ ∪ T₂ ⊆ Set.range (A.val : A →+* E) := fun t m => ⟨⟨t, sub m⟩, rfl⟩
   generalize (A.val : A →+* E) = ι at i s g1 g2 continuousLinearMapInProof
-  have evalEqZero_3 := h₁ A ι hScIdentity i (Set.subset_union_left.trans s) g2
+  have argumentInProof_464 := h₁ A ι hScIdentity i (Set.subset_union_left.trans s) g2
   subst g1 g2 continuousLinearMapInProof
   have on := subringGen o hp.evalEqZero_3.1 hp.specIdentity
-  refine ⟨evalEqZero_3, sMemEval P₁ ((algebraMap E L).comp ι) z o (y := x) evalEqZero_3 (fun j => .of_map i (hG j)) (fun β => ⟨.of_map i (hp.hom β).1, .of_map i (hp.hom β).2.1,
+  refine ⟨argumentInProof_464, sMemEval P₁ ((algebraMap E L).comp ι) z o (y := x) argumentInProof_464 (fun j => .of_map i (hG j)) (fun β => ⟨.of_map i (hp.hom β).1, .of_map i (hp.hom β).2.1,
     fun t => ⟨map_injective ι i ((hp.hom β).2.2 t).1, fun j => .of_map i (((hp.hom β).2.2 t).2 j)⟩⟩)
     (fun K _ ψ w t => h₂ A ι i (Set.subset_union_right.trans s) hScIdentity P₁.h (fun _ => rfl) (fun _ => rfl) K ψ w (((o.gen _ A _ hScIdentity).1 K ψ w).1.1 t))
     (((o.gen _ A _ hScIdentity).1 L _ z).1.2 ⟨on.1, fun j => (eval₂_map ι z _ _).symm.trans (on.2 _ (Ideal.subset_span ⟨j, rfl⟩))⟩)
-    (fun f t hf u => va _ _ A E _ ι hScIdentity f i evalEqZero_3.2.1 ((hp.specIdentity.2 _ t (hf.map ι)).2 ((eval₂_map ι z _ f).trans u)))
+    (fun f t hf u => va _ _ A E _ ι hScIdentity f i argumentInProof_464.2.1 ((hp.specIdentity.2 _ t (hf.map ι)).2 ((eval₂_map ι z _ f).trans u)))
     (fun β => ⟨(eval₂_map ι z _ _).symm.trans_ne (hp.val β).1, fun t => (congrFun (ringHomIdentity_2 _ β z P₁ ι) t).symm.trans ((hp.val β).2.1 t)⟩)
-    (fun t j => (eval₂_map ι _ _ _).symm.trans ((mvPolynomialInProof_4.on t).1.2 _ (Ideal.subset_span ⟨j, rfl⟩))) fun w hw => ?_⟩
+    (fun t j => (eval₂_map ι _ _ _).symm.trans ((argumentInProof_490.on t).1.2 _ (Ideal.subset_span ⟨j, rfl⟩))) fun w hw => ?_⟩
   exact (subInProof_11 w fun u j => (derivativeIdentity_4 _ z _ ι _).trans (hw u j)).imp fun t ht β => (ringHomIdentity _ β z P₁ ι w).symm.trans (ht β)
 end ProjectiveVarieties

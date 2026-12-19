@@ -31,19 +31,19 @@ theorem smul {n : ℕ} (hn : n ≠ 0) : InsertUnionCondition A (c.smul n) (c'.sm
 variable {g : Matrix (Fin 2) (Fin 2) K} (hg : g.det ≠ 0) {𝔟 : SaturatedFamily M} (hConstBound : 𝔟 ≤ SaturatedFamily.const A)
 include hg hConstBound
 private theorem transEqConstIdentityEq (R j : ℕ) : 𝔟.oneLeValuation g c.z R j ⊓ A = 𝔟.oneLeValuation g c'.z R j ⊓ A := by
-  have supportMemIdeal : 𝔟.truncComap g (2 * R + 1) ≤ piSubspace fun _ => A := (SaturatedFamily.truncComap_mono hConstBound g _).trans_eq (SaturatedFamily.constIdentity A hg _)
-  have weierstrassPIdentity : ∀ (z : M.F) (a : Fin (2 * R + 1) → ℝ), 𝔟.truncComap g (2 * R + 1) ⊓ piSubspace (fun i => z.step (a i)) =
+  have argumentInProof_512 : 𝔟.truncComap g (2 * R + 1) ≤ piSubspace fun _ => A := (SaturatedFamily.truncComap_mono hConstBound g _).trans_eq (SaturatedFamily.constIdentity A hg _)
+  have argumentInProof_523 : ∀ (z : M.F) (a : Fin (2 * R + 1) → ℝ), 𝔟.truncComap g (2 * R + 1) ⊓ piSubspace (fun i => z.step (a i)) =
       𝔟.truncComap g (2 * R + 1) ⊓ piSubspace fun i => z.step (a i) ⊓ A := fun z a => by
     rw [← submoduleSystemSubGt, ← inf_assoc, eq_comm, inf_eq_left]
-    exact inf_le_left.trans supportMemIdeal
+    exact inf_le_left.trans argumentInProof_512
   have lead : ∀ X : M.Sub (Fin (2 * R + 1)), (𝔟.truncComap g (2 * R + 1) ⊓ X).map (coordImpl K _ j) ≤ A := fun X => by
     rintro _ ⟨x, hx, rfl⟩
     have : arithmeticAction M.W (coordImpl K _ j) x = ∑ i, coordImpl K _ j () i • fun _ : Unit => x i := by
       funext u
       simp [arithmeticActionEqSum]
     rw [this]
-    exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ ((iffEquivIdentity _ x).1 (supportMemIdeal hx.1) i)
-  rw [SaturatedFamily.oneLeValuation, SaturatedFamily.oneLeValuation, sup_inf_assoc_of_le _ (lead _), sup_inf_assoc_of_le _ (lead _), weierstrassPIdentity c.z, weierstrassPIdentity c'.z]
+    exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ ((iffEquivIdentity _ x).1 (argumentInProof_512 hx.1) i)
+  rw [SaturatedFamily.oneLeValuation, SaturatedFamily.oneLeValuation, sup_inf_assoc_of_le _ (lead _), sup_inf_assoc_of_le _ (lead _), argumentInProof_523 c.z, argumentInProof_523 c'.z]
   simp only [h.z]
 
 private theorem transEqConstIdentityLe (hR : c.R = c'.R) : 𝔟.subInProof_12 g c ≤ 𝔟.subInProof_12 g c' := by
@@ -71,7 +71,7 @@ variable [Infinite K] {Λ : Frobenius K} (j : ℕ) (s : OnePoint K)
 
 private theorem submonoidEndBound_19 (x : submonoidEnd_2 Λ M) {ε : ℝ} (hε : 0 < ε) :
     ∃ i 𝔟 h, RealValuedLattice.rankDistance x (submonoidEnd_2.gen Λ (j + i) 𝔟 h) ≤ ε := by
-  obtain ⟨f, 𝔟, h, isOpenMemTarget⟩ := x.2 ε hε
+  obtain ⟨f, 𝔟, h, argumentInProof_479⟩ := x.2 ε hε
   have up : ∀ k, ∃ limInProof_3 h', submonoidEnd_2.gen Λ (k + f) limInProof_3 h' = submonoidEnd_2.gen Λ f 𝔟 h := fun k => by
     induction k with
     | zero => exact ⟨𝔟, h, by rw [zero_add]⟩
@@ -79,7 +79,7 @@ private theorem submonoidEndBound_19 (x : submonoidEnd_2 Λ M) {ε : ℝ} (hε :
       obtain ⟨limInProof_3, h', e⟩ := ih
       exact ⟨limInProof_3.pull Λ, _, by rw [add_right_comm, submonoidEnd_2.subfieldEqAlgebraMap _ h', e]⟩
   obtain ⟨limInProof_3, h', e⟩ := up j
-  exact ⟨f, limInProof_3, h', e ▸ (submonoidEnd_2.iffSubBoundMonotone _ _ ε).2 isOpenMemTarget⟩
+  exact ⟨f, limInProof_3, h', e ▸ (submonoidEnd_2.iffSubBoundMonotone _ _ ε).2 argumentInProof_479⟩
 
 private theorem genIdentity_6 (A : M.Sub Unit) (f : ℕ) : submonoidEnd_2.coeffEqSupport Λ A = submonoidEnd_2.gen Λ f (.const A) (SaturatedFamily.constEqZero A).1 :=
   submonoidEnd_2.ext fun _ => (SaturatedFamily.constEqS A _).symm
@@ -91,10 +91,10 @@ private theorem submonoidEndEqA {c : BinaryForms.TopIntSmulSubData M} (h : L2Fil
 theorem InsertUnionCondition.submonoidEndSub {c c' : BinaryForms.TopIntSmulSubData M} (h : InsertUnionCondition A c c') {y : submonoidEnd_2 Λ M} (hy : y ≤ submonoidEnd_2.coeffEqSupport Λ A) :
     submonoidEnd_2.submonoidEndSub j s c y = submonoidEnd_2.submonoidEndSub j s c' y := by
   refine RealValuedLattice.aEqB_5 (le_antisymm (le_of_forall_pos_le_add fun ε hε => ?_) (RealValuedLattice.valueNonneg_8 _ _))
-  obtain ⟨i, 𝔟, fin, isOpenMemTarget⟩ := submonoidEndBound_19 j y (half_pos hε)
+  obtain ⟨i, 𝔟, fin, argumentInProof_479⟩ := submonoidEndBound_19 j y (half_pos hε)
   have valuationIff_2 : RealValuedLattice.rankDistance y (submonoidEnd_2.gen Λ (j + i) _ (fin.degreeOfLeN (SaturatedFamily.constEqZero A).1)) ≤ ε / 2 := by
     rw [submonoidEnd_2.genIdentity_2 _ fin (SaturatedFamily.constEqZero A).1, ← genIdentity_6, ← inf_eq_left.2 hy]
-    exact (RealValuedLattice.relIdentityAddLeAddLe _ _ _).trans isOpenMemTarget
+    exact (RealValuedLattice.relIdentityAddLeAddLe _ _ _).trans argumentInProof_479
   have evalBoundInProof : ∀ c : BinaryForms.TopIntSmulSubData M, RealValuedLattice.rankDistance (submonoidEnd_2.submonoidEndSub j s c y)
       (submonoidEnd_2.submonoidEndSub j s c (submonoidEnd_2.gen Λ (j + i) _ (fin.degreeOfLeN (SaturatedFamily.constEqZero A).1))) ≤ ε / 2 := fun c =>
     (RealValuedLattice.subBound_4 (submonoidEnd_2.submonoidEndSub j s c).monotone (submonoidEnd_2.onePointSubmonoidEndEq j s c) _ _).trans valuationIff_2

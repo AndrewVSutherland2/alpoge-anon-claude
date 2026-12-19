@@ -59,20 +59,20 @@ variable (span : WittCoordinateVanishing.PrimeIsAlgClosedCondition WittCoordinat
   (evalDistinct_2 : CardConditionCondition_2) (logBound : CardConditionLogCondition_2) (par : DepthSizeDepthCondition) (cert : CardConditionCondition) (aIdentity_10 : EncodingInclusionCompatibility)
   (elimInl_9 : EncodingInclusionFactorization) (maxNatDegree : PrimeSubmoduleDepCondition_4) (mvPolynomialIffValuation : ArithmeticConditionCondition_16) (first : ArithmeticConditionCondition_3)
   (second : ArithmeticConditionCondition_11) (sort : PrimePowerGroupingBound) (castNonnegDivNonneg : ArithmeticCondition_62) (triple : SmallRadicalEncodingOfGrouping) (tripleInProof : ArithmeticConditionCondition_8)
-  (idealMembership : CardConditionSizeCondition)
-include span elim aux level cardIdentityDepHne loc evalDistinct_2 logBound par cert aIdentity_10 elimInl_9 maxNatDegree mvPolynomialIffValuation first second sort castNonnegDivNonneg triple tripleInProof idealMembership
+  (argumentInProof_477 : CardConditionSizeCondition)
+include span elim aux level cardIdentityDepHne loc evalDistinct_2 logBound par cert aIdentity_10 elimInl_9 maxNatDegree mvPolynomialIffValuation first second sort castNonnegDivNonneg triple tripleInProof argumentInProof_477
 
 theorem idealMembershipLogBound (j : ℕ) (hj : 2 ≤ j) : LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j) :=
-  idealMembership logBound par (cert aux elim) (tripleInProof castNonnegDivNonneg (triple sort) (second aIdentity_10 (first aIdentity_10 (mvPolynomialIffValuation elimInl_9 maxNatDegree)))) _
+  argumentInProof_477 logBound par (cert aux elim) (tripleInProof castNonnegDivNonneg (triple sort) (second aIdentity_10 (first aIdentity_10 (mvPolynomialIffValuation elimInl_9 maxNatDegree)))) _
     (evalDistinct_2 _ (loc span _ (cardIdentityDepHne level))) j hj
 end
 
-theorem abcStatementNaturalInequalityAt (idealMembership : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (argumentInProof_163 : LogRadicalCutoffLeTower) (nat : NaturalInequalityAtOfLogRadicalBound)
+theorem abcStatementNaturalInequalityAt (argumentInProof_477 : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (argumentInProof_163 : LogRadicalCutoffLeTower) (nat : NaturalInequalityAtOfLogRadicalBound)
     (n : ℕ) : AbcStatement.NaturalInequalityAt (1 / (n + 1)) (AbcStatement.tower 3 (36 * n + 180) : ℕ) :=
-  nat n _ (36 * (n + 2) + 107) (argumentInProof_163 _ (by omega)) (idealMembership _ (by omega))
+  nat n _ (36 * (n + 2) + 107) (argumentInProof_163 _ (by omega)) (argumentInProof_477 _ (by omega))
 
-theorem towerIdealMembership (idealMembership : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (argumentInProof_163 : LogRadicalCutoffLeTower)
+theorem towerIdealMembership (argumentInProof_477 : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (argumentInProof_163 : LogRadicalCutoffLeTower)
     (h : AbcStatementTowerCondition_3) : CoprimeLogbCondition (36 : ℕ) (144 : ℕ) :=
-  h 36 107 (by norm_num) fun j hj => ⟨_, argumentInProof_163 j hj, idealMembership j hj⟩
+  h 36 107 (by norm_num) fun j hj => ⟨_, argumentInProof_163 j hj, argumentInProof_477 j hj⟩
 
 end Arithmetic.RationalAbc

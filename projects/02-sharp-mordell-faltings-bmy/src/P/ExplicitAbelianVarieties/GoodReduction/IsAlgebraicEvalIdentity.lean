@@ -39,7 +39,7 @@ theorem actionIdentity [NumberField K] {A : IrredInlCondition K}
         change specInProof_4 ((σ.1 : ℂ →+* ℂ).comp (τ.1 : ℂ →+* ℂ)) ≫ P.specInProof_2 =
           specInProof_4 (σ.1 : ℂ →+* ℂ) ≫ specInProof_4 (τ.1 : ℂ →+* ℂ) ≫ P.specInProof_2
         simp [specInProof_4]) }
-  have existsCastSubmatrix (σ : subgroupRingAut_3 (e '' K)) (ν : algebraicClosureInProof_2 K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
+  have argumentInProof_466 (σ : subgroupRingAut_3 (e '' K)) (ν : algebraicClosureInProof_2 K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
       φ σ (io P) = io (ν • P) := AdditiveOverSpecCarrier_2.ext (by
     change specInProof_4 (σ.1 : ℂ →+* ℂ) ≫ specInProof_4 e ≫ _ =
       specInProof_4 e ≫ specInProof_4 (ν.1 : algebraicClosureInProof →+* algebraicClosureInProof) ≫ _
@@ -52,7 +52,7 @@ theorem actionIdentity [NumberField K] {A : IrredInlCondition K}
       obtain ⟨S, hS⟩ := pIdentity_7 P
       refine ⟨S, fun σ k => ?_⟩
       obtain ⟨ν, hν⟩ := existsAlgebraicClosure e (fx σ)
-      rw [existsCastSubmatrix σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
+      rw [argumentInProof_466 σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
     fun σ => t.impMono_2 (fx σ)⟩
   refine ⟨φ, ga, fun _ _ => rfl, fun σ γ B hσ h => ?_⟩
   have isHomogeneousIdentity : ∀ z ∈ K, σ (e z) = e z := fun z hz => by rw [hσ, γ.2 z hz]
@@ -61,8 +61,8 @@ theorem actionIdentity [NumberField K] {A : IrredInlCondition K}
       (by rw [map_nsmul, ← ha, ← map_nsmul, hP, map_zero]) (by
         rw [map_nsmul, ← hb, ← map_nsmul, hQ, map_zero])
       ⟨PermEquivPermPhaseData.explicitBoundsMem isHomogeneousIdentity, by
-        rw [← ha, ← ha']; exact existsCastSubmatrix _ γ hσ P⟩ ⟨PermEquivPermPhaseData.explicitBoundsMem isHomogeneousIdentity, by
-          rw [← hb, ← hb']; exact existsCastSubmatrix _ γ hσ Q⟩
+        rw [← ha, ← ha']; exact argumentInProof_466 _ γ hσ P⟩ ⟨PermEquivPermPhaseData.explicitBoundsMem isHomogeneousIdentity, by
+          rw [← hb, ← hb']; exact argumentInProof_466 _ γ hσ Q⟩
 
 theorem dIdentity_11 {κ : Type} [Fintype κ] [DecidableEq κ] {r : Matrix κ κ ZModCarrier} {c : ZModCarrier}
     {E D : Matrix κ κ ℤ}

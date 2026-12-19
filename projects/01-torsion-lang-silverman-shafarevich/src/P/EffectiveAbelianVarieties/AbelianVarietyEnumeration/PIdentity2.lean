@@ -121,12 +121,12 @@ open GaloisIsCommMonObjOfIsProperOfTheory ThetaCharacteristics.K
 variable {K : snocLast} [NumberField K] {A : OverSpecGrpGaloisData K} {e : AlgebraicNumbers →+* ℂ} {g k : ℕ}
 
 theorem AlgebraicNumbersChartOpensComplex.pIdentity_21 (F : AlgebraicNumbersChartOpensComplex A e g) {Ω} {y : toLexInProof (Fin g) 9 → AlgebraicNumbers} (k₀ : k ≠ 0)
-    (cover : ValuationSubringRegularOnCondition F.exp.ker Ω k) (rep : IdealSpanCondition e y (intermediateFieldInProof_3 9 Ω)) (mvPolynomialDistinct : TableCondition A) {w : MatrixSubmoduleArithmeticAction K}
+    (cover : ValuationSubringRegularOnCondition F.exp.ker Ω k) (rep : IdealSpanCondition e y (intermediateFieldInProof_3 9 Ω)) (argumentInProof_488 : TableCondition A) {w : MatrixSubmoduleArithmeticAction K}
     (t : ¬ Dv w 3) : MvPolynomialSubtypeCondition A w ↔ ∀ E : RankMatrixCondition w, ToLexCondition E.e y ∧ ∀ s : DualCondition K, SubalgebraMatrixCondition E.e 1 s.1 →
       ∀ P : MatrixMvPolynomialMatrixZeroLocus A, 3 • P = 0 → s • P = P := by
   obtain ⟨s, N, N₀, low, up⟩ := cover
   obtain ⟨κ, infinitePlaceInProof, hy⟩ := rep
-  obtain ⟨_, Y, hY⟩ := mvPolynomialDistinct e g F
+  obtain ⟨_, Y, hY⟩ := argumentInProof_488 e g F
   obtain ⟨ε, hε⟩ := ThetaConstants.K.algebraicNumbersIdentity_2 e
   obtain ⟨P, hP⟩ := s.algebraMapEqAeval
   let j : V (Fin g) →+ ThetaConstants.repEqZero.EncArrTopEncData (ThetaConstants.repEqZero.comapIffValuation A) e :=

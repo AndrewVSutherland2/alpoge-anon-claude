@@ -66,7 +66,7 @@ theorem isOpenMemTarget (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCondit
 
 theorem matrixMembership_14 {D : Dt} (notBallCountable : E.SubfieldExplicitInequalities D) {α : FlipCondition D.n ℚ} {specCommRingCat_9 : FlipCondition D.n ℂ} (k : ∀ x, ∀ y ∈ D.X, D.ofRealIdentity_2 y *ᵥ specCommRingCat_9 *ᵥ x = 0)
     (h : specCommRingCat_9 ∈ prodGt D.L ℂ ∧ specCommRingCat_9 * specCommRingCat_9 = specCommRingCat_9 ∧ ∃ u ∈ U D.L ℂ, (1 - specCommRingCat_9) * matrixInProof_3.idealEqFinrank α = (1 - specCommRingCat_9) * u) : matrixInProof_3.idealEqFinrank α ∈ U D.L ℂ := by
-  obtain ⟨η, m, aevalEqZero⟩ := (InvImage.wf (fun η : FlipCondition D.n ℂ => LinearMap.range η.mulVecLin) wellFounded_lt).has_min
+  obtain ⟨η, m, argumentInProof_447⟩ := (InvImage.wf (fun η : FlipCondition D.n ℂ => LinearMap.range η.mulVecLin) wellFounded_lt).has_min
     {η | η ∈ prodGt D.L ℂ ∧ η * η = η ∧ ∃ u ∈ U D.L ℂ, (1 - η) * matrixInProof_3.idealEqFinrank α = (1 - η) * u} ⟨specCommRingCat_9, h⟩
   obtain ⟨c, i, u, u1, primrecGtUnpair⟩ := m
   have le : ∀ η', (η' ∈ prodGt D.L ℂ ∧ η' * η' = η' ∧ ∃ u ∈ U D.L ℂ, (1 - η') * matrixInProof_3.idealEqFinrank α = (1 - η') * u) → η' * η = η := by
@@ -75,7 +75,7 @@ theorem matrixMembership_14 {D : Dt} (notBallCountable : E.SubfieldExplicitInequ
     obtain ⟨u', a1, a2, a3⟩ := mulIdentity_711 (sub_mem (one_mem _) c) (by rw [sub_mul, one_mul, mul_sub, mul_one, i, sub_self, sub_zero]) u1
     obtain ⟨v', b1Impl, b2Impl, b3Impl⟩ := mulIdentity_711 c i v1
     rw [sub_sub_cancel] at a3
-    have e := (LinearMap.range_comp_le_range η'.mulVecLin η.mulVecLin).eq_of_not_lt (mulVecLin_mul η η' ▸ aevalEqZero (η * η')
+    have e := (LinearMap.range_comp_le_range η'.mulVecLin η.mulVecLin).eq_of_not_lt (mulVecLin_mul η η' ▸ argumentInProof_447 (η * η')
       ⟨mul_mem c c', by rw [mul_assoc, ← mul_assoc η', ← cm, mul_assoc, i', ← mul_assoc, i], _, mul_mem a1 b1Impl, by
         have t := mulIdentity_274 (sub_mem (one_mem _) c) u1
         linear_combination (norm := noncomm_ring) primrecGtUnpair - a2 * v' - t * v' - u * b3Impl + t + η * v2 - (1 - η') * a3 * v' - (1 - η') * b2Impl

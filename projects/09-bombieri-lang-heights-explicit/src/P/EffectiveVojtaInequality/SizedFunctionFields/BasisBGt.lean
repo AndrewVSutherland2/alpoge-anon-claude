@@ -224,7 +224,7 @@ theorem basisBGt : EffectiveFormLiftCondition_4 := by
     c hvImpl hat hContradiction hdisc hc
   classical
   have hG := hL.1
-  obtain ⟨algOfSizeNatAbs, mvPolynomialDistinct, dependent, -, -, -, -, -, norm, -⟩ := bGt
+  obtain ⟨algOfSizeNatAbs, argumentInProof_488, dependent, -, -, -, -, -, norm, -⟩ := bGt
   obtain ⟨X, c', x', T, hT, heightLeFinrank, hspec, hzeroImpl⟩ := fib g σ ν F ρ S x v c hcard hρ hS hvImpl hat
   let E : FieldCharZeroCharZeroQuotData := { K := X.K, τ := S.U ⊕ S.T, y := S.vEqAlgebraicIndependent c' (x' ∘ .inl), indep := heightLeFinrank.indep }
   have hσ : card σ ≤ g := by
@@ -262,9 +262,9 @@ theorem basisBGt : EffectiveFormLiftCondition_4 := by
   have hAevalIdentity_33 : TangentImpl ρ x' v' := hCoordIdentity_2 ▸ tangentGt_3 ι htan
   obtain ⟨-, polynomialAeval_26, hjqImpl⟩ := quot g σ ν X.K ρ x' v' hcard hρ hAevalIdentity_33
   have hAlgOfSizeIdentity_56 : ∀ s l, AlgOfSize (G (G g)) E.y (v' s l) :=
-    fun s l => (mvPolynomialDistinct E (G g) (σ ⊕ ν)).1 x' _ hAlgOfSizeEqSize (polynomialAeval_26 s l)
+    fun s l => (argumentInProof_488 E (G g) (σ ⊕ ν)).1 x' _ hAlgOfSizeEqSize (polynomialAeval_26 s l)
   have hAlgOfSizeIdentity_28 : ∀ I, AlgOfSize (G (G g)) E.y (matrixDet_3 x' v' I) :=
-    fun I => (mvPolynomialDistinct E (G g) (σ ⊕ ν)).1 x' _ hAlgOfSizeEqSize (hjqImpl I)
+    fun I => (argumentInProof_488 E (G g) (σ ⊕ ν)).1 x' _ hAlgOfSizeEqSize (hjqImpl I)
   have hAlgOfSizeIdentity_8 : ∀ l, AlgOfSize (G (G g)) E.y (x' l)⁻¹ :=
     fun l => (algOfSizeNatAbs E (G g) _ _ (hAlgOfSizeEqSize l) (hAlgOfSizeEqSize l)).2.2.2.1
   let B := {I : σ → σ ⊕ ν // matrixDet_3 x' v' I ≠ 0}

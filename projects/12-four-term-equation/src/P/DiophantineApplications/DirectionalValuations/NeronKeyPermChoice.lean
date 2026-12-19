@@ -754,7 +754,7 @@ theorem nonnegativeBound_15 {K F : Type} [Field K] [Field F] [Algebra K F] (D : 
   have hl : ∀ i, u i * (D (u i) / u i) = D (u i) := fun i => mul_div_cancel₀ _ (hs.ne i)
   have h1 : D (u 0) + D (u 1) + D (u 2) + D (u 3) = 0 := by
     rw [← map_add, ← map_add, ← map_add, h0, map_zero]
-  have detEqUniv : ∀ a a' c c' : Fin 4, u a + u a' + u c + u c' = 0 →
+  have argumentInProof_459 : ∀ a a' c c' : Fin 4, u a + u a' + u c + u c' = 0 →
       D (u a) + D (u a') + D (u c) + D (u c') = 0 → w (u a + u a') = maxCoordinateValuation w u →
       pp D w u a c ≤ max (pp D w u a a') (pp D w u c c') := by
     intro a a' c c' e0 e1 e2
@@ -770,15 +770,15 @@ theorem nonnegativeBound_15 {K F : Type} [Field K] [Field F] [Algebra K F] (D : 
   have hNonnegativeEqLeMaxRight : pp D w u 2 3 ≤ pairedWronskianRatio D w u := le_max_right _ _
   have hLowerIdentity : pp D w u 1 0 ≤ pairedWronskianRatio D w u := unfoldSubringIdentityEq_4 D w u 0 1 ▸ invPosCastPosLt
   have hPowEqPowSucc_3 : pp D w u 3 2 ≤ pairedWronskianRatio D w u := unfoldSubringIdentityEq_4 D w u 2 3 ▸ hNonnegativeEqLeMaxRight
-  have hNonnegativeEqKey_2 : pp D w u 0 2 ≤ pairedWronskianRatio D w u := (detEqUniv 0 1 2 3 h0 h1 h).trans (max_le invPosCastPosLt hNonnegativeEqLeMaxRight)
+  have hNonnegativeEqKey_2 : pp D w u 0 2 ≤ pairedWronskianRatio D w u := (argumentInProof_459 0 1 2 3 h0 h1 h).trans (max_le invPosCastPosLt hNonnegativeEqLeMaxRight)
   have addIdentity_62 : pp D w u 0 3 ≤ pairedWronskianRatio D w u :=
-    (detEqUniv 0 1 3 2 (by linear_combination h0) (by linear_combination h1) h).trans
+    (argumentInProof_459 0 1 3 2 (by linear_combination h0) (by linear_combination h1) h).trans
       (max_le invPosCastPosLt hPowEqPowSucc_3)
   have nonnegativeIdentity_3 : pp D w u 1 2 ≤ pairedWronskianRatio D w u :=
-    (detEqUniv 1 0 2 3 (by linear_combination h0) (by linear_combination h1) h').trans
+    (argumentInProof_459 1 0 2 3 (by linear_combination h0) (by linear_combination h1) h').trans
       (max_le hLowerIdentity hNonnegativeEqLeMaxRight)
   have hNonnegativeEqKey : pp D w u 1 3 ≤ pairedWronskianRatio D w u :=
-    (detEqUniv 1 0 3 2 (by linear_combination h0) (by linear_combination h1) h').trans
+    (argumentInProof_459 1 0 3 2 (by linear_combination h0) (by linear_combination h1) h').trans
       (max_le hLowerIdentity hPowEqPowSucc_3)
   have hNonnegativeIdentity_5 : pp D w u 2 0 ≤ pairedWronskianRatio D w u := unfoldSubringIdentityEq_4 D w u 0 2 ▸ hNonnegativeEqKey_2
   have hNonnegativeEqAddIdentity : pp D w u 3 0 ≤ pairedWronskianRatio D w u := unfoldSubringIdentityEq_4 D w u 0 3 ▸ addIdentity_62
@@ -2348,7 +2348,7 @@ theorem neZeroIffPowIdentity {K F : Type} [Field K] [IsAlgClosed K] [CharZero K]
     (hM : PermCondition_3 u S q0 I) (C : Choice u S q0 I) {A : Fin 4 → F}
     (hA : ∀ i j, subringIdentity D (u i / u j) = A i - A j) (σ : Perm (Fin 4)) (k l m j : Fin 4)
     (h0 : σ 0 = k) (h1 : σ 1 = l) (h2 : σ 2 = m) (h3 : σ 3 = j)
-    (bkImpl : S.baseValuation (u k) = maxCoordinateValuation S.baseValuation u) (fromBlocksIdentity : S.baseValuation (u l) = maxCoordinateValuation S.baseValuation u)
+    (bkImpl : S.baseValuation (u k) = maxCoordinateValuation S.baseValuation u) (argumentInProof_473 : S.baseValuation (u l) = maxCoordinateValuation S.baseValuation u)
     (bjImpl : S.baseValuation (u j) = maxCoordinateValuation S.baseValuation u) :
     NeZeroIffExistsCondition_2 S.baseValuation (S.baseValuation (∏ i, u i) ^ 2)
       (S.baseValuation 2 ^ 7 * (maxWronskianRatio D S.baseValuation u ^ 2 * maxCoordinateValuation S.baseValuation u ^ 8))
@@ -2358,11 +2358,11 @@ theorem neZeroIffPowIdentity {K F : Type} [Field K] [IsAlgClosed K] [CharZero K]
   have hR := powIdentity_860 hM
   have hle : ∀ i, S.baseValuation (u i) ≤ maxCoordinateValuation S.baseValuation u := fun i =>
     Finset.le_sup (f := fun i => S.baseValuation (u i)) (Finset.mem_univ i)
-  have hY := hM.2.2.2.2.1 σ (by rw [h0]; exact bkImpl) (by rw [h1]; exact fromBlocksIdentity)
+  have hY := hM.2.2.2.2.1 σ (by rw [h0]; exact bkImpl) (by rw [h1]; exact argumentInProof_473)
     (by rw [h3]; exact bjImpl)
   have d1 := prodLePow_10 hS hM.1 C σ k h0 bkImpl
   have d2 := prodLePow_10 hS hM.1 C (σ * swap 0 1) l
-    (by rw [Perm.mul_apply, swap_apply_left, h1]) fromBlocksIdentity
+    (by rw [Perm.mul_apply, swap_apply_left, h1]) argumentInProof_473
   have hc : prodMemF D S.δ0 q0 (u ∘ ⇑(σ * swap 0 1 : Perm (Fin 4))) =
       prodMemF D S.δ0 q0 (u ∘ σ ∘ swap 0 1) := rfl
   rw [hR] at hY d1 d2
@@ -2383,7 +2383,7 @@ theorem neZeroIffPowIdentity {K F : Type} [Field K] [IsAlgClosed K] [CharZero K]
   rw [e]
   exact unfoldLeTotal (unfoldLeTotal
     (leOfPowLePowLeftZeroLe S.baseValuation hN bkImpl (hle l) hY) (leOfPowLePowLeftZeroLe S.baseValuation hN bkImpl (hle l) d1))
-    (leOfPowLePowLeftZeroLe S.baseValuation hN fromBlocksIdentity (hle k) d2)
+    (leOfPowLePowLeftZeroLe S.baseValuation hN argumentInProof_473 (hle k) d2)
 
 theorem prodStrictBound_2 {K F : Type} [Field K] [Field F] [Algebra K F]
     (D : Derivation K F F) (W : Valuation F Γ) (u : Fin 4 → F) {x : F}

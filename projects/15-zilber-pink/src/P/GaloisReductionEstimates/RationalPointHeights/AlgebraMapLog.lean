@@ -52,14 +52,14 @@ theorem algebraMapLog_2 (hX : IsUniformLocal fun o i => X i o) {submoduleSubfiel
     (hOneStrictBound_3 : κ' ≤ 1) (hρ : 0 < ρ) (hE : 0 ≤ E) (hValueNonneg_69 : 0 ≤ E₀) :
     let R' := 22 * R + 56
     let B' := 2 * B + 2 * B₁ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ)
-    let mapDomainEqDegree := w.suppLog_2 (D.ν X)
-    0 ≤ U₁ + U₂ + 2 * B₁ + B₂ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) + 30 * δ * mapDomainEqDegree +
+    let argumentInProof_483 := w.suppLog_2 (D.ν X)
+    0 ≤ U₁ + U₂ + 2 * B₁ + B₂ + 100 * w.algebraMapInProof * R * Real.log (100 * R / δ) + 30 * δ * argumentInProof_483 +
       ∑ p ∈ D.Ps, w.logCard p * (∑ i : κ × Fin D.N, (D.s i.1 p * (Real.log (p.1.P : ℕ) + 3 * D.g.η) +
         200 * D.sc.n * Real.log (D.g.β * D.scInProof.T) * (D.g.β * Real.exp (D.iA i.1 * D.g.η)) / (p.1.P : ℕ)) +
         D.g.β / D.scInProof.T) +
       ∑ p ∈ D.P₂, w.logCard p * (D.a₂ * (Fintype.card κ * D.N / D.scInProof.T + D.scInProof.T ^ 9 / (2 * ρ))) +
       100 * w.algebraMapInProof ^ 3 * R' * Real.log (100 * w.algebraMapInProof * R' * (B' + B₂ + 3) / κ') ^ 2 +
-      10 * w.algebraMapInProof * (2 * E + 30 * δ + E₀ + κ') * mapDomainEqDegree := by
+      10 * w.algebraMapInProof * (2 * E + 30 * δ + E₀ + κ') * argumentInProof_483 := by
   dsimp only
   have hExpLeMul_4 : Loc (fun o (i : κ × Fin D.N) => X i o) := hX.1
   have conjInProof_6 : Indep (fun o (i : κ × Fin D.N) => X i o) Z := IsUniformLocal.pEqZero hZImpl

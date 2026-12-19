@@ -181,7 +181,7 @@ theorem equivFinLeTrans (sc : ContainsSpecialLinearCharZero_7) (re : GaloisOrbit
     RingHom.congr_fun (MvPolynomial.ringHom_ext
       (f := (subringInProof_12 T).subtype.comp (aeval (fun i => (⟨ξ (k i), aMembership _⟩ : subringInProof_12 T)) : _ →ₐ[ℤ] subringInProof_12 T).toRingHom)
       (g := (aeval (ξ ∘ k) : _ →ₐ[ℤ] L).toRingHom) (fun a => by simp) fun i => by simp) p
-  have totalDegreeIffEval : ∀ p : MvPolynomial (Fin (Fintype.card κ)) ℤ, val ev (aeval ξ p) = aeval (S ∘ e.symm) p := fun p => by
+  have argumentInProof_518 : ∀ p : MvPolynomial (Fin (Fintype.card κ)) ℤ, val ev (aeval ξ p) = aeval (S ∘ e.symm) p := fun p => by
     rw [mvPolynomialIdentity_3 ev aMembership, funext minpolyIdentity.optionEquivLeftEqAeval]
   have up' : ∀ f : MvPolynomial κ ℤ, aeval S f = 0 → aeval ξ (rename e f) = 0 := fun f hf => by
     have := aevalEqZero_105 ev (fun i => (⟨ξ (e i), aMembership _⟩ : subringInProof_12 T)) j
@@ -195,7 +195,7 @@ theorem equivFinLeTrans (sc : ContainsSpecialLinearCharZero_7) (re : GaloisOrbit
         rw [aeval_rename, ← argumentInProof_136]
         exact congrArg (fun y => aeval y P) (funext fun o => by simp))
       f (by
-        rw [← evalIdentity_13 ev, co e, ← aeval_rename, totalDegreeIffEval, aeval_rename, ← hf]
+        rw [← evalIdentity_13 ev, co e, ← aeval_rename, argumentInProof_518, aeval_rename, ← hf]
         exact congrArg (fun y => aeval y f) (funext fun o => by simp))
     rw [aeval_rename, ← co e, this]; rfl
   obtain ⟨𝓔, e1, e2⟩ := (Submodule.fg_span_iff_fg_span_finset_subset
@@ -207,7 +207,7 @@ theorem equivFinLeTrans (sc : ContainsSpecialLinearCharZero_7) (re : GaloisOrbit
     refine (Ideal.span_le (I := RingHom.ker (aeval x : _ →ₐ[ℤ] ℂ).toRingHom)).2 hx
       (show rename e.symm p ∈ Submodule.span _ _ from e2 ▸ Submodule.subset_span ⟨?_, ?_⟩)
     · exact (finrankIdentity_2 _ _ _ _ p1).mono hb (pow_le_pow_right₀ one_le_two hb)
-    · rw [aeval_rename, ← totalDegreeIffEval, p2, valueEqZero_2]) _ (up' f hf)
+    · rw [aeval_rename, ← argumentInProof_518, p2, valueEqZero_2]) _ (up' f hf)
   rw [aeval_rename] at this
   exact Eq.trans (congrArg (fun y => aeval y f) (funext fun o => by simp)) this
 

@@ -37,7 +37,7 @@ theorem algebraicIndependentAlgebraic (o : CramerGeneratesSolutionsGlobalData) (
     ⟨AlgebraicClosure F, _, _, _, inferInstance, o.closure L Ω F t hB hg ρ r E η ξ hE⟩
   have := hK.closed
   obtain ⟨B, hI⟩ := it L Ω K t _ hB hK
-  have aevalEqZero := o.k.meanInProof hB
+  have argumentInProof_447 := o.k.meanInProof hB
   have hχ : (0 : ℝ) < 2 * genusImpl Ω F - 2 := by
     have : (2 : ℝ) ≤ genusImpl Ω F := by exact_mod_cast hg
     linarith
@@ -54,12 +54,12 @@ theorem algebraicIndependentAlgebraic (o : CramerGeneratesSolutionsGlobalData) (
   obtain ⟨-, hls, hl⟩ := o.logInProof L Ω t hB ρ ν hν r E.Ξ
   obtain ⟨n', π, κ', ν', hν', hle, hκ', hFinrankIdentity_3, hst, hdegImpl⟩ :=
     o.flags L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ argumentInProof_397 (by positivity)
-  have s1 : SubmoduleColIdentityCondition ((N ^ 2 / 3 : ℝ) • y) := aevalEqZero.map₂ (fun u _ => (N ^ 2 / 3 : ℝ) * u) y y (by simp) hy hy
+  have s1 : SubmoduleColIdentityCondition ((N ^ 2 / 3 : ℝ) • y) := argumentInProof_447.map₂ (fun u _ => (N ^ 2 / 3 : ℝ) * u) y y (by simp) hy hy
   have s2 : SubmoduleColIdentityCondition ((-χ * N ^ 2 / 3) • logInProof ν E.Ξ) :=
-    aevalEqZero.map₂ (fun u _ => (-χ * N ^ 2 / 3) * u) _ _ (by simp) hls hls
-  have hz := aevalEqZero.map₂ (fun u v => u + v) _ _ (by simp) s1 s2
-  have hm := aevalEqZero.vInProof.add _ _ s1 s2
-  rw [aevalEqZero.vInProof.smul _ _ hy, aevalEqZero.vInProof.smul _ _ hls] at hm
+    argumentInProof_447.map₂ (fun u _ => (-χ * N ^ 2 / 3) * u) _ _ (by simp) hls hls
+  have hz := argumentInProof_447.map₂ (fun u v => u + v) _ _ (by simp) s1 s2
+  have hm := argumentInProof_447.vInProof.add _ _ s1 s2
+  rw [argumentInProof_447.vInProof.smul _ _ hy, argumentInProof_447.vInProof.smul _ _ hls] at hm
   obtain ⟨m1, prodEqMul, maxLeMaxRightMap⟩ := h9Impl L Ω F t hB hg ρ r E η ξ hE (_ + _) n d hz hadm fun b => by
     obtain ⟨z, μ, 𝒱, ⟨m, m', p1, p2, p3Impl, primrecGtPair⟩, primrecGt⟩ := (hG b).2
     refine ⟨_, μ, 𝒱, ?_, primrecGt⟩
@@ -87,12 +87,12 @@ theorem algebraicIndependentAlgebraic (o : CramerGeneratesSolutionsGlobalData) (
     rw [polynomialInProof_5]
     module
   obtain ⟨H, H', D', e, hS', hsub⟩ := h11Impl L Ω _ t _ hB hK A A' hA _ κ' ν' P G G' Ψ N _ _ _ _ hS q1Impl q2Impl
-  have existsNumberFieldFinrank := (h12 L Ω _ t _ hB hK B hI).1
+  have argumentInProof_468 := (h12 L Ω _ t _ hB hK B hI).1
   have hLogBound : (0 : ℝ) < N := by exact_mod_cast hN
   have e1 := h13 L Ω _ t _ hB hK A A' hA n' κ' ν' P H _ _ _ hS' B
     ((1 / 3 * eNNRealLeBall y + -χ / 3 * eNNRealLeBall (logInProof ν E.Ξ)) / finrank Ω⟮E.X.x⟯ F) H' _ hI
     ⟨?_, hU.parInProof_7, hU.rangeIdentity_3, hU.fL, hU.pImpl, by simp [hU.submoduleZMod_2], ?_, by simp [hU.SubSubalgebraCondition], ?_⟩
-    (existsNumberFieldFinrank _ (r2 _ _ q2Impl (q0 e (by positivity)))) hsub hst
+    (argumentInProof_468 _ (r2 _ _ q2Impl (q0 e (by positivity)))) hsub hst
   · obtain ⟨-, -, e2⟩ := o.parInProof_12 L Ω F t hB hg ρ r E η ξ hE _ hK B hI
     have e3Impl := o.parInProof_13 L Ω F t hB hg ρ r E η ξ hE _ hK B hI C hX.symm
     have hn' : (0 : ℝ) < finrank Ω⟮E.X.x⟯ F := by exact_mod_cast hn
@@ -101,7 +101,7 @@ theorem algebraicIndependentAlgebraic (o : CramerGeneratesSolutionsGlobalData) (
     have e5 := mul_le_mul_of_nonneg_right hdegImpl hχ.le
     rw [add_mul, div_mul_cancel₀ _ hχ.ne'] at e5
     linarith
-  · convert existsNumberFieldFinrank _ (r2 _ _ (r2 (continuousGtFderiv K d) _ (r1 _ _) q1Impl) (q0 e (by positivity))) using 1
+  · convert argumentInProof_468 _ (r2 _ _ (r2 (continuousGtFderiv K d) _ (r1 _ _) q1Impl) (q0 e (by positivity))) using 1
     module
   · have := hU.MatrixDetCondition_4
     simp only [Nat.cast_zero, zero_smul, add_zero] at this

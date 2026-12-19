@@ -66,8 +66,8 @@ theorem sMemEval (instNoIndexOfNat : ValuationSubringOverCondition_2) {x y : Fin
     finProdFinEquiv.surjective.forall.2 fun q => (hψ q.1 q.2).symm ▸ coeffIffRange q.1 q.2, fun O o => ?_⟩, fun O o => ?_⟩
   all_goals
     obtain ⟨B, e, argumentInProof_167, ⟨l, analyticAtInProof, m⟩, lw⟩ := instNoIndexOfNat N K R x O x0 o
-    obtain ⟨submoduleInProof_8, le⟩ := lw l analyticAtInProof
-    simp only [hr] at m submoduleInProof_8 le
+    obtain ⟨argumentInProof_510, le⟩ := lw l analyticAtInProof
+    simp only [hr] at m argumentInProof_510 le
   · refine ⟨finProdFinEquiv (l, l), fun u hu => ?_⟩
     have : Nonempty (Fin N) := ⟨l⟩
     obtain ⟨S, valuationBound⟩ := Finite.exists_max fun S : Fin n → Fin N => O.valuation (Matrix.of fun i j => D i (y (S j) / y l)).det
@@ -82,7 +82,7 @@ theorem sMemEval (instNoIndexOfNat : ValuationSubringOverCondition_2) {x y : Fin
     · have := mb' (finProdFinEquiv.surjective.forall.2 fun q => (rtImpl q.1 q.2 l).symm ▸ mul_mem (pow_mem (m _) _) (m _))
         (finProdFinEquiv (l, j))
       rwa [rtImpl, div_self (y0Impl l), one_pow, one_mul] at this
-    · exact (rtImpl q.1 q.2 l).symm ▸ mul_mem (pow_mem (submoduleInProof_8 m _) _) (submoduleInProof_8 m _)
+    · exact (rtImpl q.1 q.2 l).symm ▸ mul_mem (pow_mem (argumentInProof_510 m _) _) (argumentInProof_510 m _)
 
 end LwMbTheory
 

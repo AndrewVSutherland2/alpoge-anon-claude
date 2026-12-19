@@ -327,11 +327,11 @@ theorem subgroupGtIsAlgebraic {N ℓ : ℕ} {T : ℕ → ℝ} (hT : Tendsto T fi
     ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧
       ∀ C : ℝ, ∀ᶠ m in filterInProof_5, ∃ t0 : Fin N → ℂ, ∀ x ∈ S' m, ‖x.1 - t0‖ ≤ T m ^ (-C) := by
   classical
-  let ValuationCondition : ℕ → Finset (X N ℓ) → Prop := fun m F => F ⊆ S m ∧
+  let argumentInProof_520 : ℕ → Finset (X N ℓ) → Prop := fun m F => F ⊆ S m ∧
     ((S m).card : ℝ) ≤ (K0 + 1) * F.card ∧ ∃ w : Fin N → ℂ, ∀ x ∈ F, ‖x.1 - w‖ ≤ ρ m
-  have hG : ∀ᶠ m in filterInProof_5, ∃ F, ValuationCondition m F :=
+  have hG : ∀ᶠ m in filterInProof_5, ∃ F, argumentInProof_520 m F :=
     filterInProof_55.mono fun m ⟨F, h1, h2, h3⟩ => ⟨F, h1, h2, h3⟩
-  let S' : SequenceOfBlowups_2 N ℓ := fun m => if h : ∃ F, ValuationCondition m F then h.choose else ∅
+  let S' : SequenceOfBlowups_2 N ℓ := fun m => if h : ∃ F, argumentInProof_520 m F then h.choose else ∅
   refine ⟨S', fun m => ?_, ?_, fun C => ?_⟩
   · simp only [S']
     split_ifs with h
@@ -357,7 +357,7 @@ theorem subgroupGtIsAlgebraic {N ℓ : ℕ} {T : ℕ → ℝ} (hT : Tendsto T fi
         _ = (h2.choose.card : ℝ) * (K0 + 1) := mul_comm _ _
     exact le_of_mul_le_mul_right h5 hpos
   · filter_upwards [argInProof_22 C] with m hm
-    by_cases h : ∃ F, ValuationCondition m F
+    by_cases h : ∃ F, argumentInProof_520 m F
     · obtain ⟨w, hw⟩ := h.choose_spec.2.2
       refine ⟨w, fun x hx => ?_⟩
       have hx' : x ∈ h.choose := by simpa only [S', dif_pos h] using hx

@@ -43,7 +43,7 @@ theorem blocksQuot (mono : ArithmeticVariantsCondition_32) : ValuationLiftCondit
 
 theorem hconstJump (base : AckCondition_8) (computablePredGtPrime : ComputableCondition_89) (adjoin : JumpConditionValuationCondition)
     (pole : JumpConditionCondition_14) (argumentInProof_163 : JumpConditionCondition_2) (all : JumpConditionCondition) (quot : JumpConditionCondition_8)
-    (field : JumpConditionCondition_3) (algebraicIndependentIdentity : JumpConditionCondition_12) (lang : JumpConditionLangCondition) (hcardToFinset : JumpConditionCondition_10)
+    (field : JumpConditionCondition_3) (argumentInProof_448 : JumpConditionCondition_12) (lang : JumpConditionLangCondition) (hcardToFinset : JumpConditionCondition_10)
     (root : JumpConditionCondition_11) (minpoly : JumpConditionCondition_9) (transfer : JumpConditionCondition_13) (kernel : JumpConditionCondition_4)
     (relative : JumpConditionCondition_7) (push : JumpConditionCondition_5) : ValuationConditionJumpAckCondition := by
   have hconst : jumpAck = jump^[10] ackInProof_4 := rfl
@@ -57,7 +57,7 @@ theorem hconstJump (base : AckCondition_8) (computablePredGtPrime : ComputableCo
   have quotientCarrier : ∀ {P : (ℕ → ℕ) → Prop}, HoldsAbove A P → P G := fun hP =>
     jumpInProof_38 (k := 0) hA.1 (Nat.zero_le 10) hP G hG
   exact ⟨quotientCarrier hA.2.1, quotientCarrier hA.2.2.1, hJumpCondition adjoin (by norm_num), quotientCarrier hA.2.2.2, hJumpCondition pole (by norm_num),
-    hJumpCondition argumentInProof_163 (by norm_num), hJumpCondition all (by norm_num), hJumpCondition quot le_rfl, hJumpCondition field le_rfl, hJumpCondition algebraicIndependentIdentity le_rfl,
+    hJumpCondition argumentInProof_163 (by norm_num), hJumpCondition all (by norm_num), hJumpCondition quot le_rfl, hJumpCondition field le_rfl, hJumpCondition argumentInProof_448 le_rfl,
     hJumpCondition (P := fun G => PairHeightBounds.PairAlgebraicIndependentCondition_5 G G) lang le_rfl, hJumpCondition hcardToFinset (by norm_num), hJumpCondition root (by norm_num), hJumpCondition minpoly (by norm_num),
     hJumpCondition transfer (by norm_num), hJumpCondition kernel (by norm_num), hJumpCondition relative (by norm_num), hJumpCondition push (by norm_num)⟩
 

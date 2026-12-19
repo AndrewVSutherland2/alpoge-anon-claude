@@ -79,17 +79,17 @@ private lemma mvPolynomialDistinct_11 (𝒟 : Set ℕ) (gate : MatrixDetNumberFi
     exact ⟨ρ, hρ, fun F _ _ hF z J _ hG hD hS hC a b hle => h F hF z J hG hD hS hC a b hle⟩
 
 theorem coordinateCompare : FramesCondition_7 := by
-  intro mvPolynomialDistinct coordinate compare contraction 𝒟 gate P 𝒰 ε hε γ _ X c ι T₀ hκ hT hgen
+  intro argumentInProof_488 coordinate compare contraction 𝒟 gate P 𝒰 ε hε γ _ X c ι T₀ hκ hT hgen
   classical
-  obtain ⟨EvalEvalCondition, C0, hC0Impl, hR0Impl⟩ := mvPolynomialDistinct P.K (Fin (P.M + 1)) P.x (Finset.univ.image 𝒰.gen)
+  obtain ⟨EvalEvalCondition, C0, hC0Impl, hR0Impl⟩ := argumentInProof_488 P.K (Fin (P.M + 1)) P.x (Finset.univ.image 𝒰.gen)
     (fun f _ => by rw [P.hIntermediateFieldEqTop]; exact IntermediateField.mem_top)
   obtain ⟨ψ, Sc, Gc, N, hContractionNeZero, -, -, hcon⟩ := contraction X P.K (intermediateFieldGen P) ι P.n P.aevalEqPolynomial T₀ hT 𝒰.B 𝒰.u 𝒰.ne_zero
     (fun a => by rw [pairMatrixEq]; exact 𝒰.valueNeZero_18 a)
   obtain ⟨subringMvPolynomial, Gg, hAddIdentity_10, hg⟩ := mvPolynomialDistinct_11 𝒟 gate P 𝒰 X ι
-  obtain ⟨submonoidInProof, C1, hcomapImpl, hR1⟩ := mvPolynomialDistinct X.K γ c (Sc ∪ subringMvPolynomial) (fun f hf => by
+  obtain ⟨submonoidInProof, C1, hcomapImpl, hR1⟩ := argumentInProof_488 X.K γ c (Sc ∪ subringMvPolynomial) (fun f hf => by
     rw [← hκ]; rcases Finset.mem_union.1 hf with h | h
     exacts [hContractionNeZero f h, hAddIdentity_10 f h])
-  obtain ⟨G2, C2Impl, submoduleMatrix_8, hR2Impl⟩ := mvPolynomialDistinct X.K (γ ⊕ 𝒰.CardCarrier) (Sum.elim c (ι ∘ 𝒰.gen)) Gg
+  obtain ⟨G2, C2Impl, submoduleMatrix_8, hR2Impl⟩ := argumentInProof_488 X.K (γ ⊕ 𝒰.CardCarrier) (Sum.elim c (ι ∘ 𝒰.gen)) Gg
     (fun f _ => by rw [hgen]; exact IntermediateField.mem_top)
   obtain ⟨subgroupInProof_27, hIdealIdentityNotMem, hGj⟩ : ∃ subgroupInProof_27 : Finset P.K, (∀ β i, 𝒰.u β i ∈ subgroupInProof_27) ∧ ∀ β, P.matrixDet (𝒰.u β) ∈ subgroupInProof_27 :=
     ⟨Finset.univ.image (fun q : 𝒰.B × Fin P.n => 𝒰.u q.1 q.2) ∪ Finset.univ.image (fun β => P.matrixDet (𝒰.u β)),

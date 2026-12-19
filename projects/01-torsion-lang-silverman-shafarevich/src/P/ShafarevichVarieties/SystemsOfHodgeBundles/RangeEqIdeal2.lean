@@ -9,7 +9,7 @@ namespace ProjectiveVarieties.Hodge
 
 theorem fEqFinrank.rangeEqIdeal (mvPolynomialNeAeval : ∀ {r : ℕ} (T R N : Matrix (Fin r) (Fin r) ℂ) (s : ℂ) {b : ℝ}, ‖inlIdentity N‖ = 1 → ‖inlIdentity R‖ ≤ b * ‖s‖ ^ 2 →
       ‖inlIdentity (Tᴴ * N - N * Tᴴ)‖ ^ 2 * ‖s‖ ^ 2 - 4 * b * ‖inlIdentity (Tᴴ * N - N * Tᴴ)‖ * ‖s‖ ^ 3 ≤ ‖inlIdentity ((s • T + R)ᴴ * N - N * (s • T + R)ᴴ)‖ ^ 2)
-    (polynomialMvPolynomial_3 : BijectiveInlIdentityCondition) (gp : NormedAddCommGroupInnerProduct_7) (logLeNatAbs : MatrixCommuteCondition) (morSubalgebraEndGt : MatrixAnalyticAtCondition) (gc : MatrixSubmoduleCondition_11) : AnalyticAtMatrixGramCondition := by
+    (polynomialMvPolynomial_3 : BijectiveInlIdentityCondition) (gp : NormedAddCommGroupInnerProduct_7) (argumentInProof_481 : MatrixCommuteCondition) (morSubalgebraEndGt : MatrixAnalyticAtCondition) (gc : MatrixSubmoduleCondition_11) : AnalyticAtMatrixGramCondition := by
   intro B _ _ _ n r O θ 𝓗 hg p Φ ξ t₀ analyticAtInProof_2 m hIsAlgebraicEqIsAlgebraicField g0Impl
   obtain ⟨y, on, sp, e0⟩ := (gp _ p _).2.2.2.2.2 g0Impl
   have k : ∀ a, ∃ v, inlIdentity (θ (Φ t₀) v) = y a := fun a => by
@@ -73,7 +73,7 @@ theorem fEqFinrank.rangeEqIdeal (mvPolynomialNeAeval : ∀ {r : ℕ} (T R N : Ma
   have R : ‖inlIdentity (θ (Φ t₀) (s • δ))‖ ≤ c * C₀ * ‖s‖ ^ 2 := (hc _).trans (by
     rw [norm_smul, mul_assoc, sq, ← mul_assoc C₀, mul_comm ‖s‖ ‖δ‖]
     gcongr)
-  refine le_trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (sq_nonneg _)) (logLeNatAbs r p _ _ _ (fun a => θ (Φ t₀) (v a)) (fun b => θ (Φ t) (ξ b t)) _ a2
+  refine le_trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (sq_nonneg _)) (argumentInProof_481 r p _ _ _ (fun a => θ (Φ t₀) (v a)) (fun b => θ (Φ t) (ξ b t)) _ a2
     (fun a => ⟨hg.comm _ m _ _, on.1 a⟩) (by positivity)
     (powMemAddSubmonoid.trans ((mul_le_mul_of_nonneg_left (pow_le_of_le_one u0 a4Impl.le three_ne_zero) (by positivity)).trans ackBound_3.le)) (arithmeticSchemeSetting.trans a7.le))
   have s1 := Finset.sum_le_sum fun a (_ : a ∈ Finset.univ) => mvPolynomialNeAeval (θ (Φ t₀) η) _ (θ (Φ t₀) (v a)) s (on.1 a) R

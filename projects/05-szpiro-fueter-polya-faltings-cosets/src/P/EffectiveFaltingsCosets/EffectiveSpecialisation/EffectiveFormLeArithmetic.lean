@@ -9,7 +9,7 @@ import P.EffectiveFunctionFields.DivisorialForms.IterateIterateSuccApply
 noncomputable section
 namespace Corollaries.GeneratedCotangent
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ}
 
 private theorem xLePow_58 {x b : ℕ} (h : x ≤ b) : x ≤ G^[0] b := h
@@ -95,7 +95,7 @@ private theorem addLePow_199 {g d : ℕ} (hg : g ≤ S) (hd : d ≤ S) :
     (xLePow_58 hg) (cLePow_12 hG (by norm_num) S))
     (hG.powBoundInProof_4 (xLePow_58 hm))) (xLePow_58 hd)) (by norm_num)
 
-end CoeffCondition
+end Auxiliary
 
 private theorem effectiveFormLePow {G : ℕ → ℕ} (hG : Arithmetic.V.EffectiveForm.IsGrowthFunction G) (m B : ℕ) :
     EffectiveFormImpl.maxInProof_17 (EffectiveFormImpl.maxInProof_38 G) m + B ≤ G^[99] (m + B) :=

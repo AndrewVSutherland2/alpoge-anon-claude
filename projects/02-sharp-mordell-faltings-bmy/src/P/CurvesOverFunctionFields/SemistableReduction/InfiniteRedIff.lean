@@ -29,7 +29,7 @@ theorem infiniteRedIff : CountConditionCondition := by
   have cm := ch.const _ (hb.logBound_5 ν)
   have m1 : f ^ n ∈ V.A Ω f := hR.le (R.pow_mem (hR.ge ch.self) n)
   have prodEqMul : coeffEqSupport Ω ν * g ∈ V.A Ω f := hR.le (R.mul_mem (hR.ge cm) (hR.ge hg))
-  have existsCastSubmatrix : ∀ γ, V.CoeffEvalCondition f γ → V.ev γ a = 0 → V.ev γ (f ^ n + coeffEqSupport Ω ν * g) = V.ev β (f ^ n + coeffEqSupport Ω ν * g) →
+  have argumentInProof_466 : ∀ γ, V.CoeffEvalCondition f γ → V.ev γ a = 0 → V.ev γ (f ^ n + coeffEqSupport Ω ν * g) = V.ev β (f ^ n + coeffEqSupport Ω ν * g) →
       V.ArithmeticOrderCarrier Ω f β γ := fun γ h2 h3 h4 => by
     have hγ := fin.mem_toFinset.2 ⟨h2, h3⟩
     refine sep β (Finset.mem_insert_self _ _) γ (Finset.mem_insert_of_mem hγ) (by_contra fun h5 => hν ?_)
@@ -45,9 +45,9 @@ theorem infiniteRedIff : CountConditionCondition := by
   · obtain ⟨γ, hγ⟩ := (hZImpl L Ω F b S V hb hV f' hf').1 x h.1 (hb.eRealLeDeg h.2)
     have c1 : V.submoduleResidueField b f γ x := ⟨(p2 γ).1 hγ.1, (p1 x).1 h.1, eA ▸ hγ.2.2⟩
     have h2 : x.val a = 0 := by_contra fun h2 => (or_self_iff.1 hx) ((x.valuationIdentityIff_2 hC a0 (ha.1 x c1.2.1)).1 h2)
-    exact (ch.closedIffMvPolynomial γ β x c1).2 (arithmeticInProof_67 (existsCastSubmatrix γ c1.1 (hb.xEqY_2 (c1.2.2 a ha) (by simp [h2]))
+    exact (ch.closedIffMvPolynomial γ β x c1).2 (arithmeticInProof_67 (argumentInProof_466 γ c1.1 (hb.xEqY_2 (c1.2.2 a ha) (by simp [h2]))
       (hb.xEqY_2 (c1.2.2 f' maxLeMaxRightMap) h.2)))
   · have h2 := (p2 γ).1 h.1
-    exact existsCastSubmatrix γ h2 (by_contra fun h3 => (or_self_iff.1 hγ) ((γ.2.valuationIdentityIff_2 hC (tendstoGtAtTop _) (ch.reg a ha _ h2)).1 h3)) h.2
+    exact argumentInProof_466 γ h2 (by_contra fun h3 => (or_self_iff.1 hγ) ((γ.2.valuationIdentityIff_2 hC (tendstoGtAtTop _) (ch.reg a ha _ h2)).1 h3)) h.2
 
 end Arithmetic.FunctionFieldCurves.NodalReduction

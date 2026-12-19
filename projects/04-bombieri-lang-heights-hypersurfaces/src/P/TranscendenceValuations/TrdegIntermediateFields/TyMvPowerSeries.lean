@@ -25,7 +25,7 @@ theorem isTranscendenceBasisEqQ (f : IntermediateFieldCharZeroCondition k K) : �
   exact ⟨_, _, h, h.cardinalMk_eq_trdeg.symm.trans (Cardinal.mk_fin _)⟩
 theorem existsMemNeZeroOfNeBotTopUnique (n : U ≠ ⊥) (g : AdjoinDerivationCondition k (U' : Set K)) : AdjoinDerivationCondition k ((U * U' :) : Set K) := by
   obtain ⟨u, m, u0⟩ := U.exists_mem_ne_zero_of_ne_bot n
-  exact top_unique (g.ge.trans (adjoin.mono _ _ _ fun _ ⟨a, measureInProof_2, b, submoduleInProof_8, e⟩ => ⟨_, Submodule.mul_mem_mul m measureInProof_2, _, Submodule.mul_mem_mul m submoduleInProof_8, e.trans (mul_div_mul_left a b u0).symm⟩))
+  exact top_unique (g.ge.trans (adjoin.mono _ _ _ fun _ ⟨a, argumentInProof_487, b, argumentInProof_510, e⟩ => ⟨_, Submodule.mul_mem_mul m argumentInProof_487, _, Submodule.mul_mem_mul m argumentInProof_510, e.trans (mul_div_mul_left a b u0).symm⟩))
 theorem existsEqAddOneOfNeZeroNe_2 (n : U ≠ ⊥) (g : AdjoinDerivationCondition k (U : Set K)) {j : ℕ} (h : 0 < j) : AdjoinDerivationCondition k ((U ^ j :) : Set K) := by
   obtain ⟨j, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero h.ne'
   rw [_root_.pow_succ]

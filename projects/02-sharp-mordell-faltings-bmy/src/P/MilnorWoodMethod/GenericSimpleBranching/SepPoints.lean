@@ -30,9 +30,9 @@ private theorem tMemB_2 {A B : Subalgebra ℂ ℂ⸨X⸩} (hB : IsCompositumAlge
   · rw [← pow_succ]
     exact h _ (by omega)
 
-private theorem aevalIdentity_475 (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) {B : Subalgebra ℂ ℂ⸨X⸩} (hB : OrderEncardCondition B 0) {T : ℂ⸨X⸩}
+private theorem aevalIdentity_475 (argumentInProof_466 : IsAdmissibleSubalgebraCondition) {B : Subalgebra ℂ ℂ⸨X⸩} (hB : OrderEncardCondition B 0) {T : ℂ⸨X⸩}
     (hT : CoeffCondition_2 1 T) (hTB : T ∈ B) : ∃ Ψ : ℂ[X] ≃ₐ[ℂ] B, ∀ q, (Ψ q).1 = aeval T q := by
-  obtain ⟨Ψ, hΨ⟩ := existsCoeffCondition_4 existsCastSubmatrix hB
+  obtain ⟨Ψ, hΨ⟩ := existsCoeffCondition_4 argumentInProof_466 hB
   set c := ((Ψ X).1 - T).coeff 0
   have hmem : (Ψ X).1 - T - algebraMap ℂ ℂ⸨X⸩ c ∈ B :=
     B.sub_mem (B.sub_mem (Ψ X).2 hTB) (B.algebraMap_mem c)

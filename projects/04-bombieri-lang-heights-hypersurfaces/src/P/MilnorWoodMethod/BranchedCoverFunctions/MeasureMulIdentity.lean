@@ -13,10 +13,10 @@ namespace NonnegOfMulNonnegLeftTopologicalTheory
 
 variable {X : Type} [TopologicalSpace X] {n : ℕ} {U : SpaceMvPolynomialIsCoveringMapOnData X n}
 
-theorem addInclusion (measureInProof_2 : TopologicalSpaceT2SpaceCondition) (hU : U.MvPolynomialEvalCondition) (φ : X → ℝ) : U.isBoundedAtImInftyGtModularForm φ ⊆ U.countableLeIntermediateField (φ + (n + 1 : ℝ) • U.α) := by
+theorem addInclusion (argumentInProof_487 : TopologicalSpaceT2SpaceCondition) (hU : U.MvPolynomialEvalCondition) (φ : X → ℝ) : U.isBoundedAtImInftyGtModularForm φ ⊆ U.countableLeIntermediateField (φ + (n + 1 : ℝ) • U.α) := by
   rintro f ⟨hf, hz, C, hC⟩
   refine ⟨hf, hz, ?_⟩
-  have hfin := (measureInProof_2 n X U hU).2.2.2
+  have hfin := (argumentInProof_487 n X U hU).2.2.2
   refine lt_of_le_of_lt ?_ (ENNReal.mul_lt_top (ENNReal.ofReal_lt_top (r := C)) hfin)
   unfold SpaceMvPolynomialIsCoveringMapOnData.eNNRealLeMetric
   rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
@@ -57,8 +57,8 @@ private theorem addLePow_251 (b c n : ℕ) {s : ℝ} (hs : 1 ≤ s) :
 end NonnegOfMulNonnegLeftTopologicalTheory
 
 theorem measureMulIdentity : ArithmeticCondition_486 := by
-  intro sh measureInProof_2 finsuppAntidiagIffDegree be finrankEqSubmodule mulIdentity_28 n X _ U hU
-  have hα := NonnegOfMulNonnegLeftTopologicalTheory.submoduleLeAdd_7 sh measureInProof_2 be mulIdentity_28 hU
+  intro sh argumentInProof_487 finsuppAntidiagIffDegree be finrankEqSubmodule mulIdentity_28 n X _ U hU
+  have hα := NonnegOfMulNonnegLeftTopologicalTheory.submoduleLeAdd_7 sh argumentInProof_487 be mulIdentity_28 hU
   refine ⟨fun m => (hα m).2, fun φ hφ => ?_⟩
   obtain ⟨a, b, c, e, hadj⟩ := NonnegOfMulNonnegLeftTopologicalTheory.mvPolynomialMemAdd_2 finsuppAntidiagIffDegree finrankEqSubmodule hU hφ
   obtain ⟨a', b', hbdd⟩ := NonnegOfMulNonnegLeftTopologicalTheory.mvPolynomialMemAdd finsuppAntidiagIffDegree hU hφ
@@ -67,7 +67,7 @@ theorem measureMulIdentity : ArithmeticCondition_486 := by
   have hZeroLeOneIdentity_4 := fun f (hf : f ∈ U.isBoundedAtImInftyGtModularForm φ) => hbdd 1 1 0 zero_le_one (by simp) f (by simpa using hf)
   refine ⟨(NonnegOfMulNonnegLeftTopologicalTheory.submoduleLeDim (hΔ _) (fun f hf => hf.2.1) hZeroLeOneIdentity (hα _).1).1,
     (NonnegOfMulNonnegLeftTopologicalTheory.submoduleLeDim (hΔ _) (fun f hf => hf.2.1) hZeroLeOneIdentity_4 (hα _).1).1, ?_,
-    NonnegOfMulNonnegLeftTopologicalTheory.addInclusion measureInProof_2 hU φ, U.asIdealEqP * (2 * b + c + n) ^ n, fun s hs => ?_⟩
+    NonnegOfMulNonnegLeftTopologicalTheory.addInclusion argumentInProof_487 hU φ, U.asIdealEqP * (2 * b + c + n) ^ n, fun s hs => ?_⟩
   · rintro f (hf | hf)
     · exact NonnegOfMulNonnegLeftTopologicalTheory.maxDetIdentity hf.1 (hZeroLeOneIdentity f hf)
     · exact NonnegOfMulNonnegLeftTopologicalTheory.maxDetIdentity hf.1 (hZeroLeOneIdentity_4 f hf)

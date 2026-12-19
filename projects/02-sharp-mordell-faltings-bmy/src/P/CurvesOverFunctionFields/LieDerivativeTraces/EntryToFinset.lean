@@ -23,7 +23,7 @@ theorem rangeInProof_122.mprInProof (n : ℤ) (m : ℕ) : 6 * ∑ l ∈ Finset.r
   ring
 
 theorem wittVector_47 : EndConditionCondition_10 := by
-  intro fromBlocksIdentity co k A B _ _ _ Y s n T T' α α' hs h h'
+  intro argumentInProof_473 co k A B _ _ _ Y s n T T' α α' hs h h'
   obtain ⟨D, N, b⟩ := h.indicatorIdentity
   obtain ⟨D', N', b'⟩ := h'.indicatorIdentity
   obtain ⟨E, M, hE⟩ : ∃ (E : Finset B) (M : ℕ), ∀ β (m : ℕ), β ∉ E ∨ M < m → ((m : k) ^ 3 - m) * α β (1 - m) = 0 ∧
@@ -40,8 +40,8 @@ theorem wittVector_47 : EndConditionCondition_10 := by
     have z : α β (valuationSubringInProof_2 m) = 0 ∧ α' β (valuationSubringInProof_2 m) = 0 := by simpa using this
     simp [z]
   rw [(co k A B Y s T T' (D ∪ D' ∪ E) (N + N' + M) hs
-    (((fromBlocksIdentity k A B Y).2.2 _ _ _ b).1 _ _ (fun x hx => by simp [hx]) (by omega))
-    (((fromBlocksIdentity k A B Y).2.2 _ _ _ b').1 _ _ (fun x hx => by simp [hx]) (by omega))).2, castGtDistinct,
+    (((argumentInProof_473 k A B Y).2.2 _ _ _ b).1 _ _ (fun x hx => by simp [hx]) (by omega))
+    (((argumentInProof_473 k A B Y).2.2 _ _ _ b').1 _ _ (fun x hx => by simp [hx]) (by omega))).2, castGtDistinct,
     finsum_eq_sum_of_support_subset (s := (D ∪ D' ∪ E) ×ˢ Finset.range (M + 1)) _ fun x hx => by
       by_contra c
       obtain ⟨z1Impl, z2Impl, -⟩ := hE x.1 x.2 (by simp at c; by_contra! e; exact absurd (c.2.2 e.1) (by omega))

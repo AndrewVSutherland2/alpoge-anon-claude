@@ -103,7 +103,7 @@ theorem submoduleBound_102 {n b : ℕ} {Γ : Subgroup (memPts n)} (nb : n ≤ b)
   rw [show algebraMapIffMul (1 : memPts n) = 1 from L.idealIdentityEqOne, sub_self]
   exact zero_mem _
 open GaloisActionOnPoints in
-theorem casesZero_3 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (mapDomainEqDegree : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition)
+theorem casesZero_3 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (argumentInProof_483 : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition)
     (h : mvPowerSeries_3 D R) (gen : SubMembershipSubgroupCondition D 3 R) {e} (he : SubmoduleSpanCondition_4 D e) : ∃ N₀, 0 < N₀ ∧ N₀ ≤ A 7 R ∧ MapTraceIntCastEqIntCastIffDvdSubTheory.ValMulIsPreconnectedConnectedTheory.SubgroupSubMembershipCondition_2 D e N₀ := by
   obtain ⟨V, t, s, sp⟩ := valuationLePow D 3 three_pos dvd_rfl
   obtain ⟨π, p, coeffIffRange⟩ := MapTraceIntCastEqIntCastIffDvdSubTheory.inlGtInr addBound_3 epImpl epsilonMulVecMulVec he t s
@@ -145,7 +145,7 @@ theorem casesZero_3 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : Exi
   have d0 : (killingMatrix D.L ℚ).det ≠ 0 := L.detNeZero D.mem
   have inlInr_2 : 0 < (A 6 R).factorial * ((killingMatrix D.L ℤ).det.natAbs * (killingMatrix D.L ℤ).det.natAbs) :=
     Nat.mul_pos (Nat.factorial_pos _) (mul_self_pos.2 (Int.natAbs_ne_zero.2 (Int.cast_ne_zero.1 (totalDegreeEqElim ℚ ▸ d0))))
-  refine ⟨_, inlInr_2, ?_, MapTraceIntCastEqIntCastIffDvdSubTheory.ValMulIsPreconnectedConnectedTheory.powerSeriesMulPos epImpl epsilonMulVecMulVec el fx mapDomainEqDegree dimInProof_2 lieClosure t s p coeffIffRange (g := fun _ => g) (γ := fun _ => γ) c1 (fun _ j => (gcdInProof_2 j).1)
+  refine ⟨_, inlInr_2, ?_, MapTraceIntCastEqIntCastIffDvdSubTheory.ValMulIsPreconnectedConnectedTheory.powerSeriesMulPos epImpl epsilonMulVecMulVec el fx argumentInProof_483 dimInProof_2 lieClosure t s p coeffIffRange (g := fun _ => g) (γ := fun _ => γ) c1 (fun _ j => (gcdInProof_2 j).1)
     (fun _ => gcdInProof_3) inlInr_2 (C := fun i j => (z i j * (killingMatrix D.L ℤ).det) • (killingMatrix D.L ℤ).adjugate) fun i j => ?_⟩
   · have phiInProof : IsLarge (A 6 R) := (sAImpl h.1).factorialBoundIdentity 6
     have : mulIdentity (cardGt phiInProof) (killingMatrix D.L ℤ).det.natAbs 0 := .mulIdentityNatAbs (powBoundInProof_3.trans (Int.ofNat_le.2 (monotoneIterateOfIdLeLtAckRightLe_2 (j := 1) (k := 6) (by omega) R)))

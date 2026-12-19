@@ -177,7 +177,7 @@ private lemma mvPolynomialIdentity_9 {K ι : Type} [Field K] [CharZero K] [Finty
     rw [map_mul, aeval_X, Derivation.leibniz, smul_eq_mul, smul_eq_mul, hp, hsum]
     ring
 
-private lemma exceptionalLeLogHeight_5 {e : ℕ → ℕ} {coeffEqSupport : ℕ → ℕ → ℕ} (hF : MvPolynomialCardCondition_4 e coeffEqSupport) (P : Pair)
+private lemma exceptionalLeLogHeight_5 {e : ℕ → ℕ} {argumentInProof_455 : ℕ → ℕ → ℕ} (hF : MvPolynomialCardCondition_4 e argumentInProof_455) (P : Pair)
     (T : Fin P.n → Fin (P.M + 1)) (hD : ArithmeticEffectiveFormCondition P T) {B : Type} [Fintype B]
     (u : B → Fin P.n → P.K) (addSubmonoidInProof : B × Fin P.n → MvPolynomial (Option (Fin P.n)) ℤ) (valuationLtIsAlgebraic : ℕ)
     (hcard : P.n + card B * P.n ≤ valuationLtIsAlgebraic) (hb : ∀ p, Bounded valuationLtIsAlgebraic (addSubmonoidInProof p))
@@ -190,7 +190,7 @@ private lemma exceptionalLeLogHeight_5 {e : ℕ → ℕ} {coeffEqSupport : ℕ �
       infinitePlaceMult (fun β ↦ z.val (P.matrixDet (u β))) (fun β i ↦ z.val (u β i)) a b ≤
         (1 / (valuationLtIsAlgebraic + 1) : ℝ) * (∑ t, logHeight₁ (z.val (P.x (T t))) +
           ∑ p : B × Fin P.n, logHeight₁ (z.val (u p.1 p.2))) +
-        coeffEqSupport valuationLtIsAlgebraic (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
+        argumentInProof_455 valuationLtIsAlgebraic (finrank ℚ F) * (1 + Real.log |(discr F : ℝ)|) := by
   classical
   have hu0 : ∀ β i, u β i ≠ 0 := fun β i h ↦ hJImpl β (by
     have h' : P.matrixDet (u β) = 0 := Matrix.det_eq_zero_of_row_eq_zero i fun j ↦ by simp [h]

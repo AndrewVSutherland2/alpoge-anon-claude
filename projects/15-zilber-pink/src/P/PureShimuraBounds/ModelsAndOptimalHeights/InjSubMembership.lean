@@ -61,16 +61,16 @@ theorem injSubMembership (cn : AutomorphicForms.BasisAevalIdentityCondition) (fi
     have e : Ψ (T p z₀) = v := h3.self_of_nhds p₀
     have a' : AnalyticAt ℂ (fun z => Ψ (T p z)) z₀ := a.comp ((T p).analyticAt z₀)
     have addBound_2 : ContinuousAt (fun z => T p z p) z₀ := ((continuous_apply p).comp (T p).continuous).continuousAt
-    have fderivEqAdd : Tendsto (fun z => Ψ (T p z)) (𝓝 z₀) (𝓝 v) := a'.continuousAt.tendsto.mono_right (congrArg 𝓝 e).le
+    have argumentInProof_470 : Tendsto (fun z => Ψ (T p z)) (𝓝 z₀) (𝓝 v) := a'.continuousAt.tendsto.mono_right (congrArg 𝓝 e).le
     refine ⟨_, a', ?_, ?_⟩
     · have d : ∀ᶠ z in 𝓝 z₀, ∀ q', q' ≠ o → θ (c.pt (Ψ (T p z))) p ^ (l + 1) • z ≠ T p z p • u (c.pt (Ψ (T p z))) q' :=
         eventually_all.2 fun q' => eventually_all.2 fun h => by
           have f1 : Tendsto (fun z => θ (c.pt (Ψ (T p z))) p ^ (l + 1) • z) (𝓝 z₀) (𝓝 (θ (c.pt v) p ^ (l + 1) • z₀)) :=
-            ((tendsto_pi_nhds.1 ((hSubalgebraEqAevalIdentity v hvImpl).continuousAt.tendsto.comp fderivEqAdd) p).pow _).smul tendsto_id
+            ((tendsto_pi_nhds.1 ((hSubalgebraEqAevalIdentity v hvImpl).continuousAt.tendsto.comp argumentInProof_470) p).pow _).smul tendsto_id
           have f2 : Tendsto (fun z => T p z p • u (c.pt (Ψ (T p z))) q') (𝓝 z₀) (𝓝 (T p z₀ p • u (c.pt v) q')) :=
-            addBound_2.tendsto.smul ((analyticAtGtPolynomial q' v hvImpl).continuousAt.tendsto.comp fderivEqAdd)
+            addBound_2.tendsto.smul ((analyticAtGtPolynomial q' v hvImpl).continuousAt.tendsto.comp argumentInProof_470)
           exact ((f1.sub f2).eventually_ne (sub_ne_zero.2 (d₀ q' h))).mono fun _ => sub_ne_zero.1
-      filter_upwards [d, addBound_2.eventually_ne n₀, (T p).continuous.continuousAt.eventually h2, fderivEqAdd.eventually (c.op.1.eventually_mem hvImpl)]
+      filter_upwards [d, addBound_2.eventually_ne n₀, (T p).continuous.continuousAt.eventually h2, argumentInProof_470.eventually (c.op.1.eventually_mem hvImpl)]
         with z totalDegreeEqElim n' hz idealMvPolynomial ⟨w, hw, h⟩
       obtain ⟨β, g, e, mv⟩ := co p _ (q _ idealMvPolynomial).1 _ (q w hw).1 z h n' (hz ⟨w, hw, pa p _ (q w hw).1 z h n'⟩) totalDegreeEqElim
       obtain ⟨s, s0, e'⟩ := h

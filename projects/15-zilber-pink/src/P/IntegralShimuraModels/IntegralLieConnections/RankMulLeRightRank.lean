@@ -93,7 +93,7 @@ theorem sMemEval (s0 : LieTraceCondition) (sq : SubalgebraStdCondition_3) {N : �
   have isUnitComap : continuousInProof_2 c (A *ᵥ (-I • comapIdentity D.y₀)) ^ 3 = continuousInProof_2 c (A *ᵥ (-I • comapIdentity D.y₀)) := by
     rw [k2Impl, pow_three, k3, k3, ← pow_three, decreasingByInProof, smul_pow, Dt.ofRealIdentity_2, comapIdentityIdentity D.mem]
     congr 2; rw [smul_neg, ← neg_smul]; congr 1; rw [pow_three]; linear_combination I * I_mul_I
-  obtain ⟨r, H, ν, g, st, isUnitDet_2, existsCastSubmatrix, valuationLtOne⟩ := s0 N c (A *ᵥ (-I • comapIdentity D.y₀))
+  obtain ⟨r, H, ν, g, st, isUnitDet_2, argumentInProof_466, valuationLtOne⟩ := s0 N c (A *ᵥ (-I • comapIdentity D.y₀))
     ⟨fun i j k => by rw [en, en, mulVecDotProductEq, mulVec_neg]; rfl, fun i j => by
       rw [show ∑ k, c i k j • c k = continuousInProof_2 c _ from Finset.sum_congr rfl fun k _ => congrArg (· • c k) (en i k j), k2Impl, mulIdentity_3,
         k3, k3, Matrix.mul_sub, Matrix.sub_mul]⟩
@@ -167,7 +167,7 @@ theorem sMemEval (s0 : LieTraceCondition) (sq : SubalgebraStdCondition_3) {N : �
   refine ⟨s, r, H, ν, 𝒬, g * A, ⟨⟨rfl, st, hw⟩, lieLeNorm⟩, m1.trans (rankEqTrace D).1, ⟨?_, fun x => ?_, fun x => ?_, ?_, fun a => ⟨fun h => ?_, fun h => ?_⟩⟩, grImpl⟩
   · exact (rank_le_height _).antisymm (by simpa [gi] using rank_mul_le_left (g * A) (B * g⁻¹))
   · show g * A * _ = ad H.L ℂ ((g * A) *ᵥ x) * (g * A)
-    rw [Matrix.mul_assoc, ← k1Impl, ← k2Impl, ← Matrix.mul_assoc, existsCastSubmatrix, mulVec_mulVec, Matrix.mul_assoc]
+    rw [Matrix.mul_assoc, ← k1Impl, ← k2Impl, ← Matrix.mul_assoc, argumentInProof_466, mulVec_mulVec, Matrix.mul_assoc]
   · refine .trans ⟨fun h => ?_, fun h => ?_⟩ (toSubringInProof x).symm
     · have h : (g * A) *ᵥ x = 0 := h
       rw [← integrableGt, ← mulVec_mulVec, h, mulVec_zero]

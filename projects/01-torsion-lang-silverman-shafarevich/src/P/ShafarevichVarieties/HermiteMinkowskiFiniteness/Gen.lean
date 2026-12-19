@@ -56,7 +56,7 @@ theorem lift {A K : Type} [CommRing A] [Field K] [Algebra A K] {n : ℕ} (inj : 
   · rw [Matrix.map_mul, e1, e2, Matrix.map_one _ (map_zero _) (map_one _)]
     exact Units.inv_mul γ
 
-theorem rangeEqIdeal (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (valuationLtOne_3 : CharZeroIsAlgClosedCondition_25) (mulBoundInProof : CharZeroIntermediateFieldCondition_21) (sh : CosSinDistCondition) (mapDomainEqDegree : CharZeroIsAlgClosureCondition_7) (n d : ℕ) (hd : 3 ≤ d)
+theorem rangeEqIdeal (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (valuationLtOne_3 : CharZeroIsAlgClosedCondition_25) (mulBoundInProof : CharZeroIntermediateFieldCondition_21) (sh : CosSinDistCondition) (argumentInProof_483 : CharZeroIsAlgClosureCondition_7) (n d : ℕ) (hd : 3 ≤ d)
     (A K Ω : Type) [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [finiteTypeEqSpec : Algebra.FiniteType ℤ A] [Field K]
     [CharZero K] [Algebra A K] [IsFractionRing A K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] :
     ∃ T : Finset (MvPolynomial (Fin n) A), ∀ F : MvPolynomial (Fin n) A, F.IsHomogeneous d →
@@ -95,7 +95,7 @@ theorem rangeEqIdeal (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3)
       ∀ F : MvPolynomial (Fin n) A, F.IsHomogeneous d → IsSmoothForm F → ∀ g : GL (Fin n) Ω,
         subst g.val (map ι F) = G → ∃ F₀ ∈ u, ∃ g : GL (Fin n) A, F = subst g.val F₀ := by
     intro G
-    obtain ⟨u, u1, primrecGtUnpair, wittVector⟩ := mapDomainEqDegree n d K Ω (algebraMap A K '' (t : Set A)) (map (algebraMap A K) ''
+    obtain ⟨u, u1, primrecGtUnpair, wittVector⟩ := argumentInProof_483 n d K Ω (algebraMap A K '' (t : Set A)) (map (algebraMap A K) ''
       {F : MvPolynomial (Fin n) A | F.IsHomogeneous d ∧ IsSmoothForm F ∧
         ∃ g : GL (Fin n) Ω, subst g.val (map ι F) = G}) hd (mulBoundInProof K fg) (t.finite_toSet.image _)
       (by
@@ -125,7 +125,7 @@ theorem rangeEqIdeal (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3)
 end AlgebraMapEqOfIntegralIInfTheory
 
 theorem quantitativeInProof_14 : MvPolynomialIsHomogeneousCondition_3 → CharZeroIsAlgClosedCondition_25 → CharZeroIntermediateFieldCondition_21 → CosSinDistCondition → CharZeroIsAlgClosureCondition_7 → Quantitative.MvPolynomialTermMonomialIhaCases :=
-  fun constantCoeffEqAdd valuationLtOne_3 mulBoundInProof sh mapDomainEqDegree n d hd A _ _ _ _ _ =>
-    AlgebraMapEqOfIntegralIInfTheory.rangeEqIdeal constantCoeffEqAdd valuationLtOne_3 mulBoundInProof sh mapDomainEqDegree n d hd A (FractionRing A) (AlgebraicClosure (FractionRing A))
+  fun constantCoeffEqAdd valuationLtOne_3 mulBoundInProof sh argumentInProof_483 n d hd A _ _ _ _ _ =>
+    AlgebraMapEqOfIntegralIInfTheory.rangeEqIdeal constantCoeffEqAdd valuationLtOne_3 mulBoundInProof sh argumentInProof_483 n d hd A (FractionRing A) (AlgebraicClosure (FractionRing A))
 
 end SmoothHypersurfaces

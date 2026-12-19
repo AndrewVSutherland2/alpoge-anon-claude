@@ -206,11 +206,11 @@ theorem nonnegativeBoundNonnegative : ProdSymCondition := by
   have P0 : ∀ n, 0 ≤ W * (Real.exp Λ)⁻¹ * Φ n := fun n => mul_nonneg (by positivity) (le_trans (by positivity) (hn n))
   have oneLtValuation : ∀ n, ‖c n * exp (ℓ n v)‖ ≤ ‖c n‖ * Real.exp (ℓ n v).re * E n := fun n => by
     rw [norm_mul, norm_exp]; exact le_mul_of_one_le_right (by positivity) (t1 n)
-  have ltOfLeOfNeSubAddCancel := fun n => univPiFinset n 0 le_rfl (fun _ => rfl) hLNonneg.le
+  have argumentInProof_482 := fun n => univPiFinset n 0 le_rfl (fun _ => rfl) hLNonneg.le
   obtain ⟨m1, prodEqMul⟩ := SiegelModularVarieties.SequenceOfBlowupsCondition.expSummable _ _ c ℓ v ((Λ ^ 2 : ℝ)⁻¹) (by positivity) (.of_nonneg_of_le (fun _ => by positivity)
-    (fun n => le_trans (by rw [Real.exp_add, ← mul_assoc]; gcongr; exact t2 n) (ltOfLeOfNeSubAddCancel n)) (hΦ.summable.mul_left _))
+    (fun n => le_trans (by rw [Real.exp_add, ← mul_assoc]; gcongr; exact t2 n) (argumentInProof_482 n)) (hΦ.summable.mul_left _))
   refine ⟨m1.sub analyticAt_const, ?_, fun Δ => ?_⟩
-  · rw [(Summable.of_norm_bounded (hΦ.summable.mul_left _) fun n => (oneLtValuation n).trans (ltOfLeOfNeSubAddCancel n)).tsum_eq_add_tsum_ite 0,
+  · rw [(Summable.of_norm_bounded (hΦ.summable.mul_left _) fun n => (oneLtValuation n).trans (argumentInProof_482 n)).tsum_eq_add_tsum_ite 0,
       show c 0 * exp (ℓ 0 v) = if l = [] then 1 else 0 by rw [hc, analyticAtInProof]; cases l <;> simp, add_sub_cancel_left]
     refine (tsum_of_norm_bounded (hΦ.mul_left _) fun n => ?_).trans fin
     split_ifs with h

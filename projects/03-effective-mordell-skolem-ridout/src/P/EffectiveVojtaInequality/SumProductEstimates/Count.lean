@@ -262,9 +262,9 @@ theorem false_of_terminal_partition : NoTerminalPartition := by
     have t2 := hb (fun ω => ω.2.1) (fun ω => existsPresheafStalk P n₀ ω.2.1) B N (fun ω h => (hmem ω h).2.1) hSetoid
     have t3Impl := hb (fun ω => ω.1) (fun ω => Quotient.mk (⊤ : Setoid K) ω.1) A N (fun ω h => (hmem ω h).1) hMulBound_56
     have univPiFinset := hb (fun ω => ω.2.2) (fun ω => Quotient.mk setoidInProof_21 ω.2.2) C N (fun ω h => (hmem ω h).2.2) hFieldIdentity_5
-    have ltOfLeOfNeSubAddCancel := hb (fun ω => ω.1 * ω.2.2) (fun ω => Quotient.mk (Setoid.comap Prod.snd setoidInProof_21) (ω.1, ω.2.2)) (A * C)
+    have argumentInProof_482 := hb (fun ω => ω.1 * ω.2.2) (fun ω => Quotient.mk (Setoid.comap Prod.snd setoidInProof_21) (ω.1, ω.2.2)) (A * C)
       (N * N) (fun ω h => Finset.mul_mem_mul (hmem ω h).1 (hmem ω h).2.2) hAC
-    rw [hLogEqLogMul] at ltOfLeOfNeSubAddCancel
+    rw [hLogEqLogMul] at argumentInProof_482
     linarith
   have hPowIdentity_384 : (#{ω ∈ A ×ˢ B ×ˢ C | (hSetoid_10 ω : ℝ) ≤ #C * T} : ℝ) ≤ #(A ×ˢ B ×ˢ C) / 10 := by
     simp only [hSetoid_11]

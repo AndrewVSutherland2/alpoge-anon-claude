@@ -65,13 +65,13 @@ namespace ExplicitBounds.CycleTypeRingOfIntegersTheory.CycleTypeUnderTheory
 open CountingFields NumberField IntermediateField CountingFieldsCondition_5
 
 theorem normalClosureAlgebraicClosure : CountingFieldsCondition_5 := by
-  intro atTopAlgebraMap le K p hp hpd
+  intro argumentInProof_451 le K p hp hpd
   classical
   let L := normalClosure ℚ K.1 (AlgebraicClosure ℚ)
   obtain ⟨w, hw⟩ := valuationIdentity_36 L hp
   have hNeInProof : Nonempty (K.1 →ₐ[ℚ] L) :=
     ⟨(normalClosure.algHomEquiv ℚ K.1 (AlgebraicClosure ℚ)).symm K.1.val⟩
-  obtain ⟨σ, hσ, algebraMapInProof_146⟩ := atTopAlgebraMap K.1 L w p hNeInProof hp hw hpd
+  obtain ⟨σ, hσ, algebraMapInProof_146⟩ := argumentInProof_451 K.1 L w p hNeInProof hp hw hpd
   obtain ⟨τ, rfl⟩ := AlgEquiv.restrictNormalHom_surjective (F := ℚ) (K₁ := L)
       (E := AlgebraicClosure ℚ) σ
   refine ⟨τ, ?_, ?_⟩

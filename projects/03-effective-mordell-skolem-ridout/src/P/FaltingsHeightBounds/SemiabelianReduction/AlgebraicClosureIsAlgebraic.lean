@@ -365,7 +365,7 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
   let v : Finset (ValuationSubringIdealCondition_2 k) :=
     (Finset.univ ×ˢ Finset.range N).image (fun xl => (existsArithmeticAbelianHeights k)⁻¹ ^ xl.2 * g xl.1)
   refine ⟨v, ?_⟩
-  let ValuationCondition : Submodule k' (ValuationSubringIdealCondition_2 k) :=
+  let argumentInProof_520 : Submodule k' (ValuationSubringIdealCondition_2 k) :=
     { carrier := {z | ∃ a ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k), ∃ a' ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)⁻¹,
         (∀ σ ∈ subgroupInProof_28 s, σ a = a) ∧ z - a - a' ∈ Submodule.span k' (v : Set (ValuationSubringIdealCondition_2 k))}
       add_mem' := by
@@ -385,10 +385,10 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
             hExpIdentity_4 σ hσ _ (Or.inr (hIsAlgebraicEqMemAlgebraicClosure_2 c))
           rw [Algebra.smul_def, map_mul, h1, hE σ hσ]
         · rw [← smul_sub, ← smul_sub]; exact Submodule.smul_mem _ c h }
-  have filterInProof_55 : ∀ z, z ∈ ValuationCondition ↔ ∃ a ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k), ∃ a' ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)⁻¹,
+  have filterInProof_55 : ∀ z, z ∈ argumentInProof_520 ↔ ∃ a ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k), ∃ a' ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)⁻¹,
       (∀ σ ∈ subgroupInProof_28 s, σ a = a) ∧ z - a - a' ∈ Submodule.span k' (v : Set (ValuationSubringIdealCondition_2 k)) :=
     fun z => Iff.rfl
-  have hmono : ∀ x, ∀ e : ℤ, (existsArithmeticAbelianHeights k) ^ e * g x ∈ ValuationCondition := by
+  have hmono : ∀ x, ∀ e : ℤ, (existsArithmeticAbelianHeights k) ^ e * g x ∈ argumentInProof_520 := by
     intro x e
     have hxNImpl : Nf x ≤ N := Finset.le_sup (Finset.mem_univ x)
     rcases le_or_gt 0 e with he | he
@@ -414,7 +414,7 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
         rw [e2]
         exact mul_mem (pow_mem argumentInProof_211 _) (hEvalEqNorm x)
   have htermImpl : ∀ x, ∀ J : ℕ, ∀ P : Polynomial k',
-      ((existsArithmeticAbelianHeights k) ^ J)⁻¹ * P.eval₂ (algebraMap k' (ValuationSubringIdealCondition_2 k)) (existsArithmeticAbelianHeights k) * g x ∈ ValuationCondition := by
+      ((existsArithmeticAbelianHeights k) ^ J)⁻¹ * P.eval₂ (algebraMap k' (ValuationSubringIdealCondition_2 k)) (existsArithmeticAbelianHeights k) * g x ∈ argumentInProof_520 := by
     intro x J P
     induction P using Polynomial.induction_on' with
     | add P Q hP hQ => rw [Polynomial.eval₂_add, mul_add, add_mul]; exact add_mem hP hQ
@@ -425,14 +425,14 @@ theorem algebraicClosureIsAlgebraic : PrimeCharPCondition_114 := by
           Algebra.smul_def, div_eq_mul_inv]
         ring
       rw [e]
-      exact ValuationCondition.smul_mem c (hmono x _)
+      exact argumentInProof_520.smul_mem c (hmono x _)
   intro y hy y' hy' hfix
   obtain ⟨j, hj⟩ := exists_pow_mul_mem_integralClosureAdjoin ht0Impl hy'
   have hj' : existsArithmeticAbelianHeights k ^ j * (y - y') ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k) := by
     rw [mul_sub]
     exact sub_mem (mul_mem (pow_mem indicatorInProof_20 _) hy) hj
   obtain ⟨i, J, f, hsum⟩ := hred (y - y') hfix ⟨j, hj'⟩
-  have hValuationConditionEqBy_7 : (y - y') ^ p ^ i ∈ ValuationCondition := by
+  have hValuationConditionEqBy_7 : (y - y') ^ p ^ i ∈ argumentInProof_520 := by
     have e : (y - y') ^ p ^ i = ((existsArithmeticAbelianHeights k) ^ J)⁻¹ * (existsArithmeticAbelianHeights k ^ J * (y - y') ^ p ^ i) := by
       rw [← mul_assoc, inv_mul_cancel₀ (pow_ne_zero _ ht0Impl), one_mul]
     rw [e, hsum, Finset.mul_sum]

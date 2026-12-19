@@ -40,10 +40,10 @@ private theorem computableGt_157 {α : Type} [Primcodable α] {M a b c g κ : α
     (Primrec.nat_mul.to_comp.comp hf hf' : Computable fun x => f x * f' x)
   have pow := fun {f f' : α → ℕ} (hf : Computable f) (hf' : Computable f') =>
     (primrecInProof.to_comp.comp hf hf' : Computable fun x => f x ^ f' x)
-  have coeffEqSupport := fun n : ℕ => (Computable.const n : Computable fun _ : α => n)
+  have argumentInProof_455 := fun n : ℕ => (Computable.const n : Computable fun _ : α => n)
   unfold criticalNegIndexBound
-  exact mul (coeffEqSupport 16) (pow hκ (add (add (add (add hM (mul hg (add (mul (coeffEqSupport 72) hb)
-    (mul (coeffEqSupport 32) hc)))) (mul (coeffEqSupport 16) (pow hκ hM))) (mul (mul (coeffEqSupport 18) ha) hc)) (coeffEqSupport 24)))
+  exact mul (argumentInProof_455 16) (pow hκ (add (add (add (add hM (mul hg (add (mul (argumentInProof_455 72) hb)
+    (mul (argumentInProof_455 32) hc)))) (mul (argumentInProof_455 16) (pow hκ hM))) (mul (mul (argumentInProof_455 18) ha) hc)) (argumentInProof_455 24)))
 
 theorem dominantModulusPos {s : ℕ} {β : Fin s → ℂ} {Q : Fin s → ℂ[X]}
     (hβ : ∀ i, β i ≠ 0) (hD : dominantCount β Q = 6) : 0 < s ∧ 0 < dominantModulus β := by

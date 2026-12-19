@@ -154,13 +154,13 @@ theorem containsSpecialLinearFactorial (base : SiegelModularVarieties.SubringBas
       fun i => ⟨(hs i).1, W.ConsInjectiveIffLinearIndependentTheory.mono (hs i).2 ?_⟩⟩
     have inlInr_2 : (0 : ℝ) ≤ N := N.cast_nonneg
     have x2Impl : (2 : ℝ) ≤ N + 2 := by linarith
-    have logLeNatAbs : 0 ≤ Real.log (3 * N') := by exact_mod_cast Real.log_natCast_nonneg (3 * N')
+    have argumentInProof_481 : 0 ≤ Real.log (3 * N') := by exact_mod_cast Real.log_natCast_nonneg (3 * N')
     refine (T.up x2Impl (by positivity) (le_trans ?_ (starRingEndEqPadicAlgCl _ _ x2Impl)) _).trans (pow_le_pow_right₀ (by linarith) hFinrankEqRepeat)
     have y1Impl : (S.card : ℝ) ≤ (N + 2) ^ ((2 * C + 1 + 1) * (g + g) ^ 4) := by
       rw [pow_mul]
       exact le_trans (by exact_mod_cast sc) (pow_le_pow_left₀ (by positivity) (starRingEndEqPadicAlgCl (2 * C + 1) 1 x2Impl) _)
     have y2 : Real.log (3 * N') ≤ 3 * (N + 2) ^ κ := (Real.log_le_self (by positivity)).trans (by linarith)
-    refine (mul_le_mul (Nat.cast_le.2 k2Impl) y2 logLeNatAbs (by positivity)).trans ?_
+    refine (mul_le_mul (Nat.cast_le.2 k2Impl) y2 argumentInProof_481 (by positivity)).trans ?_
     rw [pow_add]
     push_cast
     refine le_of_le_of_eq (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left y1Impl C'.cast_nonneg)

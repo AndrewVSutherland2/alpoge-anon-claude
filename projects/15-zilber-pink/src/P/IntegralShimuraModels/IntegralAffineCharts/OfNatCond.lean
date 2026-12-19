@@ -52,12 +52,12 @@ theorem indicatorIdentity_2 (supportEqUpdate : MatrixLieCondition) {p : ℕ} [Fa
   have : (p : A) ^ n ∣ t n - r := by simpa [SModEq.sub_mem, Ideal.span_singleton_pow, Ideal.mem_span_singleton] using hr n
   simpa using dvd_add (d n) (by simpa using map_dvd x this : (p : v.V) ^ n ∣ t n - x r)
 
-theorem inrBound (cl : AddSubmonoidProjCondition) (supportEqUpdate : MatrixLieCondition) (mapDomainEqDegree : StdHomogeneousCondition) : IsAlgClosedIntermediateField := by
+theorem inrBound (cl : AddSubmonoidProjCondition) (supportEqUpdate : MatrixLieCondition) (argumentInProof_483 : StdHomogeneousCondition) : IsAlgClosedIntermediateField := by
   intro D C s K W l H N A p _ v V M R _ δ a ι h
   have p0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
   have s1 : ∀ r, ¬ (p : a.R) ∣ r → ∃ x y E, a.subringInProof_3 x y E ∧ IsUnit (x r) := fun r n => by
     obtain ⟨r₀, w, o⟩ := h.cp.2.2.1 r
-    obtain ⟨x, y, t, u⟩ := (mapDomainEqDegree D C s K W l H N A p v V M R δ).2.2.2 R (.id R) δ.grImpl r₀ fun ⟨w', e⟩ =>
+    obtain ⟨x, y, t, u⟩ := (argumentInProof_483 D C s K W l H N A p v V M R δ).2.2.2 R (.id R) δ.grImpl r₀ fun ⟨w', e⟩ =>
       n ⟨w + ι w', by rw [mul_add, ← o, e, map_mul, map_natCast, sub_add_cancel]⟩
     obtain ⟨x, rfl, -⟩ := ((cl p _ _ _ Fact.out δ.grImpl).2 _ ι h.cp).2.2.2.2.1 _ x V.pr.2.2.1
     refine ⟨x, y, _, (h.on _ _ _).2 ⟨t, rfl⟩, (residue_ne_zero_iff_isUnit _).1 ?_⟩

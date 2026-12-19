@@ -33,16 +33,16 @@ theorem leadAbv_2 : ArithmeticCondition_572 := by
         ⟨.inl s, by simp [hs]⟩
       exact ⟨b, fun _ => ⟨(mem_filter.mp hb).2, fun l hl' => hmax l (by simp [hl'])⟩⟩
     · exact ⟨.inl (lead B), fun h' => absurd h' hB⟩
-  choose fromBlocksIdentity hbl using hbl
-  have hb : ∀ s, S.β (fromBlocksIdentity (S.β (.inl s))) = S.β (.inl s) := fun s => (hbl _ ⟨s, rfl⟩).1
-  have hmax : ∀ s l, S.β l = S.β (.inl s) → abv (x l) ≤ abv (x (fromBlocksIdentity (S.β (.inl s)))) :=
+  choose argumentInProof_473 hbl using hbl
+  have hb : ∀ s, S.β (argumentInProof_473 (S.β (.inl s))) = S.β (.inl s) := fun s => (hbl _ ⟨s, rfl⟩).1
+  have hmax : ∀ s l, S.β l = S.β (.inl s) → abv (x l) ≤ abv (x (argumentInProof_473 (S.β (.inl s)))) :=
     fun s => (hbl _ ⟨s, rfl⟩).2
-  have hxb : ∀ s, x (fromBlocksIdentity (S.β (.inl s))) ≠ 0 := fun s h0 => by
+  have hxb : ∀ s, x (argumentInProof_473 (S.β (.inl s))) ≠ 0 := fun s h0 => by
     have h1 := hmax s (.inl (lead (S.β (.inl s)))) (hl s)
     rw [hN.2 s, map_one, h0, map_zero] at h1
     linarith
-  obtain ⟨I, hI, hlead, hIsMaximalEqIdeal_2⟩ := hW S Λ F x v h hΛ lead abv κ hOneStrictBound_3 hκ fromBlocksIdentity hb hmax hxb
-  have hPosIffNeZeroIdentity : ∀ t l, S.β l = S.β (.inl t) → 0 < expBound S Λ abv x fromBlocksIdentity l := by
+  obtain ⟨I, hI, hlead, hIsMaximalEqIdeal_2⟩ := hW S Λ F x v h hΛ lead abv κ hOneStrictBound_3 hκ argumentInProof_473 hb hmax hxb
+  have hPosIffNeZeroIdentity : ∀ t l, S.β l = S.β (.inl t) → 0 < expBound S Λ abv x argumentInProof_473 l := by
     intro t l hlt
     unfold expBound
     split_ifs with hSubmoduleIdentity_14
@@ -50,7 +50,7 @@ theorem leadAbv_2 : ArithmeticCondition_572 := by
     · rw [hlt]
       exact abv.pos (hxb t)
   have hWpos : ∀ K : S.σ → S.σ ⊕ S.ν, (∀ t, S.β (K t) = S.β (.inl t)) →
-      0 < ∏ t, expBound S Λ abv x fromBlocksIdentity (K t) := fun K hK => prod_pos fun t _ => hPosIffNeZeroIdentity t (K t) (hK t)
+      0 < ∏ t, expBound S Λ abv x argumentInProof_473 (K t) := fun K hK => prod_pos fun t _ => hPosIffNeZeroIdentity t (K t) (hK t)
   have hidImpl : selectedColumnDet S v Sum.inl = 1 := by
     rw [selectedColumnDet]
     convert Matrix.det_one (n := S.σ) (R := F)
@@ -61,19 +61,19 @@ theorem leadAbv_2 : ArithmeticCondition_572 := by
     have h1 := hIsMaximalEqIdeal_2 Sum.inl fun _ => rfl
     rw [hidImpl, h0, map_one, map_zero, one_mul, mul_zero, zero_mul] at h1
     exact absurd h1 (not_le.mpr (hWpos I hI))
-  refine ⟨fromBlocksIdentity, I, hI, hb, fun t => hmax t (I t) (hI t), hxb, fun s => ?_, fun c hc0 hu => ?_⟩
+  refine ⟨argumentInProof_473, I, hI, hb, fun t => hmax t (I t) (hI t), hxb, fun s => ?_, fun c hc0 hu => ?_⟩
   · apply le_antisymm
     · exact le_ciSup (f := fun l : {l // S.β l = S.β (.inl s)} => abv (x l)) (Finite.bddAbove_range _)
-        ⟨fromBlocksIdentity (S.β (.inl s)), hb s⟩
+        ⟨argumentInProof_473 (S.β (.inl s)), hb s⟩
     · exact Real.iSup_le (fun l => hmax s l.1 l.2) (abv.nonneg _)
-  have hfac : selectedColumnDet S v I = (∏ s, x (fromBlocksIdentity (S.β (.inl s)))) * (∏ t, S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t) *
-      S.matrixLead lead x v (fromBlocksIdentity, I, c) := inlIdentity_39 S h hl hN (fromBlocksIdentity, I, c) hI hlead hxb hu
+  have hfac : selectedColumnDet S v I = (∏ s, x (argumentInProof_473 (S.β (.inl s)))) * (∏ t, S.inlInProof_8 lead x (argumentInProof_473, I, c) t) *
+      S.matrixLead lead x v (argumentInProof_473, I, c) := inlIdentity_39 S h hl hN (argumentInProof_473, I, c) hI hlead hxb hu
   refine ⟨fun hJ0Impl => hI0 (by rw [hfac, hJ0Impl, mul_zero]), fun I' J' hI' hJ' => ?_⟩
   have hInlIdentity_43 : ∀ t, S.β (I' t) = S.β (.inl t) := fun t => congrFun hI' t
   have hInlIdentity_77 : ∀ t, S.β (J' t) = S.β (.inl t) := fun t => congrFun hJ' t
-  have hP0 : 0 ≤ ∏ s, abv (x (fromBlocksIdentity (S.β (.inl s)))) := prod_nonneg fun s _ => abv.nonneg _
+  have hP0 : 0 ≤ ∏ s, abv (x (argumentInProof_473 (S.β (.inl s)))) := prod_nonneg fun s _ => abv.nonneg _
   have hB : (∏ t, if I' t ∈ Λ then abv (x (J' t)) / abv (x (I' t)) else 1) ≤
-      ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) / expBound S Λ abv x fromBlocksIdentity (I' t) := by
+      ∏ t, abv (x (argumentInProof_473 (S.β (.inl t)))) / expBound S Λ abv x argumentInProof_473 (I' t) := by
     refine prod_le_prod₀ (fun t _ => ?_) (fun t _ => ?_)
     · split_ifs <;> positivity
     · unfold expBound
@@ -81,9 +81,9 @@ theorem leadAbv_2 : ArithmeticCondition_572 := by
       · gcongr
         exact hmax t (J' t) (hInlIdentity_77 t)
       · rw [hInlIdentity_43 t, div_self (abv.pos (hxb t)).ne']
-  have hkeyImpl : (∏ t : S.LeadInlCarrier lead, abv (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t)) *
-      ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) / expBound S Λ abv x fromBlocksIdentity (I t) =
-      ∏ t : S.LeadInlCarrier lead, if I t.1 ∈ Λ then 1 else abv (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t) := by
+  have hkeyImpl : (∏ t : S.LeadInlCarrier lead, abv (S.inlInProof_8 lead x (argumentInProof_473, I, c) t)) *
+      ∏ t, abv (x (argumentInProof_473 (S.β (.inl t)))) / expBound S Λ abv x argumentInProof_473 (I t) =
+      ∏ t : S.LeadInlCarrier lead, if I t.1 ∈ Λ then 1 else abv (S.inlInProof_8 lead x (argumentInProof_473, I, c) t) := by
     rw [← Fintype.prod_subtype_mul_prod_subtype (fun t => lead (S.β (.inl t)) ≠ t),
       prod_eq_one (s := univ) (f := fun t : {t // ¬lead (S.β (.inl t)) ≠ t} => _) fun t _ => ?_, mul_one,
       ← prod_mul_distrib]
@@ -103,23 +103,23 @@ theorem leadAbv_2 : ArithmeticCondition_572 := by
   calc abv (matrixInProof_80 Λ x v I' J')
       = abv (selectedColumnDet S v I') * ∏ t, if I' t ∈ Λ then abv (x (J' t)) / abv (x (I' t)) else 1 :=
         abvIdentity_3 S abv Λ x v I' J'
-    _ ≤ abv (selectedColumnDet S v I') * ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) / expBound S Λ abv x fromBlocksIdentity (I' t) :=
+    _ ≤ abv (selectedColumnDet S v I') * ∏ t, abv (x (argumentInProof_473 (S.β (.inl t)))) / expBound S Λ abv x argumentInProof_473 (I' t) :=
         mul_le_mul_of_nonneg_left hB (abv.nonneg _)
-    _ = abv (selectedColumnDet S v I') * (∏ t, abv (x (fromBlocksIdentity (S.β (.inl t))))) / ∏ t, expBound S Λ abv x fromBlocksIdentity (I' t) := by
+    _ = abv (selectedColumnDet S v I') * (∏ t, abv (x (argumentInProof_473 (S.β (.inl t))))) / ∏ t, expBound S Λ abv x argumentInProof_473 (I' t) := by
         rw [prod_div_distrib, mul_div_assoc]
-    _ ≤ κ ^ Fintype.card S.σ * abv (selectedColumnDet S v I) * (∏ t, abv (x (fromBlocksIdentity (S.β (.inl t))))) /
-          ∏ t, expBound S Λ abv x fromBlocksIdentity (I t) := by
+    _ ≤ κ ^ Fintype.card S.σ * abv (selectedColumnDet S v I) * (∏ t, abv (x (argumentInProof_473 (S.β (.inl t))))) /
+          ∏ t, expBound S Λ abv x argumentInProof_473 (I t) := by
         rw [div_le_div_iff₀ (hWpos I' hInlIdentity_43) (hWpos I hI)]
-        calc abv (selectedColumnDet S v I') * (∏ t, abv (x (fromBlocksIdentity (S.β (.inl t))))) * ∏ t, expBound S Λ abv x fromBlocksIdentity (I t)
-            = (abv (selectedColumnDet S v I') * ∏ t, expBound S Λ abv x fromBlocksIdentity (I t)) * ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) := by
+        calc abv (selectedColumnDet S v I') * (∏ t, abv (x (argumentInProof_473 (S.β (.inl t))))) * ∏ t, expBound S Λ abv x argumentInProof_473 (I t)
+            = (abv (selectedColumnDet S v I') * ∏ t, expBound S Λ abv x argumentInProof_473 (I t)) * ∏ t, abv (x (argumentInProof_473 (S.β (.inl t)))) := by
               ring
-          _ ≤ (κ ^ Fintype.card S.σ * abv (selectedColumnDet S v I) * ∏ t, expBound S Λ abv x fromBlocksIdentity (I' t)) *
-                ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) := mul_le_mul_of_nonneg_right hC hP0
+          _ ≤ (κ ^ Fintype.card S.σ * abv (selectedColumnDet S v I) * ∏ t, expBound S Λ abv x argumentInProof_473 (I' t)) *
+                ∏ t, abv (x (argumentInProof_473 (S.β (.inl t)))) := mul_le_mul_of_nonneg_right hC hP0
           _ = _ := by ring
-    _ = κ ^ Fintype.card S.σ * ((∏ s, abv (x (fromBlocksIdentity (S.β (.inl s))))) *
-          ((∏ t : S.LeadInlCarrier lead, abv (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t)) *
-            ∏ t, abv (x (fromBlocksIdentity (S.β (.inl t)))) / expBound S Λ abv x fromBlocksIdentity (I t)) *
-          abv (S.matrixLead lead x v (fromBlocksIdentity, I, c))) := by
+    _ = κ ^ Fintype.card S.σ * ((∏ s, abv (x (argumentInProof_473 (S.β (.inl s))))) *
+          ((∏ t : S.LeadInlCarrier lead, abv (S.inlInProof_8 lead x (argumentInProof_473, I, c) t)) *
+            ∏ t, abv (x (argumentInProof_473 (S.β (.inl t)))) / expBound S Λ abv x argumentInProof_473 (I t)) *
+          abv (S.matrixLead lead x v (argumentInProof_473, I, c))) := by
         rw [hfac, map_mul, map_mul, map_prod, map_prod, prod_div_distrib]
         ring
     _ = _ := by rw [hkeyImpl]

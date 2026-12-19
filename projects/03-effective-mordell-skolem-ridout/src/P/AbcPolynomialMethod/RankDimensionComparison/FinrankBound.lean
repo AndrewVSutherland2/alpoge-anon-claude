@@ -166,11 +166,11 @@ theorem submoduleDepLeFinrankBound_2 (h : S.GeneralPositionImpl t C₀) (ω : ι
   rw [S.X.oneIdentity_7]
   refine S.X.C.cellBound (S.P.measurableSetSubring_2.inter measurableGtENNReal) (measurableSetBound_2 _ _ _)
     (LE.le.eventuallySubset ?_)
-  rintro x ⟨⟨box, -⟩, isOpenMemTarget⟩
+  rintro x ⟨⟨box, -⟩, argumentInProof_479⟩
   rw [← hs, elimInrIdentity] at ha
   refine ha.trans (Finset.sum_le_sum fun β _ => ?_)
   have v : S.P.A ≤ (x β).1 + (x β).2 := (box β).1
-  have y : -2 ≤ S.P.A + S.P.Δ - (x β).1 - S.comapInProof d β := (abs_le.1 (isOpenMemTarget β)).1
+  have y : -2 ≤ S.P.A + S.P.Δ - (x β).1 - S.comapInProof d β := (abs_le.1 (argumentInProof_479 β)).1
   rw [Pi.zero_apply, NNReal.coe_zero, zero_mul, zero_add]
   exact mul_le_mul_of_nonneg_left (by linarith [(powLeComap h hd β).1, S.factorialBoundValuePosLe]) (ω _).2
 

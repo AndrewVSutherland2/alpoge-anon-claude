@@ -267,10 +267,10 @@ theorem extInProof_106 : Ext → LieCondition → ContainsSpecialLinearBaseVar �
         inv_eq_right_inv (B := rootMultiplicityEqD (OptimalSubvarieties.toC α)⁻¹ (OptimalSubvarieties.toC α')⁻¹) (by rw [mulIdentity_378, submoduleInProof_74 h, submoduleInProof_74 h', addEqOne_11]), mulIdentity_378, mulIdentity_378]
   obtain ⟨hT, hT'⟩ := ((hCardBound_3 g r g r).1 _ _).1.1 n2Impl.1
   obtain ⟨lieInProof_139, cjImpl⟩ := PolynomialBounds.existsExistsDerivationIsUnitNonsing hPoly_3 𝔮
-  have totalDegreeIffEval : MvPolynomialIsHomogeneousCondition_2 D (rootMultiplicityEqD α α') := ⟨D0Impl, rootMultiplicityEqD Z Z', (matrixMapAddEq (Int.castRingHom ℚ) _ _).trans (by
+  have argumentInProof_518 : MvPolynomialIsHomogeneousCondition_2 D (rootMultiplicityEqD α α') := ⟨D0Impl, rootMultiplicityEqD Z Z', (matrixMapAddEq (Int.castRingHom ℚ) _ _).trans (by
     erw [hZImpl, hZ']; rw [fromBlocksIdentity_8, fromBlocksIdentity_8, algebraMapIdentity_30, algebraMapIdentity_30, smul_add])⟩
   have hν := mulMemMulVecMulVec_2 hμ ((prodEqMul _ _).2.2.1 _ (ThetaGaloisOrbits.G.baseVarInProof_3 hδ)).1
-  obtain ⟨γ, hγ, smImpl⟩ := hnfImpl _ D hν (by simpa only [oneIdentity_5, one_mul] using derivationInProof_15 totalDegreeIffEval 1 δ⁻¹.1)
+  obtain ⟨γ, hγ, smImpl⟩ := hnfImpl _ D hν (by simpa only [oneIdentity_5, one_mul] using derivationInProof_15 argumentInProof_518 1 δ⁻¹.1)
   obtain ⟨E, subalgebraInProof_4, -, ib⟩ := sMODIffPow.1 (smImpl.mono (Nat.pow_le_pow_left (show D + 2 ≤ D + N + 2 by omega) c))
   refine ⟨lieInProof_139, (D + N + 2) ^ e, by push_cast; gcongr, act T hT T' hT' ▸ (((modelInProof_3 _ _ _ hμ).2.2.2 _ _ cjImpl).2.2 _ n2Impl.1).2.1 n2Impl,
     ⟨γ, hγ, fun A hA => ?_⟩, fun T₀ h0 T₁ h1 ad => ?_⟩
@@ -517,16 +517,16 @@ theorem finrankSubalgebra : ContainsSpecialLinearSubCondition_3 := fun r R₀ hR
     ((β l).map (Int.cast : ℤ → ℚ)).IsSymm).apply i j)
   have h7 : ∀ m k, (β m * β k).trace = ∑ p : Fin r × Fin r, β m p.1 p.2 * β k p.1 p.2 := fun m k => by
     simp only [trace, diag_apply, Matrix.mul_apply, Fintype.sum_prod_type, (h6Impl k).apply]
-  have submoduleInProof_8 : ∀ {a b x y : ℤ}, |a| ≤ x → |b| ≤ y → |a * b| ≤ x * y := fun ha hb =>
+  have argumentInProof_510 : ∀ {a b x y : ℤ}, |a| ≤ x → |b| ≤ y → |a * b| ≤ x * y := fun ha hb =>
     (abs_mul _ _).trans_le (mul_le_mul ha hb (abs_nonneg _) ((abs_nonneg _).trans ha))
   have y0Impl : (0 : ℤ) ≤ Y := Int.natCast_nonneg Y
   obtain ⟨q, z, q0, q1Impl, z1Impl, z2Impl⟩ := (he ((Fin r × Fin r) × Fin n) (r * r * (Y * Y) * Y + Y)
     (fun a p => (β p.2 * β a.2).trace * β p.1 a.1.1 a.1.2) (fun a => β a.2 a.1.1 a.1.2) fun a =>
       ⟨(h4 _ _ _).trans (by push_cast; exact le_add_of_nonneg_left (by positivity)), fun p => by
-        refine (submoduleInProof_8 (x := r * r * (Y * Y)) ?_ (h4 _ _ _)).trans (by push_cast; linarith)
+        refine (argumentInProof_510 (x := r * r * (Y * Y)) ?_ (h4 _ _ _)).trans (by push_cast; linarith)
         rw [h7]
         exact (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun p _ =>
-          submoduleInProof_8 (h4 _ _ _) (h4 _ _ _)).trans_eq (by simp))⟩).2 (by
+          argumentInProof_510 (h4 _ _ _) (h4 _ _ _)).trans_eq (by simp))⟩).2 (by
       obtain ⟨Z, hZImpl⟩ := mulEqC (of fun (a : Fin r × Fin r) l => (β l a.1 a.2 : ℝ))
       refine ⟨fun p => Z p.1 p.2, fun a => Eq.trans ?_ (congrFun₂ hZImpl a.1 a.2)⟩
       rw [Fintype.sum_prod_type, Matrix.mul_apply]
@@ -557,9 +557,9 @@ theorem finrankSubalgebra : ContainsSpecialLinearSubCondition_3 := fun r R₀ hR
   · refine le_trans ?_ (by exact_mod_cast b2Impl : ((2 + 2 * (n * n)) * (W * (Y + 2) ^ 2) : ℤ) ≤ _)
     simp only [Matrix.sub_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul]
     rw [add_mul, mul_comm (2 : ℤ) (W * _)]
-    refine (abs_sub _ _).trans (add_le_add (submoduleInProof_8 (by rw [Nat.abs_cast]; exact_mod_cast b3Impl) ?_)
+    refine (abs_sub _ _).trans (add_le_add (argumentInProof_510 (by rw [Nat.abs_cast]; exact_mod_cast b3Impl) ?_)
       ((Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ fun p _ =>
-        submoduleInProof_8 (submoduleInProof_8 (submoduleInProof_8 abs_two.le (z1Impl p)) ((h4 _ _ _).trans (le_add_of_nonneg_right zero_le_two)))
+        argumentInProof_510 (argumentInProof_510 (argumentInProof_510 abs_two.le (z1Impl p)) ((h4 _ _ _).trans (le_add_of_nonneg_right zero_le_two)))
           ((h4 _ _ _).trans (le_add_of_nonneg_right zero_le_two))).trans_eq (by simp; ring))))
     rw [Matrix.add_apply, single_apply, single_apply]
     split_ifs <;> simp

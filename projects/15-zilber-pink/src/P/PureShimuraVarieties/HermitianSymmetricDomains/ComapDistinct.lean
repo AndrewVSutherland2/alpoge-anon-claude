@@ -106,7 +106,7 @@ theorem cardIff_7 {κ : Type} [Fintype κ] {ε : ℝ} {T : Finset κ} {x : κ �
   exact mul_le_mul_iff_right₀ (pow_pos (norm_pos_iff.2 h) _)
 theorem detLog : MeasureNNRealCondition := fun ch D M κ _ θ 𝒯 M0 _ b ε ε0 => by
   obtain ⟨c1, -, cl, -⟩ := ch D
-  obtain ⟨𝒞, f, evalEqFderiv, h⟩ := b.low
+  obtain ⟨𝒞, f, argumentInProof_463, h⟩ := b.low
   have k : ∀ c ∈ 𝒞, ∀ T ∈ (𝒯 : Set (Finset κ)),
       Bornology.IsBounded {y ∈ c.set | ε * ‖θ y‖ ^ T.card ≤ ‖∏ i ∈ T, θ y i‖} := fun c u T v => by
     obtain ⟨Θ, ⟨a1, a2, η, hValuePos_3, a3⟩, a4Impl⟩ := h c u
@@ -135,7 +135,7 @@ theorem detLog : MeasureNNRealCondition := fun ch D M κ _ θ 𝒯 M0 _ b ε ε0
     nlinarith [Real.pi_gt_three, q j]
   have valuationLePow := (Bornology.isBounded_biUnion f).2 fun c u => (Bornology.isBounded_biUnion 𝒯.finite_toSet).2 (k c u)
   refine ⟨_, inter_subset_right, valuationLePow.isCompact_closure.inter_right cl, fun T v y u w => ?_⟩
-  obtain ⟨γ, g, c, hc, t, t0, x, hx, tr⟩ := evalEqFderiv y u
+  obtain ⟨γ, g, c, hc, t, t0, x, hx, tr⟩ := argumentInProof_463 y u
   obtain ⟨s, s0, e⟩ := (b.sep y u _ tr.1).2 ⟨γ, g, rfl⟩
   exact ⟨γ⁻¹, inv_mem g, _, ⟨subset_closure (mem_biUnion hc (mem_biUnion v ⟨⟨t, t0, x, hx, tr⟩,
     e ▸ (cardIff_7 s0).2 w⟩)), tr.1⟩, (arithmeticActionIdentity_2 γ y).symm⟩

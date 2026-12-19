@@ -136,7 +136,7 @@ theorem exists_etaleChart (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 
     obtain ⟨ρ, ρ₁, ρ₂, hKind⟩ := hρ (ε.symm a)
     refine ⟨ρ, ρ₁, ρ₂, fun l => (congrArg (fun y => w (y - _)) ?_).trans_le (hKind l)⟩
     simp [Matrix.mul_apply, ← ε.sum_comp, Finset.sum_div, arithmeticRelativeForm, mul_div_assoc]
-  have idealMembership : (EtaleCoordinates.polyInProof_2 {infinitePlaceInProof with τ := τ} (s + r) : ℝ) * l' = if infinitePlaceInProof.kind = 1 then (l' : ℝ) else 0 := by
+  have argumentInProof_477 : (EtaleCoordinates.polyInProof_2 {infinitePlaceInProof with τ := τ} (s + r) : ℝ) * l' = if infinitePlaceInProof.kind = 1 then (l' : ℝ) else 0 := by
     simp [EtaleCoordinates.polyInProof_2]
   have a₁ := w.pos (Finset.prod_ne_zero_iff.2 fun l (_ : l ∈ Finset.univ) => x0 l)
   have a₂ := w.pos (Finset.prod_ne_zero_iff.2 fun l (_ : l ∈ Finset.univ) => x0 (.inl l))
@@ -151,7 +151,7 @@ theorem exists_etaleChart (isIntegralInProof_181 : EtalePointTangentFrames 𝓛 
   simp only [map_mul, map_zpow₀, map_one, log_one] at h₂
   rw [log_mul (by positivity) a₇.ne', log_mul (by positivity) a₄.ne', log_zpow] at h₂
   change log (w ((∏ l, x l) ^ D * _ ^ l' / _ ^ l' * _ ^ (_ - (infinitePlaceInProof.valuationEqOne_2 D W : ℤ)) * _ ^ _)) + _ ≤ _
-  rw [← idealMembership, map_mul, map_mul, map_div₀, map_mul, map_pow, map_pow, map_pow, map_zpow₀, map_zpow₀,
+  rw [← argumentInProof_477, map_mul, map_mul, map_div₀, map_mul, map_pow, map_pow, map_pow, map_zpow₀, map_zpow₀,
     log_mul (by positivity) (by positivity), log_mul (by positivity) (by positivity), log_div (by positivity) (by positivity),
     log_mul (by positivity) (by positivity), log_pow, log_pow, log_pow, log_zpow, log_zpow]
   simp only [EtaleCoordinates.mvPolynomialInProof_4]

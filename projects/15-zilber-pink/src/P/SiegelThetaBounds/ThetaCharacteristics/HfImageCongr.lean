@@ -162,11 +162,11 @@ theorem wInclusion_4 {𝓕 : Set (Pt g → ℂ)} {W : Set (Pt g)} (h : ClosedImp
 theorem bSubsetY {M : ℕ} {B : Set (Pt g)} (hB : B ⊆ pNeEval g) (ne : B.Nonempty)
     (vanishingIdealEqIdeal : ∀ f ∈ univSubgroup M, ∀ f' ∈ univSubgroup M, (∀ τ ∈ B, f τ * f' τ = 0) →
       (∀ τ ∈ B, f τ = 0) ∨ ∀ τ ∈ B, f' τ = 0) {𝒞 : Set (Set (Pt g))} (fin : 𝒞.Finite)
-    (cl : ∀ Y ∈ 𝒞, ClosedImpl (univSubgroup M) Y) (evalEqFderiv : B ⊆ ⋃₀ 𝒞) : ∃ Y ∈ 𝒞, B ⊆ Y := by
+    (cl : ∀ Y ∈ 𝒞, ClosedImpl (univSubgroup M) Y) (argumentInProof_463 : B ⊆ ⋃₀ 𝒞) : ∃ Y ∈ 𝒞, B ⊆ Y := by
   by_contra hc
   have hc' : ∀ Y ∈ 𝒞, ¬ B ⊆ Y := fun Y hY h => hc ⟨Y, hY, h⟩
   have key : ∃ f ∈ univSubgroup M, (∀ Y ∈ 𝒞, ∀ τ ∈ Y, f τ = 0) ∧ ¬ ∀ τ ∈ B, f τ = 0 := by
-    clear evalEqFderiv hc
+    clear argumentInProof_463 hc
     induction 𝒞, fin using Set.Finite.induction_on with
     | empty => exact ⟨_, spanBound_16 M, by simp, fun h => one_ne_zero (h _ ne.some_mem)⟩
     | @insert Y s _ _ ih =>
@@ -183,7 +183,7 @@ theorem bSubsetY {M : ℕ} {B : Set (Pt g)} (hB : B ⊆ pNeEval g) (ne : B.Nonem
       · rw [e] at hτ; simp [hτ.2 f' hf']
       · simp [pairIdentity Z hZImpl τ hτ]
   obtain ⟨f, -, pairIdentity, f1⟩ := key
-  exact f1 fun τ hτ => let ⟨Y, hY, h⟩ := evalEqFderiv hτ; pairIdentity Y hY τ h
+  exact f1 fun τ hτ => let ⟨Y, hY, h⟩ := argumentInProof_463 hτ; pairIdentity Y hY τ h
 
 end colIdentityMemValuationSubring
 end SiegelModularVarieties

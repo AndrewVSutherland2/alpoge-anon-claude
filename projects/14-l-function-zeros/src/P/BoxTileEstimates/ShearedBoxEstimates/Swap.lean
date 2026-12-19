@@ -148,10 +148,10 @@ theorem swap (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     · rw [hDz u, dist_comm]
       have h := mul_le_mul_of_nonneg_right (show (σ' : ℝ) ≤ σ' + hi by linarith) hONonneg_2
       linarith
-  choose valuationSubringValuation hzf using hfin
-  set z' : Fin (k + 1) → w.A.M.F := fun v => Fin.lastCases (motive := fun _ => w.A.M.F) existsEqNegOfNatSmul valuationSubringValuation v with hz'
+  choose argumentInProof_521 hzf using hfin
+  set z' : Fin (k + 1) → w.A.M.F := fun v => Fin.lastCases (motive := fun _ => w.A.M.F) existsEqNegOfNatSmul argumentInProof_521 v with hz'
   have hzlImpl : z' (Fin.last k) = existsEqNegOfNatSmul := by simp [hz']
-  have hzcImpl : ∀ u : Fin k, z' u.castSucc = valuationSubringValuation u := fun u => by simp [hz']
+  have hzcImpl : ∀ u : Fin k, z' u.castSucc = argumentInProof_521 u := fun u => by simp [hz']
   have hint : ∀ v, BinaryForms.IsIntegerStepWithin (z' v) (D.R v) := by
     intro v
     rw [hRMembership v]

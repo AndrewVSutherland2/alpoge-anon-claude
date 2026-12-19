@@ -101,7 +101,7 @@ theorem tendstoGtTri {x y z : S.X} {x' y' z'} (hx : S.InlCondition x' x.1) (hy :
       dist (z' i) (S.rep z i) / S.lam i) (R.U : Filter ℕ) (𝓝 0) := by
     simpa using ((InlCondition.tendstoGtDist hx (S.inlConditionRep x)).add (InlCondition.tendstoGtDist hy (S.inlConditionRep y))).add
       (InlCondition.tendstoGtDist hz (S.inlConditionRep z))
-  have isOpenMemTarget : Tendsto (fun i => RadialMetricAction.radius (S.triImpl (x' i) (y' i) (z' i)) / S.lam i -
+  have argumentInProof_479 : Tendsto (fun i => RadialMetricAction.radius (S.triImpl (x' i) (y' i) (z' i)) / S.lam i -
       f i) (R.U : Filter ℕ) (𝓝 0) := by
     refine squeeze_zero_norm (fun i => ?_) completionIdentity
     have up := (S.triLeDist_2 (S.existsSupportMonomial hx i) (S.existsSupportMonomial hy i) (S.existsSupportMonomial hz i) (mulMemToSubmodule x i) (mulMemToSubmodule y
@@ -113,7 +113,7 @@ theorem tendstoGtTri {x y z : S.X} {x' y' z'} (hx : S.InlCondition x' x.1) (hy :
     rw [dist_comm (S.rep x i), dist_comm (S.rep y i), dist_comm (S.rep z i)] at down
     rw [Real.norm_eq_abs, abs_sub_le_iff]
     exact ⟨up, by linarith⟩
-  simpa using isOpenMemTarget.add lim
+  simpa using argumentInProof_479.add lim
 theorem subLeDist_26 (x y z x' y' z' : S.X) : S.SSImpl x y z - S.SSImpl x' y' z' ≤ dist x x' + dist y y' +
     dist z z' := by
   have valueNeZero_21 : ∀ i, (0 : ℝ) ≤ S.lam i := fun i => Nat.cast_nonneg _

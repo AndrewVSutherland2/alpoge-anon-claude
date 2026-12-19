@@ -55,9 +55,9 @@ def eNNRealOfReal_3 (x : submonoidEnd_2 Λ M) (ε : ℝ) : ℝ≥0∞ :=
 omit [Infinite K] in
 theorem adjoinEqPow (x : submonoidEnd_2 Λ M) : ringHomEqSupport x = ⨆ ε ∈ Set.Ioi (0 : ℝ), eNNRealOfReal_3 x ε := rfl
 
-theorem eNNRealBound_31 {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : SaturatedFamily M} {h : 𝔟.HasFiniteDegree} {ε : ℝ} (isOpenMemTarget : rankDistance x (gen Λ f 𝔟 h) ≤ ε) :
+theorem eNNRealBound_31 {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : SaturatedFamily M} {h : 𝔟.HasFiniteDegree} {ε : ℝ} (argumentInProof_479 : rankDistance x (gen Λ f 𝔟 h) ≤ ε) :
     eNNRealOfReal_3 x ε ≤ ENNReal.ofReal (𝔟.degree / Λ.Q f) :=
-  iInf_le_of_le f (iInf_le_of_le 𝔟 (iInf_le_of_le ((genIff h).2 isOpenMemTarget) le_rfl))
+  iInf_le_of_le f (iInf_le_of_le 𝔟 (iInf_le_of_le ((genIff h).2 argumentInProof_479) le_rfl))
 
 theorem genLeENNReal (f : ℕ) (𝔟 : SaturatedFamily M) (h : 𝔟.HasFiniteDegree) : ringHomEqSupport (gen Λ f 𝔟 h) ≤ ENNReal.ofReal (𝔟.degree / Λ.Q f) :=
   iSup₂_le fun _ hε => eNNRealBound_31 (h := h) ((valueEqZero_30 _).trans_le hε.le)
@@ -69,17 +69,17 @@ theorem genEqAeval (x : submonoidEnd_2 Λ M) (hx : ringHomEqSupport x ≠ ∞) {
       _ = ENNReal.ofReal (ringHomEqSupport x).toReal := (ENNReal.ofReal_toReal hx).symm
       _ < _ := (ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (lt_add_of_pos_right _ hε)
   simp only [eNNRealOfReal_3, iInf_lt_iff] at lt
-  obtain ⟨f, 𝔟, isOpenMemTarget, deg⟩ := lt
+  obtain ⟨f, 𝔟, argumentInProof_479, deg⟩ := lt
   filter_upwards [eventually_ge_atTop f] with g hg
-  obtain ⟨𝔠, hc, e, totalDegreeLeMul, -⟩ := exists_liftImpl (Λ := Λ) isOpenMemTarget.1 hg
-  exact ⟨𝔠, hc, e ▸ (genIff isOpenMemTarget.1).1 isOpenMemTarget,
+  obtain ⟨𝔠, hc, e, totalDegreeLeMul, -⟩ := exists_liftImpl (Λ := Λ) argumentInProof_479.1 hg
+  exact ⟨𝔠, hc, e ▸ (genIff argumentInProof_479.1).1 argumentInProof_479,
     totalDegreeLeMul ▸ ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).1 deg).le⟩
 
 theorem eNNRealBound_23 {x : submonoidEnd_2 Λ M} {c : ℝ}
     (h : ∀ ε > 0, ∃ f 𝔟 hb, rankDistance x (gen Λ f 𝔟 hb) ≤ ε ∧ 𝔟.degree / Λ.Q f ≤ c + ε) : ringHomEqSupport x ≤ ENNReal.ofReal c := by
   refine iSup₂_le fun ε hε => ENNReal.le_of_forall_pos_le_add fun δ hδ _ => ?_
-  obtain ⟨f, 𝔟, hb, isOpenMemTarget, deg⟩ := h (min ε δ) (lt_min hε hδ)
-  calc eNNRealOfReal_3 x ε ≤ ENNReal.ofReal (𝔟.degree / Λ.Q f) := eNNRealBound_31 (isOpenMemTarget.trans (min_le_left ..))
+  obtain ⟨f, 𝔟, hb, argumentInProof_479, deg⟩ := h (min ε δ) (lt_min hε hδ)
+  calc eNNRealOfReal_3 x ε ≤ ENNReal.ofReal (𝔟.degree / Λ.Q f) := eNNRealBound_31 (argumentInProof_479.trans (min_le_left ..))
     _ ≤ ENNReal.ofReal (c + δ) := ENNReal.ofReal_le_ofReal (by linarith [min_le_right ε δ])
     _ ≤ _ := ENNReal.ofReal_add_le.trans_eq (by rw [ENNReal.ofReal_coe_nnreal])
 
@@ -89,7 +89,7 @@ theorem cBound_2 (x : ℕ → submonoidEnd_2 Λ M) (y : submonoidEnd_2 Λ M) (c 
   · exact le_top
   refine (eNNRealBound_23 fun ε hε => ?_).trans_eq (ENNReal.ofReal_toReal fin)
   obtain ⟨i, hi⟩ := (h.eventually_lt_const (half_pos hε)).exists
-  obtain ⟨f, 𝔟, hb, isOpenMemTarget, deg⟩ := (genEqAeval (x i) (ne_top_of_le_ne_top fin (hc i)) (half_pos hε)).exists
+  obtain ⟨f, 𝔟, hb, argumentInProof_479, deg⟩ := (genEqAeval (x i) (ne_top_of_le_ne_top fin (hc i)) (half_pos hε)).exists
   refine ⟨f, 𝔟, hb, ?_, ?_⟩
   · linarith [relBound_4 y (x i) (gen Λ f 𝔟 hb), supCommInfCommEq y (x i)]
   · linarith [ENNReal.toReal_mono fin (hc i)]

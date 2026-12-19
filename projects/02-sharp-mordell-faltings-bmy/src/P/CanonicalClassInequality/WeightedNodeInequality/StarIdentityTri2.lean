@@ -16,7 +16,7 @@ theorem idealInclusion_4 {L Ω K : Type} [Field L] [Field Ω] [Field K] [Algebra
   exact hI.finInProof_2 _
 
 theorem starIdentityTri : ArithmeticFixedDegreeCondition := by
-  intro k prodEqZero existsCastSubmatrix starIdentity_2 auxTerm hT hG hN hF hS L Ω K _ _ _ _ _ t x hb hK A A' hA r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases h B z hI hn hst
+  intro k prodEqZero argumentInProof_466 starIdentity_2 auxTerm hT hG hN hF hS L Ω K _ _ _ _ _ t x hb hK A A' hA r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases h B z hI hn hst
   obtain ⟨a, ha0, ha⟩ := h.flat
   obtain ⟨ε, hε, hg⟩ := hG L Ω t hb r ν P a h.spanRange_3 ha0
   obtain ⟨hspImpl, hfl⟩ := hF L Ω K t x hb hK A A' hA r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases h

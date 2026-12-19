@@ -14,12 +14,12 @@ open matrixInProof_3 (DenEqvCondition algebraicIndependentEqZero idealEqFinrank)
 open AutomorphicForms.P (subalgebraInProof_6)
 variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {p : ℕ}
 variable [Fact p.Prime] {e : padicAlgCl D C p} {P : Pt e}
-theorem redColIdentity (alg : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition_2) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : SubgroupZModModelCondition_5 := fun red supportEqUpdate _ _ colIdentity algebraMapIdentity_5 primeInProof pr pos nb primrecSucc ho valueEqZero_48 D C g selImpl => by
+theorem redColIdentity (alg : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition_2) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) : SubgroupZModModelCondition_5 := fun red supportEqUpdate _ _ colIdentity algebraMapIdentity_5 primeInProof pr pos nb argumentInProof_497 ho valueEqZero_48 D C g selImpl => by
   obtain ⟨n₁, h, red⟩ := red D C g selImpl
   obtain ⟨n₂, -, supportEqUpdate⟩ := supportEqUpdate D C g selImpl
   obtain ⟨n₃, -, pos⟩ := pos D C g selImpl
   obtain ⟨n₄, -, nb⟩ := nb D C g selImpl
-  obtain ⟨hSummableIdentity, -, primrecSucc⟩ := primrecSucc D C g selImpl
+  obtain ⟨hSummableIdentity, -, argumentInProof_497⟩ := argumentInProof_497 D C g selImpl
   obtain ⟨n, -, ho⟩ := ho D C g selImpl
   refine ⟨4 * D.n ^ 2 + (2 + 2 * n) + (4 + n₁ + n₂ + n₃ + n₄ + hSummableIdentity), by omega,
     fun p _ e o c c₀ c₁ Y U t Λ P b γ ϱ N f h₁ Q Z Δ a c0 c1 depGtSubring G A B w psImpl hb => ?_⟩
@@ -64,13 +64,13 @@ theorem redColIdentity (alg : CharZeroFamCondition) (subringInProof_18 : CharZer
       u₃.2.2.2.2.2.2.1
     obtain ⟨α, hOneBound_38, rfl, hArbitrary⟩ := (p1 M _ V x F l a₂).2.2 _ V' _ x' F' mv a₃
     have s₂ := (p2 _ _ ((nb P wittVectorSubfield_16).2 _ V v₂ 1 lamSubmodule).1).1 M _ _ _ a₂
-    have q := (primrecSucc p e o (by omega) M _ Λ P wittVectorSubfield_16 _ P v₁ 1 _ _ V v₂ 1 x F l ρ u₁ (a₁ M) lamSubmodule a₂).1 _ (cl U _ instIsUltrametricDistMatrix)
+    have q := (argumentInProof_497 p e o (by omega) M _ Λ P wittVectorSubfield_16 _ P v₁ 1 _ _ V v₂ 1 x F l ρ u₁ (a₁ M) lamSubmodule a₂).1 _ (cl U _ instIsUltrametricDistMatrix)
     simp only [inv_one, Matrix.one_mul, mul_one] at q s₂ hOneBound_38
     obtain ⟨δ, naturalInProof_38, derivationInProof_10⟩ := colIdentity D _ F x s₂ Λ M U _ instIsUltrametricDistMatrix (q fun Z w l d => d.2.mono fun z a =>
       constantCoeffEqAdd _ ((primeInProof D _ U t _ Λ _ (matrixAevalIdentity B G A)).1 ⟨_, rightNeZeroOfMulMatrixIff l z, a⟩))
     have s₃ := matrixInProof_273 s₂ hOneBound_38.1 hArbitrary
     obtain ⟨i1Impl, i2Impl, -⟩ := mulVecLinArithmeticAction D D _ U _ (subsemiringDep_5 (mulApplyOfRealAdd hOneBound_38.1 (subMembershipAddIff naturalInProof_38))) instIsUltrametricDistMatrix
-    obtain ⟨ε, hMulLeftCancelIdentity, z, z1Impl, z2Impl⟩ := ((primrecSucc p e o (by omega) M _ Λ Q Δ _ V' v₃ g₃ _ F' Z hExistsCongr g₄ _ _ l ρ u₃ a₃ u₄ (a₄ M)).1 _ (cl _ _ i1Impl)
+    obtain ⟨ε, hMulLeftCancelIdentity, z, z1Impl, z2Impl⟩ := ((argumentInProof_497 p e o (by omega) M _ Λ Q Δ _ V' v₃ g₃ _ F' Z hExistsCongr g₄ _ _ l ρ u₃ a₃ u₄ (a₄ M)).1 _ (cl _ _ i1Impl)
       (fun W w l' t => (algebraMapIdentity_5 D _ F' _ s₃ Λ _ (emptyMembership e.hH.1 u₃.2.2.2.2.1).1 (lieInProof_22 s₃ ((p2 _ _ ((nb Q Δ).2 _ V' v₃ g₃ u₃).1).1
         M _ _ _ a₃)).2 W w l' t).mono fun z ⟨W, c, d⟩ => constantCoeffEqAdd _ (i2Impl.le ((derivationInProof_10 ⟨W, c, matrixInProof_411 d (addIff hOneBound_38.1) (by
           rw [← hArbitrary, Matrix.mul_assoc, ← K.castEqMatrix, mulEqOne_3 hOneBound_38.1, K.singleIdentity_4, Matrix.mul_one])⟩).imp fun z a => ⟨a.1,

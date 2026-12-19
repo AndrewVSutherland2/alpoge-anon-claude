@@ -54,8 +54,8 @@ theorem coeffMembershipIdentity_2 (l2Impl : TendstoFilterCondition) (prodEqMul :
   · simp [den, toBlocks₂₁, toBlocks₂₂, Matrix.mul_apply, Fin.sum_univ_add, col, q2Impl, coeffMembership, rankLeMinpoly]
 
 theorem valuationBoundGood : MatrixSubmoduleCondition_14 := by
-  intro l2Impl prodEqMul maxLeMaxRightMap j2Impl modelInProof_3 b1Impl submoduleInProof_8 valuationBound goodSubmodule g r M L c 𝒯 good hM h2 hL c₀ y k
-  have B := submoduleInProof_8 g r L c 𝒯 good
+  intro l2Impl prodEqMul maxLeMaxRightMap j2Impl modelInProof_3 b1Impl argumentInProof_510 valuationBound goodSubmodule g r M L c 𝒯 good hM h2 hL c₀ y k
+  have B := argumentInProof_510 g r L c 𝒯 good
   obtain ⟨op, -, 𝓗, hH, -, -, hcoImpl, -⟩ := valuationBound g r
   obtain ⟨ι, hι⟩ := subMembership (g := g) (r := r) good.maxIdentity.1 ((dvd_pow_self M two_ne_zero).trans hL)
   have nu : ∀ T ∈ upperLeftSiegelDomain g r, co M T (none, c₀) = spanBound M (rankLeMinpoly T) c₀ :=

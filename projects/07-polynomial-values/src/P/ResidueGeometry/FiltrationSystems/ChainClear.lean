@@ -31,9 +31,9 @@ theorem tendstoBound_2 {d : ℕ} (h : N ≤ low p m d) : ∃ (g : stableGLModPow
   clear h
   induction chain using Relation.ReflTransGen.head_induction_on with
   | refl => exact ⟨1, _, SupportSingleSubsetIsDenseTheory.submoduleEqElim d, SupportSingleSubsetIsDenseTheory.subalgebraInProof_39 (SupportSingleSubsetIsDenseTheory.submoduleEqElim d), fun _ => le_rfl, lowEqAdd d⟩
-  | head evalEqFderiv _ ih =>
+  | head argumentInProof_463 _ ih =>
     obtain ⟨g, j, hg, -, hj, rfl⟩ := ih
-    obtain ⟨g', l, hg', -, -, eq⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj evalEqFderiv
+    obtain ⟨g', l, hg', -, -, eq⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj argumentInProof_463
     refine ⟨g * g', _, SupportSingleSubsetIsDenseTheory.subalgebraInProof_30 hg hg', SupportSingleSubsetIsDenseTheory.subalgebraInProof_39 (SupportSingleSubsetIsDenseTheory.subalgebraInProof_30 hg hg'), fun k => ?_, eq⟩
     exact (update_le_self_iff.2 (Nat.sub_le _ _) k).trans (hj k)
 
@@ -54,12 +54,12 @@ theorem chainClear (hN : N.FG) (le : N₀ ≤ N) {P : subringInProof_5 p m → P
   clear le
   induction chain with
   | refl => exact h₀
-  | tail chain evalEqFderiv ih =>
-    have below := ih (leLowIff hN evalEqFderiv.le)
+  | tail chain argumentInProof_463 ih =>
+    have below := ih (leLowIff hN argumentInProof_463.le)
     have le := Relation.reflTransGen_le_of_le (r := (· ≤ ·)) (fun _ _ => CovBy.le) _ _ chain
     obtain ⟨d, hd⟩ := lowIff.1 hN
     obtain ⟨g, j, -, -, hj, rfl⟩ := tendstoBound_2 hd
-    obtain ⟨g', l, -, pos, argumentInProof_159, rfl⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj evalEqFderiv
+    obtain ⟨g', l, -, pos, argumentInProof_159, rfl⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj argumentInProof_463
     have hl := hj l
     have up := step _ d _ l
       (fun k => (update_le_self_iff.2 (Nat.sub_le _ _) k).trans (hj k))

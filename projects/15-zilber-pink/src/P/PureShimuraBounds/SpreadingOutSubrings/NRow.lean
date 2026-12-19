@@ -131,13 +131,13 @@ theorem existsIdealSpan (ch : PureShimura.N.EqvSymCondition) (auImpl : PureShimu
     generalize Lie.expBound_7 s.L (E₀ *ᵥ -D.co D.y₀ y) * Lie.expBound_7 s.L (E₀ *ᵥ q) = k at m z
     obtain ⟨u, prodEqZero⟩ := ((lieLeNorm k).1 m).1
     have inrLeValuation : k * E₀ * Y * V = k * E₀ := famEqConstantCoeff hY fun x h => by rw [← mulVec_mulVec, (mvPolynomialInProof x).2 ((kV x).1 h), mulVec_zero]
-    have logLeNatAbs : ∀ x, k * E₀ * Y * P.ad ε (V *ᵥ x) = ad s.L ℂ ((k * E₀) *ᵥ x) * (k * E₀ * Y) := fun x => overEqLift hY (by
+    have argumentInProof_481 : ∀ x, k * E₀ * Y * P.ad ε (V *ᵥ x) = ad s.L ℂ ((k * E₀) *ᵥ x) * (k * E₀ * Y) := fun x => overEqLift hY (by
       rw [Matrix.mul_assoc _ _ V, ← lm, ← Matrix.mul_assoc, Matrix.mul_assoc (ad _ _ _), inrLeValuation, Matrix.mul_assoc, analyticAtInProof,
         ← Matrix.mul_assoc, prodEqZero, mulVec_mulVec, Matrix.mul_assoc])
     refine ⟨k * E₀ * Y, k, m, ⟨isUnitInProof_103 (b := V * X) (by
       rwa [← Matrix.mul_assoc, inrLeValuation, Matrix.mul_assoc, hX, mul_one]), fun x => ?_, ?_⟩, inrLeValuation⟩
-    · simpa only [mulVec_mulVec, hY, one_mulVec] using logLeNatAbs (Y *ᵥ x)
-    · rw [primrecGt, logLeNatAbs, z, overEqLift hX ((analyticAtInProof _).symm.trans (((congrArg _ (matrixMapSmulEq _ _))).trans g0Impl))]
+    · simpa only [mulVec_mulVec, hY, one_mulVec] using argumentInProof_481 (Y *ᵥ x)
+    · rw [primrecGt, argumentInProof_481, z, overEqLift hX ((analyticAtInProof _).symm.trans (((congrArg _ (matrixMapSmulEq _ _))).trans g0Impl))]
   have u := (isUnit_iff_isUnit_det _).1 gi.1
   have lE : ∀ x, g * V * ad D.L ℂ x = ad s.L ℂ ((g * V) *ᵥ x) * (g * V) := fun x => by
     rw [Matrix.mul_assoc, lm, ← Matrix.mul_assoc, gi.2.1, mulVec_mulVec, Matrix.mul_assoc]
@@ -149,7 +149,7 @@ theorem existsIdealSpan (ch : PureShimura.N.EqvSymCondition) (auImpl : PureShimu
   have eXImpl : g * V * X * E₀ = g * V := by rw [Matrix.mul_assoc g, Matrix.mul_assoc g, valuationLtOne_9]
   refine ⟨?_, fun t => ?_⟩
   · generalize g * V = E at lE vIdentity_4 inlInProof_2 mvPolynomialInProof_12
-    have residueEqZero : ∀ (E : Matrix (Fin s.N) (Fin D.n) ℂ) y, y ∈ D.X → (∀ x, E *ᵥ x = 0 ↔ CutOutInWeightContainsSpecial D x) → (E * D.natDegreeNeEval_2 y).rank = (D.natDegreeNeEval_2 y).rank :=
+    have argumentInProof_503 : ∀ (E : Matrix (Fin s.N) (Fin D.n) ℂ) y, y ∈ D.X → (∀ x, E *ᵥ x = 0 ↔ CutOutInWeightContainsSpecial D x) → (E * D.natDegreeNeEval_2 y).rank = (D.natDegreeNeEval_2 y).rank :=
       fun E y m k => rankIdentity_12 fun x => by
         rw [← mulVec_mulVec, k]
         exact ⟨fun h => (smul_eq_zero_iff_right I_ne_zero).1 ((addIdentityMulVecNegEq (yMemPts_2 m) x).symm.trans (h y m)),
@@ -164,7 +164,7 @@ theorem existsIdealSpan (ch : PureShimura.N.EqvSymCondition) (auImpl : PureShimu
         rw [Fin.val_last, Nat.cast_two]; linear_combination this)
     refine ⟨rankEqN mvPolynomialInProof_12, lE, vIdentity_4, ?_, fun a => ⟨fun h => dotProduct_eq_zero _ fun x => by
       rw [← dotProduct_mulVec, w2Impl a _ h (addIdentityMulVecNegEq (yMemPts_2 hy) x)], fun h => dotProduct_eq _ _ fun x => ?_⟩⟩
-    · rw [residueEqZero E y hy vIdentity_4, ← tendstoGtAtTop, residueEqZero E₀ _ AutomorphicForms.P.mvPolynomialEqSum mvPolynomialInProof]
+    · rw [argumentInProof_503 E y hy vIdentity_4, ← tendstoGtAtTop, argumentInProof_503 E₀ _ AutomorphicForms.P.mvPolynomialEqSum mvPolynomialInProof]
       exact le_antisymm ((congrArg rank ((mul_nonsing_inv_cancel_left _ _ matrixSumApply.u).symm.trans (congrArg _ matrixSumApply.b.symm))).trans_le
         ((rank_mul_le_right _ _).trans (rank_mul_le_left _ _))) ((congrArg rank ((nonsing_inv_mul_cancel_left _ _ matrixSumApply.u).symm.trans
           (congrArg _ matrixSumApply.a.symm))).trans_le ((rank_mul_le_right _ _).trans (rank_mul_le_left _ _)))

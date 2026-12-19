@@ -121,12 +121,12 @@ theorem linearIndependentIff : LieCastCondition := by
   have cl : IsClosed (D.submoduleSubmodule U y) := (isClosedIdentity D.mem).2.inter
     ((submoduleInProof_2 U).closed_of_finiteDimensional.preimage (continuous_sub_right y))
   have matrixInProof_43 : y ∈ Metric.closedBall 0 (-f y) ∩ D.submoduleSubmodule U y := ⟨mem_closedBall_zero_iff.2 (ht y h.1), h.1, by simp⟩
-  obtain ⟨z, ⟨-, hz⟩, aevalEqZero⟩ := ((isCompact_closedBall 0 (-f y)).inter_right cl).exists_isMaxOn ⟨y, matrixInProof_43⟩ f.continuous.continuousOn
+  obtain ⟨z, ⟨-, hz⟩, argumentInProof_447⟩ := ((isCompact_closedBall 0 (-f y)).inter_right cl).exists_isMaxOn ⟨y, matrixInProof_43⟩ f.continuous.continuousOn
   have nz := subAddCancelAddMulVec h hz
-  replace aevalEqZero : ∀ x ∈ D.submoduleSubmodule U z, f x ≤ f z := fun x m => by
+  replace argumentInProof_447 : ∀ x ∈ D.submoduleSubmodule U z, f x ≤ f z := fun x m => by
     by_cases b : ‖x‖ ≤ -f y
-    · exact aevalEqZero ⟨mem_closedBall_zero_iff.2 b, m.1, by simpa using add_mem m.2 hz.2⟩
-    · exact (neg_le_neg_iff.1 ((not_le.1 b).le.trans (ht x m.1))).trans (aevalEqZero matrixInProof_43)
+    · exact argumentInProof_447 ⟨mem_closedBall_zero_iff.2 b, m.1, by simpa using add_mem m.2 hz.2⟩
+    · exact (neg_le_neg_iff.1 ((not_le.1 b).le.trans (ht x m.1))).trans (argumentInProof_447 matrixInProof_43)
   refine ⟨z, hz, (pj.2 t).1, fun a ha e => ?_⟩
   have sU := submoduleMembership (pj.2 t).1
   replace e := (matrixIdentityMapNegEq_2 (L := D.L) _ _).trans ((congrArg isAdicCompleteIdeal e).trans (funext fun _ => Rat.cast_zero : isAdicCompleteIdeal 0 = 0))
@@ -137,7 +137,7 @@ theorem linearIndependentIff : LieCastCondition := by
     have d2 := (f.hasFDerivAt.comp _ NumberFieldLamCondition.hasFDerivAt).comp_hasDerivAt_of_eq 0 d1 (zero_smul ℝ Y).symm
     have := IsLocalMax.hasDerivAt_eq_zero (Filter.Eventually.of_forall fun r => by
       simpa only [Function.comp, ← matrixIdentity_13, zero_smul, valueEqZero, zero_mulVec, add_zero, NormedSpace.exp_zero, one_mulVec] using
-        aevalEqZero _ (expMemSubmoduleSubmodule nz ((submoduleInProof_2 U).smul_mem r m))) d2
+        argumentInProof_447 _ (expMemSubmoduleSubmodule nz ((submoduleInProof_2 U).smul_mem r m))) d2
     rw [ContinuousLinearMap.comp_apply, hcoordEach, zero_mulVec, zero_add, ← matrixIdentity_13] at this
     rw [vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, mulVec_neg, dotProduct_neg, neg_neg, ← valuationLtOne_3 _ (submoduleMembership_53 nz m), this, mul_zero]
   have bs : ad D.L ℝ (ad D.L ℝ z *ᵥ isAdicCompleteIdeal a) *ᵥ s = 0 := by

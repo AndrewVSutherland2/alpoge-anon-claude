@@ -288,7 +288,7 @@ private theorem distBound_232 {c : X → Y} (hc : LipschitzWith 1 c) (u v : X) :
   rw [NNReal.coe_one, one_mul, hm'] at hvImpl
   nlinarith [distBound_20 (c u) (c v) (c (mid u v)), @dist_nonneg _ _ (c (mid u v)) (c u),
     @dist_nonneg _ _ (c (mid u v)) (c v), @dist_nonneg _ _ u v]
-section IdealIndRenameBindData
+section Auxiliary
 variable {n n' y z : X} (o : n ⊞₂ n' = 0) (hy : ConePairingsCancelAt n n' y) (hz : ConePairingsCancelAt n n' z)
 include o hy
 private theorem boxSmul (a : ℝ≥0) : ConePairingsCancelAt n n' (y ⊞₂ a • n) :=
@@ -302,7 +302,7 @@ private theorem addIdentity_483 (a t : ℝ≥0) :
   rw [← ConePairingsCancelAt.elimInProof (valueEqZero_12 o t) ((boxSmul o hy a).stepCondition t) (hz.stepCondition t),
     boxMidIdentityEq (y ⊞₂ a • n) z, ← ConePairingsCancelAt.elimInProof (valueEqZero_12 o a) (hz.stepCondition a) (hy.stepCondition a),
     boxMidIdentityEq z y, (ConePairingsCancelAt.addIdentity_25 o (ConePairingsCancelAt.box o hy hz) a t).1]
-end IdealIndRenameBindData
+end Auxiliary
 
 private structure EqnCondition (c : X → Y) (b : X) (b' : Y) : Prop where
   evalBoundInProof : LipschitzWith 1 c

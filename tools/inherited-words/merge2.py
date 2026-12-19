@@ -430,6 +430,23 @@ labels = {}
 for w in LABELS:
     r_, k_ = bw.get(w, [0, 0])
     if r_ + k_ and r_ / (r_ + k_) >= 0.8: labels[w] = 'Auxiliary'
+# The same for the words that the third reading replaced and that also stand as a section label (data/labels5.tsv: the
+# 31 such words with the number of label lines, from a scan of the tree before the final renaming). A section label
+# names no declaration, so no reading decided it; left to the rule for bare labels it would take a declaration's new
+# name on every section with the same code (`section SampleClassTuple` over lemmas about Frobenius scalings), or fall
+# back to a dictionary word that the readings replaced. It becomes `Auxiliary` when at least 80% of the carriers of
+# the word that were read were renamed (structure fields counted where no other carrier was read), and stays otherwise.
+bwf = collections.defaultdict(lambda: [0, 0])
+for b_, d in dec.items(): bwf[d['cur']][0 if d['new'] != d['cur'] else 1] += 1
+for b_ in third_pre: bwf[b_.rpartition('.')[2]][0] += 1            # a name of December that the third reading replaced
+labels5 = {}
+for r in table(W2 + '/data/labels5.tsv', ['word', 'label_lines']):
+    w = r['word']; r_, k_ = bw.get(w, [0, 0])
+    if r_ + k_ == 0: r_, k_ = bwf.get(w, [0, 0])
+    if r_ + k_ == 0: issues.append(('label', 'a word of data/labels5.tsv that no reading decided', w, '')); continue
+    if w in labels: continue
+    if r_ / (r_ + k_) >= 0.8: labels[w] = 'Auxiliary'; labels5[w] = int(r['label_lines'])
+stats['section labels of the third reading made neutral'] = len(labels5); stats['their lines'] = sum(labels5.values())
 print('local words:', len(local) - len(local12) - len(local3) - len(local4), '| local words of 18 Dec:', len(local3), '| words of local names only:', len(local4), '| project-12 words as local names:', len(local12), '| labels renamed:', sorted(labels), '| labels kept:', sorted(set(LABELS) - set(labels)))
 # local notations whose word is false of them (found by scanning every `notation "word"`, macro and syntax line for the
 # words under review): `local notation "artinLSeries_9" => (Polynomial.X : Polynomial ℕ)` in two files of zilber-pink.

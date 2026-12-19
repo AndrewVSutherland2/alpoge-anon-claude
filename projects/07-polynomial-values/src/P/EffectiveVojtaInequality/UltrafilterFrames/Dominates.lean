@@ -123,11 +123,11 @@ def FramesCondition_4 : Prop := ∀ 𝒟, PairFramesCondition 𝒟 → PairFrame
 def FramesCondition_6 : Prop := CharZeroIntermediateFieldCondition_13 → NumberFieldLogHeightCondition_5 → NumberFieldInfinitePlaceCondition_2 →
   ∀ 𝒟, PairFramesCondition_3 𝒟 → PairNumberFieldCondition_2 𝒟 fun C L => C * (1 + L)
 
-theorem dualContraction (mvPolynomialDistinct : CharZeroIntermediateFieldCondition_13) (coordinate : NumberFieldLogHeightCondition_5) (le : NumberFieldInfinitePlaceCondition_2)
+theorem dualContraction (argumentInProof_488 : CharZeroIntermediateFieldCondition_13) (coordinate : NumberFieldLogHeightCondition_5) (le : NumberFieldInfinitePlaceCondition_2)
     (compare : NumberFieldAbsoluteValueCondition_2) (point : CharZeroIntermediateFieldCondition_20) (isAlgebraicAdjoin : CharZeroIsAlgebraicCondition_4)
     (exchange : AlgebraicIndependentIsAlgebraic) (specIdentity : DualConditionCondition_15) (relation : FramesCondition_7)
     (part : FramesCondition_5) (all : FramesCondition_4) (final : FramesCondition_6) : PairInequalityOfAuxPolynomial :=
-  fun dual contraction 𝒟 gate => final mvPolynomialDistinct coordinate le 𝒟 (all 𝒟
-    (part point isAlgebraicAdjoin exchange (specIdentity dual) 𝒟 (relation mvPolynomialDistinct coordinate compare contraction 𝒟 gate)))
+  fun dual contraction 𝒟 gate => final argumentInProof_488 coordinate le 𝒟 (all 𝒟
+    (part point isAlgebraicAdjoin exchange (specIdentity dual) 𝒟 (relation argumentInProof_488 coordinate compare contraction 𝒟 gate)))
 
 end Arithmetic.V.CharZeroCondition

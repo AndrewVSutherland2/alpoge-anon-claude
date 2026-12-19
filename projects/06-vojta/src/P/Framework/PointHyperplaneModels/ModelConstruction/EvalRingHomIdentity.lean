@@ -26,8 +26,8 @@ theorem addIdentity_419 {Y' : PointHyperplaneModel b} (hY : d.NullCondition Y Y'
 theorem sigEqAdd {Y' : PointHyperplaneModel b} (hY : d.NullCondition Y Y') :
     d.linearMapIff Φ.sig = d.linearMapIff Φ.H₀ ⊞₂ (((p : ℝ≥0) + 1) / 2) • Y'.V' := by
   obtain ⟨h₁, h₂⟩ := tsubTsubEqMinEq hY
-  have topInProof : L2Filtration.IsOpposite (d.linearMapIff Y.V) (d.linearMapIff Y.V') := h₁.symm ▸ h₂.symm ▸ Y'.zeroNeOneSub
-  have h := matrixIdentity_36 d.toLaxHom topInProof Φ.atTopTop.1
+  have argumentInProof_516 : L2Filtration.IsOpposite (d.linearMapIff Y.V) (d.linearMapIff Y.V') := h₁.symm ▸ h₂.symm ▸ Y'.zeroNeOneSub
+  have h := matrixIdentity_36 d.toLaxHom argumentInProof_516 Φ.atTopTop.1
   rw [← h₂, ZModTailDistSigData.sig, ZModSubAppLeComapData.linearMapIff, ZModSubAppLeComapData.linearMapIff, ZModSubAppLeComapData.linearMapIff, antisymmMatrixBoundEq, matrixEq]
   rw [matrixEq, matrixIdentity_2, matrixIdentity_2, h.2.2]
 
@@ -36,10 +36,10 @@ include hN in
 theorem signIdentityFinrankBound (hX : d.NullCondition X X') (hK : Φ.AtTopCondition_3 X 0) (B : SpectralRepresentation X') (i : ℕ) :
     NegZeroBoxCondition B (i + 1) (d.linearMapIff Φ.b) := fun δ => by
   have signIdentity := fun t => (B.reindex hN succSuccInjective).comapBound hN ((d.linearMapIff Φ.b).step t) (fun v φ hφ hvImpl => by
-    have topInProof := zMod_83 X' hφ hvImpl
+    have argumentInProof_516 := zMod_83 X' hφ hvImpl
     change L2Filtration.PairingsCancelAt (X'.F (zMod_14 succSuccInjective v)) (X'.H (finsuppLcomapDomain succSuccInjective φ)) _
-    rw [hX.F (zModNeZero_5 succSuccInjective (vNeZero_2 hvImpl)), hX.H (hφ.finsuppLcomapDomain succSuccInjective)] at topInProof ⊢
-    exact (matrixIdentity_36 d.toLaxHom topInProof ((hK.zModEqMatrix Φ).2 v φ hφ hvImpl).1).1 t) δ (e p i) (coordFunctional p i)
+    rw [hX.F (zModNeZero_5 succSuccInjective (vNeZero_2 hvImpl)), hX.H (hφ.finsuppLcomapDomain succSuccInjective)] at argumentInProof_516 ⊢
+    exact (matrixIdentity_36 d.toLaxHom argumentInProof_516 ((hK.zModEqMatrix Φ).2 v φ hφ hvImpl).1).1 t) δ (e p i) (coordFunctional p i)
     (eventuallyGtAtTopMono i) (by simp)
   simp only [B.finrankBoundIdentity_3, coeffIdentity_10, finrankBoundIdentity_2, addIdentity_72] at signIdentity
   exact ⟨fun t => by rw [L2Filtration.PairingsCancelAt, (signIdentity t).1, (signIdentity t).2, add_zero],

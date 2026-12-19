@@ -13,13 +13,13 @@ open IntegralAffineCharts (DetIdentityAlgAlgebraicNumbersToData)
 theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : IntegralAffineCharts.BallDifferentiableOnCondition := fun T D o C₀ m matInProof_16 C ε is li N K₁ inlInr_2 fd => by
   classical
   have va := fullCondition_2
-  obtain ⟨s, l, H, ν, 𝒬, E₀, r, a, sh, u0, hk, evalEqFderiv⟩ : ∃ (s : matrixInProof_3.DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l), ∃ ν 𝒬 E₀, ∃ (r : ℕ)
+  obtain ⟨s, l, H, ν, 𝒬, E₀, r, a, sh, u0, hk, argumentInProof_463⟩ : ∃ (s : matrixInProof_3.DepTauCardDepData) (l : ℕ) (H : SubgroupZModCondition.SingleSubmoduleSpanCoprimeData s.N l), ∃ ν 𝒬 E₀, ∃ (r : ℕ)
       (a : Fin r → submoduleInProof_22 o m H 𝒬 E₀), submoduleInProof_7 s H ν 𝒬 ∧ (∀ j, (a j).u ≠ 0) ∧ (∀ i j, DenEqvCondition (a i) (a j)) ∧ ∀ c ∈ m.χ,
         ∃ (k : ℕ) (b : Fin r → T.R), (∀ j, b j ∈ T.aevalEqU m.Γ) ∧ m.optionEquivLeftEqZero c ^ k = ∑ j, b j * (a j).u := by
-    obtain ⟨s, l, H, ν, 𝒬, E₀, r, a, sh, -, hk, evalEqFderiv⟩ := vb T D o C₀ m matInProof_16
+    obtain ⟨s, l, H, ν, 𝒬, E₀, r, a, sh, -, hk, argumentInProof_463⟩ := vb T D o C₀ m matInProof_16
     let e := (Fintype.equivFin {j // (a j).u ≠ 0}).symm
     refine ⟨s, l, H, ν, 𝒬, E₀, _, fun j => a (e j), sh, fun j => (e j).2, fun i j => hk _ _, fun c p => ?_⟩
-    obtain ⟨k, b, b1Impl, b2Impl⟩ := evalEqFderiv c p
+    obtain ⟨k, b, b1Impl, b2Impl⟩ := argumentInProof_463 c p
     exact ⟨k, fun j => b (e j), fun j => b1Impl _, b2Impl.trans (Fintype.sum_of_injective (fun j => (e j).1)
       (Subtype.val_injective.comp e.injective) _ _ (fun j q => mul_eq_zero_of_right _ (not_not.1 fun z => q ⟨e.symm ⟨j, z⟩, by simp⟩))
         fun _ => rfl).symm⟩
@@ -41,7 +41,7 @@ theorem ackBound_2 (vb : spanSubmoduleZMod) (pt : FamIsAlgClosedCondition) : Int
       (∏ l ∈ insert q.2 q.1, m.z (ε.symm l)) ^ M = ∑ j, aeval (m.z ∘ ε.symm) (b j) * (a j).u ^ (k j + 1) := fun q => by
     by_cases h : q.1 ∈ C.𝒯 3
     · obtain ⟨c, p, v⟩ := c2 _ h q.2
-      obtain ⟨_, b, b1Impl, b2Impl⟩ := evalEqFderiv c p
+      obtain ⟨_, b, b1Impl, b2Impl⟩ := argumentInProof_463 c p
       exact (mvPolynomialEqAeval_12 ε mulNotMemNonunits b1Impl b2Impl (prod_mem fun _ _ => idealEqTop _) v fun j => k j + 1).imp fun _ h => h.imp fun _ h _ => h
     · exact ⟨0, 0, (absurd · h)⟩
   choose M b hb using V

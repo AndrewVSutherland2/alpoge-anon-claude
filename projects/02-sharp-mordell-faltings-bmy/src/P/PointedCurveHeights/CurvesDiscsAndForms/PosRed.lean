@@ -36,8 +36,8 @@ theorem EffectiveCaseTorsionCondition.pNeNatDegree_2 (T : EffectiveCaseTorsionCo
 
 theorem goodRed (T : EffectiveCaseTorsionCondition) (back : LaurentSeriesOrderTheory.NumberFieldSubalgebraCondition_9) {g r : ℕ} {a b B : ℝ} (pos : 0 < g)
     (h : HeightWith g r a b B) : NumberFieldFinrankCondition_49 g r a b B := by
-  intro F E _ _ _ _ _ hr A S aevalEqAlgebraMap good m hm
-  obtain ⟨C, x, j, rfl, hx, rfl, red⟩ := T.pNeNatDegree_2 back pos aevalEqAlgebraMap
+  intro F E _ _ _ _ _ hr A S argumentInProof_446 good m hm
+  obtain ⟨C, x, j, rfl, hx, rfl, red⟩ := T.pNeNatDegree_2 back pos argumentInProof_446
   exact finitePlaceEqImage S ▸ h F E C x j _ hr rfl hx ((T.finitePlaceIffField C S).2 fun w hw => red w (good w hw)) m hm
 
 theorem smallInProof_6 (T : EffectiveCaseTorsionCondition) (placeDistinct : PointedCurveGoodReduction) {g r : ℕ} {a b B : ℝ} (pos : 0 < g) (h0 : 0 ≤ a)
@@ -45,11 +45,11 @@ theorem smallInProof_6 (T : EffectiveCaseTorsionCondition) (placeDistinct : Poin
   classical
   rintro F E _ _ _ _ _ C x j S hr rfl hx good m hm η θ h₁ h₂ h₃
   obtain ⟨S, rfl⟩ := FinitePlace.equivHeightOneSpectrum.finsetCongr.surjective S
-  obtain ⟨aevalEqAlgebraMap, reduce⟩ := placeDistinct F _ _ j pos (T.functionFieldGenusAndPoints F C).2.2.1 hx.1
+  obtain ⟨argumentInProof_446, reduce⟩ := placeDistinct F _ _ j pos (T.functionFieldGenusAndPoints F C).2.2.1 hx.1
   have hpos : 0 < small C.genus := by unfold small; positivity
   have hT : {w : FinitePlace F | w (small C.genus) ≠ 1}.Finite :=
     FinitePlace.hasFiniteMulSupport (K := F) (Nat.cast_ne_zero.mpr hpos.ne')
-  refine (h F E hr _ (S ∪ hT.toFinset) aevalEqAlgebraMap (fun w hw => ?_) m hm η θ h₁ h₂ h₃).trans
+  refine (h F E hr _ (S ∪ hT.toFinset) argumentInProof_446 (fun w hw => ?_) m hm η θ h₁ h₂ h₃).trans
     (mul_le_mul_of_nonneg_left ?_ (by positivity))
   · rw [Finset.mem_union, not_or, Set.Finite.mem_toFinset] at hw
     exact reduce w (not_not.mp hw.2) ((T.finitePlaceIffField C S).1 good w hw.1)
@@ -72,8 +72,8 @@ theorem computableCurves (T : EffectiveCaseTorsionCondition) (back : LaurentSeri
 
 theorem posRed (T : EffectiveCaseTorsionCondition) (back : LaurentSeriesOrderTheory.NumberFieldSubalgebraCondition_9) (good : NumberFieldCondition_18) (h : MilnorWood.IntermediateFieldAlgebraicClosure) : IntermediateFieldAlgebraicClosure := by
   intro F _ _ g pos
-  obtain ⟨A, -, -, aevalEqAlgebraMap, -⟩ := h F g pos
-  obtain ⟨C, x, j, rfl, -, -, red⟩ := T.pNeNatDegree_2 back pos aevalEqAlgebraMap
-  exact ⟨C, _, rfl, ⟨x⟩, (T.finitePlaceIffField C (good F _ A pos aevalEqAlgebraMap).toFinset).2 fun w hw => red w (by simpa using hw)⟩
+  obtain ⟨A, -, -, argumentInProof_446, -⟩ := h F g pos
+  obtain ⟨C, x, j, rfl, -, -, red⟩ := T.pNeNatDegree_2 back pos argumentInProof_446
+  exact ⟨C, _, rfl, ⟨x⟩, (T.finitePlaceIffField C (good F _ A pos argumentInProof_446).toFinset).2 fun w hw => red w (by simpa using hw)⟩
 
 end Arithmetic.SmoothCurve

@@ -65,9 +65,9 @@ theorem lowerSemicontinuousInProof : LowerSemicontinuous S.D := by
   refine lowerSemicontinuous_iff_isClosed_preimage.2 fun c =>
     isClosed_of_closure_subset fun x hx => ?_
   obtain ⟨y, hy, le⟩ := cBound_9 (S.inlConditionRep x) (c := c) fun ε hε => by
-    obtain ⟨x', hx', isOpenMemTarget⟩ := Metric.mem_closure_iff.1 hx ε hε
+    obtain ⟨x', hx', argumentInProof_479⟩ := Metric.mem_closure_iff.1 hx ε hε
     obtain ⟨y', hy', hD⟩ := S.inlConditionIdentity x'
-    exact ⟨x'.1, x'.2, y', hy', isOpenMemTarget, hD.trans_lt (lt_add_of_le_of_pos hx' hε)⟩
+    exact ⟨x'.1, x'.2, y', hy', argumentInProof_479, hD.trans_lt (lt_add_of_le_of_pos hx' hε)⟩
   exact (S.csInfLeInlConditionLe hy).trans le
 theorem repLeastLe (a : ℝ≥0) (x : S.X) : S.D (S.inlConditionLeDist a x) ≤ S.D x := by
   obtain ⟨y, hy, hD⟩ := S.inlConditionIdentity x
@@ -81,13 +81,13 @@ theorem shortLipschitzWithLe (a : ℝ≥0) (x : S.X) : idealEqLog (S.inlConditio
   exact short
 theorem tendstoGtAtTop_11 (x : S.X) : Tendsto (fun a => S.inlConditionLeDist a x) atTop (𝓝 x) := by
   refine Metric.tendsto_atTop.2 fun ε hε => ?_
-  obtain ⟨x', hx', isOpenMemTarget⟩ := Metric.mem_closure_iff.1 x.2.2 (ε / 2) (half_pos hε)
+  obtain ⟨x', hx', argumentInProof_479⟩ := Metric.mem_closure_iff.1 x.2.2 (ε / 2) (half_pos hε)
   obtain ⟨a, ha⟩ := Set.mem_iUnion.1 hx'
   refine ⟨a + 1, fun a' ha' => ?_⟩
   have short := (lipschitzWithInProof_6 S a').dist_le_mul x.1 x'
   rw [xIdentity_65 ha ha', NNReal.coe_one, one_mul] at short
   exact (dist_triangle _ x' _).trans_lt
-    ((add_lt_add (short.trans_lt isOpenMemTarget) (dist_comm x.1 x' ▸ isOpenMemTarget)).trans_eq (add_halves ε))
+    ((add_lt_add (short.trans_lt argumentInProof_479) (dist_comm x.1 x' ▸ argumentInProof_479)).trans_eq (add_halves ε))
 theorem denseInProof_11 : Dense (⋃ a, S.integerStepWithin a) := fun x =>
   mem_closure_of_tendsto (S.tendstoGtAtTop_11 x)
     (.of_forall fun a => Set.mem_iUnion.2 ⟨2 * a, S.filterMemLam a x.1 x.2⟩)

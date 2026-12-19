@@ -109,14 +109,14 @@ theorem existsFiniteDimensionalFinrank (ld : DifferentiableOnMetricCondition_2) 
   obtain ⟨c₂, rk⟩ := CardMulLeLeDivIffMulLeTheory.rangeIffUniv e
   obtain ⟨c, hc⟩ := ((valuationSubringInProof.const e.factorial).mul ((((((valuationSubringInProof.idImpl.add (.const 2)).pow c₂).add ((valuationSubringInProof.const 2).mul ((valuationSubringInProof.const e).mul
     ((valuationSubringInProof.const e).mul .idImpl)))).add (.const 2)).pow c₁).pow e)).exists
-  refine ⟨c, fun n Q Q₁ w ν B t x δ b F E₀ q g d hF hb fd existsCastSubmatrix natDegreeBound h₀ logLeNatAbs => ?_⟩
-  obtain ⟨E, _, m, l⟩ := finiteDimensionalEqFinrank d E₀ hF hb fd existsCastSubmatrix natDegreeBound
+  refine ⟨c, fun n Q Q₁ w ν B t x δ b F E₀ q g d hF hb fd argumentInProof_466 natDegreeBound h₀ argumentInProof_481 => ?_⟩
+  obtain ⟨E, _, m, l⟩ := finiteDimensionalEqFinrank d E₀ hF hb fd argumentInProof_466 natDegreeBound
   have h := fun j => And.intro (h₀ j).2.2.2.1 (And.intro (h₀ j).2.2.1 (h₀ j).2.2.2.2)
   have z : ∀ j, (mvPolynomialPolynomial_2 j (q j)).map (ez x) ≠ 0 := fun j y => (h j).2.1 ((evalIdentity_98 _ x).symm.trans (by rw [y, Polynomial.coeff_zero]))
   have rtImpl : ∀ j f, ((mvPolynomialPolynomial_2 j (q j)).map (ez x)).eval f = 0 → SubmoduleMatrixCondition Q x f := fun j f =>
     polynomialNotForall (z j) (natDegreeLeTotalDegree_3.1.trans (h j).1) fun n => (natDegreeLeTotalDegree_3.2 n).trans (h j).1
   refine ⟨fun O o => ?_, fun σ => ?_⟩
-  · obtain ⟨f, r, a⟩ := logLeNatAbs.1 O
+  · obtain ⟨f, r, a⟩ := argumentInProof_481.1 O
     obtain ⟨ε, -, y⟩ := triImpl (δ := δ) (fun j => (h j).2) r
     have : (((Q.factorial ^ n * ν * Q.factorial : ℕ) : ℂ) • Matrix.of fun i j => δ i (f j) / f j).det ∈ O := by
       rw [Matrix.det_apply']
@@ -134,7 +134,7 @@ theorem existsFiniteDimensionalFinrank (ld : DifferentiableOnMetricCondition_2) 
       ((Polynomial.card_roots' _).trans (Polynomial.natDegree_map_le.trans (natDegreeLeTotalDegree_3.1.trans (h j).1)))).trans (by simp)))
     (fun i v => ar t δ _ _ _ _ d (rk _ t x (Q + Q₁) _ (fun j => algLeCard (h₀ j).2.1 le_add_self) ((Finset.mem_biUnion.1 (Finset.mem_product.1 v).2).elim fun j y =>
       algLeCard (rtImpl j _ (Polynomial.isRoot_of_mem_roots (Multiset.mem_toFinset.1 y.2))) le_self_add))) σ).imp fun S s => ⟨s.1, fun φ u v w' => ?_⟩
-  obtain ⟨f, r, a⟩ := logLeNatAbs.2 φ
+  obtain ⟨f, r, a⟩ := argumentInProof_481.2 φ
   obtain ⟨ε, e1, y⟩ := triImpl (δ := δ) (fun j => (h j).2) r
   have := Matrix.det_le (A := φ.toRingHom.mapMatrix (Matrix.of fun i j => δ i (f j) / f j)) (abv := NormedField.toAbsoluteValue ℂ)
     fun i j => s.2 φ u v w' (i, f j) (Finset.mem_product.2 ⟨Finset.mem_univ _, Finset.mem_biUnion.2 ⟨j, Finset.mem_univ _,

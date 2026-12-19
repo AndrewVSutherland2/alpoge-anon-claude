@@ -11,7 +11,7 @@ open Arithmetic.MilnorWood.Field Arithmetic.MilnorWood.PointedCurveNormalForms
 namespace arithmeticCondition_123
 open IsDedekindDomain
 
-section IsApproximateQuadraticRelation
+section Auxiliary
 variable {O : Type} [CommRing O] (G₀ : O[X])
 
 def distBound_4 : O[X][X] := X ^ 2 - C G₀
@@ -53,7 +53,7 @@ lemma idealBound_2 (r : AdjoinRoot (distBound_4 G₀)) :
   have := modByMonic_add_div p (distBound_4 G₀)
   linear_combination (-1 : O[X][X]) * this
 
-end IsApproximateQuadraticRelation
+end Auxiliary
 
 section Loc
 variable {R K L : Type} [CommRing R] [Field K] [Field L] (φ : R →+* K) (ψ : R →+* L)

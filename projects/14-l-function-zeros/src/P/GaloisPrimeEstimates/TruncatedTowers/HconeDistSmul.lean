@@ -52,15 +52,15 @@ theorem PairMemDomUpperData.spanGt {σ : Type} [Fintype σ] [DecidableEq σ] {ι
       _ ≤ 3 * sc.T := by linarith
   obtain ⟨L, hLdef⟩ : ∃ L : ℝ, L = Real.log (2 * S / e₀) := ⟨_, rfl⟩
   rw [← hLdef] at hL0Impl hL
-  obtain ⟨matrixInProof_38, hMatrixAlgebraMap⟩ : ∃ matrixInProof_38 : ℝ, matrixInProof_38 = N * G₀ + 2000 * N * S * L := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_485, hMatrixAlgebraMap⟩ : ∃ argumentInProof_485 : ℝ, argumentInProof_485 = N * G₀ + 2000 * N * S * L := ⟨_, rfl⟩
   have hSLImpl : S * L ≤ (3 * N * G₀) * (3 * sc.T) := mul_le_mul frameInProof_2 hL hL0Impl (by positivity)
-  have hMatrixIdentity_11 : 0 ≤ matrixInProof_38 := by
+  have hMatrixIdentity_11 : 0 ≤ argumentInProof_485 := by
     rw [hMatrixAlgebraMap]
     have h1 : 0 ≤ (N : ℝ) * G₀ := by positivity
     have h2 : 0 ≤ 2000 * (N : ℝ) * (S * L) := mul_nonneg (by positivity) (mul_nonneg hS0 hL0Impl)
     linarith
   have cardInProof_125 : (1 : ℝ) ≤ N * sc.T := by nlinarith
-  have hHt : matrixInProof_38 ≤ sc.G := by
+  have hHt : argumentInProof_485 ≤ sc.G := by
     have h1 : 2000 * (N : ℝ) * (S * L) ≤ 2000 * N * ((3 * N * G₀) * (3 * sc.T)) :=
       mul_le_mul_of_nonneg_left hSLImpl (by positivity)
     have h2 : (N : ℝ) * G₀ ≤ N ^ 2 * G₀ * sc.T := by
@@ -79,7 +79,7 @@ theorem PairMemDomUpperData.spanGt {σ : Type} [Fintype σ] [DecidableEq σ] {ι
     have := mul_le_mul_of_nonneg_left h1 (by positivity : (0 : ℝ) ≤ N)
     linarith
   have hG : (100 : ℝ) ≤ sc.G := hT.trans hIndepGt
-  have hΛ : 8 * S * N ^ 3 * matrixInProof_38 / (sc.e / 2) ^ 3 ≤ sc.ω.Λ := by
+  have hΛ : 8 * S * N ^ 3 * argumentInProof_485 / (sc.e / 2) ^ 3 ≤ sc.ω.Λ := by
     refine le_trans ?_ sc.hPowBound
     rw [div_le_iff₀ (by positivity), div_pow, div_pow]
     have hR : sc.G ^ 20 / sc.e ^ 20 * (sc.e ^ 3 / 2 ^ 3) = sc.G ^ 20 / (8 * sc.e ^ 17) := by
@@ -93,12 +93,12 @@ theorem PairMemDomUpperData.spanGt {σ : Type} [Fintype σ] [DecidableEq σ] {ι
     have hPowBound_4 : (N : ℝ) ^ 3 ≤ sc.G ^ 3 := pow_le_pow_left₀ (by positivity) hMulBound_25 3
     have hReal : S ≤ sc.G := by linarith
     have hPowEqMulLeMul_2 : S * N ^ 3 ≤ sc.G * sc.G ^ 3 := mul_le_mul hReal hPowBound_4 (by positivity) (by linarith)
-    have hCsubN : S * N ^ 3 * matrixInProof_38 ≤ sc.G * sc.G ^ 3 * sc.G := mul_le_mul hPowEqMulLeMul_2 hHt hMatrixIdentity_11 (by positivity)
-    have hX : 0 ≤ S * N ^ 3 * matrixInProof_38 := mul_nonneg (mul_nonneg hS0 (by positivity)) hMatrixIdentity_11
-    have h8Impl : S * N ^ 3 * matrixInProof_38 * sc.e ^ 17 ≤ sc.G * sc.G ^ 3 * sc.G * 1 := mul_le_mul hCsubN hPowEqPowLeOne_2 (by positivity) (by positivity)
+    have hCsubN : S * N ^ 3 * argumentInProof_485 ≤ sc.G * sc.G ^ 3 * sc.G := mul_le_mul hPowEqMulLeMul_2 hHt hMatrixIdentity_11 (by positivity)
+    have hX : 0 ≤ S * N ^ 3 * argumentInProof_485 := mul_nonneg (mul_nonneg hS0 (by positivity)) hMatrixIdentity_11
+    have h8Impl : S * N ^ 3 * argumentInProof_485 * sc.e ^ 17 ≤ sc.G * sc.G ^ 3 * sc.G * 1 := mul_le_mul hCsubN hPowEqPowLeOne_2 (by positivity) (by positivity)
     have mvPolynomialInProof_45 : 0 ≤ sc.G ^ 5 := by positivity
     have hMDivisibility := mul_le_mul_of_nonneg_right hPowIdentity_95 mvPolynomialInProof_45
-    have e1 : 8 * S * N ^ 3 * matrixInProof_38 * (8 * sc.e ^ 17) = 64 * (S * N ^ 3 * matrixInProof_38 * sc.e ^ 17) := by ring
+    have e1 : 8 * S * N ^ 3 * argumentInProof_485 * (8 * sc.e ^ 17) = 64 * (S * N ^ 3 * argumentInProof_485 * sc.e ^ 17) := by ring
     have e2 : sc.G * sc.G ^ 3 * sc.G * 1 = sc.G ^ 5 := by ring
     have e3Impl : sc.G ^ 15 * sc.G ^ 5 = sc.G ^ 20 := by ring
     rw [e1]

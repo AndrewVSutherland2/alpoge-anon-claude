@@ -142,11 +142,11 @@ theorem polynomialMonic_2 (model : NumberFieldWeierstrassCurveCondition_32) (com
   intro n J K _ _ P x y T hJImpl hPolynomialMembership hsmoothInProof hmodImpl hd hprim hm hz
   have hi : Irreducible P := irreducible hm hmodImpl
   have hexpImpl : 1 ≤ exp (J / (n + 1)) := one_le_exp (by positivity)
-  have mvPolynomialLeFinrank : ∀ B : ℕ, T.card ≤ B → B ≤ G' n → (T.card : ℝ) ≤ G' n * exp (J / (n + 1)) := fun B h1 h2 =>
+  have argumentInProof_491 : ∀ B : ℕ, T.card ≤ B → B ≤ G' n → (T.card : ℝ) ≤ G' n * exp (J / (n + 1)) := fun B h1 h2 =>
     calc (T.card : ℝ) ≤ G' n := by exact_mod_cast h1.trans h2
       _ ≤ G' n * exp (J / (n + 1)) := le_mul_of_one_le_right (Nat.cast_nonneg _) hexpImpl
   by_cases hg : 2 ≤ functionFieldGenus ℚ K
-  · refine mvPolynomialLeFinrank (G (n + 1)) ?_ (hG.le (hG.1.powBoundInProof_4 (i := 1) (by simpa using hG.1.add_le_iterate 1 n)) (by norm_num))
+  · refine argumentInProof_491 (G (n + 1)) ?_ (hG.le (hG.1.powBoundInProof_4 (i := 1) (by simpa using hG.1.add_le_iterate 1 n)) (by norm_num))
     have hsetImpl := high n ℚ K P x y hPolynomialMembership hg hmodImpl hd hprim
     rw [Module.finrank_self] at hsetImpl
     have hsub : (↑T : Set (ℚ × ℚ)) ⊆ {p : ℚ × ℚ | P.evalEval p.1 p.2 = 0} := fun z hzT => (hz z hzT).2.2
@@ -156,7 +156,7 @@ theorem polynomialMonic_2 (model : NumberFieldWeierstrassCurveCondition_32) (com
   have hg1 : functionFieldGenus ℚ K = 1 := by omega
   have hpos : 0 < P.natDegree := hmodImpl.natDegree_pos
   by_cases hsingImpl : ∀ z ∈ T, (derivative P).evalEval z.1 z.2 = 0
-  · refine mvPolynomialLeFinrank (16 * n ^ 3) ?_ (hG.le (cardLeAnalyticAt hG.1 n) (by norm_num))
+  · refine argumentInProof_491 (16 * n ^ 3) ?_ (hG.le (cardLeAnalyticAt hG.1 n) (by norm_num))
     have hNeInProof : derivative P ≠ 0 := fun h => hpos.ne' (derivative_eq_zero.1 h)
     have hlt : (derivative P).natDegree < P.natDegree := natDegree_derivative_lt hpos.ne'
     have hcoeff : ∀ i, ((derivative P).coeff i).natDegree ≤ n := by

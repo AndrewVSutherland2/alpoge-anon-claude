@@ -27,9 +27,9 @@ theorem existsSubmodule_26 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   obtain ⟨d, d0, hd, h⟩ := H D D' r r' M M' w w' z z' Δ β β' lam mvPolynomialInProof_1020 B _ ν l l' m m' b L1 hValuePos_28 e e' (finsuppAntidiagIffDegree a) (finsuppAntidiagIffDegree a')
   obtain ⟨d', hslInProof, hd', h'⟩ := H D' D r' r M' M w' w z' z Δ β' β mvPolynomialInProof_1020 lam B _ ν l' l m' m b (mul_pos (pow_pos L1 2) (mvPolynomialInProof D)) hValuePos_28 e' e
     (finsuppAntidiagIffDegree a') (finsuppAntidiagIffDegree a)
-  refine ⟨d * d', mul_ne_zero d0 hslInProof, monoLeRfl_2 hd hd' le, fun α i totalDegreeIffEval c1 c2 => ?_⟩
-  obtain ⟨α', i', hAddEqCastLe, i1Impl, i2Impl⟩ := subsemiringDepEqMul i totalDegreeIffEval L1
-  obtain ⟨J, t⟩ := existsSubringAevalIff jac i totalDegreeIffEval inlInr_2 a.1 a'.1
+  refine ⟨d * d', mul_ne_zero d0 hslInProof, monoLeRfl_2 hd hd' le, fun α i argumentInProof_518 c1 c2 => ?_⟩
+  obtain ⟨α', i', hAddEqCastLe, i1Impl, i2Impl⟩ := subsemiringDepEqMul i argumentInProof_518 L1
+  obtain ⟨J, t⟩ := existsSubringAevalIff jac i argumentInProof_518 inlInr_2 a.1 a'.1
   obtain ⟨J', t'⟩ := existsSubringAevalIff jac i' hAddEqCastLe L1 a'.1 a.1
   obtain ⟨ρ, hρ⟩ := IsAlgClosed.exists_pow_nat_eq (mvPolynomialInProof_1020 ^ w / lam ^ w') e'.pos.2.2.2.1
   have c3Impl := submoduleSpanMonoGt c2 t'.on.1 t'.on.2

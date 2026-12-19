@@ -161,7 +161,7 @@ theorem evalIdentity_39 (E : RankMatrixCondition D M w z Δ) (S : IsSymmSubCondi
     have := evalIff_5.1 hF _ ⟨y, hy, l, rfl⟩
     rw [evalIdentity_19] at this
     simpa only [eval_X, Sum.elim_inl, pow_mul] using this
-theorem subalgebraInProof_5.evalDistinct [Fintype σ] (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (E : RankMatrixCondition D M w z Δ) (S : IsSymmSubCondition M w z wt u ι) :
+theorem subalgebraInProof_5.evalDistinct [Fintype σ] (bs : SubringBaseCondition) (argumentInProof_518 : IdealMvPolynomialCondition_14) (E : RankMatrixCondition D M w z Δ) (S : IsSymmSubCondition M w z wt u ι) :
     ZcImpl D.X wt u ⊆ closure (addSubgroupLam D.X wt u) := by
   classical
   intro v hvImpl
@@ -180,7 +180,7 @@ theorem subalgebraInProof_5.evalDistinct [Fintype σ] (bs : SubringBaseCondition
   obtain ⟨i, hi⟩ := Function.ne_iff.1 (valueNeZero_12 E AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨j, hj⟩ := Function.ne_iff.1 (b.model.ne _ AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨T, t1, t2⟩ := b.model.aevalIdentity_3 _ AutomorphicForms.P.mvPolynomialEqSum
-  have h1 := totalDegreeIffEval _ _ (RingHom.ker_isPrime (polynomialMvPolynomial_6 D.X w' u')) (X (.inl (ι i)) * X (.inr j) * ∏ i ∈ T, X (.inr i)) (fun h => by
+  have h1 := argumentInProof_518 _ _ (RingHom.ker_isPrime (polynomialMvPolynomial_6 D.X w' u')) (X (.inl (ι i)) * X (.inr j) * ∏ i ∈ T, X (.inr i)) (fun h => by
     have := evalIff_5.1 h _ ⟨_, AutomorphicForms.P.mvPolynomialEqSum, 1, rfl⟩
     simp only [map_mul, map_prod, eval_X, one_pow, one_mul, hu', Sum.elim_inl, Sum.elim_inr, S.eq] at this
     exact mul_ne_zero (mul_ne_zero hi hj) t2 this) (show v' ∈ _ from fun P hP => v1 P (evalIff_5.1 hP))
@@ -190,7 +190,7 @@ theorem subalgebraInProof_5.evalDistinct [Fintype σ] (bs : SubringBaseCondition
   simp only [map_mul, map_prod, eval_X] at h2
   exact subringIdentityDistinct S b.model (fun j f => (hk j f).1) (fun P hP => hx.1 P (evalIff_5.2 hP)) (left_ne_zero_of_mul (left_ne_zero_of_mul h2))
     (fun e => right_ne_zero_of_mul (left_ne_zero_of_mul h2) (congrFun e j)) ⟨T, t1, right_ne_zero_of_mul h2⟩
-theorem subalgebraInProof_5.comapIdentity_2 [Fintype σ] (bs : SubringBaseCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (E : RankMatrixCondition D M w z Δ) (S : IsSymmSubCondition M w z wt u ι) {P : MvPolynomial σ ℂ} {j : ℕ}
+theorem subalgebraInProof_5.comapIdentity_2 [Fintype σ] (bs : SubringBaseCondition) (argumentInProof_518 : IdealMvPolynomialCondition_14) (E : RankMatrixCondition D M w z Δ) (S : IsSymmSubCondition M w z wt u ι) {P : MvPolynomial σ ℂ} {j : ℕ}
     (hP : IsWeightedHomogeneous wt P j) (h : IsCompactSubMembershipCondition M z j fun y => eval (u y) P) {v : σ → ℂ} (hvImpl : v ∈ ZcImpl D.X wt u)
     (h0 : eval v P ≠ 0) : v ∈ addSubgroupLam D.X wt u := by
   have p0 := norm_pos_iff.2 h0
@@ -221,7 +221,7 @@ theorem subalgebraInProof_5.comapIdentity_2 [Fintype σ] (bs : SubringBaseCondit
     rw [e] at a2 ⊢
     rw [nz] at a2
     exact ⟨(x, _), ⟨hx, mem_closedBall_zero_iff.2 ((le_div_iff₀ δ0).2 ((mul_le_mul_of_nonneg_left (hδ x hx)
-      (norm_nonneg _)).trans a2.le))⟩, rfl⟩) (hO.inter_closure ⟨⟨e0, lt_add_one _⟩, c.evalDistinct bs totalDegreeIffEval E S hvImpl⟩)
+      (norm_nonneg _)).trans a2.le))⟩, rfl⟩) (hO.inter_closure ⟨⟨e0, lt_add_one _⟩, c.evalDistinct bs argumentInProof_518 E S hvImpl⟩)
   exact ⟨p.1, k1Impl hp.1, p.2, e.symm⟩
 
 end PureShimura.AlgebraicCoordinates.K

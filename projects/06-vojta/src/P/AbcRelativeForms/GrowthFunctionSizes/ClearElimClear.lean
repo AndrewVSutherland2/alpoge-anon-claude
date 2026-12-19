@@ -47,8 +47,8 @@ theorem trueGt_3 (a : ℕ) : IdealMvPolynomialCondition_23 a (existsLogCard a 6)
     (leaf (unfoldPass AbcPolynomialMethod.cardConditionArithmetic_2 blockSizeInProof) 0)
   have st := hstepWide a _ _ (up 2 3 (by norm_num)) matrixEqFinitePlace wi (leaf s.algebra 1) (leaf s.short 1)
     (leaf s.formallySmoothIsLocalRing 1)
-  have measureInProof_2 := hstepNumBound a _ _ (up 3 4 (by norm_num)) (leaf s.numBoundInProof 2) (leaf s.formallySmoothIsLocalRing 2) st
-  have aevalMemSubmodule := trueGtMerge a _ _ (up 4 5 (by norm_num)) measureInProof_2 (leaf s.merge 3) (leaf s.matrixCard 3)
+  have argumentInProof_487 := hstepNumBound a _ _ (up 3 4 (by norm_num)) (leaf s.numBoundInProof 2) (leaf s.formallySmoothIsLocalRing 2) st
+  have aevalMemSubmodule := trueGtMerge a _ _ (up 4 5 (by norm_num)) argumentInProof_487 (leaf s.merge 3) (leaf s.matrixCard 3)
     (leaf s.input 3) (leaf s.formallySmoothIsLocalRing 3) (leaf s.height 3)
   have toPArithmeticAction := powBoundArithmetic a _ _ (up 0 1 (by norm_num))
   have de := hstepLogBound a _ _ (up 2 5 (by norm_num))

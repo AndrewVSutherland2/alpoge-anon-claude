@@ -105,11 +105,11 @@ theorem aMemIntermediateField (k1Impl : SiegelModularVarieties.F.submoduleMatrix
   obtain ⟨c, -⟩ := subringInProof_26 D
   obtain ⟨hN, kroneckerMapEqTrace⟩ := kroneckerMapEqTrace _ _ _ _ _ bs.model
   obtain ⟨i1Impl, i2Impl, i3Impl, i4Impl, powBoundInProof_12⟩ := n1 _ _ _ hN
-  obtain ⟨s0, evalEqFderiv⟩ := submoduleSubmoduleIdentity_3 D M κ θ 𝒯 m0 maxLeMaxRightMap bs
+  obtain ⟨s0, argumentInProof_463⟩ := submoduleSubmoduleIdentity_3 D M κ θ 𝒯 m0 maxLeMaxRightMap bs
   replace alg := alg D M κ θ 𝒯 m0 maxLeMaxRightMap bs
   choose 𝓡 mU r1 r2 using rel D M κ θ 𝒯 m0 maxLeMaxRightMap bs
   have mvPolynomialBound_2 : ∀ {Z}, SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) Z → Z ⊆ D.X := fun ⟨_, _, e⟩ _ u => (e.subset u).1
-  have valuationSubringValuation : ∀ {k} {P : MvPolynomial κ ℂ}, P.IsHomogeneous k → SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) {y ∈ D.X | eval (θ y) P = 0} :=
+  have argumentInProof_521 : ∀ {k} {P : MvPolynomial κ ℂ}, P.IsHomogeneous k → SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) {y ∈ D.X | eval (θ y) P = 0} :=
     fun {k P} h => ⟨{fun y => eval (θ y) P}, singleton_subset_iff.2 ⟨k, P, h, fun _ => trivial, rfl⟩, by simp⟩
   have differentiableOnGtEval : ∀ {W S}, IsLeast {S | submoduleInProof_61 D M S ∧ W ⊆ S} S → SiegelModularVarieties.F.defect D.X (isHomogeneousIdentity θ) (submoduleInProof_61 D M) W =
       (SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) S : ℤ) - SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) W := fun {W S} h => congrArg (fun k : ℕ => (k : ℤ) - SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) W)
@@ -157,7 +157,7 @@ theorem aMemIntermediateField (k1Impl : SiegelModularVarieties.F.submoduleMatrix
   obtain ⟨y₁, hy₁⟩ : Z₁.Nonempty := z1Impl.2.exists.elim fun n u => (op n).1.2.1.mono u
   obtain ⟨c₀, k, h, H, submoduleExpIdentity_4, a, B, g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ := idealIdentity D M κ θ 𝒯 m0 maxLeMaxRightMap bs c y₁ (mvPolynomialBound_2 z1Impl.1 hy₁)
   have hh : ∀ᶠ n in (𝒰 : Filter ℕ), ¬ W n ⊆ {y ∈ D.X | eval (θ y) h = 0} := Ultrafilter.eventually_not.2 fun u =>
-    g2 (z2Impl ⟨i1Impl _ _ z1Impl.1 (valuationSubringValuation g1), (z1Impl.2.and u).mono fun _ v => subset_inter v.1 v.2⟩ inter_subset_left hy₁).2.2
+    g2 (z2Impl ⟨i1Impl _ _ z1Impl.1 (argumentInProof_521 g1), (z1Impl.2.and u).mono fun _ v => subset_inter v.1 v.2⟩ inter_subset_left hy₁).2.2
   have h0 : ∀ y ∈ D.X, eval (θ y) h ≠ 0 → θ y c₀ ≠ 0 := fun y u v => by
     have := decayLog _ (c.bij.2 y u).1
     rw [(c.bij.2 y u).2.1] at this
@@ -171,7 +171,7 @@ theorem aMemIntermediateField (k1Impl : SiegelModularVarieties.F.submoduleMatrix
         f2).mono fun v' y z => y ((t2.subset z).2 _ f1))
   let φ := fun (l : Option (Fin m) × Option (Fin m) → FlipCondition D.n ℂ) (v : Fin c.N → ℂ) => primrecGtUnpair_2 (polynomialInProof_15 θ c₀ h (c.pt v)) (H v) l
   obtain ⟨a', F⟩ : ∃ a', IsOpenAnalyticOnNhdSpanCountableTo {v ∈ c.Ω | eval (θ (c.pt v)) h ≠ 0} φ submoduleExpIdentity_4 a' := matrixGt_59 _ (a := a) (B := B)
-    (isOpen_iff_mem_nhds.2 fun v u => (idealMembership_2 (valuationSubringValuation g1) v u.1 fun x => u.2 x.2).mono fun v' x =>
+    (isOpen_iff_mem_nhds.2 fun v u => (idealMembership_2 (argumentInProof_521 g1) v u.1 fun x => u.2 x.2).mono fun v' x =>
       ⟨x.1, fun y => x.2 ⟨(c.bij.1 _ x.1).1, y⟩⟩) (fun z u => by
       obtain ⟨y, y1Impl, y2, hRLeY⟩ := subgroupInProof_2 z fun f x => u f fun v m => x _ (c.bij.1 v m.1).1 m.2
       rw [← (c.bij.2 y y1Impl).2.1] at y2 hRLeY
@@ -205,7 +205,7 @@ theorem aMemIntermediateField (k1Impl : SiegelModularVarieties.F.submoduleMatrix
     obtain ⟨⟨U, y, o, eSImpl⟩, sub⟩ := (hS n).1
     obtain ⟨f1, f2⟩ := i2Impl _ (i1Impl _ _ hV.1 (s0.1 _ (hS n).1.1).1)
     obtain ⟨f3Impl, f4⟩ := i3Impl _ ((f1.diff (t := {W n})).insert {y ∈ D.X | eval (θ y) h = 0}) (by
-      rintro _ (rfl | u); exacts [valuationSubringValuation g1, u.1.1.1.1])
+      rintro _ (rfl | u); exacts [argumentInProof_521 g1, u.1.1.1.1])
     have constantCoeffEqAdd := subset_sUnion_of_mem (mem_insert {y ∈ D.X | eval (θ y) h = 0}
       ({Y | Maximal (fun Y => SiegelModularVarieties.F.Subvariety D.X (isHomogeneousIdentity θ) Y ∧ Y ⊆ V ∩ S n) Y} \ {W n}))
     have sc := sec D M κ θ 𝒯 m0 maxLeMaxRightMap bs c (W n) _ c₀ U y (op n).1 f3Impl (fun u => by
@@ -251,15 +251,15 @@ theorem aMemIntermediateField (k1Impl : SiegelModularVarieties.F.submoduleMatrix
     fun t u => (c.bij.1 _ (b3Impl t u).1.1).1, t₀, b0Impl, fun e => b2Impl (congrArg (totalDegreeEqAeval θ c₀) e)⟩
   have valueNeZero_6 := fun t u => (decayLog _ (b3Impl t u).1.1 (b3Impl t u).1.2).1
   obtain ⟨U, o, u1, primrecGtUnpair⟩ := as D M κ θ 𝒯 m0 maxLeMaxRightMap bs _ c₀ constantCoeffEqAlgebraMap valueNeZero_6
-  have natDegreeEqEval : ∀ p : Fin D.n × Fin D.n, ∃ f : MvPolynomial (Fin m) ℂ, ∀ z, eval z f = fderivGt l₀ z p.1 p.2 := fun p =>
+  have argumentInProof_493 : ∀ p : Fin D.n × Fin D.n, ∃ f : MvPolynomial (Fin m) ℂ, ∀ z, eval z f = fderivGt l₀ z p.1 p.2 := fun p =>
     ⟨∑ a : Option (Fin m) × Option (Fin m), a.1.elim 1 X * a.2.elim 1 X * C (l₀ a p.1 p.2), fun z => by
       simp only [fderivGt, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, map_sum, map_mul, eval_C]
       exact Finset.sum_congr rfl fun ⟨a, a'⟩ _ => by cases a <;> cases a' <;> simp⟩
-  have hq : SiegelModularVarieties.OpensDifferentiableAtToMulData (SiegelModularVarieties.existsNeZeroInjective fun t => fderivGt l₀ fun i => β t (.inr (.inl i))) := fun p => (natDegreeEqEval p).elim fun f e =>
+  have hq : SiegelModularVarieties.OpensDifferentiableAtToMulData (SiegelModularVarieties.existsNeZeroInjective fun t => fderivGt l₀ fun i => β t (.inr (.inl i))) := fun p => (argumentInProof_493 p).elim fun f e =>
     DifferentiableOn.congr (fun t u => (analyticOnNhdGtMvPolynomial (γ := fun t i => β t (.inr (.inl i)))
       (fun i => analyticAt_pi_iff.1 (b1Impl t u) _) f).differentiableAt.differentiableWithinAt) fun t _ => (e _).symm
   have elimBound_4 := primrecGtUnpair _ b (metricBall D _ _ _ constantCoeffEqAlgebraMap hq (fun t u => (zc l₀ _ (b3Impl t u).1.1 (b3Impl t u).1.2 (b3Impl t u).2).2)
-    ((t1 _ _ _ (fun t i => β t (.inr (.inl i))) _ (fun i => hβ _) hq (cardBound_26 _)).2 fun p => (natDegreeEqEval p).elim fun f e =>
+    ((t1 _ _ _ (fun t i => β t (.inr (.inl i))) _ (fun i => hβ _) hq (cardBound_26 _)).2 fun p => (argumentInProof_493 p).elim fun f e =>
       ⟨Polynomial.X - Polynomial.C f, ⟨0, Metric.mem_ball_self one_pos, ((Polynomial.monic_X_sub_C f).map _).ne_zero⟩,
         fun t _ => by simp [e, SiegelModularVarieties.existsNeZeroInjective]⟩)) b4Impl
   rw [Fintype.card_fin, r1 U _ o] at elimBound_4
@@ -292,9 +292,9 @@ theorem aMemIntermediateField (k1Impl : SiegelModularVarieties.F.submoduleMatrix
     fun y x => (i2Impl _ (i1Impl _ _ hV.1 (alg U y x.1).1.1)).1.countable
   have comapIffValuation : ∀ E, SiegelModularVarieties.F.Subvariety D.X (isHomogeneousIdentity θ) E → (∃ y ∈ E, θ y c₀ ≠ 0) → ∀ 𝒟 ⊆ 𝒞, (∀ y ∈ E, θ y c₀ ≠ 0 → y ∈ ⋃₀ 𝒟) →
       ∃ C ∈ 𝒟, E ⊆ C := fun E e1 ⟨y, e2, e3Impl⟩ 𝒟 e4 e5 => by
-    obtain ⟨C, rfl | x, x'⟩ := evalEqFderiv E _ e1 ((mvPolynomialBound.mono e4).insert {y ∈ D.X | eval (θ y) (X c₀) = 0}) (by
+    obtain ⟨C, rfl | x, x'⟩ := argumentInProof_463 E _ e1 ((mvPolynomialBound.mono e4).insert {y ∈ D.X | eval (θ y) (X c₀) = 0}) (by
       rintro _ (rfl | x)
-      exacts [valuationSubringValuation (isHomogeneous_X ℂ c₀), (mem_iUnion₂.1 (e4 x)).elim fun _ z => z.2.1.1.1]) fun y x => by
+      exacts [argumentInProof_521 (isHomogeneous_X ℂ c₀), (mem_iUnion₂.1 (e4 x)).elim fun _ z => z.2.1.1.1]) fun y x => by
         rw [sUnion_insert]
         exact or_iff_not_imp_left.2 fun z => e5 y x fun z' => z ⟨mvPolynomialBound_2 e1.1 x, (eval_X _).trans z'⟩
     exacts [absurd ((eval_X _).symm.trans (x' e2).2) e3Impl, ⟨C, x, x'⟩]

@@ -160,19 +160,19 @@ theorem injectiveIdentity (cardEqNatDegree : PolynomialIsIntegralCondition) (vEq
       exact Nat.cast_le.2 (by omega)) (adjoin_le_iff.2 fun z m => m.1)) l fun z m => m.2).trans
         (h₁ ▸ pow_le_pow_mul_of_le ((add_assoc q₁ H 2).trans_le (addLePow_3 (W := E + 2) (by omega) b₁ (addBound_15 (by omega) (H + 2)))) _)
   refine ⟨(addSubmonoidInProof_2 _ hSupLeSupRightIdentity).trans (Nat.pow_le_pow_right (by omega) (by omega)), fun y' U' B β e e' ψ p p' x' divisorsInProof_3 δ' N gp ex ⟨M', m', hAddEqCastLe⟩
-    mapDomainEqDegree pp hMulEqSubEqZero c3Impl ⟨g, g1, g0Impl, j, grImpl⟩ lamGt_3 ⟨g', subalgebraCoreCondition, mInProof_2, j', hClsIdentity⟩ ir hN => ?_⟩
+    argumentInProof_483 pp hMulEqSubEqZero c3Impl ⟨g, g1, g0Impl, j, grImpl⟩ lamGt_3 ⟨g', subalgebraCoreCondition, mInProof_2, j', hClsIdentity⟩ ir hN => ?_⟩
   obtain ⟨R', q₂, b₂, valuePosCastPosEq, kLeFinrank, -⟩ := cardEqNatDegree y U t E x' divisorsInProof_3 δ' lamGt_3
-  obtain ⟨sl, eL, mvPolynomialSubring, ε, μ, w, q₃, b₃, detBound⟩ := vEqZero_5 y U t B E q₁ e x 𝔱 δ R _ gp mapDomainEqDegree.fac.1 tr rtImpl
-  obtain ⟨sl', -, -, _, _, _, _, -, hSlFac⟩ := vEqZero_5 y U t B E q₂ e x' divisorsInProof_3 δ' R' _ gp mapDomainEqDegree.fac.1 lamGt_3 valuePosCastPosEq
-  obtain ⟨M, m, totalDegreeIffEval⟩ := gp.evalInProof_2.2
-  obtain ⟨psImpl, hPowEqMapPow_2, primrecGtEncode⟩ := psi y y' U U' β e e' ψ M M' gp.evalInProof_2.1.1 ex.1 mapDomainEqDegree totalDegreeIffEval hAddEqCastLe
+  obtain ⟨sl, eL, mvPolynomialSubring, ε, μ, w, q₃, b₃, detBound⟩ := vEqZero_5 y U t B E q₁ e x 𝔱 δ R _ gp argumentInProof_483.fac.1 tr rtImpl
+  obtain ⟨sl', -, -, _, _, _, _, -, hSlFac⟩ := vEqZero_5 y U t B E q₂ e x' divisorsInProof_3 δ' R' _ gp argumentInProof_483.fac.1 lamGt_3 valuePosCastPosEq
+  obtain ⟨M, m, argumentInProof_518⟩ := gp.evalInProof_2.2
+  obtain ⟨psImpl, hPowEqMapPow_2, primrecGtEncode⟩ := psi y y' U U' β e e' ψ M M' gp.evalInProof_2.1.1 ex.1 argumentInProof_483 argumentInProof_518 hAddEqCastLe
   obtain ⟨c0, subringInProof_18, hSubring_10⟩ := primrecGtEncode _ R sl
   obtain ⟨l, hl⟩ : ∃ l, l = [q₁, q₂, q₃, c₃ * M ^ 2, c₃ * M' ^ 2 * g, c₃ * M' ^ 2 * g', k, k', 5, p * p',
     (discr ↥(L ⊓ existsEncArr ⊔ F')).natAbs + (discr ↥(L ⊔ (L ⊓ existsEncArr ⊔ F'))).natAbs] := ⟨_, rfl⟩
   have mvPolynomialIff : ∀ D : Dt, 0 < (2 * c).factorial * (killingMatrix D.L ℤ).det.natAbs := fun D => mul_pos (Nat.factorial_pos _) (Int.natAbs_pos.2
     fun z => PureShimura.L.detNeZero (R := ℚ) D.mem (by rw [← WeilRestrictionEmbeddings.aevalMatrixEq (Int.castRingHom ℚ), ← RingHom.mapMatrix_apply, ← RingHom.map_det, z, map_zero]))
   have q0 : 0 < l.prod := List.prod_pos (by
-    have := totalDegreeIffEval.1
+    have := argumentInProof_518.1
     have := hAddEqCastLe.1
     simp only [hl, List.forall_mem_cons]
     exact ⟨rtImpl.pt.2.1, valuePosCastPosEq.pt.2.1, detBound.ww.2.2.2.1, by positivity, by positivity, by positivity, hk ▸ mvPolynomialIff D, hk' ▸ mvPolynomialIff D', by omega,
@@ -195,7 +195,7 @@ theorem injectiveIdentity (cardEqNatDegree : PolynomialIsIntegralCondition) (vEq
     obtain ⟨s, o⟩ := Submodule.mem_span_singleton.1 ((R.dec y).2 i)
     rw [← mulVec_mulVec, ← o, mulVec_smul, (R.continuousLinearMapProj i).2.1]
   refine ⟨q, hq ▸ (List.prod_le_pow_card l ((B + E + p + p' + 2) ^ a₂) ?_).trans_eq (by rw [hl, pow_mul]; rfl),
-    ⟨⟨δ, δ', R, R', L, _, ε, μ, w, (3 + 4 * Complex.I) / 5, ⟨sD, gp.evalInProof_2.1.1, mapDomainEqDegree, pp, hMulEqSubEqZero, c3Impl, v10, ir, hN⟩,
+    ⟨⟨δ, δ', R, R', L, _, ε, μ, w, (3 + 4 * Complex.I) / 5, ⟨sD, gp.evalInProof_2.1.1, argumentInProof_483, pp, hMulEqSubEqZero, c3Impl, v10, ir, hN⟩,
     ⟨⟨⟨rtImpl.pt.1, q0, algebraMapInProof⟩, fun i => let ⟨a, b, c, d, e⟩ := rtImpl.pr i; ⟨a, xMemZmultiples b v1, fun x y => memOfValuationLeOne (c x y), fun x => memOfValuationLeOne (d x), e⟩,
       fun c a m z => ⟨(rtImpl.grImpl c a m z).1, fun j => memOfValuationLeOne ((rtImpl.grImpl c a m z).2 j)⟩⟩, ⟨⟨valuePosCastPosEq.pt.1, q0, valuePosCastPosEq.pt.2.2⟩, fun i =>
       ⟨(valuePosCastPosEq.pr i).1, xMemZmultiples (valuePosCastPosEq.pr i).2.1 v2, (valuePosCastPosEq.pr i).2.2⟩, valuePosCastPosEq.grImpl⟩, (finrank_sup_le _ _).trans

@@ -25,7 +25,7 @@ theorem IsAlgebraicCondition_2.aevalMemSubmodule {N : ℕ} {α : FlipCondition D
   have := h.det.isUnit.map (Rat.castHom ℝ)
   rw [RingHom.map_det] at this
   exact ⟨⟨this, matrixIdentity_14 h.hom⟩, h.hom.2⟩
-theorem imLmEqReLm {n m : ℕ} {V : CoeffConstantZeroCondition n} {a : Fin m → MatrixMvPolynomialCondition n ℤ} {E : ℝ} (E1Impl : 1 ≤ E) (aevalEqZero : m ≤ n) (b : ∀ l i, |(a l i : ℝ)| ≤ E)
+theorem imLmEqReLm {n m : ℕ} {V : CoeffConstantZeroCondition n} {a : Fin m → MatrixMvPolynomialCondition n ℤ} {E : ℝ} (E1Impl : 1 ≤ E) (argumentInProof_447 : m ≤ n) (b : ∀ l i, |(a l i : ℝ)| ≤ E)
     (li : LinearIndependent ℚ fun l => zeroLocusGt (a l)) (sp : V ≤ Submodule.span ℚ (Set.range fun l => zeroLocusGt (a l))) {μ : Fin m → ℕ}
     (argumentInProof_443 : ∀ l, 0 < μ l) {ξ : MatrixMvPolynomialCondition n ℂ} (h : ξ ∈ integralBound V) : ∃ w : Fin m → ℂ, (∑ l, (w l * μ l) • fun i => (a l i : ℂ)) = ξ ∧
       ‖w‖ ≤ n * (n.factorial * E ^ n) * ‖ξ‖ := by
@@ -36,7 +36,7 @@ theorem imLmEqReLm {n m : ℕ} {V : CoeffConstantZeroCondition n} {a : Fin m →
   obtain ⟨c, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℂ).1 (le h)
   refine ⟨fun l => c l / μ l, Finset.sum_congr rfl fun l _ => by rw [div_mul_cancel₀ _ (Nat.cast_ne_zero.2 (argumentInProof_443 l).ne')],
     le_trans ((pi_norm_le_iff_of_nonneg (norm_nonneg c)).2 fun l => ?_) ((normLeFactorial_3 a E1Impl b li c).trans (mul_le_mul_of_nonneg_right
-      (mul_le_mul (Nat.cast_le.2 aevalEqZero) (mul_le_mul (Nat.cast_le.2 (Nat.factorial_le aevalEqZero)) (pow_le_pow_right₀ E1Impl aevalEqZero) (by positivity)
+      (mul_le_mul (Nat.cast_le.2 argumentInProof_447) (mul_le_mul (Nat.cast_le.2 (Nat.factorial_le argumentInProof_447)) (pow_le_pow_right₀ E1Impl argumentInProof_447) (by positivity)
         (by positivity)) (by positivity) (by positivity)) (norm_nonneg _)))⟩
   rw [norm_div, Complex.norm_natCast]
   exact (div_le_self (norm_nonneg _) (Nat.one_le_cast.2 (argumentInProof_443 l))).trans (norm_le_pi_norm c l)
@@ -56,7 +56,7 @@ theorem existsMvPolynomialSingle (c : MatrixIsOpenConvexIsConnectedData D) : ∃
     (4 * X ^ 2) * (C ε⁻¹ + C K * X) + C (D.n : ℝ) * (C (D.n.factorial : ℝ) * X ^ D.n) * (C (D.n : ℝ) * (C |S| * X) * (C (c.N : ℝ) * C |B| *
       (X * (C (c.N : ℝ) * (C (c.N.factorial : ℝ) * (6 * X) ^ c.N) * C (D.n : ℝ))))))
   simp only [eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_ofNat, eval_one] at hk
-  refine ⟨k, fun κ _ θ V y E Y m a E2 h y1Impl hMap_4 aevalEqZero ha li sp hu => ?_⟩
+  refine ⟨k, fun κ _ θ V y E Y m a E2 h y1Impl hMap_4 argumentInProof_447 ha li sp hu => ?_⟩
   replace hk := hk E E2
   have E1Impl : 1 ≤ E := one_le_two.trans E2
   have subalgebraInProof_4 : 0 < E := one_pos.trans_le E1Impl
@@ -75,7 +75,7 @@ theorem existsMvPolynomialSingle (c : MatrixIsOpenConvexIsConnectedData D) : ∃
   rw [Finset.card_univ, Fintype.card_fin] at mvPolynomialPowerSeries toLocInProof_2
   have frameIsForm := (FamImpl.const (by positivity) fun i j => (gb i j).2).mul ((mvPolynomialPowerSeries.mono (K' := (D.n * (2 * E ^ 2) + 1) ^ D.n)
     ((pow_le_pow_left₀ (by positivity) (le_add_of_nonneg_right zero_le_one) m).trans (pow_le_pow_right₀
-      (le_add_of_nonneg_left (by positivity)) aevalEqZero))).mul (FamImpl.const (by positivity) fun i j => (gb i j).1))
+      (le_add_of_nonneg_left (by positivity)) argumentInProof_447))).mul (FamImpl.const (by positivity) fun i j => (gb i j).1))
   have eA : ∀ w : Fin m → ℂ, g'.map ofReal * ((∑ l, (w l * μ l) • ad D.L ℂ fun i => (a l i : ℂ)) * g.map ofReal) =
       ad D.L ℂ (g'.map ofReal *ᵥ ∑ l, (w l * μ l) • fun i => (a l i : ℂ)) := fun w => by
     rw [MvPolynomialIsHomogeneousCondition.singleIdentity_3 (ofRealInProof ra'.1).2 (ofRealEqOne_2 e'), sumIdentity_2, mul_assoc]
@@ -117,11 +117,11 @@ theorem existsMvPolynomialSingle (c : MatrixIsOpenConvexIsConnectedData D) : ∃
       (by rw [hJImpl]; ring)
   obtain ⟨I', hI⟩ := normIdentity_20 _ (finrankEqMinpolyIdentity_2 h) Λ fun ξ m z => norm_le_zero_iff.1 ((lb ξ m).trans_eq (by rw [z, norm_zero, mul_zero]))
   have en : (D.minpolyIdentity V y : ℝ) ≤ D.n := Nat.cast_le.2 ((finrankEqMinpolyIdentity_2 h).symm.trans_le ((Submodule.finrank_le _).trans_eq (Module.finrank_fin_fun ℂ)))
-  refine ⟨m, Fin.cons i₀ (I₀ ∘ I'), fun z => U (Φ (instMulIdentityCard (g'.map ofReal * (P z * g.map ofReal)))) ∘ I', aevalEqZero,
+  refine ⟨m, Fin.cons i₀ (I₀ ∘ I'), fun z => U (Φ (instMulIdentityCard (g'.map ofReal * (P z * g.map ofReal)))) ∘ I', argumentInProof_447,
     differentiableOn_pi.2 fun i => differentiableOn_pi.1 c2 (I' i), fun z hz => (pi_norm_le_iff_of_nonneg zero_le_three).2 fun i =>
       (norm_le_pi_norm _ (I' i)).trans (ub _ (c1 z hz).2.2), fun τ => ?_, fun ν Q LatticeSubmoduleCondition hz => ?_⟩
   · obtain ⟨ξ, x1, x2Impl, powBoundInProof_2⟩ := hI τ
-    obtain ⟨w, w1Impl, w2Impl⟩ := imLmEqReLm E1Impl aevalEqZero (fun l => (ha l).2.1) li sp (fun l => (hc l).sz.1) x1.1
+    obtain ⟨w, w1Impl, w2Impl⟩ := imLmEqReLm E1Impl argumentInProof_447 (fun l => (ha l).2.1) li sp (fun l => (hc l).sz.1) x1.1
     have d := ((ContinuousLinearMap.pi fun i => (ContinuousLinearMap.proj (I' i) : (Fin c.N → ℂ) →L[ℂ] ℂ)).hasFDerivAt.comp 0
       (c2.differentiableAt (ball_mem_nhds _ (inv_pos.2 submoduleInProof_24))).hasFDerivAt).fderiv
     refine ⟨w, (congrArg (· w) d).trans ((congrArg (· ∘ I') ((c3Impl w).trans (congrArg Λ w1Impl))).trans x2Impl), w2Impl.trans
@@ -139,7 +139,7 @@ theorem existsMvPolynomialSingle (c : MatrixIsOpenConvexIsConnectedData D) : ∃
   rw [submoduleGt_4, mulVec_mulVec, ← mul_assoc g, e, one_mul, ← mulVec_mulVec D.y₀, hg] at p
   have nz := (primrecGtUnpair _ powMemAddSubmonoid).1
   have IsNoetherianRingIsAlgebraicCondition : (1 : ℝ) ≤ Q ^ Y := one_le_pow₀ (Nat.one_le_cast.2 LatticeSubmoduleCondition)
-  refine ⟨α, N, n1.trans ((pow_le_pow_right₀ (one_le_pow₀ (one_le_mul_of_one_le_of_one_le IsNoetherianRingIsAlgebraicCondition (one_le_pow₀ E1Impl))) aevalEqZero).trans
+  refine ⟨α, N, n1.trans ((pow_le_pow_right₀ (one_le_pow₀ (one_le_mul_of_one_le_of_one_le IsNoetherianRingIsAlgebraicCondition (one_le_pow₀ E1Impl))) argumentInProof_447).trans
     (pow_le_pow_left₀ (by positivity) (pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left
       (by linarith only [hk, t1, t2, t3Impl, univPiFinset]) (by positivity)) 2) _)), n2Impl, powBoundInProof_3 y (by rw [sub_self]; exact zero_mem _), ?_⟩
   rw [hU, ← p]

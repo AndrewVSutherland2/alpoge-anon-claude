@@ -158,13 +158,13 @@ theorem distIdentity_6 (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMu
   have t3Impl : ∀ q ∈ fromBlocksIdentity D p ρ', D.FiniteDimensionalStarCondition q → ∀ᶠ σ in finrankEqProd, N.ComapIdentitySubmoduleCondition D (u σ) q (d q σ).y' := fun q m c => by
     have e0 := (((continuous_id.matrix_mulVec continuous_const).tendsto' 1 p (one_mulVec p)).eventually
       (eventually_nhdsWithin_iff.1 (o' p subalgebraUnits).2)).eventually_nhds
-    obtain ⟨t, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := (((((continuousGtExp (ad D.L ℝ q)).tendsto' 0 1 (by rw [zero_smul, NormedSpace.exp_zero])).eventually
+    obtain ⟨t, univPiFinset, argumentInProof_482⟩ := (((((continuousGtExp (ad D.L ℝ q)).tendsto' 0 1 (by rw [zero_smul, NormedSpace.exp_zero])).eventually
       e0).filter_mono nhdsWithin_le_nhds).and (Ioc_mem_nhdsGT one_pos)).exists
     rw [← matrixMapSmulEq] at univPiFinset
     obtain ⟨O, oneMemPow, powBoundInProof⟩ := fx D q c.1 t fun z => by
       have := congrArg Complex.im z
       rw [Complex.exp_ofReal_mul_I_im] at this
-      exact (_root_.Real.sin_pos_of_pos_of_le_one ltOfLeOfNeSubAddCancel.1 ltOfLeOfNeSubAddCancel.2).ne' this
+      exact (_root_.Real.sin_pos_of_pos_of_le_one argumentInProof_482.1 argumentInProof_482.2).ne' this
     obtain ⟨_, ⟨d1, valuationIdentity_8⟩, δ, ⟨-, -, d2, d3, -⟩, rfl⟩ := mem_closure_iff_nhds.1 (((el D).1 q c).2.2 t) _ ((powBoundInProof O oneMemPow).and univPiFinset)
     obtain ⟨z, -, -, hz⟩ := d1 (aevalMemSubmodule d2).1
     replace valuationIdentity_8 := valuationIdentity_8 ((aevalMemSubmodule d2).2 p cm.1)

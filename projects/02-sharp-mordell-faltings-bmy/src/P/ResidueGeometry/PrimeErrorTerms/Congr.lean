@@ -95,8 +95,8 @@ theorem PrimeNeZeroLamSideData.congr {p : ℕ} [Fact p.Prime] [NeZero p] {W : Re
 theorem existsLam {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeometry p} {n : ℕ} {η : ℝ} {Λ : Finset ℝ}
     {𝒥 : ExpSymSubmoduleValuationSubringData W n η Λ} (h : LamSubmoduleCondition 𝒥) (hη : 0 ≤ η) (ne : Λ.Nonempty) (sub : ∀ l ∈ Λ, window η l ⊆ windowRange p)
     (card : Λ.card * windowMass η ≤ 2) {lam : ℝ≥0} (hl : ∀ l ∈ Λ, hiEnd η l ≤ lam) : ∃ ζ', PrimeNeZeroLamSideData η Λ lam ζ' (tendstoGtElimDistinct 𝒥) := by
-  obtain ⟨ζ', lamInProof_3, exact, isOpenMemTarget⟩ := h ne sub lam hl
-  refine ⟨ζ', lamInProof_3, exact, fun E a hE => le_of_sq_le_sq ((isOpenMemTarget E a hE).trans ?_) (by positivity)⟩
+  obtain ⟨ζ', lamInProof_3, exact, argumentInProof_479⟩ := h ne sub lam hl
+  refine ⟨ζ', lamInProof_3, exact, fun E a hE => le_of_sq_le_sq ((argumentInProof_479 E a hE).trans ?_) (by positivity)⟩
   calc _ ≤ n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * 2) := by gcongr
     _ = _ := by
       rw [mul_pow, mul_pow, mul_pow, mul_pow, Real.sq_sqrt (by positivity)]

@@ -39,11 +39,11 @@ theorem aevalEqAlgebraMap_15 (h : ValuationSubringData_19) : LaurentExpansions.U
       exact ⟨Δ, s, fun _ => ⟨good, hs⟩⟩
     · exact ⟨⟨0, 0, 0, 0, 0⟩, ∅, fun c => (hW c).elim⟩
   choose Δ s hs using ex
-  obtain ⟨T, hT, evalEqFderiv⟩ := (h.smoothHypersurfaces_2 K).2 _ s fun W hW => (hs W hW).2.1
+  obtain ⟨T, hT, argumentInProof_463⟩ := (h.smoothHypersurfaces_2 K).2 _ s fun W hW => (hs W hW).2.1
   refine ⟨T.image Δ, fun Δ' h' => ?_, fun W hW => ?_⟩
   · obtain ⟨W, w, rfl⟩ := Finset.mem_image.1 h'
     exact (hs W (hT W w)).1
-  · obtain ⟨W', w, le⟩ := evalEqFderiv W (Set.range_subset_iff.2 hW)
+  · obtain ⟨W', w, le⟩ := argumentInProof_463 W (Set.range_subset_iff.2 hW)
     exact ⟨Δ W', Finset.mem_image_of_mem _ w, (hs W' (hT W' w)).2.2 _ le⟩
 
 end Arithmetic.FunctionFieldValuations.LaurentExpansions

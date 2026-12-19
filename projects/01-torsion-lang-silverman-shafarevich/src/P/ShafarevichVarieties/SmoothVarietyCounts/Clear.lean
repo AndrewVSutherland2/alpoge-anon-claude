@@ -48,7 +48,7 @@ theorem rangeEqIdeal {J J' : Ideal (AddSubmonoidSubmoduleCarrier N O)} [J'.IsPri
     (hx : ∀ p ∈ J', eval₂ φ x p = 0) {n : ℕ} (smImpl : γ.map φ *ᵥ x ≠ 0 → (∀ p ∈ J, eval₂ φ (γ.map φ *ᵥ x) p = 0) → ∃ w : Fin n → Fin N → k, LinearIndependent k w ∧
       (Submodule.span k (Set.range w) : Set (Fin N → k)) = tangent J φ (γ.map φ *ᵥ x)) :
     ∃ w : Fin n → Fin N → k, LinearIndependent k w ∧ (Submodule.span k (Set.range w) : Set (Fin N → k)) = tangent J' φ x := by
-  have totalDegreeIffEval : ∀ (T : Type) [CommRing T] (ψ : O →+* T) (z : Fin N → T), (∀ p ∈ J', eval₂ ψ z p = 0) → (∀ p ∈ J, eval₂ ψ (γ.map ψ *ᵥ z) p = 0) ∧
+  have argumentInProof_518 : ∀ (T : Type) [CommRing T] (ψ : O →+* T) (z : Fin N → T), (∀ p ∈ J', eval₂ ψ z p = 0) → (∀ p ∈ J, eval₂ ψ (γ.map ψ *ᵥ z) p = 0) ∧
       ∀ l i, (γ.map ψ *ᵥ z) l ^ e i l * z i = eval₂ ψ (γ.map ψ *ᵥ z) (f i l) := fun T _ ψ z h => ⟨fun p m => (constantCoeffEqAdd ψ z γ p).symm.trans (h _ ((h1 p).1 m)), fun l i => by
     have := h _ (h2 i l)
     rwa [eval₂_sub, eval₂_mul, eval₂_pow, constantCoeffEqAdd, constantCoeffEqAdd, eval₂_X, eval₂_X, sub_eq_zero] at this⟩
@@ -62,7 +62,7 @@ theorem rangeEqIdeal {J J' : Ideal (AddSubmonoidSubmoduleCarrier N O)} [J'.IsPri
     obtain ⟨l, -, u⟩ := Finset.exists_max_image Finset.univ (fun l => V.valuation ((γ.map (β.comp C) *ᵥ (β ∘ X)) l)) ⟨i, Finset.mem_univ i⟩
     have q := hom V.valuation (β.comp C) (fun c => b2Impl _) (fun i => u i (Finset.mem_univ i)) (hf i l)
     have s : (γ.map (β.comp C) *ᵥ (β ∘ X)) l = β (SmoothHypersurfaces.subst γ (X l)) := by rw [← gp _ β, constantCoeffEqAdd, eval₂_X]
-    rw [← (totalDegreeIffEval _ _ _ fun p m => (gp _ β p).trans ((b1Impl p).2 m)).2, map_mul, map_pow, pow_succ, s] at q
+    rw [← (argumentInProof_518 _ _ _ fun p m => (gp _ β p).trans ((b1Impl p).2 m)).2, map_mul, map_pow, pow_succ, s] at q
     exact hi ((eval₂_X φ x i).symm.trans ((b3Impl _).1 ((le_of_mul_le_mul_left q (pow_pos (zero_lt_iff.2 ((map_ne_zero _).2 fun c => h3 l ((h1 _).2 ((b1Impl _).1 c)))) _)).trans_lt
       ((b3Impl _).2 (by rw [constantCoeffEqAdd, eval₂_X]; exact by_contra fun c => z ⟨l, c⟩)))))
   have up : ∀ (T : Type) [CommRing T] (ψ : O →+* T) (z : Fin N → T), (∀ p ∈ J, eval₂ ψ z p = 0) → IsUnit (z l) → ∃ z', (∀ p ∈ J', eval₂ ψ z' p = 0) ∧ γ.map ψ *ᵥ z' = z := fun T _ ψ z h u => by
@@ -70,7 +70,7 @@ theorem rangeEqIdeal {J J' : Ideal (AddSubmonoidSubmoduleCarrier N O)} [J'.IsPri
     have k : ∀ F', eval₂ ((Ideal.Quotient.mk J').comp C) (Sum.elim (γ.map ((Ideal.Quotient.mk J').comp C) *ᵥ (Ideal.Quotient.mk J' ∘ X)) (Ideal.Quotient.mk J' ∘ X)) F' = 0 →
         eval₂ ψ (Sum.elim z z') F' = 0 := fun F' c => by
       obtain ⟨E, F, a⟩ := clear l (e · l) (f · l) F'
-      have := a _ _ _ _ ((totalDegreeIffEval _ _ _ fun p m => (gp _ (Ideal.Quotient.mk J') p).trans (Ideal.Quotient.eq_zero_iff_mem.2 m)).2 l)
+      have := a _ _ _ _ ((argumentInProof_518 _ _ _ fun p m => (gp _ (Ideal.Quotient.mk J') p).trans (Ideal.Quotient.eq_zero_iff_mem.2 m)).2 l)
       rw [c, mul_zero, ← constantCoeffEqAdd, gp, eq_comm, Ideal.Quotient.eq_zero_iff_mem, ← h1] at this
       exact (u.pow E).mul_right_eq_zero.1 ((a T ψ z z' fun i => (q i).symm).trans (h F this))
     refine ⟨z', fun p m => (eval₂_rename _ Sum.inr _ p).symm.trans (k _ ((eval₂_rename _ _ _ p).trans ((gp _ _ p).trans (Ideal.Quotient.eq_zero_iff_mem.2 m)))), _root_.funext fun a => ?_⟩
@@ -84,13 +84,13 @@ theorem rangeEqIdeal {J J' : Ideal (AddSubmonoidSubmoduleCarrier N O)} [J'.IsPri
   have prodEqMul : ∀ (z : Fin N → TrivSqZeroExt k k), (fun i => snd ((γ.map ((inlHom k k).comp φ) *ᵥ z) i)) = γ.map φ *ᵥ fun i => snd (z i) := fun z => _root_.funext fun i => by
     simp [mulVec, dotProduct, snd_sum]
   have inj : ∀ (T : Type) [CommRing T] (ψ : O →+* T) (z z' : Fin N → T), (∀ p ∈ J', eval₂ ψ z p = 0) → (∀ p ∈ J', eval₂ ψ z' p = 0) → γ.map ψ *ᵥ z = γ.map ψ *ᵥ z' →
-      IsUnit ((γ.map ψ *ᵥ z') l) → z = z' := fun T _ ψ z z' a b c u => _root_.funext fun i => (u.pow (e i l)).mul_left_cancel (by rw [(totalDegreeIffEval T ψ z' b).2, ← c, (totalDegreeIffEval T ψ z a).2])
+      IsUnit ((γ.map ψ *ᵥ z') l) → z = z' := fun T _ ψ z z' a b c u => _root_.funext fun i => (u.pow (e i l)).mul_left_cancel (by rw [(argumentInProof_518 T ψ z' b).2, ← c, (argumentInProof_518 T ψ z a).2])
   obtain ⟨Z, z1Impl, z2Impl⟩ : ∃ Z : (Fin N → k) → (Fin N → k) → Fin N → TrivSqZeroExt k k, (∀ a b, (fun i => fst (Z a b i)) = a) ∧ ∀ a b, (fun i => snd (Z a b i)) = b :=
     ⟨fun a b i => (a i, b i), fun _ _ => rfl, fun _ _ => rfl⟩
   have pt : ∀ v ∈ tangent J' φ x, ∀ p ∈ J', eval₂ ((inlHom k k).comp φ) (Z x v) p = 0 := fun v m => (tg J' _).2 (by rw [z1Impl, z2Impl]; exact ⟨hx, m⟩)
-  obtain ⟨w, li, sp⟩ := smImpl (fun z => hl (congrFun z l)) (totalDegreeIffEval k φ x hx).1
+  obtain ⟨w, li, sp⟩ := smImpl (fun z => hl (congrFun z l)) (argumentInProof_518 k φ x hx).1
   have ex : ∀ j, ∃ v ∈ tangent J' φ x, γ.map φ *ᵥ v = w j := fun j => by
-    obtain ⟨z, a, b⟩ := up _ _ _ ((tg J (Z (γ.map φ *ᵥ x) (w j))).2 (by rw [z1Impl, z2Impl]; exact ⟨(totalDegreeIffEval k φ x hx).1, sp.le (Submodule.subset_span ⟨j, rfl⟩)⟩))
+    obtain ⟨z, a, b⟩ := up _ _ _ ((tg J (Z (γ.map φ *ᵥ x) (w j))).2 (by rw [z1Impl, z2Impl]; exact ⟨(argumentInProof_518 k φ x hx).1, sp.le (Submodule.subset_span ⟨j, rfl⟩)⟩))
       (isUnit_iff_isUnit_fst.2 ((congrFun (z1Impl _ _) l).trans_ne hl).isUnit)
     obtain ⟨c, d⟩ := (tg J' z).1 a
     rw [inj k φ _ x c hx (by rw [← m1, b, z1Impl]) hl.isUnit] at d
@@ -101,7 +101,7 @@ theorem rangeEqIdeal {J J' : Ideal (AddSubmonoidSubmoduleCarrier N O)} [J'.IsPri
   have le : (Submodule.span k (Set.range w') : Set (Fin N → k)) ⊆ tangent J' φ x := fun v m =>
     (idealMvPowerSeries_4 v).1 ((Submodule.span_le (p := S)).2 (Set.range_subset_iff.2 fun j => (idealMvPowerSeries_4 _).2 (w1Impl j)) m)
   refine ⟨w', .of_comp (γ.map φ).mulVecLin ((_root_.funext w2Impl : (γ.map φ).mulVecLin ∘ w' = w).symm ▸ li), le.antisymm fun v m => ?_⟩
-  have t := ((tg J _).1 (totalDegreeIffEval _ _ _ (pt v m)).1).2
+  have t := ((tg J _).1 (argumentInProof_518 _ _ _ (pt v m)).1).2
   rw [m1, prodEqMul, z1Impl, z2Impl, ← sp, ← (_root_.funext w2Impl : (γ.map φ).mulVecLin ∘ w' = w), Set.range_comp, ← Submodule.map_span] at t
   obtain ⟨v', a, b⟩ := t
   have f1 : ∀ u, (fun i => fst ((γ.map ((inlHom k k).comp φ) *ᵥ Z x u) i)) = γ.map φ *ᵥ x := fun u => by rw [m1, z1Impl]

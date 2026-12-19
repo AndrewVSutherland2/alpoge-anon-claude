@@ -77,7 +77,7 @@ theorem subIdentityMonoLe_2 {ι : Type} [Fintype ι] (C : M.SubAntiAntitoneCastS
     (h : ∀ j, (C.c j).pow ι ≤ S ∨ S ≤ (C.c j).pow ι) : C.subInProof_32 ρ (S.map t) ≤ (C.subInProof_32 ι S).map t := by
   have hSubInProof_5 : ∀ {μ : Type} [Fintype μ] (A : M.Sub μ), rank (C.subInProof_32 μ
       A) = rank A := fun A => C.valueNonnegPolynomialLe.rank_app _ A
-  have finitePlaceMaximalIdealInjEq : ∀ {N : FiniteMassSubmoduleSystem.{u} K} {A B : N.Sub ρ}, A ≤ B → rank B ≤ rank A → A = B :=
+  have argumentInProof_471 : ∀ {N : FiniteMassSubmoduleSystem.{u} K} {A B : N.Sub ρ}, A ≤ B → rank B ≤ rank A → A = B :=
     fun l e => eq_of_le_of_not_lt l fun hlt => (strictMono_rank hlt).not_ge e
   have ker : ∀ N : FiniteMassSubmoduleSystem.{u} K,
       rank ((⊥ : N.Sub ρ).comap t) = Fintype.card ι * N.mass - Fintype.card ρ * N.mass := by
@@ -85,7 +85,7 @@ theorem subIdentityMonoLe_2 {ι : Type} [Fintype ι] (C : M.SubAntiAntitoneCastS
     have := FiniteMassSubmoduleSystem.rank_eq_rank_map_add_rank_inf_ker t (⊤ : N.Sub ι)
     rw [gEqInl N, top_inf_eq, rank_top_eq_card_mul_mass, rank_top_eq_card_mul_mass] at this
     linarith
-  have hbot : C.subInProof_32 ρ ⊥ = ⊥ := (finitePlaceMaximalIdealInjEq bot_le (by rw [hSubInProof_5, FiniteMassSubmoduleSystem.rank_bot, FiniteMassSubmoduleSystem.rank_bot])).symm
+  have hbot : C.subInProof_32 ρ ⊥ = ⊥ := (argumentInProof_471 bot_le (by rw [hSubInProof_5, FiniteMassSubmoduleSystem.rank_bot, FiniteMassSubmoduleSystem.rank_bot])).symm
   have hENNRealGt : C.grImpl.mass = M.mass := by rw [FiniteMassSubmoduleSystem.mass, ← C.valueNonnegPolynomialLe.app_top Unit]; exact hSubInProof_5 _
   have hY := SubmoduleSystem.Sub.algebraMapEqI t S
   have argumentInProof_279 : ((S.map t).comap t).map t = S.map t := by rw [SubmoduleSystem.Sub.comapEqSub, gEqInl M, top_inf_eq]
@@ -97,7 +97,7 @@ theorem subIdentityMonoLe_2 {ι : Type} [Fintype ι] (C : M.SubAntiAntitoneCastS
   rw [ker, hENNRealGt, ← ker M] at hi
   have hle : (C.subInProof_32 ι ((S.map t).comap t)).map t ≤ C.subInProof_32 ρ (S.map t) :=
     (C.liftIffLiftIdentityLe t _).trans_eq (by rw [argumentInProof_279])
-  rw [← finitePlaceMaximalIdealInjEq hle (by rw [hSubInProof_5] at hMulMemDep ⊢; linarith), hY]
+  rw [← argumentInProof_471 hle (by rw [hSubInProof_5] at hMulMemDep ⊢; linarith), hY]
   have hK : C.subInProof_32 ι ((⊥ : M.Sub ρ).comap t) ≤ (⊥ : C.grImpl.Sub ρ).comap t := by
     simpa [hbot] using C.comapBound_4 t (⊥ : M.Sub ρ)
   refine (SubmoduleSystem.Sub.monoIdentity t (iteratedPreimageCastSuccLe C h _)).trans ?_

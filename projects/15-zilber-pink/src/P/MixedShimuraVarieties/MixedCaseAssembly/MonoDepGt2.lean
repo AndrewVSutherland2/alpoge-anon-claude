@@ -11,7 +11,7 @@ instance {G : ℕ} : Countable (SiegelModularVarieties.submoduleAddSubmonoid G) 
 instance {n : ℕ} : Countable (memPts n) := have : Countable (FlipCondition n ℤ) := inferInstanceAs (Countable (_ → _ → ℤ)); Units.val_injective.countable
 theorem matrixEqCard (a₀ : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCongruenceSubgroupIff) (traceMemSpan : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) {g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {𝔲 : OptimalSubvarieties.Sub r} (subIsSymm : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲) (h3 : 3 ∣ M)
     {𝓕 : Set (B.P r → ℂ)} (al : ∀ l x, SubSubmoduleCondition l x → OptimalSubvarieties.detNeAlgebraMap g 𝔲 ≤ l.1 → ClosedImpl (B.X r) 𝓕 (fixedFieldMemIcc M (submoduleSubmodule l x))) (em : ClosedImpl (B.X r) 𝓕 ∅)
-    (evalEqFderiv : ∀ W (𝒞 : Set (Set (B.P r))), Subvariety (B.X r) 𝓕 W → 𝒞.Countable → (∀ Z ∈ 𝒞, ClosedImpl (B.X r) 𝓕 Z) → W ⊆ ⋃₀ 𝒞 → ∃ Z ∈ 𝒞, W ⊆ Z)
+    (argumentInProof_463 : ∀ W (𝒞 : Set (Set (B.P r))), Subvariety (B.X r) 𝓕 W → 𝒞.Countable → (∀ Z ∈ 𝒞, ClosedImpl (B.X r) 𝓕 Z) → W ⊆ ⋃₀ 𝒞 → ∃ Z ∈ 𝒞, W ⊆ Z)
     {l : B.L r} {x p : B.P r} {W : Set (B.P r)} (n1 : SubSubmoduleCondition l x) (n2Impl : OptimalSubvarieties.detNeAlgebraMap g 𝔲 ≤ l.1) (hp : p ∈ B.X r) (s0 : Subvariety (B.X r) 𝓕 W)
     (pW : p ∈ W) (w1Impl : W ⊆ fixedFieldMemIcc M (submoduleSubmodule l x)) (w2Impl : W ⊆ aevalIdentity_2 M 𝔲 p) : ∃ b ∈ submoduleSubmodule l x, b ∈ fixedFieldMemIcc M {p} ∧ minpolyIdentity (lieInProof_2 𝔲 b) b = minpolyIdentity (lieInProof_2 𝔲 p) p ∧
       SubSubmoduleCondition (l ⊓ lieInProof_2 𝔲 b) b ∧ W ⊆ fixedFieldMemIcc M (submoduleSubmodule (l ⊓ lieInProof_2 𝔲 b) b) := by
@@ -30,7 +30,7 @@ theorem matrixEqCard (a₀ : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCo
     obtain ⟨b1Impl, b2Impl, -⟩ := lx.2.2.1 b hb.1
     obtain ⟨-, c2, c3Impl, -⟩ := ((L _ _).2 k1Impl).2.2.1 b hb.2
     exact ⟨b1Impl, (k2Impl b).1 hb.2, by rw [b2Impl, c2], c3Impl.trans t3Impl⟩
-  obtain ⟨_, ⟨⟨γ, δ⟩, ⟨u, v⟩, rfl⟩, hZImpl⟩ := evalEqFderiv _
+  obtain ⟨_, ⟨⟨γ, δ⟩, ⟨u, v⟩, rfl⟩, hZImpl⟩ := argumentInProof_463 _
     ((fun q : SiegelModularVarieties.submoduleAddSubmonoid (g + r) × memPts B.D.n => fixedFieldMemIcc M (submoduleSubmodule l x ∩ valuationStrictBound q.1 q.2 '' submoduleSubmodule (lieInProof_2 𝔲 p) p)) ''
       {q | q.1 ∈ OptimalSubvarieties.subgroupInProof_5 g r M ∧ q.2 ∈ B.D.subMembership M}) s0 ((Set.to_countable _).image _) (by
       rintro _ ⟨⟨γ, δ⟩, ⟨u, v⟩, rfl⟩
@@ -61,7 +61,7 @@ theorem matrixEqCard (a₀ : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCo
   exact ⟨b, hb.1, rangeLeStar, pointSubmoduleLePow, phiInProof_2, hZImpl.trans (lieSubset (by rw [aclInProof]; exact b3Impl.le.trans (Set.inter_subset_inter_right _ phiInProof)))⟩
 
 theorem monoDepGt_6 (a₀ : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCongruenceSubgroupIff) : ClsConditionCondition := by
-  intro traceMemSpan l1 aevalEqZero al argumentInProof_399 ge sl S g
+  intro traceMemSpan l1 argumentInProof_447 al argumentInProof_399 ge sl S g
   refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (al g) (argumentInProof_399 g)) (PrimesPminLogPminData.depGt (ge g) (sl S g))) ?_
   rintro M M0 ⟨⟨al, argumentInProof_399⟩, ge, sl⟩ h3 f a V cVImpl sV
   have bs := fun D => ((S.C D).base M M0 h3).1
@@ -104,7 +104,7 @@ theorem monoDepGt_6 (a₀ : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCon
   have maxInProof : (f a).aevalIdentity_2.algDim ((f a).aevalIdentity_2.prodIdentity_3 AlgebraicNumbersImpl p) = (f a).aevalIdentity_2.aevalLeMul p := prodIdentityIdentity a₀.G a₀.k hp
   have ofRealInv : (f a).aevalIdentity_2.algDim ((f a).aevalIdentity_2.prodIdentity_3 AlgebraicNumbersImpl p) ≤ (f a).aevalIdentity_2.algDim W := mono a₀.G w1Impl
   refine ⟨i, p', W, w2Impl.1, w1Impl (OptimalSubvarieties.aMemDetLog _ _ hp), w2Impl.2.1, rel, Nat.le_zero.1 (hRLeY.trans y2.le), lt_of_lt_of_le z0 (maxInProof.ge.trans ofRealInv), ?_⟩
-  have hAddEqCastAdd := (aevalEqZero g a.r a.B _ _ (h i) l _ _ a.𝔲 _ _ b p' s1 n2Impl q1Impl q3Impl).1
+  have hAddEqCastAdd := (argumentInProof_447 g a.r a.B _ _ (h i) l _ _ a.𝔲 _ _ b p' s1 n2Impl q1Impl q3Impl).1
   have hMulEqCastMul := hAevalIdentityEqMinpolyIdentity ⟨_, _, ptrInProof i, a.B.up (h i)⟩ p' pXImpl
   have hPowEqPowMul_4 := hAevalIdentityEqMinpolyIdentity a p hp
   have hAevalIdentityEqMinpolyIdentity_2 : (f a).aevalIdentity_2.algDim (fixedFieldMemIcc M (submoduleSubmodule l x)) + Module.finrank ℚ a.𝔲 = minpolyIdentity l x := (al a l x n1 n2Impl).2

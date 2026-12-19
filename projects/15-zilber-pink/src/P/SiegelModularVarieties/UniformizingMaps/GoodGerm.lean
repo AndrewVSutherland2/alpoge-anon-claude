@@ -8,13 +8,13 @@ open Matrix Complex Filter Topology Metric SiegelModularVarieties SiegelModularV
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 theorem goodGerm : InlInrSymConditionCondition := by
-  intro l2Impl mulVecLinArithmeticAction charZeroSymplecticGroup symInProof_5 symInProof_7 symInProof_6 symInProof_8 supportMemIdeal good submoduleInProof_8 _ germ tan least atlas fin mulIdentity_16 symInProof_12 symInProof_10 subsingletonElimInProof_2 denseInProof_3 memSubringIdentity symInProof_11 aevalIdentity_179 g
+  intro l2Impl mulVecLinArithmeticAction charZeroSymplecticGroup symInProof_5 symInProof_7 symInProof_6 symInProof_8 argumentInProof_512 good argumentInProof_510 _ germ tan least atlas fin mulIdentity_16 symInProof_12 symInProof_10 subsingletonElimInProof_2 denseInProof_3 memSubringIdentity symInProof_11 aevalIdentity_179 g
   classical
   obtain ⟨M₀, hM0Impl, hlev⟩ := atlas g
   obtain ⟨M₁, hM1, hInsert⟩ := good g
   refine ⟨M₀ * M₁, Nat.mul_pos hM0Impl hM1, fun M hM hd r => ?_⟩
   obtain ⟨c, 𝒯, hG⟩ := hInsert M hM ((dvd_mul_left _ _).trans hd)
-  have hB := submoduleInProof_8 g r M c 𝒯 hG
+  have hB := argumentInProof_510 g r M c 𝒯 hG
   choose L _ _ 𝒞 hfin hcov using hlev M hM ((dvd_mul_right _ _).trans hd) r
   suffices key : ∀ c₀ (X : MatrixIsOpenConvexIsConnectedData g r M (L c₀) c₀), ∃ 𝒥 : MatrixCoeffCarrier g r M, 𝒥.SequenceOfBlowupsCondition ∧ 𝒥.Ω = sym '' X.U.Ω by
     choose 𝒥 h1 h2 using key
@@ -131,7 +131,7 @@ theorem goodGerm : InlInrSymConditionCondition := by
     simp only [map_sum, map_mul, MvPolynomial.aeval_X, Sum.elim_inl, Sum.elim_inr, hx] at this
     simp only [Matrix.mul_apply, Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, hβ _ _ _ v hvImpl]
     exact this
-  obtain ⟨K', hK', hclImpl, -⟩ := supportMemIdeal.2 z D
+  obtain ⟨K', hK', hclImpl, -⟩ := argumentInProof_512.2 z D
   obtain rfl : K' = K := Subfield.ext fun t => (hK' t).trans (hK t).symm
   simp only [r2] at hind ⊢
   exact ⟨_, ⟨v, hvImpl, rfl⟩, funext fun k => ((X.rat v hvImpl).2 k).symm,

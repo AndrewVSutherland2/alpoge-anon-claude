@@ -108,16 +108,16 @@ theorem existsSubmoduleZModSubgroupZMod (W : ResidueGaussianGeometry p) [W.IsDen
   have hE : IsUniformLocal fun ω (α : Fin d) => submoduleZMod_6 p j α ω := submoduleZModGt (1 : stableGLModPow p j) Fin.valEmbedding
   have hB : (RenamedBlock.ofFinset (coordIndices (p ^ (j + 1)) evenEmbedding d)).Is fun ω (α : Fin d) => submoduleZMod_6 p j α ω := by
     simpa only [submoduleZModEqCoord] using rangeImageGtCoord evenEmbedding (powBoundInProof_21 p j) d
-  obtain ⟨hyInProof_2, topInProof, powerSeriesCoeff_13, submoduleMatrix_218, -, zMod_3⟩ := existsSpanUnivMatrixCondition_2 (W := W) hE hB
+  obtain ⟨hyInProof_2, argumentInProof_516, powerSeriesCoeff_13, submoduleMatrix_218, -, zMod_3⟩ := existsSpanUnivMatrixCondition_2 (W := W) hE hB
   have xiImpl : ∀ l, IsPolarToInvariants (truncEntropySum W (j + 1) (submoduleZMod_6 p j l)) ∧ IsFixedByStabilizer (submoduleZMod_6 p j l) (truncEntropySum W (j + 1) (submoduleZMod_6 p j l)) := fun l =>
     matrixConditionMatrix (generalPositionSubmoduleZMod_2 l).valuationIdentity_2
   have hFlat : ∀ (D : PrimeDigitModel W) (γ : ℕ → ℝ → ℝ≥0), (∀ i, IsBoundedWeight p (γ i)) → ∀ L, IsUniformLocal L →
       (∀ i < j + 1, IsDeterminedBy (ResidueGeometry.digitAt p i ∘ L) fun ω (α : Fin d) => ResidueGeometry.digitAt p i (submoduleZMod_6 p j α ω)) →
       L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (j + 1) fun α : Fin d => submoduleZMod_6 p j α) hyInProof_2 (digitFiltration D (j + 1) γ L) := fun D γ hγ L hL h =>
-    (evalIffSmul topInProof).spanInProof fun i hi => zMod_3 i (Finset.mem_range.1 hi) _
+    (evalIffSmul argumentInProof_516).spanInProof fun i hi => zMod_3 i (Finset.mem_range.1 hi) _
       (((D.eqv _ (hγ i)).aevalEqU (hL.comp (zModZMod (Finset.mem_range.1 hi)))).mono (h i (Finset.mem_range.1 hi)))
-  refine ⟨_, hyInProof_2, topInProof, fun x hx => ?_, fun a ha b hb hab x y hx hy => ?_, hFlat, fun I hI => ?_⟩
-  · have := matrixIdentity_97 topInProof ⟨powerSeriesCoeff_13.1, powerSeriesCoeff_13.2.monoSubsetUnionLeft⟩ ⟨submoduleMatrix_218.1, submoduleMatrix_218.2.monoSubsetUnionLeft⟩ hx
+  refine ⟨_, hyInProof_2, argumentInProof_516, fun x hx => ?_, fun a ha b hb hab x y hx hy => ?_, hFlat, fun I hI => ?_⟩
+  · have := matrixIdentity_97 argumentInProof_516 ⟨powerSeriesCoeff_13.1, powerSeriesCoeff_13.2.monoSubsetUnionLeft⟩ ⟨submoduleMatrix_218.1, submoduleMatrix_218.2.monoSubsetUnionLeft⟩ hx
     exact ⟨this.1, this.2.1⟩
   · obtain ⟨𝒦, flat, mem, topInProof_2⟩ := matrixConditionMembership (iffCardSubmoduleIndep.1 hE).2 fun α : Fin d => xiImpl α
     let s : Finset (Fin d) := (Finset.univ.erase ⟨a, ha⟩).erase ⟨b, hb⟩
@@ -135,8 +135,8 @@ theorem existsSubmoduleZModSubgroupZMod (W : ResidueGaussianGeometry p) [W.IsDen
         (((generalPositionSubmoduleZMod_2 b).renamingZIdentity (xiImpl b).2).mono Finset.subset_union_right)) hx hy
     simp +contextual [iffInjectivePrime, s, Fin.ext_iff]
   · obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
-    have all : L2Filtration.PairingsCancelOnSteps _ hyInProof_2 (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) := (topInProof.sEqStep _).2 (by
-      rw [← oneSmulDisjointEq, ← RadialMetricAction.ConePairingsCancelAt.matrixIdentity_15 (topEqZero _) (topInProof_4 powerSeriesCoeff_13.2).symm (topInProof_4 submoduleMatrix_218.2).symm, topInProof,
+    have all : L2Filtration.PairingsCancelOnSteps _ hyInProof_2 (negCoordinateFiltration W (coordIndices (p ^ (j + 1)) evenEmbedding d)) := (argumentInProof_516.sEqStep _).2 (by
+      rw [← oneSmulDisjointEq, ← RadialMetricAction.ConePairingsCancelAt.matrixIdentity_15 (topEqZero _) (topInProof_4 powerSeriesCoeff_13.2).symm (topInProof_4 submoduleMatrix_218.2).symm, argumentInProof_516,
         matrixEqZero])
     have step : ∀ J ⊆ coordIndices (p ^ (j + 1)) evenEmbedding d, Disjoint I J →
         L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (j + 1) fun α : Fin d => submoduleZMod_6 p j α) hyInProof_2 (negCoordinateFiltration W (I ∪ J)) →
@@ -149,7 +149,7 @@ theorem existsSubmoduleZModSubgroupZMod (W : ResidueGaussianGeometry p) [W.IsDen
         rw [Finset.disjoint_insert_right] at hd
         refine ih ((Finset.subset_insert _ _).trans sub) hd.2 ?_
         rw [(generalPositionSubmoduleZMod_2 (p := p) (j := j) l).unionIdentity (by simp [hn, hd.1]), ← spanRangeIdentity_2 (D := D) (generalPositionSubmoduleZMod_2 l).valuationIdentity_2]
-        refine (evalIffSmul topInProof).box _ (hFlat D _ (fun _ => IsBoundedWeight.const 1) _ (generalPositionSubmoduleZMod_2 l).valuationIdentity_2
+        refine (evalIffSmul argumentInProof_516).box _ (hFlat D _ (fun _ => IsBoundedWeight.const 1) _ (generalPositionSubmoduleZMod_2 l).valuationIdentity_2
           fun i _ _ _ e => congrFun e ⟨l, Finset.mem_range.1 hl⟩) _ ?_
         rwa [Finset.union_assoc, Finset.union_comm J, ← Finset.insert_eq]
     exact step (_ \ I) Finset.sdiff_subset Finset.disjoint_sdiff (by rwa [Finset.union_sdiff_of_subset hI])

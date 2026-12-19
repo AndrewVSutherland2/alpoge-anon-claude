@@ -79,19 +79,19 @@ theorem tNeZMod {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a
       _ = t α * (m * v) := by linear_combination (m * t α : ℝ) * hwr
       _ < t α * 1 := mul_lt_mul_of_pos_left h2 (NNReal.coe_pos.2 (ht α).1)
       _ ≤ _ := by rw [mul_one]; exact (ht α).2
-  have isOpenMemTarget : ∀ β, dist (pt β) (W.ν _ ((r : ℝ≥0) • ω)) ≤ e * r + e * r := fun β =>
+  have argumentInProof_479 : ∀ β, dist (pt β) (W.ν _ ((r : ℝ≥0) • ω)) ≤ e * r + e * r := fun β =>
     (dist_triangle _ _ _).trans (add_le_add (valuationAlgebraMap_5 β) ((W.hDistBound _ _ _ (hplImpl β).1).trans hd))
   refine ⟨⟨m, u, pt, fun β => (hplImpl β).1, fun β β' hNeInProof => ?_, hsq, hfix, v * (idealEqLog ω + 2 * e),
     fun β => ?_⟩, h2.le, rfl, fun x => ?_⟩
   · simp only [valuationSubringInProof.LinearIndependentCondition_2]; exact Eventually.of_forall fun i => hcop i hNeInProof
   · rw [(hplImpl β).2]
-    have hb := distLeAdd_21 W.toConeActMulActionDepthData (hplImpl β).1 ω (r : ℝ≥0) (isOpenMemTarget β)
+    have hb := distLeAdd_21 W.toConeActMulActionDepthData (hplImpl β).1 ω (r : ℝ≥0) (argumentInProof_479 β)
     push_cast at hb
     linear_combination mul_le_mul_of_nonneg_left hb hw.le + (idealEqLog ω + 2 * e) * hwr
   have hb : ∀ β, w * (r * matrixInProof x ω - idealEqLog x * (e * r + e * r)) ≤
       (valuationSubringInProof.fin (u β)).depth R * W.limUnderAtTop _ x (pt β) := fun β => by
     rw [(hplImpl β).2]
-    have := matrixBound_96 W.toConeActMulActionDepthData (hplImpl β).1 x ω (r : ℝ≥0) (isOpenMemTarget β)
+    have := matrixBound_96 W.toConeActMulActionDepthData (hplImpl β).1 x ω (r : ℝ≥0) (argumentInProof_479 β)
     push_cast at this
     exact mul_le_mul_of_nonneg_left this hw.le
   refine le_trans ?_ (Finset.sum_le_sum fun β _ => hb β)

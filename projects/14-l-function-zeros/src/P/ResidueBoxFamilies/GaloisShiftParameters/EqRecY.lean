@@ -27,10 +27,10 @@ theorem matrixIdentity_917 (f : ℤ → ℕ) (k' : ℕ) {h η : ℝ} (hh : 0 < h
     push_cast; ring_nf
   rw [e1, e2, MatrixInProof.ofApplyEqShift _ hh hη]
 
-theorem existsScIndepCondition : ∃ c₄ : ℕ, ∀ (A a₄ : ℝ) (ce cS countableAlgebraicNumbers : ℕ), c₄ ≤ ce →
-    c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) ≤ countableAlgebraicNumbers → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
+theorem existsScIndepCondition : ∃ c₄ : ℕ, ∀ (A a₄ : ℝ) (ce cS argumentInProof_456 : ℕ), c₄ ≤ ce →
+    c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) ≤ argumentInProof_456 → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     ∀ η : ℝ, 0 < η → η ≤ 1 / 100 → ∀ n : ℕ, 1 ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) →
-    ∀ (w : PairMemDomUpperData) (sc sc' : UltrafilterTendstoAtTopRepData) (h : ℝ) (k₀ : ℤ), IndepCondition countableAlgebraicNumbers B x sc h → 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
+    ∀ (w : PairMemDomUpperData) (sc sc' : UltrafilterTendstoAtTopRepData) (h : ℝ) (k₀ : ℤ), IndepCondition argumentInProof_456 B x sc h → 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
       sc'.n = n → sc'.T = sc.T → sc'.Y = sc.Y → sc'.e = (sc.T ^ ce)⁻¹ → ResidueFamilyEstimates.TendstoNhdsCondition sc' →
       AddBoundThinThinData ce c₄ B x sc' (h * Real.exp (-(k₀ * η))) → LogCondition_9 w sc' (h * Real.exp (-(k₀ * η))) η cS →
       (∀ (q : ℕ) [NeZero q] (p : ℕ → ℝ → ℝ≥0), MeasurableCondition n p → ∀ J : w.AtTopMeasureCondition sc q p,
@@ -49,8 +49,8 @@ theorem existsScIndepCondition : ∃ c₄ : ℕ, ∀ (A a₄ : ℝ) (ce cS count
           w.AtTopMeasureCondition sc q (MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 fun k => g α.1 (k + k₀) - α.2.1) h η),
         w.GenusTailGtCondition J R D (x ^ (-A)) := by
   obtain ⟨c₀, hS⟩ := HcellSqrtTheory.maxLeOfMaxLeLeft
-  refine ⟨c₀, fun A a₄ ce cS countableAlgebraicNumbers hce hBoundedDegreeIdentity_3 B => ?_⟩
-  obtain ⟨x₀, hx₀⟩ := hS c₀ le_rfl A a₄ ce cS countableAlgebraicNumbers hce hBoundedDegreeIdentity_3 B
+  refine ⟨c₀, fun A a₄ ce cS argumentInProof_456 hce hBoundedDegreeIdentity_3 B => ?_⟩
+  obtain ⟨x₀, hx₀⟩ := hS c₀ le_rfl A a₄ ce cS argumentInProof_456 hce hBoundedDegreeIdentity_3 B
   refine ⟨x₀, fun x hx η hη existsCongr n hn hnx w sc sc' h k₀ hSet hk₀ hSideHM hn' hT' hY' heImpl hByIdentity hSE hSup hJImpl q _ hq1Impl hq2Impl
     r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg argumentInProof_397 hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow hD hR st J
     X hX => ?_⟩

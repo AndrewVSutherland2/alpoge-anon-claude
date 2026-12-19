@@ -41,10 +41,10 @@ theorem isRatOff (hA : NumberFieldAlgebraMapCondition d C) {k R Q : ℕ} {z : Fi
   have mean : |h.firstMoment| ≤ 2 * k := by
     rw [← e, BinaryForms.Data.sumIdentity_3 _ off.1]
     exact (Finset.abs_sum_le_sum_abs _ _).trans ((sumLeMul_5 hm).trans_eq (mul_comm _ _))
-  have dEqAdd : (dataExtIff z R hf hz).sumR = k * R := by simp [BinaryForms.Data.sumR, dataExtIff, dataInProof]
+  have argumentInProof_457 : (dataExtIff z R hf hz).sumR = k * R := by simp [BinaryForms.Data.sumR, dataExtIff, dataInProof]
   have range : StepCondition h (k * R) := by
     have := (supportMonomialIff.2 ((dataExtIff z R hf hz).onePointInfty off.1)).2
-    rwa [e, dEqAdd, Nat.cast_mul] at this
+    rwa [e, argumentInProof_457, Nat.cast_mul] at this
   exact ⟨mean, (IsRat.isMaximalIffAlgebraMap hA (ArithmeticGaussianGeometry.imageSubset _ hf _) range).mono (by linarith) le_rfl⟩
 
 theorem mulLeLam_3 (hn : 0 < n) (κ : ℕ) : ∀ᶠ s : Sc in subIff_2, √(windowMass s.subringMembership) / (16 * √n * √s.t) ≤ 1 / 16 ∧
@@ -99,11 +99,11 @@ theorem logPos_3 : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ (𝒮 : FamImpl 
   obtain ⟨C', hlab⟩ := dLeLam hA h₀
   refine ⟨C', ?_⟩
   filter_upwards [hlab, arithmeticSubIff_2, cLeLam 0] with s hlab hw hl 𝒮 j k α ε₁ ε₂ D₁ D₂ U hj hα hPowBound_73 hPowBound_75
-  obtain ⟨z, R, fin, int, hR, mean, hD, isOpenMemTarget⟩ := hlab _ _ _ _ U.isRatInProof_4 U.isRatInProof_5 hPowBound_73 hPowBound_75
+  obtain ⟨z, R, fin, int, hR, mean, hD, argumentInProof_479⟩ := hlab _ _ _ _ U.isRatInProof_4 U.isRatInProof_5 hPowBound_73 hPowBound_75
   refine ⟨fun v => U.g v • z, R, fun v => fin.valuationStrictBound _, fun v => supportMonomialIff.1
     ((stepCondition_3 (U.g v)).2 (supportMonomialIff.2 int)), hR, fun v => by rwa [(actIndEq _ _).2], ?_, ?_⟩
   · exact sumLeMul_5 fun v => (d.actNatAbsEq (U.g v) fin).trans_le hD
-  · refine ((U.leRfl_3.depGt U.lift₂).depGt isOpenMemTarget).mono le_rfl fun p ⟨⟨h₁, h₂⟩, h₃⟩ v => ?_
+  · refine ((U.leRfl_3.depGt U.lift₂).depGt argumentInProof_479).mono le_rfl fun p ⟨⟨h₁, h₂⟩, h₃⟩ v => ?_
     rw [resIdentity_7]
     refine distBound_48 (𝒮 p) hj hα U.locInProof_12 U.locInProof_4 (fun E E' hE hEImpl => ?_) _ (U.hat p v).1 (U.hat p v).2
     rw [lab, LamDenseIsDenseLamData.isometryDistEqEq, LamDenseIsDenseLamData.coneIdentityMatrixEq]
@@ -130,7 +130,7 @@ theorem isAdmissibleEqRange (C₁ : ℝ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff
   have hlo : 1 ≤ lo s.subringMembership s.lam := by linarith [hw.mulBoundInProof_2]
   have hJ₁ : s.J ≤ s.J ^ 2 := le_self_pow₀ hJImpl two_ne_zero
   have hPowEqHalfLeSelf : s.J ^ 2 / 2 ≤ s.J ^ 3 := (half_le_self (sq_nonneg _)).trans (pow_le_pow_right₀ hJImpl (by norm_num))
-  obtain ⟨z, R, hf, hz, hR, mean, hD, isOpenMemTarget⟩ := hlab 𝒮 j k α ε₁ ε₂ D₁ D₂ U hj hα (hPowBound_73.trans hPowEqHalfLeSelf) (hPowBound_75.trans hPowEqHalfLeSelf)
+  obtain ⟨z, R, hf, hz, hR, mean, hD, argumentInProof_479⟩ := hlab 𝒮 j k α ε₁ ε₂ D₁ D₂ U hj hα (hPowBound_73.trans hPowEqHalfLeSelf) (hPowBound_75.trans hPowEqHalfLeSelf)
   obtain ⟨spanUniv_33, logHeightLeNum⟩ := isRatOff hA hf hz hQ mean
   have hFinrankIdentity := hFinrankIdentity (dataExtIff z R hf hz) R Q hQ (fun _ => rfl) (fun _ => rfl) rfl
     (existsDenCast.trans (le_self_pow₀ hl₁ two_ne_zero)) hR
@@ -142,7 +142,7 @@ theorem isAdmissibleEqRange (C₁ : ℝ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff
       _ ≤ s.J ^ 2 * s.J ^ 2 := by gcongr; linarith
       _ = s.J ^ 4 := by ring)
   refine ⟨_, fun v => radius (z v).shiftByNegFirstMoment, logHeightLeNum.mono ?_ (hFinrankIdentity.trans ?_),
-    (isOpenMemTarget.depGt hred).mono (by linarith) fun p ⟨h₁, h₂⟩ => ⟨fun v => ?_, ?_⟩⟩
+    (argumentInProof_479.depGt hred).mono (by linarith) fun p ⟨h₁, h₂⟩ => ⟨fun v => ?_, ?_⟩⟩
   · calc (k : ℝ) * R + 2 * k ≤ s.lam * s.lam ^ 2 + 2 * s.lam ^ 3 := by
           gcongr; exact existsDenCast.trans (le_self_pow₀ hl₁ three_ne_zero)
       _ = 3 * s.lam ^ 3 := by ring

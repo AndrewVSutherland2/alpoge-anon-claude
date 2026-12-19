@@ -89,7 +89,7 @@ private theorem isLocalRingMembership_5 {A : Type*} [CommRing A] [IsLocalRing A]
       Ideal.Quotient.mk (IsLocalRing.maximalIdeal A) (inv c) = c :=
     fun c => Function.surjInv_eq
       (Ideal.Quotient.mk_surjective (I := IsLocalRing.maximalIdeal A)) c
-  let fromBlocksIdentity : IsLocalRing.ResidueField A →ₗ[A]
+  let argumentInProof_473 : IsLocalRing.ResidueField A →ₗ[A]
       ((J : Submodule A A) →ₗ[A] ((J : Submodule A A) ⧸ P)) :=
     { toFun := fun c => g (inv c)
       map_add' := by
@@ -108,7 +108,7 @@ private theorem isLocalRingMembership_5 {A : Type*} [CommRing A] [IsLocalRing A]
           rfl
         show g (inv (a • c)) = a • g (inv c)
         rw [hMap_294 _ _ hh, ← smul_eq_mul, map_smul] }
-  have hT : (TensorProduct.lift fromBlocksIdentity) ((1 : IsLocalRing.ResidueField A) ⊗ₜ[A] j) = P.mkQ j := by
+  have hT : (TensorProduct.lift argumentInProof_473) ((1 : IsLocalRing.ResidueField A) ⊗ₜ[A] j) = P.mkQ j := by
     show g (inv 1) j = P.mkQ j
     have hh : Ideal.Quotient.mk (IsLocalRing.maximalIdeal A) (inv 1)
         = Ideal.Quotient.mk (IsLocalRing.maximalIdeal A) (1 : A) := by

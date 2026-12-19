@@ -176,16 +176,16 @@ theorem isFiniteMeasureEqStep {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hT : 
   obtain ⟨a, ha0, hSubmoduleIdentity_13, hspecInProof⟩ := errInProof_16 (G (G^[4] g)) Ω subringMvPolynomial_2 T₀ t _ u tt w hCard hValuationLtOne_3 hclos heightLeFinrank
   obtain ⟨c, hcle, hc0⟩ := evalNeZero ha0
   obtain ⟨w', hAlgebraicClosure_13, hspec⟩ := hspecInProof (G (G (G^[4] g))) c (hG.lt_apply _).le (fun i => (hcle i).trans hSubmoduleIdentity_13) hc0
-  let mapDomainEqDegree : t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1)) → Ω := Sum.elim tt w
+  let argumentInProof_483 : t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1)) → Ω := Sum.elim tt w
   let hAlgebraMapIdentity_31 : t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1)) → Ω :=
     fun j => algebraMap subringMvPolynomial_2 Ω (Sum.elim (fun i => (c i : subringMvPolynomial_2)) w' j)
-  have hspec' : ∀ q : MvPolynomial (t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1))) subringMvPolynomial_2, aeval mapDomainEqDegree q = 0 → aeval hAlgebraMapIdentity_31 q = 0 := by
+  have hspec' : ∀ q : MvPolynomial (t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1))) subringMvPolynomial_2, aeval argumentInProof_483 q = 0 → aeval hAlgebraMapIdentity_31 q = 0 := by
     intro q hq
     exact (CharZeroMvPolynomialCondition.aevalIdentity_21 (IsScalarTower.toAlgHom subringMvPolynomial_2 subringMvPolynomial_2 Ω) _ q).trans (by rw [hspec q hq, map_zero])
-  obtain ⟨φ, hφ⟩ := CharZeroMvPolynomialCondition.aevalXIdentity (E := subringMvPolynomial_2) mapDomainEqDegree hAlgebraMapIdentity_31 hspec'
+  obtain ⟨φ, hφ⟩ := CharZeroMvPolynomialCondition.aevalXIdentity (E := subringMvPolynomial_2) argumentInProof_483 hAlgebraMapIdentity_31 hspec'
   let A : Subalgebra subringMvPolynomial_2 Ω :=
-    (aeval mapDomainEqDegree : MvPolynomial (t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1))) subringMvPolynomial_2 →ₐ[subringMvPolynomial_2] Ω).range
-  let el : t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1)) → A := fun j => ⟨mapDomainEqDegree j, X j, aeval_X mapDomainEqDegree j⟩
+    (aeval argumentInProof_483 : MvPolynomial (t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1))) subringMvPolynomial_2 →ₐ[subringMvPolynomial_2] Ω).range
+  let el : t ⊕ (Fin (S.r + 1) ⊕ Fin (S.r + 1) ⊕ Fin (S.r + 1)) → A := fun j => ⟨argumentInProof_483 j, X j, aeval_X argumentInProof_483 j⟩
   let hBoundedDegreeIdentity_2 : A →ₐ[S.E] Ω := A.val.restrictScalars S.E
   let isFractionRingLift : A →ₐ[S.E] Ω := φ.restrictScalars S.E
   have hiE : Function.Injective hBoundedDegreeIdentity_2 := Subtype.val_injective

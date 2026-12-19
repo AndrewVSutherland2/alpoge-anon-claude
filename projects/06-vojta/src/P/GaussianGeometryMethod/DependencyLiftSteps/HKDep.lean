@@ -73,7 +73,7 @@ theorem hKDep : DepConditionCondition_20 := by
       have h1 := Int.ceil_lt_add_one (b * K.sig)
       have h2 := hN.oneBound_7 (i := 4) (by norm_num)
       linarith
-  choose subMembership hDep subMembership_52 subMembership_53 using hl
-  exact ⟨⟨x, subMembership, hxf, hxr, fun s t b => ⟨hDep s t b, subMembership_52 s t b⟩, subMembership_53⟩⟩
+  choose argumentInProof_508 hDep subMembership_52 subMembership_53 using hl
+  exact ⟨⟨x, argumentInProof_508, hxf, hxr, fun s t b => ⟨hDep s t b, subMembership_52 s t b⟩, subMembership_53⟩⟩
 
 end Arithmetic.AllDegreesForm.GaussianGeometryMethod.BoundedDegreeImpl

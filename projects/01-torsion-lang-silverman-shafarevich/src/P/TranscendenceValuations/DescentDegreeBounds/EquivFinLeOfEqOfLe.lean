@@ -45,9 +45,9 @@ theorem boundedDegree_61 (h : card σ ≤ g) (e : σ → K) (i : (σ → Fin (g 
 end LeOfAddLeRightLeOfAddLeLeftTheory
 open LeOfAddLeRightLeOfAddLeLeftTheory
 attribute [local irreducible] T W in
-theorem cardLeOfAddLeRight (ht : AffineHeightInlIdentityCondition) : IsAlgClosedCharZeroCondition_7 := fun L κ B₀ A₁ A₂ ι 𝒜 τ ρ _ _ _ _ _ _ _ _ _ _ _ n g e D w S π₁ π₂ F p q s b dg cr evalEqZero_3 c e0 d₁ d₂ bindEqAlgebraMap bs hF hq coeffIffRange => by
+theorem cardLeOfAddLeRight (ht : AffineHeightInlIdentityCondition) : IsAlgClosedCharZeroCondition_7 := fun L κ B₀ A₁ A₂ ι 𝒜 τ ρ _ _ _ _ _ _ _ _ _ _ _ n g e D w S π₁ π₂ F p q s b dg cr argumentInProof_464 c e0 d₁ d₂ bindEqAlgebraMap bs hF hq coeffIffRange => by
   classical
-  have c₂ : card (B₀ ⊕ κ) ≤ g := le_of_add_le_right evalEqZero_3.2.1
+  have c₂ : card (B₀ ⊕ κ) ≤ g := le_of_add_le_right argumentInProof_464.2.1
   have c₁ : card B₀ ≤ g := le_of_add_le_left (Fintype.card_sum.ge.trans c₂)
   have boundedDegreeRename_2 : ∀ {σ : Type} {a} {P : MvPolynomial σ ℤ}, Bounded a P → a ≤ T 9 g → Bounded (T 9 g) P := fun h l => (boundedPolynomialClosure _ κ _ _ _ 0).1 l h
   let Λ := A₁ × (B₀ → Fin (g + 1)) ⊕ A₂ × (B₀ ⊕ κ → Fin (g + 1))
@@ -64,7 +64,7 @@ theorem cardLeOfAddLeRight (ht : AffineHeightInlIdentityCondition) : IsAlgClosed
   have G : ∀ {a} j, a ≤ g → Le j (T 0 g) a := fun _ h => .subInProof_2 (le_T_of_le 0 h)
   obtain ⟨mu, h1, h2⟩ := ht L _ Λ ι 𝒜 n (T 9 g) e D w S lam (fun a => aeval θ (F a)) (fun a => card (ρ a)) (fun _ => card τ)
     (fun a i => θ (inr (inr (p a ((Fintype.equivFin _).symm i))))) (θ (inr (inr q))) (fun a k => s a ((Fintype.equivFin τ).symm k)) cr
-    ⟨evalEqZero_3.1, le_T_of_le 9 evalEqZero_3.2.1, fun l => (evalEqZero_3.2.2 l).imp fun _ h => ⟨h.1, boundedDegreeRename_2 h.2.1 (xBound_2 9 g), h.2.2⟩⟩ (by
+    ⟨argumentInProof_464.1, le_T_of_le 9 argumentInProof_464.2.1, fun l => (argumentInProof_464.2.2 l).imp fun _ h => ⟨h.1, boundedDegreeRename_2 h.2.1 (xBound_2 9 g), h.2.2⟩⟩ (by
       rw [Fintype.card_sum, Fintype.card_prod, Fintype.card_prod, add_assoc _ e]
       exact le_T_of_tower_bound 6 0 ((((G 3 (by omega)).mul (contDiffAtEqFderiv c₁)).add ((G 3 (by omega)).mul (contDiffAtEqFderiv c₂))).add (G 5 (by omega)))) e0
     (fun a => boundedDegreeRename_2 ((boundedPolynomialClosure _ _ g _ _ 0).2.2.2.2.2.2.2.2.2.2.2.1 (bindEqAlgebraMap a) θ hMulLeMulOfNonnegLeftIdentity_12)

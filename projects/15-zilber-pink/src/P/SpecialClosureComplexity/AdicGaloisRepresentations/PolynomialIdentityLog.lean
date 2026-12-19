@@ -88,7 +88,7 @@ theorem polynomialIdentityLog (chartAtEqFderiv : ChebotarevBound → SubmoduleFi
   have powBoundInProof_3 : ((3 ^ 2 * N : ℕ) : ℝ) ≤ X ^ 4 := by
     push_cast; exact powAddMulLeMul (e := 2) (f := 2) (by linarith) (by nlinarith) (by nlinarith)
   obtain ⟨t, t0, t1, t2⟩ := zMod_10 R _ X h1 h2 M0 (by linarith) powBoundInProof_3
-  obtain ⟨t', t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := hPrimRed R' _ X h3 h4 M0 (by linarith) powBoundInProof_3
+  obtain ⟨t', t3Impl, univPiFinset, argumentInProof_482⟩ := hPrimRed R' _ X h3 h4 M0 (by linarith) powBoundInProof_3
   have le : K R (3 ^ 2 * N) ⊓ K R' (3 ^ 2 * N) ≤ K R (3 ^ 2) ⊓ K R' (3 ^ 2) := inf_le_inf (monotoneLe_2 (dvd_mul_right _ _)) (monotoneLe_2 (dvd_mul_right _ _))
   have op := fun j => (submoduleInProof_221 R (pow_pos M0 j)).degreeOfLeN (submoduleInProof_221 R' (pow_pos M0 j))
   have ddImpl : ∀ j j', j ≤ j' → 3 ^ j ∣ (3 ^ 2 * N) ^ j' := fun j j' f => pow_dvd_pow_of_dvd_of_le ((dvd_pow_self 3 two_ne_zero).mul_right N) f
@@ -101,7 +101,7 @@ theorem polynomialIdentityLog (chartAtEqFderiv : ChebotarevBound → SubmoduleFi
   have s2 := (le_inf (s1 j') (inf_le_right.trans (monotoneLe_2 (ddImpl j' _ (by omega))))).trans pointSubmoduleLePow
   obtain ⟨p, v, g, c1, c2, c3Impl, ofNatCond, ofNatCond_2⟩ := pl k B (g₀ * g₁ * g₂) (r * (t * t')) (b3Impl _ (mul_mem m1 (le (a2 b1Impl)))) (by positivity)
     ((op _).mono s2) (finiteDimensionalMatrix u (dvd_mul_right _ _)) fun q O σ a b c d => s2 ⟨t2 _ q O σ a (mt (fun f => (f.mul_right _).mul_left _) b) c d,
-      ltOfLeOfNeSubAddCancel _ q O σ a (mt (fun f => (f.mul_left _).mul_left _) b) c d⟩
+      argumentInProof_482 _ q O σ a (mt (fun f => (f.mul_left _).mul_left _) b) c d⟩
   have prodEqMul := mul_mem b1Impl (b2Impl c1)
   have maxLeMaxRightMap := mul_mem m1 (le (a2 prodEqMul))
   have modelInProof : g₀⁻¹ * (g₀ * g₁ * g₂ * g) ∈ K R (3 ^ 2 * N) ⊓ K R' (3 ^ 2 * N) := by simpa only [mul_assoc, inv_mul_cancel_left] using mul_mem a1 (a2 prodEqMul)

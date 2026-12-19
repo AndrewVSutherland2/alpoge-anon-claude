@@ -112,13 +112,13 @@ theorem valuationSubringToSubring (hD : TopFormModelValuationSubring) (hI : Numb
     rw [hy']
     exact Submodule.smul_mem _ (⟨s⁻¹, hsi⟩ : S) (Submodule.sub_mem _ (hRMembership r (hI L K L' K' b O hK hc r hr))
       (Submodule.smul_mem _ (⟨y, hy⟩ : S) (hRMembership s (hI L K L' K' b O hK hc s hs))))
-  set rangeEqTop : Set (⋀[K']^g Ω[K'⁄L']) :=
+  set argumentInProof_499 : Set (⋀[K']^g Ω[K'⁄L']) :=
     Set.range fun u : Fin g → V => exteriorPower.ιMulti K' g fun i => (u i : Ω[K'⁄L'])
   have hToSubringMembership (j : Fin n) :
-      exteriorPower.ιMulti K' g (fun i => KaehlerDifferential.D L' K' (f j i)) ∈ Submodule.span S rangeEqTop :=
+      exteriorPower.ιMulti K' g (fun i => KaehlerDifferential.D L' K' (f j i)) ∈ Submodule.span S argumentInProof_499 :=
     exteriorPowerGt_2 S (fun _ _ => rfl) (fun _ _ => rfl) V _ fun i => hKaehlerDifferentialEqBy _ ((hmem j).2 i)
-  let ValuationCondition : K' → Prop := fun z => z = 0 ∨ ∃ o : Fin g → K, (∀ i, o i ∈ valuationSubringRatFunc_4) ∧ J o ≠ 0 ∧ z * (ι (J o))⁻¹ ∈ O'
-  have filterInProof_55 (e) (he : e ∈ Submodule.span S rangeEqTop) : ∃ z, e = z • dimInProof_29 ∧ ValuationCondition z := by
+  let argumentInProof_520 : K' → Prop := fun z => z = 0 ∨ ∃ o : Fin g → K, (∀ i, o i ∈ valuationSubringRatFunc_4) ∧ J o ≠ 0 ∧ z * (ι (J o))⁻¹ ∈ O'
+  have filterInProof_55 (e) (he : e ∈ Submodule.span S argumentInProof_499) : ∃ z, e = z • dimInProof_29 ∧ argumentInProof_520 z := by
     induction he using Submodule.span_induction with
     | mem e he =>
       obtain ⟨u, rfl⟩ := he
@@ -176,7 +176,7 @@ theorem valuationSubringToSubring (hD : TopFormModelValuationSubring) (hI : Numb
         rw [mul_assoc]
         exact mul_mem s.2 hzo
   have hExteriorPowerMembership : (∑ j, A j • exteriorPower.ιMulti K' g fun i => KaehlerDifferential.D L' K' (f j i)) ∈
-      Submodule.span S rangeEqTop :=
+      Submodule.span S argumentInProof_499 :=
     Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ (⟨A j, (hmem j).1⟩ : S) (hToSubringMembership j)
   obtain ⟨z, hz, hgzImpl⟩ := filterInProof_55 _ hExteriorPowerMembership
   rw [← heq] at hz

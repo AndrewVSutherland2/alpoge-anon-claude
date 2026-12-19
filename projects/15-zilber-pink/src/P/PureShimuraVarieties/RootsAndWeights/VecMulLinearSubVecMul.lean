@@ -116,7 +116,7 @@ theorem supportIdentity (a : IdealMvPolynomialCondition_5 M p N u) (b : IdealMvP
     have : t < 0 ∧ -2 < t := by exact_mod_cast (⟨by linarith, by linarith⟩ : (t : ℚ) < 0 ∧ (-2 : ℚ) < t)
     omega
   simpa using k
-theorem k6 (aevalEqZero : ∀ q, N q q ≤ 1 → q = 0) (rk : (M.map (Int.cast : ℤ → ZMod 2)).rank ≤ 6) {β : Matrix (Fin 4) ι ℤ}
+theorem k6 (argumentInProof_447 : ∀ q, N q q ≤ 1 → q = 0) (rk : (M.map (Int.cast : ℤ → ZMod 2)).rank ≤ 6) {β : Matrix (Fin 4) ι ℤ}
     (b : β * M * βᵀ = D 4) (S : Finset (ι → ℤ)) (s : ∀ v ∈ S, SubmonoidMatrixSubmoduleIdealData M v ∧ β *ᵥ M *ᵥ v = 0) : #S ≤ 6 := by
   classical
   let c := Int.castRingHom (ZMod 2)
@@ -125,7 +125,7 @@ theorem k6 (aevalEqZero : ∀ q, N q q ≤ 1 → q = 0) (rk : (M.map (Int.cast :
     replace hq : M *ᵥ v = (2 : ℤ) • q + (0 : ℤ) • q := (funext hq).trans (by rw [zero_smul, add_zero]; rfl)
     have := h.sNeMass 2 0 q q
     rw [← hq, h.rtImpl] at this
-    exact h.inj v (by rw [hq, aevalEqZero q (by qify at l; push_cast at this l; linarith)]; simp)
+    exact h.inj v (by rw [hq, argumentInProof_447 q (by qify at l; push_cast at this l; linarith)]; simp)
   have mv : ∀ {a : Type} (A : Matrix a ι ℤ) v, c ∘ (A *ᵥ v) = A.map c *ᵥ c ∘ v := fun A v => funext (c.map_mulVec A v)
   have r : (β.map c * M.map c).rank = 4 := (vecMul_injective_iff.1 ((injective_iff_map_eq_zero (vecMulLinear _)).2 fun t e => by
     obtain ⟨s, s1, s2⟩ := zModBound_32.2.2.2 t

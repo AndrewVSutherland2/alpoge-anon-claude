@@ -57,12 +57,12 @@ theorem hZNonnegLiftSpec : SubmoduleSizesCondition_4 := by
       fun _ : Unit => ResidueGeometry.submoduleInProof_60 (z α) 0) (fun _ : Unit => Z α) π := by
     simpa [ExplicitBoundsCondition, submoduleInProof_91] using hg
   have hCoeffMemExpBound := addBoundAddLeAdd _ _ _ _ _ _ (locZMod _ _ _ _ distInProof_12 (fun _ => loc) g) hoff
-  have isOpenMemTarget := hEAddNonneg S (fun _ : Unit => Z α) P (fun u => moveVar g (E₀ u))
+  have argumentInProof_479 := hEAddNonneg S (fun _ : Unit => Z α) P (fun u => moveVar g (E₀ u))
     (E ∘ IsBigOReflAsymptoticsTheory.only α) (S.realInProof_26 + π) p (Pi.single ((), j) 1) hP hCoeffMemExpBound
     (zModAddMonoidHom_2 _ _ _ _ hE (IsBigOReflAsymptoticsTheory.only α)) (by linarith)
   have hs : (∑ x, ((Pi.single ((), j) (1 : ℝ≥0) : Unit × Fin n → ℝ≥0) x : ℝ)) = 1 := by
     rw [← NNReal.coe_sum]; simp
-  rw [hs, one_mul, ← hζ.zMod_5 E₀ _ g distInProof_12.1] at isOpenMemTarget
+  rw [hs, one_mul, ← hζ.zMod_5 E₀ _ g distInProof_12.1] at argumentInProof_479
   have hsmulImpl : S.matrixNeZero P E (Pi.single (α, j) ξ) = ξ • S.matrixNeZero P E (Pi.single (α, j) 1) := by
     rw [← hζ.smul E ξ _ hE.1, ← Pi.single_smul, smul_eq_mul, mul_one]
   have hred : A.reduceFiltration P (ξ • A.toGaussianGeometry.actFiltration g (S.lift (z α) j)) =
@@ -77,7 +77,7 @@ theorem hZNonnegLiftSpec : SubmoduleSizesCondition_4 := by
   have htermImpl : dist ((A.res P).actFiltration g (A.reduceFiltration P (S.lift (z α) j))) (S.matrixNeZero P E (Pi.single (α, j) 1))
       ≤ S.logScale_2 + S.lamBinEntropy_3 (S.realInProof_26 + π + p) := by
     rw [IsBigOReflAsymptoticsTheory.singleIdentity_23 hζ hE.1 (α, j) 1]
-    exact (dist_triangle _ _ _).trans (add_le_add hiso isOpenMemTarget)
+    exact (dist_triangle _ _ _).trans (add_le_add hiso argumentInProof_479)
   calc dist (A.reduceFiltration P y) (S.matrixNeZero P E (Pi.single (α, j) ξ))
       ≤ 2 + ξ * (S.logScale_2 + S.lamBinEntropy_3 (S.realInProof_26 + π + p)) := by
         refine (dist_triangle _ (A.reduceFiltration P (ξ • A.toGaussianGeometry.actFiltration g (S.lift (z α) j))) _).trans

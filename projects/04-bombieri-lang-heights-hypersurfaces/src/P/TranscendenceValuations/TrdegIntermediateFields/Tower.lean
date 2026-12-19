@@ -24,7 +24,7 @@ variable [Fintype σ] {ξ : σ → S} {x : ι → K}
 theorem exists_pow_mul_mem_filtration {q m lam W : ℕ} {X L : Fin q → K} {a : K} {G : Submodule F K} (o : 1 ∈ range x) (hx : ∀ i, algebraMap K S (x i) ∈ Ψ 0 1) (hLNonneg : ∀ i, L i ≠ 0)
     (st : ∀ i ρ c d e, (∀ v ∈ span F (range x) ^ (e + 2), ρ * algebraMap K S v ∈ Ψ c d ∧ ρ * (∏ i, ξ i) * algebraMap K S v ∈ Ψ c d) →
       ∀ v ∈ span F (range x) ^ e, ρ * algebraMap K S (L i * X i ^ 2 * v) ∈ Ψ (c + 1) d) (hg : ∀ i, ∀ f ∈ G, X i / L i ^ m * f ∈ span F (range x))
-    (evalEqFderiv : ∀ c, ∃ e, span F (range x) ^ (c + e) ≤ span F (range (X ^ c)) * span F (range x) ^ e) (subringInProof_18 : ∀ B ≤ W, algebraMap K S a * (∏ i, ξ i) ^ B ∈ Ψ (lam * W) 0) :
+    (argumentInProof_463 : ∀ c, ∃ e, span F (range x) ^ (c + e) ≤ span F (range (X ^ c)) * span F (range x) ^ e) (subringInProof_18 : ∀ B ≤ W, algebraMap K S a * (∏ i, ξ i) ^ B ∈ Ψ (lam * W) 0) :
     ∃ d, ∀ J, ∀ g ∈ G ^ (W * J), algebraMap K S (a ^ (m * J) * g) ∈ Ψ ((lam + 1) * m * W * J) d := by
   rcases W.eq_zero_or_pos with rfl | submoduleInProof_24
   · refine ⟨0, fun J g h => ?_⟩
@@ -54,26 +54,26 @@ theorem exists_pow_mul_mem_filtration {q m lam W : ℕ} {X L : Fin q → K} {a :
         rw [mul_right_comm ρ, mul_assoc, ← map_mul]
         exact st i _ c d _ (fun u r => ⟨h B (p.trans n.le_succ) u r, by rw [mul_assoc ρ, ← _root_.pow_succ]; exact h (B + 1) (Nat.succ_le_succ p) u r⟩) u r) v m
       rwa [mul_assoc, ← map_mul, ← mul_assoc, ← _root_.pow_succ', add_right_comm] at this
-  have detEqFromCols : ∀ d i (ρ : K) c e, (∀ v ∈ (V ^ W) ^ (e + 2), algebraMap K S (ρ * v) ∈ Ψ c d) → ∀ v ∈ (V ^ W) ^ e,
+  have argumentInProof_458 : ∀ d i (ρ : K) c e, (∀ v ∈ (V ^ W) ^ (e + 2), algebraMap K S (ρ * v) ∈ Ψ c d) → ∀ v ∈ (V ^ W) ^ e,
       algebraMap K S (ρ * a * L i ^ W * (X i ^ W) ^ 2 * v) ∈ Ψ (c + (lam * W + W)) d := fun d i ρ c e h v hvImpl => by
     rw [← pow_mul] at h hvImpl
     have := it i d (W * e) W (algebraMap K S (ρ * a)) (c + lam * W) (fun B p u r => by
       have := mul _ _ _ _ (mul_mem_mul (h u (by rwa [mul_add, mul_comm W 2])) (subringInProof_18 B p))
       rwa [map_mul, mul_right_comm, ← mul_assoc, ← map_mul] at this) v hvImpl
     rwa [← map_mul, add_assoc, show ρ * a * ((L i * X i ^ 2) ^ W * v) = ρ * a * L i ^ W * (X i ^ W) ^ 2 * v by ring] at this
-  have comapIffValuation : ∀ T, ∃ N, (V ^ W) ^ (T + N) ≤ span F (range ((X ^ W) ^ T)) * (V ^ W) ^ N := fun T => (evalEqFderiv (W * T)).imp fun N p => by
+  have comapIffValuation : ∀ T, ∃ N, (V ^ W) ^ (T + N) ≤ span F (range ((X ^ W) ^ T)) * (V ^ W) ^ N := fun T => (argumentInProof_463 (W * T)).imp fun N p => by
     obtain ⟨N', hN⟩ := Nat.exists_eq_add_of_le (Nat.le_mul_of_pos_left N submoduleInProof_24)
     rw [← pow_mul V, ← pow_mul V, ← pow_mul X, mul_add W, hN, ← add_assoc, pow_add V _ N', pow_add V N, ← mul_assoc]
     exact mul_le_mul' p le_rfl
   have hw : ∀ i, ∀ f ∈ G ^ W, X i ^ W / (L i ^ W) ^ m * f ∈ V ^ W := fun i f p => by
     have := PowMemPowEdivMulAddEmodTheory.finrankEqSubmodule (hg i) W f p
     rwa [div_pow, pow_right_comm] at this
-  obtain ⟨N, evalEqFderiv⟩ := comapIffValuation (2 * (m * 1) + 1 + 0 * m)
+  obtain ⟨N, argumentInProof_463⟩ := comapIffValuation (2 * (m * 1) + 1 + 0 * m)
   obtain ⟨d, h0⟩ : ∃ d, (V ^ W) ^ (2 * (m * 1) + 1 + 0 * m + N) ≤ (Ψ 0 d).comap (IsScalarTower.toAlgHom F K S).toLinearMap := ⟨_, (pow_mul V _ _).ge.trans (z _)⟩
   refine ⟨d, fun J g h => ?_⟩
   have := PowMemPowEdivMulAddEmodTheory.sMemEval (fun c => (Ψ c d).comap (IsScalarTower.toAlgHom F K S).toLinearMap) (V := V ^ W) (G := G ^ W) (X := X ^ W) (E := fun _ => a)
-    (L := L ^ W) (a := a) (p := 2) (q := lam * W + W) (m := m) (W := 1) (r := 0) (N := N) (detEqFromCols d) (fun i => pow_ne_zero W (hLNonneg i)) hw
-    (fun i => ⟨1, one_le.1 (_root_.pow_zero _).ge, by rw [_root_.pow_zero, pow_one]⟩) evalEqFderiv h0 J g (by rwa [one_mul, ← pow_mul]) 1
+    (L := L ^ W) (a := a) (p := 2) (q := lam * W + W) (m := m) (W := 1) (r := 0) (N := N) (argumentInProof_458 d) (fun i => pow_ne_zero W (hLNonneg i)) hw
+    (fun i => ⟨1, one_le.1 (_root_.pow_zero _).ge, by rw [_root_.pow_zero, pow_one]⟩) argumentInProof_463 h0 J g (by rwa [one_mul, ← pow_mul]) 1
     (by simpa only [one_pow] using pow_mem_pow _ (pow_mem_pow V o' W) (2 * (m * 1) + 1 + 0 * m + N))
   rw [show (lam * W + W) * m * 1 * J = (lam + 1) * m * W * J by ring, mul_one] at this
   exact this
@@ -89,7 +89,7 @@ theorem polynomialIdentity_2 {V : Submodule F K} (hV : ∀ i, x i ∈ V) (o : 1 
     ρ * algebraMap K S (l * t * (evalInProof D h / ∏ i, h i) / Θ * X ^ 2 * v) ∈ Ψ (c + 1) d := by
   have := zeroLocusGt k F
   have smImpl : ∀ (t : F) {a c d}, a ∈ Ψ c d → algebraMap F S t * a ∈ Ψ c d := fun t a _ _ p => Algebra.smul_def t a ▸ smul_mem _ t p
-  have zMod_7 : ∀ n : ℕ, ∀ v ∈ V ^ ((n + 1) * (e + 2)), (ρ * ∏ i, ξ i) ^ n * ρ * algebraMap K S v ∈ Ψ ((n + 1) * c) ((n + 1) * d) := fun n => by
+  have argumentInProof_525 : ∀ n : ℕ, ∀ v ∈ V ^ ((n + 1) * (e + 2)), (ρ * ∏ i, ξ i) ^ n * ρ * algebraMap K S v ∈ Ψ ((n + 1) * c) ((n + 1) * d) := fun n => by
     induction n with
     | zero => simpa using fun v m => (hρ v m).1
     | succ n ih =>
@@ -121,14 +121,14 @@ theorem polynomialIdentity_2 {V : Submodule F K} (hV : ∀ i, x i ∈ V) (o : 1 
   · have a := mul_mem_mul (mul_mem_mul (mul_mem_mul hz (pow_mem_pow V hl (n + 1))) (pow_mem_pow V hX (2 * ν 0 + 1))) (pow_mem_pow _ hvImpl (ν 0 + n + 1))
     rw [← pow_mul, ← pow_add, ← pow_add, ← pow_add, show n + (n + 1) + (2 * ν 0 + 1) + e * (ν 0 + n + 1) = (ν 0 + n + 1) * (e + 2) by ring, mul_assoc _ _ ((X * l) ^ _), mul_assoc _ _ (X ^ _),
       show l ^ ν 0 * X ^ n * (X * l) ^ (n + 1) * X ^ (2 * ν 0 + 1) = (l * X ^ 2) ^ (ν 0 + n + 1) by ring] at a
-    have b := smImpl ((∏ b, s b) ^ (ν 0 + n + 1) / ∏ b, s b ^ (γ (.inl b) + 1)) (mul _ _ _ _ (mul_mem_mul (zMod_7 _ _ a) (finrankEqSubmodule one mul ht (ν 0 + n + 1))))
+    have b := smImpl ((∏ b, s b) ^ (ν 0 + n + 1) / ∏ b, s b ^ (γ (.inl b) + 1)) (mul _ _ _ _ (mul_mem_mul (argumentInProof_525 _ _ a) (finrankEqSubmodule one mul ht (ν 0 + n + 1))))
     simp only [_root_.pow_succ _ (γ' _), Finset.prod_mul_distrib] at k5
     rw [div_mul_div_comm, k5, k6, evalEqAlgebraMap tb f g h, map_mul, map_mul, map_mul, map_mul, powIdentity_311 hOneIdentity_16]
     simpa only [map_mul, map_div₀, map_pow, map_inv₀, mul_zero, add_zero] using b
 theorem rangeEqIdeal {τ τ' : Type} {b : τ → K} {u : τ' → K} {a : K} {m w lam W q : ℕ} {X : Fin q → K} (one' : 1 ∈ Ψ 1 0) (hx : ∀ i, algebraMap K S (x i) ∈ Ψ 0 1) (hValueNeZero_37 : Θ ≠ 0) (o : 1 ∈ range x)
     (top : adjoin F (range x) = ⊤) {A : Fin q → Set K} (hA : ∀ i, A i = (· / X i) '' range x) (ch : ∀ i, X i ≠ 0 ∧ X i ∈ range x ∧ (range u ⊆ A i ∨ ∃ (ε l : K) (h : κ → K) (B : ℕ), evalInProof D h ≠ 0 ∧ l ≠ 0 ∧ l ∈ A i ∧
       (ε = l ∨ ε = 1 ∧ l⁻¹ ∈ range b) ∧ (∀ j, l ^ B * h j ∈ A i ∧ l ^ B / h j ∈ A i) ∧ ∀ a ∈ insert 1 (range u), a / (ε * (evalInProof D h / ∏ i, h i) / Θ) ^ m ∈ A i))
-    (evalEqFderiv : ∀ c, ∃ e, span F (range x) ^ (c + e) ≤ span F (range (X ^ c)) * span F (range x) ^ e) (hb : ∀ i, algebraMap K S (b i) ∈ Ψ w 0)
+    (argumentInProof_463 : ∀ c, ∃ e, span F (range x) ^ (c + e) ≤ span F (range (X ^ c)) * span F (range x) ^ e) (hb : ∀ i, algebraMap K S (b i) ∈ Ψ w 0)
     (subringInProof_18 : ∀ γ : σ → ℕ, (∀ i, γ i ≤ W) → algebraMap K S a * ∏ i, ξ i ^ γ i ∈ Ψ (lam * W) 0) :
     ∃ d, ∀ J, ∀ g ∈ span F (insert 1 (range u)) ^ (W * J), algebraMap K S (a ^ (m * J) * g) ∈ Ψ ((lam + 1) * m * W * J) d := by
   have := zeroLocusGt k F
@@ -155,7 +155,7 @@ theorem rangeEqIdeal {τ τ' : Type} {b : τ → K} {u : τ' → K} {a : K} {m w
     exact ⟨_, div_ne_zero (mul_ne_zero (mul_ne_zero analyticAtInProof t0) (div_ne_zero J0Impl (Finset.prod_ne_zero_iff.2 fun j _ => (isTranscendenceBasisInProof_5 f.tb J0Impl).1.ne_zero j))) hValueNeZero_37,
       polynomialIdentity_2 one mul tb f g ext (fun j => subset_span (Set.mem_range_self j)) o top xNeZeroIsHomogeneousXNotMem hX (iterateAttributeLe _ matrixIdentity_5) ht hε (fun j => ⟨iterateAttributeLe _ (hh j).1, iterateAttributeLe _ (hh j).2⟩) J0Impl, fun a p => iterateAttributeLe _ (hu a p)⟩
   choose L hLNonneg st hg using this
-  refine exists_pow_mul_mem_filtration one mul o hx hLNonneg st (fun i z p => (span_le (p := (span F (range x)).comap (LinearMap.mulLeft F (X i / L i ^ m)))).2 (fun a r => ?_) p) evalEqFderiv
+  refine exists_pow_mul_mem_filtration one mul o hx hLNonneg st (fun i z p => (span_le (p := (span F (range x)).comap (LinearMap.mulLeft F (X i / L i ^ m)))).2 (fun a r => ?_) p) argumentInProof_463
     fun B p => Finset.prod_pow Finset.univ B ξ ▸ subringInProof_18 (fun _ => B) fun _ => p
   change X i / L i ^ m * a ∈ span F (range x)
   rw [div_mul_eq_mul_div, mul_div_assoc]

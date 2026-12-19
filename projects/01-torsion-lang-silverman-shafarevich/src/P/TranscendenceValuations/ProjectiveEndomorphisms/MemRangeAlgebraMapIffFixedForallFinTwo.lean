@@ -124,14 +124,14 @@ theorem maxLeRange (d' : logDet P') (d : logDet P) {O : PlaceImpl (subfieldInPro
       (m = 1 → finrankLeMinpoly o.φ = 1) ∧ aeval ![x, 1] (map (algebraMap K (subfieldInProof K)) (ψ.F 0)) =
         aeval ![x, 1] (map (algebraMap K (subfieldInProof K)) (ψ.F 1)) * o.φ z ∧ ∀ w (c c' : K), Val P' x w c → Val P z (finrankBound o.φ w) c' →
         ∃ a : K, a ≠ 0 ∧ a • ψ.evalVec ![c, 1] = ![c', 1] := by
-  obtain ⟨m, α, β, m0, m1, prodEqMul, rel, aevalEqZero, isRelPrimeBind⟩ := (polynomialIdentity_2 o.φ h.1 h'.1).2 le
+  obtain ⟨m, α, β, m0, m1, prodEqMul, rel, argumentInProof_447, isRelPrimeBind⟩ := (polynomialIdentity_2 o.φ h.1 h'.1).2 le
   have fx : ∀ σ : subfieldInProof K ≃ₐ[K] subfieldInProof K, ∀ i < m, σ (α i) - α i = 0 ∧ σ (β i) - β i = 0 := fun σ => by
     obtain ⟨τ', t'⟩ := d' σ
     obtain ⟨τ, t⟩ := d σ
     have h1 := congrArg τ' rel
     simp only [Algebra.smul_def, map_add, map_sum, map_mul, map_pow, map_zero, t'.1, h.2 σ τ' t', specIdentity_2 hf o t' t,
       h'.2 σ τ t] at h1 rel
-    refine aevalEqZero _ _ (Eq.trans ?_ (sub_eq_zero.2 (h1.trans rel.symm)))
+    refine argumentInProof_447 _ _ (Eq.trans ?_ (sub_eq_zero.2 (h1.trans rel.symm)))
     rw [add_sub_add_left_eq_sub, ← Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun i _ => by rw [Algebra.smul_def, map_sub, map_sub]; ring
   choose! a ha using fun i (hi : i ∈ Finset.range m) => (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := K) (α i)).2

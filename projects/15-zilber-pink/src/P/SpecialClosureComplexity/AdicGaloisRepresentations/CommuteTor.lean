@@ -128,10 +128,10 @@ theorem detLog (prodEqZero : MatrixPrimeCondition) (st : ValuationConditionLieCo
   exact ⟨W, w1Impl, ⟨w2Impl, isFractionRingIsAlgebraicIffMem_3 w1Impl v.hp.1 p3Impl ne _ fun M q => (h2 M q).2⟩, isFractionRingIsAlgebraicIffMem_3 w1Impl v.hp.1 p3Impl ne _ fun M q => canonicalHeightsMembership (h1 M q), submoduleExpSym,
     fun M q => ⟨h2 M q, fun d => ((normIff (norm_nonneg _)).1 (w1Impl M q)).trans (normBoundInProof_9 d)⟩⟩
 theorem fin (jd : RangeFilterMatrixCondition) {𝔰 topInProof_69 : adjoinFiniteDimensional D.n ℂ} {K : snocLast} {a a' : FlipCondition D.n ℂ} {s : Finset (FlipCondition D.n ℂ)} (smImpl : subringInProof_5 D.L e) (c : TwoNegPosLieSubalgebraData D.L e 𝔰)
-    (evalEqFderiv : ∀ ω ∈ rangeFilter D.L e 𝔰, ∃ ω' ∈ s, ∀ b ∈ 𝔰, ω *ᵥ b = ω' *ᵥ b) (h : ∀ ω ∈ s, IsUnitSubmonoidCondition D.L e a ∧ IsUnitSubmonoidCondition D.L e a' ∧ ∃ τ ∈ matrixInProof_61 K, ∃ g ∈ submonoidInProof_4 D.L e,
+    (argumentInProof_463 : ∀ ω ∈ rangeFilter D.L e 𝔰, ∃ ω' ∈ s, ∀ b ∈ 𝔰, ω *ᵥ b = ω' *ᵥ b) (h : ∀ ω ∈ s, IsUnitSubmonoidCondition D.L e a ∧ IsUnitSubmonoidCondition D.L e a' ∧ ∃ τ ∈ matrixInProof_61 K, ∃ g ∈ submonoidInProof_4 D.L e,
       MulVecLinMatrixCondition D.L e 𝔰 topInProof_69 τ ω (a' * g * a)) : BaseBaseInjAckData D.L e topInProof_69 K :=
-  let ⟨_, m, _⟩ := evalEqFderiv 1 (one_mem (subgroupInProof_63 D.L e 𝔰))
+  let ⟨_, m, _⟩ := argumentInProof_463 1 (one_mem (subgroupInProof_63 D.L e 𝔰))
   (jd _).elim fun _ j => j _ e 𝔰 (detNeZero D.mem) smImpl c topInProof_69 K a a' (h _ m).1 (h _ m).2.1 fun ω u =>
-    let ⟨ω', p, q⟩ := evalEqFderiv ω u; let ⟨τ, r, g, t, u⟩ := (h ω' p).2.2
+    let ⟨ω', p, q⟩ := argumentInProof_463 ω u; let ⟨τ, r, g, t, u⟩ := (h ω' p).2.2
     ⟨τ, r, g, t, u.1, fun ν i => (u.2 ν i).trans (by rw [q ν i.1])⟩
 end PureShimura.GaloisRepresentations.subgroupInProof_6

@@ -104,7 +104,7 @@ theorem nInProof_3 (D : Dt) (Z E U : CoeffConstantZeroCondition D.n) (N N' N'' :
       (Submodule.smul_mem _ _ (Submodule.mem_sup_right maxLeMaxRightMap))
   · intro x hx
     obtain ⟨y, hy, mulEqOneCommIsNilpotent, hxu, rfl⟩ := Submodule.mem_sup.mp hx
-    obtain ⟨xz, hxz, rangeMeasure, hxe, rfl⟩ := Submodule.mem_sup.mp hy
+    obtain ⟨xz, hxz, argumentInProof_501, hxe, rfl⟩ := Submodule.mem_sup.mp hy
     rw [addIdentity_778, addIdentity_651, addIdentity_651]
     have hz : (((N * N' * N'' : ℕ) : ℚ) • zeroLocusGt a - ((((N' * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b1Impl + (((N * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b2Impl +
         (((N * N' : ℕ) : ℤ) : ℚ) • zeroLocusGt b3Impl)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ xz = 0 := by
@@ -116,8 +116,8 @@ theorem nInProof_3 (D : Dt) (Z E U : CoeffConstantZeroCondition D.n) (N N' N'' :
       push_cast
       linear_combination ((N' : ℚ) * N'') * h1
     have he : (((N * N' * N'' : ℕ) : ℚ) • zeroLocusGt a - ((((N' * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b1Impl + (((N * N'' : ℕ) : ℤ) : ℚ) • zeroLocusGt b2Impl +
-        (((N * N' : ℕ) : ℤ) : ℚ) • zeroLocusGt b3Impl)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ rangeMeasure = 0 := by
-      have h1 := k2Impl rangeMeasure hxe
+        (((N * N' : ℕ) : ℤ) : ℚ) • zeroLocusGt b3Impl)) ⬝ᵥ killingMatrix D.L ℚ *ᵥ argumentInProof_501 = 0 := by
+      have h1 := k2Impl argumentInProof_501 hxe
       have h2 := oneMemPow _ m1 _ hxe
       have h3 := s3Impl _ maxLeMaxRightMap _ hxe
       simp only [sub_dotProduct, add_dotProduct, smul_dotProduct, smul_eq_mul] at h1 ⊢

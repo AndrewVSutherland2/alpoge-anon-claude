@@ -118,7 +118,7 @@ lemma KInProof.toPIdentity (mvPolynomialEqT : CardAlgOfSizeCondition) (h : KInPr
   obtain ⟨d1, d2, d3, -⟩ := (h.valuationStrictBound L g).self_of_nhds
   exact ⟨γ, g, valuationSubringInProof.toPIdentity mvPolynomialEqT L.1 (aevalIdentity_8 L) (baseInProof_5 L C) d1 b1Impl d2 d3 ((c.bij.1 _ b2Impl).2.symm.trans (congrArg c.cd e))
     ((h'.and (h.valuationStrictBound L g)).mono fun w' k => funext fun j => congrFun (k.1.2.2.2.trans k.2.2.2.2.symm) (.inl j))⟩
-lemma lift (mvPolynomialEqT : CardAlgOfSizeCondition) (subMembership : SubringSubCondition) (hp : p ∈ D.X) (p0 : C.θ M p c₀ ≠ 0) {T} (hT : T ∈ C.𝒯 M) {I} (h : mvPowerSeries_2 (subringMembership C M 𝒜 c₀ p) I β w)
+lemma lift (mvPolynomialEqT : CardAlgOfSizeCondition) (argumentInProof_508 : SubringSubCondition) (hp : p ∈ D.X) (p0 : C.θ M p c₀ ≠ 0) {T} (hT : T ∈ C.𝒯 M) {I} (h : mvPowerSeries_2 (subringMembership C M 𝒜 c₀ p) I β w)
     (n : ∏ i ∈ T, β w (.inl i) ≠ 0) (m : x ∈ D.X) (x0 : C.θ M x c₀ ≠ 0) (e : subringMembership C M 𝒜 c₀ x = β w) :
     ∃ z, KInProof c z 𝒜 c₀ β w ∧ z w = c.cd x := by
   obtain ⟨v1, v2, -⟩ := c.bij.2 x m
@@ -132,7 +132,7 @@ lemma lift (mvPolynomialEqT : CardAlgOfSizeCondition) (subMembership : SubringSu
   filter_upwards [a2.eventually_analyticAt, a2.continuousAt.eventually (c.op.1.mem_nhds (z0.symm ▸ v1 :)), h.2,
     a1.continuousAt.eventually (e'.symm ▸ k3 :), (Finset.analyticAt_fun_prod T fun j _ => a0 j).continuousAt.eventually_ne n]
     with w' b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow
-  obtain ⟨x', m', n', e⟩ := (subMembership D C M a 𝒜 c₀ L p hp p0).1 _ b3Impl.1 ⟨T, hT, pointSubmoduleLePow⟩
+  obtain ⟨x', m', n', e⟩ := (argumentInProof_508 D C M a 𝒜 c₀ L p hp p0).1 _ b3Impl.1 ⟨T, hT, pointSubmoduleLePow⟩
   have r := (b4Impl ⟨x', m', n', by rw [← e]; rfl⟩).trans (congrArg (· ∘ Sum.inl) e.symm)
   have n2Impl : C.θ M (c.pt (ψ (β w' ∘ .inl))) c₀ ≠ 0 := (div_ne_zero_iff.1 ((congrFun r c₀).trans_ne (div_ne_zero n' n'))).1
   obtain ⟨γ, g, e2⟩ := ((baseInProof_5 L C).sep _ m' _ (bijSubMembershipMem b2Impl)).1 (lamInProof_9 n' n2Impl (congrFun r))

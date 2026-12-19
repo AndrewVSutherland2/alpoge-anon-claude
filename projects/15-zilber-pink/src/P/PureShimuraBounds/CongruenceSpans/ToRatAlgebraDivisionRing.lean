@@ -86,7 +86,7 @@ theorem tor (g : submoduleCompletion F) (pderivGt : matrixInProof_72 F) : Torsio
   let j := (existsSingle_2 (F R)).val.toRingHom
   have ii : ∀ {a} {x : existsSingle_2 (F R)}, IsAlgebraicSubringCondition a x → IsIntegral ℤ (a.factorial * x) := fun k =>
     (isIntegral_algHom_iff j.toIntAlgHom j.injective).1 (K.ForAllDataInProof.denIsIntegral _ _ (K.P.algebraMapIff_2 j k)).2.2.2.2.1
-  have totalDegreeIffEval : ∀ {x : existsSingle_2 (F R)}, IsAlgebraicSubringCondition (F R) x.1 → IsAlgebraicSubringCondition (F R) x := fun k => k.imp fun P k =>
+  have argumentInProof_518 : ∀ {x : existsSingle_2 (F R)}, IsAlgebraicSubringCondition (F R) x.1 → IsAlgebraicSubringCondition (F R) x := fun k => k.imp fun P k =>
     ⟨k.1, k.2.1, k.2.2.1, j.injective ((aeval_algHom_apply j.toIntAlgHom _ P).symm.trans (k.2.2.2.trans (map_zero j).symm))⟩
   have y1Impl := g.cardEqAlgebraMap (F (F (F R))) le_rfl
   have y2 := g.mul _ y1Impl y1Impl
@@ -95,9 +95,9 @@ theorem tor (g : submoduleCompletion F) (pderivGt : matrixInProof_72 F) : Torsio
     (valuationEqOne_111 j q h (fun v => mvPolynomialEqLam g _ (existsSingle_2 (F R)) _ (show 65536 ≤ _ by omega) (withReducibleLeRfl_2 (by omega)) (by positivity) hRLeY p q (by omega) V h h
       (withReducibleLeRfl_5 s (by omega)) _ v.isMaximal) (fun a => withReducibleLeRfl_5 s (by omega) a a.2) fun σ o => ?_)
   · rw [zsmul_eq_mul, Int.cast_natCast]
-    exact ii (g.addMemIsUnitNonsingInvIff ((totalDegreeIffEval (al i a)).up (by omega)) (g.instInvMatrix (fun a i => totalDegreeIffEval (al i a)) (Matrix.nonsing_inv_mul _ u) (by simp; omega) (by omega) i b))
+    exact ii (g.addMemIsUnitNonsingInvIff ((argumentInProof_518 (al i a)).up (by omega)) (g.instInvMatrix (fun a i => argumentInProof_518 (al i a)) (Matrix.nonsing_inv_mul _ u) (by simp; omega) (by omega) i b))
   · obtain ⟨x, a, k⟩ : ∃ x : existsSingle_2 (F R), IsAlgebraicSubringCondition (F R) x ∧ σ x ≠ x := by_contra fun k => o (AlgEquiv.coe_algHom_injective
-      (adjoin_algHom_ext ℚ fun x a => by_contra fun w => k ⟨⟨x, subset_adjoin _ _ a⟩, totalDegreeIffEval a, w⟩))
+      (adjoin_algHom_ext ℚ fun x a => by_contra fun w => k ⟨⟨x, subset_adjoin _ _ a⟩, argumentInProof_518 a, w⟩))
     refine ⟨⟨_, ii a⟩, ?_⟩
     change V.valuation (j (σ (_ * x) - _ * x)) = 1
     rw [map_mul, map_natCast, ← mul_sub, map_mul, map_natCast, map_mul, valuationEqOne_50 (b := F (F R)) (Int.cast_natCast (R := ℂ) _ ▸ AckLeAckLtAckRightTheory.subringInProof_14 (by

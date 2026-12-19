@@ -20,12 +20,12 @@ theorem drop [Infinite k] {m : ℕ} (y : Fin (m + 1) → K) (h : ¬ AlgebraicInd
   classical
   obtain ⟨P, z, P0⟩ : ∃ P : MvPolynomial (Fin (m + 1)) k, aeval y P = 0 ∧ P ≠ 0 := by simpa [algebraicIndependent_iff] using h
   obtain ⟨c, c0, hc⟩ : ∃ c : Fin (m + 1) → k, c 0 ≠ 0 ∧ ∑ α ∈ P.support, P.coeff α * 0 ^ (P.totalDegree - ∑ j, α j) * ∏ j, c j ^ α j ≠ 0 := by
-    obtain ⟨β, submoduleInProof_8, evalIdentity⟩ := Finset.exists_mem_eq_sup P.support (support_nonempty.2 P0) fun α => α.sum fun _ e => e
+    obtain ⟨β, argumentInProof_510, evalIdentity⟩ := Finset.exists_mem_eq_sup P.support (support_nonempty.2 P0) fun α => α.sum fun _ e => e
     have q : ∑ α ∈ P.support, monomial α (P.coeff α * 0 ^ (P.totalDegree - ∑ j, α j)) ≠ 0 := fun e => by
       have := congrArg (·.coeff β) e
-      simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq', if_pos submoduleInProof_8] at this
+      simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq', if_pos argumentInProof_510] at this
       rw [totalDegree, evalIdentity, Finsupp.sum_fintype _ _ (fun _ => rfl), Nat.sub_self, pow_zero, mul_one] at this
-      exact mem_support_iff.1 submoduleInProof_8 this
+      exact mem_support_iff.1 argumentInProof_510 this
     obtain ⟨c, hc⟩ := not_forall.1 fun e => mul_ne_zero (X_ne_zero 0) q (MvPolynomial.funext (q := 0) e)
     refine ⟨c, ?_⟩
     simpa only [map_mul, eval_X, map_zero, mul_eq_zero, not_or, map_sum, eval_monomial, Finsupp.prod_fintype _ _ (fun _ => pow_zero _)] using hc

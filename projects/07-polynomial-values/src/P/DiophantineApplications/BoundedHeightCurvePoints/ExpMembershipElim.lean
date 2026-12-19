@@ -135,7 +135,7 @@ private theorem expBound_79 {n : ℕ} {J : ℝ} (hJImpl : 1 ≤ J) : ((n : ℝ) 
   calc ((n : ℝ) + 1) * exp J ≤ exp (((n : ℝ) + 1) * J) * exp J := mul_le_mul_of_nonneg_right h₁ (exp_pos _).le
     _ = exp (((n : ℝ) + 2) * J) := by rw [← exp_add]; ring_nf
 
-private theorem expMembership_10 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (elim : CharZeroMvPolynomialCondition_15 G) (finsuppEqAdd : MonicDegreeLeCondition_3 G) (k : ℕ) :
+private theorem expMembership_10 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (elim : CharZeroMvPolynomialCondition_15 G) (argumentInProof_472 : MonicDegreeLeCondition_3 G) (k : ℕ) :
     ∀ (n : ℕ) (J h : ℝ) (I : Set (MvPolynomial (Fin (k + 1)) ℤ)) (T : Finset (Fin (k + 1) → ℤ)), k ≤ n → 1 ≤ J →
       0 ≤ h → (∀ f ∈ I, SizedImpl n h f) → ValFrameCondition I → (∀ x ∈ T, (∀ i, |(x i : ℝ)| ≤ exp J) ∧ AevalCondition_5 I x) →
         CardExpCondition_2 G^[6 * k + 1] n J T := by
@@ -270,7 +270,7 @@ private theorem expMembership_10 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (el
           (x 0 : ℚ) = 0
         rw [polynomialEqEval_5, show (fun i => (p' i).eval (sf (mvPolynomialDvdAeval c x) : ℚ)) = fun i => ((mvPolynomialDvdAeval c x i : ℤ) : ℚ)
           from funext (hsfImpl _ hxs).2, (hzeroImpl x hxTImpl).2, zero_mul]
-      rcases finsuppEqAdd N J₂ _ _ (hJImpl.trans hByIdentity_620) hmonic hCastRingHomEqTotalDegree helimInProof_2 with hHmonic_14 | ⟨q, hHmonic_10, hHmonic_13, hHmonic_9, hHmonic_12, hHmonic_11⟩
+      rcases argumentInProof_472 N J₂ _ _ (hJImpl.trans hByIdentity_620) hmonic hCastRingHomEqTotalDegree helimInProof_2 with hHmonic_14 | ⟨q, hHmonic_10, hHmonic_13, hHmonic_9, hHmonic_12, hHmonic_11⟩
       · left
         have hexpImpl : J₂ / ((N : ℝ) + 1) ≤ J / (n + 1) := by
           have hN' : (N : ℝ) = ((n : ℝ) + 2) ^ 2 * v := by rw [hN]; push_cast; ring
@@ -315,10 +315,10 @@ private theorem expMembership_10 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (el
             simp only [p, Fin.cons_succ, eval_add, eval_comp, eval_mul, eval_C, h₀, h₁, (hsfImpl _ hxs).2 j]
             simp [mvPolynomialDvdAeval]
 
-theorem expMembershipElim (G G' : ℕ → ℕ) (hG : Arithmetic.V.EffectiveForm.JumpLift 1 G G') (elim : CharZeroMvPolynomialCondition_15 G) (finsuppEqAdd : MonicDegreeLeCondition_3 G) :
+theorem expMembershipElim (G G' : ℕ → ℕ) (hG : Arithmetic.V.EffectiveForm.JumpLift 1 G G') (elim : CharZeroMvPolynomialCondition_15 G) (argumentInProof_472 : MonicDegreeLeCondition_3 G) :
     MvPolynomialSizedCondition G' := by
   intro n m J h I T hm hJImpl hh heightLeFinrank consValFinOne hT
-  refine hKHT (by linarith) ?_ (expMembership_10 hG.1 elim finsuppEqAdd m n J h I T hm hJImpl hh heightLeFinrank consValFinOne hT)
+  refine hKHT (by linarith) ?_ (expMembership_10 hG.1 elim argumentInProof_472 m n J h I T hm hJImpl hh heightLeFinrank consValFinOne hT)
   have h₁ : 6 * m + 1 ≤ G^[99] n := by
     have h₂ : (n + 2) ^ 2 ≤ (n + 2) ^ (n + 2) := Nat.pow_le_pow_right (by omega) (by omega)
     have h₃ := hG.1.2 n

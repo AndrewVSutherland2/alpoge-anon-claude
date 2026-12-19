@@ -23,13 +23,13 @@ theorem FilterCondition_2.disjointUnionImpl {g : Finset ι → ℝ} {f : ι → 
 theorem FilterCondition_2.insertUpdate {g : Finset ι → ℝ} {f : ι → ℝ} {P : Finset ι} {m : ι → ℝ} (h : FilterCondition_2 g f P m) {a : ι}
     (ha : a ∉ P) (least : ∀ i ∈ P, f a ≤ f i) :
     FilterCondition_2 g f (insert a P) (Function.update m a (g (insert a P) - g P)) := fun c => by
-  have toLexIdentity : ∀ D ⊆ P, ∑ i ∈ D, Function.update m a (g (Insert.insert a P) - g P) i = ∑ i ∈ D, m i :=
+  have argumentInProof_514 : ∀ D ⊆ P, ∑ i ∈ D, Function.update m a (g (Insert.insert a P) - g P) i = ∑ i ∈ D, m i :=
     fun D hD => Finset.sum_congr rfl fun i hi => Function.update_of_ne (ne_of_mem_of_not_mem (hD hi) ha) _ _
   rw [Finset.filter_insert]
   split_ifs with hc
-  · rw [Finset.filter_true_of_mem fun i hi => hc.trans (least i hi), Finset.sum_insert ha, toLexIdentity P subset_rfl,
+  · rw [Finset.filter_true_of_mem fun i hi => hc.trans (least i hi), Finset.sum_insert ha, argumentInProof_514 P subset_rfl,
       Function.update_self, ← h.disjointUnionImpl, sub_add_cancel]
-  · rw [toLexIdentity _ (Finset.filter_subset _ _), h c]
+  · rw [argumentInProof_514 _ (Finset.filter_subset _ _), h c]
 
 theorem logPos_6 {g : Finset ι → ℝ} (h0 : g ∅ = 0) (f : ι → ℝ) (P : Finset ι) : ∃ m, FilterCondition_2 g f P m := by
   induction P using Finset.induction_on_min_value f with
@@ -49,7 +49,7 @@ theorem sumBound_119 [PartialOrder ι] {g : Finset ι → ℝ} (h0 : g ∅ = 0)
       exact (hf (hij.lt_of_ne fun e => ha (e ▸ hi))).not_ge (least i hi)
     obtain ⟨m, hm, le⟩ := ih up
     refine ⟨_, hm.insertUpdate ha least, fun D hD hD' => ?_⟩
-    have toLexIdentity : ∑ i ∈ D ∩ P, Function.update m a (g (insert a P) - g P) i = ∑ i ∈ D ∩ P, m i :=
+    have argumentInProof_514 : ∑ i ∈ D ∩ P, Function.update m a (g (insert a P) - g P) i = ∑ i ∈ D ∩ P, m i :=
       Finset.sum_congr rfl fun i hi => Function.update_of_ne (ne_of_mem_of_not_mem (Finset.mem_inter.1 hi).2 ha) _ _
     have low := le (D ∩ P) Finset.inter_subset_right (Finset.coe_inter D P ▸ hD'.inter up)
     by_cases hPowBound_85 : a ∈ D
@@ -60,10 +60,10 @@ theorem sumBound_119 [PartialOrder ι] {g : Finset ι → ℝ} (h0 : g ∅ = 0)
       have sum := Finset.sum_insert (s := D ∩ P) (a := a) (f := Function.update m a (g (insert a P) - g P))
         (by simp [ha])
       rw [union] at step
-      rw [inter, toLexIdentity, Function.update_self] at sum
+      rw [inter, argumentInProof_514, Function.update_self] at sum
       linarith
     · have inter : D ∩ P = D := Finset.inter_eq_left.2 ((Finset.subset_insert_iff_of_notMem hPowBound_85).1 hD)
-      rwa [← toLexIdentity, inter] at low
+      rwa [← argumentInProof_514, inter] at low
 
 variable [Fintype ι]
 

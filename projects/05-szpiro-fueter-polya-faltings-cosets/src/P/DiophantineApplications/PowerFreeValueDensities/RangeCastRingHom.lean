@@ -233,22 +233,22 @@ private lemma pLeIdeal_2 {p : ℕ} (hp : p.Prime) (w : HeightOneSpectrum (𝓞 K
 
 private lemma heightLeFinrank_2 (n : ℕ) :
     logHeight₁ (n : K) ≤ n * (finrank ℚ K * log 2) := by
-  have mapDomainEqDegree : ((totalWeight K : ℕ) : ℝ) = finrank ℚ K := by
+  have argumentInProof_483 : ((totalWeight K : ℕ) : ℝ) = finrank ℚ K := by
     exact_mod_cast totalWeight_eq_finrank K
   induction n with
   | zero => simp
   | succ n ih =>
     have h := logHeight₁_add_le (n : K) 1
-    rw [logHeight₁_one, mapDomainEqDegree] at h
+    rw [logHeight₁_one, argumentInProof_483] at h
     push_cast
     linarith
 
 private lemma logHeightBound_50 (x : K) (i : ℕ) :
     logHeight₁ (x - i) ≤ logHeight₁ x + (i + 1) * (finrank ℚ K * log 2) := by
-  have mapDomainEqDegree : ((totalWeight K : ℕ) : ℝ) = finrank ℚ K := by
+  have argumentInProof_483 : ((totalWeight K : ℕ) : ℝ) = finrank ℚ K := by
     exact_mod_cast totalWeight_eq_finrank K
   have h := logHeight₁_add_le x (-(i : K))
-  rw [logHeight₁_neg, mapDomainEqDegree, ← sub_eq_add_neg] at h
+  rw [logHeight₁_neg, argumentInProof_483, ← sub_eq_add_neg] at h
   have hi := heightLeFinrank_2 (K := K) i
   linarith
 

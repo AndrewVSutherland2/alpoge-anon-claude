@@ -26,7 +26,7 @@ theorem AlgebraicNumbersMatrixIntermediate.frameEqArithmeticAction : ∃ (F : Pt
     LinearMap.ext fun x => Subtype.ext (show 1 * x.1 * 1ᵀ = x.1 by rw [transpose_one, one_mul, mul_one])⟩,
     fun a a' => LinearMap.ext fun x => Subtype.ext (show a * a' * x.1 * (a * a')ᵀ = a * (a' * x.1 * a'ᵀ) * aᵀ by
       simp only [transpose_mul, mul_assoc])⟩
-  obtain ⟨p, q, p0, q0, natDegreeEqEval⟩ : ∃ p q : ℕ, 0 < p ∧ (0 < q ∧ p + 2 * q ≤ 4 * (g * g) + g + 3) ∧
+  obtain ⟨p, q, p0, q0, argumentInProof_493⟩ : ∃ p q : ℕ, 0 < p ∧ (0 < q ∧ p + 2 * q ≤ 4 * (g * g) + g + 3) ∧
       ∀ a : Pt g, a.det ≠ 0 → LinearMap.det (cg a) ^ p = a.det ^ q := by
     cases g with
     | zero => exact ⟨1, 1, one_pos, ⟨one_pos, le_rfl⟩, fun a _ => by rw [Subsingleton.elim a 1, map_one, map_one, det_one]⟩
@@ -50,7 +50,7 @@ theorem AlgebraicNumbersMatrixIntermediate.frameEqArithmeticAction : ∃ (F : Pt
     ⟨⟨h.bij.1 t, valuationBound fun x => smul_right_injective _ (two_ne_zero (α := ℂ)) ?_, ?_⟩, fun β γ a =>
       ⟨LinearMap.toMatrix B B (cg (den β.1 τ)), valuationBound fun x => overEqLift (w := β.1.map (Int.castRingHom ℂ)) (w' := β⁻¹.1.map (Int.castRingHom ℂ))
         (by rw [← Matrix.map_mul, SiegelModularVarieties.colIdentityMemValuationSubring.mulEqOne_16]; exact map_one (Int.castRingHom ℂ).mapMatrix) ?_,
-        by rw [LinearMap.det_toMatrix, natDegreeEqEval _ (((SiegelModularVarieties.zmultiplesInProof g).2.1 β).2 τ t).1]⟩⟩⟩
+        by rw [LinearMap.det_toMatrix, argumentInProof_493 _ (((SiegelModularVarieties.zmultiplesInProof g).2.1 β).2 τ t).1]⟩⟩⟩
   · have e : toC (SiegelModularVarieties.ofRealIdentity τ) = (2 : ℂ) • rangeInclusion ℂ b fun i => π τ i := by
       rw [h.ofRealIdentity τ t, ← map_smul, ← map_smul]
       exact (rangeInclusionIdentity_2 ofRealHom _).trans (congrArg _ (funext fun i => by simp))
@@ -121,12 +121,12 @@ theorem lamIdentitySubring (a2 : SiegelModularVarieties.submoduleMatrix_4) (lc :
   have r2 : g + g ≤ AckLeAckLtAckRightTheory.finrankEqSubmodule R := by nlinarith [AckLeAckLtAckRightTheory.idealLeValuationBound R]
   have tendstoGtAtTop : 65536 ≤ R := b0Impl
   have n2Impl : N ^ 2 ≤ R * R := (pow_two N).trans_le (Nat.mul_le_mul subringInProof_45 subringInProof_45)
-  obtain ⟨submoduleInProof_8, s4Impl⟩ := InvariantKernel.T.cardPermSubgroup g N 𝒯 lamIdentity
-  obtain ⟨e, e0, evalIdentity, submoduleInProof_8⟩ : ∃ e, 0 < e ∧ e ≤ A 2 R ∧ ∀ (δ : submoduleAddSubmonoid g) (z : ℂ), ∀ τ ∈ pNeEval g, δ ∈ adjoinLeSubmodule g N →
+  obtain ⟨argumentInProof_510, s4Impl⟩ := InvariantKernel.T.cardPermSubgroup g N 𝒯 lamIdentity
+  obtain ⟨e, e0, evalIdentity, argumentInProof_510⟩ : ∃ e, 0 < e ∧ e ≤ A 2 R ∧ ∀ (δ : submoduleAddSubmonoid g) (z : ℂ), ∀ τ ∈ pNeEval g, δ ∈ adjoinLeSubmodule g N →
       spanBound N (SiegelModularVarieties.arithmeticActionImpl δ.1 τ) = z • spanBound N τ → z ^ (2 * e) = (den δ.1 τ).det ^ e :=
     ⟨_, mul_pos (mul_pos (by decide) (pow_pos lamIdentity.1 2)) (Nat.factorial_pos _), evalGtIdentity b0Impl ((Nat.mul_le_mul (by omega) n2Impl).trans addBound)
       ((AckLeAckLtAckRightTheory.isUnitFactorial _).trans ((AckLeAckLtAckRightTheory.monotoneInProof (le_trans (by simp) (AckLeAckLtAckRightTheory.pow_le_of_le_add_two (a := N) (b := g + g) (by have := AckLeAckLtAckRightTheory.bLePow_2 R; omega)
-        (by omega)))).trans (AckLeAckLtAckRightTheory.powBoundUnfold (k := 3) b0Impl))), submoduleInProof_8⟩
+        (by omega)))).trans (AckLeAckLtAckRightTheory.powBoundUnfold (k := 3) b0Impl))), argumentInProof_510⟩
   have ixImpl := (comapDistinct (mul_pos two_pos (pow_pos lamIdentity.1 2)) s4Impl).trans (finrankEqSubmodule b0Impl (finrankEqSubmodule b0Impl ((Nat.mul_le_mul (by omega) n2Impl).trans addBound)
     (r2.trans (AckLeAckLtAckRightTheory.powBoundUnfold (k := 1) b0Impl))) (up (r2.trans (AckLeAckLtAckRightTheory.powBoundUnfold (k := 1) b0Impl))))
   replace lc := lc g N 𝒯 lamIdentity
@@ -134,7 +134,7 @@ theorem lamIdentitySubring (a2 : SiegelModularVarieties.submoduleMatrix_4) (lc :
   obtain ⟨t, ht⟩ : ∃ t : MatrixMvPolynomialCondition D.n ℝ → Pt g, ∀ τ ∈ pNeEval g, t (π τ) = τ := ⟨_, h.bij.2.1.leftInvOn_invFunOn⟩
   have ind : ∀ {P : MatrixMvPolynomialCondition D.n ℝ → Prop}, (∀ τ ∈ pNeEval g, P (π τ)) → ∀ y ∈ D.X, P y := fun a y m =>
     let ⟨τ, u, q⟩ := h.bij.2.2 m; q ▸ a τ u
-  obtain ⟨im, H, h1, p, q, p0, ⟨q0, natDegreeEqEval⟩, h2⟩ := h.matrixSurjective ht fr isHomogeneousIdentity
+  obtain ⟨im, H, h1, p, q, p0, ⟨q0, argumentInProof_493⟩, h2⟩ := h.matrixSurjective ht fr isHomogeneousIdentity
   obtain ⟨r, hr⟩ : ∃ r, r + 1 = 2 * e * q := ⟨_, Nat.succ_pred_eq_of_pos (by positivity)⟩
   obtain ⟨Φ, f1, f2⟩ : ∃ Φ : submoduleAddSubmonoid g →* memPts D.n, (∀ β, IsAut D.L D.y₀ (Φ β)) ∧ ∀ β, subgroupInProof b β.1 (Φ β).1 := by
     choose Φ f1 f2 using h.existsIsAlgebraic l2Impl
@@ -156,13 +156,13 @@ theorem lamIdentitySubring (a2 : SiegelModularVarieties.submoduleMatrix_4) (lc :
       ⟨a.1, fun i j => (Int.natCast_dvd_natCast.2 maxLeMaxRightMap).trans (a.2 i j)⟩),
       Nat.pos_of_ne_zero fun z => nz (Subgroup.relIndex_eq_zero_of_le_right (coeffIffRange 3) z),
       (Subgroup.relIndex_le_of_le_right (coeffIffRange 3) nz).trans nlImpl⟩,
-    le_trans (by rw [hr]; exact le_of_eq (by ring)) (evalGtIdentity b0Impl evalIdentity (up (natDegreeEqEval.trans (le_trans (by nlinarith [Nat.mul_le_mul matrixGeneralLinearGroup_2 matrixGeneralLinearGroup_2]) addBound)))), ht, fun y m => (H0 y m).1,
+    le_trans (by rw [hr]; exact le_of_eq (by ring)) (evalGtIdentity b0Impl evalIdentity (up (argumentInProof_493.trans (le_trans (by nlinarith [Nat.mul_le_mul matrixGeneralLinearGroup_2 matrixGeneralLinearGroup_2]) addBound)))), ht, fun y m => (H0 y m).1,
     ⟨mul_pos p0 e0, inlInr_2, maxLeMaxRightMap, ⟨le, ⟨fun z => nz (Subgroup.relIndex_eq_zero_of_le_right (coeffIffRange N) z)⟩⟩, fun I => ⟨mul_mem (pow_mem h1 _) (prodDistinct fun l _ => nm (I l)), ?_⟩⟩,
       ind fun τ m => ind fun τ' m' ⟨z, z0, a⟩ => ?_, fun y a z w => ?_, ind fun τ m => ?_⟩
   · rintro _ ⟨β, u, rfl⟩
     refine ind fun τ m => ?_
     obtain ⟨z, -, a⟩ := (s1 β).1 u τ m
-    have w := submoduleInProof_8 β z τ m u a
+    have w := argumentInProof_510 β z τ m u a
     beta_reduce
     rw [← h.arithmeticActionImpl l2Impl (f2 β) m, ht τ m, ht _ (SiegelModularVarieties.colIdentityMemValuationSubring.arithmeticActionMembership l2Impl β m), a]
     simp only [Pi.smul_apply, smul_eq_mul, Finset.prod_mul_distrib, Fin.prod_const]

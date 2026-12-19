@@ -7,7 +7,7 @@ open MvPolynomial
 
 theorem charZeroAlgebraMapMap : InrGtFlowData → CharZeroAevalCondition → ValuationSubringSubgroupCondition → CharZeroValuationSubringCondition_16 → CharZeroIdealCondition_3 → AddSubmonoidEtaleCoordinates → MvPolynomialIsHomogeneousCondition_6 → SmoothHypersurfaces.CoeffEvalCondition →
     ∀ a b, 0 < a → ProjectiveVarietiesCondition_4 a b → MvPolynomialIdealCondition_3 a b := by
-  intro evalEqPow existsCastSubmatrix fl fg idealIdentity co fb coeffIffRange a b a0 hm N n d M s e k K _ _ _ _ x g I hx _ finsuppAntidiagIffDegree ln grImpl
+  intro evalEqPow argumentInProof_466 fl fg idealIdentity co fb coeffIffRange a b a0 hm N n d M s e k K _ _ _ _ x g I hx _ finsuppAntidiagIffDegree ln grImpl
   have : CharZero k := (algebraMap k ℂ).charZero
   have : CharZero K := charZero_of_injective_algebraMap (algebraMap k K).injective
   rcases idealIdentity N n d a b K I a0 finsuppAntidiagIffDegree ln with rfl | ⟨t, -, F, aMemIntermediateField, rfl⟩
@@ -20,14 +20,14 @@ theorem charZeroAlgebraMapMap : InrGtFlowData → CharZeroAevalCondition → Val
   obtain ⟨c, θ, toSubmoduleInProof_2, tr⟩ := hm N n d (CardZModCondition t N d)
   obtain ⟨𝒞, hC⟩ := co t N n d a b θ tr
   obtain ⟨q, q0, hq⟩ := fg t N d
-  have hAlgebraMapIdentity_38 := ((existsCastSubmatrix t N n d a b K F).2 _ (algebraMap K (AlgebraicClosure K))).2 aMemIntermediateField
+  have hAlgebraMapIdentity_38 := ((argumentInProof_466 t N n d a b K F).2 _ (algebraMap K (AlgebraicClosure K))).2 aMemIntermediateField
   have key := SmoothHypersurfaces.hMap_59.oneLeValuation_5 e x (fun l => aeval x (g l)) hx
   obtain ⟨p, m, τ, f, h, h1, h2, h3, h4⟩ := fb t N n d a b c θ 𝒞 toSubmoduleInProof_2 k K F _ ((hC K F).2 aMemIntermediateField) (SmoothHypersurfaces.hMap_59.toFiniteImage_2 e x fun l => aeval x (g l))
     fun T hT O hO hTO => by
       obtain ⟨g₁, m₁⟩ := grImpl O hO ((key O).1 ⟨T, hT, hTO⟩)
-      obtain ⟨r₁, i₁⟩ := ((existsCastSubmatrix t N n d a b K F).1 aMemIntermediateField).1 g₁
+      obtain ⟨r₁, i₁⟩ := ((argumentInProof_466 t N n d a b K F).1 aMemIntermediateField).1 g₁
       obtain ⟨u, pu⟩ := ((fl t N n d a b K O _ r₁.valueEqZero_17).1 r₁.ne).1
-      obtain ⟨r₂, i₂⟩ := ((existsCastSubmatrix t N n d a b K _).1 r₁).2.1 u
+      obtain ⟨r₂, i₂⟩ := ((argumentInProof_466 t N n d a b K _).1 r₁).2.1 u
       have v : O.valuation (q : K) = 1 := by
         have z : (q : K) ≠ 0 := Nat.cast_ne_zero.2 q0.ne'
         have w := (SmoothHypersurfaces.hMap_59.valuationIff_45 O z one_ne_zero).2 (by simpa using hO (q : k)⁻¹)
@@ -49,7 +49,7 @@ theorem charZeroAlgebraMapMap : InrGtFlowData → CharZeroAevalCondition → Val
         _root_.funext fun β => MvPolynomial.ext _ _ fun α => by rw [hj, toAffinePoint, coeff_map, coeff_map, hj]
       have e₂ : (colLeSpan d F).map (map (algebraMap K (AlgebraicClosure K))) = colLeSpan d (map (algebraMap K (AlgebraicClosure K)) F) := by
         rw [colLeSpan, colLeSpan, e₁, ((evalEqPow.gen N K _ (valueEqZero_11 d F)).2.2.2 _ _).1, (evalEqPow.field N K _ _).2.1]
-      rw [e₂, ← (((existsCastSubmatrix t N n d a b _ _).1 hAlgebraMapIdentity_38).1 h).2]
+      rw [e₂, ← (((argumentInProof_466 t N n d a b _ _).1 hAlgebraMapIdentity_38).1 h).2]
       exact Iff.rfl
   refine Or.inr ⟨p, m, τ, fun i => f * SmoothHypersurfaces.ackMembership τ i, hp, (coeffIffRange k K p m τ f).1 h1 h2, fun i O hO => ?_⟩
   obtain ⟨ρ, h5, h6Impl⟩ := h4 O hO

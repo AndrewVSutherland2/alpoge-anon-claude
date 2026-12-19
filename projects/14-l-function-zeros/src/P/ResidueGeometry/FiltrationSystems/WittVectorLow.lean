@@ -115,8 +115,8 @@ theorem lamRangeImage (h : ModulesCondition N) :
     rw [S.lamEqWittVector h]
     exact ⟨(S.matrixConditionEqBot ok.pf h).1, d, rangeImageWittVector S ok.pf hd⟩
   obtain ⟨d, hd⟩ := eventually_atTop.1 h
-  obtain ⟨topInProof, topInProof_2, on⟩ := S.wittVectorLow_2 ok (ι := ι) m d
-  have s := matrixCondition_5 topInProof ⟨(S.matrixConditionEqBot ok.pf (lowInProof d)).1, _, rangeImageWittVector S ok.pf le_rfl⟩
+  obtain ⟨argumentInProof_516, topInProof_2, on⟩ := S.wittVectorLow_2 ok (ι := ι) m d
+  have s := matrixCondition_5 argumentInProof_516 ⟨(S.matrixConditionEqBot ok.pf (lowInProof d)).1, _, rangeImageWittVector S ok.pf le_rfl⟩
     ⟨topInProof_2, _, on⟩ (S.matrixConditionEqBot ok.pf (leLowIff (lowInProof d) inf_le_right)).1
     (S.wittVectorLow_3 ok (N := N ⊓ low p m d) inf_le_right) 1
   simp only [one_smul] at s

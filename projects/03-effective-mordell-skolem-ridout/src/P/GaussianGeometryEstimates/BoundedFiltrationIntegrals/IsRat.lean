@@ -69,14 +69,14 @@ theorem inlBound (hA : NumberFieldAlgebraMapCondition d C) (h : IsRat d y R B) {
     ∃ w, A.IsFiniteStepGenerated w ∧ StepStepConditionCondition w δ R' ∧ d.D w ≤ B ∧ dist w y ≤ 2 * δ ∧ |w.firstMoment| ≤ 2 * δ := by
   obtain ⟨θ, ⟨realInProof_3, θ₁⟩, hD⟩ := d.mulIdentity_24 h.fin hδ
   have step : ∀ a, ((y.discretize δ θ hδ).shift (-θ)).step a = y.step (θ + δ * ⌈a / δ⌉) := fun a => by simp
-  have isOpenMemTarget : dist ((y.discretize δ θ hδ).shift (-θ)) y ≤ 2 * δ := by
+  have argumentInProof_479 : dist ((y.discretize δ θ hδ).shift (-θ)) y ≤ 2 * δ := by
     have shift := L2Filtration.distIdentity_14 (subEqOne A) (y.discretize δ θ hδ) (-θ)
     have round := L2Filtration.distLeMul (θ := θ) hδ y
     rw [subEqOne A, Real.sqrt_one, mul_one, dist_comm] at round
     rw [abs_neg, abs_of_nonneg realInProof_3] at shift
     linarith [dist_triangle ((y.discretize δ θ hδ).shift (-θ)) (y.discretize δ θ hδ) y]
-  refine ⟨_, (h.fin.inlBound θ hδ).natAbsInProof _, ⟨fun a => ?_, ?_, fun a ha => ?_⟩, ?_, isOpenMemTarget,
-    (distBound_2 (subEqOne A) _ h.mean).2.trans isOpenMemTarget⟩
+  refine ⟨_, (h.fin.inlBound θ hδ).natAbsInProof _, ⟨fun a => ?_, ?_, fun a ha => ?_⟩, ?_, argumentInProof_479,
+    (distBound_2 (subEqOne A) _ h.mean).2.trans argumentInProof_479⟩
   · rw [step, step, mul_div_cancel_left₀ _ hδ.ne', Int.ceil_intCast]
   · have := mul_lt_mul_of_pos_left (Int.ceil_lt_add_one (-R' / δ)) hδ
     rw [mul_add, mul_div_cancel₀ _ hδ.ne'] at this

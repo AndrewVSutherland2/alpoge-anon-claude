@@ -110,7 +110,7 @@ theorem submoduleZModEqFinsupp_2 (i : ℕ) : O.embed (offWindowHighDigits D η l
     O.Z.H 1 (Finsupp.lapply i) ⊞₂ O.lowRange 1 i := by
   have hd := zModNeZero (1 : stableGLModPow p j) i
   have hC := subringInProof_62 (matrixConditionSubmoduleZMod_3 h hG hd).2
-  have topInProof := O.finrankIdentityLowRange_2 h hG 1 i
+  have argumentInProof_516 := O.finrankIdentityLowRange_2 h hG 1 i
   have hy := finsuppSingleEqSubmoduleZMod h hG (D := D) (η := η) (l := l) i
   have add : ∀ᶠ n in atTop, conePairing (coordBoxSum G n) (G.up (j + 1) (evenForm (column 1 i)) ⊞₂
       (offWindowHighDigits D η l j (evenForm (column 1 i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).smulNegCoordinateFiltration W)) =
@@ -134,10 +134,10 @@ theorem submoduleZModEqFinsupp_2 (i : ℕ) : O.embed (offWindowHighDigits D η l
         matrixIdentity, matrixEqZero_8 (matrixConditionSubmoduleZMod_3 h hG hd).1 hC (off _), matrixIdentity,
         matrixEqZero_8 (RenamedBlock.topInProof_2 (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i)).2 (RenamedBlock.subringTop _).2 (off _)]
       linarith
-    rw [topInProof.sEqStep]
-    linarith [topInProof.matrixNonpos (O.embed (offWindowHighDigits D η l j (evenForm (column 1 i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).smulNegCoordinateFiltration W))]
+    rw [argumentInProof_516.sEqStep]
+    linarith [argumentInProof_516.matrixNonpos (O.embed (offWindowHighDigits D η l j (evenForm (column 1 i)) ⊞₂ (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).smulNegCoordinateFiltration W))]
   rw [O.H_one_eq_embed _ (finsuppLapply_2 i), hy, ← finrankLeTotalDegree, (O.T.distIdentity_27 add).2, boxMidIdentityEq (O.embed _),
-    topInProof.xIdentity_4 k]
+    argumentInProof_516.xIdentity_4 k]
 
 include hγ
 
@@ -168,13 +168,13 @@ theorem matrixIdentity_7 (i i' : ℕ) :
       rw [O.Z.matrixEqIntegral_2 (γ := γ) (γ' := 1) hγ (IsBoundedWeight.const 1) (finsuppLapply_2 i) (by simp)]; simp
     · rw [O.Z.matrixEqZero_13 (γ := γ) (γ' := 1) hγ (IsBoundedWeight.const 1) (finsuppLapply_2 i) hd'
         (by simp [hi]), neg_zero]
-  have topInProof : O.embed ((matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).top W) ⊞₂ O.embed ((matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).smulNegCoordinateFiltration W) =
+  have argumentInProof_516 : O.embed ((matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).top W) ⊞₂ O.embed ((matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).smulNegCoordinateFiltration W) =
       0 := by
     rw [← (O.T.distIdentity_27 ?_).2, RenamedBlock.topInProof]
     · exact FiniteMassSubmoduleSystem.LaxHom.valueEqZero_66 _
     filter_upwards [matrixIdentity_461 h hG 1 i, matrixEqMul_20 h hG hd] with n a b
     rw [RenamedBlock.topInProof, matrixEqZero, (submoduleZModFinrankIdentity_2 1 i).top, b, a.1]; ring
-  have s := matrixNonpos_2 topInProof (O.Z.F γ (Finsupp.single i' 1))
+  have s := matrixNonpos_2 argumentInProof_516 (O.Z.F γ (Finsupp.single i' 1))
   have t₁ := matrixBound (O.Z.F γ (Finsupp.single i' 1))
     (O.G' (column 1 i) ⊞₂ O.Z.F 1 (reduceModP (column (1 : stableGLModPow p j) i))) (O.embed (offWindowHighDigits D η l j (evenForm (column 1 i))))
   have t₂ := matrixBound (O.Z.F γ (Finsupp.single i' 1)) (O.G' (column 1 i))

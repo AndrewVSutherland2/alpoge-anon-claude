@@ -36,13 +36,13 @@ theorem smoothHypersurfacesEffectiveForm_8 : CramerGeneratesSolutionsGlobalData 
       have := hy (X i)
       rw [eval₂_X, eval₂_X, e] at this
       exact this.1 rfl)
-    obtain ⟨on, G', κ, hG', aevalEqZero⟩ := r y0Impl fun g hg d' => by
+    obtain ⟨on, G', κ, hG', argumentInProof_447⟩ := r y0Impl fun g hg d' => by
       obtain ⟨u, rfl⟩ := isHomogeneousIdentity g hg d'
       rw [eval₂_sum]
       exact Finset.sum_eq_zero fun j _ => by rw [smul_eq_C_mul, eval₂_mul, (ev _).2 (hx.2 _ (Ideal.subset_span ⟨j, rfl⟩)), mul_zero]
     refine ⟨⟨hx.1, fun g hg => (ev g).1 (on.2 _ (Ideal.mem_map_of_mem _ hg))⟩, ?_⟩
     choose u hu using fun j => isHomogeneousIdentity _ (hG' j).1 (hG' j).2
-    obtain ⟨ι, hι⟩ := ContainsSpecialLinearCardCondition_7.mvPolynomialIffEval (fun i l => residue O' (u i l)) (fun l j => eval₂ ((residue O').comp f) y (pderiv (κ j) (G l))) fun e => aevalEqZero (by
+    obtain ⟨ι, hι⟩ := ContainsSpecialLinearCardCondition_7.mvPolynomialIffEval (fun i l => residue O' (u i l)) (fun l j => eval₂ ((residue O').comp f) y (pderiv (κ j) (G l))) fun e => argumentInProof_447 (by
       refine (ContainsSpecialLinearCardCondition_7.evalEqMatrix (residue O') y G' id κ).trans (Eq.trans (congrArg Matrix.det (Matrix.ext fun i j => ?_)) e)
       rw [Matrix.of_apply, Matrix.of_apply, id, ← hu i]
       exact ContainsSpecialLinearCardCondition_7.evalIdentity_2 f (residue O') y (u i) G (κ j))

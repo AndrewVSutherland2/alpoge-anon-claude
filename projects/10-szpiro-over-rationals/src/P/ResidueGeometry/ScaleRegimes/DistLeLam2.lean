@@ -23,7 +23,7 @@ theorem _root_.Arithmetic.ScaleRegime.distLeLam_3 {E E' : MixedSampleSpace → Z
   simpa only [Sc.lamIdentity, ok.lamIdentity_12] using ok.binEntropyBound.distLeMul_2 (eqvSmul (T.eqvReflSubmoduleMatrix j hj.le).eqv s.lamIdentity)
     ((T.diffHj j hj.le).smul s.lamIdentity) h.1 h'.1 (powBoundInProof_59 h h')
 include hp sz
-section SampleClassTuple
+section Auxiliary
 variable {E : MixedSampleSpace → ZMod (p ^ n)} (hE : IsUniformLocal E) (hi : Indep B.X (pairVariables E B.Y)) {spanUniv_3 : W.M.F}
   (hysImpl : spanUniv_3 = isDenseSubmodule (toNNRealSubmodule_3 (Arithmetic.ScaleRegime.subringMembership s) s.lam) fun v => s.lamIdentity • entropyFiltration W (submoduleZMod_4 B (toNNRealSubmodule v)) ⊞₂ s.lamIdentity • T.G j E)
 include hE hi hysImpl
@@ -82,7 +82,7 @@ theorem _root_.Arithmetic.ScaleRegime.submoduleLam_2 (hSubmoduleDistinct : event
   · have := ok.valueNonneg_39
     have := ok.valueNonneg_49
     positivity
-end SampleClassTuple
+end Auxiliary
 theorem _root_.Arithmetic.ScaleRegime.distLeLam : ∃ z : W.M.F, IsFixedByStabilizer (pairVariables B.X B.Y) z ∧
     (∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist z (s.lamIdentity • entropyFiltration W B.X ⊞₂ s.lamIdentity • T.G j E) ≤ 2 * (s.lam * κ)) ∧
     ∀ π, radius (polynomialIff (boxTranslateCombination (toNNRealSubmodule_3 (Arithmetic.ScaleRegime.subringMembership s) s.lam) B z)) ≤ π →
@@ -95,7 +95,7 @@ theorem _root_.Arithmetic.ScaleRegime.distLeLam : ∃ z : W.M.F, IsFixedByStabil
   have hat : FilterPrimesPrimesCondition s E (lieLeNorm B.Y) := ⟨hE, (pE.trans p₀).trans (by linarith [sz.share, sz.powNonneg])⟩
   set z := projFixedByStabilizer (pairVariables B.X B.Y) (s.lamIdentity • entropyFiltration W B.X ⊞₂ s.lamIdentity • T.G j E)
   have subringInProof_8 : IsFixedByStabilizer (pairVariables B.X B.Y) z := submoduleMatrix_11 _ _
-  have isOpenMemTarget : ∀ E', FilterPrimesPrimesCondition s E' (lieLeNorm B.Y) → dist z (s.lamIdentity • entropyFiltration W B.X ⊞₂ s.lamIdentity • T.G j E') ≤ 2 * (s.lam * κ) :=
+  have argumentInProof_479 : ∀ E', FilterPrimesPrimesCondition s E' (lieLeNorm B.Y) → dist z (s.lamIdentity • entropyFiltration W B.X ⊞₂ s.lamIdentity • T.G j E') ≤ 2 * (s.lam * κ) :=
     fun E' hEImpl => by
       have h₁ := distBound_30 (pairVariables B.X B.Y) (s.lamIdentity • entropyFiltration W B.X ⊞₂ s.lamIdentity • T.G j E) (δ := s.lam * κ) fun g hg => by
         rw [isometrySmulLipschitzWithEq, submoduleMatrix_7 (submoduleMatrix_3 eqvInProof_51.1) _ g (vIdentity hg (submoduleInjective _ _)), smul_comm g,
@@ -103,7 +103,7 @@ theorem _root_.Arithmetic.ScaleRegime.distLeLam : ∃ z : W.M.F, IsFixedByStabil
         exact (distBound_18 _ _ _).trans (Arithmetic.ScaleRegime.distLeLam_3 ok hj (locInProof_7 hat uXY.1 (by traceDivisibilityY) hg) hat)
       have h₂ := (distBound_18 (s.lamIdentity • entropyFiltration W B.X) _ _).trans (Arithmetic.ScaleRegime.distLeLam_3 (T := T) ok hj hat hEImpl)
       linarith [dist_triangle_left z (s.lamIdentity • entropyFiltration W B.X ⊞₂ s.lamIdentity • T.G j E') (s.lamIdentity • entropyFiltration W B.X ⊞₂ s.lamIdentity • T.G j E)]
-  refine ⟨z, subringInProof_8, isOpenMemTarget, fun π hπ => ?_⟩
+  refine ⟨z, subringInProof_8, argumentInProof_479, fun π hπ => ?_⟩
   set spanUniv_3 := isDenseSubmodule (toNNRealSubmodule_3 (Arithmetic.ScaleRegime.subringMembership s) s.lam) fun v => s.lamIdentity • entropyFiltration W (submoduleZMod_4 B (toNNRealSubmodule v)) ⊞₂ s.lamIdentity • T.G j E with hysImpl
   have hSubmoduleZModIdentity_3 := (indepIff.1 (sz.submoduleZMod_18 B 6)).1
   have close : dist spanUniv_3 (boxTranslateCombination (toNNRealSubmodule_3 (Arithmetic.ScaleRegime.subringMembership s) s.lam) B z) ≤ 6 * (s.lam * κ) := by
@@ -111,7 +111,7 @@ theorem _root_.Arithmetic.ScaleRegime.distLeLam : ∃ z : W.M.F, IsFixedByStabil
       (zInProof_2 (submoduleZMod_62 B (submoduleInjective _ _) (submoduleInjective_2 _ _) _) (submoduleInjective _ _))) _)
       (submoduleMatrix_7 (((T.eqvReflSubmoduleMatrix j hj.le).eqv.aevalEqU hE).mono (submoduleInjective_2 _ _)) _)) (fun v => smulMono B subringInProof_8 _) _).trans
       ((Finset.sum_le_card_nsmul _ _ (2 * (s.lam * κ)) fun v _ => ?_).trans_eq (by simp; ring))
-    have := isOpenMemTarget _ (sz.locBox B hat (toNNRealSubmodule v))
+    have := argumentInProof_479 _ (sz.locBox B hat (toNNRealSubmodule v))
     rwa [← _root_.dist_smul (B.g (toNNRealSubmodule v)), isometrySmulLipschitzWithEq, smul_comm (B.g _), smul_comm (B.g _), locIdentity _ eqvInProof_51.1,
       (T.eqvReflSubmoduleMatrix j hj.le).eqv _ _ (hE.locInProof _), zIdentity_7, dist_comm] at this
   have main := Arithmetic.ScaleRegime.submoduleLam_2 ok hp hj B sz hE hi.symm hysImpl (pE.trans p₀) ((distBound_16 _ _).trans (add_le_add hπ close))

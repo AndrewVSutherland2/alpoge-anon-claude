@@ -112,7 +112,7 @@ private theorem lamBoundLeSelfPow (h : NatAbsMinCondition n a s) {q : ℕ} [NeZe
   linarith
 end UltrafilterTendstoAtTopRepData
 
-section ShiftParameterBounds
+section Auxiliary
 
 private theorem sqrtLeV {x c : ℝ} (hc : 0 ≤ c) (h : x ≤ c ^ 2) : √x ≤ c :=
   (Real.sqrt_le_sqrt h).trans (Real.sqrt_sq hc).le
@@ -214,7 +214,7 @@ private theorem addLePow_12 {P Θ ε ρ t l J σ e d : ℝ} (ht : 10 ^ 6 ≤ t) 
   have hMulLeMulOfNonnegRightIdentity_22 := mul_le_mul_of_nonneg_right hΘ hPε
   refine ⟨hMulIdentity_25, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith,
     by linarith, by linarith, by linarith, by linarith, by linarith⟩
-end ShiftParameterBounds
+end Auxiliary
 
 private theorem qBound_6 {q : ℕ} [NeZero q] (X : MixedSampleSpace → ZMod q) (ω : MixedSampleSpace) : |(lieLeNorm X ω : ℝ)| ≤ q := by
   simp only [lieLeNorm]

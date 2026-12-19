@@ -32,8 +32,8 @@ variable {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] [Fintype Δ]
 
 theorem distLeMulNNRealLe {Z : MixedSampleSpace → Γ} {e : MixedSampleSpace → Δ} (he : IsUniformLocal e) (ind : Indep e Z) {Ξ x a b : W.M.F}
     (powerSeriesCoeff_13 : IsFixedByStabilizer Z Ξ) (hx : IsFixedByStabilizer (pairVariables Z e) x) (hN : IsPolarToInvariants a) (ha : IsFixedByStabilizer e a) (hb : IsFixedByStabilizer Z b)
-    (isOpenMemTarget : IsAsymptotic Ξ x (a ⊞₂ b))
-    (topInProof : ∀ {Θ : Type} (V : MixedSampleSpace → Θ), Indep V Z →
+    (argumentInProof_479 : IsAsymptotic Ξ x (a ⊞₂ b))
+    (argumentInProof_516 : ∀ {Θ : Type} (V : MixedSampleSpace → Θ), Indep V Z →
       ∃ hyInProof_2, L2Filtration.IsOpposite Ξ hyInProof_2 ∧ L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 b ∧ ∀ y, IsFixedByStabilizer V y → L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 y) :
     radius (projFixedByStabilizer Z x) ≤ radius b := by
   obtain ⟨argumentInProof_131, g, rfl, h⟩ := InjInjectivePadicValNatData.addGt_11 he ind
@@ -41,14 +41,14 @@ theorem distLeMulNNRealLe {Z : MixedSampleSpace → Γ} {e : MixedSampleSpace �
     (hb.mono (DependsOnIndATheory.submoduleInjective _ (argumentInProof_131 0))))).2
   rw [projectionToBaseCongrMatrixEq ind (fun _ _ e => e) hN ha hb, InjInjectivePadicValNatData.vIdentity_5 hb] at ly
   have bound := IsDenseEqvTheory_2.powBoundInProof_89 (Ξ := Ξ) (distLeTendsto h hx).2 ly fun N => by
-    obtain ⟨hyInProof_2, o, cardFactorial, grpOverEqSpan⟩ := topInProof _ (indepGt_16 h N)
+    obtain ⟨hyInProof_2, o, cardFactorial, grpOverEqSpan⟩ := argumentInProof_516 _ (indepGt_16 h N)
     refine ⟨Ξ, hyInProof_2, o, fun i hi => ⟨?_, ?_⟩, le_rfl⟩
     · rw [isometrySmulLipschitzWithEq, hb _ (h.keep i)]
       refine (LevelLift.evalIffSmul o).box _ (grpOverEqSpan _ ?_) _ cardFactorial
       have singleMembership : IsFixedByStabilizer (argumentInProof_131 i) (g i • a) := by simpa only [h.move] using ha.smul (g i)
       exact singleMembership.mono fun ω ω' e => congrFun e ⟨i, Nat.lt_succ_of_le hi⟩
     · rw [IsAsymptotic, ← powerSeriesCoeff_13 _ (h.keep i), IsDenseEqvTheory_2.smulCommRootEq]
-      exact isOpenMemTarget
+      exact argumentInProof_479
   nlinarith [valueNonneg (projFixedByStabilizer Z x), valueNonneg b, sq_nonneg (asymptoticDist Ξ (projFixedByStabilizer Z x) b)]
 
 end BlockCopies
@@ -114,14 +114,14 @@ theorem lamEqFinrankIdentity (hγ : ∀ i, IsBoundedWeight p (γ i)) (hL : IsUni
   exact hCopy _ fun i => by split_ifs; exacts [hγ i, IsBoundedWeight.const 0]
 
 theorem polynomialIdentityBound_2 (hγ : ∀ i, IsBoundedWeight p (γ i)) (hL : IsUniformLocal L) {x : W.M.F} (hx : IsFixedByStabilizer L x)
-    (isOpenMemTarget : IsAsymptotic (truncEntropySum W (j + 1) L) x (digitFiltration D (j + 1) γ L)) :
+    (argumentInProof_479 : IsAsymptotic (truncEntropySum W (j + 1) L) x (digitFiltration D (j + 1) γ L)) :
     radius (projFixedByStabilizer (lowDigits p j ∘ L) x) ≤ radius (digitFiltration D j γ (lowDigits p j ∘ L)) := by
   have he : IsUniformLocal (digitAt p j ∘ L) := IndepIsDenseTheory.zMod_17 hL j.lt_succ_self
   obtain ⟨𝒦, -, mem, topInProof_2, -⟩ := D.flat (IndepIsDenseTheory.zModGt hL)
-  rw [addEqIndicatorIdentity hγ hL] at isOpenMemTarget
+  rw [addEqIndicatorIdentity hγ hL] at argumentInProof_479
   exact distLeMulNNRealLe he (indepZMod_3 hL) (submoduleMatrixPolynomialIdentity_2 hL) (hx.mono (polynomialIdentityZMod_2 L))
     (topInProof_2 _ (mem (γ j) ⟨j, j.lt_succ_self⟩ (hγ j))).1 ((D.eqv _ (hγ j)).aevalEqU he)
-    ((spanRange_5 hγ).eqv.aevalEqU (hL.comp (polynomialIdentityZMod j.le_succ))) isOpenMemTarget
+    ((spanRange_5 hγ).eqv.aevalEqU (hL.comp (polynomialIdentityZMod j.le_succ))) argumentInProof_479
     fun V hV => lamEqFinrankIdentity hγ hL V hV
 
 end Top

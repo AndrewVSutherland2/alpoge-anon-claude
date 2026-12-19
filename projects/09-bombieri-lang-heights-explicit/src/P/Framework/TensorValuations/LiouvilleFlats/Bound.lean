@@ -115,7 +115,7 @@ theorem ElimExpCondition.distIdentity_55 {G : IccMaxData P} {ι : Λ → P} (h :
   have sq : SideData G.toTensorValuation (2 * R) (ι (c false false)) (ι (c true false)) (ι (c true true)) (ι (c false true)) :=
     valueNonnegDistBound _ (h.resultantIffRoots hR hc (by simp)) (h.resultantIffRoots hR hc (by simp)) (h.resultantIffRoots hR hc (by simp))
       (h.resultantIffRoots hR hc (by simp)) (by rw [G.orCommEq (ι (c false false))]; linarith)
-  have isOpenMemTarget : ∀ i j, G.d (ι (c i j)) (ι p) ^ 2 ≤ (2 * R) ^ 2 *
+  have argumentInProof_479 : ∀ i j, G.d (ι (c i j)) (ι p) ^ 2 ≤ (2 * R) ^ 2 *
       (((if i then 1 else 0) - mvPolynomialEqEval R (pos p 0)) ^ 2 + ((if j then 1 else 0) - mvPolynomialEqEval R (pos p 1)) ^ 2) := fun i j => by
     by_cases he : p = c (!i) (!j)
     · have diag : G.d (ι (c i j)) (ι (c (!i) (!j))) ^ 2 = 2 * (2 * R) ^ 2 := by
@@ -127,8 +127,8 @@ theorem ElimExpCondition.distIdentity_55 {G : IccMaxData P} {ι : Λ → P} (h :
       exact pow_le_pow_left₀ (G.valueNonneg_14 _ _) (h.distBound_6 hR hc i j he) 2
   refine (sq_eq_sq₀ (G.valueNonneg_14 _ _) dist_nonneg).1 ?_
   rw [integrableOnEqIoi hR]
-  exact sq.powIdentity_135 ⟨by simpa using isOpenMemTarget false false, by simpa using isOpenMemTarget true false, by simpa using isOpenMemTarget true true,
-    by simpa using isOpenMemTarget false true⟩ (iccMembership_8 hR (hp 0)) (iccMembership_8 hR (hp 1)) (iccMembership_8 hR (ha 0)) (iccMembership_8 hR (ha 1))
+  exact sq.powIdentity_135 ⟨by simpa using argumentInProof_479 false false, by simpa using argumentInProof_479 true false, by simpa using argumentInProof_479 true true,
+    by simpa using argumentInProof_479 false true⟩ (iccMembership_8 hR (hp 0)) (iccMembership_8 hR (hp 1)) (iccMembership_8 hR (ha 0)) (iccMembership_8 hR (ha 1))
 
 theorem ElimExpCondition.bound {G : IccMaxData P} {ι : Λ → P} (h : ElimExpCondition pos c G ι) (p : Λ) :
     G.d (ι (c false false)) (ι p) ≤ dist (pos (c false false)) (pos p) + 4 * R := by

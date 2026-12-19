@@ -66,7 +66,7 @@ namespace Arithmetic.V.UltrafilterLogDerivatives.PlaceDeterminants
 open Module AbcStatement Filter Matrix Arithmetic.V.UltrafilterLogDerivatives.ContinuousDifferentiableAtCondition Arithmetic.V.UltrafilterLogDerivatives.PlaceDeterminants.MatrixTranslateIsSymmPhaseCases
 
 theorem valuesAdjoin : BoundConditionCondition := by
-  intro values adjoin schemeInProof_4 matrixCard matrixEqFinitePlace mvPolynomialInProof_4 𝒮 X Φ r v μ hΦ hvImpl ⟨θ, hθ, hEqInProof_42⟩
+  intro values adjoin schemeInProof_4 matrixCard matrixEqFinitePlace argumentInProof_490 𝒮 X Φ r v μ hΦ hvImpl ⟨θ, hθ, hEqInProof_42⟩
   classical
   obtain ⟨-, -, -, hValues_8, -, hValues_10, -, hValues_7⟩ := values 𝒮.U 𝒮.J (fun _ => ℚ) 𝒮.𝔸
   obtain ⟨f₀, hf₀⟩ : ∃ f₀ : Fin r → X.K, matrixDet_2 v f₀ ≠ 0 := by
@@ -181,7 +181,7 @@ theorem valuesAdjoin : BoundConditionCondition := by
     · show elimPadicNorm w (𝒮.𝔸.val i (c₀ i₀ * X'.ι (equivFinInProof F k))) ≤ _
       calc _ = elimPadicNorm w (c k) := by rw [hcd]
         _ ≤ _ := (hfc k).2.2
-  have hSphereMembership := mvPolynomialInProof_4 𝒮 X' Φ' r powIdentity_6 cn _ (fun k => j (f₀ k)) g b (fun a => b (e.symm a)) (c₀ i₀) μ 𝒯 latticeInProof_18
+  have hSphereMembership := argumentInProof_490 𝒮 X' Φ' r powIdentity_6 cn _ (fun k => j (f₀ k)) g b (fun a => b (e.symm a)) (c₀ i₀) μ 𝒯 latticeInProof_18
     ⟨fun a => hkill _ (hbW a), hb⟩ hHkillIdentity hi₀ (by rw [hspanImpl, hspan']) (by rw [hspanImpl]; exact hinv hvImpl) hkerImpl hform hradImpl
     hdetImpl hAevalIdentity_164 logHeightLeFinrank
   have hValueNonneg_35 := matrixEqFinitePlace 𝒮 X X' j Φ Φ' r _ v (fun a => b (e.symm a)) hΦ latticeInProof_18 hGood hvImpl.1 hHkillIdentity (by rw [hspan']; exact hW)

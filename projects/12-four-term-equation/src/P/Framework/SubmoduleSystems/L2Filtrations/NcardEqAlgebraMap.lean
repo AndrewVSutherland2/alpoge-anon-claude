@@ -55,12 +55,12 @@ theorem existsSubmonoidEnd (c : ℕ → submonoidEnd_2 Λ M) {δ : ℕ → ℝ} 
     obtain ⟨k, hk⟩ := eventually_atTop.1 (hδ.eventually_lt_const (half_pos hε))
     exact ⟨k, fun m hm n hn => by linarith [h m n s, hk m hm, hk n hn]⟩
   choose b hb using lim
-  have isOpenMemTarget : ∀ n s, rankDistance (b s) ((c n).1 s) ≤ δ n := fun n s => by
+  have argumentInProof_479 : ∀ n s, rankDistance (b s) ((c n).1 s) ≤ δ n := fun n s => by
     refine ge_of_tendsto' (by simpa using ((hb s).add hδ).add_const (δ n)) fun m => ?_
     linarith [relBound_4 (b s) ((c m).1 s) ((c n).1 s), supCommInfCommEq (b s) ((c m).1 s), h m n s]
-  refine ⟨⟨b, halfPos fun ε hε => ?_⟩, isOpenMemTarget⟩
+  refine ⟨⟨b, halfPos fun ε hε => ?_⟩, argumentInProof_479⟩
   obtain ⟨n, hn⟩ := (hδ.eventually_lt_const hε).exists
-  exact ⟨c n, fun s => (isOpenMemTarget n s).trans hn.le⟩
+  exact ⟨c n, fun s => (argumentInProof_479 n s).trans hn.le⟩
 
 theorem addBound_31 {L : Type*} [Lattice L] [RealValuedLattice L] (a b a' b' : L) :
     rankDistance (a ⊓ a') (b ⊓ b') ≤ rankDistance a b + rankDistance a' b' := by
@@ -83,14 +83,14 @@ theorem cBound_21 (x y : submonoidEnd_2 Λ M) {c : ℝ} (h : ∀ᶠ s in cofinit
     (s : OnePoint K) : c ≤ val (x.1 s ⊓ y.1 s) := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨f, 𝔞, 𝔟, ha, hb⟩ := existsHaLeMaxLeft x y (ε := ε / 4) (by positivity)
-  have isOpenMemTarget : ∀ t, |val (x.1 t ⊓ y.1 t) - val (𝔞.at Λ f t ⊓ 𝔟.at Λ f t)| ≤ ε / 2 := fun t => by
+  have argumentInProof_479 : ∀ t, |val (x.1 t ⊓ y.1 t) - val (𝔞.at Λ f t ⊓ 𝔟.at Λ f t)| ≤ ε / 2 := fun t => by
     linarith [subBound (x.1 t ⊓ y.1 t) (𝔞.at Λ f t ⊓ 𝔟.at Λ f t),
       addBound_31 (x.1 t) (𝔞.at Λ f t) (y.1 t) (𝔟.at Λ f t), ha.2 t, hb.2 t]
   have h₁ : c - ε / 2 ≤ (𝔞.degreeOfLeN 𝔟).rank :=
     ge_of_tendsto (tendstoGtCofinite_4 (Λ := Λ) ha.1 hb.1 f)
-      (h.mono fun t ht => by linarith [(abs_le.1 (isOpenMemTarget t)).2])
+      (h.mono fun t ht => by linarith [(abs_le.1 (argumentInProof_479 t)).2])
   have h₂ : (𝔞.degreeOfLeN 𝔟).rank ≤ val (𝔞.at Λ f s ⊓ 𝔟.at Λ f s) := SaturatedFamily.leInfInfLeLeftLe_2 𝔞 𝔟 (valueNeZero_4 _)
-  linarith [(abs_le.1 (isOpenMemTarget s)).1]
+  linarith [(abs_le.1 (argumentInProof_479 s)).1]
 
 theorem relBound_64 (x y : submonoidEnd_2 Λ M) {ε : ℝ} (h : ∀ᶠ s in cofinite, rel (x.1 s) (y.1 s) ≤ ε)
     (s : OnePoint K) : rel (x.1 s) (y.1 s) ≤ ε := by

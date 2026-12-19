@@ -235,10 +235,10 @@ theorem aMemSubmodule_14 (h : EvenSubmoduleCardAddSubgroupData r e θ) (hr : r.P
     (hc : explicitBounds_24 (r ^ 2) e θ a = c • explicitBounds_24 (r ^ 2) e θ 0) :
       a ∈ submoduleInProof_55 (Fin g) := by
   have L := explicitBounds_71 h hr.two_le h₀ hs
-  have mapsToIdentity := fun a l hl => eNeAdd h (pow_ne_zero 2 hr.ne_zero) a (l := l) hl
+  have argumentInProof_484 := fun a l hl => eNeAdd h (pow_ne_zero 2 hr.ne_zero) a (l := l) hl
   have st := fun a ha c hc => aMemSubmodule_15 h h₀ hs he
     (a := a) ha (c := c) hc
-  generalize explicitBounds_24 (r ^ 2) e θ = x at L mapsToIdentity st hc
+  generalize explicitBounds_24 (r ^ 2) e θ = x at L argumentInProof_484 st hc
   have m0 : (m : ℚ) ≠ 0 := Nat.cast_ne_zero.2 (by rintro rfl; exact hm Nat.cast_zero)
   have inj : ∀ y, ∀ s s' : k, s • x y = s' • x y → s = s' := fun y s s' e =>
     smul_left_injective k (L.ne y) e
@@ -280,20 +280,20 @@ theorem aMemSubmodule_14 (h : EvenSubmoduleCardAddSubgroupData r e θ) (hr : r.P
       rw [succ_nsmul, eq_div_of_mul_eq z0 (ad _ y), pow_succ, ← ih]
       ring
   obtain ⟨K, hK⟩ := it m
-  have K1 := inj 0 _ _ ((hK 0).symm.trans (mapsToIdentity 0 _ ha))
+  have K1 := inj 0 _ _ ((hK 0).symm.trans (argumentInProof_484 0 _ ha))
   rw [div_self z0, one_pow, mul_one, explicitBoundsEqZero, add_zero] at K1
   have four : r ^ 4 • a ∈ submoduleInProof_55 (Fin g) :=
     aMemSubmodule_19 fun l hl => tMemAddSubgroup h he hm (by
     rw [← mulIdentity_1351, Nat.cast_smul_eq_nsmul, smul_comm]
     exact addSubgroupMembership_35 hl (nsmul_mem ha _)) (by
-    have k1Impl := inj _ _ _ ((hK ((m : ℚ)⁻¹ • l)).symm.trans (mapsToIdentity _ _ ha))
+    have k1Impl := inj _ _ _ ((hK ((m : ℚ)⁻¹ • l)).symm.trans (argumentInProof_484 _ _ ha))
     rw [K1, mul_add, h.add, mul_right_inj' (valueNeZero_657 h _), ← finrankEqSubmodule,
       ← Nat.cast_smul_eq_nsmul ℚ,
       smul_inv_smul₀ m0, mulIdentity_1159, ← Nat.cast_smul_eq_nsmul ℚ,
         mulIdentity_1351, inv_mul_cancel_left₀ m0,
       div_eq_iff z0] at k1Impl
-    have k2Impl := mapsToIdentity a l hl
-    have k3 := mapsToIdentity 0 l hl
+    have k2Impl := argumentInProof_484 a l hl
+    have k3 := argumentInProof_484 0 l hl
     have k4 := hC 0
     rw [add_zero] at k4
     rw [zero_add, explicitBoundsEqZero, add_zero] at k3

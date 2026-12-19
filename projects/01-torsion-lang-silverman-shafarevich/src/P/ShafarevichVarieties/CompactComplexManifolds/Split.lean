@@ -372,7 +372,7 @@ theorem sMemEval [CompleteSpace F] {y₀ : Fin n → ℂ} {R : ℝ} (hR : 0 < R)
   obtain ⟨g, hg⟩ : ∃ g : ℕ → (Fin n → ℂ) → F, ∀ k, g k = fun y => χ y • f k y := ⟨_, fun _ => rfl⟩
   have g1 : ∀ k, ContDiff ℝ 1 (g k) := fun k => hg k ▸ (aevalEqRange χ hlt (hf k)).1.of_le (by simp)
   have gc : ∀ k, HasCompactSupport (g k) := fun k => hg k ▸ (aevalEqRange χ hlt (hf k)).2.1
-  have isOpenMemTarget : ∀ k j y z, dist y y₀ < 5 * R / 4 → ρ z ≠ 0 → ∀ s ∈ Icc (0 : ℝ) 1,
+  have argumentInProof_479 : ∀ k j y z, dist y y₀ < 5 * R / 4 → ρ z ≠ 0 → ∀ s ∈ Icc (0 : ℝ) 1,
       (1 / 2 : ℂ) • (fderiv ℝ (g k) (y - s • z) (Pi.single j 1) + I • fderiv ℝ (g k) (y - s • z) (Pi.single j I)) =
         χ (y - s • z) • P j (f k) (y - s • z) := by
     intro k j y z hy hz s hs
@@ -423,7 +423,7 @@ theorem sMemEval [CompleteSpace F] {y₀ : Fin n → ℂ} {R : ℝ} (hR : 0 < R)
     funext z
     by_cases hz : ρ z = 0
     · simp [hz]
-    have := isOpenMemTarget k j y z (by rw [mem_ball] at hy; linarith) hz 1 ⟨zero_le_one, le_rfl⟩
+    have := argumentInProof_479 k j y z (by rw [mem_ball] at hy; linarith) hz 1 ⟨zero_le_one, le_rfl⟩
     rw [one_smul] at this
     rw [this]
   · obtain ⟨w, hw⟩ : ∃ w : ℕ → (Fin n → ℂ) → F, ∀ k, w k = fun y => ψ y • (g k y - (ρ ⋆ g k) y) := ⟨_, fun _ => rfl⟩
@@ -440,7 +440,7 @@ theorem sMemEval [CompleteSpace F] {y₀ : Fin n → ℂ} {R : ℝ} (hR : 0 < R)
         fun y => by
           rw [hw]
           by_cases hy : dist y y₀ < 5 * R / 4
-          · refine le_trans ?_ (volumeProd hρ hc hr hm (g1 k) y c1.continuous fun z hz s hs j => isOpenMemTarget k j y z hy hz s hs)
+          · refine le_trans ?_ (volumeProd hρ hc hr hm (g1 k) y c1.continuous fun z hz s hs j => argumentInProof_479 k j y z hy hz s hs)
             simp only [norm_smul, Real.norm_of_nonneg ψ.nonneg]
             exact mul_le_of_le_one_left (norm_nonneg _) ψ.le_one
           · simp only [ψ.zero_of_le_dist (ho' ▸ not_lt.1 hy), zero_smul, norm_zero]

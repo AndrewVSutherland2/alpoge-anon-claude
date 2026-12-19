@@ -59,7 +59,7 @@ private theorem levelBound :
     K.level.rootAck * K.level.dimCondition * Real.log (2 * K.level.dimCondition / 1) ≤ K.D₀ := by
   have c0 : 0 ≤ K.level.rootAck := K.level.finrankFinrankPos_2.nonneg
   have R1Impl : (1 : ℝ) ≤ K.level.dimCondition := by exact_mod_cast K.level.hOneLeDimCondition
-  have logLeNatAbs : Real.log (2 * K.level.dimCondition / 1) ≤ 2 * K.level.dimCondition := by
+  have argumentInProof_481 : Real.log (2 * K.level.dimCondition / 1) ≤ 2 * K.level.dimCondition := by
     rw [div_one]
     exact (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   calc K.level.rootAck * K.level.dimCondition * Real.log (2 * K.level.dimCondition / 1)

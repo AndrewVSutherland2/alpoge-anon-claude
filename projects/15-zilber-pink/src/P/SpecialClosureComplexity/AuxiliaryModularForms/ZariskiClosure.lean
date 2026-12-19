@@ -228,7 +228,7 @@ theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferenti
       obtain ⟨k, P, p, -, rfl⟩ := a m
       exact ⟨_, starRingEndEqPadicAlgCl G.grImpl G.minpolyIdentity.2.2 p⟩
   have hW : SiegelModularVarieties.F.Subvariety D.X (isHomogeneousIdentity θ) W := ⟨(subringInProof_18 W).2 cW, mvPolynomialInProof_9.2.1, fun Y Z p q => mvPolynomialInProof_9.2.2 Y Z (up Y p) (up Z q)⟩
-  have evalEqFderiv : ∀ h ∈ isHomogeneousIdentity θ, (∃ y ∈ W, h y ≠ 0) → ∀ Z, SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) Z → (∀ y ∈ W, h y ≠ 0 → y ∈ Z) → W ⊆ Z :=
+  have argumentInProof_463 : ∀ h ∈ isHomogeneousIdentity θ, (∃ y ∈ W, h y ≠ 0) → ∀ Z, SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) Z → (∀ y ∈ W, h y ≠ 0 → y ∈ Z) → W ⊆ Z :=
     fun h p ⟨y, q, r⟩ Z u v => (hW.2.2 Z {x ∈ D.X | ∀ f ∈ ({h} : Set _), f x = 0} u ⟨_, Set.singleton_subset_iff.2 p, rfl⟩
       fun x m => (ne_or_eq (h x) 0).imp (v x m) fun k => ⟨hFibIdentity m, fun f e => e ▸ k⟩).resolve_right fun k => r ((k q).2 h rfl)
   have om : ∀ {B T : Set (MatrixMvPolynomialCondition D.n ℝ)} {N}, B ⊆ T → fixedFieldMemIcc (D.subMembership N) B ⊆ fixedFieldMemIcc (D.subMembership N) T := fun e x ⟨γ, p, y, q, r⟩ => ⟨γ, p, y, e q, r⟩
@@ -238,8 +238,8 @@ theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferenti
       Set.mem_of_eq_of_mem (nIdentity_2 x) (yMemZariskiClosure (hFibIdentity (le u)) (q.ge (le u)))).imp fun γ e => ⟨e.1, fun x u =>
         r ⟨_, e.2 x u, by rw [mulIdentity_18, arithmeticActionIdentity_13, show matrixInProof_4 1 *ᵥ x = x from nIdentity_2 x]⟩⟩
   obtain ⟨B, h, U, b1Impl, b2Impl, b3Impl, b4Impl, ir, phiInProof, Γ, -, 𝓡, st, idealSpan, cardIdentityEqZero⟩ := argumentInProof_444 D _ _ θ 𝒯 (inlInr_2 _) onePoint_2 hB W hW
-  obtain ⟨-, -, b, submoduleInProof_8, -⟩ := b4Impl _ b3Impl.choose_spec.1 b3Impl.choose_spec.2
-  obtain ⟨t, sub, lc⟩ := phiInProof b submoduleInProof_8
+  obtain ⟨-, -, b, argumentInProof_510, -⟩ := b4Impl _ b3Impl.choose_spec.1 b3Impl.choose_spec.2
+  obtain ⟨t, sub, lc⟩ := phiInProof b argumentInProof_510
   have mvPolynomialBound_3 := b1Impl.trans hFibIdentity
   have least : ∀ U' y', B ⊆ D.submoduleSubmodule U' y' → D.submoduleSubmodule U b ⊆ D.submoduleSubmodule U' y' := fun U' y' le x m => ⟨m.1, by_contra fun n => by
     obtain ⟨φ, p, q⟩ := Submodule.exists_le_ker_of_notMem n
@@ -247,13 +247,13 @@ theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferenti
     have := cardIdentityEqZero (fun x => (φ (x - y') : ℝ)) (Set.mem_of_eq_of_mem (funext fun x => by
         rw [LinearMap.pi_apply_eq_sum_univ]; simp [comapIdentity]) (sum_mem fun i (_ : i ∈ Finset.univ) => mul_mem (sub_mem (idealSpan i)
       (𝓡.algebraMap_mem (y' i))) (𝓡.algebraMap_mem (φ fun j => if i = j then 1 else 0 : ℝ)))) b
-      (fun γ v => ofReal_eq_zero.2 (q (le (st γ v b submoduleInProof_8)).2)) b submoduleInProof_8 z u 1 (one_mem _)
+      (fun γ v => ofReal_eq_zero.2 (q (le (st γ v b argumentInProof_510)).2)) b argumentInProof_510 z u 1 (one_mem _)
     rw [arithmeticActionEqEval, ← e] at this
     exact p (ofReal_eq_zero.1 this)⟩
   have one : ∀ α U' y', D.subsemiringDep D α → D.SubSubmoduleCondition U' y' → (∀ x ∈ B, valuationStrictBound D α x ∈ fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1))) (D.submoduleSubmodule U' y')) →
       ∃ γ ∈ D.subMembership (M * l ^ (j + 1)), D.submoduleSubmodule U b ⊆ valuationStrictBound D (algebraMapIffMul γ * α)⁻¹ '' D.submoduleSubmodule U' y' ∧ U ≤ U'.map (algebraMapIffMul γ * α)⁻¹.mulVecLin :=
     fun α U' y' i n e => by
-    obtain ⟨_, ⟨_, ⟨-, γ, u, rfl⟩, rfl⟩, le⟩ := comapEqValuation ir submoduleInProof_8 mvPolynomialBound_3 ((((fkImpl D U' y' n).1 _ Set.inter_subset_right
+    obtain ⟨_, ⟨_, ⟨-, γ, u, rfl⟩, rfl⟩, le⟩ := comapEqValuation ir argumentInProof_510 mvPolynomialBound_3 ((((fkImpl D U' y' n).1 _ Set.inter_subset_right
       ((isCompact_closedBall (valuationStrictBound D α b) 1).inter_right (lieInProof_3 _ _ _ D.mem).2.2.2.1)).subset (Set.sep_subset _ fun Y =>
         ∃ γ ∈ D.subMembership (M * l ^ (j + 1)), Y = arithmeticAction γ '' D.submoduleSubmodule U' y')).image fun Y => {x ∈ D.X | matrixInProof_4 α *ᵥ x ∈ Y}) (by
       rintro _ ⟨_, ⟨-, γ, u, rfl⟩, rfl⟩
@@ -273,7 +273,7 @@ theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferenti
   by_cases top : U = ⊤
   · obtain ⟨B₁, h₁, U₁, c1, c2, c3Impl, ofNatCond, hInlInrOnePoint, dvdRflAlg, finsuppAntidiagIffDegree⟩ := fpImpl D _ _ θ 𝒯 (inlInr_2 _) onePoint_2 hB W hW
     obtain ⟨-, -, b₁, m₁, -⟩ := ofNatCond _ c3Impl.choose_spec.1 c3Impl.choose_spec.2
-    obtain ⟨γ, u, -, le⟩ := one 1 U₁ b₁ subsemiringDep_6 (dvdRflAlg _ m₁).1.1 fun x v => Set.mem_of_eq_of_mem (nIdentity_2 x) (evalEqFderiv _ c2 c3Impl _
+    obtain ⟨γ, u, -, le⟩ := one 1 U₁ b₁ subsemiringDep_6 (dvdRflAlg _ m₁).1.1 fun x v => Set.mem_of_eq_of_mem (nIdentity_2 x) (argumentInProof_463 _ c2 c3Impl _
       (al D _ _ θ 𝒯 (inlInr_2 _) onePoint_2 hB _ _ (dvdRflAlg _ m₁).1.1).1.1 (fun y p q => om (dvdRflAlg _ m₁).2 (ofNatCond y p q)) (b1Impl v))
     obtain rfl := (uEqTop (subsemiringDep_3 (subsemiringDep_2 (subsemiringDep_4 u) subsemiringDep_6))).2 (top_unique (top.ge.trans le))
     obtain ⟨j₀, dp⟩ := subMembershipInclusion_2 (B := B₁) cp M0 onePoint_2 fun x => by
@@ -286,7 +286,7 @@ theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferenti
     refine lamImp_2 (lamInProof_45 valuationLePow ta bu id s M0 cp (onePoint_2.trans (mul_dvd_mul_left M (pow_dvd_pow l (Nat.le_add_right _ _)))) cl
       ⟨_, s1 _ m₁⟩ fun e => toExtInProof (hFibIdentity.antisymm (e.ge.trans (algebraicClosureBound cW.1 ((dp _).trans ((om c1).trans cW.2.le)))))) fun α m => ?_
     obtain ⟨γ, u, e⟩ := step B₁ b₁ hInlInrOnePoint m₁ c1 α m.2
-    obtain ⟨γ', u', e'⟩ := arithmeticActionMembership_16 cn c (inlInr_2 _) hInlInrOnePoint m₁ x1 (comapIdentity_6 (subsemiringDep_2 (subsemiringDep_8 m.1.1) (subsemiringDep_4 u))) cl fun x v => evalEqFderiv _ c2 c3Impl _
+    obtain ⟨γ', u', e'⟩ := arithmeticActionMembership_16 cn c (inlInr_2 _) hInlInrOnePoint m₁ x1 (comapIdentity_6 (subsemiringDep_2 (subsemiringDep_8 m.1.1) (subsemiringDep_4 u))) cl fun x v => argumentInProof_463 _ c2 c3Impl _
       ((subringInProof_18 _).2 (zariskiClosureSub cn c (isClosedIffTop.1 cl.1).1)) (fun y p q => yMemZariskiClosure (hFibIdentity p) (om s1 (ofNatCond y p q))) (e x v)
     have un := mulMemSubfield u' u m.1.1
     replace e' : ∀ x ∈ B₁, valuationStrictBound D (algebraMapIffMul γ' * α * algebraMapIffMul γ) x ∈ zariskiClosure (fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1 + j₀))) B₁) := fun x v => by
@@ -304,13 +304,13 @@ theorem isBoundedAtImInftyGtModularForm (ch : MonodromyFramework.BasisDifferenti
         (normBoundInProof_230 o).1 (norm_nonneg _))) (norm_nonneg _)).trans ((mul_left_comm _ _ _).trans_le hi.le)))
     exact cl.2.le ⟨δ', o', _, e' w toSubmoduleInProof_3, show valuationStrictBound D β _ = _ by
       rw [← arithmeticActionIdentity_13, ← arithmeticActionIdentity_13, ← mulIdentity_18, ← mulIdentity_18, e1, nonsing_inv_mul_cancel_right _ _ uβ]⟩
-  have hAsIdealIdentity := evalEqFderiv _ b2Impl b3Impl _ (al D _ _ θ 𝒯 (inlInr_2 _) onePoint_2 hB _ _ t.1).1.1 fun y p q => om sub (b4Impl y p q)
+  have hAsIdealIdentity := argumentInProof_463 _ b2Impl b3Impl _ (al D _ _ θ 𝒯 (inlInr_2 _) onePoint_2 hB _ _ t.1).1.1 fun y p q => om sub (b4Impl y p q)
   obtain ⟨γ₀, u₀, y₀, m₀, rfl⟩ := hAsIdealIdentity my
   replace ge := generalPosition_17 pl u₀ m₀.1 ge
   have key : ∀ α ∈ subfieldCanonicalHeights D M ε, (∃ j' W', submoduleInProof_32 D (M * l ^ (j + 1 + j')) W' ∧ fixedFieldMemIcc (D.subMembership (M * l ^ (j + 1))) W' = W ∧
       valuationStrictBound D α '' W' ⊆ W) → ∃ γ' γ, algebraMapIffMul γ' * α * algebraMapIffMul γ ∈ subfieldCanonicalHeights D M ε ∧ valuationStrictBound D (algebraMapIffMul γ' * α * algebraMapIffMul γ) y₀ ∈ D.submoduleSubmodule U b ∧
         U.map (algebraMapIffMul γ' * α * algebraMapIffMul γ).mulVecLin = U := fun α m a => by
-    obtain ⟨γ, u, e⟩ := step B b ir submoduleInProof_8 b1Impl α a
+    obtain ⟨γ, u, e⟩ := step B b ir argumentInProof_510 b1Impl α a
     obtain ⟨γ', u', p, q⟩ := one _ U b (subsemiringDep_2 (subsemiringDep_8 m.1) (subsemiringDep_4 u)) t.1 fun x v => hAsIdealIdentity (e x v)
     have i := subsemiringDep_8 (mulMemSubfield u' u m.1)
     rw [← mul_assoc] at p q

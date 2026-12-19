@@ -23,17 +23,17 @@ theorem prodMemF {p m j : ℕ} (C : R →+ R) (lin : ∀ a b, C (a ^ p * b) = a 
   obtain ⟨Y, hY⟩ : ∃ Y, Y = span Ω (insert 1 (range y)) := ⟨_, rfl⟩
   have s : ∀ x ∈ insert 1 (range y), x ∈ Y := fun x h => hY ▸ subset_span h
   rw [← hY] at hρ
-  have aevalEqZero : ∀ a b, a ≤ b → Y ^ a ≤ Y ^ b := fun a b l => pow_le_pow_right' (Submodule.one_le.2 (s 1 (.inl rfl))) l
+  have argumentInProof_447 : ∀ a b, a ≤ b → Y ^ a ≤ Y ^ b := fun a b l => pow_le_pow_right' (Submodule.one_le.2 (s 1 (.inl rfl))) l
   have finsuppAntidiagIffDegree : ∀ S : Finset κ, ∏ i ∈ S, y i ^ (α i).1 ∈ Y ^ (S.card * (m * j)) := fun S => by
     induction S using Finset.cons_induction with
     | empty => rw [Finset.prod_empty, Finset.card_empty, zero_mul, pow_zero]; exact Submodule.one_le.1 le_rfl
     | cons i S hi ih =>
       rw [Finset.prod_cons, Finset.card_cons, Nat.succ_mul, add_comm, pow_add]
-      exact Submodule.mul_mem_mul (aevalEqZero _ _ (Nat.le_of_lt_succ ((α i).2.trans_eq hp)) (pow_mem_pow Y (s _ (.inr ⟨i, rfl⟩)) _)) ih
+      exact Submodule.mul_mem_mul (argumentInProof_447 _ _ (Nat.le_of_lt_succ ((α i).2.trans_eq hp)) (pow_mem_pow Y (s _ (.inr ⟨i, rfl⟩)) _)) ih
   intro x hx
   have a := Submodule.mul_mem_mul (pow_mem_pow Y (s x hx) p) (finsuppAntidiagIffDegree Finset.univ)
   rw [← pow_add, Finset.card_univ] at a
-  have b := Submodule.mul_mem_mul (pow_mem_pow _ (mem_span_singleton_self (R := Ω) ρ) j) (aevalEqZero _ ((Fintype.card κ + 2) * m * j) (by rw [mul_assoc, add_mul]; omega) a)
+  have b := Submodule.mul_mem_mul (pow_mem_pow _ (mem_span_singleton_self (R := Ω) ρ) j) (argumentInProof_447 _ ((Fintype.card κ + 2) * m * j) (by rw [mul_assoc, add_mul]; omega) a)
   rw [pow_mul, ← mul_pow] at b
   have d := on _ (smul_mem _ c (Submodule.mul_mem_mul (pow_le_pow_left' hρ j b) hη))
   rw [mul_comm, ← lin]

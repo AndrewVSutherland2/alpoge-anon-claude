@@ -10,7 +10,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g r : ℕ}
 
 attribute [local irreducible] OptimalSubvarieties.co SiegelOptimalBounds.E
-variable (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {j M M' R v : ℕ} (hAckBound : SiegelOptimalBounds.IsLarge R) (hM : 0 < M') (submoduleInProof_8 : OffMonoBaseVarTData g r M' (univFilter_2 g M'))
+variable (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {j M M' R v : ℕ} (hAckBound : SiegelOptimalBounds.IsLarge R) (hM : 0 < M') (argumentInProof_510 : OffMonoBaseVarTData g r M' (univFilter_2 g M'))
   (eq : InlInrCondition_4 g r M' R) (c0 : 8 * M' ^ 2 ≤ R) {π : Fin j → elimAddCases (g * j) (r * j) M' → elimAddCases g r M'}
   (hπ : ∀ p : Fin j → Pt (g + r), (∀ i, p i ∈ upperLeftSiegelDomain g r) →
     fromBlocksIdentity j p ∈ upperLeftSiegelDomain (g * j) (r * j) ∧ ∀ k, co M' (fromBlocksIdentity j p) k = ∏ i, co M' (p i) (π i k))
@@ -22,7 +22,7 @@ theorem prodIdentity_166 {p : Fin j → Pt (g + r)} {c : elimAddCases g r M'} (h
   exact Finset.prod_congr rfl fun i _ => (mul_div_cancel₀ _ (hp i).2).symm
 theorem submoduleInProof_539 (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {σ : Type} [Fintype σ] {f : MvPolynomial σ ℤ} {Z : ℕ} (h : submoduleInProof_10 f Z (2 ^ Z)) : submoduleInProof_39 Z f :=
   ⟨(p1 σ f _ _ h).1, fun m => by exact_mod_cast (p1 σ f _ _ h).2 m⟩
-include valuationLtOne g0Impl p1 hAckBound hM submoduleInProof_8 eq c0 hπ hι
+include valuationLtOne g0Impl p1 hAckBound hM argumentInProof_510 eq c0 hπ hι
 theorem elim {δ R₀ : ℕ} {V : Set (Pt (g + r))} {W : Set (Pt (g * j + r * j))} (cVImpl : MvPolynomialEvalCondition_5 (upperLeftSiegelDomain g r) (co M) Set.univ δ V)
     (cW : MvPolynomialEvalCondition_5 (upperLeftSiegelDomain (g * j) (r * j)) (co M') Set.univ δ W) (b1Impl : δ + 1 ≤ R₀) (b2Impl : (δ + 1) ^ Fintype.card (elimAddCases g r M) ≤ R₀)
     (b3Impl : (δ + 1) ^ Fintype.card (elimAddCases (g * j) (r * j) M') ≤ R₀) (c1 : R₀ * R₀ + R₀ * R₀ + j * v ≤ R)
@@ -51,7 +51,7 @@ theorem elim {δ R₀ : ℕ} {V : Set (Pt (g + r))} {W : Set (Pt (g * j + r * j)
       IdealIndRenameBindData (co M' (fromBlocksIdentity j q)) fun k => ∏ i, F.totalDegreeEqAeval (co M') (ι c₀) (q i) (π i k) := fun {q} h =>
     have := Finset.prod_ne_zero_iff.2 fun i (_ : i ∈ Finset.univ) => (h i).2
     ⟨_, inv_ne_zero this, by rw [prodIdentity_166 hπ h, smul_smul, inv_mul_cancel₀ this, one_smul]⟩
-  rcases valueEqZero_11 valuationLtOne g0Impl hAckBound hM submoduleInProof_8 eq c0 (β := Empty) cd (by simpa using c2) K (ι c₀) (Sum.elim a a')
+  rcases valueEqZero_11 valuationLtOne g0Impl hAckBound hM argumentInProof_510 eq c0 (β := Empty) cd (by simpa using c2) K (ι c₀) (Sum.elim a a')
     (fun x : Fin j × Fin v => F.totalDegreeEqAeval (co M) c₀ (p x.1) (I x.2)) Empty.elim hp' with ⟨F, f1, f2, f3Impl⟩ | ⟨y, b', p', h1, h2, h3, -⟩
   · exact Finset.prod_eq_zero (Finset.mem_filter.2 ⟨s2 F (submoduleInProof_539 p1 f1), submoduleInProof_539 p1 f1, f3Impl⟩) f2
   have n0 : ∀ i, co M (p' i) c₀ ≠ 0 := fun i => hι _ _ ▸ (h2 i).2

@@ -149,7 +149,7 @@ def ArithmeticEffectiveFormCondition_25 : Prop :=
     Arithmetic.V.EffectiveForm.ArithmeticAllDegreesFormCondition_8 (arithmeticEffectiveForm_48 B blockSizeImpl) →
       Computable (arithmeticEffectiveForm_48 B blockSizeImpl) ∧ IsWeightedHomogeneousLogHeightTheory.ComputableCondition
 
-section CoeffCondition
+section Auxiliary
 
 variable {G : ℕ → ℕ} {P : (ℕ → ℕ) → Prop}
 
@@ -170,6 +170,6 @@ theorem liftArithmetic_3.effectiveFormJump (hG : Arithmetic.V.EffectiveForm.IsGr
     Arithmetic.V.EffectiveForm.HoldsAbove (Arithmetic.V.EffectiveForm.jump G)^[99 ^ 0] P :=
   fun _ h' => h _ ⟨hG, h'⟩
 
-end CoeffCondition
+end Auxiliary
 
 end ExplicitBounds.EffectiveFormSteps

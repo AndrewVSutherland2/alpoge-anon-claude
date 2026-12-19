@@ -217,9 +217,9 @@ private theorem neZeroLeLog_2 {T : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) {q : σ �
     (hCoeffMembership : ∀ a, (q (d (Sum.inl a)) : ℝ) * T ^ 10 ≤ ContinuousFderivCondition a ∧ lo ≤ Real.log (ContinuousFderivCondition a) ∧ Real.log (ContinuousFderivCondition a) ≤ U) :
     ∃ Q : σ → ℕ, (∀ α, 0 < Q α) ∧ (∀ a, Q (d (Sum.inl a)) = ContinuousFderivCondition a) ∧
       ∀ α, (q α : ℝ) * T ^ 10 ≤ Q α ∧ lo ≤ Real.log (Q α) ∧ Real.log (Q α) ≤ U := by
-  choose mvPowerSeries_6 hNatDegreeLeN_2 using fun b : σ'' =>
+  choose argumentInProof_492 hNatDegreeLeN_2 using fun b : σ'' =>
     monicIffSum hT (Nat.pos_of_neZero (q (d (Sum.inr b)))) (hLogLeU (d (Sum.inr b))) hlo
-  refine ⟨fun α => Sum.elim ContinuousFderivCondition mvPowerSeries_6 (d.symm α), fun α => ?_, fun a => by simp, fun α => ?_⟩
+  refine ⟨fun α => Sum.elim ContinuousFderivCondition argumentInProof_492 (d.symm α), fun α => ?_, fun a => by simp, fun α => ?_⟩
   · obtain ⟨i, rfl⟩ := d.surjective α
     rcases i with a | b
     · simpa using hValuePos_51 a

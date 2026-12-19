@@ -78,12 +78,12 @@ theorem univMembership_6 (hd : Disjoint I J) (hu : RenamingDisjointCondition I u
     projFixedByStabilizer (submoduleSize (I ∪ J)) (u ⊞₂ θ • negCoordinateFiltration W (I ∪ J)) = projFixedByStabilizer (submoduleSize I) (u ⊞₂ θ • negCoordinateFiltration W I) := by
   obtain ⟨cone, closed⟩ := submoduleMatrixIsClosed (X := W.M.F) (submoduleSize (I ∪ J))
   obtain ⟨hSubmoduleSize_2, hSubmoduleSize⟩ := submoduleMatrixIsClosed (X := W.M.F) (submoduleSize I)
-  obtain ⟨mem, sq, -, -, isOpenMemTarget⟩ := projIdentity cone closed (u ⊞₂ θ • negCoordinateFiltration W (I ∪ J))
+  obtain ⟨mem, sq, -, -, argumentInProof_479⟩ := projIdentity cone closed (u ⊞₂ θ • negCoordinateFiltration W (I ∪ J))
   obtain ⟨mem₁, sq₁, le₁, -⟩ := projIdentity hSubmoduleSize_2 hSubmoduleSize (u ⊞₂ θ • negCoordinateFiltration W I)
   rw [projFixedByStabilizer, projFixedByStabilizer]
   set p := proj {y : W.M.F | IsFixedByStabilizer (submoduleSize (I ∪ J)) y} (u ⊞₂ θ • negCoordinateFiltration W (I ∪ J))
   set p₁ := proj {y : W.M.F | IsFixedByStabilizer (submoduleSize I) y} (u ⊞₂ θ • negCoordinateFiltration W I)
-  have detEqFromCols : projMatrix I p = projFixedByStabilizer (submoduleSize I) p :=
+  have argumentInProof_458 : projMatrix I p = projFixedByStabilizer (submoduleSize I) p :=
     projMatrixIdentity hd (dependsOnSubmoduleSize I) (dependsOnSubmoduleSize J) (IsFixedByStabilizer.mono mem (submoduleSize_15 I J))
   have avg : conePairing p (u ⊞₂ θ • negCoordinateFiltration W I) ≤ conePairing (projMatrix I p) (u ⊞₂ θ • negCoordinateFiltration W I) :=
     (projIdentity (isClosedInProof I).1 (isClosedInProof I).2 p).2.2.1 _
@@ -94,12 +94,12 @@ theorem univMembership_6 (hd : Disjoint I J) (hu : RenamingDisjointCondition I u
   have short : radius (projFixedByStabilizer (submoduleSize I) p) ≤ radius p := by
     have := DependsOnIndATheory.powEqProj hSubmoduleSize_2 hSubmoduleSize p
     exact le_of_sq_le_sq (by rw [this]; exact le_add_of_nonneg_right (sq_nonneg _)) (valueNonneg _)
-  rw [detEqFromCols, matrixIdentity p, matrixIdentity (projFixedByStabilizer _ _)] at avg
+  rw [argumentInProof_458, matrixIdentity p, matrixIdentity (projFixedByStabilizer _ _)] at avg
   have norm : radius p ^ 2 ≤ radius p₁ * radius p :=
     sq.symm.trans_le (down.trans (avg.trans (top.trans
       (cs.trans (mul_le_mul_of_nonneg_left short (valueNonneg _))))))
   have up := matrixBound_239 hd hu (IsFixedByStabilizer.renamingZIdentity mem₁ (dependsOnSubmoduleSize I)) θ
-  have close := isOpenMemTarget p₁ (IsFixedByStabilizer.mono mem₁ (submoduleSize_2 Finset.subset_union_left))
+  have close := argumentInProof_479 p₁ (IsFixedByStabilizer.mono mem₁ (submoduleSize_2 Finset.subset_union_left))
   refine (dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm ?_ (sq_nonneg _)))).symm
   nlinarith [sq_nonneg (radius p - radius p₁)]
 

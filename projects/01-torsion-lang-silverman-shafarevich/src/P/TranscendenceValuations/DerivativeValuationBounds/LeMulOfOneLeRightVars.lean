@@ -279,7 +279,7 @@ theorem evalIdentity_12 (vEqZero : MatrixIsHomogeneousCondition) (natDegreeBound
     rw [map_mul, q.2.2 Q (r π O p q co), one_mul, O.valuation_le_one_iff] at l
     exact l
 
-theorem powMemSubmodule_2 (vEqZero : MatrixIsHomogeneousCondition) (natDegreeBound : UpdateSubringCondition) (eta : ValuationSubringPolynomialCondition) (subMembership : SubringSubCondition) (f : subringInProof_4 y D) (ι : Type) [Fintype ι] (x : ι → R) :
+theorem powMemSubmodule_2 (vEqZero : MatrixIsHomogeneousCondition) (natDegreeBound : UpdateSubringCondition) (eta : ValuationSubringPolynomialCondition) (argumentInProof_508 : SubringSubCondition) (f : subringInProof_4 y D) (ι : Type) [Fintype ι] (x : ι → R) :
     ∃ δ ≠ 0, ∃ (c n : ℕ) (μ : Fin n → R), ∀ m a g, TwoFamGenSymData D m (fun O => ht x O ^ a) g →
       δ ^ (m + a + 1) * g ∈ Submodule.span Ω (insert 1 (range y)) ^ (c * (m + a + 1)) * aevalIdentity_2 Ω μ := by
   have := fg_top_iff.1 f.fg
@@ -289,9 +289,9 @@ theorem powMemSubmodule_2 (vEqZero : MatrixIsHomogeneousCondition) (natDegreeBou
   have := charZero_of_injective_algebraMap (algebraMap Ω (adjoin Ω (range y))).injective
   let b := Module.finBasis (adjoin Ω (range y)) R
   obtain ⟨d, d0, hd⟩ := evalIdentity_12 up vEqZero natDegreeBound eta f
-  obtain ⟨e₁, z₁, l₁, h₁⟩ := subMembership Ω R κ ι y x fun _ => al.1 _
-  obtain ⟨e₂, z₂, l₂, h₂⟩ := subMembership Ω R κ _ y b fun _ => al.1 _
-  obtain ⟨e₃, z₃, l₃, h₃⟩ := subMembership Ω R κ Unit y (fun _ => d) fun _ => al.1 _
+  obtain ⟨e₁, z₁, l₁, h₁⟩ := argumentInProof_508 Ω R κ ι y x fun _ => al.1 _
+  obtain ⟨e₂, z₂, l₂, h₂⟩ := argumentInProof_508 Ω R κ _ y b fun _ => al.1 _
+  obtain ⟨e₃, z₃, l₃, h₃⟩ := argumentInProof_508 Ω R κ Unit y (fun _ => d) fun _ => al.1 _
   have a1 : ∀ {τ : Type} [Fintype τ] (x : τ → R) (O : ValuationSubring R), 1 ≤ ht x O := fun _ _ => le_max_left _ _
   have a2 : ∀ {τ : Type} [Fintype τ] (x : τ → R) (O : ValuationSubring R) j, O.valuation (x j) ≤ ht x O := fun x O j =>
     le_max_of_le_right (Finset.le_sup (f := fun j => O.valuation (x j)) (Finset.mem_univ j))

@@ -22,7 +22,7 @@ theorem groundCondition : GroundCondition_24 := by
     obtain ⟨c0, -, -, hxy⟩ := (hM.par β).2.2 hβ
     rw [eq_mul_inv_iff_mul_eq₀ ((map_ne_zero _).mpr hc), ← h1, mul_comm, ← map_mul, hxy, hm.1.algebraMapIdentity_27,
       ← hV.ext (S.topInProof β).1, ← hxy, map_mul, (K.coord L Ω F t hB X b S M hM _).2.2.1, mul_one]
-  have isOpenMemTarget : ∀ β c m, c ≠ 0 → M.SubmoduleSubmoduleConditionCondition b.1 β c → M.ParAlgebraMapCondition b.1 β c m → ∀ a ∈ M.idealMvPowerSeries β,
+  have argumentInProof_479 : ∀ β c m, c ≠ 0 → M.SubmoduleSubmoduleConditionCondition b.1 β c → M.ParAlgebraMapCondition b.1 β c m → ∀ a ∈ M.idealMvPowerSeries β,
       m (a - algebraMap Ω F (algebraMap L Ω (β.2.val (M.red β.1 a)))) < 1 := by
     intro β c m hc h hm a ha
     obtain ⟨s1, s2⟩ := size β c m hc hm
@@ -64,10 +64,10 @@ theorem groundCondition : GroundCondition_24 := by
   intro β c m hc h hm
   have sep : ∀ γ, γ ≠ β → γ ≠ S.topInProof β → ∃ a ∈ M.idealMvPowerSeries γ, m a < 1 ∧ γ.2.val (M.red γ.1 a) = 1 := fun γ h1 h2 => by
     obtain ⟨a, -, a2, a3, a4Impl⟩ := hS L Ω F t hB X b S M hM β γ ∅ h1 h2
-    have := isOpenMemTarget β c m hc h hm a (a2 β (by simp))
+    have := argumentInProof_479 β c m hc h hm a (a2 β (by simp))
     rw [a3, map_zero, map_zero, sub_zero] at this
     exact ⟨a, a2 γ (by simp), this, a4Impl⟩
-  refine ⟨isOpenMemTarget β c m hc h hm, ?_, fun γ c' hc' h' hm' => ?_, fun hβ => ?_⟩
+  refine ⟨argumentInProof_479 β c m hc h hm, ?_, fun γ c' hc' h' hm' => ?_, fun hβ => ?_⟩
   · rintro i rfl
     have := hC.ratFunc_8 L (S.K i)
     obtain ⟨_, ⟨P, rfl⟩, hP⟩ := (Set.infinite_range_of_injective
@@ -77,7 +77,7 @@ theorem groundCondition : GroundCondition_24 := by
     exact zero_ne_one a3
   · by_contra hn
     obtain ⟨a, a1, a2, a3⟩ := sep γ (not_or.mp hn).1 (not_or.mp hn).2
-    have := isOpenMemTarget γ c' m hc' h' hm' a a1
+    have := argumentInProof_479 γ c' m hc' h' hm' a a1
     rw [a3, map_one, map_one] at this
     exact a2.ne (hOneIdentity_29.oneIdentity_44 m this)
   · have x0 : M.par β ≠ 0 := fun h => hm.1.lamNeZero (by rw [h, zero_div])

@@ -96,11 +96,11 @@ theorem subalgebraCondition {b₀ : Valuation Ω ℝ≥0} {d : Finset (ExplicitC
   | smul c x _ hx => rw [algebraMapIdentity_30, smul_comm]; exact submoduleMembership_6 (hV c) hx
 
 
-theorem wMembership_16 (aevalEqZero : BothOffVData L t) (hs : NodalReduction.UnivFilterCondition) {W : Type} [AddCommGroup W] [Module F W]
+theorem wMembership_16 (argumentInProof_447 : BothOffVData L t) (hs : NodalReduction.UnivFilterCondition) {W : Type} [AddCommGroup W] [Module F W]
     (G : Finset W) (w : W) (h : ∀ V : ValuationSubring F, (∀ a, algebraMap Ω F a ∈ V) → w ∈ weierstrassPIdentity G V) :
     CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => ∀ V : ValuationSubring F, ValuationConditionConjCondition b.1 V → w ∈ weierstrassPIdentity G V := by
   obtain ⟨A, hA⟩ := hs Ω F W G w h
-  refine hNNInProof (oneNeZeroMem aevalEqZero A) fun b hb V hV => ?_
+  refine hNNInProof (oneNeZeroMem argumentInProof_447 A) fun b hb V hV => ?_
   simpa using hA V 1 V.one_mem fun a ha => by simpa using hV a (hb a ha).1
 
 theorem singleMembership_7 {b₀ : Valuation Ω ℝ≥0} {E : Ext Ω F ρ r} {d : Finset (ExplicitConstantsFormCarrier Ω F ρ)} {V : ValuationSubring F}
@@ -254,7 +254,7 @@ open scoped NNReal Classical Matrix
 
 theorem meanAdm : ArithmeticCondition_43 := by
   intro k prodEqZero _ logHeightInProof_8 L Ω F _ _ _ _ _ _ t hB hg ρ r E η ξ hE b₀ n d hF
-  have aevalEqZero : BothOffVData L t := k.meanInProof hB
+  have argumentInProof_447 : BothOffVData L t := k.meanInProof hB
   have hd : d.Nonempty := let ⟨i, hi, _⟩ := hF.adm.base.1; ⟨i, hi⟩
   have hMemInsertOfMemIdentity := logHeightInProof_8 L Ω F t hB hg ρ r E η ξ hE n d hF.adm
   obtain ⟨b₁, hb₁⟩ := existsMeanFinite k hB hMemInsertOfMemIdentity
@@ -262,23 +262,23 @@ theorem meanAdm : ArithmeticCondition_43 := by
     fun V hV _ a _ => hV a
   have hA : ∀ p ∈ d ×ˢ (Finset.univ : Finset (Fin ρ)), CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => ∀ V : ValuationSubring F,
       ValuationConditionConjCondition b.1 V → p.1.s • up F (Pi.single p.2 (1 : Ω)) ∈ weierstrassPIdentity (valuationLtIsAlgebraic d) V := fun p hp =>
-    wMembership_16 aevalEqZero prodEqZero.cardBound _ _ fun V hV =>
+    wMembership_16 argumentInProof_447 prodEqZero.cardBound _ _ fun V hV =>
       singleMembership_7 hV hF.adm.base (hF.valuationBound_2 V (full V hV _)) (Finset.mem_product.1 hp).1 p.2
   have hM : ∀ p ∈ d ×ˢ d ×ˢ (Finset.univ : Finset (Fin ρ)), CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t =>
       ∀ V : ValuationSubring F, ValuationConditionConjCondition b.1 V → p.2.1.g.2 * p.1.g.1 p.2.2 - p.1.g.2 * p.2.1.g.1 p.2.2 ∈
         weierstrassPIdentity (prodsImpl d) V := fun p hp =>
-    wMembership_16 aevalEqZero prodEqZero.cardBound _ _ fun V hV => by
+    wMembership_16 argumentInProof_447 prodEqZero.cardBound _ _ fun V hV => by
       obtain ⟨h1, h2⟩ := Finset.mem_product.1 hp
       obtain ⟨h2, -⟩ := Finset.mem_product.1 h2
       exact mulMemProds hV hd (hF.valuationBound_2 V (full V hV _)) (hb₁.2.2.2.2 V (full V hV _)).2.2 h1 h2 p.2.2
   have hL : ∀ i ∈ d, CharZeroIsHomogeneousCondition fun b : FieldPointAbsoluteValueStrictData L t => ∀ V : ValuationSubring F, ValuationConditionConjCondition b.1 V →
       matrixZMod E.κ i.g ∈ weierstrassPIdentity (logBound_33 E d) V := fun i hi =>
-    wMembership_16 aevalEqZero prodEqZero.cardBound _ _ fun V hV => by
+    wMembership_16 argumentInProof_447 prodEqZero.cardBound _ _ fun V hV => by
       change _ ∈ Submodule.span V _
       rw [logBoundEqI]
       exact hF.log V (full V hV _) i hi
-  refine hNNInProof (aevalEqZero.both _ _ hMemInsertOfMemIdentity (aevalEqZero.both _ _ (inductionOnEmptyMem_2 aevalEqZero _ hA)
-    (aevalEqZero.both _ _ (inductionOnEmptyMem_2 aevalEqZero _ hM) (inductionOnEmptyMem_2 aevalEqZero _ hL)))) ?_
+  refine hNNInProof (argumentInProof_447.both _ _ hMemInsertOfMemIdentity (argumentInProof_447.both _ _ (inductionOnEmptyMem_2 argumentInProof_447 _ hA)
+    (argumentInProof_447.both _ _ (inductionOnEmptyMem_2 argumentInProof_447 _ hM) (inductionOnEmptyMem_2 argumentInProof_447 _ hL)))) ?_
   rintro b ⟨⟨hball, -, hκ, -, hs⟩, ha, hm, hl⟩
   refine ⟨hF.adm, fun V hV => ?_, fun V hV i hi => ?_, ⟨0, fun v hvImpl => by simpa using hκ v hvImpl⟩⟩
   · obtain ⟨hsuImpl, hsg, hc⟩ := hs V hV

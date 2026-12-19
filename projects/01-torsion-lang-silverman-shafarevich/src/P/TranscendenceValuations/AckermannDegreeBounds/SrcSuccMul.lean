@@ -34,24 +34,24 @@ theorem xBoundAddSubgroup (one : SubringPullCondition_2) (phiInProof_2 : MvPower
   have src : ∀ β k : ℕ, β ≤ T 34 L → k ≤ T 34 L → ¬ PullAddSubmonoidCondition f J β (k * c.U) := fun β k a b h => valuationSubringMembership f n J c _ j (le_T_of_le _ matrixIdentityToLieHom)
     ((addBound_16 le_rfl).trans (addSubgroupInProof _ (by omega))) (by omega) (h.mono a (mul_le_mul_of_nonneg_right (Nat.cast_le.2 b) U0Impl))
     ((addBound_16 le_rfl).trans (matrixInProof_25 _ (by omega)))
-  by_cases logLeNatAbs : ∃ E, E ∣ f.arithmeticEqMvPolynomial ∧ PrimePullCondition f E L
-  · obtain ⟨E, e1, e2⟩ := logLeNatAbs
-    by_cases mvPolynomialLeFinrank : ∀ i ≤ 4, (T 20 f.d : ℕ) * (ZsImpl (c.ι (j + i)) E).encard ≤ c.m (j + i)
+  by_cases argumentInProof_481 : ∃ E, E ∣ f.arithmeticEqMvPolynomial ∧ PrimePullCondition f E L
+  · obtain ⟨E, e1, e2⟩ := argumentInProof_481
+    by_cases argumentInProof_491 : ∀ i ≤ 4, (T 20 f.d : ℕ) * (ZsImpl (c.ι (j + i)) E).encard ≤ c.m (j + i)
     · obtain ⟨e, he, P, p1, p2, p3Impl⟩ := a7 f _ c.toHasDerivAtCondition j E d2 (by omega) (e2.mono (by omega)) e1
-        ((T_mono le_rfl matrixIdentityToLieHom).trans (matrixInProof_25 30 (by omega))) mvPolynomialLeFinrank
+        ((T_mono le_rfl matrixIdentityToLieHom).trans (matrixInProof_25 30 (by omega))) argumentInProof_491
       have e3Impl : f.d + 1 + e ≤ T 12 L := by
         have := boxInProof he le_rfl matrixIdentityToLieHom
         exact le_T_of_tower_bound 2 10 (((Le.subInProof_2 (le_T_of_le _ matrixIdentityToLieHom)).add Le.of_le_65536).add (Le.subInProof_2 this))
       have := (srcInProof_8 f n J c 1 e P one_pos ((addBound_16 e3Impl).trans (addSubgroupInProof _ (by omega))) p1 p2 (by rwa [f.fIdentity_7]) j (by omega)).le (c.pr j) p1 p2
       have := matrixInProof_25 12 (by omega)
       omega
-    push Not at mvPolynomialLeFinrank
-    obtain ⟨i, i4Impl, hi⟩ := mvPolynomialLeFinrank
+    push Not at argumentInProof_491
+    obtain ⟨i, i4Impl, hi⟩ := argumentInProof_491
     obtain ⟨B, b1Impl, b2Impl⟩ := phiInProof_2 f _ c.toHasDerivAtCondition _ L j (j + i) E d2 (le_trans (leRflLtPowSelf _ (le_T_of_tower_bound 1 20
       ((Le.subInProof_2 (xBound_2 _ _)).add (Le.subInProof_2 le_rfl)) le_rfl)) hL.ge) w (by omega) (by omega) e2 e1 hi
     have := (xBound_2 _ _).trans b1Impl
     exact src _ _ (le_T_of_le _) (boxInProof (maxBound (j := 10) b1Impl)) (subringCondition_50 f _ B E J c.smImpl (e2.mono b1Impl) b2Impl)
-  rcases evalLeN f _ L J c.smImpl (by omega) (fun E a b => logLeNatAbs ⟨E, a, b⟩) with h | ⟨G, g1, ⟨G', g2⟩, continuousLinearMapInProof⟩
+  rcases evalLeN f _ L J c.smImpl (by omega) (fun E a b => argumentInProof_481 ⟨E, a, b⟩) with h | ⟨G, g1, ⟨G', g2⟩, continuousLinearMapInProof⟩
   · exact src _ _ (leRflLtPowSelf 34 L1) (leRflLtPowSelf 34 L1) h
   obtain ⟨k1Impl, a, a0, k2Impl⟩ := aevalIdentity_5 f _ c.toHasDerivAtCondition j J (by omega)
   have k3 := one _ _ _ _ _ _ a (c.pr j) a0 k2Impl ((c.one j (by omega) 1 _ G {y | eval y G = 0} one_pos g1 ((le_T_of_tower_bound 3 3

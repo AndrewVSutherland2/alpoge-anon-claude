@@ -130,7 +130,7 @@ def endInProof {Γ : Type} [Group Γ] (ρ : Bool → Γ →* submoduleAddSubmono
   | .inr _ => coeffMembership (ρ true R).1 ≠ 1
 def MvPolynomialSubgroupEquivCondition : Prop := ∀ (g r M c₀ : ℕ) (d : Type) [Fintype d], ∃ c : ℕ, ∀ X : ℕ, 2 ≤ X → ∃ B : ℕ, ∀ (e : Type) [Fintype e]
   (h : MvPolynomial (Option d) ℤ) (S : Set (inrIdentitySubmodule (subgroupEquiv g r) (Option d) e)) Γ ρ, MvPolynomial.X none ∣ h → submonoidEnd_2 c₀ X h S Γ ρ →
-  ∃ s y n β mapsToIdentity T, PullBindCondition (mvPolynomialInProof_16 h) S Γ ρ X s y n β mapsToIdentity T ∧ ∀ (K : ℕ) (κ : Fin n → submoduleAddSubmonoid (g + r)) (t : ExpCondition_3 g r M), ∃ mulIdentity : ℕ, 0 < mulIdentity ∧
+  ∃ s y n β argumentInProof_484 T, PullBindCondition (mvPolynomialInProof_16 h) S Γ ρ X s y n β argumentInProof_484 T ∧ ∀ (K : ℕ) (κ : Fin n → submoduleAddSubmonoid (g + r)) (t : ExpCondition_3 g r M), ∃ mulIdentity : ℕ, 0 < mulIdentity ∧
     (mulIdentity : ℝ) ≤ Real.exp ((X + K) ^ c) ∧ ∀ p ∈ S, ∀ 𝔲 : Sub r, IsSymmSubCondition 𝔲 →
       Module.finrank ℚ (closedBallMembership 𝔲 (tj false p.2.1)) = Module.finrank ℚ (closedBallMembership 𝔲 (tj true p.2.1)) →
       ThetaCaseWitness 𝔲 (X ^ c) B (tj false p.2.1) (tj true p.2.1) t ∨ ∀ l : ℕ, l.Prime → ¬ l ∣ mulIdentity → ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ i,

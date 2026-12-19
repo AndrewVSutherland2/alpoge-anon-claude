@@ -51,11 +51,11 @@ theorem detGtFromBlocks {n : ℕ} {σ : Type} [Fintype σ] [DecidableEq σ] (j :
     Nonempty (SubmoduleZModSubfieldModulesData (S.gramEqDet (gam U) n) (weightInner p (gam U) (gam U)) j E) := by
   obtain ⟨ι, g, sep, hg⟩ := pairwiseGtDisjoint hj hE
   choose Ω X φ hφ e using fun β => S.gamIdentity_4 hU hI ok (j β) (ι β)
-  have logLeNatAbs : ∀ β, FiniteMassSubmoduleSystem.SubAppCondition ((W.act.hom g).comp (φ β)) := fun β => (hφ β).comp (W.rank_act g)
-  have val : ∀ β N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration _ (logLeNatAbs β Unit) ((X β).ζ N) = g • S.wittVectorLow (gam U) lam (ι β) N := fun β N hN => by
+  have argumentInProof_481 : ∀ β, FiniteMassSubmoduleSystem.SubAppCondition ((W.act.hom g).comp (φ β)) := fun β => (hφ β).comp (W.rank_act g)
+  have val : ∀ β N, ModulesCondition N → FiniteMassSubmoduleSystem.mapFiltration _ (argumentInProof_481 β Unit) ((X β).ζ N) = g • S.wittVectorLow (gam U) lam (ι β) N := fun β N hN => by
     rw [← e β N hN]
     rfl
-  refine ⟨⟨Ω, X, _, logLeNatAbs, fun β β' N N' ne hN hN' => ?_, fun β y i hi => ?_, fun β i hi => ?_⟩⟩
+  refine ⟨⟨Ω, X, _, argumentInProof_481, fun β β' N N' ne hN hN' => ?_, fun β y i hi => ?_, fun β i hi => ?_⟩⟩
   · rw [val β N hN, val β' N' hN', matrixIdentity_11]
     exact S.matrixEqZero_51 ok (fun l l' e => ne (sep _ _ _ _ e)) hN hN'
   · rw [val β _ (.inl (submoduleFgSpanSingleton _ _)), S.gamIdentity_5 ok _ g (submoduleSubfield_16 _) (Nat.succ_le_succ hi),

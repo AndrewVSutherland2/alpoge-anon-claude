@@ -16,7 +16,7 @@ noncomputable section
 namespace Arithmetic.ScaleRegime
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction
 
-section CoeffCondition
+section Auxiliary
 variable [K : subringInProof] {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {C : ℝ} {n C₀ : ℕ}
 
 theorem monotoneLift {a a' c c' : ℕ} (ha : a' ≤ a) (hc : c ≤ c') : ∀ᶠ s : Sc in subIff_2,
@@ -95,7 +95,7 @@ theorem zLeValuationIdentity (hA : d.NumberFieldAlgebraMapCondition C) (h₀ : 1
   have h₂ : 2 ^ ((j : ℕ) + 1) ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) j.2
   have h₃ := addEqPow_13 ((j : ℕ) + 1)
   exact (monoZeroLeLe hA h₀ C₁ (j + 1) j.2 5 (by omega) (by omega)).mono (by omega)
-end CoeffCondition
+end Auxiliary
 
 open Classical in
 def resLog {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A)
@@ -120,14 +120,14 @@ def resLog {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A)
               2 * t⁻¹ ^ 5
 
 theorem resLogGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C : ℝ} (h : d.NumberFieldAlgebraMapCondition C) {n C₀ m b c : ℕ} {C₁ J t : ℝ} (h₀ : 10 ≤ C₀)
-    (aevalEqZero : n ≤ m) (hMBound_15 : C₀ ≤ m) (hMBound_14 : C₁ ≤ m) (maxInProof_6 : C ≤ m) (hb : 17 * 1755 ^ n + m + 5 ≤ b)
+    (argumentInProof_447 : n ≤ m) (hMBound_15 : C₀ ≤ m) (hMBound_14 : C₁ ≤ m) (maxInProof_6 : C ≤ m) (hb : 17 * 1755 ^ n + m + 5 ≤ b)
     (hc : 1729 * 2 ^ n ≤ c)
     (hT : 10 ^ 6 * ((m : ℝ) + 1) ^ 3 ≤ t) (finsuppSingle_53 : t ^ (b * c) ≤ J) (argumentInProof_397 : Real.log J ≤ t) :
     resLog d (fun p _ _ _ 𝒥 => LamSubmoduleCondition (p := p) 𝒥) n C₀ C₁ b
       (max (b * c) (10 * ((n + 4) * C₀ + 21))) J t := by
   have two : 1 ≤ 2 ^ n := Nat.one_le_two_pow
   let K : subringInProof := ⟨m, b - 1, c, t, by omega, by omega⟩
-  have : Bd (n : ℝ) := ⟨Nat.cast_le.2 aevalEqZero⟩
+  have : Bd (n : ℝ) := ⟨Nat.cast_le.2 argumentInProof_447⟩
   have : Bd (C₀ : ℝ) := ⟨Nat.cast_le.2 hMBound_15⟩
   have : Bd C₁ := ⟨hMBound_14⟩
   have : Bd C := ⟨maxInProof_6⟩

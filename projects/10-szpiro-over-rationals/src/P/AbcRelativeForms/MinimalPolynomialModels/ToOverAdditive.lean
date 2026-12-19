@@ -12,7 +12,7 @@ theorem toOverAdditive : FilterConditionCondition_5 := by
   have mon : ∀ y : integralClosureIntermediateField s, (minpoly (mvPolynomialFractionRing_2 s) y).Monic := fun y => minpoly.monic (integralClosure.isIntegral y)
   obtain ⟨L, fin, overSpec, card, root, emb⟩ := hS F ((minpoly (mvPolynomialFractionRing_2 s) 𝔽.Θ).map (aeval t).toRingHom)
     ((mon _).map _).ne_zero
-  have existsNumberFieldFinrank : NumberField L := { to_charZero := inferInstance, to_finiteDimensional := fin }
+  have argumentInProof_468 : NumberField L := { to_charZero := inferInstance, to_finiteDimensional := fin }
   obtain ⟨χ₀, hχ₀⟩ : ∃ χ₀ : mvPolynomialFractionRing_2 s →+* ℂ, χ₀ = 𝔽.χ.comp derivationInProof_4 := ⟨_, rfl⟩
   have eQImpl : (algebraMap ℚ ℂ).comp (aeval t).toRingHom = χ₀ :=
     MvPolynomial.ringHom_ext (fun a => by rw [eq_intCast, map_intCast, map_intCast]) fun i => by
@@ -63,7 +63,7 @@ theorem toOverAdditive : FilterConditionCondition_5 := by
       invFun := fun τ => L.val.comp τ
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  refine ⟨L, inferInstance, existsNumberFieldFinrank, overSpec, σ.trans e, ϑ, Γ, ⟨hH, ?_, fun φ => ?_, ?_, ⟨?_, fun φ => ?_⟩, ?_⟩, hΓ, hvImpl,
+  refine ⟨L, inferInstance, argumentInProof_468, overSpec, σ.trans e, ϑ, Γ, ⟨hH, ?_, fun φ => ?_, ?_, ⟨?_, fun φ => ?_⟩, ?_⟩, hΓ, hvImpl,
     fun i => inj ?_, IsPrimitiveRoot.of_map_of_injective (f := algebraMap L ℂ) ?_ inj⟩
   · rwa [hP.dl, emptyEqAeval]
   · rw [hP.mp, Polynomial.map_map, emptyEqAeval_2, ← Polynomial.separable_map (algebraMap ℚ ℂ), Polynomial.map_map, eQImpl]

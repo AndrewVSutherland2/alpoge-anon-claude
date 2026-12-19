@@ -94,7 +94,7 @@ theorem addBound_87 (R : S.ValuationSubmonoidCondition S') (𝒰 : Ultrafilter �
     simpa using OptimalSubvarieties.evalIffFilter_2 (hξ.comp Sum.inr) b2Impl h1 h2 id (t := fun _ => 1) fun _ => AlgebraicNumbersImpl.one_mem
   have n1 := S.model.ne q a1
   have n2Impl := S'.model.ne q' b1Impl
-  obtain ⟨-, -, al, -, totalDegreeIffEval⟩ := R.mem q q' r
+  obtain ⟨-, -, al, -, argumentInProof_518⟩ := R.mem q q' r
   obtain ⟨j, -, hj⟩ := (Ultrafilter.eventually_exists_mem_iff (f := 𝒰)
     (P := fun (j : Fin n → S.κ) m => AlgebraicIndependent AlgebraicNumbersImpl fun i => totalDegreeEqAeval S.θ c₀ (p m) (j i)) Set.finite_univ).1 (by
       filter_upwards [hn, ev] with m u v
@@ -207,10 +207,10 @@ theorem sMemEval (G : DomIntegralIdentityFinFaceData) (k : ConjData) : SubringPu
       (Eventually.of_forall fun m => (w1Impl m).2)] with m u v
     omega
   obtain ⟨t₁, t1, t2, t3Impl⟩ := OptimalSubvarieties.closedInclusion (noeth G (S a)) (xMemDetLog _ _ AlgebraicNumbersImpl q) AlgebraicNumbersImpl.zero_mem
-  obtain ⟨t₂, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := OptimalSubvarieties.closedInclusion (noeth G (S (b j))) (xMemDetLog _ _ AlgebraicNumbersImpl q') AlgebraicNumbersImpl.zero_mem
+  obtain ⟨t₂, univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := OptimalSubvarieties.closedInclusion (noeth G (S (b j))) (xMemDetLog _ _ AlgebraicNumbersImpl q') AlgebraicNumbersImpl.zero_mem
   obtain ⟨E, E1Impl, E2, E3⟩ := OptimalSubvarieties.finiteDimensionalLeAlgebraic ((((t1.union univPiFinset).insert ζ).insert (S a).ζ).insert (S (b j)).ζ)
     (Set.insert_subset (OptimalSubvarieties.algebraicNumbersIffIsAlgebraic.2 (S _).alg) (Set.insert_subset (OptimalSubvarieties.algebraicNumbersIffIsAlgebraic.2 (S a).alg)
-      (Set.insert_subset (OptimalSubvarieties.algebraicNumbersIffIsAlgebraic.2 z1Impl) (Set.union_subset t2 ltOfLeOfNeSubAddCancel))))
+      (Set.insert_subset (OptimalSubvarieties.algebraicNumbersIffIsAlgebraic.2 z1Impl) (Set.union_subset t2 argumentInProof_482))))
   simp only [Set.insert_subset_iff, Set.union_subset_iff] at E2
   obtain ⟨z2Impl, powMemAddSubmonoid, finCasesExacts, connInProof, connInProof_2⟩ := E2
   have cVImpl := closedInProof connInProof t3Impl

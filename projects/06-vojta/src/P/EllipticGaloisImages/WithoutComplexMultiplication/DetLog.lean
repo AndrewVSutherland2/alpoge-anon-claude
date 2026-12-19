@@ -72,7 +72,7 @@ theorem detLog : Loc := by
     · convert sum_mem fun a (_ : a ∈ Finset.univ) => dNotMemAdjoin (u0 a) ((finrankEqProd Q q).2.2 _ (zModNeZero_16 g a.2)) using 1
       simp only [Φ, zModEqA, mul_sub, Finset.sum_sub_distrib]; ring
   have addBound_2 := fun F h Q => tendstoDistinct_3 (F := F) (hom 1) h Q
-  have wittVector_6 := fun Q q => valuationLtOne_9 Q q 1
+  have argumentInProof_524 := fun Q q => valuationLtOne_9 Q q 1
   have mvPolynomialLam : ∀ R, TwoFamGenSymData R → F R = f R.τ * D R := fun R r => by rw [f2 R r, d2 R r]; simp [Φ]
   have valuationLtOne := fun Q q => exceptionalInl (cm Q q)
   have AddSubgroupCondition : D P ∉ O.nonunits := by rw [d2 P (valuationLtOne P PT), Pi.one_apply, one_mul]; exact un P PT
@@ -123,12 +123,12 @@ theorem detLog : Loc := by
   replace lim : Tendsto (fun R : frameInProof => f R.τ / (modularFormDiscriminant R.τ - modularFormDiscriminant P.τ) ^ μ) (map (chartImpl P) (𝓝[≠] P.τ)) (𝓝 ρ) := lim
   obtain ⟨G, g1, H, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := mvPolynomialEqTotalDegree (P := P) (insert P s) _ nb c1 addBound_2
     (fun Q q => (ev Q q).mono fun R r => ⟨r.1, fun e => r.2 (sub_eq_zero.1 (by rw [c3Impl, e, sub_self, zero_mul]))⟩) ofNatCond_2
-    (fun Q q F => subGt_31 le_rfl (gLePow Q q) (wittVector_6 Q q) (ofNatCond Q q).1 (ofNatCond Q q).2 (by
+    (fun Q q F => subGt_31 le_rfl (gLePow Q q) (argumentInProof_524 Q q) (ofNatCond Q q).1 (ofNatCond Q q).2 (by
       have a : ∀ n, Dv O θ c P Q fun Z => ∑ i ∈ Finset.range n, (R i Z - R i Q) * (-θ Z) ^ i := fun n => by
         induction n with
         | zero => exact valueEqZero_133 (by simp)
         | succ n ih =>
-          exact ih.gramEqDet (subGt_31 toSubringBound (gLePow Q q) (wittVector_6 Q q) (ofNatCond Q q).1 (ofNatCond Q q).2 (valueEqZero_133 (by simp)) (r1 n))
+          exact ih.gramEqDet (subGt_31 toSubringBound (gLePow Q q) (argumentInProof_524 Q q) (ofNatCond Q q).1 (ofNatCond Q q).2 (valueEqZero_133 (by simp)) (r1 n))
             (one_mem _) (pow_mem (neg_mem subringSubsetClosureMem_3) n) (one_mem _) primrecGtUnpair_3 fun Z _ => by simp [Finset.sum_range_succ, mul_comm]
       refine (a n).gramEqDet (a n) (one_mem _) (zero_mem _) (G := ∏ x ∈ S.erase (Φ 1), (-θ + fun _ => x.1 Q))
         (prod_mem fun x h => add_mem (neg_mem subringSubsetClosureMem_3) (subringSubsetClosureMem_2 (by
@@ -160,7 +160,7 @@ theorem detLog : Loc := by
     rw [← mul_div_assoc, eq_div_iff (pow_ne_zero _ (sub_ne_zero.2 r.2)), c3Impl, mul_pow]
     linear_combination -κ P R ^ μ * a
   obtain ⟨n0, i0⟩ := lamGt (mulNotMemNonunits continuousLinearMapInProof AddSubgroupCondition)
-  convert mul_mem (mul_mem (mul_mem (pow_mem dvdRflAlg μ) (oMembership_19 g2 ModelSpecCondition (wittVector_6 P PT))) i0)
+  convert mul_mem (mul_mem (mul_mem (pow_mem dvdRflAlg μ) (oMembership_19 g2 ModelSpecCondition (argumentInProof_524 P PT))) i0)
     (prod_mem fun Q q => pow_mem (neg_mem (htFinrankBound Q q)) (m Q)) using 1
   simp only [← neg_div, neg_sub, div_pow, Finset.prod_div_distrib, dvdRflMk, mul_pow, ← mul_div_assoc]
   congr 1

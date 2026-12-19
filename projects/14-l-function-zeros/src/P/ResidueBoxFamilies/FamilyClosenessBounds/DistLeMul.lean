@@ -152,15 +152,15 @@ theorem distLeMul_50 (H : IndepCondition w sc grImpl q q' p g g' top lam)
   change dist (finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y) (ζ₁.Y Y) ≤ ResidueFamilyEstimates.oneInProof sc 2 at hA
   have hS := ResidueFamilyEstimates.famSmul (1 - lam) realInProof_98 hLogIdentity_16 H.subfieldIdentity_2 hSupIdentity_11.1.some hSupIdentity_4.1.some hSupIdentity_10.1.some hSupIdentity_10.2.2.choose_spec hζ₂ tmInProof X' hX'
   change dist ((1 - lam) • ζ₂.Y X') (lamInProof_89.Y X') ≤ _ at hS
-  have measureInProof_2 : (finiteIndexInProof_22.Y Y).firstMoment = 0 := finiteIndexInProof_22.mean Y hPosIdentity_2
-  have submoduleInProof_8 : (lamInProof_95.Y Y).firstMoment = 0 := lamInProof_95.mean Y hPosIdentity_2
-  have wLeCen : (finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y).firstMoment = 0 := by rw [L2Filtration.addIdentity, measureInProof_2, submoduleInProof_8, add_zero]
+  have argumentInProof_487 : (finiteIndexInProof_22.Y Y).firstMoment = 0 := finiteIndexInProof_22.mean Y hPosIdentity_2
+  have argumentInProof_510 : (lamInProof_95.Y Y).firstMoment = 0 := lamInProof_95.mean Y hPosIdentity_2
+  have wLeCen : (finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y).firstMoment = 0 := by rw [L2Filtration.addIdentity, argumentInProof_487, argumentInProof_510, add_zero]
   have fa : IsFixedByStabilizer Y (finiteIndexInProof_22.Y Y) := finiteIndexInProof_22.fix Y hPosIdentity_2
   have fb : IsFixedByStabilizer Y (lamInProof_95.Y Y) := lamInProof_95.fix Y hPosIdentity_2
   have baseSuppIdentity : IsFixedByStabilizer X' (lamInProof_89.Y X') := lamInProof_89.fix X' hX'
   have mF : (lam • entropyFiltration W X').firstMoment = 0 := ArtinLSeries.FamImpl.valueEqZero_61 lam X' hX'
   have argumentInProof_439 : IsFixedByStabilizer X' (lam • entropyFiltration W X') := ShareDistSmulTheory.submoduleMatrix_7 (submoduleMatrix_3 hX'.1) lam
-  have e1 := (distIdentity_2 (W := W) hYX (matrixCondition_2 measureInProof_2) (matrixCondition_2 submoduleInProof_8) (matrixCondition_2 wLeCen) fa fb argumentInProof_439 baseSuppIdentity).2.2
+  have e1 := (distIdentity_2 (W := W) hYX (matrixCondition_2 argumentInProof_487) (matrixCondition_2 argumentInProof_510) (matrixCondition_2 wLeCen) fa fb argumentInProof_439 baseSuppIdentity).2.2
   have e2 := (distIdentity_3 (W := W) hYX (matrixCondition_2 wLeCen) (ShareDistSmulTheory.submoduleMatrixGt fa fb) baseSuppIdentity argumentInProof_439).2
   have key : (finiteIndexInProof_22.Y Y ⊞₂ lam • entropyFiltration W X') ⊞₂ (lamInProof_95.Y Y ⊞₂ lamInProof_89.Y X') =
       ((finiteIndexInProof_22.Y Y ⊞₂ lamInProof_95.Y Y) ⊞₂ lamInProof_89.Y X') ⊞₂ lam • entropyFiltration W X' := by

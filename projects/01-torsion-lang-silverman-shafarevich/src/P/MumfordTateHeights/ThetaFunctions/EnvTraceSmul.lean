@@ -85,10 +85,10 @@ theorem e5 (c0 : addSubgroupToAffine) (z1Impl : SubmoduleMatrixCondition_2) (z2I
   obtain ⟨a3, e3Impl⟩ := e3Impl ι
   obtain ⟨a4Impl, e4⟩ := e4 ι
   refine ⟨(a3 + a4Impl + 2) * a2 + (c.factorial + (a3 + (a3 + a4Impl + 2) * a1)) * c, ?_⟩
-  intro E J θ k _ η X 𝔫 q T D hE xNeZeroIsHomogeneousXNotMem hJImpl pf mt totalDegreeIffEval G
+  intro E J θ k _ η X 𝔫 q T D hE xNeZeroIsHomogeneousXNotMem hJImpl pf mt argumentInProof_518 G
   obtain ⟨C, env⟩ := e2 ι E J T.mNePolynomial
   obtain ⟨pr, e, e0, m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof, modelInProof_3⟩ := e4 E J X C T.mNePolynomial hE xNeZeroIsHomogeneousXNotMem hJImpl env
-  have q0 := totalDegreeIffEval.1
+  have q0 := argumentInProof_518.1
   obtain ⟨𝒰, hU⟩ : ∃ 𝒰 : Set (Matrix ι ι ℤ), ∀ u, u ∈ 𝒰 ↔ (IsCoprime u.det q ∧
     MatrixCoreConditionCondition_3 (𝔫 : Set (Matrix ι ι ℚ)) q u) ∧ MatrixMatrixCondition_7 J (e * (e * q)) u := ⟨_, fun _ => Iff.rfl⟩
   obtain ⟨δ, δ0, hδ, H⟩ := e3Impl E J θ k η X C (AddSubgroup.closure (𝒰 ∪ Set.range fun m => (e * q) • m)) (e * q)
@@ -167,7 +167,7 @@ theorem e5 (c0 : addSubgroupToAffine) (z1Impl : SubmoduleMatrixCondition_2) (z2I
   obtain ⟨N, modularFormDiscriminant_2, hN⟩ := (z1Impl _ _ (by positivity) intermediateFieldSubmatrix).2 env.nd
   have inlInr_2 := modularFormDiscriminant_2.1
   refine ⟨(z2Impl _ (by positivity)).1 _ _ ((pYImpl a2).trans (pow_le_pow_right₀ (by linarith) (by omega))) ?_,
-    (c.factorial * (δ * N)) ^ c, matrixInProof_242 (U := 𝔫.toSubmodule) totalDegreeIffEval (by positivity)
+    (c.factorial * (δ * N)) ^ c, matrixInProof_242 (U := 𝔫.toSubmodule) argumentInProof_518 (by positivity)
       (lamIdentity 𝔫 q _ 𝒰 pf q0 (by positivity) (fun u hu => ((hU u).1 hu).1) fun r aevalIff_2 x hx h i j => ?_), ?_⟩
   · rw [env.cenImpl]
     exact ((z2Impl _ (by positivity)).2.2 _ ⊥ intermediateFieldSubmatrix fun x hx => hx ▸ Submodule.zero_mem _).2.2

@@ -192,9 +192,9 @@ theorem subfieldNeZero_4 {𝒞 : Cone} {g e b : ℕ} {p₀ : ℕ → ℕ}
 
 theorem arithmeticAbelianHeights_116 {𝒞 : Cone} {s s' : ℕ} (h : 𝒞.CardEqnCondition s) (hs : s ≤ s') :
     𝒞.CardEqnCondition s' := by
-  obtain ⟨rangeEqTop, q, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, h11Impl, h12, h13⟩ := h
+  obtain ⟨argumentInProof_499, q, h1, h2, h3, h4, h5, h6Impl, h7, h8Impl, h9Impl, h10Impl, h11Impl, h12, h13⟩ := h
   have hz : (s : ℤ) ≤ s' := by exact_mod_cast hs
-  refine ⟨rangeEqTop, q, h1, h2.trans hs,
+  refine ⟨argumentInProof_499, q, h1, h2.trans hs,
     fun G hG => ⟨(h3 G hG).1.trans hs, fun a => ((h3 G hG).2 a).trans hz⟩,
     fun y => ⟨(h4 y).1, (h4 y).2.1, (h4 y).2.2.1.trans hs,
       fun k => ⟨((h4 y).2.2.2 k).1.trans hs, fun a => (((h4 y).2.2.2 k).2 a).trans hz⟩⟩,

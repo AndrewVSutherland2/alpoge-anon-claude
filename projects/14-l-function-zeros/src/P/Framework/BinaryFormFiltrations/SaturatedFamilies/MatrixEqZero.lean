@@ -63,15 +63,15 @@ theorem constSubmonoidEndEq (s : OnePoint K) (z : M.F) :
   have e : ∀ a, (c.step a).isIntegralToSubring g (Λ.Q f • z) = submonoidEnd_2.isIntegralToSubring s z ((c.submonoidEnd_3 Λ f).step
       a) * Λ.Q f := fun a => by
     simp [g, SaturatedFiltration.submonoidEnd_3, submonoidEnd_2.genIdentity_4, SaturatedFamily.submonoidEndSupportMonomial, hQ]
-  have coeffEqSupport : ∀ a S, c.step a = SaturatedFamily.const S → (SaturatedFamily.const S).isIntegralToSubring g (Λ.Q f • z) = Λ.Q f * conePairing (L2Filtration.ofLatticeElement
+  have argumentInProof_455 : ∀ a S, c.step a = SaturatedFamily.const S → (SaturatedFamily.const S).isIntegralToSubring g (Λ.Q f • z) = Λ.Q f * conePairing (L2Filtration.ofLatticeElement
       S) z :=
     fun a S hS => by
       rw [← hS, e]
       simp [SaturatedFiltration.submonoidEnd_3, MonotoneOnToRealTheory.submonoidEndIdentity_8 hS, submonoidEnd_2.matrixIdentity_50, mul_comm]
   obtain ⟨a₀, h₀⟩ := c.low
   obtain ⟨a₁, h₁⟩ := c.high
-  have top := (coeffEqSupport a₀ ⊤ h₀).trans (by rw [L2Filtration.topIdentity_3])
-  have bot : (SaturatedFamily.const ⊥ : SaturatedFamily M).isIntegralToSubring g (Λ.Q f • z) = 0 := by simp [coeffEqSupport a₁ ⊥ h₁, L2Filtration.botEqZero]
+  have top := (argumentInProof_455 a₀ ⊤ h₀).trans (by rw [L2Filtration.topIdentity_3])
+  have bot : (SaturatedFamily.const ⊥ : SaturatedFamily M).isIntegralToSubring g (Λ.Q f • z) = 0 := by simp [argumentInProof_455 a₁ ⊥ h₁, L2Filtration.botEqZero]
   have eq : ∀ a, submonoidEnd_2.isIntegralToSubring s z ((c.submonoidEnd_3 Λ f).step a) - (if a ≤ 0 then submonoidEnd_2.isIntegralToSubring s z (⊤ : submonoidEnd_2 Λ M) else
       0) =
       ((c.step a).isIntegralToSubring g (Λ.Q f • z) - if a ≤ 0 then (SaturatedFamily.const ⊤ : SaturatedFamily M).isIntegralToSubring g (Λ.Q f • z) else

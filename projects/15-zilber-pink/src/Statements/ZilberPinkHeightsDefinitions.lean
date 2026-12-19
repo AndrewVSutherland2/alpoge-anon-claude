@@ -142,7 +142,7 @@ theorem zilberPinkConjectureEqClosed_3 : @ZilberPinkHeights.OptimalSubvarieties.
 theorem zilberPinkConjectureEqClosed : @ZilberPinkHeights.OptimalSubvarieties.Subvariety = @OptimalSubvarieties.Subvariety := rfl
 theorem zilberPinkConjectureIdentity : @ZilberPinkHeights.OptimalSubvarieties.Optimal = @OptimalSubvarieties.Optimal := rfl
 
-section upperLeftSiegelDomain
+section Auxiliary
 variable (D : ZilberPinkHeights.MixedShimura.Datum n) (μ₀ : Fin n → ℂ) (Γ : Subgroup (GL (Fin n) ℤ))
 
 theorem zilberPinkConjectureEqPts : ZilberPinkHeights.MixedShimura.periodPoints D = MixedShimura.periodPoints (toD D) := rfl
@@ -207,7 +207,7 @@ theorem zilberPinkConjectureEqToD_4 [Fintype κ] (N s : ℕ) :
   rewrite [zilberPinkHeightsEqCardCarrier D μ₀ Γ, zilberPinkHeightsEqToD_5 D μ₀ Γ θ, zilberPinkHeightsEqToD D μ₀ Γ θ, zilberPinkHeightsIdentity_2]
   exact and_congr Iff.rfl (and_congr Iff.rfl (and_congr (zilberPinkHeightsIffModel D μ₀ Γ θ _) Iff.rfl))
 
-end upperLeftSiegelDomain
+end Auxiliary
 
 def ForAllDataCardCarrierCondition_5 : Prop := PureShimuraBounds.ForAllData fun {n} L J₀ M s => ∀ Γ, PureShimuraBounds.Index L J₀ Γ s →
   ∃ (r : ℕ) (θ : Fin r → PureShimura.FrameMatrix L J₀ → ℂ), ∃ ζ,

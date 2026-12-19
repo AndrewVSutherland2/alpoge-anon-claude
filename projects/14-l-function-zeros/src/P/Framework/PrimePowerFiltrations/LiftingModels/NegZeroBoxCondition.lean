@@ -171,23 +171,23 @@ theorem matrixEqMul_17 (g : stableGLModPow p j) (i : ℕ) : conePairing (O.G' (c
 private theorem finrankIdentityEqZero_4 {g : stableGLModPow p j} {k i : ℕ} (hk : k ≠ i) :
     RadialMetricAction.ConePairingsCancelAt (O.G' (column g i)) (O.lowRange g i) (O.G' (column g k)) ∧
       conePairing (O.G' (column g i)) (O.G' (column g k)) = 0 := by
-  obtain ⟨topInProof, off⟩ := O.finrankIdentityEqZero h hG g i
+  obtain ⟨argumentInProof_516, off⟩ := O.finrankIdentityEqZero h hG g i
   obtain ⟨mvPolynomialIff, e⟩ := off _ ((hG.matrixGtIndicatorBase h j.le_succ).1.eqv.submoduleZModFinrankIdentity_8 g hk.symm)
-  exact ⟨(topInProof.sEqStep _).1 mvPolynomialIff, e⟩
+  exact ⟨(argumentInProof_516.sEqStep _).1 mvPolynomialIff, e⟩
 
 theorem subgroupZModEvalIff (g : stableGLModPow p j) {γ} (hγ : IsBoundedWeight p γ) {d} (hd : d ≠ 0) : O.NegZeroBoxCondition g (O.Z.F γ d) := by
   intro i
-  obtain ⟨topInProof, -⟩ := O.finrankIdentityEqZero h hG g i
+  obtain ⟨argumentInProof_516, -⟩ := O.finrankIdentityEqZero h hG g i
   obtain ⟨k, e⟩ := O.finrankIdentityEqZero_2 h hG hγ g i hd
-  have par : RadialMetricAction.ConePairingsCancelAt _ _ _ := (topInProof.sEqStep _).1 k
+  have par : RadialMetricAction.ConePairingsCancelAt _ _ _ := (argumentInProof_516.sEqStep _).1 k
   exact ⟨par, by rw [RadialMetricAction.ConePairingsCancelAt, matrixIdentity _ (O.lowRange g i), e, add_zero] at par; rwa [matrixIdentity]⟩
 
 theorem evalIffSmul_7 (g : stableGLModPow p j) : SmulBoxSpanDisjointUnionRightData {y | O.NegZeroBoxCondition g y} := by
-  have topInProof := O.finrankIdentityLowRange_2 h hG g
+  have argumentInProof_516 := O.finrankIdentityLowRange_2 h hG g
   exact ⟨fun i => ⟨evalIff_2 _ _, matrixEqZero _⟩,
     fun c y hy i => ⟨(hy i).1.smul c, by rw [matrixIdentity_2, (hy i).2, mul_zero]⟩,
-    fun y hy y' hy' i => ⟨(hy i).1.box (topInProof i) (hy' i).1, by
-      rw [ConePairingsCancelAt.matrixIdentity_15 (topInProof i) (hy i).1 (hy' i).1, (hy i).2, (hy' i).2, add_zero]⟩⟩
+    fun y hy y' hy' i => ⟨(hy i).1.box (argumentInProof_516 i) (hy' i).1, by
+      rw [ConePairingsCancelAt.matrixIdentity_15 (argumentInProof_516 i) (hy i).1 (hy' i).1, (hy i).2, (hy' i).2, add_zero]⟩⟩
 
 theorem finrankIdentityMatrix {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) (hy' : O.NegZeroBoxCondition g y') (a b a' b' : ℝ≥0) :
     let x := a • O.G' (column g 0) ⊞₂ b • O.G' (column g 1)

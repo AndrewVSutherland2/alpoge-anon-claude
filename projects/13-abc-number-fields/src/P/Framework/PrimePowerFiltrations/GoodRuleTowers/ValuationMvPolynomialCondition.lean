@@ -107,7 +107,7 @@ theorem zeroGe_2 {G' : PrimePowerFiltrationRule W (j + 1)} (hG' : O.Lift 1 (wind
   set γ := c • α • windowIndicator η l
   have eγ : ∀ μ, (γ μ : ℝ) = lo η l * α * windowIndicator η l μ := fun μ => by simp [γ, hc, mul_assoc]
   have coneAckMembershipNe := mulIdentity_113 h hα hk eγ
-  have aevalEqAlgebraMap := aevalIdentityEqCard (O := O) hq.isBoundedWeight g C (fun μ _ => (coneAckMembershipNe μ).1) s
+  have argumentInProof_446 := aevalIdentityEqCard (O := O) hq.isBoundedWeight g C (fun μ _ => (coneAckMembershipNe μ).1) s
   have law := O.castGtNeSec h hG
   have d₀ := matrixIdentityNeZero g s
   have d₁ := matrixIdentityNeZero g (onePointZMod_15 s)
@@ -116,11 +116,11 @@ theorem zeroGe_2 {G' : PrimePowerFiltrationRule W (j + 1)} (hG' : O.Lift 1 (wind
   have off := indicatorMeasurableSetSingleton hq.isBoundedWeight
   have hLawIdentity := powIdentity_35 O.Z law h d₁ off 0 1 fun μ _ => by rw [(coneAckMembershipNe μ).2.2]; ring
   refine ⟨?_, ?_, ?_⟩
-  · rw [powEqCard h hG hq, powEqMatrixIdentity h hG hq, aevalEqAlgebraMap, powEqMatrix, O.Z.matrixEqZero_7 on off ind, hLawIdentity,
+  · rw [powEqCard h hG hq, powEqMatrixIdentity h hG hq, argumentInProof_446, powEqMatrix, O.Z.matrixEqZero_7 on off ind, hLawIdentity,
       powIdentity_35 O.Z law h d₀ on (C.card * α * lo η l) (-1) fun μ _ => by rw [(coneAckMembershipNe μ).2.1]; ring,
       powIdentity_35 O.Z law h d₀ hq.isBoundedWeight (lo η l * α) 0 fun μ _ => by rw [eγ]; ring]
     ring
-  · rw [distIdentity_49 h hG hq, aevalEqAlgebraMap, ← boxEqTop (O.Z.F (_ • γ) _), ← valueEqZero_25 O.Z d₁,
+  · rw [distIdentity_49 h hG hq, argumentInProof_446, ← boxEqTop (O.Z.F (_ • γ) _), ← valueEqZero_25 O.Z d₁,
       distIdentity_33 O.Z ind on off (hq.isBoundedWeight.smul _) constMeasure, valueEqZero_25 O.Z d₁, ← radius, hLawIdentity,
       distEqPow_2 O.Z law h d₀ on (hq.isBoundedWeight.smul _) 0 (-1) fun μ _ => by simp [(coneAckMembershipNe μ).2.1, eγ]; ring]
     ring
@@ -139,7 +139,7 @@ theorem zeroGe_2 {G' : PrimePowerFiltrationRule W (j + 1)} (hG' : O.Lift 1 (wind
   obtain ⟨mem', hClsIdentity⟩ := finsuppSingleEqMatrixIdentity h hG l₀ l₁ g s
   have T := starIdentity O h hG g
   rw [← (distIdentity_9 h hG O.T ((isClosedInProof_3 h hG g).1.smul _ _ mem) (AtTopMatrixCondition.uMembership mem')).1, O.T.huMatrixEq, ← LiftingModel.embed, ← LiftingModel.embed,
-    grImpl, hClsIdentity, boxIdentity _ (aevalIdentity_3 O γ g C s), smul_smul, inv_mul_cancel₀ toSubringInProof, aevalEqAlgebraMap, boxIdentity, ← O.Z.smulEq on _ d₀,
+    grImpl, hClsIdentity, boxIdentity _ (aevalIdentity_3 O γ g C s), smul_smul, inv_mul_cancel₀ toSubringInProof, argumentInProof_446, boxIdentity, ← O.Z.smulEq on _ d₀,
     ← O.Z.smulEq off _ d₁,
     T.distBound (T.boxOnePoint (memInProof O h hG g (on.smul _) d₀) (memInProof O h hG g (off.smul _) d₁))
       (T.boxOnePoint (memInProof O h hG g l₀.isBoundedWeight d₀) (memInProof O h hG g l₁.isBoundedWeight d₁))]

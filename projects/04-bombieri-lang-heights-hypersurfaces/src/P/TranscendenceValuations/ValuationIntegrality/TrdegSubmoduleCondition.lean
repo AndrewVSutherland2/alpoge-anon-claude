@@ -54,14 +54,14 @@ theorem intermediateFieldEqSubmodule (elimEqMonomial : UniformBounds.Intermediat
     [IsScalarTower k F K] [Fintype σ] [DecidableEq σ] (z : σ → K) (D : σ → Derivation k K K), subringInProof_4 z D → GeneralType k K → NumberFieldHeightOneSpectrum F K → ∀ d μ : ℕ, d ≤ n →
     Algebra.trdeg F K = d → submoduleInProof_39 F D μ → submoduleInProof_19 F D d μ →
       ∃ E : IntermediateField F K, NumberFieldHeightOneSpectrum E K ∧ (∃ d' < d, Algebra.trdeg E K = (d' : ℕ)) ∧ submoduleInProof_39 E D (μ + (μ + 1) * c) := by
-  rintro k F K σ _ _ _ _ _ _ _ _ _ _ z D f gt g d μ totalDegreeIffEval e ⟨w, argumentInProof_399, N, inlInr_2, hNMembership_2, B⟩ ⟨m, b, b0Impl, submoduleInProof_8, L⟩
+  rintro k F K σ _ _ _ _ _ _ _ _ _ _ z D f gt g d μ argumentInProof_518 e ⟨w, argumentInProof_399, N, inlInr_2, hNMembership_2, B⟩ ⟨m, b, b0Impl, argumentInProof_510, L⟩
   have := zeroLocusGt k F
   have R := uniformBounds_3 k K f.fg σ z D f
   obtain ⟨i, i0, ne, ge⟩ := (R 0).2.2.2.2.2 gt
   have fg : ∀ m, (span F (ratFuncSubmodule D m : Set K)).FG := fun m => by
     obtain ⟨S, h⟩ := (R m).1
     exact ⟨S, by rw [← h, span_span_of_tower]⟩
-  obtain ⟨E, subalgebraInProof_4, AevalCondition_6, j, j0Impl, M, B', l⟩ := hc F K (IntermediateFieldCharZeroCondition.top F f.fg) g d totalDegreeIffEval e _ _ b i (fg m) (fg i)
+  obtain ⟨E, subalgebraInProof_4, AevalCondition_6, j, j0Impl, M, B', l⟩ := hc F K (IntermediateFieldCharZeroCondition.top F f.fg) g d argumentInProof_518 e _ _ b i (fg m) (fg i)
     (fun h => ne (eq_bot_iff.2 fun x hx => (span_eq_bot.1 h x hx :))) (intermediateFieldAdjoin_14 ge subset_span) b0Impl i0 L
   have M0 : 0 < M := Nat.pos_of_ne_zero (by
     rintro rfl
@@ -87,8 +87,8 @@ theorem subringGt_4 (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (elimE
   induction s with
   | zero => exact fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ d p => absurd p d.not_lt_zero
   | succ s hC =>
-    intro k F K σ _ _ _ _ _ _ _ _ _ _ _ z D q f matrixValuationSubring gt g d morSubalgebraEndGt totalDegreeIffEval e μ argumentInProof_443 B L
-    obtain ⟨E, AevalCondition_6, ⟨d', ddImpl, e'⟩, B'⟩ := intermediateFieldEqSubmodule elimEqMonomial uniformBounds_3 hc k F K σ z D f gt g d μ totalDegreeIffEval e B L
+    intro k F K σ _ _ _ _ _ _ _ _ _ _ _ z D q f matrixValuationSubring gt g d morSubalgebraEndGt argumentInProof_518 e μ argumentInProof_443 B L
+    obtain ⟨E, AevalCondition_6, ⟨d', ddImpl, e'⟩, B'⟩ := intermediateFieldEqSubmodule elimEqMonomial uniformBounds_3 hc k F K σ z D f gt g d μ argumentInProof_518 e B L
     haveI : IsScalarTower k E K := .of_algebraMap_eq fun _ => rfl
     replace B' : submoduleInProof_39 E D (a * μ) := B'.mono (by subst ha; nlinarith)
     have p : 2 * (a * μ) + 2 ≤ (2 * a + 2) * μ := by nlinarith

@@ -25,10 +25,10 @@ private theorem valuationEqOne {K F : Type} [Field K] [Field F] (z : PointImpl K
 theorem unfoldCoordinate : FramesCondition_6 := by
   classical
   unfold FramesCondition_6 PairNumberFieldCondition_2
-  intro mvPolynomialDistinct coordinate le 𝒟 all P B _ u hu hj ε hε
+  intro argumentInProof_488 coordinate le 𝒟 all P B _ u hu hj ε hε
   let 𝒰 : FramesImpl P := { B := B, u := u, ne_zero := hu, valueNeZero_18 := hj }
   obtain ⟨G, hG⟩ := all P 𝒰 ε hε (Fintype.card 𝒰.CardCarrier + 1) Empty ⊥ 1 emptyIdeal
-  obtain ⟨G₁, C₁, hC₁, hR⟩ := mvPolynomialDistinct P.K (Fin (P.M + 1)) P.x
+  obtain ⟨G₁, C₁, hC₁, hR⟩ := argumentInProof_488 P.K (Fin (P.M + 1)) P.x
     (Finset.univ.image fun β => P.matrixDet (u β)) (fun f _ => by rw [P.hIntermediateFieldEqTop]; exact IntermediateField.mem_top)
   refine ⟨G ∪ G₁, fun d hd => ?_⟩
   obtain ⟨ρ, hρ, hex⟩ := hG d hd

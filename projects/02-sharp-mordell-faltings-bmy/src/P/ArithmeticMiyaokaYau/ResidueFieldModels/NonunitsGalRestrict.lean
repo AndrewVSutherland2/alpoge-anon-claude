@@ -507,10 +507,10 @@ theorem closedCondition_12 : ClosedCondition_5 := by
       (fun w hw => hClosedConditionToSubring _ ⟨w, hw, rfl⟩)
   have hV0 : ∀ a : AlgebraicClosureCarrier, algebraMap AlgebraicClosureCarrier K a ∈ K' → (algebraMap AlgebraicClosureCarrier K a ∈ argumentInProof_442 ↔ v a ≤ 1) :=
     fun a h => (hNonunits_3 ⟨_, h⟩).trans (hW a h)
-  let ValuationCondition : IntermediateField ℚ AlgebraicClosureCarrier → (K ≃ₐ[K'] K) → Prop := fun Q ρ =>
+  let argumentInProof_520 : IntermediateField ℚ AlgebraicClosureCarrier → (K ≃ₐ[K'] K) → Prop := fun Q ρ =>
     ∀ a ∈ Q, (v a ≤ 1 ↔ ρ (algebraMap AlgebraicClosureCarrier K a) ∈ argumentInProof_442)
   let SubmoduleGenCondition : (K → Prop) → K → Prop := fun P x =>
-    ∃ Q, closedCondition_12.FiniteDimensionalNormalCondition Q ∧ ∀ ρ, ValuationCondition Q ρ → P (ρ x)
+    ∃ Q, closedCondition_12.FiniteDimensionalNormalCondition Q ∧ ∀ ρ, argumentInProof_520 Q ρ → P (ρ x)
   have two : ∀ (colIdentityMemValuationSubring argumentInProof_136 subIff : K → Prop) (x y z : K), SubmoduleGenCondition colIdentityMemValuationSubring x → SubmoduleGenCondition argumentInProof_136 y →
       (∀ ρ : K ≃ₐ[K'] K, colIdentityMemValuationSubring (ρ x) → argumentInProof_136 (ρ y) → subIff (ρ z)) → SubmoduleGenCondition subIff z := by
     rintro colIdentityMemValuationSubring argumentInProof_136 subIff x y z ⟨IsNoetherianRingIsAlgebraicCondition, hQ1Impl, h1⟩ ⟨valuationSubringInProof_4, hQ2Impl, h2⟩ h

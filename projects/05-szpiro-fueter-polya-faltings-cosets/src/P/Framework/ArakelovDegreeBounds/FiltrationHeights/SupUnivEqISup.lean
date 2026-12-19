@@ -65,14 +65,14 @@ theorem subIdentity_55 (c : FiniteMassSubmoduleSystem.LaxHom M N) {𝒰 : Set (M
   have hU : Set.range U = 𝒰 := Set.Subset.antisymm
     (Set.range_subset_iff.2 fun x => by cases x with | none => exact top | some x => exact x.2)
     fun A hA => ⟨some ⟨A, hA⟩, rfl⟩
-  obtain ⟨φ, hφ, logLeNatAbs⟩ := FiniteMassSubmoduleSystem.toRingHomEqAlgebraMap M N U (fun x => c.app Unit (U x)) rfl (c.app_top Unit)
+  obtain ⟨φ, hφ, argumentInProof_481⟩ := FiniteMassSubmoduleSystem.toRingHomEqAlgebraMap M N U (fun x => c.app Unit (U x)) rfl (c.app_top Unit)
     (by rw [hU]; exact hgen) fun {ι κ} _ _ x t => by
       rw [← submatrixIdentity_27 (Fintype.equivFin κ).symm (Fintype.equivFin ι).symm t,
         ← submatrixIdentity_27 (Fintype.equivFin κ).symm (Fintype.equivFin ι).symm t]
       exact (h _ _ _ _ fun i => hU ▸ Set.mem_range_self _).symm
   refine ⟨φ, fun κ _ => RealValuedLattice.leAntisymmLeOfForallPosLeAddEq (L := M.Sub κ) (L' := N.Sub κ) (s := {A | SubmoduleSystem.GeneratedBy 𝒰 κ A})
-    (fun A => (hgen κ).ge (Set.mem_univ A)) (fun A B => (FiniteMassSubmoduleSystem.appSub φ (logLeNatAbs κ) A B).le)
-    (RealValuedLattice.subBound_4 (c.app κ).mono (c.rank_app κ)) fun A hA => appSub_5 c φ logLeNatAbs (fun V hV => ?_) hA⟩
+    (fun A => (hgen κ).ge (Set.mem_univ A)) (fun A B => (FiniteMassSubmoduleSystem.appSub φ (argumentInProof_481 κ) A B).le)
+    (RealValuedLattice.subBound_4 (c.app κ).mono (c.rank_app κ)) fun A hA => appSub_5 c φ argumentInProof_481 (fun V hV => ?_) hA⟩
   exact hφ (some ⟨V, hV⟩)
 
 abbrev MatrixSubCarrier (M : FiniteMassSubmoduleSystem.{0} K) : Type := Σ m n : ℕ, Matrix (Fin m) (Fin n) K × (Fin n → M.Sub Unit)
@@ -104,7 +104,7 @@ theorem tendstoGt_37 (O : FamIsClosedIInterData K G) {I : Type} (𝒰 : Ultrafil
     fun i => (O' i).a.comp (Subgroup.subtype ⊤)
   obtain ⟨D, grImpl, linearMapIff⟩ := U.clsIdentity_2 one Set.univ univ_mem fun i _ => (d i).toLaxHom
   have hClsIdentity : ∀ κ [Fintype κ] S, D.app κ S = U.cls κ fun i => (d i).app κ S := fun κ _ S => grImpl κ S _ fun _ _ => rfl
-  refine ⟨⟨Ω, a, U.eNNRealLeMetric one⟩, ⟨D, fun g κ _ S => ?_⟩, fun x x' topInProof => ?_, fun q => ?_⟩
+  refine ⟨⟨Ω, a, U.eNNRealLeMetric one⟩, ⟨D, fun g κ _ S => ?_⟩, fun x x' argumentInProof_516 => ?_, fun q => ?_⟩
   · rw [hClsIdentity, hClsIdentity]
     exact ha g κ _ _ (.of_forall fun i => ⟨trivial, (d i).zMod_5 g κ S⟩)
   · obtain ⟨matrixAddBoundGt, ex⟩ := linearMapIff x (fun i => (d i).linearMapIff x) fun _ _ => rfl
@@ -113,7 +113,7 @@ theorem tendstoGt_37 (O : FamIsClosedIInterData K G) {I : Type} (𝒰 : Ultrafil
     simp only [RadialMetricAction.valueEqZero_3] at zero
     change D.mapFiltration x ⊞₂ D.mapFiltration x' = 0
     rw [ex, ex', ← U.limIdentity one matrixAddBoundGt hEx_3, ← zero]
-    exact congrArg _ (funext topInProof)
+    exact congrArg _ (funext argumentInProof_516)
   · have e : supUnivEqISup D q = ultralimit 𝒰 fun i => supUnivEqISup (d i).toLaxHom q := by
       simp only [supUnivEqISup, hClsIdentity]
       rw [← U.clsIdentity_5, U.idealInclusionIdentity_3]
@@ -128,8 +128,8 @@ theorem existsPreorderLift (O : FamIsClosedIInterData K G) {I : Type} [Nonempty 
       ∀ i, supUnivEqISup D.toLaxHom ≤ supUnivEqISup (d i).toLaxHom := by
   let _ : Preorder I := .lift fun i => supUnivEqISup (d i).toLaxHom
   have : IsCodirectedOrder I := ⟨dir⟩
-  obtain ⟨Ω, D, topInProof, lim⟩ := tendstoGt_37 O (Ultrafilter.of atBot) O' d
-  refine ⟨Ω, D, topInProof, fun i q => le_of_tendsto (lim q) ?_⟩
+  obtain ⟨Ω, D, argumentInProof_516, lim⟩ := tendstoGt_37 O (Ultrafilter.of atBot) O' d
+  refine ⟨Ω, D, argumentInProof_516, fun i q => le_of_tendsto (lim q) ?_⟩
   exact ((eventually_le_atBot i).filter_mono (Ultrafilter.of_le _)).mono fun k hk => hk q
 
 private theorem degreeEqZero {α : Type*} [Preorder α] (s : Set α) (ne : s.Nonempty)
@@ -146,8 +146,8 @@ theorem existsChainIsChain (O : FamIsClosedIInterData K G) {J : Type} (x x' : J 
   have chain : ∀ c ⊆ s, IsChain (· ≥ ·) c → ∀ y ∈ c, ∃ r ∈ s, ∀ z ∈ c, r ≤ z := fun c hs hc y hy => by
     choose O' d hd e using fun i : c => hs i.2
     have : Nonempty c := ⟨⟨y, hy⟩⟩
-    obtain ⟨Ω, D, topInProof, le⟩ := existsPreorderLift O O' d (by simpa only [e] using hc.directedOn.directed_val)
-    exact ⟨_, ⟨Ω, D, fun j => topInProof _ _ fun i => hd i j, rfl⟩, fun z hz => (le ⟨z, hz⟩).trans_eq (e _)⟩
+    obtain ⟨Ω, D, argumentInProof_516, le⟩ := existsPreorderLift O O' d (by simpa only [e] using hc.directedOn.directed_val)
+    exact ⟨_, ⟨Ω, D, fun j => argumentInProof_516 _ _ fun i => hd i j, rfl⟩, fun z hz => (le ⟨z, hz⟩).trans_eq (e _)⟩
   obtain ⟨_, ⟨O₁, d, hd, rfl⟩, min⟩ := degreeEqZero s ⟨_, O, (SubAppZModLeComapData.reflImpl O.a).valueNonnegPolynomialLe, h, rfl⟩ chain
   refine ⟨O₁, d, hd, fun O₂ c hc => ?_⟩
   have le : supUnivEqISup (d.trans c).toLaxHom ≤ supUnivEqISup d.toLaxHom := fun q => monotoneISupLeLe c.toLaxHom _ _

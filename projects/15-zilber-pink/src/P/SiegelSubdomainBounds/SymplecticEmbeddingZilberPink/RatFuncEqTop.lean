@@ -170,11 +170,11 @@ theorem contDiffAtEqFderiv (alg : CharZeroFamCondition) : InlPolynomialCondition
   replace h1 := fun v => (h1 v).1
   clear hR
   obtain ⟨P, d, p1, p2, p3Impl⟩ := K.sig
-  have fromBlocksIdentity : ∀ (A : subalgebraInProof_3 m ℚ) v w, toLinearMap₂' ℚ (atTopElim ℚ Q) (A *ᵥ v) (A *ᵥ w) = v ⬝ᵥ (Aᵀ * atTopElim ℚ Q * A) *ᵥ w :=
+  have argumentInProof_473 : ∀ (A : subalgebraInProof_3 m ℚ) v w, toLinearMap₂' ℚ (atTopElim ℚ Q) (A *ᵥ v) (A *ᵥ w) = v ⬝ᵥ (Aᵀ * atTopElim ℚ Q * A) *ᵥ w :=
     fun A v w => by
       rw [toLinearMap₂'_apply', mulVec_mulVec, ← vecMul_transpose, ← dotProduct_mulVec, mulVec_mulVec, mul_assoc]
   have be : ∀ i j, toLinearMap₂' ℚ (atTopElim ℚ Q) (P *ᵥ Pi.single i 1) (P *ᵥ Pi.single j 1) = diagonal d i j := fun i j => by
-    rw [fromBlocksIdentity, show Pᵀ * atTopElim ℚ Q * P = diagonal d from p2, single_dotProduct, one_mul, mulVec_single_one]
+    rw [argumentInProof_473, show Pᵀ * atTopElim ℚ Q * P = diagonal d from p2, single_dotProduct, one_mul, mulVec_single_one]
     rfl
   obtain ⟨x, ε, ν, a1, a2, a3, a4Impl⟩ := natAbsEqAdd_3 (toLinearMap₂' ℚ (atTopElim ℚ Q)) (fun v w => by
       rw [toLinearMap₂'_apply', toLinearMap₂'_apply', dotProduct_mulVec, dotProduct_comm, ← mulVec_transpose,
@@ -197,7 +197,7 @@ theorem contDiffAtEqFderiv (alg : CharZeroFamCondition) : InlPolynomialCondition
     (atTopElim ℚ h.1).mulVecLin (fun v w => by
       have := congrArg (atTopElim ℚ) hh
       rw [mulIdentity_835, mulIdentity_835] at this
-      rw [mulVecLin_apply, mulVecLin_apply, fromBlocksIdentity, show (atTopElim ℚ h.1)ᵀ * atTopElim ℚ Q * atTopElim ℚ h.1 = atTopElim ℚ Q from this,
+      rw [mulVecLin_apply, mulVecLin_apply, argumentInProof_473, show (atTopElim ℚ h.1)ᵀ * atTopElim ℚ Q * atTopElim ℚ h.1 = atTopElim ℚ Q from this,
         toLinearMap₂'_apply'])
   have ackBound_2 : K.Lift x h.1 ε := a4Impl
   have he : ε * ε = 1 := by rcases a3 with rfl | rfl <;> simp

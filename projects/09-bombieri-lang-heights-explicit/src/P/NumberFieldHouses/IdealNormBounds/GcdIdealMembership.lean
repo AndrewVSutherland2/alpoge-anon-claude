@@ -30,7 +30,7 @@ theorem oneBound_378 (r : ℕ) (hr : 2 ≤ r) (j : Fin (r ^ 2 + 1)) : 1 ≤ ex r
 set_option maxHeartbeats 1000000 in
 theorem gcdIdealMembership : FinrankCondition_9 := by
   intro hL F _ _ r hr X R hB hh
-  obtain ⟨hX, ha, hb, toAffinePoint, boundedDegreePolynomial, bbImpl, hGcdIdealMembership, gcd, idealMembership, ⟨hSingleIdentity_21, hSingleIdentity_24, hSingleIdentity_22⟩, ⟨oneLeNorm, hTuple, hHouse_14⟩, ⟨semiconjByMatrix, subgroupSubmoduleSubgroup, hSubmodule_17⟩,
+  obtain ⟨hX, ha, hb, toAffinePoint, boundedDegreePolynomial, bbImpl, hGcdIdealMembership, gcd, argumentInProof_477, ⟨hSingleIdentity_21, hSingleIdentity_24, hSingleIdentity_22⟩, ⟨oneLeNorm, hTuple, hHouse_14⟩, ⟨semiconjByMatrix, subgroupSubmoduleSubgroup, hSubmodule_17⟩,
     ⟨lintInProof_6, lintInProof_4, lintInProof_5⟩, ⟨lintInProof, lintInProof_3, lintInProof_2⟩, hLogBound_16, hFinrankBound⟩ := hB
   obtain ⟨hna, hnb, hnc, hsa, hsbImpl, hM0Impl⟩ := R.hn
   have lmul : ∀ x y : 𝓞 F, varLocalHeight (x * y) ≤ varLocalHeight x + varLocalHeight y := fun x y => (hL F x y).1

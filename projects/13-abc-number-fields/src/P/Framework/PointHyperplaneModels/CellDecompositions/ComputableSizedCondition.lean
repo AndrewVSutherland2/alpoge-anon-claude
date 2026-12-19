@@ -37,8 +37,8 @@ include hx'
 theorem hxTopLe_2 : polynomialMvPolynomial_2 x x' (c.valueNonnegPolynomialLe.mapFiltration y) ≤ polynomialMvPolynomial_2 x x' y := by
   rw [polynomialMvPolynomial_2, polynomialMvPolynomial_2]; linarith [hxTopLe c hx y, hxTopLe c hx' y]
 omit hx in
-theorem addBound_265 (topInProof : L2Filtration.IsOpposite x x') : conePairing (c.valueNonnegPolynomialLe.mapFiltration y) x ≤ conePairing y x + polynomialMvPolynomial_2 x x' y := by
-  rw [polynomialMvPolynomial_2]; linarith [hxTopLe c hx' y, topInProof.matrixNonpos (c.valueNonnegPolynomialLe.mapFiltration y)]
+theorem addBound_265 (argumentInProof_516 : L2Filtration.IsOpposite x x') : conePairing (c.valueNonnegPolynomialLe.mapFiltration y) x ≤ conePairing y x + polynomialMvPolynomial_2 x x' y := by
+  rw [polynomialMvPolynomial_2]; linarith [hxTopLe c hx' y, argumentInProof_516.matrixNonpos (c.valueNonnegPolynomialLe.mapFiltration y)]
 end General
 
 structure ComputableSizedCondition (X : PointHyperplaneModel a) (c : TopIntSmulSubData M) : Prop where
@@ -69,11 +69,11 @@ theorem powLeMul_7 : |conePairing (c.valueNonnegPolynomialLe.mapFiltration Φ.H�
     3 * η := by
   obtain ⟨f₀, h₀⟩ := h.comapBound 0 zero_le_one
   obtain ⟨f₁, h₁⟩ := h.comapBound 1 le_rfl
-  have topInProof : L2Filtration.IsOpposite (X.f 1) (X.h 1) := X.valueEqZero_32 (eventuallyGtAtTopMono 1) (by simp)
+  have argumentInProof_516 : L2Filtration.IsOpposite (X.f 1) (X.h 1) := X.valueEqZero_32 (eventuallyGtAtTopMono 1) (by simp)
   obtain ⟨lo, hi⟩ := abs_le.1 Φ.hMatrixBound_5
   rw [abs_le]
   constructor <;> linarith [hxTopLe c f₀ Φ.H₀, hxTopLe c f₁ Φ.H₀, addBound_265 c h₀ Φ.H₀ X.antipodal,
-    addBound_265 c h₁ Φ.H₀ topInProof, Φ.comapBoundZeroLeOneLe 0 (by omega), Φ.comapBoundZeroLeOneLe 1 (by omega)]
+    addBound_265 c h₁ Φ.H₀ argumentInProof_516, Φ.comapBoundZeroLeOneLe 0 (by omega), Φ.comapBoundZeroLeOneLe 1 (by omega)]
 omit h in
 theorem addBound_335 (s) : polynomialMvPolynomial_2 (X.f 0) (X.h 0) (Φ.H (pointVector s)) ≤ η ∧ radius (Φ.H (pointVector s)) ≤ radius X.onePointInfty_3 + η := by
   obtain ⟨g, hg⟩ := existsInftyUIdentity s
@@ -102,7 +102,7 @@ theorem finsuppEqAdd (hM : M.mass = 1) : (p ^ 2 + p + 1) * (X.aevalIdentity_4 - 
   have count := Φ.finsuppEqAdd
   set T := matrixInProof_54 fun s => Φ.H (pointVector s) ⊞₂ t • X.h 0
   set T' := matrixInProof_54 fun s => c.valueNonnegPolynomialLe.mapFiltration (Φ.H (pointVector s)) ⊞₂ t • X.h 0
-  have isOpenMemTarget : T ≤ T' + (p + 1) * √(2 * η) := by
+  have argumentInProof_479 : T ≤ T' + (p + 1) * √(2 * η) := by
     refine (matrixBound_16 hM c.valueNonnegPolynomialLe _).trans ((matrixBound_36 _ _).trans (add_le_add le_rfl ?_))
     exact (Finset.sum_le_sum fun s _ => h.distLeMul_77 Φ ht s).trans_eq (onePointEqAdd _)
   have label (s) : radius (Φ.H (pointVector s) ⊞₂ t • X.h 0) ≤ radius X.onePointInfty_3 + η + radius (X.f 0) := by
@@ -113,7 +113,7 @@ theorem finsuppEqAdd (hM : M.mass = 1) : (p ^ 2 + p + 1) * (X.aevalIdentity_4 - 
     (matrixLeSum_2 _).trans ((Finset.sum_le_sum fun s _ => label s).trans_eq (onePointEqAdd _))
   have hT : 0 ≤ T := valueNonneg _
   have hu : 0 ≤ (p + 1) * √(2 * η) := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left bound hu, mul_le_mul_of_nonneg_left isOpenMemTarget hT, sq_nonneg (T - T')]
+  nlinarith [mul_le_mul_of_nonneg_left bound hu, mul_le_mul_of_nonneg_left argumentInProof_479 hT, sq_nonneg (T - T')]
 end ComputableSizedCondition
 
 theorem appHz_3 (c : TopIntSmulSubData M) (φ : M.toSubmoduleSystem.Hom N.toSubmoduleSystem)

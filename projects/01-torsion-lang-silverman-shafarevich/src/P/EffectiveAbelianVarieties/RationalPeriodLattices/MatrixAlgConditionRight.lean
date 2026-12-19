@@ -85,7 +85,7 @@ private theorem encardIdentity_3 {h : ℕ} {I : Type} [Fintype I] [DecidableEq I
     ⟨fun σ => Q.symm.toAddMonoidHom.comp ((AddMonoidHom.pi fun i => (m σ i).comp
       (Pi.evalAddMonoidHom (fun _ => SubmoduleCarrier_2 g) (σ⁻¹ • i))).comp Q.toAddMonoidHom),
       fun σ y i => congrFun (Q.apply_symm_apply _) i⟩
-  have atTopAlgebraMap : ∀ {σ n a a'}, MatrixAlgCondition (A σ) n a a' → ∀ i,
+  have argumentInProof_451 : ∀ {σ n a a'}, MatrixAlgCondition (A σ) n a a' → ∀ i,
       MatrixAlgCondition (m σ i) n (finrankLeCard ε (σ⁻¹ • i) a) (finrankLeCard ε i a') := fun {σ n a a'} p i => by
     have := hA σ ((n : ℚ)⁻¹ • a : ZmultiplesCarrier (Fin h)) i
     rw [show _ = _ from p, hQ, hQ] at this
@@ -107,11 +107,11 @@ private theorem encardIdentity_3 {h : ℕ} {I : Type} [Fintype I] [DecidableEq I
     refine ⟨2 * (n * k), by positivity, fun a' b' p q => ?_⟩
     rw [sumIdentity_164 ε, sumIdentity_164 ε, sumEqProd_18, sumEqProd_18, map_prod, ← Equiv.prod_comp (MulAction.toPerm σ.1⁻¹)]
     exact Finset.prod_congr rfl fun i _ => pair σ i _ (by positivity) _ _ _ _
-      (mem (mul_nsmul a n k ▸ nsmul_mem ha k) _) (mem (mul_smul n k b ▸ nsmul_mem hb n) _) (atTopAlgebraMap p i) (atTopAlgebraMap q i)
+      (mem (mul_nsmul a n k ▸ nsmul_mem ha k) _) (mem (mul_smul n k b ▸ nsmul_mem hb n) _) (argumentInProof_451 p i) (argumentInProof_451 q i)
   · obtain ⟨n, n₀, ha⟩ := PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap a
     refine ⟨2 * n, by positivity, fun a' p => ?_⟩
     rw [map_prod, ← Equiv.prod_comp (MulAction.toPerm σ.1⁻¹)]
-    exact Finset.prod_congr rfl fun i _ => carry σ i n n₀ _ _ (mem ha _) (atTopAlgebraMap p i)
+    exact Finset.prod_congr rfl fun i _ => carry σ i n n₀ _ _ (mem ha _) (argumentInProof_451 p i)
   · exact (hA σ _ i).trans (by rw [Q.apply_symm_apply, hy])
 
 theorem pairingConjugate : IndexEncardCondition := by

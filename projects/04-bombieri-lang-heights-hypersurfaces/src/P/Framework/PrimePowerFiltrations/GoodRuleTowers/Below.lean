@@ -36,8 +36,8 @@ theorem lamEqFinrankIdentity (D : PrimeDigitModel W) (hE : IsUniformLocal E) :
     ∃ hyInProof_2, L2Filtration.IsOpposite (truncEntropySum W n E) hyInProof_2 ∧ ∀ y ∈ IsDenseHjTheory.spanRange_7 D E, L2Filtration.PairingsCancelOnSteps (truncEntropySum W n E) hyInProof_2 y := by
   obtain ⟨E', -, ind⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
-  obtain ⟨topInProof, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
-  refine ⟨_, topInProof, ?_⟩
+  obtain ⟨argumentInProof_516, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
+  refine ⟨_, argumentInProof_516, ?_⟩
   rintro _ ⟨γ, hγ, rfl⟩
   exact comapBound γ hγ
 
@@ -76,9 +76,9 @@ variable (h : ResidueGeometry.IsAdmissibleWindow p η l) (h' : ResidueGeometry.I
 include h h'
 theorem matrixLeMin (hj : j ≤ n) (hj' : j' ≤ n) (hE : IsUniformLocal E) :
     conePairing ((L.G j).up n E) ((L'.G j').up n E) ≤ (min j j' : ℕ) * weightInner p (windowIndicator η l) (windowIndicator η' l') := by
-  obtain ⟨hyInProof_2, topInProof, comapBound⟩ := lamEqFinrankIdentity D hE
+  obtain ⟨hyInProof_2, argumentInProof_516, comapBound⟩ := lamEqFinrankIdentity D hE
   rw [← matrixEqMin_2 (D := D) h.seven_le hE (indicatorBase_2 η l) (indicatorBase_2 η' l') hj]
-  exact (matrixInProof_107 topInProof (comapBound _ (lowMembership (indicatorBase_2 η l) j)) (comapBound _ (lowMembership (indicatorBase_2 η' l') j'))
+  exact (matrixInProof_107 argumentInProof_516 (comapBound _ (lowMembership (indicatorBase_2 η l) j)) (comapBound _ (lowMembership (indicatorBase_2 η' l') j'))
     (matrixLow_2 h L hj hE) (matrixLow_2 h' L' hj' hE)).1
 theorem mulLeMatrix_9 (sub : window η' l' ⊆ window η l) (hj : j ≤ j') (hj' : j' ≤ n) (hE : IsUniformLocal E) :
     j * windowMass η' ≤ conePairing ((L'.G j).up n E) ((L.G j').up n E) := by

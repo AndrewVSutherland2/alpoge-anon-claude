@@ -14,10 +14,10 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 set_option maxHeartbeats 800000 in
 theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), RefinementStepWith (max C₃ 0) c₂ cG →
-    ∀ (CP ϑ A' ofRealIdentity_2 h₀ : ℝ) (countableAlgebraicNumbers : ℕ), 0 < ϑ → 12 ≤ ofRealIdentity_2 → 2 * A' + 60 ≤ h₀ →
-    1000 * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) ≤ countableAlgebraicNumbers → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
+    ∀ (CP ϑ A' ofRealIdentity_2 h₀ : ℝ) (argumentInProof_456 : ℕ), 0 < ϑ → 12 ≤ ofRealIdentity_2 → 2 * A' + 60 ≤ h₀ →
+    1000 * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) ≤ argumentInProof_456 → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     ∀ η : ℝ, 0 < η → η ≤ x ^ (-h₀) → ∀ n : ℕ, x ^ ϑ ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) →
-    ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), sc.n = n → x ^ countableAlgebraicNumbers ≤ sc.T → 0 < Real.log sc.Y →
+    ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), sc.n = n → x ^ argumentInProof_456 ≤ sc.T → 0 < Real.log sc.Y →
       Real.log sc.T ≤ Real.log sc.Y → Real.log sc.Y ≤ B * Real.log x → LogCondition_9 w sc h η cS →
     ∀ (m : ℕ) (Λ : Type) [Fintype Λ] [DecidableEq Λ] [Nonempty Λ] (f : Λ → ℤ → ℕ) (G e₀ side : ℕ),
       m ≤ n → AddMonoidAlgebraCondition η f → (∀ ℓ k, f ℓ k ≤ m) → (Fintype.card Λ : ℝ) ≤ x ^ ofRealIdentity_2 →
@@ -31,8 +31,8 @@ theorem maxLog_3 : ∀ (C₃ c₂ : ℝ) (cG cS : ℕ), RefinementStepWith (max 
       ∃ E ρ o ε U δ : ℝ, 0 ≤ E ∧ E ≤ max CP 0 * n ^ 2 * Real.log n + 1 ∧ E ≤ (n : ℝ) ^ 3 ∧ ρ ≤ x ^ ofRealIdentity_2 ∧
         sc.T ^ (1 / 1000 : ℝ) / 4 ≤ U ∧ ε ≤ (n : ℝ) ^ (-C₃) ∧ o ≤ sc.T ^ (-(7 / 10 : ℝ)) ∧ δ ≤ x ^ (-A') ∧
         ExistsApproximant w sc h η m f (fun s => if s = 0 then e₀ else side) E ρ o ε (3 * sc.n * Real.log sc.Y) U δ := by
-  intro C₃ c₂ cG cS hG CP ϑ A' ofRealIdentity_2 h₀ countableAlgebraicNumbers hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3 B
-  obtain ⟨x₁, hx₁⟩ := MaxLeIffLogRpowTheory.powLeLog_15 CP ϑ ofRealIdentity_2 A' h₀ B cG cS countableAlgebraicNumbers hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3
+  intro C₃ c₂ cG cS hG CP ϑ A' ofRealIdentity_2 h₀ argumentInProof_456 hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3 B
+  obtain ⟨x₁, hx₁⟩ := MaxLeIffLogRpowTheory.powLeLog_15 CP ϑ ofRealIdentity_2 A' h₀ B cG cS argumentInProof_456 hValuePos_4 matrixIdentity_56 hh₀ hBoundedDegreeIdentity_3
   obtain ⟨x₂, hx₂⟩ := RpowInvRpowIsLittleOPowLogIdAtTopTheory.logBound_172 c₂ CP ϑ hValuePos_4
   refine ⟨max x₁ x₂, ?_⟩
   intro x hx η hη hPowBound_101 n hxn hnx w sc h hn hT hY0Impl hTY hSubmoduleDepMembership hSup m Λ _ _ _ f G e₀ side hmn hW hfm hcard hG1Impl hG2Impl he₀

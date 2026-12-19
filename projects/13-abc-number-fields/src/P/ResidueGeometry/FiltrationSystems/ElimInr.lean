@@ -113,8 +113,8 @@ theorem submoduleSubfieldBound (l : ℕ) {j : ℕ} (hj : j ≤ m + 1) : ∃ o,
   obtain ⟨y, hN, fix, sum, prod⟩ := S.existsCommuteStab ok hj (submoduleZModSubmoduleSubfield (ι := ι) (l := l))
   have on := fun j' (h : j' ≤ j) =>
     ((S.eqvReflSubmoduleMatrix ok.pf (h.trans hj)).eqv.aevalEqU (submoduleZModSubmoduleSubfield (ι := ι) (l := l))).on elimBindSubmoduleSubfield.ge
-  obtain ⟨topInProof, hN', hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition ⟨hN, fix.on elimBindSubmoduleSubfield.ge⟩ (on j le_rfl) (by rw [sum, elimBindSubmoduleSubfield.top])
-  refine ⟨_, topInProof, hN', by simpa [RenamedBlock.subringInProof_3, RenamedBlock.ofFinset] using hcovInProof, fun j' h => comapBound _ (on j' h) ?_⟩
+  obtain ⟨argumentInProof_516, hN', hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition ⟨hN, fix.on elimBindSubmoduleSubfield.ge⟩ (on j le_rfl) (by rw [sum, elimBindSubmoduleSubfield.top])
+  refine ⟨_, argumentInProof_516, hN', by simpa [RenamedBlock.subringInProof_3, RenamedBlock.ofFinset] using hcovInProof, fun j' h => comapBound _ (on j' h) ?_⟩
   rw [elimBindSubmoduleSubfield.top]
   exact prod j' h
 

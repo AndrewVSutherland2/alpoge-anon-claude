@@ -136,12 +136,12 @@ theorem affineHeightBound [Fintype τ] [Fintype τ'] (x : τ → AlgebraicClosur
     (div_le_div_of_nonneg_right (Height.logHeight_comp_le g fun i => (⟨x i, modularFormCard.genMembership x i⟩ : (modularFormCard.gen x).F)) (Nat.cast_nonneg _))
 theorem affineHeightBound_3 (B : ℝ) : {a : AlgebraicClosureCarrier | (∃ q : ℚ, a = q) ∧ affineHeightImpl ![1, a] ≤ B}.Finite := by_contra fun h => by
   let e := Set.Infinite.natEmbedding _ h
-  obtain ⟨m, n, aevalEqZero, c, hc⟩ := EvenAevalIdentityValuationData.mDistinct_4 ⟨⊥, inferInstance⟩ (fun n => ![1, (e n).1])
+  obtain ⟨m, n, argumentInProof_447, c, hc⟩ := EvenAevalIdentityValuationData.mDistinct_4 ⟨⊥, inferInstance⟩ (fun n => ![1, (e n).1])
     (fun n => Fin.forall_fin_two.2 ⟨one_mem _, by obtain ⟨q, hq⟩ := (e n).2.1; exact hq ▸ SubfieldClass.ratCast_mem _ q⟩)
     (fun n z => one_ne_zero (congrFun z 0)) B fun n => (e n).2.2
   have c1 : (1 : AlgebraicClosureCarrier) = c * 1 := congrFun hc 0
   have c2 : (e m).1 = c * (e n).1 := congrFun hc 1
-  exact aevalEqZero (e.injective (Subtype.ext (by rw [c2, ← mul_one c, ← c1, one_mul])))
+  exact argumentInProof_447 (e.injective (Subtype.ext (by rw [c2, ← mul_one c, ← c1, one_mul])))
 
 end
 end UniformBoundedness.ModelEmbZetaZetaData

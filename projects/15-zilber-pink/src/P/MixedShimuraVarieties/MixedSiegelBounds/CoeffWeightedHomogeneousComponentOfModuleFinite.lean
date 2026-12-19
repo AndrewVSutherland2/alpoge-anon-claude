@@ -95,9 +95,9 @@ theorem pNeNatDegree {n : ℕ} (hn : 0 < n) : matrixInProof_16 (fun _ : Unit => 
   have r : Polynomial.aeval z (Polynomial.X ^ n - Polynomial.C (1 : ℚ)) = 0 := by simp [h]
   have i : IsIntegral ℚ z := ⟨_, Polynomial.monic_X_pow_sub_C 1 hn.ne', r⟩
   have := IntermediateField.adjoin.finiteDimensional i
-  have existsNumberFieldFinrank : NumberField (IntermediateField.adjoin ℚ {z}) := NumberField.of_module_finite ℚ _
+  have argumentInProof_468 : NumberField (IntermediateField.adjoin ℚ {z}) := NumberField.of_module_finite ℚ _
   have m := IntermediateField.mem_adjoin_simple_self ℚ z
-  refine ⟨⟨_, existsNumberFieldFinrank, ?_, fun _ => m⟩, ?_⟩
+  refine ⟨⟨_, argumentInProof_468, ?_, fun _ => m⟩, ?_⟩
   · rw [IntermediateField.adjoin.finrank i]
     exact (Polynomial.natDegree_le_of_dvd (minpoly.dvd ℚ z r) (Polynomial.X_pow_sub_C_ne_zero hn 1)).trans_eq
       Polynomial.natDegree_X_pow_sub_C

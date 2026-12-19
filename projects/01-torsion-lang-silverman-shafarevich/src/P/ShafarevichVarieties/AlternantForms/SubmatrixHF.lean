@@ -7,7 +7,7 @@ noncomputable section
 namespace ProjectiveVarieties.E.IndepMatrixCondition
 open MvPolynomial IsLocalRing SmoothHypersurfaces
 variable {s N d : ℕ} {k : Type} [Field k]
-theorem aevalIdentity [IsAlgClosed k] (submoduleInProof_8 : AevalCondition_4) (F : LieSubmoduleSubmoduleCondition_2 s N k) (Y : Matrix (Fin N) (Fin N) k) (hm : ∀ m : ℕ, m < N + N * ((s + 1) * d) → (m : k) + 1 ≠ 0)
+theorem aevalIdentity [IsAlgClosed k] (argumentInProof_510 : AevalCondition_4) (F : LieSubmoduleSubmoduleCondition_2 s N k) (Y : Matrix (Fin N) (Fin N) k) (hm : ∀ m : ℕ, m < N + N * ((s + 1) * d) → (m : k) + 1 ≠ 0)
     (hF : SupportElimInrCondition d F) (hT : valuationPrimes F) (hY : IsNilpotent Y) (hact : instMulActionInProof Y F = 0) : Y = 0 := by
   obtain ⟨K, _, _, O, u, _, hO, hu⟩ := MatrixNatCastNatAbsTheory.surjectiveIffValuation k
   obtain ⟨g, hdegImpl, h0, hD, h1⟩ := MatrixNatCastNatAbsTheory.eeInProof Y hY fun m h => hm m (by omega)
@@ -19,9 +19,9 @@ theorem aevalIdentity [IsAlgClosed k] (submoduleInProof_8 : AevalCondition_4) (F
     congr 2
     ext a
     simp [φ, c]
-  obtain ⟨b1Impl, -, -, -, -, b2Impl, -⟩ := submoduleInProof_8 s N k F
-  obtain ⟨-, -, -, -, -, a2, -, a3, -, a4Impl⟩ := submoduleInProof_8 s N (Polynomial k) (map c F)
-  obtain ⟨-, -, -, e1, -, -, -, -, e2, -⟩ := submoduleInProof_8 s N K (map (algebraMap k K) F)
+  obtain ⟨b1Impl, -, -, -, -, b2Impl, -⟩ := argumentInProof_510 s N k F
+  obtain ⟨-, -, -, -, -, a2, -, a3, -, a4Impl⟩ := argumentInProof_510 s N (Polynomial k) (map c F)
+  obtain ⟨-, -, -, e1, -, -, -, -, e2, -⟩ := argumentInProof_510 s N K (map (algebraMap k K) F)
   have hz : ∀ h : Matrix (Fin N) (Fin N) (Polynomial k), aevalInProof h (0 : LieSubmoduleSubmoduleCondition_2 s N (Polynomial k)) = 0 := fun h => map_zero _
   have hd0Impl : supportMonomial_4 D (map c F) = 0 := by
     ext1 α
@@ -46,7 +46,7 @@ theorem aevalIdentity [IsAlgClosed k] (submoduleInProof_8 : AevalCondition_4) (F
     rw [h0, h3, b1Impl] at h2
     ext1 α
     have h4 : Polynomial.derivative ((aevalInProof g.val (map c F)).coeff α) = 0 := by
-      have h5 := ((submoduleInProof_8 s N (Polynomial k) (aevalInProof g.val (map c F))).2.2.2.2.2.2.2.2.2 k D).1 α
+      have h5 := ((argumentInProof_510 s N (Polynomial k) (aevalInProof g.val (map c F))).2.2.2.2.2.2.2.2.2 k D).1 α
       rw [hd] at h5
       exact h5.symm
     have h6Impl : ((aevalInProof g.val (map c F)).coeff α).coeff 0 = F.coeff α := by

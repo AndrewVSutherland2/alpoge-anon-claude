@@ -121,8 +121,8 @@ theorem sMemEval (l2Impl : MinpolyIdentityIsOpenCondition) {j : B.P r → B'.P r
   obtain ⟨_, hp, p', hp', x, d, r1, r2, rfl, addBound, zMod_4, hboundaryEq⟩ := raw (k * e) _ L β (k * N ^ k) T' v f Q' (Nat.mul_pos mvPolynomialInProof e0)
     ((up (evalGtIdentity bkImpl (j := 0) le_rfl e1)).trans (grImpl.le k)) prodEqMul (one_le_mul_of_one_le_of_one_le k1Impl (one_le_pow₀ (Nat.one_le_cast.2 n1))) hf
     (fun i => (u1 i).trans ((q1Impl i).trans (le_trans (by have := μ.1.2; have := μ.2.2; dsimp only; omega) m1))) (fun p m =>
-      let ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, _⟩ := hT p (s1 m)
-      ⟨t1, t2, ltOfLeOfNeSubAddCancel, (wittVector _ p t3Impl).2 (s2 p m ▸ (subalgebraIffMul a b (hvImpl p (s1 m)) univPiFinset (matrixMvPolynomial.mem p t3Impl)).2 univPiFinset), (hvImpl p (s1 m)).valuationLePow⟩) (lt_of_le_of_lt (by
+      let ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482, _⟩ := hT p (s1 m)
+      ⟨t1, t2, argumentInProof_482, (wittVector _ p t3Impl).2 (s2 p m ▸ (subalgebraIffMul a b (hvImpl p (s1 m)) univPiFinset (matrixMvPolynomial.mem p t3Impl)).2 univPiFinset), (hvImpl p (s1 m)).valuationLePow⟩) (lt_of_le_of_lt (by
       rw [Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_natCast N, ← Real.rpow_mul N.cast_nonneg,
         show (k : ℝ) * (1 / (k * e : ℕ)) = 1 / e by push_cast; field_simp, Nat.cast_mul (F _), mul_assoc]
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right ((Real.rpow_le_rpow_of_exponent_le k1Impl
@@ -146,8 +146,8 @@ theorem addGtImp_2 (l2Impl : MinpolyIdentityIsOpenCondition) : BinaryPolynomialT
   have h2 := finiteTypeEqSpec.2.2.2.1.2.1.1
   exact sMemEval a b l1 rel grImpl l2Impl linearMapEqAlgHom (factorialBoundIdentity.trans (by omega)) cardGt (by omega) (by omega) e0 (by omega) n1
     (fun k => ⟨(hf k).1.imp fun _ h => ⟨h.1.trans s3Impl, h.2⟩, (hf k).2⟩) (fun p m =>
-      let ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := hT p m
-      ⟨t1, castPosLtOfLtOfLe a t2 factorialBoundIdentity s3Impl, ⟨t1.1, t2.choose_spec.2.1⟩, t3Impl, ltOfLeOfNeSubAddCancel, dt g _ _ _ (by omega) (matrixInProof_221 finiteTypeEqSpec.2 (by omega)) N _ p n1 (polynomialIdentityUnfold a finrankIdentity_2 grImpl factorialBoundIdentity h1 t1)
+      let ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := hT p m
+      ⟨t1, castPosLtOfLtOfLe a t2 factorialBoundIdentity s3Impl, ⟨t1.1, t2.choose_spec.2.1⟩, t3Impl, argumentInProof_482, dt g _ _ _ (by omega) (matrixInProof_221 finiteTypeEqSpec.2 (by omega)) N _ p n1 (polynomialIdentityUnfold a finrankIdentity_2 grImpl factorialBoundIdentity h1 t1)
         (castPosLtOfLtOfLe a t2 factorialBoundIdentity (by omega)) t3Impl univPiFinset⟩) ((mul_le_mul_of_nonneg_right s4Impl (by positivity)).trans_lt hc)
 theorem existsMulAutConj (l2Impl : MinpolyIdentityIsOpenCondition) (fractionRingAlgebraMap : C.SubgroupZModSubalgebraCondition F) : SubringSubgroupZModCondition (casesZero F) S := fun g M lv i _ R finiteTypeEqSpec B₂ e₂ s q mulBoundInProof j1Impl j2Impl e β N T l f e0 e1 n1 hf hT hc => by
   obtain ⟨s1, s2, s3Impl, s4Impl, cardGt⟩ := mulEqDiagonal grImpl rw lv finiteTypeEqSpec
@@ -156,8 +156,8 @@ theorem existsMulAutConj (l2Impl : MinpolyIdentityIsOpenCondition) (fractionRing
   have h2 := mulBoundInProof.2.2.1.2.1.1
   exact sMemEval a b l1 rel grImpl l2Impl (submoduleInProof_593 a b q ⟨j1Impl.1, j2Impl.choose_spec.2.1⟩) (factorialBoundIdentity.trans (by omega)) cardGt (by omega) (by omega) e0 (by omega) n1
     (fun k => ⟨(hf k).1.imp fun _ h => ⟨h.1.trans s3Impl, h.2⟩, (hf k).2⟩) (fun p m =>
-      let ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := hT p m
-      ⟨t1, castPosLtOfLtOfLe a t2 factorialBoundIdentity s3Impl, ⟨t1.1, t2.choose_spec.2.1⟩, t3Impl, ltOfLeOfNeSubAddCancel, dt _ _ _ _ (by omega) (matrixInProof_221 mulBoundInProof (by omega)) N _ (jjImpl e₂ s p) n1
+      let ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := hT p m
+      ⟨t1, castPosLtOfLtOfLe a t2 factorialBoundIdentity s3Impl, ⟨t1.1, t2.choose_spec.2.1⟩, t3Impl, argumentInProof_482, dt _ _ _ _ (by omega) (matrixInProof_221 mulBoundInProof (by omega)) N _ (jjImpl e₂ s p) n1
         (((a.l.lieCondition g _ g _).1 _ _).2.1 _ (polynomialIdentityUnfold a finrankIdentity_2 grImpl factorialBoundIdentity h1 j1Impl) (polynomialIdentityUnfold a finrankIdentity_2 grImpl factorialBoundIdentity h1 t1)) (fractionRingAlgebraMap.1 _ _ _ e₂ R _ _ q finiteTypeEqSpec.2.1 finiteTypeEqSpec.2.1 j2Impl t2) t3Impl univPiFinset⟩)
     ((mul_le_mul_of_nonneg_right s4Impl (by positivity)).trans_lt hc)
 theorem uniformPoints_8 (fx : SubmoduleSubmoduleCondition_4) : AlgebraicIndependentIsIntegral (casesZero F) S := fun g M lv i _ R finiteTypeEqSpec l V T ⟨𝒢, hf, hV⟩ hT hc => by

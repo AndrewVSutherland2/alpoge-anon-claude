@@ -81,7 +81,7 @@ def subalgebraInProof_258 : Subalgebra ℂ (ℂ → ℂ) where
     (Real.one_le_exp (mul_nonneg (norm_nonneg a) (by linarith)))⟩
 
 theorem subgroupIdealIdentity : InlInrSubgroupCondition := by
-  intro u1 n0 coreInProof_9 valuationBoundImage G d _ h S Γ subgroupInProof_15 s idealIdentity a evalEqFderiv conn hG hE hs hg ha hdetImpl hS denseInProof_3 k Φ hΦ hinv
+  intro u1 n0 coreInProof_9 valuationBoundImage G d _ h S Γ subgroupInProof_15 s idealIdentity a argumentInProof_463 conn hG hE hs hg ha hdetImpl hS denseInProof_3 k Φ hΦ hinv
   obtain ⟨F, hF⟩ : ∃ F : inrIdentitySubmodule G d (nonUnitalSubalgebra G × nonUnitalSubalgebra G) → ℂ, F = fun p =>
     eval (fun x : nonUnitalSubalgebra G × nonUnitalSubalgebra G => ((of fun i j => p.2.2 (i, j)) * (subgroupInProof_15 p.2.1).adjugate : matrixSymplecticGroup G ℂ) x.1 x.2) Φ := ⟨_, rfl⟩
   have analyticAtGtPolynomial : ∀ p ∈ S, AnalyticAt ℂ F p ∧ AnalyticAt ℂ (fun p : inrIdentitySubmodule G d (nonUnitalSubalgebra G × nonUnitalSubalgebra G) => (subgroupInProof_15 p.2.1).det) p := by
@@ -112,9 +112,9 @@ theorem subgroupIdealIdentity : InlInrSubgroupCondition := by
       ← Matrix.mul_assoc]
     rw [mvPolynomialIdentity_2 hΦ, mvPolynomialIdentity_2 hΦ, pow_right_comm, pow_mul, pow_mul, e1, d1, one_pow, one_pow, one_mul, one_mul]
     exact hinv _ ⟨p, hp, rfl⟩ _ (Γ.inv_mem hγ)
-  obtain ⟨P, hP, hP'⟩ := valuationBoundImage G d _ h S Γ evalEqFderiv F (fun p hp => (analyticAtGtPolynomial p hp).1) (fun γ hγ p hp => (lieLeNorm γ hγ p hp).1)
+  obtain ⟨P, hP, hP'⟩ := valuationBoundImage G d _ h S Γ argumentInProof_463 F (fun p hp => (analyticAtGtPolynomial p hp).1) (fun γ hγ p hp => (lieLeNorm γ hγ p hp).1)
     fun β hβ => (ex β hβ).1
-  obtain ⟨Q, hQ, hQ'⟩ := valuationBoundImage G d _ h S Γ evalEqFderiv (fun p => (subgroupInProof_15 p.2.1).det ^ 2) (fun p hp => (analyticAtGtPolynomial p hp).2.pow 2)
+  obtain ⟨Q, hQ, hQ'⟩ := valuationBoundImage G d _ h S Γ argumentInProof_463 (fun p => (subgroupInProof_15 p.2.1).det ^ 2) (fun p hp => (analyticAtGtPolynomial p hp).2.pow 2)
     (fun γ hγ p hp => (lieLeNorm γ hγ p hp).2) fun β hβ => (ex β hβ).2
   have g1 : AnalyticOnNhdMatrixCondition ℂ (fun w => subgroupInProof_15 (s w)) {a} := by
     intro i j x hx
@@ -144,7 +144,7 @@ theorem subgroupIdealIdentity : InlInrSubgroupCondition := by
     ((eventually_all.2 fun x : nonUnitalSubalgebra G × nonUnitalSubalgebra G => (subgroupInProof_2 x.1 x.2 a rfl).eventually_analyticAt).mono fun w hw z hz =>
       (evalMembership_15 (subalgebraInProof_228 w z) Φ fun x => ⟨(hw x).differentiableAt, congrFun (congrFun hz x.1) x.2⟩).2)
   rintro _ ⟨p, hp, rfl⟩
-  refine sub_eq_zero.1 ((congrArg (· - _) (congrFun hF p).symm).trans (coreInProof_9 G d _ h S Γ evalEqFderiv conn
+  refine sub_eq_zero.1 ((congrArg (· - _) (congrFun hF p).symm).trans (coreInProof_9 G d _ h S Γ argumentInProof_463 conn
     (fun p => F p - (subgroupInProof_15 p.2.1).det ^ (2 * k) * eval (fun x => (1 : matrixSymplecticGroup G ℂ) x.1 x.2) Φ)
     (fun p hp => ((analyticAtGtPolynomial p hp).1.sub (((analyticAtGtPolynomial p hp).2.pow _).mul analyticAt_const)).restrictScalars)
     ⟨a, fun w => (s w, fun x => idealIdentity w x.1 x.2),
@@ -180,10 +180,10 @@ theorem submoduleLow : LieSubmoduleCondition_6 := by
     refine (hW _).2 ⟨?_, fun j => ?_, fun y hy => ?_, fun b hb => ?_⟩
     · have t1 : AnalyticOnNhdMatrixCondition ℂ (fun y => (c y)ᵀ) {a} := fun i j => hc j i
       obtain ⟨t2, t3Impl⟩ := (u1 ℂ _ {a}).1 _ _ _ _ _ t1 (ac (J (Fin (g + r)) ℂ))
-      obtain ⟨univPiFinset, ltOfLeOfNeSubAddCancel⟩ := (u1 ℂ _ {a}).1 _ _ _ _ _ t2 hc
+      obtain ⟨univPiFinset, argumentInProof_482⟩ := (u1 ℂ _ {a}).1 _ _ _ _ _ t2 hc
       have powBoundInProof_10 := matrixMemL ⊥ (differentiableOnGtEval univPiFinset) (J (Fin (g + r)) ℂ)
         (hU.mono fun w hw => sub_eq_zero.2 (SymplecticGroup.mem_iff'.1 hw.1)) z
-      rw [ltOfLeOfNeSubAddCancel a rfl, t3Impl a rfl, supportEqUpdate, h1, Matrix.mul_zero, add_zero, Matrix.mul_one, transpose_one, Matrix.one_mul] at powBoundInProof_10
+      rw [argumentInProof_482 a rfl, t3Impl a rfl, supportEqUpdate, h1, Matrix.mul_zero, add_zero, Matrix.mul_one, transpose_one, Matrix.one_mul] at powBoundInProof_10
       exact powBoundInProof_10
     · have t1 : ∀ᶠ w in 𝓝 a, c w (.inl (Fin.natAdd g j)) (.inl (Fin.natAdd g j)) ≠ -1 :=
         (hc _ _ a rfl).continuousAt.eventually_ne (by rw [h1, one_apply_eq]; norm_num)
@@ -198,9 +198,9 @@ theorem submoduleLow : LieSubmoduleCondition_6 := by
       have t1 : AnalyticOnNhdMatrixCondition ℂ (fun y => coeffMembership (c y)) {a} := fun i j => hc _ _
       have submoduleIffSubalgebra : (coeffMembership (c a)).det ≠ 0 := by rw [t0, det_one]; exact one_ne_zero
       obtain ⟨t2, t3Impl⟩ := (u1 ℂ _ {a}).1 _ _ _ _ _ t1 (ac b)
-      obtain ⟨univPiFinset, ltOfLeOfNeSubAddCancel⟩ := (u1 ℂ _ {a}).1 _ _ _ _ _ t2 (((u1 ℂ _ {a}).2.2 _ _ t1).2.2 (by rintro _ rfl; exact submoduleIffSubalgebra))
+      obtain ⟨univPiFinset, argumentInProof_482⟩ := (u1 ℂ _ {a}).1 _ _ _ _ _ t2 (((u1 ℂ _ {a}).2.2 _ _ t1).2.2 (by rintro _ rfl; exact submoduleIffSubalgebra))
       have powBoundInProof_10 := matrixMemL (OptimalSubvarieties.integralBound 𝔫) (differentiableOnGtEval univPiFinset) 0 (hU.mono fun w hw => by rw [sub_zero]; exact hw.2.2.2 b hb) z
-      rw [ltOfLeOfNeSubAddCancel a rfl, t3Impl a rfl, (primrecGtUnpair ℂ _ _ _ a z t1 submoduleIffSubalgebra).1, supportEqUpdate, t0, inv_one, Matrix.mul_zero, add_zero, Matrix.mul_one,
+      rw [argumentInProof_482 a rfl, t3Impl a rfl, (primrecGtUnpair ℂ _ _ _ a z t1 submoduleIffSubalgebra).1, supportEqUpdate, t0, inv_one, Matrix.mul_zero, add_zero, Matrix.mul_one,
         Matrix.mul_one, Matrix.one_mul,  Matrix.one_mul, Matrix.mul_neg, ← sub_eq_add_neg] at powBoundInProof_10
       exact powBoundInProof_10
   obtain ⟨k1Impl, k2Impl, k3, k4⟩ := (hW A).1 ((Submodule.span_le (p := W)).2 (by

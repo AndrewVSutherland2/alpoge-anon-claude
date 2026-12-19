@@ -6,9 +6,9 @@ public import P.ResidueBoxFamilies.GaloisShiftParameters.LogBound2
 noncomputable section
 namespace ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory.MaxLeIffLogRpowTheory
 
-theorem powLeLog_15 (CP ϑ ofRealIdentity_2 A' h₀ B : ℝ) (cG cS countableAlgebraicNumbers : ℕ) (hValuePos_4 : 0 < ϑ) (matrixIdentity_56 : 12 ≤ ofRealIdentity_2) (hh₀ : 2 * A' + 60 ≤ h₀)
-    (hBoundedDegreeIdentity_3 : 1000 * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) ≤ countableAlgebraicNumbers) :
-    ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ n : ℕ, x ^ ϑ ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) → ∀ T : ℝ, x ^ countableAlgebraicNumbers ≤ T →
+theorem powLeLog_15 (CP ϑ ofRealIdentity_2 A' h₀ B : ℝ) (cG cS argumentInProof_456 : ℕ) (hValuePos_4 : 0 < ϑ) (matrixIdentity_56 : 12 ≤ ofRealIdentity_2) (hh₀ : 2 * A' + 60 ≤ h₀)
+    (hBoundedDegreeIdentity_3 : 1000 * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) ≤ argumentInProof_456) :
+    ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ n : ℕ, x ^ ϑ ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) → ∀ T : ℝ, x ^ argumentInProof_456 ≤ T →
       1 ≤ x ∧ 1 ≤ Real.log x ∧ 1 ≤ (n : ℝ) ∧ (n : ℝ) ≤ x ∧ 10 ^ 9 ≤ (n : ℝ) ^ 4 ∧
       2 * Real.log x ^ 3 / Real.log 2 ≤ n ∧ max CP 0 * Real.log x + 1 ≤ n ∧ |B| * Real.log x ≤ n ∧
       (cG : ℝ) + cS + 2 ≤ n ∧ 0 < T ∧ Real.log 5 ≤ Real.log T ∧
@@ -57,15 +57,15 @@ theorem powLeLog_15 (CP ϑ ofRealIdentity_2 A' h₀ B : ℝ) (cG cS countableAlg
     simp only [zero_mul, zero_add] at this
     linarith
   have hT0Impl : 0 < T := lt_of_lt_of_le (pow_pos hx0 _) hT
-  have hAddIdentity_376 : (1000 : ℝ) * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) ≤ countableAlgebraicNumbers := by exact_mod_cast hBoundedDegreeIdentity_3
+  have hAddIdentity_376 : (1000 : ℝ) * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) ≤ argumentInProof_456 := by exact_mod_cast hBoundedDegreeIdentity_3
   have hA : A' ≤ (⌈A'⌉₊ : ℝ) := Nat.le_ceil A'
   have hAC : ofRealIdentity_2 ≤ (⌈ofRealIdentity_2⌉₊ : ℝ) := Nat.le_ceil ofRealIdentity_2
   have hA0Impl : (0 : ℝ) ≤ ⌈A'⌉₊ := Nat.cast_nonneg _
   have hG0Impl : (0 : ℝ) ≤ cG := Nat.cast_nonneg _
   have hS0 : (0 : ℝ) ≤ cS := Nat.cast_nonneg _
-  have hAddIdentity_396 : (1000 : ℝ) * (⌈A'⌉₊ + 32) ≤ countableAlgebraicNumbers := by linarith
-  have hAddIdentity_408 : ofRealIdentity_2 + 20 ≤ (countableAlgebraicNumbers : ℝ) * (1 / 1000) := by linarith
-  have hxTImpl : x ≤ T := (le_self_pow₀ hx1 (by omega : countableAlgebraicNumbers ≠ 0)).trans hT
+  have hAddIdentity_396 : (1000 : ℝ) * (⌈A'⌉₊ + 32) ≤ argumentInProof_456 := by linarith
+  have hAddIdentity_408 : ofRealIdentity_2 + 20 ≤ (argumentInProof_456 : ℝ) * (1 / 1000) := by linarith
+  have hxTImpl : x ≤ T := (le_self_pow₀ hx1 (by omega : argumentInProof_456 ≠ 0)).trans hT
   have coefficientNormInProof : 1 ≤ T := by linarith
   have powStrictBound_4 : Real.log 5 ≤ Real.log T := Real.log_le_log (by norm_num) (by linarith)
   have oneBound_20 : T ^ (-(3 / 4 : ℝ)) ≤ T ^ (-(1 / 2 : ℝ)) / 2 := by

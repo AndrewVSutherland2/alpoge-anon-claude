@@ -249,8 +249,8 @@ theorem sumLeInfinitePlace {k c : ℕ} {r nn : Fin k → ℝ} {a infinitePlaceIn
   have univPiFinset : a * lq * ((4 * ∑ α, r α) * infinitePlaceInProof) ≤ 4 * ((∑ α, r α) * infinitePlaceInProof * a) * (logNatural + 3 / m) := by
     have := mul_le_mul_of_nonneg_left hlq (by positivity : (0 : ℝ) ≤ 4 * ((∑ α, r α) * infinitePlaceInProof * a))
     nlinarith only [this]
-  have ltOfLeOfNeSubAddCancel := mul_le_mul_of_nonneg_left hp2 (by positivity : (0 : ℝ) ≤ k * a)
+  have argumentInProof_482 := mul_le_mul_of_nonneg_left hp2 (by positivity : (0 : ℝ) ≤ k * a)
   rw [e]
-  nlinarith only [t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel]
+  nlinarith only [t1, t2, t3Impl, univPiFinset, argumentInProof_482]
 
 end ZeroFreeHalfPlane.SumSubtypeEqSumFilterOneLtDivTheory

@@ -43,9 +43,9 @@ theorem supIdentityIdentity_20 (x : S.X) (β : ℝ) {ϱ : ℝ} (hLamBound_3 : 0 
     (mul_le_mul_of_nonneg_right (hk i).1 (neg_nonneg.2 (S.d.nonpos _ (word i)))).trans (powMemO i)
   refine ⟨_, tm, low.trans (OrderHomClass.mono S.idealInclusion fun i => (y i).anti (by exact_mod_cast hj' i)),
     (OrderHomClass.mono S.idealInclusion fun i => (y i).anti (by exact_mod_cast (hj i).le)).trans high, fun z top e => ?_⟩
-  have isOpenMemTarget := (distLeStep_3 hm (fun i => ⟨hj i, hj' i⟩) hk' tm).trans (mul_le_mul_of_nonneg_left
+  have argumentInProof_479 := (distLeStep_3 hm (fun i => ⟨hj i, hj' i⟩) hk' tm).trans (mul_le_mul_of_nonneg_left
     (Real.sqrt_le_sqrt (sub_le_sub (strictMonotoneLe high) (strictMonotoneLe low))) hLamBound_3.le)
-  have evalBoundInProof := (subLeDist_19 inlInProof _ z).trans (mul_le_mul_of_nonneg_right isOpenMemTarget dist_nonneg)
+  have evalBoundInProof := (subLeDist_19 inlInProof _ z).trans (mul_le_mul_of_nonneg_right argumentInProof_479 dist_nonneg)
   rw [mulIdentity_329] at evalBoundInProof
   refine le_of_mul_le_mul_left ?_ hLamBound_3
   rw [matrixPowerSeries]
@@ -73,10 +73,10 @@ private theorem filterLePow_2 {T : ℕ → S.subalgebraInProof_3} (tm : ∀ n, S
       dist (S.ringHomEqSupport (T n)) (S.d.deg (T n i) / (S.lam i * R.J i)) ≤ 1 / ((n : ℝ) + 1) ∧
       rankDistance (T n i) (S.matrixAckMembership s i) ≤ rankDistance (S.idealInclusion (T n)) s + 1 / ((n : ℝ) + 1)) fun n => by
     have pos : 0 < 1 / ((n : ℝ) + 1) := by positivity
-    have isOpenMemTarget := S.hyperfilterNeMul.tendstoGtStep_2 (T n) (S.matrixAckMembership s)
-    rw [S.idealInclusionEqT] at isOpenMemTarget
+    have argumentInProof_479 := S.hyperfilterNeMul.tendstoGtStep_2 (T n) (S.matrixAckMembership s)
+    rw [S.idealInclusionEqT] at argumentInProof_479
     exact ((Metric.tendsto_nhds.1 (tm n).tendstoGtDeg _ pos).mono fun i hi => (dist_comm _ _).trans_le hi.le).and
-      (isOpenMemTarget.eventually_le_const (lt_add_of_pos_right _ pos))
+      (argumentInProof_479.eventually_le_const (lt_add_of_pos_right _ pos))
   replace hm := hm.mono fun i hi => hi _ le_rfl
   have hMatrixEqBy_28 : S.matrixInProof_24 fun i => T (m i) i := by
     refine ⟨fun i => (tm _).word i, C + 1, ?_⟩
@@ -102,12 +102,12 @@ theorem finrankEqSpan (x : S.X) {β : ℝ} (hc : ContinuousAt (fun c => val ((S.
     have left := hc.tendsto.comp (by simpa only [sub_zero] using small.const_sub β)
     have right := hc.tendsto.comp (by simpa only [mul_zero, add_zero] using (small.const_mul 2).const_add β)
     simpa only [sub_self, Function.comp_def] using left.sub right
-  have isOpenMemTarget : ∀ n, rankDistance (S.idealInclusion (T n)) ((S.supIdentity x).step β) ≤ ε n := fun n =>
+  have argumentInProof_479 : ∀ n, rankDistance (S.idealInclusion (T n)) ((S.supIdentity x).step β) ≤ ε n := fun n =>
     sub_le_sub (strictMonotoneLe (sup_le (high n) ((S.supIdentity x).anti (by linarith [pos n]))))
       (strictMonotoneLe (le_inf (low n) ((S.supIdentity x).anti (by linarith [pos n]))))
   have one : ∀ n, √(ε n) ≤ 1 := fun n => Real.sqrt_le_one.2
     ((sub_le_self _ (L2Filtration.padicValRatNonneg _)).trans ((L2Filtration.leTopOrdNonnegLe _).trans_eq oneIdentity_61))
-  obtain ⟨V, hMatrixEqBy_28, cls, deg⟩ := filterLePow_2 tm (squeeze_zero (fun _ => valueNonneg_8 _ _) isOpenMemTarget hε)
+  obtain ⟨V, hMatrixEqBy_28, cls, deg⟩ := filterLePow_2 tm (squeeze_zero (fun _ => valueNonneg_8 _ _) argumentInProof_479 hε)
     (C := 2 * idealEqLog z₀) fun n => by
       linarith [(tm n).subBound_43 z₀, bound n z₀ h₀ e₀, mul_le_of_le_one_right (dist_nonneg : 0 ≤ idealEqLog z₀) (one n)]
   refine ⟨V, cls, fun z top e => ⟨hMatrixEqBy_28, ?_⟩⟩
@@ -119,7 +119,7 @@ theorem finrankEqSpan (x : S.X) {β : ℝ} (hc : ContinuousAt (fun c => val ((S.
     refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) (fun n => ?_)
       (by simpa only [zero_mul] using root.mul_const (idealEqLog z)))
     have close : dist (S.representedPointOrZero (T n)) (S.representedPointOrZero V) ≤ √(ε n) :=
-      Real.le_sqrt_of_sq_le (((tm n).distLeIdealInclusion hMatrixEqBy_28).trans (cls ▸ isOpenMemTarget n))
+      Real.le_sqrt_of_sq_le (((tm n).distLeIdealInclusion hMatrixEqBy_28).trans (cls ▸ argumentInProof_479 n))
     have := mul_le_mul_of_nonneg_right close (dist_nonneg : 0 ≤ idealEqLog z)
     exact abs_sub_le_iff.2 ⟨(subLeDist_19 _ _ z).trans this, (subLeDist_19 _ _ z).trans (dist_comm (S.representedPointOrZero V) _ ▸ this)⟩
   rw [matrixPowerSeries, deg _ (by simpa only [matrixPowerSeries, add_sub_cancel_right] using psi.sub limUnderAtTop), zero_sub, neg_add_cancel]

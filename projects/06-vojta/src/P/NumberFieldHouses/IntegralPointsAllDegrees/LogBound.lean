@@ -9,9 +9,9 @@ variable {F : Type} [Field F] [NumberField F]
 
 theorem abcStatementBound_14 (x y : F) : AbcStatement.ht (x + y) ≤ AbcStatement.ht x + AbcStatement.ht y + Real.log 2 := by
   have hd : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 Module.finrank_pos
-  have mapDomainEqDegree : ((totalWeight F : ℕ) : ℝ) = finrank ℚ F := by exact_mod_cast totalWeight_eq_finrank F
+  have argumentInProof_483 : ((totalWeight F : ℕ) : ℝ) = finrank ℚ F := by exact_mod_cast totalWeight_eq_finrank F
   have h := logHeight₁_add_le x y
-  rw [mapDomainEqDegree] at h
+  rw [argumentInProof_483] at h
   unfold AbcStatement.ht
   rw [div_le_iff₀ hd]
   have e : (logHeight₁ x / finrank ℚ F + logHeight₁ y / finrank ℚ F + Real.log 2) * finrank ℚ F =
@@ -22,10 +22,10 @@ theorem abcStatementBound_14 (x y : F) : AbcStatement.ht (x + y) ≤ AbcStatemen
 
 theorem abcStatementLeLog_10 (n : ℕ) : AbcStatement.ht (n : F) ≤ Real.log (1 + n) := by
   have hd : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 Module.finrank_pos
-  have mapDomainEqDegree : ((totalWeight F : ℕ) : ℝ) = finrank ℚ F := by exact_mod_cast totalWeight_eq_finrank F
+  have argumentInProof_483 : ((totalWeight F : ℕ) : ℝ) = finrank ℚ F := by exact_mod_cast totalWeight_eq_finrank F
   have e : (n : F) = ∑ _k ∈ Finset.range n, (1 : F) := by simp
   have h := logHeight₁_sum_le (Finset.range n) (fun _ => (1 : F))
-  simp only [logHeight₁_one, Finset.sum_const_zero, add_zero, Finset.card_range, mapDomainEqDegree] at h
+  simp only [logHeight₁_one, Finset.sum_const_zero, add_zero, Finset.card_range, argumentInProof_483] at h
   have argumentInProof_397 : Real.log n ≤ Real.log (1 + n) := by
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · simp

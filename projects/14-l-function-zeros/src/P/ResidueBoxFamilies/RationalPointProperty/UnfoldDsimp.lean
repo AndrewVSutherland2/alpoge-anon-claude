@@ -88,7 +88,7 @@ theorem powBoundInProof_876 {T Λ S s : ℝ} (hT : 1 ≤ T) (hx : 100 ≤ T ^ (1
   have univPiFinset : 2 / T * s ≤ 2 * (T ^ (-(1 / 27 : ℝ)) * T ^ (1 / 1000 : ℝ)) := by
     have := mul_le_mul hinv hs hs0 (mul_nonneg (by norm_num) hMap_3)
     nlinarith
-  have ltOfLeOfNeSubAddCancel : T ^ (-(1 / 27 : ℝ)) ≤ T ^ (-(1 / 27 : ℝ)) * T ^ (1 / 1000 : ℝ) := by
+  have argumentInProof_482 : T ^ (-(1 / 27 : ℝ)) ≤ T ^ (-(1 / 27 : ℝ)) * T ^ (1 / 1000 : ℝ) := by
     nlinarith
   linarith
 

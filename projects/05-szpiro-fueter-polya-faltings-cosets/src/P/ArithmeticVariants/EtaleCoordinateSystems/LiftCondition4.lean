@@ -73,7 +73,7 @@ private theorem strictInProof_2 {E : FieldCharZeroCharZeroQuotData} {O : Valuati
     {L : Set E.K} {b b' : ℕ} (h : b ≤ b') (hD : AlgOfSizeStrictCondition E O strict D L b') : AlgOfSizeStrictCondition E O strict D L b :=
   fun f hf hs => hD f hf (algOfSize h hs)
 
-private theorem strictGen (simple : CharZeroValuationSubringCondition_2) (matrixInProof_15 : ValuationSubringMultisetCondition) (isOpenMemTarget : CharZeroIsAlgClosedCondition_40) {G : ℕ → ℕ}
+private theorem strictGen (simple : CharZeroValuationSubringCondition_2) (matrixInProof_15 : ValuationSubringMultisetCondition) (argumentInProof_479 : CharZeroIsAlgClosedCondition_40) {G : ℕ → ℕ}
     (hG : IsGrowthFunction G) (bGt : SizeCalculus.ModelCondition G) (oneLeExpExp : PolynomialCardCondition G) (hminImpl : FamAlgOfSizeCondition_2 G) (E : FieldCharZeroCharZeroQuotData) [IsAlgClosed E.K]
     (O : ValuationSubring E.K) (hO : ∀ q : ℚ, (q : E.K) ∈ O) {g : ℕ} {γ : Type} [Fintype γ] (c : γ → E.K)
     (hc : E.FamImpl g c) (strict : Prop) (D : Derivation ℚ E.K E.K) (n : ℕ) :
@@ -132,7 +132,7 @@ private theorem strictGen (simple : CharZeroValuationSubringCondition_2) (matrix
     fun y hy => hToFinsetExistsMinImage y (Multiset.mem_toFinset.2 hy)
   have hStrict : y₀ ≠ x := fun h => hxR (h ▸ hToFinsetExistsMinImage_2)
   have hlt : O.valuation (x - y₀) < O.valuation x := (hminImpl_2 y₁ hStrict_3).trans_lt hy₁
-  obtain ⟨a, ha, hva⟩ := isOpenMemTarget E.K O hO x y₀ R hToFinsetExistsMinImage_2 hStrict hminImpl_2
+  obtain ⟨a, ha, hva⟩ := argumentInProof_479 E.K O hO x y₀ R hToFinsetExistsMinImage_2 hStrict hminImpl_2
   rw [← hSubMemIdeal] at ha
   have hf1 : (minpoly K₀ x).natDegree ≠ 0 := (minpoly.natDegree_pos hxi).ne'
   have hd0Impl : derivative (minpoly K₀ x) ≠ 0 := derivative_ne_zero.2 hf1
@@ -209,11 +209,11 @@ private theorem strictGen (simple : CharZeroValuationSubringCondition_2) (matrix
     exact ih (G^[5] b) hBernoulliEqBernoulli'EqZeroOfOdd hD' _ (hsr i j (mem_support_iff.1 hj)) hri (by omega)
 
 theorem liftCondition_40 : LiftCondition_106 := by
-  intro simple matrixInProof_15 isOpenMemTarget G G' hJImpl bGt oneLeExpExp hminImpl E _ O g γ _ c hO hc strict D hD x hx hxs
+  intro simple matrixInProof_15 argumentInProof_479 G G' hJImpl bGt oneLeExpExp hminImpl E _ O g γ _ c hO hc strict D hD x hx hxs
   have hG : IsGrowthFunction G := hJImpl.1
   have hxi : IsIntegral (gen c) x := hx.isIntegral
   have hN := (hminImpl E g γ c x hc hxs hx).1
-  refine strictGen simple matrixInProof_15 isOpenMemTarget hG bGt oneLeExpExp hminImpl E O hO c hc strict D (G g) g le_rfl
+  refine strictGen simple matrixInProof_15 argumentInProof_479 hG bGt oneLeExpExp hminImpl E O hO c hc strict D (G g) g le_rfl
     (strictInProof_2 ?_ hD) x hxs hxi hN
   rw [← Function.iterate_mul]
   calc G^[5 * G g] g ≤ jump G g := by

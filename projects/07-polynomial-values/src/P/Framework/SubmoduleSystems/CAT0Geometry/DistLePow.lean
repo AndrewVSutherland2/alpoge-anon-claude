@@ -43,7 +43,7 @@ theorem distLeR_3 {x y : ℕ → X} {r : ℝ} (n : ℕ) (h : ∀ i ≤ n, dist (
   | zero => exact h 0 le_rfl
   | succ n ih =>
     have hα := addMemIcc_2 n
-    have toLexIdentity := mul_le_mul_of_nonneg_left (ih fun i hi => h i (hi.trans n.le_succ)) (sub_nonneg.2 hα.2)
+    have argumentInProof_514 := mul_le_mul_of_nonneg_left (ih fun i hi => h i (hi.trans n.le_succ)) (sub_nonneg.2 hα.2)
     have new := mul_le_mul_of_nonneg_left (h _ le_rfl) hα.1
     refine (dist_geodesicPoint_le _ _ _ _ hα).trans ?_
     linarith

@@ -35,13 +35,13 @@ theorem stepConditionNeToReal (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) : ∀�
   have R₃ : (⌈s.lam * s.t⌉₊ : ℝ) ≤ s.lam ^ 2 := by
     nlinarith [mul_le_mul_of_nonneg_left hl₂ (show 0 ≤ s.lam by linarith)]
   have root : √(windowMass s.subringMembership) ≤ 1 / 10 := Real.sqrt_le_iff.2 ⟨by norm_num, by linarith⟩
-  obtain ⟨χ, range, fin, dg, isOpenMemTarget⟩ := existsRootLam L p.1 (by omega) (injectiveGt_9 _ p.1 mvPolynomialIff) (polynomialInProof_2 T j E₁ E₂) ⌈s.lam * s.t⌉₊
+  obtain ⟨χ, range, fin, dg, argumentInProof_479⟩ := existsRootLam L p.1 (by omega) (injectiveGt_9 _ p.1 mvPolynomialIff) (polynomialInProof_2 T j E₁ E₂) ⌈s.lam * s.t⌉₊
     (β := 7 / 10) (fun c => clip p W T j hj _ (Nat.le_ceil _)
       (R₃.trans (pow_le_pow_right₀ (by linarith) (by norm_num))) E₁ E₂ c hE) fun c =>
     (T.distLeMul_6 j hj _ _ c E₁ E₂ k₃ (injectiveGt_9 _ p.1 mvPolynomialIff) hE).trans <|
       calc 7 * s.lam * √(windowMass s.subringMembership) ≤ 7 * ⌈s.lam⌉₊ * (1 / 10) := by gcongr
         _ = _ := by ring
-  refine ⟨χ, range.mono R₃, fin, dg.trans ?_, fun i => (isOpenMemTarget i).trans (by linarith)⟩
+  refine ⟨χ, range.mono R₃, fin, dg.trans ?_, fun i => (argumentInProof_479 i).trans (by linarith)⟩
   calc _ ≤ 2 * s.lam * (2 * (s.lam * s.t)) ^ 2 / 4 := by gcongr
     _ = s.lam ^ 3 * (2 * s.t ^ 2) := by ring
     _ ≤ s.lam ^ 3 * s.lam := by gcongr
@@ -77,8 +77,8 @@ private theorem submoduleMatrixLeFinrankBound (n : ℕ) {C₀ : ℕ} (h₀ : 10 
       (hLamIdentity_26.trans_le (lt.trans (pow (by norm_num))))
       (fun E₁ E₂ c => modLog_2 p W T j hj _ hLamIdentity_26.ge (hLamIdentity_26.trans_le (lt.trans (pow (by norm_num)))) E₁ E₂ c)
       (fun E₁ E₂ hE => ?_) (fun i => wrap _ i.2) (mod p W T j hj) X' hX' F hF fractionRingMvPolynomial_13).trans (by linarith)
-    obtain ⟨χ, hFin, fin, dg, isOpenMemTarget⟩ := aevalEqAlgebraMap p W T L j hj E₁ E₂ hE
-    exact ⟨χ, hFin.mono (pow (by norm_num)), fin, (mul_le_mul_of_nonneg_left dg hValuePos_4.le).trans torsionPoints, isOpenMemTarget⟩
+    obtain ⟨χ, hFin, fin, dg, argumentInProof_479⟩ := aevalEqAlgebraMap p W T L j hj E₁ E₂ hE
+    exact ⟨χ, hFin.mono (pow (by norm_num)), fin, (mul_le_mul_of_nonneg_left dg hValuePos_4.le).trans torsionPoints, argumentInProof_479⟩
   · refine (locGtLam h hX iX f closeInProof hu hs (a := (s.t ^ 2).toNNReal) ?_ (by linarith) (fun X' hX' => ?_) F F' hF).trans
       (by linarith)
     · rw [hToNNRealEqCoeToNNReal_8]

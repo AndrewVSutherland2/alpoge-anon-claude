@@ -124,7 +124,7 @@ theorem tagEqMul : ∃ r₂ : CardMonoCondition (C × C) Unit,
       (a' : ι' → Tag C) (v' : Matrix ρ' ι' ℚ),
       r₂.N (fun _ : ρ × ρ' => ⟨(), 0⟩) (fun i : ι × ι' => (a i.1).mul (a' i.2)) (Matrix.kroneckerMap (· * ·) v v') =
         r.N (fun _ => ⟨(), 0⟩) a v * r.N (fun _ => ⟨(), 0⟩) a' v' := by
-  have idealMembership : IdealMembershipCondition (𝒱 : Filter S) fun (c : C × C) σ => (u c.1 σ).mul (u c.2 σ) := fun c => by
+  have argumentInProof_477 : IdealMembershipCondition (𝒱 : Filter S) fun (c : C × C) σ => (u c.1 σ).mul (u c.2 σ) := fun c => by
     obtain ⟨B, hB⟩ := W.idealMembership c.1
     obtain ⟨B', hB'⟩ := W.idealMembership c.2
     exact ⟨max B B', (hB.and hB').mono fun σ h => (PlanarTensorFamily.maxIdentity_4 ..).trans_le (max_le_max h.1 h.2)⟩
@@ -137,8 +137,8 @@ theorem tagEqMul : ∃ r₂ : CardMonoCondition (C × C) Unit,
     rw [← mulIdentity_69, TagTransposeTransposeTheory.evalIffIdentity_2]
     exact (matrixInProof_132 ((PlanarTensorFamily.evalIff_14 η).1.trans (inlInr_58 (PlanarTensorFamily.evalIff_14 η) (PlanarTensorFamily.evalIff_14 η)).2)
       (.reflImpl _)).sumLeCard F one_pos
-  obtain ⟨r₂, -, h₂⟩ := existsTagMatrix hF idealMembership mvPolynomialLeCard
-  refine ⟨r₂, ⟨W.nonempty.mono fun _ _ => inferInstance, idealMembership, mvPolynomialLeCard, W.plain.mono fun _ h => inlInr_58 h h,
+  obtain ⟨r₂, -, h₂⟩ := existsTagMatrix hF argumentInProof_477 mvPolynomialLeCard
+  refine ⟨r₂, ⟨W.nonempty.mono fun _ _ => inferInstance, argumentInProof_477, mvPolynomialLeCard, W.plain.mono fun _ h => inlInr_58 h h,
     h₂ 1 one_pos⟩, fun a v a' v' => ?_⟩
   have arithmeticEffectiveForm_3 : LabelRadiusTendstoZero (A := fun z : ℕ × S => 𝒜 z.2) (isHomogeneousEqMatrix elimDistinct 𝒱 : Filter (ℕ × S))
       fun (_ : Unit) z => PlanarTensorFamily.subInProof_9 (𝒜 z.2) := fun _ => by simpa only [idealMembershipEqZero] using tendsto_const_nhds

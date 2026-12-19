@@ -107,12 +107,12 @@ theorem matrixGt_41 (b1Impl : B1Impl) {T : Pt (g + r)} (h : T ∈ upperLeftSiege
   simpa only [evalEqMul, one_mul] using analyticAtGtMvPolynomial_2 (f := fun x : Fin (g + r) → Fin (g + r) → ℂ => co M (Matrix.of x))
     (fun k => ((b1Impl g r).1 T h).2.2.1 _) (monomial β 1)
 
-theorem xEqSec (l : submoduleFrame) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl) : ValuationConditionSubCondition := by
+theorem xEqSec (l : submoduleFrame) (b1Impl : B1Impl) (argumentInProof_510 : MBImpl) : ValuationConditionSubCondition := by
   intro g r M c 𝒯 hg 𝔲 D
   refine ⟨?_, fun Z T hT => ?_⟩
   · choose Z hZImpl using existsMatrixMulVecMulVec (g := g) (M := M) D.symm
     refine ⟨_, Set.finite_range Z, fun T hT => ?_⟩
-    choose c hc using ((submoduleInProof_8 g r M c 𝒯 hg).off T hT).2
+    choose c hc using ((argumentInProof_510 g r M c 𝒯 hg).off T hT).2
     exact ⟨_, ⟨c, rfl⟩, hZImpl c T hT hc⟩
   obtain ⟨S, h1, h2⟩ := powBoundIdentity_7 Z
   have subIsSymm := fun a => isSymmInProof_3 D.symm ((h1 _).2 ⟨a, rfl⟩)

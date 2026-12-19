@@ -62,13 +62,13 @@ def NumberFieldFinrankCondition_130 (c : ℕ → ℕ → ℕ → ℕ) : Prop :=
 
 end Field
 
-section ShiftParameterBounds
+section Auxiliary
 def SizeDepthCondition : Prop := ∀ a N d : ℕ, 1 ≤ a → 2 ≤ N → 1 ≤ d → blockSizeMax a N d ≤
     (15 * a * N * d) ^ 36 ∧
   48 * d + 56 ≤ IntegerPointReduction.explicitBounds_17 (blockSizeMax a N d) ∧
       2 * IntegerPointReduction.explicitBounds_17 (blockSizeMax a N d) + 2 ≤ (15 * a * N * d) ^ 288
 def ValuationIdentityShiftCondition : Prop := ∀ a N d : ℕ, 1 ≤ a → 2 ≤ N → 1 ≤ d → factorialBlockSize a N d ≤
     (15 * a * N * d) ^ 40
-end ShiftParameterBounds
+end Auxiliary
 
 end ExplicitBounds.CurveHeights

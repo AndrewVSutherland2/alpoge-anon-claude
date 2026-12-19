@@ -104,18 +104,18 @@ theorem existsSubmodule_55 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   obtain ⟨w, mulIdentity_9, -, e⟩ := em s q.totalDegreeIffEval D ι t M a
   obtain ⟨r, z, elimInProof_5, -⟩ := zp.choose_spec D ι _ t M a w 0 mulIdentity_9
   obtain ⟨r', u, S, bu, starIdentity_2, hp⟩ := mvPolynomialEqDet s q.totalDegreeIffEval D ι t M a (k * k') _ (d.mul_left k) (q.m 0 1 (by omega) (by omega)) (subringNeZero_3 evalIdentity matrixInProof_35 k) p
-  obtain ⟨d, ρ, d0, hz, mapDomainEqDegree⟩ := h D r M w z (s 1) a.2.1 (by omega) (e r z elimInProof_5) k k' m m' r' A b u S (s 6) (Nat.cast_nonneg _) mvPolynomialInProof
+  obtain ⟨d, ρ, d0, hz, argumentInProof_483⟩ := h D r M w z (s 1) a.2.1 (by omega) (e r z elimInProof_5) k k' m m' r' A b u S (s 6) (Nat.cast_nonneg _) mvPolynomialInProof
     evalIdentity.pos.2.2.2.1 (by omega) (lamImp starIdentity_2 (q.p 1 3 (by omega))) fa (fun i => subringInProof_38 (evalIdentity.isHomogeneousIdentity i) matrixInProof_35) bu.1 bu.iff
     (fun i => ⟨ia _ (bu.2.1 i), evalIdentity.int M k _ a.2.2.2.2.1 (by rw [mul_comm]; exact bu.2.1 i)⟩) (existsColIdentityImm colIdentity evalIdentity)
     (fun _ => supIdentityEqNone evalIdentity) fun y m => ⟨(hp y m).1.1, (hp y m).1.2, (hp y m).2⟩
   have : ((s 1 : ℝ) + s 6 + 2) ^ c ≤ s 7 := by exact_mod_cast q.p 6 7 (a := s 1 + s 6 + 2) (by omega)
-  exact ⟨d, ρ, d0, W.ConsInjectiveIffLinearIndependentTheory.mono hz this, leRflMulPow mapDomainEqDegree this⟩
+  exact ⟨d, ρ, d0, W.ConsInjectiveIffLinearIndependentTheory.mono hz this, leRflMulPow argumentInProof_483 this⟩
 theorem existsSubmodule_56 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (colIdentity : ElimMvPolynomialCondition) (h : ∃ c ≤ submoduleInProof_30, matrixCondition_87 n c) (mvPolynomialEqDet : ∃ c ≤ submoduleInProof_30, matrixSubmodule_16 t₀ n w₀ c) : ∃ c ≤ PureShimuraBounds.A 5 submoduleInProof_30, submoduleContainsSpecialLinear_3 t₀ n w₀ c := by
   obtain ⟨c, _, h⟩ := h
   obtain ⟨C, _, mvPolynomialEqDet⟩ := mvPolynomialEqDet
   refine ⟨c + C, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun s q D ι t M a w r z d e p => ?_⟩
   obtain ⟨β, b⟩ := (colIdentity D).1
-  have totalDegreeIffEval : existsFderivContDiff D ≤ s 0 := le_trans (by simpa using b.1.fintype_card_le_finrank) (a.2.1.trans a.2.2.2.2.2.2.2)
+  have argumentInProof_518 : existsFderivContDiff D ≤ s 0 := le_trans (by simpa using b.1.fintype_card_le_finrank) (a.2.1.trans a.2.2.2.2.2.2.2)
   have lw := le_self_add.trans e.pos.2.2.2.2
   have := q.submatrixIdentity 0 6
   obtain ⟨r', u, S, bu, starIdentity_2, hp⟩ := mvPolynomialEqDet s q.totalDegreeIffEval D ι t M a (w * (w * (existsFderivContDiff D + 1) + 1)) _ (d.mul_right _)
@@ -163,10 +163,10 @@ theorem existsSubmodule_49 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
     have := hBp.pos.2.2.2.2
     replace p' : TotalDegreeCondition D t M (s 7) (r 2) fun y => CardCondition (s 8) (z' y) := p'.instMaxInProof dvd_rfl le_rfl k2Impl fun y m h =>
       cardCondition_3 (h (supIdentityEqNone hBp m)) (Nat.cast_le.2 (q'.p 7 8 (by omega)))
-    obtain ⟨δ, ρ, δ0, -, mapDomainEqDegree⟩ := submoduleInProof_2 _ (q.normLeBoundedContinuousFunction q' g 2 2).totalDegreeIffEval D ι t M a2 w w m m' z z' M _ argumentInProof_399 d (show _ ≤ r 2 by omega) ez.isHomogeneousIdentity hBp dvd_rfl
+    obtain ⟨δ, ρ, δ0, -, argumentInProof_483⟩ := submoduleInProof_2 _ (q.normLeBoundedContinuousFunction q' g 2 2).totalDegreeIffEval D ι t M a2 w w m m' z z' M _ argumentInProof_399 d (show _ ≤ r 2 by omega) ez.isHomogeneousIdentity hBp dvd_rfl
       (fun f => ez.int M w f a.2.2.2.2.1) ((p.depGt colIdentity (p'.instMaxInProof dvd_rfl (g 7) le_rfl fun _ _ => id)).instMaxInProof dvd_rfl le_rfl
         (show _ ≤ r 3 by omega) fun y _ h => ⟨cardCondition_3 h.1 (Nat.cast_le.2 (g 8)), h.2⟩)
-    exact p'.instMaxInProof dvd_rfl (by omega) le_rfl fun y m h => cardCondition_3 (cardCondition_29 (cardCondition_20 (B := s 9) mapDomainEqDegree δ0 argumentInProof_399 (by positivity) m h))
+    exact p'.instMaxInProof dvd_rfl (by omega) le_rfl fun y m h => cardCondition_3 (cardCondition_29 (cardCondition_20 (B := s 9) argumentInProof_483 δ0 argumentInProof_399 (by positivity) m h))
       (by exact_mod_cast (show s 9 + w * s 8 ≤ s 10 by omega))
   obtain ⟨A, h1, h2⟩ := starIdentity_2 _ (q.mvPolynomialPolynomial_2 2).totalDegreeIffEval D ι t M a2 _ (p.instMaxInProof dvd_rfl (show r 4 ≤ _ by omega) le_rfl fun _ _ => id)
   refine ⟨w, m, z, d, logDetEqMax D M w m z _ A _ (InvariantKernel.J.factorialBound b₀ a.2.2.1) ez b.2 (lamImp h1 (show _ ≤ r 2 by omega)) h2, fun s q' l => ?_⟩
@@ -198,7 +198,7 @@ theorem matInProof_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
   refine ⟨C₀ + C₁ + c₁ + c₂ + c₃, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, by omega, ?_⟩
   clear x₁ x₂ x₃ x₄
   intro s Q D ι t M w r z D' ι' t' M' w' r' z' E p q a g a' g' e0 toNNRealInProof en bp up q0 lq
-  obtain ⟨-, totalDegreeIffEval, hSubmoduleSubfieldNatural, -, -, -, valueEqZero_22, ln⟩ := a
+  obtain ⟨-, argumentInProof_518, hSubmoduleSubfieldNatural, -, -, -, valueEqZero_22, ln⟩ := a
   obtain ⟨hSaIdentity, hAddEqCastLe, hEx_2, ex', hCastNonnegIdentity_6, -, hLogEqBy_30, -⟩ := a'
   have := Q.submatrixIdentity 0 1
   have := Q.submatrixIdentity 1 2
@@ -215,7 +215,7 @@ theorem matInProof_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
   have : 3 ≤ s 1 := le_trans (by norm_num) (Q.p 0 1 (a := 2) (c := 2) (by omega))
   have le := Nat.div_le_self D.n D'.n
   obtain ⟨finrankEqLinearMap, algebraMapInl_3⟩ := FixedLocusForms.Bc.mulIdentityFlipCondition D' E p 1 (s 1) t' hSaIdentity toNNRealInProof bp fun i => (ex' i).2
-  have aE : AdImpl t₀ n E (p * ι') (s 1) finrankEqLinearMap 3 := ⟨toNNRealInProof, en.trans_le totalDegreeIffEval, impOfNatLe_3 (denIdentityRankMulLeRight hSaIdentity hEx_2 bp) (by omega) le_rfl, fun i => ⟨by
+  have aE : AdImpl t₀ n E (p * ι') (s 1) finrankEqLinearMap 3 := ⟨toNNRealInProof, en.trans_le argumentInProof_518, impOfNatLe_3 (denIdentityRankMulLeRight hSaIdentity hEx_2 bp) (by omega) le_rfl, fun i => ⟨by
     rw [← Matrix.mul_assoc, (algebraMapInl_3 i).1, Matrix.mul_assoc, (ex' i).1, Matrix.mul_assoc], (algebraMapInl_3 i).2⟩, three_pos, dvd_rfl, this, by omega⟩
   obtain ⟨heightOneSpectrum_37, matrixZModEqEval, hEMembership_4, -, hInl_2, inlInProof_2⟩ := valuationLtOne E _ _ _ _ aE
   obtain ⟨cardInProof_2, ⟨hCardInl, lE, LE⟩, pE⟩ := inlInProof_2 _ (Q.mvPolynomialPolynomial_2 1).totalDegreeIffEval le_rfl
@@ -267,7 +267,7 @@ theorem matInProof_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
   refine ⟨heightOneSpectrum_37, hCardPos, by omega, fun N s' Q' inlInr_2 l1 l2Impl => ?_⟩
   have submoduleMatrix : 0 < q * N * matrixInProof_10 := by positivity
   obtain ⟨ν, hValuePos_28, placeMax_2, co⟩ := aevalMemSubmodule D E r matrixZModEqEval M 3 w heightOneSpectrum_37 z hEMembership_4 _ _ submoduleMatrix eD cardInProof_2 g.2.1 hInl_2
-  obtain ⟨d₂, hAdjoinSimple, z2Impl, T1⟩ := hk D E r matrixZModEqEval M 3 w heightOneSpectrum_37 z hEMembership_4 (s 2) β hCardInl lam lE (s 18) _ ν totalDegreeIffEval (by omega) (by omega)
+  obtain ⟨d₂, hAdjoinSimple, z2Impl, T1⟩ := hk D E r matrixZModEqEval M 3 w heightOneSpectrum_37 z hEMembership_4 (s 2) β hCardInl lam lE (s 18) _ ν argumentInProof_518 (by omega) (by omega)
     (primeWittVector.trans (Int.ofNat_le.2 (by omega))) (vIdentity_4.trans (Int.ofNat_le.2 (by omega))) (Nat.cast_nonneg _) submoduleMatrix hValuePos_28 eD cardInProof_2
     (lamInProof_32 MatrixPosDefCondition (Q.p 2 5 (by omega)) le_rfl) (lamInProof_32 LE (Q.p 2 5 (by omega)) le_rfl)
   have := Q'.submatrixIdentity 0 1
@@ -282,13 +282,13 @@ theorem matInProof_3 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureS
     have b1Impl := Q.m 1 2 (a := a) (b := b) (by omega) (by omega)
     have b2Impl := Q.m 2 3 (a := a * b) (b := M * 3) (by omega) (by omega)
     have b3Impl := Q.p 0 1 (a := D.n) (c := 2) (by omega)
-    have logLeNatAbs := logBound_7 (b := a * b * (M * 3)) (e := D.n ^ 2) inlInr_2 q0 hMatrixMemDet_2 hValuePos_28 (placeMax_2.trans_eq (by simp only [mul_assoc])) l2Impl
-    generalize a * b * (M * 3) = c at b2Impl logLeNatAbs
-    generalize D.n ^ 2 = f at b3Impl logLeNatAbs
+    have argumentInProof_481 := logBound_7 (b := a * b * (M * 3)) (e := D.n ^ 2) inlInr_2 q0 hMatrixMemDet_2 hValuePos_28 (placeMax_2.trans_eq (by simp only [mul_assoc])) l2Impl
+    generalize a * b * (M * 3) = c at b2Impl argumentInProof_481
+    generalize D.n ^ 2 = f at b3Impl argumentInProof_481
     have b4Impl := Q'.m 1 2 (a := 2 * (q + s' 0 + matrixInProof_10) + c) (b := f) (by omega) (by omega)
-    generalize (2 * (q + s' 0 + matrixInProof_10) + c) * f = u at b4Impl logLeNatAbs
+    generalize (2 * (q + s' 0 + matrixInProof_10) + c) * f = u at b4Impl argumentInProof_481
     have := Real.log_nonneg (one_le_mul_of_one_le_of_one_le (Nat.one_le_cast.2 submoduleMatrix) (Nat.one_le_cast.2 hValuePos_28))
-    exact (pow_le_pow_left₀ (by positivity) (add_le_add (add_le_add le_rfl logLeNatAbs) le_rfl) c₁).trans
+    exact (pow_le_pow_left₀ (by positivity) (add_le_add (add_le_add le_rfl argumentInProof_481) le_rfl) c₁).trans
       (by exact_mod_cast Q'.p 2 3 (a := s 2 + s 18 + (q + s' 0 + matrixInProof_10 + u) + 2) (by omega))
   have expLeNorm : (s 24 : ℝ) ≤ s' 3 := Nat.cast_le.2 (by omega)
   replace z1Impl := W.ConsInjectiveIffLinearIndependentTheory.mono z1Impl expLeNorm
@@ -332,7 +332,7 @@ theorem submoduleInProof_234 {submoduleInProof_30 : ℕ} (factorialBoundIdentity
   obtain ⟨c₂, x₃, fa⟩ := fa
   choose r z hz using comapEqValuation cut valuationLtOne
   obtain ⟨c, pointSubmodule, hc⟩ := PureShimuraBounds.ValInvImpTheory.filterInProof_4 (i := 99) (addLePow_217 (C := C₁ + c₁ + c₂ + n) (PureShimuraBounds.ValInvImpTheory.factorialBound (j := 30) factorialBoundIdentity) (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity) (PureShimuraBounds.ValInvImpTheory.powIdentity_2 ln) 31)
-  refine ⟨c, pointSubmodule, r, z, fun D ι X M sD totalDegreeIffEval hSubmoduleSubfieldNatural M0 M3Impl valueEqZero_22 => ?_, fun Q₀ => ?_⟩
+  refine ⟨c, pointSubmodule, r, z, fun D ι X M sD argumentInProof_518 hSubmoduleSubfieldNatural M0 M3Impl valueEqZero_22 => ?_, fun Q₀ => ?_⟩
   swap
   · obtain ⟨ι₀, t, w, a, g⟩ := hz D₀ 3 1 _ cut.existsMvPolynomialIdeal.1 d₀ detNatAbs three_pos dvd_rfl le_add_self
     have q := subalgebraInProof_64 (C := C₁ + c₁ + c₂ + n) (Y := PureShimuraBounds.NumberFieldFullCondition.detBound D₀ + 3 + n + Q₀)
@@ -366,11 +366,11 @@ theorem submoduleInProof_234 {submoduleInProof_30 : ℕ} (factorialBoundIdentity
     have := Q'.submatrixIdentity 0 7
     rw [add_zero] at expLeNorm
     exact le_trans (show _ ≤ s' 7 by omega) (by exact_mod_cast expLeNorm)
-  obtain ⟨ι₀, t, w, a, g⟩ := hz D M ι X sD totalDegreeIffEval hSubmoduleSubfieldNatural M0 M3Impl valueEqZero_22
+  obtain ⟨ι₀, t, w, a, g⟩ := hz D M ι X sD argumentInProof_518 hSubmoduleSubfieldNatural M0 M3Impl valueEqZero_22
   rw [s0] at a g
   obtain ⟨eD, ⟨β, lam, MatrixPosDefCondition⟩, -⟩ := g.2.2 s Q.totalDegreeIffEval le_rfl
   refine ⟨⟨w, supIdentityBound eD (by omega), g.2.1, fun Ξ q => ?_⟩, fun D' ι' M' hSaIdentity hEx_2 hCastNonnegIdentity_6 bpInProof hLogEqBy_30 => ?_⟩
-  · obtain ⟨σ, 𝔇, h1, ⟨h, h2⟩, -⟩ := ch D _ M w _ (s 1) totalDegreeIffEval (by omega) eD β lam (s 17) (Nat.cast_nonneg _)
+  · obtain ⟨σ, 𝔇, h1, ⟨h, h2⟩, -⟩ := ch D _ M w _ (s 1) argumentInProof_518 (by omega) eD β lam (s 17) (Nat.cast_nonneg _)
       (lamInProof_32 MatrixPosDefCondition (Q.p 1 4 (by omega)) le_rfl) Ξ q
     have analyticAtInProof : 0 ≤ Real.log (1 + Ξ.card) := Real.log_nonneg (le_add_of_nonneg_right (Nat.cast_nonneg _))
     obtain ⟨s', Q', l1, l2Impl, expLeNorm⟩ := factorialBound _ analyticAtInProof
@@ -380,11 +380,11 @@ theorem submoduleInProof_234 {submoduleInProof_30 : ℕ} (factorialBoundIdentity
   swap
   · exact ⟨1, 1, one_pos, one_pos, by omega, fun N _ => ⟨1, one_ne_zero, W.ConsInjectiveIffLinearIndependentTheory.mono W.ConsInjectiveIffLinearIndependentTheory.ackMembership (by
       have := Real.log_natCast_nonneg N; positivity), fun α b _ => (ddImpl (b.2.1.symm.trans_le α.rank_le_height)).elim⟩⟩
-  obtain ⟨ι₁, t', w', a', g'⟩ := hz D' M' ι' X hSaIdentity (ddImpl.trans totalDegreeIffEval) hEx_2 hCastNonnegIdentity_6 bpInProof hLogEqBy_30
+  obtain ⟨ι₁, t', w', a', g'⟩ := hz D' M' ι' X hSaIdentity (ddImpl.trans argumentInProof_518) hEx_2 hCastNonnegIdentity_6 bpInProof hLogEqBy_30
   rw [s0] at a' g'
   obtain ⟨-, -, -, w1Impl, lw⟩ := eD.pos
   obtain ⟨-, -, -, hSuccIdentity, lw'⟩ := (g'.2.2 s Q.totalDegreeIffEval le_rfl).1.pos
-  obtain ⟨𝓓, q, _, cd, q0, lq, -, -, f1, f2⟩ := fa D D' X totalDegreeIffEval sD hSaIdentity hEx_2.2.2.2.2.1
+  obtain ⟨𝓓, q, _, cd, q0, lq, -, -, f1, f2⟩ := fa D D' X argumentInProof_518 sD hSaIdentity hEx_2.2.2.2.2.1
   have e0 : 0 < D.n / D'.n := Nat.div_pos ddImpl (Nat.pos_of_ne_zero fun z => hSaIdentity.1 (funext fun i => (Fin.cast z i).elim0))
   have le := Nat.div_le_self D.n D'.n
   have mulVecLinArithmeticAction := Q.p 11 12 (a := X + s 11 + 2) (c := c₂) (by omega)

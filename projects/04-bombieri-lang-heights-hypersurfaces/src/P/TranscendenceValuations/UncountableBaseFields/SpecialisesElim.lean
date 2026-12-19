@@ -27,7 +27,7 @@ theorem specialisesElim (uniformPoints_35 : UniformPoints.W.ComputableGeneralTyp
     obtain ⟨D, f, -⟩ := (vEqZero k K fg _ z tb).1
     obtain ⟨i, i0, ne, ge⟩ := (uniformBounds_3 k K fg _ z D f 0).2.2.2.2.2 gt
     exact ⟨i, i0, (uniformBounds_3 k K fg _ z D f i).2.2.2.1.2 ⟨ne, ⟨fun x => isAlgebraic_algebraMap (⟨x, Eq.ge ge IntermediateField.mem_top⟩ : adjoin k _)⟩⟩⟩
-  obtain ⟨l, ⟨analyticAtInProof, lv⟩, aevalEqZero⟩ : ∃ l, (0 < l ∧ subringInProof k K l) ∧ ∀ l', 0 < l' ∧ subringInProof k K l' → l ≤ l' := by
+  obtain ⟨l, ⟨analyticAtInProof, lv⟩, argumentInProof_447⟩ : ∃ l, (0 < l ∧ subringInProof k K l) ∧ ∀ l', 0 < l' ∧ subringInProof k K l' → l ≤ l' := by
     classical exact ⟨_, Nat.find_spec ex, fun _ => Nat.find_min' ex⟩
   rcases n.eq_zero_or_pos with rfl | n0
   · obtain ⟨z, D, f, u, u0, hu⟩ := derivationDistinct lv e
@@ -52,5 +52,5 @@ theorem specialisesElim (uniformPoints_35 : UniformPoints.W.ComputableGeneralTyp
   · push Not at v
     obtain ⟨b, b0Impl, v⟩ := v
     obtain ⟨l', p0, p1, p2⟩ := hC n m m0 ih k K f.fg _ _ D f q g gt (Fintype.card_fin n) μ argumentInProof_443 _ _ (Nat.mul_pos t0 b0Impl) (m1 b) v
-    exact .inl (prodEqMul ((aevalEqZero l' ⟨p0, p2⟩).trans p1))
+    exact .inl (prodEqMul ((argumentInProof_447 l' ⟨p0, p2⟩).trans p1))
 end UniformPoints.DetIsEmptyFindMinTheory.W

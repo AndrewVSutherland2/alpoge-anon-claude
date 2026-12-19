@@ -15,17 +15,17 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 
 theorem MeasurableCondition.add {n : ℕ} {a b : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (hb : MeasurableCondition n b) : MeasurableCondition n (a + b) := by
   unfold MeasurableCondition at *
-  obtain ⟨measureInProof_2, ⟨MatrixFrameConeData, hOneLePow⟩, aaImpl, matrixInProof_62⟩ := ha
-  obtain ⟨submoduleInProof_8, ⟨BbImpl, hBBound_6⟩, differentiableOnIdentity, subringInProof_19⟩ := hb
-  refine ⟨fun m => (measureInProof_2 m).add (submoduleInProof_8 m), ⟨MatrixFrameConeData + BbImpl, fun m μ => add_le_add (hOneLePow m μ) (hBBound_6 m μ)⟩,
+  obtain ⟨argumentInProof_487, ⟨MatrixFrameConeData, hOneLePow⟩, aaImpl, matrixInProof_62⟩ := ha
+  obtain ⟨argumentInProof_510, ⟨BbImpl, hBBound_6⟩, differentiableOnIdentity, subringInProof_19⟩ := hb
+  refine ⟨fun m => (argumentInProof_487 m).add (argumentInProof_510 m), ⟨MatrixFrameConeData + BbImpl, fun m μ => add_le_add (hOneLePow m μ) (hBBound_6 m μ)⟩,
     fun m μ => add_le_add (aaImpl m μ) (differentiableOnIdentity m μ), fun m hm => ?_⟩
   show a m + b m = 0
   rw [matrixInProof_62 m hm, subringInProof_19 m hm, add_zero]
 
 theorem MeasurableCondition.smul {n : ℕ} {a : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (t : ℝ≥0) : MeasurableCondition n (t • a) := by
   unfold MeasurableCondition at *
-  obtain ⟨measureInProof_2, ⟨MatrixFrameConeData, hOneLePow⟩, aaImpl, matrixInProof_62⟩ := ha
-  refine ⟨fun m => (measureInProof_2 m).const_smul t, ⟨t * MatrixFrameConeData, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
+  obtain ⟨argumentInProof_487, ⟨MatrixFrameConeData, hOneLePow⟩, aaImpl, matrixInProof_62⟩ := ha
+  refine ⟨fun m => (argumentInProof_487 m).const_smul t, ⟨t * MatrixFrameConeData, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
   · show t * a m μ ≤ t * MatrixFrameConeData
     exact mul_le_mul_of_nonneg_left (hOneLePow m μ) (by positivity)
   · show t * a (m + 1) μ ≤ t * a m μ

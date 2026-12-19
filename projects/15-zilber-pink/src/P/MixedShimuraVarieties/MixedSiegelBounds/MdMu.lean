@@ -15,9 +15,9 @@ theorem submoduleMatrixSubring_3 (G : DomIntegralIdentityFinFaceData) (l : submo
   have lv := intCard hM hd
   have addLePow_2 : subringInProof 6 g M := lv.mono (by norm_num) le_rfl
   have valuationLtOne := (go g M addLePow_2).good
-  have submoduleInProof_8 := b.extInProof_2 g r M _ _ valuationLtOne
+  have argumentInProof_510 := b.extInProof_2 g r M _ _ valuationLtOne
   obtain ⟨⟨finiteSet, md'⟩, -⟩ := b.conjInProof_5 g r M _ _ valuationLtOne
-  obtain ⟨D, -⟩ := matrixGt_7 l.extInProof_3 submoduleInProof_8 md'
+  obtain ⟨D, -⟩ := matrixGt_7 l.extInProof_3 argumentInProof_510 md'
   obtain ⟨-, supportEqUpdate⟩ := closedIdentity_3 G.f l.extInProof_7 l.extInProof_10 l.extInProof_8 l.extInProof_9 l.extInProof_3 l.extInProof_20 l.conjInProof_21 k.conjInProof_20 b.hB1 b.extInProof_2 b.conjInProof_5 b.conjInProof_4 subringInProof_18 valuationLtOne hM
     dvd_rfl D (sp g M addLePow_2 r ⊥ D) h1 hN
   obtain ⟨-, supportEqUpdate⟩ := supportEqUpdate V cVImpl
@@ -54,9 +54,9 @@ theorem ratFunc_34 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k 
   have lv := intCard hM hd
   have addLePow_2 : subringInProof 6 g M := lv.mono (by norm_num) le_rfl
   have valuationLtOne := (go g M addLePow_2).good
-  have submoduleInProof_8 := b.extInProof_2 g (n + 1) M _ _ valuationLtOne
+  have argumentInProof_510 := b.extInProof_2 g (n + 1) M _ _ valuationLtOne
   obtain ⟨⟨finiteSet, md'⟩, -⟩ := b.conjInProof_5 g (n + 1) M _ _ valuationLtOne
-  obtain ⟨D₀, -⟩ := matrixGt_7 l.extInProof_3 submoduleInProof_8 md'
+  obtain ⟨D₀, -⟩ := matrixGt_7 l.extInProof_3 argumentInProof_510 md'
   obtain ⟨D⟩ := mu' g M addLePow_2 (n + 1) (subInProof_14 n) isSymmInProof_7
   have s1 := sp g M addLePow_2 _ _ D
   obtain ⟨P, hP⟩ := (l.extInProof_10 g (n + 1)).2.1
@@ -82,17 +82,17 @@ theorem ratFunc_34 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k 
     · exact ⟨n + 1, by omega, (isHomogeneous_monomial _ x.1).sub (isHomogeneous_monomial _ x.2.1)⟩
   obtain ⟨ω, n2Impl, w1Impl, w2Impl, submoduleExpSym⟩ := z g M lv (n + 1) (δ + n + 1) (up (upperLeftSiegelDomain g (n + 1)) D.θ mvPolynomialPolynomial_3 V)
    ⟨_, fun Q x => ⟨k3 Q x, fun _ => trivial⟩, by
-    rw [liftIdentity_7 H generalPositionGt l.extInProof_3 submoduleInProof_8 D (computableGtSub cVImpl)]
+    rw [liftIdentity_7 H generalPositionGt l.extInProof_3 argumentInProof_510 D (computableGtSub cVImpl)]
     refine Set.Subset.antisymm ?_ fun T h => ?_
     · rintro _ ⟨γ, a, _, ⟨p, hp, t, rfl⟩, rfl⟩
       have m := addMembership_7 H (smImpl p (computableGtSub cVImpl hp)) t
-      refine ⟨H.aevalMemO ((submoduleInProof_8.mem γ).1 a).1 m, fun Q h => ?_⟩
+      refine ⟨H.aevalMemO ((argumentInProof_510.mem γ).1 a).1 m, fun Q h => ?_⟩
       obtain ⟨j, -, y⟩ := k3 Q h
-      refine aevalEqZero_26 y (((submoduleInProof_8.mem γ).1 a).2 _ m) ?_
+      refine aevalEqZero_26 y (((argumentInProof_510.mem γ).1 a).2 _ m) ?_
       rcases h with h | ⟨β, β', x, rfl⟩
       exacts [(eVImpl p (computableGtSub cVImpl hp) t).1 hp Q h, (am _ _ _).2 (x.2.2 p (computableGtSub cVImpl hp) t)]
-    · obtain ⟨p, hp, t, x⟩ := addIdentity_265 H generalPositionGt b.hB1 h.1 (submoduleInProof_8.off T h.1).2 fun β β' x => (am _ _ _).1 (h.2 _ (Or.inr ⟨β, β', x, rfl⟩))
-      obtain ⟨γ, a, y⟩ := submoduleInProof_8.sep _ (addMembership_7 H (smImpl p hp) t) T h.1 (x ▸ oneNeZeroOneSmul _)
+    · obtain ⟨p, hp, t, x⟩ := addIdentity_265 H generalPositionGt b.hB1 h.1 (argumentInProof_510.off T h.1).2 fun β β' x => (am _ _ _).1 (h.2 _ (Or.inr ⟨β, β', x, rfl⟩))
+      obtain ⟨γ, a, y⟩ := argumentInProof_510.sep _ (addMembership_7 H (smImpl p hp) t) T h.1 (x ▸ oneNeZeroOneSmul _)
       exact ⟨γ, a, _, ⟨p, (eVImpl p hp t).2 fun Q q => x ▸ h.2 Q (Or.inl q), t, rfl⟩, y⟩⟩
   rw [show δ + n + 1 + M + (n + 1) = δ + M + 2 * n + 2 by omega] at n2Impl
   have of := fun W => addIdentity_336 G l k b valuationLtOne s1 topIdentity_2 c2 (W := W)

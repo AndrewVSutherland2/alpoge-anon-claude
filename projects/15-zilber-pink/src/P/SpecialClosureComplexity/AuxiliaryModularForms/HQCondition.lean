@@ -449,14 +449,14 @@ theorem normLeIsNilpotent {l : ℕ} [Fact l.Prime] (h Z : MatrixMvPolynomialCond
   have hBoundedDegreeIdentity_3 := sumNonneg_6 Q
   have hSumNonnegIdentity_29 := sumNonneg_6 idealAddSubmonoid_3
   have hcTImpl := sumNonneg_6 T
-  set countableAlgebraicNumbers := ∑ i, ∑ j, ‖Q i j‖
+  set argumentInProof_456 := ∑ i, ∑ j, ‖Q i j‖
   set hQInProof_11 := ∑ i, ∑ j, ‖idealAddSubmonoid_3 i j‖
   set gam_2 := ∑ i, ∑ j, ‖T i j‖
   have hc1 : 0 ≤ (n : ℝ) * (n * (n * (hQInProof_11 * 1) * gam_2) * 1) :=
     mulNonneg_15 (mulNonneg_15 (mulNonneg_15 hSumNonnegIdentity_29 zero_le_one) hcTImpl) zero_le_one
-  set ratFunc_6 : ℝ := (n : ℝ) * ((n : ℝ) * ((n : ℝ) * ((n : ℝ) * (hQInProof_11 * 1) * gam_2) * 1) * countableAlgebraicNumbers)
+  set ratFunc_6 : ℝ := (n : ℝ) * ((n : ℝ) * ((n : ℝ) * ((n : ℝ) * (hQInProof_11 * 1) * gam_2) * 1) * argumentInProof_456)
   have hcY : 0 ≤ ratFunc_6 := mulNonneg_15 hc1 hBoundedDegreeIdentity_3
-  set K1 : ℝ := (n : ℝ) * ((n : ℝ) * (countableAlgebraicNumbers * ratFunc_6) * hQInProof_11)
+  set K1 : ℝ := (n : ℝ) * ((n : ℝ) * (argumentInProof_456 * ratFunc_6) * hQInProof_11)
   have hK1 : 0 ≤ K1 := mulNonneg_15 (mulNonneg_15 hBoundedDegreeIdentity_3 hcY) hSumNonnegIdentity_29
   refine ⟨K1 + (n : ℝ) * ((n : ℝ) * (etaleCoordinates * K1) * etaleCoordinates), ?_⟩
   intro ϑ hValuePos_4 hb1 hb2 hInrIdentity_37 hQInProof_10 B s hs
@@ -557,7 +557,7 @@ theorem normLeIsNilpotent {l : ℕ} [Fact l.Prime] (h Z : MatrixMvPolynomialCond
   have hDb : MvPolynomialCardCondition_2 (‖t‖ ^ m * ratFunc_6) (idealAddSubmonoid_3 * topIdentity_95 * Q - matrixInProof_756 w (idealAddSubmonoid_3 * Y * Q)) := by
     rw [hpr]; exact diagonalGt_2 w t ht0Impl ht1Impl.le _ hHQConditionEqBy ratFunc_6 hRatFuncEqBy m
   have hsizeInProof_2 := mulApplyNormSumLe (mulNonneg_15 hBoundedDegreeIdentity_3 (mul_nonneg kInProof hcY)) (mulApplyNormSumLe hBoundedDegreeIdentity_3 (singleLeSumNormNonneg Q) hDb) (singleLeSumNormNonneg idealAddSubmonoid_3)
-  have hPolynomialGtAlgebraMap : 0 ≤ (n : ℝ) * ((n : ℝ) * (countableAlgebraicNumbers * (‖t‖ ^ m * ratFunc_6)) * hQInProof_11) :=
+  have hPolynomialGtAlgebraMap : 0 ≤ (n : ℝ) * ((n : ℝ) * (argumentInProof_456 * (‖t‖ ^ m * ratFunc_6)) * hQInProof_11) :=
     mulNonneg_15 (mulNonneg_15 hBoundedDegreeIdentity_3 (mul_nonneg kInProof hcY)) hSumNonnegIdentity_29
   have hEtaleCoordinatesEqMulNonneg : 0 ≤ etaleCoordinates * R ^ n := mul_nonneg hCE (pow_nonneg (zero_le_one.trans hR) _)
   have hMulNonnegIdentity_31 := mulApplyNormSumLe (mulNonneg_15 hEtaleCoordinatesEqMulNonneg hPolynomialGtAlgebraMap) (mulApplyNormSumLe hEtaleCoordinatesEqMulNonneg hEb hsizeInProof_2) hEtaleCoordinatesEqBy_2
@@ -570,7 +570,7 @@ theorem normLeIsNilpotent {l : ℕ} [Fact l.Prime] (h Z : MatrixMvPolynomialCond
           mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) htlImpl m) (pow_nonneg argumentInProof_405.le _)
       _ = 1 := by rw [← mul_pow, inv_mul_cancel₀ argumentInProof_405.ne', one_pow]
   have hfac : 0 ≤ (n : ℝ) * ((n : ℝ) * (etaleCoordinates * K1) * etaleCoordinates) := mulNonneg_15 (mulNonneg_15 hCE hK1) hCE
-  calc (n : ℝ) * ((n : ℝ) * (etaleCoordinates * R ^ n * ((n : ℝ) * ((n : ℝ) * (countableAlgebraicNumbers * (‖t‖ ^ m * ratFunc_6)) * hQInProof_11))) * (etaleCoordinates * R ^ n))
+  calc (n : ℝ) * ((n : ℝ) * (etaleCoordinates * R ^ n * ((n : ℝ) * ((n : ℝ) * (argumentInProof_456 * (‖t‖ ^ m * ratFunc_6)) * hQInProof_11))) * (etaleCoordinates * R ^ n))
       = (n : ℝ) * ((n : ℝ) * (etaleCoordinates * K1) * etaleCoordinates) * (‖t‖ ^ m * (R ^ n * R ^ n)) := by simp only [K1]; ring
     _ ≤ (n : ℝ) * ((n : ℝ) * (etaleCoordinates * K1) * etaleCoordinates) * 1 := mul_le_mul_of_nonneg_left hρ hfac
     _ = _ := mul_one _

@@ -75,7 +75,7 @@ theorem matrixSubring_17 (nu : MvPolynomialTopCondition_10) (n ν c : ℕ) : Pur
   obtain ⟨b, hb⟩ : ∃ b : ℕ → ℕ, b = fun i => ν + (ν + c + i * n) := ⟨_, rfl⟩
   have argumentInProof_314 : ∀ i, PureShimuraBounds.SizeBounds.SizeBoundAt (PureShimuraBounds.SizeBounds.subringInProof_5 (ν + (ν + c + i * n))) (PureShimuraBounds.SizeBounds.subringInProof_5 (b i)) 0 := fun i => PureShimuraBounds.SizeBounds.SizeBoundAt.eq (congrFun hb i)
   refine ⟨ν + b (eeImpl n) + b (eeImpl n) + ν.factorial + 1, b ((c₀ + 1 + 1) * c₀ + eeImpl n),
-    fun D T x P N d W l l1 l2Impl expLeNorm d0 s w Z F p k L R ℓ σ j G y m hF hL analyticAtInProof EvalEvalCondition hValueNonneg_29 residueEqZero rk algebraMapIdentity_6 hR existsEqNegOfNatSmul e1 e2 e3Impl => ?_⟩
+    fun D T x P N d W l l1 l2Impl expLeNorm d0 s w Z F p k L R ℓ σ j G y m hF hL analyticAtInProof EvalEvalCondition hValueNonneg_29 argumentInProof_503 rk algebraMapIdentity_6 hR existsEqNegOfNatSmul e1 e2 e3Impl => ?_⟩
   have t := s.2.1
   have logHeightBound : ∀ g (u : ℝ) i, StarCastGtCondition D g → T ≤ u → (∀ j, 𝐐[D, g *ᵥ y] (totalDegreeEqElim P j) (totalDegreeEqElim P j) ≤ u ^ i) →
       MvPolynomialCardCondition_2 (W * matrixZMod (Fin N) g * matrixZMod (Fin N) F * L) (u ^ b i * ℓ) := fun g u i r v q => by
@@ -90,7 +90,7 @@ theorem matrixSubring_17 (nu : MvPolynomialTopCondition_10) (n ν c : ℕ) : Pur
   have k2Impl := mul_le_mul_of_nonneg_left (forallFinTwoSignIdentityMap t (forallFinTwoSignIdentityMap t (forallFinTwoSignIdentityMap t (powBoundInProof_40 l2Impl t) (le_refl (T ^ b (eeImpl n))) (by positivity))
     (le_refl (T ^ b (eeImpl n))) (by positivity)) (powBoundInProof_40 (Nat.factorial_le expLeNorm) t) (by positivity)) (sq_nonneg (σ * ℓ))
   replace k2Impl := (k1Impl.trans_eq (by ring)).trans k2Impl
-  obtain ⟨tendstoGtAtTop, r1, -, r2, -⟩ := nu D l _ (residueEqZero.2 y m) x s.1
+  obtain ⟨tendstoGtAtTop, r1, -, r2, -⟩ := nu D l _ (argumentInProof_503.2 y m) x s.1
   have q0 : 0 ≤ derivLogDeriv D x (p *ᵥ y) := (matrixIdentity_37 _ _).ge.trans' ((addBound_2 s.1).valueNonneg_12 _)
   have a1 : 1 ≤ T ^ (ν + b (eeImpl n) + b (eeImpl n) + ν.factorial) := one_le_pow₀ (by linarith)
   rw [pow_succ T]
@@ -111,7 +111,7 @@ theorem matrixSubring_17 (nu : MvPolynomialTopCondition_10) (n ν c : ℕ) : Pur
   rw [← hu, e1]
   refine ⟨v, fun a i => ?_⟩
   rw [Matrix.smul_apply, smul_eq_mul, abs_mul, abs_of_pos hValueNonneg_29]
-  refine (mul_le_mul_of_nonneg_left (logHeightBound p u _ residueEqZero v (fun j => (matrixIdentity_37 _ _).ge.trans ((r2 _).trans (forallFinTwoSignIdentityMap primrecGtUnpair ((pow_le_pow_left₀
+  refine (mul_le_mul_of_nonneg_left (logHeightBound p u _ argumentInProof_503 v (fun j => (matrixIdentity_37 _ _).ge.trans ((r2 _).trans (forallFinTwoSignIdentityMap primrecGtUnpair ((pow_le_pow_left₀
     (by positivity) frameInProof_7 _).trans_eq (pow_mul _ _ _).symm) ((matrixIdentity_37 _ _).trans_le (((s.evalIdentity_3 l).2 j).trans (pow_le_pow_left₀ (by linarith) v _)))
       ((matrixIdentity_37 _ _).ge.trans' ((addBound_2 s.1).valueNonneg_12 _))))) a i) hValueNonneg_29.le).trans ((mul_left_comm _ _ _).trans_le ?_)
   exact forallFinTwoSignIdentityMap primrecGtUnpair le_rfl ((le_abs_self _).trans (differentiableOnIdentity primrecGtUnpair k6 le_rfl)) (by positivity)

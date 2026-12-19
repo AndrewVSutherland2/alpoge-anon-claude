@@ -72,11 +72,11 @@ theorem elimInProof_5 (c : numberFieldHeight y U ρ i) {b} (e : b ∈ rulesImpl 
 theorem mvPolynomialIdentity_8 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (l1 : SiegelModularVarieties.ComplexStructureFacts) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (tendstoGtAtTop : SubmoduleMatrixCondition_6) (r1 : SubfieldSubringCondition_2) : IsHomogeneousAevalCondition := fun D g => by
   obtain ⟨_, r1⟩ := r1 D g
   refine ⟨mvPolynomialBound D.n (Fintype.card (idealMvPowerSeries_2 g × idealMvPowerSeries_2 g)) + Fintype.card (idealMvPowerSeries_2 g) ^ 2 * (Fintype.card (idealMvPowerSeries_2 g)).factorial + 2 +
-    ∑ p : Fin D.n × Fin D.n, ((killingMatrix D.L ℚ)⁻¹ p.1 p.2).den, fun y U ρ τ i m M N h totalDegreeIffEval c₁ c₂ l _ n T hT => ?_⟩
+    ∑ p : Fin D.n × Fin D.n, ((killingMatrix D.L ℚ)⁻¹ p.1 p.2).den, fun y U ρ τ i m M N h argumentInProof_518 c₁ c₂ l _ n T hT => ?_⟩
   have u := fun (a : ℕ) e => show (a : ℚ)⁻¹ ∈ subringInProof_37 l from a.eq_zero_or_pos.elim (fun o => by simp [o]) fun o =>
     subringMembership_30 fun d => n (((d.trans (Nat.dvd_factorial o e)).mul_right _).mul_right _)
   have nm : ¬l ∣ m := fun d => n ((d.mul_left _).mul_right _)
-  have hf := @mulMemOfReal (idealMvPowerSeries_2 g) _ _ D y U (subringInProof_37 l) (fun c => GaloisActionOnPoints.CosAddSinAddTheory.aIdentity_6 a2) addBound_3 dimInProof_2 h.un.re.1 N totalDegreeIffEval (subringMembership_30 fun d => n (d.mul_left _))
+  have hf := @mulMemOfReal (idealMvPowerSeries_2 g) _ _ D y U (subringInProof_37 l) (fun c => GaloisActionOnPoints.CosAddSinAddTheory.aIdentity_6 a2) addBound_3 dimInProof_2 h.un.re.1 N argumentInProof_518 (subringMembership_30 fun d => n (d.mul_left _))
     (matrixIdentity_153 _ fun a e => u a (le_add_left e)) fun a e => u a (le_add_right (le_add_right (le_add_right e)))
   obtain ⟨π₀, p⟩ := hf (submoduleSubsetSpan l1 tendstoGtAtTop h nm) (submoduleSubsetSpan l1 tendstoGtAtTop h nm)
   obtain ⟨π, q⟩ := hf (matrixInProof_12 l1 tendstoGtAtTop h nm c₁) (matrixInProof_12 l1 tendstoGtAtTop h nm c₂)

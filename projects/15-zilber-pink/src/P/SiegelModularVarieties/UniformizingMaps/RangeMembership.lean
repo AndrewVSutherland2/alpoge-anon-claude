@@ -38,7 +38,7 @@ instance {n : ℕ} : Countable (memPts n) := Units.val_injective.countable
 theorem rangeMembership_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (j : Jb) (traceMemSpan : BaseVarSubMembershipCondition) (expLeNorm : IsOpenIsConnectedCondition_2) {c hMinpolyIdentityPar} (valuationLtOne : OptimalSubvarieties.ValuationCondition g M c hMinpolyIdentityPar) (G : AddSubmonoidAevalCondition B r M M) {κ : Type} [Fintype κ]
     {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {𝒯 finiteSet} (hM : 0 < M) (h3 : 3 ∣ M) (hB : B.D.Base M θ 𝒯) {Θ} (hEqInProof_53 : Θ = intermediateFieldIdentity (OptimalSubvarieties.co M) θ) (finsuppAntidiagIffDegree : SiegelModularVarieties.F.ModelInProof (B.X r) Θ finiteSet)
     {W W' c₀ l y} (hW : SiegelModularVarieties.F.Subvariety (B.X r) (isHomogeneousIdentity Θ) W) (hW' : SiegelModularVarieties.F.ClosedImpl (B.X r) (isHomogeneousIdentity Θ) W') (evalEqOne : ¬ W ⊆ W')
-    (h0 : ∀ x ∈ B.X r, x ∉ W' → Θ x c₀ ≠ 0) (inlEqMvPolynomial : SubSubmoduleCondition l y) (evalEqFderiv : W ⊆ fixedFieldMemIcc M (submoduleSubmodule l y)) : ∃ l' y', SubSubmoduleCondition l' y' ∧ minpolyIdentity l' y' = minpolyIdentity l y ∧
+    (h0 : ∀ x ∈ B.X r, x ∉ W' → Θ x c₀ ≠ 0) (inlEqMvPolynomial : SubSubmoduleCondition l y) (argumentInProof_463 : W ⊆ fixedFieldMemIcc M (submoduleSubmodule l y)) : ∃ l' y', SubSubmoduleCondition l' y' ∧ minpolyIdentity l' y' = minpolyIdentity l y ∧
       submoduleSubmodule l' y' ⊆ fixedFieldMemIcc M (submoduleSubmodule l y) ∧ ∃ (i : Fin (SiegelModularVarieties.F.dim (B.X r) (isHomogeneousIdentity Θ) W) → _) (s : (Fin (SiegelModularVarieties.F.dim (B.X r) (isHomogeneousIdentity Θ) W) → ℂ) → MonodromyFramework.submoduleInProof_9 G.aMemIntermediateField),
       AnalyticAt ℂ s 0 ∧ G.mvPolynomialEqAeval (s 0) ∉ W' ∧ ∀ᶠ τ in 𝓝 0, (s τ ∈ G.aMemIntermediateField.X ∧ G.mvPolynomialEqAeval (s τ) ∈ W ∩ submoduleSubmodule l' y') ∧
         ∀ k, totalDegreeEqAeval Θ c₀ (G.mvPolynomialEqAeval (s τ)) (i k) = totalDegreeEqAeval Θ c₀ (G.mvPolynomialEqAeval (s 0)) (i k) + τ k := by
@@ -114,7 +114,7 @@ theorem rangeMembership_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCan
     valuationStrictBound p.1.1 p.2.1 '' submoduleSubmodule l y) isOpen_ball ((convex_ball _ _).isConnected ⟨_, mem_ball_self ackBound_4⟩)
     (fun w u => (analyticAtGt_34 G (b1Impl w u).1).comp (b w u).1) (Set.image_subset_iff.2 fun w u => (b1Impl w u).2.1) (Set.countable_range _)
     (Set.forall_mem_range.2 fun p => (tr p).imp fun _ h => ⟨_, h.1, h.2.2.1⟩) ⟨argumentInProof_399, mem_ball_self ackBound_4, mem_of_superset (ball_mem_nhds _ ackBound_4)
-      fun w u => (evalEqFderiv (b2Impl w u)).elim fun γ ⟨c1, δ, c2, z, c3Impl, ofNatCond⟩ => ⟨_, ⟨(⟨γ, c1⟩, ⟨δ, c2⟩), rfl⟩, z, c3Impl, ofNatCond.symm⟩⟩
+      fun w u => (argumentInProof_463 (b2Impl w u)).elim fun γ ⟨c1, δ, c2, z, c3Impl, ofNatCond⟩ => ⟨_, ⟨(⟨γ, c1⟩, ⟨δ, c2⟩), rfl⟩, z, c3Impl, ofNatCond.symm⟩⟩
   obtain ⟨l', c1, -, c2, c3Impl, -⟩ := tr p
   obtain ⟨w, w1Impl, w2Impl⟩ := _root_.mem_closure_iff.1 (PureShimura.AutomorphicForms.IntermediateFieldAdjoinCondition.mvPolynomialDistinct_7 intermediateFieldFrame argumentInProof_399) _ isOpen_ball (mem_ball_self ackBound_4)
   refine ⟨l', _, c1, c3Impl, c2.ge.trans (Set.image_subset_iff.2 fun z u => ⟨_, p.1.2, _, p.2.2, z, u, rfl⟩), i, fun τ => σ (w + τ),

@@ -41,10 +41,10 @@ theorem elimCard_6 {W : FlipCondition D.n ℚ_[l]} {δ : FlipCondition D.n ℚ} 
 theorem nlImpl (j : ℕ) : ‖(l : ℚ_[l])‖ ^ j = ((l : ℝ) ^ j)⁻¹ := by rw [Padic.norm_p, inv_pow]
 theorem addBound_87 {u} (h : C.SrcTgtCoreConditionToRData σ.1 y y u) : subfieldInProof_3 u (R.ϱ l σ) := fun j a b => by
   simpa [canonicalHeights_3, isAlgebraicIff] using (R.lim σ u h l).2 (l ^ j) (pow_pos (Fact.out : l.Prime).pos j) a b
-variable (logLeNatAbs : EncArrCondition) (P : valuationSubringInProof l)
-include logLeNatAbs
+variable (argumentInProof_481 : EncArrCondition) (P : valuationSubringInProof l)
+include argumentInProof_481
 theorem mBound_23 {m} (h : ∀ τ ∈ K R (l ^ 2), ev R P.j τ ≤ m) : ∀ b ∈ canonicalHeights_2 C k y P, mvPolynomialXCharpoly (ad D.L ℂ b) ≤ m := fun b p => by
-  refine (logLeNatAbs l _ P.j).2.2 ((K R (l ^ 2)).toSubmonoid.map (R.ϱ l)) m (by rintro _ ⟨τ, q, rfl⟩; exact h τ q) (matrixInProof_14 D.L ℂ b)
+  refine (argumentInProof_481 l _ P.j).2.2 ((K R (l ^ 2)).toSubmonoid.map (R.ϱ l)) m (by rintro _ ⟨τ, q, rfl⟩; exact h τ q) (matrixInProof_14 D.L ℂ b)
     (Submodule.mem_comap.1 (Submodule.span_le.2 ?_ p))
   rintro _ ⟨u, g, x, ⟨τ, t, mk⟩, a, b, rfl⟩
   obtain rfl : g = R.ϱ l ⟨τ, matrixIff_2.2 t⟩ := Matrix.ext fun r s => eq_of_norm_sub_le_zero (ge_of_tendsto'
@@ -60,7 +60,7 @@ theorem mBound_23 {m} (h : ∀ τ ∈ K R (l ^ 2), ev R P.j τ ≤ m) : ∀ b �
 theorem canonicalHeightsPos (log : SpecialClosureComplexity.EncArrCondition) (h : σ ∈ K R (l ^ 2)) : ∃ m, 0 < m ∧ ∃ a ∈ canonicalHeights_2 C k y P, ad D.L ℂ a ∈ adjoin ℂ {(R.ϱ l (σ ^ m)).map P.j} ∧
     (R.ϱ l (σ ^ m)).map P.j ∈ adjoin ℂ {ad D.L ℂ a} := by
   obtain ⟨a, m, o, t⟩ := (log _ _ l _ ⟨_, D.mem⟩ (isNonarchimedeanFactorial R l σ)).1
-  obtain ⟨g1, g2, -⟩ := logLeNatAbs l (Fin D.n) P.j
+  obtain ⟨g1, g2, -⟩ := argumentInProof_481 l (Fin D.n) P.j
   obtain ⟨A, q⟩ := g1 _ (nlImpl (l := l) 2 ▸ primeAbel h)
   replace q := (g2 _ _ q).2.1 m
   simp only [pow_mul] at t
@@ -186,7 +186,7 @@ theorem subMembershipLeAck (I K a b b' c c' n : ℕ) : ∃ e : ℕ, ∀ X J d s 
     have p := p.trans (powMulPowLePowLeft (addLePow_6 x (addLePow_6 x (addLePow_6 x (powAddMulLeMul x (J.trans (powBoundInProof_41 x I)) d) (addLePow_6 x s (addLePow_6 x t (addLePow_6 x t' (u.trans (powBoundInProof_41 x K))))))
       (one_le_two.trans x')) x') c)
     powAddMulLeMul x p (B.trans (powMulPowLePowLeft (powAddMulLeMul x x' (powAddMulLeMul x (N.trans (powMulPowLePowLeft p c')) (N'.trans (powMulPowLePowLeft p c')))) n))⟩
-theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (logLeNatAbs : EncArrCondition) (mvPolynomialIffValuation : ValuationSubringComapCondition) (injectiveIdentity : CastGtCardCondition) (addBoundLieClosure_2 : CanonicalHeightsLieCondition S)
+theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (argumentInProof_481 : EncArrCondition) (mvPolynomialIffValuation : ValuationSubringComapCondition) (injectiveIdentity : CastGtCardCondition) (addBoundLieClosure_2 : CanonicalHeightsLieCondition S)
     (gen : SubfieldSubringCondition S) : TorsionPointsIsOfFinAddOrder S := fun D U₀ s => by
   obtain ⟨r₀, _, r2, factorialBound⟩ := x.prodEqZero.1 D U₀ s
   obtain ⟨c, c', ζ, c0, az, prodEqZero⟩ := x.prodEqZero.2.1 D (topInProof_11 s) r₀ r2
@@ -259,10 +259,10 @@ theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : 
   obtain ⟨W', -, submoduleInProof_20, -, mvPolynomialEval, -⟩ := t 3 (by omega)
   obtain ⟨T, ε, v1, v2, v3, gLePow, argumentInProof_181, v6⟩ := hCardEqPolynomialIdentity_2 l P W lp w1Impl.1.1 w1Impl.2.1 w1Impl.2.2
   obtain ⟨m, o, -, h⟩ := Subgroup.exists_pow_mem_of_index_ne_zero (indexDistinct R (pow_pos (Fact.out : l.Prime).pos 2)).1 (σ ^ (c * f))
-  obtain ⟨m', o', A, q1Impl, q2Impl, q3Impl⟩ := canonicalHeightsPos logLeNatAbs P log h
+  obtain ⟨m', o', A, q1Impl, q2Impl, q3Impl⟩ := canonicalHeightsPos argumentInProof_481 P log h
   rw [← pow_mul, ← pow_mul] at q2Impl q3Impl
   replace q2Impl := nMemAdjoin (v6 _ (pow_mem (kMembership (Rat.castHom ℂ) e2) _) _ (semiconjByMatrix P.j submoduleExpSym (m * m'))) q2Impl
-  have valuationBound := mBound_23 logLeNatAbs P (mBound_20 natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x s hy R i.j hi hh ackBound_3 l P.j)
+  have valuationBound := mBound_23 argumentInProof_481 P (mBound_20 natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x s hy R i.j hi hh ackBound_3 l P.j)
   rw [← uniformPoints_5 i.j oneLtValuation (monotoneLe_2 (dvd_mul_right _ _) m1) (mul_pos (mul_pos c0 pairIdentity) (mul_pos o o')), elimCard_6 _ submoduleInProof_20 mvPolynomialEval, ← elimCard_6 P.j w1Impl submoduleExpSym] at valuationBound
   rw [← (addBoundLieClosure_2 D y k₀ l P hi).2.2 k kkImpl inferInstance] at q1Impl valuationBound
   obtain ⟨⟨𝔢, U, de⟩, s1, s2, -⟩ := injectiveIdentity y hi.1
@@ -270,14 +270,14 @@ theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : 
   obtain ⟨k1Impl, k2Impl, -⟩ := gen D y k l P hi' U 𝔢 de
   obtain ⟨divisorsInProof_3, z1Impl, z2Impl, powMemAddSubmonoid⟩ := xMemIntegralBound_3 hu constantCoeffEqAdd rfl k1Impl k2Impl s1 s2 q1Impl (v1.subringLinearMap q2Impl) fun b q => (valuationBound b q).trans (spectrumBound_2 q3Impl)
   exact ⟨ε, ⟨v2, v3, divisorsInProof_3, z1Impl, z2Impl, fun s q => argumentInProof_181 _ (nMemAdjoin q2Impl (powMemAddSubmonoid s q))⟩, gLePow⟩
-theorem topSubmoduleCondition_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (w : LieAlgebraIsKillingCondition) (r : IsAlgClosedSubmoduleCondition_2) (fx : NumberFieldSubringCondition) (logLeNatAbs : EncArrCondition) (pr : DifferentiableBoundCondition)
+theorem topSubmoduleCondition_2 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (w : LieAlgebraIsKillingCondition) (r : IsAlgClosedSubmoduleCondition_2) (fx : NumberFieldSubringCondition) (argumentInProof_481 : EncArrCondition) (pr : DifferentiableBoundCondition)
     (lc : FrameConditionCondition) (pl : ValuationSubringComapCondition) (injectiveIdentity : CastGtCardCondition) (re : SubfieldOverCondition) (sp : SubmoduleAdjoinCondition) (coeffIffRange : CoreConditionCondition) (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) (cjImpl : LieValuationPrimesCondition_2) (primeInProof : YUCondition) (t1 : CoreConditionSpanInsertCondition) (en : Top.MatrixSubmoduleCondition_3)
     (s0 : AdelicGaloisAction.DerivationCondition_3) (tendstoGtAtTop : TopCanonicalHeightsCondition S) (rk : SpecialClosureComplexity.SubalgebraPrimeCondition_2 S) (mvPolynomialSubring : E.subalgebraInProof_25 S) (a : SubgroupZModYUConditionCondition S) (b : YUConditionSubgroupZModCondition S) (g : SubgroupZModDerivationCondition S) (f : CompleteSpaceCondition_2 S) (c : ExtCondition S)
     (l : SubgroupZModSubalgebraCondition_2 S) (e : FullConditionSubmonoidCondition S) : Top.SubmoduleCondition_17 S :=
   have a := a w pr coeffIffRange submoduleInProof_36
-  have b := b logLeNatAbs cjImpl primeInProof t1 submoduleInProof_36 en tendstoGtAtTop
-  have g := g w r fx logLeNatAbs pl injectiveIdentity re sp coeffIffRange s0 x.prodEqZero.2.2.2.1 rk a b
-  have t := tor natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x a2 log fullCondition_66 powMemIdeal mk logLeNatAbs pl injectiveIdentity b g
+  have b := b argumentInProof_481 cjImpl primeInProof t1 submoduleInProof_36 en tendstoGtAtTop
+  have g := g w r fx argumentInProof_481 pl injectiveIdentity re sp coeffIffRange s0 x.prodEqZero.2.2.2.1 rk a b
+  have t := tor natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x a2 log fullCondition_66 powMemIdeal mk argumentInProof_481 pl injectiveIdentity b g
   e injectiveIdentity mvPolynomialSubring (c pl injectiveIdentity t) (l pl injectiveIdentity re sp lc submoduleInProof_36 mvPolynomialSubring a g t (f w pl g t))
 
 end PureShimura.MatrixLieAlgebras.subringInProof_7

@@ -108,10 +108,10 @@ theorem rangeEqIdeal (H : MvPolynomialEvalCondition_2) (G : NormedAddCommGroupNo
     rw [map_smul K₀.ι, hf, hf, map_smul K.ι]
     funext x
     simp only [natDegreeNeEval_2, Pi.smul_apply, map_smul])
-  obtain ⟨m, c, A, hA, evalEqFderiv⟩ := valuationIdentity_6 H Z
+  obtain ⟨m, c, A, hA, argumentInProof_463⟩ := valuationIdentity_6 H Z
   obtain ⟨C, hC⟩ := (H.hMap_22 n V G Z₀ K₀).2.2.2.1 m (fun l => pNeNatDegree_2 Φ (c l)) A
     (fun l => ⟨b _ (hA l).1, (hA l).2.1, (hA l).2.2.trans (targetIdentity_3 Φ (c l)).ge⟩)
-    fun x => (evalEqFderiv (Φ x)).imp fun l h => ⟨sourceIff_3.2 h.1, h.2⟩
+    fun x => (argumentInProof_463 (Φ x)).imp fun l h => ⟨sourceIff_3.2 h.1, h.2⟩
   choose D D0Impl hD using fun l => (H.hMap_22 n V G Z K).2.2.1 (c l) (A l) (hA l).1 (hA l).2.1 (hA l).2.2
   have valuationLePow : ∀ s, ‖f s‖ ≤ Real.sqrt (|C| * ∑ l, D l) * ‖s‖ := fun s => by
     refine logHeightBound (norm_nonneg s) (fun l => integral_nonneg fun y => sq_nonneg _) D0Impl (hC (f s)) fun l => ?_
@@ -125,7 +125,7 @@ theorem rangeEqIdeal (H : MvPolynomialEvalCondition_2) (G : NormedAddCommGroupNo
   have v₁ := K.integralIdentity.1
   refine ((H.repCondition n V G Z₀ K₀).2.2.2.2.2.2.2.1 _ _).trans (Eq.trans ?_ ((H.repCondition n V G Z K).2.2.2.2.2.2.2.1 _ _).symm)
   refine measurableSetLeVolume K₀.μ K.μ Φ Φ.continuous (fun l => (c l).source) (fun l => (c l).open_source)
-    (fun z => (evalEqFderiv z).imp fun l h => h.1) p₀.1 p.1 fun l B hB mBImpl => ?_
+    (fun z => (argumentInProof_463 z).imp fun l h => h.1) p₀.1 p.1 fun l B hB mBImpl => ?_
   refine (p₀.2 _ K₀.integralIdentity (pNeNatDegree_2 Φ (c l)) (b _ (hA l).1) (Φ ⁻¹' B) (fun x hx => sourceIff_3.2 (hB hx)) (Φ.continuous.measurable mBImpl)).trans
     (Eq.trans ?_ (p.2 _ K.integralIdentity (c l) (hA l).1 B hB mBImpl).symm)
   rw [memPreimageApplySymmApplyEq]

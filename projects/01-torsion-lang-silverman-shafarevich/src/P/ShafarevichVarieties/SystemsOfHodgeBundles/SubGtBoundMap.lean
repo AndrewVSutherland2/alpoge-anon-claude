@@ -109,9 +109,9 @@ theorem sMemEval [FiniteDimensional ℂ B] (rationalPointAlgebraicNumbersMem : N
   have hMonoConditionEqInl : ∀ t ∈ O, ∀ k, Or (degreeOfEqMinpoly n k (U t * N t * U' t)) (linearMapIff n k (U t * N t * U' t)) := fun t ht => supportIdentity (valueEqZero_22 t ht).1
   have gp : ∀ k, ∀ᶠ t in 𝓝 s, subgroupInProof_4 (G k t) (linearMapIff n k (U t * N t * U' t)) (linearMapIff n k (N s)) := fun k =>
     (G2 k).mono fun t a => ⟨a.2.1, a.2.2.1, a.2.2.2.1, a.2.2.2.2.1⟩
-  have fromBlocksIdentity := fun k => ((gp k).and ((gp (k + 1)).and ev)).mono fun t c =>
+  have argumentInProof_473 := fun k => ((gp k).and ((gp (k + 1)).and ev)).mono fun t c =>
     detEqFromCols (G₁ := G (k + 1) t) (sqrtInProof_6 k) (hMonoConditionEqInl t c.2.2 k) c.1 (by rw [← sc, ← sc]; exact c.2.1)
-  have al := (eventually_all_finset (range (n + 1))).2 fun k _ => fromBlocksIdentity k
+  have al := (eventually_all_finset (range (n + 1))).2 fun k _ => argumentInProof_473 k
   obtain ⟨sp, sσ⟩ := starIdentity_70 (n := n) L (h.grImpl s hs).2
   have fl : ∀ t ∈ O, ∀ k, mvPolynomialPolynomial_3 n (N s) * degreeOfEqMinpoly n k (U t * N t * U' t) = (-1 : ℂ) ^ k • (star (U' t) * degreeOfEqMinpoly n k (N t) * U' t) :=
     fun t ht k => by
@@ -175,7 +175,7 @@ theorem sMemEval [FiniteDimensional ℂ B] (rationalPointAlgebraicNumbersMem : N
       (by simp only [linearMapIff, mul_sum, sum_mul, cp])
       (fun t => ((lamIdentity s hs).2.2.2.2.2.2.1 _ (w t)).2.2) (fun t => ((lamIdentity s hs).2.2.2.2.2.2.2.1 _ (w' t)).2.2)
       (fun t => by simpa only [star_mul, sp, sF, mul_assoc] using congrArg star (addEqMul_76 L (h.grImpl s hs).1 (w t) k).2) (by
-        filter_upwards [fromBlocksIdentity k, gp k, ev] with t a b ht
+        filter_upwards [argumentInProof_473 k, gp k, ev] with t a b ht
         refine ⟨by rw [← mul_assoc, a.1, (sqrtInProof_6 k).pp], by rw [← mul_assoc, a.2.1, (sqrtInProof_6 k).matrixMvPolynomial_3], b.GP, b.AddSubmonoidAevalCondition, (hMonoConditionEqInl t ht k).hcoordEachInl, ?_⟩
         have : star (mvPolynomialPolynomial_3 n (N s) * linearMapIff n k (U t * N t * U' t)) = mvPolynomialPolynomial_3 n (N s) * linearMapIff n k (U t * N t * U' t) := by
           rw [linearMapIff, mul_sum, star_sum]

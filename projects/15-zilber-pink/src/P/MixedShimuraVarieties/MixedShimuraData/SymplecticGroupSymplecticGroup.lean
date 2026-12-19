@@ -105,10 +105,10 @@ theorem valuationStrictBound (l : ComplexStructureFacts) (M1Impl : SubringSubalg
       module
 
 theorem injColIdentity (l : ComplexStructureFacts) (M1Impl : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSymmCondition) (NumberFieldValuationCondition : DetMatrixCondition)
-    (ce : ∀ g (X : matrixSymplecticGroup g ℝ), X * X = -1 → (-(J (Fin g) ℝ * X)).PosDef → ∃ τ ∈ pNeEval g, ofRealIdentity τ = X) (toAffinePoint : PrimeMatrixCondition) (pts : FamIsAlgClosedCondition) : ValuationSubringMvPolynomial_6 := by
+    (ce : ∀ g (X : matrixSymplecticGroup g ℝ), X * X = -1 → (-(J (Fin g) ℝ * X)).PosDef → ∃ τ ∈ pNeEval g, ofRealIdentity τ = X) (toAffinePoint : PrimeMatrixCondition) (argumentInProof_498 : FamIsAlgClosedCondition) : ValuationSubringMvPolynomial_6 := by
   intro n g r 𝔲 D ρ T₀ μ₀ P h₀
   obtain ⟨inj, mulMemLinearMap, colIdentity, -, -, g2⟩ := toAffinePoint n g r 𝔲 D ρ P ℝ
-  have argumentInProof_167 := (pts n g r 𝔲 D ρ T₀ μ₀ P h₀).2
+  have argumentInProof_167 := (argumentInProof_498 n g r 𝔲 D ρ T₀ μ₀ P h₀).2
   have keep : ∀ p a, AdImpl ρ ℝ p a → ∀ μ ∈ hermitianDomain D μ₀, a.map ofReal *ᵥ μ ∈ hermitianDomain D μ₀ := fun p a A μ m => by
     obtain ⟨γ, s, b, c, cs, rfl⟩ := (((M2 g r).1 ℝ).1 p).1 ⟨A.1, A.2.1⟩
     obtain ⟨T, h⟩ := (argumentInProof_167 μ).1 m
@@ -118,7 +118,7 @@ theorem injColIdentity (l : ComplexStructureFacts) (M1Impl : SubringSubalgebraCo
       have := q2Impl.conjTranspose_mul_mul_same (B := γ⁻¹) (mulVec_injective_iff_isUnit.2 (.of_mul_eq_one _ (i2Impl s)))
       rwa [conjTranspose_eq_transpose_of_trivial, SiegelModularVarieties.matrixInProof_17, mul_neg, neg_mul, ← mul_assoc, ← symInProof s, mul_assoc (J _ _), mul_assoc (J _ _)] at this)
     exact (argumentInProof_167 _).2 ⟨_, valuationStrictBound l M1Impl M2 M3Impl NumberFieldValuationCondition s cs A h t e⟩
-  have subMembership : ∀ T μ, ComplexStructureMatches ρ T μ → finrankLeMinpoly ρ ℝ (ad D.L ℝ (xiImpl μ) *ᵥ ofRealMulVec μ) = analyticAtIdentity 0 0 0 ((4 : ℝ) • (ssImpl T).map im) := fun T μ h => by
+  have argumentInProof_508 : ∀ T μ, ComplexStructureMatches ρ T μ → finrankLeMinpoly ρ ℝ (ad D.L ℝ (xiImpl μ) *ᵥ ofRealMulVec μ) = analyticAtIdentity 0 0 0 ((4 : ℝ) • (ssImpl T).map im) := fun T μ h => by
     obtain ⟨m, x, y⟩ := (iffComplexStructureMatchesSmul M1Impl NumberFieldValuationCondition).1 h
     rw [colIdentity, x, y, subringSubalgebra_5, subringInProof_86, ((M1Impl g r).1 ℝ _ _ 0 _ _ _ _ _ _).2.2.2.2 spanIdentity_13 ((l g).1 (rankLeMinpoly T) m.2).2.1, transposeNegMatrixEq]
     congr 1
@@ -169,8 +169,8 @@ theorem injColIdentity (l : ComplexStructureFacts) (M1Impl : SubringSubalgebraCo
     have := valuationStrictBound l M1Impl M2 M3Impl NumberFieldValuationCondition s cs A h h₀.1.2 f
     erw [evalIdentity, polynomialEqMvPolynomial, ((M3Impl g r).1 _ h₀.1).1] at this
     exact ⟨_, _, A, (toAffinePoint n g r 𝔲 D ρ P ℂ).1 (smul_right_injective _ (mul_ne_zero two_ne_zero I_ne_zero) (this.2.symm.trans h₀.2))⟩
-  · have e := subMembership _ _ h'
-    rw [ofRealIdentity_39, ofRealIdentity_38, mulVec_mulVec, ← A.2.1, ← mulVec_mulVec, A.2.2.1 _ ((g2 _).2 ⟨_, subMembership _ _ h⟩), subMembership _ _ h] at e
+  · have e := argumentInProof_508 _ _ h'
+    rw [ofRealIdentity_39, ofRealIdentity_38, mulVec_mulVec, ← A.2.1, ← mulVec_mulVec, A.2.2.1 _ ((g2 _).2 ⟨_, argumentInProof_508 _ _ h⟩), argumentInProof_508 _ _ h] at e
     exact smul_right_injective _ four_ne_zero (((M1Impl g r).1 ℝ _ _ 0 _ _ _ _ _ _).2.1.1 e).2.2.2.symm
 
 end MixedShimura.SiegelModel.subringInProof_7

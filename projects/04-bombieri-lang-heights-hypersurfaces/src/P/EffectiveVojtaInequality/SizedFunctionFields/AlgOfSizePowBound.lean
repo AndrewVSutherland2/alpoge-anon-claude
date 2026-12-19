@@ -11,7 +11,7 @@ open AbcStatement NumberField MvPolynomial Arithmetic.V.PairForm Arithmetic.V.Pa
 open Arithmetic.WittVectorMethod.NumberFieldSide (supportCoeff supportCoeffBound_3 supportCoeffIdentity supportCoeffLeNatAbs supportCoeffBound supportCoeffBound_5
   supportCoeffBound_2 supportCoeffBound_7 supportCoeffEqOne)
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ}
 
 private theorem mulLePow_3 (hG : IsGrowthFunction G) (b : ℕ) : 4 * b + 4 ≤ G b ∧ 2 ^ b ≤ G b ∧ 3 ≤ G b := by
@@ -42,7 +42,7 @@ private theorem powBoundInProof_120 (hG : IsGrowthFunction G) {b : ℕ} (hb : 1 
     _ = (a + 2) ^ 7 := by ring
     _ ≤ G a := h7.trans (hG.2 a)
 
-end CoeffCondition
+end Auxiliary
 
 section PairFilterLogUpdateCommData
 

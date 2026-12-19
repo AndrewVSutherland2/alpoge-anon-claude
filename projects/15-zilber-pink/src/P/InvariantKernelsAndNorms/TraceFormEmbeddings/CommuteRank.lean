@@ -65,7 +65,7 @@ theorem mulIdentity_235 (s : aᵀ * Q = -(Q * a)) (u : IsUnit a) (subalgebraMatr
   have e' : Q * T = Eᵀ * Q * E + (1 - N)ᵀ * Q * (1 - N) := by simp only [e, mul_add, mul_assoc, mul_nonsing_inv_cancel_left _ _ d]
   have gam_2 : ∀ y ∈ Algebra.adjoin ℝ {T}, Commute a y := fun y h => Algebra.commute_of_mem_adjoin_singleton_of_commute h
     (e ▸ ((ad E subalgebraMatrixOfReal).mul_right subalgebraMatrixOfReal).add_right ((ad _ c1).mul_right c1))
-  obtain ⟨f, memSupportIffCoeffSum, rangeIdentity_3, z, y, my, sqrtInProof_4⟩ := SymplecticEmbeddings.mulEqCard T
+  obtain ⟨f, memSupportIffCoeffSum, argumentInProof_500, z, y, my, sqrtInProof_4⟩ := SymplecticEmbeddings.mulEqCard T
   have z1Impl : ∀ (k : ℕ) (F : M m ℝ), T ^ k * F = 0 → T * F = 0 := fun k => by
     induction k with
     | zero => exact fun F h => by rw [← one_mul F, ← pow_zero T, h, mul_zero]

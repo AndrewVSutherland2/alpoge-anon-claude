@@ -43,11 +43,11 @@ theorem ackInProof_3 (key : hImageDisjoint) (lv : SubringSubCondition) (par : Su
     (V : Set (Pt g)) (hV : Sub M V) (he : MvPolynomialEvalCondition_10 Set.univ M (algDim M V) (e : ℕ) V) : MvPolynomialUnivCondition_2 M (ack 6 (e + M + 40)) V := by
   obtain ⟨bM, intermediateFieldInProof_7⟩ := containsSpecialLinearLeM hM hd
   have powBoundCastInjective : IsLarge (e + M) := bM.mono (Nat.le_add_left _ _)
-  have rangeMeasure : ∀ {k}, A 0 (e + M) k e := A.subInProof_2 (Nat.le_add_right _ _)
+  have argumentInProof_501 : ∀ {k}, A 0 (e + M) k e := A.subInProof_2 (Nat.le_add_right _ _)
   have xM : ∀ {k}, A 0 (e + M) k M := A.subInProof_2 (Nat.le_add_left _ _)
   have mulIdentity_50 : ∀ {k}, A 0 (e + M) k g := A.subInProof_2 (intermediateFieldInProof_7.trans (Nat.le_add_left _ _))
   have hAddEqAckBound : A 0 (e + M) 2 (evalGtIdentity g M e) := A.analyticAtIdentity powBoundCastInjective (Le.mul (Le.pow (Le.subInProof_2 xM) (Le.mul Le.of_le_65536 (Le.subInProof_2 mulIdentity_50)))
-    (Le.pow (Le.add (Le.subInProof_2 rangeMeasure) Le.of_le_65536) (Le.add (Le.pow (Le.subInProof_2 xM) (Le.mul Le.of_le_65536 (Le.subInProof_2 mulIdentity_50))) Le.of_le_65536)))
+    (Le.pow (Le.add (Le.subInProof_2 argumentInProof_501) Le.of_le_65536) (Le.add (Le.pow (Le.subInProof_2 xM) (Le.mul Le.of_le_65536 (Le.subInProof_2 mulIdentity_50))) Le.of_le_65536)))
   generalize hμ : evalGtIdentity g M e = μ at hAddEqAckBound
   obtain ⟨j, hj⟩ : ∃ j, j = μ + 4 * g ^ 2 + 1 := ⟨_, rfl⟩
   have xj : A 0 (e + M) 4 j := hj ▸ A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.subInProof_2 hAddEqAckBound) (Le.mul Le.of_le_65536 (Le.pow (Le.subInProof_2 mulIdentity_50) Le.of_le_65536))) Le.of_le_65536)
@@ -63,19 +63,19 @@ theorem ackInProof_3 (key : hImageDisjoint) (lv : SubringSubCondition) (par : Su
   have analyticAtInProof := (completeSpaceCoeMemConnected.1 g M 0 hM hd).1
   have l1 := (completeSpaceCoeMemConnected.1 g N 0 hN (hd.trans d1)).1
   obtain ⟨V', s1, s2, s3Impl, s4Impl⟩ := lv g M N V analyticAtInProof l1 d1 hV
-  obtain ⟨l2Impl, -, mvPolynomialLeFinrank⟩ := completeSpaceCoeMemConnected.1 (j * g) N (E 1 (ack (0 + 6) (e + M + 13))) hN d2
+  obtain ⟨l2Impl, -, argumentInProof_491⟩ := completeSpaceCoeMemConnected.1 (j * g) N (E 1 (ack (0 + 6) (e + M + 13))) hN d2
   have p := par g j M N e _ V V' analyticAtInProof l1 l2Impl d1 (A.factorialBound powBoundCastInjective) (xj.mono (k' := 13)) hExpEqBy_5.mono x2Impl (hμ ▸ hAddEqAckBound.mono) hV s1 s2 he
   have hAckEqExpIdentity : A 0 (e + M) 15 (E 1 (ack (0 + 6) (e + M + 13))) := A.expIdentity_5 powBoundCastInjective le_rfl
-  generalize E 1 (ack (0 + 6) (e + M + 13)) = δ at mvPolynomialLeFinrank p hAckEqExpIdentity
+  generalize E 1 (ack (0 + 6) (e + M + 13)) = δ at argumentInProof_491 p hAckEqExpIdentity
   have hAddEqLeAddLeft_2 : A 0 (e + M) 14 (ackermannBound N) := (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.subInProof_2 hExpEqBy_5) Le.of_le_65536)).polynomialIdentityAckLeAck
   have hPowIdentity_322 : A 0 (e + M) 19 (submoduleInProof (j * g) N δ 1) :=
     A.mapDomainEqDegree powBoundCastInjective (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.mul Le.of_le_65536 (Le.pow (Le.subInProof_2 aevalInProof_93.mono) Le.of_le_65536)) Le.of_le_65536))
       (A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.subInProof_2 hAckEqExpIdentity) Le.of_le_65536) (Le.subInProof_2 hAddEqLeAddLeft_2.mono)))
   rw [hμ, ← s3Impl] at p
-  have k := key g j N μ δ _ _ V' l1 l2Impl (A.factorialBound powBoundCastInjective) (powBoundInProof_2.mono (k' := 19)) hPowIdentity_322 (by omega) s1 mvPolynomialLeFinrank p
+  have k := key g j N μ δ _ _ V' l1 l2Impl (A.factorialBound powBoundCastInjective) (powBoundInProof_2.mono (k' := 19)) hPowIdentity_322 (by omega) s1 argumentInProof_491 p
   have commuteIdentity : A 0 (e + M) 23 (E 2 (ack (0 + 6) (e + M + 19))) := by
     rw [← addIdentity_3 1 1]; exact A.E1Impl powBoundCastInjective (A.expIdentity_5 powBoundCastInjective le_rfl)
-  exact (down g M N e _ V V' analyticAtInProof l1 d1 (A.factorialBound powBoundCastInjective) (hExpEqBy_5.mono (k' := 23)) x2Impl.mono rangeMeasure hV s1 s2 s4Impl he (k.mono commuteIdentity)).mono
+  exact (down g M N e _ V V' analyticAtInProof l1 d1 (A.factorialBound powBoundCastInjective) (hExpEqBy_5.mono (k' := 23)) x2Impl.mono argumentInProof_501 hV s1 s2 s4Impl he (k.mono commuteIdentity)).mono
     (A.expIdentity_5 powBoundCastInjective le_rfl).mono
 
 theorem top : HImageDisjointAckConditionCondition := by

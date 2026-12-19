@@ -78,7 +78,7 @@ theorem isAlgebraicFieldIsAlgebraicMap : SmoothHypersurfacesBGtSummandData → C
     exact (z₀ i).1
   have hτ := primrecGtUnpair_2 F M A₀ hMap_304 fr M0 (fun g m => subalgebraExpSym (s' m)) i₀ fun w e => by
     obtain ⟨O, spanInProof_21, elimInr_5⟩ := ring lieLeNorm supportEqUpdate w
-    obtain ⟨y, subIsSymm, ny, ⟨gy, l, existsCastSubmatrix⟩, eyImpl⟩ := hvImpl O fun g m => (spanInProof_21 g).2 ⟨argumentInProof_165 (sU m), hM w e g m⟩
+    obtain ⟨y, subIsSymm, ny, ⟨gy, l, argumentInProof_466⟩, eyImpl⟩ := hvImpl O fun g m => (spanInProof_21 g).2 ⟨argumentInProof_165 (sU m), hM w e g m⟩
     obtain ⟨A, e, iA, dA, onePointSubfield, xA⟩ := L y subIsSymm ny eyImpl
     have ofApplyExtIffEq := fun i => (spanInProof_21 _).1 (gy i)
     refine ⟨A, e, iA, dA, fun g m => ?_, fun i => ⟨(xA i (ofApplyExtIffEq i).1).1, by rw [(xA i (ofApplyExtIffEq i).1).2]; exact (ofApplyExtIffEq i).2⟩, l, ?_⟩
@@ -86,7 +86,7 @@ theorem isAlgebraicFieldIsAlgebraicMap : SmoothHypersurfacesBGtSummandData → C
       exact ⟨(onePointSubfield i).1, (onePointSubfield i).2.trans (z₀ i).2.symm⟩
     · have o : e ∘ x = ev ∘ y := funext fun i => (xA i (ofApplyExtIffEq i).1).2
       rw [o, ← (mvPolynomialIdentity_35 lieLeNorm (fun i => (ofApplyExtIffEq i).1) _).2]
-      exact elimInr_5 _ existsCastSubmatrix
+      exact elimInr_5 _ argumentInProof_466
   rintro (i | g)
   · refine ((congrArg logHeight₁ (z₀ i).2).ge.trans (h' F A₀ hMap_304 subalgebraExpSym i₀ _ (idealEqTop i))).trans
       ((normStrictBound_2 hValueNonneg_32 tendstoGtAtTop fr' D0Impl S0 ?_).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) P0))

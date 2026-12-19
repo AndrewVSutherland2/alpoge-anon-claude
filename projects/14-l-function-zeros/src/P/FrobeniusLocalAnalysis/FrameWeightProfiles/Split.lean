@@ -30,24 +30,24 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 theorem split (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
-    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
+    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (argumentInProof_458 : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
-      E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
+      E.CardInfinitePlaceCondition infinitePlaceInProof argumentInProof_458 m q q' X Xb →
     ∀ f : κ → LocalResolutionData.MvPolynomialSubringCondition L, (∀ k τ j, f k τ j ≤ m) →
-      (∀ k k', k ≠ k' → detEqFromCols k = detEqFromCols k' → ∀ τ j, f k τ j ≠ 0 → f k' τ j = 0) →
-    ∀ (r N : ℕ), (∀ b V, E.univRange (LocalResolutionData.univFilter_19 detEqFromCols f b) V ≤ r) →
+      (∀ k k', k ≠ k' → argumentInProof_458 k = argumentInProof_458 k' → ∀ τ j, f k τ j ≠ 0 → f k' τ j = 0) →
+    ∀ (r N : ℕ), (∀ b V, E.univRange (LocalResolutionData.univFilter_19 argumentInProof_458 f b) V ≤ r) →
       (r : ℝ) ≤ E.Z ^ 3 → E.NumberFieldCloseLogHeightSetupData m r q' → q' = N * E.P ^ r → N.Coprime E.P →
-      conePairing (E.spanUniv_21 detEqFromCols f q' Xb ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb) (E.submoduleInProof_159 detEqFromCols N X Xb) ≤ E.cardLog κ q + (E.Z ^ k)⁻¹ := by
+      conePairing (E.spanUniv_21 argumentInProof_458 f q' Xb ⊞₂ E.shiftedEntropyFiltration argumentInProof_458 X Xb) (E.submoduleInProof_159 argumentInProof_458 N X Xb) ≤ E.cardLog κ q + (E.Z ^ k)⁻¹ := by
   intro infinitePlaceInProof k
   obtain ⟨k', c₁, h₁⟩ := LocalResolutionData.localResolutionDataNeZero_3 (L := L) infinitePlaceInProof k
   obtain ⟨c₂, h₂⟩ := LocalResolutionData.localResolutionDataSubring hH k'
   obtain ⟨c₃, h₃⟩ := LocalResolutionData.valuationPrimesBound (L := L) infinitePlaceInProof
   refine ⟨max c₁ (max c₂ c₃), ?_⟩
-  intro E hE ι κ _ _ _ _ detEqFromCols m q q' _ _ X Xb hF f hf hd r N ht hr hS hq hN
+  intro E hE ι κ _ _ _ _ argumentInProof_458 m q q' _ _ X Xb hF f hf hd r N ht hr hS hq hN
   have hCoeffMemExpBound : E.SubringLamCondition c₁ := hE.mono (le_max_left _ _)
   have monicInProof_35 : E.SubringLamCondition c₂ := hE.mono ((le_max_left _ _).trans (le_max_right _ _))
   have hMonoIdentity : E.SubringLamCondition c₃ := hE.mono ((le_max_right _ _).trans (le_max_right _ _))
-  have hU := (ArtinLSeries.IsGaloisProdCongrTheory.liftInProof_4 E detEqFromCols m q q' X Xb infinitePlaceInProof hF).1
+  have hU := (ArtinLSeries.IsGaloisProdCongrTheory.liftInProof_4 E argumentInProof_458 m q q' X Xb infinitePlaceInProof hF).1
   obtain ⟨hm1, realInProof_34, -, hAddBound_27, -, -, hLoc_4, -, hHnormal, -, -, -⟩ := hF
   have hmn : m ≤ E.sc.n := by exact_mod_cast realInProof_34.trans E.hZLeSc
   have hz1Impl : (1 : ℝ) ≤ E.Z := by linarith [E.hZBound]
@@ -56,7 +56,7 @@ theorem split (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
     exact NeZero.ne q' (by rw [hq, zero_mul])
   haveI : NeZero N := ⟨inlInr⟩
   set T : MixedSampleSpace → ι → expIdentity E.w.D q' := fun o b => Xb b o with hTdef
-  set T' : MixedSampleSpace → κ → expIdentity E.w.D q := fun o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o with updateInProof_23
+  set T' : MixedSampleSpace → κ → expIdentity E.w.D q := fun o k => E.submoduleExpIdentity_10 argumentInProof_458 X Xb k o with updateInProof_23
   set V : MixedSampleSpace → ι → expIdentity E.w.D N := fun o b => expIdentity_2 (E.w.linearIndependentMemSubmodule 1) N (E.w.submoduleInProof_5 1 (Xb b) o) with hVdef
   have hUp : IsUniformLocal (pairVariables T T') := hU
   have hUT : IsUniformLocal T := IsUniformLocal.computableGt hUp
@@ -71,11 +71,11 @@ theorem split (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
     simp only [hVdef]
     change expIdentity_2 (E.w.linearIndependentMemSubmodule 1) N (lieLeNorm (E.w.linearIndependentMemSubmodule 1) (Xb b ω)) = expIdentity_2 (E.w.linearIndependentMemSubmodule 1) N (lieLeNorm (E.w.linearIndependentMemSubmodule 1) (Xb b ω'))
     rw [hb]
-  set G : ι → LocalResolutionData.MvPolynomialSubringCondition L := fun b => LocalResolutionData.univFilter_19 detEqFromCols f b with hGdef
+  set G : ι → LocalResolutionData.MvPolynomialSubringCondition L := fun b => LocalResolutionData.univFilter_19 argumentInProof_458 f b with hGdef
   have hG : ∀ b τ j, G b τ j ≤ m := by
     intro b τ j
-    show ∑ k ∈ Finset.univ.filter (fun k => detEqFromCols k = b), f k τ j ≤ m
-    by_cases h0 : ∃ k₀ ∈ Finset.univ.filter (fun k => detEqFromCols k = b), f k₀ τ j ≠ 0
+    show ∑ k ∈ Finset.univ.filter (fun k => argumentInProof_458 k = b), f k τ j ≤ m
+    by_cases h0 : ∃ k₀ ∈ Finset.univ.filter (fun k => argumentInProof_458 k = b), f k₀ τ j ≠ 0
     · obtain ⟨k₀, hk₀, hNeInProof⟩ := h0
       rw [Finset.sum_eq_single_of_mem k₀ hk₀ fun k hk hkkImpl => ?_]
       · exact hf k₀ τ j
@@ -104,22 +104,22 @@ theorem split (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
     refine E.ℛ.fix (Xb b) (initInProof_2 b) hHnormal (hUbImpl b) g ?_
     funext ω
     exact congrFun (congrFun hg ω) b
-  have hOfAddIdentity : IsFixedByStabilizer T (E.spanUniv_21 detEqFromCols f q' Xb) := (submoduleMatrixIsClosed T).1.spanInProof fun b _ => hPairIdentityIdentity_6 b
+  have hOfAddIdentity : IsFixedByStabilizer T (E.spanUniv_21 argumentInProof_458 f q' Xb) := (submoduleMatrixIsClosed T).1.spanInProof fun b _ => hPairIdentityIdentity_6 b
   have cardInProof_126 := ZeroFreeHalfPlane.Field.Ext.isClosedMatrixCondition E.w.toExt
   have hMatrixConditionIdentity_3 : SmulBoxSpanDisjointUnionRightData {x : E.w.W.M.F | IsPolarToInvariants x} := ⟨by
       have h0 := matrixCondition (W := E.w.W) (Loc.of_isDeterminedBy hUT'.1 (Z' := fun _ : MixedSampleSpace => ()) (fun _ _ _ => rfl))
       rwa [valueEqZero_20] at h0, fun c x hx => cardInProof_126.2.2 c x hx, fun x hx y hy => cardInProof_126.2.1 x y hx hy⟩
-  have minpolyInProof_4 : IsPolarToInvariants (E.spanUniv_21 detEqFromCols f q' Xb) :=
+  have minpolyInProof_4 : IsPolarToInvariants (E.spanUniv_21 argumentInProof_458 f q' Xb) :=
     hMatrixConditionIdentity_3.spanInProof fun b _ => E.ℛ.topInProof_2 (Xb b) (initInProof_2 b) hHnormal (hUbImpl b)
-  have analyticAtInProof_74 : IsFixedByStabilizer T' (E.shiftedEntropyFiltration detEqFromCols X Xb) := submoduleMatrix_3 hUT'.1
-  have hAN : IsPolarToInvariants (E.shiftedEntropyFiltration detEqFromCols X Xb) := matrixCondition hUT'.1
+  have analyticAtInProof_74 : IsFixedByStabilizer T' (E.shiftedEntropyFiltration argumentInProof_458 X Xb) := submoduleMatrix_3 hUT'.1
+  have hAN : IsPolarToInvariants (E.shiftedEntropyFiltration argumentInProof_458 X Xb) := matrixCondition hUT'.1
   have hFixingSubgroup : IsFixedByStabilizer T (entropyFiltration E.w.W V) := IsFixedByStabilizer.mono (submoduleMatrix_3 hUV.1) hNormLeT_2
   have ratFunc_85 : IsPolarToInvariants (entropyFiltration E.w.W V) := matrixCondition hUV.1
   have overIndep_2 : ArithmeticProofFramework.ResidueGeometry.Indep V T' := (IsUniformLocal.pEqZero hUp).mono hNormLeT_2 (fun _ _ h => h)
-  have linkInProof_3 : E.submoduleInProof_159 detEqFromCols N X Xb = entropyFiltration E.w.W V ⊞₂ E.shiftedEntropyFiltration detEqFromCols X Xb := (entropyFiltration_pair_and_orthogonal_of_indep (W := E.w.W) overIndep_2).1
+  have linkInProof_3 : E.submoduleInProof_159 argumentInProof_458 N X Xb = entropyFiltration E.w.W V ⊞₂ E.shiftedEntropyFiltration argumentInProof_458 X Xb := (entropyFiltration_pair_and_orthogonal_of_indep (W := E.w.W) overIndep_2).1
   have hsplit := ArtinLSeries.IsGaloisProdCongrTheory.submoduleMatrix_18 E.w hUp hOfAddIdentity hFixingSubgroup analyticAtInProof_74 analyticAtInProof_74 minpolyInProof_4 ratFunc_85 hAN hAN
-  have hnA : conePairing (E.shiftedEntropyFiltration detEqFromCols X Xb) (E.shiftedEntropyFiltration detEqFromCols X Xb) = E.cardLog κ q := by
-    rw [matrixEqPow, show E.shiftedEntropyFiltration detEqFromCols X Xb = entropyFiltration E.w.W T' from rfl, LocalResolutionData.powEqLog E T' hUT',
+  have hnA : conePairing (E.shiftedEntropyFiltration argumentInProof_458 X Xb) (E.shiftedEntropyFiltration argumentInProof_458 X Xb) = E.cardLog κ q := by
+    rw [matrixEqPow, show E.shiftedEntropyFiltration argumentInProof_458 X Xb = entropyFiltration E.w.W T' from rfl, LocalResolutionData.powEqLog E T' hUT',
       LocalResolutionData.cardLog, Fintype.card_fun, Fintype.card_fun, ZMod.card]
     push_cast
     rw [Real.log_pow, Real.log_pow]
@@ -150,9 +150,9 @@ theorem split (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) :
     (entropyFiltration E.w.W V) hAddBound_27 realInProof_34 hr hSubalgebraIdentity_5 evalInProof_33 (fun _ => hS) hUT hHUT
     (fun b => by rw [ENNRealIsDenseTheory.valueEqZero_28 (fun o h => h rfl)]; linarith [E.sc.valuePos_2]) hValuationPrimesDistinct hSupportIdentity_3
     (submoduleMatrix_3 hUV.1)
-  have hred := E.S.res.matrixBound_4 (E.spanUniv_21 detEqFromCols f q' Xb) (entropyFiltration E.w.W V)
+  have hred := E.S.res.matrixBound_4 (E.spanUniv_21 argumentInProof_458 f q' Xb) (entropyFiltration E.w.W V)
   rw [linkInProof_3, hsplit.2, hnA]
-  have : conePairing (E.spanUniv_21 detEqFromCols f q' Xb) (entropyFiltration E.w.W V) ≤ (E.Z ^ k)⁻¹ := hred.trans dualInProof_86
+  have : conePairing (E.spanUniv_21 argumentInProof_458 f q' Xb) (entropyFiltration E.w.W V) ≤ (E.Z ^ k)⁻¹ := hred.trans dualInProof_86
   linarith
 
 end ArtinLSeries.ToExtPushNegTheory

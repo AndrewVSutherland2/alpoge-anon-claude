@@ -166,12 +166,12 @@ private theorem iciEqStep_3 (ha : N.up.rankMeasure {a} = 0) :
 end stabInProof_30
 
 private theorem StabStepCondition.iciIndicator {N N₀ : OppositeFiltrationPair M} (h : N.PairingsCancelOnSteps m.up) (up : m.TendstoStepCondition N.up N₀.up)
-    (totalDegreeIffEval : m.TendstoStepCondition N.down N₀.down)
+    (argumentInProof_518 : m.TendstoStepCondition N.down N₀.down)
     {a : ℝ} (ha : N₀.up.rankMeasure {a} = 0) :
     m.StabStepCondition (N.instMulIdentityCard ((Set.Ici a).indicator 1)) (N₀.instMulIdentityCard ((Set.Ici a).indicator 1)) := by
   have st : ∀ b, Stab (N.instMulIdentityCard ((Set.Ici a).indicator 1)) (m.up.step b) := fun b => stabInProof (h b) _
   refine ⟨st, squeeze_zero (fun _ => FiniteMassSubmoduleSystem.valueNonneg_36 _) (fun k => ?_)
-    (by simpa using (up a).add (totalDegreeIffEval (-a)))⟩
+    (by simpa using (up a).add (argumentInProof_518 (-a)))⟩
   refine (IciIciInterIioTheory.subLeRel_2 (iciIdentity_9 N₀ a) _).trans (add_le_add ?_ ?_)
   · rw [N₀.iciEqStep]
     refine (RealValuedLattice.relBound_3 ?_ _).trans (IciIciInterIioTheory.relBound_10 _ _)
@@ -184,7 +184,7 @@ private theorem StabStepCondition.iciIndicator {N N₀ : OppositeFiltrationPair 
       (IciIciInterIioTheory.iSupMonoSubmoduleSystemLe_3 _ (iciLeStep N a))
 
 theorem StabStepCondition.instMulIdentityCard {N N₀ : OppositeFiltrationPair M} (h : N.PairingsCancelOnSteps m.up) (up : m.TendstoStepCondition N.up N₀.up)
-    (totalDegreeIffEval : m.TendstoStepCondition N.down N₀.down) (f : ℝ → K) :
+    (argumentInProof_518 : m.TendstoStepCondition N.down N₀.down) (f : ℝ → K) :
     m.StabStepCondition (N.instMulIdentityCard f) (N₀.instMulIdentityCard f) := by
   by_cases hf : MeasurableSetRangeCountableCellData f
   swap
@@ -201,7 +201,7 @@ theorem StabStepCondition.instMulIdentityCard {N N₀ : OppositeFiltrationPair M
         (IciIciInterIioTheory.tendstoGtAtTop_27 _ hf hg lim) (IciIciInterIioTheory.tendstoGtAtTop_27 _ hf hg lim) }
   refine cl.allBorelSpace
     ((Measure.countable_meas_level_set_pos (μ := N₀.up.rankMeasure) measurable_id).dense_compl ℝ)
-    (fun a ha => StabStepCondition.iciIndicator h up totalDegreeIffEval ?_) hf
+    (fun a ha => StabStepCondition.iciIndicator h up argumentInProof_518 ?_) hf
   simpa [Set.setOf_eq_eq_singleton] using ha
 
 private theorem StabStepCondition.tendstoGt_39 (h : m.StabStepCondition φ φ₀) {S₀ : M.Sub Unit}

@@ -17,10 +17,10 @@ theorem lastIdentity (o : CramerGeneratesSolutionsGlobalData) (hN : MatrixCondit
       ∀ a, CharZeroIntermediateFieldCondition ν P a ε → (∀ b : FieldPointAbsoluteValueStrictData L t, b.1 a = 1 → ∀ V, ValuationConditionConjCondition b.1 V → IsLocalEquation MatrixPderivGtNotAndCases V 1) →
         B IsOpenIsConnectedCondition IsOpenIsConnectedCondition - 2 * z ≤ ∑ i, B (M i - D) (M i - D) := by
   intro L Ω K _ _ _ _ _ t x hb hK A A' hA r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases h B z G' D' hI hn n1 hsub ε e M hε he hM
-  obtain ⟨k, prodEqZero, existsCastSubmatrix, hT, hB, hG⟩ : SchemeBranchSmoothCurveIntegralData ∧ UnderRingsCentreRedData ∧ CharZeroIsHomogeneousCondition_2 ∧ SubmoduleConditionMatrixCondition_3 ∧ GeneralPositionAlgebraMapCondition ∧ SubmoduleConditionBoundCondition :=
+  obtain ⟨k, prodEqZero, argumentInProof_466, hT, hB, hG⟩ : SchemeBranchSmoothCurveIntegralData ∧ UnderRingsCentreRedData ∧ CharZeroIsHomogeneousCondition_2 ∧ SubmoduleConditionMatrixCondition_3 ∧ GeneralPositionAlgebraMapCondition ∧ SubmoduleConditionBoundCondition :=
     ⟨o.k, o.prodEqZero, o.gen, o.triImpl, o.parInProof_14, o.parInProof_10⟩
   have := hK.closed
-  have aevalEqZero := k.meanInProof hb
+  have argumentInProof_447 := k.meanInProof hb
   obtain ⟨⟨m, hm⟩, -, hm'⟩ := hT L Ω t hb _ ν h.spanRange_3 ε hε
   have hg := hG L Ω K t x hb hK A A' hA r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases h ε e m M he hm hM
   have hf : EffectiveFormCondition L Ω B (ringHomBound K t) := by
@@ -29,7 +29,7 @@ theorem lastIdentity (o : CramerGeneratesSolutionsGlobalData) (hN : MatrixCondit
   have top : ∀ N, B N (M (.last _) - D) = B N (IsOpenIsConnectedCondition - MatrixPderivGtNotAndCases) := fun N =>
     (prodEqZero.invariance L Ω K t x hb hK B hI N _).1 _ 1 one_ne_zero fun V hV => by
       obtain ⟨b, hV⟩ := (prodEqZero.under L Ω t hb K V).1.1 hV
-      obtain ⟨u, hu⟩ := (existsCastSubmatrix K V).1 (IsOpenIsConnectedCondition - MatrixPderivGtNotAndCases)
+      obtain ⟨u, hu⟩ := (argumentInProof_466 K V).1 (IsOpenIsConnectedCondition - MatrixPderivGtNotAndCases)
       exact ⟨u, ((hg b V hV).1 u).2 hu, by rwa [one_mul]⟩
   have two : ∀ (i : Fin (r + 1)) N, EffectiveFormCondition L Ω B N → polynomialIdentity_2 (Ω := Ω) ν ε i * B N (ringHomBound K t) ≤ B N (M i.castSucc - D) ∧
       B N (M i.castSucc - D) ≤ polynomialIdentity_2 (Ω := Ω) ν ε i * B N (ringHomBound K t) + B N MatrixPderivGtNotAndCases := fun i N hN => by
@@ -38,8 +38,8 @@ theorem lastIdentity (o : CramerGeneratesSolutionsGlobalData) (hN : MatrixCondit
       funext fun b => by simp [logInvEq]
     have p1 := hB L Ω K t x hb hK B N _ (fun b => m b i i) hN h0 h1 fun b V hV u hu => ((hg b V hV).2.1 i u).1 hu
     have p2 := hB L Ω K t x hb hK B N _ (fun b => (m b i i)⁻¹) hN (fun b => inv_ne_zero (h0 b))
-      (e1 ▸ aevalEqZero.map₂ (fun u _ => (-1 : ℝ) * u) _ _ (by simp) h1 h1) fun b V hV u hu => ((hg b V hV).2.1 i u).2 hu
-    rw [e1, aevalEqZero.vInProof.smul _ _ h1, map_sub] at p2
+      (e1 ▸ argumentInProof_447.map₂ (fun u _ => (-1 : ℝ) * u) _ _ (by simp) h1 h1) fun b V hV u hu => ((hg b V hV).2.1 i u).2 hu
+    rw [e1, argumentInProof_447.vInProof.smul _ _ h1, map_sub] at p2
     rw [h2] at p1 p2
     exact ⟨p1, by linarith⟩
   have submoduleZMod_11 : ∀ i : Fin (r + 1), B (ringHomBound K t) (M i.castSucc - D) = 0 := fun i => by

@@ -6,7 +6,7 @@ namespace PureShimuraBounds.B.NcardLeNcardElimNoneTheory
 open Set
 
 theorem ncardLePow {α : Type} {MvPolynomialTotalDegreeCondition : ℕ → α → Prop} {C : ℕ → ℕ} {O T : α → Set α} {P : α → Prop} {r : α → ℕ} {a : ℕ} (le : ∀ x, x ≤ C x)
-    (finsuppAntidiagIffDegree : ∀ {b b' Y}, b ≤ b' → MvPolynomialTotalDegreeCondition b Y → MvPolynomialTotalDegreeCondition b' Y) (mvPolynomialLeFinrank : ∀ b Z, MvPolynomialTotalDegreeCondition b Z → (O Z).Finite ∧ (O Z).ncard ≤ C b ∧ ∀ W ∈ O Z, MvPolynomialTotalDegreeCondition (C b) W)
+    (finsuppAntidiagIffDegree : ∀ {b b' Y}, b ≤ b' → MvPolynomialTotalDegreeCondition b Y → MvPolynomialTotalDegreeCondition b' Y) (argumentInProof_491 : ∀ b Z, MvPolynomialTotalDegreeCondition b Z → (O Z).Finite ∧ (O Z).ncard ≤ C b ∧ ∀ W ∈ O Z, MvPolynomialTotalDegreeCondition (C b) W)
     (st : ∀ b Y, a ≤ b → P Y → MvPolynomialTotalDegreeCondition b Y → T Y ⊆ O Y ∨ ∃ Z, MvPolynomialTotalDegreeCondition b Z ∧ (∀ W ∈ O Z, P W ∧ r W < r Y) ∧ T Y ⊆ ⋃ W ∈ O Z, T W) (d : ℕ) :
     ∀ b Y, a ≤ b → P Y → MvPolynomialTotalDegreeCondition b Y → r Y < d → (T Y).Finite ∧ (T Y).ncard ≤ C^[d] b ^ d ∧ ∀ W ∈ T Y, MvPolynomialTotalDegreeCondition (C^[d] b) W := by
   induction d with
@@ -15,9 +15,9 @@ theorem ncardLePow {α : Type} {MvPolynomialTotalDegreeCondition : ℕ → α �
     intro b Y l p c h
     have k : C b ≤ C^[d + 1] b := Function.id_le_iterate_of_id_le le d (C b)
     rcases st b Y l p c with s | ⟨Z, z, u, s⟩
-    · obtain ⟨f1, f2, f3Impl⟩ := mvPolynomialLeFinrank b Y c
+    · obtain ⟨f1, f2, f3Impl⟩ := argumentInProof_491 b Y c
       exact ⟨f1.subset s, (ncard_le_ncard s f1).trans (f2.trans (k.trans (Nat.le_self_pow d.succ_ne_zero _))), fun W m => finsuppAntidiagIffDegree k (f3Impl W (s m))⟩
-    obtain ⟨f1, f2, f3Impl⟩ := mvPolynomialLeFinrank b Z z
+    obtain ⟨f1, f2, f3Impl⟩ := argumentInProof_491 b Z z
     have i := fun W m => ih _ W (l.trans (le b)) (u W m).1 (f3Impl W m) ((u W m).2.trans_le (Nat.le_of_lt_succ h))
     have f := f1.biUnion fun W m => (i W m).1
     refine ⟨f.subset s, (ncard_le_ncard s f).trans ?_, fun W m => let ⟨V, v, n⟩ := mem_iUnion₂.1 (s m); (i V v).2.2 W n⟩
@@ -37,7 +37,7 @@ end
 def isPullbackSpec {A B : Type} (X : Set A) (τ : A → B) (Z : Set B) : Set A := {x ∈ X | τ x ∈ Z}
 
 theorem topEqAlg {A B : Type} {X : Set A} {τ : A → B} {submoduleResidueField submoduleAddSubmonoid : Set A → Prop} {subgroupInProof_128 csInfEq : Set B → Prop} {S : Set B}
-    (totalDegreeIffEval : ∀ Z, subgroupInProof_128 Z → submoduleResidueField (isPullbackSpec X τ Z)) (up : ∀ Y, submoduleResidueField Y → ∃ Z, subgroupInProof_128 Z ∧ Z ⊆ S ∧ isPullbackSpec X τ Z = Y)
+    (argumentInProof_518 : ∀ Z, subgroupInProof_128 Z → submoduleResidueField (isPullbackSpec X τ Z)) (up : ∀ Y, submoduleResidueField Y → ∃ Z, subgroupInProof_128 Z ∧ Z ⊆ S ∧ isPullbackSpec X τ Z = Y)
     (h : ∀ Z Z', subgroupInProof_128 Z → subgroupInProof_128 Z' → Z ⊆ S → isPullbackSpec X τ Z ⊆ isPullbackSpec X τ Z' → Z ⊆ Z') (e0 : subgroupInProof_128 ∅) (un : ∀ Y Z, subgroupInProof_128 Y → subgroupInProof_128 Z → subgroupInProof_128 (Y ∪ Z))
     (sp : ∀ Y, submoduleAddSubmonoid Y ↔ ∃ T, csInfEq T ∧ T ⊆ S ∧ Y = isPullbackSpec X τ T) (hS : csInfEq S) (c0 : ∀ T, csInfEq T → subgroupInProof_128 T)
     (s0 : ∀ W, submoduleInProof_32 subgroupInProof_128 W → ∃ T, IsLeast {T | csInfEq T ∧ W ⊆ T} T) (i4Impl : ∀ W W', W ⊆ W' → derivationMvPolynomial subgroupInProof_128 W ≤ derivationMvPolynomial subgroupInProof_128 W')
@@ -46,13 +46,13 @@ theorem topEqAlg {A B : Type} {X : Set A} {τ : A → B} {submoduleResidueField 
   have lt : ∀ {Z Z'}, subgroupInProof_128 Z → subgroupInProof_128 Z' → Z ⊆ S → Z' ⊆ S → (isPullbackSpec X τ Z ⊂ isPullbackSpec X τ Z' ↔ Z ⊂ Z') := fun a b c d =>
     and_congr ⟨h _ _ a b c, finsuppAntidiagIffDegree⟩ (not_congr ⟨h _ _ b a d, finsuppAntidiagIffDegree⟩)
   have s1 : ∀ W, submoduleInProof_32 subgroupInProof_128 W → W ⊆ S → submoduleInProof_32 submoduleResidueField (isPullbackSpec X τ W) := fun W w c =>
-    ⟨totalDegreeIffEval W w.1, by_contra fun u => w.2.1.elim fun x hx => h W ∅ w.1 e0 c (fun y m => (u ⟨y, m⟩).elim) hx, fun Y Z y z u => by
+    ⟨argumentInProof_518 W w.1, by_contra fun u => w.2.1.elim fun x hx => h W ∅ w.1 e0 c (fun y m => (u ⟨y, m⟩).elim) hx, fun Y Z y z u => by
       obtain ⟨Y, y1Impl, -, rfl⟩ := up Y y
       obtain ⟨Z, z1Impl, -, rfl⟩ := up Z z
       exact (w.2.2 Y Z y1Impl z1Impl (h W _ w.1 (un _ _ y1Impl z1Impl) c fun x m => ⟨m.1, (u m).imp (·.2) (·.2)⟩)).imp finsuppAntidiagIffDegree finsuppAntidiagIffDegree⟩
   have s2 : ∀ Y, submoduleInProof_32 submoduleResidueField Y → ∃ W, submoduleInProof_32 subgroupInProof_128 W ∧ W ⊆ S ∧ isPullbackSpec X τ W = Y := fun Y y => by
     obtain ⟨W, w, c, rfl⟩ := up Y y.1
-    exact ⟨W, ⟨w, y.2.1.elim fun x m => ⟨_, m.2⟩, fun Y Z a b u => (y.2.2 _ _ (totalDegreeIffEval Y a) (totalDegreeIffEval Z b) fun x m =>
+    exact ⟨W, ⟨w, y.2.1.elim fun x m => ⟨_, m.2⟩, fun Y Z a b u => (y.2.2 _ _ (argumentInProof_518 Y a) (argumentInProof_518 Z b) fun x m =>
       (u m.2).imp (⟨m.1, ·⟩) (⟨m.1, ·⟩)).imp (h _ _ w a c) (h _ _ w b c)⟩, c, rfl⟩
   have argumentInProof_167 : ∀ Z, subgroupInProof_128 Z → Z ⊆ S → derivationMvPolynomial submoduleResidueField (isPullbackSpec X τ Z) = derivationMvPolynomial subgroupInProof_128 Z := fun Z z c => congrArg sSup (Set.ext fun n =>
     ⟨fun ⟨k, k1Impl, k2Impl⟩ => by

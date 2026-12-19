@@ -97,10 +97,10 @@ theorem subGtApp (h : ∀ A B, P.rel (ψ.app ι A) (ψ.app ι B) = c * N.rel (φ
     exact ⟨max k.1 k.2, fun m hm n hn => (h _ _).trans_le (hk (m, n) ⟨le_of_max_le_left hm, le_of_max_le_right hn⟩)⟩
   obtain ⟨C, hC⟩ := existsLimSig P.complete rangeBound_2
   refine ⟨C, fun A hA => filterIff.2 ?_⟩
-  have isOpenMemTarget : Tendsto (fun n => edist (ψ.app ι (A n)) (ψ.app ι (A₀ n))) atTop (𝓝 0) := by
+  have argumentInProof_479 : Tendsto (fun n => edist (ψ.app ι (A n)) (ψ.app ι (A₀ n))) atTop (𝓝 0) := by
     simpa only [edist_self, edistEqRel, h, ← mul_add, relEqZero_2, add_zero, mul_zero] using tendstoGtMul_3 c (hA.edist h₀)
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-    (by simpa [edistEqRel] using isOpenMemTarget.add (filterIff.1 hC)) (fun _ => zero_le)
+    (by simpa [edistEqRel] using argumentInProof_479.add (filterIff.1 hC)) (fun _ => zero_le)
     fun n => edist_triangle (ψ.app ι (A n)) (ψ.app ι (A₀ n)) C
 
 theorem appEqRel (hφ : ∀ ι [Fintype ι] (B : N.toSubmoduleSystem.Sub ι), ∀ ε > 0, ∃ A, edist (φ.app ι A) B < ε)

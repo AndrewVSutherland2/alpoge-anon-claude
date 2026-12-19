@@ -141,7 +141,7 @@ private theorem gEqZero_6 {L : Type} [Field L] {s n : ℕ} {M : Matrix (Fin s) (
 
 end Linear
 
-section ShiftParameterBounds
+section Auxiliary
 
 private theorem numBoundInProof_2 {F : Type} [Field F] [NumberField F] (q : ℚ) : ht (q : F) ≤ 2 * ht q := by
   have hq : (q : F) = (q.num : F) * ((q.den : ℤ) : F)⁻¹ := by
@@ -189,7 +189,7 @@ private theorem primesLeAdd_2 (N : ℕ) : eNNRealLeMetric (primesInProof_6 N) �
       push_cast
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (Nat.cast_nonneg _)
 
-end ShiftParameterBounds
+end Auxiliary
 
 section MatrixLinearIndependentCondition
 

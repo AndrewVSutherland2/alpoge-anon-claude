@@ -59,11 +59,11 @@ theorem mNePolynomial (mvPolynomialBound_4 : Commute X A) (cN : Commute N A) (k 
   have d := c' (c (.refl A)).symm
   have t1 := z ((Commute.refl X).sub_right (c mvPolynomialBound_4)) h
   have t3Impl := z ((Commute.refl _).sub_right (c' (cN.add_left mvPolynomialBound_4))) h'
-  have ltOfLeOfNeSubAddCancel := z ((c (cN.add_left mvPolynomialBound_4)).symm.sub_right d) h'
+  have argumentInProof_482 := z ((c (cN.add_left mvPolynomialBound_4)).symm.sub_right d) h'
   have powBoundInProof_10 := z ((c' mvPolynomialBound_4).symm.sub_right d.symm) h
   simp only [mul_sub, mul_add, add_mul, trace_add, trace_sub, trace_mul_comm X N, (c mvPolynomialBound_4).eq, (c' mvPolynomialBound_4).eq, (c' cN).eq, d.eq,
-    z (c cN).symm k, z (c' cN).symm k, z (.refl N) k] at t1 t3Impl ltOfLeOfNeSubAddCancel powBoundInProof_10
-  linear_combination (t3Impl - t1 + powBoundInProof_10 - ltOfLeOfNeSubAddCancel) / 2
+    z (c cN).symm k, z (c' cN).symm k, z (.refl N) k] at t1 t3Impl argumentInProof_482 powBoundInProof_10
+  linear_combination (t3Impl - t1 + powBoundInProof_10 - argumentInProof_482) / 2
 theorem mEqZero (d : matrixInProof_16 A) (d' : matrixInProof_16 B) (c : Commute B A) (h : ∀ (μ ν : ℂ) v, A *ᵥ v = μ • v → B *ᵥ v = ν • v → M *ᵥ v = 0) : M = 0 := by
   classical
   refine d.ext fun μ v e => ?_

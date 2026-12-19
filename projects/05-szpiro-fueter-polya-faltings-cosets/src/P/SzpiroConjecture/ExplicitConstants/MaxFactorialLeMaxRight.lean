@@ -115,10 +115,10 @@ private lemma addOrderOfLeFactorial {K : ℕ} (hZImpl : IsOfFinAddOrderCondition
     have hidx : ∀ b, (e b : ℕ) + 1 ≤ 4 ^ j := fun b => by
       have := (e b).isLt
       omega
-    let pts : (Fin j → Fin 4) → ShortWeierstrassPoint A B := fun b => ((e b : ℕ) + 1) • Q
-    have hNeInProof : ∀ b, pts b ≠ 0 := fun b =>
+    let argumentInProof_498 : (Fin j → Fin 4) → ShortWeierstrassPoint A B := fun b => ((e b : ℕ) + 1) • Q
+    have hNeInProof : ∀ b, argumentInProof_498 b ≠ 0 := fun b =>
       nsmul_ne_zero_of_lt_addOrderOf (by omega) (by have := hidx b; omega)
-    have hinj : Function.Injective (fun b => (pts b).xRep) := by
+    have hinj : Function.Injective (fun b => (argumentInProof_498 b).xRep) := by
       intro b b' hxy
       rcases Affine.Point.eq_or_eq_neg_of_xRep_eq_xRep hxy with h | h
       · have h' : (e b : ℕ) + 1 = (e b' : ℕ) + 1 :=
@@ -133,19 +133,19 @@ private lemma addOrderOfLeFactorial {K : ℕ} (hZImpl : IsOfFinAddOrderCondition
         have := hidx b'
         omega
     have hT : ∀ p ∈ natAbsPrimeFactors_3 A B, p.Prime ∧ 5 ≤ p ∧ (p : ℤ) ∣ negCubicDiscr A B ∧
-        ∀ b (i : ℕ), ¬ corollariesInProof_30 p ((2 ^ i) • pts b) := by
+        ∀ b (i : ℕ), ¬ corollariesInProof_30 p ((2 ^ i) • argumentInProof_498 b) := by
       intro p hp
       have hp' := hp
       simp only [natAbsPrimeFactors_3, Finset.mem_filter, Nat.mem_primeFactors] at hp'
       refine ⟨hp'.1.1, hp'.2.1, Int.natCast_dvd.mpr hp'.1.2.1, fun b i => ?_⟩
-      have he : (2 ^ i) • pts b = (2 ^ i * ((e b : ℕ) + 1)) • (58).factorial • P := by
-        simp only [pts, hcposInProof_4, smul_smul]
+      have he : (2 ^ i) • argumentInProof_498 b = (2 ^ i * ((e b : ℕ) + 1)) • (58).factorial • P := by
+        simp only [argumentInProof_498, hcposInProof_4, smul_smul]
         rw [mul_assoc]
       rw [he]
       exact notFactorial_3 hL0Impl hL1Impl hL2 hd hr hp P _
-    have hMulLeSub_2 := corollariesInProof_537 A B hd j (by omega) pts hNeInProof hinj (natAbsPrimeFactors_3 A B) hT
-    have hzeroImpl : ∑ b, filterLimUnder (pts b) = 0 :=
-      Finset.sum_eq_zero fun b _ => (hZImpl A B hd (pts b)).2 hQ.nsmul
+    have hMulLeSub_2 := corollariesInProof_537 A B hd j (by omega) argumentInProof_498 hNeInProof hinj (natAbsPrimeFactors_3 A B) hT
+    have hzeroImpl : ∑ b, filterLimUnder (argumentInProof_498 b) = 0 :=
+      Finset.sum_eq_zero fun b _ => (hZImpl A B hd (argumentInProof_498 b)).2 hQ.nsmul
     rw [hzeroImpl, mul_zero, zero_add] at hMulLeSub_2
     have h4 : (4 : ℝ) ^ j = 4 * (n : ℝ) := by
       rw [denInProof_13]

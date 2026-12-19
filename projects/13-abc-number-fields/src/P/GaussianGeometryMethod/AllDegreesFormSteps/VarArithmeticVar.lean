@@ -137,7 +137,7 @@ end SubmoduleTopCondition_2
 open SubmoduleTopCondition_2
 
 theorem houseMove_2 : TypConditionCondition_9 := by
-  intro algebraMapGt house move boxFrame metric gram swap full A n L hN 𝒜 σ _ _ _ _ B ι _ _ Z z w o top bot y
+  intro argumentInProof_449 house move boxFrame metric gram swap full A n L hN 𝒜 σ _ _ _ _ B ι _ _ Z z w o top bot y
       y' g t s Y c hElimGt logBound cUImpl
     ackGt_2 obj rep nullCondition hY ackGtObj ht obj' norm sne hs
   classical
@@ -145,7 +145,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   obtain ⟨coeffIffRange, TrdegOverCondition, hPowIdentity_41, -⟩ := BoundedDegreeCondition_5.addLtCard hN
   obtain ⟨space, root, one, total, powLeAdd⟩ := addLtCard hN
   obtain ⟨𝒬, offInProof, many⟩ := hN.aux
-  have M := algebraMapGt L.S
+  have M := argumentInProof_449 L.S
   obtain ⟨h0, -, hT, -, -, -, -, ArithmeticActionSpanBoundCondition⟩ := un.height
   obtain ⟨-, -, -, x1, hLeTransIdentity_7⟩ := un.range
   have hObj := un.lamBinEntropy_2.2.2.1
@@ -154,7 +154,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   have U : (100 : ℝ) ≤ L.U := by exact_mod_cast hN.arithmeticAllDegreesFormLe.1
   have hAddEqAddMul : c * L.ε ≤ L.U * L.ε := mul_le_mul_of_nonneg_right (Nat.cast_le.2 cUImpl) (by linarith)
   have twoInProof : c * L.μ₁ ≤ L.U * L.μ₁ := mul_le_mul_of_nonneg_right (Nat.cast_le.2 cUImpl) (by linarith)
-  have evalEqZero_3 : L.S.FamImpl Z (95 * L.π) := fun P hP =>
+  have argumentInProof_464 : L.S.FamImpl Z (95 * L.π) := fun P hP =>
       ((boxFrame Z _ L.x hElimGt).1 L.S logBound.factorialBound P hP).imp fun E h =>
     ⟨h.1, h.2.trans (((mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (Nat.cast_le.2 (le_of_add_le_left logBound.card))
@@ -217,7 +217,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
         simpa using hN'.trans (Real.exp_le_exp.2 hY))) fun v _ h => by
           have : (N : ℤ) = -((v : ℤ) + 1) := by exact_mod_cast h
           omega
-      have matrixInProof_15 := (abs_le.1 (metric L.S Z _ _ _ _ (((L.U ^ 13 : ℕ) : ℝ≥0) • a • y) _ _ _ _ _ evalEqZero_3
+      have matrixInProof_15 := (abs_le.1 (metric L.S Z _ _ _ _ (((L.U ^ 13 : ℕ) : ℝ≥0) • a • y) _ _ _ _ _ argumentInProof_464
         ⟨hHouse_15.1, hHouse_15.2.1.mono coeffIffRange, hHouse_15.2.2.trans TrdegOverCondition⟩
         ⟨(obj.1.valuationStrictBound a).smul _, ((TransIsBigOCeilLtAddOneTheory.mapTopMapBot obj.2.1 a).smul _).mono coeffIffRange, by
           rw [scale, existsMatrixFull]
@@ -266,7 +266,7 @@ theorem houseMove_2 : TypConditionCondition_9 := by
       refine (dist_triangle4 _ _ _ _).trans ((add_le_add (add_le_add d₀ d₂) d₁).trans ?_)
       linarith [mul_le_mul_of_nonneg_left (show 2 + 5 * L.ε ≤ L.U * L.ε by nlinarith)
           (zero_le_one.trans m1)]
-  choose f argumentInProof_160 isOpenMemTarget using steps
+  choose f argumentInProof_160 argumentInProof_479 using steps
   have primrecInProof_3 : 0 < L.U ^ 6 := pow_pos (by have := hN.arithmeticAllDegreesFormLe.1; omega) 6
   have hObjIdentity := obj.1.smul ((L.U ^ 6 : ℕ) : ℝ≥0)
   have col := (L.S.bGt.box.box _ y' (L.U ^ 6 * L.ρ)
@@ -304,8 +304,8 @@ theorem houseMove_2 : TypConditionCondition_9 := by
   have s₃ := Nat.cast_nonneg (α := ℝ) (padicValInt q (Algebra.norm ℤ s))
   refine ⟨q, (offInProof q hq).1, (offInProof q hq).2, isCoprimeInProof_8 sne (by linarith), fun m m0 =>
       ⟨?_, fun i =>
-    isOpenMemTarget i q m m0 (by linarith [Finset.single_le_sum (fun i _ => (argumentInProof_160 i).1 q)
-                                   (Finset.mem_univ i)])⟩⟩
+    argumentInProof_479 i q m m0 (by linarith [Finset.single_le_sum (fun i _ => (argumentInProof_160 i).1 q)
+                                       (Finset.mem_univ i)])⟩⟩
   have m1 : (1 : ℝ) ≤ m := by exact_mod_cast m0
   have cross : (A.natDegreeNeEval_2 q).b ((m : ℝ≥0) • y') ((A.natDegreeNeEval_2 q).isUnitIffEval ((m : ℝ≥0) • y)) - conePairing ((m : ℝ≥0) • y).shiftByNegFirstMoment
       ((m : ℝ≥0) • y').shiftByNegFirstMoment ≤ _ :=

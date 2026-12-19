@@ -12,12 +12,12 @@ theorem fullTop_2 : ArithmeticCondition_126 := by
   intro hC hK pderivInProof_11 hS hO hB hL L Ω F _ _ _ _ _ _ b S V hb hV f β hn hβ
   have k := hK L Ω F b S V hb hV
   have ch := pderivInProof_11 L Ω F b S V hb hV f hn.full
-  have existsCastSubmatrix := (hO L Ω F b S V hb hV f hn).2.2
-  have go : V.ArithmeticOrderCarrier Ω f β (S.topInProof β) := (existsCastSubmatrix β _ hβ).2 (Or.inr rfl)
+  have argumentInProof_466 := (hO L Ω F b S V hb hV f hn).2.2
+  have go : V.ArithmeticOrderCarrier Ω f β (S.topInProof β) := (argumentInProof_466 β _ hβ).2 (Or.inr rfl)
   have slope : ∀ a, a ≠ 0 → ∑ᶠ (x) (_ : V.submoduleResidueField b f β x), x.valuationIdentity a =
       V.idealInProof Ω β a + if β ∈ S.rangeBound then V.idealInProof Ω (S.topInProof β) a else 0 := fun a ha => by
     rw [hS L Ω F b S V hb hV f β a hn.full hβ ha, sumIdentity_37 _ _ {β, S.topInProof β} fun γ h _ => by
-      simpa using (existsCastSubmatrix β γ hβ).1 h, Finset.filter_true_of_mem fun γ h => (existsCastSubmatrix β γ hβ).2 (by simpa using h)]
+      simpa using (argumentInProof_466 β γ hβ).1 h, Finset.filter_true_of_mem fun γ h => (argumentInProof_466 β γ hβ).2 (by simpa using h)]
     split_ifs with h
     · exact Finset.sum_pair (S.rangeBoundIffOnePoint.1 h).symm
     · simp [S.rangeBoundIffTop.1 h]

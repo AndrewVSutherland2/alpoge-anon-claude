@@ -51,7 +51,7 @@ theorem labEqInl_2 (ω : A) : (e.labGtRec M lab q).totalWeight (lab_8 M lab q ψ
   simp [PlanarTensorFamily.labGtRec, lab_8]
 end tell
 
-section glue
+section Auxiliary
 variable [Fintype ι] {a : ι → PlanarTensorFamily A} {ψ : ∀ i, A → ∀ l, (a i).X l}
 
 open Classical in
@@ -124,7 +124,7 @@ theorem recIdentity {a' : ι → PlanarTensorFamily A} {ψ' : ∀ i, A → ∀ l
       rw [recEqNone hi, recIdentity_6] at h
       cases h
     rw [recEqNone hi, recEqNone hi']
-end glue
+end Auxiliary
 
 section link
 variable [Fintype A] [Fintype B] (s : ℝ) {t : PlanarTensorFamily B} {u : PlanarTensorFamily A} {χ : B → ∀ l, t.X l}

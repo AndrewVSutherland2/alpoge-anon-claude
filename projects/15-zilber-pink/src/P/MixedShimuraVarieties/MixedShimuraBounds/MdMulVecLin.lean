@@ -137,7 +137,7 @@ theorem filterMemSubmodule_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (d : Sub
   rw [filterIdentity_4]
   exact submoduleIff_2.2 ((lieEqSubDep_2 a d s h.1.1).ge.trans (infLeInfFilterIdentityLe_2 k)) (subDep_2 (comapMembership h.1.1)).2.2
 
-theorem yMemTarget (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (d : SubMembershipIsFormCondition) (tr : BaseVarSubMembershipCondition) (smImpl : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubDepCondition) : SubmoduleCompletionExplicitCondition_7 := fun F grImpl re g r B R l x s existsCastSubmatrix ad sz => by
+theorem yMemTarget (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (d : SubMembershipIsFormCondition) (tr : BaseVarSubMembershipCondition) (smImpl : PureShimuraBounds.MatrixNatCastNatAbsTheory.ContainsSpecialLinearSubDepCondition) : SubmoduleCompletionExplicitCondition_7 := fun F grImpl re g r B R l x s argumentInProof_466 ad sz => by
   obtain ⟨⟨γ₀, i₀, sp⟩, N, submoduleMatrix, N2⟩ := sz
   have n : SubSubmoduleCondition l x := ⟨ad.1.inlEqMvPolynomial a.l, submoduleSpanInduction ad.2⟩
   have m : x ∈ B.X r := xMembership_6 ad.1.1 ad.2.1
@@ -155,7 +155,7 @@ theorem yMemTarget (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalH
   have starIdentity_2 := s.2.2.1
   have normedFieldEqNorm := (inlInProof_17 B.prodIdentity_2).inlEqMvPolynomial n'.2.1 (V := inrGtEqMatrix B l'.1) (by rw [filterIdentity_4]; exact (minpolyIdentityIdentity_2 a d n'.1).1)
   obtain ⟨N', M1Impl, M2⟩ := (RefFderivCompTheory.subgroupZMod_6 smImpl grImpl starIdentity_2 le_rfl (subgroupZModInl_2 B.e (le_trans (by decide) (le_trans starIdentity_2.1 (powBoundInProof_28 grImpl (Nat.zero_le 4) R)))
-    (mono (subgroupZMod_94 a s (Nat.le_of_add_right_le existsCastSubmatrix) n'.1.2.1 (toSubmoduleLeSubmodule γ₀ c sp)) ((grImpl.le R).trans (powBoundInProof_28 grImpl (m := 1) (by decide) R))))).1 _ normedFieldEqNorm
+    (mono (subgroupZMod_94 a s (Nat.le_of_add_right_le argumentInProof_466) n'.1.2.1 (toSubmoduleLeSubmodule γ₀ c sp)) ((grImpl.le R).trans (powBoundInProof_28 grImpl (m := 1) (by decide) R))))).1 _ normedFieldEqNorm
   obtain ⟨k, k1Impl, k2Impl⟩ := existsContainsSpecialLinearLeTrans y smImpl grImpl re starIdentity_2 n'.2 normedFieldEqNorm (e ▸ TorCondition.mulVecLinInProof auImpl N2) M2 (submoduleMatrix.trans (powBoundInProof_28 grImpl (Nat.zero_le 5) R)) M1Impl
   refine ⟨(natDegreeEqQ l').map (algebraMapIffMul specCommRingCat_9⁻¹).mulVecLin, ⟨ad.1, u1.1, u1.2.1, u4⟩, Set.ext fun z => ⟨fun h => ⟨h.1, submoduleSubmoduleInclusion ul h.2⟩, fun h => ⟨h.1,
     primrecGtUnpair.le ⟨_, f2 _ (w'.le ⟨z, h, rfl⟩), fx z (xMembership_6 h.1.1 h.2.1)⟩⟩⟩,

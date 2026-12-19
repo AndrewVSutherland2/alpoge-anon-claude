@@ -51,7 +51,7 @@ theorem NumberFieldFinrankCondition_179.logHeightLeMul_2 (h : NumberFieldFinrank
   nlinarith [mul_le_mul_of_nonneg_left one (show (0 : ℝ) ≤ 1 + c by positivity)]
 
 theorem boundRangeBound_3 {e C : ℕ → ℕ → ℕ} (h : ∀ k ≤ d, MvPolynomialCardCondition_16 k (e k) (C k))
-    (mvPolynomialInProof_4 : NumberFieldMatrixCondition_5 g N (systemInProof_4 g N)) (N₀ : N ≠ 0) (hN : Even N) : NumberFieldFinrankCondition_179 g N d (rangeBound_4 e C g N d) 0 := by
+    (argumentInProof_490 : NumberFieldMatrixCondition_5 g N (systemInProof_4 g N)) (N₀ : N ≠ 0) (hN : Even N) : NumberFieldFinrankCondition_179 g N d (rangeBound_4 e C g N d) 0 := by
   intro L _ _ o η hd k
   have hS {k n} (hk : k ≤ d) (hn : n < bound (e k) (denseInProof_8 g N (denseComputable g N d))) := (rangeBound_3 (C k) hn.le).trans
     (rangeBound_3 (fun k => ((List.range (bound (e k) (denseInProof_8 g N (denseComputable g N d)) + 1)).map (C k)).sum) hk)
@@ -61,7 +61,7 @@ theorem boundRangeBound_3 {e C : ℕ → ℕ → ℕ} (h : ∀ k ≤ d, MvPolyno
   generalize (List.map (fun k => boundInProof_2 (e k) g N _) _).sum = W at hW ⊢
   generalize (List.map (fun k => (List.map (C k) _).sum) _).sum = S at hS ⊢
   generalize denseComputable g N d = r at hS hW hr ⊢
-  generalize systemInProof_4 g N = c at mvPolynomialInProof_4 ⊢
+  generalize systemInProof_4 g N = c at argumentInProof_490 ⊢
   have specCommRingCat_9 := k.valueNonneg_3
   have H₀ := logHeight_nonneg (o.y 0)
   have low := k.logHeightBound_22 N₀ hN hd (m := negOneSmul g N W)
@@ -73,7 +73,7 @@ theorem boundRangeBound_3 {e C : ℕ → ℕ → ℕ} (h : ∀ k ≤ d, MvPolyno
     exact ⟨_, mul_ne_zero infinitePlaceInProof ((map_ne_zero o.i).2 u₀), q.trans (by ext; simp [q', mul_assoc])⟩
   have := (o.eqOrNeEvalGt hN N₀ (hW hF)).logHeightBound_16
     (fun n σ ν B _ _ _ _ _ _ β ρ a b => h _ hF n σ ν B β ρ a b F rfl)
-    (fun n hn => add_le_add metricStrictBound (Nat.cast_le.2 (hS hF hn))) mvPolynomialInProof_4 o.pNeEval N₀ hN rep (by positivity)
+    (fun n hn => add_le_add metricStrictBound (Nat.cast_le.2 (hS hF hn))) argumentInProof_490 o.pNeEval N₀ hN rep (by positivity)
     (fun j => (hx j).2.1.trans (low j)) (o.matrixIdentityEqOne_2 ▸ rep ⟨0, Nat.succ_pos _⟩)
   have up := mul_le_mul_of_nonneg_left (hx ⟨0, Nat.succ_pos _⟩).2.2 (Nat.cast_nonneg (α := ℝ) r)
   have d₁ : (finrank ℚ F : ℝ) ≤ d := Nat.cast_le.2 hF

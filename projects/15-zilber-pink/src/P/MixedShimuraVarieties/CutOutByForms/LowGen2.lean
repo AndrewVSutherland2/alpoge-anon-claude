@@ -20,7 +20,7 @@ theorem lowGen (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : Co
   have hM := L'.good.maxIdentity.1
   obtain ⟨⟨𝒯, finsuppAntidiagIffDegree⟩, -⟩ := b.conjInProof_5 g r M _ _ L.good
   obtain ⟨⟨hConjLeRfl, hConjLeRfl_2⟩, -⟩ := b.conjInProof_5 (g * j) (r * j) M' _ _ (naturalInProof_57 j le_rfl).good
-  have submoduleInProof_8 := b.extInProof_2 g r M' _ _ L'.good
+  have argumentInProof_510 := b.extInProof_2 g r M' _ _ L'.good
   obtain ⟨π, hπ⟩ := (bl' g r j M').1
   obtain ⟨ι, hι⟩ := (bl' g r j M).2 M' hM natDegreeBound
   obtain ⟨valuationLeOne, c₀, I, ind, hf⟩ := linearIndependentMemSubmodule G finsuppAntidiagIffDegree sV mvPolynomialInProof_44
@@ -50,7 +50,7 @@ theorem lowGen (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : Co
     (powBoundInProof_14 hMonoIdentity_23 (a4Impl.trans a7)).1
   choose! Φ mvPolynomialAeval_74 mvPolynomialInProof_1022 using fun W (h : W ∈ z1Impl.toFinset.filter fun W => differentiableOnGtEval M' W + algDim M' W < (j * minpolyIdentity 𝔩 τ₀ : ℕ)) =>
     have o := z1Impl.mem_toFinset.1 (Finset.mem_filter.1 h).1
-    elim valuationLtOne G.f.conjInProof_31 p1 (((hMonoIdentity_23.E 1).E 1).E 1) hM submoduleInProof_8 (eq.mono ((rBound 1 R).trans mvPolynomialEqDet)) (A1.trans mvPolynomialEqDet) hπ hι (c₀ := c₀) (I := I) cVImpl
+    elim valuationLtOne G.f.conjInProof_31 p1 (((hMonoIdentity_23.E 1).E 1).E 1) hM argumentInProof_510 (eq.mono ((rBound 1 R).trans mvPolynomialEqDet)) (A1.trans mvPolynomialEqDet) hπ hι (c₀ := c₀) (I := I) cVImpl
       (MixedSiegelBounds.A.univInProof_2 (MixedSiegelBounds.A.univCard fx hConjLeRfl_2 o.1 (ω := ω + 2) (by omega) (MixedSiegelBounds.A.MvPolynomialUnivCondition.mono (powMemAddSubmonoid W o) (by omega)))
         (powBoundInProof_14 hMonoIdentity_23 (ackBound_3.trans a7)).1) B1Impl.2.1 B1Impl.2.2 B2Impl.2.2 C1 C2Impl fEqFinrank K fun p hp hW hi => by
       have x1 := low g r j M M' V K c₀ I _ p L analyticAtEqDet L' naturalInProof_57 natDegreeBound sV k3 k2Impl (closedInProof (Subfield.closure_le.2 k6) hs)
@@ -82,7 +82,7 @@ theorem lowGen (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k : Co
         by_contra fun z => hc ⟨W, w1Impl, w2Impl, submoduleExpSym, Θ, _, t1, ⟨T', submoduleInProof_20, z⟩, fun T z => ?_⟩⟩
       obtain ⟨q1Impl, q2Impl⟩ := Classical.not_imp.1 ((t2 _).not.1 z)
       exact ⟨⟨q1Impl, left_ne_zero_of_mul q2Impl⟩, right_ne_zero_of_mul q2Impl⟩) j le_rfl _ natAddIdentity natAddIdentity_2
-  have idealMvPolynomial := evalIffAeval valuationLtOne G.f.conjInProof_31 p1 (hAckBound.E 1) hM submoduleInProof_8 (eq.mono (rBound 1 R)) A1 hπ hι (al.1 g r M M' L L' natDegreeBound) f1 (fun c => y₀ c none)
+  have idealMvPolynomial := evalIffAeval valuationLtOne G.f.conjInProof_31 p1 (hAckBound.E 1) hM argumentInProof_510 (eq.mono (rBound 1 R)) A1 hπ hι (al.1 g r M M' L L' natDegreeBound) f1 (fun c => y₀ c none)
     (Nat.add_le_add_right (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (Nat.succ_le_succ valuationLeOne))) _) A2 BallEncardCondition BallSigCondition BallDifferentiableOnCondition
     fun i => ⟨sub (x1 i).1, (x1 i).2.2.1, fun c => ⟨f3Impl c _ (x1 i).1 (x1 i).2.2.1,
       Finset.prod_ne_zero_iff.1 (x1 i).2.2.2 c (Finset.mem_univ c)⟩⟩

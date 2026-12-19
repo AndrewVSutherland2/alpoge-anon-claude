@@ -92,12 +92,12 @@ theorem cBound_21 (x y : submonoidEnd_2 Λ M) {c : ℝ} (h : ∀ᶠ s in cofinit
   have : Infinite (OnePoint K) := Infinite.of_injective _ OnePoint.coe_injective
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨f, 𝔞, 𝔟, ha, hb⟩ := existsHaLeMaxLeft x y (show 0 < ε / 4 by positivity)
-  have isOpenMemTarget : ∀ t, |val (x.1 t ⊓ y.1 t) - val (𝔞.at Λ f t ⊓ 𝔟.at Λ f t)| ≤ ε / 2 := fun t =>
+  have argumentInProof_479 : ∀ t, |val (x.1 t ⊓ y.1 t) - val (𝔞.at Λ f t ⊓ 𝔟.at Λ f t)| ≤ ε / 2 := fun t =>
     (subBound _ _).trans ((addBound_31 _ _ _ _).trans (by linarith [ha.2 t, hb.2 t]))
   have hrk : c - ε / 2 ≤ (𝔞.degreeOfLeN 𝔟).rank := ge_of_tendsto (tendstoGtCofinite_4 (Λ := Λ) ha.1 hb.1 f)
-    (h.mono fun t ht => by linarith [(abs_le.1 (isOpenMemTarget t)).2])
+    (h.mono fun t ht => by linarith [(abs_le.1 (argumentInProof_479 t)).2])
   have hs : (𝔞.degreeOfLeN 𝔟).rank ≤ val (𝔞.at Λ f s ⊓ 𝔟.at Λ f s) := SaturatedFamily.leInfInfLeLeftLe_2 𝔞 𝔟 (valueNeZero_4 _)
-  linarith [(abs_le.1 (isOpenMemTarget s)).1]
+  linarith [(abs_le.1 (argumentInProof_479 s)).1]
 
 theorem relBound_64 (x y : submonoidEnd_2 Λ M) {ε : ℝ} (h : ∀ᶠ s in cofinite, rel (x.1 s) (y.1 s) ≤ ε)
     (s : OnePoint K) : rel (x.1 s) (y.1 s) ≤ ε := by

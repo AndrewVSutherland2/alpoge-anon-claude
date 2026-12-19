@@ -72,11 +72,11 @@ theorem injectiveDataLeLog (hA : NumberFieldAlgebraMapCondition d C) (hValuePos_
   obtain ⟨E, hE, hH, -⟩ := dataIdentity h h₁
   have off : ∀ v, (0 : ℚ) ≠ boxSubmoduleZMod_2 ℚ (σ v) := fun v => (Nat.cast_ne_zero.2 (Nat.succ_ne_zero _)).symm
   have point : atTopElim (0, 1) = (0, 1) := by simp [atTopElim]
-  have dEqAdd : E.sumR = 2 * r := by simp [hE, BinaryForms.Data.sumR, dataInProof_2]
+  have argumentInProof_457 : E.sumR = 2 * r := by simp [hE, BinaryForms.Data.sumR, dataInProof_2]
   have pairIdentity := hA.clsInProof E (0, 1) isCoprime_one_right (by rw [point, hE]; exact dataInProof_6 h _ off)
   rw [injectiveDataEqData A.mass h off, d.natAbsEqMul_2]
   refine ⟨((ArithmeticGaussianGeometry.imageSubset _ h₁ _).smul _).natAbsInProof _, ?_⟩
-  rw [point, dEqAdd, hH, hE] at pairIdentity
+  rw [point, argumentInProof_457, hH, hE] at pairIdentity
   rw [← h₂, ← mul_add]
   refine mul_le_mul_of_nonneg_left (pairIdentity.trans_eq ?_) ϑ.2
   simp [ht, dataInProof_2]

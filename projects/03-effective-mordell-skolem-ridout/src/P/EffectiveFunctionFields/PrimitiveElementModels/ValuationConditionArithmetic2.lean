@@ -29,19 +29,19 @@ def ValuationConditionArithmetic_2 : Prop := ValuationSubringNeZeroUnitGermData 
   (ι α β L : Type) [Fintype ι] [Fintype α] [Fintype β] [Field L] [CharZero L] [Algebra E.K L] (w : ι → E.K)
   (θ : α → ι) (u : β → ι) (X : L), E.FamImpl s w → card α + card β + ρ ≤ s → Transcendental E.K X →
   ∀ C : LiftCondition_3.Cone s ρ w θ u X n, ∃ (D : MvPolynomial (Fin (n + 2)) ℤ) (N : ℕ)
-    (rangeEqTop eqn : Fin N → Polynomial (MvPolynomial (Fin (n + 2)) ℤ)) (base : Fin (n + 2) → Fin N)
+    (argumentInProof_499 eqn : Fin N → Polynomial (MvPolynomial (Fin (n + 2)) ℤ)) (base : Fin (n + 2) → Fin N)
     (product : β × α × α → Fin N) (rel : ℕ → MvPolynomial (Fin N) ℤ),
     (Bounded (G^[2000] s) D ∧ N ≤ G^[2000] s ∧
-      (∀ k, NatDegreeBoundedDegreeCondition (G^[2000] s) (rangeEqTop k) ∧ NatDegreeBoundedDegreeCondition (G^[2000] s) (eqn k)) ∧
+      (∀ k, NatDegreeBoundedDegreeCondition (G^[2000] s) (argumentInProof_499 k) ∧ NatDegreeBoundedDegreeCondition (G^[2000] s) (eqn k)) ∧
       (∀ i, Bounded (G^[2000] s) (rel i)) ∧ ∀ i, G^[2000] s ≤ i → rel i = 0) ∧
     D ≠ 0 ∧ D.IsHomogeneous D.totalDegree ∧ Polynomial.C D ∈ Ideal.span {C.F, C.F.derivative} ∧
     (∀ k, (eqn k).Monic) ∧
-    (∀ j, derivationInProof_2 C (rangeEqTop (base j)) = aeval (formsEncodeBound C) D * formsEncodeBound C j) ∧
-    (∀ q, derivationInProof_2 C (rangeEqTop (product q)) = aeval (formsEncodeBound C) D * ((C.lead : L) * isHomogeneousEqEval_2 ρ θ u (encodeBound X w) q)) ∧
-    (∀ k, (eqn k).eval₂ (aeval (formsEncodeBound C)).toRingHom (derivationInProof_2 C (rangeEqTop k) / aeval (formsEncodeBound C) D) = 0) ∧
-    RingHom.ker (aeval (R := ℚ) fun k => derivationInProof_2 C (rangeEqTop k) / aeval (formsEncodeBound C) D) =
+    (∀ j, derivationInProof_2 C (argumentInProof_499 (base j)) = aeval (formsEncodeBound C) D * formsEncodeBound C j) ∧
+    (∀ q, derivationInProof_2 C (argumentInProof_499 (product q)) = aeval (formsEncodeBound C) D * ((C.lead : L) * isHomogeneousEqEval_2 ρ θ u (encodeBound X w) q)) ∧
+    (∀ k, (eqn k).eval₂ (aeval (formsEncodeBound C)).toRingHom (derivationInProof_2 C (argumentInProof_499 k) / aeval (formsEncodeBound C) D) = 0) ∧
+    RingHom.ker (aeval (R := ℚ) fun k => derivationInProof_2 C (argumentInProof_499 k) / aeval (formsEncodeBound C) D) =
       Ideal.span (Set.range fun i => map (Int.castRingHom ℚ) (rel i)) ∧
-    IsIntegrallyClosed (EffectiveAlgebra.subalgebraInProof_16 fun k => derivationInProof_2 C (rangeEqTop k) / aeval (formsEncodeBound C) D)
+    IsIntegrallyClosed (EffectiveAlgebra.subalgebraInProof_16 fun k => derivationInProof_2 C (argumentInProof_499 k) / aeval (formsEncodeBound C) D)
 
 def RedData : Prop := ValuationSubringNeZeroUnitGermData → ∀ G, IsGrowthFunction G → Arithmetic.AbelianHeights.ThetaNullHeight.BallEtaleSizedIteratesData G → ∀ (E : FieldCharZeroCharZeroQuotData) (s ρ n : ℕ)
   (ι α β L : Type) [Fintype ι] [Fintype α] [Fintype β] [Field L] [CharZero L] [Algebra E.K L] (w : ι → E.K)

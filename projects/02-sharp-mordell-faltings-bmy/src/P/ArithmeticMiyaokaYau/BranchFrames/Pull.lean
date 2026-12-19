@@ -28,10 +28,10 @@ include H
 
 theorem cardIdentity {n : Γ.P → ℕ} {a} (hC : submonoidEnd Γ C) (hn : lamInProof n)
     (ha : ComapDistinctCondition Γ (fun π => Fin (n π + 1) × Fin (n π + 1)) a) : submoduleInProof_43 Γ fun π x => ModelInProof (a π x) (C π x).z := by
-  have mvPolynomialLeFinrank := (addGt_62 hn).inlMemInr (addGt_62 hn)
-  refine H.defs.and ?_ (H.fn.eq hC (H.fn.sum hC mvPolynomialLeFinrank (ComapDistinctCondition_2.intro fun Γ' ρ t => ?_)) (H.fn.zero hC))
+  have argumentInProof_491 := (addGt_62 hn).inlMemInr (addGt_62 hn)
+  refine H.defs.and ?_ (H.fn.eq hC (H.fn.sum hC argumentInProof_491 (ComapDistinctCondition_2.intro fun Γ' ρ t => ?_)) (H.fn.zero hC))
   · refine submoduleInProof_43.congr (R := fun π x => ∃ t, a π x t ≠ 0) ?_ fun π x => Function.ne_iff
-    exact H.defs.encodeInProof_5 mvPolynomialLeFinrank fun Γ' ρ t => H.matrixGtCoeff.ne (ha.denumerableIdentity ρ t) H.matrixGtCoeff.zero
+    exact H.defs.encodeInProof_5 argumentInProof_491 fun Γ' ρ t => H.matrixGtCoeff.ne (ha.denumerableIdentity ρ t) H.matrixGtCoeff.zero
   · have c := hC.pull ρ
     have hn' := hn.comp ρ.powDvdIdeal
     exact H.fn.smul c (ha.denumerableIdentity ρ t) (H.fn.mul c (H.fn.pow c (H.fn.gen (fun _ => 0) c) (lamGt_12 hn' fun π => (t π).1))

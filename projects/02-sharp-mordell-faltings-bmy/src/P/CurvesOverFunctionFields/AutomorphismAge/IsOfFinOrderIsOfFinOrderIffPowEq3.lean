@@ -12,7 +12,7 @@ theorem isOfFinOrderIsOfFinOrderIffPowEq_3 : CardConditionSchemeSettingCondition
   have hfin : IsOfFinOrder φ := isOfFinOrder_iff_pow_eq_one.2 ⟨e, hp.pos, hp.pow⟩
   have prim := hR L K φ P hfin hP
   obtain ⟨O, oneMemPow, powBoundInProof, oneBound, mulBoundInProof_4, powBoundInProof_18⟩ := hO L K X E φ e ζ d s hp P hE
-  have supportMemIdeal := hJImpl L K X E φ e ζ d s hp P k O hP hr powBoundInProof_18
+  have argumentInProof_512 := hJImpl L K X E φ e ζ d s hp P k O hP hr powBoundInProof_18
   have sig := hS L K X E φ e ζ d s hp P hE hP
   have hper := ((hA L K X).2.2 φ φ).2.2.2.2.2.1 hfin
   have hsq := pow_orderOf_eq_one φ
@@ -42,7 +42,7 @@ theorem isOfFinOrderIsOfFinOrderIffPowEq_3 : CardConditionSchemeSettingCondition
     rw [hk, hm, Nat.cast_mul, Nat.cast_mul, mul_comm (n : ℝ), mul_div_mul_left _ _ hm'.ne']
     exact div_le_div_of_nonneg_right (by exact_mod_cast Nat.mod_le r n) hn.le
   have e3Impl : 1 / (n : ℝ) ≤ (k : ℝ) / e := le_trans (div_le_div_of_nonneg_right (by exact_mod_cast hr0) hn.le) e2
-  rw [e1] at supportMemIdeal
+  rw [e1] at argumentInProof_512
   have num := hN n (r % n) d (genusImpl L K) s O hr0 (Nat.mod_lt _ hn0Impl) hp.intermediateFieldAlgebraicNumbers hp.deg oneMemPow powBoundInProof oneBound mulBoundInProof_4
     (sig.imp_right (.imp_left fun ⟨o, a, b, Q, _, c⟩ => ⟨o, a, b, by have := (hper Q).1; omega, by
       simpa [c] using (hper Q).2⟩))

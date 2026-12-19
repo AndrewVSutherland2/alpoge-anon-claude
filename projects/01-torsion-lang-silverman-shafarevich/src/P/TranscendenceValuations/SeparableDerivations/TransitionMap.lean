@@ -346,8 +346,8 @@ theorem mNeAlgebraMap [Algebra k F] [Algebra F K] [Algebra k K] [IsScalarTower k
     exact ⟨⟨coeff n (θ f), this⟩, rfl⟩
   · rw [hθ, τ.commutes, MvPowerSeries.algebraMap_apply, MvPowerSeries.map_C, T1, ← IsScalarTower.algebraMap_apply k F K]
   · rw [hθ, mvPowerSeries_51, map_add, map_add, MvPowerSeries.map_C, MvPowerSeries.map_X, T1, T2Impl]
-  · obtain ⟨⟨m, m0, hm⟩, aevalEqZero⟩ := h
-    obtain ⟨g, a1, a2⟩ := lead (SpanBoundArithmeticActionCondition _) γ aevalEqZero
+  · obtain ⟨⟨m, m0, hm⟩, argumentInProof_447⟩ := h
+    obtain ⟨g, a1, a2⟩ := lead (SpanBoundArithmeticActionCondition _) γ argumentInProof_447
     refine ⟨m, _, g, m0, Eq.trans ?_ a1, by rw [a2, hm, map_mul, map_natCast, mul_assoc]⟩
     rw [map_sum]
     exact Finset.sum_congr rfl fun i _ => by rw [map_mul, T1, hθ, mul_comm]
@@ -411,7 +411,7 @@ theorem adjoinEqTrdeg_3 [CharZero k] [Algebra Q F] [Algebra k F] [Algebra F K] [
     exact fg_adjoin_of_finite (finite_singleton _)
   have injectiveIdentity := subMembership_14 φ loc mvPowerSeries_4 (range_subset_iff.2 fun i => (submatrixInProof i).elim fun _ q => ⟨_, q⟩) fun a => (rj a).elim fun _ q => ⟨_, q⟩
   refine ⟨Ω, L, S, letIResidueField_2, iL, algebraMapIdeal, hSubmoduleFiniteIndex_2, hSubmoduleFiniteIndex_7, hSubmoduleFiniteIndex_4, hSubmoduleFiniteIndex_5, hSubmoduleFiniteIndex, w1Impl, w2Impl, hSubmoduleFiniteIndex_3, hSubmoduleFiniteIndex_6, hSubmoduleFiniteIndex_8, submoduleExpSym, submoduleInProof_20, O, φ, t, ξ, finiteIndexInProof, j, ⟨tj, tr⟩, x1, intermediateFieldInProof_27 (intermediateFieldInProof_27 argumentInProof_439 permInProof_13) (intermediateFieldInProof_47 j tj submoduleZMod_8), hIsTranscendenceBasisEqIs, hEvalEqBy, natDegreeBound, un _ e2,
-    injectiveIdentity, loc, powIdentity_18, submoduleInProof_2, submatrixInProof, rj, Subset.antisymm ?_ ?_, algebraicIndependentElim, fun V => ?_, fun U a γ n u c hU aevalEqZero => ?_⟩
+    injectiveIdentity, loc, powIdentity_18, submoduleInProof_2, submatrixInProof, rj, Subset.antisymm ?_ ?_, algebraicIndependentElim, fun V => ?_, fun U a γ n u c hU argumentInProof_447 => ?_⟩
   · rintro _ ⟨f, rfl⟩
     obtain ⟨h, q⟩ := matrixZModEqEval_2 f
     exact ⟨⟨_, h⟩, ⟨_, rfl⟩, q⟩
@@ -425,7 +425,7 @@ theorem adjoinEqTrdeg_3 [CharZero k] [Algebra Q F] [Algebra k F] [Algebra F K] [
     refine constantCoeffMemT (E := adjoin F (range finiteIndexInProof)) (Ω := Ω) (e := e) inj la _ (j '' V) ?_ hx a
     rintro _ ⟨v, m, rfl⟩
     exact ⟨_, Submodule.subset_span ⟨v, m, rfl⟩, e3Impl v⟩
-  · obtain ⟨m, w, g, m0, a1, a2⟩ := hl a γ n u c aevalEqZero
+  · obtain ⟨m, w, g, m0, a1, a2⟩ := hl a γ n u c argumentInProof_447
     have : CharZero S := charZero_of_injective_ringHom ((algebraMap K S).comp (algebraMap k K)).injective
     obtain ⟨b, g', b1Impl, b2Impl⟩ := mvPolynomialEqRange xNeZeroIsHomogeneousXNotMem e2 (x := ∑ i, algebraMap F Ω (c i) • j (u i)) m0 (by
       rw [← a1, map_sum, map_sum]

@@ -85,18 +85,18 @@ theorem logLeFinrank [FiniteDimensional (adjoin k (range y)) K] (h : ∀ O, IsTr
   choose h h1 h2 using fun O : {O | IsTranscendenceBasisValuation k O y i} => h O.1 O.2
   have li : LinearIndependent (adjoin k (range y)) h := linearIndependent_iff'.2 fun T c z j measurableGtMvPolynomial => of_not_not fun n => by
     choose! m hm using valuationIdentity_131 (k := k) (y := y) i
-    obtain ⟨a, measureInProof_2, aevalEqZero⟩ := Finset.exists_min_image (T.filter fun b => c b ≠ 0) (fun b => m (c b)) ⟨j, Finset.mem_filter.2 ⟨measurableGtMvPolynomial, n⟩⟩
-    rw [Finset.mem_filter] at measureInProof_2
+    obtain ⟨a, argumentInProof_487, argumentInProof_447⟩ := Finset.exists_min_image (T.filter fun b => c b ≠ 0) (fun b => m (c b)) ⟨j, Finset.mem_filter.2 ⟨measurableGtMvPolynomial, n⟩⟩
+    rw [Finset.mem_filter] at argumentInProof_487
     have v : ∀ b, a.1.valuation (c b • h b) = a.1.valuation (c b : K) * a.1.valuation (h b) := fun b => map_mul _ _ _
     have p : 0 < a.1.valuation (c a • h a) := by
-      rw [v, h1, mul_one, hm _ measureInProof_2.2 _ a.2]
+      rw [v, h1, mul_one, hm _ argumentInProof_487.2 _ a.2]
       exact zpow_pos (aIdentity a.2) _
-    have := a.1.valuation.map_sum_eq_of_lt (f := fun b => c b • h b) measureInProof_2.1 fun b u => by
+    have := a.1.valuation.map_sum_eq_of_lt (f := fun b => c b • h b) argumentInProof_487.1 fun b u => by
       rw [Finset.mem_sdiff, Finset.mem_singleton] at u
       by_cases b0Impl : c b = 0
       · rwa [b0Impl, zero_smul, map_zero]
-      rw [v, v, h1, hm _ measureInProof_2.2 _ a.2, hm _ b0Impl _ a.2]
-      exact (mul_le_mul' (zpow_le_zpow_right_of_le_one₀ (aIdentity a.2) a.2.2.1.le (aevalEqZero b (Finset.mem_filter.2 ⟨u.1, b0Impl⟩))) le_rfl).trans_lt
+      rw [v, v, h1, hm _ argumentInProof_487.2 _ a.2, hm _ b0Impl _ a.2]
+      exact (mul_le_mul' (zpow_le_zpow_right_of_le_one₀ (aIdentity a.2) a.2.2.1.le (argumentInProof_447 b (Finset.mem_filter.2 ⟨u.1, b0Impl⟩))) le_rfl).trans_lt
         (mul_lt_mul_of_pos_left ((h2 b a.1 a.2).resolve_left fun q => u.2 (Subtype.ext q.symm)) (zpow_pos (aIdentity a.2) _))
     rw [z, map_zero] at this
     exact p.ne this

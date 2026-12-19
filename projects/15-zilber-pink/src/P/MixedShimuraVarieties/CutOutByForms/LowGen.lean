@@ -66,7 +66,7 @@ theorem sMemEval (fx : subgroupRingAut) (finsuppAntidiagIffDegree : F.ModelInPro
   obtain ⟨oneMemPow, powBoundInProof, oneBound⟩ := ringHomEqMatrix
   obtain ⟨finiteSet, modelInProof_6⟩ := xLePow_6 finsuppAntidiagIffDegree j
   have no := (fx.coeffX_2 _ _ _ _ _ modelInProof_6).1
-  have aevalEqZero := (fx.submoduleMatrix_13 _ _ _ (fx.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1).2.2.2.1
+  have argumentInProof_447 := (fx.submoduleMatrix_13 _ _ _ (fx.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1).2.2.2.1
   have mn' := (fx.submoduleMatrix_13 _ _ _ no).2.2.2.1
   have genIdentity : ∀ W, F.Subvariety (pXImpl j Y) (isHomogeneousIdentity (finrankEqSubmodule θ)) W → ∃ p ∈ W, setInProof_3 (hEqInProof_40 p) ∧ W ⊆ hEqInProof_40 p := fun W u =>
     let ⟨p, a, b⟩ := gen modelInProof_6 fx u h.logLeFinrank.1 fun S m => (h.sub S m).1
@@ -103,7 +103,7 @@ theorem sMemEval (fx : subgroupRingAut) (finsuppAntidiagIffDegree : F.ModelInPro
       have e2 : ∑ i, ((F.dim Y (isHomogeneousIdentity θ) (S i) : ℤ) + F.dim Y (isHomogeneousIdentity θ) U - F.dim Y (isHomogeneousIdentity θ) T) ≤
           ∑ i, ((F.dim Y (isHomogeneousIdentity θ) (W i) : ℤ) + (F.dim Y (isHomogeneousIdentity θ) U - F.dim Y (isHomogeneousIdentity θ) V - 1)) := Finset.sum_le_sum fun i _ => by
         obtain ⟨S', a, b, c⟩ := (dimIdentity_3 (Y := Y) (𝓕 := isHomogeneousIdentity θ) (hS i).1.1 (hS i).1.2).2
-        have := aevalEqZero _ _ ((hS i).2 ⟨a, b⟩)
+        have := argumentInProof_447 _ _ ((hS i).2 ⟨a, b⟩)
         have := (dimIdentity_3 (Y := Y) (𝓕 := isHomogeneousIdentity θ) hT.1.1 submoduleInProof_86).1
         have := (hW i).2.2
         omega

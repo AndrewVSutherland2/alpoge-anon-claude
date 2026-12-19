@@ -41,12 +41,12 @@ theorem submoduleSubmoduleSubsetClosure (dimInProof_3 : F.LieSubmoduleSubmoduleC
   exact (lieClosure D).2.2 _ x (((dimInProof_5 D _ y).1 a).1 x s)
 
 theorem matrixEqCard (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition_2) (k3 : SiegelModularVarieties.F.subgroupInProof_7) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_5 : F.LieSubmoduleSubmoduleCondition_3) (lieClosure : F.LieClosureCondition) (mkHu : F.CardMvPolynomialCondition) (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) (base : SubringBaseCondition)
-    (evalGt : CharZeroFamCondition_2) (alg : CharZeroFamCondition) (baseEvalGt : BaseClosedCondition) (canonicalHeights_4 : TypCondition) : PtsFullCondition := by
+    (argumentInProof_465 : CharZeroFamCondition_2) (alg : CharZeroFamCondition) (baseEvalGt : BaseClosedCondition) (canonicalHeights_4 : TypCondition) : PtsFullCondition := by
   intro D D' E e h C C' M U α G y y₁ p d r g
   have t := (((canonicalHeights_4 D D' E e h).2.2 U α G g).2.2 y y₁).2 r
   have k := baseEvalGt D D' E e h M _ _ _ _ _ _ p d (C.base M p d).1 (C'.base M p d).1
   obtain ⟨s, θ, 𝒯, b⟩ := base E M p d
-  have z := fun W => (evalGt E M _ θ 𝒯 p d b W).trans (k W)
+  have z := fun W => (argumentInProof_465 E M _ θ 𝒯 p d b W).trans (k W)
   obtain ⟨⟨a1, a2, a3⟩, -⟩ := alg E M _ θ 𝒯 p d b G _ t.1
   refine ⟨⟨(z _).1 a1, a2, fun Y Z i j => a3 Y Z ((z _).2 i) ((z _).2 j)⟩, fun c c' => (k3 _ _ E.X _).2 _ _
     {x ∈ E.submoduleSubmodule G (degreeOfEqMinpoly e y y₁) | E.FiniteDimensionalStarCondition x} (fun x a => TorCondition.xInclusion _ _ a.1) (fun x a => ?_) fun f hf pairIdentity => ?_⟩

@@ -112,9 +112,9 @@ theorem aevalNeElim (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFr
   have J := disjointCen D C c σ y y' u _ _ _ (mapDomainEqDegree α (k * 1) ϑ) (mapDomainEqDegree β (k * 1) sumSubtypeAddSumSubtype) p d3 m
     (fun i => ⟨subringGtMul (subringInProof_77 lv d3 (f2 i.1).1) (subringInProof_77 lv ⟨3 * M₂ * M₃, by ring⟩ (s₁ _ _ (f2 i.2).1)),
       subringGtMul (subringInProof_77 lv d3 (f2 i.1).2) (subringInProof_77 lv ⟨3 * M₁ * M₃, by ring⟩ (s₂ _ _ (f2 i.2).2))⟩) fun x x' r => by
-      have totalDegreeIffEval := ((m0 D (linExpSym C) σ y y' u m).2.2.2 _ x x' p d3 r).1
-      obtain ⟨s, s0, e⟩ := pa x x' (totalDegreeIffEval 3 d3)
-      obtain ⟨t, t0, e'⟩ := pa _ _ (s₃ x x' (totalDegreeIffEval _ (dvd_mul_left _ _)))
+      have argumentInProof_518 := ((m0 D (linExpSym C) σ y y' u m).2.2.2 _ x x' p d3 r).1
+      obtain ⟨s, s0, e⟩ := pa x x' (argumentInProof_518 3 d3)
+      obtain ⟨t, t0, e'⟩ := pa _ _ (s₃ x x' (argumentInProof_518 _ (dvd_mul_left _ _)))
       obtain ⟨hx, hx', -⟩ := C.wf _ _ _ _ r.choose_spec.1
       have a1 := pow_ne_zero (k * 1) ((map_ne_zero σ).2 ((sl D α a).2 c x hx).1)
       refine ⟨s * t * (_ / _), mul_ne_zero (mul_ne_zero s0 t0) (div_ne_zero a1 (pow_ne_zero (k * 1) ((sl D β b).2 c x' hx').1)),

@@ -38,15 +38,15 @@ theorem lamEqFinrankIdentity (l : ℕ) {j : ℕ} (hj : j ≤ m + 1) :
   have line : ∀ {i}, i ≤ m + 1 → S.wittVectorLow γ lam ι (isHomogeneousMemAlgebraMap (ResidueGeometry.column (1 : stableGLModPow p m) l) i) =
       S.G γ (m + 1) i (isHomogeneousIdentity ι (basisVec l : VectorModPow p m)) := fun hi =>
       (S.lamEqWittVector (submoduleFgSpanSingleton _ _)).trans (S.wittVectorEqAdd ok.pf submoduleSubfield_7 hi)
-  obtain ⟨o, topInProof, topInProof_2, on, comapBound⟩ := S.submoduleSubfieldBound ok (ι := ι) l hj
-  refine ⟨o, line hj ▸ topInProof, fun N hN => line hj ▸ ?_⟩
+  obtain ⟨o, argumentInProof_516, topInProof_2, on, comapBound⟩ := S.submoduleSubfieldBound ok (ι := ι) l hj
+  refine ⟨o, line hj ▸ argumentInProof_516, fun N hN => line hj ▸ ?_⟩
   rcases hN with ⟨j', hj', rfl⟩ | off
   · exact line (hj'.trans hj) ▸ comapBound j' hj'
   obtain ⟨d, inrInProof_2⟩ := S.existsElimInrLam (ι := ι) ok off
   have z := (S.lamRangeImage (ι := ι) ok (off.imp (·.1) (·.1))).1
   have hEqvReflIdentity := ((S.eqvReflSubmoduleMatrix ok.pf hj).eqv.aevalEqU submoduleZModSubmoduleSubfield).renamingZIdentity 
     (dependsOnSubmoduleSubfield (Finset.mem_singleton_self (elimBind p m ι l)))
-  rw [topInProof.sEqStep, matrixEqZero_6 disjointElimBind.symm z inrInProof_2 hEqvReflIdentity,
+  rw [argumentInProof_516.sEqStep, matrixEqZero_6 disjointElimBind.symm z inrInProof_2 hEqvReflIdentity,
     matrixEqZero_6 disjointElimBind.symm z inrInProof_2 on, add_zero]
 
 open Classical in

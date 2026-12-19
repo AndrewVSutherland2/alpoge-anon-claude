@@ -114,7 +114,7 @@ def PrimeInfiniteCondition_2 (q s l m κ : ℕ) : Prop :=
 
 def IhCasesCondition (q s : ℕ) (memSupportIffCoeffSum kf : ℕ → ℕ) : Prop := ∀ l, PrimeInfiniteCondition_2 q s l (memSupportIffCoeffSum l) (kf l)
 
-section BirationalData
+section Auxiliary
 variable (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (d r m : ℕ)
 
 abbrev arithmeticInProof_34 : IhCases r × Fin d → ℕ := fun _ => m + 1
@@ -128,7 +128,7 @@ def submoduleInProof_225 (k : ℕ) (ρ : Fin d → Fin 5 → MvPolynomial (IhCas
   null (κ := Fin 5 × Fin d) (φ := Unit) p K (m + 1) k (evalWittVector_4 p K d r m ρ) (fun x => τ x.1) γ
     fun j _ => (∏ i, grpOver p (arithmeticInProof_34 d r m) K (X (surjectiveIffValuation r j, i))) ^ g j
 
-end BirationalData
+end Auxiliary
 
 structure LocalResolutionData (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (d q : ℕ) where
   lead : Fin d → WittVector p K

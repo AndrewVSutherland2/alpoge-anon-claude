@@ -168,7 +168,7 @@ theorem haBasis (hR : ValuationCondition_27) (hL : ValuationAdjoinCondition_2) :
     rw [Valuation.map_sub_swap]
     exact hn.trans_lt (by norm_num)
   obtain ⟨n, hn⟩ := close.exists
-  have algebraicIndependentIdentity : ContinuousOnPtsCondition s.v η (fun i => (ν ^ n) (T i)) := by
+  have argumentInProof_448 : ContinuousOnPtsCondition s.v η (fun i => (ν ^ n) (T i)) := by
     intro P
     rw [← MvPolynomial.comp_aeval_apply, hPowIdentity_923]
     exact isPreconnectedInProof_12.algebraicIndependentIdentity P
@@ -177,12 +177,12 @@ theorem haBasis (hR : ValuationCondition_27) (hL : ValuationAdjoinCondition_2) :
     intro P hP0
     by_contra hNeInProof
     obtain ⟨d, hd⟩ := MvPolynomial.ne_zero_iff.1 hNeInProof
-    have h := algebraicIndependentIdentity P
+    have h := argumentInProof_448 P
     rw [hP0, map_zero] at h
     have hle : s.v (P.coeff d) ≤ 0 :=
       (Finset.le_sup (f := fun d => s.v (P.coeff d)) (MvPolynomial.mem_support_iff.2 hd)).trans h.symm.le
     exact hd ((Valuation.zero_iff _).1 (le_antisymm hle zero_le))
-  exact hR F Ω s η w₀ a a' g _ (((K.dualInProof_6 AlgebraicClosureCarrier F g T).2.2 basis).2.1 _ indep) algebraicIndependentIdentity ha hn f hf
+  exact hR F Ω s η w₀ a a' g _ (((K.dualInProof_6 AlgebraicClosureCarrier F g T).2.2 basis).2.1 _ indep) argumentInProof_448 ha hn f hf
 
 end CoeffFrameCondition
 

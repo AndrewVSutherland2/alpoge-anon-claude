@@ -153,9 +153,9 @@ theorem evalDistinctLeIntegralIdentity (t : Matrix κ ι ℤ) (hS : A.IsStepGene
     rw [← Finset.sum_union hs]
     exact (summableGtLog (d.summable t S hS)).sum_le_tsum _ fun ℓ _ =>
       mul_nonneg (Real.log_natCast_nonneg _) ENNReal.toReal_nonneg
-  have mapDomainEqDegree : 0 ≤ ∑ ℓ ∈ ν.supp, Real.log ℓ * A.evalDistinctSupp ℓ t S (ν.n ℓ) :=
+  have argumentInProof_483 : 0 ≤ ∑ ℓ ∈ ν.supp, Real.log ℓ * A.evalDistinctSupp ℓ t S (ν.n ℓ) :=
     Finset.sum_nonneg fun ℓ _ => mul_nonneg (Real.log_natCast_nonneg _) (d.valueNonneg_180 ℓ t hS _)
-  simp only [evalDistinctSupp, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib] at mapDomainEqDegree
+  simp only [evalDistinctSupp, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib] at argumentInProof_483
   simp only [integralMapDegreeDefect, degSupp]
   linarith
 theorem trivEqDeg (S : A.M.Sub ι) : d.degSupp (CharZeroInjectiveCondition.triv A) S = d.deg S := by simp [degSupp, CharZeroInjectiveCondition.triv]

@@ -179,7 +179,7 @@ private theorem mvPolynomialDistinct_11 {G : ℕ → ℕ} (hG : IsGrowthFunction
   · exact gate g X τ γ ι y c w hS hs B ξ hB hξ hj
 
 theorem compareBGt : LiftEffectiveFormCondition_2 := by
-  intro compare G G' hL bGt mvPolynomialDistinct contraction gate g X τ γ μ _ _ _ y c w hS K₀ _ _ hfg ι n aevalEqPolynomial
+  intro compare G G' hL bGt argumentInProof_488 contraction gate g X τ γ μ _ _ _ y c w hS K₀ _ _ hfg ι n aevalEqPolynomial
     T₀ hT B _ u hnB hu hjacImpl
   classical
   have hG := hL.1
@@ -197,11 +197,11 @@ theorem compareBGt : LiftEffectiveFormCondition_2 := by
       _ ≤ G g := hG.2 g
   obtain ⟨hHgateGate, hHgateGate_2, hgate⟩ := mvPolynomialDistinct_11 hG gate (G g) X y c w (sizedInProof hg0 hS) (MatrixDetCarrier X ι u)
     (fun β => ι ∘ u β.1.1 ∘ β.1.2) hMaxEqMaxLe (fun β i => algOfSize hg0 (hu _ _)) fun β => β.2
-  obtain ⟨hIndep_14, hIndep_20, hR1⟩ := mvPolynomialDistinct (indepInProof_4 X y hS.indep) (G g) γ c Sc
+  obtain ⟨hIndep_14, hIndep_20, hR1⟩ := argumentInProof_488 (indepInProof_4 X y hS.indep) (G g) γ c Sc
     ⟨show card τ ≤ _ by omega, by omega, fun j => algOfSize hg0 (hS.size.1 j)⟩
     (cardLeCard hMemUnionLeft_15 hMemUnionLeft_13) fun f hf => by have h := hContractionNeZero f hf; rw [hS.base] at h; exact h
   have hgg : g ≤ G (G g) := hg0.trans (mulLePow_3 hG _)
-  obtain ⟨hIndepElim, hIndepElim_2, hR2Impl⟩ := mvPolynomialDistinct (indepInProof_4 X y hS.indep) (G (G g)) (γ ⊕ μ) (Sum.elim c w) hHgateGate
+  obtain ⟨hIndepElim, hIndepElim_2, hR2Impl⟩ := argumentInProof_488 (indepInProof_4 X y hS.indep) (G (G g)) (γ ⊕ μ) (Sum.elim c w) hHgateGate
     ⟨show card τ ≤ _ by omega, by simp only [Fintype.card_sum]; omega,
       fun l => algOfSize hgg (l.rec (hS.size.1 ·) (hS.size.2.1 ·))⟩
     hHgateGate_2 fun f _ => by

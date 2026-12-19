@@ -40,12 +40,12 @@ theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : 
     intro β
     obtain ⟨K, hK⟩ := hH.projectiveVarietiesIdentity β
     have fderivInProof_22 : ∀ g, g ∈ K ↔ g ∈ H β := fun g => by rw [← SetLike.mem_coe, hK]
-    obtain ⟨p, fix, isOpenMemTarget⟩ := mvPolynomialIdentity_10 W.toConeActMulActionDepthData (Ps := Ps β) (hIcoInclusion β)
+    obtain ⟨p, fix, argumentInProof_479⟩ := mvPolynomialIdentity_10 W.toConeActMulActionDepthData (Ps := Ps β) (hIcoInclusion β)
       (fun P hP => hgood P (hP.mono fun i hi => hsub β i hi)) (finInProof_6 hw (hTendstoGtLog β))
       (σ := {α // d.detEqFromCols α = l β}) (by rw [Fintype.card_subtype]; exact d.card _)
       (fun α => ⟨fun k => ⟨(α.1, k), rfl⟩, d.valuePos_32 α⟩) (d.hElimGt (l β)) hr K
       fun g hg α => edgeInProof_6 β g ((fderivInProof_22 g).1 hg) α α.2
-    exact ⟨p, fun g hg => fix g ((fderivInProof_22 g).2 hg), isOpenMemTarget⟩
+    exact ⟨p, fun g hg => fix g ((fderivInProof_22 g).2 hg), argumentInProof_479⟩
   choose pt hfix valuationAlgebraMap_5 using hptImpl
   refine ⟨u, pt, fun β => ⟨finInProof_6 hw (hTendstoGtLog β), UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity (hTendstoGtLog β)⟩, hcop, fun β i => ?_,
     fun β i => Nat.Coprime.prod_left fun P hP =>
@@ -56,15 +56,15 @@ theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : 
     fun P hP => (hprime β i P hP).squarefree
 
 theorem matrixBound_96 (W : ConeActMulActionDepthData R) {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) (x ω : W.X) (r : ℝ≥0) {p : W.B 𝔭} {e : ℝ}
-    (isOpenMemTarget : dist p (W.ν 𝔭 (r • ω)) ≤ e) : r * matrixInProof x ω - idealEqLog x * e ≤ W.limUnderAtTop 𝔭 x p := by
+    (argumentInProof_479 : dist p (W.ν 𝔭 (r • ω)) ≤ e) : r * matrixInProof x ω - idealEqLog x * e ≤ W.limUnderAtTop 𝔭 x p := by
   have hb := W.matrixBound_9 𝔭 x (r • ω) h
   have hl := W.lamLeDist h x (W.ν 𝔭 (r • ω)) p
   rw [MetricSpaceZeroMulActionCombClass.matrixIdentity_90] at hb
   rw [dist_comm] at hl
-  nlinarith [mul_le_mul_of_nonneg_left isOpenMemTarget (show 0 ≤ idealEqLog x from dist_nonneg)]
+  nlinarith [mul_le_mul_of_nonneg_left argumentInProof_479 (show 0 ≤ idealEqLog x from dist_nonneg)]
 
 theorem distLeAdd_21 (W : ConeActMulActionDepthData R) {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) (ω : W.X) (r : ℝ≥0) {p : W.B 𝔭} {e : ℝ}
-    (isOpenMemTarget : dist p (W.ν 𝔭 (r • ω)) ≤ e) : dist p (W.ν 𝔭 0) ≤ r * idealEqLog ω + e := by
+    (argumentInProof_479 : dist p (W.ν 𝔭 (r • ω)) ≤ e) : dist p (W.ν 𝔭 0) ≤ r * idealEqLog ω + e := by
   have ht := dist_triangle p (W.ν 𝔭 (r • ω)) (W.ν 𝔭 0)
   rw [W.hDistIdentity_3 𝔭 (r • ω) h, MetricSpaceZeroMulActionCombClass.valuationIdentity_3] at ht
   linarith

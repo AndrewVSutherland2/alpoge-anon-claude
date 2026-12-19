@@ -133,13 +133,13 @@ theorem matrixInProof_25.den (G : OptimalSubvarieties.DomIntegralIdentityFinFace
   have t := (((x.lv E₂ 3).1 γ).1 hγ).1
   have o' := (TorCondition.algebraicIndependentEqZero x.lv x.mulVecLinArithmeticAction t o).1
   have s := FiniteDimensionalMatrixCondition.mono (Y := PP.sup C1 * N ^ 2) (h1 P _ _ N q o' (TorCondition.mulVecLinInProof t d)).1 (by gcongr; exact Finset.le_sup hP)
-  obtain ⟨N', nb, totalDegreeIffEval⟩ := (ha _ (E₂.n * (A * (PP.sup C1 * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop s fun w u v =>
+  obtain ⟨N', nb, argumentInProof_518⟩ := (ha _ (E₂.n * (A * (PP.sup C1 * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop s fun w u v =>
     Submodule.subset_span ⟨⟨_, u, rfl⟩, Λ *ᵥ w, (TorCondition.castInProof _ _).symm, fun i => FiniteDimensionalMatrixCondition.valuationLePow (fun j => by
       rw [← Int.natCast_natAbs]; exact_mod_cast hA ⟨(i, j), rfl⟩) v⟩))).1 _
     (h.evalIdentity.inlEqMvPolynomial (fun w => by rw [matrixCast_4, h.colIdentity]) (h.castInProof_13 l o'.1) o')
   obtain ⟨η, i, j⟩ := h.subgroupEquiv_2 G.f.coefficientNormInProof_4 G.f.coeffX x.lv (inv_mem hγ)
   refine ⟨N', nb.trans (hk _), ?_⟩
-  convert TorCondition.mulVecLinInProof i totalDegreeIffEval using 1
+  convert TorCondition.mulVecLinInProof i argumentInProof_518 using 1
   rw [← Submodule.map_comp, ← Submodule.map_comp]
   refine congrArg (Submodule.map · _) (LinearMap.ext fun w => ?_)
   simp only [LinearMap.comp_apply, mulVecLin_apply, j]

@@ -43,7 +43,7 @@ theorem tendstoGtAtTop_88 (b1Impl : B1Impl) {β : ℂ → Pt (g + r)} {b : Pt (g
 set_option maxHeartbeats 600000 in
 theorem evalIffColIdentity (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (l : submoduleFrame) (b1Impl : B1Impl) (hM : MBImpl) (matrixCastPos : SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation) (hA : SubgroupCoreConditionCondition_2) (H : MatrixCoreConditionCondition) (adjoinIffSubmodule : OddValuationSubringCondition)
     (hi : ValuationSubringValueGroupCondition) : CharZeroIsAlgClosedCondition_46 := by
-  intro g r M m n lw 𝕃 _ _ _ I c₀ C' t S X Z T ξ ev N c Y MatrixCenDecData 𝒮 Γ ρ s y k β mapsToIdentity R i γ κ u₀ O p n₀ 𝓗 D C P o evalIff_4 colIdentity lp LowGenExceptionalUncurryData
+  intro g r M m n lw 𝕃 _ _ _ I c₀ C' t S X Z T ξ ev N c Y MatrixCenDecData 𝒮 Γ ρ s y k β argumentInProof_484 R i γ κ u₀ O p n₀ 𝓗 D C P o evalIff_4 colIdentity lp LowGenExceptionalUncurryData
     castAddInProof_13 q
   have matrixIdentity_5 := l.lieCondition
   have M0 := mPos lw
@@ -143,15 +143,15 @@ theorem evalIffColIdentity (withReducibleInProof_5 : SequenceOfBlowupsCondition.
     have s2 : 0 < s₀ := not_le.1 fun h => absurd evalIff_4 (not_lt.2 (by
       simpa using (o.2.2 _ _ _ _ (SiegelModularVarieties.GaloisOrbitLemmas.analyticOnNhdConstPolynomialGt s y).1 az (SiegelModularVarieties.GaloisOrbitLemmas.analyticOnNhdConstPolynomialGt s y).2 sz).2 h))
     obtain ⟨e0, e1, e2⟩ := P.mapsToIdentity i
-    obtain ⟨μ, hμ⟩ := OfAssociativeAlgebraOfAssociativeTheory.addEqW (w := 0) (T := mapsToIdentity i) sz fun u a => by
+    obtain ⟨μ, hμ⟩ := OfAssociativeAlgebraOfAssociativeTheory.addEqW (w := 0) (T := argumentInProof_484 i) sz fun u a => by
       rw [e2 u a, ← Int.cast_zero, Rat.cast_intCast, OfAssociativeAlgebraOfAssociativeTheory.mulEqPow, one_mul]; rfl
     rw [add_zero] at hμ
-    have mvPolynomialInProof_12 : mapsToIdentity i ≤ Y := by exact_mod_cast e1
+    have mvPolynomialInProof_12 : argumentInProof_484 i ≤ Y := by exact_mod_cast e1
     have argumentInProof_443 : 0 < μ := by
       have : (0 : ℚ) < μ := hμ ▸ mul_pos s2 (by exact_mod_cast e0)
       exact_mod_cast this
-    have μ1 : μ ≤ mapsToIdentity i := by
-      have : (μ : ℚ) ≤ mapsToIdentity i := hμ ▸ mul_le_of_le_one_left (by positivity) s1
+    have μ1 : μ ≤ argumentInProof_484 i := by
+      have : (μ : ℚ) ≤ argumentInProof_484 i := hμ ▸ mul_le_of_le_one_left (by positivity) s1
       exact_mod_cast this
     have c2 := isRelPrimeBind 2 two_pos (by omega)
     have twoInProof : IsCoprime (-2 * μ) L := c2.neg_left.mul_left (isRelPrimeBind μ argumentInProof_443 (by omega))
@@ -166,7 +166,7 @@ theorem evalIffColIdentity (withReducibleInProof_5 : SequenceOfBlowupsCondition.
       have v : VoImpl (O.valuation (s * ex u₀)) (O.valuation (s * ex u₀) ^ e₀ r *
           O.valuation (mulNotMemNonunits L c₀ (tj true q.1) ((4 : ℤ) • a + (2 * L : ℤ) • inrGtEqMatrix η))) σ := by
         rw [← map_pow, ← map_mul]; exact valuationInProof_34 o subringInProof_25 equivPerm algebraicIndependentElim hValueNonneg_29 mulBoundInProof
-      refine ⟨_, fun D k => ⟨powIffMul g0Impl g1 (linearCombinationZpowSub g0Impl v) hValuationEqSubring D k, mPosDvd hA H lw (e := mapsToIdentity i)
+      refine ⟨_, fun D k => ⟨powIffMul g0Impl g1 (linearCombinationZpowSub g0Impl v) hValuationEqSubring D k, mPosDvd hA H lw (e := argumentInProof_484 i)
         (τ := fun u => tj true (inrIdentity γ.1 (β i u)).1) (C.st true _) c3Impl hLNonneg (c2.mul_left (isRelPrimeBind M (by omega) (by omega)))
         (fun u hu => ⟨(condDistinct C true (B'.2 u hu)).1, (condDistinct C true (B'.2 u hu)).2.1, ?_⟩) hμ (powNeZeroOfRealNeZero P.pos mulBoundInProof)⟩⟩
       have a1 := mulIdentity_33 withReducibleInProof_5 C γ (R i) (B.2 u hu)

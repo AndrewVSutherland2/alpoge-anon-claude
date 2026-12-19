@@ -113,7 +113,7 @@ theorem submoduleReplace : PureShimuraBounds.NumberFieldFullCondition.ContainsSp
   rw [← Nat.cast_add]
   generalize B + κ = Y at sp derivationSubmodule ⊢
   obtain ⟨l, w, analyticAtInProof, w1Impl, w2Impl, submoduleExpSym⟩ := pj V y Y h sp
-  obtain ⟨m, g, aevalEqZero, g1, -, g2⟩ := linearIndependentMemSubmodule (fun a => zeroLocusGt a ∈ V ∧ ∀ i, |a i| ≤ Y) (adjoinEqTop sp fun a u v => Submodule.subset_span ⟨a, ⟨u, v⟩, rfl⟩)
+  obtain ⟨m, g, argumentInProof_447, g1, -, g2⟩ := linearIndependentMemSubmodule (fun a => zeroLocusGt a ∈ V ∧ ∀ i, |a i| ≤ Y) (adjoinEqTop sp fun a u v => Submodule.subset_span ⟨a, ⟨u, v⟩, rfl⟩)
   obtain ⟨Z, hZImpl⟩ : ∃ Z, Z = D.n * (Y * Y) := ⟨_, rfl⟩
   replace H := H Y
   rw [← hZImpl] at H
@@ -127,7 +127,7 @@ theorem submoduleReplace : PureShimuraBounds.NumberFieldFullCondition.ContainsSp
   obtain ⟨s, s1, s2⟩ : ∃ s : MatrixMvPolynomialCondition D.n ℤ, ∑ l, (ν l : ℚ) • zeroLocusGt (g l) = zeroLocusGt s ∧ ∀ i, |s i| ≤ Z :=
     ⟨fun i => ∑ l, (ν l : ℤ) * g l i, funext fun i => by simp [zeroLocusGt, Finset.sum_apply], fun i =>
       (valuationLePow (fun l => (Nat.abs_cast _).trans_le (Int.ofNat_le.2 (n1 l))) fun l => (g1 l).2 i).trans
-        (Int.ofNat_le.2 (hZImpl ▸ Nat.mul_le_mul_right _ aevalEqZero))⟩
+        (Int.ofNat_le.2 (hZImpl ▸ Nat.mul_le_mul_right _ argumentInProof_447))⟩
   have s3Impl : zeroLocusGt s ∈ V := s1 ▸ sum_mem fun l _ => V.smul_mem _ (g1 l).1
   rw [s1] at n2Impl
   have e : ∀ (k : ℤ) (u : MatrixMvPolynomialCondition D.n ℤ), zeroLocusGt (k • u + s) = (k : ℚ) • zeroLocusGt u + zeroLocusGt s := fun k u => funext fun i => by simp [zeroLocusGt]

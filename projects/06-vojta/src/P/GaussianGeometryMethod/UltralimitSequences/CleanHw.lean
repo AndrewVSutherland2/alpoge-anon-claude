@@ -29,12 +29,12 @@ theorem infUniv (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSubringInProof.i
     filter_upwards [h2, UltrafilterLamPlaceClsData.logNonneg_10] with i h₁ h₂
     change z γ i + Real.log (R.J i) ≤ z α i
     linarith [Real.log_natCast_nonneg (u i)])
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 hElimGt
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 hElimGt
   have instFam := ConeActMulActionDepthData.FamImpl.famInProof_2 hUpdateIdentity_2
   have clean := @W.univInProof_4 R a b c hn _ h (h.2.2 u rfl)
-  refine ⟨_, inferInstance, _, _, UltrafilterLamPlaceClsData.ext m x, UltrafilterLamPlaceClsData.ext m x, UltrafilterLamPlaceClsData.mvPolynomialIffAeval_2 σ y, UltrafilterLamPlaceClsData.mvPolynomialIffAeval_2 σ y, instFam, evalEqZero_3,
-    clean _ _ hUpdateIdentity_2 fun _ => trivial, clean _ _ hElimGt fun _ => trivial, ?_, UltrafilterLamPlaceClsData.inlIdentity_28 _ evalEqZero_3 x,
-    UltrafilterLamPlaceClsData.updateIdentity_11 _ evalEqZero_3 instFam y, fun l => ?_, fun l l' e => ?_, fun l => dist_le_zero.2 ?_⟩
+  refine ⟨_, inferInstance, _, _, UltrafilterLamPlaceClsData.ext m x, UltrafilterLamPlaceClsData.ext m x, UltrafilterLamPlaceClsData.mvPolynomialIffAeval_2 σ y, UltrafilterLamPlaceClsData.mvPolynomialIffAeval_2 σ y, instFam, argumentInProof_464,
+    clean _ _ hUpdateIdentity_2 fun _ => trivial, clean _ _ hElimGt fun _ => trivial, ?_, UltrafilterLamPlaceClsData.inlIdentity_28 _ argumentInProof_464 x,
+    UltrafilterLamPlaceClsData.updateIdentity_11 _ argumentInProof_464 instFam y, fun l => ?_, fun l l' e => ?_, fun l => dist_le_zero.2 ?_⟩
   · rw [UltrafilterLamPlaceClsData.inlIdentity_28 _ instFam, Function.update_comp_eq_of_injective _ Sum.inl_injective]
     rfl
   · refine Real.le_sqrt_of_sq_le (le_of_eq ?_)

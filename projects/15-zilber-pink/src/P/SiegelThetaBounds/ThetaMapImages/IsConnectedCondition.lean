@@ -50,8 +50,8 @@ def SubringCharZeroCondition_6 : Prop := CharZeroLieRingCondition fun D C ζ _ _
   CardSubMembershipCondition I ζ x S X Z T ξ ev N → MvPolynomialSubmoduleSubgroupData I ζ T ξ Y J R 𝒮 Γ → 2 ≤ Y' → G.SubringLamCondition I ξ → SubmoduleLiftCondition T (G.K T ξ) (T 0 * aeval T J)
 def SubfieldArithmeticActionCondition (R : PrImpl D g) (β : ℂ → ZModTailDistSigData g (Fin m)) (κ : D.subMembership 3) : Prop := ∃ b, C.θ 3 b I.c₀ ≠ 0 ∧
   subfieldInProof_3 D (fun u => R.pt false (β u).1) b ∧ subfieldInProof_3 D (fun u => R.pt true (β u).1) (arithmeticAction κ.1 b)
-def SubringCharZeroCondition_2 : Prop := CharZeroLieRingCondition fun D _ ζ _ _ _ _ _ I T ξ _ => ∀ X (Y : ℕ) J g (R : PrImpl D g) 𝒮 Γ r y k β mapsToIdentity M, Is I X ξ →
-  MvPolynomialSubmoduleSubgroupData I ζ T ξ Y J R 𝒮 Γ → MvPolynomialSubgroupIndKroneckerData R (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ Y r y k β mapsToIdentity M → ∀ i, AnalyticOnNhdPolynomialCondition r y (fun u => (β i u).2 I.z) ∧
+def SubringCharZeroCondition_2 : Prop := CharZeroLieRingCondition fun D _ ζ _ _ _ _ _ I T ξ _ => ∀ X (Y : ℕ) J g (R : PrImpl D g) 𝒮 Γ r y k β argumentInProof_484 M, Is I X ξ →
+  MvPolynomialSubmoduleSubgroupData I ζ T ξ Y J R 𝒮 Γ → MvPolynomialSubgroupIndKroneckerData R (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ Y r y k β argumentInProof_484 M → ∀ i, AnalyticOnNhdPolynomialCondition r y (fun u => (β i u).2 I.z) ∧
     ((∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) → (I.t → ∃ κ, SubfieldArithmeticActionCondition I R (β i) κ) ∧ (¬ I.t → R.ρ false (M i) ≠ 1))
 def SubringCharZeroCondition_7 : Prop := CharZeroLieRingCondition fun D C ζ _ _ _ _ _ I T ξ _ => ∀ Y J g (R : PrImpl D g) 𝒮 (Γ : Subgroup (submoduleAddSubmonoid g)) r y β (e : ℕ) (M γ : Γ) κ u₀ O
   m₀ l Y' (Λ : Ls C ζ m₀ l Y') v v', MvPolynomialSubmoduleSubgroupData I ζ T ξ Y J R 𝒮 Γ → AnalyticOnNhdSubfieldCondition 𝒮 r y β → ValuationLamCondition r y u₀ O → l.Prime →

@@ -216,7 +216,7 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
       digitAt p 0 (β : ZMod (p ^ (n + 1))) * digitAt p i (E₁ ω) + digitAt p 0 (κ : ZMod (p ^ (n + 1))) * digitAt p i (V ω)) ⊞₂
     boxSum (Finset.range (n + 1)) (fun i => D.weightedFiltration (gcdInProof_2 i) (digitAt p i ∘ V)) with hY'
   obtain ⟨B, hB⟩ := IsUniformLocal.existsIndRangeIdentity squarefreeInProof_10
-  obtain ⟨hyInProof_2, topInProof, -, -, -, detBound⟩ := existsSpanUnivMatrixCondition_2 (W := W) squarefreeInProof_10 hB
+  obtain ⟨hyInProof_2, argumentInProof_516, -, -, -, detBound⟩ := existsSpanUnivMatrixCondition_2 (W := W) squarefreeInProof_10 hB
   have powEqMul_2 : ∀ (s : Finset ℕ) (u : ℕ → W.M.F), (∀ i ∈ s, L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 (u i)) →
       L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 (boxSum s u) := by
     intro s u hu
@@ -225,11 +225,11 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
         L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 ((l.map u).foldr (· ⊞₂ ·) 0) := by
       intro l
       induction l with
-      | nil => intro _; simpa using topInProof.smulStep topInProof.constSmul 0
+      | nil => intro _; simpa using argumentInProof_516.smulStep argumentInProof_516.constSmul 0
       | cons x l ih =>
         intro h
         simp only [List.map_cons, List.foldr_cons]
-        exact topInProof.stepInProof (h x (by simp)) (ih fun i hi => h i (by simp [hi]))
+        exact argumentInProof_516.stepInProof (h x (by simp)) (ih fun i hi => h i (by simp [hi]))
     exact key _ fun i hi => hu i (Finset.mem_toList.1 hi)
   have hSubmoduleZMod_3 : ∀ i < n + 1, ∀ (δ : ℝ → ℝ≥0), IsBoundedWeight p δ → ∀ f : MixedSampleSpace → ZMod p, IsUniformLocal f →
       IsDeterminedBy f (fun ω α => digitAt p i (![E₁, V] α ω)) →
@@ -250,13 +250,13 @@ theorem rangeLeDist (ha : MeasurableCondition (n + 1) a) (hc : MeasurableConditi
       (boxSum (Finset.range (n + 1)) fun i => D.weightedFiltration (gcdInProof_2 i) (digitAt p i ∘ V)) :=
     powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (hSubMemIdeal_2 i) _ (hZModIdentity_30 i (Finset.mem_range.1 hi)).snd (hZModIdentity_48 i)
   have kY : L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 Y :=
-    topInProof.stepInProof (powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (indicatorMeasurableSetIoo_2 ha i) _
+    argumentInProof_516.stepInProof (powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (indicatorMeasurableSetIoo_2 ha i) _
       (hZModIdentity_30 i (Finset.mem_range.1 hi)).computableGt (hZModIdentity_43 i)) mulIdentity_70
   have hSpanUnivIdentity_8 : L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (n + 1) ![E₁, V]) hyInProof_2 Y' :=
-    topInProof.stepInProof (powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (indicatorMeasurableSetIoo_2 ha i) _
+    argumentInProof_516.stepInProof (powEqMul_2 _ _ fun i hi => hSubmoduleZMod_3 i (Finset.mem_range.1 hi) _ (indicatorMeasurableSetIoo_2 ha i) _
       (addGt_94 (hZModIdentity_30 i (Finset.mem_range.1 hi)) (zModNeZero_13 β) _) (hZModGt_2 i _ _)) mulIdentity_70
   have detLaw : asymptoticDist (spanUniv_4 W (n + 1) ![E₁, V]) (Pa ⊞₂ (F ⊞₂ idealInProof_3)) (spanRange_29 ⊞₂ (F ⊞₂ idealInProof_3)) = dist Y Y' := by
-    rw [ofRealIdentity.distIdentity_28, distMeasureIdentity_2, upTop.distIdentity_28, distMeasureIdentity_2, distMeasureEqDist topInProof kY hSpanUnivIdentity_8]
+    rw [ofRealIdentity.distIdentity_28, distMeasureIdentity_2, upTop.distIdentity_28, distMeasureIdentity_2, distMeasureEqDist argumentInProof_516 kY hSpanUnivIdentity_8]
   have key : dist Y Y' ^ 2 =
       ∑ i ∈ Finset.range (n + 1), 2 * ∫ μ, ((ZeroFreeHalfPlane.aevalEqRange p (a i) μ - gcdInProof_2 i μ : ℝ≥0) : ℝ) ^ 2 ∂D.m :=
     distEqRange D hSumUnivTwo_7 (zModNeZero_13 β) (zModNeZero_13 κ) (indicatorMeasurableSetIoo_2 ha) hSubMemIdeal_2

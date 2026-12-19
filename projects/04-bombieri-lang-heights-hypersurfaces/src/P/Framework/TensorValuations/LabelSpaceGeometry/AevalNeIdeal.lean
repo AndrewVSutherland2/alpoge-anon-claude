@@ -43,7 +43,7 @@ variable {Q : Type} {G₁ : TensorValuation Q} {mvPolynomialEqLam : P → ℝ �
 theorem srcEqConst {z a b : P} (h : SmulBoxSpanDisjointUnionRightData G z G₁ mvPolynomialEqLam) (hab : G.d a b = G.d z a + G.d z b) (ha : 0 < G.d z a)
     (hb : 0 < G.d z b) (s t : ℝ) :
     G₁.d (aevalNeIdeal mvPolynomialEqLam a b (G.d z a) (G.d z b) s) (aevalNeIdeal mvPolynomialEqLam a b (G.d z a) (G.d z b) t) = |s - t| := by
-  have topInProof : ∀ s t : ℝ, 0 ≤ s → t < 0 → G₁.d (mvPolynomialEqLam a (-t / G.d z a)) (mvPolynomialEqLam b (s / G.d z b)) = s - t := fun s t hs ht => by
+  have argumentInProof_516 : ∀ s t : ℝ, 0 ≤ s → t < 0 → G₁.d (mvPolynomialEqLam a (-t / G.d z a)) (mvPolynomialEqLam b (s / G.d z b)) = s - t := fun s t hs ht => by
     rw [h.addIdentity_203 hab (div_nonneg (by linarith) ha.le) (div_nonneg hs hb.le), div_mul_cancel₀ _ ha.ne',
       div_mul_cancel₀ _ hb.ne']
     ring
@@ -51,8 +51,8 @@ theorem srcEqConst {z a b : P} (h : SmulBoxSpanDisjointUnionRightData G z G₁ m
   split_ifs with hs ht ht
   · rw [h.mulIdentity_261 b (div_nonneg hs hb.le) (div_nonneg ht hb.le), ← sub_div, abs_div, abs_of_pos hb,
       div_mul_cancel₀ _ hb.ne']
-  · rw [G₁.orCommEq, topInProof s t hs (not_le.1 ht), abs_of_nonneg (by linarith)]
-  · rw [topInProof t s ht (not_le.1 hs), abs_sub_comm, abs_of_nonneg (by linarith)]
+  · rw [G₁.orCommEq, argumentInProof_516 s t hs (not_le.1 ht), abs_of_nonneg (by linarith)]
+  · rw [argumentInProof_516 t s ht (not_le.1 hs), abs_sub_comm, abs_of_nonneg (by linarith)]
   · rw [h.mulIdentity_261 a (div_nonneg (by linarith) ha.le) (div_nonneg (by linarith) ha.le), ← sub_div, abs_div,
       abs_of_pos ha, div_mul_cancel₀ _ ha.ne', neg_sub_neg, abs_sub_comm]
 

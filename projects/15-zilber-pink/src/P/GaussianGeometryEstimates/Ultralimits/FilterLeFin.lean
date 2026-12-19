@@ -70,13 +70,13 @@ theorem filterLeFin (hk : 2 ≤ k) (hN : ∀ v, N v < 0) {x₀ : S.X} {y₀ : �
     (by simpa [atTopElim] using dataInProof_3 F (fun v => (hN v).ne') i)
   have small := R.powBoundInProof_58 τ (.of_forall inlInProof_57) (by
     filter_upwards [logLePow_57 F] with i hi s using (tendstoAtTop_25 i s).trans hi)
-  obtain ⟨ρ, hint, hρ⟩ := F.rep.1.range; obtain ⟨y', hy', -, isOpenMemTarget, -⟩ := hy₀.smul (k : ℝ≥0)⁻¹
+  obtain ⟨ρ, hint, hρ⟩ := F.rep.1.range; obtain ⟨y', hy', -, argumentInProof_479, -⟩ := hy₀.smul (k : ℝ≥0)⁻¹
   have casesZero := hy₀.tendstoGtLam.2.1
   have totalDegreeEqElim : Tendsto (fun i => dist (F.mvPolynomialInProof_7 i) ((k : ℝ≥0)⁻¹ • y₀ i) / S.lam i) (R.U : Filter ℕ)
       (𝓝 (dist (S.inlConditionLeDist a (S.K Z w)).1 ((k : ℝ≥0)⁻¹ • x₀.1))) :=
     (F.rep.tendstoGtDist hy').congr_dist (squeeze_zero (fun _ => dist_nonneg) (fun i => by
       rw [Real.dist_eq, ← sub_div, abs_div, Nat.abs_cast, ← Real.dist_eq]
-      exact div_le_div_of_nonneg_right ((dist_dist_dist_le_right _ _ _).trans (isOpenMemTarget i)) (by simp))
+      exact div_le_div_of_nonneg_right ((dist_dist_dist_le_right _ _ _).trans (argumentInProof_479 i)) (by simp))
     (tendsto_const_nhds.div_atTop (TransIsBigOCeilLtAddOneTheory.tendstoGtLam_2 S) :
       Tendsto (fun i => (2 : ℝ) / S.lam i) _ _))
   refine ((UltrafilterFilterAtTopUniformOnData.primesIdentity small).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono

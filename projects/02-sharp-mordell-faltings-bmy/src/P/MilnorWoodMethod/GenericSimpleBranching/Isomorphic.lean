@@ -88,11 +88,11 @@ theorem separableIffMvPolynomial (cl : CardInjectiveSupportMonomialPrimes) (pf :
   have h : MvPolynomial.aeval a Q = (orderEqLeadingCoeff (w a).2).discr := congrFun hQ a
   rw [hu.logBoundLeSuccEq cl pf hC hk hg hd (hw a trivial), separableIffDiscr, ← h, MvPolynomial.aeval_eq_eval]
 
-theorem ShiftCondition_2.isIntegrallyClosedIff (cl : CardInjectiveSupportMonomialPrimes) (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (nm : SubalgebraIsIntegrallyClosed_2) {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl)
+theorem ShiftCondition_2.isIntegrallyClosedIff (cl : CardInjectiveSupportMonomialPrimes) (argumentInProof_466 : IsAdmissibleSubalgebraCondition) (nm : SubalgebraIsIntegrallyClosed_2) {C : MvPolynomialPolynomialConstBallData ℂ g} (hC : C.IsAdmissibleImpl)
     (hk : 0 < k) (hg : 2 * g ≤ k) {a : Fin k → ℂ} {a' : Fin (k + 1) → ℂ} {u : ComputableIrreducibleCondition k d} (hu : ShiftCondition_2 C a a' u) :
     u.SubMatrixLowRelEqCases ↔ IsIntegrallyClosed C.ring := by
   obtain ⟨φ, hφ, -⟩ := cl.logBound_8 hC hg a
   obtain ⟨f, hf, -⟩ := cl.logBound_8 hC (hg.trans k.le_succ) a'
-  exact (nm C.ring g k d φ f u (existsCastSubmatrix.1 g C hC) hk (hu φ f hφ hf)).1
+  exact (nm C.ring g k d φ f u (argumentInProof_466.1 g C hC) hk (hu φ f hφ hf)).1
 
 end Arithmetic.MilnorWood.PointedCurveAlgebra

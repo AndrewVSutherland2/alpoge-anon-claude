@@ -15,7 +15,7 @@ open SiegelOptimalBounds (SubfieldWittVectorCondition)
 theorem matrixInProof_845 (n δ : ℕ) : {χ : MatrixMvPolynomialCondition n ℚ | HeightAtMost δ χ}.Finite := Finite.pi' fun _ => (((finite_Icc (-δ : ℤ) δ).prod (finite_le_nat δ)).preimage
   (f := fun q : ℚ => (q.num, q.den)) fun _ _ _ _ e => Rat.ext (congrArg Prod.fst e) (congrArg Prod.snd e)).subset
     fun q (u : q.num.natAbs ≤ δ ∧ q.den ≤ δ) => ⟨⟨show _ ≤ q.num by omega, show q.num ≤ _ by omega⟩, u.2⟩
-theorem coreConditionForAllData (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (d : SubMembershipIsFormCondition) (t : BaseVarSubMembershipCondition) (lc : IsCompactSubgroupCondition) (argumentInProof_167 : IsAlgClosedDenCondition) (auImpl : SubfieldCountableCondition) (ch : RangeAdjoinCondition) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition)
+theorem coreConditionForAllData (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (d : SubMembershipIsFormCondition) (t : BaseVarSubMembershipCondition) (lc : IsCompactSubgroupCondition) (argumentInProof_167 : IsAlgClosedDenCondition) (auImpl : SubfieldCountableCondition) (ch : RangeAdjoinCondition) (argumentInProof_518 : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition)
     (he : PureShimuraBounds.K.MatrixMvPolynomialCondition_9) : MonotoneConstantFamilyCondition := fun n D μ₀ h₀ g r B 𝔲 e M κ _ θ Γ lm gp => by
   obtain ⟨M0, M3Impl, ⟨c, hMinpolyIdentityPar, valuationLtOne⟩, hBaseInProof_4, b⟩ := lm.subMembership
   obtain ⟨𝒯, minpolyIdentity⟩ := lm.mod
@@ -30,7 +30,7 @@ theorem coreConditionForAllData (a : SubmoduleFrameSubalgebraEmbGraphData) (y : 
   have sp : ∀ δ, ∀ᶠ c in atTop, ∀ F ∈ formsLe D.numberFieldEqOne μ₀ Γ δ, ∀ p ∈ hermitianDomain D μ₀, F p ≠ 0 → ∃ P, SubfieldWittVectorCondition univ c P ∧
       eval (intermediateFieldIdentity (OptimalSubvarieties.co M) θ (e.σ p)) P ≠ 0 ∧ ∀ μ ∈ hermitianDomain D μ₀, F μ = 0 → eval (intermediateFieldIdentity (OptimalSubvarieties.co M) θ (e.σ μ)) P = 0 := fun δ =>
     ((eventually_all_finite (finite_le_nat δ)).2 fun k _ => (matrixInProof_845 n δ).toFinset.powerset.eventually_all.2 fun s _ =>
-      evalEqZero_108 auImpl fx im h₀ e a y totalDegreeIffEval gp valuationLtOne b k s idealIdentity (fun R => ⟨_, fun σ μ ν _ _ N u v w => (he ℂ σ μ ν (R + 65536) N le_add_self (le_add_right u)
+      evalEqZero_108 auImpl fx im h₀ e a y argumentInProof_518 gp valuationLtOne b k s idealIdentity (fun R => ⟨_, fun σ μ ν _ _ N u v w => (he ℂ σ μ ν (R + 65536) N le_add_self (le_add_right u)
         (le_add_right v) fun i j => le_add_right (w i j)).1⟩) (subringInProof_19 a) M0 minpolyIdentity mvPolynomialInProof_9).mono fun c u F ⟨k, l, s, f, f1, f2⟩ p m z =>
       let ⟨F', v⟩ := K.ex p m
       (u k l s (Finset.mem_powerset.2 fun χ o => (Finite.mem_toFinset _).2 (f1 χ o).1) f (fun χ o => ⟨(f1 χ o).2.1.1, (f1 χ o).2.1.2,

@@ -43,7 +43,7 @@ theorem mulEqAdd_49 (R : subringInProof_27 D J E h ν 𝔪 ρ) {U t} (A : AdImpl
 theorem mulIdentity_978 {U t x} (A : AdImpl ρ (fderivEqAdd U) t) (e : matrixInProof_8 t *ᵥ x = x) (σ : valuationSubringArithmeticAction) : ρ (σ ∘ x) * inlGtInr U = inlGtInr U * ρ (σ ∘ x) :=
   mulIff_17.1 (by rw [← A, ← matrixIdentity_169, e])
 open NormedSpace in
-theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E ι _ _ h ν 𝔪 ρ m β ϱ ψ a z n M submoduleInProof_681 U t e N N' lv A iso fromRowsEqMul r cp mapDomainEqDegree tr => by
+theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E ι _ _ h ν 𝔪 ρ m β ϱ ψ a z n M submoduleInProof_681 U t e N N' lv A iso fromRowsEqMul r cp argumentInProof_483 tr => by
   obtain ⟨K, γ, α, δ, k⟩ := subfieldInProof_5 M
   have R := M.algebraMapEqSingle.1
   have q := matrixGt_27 r
@@ -111,7 +111,7 @@ theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E 
       simp only [ringHomEqSupport, inlGtInr, ← diagonal_smul, diagonal_mul_diagonal, diagonal_neg]
       congr; funext l
       split_ifs with d
-      · rcases mapDomainEqDegree σ l d with b | b <;> simp [b] <;> linear_combination I_mul_I
+      · rcases argumentInProof_483 σ l d with b | b <;> simp [b] <;> linear_combination I_mul_I
       · simp), mul_neg, neg_mul, ← g2, mul_assoc, decayLog, mul_one]
   · rw [j, ← mul_assoc, ← mul_assoc, subgroupInProof_2, mul_assoc, mul_assoc, ← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose, ← mul_assoc,
       ← mulVec_mulVec]
@@ -122,7 +122,7 @@ theorem submoduleCanonicalHeights : SubringSubsemiringDepCondition := fun D J E 
       show (matrixInProof_6 e).map ofReal = _ from matrixIdentity_55 e, q, ← mulVec_mulVec, inlGtInr, mulVec_diagonal] at d
     have := k.sg σ l
     generalize σ (δ * h l) = x at this ⊢
-    rcases mapDomainEqDegree σ l (by_contra fun o => d (by simp [o])) with b | b
+    rcases argumentInProof_483 σ l (by_contra fun o => d (by simp [o])) with b | b
     · rw [b, Even.neg_one_zpow ⟨_, rfl⟩] at this
       simpa [b] using this
     · rw [b, Odd.neg_one_zpow ⟨n σ, by ring⟩] at this

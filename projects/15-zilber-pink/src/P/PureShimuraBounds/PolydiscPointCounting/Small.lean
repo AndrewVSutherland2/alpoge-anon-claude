@@ -76,7 +76,7 @@ theorem logHeightBound (one : SubringPullCondition_2) (degreeEqPow : SubmoduleCa
   have mp : ∀ z ∈ U a, ∀ j, G' (z + Pi.single j 1) * Θ (z + Pi.single j 1) = G' z * Θ z := fun z c j => by
     rw [hp, ← Matrix.mul_assoc, ((M.mapsToIdentity z c).2 j).2]
   have f5 : ∀ {w : V a}, (∀ j, |(w j).re| ≤ 1) → ∀ j, |(w j).re| ≤ 5 := fun y j => (y j).trans (by norm_num)
-  have submoduleInProof_8 : ∀ z ∈ U a, Bd (X ^ 4 * MoreCondition R z) (G' z * Θ z) := fun z c => by
+  have argumentInProof_510 : ∀ z ∈ U a, Bd (X ^ 4 * MoreCondition R z) (G' z * Θ z) := fun z c => by
     obtain ⟨w, u, e, y, t⟩ := polynomialIdentity (H := fun z => G' z * Θ z) mp c
     rw [← show G' w * Θ w = G' z * Θ z from t, show MoreCondition R z = MoreCondition R w by simp only [MoreCondition, e]]
     refine (Bd.mul (c := R * Real.exp (R * mvPolynomialPolynomial_3 w)) (fun k i => (M.grImpl w u y i k).2) (tb w u (f5 y) w fun _ => rfl) hn (by positivity) (by positivity)).mono ?_
@@ -101,7 +101,7 @@ theorem logHeightBound (one : SubringPullCondition_2) (degreeEqPow : SubmoduleCa
       refine le_of_mul_le_mul_right ?_ (valuePos_243 (R := R) (z := z))
       rw [norm_mul, mul_right_comm]
       nth_rw 1 [← prodIdentity_154]
-      rw [← norm_mul, prodEqOne_5, norm_one, one_mul]; exact submoduleInProof_8 z c t k, fun j => by simp only [singleIdentity_158, mp z c]⟩
+      rw [← norm_mul, prodEqOne_5, norm_one, one_mul]; exact argumentInProof_510 z c t k, fun j => by simp only [singleIdentity_158, mp z c]⟩
   obtain ⟨B, hB, Bp⟩ : ∃ B : V a → matrixDim q n, (∀ z t k, B z t k = MvPolynomial.eval (eeImpl z) (P t k) * ∏ j, (eeImpl z j)⁻¹ ^ R) ∧
       ∀ z j, B (z + Pi.single j 1) = B z := ⟨fun z => .of fun t k => MvPolynomial.eval (eeImpl z) (P t k) * ∏ j, (eeImpl z j)⁻¹ ^ R, fun _ _ _ => rfl, fun z j => by simp only [singleIdentity_158]⟩
   have pB : ∀ t k, valuationSubringInProof (a * L * R + a * (R * R)) (U a) f (B · t k) := fun t k =>

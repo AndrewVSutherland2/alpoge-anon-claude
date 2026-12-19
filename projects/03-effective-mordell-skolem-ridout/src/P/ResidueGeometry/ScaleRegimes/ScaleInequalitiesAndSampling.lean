@@ -101,10 +101,10 @@ theorem zIdentity_4 {Γ : Type} (g : mixedRenamingGroup) (Z : MixedSampleSpace �
 theorem mDistinct (q : ℕ) (m : MixedAlphabetIndex) : ∃ l, m ≠ coordIndex q l :=
   (iNotMem q {m}).imp fun _ h e => h (Finset.mem_singleton.2 e.symm)
 
-theorem existsValuationCondition {Y : Type*} {St : ℕ → Y → Prop} {ValuationCondition : Y → Prop} {N : Y → ℝ} {M : ℕ} {κ N₀ : ℝ}
+theorem existsValuationCondition {Y : Type*} {St : ℕ → Y → Prop} {argumentInProof_520 : Y → Prop} {N : Y → ℝ} {M : ℕ} {κ N₀ : ℝ}
     (hκ : 0 ≤ κ) (hN : ∀ y, 0 ≤ N y) (hM : N₀ < M * κ) (start : ∃ y, St 0 y ∧ N y ≤ N₀)
-    (step : ∀ i < M, ∀ y, St i y → N y ≤ N₀ → ValuationCondition y ∨ ∃ y', St (i + 1) y' ∧ N y' ≤ N y - κ) :
-    ∃ i < M, ∃ y, St i y ∧ ValuationCondition y := by
+    (step : ∀ i < M, ∀ y, St i y → N y ≤ N₀ → argumentInProof_520 y ∨ ∃ y', St (i + 1) y' ∧ N y' ≤ N y - κ) :
+    ∃ i < M, ∃ y, St i y ∧ argumentInProof_520 y := by
   by_contra none
   have sFiniteInProof : ∀ i ≤ M, ∃ y, St i y ∧ N y ≤ N₀ - i * κ := by
     intro i hi

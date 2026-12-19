@@ -143,7 +143,7 @@ theorem injValuationBound (o : CramerGeneratesSolutionsGlobalData) (valuationBou
     {x : Fin σ.r → Fin σ.N → L} {D : Fin p ⊕ Fin σ.r × Fin σ.n → Derivation k L L} {ω : L} {z : Fin σ.N' → L} {v : A →+* E} {G' : J' → AddSubmonoidSubmoduleCarrier σ.N' A}
     {P : GenData σ A} {y₁ : Fin m → A} {ι : A₀ →+* A} (ha : 0 < a) (g : A₀ = Algebra.adjoin k (Set.range y))
     (hγ : ∀ l S, map (A₀.val : A₀ →+* E) (γ₀ l S) = γ l S) (hom : ∀ s, (G s).IsHomogeneous d) (can : IsHomogeneousEvalCondition σ.n a b e (gen G) γ₀)
-    (mvPolynomialInProof_4 : DerivationIntermediateFieldPropsData b κ τ y (toAffinePoint (A₀.val : A₀ →+* E) G) γ l₀ S₀ x D ω) (pa : DerivationPropsData b (toAffinePoint v G') (P.toAffinePoint v) γ l₀ S₀ x D ω z)
+    (argumentInProof_490 : DerivationIntermediateFieldPropsData b κ τ y (toAffinePoint (A₀.val : A₀ →+* E) G) γ l₀ S₀ x D ω) (pa : DerivationPropsData b (toAffinePoint v G') (P.toAffinePoint v) γ l₀ S₀ x D ω z)
     (inj : Function.Injective v) (smImpl : SubringGenCondition_2 c G') (cp : v.comp ι = A₀.val) (hF : ∀ c, ∃ F : MvPolynomial (Fin m) k, ι c = aeval y₁ F) :
     SubringGenCondition_4 k y₁ (toAffinePoint ι G) G' P := by
   refine haveIExistsMax k y₁ _ G' P fun β l' => ?_
@@ -156,9 +156,9 @@ theorem injValuationBound (o : CramerGeneratesSolutionsGlobalData) (valuationBou
     (fun s => mvPolynomialEqEval ((algebraMap E L).comp v) (s.φ : A →+* ℂ) z s.x) (fun s => mulEqZeroZeroMul (H s)) (fun s c => ?_) (fun s i t => ?_)
     (fun s => evalMembership_5 (H s) prodEqMul m1 s.h4) (fun s i => ?_) (fun s => s.h6Impl) (fun s i t => tangentIff o ι _ _ _ ((s.h5 i).1 t)) fun s i => (s.h5 i).2
   · rw [hsmImpl (hom s), ← eval₂_map]
-    exact mul_eq_zero_of_right _ ((mvPolynomialInProof_4.on i).1.2 _ (Ideal.subset_span ⟨s, rfl⟩))
+    exact mul_eq_zero_of_right _ ((argumentInProof_490.on i).1.2 _ (Ideal.subset_span ⟨s, rfl⟩))
   · rw [evalEqAeval_25 pa hγ β l' fun i => (hx i).1]
-    exact aevalMemO_6 mvPolynomialInProof_4 g _ l' O hc hx
+    exact aevalMemO_6 argumentInProof_490 g _ l' O hc hx
   · obtain ⟨F, hF⟩ := hF c
     refine frameInProof_27 (evalMembership_8 (φ := fun _ => algebraMap k ℂ) (fun c => normNonnegMem _) (fun i => fMembership_28 fun s : SubringGenEvalCanData k y₁ (toAffinePoint ι G) G' P β l' => s.h2 i) F) fun s => le_of_eq ?_
     rw [RingHom.comp_apply, hF, ← aeval_def, ← comp_aeval_apply]
@@ -176,7 +176,7 @@ namespace ProjectiveVarieties
 open OfMapIsHomogeneousTheory
 
 theorem valuationBoundCanMap : CramerGeneratesSolutionsGlobalData → CardFilterCardCondition → ProjectiveVarietiesCondition_26 := by
-  intro o valuationBound_4 k E L J _ _ _ _ _ _ _ _ _ N n d a b e r m p κ τ δ y A₀ G G₀ γ γ₀ l₀ S₀ x D ω ha _ coeffIffRange hG hγ hom can mvPolynomialInProof_4 N' d' q e' q' l S G' P z pa
+  intro o valuationBound_4 k E L J _ _ _ _ _ _ _ _ _ N n d a b e r m p κ τ δ y A₀ G G₀ γ γ₀ l₀ S₀ x D ω ha _ coeffIffRange hG hγ hom can argumentInProof_490 N' d' q e' q' l S G' P z pa
   obtain ⟨T, fin, hT⟩ := o.hMap_13 N' (r * n) d' 0 0 E (Fin q') G' pa.evalEqZero_3
   refine ⟨T, fin, fun A τ₁ y₁ G₁ hScIdentity P₁ _ subalgebraExpSym _ hy e1 e2 e3Impl => ?_⟩
   have inj : Function.Injective (A.val : A →+* E) := Subtype.val_injective
@@ -185,6 +185,6 @@ theorem valuationBoundCanMap : CramerGeneratesSolutionsGlobalData → CardFilter
   obtain ⟨ι, cp, hF⟩ := mvPolynomialIdentity_12 coeffIffRange.gen hy
   have e4 : toAffinePoint ι G₀ = G₁ := funext fun s => map_injective _ inj (by rw [toAffinePoint, map_map, cp]; exact (congrFun hG s).trans (congrFun e1 s).symm)
   subst e2 e3Impl hG e4
-  exact injValuationBound (σ := ⟨N, n, d, N', d', r, q, e', l, S⟩) o valuationBound_4 ha coeffIffRange.gen hγ (fun s => IsHomogeneous.of_map inj₀ (hom s)) can mvPolynomialInProof_4 pa inj smImpl cp hF
+  exact injValuationBound (σ := ⟨N, n, d, N', d', r, q, e', l, S⟩) o valuationBound_4 ha coeffIffRange.gen hγ (fun s => IsHomogeneous.of_map inj₀ (hom s)) can argumentInProof_490 pa inj smImpl cp hF
 
 end ProjectiveVarieties

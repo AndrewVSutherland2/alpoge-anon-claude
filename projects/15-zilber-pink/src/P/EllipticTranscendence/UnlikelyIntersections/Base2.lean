@@ -190,8 +190,8 @@ def B2Impl : Prop :=
       (∀ v ∈ L, ∃ q : dEqAdd E, q ≠ 0 ∧ q • v ∈ Submodule.span (dEqAdd E) (Set.range a)) →
       ∃ T : Finset τ, finrankIntermediateField (B ⊔ L) ≤ T.card + finrankIntermediateField B ∧ ∀ (C : IntermediateField AlgebraicNumbersImpl ℂ) (lam : τ → C),
         (∑ l ∈ T, lam l • fun i => (a l i : ℂ)) ∈ mvPolynomialEqAlgebraMap_10 C B → ∀ l ∈ T, lam l = 0) ∧
-  (∀ (k n : ℕ) (L : Submodule (dEqAdd E) (Fin k × Fin n → dEqAdd E)), ∃ fromBlocksIdentity : Fin k → Submodule (dEqAdd E) (Fin n → dEqAdd E),
-    finrankIntermediateField L = ∑ i, finrankIntermediateField (fromBlocksIdentity i) ∧ ∀ i a, a ∈ fromBlocksIdentity i ↔
+  (∀ (k n : ℕ) (L : Submodule (dEqAdd E) (Fin k × Fin n → dEqAdd E)), ∃ argumentInProof_473 : Fin k → Submodule (dEqAdd E) (Fin n → dEqAdd E),
+    finrankIntermediateField L = ∑ i, finrankIntermediateField (argumentInProof_473 i) ∧ ∀ i a, a ∈ argumentInProof_473 i ↔
       ∃ v ∈ L, (∀ p : Fin k × Fin n, i < p.1 → v p = 0) ∧ a = fun l => v (i, l)) ∧
   ∀ (n : ℕ) (L : Submodule (dEqAdd E) (Fin n → dEqAdd E)) (S : ℝ), 1 ≤ S →
     (∀ a ∈ L, a ≠ 0 → ∃ b ∈ L, b ≠ 0 ∧ (∀ j, a j = 0 → b j = 0) ∧ TotalDegreeCondition b S) →

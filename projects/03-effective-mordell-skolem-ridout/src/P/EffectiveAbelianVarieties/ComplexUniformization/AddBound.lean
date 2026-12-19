@@ -65,7 +65,7 @@ theorem MulActionAlgebraicNumbersInjAddData.addBound_34 {k : snocLast} {G ι : T
   have : IsIntegral X.left := GeometricallyIntegral.isIntegral_of_subsingleton X.hom
   obtain ⟨_, _⟩ := isIntegralLocallyOfFiniteType X X
   obtain ⟨_, _⟩ := isIntegralLocallyOfFiniteType (X ⊗ X) X
-  have aevalEqZero : ∀ (T : Over (Spec (.of k))) [LocallyOfFiniteType T.hom],
+  have argumentInProof_447 : ∀ (T : Over (Spec (.of k))) [LocallyOfFiniteType T.hom],
       IsClosedIsOpenCondition ((·.left) '' (Set.univ : Set (spec (algebraMap k AlgebraicNumbers) ⟶ T))) := fun T _ => by
     rw [Set.image_univ]
     exact lNeCard _ T
@@ -74,13 +74,13 @@ theorem MulActionAlgebraicNumbersInjAddData.addBound_34 {k : snocLast} {G ι : T
     · simpa using smImpl g (g⁻¹ • a.1)
     · simpa using smImpl g (g⁻¹ • a.2), by
     simpa [← smul_sub] using h.smul g (g⁻¹ • (a.1 - a.2))⟩
-  obtain ⟨s, hs⟩ := toRingHomEqAlgebraMap c (aevalEqZero (X ⊗ X))
+  obtain ⟨s, hs⟩ := toRingHomEqAlgebraMap c (argumentInProof_447 (X ⊗ X))
     (fun P => θ.symm (θ (P.1 ≫ fst X X) - θ (P.1 ≫ snd X X))) fun P =>
       (topLeSpec h₁ ![fst X X, snd X X] ackMembershipLeCard P.1).imp fun _ a => a.imp fun _ b => ⟨b.1, fun Q => b.2 Q.1⟩
   obtain ⟨z, hz⟩ := toUnitEqZero_2 h₁ (h.ne 0) fun g => by simpa using smImpl g 0
   obtain ⟨grp, hg⟩ := liftEqAdd_3 θ s z (fun P Q => by
       rw [hs ⟨lift P Q, trivial⟩, Equiv.apply_symm_apply, lift_fst, lift_snd]) hz
-    (fun f g e => hom_ext_of_comp_eq (aevalEqZero X) fun P _ => e P) fun f g e => hom_ext_of_comp_eq (aevalEqZero _) fun P _ => e P
+    (fun f g e => hom_ext_of_comp_eq (argumentInProof_447 X) fun P _ => e P) fun f g e => hom_ext_of_comp_eq (argumentInProof_447 _) fun P _ => e P
   refine ⟨⟨X, grp, inferInstance, inferInstance⟩, c, ⟨θ, hg⟩, fun g P => key _ _ ?_, h₁, h₂⟩
   obtain ⟨u, u0, hu⟩ := smImpl g (θ P)
   refine ((h₁ P).map c (g.1 : AlgebraicNumbers →+* AlgebraicNumbers)).smul.2 ⟨(Units.mk0 u u0)⁻¹, ?_⟩

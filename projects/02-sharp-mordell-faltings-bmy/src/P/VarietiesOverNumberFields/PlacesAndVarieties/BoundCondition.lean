@@ -73,11 +73,11 @@ theorem jumpInProof_8 (k : DualDualConditionExpansionData) (s : BoundCondition) 
   generalize jump G = H at cr up tendstoGtCoeff h₁
   have bGt : ∀ i, SizeCalculus.ModelCondition H^[99 ^ i] := fun i => (tendstoGtCoeff.at h₁ i (Nat.zero_le i)).existsLift.1
   have ce := h₁.liftInProof_3 0 fun _ h => k.hcardToFinset _ _ h
-  have wittVector_6 := h₁.liftInProof_3 0 fun _ h => k.transfer _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.1
+  have argumentInProof_524 := h₁.liftInProof_3 0 fun _ h => k.transfer _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.1
   have hs := h₁.liftInProof_3 0 fun _ h =>
     k.sections _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.2.1 (tendstoGtCoeff.at h₁ 0).encardInProof
   have gp := h₁.liftInProof_3 0 fun _ h => s.genericPoint _ _ h (bGt 0)
-  have pt := h₁.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (wittVector_6.at h₁ 1)
+  have pt := h₁.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (argumentInProof_524.at h₁ 1)
   have submoduleInProof_37 := h₁.liftInProof_3 1 fun _ h => (s.infinitePlaceMult s.maximalIdealEqLog _ _ h (bGt 1) (ce.at h₁ 1)).2 (tendstoGtCoeff.at h₁ 1).logJacobian_placeSum_le
   have fa := h₁.liftInProof_3 2 fun _ h => s.place_logJacobian_bound s.maximalIdealEqLog _ _ h (bGt 2) (ce.at h₁ 2) (pt.at h₁ 2)
   have arithmeticActionDistBound := h₁.liftInProof_3 2 fun _ h => s.weakInProof_8 s.maximalIdealEqLog _ _ h (bGt 2) (pt.at h₁ 2)

@@ -96,10 +96,10 @@ private lemma heightLogHeightEq (x : F) : ht (-x) = ht x := by
 
 private lemma abcStatementLeLog_3 (x y : F) : ht (x + y) ≤ ht x + ht y + Real.log 2 := by
   have hF : (0 : ℝ) < finrank ℚ F := by exact_mod_cast finrank_pos
-  have mapDomainEqDegree : ((Height.totalWeight F : ℕ) : ℝ) = finrank ℚ F := by
+  have argumentInProof_483 : ((Height.totalWeight F : ℕ) : ℝ) = finrank ℚ F := by
     exact_mod_cast NumberField.totalWeight_eq_finrank F
   have h := Height.logHeight₁_add_le x y
-  rw [mapDomainEqDegree] at h
+  rw [argumentInProof_483] at h
   unfold ht
   rw [div_le_iff₀ hF, add_mul, add_mul, div_mul_cancel₀ _ hF.ne', div_mul_cancel₀ _ hF.ne']
   linarith

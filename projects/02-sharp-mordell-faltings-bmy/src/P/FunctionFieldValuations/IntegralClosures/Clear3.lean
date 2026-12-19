@@ -62,7 +62,7 @@ theorem valuationSubringRange (h : ContractData_7) : NumberFieldEqnConditionCond
       exact ⟨D, t, fun _ => ht⟩
     · exact ⟨Δ, ∅, fun c => (hW c).elim⟩
   choose D t ht using h1
-  obtain ⟨T, hT, evalEqFderiv⟩ := (h.smoothHypersurfaces_2 K).2 _ t fun W c => (ht W c).1
+  obtain ⟨T, hT, argumentInProof_463⟩ := (h.smoothHypersurfaces_2 K).2 _ t fun W c => (ht W c).1
   obtain ⟨t₀, -, ht₀⟩ := ((h.cardBound K L).2 m Q d 16 Δ).1 _ hΔ
   let D' : Option T → BaseRedAlgebraMapOnFunData K L m := fun i => i.elim Δ fun W => D W
   let t' : Option T → Finset K := fun i => i.elim (t₀ ∪ s) fun W => t W
@@ -73,7 +73,7 @@ theorem valuationSubringRange (h : ContractData_7) : NumberFieldEqnConditionCond
   obtain ⟨N, ρ, r, J, τ, gEqInl, ne, cover, glue⟩ := h.isHomogeneousEqEval_2 K L (Option T) t' (fun i => (D' i).n) (fun i => (D' i).e)
     (fun i => (good i ⊤ (by simp)).indep) fun W hW => by
       refine ⟨?_, fun i i' c c' a => ?_⟩
-      · obtain ⟨W', c, c'⟩ := evalEqFderiv W (by rintro _ ⟨q, rfl⟩; exact hW q)
+      · obtain ⟨W', c, c'⟩ := argumentInProof_463 W (by rintro _ ⟨q, rfl⟩; exact hW q)
         exact ⟨some ⟨W', c⟩, c'⟩
       · have g := good i W.toSubring c
         have g' := good i' W.toSubring c'

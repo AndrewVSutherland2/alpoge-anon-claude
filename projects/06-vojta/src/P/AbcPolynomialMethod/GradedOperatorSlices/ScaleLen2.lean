@@ -30,7 +30,7 @@ private theorem subLeRel_5 (f : M.toSubmoduleSystem.subalgebraEnd) (B C : M.Sub 
 end Images
 
 theorem scaleLen_2 : ArithmeticCondition_35 := by
-  intro scale _ len signIdentity res isOpenMemTarget word kernel hValueEqZero_4 p _ ι _ _ dep n a e σ S z T x K hT hx hK hLamEqZero
+  intro scale _ len signIdentity res argumentInProof_479 word kernel hValueEqZero_4 p _ ι _ _ dep n a e σ S z T x K hT hx hK hLamEqZero
   set P := distBound_6 (Fintype.card (elimInr dep)) n a e σ
   obtain ⟨hΔ, hN, heN, hSpectralNormIdentity, -⟩ := scale _ n a e σ P S.sizes rfl
   have hb : (1 : ℝ) ≤ Fintype.card (elimInr dep) := by exact_mod_cast S.sizes.blocks
@@ -67,7 +67,7 @@ theorem scaleLen_2 : ArithmeticCondition_35 := by
   have prodMulDistribHprod : elimInrDep_9 dep n a e - 3 / 2 * (Fintype.card (elimInr dep) : ℝ) / σ ≤
       rank (Z.G.intermediateFieldGt H) - rank (Z.G.intermediateFieldGt H ⊓ Z.kernel ⌈P.N⌉₊) := kernel p ι dep n a e σ S
   have himgImpl : (Z.G.intermediateFieldGt H).subInProof_3 f ≤ Z.L.lift (sizeZMod S.X.toMatrixMvPolynomialMatrixZeroLocus P (.t z T x)) := by
-    refine le_trans ?_ (isOpenMemTarget p ι dep n a e σ S z T x hT).1
+    refine le_trans ?_ (argumentInProof_479 p ι dep n a e σ S z T x hT).1
     refine le_sup_of_le_left (ComplSubsetComplComplUnionTheory.monotoneLLe f (Z.G.sBoundSubLe fun t ht _ => ?_))
     have hcard : ((aevalEqZero_3 dep T).card : ℝ) ≤ Fintype.card (elimInr dep) := by
       exact_mod_cast Finset.card_le_univ _

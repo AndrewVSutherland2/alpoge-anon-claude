@@ -35,13 +35,13 @@ theorem ptsLeEval (bound : TopologicalSpaceContinuousOn_2) {T : ValuationAlgebra
   have hr := hT.2.1
   obtain ⟨M, hM⟩ : ∃ M : ℝ≥0, U.eNNRealLeMetric (fun x => ‖f x‖ₑ ^ 2 * ENNReal.ofReal (Real.exp (-Λ x))) ≤ M :=
     ⟨_, (ENNReal.coe_toNNReal hf.2.2.ne).ge⟩
-  refine ⟨C * M * Real.exp E * ((‖T.c‖ + T.r + 1) ^ n) ^ 2 / (T.r ^ 2) ^ n, by positivity, fun ζ hζ isOpenMemTarget => ?_⟩
+  refine ⟨C * M * Real.exp E * ((‖T.c‖ + T.r + 1) ^ n) ^ 2 / (T.r ^ 2) ^ n, by positivity, fun ζ hζ argumentInProof_479 => ?_⟩
   have hBallIdentity_11 : starRingEndEqPadicAlgCl ζ (fun _ => T.r) = ball ζ T.r := by
     ext ξ
     rw [mem_ball, dist_pi_lt_iff hr]
     simp only [starRingEndEqPadicAlgCl, mem_setOf_eq, dist_eq_norm]
   have key := hC X id 1 f M ζ (fun _ => T.r) T.ι (isEvenlyCoveredToIsEvenlyCovered U) hf.1 hM (fun _ => hr) hζ
-    (hBallIdentity_11.trans_subset (ball_subset_ball' (by linarith [mem_ball.1 isOpenMemTarget])))
+    (hBallIdentity_11.trans_subset (ball_subset_ball' (by linarith [mem_ball.1 argumentInProof_479])))
     ⟨.inter (by rw [hBallIdentity_11]; exact isOpen_ball) hT.2.2.1, hT.2.2.2.1.mono inter_subset_right,
       fun ξ h => hT.2.2.2.2 ξ h.2⟩ fun _ _ => rfl
   obtain ⟨ne, close⟩ := hE ζ hζ
@@ -49,7 +49,7 @@ theorem ptsLeEval (bound : TopologicalSpaceContinuousOn_2) {T : ValuationAlgebra
   have one : 1 ≤ ‖T.c‖ + T.r + 1 := by linarith [norm_nonneg T.c]
   have hw : ‖divNatInProof a ζ‖ ≤ (‖T.c‖ + T.r + 1) ^ n := by
     have : ∀ i, ‖ζ i‖ ≤ ‖T.c‖ + T.r + 1 := fun i =>
-      (norm_le_pi_norm ζ i).trans (by linarith [norm_sub_norm_le ζ T.c, mem_ball_iff_norm.1 isOpenMemTarget])
+      (norm_le_pi_norm ζ i).trans (by linarith [norm_sub_norm_le ζ T.c, mem_ball_iff_norm.1 argumentInProof_479])
     rw [divNatInProof, norm_prod]
     refine (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun i _ => this i).trans ?_
     rw [Finset.prod_const]
@@ -64,20 +64,20 @@ theorem ptsLeEval (bound : TopologicalSpaceContinuousOn_2) {T : ValuationAlgebra
   exact key.trans ((mul_le_mul_of_nonneg_left hJImpl (by positivity)).trans_eq (by ring))
 
 theorem addInclusion_3 (h : DomIntegralIdentityFinFaceData) {T : Fin N → ValuationAlgebraMapNatTraceDualData X n} {κ Λ : X → ℝ} {a : Fin N → Fin n → ℕ} (hU : U.IsConnectedCondition)
-    (evalEqFderiv : ElimCondition_2 U T) (hκ : ContinuousOn κ U.Ω) (hΛ : ContinuousOn Λ U.Ω)
+    (argumentInProof_463 : ElimCondition_2 U T) (hκ : ContinuousOn κ U.Ω) (hΛ : ContinuousOn Λ U.Ω)
     (hT : ∀ γ, (T γ).CharZeroSchemeCondition Λ ∧ (T γ).BoundedDiffLogNormSq κ fun ζ => (T γ).J ((T γ).ι ζ) / divNatInProof (a γ) ζ) :
     U.countableLeIntermediateField Λ ⊆ U.isBoundedAtImInftyGtModularForm (κ + Λ) := by
   intro f hf
-  choose C C₀ hC using fun γ => ptsLeEval h.fderivIdentity_2 hU (evalEqFderiv.1 γ) hΛ (hT γ).1 (hT γ).2 hf
+  choose C C₀ hC using fun γ => ptsLeEval h.fderivIdentity_2 hU (argumentInProof_463.1 γ) hΛ (hT γ).1 (hT γ).2 hf
   refine ⟨hf.1, hf.2.1, ∑ γ, C γ, fun z hz => ?_⟩
   have hfc : ContinuousOn f U.Ω := (h.bGt.fderivIdentity_2 n _ U hU.1).2.2.2.2.2.1 f hf.1
   have hgcImpl : ContinuousOn (fun z => (∑ γ, C γ) * Real.exp ((κ + Λ) z)) U.Ω := continuousOn_const.mul (hκ.add hΛ).rexp
-  have dense := (h.common n N X U (fun γ => (T γ).V) (fun γ => (T γ).J) hU fun γ => (evalEqFderiv.1 γ).1).2.2 _ id _
+  have dense := (h.common n N X U (fun γ => (T γ).V) (fun γ => (T γ).J) hU fun γ => (argumentInProof_463.1 γ).1).2.2 _ id _
     (isEvenlyCoveredToIsEvenlyCovered U)
   refine ContinuousWithinAt.closure_le (dense hz) (((hfc.norm.pow 2) z hz).mono fun _ h => h.1)
     ((hgcImpl z hz).mono fun _ h => h.1) fun x hx => ?_
-  obtain ⟨γ, isOpenMemTarget, e⟩ := evalEqFderiv.2 x hx.1 hx.2
-  have := hC γ _ ⟨ball_subset_ball (by linarith [(evalEqFderiv.1 γ).2.1]) isOpenMemTarget, (evalEqFderiv.1 γ).1.1.2.1 x (hx.2 γ)⟩ isOpenMemTarget
+  obtain ⟨γ, argumentInProof_479, e⟩ := argumentInProof_463.2 x hx.1 hx.2
+  have := hC γ _ ⟨ball_subset_ball (by linarith [(argumentInProof_463.1 γ).2.1]) argumentInProof_479, (argumentInProof_463.1 γ).1.1.2.1 x (hx.2 γ)⟩ argumentInProof_479
   rw [e] at this
   exact this.trans (mul_le_mul_of_nonneg_right (Finset.single_le_sum (fun γ _ => C₀ γ) (Finset.mem_univ γ))
     (Real.exp_pos _).le)

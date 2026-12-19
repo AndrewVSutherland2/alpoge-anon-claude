@@ -15,14 +15,14 @@ theorem existsSubring_9 (m : a ∈ e.𝒜 3) (o : a.subringInProof_3 x y E) (h :
   obtain ⟨⟨-, n, -⟩, t⟩ := co _ _ _ o
   exact existsSubring_3 co m X (s := s * e.σ (C.θ 3 y i)) fun l => by
     rw [q, RingHom.comp_apply, e.traceEqSum.2, t, mul_assoc, ← map_mul, mul_div_cancel₀ _ n]; rfl
-theorem subringEqIsRegular {δ₀} (c : d.Coprime p) (h : DenEqvCondition D D d δ₀) (fx : algebraicIndependentEqZero δ₀ e.c = e.c) (hd : DenEqvCondition D D p e.δ) (weierstrassPIdentity : ∀ k, e.E₀ * idealEqFinrank δ₀ = comapIffValuation e k * e.E₀ →
+theorem subringEqIsRegular {δ₀} (c : d.Coprime p) (h : DenEqvCondition D D d δ₀) (fx : algebraicIndependentEqZero δ₀ e.c = e.c) (hd : DenEqvCondition D D p e.δ) (argumentInProof_523 : ∀ k, e.E₀ * idealEqFinrank δ₀ = comapIffValuation e k * e.E₀ →
     ∃ g, (p : ℂ) • (e.E₀ * idealEqFinrank e.δ) = comapIffValuation e (derivationSubmodule p e.H e.μ _ * g) * e.E₀) : ∃ E' G, e.a₀.subringInProof_3 (e.σ'.comp e.x₀) e.c E' ∧
       (p : ℂ) • (E' * idealEqFinrank e.δ) = comapIffValuation e G * e.E₀ ∧ IsRegular G.det ∧ ∃ g, G = derivationSubmodule p e.H e.μ _ * g := by
   obtain ⟨m, o⟩ := e.hSubringMembership
   obtain ⟨u, mk⟩ := (e.oneLtLog.fix _ (.inl e.traceEqSum.1)).2
   obtain ⟨E', o'⟩ := existsSubring_9 m o mk
   obtain ⟨k, E₁, o₁, q₁⟩ := subalgebraConditionGt m c h (fx.symm ▸ o)
-  obtain ⟨g, q⟩ := weierstrassPIdentity k (toPIdentity m (fx ▸ o₁) o ▸ q₁)
+  obtain ⟨g, q⟩ := argumentInProof_523 k (toPIdentity m (fx ▸ o₁) o ▸ q₁)
   obtain ⟨k', t⟩ := subalgebraConditionGt m c (mulOneMatrix h.1) ((adjoinIff e.c).symm ▸ o')
   have f := (submoduleInProof_28.subgroupEquiv_2 ⟨d, 1, c, mulOneMatrix h.1, t⟩ m).2
   obtain ⟨E₂, o₂, q₂⟩ := t
@@ -65,7 +65,7 @@ theorem subringInProof_79 {V : ValuationSubring ℂ} {κ : Type} {F G : MvPowerS
 theorem algebraMapIdentity_5 (subMembershipArithmeticAction : ValuationSubringSubMembership) {T : subgroupInProof} {o : SubgroupMatRangeMatData T D} {m : T.AlgebraicNumbersMatrixIntermediate} {ε : m.κ ≃ Fin (C.r 3)} {δ : T.G} (hδ : e.δ = o.mat δ) (is : Is o 1 C 3 m)
     (inj : ∀ x, (m.Pt e.v.V x → ∃ I τ, OverValuationCondition m e.v.V x I τ) ∧ ∀ I τ, OverValuationCondition m e.v.V x I τ → ∀ a : m.A e.v.V ⊤, subringInProof_21 e.v.V (τ a.1))
     (adjoinIffDetMatrix : ∀ x, matrixInProof_3.MvPolynomialIsHomogeneousCondition_4 e.v C (o.pr x) → ∃ t : ℂˣ, m.Pt e.v.V (t • x)) (submoduleEqM : LieSubmoduleSubmoduleCondition_2.DenArithmeticActionCondition e.v C o m δ)
-    (valuationLePow : ∀ y, m.Pt e.v.V y → ∃ s : ℂˣ, m.Pt e.v.V (s • δ • y)) (measureInProof_2 : a ∈ e.𝒜 3) {i f} (co : OverSpecOpensData a i f)
+    (valuationLePow : ∀ y, m.Pt e.v.V y → ∃ s : ℂˣ, m.Pt e.v.V (s • δ • y)) (argumentInProof_487 : a ∈ e.𝒜 3) {i f} (co : OverSpecOpensData a i f)
     (exp : ∀ x y E I τ, a.subringInProof_3 x (o.pr y) E → OverValuationCondition m e.v.V y I τ → ∃ Θ : a.R →+* IntegralExpansions.matrixInProof_9 T ℂ, (∀ r, subringInProof_21 e.v.V (Θ r) ∧
       MvPowerSeries.constantCoeff (Θ r) = x r) ∧ ∀ j l, Θ (f j) * τ (m.z (ε.symm l)) = Θ (f l) * τ (m.z (ε.symm j)))
     {B : Type} [CommRing B] {ι : a.R →+* B} {subringInProof_3 g} (addBound_2 : matrixInProof_3.MatrixSubringCondition_25 a ι subringInProof_3 g o m ε.symm f) : IsAlgebraicCoeffCondition a ι subringInProof_3 g i f :=
@@ -78,12 +78,12 @@ theorem algebraMapIdentity_5 (subMembershipArithmeticAction : ValuationSubringSu
   obtain ⟨Θ, t1, t2⟩ := exp x y E I τ h isMaximalIffAlgebraMap
   obtain ⟨g', hg⟩ := (o.inj.2 _).2 ⟨1, subMembershipAddIff c⟩
   have lamBinEntropy : g'⁻¹ ∈ m.Γ := inv_mem ((is.subMembership g').2 ⟨γ, c, (one_mul _).trans (hg.trans (mul_one _).symm)⟩)
-  have valuationSubringValuation : ∀ j, T.ρ g'⁻¹ (m.z j) = m.z j := fun j => (m.full _).2 (Algebra.subset_adjoin ⟨j, rfl⟩) _ lamBinEntropy
+  have argumentInProof_521 : ∀ j, T.ρ g'⁻¹ (m.z j) = m.z j := fun j => (m.full _).2 (Algebra.subset_adjoin ⟨j, rfl⟩) _ lamBinEntropy
   have ev : ∀ (g : T.G) y f, T.ev (g • y) f = T.ev y (T.ρ g⁻¹ f) := fun g y f => by
     rw [← T.algebraicNumbersIdentity g (T.ρ g⁻¹ f), ← AlgEquiv.mul_apply, ← map_mul, mul_inv_cancel, map_one, AlgEquiv.one_apply]
-  have memSupportIffCoeffSum : ∀ c, T.ρ g'⁻¹ (m.optionEquivLeftEqZero c) = m.optionEquivLeftEqZero c := fun c => by simp only [subgroupInProof.AlgebraicNumbersMatrixIntermediate.optionEquivLeftEqZero, Finsupp.prod, map_prod, map_pow, valuationSubringValuation]
-  have pt' : m.Pt e.v.V (g' • y) := by simpa only [subgroupInProof.AlgebraicNumbersMatrixIntermediate.Pt, ev, valuationSubringValuation, memSupportIffCoeffSum] using pt
-  have f1 : f i = 1 := (den measureInProof_2).eq e.pad.1 valuationIdentity_7 primrecEqAdd fun x ⟨_, _, _, _, _, _, u, _⟩ => Subtype.ext (((co _ _ _ u).2 i).trans
+  have memSupportIffCoeffSum : ∀ c, T.ρ g'⁻¹ (m.optionEquivLeftEqZero c) = m.optionEquivLeftEqZero c := fun c => by simp only [subgroupInProof.AlgebraicNumbersMatrixIntermediate.optionEquivLeftEqZero, Finsupp.prod, map_prod, map_pow, argumentInProof_521]
+  have pt' : m.Pt e.v.V (g' • y) := by simpa only [subgroupInProof.AlgebraicNumbersMatrixIntermediate.Pt, ev, argumentInProof_521, memSupportIffCoeffSum] using pt
+  have f1 : f i = 1 := (den argumentInProof_487).eq e.pad.1 valuationIdentity_7 primrecEqAdd fun x ⟨_, _, _, _, _, _, u, _⟩ => Subtype.ext (((co _ _ _ u).2 i).trans
     ((div_self (co _ _ _ u).1.2.1).trans (by simp)))
   have s1' : ∀ r, s (ι r) = r := DFunLike.congr_fun s1
   have k := addBound_2 _ y (δ * g') I τ (Θ.comp s) (by rwa [map_mul, hg, ← hδ]) isMaximalIffAlgebraMap (fun r => (t1 _).2) (by
@@ -102,13 +102,13 @@ theorem algebraMapIdentity_5 (subMembershipArithmeticAction : ValuationSubringSu
   refine subMembershipArithmeticAction D C p _ _ _ X γ c ?_
   rw [← arithmeticActionMulIdentity, ← hg, ← o.eqv]
   refine submoduleEqM.colIdentitySubringValuation 1 (T.ρ δ⁻¹) _ I (τ.comp (T.ρ g'⁻¹)) (fun x f => by rw [one_smul, ev]) ⟨pt', ?_, fun f => (isMaximalIffAlgebraMap.2.2.1 _).trans (ev _ _ _).symm,
-    fun b => by rw [ev, valuationSubringValuation]; exact (congrArg τ (valuationSubringValuation _)).trans (isMaximalIffAlgebraMap.2.2.2 b)⟩ ⟨τ (m.z (ε.symm i)) ^ p * w⁻¹.1, t,
+    fun b => by rw [ev, argumentInProof_521]; exact (congrArg τ (argumentInProof_521 _)).trans (isMaximalIffAlgebraMap.2.2.2 b)⟩ ⟨τ (m.z (ε.symm i)) ^ p * w⁻¹.1, t,
     ((un 1 (by simpa using k2Impl)).pow p).mul w⁻¹.isUnit, ht, fun j a => ?_⟩
-  · simpa only [IntegralExpansions.prodMemF, ev, map_mul, valuationSubringValuation, memSupportIffCoeffSum, m.matrixMorGt I _ lamBinEntropy] using isMaximalIffAlgebraMap.2.1
+  · simpa only [IntegralExpansions.prodMemF, ev, map_mul, argumentInProof_521, memSupportIffCoeffSum, m.matrixMorGt I _ lamBinEntropy] using isMaximalIffAlgebraMap.2.1
   obtain ⟨r, hr⟩ := Ideal.mem_span_singleton.1 (l (f (ε j)))
   have : τ (m.z (ε.symm i)) ^ p * w⁻¹.1 * τ (T.ρ g'⁻¹ (T.ρ δ⁻¹ (m.z j))) - τ (T.ρ g'⁻¹ (m.z j)) ^ p =
       MvPowerSeries.C (p : ℂ) * (τ (m.z (ε.symm i) ^ p) * Θ r) := by
-    rw [← AlgEquiv.mul_apply, ← map_mul T.ρ, ← _root_.mul_inv_rev, k1Impl, ← hw, valuationSubringValuation, k2Impl j, eq_add_of_sub_eq hr, map_add, map_mul, map_pow, map_pow,
+    rw [← AlgEquiv.mul_apply, ← map_mul T.ρ, ← _root_.mul_inv_rev, k1Impl, ← hw, argumentInProof_521, k2Impl j, eq_add_of_sub_eq hr, map_add, map_mul, map_pow, map_pow,
       map_natCast, map_natCast]
     linear_combination τ (m.z (ε.symm i)) ^ p * (p * Θ r + Θ (f (ε j)) ^ p) * w.inv_mul
   refine (congrArg (fun F => e.v.V.valuation (MvPowerSeries.coeff a F)) this).trans_lt ?_
@@ -116,9 +116,9 @@ theorem algebraMapIdentity_5 (subMembershipArithmeticAction : ValuationSubringSu
   exact (mul_le_of_le_one_right' ((e.v.V.valuation_le_one_iff _).2 (subringInProof_79 ((inj y).2 I τ isMaximalIffAlgebraMap
     ⟨_, pow_mem (Subring.subset_closure (.inr ⟨_, rfl⟩)) p⟩) (t1 r).1 a))).trans_lt e.v.lt
 
-theorem morCan : SubmoduleConditionCondition_45 := fun idealEqLog ext mor can sec inj adjoinIffDetMatrix etaleLamExistsMatrix sIdentity_11 inc ofRealIdentity_13 subMembershipArithmeticAction fixedFieldMemIcc weierstrassPIdentity detNeDiagonal ind S D 𝔱 T o m x b is _ ε _ s l H μ N K 𝒢 sh _ _ => by
+theorem morCan : SubmoduleConditionCondition_45 := fun idealEqLog ext mor can sec inj adjoinIffDetMatrix etaleLamExistsMatrix sIdentity_11 inc ofRealIdentity_13 subMembershipArithmeticAction fixedFieldMemIcc argumentInProof_523 detNeDiagonal ind S D 𝔱 T o m x b is _ ε _ s l H μ N K 𝒢 sh _ _ => by
   let hHIdentity_2 : submoduleInProof_7 := ⟨s, l, H, μ, sh.2.1, sh.1.symm, sh.2.2⟩
-  obtain ⟨d, δ₀, h₀, f₀, weierstrassPIdentity⟩ := weierstrassPIdentity D _ 𝔱 b
+  obtain ⟨d, δ₀, h₀, f₀, argumentInProof_523⟩ := argumentInProof_523 D _ 𝔱 b
   obtain ⟨N₂, n2Impl, adjoinIffDetMatrix⟩ := (adjoinIffDetMatrix D _ 3 T o m three_pos dvd_rfl is).2
   obtain ⟨c, -, inc⟩ := inc _ _ H sh.2.1
   have k := subfieldInProof_5 FrobeniusLifts.idealSpan_4 FrobeniusLifts.contDiffAtEqFderiv_2 FrobeniusLifts.idealIdentity
@@ -140,23 +140,23 @@ theorem morCan : SubmoduleConditionCondition_45 := fun idealEqLog ext mor can se
     by omega, by omega, by omega⟩
   have st := fun β h => (g.submoduleEqM.adjoinLeSubmodule β h).imp_left (pow_one p ▸ · : _ → DenEqvCondition D D p β)
   have hd := (st _ ⟨1, one_mem _, 1, one_mem _, by rw [show isAlgebraicIff _ = _ from mulEqOne_14, one_mul, mul_one]⟩).1
-  obtain ⟨fx, weierstrassPIdentity⟩ := weierstrassPIdentity p v _ _ hp.out n.1.1 g.oneLtLog.mulEqPow_2
+  obtain ⟨fx, argumentInProof_523⟩ := argumentInProof_523 p v _ _ hp.out n.1.1 g.oneLtLog.mulEqPow_2
   obtain ⟨E', G, o', q, hSubmoduleIff⟩ := subringEqIsRegular (e := e 0) (hp.out.coprime_iff_not_dvd.2 n.1.1).symm h₀ f₀ hd fun k w =>
-    derivationSubmoduleEqSubalgebra (e := e 0) v.V ▸ weierstrassPIdentity s E₀ k (a₀.fr _ _ _ finiteIndexInProof_14).2.1 w
-  obtain ⟨fderivEqAdd, rangeLeStar⟩ := mulIdentity_556 (e := e G) fixedFieldMemIcc hd fx o' q
+    derivationSubmoduleEqSubalgebra (e := e 0) v.V ▸ argumentInProof_523 s E₀ k (a₀.fr _ _ _ finiteIndexInProof_14).2.1 w
+  obtain ⟨argumentInProof_470, rangeLeStar⟩ := mulIdentity_556 (e := e G) fixedFieldMemIcc hd fx o' q
   obtain ⟨j, h, h1, h2, h3⟩ := g.submoduleEqM.one
   obtain ⟨j', h', h4, h5, h6Impl⟩ := detNeDiagonal D _ p v r _ _ _ g.isAdicCompleteIdeal.2 traceEqSum (g.oneLtLog.fix _ (.inl traceEqSum)).1 g.oneLtLog.dense.1 j h h1 h2
   obtain ⟨κ, cr⟩ := F.stabInProof_12
-  refine ⟨_, valuationBound_3 (e := e G) ⟨⟨ext, (by omega : valuationLePow ext hHIdentity_2 < p)⟩, sec, etaleLamExistsMatrix, sIdentity_11, rangeLeStar, hSubmoduleIff, fun a measureInProof_2 i f co => ⟨_, F.evalDistinct a measureInProof_2 i f co j' h' h4 h5, fun x y E w z =>
-    (h3 y (h6Impl y (matrixSubfield (e := e G) co w z))).imp fun _ t => ⟨t.1, t.2.2⟩⟩, fun β w => ⟨(st β w).1, (st β w).2.1, ?_⟩⟩ (fun a measureInProof_2 => ?_)
-    ofRealIdentity_13 fderivEqAdd ind fun R k k' _ _ _ _ x x' g t => inc ⊤ R k k' x x' g ?_⟩
+  refine ⟨_, valuationBound_3 (e := e G) ⟨⟨ext, (by omega : valuationLePow ext hHIdentity_2 < p)⟩, sec, etaleLamExistsMatrix, sIdentity_11, rangeLeStar, hSubmoduleIff, fun a argumentInProof_487 i f co => ⟨_, F.evalDistinct a argumentInProof_487 i f co j' h' h4 h5, fun x y E w z =>
+    (h3 y (h6Impl y (matrixSubfield (e := e G) co w z))).imp fun _ t => ⟨t.1, t.2.2⟩⟩, fun β w => ⟨(st β w).1, (st β w).2.1, ?_⟩⟩ (fun a argumentInProof_487 => ?_)
+    ofRealIdentity_13 argumentInProof_470 ind fun R k k' _ _ _ _ x x' g t => inc ⊤ R k k' x x' g ?_⟩
   · obtain ⟨γ, g1, γ', g2, rfl⟩ := w
     exact ⟨1, _, _, Nat.coprime_one_left p, addIff (subMembershipAddIff g1), subMembershipAddIff g2, by
       rw [mul_assoc, mul_assoc, show isAlgebraicIff γ.1 * (algebraMapIffMul γ)⁻¹ = 1 from mulEqOne_3 (subMembershipAddIff g1), mul_one]; rfl⟩
-  · obtain ⟨i, f, co, -⟩ := F.fn 3 a measureInProof_2
-    obtain ⟨B, _, ι, subringInProof_3, ε', g', c1, c2, c3Impl⟩ := cr 3 1 _ g.submoduleEqM.adjoinLeSubmodule a measureInProof_2 i f co
-    exact ⟨i, f, B, _, ι, subringInProof_3, g', κ, ε', co, c1, c3Impl a measureInProof_2 i f co, algebraMapIdentity_5 (e := e G) subMembershipArithmeticAction rfl is (fun x => (inj T m _ p g.finiteDimensionalEqFinrank.valuationLtOne x).imp_right
-      fun t I τ c a => (t I τ c a).1) (fun x => ((adjoinIffDetMatrix p hp.out n.1.2 v.V v.lt v.lt).2.1 x).1) g.submoduleEqM (g.finiteDimensionalEqFinrank.valuationLePow δ) measureInProof_2 co (F.exp a measureInProof_2 i f co) c2⟩
+  · obtain ⟨i, f, co, -⟩ := F.fn 3 a argumentInProof_487
+    obtain ⟨B, _, ι, subringInProof_3, ε', g', c1, c2, c3Impl⟩ := cr 3 1 _ g.submoduleEqM.adjoinLeSubmodule a argumentInProof_487 i f co
+    exact ⟨i, f, B, _, ι, subringInProof_3, g', κ, ε', co, c1, c3Impl a argumentInProof_487 i f co, algebraMapIdentity_5 (e := e G) subMembershipArithmeticAction rfl is (fun x => (inj T m _ p g.finiteDimensionalEqFinrank.valuationLtOne x).imp_right
+      fun t I τ c a => (t I τ c a).1) (fun x => ((adjoinIffDetMatrix p hp.out n.1.2 v.V v.lt v.lt).2.1 x).1) g.submoduleEqM (g.finiteDimensionalEqFinrank.valuationLePow δ) argumentInProof_487 co (F.exp a argumentInProof_487 i f co) c2⟩
   · have := t.2
     exact FrobeniusLifts.valuationEqOne_36 (Ideal.mem_span_singleton_self _) (hp.out.coprime_factorial_of_lt (by omega)).symm
 

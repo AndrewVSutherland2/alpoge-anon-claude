@@ -14,10 +14,10 @@ noncomputable section
 namespace ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory.HcellSqrtTheory
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.FamilyOperations ArtinLSeries.BoxShearEstimates ArtinLSeries.FilterExpCondition ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory ArtinLSeries.RpowLeRpowOfExponentLeRpowOneTheory.CeilNonnegHxposTheory
 
-def ScIndepConditionCondition_2 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ ≤ c₄ → ∀ (A a₄ : ℝ) (ce cS countableAlgebraicNumbers : ℕ), c₄ ≤ ce →
-    c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) ≤ countableAlgebraicNumbers → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
+def ScIndepConditionCondition_2 : Prop := ∃ c₀ : ℕ, ∀ c₄ : ℕ, c₀ ≤ c₄ → ∀ (A a₄ : ℝ) (ce cS argumentInProof_456 : ℕ), c₄ ≤ ce →
+    c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) ≤ argumentInProof_456 → ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x →
     ∀ η : ℝ, 0 < η → η ≤ 1 / 100 → ∀ n : ℕ, 1 ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) →
-    ∀ (w : PairMemDomUpperData) (sc sc' : UltrafilterTendstoAtTopRepData) (h : ℝ) (k₀ : ℤ), IndepCondition countableAlgebraicNumbers B x sc h → 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
+    ∀ (w : PairMemDomUpperData) (sc sc' : UltrafilterTendstoAtTopRepData) (h : ℝ) (k₀ : ℤ), IndepCondition argumentInProof_456 B x sc h → 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
       sc'.n = n → sc'.T = sc.T → sc'.Y = sc.Y → sc'.e = (sc.T ^ ce)⁻¹ → ResidueFamilyEstimates.TendstoNhdsCondition sc' →
       AddBoundThinThinData ce c₄ B x sc' (h * Real.exp (-(k₀ * η))) → LogCondition_9 w sc' (h * Real.exp (-(k₀ * η))) η cS →
     ∀ (q : ℕ) [NeZero q], x ^ 2 ≤ Real.log q → Real.log q ≤ x ^ 3 →
@@ -42,12 +42,12 @@ set_option maxHeartbeats 800000 in
 theorem hdropDBound : ScIndepConditionCondition_2 := by
   obtain ⟨cd, hdrop⟩ := existsMatrixNeZero_2
   obtain ⟨cr, hres⟩ := dBound_3
-  refine ⟨cd + cr + 10000, fun c₄ hc₄ A a₄ ce cS countableAlgebraicNumbers hce hBoundedDegreeIdentity_3 B => ⟨100 * (|B| + cd + cr + 100), ?_⟩⟩
+  refine ⟨cd + cr + 10000, fun c₄ hc₄ A a₄ ce cS argumentInProof_456 hce hBoundedDegreeIdentity_3 B => ⟨100 * (|B| + cd + cr + 100), ?_⟩⟩
   intro x hx η hValueNonneg_21 hOneBound_22 n hn1 hnx w sc sc' h k₀ hsetImpl hk₀ hSideHM hn' hT' hY' heImpl hEnvIdentity scHn hsup q _ hq2Impl hq3
     r N M' g e₀ EsImpl cF E ρ o ε D R hr1 hr hN hM' he₀ hNM sizesInProof_7 hg differentiableOnEqExp hScInProof_30 hScInProof_32 hE0 hE1 kInProof algebraMapInProof_148 hONonneg_2 hPrimrecSuccIdentity hε0 hSubMemPow
     hD hR st
   rw [← hT'] at differentiableOnEqExp hScInProof_30 hScInProof_32 hPrimrecSuccIdentity
-  have hLogLePow_16 : x ^ countableAlgebraicNumbers ≤ sc'.T := by rw [hT']; exact hsetImpl.tEqLeSelfPowLe
+  have hLogLePow_16 : x ^ argumentInProof_456 ≤ sc'.T := by rw [hT']; exact hsetImpl.tEqLeSelfPowLe
   have hScEqLeTrans_2 : (10 : ℝ) ^ 12 ≤ sc'.T := le_trans (pow_le_pow_right₀ (by norm_num) (by norm_num)) hEnvIdentity.1
   have coefficientNormInProof : (1 : ℝ) ≤ sc'.T := le_trans (by norm_num) hScEqLeTrans_2
   have hT0Impl : (0 : ℝ) < sc'.T := lt_of_lt_of_le one_pos coefficientNormInProof
@@ -93,14 +93,14 @@ theorem hdropDBound : ScIndepConditionCondition_2 := by
     have := mul_le_mul_of_nonneg_right (show 30 * |B| ≤ x by linarith) hxpos.le
     linarith
   have hScEqLeTrans_3 : sc'.T ^ 14 ≤ H := le_trans (pow_le_pow_right₀ coefficientNormInProof (show 14 ≤ c₄ by omega)) hHT
-  have hCoeffMembership : 10000 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1) ≤ countableAlgebraicNumbers := le_trans (Nat.mul_le_mul (by omega) (by omega)) hBoundedDegreeIdentity_3
+  have hCoeffMembership : 10000 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1) ≤ argumentInProof_456 := le_trans (Nat.mul_le_mul (by omega) (by omega)) hBoundedDegreeIdentity_3
   have hu : x ^ (10 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1)) ≤ sc'.T ^ (1 / 1000 : ℝ) := by
     have := powBoundInProof_304 hx1 hT0Impl _ 1000 (by norm_num)
-      (le_trans (pow_le_pow_right₀ hx1 (show 10 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1) * 1000 ≤ countableAlgebraicNumbers by omega)) hLogLePow_16)
+      (le_trans (pow_le_pow_right₀ hx1 (show 10 * (⌈A⌉₊ + ⌈a₄⌉₊ + cS + 1) * 1000 ≤ argumentInProof_456 by omega)) hLogLePow_16)
     rwa [show ((1000 : ℕ) : ℝ)⁻¹ = 1 / 1000 by norm_num] at this
   have hw : x ^ (⌈A⌉₊ + ⌈a₄⌉₊ + 6) ≤ sc'.T ^ (1 / 243 : ℝ) := by
     have := powBoundInProof_304 hx1 hT0Impl _ 243 (by norm_num)
-      (le_trans (pow_le_pow_right₀ hx1 (show (⌈A⌉₊ + ⌈a₄⌉₊ + 6) * 243 ≤ countableAlgebraicNumbers by omega)) hLogLePow_16)
+      (le_trans (pow_le_pow_right₀ hx1 (show (⌈A⌉₊ + ⌈a₄⌉₊ + 6) * 243 ≤ argumentInProof_456 by omega)) hLogLePow_16)
     rwa [show ((243 : ℕ) : ℝ)⁻¹ = 1 / 243 by norm_num] at this
   have hPowEqOneLeRpow : (1 : ℝ) ≤ x ^ ⌈a₄⌉₊ := one_le_pow₀ hx1
   have hua : x ^ ⌈a₄⌉₊ * x ^ ⌈a₄⌉₊ * x ^ 9 ≤ sc'.T ^ (1 / 1000 : ℝ) := by

@@ -177,7 +177,7 @@ theorem monicIffSum {G : ℕ → ℕ} (powMemO : NumberFieldPointCondition G) (�
   have small := (powMemO g k V _ _ Δ.atlas Δ.size F P all).resolve_left (specIdentity _ le_rfl)
   choose c hc using ArithmeticCondition_9.exists_isMaxOrderIndexSet Δ.atlas P ⟨0, all 0⟩
   obtain ⟨finite, low⟩ := hM F P c (fun w => all _) hRangeEmbedding unit fun w => small w _ (hc w)
-  have isOpenMemTarget := (abs_le.1 (ArithmeticCondition_9.supportLeFinrank normIdentityNormNonneg MulIdentityElimBoundCondition (submoduleSubfield_3 F P) _ finite fun w => by
+  have argumentInProof_479 := (abs_le.1 (ArithmeticCondition_9.supportLeFinrank normIdentityNormNonneg MulIdentityElimBoundCondition (submoduleSubfield_3 F P) _ finite fun w => by
     rw [sub_neg_eq_add]
     simpa only [mul_one] using iterateAttributeLe 1 F P w (c w) (all _) hRangeEmbedding (small w _ (hc w))).2).1
   have nonneg (N : ℕ+) : 0 ≤ Real.log (N : ℕ) := Real.log_natCast_nonneg _
@@ -185,7 +185,7 @@ theorem monicIffSum {G : ℕ → ℕ} (powMemO : NumberFieldPointCondition G) (�
     rw [PNat.mul_coe, Nat.cast_mul, Real.log_mul (Nat.cast_ne_zero.2 N.ne_zero) (Nat.cast_ne_zero.2 N'.ne_zero)]
   have pos : (0 : ℝ) < finrank ℚ F := Nat.cast_pos.2 finrank_pos
   have one : (1 : ℝ) ≤ Δ.m := Nat.one_le_cast.2 Δ.sections.1.1
-  generalize ∑ᶠ w : Place F, -Real.log (w.norm (P.value (Δ.a (c w)))) = x at low isOpenMemTarget
+  generalize ∑ᶠ w : Place F, -Real.log (w.norm (P.value (Δ.a (c w)))) = x at low argumentInProof_479
   have optionEquivLeftNeAeval : -(2 * finrank ℚ F * Real.log (M : ℕ)) ≤ x := by
     rcases le_total 0 x with h | h
     · exact (neg_nonpos.2 (mul_nonneg (by positivity) (nonneg M))).trans h

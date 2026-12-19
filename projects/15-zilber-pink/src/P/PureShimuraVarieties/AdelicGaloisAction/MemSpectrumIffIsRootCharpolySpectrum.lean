@@ -82,7 +82,7 @@ theorem isNilpotentIdentity_4 (s : ∀ v ∈ V, ad L K x *ᵥ v ∈ V) (m : x �
     obtain rfl : t = 0 := by_contra fun z => k (rtImpl w x t z g.symm)
     rw [← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, valueEqZero_82 (g.symm.trans (zero_smul K x)), zero_dotProduct]
 theorem polynomialIff_9 {ε : FlipCondition n K} (e1 : ε * ε = ε) (e2 : ∀ a, ε * ad L K a = ad L K a * ε) (e3Impl : IsComplToBilinCondition L (LinearMap.range ε.mulVecLin))
-    (measureInProof_2 : a ∈ LinearMap.range ε.mulVecLin) (H : PlaceSubmoduleCondition L (LinearMap.range ε.mulVecLin) U a h V) :
+    (argumentInProof_487 : a ∈ LinearMap.range ε.mulVecLin) (H : PlaceSubmoduleCondition L (LinearMap.range ε.mulVecLin) U a h V) :
     ∃ c, polynomialInProof_3 L (LinearMap.range ε.mulVecLin) V c ε ∧ ∀ x, x ∈ isMaximalIffAlgebraMap L (LinearMap.range ε.mulVecLin) a ↔ x ∈ V ∧ ad L K c *ᵥ x = 0 := by
   classical
   have pr : ∀ x, ε *ᵥ x ∈ LinearMap.range ε.mulVecLin ∧ (x ∈ LinearMap.range ε.mulVecLin → ε *ᵥ x = x) ∧
@@ -113,7 +113,7 @@ theorem polynomialIff_9 {ε : FlipCondition n K} (e1 : ε * ε = ε) (e2 : ∀ a
     rw [mulIdentityNegZeroEq, ← sub_add_cancel y (M *ᵥ ad L K a *ᵥ y), map_add, LinearMap.add_apply, t2 _ (Submodule.mem_sup_left
       ⟨sub_mem o (adjoinLeSubmodule m1 (i a) _ (i a y o)), (prodEqMul y).1⟩), (prodEqMul y).2, mulIdentity_83, mulVec_sub, g, valueEqZero_82 (valueEqZero_130 hJImpl t1.2 caImpl)]
     simp
-  have ac : ∀ x, ad L K c *ᵥ x = 0 → ad L K a *ᵥ x = 0 := fun x => valueEqZero_130 hJImpl (k a measureInProof_2 (valueEqZero_5 a) caImpl).2
+  have ac : ∀ x, ad L K c *ᵥ x = 0 → ad L K a *ᵥ x = 0 := fun x => valueEqZero_130 hJImpl (k a argumentInProof_487 (valueEqZero_5 a) caImpl).2
   have q : ∀ x, x ∈ isMaximalIffAlgebraMap L I a ↔ x ∈ V ∧ ad L K c *ᵥ x = 0 := fun x => ⟨fun f => ⟨((tor x).1 f).1, valueEqZero_82 (valueEqZero_130 hJImpl f.2 (valueEqZero_82 caImpl))⟩,
     fun f => (tor x).2 ⟨f.1, ac x f.2⟩⟩
   obtain ⟨N, -, n2Impl⟩ := c2.fderivIdentity 0
@@ -122,7 +122,7 @@ theorem polynomialIff_9 {ε : FlipCondition n K} (e1 : ε * ε = ε) (e2 : ∀ a
     topIff_5.2 fun x y e => ⟨f x y e.1, i x y e.2⟩⟩ inf_le_right o).1, ⟨fun x f => (v1 f).1, fun f => v2 (le_antisymm
       (v1.trans inf_le_left) f), spanBoundSubmodule, fun x y f g => s x f y g⟩, nd, fun x => ⟨fun f => by rw [← n2Impl, f, mulVec_zero],
     fun y f g => valueEqZero_130 hJImpl (k x f (ac x g) g).2⟩, fun x f g => ((q x).1 ((tor x).2 ⟨f, valueEqZero_82 (g a
-      ((tor a).1 ⟨measureInProof_2, Algebra.self_mem_adjoin_singleton K _⟩).1 caImpl)⟩)).2, fun W f x g g' => Submodule.span_le.2
+      ((tor a).1 ⟨argumentInProof_487, Algebra.self_mem_adjoin_singleton K _⟩).1 caImpl)⟩)).2, fun W f x g g' => Submodule.span_le.2
     (fun t o => f t ((q t).1 o.1).1 ((q t).1 o.1).2 (Submodule.eq_top_iff'.1 o.2)) (it ((q x).2 ⟨g, g'⟩))⟩, q⟩
 end
 
@@ -259,15 +259,15 @@ theorem comapIdentity_56 {x y : MatrixMvPolynomialCondition D.n ℝ} (a : x ∈ 
     refine Submodule.smul_mem _ _ (neg_mem (vMemSubgroup_2 (i := 1) one_pos ?_))
     rw [matrixMapSmulEq, smul_mulVec, show ad D.L ℂ (comapIdentity _) *ᵥ _ = _ from comapIdentityIdentity_16 (yMemPts b) c, smul_smul]; simp
 
-theorem measureMem (l1 : SiegelModularVarieties.ComplexStructureFacts) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (fullEqSingle : PtsCondition) (evalEqFderiv : SubringCharZeroCondition) (minpolyIdentity : CharZeroCardCondition) (mulMemToSubmodule : RangeBoundLieSubalgebraCondition) : PrimeIntermediateFieldCondition := by
-  intro D l _ ε U a measureInProof_2 h V y hy smImpl notBallCountable ⟨e1, e2, e3Impl⟩ H ht
+theorem measureMem (l1 : SiegelModularVarieties.ComplexStructureFacts) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (fullEqSingle : PtsCondition) (argumentInProof_463 : SubringCharZeroCondition) (minpolyIdentity : CharZeroCardCondition) (mulMemToSubmodule : RangeBoundLieSubalgebraCondition) : PrimeIntermediateFieldCondition := by
+  intro D l _ ε U a argumentInProof_487 h V y hy smImpl notBallCountable ⟨e1, e2, e3Impl⟩ H ht
   obtain ⟨J, j1Impl, E, r, A, cm, P, -⟩ := fullEqSingle D.n D.L D.y₀ D.mem ⟨Nat.pos_of_ne_zero fun z => smImpl.1
     (funext fun i => (Fin.cast z i).elim0), smImpl.2⟩
   have hJImpl := yMemPts j1Impl
-  obtain ⟨J0Impl, sumLeMul⟩ := not_or.1 fun f => notBallCountable (((evalEqFderiv _ _ J hJImpl E r A P cm).1 f).imp fun g => Exists.imp fun m ⟨c⟩ =>
+  obtain ⟨J0Impl, sumLeMul⟩ := not_or.1 fun f => notBallCountable (((argumentInProof_463 _ _ J hJImpl E r A P cm).1 f).imp fun g => Exists.imp fun m ⟨c⟩ =>
     Top.U.connectedComponentInNonemptyIffMem l1 on c ((connectedComponentInEqPtsEq j1Impl).ge (mem_connectedComponentIn D.mem)))
   obtain ⟨σ₀, u⟩ := Top.U.valueNeZero_34 P hJImpl J0Impl
-  obtain ⟨c, p, q⟩ := polynomialIff_9 hJImpl e1 e2 e3Impl measureInProof_2 H
+  obtain ⟨c, p, q⟩ := polynomialIff_9 hJImpl e1 e2 e3Impl argumentInProof_487 H
   obtain ⟨τ, i, ne⟩ : ∃ (τ : SpecialClosureComplexity.intermediateFieldInProof_12 l ≃+* ℂ) (i : Fin r), ε.map τ *ᵥ P.e i ≠ 0 := by
     obtain ⟨τ⟩ := PureShimura.E.ContinuousMapMemZmultiplesOfPrimeTheory.exists_iso (p := l)
     by_contra! z
@@ -282,7 +282,7 @@ theorem measureMem (l1 : SiegelModularVarieties.ComplexStructureFacts) (on : Sym
     {i | ε.map τ *ᵥ P.e i ≠ 0} ⟨i, ne⟩ fun i f j g z => smul_ne_zero (Int.cast_ne_zero (α := ℂ).2 g) f (by
       rw [← mulVec_smul, ← (triImpl P).he, fderivIdentityEvalEq, fderivIdentityEvalEq, ← p'.colIdentity, ← p'.colIdentity, z, valueEqZero, zero_mulVec, valueEqZero, zero_mulVec]))) fun σ => by
     obtain ⟨s, Z, z1Impl, z2Impl⟩ := ht (σ.trans τ.symm)
-    obtain ⟨x, x1, x2Impl⟩ := measureTor _ D.L _ _ ⟨J, hJImpl⟩ e3Impl U a measureInProof_2 h V H _ z2Impl
+    obtain ⟨x, x1, x2Impl⟩ := measureTor _ D.L _ _ ⟨J, hJImpl⟩ e3Impl U a argumentInProof_487 h V H _ z2Impl
     have k : ∀ t : List (FlipCondition D.n ℂ), (∀ M ∈ t, ∀ v, AtTopCondition D.L (M *ᵥ v) v) → AtTopCondition D.L (t.prod *ᵥ (-I • comapIdentity y)) (-I • comapIdentity J) := fun t => by
       induction t with
       | nil => exact fun _ => by rw [List.prod_nil, one_mulVec]; exact comapIdentity_56 j1Impl hy

@@ -34,12 +34,12 @@ private lemma sumEqEncard {B : Type*} (τ : B → ℕ) (s : ℕ) :
   exact tsum_congr fun b => by simp [Set.indicator_apply]
 end SiegelImpl
 
-theorem actionEqY {A C k : Type*} [Field k] (σ : A → ℕ) (subMembership : C → ℕ) {x : ℝ≥0∞} (hx0 : 0 < x)
-    (hx : x < 1) (h : ∑' c, x ^ subMembership c < ∑' a, x ^ σ a) (M : C → A → k)
-    (hM : ∀ c a, M c a ≠ 0 → subMembership c ≤ σ a) :
+theorem actionEqY {A C k : Type*} [Field k] (σ : A → ℕ) (argumentInProof_508 : C → ℕ) {x : ℝ≥0∞} (hx0 : 0 < x)
+    (hx : x < 1) (h : ∑' c, x ^ argumentInProof_508 c < ∑' a, x ^ σ a) (M : C → A → k)
+    (hM : ∀ c a, M c a ≠ 0 → argumentInProof_508 c ≤ σ a) :
     ∃ u : A →₀ k, u ≠ 0 ∧ ∀ c, (u.sum fun a t => t * M c a) = 0 := by
   classical
-  obtain ⟨s, hs⟩ : ∃ s : ℕ, ∑' c, (if subMembership c ≤ s then (1:ℝ≥0∞) else 0)
+  obtain ⟨s, hs⟩ : ∃ s : ℕ, ∑' c, (if argumentInProof_508 c ≤ s then (1:ℝ≥0∞) else 0)
       < ∑' a, (if σ a ≤ s then (1:ℝ≥0∞) else 0) := by
     by_contra hNeInProof
     push_neg at hNeInProof
@@ -48,7 +48,7 @@ theorem actionEqY {A C k : Type*} [Field k] (σ : A → ℕ) (subMembership : C 
       (ENNReal.inv_ne_top.2 (tsub_pos_of_lt hx).ne')] at h1
     exact h1.not_gt h
   rw [SiegelImpl.sumEqEncard, SiegelImpl.sumEqEncard, ENat.toENNReal_lt] at hs
-  have hSC : ({c | subMembership c ≤ s} : Set C).Finite := Set.encard_lt_top_iff.1 (hs.trans_le le_top)
+  have hSC : ({c | argumentInProof_508 c ≤ s} : Set C).Finite := Set.encard_lt_top_iff.1 (hs.trans_le le_top)
   set FC := hSC.toFinset
   rw [hSC.encard_eq_coe_toFinset_card] at hs
   obtain ⟨T, sumCondition_5, hT⟩ := Set.exists_subset_encard_eq (Order.add_one_le_of_lt hs)

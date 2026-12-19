@@ -69,10 +69,10 @@ theorem aMembershipReplace (a : SubmoduleFrameSubalgebraEmbGraphData) (l1 : Sieg
   have evalEqOne := (((LieSubmoduleSubmoduleCondition hHQDistinct _ x1).2.2.2.1 _ mulIdentity_16.1).2.2.2.2 inf_le_right).1
   obtain ⟨𝔪, c1⟩ := existsDerivation a.G γ⁻¹ (hHQDistinct ⊔ modelLie ⊓ hHQDistinct.normalizer)
   obtain ⟨t1, t2, t3Impl⟩ := traceDivisibility a.G a.l i' c1
-  obtain ⟨univPiFinset, -, ltOfLeOfNeSubAddCancel, -⟩ := t3Impl _ x1.1
-  rw [arithmeticActionIdentity_2 a.G a.l i w.1] at univPiFinset ltOfLeOfNeSubAddCancel
+  obtain ⟨univPiFinset, -, argumentInProof_482, -⟩ := t3Impl _ x1.1
+  rw [arithmeticActionIdentity_2 a.G a.l i w.1] at univPiFinset argumentInProof_482
   have up : ∀ 𝔩, SiegelModularVarieties.arithmeticActionImpl γ.1 '' OptimalSubvarieties.submoduleSubmodule 𝔩 T' ⊆ OptimalSubvarieties.submoduleSubmodule (hHQDistinct ⊔ modelLie ⊓ hHQDistinct.normalizer) (SiegelModularVarieties.arithmeticActionImpl γ.1 T') → OptimalSubvarieties.submoduleSubmodule 𝔩 T' ⊆ OptimalSubvarieties.submoduleSubmodule 𝔪 T' :=
-    fun 𝔩 h Z z => ltOfLeOfNeSubAddCancel.le ⟨_, h ⟨Z, z, rfl⟩, arithmeticActionIdentity_2 a.G a.l i z.1⟩
+    fun 𝔩 h Z z => argumentInProof_482.le ⟨_, h ⟨Z, z, rfl⟩, arithmeticActionIdentity_2 a.G a.l i z.1⟩
   have s1 := up 𝔫 (x2Impl.ge.trans (submoduleSubmoduleInclusion le_sup_left _))
   have s2 := up 𝔨 (y2.ge.trans (mulIdentity_16.2.trans (submoduleSubmoduleInclusion le_sup_right _)))
   obtain ⟨q1Impl, q2Impl, q3Impl⟩ := (LieSubmoduleSubmoduleCondition 𝔪 T' (univPiFinset evalEqOne)).2.1 T (s1 (w1Impl.ge (yMemSubmoduleSubmodule _ n.1)))
@@ -82,7 +82,7 @@ theorem aMembershipReplace (a : SubmoduleFrameSubalgebraEmbGraphData) (l1 : Sieg
     obtain ⟨r1, -, r2, -⟩ := (traceDivisibility a.G a.l i c2).2.2 T' w.1
     have := submoduleSubmoduleInclusion_2 a x1 mulIdentity_16.1 inf_le_right (r1 (am'.inlEqMvPolynomial a.l)) (by rw [x2Impl, ← r2, w1Impl, weightInProof]; exact Set.image_mono valuationLtOne)
       ((submoduleSubmoduleInclusion inf_le_left _).trans (by rw [y2, ← r2]; exact Set.image_mono km))
-    rw [q2Impl, ← weightInProof, ← ltOfLeOfNeSubAddCancel]
+    rw [q2Impl, ← weightInProof, ← argumentInProof_482]
     rintro _ ⟨Z, z1Impl, rfl⟩
     obtain ⟨Z', z2Impl, rfl⟩ := r2.ge (this z1Impl)
     rwa [arithmeticActionIdentity_2 a.G a.l i z2Impl.1]

@@ -40,12 +40,12 @@ private theorem inrIff_2 (argumentInProof_166 : GroundNumberFieldCondition_9) (f
         (∀ x, χ.real (ψ.real x) = x) ∧ 0 ≤ q ∧ W.AddSubgroupRealCondition (ψ.real a) (hcoeffHnorm e C (8 * A.dimension) (finrank ℚ K)) q := by
   obtain ⟨k, ⟨Z⟩⟩ := lift K _ ε m (valuationConditionIff c) U t u hu
   obtain ⟨X, hX⟩ := law K _ ε m _ U t u hu k Z
-  obtain ⟨mvPolynomialDistinct, ne, -⟩ := hMap_36 K _ ε m _ U t u hu k Z X hX
+  obtain ⟨argumentInProof_488, ne, -⟩ := hMap_36 K _ ε m _ U t u hu k Z X hX
   obtain ⟨a, fixed, ha⟩ := point K _ ε m _ U t u hu k Z X (abelianVarietyGrpProper P) hX
   obtain ⟨W, ψ, χ, hψ, hχ⟩ := principal _ _ _ X
   have index := submoduleMatrixDistinct (K := K) (e := ε)
   have height : X.FilterAtTopCondition a q := by
-    refine (rules _ _ _ X a q fixed).1 2 _ Z.infinitePlaceEqZero index.1 mvPolynomialDistinct ne fun δ δ₀ => ?_
+    refine (rules _ _ _ X a q fixed).1 2 _ Z.infinitePlaceEqZero index.1 argumentInProof_488 ne fun δ δ₀ => ?_
     filter_upwards [hq.eventually_lt_const (show q < q + δ / 4 by linarith), eventually_gt_atTop 0] with j hj j₀
     intro L _ _ i y hy
     obtain ⟨⟨x, hx⟩, e₁, -⟩ := ((argumentInProof_166.1 K A).2 (P ^ j)).2 m c
@@ -175,7 +175,7 @@ private theorem abelianSetting_7 : AbelianSetting.AbelianVarietyCondition_2 (hco
 variable (cardBound : UnivFilterCondition) (dense : RingHomOpensCondition) (rulesInProof_12 : GrpCoverCondition)
 include cardBound dense rulesInProof_12
 
-private theorem abelianSetting_5 (mvPolynomialLeFinrank : NumberFieldLogCondition_7) (good : PrimeAsIdealCondition) :
+private theorem abelianSetting_5 (argumentInProof_491 : NumberFieldLogCondition_7) (good : PrimeAsIdealCondition) :
     AbelianSetting.IsDenseSubmoduleCondition (hcoeffHnorm_3 e C) := fun K _ A m c P q hq g₀ h => by
   obtain ⟨ε, U, t, u, hu⟩ := existsAlgebraicNumbersDim A
   obtain ⟨k, Z, X, a, W, ψ, χ, hX, ha, -, hχ, q₀, ν, measureInProof_22, -, hν⟩ :=
@@ -183,7 +183,7 @@ private theorem abelianSetting_5 (mvPolynomialLeFinrank : NumberFieldLogConditio
   obtain ⟨off, on⟩ := cardBound _ _ _ X a ν g₀ measureInProof_22.ne' (abelianVarietyGrpProper_3 dense rulesInProof_12 hu hX (ha 1).1 h)
   obtain ⟨g', -, k', -, Y, φ, b, -, hb, low⟩ := hν.resolve_left fun o => off (downCastIdentity hχ o)
   obtain ⟨S, hS, sum⟩ := low.idealNeZero
-  obtain ⟨T, hT, out⟩ := (mvPolynomialLeFinrank K).2.2 S
+  obtain ⟨T, hT, out⟩ := (argumentInProof_491 K).2.2 S
   replace hb := χ.realMemAddSubgroup hb
   rw [map_sub, map_nsmul, hχ] at hb
   refine ⟨T, fun w hw => AbelianSetting.abelianVarietyIff_2.2 (AbelianVarietyEncoding.abelianVarietyIff_2.2 (good K _ ε m _ U t u hu k Z X S w hX
@@ -229,10 +229,10 @@ end
 theorem localResolutionDataNeZero : GroundNumberFieldCondition_9 → NumberFieldLogHeightCondition_9 → IndexAddSubgroupCondition → ComputableCondition_5 → RealCondition_5 → NumberFieldLogCondition_7 → IndexHcoeffHnormCondition →
     UnivFilterCondition → RealRangeCondition → RealCondition → RealCondition_3 → RealCondition_4 → IsAlgClosedValuationCondition → RingHomOpensCondition → GrpCoverCondition → PrimeAsIdealCondition →
     ThetaConstantsDegreeHeightBound → ExplicitInequalitiesImpl :=
-  fun argumentInProof_166 free rules computableCondition principal mvPolynomialLeFinrank algebraicIndependentGtIdeal cardBound inside lift law hMap_36 point dense rulesInProof_12 good
+  fun argumentInProof_166 free rules computableCondition principal argumentInProof_491 algebraicIndependentGtIdeal cardBound inside lift law hMap_36 point dense rulesInProof_12 good
     classical _ _ elimInProof_3 =>
   have supportLeLog := abelianSetting_5 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 cardBound dense
-    rulesInProof_12 mvPolynomialLeFinrank good
+    rulesInProof_12 argumentInProof_491 good
   ⟨abelianSetting_7 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3, supportLeLog,
     abelianSetting_6 argumentInProof_166 free rules computableCondition principal algebraicIndependentGtIdeal lift law hMap_36 point elimInProof_3 cardBound dense rulesInProof_12
       inside classical, fun _ => abelianSettingGtAdd supportLeLog⟩

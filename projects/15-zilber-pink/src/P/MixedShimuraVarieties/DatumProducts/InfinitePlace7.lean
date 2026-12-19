@@ -98,12 +98,12 @@ theorem isAlgebraicAdjoin_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
     fun Y Z h h' => mvPolynomialInProof_9.2.2 Y Z (((q ⊤).1 _).1 h).1 (((q ⊤).1 _).1 h').1⟩
   refine ⟨hClosedConditionEqMvPolynomial, ?_⟩
   obtain ⟨S, cS, d⟩ := dimIdentity_13 a.G a.k modelInProof_6 hClosedConditionEqMvPolynomial
-  obtain ⟨-, -, p, hp, sub, residueEqZero⟩ := F _ (logLeFinrank (cS.union (Set.countable_coe_iff.1 c₀))) fun z hz =>
+  obtain ⟨-, -, p, hp, sub, argumentInProof_503⟩ := F _ (logLeFinrank (cS.union (Set.countable_coe_iff.1 c₀))) fun z hz =>
     ((a.k.hRK _ _ K₀ _ _ (finsuppAntidiagIffDegree.ne z (hW hz)) (finsuppAntidiagIffDegree.ne z (hW hz))).2.2.2 _ fun t h => Subfield.subset_closure (.inr h)).1.trans (r₀ z hz)
   exact (congrArg (· + _) (d _ (fun t h => Subfield.subset_closure (.inl h)) p (xMembership hp)
     (Set.Subset.trans (e.ge.trans (zInclusion_2 (OptimalSubvarieties.closedInProof (Set.subset_univ _) (OptimalSubvarieties.xMemDetLog _ _ _ _)) sub))
       (OptimalSubvarieties.detLogIdentity (((q _).1 _).1 (OptimalSubvarieties.xMemDetLog _ _ _ _)).1 (OptimalSubvarieties.aMemDetLog _ _ (hW hp)))))).trans
-    ((((q _).2 p (hW hp)).2.2 (((un l p u).trans (w1Impl p hp).2.1.le).trans sub)).symm.trans residueEqZero)
+    ((((q _).2 p (hW hp)).2.2 (((un l p u).trans (w1Impl p hp).2.1.le).trans sub)).symm.trans argumentInProof_503)
 
 theorem infinitePlaceInProof_14 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (t : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (valuationBound : ModelSubmoduleSubmoduleCondition) (al : MatrixOptCondition) : InfinitePlaceSubmoduleCondition := fun g =>
   OptimalSubvarieties.PrimesPminLogPminData.mono (OptimalSubvarieties.PrimesPminLogPminData.depGt (valuationBound g) (al g)) fun M _ ⟨valuationBound, al⟩ r 𝔲 𝒟 maxLeMaxRightMap B κ _ θ 𝒯 s => by

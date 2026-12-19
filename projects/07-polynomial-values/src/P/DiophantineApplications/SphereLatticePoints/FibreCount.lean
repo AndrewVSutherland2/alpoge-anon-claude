@@ -184,7 +184,7 @@ theorem minBound_9 {δ : ℝ} (hLe_104 : δ ≤ 1 / 4) : 40 / δ ≤ (minInProof
   push_cast
   linarith [Nat.le_ceil (40 / δ)]
 
-theorem filterLeMul {G : ℕ → ℕ} (fibre : CorollariesCondition_4 G) (aevalEqAlgebraMap : MvPolynomialTotalDegreeCondition_16 G) (count : MvPolynomialCardCondition_19)
+theorem filterLeMul {G : ℕ → ℕ} (fibre : CorollariesCondition_4 G) (argumentInProof_446 : MvPolynomialTotalDegreeCondition_16 G) (count : MvPolynomialCardCondition_19)
     (vertical : EndConditionMvPolynomialCondition_2) (score : EndConditionMvPolynomialCondition) (fieldEqCorollaries : MvPolynomialMvPolynomialCondition_9) (isIntegralEqMul : MvPolynomialRingKrullDimCondition)
     {δ : ℝ} (hδ : 0 < δ) (hLe_104 : δ ≤ 1 / 4) {m : ℕ} (hm : 1 ≤ m)
     (argumentInProof_397 : (4 + 4 * (G (minInProof_8 δ + 1) : ℝ)) / δ ≤ Real.log m) {S : Finset (Fin 3 → ℤ)}
@@ -201,7 +201,7 @@ theorem filterLeMul {G : ℕ → ℕ} (fibre : CorollariesCondition_4 G) (aevalE
   have algebraMapInProof_148 : 1 ≤ (m : ℝ) ^ (1 / 4 - δ) := Real.one_le_rpow hm' (by linarith)
   have hLogEqS : (m : ℝ) ^ (1 / 4 - δ) ≤ √(m : ℝ) := by
     rw [Real.sqrt_eq_rpow]; exact Real.rpow_le_rpow_of_exponent_le hm' (by linarith)
-  have hT := count G G fibre aevalEqAlgebraMap g 2 10 (Fin 4) (mvPolynomialInProof_239 c) (arithmeticInProof_106 m x₀) (√(m : ℝ) + 1)
+  have hT := count G G fibre argumentInProof_446 g 2 10 (Fin 4) (mvPolynomialInProof_239 c) (arithmeticInProof_106 m x₀) (√(m : ℝ) + 1)
     ((S.filter fun x => ∀ i, |x i| ≤ |x c|).image fun x => elimMemMap c x x₀) (by simp; omega)
     (fun i => boundedDegree (by omega) (boundedDegreeMvPolynomial_90 c i)) (by linarith) ?coords ?vert ?frames
     (fun H hH _ => ⟨isIntegralEqMul c m x₀ H hH, fun _ _ _ => fieldEqCorollaries c m x₀ H _⟩)
@@ -269,7 +269,7 @@ end ValuationConditionExpMinCondition
 
 open ValuationConditionExpMinCondition in
 theorem fibreCount : ValuationConditionExpMinCondition := by
-  intro G _ fibre aevalEqAlgebraMap count vertical score fieldEqCorollaries isIntegralEqMul δ hδ m hm S hS hdiff
+  intro G _ fibre argumentInProof_446 count vertical score fieldEqCorollaries isIntegralEqMul δ hδ m hm S hS hdiff
   set a := (4 + 4 * (G (minInProof_8 δ + 1) : ℝ)) / min δ (1 / 4) with ha
   have hminImpl : 0 < min δ (1 / 4) := lt_min hδ (by norm_num)
   have ha0 : 0 < a := by positivity
@@ -304,7 +304,7 @@ theorem fibreCount : ValuationConditionExpMinCondition := by
       (by push_cast at hcast ⊢; linarith [Real.exp_pos a])
     calc (S.card : ℝ) ≤ ∑ c : Fin 3, ((S.filter fun x => ∀ i, |x i| ≤ |x c|).card : ℝ) := hcard
       _ ≤ ∑ _c : Fin 3, 2 * (G (G (minInProof_8 δ) + minInProof_8 δ) : ℝ) * (m : ℝ) ^ (δ / 2) :=
-          Finset.sum_le_sum fun c _ => filterLeMul fibre aevalEqAlgebraMap count vertical score fieldEqCorollaries isIntegralEqMul hδ hLe_104
+          Finset.sum_le_sum fun c _ => filterLeMul fibre argumentInProof_446 count vertical score fieldEqCorollaries isIntegralEqMul hδ hLe_104
             (by exact_mod_cast hm1.le) (by rw [← ha]; exact argumentInProof_397) hS hx₀ hd c
       _ = 6 * (G (G (minInProof_8 δ) + minInProof_8 δ) : ℝ) * (m : ℝ) ^ (δ / 2) := by
           simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring

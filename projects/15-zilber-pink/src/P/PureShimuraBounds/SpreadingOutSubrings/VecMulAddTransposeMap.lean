@@ -107,14 +107,14 @@ theorem computableGtTail (g : submoduleCompletion F) (r1 : SubringMatrixConditio
     rw [hf, cardEqT, ← hp e, ← hp' e', t3Impl (p, e), t3Impl (p', e'), dotProduct_mulVec]
     refine congrFun₂ (show X.map ψ * 𝓔 * (killingMatrix D.L μ.M)⁻¹ * (X.map ψ * 𝓔)ᵀ = (X * Y * Xᵀ).map ψ from ?_) (p, e) (p', e')
     simp only [Matrix.map_mul, transpose_map, ← y2, transpose_mul, Matrix.mul_assoc])
-  have ltOfLeOfNeSubAddCancel : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 34) (inlEqPow m ξ) (ε f) := by
+  have argumentInProof_482 : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 34) (inlEqPow m ξ) (ε f) := by
     convert aevalIdentity_145 r1 (fun q : Matrix (submoduleInProof_6 n) (submoduleInProof_6 n) ℂ × Matrix (submoduleInProof_6 n) (Fin N) ℂ × FlipCondition N ℂ => (q.1 * q.2.1 * q.2.2 * (q.1 * q.2.1)ᵀ) (p, e) (p', e'))
       (recInProof_6 (u := (of κ).map ε) (impAevalIff t1 ((s.succImpl 10).ge.trans s.up)) (recInProof_6 (impAevalIff rj (matrixInProof_54 33)) algebraMapTrace)) using 1
     refine (congrArg ε univPiFinset).trans (congrFun₂ (show (X * Y * Xᵀ).map ε = _ from ?_) _ _)
     simp only [hX, Matrix.map_mul, transpose_map]; rfl
   have powBoundInProof_10 : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 35) (inlEqPow m ξ) (T.ev ξ Φ) := by
     rw [← he, ← mulLePow, map_mul η, map_pow η, he, hε, map_mul (T.ev ξ)]
-    have := aevalIdentity_145 r1 (fun q : ℂ × ℂ × ℂ => q.1 * (q.2.1 * q.2.2) ^ d) (recInProof_6 ltOfLeOfNeSubAddCancel (recInProof_6 (exactsInProof_3 (z := inlEqPow m ξ) (a.I 0))
+    have := aevalIdentity_145 r1 (fun q : ℂ × ℂ × ℂ => q.1 * (q.2.1 * q.2.2) ^ d) (recInProof_6 argumentInProof_482 (recInProof_6 (exactsInProof_3 (z := inlEqPow m ξ) (a.I 0))
       (impAevalIff (algebraMapAlgebraicNumbers_5 ms.1 (ms.2 a.I) ξ) (a1.trans s.up))))
     exact this
   have := mulIdentity.mk (ms.1.2.2.2.1.trans (matrixInProof_54 0))

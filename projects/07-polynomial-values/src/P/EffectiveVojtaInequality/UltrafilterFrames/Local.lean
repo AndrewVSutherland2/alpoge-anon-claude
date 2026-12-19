@@ -135,7 +135,7 @@ theorem jumpLocal (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpans
   have mp := h₀.liftInProof_3 0 fun _ h => s.minpoly _ _ h (polyInProof_5.at h₀ 0).1
   have fa := h₀.liftInProof_3 1 fun _ h => s.factor _ _ h (polyInProof_5.at h₀ 1).1 (toPArithmeticAction.at h₀ 1)
   have starIdentity_2 := h₀.liftInProof_3 2 fun _ h => s.simple k.mulIdentity_31 _ _ h (polyInProof_5.at h₀ 2).1 (ce.at h₀ 2) (toPArithmeticAction.at h₀ 2) (fa.at h₀ 2)
-  have wittVector_6 := h₀.liftInProof_3 0 fun _ h => s.transfer _ _ h (polyInProof_5.at h₀ 0).1 (polyInProof_5.at h₀ 0).2.2.2.2.2.2.1
+  have argumentInProof_524 := h₀.liftInProof_3 0 fun _ h => s.transfer _ _ h (polyInProof_5.at h₀ 0).1 (polyInProof_5.at h₀ 0).2.2.2.2.2.2.1
   have idealSpan := h₀.liftInProof_3 0 fun _ h => s.pivot _ _ h
   have optionEquivLeftInProof_2 := h₀.liftInProof_3 1 fun _ h => s.normLeEval _ _ h (idealSpan.at h₀ 1)
   have de := h₀.liftInProof_3 0 fun _ h => s.expansionInProof k.expansion _ _ h (polyInProof_5.at h₀ 0).1 (polyInProof_5.at h₀ 0).2.1
@@ -177,9 +177,9 @@ theorem jumpLocal (k : DualDualConditionExpansionData) (s : MonoValuesLiftExpans
     ((two ssImpl (by norm_num)).at h₂ 0) ((two polynomialMvPolynomial_3 (by norm_num)).at h₂ 0) ((rationalPointAlgebraicNumbersMem.next h₁).at h₂ 0)
   have ex := h₂.effectiveFormJump fun _ h => s.extend _ _ h (differentiableOnIdentity.at h₂ 0) ((two starIdentity_2 (by norm_num)).at h₂ 0)
   have le := h₂.liftInProof_3 0 fun _ h => s.expansion k.ext k.closure s.powMemO _ _ h (i₂.at h₂ 0).1
-    ((two ce (by norm_num)).at h₂ 0) (differentiableOnIdentity.at h₂ 0) ((two wittVector_6 (by norm_num)).at h₂ 0)
+    ((two ce (by norm_num)).at h₂ 0) (differentiableOnIdentity.at h₂ 0) ((two argumentInProof_524 (by norm_num)).at h₂ 0)
   have lp := h₃.liftInProof_3 0 fun _ h => s.residueNeEval k.mulIdentity_31 k.ext k.closure s.powMemO _ _ h (i₃.at h₃ 0).1
-    ((three ce (by norm_num)).at h₃ 0) (ex.at h₃ 0) ((three wittVector_6 (by norm_num)).at h₃ 0)
+    ((three ce (by norm_num)).at h₃ 0) (ex.at h₃ 0) ((three argumentInProof_524 (by norm_num)).at h₃ 0)
   have lq := h₃.liftInProof_3 1 fun _ h => s.quotient _ _ h (i₃.at h₃ 1).1 ((three va (by norm_num)).at h₃ 1)
     ((three de (by norm_num)).at h₃ 1) ((three existsAnalyticAtMulPos (by norm_num)).at h₃ 1) ((three fd (by norm_num)).at h₃ 1)
     ((three sd (by norm_num)).at h₃ 1) (lp.at h₃ 1)
@@ -254,9 +254,9 @@ theorem hyperbolicGtAck (k : DualDualConditionExpansionData) (t : LevelAdjoinHei
   have fr := h.liftInProof_3 0 fun _ h' => t.frames k.le _ _ h' (polyInProof_5.at h 0).2.2.1 (polyInProof_5.at h 0).2.2.2.1 normedFieldEqNorm
   have matrixInProof_17 := h.liftInProof_3 1 fun _ h' => t.quot _ _ h' (polyInProof_5.at h 1).2.2.1 (fr.at h 1)
   have tm := h.liftInProof_3 2 fun _ h' => t.algebraMapIff _ _ h' (matrixInProof_17.at h 2)
-  have rangeIdentity_3 := h.liftInProof_3 1 fun _ h' => t.field _ _ h' (polyInProof_5.at h 1).1 (polyInProof_5.at h 1).2.2.2.2.2.2.2.2.1 (fr.at h 1)
+  have argumentInProof_500 := h.liftInProof_3 1 fun _ h' => t.field _ _ h' (polyInProof_5.at h 1).1 (polyInProof_5.at h 1).2.2.2.2.2.2.2.2.1 (fr.at h 1)
   have vandermondeEqProd := h.liftInProof_3 2 fun _ h' => t.expansionInProof_3 k.sum k.count _ _ h' (polyInProof_5.at h 2).1 (polyInProof_5.at h 2).2.2.2.2.2.2.2.1
-    (polyInProof_5.at h 2).2.2.2.2.2.2.2.2.2 (rangeIdentity_3.at h 2)
+    (polyInProof_5.at h 2).2.2.2.2.2.2.2.2.2 (argumentInProof_500.at h 2)
   exact ⟨fr _ (h.powLeJump (by norm_num)), tm _ (h.powLeJump (by norm_num)),
     t.impArithmeticGt k.dual k.ext _ (vandermondeEqProd _ (h.powLeJump (by norm_num)))⟩
 

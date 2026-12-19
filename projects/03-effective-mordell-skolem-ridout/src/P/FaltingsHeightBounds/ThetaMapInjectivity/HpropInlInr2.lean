@@ -97,8 +97,8 @@ theorem hpropInlInr_2 : ArithmeticAbelianHeightsCondition_173 := by
   set shift : Fin g → ℂ := (N : ℂ) • toAffinePoint_3 τ p q with hshift
   set d : (Fin g → ℂ) → Fin g → ℂ := fun z => F (z + shift) - F z with hd
   have hdc : Continuous d := (hF.comp (continuous_id.add continuous_const)).sub hF
-  have submoduleSpanInProof_52 : ∀ z, ∃ natDegreeEqEval : (Fin g → ℤ) × (Fin g → ℤ),
-      d z = (N : ℂ) • toAffinePoint_3 τ' natDegreeEqEval.1 natDegreeEqEval.2 := by
+  have submoduleSpanInProof_52 : ∀ z, ∃ argumentInProof_493 : (Fin g → ℤ) × (Fin g → ℤ),
+      d z = (N : ℂ) • toAffinePoint_3 τ' argumentInProof_493.1 argumentInProof_493.2 := by
     intro z
     obtain ⟨κ₁, hκ₁, h₁⟩ := hprop z
     obtain ⟨κ₂, hκ₂, h₂⟩ := hprop (z + shift)
@@ -110,26 +110,26 @@ theorem hpropInlInr_2 : ArithmeticAbelianHeightsCondition_173 := by
       field_simp
     obtain ⟨p', q', h⟩ := hInj g N τ' (F z) (F (z + shift)) hN hτ' hP
     exact ⟨(p', q'), by simp only [hd, h]; abel⟩
-  choose natDegreeEqEval hpq using submoduleSpanInProof_52
+  choose argumentInProof_493 hpq using submoduleSpanInProof_52
   have hunit : IsUnit (τ'.map Complex.im).det :=
     isUnit_iff_ne_zero.mpr (hτ'.2.det_pos).ne'
-  have hp : ∀ z, (natDegreeEqEval z).1 = (natDegreeEqEval 0).1 := by
+  have hp : ∀ z, (argumentInProof_493 z).1 = (argumentInProof_493 0).1 := by
     intro z
     funext j
     refine keyLtOfLeOfNeEq (f := fun w => ((τ'.map Complex.im)⁻¹ *ᵥ fun k => (d w k).im) j / N)
-      ?_ (fun w => (natDegreeEqEval w).1 j) ?_ z 0
+      ?_ (fun w => (argumentInProof_493 w).1 j) ?_ z 0
     · simp only [mulVec, dotProduct]
       exact (continuous_finsetSum _ fun k _ => continuous_const.mul
         (Complex.continuous_im.comp ((continuous_apply k).comp hdc))).div_const _
     · intro w
       rw [hpq w, mulIdentity_1499 N hunit]
       field_simp
-  have hq : ∀ z, (natDegreeEqEval z).2 = (natDegreeEqEval 0).2 := by
+  have hq : ∀ z, (argumentInProof_493 z).2 = (argumentInProof_493 0).2 := by
     intro z
     funext j
     refine keyLtOfLeOfNeEq
-      (f := fun w => (d w j).re / N - ∑ k, (τ' j k).re * ((natDegreeEqEval 0).1 k : ℝ))
-      ?_ (fun w => (natDegreeEqEval w).2 j) ?_ z 0
+      (f := fun w => (d w j).re / N - ∑ k, (τ' j k).re * ((argumentInProof_493 0).1 k : ℝ))
+      ?_ (fun w => (argumentInProof_493 w).2 j) ?_ z 0
     · exact ((Complex.continuous_re.comp ((continuous_apply j).comp hdc)).div_const _).sub
         continuous_const
     · intro w

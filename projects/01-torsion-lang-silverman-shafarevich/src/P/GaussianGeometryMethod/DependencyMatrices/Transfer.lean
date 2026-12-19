@@ -55,12 +55,12 @@ include h
 theorem logBound_9 : K.S.c₀ * K.S.ratFuncSubmodule * Real.log (2 * K.S.ratFuncSubmodule / 1) ≤ K.D₀ := by
   have c0 : 0 ≤ K.S.c₀ := K.S.hA.nonneg
   have R1Impl : (1 : ℝ) ≤ K.S.ratFuncSubmodule := by exact_mod_cast K.S.one_le
-  have logLeNatAbs : Real.log (2 * K.S.ratFuncSubmodule / 1) ≤ 2 * K.S.ratFuncSubmodule := by
+  have argumentInProof_481 : Real.log (2 * K.S.ratFuncSubmodule / 1) ≤ 2 * K.S.ratFuncSubmodule := by
     rw [div_one]
     exact (Real.log_le_sub_one_of_pos (by linarith)).trans (by linarith)
   have hPowEqDivLeSelf_2 : K.J / (K.Q : ℝ) ^ 60 ≤ K.J := div_le_self h.valuePos_3.le (h.oneLeLam 60)
   calc K.S.c₀ * K.S.ratFuncSubmodule * Real.log (2 * K.S.ratFuncSubmodule / 1) ≤ K.S.c₀ * K.S.ratFuncSubmodule * (2 * K.S.ratFuncSubmodule) :=
-        mul_le_mul_of_nonneg_left logLeNatAbs (mul_nonneg c0 (Nat.cast_nonneg _))
+        mul_le_mul_of_nonneg_left argumentInProof_481 (mul_nonneg c0 (Nat.cast_nonneg _))
     _ = 2 * K.S.c₀ * (K.S.ratFuncSubmodule : ℝ) ^ 2 := by ring
     _ ≤ K.D₀ := h.lamBinEntropy.trans (hPowEqDivLeSelf_2.trans h.low.2.2.1)
 

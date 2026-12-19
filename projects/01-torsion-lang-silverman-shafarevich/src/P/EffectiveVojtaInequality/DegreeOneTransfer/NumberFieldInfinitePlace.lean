@@ -33,11 +33,11 @@ private theorem derivationIdentity_48 {γ ι φ μ S : Type} [CommRing S] (c : O
 theorem numberFieldInfinitePlace (logInProof : NumberFieldLogFinrankCondition) (denominator : NumberFieldAbcStatementCondition) (bGt : EffectiveForm.MvPolynomialBoundedDegreeCondition)
     {matrixSubmoduleZMod SubringMvPolynomialCondition subalgebraInProof_8 : ℕ → ℕ} (input : LenDenCondition matrixSubmoduleZMod) (formula : DenMvPolynomialCondition_4 SubringMvPolynomialCondition) (merge : ExplicitInequalitiesImpl.CardNumberFieldCondition subalgebraInProof_8)
     {γ ι ζ φ μ κ : Type} [Fintype γ] [Fintype ι] [Fintype ζ] [Fintype φ] [Fintype μ] [DecidableEq μ] [Fintype κ]
-    [Nonempty μ] (𝒜 : MvPolynomialLenData γ ι ζ φ μ κ) (n k len infinitePlaceInProof_43 g₀ continuousLinearMapProj_3 periodPairDerivWeierstrassP B B' H : ℕ) (P : ℝ) (evalEqZero_3 : ℕ → μ)
+    [Nonempty μ] (𝒜 : MvPolynomialLenData γ ι ζ φ μ κ) (n k len infinitePlaceInProof_43 g₀ continuousLinearMapProj_3 periodPairDerivWeierstrassP B B' H : ℕ) (P : ℝ) (argumentInProof_464 : ℕ → μ)
     (den cof : μ → MvPolynomial (Option γ ⊕ LeadInlCarrier ι φ) ℤ)
     (num : μ → InrInlCarrier ζ φ → MvPolynomial (Option γ ⊕ LeadInlCarrier ι φ) ℤ)
     (ρ' : κ → MvPolynomial (Option γ ⊕ Option ι ⊕ μ × (φ × Fin 4 ⊕ Fin 2)) ℤ) (hn : 0 < n)
-    (hchain : ∀ (p : ℕ) [Fact p.Prime], k < p → ∀ c, 𝒜.SubfieldWittVectorCondition_2 p n k len evalEqZero_3 c)
+    (hchain : ∀ (p : ℕ) [Fact p.Prime], k < p → ∀ c, 𝒜.SubfieldWittVectorCondition_2 p n k len argumentInProof_464 c)
     (hpres : ∀ j, XIdentityGetCondition (𝒜.valuationIdentity_6 j) (n * k) 0 (den j) (cof j) (num j))
     (hLamBound_4 : ∀ (R : Type) [CommRing R] (c' : Option γ → R) (x : Option ι ⊕ μ × (φ × Fin 4 ⊕ Fin 2) → R) (c : γ → R)
       (t : ι → R), (∀ a, c' (some a) = c' none * c a) → (∀ l, x (.inl (some l)) = x (.inl none) * t l) →
@@ -62,7 +62,7 @@ theorem numberFieldInfinitePlace (logInProof : NumberFieldLogFinrankCondition) (
       (∀ j (w : InfinitePlace F) i, w (derivationInProof_2 c t (𝒜.z j (a j w) i) / derivationInProof_2 c t 𝒜.D) ≤ 1) →
       (∀ j (w : FinitePlace F) i, w (derivationInProof_2 c t (𝒜.z j (b j w) i) / derivationInProof_2 c t 𝒜.D) ≤ 1) →
       ¬ ∀ i < len, finrank ℚ F * J ≤
-        infinitePlaceMult_2 (fun f => derivationInProof_2 c t (𝒜.β (evalEqZero_3 i) f) / derivationInProof_2 c t 𝒜.D) (a (evalEqZero_3 i)) (b (evalEqZero_3 i)) := by
+        infinitePlaceMult_2 (fun f => derivationInProof_2 c t (𝒜.β (argumentInProof_464 i) f) / derivationInProof_2 c t 𝒜.D) (a (argumentInProof_464 i)) (b (argumentInProof_464 i)) := by
   classical
   subst hB
   obtain ⟨N, hMulBound_25, hCardEqBy_15⟩ := merge ζ φ (n * k) g₀ (H : ℝ) hg₀ (by exact_mod_cast hH)
@@ -294,35 +294,35 @@ theorem numberFieldInfinitePlace (logInProof : NumberFieldLogFinrankCondition) (
     have h := hLamBound_4 F (fun g => algebraMap (𝓞 F) F (cs g)) (fun l => algebraMap (𝓞 F) F ((zzImpl ∘ Sum.inl) l)) c t
       (fun g => (hyc g (Finset.mem_univ _)).1) (fun l => (hytImpl l (Finset.mem_univ _)).1) i
     rw [Arithmetic.V.DegreeOneTransfer.MvPowerSeriesCondition.algebraMapEqDerivation, h, hρ i, mul_zero, map_zero]
-  have hγ : ∀ i < len, 0 ≤ varLocalHeight (subalgebraInProof_6 (evalEqZero_3 i)) / J + matrixSubalgebra_3 (evalEqZero_3 i) / J + ((n * k : ℕ) : ℝ) * (matrixSubalgebra_4 (evalEqZero_3 i) / J) ∧
-      (varLocalHeight (subalgebraInProof_6 (evalEqZero_3 i)) / J + matrixSubalgebra_3 (evalEqZero_3 i) / J + ((n * k : ℕ) : ℝ) * (matrixSubalgebra_4 (evalEqZero_3 i) / J) + 1 / continuousLinearMapProj_3) * J ≤
-        normFinrank (zzImpl (.inl (.inr (evalEqZero_3 i, .inr 0)))) := by
+  have hγ : ∀ i < len, 0 ≤ varLocalHeight (subalgebraInProof_6 (argumentInProof_464 i)) / J + matrixSubalgebra_3 (argumentInProof_464 i) / J + ((n * k : ℕ) : ℝ) * (matrixSubalgebra_4 (argumentInProof_464 i) / J) ∧
+      (varLocalHeight (subalgebraInProof_6 (argumentInProof_464 i)) / J + matrixSubalgebra_3 (argumentInProof_464 i) / J + ((n * k : ℕ) : ℝ) * (matrixSubalgebra_4 (argumentInProof_464 i) / J) + 1 / continuousLinearMapProj_3) * J ≤
+        normFinrank (zzImpl (.inl (.inr (argumentInProof_464 i, .inr 0)))) := by
     intro i hi
-    obtain ⟨-, -, -, -, -, -, -, hValuePos_36, -, -, -, hnorm⟩ := hmjImpl (evalEqZero_3 i)
+    obtain ⟨-, -, -, -, -, -, -, hValuePos_36, -, -, -, hnorm⟩ := hmjImpl (argumentInProof_464 i)
     refine ⟨add_nonneg (add_nonneg (div_nonneg (hHouseIdentity _) hJ0Impl.le) (div_nonneg (realInProof_32 _).2 hJ0Impl.le))
       (mul_nonneg (Nat.cast_nonneg _) (div_nonneg (realInProof_32 _).1 hJ0Impl.le)), ?_⟩
-    change _ ≤ normFinrank (matrixInProof_45 (evalEqZero_3 i))
-    have subgroupZMod_3 : J ≤ infinitePlaceMult_2 (fun f => derivationInProof_2 c t (𝒜.β (evalEqZero_3 i) f) / derivationInProof_2 c t 𝒜.D) (a (evalEqZero_3 i)) (b (evalEqZero_3 i)) /
+    change _ ≤ normFinrank (matrixInProof_45 (argumentInProof_464 i))
+    have subgroupZMod_3 : J ≤ infinitePlaceMult_2 (fun f => derivationInProof_2 c t (𝒜.β (argumentInProof_464 i) f) / derivationInProof_2 c t 𝒜.D) (a (argumentInProof_464 i)) (b (argumentInProof_464 i)) /
         finrank ℚ F := by
       rw [le_div_iff₀ hd0Impl]; linarith only [horder i hi]
-    have expand : (varLocalHeight (subalgebraInProof_6 (evalEqZero_3 i)) / J + matrixSubalgebra_3 (evalEqZero_3 i) / J + ((n * k : ℕ) : ℝ) * (matrixSubalgebra_4 (evalEqZero_3 i) / J) + 1 / continuousLinearMapProj_3) * J =
-        varLocalHeight (subalgebraInProof_6 (evalEqZero_3 i)) + matrixSubalgebra_3 (evalEqZero_3 i) + ((n * k : ℕ) : ℝ) * matrixSubalgebra_4 (evalEqZero_3 i) + 1 / continuousLinearMapProj_3 * J := by
+    have expand : (varLocalHeight (subalgebraInProof_6 (argumentInProof_464 i)) / J + matrixSubalgebra_3 (argumentInProof_464 i) / J + ((n * k : ℕ) : ℝ) * (matrixSubalgebra_4 (argumentInProof_464 i) / J) + 1 / continuousLinearMapProj_3) * J =
+        varLocalHeight (subalgebraInProof_6 (argumentInProof_464 i)) + matrixSubalgebra_3 (argumentInProof_464 i) + ((n * k : ℕ) : ℝ) * matrixSubalgebra_4 (argumentInProof_464 i) + 1 / continuousLinearMapProj_3 * J := by
       rw [add_mul, add_mul, add_mul, div_mul_cancel₀ _ hJ0Impl.ne', div_mul_cancel₀ _ hJ0Impl.ne', mul_assoc,
         div_mul_cancel₀ _ hJ0Impl.ne']
     refine expand.trans_le ?_
-    have h1 : matrixSubalgebra_3 (evalEqZero_3 i) + ((n * k : ℕ) : ℝ) * matrixSubalgebra_4 (evalEqZero_3 i) + J - N * cfInProof_2 F ≤ normFinrank (matrixInProof_45 (evalEqZero_3 i)) := by
+    have h1 : matrixSubalgebra_3 (argumentInProof_464 i) + ((n * k : ℕ) : ℝ) * matrixSubalgebra_4 (argumentInProof_464 i) + J - N * cfInProof_2 F ≤ normFinrank (matrixInProof_45 (argumentInProof_464 i)) := by
       linarith only [hnorm, subgroupZMod_3]
     linarith only [h1, hValuePos_36, h12, hgJ, hJ0Impl]
   refine formula (Option γ) (Option ι ⊕ μ × (φ × Fin 4 ⊕ Fin 2)) (μ × InrInlCarrier ζ φ) κ _ _ ρ'
-    (fun a => .inr (evalEqZero_3 a, .inr 0)) n len periodPairDerivWeierstrassP continuousLinearMapProj_3 hn hyL hyg hden hnum boundedDegree_142 F J
-    (fun a => varLocalHeight (subalgebraInProof_6 (evalEqZero_3 a)) / J + matrixSubalgebra_3 (evalEqZero_3 a) / J + ((n * k : ℕ) : ℝ) * (matrixSubalgebra_4 (evalEqZero_3 a) / J)) cs zzImpl τ matrixInProof_8 hptImpl
+    (fun a => .inr (argumentInProof_464 a, .inr 0)) n len periodPairDerivWeierstrassP continuousLinearMapProj_3 hn hyL hyg hden hnum boundedDegree_142 F J
+    (fun a => varLocalHeight (subalgebraInProof_6 (argumentInProof_464 a)) / J + matrixSubalgebra_3 (argumentInProof_464 a) / J + ((n * k : ℕ) : ℝ) * (matrixSubalgebra_4 (argumentInProof_464 a) / J)) cs zzImpl τ matrixInProof_8 hptImpl
     hDenBound hγ ?_
   intro p _ s hp hsN
   have hu : s matrixInProof_8 * ↑hsN.unit⁻¹ = 1 := hsN.mul_val_inv
   have hcWImpl : ∀ g, (s ∘ cs) (some g) = (s ∘ cs) none * (↑hsN.unit⁻¹ * s (pointSubmodule_2 g)) := fun g => by
     change s (pointSubmodule_2 g) = s matrixInProof_8 * (↑hsN.unit⁻¹ * s (pointSubmodule_2 g))
     rw [← mul_assoc, hu, one_mul]
-  exact input γ ι ζ φ μ κ 𝒜 n k len infinitePlaceInProof_43 evalEqZero_3 den cof num ρ' hn hpres hgIImpl hBB_2 boundedDegreeDen_2 hLamBound_4 p (s ∘ cs) _ hcWImpl
+  exact input γ ι ζ φ μ κ 𝒜 n k len infinitePlaceInProof_43 argumentInProof_464 den cof num ρ' hn hpres hgIImpl hBB_2 boundedDegreeDen_2 hLamBound_4 p (s ∘ cs) _ hcWImpl
     (hchain p (hKStrictBound.trans hp) _) τ (fun j => matrixSubalgebra_4 j / J) (fun j => matrixSubalgebra_3 j / J)
     (fun j => ⟨div_nonneg (realInProof_32 j).1 hJ0Impl.le, fun f => ⟨le_of_eq rfl, le_of_eq rfl, fun i => le_of_eq rfl⟩⟩)
     continuousLinearMapProj_3 hLe_48

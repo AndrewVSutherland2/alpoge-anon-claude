@@ -23,11 +23,11 @@ theorem mvPolynomialEqAdjoin (S : DirectionalSystem 2 K F D) {g h : F} (hg : g �
   have l := bLtA ((Valuation.ne_zero_iff _).2 hg) hh
   exact ⟨S.baseValuation.map_add_eq_of_lt_left l, fun d => (S.w d).map_add_eq_of_lt_left (ltOfNotGeNotGeLt (S := S) d l)⟩
 
-variable {base : Set F} {algebraMapIff : (F → F) → Set F}
+variable {base : Set F} {argumentInProof_450 : (F → F) → Set F}
 
-theorem lenIdentity_3 (C : Complex 2 K F D base algebraMapIff) {z z' : C.V} {d : (C.S z).Dir} {d' : (C.S z').Dir}
+theorem lenIdentity_3 (C : Complex 2 K F D base argumentInProof_450) {z z' : C.V} {d : (C.S z).Dir} {d' : (C.S z').Dir}
     (he : C.Edge ⟨z, d⟩ ⟨z', d'⟩) {g t : F} (k : ℕ) (hg0 : g ≠ 0) (ht0Impl : t ≠ 0)
-    (hT : g ∈ algebraMapIff ((C.S z).δ d) ∧ t ∈ algebraMapIff ((C.S z).δ d)) (h0 : logSize ((C.S z).baseValuation t) = 0) :
+    (hT : g ∈ argumentInProof_450 ((C.S z).δ d) ∧ t ∈ argumentInProof_450 ((C.S z).δ d)) (h0 : logSize ((C.S z).baseValuation t) = 0) :
     ∃ len : ℝ, 0 < len ∧ existsMatrixTrace (C.S z') g t k =
       existsMatrixTrace (C.S z) g t k - len * (ord ((C.S z).w d g) - k * min 0 (ord ((C.S z).w d t)) : ℤ) := by
   obtain ⟨-, len, hlen, hl⟩ := C.edge _ _ he
@@ -43,8 +43,8 @@ theorem lenIdentity_3 (C : Complex 2 K F D base algebraMapIff) {z z' : C.V} {d :
   · rw [min_eq_right h, max_eq_right (by nlinarith [show (ord ((C.S z).w d t) : ℝ) ≤ 0 by exact_mod_cast h])]
     push_cast; ring
 
-theorem valueNonneg_416 (C : Complex 2 K F D base algebraMapIff) {z : C.V} (d : (C.S z).Dir) {g t : F} (k : ℕ) (hg0 : g ≠ 0)
-    (ht0Impl : t ≠ 0) (htbImpl : t ∈ base) (hT : g ∈ algebraMapIff ((C.S z).δ d) ∧ t ∈ algebraMapIff ((C.S z).δ d) ∧ t⁻¹ ∈ algebraMapIff ((C.S z).δ d))
+theorem valueNonneg_416 (C : Complex 2 K F D base argumentInProof_450) {z : C.V} (d : (C.S z).Dir) {g t : F} (k : ℕ) (hg0 : g ≠ 0)
+    (ht0Impl : t ≠ 0) (htbImpl : t ∈ base) (hT : g ∈ argumentInProof_450 ((C.S z).δ d) ∧ t ∈ argumentInProof_450 ((C.S z).δ d) ∧ t⁻¹ ∈ argumentInProof_450 ((C.S z).δ d))
     (hflatImpl : logSize ((C.S z).baseValuation t) = 0 → ∀ d, ord ((C.S z).w d t) = 0)
     (hE : ∀ z' d', C.Edge ⟨z, d⟩ ⟨z', d'⟩ → existsMatrixTrace (C.S z') g t k ≤ existsMatrixTrace (C.S z) g t k)
     (hF : ∀ R : Subalgebra K F, (∀ x ∈ base, x ∈ R ∧ x⁻¹ ∈ R) → (∀ x ∈ R, D x ∈ R ∧ (C.S z).δ d x ∈ R) → g ∈ R)
@@ -91,8 +91,8 @@ theorem valueNonneg_416 (C : Complex 2 K F D base algebraMapIff) {z : C.V} (d : 
       · rw [hu1, subEqCard_2 (un t ht0Impl), hu1, mul_zero] at h'; exact absurd h' (lt_irrefl _)
       · rw [primrecSuccIdentity_2 (un t ht0Impl)] at h'; omega
 
-theorem minLePrimrecSucc_2 (C : Complex 2 K F D base algebraMapIff) {z : C.V} (d : (C.S z).Dir) {g t : F} (k : ℕ) (hg0 : g ≠ 0)
-    (ht0Impl : t ≠ 0) (htbImpl : t ∈ base) (hT : g ∈ algebraMapIff ((C.S z).δ d) ∧ t ∈ algebraMapIff ((C.S z).δ d))
+theorem minLePrimrecSucc_2 (C : Complex 2 K F D base argumentInProof_450) {z : C.V} (d : (C.S z).Dir) {g t : F} (k : ℕ) (hg0 : g ≠ 0)
+    (ht0Impl : t ≠ 0) (htbImpl : t ∈ base) (hT : g ∈ argumentInProof_450 ((C.S z).δ d) ∧ t ∈ argumentInProof_450 ((C.S z).δ d))
     (h0 : logSize ((C.S z).baseValuation t) = 0)
     (hE : ∀ z' d', C.Edge ⟨z, d⟩ ⟨z', d'⟩ → existsMatrixTrace (C.S z') g t k ≤ existsMatrixTrace (C.S z) g t k)
     (hF : ∀ R : Subalgebra K F, (∀ x ∈ base, x ∈ R ∧ x⁻¹ ∈ R) → (∀ x ∈ R, D x ∈ R ∧ (C.S z).δ d x ∈ R) → g ∈ R)
@@ -146,20 +146,20 @@ theorem valueEqZero_910 (S : DirectionalSystem 2 K F D) {g t : F} (k : ℕ) (non
   refine le_antisymm ?_ (nonneg d)
   rw [← sum]; exact single_le_finsum d fin nonneg
 
-section pairingTuple
-variable (C : Complex 2 K F D base algebraMapIff) (submoduleInProof_94 : (F → F) → F) (t : F) (k : ℕ) (θ : ℝ)
+section Auxiliary
+variable (C : Complex 2 K F D base argumentInProof_450) (submoduleInProof_94 : (F → F) → F) (t : F) (k : ℕ) (θ : ℝ)
 
 def submoduleInProof_415 (z : C.V) : ℝ := if submoduleInProof_94 (C.S z).δ0 = 0 then θ else existsMatrixTrace (C.S z) (submoduleInProof_94 (C.S z).δ0) t k
 
 structure FamImpl : Prop where
-  tm : ∀ δ, submoduleInProof_94 δ ∈ algebraMapIff δ ∧ t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ
+  tm : ∀ δ, submoduleInProof_94 δ ∈ argumentInProof_450 δ ∧ t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ
   coeffIffRange : ∀ R : Subalgebra K F, (∀ x ∈ base, x ∈ R ∧ x⁻¹ ∈ R) → ∀ δ : F → F, (∀ x ∈ R, D x ∈ R ∧ δ x ∈ R) → submoduleInProof_94 δ ∈ R
   pl : ∀ (δ : F → F) (u : Valuation F Γ), PlaceImpl K u → (∀ x, u (δ x) ≤ u x) → u (submoduleInProof_94 δ) ≤ max 1 (u t) ^ k
   cl : ∀ z (d : (C.S z).Dir), (C.S z).baseValuation (submoduleInProof_94 ((C.S z).δ d) - submoduleInProof_94 (C.S z).δ0) = 0 ∨
     logSize ((C.S z).baseValuation (submoduleInProof_94 ((C.S z).δ d) - submoduleInProof_94 (C.S z).δ0)) ≤ θ + k * max 0 (logSize ((C.S z).baseValuation t))
-end pairingTuple
+end Auxiliary
 
-variable {C : Complex 2 K F D base algebraMapIff} {submoduleInProof_94 : (F → F) → F} {t : F} {k : ℕ} {θ : ℝ}
+variable {C : Complex 2 K F D base argumentInProof_450} {submoduleInProof_94 : (F → F) → F} {t : F} {k : ℕ} {θ : ℝ}
 
 theorem submoduleIdentity_270 (hF : FamImpl C submoduleInProof_94 t k θ) {z : C.V} (h0 : submoduleInProof_94 (C.S z).δ0 ≠ 0)
     (hM : θ < existsMatrixTrace (C.S z) (submoduleInProof_94 (C.S z).δ0) t k) (d : (C.S z).Dir) :

@@ -30,11 +30,11 @@ theorem addIdentity_427 {D E : Type} [NormedAddCommGroup D] [NormedSpace ℂ D]
       z₁ z₂
     exact eq_add_of_sub_eq' (sub_eq_zero.1 (z₂ (Λ.sub_mem z₁ m.self_of_nhds)))
   choose P depInProof_5 hP using lift
-  have isOpenMemTarget (w) : (fun z => fderiv ℂ (P z) z) =ᶠ[𝓝 w] fderiv ℂ (P w) := by
+  have argumentInProof_479 (w) : (fun z => fderiv ℂ (P z) z) =ᶠ[𝓝 w] fderiv ℂ (P w) := by
     filter_upwards [(depInProof_5 w).eventually_analyticAt, (hP w).eventually_nhds] with z z₁ z₂
     exact argumentInProof_159 (depInProof_5 z).continuousAt z₁.continuousAt (hP z) z₂
   have d : Differentiable ℂ fun z => fderiv ℂ (P z) z := fun w =>
-    (depInProof_5 w).fderiv.differentiableAt.congr_of_eventuallyEq (isOpenMemTarget w)
+    (depInProof_5 w).fderiv.differentiableAt.congr_of_eventuallyEq (argumentInProof_479 w)
   obtain ⟨T, hT⟩ :=
     d.exists_const_forall_eq_of_bounded ((hK.image d.continuous).isBounded.subset (by
     rintro _ ⟨z, rfl⟩
@@ -48,7 +48,7 @@ theorem addIdentity_427 {D E : Type} [NormedAddCommGroup D] [NormedSpace ℂ D]
   have lc : IsLocallyConstant fun z => G z - (T z : E ⧸ Λ) := by
     refine (IsLocallyConstant.iff_eventually_eq _).2 fun w => ?_
     obtain ⟨r, r₀, hr⟩ :=
-      Metric.eventually_nhds_iff_ball.1 ((depInProof_5 w).eventually_analyticAt.and (isOpenMemTarget w))
+      Metric.eventually_nhds_iff_ball.1 ((depInProof_5 w).eventually_analyticAt.and (argumentInProof_479 w))
     filter_upwards [hP w, Metric.ball_mem_nhds w r₀] with z z₁ z₂
     rw [z₁, (hP w).self_of_nhds, ← QuotientAddGroup.mk_sub, ← QuotientAddGroup.mk_sub]
     exact congrArg _ (Metric.isOpen_ball.is_const_of_fderiv_eq_zero (𝕜 := ℂ) (f := fun x =>

@@ -165,12 +165,12 @@ theorem fin (hF : MatrixIsHomogeneousCondition) (hR : MvPolynomialCardCondition)
     ∃ i ≤ card τ, CharZeroCondition_3 k Ω R (Fin ((casesZero C m c)^[i + 1] N₀ * r)) fun L _ _ _ _ _ => ∃ W : IntermediateField k L, GeneralType k W ∧ Algebra.IsAlgebraic (adjoin Ω (W : Set L)) L := by
   classical
   have := zeroLocusGt k Ω
-  obtain ⟨i, hi, A, valuationBound, aevalEqZero⟩ := addNotMemInsert (fun i A => ∀ (Λ : Type) [Fintype Λ], card Λ ≤ (casesZero C m c)^[i] N₀ → CharZeroCondition_3 k Ω R (Λ × Fin r) fun L _ _ _ _ ι => AlgebraicIndepOn (Φ k ψ ι) (algebraMap Ω L ∘ t) A)
+  obtain ⟨i, hi, A, valuationBound, argumentInProof_447⟩ := addNotMemInsert (fun i A => ∀ (Λ : Type) [Fintype Λ], card Λ ≤ (casesZero C m c)^[i] N₀ → CharZeroCondition_3 k Ω R (Λ × Fin r) fun L _ _ _ _ ι => AlgebraicIndepOn (Φ k ψ ι) (algebraMap Ω L ∘ t) A)
     fun _ Λ _ _ L _ _ _ _ ι _ => algebraicIndependent_empty_type
   refine ⟨i, hi, ?_⟩
   have h5 := xLePow_2 C hm c N₀ i
   rw [Function.iterate_succ_apply'] at valuationBound ⊢
-  generalize (casesZero C m c)^[i] N₀ = N at valuationBound aevalEqZero h5
+  generalize (casesZero C m c)^[i] N₀ = N at valuationBound argumentInProof_447 h5
   obtain ⟨F, n, s, e, hs, top, rangeInclusion_2, isTranscendenceBasisInProof_33⟩ := aevalEqRange tb A
   have iooCarrier : F = adjoin k (t '' A) := by
     rw [← F.lift_top, ← top, lift_adjoin, ← range_comp, image_eq_range, ← e.surjective.range_comp]
@@ -205,7 +205,7 @@ theorem fin (hF : MatrixIsHomogeneousCondition) (hR : MvPolynomialCardCondition)
   have ev : ∀ i, IsAlgebraic (Φ F ψ j) (algebraMap Ω B (t i)) := fun i => by
     by_cases hi : i ∈ A
     · exact finrankEqLinearMap B _ i hi
-    refine by_contra fun q => aevalEqZero i hi fun Λ _ hs L _ _ _ _ ι permInProof_14 => by_contra fun nd => q ?_
+    refine by_contra fun q => argumentInProof_447 i hi fun Λ _ hs L _ _ _ _ ι permInProof_14 => by_contra fun nd => q ?_
     obtain ⟨ε⟩ : Nonempty (Λ × Fin r ↪ Fin N × Fin r) := Function.Embedding.nonempty_of_card_le (by
       rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_fin N]; exact Nat.mul_le_mul_right _ hs)
     obtain ⟨-, -, -, -, -, -, lieInProof_7⟩ := hP.2 Ω R submoduleZMod_10 ge L _ ι permInProof_14
@@ -240,14 +240,14 @@ theorem fin (hF : MatrixIsHomogeneousCondition) (hR : MvPolynomialCardCondition)
   have hg' := fun π O (o : KillKillData F O) => (hg π O o).mono (pow_le_pow_left' (hz O o.2) c)
   obtain ⟨p, θ, φ, χ, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩ := hB D mvPolynomialLam _ (mvPowerSeries_4.comp_equiv η) fun i => let ⟨π, e⟩ := hu i; ⟨_, _, hg' π, hg' 1, by
     rw [Algebra.smul_def, Algebra.smul_def, mul_div_mul_left _ _ ((map_ne_zero _).2 g0Impl)]; exact e⟩
-  have aevalEqZero := rangeEqIdeal hP hD hC submoduleZMod_10 ge bi c hm b (h4.trans h5) j pj al hu ⟨p, θ, φ, χ, b1Impl, b2Impl, b3Impl, b4Impl, fun O o => ⟨(mul_le_mul' le_rfl (hz O o)).trans (pointSubmoduleLePow O o).1, (pointSubmoduleLePow O o).2⟩⟩
+  have argumentInProof_447 := rangeEqIdeal hP hD hC submoduleZMod_10 ge bi c hm b (h4.trans h5) j pj al hu ⟨p, θ, φ, χ, b1Impl, b2Impl, b3Impl, b4Impl, fun O o => ⟨(mul_le_mul' le_rfl (hz O o)).trans (pointSubmoduleLePow O o).1, (pointSubmoduleLePow O o).2⟩⟩
   intro L _ _ _ _ ι₀ p₀
   have cd : card ((Fin ((C N + 1) * m + m) ⊕ Fin (c * (C N + 1) + c)) × Fin N) = casesZero C m c N := by simp [casesZero]
   obtain ⟨ι, permInProof_14⟩ : ∃ ι : ((Fin ((C N + 1) * m + m) ⊕ Fin (c * (C N + 1) + c)) × Fin N) × Fin r → R →ₐ[Ω] L, PadicAlgClCondition ι :=
     ⟨_, iSupCompFieldRange p₀ (Fintype.equivFinOfCardEq (by rw [Fintype.card_prod, cd, Fintype.card_fin]))⟩
   obtain ⟨g, g0Impl, D', hTopInProof_45, hg⟩ := equivFinInProof _ L ι permInProof_14
-  have aevalEqZero := aevalEqZero L ι permInProof_14
-  obtain ⟨g1, g2⟩ := @aevalEqZero _ (_) (_) _ D' g g0Impl hTopInProof_45 hg
+  have argumentInProof_447 := argumentInProof_447 L ι permInProof_14
+  obtain ⟨g1, g2⟩ := @argumentInProof_447 _ (_) (_) _ D' g g0Impl hTopInProof_45 hg
   have algebraicIndependentElim : AlgebraicIndependent (Φ k ψ ι) (algebraMap F L ∘ s) := by
     have := AlgebraicIndependent.comp (valuationBound _ cd.le L ι permInProof_14) e e.injective
     rwa [show algebraMap F L ∘ s = _ from funext fun i => congrArg (algebraMap Ω L) (hs i)]

@@ -186,15 +186,15 @@ private theorem wIdentity_59 {N : Matrix (Fin 2) (Fin 2) (ZMod p)} (hN : N ≠ 0
   obtain ⟨i, hi⟩ : ∃ i, N i 0 ≠ 0 ∨ N i 1 ≠ 0 := by
     by_contra! h
     exact hN (Matrix.ext fun i j => by fin_cases j <;> simp [(h i).1, (h i).2])
-  have zMod_7 := congrFun hvImpl i
+  have argumentInProof_525 := congrFun hvImpl i
   have castHomEqIffEq := congrFun hw i
-  simp only [mulVec, dotProduct, Fin.sum_univ_two, Pi.zero_apply] at zMod_7 castHomEqIffEq
+  simp only [mulVec, dotProduct, Fin.sum_univ_two, Pi.zero_apply] at argumentInProof_525 castHomEqIffEq
   have hD : v 0 * w 1 - v 1 * w 0 = 0 := by
     rcases hi with hi | hi
     · apply mul_left_cancel₀ hi
-      linear_combination w 1 * zMod_7 - v 1 * castHomEqIffEq
+      linear_combination w 1 * argumentInProof_525 - v 1 * castHomEqIffEq
     · apply mul_left_cancel₀ hi
-      linear_combination v 0 * castHomEqIffEq - w 0 * zMod_7
+      linear_combination v 0 * castHomEqIffEq - w 0 * argumentInProof_525
   by_cases h0 : v 0 = 0
   · have h1 : v 1 ≠ 0 := fun h1 => hv0Impl (by ext k; fin_cases k <;> simp [h0, h1])
     have hw0 : v 1 * w 0 = 0 := by linear_combination -hD + w 1 * h0

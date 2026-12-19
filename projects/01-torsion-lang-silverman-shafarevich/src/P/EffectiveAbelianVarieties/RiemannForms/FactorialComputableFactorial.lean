@@ -189,7 +189,7 @@ theorem zIdentity_65 {h : ℕ} {Λ : AddSubgroup (Fin g → ℂ)} {Ω : Matrix (
   have eB : e * B = B := by rw [← fMemTop, Matrix.mul_assoc, AB, Matrix.mul_one]
   have hAlt : ∀ x : Fin r → ℝ, A.map ((↑) : ℤ → ℝ) *ᵥ B.map ((↑) : ℤ → ℝ) *ᵥ x = x := fun x => by
     rw [mulVec_mulVec, ← castIdentity_2, AB, Matrix.map_one _ Int.cast_zero Int.cast_one, one_mulVec]
-  have mapsToIdentity : BijectiveCondition (Q * P * B.map ((↑) : ℤ → ℂ)) (A.map ((↑) : ℤ → ℝ) * j * B.map ((↑) : ℤ → ℝ)) := by
+  have argumentInProof_484 : BijectiveCondition (Q * P * B.map ((↑) : ℤ → ℂ)) (A.map ((↑) : ℤ → ℝ) * j * B.map ((↑) : ℤ → ℝ)) := by
     refine ⟨?_, fun x y hxy => ?_, fun z => ?_⟩
     · rw [ofRealIdentity_12, ofRealIdentity_12, altEq, altEq, ← Matrix.mul_assoc,
         ← Matrix.mul_assoc, Matrix.mul_assoc (Q * P), ← castIdentity_2, fMemTop, hMulIdentity_41, Matrix.mul_assoc Q, p.1,
@@ -207,7 +207,7 @@ theorem zIdentity_65 {h : ℕ} {Λ : AddSubgroup (Fin g → ℂ)} {Ω : Matrix (
       change _ *ᵥ (fun i => ((A.map ((↑) : ℤ → ℝ) *ᵥ y) i : ℂ)) = z
       rw [← mulVecDotProductGt_3, mulVec_mulVec, Matrix.mul_assoc (Q * P), ← castIdentity_2, fMemTop, hMulIdentity_41,
         ← mulVec_mulVec, hy', mulVec_mulVec, hMulEqOne_4, one_mulVec]
-  refine ⟨r, A, B, _, fMemTop ▸ eeImpl, AB, mapsToIdentity, ?_, fun z => ?_⟩
+  refine ⟨r, A, B, _, fMemTop ▸ eeImpl, AB, argumentInProof_484, ?_, fun z => ?_⟩
   · rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ← he, Matrix.mul_assoc, ← castIdentity_2, eB]
   · constructor
     · intro hz
@@ -225,8 +225,8 @@ theorem factorialComputableFactorial_2 : ComputableAddSubgroupCondition_5 := by
     fun g h t Λ W j ht ⟨hW, M, Q, hMulEqOne_4, hQ, hM⟩ p hS => ?_⟩
   obtain ⟨j', p', hE⟩ := existsMatrixOfReal hW
   obtain rfl : j = j' := p.equivEqZero (p.1.trans p'.1.symm)
-  obtain ⟨n, A, B, P, eeImpl, AB, mapsToIdentity, hImpRight, weierstrassPIdentity⟩ := zIdentity_65 hMulEqOne_4 hQ hM p
-  obtain ⟨r, hr, x, w, hx, rangeMeasure, hw⟩ := hE.matrixEqFactorial_4 (by simpa [two_mul] using ht) hS eeImpl
+  obtain ⟨n, A, B, P, eeImpl, AB, argumentInProof_484, hImpRight, argumentInProof_523⟩ := zIdentity_65 hMulEqOne_4 hQ hM p
+  obtain ⟨r, hr, x, w, hx, argumentInProof_501, hw⟩ := hE.matrixEqFactorial_4 (by simpa [two_mul] using ht) hS eeImpl
     (by rw [Matrix.mul_assoc, ← Matrix.mul_assoc A, AB, Matrix.one_mul])
   replace hr := hr.trans (tLeFactorial _)
   have pullPosSemidef := hE.posSemidefInProof_5 hx
@@ -236,9 +236,9 @@ theorem factorialComputableFactorial_2 : ComputableAddSubgroupCondition_5 := by
   have alt : Gᵀ = -G := by simp [← hG, transpose_sum, mul_assoc]
   have AE : Aᵀ * (Bᵀ * G * B) = G * B := by
     rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ← transpose_mul, ← hG, Finset.mul_sum]
-    simp only [← mul_assoc, ← transpose_mul, rangeMeasure]
+    simp only [← mul_assoc, ← transpose_mul, argumentInProof_501]
   rw [hG] at hw pullPosSemidef
-  obtain ⟨Ω, N, C, D, mvPowerSeriesPderiv, hN, hP, hC, InlPolynomialCondition⟩ := mapsToIdentity.mulIdentity_1421 (E := Bᵀ * G * B) (S := A * w * Aᵀ)
+  obtain ⟨Ω, N, C, D, mvPowerSeriesPderiv, hN, hP, hC, InlPolynomialCondition⟩ := argumentInProof_484.mulIdentity_1421 (E := Bᵀ * G * B) (S := A * w * Aᵀ)
     (by rw [transpose_mul, transpose_mul, transpose_transpose, alt, Matrix.neg_mul, Matrix.mul_neg, Matrix.mul_assoc])
     (by
       have := pullPosSemidef.conjTranspose_mul_mul_same (B.map ((↑) : ℤ → ℝ))
@@ -256,11 +256,11 @@ theorem factorialComputableFactorial_2 : ComputableAddSubgroupCondition_5 := by
   choose T hT using fun i => p.coverIdentity (hx i)
   refine ⟨Ω, N, mvPowerSeriesPderiv, hN, fun z hz => ?_, fun z hz => ?_, r, hr, fun i => k • (T i * M * N), fun i => x i * B * D,
     fun i => ?_, ?_⟩
-  · obtain ⟨m, hm⟩ := (weierstrassPIdentity _).1 hz
+  · obtain ⟨m, hm⟩ := (argumentInProof_523 _).1 hz
     rw [← hP, ← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq_10] at hm
     exact ⟨C *ᵥ m, inj hm⟩
   · obtain ⟨m, rfl⟩ := latticeIff.1 hz
-    refine (weierstrassPIdentity _).2 ⟨D *ᵥ m, ?_⟩
+    refine (argumentInProof_523 _).2 ⟨D *ᵥ m, ?_⟩
     rw [← mulVecDotProductEq_10, mulVec_mulVec, PD, mulVec_mulVec, smul_mulVec]
     rfl
   · rw [castIdentity_2, castIdentity_2, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← hT, Matrix.mul_assoc (T i) _ (B.map _),

@@ -120,8 +120,8 @@ theorem tUCondition (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterConditio
     tIdentity_33 maxLeMaxRightMap m''.tgt d1 (e.trans d2.symm) (hb'.trans d3.symm) (hc'.trans mulLePow.symm)⟩
 theorem ringEquivGt_3 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (prodEqMul : CharZeroSymplecticGroupCondition) (maxLeMaxRightMap : MorGtIsSymmCondition) (b1Impl : B1Impl) (γ : submoduleAddSubmonoid (g + r)) (hγ : baseVarInProof γ) (h4 : CoreCondition 4 (coeffMembership γ.1) 1)
     (hT : T ∈ upperLeftSiegelDomain g r) : SrcTgtPureClsData (RingEquiv.refl ℂ) T (arithmeticActionImpl γ.1 T) fun _ => γ.1 := by
-  obtain ⟨natDegreeEqEval, γ₀, -, -, e0, -⟩ := (prodEqMul g r).2.2.1 γ hγ
-  obtain ⟨δ, hδ, b, c, hc, e⟩ := (((prodEqMul g r).1 ℚ).1 _).1 natDegreeEqEval
+  obtain ⟨argumentInProof_493, γ₀, -, -, e0, -⟩ := (prodEqMul g r).2.2.1 γ hγ
+  obtain ⟨δ, hδ, b, c, hc, e⟩ := (((prodEqMul g r).1 ℚ).1 _).1 argumentInProof_493
   obtain rfl : derivationInProof γ₀.1 = δ := by rw [← (((prodEqMul g r).1 ℚ).2.2 δ hδ b c).1, ← e, e0]; rfl
   obtain ⟨a1, a2, a3, a4Impl⟩ := mulMembershipEqMorGt l2Impl maxLeMaxRightMap hT hδ b hc
   rw [← e, ← (l2Impl _).1] at a1 a2 a3 a4Impl

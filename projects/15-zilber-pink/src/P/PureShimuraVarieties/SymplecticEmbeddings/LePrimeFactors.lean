@@ -70,7 +70,7 @@ lemma detLog (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : Siege
     (avImpl : ∀ σ ∈ matrixInProof_61 k', ∃ u v, C.SrcTgtCoreConditionToRData σ y y u ∧ SiegelModularVarieties.SrcTgtCoreConditionToRData σ τ τ v ∧ SiegelModularVarieties.CoreCondition 3 (v 3) 1 ∧ InsertUnionCondition U ρ u v)
     (op : ∀ N, 0 < N → ∃ k' : snocLast, FiniteDimensional ℚ k' ∧ ∀ σ ∈ matrixInProof_61 k', ∃ v, SiegelModularVarieties.SrcTgtCoreConditionToRData σ τ τ v ∧ SiegelModularVarieties.CoreCondition 3 (v 3) 1 ∧ SiegelModularVarieties.CoreCondition N (v N) 1)
     (lc : ∀ β U (d : Loc D.L (idealMvPowerSeries_2 g) c₀ P.O β U), d.SubmoduleSpanCondition → submonoidInProof_5 D.L P.O ((c.factorial * β) ^ c) U)
-    (supportEqUpdate : SubringIntSubmoduleIsKillingData D.L c₀ (integralBound (zzImpl y)) (integralBound V) (integralBound U) (ssImpl C k y P)) {e} (tor : DimFinrankCondition D.L P.O t (integralBound (zzImpl y)) (ssImpl C k y P) e) (totalDegreeIffEval : D.MatrixSubmoduleCondition V N)
+    (supportEqUpdate : SubringIntSubmoduleIsKillingData D.L c₀ (integralBound (zzImpl y)) (integralBound V) (integralBound U) (ssImpl C k y P)) {e} (tor : DimFinrankCondition D.L P.O t (integralBound (zzImpl y)) (ssImpl C k y P) e) (argumentInProof_518 : D.MatrixSubmoduleCondition V N)
     (B : ℕ) : ∃ (H : Subgroup (matrixInProof_61 k')) (k₁ : snocLast), H.index ≠ 0 ∧ H.index ≤ g + g + 1 ∧ FixingSubgroupLe H k₁ ∧ ∀ k₂ b (β : ℕ), k' ≤ k₂ → FixingSubgroupLe H k₂ →
       b ≤ B → submoduleAddSubmonoid U ρ τ k₂ b → t ∣ β → b ∣ β → m ∣ β → (killingMatrix D.L ℤ).det.natAbs * N ∣ β → submonoidInProof_5 D.L P.O ((c.factorial * β) ^ c) (integralBound U) := by
   classical
@@ -81,14 +81,14 @@ lemma detLog (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : Siege
     z • matrixInProof_30 ρ ℂ x ∈ Submodule.span P.O ((·.2.1) '' (Γ : Set (GL (Fin D.n) ℂ × GL (idealMvPowerSeries_2 g) ℂ)))
   have weightInProof : ∀ Γ z (c : P.O), W Γ z → W Γ (z * c) := fun Γ z c w x p q => by
     rw [mul_comm, mul_smul]; exact Submodule.smul_mem _ c (w x p q)
-  obtain ⟨Γ, ⟨g1, g2, π, continuousLinearMapInProof, subgroupInProof_2⟩, aevalEqZero⟩ := (InvImage.wf (fun Γ => (Finset.range (B + 1)).filter fun t : ℕ => W Γ t) wellFounded_lt).has_min
+  obtain ⟨Γ, ⟨g1, g2, π, continuousLinearMapInProof, subgroupInProof_2⟩, argumentInProof_447⟩ := (InvImage.wf (fun Γ => (Finset.range (B + 1)).filter fun t : ℕ => W Γ t) wellFounded_lt).has_min
     {Γ | Γ.relIndex Φ.range ≠ 0 ∧ Γ.relIndex Φ.range ≤ g + g + 1 ∧ ∃ π : ℂ, π ≠ 0 ∧ ∀ γ ∈ Φ.range, DiagonalMvPolynomialCondition P.O (π⁻¹ • (γ.2.1 - 1)) → γ ∈ Γ}
     ⟨⊤, by simp, by simp, 1, one_ne_zero, fun _ _ _ => trivial⟩
   obtain ⟨j, hj⟩ := rNeDistBound P π⁻¹
   obtain ⟨k₁, f, o⟩ := op _ (inlGtInr (p := l) (j := j))
   refine ⟨Γ.comap Φ, k₁, (Γ.index_comap Φ).symm ▸ g1, (Γ.index_comap Φ).symm ▸ g2, ⟨f, fun σ s => subgroupInProof_2 _ ⟨σ, rfl⟩ fun p q => ?_⟩,
     fun k₂ s β le' addBound_2 sBImpl sp d1 d2 d3 mulLePow => lc β _ ⟨_, _, _, e, matrixInProof_30 ρ ℂ, Φ.range, supportEqUpdate, ⟨tor.1, fun χ p q => natDegreeBound d1 (tor.2.1 χ p q), tor.2.2⟩,
-      ⟨natCast_mem _ _, fun x p q j => natDegreeBound mulLePow (submonoidDet totalDegreeIffEval x p q j)⟩, ⟨injOnMatrix r.2.2.1, fun x p => ⟨integralBoundEqMatrix_2 r x p, fun o p' q => natDegreeBound d3 ?_,
+      ⟨natCast_mem _ _, fun x p q j => natDegreeBound mulLePow (submonoidDet argumentInProof_518 x p q j)⟩, ⟨injOnMatrix r.2.2.1, fun x p => ⟨integralBoundEqMatrix_2 r x p, fun o p' q => natDegreeBound d3 ?_,
         fun o p' q => natDegreeBound d2 (evalIdentity_3 sp.1 p o p' q)⟩⟩, ?_⟩ fun Γ' _ i1Impl i2Impl i3Impl => ?_⟩
   · obtain ⟨v, v1, v2, v3⟩ := o σ s
     obtain ⟨w, e⟩ := subEqPow_3 ((subIffIdentity l1 l2Impl (h σ).2 v1 v2 j).trans ((SiegelModularVarieties.MumfordTateBounds.coreConditionIff.1 v3).trans ((map_one _).trans (map_one (coeffIffRange j)).symm)))
@@ -107,7 +107,7 @@ lemma detLog (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : Siege
   change W Γ' β
   obtain ⟨q, hq⟩ := id d2
   rw [hq, Nat.cast_mul]
-  refine weightInProof Γ' s ⟨q, natCast_mem _ _⟩ (by_contra fun n => aevalEqZero Γ' ⟨i1Impl, i2Impl.trans (by simp), i3Impl⟩ (lt_of_le_not_ge (fun t p => ?_) fun p =>
+  refine weightInProof Γ' s ⟨q, natCast_mem _ _⟩ (by_contra fun n => argumentInProof_447 Γ' ⟨i1Impl, i2Impl.trans (by simp), i3Impl⟩ (lt_of_le_not_ge (fun t p => ?_) fun p =>
     n (Finset.mem_filter.1 (p (Finset.mem_filter.2 ⟨Finset.mem_range_succ_iff.2 sBImpl, w⟩))).2))
   rw [Finset.mem_filter] at p ⊢
   obtain ⟨z, e | e⟩ := ValuationRing.cond (⟨s, natCast_mem _ _⟩ : P.O) ⟨t, natCast_mem _ _⟩
@@ -184,14 +184,14 @@ theorem evalIdentityGen (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2I
     (cF + 2) * isAdicCompleteIdeal_2 p.1 + (p.2 + p.2 + 1) + 2) * cS p.2 + (isAdicCompleteIdeal_2 p.1).factorial + ((killingMatrix D.L ℤ).det.natAbs + subalgebraMatrixOfReal))) * algebraMapInProof p.2
   refine ⟨E * 2 + (4 ^ E + 1) ^ (4 ^ E + 1), fun y hy k η i h U V d => ?_⟩
   have ex := (addBound_3 D U y d.2.1.1).1
-  have totalDegreeIffEval := Nat.find_spec ex
-  have aevalEqZero := fun M => Nat.find_min' ex (m := M)
-  generalize Nat.find ex = N at totalDegreeIffEval aevalEqZero
+  have argumentInProof_518 := Nat.find_spec ex
+  have argumentInProof_447 := fun M => Nat.find_min' ex (m := M)
+  generalize Nat.find ex = N at argumentInProof_518 argumentInProof_447
   have logLeSubmodule : (2 : ℝ) ≤ Module.finrank ℚ k + η + 2 := le_add_of_nonneg_left (add_nonneg (Nat.cast_nonneg _) h.1)
-  refine ⟨N, totalDegreeIffEval, Bd.fin logLeSubmodule totalDegreeIffEval.1 ?_⟩
+  refine ⟨N, argumentInProof_518, Bd.fin logLeSubmodule argumentInProof_518.1 ?_⟩
   obtain ⟨g₀, g0Impl, ρ₀, τ₀, i₀, -, u₀, -⟩ := re y U V d
   obtain ⟨r, r1, r2⟩ := fl y hy k η i h U V g₀ ρ₀ τ₀ d u₀.re
-  obtain ⟨g, g1, ρ, τ, i', k', u, le, f, dg, hm, avImpl⟩ := avImpl g₀ y k U N ρ₀ τ₀ i₀ r i u₀ r1 totalDegreeIffEval
+  obtain ⟨g, g1, ρ, τ, i', k', u, le, f, dg, hm, avImpl⟩ := avImpl g₀ y k U N ρ₀ τ₀ i₀ r i u₀ r1 argumentInProof_518
   obtain ⟨N', n1, n2Impl⟩ := mvPolynomialSubring y k η V i h d.1
   obtain ⟨p, t, _, p1, -, t0, t2, -, t3Impl⟩ := tor y hy k η i h 0
   obtain ⟨p', t', _, p2, pp, hZeroLtOneDistinct, hCLeMax, -, hDLeMax⟩ := tor y hy k η i h p
@@ -242,7 +242,7 @@ theorem evalIdentityGen (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2I
   refine le_trans (Bd.subringLinearMap (((Bd.coeffEqSupport hMap_6 _).mul (((((up (x := p * t) ((Nat.cast_mul p t).trans_le t2)).subringLinearMap (Nat.le_mul_of_pos_left _ p1.pos)).mul
     ((up (x := p' * t') ((Nat.cast_mul p' t').trans_le hCLeMax)).subringLinearMap (Nat.le_mul_of_pos_left _ p2.pos))).mul (((((((up (e := 1) (by
       linarith [h.1, pow_one (Module.finrank ℚ k + η + 2)])).mul (bp _)).mul (((up r2).starIdentity hMap_6).pow _)).subringLinearMap dg).mul (bp _)).starIdentity hMap_6).pow _ |>.subringLinearMap b1Impl)).mul
-        (Bd.coeffEqSupport hMap_6 _) |>.mul ((Bd.coeffEqSupport hMap_6 _).mul (up n2Impl)))).pow _) (aevalEqZero _ (addGtCard totalDegreeIffEval (by positivity) fun l m => ?_)))
+        (Bd.coeffEqSupport hMap_6 _) |>.mul ((Bd.coeffEqSupport hMap_6 _).mul (up n2Impl)))).pow _) (argumentInProof_447 _ (addGtCard argumentInProof_518 (by positivity) fun l m => ?_)))
     (pow_le_pow_right₀ (one_le_two.trans hMap_6) (hE ⟨⟨g₀, Nat.lt_succ_of_le g0Impl⟩, g, Nat.lt_succ_of_le g1⟩))
   obtain ⟨_, P, q⟩ := h4 ⟨l, m⟩
   exact ⟨_, P, by

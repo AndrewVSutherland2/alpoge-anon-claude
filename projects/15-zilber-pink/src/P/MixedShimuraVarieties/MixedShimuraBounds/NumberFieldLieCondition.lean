@@ -135,14 +135,14 @@ theorem subMembershipLeAck {h h' R β U P : ℝ} (h0 : 0 ≤ h') (intermediateFi
   have a2 : h' ≤ P * (2 * (P * (β + U))) := e2.trans (matrixIdentity_5 (by linarith))
   have a3 := e3Impl.trans (matrixIdentity_5 (show _ ≤ 4 * (P * (P * (P * (β + U)))) by linarith [matrixIdentity_5 a2, matrixIdentity_5 s0, matrixIdentity_5 (matrixIdentity_5 s0)]))
   linarith [matrixIdentity_5 s0, matrixIdentity_5 (matrixIdentity_5 s0), matrixIdentity_5 (matrixIdentity_5 (matrixIdentity_5 s0))]
-theorem ackBound {h h' hM R s σ δ n C EqvSymCondition matrixInProof_81 algebraMapInProof continuousGtFderiv caImpl lamIdentity lL W P Y Z : ℝ} (h0 : 0 ≤ h) (h1 : 0 ≤ h') (h2 : 0 ≤ hM) (intermediateFieldFrame : 0 ≤ R) (n0 : 0 ≤ n)
+theorem ackBound {h h' hM R s σ δ n C argumentInProof_462 matrixInProof_81 algebraMapInProof continuousGtFderiv caImpl lamIdentity lL W P Y Z : ℝ} (h0 : 0 ≤ h) (h1 : 0 ≤ h') (h2 : 0 ≤ hM) (intermediateFieldFrame : 0 ≤ R) (n0 : 0 ≤ n)
     (naturalInProof_38 : 1 ≤ δ) (analyticAtInProof : 0 ≤ lamIdentity) (l1 : 0 ≤ lL) (a0 : 0 ≤ caImpl) (ContainsSpecialLinearPtsCondition : 0 ≤ Y) (hSBound_13 : s ≤ δ) (DerivationMvPowerSeriesCondition : δ ^ 2 ≤ Z) (ZY : δ * Y ≤ W * Z)
-    (hP : P = 1 + |EqvSymCondition| + |matrixInProof_81| + |algebraMapInProof| + n ^ 3 * (1 + 4 * |C|) + n) (hσ : σ ≤ (1 + 4 * |C|) / (14 * P ^ 4))
+    (hP : P = 1 + |argumentInProof_462| + |matrixInProof_81| + |algebraMapInProof| + n ^ 3 * (1 + 4 * |C|) + n) (hσ : σ ≤ (1 + 4 * |C|) / (14 * P ^ 4))
     (e1 : R ≤ continuousGtFderiv * δ ^ 2 + (s * lamIdentity + n ^ 3 * ((h + h' + R) * σ + s * (lL + Y))))
     (e2 : h' ≤ matrixInProof_81 * (R + ((h + h' + R) / (14 * P ^ 4) + Y) + δ ^ 2)) (e4 : hM ≤ algebraMapInProof * (h' + 1))
-    (e3Impl : h ≤ EqvSymCondition * (R + n * ((h + h' + R) / (14 * P ^ 4) + Y) + δ + (caImpl + hM))) :
+    (e3Impl : h ≤ argumentInProof_462 * (R + n * ((h + h' + R) / (14 * P ^ 4) + Y) + δ + (caImpl + hM))) :
     n * δ + h + 2 ≤ (n + 14 * P ^ 4 * (|continuousGtFderiv| + lamIdentity + n ^ 3 * (lL + W) + (n + 1) * W + 1 + caImpl + |algebraMapInProof|) + 2) * Z := by
-  have b1Impl := abs_nonneg EqvSymCondition
+  have b1Impl := abs_nonneg argumentInProof_462
   have b2Impl := abs_nonneg matrixInProof_81
   have b3Impl := abs_nonneg algebraMapInProof
   have b4Impl : 0 ≤ n ^ 3 * (1 + 4 * |C|) := by positivity

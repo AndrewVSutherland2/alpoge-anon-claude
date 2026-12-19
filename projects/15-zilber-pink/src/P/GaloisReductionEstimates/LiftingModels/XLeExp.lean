@@ -57,8 +57,8 @@ theorem succCondition_2 {a : VectorModPow p j} (ha : reduceModP a ≠ 0) : O.Z.S
     exact (e.trans (matrixEqMul_3 h hG hn ha hs).symm).le
   obtain ⟨n, hn⟩ := eventually_atTop.1 (hφ.2.and (supportSubsetRange_2 a))
   have hs := (hn n le_rfl).2
-  obtain ⟨topInProof, -, -, -, coverInProof_2⟩ := supportSubsetRange h hG (SupportSingleSubsetIsDenseTheory.submoduleEqElim n)
-  have := (topInProof.sEqStep _).1 (coverInProof_2 a ha hs)
+  obtain ⟨argumentInProof_516, -, -, -, coverInProof_2⟩ := supportSubsetRange h hG (SupportSingleSubsetIsDenseTheory.submoduleEqElim n)
+  have := (argumentInProof_516.sEqStep _).1 (coverInProof_2 a ha hs)
   rw [Vf, matrixIdentity _ (subspaceFiltration G _ n), matrixEqMul_3 h hG le_rfl ha hs] at this
   rw [O.H_one_eq_embed φ hφ, finsuppSingleIdentity h hG hφ fun i hi => (hn i hi).1, hyperplaneFiltrationAt]
   refine le_trans ?_ ((matrixBound _ _ _).trans (O.matrixBound_8 _ _))
@@ -93,14 +93,14 @@ theorem rLeMatrix_2 (g : stableGLModPow p j) (i : ℕ) {u : W.M.F} {r : ℝ}
 theorem finrankIdentityEqZero (g : stableGLModPow p j) (i : ℕ) : L2Filtration.IsOpposite (O.G' (column g i)) (O.lowRange g i) ∧
     ∀ u, (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W u →
       L2Filtration.PairingsCancelOnSteps (O.G' (column g i)) (O.lowRange g i) (O.embed u) ∧ conePairing (O.G' (column g i)) (O.embed u) = 0 := by
-  have topInProof := O.finrankIdentityLowRange_2 h hG g i
-  refine ⟨topInProof, fun u hu => ?_⟩
+  have argumentInProof_516 := O.finrankIdentityLowRange_2 h hG g i
+  refine ⟨argumentInProof_516, fun u hu => ?_⟩
   have hBaseMembership := matrixConditionSubmoduleZMod h hG (zModNeZero g i)
   have h₁ := (matrixEqZero_8 hBaseMembership.1 (subringInProof_62 hBaseMembership.2) hu).ge.trans (O.matrixBound_8 _ u)
   have h₂ := O.rLeMatrix_2 h hG g i ((matrixIdentity_132 h hG hu).mono fun n hn => (sub_eq_zero.2 hn.2).ge)
-  have h₃ := topInProof.matrixNonpos (O.embed u)
+  have h₃ := argumentInProof_516.matrixNonpos (O.embed u)
   rw [matrixIdentity] at h₃
-  exact ⟨(topInProof.sEqStep _).2 (by rw [matrixIdentity]; linarith), by linarith⟩
+  exact ⟨(argumentInProof_516.sEqStep _).2 (by rw [matrixIdentity]; linarith), by linarith⟩
 theorem xLeExp {a : VectorModPow p j} (ha : reduceModP a ≠ 0) : O.embed (lowDigitExtension G (evenForm a)) = O.G' a ⊞₂ O.Z.F 1 (reduceModP a) := by
   obtain ⟨g, rfl⟩ := finrankIdentityEqA ha
   have key : ∀ᶠ n in atTop, lowDigitExtension G (evenForm (column g 0)) ⊞₂ coordBoxSum G n =

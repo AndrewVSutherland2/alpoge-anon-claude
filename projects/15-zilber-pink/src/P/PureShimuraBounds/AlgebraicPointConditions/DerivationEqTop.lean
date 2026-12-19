@@ -11,7 +11,7 @@ theorem derivationEqTop (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPo
   fun D M κ _ θ 𝒯 M0 _ b differentiableOnGtEval ζ al => by
   classical
   have le : D.subMembership M ≤ D.subMembership 1 := fun _ u => mvPolynomialInProof_2.subMembershipMembership lv (mvPolynomialInProof_2.subgroupEquiv_2 lv u)
-  obtain ⟨d, d0, derivationRatFunc_2, up, totalDegreeIffEval⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
+  obtain ⟨d, d0, derivationRatFunc_2, up, argumentInProof_518⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
   obtain ⟨k, mvPolynomialInProof, full⟩ := b.full
   obtain ⟨N, m, valuationBound, mp⟩ := evalIdentity_65 b.model
   obtain ⟨r, ⟨e⟩⟩ : ∃ r, Nonempty (Fin r ≃ (𝒯 × κ) × κ) := ⟨_, ⟨(Fintype.equivFin _).symm⟩⟩
@@ -33,7 +33,7 @@ theorem derivationEqTop (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPo
       ∀ y F, IsFrame D.L D.y₀ y F → f F = Θ y s / d F ^ (k * (N + 1)) := fun s => by
     have isHomogeneousIdentity := (full (N + 1) (Θ · s)).2 ⟨μ s, hIsHomogeneousEqIsHomogeneousX s, fun y _ => hΘ y s⟩
     obtain ⟨Q, hQ⟩ := (mp (e s).1).2.2.1
-    exact totalDegreeIffEval _ _ isHomogeneousIdentity.1.1 isHomogeneousIdentity.2 (mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 b (e s).1.1.2 (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop (Q * X (e s).2)).2 isHomogeneousIdentity.2 fun y => by
+    exact argumentInProof_518 _ _ isHomogeneousIdentity.1.1 isHomogeneousIdentity.2 (mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 b (e s).1.1.2 (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop (Q * X (e s).2)).2 isHomogeneousIdentity.2 fun y => by
       simp only [hΘ, hμ, map_mul, hQ, mul_assoc])
   choose θ' f1 f2 using this
   have argumentInProof_399 := fun y F h => pow_ne_zero (k * (N + 1)) (d0 y F h)

@@ -69,7 +69,7 @@ theorem drop (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (gc : MvPolynomia
   obtain ⟨S, hS, idealMvPowerSeries_4⟩ := logLeFinrank hLe_70 y₀ dg
   have hh' := hh.trans (mul_le_mul_of_nonneg_left (add_le_add_left
     (heightIdentity_5 h0 σ₁ hT.2.2 (fun i => congrFun e₁ i) (hq g le_rfl)) 1) (zero_le_one.trans E1Impl))
-  have evalEqZero_3 : ∀ {O σ}, IsAlgebraicValuationCondition O σ → O.valuation (M : ℂ) = 1 → (rtImpl (OptimalSubvarieties.co M T') = fun i => σ (rtImpl (OptimalSubvarieties.co M T) i)) →
+  have argumentInProof_464 : ∀ {O σ}, IsAlgebraicValuationCondition O σ → O.valuation (M : ℂ) = 1 → (rtImpl (OptimalSubvarieties.co M T') = fun i => σ (rtImpl (OptimalSubvarieties.co M T) i)) →
       σ.symm (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M ∧ ∀ i, σ.symm (rtImpl (OptimalSubvarieties.co M T') i) = rtImpl (OptimalSubvarieties.co M T) i := fun i v e =>
     ⟨mvPolynomialIdentity_120 (surjectiveIsAlgebraic i) M0 h8Impl v, fun j => by rw [e, RingEquiv.symm_apply_apply]⟩
   refine prodLeProdPowLePowLeftLe (submoduleCard_10 wt S (fun s O => O.valuation (M : ℂ) = 1 ∧ ∃ σ, IsAlgebraicValuationCondition O σ ∧
@@ -78,7 +78,7 @@ theorem drop (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (gc : MvPolynomia
   · have := valueNonneg_2 y₀
     positivity
   · rintro O₂ ⟨v₂, σ₂, i₂, e₂, s₂⟩
-    obtain ⟨z₂, r₂⟩ := evalEqZero_3 i₂ v₂ e₂
+    obtain ⟨z₂, r₂⟩ := argumentInProof_464 i₂ v₂ e₂
     obtain ⟨imageInProof_22, -, -, cjImpl⟩ := gc a r M M0 (ih a elimMono).2 σ₂.symm (mvPolynomialIdentity_72 M0 z₂) T₀ h₀.1
     have polynomialEqMvPolynomial : ∀ i, rtImpl (OptimalSubvarieties.co M imageInProof_22) i = σ₂.symm (y₀ i) := fun i => by rw [mulDivMulLeftEq cjImpl.2.2, colIdentityIdentity_3, h₀.2.2]
     obtain ⟨K, submoduleZMod_8, hXIdentity_3, addSubmonoidInProof_2, toAffinePoint_10⟩ := pairEqBase k _ (Sum.elim (fun i => (y₀ i : ℂ)) fun i => σ₂.symm (y₀ i))
@@ -109,7 +109,7 @@ theorem drop (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (gc : MvPolynomia
     refine ⟨_, idealMvPowerSeries_4 (σ.symm.trans σ₁) fun b hb => ?_, v, σ, i, e, fun _ => rfl⟩
     have := intermediateFieldAdjoin_4 σ.symm σ₁.symm (by
       rintro _ (rfl | ⟨j, rfl⟩)
-      exacts [(evalEqZero_3 i v e).1.trans (evalEqZero_3 i₁ v₁ e₁).1.symm, ((evalEqZero_3 i v e).2 j).trans ((evalEqZero_3 i₁ v₁ e₁).2 j).symm]) b hb
+      exacts [(argumentInProof_464 i v e).1.trans (argumentInProof_464 i₁ v₁ e₁).1.symm, ((argumentInProof_464 i v e).2 j).trans ((argumentInProof_464 i₁ v₁ e₁).2 j).symm]) b hb
     simp [this]
 
 theorem monoLeRfl_3 (h0 : submoduleField) : ThetaGaloisOrbits.NormalizerConditionInProof := by

@@ -16,7 +16,7 @@ theorem algebraicIndependentAlgebraic (k : SchemeBranchSmoothCurveIntegralData) 
   obtain ⟨ρ, E, η, hX, hE, hκ⟩ := h1 L Ω F t hB hg C r ξ d₀ a hd hL ha hk
   obtain ⟨hK, hn, A, A', hA, hA'⟩ := h2 L Ω F t hB hg ρ r E η ξ hE
   obtain ⟨B, hI⟩ := it L Ω (AlgebraicClosure F) t _ hB hK
-  have aevalEqZero := k.spanRange_3.mean L Ω t hB
+  have argumentInProof_447 := k.spanRange_3.mean L Ω t hB
   have hχ : (0 : ℝ) < 2 * genusImpl Ω F - 2 := by
     have : (2 : ℝ) ≤ genusImpl Ω F := by exact_mod_cast hg
     linarith
@@ -25,7 +25,7 @@ theorem algebraicIndependentAlgebraic (k : SchemeBranchSmoothCurveIntegralData) 
   obtain ⟨y, n, hy, hHball_24, hex⟩ := h3 L Ω F t hB hg ρ r E η ξ hE φ (ε / 2) hφ (hX ▸ hc) (by positivity)
   obtain ⟨d, hG⟩ := h4 L Ω F t hB hg ρ r E η ξ hE y n hy hex
   obtain ⟨N, -⟩ := hy.1
-  obtain ⟨hN, π₀, hπ₀, -⟩ := aevalEqZero.maximalIdealEqLog N
+  obtain ⟨hN, π₀, hπ₀, -⟩ := argumentInProof_447.maximalIdealEqLog N
   obtain ⟨b₀, -⟩ := hπ₀ (@Nonempty.some _ (@Infinite.nonempty _ (k.aevalEqAlgebraMap.ratFunc_8 L N.1)))
   have hadm := (hG b₀).1.adm
   obtain ⟨ν, hν, hball⟩ := h5 L Ω t hB F ρ d hadm.base.1 hadm.base.2
@@ -35,11 +35,11 @@ theorem algebraicIndependentAlgebraic (k : SchemeBranchSmoothCurveIntegralData) 
   obtain ⟨-, hls, hl⟩ := h7 L Ω t hB ρ ν hν r E.Ξ
   obtain ⟨n', π, κ', ν', hν', hle, hκ', hFinrankIdentity_3, hst, hdegImpl⟩ :=
     h8Impl L Ω t hB ρ ν hν r E.Ξ E.κ (ε / 2 / χ) hκ argumentInProof_397 (by positivity)
-  have s1 : SubmoduleColIdentityCondition ((1 / 3 : ℝ) • y) := aevalEqZero.map₂ (fun u _ => (1 / 3 : ℝ) * u) y y (by simp) hy hy
-  have s2 : SubmoduleColIdentityCondition ((-χ / 3) • logInProof ν E.Ξ) := aevalEqZero.map₂ (fun u _ => (-χ / 3) * u) _ _ (by simp) hls hls
-  have hz : SubmoduleColIdentityCondition ((1 / 3 : ℝ) • y + (-χ / 3) • logInProof ν E.Ξ) := aevalEqZero.map₂ (fun u v => u + v) _ _ (by simp) s1 s2
+  have s1 : SubmoduleColIdentityCondition ((1 / 3 : ℝ) • y) := argumentInProof_447.map₂ (fun u _ => (1 / 3 : ℝ) * u) y y (by simp) hy hy
+  have s2 : SubmoduleColIdentityCondition ((-χ / 3) • logInProof ν E.Ξ) := argumentInProof_447.map₂ (fun u _ => (-χ / 3) * u) _ _ (by simp) hls hls
+  have hz : SubmoduleColIdentityCondition ((1 / 3 : ℝ) • y + (-χ / 3) • logInProof ν E.Ξ) := argumentInProof_447.map₂ (fun u v => u + v) _ _ (by simp) s1 s2
   have hm : eNNRealLeBall ((1 / 3 : ℝ) • y + (-χ / 3) • logInProof ν E.Ξ) = 1 / 3 * eNNRealLeBall y + -χ / 3 * eNNRealLeBall (logInProof ν E.Ξ) := by
-    rw [aevalEqZero.vInProof.add _ _ s1 s2, aevalEqZero.vInProof.smul _ _ hy, aevalEqZero.vInProof.smul _ _ hls]
+    rw [argumentInProof_447.vInProof.add _ _ s1 s2, argumentInProof_447.vInProof.smul _ _ hy, argumentInProof_447.vInProof.smul _ _ hls]
   obtain ⟨m1, prodEqMul, maxLeMaxRightMap⟩ := h9Impl L Ω F t hB hg ρ r E η ξ hE y _ n d hz hG fun b z' ⟨m, m', p1, p2, p3Impl, primrecGtPair⟩ => by
     have := hl b m m' (fun v hvImpl => p1 v ((hball b v).1 hvImpl)) (fun j => ⟨(hball b _).2 (p2 j).1, (p2 j).2⟩) p3Impl
     have := mul_le_mul_of_nonneg_left this hχ.le

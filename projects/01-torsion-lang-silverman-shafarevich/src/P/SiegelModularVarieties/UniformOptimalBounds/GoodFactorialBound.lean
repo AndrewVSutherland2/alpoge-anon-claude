@@ -259,8 +259,8 @@ theorem goodFactorialBound (x : subgroupRingAut) (hq : ∀ g M, 0 < M → ∀ T,
   rw [addIdentity_3] at h
   have c := ofRealIdentity g M _ (factorialBoundIdentity.E _) (cardLeMinpoly _ valuationLtOne.subalgebraBound_2) hM (cardLeMinpoly _ valuationLtOne.le.1) (e1.mono (up le_rfl)) (e2.mono (up le_rfl)) h
   rw [addIdentity_3] at c
-  have residueEqZero : (0 : ℝ) < N.polynomialIdentity g := by exact_mod_cast N.polynomialIdentityPos g
-  have leCiSupBddAboveRangeLe : FlipConditionCondition g (1 / N.polynomialIdentity g) (E (3 + (40 + 30)) b) := (powBoundInProof_36 g _ b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (one_div_pos.2 residueEqZero)
+  have argumentInProof_503 : (0 : ℝ) < N.polynomialIdentity g := by exact_mod_cast N.polynomialIdentityPos g
+  have leCiSupBddAboveRangeLe : FlipConditionCondition g (1 / N.polynomialIdentity g) (E (3 + (40 + 30)) b) := (powBoundInProof_36 g _ b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (one_div_pos.2 argumentInProof_503)
     (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)).mono (castLeRBound le_rfl)
   have k : 2 * E (3 + (40 + 30)) b + 3 ≤ ackermannBound M := by
     refine le_trans (polynomialIdentity_2 factorialBoundIdentity (Le.add (Le.mul Le.of_le_65536 (Le.subInProof_2 le_rfl)) Le.of_le_65536)) ?_

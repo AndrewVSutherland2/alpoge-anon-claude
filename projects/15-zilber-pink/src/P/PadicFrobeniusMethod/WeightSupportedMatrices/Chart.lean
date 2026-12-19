@@ -171,13 +171,13 @@ theorem adjugateIdentity_2 (l : SubmoduleCondition s.H s.μ Λ Z) : (renameEqCoe
     mulVec_add, mulVec_add, mulVec_add, ← congrArg (q *ᵥ ·) (matrixEqZ (negNeZeroLowIdentity l)), mulVec_mulVec (-Z), mulVec_mulVec (-Z),
     ← mul_assoc, ← matrixIdentity_465.1, ← mulVec_mulVec (-Z), matrixEqZ (negNeZeroLowIdentity l), mulVec_mulVec (-Z), adjugate_mul, smul_mulVec, one_mulVec]
 theorem submoduleSpanSubset : SubmoduleLieCondition := by
-  intro s Λ q T a hT totalDegreeIffEval b m
+  intro s Λ q T a hT argumentInProof_518 b m
   obtain ⟨W, hW⟩ : ∃ W : Submodule ℂ (MatrixMvPolynomialCondition s.s.N ℂ), ∀ z, z ∈ continuousLinearMapProj_3 s Λ ↔ z ∈ W := ⟨Pi.spanSubset ℂ {i | s.H.wt i ∈ Λ}, fun _ =>
     (Pi.mem_spanSubset_iff.trans (forall_congr' fun _ => not_imp_comm)).symm⟩
   have lw : ∀ Z, SubmoduleCondition s.H s.μ Λ Z → Z ∈ W := fun Z l => (hW Z).1 fun i e => (l i e).2
   have morSubalgebraEndGt : ∀ F, AddSubmonoidSubmoduleCarrier F → (∀ Z ∈ T, F Z ∈ W) → ∀ Z, SubmoduleCondition s.H s.μ Λ Z → F Z ∈ W := fun F f k Z l => (hW _).1 fun i n => by
     obtain ⟨P, e⟩ := f.ev i
-    exact by_contra fun c => n ((e Z).symm.trans (totalDegreeIffEval P (fun Z t => (e Z).trans (by_contra fun n =>
+    exact by_contra fun c => n ((e Z).symm.trans (argumentInProof_518 P (fun Z t => (e Z).trans (by_contra fun n =>
       c ((hW _).2 (k Z t) i n))) Z l))
   have A : DerivationSubmoduleDiagonalCondition s.H ⊤ q := ⟨a, fun _ _ _ => trivial⟩
   have evalIdentity_4 : ∀ v, AddSubmonoidSubmoduleCarrier fun Z => matrixInProof_40 s.H s.μ ℂ *ᵥ ex s.H (-Z) *ᵥ v := fun v => by

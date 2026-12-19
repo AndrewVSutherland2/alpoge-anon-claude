@@ -66,8 +66,8 @@ theorem divAddModNatAbs {u v : ℤ} {S : ℕ} (hS : 0 < S)
     |u - v| < S := by
   have ha := Nat.div_add_mod u.natAbs S
   have hb := Nat.div_add_mod v.natAbs S
-  have measureInProof_2 := Nat.mod_lt u.natAbs hS
-  have submoduleInProof_8 := Nat.mod_lt v.natAbs hS
+  have argumentInProof_487 := Nat.mod_lt u.natAbs hS
+  have argumentInProof_510 := Nat.mod_lt v.natAbs hS
   rw [hq] at ha
   generalize S * (v.natAbs / S) = t at ha hb
   have hsg : (0 ≤ u ↔ 0 ≤ v) := by simpa using hUBound_5

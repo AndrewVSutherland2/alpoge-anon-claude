@@ -11,7 +11,7 @@ namespace PureShimuraBounds.M.CardCondition_7
 open PureShimura PureShimura.L Matrix Filter PureShimuraBounds.K
 
 theorem forAllDataIntegralBound {F : ℕ → ℕ} (G : submoduleCompletion F) : ValuationSubringPrimeCondition_6 (casesZero F) := by
-  intro D c 𝔱 R r w m h δ ⟨sd, factorialBoundIdentity, al, _⟩ hr rR ⟨tendstoGtAtTop, hm, β, _, _, e, totalDegreeIffEval⟩ t i j
+  intro D c 𝔱 R r w m h δ ⟨sd, factorialBoundIdentity, al, _⟩ hr rR ⟨tendstoGtAtTop, hm, β, _, _, e, argumentInProof_518⟩ t i j
   have b := sd.1
   have := SubringEqvCondition.sAImpl ForAllDataInProof.intermediateFieldSubalgebraGt b
   have : Dd (sAImpl b) D 0 := ⟨sd⟩
@@ -32,7 +32,7 @@ theorem forAllDataIntegralBound {F : ℕ → ℕ} (G : submoduleCompletion F) : 
   rw [mulVec_single_one] at k
   replace k : |((δ i j : ℚ) : ℝ)| ≤ ((sAImpl b).mvPolynomialInProof_3 41 : ℕ) := k.trans_eq (congrArg _ ((sAImpl b).succImpl 40).symm)
   replace k : |δ i j| ≤ ((sAImpl b).mvPolynomialInProof_3 41 : ℕ) := by exact_mod_cast k
-  have n := Rat.coe_int_num_of_den_eq_one (totalDegreeIffEval i j).1
+  have n := Rat.coe_int_num_of_den_eq_one (argumentInProof_518 i j).1
   have l : (sAImpl b).mvPolynomialInProof_3 42 ≤ casesZero F R := powBoundInProof_5 G (j := 42) (n := 99) (by decide) R
   refine Z.SupMonoMaxSizeTheory.oneLeAbsPolynomial (u := r) (v := (r * δ i j).num) (Nat.cast_pos.2 tendstoGtAtTop) (Nat.cast_le.2 ((le_seq_of_le (sAImpl b) r 42).trans l))
     (le_trans ?_ (Nat.cast_le.2 ((le_seq_of_le (sAImpl b) (r * (sAImpl b).mvPolynomialInProof_3 41) 42).trans l))) (by rw [n, Int.cast_natCast])

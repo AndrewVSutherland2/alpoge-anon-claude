@@ -4327,7 +4327,7 @@ theorem subringIdentityStrictBound_10 {K F : Type} [Field K] [IsAlgClosed K] [Ch
     refine mul_lt_mul_of_pos_right ?_ (pow_pos hwa 2)
     rw [← pow_mul]
     exact pow_lt_pow_right_of_lt_one₀ hwt hτ1 (by norm_num)
-  have ltOfLeOfNeSubAddCancel : S.w d (q d b * a ^ 2) < (S.w d a * S.w d (τ + 1)) ^ 2 := by
+  have argumentInProof_482 : S.w d (q d b * a ^ 2) < (S.w d a * S.w d (τ + 1)) ^ 2 := by
     refine lt_of_le_of_lt ?_ (hT (b ^ 2 * a ^ 2) ?_)
     · rw [map_mul, map_mul]
       exact mul_le_mul' (by rw [map_pow]; exact finiteDimensionalInProof_43.bound b) le_rfl
@@ -4343,7 +4343,7 @@ theorem subringIdentityStrictBound_10 {K F : Type} [Field K] [IsAlgClosed K] [Ch
     rw [e]
     exact mul_lt_of_lt_one_left (pow_pos (mul_pos hwa hwt) 2) hAddEqBy_159
   exact Valuation.map_add_lt _ (Valuation.map_sub_lt _ (Valuation.map_sub_lt _
-    (Valuation.map_add_lt _ (Valuation.map_sub_lt _ t1 t2) t3Impl) univPiFinset) ltOfLeOfNeSubAddCancel) powBoundInProof_10
+    (Valuation.map_add_lt _ (Valuation.map_sub_lt _ t1 t2) t3Impl) univPiFinset) argumentInProof_482) powBoundInProof_10
 
 end valuationIdentityLePrimrecSucc_3
 

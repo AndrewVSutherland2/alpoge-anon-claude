@@ -40,7 +40,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
   have hR := liouvilleInProof K dep τ hK hS
   have hG := liouvilleInProof_4 K dep τ hK hS
   have L := liouvilleInProof_2 K hK (matrixInProof_2 dep)
-  have evalEqZero_3 := (liouvilleInProof_44 K hK R.F R.F (logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ) 1 R.depFilter
+  have argumentInProof_464 := (liouvilleInProof_44 K hK R.F R.F (logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ) 1 R.depFilter
     (fun α => (hR.size (algebraMapIdentity K dep τ α)).2) hR.card.2.2).2.1
   have hΘ : K.subsemiringMvPolynomial R.F (polynomialMvPolynomial K dep τ ω) (R.Θ ω) (K.erImpl 60) 100 1 := R.depMatrix ω
   have hxNImpl := L.smul _ _ _ _ _ _ (K.Q ^ 13) hx
@@ -55,9 +55,9 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
       _ ≤ 100 * K.Q ^ 10 := Nat.mul_le_mul_right _ (by norm_num)
       _ ≤ K.Q ^ 59 := hK.powBoundInProof_13 (by norm_num)
   have q0 : 1 + 1 ≤ K.Q ^ 59 := le_trans (by norm_num) (le_trans hK.hLe_4 (Nat.le_self_pow (by norm_num) _))
-  have hLiouvilleIdentity := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ 100 10 _ _ evalEqZero_3 hΘ hxNImpl (by norm_num) (by norm_num) hLtOfLeOfLtIdentity_3
-  have derivationRatFunc_2 := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ 10 10 _ _ evalEqZero_3 hx hx (by norm_num) (by norm_num) hMulEqZeroIdentity
-  have hTotalDegreeEqBy_2 := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ 100 100 _ _ evalEqZero_3 hΘ hΘ (by norm_num) (by norm_num) q0
+  have hLiouvilleIdentity := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ 100 10 _ _ argumentInProof_464 hΘ hxNImpl (by norm_num) (by norm_num) hLtOfLeOfLtIdentity_3
+  have derivationRatFunc_2 := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ 10 10 _ _ argumentInProof_464 hx hx (by norm_num) (by norm_num) hMulEqZeroIdentity
+  have hTotalDegreeEqBy_2 := liouvilleInProof_3 K hK R.F _ _ _ _ _ _ 100 100 _ _ argumentInProof_464 hΘ hΘ (by norm_num) (by norm_num) q0
   have hOneDistinct_2 : ∀ β : FamElimInrDepNilData dep, (0 : ℝ≥0) ≤ 1 ∧ ω (G.FamElimInrDepNilData.submatrixIdentity β) ≤ 1 := fun β => by
     refine ⟨zero_le_one, ?_⟩
     rcases hω (G.FamElimInrDepNilData.submatrixIdentity β) with h | h <;> rw [h]
@@ -83,7 +83,7 @@ theorem varArithmeticDep_3 : DepConditionCondition_5 := by
     have := hK.powLeF (i := 0) (j := 14) (by norm_num)
     rw [pow_zero, mul_one] at this
     exact mul_le_mul_of_nonneg_right this hLamNonneg_2
-  have countableAlgebraicNumbers : 100 * K.lam ≤ (K.Q : ℝ) * K.lam := mul_le_mul_of_nonneg_right hQ hLamNonneg_2
+  have argumentInProof_456 : 100 * K.lam ≤ (K.Q : ℝ) * K.lam := mul_le_mul_of_nonneg_right hQ hLamNonneg_2
   have matrixInProof_52 : ((K.Q ^ 13 : ℕ) : ℝ) * K.erImpl 50 = K.erImpl 37 := by
     rw [Nat.cast_pow]; exact hK.powIdentity_4 rfl
   have hnx : radius x.shiftByNegFirstMoment ≤ K.Q * K.lam := by

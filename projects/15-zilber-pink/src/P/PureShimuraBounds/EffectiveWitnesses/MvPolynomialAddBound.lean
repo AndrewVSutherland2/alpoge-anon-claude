@@ -113,11 +113,11 @@ theorem existsSubmodule_44 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   exact ⟨_, (AutomorphicForms.P.pullIff c₀).2 ((((AutomorphicForms.P.pullIff c₀).1 hj).const_mul (ρ₁ / ρ)).pow k), leRflMulPow (mulCommLeOfEq (mulCommLeOfEq t2
     (onePosLeRflGt (leRflMulPow t B2Impl) (σ := fun _ => ρ₁) (τ := fun _ => ρ) fun _ => e1) z1Impl z2Impl argumentInProof_399 kw p1 p2) (leRflMulPow t0 MatrixDetCondition) powMemAddSubmonoid finCasesExacts
       (mul_pos argumentInProof_399 p1) (mul_pos kw p2) mvPolynomialInProof argumentInProof_399) f⟩
-theorem algInProof_11 (h : PureShimuraBounds.NumberFieldFullCondition.LogDetBoundCondition S D c) : PureShimuraBounds.NumberFieldFullCondition.algInProof_4 S D (c + (0 + 1) * c) := fun y q η α N hValuePos_3 p hm totalDegreeIffEval => by
+theorem algInProof_11 (h : PureShimuraBounds.NumberFieldFullCondition.LogDetBoundCondition S D c) : PureShimuraBounds.NumberFieldFullCondition.algInProof_4 S D (c + (0 + 1) * c) := fun y q η α N hValuePos_3 p hm argumentInProof_518 => by
   obtain ⟨e, w, w', e0, argumentInProof_399, -, l, h⟩ := h
-  obtain ⟨d, d0, -, h⟩ := h N totalDegreeIffEval.1
-  have dα := denDvdQ_2 totalDegreeIffEval.1 (detIff.1 totalDegreeIffEval).2.2.1
-  obtain ⟨j, -, t⟩ := h α (detNatAbs_2 (idealIsGeneral hm totalDegreeIffEval.2.1) totalDegreeIffEval.1 dα) dα
+  obtain ⟨d, d0, -, h⟩ := h N argumentInProof_518.1
+  have dα := denDvdQ_2 argumentInProof_518.1 (detIff.1 argumentInProof_518).2.2.1
+  obtain ⟨j, -, t⟩ := h α (detNatAbs_2 (idealIsGeneral hm argumentInProof_518.2.1) argumentInProof_518.1 dα) dα
   have analyticAtInProof := Real.log_natCast_nonneg N
   obtain ⟨n0, s, s0, hs⟩ := cardCondition_20 t d0 argumentInProof_399 (by positivity) q p
   obtain ⟨τ, a⟩ := IsAlgClosed.exists_pow_nat_eq (s * j y) e0

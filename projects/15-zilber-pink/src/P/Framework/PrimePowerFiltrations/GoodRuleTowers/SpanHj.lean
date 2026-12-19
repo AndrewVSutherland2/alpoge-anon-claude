@@ -78,10 +78,10 @@ theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim : ∃ hyInProof_2, Flat
     ∀ u : W.M.F, IsRenamingInvariant u → L2Filtration.PairingsCancelOnSteps (truncEntropySum W n E) hyInProof_2 u ∧ conePairing (truncEntropySum W n E) u = 0 := by
   obtain ⟨_, _, ind⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
-  obtain ⟨topInProof, ⟨hExpEqBy_5, algebraMapIdentity_13⟩, ⟨hIsOpenEqIsOpenLt, isOpenInProof_35⟩, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
-  refine ⟨_, ⟨topInProof, spanRange_9 hE, fun _ ⟨γ, hγ, e⟩ => e ▸ comapBound γ hγ, fun x y hx => ?_,
+  obtain ⟨argumentInProof_516, ⟨hExpEqBy_5, algebraMapIdentity_13⟩, ⟨hIsOpenEqIsOpenLt, isOpenInProof_35⟩, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
+  refine ⟨_, ⟨argumentInProof_516, spanRange_9 hE, fun _ ⟨γ, hγ, e⟩ => e ▸ comapBound γ hγ, fun x y hx => ?_,
     fun x y hx => ?_, fun _ _ _ _ => matrixBound_42 hE h⟩,
-    fun u hu => (matrixIdentity_97 topInProof ⟨hExpEqBy_5, algebraMapIdentity_13.monoSubsetUnionLeft hE.1⟩ ⟨hIsOpenEqIsOpenLt, isOpenInProof_35.monoSubsetUnionLeft⟩ hu).imp_right And.left⟩ <;>
+    fun u hu => (matrixIdentity_97 argumentInProof_516 ⟨hExpEqBy_5, algebraMapIdentity_13.monoSubsetUnionLeft hE.1⟩ ⟨hIsOpenEqIsOpenLt, isOpenInProof_35.monoSubsetUnionLeft⟩ hu).imp_right And.left⟩ <;>
     cases hx
   exacts [⟨_, fun i => lowInProof_2 _ _ i, rfl⟩, ⟨_, fun _ => indicatorBase_3, rfl⟩,
     ⟨_, fun _ => constIndicatorBase, (spanRangeIdentity_2 hE).symm⟩, (T _).matrixGt_6 _ ‹_› E hE, .reflImpl _ _, .reflImpl _ _]

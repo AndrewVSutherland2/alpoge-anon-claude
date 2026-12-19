@@ -181,7 +181,7 @@ theorem expSymEqMatrix_2 (D₁ : BaseRedAlgebraMapOnFunData Ω χ J Θ) (D₁' :
       smul_mul_assoc, mul_smul_comm, one_mul, mul_one, eq_neg_of_add_eq_zero_left ht]
     module
   have countablePolynomial : matrixInProof_6 P * J = J * matrixInProof_6 P := by simp only [hP, map_add, matrixIdentity_619, map_one, add_mul, mul_add, hJImpl]; simp
-  have countableAlgebraicNumbers : matrixInProof_6 Q * J = J * matrixInProof_6 Q := by simp only [hQ, map_sub, matrixIdentity_619, map_one, sub_mul, mul_sub, hJImpl]; simp
+  have argumentInProof_456 : matrixInProof_6 Q * J = J * matrixInProof_6 Q := by simp only [hQ, map_sub, matrixIdentity_619, map_one, sub_mul, mul_sub, hJImpl]; simp
   obtain ⟨B, -, hB, argumentInProof_276⟩ := centerInvariant D₁ D₁ D₁' D₁' h h (A := A) hD (by
       calc Aᵀ * Ω * A = (Q.det * Q.det) • (Q.adjugateᵀ * (Pᵀ * Ω * P) * Q.adjugate) := by
             simp only [hA, transpose_smul, transpose_mul, smul_mul_assoc, mul_smul_comm, smul_smul, mul_assoc]
@@ -191,7 +191,7 @@ theorem expSymEqMatrix_2 (D₁ : BaseRedAlgebraMapOnFunData Ω χ J Θ) (D₁' :
             simp only [mul_adjugate, transpose_smul, transpose_one, smul_mul_assoc, mul_smul_comm, smul_smul, one_mul,
               mul_one, hD', sq])
     ((isUnitMatrix_15 hδ).mul_right_cancel (by
-      rw [mul_assoc, ← countableAlgebraicNumbers, ← mul_assoc, mul_assoc J, ← map_mul, aevalInProof_86, matrixIdentity_619, smul_mul_assoc, mul_smul_comm, countablePolynomial]))
+      rw [mul_assoc, ← argumentInProof_456, ← mul_assoc, mul_assoc J, ← map_mul, aevalInProof_86, matrixIdentity_619, smul_mul_assoc, mul_smul_comm, countablePolynomial]))
   set S := (D : ℤ) • (1 : Matrix ι ι ℤ) + B with hS
   have hE : ∀ N, 0 < N → ((D : ℤ) : ZMod N) • (matrixZMod N (u N) * ((c : ZMod N) • 1 + matrixZMod N t)) =
       matrixZMod N B * matrixZMod N (u N) * ((c : ZMod N) • 1 - matrixZMod N t) := fun N hN => by

@@ -154,14 +154,14 @@ private theorem spanGe (hp : 3 ≤ p) (a : σ × Λ × Fin n → ℝ≥0) : ∃ 
     exact ⟨_, _, coneAckMembershipNe, this⟩
 
 theorem integrableLeDoubleFactorial (hp : 3 ≤ p) (a : σ × Λ × Fin n → ℝ≥0) : IntegrableDoubleFactorialCondition (gramEqDet T E a) := by
-  obtain ⟨Ξ, γ, hγ, isOpenMemTarget⟩ := spanGe T h hE hp a
+  obtain ⟨Ξ, γ, hγ, argumentInProof_479⟩ := spanGe T h hE hp a
   have digits := zModGt hE
   obtain ⟨𝒦, flat, mem, -⟩ := D.flat (E := fun q : σ × Fin n => digitAt p q.2 ∘ E q.1) digits
   have sub := D.spanGtIndicatorIdentity hp (E := fun q : σ × Fin n => digitAt p q.2 ∘ E q.1) digits (fun q => γ q.1 q.2) fun q => hγ _ _
   rw [flat.spanIdentity_15 fun q => mem _ q (hγ _ _)] at sub
   rw [spanIdentity (u := fun α => digitFiltration D n (γ α) (E α)) fun α _ =>
-    flat.spanIdentity_38 fun i hi => mem _ (α, ⟨i, hi⟩) (hγ α i)] at isOpenMemTarget
-  rwa [IntegrableDoubleFactorialCondition, isOpenMemTarget.castGtNeSec.1, isOpenMemTarget.castGtNeSec.2.1]
+    flat.spanIdentity_38 fun i hi => mem _ (α, ⟨i, hi⟩) (hγ α i)] at argumentInProof_479
+  rwa [IntegrableDoubleFactorialCondition, argumentInProof_479.castGtNeSec.1, argumentInProof_479.castGtNeSec.2.1]
 
 end IsDenseHjTheory
 end ArithmeticProofFramework.ResidueGeometry

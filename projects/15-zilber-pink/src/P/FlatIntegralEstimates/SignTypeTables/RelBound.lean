@@ -262,7 +262,7 @@ private theorem valueNeZero_619 : k.w₂ ≠ 0 := fun h => by
 
 end Auxiliary
 
-section FourTermHeightAlternative
+section Auxiliary
 variable {τ : Fin 7 → ℝ≥0} (W : TightValInvCornerData X R τ) (s : UltrafilterTendstoAtTopRepData) (k : FrameElimCondition)
 
 private theorem TightValInvCornerData.atomLeTypes : W.ev s k.h ⊔ W.ev s (.atom (.c k.w₁ k.γ₁)) ≤ W.ev s (up _ k.k₁) ∧ ∀ q ∈ k.types,
@@ -281,7 +281,7 @@ private theorem TightValInvCornerData.atomLeAdd : W.ev s k.h ⊔ W.ev s (.atom (
   have := this.2 _ (List.mem_map.2 ⟨v, hvImpl, rfl⟩)
   rwa [TightValInvCornerData.aevalIdentitySubmoduleEq_2] at this
 
-end FourTermHeightAlternative
+end Auxiliary
 
 private theorem FinValuationSubringDepthAtomData.addBound_29 (h : notInPrime R δ a b c) {r₀ : ℕ} (F : FinValuationSubringDepthAtomData R r₀ a b c) (f : F.ι) (i : ℕ) :
     0 < F.u f i ∧ F.u f i ≤ c i := by

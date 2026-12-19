@@ -34,7 +34,7 @@ theorem finsuppIdentity_7 {κ : Type} (k : ℕ) : ∀ β : κ →₀ ℕ, β.deg
     obtain ⟨j, hj⟩ := ih (β - Finsupp.single i 1) (by rw [e, map_add, Finsupp.degree_single] at h; omega)
     exact ⟨Fin.cons i j, by rw [Fin.sum_univ_succ, e, hj]; simp⟩
 open OptimalSubvarieties in
-theorem matrixGt_7 (sizeInProof : LieIntegralBoundCondition) {g r M : ℕ} {𝒯 finiteSet} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (minpolyIdentity : F.ModelInProof (upperLeftSiegelDomain g r) (co M) finiteSet) :
+theorem matrixGt_7 (sizeInProof : LieIntegralBoundCondition) {g r M : ℕ} {𝒯 finiteSet} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) (minpolyIdentity : F.ModelInProof (upperLeftSiegelDomain g r) (co M) finiteSet) :
     ∃ (D : distLeAdd g r M ⊥) (e : Fin D.n ≃ elimAddCases g r M), (∀ i, (D.α i).degree = 1) ∧ ∀ T i, D.θ T i = co M T (e i) := by
   let e := (Fintype.equivFin (elimAddCases g r M)).symm
   have s0 : ∀ S ∈ (⊥ : OptimalSubvarieties.Sub r), S.IsSymm := fun S h => (Submodule.mem_bot ℚ).1 h ▸ isSymm_zero
@@ -47,11 +47,11 @@ theorem matrixGt_7 (sizeInProof : LieIntegralBoundCondition) {g r M : ℕ} {𝒯
   · rw [em, em, (((sizeInProof g r).2.2 T t).2.2.2.2.2 ⊥ s0).2.2.2]
     constructor
     · rintro ⟨s, s0, h⟩
-      obtain ⟨γ, a, b⟩ := submoduleInProof_8.sep T t T' t' ⟨s, s0, funext fun k => by simpa using congrFun h (e.symm k)⟩
+      obtain ⟨γ, a, b⟩ := argumentInProof_510.sep T t T' t' ⟨s, s0, funext fun k => by simpa using congrFun h (e.symm k)⟩
       exact ⟨γ, a, T, ⟨0, zero_mem _, by simp [lowerRightBlock]⟩, b⟩
     · rintro ⟨γ, a, _, ⟨S, h, rfl⟩, rfl⟩
       obtain rfl : S = 0 := by simpa [submoduleMatrix_6] using h
-      obtain ⟨s, s0, h⟩ := ((submoduleInProof_8.mem γ).1 a).2 T t
+      obtain ⟨s, s0, h⟩ := ((argumentInProof_510.mem γ).1 a).2 T t
       exact ⟨s, s0, funext fun i => by simpa [lowerRightBlock] using congrFun h (e i)⟩
   · rcases s.eq_empty_or_nonempty with rfl | ⟨β₀, h₀⟩
     · exact ⟨0, 0, fun _ h => absurd h (Finset.notMem_empty _), fun _ h => absurd h (Finset.notMem_empty _)⟩

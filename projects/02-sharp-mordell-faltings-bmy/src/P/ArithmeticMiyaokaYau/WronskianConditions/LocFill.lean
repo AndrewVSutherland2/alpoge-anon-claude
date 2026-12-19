@@ -11,30 +11,30 @@ theorem locFill_2 : GenConditionCondition_2 := by
   intro T hb hI h1 h2 L Ω F _ _ _ _ _ _ t₀ hB X b S M hM
   have hC := T.evalEqPow.aevalEqAlgebraMap
   have hm := T.loc.fill L Ω F t₀ hB X b S M hM
-  have fromBlocksIdentity := hb L Ω F t₀ hB X b S M hM
+  have argumentInProof_473 := hb L Ω F t₀ hB X b S M hM
   have id := hI L Ω F t₀ hB X b S M hM
   have de := h1 L Ω F t₀ hB X b S M hM
   have e : ∀ a a' g : F, (a * X.D a' - a' * X.D a) * g ^ 15 =
       a * g ^ 7 * (g * X.D (a' * g ^ 7)) + -(a' * g ^ 7) * (g * X.D (a * g ^ 7)) := fun a a' g => by
     simp only [X.D.leibniz, smul_eq_mul]
     ring
-  refine ⟨fun φ hφ => ⟨(fromBlocksIdentity 15).2.2.1 (affinePointSubset ?_ hφ), fun β hβ => ?_⟩, fun a ha a' ha' β => ?_⟩
+  refine ⟨fun φ hφ => ⟨(argumentInProof_473 15).2.2.1 (affinePointSubset ?_ hφ), fun β hβ => ?_⟩, fun a ha a' ha' β => ?_⟩
   · rintro _ ⟨a, ha, a', ha', rfl⟩
-    refine aMembership_8 (((fromBlocksIdentity 15).1 _).mpr fun β => ?_)
-    have m := ((fromBlocksIdentity 7).1 a).mp ha β
-    have m' := ((fromBlocksIdentity 7).1 a').mp ha' β
+    refine aMembership_8 (((argumentInProof_473 15).1 _).mpr fun β => ?_)
+    have m := ((argumentInProof_473 7).1 a).mp ha β
+    have m' := ((argumentInProof_473 7).1 a').mp ha' β
     exact e .. ▸ (M.ring hC β).add_mem (mul_mem m (de β _ m').1) (mul_mem (neg_mem m') (de β _ m).1)
   · obtain ⟨-, j0Impl, j1Impl, j2Impl, -⟩ := id β
     refine submoduleIdentitySubmodule (fun φ => ParTopCondition M β (φ * M.gen X β ^ 15)) (by simpa) ?_ (fun a a' h h' => add_mul a a' _ ▸ j1Impl _ _ h h')
       (fun c a hc h => ?_) hφ
     · rintro _ ⟨a, ha, a', ha', rfl⟩
-      have m := ((fromBlocksIdentity 7).1 a).mp ha β
-      have m' := ((fromBlocksIdentity 7).1 a').mp ha' β
+      have m := ((argumentInProof_473 7).1 a).mp ha β
+      have m' := ((argumentInProof_473 7).1 a').mp ha' β
       exact e .. ▸ j1Impl _ _ (j2Impl _ m _ ((de β _ m').2 hβ)) (j2Impl _ ((M.ring hC β).neg_mem m') _ ((de β _ m).2 hβ))
     · rw [Algebra.smul_def, mul_assoc]
       exact j2Impl _ (M.algebraMapMembership_3 hC hM.toValuationAlgebraMapInjRedData β hc) _ h
-  have m := ((fromBlocksIdentity 7).1 a).mp ha β
-  have m' := ((fromBlocksIdentity 7).1 a').mp ha' β
+  have m := ((argumentInProof_473 7).1 a).mp ha β
+  have m' := ((argumentInProof_473 7).1 a').mp ha' β
   have n' := (M.ring hC β).neg_mem m'
   obtain ⟨r1, r2⟩ := h2 L Ω F t₀ hB X b S M hM β _ m'
   have g1 := (hm.value β _ m).1

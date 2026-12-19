@@ -127,7 +127,7 @@ theorem aevalIffEqSubmodule (w : MemPtsSubMembershipCondition) (z : ContainsSpec
   obtain ⟨c, w⟩ := constantCoeffEqAdd w n
   obtain ⟨c1, z1Impl⟩ := cardEqLinearMap z n 3
   obtain ⟨c2, z2Impl⟩ := cardEqLinearMap z n (c1 + 4)
-  refine ⟨(c + 1) * c2, fun D W x l o ⟨polynomialMvPolynomial, s0, N, n1, U, u1, primrecGtUnpair, n0, wittVector⟩ i ⟨q, q0, q1Impl, totalDegreeIffEval⟩ e => ?_⟩
+  refine ⟨(c + 1) * c2, fun D W x l o ⟨polynomialMvPolynomial, s0, N, n1, U, u1, primrecGtUnpair, n0, wittVector⟩ i ⟨q, q0, q1Impl, argumentInProof_518⟩ e => ?_⟩
   obtain ⟨P, B⟩ := w D W x o polynomialMvPolynomial
   have t := B.2.1
   have C := addBound_2 polynomialMvPolynomial.1
@@ -154,7 +154,7 @@ theorem aevalIffEqSubmodule (w : MemPtsSubMembershipCondition) (z : ContainsSpec
       have := idealIdentityMulVecMulVecEq (subringMatrix_3 i).1 x (elimInProof_5 P k) (elimInProof_5 P k)
       have a := linearMapAddApply t (B.ackMembership k) (B.ackMembership k)
       rw [show matrixInProof_6 l *ᵥ x = x from e] at this
-      exact ⟨smul_sub (q : ℝ) _ (elimInProof_5 P k) ▸ sub_mem (matrixMemLaurentSeries totalDegreeIffEval (elimMemLaurentSeries k)) (laurentSeriesMembership_2 ⟨q, rfl⟩ (elimMemLaurentSeries k)), (matrixIdentity_39 _ _).trans_le
+      exact ⟨smul_sub (q : ℝ) _ (elimInProof_5 P k) ▸ sub_mem (matrixMemLaurentSeries argumentInProof_518 (elimMemLaurentSeries k)) (laurentSeriesMembership_2 ⟨q, rfl⟩ (elimMemLaurentSeries k)), (matrixIdentity_39 _ _).trans_le
         ((forallFinTwoSignIdentityMap t (powBoundInProof_67 t q.cast_nonneg ((Nat.cast_le.2 q1Impl).trans (le1Impl o.starIdentity c))) ((C.matrixGt_4 _ _).trans
           (by linarith [linearMapAddApply t a a] : _ ≤ ((W : ℝ) ^ (c + 1)) ^ (1 + 1 + 1))) (C.valueNonneg_12 _)).trans (idealBound t (by omega)))⟩
     exacts [⟨laurentSeriesMembership (k1Impl.1 j).1 (elimMemLaurentSeries k), ((C.mvPowerSeriesDvdDiagonal _ _).trans (forallFinTwoSignIdentityMap t (k1Impl.1 j).2.1 (B.ackMembership k) (C.valueNonneg_12 _))).trans (idealBound t (by omega))⟩,

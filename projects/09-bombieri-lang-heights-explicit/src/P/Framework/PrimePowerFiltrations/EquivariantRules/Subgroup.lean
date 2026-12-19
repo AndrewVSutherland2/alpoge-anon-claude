@@ -26,7 +26,7 @@ theorem projEqU (h : SmulBoxSpanDisjointUnionRightData 𝒦) (hc : IsClosed 𝒦
     (e' : radius u ^ 2 ≤ conePairing z u) : proj 𝒦 z = u := by
   have short := projBound h hc e
   rw [projEqX (h.projIdentitySmul hc) hu] at short
-  have isOpenMemTarget := (projIdentity h hc z).2.2.2.2 u hu
+  have argumentInProof_479 := (projIdentity h hc z).2.2.2.2 u hu
   have sq := pow_le_pow_left₀ (valueNonneg _) short 2
   exact (dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm (by linarith) (sq_nonneg _)))).symm
 

@@ -20,11 +20,11 @@ theorem _root_.Arithmetic.ScaleRegime.ratMono {s : Sc} (hs : Arithmetic.ScaleReg
     {R R' D D' ε ε' : ℝ} (h : Arithmetic.ScaleRegime.MvPolynomialSmallAevalIsLeftData d 𝒮 B y R D ε) (hR : R ≤ R') (hD : D ≤ D') (hε : ε ≤ ε') :
     Arithmetic.ScaleRegime.MvPolynomialSmallAevalIsLeftData d 𝒮 B y R' D' ε' :=
   have hl := mul_le_mul_of_nonneg_right hε hs.lamStrictBound.le
-  ⟨h.rat.mono hR hD, h.hDistBound_3, h.shadow.mono hε fun _ ⟨yo, sh, range, isOpenMemTarget⟩ =>
-    ⟨yo, sh.mono hl, range.mono hR, isOpenMemTarget.trans hl⟩⟩
+  ⟨h.rat.mono hR hD, h.hDistBound_3, h.shadow.mono hε fun _ ⟨yo, sh, range, argumentInProof_479⟩ =>
+    ⟨yo, sh.mono hl, range.mono hR, argumentInProof_479.trans hl⟩⟩
 theorem _root_.Arithmetic.ScaleRegime.resLam_3 {s : Sc} {p : Nat.Primes} (S : LamDenseIsDenseLamData (p := p) (A.res p) n s.lam (Arithmetic.ScaleRegime.subringMembership s)) {q q' : ℕ} [NeZero q]
     [NeZero q'] (hq : 2 ≤ q) (hq' : 2 ≤ q') (B : Box q q') {j : ℕ} (hj : j ≤ n) {y G : (A.res p).M.F}
-    {yo : (MixedSampleSpace → ZMod q) → S.W.M.F} (eqv : Eqv yo) {δ ε e : ℝ} (isOpenMemTarget : dist y (S.evalEqZero_2 (yo B.X)) ≤ δ)
+    {yo : (MixedSampleSpace → ZMod q) → S.W.M.F} (eqv : Eqv yo) {δ ε e : ℝ} (argumentInProof_479 : dist y (S.evalEqZero_2 (yo B.X)) ≤ δ)
     (lift : ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist G (S.evalEqZero_2 (S.T.G j E)) ≤ ε)
     (move : dist (B.g p • (y ⊞₂ hiN (Arithmetic.ScaleRegime.subringMembership s) s.lam • G)) (y ⊞₂ hiN (Arithmetic.ScaleRegime.subringMembership s) s.lam • G) ≤ e) :
     PderivGtCondition S.T s j (e + 2 * δ + 2 * (hiN (Arithmetic.ScaleRegime.subringMembership s) s.lam * ε)) q' yo := by
@@ -34,7 +34,7 @@ theorem _root_.Arithmetic.ScaleRegime.resLam_3 {s : Sc} {p : Nat.Primes} (S : La
   have close : ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist (y ⊞₂ ϱ • G) (S.evalEqZero_2 (yo B.X ⊞₂ ϱ • S.T.G j E)) ≤ δ + ϱ * ε := by
     intro E hE
     rw [S.coneIdentityMatrixEq, S.isometryDistEqEq]
-    refine (distBound _ _ _ _).trans (add_le_add isOpenMemTarget ?_)
+    refine (distBound _ _ _ _).trans (add_le_add argumentInProof_479 ?_)
     rw [RadialMetricAction.distIdentity]
     exact mul_le_mul_of_nonneg_left (lift E hE) ϱ.2
   have box : ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist (yo (moveVar (B.g p) B.X) ⊞₂ ϱ • S.T.G j E) (yo B.X ⊞₂ ϱ • S.T.G j E) ≤
@@ -72,11 +72,11 @@ theorem _root_.Arithmetic.ScaleRegime.mapsToIdentity
   filter_upwards [Arithmetic.ScaleRegime.subIff_6,
     Arithmetic.ScaleRegime.arithmeticSubIff_4 n h₀] with s hs hat 𝒮 j hj B G y R D D' ε ε' ς e hG hy move
   refine ((hy.shadow.depGt hG.lift).depGt move).mono le_rfl ?_
-  rintro p ⟨⟨⟨yo, sh, -, isOpenMemTarget⟩, lift⟩, move⟩
+  rintro p ⟨⟨⟨yo, sh, -, argumentInProof_479⟩, lift⟩, move⟩
   obtain ⟨E, hE⟩ := hat _ B.naturalInProof_2 (oneBound_19 n j) p
   have weight := mul_le_mul_of_nonneg_right hs.arithmeticLeLam (dist_nonneg.trans (lift E hE))
-  exact ⟨yo, sh, (Arithmetic.ScaleRegime.resLam_3 (𝒮 p) (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _) B hj.le sh.eqv isOpenMemTarget lift move).mono
-    (by linarith), isOpenMemTarget⟩
+  exact ⟨yo, sh, (Arithmetic.ScaleRegime.resLam_3 (𝒮 p) (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _) B hj.le sh.eqv argumentInProof_479 lift move).mono
+    (by linarith), argumentInProof_479⟩
 include hA
 theorem _root_.Arithmetic.ScaleRegime.iterate (b : ℕ) (hb : 0 < b)
     [Arithmetic.ScaleRegime.Bd (n : ℝ)] [Arithmetic.ScaleRegime.Bd (C₀ : ℝ)] [Arithmetic.ScaleRegime.Bd (C : ℝ)] (hAddLeArithmetic_2 : 9 * b + 18 ≤ Arithmetic.ScaleRegime.subringInProof.al) : ∃ a : ℕ, a = 12 * b + 21 ∧ (∀ c : ℕ, 2 * c + 900 ≤ Arithmetic.ScaleRegime.subringInProof.be → ∃ C' : ℕ, C' = 2 * c + 899 ∧ (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (𝒮 : Arithmetic.ScaleRegime.FamImpl A n C₀ s) (j : ℕ),
@@ -122,7 +122,7 @@ theorem _root_.Arithmetic.ScaleRegime.iterate (b : ℕ) (hb : 0 < b)
   refine (existsValuationCondition (M := M) (N := fun y => radius y ^ 2) (N₀ := ((Arithmetic.ScaleRegime.sumIffAeval s) * s.lam) ^ 2)
     (κ := (Arithmetic.ScaleRegime.erImpl s) (2 * b) * s.lam ^ 2 / 2)
     (St := fun i y => Arithmetic.ScaleRegime.MvPolynomialSmallAevalIsLeftData d 𝒮 B y (s.lam ^ 2 + i * (4 * s.lam * (Arithmetic.ScaleRegime.sumIffAeval s))) (s.lam ^ C₁ + i * s.lam ^ C₂) ((i + 1) * ε))
-    (ValuationCondition := fun y => Arithmetic.ScaleRegime.MatrixAlgCondition B y G ((Arithmetic.ScaleRegime.erImpl s) b) (3 * ((Arithmetic.ScaleRegime.erImpl s) b * s.lam) + 1))
+    (argumentInProof_520 := fun y => Arithmetic.ScaleRegime.MatrixAlgCondition B y G ((Arithmetic.ScaleRegime.erImpl s) b) (3 * ((Arithmetic.ScaleRegime.erImpl s) b * s.lam) + 1))
     (by have := hs.valuePos_4 (2 * b); positivity) (fun _ => sq_nonneg _) ?_ ?_ ?_).elim
     fun i ⟨hi, y, hy, move⟩ => ⟨y, Arithmetic.ScaleRegime.ratMono hs hy (normLeEval i hi).1 (normLeEval i hi).2.1 (normLeEval i hi).2.2, move⟩
   · have h₁ : (Arithmetic.ScaleRegime.sumIffAeval s) ^ (2 * b + 2) * (Arithmetic.ScaleRegime.erImpl s) (2 * b) = (Arithmetic.ScaleRegime.sumIffAeval s) ^ 2 := by
@@ -166,6 +166,6 @@ theorem _root_.Arithmetic.ScaleRegime.starIdentity {j : ℕ} (hj : j < n) (a' : 
   obtain ⟨y, hy, move⟩ := hitImpl 𝒮 j hj B G (Arithmetic.ScaleRegime.arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (by omega)))
   have small := mul_le_mul_of_nonneg_right (hs.addBound_26 a') hs.lamStrictBound.le
   refine ⟨B.naturalInProof_3, y, hy.rat, (hper 𝒮 j hj B G y _ _ _ _ _ _ _ (Arithmetic.ScaleRegime.arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (show a' + 1 ≤ _ by omega)))
-    hy move).mono (by linarith [hs.addBound_26 a', hs.valuePos_4 (a' + 1)]) fun p ⟨yo, sh, hp, isOpenMemTarget⟩ =>
-      ⟨yo, sh.mono (by linarith), hp.mono (by linarith), isOpenMemTarget.trans (by linarith)⟩⟩
+    hy move).mono (by linarith [hs.addBound_26 a', hs.valuePos_4 (a' + 1)]) fun p ⟨yo, sh, hp, argumentInProof_479⟩ =>
+      ⟨yo, sh.mono (by linarith), hp.mono (by linarith), argumentInProof_479.trans (by linarith)⟩⟩
 end ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases

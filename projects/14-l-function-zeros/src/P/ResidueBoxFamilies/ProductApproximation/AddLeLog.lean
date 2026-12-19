@@ -51,7 +51,7 @@ theorem addLeLog_21 {n eq₁ G : ℕ} {C₂ realInProof_101 X : ℝ} (hC₂ : 0 
     nlinarith
   · have : ((6 * n + (G + 1) * n + 2 * n : ℕ) : ℝ) ≤ ((eq₁ - 3 * (1200 * n) - 6 * n : ℕ) : ℝ) := by
       rw [hcast]; push_cast
-      have ltOfLeOfNeSubAddCancel : ((G : ℝ) + 1) * n ≤ (C₂ * Real.log n + 2) * n := mul_le_mul_of_nonneg_right hG hn0Impl
+      have argumentInProof_482 : ((G : ℝ) + 1) * n ≤ (C₂ * Real.log n + 2) * n := mul_le_mul_of_nonneg_right hG hn0Impl
       nlinarith
     exact_mod_cast this
 

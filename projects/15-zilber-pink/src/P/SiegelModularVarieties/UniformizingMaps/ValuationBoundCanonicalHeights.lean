@@ -221,7 +221,7 @@ theorem valuationBoundCanonicalHeights : SubmoduleInrSubmoduleCondition_2 := by
   have t3Impl : ∀ φ ψ, lamInProof U φ → lamInProof U ψ → lamInProof U (φ * ψ) := fun φ ψ h h' β hβ =>
     expCondition_15 (h β hβ) (h' β hβ) fun u _ => norm_mul_le _ _
   have univPiFinset : lamInProof U (∏ k ∈ 𝒰, fun v => (co M (sym v) k)⁻¹) := Finset.prod_induction _ _ t3Impl (t1 1 𝓗.one_mem) t2
-  have ltOfLeOfNeSubAddCancel : ∀ φ ∈ 𝓜, lamInProof U φ := by
+  have argumentInProof_482 : ∀ φ ∈ 𝓜, lamInProof U φ := by
     rintro φ ⟨k, F, hF, h⟩ β hβ
     have h1 : lamInProof U ((∏ k ∈ 𝒰, fun v => (co M (sym v) k)⁻¹) ^ k) := by
       clear h
@@ -231,9 +231,9 @@ theorem valuationBoundCanonicalHeights : SubmoduleInrSubmoduleCondition_2 := by
     refine expCondition_15 (t1 F hF β hβ) (h1 β hβ) fun u hu => le_of_eq ?_
     rw [← norm_mul, ← h _ (hβ.2.1 hu), Pi.pow_apply, Finset.prod_apply, Finset.prod_inv_distrib, inv_pow,
       mul_inv_cancel_right₀ (pow_ne_zero _ ((hmem _).1 (hβ.2.1 hu)).2)]
-  refine ⟨𝓜, fun F hF => hsub F ((hH F).2 hF), hinv, fun φ hφ => ⟨ltOfLeOfNeSubAddCancel φ hφ, ?_⟩, fun P f hP ⟨v1, hv1, hch⟩ =>
+  refine ⟨𝓜, fun F hF => hsub F ((hH F).2 hF), hinv, fun φ hφ => ⟨argumentInProof_482 φ hφ, ?_⟩, fun P f hP ⟨v1, hv1, hch⟩ =>
     ⟨han, ?_, fun p => ⟨hsub _ (hcoImpl p), hx ▸ 𝓜.mul_mem (hsub _ (intermediateFieldAdjoin_53 M (f p))) (hinv _ hc₀)⟩,
-      fun φ hφ hi => (isAlgebraicInProof_11 _ _ U P _ hP hU.conn).2 v1 hv1 hch φ (han φ hφ) hi (ltOfLeOfNeSubAddCancel φ hφ), (isAlgebraicInProof_11 _ _ U P _ hP hU.conn).1⟩⟩
+      fun φ hφ hi => (isAlgebraicInProof_11 _ _ U P _ hP hU.conn).2 v1 hv1 hch φ (han φ hφ) hi (argumentInProof_482 φ hφ), (isAlgebraicInProof_11 _ _ U P _ hP hU.conn).1⟩⟩
   · obtain ⟨k, F, hF, h⟩ := hφ
     convert analyticAtAnalyticAtConst _ _ (θ * F) hopImpl hcvImpl ((hH _).1 (𝓗.mul_mem hEmbeddingEqNormEmbeddingLeHouse_2 hF)).1 using 1
     ext v

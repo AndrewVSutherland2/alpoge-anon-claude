@@ -36,8 +36,8 @@ theorem dualExactsMem (hf : Transcendental K f) (β : Basis ι K⟮f⟯ L) (β' 
   obtain ⟨t, t0, ht, argumentInProof_442, hV0, h1⟩ := evalIff h hW cl.1 cl.2.1 y0Impl
   have tendstoGtCoeff : W.valuation t⁻¹ < 1 := by
     refine (valuationIffIsLocalRing W (inv_ne_zero t0)).2 ?_
-    rw [inv_inv]; intro mapDomainEqDegree; apply hy1
-    have := Vleft.V.mul_mem _ _ (ht Vleft hV1) ((algebraMapMembership Vleft t).2 mapDomainEqDegree)
+    rw [inv_inv]; intro argumentInProof_483; apply hy1
+    have := Vleft.V.mul_mem _ _ (ht Vleft hV1) ((algebraMapMembership Vleft t).2 argumentInProof_483)
     rwa [div_mul_cancel₀ _ ((_root_.map_ne_zero (algebraMap K L)).2 t0)] at this
   obtain ⟨p, hp1, hCoeffMemComap⟩ := cl.2.2.2.2.2.2.1 (β' a / algebraMap K L t) ht
   set y' := aeval f p * (β' a / algebraMap K L t) with depInProof_148

@@ -49,7 +49,7 @@ theorem lift {g : (n → ℝ) → ℂ} (h : PderivGtCondition g) : ∃ G : UnitA
   let q : (n → ℝ) → UnitAddTorus n := fun y i => (y i : UnitAddCircle)
   have hq : IsOpenQuotientMap q :=
     IsOpenQuotientMap.piMap fun _ => QuotientAddGroup.isOpenQuotientMap_mk
-  have mapsToIdentity : ∀ y z, q y = q z → g y = g z := by
+  have argumentInProof_484 : ∀ y z, q y = q z → g y = g z := by
     intro y z e
     have : ∀ i, ∃ m : ℤ, z i = y i + m := fun i => by
       obtain ⟨m, hn⟩ := AddSubgroup.mem_zmultiples_iff.1 (QuotientAddGroup.eq.1 (congrFun e i))
@@ -58,7 +58,7 @@ theorem lift {g : (n → ℝ) → ℂ} (h : PderivGtCondition g) : ∃ G : UnitA
     rw [← h y m]
     exact congrArg g (funext hm).symm
   have e : ∀ y, g (Function.surjInv hq.surjective (q y)) = g y :=
-    fun y => mapsToIdentity _ _ (Function.surjInv_eq _ _)
+    fun y => argumentInProof_484 _ _ (Function.surjInv_eq _ _)
   exact ⟨fun t => g (Function.surjInv hq.surjective t), e, fun hc => hq.continuous_comp_iff.1 (by
     rw [show (fun t => g (Function.surjInv hq.surjective t)) ∘ q = g from funext e]; exact hc)⟩
 

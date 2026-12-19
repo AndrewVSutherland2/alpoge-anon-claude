@@ -154,7 +154,7 @@ theorem mvPolynomialInProof_512 (hn : 0 < n) (hι : Fintype.card ι ≤ k)
           map_smul' := monomialIdentitySupportSmulEq _ } : _ →ₗ[ResidueGeometry.PrimeFieldClosure p] _) ∘ₗ Φ.toLinearMap),
       fun _ => Iff.rfl⟩
   obtain ⟨⟨du, -⟩, matrixValuationSubring, -⟩ := (hC.2.2 i hi).1 f
-  have toLexIdentity : ∀ j ≤ i, Arithmetic.null p _ n k (subfieldInProof_51 p n ρ) τ γ (subfieldInProof_62 p n u g) j *
+  have argumentInProof_514 : ∀ j ≤ i, Arithmetic.null p _ n k (subfieldInProof_51 p n ρ) τ γ (subfieldInProof_62 p n u g) j *
       submoduleDep p _ _ 1 k ≤ Z := by
     intro j hj
     induction j with
@@ -176,7 +176,7 @@ theorem mvPolynomialInProof_512 (hn : 0 < n) (hι : Fintype.card ι ≤ k)
   have factorialBound : P ∈ Z := by
     refine (?_ : _ ≤ Z) ((Submodule.mem_iInf _).1 hP.2 f)
     rw [Submodule.sup_mul, Submodule.sup_mul]
-    refine sup_le (sup_le ?_ ?_) (toLexIdentity i le_rfl) <;> refine Submodule.mul_le.2 fun c hc A hA => ?_
+    refine sup_le (sup_le ?_ ?_) (argumentInProof_514 i le_rfl) <;> refine Submodule.mul_le.2 fun c hc A hA => ?_
     · obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 hc
       rw [smul_mul_assoc]
       exact Z.smul_mem t ((hZImpl _).2

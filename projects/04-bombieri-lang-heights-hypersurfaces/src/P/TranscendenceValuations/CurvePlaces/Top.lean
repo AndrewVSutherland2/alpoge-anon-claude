@@ -69,14 +69,14 @@ theorem low (i : AlgebraicIndependent F ((j ∘ v) ∘ some)) (z : aeval (j ∘ 
 theorem all (t : adjoin F (range (j ∘ v)) = ⊤) : adjoin F (range j) = ⊤ :=
   eq_top_iff.2 (t.ge.trans (adjoin.mono _ _ _ (range_comp_subset_range v j)))
 
-theorem totalDegreeIffEval (down : UniformBounds.SubringContainsSpecialLinear_2) (fderivEqAdd : adjoin k (range v) = ⊤) (t : adjoin F (range (j ∘ v)) = ⊤)
+theorem totalDegreeIffEval (down : UniformBounds.SubringContainsSpecialLinear_2) (argumentInProof_470 : adjoin k (range v) = ⊤) (t : adjoin F (range (j ∘ v)) = ⊤)
     (i : AlgebraicIndependent F ((j ∘ v) ∘ some)) (z : aeval (j ∘ v) (MvPolynomial.map (algebraMap k F) R) = 0)
     (n : MvPolynomial.map (algebraMap k F) R ≠ 0) (gt : GT.GeneralType F L) :
     R ≠ 0 ∧ totalDegreeGt_2 F (j ∘ v) ≤ totalDegreeGt_2 k v ∧ GT.GeneralType k K := by
   have n' : R ≠ 0 := fun e => n (by rw [e, map_zero])
   have t1 := trdegEqCardinal t i fun a => n (algebraicIndependent_iff.1 a _ z)
-  have t2 := trdegEqCardinal fderivEqAdd (low i z).1 fun a => n' (algebraicIndependent_iff.1 a _ (low i z).2)
-  exact ⟨n', adjoinRangeLe j t2, down k F L K j (intermediateFieldEqTop_2 fderivEqAdd) ⟨all t, t1.cardinalMk_eq_trdeg.symm.trans t2.cardinalMk_eq_trdeg⟩ gt⟩
+  have t2 := trdegEqCardinal argumentInProof_470 (low i z).1 fun a => n' (algebraicIndependent_iff.1 a _ (low i z).2)
+  exact ⟨n', adjoinRangeLe j t2, down k F L K j (intermediateFieldEqTop_2 argumentInProof_470) ⟨all t, t1.cardinalMk_eq_trdeg.symm.trans t2.cardinalMk_eq_trdeg⟩ gt⟩
 
 theorem up (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (t : adjoin F (range (j ∘ v)) = ⊤) (gt : GT.GeneralType k K) : GT.GeneralType F L :=
   sub k F L K j gt (intermediateFieldEqTop_2 t) ⟨fun x => isAlgebraic_algebraMap (⟨x, (all t).ge mem_top⟩ : adjoin F (range j))⟩

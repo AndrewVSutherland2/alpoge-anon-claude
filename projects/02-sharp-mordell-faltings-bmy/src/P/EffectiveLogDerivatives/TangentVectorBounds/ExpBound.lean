@@ -41,11 +41,11 @@ theorem algOfSizeGt_3 (hG : IsGrowthFunction G) (phiInProof_4 : SizeCalculus.Alg
   refine (hR E (G (G (g + 2))) ι).2 _ ?_ fun a i => algOfSize_48 A phiInProof_4 hD hy hms (σ a) (hu i)
   exact hι.trans ((by omega : g ≤ g + 2).trans (hG.le_iterate 2 (g + 2)))
 
-theorem powBoundInProof_344 (hG : IsGrowthFunction G) {g aevalEqZero n s : ℕ} (hn : n ≤ g) (hs : s ≤ g) (hmn : aevalEqZero ≤ g) :
-    G (G (G (g + 2))) + aevalEqZero + n ^ s * n ≤ G^[6] g := by
+theorem powBoundInProof_344 (hG : IsGrowthFunction G) {g argumentInProof_447 n s : ℕ} (hn : n ≤ g) (hs : s ≤ g) (hmn : argumentInProof_447 ≤ g) :
+    G (G (G (g + 2))) + argumentInProof_447 + n ^ s * n ≤ G^[6] g := by
   have h1 : G^[3] (g + 2) ≤ G^[3] (G g) := hG.iterate_mono le_rfl (hG.addBound_4 g)
   have h1Impl : G (G (G (g + 2))) ≤ G^[4] g := h1
-  have h2 : aevalEqZero ≤ G^[4] g := hmn.trans (hG.le_iterate 4 g)
+  have h2 : argumentInProof_447 ≤ G^[4] g := hmn.trans (hG.le_iterate 4 g)
   have h3 : n ^ s * n ≤ G^[4] g := by
     have e1 : n ^ s * n = n ^ (s + 1) := (pow_succ n s).symm
     have e2 : n ^ (s + 1) ≤ (g + 2) ^ (s + 1) := Nat.pow_le_pow_left (by omega) _

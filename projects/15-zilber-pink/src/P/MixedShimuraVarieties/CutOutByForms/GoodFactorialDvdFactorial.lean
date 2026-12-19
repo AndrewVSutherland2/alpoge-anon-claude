@@ -19,7 +19,7 @@ def CoreConditionArithmeticAction_2 : Prop := PureShimuraBounds.B.FinrankConditi
 theorem mono {F G : ℕ → ℕ} (h : MatrixMorGtCondition F) (l : ∀ R, F R ≤ G R) : MatrixMorGtCondition G := fun n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R s k f p p' b v d =>
   (h n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R s k f p p' b v ((Nat.factorial_dvd_factorial (l R)).trans d)).imp fun _ o =>
     ⟨o.1, ⟨o.2.1.1, o.2.1.2.imp fun _ t => ⟨t.1.trans (l _), t.2⟩⟩, o.2.2⟩
-theorem prodLePow (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (fromBlocksIdentity : OptimalSubvarieties.matrixInProof_45.CharZeroGeneralTypeCondition) (valuationLtOne : MixedSiegelBounds.SubringSubCondition_2) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (convexOnIcc : PureShimuraBounds.B.SubmonoidEndCardConditionCondition) (colLeSpan : PureShimuraBounds.B.ContainsSpecialLinearCardCondition)
+theorem prodLePow (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (argumentInProof_473 : OptimalSubvarieties.matrixInProof_45.CharZeroGeneralTypeCondition) (valuationLtOne : MixedSiegelBounds.SubringSubCondition_2) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) (convexOnIcc : PureShimuraBounds.B.SubmonoidEndCardConditionCondition) (colLeSpan : PureShimuraBounds.B.ContainsSpecialLinearCardCondition)
     (mul : PureShimuraBounds.B.CardFactorialCondition) (sp : CoreConditionArithmeticAction_2) {F : ℕ → ℕ} (equivFinInProof : submoduleCompletion F) (gp : FactorialCardCarrierCondition F) : MatrixMorGtCondition (casesZero F) := by
   intro n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 q1Impl boundedDegreePolynomial ⟨M0, _⟩ natDegreeBound
   have sd := starIdentity_2.2.2.1.1
@@ -92,7 +92,7 @@ theorem prodLePow (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHe
     obtain ⟨δ, d3, mulLePow⟩ := sp δ' d1 _ x2Impl _ y2 d2
     have valuationIdentity_8 : (e.σ μ').2 = arithmeticAction δ (e.σ μ).2 := SymplecticEmbeddingZilberPink.B.injectiveMatrix_4 c ((natDegreeEqQ _ y2).2.symm.trans ((congrArg _ (d2.trans (mulLePow.2 _ x2Impl).symm)).trans
       (natDegreeEqQ _ ((InvariantKernel.R.subgroupEquiv_2 mulLePow.1).2.le ⟨_, x2Impl, rfl⟩)).2))
-    have s0 := subgroupBound_5 fromBlocksIdentity M0 matrixIdentityToLieHom s
+    have s0 := subgroupBound_5 argumentInProof_473 M0 matrixIdentityToLieHom s
     obtain ⟨γ, o, k⟩ := eqvIffCast_2.1 ((g1.2.2 μ h μ' h').1.1 ⟨β, s0, δ, d3, _, rfl, Prod.ext w valuationIdentity_8⟩)
     obtain ⟨β', s', δ₁, argumentInProof_441, R'⟩ := g1.2.1 γ o
     have matrixInProof : ∀ {β}, β ∈ subgroupInProof_5 g r L → baseVarInProof β := fun h => ((m0.mem _).1 h).1

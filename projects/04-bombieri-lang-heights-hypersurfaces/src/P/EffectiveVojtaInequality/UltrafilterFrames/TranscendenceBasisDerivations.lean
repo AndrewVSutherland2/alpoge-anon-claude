@@ -117,11 +117,11 @@ theorem framesAmbient (dual : DualCondition_2) (ext : DerivationCharZeroTheory.C
     (valuationConditionIff : UniformCondition_4) (ambientImpl : UltrafilterNumberFieldCondition) (fderivIdentity_2 : FieldRangeSubfieldCondition) (free : CharZeroCondition_6)
     (rootInProof : ContinuousDifferentiableAtCondition.NumberFieldAlgebraMapCondition) (values : ContinuousDifferentiableAtCondition.DerivationValuationCondition) (points : ContinuousDifferentiableAtCondition.UltrafilterNumberFieldCondition_2)
     (constants : ContinuousDifferentiableAtCondition.CharZeroIntermediateFieldCondition_35) (adjoin : PlaceDeterminants.EtaleCoordinatesCardCondition) (bound : SpaceAnalyticAtCondition.CharZeroIntermediateFieldCondition_38)
-    (compare : CharZeroCondition.NumberFieldAbsoluteValueCondition_2) (mvPolynomialDistinct : CharZeroCondition.CharZeroIntermediateFieldCondition_13) (coordinate : CharZeroCondition.NumberFieldLogHeightCondition_5)
+    (compare : CharZeroCondition.NumberFieldAbsoluteValueCondition_2) (argumentInProof_488 : CharZeroCondition.CharZeroIntermediateFieldCondition_13) (coordinate : CharZeroCondition.NumberFieldLogHeightCondition_5)
     (le : CharZeroCondition.NumberFieldInfinitePlaceCondition_2) (maximalIdealEqLog : NumberFieldFinitePlaceCondition_4) (rankOne : AbsoluteValueMatrixCondition_2) (isAlgebraicAdjoin : DualConditionLiftConditionCondition_6)
     (expansion : DualConditionLiftConditionCondition_5) (expansionInProof_2 : DualConditionLiftCondition_2) (pole : LiftCondition_43) (sum : ArithmeticCondition_55)
     (argumentInProof_163 : DualConditionLiftCondition) (contradiction : ArithmeticCondition_551) (frames : TowerConditionTowerCondition) : PairCondition_3 :=
-  valuationConditionIff (frames ambientImpl values mvPolynomialDistinct coordinate le
+  valuationConditionIff (frames ambientImpl values argumentInProof_488 coordinate le
     (contradiction ambientImpl values points (isAlgebraicAdjoin rootInProof values) (argumentInProof_163 dual ext fderivIdentity_2)
       (expansionInProof_2 dual ext constants contraction compare) (expansion bound) (pole values ext adjoin free)
       (sum maximalIdealEqLog rankOne)))

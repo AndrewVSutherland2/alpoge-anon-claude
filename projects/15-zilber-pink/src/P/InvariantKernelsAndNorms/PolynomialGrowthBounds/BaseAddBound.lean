@@ -68,7 +68,7 @@ theorem baseAddBound (base : PureShimuraBounds.SizeBounds.SubringBaseCondition) 
   · refine ⟨Function.ne_iff.2 (valueNeZero_55 b hτ), s, s0, fun i => ?_⟩
     have inlInr_2 : (0 : ℝ) ≤ N := N.cast_nonneg
     have x2Impl : (2 : ℝ) ≤ N + 2 := by linarith
-    have logLeNatAbs : 0 ≤ Real.log (3 * N') := by exact_mod_cast Real.log_natCast_nonneg (3 * N')
+    have argumentInProof_481 : 0 ≤ Real.log (3 * N') := by exact_mod_cast Real.log_natCast_nonneg (3 * N')
     have y2 : Real.log (3 * N') ≤ 3 * (N + 2) ^ κ := (Real.log_le_self (by positivity)).trans (by linarith)
     have x1 := one_le_two.trans x2Impl
     suffices h : (Module.finrank ℚ k₁ : ℝ) * (3 * (N + 2) ^ κ) ≤ (N + 2) ^ (Module.finrank ℚ ℚ⟮ex (1 / (8 * M ^ 2))⟯ * C' * 3 + ((2 * C + 1 + 1) * (g + g) ^ 4 + κ)) from

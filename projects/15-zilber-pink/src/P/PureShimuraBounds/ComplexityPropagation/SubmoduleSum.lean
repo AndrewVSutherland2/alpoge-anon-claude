@@ -57,12 +57,12 @@ theorem matrixLeSubmodule_2 (g : PureShimuraBounds.submoduleCompletion Φ) (pj :
   obtain ⟨finrankIdentity_2, -, -, sj⟩ := pj D submoduleInProof_30 J E r A ⊤ P ⟨sd.1, sd.2.1⟩ x cm sp
   replace sp := sp.mono (PureShimuraBounds.ComplexityBounds.le1Impl g submoduleInProof_30)
   have x' := connectedComponentIn_subset _ _ x
-  have rangeMeasure : D.X = hermitianDomain D.L J := connectedComponentIn_eq x
+  have argumentInProof_501 : D.X = hermitianDomain D.L J := connectedComponentIn_eq x
   obtain ⟨p, hp⟩ := mulMemOfReal cm
   have valuationSubringInProof_2 : ∀ σ, ¬ p σ → -P.μ σ ∈ P.μ '' {σ | p σ} := fun σ h =>
     ⟨σ.trans LT.A.cjImpl, ((hp σ _).2 fun _ _ => rfl).2 h, endIdentityTorsionPointsEq P fun _ _ => rfl⟩
   obtain ⟨σ, z⟩ := Top.U.valueNeZero_34 P x' fun z => a.1 (by
-    obtain ⟨Y, -, -, e⟩ := (L.lieInProof_3 _ _ J x').2.2.2.2.2.1 _ (rangeMeasure.le (mem_connectedComponentIn D.mem))
+    obtain ⟨Y, -, -, e⟩ := (L.lieInProof_3 _ _ J x').2.2.2.2.2.1 _ (argumentInProof_501.le (mem_connectedComponentIn D.mem))
     rw [e, z, mulVec_zero])
   obtain ⟨e, f, h, t⟩ := tb r A (P.μ '' {σ | p σ}) P.aevalIff_3.1 subIsSymm r2 (Set.forall_mem_image.2 fun σ _ => pderivGtComapIdentity P x' cm σ)
     ((em (p σ)).elim (fun k => ⟨_, ⟨σ, k, rfl⟩, z⟩) fun k => ⟨_, valuationSubringInProof_2 σ k, neg_ne_zero.2 z⟩)
@@ -72,7 +72,7 @@ theorem matrixLeSubmodule_2 (g : PureShimuraBounds.submoduleCompletion Φ) (pj :
       split_ifs with k
       exacts [h _ ⟨σ, k, rfl⟩, (congrArg (TwoNegCondition _ · _) (neg_neg _)).mp (Top.U.negMemMemOfEqOfMemGt (h _ (valuationSubringInProof_2 σ k)))]) fun σ τ k => by
       by_cases q : p σ <;> simp [(hp σ τ).2 k, q, endIdentityTorsionPointsEq P k]
-  refine ⟨J', rangeMeasure.ge y, E, r, _, P', cm, F', hEqInProof_40, finrankIdentity_2.trans sd.2.1.1, m ▸ t.pm ?_ (Set.forall_mem_range.2 fun σ => ?_)⟩
+  refine ⟨J', argumentInProof_501.ge y, E, r, _, P', cm, F', hEqInProof_40, finrankIdentity_2.trans sd.2.1.1, m ▸ t.pm ?_ (Set.forall_mem_range.2 fun σ => ?_)⟩
   · rintro _ ⟨_, ⟨σ, k, rfl⟩, rfl⟩
     exact ⟨σ, if_pos k⟩
   · split_ifs with k

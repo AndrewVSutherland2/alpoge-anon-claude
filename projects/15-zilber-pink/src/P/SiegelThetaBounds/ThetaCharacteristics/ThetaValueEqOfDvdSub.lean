@@ -94,10 +94,10 @@ theorem mvPolynomialIdentity_540 (M0 : 0 < M) (c₀ : toLexInProof g M) {u : ℕ
   · rw [mulIdentity_432, mulIdentity_432, map_div₀, hκ (4 * L) N inlInr_2 (by convert d using 1; ring), e1, e2]
     field_simp
 
-theorem inlMem (submoduleInProof_8 : MBImpl) (continuousLinearMapInProof : CoreConditionTCondition) : SubgroupCoreConditionCondition_2 := by
+theorem inlMem (argumentInProof_510 : MBImpl) (continuousLinearMapInProof : CoreConditionTCondition) : SubgroupCoreConditionCondition_2 := by
   rintro g r M ⟨⟨q, hq⟩, lw, -⟩ c₀ γ hγ ofNatCond
   obtain ⟨c, 𝒯, G, -⟩ := lw g (.inl rfl)
-  have B := submoduleInProof_8 g r M c 𝒯 G
+  have B := argumentInProof_510 g r M c 𝒯 G
   have P := ((B.mem γ).1 hγ).1
   have c2 := OfAssociativeAlgebraOfAssociativeTheory.coreCondition_34 ⟨32 * q, by omega⟩ ofNatCond ((B.idealIdentity_2 γ hγ).1.imp_right And.right)
   have c3Impl : CoreCondition 32 (coeffMembership γ.1) 1 := coreCondition ⟨4 * q, by omega⟩ c2
@@ -113,10 +113,10 @@ theorem inlMem (submoduleInProof_8 : MBImpl) (continuousLinearMapInProof : CoreC
   rw [h1, z (coreCondition ⟨16 * L ^ 2, by ring⟩ c), one_mul, mulIdentity_432, mulIdentity_432,
     thetaValue_eq_of_dvd_sub m.tgt.1 (N := 4 * L) (by omega) (OfAssociativeAlgebraOfAssociativeTheory.subDivisibility_9 (coreCondition ⟨M ^ 2, by ring⟩ c) a) (singleOneDotProductEquivPermEq row a).symm]
 
-theorem hTInl (submoduleInProof_8 : MBImpl) (idealIdentity : CoeffMembershipSingleCondition) (continuousLinearMapInProof : CoreConditionTCondition) : MvPolynomialCondition_4 := by
+theorem hTInl (argumentInProof_510 : MBImpl) (idealIdentity : CoeffMembershipSingleCondition) (continuousLinearMapInProof : CoreConditionTCondition) : MvPolynomialCondition_4 := by
   rintro g r M ⟨⟨q, hq⟩, lw, -⟩ σ c₀ T hT T' hT' h0 hz hr
   obtain ⟨c, 𝒯, G, -⟩ := lw g (.inl rfl)
-  have B := submoduleInProof_8 g r M c 𝒯 G
+  have B := argumentInProof_510 g r M c 𝒯 G
   have M0 := G.maxIdentity.1
   have p2 : 0 < 2 * M ^ 2 := by positivity
   obtain ⟨τ₁, u₀, mk, k, k1Impl, k2Impl⟩ := G.overSpec σ _ hT.2

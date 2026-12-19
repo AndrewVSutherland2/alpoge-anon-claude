@@ -103,7 +103,7 @@ theorem matrixLow : ForAllDataInProof fun K _ _ _ _ D a la => IntermediateFieldV
   obtain ⟨K₂, c3Impl, e2, primrecGtUnpair⟩ := un k₂ q4Impl
   obtain ⟨X₁, ofNatCond, e3Impl, -, wittVector⟩ := rtImpl x₁ 4 (by norm_num) q2Impl
   obtain ⟨X₂, ofNatCond_2, e4, -, u4⟩ := rtImpl x₂ 4 (by norm_num) q5
-  obtain ⟨p, cp, rfl, residueEqZero⟩ := fr ofNatCond wittVector
+  obtain ⟨p, cp, rfl, argumentInProof_503⟩ := fr ofNatCond wittVector
   obtain ⟨q, isAdicCompleteIdeal, rfl, aevalIff_2⟩ := fr ofNatCond_2 u4
   rw [← hx, ← hz, ← e1, ← e3Impl] at q3Impl
   rw [← hx, ← hz, ← e2, ← e4] at q6
@@ -130,7 +130,7 @@ theorem matrixLow : ForAllDataInProof fun K _ _ _ _ D a la => IntermediateFieldV
   have h7 := hs.isUnitIffEval h2 one_pos
   have M : subringInProof_4 C al (p + al * d2) (q + al * mulLePow) (K₁ - al ^ 2 * d1) (K₂ - al ^ 2 * d3)
       (r - (d1 * sumIffAeval K (a 1) ^ 2 + d2 * C.z)) (s' - (d3 * 1 + mulLePow * (C.x * sumIffAeval K (a 1)))) j₀ :=
-    ⟨caImpl, by cn, by cn, by cn, by cn, cjImpl, a4Impl, fun R w => ⟨r2 _ residueEqZero R w, r2 _ aevalIff_2 R w, r1 _ u1 R w, r1 _ primrecGtUnpair R w, (by
+    ⟨caImpl, by cn, by cn, by cn, by cn, cjImpl, a4Impl, fun R w => ⟨r2 _ argumentInProof_503 R w, r2 _ aevalIff_2 R w, r1 _ u1 R w, r1 _ primrecGtUnpair R w, (by
       have b1Impl := R.z (hj.trans (by rw [C.n2Impl]; norm_num)) w
       have b2Impl := R.z C.speed w
       simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at b1Impl b2Impl
@@ -158,7 +158,7 @@ theorem matrixLow : ForAllDataInProof fun K _ _ _ _ D a la => IntermediateFieldV
     · rw [← algebraMapIdentity_6, ← polynomialEqMvPolynomial, hMvPolynomialEqNonnegative _ 7 (by norm_num), show al ^ 7 = al ^ 2 * al ^ 5 by ring, (caImpl.pow 2).primrecSuccNonneg_3]
       exact ((congrArg subringNorm e).trans ((caImpl.pow 2).primrecSuccNonneg_3 r)).trans_le (mul_le_mul_of_nonneg_left b3Impl (isOfFinOrderLeSpan _))
   rw [CondSuccCondition, ← hx, ← hz]
-  exact ⟨fin M.matrixInProof_23 M.cp (r1 _ u1 R₀) (r2 _ residueEqZero R₀) M.ha M.natDegreeNeEval.1, fin (x := C.z) (y := 1) (z := C.x * sumIffAeval K (a 1)) M.cl M.isAdicCompleteIdeal
+  exact ⟨fin M.matrixInProof_23 M.cp (r1 _ u1 R₀) (r2 _ argumentInProof_503 R₀) M.ha M.natDegreeNeEval.1, fin (x := C.z) (y := 1) (z := C.x * sumIffAeval K (a 1)) M.cl M.isAdicCompleteIdeal
     (r1 _ primrecGtUnpair R₀) (r2 _ aevalIff_2 R₀) (by linear_combination M.hc) M.natDegreeNeEval.2⟩
 
 theorem rpowLtRpowOfExponentLtOneLtTwo : SubDegLowFlagData := fun K F _ _ _ _ _ _ D a la h2 h c n =>

@@ -16,7 +16,7 @@ open AutomorphicForms.P (mvPolynomialEqSum)
 open Z.submonoidCondition (idealIdentity_7)
 variable {H D : Dt} {φ : Matrix (Fin D.n) (Fin H.n) ℚ} {z : MatrixMvPolynomialCondition D.n ℝ} {q : ℚ} {l : FlipCondition D.n ℚ} {γ : memPts D.n} {γ' : memPts H.n}
 theorem denFactorial_2 (cn : BasisAevalIdentityCondition) (k : ModelClosedConditionCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) : MatrixSubringCondition_12 := fun n q => by
-  refine ⟨q.den * n.factorial, max 1 q.num.natAbs * n.factorial, by positivity, by positivity, fun D H l φ z totalDegreeIffEval _ i instNoIndexOfNat s t => ?_⟩
+  refine ⟨q.den * n.factorial, max 1 q.num.natAbs * n.factorial, by positivity, by positivity, fun D H l φ z argumentInProof_518 _ i instNoIndexOfNat s t => ?_⟩
   have h := monoDepGt_3 s t
   have q0 := Rat.num_pos.2 (qPos s t)
   have differentiableOnIdentity : (q.den : ℝ) * q = (max 1 q.num.natAbs : ℕ) := by
@@ -32,7 +32,7 @@ theorem denFactorial_2 (cn : BasisAevalIdentityCondition) (k : ModelClosedCondit
   have b := eqLocusFieldRingHomEq s g e f m
   have c := (wittVector y m).2.2 _ (arithmeticAction γ' y) (Z.submonoidCondition.ofRealInProof a.1) (arithmeticActionBij b.1 y ▸ Z.submonoidCondition.ofRealInProof_2 a (h.mem y m))
   have d := charPIsLocalRing (D := AutomorphicForms.P.normLeC (h.mem _ mvPolynomialEqSum)) h.normLeC cn rfl differentiableOnIdentity (subringMembership_27 _ g)
-    (transitionMapImpl withLpEqStar s.hom.1 s.hom.2.1 (fun x => (s.hom.2.2 x).1) g e fun y m => (eqLocusFieldRingHomEq s g e f m).2) b.1 totalDegreeIffEval m
+    (transitionMapImpl withLpEqStar s.hom.1 s.hom.2.1 (fun x => (s.hom.2.2 x).1) g e fun y m => (eqLocusFieldRingHomEq s g e f m).2) b.1 argumentInProof_518 m
   rw [idealIdentityIdentity_7, idealIdentityIdentity_7, Pi.pow_apply, Pi.pow_apply, ← mul_pow]
   exact (congrArg (· ^ _) c).trans ((mul_pow _ _ _).trans (congrArg (· * _) d))
 end PureShimura.FixedLocusForms.MatrixPosDefCondition

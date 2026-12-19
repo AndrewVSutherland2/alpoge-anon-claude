@@ -8,7 +8,7 @@ open Module FunctionFieldCurves IntermediateField SpecialisationHeights UnivFilt
 open scoped Classical NNReal
 
 theorem charZeroAlgebraRat : BirationalLiftConditionCondition := by
-  intro cl va fderivEqAdd re k K _ _ _ _ X s b hb z w hz φ hφ h0
+  intro cl va argumentInProof_470 re k K _ _ _ _ X s b hb z w hz φ hφ h0
   have := IrreducibleSubmoduleCondition.charZeroInProof (k := k) K
   have : CharZero k⟮X.x⟯ := algebraRat.charZero _
   obtain ⟨-, _, -, fin, -⟩ := va.cardIffValuationIdentity k K X s b hb
@@ -48,7 +48,7 @@ theorem charZeroAlgebraRat : BirationalLiftConditionCondition := by
     rintro _ ⟨⟨⟨n, rfl⟩, n1⟩, n2Impl⟩
     have h2 : ∑ y ∈ (fin n).toFinset, y.val φ * y.val (z 0) ^ a * y.val (z 1) ^ a' = 0 :=
       (finsum_mem_eq_finite_toFinset_sum _ (fin n)).symm.trans (h0 (n, a, a') n1)
-    refine (fderivEqAdd k K X s b hb _ h1 n n1).trans ((finsum_mem_eq_finite_toFinset_sum _ (fin n)).trans ?_)
+    refine (argumentInProof_470 k K X s b hb _ h1 n n1).trans ((finsum_mem_eq_finite_toFinset_sum _ (fin n)).trans ?_)
     rw [← mul_zero ((∏ i, (n - b i)) ^ w * ((∏ c ∈ T, ((n : k) - c)) ^ N) ^ (a + a')), ← h2, Finset.mul_sum]
     refine Finset.sum_congr rfl fun y hy => ?_
     have hx := SrcCompatAevalIffTgtData.leTransZeroLeOne cl ((fin _).mem_toFinset.mp hy)

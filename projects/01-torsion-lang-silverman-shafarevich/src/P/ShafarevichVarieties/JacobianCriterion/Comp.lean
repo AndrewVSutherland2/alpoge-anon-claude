@@ -25,7 +25,7 @@ theorem hlIsHomogeneous : IdealIsHomogeneousCondition_2 := by
     | zero => simpa using hn
     | succ n ih => exact ih ((H _ (by omega) _ ((hl.pow n).mul hf)).1 (by rwa [← mul_assoc, ← pow_succ']))
   refine fun k hk => ⟨s k hk, fun e g hg hc => ?_⟩
-  have rangeMeasure : ∀ i, (X i ^ e : AddSubmonoidSubmoduleCarrier N L).IsHomogeneous e := fun i => isHomogeneous_X_pow i e
+  have argumentInProof_501 : ∀ i, (X i ^ e : AddSubmonoidSubmoduleCarrier N L).IsHomogeneous e := fun i => isHomogeneous_X_pow i e
   obtain ⟨J, hJImpl⟩ : ∃ J : Ideal (AddSubmonoidSubmoduleCarrier N L), ∀ h, h ∈ J ↔ ∃ a, ∀ i, h * g i - X i ^ e * a ∈ I :=
     ⟨⟨⟨⟨{h | ∃ a, ∀ i, h * g i - X i ^ e * a ∈ I}, fun ⟨a, p⟩ ⟨b, q⟩ => ⟨a + b, fun i => by convert I.add_mem (p i) (q i) using 1; ring⟩⟩, 0, fun i => by simp⟩,
       fun c h ⟨a, p⟩ => ⟨c * a, fun i => by convert I.mul_mem_left c (p i) using 1; rw [smul_eq_mul]; ring⟩⟩, fun _ => Iff.rfl⟩
@@ -33,7 +33,7 @@ theorem hlIsHomogeneous : IdealIsHomogeneousCondition_2 := by
     obtain ⟨a, p⟩ := (hJImpl h).1 m
     refine ⟨_, homogeneousComponent_isHomogeneous (t + k) a, fun i => ?_⟩
     have := hI _ (p i) (e + (t + k))
-    rwa [map_sub, PowMemOfPowMemAddLeftCommTheory.comp (rangeMeasure i), homogeneousComponent_of_mem (hh.mul (hg i)), if_pos (add_left_comm _ _ _)] at this
+    rwa [map_sub, PowMemOfPowMemAddLeftCommTheory.comp (argumentInProof_501 i), homogeneousComponent_of_mem (hh.mul (hg i)), if_pos (add_left_comm _ _ _)] at this
   have step : ∀ t (h : AddSubmonoidSubmoduleCarrier N L), h.IsHomogeneous t → l * h ∈ J → l' * h ∈ J → h ∈ J := fun t h hh m m' => by
     obtain ⟨a, ha, p⟩ := hom _ _ (hl.mul hh) m
     obtain ⟨b, hb, q⟩ := hom _ _ (hl'.mul hh) m'
@@ -46,10 +46,10 @@ theorem hlIsHomogeneous : IdealIsHomogeneousCondition_2 := by
     have z := hI u hu (1 + (t + k))
     rw [eq_sub_of_add_eq w, map_sub, PowMemOfPowMemAddLeftCommTheory.comp hl, homogeneousComponent_of_mem ha, if_pos (add_assoc _ _ _).symm] at z
     refine (hJImpl h).2 ⟨homogeneousComponent (t + k) c, fun i => (H (t + (e + k)) (by omega) _ ((hh.mul (hg i)).sub
-      (add_left_comm e t k ▸ (rangeMeasure i).mul (homogeneousComponent_isHomogeneous (t + k) c)))).1 ?_⟩
+      (add_left_comm e t k ▸ (argumentInProof_501 i).mul (homogeneousComponent_isHomogeneous (t + k) c)))).1 ?_⟩
     convert I.add_mem (p i) (I.mul_mem_left (X i ^ e) z) using 1
     ring
-  have hLeTransIdentity_7 : ∀ i, ∃ e : ℕ, X i ^ e ∈ J := fun i => ⟨e, (hJImpl _).2 ⟨g i, fun j => s _ (by omega) _ (((rangeMeasure i).mul (hg j)).sub ((rangeMeasure j).mul (hg i))) (hc j i)⟩⟩
+  have hLeTransIdentity_7 : ∀ i, ∃ e : ℕ, X i ^ e ∈ J := fun i => ⟨e, (hJImpl _).2 ⟨g i, fun j => s _ (by omega) _ (((argumentInProof_501 i).mul (hg j)).sub ((argumentInProof_501 j).mul (hg i))) (hc j i)⟩⟩
   obtain ⟨n, hn⟩ := PowMemOfPowMemAddLeftCommTheory.idealMembership hLeTransIdentity_7 hl
   obtain ⟨n', hn'⟩ := PowMemOfPowMemAddLeftCommTheory.idealMembership hLeTransIdentity_7 hl'
   have all : ∀ r p q, p + q + r = n + n' → l ^ p * l' ^ q ∈ J := fun r => by

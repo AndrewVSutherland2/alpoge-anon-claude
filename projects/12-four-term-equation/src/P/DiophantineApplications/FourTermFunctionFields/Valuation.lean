@@ -205,10 +205,10 @@ theorem primrecSuccEqNatDegree {L : Type} [Field L] [Algebra ℂ L] (t : L) (ht 
     have matrixZModIdentity_4 : rootMultiplicity (0 : ℂ) X = 1 := by
       simpa using rootMultiplicity_X_sub_C_self (x := (0 : ℂ))
     rw [← aeval_X (R := ℂ) t⁻¹, hQ X X_ne_zero, matrixZModIdentity_4, Nat.cast_one]
-  have wittVector_6 : v t ≠ 0 := (v.ne_zero_iff).2 t0
+  have argumentInProof_524 : v t ≠ 0 := (v.ne_zero_iff).2 t0
   have hNeZeroIffDistinct_7 : v t⁻¹ ≠ 0 := (v.ne_zero_iff).2 (inv_ne_zero t0)
   have h3 : ValuationComplexes.ord (v t) = -1 := by
-    have := primrecSuccIdentity_212 wittVector_6 hNeZeroIffDistinct_7
+    have := primrecSuccIdentity_212 argumentInProof_524 hNeZeroIffDistinct_7
     rw [← map_mul, mul_inv_cancel₀ t0, map_one, h2] at this
     have oneMemPow := primrecSuccEqZero_74
     omega
@@ -217,7 +217,7 @@ theorem primrecSuccEqNatDegree {L : Type} [Field L] [Algebra ℂ L] (t : L) (ht 
     induction n with
     | zero => simp [primrecSuccEqZero_74]
     | succ n ih =>
-      rw [pow_succ, map_mul, primrecSuccIdentity_212 ((v.ne_zero_iff).2 (pow_ne_zero _ t0)) wittVector_6, ih,
+      rw [pow_succ, map_mul, primrecSuccIdentity_212 ((v.ne_zero_iff).2 (pow_ne_zero _ t0)) argumentInProof_524, ih,
         h3]
       push_cast; ring
   have a0 : aeval t⁻¹ Q.reverse ≠ 0 := by
@@ -848,7 +848,7 @@ theorem hcoverAdmPoints : ArithmeticCondition_339 := by
     obtain ⟨q1Impl, q2Impl, q3Impl⟩ := q rfl
     have hatImpl := EdivSelfZmultiplesEqClosureTheory.valuationComapLe j φ.toRingHom hj u hNeInProof hat
     have inj := j.injective
-    have bindEqAdd : LevelSeven.FourTermSolution D (fun i => j (u i)) := by
+    have argumentInProof_452 : LevelSeven.FourTermSolution D (fun i => j (u i)) := by
       refine ⟨?_, fun i => (map_ne_zero j).2 (hNeInProof i), fun i k hik => ?_, ?_⟩
       · rw [← map_sum, hsum, map_zero]
       · rw [← map_add]; exact (map_ne_zero j).2 (hoff i k hik)
@@ -858,7 +858,7 @@ theorem hcoverAdmPoints : ArithmeticCondition_339 := by
         rw [← map_div₀] at hc
         have e1 : u i / u k = algebraMap ℂ L (φ.symm c) := inj (by rw [hc, hj]; simp)
         rw [e1]; exact isAlgebraic_algebraMap _
-    have h8Impl := hE (PadicAlgCl 2) F D (fun i => j (u i)) bindEqAdd q1Impl q2Impl q3Impl hatImpl
+    have h8Impl := hE (PadicAlgCl 2) F D (fun i => j (u i)) argumentInProof_452 q1Impl q2Impl q3Impl hatImpl
     obtain ⟨v, hvImpl, hv1⟩ := EdivSelfZmultiplesEqClosureTheory.placeStrictBound hC j hpts
     obtain ⟨L', _, _, j', a, hC', hg', ha, hj'⟩ := EdivSelfZmultiplesEqClosureTheory.genusEqAlgebraMap hcoverAdm φ D q2Impl q1Impl
       (fun i => j (u i)) (fun i => (map_ne_zero j).2 (hNeInProof i)) h8Impl v hvImpl hv1

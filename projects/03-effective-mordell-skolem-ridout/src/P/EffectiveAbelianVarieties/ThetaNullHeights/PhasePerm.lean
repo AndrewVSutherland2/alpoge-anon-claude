@@ -209,9 +209,9 @@ theorem cardLeAdd_25 {G G' : ℕ → ℕ} (hG : Lift G G') (g M A : ℕ) : cardI
   have ValuationAlgebraMapCondition : A + (g + 1) ^ 2 ≤ G^[5] (g + M + A) := h.add_le_iterate_succ (h.up A2 (by norm_num)) valuationLtIsAlgebraic
   have ArithmeticActionSpanBoundCondition : 4 * (A + (g + 1) ^ 2) ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ (h.up hPhase_2 (by norm_num)) ValuationAlgebraMapCondition
   have FlipCondition : M ^ 2 * (2 * g + 2) ≤ G^[5] (g + M + A) := h.mul_le_iterate_succ (h.up ModelElimCondition (by norm_num)) hPowEqAddMem_4
-  have rangeIdentity_3 : 4 * (g + 1).factorial ≤ G^[5] (g + M + A) := h.mul_le_iterate_succ (h.up hPhase_2 (by norm_num)) subInProof_11
-  have PrimesSubCondition : M ^ 2 * (2 * g + 2) * (4 * (g + 1).factorial) ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ FlipCondition rangeIdentity_3
-  have fg : 4 * (g + 1).factorial * g ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ rangeIdentity_3 (h.up g2 (by norm_num))
+  have argumentInProof_500 : 4 * (g + 1).factorial ≤ G^[5] (g + M + A) := h.mul_le_iterate_succ (h.up hPhase_2 (by norm_num)) subInProof_11
+  have PrimesSubCondition : M ^ 2 * (2 * g + 2) * (4 * (g + 1).factorial) ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ FlipCondition argumentInProof_500
+  have fg : 4 * (g + 1).factorial * g ≤ G^[6] (g + M + A) := h.mul_le_iterate_succ argumentInProof_500 (h.up g2 (by norm_num))
   have LatticeSubmoduleCondition_2 : 12 ^ (4 * (g + 1).factorial * g) ≤ G^[7] (g + M + A) := h.pow_le_iterate_succ (h.up hPhase (by norm_num)) fg
   have s2 := h.add_le_iterate_succ T1 (h.up AbsNatAbsMaxNoIndexClass (by norm_num))
   have s3Impl := h.add_le_iterate_succ s2 (h.up valuationLtIsAlgebraic (by norm_num))

@@ -34,14 +34,14 @@ theorem submoduleInProof_395 (l1 : SiegelModularVarieties.ComplexStructureFacts)
       exact (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide))⟩
   refine ⟨E * 2 + (4 ^ E + 1) ^ (4 ^ E + 1), (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | with_reducible (first | apply PureShimuraBounds.ValInvImpTheory.ad B₀ | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity B₀ | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule B₀ | apply PureShimuraBounds.ValInvImpTheory.traceEqZero B₀ | apply PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.valuationBound_13) | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport B₀ (by decide)), fun y hy k η i h U V d => ?_⟩
   have ex := (addBound_3 D U y d.2.1.1).1
-  have totalDegreeIffEval := Nat.find_spec ex
-  have aevalEqZero := fun M => Nat.find_min' ex (m := M)
-  generalize Nat.find ex = N at totalDegreeIffEval aevalEqZero
+  have argumentInProof_518 := Nat.find_spec ex
+  have argumentInProof_447 := fun M => Nat.find_min' ex (m := M)
+  generalize Nat.find ex = N at argumentInProof_518 argumentInProof_447
   have logLeSubmodule : (2 : ℝ) ≤ Module.finrank ℚ k + η + 2 := le_add_of_nonneg_left (add_nonneg (Nat.cast_nonneg _) h.1)
-  refine ⟨N, totalDegreeIffEval, Bd.fin logLeSubmodule totalDegreeIffEval.1 ?_⟩
+  refine ⟨N, argumentInProof_518, Bd.fin logLeSubmodule argumentInProof_518.1 ?_⟩
   obtain ⟨g₀, g0Impl, ρ₀, τ₀, i₀, -, u₀, -⟩ := re y U V d
   obtain ⟨r, r1, r2⟩ := fl y hy k η i h U V g₀ ρ₀ τ₀ d u₀.re
-  obtain ⟨g, g1, ρ, τ, i', k', u, le, f, dg, hm, avImpl⟩ := avImpl g₀ g0Impl y k U N ρ₀ τ₀ i₀ r i u₀ r1 totalDegreeIffEval
+  obtain ⟨g, g1, ρ, τ, i', k', u, le, f, dg, hm, avImpl⟩ := avImpl g₀ g0Impl y k U N ρ₀ τ₀ i₀ r i u₀ r1 argumentInProof_518
   obtain ⟨N', n1, n2Impl⟩ := mvPolynomialSubring y k η V i h d.1
   obtain ⟨p, t, _, p1, -, t0, t2, -, t3Impl⟩ := tor y hy k η i h 0
   obtain ⟨p', t', _, p2, pp, hZeroLtOneDistinct, hCLeMax, -, hDLeMax⟩ := tor y hy k η i h p
@@ -92,7 +92,7 @@ theorem submoduleInProof_395 (l1 : SiegelModularVarieties.ComplexStructureFacts)
   refine le_trans (Bd.subringLinearMap (((Bd.coeffEqSupport hMap_6 _).mul (((((up (x := p * t) ((Nat.cast_mul p t).trans_le t2)).subringLinearMap (Nat.le_mul_of_pos_left _ p1.pos)).mul
     ((up (x := p' * t') ((Nat.cast_mul p' t').trans_le hCLeMax)).subringLinearMap (Nat.le_mul_of_pos_left _ p2.pos))).mul (((((((up (e := 1) (by
       linarith [h.1, pow_one (Module.finrank ℚ k + η + 2)])).mul (bp _)).mul (((up r2).starIdentity hMap_6).pow _)).subringLinearMap dg).mul (bp _)).starIdentity hMap_6).pow _ |>.subringLinearMap b1Impl)).mul
-        (Bd.coeffEqSupport hMap_6 _) |>.mul ((Bd.coeffEqSupport hMap_6 _).mul (up n2Impl)))).pow _) (aevalEqZero _ (addGtCard totalDegreeIffEval (by positivity) fun l m => ?_)))
+        (Bd.coeffEqSupport hMap_6 _) |>.mul ((Bd.coeffEqSupport hMap_6 _).mul (up n2Impl)))).pow _) (argumentInProof_447 _ (addGtCard argumentInProof_518 (by positivity) fun l m => ?_)))
     (pow_le_pow_right₀ (one_le_two.trans hMap_6) (hE g₀ g0Impl g g1))
   obtain ⟨_, P, q⟩ := h4 ⟨l, m⟩
   exact ⟨_, P, by

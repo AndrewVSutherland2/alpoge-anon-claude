@@ -33,8 +33,8 @@ include hx'
 theorem hxTopLe_2 : polynomialMvPolynomial_2 x x' (c.valueNonnegPolynomialLe.mapFiltration y) ≤ polynomialMvPolynomial_2 x x' y := by
   unfold polynomialMvPolynomial_2; linarith [hxTopLe c hx y, hxTopLe c hx' y]
 omit hx in
-theorem addBound_265 (topInProof : L2Filtration.IsOpposite x x') : conePairing (c.valueNonnegPolynomialLe.mapFiltration y) x ≤ conePairing y x + polynomialMvPolynomial_2 x x' y := by
-  unfold polynomialMvPolynomial_2; linarith [hxTopLe c hx' y, matrixNonpos_2 topInProof (c.valueNonnegPolynomialLe.mapFiltration y)]
+theorem addBound_265 (argumentInProof_516 : L2Filtration.IsOpposite x x') : conePairing (c.valueNonnegPolynomialLe.mapFiltration y) x ≤ conePairing y x + polynomialMvPolynomial_2 x x' y := by
+  unfold polynomialMvPolynomial_2; linarith [hxTopLe c hx' y, matrixNonpos_2 argumentInProof_516 (c.valueNonnegPolynomialLe.mapFiltration y)]
 end General
 structure ComputableSizedCondition (X : PointHyperplaneModel a) (c : TopIntSmulSubData M) : Prop where
   inv : ∀ g, a.smul (valuationEqOne_7 p succSuccInjective g) c.z = c.z ∧ a.smul (valuationEqOne_7 p succSuccInjective g) c.z' = c.z'

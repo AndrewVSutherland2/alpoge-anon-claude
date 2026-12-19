@@ -116,7 +116,7 @@ private theorem mulGt_47 (basic : BaseLiftCondition) (basicInProof_2 : MatrixCon
   rwa [he] at h2
 
 theorem houseBasic : CardConditionCondition_13 := by
-  intro house basic differentiableIdentity order atTopAlgebraMap mvPolynomialInProof_4 basicInProof_2 A n L hU hB 𝒜 σ _ _ _ _ z w o α δ Y D c hR
+  intro house basic differentiableIdentity order argumentInProof_451 argumentInProof_490 basicInProof_2 A n L hU hB 𝒜 σ _ _ _ _ z w o α δ Y D c hR
     hcard hsum hα hδ hlh hHahnSeriesIdentity hOneIdentity_12 hF hS
   obtain ⟨m, hm⟩ : ∃ m, m = o α - 1 := ⟨_, rfl⟩
   rw [← hm]
@@ -152,7 +152,7 @@ theorem houseBasic : CardConditionCondition_13 := by
     (fun _ _ : Unit => δ) (fun _ => m) 0 2 hok hW
   have algebraMapInProof_147 : L.MatrixAlgCondition (Sum.elim z fun _ : Unit => 3 * L.x) (inlInr_4 w fun _ _ : Unit => δ)
       (fun _ : Unit => Sum.inl α) (fun _ => Sum.inr ()) Y := by
-    refine atTopAlgebraMap L hU z (fun _ : Unit => 3 * L.x) w (fun _ _ : Unit => δ) (fun _ : Unit => α)
+    refine argumentInProof_451 L hU z (fun _ : Unit => 3 * L.x) w (fun _ _ : Unit => δ) (fun _ : Unit => α)
       (fun _ : Unit => ()) Y (by simp only [Fintype.card_unit]; omega) ?_
     intro N hN b
     obtain ⟨F, hF1Impl, hMap_2⟩ := hF N hN
@@ -166,7 +166,7 @@ theorem houseBasic : CardConditionCondition_13 := by
   have hAddLeFoldl : L.ParWidthFactorialBoundTestData (Sum.elim z fun _ : Unit => 3 * L.x) (Sum.elim o fun _ : Unit => m) (D + 0)
       (c + 2 + 2 - 5) :=
     ⟨hCardEqFinrank, hbig, hLeTransIdentity_29, hInfinitePlaceEqFinrank, by rw [add_zero]; exact hR.ht, by omega⟩
-  have hg := mvPolynomialInProof_4 L hU (Sum.elim z fun _ : Unit => 3 * L.x) (inlInr_4 w fun _ _ : Unit => δ)
+  have hg := argumentInProof_490 L hU (Sum.elim z fun _ : Unit => 3 * L.x) (inlInr_4 w fun _ _ : Unit => δ)
     (Sum.elim o fun _ : Unit => m) (Sum.inl α) (Sum.inr ()) Y (D + 0) (c + 2 + 2) hAddLeFoldl hm1 algebraMapInProof_147
     hHahnSeriesIdentity hOneIdentity_12 hFinitePlaceEqLog
   have hrows : (inlInr_4 w fun _ _ : Unit => δ) =

@@ -82,13 +82,13 @@ theorem boxFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_4 
     simp only [zMod_48, InjectiveElimCondition.boxInProof_2, h1, h2]
   have fId : ∀ i, IsDeterminedBy (fun o => X o (e (Sum.inr i))) (Z (.inr i)) := fun i ω ω' hω => hω
   set u : σ → w.A.M.F := fun α => (J' α).Y fun o => X o α with hudef
-  set fromBlocksIdentity : Pl → w.A.M.F := fun π => (famZMod_32 π).Y fun o => zMod_48 e a π (X o) with zMod_294
+  set argumentInProof_473 : Pl → w.A.M.F := fun π => (famZMod_32 π).Y fun o => zMod_48 e a π (X o) with zMod_294
   have hSubmoduleMatrixEqFix_2 : ∀ α, IsFixedByStabilizer (fun o => X o α) (u α) := fun α => (J' α).fix _ (hXc α)
   have hum : ∀ α, (u α).firstMoment = 0 := fun α => (J' α).mean _ (hXc α)
   have hZModIdentity_27 : ∀ π, IsUniformLocal fun o => zMod_48 e a π (X o) := fun π =>
     comapGt (zMod_44 e fixInProof_2 π) X hX
-  have hSubmoduleMatrixEqFix_3 : ∀ π, IsFixedByStabilizer (fun o => zMod_48 e a π (X o)) (fromBlocksIdentity π) := fun π => (famZMod_32 π).fix _ (hZModIdentity_27 π)
-  set fr : Pl ⊕ rInProof_4 → w.A.M.F := Sum.elim (fun π => u (e.up π) ⊞₂ fromBlocksIdentity π) (fun i => u (e (Sum.inr i)))
+  have hSubmoduleMatrixEqFix_3 : ∀ π, IsFixedByStabilizer (fun o => zMod_48 e a π (X o)) (argumentInProof_473 π) := fun π => (famZMod_32 π).fix _ (hZModIdentity_27 π)
+  set fr : Pl ⊕ rInProof_4 → w.A.M.F := Sum.elim (fun π => u (e.up π) ⊞₂ argumentInProof_473 π) (fun i => u (e (Sum.inr i)))
     with fIdInProof_2
   set pr : Pl ⊕ rInProof_4 → w.A.M.F := Sum.elim (fun π => u (e.up π) ⊞₂ u (e.lo π)) (fun i => u (e (Sum.inr i)))
     with fIdInProof
@@ -148,7 +148,7 @@ theorem boxFamBox {w : ZeroFreeHalfPlane.PairMemDomUpperData} {σ Pl rInProof_4 
   have hMap_2 : entropyFiltration w.A.toGaussianGeometry (fun o β => V β o) = boxSum Finset.univ TopIsAlgebraicCondition := (spanIdentity_11 w.A ratFunc_84 locInProof_65).symm
   have hframe : (famBox_6 e fixInProof_2 J' famZMod_32).Y X = boxSum Finset.univ fr := by
     obtain ⟨K, hK, hmem, -⟩ := matrixConditionMembership submoduleSize_26 (x := fr) fun β => ⟨matrixCondition_2 (hfr β).1, (hfr β).2⟩
-    rw [fIdInProof_2, spanIdentity_149 hK (fun π => u (e.up π) ⊞₂ fromBlocksIdentity π) (fun i => u (e (Sum.inr i)))
+    rw [fIdInProof_2, spanIdentity_149 hK (fun π => u (e.up π) ⊞₂ argumentInProof_473 π) (fun i => u (e (Sum.inr i)))
       (fun π => hmem (.inl π)) (fun i => hmem (.inr i))]
     show (sumLeMul_3 _).Y X ⊞₂ (sumLeMul_3 _).Y X = _
     rw [spanIdentity_88, spanIdentity_88]

@@ -163,9 +163,9 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
         aeval (Sum.elim (fun j => ((X.z.val (Y.w j) : ℚ) : F)) fun _ => x l'') (pderiv (.inr ()) (f l)) *
           z.val (𝒯.D b (x' l'')) = 0 := by
     intro b l l'' hminImpl
-    set fderivEqAdd : Y.ι ⊕ Unit → F := Sum.elim (fun j => ((X.z.val (Y.w j) : ℚ) : F)) fun _ => x l''
+    set argumentInProof_470 : Y.ι ⊕ Unit → F := Sum.elim (fun j => ((X.z.val (Y.w j) : ℚ) : F)) fun _ => x l''
     let t₁ : Y.ι ⊕ Unit → K₁ := Sum.elim (fun j => algebraMap Y.K K₁ (Y.w j)) fun _ => x' l''
-    have ht₁ : ∀ i, t₁ i ∈ z.A ∧ z.val (t₁ i) = fderivEqAdd i := by
+    have ht₁ : ∀ i, t₁ i ∈ z.A ∧ z.val (t₁ i) = argumentInProof_470 i := by
       rintro (j | u)
       · exact hvalImpl _ (Y.mem.2.1 j)
       · exact ⟨hxA l'', (hx' l'').2⟩
@@ -177,7 +177,7 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
       (sz.2.1 E₁ (G (G g)) (Y.ι ⊕ Unit)).1 t₁ _ htsImpl
         ⟨f l, 1, boundedDegree_18 (by omega) (boundedDegreeMvPolynomial_20 _ _), EtaleCoordinatesNumberFieldCondition.boundedDegreeMvPolynomial_2 _, by simp, by simp⟩
     have hPi := (sz.1 E₁ _ _ _ hP hP).2.2.2.1
-    have hv0Impl := CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ fderivEqAdd ht₁ (f l)
+    have hv0Impl := CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ argumentInProof_470 ht₁ (f l)
     have hzeroImpl : aeval t₁ (f l) = 0 :=
       xEqZero_10 z hv0Impl.1 (hAlgebraMapMemSubfield _ _ hltInProof hPi) (by
         rw [hv0Impl.2, (hfx l (x l'')).1, ← hminImpl]
@@ -193,9 +193,9 @@ theorem valuationConditionHg : LiftHeightTransferCondition_10 := by
       · exact ⟨hByIdentity_433 b l'', rfl⟩
     have h0 : z.val (∑ i, aeval t₁ (pderiv i (f l)) * 𝒯.D b (t₁ i)) =
         ∑ i, z.val (aeval t₁ (pderiv i (f l))) * z.val (𝒯.D b (t₁ i)) :=
-      EtaleCoordinatesNumberFieldCondition.sumIdentity_42 z _ _ (fun i => (CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ fderivEqAdd ht₁ _).1) fun i => (hdA i).1
+      EtaleCoordinatesNumberFieldCondition.sumIdentity_42 z _ _ (fun i => (CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ argumentInProof_470 ht₁ _).1) fun i => (hdA i).1
     rw [← hderImpl, EffectiveLogDerivatives.mvPolynomialMatrix.MvPolynomialCardCondition_13.valueEqZero_2] at h0
-    simp only [fun i => (CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ fderivEqAdd ht₁ (pderiv i (f l))).2, fun i => (hdA i).2,
+    simp only [fun i => (CoeEtaCoeSubtypeTheory.mvPolynomialIdentity_16 z t₁ argumentInProof_470 ht₁ (pderiv i (f l))).2, fun i => (hdA i).2,
       Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr, Fintype.sum_unique, PUnit.default_eq_unit] at h0
     linear_combination -h0
   have hvImpl : ∀ (φ : F →+* F) l l', φ (x l) = x l' → ∀ b, φ (z.val (𝒯.D b (x' l))) = z.val (𝒯.D b (x' l')) := by

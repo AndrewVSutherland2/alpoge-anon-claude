@@ -296,7 +296,7 @@ theorem evalIdentity_183 [Finite ι] [Nonempty G] [Infinite Ω] :
     exact IsIntegral.of_isIso (H.flip.isoPullback ≪≫ pullbackSpecIso k L _).inv
   have un : ∀ y : ι → Ω, y ≠ 0 → ∃ j, IsUnit (y j) := fun y hy =>
     (Function.ne_iff.1 hy).imp fun _ => Ne.isUnit
-  have pts : ∀ (R : Type) [CommRing R] (e : k →+* R) (y : ι → R), (∃ j, IsUnit (y j)) →
+  have argumentInProof_498 : ∀ (R : Type) [CommRing R] (e : k →+* R) (y : ι → R), (∃ j, IsUnit (y j)) →
       ((∃ P : overSpec_4 e ⟶ overSpec_11 _, (overSpec_8 g hπ).PrimeValCondition P.left y) ↔
         ∀ (p : MvPolynomial ι k) d,
         p.IsHomogeneous d → (∀ a, eval₂ (algebraMap k Ω) (x a) p = 0) → eval₂ e y p = 0) :=
@@ -304,7 +304,7 @@ theorem evalIdentity_183 [Finite ι] [Nonempty G] [Infinite Ω] :
       imp_congr_left
       ((z p).trans (evalIff_45.trans ⟨fun H a => by simpa using H a 1, fun H a c => by
         rw [evalIdentity_60 hp, H, mul_zero]⟩)))
-  choose P hP using fun a => (pts _ (algebraMap k Ω) (x a) (un _ (h.ne a))).2 fun _ _ _ H => H a
+  choose P hP using fun a => (argumentInProof_498 _ (algebraMap k Ω) (x a) (un _ (h.ne a))).2 fun _ _ _ H => H a
   have bij : Function.Bijective P := ⟨fun a b e => by
     obtain ⟨u, hu⟩ := (OverSpecOpensFromSpecData.PrimeValCondition.iffChartSmulApply _ (hP b)).1 (e ▸ hP a)
     exact h.inj a b u hu, fun Q => by
@@ -322,7 +322,7 @@ theorem evalIdentity_183 [Finite ι] [Nonempty G] [Infinite Ω] :
   obtain ⟨j, hj⟩ := un _ (h.ne a)
   refine ⟨_, isProperOverSpec_2 g hπ,
     geometricallyIntegralOverSpec_2 _ (isHomogeneousXMem_2 g j) fun e => hj.ne_zero ?_,
-    overSpec_8 g hπ, (Equiv.ofBijective P bij).symm, fun Q => ?_, pts⟩
+    overSpec_8 g hπ, (Equiv.ofBijective P bij).symm, fun Q => ?_, argumentInProof_498⟩
   · simpa using evalIff_45.1 ((z _).1 e) a 1
   · obtain ⟨a, rfl⟩ := bij.2 Q
     rw [Equiv.ofBijective_symm_apply_apply]

@@ -292,14 +292,14 @@ theorem existsSubalgebra_5 (A : GenIndexLocRedData l D) (j : A.I) (a : K) (T : S
       hu.ne (xEqOne_3 (valueNeZero_175 _ pairIdentity) (pl.1 _) e.symm)
   obtain ⟨τ, t2, t3Impl⟩ := xLtNorm p _ _ (half_pos y0Impl) (half_lt_self y0Impl)
   have univPiFinset := (half_pos y0Impl).trans t2
-  have ltOfLeOfNeSubAddCancel := ad τ univPiFinset (t3Impl.trans_le y1Impl)
+  have argumentInProof_482 := ad τ univPiFinset (t3Impl.trans_le y1Impl)
   obtain ⟨e0, e⟩ := hrtImpl q' b2Impl n1.ne'
   have l1 := Real.log_lt_log univPiFinset (t3Impl.trans_le (y2 _ (Or.inr ⟨q', b1Impl, rfl⟩) e0))
   have n2Impl : (0 : ℝ) < q'.2 := by exact_mod_cast n1
   have v1 : (A.H j).v a τ (g / ι t) = 1 := oneIdentity_102 _ (by
-    rw [← map_one ((A.H j).v a τ), eqOrNeMapZeroLt _ pairIdentity one_ne_zero, map_one, primrecSuccIdentity_8.1, b4Impl τ ltOfLeOfNeSubAddCancel univPiFinset t3Impl]; nlinarith)
+    rw [← map_one ((A.H j).v a τ), eqOrNeMapZeroLt _ pairIdentity one_ne_zero, map_one, primrecSuccIdentity_8.1, b4Impl τ argumentInProof_482 univPiFinset t3Impl]; nlinarith)
   rw [map_div₀, div_eq_one_iff_eq (valueNeZero_175 _ t1)] at v1
-  have x1 := a4Impl τ ltOfLeOfNeSubAddCancel univPiFinset (t3Impl.trans_le y1Impl)
+  have x1 := a4Impl τ argumentInProof_482 univPiFinset (t3Impl.trans_le y1Impl)
   rw [v1, (A.H j).norm, n0] at x1
   obtain ⟨d1, d2⟩ := fractionRingAlgebraMap (ι t) (Real.log ‖t‖) 0 t1 fun τ _ _ _ => by simp [(A.H j).norm]
   rw [xEqMultiplicative _ (valueNeZero_175 w' g0Impl), xEqMultiplicative _ (valueNeZero_175 w' t1), c1, c2, d1, d2, n0, x1]

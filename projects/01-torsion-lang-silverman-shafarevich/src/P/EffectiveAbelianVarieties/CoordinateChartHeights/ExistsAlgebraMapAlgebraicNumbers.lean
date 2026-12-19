@@ -72,7 +72,7 @@ private theorem ChartOpensParameterLinearData.ringHomCompId [NumberField K] (X :
   have k₀ := X.ne_zero
   have hZImpl (x) : X.valuationIdentity_6 x ∈ X.valuationIdentity_6 '' {x | ∀ F ∈ S, F x = 0} ↔ ∀ F ∈ S, F x = 0 :=
     ⟨fun ⟨_, z, q⟩ => key ((homogeneousEqP _).trans q.symm) z, fun z => ⟨x, z, rfl⟩⟩
-  obtain ⟨p, δ, hp, p₁, δ₀, mvPolynomialDistinct, ⟨x, hx⟩, intermediateFieldAlgebraicNumbers⟩ := existsLinearMap_2 X.pNeEval (even_two_mul k)
+  obtain ⟨p, δ, hp, p₁, δ₀, argumentInProof_488, ⟨x, hx⟩, intermediateFieldAlgebraicNumbers⟩ := existsLinearMap_2 X.pNeEval (even_two_mul k)
     (by positivity) (S := S) (q := n * N ^ 2) (by
       rintro _ ⟨G, hG, rfl⟩
       exact WittVectorMvPolynomialCondition.mvPolynomialEqSum_3 X.formInProof hG.1) (by positivity) ⟨_, ⟨Q, ⟨hQ, zero⟩, rfl⟩, Function.ne_iff.2 ⟨w, ne⟩⟩
@@ -80,7 +80,7 @@ private theorem ChartOpensParameterLinearData.ringHomCompId [NumberField K] (X :
       rintro _ ⟨G, hG, rfl⟩
       exact hG.2) X.surjectiveValuationIdentity (fun l => by
       rw [Nat.cast_mul, mul_smul, Nat.cast_smul_eq_nsmul, map_nsmul, X.valuationIdentityEqZero_13, smul_zero]) hZImpl
-  obtain ⟨B, φ, sub, lt, mem⟩ := X.qMemRange N₀ hN hp p₁ δ₀ mvPolynomialDistinct fun τ h => by
+  obtain ⟨B, φ, sub, lt, mem⟩ := X.qMemRange N₀ hN hp p₁ δ₀ argumentInProof_488 fun τ h => by
     have h' : (τ.symm : ℂ →+* ℂ).comp _ = _ := RingHom.ext fun z => τ.symm_apply_eq.2 (RingHom.congr_fun h z).symm
     have left (y) := (hIdentity (A := A) τ.symm_comp h h' _ y).trans (homogeneousEqP y)
     refine intermediateFieldAlgebraicNumbers ((Pt.map A _ h).toAddEquiv (Pt.map A _ h') (AddMonoidHom.ext left) (AddMonoidHom.ext fun y =>

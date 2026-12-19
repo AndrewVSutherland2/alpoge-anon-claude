@@ -132,7 +132,7 @@ theorem small (constantCoeffEqAlgebraMap : SubgroupAlgebraicIndependent) (subrin
   rw [addIdentity_20] at s
   have nz : ∀ {a}, ValuationCondition Y Y' k a → ∀ x ∈ Y, ∃ j, matrixInProof_44 a x j ≠ 0 := fun g x m => Function.ne_iff.1 fun e => z (g.im ▸ ⟨x, m, e⟩)
   refine ⟨evalIdentity_12 c, fun m => ⟨g.hom m, matrixInProof_211 (fun w => impOfNatLe (s ((m, w), ())) (monotoneIterateOfIdLeLtAckRightLe_2 (by omega) R)) (c2.trans (monotoneIterateOfIdLeLtAckRightLe_2 (by omega) R))⟩, fun x m => ?_⟩
-  have aevalEqZero : ∀ i j, matrixInProof_44 (evalIdentity_12 c₀) x i * matrixInProof_44 (evalIdentity_12 c) x j = matrixInProof_44 (evalIdentity_12 c₀) x j * matrixInProof_44 (evalIdentity_12 c) x i := fun i j => by
+  have argumentInProof_447 : ∀ i j, matrixInProof_44 (evalIdentity_12 c₀) x i * matrixInProof_44 (evalIdentity_12 c) x j = matrixInProof_44 (evalIdentity_12 c₀) x j * matrixInProof_44 (evalIdentity_12 c) x i := fun i j => by
     obtain ⟨_, _, _, _, _⟩ := evalEqPow 6 le_rfl
     have := subringEqOne κ (A 7 R) (· ∈ Y) (evalIdentity_12 c₀ i * evalIdentity_12 c j - evalIdentity_12 c₀ j * evalIdentity_12 c i) (B _) (n.trans (P.rBound_3 _ R)) (matrixCommuteEq y (P.rBound_3 _ R))
       ((((g₀.hom i).mul (g.hom j)).sub ((g₀.hom j).mul (g.hom i))).totalDegree_le.trans ((containsSpecialLinearIntermediate (B 6) _).trans_eq (addIdentity_20 1 6 R)))
@@ -149,7 +149,7 @@ theorem small (constantCoeffEqAlgebraMap : SubgroupAlgebraicIndependent) (subrin
     ring
   obtain ⟨o, e⟩ := nz g₀ x m
   obtain ⟨o', e'⟩ := nz g x m
-  refine ⟨matrixInProof_44 (evalIdentity_12 c) x o / matrixInProof_44 (evalIdentity_12 c₀) x o, div_ne_zero (fun q => mul_ne_zero e e' ((aevalEqZero o o').trans (by rw [q, mul_zero]))) e, funext fun i => ?_⟩
-  rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff e, mul_comm, aevalEqZero, mul_comm]
+  refine ⟨matrixInProof_44 (evalIdentity_12 c) x o / matrixInProof_44 (evalIdentity_12 c₀) x o, div_ne_zero (fun q => mul_ne_zero e e' ((argumentInProof_447 o o').trans (by rw [q, mul_zero]))) e, funext fun i => ?_⟩
+  rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff e, mul_comm, argumentInProof_447, mul_comm]
 
 end PureShimuraBounds.NeIffEvalMvPolynomialTheory.KillKillData

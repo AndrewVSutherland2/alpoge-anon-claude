@@ -278,7 +278,7 @@ theorem addSubgroupIdentity {L : Type} [Field L] [NumberField L] (z : MatrixRoot
     (P := fun b => pderiv b (Q b)) fun b hb => ⟨(hom b).pderiv, (hρ b (Finset.mem_filter.1 hb).2).2⟩
   obtain ⟨a, ha, c, hc, -⟩ := mulMemOfReal l
   obtain ⟨a₀, -, c₀, hc₀, zero⟩ := mulMemOfReal 0
-  have isOpenMemTarget := (addSubgroupInProof_35 mvPowerSeriesPderiv).neZeroExistsEtaleChartEq
+  have argumentInProof_479 := (addSubgroupInProof_35 mvPowerSeriesPderiv).neZeroExistsEtaleChartEq
     (addSubgroupInProof_35 h) he (d := d) (Q := Q) hc fun b hb => by
     refine ⟨hom b, fun i hi => ?_, evalEqZero_133 mvPowerSeriesPderiv (hom b) (hρ b hb).1,
       evalEqZero_133 h (hom b) fun a => ?_, ?_⟩
@@ -299,7 +299,7 @@ theorem addSubgroupIdentity {L : Type} [Field L] [NumberField L] (z : MatrixRoot
       rw [← ha, ht, mvPolynomialIdentity_5 (hom b).pderiv] at this
       exact right_ne_zero_of_mul this
   exact (addSubgroupInProof_35 mvPowerSeriesPderiv).coverIdentity (addSubgroupInProof_35 h)
-    ((addSubgroupInProof_35 mvPowerSeriesPderiv).isIntegralGtPow_2 (addSubgroupInProof_35 h) isOpenMemTarget) ⟨c₀, by
+    ((addSubgroupInProof_35 mvPowerSeriesPderiv).isIntegralGtPow_2 (addSubgroupInProof_35 h) argumentInProof_479) ⟨c₀, by
       have origin (W : Matrix (Fin g) (Fin g) ℂ) : explicitBounds_3 W 0 = 0 := by
         funext i
         simp [explicitBounds_3, explicitBounds_5, mulVec, dotProduct]

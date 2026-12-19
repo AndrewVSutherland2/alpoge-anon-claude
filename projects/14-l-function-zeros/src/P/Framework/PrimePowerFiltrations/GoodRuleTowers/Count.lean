@@ -59,12 +59,12 @@ theorem matrixIdentityBound_5 (h0 : 1 / 2 ≤ θ) (h1 : θ < 1) (hη : 0 < η) (
   have two : θ⁻¹ ≤ 2 := by rw [inv_eq_one_div, div_le_iff₀ hθ]; linarith
   have fl : (countImpl θ η : ℝ) * ResidueGeometry.windowMass η ≤ Real.log θ⁻¹ := (le_div_iff₀ wpos).1 (Nat.floor_le (div_nonneg (by rw [inv]; linarith [Real.log_neg hθ h1]) wpos.le))
   have primeInProof : Real.log θ⁻¹ < ((countImpl θ η : ℝ) + 1) * ResidueGeometry.windowMass η := (div_lt_iff₀ wpos).1 (Nat.lt_floor_add_one _)
-  have logLeNatAbs : ∀ k : ℕ, Real.log (θ * matrixIdentity_3 η ^ k) = Real.log θ + k * ResidueGeometry.windowMass η := fun k => by rw [show ResidueGeometry.windowMass η = Real.log (matrixIdentity_3 η) from rfl, Real.log_mul hθ.ne' (pow_pos hρ k).ne', Real.log_pow]
+  have argumentInProof_481 : ∀ k : ℕ, Real.log (θ * matrixIdentity_3 η ^ k) = Real.log θ + k * ResidueGeometry.windowMass η := fun k => by rw [show ResidueGeometry.windowMass η = Real.log (matrixIdentity_3 η) from rfl, Real.log_mul hθ.ne' (pow_pos hρ k).ne', Real.log_pow]
   have hpos : 0 < θ * matrixIdentity_3 η ^ countImpl θ η := by positivity
   refine ⟨?_, ?_, ?_⟩
-  · have h := (Real.log_le_iff_le_exp hpos).1 (show Real.log (θ * matrixIdentity_3 η ^ countImpl θ η) ≤ 0 by rw [logLeNatAbs]; linarith)
+  · have h := (Real.log_le_iff_le_exp hpos).1 (show Real.log (θ * matrixIdentity_3 η ^ countImpl θ η) ≤ 0 by rw [argumentInProof_481]; linarith)
     rwa [Real.exp_zero] at h
-  · have h : 0 < Real.log (θ * matrixIdentity_3 η ^ (countImpl θ η + 1)) := by rw [logLeNatAbs]; push_cast; linarith
+  · have h : 0 < Real.log (θ * matrixIdentity_3 η ^ (countImpl θ η + 1)) := by rw [argumentInProof_481]; push_cast; linarith
     have h' := (Real.lt_log_iff_exp_lt (by positivity)).1 h
     rw [Real.exp_zero, pow_succ, ← mul_assoc] at h'
     have e : 1 < θ * matrixIdentity_3 η ^ countImpl θ η * (1 + η) := by linarith [mul_le_mul_of_nonneg_left r₂ hpos.le]

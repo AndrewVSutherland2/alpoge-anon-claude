@@ -187,7 +187,7 @@ theorem finrankBoundNotLe : FinrankBoundMonotoneCondition := by
       have t2 : Real.log X ≤ Q * Real.log X := le_mul_of_one_le_left analyticAtInProof (Nat.one_le_cast.2 LatticeSubmoduleCondition)
       have t3Impl : (G (G b) : ℝ) * (1 / 2) ≤ G (G b) * Real.log X := mul_le_mul_of_nonneg_left l2Impl (Nat.cast_nonneg _)
       have univPiFinset : 100 * ((G b : ℝ) + 1) ^ 5 ≤ G (G b) := by exact_mod_cast hG (G b)
-      have ltOfLeOfNeSubAddCancel : (0 : ℝ) ≤ G (G b) := Nat.cast_nonneg _
+      have argumentInProof_482 : (0 : ℝ) ≤ G (G b) := Nat.cast_nonneg _
       obtain ⟨X', ecInProof_2, hX1, hX2⟩ := existsRangeAlgebraicIndependent (J := AbcStatement.ht x₀) LatticeSubmoduleCondition hX (by linarith)
       have u1 := up b
       have primrecGtUnpair := up (G b)

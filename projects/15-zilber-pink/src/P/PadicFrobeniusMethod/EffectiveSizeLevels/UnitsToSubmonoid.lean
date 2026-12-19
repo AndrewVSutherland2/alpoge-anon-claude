@@ -96,7 +96,7 @@ theorem mulMemToSubring_2 (z : ∑ j, a j • H.wt j = 0) (τ : F →+* F) (t : 
   obtain ⟨q, s, s1, w, s2, e⟩ := toSubringEqMul φ γ (δ.gMemRangeFilter m)
   obtain ⟨π, w, s2, s3Impl⟩ := existsMatrix_16 δ.toTwoFamGenSymData (diffHj le_top s1) s2
   obtain ⟨s4Impl, -, cardGt⟩ := mulIdentity_117 δ.toTwoFamGenSymData s1
-  have fderivEqAdd : ∀ r : ℤ, τ (v ^ r).1 = (v ^ r).1 * (u ^ r).1 := fun r => by
+  have argumentInProof_470 : ∀ r : ℤ, τ (v ^ r).1 = (v ^ r).1 * (u ^ r).1 := fun r => by
     rw [← Units.val_mul, ← mul_zpow, mul_comm, ← f, ← map_zpow]; rfl
   have k : ∀ j, H.wt j ≠ 0 → a j = a (π j) + H.wt (π j) ⬝ᵥ q := fun j j0Impl => by
     have synthInstanceCheckSynthOrder : ∀ (M : FlipCondition n F) x, (M * s) x j = M x (π j) * s (π j) j := fun M x => Matrix.mul_apply.trans
@@ -106,9 +106,9 @@ theorem mulMemToSubring_2 (z : ∑ j, a j • H.wt j = 0) (τ : F →+* F) (t : 
       ⟨Decompositions.aMembership_3 γ.d.two s1 _ _, Decompositions.aMembership_3 γ.d.two s4Impl _ _⟩ fun x => by
         rw [← overEqLift (mulIdentity_117 δ.toTwoFamGenSymData h).2.1 (g.map τ), e, ← mul_assoc, synthInstanceCheckSynthOrder, SingleSubmoduleSpanCoprimeData.finrankEqSubmodule, mul_diagonal, mul_assoc]; rfl
     have c2 : submoduleResidueField O v (g.map τ) j (a j) := ⟨fun x => (valuationIffCoeff (A := O.toSubring) (zpow_mem b (-a j))).1 (by
-      rw [mul_assoc, ← fderivEqAdd, map_apply, ← map_mul]; exact t _ ((c j j0Impl).1 x)), (c j j0Impl).2.imp fun x ⟨y, p, q⟩ =>
+      rw [mul_assoc, ← argumentInProof_470, map_apply, ← map_mul]; exact t _ ((c j j0Impl).1 x)), (c j j0Impl).2.imp fun x ⟨y, p, q⟩ =>
         ⟨τ y * (u ^ a j)⁻¹.1, mul_mem (t y p) (zpow_mem b _).2, by
-          rw [← mul_assoc, map_apply, ← map_mul, q, fderivEqAdd, Units.mul_inv_cancel_right]⟩⟩
+          rw [← mul_assoc, map_apply, ← map_mul, q, argumentInProof_470, Units.mul_inv_cancel_right]⟩⟩
     exact (c2.le φ c1).antisymm (c1.le φ c2)
   have z1Impl := congrArg (· ⬝ᵥ q) z
   have z2Impl := congrArg (w · ⬝ᵥ q) z
@@ -226,19 +226,19 @@ theorem idealEqLog : PadicFrobenius.PtsTailGtCondition := fun s => by
   have lp : Real.log p = ε * -Real.log (e.v.ν (F.subtype E.v.1)) := by
     rw [mul_neg, ← Real.log_pow, ← map_pow, ← map_pow, E.isDiscreteValuationRingNeTop.2.2.2.1, map_natCast, e.v.hp.2, Real.log_inv, neg_neg]
   have y0Impl : ∀ w, 0 < e.v.ν (subMemSubmodule y w).1 := fun w => e.v.ν.pos (Units.ne_zero _)
-  obtain ⟨logLeNatAbs, hl⟩ : ∃ logLeNatAbs : (Fin e.l → ℤ) →+ ℝ, ∀ w, logLeNatAbs w = Real.log (e.v.ν (subMemSubmodule y w).1) := ⟨.mk' (fun w => Real.log (e.v.ν (subMemSubmodule y w).1)) fun a b => by
+  obtain ⟨argumentInProof_481, hl⟩ : ∃ argumentInProof_481 : (Fin e.l → ℤ) →+ ℝ, ∀ w, argumentInProof_481 w = Real.log (e.v.ν (subMemSubmodule y w).1) := ⟨.mk' (fun w => Real.log (e.v.ν (subMemSubmodule y w).1)) fun a b => by
     beta_reduce
     rw [addEqMul_4, Units.val_mul, map_mul, Real.log_mul (y0Impl a).ne' (y0Impl b).ne'], fun _ => rfl⟩
   have mvPolynomialInProof := (pos_iff_pos_of_mul_pos (lp ▸ Real.log_pos p1)).1 (Nat.cast_pos.2 E.isDiscreteValuationRingNeTop.2.2.2.2.2)
   have lo : ∀ j, e.H.wt j ≠ 0 → -(B * ε * -Real.log (e.v.ν (F.subtype E.v.1))) ≤
-      b j * -Real.log (e.v.ν (F.subtype E.v.1)) + logLeNatAbs (e.H.wt j) := fun j z => by
+      b j * -Real.log (e.v.ν (F.subtype E.v.1)) + argumentInProof_481 (e.H.wt j) := fun j z => by
     obtain ⟨i, x, m, q⟩ := (b2Impl j z).2
     have := Real.log_le_log (zpow_pos v0 _) (show _ ≤ p ^ B * e.v.ν (subMemSubmodule y (e.H.wt j)).1 by
       rw [← evalIff_4 (b j), ← q, map_mul, map_mul, f, map_mul]
       exact (mul_le_of_le_one_right (by positivity) ((submoduleInProof_20 _).1 m)).trans (mul_le_mul_of_nonneg_right (valuationLePow i j) (y0Impl _).le))
     rw [Real.log_zpow, Real.log_mul (by positivity) (y0Impl _).ne', Real.log_pow, lp, ← hl] at this
     linarith
-  have := distIdentity_47 (β := B * ε) mvPolynomialInProof (by positivity) logLeNatAbs b1Impl (fun i => (em (e.H.wt i = 0)).elim (fun z => by
+  have := distIdentity_47 (β := B * ε) mvPolynomialInProof (by positivity) argumentInProof_481 b1Impl (fun i => (em (e.H.wt i = 0)).elim (fun z => by
     rw [b0Impl i z, z, map_zero, Int.cast_zero, zero_mul, add_zero, abs_zero]; positivity) fun z => abs_le.2 ⟨lo i z, by
       obtain ⟨i', q⟩ := topInProof σ i
       have a1 := lo i' (valueNeZero_30 q z)

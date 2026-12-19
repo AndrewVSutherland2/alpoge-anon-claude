@@ -43,11 +43,11 @@ theorem addLeMatrix_8 (h : ResidueGeometry.IsAdmissibleWindow p η l) (hI : wind
       conePairing (ξ.ringHomBound (onePointEmbedding p s)) (zMod_25 S (tendstoGtElimDistinct η l) X Y s) := by
   have fib := test.trans (BinaryForms.submonoidEnd.matrixBound_5 _ _ (onePointEmbedding p s))
   rw [submoduleIdentity_7 p _ _ (onePointEmbedding p s), submoduleIdentity_2] at fib
-  have isOpenMemTarget := (onePointIdentity_17 hE S h hI).2 s
+  have argumentInProof_479 := (onePointIdentity_17 hE S h hI).2 s
   obtain ⟨e₁, e₂⟩ := powBoundInProof_115 h ht ht1Impl hη
   have key := powLeMatrix_6 fib le_rfl (y := zMod_25 S (tendstoGtElimDistinct η l) X Y s)
   rw [zModEqAdd S hE ((filterIndicatorBase hI).smul _), BinaryForms.submonoidEnd.matrixIdentityMatrixEq] at key
-  have lin := mul_le_mul_of_nonneg_left ((Real.le_sqrt_of_sq_le isOpenMemTarget).trans e₁) (valueNonneg ξ)
+  have lin := mul_le_mul_of_nonneg_left ((Real.le_sqrt_of_sq_le argumentInProof_479).trans e₁) (valueNonneg ξ)
   linarith
 
 theorem gamLeMatrix_2 {U : Set ℝ} (hU : IsOpen U) (hI : U ⊆ windowRange p)
@@ -59,13 +59,13 @@ theorem gamLeMatrix_2 {U : Set ℝ} (hU : IsOpen U) (hI : U ⊆ windowRange p)
   have hOneIdentity_16 := valueNonneg ξ
   rw [← zModEqAdd S hE pf s]
   refine powLeMatrix_9 (8 * m + 5 + (12 * radius ξ + 8)) fun t ht ht1Impl => ?_
-  obtain ⟨η, Λ, hη, submoduleInProof_132, sub, isOpenMemTarget⟩ := gamStrictBound S.seven_le hU hI (pow_pos ht 2)
+  obtain ⟨η, Λ, hη, submoduleInProof_132, sub, argumentInProof_479⟩ := gamStrictBound S.seven_le hU hI (pow_pos ht 2)
   have logLeFinrank_19 : ∀ l ∈ Λ, IsWindowRangeWeight p (tendstoGtElimDistinct η l) := fun l hl => (filterIndicatorBase ((sub l hl).trans hI)).smul _
   refine ⟨zMod_25 S (∑ l ∈ Λ, tendstoGtElimDistinct η l) X Y s, ?_, ?_⟩
   · refine le_trans (b := (8 * m + 5) * t) (abs_le_of_sq_le_sq' ?_ (by positivity)).2
       (mul_le_mul_of_nonneg_right (by linarith) ht.le)
     rw [dist_comm, distEqAdd_2 S hE pf (IsWindowRangeWeight.mprInProof logLeFinrank_19), mul_pow]
-    exact mul_le_mul (le_self_pow₀ one two_ne_zero) isOpenMemTarget.le
+    exact mul_le_mul (le_self_pow₀ one two_ne_zero) argumentInProof_479.le
       (MeasureTheory.integral_nonneg fun _ => sq_nonneg _) (sq_nonneg _)
   · have sum := (Finset.sum_le_sum fun l hl => addLeMatrix_8 hE S s (submoduleInProof_132.par l hl) ((sub l hl).trans hI) ht ht1Impl hη.le
       (test η l (submoduleInProof_132.par l hl) (sub l hl))).trans (matrixBound_35 S hE logLeFinrank_19 s _)

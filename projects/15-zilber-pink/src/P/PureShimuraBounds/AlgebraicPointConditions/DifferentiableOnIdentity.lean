@@ -124,7 +124,7 @@ theorem prodLeC (ch : BasisDifferentiableCondition) (M0 : 0 < M) (b : D.Base M �
     (le_of_eq_of_le ?_ (mul_le_mul_of_nonneg_left (hZImpl τ mvPowerSeriesConstantCoeff_5) (by positivity)))) <;> rw [mul_pow] <;> ring
 theorem differentiableOnIdentity_2 (lv : F.MemCongruenceSubgroupIff) (ch : BasisDifferentiableCondition) (nu : PrimrecPrimrecRelCondition_2) (M0 : 0 < M) (b : D.Base M θ 𝒯) {T} (v : T ∈ 𝒯) {f h : MatrixMvPolynomialCondition D.n ℝ → ℂ}
     (hh : h ∈ subringInProof_22 D.X ℂ) {w : ℕ} (l : matrixInProof_18 D (D.subMembership M) w f) (e : ∀ y, f y = (∏ i ∈ T, θ y i) * h y) : Bd D w f := by
-  obtain ⟨𝒞, singleMembership, evalEqFderiv, H⟩ := b.low
+  obtain ⟨𝒞, singleMembership, argumentInProof_463, H⟩ := b.low
   obtain ⟨C, hC⟩ := ((eventually_all_finite (l := atTop) (p := fun (c : D.IsCompactIndLinearIndependentYData) (C : ℝ) => ∀ y ∈ c.set, ‖f y‖ ≤ C) singleMembership).2 fun c u => by
     obtain ⟨Θ, a, a4Impl⟩ := H c u
     obtain ⟨C, hC⟩ := prodLeC ch M0 b v hh a a4Impl
@@ -132,7 +132,7 @@ theorem differentiableOnIdentity_2 (lv : F.MemCongruenceSubgroupIff) (ch : Basis
   have K := (nu D).2 (D.subMembership M) fun _ u => subMembershipMembership lv (subgroupEquiv_2 lv u)
   obtain ⟨G, n, n0, hG⟩ := K.dec
   refine ⟨(C * max 1 G ^ w) ^ 2, fun y u => ?_⟩
-  obtain ⟨γ, g, c, hc, m⟩ := evalEqFderiv y u
+  obtain ⟨γ, g, c, hc, m⟩ := argumentInProof_463 y u
   have u' := arithmeticActionMembership lv g u
   have k : √(cardEqT D (arithmeticAction γ y)) ≤ max 1 G := (le_total _ 1).elim le_max_of_le_left fun z => le_max_of_le_right
     (((le_self_pow₀ z n0.ne').trans (le_mul_of_one_le_right (by positivity) (K.pos _ u').2)).trans (hG _ u'))

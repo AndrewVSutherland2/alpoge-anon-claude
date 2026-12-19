@@ -15,7 +15,7 @@ variable {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {ζ : ℂ} {m m' l Y n : ℕ}
 theorem mvPolynomialInProof_2.valuationBound (S : mvPolynomialInProof_2 Λ I.c₀ p Ψ t N e M ν a i J T u V) (uniformPoints_3 : SubringSpanBoundCondition) (powDvdIdeal : ForAllDataIsLocalRingCondition) (pu : ForAllDataValuationSubringCondition) (algebraicIndependent : PureShimura.N.ValueGroupValuationSubringCondition)
     {x} {k : snocLast} [NumberField k] {y : Fin m' → k} {v} {P NF j : ℕ} (loc : EncodesThetaRatios I ζ x fun i => y i)
     (aevalIff_3 : MixedShimura.TwoNegPosLieSubalgebraData C (x false) v) (lp : l.Prime) (z0 : (y I.z : ℂ) ≠ 0) {O : ValuationSubring ℂ} (derivationGtGt : ∀ i, (y i : ℂ) ∈ O)
-    (primrecSucc : ∀ ψ ∈ Ψ, a ψ ≤ P ∧ O.valuation (y (s ψ)) = O.valuation (y I.z) ^ a ψ) {π : k} (hValuationLtOne_5 : O.valuation π < 1)
+    (argumentInProof_497 : ∀ ψ ∈ Ψ, a ψ ≤ P ∧ O.valuation (y (s ψ)) = O.valuation (y I.z) ^ a ψ) {π : k} (hValuationLtOne_5 : O.valuation π < 1)
     (valuationBound : ∀ z ∈ k, O.valuation z < 1 → O.valuation z ≤ O.valuation π) (evalIff_4 : O.valuation (y I.z) = O.valuation π ^ j) (valuationEqMatrix : ¬ l ∣ j)
     (fr : ∀ O : ValuationSubring ℂ, O.valuation (NF : ℂ) = 1 → (∀ c, totalDegreeEqAeval (C.θ 3) I.c₀ p c ∈ O) →
       (∃ T ∈ C.𝒯 3, O.valuation (∏ c ∈ T, totalDegreeEqAeval (C.θ 3) I.c₀ p c) = 1) →
@@ -56,8 +56,8 @@ theorem mvPolynomialInProof_2.valuationBound (S : mvPolynomialInProof_2 Λ I.c�
       (padicValNatIdentity q r ▸ (lt _ (natCast_mem _ r)).1 l).ne h
   have hψ := (S.tow.2.2.2 L i).2 _ T (.inl 0) .inr O q W P _ S.bas Nat.card_pos (fun r => ⟨nofun, S.mon r⟩)
     (fun b => ⟨valuationSubringMembership_2 O derivationGtGt b, hW b⟩) t0 ((pow_lt_one_iff_of_nonneg zero_le' S.e0.ne').1 (by
-      rw [← map_pow, q1Impl, evalIff_4]; exact pow_lt_one₀ zero_le' hValuationLtOne_5 j0Impl)) wittVector fun ψ h => ⟨(primrecSucc ψ h).1, by
-        rw [q3Impl ψ h, map_mul, iccSelf, one_mul, (primrecSucc ψ h).2, ← q1Impl, map_pow, ← pow_mul]⟩
+      rw [← map_pow, q1Impl, evalIff_4]; exact pow_lt_one₀ zero_le' hValuationLtOne_5 j0Impl)) wittVector fun ψ h => ⟨(argumentInProof_497 ψ h).1, by
+        rw [q3Impl ψ h, map_mul, iccSelf, one_mul, (argumentInProof_497 ψ h).2, ← q1Impl, map_pow, ← pow_mul]⟩
   have cyc := fun y z => S.existsEquivPerm (y := y) (z := z) pu (fun r => (hW ⟨_, subringMembership_6 T r⟩).1)
     (S.existsMvPolynomialTotalDegree algebraicIndependent (fun O h ψ b => ⟨_, hψ O h ψ b⟩) fr (un u1)) (un primrecGtUnpair) fun z z' h => (top z z' h).imp fun Q h => h.imp fun μ h =>
       ⟨h.1, h.2.1, fun l => l.ne (by
@@ -69,7 +69,7 @@ theorem mvPolynomialInProof_2.valuationBound (S : mvPolynomialInProof_2 Λ I.c�
       (fun ψ b => (valuationBound_11 q (subringMembership_29 S.e0 ι _ (S.mulMemSubring b)) (S.mulMemSubring b)).trans (sub_eq_zero.2 (h ψ b))) fun ψ b => by
         rw [algebraMapInProof_2 q (natCast_mem _ _) (S.mulMemSubring b), padicValNatIdentity, q3Impl ψ b]
         exact mul_ne_zero (nz iccSelf) (mul_ne_zero (nz iccSelf) (O.valuation.ne_zero_iff.1
-          ((primrecSucc ψ b).2.trans_ne (pow_ne_zero _ (O.valuation.ne_zero_iff.2 z0)))))
+          ((argumentInProof_497 ψ b).2.trans_ne (pow_ne_zero _ (O.valuation.ne_zero_iff.2 z0)))))
   have lab : ∀ (ι : L ≃ₐ[submoduleMatrix_5 (up T (e * Nat.card Λ.G))] L) γ h, (∀ z, ι (V z) = Λ.mapDomainEqDegree γ V z) →
       (∀ z, val q (ι (ν * V z)) = ν * Λ.mapDomainEqDegree (h * g) (Λ.U I.c₀ (x false)) z) → g * γ * g⁻¹ = h := fun ι γ h b c =>
     mul_inv_eq_iff_eq_mul.2 (Subtype.ext (Equiv.ext fun ω => aevalElimInr Λ (loc.2 false).1 (loc.2 false).2.1 fun d =>

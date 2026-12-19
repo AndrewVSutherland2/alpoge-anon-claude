@@ -377,7 +377,7 @@ theorem CenterInvariant.nontrivialTensorProduct {W} (h : SiegelModularVarieties.
     rw [valueEqZero, add_zero, mul_one]; exact w⟩)), zero_mul, zero_pow j.succ_ne_zero]
 theorem CenterInvariant.aevalElim : ∃ 𝒳 : Set (MatrixMvPolynomialCondition n ℚ), 𝒳.Finite ∧ χ₀ ∈ 𝒳 ∧ ∀ μ μ' B B', IsFrame D μ₀ μ B → IsFrame D μ₀ μ' B' → ¬ Eqv D Γ μ' μ →
     ∃ p χ h R, h ∈ submoduleInProof_152 E B₀ (submoduleRatFunc D Γ 𝒳) p 0 χ ∧ R ∈ submoduleInProof_152 E B₀ (submoduleRatFunc D Γ 𝒳) p 0 χ ∧ h B ≠ 0 ∧ h B' = 0 ∧ rootsInProof R := by
-  obtain ⟨M, M0, weierstrassPIdentity⟩ := K.weierstrassPIdentity A
+  obtain ⟨M, M0, argumentInProof_523⟩ := K.weierstrassPIdentity A
   obtain ⟨l, hl⟩ := D.u.subtype.exists_leftInverse_of_injective D.u.ker_subtype
   obtain ⟨π, isUnitInProof_122, hVNotMem⟩ : ∃ π : FlipCondition n ℚ, (∀ x, π *ᵥ x ∈ D.u) ∧ ∀ x ∈ D.u, π *ᵥ x = x := ⟨LinearMap.toMatrix' (D.u.subtype ∘ₗ l), fun x => by
     rw [← toLin'_apply, toLin'_toMatrix']; exact (l x).2, fun x v => by
@@ -400,7 +400,7 @@ theorem CenterInvariant.aevalElim : ∃ 𝒳 : Set (MatrixMvPolynomialCondition 
       simp [comapIdentity, isAdicCompleteIdeal, zeroLocusGt, ← this, cast, dotProduct, mulVec, mvPolynomialInProof_5, one_apply, apply_ite (Rat.cast : ℚ → ℂ), mul_assoc, ← Finset.mul_sum,
         sub_mul, M1Impl]
     have m : comapIdentity ((M : ℝ) • isAdicCompleteIdeal (zeroLocusGt z)) ∈ G D ℂ 2 := eq_sub_of_add_eq e ▸ sub_mem u (sMembership_4 u')
-    obtain ⟨γ, g1, g2⟩ := weierstrassPIdentity z (((G D ℝ 2).smul_mem_iff (Nat.cast_ne_zero.2 M0.ne')).1 (funext fun i => ofReal_injective (by
+    obtain ⟨γ, g1, g2⟩ := argumentInProof_523 z (((G D ℝ 2).smul_mem_iff (Nat.cast_ne_zero.2 M0.ne')).1 (funext fun i => ofReal_injective (by
       have := congrFun (iffSubmoduleMemIInf.1 m) i
       rw [← mapMatrixIdentity_15 ofRealHom, show ofRealHom.mapMatrix _ *ᵥ _ = _ from (comapIdentityEqOfReal _ _).symm] at this
       exact this.trans (by simp [comapIdentity]))))

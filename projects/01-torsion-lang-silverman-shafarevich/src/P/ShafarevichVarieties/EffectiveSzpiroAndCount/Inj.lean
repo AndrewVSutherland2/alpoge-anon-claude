@@ -80,7 +80,7 @@ theorem mprInProof [Height.AdmissibleAbsValues F] {b c p : ℕ} {τ : Fin p → 
   · rw [Finset.card_univ, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, nsmul_eq_mul, Nat.cast_mul]; gcongr
 theorem ackMembership [Height.AdmissibleAbsValues F] {p : ℕ} (τ : Fin p → F) (i : Fin p) : Height.logHeight₁ (τ i) ≤ Height.logHeight (Fin.cons 1 τ : Fin (p + 1) → F) :=
   (Height.logHeight₁_eq_logHeight _).trans_le ((Height.logHeight_comp_le ![i.succ, 0] _).trans_eq' (congrArg _ (funext (Fin.forall_fin_two.2 ⟨rfl, rfl⟩))))
-theorem ackBound {b m T C : ℕ} {r h S A n d : ℝ} (submoduleInProof_8 : m ≤ b) (r1 : 1 ≤ r) (h0 : 0 ≤ h) (n0 : 0 ≤ n) (d0 : 0 ≤ d) (hC : 2 * (1 + b * T + (b + 3) ^ 3) + T + 1 ≤ C)
+theorem ackBound {b m T C : ℕ} {r h S A n d : ℝ} (argumentInProof_510 : m ≤ b) (r1 : 1 ≤ r) (h0 : 0 ≤ h) (n0 : 0 ≤ n) (d0 : 0 ≤ d) (hC : 2 * (1 + b * T + (b + 3) ^ 3) + T + 1 ≤ C)
     (a : h ≤ m * A + r * (b + 3) ^ 3 * (1 + n)) (f : A ≤ 1 / ((2 * (b + 1) ^ 5 : ℕ) + 1) * S + T * r ^ (T + 1) * (1 + d))
     (s : S ≤ b * h + b * b * (b * (b * h) + r * (b * (b + 4)))) : h ≤ (2 * r) ^ C * (1 + n + d) := by
   have k : b * (1 / ((2 * (b + 1) ^ 5 : ℕ) + 1) * (b * h + b * b * (b * (b * h) + r * (b * (b + 4))))) ≤ h / 2 + r := by
@@ -95,7 +95,7 @@ theorem ackBound {b m T C : ℕ} {r h S A n d : ℝ} (submoduleInProof_8 : m ≤
     exact_mod_cast Nat.lt_two_pow_self.le.trans (Nat.pow_le_pow_right two_pos (by omega))
   refine le_trans ?_ (mul_le_mul_of_nonneg_right t (by positivity))
   have : m * A ≤ b * (1 / ((2 * (b + 1) ^ 5 : ℕ) + 1) * (b * h + b * b * (b * (b * h) + r * (b * (b + 4)))) + T * r ^ (T + 1) * (1 + n + d)) :=
-    (mul_le_mul_of_nonneg_left (f.trans (by gcongr; linarith)) m.cast_nonneg).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 submoduleInProof_8) (by positivity))
+    (mul_le_mul_of_nonneg_left (f.trans (by gcongr; linarith)) m.cast_nonneg).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 argumentInProof_510) (by positivity))
   have u : r * (b + 3) ^ 3 * (1 + n) ≤ r ^ (T + 1) * (b + 3) ^ 3 * (1 + n + d) :=
     mul_le_mul (mul_le_mul_of_nonneg_right R (by positivity)) (le_add_of_nonneg_right d0) (by positivity) (by positivity)
   have w := R.trans (le_mul_of_one_le_right (b := 1 + n + d) (by positivity) (by linarith))

@@ -105,8 +105,8 @@ theorem leRflSubMembership (num : PrimrecPrimrecRelCondition_2) : MatrixSubgroup
   obtain ⟨γ, hγ⟩ := valuationLtOne.red.1 τ o.1
   have fractionRingAlgebraMap := valuationLtOne.red.2.1 _ hγ
   obtain ⟨𝔥, a1, a2⟩ := (subIffSubgroup ⟨⟩ g γ τ).1 N cN
-  have residueEqZero : (0 : ℝ) < SiegelModularVarieties.N.polynomialIdentity g := by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g
-  obtain ⟨κ, hκ, liftExistsNatGe⟩ := leRfl_6 submoduleInProof_102 coefficientNormSubmodule g _ (one_div_pos.2 residueEqZero) R s.1 (by omega)
+  have argumentInProof_503 : (0 : ℝ) < SiegelModularVarieties.N.polynomialIdentity g := by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g
+  obtain ⟨κ, hκ, liftExistsNatGe⟩ := leRfl_6 submoduleInProof_102 coefficientNormSubmodule g _ (one_div_pos.2 argumentInProof_503) R s.1 (by omega)
     (by rw [one_div, inv_inv]; exact_mod_cast q2Impl)
   have l : (N + 2) ^ κ ≤ finrankEqSubmodule 16 R (Module.finrank ℚ k) := (Nat.pow_le_pow_right (by omega) hκ).trans
     (num.1 13 2 16 R _ _ s.1 (by omega) (by omega) hN)

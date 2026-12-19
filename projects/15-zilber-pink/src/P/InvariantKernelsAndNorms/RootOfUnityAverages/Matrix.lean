@@ -110,7 +110,7 @@ theorem existsMatrix_17 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCondi
   have finrankEqProd : ∀ (F : MatrixMvPolynomialCondition D.n ℝ → ℂ) F₁, ∀ x ∈ D₁.X, F (g *ᵥ x) = F₁ x * j x ^ k → idealEqLog D k F (g *ᵥ x) = idealEqLog D₁ k F₁ x := fun F F₁ x m e => by
     rw [idealEqLog, idealEqLog, e, ← (hValuationSubringGtPowerSeries x m).1, mul_pow, pow_right_comm, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity), norm_mul,
       norm_pow, mul_assoc]
-  have rangeIdentity_3 : ∀ a, ∀ x ∈ D₁.X, f a (g *ᵥ x) = f a (g *ᵥ x) * (j x)⁻¹ ^ k * j x ^ k := fun a x m => by
+  have argumentInProof_500 : ∀ a, ∀ x ∈ D₁.X, f a (g *ᵥ x) = f a (g *ᵥ x) * (j x)⁻¹ ^ k * j x ^ k := fun a x m => by
     rw [mul_assoc, ← mul_pow, inv_mul_cancel₀ (j0Impl x m), one_pow, mul_one]
   obtain ⟨φ, q1Impl, q2Impl⟩ : ∃ φ : memPts D.n →* GL (Fin D₁.n) ℝ, Function.Injective φ ∧ ∀ γ, Φ (φ γ).1 = idealIdentity ℝ γ :=
     ⟨Units.map (Φ.symm.toRingHom.comp (Int.castRingHom ℝ).mapMatrix).toMonoidHom, Units.map_injective
@@ -172,7 +172,7 @@ theorem existsMatrix_17 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCondi
       have z' := j0Impl _ ((g1 _ (hSubgroupEqGrp _ γ.2)).1.2 y m.1)
       rw [ac, b3Impl _ ((fx _ _).2 m), eq_div_of_mul_eq z (jjImpl _ γ.2 y m.1), div_pow, mul_pow, inv_pow, inv_pow]
       field_simp)
-    (fun a => ⟨powGt_32 ((SpanBoundArithmeticActionCondition _).1 (w.valuationLePow a).1) j2Impl.1 k, fun y m => (finrankEqProd _ _ y m.1 (rangeIdentity_3 a y m.1)).ge.trans ((w.valuationLePow a).2 _ ((fx _ _).2 m))⟩)
+    (fun a => ⟨powGt_32 ((SpanBoundArithmeticActionCondition _).1 (w.valuationLePow a).1) j2Impl.1 k, fun y m => (finrankEqProd _ _ y m.1 (argumentInProof_500 a y m.1)).ge.trans ((w.valuationLePow a).2 _ ((fx _ _).2 m))⟩)
     fun a b y m => congrArg (· * _) m.2
   refine ⟨fun y => u (g' *ᵥ y) * j (g' *ᵥ y) ^ k, (SpanBoundArithmeticActionCondition _).2 (by simpa only [p2] using powGt_32 u1 j1Impl.1 k), al _ fun x m => ?_,
     fun a => al _ fun x m o => ?_⟩
@@ -182,7 +182,7 @@ theorem existsMatrix_17 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCondi
     rw [← ac, p2, p2, (primrecGtUnpair x m).2 _ ⟨γ, n, rfl⟩, mul_right_comm, ← mul_pow, mul_comm _ (j _), ← jjImpl γ n x m]
     ring
   · rw [fx] at m
-    exact (finrankEqProd _ _ x m.1 (by rw [Pi.sub_apply, Pi.sub_apply, p2, sub_mul, ← rangeIdentity_3 a x m.1])).trans_le
+    exact (finrankEqProd _ _ x m.1 (by rw [Pi.sub_apply, Pi.sub_apply, p2, sub_mul, ← argumentInProof_500 a x m.1])).trans_le
       (wittVector a x m fun z n => o _ ((cl _ _ _).2 n))
 
 end PureShimura.FixedLocusForms.Std

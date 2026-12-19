@@ -11,7 +11,7 @@ namespace ArithmeticProofFramework
 
 namespace GridTensorNetworks.AlgImpl
 
-section ShiftParameterBounds
+section Auxiliary
 variable {P : Type} [Fintype P] [DecidableEq P] (f : P → Fin 3 → ℚ)
 
 theorem prodIdentity_82 (S : Finset P) :
@@ -51,7 +51,7 @@ theorem prodMemAddSubgroup (hs : ∀ p, ∃ n : ℤ, f p 0 + f p 1 + f p 2 = n) 
     ring
   · exact zero_mem _
 
-end ShiftParameterBounds
+end Auxiliary
 
 theorem mulIdentity_24 (θ : ℝ) (A : ℕ) :
     ∃ m t : ℤ, 0 ≤ (t : ℝ) / 2 ^ A ∧ (t : ℝ) / 2 ^ A ≤ 1 ∧ |θ - m - t / 2 ^ A| ≤ 1 / 2 ^ A := by

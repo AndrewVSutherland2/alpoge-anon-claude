@@ -7,7 +7,7 @@ open MvPolynomial Matrix CanonicalHeights.P.IsLeAddDivTheory in
 open ValuationHeightToolkit (colLeSpan affineHeightImpl modularFormCard) in
 open UniformBoundedness (eNNRealIdentity) in
 theorem CanonicalHeights.P.canonicalHeights_8 (mulMemOfReal : SmallPointsDescentNumberField.MatrixAckCondition) (he : CanonicalHeights.supportMonomial_2) (hk : CanonicalHeights.YPairCondition) (ql : CanonicalHeights.IsOfFinAddOrderSubmoduleCondition) (mod : CanonicalHeights.CharZeroCardCondition) (canonicalHeights_12 : CanonicalHeights.SubringMonomialFinrankCondition) : CanonicalHeights.NumberFieldMatrixCondition_24 := by
-  intro ι T D _ _ _ k R β x ξ τ m g k₁ _ F κ ω hGt_39 AlgebraicIndependentCardCondition hF dg totalDegreeIffEval lo
+  intro ι T D _ _ _ k R β x ξ τ m g k₁ _ F κ ω hGt_39 AlgebraicIndependentCardCondition hF dg argumentInProof_518 lo
   classical
   obtain ⟨L, G, E, -⟩ := mod ι T D k R β x ξ τ m
   obtain ⟨fderivGt, up⟩ := canonicalHeights_12 ι T D k R β x ξ τ m L G E
@@ -58,7 +58,7 @@ theorem CanonicalHeights.P.canonicalHeights_8 (mulMemOfReal : SmallPointsDescent
     exact UniformBoundedness.ModelEmbZetaZetaData.aevalMemSubmodule_4 t1 x⟩
   let π : SmallPointsDescentNumberField.matrixInProof_40 := ⟨⟨k₁, inferInstance⟩, ω, IsLeAddDivTheory.ackMembership k₁ dg⟩
   have H := @mulMemOfReal π M d 4 κ S powBoundInProof_3
-  generalize ack 7 κ = B at H totalDegreeIffEval lo ⊢
+  generalize ack 7 κ = B at H argumentInProof_518 lo ⊢
   have s : ∀ a {c : Q}, c ≠ 0 → ∀ l : ℕ, SmallPointsDescentNumberField.submoduleInProof_25 (eNNRealIdentity S.F) 4 l (c • A (x a)) ↔ l * subringMonomial (ht ∘ x) a ≤ ω := fun a c c0 l => by
     rw [← idealInProof A hk ql fderivGt up f2 a c0 l ω]
     exact exists_congr fun C => forall_congr' fun n => (congrArg (fun t => (l : ℝ) * t ≤ ω * (4 : ℕ) ^ n + C) (hh _)).to_iff
@@ -72,7 +72,7 @@ theorem CanonicalHeights.P.canonicalHeights_8 (mulMemOfReal : SmallPointsDescent
     fun P ⟨a, e, b, c⟩ => by
       by_contra! n
       have sc : ∀ (t : Q) z, eval (t • z) P = t ^ e * eval z P := fun t z => UniformBoundedness.KillingFormToSubmoduleCondition.mvPolynomialIdentity_11 c t z
-      refine a ((v P).2 fun z t => (sc t _).trans (mul_eq_zero_of_right _ (den A E.expIdentity.ne totalDegreeIffEval b c (fun w o => ?_) z)))
+      refine a ((v P).2 fun z t => (sc t _).trans (mul_eq_zero_of_right _ (den A E.expIdentity.ne argumentInProof_518 b c (fun w o => ?_) z)))
       obtain ⟨t, t0, h⟩ := pt w B o.1 o.2
       exact (mul_eq_zero.1 ((sc t _).symm.trans (n _ h))).resolve_left (pow_ne_zero _ t0), dg⟩ valuationBound fun z a => by
     obtain ⟨b, c, rfl⟩ := oneBound z a.2.1

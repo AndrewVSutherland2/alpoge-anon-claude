@@ -28,7 +28,7 @@ theorem submoduleMatrix_120 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationD
     rw [hA (fun c p => f c (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem p))) z2Impl m₀ c smImpl.2.1 mv hΨ] at this
     exact ⟨⟨_, _, _, m₀, c⟩, fun x x' v z mk c' => this x x' v z mk (expSym_2 c' (isSymmInProof c))⟩
   have subringInProof_8 : ∀ c ∈ PureShimuraBounds.M.existsSingle_2 (ℱ R), σ c = c := fun c p => fx c (le p)
-  obtain ⟨Φ, smImpl, valuationSubringValuation, mv⟩ := z₀.dimEqDim σ _ _ u (fun c p => subringInProof_8 c (PureShimuraBounds.M.withReducibleLeRfl_2 (equivFinInProof.auxTerm R) p)) m₀ (C.wf _ _ _ _ m₀).2.2.1
+  obtain ⟨Φ, smImpl, argumentInProof_521, mv⟩ := z₀.dimEqDim σ _ _ u (fun c p => subringInProof_8 c (PureShimuraBounds.M.withReducibleLeRfl_2 (equivFinInProof.auxTerm R) p)) m₀ (C.wf _ _ _ _ m₀).2.2.1
   obtain ⟨Ψ, hΨ⟩ := lift (W := W) (ψ := ψ) smImpl.2.1
   have coreCondition_6 : ∀ {M a}, PrimesPminLogPminData M → a ∈ W.subringInProof M → W.numberFieldHeight σ M (u M) a (Ψ a) := cjImpl tendstoGtCoeff m₀ smImpl.2.1 mv hΨ
   have valuationBound_4 : ∀ (a b : W.F) (S : Finset W.F) (L : ℕ), 0 < L → (∀ x x' v, (∀ c ∈ S, ∃ z, W.subringInProof_10 x c z) → C.SrcTgtCoreConditionToRData σ x x' v →
@@ -52,7 +52,7 @@ theorem submoduleMatrix_120 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationD
     fun d α β x₁ x₁' u₁ h h' m₁ l₁ i l => ?_⟩
   · rw [hΨ, tendstoGtCoeff.cs, tendstoGtCoeff.cs, isFractionRingRingEquivOfRingEquivEq]
     exact congrArg _ (fIdentity_2 fun x => (smImpl.1 c x).trans (e.symm.trans (AlgHom.commutes (T.ev x) c').symm))
-  · rw [hΨ, DetIdentityAlgAlgebraicNumbersToData.f, map_div₀, map_div₀, subringInProof_18, subringInProof_18, div_div_div_cancel_right₀ ((map_ne_zero_iff _ injectiveInProof_4).2 T.nu_ne_zero_and_weight_one.1), map_div₀, isFractionRingRingEquivOfRingEquivEq, isFractionRingRingEquivOfRingEquivEq, valuationSubringValuation, valuationSubringValuation]
+  · rw [hΨ, DetIdentityAlgAlgebraicNumbersToData.f, map_div₀, map_div₀, subringInProof_18, subringInProof_18, div_div_div_cancel_right₀ ((map_ne_zero_iff _ injectiveInProof_4).2 T.nu_ne_zero_and_weight_one.1), map_div₀, isFractionRingRingEquivOfRingEquivEq, isFractionRingRingEquivOfRingEquivEq, argumentInProof_521, argumentInProof_521]
   · obtain ⟨M₁, l₁, q⟩ := maxIdentity a
     obtain ⟨x, t, e⟩ := den {a, W.π (isAlgebraicIff γ.1) a, W.π (isAlgebraicIff γ.1) a - a}
     obtain ⟨z₁, e1, -⟩ := e a (by simp)

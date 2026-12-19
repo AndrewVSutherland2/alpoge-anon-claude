@@ -70,7 +70,7 @@ theorem aMemIntermediateField : ConductorGenConditionEffectiveData → GenGenera
   rintro o ⟨cm, pm, hm⟩ ir ⟨E, pE, ch, primrecGtUnpair_2, hh⟩ ⟨cbImpl, pb, hb⟩ ⟨r1, ce, valuationLtOne_3, r2⟩ arrGt
   have ad : ∀ {f g : ℕ → ℕ}, Computable f → Computable g → Computable fun σ => f σ + g σ := fun a b => ((o.searchInProof _ _).2 a b).1
   obtain ⟨cf, pf, hf⟩ := arrGt (fun _ k => E k) (pE.to_comp.comp Computable.snd).to₂
-  obtain ⟨g, subringInProof_22, lamBinEntropy, logLeNatAbs⟩ := o.effectiveInProof_5 (fun u => (2 * u) ^ ch u)
+  obtain ⟨g, subringInProof_22, lamBinEntropy, argumentInProof_481⟩ := o.effectiveInProof_5 (fun u => (2 * u) ^ ch u)
     ((o.searchInProof _ _).2 ((o.searchInProof _ _).2 (Computable.const 2) Computable.id).2.1 primrecGtUnpair_2).2.2.1
   obtain ⟨e₀, p0, e0⟩ : ∃ e₀ : ℕ → ℕ, Computable e₀ ∧ ∀ σ, e₀ σ = ce (σ + σ + 1) :=
     ⟨_, valuationLtOne_3.comp (ad (ad .id .id) (.const 1)), fun _ => rfl⟩
@@ -120,7 +120,7 @@ theorem aMemIntermediateField : ConductorGenConditionEffectiveData → GenGenera
   refine IsAlgebraicAffineHeightCondition.up (Nat.le_mul_of_pos_right _ (Nat.succ_pos _)) (le_of_eq (by rw [Nat.cast_mul, mul_assoc]))
     (hb (s₂ σ) N n d k _ p K _ φ G y τ ((g (s₂ σ) + 1 : ℕ) * B) (by omega)
       (one_le_mul_of_one_le_of_one_le (Nat.one_le_cast.2 (Nat.succ_pos _)) l1) gt c2 fun a => (hτ a).trans
-        (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (((logLeNatAbs (s₁ σ + k + k)).trans (lamBinEntropy (show s₁ σ + k + k ≤ s₂ σ by omega))).trans (Nat.le_succ _))) (zero_le_one.trans l1)))
+        (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (((argumentInProof_481 (s₁ σ + k + k)).trans (lamBinEntropy (show s₁ σ + k + k ≤ s₂ σ by omega))).trans (Nat.le_succ _))) (zero_le_one.trans l1)))
 
 
 section

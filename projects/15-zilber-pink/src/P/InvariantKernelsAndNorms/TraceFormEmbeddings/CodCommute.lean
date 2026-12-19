@@ -66,11 +66,11 @@ theorem normLeC (existsMemPtsSubMembership : IsFieldAdjoinCondition) (mapMapEval
   obtain ⟨caImpl, isIntegralDistinct⟩ := isIntegralDistinct (n * n)
   choose addBound_2 hct using fun i => Bc.ext s₀ (existsMvPolynomialIdeal.cut.inv i).2.2.1
   generalize hK : N + 1 + (zeroLocusGt + 1) * caImpl = K
-  refine ⟨K * 20 + (addBound_2 0 + addBound_2 1 + C₁ + n * n * N ^ 2 * C₂ * m₀), q, fun D ι X t s₁ totalDegreeIffEval b ex => ?_⟩
+  refine ⟨K * 20 + (addBound_2 0 + addBound_2 1 + C₁ + n * n * N ^ 2 * C₂ * m₀), q, fun D ι X t s₁ argumentInProof_518 b ex => ?_⟩
   generalize hc : K * 20 + (addBound_2 0 + addBound_2 1 + C₁ + n * n * N ^ 2 * C₂ * m₀) = c
   have finrankEqSubmodule : ∀ {i j}, i ≤ j → (X + 2) ^ i ≤ (X + 2) ^ j := Nat.pow_le_pow_right (by omega)
-  obtain ⟨factorialBound, -, fderivEqAdd, lieLeNorm⟩ := mapMapEvalEq D ι X t s₁ totalDegreeIffEval b ex
-  obtain ⟨-, S, modularFormEta, matrixOfApply⟩ := existsMemPtsSubMembership D X totalDegreeIffEval s₁ b.2.2.2.2.1
+  obtain ⟨factorialBound, -, argumentInProof_470, lieLeNorm⟩ := mapMapEvalEq D ι X t s₁ argumentInProof_518 b ex
+  obtain ⟨-, S, modularFormEta, matrixOfApply⟩ := existsMemPtsSubMembership D X argumentInProof_518 s₁ b.2.2.2.2.1
   obtain ⟨F, _, _, _, ω, -, hω⟩ := InvariantKernel.onePoint_31.finrankIff s₁ factorialBound
   obtain ⟨ε, G, g⟩ := existsSubalgebra_2 s₀ b hω
   have h₁ := b.2.2.2.1 _ h₀
@@ -102,7 +102,7 @@ theorem normLeC (existsMemPtsSubMembership : IsFieldAdjoinCondition) (mapMapEval
   have φ₀ : F →ₐ[ℚ] ℂ := IsAlgClosed.lift
   have : Nonempty (Fin D.n) := ⟨⟨0, Bc.valuationIdentity_7 s₁⟩⟩
   have fr : Module.finrank ℚ F ≤ n * n := (LinearMap.finrank_le_finrank_of_injective (f := ω.toRatAlgHom.toLinearMap) ω.injective).trans (by
-    simpa [Module.finrank_matrix] using Nat.mul_le_mul totalDegreeIffEval totalDegreeIffEval)
+    simpa [Module.finrank_matrix] using Nat.mul_le_mul argumentInProof_518 argumentInProof_518)
   obtain ⟨Δ, s, d0, d1, cod, s0, siImpl, constantCoeffEqAdd, pr⟩ := isIntegralDistinct F (ω.toRatAlgHom.toLinearMap ⁻¹' (SubgroupZModCondition.isAlgebraicIff '' S)) ((X + 2) ^ (zeroLocusGt + 1) : ℕ) (N ^ 2 * j) fr
     (by exact_mod_cast (show 2 ≤ (X + 2) ^ 1 by simp).trans (finrankEqSubmodule (by omega)))
     (mul_ne_zero (pow_ne_zero _ (Nat.cast_ne_zero.2 inlInr_2.ne')) fun e => (valuationSubringInProof_2 (τ φ₀)).ne (by rw [e, map_zero])) (fun f _ => by
@@ -133,7 +133,7 @@ theorem normLeC (existsMemPtsSubMembership : IsFieldAdjoinCondition) (mapMapEval
     rw [lq.algebraicIndependentEqZero h, AddMonoidHom.map_trace (AddSubmonoidTotalDegreeCondition_2 F), mvPolynomialEqMul_3, ← smul_eq_mul, ← trace_smul, ← mul_smul_comm, hCod, mul_smul_comm, mul_one, trace_smul,
       smul_eq_mul]
   have pp := V.evalEqZero hτ p g he ht f₀ (valuationSubringInProof_2 (τ φ₀)) hz₀ (Algebra.adjoin_le (Set.singleton_subset_iff.2 (mvPolynomialMemAdjoin aaImpl)) (aeval_mem_adjoin_singleton _ _))
-    h₀ h₁ (fun i => ⟨(lieLeNorm i).1, (lieLeNorm i).2.1, (ex i).2, (lieLeNorm i).2.2.1⟩) fderivEqAdd (mul_left_cancel₀ n0 (by
+    h₀ h₁ (fun i => ⟨(lieLeNorm i).1, (lieLeNorm i).2.1, (ex i).2, (lieLeNorm i).2.2.1⟩) argumentInProof_470 (mul_left_cancel₀ n0 (by
       rw [hTraceIdentity_9 _ _ (he 0), hTraceIdentity_9 _ _ (he 1), traceEqRank (p.inv 0).2.2.2.1, traceEqRank (p.inv 1).2.2.2.1, p.cross.1]))
   have d := V.det p
   obtain ⟨r, tendstoGtAtTop, r1, r2⟩ := b.1
@@ -171,21 +171,21 @@ theorem normLeC (existsMemPtsSubMembership : IsFieldAdjoinCondition) (mapMapEval
   obtain ⟨O, hO⟩ := lt.int
   have algebraMapCodRestrict_7 : subalgebraInProof_22 Q 0 (O.map (elimSubmodule F)) := fun u v => by rw [pow_zero, one_mul]; exact (O u v).2
   have hEvalDistinctEqPull : subalgebraInProof_22 Q 5 P := hO ▸ hIsIntegralIdentity_11.mul algebraMapCodRestrict_7
-  have totalDegreeIffEval : ∀ i A B, (A, B) ∈ subalgebraInProof_9 P → Commute A η → subalgebraInProof_22 Q i A → ∀ u v, ((Q ^ i : ℕ) : ℚ) * B u v ∈ (⊥ : Subring ℚ) := fun i A B h c k =>
+  have argumentInProof_518 : ∀ i A B, (A, B) ∈ subalgebraInProof_9 P → Commute A η → subalgebraInProof_22 Q i A → ∀ u v, ((Q ^ i : ℕ) : ℚ) * B u v ∈ (⊥ : Subring ℚ) := fun i A B h c k =>
     (k.mul algebraMapCodRestrict_7).totalDegreeIffEval lt ((pderivGt.1 h).trans (by rw [hO, ← Matrix.mul_assoc, c.eq, Matrix.mul_assoc]))
   have cbImpl : ∀ x : Algebra.adjoin ℚ (insert a₀ (Set.range ρ₀)), a₀ * x = x * a₀ := fun x => Algebra.commute_of_mem_adjoin_of_forall_mem_commute x.2
     (by rintro _ (rfl | ⟨k, rfl⟩); exacts [rfl, (p.lie k k).2.2])
   choose κ hκ using fun x => lq.ex (V.isAdicCompleteIdeal (cbImpl x))
   refine ⟨m, ρ, isHomogeneousIdentity P matrixInProof_953, a, _, e, ⟨⟨s₁, h₁, b.2.2.2.2.1.trans (by exact_mod_cast (show X ≤ (X + 2) ^ 1 by simp).trans (finrankEqSubmodule (by omega))),
     fun i => (lieLeNorm i).2.2.1⟩, ⟨pp, (V.mvPolynomialIdentity p (valuationSubringInProof_2 (τ φ₀))).1, ?_⟩, fun x h k => ?_, fun i x h k => ?_, ⟨fun k => fin 3 (by omega) _
-      (totalDegreeIffEval _ _ _ (hρ k) (commuteInProof_15 _ (commuteMvPolynomial p _)) (hProdMemIdentity.matrixZModEqEval_2 (fun l => iN (n1 l)) k)), fin 11 (by omega) _
+      (argumentInProof_518 _ _ _ (hρ k) (commuteInProof_15 _ (commuteMvPolynomial p _)) (hProdMemIdentity.matrixZModEqEval_2 (fun l => iN (n1 l)) k)), fin 11 (by omega) _
       (((show subalgebraInProof_22 Q 5 Pᵀ from fun u v => hEvalDistinctEqPull v u).mul (iN powBoundInProof_3)).mul hEvalDistinctEqPull).algebraicIndependentEqZero, fin 2 (by omega) _ ?_, Bc.denIffCastRingHom.2 ⟨_, one_pos, le_rfl,
-      totalDegreeIffEval 0 _ _ ha (commuteInProof_15 _ ((Commute.refl _).smul_left _)) fun u v => ?_⟩, ?_, fun i => ⟨?_, fin 1 (by omega) _
-      (totalDegreeIffEval _ _ _ (he i) (V.isAdicCompleteIdeal (singleIdentity i)) (iN (toNNRealSubmodule i)))⟩⟩, q0, fun i v h f => ?_, fun v => ?_⟩,
+      argumentInProof_518 0 _ _ ha (commuteInProof_15 _ ((Commute.refl _).smul_left _)) fun u v => ?_⟩, ?_, fun i => ⟨?_, fin 1 (by omega) _
+      (argumentInProof_518 _ _ _ (he i) (V.isAdicCompleteIdeal (singleIdentity i)) (iN (toNNRealSubmodule i)))⟩⟩, q0, fun i v h f => ?_, fun v => ?_⟩,
     ⟨⟨⟨⟨κ, lq.submoduleEqM (hκ 1) sMembership_12 mvPolynomialEqOne⟩, fun x y => lq.submoduleEqM (hκ _) (forallFinTwoSignIdentityMap (hκ x) (hκ y)) (mvPolynomialIdentity_15 _ _)⟩, lq.submoduleEqM (hκ 0) iffMapZero mvPolynomialEqZero_4,
       fun x y => lq.submoduleEqM (hκ _) (linearMapAddApply (hκ x) (hκ y)) (map_add (subringMonomial F) _ _)⟩, fun r => lq.submoduleEqM (A' := algebraMap ℚ _ r) (hκ _) (algebraMap_mem (subalgebraInProof_9 P) r)
       ((subringMonomial F).commutes r)⟩, fun x => ⟨lq.mvPolynomialNeAeval (hκ x) ha ((Commute.map (cbImpl x).symm (subringMonomial F)).smul_right _), fun ⟨k, mvPolynomialInProof, k1Impl, h⟩ => fin 0 (by omega) _
-      (totalDegreeIffEval _ _ _ (hκ x) (V.isAdicCompleteIdeal (cbImpl x)) (subalgebraMvPolynomial_5 fun u v => (h u v).trans (le_antisymm k1Impl mvPolynomialInProof).dvd)), fun k h => lq.submoduleEqM (hκ x) (V.mvPolynomialMemSubalgebra p g k) (congrArg _ h),
+      (argumentInProof_518 _ _ _ (hκ x) (V.isAdicCompleteIdeal (cbImpl x)) (subalgebraMvPolynomial_5 fun u v => (h u v).trans (le_antisymm k1Impl mvPolynomialInProof).dvd)), fun k h => lq.submoduleEqM (hκ x) (V.mvPolynomialMemSubalgebra p g k) (congrArg _ h),
       fun i h => lq.submoduleEqM (hκ x) (he i) (congrArg _ h), fun y h => countableLeIntermediateField (hκ x) (hκ y) ((mvPolynomialIdentity_15 _ᵀ _).symm.trans ((congrArg _ h).trans (mvPolynomialIdentity_15 _ _))),
       fun h => ?_⟩, ?_⟩
   · have J := fun φ => canonicalHeights_13.1 (normedSpaceMemS (rangeMemSubring (canonicalHeights_13.2 (V.J (y := aevalIff_2 ι y₀) (y₀ := y₀) p (τ φ) (hz₀ φ)) :) (Real.pi / 2)) :)

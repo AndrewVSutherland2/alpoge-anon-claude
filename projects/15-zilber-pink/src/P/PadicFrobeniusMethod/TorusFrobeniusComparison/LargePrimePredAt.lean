@@ -62,13 +62,13 @@ theorem valuationIdentity_6 (matrixMvPolynomial : ChevalleyGroups.MorGtSubringCo
     ⟨fun i => (congrArg _ (h.1 i)).trans (k.2 i), fun z u => h.2 (z.comp _) ((k.jjImpl z).trans u)⟩
   have n₁ := pull n₀ hm
   have s₀ : y₀ ∈ U.mvPowerSeries_2 := (hm.jjImpl y₀).symm.trans s₁
-  obtain ⟨-, totalDegreeIffEval, existsSubalgebraIsAlgebraic⟩ := toNNRealSubmodule U _ n₁
+  obtain ⟨-, argumentInProof_518, existsSubalgebraIsAlgebraic⟩ := toNNRealSubmodule U _ n₁
   obtain ⟨J, I, ϖ, existsSubalgebraIsAlgebraic⟩ := existsSubalgebraIsAlgebraic φ k natDegreeEqQ (mapDetIsRegularEq π₁ ▸ hIsUnitIdentity_4 :)
   rw [RingHom.comp_assoc] at o ⊢
-  generalize π₁.comp x' = x at o n₁ totalDegreeIffEval existsSubalgebraIsAlgebraic ⊢
+  generalize π₁.comp x' = x at o n₁ argumentInProof_518 existsSubalgebraIsAlgebraic ⊢
   have ixImpl := existsSubalgebraIsAlgebraic.hm.2.1
   obtain ⟨z, sz, rfl, cl⟩ := exists_lift_mem_modPClosure w mvPolynomialSubring e3Impl el existsSubalgebraIsAlgebraic.hm.1 existsSubalgebraIsAlgebraic.hm.2.2.1 (𝒪 := submoduleDep_5 I S (t₀ * padicIntDistinct e F)) s₀ fun b v => by_contra fun c => by
-    obtain ⟨α, E', z', al, padicAlgCl_2, o', valuationEqOne_12⟩ := totalDegreeIffEval S (.inr rk) y₀ s₀ y hy E b o (isUnitInProof_3 w.2.1 w.2.2.1 c)
+    obtain ⟨α, E', z', al, padicAlgCl_2, o', valuationEqOne_12⟩ := argumentInProof_518 S (.inr rk) y₀ s₀ y hy E b o (isUnitInProof_3 w.2.1 w.2.2.1 c)
     obtain ⟨x₁, ε₁, f1, f2, f3Impl, f4, f5⟩ := r.2 M countableMvPolynomial a ha α _ E' (pIntegralAutomorphism_of_congruenceStep al) o'
     obtain ⟨z₁, s, rfl⟩ := EpsPadTheory.yIdentity_15 el eps (κ.elimBound.2 p e.toLoc).2.2.1 w mvPolynomialSubring (fun v => ((κ.elimBound.2 p e.toLoc).2.2.2.2.2.2.1 v).imp
       fun _ => (X.valuationBound _ _).2) padicAlgCl_2 fun i => (congrArg z' (n₁.1 i)).symm.trans (DFunLike.congr_fun f1 _)

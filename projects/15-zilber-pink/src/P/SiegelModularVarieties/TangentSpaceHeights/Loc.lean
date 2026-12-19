@@ -193,14 +193,14 @@ lemma trdegEqCard_6 {𝒰 : Filter ℕ} [𝒰.NeBot] (hU : 𝒰 ≤ atTop) {k : 
     (by simpa only [natAddIdentity] using hx)
   choose finiteIndexInProof_24 hFderivIdentity_2 using fun p j => natAddIdentity_2 (d p j)
   obtain rfl : d = fun p j => ψ (finiteIndexInProof_24 p j) := by ext1 p; ext1 j; exact (hFderivIdentity_2 p j).symm
-  have rangeMeasure : ∀ j, ((xiImpl (fun b j => ψ (z b j)) (fun i b => ψ (matrixLog i b)) j : 𝕂) : G) =
+  have argumentInProof_501 : ∀ j, ((xiImpl (fun b j => ψ (z b j)) (fun i b => ψ (matrixLog i b)) j : 𝕂) : G) =
       φ fun m => xiImpl (fun b j => z b j m) (fun i b => matrixLog i b m) j := by
     rintro (⟨i, b, b'⟩ | p)
     · show (ψ (matrixLog i b) : G) / ψ (matrixLog i b') = φ (matrixLog i b / matrixLog i b')
       rw [natAddIdentity, natAddIdentity, div_eq_mul_inv, ← hi, ← map_mul, ← div_eq_mul_inv]
     · exact natAddIdentity _
-  rw [_root_.funext rangeMeasure] at aevalLeMul
-  exact ⟨matrixLog, I, δ, finiteIndexInProof_24, gp, aevalLeMul, fun p j => by rw [← rangeMeasure, hδ, natAddIdentity], L.ev ψ hψ⟩
+  rw [_root_.funext argumentInProof_501] at aevalLeMul
+  exact ⟨matrixLog, I, δ, finiteIndexInProof_24, gp, aevalLeMul, fun p j => by rw [← argumentInProof_501, hδ, natAddIdentity], L.ev ψ hψ⟩
 def traceEqMul_2 (g : ℕ) (ι R I : Type) : R ⊕ R ⊕ I → Type := Sum.elim (fun _ => Option (Fin g) → ι) (Sum.elim (fun _ => ι) fun _ => Fin 2)
 instance instFintypeInProof {I : Type} : ∀ b, Fintype (traceEqMul_2 g ι R I b) := Sum.rec (fun _ => inferInstanceAs (Fintype (Option (Fin g) → ι)))
   (Sum.rec (fun _ => inferInstanceAs (Fintype ι)) fun _ => inferInstanceAs (Fintype (Fin 2)))
@@ -269,7 +269,7 @@ lemma existsNatGtCard (h0 : submoduleField) (hg : SiegelModularVarieties.GaloisO
     (hd : ∀ m (P : MvPolynomial (Fin g) (S.k m)), P ≠ 0 → P.totalDegree ≤ m →
       ∃ x, @subgroupInProof_4 _ _ _ _ _ _ _ (S.existsNumberFieldFinrank m) f μ (fun b i => z b i m) (S.h m) (t m) x ∧ eval (fun l => x (f (some l))) P ≠ 0) : False := by
   classical
-  have existsNumberFieldFinrank := S.existsNumberFieldFinrank
+  have argumentInProof_468 := S.existsNumberFieldFinrank
   obtain ⟨r, hr⟩ := exists_nat_gt (4 * a * Fintype.card (ι × Z) + 2)
   obtain ⟨matrixLog, I, δ, finiteIndexInProof_24, gp, aevalLeMul, hδ, E⟩ := trdegEqCard_6 (R := Fin r) hU S.φ (fun _ _ => S.commRingCatIdentity) S.charZeroGermEq hμ z
     (fun m => subgroupInProof_4 f μ (fun b i => z b i m) (S.h m) (t m)) (fun _ _ h => ⟨h.1, h.2.1⟩) hd
@@ -308,7 +308,7 @@ lemma logDiscrNonneg_5 (k : snocLast) [NumberField k] : 0 ≤ logDiscr_2 k :=
 theorem finrankOneLeCast_2 (h0 : submoduleField) (hg : SiegelModularVarieties.GaloisOrbitLemmas.ContainsSpecialLinearCardCondition_5) (u1 : U1Impl) (tanInProof : SubfieldDerivationCondition) : MvPolynomialRangeCondition := by
   intro ι Z _ _ g f μ a a0 hμ
   by_contra! H
-  choose k existsNumberFieldFinrank z h c c0 hz hd lt using H
+  choose k argumentInProof_468 z h c c0 hz hd lt using H
   have d1 : ∀ m, (1 : ℝ) ≤ Module.finrank ℚ (k m) := fun m => Nat.one_le_cast.2 Module.finrank_pos
   have analyticAtInProof := fun m => logDiscrNonneg_5 (k m)
   have key : ∀ m : ℕ, 2 + 2 * c m ≤ h m ∧ (m + 1) * (logDiscr_2 (k m) + Module.finrank ℚ (k m)) ≤ h m := fun m => by
@@ -317,7 +317,7 @@ theorem finrankOneLeCast_2 (h0 : submoduleField) (hg : SiegelModularVarieties.Ga
     have := mul_nonneg (Nat.cast_nonneg (α := ℝ) m) (add_nonneg (analyticAtInProof m) (zero_le_one.trans (d1 m)))
     constructor <;> nlinarith [d1 m, analyticAtInProof m, c0 m]
   have pos : ∀ m, 0 < h m := fun m => by linarith [(key m).1, c0 m]
-  refine existsNatGtCard h0 hg u1 tanInProof ⟨hyperfilter ℕ, k, existsNumberFieldFinrank, h, pos, squeeze_zero (fun m => div_nonneg (by linarith [d1 m, analyticAtInProof m]) (pos m).le)
+  refine existsNatGtCard h0 hg u1 tanInProof ⟨hyperfilter ℕ, k, argumentInProof_468, h, pos, squeeze_zero (fun m => div_nonneg (by linarith [d1 m, analyticAtInProof m]) (pos m).le)
     (fun m => ?_) (tendsto_one_div_add_atTop_nhds_zero_nat.mono_left Nat.hyperfilter_le_atTop)⟩ Nat.hyperfilter_le_atTop hμ
     (fun b i m => z m b i) (2 * a) (by linarith) (fun b i m => ?_) _ (fun m => ?_) hd
   · rw [div_le_div_iff₀ (pos m) (by positivity)]; linarith [(key m).2]

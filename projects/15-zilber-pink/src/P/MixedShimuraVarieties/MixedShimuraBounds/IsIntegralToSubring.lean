@@ -85,7 +85,7 @@ theorem supportEqUpdate {κ μ : Type} [Fintype κ] [Fintype μ] (b : IsLarge R)
   exact addSubmonoidImp b (h := logDet.ex (h := logDet.depGt (h := h1) (h' := logDet.depGt (h := h2) (h' := h3))))
 theorem oneNeZeroIsHomogeneousOne {g r M : ℕ} {𝒯} {x y : OptimalSubvarieties.elimAddCases g r M → ℂ} (h : ∀ k, x k ≠ 0 → y k ≠ 0) (o : OptimalSubvarieties.subalgebraMvPolynomial 𝒯 x) : OptimalSubvarieties.subalgebraMvPolynomial 𝒯 y :=
   ⟨o.1.imp fun _ u => ⟨u.1, Finset.prod_ne_zero_iff.2 fun c m => h _ (Finset.prod_ne_zero_iff.1 u.2 c m)⟩, fun i => (o.2 i).imp fun _ => h _⟩
-theorem isIntegralToSubring (submoduleInProof_8 : OptimalSubvarieties.MBImpl) (idealIdentity : MixedSiegelBounds.SubringSubCondition_2) (eq : MixedSiegelBounds.SubringMvPolynomialCondition_2) (ht : MixedSiegelBounds.SubringLieCondition) (al : PureShimuraBounds.MatrixNatCastNatAbsTheory.IntermediateFieldContainsSpecial) : UniformBoundsGeneralPosition := fun g M lv r R finiteTypeEqSpec 𝔥 T ad sz => by
+theorem isIntegralToSubring (argumentInProof_510 : OptimalSubvarieties.MBImpl) (idealIdentity : MixedSiegelBounds.SubringSubCondition_2) (eq : MixedSiegelBounds.SubringMvPolynomialCondition_2) (ht : MixedSiegelBounds.SubringLieCondition) (al : PureShimuraBounds.MatrixNatCastNatAbsTheory.IntermediateFieldContainsSpecial) : UniformBoundsGeneralPosition := fun g M lv r R finiteTypeEqSpec 𝔥 T ad sz => by
   have addLePow_2 : MixedSiegelBounds.subringInProof 6 g M := lv.mono (by norm_num) le_rfl
   have m1 : M ≤ R := (SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1
   have b : IsLarge R := ((MixedSiegelBounds.subringInProof.factorialBound g).E 8).mono (lv.le.trans m1)
@@ -95,7 +95,7 @@ theorem isIntegralToSubring (submoduleInProof_8 : OptimalSubvarieties.MBImpl) (i
   obtain ⟨μ, μ1, ρ, 𝒢, pr, ar, fb⟩ := ht g M lv r R finiteTypeEqSpec 𝔥 T ad sz
   rw [fb]
   rintro _ _ _ z' e ⟨T', ⟨t1, t2⟩, s, s0, rfl⟩
-  have o := (submoduleInProof_8 g r M _ _ (idealIdentity g M addLePow_2).good).off T' t1
+  have o := (argumentInProof_510 g r M _ _ (idealIdentity g M addLePow_2).good).off T' t1
   obtain ⟨c, c0⟩ := o.2 none
   obtain ⟨𝓔, q1Impl, q2Impl⟩ := eq g M addLePow_2 r R finiteTypeEqSpec (none, c)
   have : mulIdentity (cardGt b) M 0 := ⟨m1⟩

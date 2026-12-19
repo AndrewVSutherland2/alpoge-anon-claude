@@ -70,10 +70,10 @@ theorem subalgebraGtMul (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCond
   rw [add_zero] at this
   exact fun O o π u => (this O o π u).mono (mul_one 1).le
 
-theorem polynomialIdentity (subMembership : UniformBounds.SubringSubCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (isHomogeneousIdentity : subringInProof_4 z D) {T : Finset K} (hT : ∀ O, (∀ t ∈ T, t ∈ O) → μ O = 1) (lw : Lw D μ w) :
+theorem polynomialIdentity (argumentInProof_508 : UniformBounds.SubringSubCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (isHomogeneousIdentity : subringInProof_4 z D) {T : Finset K} (hT : ∀ O, (∀ t ∈ T, t ∈ O) → μ O = 1) (lw : Lw D μ w) :
     ∃ ν v, (∀ O, 0 < ν O) ∧ AddSubgroupEncardCondition k ν ∧ Lw D ν v ∧ ∀ m, submoduleInProof_30 D ν m ≤ submoduleInProof_30 D μ m := by
   obtain ⟨analyticAtInProof, y, g, ty, g0Impl, h⟩ := lw
-  obtain ⟨v, argumentInProof_399, G, EvalEvalCondition, hG⟩ := aevalEqU uniformBounds_4 subMembership isHomogeneousIdentity hT analyticAtInProof ty g0Impl fun a q => (zModIff uniformPoints_9 isHomogeneousIdentity).1 (h a q)
+  obtain ⟨v, argumentInProof_399, G, EvalEvalCondition, hG⟩ := aevalEqU uniformBounds_4 argumentInProof_508 isHomogeneousIdentity hT analyticAtInProof ty g0Impl fun a q => (zModIff uniformPoints_9 isHomogeneousIdentity).1 (h a q)
   obtain ⟨ν, hEquiv_2⟩ : ∃ ν : ValuationSubring K → ℕ, (fun O => if μ O = 0 then v else μ O) = ν := ⟨_, rfl⟩
   have k1Impl : ∀ O, 0 < ν O ∧ (μ O = 0 ∨ ν O = μ O) := fun O => by
     rw [← hEquiv_2]
@@ -93,10 +93,10 @@ theorem low (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (unif
   · exact .inr (triv aMemIntermediateField al (.inr ⟨a singleMembership, fun a p b q => (zModIff uniformPoints_9 isHomogeneousIdentity).2 (subalgebraGtMul uniformBounds_4 isHomogeneousIdentity ((zModIff uniformPoints_9 isHomogeneousIdentity).1 p) ((zModIff uniformPoints_9 isHomogeneousIdentity).1 q))⟩))
   · exact (Classical.em (submoduleInProof_30 D μ w = ⊥)).elim (fun n0 => .inr (triv aMemIntermediateField al (.inl n0))) fun n0 => .inl (c analyticAtInProof n0 al)
 
-theorem coeffNeZero_8 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (subMembership : UniformBounds.SubringSubCondition) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (canonicalHeights_17 : UniformPoints.C.LogFinrankCondition) (all : UniformPoints.C.ModelSpecCondition_3) (uniformPoints_44 : UniformPoints.C.CardSubmoduleCondition_4) (isHomogeneousIdentity : subringInProof_4 z D) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K)
+theorem coeffNeZero_8 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (canonicalHeights_17 : UniformPoints.C.LogFinrankCondition) (all : UniformPoints.C.ModelSpecCondition_3) (uniformPoints_44 : UniformPoints.C.CardSubmoduleCondition_4) (isHomogeneousIdentity : subringInProof_4 z D) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K)
     {T : Finset K} (hT : ∀ O, (∀ t ∈ T, t ∈ O) → μ O = 1) (al : Algebra.IsAlgebraic (UniformPoints.IsTranscendenceBasisAtTopTheory.insertDistinct_2 D μ w) K) (hm : 2 ^ 2 ^ (n + 12) ≤ m) : UniformPoints.IsTranscendenceBasisAtTopTheory.insertDistinct_2 D μ m = ⊤ := by
   rcases low uniformBounds_4 uniformPoints_9 isHomogeneousIdentity aMemIntermediateField ⟨T, fun O _ => hT O⟩ al with lw | t
-  · obtain ⟨ν, v, a, b, c, d⟩ := polynomialIdentity subMembership uniformBounds_4 uniformPoints_9 isHomogeneousIdentity hT lw
+  · obtain ⟨ν, v, a, b, c, d⟩ := polynomialIdentity argumentInProof_508 uniformBounds_4 uniformPoints_9 isHomogeneousIdentity hT lw
     have g := monoPowLePowLeft (SetLike.coe_subset_coe.2 (d m)) (top vEqZero evalEqSum uniformPoints_9 canonicalHeights_17 all uniformPoints_44 isHomogeneousIdentity aMemIntermediateField a b c hm)
     rw [totalDegreeEqAeval uniformPoints_9 isHomogeneousIdentity]
     simpa only [AdjoinDerivationCondition, SetLike.mem_coe] using g
@@ -106,10 +106,10 @@ omit [CharZero k] in
 theorem fieldIdentity (fg : (⊤ : IntermediateField k K).FG) (tendstoGtAtTop_2 : IsTranscendenceBasis k z) (du : (Matrix.of fun i j => D i (z j)) = 1) : subringInProof_4 z D :=
   ⟨fg, tendstoGtAtTop_2, fun a b => by rw [← Matrix.one_apply, ← du, Matrix.of_apply]⟩
 
-theorem evalEqSuccAbove (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (subMembership : UniformBounds.SubringSubCondition) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (canonicalHeights_17 : UniformPoints.C.LogFinrankCondition) (all : UniformPoints.C.ModelSpecCondition_3) (uniformPoints_44 : UniformPoints.C.CardSubmoduleCondition_4) : UniformPoints.C.CountGeneralPositionCondition := by
+theorem evalEqSuccAbove (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (uniformBounds_4 : UniformBounds.SubmoduleSubalgebraCondition) (uniformPoints_9 : UniformPoints.C.SubmoduleSubalgebraCondition_2) (canonicalHeights_17 : UniformPoints.C.LogFinrankCondition) (all : UniformPoints.C.ModelSpecCondition_3) (uniformPoints_44 : UniformPoints.C.CardSubmoduleCondition_4) : UniformPoints.C.CountGeneralPositionCondition := by
   intro n k K _ _ _ _ z D fg aMemIntermediateField tendstoGtAtTop_2 du μ T hT hl m hm
   obtain ⟨l, al⟩ := hl
-  refine coeffNeZero_8 vEqZero subMembership evalEqSum uniformBounds_4 uniformPoints_9 canonicalHeights_17 all uniformPoints_44 (fieldIdentity fg tendstoGtAtTop_2 du) aMemIntermediateField hT al (le_of_eq_of_le ?_ (ge_iff_le.1 hm))
+  refine coeffNeZero_8 vEqZero argumentInProof_508 evalEqSum uniformBounds_4 uniformPoints_9 canonicalHeights_17 all uniformPoints_44 (fieldIdentity fg tendstoGtAtTop_2 du) aMemIntermediateField hT al (le_of_eq_of_le ?_ (ge_iff_le.1 hm))
   with_reducible_and_instances rfl
 
 end UniformPoints.TrivExistsAndLeftTheory.C

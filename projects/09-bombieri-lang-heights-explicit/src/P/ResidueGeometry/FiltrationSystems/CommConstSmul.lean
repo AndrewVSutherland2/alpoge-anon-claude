@@ -117,9 +117,9 @@ theorem sumEqGaussianReal {J : Type} [Fintype J] (C : MeasurableSpaceMeasureFinC
   have measurableGtENNReal : ∀ i, Measurable (X i) := by rintro (_ | j) <;> simp only [X, Option.elim] <;> fun_prop
   have cone : ∀ a : Option J → ℝ≥0, ∃ v : ℝ≥0, μ.map (fun q => ∑ i, (a i : ℝ) * X i q) = gaussianReal 0 v := by
     intro a
-    obtain ⟨g, eg, subMembership⟩ := subMembershipEqSpan_2 C hf hx fun j => a (some j)
+    obtain ⟨g, eg, argumentInProof_508⟩ := subMembershipEqSpan_2 C hf hx fun j => a (some j)
     have normal := h (fun j => a (some j)) (a none)
-    rw [SubMatrixLowRelEqCases, ← subMembership, subMembershipEqAdd measurableSetReal (by fun_prop) eg] at normal
+    rw [SubMatrixLowRelEqCases, ← argumentInProof_508, subMembershipEqAdd measurableSetReal (by fun_prop) eg] at normal
     exact ⟨_, by simpa only [Fintype.sum_option, X, Option.elim, add_comm] using normal⟩
   have matrixLog : ∀ j k, ∫ q, q.1 j * q.1 k ∂μ = conePairing (x j) (x k) := fun j k => by
     rw [← integralEqMatrix C hf hx, ← fst, integral_map (by fun_prop) (by fun_prop)]
@@ -144,9 +144,9 @@ theorem measureIdentity_21 {J : Type} [Fintype J] (C : MeasurableSpaceMeasureFin
     C.ν = Measure.pi fun j => gaussianReal 0 (radius (x j) ^ 2).toNNReal := by
   have := isProbabilityMeasureInProof_5 C (h 0).eNNRealLeMetric
   refine measureIdentity_42 _ _ fun c => (sumEqGaussianReal_2 C.ν (fun a => ?_) c).trans ?_
-  · obtain ⟨g, eg, subMembership⟩ := subMembershipEqSpan_2 C hf hx a
+  · obtain ⟨g, eg, argumentInProof_508⟩ := subMembershipEqSpan_2 C hf hx a
     have normal := h a
-    rw [SubMatrixLowRelEqCases, ← subMembership, C.subMembershipIdentity_6, Measure.map_congr eg] at normal
+    rw [SubMatrixLowRelEqCases, ← argumentInProof_508, C.subMembershipIdentity_6, Measure.map_congr eg] at normal
     exact ⟨_, normal⟩
   · have diag : ∀ j, ∑ k, c j * c k * conePairing (x j) (x k) = c j ^ 2 * radius (x j) ^ 2 := fun j => by
       rw [Finset.sum_eq_single_of_mem j (Finset.mem_univ j) fun k _ hk => by rw [supportIdentity j k hk.symm, mul_zero],
@@ -158,8 +158,8 @@ theorem commConstSmul {V V' z : L2Filtration L} (o : L2Filtration.IsOpposite V V
     (h : ∀ a b : ℝ≥0, SubMatrixLowRelEqCases (a • z ⊞₂ b • V)) (c : ℝ≥0) : SubMatrixLowRelEqCases (z ⊞₂ c • V') := by
   have comm : L2Filtration.TopComapBoundConstData (fun _ : Unit => V) fun _ => V' := ⟨fun _ => o, fun _ _ => ⟨o.constSmul, o.constSmulConst⟩⟩
   obtain ⟨C, coord, comapBound⟩ := comm.cellIff
-  obtain ⟨f, efImpl, subMembership, nBound_8⟩ := L2Filtration.univLeAdd C coord ()
-  obtain ⟨μ, _, -, measurableSetReal, law⟩ := sumEqGaussianReal C (x := fun _ => V) (f := fun _ => f) (fun _ => efImpl) (fun _ => subMembership)
+  obtain ⟨f, efImpl, argumentInProof_508, nBound_8⟩ := L2Filtration.univLeAdd C coord ()
+  obtain ⟨μ, _, -, measurableSetReal, law⟩ := sumEqGaussianReal C (x := fun _ => V) (f := fun _ => f) (fun _ => efImpl) (fun _ => argumentInProof_508)
     (fun a => comapBound _ fun _ => k a) fun a b => by simpa using h b (a ())
   have eg : ⇑((c : ℝ) • -f) =ᵐ[C.ν] fun q => ∑ j, -(c : ℝ) * q j := by
     filter_upwards [Lp.coeFn_smul (c : ℝ) (-f), Lp.coeFn_neg f, efImpl] with q h₁ h₂ h₃

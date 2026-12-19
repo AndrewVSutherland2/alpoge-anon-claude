@@ -100,16 +100,16 @@ theorem rangeEqIdeal [IsDedekindDomain A] [IsAlgClosed k] [Algebra P B] [Algebra
   simp only [hy2] at key
   let g := algebraMap P S (f i)
   replace key : ∀ p, _ = e 0 g * _ + e 1 g * _ := key
-  have mapDomainEqDegree := fun p => (IsScalarTower.algebraMap_apply P S k p).symm
-  have hg : algebraMap S k g = 0 := (mapDomainEqDegree _).trans (hf i)
+  have argumentInProof_483 := fun p => (IsScalarTower.algebraMap_apply P S k p).symm
+  have hg : algebraMap S k g = 0 := (argumentInProof_483 _).trans (hf i)
   have hd : ∀ l, algebraMap S k (e l g) = 0 := by
     refine Fin.forall_fin_two.mpr ⟨?_, ?_⟩
     · have := congr(algebraMap S k $(key (y i.succ)))
       rw [updateIdentity_24 y hab, updateEqZero y hab.symm] at this
-      simpa [mapDomainEqDegree, hJImpl, hr] using this
+      simpa [argumentInProof_483, hJImpl, hr] using this
     · have := congr(algebraMap S k $(key (y 0)))
       rw [update_eq_self, updateEqZero y hab] at this
-      simpa [mapDomainEqDegree, hJImpl, hr] using this
+      simpa [argumentInProof_483, hJImpl, hr] using this
   have hH := matrixNeZero_11 (k := k) e4 (fun l => e l g) fun D hD => by
     have := hN (D.compAlgebraMap P) (fun j => ?_) fun p => ?_
     · exact e4.ext _ D fun l => congr($this _)
@@ -119,7 +119,7 @@ theorem rangeEqIdeal [IsDedekindDomain A] [IsAlgClosed k] [Algebra P B] [Algebra
       · rw [← hy1 j hj, e3Impl _ (Fin.succ_ne_zero _) (by simpa using hj), D.map_zero]
     · change D (algebraMap P S _) = 0
       rw [key]; simp [Algebra.smul_def, hd, hD]
-  obtain ⟨T, _, _, φ, ρ, z, m, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := toRingHomEqAssociated e4 (IsScalarTower.toAlgHom A S k) g hg hd hH c hc0 (by
+  obtain ⟨T, _, _, φ, ρ, z, m, t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := toRingHomEqAssociated e4 (IsScalarTower.toAlgHom A S k) g hg hd hH c hc0 (by
     let K := Ideal.span (insert g (.range fun l => e l g))
     have hK : Ideal.span {g} ≤ K := Ideal.span_mono (by simp)
     have : Ideal.span (.range δ) ≤ RingHom.ker ((Ideal.Quotient.factorₐ A hK).comp ψ) := by
@@ -136,10 +136,10 @@ theorem rangeEqIdeal [IsDedekindDomain A] [IsAlgClosed k] [Algebra P B] [Algebra
   let χ := Ideal.Quotient.liftₐ (Ideal.span {g}) (IsScalarTower.toAlgHom A S k)
     (Ideal.span_le (I := RingHom.ker (algebraMap S k)).mpr (by rintro _ rfl; exact hg))
   refine ⟨m, ?_⟩
-  convert natDegreeIdentity g ψ e1 χ φ ρ z (π ^ m) t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel using 1
+  convert natDegreeIdentity g ψ e1 χ φ ρ z (π ^ m) t1 t2 t3Impl univPiFinset argumentInProof_482 using 1
   ext b
   obtain ⟨p, rfl⟩ := logHeightLeFinrank b
-  rw [RingHom.mem_ker, RingHom.mem_ker, AlgHom.comp_apply, e2, ← IsScalarTower.algebraMap_apply, ← mapDomainEqDegree]
+  rw [RingHom.mem_ker, RingHom.mem_ker, AlgHom.comp_apply, e2, ← IsScalarTower.algebraMap_apply, ← argumentInProof_483]
   rfl
 
 end formallyUnramifiedIdeal_3

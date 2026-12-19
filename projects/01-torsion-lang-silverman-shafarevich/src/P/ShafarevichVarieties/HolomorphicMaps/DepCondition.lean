@@ -76,17 +76,17 @@ theorem depCondition_5 : BinaryPolynomialSourceConditionSub → ContinuousOnDepC
   choose l hl using hx
   have hθ : ∀ t ∈ O, ∀ v, (matrixInProof_100 (b t) ∘ₗ l t) v = matrixInProof_100 (b t) ((K t).flipCondition (μ t v)) := fun t ht v => by
     rw [LinearMap.comp_apply, hl t ht v]
-  have evalEqZero_3 : NormedAddCommGroupNormedSpaceInner O (fun t => (K t).P) (fun t v => (K t).flipCondition (μ t v)) (fun t v => (K t).flipCondition_2 (μ t v)) K₀.P e e' :=
+  have argumentInProof_464 : NormedAddCommGroupNormedSpaceInner O (fun t => (K t).P) (fun t v => (K t).flipCondition (μ t v)) (fun t v => (K t).flipCondition_2 (μ t v)) K₀.P e e' :=
     ⟨hm.isOpen, hCompletion, fun t _ => mulIdentity_5 t, iso,
       fun t ht => h.ModelSpecCondition n V G (Z t) (K t) Z₀ K₀ (Φ ⟨t, ht⟩) (hV ⟨t, ht⟩).1 (e t) (e' t) (he t ht) (heImpl t ht) (hm.cls ⟨t, ht⟩),
       v2 n V G Z₀ K₀ B O Z K Φ μ 𝓢 e e' hm hp, fun t ht v => (flipCondition t ht v).2.2.2.1, fun t ht v => (flipCondition t ht v).2.2.2.2.1,
       v3 n V G Z₀ K₀ B O Z K Φ μ 𝓢 e e' hm hp⟩
-  have mapsToIdentity := h.matrixCondition_14 B K₀.S K₀.P O (fun t => (K t).S) (fun t => (K t).P) (fun t v => (K t).flipCondition (μ t v))
-    (fun t v => (K t).flipCondition_2 (μ t v)) e e' K₀.finrankLeMinpoly b b₀ evalEqZero_3 fr packInProof (fun t => matrixInProof_100 (b t) ∘ₗ l t) hθ fun s hs =>
+  have argumentInProof_484 := h.matrixCondition_14 B K₀.S K₀.P O (fun t => (K t).S) (fun t => (K t).P) (fun t v => (K t).flipCondition (μ t v))
+    (fun t v => (K t).flipCondition_2 (μ t v)) e e' K₀.finrankLeMinpoly b b₀ argumentInProof_464 fr packInProof (fun t => matrixInProof_100 (b t) ∘ₗ l t) hθ fun s hs =>
       ⟨‖LinearMap.toContinuousLinearMap (l s)‖, fun v => by
         have := (LinearMap.toContinuousLinearMap (l s)).le_opNorm v
         rwa [LinearMap.coe_toContinuousLinearMap', hl s hs v] at this⟩
-  have w := mapsToIdentity.wt t₀ ht₀ v₀
+  have w := argumentInProof_484.wt t₀ ht₀ v₀
   rw [hθ t₀ ht₀ v₀] at w
   exact w
 

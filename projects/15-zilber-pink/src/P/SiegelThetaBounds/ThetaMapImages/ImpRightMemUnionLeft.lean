@@ -131,10 +131,10 @@ theorem subfieldHcoordEach {x : Fin n → K} {Φ : Finset K} (hX : IsLarge X) (l
   have h1 := fun ψ h => (h1Impl ψ h).imp_right subringInProof_5.inrFIff
   have h2 := fun b h => (h2' b h).inrFIff
   refine ⟨_, _, N, A₁, Finset.subset_union_right, inlInr_2, ⟨A0Impl, z1Impl.trans (rBound 1 Y), z2Impl.trans (rBound 1 Y),
-    (Finset.card_union_le _ _).trans (expIdentity_5 (hX.mono hXLeY))⟩, h1Impl, h2', fun a => (H a).imp fun t mapDomainEqDegree => ⟨?_, fun i => (mapDomainEqDegree.2 i).up 1⟩⟩
-  replace mapDomainEqDegree := mapDomainEqDegree.1
+    (Finset.card_union_le _ _).trans (expIdentity_5 (hX.mono hXLeY))⟩, h1Impl, h2', fun a => (H a).imp fun t argumentInProof_483 => ⟨?_, fun i => (argumentInProof_483.2 i).up 1⟩⟩
+  replace argumentInProof_483 := argumentInProof_483.1
   have sp : InjInjectivePadicValNatData x t (Ψ ∪ Φ) Ψ (B ∪ Finset.image (mvPolynomialInProof_8 x F / ·) (Φ ∪ Φ.biUnion fun φ => (s φ).image (· - φ))) := fun L _ j ι h => by
-    obtain ⟨f1, f2⟩ | ⟨ψ, m, ψ', m', b, submoduleInProof_8, e⟩ := mapDomainEqDegree.oneLtLog L j ι h
+    obtain ⟨f1, f2⟩ | ⟨ψ, m, ψ', m', b, submoduleInProof_8, e⟩ := argumentInProof_483.oneLtLog L j ι h
     · by_cases f : ∀ φ ∈ Φ, ι (j φ) = j φ
       · exact .inl ⟨fun ψ h => (Finset.mem_union.1 h).elim (f1 ψ) (f ψ), f2⟩
       obtain ⟨φ, m, ne⟩ : ∃ φ ∈ Φ, ι (j φ) ≠ j φ := by simpa using f
@@ -143,10 +143,10 @@ theorem subfieldHcoordEach {x : Fin n → K} {Φ : Finset K} (hX : IsLarge X) (l
         (Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨φ, m, Finset.mem_image_of_mem _ hr⟩))), ?_⟩
       rw [map_div₀, map_sub, e, mul_div_cancel₀ _ (sub_ne_zero.2 ne)]
     · exact .inr ⟨ψ, Finset.mem_union_left _ m, ψ', m', b, Finset.mem_union_left _ submoduleInProof_8, e⟩
-  refine ⟨fun i => Finset.mem_union_left _ (mapDomainEqDegree.mem i), mapDomainEqDegree.int, fun L _ j ι h => (sp L j ι h).imp_right
+  refine ⟨fun i => Finset.mem_union_left _ (argumentInProof_483.mem i), argumentInProof_483.int, fun L _ j ι h => (sp L j ι h).imp_right
     fun ⟨ψ, m, ψ', m', h⟩ => ⟨ψ, m, ψ', Finset.mem_union_left _ m', h⟩, fun L _ _ j 𝒪 z A c φ m => ?_⟩
-  have M := mapDomainEqDegree.ord L j 𝒪 z A (c.mono inlInr_2 dvd_rfl (fun i => ⟨i, rfl⟩) Finset.subset_union_left)
-  have az : ∀ O ∈ 𝒪, ∀ b ∈ subringInProof_15 x, j b ∈ O := fun O o b hb => aMemO.1 hb (O.comap j) (mapDomainEqDegree.int _ (fun k =>
+  have M := argumentInProof_483.ord L j 𝒪 z A (c.mono inlInr_2 dvd_rfl (fun i => ⟨i, rfl⟩) Finset.subset_union_left)
+  have az : ∀ O ∈ 𝒪, ∀ b ∈ subringInProof_15 x, j b ∈ O := fun O o b hb => aMemO.1 hb (O.comap j) (argumentInProof_483.int _ (fun k =>
     O.mem_of_valuation_le_one _ ((c.t1 O o k).trans (pow_le_one' (c.z1Impl O o) _)))
       (show j _ ∈ O by rw [map_inv₀, map_natCast]; exact c.submoduleMatrix O o))
   refine (Finset.mem_union.1 m).elim (M φ) fun m' => c.u4 φ m (fun O o z1Impl g integrableGt fx => (sp L j g fx).elim (·.1 φ m)
@@ -213,7 +213,7 @@ theorem mvPolynomialInProof_975 (hX : IsLarge X) (toExtInProof : n + 1 ≤ X) (l
       (adjoinIffIdeal hX hF).mono (by omega)⟩, fun p m => (hP' p m).imp_right fun h => by
         simpa using ((az _ (h.mono ZY)).natDegreeNeEval (hY.E 1) (a2.mono (by omega)) 1 (-1) (expIdentity_5 hY) (expIdentity_5 hY)).mono logLeMul,
       fun ψ m => (hΨ ψ m).imp_right fun h => (az ψ h).mono (by omega)⟩, fun b h => (az b (hB b h)).mono (by omega), fun a => ?_⟩
-  obtain ⟨t, mapDomainEqDegree, smImpl⟩ := H a
+  obtain ⟨t, argumentInProof_483, smImpl⟩ := H a
   obtain ⟨p, mp, valuationBound⟩ := P.exists_max_image a ⟨y, a3⟩
   obtain ⟨T, T1, hT⟩ := elimIdentity_39 p t
   have sz : ∀ i, subringInProof_5 T (((A₁ ^ hMap_9.rtImpl Y * A₁) ^ hMap_9.rtImpl (E 1 (E 1 (E 1 Y))) * μ : ℕ) * x i) (E 1 (E 1 (E 1 (E 1 Y)))) := fun i => by
@@ -226,18 +226,18 @@ theorem mvPolynomialInProof_975 (hX : IsLarge X) (toExtInProof : n + 1 ≤ X) (l
       simp only [Option.elim]; push_cast; ring
     · convert ((smImpl i).up 1).natDegreeNeEval (hY.E 1) q (A₁ ^ hMap_9.rtImpl Y : ℕ) 0 ((Nat.le_mul_of_pos_right _ A0Impl).trans u1) (Nat.zero_le _) using 1
       simp only [Option.elim]; push_cast; ring
-  refine ⟨T, ⟨(hT (· ∈ Ω)).2 ⟨s1 p mp, fun i => s2 _ (mapDomainEqDegree.mem i)⟩, fun O o h => ?_, fun L _ j ι h => ?_, fun L _ _ j 𝒪 z A c => ?_⟩, sz⟩
+  refine ⟨T, ⟨(hT (· ∈ Ω)).2 ⟨s1 p mp, fun i => s2 _ (argumentInProof_483.mem i)⟩, fun O o h => ?_, fun L _ j ι h => ?_, fun L _ _ j 𝒪 z A c => ?_⟩, sz⟩
   · obtain ⟨o, o'⟩ := (hT (· ∈ O)).1 o
-    have := mapDomainEqDegree.int O o' (aMembership_23 h nonUnitalSubalgebra (dvd_mul_left _ _))
+    have := argumentInProof_483.int O o' (aMembership_23 h nonUnitalSubalgebra (dvd_mul_left _ _))
     exact hA O.toSubring this ((subalgebraInclusion_2 (S := O.toSubring) (aMemO.1 (hP p mp).2 O this)).1 o)
       (aMembership_23 (A := O) h nonUnitalSubalgebra (dvd_mul_right _ _))
   · obtain ⟨h, h'⟩ := (hT fun b => ι (j b) = j b).1 h
-    refine (mapDomainEqDegree.oneLtLog L j ι h').imp (fun ⟨f1, f2⟩ => ?_) fun ⟨ψ, m, ψ', m', h⟩ => ⟨ψ, s2 _ m, ψ', s2 _ m', h⟩
+    refine (argumentInProof_483.oneLtLog L j ι h').imp (fun ⟨f1, f2⟩ => ?_) fun ⟨ψ, m, ψ', m', h⟩ => ⟨ψ, s2 _ m, ψ', s2 _ m', h⟩
     have f3Impl : ∀ q ∈ P, ι (j q) = j q := fun q m => (differentiableOnGtEval q m p mp).elim (fun e => by rw [e, h]) fun d =>
       (subalgebraInclusion_2 (S := ((ι : L →+* L).comp j).eqLocus j) (f1 _ d)).2 h
     have f4 := hA (((ι : L →+* L).comp j).eqLocus j) f2 (f3Impl y a3) (show ι (j _) = j _ by simp)
     exact ⟨(cs fun ψ => ι (j ψ) = j ψ).2 ⟨aevalMemAdjoin _ f4 F, f3Impl, f1⟩, f4⟩
-  have M := mapDomainEqDegree.ord L j 𝒪 z A (c.mono nonUnitalSubalgebra (dvd_mul_left _ _) (fun i => ⟨i.succ, (congrFun T1 i).symm⟩) s2)
+  have M := argumentInProof_483.ord L j 𝒪 z A (c.mono nonUnitalSubalgebra (dvd_mul_left _ _) (fun i => ⟨i.succ, (congrFun T1 i).symm⟩) s2)
   have hImpRight : ∀ q ∈ P, ProjectiveVarietiesCondition j 𝒪 z (a q) q := fun q m => c.u1 q (s1 q m) fun O o => by
     have l := ((hT fun b => O.valuation (j b) ≤ O.valuation z ^ a b).1 (c.t1 O o)).1.trans
       (pow_le_pow_of_le_one zero_le (c.z1Impl O o) (valuationBound q m))
@@ -280,25 +280,25 @@ theorem _root_.PureShimuraBounds.IdealMvPolynomialCondition_6.mono : PureShimura
   obtain ⟨M, mulBoundInProof_3⟩ : ∃ M, M = A₁ ^ hMap_9.rtImpl Z := ⟨_, rfl⟩
   have isLeftIsRight : 0 < N * M := mulBoundInProof_3 ▸ mul_pos inlInr_2 (pow_pos A0Impl _)
   refine ⟨Ψ, _, (E 1 (E 1 Z)).factorial, sub, isLeftIsRight, Nat.factorial_pos _, mulBoundInProof_3 ▸ le_trans (expIdentity_5 hZImpl) l1, le_trans (expIdentity_5 ((hZImpl.E 1).E 1)) l,
-    powMemAddSubmonoid.trans analyticAtInProof, fun ψ m => (hΨ ψ m).imp_right (·.mono analyticAtInProof), fun a => (H a).imp fun t ⟨mapDomainEqDegree, smImpl⟩ => ?_⟩
-  have aMembership : ∀ b ∈ subringInProof_15 x, b ∈ subringInProof_12 t := fun b h => aMemO_2.2 fun O o r => aMemO.1 h O (mapDomainEqDegree.int O o (by simpa using r (N : ℚ)⁻¹))
+    powMemAddSubmonoid.trans analyticAtInProof, fun ψ m => (hΨ ψ m).imp_right (·.mono analyticAtInProof), fun a => (H a).imp fun t ⟨argumentInProof_483, smImpl⟩ => ?_⟩
+  have aMembership : ∀ b ∈ subringInProof_15 x, b ∈ subringInProof_12 t := fun b h => aMemO_2.2 fun O o r => aMemO.1 h O (argumentInProof_483.int O o (by simpa using r (N : ℚ)⁻¹))
   have sz : ∀ b ∈ Ψ ∪ B, subringInProof_5 t ((N * M : ℕ) * b) (E 1 (E 1 Z)) := fun b h => by
     rw [Nat.cast_mul, mul_assoc, mulBoundInProof_3, Nat.cast_pow]
     exact ((subringInProof_168 hZImpl z1Impl).up 1).mul (hZImpl.E 1) (mulIdentityCard _ _ K t x b Z A₁ hZImpl ((Fintype.card_fin n).trans_le hInlEqBy_3) A0Impl z2Impl smImpl
       ((Finset.mem_union.1 h).elim (fun h => (hΨ b h).2) (hB b)))
   have az := fun b h => (sz b h).inrFIff
   have hMemUnionLeftIdentity_3 := fun ψ m => az ψ (Finset.mem_union_left _ m)
-  refine ⟨⟨algebraicIndependent_9 hx fun i => aMembership _ (subringMembership_6 x i), mapDomainEqDegree.mem, hMemUnionLeftIdentity_3, fun L _ _ _ j => ?_⟩, fun ψ m => (sz ψ (Finset.mem_union_left _ m)).mono l2Impl⟩
+  refine ⟨⟨algebraicIndependent_9 hx fun i => aMembership _ (subringMembership_6 x i), argumentInProof_483.mem, hMemUnionLeftIdentity_3, fun L _ _ _ j => ?_⟩, fun ψ m => (sz ψ (Finset.mem_union_left _ m)).mono l2Impl⟩
   have he : ∀ ι : L ≃+* L, (∀ i, ι (j (t i)) = j (t i)) → ∀ ψ ∈ Ψ, (ι ^ (E 1 (E 1 Z)).factorial) (j ψ) = j ψ := fun ι h ψ m => by
     obtain ⟨s, s0, -, hs⟩ := existsCardSubring (sz ψ (Finset.mem_union_left _ m))
     have := mapsToIdentity (s.image j) (fun i => Finset.mem_image.2 (hs L j (ι ^ i) fun k => powEqU_2 (h k) i)) (Finset.card_image_le.trans s0)
     rw [map_mul j, map_natCast j, map_mul, map_natCast] at this
     exact mul_left_cancel₀ (Nat.cast_ne_zero.2 isLeftIsRight.ne') this
-  refine ⟨fun ι h => ⟨he ι h, (mapDomainEqDegree.oneLtLog L j ι h).imp And.left fun ⟨ψ, m, ψ', m', b, hb, e⟩ => ⟨ψ, m, ψ', m', _,
+  refine ⟨fun ι h => ⟨he ι h, (argumentInProof_483.oneLtLog L j ι h).imp And.left fun ⟨ψ, m, ψ', m', b, hb, e⟩ => ⟨ψ, m, ψ', m', _,
     az b (Finset.mem_union_right _ hb), by rw [map_mul j, map_natCast, mul_left_comm, e]⟩⟩,
     fun σ _ T i₀ f W q V A E' hT subalgebraInProof_4 hf hq q0 q1Impl hN ha O o ψ m => ?_⟩
   rw [pow_mul, ← map_pow]
-  exact mapDomainEqDegree.ord L j _ _ A ((ofRealIdentity algebraicIndependent isAlgebraicFieldIntermediateField hT (Nat.factorial_pos _) subalgebraInProof_4 hMemUnionLeftIdentity_3 he hf hq q0 q1Impl hN ha).mono isLeftIsRight (dvd_mul_right _ _)
+  exact argumentInProof_483.ord L j _ _ A ((ofRealIdentity algebraicIndependent isAlgebraicFieldIntermediateField hT (Nat.factorial_pos _) subalgebraInProof_4 hMemUnionLeftIdentity_3 he hf hq q0 q1Impl hN ha).mono isLeftIsRight (dvd_mul_right _ _)
     (fun i => ⟨i, rfl⟩) subset_rfl) ψ m O o
 
 end PureShimura.H.IsPrimeMvPolynomialCondition

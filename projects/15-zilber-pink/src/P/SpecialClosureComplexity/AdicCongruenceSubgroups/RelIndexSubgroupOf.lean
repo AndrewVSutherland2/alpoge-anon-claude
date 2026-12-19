@@ -650,13 +650,13 @@ theorem iffHqMulMem {X : Type} [MulAction Γ X] (Q : Subgroup Γ) {y z : X} (h :
 theorem yMembership_30 {X : Type} [MulAction Γ X] (Q : Subgroup Γ) (y : X) : y ∈ relIndexSubgroupOf Q y :=
   ⟨1, Q.one_mem, one_smul _ _⟩
 
-theorem kEqCard (H subgroupInProof_7 ZsImpl subgroupSubgroup_2 P subgroupSubgroup_3 : Subgroup Γ) (t : Γ) (ValuationCondition : Γ → Prop) (R : Γ → Γ → Prop)
+theorem kEqCard (H subgroupInProof_7 ZsImpl subgroupSubgroup_2 P subgroupSubgroup_3 : Subgroup Γ) (t : Γ) (argumentInProof_520 : Γ → Prop) (R : Γ → Γ → Prop)
     (A GaussianRealDistCondition mulIdentityEqMatrix AlgebraicNumbersIsCMCondition_2 submoduleMatrix : ℕ) (hA : 0 < A)
     (hHK : H ≤ subgroupInProof_7) (coeffInProof_61 : P ≤ H) (hTMembership_3 : t ∈ ZsImpl) (hSubgroupBound : subgroupSubgroup_2 ≤ subgroupInProof_7) (hLe_135 : subgroupSubgroup_2 ≤ ZsImpl)
     (hGMembership : ∀ g ∈ subgroupInProof_7, g ∈ ZsImpl → g ∈ subgroupSubgroup_2)
-    (hdec : ∀ k ∈ P, ∃ m ∈ subgroupSubgroup_2, ∃ u, ValuationCondition u ∧ (m * u * t)⁻¹ * (k * t) ∈ H)
-    (hgu : ∀ u, ValuationCondition u → u ∈ subgroupSubgroup_3) (hconj : ∀ m ∈ subgroupSubgroup_2, ∀ g ∈ subgroupSubgroup_3, m * g * m⁻¹ ∈ subgroupSubgroup_3)
-    (valuationCondition_99 : ∀ u, ValuationCondition u →
+    (hdec : ∀ k ∈ P, ∃ m ∈ subgroupSubgroup_2, ∃ u, argumentInProof_520 u ∧ (m * u * t)⁻¹ * (k * t) ∈ H)
+    (hgu : ∀ u, argumentInProof_520 u → u ∈ subgroupSubgroup_3) (hconj : ∀ m ∈ subgroupSubgroup_2, ∀ g ∈ subgroupSubgroup_3, m * g * m⁻¹ ∈ subgroupSubgroup_3)
+    (valuationCondition_99 : ∀ u, argumentInProof_520 u →
       A ≤ GaussianRealDistCondition * subgroupInProof_7.relIndex (ZsImpl ⊓ MulAction.stabilizer Γ ((u * t : Γ) : Γ ⧸ H)) ∧
       (subgroupSubgroup_2.map (MulAut.conj t).toMonoidHom).relIndex (ZsImpl ⊓ MulAction.stabilizer Γ ((u * t : Γ) : Γ ⧸ H)) ≤ mulIdentityEqMatrix)
     (hRelIndexDistinct : ∀ S : Subgroup Γ, S ≤ ZsImpl → subgroupSubgroup_2.relIndex S ≠ 0 → S.relIndex subgroupSubgroup_2 ≠ 0 →
@@ -732,7 +732,7 @@ theorem kEqCard (H subgroupInProof_7 ZsImpl subgroupSubgroup_2 P subgroupSubgrou
       intro z h1 h2
       exact h ⟨z, h1, h2⟩
   have hsum := imageEqCard W MonoCondition hMonoConditionIdentity_5 hMonoConditionIdentity_4
-  have hY' : ∀ y ∈ Y, ∃ m ∈ subgroupSubgroup_2, ∃ u, ValuationCondition u ∧ ((m * u * t : Γ) : Γ ⧸ H) = y := by
+  have hY' : ∀ y ∈ Y, ∃ m ∈ subgroupSubgroup_2, ∃ u, argumentInProof_520 u ∧ ((m * u * t : Γ) : Γ ⧸ H) = y := by
     intro y hy
     obtain ⟨k, hk, rfl⟩ := (hY y).1 hy
     obtain ⟨m, hm, u, hu, hmuImpl⟩ := hdec k hk
@@ -763,7 +763,7 @@ theorem kEqCard (H subgroupInProof_7 ZsImpl subgroupSubgroup_2 P subgroupSubgrou
     obtain ⟨hRelIndexSubgroupOf_7, hRelIndexSubgroupOf_8⟩ := hrep y hy (hMonoConditionEqBy y hy)
     set y₀ := rep (MonoCondition y) with hy₀
     set u := MemToSubringFacToSubringData y₀
-    have hgood : ValuationCondition u := hUf y₀ hRelIndexSubgroupOf_7
+    have hgood : argumentInProof_520 u := hUf y₀ hRelIndexSubgroupOf_7
     set y' : Γ ⧸ H := ((u * t : Γ) : Γ ⧸ H)
     have hRelIndexSubgroupOf : y₀ = Mf y₀ • y' := by
       calc y₀ = ((Mf y₀ * u * t : Γ) : Γ ⧸ H) := (hMU y₀ hRelIndexSubgroupOf_7).symm

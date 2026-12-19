@@ -120,10 +120,10 @@ structure CardSubMembershipCondition where
 def PolynomialIdentityDistIdentity_3 (H : MvPolynomialIsHomogeneousCondition) (h : matrixInProof_38) : Prop := ¬ SubmoduleIsSaturatedCondition H h → Nonempty CardSubMembershipCondition
 def PolynomialIdentityDistIdentity : Prop := ∀ (D : CardSubMembershipCondition) (Z : PosSubmoduleEquivTendstoLocallyData D.X), D.f.CoeffFrameCondition → ¬ ProdSubmoduleCondition Z
 def PolynomialIdentityDistIdentity_2 : Prop := ∀ D : CardSubMembershipCondition, ¬ LeadInlCarrier D.S
-theorem polynomialIdentity_2 {H h} (a : PolynomialIdentityDistIdentity_3 H h) (existsNumberFieldFinrank : modularFormCard) (e : BoxSubmoduleCondition_2) (distIdentity_6 : IsAlgClosedCharZeroCondition_4) (powEqDet : PolynomialIdentityDistIdentity) (uniformBounds_18 : PolynomialIdentityDistIdentity_2) : SubmoduleIsSaturatedCondition H h := by
+theorem polynomialIdentity_2 {H h} (a : PolynomialIdentityDistIdentity_3 H h) (argumentInProof_468 : modularFormCard) (e : BoxSubmoduleCondition_2) (distIdentity_6 : IsAlgClosedCharZeroCondition_4) (powEqDet : PolynomialIdentityDistIdentity) (uniformBounds_18 : PolynomialIdentityDistIdentity_2) : SubmoduleIsSaturatedCondition H h := by
   by_contra n
   obtain ⟨D⟩ := a n
-  obtain ⟨Z⟩ := existsNumberFieldFinrank _ _ _ D.X
+  obtain ⟨Z⟩ := argumentInProof_468 _ _ _ D.X
   exact (e _ _ _ _ _ _ _ D.S Z fun _ p => p.1).elim (uniformBounds_18 D) (powEqDet D Z (distIdentity_6 _ _ _ D.f D.hyp.2.1 D.hyp.2.2.1))
 
 end ErgodicHeights.W

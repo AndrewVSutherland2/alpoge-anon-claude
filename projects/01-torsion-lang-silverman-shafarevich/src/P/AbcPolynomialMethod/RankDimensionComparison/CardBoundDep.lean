@@ -169,7 +169,7 @@ theorem cardBoundDep : ArithmeticConstantFamilyCondition_6 := by
     (s := CoeffEvalCondition τ (c + Fintype.card (WittCoordinatePolynomials.elimInr dep)) (S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep))))
   have wide : (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * 1 ≤ Fintype.card (WittCoordinatePolynomials.elimInr dep) * (4 * S.P.Δ) :=
     mul_le_mul_of_nonneg_left (by linarith [S.factorialBoundValuePosLe]) (Nat.cast_nonneg _)
-  have isOpenMemTarget := (ProbabilityTheoryMeasureRealMonoTheory.zModBound_5 S τ hc (N₁ := S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep)) (by linarith)).trans
+  have argumentInProof_479 := (ProbabilityTheoryMeasureRealMonoTheory.zModBound_5 S τ hc (N₁ := S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep)) (by linarith)).trans
     (cardBound_2 dep S τ c' hτ)
   have small : maxInProof_26 (coordIndexCount dep) * S.P.ε * S.X.analyticAtInProof S.P ≤ maxInProof_26 (coordIndexCount dep) * 1 * S.X.analyticAtInProof S.P := by
     gcongr; exact ProbabilityTheoryMeasureRealMonoTheory.oneBound_44 S

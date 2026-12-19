@@ -11,7 +11,7 @@ theorem submonoidInProof_15 : SpanFinrankConditionCondition_2 := by
   intro T hb hI L Ω F _ _ _ _ _ _ t₀ hB X b S M hM hS k n hn s hs t ht s0 μ μ1 hsmImpl f hf
   obtain ⟨j, rfl⟩ : ∃ j, n = k + j := ⟨n - k, by omega⟩
   have hC := T.evalEqPow.aevalEqAlgebraMap
-  have fromBlocksIdentity := fun n => (hb L Ω F t₀ hB X b S M hM n).1
+  have argumentInProof_473 := fun n => (hb L Ω F t₀ hB X b S M hM n).1
   have id := hI L Ω F t₀ hB X b S M hM
   obtain ⟨⟨submonoidInProof, EvalEvalCondition, G2⟩, -⟩ := T.integerInProof_3 L Ω F t₀ hB X b S M hM
   have g0Impl : ∀ γ, M.gen X γ ≠ 0 := fun γ h => submonoidInProof.ne γ (by simp [h])
@@ -78,10 +78,10 @@ theorem submonoidInProof_15 : SpanFinrankConditionCondition_2 := by
       simp only [Algebra.smul_def, Pi.inv_apply, inv_pow]
       field_simp)
   simp only [Pi.pow_apply, Pi.inv_apply, zpow_natCast, inv_pow, div_inv_eq_mul] at hφ
-  refine ⟨(μ • f - t * (s * φ)) / s, (fromBlocksIdentity _ _).mpr fun γ => ?_, s * φ, (fromBlocksIdentity _ _).mpr fun γ => ?_, by field_simp; ring⟩
+  refine ⟨(μ • f - t * (s * φ)) / s, (argumentInProof_473 _ _).mpr fun γ => ?_, s * φ, (argumentInProof_473 _ _).mpr fun γ => ?_, by field_simp; ring⟩
   · obtain ⟨a1, -, a3⟩ := p1 γ
     rw [← M.isIntegralIff_3 hC]
-    convert (M.ring hC γ).sub_mem ((id γ).2.2.2.2.2.1 μ μ1 _ a1) ((M.ring hC γ).mul_mem ((fromBlocksIdentity _ _).mp ht γ) (hφ γ))
+    convert (M.ring hC γ).sub_mem ((id γ).2.2.2.2.2.1 μ μ1 _ a1) ((M.ring hC γ).mul_mem ((argumentInProof_473 _ _).mp ht γ) (hφ γ))
       using 1
     generalize Classical.epsilon (p γ) = w at *
     simp only [Algebra.smul_def, a3, pow_add]
@@ -89,7 +89,7 @@ theorem submonoidInProof_15 : SpanFinrankConditionCondition_2 := by
     ring
   · rw [← M.isIntegralIff_3 hC]
     convert (M.ring hC γ).add_mem ((id γ).2.2.2.2.2.1 μ μ1 _ (p1 γ).2.1)
-      ((M.ring hC γ).mul_mem ((fromBlocksIdentity _ _).mp hs γ) (hφ γ)) using 1
+      ((M.ring hC γ).mul_mem ((argumentInProof_473 _ _).mp hs γ) (hφ γ)) using 1
     simp only [Algebra.smul_def, pow_add]
     field_simp
     ring

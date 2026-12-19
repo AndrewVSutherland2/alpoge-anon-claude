@@ -58,7 +58,7 @@ theorem mulLeLam_2 {C₀ : ℕ} (h₀ : 10 ≤ C₀) :
   have S1 : (s.boxSubmoduleZMod C₀ : ℝ) ≤ s.J ^ (3 * C₀) := Nat.floor_le (by positivity)
   have S2Impl : s.J ^ (3 * C₀) < s.boxSubmoduleZMod C₀ + 1 := Nat.lt_floor_add_one _
   refine ⟨hLamEqBy_11, ?_, ?_, fun p => ⟨by linarith [p.2.1], ?_⟩⟩
-  · rcases r.eq_zero_or_pos with rfl | residueEqZero
+  · rcases r.eq_zero_or_pos with rfl | argumentInProof_503
     · simpa using lp.le
     have x : 2 * ((s.boxSubmoduleZMod C₀ : ℝ) + 1) * (2 * r) ≤ s.J ^ (3 * C₀ + 2) := by
       have xNeZeroIsHomogeneousXNotMem : 0 ≤ s.J ^ (3 * C₀) := by positivity

@@ -184,7 +184,7 @@ theorem coeffEqF_4 (ε : m.κ ≃ κ) (h : f ∈ adjoin O (range m.z)) :
 theorem coeffEqPow (ε : m.κ ≃ κ) {j e : ℕ} (a : T.matrixInProof_16 j f) (b : T.matrixInProof_16 e g) (p : g ∈ adjoin O (range m.z)) (h : Dv m O f g) :
     ∃ (k d : ℕ) (Q : MvPolynomial κ AlgebraicNumbersImpl), (∀ e, Q.coeff e ∈ O) ∧ Q.IsHomogeneous d ∧ f * aeval (m.z ∘ ε.symm) Q = g ^ (k + 1) := by
   obtain ⟨k, q, q1Impl, q2Impl⟩ := h
-  obtain ⟨Q, countableAlgebraicNumbers, hQ⟩ := coeffEqF_4 ε (mul_mem q1Impl p)
+  obtain ⟨Q, argumentInProof_456, hQ⟩ := coeffEqF_4 ε (mul_mem q1Impl p)
   have r := fun i => subgroupInProof.gamEqMonomial ((congrArg (T.matrixInProof_16 i) (MvPolynomial.aeval_rename ε.symm m.z (MvPolynomial.homogeneousComponent i Q))).mp
     (matrixMvPolynomial_14 m (MvPolynomial.homogeneousComponent_isHomogeneous i Q).rename_isHomogeneous))
   have := subgroupInProof.gamEqMonomial (subgroupInProof.diagonalIdentity b (k + 1))
@@ -193,7 +193,7 @@ theorem coeffEqPow (ε : m.κ ≃ κ) {j e : ℕ} (a : T.matrixInProof_16 j f) (
   simp only [map_sum, r, ← Polynomial.C_mul_X_pow_eq_monomial (a := f), mul_assoc, Polynomial.coeff_C_mul,
     Polynomial.coeff_X_pow_mul', Polynomial.finset_sum_coeff, Polynomial.coeff_monomial, Finset.sum_ite_eq', if_true] at this
   split_ifs at this
-  exacts [⟨k, _, _, fun e => by rw [MvPolynomial.coeff_homogeneousComponent]; split_ifs; exacts [countableAlgebraicNumbers e, zero_mem O],
+  exacts [⟨k, _, _, fun e => by rw [MvPolynomial.coeff_homogeneousComponent]; split_ifs; exacts [argumentInProof_456 e, zero_mem O],
       MvPolynomial.homogeneousComponent_isHomogeneous _ Q, this⟩,
     ⟨k, 0, 0, fun _ => zero_mem O, MvPolynomial.isHomogeneous_zero _ _ _, by rwa [map_zero]⟩,
     ⟨k, 0, 0, fun _ => zero_mem O, MvPolynomial.isHomogeneous_zero _ _ _, by rwa [map_zero]⟩]
@@ -207,8 +207,8 @@ theorem mvPolynomialEqAeval_12 (ε : m.κ ≃ κ) [Fintype ι] {u b : ι → T.R
     simp [pow_mul, q2Impl, mul_pow, e]))).mp (I.radical.mul_mem_right (⟨q, q1Impl⟩ ^ k) (I.radical.sum_mem (t := .univ) fun j _ =>
       I.radical.mul_mem_left ⟨_, hb j⟩ (b := ⟨u j, hu j⟩) ⟨r j, Ideal.subset_span ⟨j, rfl⟩⟩)))
   obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.1 hM
-  choose Q countableAlgebraicNumbers hQ using fun j => coeffEqF_4 ε (c j).2
-  exact ⟨M, Q, countableAlgebraicNumbers, by simpa [hQ] using congrArg Subtype.val hc.symm⟩
+  choose Q argumentInProof_456 hQ using fun j => coeffEqF_4 ε (c j).2
+  exact ⟨M, Q, argumentInProof_456, by simpa [hQ] using congrArg Subtype.val hc.symm⟩
 
 theorem subringClosure (a : continuousOnFinsetSum m n) (cs : ∀ q ∈ a.cs, q ∈ O) : a.u ∈ adjoin O (range m.z) ∧
     ∃ c ∈ m.χ, Dv m O (m.z (a.I 0)) a.u ∧ Dv m O (m.optionEquivLeftEqZero c) a.u ∧ (a.u ≠ 0 → m.z (a.I 0) ≠ 0) := by

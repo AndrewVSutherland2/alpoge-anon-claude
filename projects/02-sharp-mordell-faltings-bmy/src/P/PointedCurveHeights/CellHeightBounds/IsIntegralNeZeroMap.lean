@@ -56,9 +56,9 @@ private lemma valuationLtOne_197 (cells : TopIntSmulSubData) {L : Type} [Field L
     exact ⟨h2, hsmImpl.1, hsmImpl.2⟩
 
 theorem isIntegralNeZeroMap : FilterConditionFreeRingCondition_2 := by
-  intro cells maximalInProof algebraicIndependentIdentity L _ O g D D' Φ hg hs hD hD' hN hiso hdisc
+  intro cells maximalInProof argumentInProof_448 L _ O g D D' Φ hg hs hD hD' hN hiso hdisc
   obtain ⟨F, hY, hF⟩ := valuationLtOne_197 cells O D D' Φ hg hs hD' hN hiso hdisc
-  have hIccMembership_3 := HxvalCoeffSingleSameTheory.coeffMemO_5 O D (fun j => Φ.symm (D'.f j)) F cells maximalInProof algebraicIndependentIdentity hg hs hD hY hF
+  have hIccMembership_3 := HxvalCoeffSingleSameTheory.coeffMemO_5 O D (fun j => Φ.symm (D'.f j)) F cells maximalInProof argumentInProof_448 hg hs hD hY hF
   obtain ⟨Z, hZImpl, hrel⟩ := SupportCompEqIsPWOSupportTheory.rangeIdentity_32 O cells D hD (fun j => Φ.symm (D'.f j)) hY hIccMembership_3 F hF
   exact MulEqRightEqOrLtOfLeTheory.coeffConditionGePow _ (SupportCompEqIsPWOSupportTheory.primesEquivNeZero O hs) Z hZImpl hrel
 

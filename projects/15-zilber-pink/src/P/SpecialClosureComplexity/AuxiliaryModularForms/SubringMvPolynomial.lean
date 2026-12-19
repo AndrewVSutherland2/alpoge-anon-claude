@@ -170,9 +170,9 @@ theorem spectrumBound (c : ε ∈ prodGt D.L (intermediateFieldInProof_12 l)) (i
   rw [epImpl, e2.1, polynomialEqCastHom c, spectrum.map_polynomial_aeval_of_nonempty _ _ (spectrum.nonempty_of_isAlgClosed_of_finiteDimensional _ _)]
   exact Set.ncard_image_le (finite_spectrum _)
 
-theorem existsInjective (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (evalIdentity_18 : MatrixIsPreconnectedCondition) (addBoundContinuous : NormedFieldCharZeroCondition) (normedFieldEqNorm : MvPolynomialCharZeroCondition) (logLeNatAbs : EncArrCondition)
+theorem existsInjective (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (evalIdentity_18 : MatrixIsPreconnectedCondition) (addBoundContinuous : NormedFieldCharZeroCondition) (normedFieldEqNorm : MvPolynomialCharZeroCondition) (argumentInProof_481 : EncArrCondition)
     (subInProof_11 : SubalgebraExpSymCondition) (fr : PrimeLogCondition_2) (factorialBoundIdentity : MulFinTwoEtaFinTwoTheory.TopPrimeCondition) (prodEqZero : ToMonoidHomUnderTheory.PrimeTopCondition S) (ht : MulFinTwoEtaFinTwoTheory.SubalgebraSubmoduleCondition S) (valuationLtOne : E.SubMembershipValuationCondition S) (iso : ContainsSpecialLinearCardCondition_2 S) : ElimPushCondition S := by
-  intro D U₀ y k l _ ε selImpl cr mt aevalEqZero ikImpl pr lieSub_15
+  intro D U₀ y k l _ ε selImpl cr mt argumentInProof_447 ikImpl pr lieSub_15
   have c := mvPolynomialIff_2.2 pr.2.1
   have framePowBound : l.Prime := Fact.out
   obtain ⟨r₀, _, r2, smImpl⟩ := factorialBoundIdentity D U₀ selImpl
@@ -182,7 +182,7 @@ theorem existsInjective (a2 : SiegelModularVarieties.F.SubfieldCountableConditio
   obtain ⟨k₁, k1Impl, i1Impl, n1⟩ := subInProof_11 D _ (k ⊔ ℚ⟮ζ⟯) y (r₀ * l ^ 2) (valuationLeOne_6 ikImpl le_sup_left inferInstance) (Nat.mul_pos (by omega) (mvPolynomialPolynomial 2))
   obtain ⟨g₀, ⟨u₀, ⟨σ₀, f₀, m₀⟩, t₀⟩, e₀⟩ := Nat.sSup_mem (s := (fun g => (spectrum (intermediateFieldInProof_12 l) (epImpl ε (g.map (ackBound_6 l)))).ncard) '' subfieldOneMem l (S.C D) k₁ y)
     ⟨_, 1, oneMembership_3 ikImpl.1, rfl⟩ ⟨D.n, fun _ ⟨_, _, e⟩ => e ▸ spectrumLeN _⟩
-  obtain ⟨minimalInProof_3, h1, h2, h3, h4, h5⟩ := isGaloisLeFinrank evalIdentity_18 addBoundContinuous normedFieldEqNorm tendstoGtAtTop_2 ht i1Impl pr (by rw [mt, ((dimInProof_2 D U₀ y).2 aevalEqZero.1.1).2.1]; exact selImpl.1)
+  obtain ⟨minimalInProof_3, h1, h2, h3, h4, h5⟩ := isGaloisLeFinrank evalIdentity_18 addBoundContinuous normedFieldEqNorm tendstoGtAtTop_2 ht i1Impl pr (by rw [mt, ((dimInProof_2 D U₀ y).2 argumentInProof_447.1.1).2.1]; exact selImpl.1)
     fun _ ⟨g, u, e⟩ => e₀.ge.trans' (le_csSup ⟨D.n, fun _ ⟨_, _, e⟩ => e ▸ spectrumLeN _⟩ ⟨g, u, congrArg (fun s => (spectrum (intermediateFieldInProof_12 l) s).ncard) e.symm⟩)
   obtain ⟨J, hJImpl⟩ := normLeSpectrum (ε := ε) normedFieldEqNorm g₀
   obtain ⟨k₂, k2Impl, i2Impl, n2Impl⟩ := subInProof_11 D _ k₁ y (l ^ J) i1Impl (mvPolynomialPolynomial J)
@@ -211,14 +211,14 @@ theorem existsInjective (a2 : SiegelModularVarieties.F.SubfieldCountableConditio
   have := i1Impl.2.1
   have := i3Impl.2.1
   have le : ∀ k' : snocLast, FiniteDimensional ℚ k' → lieSub l (S.C D) k' y = lieSub l (S.C D) k y := fun k' f =>
-    (lieSubBound_2 logLeNatAbs ikImpl.2.1).antisymm (lieSubBound_2 logLeNatAbs f)
+    (lieSubBound_2 argumentInProof_481 ikImpl.2.1).antisymm (lieSubBound_2 argumentInProof_481 f)
   rw [le k₁ i1Impl.2.1] at h1 h2
-  obtain ⟨⟨a, la⟩, lq⟩ := logLeNatAbs _ D.L l g ⟨_, D.mem⟩ (adjugateMatrix_3 gg)
+  obtain ⟨⟨a, la⟩, lq⟩ := argumentInProof_481 _ D.L l g ⟨_, D.mem⟩ (adjugateMatrix_3 gg)
   have fx : ∀ t ∈ 𝔱, g *ᵥ W *ᵥ submoduleMatrixProjectiveVarieties t = W *ᵥ submoduleMatrixProjectiveVarieties t := fun t u => (mulVec_mulVec _ _ _).trans (ExpCondition_3.on (ExpCondition_3.mul tg rangeIdentity_4) rangeIdentity_4 (fun A q j i => by
     have := dvd_add (subDivisibility (submoduleExpSym _ _ (lv j).1 (dvd_mul_left _ _)) ((w (15 ^ 3 * l ^ j)).1 *ᵥ A) i)
       ((Int.natCast_dvd_natCast.2 (dvd_mul_left _ _)).trans (L.fix _ (lv j) A q i))
     rwa [← Pi.add_apply, sub_add_sub_cancel, mulVec_mulVec] at this) u)
-  obtain ⟨t, u, t0⟩ := (Submodule.ne_bot_iff 𝔱).1 fun z => aevalEqZero.1.2 (eq_bot_iff.2 fun b _ => z.le ((L.tor.2.1 b).2 fun a u => by
+  obtain ⟨t, u, t0⟩ := (Submodule.ne_bot_iff 𝔱).1 fun z => argumentInProof_447.1.2 (eq_bot_iff.2 fun b _ => z.le ((L.tor.2.1 b).2 fun a u => by
     rw [(Submodule.mem_bot ℚ).1 (z.le u), valueEqZero, zero_mulVec]))
   have valuationBound : ∀ b ∈ minimalInProof_3, (spectrum (intermediateFieldInProof_12 l) (ad D.L _ b)).ncard ≤ (spectrum (intermediateFieldInProof_12 l) (ad D.L _ (ε *ᵥ (ackBound_6 l ∘ a)))).ncard := fun b q => by
     obtain ⟨u', m', e'⟩ := (S.C D).inv _ _ _ _ m₀
@@ -232,7 +232,7 @@ theorem existsInjective (a2 : SiegelModularVarieties.F.SubfieldCountableConditio
     exact (nlImpl ((normLeHouse zero_le_one).2 (ExpCondition_3.valuationLePow t₀)) _).trans ((normLeHouse (by positivity)).2 (normBoundInProof_37 (fun u q => ⟨_, mvPolynomialPolynomial J, dvd_rfl, n2Impl u q⟩)
       ⟨_, ⟨v.σ.trans σ₀.symm, fun z q => σ₀.symm_apply_eq.2 (stepSub z q), (S.C D).mul _ _ _ _ _ _ _ mγ m'⟩, ExpCondition_3.mul t' tg⟩))
   have a0 : ε *ᵥ (ackBound_6 l ∘ a) ∈ lieSub_15 := ackBoundMembership (le k₁ i1Impl.2.1 ▸ lie_mem' gg la)
-  refine ⟨k₁ ⊔ k₃, p, v, E, x, fun j => w (15 ^ 3 * l ^ j), 𝔱, W, minimalInProof_3, _, ⟨a0, ?_⟩, ⟨⟨selImpl, cr, mt, aevalEqZero, pd.2.2⟩,
+  refine ⟨k₁ ⊔ k₃, p, v, E, x, fun j => w (15 ^ 3 * l ^ j), 𝔱, W, minimalInProof_3, _, ⟨a0, ?_⟩, ⟨⟨selImpl, cr, mt, argumentInProof_447, pd.2.2⟩,
     ⟨valuationLeOne_6 i1Impl le_sup_left inferInstance, valuationLeOne_6 i3Impl le_sup_right inferInstance, L.tor.1, addBound_2⟩, fun j => ⟨(padicIntDistinct j).1, (padicIntDistinct j).2, by
       rw [mul_pow, ← pow_mul, mul_comm j]; exact (L.step _ (lv _)).2⟩, rangeIdentity_4.congr fun _ => (mvPolynomialCast _).symm⟩, le _ inferInstance,
     fun z => ?_, h1, h2, h3, fun σ => let ⟨s, Z, _, a, b, c, _⟩ := h4 σ; ⟨s, Z, a, b ▸ c⟩, valuationBound⟩
@@ -263,7 +263,7 @@ theorem existsInjective (a2 : SiegelModularVarieties.F.SubfieldCountableConditio
       refine mulVec_injective_iff_isUnit.2 (lieInProof_21 σ.toRingHom q.1).1 ?_
       rw [mulVec_zero, mulVec_mulVec, ← q2Impl, ← mulVec_mulVec, ← b0Impl, e]
       exact congrArg _ (mapMatrixIdentity σ.toRingHom _ _).symm
-    refine aevalEqZero.1.2 (mt ▸ le_bot_iff.1 (sInf_le ⟨(TorCondition.submoduleMemBot ikImpl.1).2.1, ?_⟩))
+    refine argumentInProof_447.1.2 (mt ▸ le_bot_iff.1 (sInf_le ⟨(TorCondition.submoduleMemBot ikImpl.1).2.1, ?_⟩))
     rw [show y = 0 from funext fun i => by simpa [comapIdentity] using congrFun y0Impl i]
     exact zero_mem _
 end PureShimura.E7

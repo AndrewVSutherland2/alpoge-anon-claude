@@ -92,12 +92,12 @@ theorem mulMemTop_2 {S : EvenAevalIdentityValuationData} (cardDistinct : Special
     hsCard (mvPowerSeriesDegree _ _ m' (fun j => key (.inr j)) i ν d) b⟩⟩
 theorem cardDistinctFinsuppLapply (ch : PureShimura.N.EqvSymCondition) : SubmoduleMatrixCondition_18 := by
   intro S cardDistinct finsuppLapply_3 ta _ primeInProof valuationLtIsAlgebraic gt condInr fl mvPowerSeriesDegree li D G _ cr
-  have existsCastSubmatrix := G.addGtCard.2.2.2
+  have argumentInProof_466 := G.addGtCard.2.2.2
   obtain ⟨c₁, ta⟩ := ta D
-  choose c₂ argumentInProof_314 co using fun g => (mulMemTop_2 (s := G.tosubmoduleInProof_7) cardDistinct finsuppLapply_3 primeInProof condInr fl mvPowerSeriesDegree cr g existsCastSubmatrix.fin.2.1 c₁).ex
-  obtain ⟨c₃, b3Impl⟩ := PureShimuraBounds.EffectiveWitnesses.matrixGtUpperBounds_2 (S := (PureShimuraBounds.EffectiveWitnesses.IsOpenIsConnectedCondition S D).depGt ((PureShimuraBounds.Y.subringInProof_5 D).depGt (PureShimuraBounds.Y.subringInProof_5 G))) existsCastSubmatrix.fin.1 c₂ fun _ m => PureShimuraBounds.EffectiveWitnesses.subringInProof_201 (g := G) m
+  choose c₂ argumentInProof_314 co using fun g => (mulMemTop_2 (s := G.tosubmoduleInProof_7) cardDistinct finsuppLapply_3 primeInProof condInr fl mvPowerSeriesDegree cr g argumentInProof_466.fin.2.1 c₁).ex
+  obtain ⟨c₃, b3Impl⟩ := PureShimuraBounds.EffectiveWitnesses.matrixGtUpperBounds_2 (S := (PureShimuraBounds.EffectiveWitnesses.IsOpenIsConnectedCondition S D).depGt ((PureShimuraBounds.Y.subringInProof_5 D).depGt (PureShimuraBounds.Y.subringInProof_5 G))) argumentInProof_466.fin.1 c₂ fun _ m => PureShimuraBounds.EffectiveWitnesses.subringInProof_201 (g := G) m
   obtain ⟨c₄, li⟩ := li G.tosubmoduleInProof_7 fun a h => by
-    obtain ⟨g, -, ξ, E, on⟩ := existsCastSubmatrix.gen D.y₀ (mem_connectedComponentIn D.mem)
+    obtain ⟨g, -, ξ, E, on⟩ := argumentInProof_466.gen D.y₀ (mem_connectedComponentIn D.mem)
     obtain ⟨n, l, f, e, -⟩ := oneLtLog (matrixInProof_248 (s := G.tosubmoduleInProof_7) on)
     have a := (valuationLtOne _).existsCharZeroIsAlgClosed.submoduleIsUnitIffIsUnitDet l
     exact gMemA ch (matrixInProof_249 (matrixInProof_248 on) (isAlgebraicValuation a).1 (insertDistinct f (analyticAtGtDet a))) (by

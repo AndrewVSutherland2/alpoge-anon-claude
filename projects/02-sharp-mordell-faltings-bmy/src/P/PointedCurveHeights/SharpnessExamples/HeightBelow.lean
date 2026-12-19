@@ -166,13 +166,13 @@ def ElimConditionCondition_2 : Prop :=
   NumberFieldFinrankCondition_249 → ElimCondition_2 → IsSquareDenCondition → NumberFieldFinrankCondition_69 → ComputableMvPolynomialCondition → NumberFieldIsSquareCondition → ArithmeticCondition_229
 
 theorem computableCurves (e : DegreeMvPolynomialCondition) (detIdentity_2 : ArithmeticCondition_262) (inlEqMvPolynomial : SubMatrixLowRelEqCases) (exp : EvalConditionSubalgebraCondition_4) (rev : ReflectSeparableCondition)
-    (gen : EvalConditionSubalgebraCondition_2) (red : MatrixFilterConditionCondition) (powEqZero_6 : DerivationLaurentSeriesCondition) (idealMembership : IsAlgClosedSubringCondition) (res : DerivationValuationSubringCondition) (inrGt_2 : SubalgebraConditionEvalCondition)
+    (gen : EvalConditionSubalgebraCondition_2) (red : MatrixFilterConditionCondition) (powEqZero_6 : DerivationLaurentSeriesCondition) (argumentInProof_477 : IsAlgClosedSubringCondition) (res : DerivationValuationSubringCondition) (inrGt_2 : SubalgebraConditionEvalCondition)
     (pullInProof_26 : MeasurableSetAnalyticAtCondition) (matrixLoc : SubalgebraConditionCondition) (fin : SubalgebraIsFractionRingCondition_4) (sum : NumberFieldFinitePlaceCondition_31) (isAlgebraicIff_2 : NumberFieldFinitePlaceCondition_36) (low : EvalConditionSubalgebraCondition_3)
-    (measureTor : SpecAlgebraicClosureCarrier) (reflectMap_2 : FinsuppMembershipDerivativeCondition) (spanBoundLeK : IsCompactIndLinearIndependentYData) (log : HeightBelowElimConditionCondition_3) (evalEqZero_3 : FinsuppMembershipCondition) (arithmeticActionDen : AevalFinsuppMembershipCondition)
-    (one : HeightBelowElimConditionCondition) (fix : HeightBelowElimConditionCondition_2) (evalEqFderiv : ElimCondition_2) (fixInProof_4 : IsSquareDenCondition) (aevalIdentity_12 : NumberFieldFinrankCondition_69)
+    (measureTor : SpecAlgebraicClosureCarrier) (reflectMap_2 : FinsuppMembershipDerivativeCondition) (spanBoundLeK : IsCompactIndLinearIndependentYData) (log : HeightBelowElimConditionCondition_3) (argumentInProof_464 : FinsuppMembershipCondition) (arithmeticActionDen : AevalFinsuppMembershipCondition)
+    (one : HeightBelowElimConditionCondition) (fix : HeightBelowElimConditionCondition_2) (argumentInProof_463 : ElimCondition_2) (fixInProof_4 : IsSquareDenCondition) (aevalIdentity_12 : NumberFieldFinrankCondition_69)
     (argumentInProof_177 : ComputableMvPolynomialCondition) (isHomogeneousEqPow_4 : NumberFieldIsSquareCondition) (two : ElimConditionCondition_2) : NumberFieldInjectiveCondition ∧ ArithmeticCondition_229 :=
   have g := gen e inlEqMvPolynomial (exp inlEqMvPolynomial) rev
   have h := low e detIdentity_2 (exp inlEqMvPolynomial) g (red detIdentity_2 inlEqMvPolynomial g) powEqZero_6 (inrGt_2 e powEqZero_6 rev res) (matrixLoc e powEqZero_6 inlEqMvPolynomial pullInProof_26) sum
-  ⟨one isAlgebraicIff_2 h reflectMap_2 (log rev idealMembership res measureTor reflectMap_2 spanBoundLeK) evalEqZero_3 arithmeticActionDen, two (fix rev idealMembership res fin isAlgebraicIff_2 h) evalEqFderiv fixInProof_4 aevalIdentity_12 argumentInProof_177 isHomogeneousEqPow_4⟩
+  ⟨one isAlgebraicIff_2 h reflectMap_2 (log rev argumentInProof_477 res measureTor reflectMap_2 spanBoundLeK) argumentInProof_464 arithmeticActionDen, two (fix rev argumentInProof_477 res fin isAlgebraicIff_2 h) argumentInProof_463 fixInProof_4 aevalIdentity_12 argumentInProof_177 isHomogeneousEqPow_4⟩
 
 end Arithmetic.MilnorWood.SharpnessExamples

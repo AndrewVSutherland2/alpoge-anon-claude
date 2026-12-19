@@ -25,23 +25,23 @@ def elimInr_60 (w : ℕ) (d : J → Bool ⊕ submoduleSubmonoidEnd → F) (z : J
 
 lemma elimInrInlCond {w : ℕ} (hw : card J + 2 ≤ 2 ^ w) {d : J → Bool ⊕ submoduleSubmonoidEnd → F} {π : J → J} (h : IsAlgebraicInlIdentityCondition d π) :
     FlipCondition (elimInr_60 w d) (inlCond_2 d) (inlCond_3 d π) := by
-  obtain ⟨fderivEqAdd, htv⟩ : ∃ fderivEqAdd : J × Bool → ℕ,
-      ∀ z, fderivEqAdd z = if d z.1 (.inl true) = 1 then cond z.2 1 0 else ixImpl z.1 + 2 := ⟨_, fun _ => rfl⟩
-  have hlt : ∀ z, fderivEqAdd z < 2 ^ w := by
+  obtain ⟨argumentInProof_470, htv⟩ : ∃ argumentInProof_470 : J × Bool → ℕ,
+      ∀ z, argumentInProof_470 z = if d z.1 (.inl true) = 1 then cond z.2 1 0 else ixImpl z.1 + 2 := ⟨_, fun _ => rfl⟩
+  have hlt : ∀ z, argumentInProof_470 z < 2 ^ w := by
     intro z
     have := cardStrictBound_3 z.1
     rw [htv]
     split_ifs
     · cases z.2 <;> simp only [Bool.cond_true, Bool.cond_false] <;> omega
     · omega
-  have hdt : ∀ z, elimInr_60 w d z = Sum.elim (fun k => d z.1 (.inr k)) (valuationLeOne w (fderivEqAdd z)) := by
+  have hdt : ∀ z, elimInr_60 w d z = Sum.elim (fun k => d z.1 (.inr k)) (valuationLeOne w (argumentInProof_470 z)) := by
     intro z
     funext u
     rcases u with k | i
     · rfl
     · simp only [elimInr_60, htv, Sum.elim_inr]
       split_ifs <;> rfl
-  have hInrIff : ∀ x y, elimInr_60 w d x = elimInr_60 w d y ↔ (∀ k, d x.1 (.inr k) = d y.1 (.inr k)) ∧ fderivEqAdd x = fderivEqAdd y := by
+  have hInrIff : ∀ x y, elimInr_60 w d x = elimInr_60 w d y ↔ (∀ k, d x.1 (.inr k) = d y.1 (.inr k)) ∧ argumentInProof_470 x = argumentInProof_470 y := by
     intro x y
     rw [hdt, hdt]
     constructor

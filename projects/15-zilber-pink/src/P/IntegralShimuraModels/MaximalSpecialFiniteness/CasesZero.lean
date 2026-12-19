@@ -76,7 +76,7 @@ theorem matInProof_3 (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondit
 theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (rangeLeStar : N.NumberFieldSubmoduleCondition) (lv : PureShimura.F.MemCongruenceSubgroupIff) (tm : HeckeFrobenius.MBImpl.ForAllDataIsLocalRingCondition) (injSubringIdentity : HeckeFrobenius.SubringIsDomainCondition) (u0 : IntegralExpansions.U0Impl) (sub : IntegralExpansions.GeneralTypeIsAlgebraicCondition) (inj : IntegralExpansions.ValuationSubringAevalCondition)
     (matrixMemSubgroup : HeckeFrobenius.SubmoduleValuationCondition) (valuationCen : HeckeFrobenius.ValuationRationalPointCondition_2) (secInProof_10 : HeckeFrobenius.MvPolynomialSubgroupCondition) (derivationIdentity_6 : HeckeFrobenius.SubgroupExtCondition) (pderivGt : HeckeFrobenius.matrixInProof_72) (iffNeZero : HeckeFrobenius.SubmoduleCompletionCoprimeCondition) (ext : HeckeFrobenius.PtsMatrixCondition) (detMatrix : SubgroupMvPolynomialCondition F S) (submoduleFiniteDimensional : AlgSubfieldCondition F)
     (cardEqNatDegree : PolynomialSubringCondition F) (cp : UltrafilterFilterCondition F S) (oneLtLog : MvPolynomialSubgroupCondition F) (inlLeExp : HeckeOrbitDenseModP F S) (adjoinIffDetMatrix : ElimMvPolynomialCondition F S) (valuationLeFinrank : SubalgebraCastCondition F) (msInProof : SubalgebraTopCondition_2 F S) (colIdentityIntegrableGt : CoprimeSubalgebraConditionCondition_2 F S)
-    (al : PrimeValuationSubringCondition_2 F S) (aevalIdentity_6 : AlgebrCondition F) (subMembership : SubringSubCondition) : CoprimeCondition (casesZero F) S := by
+    (al : PrimeValuationSubringCondition_2 F S) (aevalIdentity_6 : AlgebrCondition F) (argumentInProof_508 : SubringSubCondition) : CoprimeCondition (casesZero F) S := by
   intro D c 𝔱 M T o m R factorialBoundIdentity zzImpl
   classical
   have := grImpl.subMemSubmodule factorialBoundIdentity.1.1
@@ -117,7 +117,7 @@ theorem obta (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (r
       exact (b2Impl _ (differentiableAtGtTop j f d)).const_mul _
     · filter_upwards [Metric.ball_mem_nhds (0 : ℂ) one_pos] with s u
       exact (o.im.2 _ _).1 (by rw [lp, (e.act _).1, secAdjoinIffEq, e.x.apply_symm_apply, (o₁.sc _ (b1Impl s u).1).1, (o.sc _ (a.2.1 s u)).1, matrixEqCast_5, (b1Impl s u).2])
-  obtain ⟨A, submoduleSubfield_3, specInProof, dA⟩ := subMembership T' m' _ (Finset.univ.image fun q : Fin L.N × m.κ => L.lam q.1 (m.z q.2))
+  obtain ⟨A, submoduleSubfield_3, specInProof, dA⟩ := argumentInProof_508 T' m' _ (Finset.univ.image fun q : Fin L.N × m.κ => L.lam q.1 (m.z q.2))
     (Finset.forall_mem_image.2 fun q _ => leCiSupBddAboveRangeLe.2 q.1 q.2)
   obtain ⟨Δ₁, -, g₁, -⟩ := (iffNeZero _ _ _ _ o₁ m₁ three_pos dvd_rfl hSec).1 r 3 ⊤
   obtain ⟨𝒮, fin, ex⟩ := ext _ _ _ _ _ _ _ _ r M l hr (by omega) M0

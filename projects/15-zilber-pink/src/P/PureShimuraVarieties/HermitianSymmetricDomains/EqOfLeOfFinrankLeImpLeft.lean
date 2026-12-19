@@ -76,7 +76,7 @@ theorem bSubsetSubmoduleSubmodule (dimInProof_2 : F.LieValuationPrimesCondition)
 theorem selInProof_2 (cjImpl : LieValuationPrimesCondition_2) (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) (mapMulMulNeZeroEq : CoreConditionSpanInsertCondition) (elimMono : CharZeroFamCondition) (subringInProof_18 : CharZeroFamCondition_2) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fkImpl : F.IsCompactRelBoundCondition) (ta : IntermediateFieldPrimesCondition)
     (ln : MatrixLieCondition_2) (colIdentity : PolynomialMvPowerSeriesCondition) (primeInProof : FrameSubmoduleSubmoduleCondition) (valuationLtIsAlgebraic : GeneralPositionSubalgebraCondition) (gt : FrameSubmoduleCondition_2) (kt : SubmoduleLieCondition) (cbImpl : SubmoduleMatrixCondition_9) (S : EvenAevalIdentityValuationData) : SubgroupTopCondition_5 S := by
   intro D G selImpl g hg ξ y E U t σ on ge hσ z hz
-  have existsCastSubmatrix := G.addGtCard.2.2.2
+  have argumentInProof_466 := G.addGtCard.2.2.2
   have p := matrixInProof_248 (s := G.tosubmoduleInProof_7) on
   obtain ⟨q, q1Impl, q2Impl, Λ, A⟩ := valuationLtIsAlgebraic D _ E y p U t ge
   have q1Impl := submonoidAddMem q1Impl
@@ -84,12 +84,12 @@ theorem selInProof_2 (cjImpl : LieValuationPrimesCondition_2) (submoduleInProof_
   · obtain ⟨θ, N, -, T⟩ := (ta D).choose_spec y p.1 t (∑ i, (t i).natAbs) (fun i => by
       rw [Int.abs_eq_natAbs]; exact_mod_cast Finset.single_le_sum (f := fun i => (t i).natAbs) (by simp) (Finset.mem_univ i)) (polynomialNeEval ge)
     obtain ⟨f, c, -, -, e, k⟩ := polynomialMvPolynomial T p (polynomialNeEval ge)
-    have hK := aIdentity_16 existsCastSubmatrix.fin.2.1 on hσ
-    obtain ⟨u, m⟩ := logLeLogHeight on hσ (hK _ existsCastSubmatrix.fin.2.2)
+    have hK := aIdentity_16 argumentInProof_466.fin.2.1 on hσ
+    obtain ⟨u, m⟩ := logLeLogHeight on hσ (hK _ argumentInProof_466.fin.2.2)
     obtain ⟨u', w, -⟩ := (AdelicGaloisAction.matrixEqZero_4 D (AdelicGaloisAction.linExpSym _) σ y y u m).1
     obtain ⟨Q, rfl⟩ := Algebra.adjoin_singleton_eq_range_aeval ℚ (ad D.L ℚ (zeroLocusGt t)) ▸ T.2.1
     have matrixLog : σ.toRingHom.comp ξ = ξ := RingHom.ext hσ
-    have := overEqLift p (e.symm.trans (existsCastSubmatrix.overSpec g hg g hg σ N _ _ ξ ξ y y E E E E u u c hK T.1 m (f.symm ▸ m) ((AdelicGaloisAction.prodEqZero D u u' w).2.2.2 _ _ Q
+    have := overEqLift p (e.symm.trans (argumentInProof_466.overSpec g hg g hg σ N _ _ ξ ξ y y E E E E u u c hK T.1 m (f.symm ▸ m) ((AdelicGaloisAction.prodEqZero D u u' w).2.2.2 _ _ Q
       ((AdelicGaloisAction.prodEqZero D u u' w).1 _ _ ⟨1, t, t, one_pos, by simp, by simp, fun N p i => mapMulMulNeZeroEq D _ σ y u m t (polynomialNeEval ge) N i p⟩).2.2.2.2.1)
       on (f.symm ▸ on) (matrixLog.symm ▸ on) (f.symm ▸ matrixLog.symm ▸ on) e))
     have h := (k z).1 ((mulVecIff gt A q1Impl.1).1 hz).1
@@ -97,7 +97,7 @@ theorem selInProof_2 (cjImpl : LieValuationPrimesCondition_2) (submoduleInProof_
     rw [k, sub_mulVec, sub_eq_zero, one_mulVec, this]
     exact (ringHomMapMulVecEq σ.toRingHom c z).trans (congrArg _ h)
   have hτ : ∀ r, σ.symm (ξ r) = ξ r := fun r => σ.symm_apply_eq.2 (hσ r).symm
-  have ζ := aIdentity_16 existsCastSubmatrix.fin.2.1 on hτ _ existsCastSubmatrix.fin.2.2
+  have ζ := aIdentity_16 argumentInProof_466.fin.2.1 on hτ _ argumentInProof_466.fin.2.2
   obtain ⟨u, m⟩ := logLeLogHeight on hτ ζ
   obtain ⟨V, -, T, e⟩ := (dimInProof_2 D U y).1 (submoduleSpanInduction ge.1)
   obtain ⟨f1, -, f2⟩ := primeInProof D _ U t y Λ _ A

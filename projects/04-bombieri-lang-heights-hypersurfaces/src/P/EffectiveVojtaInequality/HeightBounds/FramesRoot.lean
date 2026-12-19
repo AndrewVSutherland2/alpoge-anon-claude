@@ -13,8 +13,8 @@ theorem logNonneg (F : Type) [Field F] [NumberField F] : 0 ≤ Real.log |(discr 
   exact_mod_cast h
 
 theorem framesRoot : SystemLeadCondition_7 := by
-  intro evalEqFderiv maximalIdealEqLog frames rootInProof euler S lead hl ε hε
-  obtain ⟨k, M, hcov⟩ := evalEqFderiv S lead hl
+  intro argumentInProof_463 maximalIdealEqLog frames rootInProof euler S lead hl ε hε
+  obtain ⟨k, M, hcov⟩ := argumentInProof_463 S lead hl
   choose G hG using fun j => frames S lead (M j) ε hε
   choose subringMvPolynomial_2 hCf using hG
   obtain ⟨e, H, hH, finsuppSingle_53, hptImpl⟩ := hcov G

@@ -221,9 +221,9 @@ lemma zModMemAddSubgroup (w : ℂ) (hw : (p : ℂ) * w ∈ (ModelSubmoduleCondit
   have cm : (((m : ZMod p).val : ℕ) : ℂ) = ((m % p : ℤ) : ℂ) := by exact_mod_cast ZMod.val_intCast m
   have cn : (((n : ZMod p).val : ℕ) : ℂ) = ((n % p : ℤ) : ℂ) := by exact_mod_cast ZMod.val_intCast n
   have argumentInProof_167 : (m : ℂ) = ((m % p : ℤ) : ℂ) + p * ((m / p : ℤ) : ℂ) := by exact_mod_cast (Int.emod_add_mul_ediv m p).symm
-  have totalDegreeIffEval : (n : ℂ) = ((n % p : ℤ) : ℂ) + p * ((n / p : ℤ) : ℂ) := by exact_mod_cast (Int.emod_add_mul_ediv n p).symm
+  have argumentInProof_518 : (n : ℂ) = ((n % p : ℤ) : ℂ) + p * ((n / p : ℤ) : ℂ) := by exact_mod_cast (Int.emod_add_mul_ediv n p).symm
   simp only [elimCexp, ModelSubmoduleCondition.addSubgroupInProof_20, Matrix.cons_val_zero, Matrix.cons_val_one, cm, cn] at h ⊢
-  rw [argumentInProof_167, totalDegreeIffEval] at h
+  rw [argumentInProof_167, argumentInProof_518] at h
   field_simp at h ⊢
   linear_combination h
 

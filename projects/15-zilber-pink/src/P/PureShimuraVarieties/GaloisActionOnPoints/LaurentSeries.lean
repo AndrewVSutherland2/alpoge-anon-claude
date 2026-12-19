@@ -32,7 +32,7 @@ theorem laurentSeriesEqV [Algebra ℚ R] {c : ∀ i, Fin (n i) → ℚ} {N T : �
   push_cast; ring
 theorem castRingHomIdentity_10 (f : R →+* S) (a : MatrixMvPolynomialCondition D.n ℤ) : f ∘ Int.castRingHom R ∘ a = Int.castRingHom S ∘ a := funext fun _ => map_intCast f _
 
-theorem lieInProof_69 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (mapDomainEqDegree : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) : lieInProof := by
+theorem lieInProof_69 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (argumentInProof_483 : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) : lieInProof := by
   intro D e he
   obtain ⟨V, t, s, sp⟩ := valuationLePow D 3 three_pos dvd_rfl
   obtain ⟨π, h, coeffIffRange⟩ := inlGtInr addBound_3 epImpl epsilonMulVecMulVec he t s
@@ -78,7 +78,7 @@ theorem lieInProof_69 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : E
       nsmul_eq_mul, Nat.cast_mul _ N] at this
     exact Int.dvd_of_mul_dvd_mul_left (Nat.cast_ne_zero.2 powerSeries.ne') this
   have pairIdentity : ∀ N, 0 < N → ∀ᶠ m : ℕ in atTop, N ∣ m.factorial := fun N a => (eventually_ge_atTop N).mono fun m => Nat.dvd_factorial a
-  obtain ⟨w, w1Impl, w2Impl, submoduleExpSym⟩ := cjImpl epImpl epsilonMulVecMulVec el fx mapDomainEqDegree dimInProof_2 lieClosure h t s coeffIffRange T (fun m => N₀ * M * m.factorial)
+  obtain ⟨w, w1Impl, w2Impl, submoduleExpSym⟩ := cjImpl epImpl epsilonMulVecMulVec el fx argumentInProof_483 dimInProof_2 lieClosure h t s coeffIffRange T (fun m => N₀ * M * m.factorial)
     (fun m => ⟨mul_pos powerSeries m.factorial_pos, SpanBoundArithmeticActionCondition.mul_right _⟩) fun N a => (pairIdentity N a).mono fun m d => d.mul_left _
   have submoduleInProof_20 : ∀ γ ∈ D.subMembership 3, padicAlgCl_2.mapMatrix (subalgebraMapMatrix fun m => (B (N₀ * M * m.factorial) γ).1) * w = w * isAlgebraicIff continuousOnFinsetSum γ.1 := fun γ m =>
     (submoduleExpSym _ ((el D).2.2.1 γ m) (isIntegralInProof.mapMatrix (subalgebraMapMatrix _)) fun k => (hB _ (mul_pos powerSeries k.factorial_pos) (SpanBoundArithmeticActionCondition.mul_right _) γ m).symm).trans

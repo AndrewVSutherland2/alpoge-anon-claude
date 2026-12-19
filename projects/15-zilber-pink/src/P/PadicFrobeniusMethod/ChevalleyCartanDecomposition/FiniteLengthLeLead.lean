@@ -85,22 +85,22 @@ theorem valuationIdentity_10 : NumberFieldValuationSubringCondition := fun s => 
   rw [v3, List.map_map] at u4
   rw [List.length_map] at v1
   have argumentInProof_399 : ∀ p ∈ w, s.H.wt p.1 ≠ 0 := fun p k => v2 _ (List.mem_map_of_mem k)
-  have existsCastSubmatrix : ∀ a, a ∈ continuousLinearMapProj_3 s Λ ↔ a ∈ Submodule.pi {i | s.H.wt i ∉ Λ} fun _ => (⊥ : Submodule ℂ ℂ) := fun a =>
+  have argumentInProof_466 : ∀ a, a ∈ continuousLinearMapProj_3 s Λ ↔ a ∈ Submodule.pi {i | s.H.wt i ∉ Λ} fun _ => (⊥ : Submodule ℂ ℂ) := fun a =>
     forall_congr' fun i => not_imp_comm
   obtain ⟨b, k', k1Impl, k2Impl, k3, k4, k5⟩ := hc w {i | s.H.wt i ∉ Λ} (fun q => M q.1 q.2) k _ fd
     ((logHeightLeLog hX).trans (le_self_pow₀ (by linarith [logHeightLeLog hX]) c₂.succ_ne_zero)) (fun q => m1 _ _) ⟨z, (subalgebraIffMul _ _ _ _ _ _).2
       ⟨fun i j h => (mul_eq_zero.1 ((diagonal_mul d _ i j).symm.trans ((congrFun₂ u4 i j).symm.trans (f i j h)))).resolve_left (d0 i),
         fun i h j => (mul_eq_zero.1 ((diagonal_mul d _ i j).symm.trans (by
           rw [← mul_assoc, show diagonal d * derivMemW s.H w z = q from u4.symm]
-          exact (existsCastSubmatrix _).1 ((e fun r => M r j).2 fun l => funext fun r => congrFun₂ (prodEqMul l) r j) i h))).resolve_left (d0 i)⟩⟩
+          exact (argumentInProof_466 _).1 ((e fun r => M r j).2 fun l => funext fun r => congrFun₂ (prodEqMul l) r j) i h))).resolve_left (d0 i)⟩⟩
   rw [subalgebraIffMul] at k5
   have cl := Finset.le_sup (f := c.uncurry) (Finset.mk_mem_product ((List.finite_length_le _ c₀).mem_toFinset.2 (v1.trans_le u1))
     (Finset.mem_univ {i | s.H.wt i ∉ Λ}))
-  have bkImpl : ∀ v, (∀ l, L l *ᵥ v = 0) → derivMemW s.H w b *ᵥ v ∈ continuousLinearMapProj_3 s Λ := fun v h => (existsCastSubmatrix _).2 fun i a => by
+  have bkImpl : ∀ v, (∀ l, L l *ᵥ v = 0) → derivMemW s.H w b *ᵥ v ∈ continuousLinearMapProj_3 s Λ := fun v h => (argumentInProof_466 _).2 fun i a => by
     rw [← maxLeMaxRightMap v h, mulVec_mulVec]
     exact (Submodule.mem_bot ℂ).2 (Finset.sum_eq_zero (s := .univ) fun j _ => mul_eq_zero_of_left (k5.2 i a j) (v j))
   refine ⟨k', b, k1Impl, k2Impl, k3.trans (Nat.mul_le_mul_right _ (cl.trans ((Nat.le_mul_of_pos_left _ c₂.succ_pos).trans (Nat.le_succ _)))),
     fun i => ⟨(k4 i).1, addSubgroupInProof_12.mono (addSubgroupInProof_12.up (logHeightLeLog hX) (Nat.mul_le_mul_left _ cl) (by rw [pow_mul]; exact (k4 i).2)) (expBound_63 hX _ _)⟩,
-    _, prodMemSubmodule _ w argumentInProof_399 _ b fun i => Subring.subset_closure ⟨i, rfl⟩, k5.1, fun v => ⟨fun h => (e v).1 ((existsCastSubmatrix _).2 (wMembership_12 (R.1 q m).1.1
-      (R.1 _ (prodMemSubmodule _ w argumentInProof_399 ⊤ b fun _ => trivial)).1.1 _ (fun v a => (existsCastSubmatrix _).1 (bkImpl v ((e v).1 ((existsCastSubmatrix _).2 a)))) v ((existsCastSubmatrix _).1 h))), bkImpl v⟩⟩
+    _, prodMemSubmodule _ w argumentInProof_399 _ b fun i => Subring.subset_closure ⟨i, rfl⟩, k5.1, fun v => ⟨fun h => (e v).1 ((argumentInProof_466 _).2 (wMembership_12 (R.1 q m).1.1
+      (R.1 _ (prodMemSubmodule _ w argumentInProof_399 ⊤ b fun _ => trivial)).1.1 _ (fun v a => (argumentInProof_466 _).1 (bkImpl v ((e v).1 ((argumentInProof_466 _).2 a)))) v ((argumentInProof_466 _).1 h))), bkImpl v⟩⟩
 end PureShimura.PowerSeriesExpansions

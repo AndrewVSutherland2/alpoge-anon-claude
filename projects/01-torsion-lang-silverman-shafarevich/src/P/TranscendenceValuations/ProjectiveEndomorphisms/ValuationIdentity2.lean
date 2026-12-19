@@ -52,7 +52,7 @@ theorem valuationIdentity_4 {L : Type} [Field L] [IsAlgClosed L] [CharZero L] (�
     ((ValuationSubring.valuation_le_one_iff _ _).trans (O.valuation_le_one_iff _).symm)
   have natDegreeBound : ∀ p q : L, O.valuation p ≤ O.valuation q → p / q ∈ O := fun p q l =>
     (O.valuation_le_one_iff _).1 ((map_div₀ _ _ _).trans_le (div_le_one_of_le₀ l zero_le))
-  obtain ⟨u, hu, u1, T, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := h2 (O.comap (algebraMap _ L)) (fun q => by simpa using hO q) c fun a => by
+  obtain ⟨u, hu, u1, T, t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := h2 (O.comap (algebraMap _ L)) (fun q => by simpa using hO q) c fun a => by
     simpa [e1] using natDegreeBound _ _ ((UltrafilterTendstoAtTopRepData.valuationBound_26 O x a).trans_eq hc')
   let T' := (MvPowerSeries.map (σ := Fin ν) (algebraMap _ L)).comp T
   have e3Impl : ∀ a, aeval (fun a => T' (x' a / x' c)) (Φ a) = T' (aeval (fun a => x' a / x' c) (Ψ a)) := fun a => by
@@ -64,8 +64,8 @@ theorem valuationIdentity_4 {L : Type} [Field L] [IsAlgClosed L] [CharZero L] (�
     ((e2 b).symm.trans (congrArg Subtype.val e))
   have e4 : algebraMap _ L (evalEqDerivation fun a => T (x' a / x' c)).det = (evalEqDerivation fun a => T' (x' a / x' c)).det :=
     (RingHom.map_det _ _).trans (congrArg _ (Matrix.ext fun a i => by refine Fin.cases ?_ (fun i => ?_) i <;> rfl))
-  rw [← map_pow, ← map_pow, ← map_mul, eq.one_le_iff_one_le, Valuation.comap_apply] at ltOfLeOfNeSubAddCancel
-  simp only [map_mul, map_pow, e4, IntermediateField.algebraMap_apply, e1, ← hc'] at ltOfLeOfNeSubAddCancel
+  rw [← map_pow, ← map_pow, ← map_mul, eq.one_le_iff_one_le, Valuation.comap_apply] at argumentInProof_482
+  simp only [map_mul, map_pow, e4, IntermediateField.algebraMap_apply, e1, ← hc'] at argumentInProof_482
   obtain ⟨ξ, d1, d2⟩ := existsIsAlgClosedSubring O Φ A h e he g1 g2 (fun a => T' (x' a / x' c)) (fun a => T'
     (aeval (fun a => x' a / x' c) (Ψ a) / aeval (fun a => x' a / x' c) (Ψ b))) c b
     (by rw [div_self fun e => c0 ((e1 c).symm.trans (congrArg Subtype.val e)), map_one])
@@ -76,8 +76,8 @@ theorem valuationIdentity_4 {L : Type} [Field L] [IsAlgClosed L] [CharZero L] (�
         refine natDegreeBound _ _ ?_
         simp only [IntermediateField.algebraMap_apply, e2, map_mul, ← hb]
         exact mul_le_mul_right (UltrafilterTendstoAtTopRepData.valuationBound_26 O (fun a => eval x (Φ a)) a) _) α hα)⟩)
-    (fun e => by simp [e, hj.ne'] at ltOfLeOfNeSubAddCancel) hj hK
-  refine ⟨u, hu, fun b => eq.eq_one_iff_eq_one.1 (u1 b), ξ, _, d1, ?_, (one_le_pow_of_one_le' ltOfLeOfNeSubAddCancel (j + ν)).trans_eq ?_⟩
+    (fun e => by simp [e, hj.ne'] at argumentInProof_482) hj hK
+  refine ⟨u, hu, fun b => eq.eq_one_iff_eq_one.1 (u1 b), ξ, _, d1, ?_, (one_le_pow_of_one_le' argumentInProof_482 (j + ν)).trans_eq ?_⟩
   · rw [e3Impl, show (T' _).coeff 0 = _ from (congrArg Subtype.val (t2 _)).trans (e2 b), hc', hb, ← map_pow, ← map_mul,
       mul_right_comm, ← mul_pow, inv_mul_cancel₀ c0, one_pow, one_mul]
   · rw [mul_pow, pow_right_comm, d2, mul_pow, ← pow_mul, ← pow_mul, ← pow_mul]

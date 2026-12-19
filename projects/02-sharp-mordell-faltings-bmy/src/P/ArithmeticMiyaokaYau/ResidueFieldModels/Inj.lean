@@ -76,7 +76,7 @@ theorem natDegreeEqZeroLocus (hS : CMFieldPropertiesCentreSmoothCurve) (hL : Car
     rw [mul_comm, mul_smul, smul_inv_smul₀ s0])
   let w := finBasis O L
   let v (j : Fin (finrank O L)) : B := ⟨w j, (w j).2.1⟩
-  have mapDomainEqDegree : ∀ (a : O) x, φ (a • x) = (ι a : AlgebraicClosureCarrier) • φ x := fun a x => by
+  have argumentInProof_483 : ∀ (a : O) x, φ (a • x) = (ι a : AlgebraicClosureCarrier) • φ x := fun a x => by
     rw [hι, algebraMap_smul]
     exact map_smul (IsScalarTower.toAlgHom F K₀ K) (a : F) x
   obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun AlgebraicClosureCarrier).1 (show h ∈ Submodule.span AlgebraicClosureCarrier
@@ -87,8 +87,8 @@ theorem natDegreeEqZeroLocus (hS : CMFieldPropertiesCentreSmoothCurve) (hL : Car
     rw [← Algebra.smul_def]
     refine Submodule.smul_mem _ _ ((Submodule.smul_mem_iff _ (s := (ι (o l) : AlgebraicClosureCarrier)) ?_).1 ?_)
     · exact hι _ ▸ (map_ne_zero _).2 fun e => starIdentitySubEqAddNeg l (Subtype.ext e)
-    rw [← mapDomainEqDegree, ← e, map_sum]
-    exact sum_mem fun j _ => mapDomainEqDegree _ _ ▸ Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩))
+    rw [← argumentInProof_483, ← e, map_sum]
+    exact sum_mem fun j _ => argumentInProof_483 _ _ ▸ Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩))
   have : Nonempty (Fin (finrank O L)) := by_contra fun n => h0 (ha ▸ Finset.sum_eq_zero fun j _ => (n ⟨j⟩).elim)
   obtain ⟨j, hj⟩ := Finite.exists_max fun j => Q.valuation (a j)
   choose q hq using fun i => (Q.valuation_le_iff _ _).1 (hj i)

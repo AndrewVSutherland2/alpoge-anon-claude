@@ -68,9 +68,9 @@ private theorem finIdentity_6 (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSu
   set V₂ := Function.update V α (V α + castNatSeq u • V γ) with hV₂
   have size₁ : R.MeasureUniformOnCondition ((1 : IntSeq) • V α + (-1 : IntSeq) • V ξ) (v α) := by simpa [hV₁] using hUpdateIdentity_6.addGtLog α
   have size₂ : R.MeasureUniformOnCondition (V α + castNatSeq u • V γ) (v α) := by simpa [hV₂] using hUpdateIdentity_7.addGtLog α
-  have evalEqZero_3 := (FamImpl.famInProof_2 hUpdateIdentity_6).mvPolynomialDvdAeval hNeInProof_21 (β := 1) (χ := castNatSeq u) (UltrafilterFilterAtTopUniformOnData.cGt 1) one
+  have argumentInProof_464 := (FamImpl.famInProof_2 hUpdateIdentity_6).mvPolynomialDvdAeval hNeInProof_21 (β := 1) (χ := castNatSeq u) (UltrafilterFilterAtTopUniformOnData.cGt 1) one
     ⟨_, by simpa using (AsymptoticsUpdateTheory.isCMConditionGt (u := u) hUpdateIdentity_6 hNeInProof_21 h.1 hd hx hLogIdentity_344).addGtLog_3 ()⟩
-  rw [one_smul] at evalEqZero_3
+  rw [one_smul] at argumentInProof_464
   set V₃ := Function.update V₁ ξ (V₁ ξ + castNatSeq u • V₁ γ) with hV₃
   have sum : (1 : IntSeq) • V₃ α + (1 : IntSeq) • V₃ ξ = V α + castNatSeq u • V γ := by
     simp [hV₃, hV₁, hNeInProof_15, hNeInProof_15.symm, argumentInProof_196.symm]
@@ -78,7 +78,7 @@ private theorem finIdentity_6 (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSu
     simp [hV₃, hV₁, hV₂, hNeInProof_15.symm, argumentInProof_196.symm, Function.update_comm hNeInProof_15]
   have hUpdateIdentityIdentity := W.updateIdentity_2 V α ξ 1 (-1) w hNeInProof_15 (FamImpl.famInProof_2 hV).1 hV.cardCompTendsto (UltrafilterFilterAtTopUniformOnData.cGt 1)
     (UltrafilterFilterAtTopUniformOnData.cGt (-1)) one ⟨_, size₁⟩ levels
-  have hUpdateIdentityIdentity_2 := W.updateIdentity_2 V₃ α ξ 1 1 w hNeInProof_15 evalEqZero_3.1 evalEqZero_3.2 (UltrafilterFilterAtTopUniformOnData.cGt 1) (UltrafilterFilterAtTopUniformOnData.cGt 1) one
+  have hUpdateIdentityIdentity_2 := W.updateIdentity_2 V₃ α ξ 1 1 w hNeInProof_15 argumentInProof_464.1 argumentInProof_464.2 (UltrafilterFilterAtTopUniformOnData.cGt 1) (UltrafilterFilterAtTopUniformOnData.cGt 1) one
     ⟨_, sum ▸ size₂⟩ levels
   rw [one_smul] at hUpdateIdentityIdentity
   rw [sum, last] at hUpdateIdentityIdentity_2
@@ -104,7 +104,7 @@ theorem finUniv (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSubringInProof.f
   have hUpdateIdentity_2 := AsymptoticsUpdateTheory.updateInProof hElimGt (α := .inl α) (γ := .inl γ) (by simpa) (χ := castNatSeq u) (by simpa using hLevels_3)
   set V := Sum.elim (fun δ i ω => Z δ i ω) X with hV
   set V' := Function.update V (.inl α) (V (.inl α) + castNatSeq u • V (.inl γ)) with hV'
-  have evalEqZero_3 := FamImpl.famInProof_2 hElimGt
+  have argumentInProof_464 := FamImpl.famInProof_2 hElimGt
   have instFam := FamImpl.famInProof_2 hUpdateIdentity_2
   let A : (σ ⊕ Fin m) × Fin R.n → ℝ≥0 := fun p => Sum.elim (fun δ => y (δ, p.2)) 0 p.1
   let B : Fin m → (σ ⊕ Fin m) × Fin R.n → ℝ≥0 := fun l p => if p.1 = .inr l then y (α, p.2) else 0
@@ -113,12 +113,12 @@ theorem finUniv (hn : 0 < R.n) {u : ℕ → ℕ} (h : (valuationSubringInProof.f
     exacts [absurd ⟨δ, rfl⟩ hp, rfl]
   have restrict : V' ∘ Function.Embedding.inl = Function.update Z α (Z α + castNatSeq u • Z γ) :=
     Function.update_comp_eq_of_injective _ Sum.inl_injective _ _
-  refine ⟨σ ⊕ Fin m, inferInstance, V', V, A, A, B, B, instFam, evalEqZero_3, W.univInProof_4 hn h hd _ _ hUpdateIdentity_2 fun _ => trivial,
-    W.univInProof_4 hn h hd _ _ hElimGt fun _ => trivial, ?_, W.locLamGt V _ A evalEqZero_3.1 evalEqZero_3.2 hRangeEmbedding, fun l => ?_, fun l => ?_,
+  refine ⟨σ ⊕ Fin m, inferInstance, V', V, A, A, B, B, instFam, argumentInProof_464, W.univInProof_4 hn h hd _ _ hUpdateIdentity_2 fun _ => trivial,
+    W.univInProof_4 hn h hd _ _ hElimGt fun _ => trivial, ?_, W.locLamGt V _ A argumentInProof_464.1 argumentInProof_464.2 hRangeEmbedding, fun l => ?_, fun l => ?_,
     fun l l' hl => ?_, fun l => ?_⟩
   · rw [W.locLamGt V' _ A instFam.1 instFam.2 hRangeEmbedding, restrict]
     rfl
-  · rw [W.toConeActMulActionDepthData.iteEqRightIteEqLeftGt instFam (.inr l) fun j => y (α, j), W.toConeActMulActionDepthData.iteEqRightIteEqLeftGt evalEqZero_3 (.inr l) fun j => y (α, j)]
+  · rw [W.toConeActMulActionDepthData.iteEqRightIteEqLeftGt instFam (.inr l) fun j => y (α, j), W.toConeActMulActionDepthData.iteEqRightIteEqLeftGt argumentInProof_464 (.inr l) fun j => y (α, j)]
     simp [hV']
   · rw [W.toConeActMulActionDepthData.iteEqRightIteEqLeftGt instFam (.inr l) fun j => y (α, j)]
     refine Real.le_sqrt_of_sq_le (le_of_eq ?_)

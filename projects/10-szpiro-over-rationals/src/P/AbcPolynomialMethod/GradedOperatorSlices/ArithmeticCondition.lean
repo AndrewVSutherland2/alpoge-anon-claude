@@ -117,12 +117,12 @@ def ArithmeticCondition_53 : Prop := DistBoundCondition → PrimeNeZeroCondition
 
 theorem signIdentityScale (aMemIntermediateField : PrimeNeZeroCondition_81) (subInProof : PrimeCondition_35) (trace : PrimeCellCondition) (submoduleIdentity : PrimeConditionLiftConditionCondition)
     (cells : PrimeDepCondition_33) (shift : AddSubmonoidPderivCondition) (res : PrimeDepCondition_32) (len : PrimeSubCondition) (scale : DistBoundCondition)
-    (cardBound_2 : RealDepCondition) (box : LiftConditionCondition_28) (signIdentity : LiftConditionCondition_27) (isOpenMemTarget : LiftConditionCondition_23) (word : LiftConditionCondition_29)
+    (cardBound_2 : RealDepCondition) (box : LiftConditionCondition_28) (signIdentity : LiftConditionCondition_27) (argumentInProof_479 : LiftConditionCondition_23) (word : LiftConditionCondition_29)
     (block : LiftConditionCondition_6) (kernel : LiftCondition_5) (hValueEqZero_4 : ArithmeticCondition_420) (point : PrimeDepCondition_34)
     (upper : DepConditionHeightTransferCondition) (lower : ArithmeticCondition_35) (unit : PrimeDepCondition_35) (maxIdentitySubmodule : PrimeDepCondition_23) (bound : DepCardCondition_4)
     (glue : ArithmeticCondition_53) : DepCardCondition logSqrtLog :=
   have hf := signIdentity scale
-  have hn := isOpenMemTarget scale shift len cardBound_2 hf
+  have hn := argumentInProof_479 scale shift len cardBound_2 hf
   have hw := word scale len hf hn
   glue scale aMemIntermediateField (submoduleIdentity subInProof trace) cells (upper scale shift len hf hn hw point)
     (lower scale shift len hf res hn hw (kernel scale (box scale) (block scale len)) (hValueEqZero_4 scale hf)) unit maxIdentitySubmodule bound

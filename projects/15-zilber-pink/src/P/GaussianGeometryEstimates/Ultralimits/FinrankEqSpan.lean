@@ -109,12 +109,12 @@ theorem finrankEqSpan (x : S.X) {β : ℝ} (hc : ContinuousAt (fun c => val ((S.
     have r := hc.tendsto.comp
       (by simpa only [mul_zero, add_zero] using (he.const_mul 2).const_add β)
     simpa only [sub_self, Function.comp_def] using l.sub r
-  have isOpenMemTarget : ∀ n, rankDistance (S.idealInclusion (T n)) ((S.supIdentity x).step β) ≤ ε n := fun n =>
+  have argumentInProof_479 : ∀ n, rankDistance (S.idealInclusion (T n)) ((S.supIdentity x).step β) ≤ ε n := fun n =>
     sub_le_sub (strictMonotoneLe (sup_le (high n) ((S.supIdentity x).anti (by linarith [pos n]))))
       (strictMonotoneLe (le_inf (low n) ((S.supIdentity x).anti (by linarith [pos n]))))
   have one : ∀ n, √(ε n) ≤ 1 := fun n => Real.sqrt_le_one.2
     ((sub_le_self _ (L2Filtration.padicValRatNonneg _)).trans ((L2Filtration.leTopOrdNonnegLe _).trans_eq oneIdentity_61))
-  obtain ⟨V, hMatrixEqBy_28, cls, deg⟩ := filterLePow_2 tm (squeeze_zero (fun _ => valueNonneg_8 _ _) isOpenMemTarget hε)
+  obtain ⟨V, hMatrixEqBy_28, cls, deg⟩ := filterLePow_2 tm (squeeze_zero (fun _ => valueNonneg_8 _ _) argumentInProof_479 hε)
     (C := 2 * idealEqLog z₀) fun n => by
       linarith [(tm n).subBound_43 z₀, bound n z₀ h₀ e₀,
         mul_le_of_le_one_right (dist_nonneg : 0 ≤ idealEqLog z₀) (one n)]
@@ -128,7 +128,7 @@ theorem finrankEqSpan (x : S.X) {β : ℝ} (hc : ContinuousAt (fun c => val ((S.
     refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) (fun n => ?_)
       (by simpa only [zero_mul] using root.mul_const (idealEqLog z)))
     have close : dist (S.representedPointOrZero (T n)) (S.representedPointOrZero V) ≤ √(ε n) :=
-      Real.le_sqrt_of_sq_le (((tm n).distLeIdealInclusion hMatrixEqBy_28).trans (cls ▸ isOpenMemTarget n))
+      Real.le_sqrt_of_sq_le (((tm n).distLeIdealInclusion hMatrixEqBy_28).trans (cls ▸ argumentInProof_479 n))
     have := mul_le_mul_of_nonneg_right close (dist_nonneg : 0 ≤ idealEqLog z)
     exact abs_sub_le_iff.2 ⟨(subLeDist_19 _ _ z).trans this,
       (subLeDist_19 _ _ z).trans (dist_comm (S.representedPointOrZero V) _ ▸ this)⟩

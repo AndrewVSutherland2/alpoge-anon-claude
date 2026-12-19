@@ -13,7 +13,7 @@ open FiniteMassSubmoduleSystem SubmoduleSystem
 
 abbrev intermediateFieldAlgebraicClosure (p : ℕ) [Fact p.Prime] : Type := AlgebraicClosure (ZMod p)
 
-section CoeffCondition
+section Auxiliary
 variable {B : Type} [Fintype B]
 abbrev subringInProof (B : Type) : Type := B → ℝ × ℝ
 def existsCastSubmatrix (j : B → ℕ) (κ : ℝ) : Measure (subringInProof B) := Measure.pi fun β =>
@@ -60,7 +60,7 @@ end IdealIndRenameBindData
 
 def CoeffEvalCondition (τ : B → ℝ) (c N : ℝ) : Set (B → ℝ) := {x | (∀ β, 0 ≤ x β) ∧ ∑ β, x β < N ∧ ∑ β, τ β * x β ≤ c}
 def coeffCondition (B : Type) [Fintype B] (N : ℝ) : Set (B → ℝ) := CoeffEvalCondition 0 0 N
-end CoeffCondition
+end Auxiliary
 
 section Geometry
 variable {B : Type} [Fintype B] [DecidableEq B] (p : ℕ) [Fact p.Prime]

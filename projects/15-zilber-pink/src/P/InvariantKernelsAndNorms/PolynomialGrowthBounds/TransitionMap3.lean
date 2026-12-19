@@ -141,7 +141,7 @@ theorem cardIdentity (lv : SiegelModularVarieties.EtaleCoordinatesIsOpenConditio
     (topIdentity_2 : U.SubmonoidEndIntermediateField_2) (detMatrix : InvariantKernel.LieCardCondition) (valueEqZero_48 : InvariantKernel.ContainsSpecialLinearCondition_2) (subringEqOne : InvariantKernel.FlipConditionCondition_2) : ContainsSpecialLinearSubmonoidEnd := by
   intro g
   obtain ⟨M₀, m0, H⟩ := dvdMulRightDvdMulLeftGt (dvdMulRightDvdMulLeftGt (lv g) (mu g)) (dvdMulRightDvdMulLeftGt (polynomialMvPolynomial g) (dvdMulRightDvdMulLeftGt (normIff g) (topIdentity_2 g)))
-  refine ⟨M₀, m0, fun M M0 natDegreeBound D₀ n q p b c₁ s₀ g₀ b0Impl p0 submoduleInProof_8 => ?_⟩
+  refine ⟨M₀, m0, fun M M0 natDegreeBound D₀ n q p b c₁ s₀ g₀ b0Impl p0 argumentInProof_510 => ?_⟩
   obtain ⟨⟨-, -, mu⟩, ⟨addBound_2, polynomialMvPolynomial⟩, normIff, topIdentity_2⟩ := H M M0 natDegreeBound
   choose mvPolynomialBound hContinuousIdIdentity using SubringMvPolynomialCarrier.H.idealPos
   obtain ⟨cr, hr⟩ := (Set.finite_range fun e : Fin (n + 1) => mvPolynomialBound e).bddAbove
@@ -150,7 +150,7 @@ theorem cardIdentity (lv : SiegelModularVarieties.EtaleCoordinatesIsOpenConditio
   refine ⟨a, fun D ι r τ B 𝒥 Γ d k s hn toAffinePoint comapIffValuation t L dBImpl sp fr => ?_⟩
   have d0 : 0 < 3 * d := by have := sp.1; omega
   obtain ⟨⟨⟨𝒯, lv⟩, -, mu'⟩, -⟩ := H (M * (3 * d)) (Nat.mul_pos M0 d0) (natDegreeBound.mul_right _)
-  obtain ⟨topIdentity_2, so'⟩ := topIdentity_2 D r τ B q p b 𝒥 Γ B d b0Impl p0 s comapIffValuation t submoduleInProof_8 L sp
+  obtain ⟨topIdentity_2, so'⟩ := topIdentity_2 D r τ B q p b 𝒥 Γ B d b0Impl p0 s comapIffValuation t argumentInProof_510 L sp
   obtain ⟨Γ₁, L₁, u⟩ := up D 1 r τ B hn s toAffinePoint.2.2.2.2.1 comapIffValuation rfl (6 * (M * (3 * d)) ^ 2) (by positivity)
   obtain ⟨j, hj⟩ := spanBoundIdentity_6 (g := g) (M := M) d0
   obtain ⟨_, _, -, -, sg⟩ := comapIffValuation.cenImpl
@@ -167,7 +167,7 @@ theorem cardIdentity (lv : SiegelModularVarieties.EtaleCoordinatesIsOpenConditio
         (Int.natCast_dvd_natCast.2 ⟨c, e⟩).trans (d1 i j)
       obtain ⟨σ, -, e⟩ := ((a2 _ _ _ lv).1 δ).1 (mu' δ (cg _ 3 (by ring))) _ (sg y m).1
       refine ⟨σ, by rw [d2 y m, e], ?_⟩
-      rw [submoduleInProof_8 δ σ _ (sg y m).1 (mu δ (cg _ (27 * d ^ 2) (by ring))) (funext fun i => by
+      rw [argumentInProof_510 δ σ _ (sg y m).1 (mu δ (cg _ (27 * d ^ 2) (by ring))) (funext fun i => by
         rw [← hj, e, Pi.smul_apply, hj, Pi.smul_apply])]
       exact eq γ (L.1 a.1) δ (cg _ (2 * (M * (3 * d)) ^ 2) (by ring)) (by simp) d2 y m⟩
   have hz : ∀ T y, submoduleAddSubmonoid D T y → fderivEqAdd D τ M b 𝒥 y ≠ 0 ∧ CardCondition ((((B + T + 2) ^ c₁ + 2 * b + 3 * d + 2) ^ addBound_2 : ℕ)) (SiegelModularVarieties.spanBound (M * (3 * d)) (τ y)) :=

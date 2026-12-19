@@ -47,7 +47,7 @@ theorem algebraicIndependentIdentity (pr : P.IsPrime) (h0 : ∀ f m, f.IsHomogen
   have e1 : ev (C π) / ev 1 = p := by rw [map_one, div_one, hp]
   have pS : p ∈ S := (hS _).2 ⟨_, _, 0, isHomogeneous_C _ π, isHomogeneous_one _ _, o, e1.symm⟩
   have x0 := mt (h0 _ 1 (isHomogeneous_X _ l)) toExtInProof
-  have existsNumberFieldFinrank : ∀ w ≠ 0, ∃ (k : ℕ) (u : R), u ∈ S ∧ u⁻¹ ∈ S ∧ (w = p ^ k * u ∨ w⁻¹ = p ^ (k + 1) * u) := fun w argumentInProof_399 => by
+  have argumentInProof_468 : ∀ w ≠ 0, ∃ (k : ℕ) (u : R), u ∈ S ∧ u⁻¹ ∈ S ∧ (w = p ^ k * u ∨ w⁻¹ = p ^ (k + 1) * u) := fun w argumentInProof_399 => by
     obtain ⟨f, g, m, a, b, g0Impl, rfl⟩ := al w
     have pairIdentity := (div_ne_zero_iff.1 argumentInProof_399).1
     obtain ⟨k, e, F, a1, a2, a3⟩ := ord f m a pairIdentity
@@ -74,10 +74,10 @@ theorem algebraicIndependentIdentity (pr : P.IsPrime) (h0 : ∀ f m, f.IsHomogen
   obtain ⟨V, hV⟩ : ∃ V : ValuationSubring R, ∀ w, w ∈ V ↔ w ∈ S := ⟨⟨S, fun w => by
     by_cases z : w = 0
     · exact .inl (z ▸ S.zero_mem)
-    · obtain ⟨k, u, a, -, h | h⟩ := existsNumberFieldFinrank w z
+    · obtain ⟨k, u, a, -, h | h⟩ := argumentInProof_468 w z
       · exact .inl (by rw [h]; exact S.mul_mem (S.pow_mem pS _) a)
       · exact .inr (by rw [h]; exact S.mul_mem (S.pow_mem pS _) a)⟩, fun _ => Iff.rfl⟩
-  simp only [← hV] at hS pS existsNumberFieldFinrank
+  simp only [← hV] at hS pS argumentInProof_468
   have lt : ∀ w, V.valuation w < 1 ↔ w = 0 ∨ w⁻¹ ∉ V := fun w => V.mem_nonunits_iff.symm.trans V.mem_nonunits_iff_or
   have polynomialMvPolynomial_3 : ∀ f g m, f.IsHomogeneous m → g.IsHomogeneous m → g ∉ P → ev f / ev g ∈ V ∧ (V.valuation (ev f / ev g) < 1 ↔ f ∈ P) := fun f g m a b c => by
     refine ⟨(hS _).2 ⟨f, g, m, a, b, c, rfl⟩, (lt _).trans ⟨fun h => by_contra fun n => h.elim (div_ne_zero (mt (h0 f m a) n) (mt (h0 g m b) c))
@@ -88,7 +88,7 @@ theorem algebraicIndependentIdentity (pr : P.IsPrime) (h0 : ∀ f m, f.IsHomogen
     rw [sub_add_cancel] at this
     exact (pr.mem_or_mem this).elim c c'
   have p1 : V.valuation p < 1 := e1 ▸ (polynomialMvPolynomial_3 _ _ 0 (isHomogeneous_C _ π) (isHomogeneous_one _ _) o).2.2 pPImpl
-  have fac : ∀ w ∈ V, w ≠ 0 → ∃ (k : ℕ) (u : R), u ∈ V ∧ u⁻¹ ∈ V ∧ w = p ^ k * u := fun w m z => (existsNumberFieldFinrank w z).imp fun k h => h.imp fun u h => ⟨h.1, h.2.1, h.2.2.resolve_right fun e =>
+  have fac : ∀ w ∈ V, w ≠ 0 → ∃ (k : ℕ) (u : R), u ∈ V ∧ u⁻¹ ∈ V ∧ w = p ^ k * u := fun w m z => (argumentInProof_468 w z).imp fun k h => h.imp fun u h => ⟨h.1, h.2.1, h.2.2.resolve_right fun e =>
     ((lt p).1 p1).resolve_left p0 (by
       rw [show p⁻¹ = w * (p ^ k * u) from inv_eq_of_mul_eq_one_right (by rw [mul_left_comm, ← mul_assoc p, ← pow_succ', ← e, mul_inv_cancel₀ z])]
       exact mul_mem m (mul_mem (pow_mem pS k) h.1))⟩

@@ -72,7 +72,7 @@ theorem sMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {U c c1 commuteInPro
     NumberFieldFinrankCondition_4 (Sum.elim α (rtImpl ((intermediateFieldIdentity 𝒟.θ (C.θ M)) p))) d ((d + H + 2) ^ E 1 (E 1 U)) ∨ ∃ (σ : ℂ ≃+* ℂ) (p' : B.P r), (∀ i, σ (α i) = α i) ∧
       ClosedConditionDimCondition_2 (B.X r) (intermediateFieldIdentity 𝒟.θ (C.θ M)) σ p p' ∧ (SubValuationSubringCondition 𝔲 (E 170 (E 1 U)) p'.1 ∨ PureShimura.H.MatrixDerivationCondition B.D p'.2 (E 1 U : ℕ)) := by
   classical
-  obtain ⟨containsSpecialLinear_16, ⟨l1, cUImpl, hUBound, hLNonneg, logDetGt, q5⟩, ⟨K, subalgebraInProof_15, submoduleZMod_8, F⟩, hMetricContinuousIff, ne, cf, li, idealMembership, expIdentity_23, addBound_54, hyperfilterInProof_2, subMembershipBound, cutHsPolynomialIdentity, hb⟩ := J
+  obtain ⟨containsSpecialLinear_16, ⟨l1, cUImpl, hUBound, hLNonneg, logDetGt, q5⟩, ⟨K, subalgebraInProof_15, submoduleZMod_8, F⟩, hMetricContinuousIff, ne, cf, li, argumentInProof_477, expIdentity_23, addBound_54, hyperfilterInProof_2, subMembershipBound, cutHsPolynomialIdentity, hb⟩ := J
   have A := SiegelModularVarieties.hPowIdentity_8.invMemNonunitsIff a.G.f.coeffX_5
   have h0 := a.h0
   obtain ⟨q0, q6, q1Impl, q2Impl, q3Impl⟩ := subMembership containsSpecialLinear_16 cUImpl rfl
@@ -85,7 +85,7 @@ theorem sMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {U c c1 commuteInPro
   have B2Impl : 2 ≤ β := by
     linarith [one_le_pow₀ (show (1 : ℝ) ≤ 1 + U + U ^ 3 * (1 + 4 * U) by rw [add_assoc]; exact le_add_of_nonneg_right (by positivity)) (n := 4)]
   have A0Impl : 2 ≤ (β * 2 ^ 0) ^ 2 := by nlinarith only [B2Impl]
-  have hIdealMembershipIdentity := idealMembership _ A0Impl Q (by omega) q0
+  have hIdealMembershipIdentity := argumentInProof_477 _ A0Impl Q (by omega) q0
   have lL := Real.log_natCast_nonneg commuteInProof_2
   obtain ⟨W, hW⟩ : ∃ W : ℝ, W = (4 * β ^ 2 + 1) ^ c := ⟨_, rfl⟩
   have submoduleInProof_24 : 0 ≤ W := by rw [hW]; positivity
@@ -140,7 +140,7 @@ theorem sMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {U c c1 commuteInPro
         exact funext (Sum.rec (congrFun e) fun i => (s _ (prodEqMul i)).trans (s' _ (prodEqMul i)).symm))
       (OptimalSubvarieties.ThetaGaloisOrbits.ncardLeFinrank k _ fun i => adjoinIffMvPolynomial k (etaleLam 𝒟 C C' x) (Sum.inl i)).1).trans natAddEqOne
     exact ⟨_, this, le_sup_left, adjoinIffMvPolynomial k _, u, OptimalSubvarieties.ThetaGaloisOrbits.valuationIffTotalDegree A k isAlgebraicInProof_151 u⟩
-  obtain ⟨y, pts⟩ : ∃ y, MvPolynomialAevalCondition M x.1 k₁ y := ⟨_, (F.pts inlInProof (subalgebraInProof_15.trans hSnocLastNumberField_2) hHMembership).1⟩
+  obtain ⟨y, argumentInProof_498⟩ : ∃ y, MvPolynomialAevalCondition M x.1 k₁ y := ⟨_, (F.pts inlInProof (subalgebraInProof_15.trans hSnocLastNumberField_2) hHMembership).1⟩
   obtain ⟨ω, hω⟩ : ∃ ω : _ → k, ∀ i, (ω i : ℂ) = rtImpl (C.θ M x.2) i := ⟨fun i => ⟨_, prodEqMul (.inr (.inl i))⟩, fun _ => rfl⟩
   obtain ⟨⟨z, primrecGtEncode, e4⟩, lv⟩ := subMembershipBound _ inlInProof.2 k ω (subalgebraInProof_15 F.powMemAddSubmonoid) (subalgebraInProof_15 F.wittVectorLow) hω
   obtain ⟨integerInProof_28, hInl⟩ := OptimalSubvarieties.ThetaGaloisOrbits.ncardLeFinrank ⊥ k mk
@@ -199,7 +199,7 @@ theorem sMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {U c c1 commuteInPro
         funext (Sum.rec (fun o => (fx o).symm) fun i => (congrFun (subNeIffGt cjImpl) i).trans (s2 (.inr i)))
       obtain ⟨p1, r1⟩ := F.pts inlInProof (subalgebraInProof_15.trans hAbsLeIdentity_2) maxLeMaxRightMap
       obtain ⟨p2, r2⟩ := F.pts cjImpl.2.1 (subalgebraInProof_15.trans hAbsLeIdentity_2) (e ▸ modelInProof)
-      have hy := (logIdentity_2 h0 fun i => (p1.2.2 i).trans (pts.2.2 i).symm).trans_le (show ht y ≤ ht y + ht z + logDiscr_2 k by linarith only [z0, mulMemToSubmodule])
+      have hy := (logIdentity_2 h0 fun i => (p1.2.2 i).trans (argumentInProof_498.2.2 i).symm).trans_le (show ht y ≤ ht y + ht z + logDiscr_2 k by linarith only [z0, mulMemToSubmodule])
       have hz := (logIdentity_2 h0 fun i => (r1.2 i).trans (primrecGtEncode.2 i).symm).trans_le (show ht z ≤ ht y + ht z + logDiscr_2 k by linarith only [y0Impl, mulMemToSubmodule])
       have A2 := (aevalEqPolynomial_2 B2Impl countInProof j1Impl l1).2.1.trans' B2Impl
       rw [← e]
@@ -212,7 +212,7 @@ theorem sMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {U c c1 commuteInPro
           linarith only [aMemIntermediateField_2 0 j1Impl _ le_rfl _ hz]
         · exact ((hIdealMembershipIdentity _ _ k₃ _ _ p1 p2).2.resolve_right (hRec _ _ s4Impl cjImpl).1).mono (fun O m => ⟨valuationSubringSymmApplyApply m .inl, .inl o⟩)
             (by linarith only [lL, aMemIntermediateField_2 0 j1Impl _ l1 _ hy])
-      rcases (idealMembership _ A2 (U + ⌈(β * 2 ^ i) ^ 2⌉₊) (Nat.le_add_right _ _) ((Nat.le_ceil _).trans (Nat.cast_le.2 (Nat.le_add_left _ _)))
+      rcases (argumentInProof_477 _ A2 (U + ⌈(β * 2 ^ i) ^ 2⌉₊) (Nat.le_add_right _ _) ((Nat.le_ceil _).trans (Nat.cast_le.2 (Nat.le_add_left _ _)))
         _ _ k₃ _ _ p1 p2).1 with w | ⟨𝔮, N₁, w1Impl, w⟩
       · exact w.mono (fun O m => valuationSubringSymmApplyApply m .inl) (by linarith only [lL, aMemIntermediateField_2 i j1Impl _ l1 _ hy])
       obtain ⟨k₀, _, _, f1, f2, f3Impl, f4⟩ := logDiscrIdentity σ hk (k₃ := k₃) (fun t u => (s3Impl t u).symm ▸ bot_le (a := k₃) u)
@@ -230,8 +230,8 @@ theorem sMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {U c c1 commuteInPro
   have hValuePos_27 := two_pos.trans_le B2Impl
   have e2 := (hyperfilterInProof_2 _ k z _ primrecGtEncode (((expIdentity_23 _ A0Impl _ _ k z primrecGtEncode primrecGtEncode.1).resolve_left evalEqOne).mono (fun _ => .inl)
     (le1Impl _ le_rfl _ (by linarith only [y0Impl, mulMemToSubmodule])))).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 cUImpl) (by positivity))
-  have e3Impl := hb x IsCMConditionUniformBoundsCondition ballInProof k k₁ (fun i => ⟨α i, mk (.inl (some i))⟩) ω (fun _ => rfl) hω y (U * ((ht y + ht z + logDiscr_2 k) / β + Y)) (by positivity) (subalgebraInProof_15 F.z) m1 pts nm
-    (((a.wt k).2.2.2 k₁ _ _ U hSnocLastNumberField_2).2 hSnocLastNumberField (((hIdealMembershipIdentity _ _ k₁ y y pts pts).2.resolve_right subringInProof_24).mono
+  have e3Impl := hb x IsCMConditionUniformBoundsCondition ballInProof k k₁ (fun i => ⟨α i, mk (.inl (some i))⟩) ω (fun _ => rfl) hω y (U * ((ht y + ht z + logDiscr_2 k) / β + Y)) (by positivity) (subalgebraInProof_15 F.z) m1 argumentInProof_498 nm
+    (((a.wt k).2.2.2 k₁ _ _ U hSnocLastNumberField_2).2 hSnocLastNumberField (((hIdealMembershipIdentity _ _ k₁ y y argumentInProof_498 argumentInProof_498).2.resolve_right subringInProof_24).mono
       (fun O u => ⟨⟨RingEquiv.refl ℂ, fun t _ _ => by simp, rfl⟩, .inr u⟩) (le1Impl _ l1 _ (by linarith only [z0, mulMemToSubmodule]))))
   have ha : ht (k := k) (fun i => ⟨α i, mk (.inl (some i))⟩) ≤ H := by
     obtain ⟨_, _, _, -, b, c⟩ := A1
@@ -254,7 +254,7 @@ theorem sMemEval (a : SubmoduleFrameSubalgebraEmbGraphData) {U c c1 commuteInPro
     (le_self_pow₀ (one_le_mul_of_one_le_of_one_le IsNoetherianRingIsAlgebraicCondition (by linarith only [logLeSubmodule])) (by omega))
   obtain ⟨_, cc, -, n0, -⟩ := nm
   obtain ⟨n1, n2Impl⟩ := OptimalSubvarieties.ThetaGaloisOrbits.matrixInProof_498 h0 𝒟.α (x := SiegelModularVarieties.F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, cc none) x.1) ⟨k₁, inferInstance, le_rfl, fun i => hHMembership (.inl (i, _))⟩
-    (fun i => ((matrixLeT h0 ⟨k₁, inferInstance, y, le_rfl, pts.2.2, e5⟩).2.1 (i, _) :)) (y0Impl.trans e5) logDetGt
+    (fun i => ((matrixLeT h0 ⟨k₁, inferInstance, y, le_rfl, argumentInProof_498.2.2, e5⟩).2.1 (i, _) :)) (y0Impl.trans e5) logDetGt
   have toNNRealSubmodule := heightLogHeight_6 h0 n1 n2Impl
   rw [OptimalSubvarieties.ThetaGaloisOrbits.degreeFinsuppEq 𝒟 (MixedSiegelBounds.P.invNeZeroDivEqInvMul n0)] at toNNRealSubmodule
   have powBoundInProof_3 := (matrixLeT h0 ⟨k, inferInstance, ω, le_rfl, hω, e6⟩).2.1

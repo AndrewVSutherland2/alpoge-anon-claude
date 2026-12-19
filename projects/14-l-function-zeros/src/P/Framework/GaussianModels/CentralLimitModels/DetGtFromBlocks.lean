@@ -228,7 +228,7 @@ theorem integrableOnEqIoi_2 : ∃ n : {x : PartitionPath MixedAlphabetIndex // x
 theorem ioiBound_6 {I : Finset MixedAlphabetIndex} {x : Bool → PartitionPath MixedAlphabetIndex} (hx : ∀ b, (x b).IsFiltrationOn I) :
     ∫ ϑ in Ioi 0, completionIdentity Z.J (x true) (x false) ϑ ≤
       ∫ ϑ in Ioi 0, completionIdentity (Z.Δ ℓ) (x true) (x false) ϑ := by
-  obtain ⟨pts, hpts⟩ := integrableOnEqIoi_2 Z hℓ R
+  obtain ⟨argumentInProof_498, hpts⟩ := integrableOnEqIoi_2 Z hℓ R
   have plus : ∀ b, (x b).IsFinitelySupportedFiltration := fun b => ⟨I, hx b⟩
   have cont : Continuous (completionIdentity Z.J (x true) (x false)) := by
     rw [completionIdentityEqDist Z (plus true) (plus false)]
@@ -239,7 +239,7 @@ theorem ioiBound_6 {I : Finset MixedAlphabetIndex} {x : Bool → PartitionPath M
     fun s => ⟨_, expIdentity_79 hx _ s⟩
   have diag : ∀ s : Fin (n ^ 2) → Bool,
       2 * ((n : ℝ) ^ 2 * (∫ t in (0 : ℝ)..ξ, completionIdentity Z.J (x true) (x false) t) - 2 * n * ξ) ≤
-        dist (pts ⟨_, pc s⟩) (pts ⟨_, pc fun i => !s i⟩) ^ 2 := fun s => by
+        dist (argumentInProof_498 ⟨_, pc s⟩) (argumentInProof_498 ⟨_, pc fun i => !s i⟩) ^ 2 := fun s => by
     obtain ⟨int, -, nn, hsq⟩ := hpts ⟨_, pc s⟩ ⟨_, pc fun i => !s i⟩
     have supportEqUpdate : dist (Z.F (expIdentity x Finset.univ s)) (Z.F (expIdentity x Finset.univ fun i => !s i)) =
         n * dist (Z.F (x true)) (Z.F (x false)) :=
@@ -253,7 +253,7 @@ theorem ioiBound_6 {I : Finset MixedAlphabetIndex} {x : Bool → PartitionPath M
     rw [hsq]
     linarith
   have key := (Finset.sum_le_sum fun s _ => diag s).trans
-    ((IsCompleteCAT0.distBound_119 _ fun s => pts ⟨_, pc s⟩).trans_eq
+    ((IsCompleteCAT0.distBound_119 _ fun s => argumentInProof_498 ⟨_, pc s⟩).trans_eq
       (Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun i _ => by
         rw [(hpts ⟨_, pc s⟩ ⟨_, pc _⟩).2.2.2, completionIdentityIdentity_11 hx (Z.model.primeDefectAxioms.columnFunctionalAxioms ℓ hℓ)]))
   simp at key
@@ -262,7 +262,7 @@ theorem hxModelEq (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySup
     Z.Δ ℓ (FilteredColumnSystem.twoColumnTest x x' ϑ) = Z.J (FilteredColumnSystem.twoColumnTest x x' ϑ) := by
   obtain ⟨I, hI⟩ := PartitionPath.polynomialNeNum (fun b : Bool => if b then x else x')
     fun b => by cases b; exacts [hx', hx]
-  obtain ⟨pts, hpts⟩ := integrableOnEqIoi_2 Z hℓ R
+  obtain ⟨argumentInProof_498, hpts⟩ := integrableOnEqIoi_2 Z hℓ R
   have le (t : ℝ) := And.intro (Z.model.primeDefectAxioms.le ℓ hℓ _ (isAdmissibleInProof_5 hx hx' t))
     (Z.model.primeDefectAxioms.le ℓ hℓ _ (isAdmissibleInProof_5 hx' hx t))
   have e := volumeRestrictEq (hpts ⟨x, hx⟩ ⟨x', hx'⟩).1 (integrableOnEqIoi_3 Z hx hx').1

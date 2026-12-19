@@ -59,7 +59,7 @@ theorem hNeDerivative (l2Impl : TendstoFilterCondition) {𝒯 : Finset (Finset (
       (((l2Impl g).2.2.2 _ ((l2Impl g).2.1 ε).1).2 τ h).2.2 _ ((l2Impl g).2.1 γ).1, a]
 
 theorem mvPolynomialIffHyperfilter (l2Impl : TendstoFilterCondition) (H : MatrixSubmoduleCondition_2) (maxNumInProof : AnalyticOnNhdSymCondition) (matrixIdentity_5 : ExpSpanBoundCondition) (pu : AlgebraicIndependentValuation) (colIdentity : SubringCharZeroCondition_5) : SubringCharZeroCondition_2 := by
-  intro g M m n lv L _ _ _ I c₀ t τ τ' S X Z T ξ ev N Y J 𝒮 Γ ρ r y k β mapsToIdentity R D C P i ⟨s, hs, hz⟩
+  intro g M m n lv L _ _ _ I c₀ t τ τ' S X Z T ξ ev N Y J 𝒮 Γ ρ r y k β argumentInProof_484 R D C P i ⟨s, hs, hz⟩
   have hξ : ∀ i, ξ i ∈ subringInProof_12 T := fun i => aMembership_5 D.mod.pos (D.mod.hs i).1
   choose a ha using fun j => tendstoGtAtTop_29 pu ((colIdentity g M m n lv L I c₀ T ξ Y J 𝒮 Γ ρ r y _ D.mod.basis hξ C (P.colIdentity i)).1 j)
   have z0 : a I.z = 0 := tendsto_nhds_unique (ha _) (tendstoGtAtTop_20 hz hs)

@@ -87,7 +87,7 @@ private theorem labGt_8 (a : ι → PlanarTensorFamily A) {Q : ι → Type} [∀
     (h : ∀ i p ω ω', lb ⟨i, p⟩ ω = lb ⟨i, p⟩ ω' → ω.1 = i → ω'.1 = i ∧ lab i p ω.2 = lab i p ω'.2) :
     (glue fun i => (a i).labGtRec (M i) (lab i) (q i)).ZXCondition ((glue a).labGtRec N lb fun p => q p.1 p.2) := by
   let a' := fun i => (a i).labGtRec (M i) (lab i) (q i)
-  have toLexIdentity (i l j ω) (y : ∀ l, (a j).X l) :
+  have argumentInProof_514 (i l j ω) (y : ∀ l, (a j).X l) :
       supIdentity a' j (recGt (a j) (lab j) (q j) ω y) (some ⟨i, .inl l⟩) = supIdentity a j y (some ⟨i, l⟩) := by
     by_cases hj : i = j
     · subst hj
@@ -99,7 +99,7 @@ private theorem labGt_8 (a : ι → PlanarTensorFamily A) {Q : ι → Type} [∀
     ((IndexMatrixCondition.detEqFromCols fun i => IndexMatrixCondition.self (a i)).labGtRec lb _) ?_ fun ω y => le_of_eq ?_).evalDistinct ?_
   · rintro (_ | ⟨i, l | p⟩) ⟨j, ω⟩ y ⟨j', ω'⟩ y' H
     · exact H (.inl none) rfl
-    · exact (toLexIdentity i l j ω y).trans ((H (.inl (some ⟨i, l⟩)) rfl).trans (toLexIdentity i l j' ω' y').symm)
+    · exact (argumentInProof_514 i l j ω y).trans ((H (.inl (some ⟨i, l⟩)) rfl).trans (argumentInProof_514 i l j' ω' y').symm)
     · have H' := H (.inr ⟨i, p⟩) rfl
       by_cases hj : j = i
       · obtain ⟨hj', e⟩ := h i p _ _ H' hj

@@ -28,13 +28,13 @@ theorem supportIdentity (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
   intro κ k
   obtain ⟨countablePolynomial, hP⟩ := IsGaloisNeZeroTheory_5.powBoundInProof_763 hH (κ + 4) (k + κ + 11)
   obtain ⟨continuousGtFderiv, hD⟩ := IsGaloisNeZeroTheory_5.zModIdentity_15 hH κ (k + κ + 11)
-  obtain ⟨countableAlgebraicNumbers, hQ⟩ := IsGaloisNeZeroTheory_5.existsLocalResolutionData_2 (L := L)
+  obtain ⟨argumentInProof_456, hQ⟩ := IsGaloisNeZeroTheory_5.existsLocalResolutionData_2 (L := L)
   obtain ⟨isAdicCompleteIdeal_2, gam_3⟩ := IsGaloisNeZeroTheory_5.tEq_2 (L := L)
-  refine ⟨max (max countablePolynomial continuousGtFderiv) (max countableAlgebraicNumbers isAdicCompleteIdeal_2), fun E hE => ?_⟩
+  refine ⟨max (max countablePolynomial continuousGtFderiv) (max argumentInProof_456 isAdicCompleteIdeal_2), fun E hE => ?_⟩
   have numInProof_6 : E.SubringLamCondition countablePolynomial := SubringLamCondition.mono (le_trans (le_max_left countablePolynomial continuousGtFderiv) (le_max_left _ _)) hE
   have hWittVectorGt : E.SubringLamCondition continuousGtFderiv := SubringLamCondition.mono (le_trans (le_max_right countablePolynomial continuousGtFderiv) (le_max_left _ _)) hE
-  have hGt_9 : E.SubringLamCondition countableAlgebraicNumbers := SubringLamCondition.mono (le_trans (le_max_left countableAlgebraicNumbers isAdicCompleteIdeal_2) (le_max_right _ _)) hE
-  have hEAImpl : E.SubringLamCondition isAdicCompleteIdeal_2 := SubringLamCondition.mono (le_trans (le_max_right countableAlgebraicNumbers isAdicCompleteIdeal_2) (le_max_right _ _)) hE
+  have hGt_9 : E.SubringLamCondition argumentInProof_456 := SubringLamCondition.mono (le_trans (le_max_left argumentInProof_456 isAdicCompleteIdeal_2) (le_max_right _ _)) hE
+  have hEAImpl : E.SubringLamCondition isAdicCompleteIdeal_2 := SubringLamCondition.mono (le_trans (le_max_right argumentInProof_456 isAdicCompleteIdeal_2) (le_max_right _ _)) hE
   intro ι _ _ m f f' q _ X hcard hm1 realInProof_34 hmn hf hf' sumCondition_5 hr3Impl hAdm hPosIdentity hX
   obtain ⟨F, hF, hSubIdentity_3⟩ := IsGaloisNeZeroTheory_5.evalEqTotalDegree E m f hf
   obtain ⟨F', hF', hHFHf⟩ := IsGaloisNeZeroTheory_5.evalEqTotalDegree E m f' hf'

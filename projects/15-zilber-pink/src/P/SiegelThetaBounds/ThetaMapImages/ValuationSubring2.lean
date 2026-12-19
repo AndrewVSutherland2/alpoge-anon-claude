@@ -117,8 +117,8 @@ theorem addPos (t : Fin G.n → G.K) : ∃ c : ℕ, ∀ a, DepCondition Ψ N e a
   have wp := (comapIffValuation_6 (algebraMap k' ℂ) (O p) (p : k')).2 (by simpa using vp p b)
   have w1Impl := (valuationLePow_2 p b).ge.trans_lt (isUnitInProof_122 p b)
   have mvPolynomialEqEval_2 : ∀ ψ ∈ Ψ, (O p).valuation (f ψ) = (O p).valuation w ^ a ψ := fun ψ q => by rw [hf _ (.inl (i₁ q)), ord p b _ q, valuationLePow_2 p b]
-  obtain ⟨ϖ, -, hPowDistinctFinrankBound, valuationBound, primrecSucc⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 (pp p b).ne_zero) wp
-  obtain ⟨i, hi⟩ := primrecSucc w (((O p).valuation_le_one_iff _).1 w1Impl.le) argumentInProof_399
+  obtain ⟨ϖ, -, hPowDistinctFinrankBound, valuationBound, argumentInProof_497⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 (pp p b).ne_zero) wp
+  obtain ⟨i, hi⟩ := argumentInProof_497 w (((O p).valuation_le_one_iff _).1 w1Impl.le) argumentInProof_399
   refine ⟨pp p b, wp, hallImpl (fun x => (x : ℂ) ∈ O p) (zero_mem _) (((O p).valuation_le_one_iff _).1 w1Impl.le)
     (hSubmoduleMatrixEqPos none ▸ SiegelModularVarieties.hPowIdentity_8.isIntegralGtPow _ z.1) (fun _ => ?_) (fun _ c => hSubmoduleMatrixEqPos (some c) ▸ mem p b c) (fun _ => zero_mem _) (fun T => ?_)
     (Sum.forall.2 ⟨fun ψ => ?_, fun i => ?_⟩), fun ψ q => ⟨by have := (h0 ψ q).2; omega, by

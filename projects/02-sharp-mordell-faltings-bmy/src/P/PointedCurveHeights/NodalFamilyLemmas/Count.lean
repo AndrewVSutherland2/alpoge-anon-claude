@@ -118,7 +118,7 @@ theorem goodDeg (g : NodalFamilyLemmas.PowersChainRestrictData) (equivPerm : Spl
   refine ⟨3, 96 + 16000 * d + 48 * |B|, fun F E _ _ _ _ _ P σ S hd g1 good => ?_⟩
   obtain ⟨j, hj⟩ := (g.dimensionInProof_6 F P.C).1 P.x
   obtain ⟨hA, I, hI, -, -, deg⟩ := g.topFilter_2 F P j hj
-  have totalDegreeIffEval := (equivPerm F P E).1 n σ
+  have argumentInProof_518 := (equivPerm F P E).1 n σ
   obtain ⟨H, logInProof_5, H0, le⟩ : ∃ H, bound S (96 + 16000 * d + 48 * |B|) (96 + 16000 * d + 48 * |B|) (96 + 16000 * d + 48 * |B|) = 4 * H ∧
       0 ≤ H ∧ finrank ℚ F * 4000 + 12 * bound S (1 + 1) (1 + 1) B ≤ H := by
     have a : 0 ≤ ∑ l ∈ S, Real.log (Ideal.absNorm l.asIdeal) := Finset.sum_nonneg fun _ _ => Real.log_natCast_nonneg _
@@ -128,7 +128,7 @@ theorem goodDeg (g : NodalFamilyLemmas.PowersChainRestrictData) (equivPerm : Spl
     unfold bound
     linarith [le_abs_self B, (Nat.cast_le.2 hd : (_ : ℝ) ≤ d)]
   obtain ⟨E', _, _, _, _, _, χ, x, y, a, b, l, c1, c2, hx, hy, e, analyticAtInProof, h1, h2, h3⟩ :=
-    injectiveEqAlgebraMap g.restrictInProof_7 E (g1 ▸ hA) (hB F P j I S hd g1 totalDegreeIffEval.symm hj hI good) H0 le
+    injectiveEqAlgebraMap g.restrictInProof_7 E (g1 ▸ hA) (hB F P j I S hd g1 argumentInProof_518.symm hj hI good) H0 le
   have hFinrankIdentity_75 : (finrank E E' : ℝ) * (finrank F E * (4 * H)) = 4 * (finrank F E' * H) := by
     rw [← finrank_mul_finrank F E E']; push_cast; ring
   obtain ⟨r, hr⟩ := pull j
@@ -136,10 +136,10 @@ theorem goodDeg (g : NodalFamilyLemmas.PowersChainRestrictData) (equivPerm : Spl
   obtain ⟨⟨C, p, hp⟩, ch⟩ := g.arithmeticSmoothCurve E E' σ.C
   obtain ⟨-, q, hq, -⟩ := ch C p hp
   obtain ⟨i', j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := g.fieldInProof_2 E E' σ.C C p hp
-  obtain ⟨rangeIdentity_3, -, -, W, hW⟩ := g.words' E' C
-  have natDegreeEqEval : ∀ y, p (q y).valuationLtOne_4 = y.valuationLtOne_4 := fun y => (hq y).ge rfl
+  obtain ⟨argumentInProof_500, -, -, W, hW⟩ := g.words' E' C
+  have argumentInProof_493 : ∀ y, p (q y).valuationLtOne_4 = y.valuationLtOne_4 := fun y => (hq y).ge rfl
   have m1 : ∀ y f, i' f ∈ (W (q y)).1 ↔ f ∈ localRing y.valuationLtOne_4 := fun y f =>
-    (SetLike.ext_iff.1 (hW (q y)) _).trans (natDegreeEqEval y ▸ (hValuationSubringGtPowerSeries _ f).1)
+    (SetLike.ext_iff.1 (hW (q y)) _).trans (argumentInProof_493 y ▸ (hValuationSubringGtPowerSeries _ f).1)
   have cs : ∀ c, i' (i (algebraMap F _ c)) = algebraMap E' _ (algebraMap F E' c) := fun c => by
     rw [i1Impl, j1Impl, ← IsScalarTower.algebraMap_apply F E E']
   have un : ∀ (k : ℕ) (f : C.field), algebraMap E' _ (l ^ k)⁻¹ * (algebraMap E' _ l ^ k * f) = f := fun k f => by
@@ -157,7 +157,7 @@ theorem goodDeg (g : NodalFamilyLemmas.PowersChainRestrictData) (equivPerm : Spl
     (coeffMemE i' _ i2Impl (fun c => Subfield.subset_closure (.inl ⟨_, (j1Impl c).symm⟩)) (Set.forall_mem_range.2 (coeffMemE (i'.comp i) _
       (adjoinEqTop_3 (sd _ 2 (hr x).2 ((hr x).1 ▸ hx.1) two_pos).2.1 (sd _ 3 (hr y).2 ((hr y).1 ▸ hy.1) three_pos).2.1)
       (fun c => Subfield.subset_closure (.inl ⟨_, (cs c).symm⟩)) ?_)))))), submonoidInProof⟩,
-    fun u => pole ((rangeIdentity_3.2 _ u).elim fun c e => (show _ = _ * _ from e) ▸ (W _).2.1 c), by rwa [logInProof_5, hFinrankIdentity_75],
+    fun u => pole ((argumentInProof_500.2 _ u).elim fun c e => (show _ = _ * _ from e) ▸ (W _).2.1 c), by rwa [logInProof_5, hFinrankIdentity_75],
     fun z u => ⟨_, m1 z, ?_⟩⟩
   · rintro _ (rfl | rfl)
     · exact (congrArg (· ∈ _) (un 2 _)).mp (mul_mem (Subfield.subset_closure (.inl ⟨_, rfl⟩)) (Subfield.subset_closure (.inr ⟨0, rfl⟩)))
@@ -176,12 +176,12 @@ theorem goodDeg (g : NodalFamilyLemmas.PowersChainRestrictData) (equivPerm : Spl
     exact ((g.sections' F _ P.C.hom U s1.1).2.1 s).1 s1 _ (U1Impl.ge fun z => P.off (z ▸ δ))
   let τ := (residue V).comp ((algebraMap E' _).codRestrict V pMemIdeal)
   let _ := (τ.comp (algebraMap F E')).toAlgebra
-  obtain ⟨t, ht⟩ := exists_eq_of_injective_finrank (κ := ResidueField V) (k.pos.trans_eq (totalDegreeIffEval.trans deg.symm))
+  obtain ⟨t, ht⟩ := exists_eq_of_injective_finrank (κ := ResidueField V) (k.pos.trans_eq (argumentInProof_518.trans deg.symm))
     (χ := fun t => AlgHom.comp ⟨τ, fun _ => rfl⟩ (χ t)) (fun s t u => c1 (AlgHom.ext fun f => τ.injective (DFunLike.congr_fun u f)))
     (fun t f u => (congrArg τ (c2 t f u)).trans τ.map_zero)
     ⟨(residue V).comp ((i'.comp (i.comp r)).codRestrict V coeffIffRange), fun c => congrArg (residue V)
       (Subtype.ext ((congrArg (fun f => i' (i f)) (r.commutes c)).trans (cs c)))⟩ fun f u =>
-    (residue_eq_zero_iff _).2 ((V.valuation_lt_one_iff _).2 ((valuationLeOne _).1 ((hValuationSubringGtPowerSeries _ _).2.2 (natDegreeEqEval _ ▸ (i3Impl _ _).2.2
+    (residue_eq_zero_iff _).2 ((V.valuation_lt_one_iff _).2 ((valuationLeOne _).1 ((hValuationSubringGtPowerSeries _ _).2.2 (argumentInProof_493 _ ▸ (i3Impl _ _).2.2
       ((hI _ f (hr f).1).1 u _ δ)))))
   refine .inr ⟨_, ?_, (h3 t).trans (by rw [logInProof_5, hFinrankIdentity_75]; linarith [mul_nonneg (Nat.cast_nonneg (finrank F E')) H0])⟩
   have := (V.valuation_lt_one_iff _).1 ((residue_eq_zero_iff (⟨_, coeffIffRange x⟩ - ⟨_, pMemIdeal (χ t x)⟩)).1

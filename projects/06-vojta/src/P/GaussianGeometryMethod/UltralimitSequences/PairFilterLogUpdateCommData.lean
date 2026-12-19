@@ -95,18 +95,18 @@ theorem infIdentity_7 (hn : 0 < R.n) (hu : (valuationSubringInProof.inf u).Subri
     (hpq : SubMembershipCondition (fun j => w (p, j)) fun j => w (q, j)) (updateComm : ∀ j, w (α, j) = w (p, j)) :
     W.ν (.inf u) (W.K (update V α (V α + (castNatSeq u • V p + V q))) w) = W.ν (.inf u) (W.K V w) := by
   have h' := s.updateInProof_12 hu h
-  have toFunInvFun := W.updateIdentity_12 hn hu (hu.2.2 u rfl) h s.natDegreeEqEval s.pair (s.logGt_3 h) w hpq
+  have argumentInProof_513 := W.updateIdentity_12 hn hu (hu.2.2 u rfl) h s.natDegreeEqEval s.pair (s.logGt_3 h) w hpq
   have back := W.updateIdentity_12 hn hu (hu.2.2 u rfl) h' s.natDegreeEqEval s.pair (s.logGt_3 h) w hpq
-  have evalEqZero_3 : ConeActMulActionDepthData.FamImpl R (update V p (castNatSeq u • V p + V q)) := by
+  have argumentInProof_464 : ConeActMulActionDepthData.FamImpl R (update V p (castNatSeq u • V p + V q)) := by
     have := (ConeActMulActionDepthData.FamImpl.famInProof_2 h).mvPolynomialDvdAeval s.natDegreeEqEval (β := castNatSeq u) (χ := 1) hu.2.1
       (hu.1.mono fun i hi => Int.natCast_ne_zero.2 (two_pos.trans_le hi).ne')
       ⟨_, by simpa only [one_smul] using s.addGtLog hu h⟩
     simpa only [one_smul] using this
-  have flat := updateIdentity_23 W.toConeActMulActionDepthData evalEqZero_3 s.hPDistinct (b := w)
+  have flat := updateIdentity_23 W.toConeActMulActionDepthData argumentInProof_464 s.hPDistinct (b := w)
     ⟨_, by simpa only [update_self, update_of_ne s.hPDistinct] using h'.addGtLog α⟩ fun l => by simp only [updateComm, le_refl]
-  simp only [valuationSubringInProof.natDegreeIdentity, update_of_ne s.hPDistinct.symm, update_of_ne s.hQDistinct_2.symm] at toFunInvFun back
+  simp only [valuationSubringInProof.natDegreeIdentity, update_of_ne s.hPDistinct.symm, update_of_ne s.hQDistinct_2.symm] at argumentInProof_513 back
   rw [update_self, update_of_ne s.hPDistinct, update_comm s.hPDistinct.symm] at flat
-  rw [← back, flat, toFunInvFun]
+  rw [← back, flat, argumentInProof_513]
 
 theorem infIdentity_4 (hn : 0 < R.n) (hu : (valuationSubringInProof.inf u).SubringLamCondition R) (s : PairFilterLogUpdateCommData R u z α p q γ) (h : R.LocMeasureCondition_2 V z)
     (hpq : SubMembershipCondition (fun j => w (p, j)) fun j => w (q, j)) (updateComm : ∀ j, w (α, j) = w (p, j))

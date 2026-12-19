@@ -240,11 +240,11 @@ private theorem matrixIdentity_546 (hρ : BaseSubmoduleZModBotData ζ ρ κ) {A 
     (hvImpl : OrthonormalCondition (Matrix.of fun _ : Unit => v)) (q : Unit × Fin n → ℝ≥0) :
     ρ Z (Matrix.of fun _ : Unit => v) q = ρ E (Matrix.of fun _ : Unit => Sum.elim v 0) q := by
   let L : Matrix A (A ⊕ B) ℤ := Matrix.of fun α β => if β = .inl α then 1 else 0
-  have evalEqZero_3 : ∀ α ω, ∑ β, (L α β : ZMod (p ^ n)) * E β ω = Z α ω := fun α ω => by
+  have argumentInProof_464 : ∀ α ω, ∑ β, (L α β : ZMod (p ^ n)) * E β ω = Z α ω := fun α ω => by
     simp [L, hEZ]
-  have hZ' : IsUniformLocal fun ω α => ∑ β, (L α β : ZMod (p ^ n)) * E β ω := by simpa only [evalEqZero_3] using hZImpl
+  have hZ' : IsUniformLocal fun ω α => ∑ β, (L α β : ZMod (p ^ n)) * E β ω := by simpa only [argumentInProof_464] using hZImpl
   have h := hρ.pull E L (Matrix.of fun _ : Unit => v) q hE hZ' hvImpl
-  simp only [evalEqZero_3] at h
+  simp only [argumentInProof_464] at h
   rw [h]
   congr 1
   funext u β

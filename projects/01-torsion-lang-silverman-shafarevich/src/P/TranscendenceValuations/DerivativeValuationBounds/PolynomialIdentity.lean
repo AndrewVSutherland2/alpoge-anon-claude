@@ -25,7 +25,7 @@ theorem normLeRange {K Γ : Type} [Field K] [LinearOrderedCommGroupWithZero Γ] 
   rw [← v.map_neg, ← r, map_pow] at this
   exact lt_irrefl _ this
 
-section subMembership
+section Auxiliary
 variable {k K : Type} [Field k] [Field K] [Algebra k K] (H : ∀ O : ValuationSubring K, O.ValueGroup) (H1 : ∀ O, 1 ≤ H O)
   {S : Set K} (hS : ∀ O : ValuationSubring K, ∀ s ∈ S, O.valuation s ≤ H O)
 include H1 hS
@@ -76,7 +76,7 @@ theorem valuationSubringLePow {κ : Type} [Fintype κ] {x : κ → K} (a : ∀ i
   rcases max_choice 1 (O.valuation (x i)) with q | q <;> rw [q]
   · exact (mul_one _).trans_le (h i O o).1
   · exact (h i O o).2
-end subMembership
+end Auxiliary
 
 section rat
 variable {K L : Type} [Field K] [Field L] [Algebra K L]
@@ -113,7 +113,7 @@ theorem mvPolynomialDistinct_6 {t : L} (tr : Transcendental K t) (top : adjoin K
       (∀ c, algebraMap K L c ∈ O) → ∃ u ∈ O, O.valuation g ≤ O.valuation (δ u) ^ m) : False := by
   obtain ⟨P, Q, e⟩ := (mem_adjoin_simple_iff K g).1 (top ▸ mem_top)
   have q0 : aeval t Q ≠ 0 := fun z => g0Impl (by rw [e, z, div_zero])
-  obtain ⟨P, Q, c, residueEqZero, rfl, rfl⟩ := UniqueFactorizationMonoid.exists_reduced_factors' P Q fun z => q0 (by rw [z, map_zero])
+  obtain ⟨P, Q, c, argumentInProof_503, rfl, rfl⟩ := UniqueFactorizationMonoid.exists_reduced_factors' P Q fun z => q0 (by rw [z, map_zero])
   rw [map_mul] at q0
   rw [map_mul, map_mul, mul_div_mul_left _ _ (left_ne_zero_of_mul q0), eq_div_iff (right_ne_zero_of_mul q0)] at e
   by_cases u : IsUnit Q
@@ -141,7 +141,7 @@ theorem mvPolynomialDistinct_6 {t : L} (tr : Transcendental K t) (top : adjoin K
     obtain ⟨w, hw, b⟩ := H O natDegreeBound fun c => aeval_C (R := K) t c ▸ o _
     have d := de w hw δ
     rw [d1, map_one] at d
-    have r := un P fun x => matrixInProof.not_isUnit (residueEqZero x (dvd_mul_right _ _))
+    have r := un P fun x => matrixInProof.not_isUnit (argumentInProof_503 x (dvd_mul_right _ _))
     rw [← e, map_mul, map_mul, map_mul] at r
     exact ((mul_le_of_le_one_left' (b.trans (pow_le_one' d m))).trans_lt ((mul_le_of_le_one_right'
       ((O.valuation_le_one_iff _).2 (o Q))).trans_lt l)).ne r

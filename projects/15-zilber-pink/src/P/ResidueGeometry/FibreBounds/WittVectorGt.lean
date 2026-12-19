@@ -199,19 +199,19 @@ theorem wittVectorGt_4 (hp : p ≠ 2) (hX : SubmoduleSubfieldSubfieldCondition_2
     (-((2⁻¹ : ZMod (p ^ (m + 1))) • basisVec 1), -(t : PrimeFieldClosure p))] [((basisVec 1 : VectorModPow p m), (t : PrimeFieldClosure p))] (by simp) (by simp)
     (zModRealZMODCondition hp t)
   refine ⟨c + 3, hc.mono fun D hD => ?_⟩
-  have isOpenMemTarget := subfieldTor (ValNegFgSpanSingletonTheory.valueEqZero_306 X 0) (ValNegFgSpanSingletonTheory.polynomialIdentity_27 X zero_ne_one) D (adjoinRoot D t)
+  have argumentInProof_479 := subfieldTor (ValNegFgSpanSingletonTheory.valueEqZero_306 X 0) (ValNegFgSpanSingletonTheory.polynomialIdentity_27 X zero_ne_one) D (adjoinRoot D t)
   have e : ((adjoinRoot D t : (PrimeFieldClosure p)ˣ) : PrimeFieldClosure p) = subfieldInProof_7 D t := rfl
   have hR : subgroupSub ((X.nlImpl 0).tor p D (adjoinRoot D t))⁻¹ • ValNegFgSpanSingletonTheory.polynomialInProof_2 X 0 1 1 =
       X.finrankEqSubmodule D [((basisVec 1 : VectorModPow p m), ((adjoinRoot D t : (PrimeFieldClosure p)ˣ) : PrimeFieldClosure p))] ⊞₂ X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1)) := by
     rw [distIdentity_55 X zero_ne_one, one_smul, subgroupInProof_17.boxIdentity, torEqY_3 hKLePow, subfieldEqTor]
-  rw [e, powEqT, hR] at isOpenMemTarget
+  rw [e, powEqT, hR] at argumentInProof_479
   have hw : X.finrankEqSubmodule D (submoduleSubfieldSubfield D [((2⁻¹ : ZMod (p ^ (m + 1))) • (basisVec 1 : VectorModPow p m), (t : PrimeFieldClosure p)),
       (-((2⁻¹ : ZMod (p ^ (m + 1))) • basisVec 1), -(t : PrimeFieldClosure p))]) =
       subgroupSub (ofFnTorUnits X.finsuppEqAdd D (WittVector.teichmuller p (subfieldInProof_7 (D + m) (t : PrimeFieldClosure p)))) • X.ζ (aevalIdentity_2 (basisVec 0)) := by
     rw [wittVectorIdentity_114, ← zModEqAevalIdentity]
     simp [submoduleSubfieldSubfield, subfieldInProof_7]
   rw [hw] at hD
-  have key := (hD.box (ShiftClose.reflImpl (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) le_rfl)).trans isOpenMemTarget.symm
+  have key := (hD.box (ShiftClose.reflImpl (X.ζ (aevalIdentity_2 ((p : ZMod (p ^ (m + 1))) • basisVec 1))) le_rfl)).trans argumentInProof_479.symm
   refine key.mono (le_of_eq ?_)
   simp only [add_zero, add_div]
 

@@ -160,13 +160,13 @@ theorem mulEqCard {A : FlipCondition n ℚ_[l]} (a : ‖A‖ ≤ 1) : ∃ Q, ‖
     A * Q = Q * A ∧ A * Q * (A * Q) = A * Q ∧ (∃ k, ‖A ^ (k + 1) - A * Q‖ < 1) ∧ ∀ x, (A * Q) *ᵥ x = 0 ↔ submoduleResidueField (toLin' A) x := by
   have le : ∀ S : Set (FlipCondition n ℚ_[l]), IsClosed S → (∀ k : ℕ, A ^ k ∈ S) → ∀ Q ∈ (Submonoid.powers A).topologicalClosure, Q ∈ S :=
     fun S c h Q m => closure_minimal (by rintro _ ⟨k, rfl⟩; exact h k) c m
-  have fromBlocksIdentity := le _ Metric.isClosed_closedBall fun k => mem_closedBall_zero_iff.2 (pow_mem (S := tailGt n l) a k)
+  have argumentInProof_473 := le _ Metric.isClosed_closedBall fun k => mem_closedBall_zero_iff.2 (pow_mem (S := tailGt n l) a k)
   obtain ⟨_, ⟨Q, m, rfl⟩, e⟩ := exists_idempotent_in_compact_subsemigroup (fun r : FlipCondition n ℚ_[l] => continuous_id.mul continuous_const)
     ((A * ·) '' (Submonoid.powers A).topologicalClosure) ⟨_, 1, one_mem _, rfl⟩
-    (((isCompact_closedBall 0 1).of_isClosed_subset isClosed_closure fromBlocksIdentity).image (continuous_const.mul continuous_id)) (by
+    (((isCompact_closedBall 0 1).of_isClosed_subset isClosed_closure argumentInProof_473).image (continuous_const.mul continuous_id)) (by
       rintro _ ⟨P, p, rfl⟩ _ ⟨Q, q, rfl⟩
       exact ⟨_, mul_mem p (mul_mem (subset_closure (Submonoid.mem_powers A)) q), (mul_assoc _ _ _).symm⟩)
-  have hMulLeQ := mem_closedBall_zero_iff.1 (fromBlocksIdentity Q m)
+  have hMulLeQ := mem_closedBall_zero_iff.1 (argumentInProof_473 Q m)
   have ap : ∀ δ > 0, ∃ k, ‖A ^ (k + 1) - A * Q‖ < δ := fun δ d => by
     obtain ⟨_, ⟨k, rfl⟩, h⟩ := Metric.mem_closure_iff.1 m δ d
     rw [dist_comm, dist_eq_norm] at h
@@ -200,9 +200,9 @@ theorem dDvdT {K : Type} [Field K] (ι : ℚ_[l] →+* K) {V : adjoinFiniteDimen
     ⟨(ι.mapMatrix (ad L ℚ_[l] a)).mulVecLin.restrict (st a m), fun _ => rfl⟩
   induction m using Submodule.span_induction with
   | mem y m =>
-    obtain ⟨a, measureInProof_2, b, submoduleInProof_8, rfl⟩ := m
-    obtain ⟨f, hf⟩ := ex a measureInProof_2
-    obtain ⟨g, hg⟩ := ex b submoduleInProof_8
+    obtain ⟨a, argumentInProof_487, b, argumentInProof_510, rfl⟩ := m
+    obtain ⟨f, hf⟩ := ex a argumentInProof_487
+    obtain ⟨g, hg⟩ := ex b argumentInProof_510
     exact ⟨f * g - g * f, by rw [map_sub, LinearMap.trace_mul_comm, sub_self], fun w => by
       simp only [LinearMap.sub_apply, Submodule.coe_sub, End.mul_apply, hf, hg, mulIdentity_3, map_sub, map_mul, sub_mulVec, mulVec_mulVec]⟩
   | zero => exact ⟨0, map_zero _, fun w => by rw [valueEqZero, map_zero, zero_mulVec]; rfl⟩
@@ -232,8 +232,8 @@ theorem normLtOne_33 (ln : n < l) {V : adjoinFiniteDimensional n ℚ_[l]} {y : M
     (c : K) (x : MatrixMvPolynomialCondition n K) (x0 : x ≠ 0) (e : ι.mapMatrix (ad L ℚ_[l] y) *ᵥ x = c • x) : ‖c‖ < 1 := by
   have normedFieldEqNorm : ∀ x : MatrixMvPolynomialCondition n ℚ_[l], ‖fun i => ι (x i)‖ ≤ ‖x‖ := fun x => (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i =>
     (subringInProof_24 _).trans_le (norm_le_pi_norm x i)
-  have up : ∀ a ∈ V, submoduleResidueField (toLin' (ι.mapMatrix (ad L ℚ_[l] y))) fun i => ι (a i) := fun a measureInProof_2 => aMemRange_2 fun ε e => by
-    obtain ⟨N, hN⟩ := (h a measureInProof_2).ev e
+  have up : ∀ a ∈ V, submoduleResidueField (toLin' (ι.mapMatrix (ad L ℚ_[l] y))) fun i => ι (a i) := fun a argumentInProof_487 => aMemRange_2 fun ε e => by
+    obtain ⟨N, hN⟩ := (h a argumentInProof_487).ev e
     refine ⟨N, fun k l' => ?_⟩
     have := hN k l'
     rw [← toLin'_pow, toLin'_apply] at this ⊢
@@ -247,8 +247,8 @@ theorem normLtOne_33 (ln : n < l) {V : adjoinFiniteDimensional n ℚ_[l]} {y : M
     exact le_of_mul_le_mul_right (this.trans_eq (one_mul _).symm) (norm_pos_iff.2 x0)
   obtain ⟨W, hW⟩ : ∃ W : adjoinFiniteDimensional n K, ∀ w, w ∈ W ↔ submoduleResidueField (toLin' (ad L K y') - c • 1) w :=
     ⟨idealInclusion (toLin' (ad L K y') - c • 1), fun _ => idealInclusionIffLam⟩
-  obtain ⟨f, pairIdentity, hf⟩ := dDvdT ι (W := W) (fun a measureInProof_2 w toSubmoduleInProof_3 => by
-    rw [algebraMapIdentity_2 ι a]; exact (hW _).2 (toLinInProof_2 ny c1 (up a measureInProof_2) ((hW w).1 toSubmoduleInProof_3))) m
+  obtain ⟨f, pairIdentity, hf⟩ := dDvdT ι (W := W) (fun a argumentInProof_487 w toSubmoduleInProof_3 => by
+    rw [algebraMapIdentity_2 ι a]; exact (hW _).2 (toLinInProof_2 ny c1 (up a argumentInProof_487) ((hW w).1 toSubmoduleInProof_3))) m
   have t := rangeLeCard_2 (fun w => (hW w).1) (f := f - c • 1) fun w => by
     simp only [LinearMap.sub_apply, Submodule.coe_sub, hf, eyImpl, toLin'_apply, LinearMap.smul_apply, End.one_apply, Submodule.coe_smul]
   have valuationBound : x ∈ W := (hW x).2 (aMemRange_2 fun ε e' => ⟨1, fun k m => by

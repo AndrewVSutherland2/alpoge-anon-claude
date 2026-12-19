@@ -28,14 +28,14 @@ structure DegERealBotData (deg : L → EReal) : Prop where
     deg
 
 private theorem eRealLeDeg {deg : L → EReal}
-    (existsIdealWellFoundedGt : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _
+    (argumentInProof_467 : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _
       deg) {T : L} {c : ℝ}
     (h : ∀ ε > 0, ∃ S, RealValuedLattice.rankDistance S T < ε ∧ ((c - ε : ℝ) : EReal) < deg S) :
     (c : EReal) ≤ deg T := by
   let _ := RealValuedLattice.metricSpaceInProof (L := L)
   by_contra! hlt
   obtain ⟨r, hr1, hr2Impl⟩ := EReal.lt_iff_exists_real_btwn.1 hlt
-  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 (existsIdealWellFoundedGt T r hr1)
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 (argumentInProof_467 T r hr1)
   obtain ⟨S, hS, hdegImpl⟩ := h (min δ (c - r)) (lt_min hδ (sub_pos.2 (mod_cast hr2Impl)))
   have : c - min δ (c - r) < r := mod_cast hdegImpl.trans (hball (hS.trans_le (min_le_left _ _)))
   linarith [min_le_right δ (c - r)]
@@ -96,7 +96,7 @@ private theorem eRealEqSum {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
 
 theorem degBoundInProof_10 (deg : L → EReal) (h0 : deg ⊥ = 0) (h1 : deg ⊤ ≠ ⊥) (hT : ∀ a, deg a ≠ ⊤)
     (sup : ∀ a b, deg a + deg b ≤ deg (a ⊔ b) + deg (a ⊓ b))
-    (existsIdealWellFoundedGt : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _
+    (argumentInProof_467 : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _
       deg)
     (B : ℝ) (hB : ∀ (n : ℕ) (S : Fin n → L) (w : Fin n → ℝ≥0) (c : ℝ≥0) (x : L2Filtration L), Antitone S →
       (∀ z, conePairing z x = ∑ i, w i * conePairing z (ofLatticeElement (S i)) - c * z.firstMoment) →
@@ -104,7 +104,7 @@ theorem degBoundInProof_10 (deg : L → EReal) (h0 : deg ⊥ = 0) (h1 : deg ⊤ 
     ∃ h : L2Filtration L, IsSupportingFiltration deg h := by
   set d : L → ℝ := fun S => (deg S).toReal
   have h0Impl : d ⊥ = 0 := by simp [d, h0]
-  refine (DegERealBotData.degBoundInProof_10 ⟨h0, h1, hT, sup, existsIdealWellFoundedGt⟩ B fun x hx hNeInProof => ?_).imp fun h hh => hh.1
+  refine (DegERealBotData.degBoundInProof_10 ⟨h0, h1, hT, sup, argumentInProof_467⟩ B fun x hx hNeInProof => ?_).imp fun h hh => hh.1
   obtain ⟨n, β, hβ, htop, hxs⟩ := strictMonoEqStep hx
   let S : Fin (n + 1) → L := fun i => x.step (β i)
   let w : Fin (n + 1) → ℝ≥0 :=
@@ -158,11 +158,11 @@ private theorem matrixStrictBound (x : L2Filtration L) (T : L) {ε : ℝ} (hε :
   nlinarith [Real.sqrt_nonneg (RealValuedLattice.rankDistance S T)]
 
 theorem IsSupportingFiltration.deg_top_eq_firstMoment (H : IsSupportingFiltration deg h)
-    (existsIdealWellFoundedGt : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _
+    (argumentInProof_467 : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _
       deg) :
     deg ⊤ = (h.firstMoment : ℝ) := by
   rw [← topIdentity_3 h]
-  refine le_antisymm (H.1 ⊤) (eRealLeDeg existsIdealWellFoundedGt fun ε hε => ?_)
+  refine le_antisymm (H.1 ⊤) (eRealLeDeg argumentInProof_467 fun ε hε => ?_)
   obtain ⟨δ, hδ, valuationAlgebraMap_5⟩ := matrixStrictBound h ⊤ hε
   obtain ⟨a, ha⟩ := stepStrictBound_5 h (lt_min hε hδ)
   refine ⟨h.step a, ha.trans_le (min_le_left _ _), ?_⟩

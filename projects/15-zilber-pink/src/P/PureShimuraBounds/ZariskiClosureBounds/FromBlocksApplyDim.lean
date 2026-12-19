@@ -50,7 +50,7 @@ theorem matrixIdentity_516 [mulIdentity s r 0] {J₀ : MatrixMvPolynomialConditi
   have sg : ∀ j v, Pi.single j (colIdentityMemValuationSubring D ℚ *ᵥ v) ∈ Submodule.pi Set.univ fun _ : Fin r => G D ℚ 1 := fun j v i _ => by
     by_cases e : i = j <;> simp [e, matrixEqOne_4]
   have cBImpl : ∀ {t x y}, CsImpl ℚ s x (t + 20) → CsImpl ℚ s y (t + 20) → CsImpl ℚ s (B x y) (t + 25) := fun _ _ => ⟨hB _ _ ▸ integralBound s _⟩
-  obtain ⟨g, existsCastSubmatrix, b, b1Impl, b2Impl, b3Impl⟩ := vEqZero_6 B (fun u v => by
+  obtain ⟨g, argumentInProof_466, b, b1Impl, b2Impl, b3Impl⟩ := vEqZero_6 B (fun u v => by
       simp only [hB, matrixIdentity_442, ← Finset.sum_neg_distrib]
       exact Finset.sum_congr rfl fun j _ => by rw [mulVecDotProductEq, dotProduct_neg])
     (fun t => {x | CsImpl ℚ s x (10 * t + 20)}) (fun _ _ _ _ q => ⟨q.up⟩) (fun t x (a : CsImpl _ _ _ _) y (b : CsImpl _ _ _ _) =>
@@ -92,7 +92,7 @@ theorem matrixIdentity_516 [mulIdentity s r 0] {J₀ : MatrixMvPolynomialConditi
         rw [← sum_mulVec, f3Impl, mulVec_mulVec, jjImpl, mulVec_mulVec, Matrix.mul_assoc, (p1 j).1, sub_self]) i
     refine (mulVec_mulVec _ _ _).symm.trans ((sub_eq_zero.1 this).trans ?_)
     by_cases e : i = j <;> simp [e]
-  refine ⟨g, existsCastSubmatrix, ⟨χ, fun j => -J (Fin g) ℚ * ((F j)ᵀ * matrixInProof_9 D ℚ (χ j)), F, ?_, ringHomEqMatrix, fun i j => ?_⟩, rfl, fun j => ⟨pairIdentity j, rfl⟩⟩
+  refine ⟨g, argumentInProof_466, ⟨χ, fun j => -J (Fin g) ℚ * ((F j)ᵀ * matrixInProof_9 D ℚ (χ j)), F, ?_, ringHomEqMatrix, fun i j => ?_⟩, rfl, fun j => ⟨pairIdentity j, rfl⟩⟩
   · simp only [Matrix.mul_assoc]
     rw [← Matrix.mul_sum, f3Impl, neg_mul, J_squared, neg_neg]
   · rw [Matrix.mul_assoc, jjImpl, ← Matrix.mul_assoc, ← transpose_mul, ringHomEqMatrix]

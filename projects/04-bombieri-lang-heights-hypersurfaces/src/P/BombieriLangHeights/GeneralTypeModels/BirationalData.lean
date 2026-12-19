@@ -52,10 +52,10 @@ theorem jumpGt_7 (k : CompleteVarieties.DualDualConditionExpansionData) (s : Bou
   have bGt : ∀ i, SizeCalculus.ModelCondition G^[99 ^ i] := fun i => (tendstoGtCoeff.at h₀ i (Nat.zero_le i)).existsLift.1
   have un := p.formallyUnramifiedLocalization p.sizes p.fraction p.cardIffValuationIdentity (p.generatorInProof a.isAlgebraicAdjoin a.closure) p.conductor
   have ce := h₀.liftInProof_3 0 fun _ h => k.hcardToFinset _ _ h
-  have wittVector_6 := h₀.liftInProof_3 0 fun _ h => k.transfer _ _ h (bGt 0) (tendstoGtCoeff.at h₀ 0).existsLift.2.2.2.2.2.2.1
+  have argumentInProof_524 := h₀.liftInProof_3 0 fun _ h => k.transfer _ _ h (bGt 0) (tendstoGtCoeff.at h₀ 0).existsLift.2.2.2.2.2.2.1
   have finsuppAntidiagIffDegree := h₀.liftInProof_3 0 fun _ h => a.monic _ _ h (bGt 0)
   have re := h₀.liftInProof_3 0 fun _ h => p.isTranscendenceBasisInProof p.sizes _ _ h (bGt 0)
-  have pt := h₀.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (wittVector_6.at h₀ 1)
+  have pt := h₀.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (argumentInProof_524.at h₀ 1)
   have ge := h₀.liftInProof_3 1 fun _ h => p.generator p.sizes a.dual _ _ h (bGt 1) (finsuppAntidiagIffDegree.at h₀ 1)
   have sh := h₀.liftInProof_3 2 fun _ h => p.shadow _ _ h (bGt 2) (ce.at h₀ 2) (pt.at h₀ 2)
   have mulBoundInProof := h₀.liftInProof_3 2 fun _ h => p.liftCondition_211 p.sizes p.exists_bounded_pderiv_unit p.fraction p.cardIffValuationIdentity p.descend
@@ -73,11 +73,11 @@ theorem jumpInProof_8 (k : CompleteVarieties.DualDualConditionExpansionData) (s 
       (HoldsAbove H^[99 ^ 0] mvPolynomialMatrix.PairCardCondition_2 → DivisorialModels.PairMvPolynomialCondition (jump H) ∧ RegularPairCondition (jump H)) := by
   have bGt : ∀ i, SizeCalculus.ModelCondition H^[99 ^ i] := fun i => (tendstoGtCoeff.at h₁ i (Nat.zero_le i)).existsLift.1
   have ce := h₁.liftInProof_3 0 fun _ h => k.hcardToFinset _ _ h
-  have wittVector_6 := h₁.liftInProof_3 0 fun _ h => k.transfer _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.1
+  have argumentInProof_524 := h₁.liftInProof_3 0 fun _ h => k.transfer _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.1
   have hs := h₁.liftInProof_3 0 fun _ h =>
     k.sections _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.2.2.2.2.2.1 (tendstoGtCoeff.at h₁ 0).encardInProof
   have psImpl := h₁.liftInProof_3 0 fun _ h => p.liftCondition_205 s.maximalIdealEqLog _ _ h (bGt 0) (tendstoGtCoeff.at h₁ 0).existsLift.2.2.1
-  have pt := h₁.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (wittVector_6.at h₁ 1)
+  have pt := h₁.liftInProof_3 1 fun _ h => s.lower_bound_of_no_common_zero s.maximalIdealEqLog _ _ h (bGt 1) (argumentInProof_524.at h₁ 1)
   have gp := h₁.liftInProof_3 1 fun _ h => p.specIdentity _ _ h (bGt 1) (ce.at h₁ 1) (tendstoGtCoeff.at h₁ 1).existsLift.2.2.2.2.2.2.2.1
   have submoduleInProof_37 := h₁.liftInProof_3 1 fun _ h => (s.infinitePlaceMult s.maximalIdealEqLog _ _ h (bGt 1) (ce.at h₁ 1)).2 (tendstoGtCoeff.at h₁ 1).logJacobian_placeSum_le
   have pa := h₁.liftInProof_3 2 fun _ h => q.atlasInProof s.maximalIdealEqLog _ _ h (bGt 2) (ce.at h₁ 2) (pt.at h₁ 2) (fr.at h₁ 2)
@@ -86,13 +86,13 @@ theorem jumpInProof_8 (k : CompleteVarieties.DualDualConditionExpansionData) (s 
   have hg := h₁.liftInProof_3 5 fun _ h => p.weakInProof_14 s.maximalIdealEqLog a.count _ _ h (bGt 5) (psImpl.at h₁ 5) (fa.at h₁ 5)
   have sumLeIsNonarchimedean := h₁.liftInProof_3 6 fun _ h => (p.impArithmeticGt _ _ h (bGt 6) (psImpl.at h₁ 6) (gp.at h₁ 6) (hg.at h₁ 6)).1 (submoduleInProof_37.at h₁ 6)
   have lv := h₁.liftInProof_3 7 fun _ h => (p.lang _ _ h (hs.at h₁ 7)).1 (sumLeIsNonarchimedean.at h₁ 7)
-  have fromBlocksIdentity := h₁.liftInProof_3 8 fun _ h => p.schemeSetting_3 a.trdeg a.basis a.evaluation q.base _ _ h (bGt 8) (lv.at h₁ 8)
+  have argumentInProof_473 := h₁.liftInProof_3 8 fun _ h => p.schemeSetting_3 a.trdeg a.basis a.evaluation q.base _ _ h (bGt 8) (lv.at h₁ 8)
   have top : ∀ {i P}, i ≤ 99 → HoldsAbove H^[99 ^ i] P → P (jump H) := fun hi h => h _ (h₁.powLeJump hi)
-  refine ⟨⟨top (by norm_num) sumLeIsNonarchimedean, top (by norm_num) lv, top (by norm_num) fromBlocksIdentity⟩, fun elimInProof_3 => ?_⟩
+  refine ⟨⟨top (by norm_num) sumLeIsNonarchimedean, top (by norm_num) lv, top (by norm_num) argumentInProof_473⟩, fun elimInProof_3 => ?_⟩
   have fs := h₁.liftInProof_3 1 fun _ h => (s.infinitePlaceMult s.maximalIdealEqLog _ _ h (bGt 1) (ce.at h₁ 1)).1 (elimInProof_3.at h₁ 1)
-  have wittVector_6 := h₁.liftInProof_3 6 fun _ h => (p.impArithmeticGt _ _ h (bGt 6) (psImpl.at h₁ 6) (gp.at h₁ 6) (hg.at h₁ 6)).2 (fs.at h₁ 6)
-  have lt := h₁.liftInProof_3 7 fun _ h => (p.lang _ _ h (hs.at h₁ 7)).2 (wittVector_6.at h₁ 7)
-  exact ⟨top (by norm_num) wittVector_6, top (by norm_num) lt⟩
+  have argumentInProof_524 := h₁.liftInProof_3 6 fun _ h => (p.impArithmeticGt _ _ h (bGt 6) (psImpl.at h₁ 6) (gp.at h₁ 6) (hg.at h₁ 6)).2 (fs.at h₁ 6)
+  have lt := h₁.liftInProof_3 7 fun _ h => (p.lang _ _ h (hs.at h₁ 7)).2 (argumentInProof_524.at h₁ 7)
+  exact ⟨top (by norm_num) argumentInProof_524, top (by norm_num) lt⟩
 
 theorem explicitInequalities (k : CompleteVarieties.DualDualConditionExpansionData) (k' : CharZeroIntermediateFieldCondition_4.DualDualConditionExpansionData) (l : CharZeroIntermediateFieldCondition_4.BirationalData) (s : BoundCondition) (q : IdealSheafHeights.ComapBaseGConditionAtlasData)
     (a : DomIntegralIdentityFinFaceData) (p : BirationalData) (w : ValuationConditionAckCondition) (e : ValuationConditionJumpAckCondition) : ExplicitInequalitiesImpl := by

@@ -47,12 +47,12 @@ theorem aMembership_2 {x : ι → K} {x₀ : ι → F} {z : PointImpl K F} (lc :
   let x' : ι → z.A := fun i => ⟨x i, (v i).1⟩
   have iterateAttributeLe : ∀ P : MvPolynomial ι ℤ, ((aeval x' P : z.A) : K) = aeval x P := fun P => polynomialIdentity_3 z.A.subtype x' P
   have polynomialMvPolynomial_3 : ∀ a : z.A, z.val a = z.φ a := fun a => dif_pos a.2
-  obtain ⟨μ, m0, submoduleInProof_8, toSubmoduleInProof_2⟩ := vanishingIdealIff K _ _ G _ x (aeval x q) AddSubgroupDiffDifferentiableData ⟨q, 1, mulSumProdUnivTwo, b1Impl, by simp, by simp⟩
+  obtain ⟨μ, m0, argumentInProof_510, toSubmoduleInProof_2⟩ := vanishingIdealIff K _ _ G _ x (aeval x q) AddSubgroupDiffDifferentiableData ⟨q, 1, mulSumProdUnivTwo, b1Impl, by simp, by simp⟩
   rw [← inv_mul_cancel_left₀ n a, o, ← iterateAttributeLe p]
   rw [← iterateAttributeLe q] at n toSubmoduleInProof_2 ⊢
   refine mul_mem (lc _ (aeval x' q).2 fun h => e ?_) (aeval x' p).2
   obtain ⟨j, j0Impl, disjointCen⟩ := optionEquivLeftNeAeval z.φ (t := x' ∘ ε) m0 n toSubmoduleInProof_2 ((polynomialMvPolynomial_3 _).symm.trans h)
-  exact ⟨_, j0Impl, boundedDegreeOptionEquivLeft_2 submoduleInProof_8 j, by rwa [show x₀ ∘ ε = z.φ ∘ x' ∘ ε from funext fun t => (v _).2.symm.trans (polynomialMvPolynomial_3 (x' _))]⟩
+  exact ⟨_, j0Impl, boundedDegreeOptionEquivLeft_2 argumentInProof_510 j, by rwa [show x₀ ∘ ε = z.φ ∘ x' ∘ ε from funext fun t => (v _).2.symm.trans (polynomialMvPolynomial_3 (x' _))]⟩
 theorem push {L : Type} [Field L] (φ : K →+* L) (z : PointImpl K F) : ∃ z' : PointImpl L F, ∀ a ∈ z.A, φ a ∈ z'.A ∧ z'.val (φ a) = z.val a := by
   refine ⟨⟨z.A.map φ, z.φ.comp (z.A.equivMapOfInjective φ φ.injective).symm.toRingHom⟩, fun a m => ⟨⟨a, m, rfl⟩, ?_⟩⟩
   unfold PointImpl.val

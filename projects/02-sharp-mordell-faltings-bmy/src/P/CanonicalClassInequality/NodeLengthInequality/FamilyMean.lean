@@ -217,7 +217,7 @@ open TopIdentityGenusCondition in
 theorem familyMean : RulesConditionUniformCondition_2 := by
   intro k _ L Ω F _ _ _ _ _ _ t ht hg ρ r E η ξ hE
   obtain ⟨C, hCX⟩ := k.family L Ω F t ht E.X
-  have aevalEqZero := k.meanInProof ht
+  have argumentInProof_447 := k.meanInProof ht
   have hMulLeMulOfNonnegLeftIdentity_2 : ∀ (b : FieldPointAbsoluteValueStrictData L t) {S : FintFieldAlgRedData L} {M : EtaleCoordinates Ω F S}, IdealMvPolynomialCutMoveData E.X b.1 M → S.GenusRangeBoundCondition →
       ModelRangeBoundGenParData E.X b.1 M ∅ :=
     fun b S M hM hB => ⟨hM, Finset.empty_subset _, sSupNeZero k ht hg E.X b hM hB, by simp⟩
@@ -229,8 +229,8 @@ theorem familyMean : RulesConditionUniformCondition_2 := by
     have h2 := k.bundleInProof_3 L Ω F t ht hg C 2 (by norm_num) ρ η hE.ind fun i => by
       rw [hCX, ← hE.span]
       exact Submodule.subset_span ⟨i, rfl⟩
-    have h3 := oneNeZeroMem aevalEqZero (Finset.univ.image fun p : Fin r × Fin ρ => E.Ξ p.1 p.2)
-    refine hNNInProof (aevalEqZero.both _ _ h1 (aevalEqZero.both _ _ h2 h3)) fun b ⟨hG, appendInProof_8, hI⟩ => ?_
+    have h3 := oneNeZeroMem argumentInProof_447 (Finset.univ.image fun p : Fin r × Fin ρ => E.Ξ p.1 p.2)
+    refine hNNInProof (argumentInProof_447.both _ _ h1 (argumentInProof_447.both _ _ h2 h3)) fun b ⟨hG, appendInProof_8, hI⟩ => ?_
     obtain ⟨S, M, hM, hn, -⟩ := hG
     rw [hCX] at hM
     refine ⟨S, M, hMulLeMulOfNonnegLeftIdentity_2 b hM (topRangeBound_2 k ht hg E.X b hM hn), hn, ?_⟩

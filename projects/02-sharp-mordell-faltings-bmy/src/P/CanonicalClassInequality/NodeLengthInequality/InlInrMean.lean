@@ -10,7 +10,7 @@ open scoped NNReal Classical Matrix
 
 theorem inlInrMean : InterPositivityCondition := by
   intro k hA hF hC hM hS hB logHeightInProof_8 hP hG L Ω F _ _ _ _ _ _ t hb hg ρ r E η ξ hE y n hy hex
-  have aevalEqZero := k.meanInProof hb
+  have argumentInProof_447 := k.meanInProof hb
   obtain ⟨⟨N₀, hN₀⟩, hy0⟩ := hy
   obtain ⟨N, j, hN, ha⟩ := hA L Ω F t hb hg ρ r E η ξ hE N₀
   refine hG L Ω t hb (ExplicitConstantsFormCarrier Ω F ρ) N ExplicitConstantsFormCarrier.smImpl (fun γ => ExplicitConstantsFormCarrier.valuationStrictBound (j γ)) (fun b d => ValuationCondition L t E n b.1 d (y b))
@@ -19,7 +19,7 @@ theorem inlInrMean : InterPositivityCondition := by
     (fun b d c hc h => hS L Ω F t hb hg ρ r E η ξ hE b n d _ c hc h)
     fun b₀ b₁ d d' h h' => hB L Ω F t hb hg ρ r E η ξ hE b₀ n d d' h.1 h'.1.adm
   · choose lv hlv using ha.cont
-    obtain ⟨N', -, h1, h2, -⟩ := submoduleEqDep aevalEqZero (Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}) lv N
+    obtain ⟨N', -, h1, h2, -⟩ := submoduleEqDep argumentInProof_447 (Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}) lv N
       (insert i.c (Finset.univ.image i.e))
     refine ⟨N', fun γ γ' h => ?_⟩
     have e1 : ∀ f ∈ Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}, (j γ).σ f = (j γ').σ f :=
@@ -37,7 +37,7 @@ theorem inlInrMean : InterPositivityCondition := by
       rw [hm a]
       exact congrArg b.1 (γ.commutes ⟨a, hN ha'⟩).symm
     exact ⟨p1 h1, z, μ', subInProof_60, e ▸ p2 z _ h2, p3Impl⟩
-  · refine hNNInProof (aevalEqZero.both _ _ hy0 (aevalEqZero.both _ _ (hP L Ω F t hb hg ρ r E η ξ hE b n d h.1)
+  · refine hNNInProof (argumentInProof_447.both _ _ hy0 (argumentInProof_447.both _ _ (hP L Ω F t hb hg ρ r E η ξ hE b n d h.1)
       (logHeightInProof_8 L Ω F t hb hg ρ r E η ξ hE n d h.1.adm))) fun b' ⟨h0, h1, _, h2, _, h3, _⟩ => ?_
     exact ⟨h1, 0, 0, ∅, h0 ▸ h2, h3⟩
 

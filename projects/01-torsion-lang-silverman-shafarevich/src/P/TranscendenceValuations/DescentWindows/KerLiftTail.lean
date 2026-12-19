@@ -127,13 +127,13 @@ theorem logHeightLeFinrank_2 {s q : ℕ} {β : Fin s → L} {S : Fin q → Fin s
   obtain ⟨Y, y1Impl, y2, hRLeY⟩ : ∃ Y : Option (Option (Fin s)) → MvPolynomial (Option (Fin q ⊕ Fin N) ⊕ Fin s) ℤ, Y none = X (.inr (u μ)) - 1 ∧
       Y (some none) = up (.inr ∘ u) (.inl ∘ submoduleInProof_59 q N) ∧ ∀ l, Y (some (some l)) = rename (ρ l) (H l) :=
     existsElimAlgebraicIndependent _ _ _
-  obtain ⟨m, m0, submoduleInProof_8, toSubmoduleInProof_2⟩ := B.rel _ _ _ G G Y (by omega) (by
+  obtain ⟨m, m0, argumentInProof_510, toSubmoduleInProof_2⟩ := B.rel _ _ _ G G Y (by omega) (by
       rintro (_ | _ | l)
       exacts [y1Impl ▸ boundedDegree_10 (boundedDegree_17 (mvPolynomialBound_3 _) b1Impl) (by omega), y2 ▸ ub, hRLeY l ▸ boundedDegree_10 (boundedDegreeRename_3 (CoeffWeightedHomogeneousComponent l) _) t]) (by
       rintro Ω _ _ c ⟨b, r⟩ i
       have := mvPolynomialEqZero i (fun l => ⟨H l, H0 l, CoeffWeightedHomogeneousComponent l, by rw [← k, ← hRLeY]; exact r _⟩) u e ((aevalEqEval_14 (Sum.elim c b) (.inr ∘ u) (.inl ∘ submoduleInProof_59 q N)).symm.trans (y2 ▸ r _))
       simpa [y1Impl, this] using r none)
-  refine ⟨m, m0, submoduleInProof_8, toSubmoduleInProof_2 L _ ⟨β, ?_⟩⟩
+  refine ⟨m, m0, argumentInProof_510, toSubmoduleInProof_2 L _ ⟨β, ?_⟩⟩
   rintro (_ | _ | l)
   · simp [y1Impl, o]
   · rw [y2, aevalEqEval_14]

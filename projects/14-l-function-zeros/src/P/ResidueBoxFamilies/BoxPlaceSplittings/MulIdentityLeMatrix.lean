@@ -356,9 +356,9 @@ theorem mulIdentityLeMatrix_3 (hT : TendstoNhdsCondition sc) (hσ : (Fintype.car
   have t3Impl := a3.1
   have univPiFinset : ∑ α, rangeIoi sc.n (as α) (valuationLtIsAlgebraic α) - N * (100 * sc.e * sc.T) - 2 * mulIdentity * δ * N ≤
       conePairing Y ((FamImpl.pi fun α => (p1InProof α).toNeZeroSubmoduleZModDigitsData.toFamImpl).Y B') := by linarith
-  have ltOfLeOfNeSubAddCancel : ∑ α, rangeIoi sc.n (as α) (valuationLtIsAlgebraic α) - N * (100 * sc.e * sc.T) - 2 * mulIdentity * δ * N - 3 * N * √sc.T / sc.T ≤
+  have argumentInProof_482 : ∑ α, rangeIoi sc.n (as α) (valuationLtIsAlgebraic α) - N * (100 * sc.e * sc.T) - 2 * mulIdentity * δ * N - 3 * N * √sc.T / sc.T ≤
       conePairing (y.Y X) ((FamImpl.pi fun α => (ζ α).toFamImpl).Y X) := by linarith
-  linear_combination ltOfLeOfNeSubAddCancel + k2Impl + 8 * k1Impl
+  linear_combination argumentInProof_482 + k2Impl + 8 * k1Impl
 
 end ArtinLSeries.ResidueFamilyEstimates
 

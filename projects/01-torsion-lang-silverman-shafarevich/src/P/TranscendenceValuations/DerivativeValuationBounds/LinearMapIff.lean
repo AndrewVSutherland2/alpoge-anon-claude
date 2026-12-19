@@ -127,14 +127,14 @@ theorem isTranscendenceBasisInProof_29 (tb : IsTranscendenceBasis k z) (isTransc
 theorem mvPolynomialDistinct_3 (tb : IsTranscendenceBasis k z) (isTranscendenceBasisInProof_33 : IsTranscendenceBasis F (z ∘ e))
     (du : ∀ a b, D a (z b) = if a = b then 1 else 0) (elimMono : ∀ i a, D (e i) a = D' i a)
     (hF : ∀ i ∉ range e, z i ∈ range (algebraMap F L)) (O : ValuationSubring L) (o : ∀ c, algebraMap F L c ∈ O)
-    (w : τ → L) (mapDomainEqDegree : IsTranscendenceBasis F w)
+    (w : τ → L) (argumentInProof_483 : IsTranscendenceBasis F w)
     (aevalEqPolynomial : ∀ δ : Derivation k L L, (∀ c, δ (algebraMap F L c) ∈ O) → (∀ j, δ (w j) ∈ O) → ∀ a ∈ O, δ a ∈ O)
     (u : σ → L) (hu : ∀ i, u i ∈ O) : O.valuation (evalInProof D u) ≤ O.valuation (evalInProof D' w) := by
   classical
   choose y hy using fun b : {i // i ∉ range e} => hF b.1 b.2
   have ty := isTranscendenceBasisInProof_29 tb isTranscendenceBasisInProof_33 y hy
   have aevalMemSubmodule_2 : IsTranscendenceBasis k (linearMapIff e z w) := by
-    have := (ty.sumElim_comp mapDomainEqDegree).comp_equiv (inlEqOne e).symm
+    have := (ty.sumElim_comp argumentInProof_483).comp_equiv (inlEqOne e).symm
     rwa [show algebraMap F L ∘ y = fun b => z b.1 from funext hy] at this
   obtain ⟨E, contDiffAtInProof⟩ := derivationIdentity_6 aevalMemSubmodule_2
   obtain ⟨Y, detLaw⟩ := derivationIdentity_6 ty

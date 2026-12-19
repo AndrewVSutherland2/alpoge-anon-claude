@@ -49,15 +49,15 @@ theorem UniformVojtaSteps.ExplicitInequalitiesImpl.ArithmeticAllDegreesFormCondi
   have rel : ∀ (g : ℕ) (F : Type) [Field F] [NumberField F],
       (finrank ℚ F : ℝ) * sizeMvPolynomial (G g) F ≤ finrank ℚ F * sizeMvPolynomial (G' g) F :=
     fun g F _ _ => mul_le_mul_of_nonneg_left (finrankBound_3 g F) (Nat.cast_nonneg _)
-  obtain ⟨frames, algebraicIndependentIdentity, algebraMapIff, idealIdentity_8, impArithmeticGt⟩ := h
+  obtain ⟨frames, argumentInProof_448, argumentInProof_450, idealIdentity_8, impArithmeticGt⟩ := h
   refine ⟨fun g σ ν _ _ _ _ ρ h₁ h₂ F _ _ x v h₃ => ?_, fun g σ ν B _ _ _ _ _ _ β ρ h₁ h₂ F _ _ x v h₃ => ?_,
     fun g n h₁ F _ _ x => ?_, fun g n N Φ h₁ h₂ h₃ h₄ F _ _ x h₅ h₆ => ?_,
     fun g P T m k N f 𝒞 p q h₁ h₂ h₃ h₄ F _ _ y h₅ => ?_⟩
   · exact (frames g σ ν ρ h₁ h₂ F x v h₃).imp evalInProof_2 fun h a b ha hb => (h a b ha hb).trans (add_le_add le_rfl (rel g F))
-  · exact (algebraicIndependentIdentity g σ ν B β ρ h₁ h₂ F x v h₃).imp
+  · exact (argumentInProof_448 g σ ν B β ρ h₁ h₂ F x v h₃).imp
       (fun ⟨H, h₀, hH, h₁⟩ => ⟨H, h₀, ⟨hH.1, hH.2.1.trans (le g), fun α => (hH.2.2 α).trans (le g)⟩, h₁⟩)
       fun h => h.trans (add_le_add le_rfl (rel g F))
-  · exact (algebraMapIff g n h₁ F x).imp evalInProof_2 fun h => h.trans (add_le_add le_rfl (rel g F))
+  · exact (argumentInProof_450 g n h₁ F x).imp evalInProof_2 fun h => h.trans (add_le_add le_rfl (rel g F))
   · exact (idealIdentity_8 g n N Φ h₁ h₂ h₃ h₄ F x h₅ h₆).imp
       (fun ⟨H, k, h₀, hk, hH, h₁⟩ => ⟨H, k, h₀, hk, bounded hH, h₁⟩) fun h => h.trans (rel g F)
   · exact (impArithmeticGt g P T m k N f 𝒞 p q h₁ h₂ h₃ h₄ F y h₅).imp evalInProof_2 fun h => h.trans (add_le_add le_rfl (finrankBound_3 g F))

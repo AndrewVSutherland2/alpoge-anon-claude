@@ -75,8 +75,8 @@ theorem filterLeLog (hn : 0 < R.n) : ∀ (Z : Fin 2 → IntVariableSeq) z, R.Loc
     (2 * S.κ - 3 / 2 * S.κ₁) * R.n ≤ √(R.n * S.κ) * (2 * √(Real.log 2) + 2 * √(5 * (R.n * S.κ) -
       S.SSImpl (S.valuationLePow_3.ζ 1 (Z 0)) (S.valuationLePow_3.ζ 1 (Z 0 + Z 1)) (S.valuationLePow_3.ζ 1 (Z 1)) ^ 2)) := by
   intro Z z hZImpl _ hz
-  obtain ⟨q, l₁, l₂, E, hE, hq, hi, isOpenMemTarget⟩ := S.filterNeFilterPrimes hZImpl hz
-  have e := IsLittleO.tendsto_div_nhds_zero isOpenMemTarget
+  obtain ⟨q, l₁, l₂, E, hE, hq, hi, argumentInProof_479⟩ := S.filterNeFilterPrimes hZImpl hz
+  have e := IsLittleO.tendsto_div_nhds_zero argumentInProof_479
   have N := S.tendstoGtEvalIdentity hZImpl hz hE
   have k := S.hTendstoGtLam.comp R.tendstoFilterPrimes
   have k₁ := S.hTendstoGtLam_2.comp R.tendstoFilterPrimes

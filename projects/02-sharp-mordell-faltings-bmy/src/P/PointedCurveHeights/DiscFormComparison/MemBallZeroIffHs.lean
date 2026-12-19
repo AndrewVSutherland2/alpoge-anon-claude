@@ -78,7 +78,7 @@ theorem memBallZeroIffHs : CoeffConditionBallCondition := by
   have hZs := hasSumGtCoeff hs0Impl hz.2 hzb
   have hHasSum_3 := hasSumGtCoeff hHasSum_2 hz.2 hPowEqPowPos_10
   have hz0Impl : ‖(0 : ℂ)‖ ≤ 1 / 50 := by norm_num
-  have isOpenMemTarget : ∀ {p : ℕ → ℂ} {u A : ℂ}, (∀ j, ‖p j‖ ≤ 1) → p 0 = 1 → ‖u‖ ≤ 1 / 50 →
+  have argumentInProof_479 : ∀ {p : ℕ → ℂ} {u A : ℂ}, (∀ j, ‖p j‖ ≤ 1) → p 0 = 1 → ‖u‖ ≤ 1 / 50 →
       HasSum (fun j => p j * u ^ j) A → 24 / 25 ≤ ‖A‖ ∧ ‖A‖ ≤ 26 / 25 := by
     intro p u A hpb hp0 hu hA
     have h := normBoundInProof_181 hpb hu hz0Impl hA (hasSumGtPow_4 p)
@@ -88,9 +88,9 @@ theorem memBallZeroIffHs : CoeffConditionBallCondition := by
     rw [norm_sub_rev 1 A, norm_one] at h2
     rw [norm_one] at h1
     constructor <;> linarith
-  obtain ⟨hPowEqLeMulOfOneLeRight, -⟩ := isOpenMemTarget hPb hP0 hs hYLeS
-  obtain ⟨-, hHsInProof_9⟩ := isOpenMemTarget hPb hP0 hs' hHasSum
-  obtain ⟨hHsInProof_7, hHsInProof_17⟩ := isOpenMemTarget hQb hAevalGtElim hs' hHasSum_3
+  obtain ⟨hPowEqLeMulOfOneLeRight, -⟩ := argumentInProof_479 hPb hP0 hs hYLeS
+  obtain ⟨-, hHsInProof_9⟩ := argumentInProof_479 hPb hP0 hs' hHasSum
+  obtain ⟨hHsInProof_7, hHsInProof_17⟩ := argumentInProof_479 hQb hAevalGtElim hs' hHasSum_3
   have hDistBound_10 := normBoundInProof_181 hPb hs hs' hYLeS hHasSum
   have cardinalInProof_2 := normBoundInProof_181 hQb hs hs' hZs hHasSum_3
   have key : (s - s') * (a * s ^ k) * (b * s' ^ (k + 1)) =

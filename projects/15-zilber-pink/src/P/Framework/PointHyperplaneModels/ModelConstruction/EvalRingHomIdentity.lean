@@ -38,10 +38,10 @@ theorem signIdentityFinrankBound (hX : d.NullCondition X X') (hK : Φ.AtTopCondi
   intro δ
   have step := fun t => (B.reindex hN succSuccInjective).comapBound hN ((d.linearMapIff Φ.b).step t) (fun v φ hφ hvImpl => by
     have hv' : zMod_14 succSuccInjective v ≠ 0 := fun h => hvImpl (by rw [← zModIdentity_18 succSuccInjective, h, map_zero])
-    have topInProof := X'.valueEqZero_32 (hφ.finsuppLcomapDomain succSuccInjective) (d := zMod_14 succSuccInjective v) (by rwa [zModIdentity_18])
+    have argumentInProof_516 := X'.valueEqZero_32 (hφ.finsuppLcomapDomain succSuccInjective) (d := zMod_14 succSuccInjective v) (by rwa [zModIdentity_18])
     change L2Filtration.PairingsCancelAt (X'.F (zMod_14 succSuccInjective v)) (X'.H (finsuppLcomapDomain succSuccInjective φ)) _
-    rw [hX.F hv', hX.H (hφ.finsuppLcomapDomain succSuccInjective)] at topInProof ⊢
-    exact (matrixIdentity_36 d.toLaxHom topInProof ((hK.zModEqMatrix Φ).2 v φ hφ hvImpl).1).1 t) δ (e p i) (coordFunctional p i)
+    rw [hX.F hv', hX.H (hφ.finsuppLcomapDomain succSuccInjective)] at argumentInProof_516 ⊢
+    exact (matrixIdentity_36 d.toLaxHom argumentInProof_516 ((hK.zModEqMatrix Φ).2 v φ hφ hvImpl).1).1 t) δ (e p i) (coordFunctional p i)
     (eventuallyGtAtTopMono i) (by simp)
   have hf := PerfectRingOnePointTheory.matrixEqZero_31 (fun t => (step t).1) (normIdentity _ (valueNeZero_3 i))
   have hh := PerfectRingOnePointTheory.matrixEqZero_31 (fun t => (step t).2) (valueEqZero_89 _ (eventuallyGtAtTopMono i))
@@ -53,9 +53,9 @@ theorem powEqMatrix_10 {P : N.F} (h0 : conePairing (d.linearMapIff Φ.b) P = 0) 
     (h₂ : radius P ^ 2 = (p + 1) ^ 2 * radius (Y.f 0) ^ 2 / 4 + Y.S ^ 2 / 2 - (p + 1) * Φ.g) :
     radius Φ.fromBlocksIdentity ^ 2 = Y.S ^ 2 / 2 ∧ d.linearMapIff Φ.H₀ = d.linearMapIff Φ.b ⊞₂ P ∧
       conePairing (d.linearMapIff Φ.H₀) (d.linearMapIff Φ.b) = conePairing Φ.H₀ Φ.b := by
-  have totalDegreeIffEval : ∀ z, radius (d.linearMapIff z) = radius z := matrixIdentityLipschitzWithEq _
-  have hQ : radius (d.linearMapIff Φ.b ⊞₂ P) ^ 2 = radius Φ.b ^ 2 + radius P ^ 2 := by rw [powEqMatrix, h0, totalDegreeIffEval]; ring
-  have hx : radius (d.linearMapIff Φ.H₀) ^ 2 = Y.aevalIdentity_4 := by rw [totalDegreeIffEval, Φ.powEqAevalIdentity]
+  have argumentInProof_518 : ∀ z, radius (d.linearMapIff z) = radius z := matrixIdentityLipschitzWithEq _
+  have hQ : radius (d.linearMapIff Φ.b ⊞₂ P) ^ 2 = radius Φ.b ^ 2 + radius P ^ 2 := by rw [powEqMatrix, h0, argumentInProof_518]; ring
+  have hx : radius (d.linearMapIff Φ.H₀) ^ 2 = Y.aevalIdentity_4 := by rw [argumentInProof_518, Φ.powEqAevalIdentity]
   have lb : _ ≤ conePairing (d.linearMapIff Φ.H₀) (d.linearMapIff Φ.b) := matrixBound_10 _ _ _; have := matrixEqPow_2 Φ (valueNeZero_3 0)
   have := redIdentity_5 hM Y; have := Φ.powIdentity_130; have := Φ.powBoundInProof_176 hM
   have eq := wIdentity (w := d.linearMapIff Φ.H₀) ((pow_le_pow_iff_left₀ (valueNonneg _) (valueNonneg _)

@@ -68,11 +68,11 @@ theorem valuationBound_14 [CharZero k] [Algebra.IsAlgebraic ℤ k] {π a : V} (u
   haveI : Fact q.Prime := ⟨(CharP.char_is_prime_or_zero (ResidueField V) q).resolve_right fun z => by
     obtain ⟨m, m0, d⟩ := (al π).exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero argumentInProof_406)
     exact u (isUnit_of_dvd_unit d ((un m).2 (by simpa [z] using m0)))⟩
-  have natDegreeEqEval : Prime (q : ℤ) := Nat.prime_iff_prime_int.1 Fact.out
+  have argumentInProof_493 : Prime (q : ℤ) := Nat.prime_iff_prime_int.1 Fact.out
   obtain ⟨m, m0, d⟩ := (al a).exists_nonzero_dvd (mem_nonZeroDivisors_of_ne_zero a0)
-  obtain ⟨n, m', m1, rfl⟩ := WfDvdMonoid.max_power_factor m0 natDegreeEqEval.irreducible
+  obtain ⟨n, m', m1, rfl⟩ := WfDvdMonoid.max_power_factor m0 argumentInProof_493.irreducible
   obtain ⟨f, pairIdentity, hf⟩ := al π
-  obtain ⟨e, f, f1, rfl⟩ := WfDvdMonoid.max_power_factor pairIdentity (Polynomial.prime_C_iff.2 natDegreeEqEval).irreducible
+  obtain ⟨e, f, f1, rfl⟩ := WfDvdMonoid.max_power_factor pairIdentity (Polynomial.prime_C_iff.2 argumentInProof_493).irreducible
   have z : ∀ g : Polynomial ℤ, g.map (Int.castRingHom (ZMod q)) = 0 ↔ Polynomial.C (q : ℤ) ∣ g := fun g => by
     simp [Polynomial.C_dvd_iff_dvd_coeff, Polynomial.ext_iff, ZMod.intCast_zmod_eq_zero_iff_dvd, -map_natCast, -eq_intCast]
   obtain ⟨i, g, g1, g2⟩ := WfDvdMonoid.max_power_factor (mt (z f).1 f1) Polynomial.irreducible_X

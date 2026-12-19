@@ -85,14 +85,14 @@ private theorem distLeLam_9 [W.IsDense] {D : PrimeDigitModel W} (S : PrimePowerF
     (hE : IsUniformLocal (fun ω α => E α ω)) :
     dist (S.gramEqDet (gam (submoduleInProof_132 η Λ)) n E a) (Ultralimits.tendstoGtElimDistinct 𝒥 E a) ^ 2 ≤
       n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * (Λ.card * windowMass η)) := by
-  obtain ⟨-, -, isOpenMemTarget⟩ := measurePrimeIdentity_4 h hl
+  obtain ⟨-, -, argumentInProof_479⟩ := measurePrimeIdentity_4 h hl
   have link : ∀ (l : Λ) (j : Fin n) E, IsUniformLocal E → 𝒥.comb (fun _ : Unit => E)
       (fun q => if q.2 = (l, j) then 1 else 0) = S.G (windowIndicator η l) n (j + 1) E := fun l j E hE => by
     rw [e l j E hE]
     exact (S.link η l (h.par l l.2) (hI l l.2) (L l) _ _ (PrimeCharPCondition_3.polynomialIdentity_4 j.2 hE)).symm
   have steps : IsWindowRangeWeight p (∑ l ∈ Λ, (lo η l).toNNReal • windowIndicator η l) := IsWindowRangeWeight.mprInProof fun l hl => (filterIndicatorBase (hI l hl)).smul _
   rw [S.toNNRealIdentity_5 hI 𝒥 link hE a]
-  exact (S.distLeSum ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left isOpenMemTarget (by positivity))
+  exact (S.distLeSum ok.pf steps hE a).trans (mul_le_mul_of_nonneg_left argumentInProof_479 (by positivity))
 
 end Windows
 

@@ -97,10 +97,10 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
       _ ≤ 3 * sc.T := by linarith
   obtain ⟨submoduleInProof_23, hLdef⟩ : ∃ submoduleInProof_23 : ℝ, submoduleInProof_23 = Real.log (2 * S / e₀) := ⟨_, rfl⟩
   rw [← hLdef] at hL0Impl hL
-  obtain ⟨matrixInProof_38, hMatrixAlgebraMap⟩ : ∃ matrixInProof_38 : ℝ, matrixInProof_38 = N * G₀ + w.algebraMapInProof * N * S * submoduleInProof_23 := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_485, hMatrixAlgebraMap⟩ : ∃ argumentInProof_485 : ℝ, argumentInProof_485 = N * G₀ + w.algebraMapInProof * N * S * submoduleInProof_23 := ⟨_, rfl⟩
   have hSLImpl : S * submoduleInProof_23 ≤ (3 * N * G₀) * (3 * sc.T) := mul_le_mul frameInProof_2 hL hL0Impl (by positivity)
   have hc0 : 0 ≤ w.algebraMapInProof := by linarith
-  have hMatrixIdentity_11 : 0 ≤ matrixInProof_38 := by
+  have hMatrixIdentity_11 : 0 ≤ argumentInProof_485 := by
     rw [hMatrixAlgebraMap]
     have h1 : 0 ≤ (N : ℝ) * G₀ := by positivity
     have h2 : 0 ≤ w.algebraMapInProof * (N : ℝ) * (S * submoduleInProof_23) := mul_nonneg (by positivity) (mul_nonneg hS0 hL0Impl)
@@ -117,7 +117,7 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
   have hCoeffMemSubring : 50 * (w.algebraMapInProof * (N ^ 2 * sc.T * G₀)) ≤ sc.G := by
     have e : 50 * (w.algebraMapInProof * (N ^ 2 * sc.T * G₀)) = 50 * w.algebraMapInProof * (N : ℝ) ^ 2 * sc.T * G₀ := by ring
     rw [e]; exact hG
-  have hHt : matrixInProof_38 ≤ sc.G := by
+  have hHt : argumentInProof_485 ≤ sc.G := by
     have h1 : w.algebraMapInProof * (N : ℝ) * (S * submoduleInProof_23) ≤ w.algebraMapInProof * N * ((3 * N * G₀) * (3 * sc.T)) :=
       mul_le_mul_of_nonneg_left hSLImpl (by positivity)
     have h2 : (N : ℝ) * G₀ ≤ w.algebraMapInProof * (N ^ 2 * sc.T * G₀) := hA.trans hcXImpl
@@ -136,7 +136,7 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
   have rangeConst : w.algebraMapInProof ≤ w.algebraMapInProof * (N ^ 2 * sc.T * G₀) := le_mul_of_one_le_right hc0 hB
   have hDLeCard : (Fintype.card w.D : ℝ) ≤ sc.G := by linarith
   have hG : (100 : ℝ) ≤ sc.G := hT.trans hIndepGt
-  have hΛ : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * matrixInProof_38) / (sc.e / 2) ^ 3 ≤ sc.ω.Λ := by
+  have hΛ : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * argumentInProof_485) / (sc.e / 2) ^ 3 ≤ sc.ω.Λ := by
     refine le_trans ?_ sc.hPowBound
     rw [div_le_iff₀ (by positivity), div_pow, div_pow]
     have hR : sc.G ^ 20 / sc.e ^ 20 * (sc.e ^ 3 / 2 ^ 3) = sc.G ^ 20 / (8 * sc.e ^ 17) := by
@@ -150,17 +150,17 @@ theorem PairMemDomUpperData.spanGt {ν : Type} [Fintype ν] [DecidableEq ν] {ι
     have hPowBound_4 : (N : ℝ) ^ 3 ≤ sc.G ^ 3 := pow_le_pow_left₀ (by positivity) hMulBound_25 3
     have hReal : S ≤ sc.G := by linarith
     have hPowEqMulLeMul_2 : S * N ^ 3 ≤ sc.G * sc.G ^ 3 := mul_le_mul hReal hPowBound_4 (by positivity) (by linarith)
-    have hCsubN : S * N ^ 3 * matrixInProof_38 ≤ sc.G * sc.G ^ 3 * sc.G := mul_le_mul hPowEqMulLeMul_2 hHt hMatrixIdentity_11 (by positivity)
-    have hX : 0 ≤ S * N ^ 3 * matrixInProof_38 := mul_nonneg (mul_nonneg hS0 (by positivity)) hMatrixIdentity_11
-    have hCardIdentity_73 : (Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38) ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) :=
+    have hCsubN : S * N ^ 3 * argumentInProof_485 ≤ sc.G * sc.G ^ 3 * sc.G := mul_le_mul hPowEqMulLeMul_2 hHt hMatrixIdentity_11 (by positivity)
+    have hX : 0 ≤ S * N ^ 3 * argumentInProof_485 := mul_nonneg (mul_nonneg hS0 (by positivity)) hMatrixIdentity_11
+    have hCardIdentity_73 : (Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485) ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) :=
       mul_le_mul hDLeCard hCsubN hX (by linarith)
-    have hX' : 0 ≤ (Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38) := mul_nonneg (by positivity) hX
-    have h8Impl : (Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38) * sc.e ^ 17 ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) * 1 :=
+    have hX' : 0 ≤ (Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485) := mul_nonneg (by positivity) hX
+    have h8Impl : (Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485) * sc.e ^ 17 ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) * 1 :=
       mul_le_mul hCardIdentity_73 hPowEqPowLeOne_2 (by positivity) (by positivity)
     have hMap_14 : 0 ≤ sc.G ^ 6 := by positivity
     have hMDivisibility := mul_le_mul_of_nonneg_right hGammaEqGammaPosOfPos hMap_14
-    have e1 : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * matrixInProof_38) * (8 * sc.e ^ 17) =
-        64 * ((Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38) * sc.e ^ 17) := by ring
+    have e1 : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * argumentInProof_485) * (8 * sc.e ^ 17) =
+        64 * ((Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485) * sc.e ^ 17) := by ring
     have e2 : sc.G * (sc.G * sc.G ^ 3 * sc.G) * 1 = sc.G ^ 6 := by ring
     have e3Impl : sc.G ^ 14 * sc.G ^ 6 = sc.G ^ 20 := by ring
     rw [e1]

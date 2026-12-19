@@ -96,7 +96,7 @@ theorem singleIdentityLeD_2 {d d' n n' : ℕ} (hn : d ≤ n) (hn' : d' ≤ n') :
 theorem finInfLeD (d d' n n' : ℕ) :
     ((D.saturatedHullFamily (d + 1) (n + 1)).rectProd (D'.saturatedHullFamily (d' + 1) (n' + 1))).map (finInf K (n + 1) (n' + 1) (n + n' + 1)) ≤
       D''.saturatedHullFamily (d + d' + 1) (n + n' + 1) := by
-  have dEqAdd := h.dEqAdd
+  have argumentInProof_457 := h.dEqAdd
   have le : min d (2 * D.sumR) + min d' (2 * D'.sumR) + 1 ≤ d + d' + 1 := by omega
   refine le_trans ?_ (D''.monotoneInProof_18 le _)
   rw [addEqComap D rfl rfl, addEqComap D' rfl rfl,
@@ -122,7 +122,7 @@ theorem polynomialIdentity_2 {p : K × K} (hp : p ≠ 0) (a b : ℝ) :
   · exact inf_le_right.trans ((bot D').trans_le bot_le)
   refine (h.ringHomBound hp d d').trans (SaturatedFamily.fiber_mono (D''.monotoneInProof_18 ?_) p)
   have ceil := Int.ceil_add_le a b
-  have dEqAdd := h.dEqAdd
+  have argumentInProof_457 := h.dEqAdd
   simp only [Data.sectionCoeffCountAt] at ha hb ⊢
   omega
 

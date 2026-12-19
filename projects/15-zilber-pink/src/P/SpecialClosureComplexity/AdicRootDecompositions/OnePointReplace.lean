@@ -65,8 +65,8 @@ theorem onePointReplace_2 [PureShimuraBounds.T.Sc] (lim : SubringCharZeroConditi
     rw [map_inv, e, Matrix.mul_assoc, ← g2, ← Matrix.mul_assoc, ← Matrix.mul_assoc, ← Units.val_mul, ← Units.val_mul]
     congr 2
     group
-  intro Γ _ ρ residueEqZero h
-  choose ϱ li _ using fun l : PrImpl => lim D Γ ρ l (τ.v l) residueEqZero
+  intro Γ _ ρ argumentInProof_503 h
+  choose ϱ li _ using fun l : PrImpl => lim D Γ ρ l (τ.v l) argumentInProof_503
   have kroneckerMapEqTrace : ∀ (l : PrImpl) j, j ≤ (C + 3 * C') * q₁.factorization l → let H := (mvPolynomialInProof_23 D.L (subIffIdeal l) (l.1 ^ j)⁻¹).comap (ϱ l)
       H.index ≠ 0 ∧ H.index ≤ l.1 ^ ((C + 3 * C') * c₁ ^ 2 * q₁.factorization l) := fun l j hj => by
     obtain ⟨t, t1, t2⟩ := logLeFinrank _ D.L l 0 j

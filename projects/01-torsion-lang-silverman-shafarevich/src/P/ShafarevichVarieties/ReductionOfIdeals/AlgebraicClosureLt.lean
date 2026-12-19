@@ -9,14 +9,14 @@ attribute [local irreducible] elimInr_3 aevalInProof elimInrMonomial colLeSpan
 
 theorem algebraicClosureLt : SmoothHypersurfacesBGtSummandData → CharZeroIdealCondition_6 → CharZeroIntermediateFieldCondition_27 → CharZeroIsAlgClosureCondition_5 → ∀ a b, 0 < a → CharZeroMvPolynomialCondition_13 a b → SummandCompactnessTheory.CharZeroIntermediateFieldCondition_2 a b := by
   classical
-  intro o up valuationLtOne_3 mapDomainEqDegree a b a0 finsuppAntidiagIffDegree N n d K _ _ T fg
+  intro o up valuationLtOne_3 argumentInProof_483 a b a0 finsuppAntidiagIffDegree N n d K _ _ T fg
   obtain ⟨D, up⟩ := up N d
   choose c hc using fun s => valuationLtOne_3 a b a0 finsuppAntidiagIffDegree s N n D K T fg
   have cl : ∀ s (z : LieSubmoduleSubmoduleCondition_2 s N (AlgebraicClosure K)), ∃ c' : Finset (LieSubmoduleSubmoduleCondition_2 s N K), ∀ F, ValuationSubringAevalCondition_4 n D a b T F → ∀ h : GL (Fin N) (AlgebraicClosure K),
       aevalInProof h.val (map (algebraMap K _) F) = z → ∃ (u : Kˣ) (γ : GL (Fin N) K), C (u : K) * aevalInProof γ.val F ∈ c' := fun s z => by
     by_cases ex : ∃ F, ValuationSubringAevalCondition_4 n D a b T F ∧ ∃ h : GL (Fin N) (AlgebraicClosure K), aevalInProof h.val (map (algebraMap K _) F) = z
     · obtain ⟨F₀, f₀, h₀, e₀⟩ := ex
-      refine (mapDomainEqDegree s N n D a b K (AlgebraicClosure K) T F₀ a0 (o.smoothHypersurfaces_7 K fg) f₀).imp fun c' q F f h e => q F f ⟨h₀ * h⁻¹, ?_⟩
+      refine (argumentInProof_483 s N n D a b K (AlgebraicClosure K) T F₀ a0 (o.smoothHypersurfaces_7 K fg) f₀).imp fun c' q F f h e => q F f ⟨h₀ * h⁻¹, ?_⟩
       rw [Units.val_mul, ← (o.aevalInProof s N _ _).2.1, e₀, ← e, (o.aevalInProof s N _ _).2.1, ← Units.val_mul, mul_inv_cancel, Units.val_one, (o.aevalInProof s N _ _).1]
     · exact ⟨∅, fun F f h e => (ex ⟨F, f, h, e⟩).elim⟩
   choose c' hc' using cl

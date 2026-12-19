@@ -210,7 +210,7 @@ theorem existsPrimesCard (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (
     (hScInProof_6 hΦ₁ (le_max_right _ _) le_rfl) (hScInProof_6 hΦ₂ (le_max_right _ _) le_rfl) hZImpl ⟨hCarrierFrame, hCarrierFrame_2, hCarrierFrame_3⟩ distInProof_12
     ⟨hS1, hS2, frameInProof_2⟩ hIsRatEqBy_2 hFa hcap hip sqrtLog_7 hOneBound_56 hValueNonneg_72 hValueNonneg_78 hValueNonneg_86 hδ hδ1 hδ hδ1 hρ hAlgebraMapIdentity_83 hValueNonneg_69
   have hG' : Real.log (D.g.β * D.sc'.G) ≤ D.sc'.T := InnerScTheory.logBound_352 hc₁ hin'.2.2.2.2.2.2.2.2.2.2.2.2.1
-  exact D.scLog (mapDomainEqDegree := w.suppLog_2 (D.ν X)) hScInProof_37 (by omega) hCNotMemAdjoin rfl rfl (Nat.le_ceil _) hValueNonneg_78 hB₁ hValueNonneg_86 hB₂
+  exact D.scLog (argumentInProof_483 := w.suppLog_2 (D.ν X)) hScInProof_37 (by omega) hCNotMemAdjoin rfl rfl (Nat.le_ceil _) hValueNonneg_78 hB₁ hValueNonneg_86 hB₂
     hValueNonneg_69 le_rfl (ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.valueNonneg_25 _) (D.suppLogLeMin hX) hG' (fun p hp α => D.expLeLeRfl hp α)
     D.sumEqLog_2 D.disjointInProof_5 hc₁ hOneBound_56 hPowIdentity_141 hValueNonneg_72 hPowEqBy_218 hMonoIdentity_16
 

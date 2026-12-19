@@ -94,9 +94,9 @@ theorem valuationSubringBound_6 {u : ℕ → ℕ} (hu : (valuationSubringInProof
       (k + 1) * S.ht F.mvPolynomialInProof_7 ≤ (valuationSubringInProof.fin u).depth R * (S.surjectiveIffValuation _).limUnderAtTop x ((S.surjectiveIffValuation (.fin u)).ν (S.inlConditionLeDist a (S.K Z w))) := by
   have zero : (valuationSubringInProof.fin 1).depth R = 0 := by
     simpa [valuationSubringInProof.depth, valuationSubringInProof.u, UltrafilterFilterAtTopUniformOnData.scaledUltralimit] using UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity (R := R) (tendsto_const_nhds (x := (0 : ℝ)))
-  have mvPolynomialInProof_4 := S.valuationSubringIdentity_4 u 1 u 1 x (S.inlConditionLeDist a (S.K Z w)) (by simp) hu zero (UltrafilterFilterAtTopUniformOnData.cGt 1) (by simp)
-  rw [Nat.cast_one, one_smul] at mvPolynomialInProof_4
-  rw [← mvPolynomialInProof_4]
+  have argumentInProof_490 := S.valuationSubringIdentity_4 u 1 u 1 x (S.inlConditionLeDist a (S.K Z w)) (by simp) hu zero (UltrafilterFilterAtTopUniformOnData.cGt 1) (by simp)
+  rw [Nat.cast_one, one_smul] at argumentInProof_490
+  rw [← argumentInProof_490]
   refine powLeG_3 hy F.rep (tendstoGtLog hu).1 (S.tendstoGtMvPolynomial_2 hu.2.1 hy F.rep) (tendstoGtLam_7 F) k ?_
   filter_upwards [e, hu.1] with i e hi
   rw [e]

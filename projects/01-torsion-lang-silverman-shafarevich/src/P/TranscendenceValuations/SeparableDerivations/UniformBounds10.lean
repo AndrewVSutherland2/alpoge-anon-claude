@@ -29,12 +29,12 @@ theorem aevalIdentity_4 {s : Fin n → K} (s0 : s ≠ 0) (g : AdjoinDerivationCo
   exact mul_mem_mul (pow_mem_pow _ (mem_span_singleton_self _) c) (p i)
 
 theorem algebraMapMemEval [Fintype κ] {l : ℕ} {X : K} {e : Fin l → K} {h : κ → K} (o : 1 ∈ range x) (top : adjoin F (range x) = ⊤) (xNeZeroIsHomogeneousXNotMem : X ≠ 0) (hX : X ∈ range x)
-    (he : ∀ j, X * e j ∈ range x) (e0 : ∀ j, e j ≠ 0) (aevalEqZero : ∀ i, ∃ A : Fin l → ℤ, h i = ∏ j, e j ^ A j) (tb : IsTranscendenceBasis F h) (d : K) :
+    (he : ∀ j, X * e j ∈ range x) (e0 : ∀ j, e j ≠ 0) (argumentInProof_447 : ∀ i, ∃ A : Fin l → ℤ, h i = ∏ j, e j ^ A j) (tb : IsTranscendenceBasis F h) (d : K) :
     ∃ (P : MvPolynomial κ F) (γ : κ →₀ ℕ) (A B : ℕ), γ ∈ P.support ∧
       X ^ A * (∏ j, e j) ^ B * (MvPolynomial.aeval h P / (d * ∏ a, h a ^ γ a)) ∈ aevalIdentity_2 F x ^ A := by
   have hX' : X ∈ aevalIdentity_2 F x := subset_span hX
   have heImpl (j) : X * e j ∈ aevalIdentity_2 F x := subset_span (he j)
-  choose A hA using aevalEqZero
+  choose A hA using argumentInProof_447
   obtain ⟨p, hp, q, hq, r⟩ := isHomogeneousEqEval xNeZeroIsHomogeneousXNotMem o top (dEqAdd hX' heImpl) (fun i => ⟨1, 0, by
     simpa [xNeZeroIsHomogeneousXNotMem] using show x i ∈ aevalIdentity_2 F x from subset_span (mem_range_self i)⟩) d⁻¹
   obtain ⟨P, P0, w⟩ := mvPolynomialMemR tb (dEqAdd hX' heImpl) (fun i => hA i ▸ residueIdentity hX' heImpl e0 _) hp hq

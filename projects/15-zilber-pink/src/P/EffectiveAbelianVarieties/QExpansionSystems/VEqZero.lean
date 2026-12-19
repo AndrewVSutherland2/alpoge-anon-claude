@@ -139,7 +139,7 @@ theorem MatrixReduceRelationPhaseData.traceLeR_2 (hP : MatrixIntermediateFieldCo
 
 theorem MatrixReduceRelationPhaseData.vEqZero_2 (hP : MatrixIntermediateFieldCondition_5) (h : MatrixReduceRelationPhaseData N R F) (hM : M ≠ 0) (h₂ : Even M)
     (hN : N ∣ M) (mvPowerSeriesPderiv : Ω ∈ F) {Z : Matrix (Fin g) (Fin g) ℂ} (hZImpl : Z.IsSymm)
-    (isOpenMemTarget : ∀ᶠ t : ℂ in nhds 0, subringMvPolynomial (Ω + t • Z))
+    (argumentInProof_479 : ∀ᶠ t : ℂ in nhds 0, subringMvPolynomial (Ω + t • Z))
     (diff : ∀ b : toLexInProof (Fin g) M, DifferentiableAt ℂ (fun t : ℂ => intermediateFieldInProof (Ω + t • Z) (mvPolynomialEqAeval b)) 0)
     (ne : finsuppMembership N M a χ (γ.phaseInProof Ω) ∘ .inr ∘ .inr ≠ 0) {c : ℂ}
     (hd : ∀ l, HasDerivAt (fun t : ℂ => finsuppMembership N M a χ (γ.phaseInProof (Ω + t • Z)) (.inr (.inr l)))
@@ -148,7 +148,7 @@ theorem MatrixReduceRelationPhaseData.vEqZero_2 (hP : MatrixIntermediateFieldCon
   have hf : DifferentiableAt ℂ (fun t : ℂ => γ.phaseInProof (Ω + t • Z) (mvPolynomialEqAeval b₀) none) 0 := by
     obtain ⟨b, η, -, hb⟩ := γ.phaseEqMul hP hM h₂ (phaseInProof_11 b₀)
     refine ((diff b).const_mul η).congr_of_eventuallyEq ?_
-    filter_upwards [isOpenMemTarget] with t ht
+    filter_upwards [argumentInProof_479] with t ht
     rw [hb _ ht, (hP g _ ht _).1]
   obtain ⟨c', hc'⟩ := existsHasDerivAt_2 (c := c) (b₀ := b₀)
     (f := fun (b : toLexInProof (Fin g) M) (t : ℂ) => γ.phaseInProof (Ω + t • Z) (mvPolynomialEqAeval b) none)
@@ -166,7 +166,7 @@ theorem MatrixReduceRelationPhaseData.vEqZero_2 (hP : MatrixIntermediateFieldCon
     rw [PhaseMapZeroEvenPhaseData.phaseInProof, hj _ h', (hP g _ h' _).1, ← mul_assoc (γ.phase _), inv_mul_cancel_left₀ hu]
   have key := ((hc' b').const_mul (γ.phase (mvPolynomialEqAeval b') * η)⁻¹).congr_of_eventuallyEq
     (f₁ := fun t : ℂ => intermediateFieldInProof (Ω + t • Z) (mvPolynomialEqAeval b)) (by
-      filter_upwards [isOpenMemTarget] with t ht
+      filter_upwards [argumentInProof_479] with t ht
       exact row _ ht)
   convert key using 1
   rw [row Ω (h.pNeEval Ω mvPowerSeriesPderiv), zero_smul, add_zero]

@@ -37,14 +37,14 @@ theorem indicatorGt {J : Set ℝ} (hJImpl : MeasurableSet J) (t : ℝ≥0) :
   rw [coneIdentity_33]; exact measurableConditionGt_3 hJImpl _
 
 theorem matrixEqSubMembership {J : Set ℝ} (hJImpl : MeasurableSet J) {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)}
-    (hZImpl : IsUniformLocal Z) (t subMembership : ℝ≥0) (w : SpecAlgebraicClosureCarrier) :
+    (hZImpl : IsUniformLocal Z) (t argumentInProof_508 : ℝ≥0) (w : SpecAlgebraicClosureCarrier) :
     conePairing (coneRev S n (t • coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0))) Z w)
       (ZeroFreeHalfPlane.Cone.lNeCard S n (fun _ : Fin (r + 1) =>
-        (subMembership * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z) =
-      n * t * subMembership * r * weightInner p (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0)))
+        (argumentInProof_508 * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z) =
+      n * t * argumentInProof_508 * r * weightInner p (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0)))
         (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0))) * (r * (r + 1) / 2) := by
   have hcTImpl : MeasurableConditionCondition n (fun _ : Fin (r + 1) =>
-      (subMembership * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) := fun _ => measurableConditionGt_3 hJImpl _
+      (argumentInProof_508 * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) := fun _ => measurableConditionGt_3 hJImpl _
   rw [← coneIdentity_7 S hcTImpl (fun _ => rfl) hZImpl w, matrixIdentity_32 S (indicatorGt hJImpl t) hcTImpl hZImpl]
   unfold coneInProof_3
   simp only [coneIdentity_33, coneEqRange, NNReal.coe_mul, NNReal.coe_natCast]
@@ -53,12 +53,12 @@ theorem matrixEqSubMembership {J : Set ℝ} (hJImpl : MeasurableSet J) {Z : Mixe
   ring
 
 theorem matrixEqSubMembership_2 {J : Set ℝ} (hJImpl : MeasurableSet J) {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)}
-    (hZImpl : IsUniformLocal Z) (subMembership : ℝ≥0) :
+    (hZImpl : IsUniformLocal Z) (argumentInProof_508 : ℝ≥0) :
     conePairing (ZeroFreeHalfPlane.Cone.lNeCard S n (fun _ : Fin (r + 1) =>
-             (subMembership * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z)
+             (argumentInProof_508 * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z)
       (ZeroFreeHalfPlane.Cone.lNeCard S n (fun _ : Fin (r + 1) =>
-        (subMembership * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z) =
-      (r + 1) * (n * (((r : ℝ) * subMembership) ^ 2 * weightInner p (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0)))
+        (argumentInProof_508 * r) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) Z) =
+      (r + 1) * (n * (((r : ℝ) * argumentInProof_508) ^ 2 * weightInner p (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0)))
         (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0))))) := by
   rw [ZeroFreeHalfPlane.Cone.matrixEqSum S (fun _ => measurableConditionGt_3 hJImpl _) (fun _ => measurableConditionGt_3 hJImpl _) hZImpl]
   simp only [coneEqRange, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
@@ -66,22 +66,22 @@ theorem matrixEqSubMembership_2 {J : Set ℝ} (hJImpl : MeasurableSet J) {Z : Mi
   ring
 
 theorem subMembershipLeLog_2 (hW : ZeroFreeHalfPlane.IooCondition) (hn : 1 ≤ n) (hp : 7 ≤ p)
-    {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) {subMembership : ℝ≥0} {J : Set ℝ}
-    (hJImpl : MeasurableSet J) (hJSubsetIci : J ⊆ Set.Ici (2 * (subMembership : ℝ)) ∩ windowRange p) {Δ : Type} {Z' : MixedSampleSpace → Δ}
+    {Z : MixedSampleSpace → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) {argumentInProof_508 : ℝ≥0} {J : Set ℝ}
+    (hJImpl : MeasurableSet J) (hJSubsetIci : J ⊆ Set.Ici (2 * (argumentInProof_508 : ℝ)) ∩ windowRange p) {Δ : Type} {Z' : MixedSampleSpace → Δ}
     (indepInProof_43 : Indep Z Z') {y : OnePoint (ZMod p) → W.M.F} (hy : ∀ v ∈ onePointZMod_16 p, IsFixedByStabilizer Z' (y v))
     (s : OnePoint (ZMod p)) :
-    radius (fibZMod p (onePointZMod_16 p) (fun x => coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) •
+    radius (fibZMod p (onePointZMod_16 p) (fun x => coneRev S n ((argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal) •
             coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0))) Z (mulEqZero (idealInclusion_2 p x)) ⊞₂ y x) s) ^ 2 ≤
-      n * ((r + 1) * r ^ 2 * Real.log p + (r + 1) * ((r : ℝ) * subMembership) ^ 2 *
+      n * ((r + 1) * r ^ 2 * Real.log p + (r + 1) * ((r : ℝ) * argumentInProof_508) ^ 2 *
         weightInner p (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0))) (ZeroFreeHalfPlane.aevalEqRange p (J.indicator fun _ => (1 : ℝ≥0)))) +
       radius (fibZMod p (onePointZMod_16 p) y s) ^ 2 := by
   classical
   have h := coneRevLeRange S hW hn hZImpl indepInProof_43 (onePointZMod_16 p)
-    (fun x => (subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0)))
+    (fun x => (argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal) • ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0)))
     (fun _ => 0) (fun _ => measurableConditionGt_3 hJImpl _) (fun _ => measurableCondition_21) (onePoint_19 p) idealInclusionEqX_2 hy s
-  have hEqImpl : fibZMod p (onePointZMod_16 p) (fun x => coneRev S n ((subMembership * (coeffGt (idealInclusion_2 p x)).toNNReal) •
+  have hEqImpl : fibZMod p (onePointZMod_16 p) (fun x => coneRev S n ((argumentInProof_508 * (coeffGt (idealInclusion_2 p x)).toNNReal) •
         coneInProof_6 r n (J.indicator fun _ => (1 : ℝ≥0))) Z (mulEqZero (idealInclusion_2 p x)) ⊞₂ y x) s =
-      fibZMod p (onePointZMod_16 p) (fun v => coneRev S n (affineProfileNsmul r ((subMembership * (coeffGt (idealInclusion_2 p v)).toNNReal) •
+      fibZMod p (onePointZMod_16 p) (fun v => coneRev S n (affineProfileNsmul r ((argumentInProof_508 * (coeffGt (idealInclusion_2 p v)).toNNReal) •
         ZeroFreeHalfPlane.Cone.coneInProof_2 n (J.indicator fun _ => (1 : ℝ≥0))) 0) Z (onePoint_19 p v) ⊞₂ y v) s := by
     refine memMapInvFunEq (fun x hx => ?_) _
     rw [onePoint_19, if_pos hx, ← coneIdentity_98]

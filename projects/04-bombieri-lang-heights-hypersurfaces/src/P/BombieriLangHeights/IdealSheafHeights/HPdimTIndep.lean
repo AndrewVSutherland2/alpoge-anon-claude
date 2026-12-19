@@ -107,7 +107,7 @@ theorem hPdimTIndep : LiftLiftConditionCondition_10 := by
     rw [← Set.toFinset_card, ← Set.ncard_eq_toFinset_card']
     exact hSc
   let ι := {u : Fin P.n → S // P.matrixDet (fun l => (u l : P.K)) ≠ 0} × Fin n
-  let evalEqZero_3 : ι → P.K := fun j => b j.2 * P.matrixDet (fun l => (j.1.1 l : P.K)) ^ e
+  let argumentInProof_464 : ι → P.K := fun j => b j.2 * P.matrixDet (fun l => (j.1.1 l : P.K)) ^ e
   let g₁ := G^[6] g
   have hLeTransIdentity_15 : g ≤ g₁ := hG.le_iterate 6 g
   have hPowEqIterateSuccApply : G g₁ ≤ G' g := liftInProof_39.le (i := 7) (Function.iterate_succ_apply' G 6 g).ge (by norm_num)
@@ -123,14 +123,14 @@ theorem hPdimTIndep : LiftLiftConditionCondition_10 := by
   have hFtImpl : E.FamImpl g₁ t :=
     ⟨show Fintype.card (Fin P.n) ≤ g₁ by simpa using hnPImpl.trans hLeTransIdentity_15, by simpa using hs.trans hLeTransIdentity_15,
       fun l => algOfSize_4 hLeTransIdentity_15 (ht l)⟩
-  have hFc : E.FamImpl g₁ evalEqZero_3 :=
+  have hFc : E.FamImpl g₁ argumentInProof_464 :=
     ⟨show Fintype.card (Fin P.n) ≤ g₁ by simpa using hnPImpl.trans hLeTransIdentity_15, hcard, fun j => (hsize j.1.1 j.2).2⟩
-  have hvalImpl : ∀ O : ValuationSubring E.K, ArithmeticCondition_2 O t → ∃ j, 1 ≤ O.valuation (evalEqZero_3 j) := by
+  have hvalImpl : ∀ O : ValuationSubring E.K, ArithmeticCondition_2 O t → ∃ j, 1 ≤ O.valuation (argumentInProof_464 j) := by
     intro O hO
     obtain ⟨u, i, hu, hJ0Impl, h1⟩ := hDF g P T s n e t b hP hT he ht hb hb0Impl hdivImpl O hO
     exact ⟨(⟨fun l => ⟨u l, hu l⟩, hJ0Impl⟩, i), h1⟩
   have hgen : AlgOfSizeCondition (G g₁) E.y z := fun f hf => hz f (algOfSize_4 hPowEqIterateSuccApply hf)
-  obtain ⟨⟨⟨u, hJ0Impl⟩, i⟩, hj⟩ := hPdimT E g₁ (Fin s) ι t evalEqZero_3 hFtImpl hFc hvalImpl F z w hgen
+  obtain ⟨⟨⟨u, hJ0Impl⟩, i⟩, hj⟩ := hPdimT E g₁ (Fin s) ι t argumentInProof_464 hFtImpl hFc hvalImpl F z w hgen
     fun l => (hw l).trans (boundBound_5 hPL w hLeTransIdentity_15)
   have hGG' : G g ≤ G' g := liftInProof_39.le (i := 1) (by rw [Function.iterate_one]) (by norm_num)
   refine ⟨fun l => (u l : P.K), i, fun l => algOfSize_4 hGG' (u l).2, hJ0Impl, ?_⟩

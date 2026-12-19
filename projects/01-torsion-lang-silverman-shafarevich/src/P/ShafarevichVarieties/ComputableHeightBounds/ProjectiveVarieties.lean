@@ -19,7 +19,7 @@ theorem ProjectiveVarieties.E.projectiveVarieties_40 : ProjectiveVarieties.Crame
   intro _ e
   obtain ⟨ofNatCond, h4, CharZeroIsAlgClosedCondition_2⟩ := e.searchInProof_9
   have matrixInProof_23 := e.searchInProof
-  have fromBlocksIdentity := e.searchInProof_2
+  have argumentInProof_473 := e.searchInProof_2
   have ad : ∀ {f g : ℕ → ℕ}, Computable f → Computable g → Computable fun σ => f σ + g σ := fun a b => ((matrixInProof_23 _ _).2 a b).1
   have mu : ∀ {f g : ℕ → ℕ}, Computable f → Computable g → Computable fun σ => f σ * g σ := fun a b => ((matrixInProof_23 _ _).2 a b).2.1
   have i0 : Computable fun σ : ℕ => σ := Computable.id
@@ -45,14 +45,14 @@ theorem ProjectiveVarieties.E.projectiveVarieties_40 : ProjectiveVarieties.Crame
     exact Nat.mul_le_mul_right _ (dl.trans ((Nat.pow_le_pow_left (Nat.succ_le_succ hKeyIdentity_3) _).trans
       (Nat.pow_le_pow_right (Nat.succ_pos _) (Nat.mul_le_mul hComputable_15 hComputable_15))))
   generalize (σ + 1) ^ (σ * σ) = m at continuousLinearMapProj_2 ⊢
-  have analyticAtInProof := (fromBlocksIdentity 0 0 _ 0 0 H H r1 H0).1
+  have analyticAtInProof := (argumentInProof_473 0 0 _ 0 0 H H r1 H0).1
   have s2 : ∀ i, CardNatAbsCondition (valuationLePow 0 (finrank ℚ K) H) ((algebraMap K L ∘ τ) i) := fun i => mono analyticAtInProof
     ⟨(sz i).1.imp fun c q => ⟨q.1, q.2.1, by
       have := q.2.2.algebraMap (B := L)
       rwa [map_mul, map_natCast] at this⟩, fun j => (sz i).2 (j.comp (algebraMap K L))⟩
   refine ⟨L, inferInstance, inferInstance, inferInstance, u, continuousLinearMapProj_2.trans (Nat.mul_le_mul_right _ (Nat.le_add_left _ _)), fun α => ?_⟩
-  refine mono (((fromBlocksIdentity (ofNatCond σ) _ _ _ m H H r1 H0).2.2.2.2.2.2.1 continuousLinearMapProj_2).1.trans
-      ((fromBlocksIdentity _ _ _ _ 0 H H r1 H0).2.2.1 (Nat.le_add_right _ _) le_rfl le_rfl))
+  refine mono (((argumentInProof_473 (ofNatCond σ) _ _ _ m H H r1 H0).2.2.2.2.2.2.1 continuousLinearMapProj_2).1.trans
+      ((argumentInProof_473 _ _ _ _ 0 H H r1 H0).2.2.1 (Nat.le_add_right _ _) le_rfl le_rfl))
     (CharZeroIsAlgClosedCondition_2 σ k hKeyIdentity_3 p hPowEqMapPow_2 L _ _ _ (H0.trans analyticAtInProof) s2 (((e.transfer _ L ℂ ψ 0 k 0 (algebraMap K L ∘ τ)).1 _).1 ?_))
   have q := ac α
   rw [← map_map, ProjectiveVarieties.E.PolynomialIsAlgebraicCondition.projectiveVarietiesIdentity_2, coeff_map] at q

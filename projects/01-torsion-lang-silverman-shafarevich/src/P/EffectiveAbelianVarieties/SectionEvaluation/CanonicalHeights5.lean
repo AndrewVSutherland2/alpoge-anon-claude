@@ -35,10 +35,10 @@ theorem detIdentity_2 [NumberField K] (hε : ∀ t, e (ε t) = ex t) (d : AllDat
   have modelInProof_4 : ε (1 / 8) ∈ K₂ := by
     rw [show (1 / 8 : ℚ) = n * (1 / (8 * n)) by field_simp, finrankEqSubmodule hε]
     exact pow_mem (le₂ hζ) n
-  have aevalEqZero : ε (1 / n) ∈ K₂ := by
+  have argumentInProof_447 : ε (1 / n) ∈ K₂ := by
     rw [show (1 / n : ℚ) = (8 : ℕ) * (1 / (8 * n)) by push_cast; field_simp, finrankEqSubmodule hε]
     exact pow_mem (le₂ hζ) 8
-  exact ⟨K₂, i, le₁.trans le₂, logSubmatrixDet.trans (Nat.mul_le_mul_left _ logInProof_16), fun γ => ⟨(hSpecMapEqCover (AlgebraicNumberSetting.finrankBound le₂ γ)).1 γ.2, γ.2 _ modelInProof_4⟩, aevalEqZero,
+  exact ⟨K₂, i, le₁.trans le₂, logSubmatrixDet.trans (Nat.mul_le_mul_left _ logInProof_16), fun γ => ⟨(hSpecMapEqCover (AlgebraicNumberSetting.finrankBound le₂ γ)).1 γ.2, γ.2 _ modelInProof_4⟩, argumentInProof_447,
     fun γ a b => (hSpecMapEqCover ⟨γ.1, hSpecMapEqCover_2 γ (b _ one)⟩).2 a⟩
 
 theorem subMembership {X : _root_.ThetaConstants.Ab M e ε (Fin g)} {π : ZmultiplesCarrier (Fin g) →+ AllData.MatrixMvPolynomialMatrixZeroLocus A} {W : Matrix (Fin h) (Fin h) ℂ}

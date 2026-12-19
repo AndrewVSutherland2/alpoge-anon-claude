@@ -46,9 +46,9 @@ private theorem hcEqDivIff_2 {C T n z U A c B1Impl B2Impl StarIdentityConstantCo
     _ ≤ (C * T + T / 2) / z := by gcongr
     _ = (C + 1 / 2) * (1 / z) * T := by field_simp
 
-private theorem addBound_465 {n B1Impl B2Impl oneLeMulOfOneLeOfOneLe_2 lE mvPolynomialBound_2 N T logLeNatAbs ℓ lx : ℝ} (hB1 : B1Impl ≤ oneLeMulOfOneLeOfOneLe_2 * mvPolynomialBound_2)
+private theorem addBound_465 {n B1Impl B2Impl oneLeMulOfOneLeOfOneLe_2 lE mvPolynomialBound_2 N T argumentInProof_481 ℓ lx : ℝ} (hB1 : B1Impl ≤ oneLeMulOfOneLeOfOneLe_2 * mvPolynomialBound_2)
     (hN : N = oneLeMulOfOneLeOfOneLe_2 * n) (hn : 0 ≤ n) (hsx : 31 ≤ mvPolynomialBound_2) (hNBound_4 : 0 ≤ N)
-    (hB2 : B2Impl * logLeNatAbs ≤ lE) (hdisc : n * lE ≤ ℓ) (hValueNonneg_130 : 0 ≤ B2Impl) (hlg : 0.69 < logLeNatAbs)
+    (hB2 : B2Impl * argumentInProof_481 ≤ lE) (hdisc : n * lE ≤ ℓ) (hValueNonneg_130 : 0 ≤ B2Impl) (hlg : 0.69 < argumentInProof_481)
     (hℓ : 0 ≤ ℓ) (hLogLeLx : 6.2 ≤ lx) (hT : T = mvPolynomialBound_2 * (ℓ + N * lx)) :
     n * B1Impl + n * B2Impl ≤ T / 2 := by
   have h1 : n * B1Impl ≤ mvPolynomialBound_2 * N := by rw [hN]; nlinarith

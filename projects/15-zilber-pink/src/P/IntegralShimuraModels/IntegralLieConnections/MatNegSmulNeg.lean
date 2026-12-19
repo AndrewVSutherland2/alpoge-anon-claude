@@ -163,14 +163,14 @@ theorem powerSeriesExpand [Fintype κ] (a : κ → μ.M) (h : ∀ j, a j ∈ μ.
       exact Subalgebra.mul_mem _ (continuousLinearMapInProof j) (Subalgebra.prod_mem _ fun i _ => g1 i)
   choose r cf v e using fun j => Submodule.mem_span_set'.1 (s j)
   choose f f1 f2 using fun j l => (v j l).2
-  have coeffEqSupport : ∀ q : AlgebraicNumbersImpl, ∃ f : L, ψ f = elimInProof_8 q := fun q => by
+  have argumentInProof_455 : ∀ q : AlgebraicNumbersImpl, ∃ f : L, ψ f = elimInProof_8 q := fun q => by
     obtain ⟨f, p⟩ := (T.rangeIff _).2 ⟨0, algebraMap AlgebraicNumbersImpl _ q, algebraMap AlgebraicNumbersImpl _ 1, matrixAlgebraMap _, matrixAlgebraMap _, rfl⟩
     have : ∀ x, Val m.Γ x f q := fun x => ⟨0, _, fun g _ => (T.ρ g).commutes q, _, fun g _ => (T.ρ g).commutes 1, matrixAlgebraMap _,
       matrixAlgebraMap _, by simp, by simp [p], by simp⟩
     refine ⟨⟨f, (hL f).2 ⟨_, this x⟩⟩, (aIdentity_109 fun y p _ => ?_).symm⟩
     obtain ⟨x, rfl⟩ := o.im.1.ge p
     exact (subringInProof_10.const (μ := μ) p _).2.symm ▸ (prodEqZero.val _ _ _).1 (valInProof_2 (this x))
-  choose u hu using coeffEqSupport
+  choose u hu using argumentInProof_455
   let W := Submodule.span AlgebraicNumbersImpl (Set.range fun p : Σ j, Fin (r j) => cf p.1 p.2)
   have : Module.Finite AlgebraicNumbersImpl W := .span_of_finite _ (Set.finite_range _)
   let β := Module.finBasis AlgebraicNumbersImpl W

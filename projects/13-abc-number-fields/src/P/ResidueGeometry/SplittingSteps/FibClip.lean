@@ -72,14 +72,14 @@ theorem existsRootLam {K : Type} [Field K] [Infinite K] {M : FiniteMassSubmodule
       ∀ s : ℤ, dist (L.evalIdentity_14 (s : K) χ) (Φ s) ≤ τ + 1 + β := by
   have pos : (0 : ℝ) < k := by exact_mod_cast hk
   set D := dataInProof_5 _ hc R fun v : Fin k => Φ (v : ℕ)
-  have dEqAdd : (D.sumR : ℝ) = k * R := by simp [BinaryForms.Data.sumR, D, dataInProof_5]
+  have argumentInProof_457 : (D.sumR : ℝ) = k * R := by simp [BinaryForms.Data.sumR, D, dataInProof_5]
   obtain ⟨h, fib, range, fin, dg⟩ := toRealDistinct_2 L D
   refine ⟨(k : ℝ≥0)⁻¹ • h, ?_, ?_, ?_, fun s => ?_⟩
-  · simpa [dEqAdd, pos.ne'] using range.smul (k : ℝ≥0)⁻¹
+  · simpa [argumentInProof_457, pos.ne'] using range.smul (k : ℝ≥0)⁻¹
   · rw [L.mulIdentity_109]
     exact ENNReal.mul_ne_top ENNReal.coe_ne_top fin
   · rw [L.mulIdentity_109, ENNReal.toReal_mul, ENNReal.coe_toReal, NNReal.coe_inv, NNReal.coe_natCast, inv_mul_le_iff₀ pos]
-    exact dg.trans_eq (by rw [dEqAdd]; ring)
+    exact dg.trans_eq (by rw [argumentInProof_457]; ring)
   · have evalBoundInProof : dist (hZImpl p (fun v : Fin k => (v : ℕ)) D.z s) (hZImpl p (fun v : Fin k => (v : ℕ)) (fun v => Φ (v : ℕ)) s) ≤
         k * (τ + 1) := by
       refine (distBound_19 p hc _ _ s).trans ((Finset.sum_le_card_nsmul _ _ (τ + 1) fun v _ => ?_).trans_eq

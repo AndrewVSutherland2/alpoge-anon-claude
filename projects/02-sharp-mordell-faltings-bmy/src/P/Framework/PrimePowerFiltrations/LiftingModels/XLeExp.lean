@@ -49,8 +49,8 @@ theorem succCondition_2 {a : VectorModPow p j} (ha : reduceModP a ≠ 0) : O.Z.S
   · obtain ⟨n, hn, ha'⟩ := ((AtTopSubgroupZModCondition.finsuppEqZero_2 hφ).and (supportSubsetRange_2 a)).exists
     have one : stableGL.ActsBelow (1 : stableGLModPow p j) n :=
       ⟨fun _ _ => rfl, fun k hk => Finsupp.support_single_subset.trans (by simpa using hk)⟩
-    obtain ⟨topInProof, -, -, -, comapBound⟩ := supportSubsetRange h hG one
-    have e := (topInProof.sEqStep _).1 (comapBound a ha ha')
+    obtain ⟨argumentInProof_516, -, -, -, comapBound⟩ := supportSubsetRange h hG one
+    have e := (argumentInProof_516.sEqStep _).1 (comapBound a ha ha')
     have e₁ : conePairing (G.up (j + 1) (evenForm a)) (Vf G n) = j * windowMass η := by rw [matrixIdentity, Vf, matrixEqMul_3 h hG le_rfl ha ha']
     have e₂ : conePairing (G.up (j + 1) (evenForm a)) (subspaceFiltration G (LinearMap.ker φ ⊓ coordSubspace p n) n) = j * windowMass η := by
       rw [matrixIdentity, matrixEqMul_3 h hG inf_le_right ha ha']
@@ -95,13 +95,13 @@ theorem rLeMatrix_2 (g : stableGLModPow p j) (i : ℕ) {u : W.M.F} {r : ℝ}
 
 theorem finrankIdentityEqZero (g : stableGLModPow p j) (i : ℕ) : L2Filtration.IsOpposite (O.G' (column g i)) (O.lowRange g i) ∧
     ∀ u, (matrixZModSubgroupZMod evenEmbedding g i).InvSmulStepsMemDisjointStepClosure W u → L2Filtration.PairingsCancelOnSteps (O.G' (column g i)) (O.lowRange g i) (O.embed u) ∧ conePairing (O.G' (column g i)) (O.embed u) = 0 := by
-  have topInProof := O.finrankIdentityLowRange_2 h hG g i
-  refine ⟨topInProof, fun u hu => ?_⟩
+  have argumentInProof_516 := O.finrankIdentityLowRange_2 h hG g i
+  refine ⟨argumentInProof_516, fun u hu => ?_⟩
   have hG' := matrixConditionSubmoduleZMod h hG (zModNeZero g i)
   have h₁ : 0 ≤ conePairing (O.G' (column g i)) (O.embed u) := (matrixEqZero_8 hG'.1 (subringInProof_62 hG'.2) hu).ge.trans (O.matrixBound_8 _ _)
   have h₂ := O.rLeMatrix_2 h hG g i ((matrixIdentity_132 h hG hu).mono fun _ hn => (sub_eq_zero.2 hn.2).ge)
-  have h₃ := topInProof.matrixNonpos (O.embed u)
-  rw [topInProof.sEqStep, matrixIdentity (O.G' _)] at *
+  have h₃ := argumentInProof_516.matrixNonpos (O.embed u)
+  rw [argumentInProof_516.sEqStep, matrixIdentity (O.G' _)] at *
   constructor <;> linarith
 
 theorem xLeExp {a : VectorModPow p j} (ha : reduceModP a ≠ 0) : O.embed (lowDigitExtension G (evenForm a)) = O.G' a ⊞₂ O.Z.F 1 (reduceModP a) := by

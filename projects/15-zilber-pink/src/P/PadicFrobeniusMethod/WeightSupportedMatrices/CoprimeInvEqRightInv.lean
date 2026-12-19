@@ -148,7 +148,7 @@ theorem existsAlgebraicNumbers (h : DenEqvCondition D D d α) (u : k ∈ submodu
     obtain ⟨γ, v, e⟩ := u (∏ r, m r) (Finset.prod_pos fun r _ => m0 r) (Nat.Coprime.prod_left fun r _ => matrixInProof_8 r)
     exact z _ γ v rfl (normIff_2.2 fun q => (normIff_2.1 e q).mono (oneDivisibility q (Finset.dvd_prod_of_mem _ (Finset.mem_univ _))))
   obtain ⟨γ, v, rfl, -⟩ := hr 1 one_pos (Nat.coprime_one_left p)
-  obtain ⟨d', d0, supportEqUpdate, -, totalDegreeIffEval⟩ := zMemRange (p := p) mvPolynomialIsHomogeneous h.1
+  obtain ⟨d', d0, supportEqUpdate, -, argumentInProof_518⟩ := zMemRange (p := p) mvPolynomialIsHomogeneous h.1
   refine ⟨γ, v, matrixInProof_10 p α⁻¹ * (matrixInProof_10 p (algebraMapIffMul γ⁻¹) * k) * matrixInProof_10 p α, fun M m c => ?_, by
     rw [← mul_assoc, ← mul_assoc, ← mul_assoc, ← matrixIdentity_17, ← matrixIdentity_17, mul_assoc _ α, mulEqOne_3 h, mul_one, ← invEqRightInvMemPtsEq, mulEqOne_3 (subMembershipAddIff v), matrixIdentity_22,
       one_mul]⟩
@@ -160,7 +160,7 @@ theorem existsAlgebraicNumbers (h : DenEqvCondition D D d α) (u : k ∈ submodu
   rw [g, matrixIdentity_17, matrixIdentity_17, mulIdentity_35, matrixIdentity_17, ← sub_mul, ← mul_sub, ← mul_sub]
   have := (valuePos_20 q h.1).ne'
   exact (((matrixInProof_229 (addIff h)).mul ((matrixInProof_127 γ⁻¹).mul (normIff_2.1 e' q) one_pos.le (norm_nonneg _)) (by positivity) (by positivity)).mul
-    (matrixInProof_229 h) (by positivity) (by positivity)).mono (le_of_eq (by rw [Nat.cast_mul, Nat.cast_pow, norm_mul, norm_pow, totalDegreeIffEval]; field_simp))
+    (matrixInProof_229 h) (by positivity) (by positivity)).mono (le_of_eq (by rw [Nat.cast_mul, Nat.cast_pow, norm_mul, norm_pow, argumentInProof_518]; field_simp))
 theorem mulMemSubgroupZMod (h : a ∈ subgroupZMod D p) (h' : b ∈ subgroupZMod D p) : a * b ∈ subgroupZMod D p := by
   obtain ⟨d, α, k, h1, rfl, h2⟩ := h
   obtain ⟨d', β, k', g1, rfl, g2⟩ := h'

@@ -185,9 +185,9 @@ private theorem addIdentity_872 {a : Action (eventuallyFixingGL p) M} (X : Point
     by_contra h
     simpa using hi (Finsupp.mem_support_iff.2 h)
   have hNeInProof : coordFunctional p i (e p i) ≠ 0 := by simp
-  have topInProof := X.valueEqZero_32 (eventuallyGtAtTopMono i) hNeInProof
+  have argumentInProof_516 := X.valueEqZero_32 (eventuallyGtAtTopMono i) hNeInProof
   rw [X.addIdentity_303 (linearIndependentZMod_12 h₀ hi)]
-  exact (ConePairingsCancelAt.equivEqZero topInProof ((topInProof.sEqStep _).1 (X.topConstSmul.impTopSmulEq (eventuallyGtAtTopMono i) hNeInProof h₀ (.inl hd)))).symm
+  exact (ConePairingsCancelAt.equivEqZero argumentInProof_516 ((argumentInProof_516.sEqStep _).1 (X.topConstSmul.impTopSmulEq (eventuallyGtAtTopMono i) hNeInProof h₀ (.inl hd)))).symm
 
 namespace ClosedIsClosedSmulMemSpanPairData
 variable {𝒦 : Set (M.F × N.F)} (spanInProof_19 : ClosedIsClosedSmulMemSpanPairData p 𝒦) {a : Action (eventuallyFixingGL p) M} {b : Action (eventuallyFixingGL p) N}

@@ -108,17 +108,17 @@ theorem logLeCard (hp : 37 ≤ p) (h : CoreMatrixZModSubringQParamData c m₀ N�
     (posLog_pow _ _)).trans_le (mul_le_mul_of_nonneg_right (toNatLeCard_2 H y1Impl hy hψ (mem_Icc.1 hk).1 hx) (factorialIdentity_2 x)))))))).trans ?_
   have b1Impl : 1 ≤ p / √y := (one_le_div (by positivity)).2 s2
   have b2Impl : p / √y ≤ p := div_le_self (by positivity) s1
-  have logLeNatAbs : ∀ b : ℝ, 1 ≤ b → b ≤ p * p → 10 ^ 5 * (20 * b ^ 2 * log (2 * b)) ≤ b ^ 2 * (6 * 10 ^ 6 * log p) := fun b u v => by
+  have argumentInProof_481 : ∀ b : ℝ, 1 ≤ b → b ≤ p * p → 10 ^ 5 * (20 * b ^ 2 * log (2 * b)) ≤ b ^ 2 * (6 * 10 ^ 6 * log p) := fun b u v => by
     have := log_le_log (by positivity) (show 2 * b ≤ p ^ 3 by nlinarith)
     rw [log_pow] at this
     push_cast at this
     linarith [mul_le_mul_of_nonneg_left this (sq_nonneg b)]
   have y0Impl : (0 : ℝ) < y := Nat.cast_pos.2 y1Impl
-  have t1 := mul_le_mul_of_nonneg_left ((iccLeLog_9 hτ hw s1 m₀).trans ((logLeNatAbs _ s1 (by nlinarith)).trans (mul_le_mul_of_nonneg_right
+  have t1 := mul_le_mul_of_nonneg_left ((iccLeLog_9 hτ hw s1 m₀).trans ((argumentInProof_481 _ s1 (by nlinarith)).trans (mul_le_mul_of_nonneg_right
     ((sq_sqrt y0Impl.le).trans_le (show (y : ℝ) ≤ p ^ (4 - i) by exact_mod_cast hy)) (by positivity)))) (show 0 ≤ 4 / (p : ℝ) ^ (4 - i) by positivity)
-  have t2 := mul_le_mul_of_nonneg_left ((iccLeLog_9 hτ hw (b := p * (p / √y)) (by nlinarith) m₀).trans (logLeNatAbs _ (by nlinarith) (by gcongr)))
+  have t2 := mul_le_mul_of_nonneg_left ((iccLeLog_9 hτ hw (b := p * (p / √y)) (by nlinarith) m₀).trans (argumentInProof_481 _ (by nlinarith) (by gcongr)))
     (show 0 ≤ 4 * y / (p : ℝ) ^ 4 by positivity)
-  have t3Impl := mul_le_mul_of_nonneg_left ((iccLeLog hτ hw hL b1Impl m₀).trans (mul_le_mul_of_nonneg_left (logLeNatAbs _ b1Impl (by nlinarith))
+  have t3Impl := mul_le_mul_of_nonneg_left ((iccLeLog hτ hw hL b1Impl m₀).trans (mul_le_mul_of_nonneg_left (argumentInProof_481 _ b1Impl (by nlinarith))
     (by positivity))) (show 0 ≤ 2 * y / (p : ℝ) ^ 3 by positivity)
   have t := mul_le_mul_of_nonneg_left (add_le_add (add_le_add (add_le_add (t1.trans_eq (c := 24 * 10 ^ 6 * log p) (by field_simp; ring))
     (t2.trans_eq (c := 24 * 10 ^ 6 * log p) (by rw [mul_pow, div_pow, sq_sqrt y0Impl.le]; field_simp; ring)))

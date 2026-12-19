@@ -20,11 +20,11 @@ theorem DenseClosureNullContinuousWithinAt.existsEqOn (sh : FderivMvPolynomialCo
   exact ContinuousWithinAt.closure_le (h.dense hx) ((c₁ x hx).mono h.valuationCondition_3) ((c₂ x hx).mono h.valuationCondition_3)
     fun y hy => by rw [hGf hy]; exact hC y hy
 
-theorem DenseClosureNullContinuousWithinAt.dimIdentity_15 (sh : FderivMvPolynomialCondition) (measureInProof_2 : TopologicalSpaceT2SpaceCondition) (rem : SpaceIsOpenCondition_6) (h : DenseClosureNullContinuousWithinAt Y Z J)
+theorem DenseClosureNullContinuousWithinAt.dimIdentity_15 (sh : FderivMvPolynomialCondition) (argumentInProof_487 : TopologicalSpaceT2SpaceCondition) (rem : SpaceIsOpenCondition_6) (h : DenseClosureNullContinuousWithinAt Y Z J)
     (hφ : ContinuousOn φ Y.Ω) : dim (Z.isBoundedAtImInftyGtModularForm φ) = dim (Y.isBoundedAtImInftyGtModularForm φ) := by
   have on : ∀ g : X → ℂ, EqOn g (g * Z.Ω.indicator 1) Z.Ω := fun g x hx => by simp [hx]
   have off : ∀ g : X → ℂ, ∀ x ∉ Z.Ω, (g * Z.Ω.indicator 1 : X → ℂ) x = 0 := fun g x hx => by simp [hx]
-  refine dimIdentity_11 (Z.Ω.indicator 1) ((measureInProof_2 n X Y h.left).2.2.1 φ) (Subset.antisymm ?_ fun f hf => ?_) ?_
+  refine dimIdentity_11 (Z.Ω.indicator 1) ((argumentInProof_487 n X Y h.left).2.2.1 φ) (Subset.antisymm ?_ fun f hf => ?_) ?_
   · rintro _ ⟨g, ⟨hg, -, C, hC⟩, rfl⟩
     exact ⟨arithmeticOrder_3 (h.differentiableAtGtTop hg) (on g), off g, C, fun x hx => by simpa [hx] using hC x (h.valuationCondition_3 hx)⟩
   · obtain ⟨g, hg, e⟩ := h.existsEqOn sh rem hφ hf

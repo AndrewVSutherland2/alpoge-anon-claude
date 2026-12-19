@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.PadicFrobenius.hInlGt
 open Matrix
 
-section CoordinateDegreeAtMost
+section Auxiliary
 variable {W : Type} [CommRing W]
 open Polynomial
 def jjImpl (W : Type) [CommRing W] : W[X] →+* MvPowerSeries (Fin 1) W := eval₂RingHom MvPowerSeries.C (MvPowerSeries.X 0)
@@ -84,7 +84,7 @@ theorem matrixAdjugate (a : ∀ i j, matrixInProof_16 d (M i j)) (i j) : matrixI
   exacts [by simpa using matrixMvPowerSeries 1, by simpa using matrixMvPowerSeries 0, a u v]
 theorem matrixIffNatDegree_2 {q : W[X]} : matrixInProof_16 d (jjImpl W q) ↔ q.natDegree ≤ d := ⟨fun h => natDegree_le_iff_coeff_eq_zero.2 fun j a => by
   simpa [mvPowerSeriesEqCoeff] using botIffIntermediateField.1 h (Finsupp.single 0 j) (by simpa using a), fun h => ⟨q, h, rfl⟩⟩
-end CoordinateDegreeAtMost
+end Auxiliary
 
 theorem mvPolynomialDistinct_4 {k : Type} [Field k] {n : ℕ} (S : Fin n → Prop) [DecidablePred S] {d : Fin n → k} {P g κ κ' : Matrix (Fin n) (Fin n) k}
     (hP : P = diagonal fun i => if S i then 1 else 0) (hg : IsUnit g.det) (h : IsUnit κ.det) (h' : IsUnit κ'.det)

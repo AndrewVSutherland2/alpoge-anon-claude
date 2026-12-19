@@ -136,9 +136,9 @@ theorem fixMatrixIdentity (f : e.w.ValuationValuationSubringCondition τ ∨ e.w
     obtain rfl := matrixIdentity_52 (aEqB_35 h3 j.1 ((matrixIdentity_451 h3 s l l₁).trans q.symm))
     exact e.matrixInProof_50.sg τ τ' f co c m c' m' d α _ x x₁ y y' w w₁ E E₁ E' E₁' k hk o o₁ h h₁ s
   rintro M m c y y' z z' u v ⟨-, w, h, l⟩ ⟨-, w', h', l'⟩ q s
-  obtain ⟨a, measureInProof_2, x, E, o⟩ := e.matrixInProof_50.cover M y c (powZeroInProof s)
+  obtain ⟨a, argumentInProof_487, x, E, o⟩ := e.matrixInProof_50.cover M y c (powZeroInProof s)
   obtain ⟨x', E', o', n⟩ := existsSubring_2 o s
-  obtain ⟨b, -, ι, -, -, t⟩ := e.matrixInProof_50.sig τ τ' _ y y' w f co h a measureInProof_2
+  obtain ⟨b, -, ι, -, -, t⟩ := e.matrixInProof_50.sig τ τ' _ y y' w f co h a argumentInProof_487
   have m' : 0 < 3 * M := by omega
   have c' := (c3Impl h3).mul_left c
   obtain ⟨_, r⟩ := t x y E y' w o h (expSymIffCastRingHom_3.2 rfl)

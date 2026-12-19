@@ -76,7 +76,7 @@ theorem valuationSubringRingHom (k : InrGtFlowData) {s N n d a b : ℕ} {K : Typ
     have := (IsUnit.mk0 _ hI).map ψ
     rwa [ψ.map_det] at this
 
-theorem aevalEqMove_2 (k : InrGtFlowData) (existsCastSubmatrix : ValuationSubringAevalCondition_3) {s N n d a b : ℕ} {K : Type} [Field K] {F : LieSubmoduleSubmoduleCondition_2 s N K}
+theorem aevalEqMove_2 (k : InrGtFlowData) (argumentInProof_466 : ValuationSubringAevalCondition_3) {s N n d a b : ℕ} {K : Type} [Field K] {F : LieSubmoduleSubmoduleCondition_2 s N K}
     (h : ArithmeticActionMvPolynomial n d a b F) (g : GL (Fin N) K) :
     ArithmeticActionMvPolynomial n d a b (aevalInProof g.val F) ∧ colLeSpan d (aevalInProof g.val F) = move g (colLeSpan d F) := by
   have hs := ((k.valueEqZero_11 s N d).2 K F h.valueEqZero_17).2.1 g
@@ -96,7 +96,7 @@ theorem aevalEqMove_2 (k : InrGtFlowData) (existsCastSubmatrix : ValuationSubrin
       (aeval (fun i => (∑ j, C (g.val i j) * X j : AddSubmonoidSubmoduleCarrier N K)) : AddSubmonoidSubmoduleCarrier N K →ₐ[K] AddSubmonoidSubmoduleCarrier N K).toRingHom.toAddMonoidHom
       (fun a x => map_smul (aeval (fun i => (∑ j, C (g.val i j) * X j : AddSubmonoidSubmoduleCarrier N K)) : AddSubmonoidSubmoduleCarrier N K →ₐ[K] AddSubmonoidSubmoduleCarrier N K) a x) (valueEqZero_11 d F)
   · exact (k.nice N n d a b K _ (valueEqZero_11 d F) h.nice).2 _ g hs
-  · obtain ⟨F₀, h0, -, I, hI⟩ := existsCastSubmatrix s N _ d K ⊤ F g h.valueEqZero_17
+  · obtain ⟨F₀, h0, -, I, hI⟩ := argumentInProof_466 s N _ d K ⊤ F g h.valueEqZero_17
       (fun _ _ => ⟨ValuationSubring.mem_top _, ValuationSubring.mem_top _⟩) (valuationSubringRingHom k h)
     refine ⟨I, ?_⟩
     rw [← h0, ((k.aevalInProof s N _ F₀).2.2.2.2.2.1 _ _).2.2.1 I]
@@ -167,8 +167,8 @@ end SubmoduleSpanCondition_5
 
 open SubmoduleSpanCondition_5 in
 theorem mulIdentityPosAevalMap : InrGtFlowData → ValuationSubringAevalCondition_3 → IsDomainCharZeroCondition → CharZeroAevalCondition := by
-  intro k existsCastSubmatrix gg s N n d a b K _ _ F
-  refine ⟨fun h => ⟨aevalEqMove_2 k existsCastSubmatrix h, mulIdentity_1452 k h, valuationSubringRingHom k h⟩, fun L _ φ => ⟨fun h => ?_, fun h => posAeval k h φ⟩⟩
+  intro k argumentInProof_466 gg s N n d a b K _ _ F
+  refine ⟨fun h => ⟨aevalEqMove_2 k argumentInProof_466 h, mulIdentity_1452 k h, valuationSubringRingHom k h⟩, fun L _ φ => ⟨fun h => ?_, fun h => posAeval k h φ⟩⟩
   have hm : SupportElimInrCondition d F := by
     have := h.valueEqZero_17
     unfold SupportElimInrCondition at this ⊢

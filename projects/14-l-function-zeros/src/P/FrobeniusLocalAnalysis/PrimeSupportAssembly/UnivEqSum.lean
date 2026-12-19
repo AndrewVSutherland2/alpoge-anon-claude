@@ -67,8 +67,8 @@ theorem flatLeM (h : LocalResolutionDataNatSumLeFlatData E a₀ S n J) {M : ℝ}
   rw [Finset.sum_comm]
   exact this
 
-theorem univEqSum_2 {ι : Type} [DecidableEq ι] (detEqFromCols : κ → ι) (b : ι) {M : Type*} [AddCommMonoid M]
-    (g : κ → M) : ∑ k ∈ Finset.univ.filter (fun k => detEqFromCols k = b), g k = ∑ k : {k // detEqFromCols k = b}, g k.1 :=
+theorem univEqSum_2 {ι : Type} [DecidableEq ι] (argumentInProof_458 : κ → ι) (b : ι) {M : Type*} [AddCommMonoid M]
+    (g : κ → M) : ∑ k ∈ Finset.univ.filter (fun k => argumentInProof_458 k = b), g k = ∑ k : {k // argumentInProof_458 k = b}, g k.1 :=
   Finset.sum_subtype _ (by simp) g
 
 end ArtinLSeries.SInfNonnegSumSubtypeTheory

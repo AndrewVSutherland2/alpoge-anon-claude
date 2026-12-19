@@ -94,14 +94,14 @@ theorem subfieldInProof_3.topInProof_2 (hΦ : subfieldInProof_3 O u Φ) : IsPola
   have on : RenamingDisjointCondition (flatInProof p j 0 1) (submoduleZMod_27 D η l j) :=
     (isClosedInProof _).1.box _ (((generalPositionSubmoduleZMod_2 0).renamingZIdentity (n₀.eqv.aevalEqU u₀)).mono Finset.subset_union_left) _
       (((generalPositionSubmoduleZMod_2 1).renamingZIdentity (n₁.eqv.aevalEqU u₁)).mono Finset.subset_union_right)
-  have isOpenMemTarget : IsAsymptotic Ξ Φ (submoduleZMod_27 D η l j) := by
+  have argumentInProof_479 : IsAsymptotic Ξ Φ (submoduleZMod_27 D η l j) := by
     rw [IsAsymptotic, R.two 0 (by norm_num) 1 (by norm_num) zero_ne_one Φ _ hΦ.on on]
     exact hΦ.isOpenMemTarget
   have comapBoundZeroLeOneLe : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (submoduleZMod_27 D η l j) :=
     (evalIffSmul R.topInProof).box _
       (R.submoduleZMod_35 D (exactsConst (unfoldFunProp η l)) (a := 0) (by norm_num)) _
       (R.submoduleZMod_35 D (exactsConst zero) (a := 1) (by norm_num))
-  have := IsAsymptotic.topInProof_2 R.topInProof comapBoundZeroLeOneLe isOpenMemTarget (matrixCondition_12 n₀ n₁ (generalPositionSubmoduleZMod zero_ne_one).valuationIdentity_2) R.inv 0
+  have := IsAsymptotic.topInProof_2 R.topInProof comapBoundZeroLeOneLe argumentInProof_479 (matrixCondition_12 n₀ n₁ (generalPositionSubmoduleZMod zero_ne_one).valuationIdentity_2) R.inv 0
   simpa using this
 include h hG
 theorem eqvSubfieldEq (g : stableGLModPow p j) {a : VectorModPow p j} (ha : reduceModP a ≠ 0) :

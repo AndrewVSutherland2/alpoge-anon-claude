@@ -18,7 +18,7 @@ theorem SubgroupRingAutMatrixActionData.preimageImpl (X : SubgroupRingAutMatrixA
   have power (f : ι → ℂ) : ex (∑ i, f i) = ∏ i, ex (f i) := by
     rw [ex, Finset.mul_sum, Complex.exp_sum]
     rfl
-  have atTopAlgebraMap (n : ι → ℕ) (n₀ : ∀ i, n i ≠ 0) (s : ℕ) {a a'} (m : MatrixAlgCondition u ((∏ i, n i) * l) a a') (i) :
+  have argumentInProof_451 (n : ι → ℕ) (n₀ : ∀ i, n i ≠ 0) (s : ℕ) {a a'} (m : MatrixAlgCondition u ((∏ i, n i) * l) a a') (i) :
       MatrixAlgCondition (X.action σ) (n i) (s • φ i a) (s • φ i a') := by
     have z := Finset.prod_ne_zero_iff.2 fun i (_ : i ∈ Finset.univ) => n₀ i
     refine MatrixAlgCondition.actionInProof z (Finset.dvd_prod_of_mem n (Finset.mem_univ i)) ?_
@@ -30,7 +30,7 @@ theorem SubgroupRingAutMatrixActionData.preimageImpl (X : SubgroupRingAutMatrixA
   · choose n n₀ hn using fun i => X.pairing σ (φ i a) (φ i b)
     refine ⟨(∏ i, n i) * l, mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => n₀ i) l₀, fun a' b' ha hb => ?_⟩
     rw [← isometry, ← isometry a', Rat.cast_sum, Rat.cast_sum, power, power, map_prod]
-    exact Finset.prod_congr rfl fun i _ => hn i _ _ (by simpa using atTopAlgebraMap n n₀ 1 ha i) (by simpa using atTopAlgebraMap n n₀ 1 hb i)
+    exact Finset.prod_congr rfl fun i _ => hn i _ _ (by simpa using argumentInProof_451 n n₀ 1 ha i) (by simpa using argumentInProof_451 n n₀ 1 hb i)
   obtain ⟨r, r₀, F, F₀, F', hF, hF', c⟩ := X.conjugate σ
   obtain ⟨t, ht⟩ := not_forall.1 (mt (fEqZero X.pNeEval hF.1) F₀)
   obtain ⟨m, m₀, hm⟩ : ∃ m : ℕ, m ≠ 0 ∧ m • t ∈ X.lattice := (PadicAlgClRingAutTheory.finitePlaceEqAlgebraMap t).elim fun m hm =>
@@ -77,6 +77,6 @@ theorem SubgroupRingAutMatrixActionData.preimageImpl (X : SubgroupRingAutMatrixA
   choose n n₀ hn using fun i => actionInProof_4 hF' c m₀ hm move ((m * l) • φ i a)
   refine ⟨(∏ i, n i) * l, mul_ne_zero (Finset.prod_ne_zero_iff.2 fun i _ => n₀ i) l₀, fun a' ha => ?_⟩
   simp only [map_prod, hT]
-  exact Finset.prod_congr rfl fun i _ => hn i _ (atTopAlgebraMap n n₀ _ ha i)
+  exact Finset.prod_congr rfl fun i _ => hn i _ (argumentInProof_451 n n₀ _ ha i)
 
 end ExplicitAbelianVarieties

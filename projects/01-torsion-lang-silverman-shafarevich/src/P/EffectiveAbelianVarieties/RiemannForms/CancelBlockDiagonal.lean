@@ -92,7 +92,7 @@ theorem isOfFinOrderEqSum (M₀ : M ≠ 0) (h8Impl : 8 ∣ M) {n : ℕ} (hn : su
 theorem BijectiveCondition.formDet (h : BijectiveCondition P j) (M₀ : M ≠ 0) (h8Impl : 8 ∣ M) (level : factorialInProof_6 g ∣ M) {n : ℕ}
     (hn : sumInProof_5 g M H ≤ n) (k : ∀ W, IsNormalizedPeriodMatrix P W → ∃ (L : GaloisIsCommMonObjOfIsProperOfTheory.snocLast) (_ : NumberField L) (z : MatrixRootIntermediateFieldData g M L),
       z.Ω = W ∧ finrank ℚ L ≤ H ∧ mulHeight z.y ≤ H) : MatrixSubringMatrixCondition j n := fun F p => by
-  choose W N C D form det mapsToIdentity mNePolynomial inv using fun i => (p i).mulIdentity_200 h
+  choose W N C D form det argumentInProof_484 mNePolynomial inv using fun i => (p i).mulIdentity_200 h
   choose L _ z e hd hy using fun i => k _ (form i)
   obtain ⟨a, b, ne, c, q⟩ := isOfFinOrderEqSum M₀ h8Impl hn (fun i => L i) z hd hy
   obtain ⟨T, U, t, u⟩ := mulIdentity_207 (z b) M₀ level (z a).pNeEval q
@@ -103,8 +103,8 @@ theorem BijectiveCondition.formDet (h : BijectiveCondition P j) (M₀ : M ≠ 0)
   obtain ⟨X, cancel⟩ : ∃ X : Matrix κ κ ℤ, C a * X = U * C b :=
     ⟨D a * (U * C b), by rw [← Matrix.mul_assoc, inv, Matrix.one_mul]⟩
   refine ⟨a, b, ne, X, h.iffSubringMemComap_2 (A := N a * T * (N b)⁻¹) ?_, ?_⟩
-  · conv_lhs => rw [← mapsToIdentity a, Matrix.mul_assoc, Matrix.mul_assoc, ← m, cancel, m, ← Matrix.mul_assoc _ (U.map _), ← t]
-    conv_rhs => rw [← mapsToIdentity b, Matrix.mul_assoc, nonsing_inv_mul_cancel_left _ _ (det b).isUnit]
+  · conv_lhs => rw [← argumentInProof_484 a, Matrix.mul_assoc, Matrix.mul_assoc, ← m, cancel, m, ← Matrix.mul_assoc _ (U.map _), ← t]
+    conv_rhs => rw [← argumentInProof_484 b, Matrix.mul_assoc, nonsing_inv_mul_cancel_left _ _ (det b).isUnit]
     simp only [Matrix.mul_assoc]
   · rw [← mNePolynomial a, ← mNePolynomial b, Matrix.mul_assoc, Matrix.mul_assoc, cancel, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
       ← Matrix.mul_assoc, ← transpose_mul, cancel, transpose_mul]

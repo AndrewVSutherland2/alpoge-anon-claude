@@ -104,11 +104,11 @@ theorem analyticAtGtPolynomial {σ : Type} [Fintype σ] (I : σ → κ) {v} (m :
 include h
 include c in
 theorem mvPolynomialIffAeval (hT : T ∈ 𝒯) (C : ℝ) : ∃ b : ℝ, ∀ y ∈ D.X, (∀ k ∈ T, ‖θ y‖ ≤ C * ‖θ y k‖) → ∃ γ ∈ D.subMembership 3, ‖arithmeticAction γ y‖ ≤ b := by
-  obtain ⟨𝒞, fin, evalEqFderiv, low⟩ := h.low
+  obtain ⟨𝒞, fin, argumentInProof_463, low⟩ := h.low
   choose! b hb using fun a ha => (low a ha).elim fun Θ x => MonodromyFramework.evalLeK (θ := θ) c three_pos hT subset_rfl C x.1 x.2
   obtain ⟨b₀, b1Impl⟩ := (fin.image b).bddAbove
   refine ⟨b₀, fun y m e => ?_⟩
-  obtain ⟨γ, g, s, s1, s2⟩ := evalEqFderiv _ m
+  obtain ⟨γ, g, s, s1, s2⟩ := argumentInProof_463 _ m
   exact ⟨γ, g, (hb s s1 _ s2 fun k w => (MonodromyFramework.normIff_9 (arithmeticActionInProof_2 h g m)).2 (e k w)).trans (b1Impl ⟨s, s1, rfl⟩)⟩
 include hA
 theorem detLog (mvPolynomialEqT : CardAlgOfSizeCondition) (m : submoduleInProof_146 θ i₀ u) : ∃ (I : Fin c.N → κ) (L : ℝ), ∃ W ∈ 𝓝 u, 0 ≤ L ∧ ∀ v ∈ W, ∀ v' ∈ W, submoduleInProof_146 θ i₀ v → submoduleInProof_146 θ i₀ v' →

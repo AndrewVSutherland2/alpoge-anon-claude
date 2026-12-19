@@ -62,7 +62,7 @@ theorem submoduleEqM (m : 3 ∣ M) (o : a.subringInProof_3 x y E) (o' : a.subrin
     rw [show x = 0 from h, valueEqZero, zero_mulVec])).trans (one_mulVec _).symm
   rw [← t, show γ.1.map (Int.cast : ℤ → ℂ) = idealEqFinrank (algebraMapIffMul γ) from Matrix.ext fun _ _ => (Rat.cast_intCast _).symm, k, singleIdentity_4,
     Matrix.mul_one]
-theorem finiteDimensionalNeIsIntegral (measureInProof_2 : a ∈ e.𝒜 M) (submoduleInProof_8 : b ∈ e.𝒜 M') (m : 3 ∣ M) (m' : 3 ∣ M') (cd : d.Coprime p) (hk : DenEqvCondition D D d α)
+theorem finiteDimensionalNeIsIntegral (argumentInProof_487 : a ∈ e.𝒜 M) (argumentInProof_510 : b ∈ e.𝒜 M') (m : 3 ∣ M) (m' : 3 ∣ M') (cd : d.Coprime p) (hk : DenEqvCondition D D d α)
     {g : GL (Fin e.s.N) a.R} (h : Over a b η g α) (o : a.subringInProof_3 x y E) (o' : b.subringInProof_3 (x.comp η) (algebraicIndependentEqZero α y) E') :
     ∃ k, NumberFieldFinrankCondition_4 e a b x η k ∧ E' * idealEqFinrank α = k * E := by
   have fl : filterPadicAlgCl e.s.w g.1 := h.2.1
@@ -78,9 +78,9 @@ theorem finiteDimensionalNeIsIntegral (measureInProof_2 : a ∈ e.𝒜 M) (submo
     simp only [mulVec, dotProduct, map_sum, map_mul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
     exact this.symm.trans (sum_congr rfl fun _ _ => mul_comm _ _)
   · rintro ξ G _ rfl u ⟨φ, f, Y', t', rfl⟩
-    obtain ⟨φ', f', s, w⟩ := e.matrixInProof_50.nat M M' a measureInProof_2 b submoduleInProof_8 η g α d cd hk h φ f
-    obtain ⟨Y, t, rfl⟩ := (H.ok M a measureInProof_2).2 φ' f' ξ G u
-    have z := H.nat M M' a measureInProof_2 b submoduleInProof_8 φ' φ η g.1 f' f h.1 _ _ Y Y' t
+    obtain ⟨φ', f', s, w⟩ := e.matrixInProof_50.nat M M' a argumentInProof_487 b argumentInProof_510 η g α d cd hk h φ f
+    obtain ⟨Y, t, rfl⟩ := (H.ok M a argumentInProof_487).2 φ' f' ξ G u
+    have z := H.nat M M' a argumentInProof_487 b argumentInProof_510 φ' φ η g.1 f' f h.1 _ _ Y Y' t
       ((congrArg (fun q => PadicFrobenius.PrimrecPrimrecRelCondition e.H (e.subMemSubmodule b φ) (pW e) (ξ.comp q) (e.toRingHomSubtype.comp (ξ.comp η)) Y') s).mpr t')
     have w' : (e.Φ b φ).map (ξ.comp η) * g.1.map ξ = g.1.map (ξ.comp φ') * (e.Φ a φ').map ξ :=
       (Matrix.map_mul (L := (e.Φ b φ).map η) (M := g.1) (f := ξ)).symm.trans ((congrArg (Matrix.map · ξ) w).trans
@@ -93,7 +93,7 @@ theorem finiteDimensionalNeIsIntegral (measureInProof_2 : a ∈ e.𝒜 M) (submo
   · obtain ⟨E₁, E₂, u, u', w⟩ := h.2.2.2 x y E o
     rw [submoduleEqM H m o u, submoduleEqM H m' o' u', Nat.cast_one, one_smul] at w
     exact w
-theorem NumberFieldFinrankCondition_4.comp (submoduleInProof_8 : b ∈ e.𝒜 M') {θ : c.R →+* b.R} (h : NumberFieldFinrankCondition_4 e a b x η k) (h' : NumberFieldFinrankCondition_4 e b c (x.comp η) θ k') :
+theorem NumberFieldFinrankCondition_4.comp (argumentInProof_510 : b ∈ e.𝒜 M') {θ : c.R →+* b.R} (h : NumberFieldFinrankCondition_4 e a b x η k) (h' : NumberFieldFinrankCondition_4 e b c (x.comp η) θ k') :
     NumberFieldFinrankCondition_4 e a c x (η.comp θ) (k' * k) := by
   refine ⟨h'.valuationLtOne.mul h.valuationLtOne, ?_, fun ξ G G' s u u' => ?_⟩
   · rw [fromBlocksIdentity_2 _ h'.valuationLtOne.1 h.valuationLtOne.1, transpose_mul, ← mul_assoc, ← h.evalInProof, mul_assoc, ← h'.evalInProof, ← mul_assoc]
@@ -101,23 +101,23 @@ theorem NumberFieldFinrankCondition_4.comp (submoduleInProof_8 : b ∈ e.𝒜 M'
       a.tendstoGtCompletion.toIsHausdorff η (a.d i) (θ (c.t j)))).trans ?_)
     simp only [map_sum, map_mul]
     rfl
-  · obtain ⟨G₁, u₁⟩ := canonicalHeights_5 H submoduleInProof_8 (ξ.comp η)
+  · obtain ⟨G₁, u₁⟩ := canonicalHeights_5 H argumentInProof_510 (ξ.comp η)
     rw [← mul_assoc, h'.fr _ G₁ G' (s ▸ rfl) u₁ u', mul_assoc, h.fr ξ G G₁ s u u₁, Matrix.map_mul, mul_assoc]
-theorem starIdentity {b b' : EtaleCoordinates e.w C e.s 3} (submoduleInProof_8 : b ∈ e.𝒜 3) (mb' : b' ∈ e.𝒜 3) (cd : d.Coprime p) (hk : DenEqvCondition D D d α)
+theorem starIdentity {b b' : EtaleCoordinates e.w C e.s 3} (argumentInProof_510 : b ∈ e.𝒜 3) (mb' : b' ∈ e.𝒜 3) (cd : d.Coprime p) (hk : DenEqvCondition D D d α)
     {x : b.R →+* e.w.V} {x' : b'.R →+* e.w.V} (o : b.subringInProof_3 x y E) (o' : b'.subringInProof_3 x' (algebraicIndependentEqZero α y) E') : ∃ M, ∃ a ∈ e.𝒜 M, ∃ z η η' k k',
       RingHom.comp z η = x ∧ RingHom.comp z η' = x' ∧ NumberFieldFinrankCondition_4 e a b z η k ∧ NumberFieldFinrankCondition_4 e a b' z η' (k' * k) ∧ TwoFamGenSymData e k' ∧ E' * idealEqFinrank α = k' * E := by
   have h1 : DenEqvCondition D D d 1 := botLtIdentity hk.1
   have m : 3 ∣ 3 * 1 * d ^ 2 := dvd_mul_right 3 _
-  obtain ⟨a₀, m₀, x₀, specCommRingCat_9, g₀, ⟨E₀, finiteIndexInProof_14⟩, rfl, v₀⟩ := e.matrixInProof_50.subringEqOver 1 d 1 y b submoduleInProof_8 x E p.coprime_one_left cd h1 (yMembership_13 o) (subgroupEquivEqBinaryPolynomial o)
+  obtain ⟨a₀, m₀, x₀, specCommRingCat_9, g₀, ⟨E₀, finiteIndexInProof_14⟩, rfl, v₀⟩ := e.matrixInProof_50.subringEqOver 1 d 1 y b argumentInProof_510 x E p.coprime_one_left cd h1 (yMembership_13 o) (subgroupEquivEqBinaryPolynomial o)
   obtain ⟨a₁, m₁, x₁, η₁, g₁, ⟨E₁, o₁⟩, rfl, v₁⟩ := e.matrixInProof_50.subringEqOver 1 d α y b' mb' x' E' p.coprime_one_left cd hk (yMembership_13 o) o'
-  obtain ⟨a, measureInProof_2, realInProof_3, θ₁, f₀, f₁, z, w₀, w₁, rfl, rfl, F, q⟩ := e.matrixInProof_50.meet _ a₀ m₀ a₁ m₁ _ _ y _ _ finiteIndexInProof_14 o₁
-  obtain ⟨k₀, r₀, s₀⟩ := finiteDimensionalNeIsIntegral H m₀ submoduleInProof_8 m dvd_rfl cd h1 v₀ finiteIndexInProof_14 (subgroupEquivEqBinaryPolynomial o)
+  obtain ⟨a, argumentInProof_487, realInProof_3, θ₁, f₀, f₁, z, w₀, w₁, rfl, rfl, F, q⟩ := e.matrixInProof_50.meet _ a₀ m₀ a₁ m₁ _ _ y _ _ finiteIndexInProof_14 o₁
+  obtain ⟨k₀, r₀, s₀⟩ := finiteDimensionalNeIsIntegral H m₀ argumentInProof_510 m dvd_rfl cd h1 v₀ finiteIndexInProof_14 (subgroupEquivEqBinaryPolynomial o)
   obtain ⟨k₁, r₁, s₁⟩ := finiteDimensionalNeIsIntegral H m₁ mb' m dvd_rfl cd hk v₁ o₁ o'
-  obtain ⟨l₀, t₀, u₀⟩ := finiteDimensionalNeIsIntegral H measureInProof_2 m₀ m m cd h1 w₀ q (subgroupEquivEqBinaryPolynomial finiteIndexInProof_14)
-  obtain ⟨l₁, t₁, u₁⟩ := finiteDimensionalNeIsIntegral H measureInProof_2 m₁ m m cd h1 w₁ q (subgroupEquivEqBinaryPolynomial o₁)
+  obtain ⟨l₀, t₀, u₀⟩ := finiteDimensionalNeIsIntegral H argumentInProof_487 m₀ m m cd h1 w₀ q (subgroupEquivEqBinaryPolynomial finiteIndexInProof_14)
+  obtain ⟨l₁, t₁, u₁⟩ := finiteDimensionalNeIsIntegral H argumentInProof_487 m₁ m m cd h1 w₁ q (subgroupEquivEqBinaryPolynomial o₁)
   rw [singleIdentity_4, Matrix.mul_one] at s₀ u₀ u₁
   obtain ⟨u, g, i⟩ := (r₀.valuationLtOne.mul t₀.valuationLtOne).fderivIdentity
-  refine ⟨_, a, measureInProof_2, z, realInProof_3.comp specCommRingCat_9, θ₁.comp η₁, _, k₁ * l₁ * u, rfl, rfl, t₀.comp H m₀ r₀, ?_, (r₁.valuationLtOne.mul t₁.valuationLtOne).mul g, ?_⟩
+  refine ⟨_, a, argumentInProof_487, z, realInProof_3.comp specCommRingCat_9, θ₁.comp η₁, _, k₁ * l₁ * u, rfl, rfl, t₀.comp H m₀ r₀, ?_, (r₁.valuationLtOne.mul t₁.valuationLtOne).mul g, ?_⟩
   · rw [mul_assoc (k₁ * l₁), i, mul_one (k₁ * l₁)]; exact t₁.comp H m₁ r₁
   · rw [s₁, s₀, u₀, u₁, ← Matrix.mul_assoc k₀, ← Matrix.mul_assoc _ (k₀ * l₀), mul_assoc (k₁ * l₁), i, mul_one (k₁ * l₁),
       Matrix.mul_assoc]

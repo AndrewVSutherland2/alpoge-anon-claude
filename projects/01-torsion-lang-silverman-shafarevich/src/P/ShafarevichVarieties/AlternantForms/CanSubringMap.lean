@@ -18,12 +18,12 @@ theorem canSubringMap : MatrixValCondition_2 → ValuationSubringIdealCondition_
     exact Finset.sum_congr rfl fun i _ => by rw [map_mul, hom_eval₂]
   obtain ⟨u, _, lieSubalgebraLieSpan, injectiveIdentity, -⟩ := can.2 F _ _ (on O.subtype).1 (on O.subtype).2
   obtain ⟨w, S, hS, toSubmoduleInProof_3⟩ := matrixEqSpan O lieSubalgebraLieSpan
-  have mapDomainEqDegree : ∀ i, ∀ q ∈ I, ∑ s, eval₂ f x (pderiv s q) * w i s = 0 := fun i q m =>
+  have argumentInProof_483 : ∀ i, ∀ q ∈ I, ∑ s, eval₂ f x (pderiv s q) * w i s = 0 := fun i q m =>
     O.subtype_injective ((smImpl O.subtype q (w i)).symm.trans ((injectiveIdentity.subset (toSubmoduleInProof_3 i) q m).trans (map_zero O.subtype).symm))
   have fr : ∀ {K : Type} [Field K] (j : O →+* K), OrthonormalCondition I (j.comp f) (fun i => j (x i)) fun i s => j (w i s) := fun j => by
     obtain ⟨u', _, -, hSurjectiveEqLinearMap, -⟩ := can.2 _ _ _ (on j).1 (on j).2
     refine ⟨(matrixEqLinearIndependent j hS).2, ?_⟩
-    rw [aevalEqSpan (matrixEqLinearIndependent j hS).2 fun i => hSurjectiveEqLinearMap.superset fun q m => (smImpl j q (w i)).trans (by rw [mapDomainEqDegree i q m, map_zero]), hSurjectiveEqLinearMap]
+    rw [aevalEqSpan (matrixEqLinearIndependent j hS).2 fun i => hSurjectiveEqLinearMap.superset fun q m => (smImpl j q (w i)).trans (by rw [argumentInProof_483 i q m, map_zero]), hSurjectiveEqLinearMap]
   have polynomialMvPolynomial_3 : ∀ {K : Type} [Field K] (j : O →+* K), ∃ c, c ≠ 0 ∧ j (eval₂ f x (γ l fun _ => S)) = c * j (x l) ^ e ∧ ∀ l' S',
       j (eval₂ f x (γ l' S')) = c * j (x l' ^ e * ∏ t, (Matrix.of fun i s => w i (S' t s)).det) := fun {K} _ j => by
     obtain ⟨c, c0, h⟩ := ((vb N n a e A K γ (j.comp f) _ _).2.2 b I can).2 (on j) (fr j)

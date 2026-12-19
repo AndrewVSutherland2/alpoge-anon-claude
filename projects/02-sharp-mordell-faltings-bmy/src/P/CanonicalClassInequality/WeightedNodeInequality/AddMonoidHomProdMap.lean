@@ -179,7 +179,7 @@ theorem letIToRingHom : FamIndepCondition := by
     have univIdentityMemSpan : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun i : d => i.1.g.2)) V (algebraMap F K σ) :=
       generalPositionGtAlgebraMap hG V d (fun i => i.g.2) hg0 hlast
     obtain ⟨a, -, ha1Impl, -⟩ := supEqComap V (algebraMap F K) E.l fun q => q
-    have existsCastSubmatrix : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1)) V (algebraMap F K a) :=
+    have argumentInProof_466 : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1)) V (algebraMap F K a) :=
       generalPositionGtAlgebraMap hG V E.l (fun q => q) argumentInProof_405 ha1Impl.symm
     have httImpl : algebraMap Ω F t ∈ V.comap (algebraMap F K) ↔ algebraMap Ω K t ∈ V := by
       rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]
@@ -215,7 +215,7 @@ theorem letIToRingHom : FamIndepCondition := by
     have hfσ : algebraMap F K σ ≠ 0 := (map_ne_zero _).2 hσ
     have hfτ : algebraMap F K τ ≠ 0 := (map_ne_zero _).2 inlInProof_57
     have g1 : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1) - (E.k : ℚ) • ringHomBound K t) V
-        (algebraMap F K a / algebraMap F K τ ^ E.k) := ((hgen _ _ existsCastSubmatrix).2.2.2 _ _ ((hpowImpl _ _ E.k).1 dualNumberModel)).2
+        (algebraMap F K a / algebraMap F K τ ^ E.k) := ((hgen _ _ argumentInProof_466).2.2.2 _ _ ((hpowImpl _ _ E.k).1 dualNumberModel)).2
     have g2 : IsLocalEquation (idealInclusion (algebraMap F K ∘ fun q : E.l => q.1) - (E.k : ℚ) • ringHomBound K t) V
         ((algebraMap F K σ / (algebraMap F K u * algebraMap F K x)) ^ 3) := by
       refine ((hgen _ _ g1).2.2.1 _).2 ?_

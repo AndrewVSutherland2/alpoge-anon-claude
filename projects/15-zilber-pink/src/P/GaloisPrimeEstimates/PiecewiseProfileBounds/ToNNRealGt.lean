@@ -26,20 +26,20 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMet
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
-private lemma valuationConditionLeAdd {Θ : Type} [Fintype Θ] [Nonempty Θ] (ω : TotalDegreeRegularCondition) (ValuationCondition : Θ → Nat.Primes → Prop)
+private lemma valuationConditionLeAdd {Θ : Type} [Fintype Θ] [Nonempty Θ] (ω : TotalDegreeRegularCondition) (argumentInProof_520 : Θ → Nat.Primes → Prop)
     (ddImpl : Θ → Nat.Primes → ℝ) {o K : ℝ} (hK : 0 ≤ K)
-    (h1 : ∀ P ∈ ω.S, ((Finset.univ.filter fun θ => ¬ ValuationCondition θ P).card : ℝ) / Fintype.card Θ ≤ o)
-    (h2 : ∀ P ∈ ω.S, (∑ θ, if ValuationCondition θ P then ddImpl θ P else 0) / Fintype.card Θ ≤ o) :
-    ∃ θ, ∑ P ∈ ω.S, ω.w P * (if ValuationCondition θ P then ddImpl θ P else K) ≤ (1 + K) * o := by
+    (h1 : ∀ P ∈ ω.S, ((Finset.univ.filter fun θ => ¬ argumentInProof_520 θ P).card : ℝ) / Fintype.card Θ ≤ o)
+    (h2 : ∀ P ∈ ω.S, (∑ θ, if argumentInProof_520 θ P then ddImpl θ P else 0) / Fintype.card Θ ≤ o) :
+    ∃ θ, ∑ P ∈ ω.S, ω.w P * (if argumentInProof_520 θ P then ddImpl θ P else K) ≤ (1 + K) * o := by
   have hNpos : (0 : ℝ) < Fintype.card Θ := by exact_mod_cast Fintype.card_pos
-  have hc : ∀ P ∈ ω.S, ∑ θ, (if ValuationCondition θ P then ddImpl θ P else K) ≤ (Fintype.card Θ : ℝ) * ((1 + K) * o) := by
+  have hc : ∀ P ∈ ω.S, ∑ θ, (if argumentInProof_520 θ P then ddImpl θ P else K) ≤ (Fintype.card Θ : ℝ) * ((1 + K) * o) := by
     intro P hP
-    have e1 : ∀ θ, (if ValuationCondition θ P then ddImpl θ P else K) =
-        (if ValuationCondition θ P then ddImpl θ P else 0) + (if ¬ ValuationCondition θ P then K else 0) := by
+    have e1 : ∀ θ, (if argumentInProof_520 θ P then ddImpl θ P else K) =
+        (if argumentInProof_520 θ P then ddImpl θ P else 0) + (if ¬ argumentInProof_520 θ P then K else 0) := by
       intro θ
-      by_cases h : ValuationCondition θ P <;> simp [h]
-    have e2 : ∑ θ, (if ¬ ValuationCondition θ P then K else 0) =
-        ((Finset.univ.filter fun θ => ¬ ValuationCondition θ P).card : ℝ) * K := by
+      by_cases h : argumentInProof_520 θ P <;> simp [h]
+    have e2 : ∑ θ, (if ¬ argumentInProof_520 θ P then K else 0) =
+        ((Finset.univ.filter fun θ => ¬ argumentInProof_520 θ P).card : ℝ) * K := by
       rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
     rw [Finset.sum_congr rfl (fun θ _ => e1 θ), Finset.sum_add_distrib, e2]
     have a1 := h1 P hP
@@ -47,12 +47,12 @@ private lemma valuationConditionLeAdd {Θ : Type} [Fintype Θ] [Nonempty Θ] (ω
     rw [div_le_iff₀ hNpos] at a1 a2
     have a3 := mul_le_mul_of_nonneg_right a1 hK
     nlinarith
-  have hsum : ∑ θ, ∑ P ∈ ω.S, ω.w P * (if ValuationCondition θ P then ddImpl θ P else K) ≤ ∑ matrixInProof_961 : Θ, (1 + K) * o := by
+  have hsum : ∑ θ, ∑ P ∈ ω.S, ω.w P * (if argumentInProof_520 θ P then ddImpl θ P else K) ≤ ∑ matrixInProof_961 : Θ, (1 + K) * o := by
     have e3Impl : ∑ matrixInProof_961 : Θ, (1 + K) * o = (Fintype.card Θ : ℝ) * ((1 + K) * o) := by
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
     rw [e3Impl, Finset.sum_comm]
-    calc ∑ P ∈ ω.S, ∑ θ, ω.w P * (if ValuationCondition θ P then ddImpl θ P else K)
-        = ∑ P ∈ ω.S, ω.w P * ∑ θ, (if ValuationCondition θ P then ddImpl θ P else K) := by
+    calc ∑ P ∈ ω.S, ∑ θ, ω.w P * (if argumentInProof_520 θ P then ddImpl θ P else K)
+        = ∑ P ∈ ω.S, ω.w P * ∑ θ, (if argumentInProof_520 θ P then ddImpl θ P else K) := by
           simp_rw [Finset.mul_sum]
       _ ≤ ∑ P ∈ ω.S, ω.w P * ((Fintype.card Θ : ℝ) * ((1 + K) * o)) :=
           Finset.sum_le_sum fun P hP => mul_le_mul_of_nonneg_left (hc P hP) (ω.nonneg P)

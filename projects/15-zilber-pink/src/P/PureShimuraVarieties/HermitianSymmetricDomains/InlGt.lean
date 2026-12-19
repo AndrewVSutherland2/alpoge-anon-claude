@@ -17,13 +17,13 @@ theorem inlGt (auImpl : SiegelModularVarieties.F.SubfieldCountableCondition) (re
   obtain ⟨c, -⟩ := addBound_2 D
   have b := (M.base 3 three_pos dvd_rfl).1
   obtain ⟨k, hk⟩ := yLeMinpolyIdentity existsSubmoduleDual leCiSupBddAboveRangeLe minpolyIdentity cn lo valuationEqMatrix existsLeNatAbs c b
-  obtain ⟨c₀, PP, c0, evalEqFderiv⟩ := red D
+  obtain ⟨c₀, PP, c0, argumentInProof_463⟩ := red D
   obtain ⟨k₁, k1Impl, h1⟩ := ((eventually_ge_atTop 1).and ((eventually_all_finset PP).2 fun P _ => hk P c₀ c0)).exists
   obtain ⟨c₁, h2⟩ := valueEqZero_346 (D := D) grImpl ((killingMatrix D.L ℤ).det.natAbs ^ 2)
   obtain ⟨e, he⟩ := evalLePow_4 (((C (k : ℝ) + 1) * (C (M.r 3 : ℝ) * (X * X) + X) ^ k₁ + X) ^ c₁)
   simp only [eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_one] at he
   refine ⟨e, fun y F η V B hi ho o d => ?_⟩
-  obtain ⟨γ, hγ, P, hP, r⟩ := evalEqFderiv y hi.1
+  obtain ⟨γ, hγ, P, hP, r⟩ := argumentInProof_463 y hi.1
   have g := MonodromyFramework.AlgImpl.canonicalHeightsMulNonneg hγ
   obtain ⟨o', ws', md'⟩ := TorCondition.algebraicIndependentEqZero canonicalHeights injMatrix g o
   have hValuePos_3 := ho.1

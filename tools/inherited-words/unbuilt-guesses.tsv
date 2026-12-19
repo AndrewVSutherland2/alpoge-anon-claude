@@ -1,0 +1,16 @@
+project	base_module	line	old	wrong	right	found
+project-zilber-pink	P.AbcPolynomialMethod.PolynomialCounting.MatrixZMod3	186	matrixZMod	argumentInProof_486	matrixZMod	19 December 2026
+project-zilber-pink	P.AbcPolynomialMethod.PolynomialCounting.MatrixZMod3	187	matrixZMod	argumentInProof_486	matrixZMod	19 December 2026
+project-zilber-pink	P.AbcPolynomialMethod.PolynomialCounting.MatrixZMod3	193	matrixZMod	argumentInProof_486	matrixZMod	19 December 2026
+project-zilber-pink	P.AbcPolynomialMethod.PolynomialCounting.MatrixZMod3	194	matrixZMod	argumentInProof_486	matrixZMod	19 December 2026
+project-zilber-pink	P.AbcPolynomialMethod.PolynomialCounting.MatrixZMod3	196	matrixZMod	argumentInProof_486	matrixZMod	19 December 2026
+project-zilber-pink	P.AbcPolynomialMethod.PolynomialCounting.MatrixZMod3	211	matrixZMod	argumentInProof_486	matrixZMod	19 December 2026
+project-zilber-pink	P.FlatIntegralEstimates.SignTypeTables.TendstoFilterGt	60	logHeightLeFinrank_2	powAddTwo	scaledUltralimit	19 December 2026
+project-zilber-pink	P.FlatIntegralEstimates.SignTypeTables.TendstoFilterGt	64	logHeightLeFinrank_2	powAddTwo	scaledUltralimit	19 December 2026
+project-zilber-pink	P.FlatIntegralEstimates.SignTypeTables.TendstoFilterGt	125	logHeightLeFinrank_2	powAddTwo	scaledUltralimit	19 December 2026
+project-zilber-pink	P.FlatIntegralEstimates.SignTypeTables.TendstoFilterGt	128	logHeightLeFinrank_2	powAddTwo	scaledUltralimit	19 December 2026
+project-zilber-pink	P.FlatIntegralEstimates.SignTypeTables.TendstoFilterGt	230	logHeightLeFinrank_2	powAddTwo	scaledUltralimit	19 December 2026
+project-zilber-pink	P.FlatIntegralEstimates.SignTypeTables.TendstoFilterGt	260	logHeightLeFinrank_2	powAddTwo	scaledUltralimit	19 December 2026
+project-zilber-pink	P.FlatIntegralEstimates.SignTypeTables.TendstoFilterGt	188	idealMembership	labelRadius	idealMembership	19 December 2026
+project-zilber-pink	P.AbcPolynomialMethod.AffineHeights.SubringMembership	29	existsCharZeroIsAlgClosed	smulNegCoordinateFiltration	existsCharZeroIsAlgClosed	19 December 2026
+project-zilber-pink	P.FlatIntegralEstimates.SignTypeTables.FinrankBoundBound	19	logHeightLeFinrank_2	powAddTwo	scaledUltralimit	19 December 2026

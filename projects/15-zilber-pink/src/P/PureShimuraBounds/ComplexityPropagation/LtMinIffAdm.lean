@@ -20,7 +20,7 @@ theorem idealMemAdjoin {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fi
       ⟨fun h u e => congrArg Subtype.val (h ⟨_, u, rfl⟩ e), by rintro h ⟨_, u, rfl⟩ e; exact Subtype.ext (h u e)⟩
     exact (o.eventually_mem m).and ((φ.continuous_of_finiteDimensional.continuousAt.eventually
       (ContinuousLinearMap.isOpen_injective.eventually_mem ((e v).2 (sk v m)))).mono fun v' => (e v').1)
-  obtain ⟨v₀, m, aevalEqZero⟩ := (InvImage.wf (fun v => Module.finrank ℝ (ker (a v))) wellFounded_lt).has_min N ne
+  obtain ⟨v₀, m, argumentInProof_447⟩ := (InvImage.wf (fun v => Module.finrank ℝ (ker (a v))) wellFounded_lt).has_min N ne
   refine ⟨v₀, m, (ijImpl v₀ m).mono fun v ⟨m, h⟩ w w' e e' => ?_⟩
   have d := Submodule.finrank_add_finrank_le_of_disjoint (s := range (a v₀)) (t := ker (a v))
     (Submodule.disjoint_def.2 (by rintro _ ⟨u, rfl⟩; exact h u))
@@ -29,7 +29,7 @@ theorem idealMemAdjoin {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fi
     (ijImpl v m)).filter_mono (nhdsWithin_le_nhds (s := {0}ᶜ))).and self_mem_nhdsWithin).exists
   have x : ∀ u, a (v + ε • w) u = a v u + ε • a w u := fun u => by rw [map_add, map_smul]; rfl
   have : a (v + ε • w) w' = 0 := (Submodule.eq_of_le_of_finrank_le (S₁ := ker (a (v + ε • w))) (S₂ := ker (a v)) (fun u k => h' u (by
-    rw [x, ← cm v w u e, ← map_smul, ← map_add, ← x, show a (v + ε • w) u = 0 from k, map_zero])) (d.trans (not_lt.1 (aevalEqZero _ m')))).ge e'
+    rw [x, ← cm v w u e, ← map_smul, ← map_add, ← x, show a (v + ε • w) u = 0 from k, map_zero])) (d.trans (not_lt.1 (argumentInProof_447 _ m')))).ge e'
   rw [x, e', zero_add] at this
   exact (smul_eq_zero.1 this).resolve_left e0
 theorem low {n : ℕ} {M : FlipCondition n ℝ} (h : M.PosDef) : ∃ a > 0, ∀ u, ‖u‖ * ‖u‖ * a ≤ u ⬝ᵥ M *ᵥ u := by

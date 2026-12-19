@@ -50,7 +50,7 @@ private theorem inlBoundEqStep_2 (x : L2Filtration L) (θ a : ℝ) :
 
 end Lattice
 
-section SampleClassTuple
+section Auxiliary
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y : M.F} {ρ : ℕ}
 
 theorem lowCeilLe (h : BinaryForms.IsIntegerStepWithin y ρ) (n : ℕ) : BinaryForms.IsIntegerStepWithin (y.truncate n) n := by
@@ -83,7 +83,7 @@ theorem mapTopMapBot {A : GaussianGeometry K} {y : A.M.F} (h : BinaryForms.IsInt
   · rw [GaussianGeometry.stepEqAct, GaussianGeometry.stepEqAct, h.1 a]
   · rw [GaussianGeometry.stepEqAct, h.2.1]; simp
   · rw [GaussianGeometry.stepEqAct, h.2.2]; simp
-end SampleClassTuple
+end Auxiliary
 
 section HyperbolicUniformPointsCondition
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y z : A.M.F}

@@ -88,9 +88,9 @@ private theorem differentiableAtEqImage (root : ∀ z ∈ Z, P.eval₂ (eval z.1
       exact ⟨y, hvImpl, (h1 ((root _ h3).trans (root _ h2).symm)).symm⟩
     · filter_upwards [isClosed_closure.isOpen_compl.mem_nhds fun c => hy (closed _ c h)] with z h1 h2
       exact absurd (subset_closure h2) h1
-  have isOpenMemTarget : ∀ᶠ w in 𝓝 u, C * ‖w‖ < C * ‖u‖ + 1 :=
+  have argumentInProof_479 : ∀ᶠ w in 𝓝 u, C * ‖w‖ < C * ‖u‖ + 1 :=
     ContinuousAt.eventually_lt (by fun_prop) continuousAt_const (lt_add_one _)
-  filter_upwards [inj, surj, isOpenMemTarget, (eventually_all_finset _).2 b3Impl,
+  filter_upwards [inj, surj, argumentInProof_479, (eventually_all_finset _).2 b3Impl,
     (MvPolynomial.continuous_eval D).continuousAt.eventually_ne h] with w h1 h2 h3 h4 h5
   refine ⟨Finset.ext fun y => ?_, fun v hvImpl v' hv' => h1 v hvImpl v' hv'⟩
   rw [hV w h5, Finset.mem_image]

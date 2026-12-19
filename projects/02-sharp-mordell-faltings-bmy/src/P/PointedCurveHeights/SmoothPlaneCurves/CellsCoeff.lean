@@ -94,9 +94,9 @@ private theorem linearIndependentToModule {R : Type} [Field R] (N : ℕ) (f : �
 
 
 theorem cellsCoeff : PlaneModelCondition_2 := by
-  intro cells fromBlocksIdentity cellsInProof_33 pm δ L _ G X hpos
+  intro cells argumentInProof_473 cellsInProof_33 pm δ L _ G X hpos
   obtain ⟨hG, hsmImpl, hmonImpl, hClosedBallMembership, hX1, ρ, hbrImpl⟩ := id hpos
-  have hmem : ∀ y, y ∈ funcGtCardIdentity X ↔ RelIndexCondition X y := ((fromBlocksIdentity δ L G hG).2 _ X ρ hbrImpl).1
+  have hmem : ∀ y, y ∈ funcGtCardIdentity X ↔ RelIndexCondition X y := ((argumentInProof_473 δ L G hG).2 _ X ρ hbrImpl).1
   have hc : ∀ i, (X i).coeff 0 = (![0, 1, 0] : Fin 3 → L) i := fun i => (hbrImpl.2.1 i).1
   have hreg : ∀ y, y ∈ funcGtCardIdentity X ↔
       (∃ (n : ℕ) (H : MvPolynomial (Fin 3) L), H.IsHomogeneous n ∧ y * X 0 ^ n = aeval X H) ∧

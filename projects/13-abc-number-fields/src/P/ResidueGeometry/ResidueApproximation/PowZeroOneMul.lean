@@ -240,7 +240,7 @@ theorem admRound (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Su
   intro K A d C n a s _ _ _ 𝒮 T hA adm j hj round V mulEqCard hV
   have hs : Arithmetic.ScaleRegime.toAffinePoint_2 s := Arithmetic.ScaleRegime.iffSubIffSubring.1 Arithmetic.ScaleRegime.subIff_6 s adm.ok
   obtain ⟨hUnitAdm_4, hUnitAdm, -, unit, hUnitAdm_2, hUnitAdm_3, -, -⟩ := resInProof_19 adm
-  obtain ⟨y, eqv, isOpenMemTarget, lifts⟩ := round
+  obtain ⟨y, eqv, argumentInProof_479, lifts⟩ := round
   have ht := hs.t
   have hl := hs.lam
   have hJImpl := hs.J
@@ -341,7 +341,7 @@ theorem admRound (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Su
   have hLamIdentityNonneg : s.lamIdentity ≠ 0 := fun e => by rw [e, NNReal.coe_zero] at hGLeLamIdentity; linarith
   have leRfl_3 : Arithmetic.ScaleRegime.RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (9 * mvPolynomialInProof_4 a s ^ j * inlEqOne n a s + 9 * mvPolynomialInProof_4 a s ^ j * inlEqOne n a s)
       (mvPolynomialInProof_4 a s ^ j * inlEqOne n a s + 3 / 5 * erImpl s a) (s.lamIdentity⁻¹ • u) (fun p => (𝒮 p).T.G j) V := by
-    refine EvalGtNcardCondition.mono (EvalGtNcardCondition.depGt lift isOpenMemTarget) le_rfl ?_
+    refine EvalGtNcardCondition.mono (EvalGtNcardCondition.depGt lift argumentInProof_479) le_rfl ?_
     rintro p ⟨hp₁, hp₂⟩ E hE
     have h₁ := key p hp₂ _ (PrimeCharPCondition_3.polynomialIdentity_4 hj hE.1)
     rw [← (𝒮 p).distIdentity_8, LamDenseIsDenseLamData.isometryDistEqEq] at h₁

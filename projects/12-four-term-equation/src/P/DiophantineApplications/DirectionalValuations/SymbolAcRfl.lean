@@ -914,32 +914,32 @@ theorem lamIdentity_66 (K F : Type) [Field K] [Field F] [Algebra K F] (D : Deriv
   rw [hlam, hTeqImpl]
   field_simp
 
-theorem mulLtMax (t em epImpl existsIsUnitFactorial_2 aevalEqZero nb X r wl : Γ) (ht : t < 1) (hem : em < 1) (hEmNeZero : em ≠ 0)
+theorem mulLtMax (t em epImpl existsIsUnitFactorial_2 argumentInProof_447 nb X r wl : Γ) (ht : t < 1) (hem : em < 1) (hEmNeZero : em ≠ 0)
     (hep : epImpl ≠ 0) (hpn0 : existsIsUnitFactorial_2 ≠ 0) (hClosedBallMembership : X ≠ 0) (hnb : nb < t ^ 2 * em ^ 8)
     (hpn : existsIsUnitFactorial_2 < em * epImpl) (hX : t * (em * epImpl) ^ 2 < X)
-    (hE1 : epImpl * existsIsUnitFactorial_2 ≤ t * X ∨ epImpl * existsIsUnitFactorial_2 ≤ em ^ 7 * aevalEqZero ^ 2 ∨ epImpl * existsIsUnitFactorial_2 ≤ nb * em * epImpl ^ 2)
-    (hE2Impl : aevalEqZero ^ 2 ≤ t * X ∨ aevalEqZero ^ 2 ≤ em * epImpl * existsIsUnitFactorial_2)
+    (hE1 : epImpl * existsIsUnitFactorial_2 ≤ t * X ∨ epImpl * existsIsUnitFactorial_2 ≤ em ^ 7 * argumentInProof_447 ^ 2 ∨ epImpl * existsIsUnitFactorial_2 ≤ nb * em * epImpl ^ 2)
+    (hE2Impl : argumentInProof_447 ^ 2 ≤ t * X ∨ argumentInProof_447 ^ 2 ≤ em * epImpl * existsIsUnitFactorial_2)
     (hr : r ≤ em ^ 6 * existsIsUnitFactorial_2 ∨ r ≤ nb * wl) (hwl : wl * em = epImpl) :
-    aevalEqZero * em * epImpl < X ∧ max existsIsUnitFactorial_2 r * epImpl < X := by
+    argumentInProof_447 * em * epImpl < X ∧ max existsIsUnitFactorial_2 r * epImpl < X := by
   have hUnderIdentity : 0 < X := zero_lt_iff.2 hClosedBallMembership
   have hemp : 0 < em := zero_lt_iff.2 hEmNeZero
   have hZeroLtIffIdentity_14 : 0 < epImpl := zero_lt_iff.2 hep
   have ecInProof_2 : X * (t * (em * epImpl) ^ 2) < X ^ 2 := by
     rw [pow_two X]; exact mul_lt_mul_of_pos_left hX hUnderIdentity
-  have g1 : aevalEqZero * em * epImpl < X := by
+  have g1 : argumentInProof_447 * em * epImpl < X := by
     refine lt_of_not_ge fun h => ?_
-    have hX2 : X ^ 2 ≤ aevalEqZero ^ 2 * (em * epImpl) ^ 2 := by
-      calc X ^ 2 ≤ (aevalEqZero * em * epImpl) ^ 2 := pow_le_pow_left₀ zero_le h 2
-        _ = aevalEqZero ^ 2 * (em * epImpl) ^ 2 := by simp only [pow_two]; ac_rfl
+    have hX2 : X ^ 2 ≤ argumentInProof_447 ^ 2 * (em * epImpl) ^ 2 := by
+      calc X ^ 2 ≤ (argumentInProof_447 * em * epImpl) ^ 2 := pow_le_pow_left₀ zero_le h 2
+        _ = argumentInProof_447 ^ 2 * (em * epImpl) ^ 2 := by simp only [pow_two]; ac_rfl
     rcases hE2Impl with h2 | h2
     · have : X ^ 2 ≤ X * (t * (em * epImpl) ^ 2) :=
-        calc X ^ 2 ≤ aevalEqZero ^ 2 * (em * epImpl) ^ 2 := hX2
+        calc X ^ 2 ≤ argumentInProof_447 ^ 2 * (em * epImpl) ^ 2 := hX2
           _ ≤ (t * X) * (em * epImpl) ^ 2 := mul_le_mul' h2 le_rfl
           _ = X * (t * (em * epImpl) ^ 2) := by ac_rfl
       exact lt_irrefl _ (lt_of_le_of_lt this ecInProof_2)
     rcases hE1 with h1 | h1 | h1
     · have : X ^ 2 ≤ X * (t * (em * epImpl) ^ 2) :=
-        calc X ^ 2 ≤ aevalEqZero ^ 2 * (em * epImpl) ^ 2 := hX2
+        calc X ^ 2 ≤ argumentInProof_447 ^ 2 * (em * epImpl) ^ 2 := hX2
           _ ≤ (em * epImpl * existsIsUnitFactorial_2) * (em * epImpl) ^ 2 := mul_le_mul' h2 le_rfl
           _ = em * ((epImpl * existsIsUnitFactorial_2) * (em * epImpl) ^ 2) := by ac_rfl
           _ ≤ 1 * ((t * X) * (em * epImpl) ^ 2) := mul_le_mul' hem.le (mul_le_mul' h1 le_rfl)
@@ -948,7 +948,7 @@ theorem mulLtMax (t em epImpl existsIsUnitFactorial_2 aevalEqZero nb X r wl : Γ
     · have hpos : 0 < epImpl * existsIsUnitFactorial_2 := zero_lt_iff.2 (mul_ne_zero hep hpn0)
       have h8Impl : em ^ 8 < 1 := pow_lt_one₀ zero_le hem (by norm_num)
       have : epImpl * existsIsUnitFactorial_2 < epImpl * existsIsUnitFactorial_2 :=
-        calc epImpl * existsIsUnitFactorial_2 ≤ em ^ 7 * aevalEqZero ^ 2 := h1
+        calc epImpl * existsIsUnitFactorial_2 ≤ em ^ 7 * argumentInProof_447 ^ 2 := h1
           _ ≤ em ^ 7 * (em * epImpl * existsIsUnitFactorial_2) := mul_le_mul' le_rfl h2
           _ = em ^ 8 * (epImpl * existsIsUnitFactorial_2) := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
           _ < 1 * (epImpl * existsIsUnitFactorial_2) := mul_lt_mul_of_pos_right h8Impl hpos
@@ -960,7 +960,7 @@ theorem mulLtMax (t em epImpl existsIsUnitFactorial_2 aevalEqZero nb X r wl : Γ
           _ = epImpl * (nb * em * epImpl) := by simp only [pow_two]; ac_rfl
       have hY : 0 < (em * epImpl) ^ 4 := pow_pos (mul_pos hemp hZeroLtIffIdentity_14) 4
       have : X ^ 2 < X ^ 2 :=
-        calc X ^ 2 ≤ aevalEqZero ^ 2 * (em * epImpl) ^ 2 := hX2
+        calc X ^ 2 ≤ argumentInProof_447 ^ 2 * (em * epImpl) ^ 2 := hX2
           _ ≤ (em * epImpl * existsIsUnitFactorial_2) * (em * epImpl) ^ 2 := mul_le_mul' h2 le_rfl
           _ ≤ (em * epImpl * (nb * em * epImpl)) * (em * epImpl) ^ 2 :=
             mul_le_mul' (mul_le_mul' le_rfl hp) le_rfl
@@ -981,13 +981,13 @@ theorem mulLtMax (t em epImpl existsIsUnitFactorial_2 aevalEqZero nb X r wl : Γ
           _ < 1 * X := mul_lt_mul_of_pos_right ht hUnderIdentity
           _ = X := one_mul X
       exact lt_irrefl _ this
-    · have hg : (aevalEqZero * em * epImpl) ^ 2 < X ^ 2 := pow_lt_pow_left₀ g1 zero_le two_ne_zero
+    · have hg : (argumentInProof_447 * em * epImpl) ^ 2 < X ^ 2 := pow_lt_pow_left₀ g1 zero_le two_ne_zero
       have h7 : 0 < em ^ 7 := pow_pos hemp 7
       have : X * (em * epImpl) ^ 2 < X * (em * epImpl) ^ 2 :=
         calc X * (em * epImpl) ^ 2 ≤ (epImpl * existsIsUnitFactorial_2) * (em * epImpl) ^ 2 :=
             mul_le_mul' (by rwa [mul_comm]) le_rfl
-          _ ≤ (em ^ 7 * aevalEqZero ^ 2) * (em * epImpl) ^ 2 := mul_le_mul' h1 le_rfl
-          _ = em ^ 7 * (aevalEqZero * em * epImpl) ^ 2 := by simp only [pow_two]; ac_rfl
+          _ ≤ (em ^ 7 * argumentInProof_447 ^ 2) * (em * epImpl) ^ 2 := mul_le_mul' h1 le_rfl
+          _ = em ^ 7 * (argumentInProof_447 * em * epImpl) ^ 2 := by simp only [pow_two]; ac_rfl
           _ < em ^ 7 * X ^ 2 := mul_lt_mul_of_pos_left hg h7
           _ = X * (em ^ 7 * X) := by simp only [pow_two]; ac_rfl
           _ ≤ X * (em ^ 7 * (existsIsUnitFactorial_2 * epImpl)) := mul_le_mul' le_rfl (mul_le_mul' le_rfl h)

@@ -28,9 +28,9 @@ theorem rootElim (o : CramerGeneratesSolutionsGlobalData) (n : roleInProof) : Ba
   have nb := n.cutHsPolynomialIdentity n.ambientImpl_2 n.traceMemSpan n.expIdentity_23 n.andCongrAddMem n.gMembershipSubFinrank n.onePosModel n.monoBaseVar al n.two (n.disc_subvariety as al) n.logLeFinrank
   have aevalMemSubmodule := n.kinInProof n.adjugateSub n.aevalIff_3 S (o.contDiffAtGtFderiv S) e
   have sz := n.hyperfilterInProof_2 o.valuationBoundImage o.plus o.subMembership o.overSpec o.adjoinIffSubmodule n.metricStrictBound S
-  have existsNumberFieldFinrank := n.addBound_54 o.red o.powBoundInProof_36 o.conj o.m0 o.k o.isUnitEqResidue o.t1 o.t2 o.t3Impl o.univPiFinset o.ltOfLeOfNeSubAddCancel o.smImpl o.addBound_52 n.metricStrictBound S aevalMemSubmodule sz
+  have argumentInProof_468 := n.addBound_54 o.red o.powBoundInProof_36 o.conj o.m0 o.k o.isUnitEqResidue o.t1 o.t2 o.t3Impl o.univPiFinset o.ltOfLeOfNeSubAddCancel o.smImpl o.addBound_52 n.metricStrictBound S aevalMemSubmodule sz
   exact n.st o.base n.traceMemSpan n.andCongrAddMem argumentInProof_399 n.emb n.dom n.aut n.iffClosedForms n.grp n.valFderiv n.evalGt n.mvPolynomialEqAeval_2 sp n.onePosModel al ⟨S,
     n.ind n.core n.overComap (n.wz n.traceMemSpan n.andCongrAddMem n.dsimpAddZero al argumentInProof_399 ge (n.monoDepGt al))
       (n.ar o.conj n.traceMemSpan n.expIdentity_23 n.andCongrAddMem n.addBoundMax n.dsimpAddZero al n.monoBase (n.monoDepGt al)) (n.em n.andCongrAddMem n.intermediateFieldIdentity n.monoBaseVar al) n.onePosModel al ge nb.2 S (sp S)
-      (n.arith o.monoLeRfl_3 o.lcm n.hbpImpl n.metricStrictBound n.subMembershipBound n.traceMemSpan n.andCongrAddMem n.intermediateFieldIdentity n.onePosModel al (n.recInProof_15 al) nb.1 S (n.monoBase S) (sp S) aevalMemSubmodule sz existsNumberFieldFinrank (o.ofRealIdentity S e))⟩
+      (n.arith o.monoLeRfl_3 o.lcm n.hbpImpl n.metricStrictBound n.subMembershipBound n.traceMemSpan n.andCongrAddMem n.intermediateFieldIdentity n.onePosModel al (n.recInProof_15 al) nb.1 S (n.monoBase S) (sp S) aevalMemSubmodule sz argumentInProof_468 (o.ofRealIdentity S e))⟩
 end MixedShimura

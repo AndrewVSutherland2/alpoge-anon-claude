@@ -135,18 +135,18 @@ theorem baseThreePos_2 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv :
   obtain ⟨c3Impl, hk⟩ := hk D cr
   obtain ⟨c, he⟩ := HFCondition.le (f := fun T => (T + 2 * (T + (T + (T + (T + 2) ^ C + 2) ^ c2) + 2) ^ c3Impl + 2) ^ C)
     (by repeat' first | exact .idImpl | exact .coeffEqSupport _ | apply HFCondition.add | apply HFCondition.mul | apply HFCondition.pow)
-  refine ⟨c, fun y k η V δ B B' N d i₀ i₁ q ikImpl ho o de hm totalDegreeIffEval dl le hq => ?_⟩
+  refine ⟨c, fun y k η V δ B B' N d i₀ i₁ q ikImpl ho o de hm argumentInProof_518 dl le hq => ?_⟩
   obtain ⟨I, oneLtValuation⟩ := oneLtValuation y k η V B' ikImpl ho o de
   replace hk := fun α N => hk y o.1 η α N ho.1 ⟨b.model.ne y o.1, ho.2.imp fun s a => ⟨a.1, fun i => (a.2 i).2⟩⟩
   have hValuePos_3 := ho.1
   obtain ⟨T, t1, t2, t3Impl⟩ := contDiffAtEqFderiv_2 (Module.finrank ℚ k) B hValuePos_3
   replace he := he T _ (by positivity) t2
   replace hC := hC _ (minpolyIdentityLeFinrank (U := V) (x := y))
-  have iso := idealIsGeneral hm totalDegreeIffEval
+  have iso := idealIsGeneral hm argumentInProof_518
   have aevalMemSubmodule := subsemiringDepIffMvPolynomial.1 iso
   have g1 : ∀ i, ((S.C D).θ 3 · i) ∈ finiteDimensionalAdjoin D (D.subMembership (3 * N ^ 2)) w := fun i =>
     ⟨(subringInProof_505 i).1, fun γ a => (subringInProof_505 i).2 γ (lo (dvd_mul_right _ _) a)⟩
-  have g2 := fun i => f3Impl δ _ _ w _ iso (lo (one_dvd _)) (lo (one_dvd _)) (fun γ => valuationIdentity_10 cn lv iso totalDegreeIffEval) (subringInProof_505 i)
+  have g2 := fun i => f3Impl δ _ _ w _ iso (lo (one_dvd _)) (lo (one_dvd _)) (fun γ => valuationIdentity_10 cn lv iso argumentInProof_518) (subringInProof_505 i)
   generalize (S.C D).θ 3 = θ at oneLtValuation hk g1 g2 ⊢
   obtain ⟨P, p1, p2, p3Impl, primrecGtPair⟩ := hc _ _ _ (finiteDimensionalAdjoin D (D.subMembership (3 * N ^ 2))) (D.submoduleSubmodule V y) {x ∈ D.submoduleSubmodule V y | ∃ α N', D.Hom D α ∧ MvPolynomialIsHomogeneousCondition_2 N' α ∧
       Real.log N' ≤ ((T + (T + 2) ^ C + 2) ^ c2 : ℕ) ∧ x = aevalIff_2 α y} (fun x => θ x ∘ I) _
@@ -170,14 +170,14 @@ theorem baseThreePos_2 (cn : AutomorphicForms.BasisAevalIdentityCondition) (lv :
       have n2Impl := (div_ne_zero_iff.1 (right_ne_zero_of_mul n)).1
       obtain ⟨-, s1, a0, a1⟩ := hk α N' u v
       obtain ⟨-, s2, b0Impl, b1Impl⟩ := hk (δ * α) (N * N') (subsemiringDepIffMvPolynomial.2 (mulIdentity_4 δ α ▸ AutomorphicForms.G.StarCastGtCondition.mul aevalMemSubmodule (subsemiringDepIffMvPolynomial.1 (idealIsGeneral u v)))).2.2 (by
-        obtain ⟨x0, x1, A, B, a, b⟩ := totalDegreeIffEval
+        obtain ⟨x0, x1, A, B, a, b⟩ := argumentInProof_518
         obtain ⟨y0Impl, y1Impl, A', B', a', b'⟩ := v
         have z : ∀ A B : FlipCondition D.n ℤ, SubgroupZModCondition.isAlgebraicIff (A * B) = SubgroupZModCondition.isAlgebraicIff A * SubgroupZModCondition.isAlgebraicIff B := fun _ _ => Matrix.map_mul (f := Int.castRingHom ℚ)
         exact ⟨Nat.mul_pos x0 y0Impl, det_mul δ α ▸ mul_ne_zero x1 y1Impl, A * A', B' * B,
           by rw [z, a, a', smul_mul_smul_comm, Nat.cast_mul],
           by rw [z, b, b', smul_mul_smul_comm, Matrix.mul_inv_rev, Nat.cast_mul, mul_comm]⟩)
       rw [show aevalIff_2 (δ * α) y = aevalIff_2 δ (aevalIff_2 α y) from (congrArg (· *ᵥ y) (mulIdentity_4 δ α)).trans (mulVec_mulVec _ _ _).symm, Nat.cast_mul,
-        Real.log_mul (Nat.cast_ne_zero.2 totalDegreeIffEval.1.ne') (Nat.cast_ne_zero.2 v.1.ne')] at b1Impl
+        Real.log_mul (Nat.cast_ne_zero.2 argumentInProof_518.1.ne') (Nat.cast_ne_zero.2 v.1.ne')] at b1Impl
       have k := fun i j => W.ConsInjectiveIffLinearIndependentTheory.mono (B' := (2 * (T + (T + (T + (T + 2) ^ C + 2) ^ c2) + 2) ^ c3Impl : ℕ)) (W.ConsInjectiveIffLinearIndependentTheory.mul (a1 i) (b1Impl j)) (by
         have := Real.log_natCast_nonneg N
         have := Real.log_natCast_nonneg N'

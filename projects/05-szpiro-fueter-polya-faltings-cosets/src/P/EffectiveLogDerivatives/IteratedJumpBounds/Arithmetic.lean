@@ -20,7 +20,7 @@ private theorem liftInProof_37 {K G : ℕ → ℕ} (hK : IsGrowthFunction K) (hG
   exact (hK.powLeJump (by norm_num) b).trans (hG b)
 
 theorem arithmeticInProof_259 : JumpConditionCondition → Arithmetic.V.EffectiveLogDerivatives.ValuationLiftCondition → JumpConditionCondition_12 := by
-  intro all algebraicIndependentIdentity A base G' hG'
+  intro all argumentInProof_448 A base G' hG'
   have hK : IsGrowthFunction (jump^[9] A) := base.1.valuationConditionEffectiveForm 9
   have subfieldImp : ArithmeticCondition_20 (jump^[9] A) := all A base _ fun _ => le_rfl
   have hJumpEqBase : HeightBoundSteps (jump^[9] A) := baseZeroAdd base 9 fun _ => le_rfl
@@ -35,6 +35,6 @@ theorem arithmeticInProof_259 : JumpConditionCondition → Arithmetic.V.Effectiv
     have h := hG' b
     rw [Function.iterate_succ_apply'] at h
     exact h
-  exact algebraicIndependentIdentity Arithmetic.V.valuationInProof.hzeroSingle _ _ lift hJumpIdentity_6 hJumpIdentity_7.maximalIdealEqLog hJumpIdentity_7.mvPolynomialInProof_49
+  exact argumentInProof_448 Arithmetic.V.valuationInProof.hzeroSingle _ _ lift hJumpIdentity_6 hJumpIdentity_7.maximalIdealEqLog hJumpIdentity_7.mvPolynomialInProof_49
 
 end Arithmetic.Variants.LogDerivativeLemmas.HGIterateSuccApplyTheory

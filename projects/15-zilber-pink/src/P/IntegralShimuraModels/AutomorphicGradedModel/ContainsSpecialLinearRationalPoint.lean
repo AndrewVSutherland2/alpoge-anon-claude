@@ -44,7 +44,7 @@ theorem matrixInProof_848 (S : EvenAevalIdentityValuationData) (subfieldIff : Ma
   refine ⟨s, l, H, μ, r, N₀, K, 𝒢, a1, a2, a3, r1, r2, a4Impl, (dvd_mul_right _ N).trans ackBound_2, a7, fun p hp n v => ?_⟩
   have h1 := h1 p hp.out (fun e => n ((e.mul_left _).trans ackBound_2)) v
   refine ⟨h1.1, fun k => ?_⟩
-  obtain ⟨δ, s2, mapDomainEqDegree⟩ := h1.2 fun a ha => k a (ackBound_3 ha)
-  exact ⟨_, s2, h2 p n v k r m₀ δ s2 mapDomainEqDegree⟩
+  obtain ⟨δ, s2, argumentInProof_483⟩ := h1.2 fun a ha => k a (ackBound_3 ha)
+  exact ⟨_, s2, h2 p n v k r m₀ δ s2 argumentInProof_483⟩
 
 end PureShimura.MulSemiringActionCarrier

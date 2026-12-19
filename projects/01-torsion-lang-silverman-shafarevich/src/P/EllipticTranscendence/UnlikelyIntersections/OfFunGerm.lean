@@ -153,8 +153,8 @@ theorem baseInProof_20 : ∀ E {s} (κ : Fin s → ℂ), Base E κ → Algebraic
         · exact ((h1 _).1 (hs l)).mono fun m hm => ⟨⟨_, mem_algebraicClosure_iff.2 hm.2⟩, rfl⟩
       obtain ⟨u, hu⟩ := h3.choice
       exact ⟨Germ.ofFun u, (germIff _ _).mpr hu⟩
-  have ltOfLeOfNeSubAddCancel : finrankIntermediateField (submoduleInProof_232 η) < n := (h2.and hO).exists.elim fun m hm => (hSLe bs.b2Impl hm.1).trans_lt hm.2.1
-  obtain ⟨m, ⟨⟨e2, e3Impl⟩, e4⟩, e5⟩ := (((h2.and hO).and (wz _ η)).and (hb.2.2.2 _ b ltOfLeOfNeSubAddCancel hi)).exists
+  have argumentInProof_482 : finrankIntermediateField (submoduleInProof_232 η) < n := (h2.and hO).exists.elim fun m hm => (hSLe bs.b2Impl hm.1).trans_lt hm.2.1
+  obtain ⟨m, ⟨⟨e2, e3Impl⟩, e4⟩, e5⟩ := (((h2.and hO).and (wz _ η)).and (hb.2.2.2 _ b argumentInProof_482 hi)).exists
   have powBoundInProof_10 := (hSLe bs.b2Impl (sup_le_sup_right ((Submodule.span_le.mpr
     (Set.range_subset_iff.mpr hs)).trans e2) (submoduleRatFunc (P m)))).trans e3Impl.2.1
   omega

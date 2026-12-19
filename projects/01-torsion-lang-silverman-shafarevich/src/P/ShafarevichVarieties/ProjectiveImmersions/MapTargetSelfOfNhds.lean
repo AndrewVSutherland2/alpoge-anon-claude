@@ -100,11 +100,11 @@ theorem S.submoduleEqM (fl : PosDefMatrixCondition) (pt : TopologicalSpaceAddSub
 end hMap_28
 open hMap_28 in
 theorem coneSmulNeZeroMap : NormedAddCommGroupNormedSpace_13 → PosDefMatrixCondition → TopologicalSpaceAddSubmonoid → AddSubmonoidProjectiveVarieties → AddSubmonoidIsOpenCondition → fractionRingSubalgebraOpens_2 := by
-  intro analyticAtGtPolynomial fl pt ge gc n N k d a b J _ U G Z ε evalEqZero_3 continuousLinearMapProj t ht ξ μ w f lieLeNorm hw
+  intro analyticAtGtPolynomial fl pt ge gc n N k d a b J _ U G Z ε argumentInProof_464 continuousLinearMapProj t ht ξ μ w f lieLeNorm hw
   have pr := continuousLinearMapProj t ht
   have cs : ∀ x ∈ coneImpl (G t), ∀ a : ℂ, a ≠ 0 → a • x ∈ coneImpl (G t) := fun x h a n => ⟨smul_ne_zero n h.1, fun j => (hom (pr.form j) a x).trans (mul_eq_zero_of_right _ (h.2 j))⟩
   have key : ∀ x ∈ coneImpl (G t), ∃ F : E N → E N, (∀ i, AnalyticAt ℂ (F · i) x) ∧ ∀ᶠ z in 𝓝 x, z ∈ coneImpl (G t) → S (G t) ξ (ε t) w f z (F z) := fun x hx => by
-    obtain ⟨Ω, D, O, l, L, P, g, algebraMapInProof_198, evalAtomInProof, -, lx⟩ := ge n N k d a b J U G evalEqZero_3 t ht x hx
+    obtain ⟨Ω, D, O, l, L, P, g, algebraMapInProof_198, evalAtomInProof, -, lx⟩ := ge n N k d a b J U G argumentInProof_464 t ht x hx
     have subfieldInProof_10 := (g.gEqInl t evalAtomInProof x ⟨hx, algebraMapInProof_198⟩ lx).1
     obtain ⟨A, -, φ, -, q⟩ := gc n N k d J G Ω D O l L P g ⟨_, subfieldInProof_10⟩
     obtain ⟨c, rfl, -, r⟩ := q t evalAtomInProof pr.form _ _ pr.lines

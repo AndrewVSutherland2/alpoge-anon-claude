@@ -81,7 +81,7 @@ theorem jumpInProof_7 (t : BallEtaleSizedIteratesData G) (e : TupleHeightInequal
   have h₂ := h₁.jumpImpl
   have h₃ := h₂.jumpImpl
   have h₄ := h₃.jumpImpl
-  have measureInProof_2 := p.maps t.dual t.ext
+  have argumentInProof_487 := p.maps t.dual t.ext
   have detMatrix := p.divisors p.present (e.liftCondition_59 t.isDivisorial_of_coord t.generatorInProof t.jacobianDet_update_dual)
     (e.liftCondition_62 t.generatorInProof t.dual t.ext)
   have ul := h₀.liftInProof_3 0 fun _ h => e.liftCondition_68 t.conductor _ _ h (t.bGt.at h₀ 0) (t.generator.at h₀ 0)
@@ -90,7 +90,7 @@ theorem jumpInProof_7 (t : BallEtaleSizedIteratesData G) (e : TupleHeightInequal
   have cl := h₀.liftInProof_3 0 fun _ h => p.clear _ _ h
   have optionEquivLeftInProof_2 := h₀.liftInProof_3 1 fun _ h => p.normLeEval p.present _ _ h (ul.at h₀ 1) (psImpl.at h₀ 1)
     (e.generatorInProof_2 t.pole _ (t.finiteDimensionalIffFg.at h₀ 1)) (isUnitComap.at h₀ 1)
-  have sp := h₀.liftInProof_3 2 fun _ h => p.space t.pole measureInProof_2 detMatrix _ _ h (t.bGt.at h₀ 2) (optionEquivLeftInProof_2.at h₀ 2) (cl.at h₀ 2)
+  have sp := h₀.liftInProof_3 2 fun _ h => p.space t.pole argumentInProof_487 detMatrix _ _ h (t.bGt.at h₀ 2) (optionEquivLeftInProof_2.at h₀ 2) (cl.at h₀ 2)
   have toPArithmeticAction := h₀.liftInProof_3 0 fun _ h => p.round t.jacobianDet_update_dual (e.liftCondition_148 t.exists_bounded_pderiv_unit) _ _ h (t.bGt.at h₀ 0)
     (t.isTranscendenceBasisInProof.at h₀ 0) (t.intermediateFieldAlgebraicNumbers.at h₀ 0)
   have l₁ := t.bGt.next h₀
@@ -100,10 +100,10 @@ theorem jumpInProof_7 (t : BallEtaleSizedIteratesData G) (e : TupleHeightInequal
     ((optionEquivLeftInProof_2.next h₀).at h₁ 1) (fr.at h₁ 1)
   have submoduleInProof_2 := h₁.effectiveFormJump fun _ h => p.presentInProof _ _ h ((toPArithmeticAction.next h₀).at h₁ 0)
   have l₂ := l₁.next h₁
-  have st := h₂.liftInProof_3 0 fun _ h => p.step measureInProof_2 _ _ h (l₂.at h₂ 0) (((optionEquivLeftInProof_2.next h₀).next h₁).at h₂ 0)
+  have st := h₂.liftInProof_3 0 fun _ h => p.step argumentInProof_487 _ _ h (l₂.at h₂ 0) (((optionEquivLeftInProof_2.next h₀).next h₁).at h₂ 0)
     ((leCiSupBddAboveRangeLe.next h₁).at h₂ 0) (submoduleInProof_2.at h₂ 0)
   have al := h₃.effectiveFormJump fun _ h => p.steps _ _ h ((st.next h₂).at h₃ 0)
-  exact h₄.liftInProof_3 0 fun _ h => p.small measureInProof_2 (p.power detMatrix) _ _ h (((l₂.next h₂).next h₃).at h₄ 0)
+  exact h₄.liftInProof_3 0 fun _ h => p.small argumentInProof_487 (p.power detMatrix) _ _ h (((l₂.next h₂).next h₃).at h₄ 0)
     (((((cl.next h₀).next h₁).next h₂).next h₃).at h₄ 0) (((((sp.next h₀).next h₁).next h₂).next h₃).at h₄ 0)
     (al.at h₄ 0)
 
@@ -113,13 +113,13 @@ theorem jumpInProof_16 (t : BallEtaleSizedIteratesData G) (p : BirationalData) {
   have la := up t.bGt
   have ce := up t.hcardToFinset
   have ge := up t.generator
-  have measureInProof_2 := p.maps t.dual t.ext
+  have argumentInProof_487 := p.maps t.dual t.ext
   have sr := p.strictValuation p.restrict
-  have sl := p.slice measureInProof_2 (p.mvPolynomialEqLam t.dual t.ext) p.algebraicIndependentIdentity (p.towerFactorial measureInProof_2 (p.frames t.generatorInProof t.dual p.hoverSubmodule))
+  have sl := p.slice argumentInProof_487 (p.mvPolynomialEqLam t.dual t.ext) p.algebraicIndependentIdentity (p.towerFactorial argumentInProof_487 (p.frames t.generatorInProof t.dual p.hoverSubmodule))
     p.localFrameInProof_7 p.laurent p.scale (p.cone t.dual t.ext p.scale)
   have va := h₀.liftInProof_3 0 fun _ h => p.values _ _ h (la.at h₀ 0)
   have cl := h₀.liftInProof_3 0 fun _ h => p.clear _ _ h
-  have injectiveIdentity := h₀.liftInProof_3 0 fun _ h => p.subfield measureInProof_2 _ _ h (la.at h₀ 0) (ge.at h₀ 0)
+  have injectiveIdentity := h₀.liftInProof_3 0 fun _ h => p.subfield argumentInProof_487 _ _ h (la.at h₀ 0) (ge.at h₀ 0)
   have topIdentity_2 := h₀.liftInProof_3 0 fun _ h => p.solutions _ _ h (la.at h₀ 0)
   have toPArithmeticAction := h₀.liftInProof_3 0 fun _ h => p.root _ _ h (la.at h₀ 0)
   have evalIdentity_4 := h₀.liftInProof_3 1 fun _ h => p.rangeMemNonunits q.maximalIdealEqLog _ _ h (cl.at h₀ 1) (va.at h₀ 1)
@@ -129,16 +129,16 @@ theorem jumpInProof_16 (t : BallEtaleSizedIteratesData G) (p : BirationalData) {
     (q.regular.at h₀ 1)
   have singleMembership := h₀.liftInProof_3 1 fun _ h => p.field t.dual t.ext p.heightOneSpectrum_26 _ _ h (la.at h₀ 1) (ce.at h₀ 1) (va.at h₀ 1)
   have arrGt := h₀.liftInProof_3 1 fun _ h => p.formsImpl _ _ h (la.at h₀ 1) (ce.at h₀ 1) (va.at h₀ 1) (topIdentity_2.at h₀ 1)
-  have starIdentity_2 := h₀.liftInProof_3 1 fun _ h => p.liftCondition_204 measureInProof_2 p.scale sl _ _ h (la.at h₀ 1) (injectiveIdentity.at h₀ 1) (toPArithmeticAction.at h₀ 1)
+  have starIdentity_2 := h₀.liftInProof_3 1 fun _ h => p.liftCondition_204 argumentInProof_487 p.scale sl _ _ h (la.at h₀ 1) (injectiveIdentity.at h₀ 1) (toPArithmeticAction.at h₀ 1)
     (small.at h₀ 1)
-  have ch := h₀.liftInProof_3 1 fun _ h => p.choice measureInProof_2 _ _ h (la.at h₀ 1) (va.at h₀ 1) (toPArithmeticAction.at h₀ 1)
+  have ch := h₀.liftInProof_3 1 fun _ h => p.choice argumentInProof_487 _ _ h (la.at h₀ 1) (va.at h₀ 1) (toPArithmeticAction.at h₀ 1)
   have finsuppAntidiagIffDegree := h₀.liftInProof_3 2 fun _ h => p.model p.scale _ _ h (la.at h₀ 2) (va.at h₀ 2) (singleMembership.at h₀ 2) (arrGt.at h₀ 2)
-  have sf := h₀.liftInProof_3 2 fun _ h => p.liftCondition_198 measureInProof_2 p.restrict _ _ h (la.at h₀ 2) (va.at h₀ 2) (fa.at h₀ 2)
+  have sf := h₀.liftInProof_3 2 fun _ h => p.liftCondition_198 argumentInProof_487 p.restrict _ _ h (la.at h₀ 2) (va.at h₀ 2) (fa.at h₀ 2)
   have sc := h₀.liftInProof_3 2 fun _ h => p.score q.maximalIdealEqLog p.present _ _ h (va.at h₀ 2) (evalIdentity_4.at h₀ 2)
     (p.infinitePlaceMult _ (q.infinitePlaceMult.at h₀ 2))
   have gp := h₀.liftInProof_3 3 fun _ h => p.liftCondition_203 q.maximalIdealEqLog _ _ h (la.at h₀ 3) (va.at h₀ 3) (im.at h₀ 3) (algebraicIndependentElim.at h₀ 3)
     (sf.at h₀ 3)
-  have existsAnalyticAtMulPos := h₀.liftInProof_3 4 fun _ h => p.impArithmeticGt q.maximalIdealEqLog measureInProof_2 (p.sqrtLeAdd q.finitePlace_basics q.mvPolynomialNorm q.curvesInProof p.restrict) _ _ h
+  have existsAnalyticAtMulPos := h₀.liftInProof_3 4 fun _ h => p.impArithmeticGt q.maximalIdealEqLog argumentInProof_487 (p.sqrtLeAdd q.finitePlace_basics q.mvPolynomialNorm q.curvesInProof p.restrict) _ _ h
     (evalIdentity_4.at h₀ 4) (fa.at h₀ 4) (gp.at h₀ 4) (sc.at h₀ 4)
   have heightLeExp := h₀.liftInProof_3 5 fun _ h => p.presentInProof_2 q.maximalIdealEqLog q.finitePlace_basics _ _ h (la.at h₀ 5) (ce.at h₀ 5) (va.at h₀ 5)
     (starIdentity_2.at h₀ 5) (ch.at h₀ 5) (existsAnalyticAtMulPos.at h₀ 5)

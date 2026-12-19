@@ -202,13 +202,13 @@ theorem centerInvariant (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomial
     ⟨_, StarCastGtCondition.mul tendstoGtAtTop (StarCastGtCondition.mul ((cone D).2.1 _ hOfRealHom_2).1 (StarCastGtCondition.mul hCastRingHomEqCone aevalIff_2)), by
       rw [← mulVec_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, hq, ofRealInv, mulVec_mulVec x, nonsing_inv_mul _ hOfRealHom_2.1.1,
         one_mulVec, e0], by rw [← mul_assoc g₁, argumentInProof_440, one_mul, ← mul_assoc z, mul_nonsing_inv_cancel_left _ _ hOfRealHom_2.1.1]⟩
-  have residueEqZero := StarCastGtCondition.mul tendstoGtAtTop (StarCastGtCondition.mul re (StarCastGtCondition.mul r1 rk))
+  have argumentInProof_503 := StarCastGtCondition.mul tendstoGtAtTop (StarCastGtCondition.mul re (StarCastGtCondition.mul r1 rk))
   have h1 : (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) = σ • (submoduleInProof_53 * matrixZMod (Fin N) e * matrixZMod (Fin N) (g₁ * k * q⁻¹)) := by
     rw [Matrix.map_mul, aevalIdentity_31, ← mul_nonsing_inv_cancel_right q (γ.1.map _) aevalIff_2.1.1, eγ, mul_assoc, mul_assoc e, matrixZModIdentity_3,
       matrixZModIdentity_3, ← Matrix.mul_assoc, ← hWr, hz, Matrix.smul_mul, Matrix.mul_assoc submoduleInProof_53]
   have smImpl : ∀ {p q : Type} (M : Matrix p q ℝ), (σ • M).map ofRealHom = (σ : ℂ) • M.map ofRealHom :=
     fun M => Matrix.ext fun _ _ => ofReal_mul _ _
-  refine ⟨σ, _, k, q, R, hσ, residueEqZero, rk, aevalIff_2, hk, hq, hR2Impl, ?_, ?_, ?_⟩
+  refine ⟨σ, _, k, q, R, hσ, argumentInProof_503, rk, aevalIff_2, hk, hq, hR2Impl, ?_, ?_, ?_⟩
   · rw [h1, ← mul_assoc g₁, argumentInProof_440, one_mul, mul_assoc e, matrixZModIdentity_3 e, Matrix.mul_assoc]
   · rw [← hcrImpl, h1, smImpl, Matrix.map_mul, Matrix.map_mul, Matrix.map_mul, hcrImpl, aevalIdentity_31 _ e, hR, Matrix.mul_assoc R]
   have h2 : D.castGt (G * (z.map ofRealHom * (e * (g₁ * k)).map ofRealHom)) D.y₀ =
@@ -228,7 +228,7 @@ theorem centerInvariant (hc : Lie.PtsBijOnCondition) (coe : Lie.TailGtPolynomial
     simp only [mul_one, mul_assoc, h5]
     rw [← mul_assoc (D.e2 _), ← c2, mul_assoc, ← mul_assoc (D.e2 _), n1]
   obtain ⟨h3, h4⟩ := StarCastGtCondition.idealEqLog cone aevalIff_2
-  have h5 := (StarCastGtCondition.idealEqLog cone residueEqZero).1
+  have h5 := (StarCastGtCondition.idealEqLog cone argumentInProof_503).1
   have h6Impl := congrArg norm (h4 (G * adjoinEqA D γ))
   rw [hq] at h3 h6Impl
   rw [mul_assoc, show adjoinEqA D γ = _ from (hcrImpl γ.1).symm, ← Matrix.map_mul, eγ, Matrix.map_mul, h2, norm_mul, norm_mul,

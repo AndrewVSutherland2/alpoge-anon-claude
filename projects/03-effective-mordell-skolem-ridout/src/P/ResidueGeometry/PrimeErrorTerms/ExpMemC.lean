@@ -171,7 +171,7 @@ private theorem toNNRealComb_3 (hK : 𝒥.SubmoduleZModCondition_2) (l : Λ) (j 
   have IntegralBoundCenCondition := fun t => toNNRealComb_2 𝒥 hE hNeInProof hK l j h3 t
   simp only [← 𝒥.spanIdentityEq _ _ _ (hL _)] at IntegralBoundCenCondition
   simp only [𝒥.spanIdentityEq _ (T'.card : ℝ≥0) _ (hL _)] at IntegralBoundCenCondition
-  have isOpenMemTarget : ∀ t, dist (expMemC T' q t) ((T'.card : ℝ≥0) • q t) = √(hiEnd η l ^ 2 - lo η l ^ 2) := fun t => by
+  have argumentInProof_479 : ∀ t, dist (expMemC T' q t) ((T'.card : ℝ≥0) • q t) = √(hiEnd η l ^ 2 - lo η l ^ 2) := fun t => by
     rw [← (IntegralBoundCenCondition t).2, Real.sqrt_sq dist_nonneg]
   have size : ∀ t, RadialMetricAction.radius (q t) = √(natDegreeIdentity η P P) := fun t => by
     rw [← combIdentity_4 𝒥 (hL t), Real.sqrt_sq (valueNonneg _)]
@@ -191,7 +191,7 @@ private theorem toNNRealComb_3 (hK : 𝒥.SubmoduleZModCondition_2) (l : Λ) (j 
       c / T'.card * √(hiEnd η l ^ 2 - lo η l ^ 2) := fun v => by
     have : c • q v = (c / T'.card : ℝ≥0) • (T'.card : ℝ≥0) • q v := by
       rw [← mul_smul, div_mul_cancel₀ _ (Nat.cast_ne_zero.2 (by omega))]
-    rw [this, inv_div, RadialMetricAction.distIdentity, dist_comm, isOpenMemTarget]
+    rw [this, inv_div, RadialMetricAction.distIdentity, dist_comm, argumentInProof_479]
     rfl
   have sumMemSubmodule_2 : ∀ v ∈ T, ∑ t ∈ T', RadialMetricAction.conePairing (q t) (𝒥.comb (aevalNeIdeal E α γ v) R) = T'.card * natDegreeIdentity η P R := by
     intro v hvImpl
@@ -202,7 +202,7 @@ private theorem toNNRealComb_3 (hK : 𝒥.SubmoduleZModCondition_2) (l : Λ) (j 
   have back : RadialMetricAction.conePairing h (expMemC T' q s) ≤
       T'.card * RadialMetricAction.conePairing h (q s) + RadialMetricAction.radius h * √(hiEnd η l ^ 2 - lo η l ^ 2) := by
     have := matrixLeDist h (expMemC T' q s) ((T'.card : ℝ≥0) • q s)
-    rw [isOpenMemTarget, matrixIdentity_2, NNReal.coe_natCast] at this
+    rw [argumentInProof_479, matrixIdentity_2, NNReal.coe_natCast] at this
     linarith
   rw [onePointInfinite, Finset.sum_congr rfl fun v hvImpl => by rw [stepBoundInProof_2 v, sumMemSubmodule_2 v hvImpl]] at test
   simp only [size, Finset.sum_const, nsmul_eq_mul] at test

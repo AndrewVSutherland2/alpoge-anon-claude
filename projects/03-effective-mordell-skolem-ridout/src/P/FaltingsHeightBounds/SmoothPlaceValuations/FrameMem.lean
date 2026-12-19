@@ -126,22 +126,22 @@ private lemma ValuationValuationSubringIsLocalData.valuationLeMul (D : Valuation
   let valuationSubringAlgebraMap_8 : s.v.valuationSubring →+* w.valuationSubring := (algebraMap AlgebraicClosureCarrier Ω).restrict _ _ fun c hc => by
     rw [Valuation.mem_valuationSubring_iff] at hc ⊢; rw [D.hAlgebraMapIdentity_7]; exact hc
   let argumentInProof_135 : Fin g → v.valuationSubring := fun i => ⟨T i, D.hOneBound_21 i⟩
-  let mapDomainEqDegree : Fin g → w.valuationSubring := fun i => ⟨t i, D.hOneBound_20 i⟩
+  let argumentInProof_483 : Fin g → w.valuationSubring := fun i => ⟨t i, D.hOneBound_20 i⟩
   have eT : ((MvPolynomial.eval₂ φv argumentInProof_135 P' : v.valuationSubring) : F) =
       MvPolynomial.aeval T (MvPolynomial.map s.v.valuationSubring.subtype P') := by
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_map]
     exact MvPolynomial.eval₂_comp_left v.valuationSubring.subtype φv argumentInProof_135 P'
-  have etaleLam : ((MvPolynomial.eval₂ valuationSubringAlgebraMap_8 mapDomainEqDegree P' : w.valuationSubring) : Ω) =
+  have etaleLam : ((MvPolynomial.eval₂ valuationSubringAlgebraMap_8 argumentInProof_483 P' : w.valuationSubring) : Ω) =
       MvPolynomial.aeval t (MvPolynomial.map s.v.valuationSubring.subtype P') := by
     rw [MvPolynomial.aeval_def, MvPolynomial.eval₂_map]
-    exact MvPolynomial.eval₂_comp_left w.valuationSubring.subtype valuationSubringAlgebraMap_8 mapDomainEqDegree P'
+    exact MvPolynomial.eval₂_comp_left w.valuationSubring.subtype valuationSubringAlgebraMap_8 argumentInProof_483 P'
   have hvImpl : MvPolynomial.aeval T (MvPolynomial.map s.v.valuationSubring.subtype P') ∈ v.valuationSubring :=
     eT ▸ (MvPolynomial.eval₂ φv argumentInProof_135 P').2
   have hw : MvPolynomial.aeval t (MvPolynomial.map s.v.valuationSubring.subtype P') ∈ w.valuationSubring :=
-    etaleLam ▸ (MvPolynomial.eval₂ valuationSubringAlgebraMap_8 mapDomainEqDegree P').2
+    etaleLam ▸ (MvPolynomial.eval₂ valuationSubringAlgebraMap_8 argumentInProof_483 P').2
   refine ⟨hvImpl, hw, ?_⟩
   have submatrixEqMul : (⟨_, hvImpl⟩ : v.valuationSubring) = MvPolynomial.eval₂ φv argumentInProof_135 P' := Subtype.ext eT.symm
-  have kw : (⟨_, hw⟩ : w.valuationSubring) = MvPolynomial.eval₂ valuationSubringAlgebraMap_8 mapDomainEqDegree P' := Subtype.ext etaleLam.symm
+  have kw : (⟨_, hw⟩ : w.valuationSubring) = MvPolynomial.eval₂ valuationSubringAlgebraMap_8 argumentInProof_483 P' := Subtype.ext etaleLam.symm
   rw [submatrixEqMul, kw, MvPolynomial.eval₂_comp_left, MvPolynomial.eval₂_comp_left]
   congr 1
   · exact RingHom.ext fun c => D.res_const c.1 _ _

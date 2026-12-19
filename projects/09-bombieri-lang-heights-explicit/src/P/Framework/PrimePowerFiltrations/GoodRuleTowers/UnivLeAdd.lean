@@ -19,11 +19,11 @@ theorem TopComapBoundConstData.cellIff {J : Type} [Countable J] {x x' : J → L2
     ∃ C : MeasurableSpaceMeasureFinCellData (J → ℝ) L, (∀ j a, C.cell {p | a ≤ p j} = (x j).step a ∧ C.cell {p | a ≤ -p j} = (x' j).step a) ∧
       ∀ S, (∀ j, PairingsCancelAt (x j) (x' j) S) → C.MeasurableSetCellCondition S := ValBotCellTheory.cellIff h
 theorem TopComapBoundConstData.strictMonoEqUniv {J : Type} [Fintype J] {x x' : J → L2Filtration L} (h : TopComapBoundConstData x x') :
-    ∃ (ν : Measure (J → ℝ)) (_ : IsFiniteMeasure ν) (subMembership : Lp ℝ 2 ν → L2Filtration L), Isometry subMembership ∧
-      (∀ f g, subMembership (f + g) = subMembership f ⊞₂ subMembership g) ∧ (∀ (c : ℝ≥0) f, subMembership ((c : ℝ) • f) = c • subMembership f) ∧
-      (∀ j, ∃ f : Lp ℝ 2 ν, (f =ᵐ[ν] fun p => p j) ∧ subMembership f = x j ∧ subMembership (-f) = x' j) ∧
-      (∀ f, (subMembership f).rankMeasure = ν.map f) ∧
-      ∀ S, (∀ j, PairingsCancelAt (x j) (x' j) S) → ∀ f, PairingsCancelAt (subMembership f) (subMembership (-f)) S := by
+    ∃ (ν : Measure (J → ℝ)) (_ : IsFiniteMeasure ν) (argumentInProof_508 : Lp ℝ 2 ν → L2Filtration L), Isometry argumentInProof_508 ∧
+      (∀ f g, argumentInProof_508 (f + g) = argumentInProof_508 f ⊞₂ argumentInProof_508 g) ∧ (∀ (c : ℝ≥0) f, argumentInProof_508 ((c : ℝ) • f) = c • argumentInProof_508 f) ∧
+      (∀ j, ∃ f : Lp ℝ 2 ν, (f =ᵐ[ν] fun p => p j) ∧ argumentInProof_508 f = x j ∧ argumentInProof_508 (-f) = x' j) ∧
+      (∀ f, (argumentInProof_508 f).rankMeasure = ν.map f) ∧
+      ∀ S, (∀ j, PairingsCancelAt (x j) (x' j) S) → ∀ f, PairingsCancelAt (argumentInProof_508 f) (argumentInProof_508 (-f)) S := by
   obtain ⟨C, coord, comapBound⟩ := h.cellIff
   exact ⟨C.ν, C.fin, C.subMembership, C.isometrySubMembership, C.subMembershipIdentity, C.subMembershipIdentity_2,
     fun j => MeasurableSetIciMeasureRealComplTheory.fEqSubMembership C (measurable_pi_apply j) (coord j), C.subMembershipIdentity_6,

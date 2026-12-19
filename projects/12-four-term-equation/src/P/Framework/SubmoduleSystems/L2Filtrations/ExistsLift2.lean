@@ -49,11 +49,11 @@ theorem exists_liftImpl (f k : ℕ) (𝔟 : SaturatedFamily M) (h : 𝔟.HasFini
 def aevalEqZero_3 (Λ : Frobenius K) (M : FiniteMassSubmoduleSystem.{0} K) (j : ℕ) : Set (submonoidEnd_2 Λ M) := {x | ∃ i 𝔟 h, x = submonoidEnd_2.gen Λ (j + i) 𝔟 h}
 
 theorem xMembership_9 (j : ℕ) (x : submonoidEnd_2 Λ M) : x ∈ RealValuedLattice.rankClosure (aevalEqZero_3 Λ M j) := fun ε hε => by
-  obtain ⟨f, 𝔟, h, isOpenMemTarget⟩ := x.2 _ (half_pos hε)
+  obtain ⟨f, 𝔟, h, argumentInProof_479⟩ := x.2 _ (half_pos hε)
   obtain ⟨limInProof_3, h', e, -⟩ := exists_liftImpl (Λ := Λ) f j 𝔟 h
   rw [Nat.add_comm] at e
   exact ⟨submonoidEnd_2.gen Λ f 𝔟 h, ⟨f, limInProof_3, h', e.symm⟩,
-    ((submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔟 h) _).2 isOpenMemTarget).trans_lt (half_lt_self hε)⟩
+    ((submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔟 h) _).2 argumentInProof_479).trans_lt (half_lt_self hε)⟩
 
 private theorem relBound_68 (f : ℕ) (s : OnePoint K) (c : TopIntSmulSubData M) {𝔟 limInProof_3 : SaturatedFamily M} (h : 𝔟.HasFiniteDegree) (h' : limInProof_3.HasFiniteDegree) :
     RealValuedLattice.rel (subInProof_82 Λ f s c 𝔟) (subInProof_82 Λ f s c limInProof_3) ≤ RealValuedLattice.rel (submonoidEnd_2.gen Λ f 𝔟 h) (submonoidEnd_2.gen Λ f limInProof_3 h') := by
@@ -87,8 +87,8 @@ theorem existsSubmonoidEndSub (j : ℕ) (s : OnePoint K) (c : TopIntSmulSubData 
     rw [e₁, e₂, e₁', e₂', Nat.add_comm k i]
     exact relBound_68 _ _ _ _ _
   · intro x ε hε
-    obtain ⟨_, ⟨i, 𝔟, h, rfl⟩, isOpenMemTarget⟩ := xMembership_9 j x ε hε
-    exact ⟨_, ⟨_, i, 𝔟, h, rfl, rfl⟩, isOpenMemTarget⟩
+    obtain ⟨_, ⟨i, 𝔟, h, rfl⟩, argumentInProof_479⟩ := xMembership_9 j x ε hε
+    exact ⟨_, ⟨_, i, 𝔟, h, rfl, rfl⟩, argumentInProof_479⟩
   · rintro _ _ ⟨i, 𝔟, h, rfl, rfl⟩
     rw [submonoidEnd_2.genIdentity_7, FiniteMassSubmoduleSystem.subCardEq, subInProof_82, SaturatedFamily.swapIdentityEq (matrixNeZero_3 _)]
 

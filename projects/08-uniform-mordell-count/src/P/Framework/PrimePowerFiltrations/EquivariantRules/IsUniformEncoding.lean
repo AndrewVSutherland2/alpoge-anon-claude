@@ -136,7 +136,7 @@ theorem SubmoduleSumNegDisjointData.supportIdentity (h : SubmoduleSumNegDisjoint
     have submoduleInProof_37 := submoduleInjective w (pairVariables w' x)
     have fw' : IsDeterminedBy w' (pairVariables w (pairVariables w' x)) := dependsOnGt (pairVariables w (pairVariables w' x)) fun y => y.2.1
     have fx : IsDeterminedBy x (pairVariables w (pairVariables w' x)) := dependsOnGt (pairVariables w (pairVariables w' x)) fun y => y.2.2
-    have subMembership : ∀ {J J' : Finset MixedAlphabetIndex} {w w' : MixedSampleSpace → Γ}, IsUniformEncoding J w → IsUniformEncoding J' w' → Disjoint I J → Disjoint (I ∪ J) J' →
+    have argumentInProof_508 : ∀ {J J' : Finset MixedAlphabetIndex} {w w' : MixedSampleSpace → Γ}, IsUniformEncoding J w → IsUniformEncoding J' w' → Disjoint I J → Disjoint (I ∪ J) J' →
         generalPosition_2 W (I ∪ J) e w = entropyFiltration W (pairVariables (fun ω => e ω + w ω + w' ω) w') ⊞₂ negCoordinateFiltration W (I ∪ J ∪ J') := by
       intro J J' w w' hw hw' hd d₃
       have g := (he.evalEqZero hw hd).evalEqZero hw' d₃
@@ -148,13 +148,13 @@ theorem SubmoduleSumNegDisjointData.supportIdentity (h : SubmoduleSumNegDisjoint
       · exact Prod.ext (add_right_cancel (h₁.trans (congrArg _ h₂.symm))) h₂
       · exact Prod.ext (congrArg₂ (· + ·) h₁ h₂) h₂
     have n₁ : B₁.smulNegCoordinateFiltration W = generalPosition_2 W (I ∪ J) e w := by
-      rw [s.topIdentity.2.2, b₂.top, oneSmulDisjointEq, subMembership hw hw' hd d₃]
+      rw [s.topIdentity.2.2, b₂.top, oneSmulDisjointEq, argumentInProof_508 hw hw' hd d₃]
       congr 1
       exact leAntisymmSetoidBoundEq (dependsOnGt _ Prod.swap) (dependsOnGt _ Prod.swap)
     have n₃ : B₃.smulNegCoordinateFiltration W = generalPosition_2 W (I ∪ J') e w' := by
       rw [s'.topIdentity.2.2, b₄.top, s.symm.topIdentity.2.2, b₁.top,
         elimHzEq (submoduleInProof_59.symm.mono (submoduleInjective_2 w' x) fun _ _ e => e) (submoduleSubmoduleMatrix g.is fx) (submoduleSubmoduleMatrix g.is submoduleInProof_37),
-        subMembership hw' hw hd' hDisjointEqDisjointUnionLeft, oneSmulDisjointEq, Finset.union_right_comm]
+        argumentInProof_508 hw' hw hd' hDisjointEqDisjointUnionLeft, oneSmulDisjointEq, Finset.union_right_comm]
       simp only [x, add_right_comm]
     rw [h.swap he hw hd, h.swap he hw' hd', ← n₁, ← n₃, matrixIdentity]
     exact matrixEqZero_8 (h.topInProof torZMod b₁).2.1 (h.topInProof torZMod b₁).2.2 (s.subringIffSubmoduleMatrix (s'.on (h.topInProof hw'.valuationIdentity_2 b₃).2.2))
@@ -173,7 +173,7 @@ theorem SubmoduleSumNegDisjointData.grpOver (h : SubmoduleSumNegDisjointData θ 
     obtain ⟨B, hB, n⟩ := (unionIdentity_3 (W := W) he (hw i) (hd i)).1
     rw [← n, ← hB.top]
     exact ⟨(topInProof_4 (subringInProof_29 hB hy)).symm, topEqZero B⟩
-  have topInProof : ∀ i, (M e ⊞₂ θ • generalPosition_2 W (I ∪ J i) e (w i)) ⊞₂ P (w i) = 0 := fun i => by
+  have argumentInProof_516 : ∀ i, (M e ⊞₂ θ • generalPosition_2 W (I ∪ J i) e (w i)) ⊞₂ P (w i) = 0 := fun i => by
     obtain ⟨B, hB, n⟩ := (unionIdentity_3 (W := W) he (hw i) (hd i)).2
     rw [h.swap he (hw i) (hd i), ← n]
     exact (h.topInProof (hw i).valuationIdentity_2 hB).1
@@ -181,17 +181,17 @@ theorem SubmoduleSumNegDisjointData.grpOver (h : SubmoduleSumNegDisjointData θ 
     fun i => RadialMetricAction.ConePairingsCancelAt.elimInProof (valueEqZero_12 (par i hξ).2 θ) ((par i hξ).1.stepCondition θ)
       ((par i (h.powBoundInProof_57.eqv.aevalEqU he.valuationIdentity_2)).1.stepCondition θ)
   simp only [assoc]
-  refine grpOverLeDist topInProof (fun i => ?_) (fun i i' hi => h.supportIdentity he (hw i) (hw i') (hd i) (hd i') (hJImpl i i' hi.symm))
+  refine grpOverLeDist argumentInProof_516 (fun i => ?_) (fun i i' hi => h.supportIdentity he (hw i) (hw i') (hd i) (hd i') (hJImpl i i' hi.symm))
     (fun i => ?_) n
   · have h₁ : conePairing ξ (P (w i)) = 0 := by
       rw [matrixIdentity]
       exact matrixEqZero_3 ((hw i).pEqZero he (hd i).symm) (h.instProperSpaceMatrix.isCentered _ (hw i).valuationIdentity_2) (h.instProperSpaceMatrix.eqv.aevalEqU (hw i).valuationIdentity_2) hξ
-    have h₂ := matrixNonpos_2 (topInProof i) ξ
+    have h₂ := matrixNonpos_2 (argumentInProof_516 i) ξ
     have h₃ := matrixBound ξ (M e) (θ • generalPosition_2 W (I ∪ J i) e (w i))
     have h₄ : _ + _ = _ := (par i hξ).1
     rw [matrixIdentity_2] at h₃
     exact ⟨le_antisymm (by linarith) (by nlinarith), h₁⟩
   · obtain ⟨g, hg⟩ := conj' he.valuationIdentity_2.1 (hw i).valuationIdentity_2.1 fun c => (he.valuationIdentity_2.2 c).trans ((hw i).valuationIdentity_2.2 c).symm
-    rw [← (matrixIdentity_21 (topInProof i)).1, ← hg, ← h.instProperSpaceMatrix.eqv g e he.valuationIdentity_2, ← matrixEqPow, matrixIdentity_11, matrixEqPow]
+    rw [← (matrixIdentity_21 (argumentInProof_516 i)).1, ← hg, ← h.instProperSpaceMatrix.eqv g e he.valuationIdentity_2, ← matrixEqPow, matrixIdentity_11, matrixEqPow]
 
 end ArithmeticProofFramework.ResidueGeometry.LevelLift

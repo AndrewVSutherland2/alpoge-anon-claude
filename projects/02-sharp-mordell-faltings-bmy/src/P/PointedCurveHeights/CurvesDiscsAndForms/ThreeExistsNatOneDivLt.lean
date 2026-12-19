@@ -16,7 +16,7 @@ theorem logHeightNonnegSupport {δ r r' : ℕ} {ε ε' B B' : ℝ} (h : NumberFi
     exact Real.log_intCast_nonneg _
   gcongr
 
-theorem jumpInProof_23 (finsuppEqAdd : GenusMaxCondition) {H : ℕ → ℕ} (hH : IsGrowthFunction H)
+theorem jumpInProof_23 (argumentInProof_472 : GenusMaxCondition) {H : ℕ → ℕ} (hH : IsGrowthFunction H)
     (h : ∀ s g, 0 < g → g ≤ s → PointHeightAt g s (1 / (s + 1)) (H s)) {s δ : ℕ} (three : 3 ≤ δ) (hδ : δ ≤ s) :
     NumberFieldFinrankCondition_68 δ s (1 / (s + 1)) (jump H s) := by
   obtain ⟨t, ht⟩ : ∃ t, t = 3 * s ^ 2 * (s + 1) := ⟨_, rfl⟩
@@ -25,7 +25,7 @@ theorem jumpInProof_23 (finsuppEqAdd : GenusMaxCondition) {H : ℕ → ℕ} (hH 
   have st : 3 * s ≤ t := by nlinarith [pow_pos (show 0 < s by omega) 2]
   have gt : genusImpl δ ≤ t := by nlinarith
   have t1 : (1 : ℝ) ≤ t + 1 := by simp
-  refine logHeightNonnegSupport (finsuppEqAdd δ t _ _ three (by positivity) ((div_le_one (by positivity)).2 t1) (h t _ pos gt))
+  refine logHeightNonnegSupport (argumentInProof_472 δ t _ _ three (by positivity) ((div_le_one (by positivity)).2 t1) (h t _ pos gt))
     (by omega) ?_ ?_
   · have a : (3 : ℝ) ≤ δ := by exact_mod_cast three
     have b : (δ : ℝ) ≤ s := by exact_mod_cast hδ

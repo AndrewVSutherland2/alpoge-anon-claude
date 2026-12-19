@@ -96,14 +96,14 @@ theorem detLog (ap : SubmoduleFinrankCondition_6) (hη : 0 < η) (hR : 0 < R) : 
     have nb : ∀ t ∈ ball (0 : ℂ) 2, ‖t • κ • b j‖ ≤ B * τ := fun t ht => by
       rw [smul_comm, norm_smul, norm_smul, mul_comm ‖t‖]
       exact powEqMul_2 _ (mul_le_mul (hb j).1 (mem_ball_zero_iff.1 ht).le (norm_nonneg _) hValuePos_27.le)
-    have submoduleInProof_8 : ∀ t ∈ ball (0 : ℂ) 2, t • κ • b j ∈ ball 0 ρ := fun t ht => mem_ball_zero_iff.2 ((nb t ht).trans_lt t2)
+    have argumentInProof_510 : ∀ t ∈ ball (0 : ℂ) 2, t • κ • b j ∈ ball 0 ρ := fun t ht => mem_ball_zero_iff.2 ((nb t ht).trans_lt t2)
     refine ⟨_, (W.differentiableAtGtTop a (g * u) (i j)).comp (f := fun t : ℂ => t • κ • b j) (by fun_prop)
-      fun t ht => ball_subset_ball realInProof_37 (submoduleInProof_8 t ht), fun t ht => ?_⟩
-    obtain ⟨m1, prodEqMul⟩ := mv _ (submoduleInProof_8 t ht)
+      fun t ht => ball_subset_ball realInProof_37 (argumentInProof_510 t ht), fun t ht => ?_⟩
+    obtain ⟨m1, prodEqMul⟩ := mv _ (argumentInProof_510 t ht)
     obtain ⟨p1, p2⟩ := hp _ (valuationEqOne_6 hw j ht)
     rw [norm_sub_rev]
     refine (v2 _ p2 a _ ((W.fr a _ fa _).2 (by
-      rw [mulBoundInProof]; exact (S.hBallEqNorm _ _ (ball_subset_ball realInProof_37 (submoduleInProof_8 t ht))).1)) ?_).trans (min_le_left _ _)
+      rw [mulBoundInProof]; exact (S.hBallEqNorm _ _ (ball_subset_ball realInProof_37 (argumentInProof_510 t ht))).1)) ?_).trans (min_le_left _ _)
     have maxLeMaxRightMap := prodEqMul 0 (mem_ball_self ackBound_4)
     have modelInProof := S.evalBoundInProof (mv 0 (mem_ball_self ackBound_4)).1 (z := g • S.y) (by rw [e]; nlinarith)
     have sizeInProof := S.mulBoundInProof_74 (sq_nonneg τ) hu

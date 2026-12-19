@@ -17,7 +17,7 @@ theorem subMembershipInj (lv : PureShimura.F.MemCongruenceSubgroupIff) {T : subg
 theorem evalEqDerivation {F : ℕ → ℕ} (H : filterInProof_5 F) (lv : PureShimura.F.MemCongruenceSubgroupIff) (mvPolynomialMemP : M.CardAlgebraicIndependentCondition F) (en : M.GeneralPositionMatrixCondition F) (detLeVecCons : OneCoreCondition F) (argumentInProof_168 : NumberFieldValuationSubringCondition_2 F) (zModIdentity_9 : GenNeBotCondition) (gb : SubtypeRowCondition)
     (kl : TraceCondition) : SubmonoidAlgebraicNumbersCondition (casesZero F) := by
   rintro T D o C m is R s E₀ K μ ψ a c smImpl coeffEqSign prodEqZero ⟨x₁, hx₁⟩ hc coeffIffRange v e v' e' l₁ l₂
-  obtain ⟨totalDegreeIffEval, ms, x, g, finrankEqProd, xs, valuationLtIsAlgebraic⟩ := id smImpl
+  obtain ⟨argumentInProof_518, ms, x, g, finrankEqProd, xs, valuationLtIsAlgebraic⟩ := id smImpl
   obtain ⟨f, hf, pMemIdeal⟩ := detLeVecCons.1 T D o C m is R s E₀ K μ ψ a c smImpl coeffEqSign prodEqZero ⟨x₁, hx₁⟩ hc coeffIffRange v e v' e' l₁ l₂
   obtain ⟨a₀, hx⟩ := ((fullCondition_2 T).2.2 m s.m).1 a.hn x
   obtain ⟨c₀, hc₀, hMat_4⟩ := prodEqZero.co _ a₀
@@ -33,7 +33,7 @@ theorem evalEqDerivation {F : ℕ → ℕ} (H : filterInProof_5 F) (lv : PureShi
     ((List.length_filterMap_le _ _).trans_eq List.length_ofFn) (Nat.le_succ_of_le (hw k).1)
   obtain ⟨p, hp, isPrimeInProof_24⟩ := addSubmonoidIdentity_2 (ms.2 a₀.I)
   have l : R ≤ F R := (AckLeAckLtAckRightTheory.rBound_3 9 R).trans (H.g.le R)
-  have lamIdentity : s.N ≤ R := (coeffEqSign.2.1.1.ge.trans (rank_le_width E₀)).trans totalDegreeIffEval
+  have lamIdentity : s.N ≤ R := (coeffEqSign.2.1.1.ge.trans (rank_le_width E₀)).trans argumentInProof_518
   have mvPolynomialInProof_10 : a₀.subalgebraInProof (g • x) := by
     obtain ⟨t, e⟩ := (o.im.2 x (g • x)).1 ((o.eqv g x).trans finrankEqProd.1).symm
     rw [subalgebraInProof_5.subalgebraInProof, e, matrixIffPow.1 (matrixInProof_593 a₀)]

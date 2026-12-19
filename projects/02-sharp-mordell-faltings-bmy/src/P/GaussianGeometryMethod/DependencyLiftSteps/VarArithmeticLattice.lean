@@ -25,10 +25,10 @@ theorem varArithmeticLattice : DepConditionCondition_17 := by
   intro lattice denDom A n ι _ _ K dep τ hK hS R q m hG
   obtain ⟨-, hfix, -⟩ := lattice K dep τ hK hS R q m hG
   have hvol : (A.natDegreeNeEval_2 q).integralIdentity (R.mvPolynomialEqAeval q m) = 0 := ((A.natDegreeNeEval_2 q).integralIdentityIdentity _ 0).2.1
-  have mapDomainEqDegree := K.S.bGt.twist
+  have argumentInProof_483 := K.S.bGt.twist
   refine ⟨?_, ?_, ?_⟩
   · intro y z hy hz
-    have h := mapDomainEqDegree.box q (R.mvPolynomialEqAeval q m) y z K.S.ratFuncSubmodule hvol K.S.one_le hy.1 hz.1 hy.2.1 hz.2.1
+    have h := argumentInProof_483.box q (R.mvPolynomialEqAeval q m) y z K.S.ratFuncSubmodule hvol K.S.one_le hy.1 hz.1 hy.2.1 hz.2.1
     have hm := DepPrimesCondition_5.logLePow_20 K.S.bGt.nonneg K.S.one_le
     have hmgImpl := hK.lamBinEntropy
     simp only [SubReadSurjReadData.lamBinEntropy] at hmgImpl
@@ -43,9 +43,9 @@ theorem varArithmeticLattice : DepConditionCondition_17 := by
         simp [subalgebraMvPolynomial, ResidueGeometry.eventProbability]
       exact h0.trans hK.arithmeticOrder.1.le
     have hd := hfix g edgeInProof_6
-    have e1 := (mapDomainEqDegree.inv q g (g⁻¹ • R.mvPolynomialEqAeval q m)).2 y hy.1
+    have e1 := (argumentInProof_483.inv q g (g⁻¹ • R.mvPolynomialEqAeval q m)).2 y hy.1
     rw [smul_inv_smul] at e1
-    have e2 := (mapDomainEqDegree.evalBoundInProof q (g⁻¹ • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) ((A.integralIdentityIdentity_3 q g⁻¹ _).1.trans hvol) hvol).2.1 y
+    have e2 := (argumentInProof_483.evalBoundInProof q (g⁻¹ • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) ((A.integralIdentityIdentity_3 q g⁻¹ _).1.trans hvol) hvol).2.1 y
     have hdist : dist (g⁻¹ • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) = dist (g • R.mvPolynomialEqAeval q m) (R.mvPolynomialEqAeval q m) := by
       rw [← dist_smul g, smul_inv_smul, dist_comm]
     have logInProof_150 : 0 ≤ Real.log ((q : ℕ) : ℝ) := Real.log_nonneg (by exact_mod_cast q.2.one_lt.le)

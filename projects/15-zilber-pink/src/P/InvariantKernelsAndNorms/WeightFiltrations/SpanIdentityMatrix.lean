@@ -62,11 +62,11 @@ theorem impCastLe (s : subringMvPolynomial D T C y x h) {Z : ℕ} (k : SecNilIsN
 theorem addBoundMinpolyIdentity_2 (u : CardMatrixConditionCondition) : SubsemiringDepMatrixCondition := fun n => by
   obtain ⟨c₀, u⟩ := u n
   obtain ⟨c, u⟩ := u 3 n
-  refine ⟨1 + c + n + 1 + 1, fun D X l s d B t y a ⟨q, q0, q1Impl, totalDegreeIffEval⟩ m => ?_⟩
+  refine ⟨1 + c + n + 1 + 1, fun D X l s d B t y a ⟨q, q0, q1Impl, argumentInProof_518⟩ m => ?_⟩
   obtain ⟨𝒯, -, u⟩ := u D (X + B) l s (d.trans (by exact_mod_cast Nat.le_add_right X B)) l
   obtain ⟨T, -, t1, t2, x, h, S⟩ := u y m.1
   have r := (subringMatrix_3 a).1
-  have e := matrixEqH le_rfl S r ⟨q, q0, by omega, totalDegreeIffEval⟩ m.2
+  have e := matrixEqH le_rfl S r ⟨q, q0, by omega, argumentInProof_518⟩ m.2
   obtain ⟨P, b, ψ, -, K, eyImpl⟩ := elimEqInl S
   refine ⟨x, ⟨K.1, ?_⟩, K.maximalIdealIdentity (by exact_mod_cast t2.trans (Nat.pow_le_pow_right (by omega) (by omega))), fun Z k => ?_⟩
   · have := inlIdentity_25 (h := -h) r (by rw [mulVec_neg, e]) m.2

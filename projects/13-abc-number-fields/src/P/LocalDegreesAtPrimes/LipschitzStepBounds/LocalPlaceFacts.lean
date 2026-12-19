@@ -37,8 +37,8 @@ structure LocalPlaceFacts : Prop where
   g2 : idealMvPowerSeries_3
 
 theorem localPlaceFacts_of_inputs (c1 : MvPolynomialAlgebraicNumbers) (c2 : C2Impl) (ofNatCond_2 : ArithmeticCondition_191) (dvdRflAlg : ArithmeticCondition_153) (t1 : LieCastCondition) (t2 : T2Impl) (t3Impl : SpanBoundArithmeticActionCondition) (univPiFinset : ArithmeticActionSpanBoundCondition)
-    (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition) (powBoundInProof_10 : PrimesSubCondition)
+    (argumentInProof_482 : PrimesIntegralIdentityCondition) (powBoundInProof_10 : PrimesSubCondition)
     (t8 : SubgroupEquivSubCondition) (g1 : submonoidInProof) (g2 : idealMvPowerSeries_3) : LocalPlaceFacts :=
-  ⟨dvdRflAlg c1 (ofNatCond_2 c2), t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, t8, g1, g2⟩
+  ⟨dvdRflAlg c1 (ofNatCond_2 c2), t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10, t8, g1, g2⟩
 
 end Arithmetic.E.ValuationSubringMvPolynomial

@@ -27,13 +27,13 @@ theorem denMemSubmodule (x : submoduleZModEqCol ι) {Y : ℕ} (b : PrimeMatrixCo
   have i := mul_nonsing_inv β z.isUnit
   have c : ∀ X ∈ prodGt D.L ℚ, ∀ v, β *ᵥ X *ᵥ ι *ᵥ v = X *ᵥ (β * ι) *ᵥ v := fun X q v => by
     rw [mulVec_mulVec _ β, coefficientNormIffAddSubgroup.1 l X q, ← mulVec_mulVec, mulVec_mulVec v]
-  have totalDegreeIffEval : ∀ i j, ((β * ι) i j).den ∣ N := fun i j => by
+  have argumentInProof_518 : ∀ i j, ((β * ι) i j).den ∣ N := fun i j => by
     have : AdelicGaloisAction.isAlgebraicIff (A * x.J) = (N : ℚ) • (β * ι) := (Matrix.map_mul (f := Int.castRingHom ℚ)).trans
       ((congrArg₂ (· * ·) e x.j).trans (Matrix.smul_mul _ _ _))
     rw [eq_div_of_mul_eq (Nat.cast_ne_zero.2 p.ne') ((mul_comm _ _).trans (congrFun₂ this i j).symm), ← Int.natCast_dvd_natCast]
     exact (show Rat.divInt ((A * x.J) i j) N = _ from Rat.divInt_eq_div _ _) ▸ Rat.den_dvd _ _
-  refine ⟨⟨⟨N, p, le_rfl, totalDegreeIffEval⟩, (rank_mul_eq_right_of_isUnit_det _ _ z.isUnit).trans b.2.1, x.varLocalHeight.mul a.1, fun y u =>
-    aevalIffIdentity β ι y ▸ a.2 _ (b.2.2.2.1 y u), b.2.2.2.2.1, fun v _ => ?_⟩, totalDegreeIffEval, fun ω w => (x.cenImpl w).imp fun ω' q => ⟨q.1, by
+  refine ⟨⟨⟨N, p, le_rfl, argumentInProof_518⟩, (rank_mul_eq_right_of_isUnit_det _ _ z.isUnit).trans b.2.1, x.varLocalHeight.mul a.1, fun y u =>
+    aevalIffIdentity β ι y ▸ a.2 _ (b.2.2.2.1 y u), b.2.2.2.2.1, fun v _ => ?_⟩, argumentInProof_518, fun ω w => (x.cenImpl w).imp fun ω' q => ⟨q.1, by
       rw [Matrix.mul_assoc, q.2, ← Matrix.mul_assoc, mulIff_10.1 l _ q.1, Matrix.mul_assoc], q.2⟩, fun v => ?_⟩
   · rw [← one_mulVec v, ← i, ← mulVec_mulVec, ← mulVecLin_apply, ← Submodule.mem_comap]
     refine x.top (fun X q v => ?_) _

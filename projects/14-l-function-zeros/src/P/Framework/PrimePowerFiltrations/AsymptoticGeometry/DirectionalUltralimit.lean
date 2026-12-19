@@ -225,20 +225,20 @@ theorem atTopLow {n n' : M.F} (h : L2Filtration.IsOpposite n n') (hk : ∀ᶠ d 
     ∀ x, UnifSqIntegrableDiff V x → (∀ᶠ d in atTop, L2Filtration.PairingsCancelOnSteps n n' (x d)) →
       L2Filtration.PairingsCancelOnSteps (T.embed.mapFiltration n) (T.embed.mapFiltration n') (T.low x) := by
   have h0 : n ⊞₂ n' = 0 := h
-  have topInProof : L2Filtration.IsOpposite (T.embed.mapFiltration n) (T.embed.mapFiltration n') := by
+  have argumentInProof_516 : L2Filtration.IsOpposite (T.embed.mapFiltration n) (T.embed.mapFiltration n') := by
     have g := (T.distIdentity_27 (u := n) (u' := n') (hk.mono fun d hd => ?_)).2
     · show T.embed.mapFiltration n ⊞₂ T.embed.mapFiltration n' = 0
       rw [← g, h0, FiniteMassSubmoduleSystem.LaxHom.valueEqZero_66]
     · rw [h0, (h.sEqStep (V d)).1 hd]; simp [conePairing, radius]
   have low : ∀ x, UnifSqIntegrableDiff V x → (∀ᶠ d in atTop, L2Filtration.PairingsCancelOnSteps n n' (x d)) →
       L2Filtration.PairingsCancelOnSteps (T.embed.mapFiltration n) (T.embed.mapFiltration n') (T.low x) := fun x hx hxk => by
-    rw [topInProof.sEqStep]
-    refine le_antisymm (matrixNonpos_2 topInProof _)
+    rw [argumentInProof_516.sEqStep]
+    refine le_antisymm (matrixNonpos_2 argumentInProof_516 _)
       (ge_of_tendsto ((tendstoGtDist_17 T hx n).add (tendstoGtDist_17 T hx n'))
         (((hxk.filter_mono T.hU).and (hk.filter_mono T.hU)).mono fun d hd => ?_))
     linarith [IntegralMonoUltrafilterTheory.matrixLeDist_4 (V d) (x d) n, IntegralMonoUltrafilterTheory.matrixLeDist_4 (V d) (x d) n',
       (h.sEqStep _).1 hd.1, (h.sEqStep _).1 hd.2]
-  refine ⟨topInProof, fun u hu => ?_, low⟩
+  refine ⟨argumentInProof_516, fun u hu => ?_, low⟩
   rw [T.embed_eq_low u]
   exact low _ (ofForallAtTopGt V u) (hk.mono fun d hd => h.stepInProof hu hd)
 

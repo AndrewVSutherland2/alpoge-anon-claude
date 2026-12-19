@@ -182,36 +182,36 @@ theorem algebraicClosureLetI : ValuationConditionCondition_4 := by
       calc 4 = 2 ^ 2 := by norm_num
         _ ≤ (g + 2) ^ 2 := Nat.pow_le_pow_left (by omega) 2
         _ ≤ (g + 2) ^ (g + 2) := Nat.pow_le_pow_right (by omega) (by omega)
-    have coeffEqSupport : ∀ c ≤ 4, ∀ i, 1 ≤ i → c ≤ G^[i] g := fun c hc i hi => up (hc.trans ofNatCond) hi
+    have argumentInProof_455 : ∀ c ≤ 4, ∀ i, 1 ≤ i → c ≤ G^[i] g := fun c hc i hi => up (hc.trans ofNatCond) hi
     have hPowEqLeRfl_17 : g ≤ G^[0] g := le_rfl
     have hPowIdentity_415 : n ≤ G^[0] g := hw.2.1
     have hPowEqLeRfl_22 : G g ≤ G^[1] g := le_rfl
     have hPowEqHr : r ≤ G^[1] g := hr
     have addBound_3 : n * G^[4] g ≤ G^[5] g := M 4 (up hPowIdentity_415 (by norm_num)) le_rfl
     have addLePow_2 : n * G^[4] g + g ≤ G^[6] g := A 5 addBound_3 (up hPowEqLeRfl_17 (by norm_num))
-    have powerSeriesCardLe : n * G^[4] g + g + 1 ≤ G^[7] g := A 6 addLePow_2 (coeffEqSupport 1 (by norm_num) 6 (by norm_num))
+    have powerSeriesCardLe : n * G^[4] g + g + 1 ≤ G^[7] g := A 6 addLePow_2 (argumentInProof_455 1 (by norm_num) 6 (by norm_num))
     have argumentInProof_5 : n * G^[4] g + g + 1 + n ≤ G^[8] g := A 7 powerSeriesCardLe (up hPowIdentity_415 (by norm_num))
     have naturalInProof_2 : specInProof_20 ≤ G^[9] g := SubringMvPolynomialCondition 8 argumentInProof_5
     have dimInProof_2 : g + specInProof_20 ≤ G^[10] g := A 9 (up hPowEqLeRfl_17 (by norm_num)) naturalInProof_2
     have dimInProof_5 : g + specInProof_20 + G g ≤ G^[11] g := A 10 dimInProof_2 (up hPowEqLeRfl_22 (by norm_num))
-    have mulVecLinArithmeticAction : g + specInProof_20 + G g + 1 ≤ G^[12] g := A 11 dimInProof_5 (coeffEqSupport 1 (by norm_num) 11 (by norm_num))
+    have mulVecLinArithmeticAction : g + specInProof_20 + G g + 1 ≤ G^[12] g := A 11 dimInProof_5 (argumentInProof_455 1 (by norm_num) 11 (by norm_num))
     have hSubmoduleMatrixIdentity_107 : submoduleMatrix ≤ G^[13] g := SubringMvPolynomialCondition 12 mulVecLinArithmeticAction
     have hLogEqBy_40 : n * submoduleMatrix ≤ G^[14] g := M 13 (up hPowIdentity_415 (by norm_num)) hSubmoduleMatrixIdentity_107
     have lieClosure : n * submoduleMatrix + g ≤ G^[15] g := A 14 hLogEqBy_40 (up hPowEqLeRfl_17 (by norm_num))
-    have hMinpolyNatDegree : n * submoduleMatrix + g + 1 ≤ G^[16] g := A 15 lieClosure (coeffEqSupport 1 (by norm_num) 15 (by norm_num))
+    have hMinpolyNatDegree : n * submoduleMatrix + g + 1 ≤ G^[16] g := A 15 lieClosure (argumentInProof_455 1 (by norm_num) 15 (by norm_num))
     have hLeRflIdentity_28 : n * submoduleMatrix + g + 1 + n ≤ G^[17] g := A 16 hMinpolyNatDegree (up hPowIdentity_415 (by norm_num))
     have hUBound : G (n * submoduleMatrix + g + 1 + n) ≤ G^[18] g := SubringMvPolynomialCondition 17 hLeRflIdentity_28
     have hSubmoduleMatrixIdentity_76 : G (n * submoduleMatrix + g + 1 + n) + specInProof_20 ≤ G^[19] g := A 18 hUBound (up naturalInProof_2 (by norm_num))
     have hLamEqPowLePowRight_3 : G (n * submoduleMatrix + g + 1 + n) + specInProof_20 + G g ≤ G^[20] g := A 19 hSubmoduleMatrixIdentity_76 (up hPowEqLeRfl_22 (by norm_num))
-    have hSubmoduleMatrixIdentity_67 : G (n * submoduleMatrix + g + 1 + n) + specInProof_20 + G g + 1 ≤ G^[21] g := A 20 hLamEqPowLePowRight_3 (coeffEqSupport 1 (by norm_num) 20 (by norm_num))
+    have hSubmoduleMatrixIdentity_67 : G (n * submoduleMatrix + g + 1 + n) + specInProof_20 + G g + 1 ≤ G^[21] g := A 20 hLamEqPowLePowRight_3 (argumentInProof_455 1 (by norm_num) 20 (by norm_num))
     have hSubmoduleMatrixIdentity_66 : G (G (n * submoduleMatrix + g + 1 + n) + specInProof_20 + G g + 1) ≤ G^[22] g := SubringMvPolynomialCondition 21 hSubmoduleMatrixIdentity_67
     have l23 : G (G (n * submoduleMatrix + g + 1 + n) + specInProof_20 + G g + 1) + 2 ≤ G^[23] g :=
-      A 22 hSubmoduleMatrixIdentity_66 (coeffEqSupport 2 (by norm_num) 22 (by norm_num))
-    have hPowEqLeRfl_24 : r + 3 ≤ G^[23] g := up (A 1 hPowEqHr (coeffEqSupport 3 (by norm_num) 1 le_rfl)) (by norm_num)
+      A 22 hSubmoduleMatrixIdentity_66 (argumentInProof_455 2 (by norm_num) 22 (by norm_num))
+    have hPowEqLeRfl_24 : r + 3 ≤ G^[23] g := up (A 1 hPowEqHr (argumentInProof_455 3 (by norm_num) 1 le_rfl)) (by norm_num)
     have hSubmoduleMatrixEqSubmodule_4 : (G (G (n * submoduleMatrix + g + 1 + n) + specInProof_20 + G g + 1) + 2) ^ (r + 3) ≤ G^[24] g := submoduleInProof_12 23 l23 hPowEqLeRfl_24
     have hSubmoduleMatrixEqAddBound : n * submoduleMatrix + n * G^[4] g ≤ G^[15] g := A 14 hLogEqBy_40 (up addBound_3 (by norm_num))
     have hDvdIdentity_2 : n * submoduleMatrix + n * G^[4] g + g ≤ G^[16] g := A 15 hSubmoduleMatrixEqAddBound (up hPowEqLeRfl_17 (by norm_num))
-    have hSubmoduleMatrixIdentity_70 : n * submoduleMatrix + n * G^[4] g + g + 1 ≤ G^[17] g := A 16 hDvdIdentity_2 (coeffEqSupport 1 (by norm_num) 16 (by norm_num))
+    have hSubmoduleMatrixIdentity_70 : n * submoduleMatrix + n * G^[4] g + g + 1 ≤ G^[17] g := A 16 hDvdIdentity_2 (argumentInProof_455 1 (by norm_num) 16 (by norm_num))
     have hSubmoduleMatrixIdentity_119 : n * submoduleMatrix + n * G^[4] g + g + 1 + n ≤ G^[18] g := A 17 hSubmoduleMatrixIdentity_70 (up hPowIdentity_415 (by norm_num))
     have hSpec_2 := M 24 hSubmoduleMatrixEqSubmodule_4 (up hSubmoduleMatrixIdentity_119 (by norm_num))
     have hSpec_3 := A 25 (up hSubmoduleMatrixEqSubmodule_4 (by norm_num)) hSpec_2

@@ -43,7 +43,7 @@ theorem ContainsSpecialLinearCardCondition_8.den {σ A K : Type} [CommRing A] [I
 
 open ContainsSpecialLinearCardCondition_8
 
-theorem topMvPolynomialMap_5 : RingsProductRootAdaptData → CharZeroIsHomogeneousCondition_2 → IsDomainCharZeroCondition_5 → MvPolynomialAevalCondition_22 := fun o existsCastSubmatrix gi N n d K J ι _ _ _ _ y G top hG => by
+theorem topMvPolynomialMap_5 : RingsProductRootAdaptData → CharZeroIsHomogeneousCondition_2 → IsDomainCharZeroCondition_5 → MvPolynomialAevalCondition_22 := fun o argumentInProof_466 gi N n d K J ι _ _ _ _ y G top hG => by
   let f : MvPolynomial ι ℚ →+* K := (aeval y : MvPolynomial ι ℚ →ₐ[ℚ] K).toRingHom
   let A := MvPolynomial ι ℚ ⧸ RingHom.ker f
   let mk : MvPolynomial ι ℚ →+* A := Ideal.Quotient.mk _
@@ -76,7 +76,7 @@ theorem topMvPolynomialMap_5 : RingsProductRootAdaptData → CharZeroIsHomogeneo
       ∀ (R' : Type) [Field R'] [Algebra F R'] (x' : Fin N → R') l, φ (mk (s l)) ≠ 0 → BaseCondition_2 (ringHomBound G y') x' → UniformBounds.NumberFieldHeightOneSpectrum F R' → x' l ≠ 0 →
         (GT.GeneralType F R' ↔ g l) := fun F _ _ φ y' h fa' R' _ _ x' l q subgroupEquiv_9 ge' n' => by
     let Ω := AlgebraicClosure F
-    obtain ⟨⟨L, _, _, j, li⟩, t⟩ := (existsCastSubmatrix N d F R' J _ x' fa'.1 subgroupEquiv_9).2.2.2 Ω (algebraMap F Ω)
+    obtain ⟨⟨L, _, _, j, li⟩, t⟩ := (argumentInProof_466 N d F R' J _ x' fa'.1 subgroupEquiv_9).2.2.2 Ω (algebraMap F Ω)
     obtain ⟨t1, -, t2⟩ := t L j ge' li
     have hGenIdentity_7 := ((o.gen N F J (ringHomBound G y')).2.2.2 Ω (algebraMap F Ω)).2.2.2 n d 0 0 fa'
     have n'' : (j ∘ x') l ≠ 0 := (map_ne_zero j).2 n'
@@ -97,7 +97,7 @@ theorem topMvPolynomialMap_5 : RingsProductRootAdaptData → CharZeroIsHomogeneo
             exact (ev a).symm.trans (aeval_rename Sum.inl (Sum.elim (algebraMap F Ω ∘ y') z) a).symm
           | add p q a b => simp only [map_add, eval₂_add, a, b]
           | mul_X p i a => simp only [map_mul, eval₂_mul, a, map_X, eval_X, eval₂_X, aeval_X, Sum.elim_inr])
-    have fg := (existsCastSubmatrix N d Ω L J _ _ hGenIdentity_7.1 t1).2.1
+    have fg := (argumentInProof_466 N d Ω L J _ _ hGenIdentity_7.1 t1).2.1
     have fg' := fg_top_iff.1 fg
     rw [evalEqSuccAbove] at e
     exact t2.symm.trans (Iff.trans ⟨topEqAlg o.sub topEquiv.symm.toAlgHom topEquiv.symm.surjective fg, topEqAlg o.sub topEquiv.toAlgHom
@@ -121,7 +121,7 @@ theorem topMvPolynomialMap_5 : RingsProductRootAdaptData → CharZeroIsHomogeneo
     ((up F φ y' h fa' R' x' l (left_ne_zero_of_mul q') subgroupEquiv_9 ge' n').1 gt)
   have m := Ideal.mem_map_of_mem (map φ) (hvImpl l z)
   rw [← ((o.gen N A J (toAffinePoint mk G)).2.2.2 F φ).1, fb F φ y' h] at m
-  have := (existsCastSubmatrix N d F R' J _ x' fa'.1 subgroupEquiv_9).1.1.2 _ m
+  have := (argumentInProof_466 N d F R' J _ x' fa'.1 subgroupEquiv_9).1.1.2 _ m
   simp only [map_mul, map_C, map_pow, map_X, eval₂_mul, eval₂_C, eval₂_pow, eval₂_X] at this
   exact mul_ne_zero ((map_ne_zero _).2 (right_ne_zero_of_mul q')) (mul_ne_zero (pow_ne_zero _ n') n') this
 

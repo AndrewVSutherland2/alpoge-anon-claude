@@ -112,8 +112,8 @@ theorem submoduleMvPolynomial_4 {M : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (h :
   have g₁ : 8 * topologicalKrullDimUnbotD A ≤ 32 * β := by omega
   have g₄ : 8 * topologicalKrullDimUnbotD A * 4 ≤ 32 * β := by omega
   obtain ⟨Ω, factor, own, k⟩ := matrixNumberField β n K A σ U t u hb hA hK good x
-  obtain ⟨j, mapsToIdentity, pr⟩ := existsMatrixOfReal factor.1
-  refine ⟨Ω, j, factor, ?_, mapsToIdentity, ?_⟩
+  obtain ⟨j, argumentInProof_484, pr⟩ := existsMatrixOfReal factor.1
+  refine ⟨Ω, j, factor, ?_, argumentInProof_484, ?_⟩
   · obtain ⟨M₀, h8Impl, θ⟩ := h (8 * topologicalKrullDimUnbotD A)
     obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ := own _ (factorialInProof_21 β + m) M₀ h8Impl
       (le_add_right (le_add_left (by omega))) (le_add_left (hm _ g₁))
@@ -125,15 +125,15 @@ theorem submoduleMvPolynomial_4 {M : ℕ → ℕ} {C : ℕ → ℕ → ℕ} (h :
   obtain ⟨Λ, p, T, hT⟩ := k _ (finrankIdentity_13 (b := factorialInProof_21 β + m) M₀ h8Impl le_self_add
     (le_add_left (hm _ g₄)))
   refine (existsIsIntegralFunctionField _ j _ _ (le_add_left (by rw [Fintype.card_sum, Fintype.card_fin]; omega)) pr
-    (mapsToIdentity.existsSubalgebraAlgebraicIndependent.formDet (H := 3 ^ (E * (1 + Y) + E)) M₀ h8Impl (level _) (le_add_right ?_)
-      fun V ⟨hV, N, hN, weierstrassPIdentity⟩ => ?_)).mono le_self_add
+    (argumentInProof_484.existsSubalgebraAlgebraicIndependent.formDet (H := 3 ^ (E * (1 + Y) + E)) M₀ h8Impl (level _) (le_add_right ?_)
+      fun V ⟨hV, N, hN, argumentInProof_523⟩ => ?_)).mono le_self_add
   · rw [sumInProof_5, ← sumInProof_2]
     exact (Nat.pow_le_pow_left (Nat.le_succ _) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _)
       (he _ g₄))
   obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ :=
     p V ((N.toLinearEquiv' (N.invertibleOfIsUnitDet hN.isUnit)).trans T.symm)
     hV fun z => by
-      rw [weierstrassPIdentity, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
+      rw [argumentInProof_523, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
       rfl
   rw [hD] at deg metricStrictBound
   exact ⟨L, ‹_›, z, rfl, (le_add_left (deg.trans hE)).trans (Nat.lt_pow_self (by decide)).le,
@@ -146,8 +146,8 @@ theorem MatrixCondition_6.factorialInProof_45 (s : MatrixCondition_6 β n S) (k 
   unfold factorialInProof_44
   generalize ackConditionFactorial = F, ackCondition_7 = Q at f q ⊢
   intro K _ A σ U t u hb hA hK good x Ω ⟨mvPowerSeriesPderiv, N, hN, ker, exp⟩
-  obtain ⟨W, j, factor, low, mapsToIdentity, span⟩ := s K A σ U t u hb hA hK good x
-  have inside := f _ _ (S + 16 * β + k) _ W j Ω (by omega) factor mapsToIdentity (span.mono (by omega))
+  obtain ⟨W, j, factor, low, argumentInProof_484, span⟩ := s K A σ U t u hb hA hK good x
+  have inside := f _ _ (S + 16 * β + k) _ W j Ω (by omega) factor argumentInProof_484 (span.mono (by omega))
     ⟨mvPowerSeriesPderiv, N, hN, ker, fun v hvImpl => by
       obtain ⟨a, ha⟩ := Nat.factorial_dvd_factorial (Nat.le_add_left k (S + 16 * β))
       rw [ha, mul_nsmul]
@@ -182,19 +182,19 @@ theorem MatrixCondition_6.complexGt (s : MatrixCondition_6 β n S) {t : ℕ} (ht
   intro K _ A e g F hb hd hK good
   have dim := F.dim_eq
   subst dim
-  obtain ⟨Ω, j, fac, -, mapsToIdentity, span⟩ := s K A _ _ _ _ hb hd hK good F.parameterExp
+  obtain ⟨Ω, j, fac, -, argumentInProof_484, span⟩ := s K A _ _ _ _ hb hd hK good F.parameterExp
   obtain ⟨j', powEqU, pr⟩ := existsMatrixOfReal fac.1
-  obtain rfl : j = j' := mapsToIdentity.equivEqZero (mapsToIdentity.1.trans powEqU.1.symm)
+  obtain rfl : j = j' := argumentInProof_484.equivEqZero (argumentInProof_484.1.trans powEqU.1.symm)
   have card : Fintype.card (Fin (8 * topologicalKrullDimUnbotD A) ⊕ Fin (8 * topologicalKrullDimUnbotD A)) ≤ t := by
     rw [Fintype.card_sum, Fintype.card_fin]
     omega
   replace span : SubringMatrixAddSubgroupCondition j (-J _ ℤ) t := fun T hT => (span T hT).imp fun _ h =>
     ⟨h.1, AddSubgroup.closure_mono (fun _ => And.imp_right (·.trans (Nat.cast_le.2 (by
       omega)))) h.2⟩
-  exact ⟨(MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel mapsToIdentity
+  exact ⟨(MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel argumentInProof_484
     (MatrixSquareAlternatingBlockData.adjointNorm pr card span)).actionInProof
     (Nat.factorial_dvd_factorial (Nat.le_add_right _ _)), (MatrixDetCondition_5.existsIsUnitDet
-      (fac.altPos mapsToIdentity (Nat.factorial_ne_zero _) (mulEqFactorial _ j _ _ card pr span))
+      (fac.altPos argumentInProof_484 (Nat.factorial_ne_zero _) (mulEqFactorial _ j _ _ card pr span))
       (Nat.factorial_ne_zero _) F.periodComplex F.kernel).imp
       fun E h => h.actionInProof (Nat.dvd_factorial (by positivity) (Nat.le_add_left _ _))⟩
 
@@ -388,12 +388,12 @@ theorem MatrixCondition_6.isUnitEqE (s : MatrixCondition_6 β n S) (k : ℕ) :
       exact Nat.mul_le_mul (c g) (by simp)
     · exact Nat.zero_le _
   obtain rfl := F.dim_eq
-  obtain ⟨Ω, N, X, s, d, mapsToIdentity, f⟩ := mulIdentity_43 F.periodComplex hE.alternating hE.positive
+  obtain ⟨Ω, N, X, s, d, argumentInProof_484, f⟩ := mulIdentity_43 F.periodComplex hE.alternating hE.positive
   obtain ⟨E', hEImpl⟩ := hE.exponent
   have i : E' * (Xᵀ * -J _ ℤ) * X = k.factorial • 1 := by rw [Matrix.mul_assoc, f, hEImpl]
   have cast (m : ComplexCarrier _ → ℤ) :
       (F.period *ᵥ fun i => (m i : ℂ)) = N *ᵥ matrixInProof_84 Ω *ᵥ fun i => ((X *ᵥ m) i : ℂ) := by
-    rw [← mapsToIdentity, ← mulVec_mulVec, ← mulVec_mulVec]
+    rw [← argumentInProof_484, ← mulVec_mulVec, ← mulVec_mulVec]
     congr 2
     ext i
     simp [mulVec, dotProduct]
@@ -417,7 +417,7 @@ theorem MatrixCondition_6.isUnitEqE (s : MatrixCondition_6 β n S) (k : ℕ) :
         (Nat.cast_le.2 le_self_add)))
   simp only [hg, ite_true]
   exact m' _ (F.complex, E) _ (Finset.mem_product.2 ⟨mem, Finset.mem_univ _⟩)
-    (zMod_103 d (mapsToIdentity ▸ F.periodComplex) f i t u)
+    (zMod_103 d (argumentInProof_484 ▸ F.periodComplex) f i t u)
 
 theorem MatrixCondition_6.injOnDistinct (s : MatrixCondition_6 β n S) :
     ∀ g ≤ β, MatrixCondition_8 g (min β n) n (rangeFactorialFactorial β n S) := by

@@ -62,11 +62,11 @@ theorem toLinearMapMembership {p : ℕ} [Fact p.Prime] [Infinite K] [CharP K p] 
     rwa [B.logbPrimeIdentity_6 hst hsuImpl htu, B'.logbPrimeIdentity_6 hst hsuImpl htu, xIdentity_144, xIdentity_144] at this
   · intro γ γ' h s t hst
     rw [← hc.closure_eq, Metric.mem_closure_iff]; intro ε hε
-    obtain ⟨δ, δ', hδ, isOpenMemTarget⟩ := h (ε ^ 2) (by positivity)
+    obtain ⟨δ, δ', hδ, argumentInProof_479⟩ := h (ε ^ 2) (by positivity)
     refine ⟨_, hδ s t hst, ?_⟩
     rw [Prod.dist_eq, max_lt_iff]
-    exact ⟨B.distStrictBound_2 hst hm (Measure.le_add_right le_rfl) hε isOpenMemTarget,
-      B'.distStrictBound_2 hst hm (Measure.le_add_left le_rfl) hε isOpenMemTarget⟩
+    exact ⟨B.distStrictBound_2 hst hm (Measure.le_add_right le_rfl) hε argumentInProof_479,
+      B'.distStrictBound_2 hst hm (Measure.le_add_left le_rfl) hε argumentInProof_479⟩
   · intro s t _; rw [B.constEqSetoid, B'.constEqSetoid, B.one.setoidInProof, B'.one.setoidInProof]; exact hl s
   · intro l _ s t _
     have := hs (1 / 2) _ (hf l s)

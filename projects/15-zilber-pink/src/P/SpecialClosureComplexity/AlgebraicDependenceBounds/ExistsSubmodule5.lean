@@ -21,15 +21,15 @@ open BaseChangeLmulCharpolyBaseChangeTheory (subringInProof_16 mvPolynomialLin)
 open LtPowSelfAddOneLeExpTheory (dimBound_4)
 open SiegelModularVarieties.F (AlgebraicNumbersImpl)
 set_option maxHeartbeats 800000 in
-theorem existsSubmodule_20 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (bs : SubringBaseCondition) (colIdentity : ElimMvPolynomialCondition) (pr : InvariantKernel.ClosureRangeCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (analyticAtGtPolynomial : SummableAnalyticAtCondition) {n : ℕ} (h0 : n ≤ submoduleInProof_30)
-    (mapDomainEqDegree : ∀ e ≤ n, ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : TendstoFilterCondition_2 => h e) c) (ch : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : AlgebraicCoordinates.ValuationSubringOverCondition_4 => h n) c)
-    (ratFuncEqTop : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : SubringElimCondition => h n) c) (logLeNatAbs : ∀ e ≤ n, ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : LogCondition_5 => h e (e + 2)) c) :
+theorem existsSubmodule_20 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (bs : SubringBaseCondition) (colIdentity : ElimMvPolynomialCondition) (pr : InvariantKernel.ClosureRangeCondition) (argumentInProof_518 : IdealMvPolynomialCondition_14) (analyticAtGtPolynomial : SummableAnalyticAtCondition) {n : ℕ} (h0 : n ≤ submoduleInProof_30)
+    (argumentInProof_483 : ∀ e ≤ n, ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : TendstoFilterCondition_2 => h e) c) (ch : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : AlgebraicCoordinates.ValuationSubringOverCondition_4 => h n) c)
+    (ratFuncEqTop : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : SubringElimCondition => h n) c) (argumentInProof_481 : ∀ e ≤ n, ∃ c ≤ submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : LogCondition_5 => h e (e + 2)) c) :
     ∃ c ≤ PureShimuraBounds.A 21 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : H.FrameCardCondition => h n) c := by
   classical
   obtain ⟨c₁, s₁, ch⟩ := ch
   obtain ⟨c₃, s₃, ratFuncEqTop⟩ := ratFuncEqTop
-  choose! c₂ s₂ mapDomainEqDegree using mapDomainEqDegree
-  choose! c₄ s₄ logLeNatAbs using logLeNatAbs
+  choose! c₂ s₂ argumentInProof_483 using argumentInProof_483
+  choose! c₄ s₄ argumentInProof_481 using argumentInProof_481
   replace ch := fun D => ch D
   replace ratFuncEqTop := fun D => ratFuncEqTop D
   obtain ⟨diagonalInProof_6, s₅, h₅⟩ : ∃ c ≤ PureShimuraBounds.A 20 submoduleInProof_30, ∀ e ≤ n, ∀ x : ℝ, x ≥ 0 → |coeffEqSign e (c₂ e) c₃ (c₄ e) x| ≤ (x + 2) ^ c :=
@@ -40,7 +40,7 @@ theorem existsSubmodule_20 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have en : existsFderivContDiff D ≤ n := ((Nat.div_le_self _ _).trans (Matrix.rank_le_width _)).trans hn
   clear s₁ s₂ s₃ s₄ s₅ s₆ h0 factorialBoundIdentity
   obtain ⟨cd, cc⟩ := ex colIdentity l1
-  obtain ⟨s, P, ⟨⟨A₀, a1, a2⟩, ⟨d₁, hZModIdentity_16, hDistBound_14, derivationMatrixGt⟩, p1, p2, p3Impl, primrecGtPair, evalEqFderiv⟩, ⟨h, -, -, primrecGt⟩, d₂, hAdjoinSimple, hPowIdentity_165, hDistEqBy_18⟩ := ch D r M w z Δ hn hM E β lam
+  obtain ⟨s, P, ⟨⟨A₀, a1, a2⟩, ⟨d₁, hZModIdentity_16, hDistBound_14, derivationMatrixGt⟩, p1, p2, p3Impl, primrecGtPair, argumentInProof_463⟩, ⟨h, -, -, primrecGt⟩, d₂, hAdjoinSimple, hPowIdentity_165, hDistEqBy_18⟩ := ch D r M w z Δ hn hM E β lam
     B argumentInProof_141 ⟨l1, analyticAtInProof, S, ⟨l2Impl.1, fun k u => l2Impl.2 k (u.trans (Nat.pow_le_pow_right (by omega) l₁))⟩, expLeNorm⟩ {D.y₀} (by simpa using AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨Y, y1Impl, y2, hRLeY⟩ : ∃ Y : ℕ, (Δ + B + Real.log (1 + ({D.y₀} : Finset _).card) + 2) ^ c₁ ≤ Y ∧ Δ ≤ Y ∧
       coeffEqSign (existsFderivContDiff D) (c₂ (existsFderivContDiff D)) c₃ (c₄ (existsFderivContDiff D)) Y ≤ (Δ + B + 2) ^ c := by
@@ -58,7 +58,7 @@ theorem existsSubmodule_20 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   obtain ⟨-, M0, -, argumentInProof_399, wr'⟩ := E.pos
   replace primrecGtPair := primrecGtPair _ (Finset.mem_singleton_self _)
   obtain ⟨p, p0, mulVecAddMulVecSmul, baseInProof, powBoundInProof_23⟩ := pNeTotalDegree p2 (fun z => primrecGtPair (by rw [z, map_zero])) p3Impl
-  obtain ⟨U, q₀, u1, primrecGtUnpair, wittVector, u4⟩ := mapDomainEqDegree _ en p Y (Y + Y) p0 (mulVecAddMulVecSmul.trans (Nat.cast_le.1 (p1.trans y1Impl))) (by positivity)
+  obtain ⟨U, q₀, u1, primrecGtUnpair, wittVector, u4⟩ := argumentInProof_483 _ en p Y (Y + Y) p0 (mulVecAddMulVecSmul.trans (Nat.cast_le.1 (p1.trans y1Impl))) (by positivity)
     fun μ => ConsInjectiveIffLinearIndependentTheory.mono (baseInProof μ) (by linarith)
   obtain ⟨q, hq⟩ := mvPolynomialIdentity_6 wittVector
   obtain ⟨T, T', t1, t2, t3Impl, univPiFinset⟩ := detEqFromCols U u1 (c := (Y + 2) ^ c₂ (existsFderivContDiff D)) (Nat.one_le_pow _ _ (by omega)) fun i j => by
@@ -125,13 +125,13 @@ theorem existsSubmodule_20 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have starIdentitySubEqAddNeg := div_ne_zero (mul_ne_zero hAdjoinSimple (g0Impl y₀ v₀)) (pow_ne_zero (w * (existsFderivContDiff D + 1) + 1) s0)
   have comapIffValuation : IsCoveringMapOn (fun p : D.X × ℂˣ => (p.2 : ℂ) • sAImpl z A p.1) {x | eval (T.map Int.cast *ᵥ x) P ≠ 0} := by
     simp only [e1, ← mulVec_smul]
-    exact evalEqFderiv.homeomorph_comp ⟨⟨(T'.map Int.cast *ᵥ ·), (T.map Int.cast *ᵥ ·), i1Impl, fun v => by
+    exact argumentInProof_463.homeomorph_comp ⟨⟨(T'.map Int.cast *ᵥ ·), (T.map Int.cast *ᵥ ·), i1Impl, fun v => by
       beta_reduce; rw [mm, mul_eq_one_comm.1 t1, Matrix.map_one _ Int.cast_zero Int.cast_one, one_mulVec]⟩,
       continuous_const.matrix_mulVec continuous_id, continuous_const.matrix_mulVec continuous_id⟩
-  choose d d0 d1 d2 using fun i => logLeNatAbs _ en _ (aevalMembership w z β A lam d₁ d₂ i y₀) (some ∘ some) (some none) none q Q w B₃ (by simp)
+  choose d d0 d1 d2 using fun i => argumentInProof_481 _ en _ (aevalMembership w z β A lam d₁ d₂ i y₀) (some ∘ some) (some none) none q Q w B₃ (by simp)
     ⟨⟨Nat.succ_pos'.trans_le hExistsSingleMembership, ((Nat.le_mul_of_pos_right _ (Nat.succ_pos _)).trans (Nat.le_of_succ_le divisorsImageInr)).trans hExistsSingleMembership, b0Impl⟩, ⟨ind, starIdentitySubEqAddNeg⟩, al i,
       fun j => ⟨sz j, valueNeZero_198 ind (hq j).1, fun v c u => by rw [(hq j).2.2.2, u]; fin_cases c <;> simp⟩,
-      prodLeNorm bs totalDegreeIffEval pr analyticAtGtPolynomial cc E singleMembership comapIffValuation (fun y m l u o => u (by
+      prodLeNorm bs argumentInProof_518 pr analyticAtGtPolynomial cc E singleMembership comapIffValuation (fun y m l u o => u (by
         rw [mulVec_smul, ← e2]
         exact (NsmulLeNsmulLeftAddNsmulTheory.evalIdentity_28 (RingHom.id ℂ) p2 l _).trans (mul_eq_zero_of_right _ ((primrecGt y m).trans (by rw [← vAddRingChar y m, o, mul_zero]))))) (C := (Y + 2) ^ c₂ (existsFderivContDiff D)) (fun x u => by
         obtain ⟨ρ, ψ, a, b, c, e, f⟩ := u4 x fun j => left_ne_zero_of_mul ((hq j).2.2.2 x ▸ u j)

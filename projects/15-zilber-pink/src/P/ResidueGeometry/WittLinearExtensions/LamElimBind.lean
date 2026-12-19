@@ -72,9 +72,9 @@ theorem lamElimBind : LamSubmoduleCondition_11 := by
       rw [ResidueGeometry.polynomialIdentityEqZMod hle, map_pow, map_natCast]
     rw [ResidueGeometry.polynomialIdentityIdentity_2 hle, ResidueGeometry.polynomialIdentityIdentity hle, ez, e0, e1, hp]
   have up := (IsAlgClosedCharZeroCondition.lamAevalIdentity p W Dg S U lam o hU hI ok ι 0 (o + 1) le_rfl).2 g I hg hd
-  have totalDegreeIffEval := (lamSubmoduleSubfield p W Dg S U lam o ι 0 hU hI ok).2 g I hg hd
+  have argumentInProof_518 := (lamSubmoduleSubfield p W Dg S U lam o ι 0 hU hI ok).2 g I hg hd
   have hfix : N'.map (W.rank_act g) = N' := OppositeFiltrationPair.ext (by show g • N'.up = N'.up; rw [hMulEqDivMulLeSelf]; exact up)
-    (by show g • N'.down = N'.down; rw [lamHunif_5]; exact totalDegreeIffEval)
+    (by show g • N'.down = N'.down; rw [lamHunif_5]; exact argumentInProof_518)
   obtain ⟨c', hc'⟩ := existsAtTopGam S hU hI ok ι ha N' hMulEqDivMulLeSelf lamHunif_5
   refine ⟨c', hc'.mono fun D hD => ?_⟩
   have key := (OppositeFiltrationPair.TorCondition.isHomogeneousIff_2 (W.rank_act g)).2 hD

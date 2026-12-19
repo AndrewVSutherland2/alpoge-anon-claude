@@ -43,13 +43,13 @@ private theorem existsSubgroupZModExt_3 {l : ℝ≥0} (hl : IsRoundingGeneric p 
     ∃ (T : MetricSpaceCountablePolynomialDep K (eventuallyFixingGL p)) (E : Ext σ.S T) (Φ : ZModTailDistSigData (l • σ.X.topNullCondition E.i) 0), Φ.ValuationCondition E.i ∧
       T.d.linearMapIff Φ.fromBlocksIdentity = (σ.push E).B.pointHyperplaneBoxSum (BoundedWeight.const l).roundingDeficit (BoundedWeight.const l).roundingExcess 0 ∧
       ∀ G, σ.ConstXIdentityCondition G → Φ.AtTopCondition_3 (G.topNullCondition E.i) 0 := by
-  obtain ⟨T, E, Φ, good, subMembership⟩ := σ.valuationConditionEqPush hl
+  obtain ⟨T, E, Φ, good, argumentInProof_508⟩ := σ.valuationConditionEqPush hl
   have comapBoundZeroLeOneLe : ∀ G, σ.ConstXIdentityCondition G → Φ.AtTopCondition_3 (G.topNullCondition E.i) 0 := fun G ⟨_, _, hG, hC⟩ =>
     σ.finSrc hl hG hC E.i Φ good
   refine ⟨T, E, ?_⟩
   revert Φ
   rw [evalIdentityFinrankBoundEq_2]
-  exact fun Φ good subMembership comapBoundZeroLeOneLe => ⟨Φ, good, subMembership, comapBoundZeroLeOneLe⟩
+  exact fun Φ good argumentInProof_508 comapBoundZeroLeOneLe => ⟨Φ, good, argumentInProof_508, comapBoundZeroLeOneLe⟩
 private theorem matrixIdentity_111 {O O' : FamIsClosedIInterData K (eventuallyFixingGL p)} (i : SubAppZModLeComapData O.a O'.a) (x y : O.M.F) :
     conePairing (i.linearMapIff x) (i.linearMapIff y) = conePairing x y :=
   matrixIdentity_20 _ _ x y
@@ -67,7 +67,7 @@ theorem matrixBound_221 {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) :
         (∀ v ψ, coordFunctional p 2 v = 0 → IsNonzeroFinitelySupported p ψ → ψ v ≠ 0 → L2Filtration.PairingsCancelAt (σ.X.F v) (σ.X.H ψ) A) →
         0 ≤ conePairing (L2Filtration.ofLatticeElement (E.i.hom.app Unit A)) u := by
   have hl' : IsRoundingGeneric p σ.evalIdentity_3.B.m l := by simpa using hl
-  obtain ⟨T, E, Φ, good, subMembership⟩ := σ.evalIdentity_3.valuationConditionEqPush hl'
+  obtain ⟨T, E, Φ, good, argumentInProof_508⟩ := σ.evalIdentity_3.valuationConditionEqPush hl'
   have key : ∀ G, σ.ConstXIdentityCondition G → (G.evalIdentity_3.topNullCondition E.i).IsBalancedAt 0 Φ.fromBlocksIdentity ∧ (G.evalIdentity_3.topNullCondition E.i).IsBalancedAt 1 Φ.fromBlocksIdentity :=
     fun G hG => by
       obtain ⟨γ, C, hG, hC⟩ := hG.evalIdentity_3
@@ -79,7 +79,7 @@ theorem matrixBound_221 {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l) :
   refine ⟨T.finrankBound (rankLeMinpoly p), E.extFinrankBound, Φ.fromBlocksIdentity, ?_, fun g => ?_,
     matrixBoundSubgroupZMod σ.X E.i 0 (key _ σ.constXIdentity).1,
     fun G hG => matrixBoundSubgroupZMod G E.i 1 (key G hG).2, fun A hA => ?_⟩
-  · refine subMembership.trans ?_
+  · refine argumentInProof_508.trans ?_
     simp only [SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.evalIdentityFinrankBoundEq, SpectralRepresentation.evalIdentityIdentity_9]
     rw [boxMidIdentityEq]
     exact congrArg₂ (· ⊞₂ ·) (congrArg E.i'.linearMapIff (evalIdentityIdentity_3 _ 0)) (congrArg E.i'.linearMapIff (evalIdentityIdentity _ 0))
@@ -165,7 +165,7 @@ theorem existsSubgroupZModExt_2 {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l
     rw [hF _ (valueNeZero_3 0)]
     simp only [SpectralRepresentation.evalIdentityFinrankBoundEq]
     rfl
-  have topInProof : L2Filtration.IsOpposite (Q.F (e p 0)) (Q''.F (e p 0)) := by
+  have argumentInProof_516 : L2Filtration.IsOpposite (Q.F (e p 0)) (Q''.F (e p 0)) := by
     refine matrixIdentityMatrixBound T₂.d.toLaxHom ?_
     show L2Filtration.IsOpposite (T₂.d.linearMapIff _) (T₂.d.linearMapIff _)
     rw [up, down _ (valueNeZero_3 0)]
@@ -184,7 +184,7 @@ theorem existsSubgroupZModExt_2 {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m l
       rw [hAevalDistinct_6, SubAppZModLeComapData.linearMapIff, FiniteMassSubmoduleSystem.coneEqApp]
       exact hpos _ fun v ψ hvImpl hψ h' =>
         PerfectRingSrcTheory.actionSmulEq _ (fun g hg => PerfectRingSrcTheory.subgroupZModEq_2 Q' g hg) hk hvImpl hψ h' t
-  obtain ⟨P, overInProof_24, coeffInProof_61⟩ := existsIteEqLeft Q Q'' topInProof supportIdentity
+  obtain ⟨P, overInProof_24, coeffInProof_61⟩ := existsIteEqLeft Q Q'' argumentInProof_516 supportIdentity
   have houseInProof_7 : ∀ i, P.h i = Q''.F (e p i) := fun i => by
     rw [PointHyperplaneModel.h, coeffInProof_61 _ (eventuallyGtAtTopMono i), injectiveMonoIdentity]
   have compat : ∀ G, σ.ConstXIdentityCondition G → Compatible (G.topNullCondition (E₁.extFinrankBound.trans E₂).i) P := fun G hG =>

@@ -190,7 +190,7 @@ theorem subStrictBound (aut : ∀ (L : Type) [Field L] [NumberField L] (j τ : L
       ∀ (p : ℕ) (ν : AbsoluteValue ℂ ℝ) (σ : ℂ ≃+* ℂ), IsNonarchimedean ν → p.Prime → ν p < 1 → (∀ a, ν a ≤ 1 → ν (σ a - a ^ p) < 1) →
         ¬ p ∣ r → (∀ i, ν (b i) ≤ 1) ∧ ((∀ i, σ (b i) = b i) → ∀ a ∈ adjoin ℚ (Set.range b), ∀ ε : ℝ, 0 < ε → ∃ q : ℚ, ν (a - q) < ε) := by
   have l : adjoin ℚ (Set.range b) ≤ k := adjoin_le_iff.2 (Set.range_subset_iff.2 hb)
-  have existsNumberFieldFinrank : NumberField (adjoin ℚ (Set.range b)) :=
+  have argumentInProof_468 : NumberField (adjoin ℚ (Set.range b)) :=
     { to_finiteDimensional := FiniteDimensional.of_injective (inclusion l).toLinearMap (inclusion l).injective }
   have dl : (finrank ℚ (adjoin ℚ (Set.range b)) : ℝ) ≤ finrank ℚ k :=
     Nat.cast_le.2 (LinearMap.finrank_le_finrank_of_injective (f := (inclusion l).toLinearMap) (inclusion l).injective)
@@ -215,7 +215,7 @@ theorem subStrictBound (aut : ∀ (L : Type) [Field L] [NumberField L] (j τ : L
       gcongr
       exacts [by linarith [Real.add_one_le_exp (n : ℝ)], Real.add_one_le_exp _])
   have hboundaryEq : (0 : ℝ) < r := Nat.cast_pos.2 tendstoGtAtTop
-  refine ⟨s * r, existsNumberFieldFinrank, mul_pos s0 tendstoGtAtTop, ?_, fun q _ h => ((Int.natCast_dvd.1 h).trans r2).mul_left s, fun p ν σ sumLeMul hp h1 fr h => ⟨fun i => ?_, fun fx a ha => ?_⟩⟩
+  refine ⟨s * r, argumentInProof_468, mul_pos s0 tendstoGtAtTop, ?_, fun q _ h => ((Int.natCast_dvd.1 h).trans r2).mul_left s, fun p ν σ sumLeMul hp h1 fr h => ⟨fun i => ?_, fun fx a ha => ?_⟩⟩
   · rw [Nat.cast_mul, Real.log_mul s3Impl.ne' hboundaryEq.ne']
     refine (add_le_add s1 ((Real.log_le_iff_le_exp hboundaryEq).2 (r1.trans ?_))).trans N
     rw [Real.exp_nat_mul, Real.exp_nat_mul, Real.exp_add 1]

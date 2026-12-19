@@ -79,10 +79,10 @@ structure MatrixAlgCondition {J' : Type} (k c : J → Option (Fin b) → F) (φ 
 def DistBoundArithmeticActionCondition (B q : ℕ) (k c : J → Option (Fin b) → F) : Prop := (∀ a, c a none = 1 → normedFieldEqNorm (fun t => c a (some t)) < B) ∧
   ∀ γ, normedFieldEqNorm γ < B → q * distBound_5 (c · = optionElimOne γ) ≤ q * distBound_5 (k · = optionElimOne γ) + card J
 
-def SubmoduleValuationConditionCondition_2 {J' : Type} (Kv : Type) (s : ℕ) (ValuationCondition : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop)
+def SubmoduleValuationConditionCondition_2 {J' : Type} (Kv : Type) (s : ℕ) (argumentInProof_520 : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop)
     (φ : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → J → Option (J ⊕ J')) : Prop :=
   submoduleInProof_14 s fun x : (J ⊕ J ⊕ J') × (Option (Fin b) ⊕ Kv) ⊕ J × Option (Fin b) → F =>
-    adjoinEqTop (ValuationCondition (fun a t => x (.inr (a, t))) (fun a t => x (.inl (.inl a, .inl t))) ∧ ∀ p r, x (.inl (.inr p, r)) =
+    adjoinEqTop (argumentInProof_520 (fun a t => x (.inr (a, t))) (fun a t => x (.inl (.inl a, .inl t))) ∧ ∀ p r, x (.inl (.inr p, r)) =
       valuationStrictBound (φ (fun a t => x (.inr (a, t))) fun a t => x (.inl (.inl a, .inl t))) (fun a => x (.inl (.inl a, r))) p)
 
 def equivEqCard {J' : Type} (μ : J → Option J) (l : J → F) (ν : J → J') (a : J) : Option (J ⊕ J') :=
@@ -104,11 +104,11 @@ end
 
 theorem dataAt {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, ∀ (J Kv : Type) [Fintype J] [Fintype Kv] (b B q T w : ℕ), 0 < q →
     0 < B → q ≤ card J → card J ≤ 2 ^ T → card Kv + b + T + 1 ≤ w →
-    ∃ (J' : Type) (_ : Fintype J') (ValuationCondition : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop)
+    ∃ (J' : Type) (_ : Fintype J') (argumentInProof_520 : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop)
       (φ : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → J → Option (J ⊕ J')),
       q * card J' ≤ c * (Nat.log 2 q + 1) * B * card J ∧ card J' ≤ c * q * card J ∧
-      (∀ k c, DistBoundArithmeticActionCondition B q k c → ValuationCondition k c) ∧ (∀ k c, ValuationCondition k c → MatrixAlgCondition k c (φ k c)) ∧
-      SubmoduleValuationConditionCondition_2 Kv (c * q ^ 2 * card J * w) ValuationCondition φ := by
+      (∀ k c, DistBoundArithmeticActionCondition B q k c → argumentInProof_520 k c) ∧ (∀ k c, argumentInProof_520 k c → MatrixAlgCondition k c (φ k c)) ∧
+      SubmoduleValuationConditionCondition_2 Kv (c * q ^ 2 * card J * w) argumentInProof_520 φ := by
   obtain ⟨c₂, hC⟩ := isIntegralToSubring
   refine ⟨2 * c₁ + 20 * c₂ + 4, fun J Kv _ _ b B q T w hq hB realInProof_60 hJImpl hw => ?_⟩
   obtain ⟨μ, μ1, μ2, hAbsLeIdentity_4, hCond_2⟩ := hM J (Fin b) (Option (Fin b) ⊕ Kv) q hq

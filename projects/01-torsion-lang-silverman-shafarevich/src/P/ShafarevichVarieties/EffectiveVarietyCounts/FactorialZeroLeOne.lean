@@ -17,7 +17,7 @@ theorem computableFactorialMap : ConductorGenConditionEffectiveData → CharZero
     (mu (evalIdentity_4 (ad i (.const 1)) i) (ad (mu (mu i i) (evalIdentity_4 (ad (ad i i) (.const 2)) i)) (.const 1)))) (ad i (.const 2)), fun σ => ⟨?_, ?_⟩⟩
   · have := σ.factorial_pos
     positivity
-  rintro k T p q h m K _ _ y τ π z Ξ t w v logLeNatAbs o Λ s - ⟨c1, c2⟩ hvImpl hOneBoundIdentity hl
+  rintro k T p q h m K _ _ y τ π z Ξ t w v argumentInProof_481 o Λ s - ⟨c1, c2⟩ hvImpl hOneBoundIdentity hl
   have d : k.factorial ∣ σ.factorial * ((σ + 1) ^ σ * (σ * σ * (σ + σ + 2) ^ σ + 1)) :=
     (Nat.factorial_dvd_factorial (by omega)).mul_right _
   have n1 := ackBound (show k + p + h + m ≤ σ by omega)
@@ -42,7 +42,7 @@ theorem computableFactorialMap : ConductorGenConditionEffectiveData → CharZero
     rw [mul_pow, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast nm) (pow_nonneg hValueNonneg_39 m)
   · obtain ⟨j, hj⟩ := (e.searchInProof_5 _ _ K k h _ _ _ w c1 fun _ => argumentInProof_399).1 hw
-    have b := evalEqZero_27 (x := k.factorial * o.elim 1 τ) (π := π) (t := t j) (v := fun i a => k.factorial * v i a) (logLeNatAbs := fun i a => ∑ l, k.factorial * Ξ j (a, l) * logLeNatAbs i l) hw
+    have b := evalEqZero_27 (x := k.factorial * o.elim 1 τ) (π := π) (t := t j) (v := fun i a => k.factorial * v i a) (argumentInProof_481 := fun i a => ∑ l, k.factorial * Ξ j (a, l) * argumentInProof_481 i l) hw
       (fun i a => by simp only [hvImpl j, Finset.mul_sum, mul_assoc, mul_left_comm]) hValueNonneg_39 (fun L => by
         rw [mul_assoc, map_mul]
         exact fderivIdentity zero_le_one ((hj (.inl (o, L)) argumentInProof_399).trans_eq (one_mul _).symm)) fun i a => .inr (subgroupInProof_7.smImpl hw hValueNonneg_39 fun l => by

@@ -34,7 +34,7 @@ theorem logBound_274 [PureShimuraBounds.T.Sc] (cls : PureShimura.AdicIndexBounds
   obtain ⟨w, torZMod⟩ := ex _ w1Impl fun x y => have := s.fl.1.1; TendstoImplicitFunctionOfProdTheory.zMemF fun σ a =>
     congrFun₂ (hValuationEqMax σ (ext fun x y => a _ (s.fl.2.2.1 x y).2)) x y
   obtain ⟨Q, hQ⟩ : ∃ Q, Q = (i.p ^ q₁.factorization i.p * i.p' ^ q₁.factorization i.p') ^ 3 := ⟨_, rfl⟩
-  obtain ⟨-, -, -, pp, hMulEqSubEqZero, -, natDegreeEqEval, -⟩ := s.hy
+  obtain ⟨-, -, -, pp, hMulEqSubEqZero, -, argumentInProof_493, -⟩ := s.hy
   have LatticeSubmoduleCondition : 0 < Q := hQ ▸ pow_pos (mul_pos (pow_pos pp.pos _) (pow_pos hMulEqSubEqZero.pos _)) 3
   obtain ⟨π, m, endRatFunc, m0, hm, -, isUnitInProof_122, hClsIntermediateField⟩ := cls (s.L ⊔ i.F) Q τ.𝓛 τ.a τ.v ((IntermediateField.finrank_sup_le _ _).trans
     (Nat.mul_le_mul (by
@@ -78,7 +78,7 @@ theorem logBound_274 [PureShimuraBounds.T.Sc] (cls : PureShimura.AdicIndexBounds
     refine ⟨le_trans ?_ (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ b3Impl (by omega : 3 ≤ _)) (sq_nonneg a)),
       one_le_mul_of_one_le_of_one_le (one_le_pow₀ b3Impl) (one_le_pow₀ a1)⟩
     exact (le_mul_of_one_le_right (by positivity) b2Impl).trans_eq (by ring)
-  have totalDegreeIffEval : ∀ (A : subalgebraInProof_2 D₁.n) (k : GL (Fin D.n) ℂ), b.mvPolynomialInProof_6 A k.1 → (∀ (v : Val ℂ) (σ : ℂ ≃+* ℂ), matrixInProof_25 v ((v.ν q₁)⁻¹ ^ (c + 1)) ((k.1 - 1).map σ) ∧
+  have argumentInProof_518 : ∀ (A : subalgebraInProof_2 D₁.n) (k : GL (Fin D.n) ℂ), b.mvPolynomialInProof_6 A k.1 → (∀ (v : Val ℂ) (σ : ℂ ≃+* ℂ), matrixInProof_25 v ((v.ν q₁)⁻¹ ^ (c + 1)) ((k.1 - 1).map σ) ∧
       matrixInProof_25 v ((v.ν q₁)⁻¹ ^ (c + 1)) ((k⁻¹.1 - 1).map σ)) → SubgroupZModCondition.MvPolynomialIsHomogeneousCondition_2 (q₁ ^ ((6 + 1 + 1) * cc + c₁ + 5)) A.1 := fun A k h a =>
     ((rankOfIsUnitIsUnit D₁).2.1 _ A (pow_pos q0 _)).1.1 fun l => by
       have b1Impl := logBound_2 (τ.v l).toVal pl q0
@@ -121,13 +121,13 @@ theorem logBound_274 [PureShimuraBounds.T.Sc] (cls : PureShimura.AdicIndexBounds
         (le_self_pow₀ (logBound_2 v pl q0) (by omega))
     simp only [List.mem_cons, List.not_mem_nil, or_false]
     rintro _ (rfl | rfl)
-    · refine ⟨hXIdentityIdentity.1, totalDegreeIffEval _ _ hPoly fun v σ => ?_, hXIdentityIdentity.2⟩
+    · refine ⟨hXIdentityIdentity.1, argumentInProof_518 _ _ hPoly fun v σ => ?_, hXIdentityIdentity.2⟩
       have p := pow_nonneg (inv_nonneg.2 (v.ν.nonneg q₁)) c
       have lamGt : v.ν (σ s.u)⁻¹ ≤ (v.ν q₁)⁻¹ := by rw [← map_inv₀ σ, ← eq_inv_of_mul_eq_one_right primrecGtUnpair]; exact ub v (starRingAut.trans σ)
       rw [e1, e1', pow_succ]
       exact ⟨n1 v σ _ p fun k => powBoundInProof_509 v (logBound_2 v pl q0) (ub v σ) lamGt, (hh _ (inv_ne_zero u0)).2.2.2.2 v σ _ p fun k =>
         powBoundInProof_509 v (logBound_2 v pl q0) (map_inv₀ σ s.u ▸ lamGt) (by rw [map_inv₀ σ, inv_inv]; exact ub v σ)⟩
-    · exact ⟨hPowEqMapPow.1, totalDegreeIffEval _ _ torZMod fun v σ => ⟨wbImpl v σ _ submoduleExpSym, wbImpl v σ _ submoduleInProof_20⟩, hPowEqMapPow.2⟩
+    · exact ⟨hPowEqMapPow.1, argumentInProof_518 _ _ torZMod fun v σ => ⟨wbImpl v σ _ submoduleExpSym, wbImpl v σ _ submoduleInProof_20⟩, hPowEqMapPow.2⟩
   · rintro _ (rfl | rfl)
     exacts [commuteGtMul _ _ g1 hPoly (e1 ▸ f1 _ τ.evalEqSuccAbove.mem.2.1), commuteGtMul _ _ w1Impl torZMod (w2Impl _ τ.evalEqSuccAbove.mem.2.1).1]
   have tb : ∀ r R, 0 ≤ r → (∀ (σ : ℂ ≃+* ℂ) (k : ℤ), |k| ≤ (2 : ℕ) → (τ.v l).ν (σ (π / star π) ^ k - 1) ≤ r) →
@@ -140,7 +140,7 @@ theorem logBound_274 [PureShimuraBounds.T.Sc] (cls : PureShimura.AdicIndexBounds
   · have b0Impl := (τ.v l).ν.pos (Nat.cast_ne_zero.2 q0.ne')
     have b1Impl : (τ.v l).ν q₁ ^ 3 < 1 := pow_lt_one₀ b0Impl.le (by
       rw [sumEqCommute, idealEqLog l q0]
-      exact inv_lt_one_of_one_lt₀ (one_lt_pow₀ (expLeY l) (l.2.factorization_pos_of_dvd q0.ne' (h.trans (natDegreeEqEval.trans qq))).ne')) three_ne_zero
+      exact inv_lt_one_of_one_lt₀ (one_lt_pow₀ (expLeY l) (l.2.factorization_pos_of_dvd q0.ne' (h.trans (argumentInProof_493.trans qq))).ne')) three_ne_zero
     have b2Impl : ∀ σ : ℂ ≃+* ℂ, (τ.v l).ν (σ π - 1) ≤ (τ.v l).ν q₁ ^ 3 := fun σ => by
       have := (pl 2).2.1 (τ.v l).toVal _ (map_isIntegral_int σ isUnitInProof_122)
       rw [map_div₀, map_div₀, map_natCast, map_sub, map_one, div_le_one ((τ.v l).ν.pos (Nat.cast_ne_zero.2 LatticeSubmoduleCondition.ne'))] at this

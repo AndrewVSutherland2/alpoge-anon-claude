@@ -29,11 +29,11 @@ theorem cardIdentity_34 (f : X → ℝ) (x : X) : Fintype.card X * ∑ g : G, f 
   have argumentInProof_159 (y : X) : ∑ g : G, f (g • y) = ∑ g : G, f (g • x) := by
     obtain ⟨a, rfl⟩ := MulAction.exists_smul_eq G x y
     exact Fintype.sum_equiv (Equiv.mulRight a) _ _ fun g => by rw [Equiv.coe_mulRight, mul_smul]
-  have toFunInvFun (g : G) : ∑ y, f (g • y) = ∑ y, f y := Fintype.sum_equiv (MulAction.toPerm g) _ _ fun _ => rfl
+  have argumentInProof_513 (g : G) : ∑ y, f (g • y) = ∑ y, f y := Fintype.sum_equiv (MulAction.toPerm g) _ _ fun _ => rfl
   calc Fintype.card X * ∑ g : G, f (g • x) = ∑ y : X, ∑ g : G, f (g • y) := by
         simp only [argumentInProof_159, sum_const, card_univ, nsmul_eq_mul]
     _ = ∑ g : G, ∑ y, f (g • y) := sum_comm
-    _ = _ := by simp only [toFunInvFun, sum_const, card_univ, nsmul_eq_mul]
+    _ = _ := by simp only [argumentInProof_513, sum_const, card_univ, nsmul_eq_mul]
 
 variable [DecidableEq X]
 

@@ -183,7 +183,7 @@ theorem IsAdmissibleSubringCondition.tendstoGtApprox {J : ColumnFunctional Mixed
     rw [m.liftIdentity_22 β hd hy hy' h₀ ch ch' hLamBound_3, sum]
   have err : Tendsto (fun n : ℕ => 2 * (Fintype.card ρ + Fintype.card κ : ℝ) * (1 / (n + 1))) atTop (𝓝 0) := by
     simpa using tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (2 * (Fintype.card ρ + Fintype.card κ : ℝ))
-  have isOpenMemTarget : ∀ n : ℕ, |integratedColumnRank (approx (B n)) ⟨v, x, β⟩ - jd v (fun i => (B n).G (m.F ((y i).lift (n : ℝ≥0) I)) ⊞₂
+  have argumentInProof_479 : ∀ n : ℕ, |integratedColumnRank (approx (B n)) ⟨v, x, β⟩ - jd v (fun i => (B n).G (m.F ((y i).lift (n : ℝ≥0) I)) ⊞₂
       (B n).G' (m.F ((y' i).lift (n : ℝ≥0) I'))) β| ≤ Fintype.card κ * (2 * (1 / (n + 1))) := fun n => by
     rw [diteEqLeftOfFintypeGt]
     refine (subLeDist_8 (B n).mass hvImpl _ _ β).trans ?_
@@ -193,12 +193,12 @@ theorem IsAdmissibleSubringCondition.tendstoGtApprox {J : ColumnFunctional Mixed
     (by simpa using (lim.comp tendsto_natCast_atTop_atTop).add err) ?_ ?_
   · filter_upwards [largeImpl] with n hn
     have h₁ := (m.liftMemIcc β hvImpl hd hy hy' h₀ ch ch' lim hn (B n)).1
-    have h₂ := (abs_le.1 (isOpenMemTarget n)).1
+    have h₂ := (abs_le.1 (argumentInProof_479 n)).1
     simp only [one_div] at h₁ h₂
     linarith
   · filter_upwards [largeImpl] with n hn
     have h₁ := (m.liftMemIcc β hvImpl hd hy hy' h₀ ch ch' lim hn (B n)).2
-    have h₂ := (abs_le.1 (isOpenMemTarget n)).2
+    have h₂ := (abs_le.1 (argumentInProof_479 n)).2
     simp only [one_div, NNReal.coe_natCast] at h₁ h₂
     linarith
 

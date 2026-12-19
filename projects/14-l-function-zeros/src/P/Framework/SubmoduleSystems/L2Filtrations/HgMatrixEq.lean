@@ -170,7 +170,7 @@ private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
   have hxDImpl : ∀ i :
       Fin (2 * R + 1), a (Fin.castLE hE i) ∈ (z.step (R - i + if (i : ℕ) < j then 1 else 0)).analyticAtIdentity :=
     fun i => by rw [← hx]; exact (iffEquivIdentity _ _).1 hxD i
-  have subMembership : ∀ k i : ℕ, k ≤ i → (R - i + if i < (j : ℕ) then 1 else 0 : ℝ) ≤ R - k + if k <
+  have argumentInProof_508 : ∀ k i : ℕ, k ≤ i → (R - i + if i < (j : ℕ) then 1 else 0 : ℝ) ≤ R - k + if k <
       (j : ℕ) then 1 else 0 := by
     intro k i hki; have : (k : ℝ) ≤ i := Nat.cast_le.2 hki
     split_ifs <;> linarith
@@ -178,7 +178,7 @@ private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
       (z.step (R - i + if (i : ℕ) < j then 1 else 0)).analyticAtIdentity := fun i => by
     rw [arithmeticActionEqCastLE hE]; beta_reduce
     refine arithmeticActionMemU_2 hT fun k hk => ?_
-    exact hALe (z.anti (subMembership k i hk)) (hxDImpl ⟨k, lt_of_le_of_lt hk i.2⟩)
+    exact hALe (z.anti (argumentInProof_508 k i hk)) (hxDImpl ⟨k, lt_of_le_of_lt hk i.2⟩)
   have hB : arithmeticAction M.W T a J - c • a J ∈ (z.step (R - j + 1)).analyticAtIdentity := by
     refine arithmeticActionMemU hT fun k hk => ?_
     have hk' : (k : ℕ) < j := hk

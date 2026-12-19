@@ -109,8 +109,8 @@ open scoped ComplexOrder
 variable {D : Dt} {y : MatrixMvPolynomialCondition D.n ℝ} {T U V A B : CoeffConstantZeroCondition D.n} {v : MatrixMvPolynomialCondition D.n ℚ}
 theorem factorialInProof_164 (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (D : Dt) : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomialPrime_4 D (D.n.factorial * (1 + D.n ^ 2)) := by
   intro y hy
-  obtain ⟨a, measureInProof_2, b, submoduleInProof_8, e⟩ := mem_sup.1 (submoduleIdentity_9.le (submoduleIff_2.2 (polynomialIdentity hy).ge (subDep_2 hy).2.2))
-  have k := factorialComapIdentity hy measureInProof_2 submoduleInProof_8 e
+  obtain ⟨a, argumentInProof_487, b, argumentInProof_510, e⟩ := mem_sup.1 (submoduleIdentity_9.le (submoduleIff_2.2 (polynomialIdentity hy).ge (subDep_2 hy).2.2))
+  have k := factorialComapIdentity hy argumentInProof_487 argumentInProof_510 e
   generalize D.n.factorial * (1 + D.n ^ 2) = c at k
   obtain ⟨Q, q⟩ := totalDegreeEqAeval (span ℂ {z ∈ integralBound (zzImpl y) | Zd c (ad D.L ℂ z)})
   have l : Q ≤ zzImpl y := fun x m => submoduleIff_8.1 (comapIdentityMemIntegralBound.1 (span_le.2 (fun _ => And.left) ((q x).1 m)))
@@ -127,7 +127,7 @@ theorem factorialInProof_164 (a2 : SiegelModularVarieties.F.SubfieldCountableCon
   have l' : Q ⊔ D.aevalEqPolynomial (D.subDep y) ≤ D.subDep y := sup_le (l.trans inf_le_left) (derived_le_self hy)
   have s : D.subDep y ≤ Q ⊔ D.aevalEqPolynomial (D.subDep y) := sInf_le ⟨fun _ a _ b => mem_sup_right (submoduleMembership_44 (l' a) (l' b)),
     submoduleIdentity_9.ge (mem_sup.2 ⟨a, comapIdentityMemIntegralBound.1 ((smul_mem_iff _ I_ne_zero).1 ((smul_mem_iff _ (Nat.cast_ne_zero.2 D.n.factorial_ne_zero)).1
-      (d (subset_span ⟨smul_mem _ _ (smul_mem _ _ (comapIdentityMemIntegralBound.2 measureInProof_2)), k⟩)))), b, submoduleInProof_8, e⟩)⟩
+      (d (subset_span ⟨smul_mem _ _ (smul_mem _ _ (comapIdentityMemIntegralBound.2 argumentInProof_487)), k⟩)))), b, argumentInProof_510, e⟩)⟩
   refine integralBoundLeLinearMap fun z m => (q z).1 ?_
   obtain ⟨u, u1, w, w1Impl, rfl⟩ := mem_sup.1 (s m.1)
   rwa [vEqZero_18 hy w1Impl ((Submodule.add_mem_iff_right _ (l u1)).1 m).2, add_zero]
@@ -333,7 +333,7 @@ variable {S : EvenAevalIdentityValuationData} (natDegreeBound : PrimeMatrixCondi
 include natDegreeBound ne oneLtValuation
 variable (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteDimensionalCondition) (fullCondition_65 : NumberFieldMatrixCondition) (submoduleBound_3 : MatrixPrimeCondition) (x : Ext S)
 include chartAtEqFderiv fullCondition_65 submoduleBound_3 x
-theorem subsemiringDepEqCast (kf : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (normedFieldEqNorm : PureShimuraBounds.ValInvImpTheory.AddBoundEvalGtCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (logLeNatAbs : EncArrCondition)
+theorem subsemiringDepEqCast (kf : PureShimuraBounds.K.ContainsSpecialLinearNcardCondition) (normedFieldEqNorm : PureShimuraBounds.ValInvImpTheory.AddBoundEvalGtCondition) (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (log : SpecialClosureComplexity.EncArrCondition) (fullCondition_66 : CenLieCondition) (powMemIdeal : MatrixIsIntegralCondition) (mk : SubalgebraPrimeCondition_3) (argumentInProof_481 : EncArrCondition)
     (mvPolynomialIffValuation : ValuationSubringComapCondition) (injectiveIdentity : CastGtCardCondition) (addBoundLieClosure_2 : CanonicalHeightsLieCondition S) (gen : SubfieldSubringCondition S) {D : Dt} {U₀ : CoeffConstantZeroCondition D.n} (i₀ : PureShimuraBounds.ValInvImpTheory.SelMinpolyIdentityPrimeTopData S D U₀ R₀) (e₀ : PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.SubalgebraCardCondition S D R₀) :
     submoduleInProof_35 40 R₀ (PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory.binaryPolynomial_6 S D U₀) := by
   have s := i₀.selImpl
@@ -421,10 +421,10 @@ theorem subsemiringDepEqCast (kf : PureShimuraBounds.K.ContainsSpecialLinearNcar
   obtain ⟨W', -, submoduleInProof_20, -, mvPolynomialEval, -⟩ := t 3 (by omega)
   obtain ⟨T, ε, v1, v2, v3, gLePow, argumentInProof_181, v6⟩ := hCardEqPolynomialIdentity_2 l P W lp w1Impl.1.1 w1Impl.2.1 w1Impl.2.2
   obtain ⟨m, o, -, h⟩ := Subgroup.exists_pow_mem_of_index_ne_zero (indexDistinct R (pow_pos (Fact.out : l.Prime).pos 2)).1 (σ ^ (c * f))
-  obtain ⟨m', o', A, q1Impl, q2Impl, q3Impl⟩ := canonicalHeightsPos logLeNatAbs P log h
+  obtain ⟨m', o', A, q1Impl, q2Impl, q3Impl⟩ := canonicalHeightsPos argumentInProof_481 P log h
   rw [← pow_mul, ← pow_mul] at q2Impl q3Impl
   replace q2Impl := nMemAdjoin (v6 _ (pow_mem (kMembership (Rat.castHom ℂ) e2) _) _ (semiconjByMatrix P.j submoduleExpSym (m * m'))) q2Impl
-  have valuationBound := mBound_23 logLeNatAbs P (mBound_20 natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x s hy R i.j hi hh ackBound_3 l P.j)
+  have valuationBound := mBound_23 argumentInProof_481 P (mBound_20 natDegreeBound ne oneLtValuation chartAtEqFderiv fullCondition_65 submoduleBound_3 x s hy R i.j hi hh ackBound_3 l P.j)
   rw [← uniformPoints_5 i.j oneLtValuation (monotoneLe_2 (dvd_mul_right _ _) m1) (mul_pos (mul_pos c0 pairIdentity) (mul_pos o o')), elimCard_6 _ submoduleInProof_20 mvPolynomialEval, ← elimCard_6 P.j w1Impl submoduleExpSym] at valuationBound
   rw [← (addBoundLieClosure_2 D y k₀ l P hi).2.2 k kkImpl inferInstance] at q1Impl valuationBound
   obtain ⟨⟨𝔢, U, de⟩, s1, s2, -⟩ := injectiveIdentity y hi.1

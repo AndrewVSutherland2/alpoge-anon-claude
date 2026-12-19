@@ -55,9 +55,9 @@ theorem matrixMembership_3 (H : ∀ F, F ≠ 0 → subringInProof_17 x {mvPolyno
   have h1 : ∀ ψ ∈ Ψ ∪ Φ, ψ ≠ 0 ∧ ψ ∈ subringInProof_15 x := fun ψ h => (Finset.mem_union.1 h).elim (hΨ ψ) (hΦ ψ)
   have h2 : ∀ b ∈ B ∪ Finset.image (mvPolynomialInProof_8 x F / ·) _, b ∈ subringInProof_15 x := fun b h =>
     (Finset.mem_union.1 h).elim (hB b) fun h => Finset.forall_mem_image.2 (fun d => hF d) b h
-  refine ⟨_, _, N, Finset.subset_union_right, inlInr_2, h1, h2, fun a => (H a).imp fun t mapDomainEqDegree => ?_⟩
+  refine ⟨_, _, N, Finset.subset_union_right, inlInr_2, h1, h2, fun a => (H a).imp fun t argumentInProof_483 => ?_⟩
   have sp : InjInjectivePadicValNatData x t (Ψ ∪ Φ) Ψ (B ∪ Finset.image (mvPolynomialInProof_8 x F / ·) (Φ ∪ Φ.biUnion fun φ => (s φ).image (· - φ))) := fun L _ j ι h => by
-    obtain ⟨f1, f2⟩ | ⟨ψ, m, ψ', m', b, submoduleInProof_8, e⟩ := mapDomainEqDegree.oneLtLog L j ι h
+    obtain ⟨f1, f2⟩ | ⟨ψ, m, ψ', m', b, submoduleInProof_8, e⟩ := argumentInProof_483.oneLtLog L j ι h
     · by_cases f : ∀ φ ∈ Φ, ι (j φ) = j φ
       · exact .inl ⟨fun ψ h => (Finset.mem_union.1 h).elim (f1 ψ) (f ψ), f2⟩
       obtain ⟨φ, m, ne⟩ : ∃ φ ∈ Φ, ι (j φ) ≠ j φ := by simpa using f
@@ -66,10 +66,10 @@ theorem matrixMembership_3 (H : ∀ F, F ≠ 0 → subringInProof_17 x {mvPolyno
         (Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨φ, m, Finset.mem_image_of_mem _ hr⟩))), ?_⟩
       rw [map_div₀, map_sub, e, mul_div_cancel₀ _ (sub_ne_zero.2 ne)]
     · exact .inr ⟨ψ, Finset.mem_union_left _ m, ψ', m', b, Finset.mem_union_left _ submoduleInProof_8, e⟩
-  refine ⟨fun i => Finset.mem_union_left _ (mapDomainEqDegree.mem i), mapDomainEqDegree.int, fun L _ j ι h => (sp L j ι h).imp_right
+  refine ⟨fun i => Finset.mem_union_left _ (argumentInProof_483.mem i), argumentInProof_483.int, fun L _ j ι h => (sp L j ι h).imp_right
     fun ⟨ψ, m, ψ', m', h⟩ => ⟨ψ, m, ψ', Finset.mem_union_left _ m', h⟩, fun L _ _ j 𝒪 z A c φ m => ?_⟩
-  have M := mapDomainEqDegree.ord L j 𝒪 z A (c.mono inlInr_2 dvd_rfl (fun i => ⟨i, rfl⟩) Finset.subset_union_left)
-  have az : ∀ O ∈ 𝒪, ∀ b ∈ subringInProof_15 x, j b ∈ O := fun O o b hb => aMemO.1 hb (O.comap j) (mapDomainEqDegree.int _ (fun k =>
+  have M := argumentInProof_483.ord L j 𝒪 z A (c.mono inlInr_2 dvd_rfl (fun i => ⟨i, rfl⟩) Finset.subset_union_left)
+  have az : ∀ O ∈ 𝒪, ∀ b ∈ subringInProof_15 x, j b ∈ O := fun O o b hb => aMemO.1 hb (O.comap j) (argumentInProof_483.int _ (fun k =>
     O.mem_of_valuation_le_one _ ((c.t1 O o k).trans (pow_le_one' (c.z1Impl O o) _)))
       (show j _ ∈ O by rw [map_inv₀, map_natCast]; exact c.submoduleMatrix O o))
   refine (Finset.mem_union.1 m).elim (M φ) fun m' => c.u4 φ m (fun O o z1Impl g integrableGt fx => (sp L j g fx).elim (·.1 φ m)
@@ -126,21 +126,21 @@ theorem withBotRecBotCoe (sh : MvPolynomialTotalDegreeCondition_17) (ih : ∀ (x
   refine ⟨Ω, B, _, Finset.singleton_subset_iff.2 s0, nonUnitalSubalgebra, (cs _).2 ⟨⟨(subfieldClosureSubfield hx).evalIffFilter subfieldInProof_4, aevalMemAdjoin _ (subringMembership_6 x) F⟩,
     fun p m => (hP p m).imp_right fun h => (subalgebraInclusion_2 (az _ h)).2 a2, fun ψ m => (hΨ ψ m).imp_right (az ψ)⟩,
     fun b h => az b (hB b h), fun a => ?_⟩
-  obtain ⟨t, mapDomainEqDegree⟩ := H a
+  obtain ⟨t, argumentInProof_483⟩ := H a
   obtain ⟨p, mp, valuationBound⟩ := P.exists_max_image a ⟨y, a3⟩
   obtain ⟨T, T1, hT⟩ := elimIdentity_39 p t
-  refine ⟨T, (hT (· ∈ Ω)).2 ⟨s1 p mp, fun i => s2 _ (mapDomainEqDegree.mem i)⟩, fun O o h => ?_, fun L _ j ι h => ?_, fun L _ _ j 𝒪 z A c => ?_⟩
+  refine ⟨T, (hT (· ∈ Ω)).2 ⟨s1 p mp, fun i => s2 _ (argumentInProof_483.mem i)⟩, fun O o h => ?_, fun L _ j ι h => ?_, fun L _ _ j 𝒪 z A c => ?_⟩
   · obtain ⟨o, o'⟩ := (hT (· ∈ O)).1 o
-    have := mapDomainEqDegree.int O o' (aMembership_23 h nonUnitalSubalgebra (dvd_mul_left _ _))
+    have := argumentInProof_483.int O o' (aMembership_23 h nonUnitalSubalgebra (dvd_mul_left _ _))
     exact hA O.toSubring this ((subalgebraInclusion_2 (S := O.toSubring) (aMemO.1 (hP p mp).2 O this)).1 o)
       (aMembership_23 (A := O) h nonUnitalSubalgebra (dvd_mul_right _ _))
   · obtain ⟨h, h'⟩ := (hT fun b => ι (j b) = j b).1 h
-    refine (mapDomainEqDegree.oneLtLog L j ι h').imp (fun ⟨f1, f2⟩ => ?_) fun ⟨ψ, m, ψ', m', h⟩ => ⟨ψ, s2 _ m, ψ', s2 _ m', h⟩
+    refine (argumentInProof_483.oneLtLog L j ι h').imp (fun ⟨f1, f2⟩ => ?_) fun ⟨ψ, m, ψ', m', h⟩ => ⟨ψ, s2 _ m, ψ', s2 _ m', h⟩
     have f3Impl : ∀ q ∈ P, ι (j q) = j q := fun q m => (differentiableOnGtEval q m p mp).elim (fun e => by rw [e, h]) fun d =>
       (subalgebraInclusion_2 (S := ((ι : L →+* L).comp j).eqLocus j) (f1 _ d)).2 h
     have f4 := hA (((ι : L →+* L).comp j).eqLocus j) f2 (f3Impl y a3) (show ι (j _) = j _ by simp)
     exact ⟨(cs fun ψ => ι (j ψ) = j ψ).2 ⟨aevalMemAdjoin _ f4 F, f3Impl, f1⟩, f4⟩
-  have M := mapDomainEqDegree.ord L j 𝒪 z A (c.mono nonUnitalSubalgebra (dvd_mul_left _ _) (fun i => ⟨i.succ, (congrFun T1 i).symm⟩) s2)
+  have M := argumentInProof_483.ord L j 𝒪 z A (c.mono nonUnitalSubalgebra (dvd_mul_left _ _) (fun i => ⟨i.succ, (congrFun T1 i).symm⟩) s2)
   have hImpRight : ∀ q ∈ P, ProjectiveVarietiesCondition j 𝒪 z (a q) q := fun q m => c.u1 q (s1 q m) fun O o => by
     have l := ((hT fun b => O.valuation (j b) ≤ O.valuation z ^ a b).1 (c.t1 O o)).1.trans
       (pow_le_pow_of_le_one zero_le (c.z1Impl O o) (valuationBound q m))

@@ -107,12 +107,12 @@ def ProjectiveVarietiesCondition_21 : Prop := ∀ (ι K L : Type) [Fintype ι] [
 
 def CharZeroAbsoluteValueCondition_9 : Prop := affineHeightIdeal fun σ c => 0 < c ∧ ∀ (k T p q h m : ℕ) (K : Type) [Field K] [CharZero K] (y : Fin T → K)
   (τ : Fin p → K) (π : (Fin m → Fin p) → K) (z : Fin q → K) (Ξ : Fin h → Fin p × Fin q → K)
-  (t : Fin h → Fin p → Fin p → K) (w : AbsoluteValue K ℝ) (v : Fin m → Fin p → K) (logLeNatAbs : Fin m → Fin q → K)
+  (t : Fin h → Fin p → Fin p → K) (w : AbsoluteValue K ℝ) (v : Fin m → Fin p → K) (argumentInProof_481 : Fin m → Fin q → K)
   (o : Option (Fin p)) (Λ : ℝ), k + p + q + h + m ≤ σ → (∀ l, z l ≠ 0) → ElimCondition_2 k y τ π z Ξ t →
-  (∀ s i a, v i a = ∑ j, t s j a * ∑ l, Ξ s (j, l) * logLeNatAbs i l) → 1 ≤ Λ → (∀ i l, w (logLeNatAbs i l) ≤ Λ) →
+  (∀ s i a, v i a = ∑ j, t s j a * ∑ l, Ξ s (j, l) * argumentInProof_481 i l) → 1 ≤ Λ → (∀ i l, w (argumentInProof_481 i l) ≤ Λ) →
     ((∀ N : ℕ, 0 < N → 1 ≤ w N) → w (o.elim 1 τ * singleIdentity_2 π v) ≤ c * Λ ^ m) ∧ (IsNonarchimedean w →
       w (c * (o.elim 1 τ * singleIdentity_2 π v)) ≤ Λ ^ m ∧ (w c = 1 → (∀ i, w (y i) ≤ 1) → (∀ b, w b < 1 → w b * Λ ≤ 1) →
-        (∀ i l, w (z l) = 1 → w (logLeNatAbs i l) ≤ 1) → w (o.elim 1 τ * singleIdentity_2 π v) ≤ 1))
+        (∀ i l, w (z l) = 1 → w (argumentInProof_481 i l) ≤ 1) → w (o.elim 1 τ * singleIdentity_2 π v) ≤ 1))
 
 def ComputableNumberFieldCondition_14 : Prop := ∃ E : ℕ → ℕ, Computable E ∧ affineHeightIdeal fun σ c => ∀ (k T p M : ℕ) (K : Type) [Field K] [NumberField K]
   (y : Fin T → K) (τ : Fin p → K), k + p + finrank ℚ K ≤ σ → 0 < M → EffectiveFormCondition_3 (E σ) k y τ → (subalgebraMvPolynomial M fun O => ∀ i, y i ∈ O) →

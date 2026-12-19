@@ -57,7 +57,7 @@ theorem bindEqAdd {G Y : FlipCondition N ℂ} {r v : MatrixMvPolynomialCondition
       exact congrArg (· ᵥ* Y) e') i))
 theorem val {L : LieLattice N} [submoduleInProof_25 s L 0] [mulIdentity s R 0] {Q : MvPolynomial (Fin N) ℤ} (q : SizeAtMost R Q) (o : 1 ≤ R) {cc : Fin N → FlipCondition N ℂ} {G g : FlipCondition N ℂ}
     (𝒟 : Finset (FlipCondition N ℚ)) (d : ∀ h, Lie.IsUnitCondition L h → ∃ δ ∈ 𝒟, ∃ k, constantCoeffEqAdd (Int.castRingHom ℂ) k Q = MvPolynomial.map (Int.castRingHom ℂ) Q ∧
-      h = k * idealEqFinrank δ) (isUnitDet_2 : IsUnit g) (existsCastSubmatrix : ∀ x, g * continuousInProof_2 cc x = ad L ℂ (g *ᵥ x) * g) (hc : ∀ j i k, SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 60) a (cc j i k))
+      h = k * idealEqFinrank δ) (isUnitDet_2 : IsUnit g) (argumentInProof_466 : ∀ x, g * continuousInProof_2 cc x = ad L ℂ (g *ᵥ x) * g) (hc : ∀ j i k, SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 60) a (cc j i k))
     (hG : ∀ i j, SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 60) a (G i j)) (e) : SubmoduleMatrixCondition ℂ (s.mvPolynomialInProof_3 62) a ((constantCoeffEqAdd (Int.castRingHom ℂ) (g * G) Q).coeff e) := by
   have dg := subringEqP ((mvPolynomialBound_12 (Int.castRingHom ℂ) (g * G) Q).trans q.1)
   have u := (isUnit_iff_isUnit_det _).1 isUnitDet_2
@@ -69,10 +69,10 @@ theorem val {L : LieLattice N} [submoduleInProof_25 s L 0] [mulIdentity s R 0] {
     refine fin r1 a2 (fun (u : (Fin N → FlipCondition N ℂ) × FlipCondition N ℂ) t => ∃ (g : FlipCondition N ℂ) (f : subringInProof_17 (Fin N) R → ℂ), (IsUnit g.det ∧
       ∀ x : MatrixMvPolynomialCondition N ℂ, g * ∑ i, x i • u.1 i = ad L ℂ (g *ᵥ x) * g) ∧ (∀ x : MatrixMvPolynomialCondition N ℂ, eval x (valuationLtOne_3 f) =
         eval ((g * u.2) *ᵥ x) (MvPolynomial.map (Int.castRingHom ℂ) Q)) ∧ f m = t) (recInProof_6 (recInProof_5 fun j => singleOneVecMul (hc j)) (singleOneVecMul hG))
-      ⟨g, _, ⟨u, existsCastSubmatrix⟩, fun x => (congrArg _ dg).trans (evalIdentity_137 _ _ _ x), rfl⟩
+      ⟨g, _, ⟨u, argumentInProof_466⟩, fun x => (congrArg _ dg).trans (evalIdentity_137 _ _ _ x), rfl⟩
       ((𝒟.finite_toSet.image fun δ => (constantCoeffEqAdd (Int.castRingHom ℂ) (idealEqFinrank δ * g * G) Q).coeff (finsuppAntidiagIffDegree m)).countable.mono ?_)
     rintro _ ⟨g', f, ⟨u', l'⟩, e, rfl⟩
-    obtain ⟨δ, p, k, w, t⟩ := d (g' * g⁻¹) ⟨((isUnit_iff_isUnit_det _).2 u').mul (isUnit_nonsing_inv_iff.2 isUnitDet_2), isHomogeneousEqEval u existsCastSubmatrix l'⟩
+    obtain ⟨δ, p, k, w, t⟩ := d (g' * g⁻¹) ⟨((isUnit_iff_isUnit_det _).2 u').mul (isUnit_nonsing_inv_iff.2 isUnitDet_2), isHomogeneousEqEval u argumentInProof_466 l'⟩
     refine ⟨δ, p, Eq.trans (congrArg (fun x : MvPolynomial (Fin N) ℂ => x.coeff (finsuppAntidiagIffDegree m)) ?_) (coeffIdentity_27 f m)⟩
     refine Eq.trans ?_ (MvPolynomial.funext fun x => (evalIdentity_137 _ (g' * G) Q x).trans (e x).symm)
     show _ = constantCoeffEqAdd _ _ _

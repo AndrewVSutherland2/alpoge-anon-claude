@@ -55,7 +55,7 @@ theorem powBoundInProof_909 (auImpl : SiegelModularVarieties.F.SubfieldCountable
     (nm : ExplicitInequalitiesImpl F S) (cn : SiegelSetBounds.BasisAevalIdentityCondition F) (ch : SiegelSetBounds.BasisDifferentiableCondition F) (siImpl : SiegelSetBounds.MatrixIsHomogeneousCondition_2 F) (p0 : submoduleSubmoduleCard F) (matrixIdentity_5 : SiegelSetBounds.ExpSpanBoundCondition F S) (valuationLtOne_3 : SiegelSetBounds.ballInProof_4 F S) :
     trueInProof S (casesZero F) := fun D R b s l => by
   have factorialBoundIdentity := s.1
-  have totalDegreeIffEval := s.2.1.1
+  have argumentInProof_518 := s.2.1.1
   have s' := SiegelSetBounds.ackBoundZeroLe g s
   obtain ⟨c, cbImpl, -⟩ := (SiegelSetBounds.ValuationSubringIsTranscendenc.at ch g s 0 1).1
   obtain ⟨k, k1Impl, st⟩ := submoduleFderiv (s' 9).1 c (s' 9).2.1.1 ((isPrincipalInProof c).trans (s' 9).2.1.1) (submonoidLeRfl (s' 1) c cbImpl (SiegelSetBounds.powBoundInProof_22 g R))

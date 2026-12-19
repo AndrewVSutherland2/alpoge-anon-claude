@@ -37,11 +37,11 @@ private theorem polynomialIdentityEqRes [DecidableEq σ] {Z : σ → IntVariable
 
 theorem singleGt_2 {Z : IntVariableSeq} {z} (h : R.MeasureUniformOnCondition Z z) (j : Fin R.n) : ∃ x : S.X, S.D x ≤ (j + 1) * S.κ * R.scaledUltralimit z ∧
     ∀ E, R.FilterPrimesPrimesCondition (fun _ : Unit => Z) E → S.KillingFormToSubmoduleCondition x fun p => S.ζ p (E p) (Pi.single ((), j) 1) := by
-  obtain ⟨L, y, E₀, hL, adm, height, hat, isOpenMemTarget⟩ := S.lift z (h.2.1 ()) j
-  obtain ⟨x, rep⟩ := filterIdentity_2 adm hat.1 isOpenMemTarget
+  obtain ⟨L, y, E₀, hL, adm, height, hat, argumentInProof_479⟩ := S.lift z (h.2.1 ()) j
+  obtain ⟨x, rep⟩ := filterIdentity_2 adm hat.1 argumentInProof_479
   obtain ⟨g, hg⟩ := UltrafilterFilterAtTopUniformOnData.existsProjectiveVarietiesReal hL.1 h.1 (UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.monoValueNonneg hL h)
   refine ⟨g • x, (S.antisymmInvSmulSmulEq g x).trans_le ((S.csInfLeInlConditionLe rep).trans height), fun E hE => ?_⟩
-  exact (S.polynomialIdentityEqRes hat ⟨y, rep, isOpenMemTarget⟩ g).congr (S.bothLamGt ((hat.smul hL.1 g).fIdentityIsBigO hg) hE _)
+  exact (S.polynomialIdentityEqRes hat ⟨y, rep, argumentInProof_479⟩ g).congr (S.bothLamGt ((hat.smul hL.1 g).fIdentityIsBigO hg) hE _)
 
 private theorem overIdentity [DecidableEq σ] {Z : σ → IntVariableSeq} {z : σ → ℕ → ℝ}
     (h : ∀ α, R.MeasureUniformOnCondition (Z α) (z α)) {E} (hE : R.FilterPrimesPrimesCondition Z E) (a : σ × Fin R.n → ℝ≥0) :

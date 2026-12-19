@@ -95,18 +95,18 @@ theorem redPos (ho : mvPolynomialInProof_2.CastGtContinuousOnCondition) : MvPoly
   exact pairIdentity (q.2 f b.1.1 (((((continuous_id.div_const ((p : ℂ) ^ j)).tendsto' 0 0 (zero_div _)).eventually
     ((aevalIdentityEqZ s1).2 (map_zero _))).and (((polynomialMvPolynomial i y' ch.1).tendsto.comp (tendstoInProof_10 ln atTopMemSubMembership_2 t)).eventually_ne ch.2.1)).mono
       fun z d => (div_eq_zero_iff.1 (by simpa only [id, div_mul_cancel₀ z j0Impl, Function.comp_apply] using d.1)).resolve_right (pow_ne_zero κ d.2)))
-theorem redPos_2 : PowerSeriesCondition_2 := fun red _ pr pos nb primrecSucc hk D C g selImpl => by
+theorem redPos_2 : PowerSeriesCondition_2 := fun red _ pr pos nb argumentInProof_497 hk D C g selImpl => by
   obtain ⟨c₁, h, red⟩ := red D C g selImpl
   obtain ⟨c₂, -, pos⟩ := pos D C g selImpl
   obtain ⟨c₃, -, nb⟩ := nb D C g selImpl
-  obtain ⟨c₄, -, primrecSucc⟩ := primrecSucc D C g selImpl
+  obtain ⟨c₄, -, argumentInProof_497⟩ := argumentInProof_497 D C g selImpl
   obtain ⟨diagonalInProof_6, -, hk⟩ := hk D C g selImpl
   refine ⟨2 * D.n ^ 2 + (c₁ + c₂ + c₃ + c₄ + diagonalInProof_6), by omega, fun p _ e o c M k k' Λ P P' Δ Δ' r j a A U U' A' v₁ v₂ v₃ hExistsCongr
     g₁ g₂ g₃ g₄ y E y' E' m tendstoGtAtTop hb u₁ lamSubmodule u₃ u₄ mv b a₁ a₄ κ f n F or => ?_⟩
   obtain ⟨-, red, -⟩ := red p e o (by omega)
   obtain ⟨-, p1, p2⟩ := pos p e o (by omega)
   replace nb := nb p e o (by omega) Λ
-  replace primrecSucc := primrecSucc p e o (by omega) M
+  replace argumentInProof_497 := argumentInProof_497 p e o (by omega) M
   have p1' : (1 : ℝ) < p := Nat.one_lt_cast.2 mvPolynomialIsHomogeneous.one_lt
   have p0 := one_pos.trans p1'
   have r1 : (1 : ℝ) ≤ r := Nat.one_le_cast.2 tendstoGtAtTop
@@ -121,7 +121,7 @@ theorem redPos_2 : PowerSeriesCondition_2 := fun red _ pr pos nb primrecSucc hk 
   have l₃ := ((nb P' Δ').2 _ U' v₃ g₃ u₃).1
   have q := FrobeniusMatrices.addMemIsUnitNonsingInvIff (FrobeniusMatrices.isAlgebraicValuation (submonoidAddMem lamSubmodule.2.2.2.2.1)) (submonoidAddMem u₃.2.2.2.2.1)
   have valuationBound : ∀ {k Q h x G}, KInProof Q h → subsemiringMvPolynomial M k Q x G → x ∈ D.X := fun l a => ((p2 _ _ l).1 M _ _ _ a).1
-  have s := ((primrecSucc k' Λ P' Δ' _ U' v₃ g₃ x' G' A' hExistsCongr g₄ y' E' m ρ u₃ a₃ u₄ a₄).2 _ Ψ natAddIdentity).2 (n / r) (2 + j) (by omega)
+  have s := ((argumentInProof_497 k' Λ P' Δ' _ U' v₃ g₃ x' G' A' hExistsCongr g₄ y' E' m ρ u₃ a₃ u₄ a₄).2 _ Ψ natAddIdentity).2 (n / r) (2 + j) (by omega)
     fun Z Q' z' F' l s t' d' => by
       have s' := subringInProof_238 s q.1 b
       obtain ⟨Q, t⟩ := ((p2 U g₂ l₂).2 _ (hyperfilterInProof (j := 1) s')).1
@@ -129,7 +129,7 @@ theorem redPos_2 : PowerSeriesCondition_2 := fun red _ pr pos nb primrecSucc hk 
       obtain ⟨z, F₀, d⟩ := (p1 M k U x G m a₂).2.1 Q t.1.1 w.2.2.2.2.2.2.1
       obtain ⟨γ, gcdInProof_2, δ, naturalInProof_38, rfl⟩ := hk p e o (by omega) M k' k U' U Q' Q g₃ g₂ x' G' x G _ α Z z' F' z F₀ m l₃ l₂ a₃ a₂ hOneBound_38.1
         hOutIdentity_2 hArbitrary (hyperfilterInProof s) s' t' t d' d
-      have := ((primrecSucc k Λ P Δ _ A v₁ g₁ y E Q _ _ _ F₀ m ρ u₁ a₁ w d).2 κ f F).1 n or
+      have := ((argumentInProof_497 k Λ P Δ _ A v₁ g₁ y E Q _ _ _ F₀ m ρ u₁ a₁ w d).2 κ f F).1 n or
       rw [← arithmeticActionMulIdentity, ← arithmeticActionMulIdentity, ← mulIdentity_6, ← mulIdentity_6, ← Real.rpow_mul_natCast p0.le] at this
       exact (((natAddIdentity_2 z' (valuationBound (((p2 U' g₃ l₃).2 Z (hyperfilterInProof (j := 1 + j) (add_assoc 1 1 j ▸ s))).2 Q' t').1 d')).1 _
         (hasSumGtMul mvPolynomialIsHomogeneous hOneBound_38 naturalInProof_38 gcdInProof_2)).1.trans this).trans_eq (congrArg _ (by ring))

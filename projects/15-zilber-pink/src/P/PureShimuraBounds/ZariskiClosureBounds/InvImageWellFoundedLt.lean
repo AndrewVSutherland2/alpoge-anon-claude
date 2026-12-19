@@ -50,11 +50,11 @@ theorem mulEqDiagonal_2 [DecidableEq σ] (b : IsLarge R) (c : Fintype.card σ �
     fun l ⟨x, a, e⟩ => Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.2 e, a⟩) ⟨x, x0, e⟩ ()
 theorem bindEqAdd (g : IsLarge R) (c : Fintype.card σ ≤ R) {M : Matrix τ σ ℂ} {b : τ → ℂ} (m : subringInProof_5 R M) (v : submoduleInProof_32 R b) (e : ∀ i, b i ∈ E ∧ ∀ j, M i j ∈ E)
     {x : σ → ℂ} (h : M *ᵥ x = b) : ∃ y, M *ᵥ y = b ∧ submoduleInProof_32 (A 4 R) y ∧ (∀ j, y j ∈ E) ∧ ∀ j, x j = 0 → y j = 0 := by
-  obtain ⟨y, ⟨y1Impl, y2⟩, aevalEqZero⟩ := (InvImage.wf Function.support (wellFounded_lt (α := Set σ))).has_min
+  obtain ⟨y, ⟨y1Impl, y2⟩, argumentInProof_447⟩ := (InvImage.wf Function.support (wellFounded_lt (α := Set σ))).has_min
     {y : σ → ℂ | M *ᵥ y = b ∧ ∀ j, x j = 0 → y j = 0} ⟨x, h, fun _ => id⟩
   have u : ∀ z, M *ᵥ z = b → (∀ j, y j = 0 → z j = 0) → z = y := fun z p q => funext fun i => by_contra fun n => by
     have w : ∀ j, y j = 0 → (y - (y i / (z i - y i)) • (z - y)) j = 0 := fun j a => by simp [a, q j a]
-    refine aevalEqZero _ ⟨by rw [mulVec_sub, mulVec_smul, mulVec_sub, p, y1Impl, sub_self, smul_zero, sub_zero], fun j a => w j (y2 j a)⟩
+    refine argumentInProof_447 _ ⟨by rw [mulVec_sub, mulVec_smul, mulVec_sub, p, y1Impl, sub_self, smul_zero, sub_zero], fun j a => w j (y2 j a)⟩
       ⟨fun j a z => a (w j z), fun s => s (fun a => n ((q i a).trans a.symm) : y i ≠ 0) ?_⟩
     simp [div_mul_cancel₀ _ (sub_ne_zero.2 n)]
   obtain ⟨φ, f⟩ := Module.Projective.exists_dual_eq_one E (one_ne_zero' ℂ)

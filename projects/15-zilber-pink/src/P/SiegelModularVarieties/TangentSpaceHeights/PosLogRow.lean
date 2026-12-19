@@ -106,22 +106,22 @@ theorem heightIdentity_17 (h0 : submoduleField) (k : snocLast) [NumberField k] (
   ((h0.1 (Fin 2) _).1 _ ⟨k, inferInstance, ![p, q], 1, one_ne_zero, fun e => hq (congrFun e 1), fun i => (one_mul _).symm,
     by rw [Height.logHeight₁_div_eq_logHeight, div_mul_cancel₀ _ (Nat.cast_ne_zero.2 Module.finrank_pos.ne')]⟩).1
 
-def castHomEqIffEq {k ν : Type} [Field k] {ρ : ℕ} (logLeNatAbs : ν → Bool) (ξ : ν → k) (d : Fin ρ → ν → k) (j : ν) (i : Fin ρ) : k :=
-  (if logLeNatAbs j then ξ j else 1)⁻¹ * d i j
-def maxAbsoluteValue {k ν : Type} [Field k] (v : AbsoluteValue k ℝ) (logLeNatAbs : ν → Bool) (ξ : ν → k) (j : ν) : ℝ :=
-  if logLeNatAbs j then 1 else max 1 (v (ξ j)) ^ 2
-theorem valuePos_27 {k ν : Type} [Field k] (v : AbsoluteValue k ℝ) (logLeNatAbs : ν → Bool) (ξ : ν → k) (j : ν) : 0 < maxAbsoluteValue v logLeNatAbs ξ j := by
+def castHomEqIffEq {k ν : Type} [Field k] {ρ : ℕ} (argumentInProof_481 : ν → Bool) (ξ : ν → k) (d : Fin ρ → ν → k) (j : ν) (i : Fin ρ) : k :=
+  (if argumentInProof_481 j then ξ j else 1)⁻¹ * d i j
+def maxAbsoluteValue {k ν : Type} [Field k] (v : AbsoluteValue k ℝ) (argumentInProof_481 : ν → Bool) (ξ : ν → k) (j : ν) : ℝ :=
+  if argumentInProof_481 j then 1 else max 1 (v (ξ j)) ^ 2
+theorem valuePos_27 {k ν : Type} [Field k] (v : AbsoluteValue k ℝ) (argumentInProof_481 : ν → Bool) (ξ : ν → k) (j : ν) : 0 < maxAbsoluteValue v argumentInProof_481 ξ j := by
   unfold maxAbsoluteValue
   split_ifs <;> positivity
 
 theorem matrixNeLog_3 {k ν τ : Type} [Field k] [Fintype ν] [Fintype τ] {ρ a n : ℕ} (ha : 0 < a) (v : AbsoluteValue k ℝ)
-    (logLeNatAbs : ν → Bool) (ξ : ν → k) (d : Fin ρ → ν → k) (t : τ → k) {y y' : k} (hy : y' ≠ 0) {s : ℝ} (hs : 0 ≤ s)
-    (hvImpl : ∀ p q, v (p + q) ≤ Real.exp s * max (v p) (v q)) {Q : Set ν} (hQ : ∀ j ∈ Q, logLeNatAbs j = true → ξ j ≠ 0)
-    (h : ∀ E R, submoduleInProof_103 v E → (∀ x, v (t x) ≤ E) → 0 ≤ R → IntermediateFieldBaseSubmoduleSum v (castHomEqIffEq logLeNatAbs ξ d) (maxAbsoluteValue v logLeNatAbs ξ) Q R →
+    (argumentInProof_481 : ν → Bool) (ξ : ν → k) (d : Fin ρ → ν → k) (t : τ → k) {y y' : k} (hy : y' ≠ 0) {s : ℝ} (hs : 0 ≤ s)
+    (hvImpl : ∀ p q, v (p + q) ≤ Real.exp s * max (v p) (v q)) {Q : Set ν} (hQ : ∀ j ∈ Q, argumentInProof_481 j = true → ξ j ≠ 0)
+    (h : ∀ E R, submoduleInProof_103 v E → (∀ x, v (t x) ≤ E) → 0 ≤ R → IntermediateFieldBaseSubmoduleSum v (castHomEqIffEq argumentInProof_481 ξ d) (maxAbsoluteValue v argumentInProof_481 ξ) Q R →
       v y ≤ E ^ n * R ^ a ∧ v y' ≤ E ^ n * R ^ a) :
     ∃ I : Fin ρ → ν, (∀ j, I j ∈ Q) ∧ (Matrix.of fun i j => d i (I j)).det ≠ 0 ∧
       Real.log (max (v y) (v y')) - n * ∑ x, posLog (v (t x)) ≤ a * (Real.log (v (Matrix.of fun i j => d i (I j)).det) -
-        ∑ j, if logLeNatAbs (I j) then Real.log (v (ξ (I j))) else 2 * posLog (v (ξ (I j)))) + n * s := by
+        ∑ j, if argumentInProof_481 (I j) then Real.log (v (ξ (I j))) else 2 * posLog (v (ξ (I j)))) + n * s := by
   have p0 : ∀ x, 0 ≤ posLog (v (t x)) := fun _ => Real.posLog_nonneg
   have p1 : 0 ≤ ∑ x, posLog (v (t x)) := Finset.sum_nonneg fun x _ => p0 x
   have h' := fun R => h (Real.exp (s + ∑ x, posLog (v (t x)))) R ⟨Real.one_le_exp (by linarith), fun p q =>
@@ -131,16 +131,16 @@ theorem matrixNeLog_3 {k ν τ : Type} [Field k] [Fintype ν] [Fintype τ] {ρ a
       have a2 : Real.log (v (t x)) ≤ posLog (v (t x)) := le_max_right _ _
       linarith))
   have y0Impl := v.pos hy
-  have argumentInProof_399 : ∀ I : Fin ρ → ν, 0 < ∏ j, maxAbsoluteValue v logLeNatAbs ξ (I j) := fun I => Finset.prod_pos fun j _ => valuePos_27 _ _ _ _
+  have argumentInProof_399 : ∀ I : Fin ρ → ν, 0 < ∏ j, maxAbsoluteValue v argumentInProof_481 ξ (I j) := fun I => Finset.prod_pos fun j _ => valuePos_27 _ _ _ _
   obtain ⟨I, hI, hm⟩ := Set.exists_max_image {I : Fin ρ → ν | ∀ j, I j ∈ Q}
-    (fun I => v (Matrix.of fun j => castHomEqIffEq logLeNatAbs ξ d (I j)).det / ∏ j, maxAbsoluteValue v logLeNatAbs ξ (I j)) (Set.toFinite _) (by
+    (fun I => v (Matrix.of fun j => castHomEqIffEq argumentInProof_481 ξ d (I j)).det / ∏ j, maxAbsoluteValue v argumentInProof_481 ξ (I j)) (Set.toFinite _) (by
       by_contra hn
       have := (h' 0 le_rfl fun I hI => absurd ⟨I, hI⟩ hn).2
       rw [zero_pow ha.ne', mul_zero] at this
       linarith)
   have h1 := h' _ (div_nonneg (v.nonneg _) (argumentInProof_399 I).le) fun J hJImpl => (div_le_iff₀ (argumentInProof_399 J)).1 (hm J hJImpl)
-  have e1 : (Matrix.of fun j => castHomEqIffEq logLeNatAbs ξ d (I j)).det =
-      (∏ j, (if logLeNatAbs (I j) then ξ (I j) else 1)⁻¹) * (Matrix.of fun i j => d i (I j)).det := by
+  have e1 : (Matrix.of fun j => castHomEqIffEq argumentInProof_481 ξ d (I j)).det =
+      (∏ j, (if argumentInProof_481 (I j) then ξ (I j) else 1)⁻¹) * (Matrix.of fun i j => d i (I j)).det := by
     rw [← Matrix.det_transpose]
     exact Matrix.det_mul_row _ (Matrix.of fun i j => d i (I j))
   rw [e1] at h1
@@ -148,18 +148,18 @@ theorem matrixNeLog_3 {k ν τ : Type} [Field k] [Fintype ν] [Fintype τ] {ρ a
     have := h1.2
     rw [e, mul_zero, map_zero, zero_div, zero_pow ha.ne', mul_zero] at this
     linarith
-  have n0 : ∀ j, v (if logLeNatAbs (I j) then ξ (I j) else 1)⁻¹ ≠ 0 := fun j => v.ne_zero (inv_ne_zero (by
+  have n0 : ∀ j, v (if argumentInProof_481 (I j) then ξ (I j) else 1)⁻¹ ≠ 0 := fun j => v.ne_zero (inv_ne_zero (by
     split_ifs with e
     · exact hQ _ (hI j) e
     · exact one_ne_zero))
   refine ⟨I, hI, d0, ?_⟩
-  have n1 : ∏ j, v (if logLeNatAbs (I j) then ξ (I j) else 1)⁻¹ ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => n0 j
+  have n1 : ∏ j, v (if argumentInProof_481 (I j) then ξ (I j) else 1)⁻¹ ≠ 0 := Finset.prod_ne_zero_iff.2 fun j _ => n0 j
   have h2 := Real.log_le_log (lt_max_of_lt_right y0Impl) (max_le h1.1 h1.2)
   rw [map_mul, map_prod, Real.log_mul (by positivity) (pow_ne_zero _ (div_ne_zero (mul_ne_zero n1 (v.ne_zero d0)) (argumentInProof_399 I).ne')),
     Real.log_pow, Real.log_pow, Real.log_exp, Real.log_div (mul_ne_zero n1 (v.ne_zero d0)) (argumentInProof_399 I).ne',
     Real.log_mul n1 (v.ne_zero d0), Real.log_prod fun j _ => n0 j, Real.log_prod fun j _ => (valuePos_27 _ _ _ _).ne'] at h2
-  have e2 : ∑ j, (if logLeNatAbs (I j) then Real.log (v (ξ (I j))) else 2 * posLog (v (ξ (I j)))) =
-      ∑ j, Real.log (maxAbsoluteValue v logLeNatAbs ξ (I j)) - ∑ j, Real.log (v (if logLeNatAbs (I j) then ξ (I j) else 1)⁻¹) := by
+  have e2 : ∑ j, (if argumentInProof_481 (I j) then Real.log (v (ξ (I j))) else 2 * posLog (v (ξ (I j)))) =
+      ∑ j, Real.log (maxAbsoluteValue v argumentInProof_481 ξ (I j)) - ∑ j, Real.log (v (if argumentInProof_481 (I j) then ξ (I j) else 1)⁻¹) := by
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
     unfold maxAbsoluteValue
@@ -178,14 +178,14 @@ theorem mulDivAssocDivLtIffLt {a b c n ε h : ℝ} (hh : 0 < h) (h1 : a - n * b 
 
 theorem keyElimMem (h0 : submoduleField) (tanInProof : SubfieldDerivationCondition) (k₀ : Subfield S.G) (hk : ↑k₀ = S.o) {ν τ : Type} [Fintype ν] [Fintype τ]
     {ρ : ℕ} (a n : ℕ) (ha : 0 < a) (ξ : ν → dEqAdd S) (δ : Fin ρ → Derivation k₀ S.G S.G) (d : Fin ρ → ν → dEqAdd S)
-    (logLeNatAbs : ν → Bool) (supportLeLog : ℕ → ValuationSubring ℂ → Prop) (w : ℕ → ℝ) (hO : ∀ j, toFunInvFun_3 S (ξ j) ∈ S.idealMvPowerSeries)
+    (argumentInProof_481 : ν → Bool) (supportLeLog : ℕ → ValuationSubring ℂ → Prop) (w : ℕ → ℝ) (hO : ∀ j, toFunInvFun_3 S (ξ j) ∈ S.idealMvPowerSeries)
     (htrImpl : Algebra.trdeg k₀ (IntermediateField.adjoin k₀ (Set.range fun j => toFunInvFun_3 S (ξ j))) = ρ)
     (hd : ∀ i j, δ i (toFunInvFun_3 S (ξ j)) = toFunInvFun_3 S (d i j)) (hW : ∀ m, @submoduleInProof_3 (S.k m) (S.existsNumberFieldFinrank m) (supportLeLog m) (w m))
     (hw : Tendsto (fun m => w m / S.h m) S.𝒰 (𝓝 0)) (t : τ → dEqAdd S) (ht : ∀ x, toFunInvFun_3 S (t x) ∈ k₀) (y y' : dEqAdd S)
     (h : ∀ᶠ m in (S.𝒰 : Filter ℕ), y' m ≠ 0 ∧ ∀ v : AbsoluteValue (S.k m) ℝ, ∃ Q : Set ν,
-      (∀ j ∈ Q, logLeNatAbs j = true → ξ j m ≠ 0 ∧ ∀ O : ValuationSubring ℂ, (∀ p : S.k m, (p : ℂ) ∈ O ↔ v p ≤ 1) →
+      (∀ j ∈ Q, argumentInProof_481 j = true → ξ j m ≠ 0 ∧ ∀ O : ValuationSubring ℂ, (∀ p : S.k m, (p : ℂ) ∈ O ↔ v p ≤ 1) →
         ¬ supportLeLog m O → v (ξ j m) = 1) ∧ ∀ E R, submoduleInProof_103 v E → (∀ x, v (t x m) ≤ E) → 0 ≤ R →
-        IntermediateFieldBaseSubmoduleSum v (castHomEqIffEq logLeNatAbs (ξ · m) fun i j => d i j m) (maxAbsoluteValue v logLeNatAbs (ξ · m)) Q R →
+        IntermediateFieldBaseSubmoduleSum v (castHomEqIffEq argumentInProof_481 (ξ · m) fun i j => d i j m) (maxAbsoluteValue v argumentInProof_481 (ξ · m)) Q R →
           v (y m) ≤ E ^ n * R ^ a ∧ v (y' m) ≤ E ^ n * R ^ a) : toFunInvFun_3 S y / toFunInvFun_3 S y' ∈ k₀ := by
   have key := tanInProof S k₀ ν (Option τ) (fun _ => Fin 2) ρ a n ξ δ d
     (fun m b => b.elim ![y m, y' m] fun x => ![t x m, 1]) (fun b => b.elim 1 fun _ => -n) supportLeLog w hk.le hO htrImpl hd hW hw
@@ -194,9 +194,9 @@ theorem keyElimMem (h0 : submoduleField) (tanInProof : SubfieldDerivationConditi
       · exact hm.1 (congrFun e 1)
       · exact one_ne_zero (congrFun e 1), fun v s hs hvImpl => by
       obtain ⟨Q, q1Impl, q2Impl⟩ := hm.2 v
-      obtain ⟨I, i1Impl, i2Impl, i3Impl⟩ := matrixNeLog_3 ha v logLeNatAbs (ξ · m) (fun i j => d i j m) (t · m) hm.1 hs hvImpl
+      obtain ⟨I, i1Impl, i2Impl, i3Impl⟩ := matrixNeLog_3 ha v argumentInProof_481 (ξ · m) (fun i j => d i j m) (t · m) hm.1 hs hvImpl
         (fun j hj e => (q1Impl j hj e).1) q2Impl
-      refine ⟨I, fun j => logLeNatAbs (I j), i2Impl, fun j => q1Impl _ (i1Impl j), le_trans (le_of_eq ?_) i3Impl⟩
+      refine ⟨I, fun j => argumentInProof_481 (I j), i2Impl, fun j => q1Impl _ (i1Impl j), le_trans (le_of_eq ?_) i3Impl⟩
       refine (elimEqSum_2 n _).trans (congrArg₂ (fun p q : ℝ => p - n * q) (congrArg Real.log (maxIdentity_7 _ _))
         (Finset.sum_congr rfl fun x _ => (congrArg Real.log (maxIdentity_7 _ _)).trans ?_))
       rw [map_one, max_comm, Real.posLog_eq_log_max_one (v.nonneg _)]⟩)

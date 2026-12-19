@@ -29,7 +29,7 @@ variable (h : TopBotSupIInfSubtypeData 𝒟) (C : MeasurableSpaceMeasureFinCellD
       exact h.limInfMem fun i => (hE i).2.2
 
 theorem measurableMeasurableSpace {g : Ω → ℝ} (hg : Measurable g) (up : ∀ a, C.cell {ω | a ≤ g ω} ∈ 𝒟)
-    (totalDegreeIffEval : ∀ a, C.cell {ω | a ≤ -g ω} ∈ 𝒟) : Measurable[h.measurableSpaceInProof_2 C] g := by
+    (argumentInProof_518 : ∀ a, C.cell {ω | a ≤ -g ω} ∈ 𝒟) : Measurable[h.measurableSpaceInProof_2 C] g := by
   refine @measurable_of_Ici _ _ _ _ _ (h.measurableSpaceInProof_2 C) _ _ _ g fun a => ⟨hg measurableSet_Ici, up a, ?_⟩
   have below : (g ⁻¹' Set.Ici a)ᶜ = ⋃ n : ℕ, {ω | -a + 1 / (n + 1) ≤ -g ω} := by
     ext ω
@@ -39,14 +39,14 @@ theorem measurableMeasurableSpace {g : Ω → ℝ} (hg : Measurable g) (up : ∀
       exact ⟨n, by linarith⟩
     · linarith [(Nat.one_div_pos_of_nat : (0 : ℝ) < 1 / (n + 1))]
   rw [below, C.cellIdentity_2 fun n => measurableSet_le measurable_const hg.fun_neg]
-  exact h.limSupMem fun n => totalDegreeIffEval _
+  exact h.limSupMem fun n => argumentInProof_518 _
 
 include h in
 theorem cellMembership {J : Type*} {g : Ω → J → ℝ} (hg : Measurable g)
-    (up : ∀ i a, C.cell {ω | a ≤ g ω i} ∈ 𝒟) (totalDegreeIffEval : ∀ i a, C.cell {ω | a ≤ -g ω i} ∈ 𝒟) {F : Set (J → ℝ)}
+    (up : ∀ i a, C.cell {ω | a ≤ g ω i} ∈ 𝒟) (argumentInProof_518 : ∀ i a, C.cell {ω | a ≤ -g ω i} ∈ 𝒟) {F : Set (J → ℝ)}
     (hF : MeasurableSet F) : C.cell (g ⁻¹' F) ∈ 𝒟 := by
   have measurableGtENNReal : Measurable[h.measurableSpaceInProof_2 C] g := @Measurable.of_eval _ _ _ (h.measurableSpaceInProof_2 C) _ g fun i =>
-    h.measurableMeasurableSpace C ((measurable_pi_apply i).comp hg) (up i) (totalDegreeIffEval i)
+    h.measurableMeasurableSpace C ((measurable_pi_apply i).comp hg) (up i) (argumentInProof_518 i)
   exact (measurableGtENNReal hF).2.1
 end TopBotSupIInfSubtypeData
 

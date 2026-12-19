@@ -23,11 +23,11 @@ theorem hconjElimNode (hq : ExistsProfileFamily) (hh : ZeroFreeHalfPlane.Field.G
   obtain ⟨matrixLog_16, hMulEqMulLeMulOfNonnegRight_6, hB1⟩ := hB ϑ hValuePos_4 δ hδ
   obtain ⟨h₀', hHnpos_5, hQ1Impl⟩ := hQ ϑ matrixLog_16 hValuePos_4 hMulEqMulLeMulOfNonnegRight_6 (3 * expAevalIdentity + 12)
   refine ⟨max h₀' (2 * expAevalIdentity + 8), lt_max_of_lt_left hHnpos_5, fun a => ?_⟩
-  obtain ⟨aQ, countableAlgebraicNumbers, hQ2Impl⟩ := hQ1Impl a
+  obtain ⟨aQ, argumentInProof_456, hQ2Impl⟩ := hQ1Impl a
   obtain ⟨scInProof_10, hB2⟩ := hB1 expAevalIdentity a aQ hA0Impl
   obtain ⟨c₀, hMaxInProof_5, hc₀, hR1⟩ := GaloisConjugateShifts.logLeSc w₀ hgen hconj elimNode hβ₀ hLe_68 expAevalIdentity a aQ scInProof_10 hA0Impl
   obtain ⟨a', x₂, frameInProof_3⟩ := hB2 c₀ hMaxInProof_5
-  obtain ⟨c, hBoundedDegreeIdentity_3, hR2Impl⟩ := hR1 countableAlgebraicNumbers
+  obtain ⟨c, hBoundedDegreeIdentity_3, hR2Impl⟩ := hR1 argumentInProof_456
   refine ⟨a', c, fun B => ?_⟩
   obtain ⟨xQ, hPowBound_80⟩ := hQ2Impl B
   obtain ⟨x₁, hR3⟩ := hR2Impl B

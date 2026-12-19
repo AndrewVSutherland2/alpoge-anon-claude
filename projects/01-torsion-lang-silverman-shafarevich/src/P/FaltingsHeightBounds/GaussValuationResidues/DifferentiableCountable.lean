@@ -83,7 +83,7 @@ theorem countableInProof_5 {E σ : Type} [Field E] [Algebra AlgebraicClosureCarr
     (hx : IntermediateField.adjoin AlgebraicClosureCarrier (Set.range x) = ⊤) : Countable E := by
   haveI : Countable (MvPolynomial σ AlgebraicClosureCarrier) := countableMvPolynomial_2
   refine Function.Surjective.countable
-    (f := fun natDegreeEqEval : MvPolynomial σ AlgebraicClosureCarrier × MvPolynomial σ AlgebraicClosureCarrier => aeval x natDegreeEqEval.1 / aeval x natDegreeEqEval.2) fun y => ?_
+    (f := fun argumentInProof_493 : MvPolynomial σ AlgebraicClosureCarrier × MvPolynomial σ AlgebraicClosureCarrier => aeval x argumentInProof_493.1 / aeval x argumentInProof_493.2) fun y => ?_
   obtain ⟨P, Q, rfl⟩ := yEqFinsupp x hx y
   exact ⟨(P, Q), rfl⟩
 

@@ -115,7 +115,7 @@ theorem evalEqZero_19 (idealQuotientXBound : MvPolynomialElimCondition_3) : Subr
       fun p => (D.c₀, .inl p)
     rwa [show (comapIdentity D.x ∘ fun p => (D.c₀, .inl p)) = fun p => OptimalSubvarieties.co M D.T p / OptimalSubvarieties.co M D.T (p.1, D.c₀.1 p.1) from
       funext fun p => hx _ _] at this)
-  have fderivEqAdd : comapIdentity v ∈ submoduleInProof_186 (iteratedTower 4 X') (comapIdentity D.x) := comapIdentityMemSubmodule (submoduleMembership_36 (submoduleMembership_22.1 hvImpl) Sum.inr)
+  have argumentInProof_470 : comapIdentity v ∈ submoduleInProof_186 (iteratedTower 4 X') (comapIdentity D.x) := comapIdentityMemSubmodule (submoduleMembership_36 (submoduleMembership_22.1 hvImpl) Sum.inr)
   have matrixInProof_26 : ∀ (c : expSym M D.T) o, tendstoGtAtTop_2 M (rankLeMinpoly D.T) (c.1 o) (valueNonpos D.T o) ≠ 0 := fun c o =>
     left_ne_zero_of_mul (addIdentity_11 (M := M) ok.mem.1 o _ ▸ c.2 o)
   have x1 : ∀ (c : expSym M D.T) o b, comapIdentity D.x (c, .inl (o, b)) =
@@ -133,7 +133,7 @@ theorem evalEqZero_19 (idealQuotientXBound : MvPolynomialElimCondition_3) : Subr
   obtain ⟨n, s, b, n0, n1, n2Impl⟩ := ok.cons
   obtain ⟨f, hf⟩ : ∃ f : expSym M D.T → 𝒳 → ℂ, ∀ c χ, f c χ = (comapIdentity D.x (c, .inr χ))⁻¹ * comapIdentity v (c, .inr χ) := ⟨_, fun _ _ => rfl⟩
   have A : ∀ c χ, f c χ = f D.c₀ χ + ∑ o, D.e χ o * (pImpl M D.T Δ (c.1 o) o 0 0 - pImpl M D.T Δ (D.c₀.1 o) o 0 0) := fun c χ => by
-    have := mulEqSum_20 fderivEqAdd (c, .inr χ) 1 (fun o : Option (Ox r) => o.elim (D.c₀, .inr χ) fun o => (D.c₀, .inl (o, c.1 o)))
+    have := mulEqSum_20 argumentInProof_470 (c, .inr χ) 1 (fun o : Option (Ox r) => o.elim (D.c₀, .inr χ) fun o => (D.c₀, .inl (o, c.1 o)))
       (fun o => o.elim 1 (D.e χ)) (N := N) (le_trans (by norm_num) inlInr_2)
       (Option.forall.2 ⟨le_trans (by norm_num) inlInr_2, (ok.e χ).2⟩)
       (sz' _ (Fintype.card_option.le.trans (Nat.succ_le_succ isAdicCompleteSpan))) (powBoundInProof_2 c χ)
@@ -151,7 +151,7 @@ theorem evalEqZero_19 (idealQuotientXBound : MvPolynomialElimCondition_3) : Subr
     rw [x1, show comapIdentity v (D.c₀, .inl (o, c.1 o)) = _ from d3 (o, c.1 o), pImpl, pImpl, add_sub_add_right_eq_sub]
     exact l
   have B : ∀ χ, n * f D.c₀ χ = ∑ μ ∈ s, D.e χ (some μ) * f D.c₀ (b μ) := fun χ => by
-    have := mulEqSum_20 fderivEqAdd (D.c₀, .inr χ) n (fun μ : s => (D.c₀, .inr (b μ))) (fun μ => D.e χ (some μ)) n1 (fun _ => (ok.e χ).2 _)
+    have := mulEqSum_20 argumentInProof_470 (D.c₀, .inr χ) n (fun μ : s => (D.c₀, .inr (b μ))) (fun μ => D.e χ (some μ)) n1 (fun _ => (ok.e χ).2 _)
       (sz' _ ((Fintype.card_le_of_injective (β := Ox r) (fun μ : s => some μ.1)
         fun a b e => Subtype.ext (Option.some.inj e)).trans (isAdicCompleteSpan.trans N.le_succ))) (powBoundInProof_2 _ _) (fun _ => powBoundInProof_2 _ _) (by
         rw [Finset.prod_coe_sort s fun μ => comapIdentity D.x (D.c₀, .inr (b μ)) ^ D.e χ (some μ)]
@@ -180,7 +180,7 @@ theorem evalEqZero_19 (idealQuotientXBound : MvPolynomialElimCondition_3) : Subr
     field_simp
   obtain ⟨e1, e2, e3Impl⟩ := distBoundEqValueNonpos d1 d2 s1
   refine ⟨_, e1, e2, fun c => ⟨fun ⟨o, p⟩ => ?_, fun χ => ?_⟩⟩
-  · have := fderivEqAdd (X (c, .inl (o, p)) * X (D.c₀, .inl (o, c.1 o)) - X (D.c₀, .inl (o, p)))
+  · have := argumentInProof_470 (X (c, .inl (o, p)) * X (D.c₀, .inl (o, c.1 o)) - X (D.c₀, .inl (o, p)))
       (subringInProof_5.mono (Y := 2) ((((submoduleInProof_10.X _).mul (submoduleInProof_10.X _)).intermediateFieldGt ((submoduleInProof_10.X _).mono one_le_two le_rfl)).mono le_rfl (by norm_num))
         (le_trans (by nlinarith) sz))
       (by simp only [map_sub, map_mul, MvPolynomial.aeval_X, x1, div_mul_div_cancel₀ (matrixInProof_26 c o), sub_self])

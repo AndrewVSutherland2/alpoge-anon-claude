@@ -66,7 +66,7 @@ theorem minpolyEqFinrank_2 (P : Nat.Primes) (θ : 𝓞 𝔽) (y : AlgebraicClosu
     apply Polynomial.map_injective (Int.castRingHom ℚ) (RingHom.injective_int _)
     rw [linearMapIdentity_28, hr, hMLeIntermediateField, Polynomial.map_pow]
   rw [hχ, Polynomial.map_pow] at hy hy'
-  set submoduleInProof_8 := m.map (Int.castRingHom (AlgebraicClosureZMod P))
+  set argumentInProof_510 := m.map (Int.castRingHom (AlgebraicClosureZMod P))
   have hr1 : r = 1 := by
     rcases Nat.lt_or_ge r 2 with h | h
     · interval_cases r
@@ -74,7 +74,7 @@ theorem minpolyEqFinrank_2 (P : Nat.Primes) (θ : 𝓞 𝔽) (y : AlgebraicClosu
       · rfl
     · exfalso
       apply hy'
-      have subringIdentity_57 : submoduleInProof_8.eval y = 0 := by
+      have subringIdentity_57 : argumentInProof_510.eval y = 0 := by
         rw [IsRoot, eval_pow] at hy
         exact pow_eq_zero_iff (by omega) |>.mp hy
       obtain ⟨s, rfl⟩ : ∃ s, r = s + 2 := ⟨r - 2, by omega⟩

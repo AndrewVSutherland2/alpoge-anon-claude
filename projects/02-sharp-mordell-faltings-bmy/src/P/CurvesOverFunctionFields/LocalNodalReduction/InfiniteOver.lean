@@ -36,8 +36,8 @@ theorem infiniteOver : ProConditionAvoidsCentersCondition := by
       exact ⟨x, fun _ => hx⟩
   choose P hP using ex
   refine ⟨P, hP, fun a ha => ?_⟩
-  let ValuationCondition : F → Prop := fun a => a ≠ 0 ∧ ∃ s ≠ 0, ∀ᶠ l in Filter.cofinite, (P l).valuationIdentity a = 0 ∧ b.1 ((P l).val a) = s
-  have mk : ∀ a s, s ≠ 0 → (∀ᶠ l in Filter.cofinite, (P l).oneLeFinrank 0 a ∧ b.1 ((P l).val a) = s) → ValuationCondition a := by
+  let argumentInProof_520 : F → Prop := fun a => a ≠ 0 ∧ ∃ s ≠ 0, ∀ᶠ l in Filter.cofinite, (P l).valuationIdentity a = 0 ∧ b.1 ((P l).val a) = s
+  have mk : ∀ a s, s ≠ 0 → (∀ᶠ l in Filter.cofinite, (P l).oneLeFinrank 0 a ∧ b.1 ((P l).val a) = s) → argumentInProof_520 a := by
     intro a s hs h
     have ha : a ≠ 0 := by
       rintro rfl
@@ -47,22 +47,22 @@ theorem infiniteOver : ProConditionAvoidsCentersCondition := by
     exact ⟨ha, s, hs, h.mono fun l h =>
       ⟨((P l).valuationIdentityIff_2 cl ha h.1).1 fun h0 => hs (by simpa [h0] using h.2.symm),
       h.2⟩⟩
-  have mul : ∀ a a', ValuationCondition a → ValuationCondition a' → ValuationCondition (a * a') := by
+  have mul : ∀ a a', argumentInProof_520 a → argumentInProof_520 a' → argumentInProof_520 (a * a') := by
     rintro a a' ⟨ha, s, hs, h⟩ ⟨ha', s', hs', h'⟩
     refine ⟨mul_ne_zero ha ha', s * s', mul_ne_zero hs hs', ?_⟩
     filter_upwards [h, h'] with l h h'
     rw [cl.unfoldVAdd _ _ _ _ _ ha ha', (P l).algebraMapInProof_2 cl.unfoldVAdd cl.addValuationWithTop cl.ratFunc cl.ratFunc_2 (Or.inr h.1.ge)
       (Or.inr h'.1.ge), map_mul, h.1, h'.1, h.2, h'.2]
     exact ⟨rfl, rfl⟩
-  have pow : ∀ a (n : ℤ), ValuationCondition a → ValuationCondition (a ^ n) := by
+  have pow : ∀ a (n : ℤ), argumentInProof_520 a → argumentInProof_520 (a ^ n) := by
     rintro a n ⟨ha, s, hs, h⟩
     refine ⟨zpow_ne_zero _ ha, s ^ n, zpow_ne_zero _ hs, h.mono fun l h => ?_⟩
     rw [(P l).valuationIdentityIdentity cl.unfoldVAdd ha, (P l).valuationIdentity_22 cl ha h.1, map_zpow₀, h.1, h.2]
     exact ⟨mul_zero _, rfl⟩
-  have const : ∀ e : Ω, e ≠ 0 → ValuationCondition (algebraMap Ω F e) := fun e he => mk _ (b.1 e) (by simpa using he)
+  have const : ∀ e : Ω, e ≠ 0 → argumentInProof_520 (algebraMap Ω F e) := fun e he => mk _ (b.1 e) (by simpa using he)
     (.of_forall fun l => ⟨(P l).algebraMapInProof_4 cl.ratFunc e,
       by rw [(P l).algebraMapEqC cl.unfoldVAdd cl.addValuationWithTop cl.ratFunc cl.ratFunc_2]⟩)
-  have line : ∀ ξ, ValuationCondition (M.par β - algebraMap Ω F ξ) := fun ξ => mk _ (max (b.1 c) (b.1 ξ)) (by simp [hc]) (by
+  have line : ∀ ξ, argumentInProof_520 (M.par β - algebraMap Ω F ξ) := fun ξ => mk _ (max (b.1 c) (b.1 ξ)) (by simp [hc]) (by
     filter_upwards [natDegreeNeEval (G.spanRange_3.mean L Ω t hB) b hc ξ, Filter.eventually_cofinite_ne 0] with l h hl
     have h1 := (hM.par β).1.1 _ (hP l hl).1
     have h2 := (P l).algebraMapInProof_4 cl.ratFunc ξ
@@ -71,7 +71,7 @@ theorem infiniteOver : ProConditionAvoidsCentersCondition := by
   obtain ⟨e, k, m, u, he, -, -, hu, rfl, -⟩ := hF L Ω F t hB X b S M hM β a ha
   rw [Algebra.smul_def]
   refine (mul _ _ (const e he) (mul _ _ (mul _ _ (pow _ _ (by simpa using line 0))
-    (Finset.prod_induction _ ValuationCondition mul (by simpa using const 1 one_ne_zero) fun ξ _ => pow _ _ (line ξ)))
+    (Finset.prod_induction _ argumentInProof_520 mul (by simpa using const 1 one_ne_zero) fun ξ _ => pow _ _ (line ξ)))
     ⟨hu.lamNeZero, 1, one_ne_zero, ?_⟩)).2
   filter_upwards [Filter.eventually_cofinite_ne 0] with l hl
   exact (hu.1 _ (hP l hl).1).imp_right (hOneIdentity_29.oneIdentity_44 _)

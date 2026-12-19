@@ -15,7 +15,7 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure)
 
 namespace PrimeSubfieldCondition_9
 
-section ShiftParameterBounds
+section Auxiliary
 
 theorem subBound_2 {r : ℕ} (f : FrameTopSideSideData r) (s l m : ℕ) (hg : 0 < f.mvPolynomialInProof_4 s l m) :
     (f.mvPolynomialInProof_4 s l m : ℝ) ≤ (submoduleInProof_26 m : ℝ) * (((f.e : ℝ) - 1) * l - s * f.e) - (f.e + m + 1) := by
@@ -40,7 +40,7 @@ theorem oneLePow_45 {r : ℕ} (hr : 1 ≤ r) (f : FrameTopSideSideData r) : 1 �
   · simp only [FrameTopSideSideData.e, Option.elim]
     exact ⟨by omega, i.2⟩
 
-end ShiftParameterBounds
+end Auxiliary
 
 section Ring
 variable {p : ℕ} [Fact p.Prime] {ι : Type} {m : ℕ}

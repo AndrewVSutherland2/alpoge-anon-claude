@@ -23,10 +23,10 @@ theorem SublatticeMemMemIsComplData.lamEqFinrankIdentity (hc : SublatticeMemMemI
       (h : ∀ ι [Fintype ι] (A : M.Sub ι), FiniteMassSubmoduleSystem.rank (M := N) (φ.app ι A) = FiniteMassSubmoduleSystem.rank A) (n n' : N.F),
       L2Filtration.IsOpposite n n' ∧ radius n = radius u ∧ (∀ x, L2Filtration.PairingsCancelOnSteps n n' (FiniteMassSubmoduleSystem.mapFiltration φ (h Unit) x)) ∧
         ∀ x, conePairing (FiniteMassSubmoduleSystem.mapFiltration φ (h Unit) x) n = -conePairing x u := by
-  obtain ⟨N, φ, h, u', topInProof, comapBound⟩ := hc u hu
-  refine ⟨N, φ, h, u', _, (boxMidIdentityEq _ _).trans topInProof, ?_, fun x t => (add_comm _ _).trans (comapBound x t), fun x => ?_⟩
-  · rw [(matrixIdentity_21 topInProof).1, coneIdentity_4]
-  · have := (topInProof.sEqStep _).1 (comapBound x)
+  obtain ⟨N, φ, h, u', argumentInProof_516, comapBound⟩ := hc u hu
+  refine ⟨N, φ, h, u', _, (boxMidIdentityEq _ _).trans argumentInProof_516, ?_, fun x t => (add_comm _ _).trans (comapBound x t), fun x => ?_⟩
+  · rw [(matrixIdentity_21 argumentInProof_516).1, coneIdentity_4]
+  · have := (argumentInProof_516.sEqStep _).1 (comapBound x)
     rw [matrixIdentity_20] at this
     linarith
 
@@ -125,8 +125,8 @@ theorem ZModTailDistSigData.matrixLeMul_6 (hc : SublatticeMemMemIsComplData a) (
     conePairing Φ.fromBlocksIdentity u ≤ ε * radius u := by
   obtain ⟨hF, hH⟩ := X.matrixNonpos_7 hu
   have h₀ : conePairing Φ.H₀ u ≤ ε * radius u := by
-    obtain ⟨N, φ, h, n, n', topInProof, norm, comapBound, e⟩ := hc.lamEqFinrankIdentity hu
-    have pos := hΦ N φ h n n' topInProof comapBound
+    obtain ⟨N, φ, h, n, n', argumentInProof_516, norm, comapBound, e⟩ := hc.lamEqFinrankIdentity hu
+    have pos := hΦ N φ h n n' argumentInProof_516 comapBound
     simp only [e, norm] at pos
     have : 0 ≤ ∑ s, -conePairing (X.F (pointVector s)) u := Finset.sum_nonneg fun s _ => neg_nonneg.2 (hF _ (valueNeZero_5 s))
     linarith

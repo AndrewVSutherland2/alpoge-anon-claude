@@ -11,14 +11,14 @@ open W.ConsInjectiveIffLinearIndependentTheory (hzkImpl)
 theorem finrankNeMul {O 𝓕 V : Type} [CommRing O] [IsDomain O] [Algebra ℂ O] [CommRing 𝓕] [Algebra ℂ 𝓕] [AddCommGroup V] [Module ℂ V]
     {E : ℕ → Submodule ℂ O} (o : 1 ∈ E 0) (mul : ∀ {a b x y}, x ∈ E a → y ∈ E b → x * y ∈ E (a + b)) (ρ : O →ₐ[ℂ] 𝓕) (Φ : V →ₗ[ℂ] 𝓕)
     {k Q : ℕ} [Module.Finite ℂ (E k)] (subringEqOne : ∀ j ≤ 3 * Q + k, ∀ g ∈ E j, ρ g = 0 → g = 0) {S : Set V}
-    (existsCastSubmatrix : ∀ x ∈ Submodule.span ℂ S, ∃ u ∈ E k, ∃ w ≤ Q, ∃ v ∈ E w, v ≠ 0 ∧ ρ v * (ρ u - Φ x) = 0)
+    (argumentInProof_466 : ∀ x ∈ Submodule.span ℂ S, ∃ u ∈ E k, ∃ w ≤ Q, ∃ v ∈ E w, v ≠ 0 ∧ ρ v * (ρ u - Φ x) = 0)
     (injectiveIdentity : ∀ u ∈ E k, ∃ x ∈ Submodule.span ℂ S, Φ x = ρ u) : ∃ b : Module.Basis (Fin (Module.finrank ℂ (E k))) ℂ (E k),
       ∃ w ≤ Module.finrank ℂ (E k) * Q, ∃ v ∈ E w, v ≠ 0 ∧ ∀ i, ∃ x ∈ S, ρ v * (ρ (b i) - Φ x) = 0 := by
   let G := fun x (u : E k) => ∃ w ≤ Q, ∃ v ∈ E w, v ≠ 0 ∧ ρ v * (ρ u - Φ x) = 0
   have a : ∀ x ∈ Submodule.span ℂ S, ∃ u ∈ Submodule.span ℂ {u | ∃ x ∈ S, G x u}, G x u := fun x h => by
     induction h using Submodule.span_induction with
     | mem x m =>
-      obtain ⟨u, p, q⟩ := existsCastSubmatrix x (Submodule.subset_span m)
+      obtain ⟨u, p, q⟩ := argumentInProof_466 x (Submodule.subset_span m)
       exact ⟨⟨u, p⟩, Submodule.subset_span ⟨x, m, q⟩, q⟩
     | zero => exact ⟨0, zero_mem _, 0, Q.zero_le, 1, o, one_ne_zero, by simp⟩
     | smul c x _ p =>
@@ -27,7 +27,7 @@ theorem finrankNeMul {O 𝓕 V : Type} [CommRing O] [IsDomain O] [Algebra ℂ O]
         rw [SetLike.val_smul, map_smul, map_smul, ← smul_sub, mul_smul_comm, e, smul_zero]⟩
     | add x y s t p q =>
       obtain ⟨⟨u, p, w, l, v, m, n, e⟩, u', p', w', l', v', m', n', e'⟩ := p, q
-      obtain ⟨u₃, p₃, w₃, l₃, v₃, m₃, n₃, e₃⟩ := existsCastSubmatrix _ (add_mem s t)
+      obtain ⟨u₃, p₃, w₃, l₃, v₃, m₃, n₃, e₃⟩ := argumentInProof_466 _ (add_mem s t)
       obtain rfl := sub_eq_zero.1 ((mul_eq_zero.1 (subringEqOne _ (by omega) _ (mul (mul (mul m m') m₃) (sub_mem p₃ (u + u').2)) (by
         simp only [map_mul, map_sub, map_add, AddMemClass.coe_add] at e₃ ⊢
         linear_combination ρ v * ρ v' * e₃ - ρ v' * ρ v₃ * e - ρ v * ρ v₃ * e'))).resolve_left (mul_ne_zero (mul_ne_zero n n') n₃))
@@ -68,10 +68,10 @@ theorem sumFnUnivGt {m : ℕ} {φ : MatrixMvPolynomialCondition D.n ℝ → Fin 
 theorem castGtIdentity (cn : BasisAevalIdentityCondition) (δ : memPts D.n) (h : γ ∈ D.subMembership 3) (m : y ∈ D.X) :
     D.castGt (adjoinEqA D (δ * γ)) y = D.castGt (adjoinEqA D δ) (arithmeticAction γ y) * D.castGt (adjoinEqA D γ) y := by rw [mulIdentity_14, (valuationSubringValuation cn (subgroupEquiv_2 h) m).2.1]
 
-theorem factorialBound_4 (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (addBound_3 : F.LieSubmoduleCondition) (rangeLeStar : NumberFieldSubmoduleCondition) (detMatrix : LieCardCondition) (subringEqOne : EvalExpCondition) (existsCastSubmatrix : LocMeasureCondition_3) : NumberFieldGeneralPositionCondition := fun η hValuePos_3 D₀ y₀ t₀ C n => by
+theorem factorialBound_4 (cn : BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (addBound_3 : F.LieSubmoduleCondition) (rangeLeStar : NumberFieldSubmoduleCondition) (detMatrix : LieCardCondition) (subringEqOne : EvalExpCondition) (argumentInProof_466 : LocMeasureCondition_3) : NumberFieldGeneralPositionCondition := fun η hValuePos_3 D₀ y₀ t₀ C n => by
   classical
   obtain ⟨⟨c₀, _, -, h0⟩, c₂, h2⟩ := rangeLeStar D₀ y₀ t₀ C n, detMatrix D₀ C.existsMvPolynomialIdeal.1 n
-  obtain ⟨⟨c₃, _, -, h3⟩, c₁, _, -, h1⟩ := subringEqOne D₀ y₀ t₀ C n, existsCastSubmatrix η hValuePos_3 D₀ y₀ t₀ C n
+  obtain ⟨⟨c₃, _, -, h3⟩, c₁, _, -, h1⟩ := subringEqOne D₀ y₀ t₀ C n, argumentInProof_466 η hValuePos_3 D₀ y₀ t₀ C n
   obtain ⟨a₁, p1⟩ : PbImpl fun W => (W + 3 * W ^ c₁) ^ c₃ + W ^ c₂ * W * W ^ n * W ^ c₁ := by pb
   obtain ⟨a₂, p2⟩ : PbImpl fun W => 2 * (2 * W) ^ c₀ * W := by pb
   obtain ⟨a₃, p3Impl⟩ : PbImpl fun W => W ^ a₂ + (W ^ a₂ * (2 + 5 * W + W ^ a₂) + 2 * W) := by pb
@@ -142,12 +142,12 @@ theorem factorialBound_4 (cn : BasisAevalIdentityCondition) (addBound_2 : Monodr
       · simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]; ring
   have hz := hzkImpl _ κ _ _ (Fintype.card κ) (by positivity) s1 ((Submodule.finrank_le _).trans_eq (Module.finrank_fintype_fun_eq_card ℂ))
   obtain ⟨_, d⟩ := finrankLeN L.1 fun j f => h2 D ι X Γ Y k j f s hn b L
-  have key := fun existsCastSubmatrix => finrankNeMul (E := EEImpl D Γ) (fun _ _ _ _ _ => by simp) mulMemAdd_6 (toPArithmeticAction D t B)
+  have key := fun argumentInProof_466 => finrankNeMul (E := EEImpl D Γ) (fun _ _ _ _ _ => by simp) mulMemAdd_6 (toPArithmeticAction D t B)
     (of fun p : matrixInProof_25 D t B => a p.1.1 p.1.2.1 p.1.2.2).mulVecLin (k := k) (Q := S ^ c₁) (fun j l g m z => by
       obtain ⟨g, a, rfl⟩ := gIdentity_5 L.1 m
       exact Subtype.ext (funext fun y => h3 D ι X t s hn b E Γ Y j B g L ((Nat.pow_le_pow_left (by omega) _).trans
         ((Nat.le_add_right _ _).trans (q1Impl.trans hB))) a (fun l y u v x => congrFun z ⟨(0, l, y), u, x.1.1, v⟩) y y.2))
-    existsCastSubmatrix fun u hu => by
+    argumentInProof_466 fun u hu => by
       obtain ⟨u, u1, rfl⟩ := gIdentity_5 L.1 hu
       choose! x hx using fun (p : Fin 2 × 𝓛) h => (prodEqMul p.1 p.2 h).1.2 u ⟨unfoldMatrixIff u1.1 _, fun γ g _ y m => arithmeticActionEqCastGt u1 g m.1⟩
       have e : ∀ i l, KInProof D B (t i) l → ∀ y ∈ subgroupRingAut D (matrixInProof_6 l), a i l y ⬝ᵥ (fun q => x q.1 q.2) = u y := fun i l h y m => by
@@ -187,7 +187,7 @@ theorem factorialBound_4 (cn : BasisAevalIdentityCondition) (addBound_2 : Monodr
     change τ * z y i = _
     rw [(powMemAddSubmonoid i ⟨y, x.1.1⟩).trans this]
     exact (Finset.mul_sum _ _ _).trans (Finset.sum_congr rfl fun q _ => by simp only [of_apply]; ring)
-  clear key hz s1 smImpl h0 h2 h3 p1 p2 p3Impl q1Impl hF rangeLeStar detMatrix subringEqOne existsCastSubmatrix addBound_3 addBound_2 l1 d hT T2Impl m1 hB
+  clear key hz s1 smImpl h0 h2 h3 p1 p2 p3Impl q1Impl hF rangeLeStar detMatrix subringEqOne argumentInProof_466 addBound_3 addBound_2 l1 d hT T2Impl m1 hB
   refine (h1 D ι X t s hn b E Γ Y B L k (fun i l y => a i l y ⬝ᵥ x) (hS ▸ q0 _ (by omega))
     (unfoldInProof_4 ⟨fun i l h y m => ⟨?_, fun δ d => ?_⟩, fun l y u v => ?_⟩ T1)).elim
     fun u ⟨w, v, u1, w1Impl, ⟨v1, y, y1Impl, y2⟩, primrecGtUnpair⟩ => ⟨mk u1, adjoinRootMembership u1, w, hS ▸ w1Impl, mk v1, adjoinRootMembership v1, fun z => y2 (congrArg (evalIdentity_24 ⟨y, y1Impl⟩) z), funext fun p =>

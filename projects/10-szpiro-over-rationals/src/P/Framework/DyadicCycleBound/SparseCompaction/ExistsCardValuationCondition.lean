@@ -62,15 +62,15 @@ lemma powBoundInProof_700 {c d j W a t k T P q n : ℕ} (hq : q ≤ W) (hn : n �
 lemma existsCardValuationCondition : ∃ c, ∀ (T W a j k κ : ℕ) (Q J submoduleSubmonoidEnd Kv : Type) [Fintype Q] [Fintype J] [Fintype submoduleSubmonoidEnd] [Fintype Kv],
     card Q ≤ W → card J ≤ 2 ^ j * a → a ≤ 2 ^ k → 0 < a → κ ≤ j → 2 ^ (T / 2 + 1 + j) ≤ W → W ≤ 2 ^ T →
     T ≤ a * (card submoduleSubmonoidEnd + card Kv + 1) →
-    ∃ (Q₁ J₁ : Type) (_ : Fintype Q₁) (_ : Fintype J₁) (ValuationCondition : (zMod T × Q × J → F) → Prop)
+    ∃ (Q₁ J₁ : Type) (_ : Fintype Q₁) (_ : Fintype J₁) (argumentInProof_520 : (zMod T × Q × J → F) → Prop)
       (Z : (zMod T → Q × J × snocLast submoduleSubmonoidEnd Kv → F) → zMod T → Q₁ × J₁ × snocLast submoduleSubmonoidEnd Kv → F),
       2 ^ κ * card Q₁ ≤ c * (j + 1) ^ 3 * W ∧ card J₁ ≤ c * (j + 1) * 2 ^ κ * a ∧
-      (∀ S, wt S ≤ a * W * 2 ^ T → ValuationCondition S) ∧
-      (∀ x, ValuationCondition (fun p => x p.1 (p.2.1, p.2.2, flagIndex)) → submoduleInProof_87 (Z x) =
+      (∀ S, wt S ≤ a * W * 2 ^ T → argumentInProof_520 S) ∧
+      (∀ x, argumentInProof_520 (fun p => x p.1 (p.2.1, p.2.2, flagIndex)) → submoduleInProof_87 (Z x) =
         ∏ g, ∏ q, if MvPolynomialSubringCondition a κ (wt fun i => x g (q, i, flagIndex)) then PrImpl fun p => x g (q, p) else 1) ∧
       subalgebraInProof_7 (c * (j + 1) ^ 5 * 2 ^ j * W * a * (card submoduleSubmonoidEnd + card Kv + k + 1))
         fun x : zMod T → Q × J × snocLast submoduleSubmonoidEnd Kv ⊕ Q₁ × J₁ × snocLast submoduleSubmonoidEnd Kv → F =>
-          adjoinEqTop (ValuationCondition (fun p => x p.1 (.inl (p.2.1, p.2.2, flagIndex))) ∧
+          adjoinEqTop (argumentInProof_520 (fun p => x p.1 (.inl (p.2.1, p.2.2, flagIndex))) ∧
             (fun g p => x g (.inr p)) = Z fun g p => x g (.inl p)) := by
   obtain ⟨c, H⟩ := submoduleIdentity_79
   obtain ⟨d, D⟩ := valuationConditionGt

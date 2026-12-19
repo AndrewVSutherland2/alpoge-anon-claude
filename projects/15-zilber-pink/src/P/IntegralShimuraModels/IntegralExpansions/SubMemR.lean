@@ -88,7 +88,7 @@ theorem subMemR {O A B : Type} [CommRing O] [CommRing A] [CommRing B] [IsDomain 
     (e1 : (Localization.awayMap (algebraMap A B) (π * h)).Etale) (e2 : (Localization.awayMap (algebraMap A B) (s * h)).Etale)
     (argumentInProof_406 : π ≠ 0) (s0 : s ≠ 0) (hq : algebraMap A B h ∉ q)
     (sat : ∀ (n k : ℕ) b, algebraMap A B π ^ n ∣ algebraMap A B s ^ k * b → algebraMap A B π ^ n ∣ b)
-    (gen : p ≤ Ideal.span (f '' {c | algebraMap A B (f c) ∈ q})) (coeffEqSupport : ∀ c, algebraMap A B (f c) ∈ q → f c ∈ p) :
+    (gen : p ≤ Ideal.span (f '' {c | algebraMap A B (f c) ∈ q})) (argumentInProof_455 : ∀ c, algebraMap A B (f c) ∈ q → f c ∈ p) :
     ∃ r : Ideal B, r.IsPrime ∧ r.under A = p ∧ ∀ g : B ≃ₐ[A] B, (∀ b, g b - b ∈ q) → ∀ b, g b - b ∈ r := by
   let Ω := FractionRing B
   have ia := FaithfulSMul.algebraMap_injective A B
@@ -98,7 +98,7 @@ theorem subMemR {O A B : Type} [CommRing O] [CommRing A] [CommRing B] [IsDomain 
   haveI := Algebra.IsAlgebraic.trans A B Ω
   haveI := ringHomEqMatrix A Ω
   have h0 : h ≠ 0 := fun z => hq (by simp [z])
-  have mapDomainEqDegree := IsScalarTower.algebraMap_apply A B Ω
+  have argumentInProof_483 := IsScalarTower.algebraMap_apply A B Ω
   obtain ⟨j, -, j1Impl, j2Impl⟩ := localizationAwayMap (ι := algebraMap A Ω) (ib.comp ia) h0
   letI := ((algebraMap A (Localization.Away h)).comp (MvPolynomial.eval₂Hom f y)).toAlgebra
   haveI : Algebra.Etale (MvPolynomial σ O) (Localization.Away h) := RingHom.etale_algebraMap.1 e0
@@ -111,21 +111,21 @@ theorem subMemR {O A B : Type} [CommRing O] [CommRing A] [CommRing B] [IsDomain 
   have mvPolynomialIff : ∀ t : A, t ≠ 0 → (Localization.awayMap (algebraMap A B) (t * h)).Etale → ∀ b m, ∃ (n : ℕ) (c : B),
       coeff m (G (algebraMap B Ω b)) * algebraMap A Ω (t * h) ^ n = algebraMap B Ω c := fun t t0 e b m => by
     obtain ⟨i, i0, i1Impl, i2Impl⟩ := localizationAwayMap ib ((map_ne_zero_iff _ ia).2 (mul_ne_zero t0 h0))
-    rw [mapDomainEqDegree, ← i2Impl, ← i1Impl]
+    rw [argumentInProof_483, ← i2Impl, ← i1Impl]
     refine mvPolynomialIffMatrix (algebraMapLocalization_2 e) i0 G G2 (fun a m => ?_) _ m
     obtain ⟨n, c, u⟩ := (j2Impl _).1 ⟨_, (congrArg (coeff m) (RingHom.congr_fun submonoidInProof a)).symm⟩
     refine (i2Impl _).2 ⟨n, algebraMap A B (c * t ^ n), ?_⟩
-    rw [RingHom.comp_apply, i1Impl, ← mapDomainEqDegree, ← mapDomainEqDegree, ← mapDomainEqDegree, map_mul, map_mul, ← u, map_pow, RingHom.comp_apply]; ring
+    rw [RingHom.comp_apply, i1Impl, ← argumentInProof_483, ← argumentInProof_483, ← argumentInProof_483, map_mul, map_mul, ← u, map_pow, RingHom.comp_apply]; ring
   obtain ⟨i, i0, i1Impl, i2Impl⟩ := localizationAwayMap ib ((map_ne_zero_iff _ ia).2 h0)
   obtain ⟨τ, hOneBound_28⟩ := gIdentity_8 i0 (G.comp (algebraMap B Ω)) fun b m => by
     obtain ⟨n, c, u⟩ := mvPolynomialIff π argumentInProof_406 e1 b m
     obtain ⟨k, d, v⟩ := mvPolynomialIff s s0 e2 b m
     obtain ⟨c', w⟩ := sat n k (algebraMap A B h ^ k * c) ⟨algebraMap A B h ^ n * d, ib (by
-      simp only [map_mul, map_pow, ← mapDomainEqDegree, ← u, ← v]; ring)⟩
+      simp only [map_mul, map_pow, ← argumentInProof_483, ← u, ← v]; ring)⟩
     refine (i2Impl _).2 ⟨n + k, c', mul_left_cancel₀ (pow_ne_zero n ((map_ne_zero_iff (algebraMap A Ω) (ib.comp ia)).2 argumentInProof_406)) ?_⟩
     have := congrArg (algebraMap B Ω) w
-    simp only [map_mul, map_pow, ← mapDomainEqDegree, ← u] at this
-    rw [← this, ← mapDomainEqDegree, RingHom.comp_apply]; ring
+    simp only [map_mul, map_pow, ← argumentInProof_483, ← u] at this
+    rw [← this, ← argumentInProof_483, RingHom.comp_apply]; ring
   have bsInProof : ∀ b m, i (coeff m (τ b)) = coeff m (G (algebraMap B Ω b)) := fun b m => congrArg (coeff m) (RingHom.congr_fun hOneBound_28 b)
   let ρ := (algebraMap _ (FractionRing (B ⧸ q))).comp (Ideal.Quotient.mk q)
   have ackBound_4 : ∀ b, ρ b = 0 ↔ b ∈ q := fun b =>
@@ -135,14 +135,14 @@ theorem subMemR {O A B : Type} [CommRing O] [CommRing A] [CommRing B] [IsDomain 
   have im : Function.Injective (map (σ := σ) i) := fun f f' q => MvPowerSeries.ext fun m => i0 (congrArg (coeff m) q)
   have ev : (((map ψ).comp τ).comp (algebraMap A B)).comp (MvPolynomial.eval₂Hom f y) = MvPolynomial.eval₂Hom
       (C.comp (ρ.comp ((algebraMap A B).comp f))) fun k => C (ρ (algebraMap A B (y k))) + X k := by
-    have k := fun a => (RingHom.congr_fun hOneBound_28 _).trans ((congrArg G (mapDomainEqDegree _).symm).trans ((RingHom.congr_fun submonoidInProof
+    have k := fun a => (RingHom.congr_fun hOneBound_28 _).trans ((congrArg G (argumentInProof_483 _).symm).trans ((RingHom.congr_fun submonoidInProof
       (MvPolynomial.eval₂Hom f y a)).trans (congrArg (map j) (RingHom.congr_fun hOneBound_38 a))))
     refine MvPolynomial.ringHom_ext (fun c => ?_) fun c => ?_
     · have : τ (algebraMap A B (f c)) = C (algebraMap B _ (algebraMap A B (f c))) := im (by
-        simpa [RingHom.algebraMap_toAlgebra, j1Impl, i1Impl, mapDomainEqDegree] using k (.C c))
+        simpa [RingHom.algebraMap_toAlgebra, j1Impl, i1Impl, argumentInProof_483] using k (.C c))
       simp [this, natAddIdentity]
     · have : τ (algebraMap A B (y c)) = C (algebraMap B _ (algebraMap A B (y c))) + X c := im (by
-        simpa [RingHom.algebraMap_toAlgebra, j1Impl, i1Impl, mapDomainEqDegree] using k (.X c))
+        simpa [RingHom.algebraMap_toAlgebra, j1Impl, i1Impl, argumentInProof_483] using k (.X c))
       simp [this, natAddIdentity]
   haveI := NoZeroDivisors.to_isDomain (MvPowerSeries σ (FractionRing (B ⧸ q)))
   haveI := RingHom.ker_isPrime ((map ψ).comp τ)
@@ -155,10 +155,10 @@ theorem subMemR {O A B : Type} [CommRing O] [CommRing A] [CommRing B] [IsDomain 
   · rw [a.as_sum, map_sum]
     refine sum_mem fun m _ => ?_
     rw [MvPolynomial.eval₂Hom_monomial]
-    exact p.mul_mem_right _ (coeffEqSupport _ ((ackBound_4 _).1 (coeffEqZero_66 _ _ ((RingHom.congr_fun ev a).symm.trans z) m)))
+    exact p.mul_mem_right _ (argumentInProof_455 _ ((ackBound_4 _).1 (coeffEqZero_66 _ _ ((RingHom.congr_fun ev a).symm.trans z) m)))
   · let g' := (IsFractionRing.ringEquivOfRingEquiv (K := Ω) (L := Ω) g.toRingEquiv).toRingHom
     have g1 : ∀ b, g' (algebraMap B Ω b) = algebraMap B Ω (g b) := IsFractionRing.ringEquivOfRingEquiv_algebraMap _
-    have g2 : g'.comp (algebraMap A Ω) = algebraMap A Ω := RingHom.ext fun a => by rw [RingHom.comp_apply, mapDomainEqDegree, g1, g.commutes]
+    have g2 : g'.comp (algebraMap A Ω) = algebraMap A Ω := RingHom.ext fun a => by rw [RingHom.comp_apply, argumentInProof_483, g1, g.commutes]
     have continuousLinearMapInProof : g'.comp j = j := IsLocalization.ringHom_ext (.powers h) (RingHom.ext fun a => by
       simp only [RingHom.comp_apply, j1Impl]; exact RingHom.congr_fun g2 a)
     have e := gIdentity_23 (A := A) (Ideal.span (Set.range X)) (G.comp g') ((map g').comp G) (by

@@ -14,11 +14,11 @@ open SiegelModularVarieties.IntegralClosureBounds (PbImpl)
 variable {g r M : ℕ}
 
 theorem elimCard_10 : EffectiveLieBounds.SubmoduleSublatticeSubCondition := by
-  rintro ⟨-, -, -, -, -, ⟨-, -, -, good, submoduleInProof_8, gc⟩, -, continuousLinearMapInProof, -⟩ g
+  rintro ⟨-, -, -, -, -, ⟨-, -, -, good, argumentInProof_510, gc⟩, -, continuousLinearMapInProof, -⟩ g
   obtain ⟨M₀, p, h⟩ := good g
   refine ⟨M₀, p, fun M hM matrixInProof_35 r T k σ ⟨hT, _, hz, hk⟩ hσ => ?_⟩
   obtain ⟨c, 𝒯, G⟩ := h M hM matrixInProof_35
-  have B := submoduleInProof_8 g r M c 𝒯 G
+  have B := argumentInProof_510 g r M c 𝒯 G
   obtain ⟨T₁, u, m, -, -, s, s0, hs⟩ := gc g r M hM G.overSpec σ (by
     rw [SiegelModularVarieties.InrInlCondition.mvPolynomialEqPow, map_pow]; exact congrArg (· ^ 4) (hσ _ hz)) T hT
   obtain ⟨c₀, n0⟩ := (B.off T hT).2 none

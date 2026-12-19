@@ -179,10 +179,10 @@ theorem rangeSInfIdentity_2 : rangeSInf W ι (coordFunctional p 0 + coordFunctio
   have hi : LinearIndependent (ZMod p) ![(-1 : ZMod p) • e p 1, e p 0] := by
     rw [neg_one_smul, LinearIndependent.pair_neg_left_iff]
     exact LinearIndependent.pair_symm_iff.1 linearIndependentZMod_3
-  have topInProof := submoduleSize_3 (W := W) (cardLeMul p ι {0, 1})
-  have h := (boxMidIdentityEq _ _).trans topInProof
+  have argumentInProof_516 := submoduleSize_3 (W := W) (cardLeMul p ι {0, 1})
+  have h := (boxMidIdentityEq _ _).trans argumentInProof_516
   have par := fun {y : W.M.F} (hy : RenamingDisjointCondition (cardLeMul p ι {0, 1}) y) =>
-    RadialMetricAction.ConePairingsCancelAt.symm ((topInProof.sEqStep _).1 hy.comapBound)
+    RadialMetricAction.ConePairingsCancelAt.symm ((argumentInProof_516.sEqStep _).1 hy.comapBound)
   rw [hA, hB, hC, shiftElimEq h (par (locRenamingZIdentity sAImpl)) (par (locRenamingZIdentity s0)),
     shiftElimEq h (par (locRenamingZIdentity s1)) (par (locRenamingZIdentity s0)),
     addIdentity_276 hi, mulEqMvPolynomial, mulIdentity_214 (neg_ne_zero.2 one_ne_zero)]

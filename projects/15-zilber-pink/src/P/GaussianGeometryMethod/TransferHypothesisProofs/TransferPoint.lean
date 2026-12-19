@@ -106,9 +106,9 @@ end ArithmeticCondition_7
 
 open ArithmeticCondition_7 in
 theorem transferPoint : HeightTransferDepConditionCondition_3 := by
-  intro algebraMapGt transfer point move levelInProof submoduleConditionFilter A n K hN 𝒜 σ _ _ _ _ Z w
+  intro argumentInProof_449 transfer point move levelInProof submoduleConditionFilter A n K hN 𝒜 σ _ _ _ _ Z w
   have hL := submoduleConditionFilter K hN
-  have hM := algebraMapGt K.S
+  have hM := argumentInProof_449 K.S
   have hπ : 0 < K.π := hN.arithmeticOrder.1
   have hByIdentity_2 : K.S.lamBinEntropy_2 ≤ K.μ := by
     have hQ : (1 : ℝ) ≤ (K.Q : ℝ) ^ 20 :=

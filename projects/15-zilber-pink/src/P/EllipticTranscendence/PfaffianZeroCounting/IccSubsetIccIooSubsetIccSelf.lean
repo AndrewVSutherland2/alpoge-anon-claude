@@ -189,7 +189,7 @@ end MatrixTranslateIsSymmPhaseCases
 open MatrixTranslateIsSymmPhaseCases in
 theorem finrankPos_3 : CharZeroFamCondition → SubmoduleSubringCondition_2 → LamIooCondition → SubmoduleIsSaturatedCondition := by
   classical
-  intro hA hE hL c K ι A μ _ _ _ S κ ρ L H IdealIndRenameBindData F pt P ⟨ok, hH, hP⟩ ⟨m1, hF, prodEqMul⟩ ⟨a, ha⟩ hκ r1 r2 ne
+  intro hA hE hL c K ι A μ _ _ _ S κ ρ L H argumentInProof_476 F pt P ⟨ok, hH, hP⟩ ⟨m1, hF, prodEqMul⟩ ⟨a, ha⟩ hκ r1 r2 ne
   obtain ⟨hS, hι, mvPolynomialMemP, -, hLeMaxRightIdentity_17, -⟩ := K.out ok
   obtain ⟨z1Impl, z2Impl, powMemAddSubmonoid⟩ := sqrtBound hA hS m1 hκ
   have finCasesExacts : 16 * S ^ 2 ≤ S ^ 3 := (Nat.mul_le_mul_right _ hS).trans_eq (by ring)
@@ -283,7 +283,7 @@ theorem finrankPos_3 : CharZeroFamCondition → SubmoduleSubringCondition_2 → 
   refine ⟨_, fun o => o.elim ((fun z => z none) * pull (some ∘ .inr) s - fun _ => 1) (Sum.elim
       (fun i => pull (some ∘ .inl) (Function.update H a (h - fun _ => η) i)) fun i => pull (some ∘ .inr)
         (Function.update H a (G j) i) - pull (some ∘ .inl) (Function.update H a (G j) i) +
-          fun _ => if i = a then σ * analyticAtInProof else 0), (IdealIndRenameBindData.erase a).image (some ∘ .inl),
+          fun _ => if i = a then σ * analyticAtInProof else 0), (argumentInProof_476.erase a).image (some ∘ .inl),
     fun q => (analyticAtInProof ^ (q.1 : ℕ) / (2 * C)) • (pull (some ∘ .inr) (ackBound v s (F q.2) q.1) * (fun z => z none) ^ (2 * (q.1 : ℕ))),
     fun p o => o.elim (s (y p))⁻¹ (Sum.elim (x p) (y p)), argumentInProof_136, ⟨q1Impl.trans p1, p2.trans ((mul_le_mul_of_nonneg_left q2Impl
       (by positivity)).trans ((mul_assoc _ _ _).ge.trans (mul_le_mul_of_nonneg_right ?_ (by positivity))))⟩,

@@ -246,7 +246,7 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) : Su
     rwa [← map_sub, show idealEqFinrank (AlgebraicClosureMvPolynomialCarrier ℚ (A - B)) = AlgebraicClosureMvPolynomialCarrier ℂ (A - B) from mapMatrixIdentity_23 (Rat.castHom ℂ) _] at this
   have up : ∀ B, AlgebraicClosureMvPolynomialCarrier ℂ B * v.V.subtype.mapMatrix P = v.V.subtype.mapMatrix P * AlgebraicClosureMvPolynomialCarrier ℂ B → AlgebraicClosureMvPolynomialCarrier _ B * P = P * AlgebraicClosureMvPolynomialCarrier _ B := fun B h =>
     Matrix.map_injective v.V.subtype_injective (show v.V.subtype.mapMatrix _ = v.V.subtype.mapMatrix _ by rwa [map_mul, map_mul, mapMatrixIdentity_23])
-  have totalDegreeIffEval : ∀ B, AlgebraicClosureMvPolynomialCarrier ℂ B * v.V.subtype.mapMatrix P = v.V.subtype.mapMatrix P * AlgebraicClosureMvPolynomialCarrier ℂ B → AlgebraicClosureMvPolynomialCarrier _ B * q.mapMatrix P = q.mapMatrix P * AlgebraicClosureMvPolynomialCarrier _ B :=
+  have argumentInProof_518 : ∀ B, AlgebraicClosureMvPolynomialCarrier ℂ B * v.V.subtype.mapMatrix P = v.V.subtype.mapMatrix P * AlgebraicClosureMvPolynomialCarrier ℂ B → AlgebraicClosureMvPolynomialCarrier _ B * q.mapMatrix P = q.mapMatrix P * AlgebraicClosureMvPolynomialCarrier _ B :=
     fun B h => by rw [← mapMatrixIdentity_23 q, ← map_mul, up B h, map_mul]
   have pu : ∀ X ∈ Submodule.span v.V (AlgebraicClosureMvPolynomialCarrier v.V '' {z | ∀ C, AlgebraicClosureMvPolynomialCarrier v.V C * P = P * AlgebraicClosureMvPolynomialCarrier v.V C → C * z = z * C}),
       AlgebraicClosureMvPolynomialCarrier _ (u (p ^ (j + s))) * q.mapMatrix X = q.mapMatrix X * AlgebraicClosureMvPolynomialCarrier _ (u (p ^ (j + s))) := fun X h => by
@@ -258,8 +258,8 @@ theorem commuteInProof_4 (topSubmodule : ValuationPrimesSubmoduleCondition) : Su
     | add _ _ _ _ a b => rw [map_add, mul_add, add_mul, a, b]
     | smul r X _ a =>
       rw [show q.mapMatrix (r • X) = q r • q.mapMatrix X from Matrix.ext fun k k' => map_mul q r (X k k'), mul_smul_comm, smul_mul_assoc, a]
-  have := (existsEqNegOfNatSmul _).1 (sMemEval (subEqZeroMapSubEq_4 z (wf.inv _ J0Impl).2) h2 (fun x => subEqZeroMapSubEq_4 z (wf.colIdentity _ J0Impl x).1) hd (pu _ (flat P)) (totalDegreeIffEval _ (q5 _ _ _ _ H.2.1 i2Impl f))
-    (totalDegreeIffEval _ (q5 _ _ _ _ b i1Impl f')) (fun k => totalDegreeIffEval _ (by have := q4Impl (Pi.single k 1); rwa [singleEqCastRingHom] at this)) hs (by
+  have := (existsEqNegOfNatSmul _).1 (sMemEval (subEqZeroMapSubEq_4 z (wf.inv _ J0Impl).2) h2 (fun x => subEqZeroMapSubEq_4 z (wf.colIdentity _ J0Impl x).1) hd (pu _ (flat P)) (argumentInProof_518 _ (q5 _ _ _ _ H.2.1 i2Impl f))
+    (argumentInProof_518 _ (q5 _ _ _ _ b i1Impl f')) (fun k => argumentInProof_518 _ (by have := q4Impl (Pi.single k 1); rwa [singleEqCastRingHom] at this)) hs (by
       rintro _ ⟨γ, g, rfl⟩
       obtain ⟨d, d', m, s, -, o⟩ := cjImpl (j + s) γ g
       rw [one_mul] at o

@@ -11,8 +11,8 @@ theorem pointRange : MvPolynomialHomogeneousCondition_3 := by
   intro k _ r ι ρ hρ ω G E _ _ _ Γ hΓ
   classical
   obtain ⟨S, hS⟩ := hΓ
-  let T : Set E := ⋃ P ∈ (S : Set (G.Point E)), Set.range fun fromBlocksIdentity : Fin (r + 1) × Fin (r + 1) =>
-    (P : ω.Point E).1.rep fromBlocksIdentity.2 / (P : ω.Point E).1.rep fromBlocksIdentity.1
+  let T : Set E := ⋃ P ∈ (S : Set (G.Point E)), Set.range fun argumentInProof_473 : Fin (r + 1) × Fin (r + 1) =>
+    (P : ω.Point E).1.rep argumentInProof_473.2 / (P : ω.Point E).1.rep argumentInProof_473.1
   have hT : T.Finite := Set.Finite.biUnion S.finite_toSet fun _ _ => Set.finite_range _
   haveI : Finite T := hT.to_subtype
   let F := IntermediateField.adjoin k T

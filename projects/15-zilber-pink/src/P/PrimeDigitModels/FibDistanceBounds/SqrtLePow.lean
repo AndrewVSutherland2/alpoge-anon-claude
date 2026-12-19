@@ -33,7 +33,7 @@ theorem sqrtLePow_3 {t lam e CoeffConstantZeroCondition : ℝ} {k i₀ n : ℕ} 
   classical
   set R := onePointEmbedding (K := PrimeFieldClosure p) p with hR
   set G := cardEqT p n (toNNRealLam t lam e om) (toNNRealLam t lam e om) + cardEqT p n (toNNRealInProof_7 e om) (toNNRealInProof_7 e om) with hG
-  set submoduleInProof_8 := eNNRealLeMetric p n (toNNRealLam t lam e om) + eNNRealLeMetric p n (toNNRealInProof_7 e om) with hmb
+  set argumentInProof_510 := eNNRealLeMetric p n (toNNRealLam t lam e om) + eNNRealLeMetric p n (toNNRealInProof_7 e om) with hmb
   set polynomialMvPolynomial := SpaceIsCompactCondition.polynomialMvPolynomial e with intermediateFieldAdjoin_53
   have ht : 0 < t := h.valuePos_5
   have hk : (1 : ℝ) ≤ k := by exact_mod_cast h.k_pos
@@ -62,7 +62,7 @@ theorem sqrtLePow_3 {t lam e CoeffConstantZeroCondition : ℝ} {k i₀ n : ℕ} 
   have hcard : (N.map R).card = k := by rw [Finset.card_map, hN]
   have elimNode : ∀ u ∈ N, ∀ v : OnePoint (PrimeFieldClosure p),
       submonoidEnd.isIntegralToSubring v (t.toNNReal • (spanRange IsSymmSubCondition n (towerConstants om n) (L u) ⊞₂ spanRange IsSymmSubCondition n om (L' u))) T.b.η -
-          t * polynomialMvPolynomial * (submoduleInProof_8 + δ) ≤
+          t * polynomialMvPolynomial * (argumentInProof_510 + δ) ≤
         submonoidEnd.isIntegralToSubring v (t.toNNReal • (((spanRange IsSymmSubCondition n (towerConstants om n) (L u) ⊞₂ spanRange IsSymmSubCondition n om (L' u)) ⊞₂ y u) ⊞₂
           polynomialMvPolynomial.toNNReal • (B u).smulNegCoordinateFiltration W)) T.b.η := by
     intro u hu v
@@ -87,7 +87,7 @@ theorem sqrtLePow_3 {t lam e CoeffConstantZeroCondition : ℝ} {k i₀ n : ℕ} 
     spanRange IsSymmSubCondition n om (L' u)) ⊞₂ y u) ⊞₂ polynomialMvPolynomial.toNNReal • (B u).smulNegCoordinateFiltration W) with hlab
   have elimPos := T.hCardIdentity_2 N hNN hN L L' hF
   have hsum : ∑ v ∈ N.map R, submonoidEnd.isIntegralToSubring v (t.toNNReal • (spanRange IsSymmSubCondition n (towerConstants om n) (L (Function.invFun R v)) ⊞₂
-        spanRange IsSymmSubCondition n om (L' (Function.invFun R v)))) T.b.η - ∑ _v ∈ N.map R, t * polynomialMvPolynomial * (submoduleInProof_8 + δ) ≤
+        spanRange IsSymmSubCondition n om (L' (Function.invFun R v)))) T.b.η - ∑ _v ∈ N.map R, t * polynomialMvPolynomial * (argumentInProof_510 + δ) ≤
       ∑ v ∈ N.map R, submonoidEnd.isIntegralToSubring v (lab (Function.invFun R v)) T.b.η := by
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_le_sum fun v hvImpl => ?_
@@ -95,7 +95,7 @@ theorem sqrtLePow_3 {t lam e CoeffConstantZeroCondition : ℝ} {k i₀ n : ℕ} 
     rw [hinv]
     exact elimNode u hu _
   rw [Finset.sum_const, hcard, nsmul_eq_mul] at hsum
-  have zeroLeCardDistinct : (k : ℝ) * (t * polynomialMvPolynomial * (submoduleInProof_8 + δ)) = lam * polynomialMvPolynomial * (submoduleInProof_8 + δ) := by rw [h.univIdentity]; ring
+  have zeroLeCardDistinct : (k : ℝ) * (t * polynomialMvPolynomial * (argumentInProof_510 + δ)) = lam * polynomialMvPolynomial * (argumentInProof_510 + δ) := by rw [h.univIdentity]; ring
   have hdegImpl : lam * (G - ε₁ - polynomialMvPolynomial * δ) ≤ submonoidEnd.TotalDegreeTopCondition (N.map R) (fun v => lab (Function.invFun R v)) T.b.η := by
     unfold submonoidEnd.TotalDegreeTopCondition at elimPos ⊢
     rw [← intermediateFieldAdjoin_53, ← hmb] at elimPos

@@ -49,10 +49,10 @@ structure Loc (c₀ : OptimalSubvarieties.elimAddCases g r M × κ) (𝒰 : Fins
   canonicalHeights_11 : ∀ β, MonodromyFramework.AnalyticOnNhdMapsToCondition_4 U β → (ConstAlgebraMapMemCondition (ex mulEqDiagonal) fun u => (OptimalSubvarieties.grImpl (Φ (β u)).1, comapIdentity (Φ (β u)).2)) ∧
     (∀ i j, (fun u => (Real.exp |(ssImpl (Φ (β u)).1 i j).im| : ℂ)) ∈ ex mulEqDiagonal) ∧
     (fun u => (co M (Φ (β u)).1 c₀.1)⁻¹) ∈ ex mulEqDiagonal ∧ (fun u => (θ (Φ (β u)).2 c₀.2)⁻¹) ∈ ex mulEqDiagonal
-theorem memSep {𝒯 finiteSet} (y : LieCanonicalHeightsAddBoundGraphData) (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) (b : B.D.Base M θ finiteSet) {z z' : B.P r} (m : z ∈ B.X r) (h : z' ∈ fixedFieldMemIcc M {z}) :
+theorem memSep {𝒯 finiteSet} (y : LieCanonicalHeightsAddBoundGraphData) (argumentInProof_510 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) (b : B.D.Base M θ finiteSet) {z z' : B.P r} (m : z ∈ B.X r) (h : z' ∈ fixedFieldMemIcc M {z}) :
     IdealIndRenameBindData (intermediateFieldIdentity (co M) θ z) (intermediateFieldIdentity (co M) θ z') ∧ IdealIndRenameBindData (intermediateFieldIdentity (co M) θ z') (intermediateFieldIdentity (co M) θ z) := by
   obtain ⟨γ, u, δ, v, _, rfl, rfl⟩ := h
-  obtain ⟨s, s0, e⟩ := ((submoduleInProof_8.mem γ).1 u).2 _ m.1
+  obtain ⟨s, s0, e⟩ := ((argumentInProof_510.mem γ).1 u).2 _ m.1
   obtain ⟨t, t0, e'⟩ := (b.sep _ m.2 _ ((((y.lv _ M).1 δ).1 v).1.2.le ⟨_, m.2, rfl⟩)).2 ⟨δ, v, rfl⟩
   refine ⟨⟨s * t, mul_ne_zero s0 t0, funext fun i => ?_⟩, s⁻¹ * t⁻¹, by simp [s0, t0], funext fun i => ?_⟩ <;>
     simp only [intermediateFieldIdentity, e, e', Pi.smul_apply, smul_eq_mul] <;> field_simp
@@ -60,7 +60,7 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
     (finsuppAntidiagIffDegree : SiegelModularVarieties.F.ModelInProof (B.X r) (intermediateFieldIdentity (co M) θ) 𝒯) {p} (pXImpl : p ∈ B.X r) : ∃ c₀ 𝒰, c₀ ∈ 𝒰 ∧ p ∈ elimCard_4 (B.X r) (intermediateFieldIdentity (co M) θ) 𝒰 ∧
       ∀ W G Φ π, subalgebraInProof_8 M W G Φ π → SiegelModularVarieties.F.Subvariety (B.X r) (SiegelModularVarieties.F.isHomogeneousIdentity (intermediateFieldIdentity (co M) θ)) (fixedFieldMemIcc M W) → ∃ U, Loc θ Φ c₀ 𝒰 U := by
   classical
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c hMinpolyIdentityPar valuationLtOne
+  have argumentInProof_510 := a.b.extInProof_2 g r M c hMinpolyIdentityPar valuationLtOne
   obtain ⟨c₀, n₀⟩ := Function.ne_iff.1 (finsuppAntidiagIffDegree.ne p pXImpl)
   obtain ⟨finiteSet_8, u₁⟩ : ∃ 𝒰 : Finset _, ∀ k, k ∈ 𝒰 ↔ co M p.1 k ≠ 0 := ⟨Finset.univ.filter _, fun k => Finset.mem_filter_univ k⟩
   obtain ⟨finiteSet_7, lamSubmodule⟩ : ∃ 𝒰 : Finset _, ∀ k, k ∈ 𝒰 ↔ θ p.2 k ≠ 0 := ⟨Finset.univ.filter _, fun k => Finset.mem_filter_univ k⟩
@@ -73,8 +73,8 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
     simp only [elimCard_4, Set.mem_ofPred, Finset.prod_ne_zero_iff, Finset.mem_product, intermediateFieldIdentity, mul_ne_zero_iff]
     exact ⟨fun m => ⟨⟨m.1.1, fun k i => (m.2 (k, c₀.2) ⟨i, c2⟩).1⟩, m.1.2, fun k i => (m.2 (c₀.1, k) ⟨c1, i⟩).2⟩,
       fun m => ⟨⟨m.1.1, m.2.1⟩, fun k i => ⟨m.1.2 _ i.1, m.2.2 _ i.2⟩⟩⟩
-  have factorialBound : OptimalSubvarieties.UniformizingMaps.IsAdmissibleIndexSet hMinpolyIdentityPar finiteSet_8 := ⟨(submoduleInProof_8.off _ pXImpl.1).1.imp fun T i => ⟨i.1, fun k j => (u₁ _).2 (Finset.prod_ne_zero_iff.1 i.2 k j)⟩,
-    fun o => ((submoduleInProof_8.off _ pXImpl.1).2 o).imp fun k => (u₁ _).2⟩
+  have factorialBound : OptimalSubvarieties.UniformizingMaps.IsAdmissibleIndexSet hMinpolyIdentityPar finiteSet_8 := ⟨(argumentInProof_510.off _ pXImpl.1).1.imp fun T i => ⟨i.1, fun k j => (u₁ _).2 (Finset.prod_ne_zero_iff.1 i.2 k j)⟩,
+    fun o => ((argumentInProof_510.off _ pXImpl.1).2 o).imp fun k => (u₁ _).2⟩
   obtain ⟨U₁, i₁, mu, -⟩ := (subringInProof_19.mulNotMemNonunits g r M c hMinpolyIdentityPar valuationLtOne).2 _ factorialBound _ c1
   obtain ⟨C, hC⟩ := y.subringInProof_26 B.D
   obtain ⟨a', ρ, TotalDegreeValuationSubringCondition, matrixInProof_24, integrableGt, h₁, h₂⟩ := hC M
@@ -114,7 +114,7 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
     fun v m => by
       simp only [j1Impl, j2Impl, Set.mem_inter_iff, Set.mem_preimage, (e2 v m.1).2.1]
       exact ⟨⟨(e2 v m.1).1, ((om _).1 m.2).2⟩, q₂ _ _ _ _ _ _ _ _ c2 (fun k => mul_comm (co M (Φ v).1 c₀.1) (θ (Φ v).2 k)) m.2.2⟩
-  have pa := fun z m z' i => prodNeElimCard c₀ 𝒰 (memSep y submoduleInProof_8 b (z := z) (z' := z') m i).1
+  have pa := fun z m z' i => prodNeElimCard c₀ 𝒰 (memSep y argumentInProof_510 b (z := z) (z' := z') m i).1
   refine ⟨⟨⊤, Ω, _, o, fun _ _ _ m => m.1, fun γ _ v m => ?g1, a4Impl, fun v m => ?g2, fun K k => ?continuousLinearMapInProof⟩,
     rfl, rfl, rfl, analyticAtGtPolynomial, fun ne => ?subgroupInProof_2, ?decayLog, fun v m v' m' e => ?liftExistsNatGe, fun β xl => ?impLieMem⟩
   case g1 =>
@@ -161,7 +161,7 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
     obtain ⟨z, m, rfl⟩ := p2 i
     obtain ⟨γ, u, δ, w, z', j, e⟩ := (p3Impl z m).1 i
     obtain ⟨v, j', rfl⟩ := h.im.1.ge j
-    have := prodNeElimCard c₀ 𝒰 (memSep y submoduleInProof_8 b (X v j') ⟨γ, u, δ, w, _, rfl, e⟩).2
+    have := prodNeElimCard c₀ 𝒰 (memSep y argumentInProof_510 b (X v j') ⟨γ, u, δ, w, _, rfl, e⟩).2
     exact ⟨v, ⟨j', X v j', this.1 m.2⟩, this.2⟩
   case decayLog =>
     convert OptimalSubvarieties.UniformizingMaps.P.analyticAtAnalyticAtConst _ _ _ G.op h.convexOnIcc a3 using 1
@@ -170,7 +170,7 @@ theorem valuationIdentity_2 (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieC
     have i := fun k => (div_eq_div_iff (n v m) (n v' m')).1 (congrFun e (some k))
     obtain ⟨n1, n2Impl⟩ := mul_ne_zero_iff.1 (n v m)
     obtain ⟨toNNRealSubmodule, powBoundInProof_3⟩ := mul_ne_zero_iff.1 (n v' m')
-    obtain ⟨γ, u, e⟩ := submoduleInProof_8.sep _ m.2.1.1 _ m'.2.1.1 ⟨_, div_ne_zero toNNRealSubmodule n1, funext fun k => by
+    obtain ⟨γ, u, e⟩ := argumentInProof_510.sep _ m.2.1.1 _ m'.2.1.1 ⟨_, div_ne_zero toNNRealSubmodule n1, funext fun k => by
       have := i (k, c₀.2); simp only [intermediateFieldIdentity, Pi.smul_apply, smul_eq_mul] at this ⊢; field_simp at this ⊢; linear_combination -this⟩
     obtain ⟨δ, w, e'⟩ := (b.sep _ m.2.1.2 _ m'.2.1.2).1 ⟨_, div_ne_zero powBoundInProof_3 n2Impl, funext fun k => by
       have := i (c₀.1, k); simp only [intermediateFieldIdentity, Pi.smul_apply, smul_eq_mul] at this ⊢; field_simp at this ⊢; linear_combination -this⟩

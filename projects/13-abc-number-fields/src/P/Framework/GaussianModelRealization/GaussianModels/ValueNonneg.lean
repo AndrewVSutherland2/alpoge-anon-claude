@@ -85,10 +85,10 @@ private theorem negPos (h : TagCondition I x) (h' : TagCondition I x') : TagCond
   · obtain ⟨a, ha, eq⟩ := h.2.left t
     obtain ⟨b, hb, eq'⟩ := h'.2.left t
     refine ⟨min t (min a b), by positivity, fun s hs => ?_⟩
-    have isOpenMemTarget := hs.1
-    simp only [sub_lt_comm, lt_min_iff] at isOpenMemTarget
-    rw [pos s (by linarith [isOpenMemTarget.1]), pos t ht, eq s ⟨by linarith [isOpenMemTarget.2.1], hs.2⟩,
-      eq' s ⟨by linarith [isOpenMemTarget.2.2], hs.2⟩]
+    have argumentInProof_479 := hs.1
+    simp only [sub_lt_comm, lt_min_iff] at argumentInProof_479
+    rw [pos s (by linarith [argumentInProof_479.1]), pos t ht, eq s ⟨by linarith [argumentInProof_479.2.1], hs.2⟩,
+      eq' s ⟨by linarith [argumentInProof_479.2.2], hs.2⟩]
   · obtain ⟨a, ha⟩ := h.2.high
     obtain ⟨b, hb⟩ := h'.2.high
     refine ⟨max 1 (max a b), ?_⟩

@@ -79,10 +79,10 @@ theorem hyperbolicGtAck (hm : ProjectiveVarietiesCondition_4) (l : TangentTangen
   have ge := l.aMemIntermediateField (l.hMap_110 l.globalInProof_3 constantCoeffEqAdd gi (matrixRadicalArrGt hm l x) x.flowInProof l.smoothHypersurfaces_3
     (l.specialiseImpl constantCoeffEqAdd l.cardBound l.smoothHypersurfaces_3 l.sizeRootImpl))
   have ta := l.resHuHcard l.globalInProof_3 constantCoeffEqAdd l.smoothHypersurfaces_5
-  have measureInProof_2 := l.trueGt constantCoeffEqAdd l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 ta (l.hMap_144 constantCoeffEqAdd) (l.hMap_135 constantCoeffEqAdd)
+  have argumentInProof_487 := l.trueGt constantCoeffEqAdd l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 ta (l.hMap_144 constantCoeffEqAdd) (l.hMap_135 constantCoeffEqAdd)
     (l.algebraicIndependentGtIdeal l.smoothHypersurfaces_5 (l.dualBasis l.reduced) (l.traceDual l.smoothHypersurfaces_5) l.flowInProof_3) l.smoothHypersurfaces_9 ge
-  have sz := l.szpiro l.globalInProof_3 constantCoeffEqAdd gi l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 l.glue measureInProof_2
-  ⟨l.finiteness constantCoeffEqAdd l.smoothHypersurfaces_5 ta (l.hMap_144 constantCoeffEqAdd) l.flowInProof_2 measureInProof_2, l.exists_gl_logHeight_coeff_le constantCoeffEqAdd l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 measureInProof_2,
-    l.exists_gl_int_abs_coeff_le constantCoeffEqAdd l.smoothHypersurfaces_5 ta (l.hMap_144 constantCoeffEqAdd) (l.hMap_135 constantCoeffEqAdd) l.reduced measureInProof_2, sz, l.smoothHypersurfacesQuantitative sz⟩
+  have sz := l.szpiro l.globalInProof_3 constantCoeffEqAdd gi l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 l.glue argumentInProof_487
+  ⟨l.finiteness constantCoeffEqAdd l.smoothHypersurfaces_5 ta (l.hMap_144 constantCoeffEqAdd) l.flowInProof_2 argumentInProof_487, l.exists_gl_logHeight_coeff_le constantCoeffEqAdd l.smoothHypersurfaces_5 l.smoothHypersurfaces_3 argumentInProof_487,
+    l.exists_gl_int_abs_coeff_le constantCoeffEqAdd l.smoothHypersurfaces_5 ta (l.hMap_144 constantCoeffEqAdd) (l.hMap_135 constantCoeffEqAdd) l.reduced argumentInProof_487, sz, l.smoothHypersurfacesQuantitative sz⟩
 
 end SmoothHypersurfaces

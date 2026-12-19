@@ -136,12 +136,12 @@ theorem ratSec : FullConditionCharZeroCondition 𝕜 := by
   generalize Finset.Ico (c + ν.κ + 1) (c + ν.κ + 1 + s) = I at *
   generalize ∏ i, (S.E n a).map (ι i).toLinearMap = U at *
   have hMemOfMemNhdsWithinIdentity : ValuationCondition W (S.Z ι) s (S.G ι 𝕜 X (ν.q * s) a) I (fun r => S.G ι 𝕜 S.x (ν.q * r) (a * r - (ν.κ + 1))) U := by
-    filter_upwards [fractionRingAlgebraMap, (evalEqPow W hW Ω L).1] with p residueEqZero o _ C hC j r hr hj g hg
+    filter_upwards [fractionRingAlgebraMap, (evalEqPow W hW Ω L).1] with p argumentInProof_503 o _ C hC j r hr hj g hg
     obtain ⟨⟨_⟩, -⟩ := o
-    obtain ⟨g', a1, -, a2⟩ := ((evalEqPow W hW Ω L).2.1 p U (C g)).1 ((residueEqZero r hr C hC j hj).le (subset_span ⟨g, hg, rfl⟩))
+    obtain ⟨g', a1, -, a2⟩ := ((evalEqPow W hW Ω L).2.1 p U (C g)).1 ((argumentInProof_503 r hr C hC j hj).le (subset_span ⟨g, hg, rfl⟩))
     exact ⟨g', a1, a2⟩
   obtain ⟨M₀, f₀, g₀⟩ := con W hW L _ _ D₀ s _ I _ packInProof hs subgroupInProof_16 frameIsForm
-  obtain ⟨M, ⟨⟨ptsImage, valueEqZero_22, intermediateFieldInProof_7⟩, aevalEqZero⟩⟩ := exists_minimalFor_of_wellFoundedLT (fun M : Submodule 𝕜 L => M.FG ∧ (M : Set L) ⊆ U ∧
+  obtain ⟨M, ⟨⟨ptsImage, valueEqZero_22, intermediateFieldInProof_7⟩, argumentInProof_447⟩⟩ := exists_minimalFor_of_wellFoundedLT (fun M : Submodule 𝕜 L => M.FG ∧ (M : Set L) ⊆ U ∧
     ValuationCondition W (S.Z ι) s (S.G ι 𝕜 X (ν.q * s) a) I (fun r => S.G ι 𝕜 S.x (ν.q * r) (a * r - (ν.κ + 1))) M) (fun M => Module.finrank 𝕜 M)
     ⟨M₀ ⊓ U.restrictScalars 𝕜, f₀.of_le inf_le_left, fun _ h => h.2, cut W hW L _ _ D₀ s _ I _ packInProof hs subgroupInProof_16 frameIsForm M₀ Ω U f₀ fU g₀ hMemOfMemNhdsWithinIdentity⟩
   refine ⟨M, le_antisymm (span_le.2 valueEqZero_22) ?_, fun g hg O u i D fr natDegreeBound => ?_⟩
@@ -150,11 +150,11 @@ theorem ratSec : FullConditionCharZeroCondition 𝕜 := by
       rw [span_span_of_tower]
       exact ⟨t, rfl⟩
     have := filterNeBot
-    obtain ⟨p, residueEqZero, ⟨⟨_⟩, -⟩, ⟨⟨_⟩, _, _⟩, k1Impl, k2Impl, pp, gp, j, r, hr, hj⟩ := (fractionRingAlgebraMap.and ((evalEqPow W hW Ω L).1.and ((evalEqPow W hW 𝕜 L).1.and
+    obtain ⟨p, argumentInProof_503, ⟨⟨_⟩, -⟩, ⟨⟨_⟩, _, _⟩, k1Impl, k2Impl, pp, gp, j, r, hr, hj⟩ := (fractionRingAlgebraMap.and ((evalEqPow W hW Ω L).1.and ((evalEqPow W hW 𝕜 L).1.and
       (((evalEqPow W hW Ω L).2.2.2 _ _ fU hSpanEqBy_2).1.and (((indFinBasis W hW L L).2 _ _ D₀ packInProof).and (filterPrime.and (Eventually.and intermediateFieldInProof_7 hp))))))).exists
     obtain ⟨D', fr', -⟩ := k2Impl
     obtain ⟨C, hC⟩ := charPOfInjectiveAlgebraMapAlgebra p (ValuationSubringOverCondition (W 𝕜 p)) _ _ _ D' pp fr'
-    refine k1Impl.2.2 ((residueEqZero r hr C hC j hj).ge.trans (span_mono ?_))
+    refine k1Impl.2.2 ((argumentInProof_503 r hr C hC j hj).ge.trans (span_mono ?_))
     rintro _ ⟨g, hg, rfl⟩
     exact Set.image_mono subset_span (gp C hC j r hr hj g hg)
   · obtain ⟨w, e⟩ := O.valuation_surjective (max 1 (valueGroupInProof O (algebraMap Ω L ∘ b)) ^ ((ν.q + 1) * s) * ∏ j, valueGroupInProof O (ι j ∘ X) ^ a)
@@ -162,5 +162,5 @@ theorem ratSec : FullConditionCharZeroCondition 𝕜 := by
     refine (val W hW L _ _ D₀ s _ I _ packInProof hs subgroupInProof_16 frameIsForm M O u i D w ptsImage intermediateFieldInProof_7 fr natDegreeBound argumentInProof_399 al g hg).elim (·.trans_eq e) fun ⟨M', lt, g'⟩ => ?_
     have := Module.Finite.iff_fg.2 ptsImage
     have a1 := finrank_lt_finrank_of_lt lt
-    exact absurd (aevalEqZero ⟨ptsImage.of_le lt.le, Set.Subset.trans lt.le valueEqZero_22, g'⟩ a1.le) a1.not_ge
+    exact absurd (argumentInProof_447 ⟨ptsImage.of_le lt.le, Set.Subset.trans lt.le valueEqZero_22, g'⟩ a1.le) a1.not_ge
 end UniformBoundedness.RelativeReductionModP

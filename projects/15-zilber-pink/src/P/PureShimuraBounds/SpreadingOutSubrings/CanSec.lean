@@ -163,7 +163,7 @@ theorem toSubmoduleLam (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCo
           show fderiv ℂ (fun v => secMapMul o (m.z (I ((0 : Fin (K.N + 1)).cast (congrArg (· + 1) h)))) (K.pt v)) _ _ = 0
           rw [pairIdentity]; simp
       rw [j0Impl, argumentInProof_399, zero_pow T.kpos.ne', mul_zero, secMapMul, map_zero]
-    have pts : ∀ g, GaloisActionOnPoints.SubsemiringDepSubringCondition D g → secMapMul o (m.J I) (matrixInProof_4 g *ᵥ c) =
+    have argumentInProof_498 : ∀ g, GaloisActionOnPoints.SubsemiringDepSubringCondition D g → secMapMul o (m.J I) (matrixInProof_4 g *ᵥ c) =
         μ.val c l * AdelicGaloisAction.pderivDivisibility K.toMatrixIsOpenConvexIsConnectedData (fun i => secMapMul o (m.z (I (i.cast (congrArg (· + 1) h))))) (matrixInProof_4 g *ᵥ c) ^ T.k := fun g hg => by
       obtain ⟨g, rfl⟩ := (o.inj.2 g).2 (MBImpl.existsExistsImpMulIdentity hg.1)
       obtain ⟨π, p, -⟩ := (fullCondition_2 T).2.1 g
@@ -194,7 +194,7 @@ theorem toSubmoduleLam (hc : Lie.PtsBijOnCondition) (ce : Lie.TailGtPolynomialCo
     refine sub_eq_zero.1 (isClosed_singleton.closure_subset_iff.2 ?_
       (((AutomorphicForms.P.continuousOnGtFderiv K.toMatrixIsOpenConvexIsConnectedData hG.1 y hy).mono ?_).mem_closure_image cl))
     · rintro _ ⟨_, ⟨_, ⟨g, hg, rfl⟩, rfl⟩, rfl⟩
-      exact sub_eq_zero.2 (pts g hg)
+      exact sub_eq_zero.2 (argumentInProof_498 g hg)
     · rintro _ ⟨_, ⟨g, hg, rfl⟩, rfl⟩
       exact hg.1.2.2.2 c mvPolynomialBound_4
   refine ⟨μ.val c l, fun z => ?_, main⟩

@@ -161,13 +161,13 @@ theorem minpolyIdentitySingleMembership (lo : SubringSubCondition_3) (valuationE
   obtain ⟨-, -, -, -, differentiableAtGtTop⟩ := minpolyIdentity D c
   choose E hE using sMemEval (fun i => (differentiableAtGtTop _).1 (b.differentiableAtGtTop i).1) lo hr wr cn b isHomogeneousIdentity h₁
   choose C C0 hC using valuationEqMatrix D κ θ 𝒯 b
-  obtain ⟨𝒞, singleMembership, evalEqFderiv, -⟩ := b.low
+  obtain ⟨𝒞, singleMembership, argumentInProof_463, -⟩ := b.low
   obtain ⟨A, hA⟩ := (singleMembership.image fun a => max (E a) (C a)).bddAbove
   obtain ⟨n, hn⟩ := exists_nat_gt (max A 0)
   have n0 : (0 : ℝ) < n := (le_max_right _ _).trans_lt hn
   refine ⟨Real.exp (-n) / n ^ (n * n), n * n, by positivity, fun t r aevalMemSubmodule erImpl => ?_⟩
   have x := aevalMemSubmodule.2 _ (c.bij.1 v₁ h₁).1
-  obtain ⟨γ, g, a, ha, m⟩ := evalEqFderiv _ x
+  obtain ⟨γ, g, a, ha, m⟩ := argumentInProof_463 _ x
   obtain ⟨l1, l2Impl⟩ := max_le_iff.1 ((hA ⟨a, ha, rfl⟩).trans ((le_max_left _ _).trans hn.le))
   have mv : ∀ y, (γ.1.map (Int.cast : ℤ → ℝ) * t) *ᵥ y = arithmeticAction γ (t *ᵥ y) := fun y => (mulVec_mulVec _ _ _).symm
   have le : r ≤ Real.exp (-(n * (1 + ‖arithmeticAction γ (t *ᵥ c.pt v₁)‖))) := by

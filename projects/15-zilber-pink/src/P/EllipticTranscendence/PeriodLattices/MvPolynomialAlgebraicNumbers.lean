@@ -16,9 +16,9 @@ theorem mvPolynomialDistinct_9 (t : Fin r → ℂ) (S : Finset (intermediateFiel
     ∃ hq : MvPolynomial (Fin r) ℚ, MvPolynomial.aeval t hq ≠ 0 ∧
       ∀ c ∈ S, ∃ p : MvPolynomial (Fin r) ℚ,
         (c : ℂ) * MvPolynomial.aeval t hq = MvPolynomial.aeval t p := by
-  have key : ∀ c : intermediateFieldInProof_8 t, ∃ natDegreeEqEval : MvPolynomial (Fin r) ℚ × MvPolynomial (Fin r) ℚ,
-      MvPolynomial.aeval t natDegreeEqEval.2 ≠ 0 ∧
-        (c : ℂ) * MvPolynomial.aeval t natDegreeEqEval.2 = MvPolynomial.aeval t natDegreeEqEval.1 := by
+  have key : ∀ c : intermediateFieldInProof_8 t, ∃ argumentInProof_493 : MvPolynomial (Fin r) ℚ × MvPolynomial (Fin r) ℚ,
+      MvPolynomial.aeval t argumentInProof_493.2 ≠ 0 ∧
+        (c : ℂ) * MvPolynomial.aeval t argumentInProof_493.2 = MvPolynomial.aeval t argumentInProof_493.1 := by
     intro c
     have hc := c.2
     change (c : ℂ) ∈ IntermediateField.adjoin ℚ (Set.range t) at hc
@@ -30,13 +30,13 @@ theorem mvPolynomialDistinct_9 (t : Fin r → ℂ) (S : Finset (intermediateFiel
     by_cases hq0Impl : MvPolynomial.aeval t q = 0
     · exact ⟨(0, 1), by simp, by simp [huv, hq0Impl]⟩
     · exact ⟨(p, q), hq0Impl, by rw [huv]; exact div_mul_cancel₀ _ hq0Impl⟩
-  choose natDegreeEqEval hpq using key
-  refine ⟨∏ c ∈ S, (natDegreeEqEval c).2, ?_, ?_⟩
+  choose argumentInProof_493 hpq using key
+  refine ⟨∏ c ∈ S, (argumentInProof_493 c).2, ?_, ?_⟩
   · rw [map_prod]
     exact Finset.prod_ne_zero_iff.2 fun c _ => (hpq c).1
   · intro c hc
-    obtain ⟨e, he⟩ : (natDegreeEqEval c).2 ∣ ∏ c ∈ S, (natDegreeEqEval c).2 := Finset.dvd_prod_of_mem _ hc
-    refine ⟨(natDegreeEqEval c).1 * e, ?_⟩
+    obtain ⟨e, he⟩ : (argumentInProof_493 c).2 ∣ ∏ c ∈ S, (argumentInProof_493 c).2 := Finset.dvd_prod_of_mem _ hc
+    refine ⟨(argumentInProof_493 c).1 * e, ?_⟩
     rw [he, map_mul, map_mul, ← mul_assoc, (hpq c).2]
 
 theorem mvPolynomialIdentity_10 (t : Fin r → ℂ) (hq : MvPolynomial (Fin r) ℚ)
@@ -146,14 +146,14 @@ theorem sMemEval (t : Fin r → ℂ) (htbImpl : AlgebraicIndependent AlgebraicNu
   obtain ⟨Q, hQmax, hQ⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := A) (RingHom.ker φ)
     (by rw [(RingHom.injective_iff_ker_eq_bot _).1 hInjectiveIdentity_54]; exact bot_le)
   haveI := hQmax
-  let countableAlgebraicNumbers : AlgebraicNumbersImpl →+* L := (algebraMap (MvPolynomial (Fin r) AlgebraicNumbersImpl) L).comp MvPolynomial.C
-  have hφc : ∀ q, φ (countableAlgebraicNumbers q) = q := fun q => by
+  let argumentInProof_456 : AlgebraicNumbersImpl →+* L := (algebraMap (MvPolynomial (Fin r) AlgebraicNumbersImpl) L).comp MvPolynomial.C
+  have hφc : ∀ q, φ (argumentInProof_456 q) = q := fun q => by
     change φ (algebraMap (MvPolynomial (Fin r) AlgebraicNumbersImpl) L (MvPolynomial.C q)) = q
     rw [hφ]; simp [gAImpl]
-  let ψ : AlgebraicNumbersImpl →+* A ⧸ Q := (Ideal.Quotient.mk Q).comp ((algebraMap L A).comp countableAlgebraicNumbers)
+  let ψ : AlgebraicNumbersImpl →+* A ⧸ Q := (Ideal.Quotient.mk Q).comp ((algebraMap L A).comp argumentInProof_456)
   have hIdealIdentity_61 : ∀ l : L, Ideal.Quotient.mk Q (algebraMap L A l) = ψ (φ l) := by
     intro l
-    change _ = Ideal.Quotient.mk Q (algebraMap L A (countableAlgebraicNumbers (φ l)))
+    change _ = Ideal.Quotient.mk Q (algebraMap L A (argumentInProof_456 (φ l)))
     rw [Ideal.Quotient.eq, ← map_sub, ← Ideal.mem_comap, ← Ideal.under_def, hQ, RingHom.mem_ker, map_sub, hφc, sub_self]
   letI : Algebra AlgebraicNumbersImpl (A ⧸ Q) := ψ.toAlgebra
   haveI : Algebra.IsIntegral AlgebraicNumbersImpl (A ⧸ Q) := ⟨fun u => by
@@ -196,7 +196,7 @@ theorem sMemEval (t : Fin r → ℂ) (htbImpl : AlgebraicIndependent AlgebraicNu
     rw [show ((s (torsionPoints_4 j) : AlgebraicNumbersImpl) : ℂ) = algebraMap AlgebraicNumbersImpl ℂ (s (torsionPoints_4 j)) from rfl, aeval_algebraMap_apply,
       aeval_def, ← eval_map, hgm, hz1Impl, map_zero]
   ·
-    let isAdicCompleteIdeal_2 : AlgebraicNumbersImpl →+* A := (algebraMap L A).comp countableAlgebraicNumbers
+    let isAdicCompleteIdeal_2 : AlgebraicNumbersImpl →+* A := (algebraMap L A).comp argumentInProof_456
     let v : Fin r ⊕ Fin n → A :=
       Sum.elim (fun i => algebraMap L A (algebraMap (MvPolynomial (Fin r) AlgebraicNumbersImpl) L (MvPolynomial.X i))) torsionPoints_4
     have e0 : MvPolynomial.eval₂ isAdicCompleteIdeal_2 v P = 0 := by
@@ -218,7 +218,7 @@ theorem sMemEval (t : Fin r → ℂ) (htbImpl : AlgebraicIndependent AlgebraicNu
     have e1 := congrArg s e0
     rw [MvPolynomial.eval₂_comp_left, map_zero] at e1
     have hscImpl : s.comp isAdicCompleteIdeal_2 = RingHom.id AlgebraicNumbersImpl := RingHom.ext fun q => by
-      change s (algebraMap L A (countableAlgebraicNumbers q)) = q
+      change s (algebraMap L A (argumentInProof_456 q)) = q
       rw [hsL, hφc]
     rw [hscImpl] at e1
     have e2 := congrArg (algebraMap AlgebraicNumbersImpl ℂ) e1

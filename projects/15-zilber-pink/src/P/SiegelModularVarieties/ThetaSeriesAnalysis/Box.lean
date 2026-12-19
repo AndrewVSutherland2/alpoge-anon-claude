@@ -62,7 +62,7 @@ theorem gen (schemeSetting : ExpSymExpCondition) (elimEqMonomial : IntermediateF
   classical
   have hM1 : submoduleInProof_23 (g + 1) M := ⟨valuationLtOne.low, dvd_trans ⟨16, rfl⟩ valuationLtOne.dvd⟩
   have hM : submoduleInProof_23 g M := ⟨(succPowLePowRightLe 3 (by omega)).trans valuationLtOne.low, hM1.2⟩
-  obtain ⟨Λ, _, _, L, T, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra⟩ := schemeSettingLim.2 _ M b valuationLtOne
+  obtain ⟨Λ, _, _, L, T, t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra⟩ := schemeSettingLim.2 _ M b valuationLtOne
   obtain ⟨ν, _, den, j1Impl, j2Impl, hValuationSubringGtPowerSeries⟩ := rangeExacts g M hM
   have cs : ∀ n, Fintype.card (matrixInProof_34 n) ≤ n * n := fun n => by
     simpa using Fintype.card_subtype_le fun p : Fin n × Fin n => p.1 ≤ p.2
@@ -70,7 +70,7 @@ theorem gen (schemeSetting : ExpSymExpCondition) (elimEqMonomial : IntermediateF
   have intermediateFieldFrame : 65536 ≤ R := valuationLtOne.factorialBound.mono hb
   have matrixGeneralLinearGroup_2 : g + 1 ≤ R := valuationLtOne.subalgebraBound_2.trans hb
   have CoreConditionGeneralPosition : M ≤ R := valuationLtOne.le.1.trans hb
-  have dEqAdd : 65536 * R ≤ R * R := Nat.mul_le_mul_right R intermediateFieldFrame
+  have argumentInProof_457 : 65536 * R ≤ R * R := Nat.mul_le_mul_right R intermediateFieldFrame
   have e3Impl : E 3 b ≤ E 4 R := up (stepIffWIdentityLe 3 hb)
   have e4 : E 4 b ≤ E 4 R := stepIffWIdentityLe 4 hb
   generalize E 4 R = B at n2Impl toNNRealSubmodule e3Impl e4 ⊢
@@ -123,7 +123,7 @@ theorem gen (schemeSetting : ExpSymExpCondition) (elimEqMonomial : IntermediateF
       have hl : h p.1 ≤ -Real.log p.2 / Real.pi := p1.le.trans ((le_div_iff₀ Real.pi_pos).2
         (le_neg.1 ((Real.log_le_iff_le_exp p0).2 p2.le)))
       rw [hh] at hl
-      refine ⟨ltOfLeOfNeSubAddCancel _ (symInProof mvPolynomialEqT (ofRealInv _) (powBoundCastInjective k _) hK hl), fun a => Eq.trans ?_ ((hΦ a _ _ _).2 _ (hs _ k _ hl))⟩
+      refine ⟨argumentInProof_482 _ (symInProof mvPolynomialEqT (ofRealInv _) (powBoundCastInjective k _) hK hl), fun a => Eq.trans ?_ ((hΦ a _ _ _).2 _ (hs _ k _ hl))⟩
       rw [mul_div_cancel₀ _ Real.pi_ne_zero, neg_neg, Real.exp_log p0]) a1
   obtain ⟨L₂, c1, c2, c3Impl, ofNatCond⟩ := (casesOnInProof_4 I (submoduleInProof_190 I) B 0 0 0).2.2.2.2 (N × ((subringInProof_17 g M ⊕ subringInProof_17 g M) ⊕ ν) ⊕ N)
     (Sum.elim (fun a x => Sum.elim (prodEqMul M) (fun a p => (den a p)⁻¹) a.2

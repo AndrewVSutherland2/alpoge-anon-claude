@@ -72,20 +72,20 @@ theorem distCardGt (hx : ∀ v ∈ N, FilterDistCondition 𝒰 (x v)) (y : OnePo
       simpa using ((continuous_const_mul (2 * N.card : ℝ)).tendsto 0).mono_left nhdsWithin_le_nhds
     exact dist_le_zero.1 (ge_of_tendsto lim (eventually_nhdsWithin_of_forall h)) ▸ hH
   intro ε hε
-  obtain ⟨e, R, w, hw, isOpenMemTarget⟩ := PerfectRingLaxTheory.tendstoIdentity p N hC hx hε
+  obtain ⟨e, R, w, hw, argumentInProof_479⟩ := PerfectRingLaxTheory.tendstoIdentity p N hC hx hε
   obtain ⟨Q, hQ⟩ : ∃ Q : ℝ≥0, Q = ((p : ℝ≥0) ^ e)⁻¹ := ⟨_, rfl⟩
   have LatticeSubmoduleCondition : Q ≠ 0 := hQ ▸ inv_ne_zero (pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero))
   choose W hW using fun v => (ofForallLamIdentity fun i => PerfectRingLaxTheory.lowTopLeIff (hw v i)).existsIntMeasurable U hC
   have lim := PerfectRingLaxTheory.powGt_19 p N s (fun v _ => hw v) (fun v _ => hW v) e
-  rw [← hQ] at isOpenMemTarget lim
+  rw [← hQ] at argumentInProof_479 lim
   have lamGt : ∀ v, FilterDistCondition 𝒰 fun i => Q • w v i := fun v =>
     ofForallLamIdentity (R := Q * R) fun i => (PerfectRingLaxTheory.lowTopLeIff (hw v i)).smul Q
   have h₁ : dist H (frobeniusLimit p N (fun v => Q • W v) s) ≤ N.card * ε :=
-    hH.filterLeDist hC (filterBoundCardGt p N s hC x hx) (filterBoundCardGt p N s hC _ fun v _ => lamGt v) lim <| isOpenMemTarget.mono fun i hi =>
+    hH.filterLeDist hC (filterBoundCardGt p N s hC x hx) (filterBoundCardGt p N s hC _ fun v _ => lamGt v) lim <| argumentInProof_479.mono fun i hi =>
       (distBound_8 p N _ _ s).trans ((Finset.sum_le_card_nsmul N _ _ hi).trans_eq (nsmul_eq_mul _ _))
   have h₂ : dist (frobeniusLimit p N y s) (frobeniusLimit p N (fun v => Q • W v) s) ≤ N.card * ε :=
     (distBound_8 p N _ _ s).trans <| (Finset.sum_le_card_nsmul N _ _ fun v hvImpl =>
-      (hy v hvImpl).filterLeDist hC (hx v hvImpl) (lamGt v) ((hW v).smul LatticeSubmoduleCondition) (isOpenMemTarget.mono fun i hi => hi v hvImpl)).trans_eq
+      (hy v hvImpl).filterLeDist hC (hx v hvImpl) (lamGt v) ((hW v).smul LatticeSubmoduleCondition) (argumentInProof_479.mono fun i hi => hi v hvImpl)).trans_eq
       (nsmul_eq_mul _ _)
   linarith [dist_triangle_right H (frobeniusLimit p N y s) (frobeniusLimit p N (fun v => Q • W v) s)]
 omit hC [Infinite K] in

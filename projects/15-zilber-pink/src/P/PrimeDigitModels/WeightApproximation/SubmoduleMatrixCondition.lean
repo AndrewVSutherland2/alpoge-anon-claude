@@ -131,9 +131,9 @@ theorem existsSubmoduleZModSubgroupZMod (W : ResidueGaussianGeometry p) [W.IsDen
   haveI : NeZero (p ^ (j + 1)) := ⟨by omega⟩
   have hE : IsUniformLocal fun ω (α : Fin d) => submoduleZMod_6 p j α ω := by
     simpa [submoduleZModEqCoord] using coordGt hq (Fin.valEmbedding.trans evenEmbedding)
-  obtain ⟨hyInProof_2, topInProof, ⟨hMatrixConditionIdentity_5, hTopInProof_51⟩, ⟨hTopKeep, hTopInProof_49⟩, -, hTopInProof_50⟩ :=
+  obtain ⟨hyInProof_2, argumentInProof_516, ⟨hMatrixConditionIdentity_5, hTopInProof_51⟩, ⟨hTopKeep, hTopInProof_49⟩, -, hTopInProof_50⟩ :=
     existsSpanUnivMatrixCondition_2 (W := W) hE (by simpa [submoduleZModEqCoord] using rangeImageGtCoord evenEmbedding hq d)
-  have subringInProof_24 := fun (y : W.M.F) => matrixIdentity_97 (p := y) topInProof ⟨hMatrixConditionIdentity_5, hTopInProof_51.monoSubsetUnionLeft⟩ ⟨hTopKeep, hTopInProof_49.monoSubsetUnionLeft⟩
+  have subringInProof_24 := fun (y : W.M.F) => matrixIdentity_97 (p := y) argumentInProof_516 ⟨hMatrixConditionIdentity_5, hTopInProof_51.monoSubsetUnionLeft⟩ ⟨hTopKeep, hTopInProof_49.monoSubsetUnionLeft⟩
   obtain ⟨D⟩ := nonempty_primeDigitModel (W := W)
   have dualNumberModel : ∀ I, IsUniformEncoding I (submoduleSize I) := fun I => ⟨submoduleSize_4 I, ExportDependsOnTheory.setoidIff.2 (setoidIdentity I)⟩
   have traceEqMul_2 : ∀ I ⊆ coordIndices (p ^ (j + 1)) evenEmbedding d,
@@ -145,20 +145,20 @@ theorem existsSubmoduleZModSubgroupZMod (W : ResidueGaussianGeometry p) [W.IsDen
     | insert n I hn ih =>
       intro hI
       obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 (hI (Finset.mem_insert_self _ _))
-      have existsCastSubmatrix := generalPositionSubmoduleZMod_2 (p := p) (j := j) l
+      have argumentInProof_466 := generalPositionSubmoduleZMod_2 (p := p) (j := j) l
       have hd := Finset.disjoint_singleton_left.2 hn
       rw [Finset.insert_eq, show entropyFiltration W (submoduleSize ({oneLeMulOfOneLeOfOneLe_2 p j l} ∪ I)) = _ from
-        (existsCastSubmatrix.evalEqZero (dualNumberModel I) hd).is.top.trans (entropyFiltration_pair_and_orthogonal_of_indep (existsCastSubmatrix.pEqZero (dualNumberModel I) hd)).1]
-      exact (evalIffSmul topInProof).box _ (spanRangeIdentity_2 (D := D) existsCastSubmatrix.valuationIdentity_2 ▸ (evalIffSmul topInProof).spanInProof
+        (argumentInProof_466.evalEqZero (dualNumberModel I) hd).is.top.trans (entropyFiltration_pair_and_orthogonal_of_indep (argumentInProof_466.pEqZero (dualNumberModel I) hd)).1]
+      exact (evalIffSmul argumentInProof_516).box _ (spanRangeIdentity_2 (D := D) argumentInProof_466.valuationIdentity_2 ▸ (evalIffSmul argumentInProof_516).spanInProof
         fun i hi => by
           rw [Finset.mem_range] at hi
-          exact hTopInProof_50 i hi _ (((D.eqv _ (IsBoundedWeight.const 1)).aevalEqU (existsCastSubmatrix.valuationIdentity_2.comp (zModZMod hi))).mono
+          exact hTopInProof_50 i hi _ (((D.eqv _ (IsBoundedWeight.const 1)).aevalEqU (argumentInProof_466.valuationIdentity_2.comp (zModZMod hi))).mono
             fun _ _ e => congrFun e ⟨l, Finset.mem_range.1 hl⟩)) _
         (ih fun m hm => hI (Finset.mem_insert_of_mem hm))
   have overLine : ∀ α : ℕ, RenamingDisjointCondition {oneLeMulOfOneLeOfOneLe_2 p j α} (truncEntropySum W (j + 1) (submoduleZMod_6 p j α)) := fun α =>
     (generalPositionSubmoduleZMod_2 α).renamingZIdentity (matrixConditionMatrix (generalPositionSubmoduleZMod_2 α).valuationIdentity_2).2
-  refine ⟨_, hyInProof_2, topInProof, fun x hx => (subringInProof_24 x hx).imp_right And.left,
-    fun a ha b hb hab x y hx hy => ?_, fun D γ hγ L hL hcongInProof_3 => (evalIffSmul topInProof).spanInProof
+  refine ⟨_, hyInProof_2, argumentInProof_516, fun x hx => (subringInProof_24 x hx).imp_right And.left,
+    fun a ha b hb hab x y hx hy => ?_, fun D γ hγ L hL hcongInProof_3 => (evalIffSmul argumentInProof_516).spanInProof
       fun i hi => by
         rw [Finset.mem_range] at hi
         exact hTopInProof_50 i hi _ (((D.eqv _ (hγ i)).aevalEqU (hL.comp (zModZMod hi))).mono (hcongInProof_3 i hi)),
@@ -187,13 +187,13 @@ theorem existsSubmoduleZModSubgroupZMod (W : ResidueGaussianGeometry p) [W.IsDen
   ·
     rw [(dualNumberModel (coordIndices (p ^ (j + 1)) evenEmbedding d \ I)).unionIdentity Finset.disjoint_sdiff,
       Finset.union_sdiff_of_subset hI]
-    refine (evalIffSmul topInProof).box _ (traceEqMul_2 _ Finset.sdiff_subset) _ ?_
-    have top := (topInProof.sEqStep _).1 (traceEqMul_2 _ subset_rfl)
+    refine (evalIffSmul argumentInProof_516).box _ (traceEqMul_2 _ Finset.sdiff_subset) _ ?_
+    have top := (argumentInProof_516.sEqStep _).1 (traceEqMul_2 _ subset_rfl)
     have p₁ := evalIffSmul_2 (RenamedBlock.topInProof _) (RenamedBlock.topInProof_3 (W := W) hTopInProof_51)
     have p₂ := evalIffSmul_2 (RenamedBlock.topInProof _) (RenamedBlock.topInProof_3 (W := W) hTopInProof_49)
     simp only [RadialMetricAction.ConePairingsCancelAt, oneSmulDisjointEq,
       show ∀ I, (RenamedBlock.ofFinset I).top W = entropyFiltration W (submoduleSize I) from fun _ => rfl] at p₁ p₂
-    rw [Set.mem_setOf_eq, topInProof.sEqStep, matrixIdentity (negCoordinateFiltration W _), matrixIdentity (negCoordinateFiltration W _)]
+    rw [Set.mem_setOf_eq, argumentInProof_516.sEqStep, matrixIdentity (negCoordinateFiltration W _), matrixIdentity (negCoordinateFiltration W _)]
     rw [matrixIdentity (entropyFiltration W _), matrixIdentity (entropyFiltration W _)] at top
     linarith
 end ArithmeticProofFramework.ZerosVariant.ArithmeticProofFramework.ResidueGeometry.LevelLift

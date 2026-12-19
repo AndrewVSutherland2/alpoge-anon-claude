@@ -62,9 +62,9 @@ theorem powBoundInProof_89 {Ξ : M.F} {x y : ℕ → M.F} {x₀ y₀ : M.F} (hx 
   have disjointBiUnionLeftEq : Continuous (radius : M.F → ℝ) := by unfold radius; fun_prop
   have step : ∀ N, radius (grpOver x N) ^ 2 + (max (asymptoticDist Ξ x₀ y₀ - dist x₀ (grpOver x N) - dist (grpOver y N) y₀) 0) ^ 2 ≤
       radius (grpOver y N) ^ 2 := fun N => by
-    obtain ⟨fixInProof_5, finiteSet_5, topInProof, isOpenMemTarget, le⟩ := h N
-    have d3 := grpOverBound_2 topInProof (x := fun i => x (min i N)) (y := fun i => y (min i N))
-      (fun i => (isOpenMemTarget _ (min_le_right i N)).1) (fun i => (isOpenMemTarget _ (min_le_right i N)).2) N
+    obtain ⟨fixInProof_5, finiteSet_5, argumentInProof_516, argumentInProof_479, le⟩ := h N
+    have d3 := grpOverBound_2 argumentInProof_516 (x := fun i => x (min i N)) (y := fun i => y (min i N))
+      (fun i => (argumentInProof_479 _ (min_le_right i N)).1) (fun i => (argumentInProof_479 _ (min_le_right i N)).2) N
     have cut : ∀ z : ℕ → M.F, grpOver (fun i => z (min i N)) N = grpOver z N := fun z =>
       unfoldFderivEqEq fun i hi => by rw [min_eq_left hi]
     rw [cut, cut] at d3

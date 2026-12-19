@@ -136,7 +136,7 @@ theorem wideAlgebra_2 : RangeConditionArithmeticCondition := by
   obtain ⟨ρ', hWideArithmeticCarrier, hLamBound_4⟩ := wide d (ArithmeticCarrier_2 α β (DegreeCarrier σ κ))
     (β ⊕ Bool ⊕ DegreeCarrier σ κ × DegreeCarrier σ κ) n (d + 1) k' hn (by omega)
   have hPosOfMulPosRightIdentity_3 : 0 < ρ' := pos_of_mul_pos_right (by linarith) (Nat.cast_nonneg _)
-  have logLeNatAbs : g ≤ G^[0] g := le_rfl
+  have argumentInProof_481 : g ≤ G^[0] g := le_rfl
   have ln : n ≤ G^[0] g := by show n ≤ g; omega
   have prodEqZero : k ≤ G^[0] g := by show k ≤ g; omega
   have ld : d ≤ G^[0] g := by show d ≤ g; omega
@@ -155,7 +155,7 @@ theorem wideAlgebra_2 : RangeConditionArithmeticCondition := by
   have argumentInProof_5 : 8 ≤ G^[8] g := cLePow_5 hG 8
   have hPowIdentity_820 : κ + 1 ≤ G^[1] g := addMemLeMaxLeft hG hOnePointEqIndicatorIdentity l1
   have lm : card (DegreeCarrier σ κ) ≤ G^[2] g := (wideAlgebra_4 σ κ).trans (derivIdealSheafIteratePowLeLeMax hG hPowIdentity_820 hCardIdentity_7)
-  have hPowEqPowBound_18 : G g ≤ G^[1] g := powBoundInProof_517 hG logLeNatAbs
+  have hPowEqPowBound_18 : G g ≤ G^[1] g := powBoundInProof_517 hG argumentInProof_481
   have linearIndependentInProof_56 : G (d + card (DegreeCarrier σ κ)) ≤ G^[4] g := powBoundInProof_517 hG (addMemLeMaxLeft (l := 3) hG ld lm)
   have lw : w ≤ G^[5] g := by
     rw [hw]; exact addMemLeMaxLeft hG (addMemLeMaxLeft (l := 3) hG l2Impl (leMaxLeftLeMaxRight (l := 1) hG hOnePointEqIndicatorIdentity prodEqZero)) linearIndependentInProof_56
@@ -174,7 +174,7 @@ theorem wideAlgebra_2 : RangeConditionArithmeticCondition := by
     rw [haN]
     exact addMemLeMaxLeft hG (addMemLeMaxLeft (l := 12) hG (addMemLeMaxLeft (l := 11) hG (leMaxLeftLeMaxRight (l := 10) hG hPowEqPowBound_23 lt) l1)
       (leMaxLeftLeMaxRight (l := 6) hG la' lw)) (leMaxLeftLeMaxRight (l := 6) hG (leMaxLeftLeMaxRight (l := 1) hG ld la') lw)
-  have hSpec_2 : bbImpl ≤ G^[15] g := by rw [hbbImpl]; exact addMemLeMaxLeft hG (addMemLeMaxLeft (l := 14) hG hMatrixEqBy_40 lw) logLeNatAbs
+  have hSpec_2 : bbImpl ≤ G^[15] g := by rw [hbbImpl]; exact addMemLeMaxLeft hG (addMemLeMaxLeft (l := 14) hG hMatrixEqBy_40 lw) argumentInProof_481
   have hRangeIdentity_36 : ∑ j ∈ Finset.range d, Γ j ≤ G^[20] g := hRangeEqBy_7.trans (leMaxLeftLeMaxRight hG ld (derivIdealSheafIteratePowLeLeMax (l := 19) hG
     (addMemLeMaxLeft (l := 18) hG (leMaxLeftLeMaxRight (l := 17) hG addLePow_2 (derivIdealSheafIteratePowLeLeMax (l := 16) hG hSpec_2 expLeNorm)) l2Impl) mulNonsingInvCancelLeftDetSmul))
   have hPowEqPowBound_46 : k₀ ≤ G^[22] g := by rw [hk₀]; exact powBoundInProof_517 hG (addMemLeMaxLeft (l := 21) hG hPowIdentity_329 hRangeIdentity_36)
@@ -189,7 +189,7 @@ theorem wideAlgebra_2 : RangeConditionArithmeticCondition := by
       card (β ⊕ Bool ⊕ DegreeCarrier σ κ × DegreeCarrier σ κ) * G (g + 2) := by
     simp [Finset.sum_const, Finset.card_univ]
   have hDegreeCarrierEqBy : ∑ _q : β ⊕ Bool ⊕ DegreeCarrier σ κ × DegreeCarrier σ κ, G (g + 2) ≤ G^[6] g := by
-    rw [hNEqSum]; exact leMaxLeftLeMaxRight hG hCardEqBy_151 (powBoundInProof_517 (l := 4) hG (addMemLeMaxLeft (l := 3) hG logLeNatAbs l2Impl))
+    rw [hNEqSum]; exact leMaxLeftLeMaxRight hG hCardEqBy_151 (powBoundInProof_517 (l := 4) hG (addMemLeMaxLeft (l := 3) hG argumentInProof_481 l2Impl))
   have hXIdentity_3 : ⌈K₁⌉₊ ≤ G^[10] g := by
     refine (Nat.ceil_le.2 hByIdentity_624).trans ?_
     rw [hK]
@@ -210,9 +210,9 @@ theorem wideAlgebra_2 : RangeConditionArithmeticCondition := by
       card (β ⊕ Bool ⊕ DegreeCarrier σ κ × DegreeCarrier σ κ) + n + (d + 1) + k') ≤ G^[30] g :=
     powBoundInProof_517 hG (addMemLeMaxLeft (l := 29) hG (addMemLeMaxLeft (l := 11) hG (addMemLeMaxLeft (l := 10) hG (addMemLeMaxLeft (l := 9) hG
       (addMemLeMaxLeft (l := 8) hG ld hCardEqBy_183) hCardEqBy_151) ln) mulNonsingInvCancelLeftDetSmul) hAppIdentity_4)
-  have hOneBound_40 : (1 : ℝ) ≤ G' g := by exact_mod_cast hg.trans (liftInProof_26 hJImpl logLeNatAbs)
+  have hOneBound_40 : (1 : ℝ) ≤ G' g := by exact_mod_cast hg.trans (liftInProof_26 hJImpl argumentInProof_481)
   have hCardEqBy_155 : ((4 * g * (G (d + card (DegreeCarrier σ κ)) + 1) : ℕ) : ℝ) ≤ G' g := by
-    exact_mod_cast liftInProof_26 hJImpl (leMaxLeftLeMaxRight (l := 6) hG (leMaxLeftLeMaxRight (l := 5) hG logLeMul logLeNatAbs) (addMemLeMaxLeft (l := 5) hG linearIndependentInProof_56 l1))
+    exact_mod_cast liftInProof_26 hJImpl (leMaxLeftLeMaxRight (l := 6) hG (leMaxLeftLeMaxRight (l := 5) hG logLeMul argumentInProof_481) (addMemLeMaxLeft (l := 5) hG linearIndependentInProof_56 l1))
   have hPowEqBy_729 : ((8 * E * d ^ 2 + 1 : ℕ) : ℝ) ≤ G' g := by
     exact_mod_cast liftInProof_26 hJImpl (addMemLeMaxLeft (l := 11) hG (leMaxLeftLeMaxRight (l := 10) hG (leMaxLeftLeMaxRight (l := 9) hG argumentInProof_5 lE)
       (derivIdealSheafIteratePowLeLeMax (l := 3) hG ld l2Impl)) l1)

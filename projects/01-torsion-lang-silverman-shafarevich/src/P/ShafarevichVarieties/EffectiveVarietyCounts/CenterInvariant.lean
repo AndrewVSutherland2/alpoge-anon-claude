@@ -13,7 +13,7 @@ def Q (P : Ideal (MvPolynomial (Fin (n + 1)) (AlgebraicClosure K))) (I : Ideal (
     IsFunctionField (I.map (map (algebraMap K (AlgebraicClosure K)))) x ∧ adjoin (AlgebraicClosure K) (Set.range t) = ⊤ ∧
       RingHom.ker (aeval t : _ →ₐ[AlgebraicClosure K] R) = P
 
-theorem centerInvariant (constantCoeffEqAdd : IdealInrBoundCondition) (gb : SubringGenCondition) (fb : IdealAlgebraMapCondition) (ge : GeneratesInProof) (existsCastSubmatrix : CharZeroIsHomogeneousCondition_2) (pb : CharZeroInrBoundCondition) {S} {B : ℝ} {I : Ideal (AddSubmonoidSubmoduleCarrier N K)}
+theorem centerInvariant (constantCoeffEqAdd : IdealInrBoundCondition) (gb : SubringGenCondition) (fb : IdealAlgebraMapCondition) (ge : GeneratesInProof) (argumentInProof_466 : CharZeroIsHomogeneousCondition_2) (pb : CharZeroInrBoundCondition) {S} {B : ℝ} {I : Ideal (AddSubmonoidSubmoduleCarrier N K)}
     (g : BirationalCase.IsSmoothIsSaturatedCondition n d S I) (h : NumberFieldFinrankCondition_147 n c B I) : n + 1 ≤ N ∧ ∃ χ : AddSubmonoidSubmoduleCarrier (n + 1) K, χ ≠ 0 ∧ χ.totalDegree ≤ c ∧
       (∀ α, Height.logHeight₁ (χ.coeff α) ≤ B) ∧ ∃ P ∈ (Ideal.span {map (algebraMap K (AlgebraicClosure K)) χ}).minimalPrimes, Q P I := by
   classical
@@ -25,7 +25,7 @@ theorem centerInvariant (constantCoeffEqAdd : IdealInrBoundCondition) (gb : Subr
   obtain ⟨R₀, _, _, x₀, g₀, r₀, u₀⟩ := pb N n d L s _ isHomogeneousIdentity (by rw [inrBoundIdentity_10 fb, e]; exact (adjoinMembership_2 constantCoeffEqAdd (up constantCoeffEqAdd fb minpolyIdentity)).2.1)
   have mvPolynomialInProof_10 : BaseCondition_2 (Subtype.val : s → _) x := ⟨⟨fun z => g₀.1.1 (funext fun l => ((adjoinMembership_2 constantCoeffEqAdd minpolyIdentity).2.2 l ((fx.1 _ 1 (isHomogeneous_X L l)).2 (by simp [z]))).elim),
     fun p k h => (Iff.of_eq (congrArg (p ∈ ·) e)).trans (fx.1 p k h)⟩, fx.2⟩
-  obtain ⟨pt, -, un, ex⟩ := existsCastSubmatrix N d L R s _ x isHomogeneousIdentity.1 mvPolynomialInProof_10
+  obtain ⟨pt, -, un, ex⟩ := argumentInProof_466 N d L R s _ x isHomogeneousIdentity.1 mvPolynomialInProof_10
   obtain ⟨ε⟩ := un R₀ x₀ g₀
   let φ : L →ₐ[K] Ω := IsAlgClosed.lift
   obtain ⟨⟨R', _, _, j, li⟩, ex⟩ := ex Ω φ.toRingHom

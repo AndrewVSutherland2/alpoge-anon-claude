@@ -93,7 +93,7 @@ theorem modelCert : SubmoduleConditionUniformBounds_3 := by
       obtain ⟨_, C, j, J, F, n, -, -, -, q, rfl⟩ := h
       exact fun g => ⟨fun a c => ⟨MvPolynomialCardCondition_5 a, c, (q.2 ρ).2.1 (Submodule.subset_span ⟨g, a, rfl⟩)⟩, fun a => ⟨a.1, a.2.1⟩⟩
     · exact ⟨{g | g ∈ E ∧ g ∈ W R p}, fun g => ⟨And.intro, fun a => ⟨MvPolynomialCardCondition_5 a.1, a.2⟩⟩, fun a => (h a).elim⟩
-  choose G hG mapDomainEqDegree using key
+  choose G hG argumentInProof_483 using key
   have ex : ∀ᶠ p in filterInProof, p % m = 1 → subgroupInProof W t y m (e * l) ρ E V K p (G p) := by
     filter_upwards [ev, (UniformBoundedness.RelativeReductionModP.evalEqPow W hW Ω R).1, (UniformBoundedness.RelativeReductionModP.evalEqPow W hW AlgebraicClosureCarrier R).1, (UniformBoundedness.RelativeReductionModP.indFinBasis W hW R R).2 _ _ D' f'.finrankIdentity, UniformBoundedness.RelativeReductionModP.inlInr_2.filterPrime,
       (eventually_ge_atTop (m * (e * l) + 1)).filter_mono (inf_le_left : filterInProof ≤ atTop)] with p a ⟨⟨_⟩, _⟩ ⟨⟨_⟩, _, _⟩ c pp logLeNatAbs h
@@ -103,7 +103,7 @@ theorem modelCert : SubmoduleConditionUniformBounds_3 := by
     have e2 : e * l ≤ (m - 1) * (p / m) + 1 := ((Nat.le_of_mul_le_mul_left (Nat.le_of_add_le_add_right (logLeNatAbs.trans_eq e1)) (by omega)).trans
       (Nat.le_mul_of_pos_left _ (by omega))).trans (Nat.le_succ _)
     obtain ⟨F, n, q⟩ := a C _ _ hC e1 (Nat.sub_add_cancel e2)
-    exact mapDomainEqDegree p ⟨_, _, C, _, _, F, n, hC, e1, Nat.sub_add_cancel e2, q, rfl⟩
+    exact argumentInProof_483 p ⟨_, _, C, _, _, F, n, hC, e1, Nat.sub_add_cancel e2, q, rfl⟩
   refine ⟨m, m1, (Fintype.card τ + 1) * m, lb, b, E, V, G, fVImpl, fun z => valueNeZero_6 (by simpa [z] using x1), MvPolynomialCardCondition_5, top_unique (minpolyIdentity.top.ge.trans (IntermediateField.adjoin.mono _ _ _ fun a h =>
     ⟨_, algebraMapInl_3 a h, _, x1, by rw [mul_one, mul_div_cancel_left₀ _ valueNeZero_6]⟩)), fun g => (hV g).1, hG, fun I _ _ L _ _ _ _ ι finrankEqSubmodule => ?_⟩
   have s4Impl := uniformBounds_37 Ω R τ κ t y D permInProof_13 tb argumentInProof_444 aMemIntermediateField gt W hW I L ι finrankEqSubmodule V

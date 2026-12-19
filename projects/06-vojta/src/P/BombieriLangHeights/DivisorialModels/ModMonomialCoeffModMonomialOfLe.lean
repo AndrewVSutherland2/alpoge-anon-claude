@@ -210,7 +210,7 @@ theorem hspanHstar : LiftCondition_39 := by
   have hG : IsGrowthFunction G := liftInProof_39.1
   have hz : AlgebraicIndependent ℚ z := hspanImpl.1
   have hzi : z i ≠ 0 := hz.ne_zero i
-  have coeffEqSupport : ∀ {c m : ℕ}, c ≤ 1000 → 2 ≤ m → c ≤ G^[m] g := fun hc hm =>
+  have argumentInProof_455 : ∀ {c m : ℕ}, c ≤ 1000 → 2 ≤ m → c ≤ G^[m] g := fun hc hm =>
     hG.up (hc.trans (hG.powBoundInProof_7 g)) hm
   have computableGtPow_5 : ∀ {m m' : ℕ}, m ≤ m' → G^[m] g ≤ G^[m'] g := fun hm => hG.iterate_mono hm le_rfl
   have star : ∀ m ≤ 99, ∀ x ∈ O, AlgOfSize (G^[m] g) z x → ∀ j, D j x ∈ O :=
@@ -218,22 +218,22 @@ theorem hspanHstar : LiftCondition_39 := by
   obtain ⟨y, W, hgen, hW, hy⟩ := leMaxRight g K n z hspanImpl
   have hModMonomial := fun k => hTotalDegreeEqBy K n (G g) k z D i y W hD hgen hW
   have hG2Impl : 2 ≤ G g := (hG.addBound_4 g).trans' (by omega)
-  have h4 : 4 * G g ≤ G^[5] g := hG.mul_le_iterate_succ (coeffEqSupport (by norm_num) (by norm_num)) (computableGtPow_5 (m := 1) (m' := 4) (by norm_num))
+  have h4 : 4 * G g ≤ G^[5] g := hG.mul_le_iterate_succ (argumentInProof_455 (by norm_num) (by norm_num)) (computableGtPow_5 (m := 1) (m' := 4) (by norm_num))
   have hN : G (4 * G g) ≤ G^[6] g := hG.powBoundInProof_4 h4
   have hde : AlgOfSize (G (4 * G g)) z (subalgebraMetric z y W.derivative) :=
     algOfSize_32 hL hz (by omega) (algOfSize (by omega) hy) (hModMonomial 0).2
   have hderImpl : ∀ k ≤ G (4 * G g) + 1, AlgOfSize (G^[11] g) z ((D i)^[k] y) := by
     intro k hk
-    have h2 : G (4 * G g) + 2 ≤ G^[7] g := hG.add_le_iterate_succ hN (coeffEqSupport (by norm_num) (by norm_num))
+    have h2 : G (4 * G g) + 2 ≤ G^[7] g := hG.add_le_iterate_succ hN (argumentInProof_455 (by norm_num) (by norm_num))
     have ha : G g + (k + 1) ≤ G^[8] g := hG.add_le_iterate_succ (computableGtPow_5 (m := 1) (m' := 7) (by norm_num)) (by omega)
-    have ha3Impl : (G g + k + 1) ^ 3 ≤ G^[9] g := hG.pow_le_iterate_succ (by omega) (coeffEqSupport (by norm_num) (by norm_num))
-    have hB : 30 * (G g + k + 1) ^ 3 ≤ G^[10] g := hG.mul_le_iterate_succ (coeffEqSupport (by norm_num) (by norm_num)) ha3Impl
+    have ha3Impl : (G g + k + 1) ^ 3 ≤ G^[9] g := hG.pow_le_iterate_succ (by omega) (argumentInProof_455 (by norm_num) (by norm_num))
+    have hB : 30 * (G g + k + 1) ^ 3 ≤ G^[10] g := hG.mul_le_iterate_succ (argumentInProof_455 (by norm_num) (by norm_num)) ha3Impl
     have hle : G g + k + 1 ≤ (G g + k + 1) ^ 3 := Nat.le_self_pow (by norm_num) _
     exact algOfSize (hG.powBoundInProof_4 hB)
       (algOfSize_32 hL hz (by omega) (algOfSize (by omega) hy) (hModMonomial k).1)
   have hlev : G^[3] (G (G^[11] g * G^[11] g + G^[11] g + 2)) ≤ G^[17] g := by
     have h1 : G^[11] g * G^[11] g ≤ G^[12] g := hG.mul_le_iterate_succ le_rfl le_rfl
-    have h2 : G^[11] g + 2 ≤ G^[12] g := hG.add_le_iterate_succ le_rfl (coeffEqSupport (by norm_num) (by norm_num))
+    have h2 : G^[11] g + 2 ≤ G^[12] g := hG.add_le_iterate_succ le_rfl (argumentInProof_455 (by norm_num) (by norm_num))
     have h3 : G^[11] g * G^[11] g + (G^[11] g + 2) ≤ G^[13] g := hG.add_le_iterate_succ h1 h2
     have h5 : G^[11] g * G^[11] g + G^[11] g + 2 ≤ G^[13] g := by omega
     exact hG.powBoundInProof_32 3 (hG.powBoundInProof_4 h5)

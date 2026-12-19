@@ -99,10 +99,10 @@ theorem encardLeCard_2 {ι α : Type} (s : Finset ι) (A : ι → Set α) :
     rw [Finset.set_biUnion_insert, Finset.sum_insert ha]
     exact (Set.encard_union_le _ _).trans (add_le_add le_rfl ih)
 
-theorem encardLeB_4 {F : Type} {SubMatrixRelEqCases : Set (F × F)} {B : ℕ}
-    (h : ∀ P ⊆ SubMatrixRelEqCases, P.Finite → (Prod.fst '' P).encard ≤ B) : (Prod.fst '' SubMatrixRelEqCases).encard ≤ B := by
+theorem encardLeB_4 {F : Type} {argumentInProof_507 : Set (F × F)} {B : ℕ}
+    (h : ∀ P ⊆ argumentInProof_507, P.Finite → (Prod.fst '' P).encard ≤ B) : (Prod.fst '' argumentInProof_507).encard ≤ B := by
   by_contra hlt
-  have hk : ((B + 1 : ℕ) : ℕ∞) ≤ (Prod.fst '' SubMatrixRelEqCases).encard := by
+  have hk : ((B + 1 : ℕ) : ℕ∞) ≤ (Prod.fst '' argumentInProof_507).encard := by
     push_cast
     exact Order.add_one_le_of_lt (not_le.mp hlt)
   obtain ⟨X, hX, hXc⟩ := Set.exists_subset_encard_eq hk

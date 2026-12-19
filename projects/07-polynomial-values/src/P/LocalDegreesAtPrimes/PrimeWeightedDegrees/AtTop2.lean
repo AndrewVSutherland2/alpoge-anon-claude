@@ -20,7 +20,7 @@ theorem atTopInProof_7 : ∀ᶠ C in atTop, d.SupportMonomialDataCondition C := 
   filter_upwards [eventually_ge_atTop (C₁ + 8 * C₂ + 2 * C₃ + 329)] with C hC a b c E R₀ R₁ ν ha hab add isRelPrimeBind hR₀ hR₁
     fin range mvPolynomialIffEval off
   have h : FromColsSubTheory.SubIffFamCondition a b c E R₀ R₁ ν := ⟨ha, hab, add, isRelPrimeBind, hR₀, hR₁, fin, range, mvPolynomialIffEval, off⟩
-  have dEqAdd := h.dEqAdd
+  have argumentInProof_457 := h.dEqAdd
   have hx : (1 : ℚ) ≤ c / a := (one_le_div (by positivity)).2 (by exact_mod_cast add ▸ Nat.le_add_right a b)
   have argumentInProof_163 := sectionsInProof_2 _ R₀ (c / a) (fin 0) (h.int 0) (hx.trans (le_abs_self _))
   rw [abs_of_nonneg (by positivity), Rat.cast_div, Rat.cast_natCast, Rat.cast_natCast] at argumentInProof_163

@@ -77,14 +77,14 @@ theorem MatrixReduceRelationPhaseData.factorialInProof_78 (hP : MatrixIntermedia
   · simp only [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, ← pow_add]
     exact Nat.pow_le_pow_right (Nat.pos_of_ne_zero hM) (by nlinarith)
   · have line : DifferentiableAt ℂ (fun t : ℂ => ξ + t • v) 0 := by fun_prop
-    have isOpenMemTarget : ∀ᶠ t : ℂ in 𝓝 0, subringMvPolynomial (matrixInProof_94 M (ξ + t • v)) :=
+    have argumentInProof_479 : ∀ᶠ t : ℂ in 𝓝 0, subringMvPolynomial (matrixInProof_94 M (ξ + t • v)) :=
       line.continuousAt.eventually (isOpenMatrix.mem_nhds (by simpa using h.pNeEval _ hξ))
     refine valueEqZero_80 hM (h.vEqZero_2 (a := nNeValuation M l) (χ := χ) (γ := δ s) (c := c)
       hP hM h₂ hN hξ (matrixIsSymm_2 v)
-      (by simpa only [matrixIdentity_105] using isOpenMemTarget) (fun b => ?_)
+      (by simpa only [matrixIdentity_105] using argumentInProof_479) (fun b => ?_)
       (h.finsuppMembershipNeZero hP hA hC hM h₂ hN (h.pNeEval _ hξ)) fun j => by simp only [← matrixIdentity_105]; exact hd j)
-    have analyticAtGtPolynomial := (hE g M b none).choose_spec.1.analyticOnNhdValue isOpenMatrix _ isOpenMemTarget.self_of_nhds
-    refine (analyticAtGtPolynomial.differentiableAt.comp 0 line).congr_of_eventuallyEq (isOpenMemTarget.mono fun t ht => ?_)
+    have analyticAtGtPolynomial := (hE g M b none).choose_spec.1.analyticOnNhdValue isOpenMatrix _ argumentInProof_479.self_of_nhds
+    refine (analyticAtGtPolynomial.differentiableAt.comp 0 line).congr_of_eventuallyEq (argumentInProof_479.mono fun t ht => ?_)
     simp only [← matrixIdentity_105, Function.comp_apply, Option.elim, one_mul, (hP g _ ht _).1]
   · obtain ⟨r, hr⟩ := h.traceLeR_2 (a := nNeValuation M l) (γ := δ s) hP hB hR hM h₂ hN hχ hε
     obtain ⟨K, k₁, k₂, k₃⟩ := h.compact r

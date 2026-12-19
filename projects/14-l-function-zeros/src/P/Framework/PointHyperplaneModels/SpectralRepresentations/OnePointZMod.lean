@@ -58,10 +58,10 @@ private theorem setoidIdentity_23 (h : s ≠ t) (γ γ' δ' : BoundedWeight) :
 theorem distEqIntegral_4 (h : s ≠ t) (γ γ' δ δ' : BoundedWeight) : dist (B.onePointZMod_31 γ γ' s t) (B.onePointZMod_31 δ δ' s t) ^ 2 =
     (∫ μ, ((γ.1 μ - γ'.1 μ : ℝ) - (δ.1 μ - δ'.1 μ : ℝ)) ^ 2 ∂B.m) / 2 := by
   set N := B.ofWeight (δ'.add γ')
-  have topInProof := N.setoidInProof_4 h
+  have argumentInProof_516 := N.setoidInProof_4 h
   have par : ∀ η η', ConePairingsCancelAt (N.pointFiltration s) (N.pointFiltration t) (B.onePointZMod_31 η η' s t) := fun η η' =>
-    ConePairingsCancelAt.box topInProof (setoidInProof_6 (B.topBoxCondition _ _) h) (setoidInProof_10 (B.topBoxCondition _ _) h)
-  have e := ConePairingsCancelAt.distBound topInProof (par γ γ') (par δ δ')
+    ConePairingsCancelAt.box argumentInProof_516 (setoidInProof_6 (B.topBoxCondition _ _) h) (setoidInProof_10 (B.topBoxCondition _ _) h)
+  have e := ConePairingsCancelAt.distBound argumentInProof_516 (par γ γ') (par δ δ')
   rw [setoidIdentity_25, B.setoidIdentity_23 h, boxMidIdentityEq ((B.ofWeight δ').pointFiltration s), B.setoidIdentity_23 h] at e
   rw [← e, (B.topBoxCondition _ _).distIdentity_57, (B.distEqSubmodule _ _).1]
   congr 2 with μ
@@ -69,7 +69,7 @@ theorem distEqIntegral_4 (h : s ≠ t) (γ γ' δ δ' : BoundedWeight) : dist (B
   ring
 theorem distStrictBound_2 (h : s ≠ t) {m : Measure ℝ} [IsFiniteMeasure m]
     (hm : m (Set.Ico 1 (p : ℝ))ᶜ = 0) (le : B.m ≤ m) {γ γ' δ δ' : BoundedWeight} {ε : ℝ} (hε : 0 < ε)
-    (isOpenMemTarget : ∫ μ, ((γ.1 μ - γ'.1 μ : ℝ) - (δ.1 μ - δ'.1 μ : ℝ)) ^ 2 ∂m < ε ^ 2) :
+    (argumentInProof_479 : ∫ μ, ((γ.1 μ - γ'.1 μ : ℝ) - (δ.1 μ - δ'.1 μ : ℝ)) ^ 2 ∂m < ε ^ 2) :
     dist (B.onePointZMod_31 γ γ' s t) (B.onePointZMod_31 δ δ' s t) < ε := by
   have int := (((γ.memLpInProof_2 hm).sub (γ'.memLpInProof_2 hm)).sub ((δ.memLpInProof_2 hm).sub (δ'.memLpInProof_2 hm))).integrable_sq
   have mono := integral_mono_measure le (.of_forall fun _ => sq_nonneg _) int

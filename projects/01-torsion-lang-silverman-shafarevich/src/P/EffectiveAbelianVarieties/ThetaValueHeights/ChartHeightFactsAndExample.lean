@@ -42,7 +42,7 @@ theorem existsLiftLaw (un : AddSubgroupActionCondition) (field : EvenValuationId
   obtain ⟨ε, U, t, u, hu⟩ := existsAlgebraicNumbersDim A
   obtain ⟨k, ⟨Z⟩⟩ := lift K _ ε m (valuationConditionIff X) U t u hu
   obtain ⟨Y, hY⟩ := law K _ ε m _ U t u hu k Z
-  obtain ⟨mvPolynomialDistinct, ne, -⟩ := hMap_36 K _ ε m _ U t u hu k Z Y hY
+  obtain ⟨argumentInProof_488, ne, -⟩ := hMap_36 K _ ε m _ U t u hu k Z Y hY
   obtain ⟨a, fixed, ha⟩ := point K _ ε m _ U t u hu k Z Y (abelianVarietyGrpProper P) hY
   have index := submoduleMatrixDistinct (K := K) (e := ε)
   have xIdentity_26 := eqOrNe un rules fixed
@@ -68,8 +68,8 @@ theorem existsLiftLaw (un : AddSubgroupActionCondition) (field : EvenValuationId
     funext b
     simp only [valuationIdentity_18]
     rw [smul_comm]
-  obtain ⟨L₁, _, _, i₁, c₁, h₁⟩ := compare _ _ _ Y 2 4 _ _ Z.infinitePlaceEqZero (valuationIdentity_18 4 Y.Ω) index.1 mvPolynomialDistinct mulMemToSubmodule ne
-  obtain ⟨L₂, _, _, i₂, c₂, h₂⟩ := compare _ _ _ Y 4 2 _ _ (valuationIdentity_18 4 Y.Ω) Z.infinitePlaceEqZero index.1 mulMemToSubmodule mvPolynomialDistinct uniformPoints_10
+  obtain ⟨L₁, _, _, i₁, c₁, h₁⟩ := compare _ _ _ Y 2 4 _ _ Z.infinitePlaceEqZero (valuationIdentity_18 4 Y.Ω) index.1 argumentInProof_488 mulMemToSubmodule ne
+  obtain ⟨L₂, _, _, i₂, c₂, h₂⟩ := compare _ _ _ Y 4 2 _ _ (valuationIdentity_18 4 Y.Ω) Z.infinitePlaceEqZero index.1 mulMemToSubmodule argumentInProof_488 uniformPoints_10
   have d₁ : (1 : ℝ) ≤ finrank ℚ L₁ := Nat.one_le_cast.2 finrank_pos
   have d₂ : (1 : ℝ) ≤ finrank ℚ L₂ := Nat.one_le_cast.2 finrank_pos
   obtain ⟨D, hD⟩ : ∃ D : ℕ → ℝ, ∀ j,

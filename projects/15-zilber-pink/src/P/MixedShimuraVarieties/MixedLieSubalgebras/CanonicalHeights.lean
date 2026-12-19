@@ -168,11 +168,11 @@ namespace OptimalSubvarieties.C
 open Matrix Complex SiegelModularVarieties Filter Topology MvPolynomial
 open Finsupp (degree mapDomain linearCombination)
 open SiegelOptimalBounds (Le)
-theorem hgHKInProof (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : MixedSiegelBounds.ValuationConditionSubCondition_2 := by
+theorem hgHKInProof (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1Impl : B1Impl) (argumentInProof_510 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : MixedSiegelBounds.ValuationConditionSubCondition_2 := by
   intro g M c₁ 𝒯 hg r 𝔲 R hB hg' hr hM subIsSymm sp
   obtain ⟨K, t, hK', hK, hφ⟩ := PolynomialBounds.uLeCard hB hr sp
   classical
-  have b := submoduleInProof_8 g r M c₁ 𝒯 hg
+  have b := argumentInProof_510 g r M c₁ 𝒯 hg
   obtain ⟨𝔭, T₀, a₀, e₀, -⟩ := aMembership_18 G l (g := g) (r := r)
   have im := (cl g r M c₁ 𝒯 hg 𝔭 T₀ a₀).2.2.2
   rw [e₀] at im
@@ -403,7 +403,7 @@ theorem isAlgebraicLeN_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFram
         (∀ i, IsAlgebraic ℚ (rtImpl (OptimalSubvarieties.co M T) i)) ∧ (numberFieldHeight k (rtImpl (OptimalSubvarieties.co M T))).ncard ≤ n := by
   classical
   have hu : IsSymmSubCondition 𝔲 := D.symm
-  have submoduleInProof_8 := b.extInProof_2 g r M c 𝒯 hg
+  have argumentInProof_510 := b.extInProof_2 g r M c 𝒯 hg
   obtain ⟨s, hs⟩ := bijectiveGtIdealSpan hu
   choose e he using fun m : s => hs.2 (Pi.single m 1)
   have exp : ∀ S ∈ submoduleMatrix_6 ℂ 𝔲, ∀ m', mvPolynomialGt S (some m') = ∑ m : s, mvPolynomialGt S (some m.1) * idealSpan_2 (e m).1 m' := fun S hS m' => by
@@ -434,7 +434,7 @@ theorem isAlgebraicLeN_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFram
   refine ⟨Ω.card, SiegelOptimalBounds.polynomialIdentity_2 hB (Le.lamInProof_2 ((Fintype.card_piFinset _).trans_le (Finset.prod_le_pow_card _ _ q fun _ _ =>
     (Multiset.toFinset_card_le _).trans (Polynomial.card_nthRoots q 1)))
       (q1Impl.pow (Le.lamInProof_2 (PolynomialBounds.cardLeAdd_21 r) (r2.add Le.of_le_65536)).mono).mono), fun p hp => ?_⟩
-  choose cc hc using (submoduleInProof_8.off p hp).2
+  choose cc hc using (argumentInProof_510.off p hp).2
   let t : s → ℂ := fun m => Complex.log (OptimalSubvarieties.co M p (none, cc none) / OptimalSubvarieties.co M p (some m.1, cc (some m.1))) / (Real.pi * I)
   let S : Pt r := ∑ m : s, t m • (e m).1.map (Rat.cast : ℚ → ℂ)
   have hS : S ∈ submoduleMatrix_6 ℂ 𝔲 := Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, (e m).2, rfl⟩)
@@ -462,7 +462,7 @@ theorem isAlgebraicLeN_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFram
     obtain ⟨γ, hγ, T₁, h1, e1⟩ := (D.sep T hT T' cjImpl.2.1).1 (simpAllOneNeZero (D.evalIffFilter hT)
       ((subNeIffGt (neIffDegree D cjImpl)).trans (funext fun i => hσ _ (hk i))))
     have e2 := subNeIffGt cjImpl
-    rw [e1, mulDivMulLeftEq (((submoduleInProof_8.mem γ).1 hγ).2 T₁ h1.1)] at e2
+    rw [e1, mulDivMulLeftEq (((argumentInProof_510.mem γ).1 hγ).2 T₁ h1.1)] at e2
     obtain ⟨S', hS', rfl⟩ := W T hT ▸ h1
     rw [funext (distBoundEqMul l b.hB1 M hu hT hS')] at e2
     refine ⟨fun o => ex (mvPolynomialGt S' o / 2), Finset.mem_coe.2 (Fintype.mem_piFinset.2 fun o => ?_), e2⟩

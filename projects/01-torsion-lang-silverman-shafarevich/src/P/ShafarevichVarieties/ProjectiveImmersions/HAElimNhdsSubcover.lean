@@ -7,9 +7,9 @@ open Filter Topology Metric Set
 theorem hAElimNhdsSubcover : MetricSpaceTopologicalSpaceCondition := by
   intro X B _ _ M R s hc hu h
   choose! A hA hA' using fun x hx => (h x hx).1
-  obtain ⟨t, existsSubalgebraIsAlgebraic, evalEqFderiv⟩ := hc.elim_nhds_subcover (fun x => interior (A x)) fun x hx => interior_mem_nhds.2 (hA x hx)
+  obtain ⟨t, existsSubalgebraIsAlgebraic, argumentInProof_463⟩ := hc.elim_nhds_subcover (fun x => interior (A x)) fun x hx => interior_mem_nhds.2 (hA x hx)
   obtain ⟨δ, δ0, hδ⟩ := lebesgue_number_lemma_of_metric hc (c := fun i : t => interior (A i)) (fun _ => isOpen_interior)
-    fun x a => (mem_iUnion₂.1 (evalEqFderiv a)).elim fun i q => mem_iUnion.2 ⟨⟨i, q.1⟩, q.2⟩
+    fun x a => (mem_iUnion₂.1 (argumentInProof_463 a)).elim fun i q => mem_iUnion.2 ⟨⟨i, q.1⟩, q.2⟩
   have mulLePow : 0 < δ / 4 := by positivity
   choose! A' hB hB' using fun x hx => (h x hx).2 (ball x (δ / 4)) (ball_mem_nhds x mulLePow)
   obtain ⟨t', ts', cov'⟩ := hc.elim_nhds_subcover (fun x => interior (A' x) ∩ ball x (δ / 4)) fun x hx =>

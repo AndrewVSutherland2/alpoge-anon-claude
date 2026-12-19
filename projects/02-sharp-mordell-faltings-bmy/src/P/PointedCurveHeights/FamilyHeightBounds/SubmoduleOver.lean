@@ -66,10 +66,10 @@ theorem submoduleOver : ArithmeticSmoothCurveCondition_26 := by
   obtain ⟨P, hDimension, hP⟩ := (G.dimensionInProof_16 F K).2 j
   have hFieldIdentity : Over F P := hDimension.1
   obtain ⟨A, hA, setInProof_2⟩ : ∃ A : Subalgebra F K, SubalgebraFiniteTypeFiniteTypeQuot A ∧ (A : Set K) ⊆ P := by
-    have evalEqFderiv := (G.dimensionInProof_4 F K valuationAlgebraMap_6 t ht).1
-    rcases evalEqFderiv.2.2 P hFieldIdentity with h | h
-    · exact ⟨_, evalEqFderiv.1, h⟩
-    · exact ⟨_, evalEqFderiv.2.1, h⟩
+    have argumentInProof_463 := (G.dimensionInProof_4 F K valuationAlgebraMap_6 t ht).1
+    rcases argumentInProof_463.2.2 P hFieldIdentity with h | h
+    · exact ⟨_, argumentInProof_463.1, h⟩
+    · exact ⟨_, argumentInProof_463.2.1, h⟩
   obtain ⟨z, hzAImpl, hOrder_19, hzWImpl⟩ := SubMembershipMemPtsCondition F K valuationAlgebraMap_6 A P hA setInProof_2
   have hbij := (G.dimensionInProof F K valuationAlgebraMap_6).2.2 z hOrder_19
   obtain ⟨π, hπ⟩ := hz

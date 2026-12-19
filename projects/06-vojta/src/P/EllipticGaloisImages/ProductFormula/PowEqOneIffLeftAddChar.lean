@@ -70,7 +70,7 @@ abbrev SubringLamCondition (p : ℕ) (ι : L →+* ℂ) (j j' : L) (P : frameInP
 
 theorem surjectiveIffValuation [IsGalois ℚ L] (hW : NumberFieldHeightOneSpectrum_7) (hE : Ext) (hC : ClosedConditionDimCondition_2) (Φ : polynomialInProof_2) (hp : 37 ≤ p) (ι : L →+* ℂ) {τ : ℍ} (c : WithoutComplexMultiplicationImpl τ)
     {j : L} (hj : ι j = modularFormDiscriminant τ) {T : Type} {Q : T → frameInProof} {U : T → Sub p} {j' : T → L} (hj' : ∀ t, ι (j' t) = modularFormDiscriminant (Q t).τ)
-    (evalEqFderiv : ∀ ρ : ℂ ≃+* ℂ, ∃ t N, N ∈ U t ∧ ρ (modularFormDiscriminant τ) = modularFormDiscriminant (Q t).τ ∧
+    (argumentInProof_463 : ∀ ρ : ℂ ≃+* ℂ, ∃ t N, N ∈ U t ∧ ρ (modularFormDiscriminant τ) = modularFormDiscriminant (Q t).τ ∧
       (∀ a, a ≠ 0 → ρ (matrixInProof_32 p a τ) = matrixInProof_32 p (N *ᵥ a) (Q t).τ) ∧ ρ (zModStdAddChar p) = zModStdAddChar p ^ N.det.val)
     (w : HeightOneSpectrum (𝓞 L)) {y : ℕ} (ly : F.matrixInProof_12 w ^ 2 ≤ y) (h6Impl : ¬F.matrixInProof_12 w ∣ 6 * p)
     (tendstoGtAtTop : zModStdAddChar p ∈ ι.fieldRange) (r1 : ZsImpl p τ ⊆ ι.fieldRange) (r2 : ∀ t, ZsImpl p (Q t).τ ⊆ ι.fieldRange)
@@ -90,7 +90,7 @@ theorem surjectiveIffValuation [IsGalois ℚ L] (hW : NumberFieldHeightOneSpectr
   have fr : ∀ z ∈ ι.fieldRange, z ∈ O → O.valuation (ρ z - z ^ F.matrixInProof_12 w) < 1 := by
     rintro _ ⟨x, rfl⟩ h
     simpa [hρ] using (lt _).2 (f1 x ((o x).1.1 h))
-  obtain ⟨t, N, hN, e, ex', ζ⟩ := evalEqFderiv ρ
+  obtain ⟨t, N, hN, e, ex', ζ⟩ := argumentInProof_463 ρ
   obtain ⟨P, rfl⟩ := existsFrame_2 τ
   have v6 := valuationEqOne_34 w h6Impl
   have h : (6 * p : ℂ)⁻¹ ∈ O := by simpa [map_ofNat] using (o (6 * p : ℕ)⁻¹).1.2 (by rw [map_inv₀, v6, inv_one])

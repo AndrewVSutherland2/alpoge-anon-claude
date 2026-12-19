@@ -52,7 +52,7 @@ theorem exists_polydiscCountingData (minpolyIdentity : MonodromyFramework.CharZe
     exact ⟨by rw [pow_succ]; exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) (x1 y).2.1 _) (by linarith [(x1 y).1]),
       le_trans (by nlinarith) (le_self_pow₀ (by nlinarith) (by omega))⟩
   have powBoundInProof_2 : ∀ y, 3 * finrankEqSubmodule b ‖y‖ ≤ matrixLog K (k + 1) θ J b y ^ (b + 1) := fun y => by nlinarith [(x1 y).1, (x2Impl y).1, (x2Impl y).2]
-  have fromBlocksIdentity : ∀ p ∈ K.Ω, ∀ v ∈ closedBall p (3 / matrixLog K (k + 1) θ J b (K.pt p) ^ (b + 1)),
+  have argumentInProof_473 : ∀ p ∈ K.Ω, ∀ v ∈ closedBall p (3 / matrixLog K (k + 1) θ J b (K.pt p) ^ (b + 1)),
       v ∈ K.Ω ∧ ‖K.pt v - K.pt p‖ ≤ 1 ∧ ‖v‖ ≤ b + 1 := fun p z v hvImpl => by
     obtain ⟨g1, g2⟩ := matrixValuationSubring.fromBlocksIdentity _ (K.bij.1 p z).1
     rw [(K.bij.1 p z).2] at g1 g2
@@ -62,9 +62,9 @@ theorem exists_polydiscCountingData (minpolyIdentity : MonodromyFramework.CharZe
     exact ⟨(g2 v d).1, (g2 v d).2, norm_le_of_mem_closedBall (d.trans (inv_le_one_of_one_le₀ (by linarith))) |>.trans (by linarith)⟩
   let s : mvPolynomialInProof_2 K.N := ⟨𝓗, K.Ω, {v ∈ K.Ω | relIndexIdentity K (k + 1) θ J (K.pt v) ≠ 0}, 1, fun v => matrixLog K (k + 1) θ J b (K.pt v) ^ (b + 1), b + 1,
     K.op.1, analyticAtGtPolynomial, h2, ⟨one_mem _, fun _ _ => one_ne_zero⟩, by omega, fun p z => ⟨by
-      push_cast; linarith [powBoundInProof_2 (K.pt p), (x2Impl (K.pt p)).2], fun v hvImpl => (fromBlocksIdentity p z.1 v hvImpl).1⟩⟩
+      push_cast; linarith [powBoundInProof_2 (K.pt p), (x2Impl (K.pt p)).2], fun v hvImpl => (argumentInProof_473 p z.1 v hvImpl).1⟩⟩
   have T : ∀ i, submoduleResidueField s 3 1 fun v => θ (K.pt v) i := fun i => .subringLinearMap (mem _ (isHomogeneousIdentity i)) fun p z v hvImpl => by
-    obtain ⟨a1, a2, -⟩ := fromBlocksIdentity p z.1 v hvImpl
+    obtain ⟨a1, a2, -⟩ := argumentInProof_473 p z.1 v hvImpl
     obtain ⟨c1, c2, -⟩ := x1 (K.pt p)
     have := norm_le_insert' (K.pt v) (K.pt p)
     refine (norm_le_pi_norm _ i).trans ((nu _ (K.bij.1 v a1).1).1.trans ((pow_le_pow_left₀ (by positivity)
@@ -73,7 +73,7 @@ theorem exists_polydiscCountingData (minpolyIdentity : MonodromyFramework.CharZe
     exact (pow_le_pow_right₀ (by linarith) (by omega)).trans_eq (pow_mul _ (b + 1) 2)
   have co : ∀ q, submoduleResidueField s 3 0 (· q) := fun q => .subringLinearMap (h3 q) fun p z v hvImpl => by
     rw [pow_zero, pow_one]
-    exact (norm_le_pi_norm _ q).trans ((fromBlocksIdentity p z.1 v hvImpl).2.2.trans (by exact_mod_cast (s.fromBlocksIdentity p z).1))
+    exact (norm_le_pi_norm _ q).trans ((argumentInProof_473 p z.1 v hvImpl).2.2.trans (by exact_mod_cast (s.fromBlocksIdentity p z).1))
   have mvPolynomialAddBound : ∀ v ∈ K.Ω, Wf K θ J (K.pt v) = (of fun i => Fin.cons (θ (K.pt v) (J i)) fun p =>
       fderiv ℂ (fun w => θ (K.pt w) (J i)) v (Pi.single p 1) : Matrix (Fin (K.N + 1)) (Fin (K.N + 1)) ℂ).det := fun v hvImpl => by
     rw [Wf, AdelicGaloisAction.pderivDivisibility, (K.bij.1 v hvImpl).2]

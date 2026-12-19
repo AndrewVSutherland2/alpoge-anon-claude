@@ -188,13 +188,13 @@ theorem colIdentitySubringValuation (grImpl : FinrankValuationConditionCondition
   generalize co f j = f at d disjointCen ⊢
   have d' := (valuationEqOne_22 f).2 d
   have hDisjointCenIdentity_2 := mvPolynomialBound_2.1.2.1 j f disjointCen
-  have valuationSubringValuation := fun l => wMemSubmodule (le.trans (inf_le_inf lv.2.1 (Subgroup.comap_mono lv.2.1))) (subEqZeroMatrixMembershipEq (H := m.Γ) b (m.fMembership_2 l))
+  have argumentInProof_521 := fun l => wMemSubmodule (le.trans (inf_le_inf lv.2.1 (Subgroup.comap_mono lv.2.1))) (subEqZeroMatrixMembershipEq (H := m.Γ) b (m.fMembership_2 l))
   have D := (existsMulAutConj j f d disjointCen).2 i
   rw [pow_one] at D
   have D := (g2 _ ((subgroupRingAut N).sub_mem ((subgroupRingAut N).mul_mem ((subgroupRingAut N).pow_mem (wMemSubmodule l.le (m.fMembership_2 i)) _) (wMemSubmodule le (subEqZeroMatrixMembershipEq b (m.valuationBound_12.1 d').1)))
-    ((subgroupRingAut N).mul_mem ((subgroupRingAut N).pow_mem (valuationSubringValuation i) j) ((subgroupRingAut N).pow_mem (wMemSubmodule (le.trans inf_le_left) (m.valuationBound_12.1 d).1) p)))).1
+    ((subgroupRingAut N).mul_mem ((subgroupRingAut N).pow_mem (argumentInProof_521 i) j) ((subgroupRingAut N).pow_mem (wMemSubmodule (le.trans inf_le_left) (m.valuationBound_12.1 d).1) p)))).1
     ((W.2 _ (subringInProof_111 D)).2.2 D)
-  have U := (g2 _ (valuationSubringValuation i)).2 (F.valuationEqOne_12 (W.1.mvPolynomialIdentity (a := onePointSubfield m V i) fun v => (AlgebraicNumbersMatrixIntermediate.aevalIdentityEqMvPolynomial c.1.1 v).ne z))
+  have U := (g2 _ (argumentInProof_521 i)).2 (F.valuationEqOne_12 (W.1.mvPolynomialIdentity (a := onePointSubfield m V i) fun v => (AlgebraicNumbersMatrixIntermediate.aevalIdentityEqMvPolynomial c.1.1 v).ne z))
   rw [φ] at U
   have finrankEqSubmodule := fun {F : matrixInProof_9 T ℂ} (h : subringInProof_21 V F) n => subringIffSubtype.2 (pow_mem (subringIffSubtype.1 h) n)
   have := (k (T.ρ γ⁻¹ (m.z i ^ (p * j) * Φ (Ψ f) - Φ (m.z i) ^ j * f ^ p)) (Φ (m.z i) ^ j) (u ^ j) (by

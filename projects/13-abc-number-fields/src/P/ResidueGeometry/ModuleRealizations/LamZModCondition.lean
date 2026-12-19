@@ -280,7 +280,7 @@ open ArithmeticProofFramework.ResidueGeometry (PrimeFieldClosure VectorModPow st
 theorem linesLam (data : LamCondition_7) (dataInProof_12 : PrimeNeZeroCondition_11) (move : ArithmeticAllDegreesFormCondition_34)
     (base : LamSubmoduleCondition_10)
     (congr : LamSubmoduleCondition_7) (zMod_5 : LamSubmoduleCondition_3) (names : PrimeSubmoduleCondition_3) (pull : LamSubmoduleCondition_8) (comapBound : LamSubmoduleCondition_6)
-    (dataInProof_13 : LamSubmoduleCondition_4) (indepFunGt : LamSubmoduleCondition_5) (mvPolynomialDvdAeval : SubmoduleZModCondition_16) (second : LamZModCondition)
+    (dataInProof_13 : LamSubmoduleCondition_4) (indepFunGt : LamSubmoduleCondition_5) (argumentInProof_489 : SubmoduleZModCondition_16) (second : LamZModCondition)
     (dataInProof_14 : PrimeNeZeroCondition_4)
     (maxIdentity : PrimeNeZeroCondition_7) : LamCondition_4 := by
   intro _ supportEqAlgebraMap lines p _ _ W _ D S U lam m hU hI ok
@@ -306,7 +306,7 @@ theorem linesLam (data : LamCondition_7) (dataInProof_12 : PrimeNeZeroCondition_
   · intro A B _ _ _ _ Z Z' hZImpl hZ'
     exact indepFunGt dataInProof_12 hCardEqBy_5 comapBound dataInProof_13 dataInProof_14 maxIdentity p W D S U lam m hU hI ok R Z Z' hZImpl hZ'
   · intro σ _ _ E a α γ i χ ne hE hl
-    exact mvPolynomialDvdAeval p W D S U lam m hU hI ok E a α γ i χ ne hE hl
+    exact argumentInProof_489 p W D S U lam m hU hI ok E a α γ i χ ne hE hl
   · intro ι A _ _ i l c hc
     exact second dataInProof_12 hCardEqBy_5 comapBound dataInProof_13 dataInProof_14 maxIdentity p W D S U lam m hU hI ok R ι i l c hc
 

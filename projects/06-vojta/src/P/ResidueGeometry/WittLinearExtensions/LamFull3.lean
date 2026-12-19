@@ -128,10 +128,10 @@ theorem lamFull : LamGamCondition_5 := by
           exact (zModIdentity_52 β (fun α ω => ResidueGeometry.lowDigits p (j β + 1) (E α ω)) b ω).trans (hnInProof b ω).symm
       _ = _ := (hAevalIffEval.2.zMod_5 _ _ _ g hV0 (matrixFinrank_2 z)).symm
   refine ⟨c, hc.mono fun D hD x hx => ?_⟩
-  have isOpenMemTarget := (isHomogeneousIff (W.rank_act g)).2 (hD x hx)
-  rw [isHomogeneousEqSubgroupSub (W.rank_act g), unitsIdentity _ _ (W.rank_act g)] at isOpenMemTarget
+  have argumentInProof_479 := (isHomogeneousIff (W.rank_act g)).2 (hD x hx)
+  rw [isHomogeneousEqSubgroupSub (W.rank_act g), unitsIdentity _ _ (W.rank_act g)] at argumentInProof_479
   beta_reduce
   rw [rhs]
-  exact isOpenMemTarget
+  exact argumentInProof_479
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData

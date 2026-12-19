@@ -194,11 +194,11 @@ theorem existsCoprime (h : D.subsemiringDep D α) : ∃ d, matrixInProof_3.DenEq
   have u : IsUnit α.det := Ne.isUnit fun z => (aevalMemSubmodule h).1.1.ne_zero
     (((Rat.castHom ℝ).map_det α).symm.trans ((congrArg _ z).trans (map_zero _)))
   have i := mul_nonsing_inv α u
-  have totalDegreeIffEval : ∀ (A : FlipCondition D.n ℚ) (m : ℕ) i j, (((m * A.den : ℕ) : ℚ) * A i j).den = 1 := fun A m i j => by
+  have argumentInProof_518 : ∀ (A : FlipCondition D.n ℚ) (m : ℕ) i j, (((m * A.den : ℕ) : ℚ) * A i j).den = 1 := fun A m i j => by
     rw [← A.num_div_den i j, Nat.cast_mul, mul_assoc, mul_div_cancel₀ _ (Nat.cast_ne_zero.2 A.den_ne_zero)]
     exact_mod_cast Rat.den_intCast (m * A.num i j)
   refine ⟨α⁻¹.den * α.den, Nat.pos_of_ne_zero (mul_ne_zero α⁻¹.den_ne_zero α.den_ne_zero), h.2.2, α⁻¹, ⟨MvPolynomialIsHomogeneousCondition.fderivIdentity h.2.2.1 i,
-    fun y hy => ?_⟩, nonsing_inv_mul α u, i, fun p q => ⟨totalDegreeIffEval _ _ _ _, mul_comm α.den _ ▸ totalDegreeIffEval _ _ _ _⟩⟩
+    fun y hy => ?_⟩, nonsing_inv_mul α u, i, fun p q => ⟨argumentInProof_518 _ _ _ _, mul_comm α.den _ ▸ argumentInProof_518 _ _ _ _⟩⟩
   obtain ⟨x, m, rfl⟩ := (bijectiveSubsetMatrix h).2 hy
   change matrixInProof_4 α⁻¹ *ᵥ matrixInProof_4 α *ᵥ x ∈ _
   rwa [mulVec_mulVec, ← mulIdentity_4, nonsing_inv_mul α u, matrixEqOne, one_mulVec]

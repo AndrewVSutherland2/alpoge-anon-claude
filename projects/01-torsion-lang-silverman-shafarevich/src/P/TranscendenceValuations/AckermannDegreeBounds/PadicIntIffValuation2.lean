@@ -25,7 +25,7 @@ theorem addBound_2 {ι : Type} [Fintype ι] [DecidableEq ι] {t j : ℕ} (n1 : c
   exact le_T_of_tower_bound 24 14 (Le.add (r.mono.add ((Le.lamInProof_2 (Fintype.card_prod _ _).le ((Le.subInProof_2 n1).mul r)).mono.mul ((Le.subInProof_2 (j := 0) le_rfl).T 20))) Le.of_le_65536)
 
 set_option maxHeartbeats 800000 in
-theorem padicIntIffValuation (submoduleFgSpanIffFgSpanFinset : TranscendentalSubmoduleCondition) : SubfieldAddSubmonoidCondition := fun M κ δ D k G ok j ε mulEqAdd e1 valuationBound ⟨A, B, Y, le, ratFunc_6, dBImpl, totalDegreeIffEval, hY⟩ => by
+theorem padicIntIffValuation (submoduleFgSpanIffFgSpanFinset : TranscendentalSubmoduleCondition) : SubfieldAddSubmonoidCondition := fun M κ δ D k G ok j ε mulEqAdd e1 valuationBound ⟨A, B, Y, le, ratFunc_6, dBImpl, argumentInProof_518, hY⟩ => by
   obtain ⟨t, ht, G', hG⟩ := submoduleFgSpanIffFgSpanFinset M κ δ D k G ok
   have two := D.two
   have prodEqZero := ok.le
@@ -67,7 +67,7 @@ theorem padicIntIffValuation (submoduleFgSpanIffFgSpanFinset : TranscendentalSub
       exact _root_.funext fun i => (aeval_bind₁ _ _ _).symm
     rw [show φ ∘ aeval x ∘ Ψ 1 = aeval x ∘ bind₁ D.F ∘ Ψ 1 from _root_.funext fun i => hφ _, ← comapIdentity x, ← rangeIdentityGermFilterEq, hx]
     refine ⟨fun m z => (a z).trans ((hY z z.2).1 m), fun m => by_contra fun n => ?_⟩
-    obtain ⟨z, z1Impl, z2Impl⟩ := totalDegreeIffEval _ ⟨n, e, l.trans (ringHomEqSupport (by omega) (by omega) (boxInProof ht)), h⟩
+    obtain ⟨z, z1Impl, z2Impl⟩ := argumentInProof_518 _ ⟨n, e, l.trans (ringHomEqSupport (by omega) (by omega) (boxInProof ht)), h⟩
     exact z2Impl ((a z).symm.trans (m ⟨z, z1Impl⟩))
   obtain ⟨y₀, a0, a1⟩ := ex φ h0 (c 1).1 ixImpl hm hf (G := g') fun i => by
     simpa only [map_sub, map_pow, map_sum, map_mul, aeval_X, sub_eq_zero, hg', pxImpl] using (hx _).2 (hG i).1

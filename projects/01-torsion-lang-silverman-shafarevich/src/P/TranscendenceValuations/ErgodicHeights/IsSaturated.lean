@@ -73,26 +73,26 @@ def IsStrictTotalOrderCondition : Prop := SubmoduleIsSaturatedCondition H h → 
   (∀ K₁ ≤ K, H W K₁ → K₁ ≤ K') → subalgebraInProof_8 K T → SameCenterCodim O K' K → ¬ IsSaturatedIdealCondition_2 O T
 
 section join
-variable {H h} (weierstrassPIdentity : SubmoduleCondition_11) {W : submoduleInProof_6} {O : W.V} (o : OverValuationCondition_2 O)
-include weierstrassPIdentity
+variable {H h} (argumentInProof_523 : SubmoduleCondition_11) {W : submoduleInProof_6} {O : W.V} (o : OverValuationCondition_2 O)
+include argumentInProof_523
 theorem kBound_22 {K T : W.F} (k : PderivGtCondition K) (t : PderivGtCondition T) (l : K < T) : ∃ K', K ≤ K' ∧ IsSaturatedIdealCondition K' T := by
   obtain ⟨_, ⟨K', ⟨a, b, c⟩, rfl⟩, m⟩ := Set.exists_max_image (aevalLeMul '' {K' | PderivGtCondition K' ∧ K ≤ K' ∧ K' < T}) id
-    ((Set.finite_lt_nat (aevalLeMul T)).subset (by rintro _ ⟨x, ⟨a, -, c⟩, rfl⟩; exact (weierstrassPIdentity W x T a t).1 c)) ⟨_, K, ⟨k, le_rfl, l⟩, rfl⟩
-  exact ⟨K', b, a, t, c, fun x p q r => (m _ ⟨x, ⟨p, b.trans q.le, r⟩, rfl⟩).not_gt ((weierstrassPIdentity W K' x a p).1 q)⟩
+    ((Set.finite_lt_nat (aevalLeMul T)).subset (by rintro _ ⟨x, ⟨a, -, c⟩, rfl⟩; exact (argumentInProof_523 W x T a t).1 c)) ⟨_, K, ⟨k, le_rfl, l⟩, rfl⟩
+  exact ⟨K', b, a, t, c, fun x p q r => (m _ ⟨x, ⟨p, b.trans q.le, r⟩, rfl⟩).not_gt ((argumentInProof_523 W K' x a p).1 q)⟩
 include o
 theorem SameCenterCodim.trans {A B C : W.F} (b : PderivGtCondition B) : SameCenterCodim O A B → SameCenterCodim O B C → SameCenterCodim O A C := by
   rintro ⟨i, j, p, q, e⟩ ⟨j', k, q', r, e'⟩
-  obtain rfl := ((weierstrassPIdentity W B B b b).2 O o).1.unique q q'
+  obtain rfl := ((argumentInProof_523 W B B b b).2 O o).1.unique q q'
   exact ⟨i, k, p, r, by omega⟩
 theorem SameCenterCodim.up {A B C : W.F} (a : PderivGtCondition A) (b : PderivGtCondition B) (c : PderivGtCondition C) (differentiableOnIdentity : A ≤ B) (toAffinePoint : B ≤ C) : SameCenterCodim O A C → SameCenterCodim O B C := by
   rintro ⟨i, k, p, r, e⟩
-  obtain ⟨j, q⟩ := ((weierstrassPIdentity W B B b b).2 O o).1.exists
-  have := ((weierstrassPIdentity W A B a b).2 O o).2 differentiableOnIdentity i j p q
-  have := ((weierstrassPIdentity W B C b c).2 O o).2 toAffinePoint j k q r
+  obtain ⟨j, q⟩ := ((argumentInProof_523 W B B b b).2 O o).1.exists
+  have := ((argumentInProof_523 W A B a b).2 O o).2 differentiableOnIdentity i j p q
+  have := ((argumentInProof_523 W B C b c).2 O o).2 toAffinePoint j k q r
   exact ⟨j, k, q, r, by omega⟩
 end join
 
-theorem rangeEqIdeal (weierstrassPIdentity : SubmoduleCondition_11) (elimBound_2 : SubmoduleSubalgebraCondition_6 H) (mapDomainEqDegree : SubmoduleSubalgebraCondition_7 H) (g : AddSubgroupMatrixCondition H) (st : SubmoduleIsSaturatedCondition H h) (ackBound_5 : EtaleCoordinatesDifferentiableOn h) (aclInProof : IsStrictTotalOrderCondition H h) (n : ℕ) : SubmoduleIsSaturatedCondition_2 H h n := by
+theorem rangeEqIdeal (argumentInProof_523 : SubmoduleCondition_11) (elimBound_2 : SubmoduleSubalgebraCondition_6 H) (argumentInProof_483 : SubmoduleSubalgebraCondition_7 H) (g : AddSubgroupMatrixCondition H) (st : SubmoduleIsSaturatedCondition H h) (ackBound_5 : EtaleCoordinatesDifferentiableOn h) (aclInProof : IsStrictTotalOrderCondition H h) (n : ℕ) : SubmoduleIsSaturatedCondition_2 H h n := by
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   rintro W O K₀ T smImpl t rfl ⟨mvPolynomialInProof, le, h0, valuationBound⟩
@@ -101,19 +101,19 @@ theorem rangeEqIdeal (weierstrassPIdentity : SubmoduleCondition_11) (elimBound_2
   · simp only [IsSaturatedIdealCondition_2, not_forall, not_not] at u
     obtain ⟨K, k, l, s⟩ := u
     obtain ⟨K₁, q⟩ := elimBound_2 W K k
-    exact ((ih _ ((weierstrassPIdentity W K T k t).1 l) W O K₁ K smImpl k rfl q).trans weierstrassPIdentity smImpl.1 k s).up weierstrassPIdentity smImpl.1 q.1 mvPolynomialInProof t
+    exact ((ih _ ((argumentInProof_523 W K T k t).1 l) W O K₁ K smImpl k rfl q).trans argumentInProof_523 smImpl.1 k s).up argumentInProof_523 smImpl.1 q.1 mvPolynomialInProof t
       (valuationBound _ (q.2.1.trans l.le) q.2.2.1) le
   rcases le.eq_or_lt with rfl | lt
-  · obtain ⟨j, q⟩ := ((weierstrassPIdentity W K₀ K₀ t t).2 O smImpl.1).1.exists
+  · obtain ⟨j, q⟩ := ((argumentInProof_523 W K₀ K₀ t t).2 O smImpl.1).1.exists
     exact ⟨j, j, q, q, rfl⟩
-  obtain ⟨K, l, m⟩ := kBound_22 weierstrassPIdentity mvPolynomialInProof t lt
+  obtain ⟨K, l, m⟩ := kBound_22 argumentInProof_523 mvPolynomialInProof t lt
   have q : AclCondition H K₀ K := ⟨mvPolynomialInProof, l, h0, fun x a b => valuationBound x (a.trans m.2.2.1.le) b⟩
-  have s := ih _ ((weierstrassPIdentity W K T m.1 t).1 m.2.2.1) W O K₀ K smImpl m.1 rfl q
+  have s := ih _ ((argumentInProof_523 W K T m.1 t).1 m.2.2.1) W O K₀ K smImpl m.1 rfl q
   have idealIdentity := g W K T m (st W O K₀ K T smImpl m q s u) fun x a b => (valuationBound x a b).trans l
   rcases l.eq_or_lt with rfl | nonnegativeLtOne
-  · exact absurd (valuationBound T le_rfl (mapDomainEqDegree W _ T h0 idealIdentity)) lt.not_ge
-  obtain ⟨K', l', m'⟩ := kBound_22 weierstrassPIdentity mvPolynomialInProof m.1 nonnegativeLtOne
-  have s' := s.up weierstrassPIdentity smImpl.1 mvPolynomialInProof m'.1 m.1 l' m'.2.2.1.le
+  · exact absurd (valuationBound T le_rfl (argumentInProof_483 W _ T h0 idealIdentity)) lt.not_ge
+  obtain ⟨K', l', m'⟩ := kBound_22 argumentInProof_523 mvPolynomialInProof m.1 nonnegativeLtOne
+  have s' := s.up argumentInProof_523 smImpl.1 mvPolynomialInProof m'.1 m.1 l' m'.2.2.1.le
   have hh : ∀ K₁ ≤ K, H W K₁ → K₁ ≤ K' := fun x a b => (q.2.2.2 x a b).trans l'
   by_cases r : SubalgebraInsertCondition_2 K' K
   · exact absurd u (aclInProof st W O K' K T ih smImpl m' r hh idealIdentity s')

@@ -94,8 +94,8 @@ private theorem stepBoundInProof_47 (h : m.PairingsCancelOnSteps x₀) (e : x �
     rw [stepIdentity_69, ← e]
     exact L2Filtration.stepBoundInProof_3 _ _ _ _
   have keep := stabInProof_23 (m.isOpposite.stepInProof h m.isOpposite.constSmul (a + i / 2 ^ k)) k i
-  have totalDegreeIffEval := ((m.twoNeZeroSub k).leISupOfLeLe_2 (lt_add_one i)).trans (stepBoundInProof_59 m k _)
-  refine (le_inf ((SubmoduleSystem.Sub.monotoneLLe _ up).trans keep) ((submoduleSystemSubLe _ _).trans totalDegreeIffEval)).trans ?_
+  have argumentInProof_518 := ((m.twoNeZeroSub k).leISupOfLeLe_2 (lt_add_one i)).trans (stepBoundInProof_59 m k _)
+  refine (le_inf ((SubmoduleSystem.Sub.monotoneLLe _ up).trans keep) ((submoduleSystemSubLe _ _).trans argumentInProof_518)).trans ?_
   refine (L2Filtration.stepBoundInProof_3 _ _ _ _).trans (le_of_eq ?_)
   rw [m.isOpposite.xIdentity_4 h]
   congr 1
@@ -153,11 +153,11 @@ private theorem iciEqStep_3 (ha : N.up.rankMeasure {a} = 0) :
   linarith [FiniteMassSubmoduleSystem.addIdentity_64 (N.isOpposite.isComplLinearMap ha)]
 end stabInProof_30
 
-private theorem StabStepCondition.iciIndicator {N N₀ : OppositeFiltrationPair M} (h : N.PairingsCancelOnSteps m.up) (up : m.TendstoStepCondition N.up N₀.up) (totalDegreeIffEval : m.TendstoStepCondition N.down N₀.down)
+private theorem StabStepCondition.iciIndicator {N N₀ : OppositeFiltrationPair M} (h : N.PairingsCancelOnSteps m.up) (up : m.TendstoStepCondition N.up N₀.up) (argumentInProof_518 : m.TendstoStepCondition N.down N₀.down)
     {a : ℝ} (ha : N₀.up.rankMeasure {a} = 0) :
     m.StabStepCondition (N.instMulIdentityCard ((Set.Ici a).indicator 1)) (N₀.instMulIdentityCard ((Set.Ici a).indicator 1)) := by
   have adjoinLeSubmodule := fun b => stabInProof (h b) ((Set.Ici a).indicator (1 : ℝ → K))
-  refine ⟨adjoinLeSubmodule, squeeze_zero (fun _ => FiniteMassSubmoduleSystem.valueNonneg_36 _) (fun k => ?_) (by simpa using (up a).add (totalDegreeIffEval (-a)))⟩
+  refine ⟨adjoinLeSubmodule, squeeze_zero (fun _ => FiniteMassSubmoduleSystem.valueNonneg_36 _) (fun k => ?_) (by simpa using (up a).add (argumentInProof_518 (-a)))⟩
   refine (IciIciInterIioTheory.subLeRel_2 (iciIdentity_9 N₀ a) _).trans (add_le_add ?_ ?_)
   · rw [iciEqStep, ← N.iciEqStep]
     exact (RealValuedLattice.relBound_3 (IciIciInterIioTheory.topIdentityLe (stabInProof_8 adjoinLeSubmodule k)) _).trans (IciIciInterIioTheory.relBound_10 _ _)
@@ -166,7 +166,7 @@ private theorem StabStepCondition.iciIndicator {N N₀ : OppositeFiltrationPair 
     exact (IciIciInterIioTheory.topIdentityLe (stabInProof_8 (fun b => (Stab.ackMembership _).intermediateFieldGt (adjoinLeSubmodule b)) k)).trans
       (iSupMonoSubmoduleSystemLe_3 (iciLeStep N a))
 
-theorem StabStepCondition.instMulIdentityCard {N N₀ : OppositeFiltrationPair M} (h : N.PairingsCancelOnSteps m.up) (up : m.TendstoStepCondition N.up N₀.up) (totalDegreeIffEval : m.TendstoStepCondition N.down N₀.down) (f : ℝ → K) :
+theorem StabStepCondition.instMulIdentityCard {N N₀ : OppositeFiltrationPair M} (h : N.PairingsCancelOnSteps m.up) (up : m.TendstoStepCondition N.up N₀.up) (argumentInProof_518 : m.TendstoStepCondition N.down N₀.down) (f : ℝ → K) :
     m.StabStepCondition (N.instMulIdentityCard f) (N₀.instMulIdentityCard f) := by
   by_cases hf : MeasurableSetRangeCountableCellData f
   · have closed : IciIciInterIioTheory.ClosedImpl fun f : ℝ → K => m.StabStepCondition (addIdentity_57 N.framePre f) (addIdentity_57 N₀.framePre f) :=
@@ -177,7 +177,7 @@ theorem StabStepCondition.instMulIdentityCard {N N₀ : OppositeFiltrationPair M
         lim := fun f g hf hg p lim => StabStepCondition.ecInProof p (fun b => stabInProof (h b) f)
           (IciIciInterIioTheory.tendstoGtAtTop_27 _ hf hg lim) (IciIciInterIioTheory.tendstoGtAtTop_27 _ hf hg lim) }
     have atoms : {a : ℝ | 0 < N₀.up.rankMeasure {a}}.Countable := Measure.countable_meas_level_set_pos measurable_id
-    exact closed.allBorelSpace (atoms.dense_compl ℝ) (fun a ha => StabStepCondition.iciIndicator h up totalDegreeIffEval (by simpa using ha)) hf
+    exact closed.allBorelSpace (atoms.dense_compl ℝ) (fun a ha => StabStepCondition.iciIndicator h up argumentInProof_518 (by simpa using ha)) hf
   · have zero : ∀ n : OppositeFiltrationPair M, n.instMulIdentityCard f = 0 := fun n => (valueEqZero_317 n.framePre).choose_spec.2.2.2.2 f hf
     rw [zero, zero]
     exact StabStepCondition.aevalIff

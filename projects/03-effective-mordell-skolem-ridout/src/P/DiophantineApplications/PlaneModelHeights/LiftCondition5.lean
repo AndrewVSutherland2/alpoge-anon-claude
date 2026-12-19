@@ -66,13 +66,13 @@ theorem liftCondition_89 : LiftCondition_41 := by
   have hHeightLe_2 : 0 ≤ H₄ := ((hH₁.trans hH₂).trans hAlgebraMapSubalgebraEnd).trans hOneBoundIdentity_5
   have hlev : ∀ f, InlCondition F 𝓑.t y₁ g₁ H₁ f → InlCondition F 𝓑.t y₁ g₄ H₄ f := fun f hf =>
     inlCondition hf ((hAddBoundIdentity_3.trans hHGG).trans hAddBoundIdentity_7) ((hH₂.trans hAlgebraMapSubalgebraEnd).trans hOneBoundIdentity_5)
-  set ValuationCondition : Set (pointsImpl F K) := {O | (𝓑.t ∈ O.1 ∧ y₁ ∈ O.1 ∧ ∀ f ∈ O.1, 𝓑.D f ∈ O.1) ∧
+  set argumentInProof_520 : Set (pointsImpl F K) := {O | (𝓑.t ∈ O.1 ∧ y₁ ∈ O.1 ∧ ∀ f ∈ O.1, 𝓑.D f ∈ O.1) ∧
     (∀ l, valueImpl O (𝓑.ω l) ≠ 0 ∧ valueImpl O (𝓑.dual l) ≠ 0) ∧
     (Matrix.of fun l l' => 𝓑.table l l' 0).det.eval (valueImpl O 𝓑.t) ≠ 0 ∧ valueImpl O s₀ ≠ 0 ∧
     ht (valueImpl O 𝓑.t) ≤ G g₄ * (1 + H₄ + ht (valueImpl O r)) ∧
     ∀ b, b = y₁ ∨ b = t₀ ∨ b = y₀ → ht (valueImpl O b) ≤ G g₄ * (1 + H₄ + ht (valueImpl O 𝓑.t))} with filterInProof_55
   set β : ℕ := G g₄ * (6 + 2 * g₁) + 4 * g₁ ^ 3 with hβ
-  have hUnivGtGood : ValuationConditionᶜ.encard ≤ β := by
+  have hUnivGtGood : argumentInProof_520ᶜ.encard ≤ β := by
     have hc2Impl : ∀ a, InlCondition F 𝓑.t y₁ g₄ H₄ a → a ≠ 0 → {O : pointsImpl F K | valueImpl O a = 0}.encard ≤ G g₄ :=
       fun a ha ha0 => (Set.encard_le_encard fun O hO => Or.inl hO).trans ((hHeightLe_25 a a ha ha).2.1 ha0)
     have hc3 : ∀ a b, InlCondition F 𝓑.t y₁ g₄ H₄ a → InlCondition F 𝓑.t y₁ g₄ H₄ b → 𝓑.D a ≠ 0 →
@@ -127,7 +127,7 @@ theorem liftCondition_89 : LiftCondition_41 := by
     set MvPowerSeriesMonomialCondition := {O : pointsImpl F K | valueImpl O s₀ = 0}
     set IntermediateFieldFiniteDimensional_3 := {O : pointsImpl F K | (G g₄ : ℝ) * (1 + H₄ + ht (valueImpl O r)) < ht (valueImpl O 𝓑.t)}
     set C : K → Set (pointsImpl F K) := fun b => {O | (G g₄ : ℝ) * (1 + H₄ + ht (valueImpl O 𝓑.t)) < ht (valueImpl O b)}
-    have hsub : ValuationConditionᶜ ⊆ B1Impl ∪ (⋃ l, {O : pointsImpl F K | valueImpl O (𝓑.ω l) = 0}) ∪
+    have hsub : argumentInProof_520ᶜ ⊆ B1Impl ∪ (⋃ l, {O : pointsImpl F K | valueImpl O (𝓑.ω l) = 0}) ∪
         (⋃ l, {O : pointsImpl F K | valueImpl O (𝓑.dual l) = 0}) ∪ MatrixDetCondition ∪ MvPowerSeriesMonomialCondition ∪ IntermediateFieldFiniteDimensional_3 ∪ C y₁ ∪ C t₀ ∪ C y₀ := by
       intro O hO
       by_contra hn
@@ -162,7 +162,7 @@ theorem liftCondition_89 : LiftCondition_41 := by
   set toAffinePoint_2 : Set (pointsImpl F K) := {O | G' g * (1 + H + e) < ht (valueImpl O t₀) + ht (valueImpl O y₀)} with cardCondition_62
   by_contra hbig
   rw [not_le] at hbig
-  set T := toAffinePoint_2 ∩ ValuationCondition with hT
+  set T := toAffinePoint_2 ∩ argumentInProof_520 with hT
   have hcountImpl : G (gBImpl + N g') + β ≤ G' (g + N g') ∧ G gBImpl ≤ g' ∧ 64 * (1 + G (g₄ + gBImpl)) ^ 8 ≤ G' g := by
     have hle := addBound_9 hG
     have h2 := addBound_114 hG
@@ -233,10 +233,10 @@ theorem liftCondition_89 : LiftCondition_41 := by
       have := hPowEqLeTrans_5 g
       omega
   have hTcard : (G (gBImpl + N g') : ℕ∞) < T.encard := by
-    have h1 : toAffinePoint_2.encard ≤ T.encard + ValuationConditionᶜ.encard := by
+    have h1 : toAffinePoint_2.encard ≤ T.encard + argumentInProof_520ᶜ.encard := by
       refine (Set.encard_le_encard ?_).trans (Set.encard_union_le _ _)
       intro O hO
-      by_cases h : O ∈ ValuationCondition
+      by_cases h : O ∈ argumentInProof_520
       · exact Or.inl ⟨hO, h⟩
       · exact Or.inr h
     by_contra hle

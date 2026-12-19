@@ -50,20 +50,20 @@ theorem commuteReflBal (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondit
   have n0 : CondSuccCondition D (A 1 B) := ⟨factorialBound b₀, (castLeMatrix s (powIdentity_2 le_rfl)).2.1, _, AutomorphicForms.P.mvPolynomialEqSum, fun i => by
     have := (K.ForAllDataInProof.denIsIntegral B _ (K.OptMemAlgebraicClosureIffTheory.algebraMapIff_2 Complex.ofRealHom (s.2.2 (i, ())))).1
     exact ((Complex.norm_real _).ge.trans this).trans (by exact_mod_cast ValInvImpTheory.ad b₀ (j := 0) (powIdentity_2 le_rfl) (coeffEqSupport b₀ (a := 1) (by decide)))⟩
-  obtain ⟨g, m, c, q, q0, q1Impl, cs, fromBlocksIdentity⟩ := bal D g₀ m₀ c₀ _ n0 ⟨powIdentity_2 (a1.trans l), powIdentity_2 (a2.trans l), fun _ _ _ => ht (h1 _ _ _),
+  obtain ⟨g, m, c, q, q0, q1Impl, cs, argumentInProof_473⟩ := bal D g₀ m₀ c₀ _ n0 ⟨powIdentity_2 (a1.trans l), powIdentity_2 (a2.trans l), fun _ _ _ => ht (h1 _ _ _),
     fun _ _ _ => ht (h2 _ _ _)⟩
   obtain ⟨y, u, tr, -⟩ := commuteRefl D _ n0
   choose! τ natDegreeEqQ using on g _ m _ _ c D.mem
   have r1 : E 8 (A 1 B) ≤ A 4 B := factorialBoundTransEq b₀ le_rfl le_rfl
-  have logLeNatAbs : SiegelOptimalBounds.subMembership g ≤ A 7 B := traceEqZero b₀ ((ack_le_ack (Nat.le_succ 5) (ValInvImpTheory.ad b₀ (cs.1.trans r1) (coeffEqSupport b₀ (by decide)))).trans_eq addEqAck.symm)
+  have argumentInProof_481 : SiegelOptimalBounds.subMembership g ≤ A 7 B := traceEqZero b₀ ((ack_le_ack (Nat.le_succ 5) (ValInvImpTheory.ad b₀ (cs.1.trans r1) (coeffEqSupport b₀ (by decide)))).trans_eq addEqAck.symm)
   have g0Impl := (eqnCutSubIff g _ (Nat.factorial_pos _) dvd_rfl).1
-  have residueEqZero : (0 : ℝ) < 1 / SiegelModularVarieties.N.polynomialIdentity g := one_div_pos.2 (by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g)
-  have fractionRingAlgebraMap : ∀ k, ArithmeticActionSubmoduleCondition g (A k (A 10 B)) := fun k => ⟨_, residueEqZero, by rw [one_div, inv_inv]; exact_mod_cast powIdentity_2 (factorialBoundTransEq b₀ g0Impl.red.2.2 logLeNatAbs),
+  have argumentInProof_503 : (0 : ℝ) < 1 / SiegelModularVarieties.N.polynomialIdentity g := one_div_pos.2 (by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g)
+  have fractionRingAlgebraMap : ∀ k, ArithmeticActionSubmoduleCondition g (A k (A 10 B)) := fun k => ⟨_, argumentInProof_503, by rw [one_div, inv_inv]; exact_mod_cast powIdentity_2 (factorialBoundTransEq b₀ g0Impl.red.2.2 argumentInProof_481),
     fun σ h => (g0Impl.red.1 σ h).imp fun _ => g0Impl.red.2.1 _⟩
   have n1 := n0.mono (up le_rfl : _ ≤ A 10 B)
   have c1 := comapDistinctCardCarrier cs (up r1 : _ ≤ A 10 B)
   replace q1Impl : q ≤ A 10 B := up (q1Impl.trans r1)
-  replace logLeNatAbs : SiegelOptimalBounds.subMembership g ≤ A 10 B := up logLeNatAbs
+  replace argumentInProof_481 : SiegelOptimalBounds.subMembership g ≤ A 10 B := up argumentInProof_481
   have matrixInProof_60 : M ≤ A 10 B := powIdentity_2 valueEqZero_22.2.2
   have ex : ∀ {a B'}, B ≤ B' → a ≤ A 99 (A 10 B') → a ≤ casesZero F B' := fun _ h => matrixAckMembership equivFinInProof (i := 0) (h.trans_eq addIdentity_4)
   have finsuppAntidiagIffDegree : ∀ {B'}, B ≤ B' → A 10 B ≤ A 10 B' := fun h => monotoneInProof_9 10 h
@@ -71,7 +71,7 @@ theorem commuteReflBal (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondit
   clear finsuppAntidiagIffDegree r1 cs n0
   generalize A 10 B = R at *
   have factorialBoundIdentity : IsLarge R := n1.1
-  obtain ⟨B', b1Impl, comapIffValuation⟩ := convexOnIcc D g m c R n1 c1 q τ q0 fromBlocksIdentity natDegreeEqQ
+  obtain ⟨B', b1Impl, comapIffValuation⟩ := convexOnIcc D g m c R n1 c1 q τ q0 argumentInProof_473 natDegreeEqQ
   obtain ⟨N, inlInr_2, submoduleMatrix, sp⟩ := sep D g m c _ (n1.mono (powIdentity_2 le_rfl)) (comapDistinctCardCarrier c1 (powIdentity_2 le_rfl)) (fractionRingAlgebraMap 0) τ natDegreeEqQ
   replace submoduleMatrix := factorialBoundTransEq factorialBoundIdentity submoduleMatrix le_rfl
   replace b1Impl := submoduleSubfield_2 factorialBoundIdentity b1Impl
@@ -84,7 +84,7 @@ theorem commuteReflBal (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondit
   clear hM
   obtain ⟨e, e1, padicValNatInProof⟩ := containsSpecialLinearFactorial g M' _ valuationLtOne hT
   replace e1 : e ≤ A 38 R := e1.trans ((monotoneInProof_9 30 (factorialBoundTransEq factorialBoundIdentity le_rfl M1Impl)).trans_eq addIdentity_4)
-  obtain ⟨submoduleInProof_8, cg⟩ := mul g M' _ valuationLtOne.maxIdentity
+  obtain ⟨argumentInProof_510, cg⟩ := mul g M' _ valuationLtOne.maxIdentity
   obtain ⟨𝒥, polynomialMvPolynomial⟩ := evalEqAlgebraMap D g _ τ B' q y u comapIffValuation tr
   obtain ⟨Λ, hΛ⟩ : ∃ Λ : Subgroup (memPts D.n), ∀ γ, γ ∈ Λ ↔ ∃ δ ∈ adjoinLeSubmodule g M', IsNeronIsProperCondition τ γ δ :=
     ⟨(InvariantKernel.R.PrImpl comapIffValuation 1 ⊓ (adjoinLeSubmodule g M').comap (MonoidHom.snd _ _)).map (MonoidHom.fst _ _), fun γ =>
@@ -101,7 +101,7 @@ theorem commuteReflBal (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondit
   have b0Impl : 0 < 8 * M' ^ 2 * (Fintype.card (toLexInProof g M')).factorial := by positivity
   have b2Impl : 8 * M' ^ 2 * (Fintype.card (toLexInProof g M')).factorial ≤ A 9 R := by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity
   have ev : Even (8 * M' ^ 2 * (Fintype.card (toLexInProof g M')).factorial) := ((show Even 8 by decide).mul_right _).mul_right _
-  generalize 8 * M' ^ 2 * (Fintype.card (toLexInProof g M')).factorial = β at submoduleInProof_8 b0Impl b2Impl ev
+  generalize 8 * M' ^ 2 * (Fintype.card (toLexInProof g M')).factorial = β at argumentInProof_510 b0Impl b2Impl ev
   have sg := fun y u => (natDegreeEqQ y u).1.1
   obtain ⟨_, -, j0Impl⟩ := detDistinct_4 polynomialMvPolynomial sg
   replace j0Impl := fun y u => pow_ne_zero β (j0Impl y u).1
@@ -137,7 +137,7 @@ theorem commuteReflBal (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondit
     exact this
   · obtain ⟨δ, w, t⟩ := (hΛ γ).1 v.1
     obtain ⟨s, -, e⟩ := (st δ).1 w _ (sg y u)
-    have e2 := arithmeticActionEqCastGt_2 polynomialMvPolynomial sg valuationLtOne.maxIdentity t3Impl ev submoduleInProof_8 w t u e
+    have e2 := arithmeticActionEqCastGt_2 polynomialMvPolynomial sg valuationLtOne.maxIdentity t3Impl ev argumentInProof_510 w t u e
     simp only [t.2 y u, e, Pi.smul_apply, smul_eq_mul, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_fin]
     linear_combination (∏ l, spanBound M' (τ y) (ε i l)) * e2
   · obtain ⟨C, k⟩ := onePosCardBound g M' _ valuationLtOne.maxIdentity D _ τ B' q _ β _ smImpl comapIffValuation (cNeProd polynomialMvPolynomial β) (D.subMembership 3) 1 j f ⟨le_rfl, by simp⟩ (arithmeticActionIff.2 h)

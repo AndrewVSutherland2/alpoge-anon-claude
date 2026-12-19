@@ -140,7 +140,7 @@ theorem submoduleFactorialBound_4 (lv : F.MemCongruenceSubgroupIff) (addBound_3 
   have g := (((lv D 3).1 γ).1 hγ).1
   have hIsIntegralEqMapOfCompEq := (mulVecLinArithmeticAction D D _ U y ((lv D 3).2 γ g) tiImpl.1).2.2.2.2 tiImpl
   rw [TorCondition.matrixEqArithmeticAction] at hIsIntegralEqMapOfCompEq
-  choose! Q countableAlgebraicNumbers hQ using fun P' (h' : P' ∈ PP) => t3Impl P P' (leCiSupBddAboveRangeLe P hP) (leCiSupBddAboveRangeLe P' h') (bs P hP P' h') (bs P' h' P' h') _ _ B hr hIsIntegralEqMapOfCompEq (TorCondition.mulVecLinInProof g de)
+  choose! Q argumentInProof_456 hQ using fun P' (h' : P' ∈ PP) => t3Impl P P' (leCiSupBddAboveRangeLe P hP) (leCiSupBddAboveRangeLe P' h') (bs P hP P' h') (bs P' h' P' h') _ _ B hr hIsIntegralEqMapOfCompEq (TorCondition.mulVecLinInProof g de)
   obtain ⟨k₁, i₁, d₁⟩ := (univPiFinset D _ k₀ y hk).2.2 x (PP.biUnion Q) fun σ hσ => by
     obtain ⟨u, m⟩ := (univPiFinset D _ k₀ y hk).2.1 σ hσ
     obtain ⟨x', hx, v, v', mv, sigmaInProof, comapIffValuation, -⟩ := existsSubmoduleSubmoduleCen addBound_3 dimInProof_2 c2 m0 c1 addBound_2 mapMulMulNeZeroEq m tiImpl h
@@ -152,7 +152,7 @@ theorem submoduleFactorialBound_4 (lv : F.MemCongruenceSubgroupIff) (addBound_3 
   have := hk.2.1
   have := i₁.2.1
   refine ⟨k₀ ⊔ k₁, le_sup_left, (IntermediateField.finrank_sup_le k₀ k₁).trans (le_trans (Nat.mul_le_mul le_self_add
-    (d₁.trans (Nat.mul_le_mul le_self_add (Finset.card_biUnion_le_card_mul _ _ _ fun P' h' => (countableAlgebraicNumbers P' h').trans
+    (d₁.trans (Nat.mul_le_mul le_self_add (Finset.card_biUnion_le_card_mul _ _ _ fun P' h' => (argumentInProof_456 P' h').trans
       ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) le_rfl)))))) (he _)),
     ⟨h.1, inferInstance, (le_sup_left : k₀ ≤ _) hk.2.2.1, fun i j => (le_sup_right : k₁ ≤ _) (i₁.2.2.2 i j)⟩,
     fun σ u u' _ m m' => dimEqDim lv addBound_3 dimInProof_3 dimInProof_2 mulVecLinArithmeticAction c2 m0 c1 addBound_2 mapMulMulNeZeroEq m m' tiImpl h⟩

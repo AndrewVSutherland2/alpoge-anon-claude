@@ -349,8 +349,8 @@ theorem primeDiscr_3 (hw : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.AlgebraM
       have h2 : (1 : ℝ) ≤ x ^ ε := Real.one_le_rpow hx1.le hε.le
       linarith [hsq]
     exact SubTranscendentalCondition.iicRexp_belowHsupp_le L w sc g q D hx1 rfl rfl expInProof_150 hok listHeightLog hε hδ hCc hLeMaxRightIdentity_35 hsetImpl hNNRealMeasurableCondition naturalInProof_71
-      (fun ν β' _ _ _ _ detEqFromCols h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl => by
-        refine (carrierInProof_34 ν β' detEqFromCols h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl).trans ?_
+      (fun ν β' _ _ _ _ argumentInProof_458 h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl => by
+        refine (carrierInProof_34 ν β' argumentInProof_458 h1 h2 h3 st nm ψ h4 h5 h6Impl h7 h8Impl D' J hJImpl).trans ?_
         have h9Impl : 0 ≤ ∑ n, (nm n : ℝ) ^ 2 * Real.exp (-((st n : ℝ) * η)) :=
           Finset.sum_nonneg fun _ _ => by positivity
         have h10Impl := mul_le_mul_of_nonneg_right (le_max_left hGaloisField_3 0) h9Impl

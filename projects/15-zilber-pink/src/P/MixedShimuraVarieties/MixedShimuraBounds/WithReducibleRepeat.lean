@@ -70,10 +70,10 @@ theorem existsSubMembershipArithmeticAction (lv : F.MemCongruenceSubgroupIff) (a
   refine ⟨_, l, {y | ∃ P ∈ PP, D.KillingFormToSubmoduleCondition P c y}, re, fun y ⟨P, hP, hr⟩ U X tiImpl de => ?_⟩
   obtain ⟨v, hvImpl, idealSpan⟩ := (leCiSupBddAboveRangeLe P hP).1 U y X hr tiImpl.1 de
   obtain ⟨y₁, w, fullEqSingle⟩ := t1 D t U y X v pt tiImpl.1 ⟨de.1, idealSpan⟩
-  choose! Q countableAlgebraicNumbers hQ using fun P' b => t3Impl P hP P' b y U X (B * (A * X ^ 2) ^ 2) hr tiImpl de
+  choose! Q argumentInProof_456 hQ using fun P' b => t3Impl P hP P' b y U X (B * (A * X ^ 2) ^ 2) hr tiImpl de
   have tr := hB v (A * X ^ 2) fun p q => by
     exact_mod_cast hvImpl p q
-  refine ⟨y₁, w, _, fullEqSingle, PP.biUnion Q, (Finset.card_biUnion_le_card_mul _ _ _ countableAlgebraicNumbers).trans (CountGeneralPositionCondition.finrankLeNcard le_rfl), fun σ u mk => ?_⟩
+  refine ⟨y₁, w, _, fullEqSingle, PP.biUnion Q, (Finset.card_biUnion_le_card_mul _ _ _ argumentInProof_456).trans (CountGeneralPositionCondition.finrankLeNcard le_rfl), fun σ u mk => ?_⟩
   obtain ⟨t', x, u', a1, a2, a3, a4Impl⟩ := t2 D _ σ y u U _ y₁ mk tiImpl w fullEqSingle
   obtain ⟨δ, hδ, P', hP', r'⟩ := re x a1.1
   exact ⟨_, Finset.mem_biUnion.2 ⟨P', hP', hQ P' hP' t' x a1 δ hδ a3 (a4Impl ▸ tr) r'⟩, _, ((m0 D (linExpSym C) σ y₁ x u' a2).2.2.1 δ hδ).1⟩
@@ -94,7 +94,7 @@ theorem numberFieldSubalgebra (wt : kroneckerMapTraceEnd) (h0 : submoduleField) 
   obtain ⟨r, hr⟩ : ∃ r : ℝ, r = Fintype.card (Fin (C.r 3)) ^ 2 := ⟨_, rfl⟩
   have tendstoGtAtTop : 0 ≤ r := by rw [hr]; positivity
   rw [← hr] at hW
-  intro y y' x k₀ k _ _ b Q A A' B q i₀ kkImpl i' matrixAddBoundGt hy hQ idealMembership A1 A0Impl argumentInProof_141 hq hA
+  intro y y' x k₀ k _ _ b Q A A' B q i₀ kkImpl i' matrixAddBoundGt hy hQ argumentInProof_477 A1 A0Impl argumentInProof_141 hq hA
   refine or_iff_not_imp_left.2 fun nb => ?_
   have hx := matrixAddBoundGt.1.1
   let ρ := fun z => rtImpl (C.θ 3 z)
@@ -120,7 +120,7 @@ theorem numberFieldSubalgebra (wt : kroneckerMapTraceEnd) (h0 : submoduleField) 
   have t0 : 0 ≤ t := ht' ▸ add_nonneg (div_nonneg (mul_nonneg tendstoGtAtTop (ht0Impl _)) A0Impl) argumentInProof_141
   have R : ∀ (E : snocLast) [NumberField E], k₀ ≤ E → (∀ i, ρ x i ∈ E) → ∀ z ∈ D.X, (∀ i, ρ z i ∈ E) →
       submoduleInProof_3 E (fun O => H.notInPrime C x O ∨ NotInPrimeSubalgebraCondition (ρ x) (ρ z) O ∧ ρ z ≠ ρ x) t := fun E _ l h z hz h' => by
-    refine prodLeProdPowLePowLeftLe (idealMembership z E (fun i => ⟨_, h i⟩) ⟨pt E l x hx h, fun _ => rfl⟩ (pt E l z hz h'))
+    refine prodLeProdPowLePowLeftLe (argumentInProof_477 z E (fun i => ⟨_, h i⟩) ⟨pt E l x hx h, fun _ => rfl⟩ (pt E l z hz h'))
       (fun O c => c.imp_right fun c => ⟨c.1, fun o => c.2 ((rangeIff_3 hx hz).2 o)⟩) ?_
     have a := (h0.1 _ (C.θ 3 x)).2.2.2
     rw [ht']
@@ -182,7 +182,7 @@ theorem numberFieldSubalgebra (wt : kroneckerMapTraceEnd) (h0 : submoduleField) 
 theorem existsAddBoundValuationIdentity (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) (cjImpl : LieValuationPrimesCondition_2)
     (m0 : modelInProof_2) (hK : K) (t1 : LieCastCondition) (t2 : T2Impl) (univPiFinset : ArithmeticActionSpanBoundCondition) (matrixInProof_26 : ValuationPrimesExpSymCondition) (detMatrix : MixedShimuraBounds.NumberFieldLamCondition_3) {S : EvenAevalIdentityValuationData} {D : Dt} {β c₁ c₂ : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge β)
     (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D β) (fractionRingAlgebraMap : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.MemPtsEvalGtCondition D β) (pt : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.SubgroupZModMemPtsCondition D β) (az : PureShimuraBounds.IsAlgebraicSubringCondition β ((S.C D).ζ 3)) (r1 : (S.C D).r 3 ≤ β) (l1 : c₁ ≤ β)
-    (l2Impl : c₂ ≤ β) (idealMembership : NumberFieldSubalgebraCondition_26 (S.C D) c₁) (sz : NumberFieldSubmoduleCondition_20 (S.C D) c₂) : ∃ c ≤ PureShimuraBounds.A 120 β, NumberFieldSubalgebraCondition_32 (S.C D) c := by
+    (l2Impl : c₂ ≤ β) (argumentInProof_477 : NumberFieldSubalgebraCondition_26 (S.C D) c₁) (sz : NumberFieldSubmoduleCondition_20 (S.C D) c₂) : ∃ c ≤ PureShimuraBounds.A 120 β, NumberFieldSubalgebraCondition_32 (S.C D) c := by
   obtain ⟨κ, k1Impl, R, hR, existsIsUnitFactorial_2⟩ := existsSubMembershipArithmeticAction lv addBound_3 dimInProof_3 dimInProof_2 mulVecLinArithmeticAction oneLtLog m0 t1 t2 (S.C D) factorialBoundIdentity s fractionRingAlgebraMap pt
   obtain ⟨M, M0, M1Impl, un⟩ := valuationIdentity_166 factorialBoundIdentity az
   obtain ⟨W, hW⟩ : ∃ W, W = 2 * (S.C D).r 3 ^ 2 * c₂ + 4 + M := ⟨_, rfl⟩
@@ -213,7 +213,7 @@ theorem existsAddBoundValuationIdentity (wt : kroneckerMapTraceEnd) (h0 : submod
       refine ⟨c + a + (W + q * 3 + (2 + e * c₁ + 1)), specialisesElim (g := (3 * (2 * B + 1) ^ 2) ^ j) k1Impl w1Impl l1 b1Impl (by positivity) hq he hc,
         fun A A2 y hy y' k₀ k _ _ i₀ kkImpl i' b N tb lb dbImpl hN hj => ?_⟩
       clear hc
-      obtain ⟨x, w, t, p, Q, countableAlgebraicNumbers, hQ⟩ := existsIsUnitFactorial_2 y hy b N tb dbImpl
+      obtain ⟨x, w, t, p, Q, argumentInProof_456, hQ⟩ := existsIsUnitFactorial_2 y hy b N tb dbImpl
       have d0 : (0 : ℝ) ≤ finrank ℚ k := Nat.cast_nonneg _
       have A1 : 1 ≤ A := by linarith
       have p2 : 2 ≤ A + finrank ℚ k := by linarith
@@ -228,11 +228,11 @@ theorem existsAddBoundValuationIdentity (wt : kroneckerMapTraceEnd) (h0 : submod
       have hToOverEqSpecIdentity : ∀ z : ℝ, 2 ≤ z → (W : ℝ) ≤ z ^ W := fun z h =>
         le_trans (by exact_mod_cast Nat.lt_two_pow_self.le) (pow_le_pow_left₀ zero_le_two h W)
       refine (la y y' x k₀ k b Q A (A ^ e) ((A ^ e) ^ c₁) (A ^ q) i₀ kkImpl i' (((dimInProof_2 D b y).2 tb).1 x w)
-        (TorCondition.matrixIdentity_28 w.2 ▸ TorCondition.yMemSubmoduleSubmodule tb.1.1) hQ (fun x' E _ ξ h h' => (idealMembership _ (A2.trans (le_self_pow₀ A1 (by omega))) x x' E ξ h h').resolve_left smImpl)
+        (TorCondition.matrixIdentity_28 w.2 ▸ TorCondition.yMemSubmoduleSubmodule tb.1.1) hQ (fun x' E _ ξ h h' => (argumentInProof_477 _ (A2.trans (le_self_pow₀ A1 (by omega))) x x' E ξ h h').resolve_left smImpl)
         A1 (by positivity) (by positivity) ?_ ?_).imp
           (fun h => ⟨b, N, tb, lb, dbImpl, hN.trans (pow_le_pow_right₀ A1 (by omega)), TorCondition.matrixIdentity_28 w.2 ▸ h⟩)
           fun h => prodLeProdPowLePowLeftLe h (fun _ => id) (add_le_add le_rfl (le_trans ?_ (pow_le_pow_right₀ (by linarith) (Nat.le_add_left _ _))))
-      · exact hq ▸ addLePow_3 A2 (le_trans (by exact_mod_cast countableAlgebraicNumbers) (powBoundInProof_68 (by positivity)
+      · exact hq ▸ addLePow_3 A2 (le_trans (by exact_mod_cast argumentInProof_456) (powBoundInProof_68 (by positivity)
           (addLePow_3 A2 hN (A2.trans_eq (pow_one A).symm)) κ)) (pow_zero A).ge
       · rw [he, pow_succ A, pow_add, pow_mul]
         have := hToOverEqSpecIdentity A A2
@@ -255,14 +255,14 @@ theorem existsAddBoundValuationIdentity (wt : kroneckerMapTraceEnd) (h0 : submod
   rwa [← TorCondition.arithmeticActionIdentity, inv_mul_cancel, TorCondition.arithmeticActionEqEval] at this
 
 open PureShimuraBounds MixedShimuraBounds in
-theorem detMatrixIdealMembership (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModSpanIdentityDerivation) (f1 : ThetaFunctions.hcoordEach) (t2 : T2Impl) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (pt : MatrixNatCastNatAbsTheory.SubmoduleCompletionContainsSpecial) : CasesZeroCondition_3 := fun detMatrix F S p differentiableOnGtEval idealMembership sz D R sd => by
+theorem detMatrixIdealMembership (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModSpanIdentityDerivation) (f1 : ThetaFunctions.hcoordEach) (t2 : T2Impl) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (pt : MatrixNatCastNatAbsTheory.SubmoduleCompletionContainsSpecial) : CasesZeroCondition_3 := fun detMatrix F S p differentiableOnGtEval argumentInProof_477 sz D R sd => by
   have g := p.grImpl.tosubmoduleCompletion
   have l : F R ≤ casesZero F R := powBoundInProof_28 (m := 1) (n := 99) g (by norm_num) R
   have analyticAtInProof := (rStrictBound g R).le.trans l
   have n := p.nm.nm D 3 R sd ⟨three_pos, dvd_rfl, le_trans (by norm_num) sd.1⟩
   obtain ⟨c, hc, h⟩ := existsAddBoundValuationIdentity a.wt a.h0 f1 x.lv x.addBound_3 x.dimInProof_3 x.dimInProof_2 x.mulVecLinArithmeticAction y.oneLtLog y.conj y.m0 y.k y.t1 t2 univPiFinset y.addBound_52 detMatrix (le_trans sd.1 analyticAtInProof)
     (MatrixNatCastNatAbsTheory.detBoundNatCastNatAbs (MatrixNatCastNatAbsTheory.ofNatLeNatCastNatAbs sd) analyticAtInProof) (PureShimura.AdelicGaloisAction.LeAddOneMapMonoTheory.polynomialIdentityEqIdeal x.addBound_3 F g p.red D R _ sd le_rfl) (pt F g differentiableOnGtEval D R _ sd le_rfl) (impOfNatLe_2 n.ζ l) (n.r.trans l) l l
-    (idealMembership D R sd) (sz D R sd)
+    (argumentInProof_477 D R sd) (sz D R sd)
   have b : 65536 ≤ R := sd.1
   exact h.up _ (hc.trans ((monotoneIterateOfIdLeLtAckRightLe_2 (n := 9 * 14) (by norm_num) _).trans ((powBoundInProof_22 g 14 _).trans
     ((Function.iterate_add_apply F 14 99 R).ge.trans (powBoundInProof_285 g (by omega))))))

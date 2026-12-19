@@ -57,9 +57,9 @@ theorem projIdentity {𝒦 : Set X} (h : SmulBoxSpanDisjointUnionRightData 𝒦)
   exact ⟨projMembership (h.projIdentitySmul hc) z, self, le, fun u hu => by linarith [last u hu, sq_nonneg (dist u (proj 𝒦 z))], last⟩
 theorem projectionToBase_congr {𝒦 : Set X} (h : SmulBoxSpanDisjointUnionRightData 𝒦) (hc : IsClosed 𝒦) {z z' : X} (e : ∀ u ∈ 𝒦, conePairing z u = conePairing z' u) :
     proj 𝒦 z = proj 𝒦 z' := by
-  obtain ⟨mem, self, -, -, isOpenMemTarget⟩ := projIdentity h hc z
+  obtain ⟨mem, self, -, -, argumentInProof_479⟩ := projIdentity h hc z
   obtain ⟨mem', self', -, -, valuationIff_2⟩ := projIdentity h hc z'
-  have h₁ := isOpenMemTarget _ mem'
+  have h₁ := argumentInProof_479 _ mem'
   have h₂ := valuationIff_2 _ mem
   rw [e _ mem', self', dist_comm] at h₁
   rw [← e _ mem, self] at h₂
@@ -118,9 +118,9 @@ theorem starIdentity {starIdentityIsClosed_2 starIdentityIsClosed_3 starIdentity
     (h₂ : SmulBoxSpanDisjointUnionRightData starIdentityIsClosed) (c₂ : IsClosed starIdentityIsClosed) (h : ∀ y ∈ starIdentityIsClosed, proj starIdentityIsClosed_3 y ∈ starIdentityIsClosed_2) (u : X) :
     radius (proj starIdentityIsClosed_3 u) ^ 2 + radius (proj starIdentityIsClosed u) ^ 2 ≤ radius u ^ 2 + radius (proj starIdentityIsClosed_2 u) ^ 2 := by
   have four := distBound_101 (h₁.projIdentitySmul c₁) u (proj starIdentityIsClosed u)
-  have isOpenMemTarget := pow_le_pow_left₀ dist_nonneg (distBound_14 (h₀.projIdentitySmul c₀) u (h _ (projMembership (h₂.projIdentitySmul c₂) u))) 2
+  have argumentInProof_479 := pow_le_pow_left₀ dist_nonneg (distBound_14 (h₀.projIdentitySmul c₀) u (h _ (projMembership (h₂.projIdentitySmul c₂) u))) 2
   rw [ILeSqrtOfSqLeTheory.distEqProj (h₁.projIdentitySmul c₁) h₁.smul, ILeSqrtOfSqLeTheory.distEqProj (h₂.projIdentitySmul c₂) h₂.smul] at four
-  rw [ILeSqrtOfSqLeTheory.distEqProj (h₀.projIdentitySmul c₀) h₀.smul] at isOpenMemTarget
+  rw [ILeSqrtOfSqLeTheory.distEqProj (h₀.projIdentitySmul c₀) h₀.smul] at argumentInProof_479
   linarith
 end Cone
 
@@ -383,12 +383,12 @@ theorem distLePow_16 (S : Subgroup mixedRenamingGroup) [Fintype S] (u : X) {N : 
   have e : {y : X | ∀ s ∈ S, s • y = y} = MulAction.fixedPoints S X :=
     Set.ext fun y => ⟨fun h s => h s.1 s.2, fun h s hs => h ⟨s, hs⟩⟩
   have cone := isClosedIdentity_2 (X := X) (S : Set mixedRenamingGroup)
-  have isOpenMemTarget := distBound_14 (cone.1.projIdentitySmul cone.2) u cone.1.zero
+  have argumentInProof_479 := distBound_14 (cone.1.projIdentitySmul cone.2) u cone.1.zero
   simp only [addIdentity_487, e]
   refine (distBound_76 (G := S) u n).trans ?_
   rw [Nat.cast_succ, ← e]
   gcongr
-  exact isOpenMemTarget
+  exact argumentInProof_479
 theorem existsDistProj {Z : MixedSampleSpace → Γ} (hZImpl : Loc Z) (u : X) {ε : ℝ} (hε : 0 < ε) (I₀ : Finset MixedAlphabetIndex) :
     ∃ I ⊇ I₀, ∀ I' ⊇ I, dist (proj {y : X | ∀ g : mixedRenamingGroup, moveVar g Z = Z → Renaming g.1 I' → g • y = y} u) (projFixedByStabilizer Z u) ≤ ε := by
   have cc : ∀ I : Finset MixedAlphabetIndex, IsClosedConvexNonempty {y : X | ∀ g : mixedRenamingGroup, moveVar g Z = Z → Renaming g.1 I → g • y = y} := fun I => by

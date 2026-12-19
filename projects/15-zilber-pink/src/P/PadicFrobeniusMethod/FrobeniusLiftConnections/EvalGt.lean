@@ -42,8 +42,8 @@ theorem addGt_90 (n : ℕ) : valuationLePow (fun h : FiniteDimensionalNumberFiel
   obtain ⟨s, s0, s1, s2⟩ := constantZeroNumberField_2 n k b X fd (by linarith) fun i => ⟨(hb i).1, (hb i).2.imp fun d e => ⟨e.1, by
     rintro _ (rfl | rfl)
     exacts [e.2.1, e.2.2]⟩⟩
-  obtain ⟨r, existsNumberFieldFinrank, tendstoGtAtTop, r1, r2, addBound⟩ := LieSubtypeCondition.subStrictBound (fun L _ _ => existsCountableFinBasis) k b s fd hX (fun i => (hb i).1) s0 s1 s2
-  exact ⟨r, existsNumberFieldFinrank, tendstoGtAtTop, r1, r2, fun p v => addBound p v.ν v.σ v.sumLeMul v.hp.1 (v.hp.2.trans_lt (inv_lt_one_of_one_lt₀ (Nat.one_lt_cast.2 v.hp.1.one_lt)))
+  obtain ⟨r, argumentInProof_468, tendstoGtAtTop, r1, r2, addBound⟩ := LieSubtypeCondition.subStrictBound (fun L _ _ => existsCountableFinBasis) k b s fd hX (fun i => (hb i).1) s0 s1 s2
+  exact ⟨r, argumentInProof_468, tendstoGtAtTop, r1, r2, fun p v => addBound p v.ν v.σ v.sumLeMul v.hp.1 (v.hp.2.trans_lt (inv_lt_one_of_one_lt₀ (Nat.one_lt_cast.2 v.hp.1.one_lt)))
     fun a => (v.fr a).2⟩
 
 theorem powGt_59 (d J : ℕ) : valuationLePow (fun h : MatrixConditionSubringCondition => h d J) ((2 * d + 2 * (J + 1) ^ d + 6) * ((J + 1) ^ d + 1)) := fun X τ φ P a b e g i j => by
@@ -186,21 +186,21 @@ theorem evalGtBound (sl : NumberFieldCardCondition_11) (s : submoduleInProof_7) 
   rw [v3, List.map_map] at u4
   rw [List.length_map] at v1
   have argumentInProof_399 : ∀ p ∈ w, s.H.wt p.1 ≠ 0 := fun p k => v2 _ (List.mem_map_of_mem k)
-  have existsCastSubmatrix : ∀ a, a ∈ continuousLinearMapProj_3 s Λ ↔ a ∈ Submodule.pi {i | s.H.wt i ∉ Λ} fun _ => (⊥ : Submodule ℂ ℂ) := fun a =>
+  have argumentInProof_466 : ∀ a, a ∈ continuousLinearMapProj_3 s Λ ↔ a ∈ Submodule.pi {i | s.H.wt i ∉ Λ} fun _ => (⊥ : Submodule ℂ ℂ) := fun a =>
     forall_congr' fun i => not_imp_comm
   obtain ⟨b, k', k1Impl, k2Impl, k3, k4, k5⟩ := hc w {i | s.H.wt i ∉ Λ} (v1.trans_le u1) (fun q => M q.1 q.2) k _ fd
     (hX.trans (le_self_pow₀ (by linarith) a0.ne')) (fun q => m1 _ _) ⟨z, (subalgebraIffMul _ _ _ _ _ _).2
       ⟨fun i j h => (mul_eq_zero.1 ((diagonal_mul d _ i j).symm.trans ((congrFun₂ u4 i j).symm.trans (f i j h)))).resolve_left (d0 i),
         fun i h j => (mul_eq_zero.1 ((diagonal_mul d _ i j).symm.trans (by
           rw [← mul_assoc, show diagonal d * derivMemW s.H w z = q from u4.symm]
-          exact (existsCastSubmatrix _).1 ((e fun r => M r j).2 fun l => funext fun r => congrFun₂ (prodEqMul l) r j) i h))).resolve_left (d0 i)⟩⟩
+          exact (argumentInProof_466 _).1 ((e fun r => M r j).2 fun l => funext fun r => congrFun₂ (prodEqMul l) r j) i h))).resolve_left (d0 i)⟩⟩
   rw [subalgebraIffMul] at k5
-  have bkImpl : ∀ v, (∀ l, L l *ᵥ v = 0) → derivMemW s.H w b *ᵥ v ∈ continuousLinearMapProj_3 s Λ := fun v h => (existsCastSubmatrix _).2 fun i a => by
+  have bkImpl : ∀ v, (∀ l, L l *ᵥ v = 0) → derivMemW s.H w b *ᵥ v ∈ continuousLinearMapProj_3 s Λ := fun v h => (argumentInProof_466 _).2 fun i a => by
     rw [← maxLeMaxRightMap v h, mulVec_mulVec]
     exact (Submodule.mem_bot ℂ).2 (Finset.sum_eq_zero (s := .univ) fun j _ => mul_eq_zero_of_left (k5.2 i a j) (v j))
   refine ⟨k', b, k1Impl, k2Impl, k3.trans (Nat.mul_le_mul_right _ (Nat.le_mul_self _)),
     fun i => ⟨(k4 i).1, addSubgroupInProof_12.mono (k4 i).2 (Real.exp_le_exp.2 (by
       rw [← pow_mul]; exact pow_le_pow_left₀ (by linarith) (le_add_of_nonneg_left (Nat.cast_nonneg _)) _))⟩,
-    _, prodMemSubmodule _ w argumentInProof_399 _ b fun i => Subring.subset_closure ⟨i, rfl⟩, k5.1, fun v => ⟨fun h => (e v).1 ((existsCastSubmatrix _).2 (wMembership_12 (R.1 q m).1.1
-      (R.1 _ (prodMemSubmodule _ w argumentInProof_399 ⊤ b fun _ => trivial)).1.1 _ (fun v a => (existsCastSubmatrix _).1 (bkImpl v ((e v).1 ((existsCastSubmatrix _).2 a)))) v ((existsCastSubmatrix _).1 h))), bkImpl v⟩⟩
+    _, prodMemSubmodule _ w argumentInProof_399 _ b fun i => Subring.subset_closure ⟨i, rfl⟩, k5.1, fun v => ⟨fun h => (e v).1 ((argumentInProof_466 _).2 (wMembership_12 (R.1 q m).1.1
+      (R.1 _ (prodMemSubmodule _ w argumentInProof_399 ⊤ b fun _ => trivial)).1.1 _ (fun v a => (argumentInProof_466 _).1 (bkImpl v ((e v).1 ((argumentInProof_466 _).2 a)))) v ((argumentInProof_466 _).1 h))), bkImpl v⟩⟩
 end PureShimuraBounds.EffectiveWitnesses.EvalMonomialProdPUnitTheory

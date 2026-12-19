@@ -106,8 +106,8 @@ theorem existsMonicNatDegree {S : Set (ι → Matrix m m ℂ)} (cl : IsClosed S)
     exact ((Finset.single_le_sum (f := fun a => ‖X j a b‖ ^ 2) (fun _ _ => by positivity) (Finset.mem_univ a)).trans
       (Finset.single_le_sum (f := fun b => ∑ a, ‖X j a b‖ ^ 2) (fun _ _ => by positivity) (Finset.mem_univ b))).trans
       (Finset.single_le_sum (f := fun j => ∑ b, ∑ a, ‖X j a b‖ ^ 2) (fun _ _ => by positivity) (Finset.mem_univ j))
-  obtain ⟨X, hX, aevalEqZero⟩ := cp.exists_isMinOn ⟨X₀, h0, le_refl (matrixInProof X₀ X₀)⟩ addBound_2.continuousOn
-  have mn' : ∀ Y ∈ S, matrixInProof X X ≤ matrixInProof Y Y := fun Y y => (le_total (matrixInProof Y Y) (matrixInProof X₀ X₀)).elim (fun l => aevalEqZero ⟨y, l⟩) hX.2.trans
+  obtain ⟨X, hX, argumentInProof_447⟩ := cp.exists_isMinOn ⟨X₀, h0, le_refl (matrixInProof X₀ X₀)⟩ addBound_2.continuousOn
+  have mn' : ∀ Y ∈ S, matrixInProof X X ≤ matrixInProof Y Y := fun Y y => (le_total (matrixInProof Y Y) (matrixInProof X₀ X₀)).elim (fun l => argumentInProof_447 ⟨y, l⟩) hX.2.trans
   have k : ∀ N : Matrix m m ℂ, N * N = 0 → (N * ∑ j, (X j * (X j)ᴴ - (X j)ᴴ * X j)).trace.re = 0 := fun N n => by
     obtain ⟨A, hA⟩ : ∃ A, A = fun j => N * X j - X j * N := ⟨_, rfl⟩
     obtain ⟨B, hB⟩ : ∃ B, B = fun j => -(N * X j * N) := ⟨_, rfl⟩

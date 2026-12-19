@@ -73,10 +73,10 @@ theorem selBase (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (fi
   obtain ⟨b, g⟩ := finrankPosTransLe.2 a
   refine ⟨b, fun x k hk cm => ?_⟩
   have ex := (addBound_3 D _ x (submoduleSpanInduction (subDep_2 cm.1))).1
-  have totalDegreeIffEval := Nat.find_spec ex
-  have aevalEqZero := fun N' => Nat.find_min' ex (m := N')
-  generalize Nat.find ex = N at totalDegreeIffEval aevalEqZero
-  refine ⟨N, ⟨_, subDep_2 cm.1, (subDep_2 cm.1).2.1, totalDegreeIffEval⟩, g _ _ ?_⟩
+  have argumentInProof_518 := Nat.find_spec ex
+  have argumentInProof_447 := fun N' => Nat.find_min' ex (m := N')
+  generalize Nat.find ex = N at argumentInProof_518 argumentInProof_447
+  refine ⟨N, ⟨_, subDep_2 cm.1, (subDep_2 cm.1).2.1, argumentInProof_518⟩, g _ _ ?_⟩
   have mvPolynomialInProof_12 : {a | ∃ σ i, prodMemF x σ i = a} = (fun q : MatrixMvPolynomialCondition D.n ℂ × Fin D.n => q.1 q.2) ''
       (Set.range (prodMemF x) ×ˢ Set.univ) := Set.ext fun a => by simp
   have submoduleZMod_11 := (rangeLePow_2 cm).1.prod (Set.finite_univ (α := Fin D.n))
@@ -87,7 +87,7 @@ theorem selBase (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (fi
     ((Set.ncard_union_le _ _).trans (Nat.add_le_add_left ((congrArg Set.ncard mvPolynomialInProof_12).trans_le ((Set.ncard_image_le submoduleZMod_11).trans
       (Set.ncard_prod.trans_le (Nat.mul_le_mul (rangeLePow_2 cm).2 (by simp))))) _))
     (fun σ a m => m.imp (SpecialPointFrobenius.onePointSubfield_5 σ) fun ⟨ρ, i, e⟩ => ⟨ρ.trans σ, i, congrArg σ e⟩)
-    (u0.mvPolynomialNeAeval_2 (factorialIdentity_11 cm totalDegreeIffEval) (((dvd_mul_right _ _).mul_right _).mul_right N) sumSubDistribSubEqAddNegGt (mul_pos C0 totalDegreeIffEval.1))
+    (u0.mvPolynomialNeAeval_2 (factorialIdentity_11 cm argumentInProof_518) (((dvd_mul_right _ _).mul_right _).mul_right N) sumSubDistribSubEqAddNegGt (mul_pos C0 argumentInProof_518.1))
   have submoduleMatrix_6 := subset_adjoin ℚ (f.rootSet ℂ ∪ {a | ∃ σ i, prodMemF x σ i = a})
   generalize adjoin ℚ (f.rootSet ℂ ∪ {a | ∃ σ i, prodMemF x σ i = a}) = K at *
   have cardBound_4 : ∀ i, comapIdentity x i ∈ K := fun i => (congrArg (· ∈ K) (inv_mul_cancel_left₀ I_ne_zero _)).mp
@@ -97,7 +97,7 @@ theorem selBase (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (fi
     have e := (S.C D).ex 3 v.σ three_pos dvd_rfl (h.2.aevalEqU _ (submoduleMatrix_6 (.inl f3Impl)))
     (e.1 x cm.1).imp fun x' m => And.intro (e.2 _ _ _ m.choose_spec.1 m.choose_spec.2)
       (fr p v x _ (not_le.1 fun z => t ((v.hp.1.dvd_factorial.2 z).mul_left 6)) h.2.1 (h.2.aevalEqU _ (submoduleMatrix_6 (.inl hPrimeIdentity))) cm
-        (idealMemAdjoin cm totalDegreeIffEval v (fun z => t (z.mul_right _)) (fun z => h.1 (((Int.natCast_dvd.1 z).mul_left _).trans sumSubDistribSubEqAddNegGt)) K
+        (idealMemAdjoin cm argumentInProof_518 v (fun z => t (z.mul_right _)) (fun z => h.1 (((Int.natCast_dvd.1 z).mul_left _).trans sumSubDistribSubEqAddNegGt)) K
           (submoduleMatrix_6 (.inl infinitePlaceInProof_42)) cardBound_4 h.2).choose_spec x' _ m.choose_spec.1)
   obtain ⟨p, p', v, v', pp, h, h', e, le⟩ := two k hk.2.1
   obtain ⟨_, cjImpl, α, ⟨j, hα⟩, rfl, fα⟩ := step p v h
@@ -137,10 +137,10 @@ theorem selBase (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (fi
     (κ := fun a => Classical.epsilon fun k : ℤ => v.ν a = v.ν p ^ k) fun a z => wt (mulIdentity_400 cm.1 (.refl ℂ)) valuationBound_23
       fun u k u0 _ u1 primrecGtUnpair => zpow_right_injective₀ (v.ν.pos (Nat.cast_ne_zero.2 v.hp.1.ne_zero)) (SpecialPointFrobenius.valuationLePow_4 v).ne
         ((fα u k a u0 primrecGtUnpair u1).symm.trans (Classical.epsilon_spec (p := fun k : ℤ => v.ν a = v.ν p ^ k) ⟨k, fα u k a u0 primrecGtUnpair u1⟩))
-  obtain ⟨N', n1, n2Impl⟩ := den cm totalDegreeIffEval (((v.hp.1.coprime_iff_not_dvd.2 fun z => h.1 (z.mul_left _)).mul_left
+  obtain ⟨N', n1, n2Impl⟩ := den cm argumentInProof_518 (((v.hp.1.coprime_iff_not_dvd.2 fun z => h.1 (z.mul_left _)).mul_left
     (v'.hp.1.coprime_iff_not_dvd.2 fun z => h'.1 (z.mul_left _))).symm) subalgebraInProof_4 (by rw [homogeneousComponentEqBind, ← matrixMapSmulEq]; exact E2)
   have := hk.2.1
-  exact nm _ _ _ _ finrank_pos totalDegreeIffEval.1 ((aevalEqZero N' n2Impl).trans n1) E1Impl le
+  exact nm _ _ _ _ finrank_pos argumentInProof_518.1 ((argumentInProof_447 N' n2Impl).trans n1) E1Impl le
 
 theorem existsMvPolynomialMonic {D : Dt} (C : D.BaseBaseIsAlgebraicYData) {k y} (h : C.subalgebraInProof k y) : ∃ η, C.DerivationMvPolynomialCondition k y η := by
   obtain ⟨j, a : C.θ 3 y j ≠ 0⟩ := Function.ne_iff.1 ((C.base 3 three_pos dvd_rfl).1.model.ne y h.1)

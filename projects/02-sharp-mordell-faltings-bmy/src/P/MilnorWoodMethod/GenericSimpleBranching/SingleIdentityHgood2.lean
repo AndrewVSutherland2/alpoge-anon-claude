@@ -8,11 +8,11 @@ open scoped LaurentSeries
 namespace Arithmetic.MilnorWood.PointedCurveAlgebra
 open PointedCurveNormalForms
 
-theorem notNotInPrime (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) {g : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g} (hg : 0 < g) (hC : C.IsAdmissibleImpl)
+theorem notNotInPrime (argumentInProof_466 : IsAdmissibleSubalgebraCondition) {g : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g} (hg : 0 < g) (hC : C.IsAdmissibleImpl)
     (hn : IsIntegrallyClosed C.ring) : ¬ C.notInPrime := by
   rintro ⟨T, hT, hpowImpl⟩
-  have hOrderDistinct := existsCastSubmatrix.1 g C hC
-  obtain ⟨B, -, hB, -, -, -, hBA⟩ := (existsCastSubmatrix.2 C.ring g hOrderDistinct).2.2.2
+  have hOrderDistinct := argumentInProof_466.1 g C hC
+  obtain ⟨B, -, hB, -, -, -, hBA⟩ := (argumentInProof_466.2 C.ring g hOrderDistinct).2.2.2
   have hint : IsIntegral C.ring T :=
     IsIntegral.of_pow (n := 2 * g) (by omega) (isIntegral_algebraMap (x := (⟨_, hpowImpl _ le_rfl⟩ : C.ring)))
   have hmem : T ∈ C.ring := hBA.1 hn ▸ (hB T).2 ⟨hint, _, hpowImpl _ le_rfl, pow_ne_zero _ hT.lamNeZero,
@@ -24,7 +24,7 @@ theorem notNotInPrime (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) {g
   exact hg.ne (Nat.cast_injective (R := ℕ∞) h)
 
 theorem singleIdentityHgood : ArithmeticCondition_172 := by
-  intro cl existsCastSubmatrix pf mm subInProof_11 mapDomainEqDegree g R _ _ _ _ C hg hC hs
+  intro cl argumentInProof_466 pf mm subInProof_11 argumentInProof_483 g R _ _ _ _ C hg hC hs
   have hd : (4 * g + 3) + 2 + 1 = 2 * g + (2 * g + 6) := by ring
   obtain ⟨a, h, hh, hgood⟩ := subInProof_11 g (2 * g + 6) ((4 * g + 3) + 2) R C hC hs le_rfl hd
   refine ⟨h, hh, fun n X _ U ρ ψ θ hρ relsInProof hU hmodImpl => ?_⟩
@@ -39,7 +39,7 @@ theorem singleIdentityHgood : ArithmeticCondition_172 := by
     obtain ⟨φ, hφ, -⟩ := cl.logBound_8 (hvalImpl x) (k := 2 * g + 6) (by omega) fun j => a j
     obtain ⟨f, hf, -⟩ := cl.logBound_8 (hvalImpl x) (k := 2 * g + 6 + 1) (by omega) 0
     exact hgood (ρ x) φ f (y x) (relsInProof x) hφ (onePoint_33 x φ f hφ (hf.trans (shiftEqA _ _)))
-  refine mapDomainEqDegree n (2 * g + 6) (4 * g + 3) X U y ψ θ (by omega) (by omega) hU
+  refine argumentInProof_483 n (2 * g + 6) (4 * g + 3) X U y ψ θ (by omega) (by omega) hU
     ((continuous_pi hy₁).prodMk (continuous_pi hy₂)) hyg fun σ hσ => ?_
   have hmm := fun N e C' hm hb => mm g (2 * g + 6) ((4 * g + 3) + 2) N e ((fun x => C.map (ρ x)) ∘ σ) C'
     (fun j => a j) (y ∘ σ) (by omega) hd hm hb fun s => ⟨hvalImpl _, hyg _, onePoint_33 _⟩
@@ -51,7 +51,7 @@ theorem singleIdentityHgood : ArithmeticCondition_172 := by
     obtain ⟨N, C', hm, hn⟩ := hIcoMembership h₀
     obtain ⟨r, hr, -, hvImpl, -⟩ := hm.2
     obtain ⟨u, hu, hc, hn'⟩ := hmm N 0 C' hm
-      (notNotInPrime existsCastSubmatrix hg (hvImpl 0 (mem_ball_self hr)).2 hn)
+      (notNotInPrime argumentInProof_466 hg (hvImpl 0 (mem_ball_self hr)).2 hn)
     exact ⟨N, u, by simpa using hu, hc, hn'.2 hn⟩
 
 end Arithmetic.MilnorWood.PointedCurveAlgebra

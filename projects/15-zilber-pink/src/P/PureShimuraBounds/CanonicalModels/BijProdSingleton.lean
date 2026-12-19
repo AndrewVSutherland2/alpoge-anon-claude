@@ -38,7 +38,7 @@ theorem memInProof_2 (ch : PureShimura.N.EqvSymCondition) (addBound_2 : Monodrom
       funext fun i => (h i).symm.trans (mul_comm _ _)⟩
   have hs : ∀ {P : MvPolynomial (Fin r) ℂ} {j} (t : ℂ) v, P.IsHomogeneous j → eval (t • v) P = eval v P * t ^ j :=
     fun {P _} t v h => (congrArg (eval · P) (funext fun i => mul_comm _ _)).trans (mvPolynomialIdentity_19 v t h)
-  have rangeMeasure : ∀ a : D.IsCompactIndLinearIndependentYData, ∃ Θ, a.Ext M (fun y i => u i y) (T₀.image ({·})) Θ ∧ ∀ x ∈ a.K, ∀ z, (∀ j, 0 ≤ (z j).im) → ∃ y,
+  have argumentInProof_501 : ∀ a : D.IsCompactIndLinearIndependentYData, ∃ Θ, a.Ext M (fun y i => u i y) (T₀.image ({·})) Θ ∧ ∀ x ∈ a.K, ∀ z, (∀ j, 0 ≤ (z j).im) → ∃ y,
       D.subringInProof_7 (a.subringExt z) x y ∧ ∀ i, Θ (fun j => ex (z j / (2 * M)), D.co D.y₀ x) i * D.castGt (D.e2 (a.subringExt z)) x ^ w = u i y :=
     fun a => by
       obtain ⟨η, hValuePos_3, O, oneMemPow, powBoundInProof, oneBound, T⟩ := matrixInProof_30 D M a _ M0 a.existsValuationSubringAlgebraMap.1 a.existsValuationSubringAlgebraMap.2
@@ -53,7 +53,7 @@ theorem memInProof_2 (ch : PureShimura.N.EqvSymCondition) (addBound_2 : Monodrom
       exact (Finset.prod_singleton _ _).trans (t3Impl i (valuationLePow D _ _ argumentInProof_399 (hb i b)) p (constantCoeffEqAdd m) z)
   refine ⟨fun i => (u1 i).1, ⟨_, argumentInProof_399, primeInProof⟩, ⟨ne, fun y m => (hc y m).elim fun i a => ⟨_, Finset.mem_image_of_mem _ a.1,
     (Finset.prod_singleton _ _).trans_ne a.2⟩, fun z _ ⟨_, a, b⟩ h => ?_⟩, fun y m y' m' => ⟨fun ⟨t, t0, p⟩ => by_contra fun n => ?_, ?_⟩, fun y ⟨a, b, _⟩ t h i => ?_,
-    fun a => (rangeMeasure a).imp fun _ h => h.1, (comapIffValuation D M M0 M3Impl).imp fun 𝒞 h => ⟨h.1, h.2.1, fun a m => (rangeMeasure a).imp fun Θ b =>
+    fun a => (argumentInProof_501 a).imp fun _ h => h.1, (comapIffValuation D M M0 M3Impl).imp fun 𝒞 h => ⟨h.1, h.2.1, fun a m => (argumentInProof_501 a).imp fun Θ b =>
       ⟨b.1, ?_⟩⟩⟩
   · obtain ⟨i, i1Impl, rfl⟩ := Finset.mem_image.1 a
     rw [Finset.prod_singleton, ← norm_pos_iff] at b

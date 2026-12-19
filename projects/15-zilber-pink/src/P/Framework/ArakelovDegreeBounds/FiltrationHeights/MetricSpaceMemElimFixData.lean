@@ -108,7 +108,7 @@ theorem univLeCard_6 {β : Type} [Fintype β] [DecidableEq β] [Nonempty β]
     ∃ y ∈ 𝓕, (∀ z ∈ 𝓕, Ψ .univ z ≤ Ψ .univ y + ε) ∧ ∃ q ∈ MulAction.fixedPoints (renamingGroup MixedAlphabetIndex) X,
       dist (π y) q ^ 2 ≤ Fintype.card β * (2 * a / Λ + 8 * √(ε / Λ)) ^ 2 := by
   obtain ⟨y, hy⟩ := (matrixInProof_170 .univ).existsExistsLtOfLtCsSupImage ne hε
-  have isOpenMemTarget : ∀ i, dist (π y) (proj (aIdentity_16 X (coordinatePartition ((Finset.univ.erase i).biUnion I))) (π y)) ≤
+  have argumentInProof_479 : ∀ i, dist (π y) (proj (aIdentity_16 X (coordinatePartition ((Finset.univ.erase i).biUnion I))) (π y)) ≤
       2 * a / Λ + 8 * √(ε / Λ) := fun i => by
     obtain ⟨y', hy'⟩ := (matrixInProof_170 (Finset.univ.erase i)).existsExistsLtOfLtCsSupImage ne hε
     have orbit := distLeR_5 fix (coordinatePartition ((Finset.univ.erase i).biUnion I)) (π y')
@@ -122,7 +122,7 @@ theorem univLeCard_6 {β : Type} [Fintype β] [DecidableEq β] [Nonempty β]
     exact projMemAIdentity fix _ _
   have mvPolynomialSubring := distBound_254 fix (fun i => (Finset.univ.erase i).biUnion I) (π y) Finset.univ_nonempty
   rw [univEqEmpty hI] at mvPolynomialSubring
-  refine mvPolynomialSubring.trans ((Finset.sum_le_sum fun i _ => pow_le_pow_left₀ dist_nonneg (isOpenMemTarget i) 2).trans ?_)
+  refine mvPolynomialSubring.trans ((Finset.sum_le_sum fun i _ => pow_le_pow_left₀ dist_nonneg (argumentInProof_479 i) 2).trans ?_)
   simp
 
 end CastRingHomSeparableCondition

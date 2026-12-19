@@ -87,8 +87,8 @@ def SubringCharZeroCondition_5 : Prop := ∀ g M m n, subringInProof g M → ∀
   (∀ i, AnalyticOnNhdPolynomialCondition r y fun u => (β u).2 i) ∧ ∀ l : ℕ, 0 < l → ∀ a,
     AnalyticOnNhdPolynomialCondition r y (fun u => detNeAlgebraMap l c₀ (linearIndependentIff (β u)) a) ∧ AnalyticOnNhdPolynomialCondition r y fun u => detNeAlgebraMap l c₀ (spanIff (β u)) a
 def SubringCharZeroCondition_2 : Prop := ∀ g M m n, subringInProof g M → ∀ (L : Type) [Field L] [CharZero L] [IsAlgClosed L] (I : CardZModCondition g M m) c₀ t τ τ' S X Z (T : Fin (n + 1) → L) ξ ev N
-  (Y : ℕ) J 𝒮 Γ ρ r y k β mapsToIdentity R, CardSubMembershipCondition I c₀ t τ τ' S X Z T ξ ev N → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ →
-  MvPolynomialSubgroupIndKroneckerData (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ ρ Y r y k β mapsToIdentity R → ∀ i, (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) →
+  (Y : ℕ) J 𝒮 Γ ρ r y k β argumentInProof_484 R, CardSubMembershipCondition I c₀ t τ τ' S X Z T ξ ev N → MvPolynomialSubmoduleSubgroupData I c₀ T ξ Y J 𝒮 Γ ρ →
+  MvPolynomialSubgroupIndKroneckerData (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ ρ Y r y k β argumentInProof_484 R → ∀ i, (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) →
   (t.isLeft → ∃ κ ∈ adjoinLeSubmodule g M, CoreCondition 32 κ.1 1 ∧ ∃ b, spanBound M (sym b) c₀ ≠ 0 ∧ subfieldInProof_3 (fun u => symSubmatrix false (β i u).1) b ∧
     subfieldInProof_3 (fun u => symSubmatrix true (β i u).1) (submoduleInProof_13 κ b)) ∧ (t.isRight → ρ false (R i) ≠ 1)
 def LamSubgroupCondition : Prop := ∀ (G Ω : Type) [Group G] [Finite Ω] (π : G → Ω) (lam : G → Prop) (B : Set Ω) (K c : ℕ)

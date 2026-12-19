@@ -14,15 +14,15 @@ theorem normIff_12 {p g : ℕ} [Fact p.Prime] {ι : AlgebraicNumbers →+* Padic
     simp only [nsmul_eq_mul]
     push_cast
     exact ⟨fun h => by linarith, fun h => by linarith⟩
-  have isOpenMemTarget (b b' : toLexInProof (Fin g) 8) (t) : SpanBoundArithmeticActionCondition.up b' = SpanBoundArithmeticActionCondition.up b + 2 • t ↔ 4 • (mvPolynomialEqAeval b' - mvPolynomialEqAeval b) = weierstrassPIdentity t := by
+  have argumentInProof_479 (b b' : toLexInProof (Fin g) 8) (t) : SpanBoundArithmeticActionCondition.up b' = SpanBoundArithmeticActionCondition.up b + 2 • t ↔ 4 • (mvPolynomialEqAeval b' - mvPolynomialEqAeval b) = weierstrassPIdentity t := by
     simp only [Prod.ext_iff, funext_iff]
     exact and_congr (forall_congr' fun i => one _ _ _) (forall_congr' fun i => one _ _ _)
   refine ⟨fun h b => ?_, fun h a b => ?_⟩
   · obtain ⟨a, ha⟩ := Finite.exists_max fun a => ‖ι (y a)‖
     obtain ⟨c, t, q, z, le⟩ := h a b
-    exact ⟨c, ⟨t, (isOpenMemTarget b c t).1 q⟩, z, fun a' => (ha a').trans le⟩
+    exact ⟨c, ⟨t, (argumentInProof_479 b c t).1 q⟩, z, fun a' => (ha a').trans le⟩
   · obtain ⟨c, ⟨t, q⟩, z, le⟩ := h b
-    exact ⟨c, t, (isOpenMemTarget b c t).2 q, z, le a⟩
+    exact ⟨c, t, (argumentInProof_479 b c t).2 q, z, le a⟩
 
 theorem AlgebraicNumbersChartOpensComplex.abelianVarietyIff_2 {K : snocLast} [NumberField K] {A : GaloisIsCommMonObjOfIsProperOfTheory.OverSpecGrpGaloisData K} {e : AlgebraicNumbers →+* ℂ} {g k : ℕ}
     (F : AlgebraicNumbersChartOpensComplex A e g) {Ω} {y : toLexInProof (Fin g) 8 → AlgebraicNumbers} (k₀ : k ≠ 0) (cover : ValuationSubringRegularOnCondition F.exp.ker Ω k)
@@ -46,16 +46,16 @@ theorem AlgebraicNumbersChartOpensComplex.abelianVarietyIff_2 {K : snocLast} [Nu
   have point (c : toLexInProof (Fin g) 8) : existsEncArr (natDegreeEqEval c) = mvPolynomialEqAeval c := by ext <;> simp [mvPolynomialEqAeval, existsEncArr, natDegreeEqEval]
   have value (c) : κ * e (y c) = X.c * e (X.θ (natDegreeEqEval c)) := (congrFun hy c).symm.trans (point c ▸ X.minpolyIdentity.polynomialMvPolynomial (natDegreeEqEval c) :)
   have c₀ : X.c ≠ 0 := (algebraicNumbersNeZero X.minpolyIdentity 0).elim fun _ => left_ne_zero_of_mul
-  have isOpenMemTarget (c c' : toLexInProof (Fin g) 8) : 4 • (natDegreeEqEval c' - natDegreeEqEval c) ∈ ChartsAndUniformization.submoduleInProof_19 _ ↔ ∃ l, 4 • (mvPolynomialEqAeval c' - mvPolynomialEqAeval c) = weierstrassPIdentity l := by
+  have argumentInProof_479 (c c' : toLexInProof (Fin g) 8) : 4 • (natDegreeEqEval c' - natDegreeEqEval c) ∈ ChartsAndUniformization.submoduleInProof_19 _ ↔ ∃ l, 4 • (mvPolynomialEqAeval c' - mvPolynomialEqAeval c) = weierstrassPIdentity l := by
     rw [PadicAlgClRingAutTheory.submoduleIff_7, show existsEncArr (4 • (natDegreeEqEval c' - natDegreeEqEval c)) = 4 • (mvPolynomialEqAeval c' - mvPolynomialEqAeval c) by ext <;> simp [mvPolynomialEqAeval, existsEncArr, natDegreeEqEval]]
   have natDegreeBound (E : GaloisIsCommMonObjOfIsProperOfTheory.RankMatrixCondition w) (m : ℕ) : GaloisIsCommMonObjOfIsProperOfTheory.Dv w m ↔ E.p ∣ m :=
     (RankMatrixCondition.valuationIff_4 ⟨E.p, E.e, E.above⟩ _).trans Int.natCast_dvd_natCast
   have key (E : GaloisIsCommMonObjOfIsProperOfTheory.RankMatrixCondition w) := iffPrimeOut (ι := E.e) b (fun q => odd ((natDegreeBound E 2).2 q.dvd)) (r := 8)
     (by decide) dvd_rfl
   refine ⟨fun h E => ?_, fun h γ ⟨E, f⟩ m R o => (key E).2 ⟨(h E).2, fun c => ((h E).1 c).imp fun c' q =>
-    ⟨(isOpenMemTarget c c').2 q.1, normDistinct _ infinitePlaceInProof value q.2⟩⟩ γ f m R fun d => o ((natDegreeBound E m).2 d)⟩
+    ⟨(argumentInProof_479 c c').2 q.1, normDistinct _ infinitePlaceInProof value q.2⟩⟩ γ f m R fun d => o ((natDegreeBound E m).2 d)⟩
   obtain ⟨four, valuationDistinct_8⟩ := (key E).1 fun γ f m R o => h γ ⟨E, f⟩ m R fun d => o ((natDegreeBound E m).1 d)
   exact ⟨fun c => (valuationDistinct_8 c).imp fun c' q =>
-    ⟨(isOpenMemTarget c c').1 q.1, normDistinct E.e c₀ (fun a => (value a).symm) q.2⟩, four⟩
+    ⟨(argumentInProof_479 c c').1 q.1, normDistinct E.e c₀ (fun a => (value a).symm) q.2⟩, four⟩
 
 end ExplicitAbelianVarieties

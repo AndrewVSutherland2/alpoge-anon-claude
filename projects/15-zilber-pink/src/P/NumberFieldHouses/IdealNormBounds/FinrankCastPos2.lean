@@ -155,15 +155,15 @@ theorem finrankCastPos_7 : NumberFieldAbcStatementCondition_3 := by
     fun v hvImpl => valuationLtOne_193 hAddNeZero_4 v hvImpl
   have hUnionIdentity_2 := (hfX.union hAlgebraMapEqAeval_2).subset hsub
   have hT := heightOneSpectrumLeLogHeight_2 hu0
-  have mapDomainEqDegree : ((totalWeight F : ℕ) : ℝ) = finrank ℚ F := by exact_mod_cast totalWeight_eq_finrank F
+  have argumentInProof_483 : ((totalWeight F : ℕ) : ℝ) = finrank ℚ F := by exact_mod_cast totalWeight_eq_finrank F
   have hh1Impl : logHeight₁ (1 + X) ≤ finrank ℚ F * Real.log 2 + logHeight₁ X := by
     have := logHeight₁_add_le (1 : F) X
-    rw [logHeight₁_one, mapDomainEqDegree] at this
+    rw [logHeight₁_one, argumentInProof_483] at this
     linarith
   have hh2Impl : logHeight₁ (2 : F) ≤ finrank ℚ F * Real.log 2 := by
     have e : (2 : F) = 1 + 1 := by norm_num
     have := logHeight₁_add_le (1 : F) 1
-    rw [logHeight₁_one, mapDomainEqDegree] at this
+    rw [logHeight₁_one, argumentInProof_483] at this
     rw [e]
     linarith
   have hAevalNeRightNeZeroOfMul_2 := logHeight₁_mul_le (2 : F) (1 + X)

@@ -122,12 +122,12 @@ theorem StarIdentityConstantCoeffCondition.hminImpl [Algebra K k] [IsAlgClosed k
   let Z : LieSubalgebra K (nonUnitalNonAssocRingLeftDistrib h K) := U'.normalizer ⊓ ⟨LinearMap.ker (matrixInProof_158 c K a).mulVecLin, fun {x y} p q =>
     (h.arithmeticEqMvPolynomial a x y).trans (by rw [show matrixInProof_158 c K a *ᵥ x = 0 from p, show matrixInProof_158 c K a *ᵥ y = 0 from q, matrixIdentity_243, map_zero, mulVec_zero, add_zero]; exact zero_mulVec _)⟩
   have posOfNeZero : a ∈ Z := ⟨(mem_normalizer_iff U' a).2 st, h.fderivIdentity_5 a⟩
-  obtain ⟨x, subringInProof_101, aevalEqZero⟩ : ∃ x ∈ Z, ∀ y ∈ Z, finrank K (engel K x) ≤ finrank K (engel K y) :=
+  obtain ⟨x, subringInProof_101, argumentInProof_447⟩ : ∃ x ∈ Z, ∀ y ∈ Z, finrank K (engel K x) ≤ finrank K (engel K y) :=
     ⟨_, Function.argminOn_mem (fun x : nonUnitalNonAssocRingLeftDistrib h K => finrank K (engel K x)) Z ⟨a, posOfNeZero⟩, fun y p =>
       Function.argminOn_le (fun x : nonUnitalNonAssocRingLeftDistrib h K => finrank K (engel K x)) _ p⟩
   have xU := (mem_normalizer_iff U' x).1 subringInProof_101.1
   have xa : matrixInProof_158 c K x *ᵥ a = 0 := h.equivPerm subringInProof_101.2
-  have en := engelBound Z subringInProof_101 aevalEqZero
+  have en := engelBound Z subringInProof_101 argumentInProof_447
   have placeInProof_3 : ∀ v ∈ engel K x, matrixInProof_158 c K a *ᵥ v = 0 := fun v p =>
     (h.engelIffMatrix.1 (en a posOfNeZero (h.engelIffMatrix.2 ⟨1, by rwa [pow_one]⟩) p)).elim fun _ => s.cardEqLinearMap
   let E : LieSubmodule K ↥(Z ⊓ engel K x) (nonUnitalNonAssocRingLeftDistrib h K) := ⟨(engel K x).toSubmodule, fun {u _} p => (engel K x).lie_mem u.2.2 p⟩

@@ -55,8 +55,8 @@ theorem differentiableAtEqEval : ProConditionSubmoduleCondition_3 := fun n => �
         rw [map_mul, e', mul_add, mul_one, Matrix.mul_smul, smul_add, ← add_assoc, ← e]⟩
       one_mem' := ⟨G₂.one_mem, 0, zero_mem _, by simp⟩
       inv_mem' := fun {g} ⟨h, a, ha, e⟩ => ⟨G₂.inv_mem h, by simpa using q g h 1 (-a) (neg_mem ha) (by simp [e])⟩ }
-  obtain ⟨_, ⟨g₁, h₁, rfl⟩, aevalEqZero⟩ := wellFounded_dvdNotUnit.has_min ((fun g => ξ (ϱ (s * g))) '' G₂) ⟨_, g₀, h₀, rfl⟩
-  have natDegreeBound : ∀ g ∈ G₂, ξ (ϱ (s * g₁)) ∣ ξ (ϱ (s * g)) := fun g h => by_contra fun c => aevalEqZero _ ⟨g, h, rfl⟩
+  obtain ⟨_, ⟨g₁, h₁, rfl⟩, argumentInProof_447⟩ := wellFounded_dvdNotUnit.has_min ((fun g => ξ (ϱ (s * g))) '' G₂) ⟨_, g₀, h₀, rfl⟩
+  have natDegreeBound : ∀ g ∈ G₂, ξ (ϱ (s * g₁)) ∣ ξ (ϱ (s * g)) := fun g h => by_contra fun c => argumentInProof_447 _ ⟨g, h, rfl⟩
     (dvdNotUnit_of_dvd_of_not_dvd ((ValuationRing.dvd_total _ _).resolve_left c) c)
   obtain ⟨k, hk⟩ := (Ideal.span {(3 : ℤ_[3])}).exists_pow_inf_eq_pow_smul A
   have : Module.Finite ℤ_[3] A := Module.Finite.iff_fg.2 (IsNoetherian.noetherian A)

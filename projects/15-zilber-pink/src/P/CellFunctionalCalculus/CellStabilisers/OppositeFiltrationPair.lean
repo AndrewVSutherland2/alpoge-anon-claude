@@ -286,10 +286,10 @@ private theorem framePreEqStep_3 (a : ℝ) : n.framePre.cell (Set.Iic a) = n.dow
 private theorem framePreIff_3 {S : M.Sub Unit} : n.framePre.MeasurableSetCellCondition S ↔ n.MeasurableSetCellCondition S := by
   exact n.cellIff.choose_spec.2.2 S
 private theorem framePreEqCell {C : MeasurableSpaceMeasureFinCellData ℝ (M.Sub Unit)} (up : ∀ a, C.cell (Set.Ici a) = n.up.step a)
-    (totalDegreeIffEval : ∀ a, C.cell (Set.Iic a) = n.down.step (-a)) {E : Set ℝ} (hE : MeasurableSet E) :
+    (argumentInProof_518 : ∀ a, C.cell (Set.Iic a) = n.down.step (-a)) {E : Set ℝ} (hE : MeasurableSet E) :
              n.framePre.cell E = C.cell E := by
   exact IUnionIicEqIioOfLtOfTendstoSumTheory.cellIdentity_6 (fun a => (n.framePreEqStep a).trans (up a).symm)
-    (fun a => (n.framePreEqStep_3 a).trans (totalDegreeIffEval a).symm) hE
+    (fun a => (n.framePreEqStep_3 a).trans (argumentInProof_518 a).symm) hE
 def instMulIdentityCard (f : ℝ → K) : systemEndAlgebra M := addIdentity_57 n.framePre f
 def CommuteIsHomogeneousCondition (φ : systemEndAlgebra M) : Prop := ∀ f, Commute (n.instMulIdentityCard f) φ
 def map {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition Φ) (n : OppositeFiltrationPair M) : OppositeFiltrationPair M' :=

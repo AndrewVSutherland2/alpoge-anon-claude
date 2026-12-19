@@ -60,7 +60,7 @@ theorem spanEqTop {W : Wf AlgebraicClosureCarrier} (red : KillingFormToSubmodule
     (show algebraMap (ValuationSubringOverCondition (W E p)) (ValuationSubringOverCondition (W K p)) ((submoduleInProof_2 (W E p) ∘ z) j) = submoduleInProof_2 (W K p) (algebraMap E K (z j)) from o.boundedDegreeRename_2.2 _), Function.comp_apply]
   ring
 
-theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (subMembership : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformBounds.SpanAdjoinCondition := by
+theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformBounds.SpanAdjoinCondition := by
   intro k K _ _ _ _ submoduleZMod_8 σ _ _ z D f _ fkImpl m g g0Impl valuationLtOne
   classical
   let _ : Algebra AlgebraicClosureCarrier K := ((algebraMap k K).comp (algebraMap AlgebraicClosureCarrier k)).toAlgebra
@@ -81,7 +81,7 @@ theorem aevalDistinct_2 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : 
     exact isTranscendenceBasisElim prodEvalIdentity f.tb)).1
   have r := (rel AlgebraicClosureCarrier k K _ σ _ D₁ D Function.Embedding.inr f₁ (by rw [z2Impl]; exact f) (Sum.forall.2 ⟨fun i _ => ⟨_, (z1Impl i).symm⟩, fun i n => (n ⟨i, rfl⟩).elim⟩)).2
   obtain ⟨n, ⟨b⟩⟩ : ∃ n, Nonempty (Module.Basis (Fin n) (adjoin k (range z)) K) := ⟨_, ⟨Module.finBasis _ _⟩⟩
-  obtain ⟨d, d0, l, hl⟩ := subMembership k K σ _ z b fun i => f.tb.isAlgebraic_field.isAlgebraic _
+  obtain ⟨d, d0, l, hl⟩ := argumentInProof_508 k K σ _ z b fun i => f.tb.isAlgebraic_field.isAlgebraic _
   obtain ⟨W, red⟩ := UniformBoundedness.RelativeReductionModP.isIntegralIdeal (k := AlgebraicClosureCarrier)
   obtain ⟨M, ptsImage, intermediateFieldInProof_7, -, lm⟩ := lim W red K _ (algebraMap _ K ∘ Z) (l + 1) 1 (span AlgebraicClosureCarrier (range fun q : (τ ⊕ σ → Fin (l + 2)) × Option (Fin n) =>
     (g ^ (Fintype.card σ + 1)) ^ (l + 1) * (∏ i, algebraMap _ K (Z i) ^ (q.1 i).1) * q.2.elim 1 fun i => d * b i)) _ l.succ_pos (fg_span (finite_range _))

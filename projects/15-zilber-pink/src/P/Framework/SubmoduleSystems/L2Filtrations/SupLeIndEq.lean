@@ -47,17 +47,17 @@ theorem existsDenseOneDivPosOfNat_2 (a : L) : ∃ c : L', ∀ x x', P x x' → r
 theorem existsShortDense (val_eq : ∀ {a a'}, P a a' → val a' = val a) :
     ∃ f : L →o L', (∀ a a', P a a' → f a = a') ∧ ∀ a, val (f a) = val a := by
   choose g hg using existsDenseOneDivPosOfNat_2 short dense
-  have isOpenMemTarget : ∀ a {ε : ℝ}, 0 < ε → ∃ x x', P x x' ∧ rankDistance a x < ε ∧ rankDistance (g a) x' < ε := fun a ε hε => by
+  have argumentInProof_479 : ∀ a {ε : ℝ}, 0 < ε → ∃ x x', P x x' ∧ rankDistance a x < ε ∧ rankDistance (g a) x' < ε := fun a ε hε => by
     obtain ⟨x, ⟨x', hx⟩, h⟩ := dense a ε hε
     exact ⟨x, x', hx, h, (hg a x x' hx).trans_lt h⟩
   have hrel : ∀ a b, rel (g a) (g b) ≤ rel a b := fun a b => le_of_forall_pos_le_add fun ε hε => by
-    obtain ⟨x, x', hx, h1, h2⟩ := isOpenMemTarget a (by positivity : 0 < ε / 4)
-    obtain ⟨y, y', hy, h3, h4⟩ := isOpenMemTarget b (by positivity : 0 < ε / 4)
+    obtain ⟨x, x', hx, h1, h2⟩ := argumentInProof_479 a (by positivity : 0 < ε / 4)
+    obtain ⟨y, y', hy, h3, h4⟩ := argumentInProof_479 b (by positivity : 0 < ε / 4)
     linarith [relBound_60 (g a) (g b) x' y', short hx hy, relBound_60 x y a b, supCommInfCommEq x a,
       supCommInfCommEq y b]
   have hvalImpl : ∀ a, val (g a) = val a := fun a => sub_eq_zero.mp <| abs_nonpos_iff.mp <|
     le_of_forall_pos_le_add fun ε hε => by
-      obtain ⟨x, x', hx, h1, h2⟩ := isOpenMemTarget a (by positivity : 0 < ε / 2)
+      obtain ⟨x, x', hx, h1, h2⟩ := argumentInProof_479 a (by positivity : 0 < ε / 2)
       have e := subBound (g a) x'
       rw [val_eq hx] at e
       linarith [abs_sub_le (val (g a)) (val x) (val a), abs_sub_comm (val x) (val a),

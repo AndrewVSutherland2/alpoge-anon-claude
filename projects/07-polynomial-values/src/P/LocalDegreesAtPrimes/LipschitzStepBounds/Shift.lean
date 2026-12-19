@@ -66,7 +66,7 @@ theorem distLeStep_4 {j : ℝ} (h₀ : a < j) (h₁ : j ≤ a + k) (t : ℝ≥0)
   exact (distBound_2 hm _ _).trans ((dist_triangle _ _ _).trans (add_le_add logPos mvPolynomialEqLam))
 end Shift
 
-section SampleClassTuple
+section Auxiliary
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y : M.F} {ρ : ℕ} (a : ℤ) (k : ℕ)
 
 private theorem iffCeilLe_3 (c : ℝ) (n : ℤ) : ((⌈c⌉ : ℤ) : ℝ) ≤ n ↔ c ≤ n := by exact_mod_cast Int.ceil_le
@@ -95,7 +95,7 @@ theorem supportMonomial_26 (hm : ArithmeticProofFramework.totalRank (M.Sub Unit)
 theorem supportMonomial_24 (hm : ArithmeticProofFramework.totalRank (M.Sub Unit) = 1) (h : BinaryForms.IsIntegerStepWithin y ρ) :
     BinaryForms.IsIntegerStepWithin (natAbsShift a k y) (ρ + (2 * k + 1)) :=
   ((supportMonomial_10 a k h).natAbsInProof _).lamInProof_2 (by have := shiftLeAdd_2 a k hm y; omega)
-end SampleClassTuple
+end Auxiliary
 
 section HyperbolicUniformPointsCondition
 variable {R : UltrafilterFilterAtTopUniformOnData} {S : IndepCondition R} {y : S.A.M.F} {ρ : ℕ} (a : ℤ) (k : ℕ)

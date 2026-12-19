@@ -246,15 +246,15 @@ theorem rNeAlgebraMap_2 [CharZero E] (s : E ≃+* E) (hs : ∀ a, ∃ j : ℕ, j
   classical
   set A' := A.map (algebraMap ℚ E)
   obtain ⟨S, hS⟩ := (Submodule.fg_iff_finiteDimensional T).2 inferInstance
-  let mapsToIdentity : E → ℕ := fun a => Classical.choose (hs a)
-  have hper : ∀ a, mapsToIdentity a ≠ 0 ∧ (s ^ mapsToIdentity a) a = a := fun a => Classical.choose_spec (hs a)
-  set r := ∏ v ∈ S, ∏ i, mapsToIdentity (v i)
+  let argumentInProof_484 : E → ℕ := fun a => Classical.choose (hs a)
+  have hper : ∀ a, argumentInProof_484 a ≠ 0 ∧ (s ^ argumentInProof_484 a) a = a := fun a => Classical.choose_spec (hs a)
+  set r := ∏ v ∈ S, ∏ i, argumentInProof_484 (v i)
   have hr : r ≠ 0 := Finset.prod_ne_zero_iff.2 fun v _ => Finset.prod_ne_zero_iff.2 fun i _ => (hper _).1
   have hfix : ∀ v ∈ S, ∀ i, (s ^ r) (v i) = v i := by
     intro v hvImpl i
-    obtain ⟨c, hc⟩ : mapsToIdentity (v i) ∣ r :=
-      (Finset.dvd_prod_of_mem (fun i => mapsToIdentity (v i)) (Finset.mem_univ i)).trans
-        (Finset.dvd_prod_of_mem (fun v : n → E => ∏ i, mapsToIdentity (v i)) hvImpl)
+    obtain ⟨c, hc⟩ : argumentInProof_484 (v i) ∣ r :=
+      (Finset.dvd_prod_of_mem (fun i => argumentInProof_484 (v i)) (Finset.mem_univ i)).trans
+        (Finset.dvd_prod_of_mem (fun v : n → E => ∏ i, argumentInProof_484 (v i)) hvImpl)
     rw [hc, pow_mul]
     exact powEqA_2 _ (hper _).2 c
   refine ⟨r, hr, ?_⟩

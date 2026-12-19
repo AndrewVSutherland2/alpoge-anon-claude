@@ -152,9 +152,9 @@ theorem orthonormalEqNorm {H : Type} [NormedAddCommGroup H] [InnerProductSpace �
   have t3Impl : Tendsto (fun j => D (t j)) atTop (𝓝 0) := squeeze_zero_norm t2 tendsto_one_div_add_atTop_nhds_zero_nat
   obtain ⟨y, -, φ, hφ, univPiFinset⟩ := (isCompact_closedBall (0 : Fin m → ℂ) ‖G‖).tendsto_subseq (x := fun j => G (w (t j))) fun j =>
     mem_closedBall_zero_iff.2 (G.unit_le_opNorm _ (t1 j).le)
-  have ltOfLeOfNeSubAddCancel := t3Impl.comp hφ.tendsto_atTop
+  have argumentInProof_482 := t3Impl.comp hφ.tendsto_atTop
   have c : CauchySeq fun j => w (t (φ j)) := by
-    have l := ((cauchySeq_iff_tendsto_dist_atTop_0.1 univPiFinset.cauchySeq).const_mul 2).add (cauchySeq_iff_tendsto_dist_atTop_0.1 ltOfLeOfNeSubAddCancel.cauchySeq)
+    have l := ((cauchySeq_iff_tendsto_dist_atTop_0.1 univPiFinset.cauchySeq).const_mul 2).add (cauchySeq_iff_tendsto_dist_atTop_0.1 argumentInProof_482.cauchySeq)
     rw [mul_zero, add_zero] at l
     refine cauchySeq_iff_tendsto_dist_atTop_0.2 (squeeze_zero (fun _ => dist_nonneg) (fun p => ?_) l)
     obtain ⟨k, hk, q⟩ := w2Impl (t (φ p.1) - t (φ p.2))
@@ -164,7 +164,7 @@ theorem orthonormalEqNorm {H : Type} [NormedAddCommGroup H] [InnerProductSpace �
   have u1 : ‖u‖ = 1 := tendsto_nhds_unique hu.norm (by simp only [t1]; exact tendsto_const_nhds)
   have primrecGtUnpair : u ∈ Kᗮ := K.isClosed_orthogonal.mem_of_tendsto hu (Eventually.of_forall fun j => w1Impl _)
   have wittVector : u ∈ K := (hK u).2 fun s => by
-    have l := (tendsto_const_nhds (x := s)).inner (𝕜 := ℂ) ltOfLeOfNeSubAddCancel
+    have l := (tendsto_const_nhds (x := s)).inner (𝕜 := ℂ) argumentInProof_482
     rw [inner_zero_right] at l
     refine tendsto_nhds_unique ((tendsto_const_nhds (x := ι (D s))).inner (𝕜 := ℂ) hu) (l.congr fun j => ?_)
     obtain ⟨k, hk, q⟩ := w2Impl (t (φ j))

@@ -69,7 +69,7 @@ theorem _root_.Arithmetic.ScaleRegime.lamGtLamIdentity (realInProof_31 : (p : �
     simp only [pairVariables, Prod.mk.injEq] at e ⊢
     exact ⟨by simpa [e.2] using e.1, e.2⟩
   have hIndepIdentity_53 : Indep B argumentInProof_131 := indepInProof_2 iMemRules (zInProof_2 fWImpl (submoduleInjective_2 _ _))
-  have totalDegreeIffEval := hS.totalDegreeIffEval argumentInProof_131 hValuationEqValuationIff B hComapEqHB hIndepIdentity_53
+  have argumentInProof_518 := hS.totalDegreeIffEval argumentInProof_131 hValuationEqValuationIff B hComapEqHB hIndepIdentity_53
   have wrap := (submoduleZModLePow eqvInProof_51 (V := fun ω => -lieLeNorm E ω) (indepInProof_2 iX (by traceDivisibilityY)) (m := (p : ℝ) ^ n)
     fun ω => by simpa using qBound E ω).trans realInProof_31
   have dq := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) (indepIff.1 u₁).1
@@ -85,7 +85,7 @@ theorem _root_.Arithmetic.ScaleRegime.lamGtLamIdentity (realInProof_31 : (p : �
     refine (distBound_18 _ _ _).trans ?_
     rw [RadialMetricAction.distIdentity]
     refine mul_le_mul_of_nonneg_left ((dist_triangle _ _ _).trans
-      ((add_le_add ((distBound_18 _ _ _).trans dq) totalDegreeIffEval).trans ?_)) ρ.coe_nonneg
+      ((add_le_add ((distBound_18 _ _ _).trans dq) argumentInProof_518).trans ?_)) ρ.coe_nonneg
     linarith [h.mulLeOne_3 h.lamBound_17.2]
   rw [b₀] at a₀
   rw [b₁, argumentInProof_159, projMonoEq (Z' := pairVariables E' E) (by traceDivisibilityY) part, dist_comm] at a₁

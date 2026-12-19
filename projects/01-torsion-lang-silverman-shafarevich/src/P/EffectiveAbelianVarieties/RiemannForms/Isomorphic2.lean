@@ -199,12 +199,12 @@ theorem lowLevel {β : ℕ → ℕ} (hβ : Computable β) (l : ComputableFactori
       exact Nat.mul_le_mul (c g) (by simp)
     · exact Nat.zero_le _
   obtain rfl := F.dim_eq
-  obtain ⟨Ω, N, X, s, d, mapsToIdentity, f⟩ := mulIdentity_43 F.periodComplex hE.alternating hE.positive
+  obtain ⟨Ω, N, X, s, d, argumentInProof_484, f⟩ := mulIdentity_43 F.periodComplex hE.alternating hE.positive
   obtain ⟨E', hEImpl⟩ := hE.exponent
   have i : E' * (Xᵀ * -J _ ℤ) * X = k.factorial • 1 := by rw [Matrix.mul_assoc, f, hEImpl]
   have cast (m : ComplexCarrier _ → ℤ) :
       (F.period *ᵥ fun i => (m i : ℂ)) = N *ᵥ matrixInProof_84 Ω *ᵥ fun i => ((X *ᵥ m) i : ℂ) := by
-    rw [← mapsToIdentity, ← mulVec_mulVec, ← mulVec_mulVec]
+    rw [← argumentInProof_484, ← mulVec_mulVec, ← mulVec_mulVec]
     congr 2
     ext i
     simp [mulVec, dotProduct]
@@ -224,6 +224,6 @@ theorem lowLevel {β : ℕ → ℕ} (hβ : Computable β) (l : ComputableFactori
       (small.mono (y _ ▸ le_add_right le_add_self)) (leRfl_8 _)).trans (Nat.cast_le.2 le_self_add)))
   simp only [hg, ite_true]
   exact m' _ (F.complex, E) _ (Finset.mem_product.2 ⟨mem, Finset.mem_univ _⟩)
-    (zMod_103 d (mapsToIdentity ▸ F.periodComplex) f i t u)
+    (zMod_103 d (argumentInProof_484 ▸ F.periodComplex) f i t u)
 
 end ExplicitAbelianVarieties

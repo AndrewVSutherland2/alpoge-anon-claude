@@ -96,10 +96,10 @@ private theorem valuationSubringIdentity_32 {u : ℕ → ℕ} (hu : (valuationSu
 theorem valuationSubringIdentity_4 (v v' u : ℕ → ℕ) (r : ℕ) (y z : S.X) (e : ∀ i, v i = v' i * u i ^ r) (hu : (valuationSubringInProof.fin u).SubringLamCondition R)
     (hd : (valuationSubringInProof.fin v').depth R = 0) (hvImpl : R.FilterExpCondition_2 (castNatSeq v')) (h0 : ∀ᶠ i in (R.U : Filter ℕ), v' i ≠ 0) :
     S.tendstoGtMvPolynomial v y z = (valuationSubringInProof.fin u).depth R * (S.surjectiveIffValuation _).limUnderAtTop y ((S.surjectiveIffValuation (.fin u)).ν ((r : ℝ≥0) • z)) := by
-  obtain ⟨w, hw, -, isOpenMemTarget, -⟩ := (S.inlConditionRep z).smul (r : ℝ≥0)
+  obtain ⟨w, hw, -, argumentInProof_479, -⟩ := (S.inlConditionRep z).smul (r : ℝ≥0)
   have lim := S.tendstoGtMvPolynomial_2 hu.2.1 (z := (r : ℝ≥0) • z) (S.inlConditionRep y) hw
   have small : Tendsto (fun i => dist (w i) ((r : ℝ≥0) • S.rep z i) / S.lam i) (R.U : Filter ℕ) (𝓝 0) :=
-    squeeze_zero (fun i => by positivity) (fun i => div_le_div_of_nonneg_right (isOpenMemTarget i) (Nat.cast_nonneg _))
+    squeeze_zero (fun i => by positivity) (fun i => div_le_div_of_nonneg_right (argumentInProof_479 i) (Nat.cast_nonneg _))
       (tendsto_const_nhds.div_atTop S.tendstoGtLam_18)
   have depth : Tendsto (fun i => Real.log (v' i) / R.J i) (R.U : Filter ℕ) (𝓝 0) := hd ▸ hvImpl.filterGtLog.1
   have err := (S.tendstoGtLog_30 depth (S.inlConditionRep y).tendstoGtLam_23 (S.inlConditionRep z).tendstoGtLam_23).add

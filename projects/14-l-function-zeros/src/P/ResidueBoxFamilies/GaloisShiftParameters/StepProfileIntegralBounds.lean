@@ -208,13 +208,13 @@ theorem lamGtPoly (D : InjectiveNumData F) (num : ι → ℕ) (lab : ι → (L �
   ⟨h.1, num n.1, h.2.1⟩
 
 open Classical in
-theorem startEqPoly {ν β : Type} [Fintype ν] [Fintype β] (T η : ℝ) (detEqFromCols : ν → β)
+theorem startEqPoly {ν β : Type} [Fintype ν] [Fintype β] (T η : ℝ) (argumentInProof_458 : ν → β)
     (start : ν → ℕ) (ψ : ν → (L ≃ₐ[ℚ] L) → ℕ → ℕ)
     (hψ : ∀ n, lamInProof (fun τ u => polyInProof η (fun j => (ψ n τ j : ℝ)) (start n) u)) :
-    ∑ b, rexpInProof T (univFilter_15 L η detEqFromCols start ψ b) =
+    ∑ b, rexpInProof T (univFilter_15 L η argumentInProof_458 start ψ b) =
       ∑ n, rexpInProof T (fun τ u => polyInProof η (fun j => (ψ n τ j : ℝ)) (start n) u) := by
-  calc ∑ b, rexpInProof T (univFilter_15 L η detEqFromCols start ψ b)
-      = ∑ b, ∑ n ∈ Finset.univ.filter (fun n => detEqFromCols n = b),
+  calc ∑ b, rexpInProof T (univFilter_15 L η argumentInProof_458 start ψ b)
+      = ∑ b, ∑ n ∈ Finset.univ.filter (fun n => argumentInProof_458 n = b),
           rexpInProof T (fun τ u => polyInProof η (fun j => (ψ n τ j : ℝ)) (start n) u) := by
         refine Finset.sum_congr rfl fun b _ => ?_
         rw [← sumIdentity_99 T _ _ fun n _ => hψ n]

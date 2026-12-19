@@ -25,9 +25,9 @@ theorem valuationBoundEvalIff (uniformPoints_3 : SubringSpanBoundCondition) (aev
   have ta := (hPowIdentity_8.isAlgebraicInProof k hMapNatCastIff).of_pow analyticAtInProof
   obtain ⟨q, q0, subIffIdeal⟩ := hPowIdentity_8.pNeValuation O (hPowIdentity_8.isAlgebraicInProof k hMapNatCastIff) argumentInProof_406 hValuationLtOne_5
   rw [map_pow] at hValuationLtOne_5 valuationBound evalIff_4
-  have wittVector_6 : O.valuation t < 1 := (pow_lt_one_iff_of_nonneg zero_le' analyticAtInProof.ne').1 hValuationLtOne_5
+  have argumentInProof_524 : O.valuation t < 1 := (pow_lt_one_iff_of_nonneg zero_le' analyticAtInProof.ne').1 hValuationLtOne_5
   obtain ⟨σ, fx, valuationLtOne_6, ne⟩ := hPowIdentity_8.existsMvPolynomialTotalDegree k (hPowIdentity_8.invMemNonunitsIff aut) O q0 subIffIdeal ta fun b hb e =>
-    (pow_lt_self_of_lt_one₀ (zero_lt_iff.2 ((map_ne_zero _).2 t0)) wittVector_6 lp.one_lt).not_ge (e ▸ valuationBound b hb (e ▸ wittVector_6))
+    (pow_lt_self_of_lt_one₀ (zero_lt_iff.2 ((map_ne_zero _).2 t0)) argumentInProof_524 lp.one_lt).not_ge (e ▸ valuationBound b hb (e ▸ argumentInProof_524))
   have pr := isPrimitiveRoot analyticAtInProof
   obtain ⟨i, -, hi⟩ := pr.eq_pow_of_pow_eq_one (ξ := σ t / t) (by
     rw [div_pow, ← map_pow, fx _ hMapNatCastIff, div_self argumentInProof_406])

@@ -95,7 +95,7 @@ private theorem permGt {n J J' lo hi acc z : ℕ} (hhi : 0 < hi) (hJImpl : J ≤
     (hJ' : J' ≤ 2 ^ n) (hlo : acc + 3 * n + 1 ≤ lo) (hz : 3 * n + 2 ≤ z)
     (h : HasDyadicCycleApproximation n J (1 / 2 ^ hi) (1 / 2 ^ (hi + acc + 1))) :
     MvPolynomialHouseExpHouseData (oppositePairIndicator n)
-      (fun t => ∃ p ≤ n, SignTypeCondition (weierstrassCurveSubmodule := fun _ => Fin (2 ^ n)) resultantIffRoots ![p, p, n - p, n - p] t)
+      (fun t => ∃ p ≤ n, SignTypeCondition (argumentInProof_522 := fun _ => Fin (2 ^ n)) resultantIffRoots ![p, p, n - p, n - p] t)
       J' lo hi acc z := by
   obtain ⟨t, Z, hZImpl⟩ := h
   refine valuationConditionAcc (b := 3 * n)

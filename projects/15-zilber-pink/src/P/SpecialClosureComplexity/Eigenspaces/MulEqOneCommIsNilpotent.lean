@@ -95,14 +95,14 @@ theorem wEqTop {h : MatrixMvPolynomialCondition D.n ℚ_[r]} (t : ⨆ k, submodu
   have primrecGtUnpair : ∀ Y m, m ≠ 0 → Y ∈ submoduleInProof_3 (ad D.L _ h) m → Y ∈ U := fun Y m a b => (hU Y).2 fun W c => c.2 Y ⟨m, a, b⟩
   suffices H : ⊤ ≤ (ContinuousOnPiNormIntLeOneTheory.submoduleInProof_31 (U : Set _) U).comap (matrixInProof_14 D.L ℚ_[r]) from
     eq_top_iff.2 fun x _ => (hU x).1 ((al U (primrecGtUnpair Z 2 two_ne_zero w) fun b => H (x := b) trivial).ge trivial) W ⟨s, n⟩
-  refine t.ge.trans (iSup_le fun m b submoduleInProof_8 y my => show ad D.L _ b *ᵥ y ∈ U from ?_)
+  refine t.ge.trans (iSup_le fun m b argumentInProof_510 y my => show ad D.L _ b *ᵥ y ∈ U from ?_)
   obtain rfl | m0 := eq_or_ne m 0
   · refine ((hU y).1 my (U ⊓ U.comap (ad D.L _ b).mulVecLin) ⟨fun x a y c => ⟨u1 x a.1 y c.1, ?_⟩, fun Y ⟨m, a, c⟩ =>
       ⟨primrecGtUnpair Y m a c, primrecGtUnpair _ m a (addLeN.2 ?_)⟩⟩).2
     · show ad D.L _ b *ᵥ ad D.L _ x *ᵥ y ∈ U
       rw [arithmeticEqMvPolynomial]
       exact U.add_mem (u1 _ a.2 y c.1) (u1 x a.1 _ c.2)
-    · rw [mulVecLin_apply, arithmeticEqMvPolynomial, addLeN.1 submoduleInProof_8, addLeN.1 c]; simp [valueEqZero, mulVec_smul]
-  · exact u1 b (primrecGtUnpair b m m0 submoduleInProof_8) y my
+    · rw [mulVecLin_apply, arithmeticEqMvPolynomial, addLeN.1 argumentInProof_510, addLeN.1 c]; simp [valueEqZero, mulVec_smul]
+  · exact u1 b (primrecGtUnpair b m m0 argumentInProof_510) y my
 
 end PureShimura.InvariantKernel.M

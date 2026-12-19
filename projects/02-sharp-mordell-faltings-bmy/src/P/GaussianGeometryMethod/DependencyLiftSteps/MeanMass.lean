@@ -34,15 +34,15 @@ theorem distLeAdd_22 {b : ℝ} (inj : Function.Injective fun v => (N v : ZMod P.
 
 theorem powLeMul_20 (mulMemOfReal : MetricSpaceDistCondition) {r ρ μ : ℝ} (tendstoGtAtTop : 0 < r) (he : 2 * e ≤ r) (hy : ∀ v, radius (y v) = ρ)
     (hz : ∀ v, radius (z v) = r) (hr : radius z' = r) (mean : z'.firstMoment = 0)
-    (aevalEqAlgebraMap : ∑ v, r * (r - dist (u v) (z v)) - μ ≤ conePairing (evalIdentity_7 P.1 (fun v => onePointAlgebraicClosure (N v : ZMod P.1)) u (onePointSubfield_2 t)) z') :
+    (argumentInProof_446 : ∑ v, r * (r - dist (u v) (z v)) - μ ≤ conePairing (evalIdentity_7 P.1 (fun v => onePointAlgebraicClosure (N v : ZMod P.1)) u (onePointSubfield_2 t)) z') :
     r * ((2 + K / 2) * ρ - 2 * (K + 2) - 4 * e - 1) - K * e ^ 2 - μ ≤ radius x.shiftByNegFirstMoment * r := by
   have hm : ArithmeticProofFramework.totalRank ((A.finrankBound P).M.Sub Unit) = 1 := (A.finrankBound P).mass
   have onePointInfinite := powLeDist_5 mulMemOfReal tendstoGtAtTop he hz hy hd hu
-  have isOpenMemTarget := matrixLeDist z' (evalIdentity_7 P.1 (fun v => onePointAlgebraicClosure (N v : ZMod P.1)) u (onePointSubfield_2 t)) x
+  have argumentInProof_479 := matrixLeDist z' (evalIdentity_7 P.1 (fun v => onePointAlgebraicClosure (N v : ZMod P.1)) u (onePointSubfield_2 t)) x
   have cs := (abs_le.1 (matrixLeMul x.shiftByNegFirstMoment z'.shiftByNegFirstMoment)).2
   have c₂ := mul_le_mul_of_nonneg_left ((L2Filtration.rBound_2 hm _).trans_eq hr) (valueNonneg x.shiftByNegFirstMoment)
   rw [L2Filtration.matrixIdentity_23 hm, mean, mul_zero, sub_zero, matrixIdentity] at cs
-  rw [hr, dist_comm, matrixIdentity] at isOpenMemTarget
+  rw [hr, dist_comm, matrixIdentity] at argumentInProof_479
   linarith [mul_le_mul_of_nonneg_left hx tendstoGtAtTop.le]
 end Pair
 
@@ -68,9 +68,9 @@ theorem isIrreducibleGt {y : A.M.F} {ρ : ℕ} (fin : A.RangeStepCondition y) (l
   unfold ncardCard
   split_ifs
   · exact ⟨y, ⟨fin, lab, by simp⟩, by simp⟩
-  · obtain ⟨y', f, l, d, isOpenMemTarget⟩ := A.supportMonomialLeDist fin lab.existsComputableEffectiveCase 2⁻¹
+  · obtain ⟨y', f, l, d, argumentInProof_479⟩ := A.supportMonomialLeDist fin lab.existsComputableEffectiveCase 2⁻¹
     refine ⟨y', ⟨f, l.mono (Nat.succ_le_of_lt (Nat.lt_of_le_of_lt (Nat.ceil_le.2 ?_) (Nat.sub_one_lt (n := ρ) (by omega)))),
-      d⟩, isOpenMemTarget⟩
+      d⟩, argumentInProof_479⟩
     have : (4 : ℝ) ≤ ρ := by exact_mod_cast hρ
     rw [Nat.cast_sub (by omega)]
     push_cast

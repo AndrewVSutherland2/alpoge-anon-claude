@@ -13,9 +13,9 @@ namespace Arithmetic.RationalAbc
 theorem cardConditionArithmetic : UniformCriterionBudget IntegerPrimeVanishingCriterion towerConstantsSize :=
   constantHInProof _ (letILarge WittCoordinateVanishing.arithmeticInProof_46 _ (cardLeSelfPow (SubIffFamCondition_2.arithmeticInProof_12 Variants.AbsoluteValueCastCondition.dependsOnHbaseOrder_2)))
 
-theorem abcStatement_3 (idealMembership : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (size : SizeDepthCondition) (nat : NaturalInequalityAtOfLogRadicalBound)
+theorem abcStatement_3 (argumentInProof_477 : ∀ j, 2 ≤ j → LogRadicalBoundAbove j (logRadicalCutoff towerConstantsSize j)) (size : SizeDepthCondition) (nat : NaturalInequalityAtOfLogRadicalBound)
     (h : AbcStatementTowerCondition_3) : AbcStatement.NaturalInequalityAtTowerCondition_2 ∧ AbcStatement.CoprimeLogbCondition_2 :=
-  ⟨abcStatementNaturalInequalityAt idealMembership (sizeHeight size) nat, fun a b c ha hb hab e hc hl => by
-    simpa using towerIdealMembership idealMembership (sizeHeight size) h a b c ha hb hab e hc (by simpa using hl)⟩
+  ⟨abcStatementNaturalInequalityAt argumentInProof_477 (sizeHeight size) nat, fun a b c ha hb hab e hc hl => by
+    simpa using towerIdealMembership argumentInProof_477 (sizeHeight size) h a b c ha hb hab e hc (by simpa using hl)⟩
 
 end Arithmetic.RationalAbc

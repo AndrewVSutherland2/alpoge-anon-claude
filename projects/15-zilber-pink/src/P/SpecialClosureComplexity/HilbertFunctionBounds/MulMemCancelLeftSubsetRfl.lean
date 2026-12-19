@@ -34,7 +34,7 @@ theorem submoduleSubmoduleDistinct (dg : BinaryPolynomialIsAlgClosedCondition) (
     (Nat.le_add_left _ _)))) (k w (by omega))).trans_eq (by rw [two_mul, pow_add]))), c⟩
 
 theorem generalTypeAdjoin_2 (ub : FinrankAddSubgroupCondition) (dg : BinaryPolynomialIsAlgClosedCondition) (ind : BallAlgebraicIndependentCondition) (boundedDegreePolynomial : SubringBaseCondition) (al : CharZeroFamCondition) (addBound_3 : F.LieSubmoduleCondition) (arrGt : F.IsOpenSubmoduleSubmoduleCondition) : MemPtsSubMembershipCondition_2 := by
-  intro D w r z Δ Γ M U x d s E L h dl evalEqFderiv
+  intro D w r z Δ Γ M U x d s E L h dl argumentInProof_463
   classical
   obtain ⟨y₀, -, y0Impl, gen⟩ := arrGt D U x _ h isOpen_univ ⟨x, trivial, yMemSubmoduleSubmodule_2 h.1⟩
   obtain ⟨M0, M3Impl, l1, l2Impl⟩ := id L
@@ -77,7 +77,7 @@ theorem generalTypeAdjoin_2 (ub : FinrankAddSubgroupCondition) (dg : BinaryPolyn
     (fun m => powMemAddSubmonoid 1 (one_mem _) ((hP _).2 ⟨1, one_mem _, by rw [one_mul, PureShimura.L.arithmeticActionEqEval]⟩) (by rwa [arithmeticActionEqEval]))
     fun γ u => (em (P γ)).symm.imp (fun n y m => (hZImpl _).2 ⟨γ, u, n, m⟩) fun p => by
       obtain ⟨g, a, e⟩ := (hP _).1 p
-      obtain ⟨t, t1, t2⟩ := evalEqFderiv _ (mul_mem (l2Impl a) u) e
+      obtain ⟨t, t1, t2⟩ := argumentInProof_463 _ (mul_mem (l2Impl a) u) e
       exact ⟨t, Finset.mem_filter.2 ⟨t1, inv_mem_iff.1 ((mul_mem_cancel_left (mul_mem (l2Impl a) u)).1 (l2Impl t2)),
         (hP _).2 ⟨_, t2, by rwa [inv_mul_cancel_right]⟩⟩, (mul_mem_cancel_left a).1 (by rwa [← mul_assoc])⟩
   obtain ⟨δ, -, a, b, -⟩ := submoduleSubmoduleDistinct dg ind addBound_3 E L h (δ₀ := s.card * d) (C₀ := C + 1) fun k => sumDistinctLtSuccOfLe (hC k _ (dl _))

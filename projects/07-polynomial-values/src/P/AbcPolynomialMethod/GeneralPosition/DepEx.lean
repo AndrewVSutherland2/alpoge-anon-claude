@@ -121,19 +121,19 @@ theorem depHne (hB : DepPrimeNeZeroDepData) : DepSubmoduleCondition PrimePowerMo
     exact absurd (two.trans_le hp) (by norm_num)
   have ex' : PrimePowerModules.ValuationSubringMvPolynomial ζ (σ ^ 2) := ex
   have lt : ∀ β : PrimePowerModules.WittCoordinatePolynomials.elimInr dep, fIff dep β < n := fun β => lt_of_lt_of_le β.2 (hDepPos_3 β.1.1).2
-  obtain ⟨fromBlocksIdentity⟩ := ex'.blocks (fIff dep) E lt valuationIdentity_2
-  let d : CardSubMembershipCondition ζ (σ ^ 2) (fIff dep) E := ⟨ex', lt, valuationIdentity_2, fromBlocksIdentity⟩
+  obtain ⟨argumentInProof_473⟩ := ex'.blocks (fIff dep) E lt valuationIdentity_2
+  let d : CardSubMembershipCondition ζ (σ ^ 2) (fIff dep) E := ⟨ex', lt, valuationIdentity_2, argumentInProof_473⟩
   obtain ⟨D, m, ⟨h⟩⟩ := equivFinIdentity d ok hCutEqMin hp2
   let S := depInProof_50 d ok hCutEqMin h
   have analyticAtInProof : relDep ⟨A, ε, hA, εpos⟩ ζ E σ = S.X.analyticAtInProof S.P :=
     congrArg₂ RealValuedLattice.rel (hB.depInProof_25 d hne' InrGtCondition) (hB.depInProof_24 d hne' InrGtCondition EmptyCarrier hMulIdentity_53)
   refine ⟨?_, fun q hq => ?_⟩
-  · have isOpenMemTarget := (abs_le.1 S.analyticAtLeCard).1
+  · have argumentInProof_479 := (abs_le.1 S.analyticAtLeCard).1
     have small : 10 * b * P.ε ≤ 1 / 2 := by rw [hEmptyCarrierSubring]; nlinarith
     have pos : 0 ≤ P.r * volume.real (PrimePowerModules.WittCellGeometry.coeffCondition (PrimePowerModules.WittCoordinatePolynomials.elimInr dep) P.N) := hvImpl.le.trans integralIdentity
     rw [analyticAtInProof]
     change -(10 * b * P.ε * (P.r * volume.real (PrimePowerModules.WittCellGeometry.coeffCondition _ P.N))) ≤
-      S.X.analyticAtInProof S.P - P.r * volume.real (PrimePowerModules.WittCellGeometry.coeffCondition _ P.N) at isOpenMemTarget
+      S.X.analyticAtInProof S.P - P.r * volume.real (PrimePowerModules.WittCellGeometry.coeffCondition _ P.N) at argumentInProof_479
     nlinarith
   · have pr := depGtZMod d ok hCutEqMin h hB hDepPos_3 (s := ⟨A, ε, hA, εpos⟩) InrGtCondition EmptyCarrier hMulIdentity_53 (k := k) y
     have key := H S (hEmptyCarrierSubring.le.trans (min_le_left _ _)) (IhCases ι V)

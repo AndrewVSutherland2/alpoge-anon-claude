@@ -52,7 +52,7 @@ theorem vanishingIdealIff (fill : SiegelModularVarieties.IdealMvPolynomialCondit
   have st : ∀ γ ∈ D.subMembership M, ∀ x ∈ fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule U y), arithmeticAction γ x ∈ fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule U y) := by
     rintro γ h _ ⟨δ, h', x, hx, rfl⟩
     exact ⟨γ * δ, mul_mem h h', x, hx, (arithmeticActionIdentity _ _ _).symm⟩
-  have totalDegreeIffEval : ∀ c₀, ∀ z ∈ fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule U y), θ z c₀ ≠ 0 → ∃ x ∈ D.submoduleSubmodule U y, θ x c₀ ≠ 0 ∧ totalDegreeEqAeval θ c₀ z = totalDegreeEqAeval θ c₀ x := by
+  have argumentInProof_518 : ∀ c₀, ∀ z ∈ fixedFieldMemIcc (D.subMembership M) (D.submoduleSubmodule U y), θ z c₀ ≠ 0 → ∃ x ∈ D.submoduleSubmodule U y, θ x c₀ ≠ 0 ∧ totalDegreeEqAeval θ c₀ z = totalDegreeEqAeval θ c₀ x := by
     rintro c₀ _ ⟨γ, h, x, hx, rfl⟩ z0
     obtain ⟨s, s0, e⟩ := pa γ h x hx.1
     exact ⟨x, hx, fun h => z0 (by rw [e, Pi.smul_apply, h, smul_zero]), funext fun c => by
@@ -73,7 +73,7 @@ theorem vanishingIdealIff (fill : SiegelModularVarieties.IdealMvPolynomialCondit
     exact st δ h z hz
   · obtain ⟨R, a, h⟩ := rk D M κ θ 𝒯 m0 maxLeMaxRightMap b U y c₀ o q
     refine ⟨R, a, evalEqZero_31.2 fun z hz z0 => ?_⟩
-    obtain ⟨x, hx, x0, e⟩ := totalDegreeIffEval c₀ z hz z0
+    obtain ⟨x, hx, x0, e⟩ := argumentInProof_518 c₀ z hz z0
     rw [e]; exact h x hx x0
   · have p0 := norm_pos_iff.2 h
     obtain ⟨K, kX, toSubringInProof, hK⟩ := lo D M κ θ 𝒯 m0 maxLeMaxRightMap b (‖∏ i ∈ T, x i‖ / (‖x‖ ^ T.card + 1)) (by positivity)
@@ -118,7 +118,7 @@ theorem vanishingIdealIff (fill : SiegelModularVarieties.IdealMvPolynomialCondit
     have v0 : θ v c₀ ≠ 0 := fun z => b.model.ne v (kX v.2.1) (by rw [e', z, zero_smul])
     exact ⟨v, ⟨v.2.2, v0⟩, funext fun c => by rw [totalDegreeEqAeval, congrFun e' c]; exact mul_div_cancel_left₀ _ v0⟩
   · rintro c₀ _ ⟨z, ⟨hz, z0⟩, rfl⟩
-    obtain ⟨x, hx, x0, e⟩ := totalDegreeIffEval c₀ z hz z0
+    obtain ⟨x, hx, x0, e⟩ := argumentInProof_518 c₀ z hz z0
     obtain ⟨o', em⟩ := (dimInProof_3 D U y o).1 x hx
     obtain ⟨r, Φ, tendstoGtAtTop, p0, mem, differentiableOnGtEval, inj⟩ := isUnitComap D M κ θ 𝒯 m0 maxLeMaxRightMap b U x o'
     rw [matrixIdentity_28 hx.2] at mem

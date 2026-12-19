@@ -81,7 +81,7 @@ variable {Γ : EtaleCoordinates} {C : ∀ π, Γ.X π → FieldAlgTopParData} {�
 
 theorem submoduleGt_50 (L : CardInjectiveSupportMonomialPrimes) (dl : PureEtaleCoordinatesSubmoduleData) (fd : ArithmeticEffectiveFormCondition_4) (kl : ModelConditionSubmonoidEndLamParData) (pb : SubmonoidEndSubmoduleEtaleData)
     {X : ∀ π x, Frame ℂ (C π x).K} {w : Γ.P → ℕ} (hc : submonoidEnd Γ C)
-    (hX : LamToNatCondition Γ C fun π x => (X π x).x) (mapDomainEqDegree : lamInProof w) (hφ : LamToNatCondition Γ C φ) :
+    (hX : LamToNatCondition Γ C fun π x => (X π x).x) (argumentInProof_483 : lamInProof w) (hφ : LamToNatCondition Γ C φ) :
     submoduleInProof_43 Γ fun π x => φ π x ∈ (X π x).R (w π) 0 := by
   obtain ⟨g, tg, hg⟩ := kl.modelCondition hc
   refine submoduleInProof_43.congr ?_ fun π x => (fd ℂ _).mem (X π x) (w π) (φ π x)
@@ -91,7 +91,7 @@ theorem submoduleGt_50 (L : CardInjectiveSupportMonomialPrimes) (dl : PureEtaleC
     dl.and (submoduleEqOne_3 L dl fd kl pb (hc'.pull ρ') (hP.pull ρ') hu)
       (submoduleGt_79 L dl kl pb (hc'.pull ρ') (hP.pull ρ') (kl.div (hc'.pull ρ') ((hφ.pull ρ).pull ρ')
         (kl.pow (hc'.pull ρ') (kl.aevalEqPolynomial (hc'.pull ρ') ((hX.pull ρ).pull ρ') hu)
-          ((mapDomainEqDegree.comp ρ.powDvdIdeal).comp ρ'.powDvdIdeal))))
+          ((argumentInProof_483.comp ρ.powDvdIdeal).comp ρ'.powDvdIdeal))))
   rintro π x u ⟨hu, h⟩
   obtain ⟨t, htd, ht⟩ := (fd ℂ _).param (P π x)
   have hg' : genusImpl ℂ (ρ.expMemC C π x).K ≤ g (ρ.par π) := hg (ρ.par π) (ρ.pt x)
@@ -99,17 +99,17 @@ theorem submoduleGt_50 (L : CardInjectiveSupportMonomialPrimes) (dl : PureEtaleC
 
 theorem submoduleIdentity_127 (L : CardInjectiveSupportMonomialPrimes) (dl : PureEtaleCoordinatesSubmoduleData) (fd : ArithmeticEffectiveFormCondition_4) (kl : ModelConditionSubmonoidEndLamParData) (pb : SubmonoidEndSubmoduleEtaleData)
     {J : Γ.P → Type} {φ' : ∀ π x, J π → (C π x).K} {X : ∀ π x, Frame ℂ (C π x).K} {w : Γ.P → ℕ}
-    (hc : submonoidEnd Γ C) (hX : LamToNatCondition Γ C fun π x => (X π x).x) (mapDomainEqDegree : lamInProof w) (hJImpl : FormsNcardCondition J)
+    (hc : submonoidEnd Γ C) (hX : LamToNatCondition Γ C fun π x => (X π x).x) (argumentInProof_483 : lamInProof w) (hJImpl : FormsNcardCondition J)
     (hφ : ComapDistinctCondition_2 Γ C J φ') :
     submoduleInProof_43 Γ fun π x => Submodule.span ℂ (Set.range (φ' π x)) = (X π x).R (w π) 0 := by
   obtain ⟨ex, existsValuationBoundOut, hex⟩ := hX.1
   obtain ⟨g, tg, hg⟩ := kl.modelCondition hc
   refine submoduleInProof_43.congr ?_ fun π x => fMemSubmodule_15 (φ' π x) ((X π x).R (w π) 0)
   refine dl.and (dl.encodeInProof hJImpl fun Γ' ρ j =>
-    submoduleGt_50 L dl fd kl pb (hc.pull ρ) (hX.pull ρ) (mapDomainEqDegree.comp ρ.powDvdIdeal) (hφ.denumerableIdentity ρ j)) ?_
+    submoduleGt_50 L dl fd kl pb (hc.pull ρ) (hX.pull ρ) (argumentInProof_483.comp ρ.powDvdIdeal) (hφ.denumerableIdentity ρ j)) ?_
   refine kl.complexInProof (fun π => w π * (2 * g π + 2 * ex π)) hc
-    (mapDomainEqDegree.mul (((lamInProof.const 2).mul tg).add ((lamInProof.const 2).mul existsValuationBoundOut))) ?_ fun Γ' ρ f hf =>
-      dl.imp (submoduleGt_50 L dl fd kl pb (hc.pull ρ) (hX.pull ρ) (mapDomainEqDegree.comp ρ.powDvdIdeal) hf)
+    (argumentInProof_483.mul (((lamInProof.const 2).mul tg).add ((lamInProof.const 2).mul existsValuationBoundOut))) ?_ fun Γ' ρ f hf =>
+      dl.imp (submoduleGt_50 L dl fd kl pb (hc.pull ρ) (hX.pull ρ) (argumentInProof_483.comp ρ.powDvdIdeal) hf)
         (kl.span (hc.pull ρ) (hJImpl.comp ρ.powDvdIdeal) (hφ.pull ρ) hf)
   intro π x h f hf
   exact h f (((fd ℂ _).form (X π x) (w π) f hf).trans

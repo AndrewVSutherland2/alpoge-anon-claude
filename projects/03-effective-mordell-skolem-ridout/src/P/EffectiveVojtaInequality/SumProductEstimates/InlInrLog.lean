@@ -103,25 +103,25 @@ private theorem powBoundInProof_1369 (S : Finset ℂ) (D : ℝ) (hD : 0 ≤ D)
   · calc (#S : ℝ) ≤ 1 := by exact_mod_cast h1
       _ ≤ 36 ^ D := Real.one_le_rpow (by norm_num) hD
   obtain ⟨x, hx, y, hy, hxy⟩ := Finset.one_lt_card.mp h1
-  obtain ⟨natDegreeEqEval, hpq, hmax⟩ :=
+  obtain ⟨argumentInProof_493, hpq, hmax⟩ :=
     Finset.exists_max_image (S ×ˢ S) (fun z => ‖z.1 - z.2‖) ⟨(x, y), mem_product.mpr ⟨hx, hy⟩⟩
-  have hp : natDegreeEqEval.1 ∈ S := (mem_product.mp hpq).1
-  have hq : natDegreeEqEval.2 ∈ S := (mem_product.mp hpq).2
-  set δ := ‖natDegreeEqEval.1 - natDegreeEqEval.2‖ with hδ
+  have hp : argumentInProof_493.1 ∈ S := (mem_product.mp hpq).1
+  have hq : argumentInProof_493.2 ∈ S := (mem_product.mp hpq).2
+  set δ := ‖argumentInProof_493.1 - argumentInProof_493.2‖ with hδ
   have hle : ∀ a ∈ S, ∀ b ∈ S, ‖a - b‖ ≤ δ := fun a ha b hb => hmax (a, b) (mem_product.mpr ⟨ha, hb⟩)
   have hValuationEqZeroLtIff : 0 < δ := lt_of_lt_of_le (norm_pos_iff.mpr (sub_ne_zero.mpr hxy)) (hle x hx y hy)
   have signIdentity : ∀ a ∈ S, ∃ b ∈ S, b ≠ a ∧ δ / 2 ≤ ‖a - b‖ := by
     intro a ha
-    have htriImpl : δ ≤ ‖a - natDegreeEqEval.1‖ + ‖a - natDegreeEqEval.2‖ := by
-      calc δ = ‖(a - natDegreeEqEval.2) - (a - natDegreeEqEval.1)‖ := by rw [hδ]; congr 1; ring
-        _ ≤ ‖a - natDegreeEqEval.2‖ + ‖a - natDegreeEqEval.1‖ := norm_sub_le _ _
+    have htriImpl : δ ≤ ‖a - argumentInProof_493.1‖ + ‖a - argumentInProof_493.2‖ := by
+      calc δ = ‖(a - argumentInProof_493.2) - (a - argumentInProof_493.1)‖ := by rw [hδ]; congr 1; ring
+        _ ≤ ‖a - argumentInProof_493.2‖ + ‖a - argumentInProof_493.1‖ := norm_sub_le _ _
         _ = _ := add_comm _ _
-    by_cases h : δ / 2 ≤ ‖a - natDegreeEqEval.1‖
-    · refine ⟨natDegreeEqEval.1, hp, ?_, h⟩
+    by_cases h : δ / 2 ≤ ‖a - argumentInProof_493.1‖
+    · refine ⟨argumentInProof_493.1, hp, ?_, h⟩
       intro he
       rw [he, sub_self, norm_zero] at h
       linarith
-    · refine ⟨natDegreeEqEval.2, hq, ?_, by linarith⟩
+    · refine ⟨argumentInProof_493.2, hq, ?_, by linarith⟩
       intro he
       rw [he, sub_self, norm_zero, add_zero] at htriImpl
       linarith
@@ -192,11 +192,11 @@ private theorem powBoundInProof_1369 (S : Finset ℂ) (D : ℝ) (hD : 0 ≤ D)
     have hlt : #(S.filter (fun z => cell z = c)) < #S := by
       apply card_lt_card
       rw [Finset.filter_ssubset]
-      by_cases h : cell natDegreeEqEval.1 = c
-      · refine ⟨natDegreeEqEval.2, hq, fun h' => ?_⟩
-        have := hValuationIff natDegreeEqEval.1 hp natDegreeEqEval.2 hq (h.trans h'.symm)
+      by_cases h : cell argumentInProof_493.1 = c
+      · refine ⟨argumentInProof_493.2, hq, fun h' => ?_⟩
+        have := hValuationIff argumentInProof_493.1 hp argumentInProof_493.2 hq (h.trans h'.symm)
         linarith
-      · exact ⟨natDegreeEqEval.1, hp, h⟩
+      · exact ⟨argumentInProof_493.1, hp, h⟩
     exact ih _ hlt _ (D - 1) hD1 (hstepImpl c) rfl
   have hmaps : Set.MapsTo cell ↑S ↑(range 6 ×ˢ range 6) := by
     intro z _

@@ -10,7 +10,7 @@ theorem natDegreeNeEval {R M ι : Type} [CommRing R] [IsDomain R] [ValuationRing
     (h : ∀ σ ∈ 𝒢, ∀ c : ι → R, ∑ i, c i • m i = r → ∑ i, σ (c i) • m i = r) (e : ∃ c : ι → R, ∑ i, c i • m i = r) :
     ∃ c : ι → R, ∑ i, c i • m i = r ∧ ∀ σ ∈ 𝒢, ∀ i, σ (c i) = c i := by
   classical
-  obtain ⟨c, hc, aevalEqZero⟩ := (measure fun c : ι → R => (Finset.univ.filter (c · ≠ 0)).card).wf.has_min _ e
+  obtain ⟨c, hc, argumentInProof_447⟩ := (measure fun c : ι → R => (Finset.univ.filter (c · ≠ 0)).card).wf.has_min _ e
   refine ⟨c, hc, fun σ s i => by_contra fun n => ?_⟩
   obtain ⟨k, -, hk⟩ : ∃ k ∈ Finset.univ, ∀ j ∈ Finset.univ, σ (c k) - c k ∣ σ (c j) - c j := by
     refine Finset.Nonempty.cons_induction (fun a => ⟨a, by simp, by simp⟩) (fun a t _ _ ⟨k, m, u⟩ => ?_) ⟨i, Finset.mem_univ i⟩
@@ -22,7 +22,7 @@ theorem natDegreeNeEval {R M ι : Type} [CommRing R] [IsDomain R] [ValuationRing
   have d0 : ∑ j, d j • m j = 0 := (aevalMemSubmodule_2 _ _ (by
     simp only [Finset.smul_sum, smul_smul, ← hd, sub_smul, Finset.sum_sub_distrib, h σ s c hc, show ∑ i, c i • m i = r from hc,
       sub_self])).resolve_left mvPolynomialInProof
-  refine aevalEqZero (fun j => c j - c k * d j) (by
+  refine argumentInProof_447 (fun j => c j - c k * d j) (by
     show ∑ j, _ = r
     simp only [sub_smul, mul_smul, Finset.sum_sub_distrib, ← Finset.smul_sum, d0, smul_zero, sub_zero]; exact hc)
     (Finset.card_lt_card ⟨fun j u => ?_, fun u => ?_⟩)

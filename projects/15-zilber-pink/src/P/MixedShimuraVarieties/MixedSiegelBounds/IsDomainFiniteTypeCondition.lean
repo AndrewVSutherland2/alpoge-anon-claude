@@ -141,12 +141,12 @@ theorem hrestInProof (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) {
     exact Submodule.mem_comap.2 <| Submodule.subset_span ⟨(c A).1 y, Z, by rw [z2Impl, mulEqOne_9]; rfl, z1Impl⟩
 
 theorem matrixLeDim (z : SubringConditionCondition) {g r M : ℕ} (lv : subringInProof 9 g M) (D : distLeAdd g r M ⊥) (e : Fin D.n ≃ elimAddCases g r M)
-    (d1 : ∀ i, (D.α i).degree = 1) (d2 : ∀ T i, D.θ T i = co M T (e i)) {δ Dg : ℕ} {matrixInProof_38 : ℝ} (h0 : 0 ≤ matrixInProof_38)
+    (d1 : ∀ i, (D.α i).degree = 1) (d2 : ∀ T i, D.θ T i = co M T (e i)) {δ Dg : ℕ} {argumentInProof_485 : ℝ} (h0 : 0 ≤ argumentInProof_485)
     {K : IntermediateField ℚ ℂ} [NumberField K] {𝒢 : Set (MvPolynomial (elimAddCases g r M) K)} (k1Impl : Module.finrank ℚ K ≤ Dg)
-    (k2Impl : ∀ P ∈ 𝒢, (∃ k ≤ δ, P.IsHomogeneous k) ∧ ∀ m, Height.logHeight₁ (P.coeff m) ≤ matrixInProof_38 * Module.finrank ℚ K)
+    (k2Impl : ∀ P ∈ 𝒢, (∃ k ≤ δ, P.IsHomogeneous k) ∧ ∀ m, Height.logHeight₁ (P.coeff m) ≤ argumentInProof_485 * Module.finrank ℚ K)
     {Z : Set (Pt (g + r))} (eZ : Z = {T ∈ upperLeftSiegelDomain g r | ∀ P ∈ 𝒢, aeval (co M T) P = 0}) : ∃ ω : ℕ,
-    ((ω : ℝ) ≤ (Dg + matrixInProof_38 + 2) ^ eeInProof g r M δ ∧ ((ω * ω : ℕ) : ℝ) ≤ (Dg + matrixInProof_38 + 2) ^ eeInProof g r M δ ∧
-      ((M ^ 2 * ω : ℕ) : ℝ) ≤ (Dg + matrixInProof_38 + 2) ^ eeInProof g r M δ) ∧ {W | F.Optimal (upperLeftSiegelDomain g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W}.Finite ∧
+    ((ω : ℝ) ≤ (Dg + argumentInProof_485 + 2) ^ eeInProof g r M δ ∧ ((ω * ω : ℕ) : ℝ) ≤ (Dg + argumentInProof_485 + 2) ^ eeInProof g r M δ ∧
+      ((M ^ 2 * ω : ℕ) : ℝ) ≤ (Dg + argumentInProof_485 + 2) ^ eeInProof g r M δ) ∧ {W | F.Optimal (upperLeftSiegelDomain g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W}.Finite ∧
     {W | F.Optimal (upperLeftSiegelDomain g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W}.ncard ≤ ω ∧ ∀ W, F.Optimal (upperLeftSiegelDomain g r) D.isHomogeneousIdentity D.subMembershipSubalgebra Z W →
       MvPolynomialUnivCondition (co M) (F.dim (upperLeftSiegelDomain g r) D.isHomogeneousIdentity W) ω W ∧ ∃ S, IsLeast {S | D.subMembershipSubalgebra S ∧ W ⊆ S} S ∧ D.EncArrTopEncData S ω := by
   classical
@@ -156,10 +156,10 @@ theorem matrixLeDim (z : SubringConditionCondition) {g r M : ℕ} (lv : subringI
   have R1Impl : 1 ≤ R := by omega
   obtain ⟨μ, m1, a, 𝒢', prodEqMul, maxLeMaxRightMap, modelInProof⟩ := aevalIff_4 e 𝒢 (fun P h => (k2Impl P h).1) (R := R) (by omega) f3Impl
   obtain ⟨ω, argumentInProof_399, w1Impl, w2Impl, submoduleExpSym⟩ := z g M lv r ⊥ D R ⟨⟨f1, by omega⟩, f2, fun i => (d1 i).le.trans R1Impl, bot_le⟩ μ (m1.trans f4)
-    𝒢' prodEqMul (fun i => algebraMap K ℂ (a i)) Dg (μ * matrixInProof_38) ⟨K, inferInstance, a, k1Impl, fun _ => rfl, by
+    𝒢' prodEqMul (fun i => algebraMap K ℂ (a i)) Dg (μ * argumentInProof_485) ⟨K, inferInstance, a, k1Impl, fun _ => rfl, by
       have : (0 : ℝ) < Module.finrank ℚ K := by exact_mod_cast Module.finrank_pos
       rw [ThetaGaloisOrbits.ht, div_le_iff₀ this, mul_assoc]
-      refine (Finset.sum_le_card_nsmul _ _ (matrixInProof_38 * Module.finrank ℚ K) fun i _ => ?_).trans (by simp)
+      refine (Finset.sum_le_card_nsmul _ _ (argumentInProof_485 * Module.finrank ℚ K) fun i _ => ?_).trans (by simp)
       obtain ⟨P, p1, m, p2⟩ := maxLeMaxRightMap i
       rw [p2]; exact (k2Impl P p1).2 m⟩
   have nn := ackBound (M := M) h0 R1Impl (m1.trans f4) (by omega) argumentInProof_399 hx

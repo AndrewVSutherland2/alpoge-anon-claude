@@ -195,10 +195,10 @@ theorem existsComputableNumberField (frames : NumberFieldZModCarrierCondition) (
       have := Nat.le_mul_of_pos_right (actionInProof_2 B B) (two_pos.trans_le hn)
       unfold framesInProof_2
       omega
-    have subMembership : denseInProof_2 g k ≤ framesInProof b k :=
+    have argumentInProof_508 : denseInProof_2 g k ≤ framesInProof b k :=
       (Nat.mul_le_mul_left _ hr).trans (Nat.le_mul_of_pos_right _ k₀.bot_lt)
     replace deg : finrank ℚ L ≤ D := (deg.trans (Nat.mul_le_mul (eReal_5.trans (Nat.mul_le_mul_right _ hK))
-      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left subMembership _)))).trans (hD ▸ le_add_right le_add_self)
+      (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left argumentInProof_508 _)))).trans (hD ▸ le_add_right le_add_self)
     replace len := len.trans ((Nat.le_self_pow two_ne_zero _).trans ((Nat.le_mul_of_pos_right _ (Nat.succ_pos _)).trans
       ((Nat.le_mul_of_pos_right _ n₁).trans factorialBound)))
     have hB : framesInProof_2 b n k B ≤ D ∧ B ≤ D := hD ▸ ⟨le_add_right le_self_add, le_add_self⟩

@@ -35,20 +35,20 @@ theorem valEqInfEq {a b : L} {a' b' : L'} (ha : P a a') (hb : P b b') : rankDist
 include dense
 
 theorem existsDenseOneDivPosOfNat (a : L) : ∃ c : L', ∀ x x', P x x' → rankDistance c x' ≤ rankDistance a x := by
-  choose b hb isOpenMemTarget using fun n : ℕ => dense a (1 / ((n : ℝ) + 1)) Nat.one_div_pos_of_nat
+  choose b hb argumentInProof_479 using fun n : ℕ => dense a (1 / ((n : ℝ) + 1)) Nat.one_div_pos_of_nat
   choose b' hb' using hb
   have lim : Tendsto (fun n : ℕ => 1 / ((n : ℝ) + 1)) atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
   obtain ⟨c, hc⟩ := existsLimSig b' fun ε hε => by
     obtain ⟨k, hk⟩ := eventually_atTop.1 (lim.eventually_lt_const (half_pos hε))
     refine ⟨k, fun m hm n hn => ?_⟩
     rw [valEqInfEq val_eq inf (hb' m) (hb' n)]
-    linarith [relBound_4 (b m) a (b n), supCommInfCommEq (b m) a, isOpenMemTarget m, isOpenMemTarget n, hk m hm, hk n hn]
+    linarith [relBound_4 (b m) a (b n), supCommInfCommEq (b m) a, argumentInProof_479 m, argumentInProof_479 n, hk m hm, hk n hn]
   refine ⟨c, fun x x' hx => ?_⟩
   have lim' := (hc.add lim).add_const (rankDistance a x)
   rw [add_zero, zero_add] at lim'
   refine ge_of_tendsto' lim' fun n => ?_
   have e := valEqInfEq val_eq inf (hb' n) hx
-  linarith [relBound_4 c (b' n) x', supCommInfCommEq c (b' n), relBound_4 (b n) a x, supCommInfCommEq (b n) a, isOpenMemTarget n]
+  linarith [relBound_4 c (b' n) x', supCommInfCommEq c (b' n), relBound_4 (b n) a x, supCommInfCommEq (b n) a, argumentInProof_479 n]
 
 theorem appEqRel : ∃ f : L → L', (∀ a a', P a a' → f a = a') ∧ (∀ a, val (f a) = val a) ∧
     ∀ a b, f (a ⊓ b) = f a ⊓ f b := by
@@ -56,11 +56,11 @@ theorem appEqRel : ∃ f : L → L', (∀ a a', P a a' → f a = a') ∧ (∀ a,
   have ext : ∀ a a', P a a' → f a = a' := fun a a' h =>
     aEqB_5 (le_antisymm ((hf a a a' h).trans_eq (valueEqZero_30 a)) (valueNonneg_8 _ _))
   have evalBoundInProof : ∀ a b, rankDistance (f a) (f b) ≤ rankDistance a b := fun a b => le_of_forall_pos_le_add fun ε hε => by
-    obtain ⟨x, ⟨x', hx⟩, isOpenMemTarget⟩ := dense b (ε / 2) (half_pos hε)
+    obtain ⟨x, ⟨x', hx⟩, argumentInProof_479⟩ := dense b (ε / 2) (half_pos hε)
     linarith [relBound_4 (f a) x' (f b), supCommInfCommEq x' (f b), hf a x x' hx, hf b x x' hx, relBound_4 a b x]
   refine ⟨f, ext, fun a => ?_, fun a b => ?_⟩
   · refine sub_eq_zero.1 (abs_nonpos_iff.1 (le_of_forall_pos_le_add fun ε hε => ?_))
-    obtain ⟨x, ⟨x', hx⟩, isOpenMemTarget⟩ := dense a (ε / 2) (half_pos hε)
+    obtain ⟨x, ⟨x', hx⟩, argumentInProof_479⟩ := dense a (ε / 2) (half_pos hε)
     have h₁ := abs_le.1 (subBound (f a) x')
     have h₂ := abs_le.1 (subBound a x)
     rw [abs_le]

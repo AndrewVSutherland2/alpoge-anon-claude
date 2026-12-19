@@ -84,18 +84,18 @@ theorem rel (q : Pt e g₂ g₂' J₂ centerInvariantMatrix) (h : MvPolynomialIs
     rw [sub_mul, one_mul, sub_eq_zero] at d2
     exact d1.trans d2.symm
   have ringHomEqMatrix : (1 - e) * e = 0 := by rw [sub_mul, one_mul, m.eeImpl, sub_self]
-  have valuationSubringValuation : z * (1 - e) = (1 - e) * z := by rw [mul_sub, sub_mul, ez, mul_one, one_mul]
+  have argumentInProof_521 : z * (1 - e) = (1 - e) * z := by rw [mul_sub, sub_mul, ez, mul_one, one_mul]
   have mulLeCast := h.isKillingDistinct u
   have finiteTypeEqSpec : (1 - e)ᵀ * killingMatrix D.L ℂ = killingMatrix D.L ℂ * (1 - e) := by rw [transpose_sub, transpose_one, sub_mul, mulIdentity_615 m.c, mul_sub, one_mul, mul_one]
   refine ⟨ez, ?_, ?_, ?_⟩
   · rw [mul_fromCols, (mulIdentity_725 h).1, Matrix.add_mul, Matrix.mul_assoc z, Matrix.sub_mul, c1, Matrix.one_mul, sub_zero, add_zero, add_mul,
       mul_assoc, ringHomEqMatrix, mul_zero, zero_add, m.eeImpl]
   · have t : σ₂ * (z * (1 - e)) = z * ((1 - e) * σ) := by
-      conv_lhs => rw [← ackBound_2, mulIdentity_62 s.symm, mul_assoc, mulIdentity_62 phiInProof, ← mul_assoc, ← valuationSubringValuation, mul_assoc]
+      conv_lhs => rw [← ackBound_2, mulIdentity_62 s.symm, mul_assoc, mulIdentity_62 phiInProof, ← mul_assoc, ← argumentInProof_521, mul_assoc]
     rw [fromRows_mul, mul_add e, d1, zero_add, m.eeImpl, Matrix.mul_assoc _ σ₂, mul_add, t, b4Impl, Matrix.mul_add, c3Impl, add_zero, (mulIdentity_725 h).2,
       transpose_mul, Matrix.mul_assoc _ zᵀ, Matrix.mul_assoc _ (zᵀ * _), mulIdentity_62 mulLeCast, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
       Matrix.mul_sub, c2, Matrix.mul_one, sub_zero]
-  · have t : (z * (1 - e))ᵀ * killingMatrix D.L ℂ * e = 0 := by rw [valuationSubringValuation, transpose_mul, mul_assoc, mul_assoc, mulIdentity_62 finiteTypeEqSpec, mul_assoc, ringHomEqMatrix, mul_zero, mul_zero]
+  · have t : (z * (1 - e))ᵀ * killingMatrix D.L ℂ * e = 0 := by rw [argumentInProof_521, transpose_mul, mul_assoc, mul_assoc, mulIdentity_62 finiteTypeEqSpec, mul_assoc, ringHomEqMatrix, mul_zero, mul_zero]
     rw [transpose_add, add_mul, add_mul, mul_add, t, mulIdentity_615 m.c, mul_assoc _ e, mul_add e, d1, zero_add, m.eeImpl, transpose_mul,
       mul_assoc _ zᵀ, mul_assoc _ (zᵀ * _), mulIdentity_62 mulLeCast, mulIdentity_62 finiteTypeEqSpec, mul_assoc, mul_sub (1 - e), ringHomEqMatrix, add_zero, ← mul_add]
     simp

@@ -50,7 +50,7 @@ private theorem iocIdentity_20 (hY : NumberFieldFinrankCondition_10.AntiAntitone
   simpa only [← neg_add, Finset.sum_neg_distrib, neg_le_neg_iff] using neg
 end Order
 
-section SampleClassTuple
+section Auxiliary
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y y' : M.F} {ρ ρ' : ℕ}
 
 private theorem iocIdentity_21 (h : BinaryForms.IsIntegerStepWithin y ρ) (φ : M.Sub Unit → ℝ) (k : ℕ) :
@@ -100,7 +100,7 @@ theorem ceilNonposCastOne (U : M.Sub Unit) : BinaryForms.IsIntegerStepWithin (L2
   have low : ((⌈a⌉ : ℤ) : ℝ) ≤ 0 ↔ a ≤ 0 := by exact_mod_cast Int.ceil_le (z := 0)
   have high : ((⌈a⌉ : ℤ) : ℝ) ≤ 1 ↔ a ≤ 1 := by exact_mod_cast Int.ceil_le (z := 1)
   simp only [L2Filtration.stepEqBot_2, low, high]
-end SampleClassTuple
+end Auxiliary
 
 section BoundCondition
 variable {L : Type*} [CompleteRankLattice L] {y y' w w' : L2Filtration L}

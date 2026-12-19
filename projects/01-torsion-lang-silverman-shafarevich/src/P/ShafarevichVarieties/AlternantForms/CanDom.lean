@@ -135,13 +135,13 @@ theorem rangeEqIdeal (constantCoeffEqAdd : IdealInrBoundCondition) (vb : MatrixV
   have matrixInProof_35 := ((isUnit_pow_iff a0.ne').1 (isUnit_of_mul_isUnit_right un)).map (residue V)
   rw [RingHom.map_det] at matrixInProof_35
   letI := (ResidueField.map f).toAlgebra
-  have zMod_7 : ∀ q, eval₂ ((residue V).comp f) (fun i => residue V (x i)) q ≠ 0 ↔ q ∉ P := fun q => by
+  have argumentInProof_525 : ∀ q, eval₂ ((residue V).comp f) (fun i => residue V (x i)) q ≠ 0 ↔ q ∉ P := fun q => by
     rw [← hom_eval₂, ev, residue_ne_zero_iff_isUnit, isUnitInProof_122]
   refine (residue_ne_zero_iff_isUnit _).1 (aevalIdentity_2 constantCoeffEqAdd aevalEqPolynomial dom residue_surjective can mod (ResidueField.map_comp_residue f) (hEvalIdentity_62 (residue V) impMulDivCan valuationLtOne_9)
     (by rw [← valuationStrictBound f (residue V) g x]; exact hEvalIdentity_62 (residue V) ⟨i₀, uy⟩ valuationLePow_5) (fun t m => inj f4.1 matrixInProof_35.ne_zero (fun i => ?_) t (f2.2.superset m)) fun p z => ?_)
   · exact (valuationStrictBound f (residue V) g (w i)).symm.trans (hj (residue V) i)
-  · obtain ⟨h, h0, m⟩ := red p (by_contra fun w => (zMod_7 p).2 w z)
-    exact ⟨h, (zMod_7 h).2 h0, by rw [ker_residue]; exact m⟩
+  · obtain ⟨h, h0, m⟩ := red p (by_contra fun w => (argumentInProof_525 p).2 w z)
+    exact ⟨h, (argumentInProof_525 h).2 h0, by rw [ker_residue]; exact m⟩
 
 end ProjectiveVarieties.SubgroupEquivSubCondition
 

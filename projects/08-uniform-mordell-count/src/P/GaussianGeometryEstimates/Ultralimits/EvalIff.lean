@@ -37,14 +37,14 @@ private theorem InlCondition.distBound_29 (h : S.InlCondition y x.1) (a : ℕ) :
     (∀ i, BinaryForms.IsIntegerStepWithin (w i) (2 * a * S.lam i)) ∧ ∀ i, InfLeSupIsModularLatticeTheory.StepCondition_5 (w i) (y i) := by
   obtain ⟨ρ, lab, -⟩ := h.1.range
   obtain ⟨v, hvImpl, le, close, -⟩ := InlCondition.inlConditionLeDist h a
-  choose w fin hD isOpenMemTarget int steps using fun i => InfLeSupIsModularLatticeTheory.distBound_29 S.d (h.1.fin i) (lab i) (a * S.lam i)
+  choose w fin hD argumentInProof_479 int steps using fun i => InfLeSupIsModularLatticeTheory.distBound_29 S.d (h.1.fin i) (lab i) (a * S.lam i)
   have isIntegralIff : ∀ i, BinaryForms.IsIntegerStepWithin (w i) (2 * a * S.lam i) := fun i => by
     simpa only [NNReal.coe_mul, NNReal.coe_natCast, ← Nat.cast_mul, Nat.ceil_natCast, mul_assoc] using int i
   refine ⟨w, (OfBoundTransIsLittleOTheory.cBound_12 hvImpl fin isIntegralIff ?_ (TransIsBigOCeilLtAddOneTheory.tendstoGtLam_5 S (c := 5) (.of_forall fun i => ?_))
     (c := S.ht y) fun ε hε => ?_).1, isIntegralIff, steps⟩
   · simpa only [Nat.cast_mul] using (TransIsBigOCeilLtAddOneTheory.lamEqFilter S).const_mul_left ((2 : ℕ) * a : ℝ)
   · rw [abs_of_nonneg dist_nonneg]
-    linarith [dist_triangle_right (v i) (w i) ((y i).truncate (a * S.lam i)).shiftByNegFirstMoment, close i, isOpenMemTarget i]
+    linarith [dist_triangle_right (v i) (w i) ((y i).truncate (a * S.lam i)).shiftByNegFirstMoment, close i, argumentInProof_479 i]
   · filter_upwards [(IntegralIdentityLogCondition.tendstoBound_3 h.1).1.eventually_le_const (lt_add_of_pos_right _ hε), TransIsBigOCeilLtAddOneTheory.lamPos S]
       with i hi pos
     exact (div_le_div_of_nonneg_right (hD i) pos.le).trans hi
@@ -145,7 +145,7 @@ theorem evalIff (S : IndepCondition R) : S.valuationLePow_3.UltrafilterTendstoAt
   have size : R.scaledUltralimit (fun i => Real.log (u₀ R i / (1 : ℕ))) = 1 := by
     simp only [Nat.cast_one, div_one]
     exact valuationSubringEqOne.2
-  have mvPolynomialInProof_4 : ∀ {u : ℕ → ℕ} (ξ 𝔡 : ℝ≥0), (valuationSubringInProof.inf u).SubringLamCondition R → (𝔡 : ℝ) = (valuationSubringInProof.inf u).depth R →
+  have argumentInProof_490 : ∀ {u : ℕ → ℕ} (ξ 𝔡 : ℝ≥0), (valuationSubringInProof.inf u).SubringLamCondition R → (𝔡 : ℝ) = (valuationSubringInProof.inf u).depth R →
       (valuationSubringInProof.inf u).depth R * (S.surjectiveIffValuation _).limUnderAtTop x ((S.surjectiveIffValuation (.inf u)).ν (ξ • z)) =
         S.infLog (fun _ => 1) (u₀ R) x ((ξ * 𝔡) • z) := fun {u} ξ 𝔡 hu hFractionalIdealDistinct_2 => by
     have ne : 𝔡 ≠ 0 := (NNReal.coe_pos.1 (hFractionalIdealDistinct_2 ▸ hu.2.2 u rfl)).ne'
@@ -155,7 +155,7 @@ theorem evalIff (S : IndepCondition R) : S.valuationLePow_3.UltrafilterTendstoAt
   lift (valuationSubringInProof.inf u).depth R to ℝ≥0 using (hu.2.2 u rfl).le with 𝔡 hFractionalIdealDistinct_2
   lift (valuationSubringInProof.inf u').depth R to ℝ≥0 using (hu'.2.2 u' rfl).le with liftValuationSubring_2 liftValuationSubring
   rw [hFractionalIdealDistinct_2, liftValuationSubring]
-  refine (mvPolynomialInProof_4 ξ 𝔡 hu hFractionalIdealDistinct_2).trans (Eq.trans ?_ (mvPolynomialInProof_4 finiteIndexInProof liftValuationSubring_2 hu' liftValuationSubring).symm)
+  refine (argumentInProof_490 ξ 𝔡 hu hFractionalIdealDistinct_2).trans (Eq.trans ?_ (argumentInProof_490 finiteIndexInProof liftValuationSubring_2 hu' liftValuationSubring).symm)
   rw [show ξ * 𝔡 = finiteIndexInProof * liftValuationSubring_2 by exact_mod_cast e]
 
 end IndepCondition

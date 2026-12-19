@@ -180,7 +180,7 @@ theorem existsMatrixOfReal {Ω : Matrix (Fin g) (Fin g) ℂ} (h : ThetaCharacter
   have one : (1 : Matrix (Fin g) (Fin g) ℝ).map ((↑) : ℝ → ℂ) = 1 :=
     Matrix.map_one _ Complex.ofReal_zero Complex.ofReal_one
   have c : Y.map ((↑) : ℝ → ℂ) * (Y⁻¹).map Complex.ofReal = 1 := by rw [← ofRealIdentity_12, mul_nonsing_inv _ u, one]
-  have mapsToIdentity : BijectiveCondition (matrixInProof_84 (X.map Complex.ofReal + Complex.I • Y.map Complex.ofReal))
+  have argumentInProof_484 : BijectiveCondition (matrixInProof_84 (X.map Complex.ofReal + Complex.I • Y.map Complex.ofReal))
       (fromBlocks (Y⁻¹ * X) Y⁻¹ (-(Y + X * Y⁻¹ * X)) (-(X * Y⁻¹))) := by
     constructor
     · rw [fromBlocks_map, fromCols_mul_fromBlocks]
@@ -195,7 +195,7 @@ theorem existsMatrixOfReal {Ω : Matrix (Fin g) (Fin g) ℂ} (h : ThetaCharacter
       ext x a
       simp [hL, ThetaCharacteristics.K.mapsToIdentity, ThetaCharacteristics.K.ofRealIdentity, mulVec, dotProduct, Fintype.sum_sum_type, one_apply,
         Equiv.sumArrowEquivProdArrow]
-  refine ⟨_, mapsToIdentity, mapsToIdentity.mulEqDet_2, by rw [transpose_neg, J_transpose], ?_, ?_⟩
+  refine ⟨_, argumentInProof_484, argumentInProof_484.mulEqDet_2, by rw [transpose_neg, J_transpose], ?_, ?_⟩
   · have := (fromBlocksPosDef hY hY.inv).conjTranspose_mul_mul_same (B := fromBlocks 1 0 X 1)
       (mulVec_injective_of_isUnit (by simp [isUnit_iff_isUnit_det]))
     convert this using 1

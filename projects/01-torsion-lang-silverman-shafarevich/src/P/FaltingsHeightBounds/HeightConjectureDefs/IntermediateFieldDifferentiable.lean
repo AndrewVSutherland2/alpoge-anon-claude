@@ -329,17 +329,17 @@ theorem intermediateFieldDifferentiable : NumberFieldMvPolynomialCondition_77 :=
     fderiv ℂ (T (A (x j))) z (Pi.single k 1) * T (B (x j)) z -
       T (A (x j)) z * fderiv ℂ (T (B (x j))) z (Pi.single k 1)
   let PullBindCondition : (Fin g → ℂ) → ℂ := fun z => T (A f) z * (D z).det
-  let mvPowerSeries_6 : (Fin g → ℂ) → ℂ := fun z => T (B f) z * ∏ j, T (B (x j)) z ^ 2
+  let argumentInProof_492 : (Fin g → ℂ) → ℂ := fun z => T (B f) z * ∏ j, T (B (x j)) z ^ 2
   have hNatDegreeLeN : Differentiable ℂ PullBindCondition := (argumentInProof _).mul (differentiableGtDet_2 fun j k =>
     ((differentiableGtFderiv_2 hτ _ _).mul (argumentInProof _)).sub
       ((argumentInProof _).mul (differentiableGtFderiv_2 hτ _ _)))
-  have hNatDegreeLeN_2 : Differentiable ℂ mvPowerSeries_6 :=
+  have hNatDegreeLeN_2 : Differentiable ℂ argumentInProof_492 :=
     (argumentInProof _).mul (differentiableGtProd Finset.univ
       (fun j z => T (B (x j)) z ^ 2) fun j => (argumentInProof _).pow 2)
   have hgood : ∀ᵐ z, T (B f) z ≠ 0 ∧ ∀ j, T (B (x j)) z ≠ 0 :=
     (valueNeZero_64 hτ hkerImpl (hB f)).and
       (ae_all_iff.2 fun j => valueNeZero_64 hτ hkerImpl (hB (x j)))
-  have helimInProof : ∀ᵐ z, mvPowerSeries_6 z ≠ 0 ∧ mvPolynomialCoeff hM m s τ σ ε z = PullBindCondition z / mvPowerSeries_6 z := by
+  have helimInProof : ∀ᵐ z, argumentInProof_492 z ≠ 0 ∧ mvPolynomialCoeff hM m s τ σ ε z = PullBindCondition z / argumentInProof_492 z := by
     filter_upwards [hgood] with z hz
     have hprodImpl : ∏ j, T (B (x j)) z ^ 2 ≠ 0 :=
       Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (hz.2 j)
@@ -365,7 +365,7 @@ theorem intermediateFieldDifferentiable : NumberFieldMvPolynomialCondition_77 :=
       rw [← Matrix.det_mul_column]
       simp only [Matrix.of_apply]
     have hb := hz.1
-    simp only [PullBindCondition, mvPowerSeries_6]
+    simp only [PullBindCondition, argumentInProof_492]
     rw [hform, hDz, hdetImpl, hfunImpl f]
     have hp := hprodImpl
     simp only [T] at hb hp ⊢
@@ -382,21 +382,21 @@ theorem intermediateFieldDifferentiable : NumberFieldMvPolynomialCondition_77 :=
     ext j k
     simp only [Matrix.of_apply]
     rw [← fderiv_comp_add_right, (hzjImpl j).fderiv_eq]
-  have hquot : ∀ p q : Fin g → ℤ, ∀ᵐ z, mvPowerSeries_6 z ≠ 0 ∧ mvPowerSeries_6 (z + matrixMulVec_2 τ M p q) ≠ 0 ∧
-      PullBindCondition (z + matrixMulVec_2 τ M p q) / mvPowerSeries_6 (z + matrixMulVec_2 τ M p q) =
-        PullBindCondition z / mvPowerSeries_6 z := by
+  have hquot : ∀ p q : Fin g → ℤ, ∀ᵐ z, argumentInProof_492 z ≠ 0 ∧ argumentInProof_492 (z + matrixMulVec_2 τ M p q) ≠ 0 ∧
+      PullBindCondition (z + matrixMulVec_2 τ M p q) / argumentInProof_492 (z + matrixMulVec_2 τ M p q) =
+        PullBindCondition z / argumentInProof_492 z := by
     intro p q
     have htrImpl := (measurePreserving_add_right volume
       (matrixMulVec_2 τ M p q)).quasiMeasurePreserving.ae helimInProof
     filter_upwards [helimInProof, htrImpl, hper p q] with z h1 h2 h3
     exact ⟨h1.1, h2.1, by rw [← h2.2, ← h1.2, h3]⟩
-  refine ⟨PullBindCondition, mvPowerSeries_6, hNatDegreeLeN, hNatDegreeLeN_2, helimInProof.mono fun z hz => hz.1, helimInProof.mono fun z hz => hz.2,
+  refine ⟨PullBindCondition, argumentInProof_492, hNatDegreeLeN, hNatDegreeLeN_2, helimInProof.mono fun z hz => hz.1, helimInProof.mono fun z hz => hz.2,
     fun p q => ?_, fun K hK => ?_⟩
   · filter_upwards [hquot p q] with z hz
     exact (div_eq_div_iff hz.2.1 hz.1).1 hz.2.2
   · refine integralLtTop hτ hM
       (fun p q => (hquot p q).mono fun z hz => by simp only [hz.2.2]) ?_ hK
-    calc ∫⁻ z in icoMatrix τ M, (‖PullBindCondition z / mvPowerSeries_6 z‖₊ : ENNReal) ^ 2
+    calc ∫⁻ z in icoMatrix τ M, (‖PullBindCondition z / argumentInProof_492 z‖₊ : ENNReal) ^ 2
         = ∫⁻ z in icoMatrix τ M, (‖mvPolynomialCoeff hM m s τ σ ε z‖₊ : ENNReal) ^ 2 :=
           lintegral_congr_ae (ae_restrict_of_ae (helimInProof.mono fun z hz => by simp only [hz.2]))
       _ ≤ m.eNNReal s := eNNRealBound_26 hM m hτ hkerImpl hsep

@@ -254,7 +254,7 @@ theorem factorialSqNonnegMap : PosDefMatrixCondition → AnalyticAtMatrixConditi
   intro fl sf n N d
   obtain ⟨C, C1, hC⟩ := normLeEval N d
   generalize hc : N - (n + 1) = c
-  refine ⟨(c * c * c.factorial * N * C ^ (c + 1)) ^ 2, (c + 1) * 2, sq_nonneg _, fun J G ξ Z ε μ R ρ pr vr R1Impl ackBound_4 b aevalEqZero x w => ?_⟩
+  refine ⟨(c * c * c.factorial * N * C ^ (c + 1)) ^ 2, (c + 1) * 2, sq_nonneg _, fun J G ξ Z ε μ R ρ pr vr R1Impl ackBound_4 b argumentInProof_447 x w => ?_⟩
   have hl : SourceChartAtCondition (chartAt (E n) x) := Z.differentiableAtGtTop x
   have mvPolynomialBound_2 := mem_chart_source (E n) x
   obtain ⟨p, pa, p1⟩ := normEqOne_45 pr.form ((pr.differentiableAtGtTop _).1 hl x mvPolynomialBound_2)
@@ -265,7 +265,7 @@ theorem factorialSqNonnegMap : PosDefMatrixCondition → AnalyticAtMatrixConditi
   rw [(chartAtIdentity_2 Z x μ).1, fderiv_neg] at li
   rw [(chartAtIdentity_2 Z x μ).2] at toSubmoduleInProof_2
   obtain ⟨-, -, -, valuationLtIsAlgebraic, matrixInProof_26, -⟩ := fl n N p Y _ im
-  obtain ⟨ι, κ, hρ⟩ := aevalEqZero _ m p1
+  obtain ⟨ι, κ, hρ⟩ := argumentInProof_447 _ m p1
   have intermediateFieldFrame : 0 ≤ R := by linarith
   have tg : ∀ᶠ z in 𝓝 (chartAt (E n) x x), ∀ (a : ℂ) u, instLogDetMax G (p z) (a • p z + fderiv ℂ p z u) = 0 := pa.2.mono fun z h a u => (h.2.2.2 _).2 ⟨a, u, rfl⟩
   have hY := lo.2.2.2.self_of_nhds

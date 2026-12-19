@@ -46,10 +46,10 @@ theorem powNonneg_2 (hQ : Function.Injective Q) (hg : 2 < 2 * genusImpl K L + m)
       exact ih _ (e ▸ lt) f' ν' rfl
 
 theorem existsMatrixCondition (ν : ValuationSubringTranscendentalPair W f Q) (hν : ν.MatrixCondition_4) : ∃ (f : L) (ν : ValuationSubringTranscendentalPair W f Q), ν.MatrixCondition_4 ∧ ν.ContinuousOnClosedBallCondition := by
-  obtain ⟨-, ⟨c, -, -, hc⟩, mapDomainEqDegree⟩ := h.sections K L W hW f ν.tr
+  obtain ⟨-, ⟨c, -, -, hc⟩, argumentInProof_483⟩ := h.sections K L W hW f ν.tr
   obtain ⟨_, _, hV, -⟩ := h.basic K L W hW
   obtain ⟨n, hn⟩ := ((h.closure K L W hW f ν.tr).1.image fun V => 2 * V.g + 2 * ν.formallySmoothIsLocalRing V + 2).bddAbove
-  obtain ⟨c', -, -, hc'⟩ := mapDomainEqDegree c c |n|
+  obtain ⟨c', -, -, hc'⟩ := argumentInProof_483 c c |n|
   obtain ⟨_, f', ν', -, e, e₁, e₂, t, -⟩ := h.adjoinIdentity K L W hW f m Q ν c' fun V hf => by
     have := (hV V).1
     have tr := ((hV V).2.2.1 f).1 hf

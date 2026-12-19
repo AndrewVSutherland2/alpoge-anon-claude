@@ -109,26 +109,26 @@ private theorem MatrixSquareAlternatingBlockData.preimageImpl {j' : Matrix κ κ
       mul_smul_comm, mul_assoc, nonsing_inv_mul_cancel_left _ _ hE.hMulIdentity_2, ElimCardValuationSubringCondition, smul_smul]
 
 private theorem MatrixAddSubgroupCondition.adjointNorm {Λ : AddSubgroup (Fin g → ℂ)} {Ω : Matrix (Fin h) (Fin h) ℂ} (f : MatrixAddSubgroupCondition Λ Ω)
-    (p : BijectiveCondition P j) (weierstrassPIdentity : ∀ z, z ∈ Λ ↔ ∃ m : κ → ℤ, z = P *ᵥ fun i => (m i : ℂ)) {j'}
+    (p : BijectiveCondition P j) (argumentInProof_523 : ∀ z, z ∈ Λ ↔ ∃ m : κ → ℤ, z = P *ᵥ fun i => (m i : ℂ)) {j'}
     (p' : BijectiveCondition (matrixInProof_84 Ω) j') (H : MatrixTraceCondition_2 j' d) : MatrixTraceCondition_2 j d := by
   obtain ⟨-, N, Q, hMulIdentity_112, hQ, hN⟩ := f
   obtain ⟨A, hA, submoduleSubfield_3⟩ := p'.isUnitEqFinsupp p (T := Q) fun m =>
-    ((weierstrassPIdentity _).1 (hQ _ (latticeIff.2 ⟨m, rfl⟩))).imp fun _ => Eq.symm
-  obtain ⟨B, hB, linearIndependentInProof_56⟩ := p.isUnitEqFinsupp p' (T := N) fun m => latticeIff.1 ((hN _).1 ((weierstrassPIdentity _).2 ⟨m, rfl⟩))
+    ((argumentInProof_523 _).1 (hQ _ (latticeIff.2 ⟨m, rfl⟩))).imp fun _ => Eq.symm
+  obtain ⟨B, hB, linearIndependentInProof_56⟩ := p.isUnitEqFinsupp p' (T := N) fun m => latticeIff.1 ((hN _).1 ((argumentInProof_523 _).2 ⟨m, rfl⟩))
   refine H.downCastIdentity (p.xEqY_23 ?_) submoduleSubfield_3 linearIndependentInProof_56
   rw [castIdentity_2, ← Matrix.mul_assoc, hA, Matrix.mul_assoc, hB, ← Matrix.mul_assoc, hMulIdentity_112,
     Matrix.map_one _ Int.cast_zero Int.cast_one, Matrix.one_mul, Matrix.mul_one]
 
 private theorem MatrixDetCondition_5.existsIsUnitDet {Λ : AddSubgroup (Fin g → ℂ)} (c : MatrixDetCondition_5 Λ k) (k₀ : k ≠ 0)
     {P : Matrix (Fin g) (ComplexCarrier g) ℂ} {j} (p : BijectiveCondition P j)
-    (weierstrassPIdentity : ∀ z, z ∈ Λ ↔ ∃ m : ComplexCarrier g → ℤ, z = P *ᵥ fun i => (m i : ℂ)) : ∃ E, MatrixAlternatingPosDefComplexData j E (k * k) := by
+    (argumentInProof_523 : ∀ z, z ∈ Λ ↔ ∃ m : ComplexCarrier g → ℤ, z = P *ᵥ fun i => (m i : ℂ)) : ∃ E, MatrixAlternatingPosDefComplexData j E (k * k) := by
   obtain ⟨Ω, N, mvPowerSeriesPderiv, N₀, h₁, h₂⟩ := c
   obtain ⟨j', p', pr⟩ := existsMatrixOfReal mvPowerSeriesPderiv
   have u : IsUnit N.det := isUnit_iff_ne_zero.2 N₀
-  obtain ⟨C, hC, hLinearMapEqInfLeLeft⟩ := p.isUnitEqFinsupp p' (T := N⁻¹) fun m => latticeIff.1 (h₁ _ ((weierstrassPIdentity _).2
+  obtain ⟨C, hC, hLinearMapEqInfLeLeft⟩ := p.isUnitEqFinsupp p' (T := N⁻¹) fun m => latticeIff.1 (h₁ _ ((argumentInProof_523 _).2
     ⟨m, by rw [mulVec_mulVec, mul_nonsing_inv _ u, one_mulVec]⟩))
   obtain ⟨D, hD, -⟩ := p'.isUnitEqFinsupp p (T := k • N) fun m =>
-    ((weierstrassPIdentity _).1 (h₂ _ (latticeIff.2 ⟨m, rfl⟩))).imp fun _ e => e.symm.trans (smul_mulVec _ _ _).symm
+    ((argumentInProof_523 _).1 (h₂ _ (latticeIff.2 ⟨m, rfl⟩))).imp fun _ e => e.symm.trans (smul_mulVec _ _ _).symm
   have c : (k • (1 : Matrix (ComplexCarrier g) (ComplexCarrier g) ℤ)).map ((↑) : ℤ → ℂ) = k • 1 :=
     (map_nsmul (Int.castRingHom ℂ).mapMatrix k 1).trans (by rw [map_one])
   refine ⟨_, pr.preimageImpl (D := D) k₀ (p.xEqY_23 ?_) (p'.xEqY_23 ?_) hLinearMapEqInfLeLeft⟩
@@ -152,17 +152,17 @@ theorem computableFunProp {β : ℕ → ℕ} (hβ : Computable β) (s : Computab
     fun n K _ A e g F hb hd hK good => ?_⟩
   have dim := F.dim_eq
   subst dim
-  obtain ⟨Ω, j, fac, -, mapsToIdentity, span⟩ := s n K A _ _ _ _ hb hd hK good F.parameterExp
+  obtain ⟨Ω, j, fac, -, argumentInProof_484, span⟩ := s n K A _ _ _ _ hb hd hK good F.parameterExp
   obtain ⟨j', powEqU, pr⟩ := existsMatrixOfReal fac.1
-  obtain rfl : j = j' := mapsToIdentity.equivEqZero (mapsToIdentity.1.trans powEqU.1.symm)
+  obtain rfl : j = j' := argumentInProof_484.equivEqZero (argumentInProof_484.1.trans powEqU.1.symm)
   have card : Fintype.card (Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A) ⊕ Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A)) ≤ t n := by
     rw [Fintype.card_sum, Fintype.card_fin]
     exact le_add_left (by omega)
   replace span : SubringMatrixAddSubgroupCondition j (-J _ ℤ) (t n) := fun T hT => (span T hT).imp fun _ h =>
     ⟨h.1, AddSubgroup.closure_mono (fun _ => And.imp_right (·.trans (Nat.cast_le.2 (Nat.le_add_right _ _)))) h.2⟩
-  exact ⟨(fac.adjointNorm F.periodComplex F.kernel mapsToIdentity (pr.adjointNorm card span)).actionInProof
+  exact ⟨(fac.adjointNorm F.periodComplex F.kernel argumentInProof_484 (pr.adjointNorm card span)).actionInProof
     (Nat.factorial_dvd_factorial (Nat.le_add_right _ _)),
-    ((fac.altPos mapsToIdentity (Nat.factorial_ne_zero _) (f _ j _ _ card pr span)).existsIsUnitDet
+    ((fac.altPos argumentInProof_484 (Nat.factorial_ne_zero _) (f _ j _ _ card pr span)).existsIsUnitDet
       (Nat.factorial_ne_zero _) F.periodComplex F.kernel).imp
       fun E h => h.actionInProof (Nat.dvd_factorial (by positivity) (Nat.le_add_left _ _))⟩
 

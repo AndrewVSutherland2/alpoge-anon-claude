@@ -34,7 +34,7 @@ theorem fMembership_19 (cl : CardInjectiveSupportMonomialPrimes) (matrixIdentity
       rw [zpow_one, (γ.2.iffAlgebraMap cl (γ.2.leTransInProof zero_le_one this)).2 this]
     rw [a β hβ, a _ (S.topMemRangeBound.2 hβ), mul_zero]
 
-theorem mulEqRangeBound (fl : EndCondition_3) (fromBlocksIdentity : EndCondition_2) (cc : EtaleCoordinatesSourceCondition) (wi : WittVectorSubfieldCarrier) (cl : CardInjectiveSupportMonomialPrimes) (matrixIdentity_5 : SkelGaussSumVertexParData)
+theorem mulEqRangeBound (fl : EndCondition_3) (argumentInProof_473 : EndCondition_2) (cc : EtaleCoordinatesSourceCondition) (wi : WittVectorSubfieldCarrier) (cl : CardInjectiveSupportMonomialPrimes) (matrixIdentity_5 : SkelGaussSumVertexParData)
     (co : PlaceValuationIdentityCondition_4) (la : DerivationValuationIdentityCondition) (matrixInProof_91 : EndCondition) (ssImpl : ValuationIdentityProdGtCondition) (sg : ProdGtCondition_2) {L ι : Type} [Field L] (S : FintFieldAlgRedData L)
     {f : ∀ i, S.K i} {π : ι → S.endInProof} {D : Finset ι} {z : ∀ β : S.endInProof, S.K β.1} {N : ℕ} (hD : InjOnRangeBoundCondition S π D)
     (hp : ValuationIdentityImageCondition S f π D z N) : ∃ σ : L, ∀ n ≥ (1 : ℤ), ∀ (e : ι → ℕ → ∀ i, S.K i) (r : ℕ) (q : Fin r → ∀ i, S.K i) τ,
@@ -54,8 +54,8 @@ theorem mulEqRangeBound (fl : EndCondition_3) (fromBlocksIdentity : EndCondition
     convert hτ using 1
     simp only [ProdGtCondition, MatrixRangeCondition_2, hY, hT, hkjInProof, α]
   rcases he with he | ⟨rfl, he⟩
-  · obtain ⟨Γ, existsCastSubmatrix⟩ := sg L ι S n z Y π D e r q hn hY hG ap hD he hq
-    have := matrixInProof_91 L _ _ _ Y n _ Γ π D e r q _ _ _ _ _ _ _ _ N τ existsCastSubmatrix (subIsSymm f) (subIsSymm 1) (subIsSymm x) (subIsSymm (x * f)) sp
+  · obtain ⟨Γ, argumentInProof_466⟩ := sg L ι S n z Y π D e r q hn hY hG ap hD he hq
+    have := matrixInProof_91 L _ _ _ Y n _ Γ π D e r q _ _ _ _ _ _ _ _ N τ argumentInProof_466 (subIsSymm f) (subIsSymm 1) (subIsSymm x) (subIsSymm (x * f)) sp
       (fun β i hi => polynomialMvPolynomial β i (by convert hi)) ta
     simp only [hkjInProof]
     push_cast at this ⊢
@@ -63,7 +63,7 @@ theorem mulEqRangeBound (fl : EndCondition_3) (fromBlocksIdentity : EndCondition
   have valuationLtOne_3 : ∀ β g (j : ℕ), (∀ γ i, prodGt_12 S 1 z γ (valuationSubringInProof_2 i) g = if β = γ ∧ j + 1 = i then 1 else 0) →
       Y.mNePolynomial g = Finsupp.single (β, j + 1) 1 := fun β g j h =>
     Finsupp.ext fun y => by simp [EvenAevalIdentityValuationData.valuationSubringIdentity, hY, h, Finsupp.single_apply, Prod.ext_iff]
-  have := mulEqAdd_26 fl fromBlocksIdentity cc wi ⟨hD.1, hq.1, fun g hg => hq.2.ge (fMembership_19 cl matrixIdentity_5 (by simp) fun i =>
+  have := mulEqAdd_26 fl argumentInProof_473 cc wi ⟨hD.1, hq.1, fun g hg => hq.2.ge (fMembership_19 cl matrixIdentity_5 (by simp) fun i =>
       (coeffIff_2 cl).2 fun P => (hG ⟨i, P⟩ 0 g).1 fun l hl => by
         rw [← show valuationSubringInProof_2 (-l - 1).toNat = l by rw [valuationSubringInProof_2]; omega]
         exact DFunLike.congr_fun hg (_, _)), fun i β j => ?_,
@@ -102,7 +102,7 @@ theorem integrableGtMeasure_3 (cl : CardInjectiveSupportMonomialPrimes) (matrixI
       ∃ e, addSubmonoidInProof X 1 x (cenImpl M x) e ∧ (∀ j i, M.mvPolynomialEqEval_2 X 1 i (e j) ≤ 1) ∧ ∀ j β i,
         prodGt_12 S 1 (redPar M) β (valuationSubringInProof_2 i) (M.ratFuncEqTop X 1 (e (j + 1))) = if M.sp x = β ∧ j + 1 = i then 1 else 0 := by
   intro L Ω F _ _ _ _ _ _ t ht hg X b S M hM x hx
-  obtain ⟨z1Impl, -, -, -, -, isOpenMemTarget⟩ := rc L Ω F t ht hg X b S M hM x hx
+  obtain ⟨z1Impl, -, -, -, -, argumentInProof_479⟩ := rc L Ω F t ht hg X b S M hM x hx
   have on := natDegreeEqQ L Ω F t ht hg X b S M hM x hx
   refine ⟨fun y hy => ?_, ?_⟩
   · have le : S.mvPowerSeries_2 1 0 ≤ S.mvPowerSeries_2 1 (M.push (Finsupp.single x 1)) := Submodule.span_mono fun f hf =>
@@ -133,7 +133,7 @@ theorem integrableGtMeasure_3 (cl : CardInjectiveSupportMonomialPrimes) (matrixI
       · subst c
         simpa using (hy (j + 1)).1
       · simp [Pi.single_eq_of_ne c])
-    have finrankEqProd := fun i => isOpenMemTarget 1 q (hvImpl _) (fun y hy _ => by
+    have finrankEqProd := fun i => argumentInProof_479 1 q (hvImpl _) (fun y hy _ => by
       simpa [Finsupp.single_eq_of_ne hy] using (coeffIff_2 cl).1 hq y) (valuationSubringInProof_2 i)
     simp only [hr, sp, true_and] at finrankEqProd
     have n1 : CondSuccCondition b.1 (prodGt X 1 (cenImpl M x) x (valuationSubringInProof_2 (j + 1)) q)⁻¹ (1 : L) := by
@@ -177,14 +177,14 @@ theorem redCondition : CardInjectiveSupportMonomialPrimes → SubgroupCoreCondit
   intro cl arrGt co lo pderivGt rc fractionRingAlgebraMap ratFuncEqTop L Ω F _ _ _ _ _ _ t ht hg X b S M hM d a D N hI hf n hn e r q τ hq hon he ⟨m, hm, hτ⟩
   have aevalEqPolynomial := fun i => (fractionRingAlgebraMap L Ω F t ht hg X b S M hM d a i hI.log hf hI.lift (hI.size i)).2 n
   have submoduleMatrix_20 : ∀ j i, M.mvPolynomialEqEval_2 X n i (q j) ≤ 1 := fun j => (univBound hM arrGt ht hg hn (hq j) 1).1 ((sumBound_8 hon).1 j).le
-  have isOpenMemTarget : ∀ x ∈ D, ∀ h, (∀ i, M.mvPolynomialEqEval_2 X n i h ≤ 1) → (∀ y ∉ D, y.oneLeFinrank (-(n * X.K y)) h) → ∀ j,
+  have argumentInProof_479 : ∀ x ∈ D, ∀ h, (∀ i, M.mvPolynomialEqEval_2 X n i h ≤ 1) → (∀ y ∉ D, y.oneLeFinrank (-(n * X.K y)) h) → ∀ j,
       CondSuccCondition b.1 (prodGt X n (cenImpl M x) x j (lieSub X n a h))
         (prodGt_12 S n (redPar M) (M.sp x) j (lieSubValuationIdentity S n (redInProof_2 M a) (M.ratFuncEqTop X n h))) := fun x hx h hvImpl hr j => by
     rw [← show M.ratFuncEqTop X n (lieSub X n a h) = _ from funext fun i => (aevalEqPolynomial i h (hvImpl i)).2]
     refine (rc L Ω F t ht hg X b S M hM x (hI.marks.2.1 x hx)).2.2.2.2.2 n _ (aevalEqPolynomial _ h (hvImpl _)).1 (fun y hy e => ?_) j
     have hyDImpl : y ∉ D := fun hyDImpl => hy (hI.marks.1 hyDImpl hx e)
     exact (((lo Ω F X d a hI.lift).2 y _ (y.evalIdentity_6 cl.ratFunc_3)).2.1 (hI.rangeMemNonunits.2 y hyDImpl) h).2 n (hr y hyDImpl)
-  have instValuationSubringMax := fun x hx j => isOpenMemTarget x hx (q j) (submoduleMatrix_20 j) fun y _ => by simpa using (coeffIff_2 cl).1 (hq j) y
+  have instValuationSubringMax := fun x hx j => argumentInProof_479 x hx (q j) (submoduleMatrix_20 j) fun y _ => by simpa using (coeffIff_2 cl).1 (hq j) y
   have tail := fun j i => sumIdentity_92 hM (n := n) (i := i) D fun x hx => sumIdentity_92 hM (Finset.range N) fun l _ =>
     etaleCoordinatesSmulDivAssocLe hM (instValuationSubringMax x hx j (valuationSubringInProof_2 l)) ((he x hx).2 l i)
   have auxTerm : ∀ j j', ∃ l : L, CondSuccCondition b.1 (m j j') l := fun j j' => by
@@ -196,7 +196,7 @@ theorem redCondition : CardInjectiveSupportMonomialPrimes → SubgroupCoreCondit
   refine ⟨_, ?_, Matrix.of m', fun j => funext fun i => ?_, rfl⟩
   · rw [hτ]
     refine (sumMembership_18 _ fun j _ => hm' j j).add (sumMembership_18 _ fun x hx => sumMembership_18 _ fun j _ =>
-      (isOpenMemTarget x hx _ ((he x hx).2 j) (fun y hy => ?_) _).intermediateFieldGt
+      (argumentInProof_479 x hx _ ((he x hx).2 j) (fun y hy => ?_) _).intermediateFieldGt
         (((ratFuncEqTop L Ω F t ht hg X b S M hM d a D N hI hf).2.1 x hx).mul (arithmeticInProof_90 _)))
     have hNeInProof : y ≠ x := fun h => hy (h ▸ hx)
     simpa [Finsupp.single_eq_of_ne hNeInProof] using (coeffIff_2 cl).1 ((he x hx).1 j).1 y

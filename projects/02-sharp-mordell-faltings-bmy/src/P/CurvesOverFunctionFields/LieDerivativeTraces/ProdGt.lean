@@ -9,12 +9,12 @@ open Module LieDerivativeTraces
 open scoped NNReal Classical
 
 theorem prodGt_27 : MatrixConditionCondition_16 := by
-  intro cl al smImpl bu co supportMemIdeal isUnitMemMaximalIdeal instNoIndexOfNat L Ω F _ _ _ _ _ _ t ht hg C x
+  intro cl al smImpl bu co argumentInProof_512 isUnitMemMaximalIdeal instNoIndexOfNat L Ω F _ _ _ _ _ _ t ht hg C x
   choose S M hM hB _ using smImpl L Ω F t ht hg C
   set μ : FieldPointAbsoluteValueStrictData L t → ℝ≥0 := fun b => ringHomBound_2 (M b) C.X b.1 x
   have hupImpl : ∀ b : FieldPointAbsoluteValueStrictData L t, ∀ n ≥ (1 : ℤ), ∀ j : ℕ, ∀ q ∈ C.X.R n 0, x.oneLeFinrank (j - n * C.X.K x) q →
       b.1 (prodGt C.X n x.aevalIff_4 x j q) * μ b ^ (n + j) ≤ sSupInProof C.X n b.1 q := fun b =>
-    supportMemIdeal L Ω F t ht hg C.X b (S b) (M b) (hM b) x
+    argumentInProof_512 L Ω F t ht hg C.X b (S b) (M b) (hM b) x
   have hunit : ∀ b : FieldPointAbsoluteValueStrictData L t, ∃ s ∈ C.X.R 3 0, sSupInProof C.X 3 b.1 s ≤ 1 ∧
       b.1 (prodGt C.X 3 x.aevalIff_4 x 0 s) * μ b ^ 3 = 1 := fun b =>
     isUnitMemMaximalIdeal L Ω F t ht hg C.X b (S b) (M b) (hM b) (hB b) x

@@ -75,17 +75,17 @@ theorem reducedDivisorDegreeDrop : BaseSubringCondition_2 := by
       have := (matrixInProof_54 P).aIdentity b
       rw [← r2, h, map_zero] at this
       exact lt_irrefl _ this
-    have weierstrassPIdentity := hI'.1.1 b
+    have argumentInProof_523 := hI'.1.1 b
     have m : ∀ P : Z, (∑ s ∈ S₀, c P s • s) * r P ∈ U' ∧ ν' b ((∑ s ∈ S₀, c P s • s) * r P) ≤ θ b := fun P => by
       have q : ∀ s ∈ S₀, c P s • s * r P ∈ U' ∧ ν' b (c P s • s * r P) ≤ θ b := fun s hs => by
         obtain ⟨q1Impl, q2Impl⟩ := hH _ (Finset.mem_coe.mpr (Finset.mul_mem_mul hs (r1 P)))
-        rw [smul_mul_assoc, symEq weierstrassPIdentity _ q1Impl]
+        rw [smul_mul_assoc, symEq argumentInProof_523 _ q1Impl]
         exact ⟨U'.smul_mem _ q1Impl, (mul_le_of_le_one_right' (q2Impl b)).trans (t3Impl b _ (Finset.mem_biUnion.mpr
           ⟨P, Finset.mem_univ _, Finset.mem_image_of_mem _ hs⟩))⟩
       rw [Finset.sum_mul]
-      exact ⟨sum_mem fun s hs => (q s hs).1, sumLeR weierstrassPIdentity _ q⟩
+      exact ⟨sum_mem fun s hs => (q s hs).1, sumLeR argumentInProof_523 _ q⟩
     refine ⟨∑ P : Z, (z P / P.1.val (r P * P.1.aevalIff_4 ^ natDegreeBound Ω R P)) • ((∑ s ∈ S₀, c P s • s) * r P),
-      sum_mem fun P _ => U'.smul_mem _ (m P).1, ?_, sumLeR weierstrassPIdentity _ fun P _ => ⟨U'.smul_mem _ (m P).1, ?_⟩⟩
+      sum_mem fun P _ => U'.smul_mem _ (m P).1, ?_, sumLeR argumentInProof_523 _ fun P _ => ⟨U'.smul_mem _ (m P).1, ?_⟩⟩
     · ext Q
       have q : ∀ P : Z, ev ((∑ s ∈ S₀, c P s • s) * r P) Q =
           (Pi.single P 1 : Z → Ω) Q * Q.1.val (r P * Q.1.aevalIff_4 ^ natDegreeBound Ω R Q) := fun P => by
@@ -96,7 +96,7 @@ theorem reducedDivisorDegreeDrop : BaseSubringCondition_2 := by
       · intro P _ h
         rw [map_smul, Pi.smul_apply, q, Pi.single_eq_of_ne' h, zero_mul, smul_zero]
       · simp
-    · rw [symEq weierstrassPIdentity _ (m P).1, map_div₀, r2, mul_comm]
+    · rw [symEq argumentInProof_523 _ (m P).1, map_div₀, r2, mul_comm]
       exact mul_le_mul' (m P).2 (Finset.le_sup (f := fun P : Z => b.1 (z P) / l (isAlgClosedIsLocalRing K R) P b) (Finset.mem_univ P))
   obtain ⟨b₀⟩ := meanInProof_4 hC hA ht
   have gEqInl : U'.map ev = ⊤ := eq_top_iff.mpr fun z _ => let ⟨φ, h, e, _⟩ := key b₀ z; ⟨φ, h, e⟩

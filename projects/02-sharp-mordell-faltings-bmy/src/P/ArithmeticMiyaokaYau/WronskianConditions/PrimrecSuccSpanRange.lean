@@ -9,7 +9,7 @@ open scoped NNReal Classical
 
 theorem primrecSuccSpanRange : LiftConditionCondition_15 := by
   intro T hb hI hD hT L Ω F _ _ _ _ _ _ t₀ hB X b S M hM hS β hβ hl k t ht hJImpl h1 μ hμ
-  have primrecSucc := hT L Ω F t₀ hB X b S M hM hS β hβ hl k t ht hJImpl h1
+  have argumentInProof_497 := hT L Ω F t₀ hB X b S M hM hS β hβ hl k t ht hJImpl h1
   have hC := T.evalEqPow.aevalEqAlgebraMap
   have hR := T.evalEqPow.spanRange_3.mean L Ω t₀ hB
   have hm := T.loc.fill L Ω F t₀ hB X b S M hM
@@ -40,7 +40,7 @@ theorem primrecSuccSpanRange : LiftConditionCondition_15 := by
   have h1Impl : (S.signIdentity β).2.valuationIdentity (M.red (S.signIdentity β).1 (t * M.gen X (S.signIdentity β) ^ k)) = 1 := h1
   have ne : S.topInProof (S.signIdentity β) ≠ S.topInProof β := fun h => f2 (S.injectiveTop h)
   have z1Impl := logLeFinrank (S.signIdentity β) (by
-    rw [if_pos f1, K.qEqIdeal _ _ 1 (by rwa [one_smul]), one_smul, h1Impl, ← sg _ f1, primrecSucc _ tt, if_neg ne, if_pos rfl]
+    rw [if_pos f1, K.qEqIdeal _ _ 1 (by rwa [one_smul]), one_smul, h1Impl, ← sg _ f1, argumentInProof_497 _ tt, if_neg ne, if_pos rfl]
     rfl)
   have analyticAtInProof := ((co _).2.2.2 f1).1
   have μb : b.1 μ ≠ 0 := fun h => by simp [hμ, h, valueEqZero_57] at analyticAtInProof
@@ -76,7 +76,7 @@ theorem primrecSuccSpanRange : LiftConditionCondition_15 := by
         exact μ1.le
     · have nn : γ ∉ S.rangeBound := fun h => ((f4 γ h).mp hγ).elim hNeInProof a2
       refine natDegreeBound γ (logLeFinrank γ ?_) (by rw [hγ, powBoundInProof_77]) (by rw [S.rangeBoundIffTop.mp nn, hγ, powBoundInProof_77])
-      rw [if_neg nn, primrecSucc γ hγ, if_neg hNeInProof, if_neg a2, add_zero]
+      rw [if_neg nn, argumentInProof_497 γ hγ, if_neg hNeInProof, if_neg a2, add_zero]
   · obtain ⟨a, ha, h, hh, e⟩ := hJImpl
     have y1Impl := (co (S.topInProof β)).2.2.1
     rw [← (grImpl β k t).2.1, zpow_natCast] at powBoundInProof_77
@@ -92,7 +92,7 @@ theorem primrecSuccSpanRange : LiftConditionCondition_15 := by
       rw [map_mul, y1Impl, one_mul, powBoundInProof_77] at s3Impl
       have s4Impl : M.idealInProof Ω (S.topInProof β) (M.par (S.topInProof β) * h) = M.idealInProof Ω (S.topInProof β) (t * M.gen X β ^ k) :=
         hM.smulSubMulLtMulOfPosLeftEq hC hR (hm.group _) _ s2
-      rw [← sg β n1, primrecSucc _ rfl, if_pos rfl, K.mulEqAdd_3 _ _ _ (x0 _) fun h' => μb (by rw [← s3Impl, h', map_zero]),
+      rw [← sg β n1, argumentInProof_497 _ rfl, if_pos rfl, K.mulEqAdd_3 _ _ _ (x0 _) fun h' => μb (by rw [← s3Impl, h', map_zero]),
         K.qEqIdeal _ _ 1 (by rwa [one_smul]), one_smul, (hM.par _).2.1] at s4Impl
       exact ⟨s3Impl, by omega⟩
     obtain ⟨g, hg, a', ha', e'⟩ := hD L Ω F t₀ hB X b S M hM β n1 h hh μ (smImpl a ha h e).1.le

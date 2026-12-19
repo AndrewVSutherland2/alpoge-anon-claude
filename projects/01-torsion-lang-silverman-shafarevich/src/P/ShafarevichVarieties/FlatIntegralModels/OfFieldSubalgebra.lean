@@ -62,7 +62,7 @@ theorem valuationLtOne {D : Fin n → Derivation K R R} {m : ℕ} {g : R} (h : G
 end Vright
 open Vright in
 theorem cutRangeIdentityMap : EffectiveChartAtData → ValuationSubringOverCondition_2 → IdealSpanCondition_5 := by
-  intro o instNoIndexOfNat N n K R _ _ _ _ x y D O ⟨d, I, smImpl, cut, rangeIdentity_3⟩ isHomogeneousIdentity hO
+  intro o instNoIndexOfNat N n K R _ _ _ _ x y D O ⟨d, I, smImpl, cut, argumentInProof_500⟩ isHomogeneousIdentity hO
   have m₀ : IdealMvPolynomialCutMoveData n d 0 0 I := ⟨cut, smImpl.integral, 0, fun _ _ => 1, fun _ _ => by simpa using isHomogeneous_one _ _, fun k _ φ x a b =>
     (smImpl.smooth k φ x a b).elim fun w h => ⟨w, 1, h.1, h.2, one_ne_zero, fun _ _ => by simp⟩⟩
   obtain ⟨q, G, hG⟩ := B.hDataConditionGt_2.evalEqZero_3 I d
@@ -70,11 +70,11 @@ theorem cutRangeIdentityMap : EffectiveChartAtData → ValuationSubringOverCondi
   obtain ⟨frameInProof_97, -, ⟨hd, sc', e, γ, can⟩, -⟩ := B.hDataConditionGt_2.inrBoundIdentity_7 o.toIdealIdentitySummandData.toRingsProductRootAdaptData.toCramerGeneratesSolutionsGlobalData.toInrGtFlowData.toSmoothHypersurfacesSatGenFlowData o.adjoinEqTop_2 m₀ g1 fun f p => B.hDataConditionGt_2.aevalEqSpan ((hG f).2 p)
   have nN : n + 1 ≤ N := ((o.bGt N n K _).2 smImpl).2.2 inferInstance
   have bddSigmaLe : x ≠ 0 := fun z => (ProjectiveVarieties.W.ContainsSpecialLinearModelCondition.isPrimeIdentity o.sat m₀).2.2 ⟨0, by omega⟩
-    ((rangeIdentity_3.1 _ 1 (isHomogeneous_X K _)).2 ((aeval_X x _).trans (congrFun z _)))
+    ((argumentInProof_500.1 _ 1 (isHomogeneous_X K _)).2 ((aeval_X x _).trans (congrFun z _)))
   obtain ⟨B, hB, dom, ⟨l, x0, matrixMembership_4⟩, h4⟩ := instNoIndexOfNat N K R x O bddSigmaLe hO
   have onePoint_3 := (h4 l x0).1 matrixMembership_4
   have mBImpl : ∀ a, a ∈ Local K x O ↔ a ∈ B := fun a => by rw [← hB]; rfl
-  have mvPolynomialInProof_10 : ∀ j, aeval x (G j) = 0 := fun j => (rangeIdentity_3.1 _ _ (hd j)).1 (g1 j).1
+  have mvPolynomialInProof_10 : ∀ j, aeval x (G j) = 0 := fun j => (argumentInProof_500.1 _ _ (hd j)).1 (g1 j).1
   have z1Impl : (fun j => x j / x l) l = 1 := div_self x0
   have evalAlgebraMapInProof_6 : ∀ j, eval₂ (algebraMap K R) (fun j => x j / x l) (G j) = 0 := fun j => by rw [aevalEqPolynomial_2 l (hd j), mvPolynomialInProof_10, zero_div]
   obtain ⟨S, ι, κ, valuationSubringInProof_7, r⟩ : ∃ (S : Fin n → Fin N) (ι : Fin (N - (n + 1)) → Fin q) (κ : Fin (N - (n + 1)) → Fin N),
@@ -82,22 +82,22 @@ theorem cutRangeIdentityMap : EffectiveChartAtData → ValuationSubringOverCondi
     obtain ⟨φ, w, -, b, e⟩ := mvPolynomialEqT (algebraMap K R) hO matrixMembership_4
     obtain ⟨S, ι, κ, -, u, r⟩ := o.hMap_18 N n 0 0 _ d K O _ φ G _ l w hd can (Subtype.ext ((b l).trans z1Impl)) fun j => Subtype.ext ((e _).trans (evalAlgebraMapInProof_6 j))
     exact ⟨S, ι, κ, (congrArg O.valuation (e _)).symm.trans ((O.valuation_eq_one_iff _).1 u), r⟩
-  have fr : IsFractionRing (Algebra.adjoin K (Set.range fun j => x j / x l)) R := EqOnAdjoinAddMemCancelRightTheory.mvPolynomialEqEval (top_le_iff.1 (rangeIdentity_3.2.ge.trans (IntermediateField.adjoin_le_iff.2 (by
+  have fr : IsFractionRing (Algebra.adjoin K (Set.range fun j => x j / x l)) R := EqOnAdjoinAddMemCancelRightTheory.mvPolynomialEqEval (top_le_iff.1 (argumentInProof_500.2.ge.trans (IntermediateField.adjoin_le_iff.2 (by
     rintro _ ⟨a, b, rfl⟩
     rw [← div_div_div_cancel_right₀ x0]
     exact div_mem (IntermediateField.subset_adjoin _ _ ⟨a, rfl⟩) (IntermediateField.subset_adjoin _ _ ⟨b, rfl⟩)))))
   have sBImpl : Algebra.Smooth K (Algebra.adjoin K (Set.range fun j => x j / x l)) := o.hMap_38 N _ d K R _ G x l hd sc'
-    ⟨bddSigmaLe, fun f k h => (SetLike.ext_iff.1 frameInProof_97 f).trans (rangeIdentity_3.1 f k h)⟩ x0
+    ⟨bddSigmaLe, fun f k h => (SetLike.ext_iff.1 frameInProof_97 f).trans (argumentInProof_500.1 f k h)⟩ x0
   have powBoundInProof_14 := o.hMap_40 K (Algebra.adjoin K (Set.range fun j => x j / x l))
   have iterateAttributeLe : ∀ w, w ∈ Algebra.adjoin K (Set.range fun j => x j / x l) ↔ ∃ f : AddSubmonoidSubmoduleCarrier N K, eval₂ (algebraMap K R) (fun j => x j / x l) f = w :=
     fun w => by rw [Algebra.adjoin_range_eq_range_aeval]; rfl
   have AB : Algebra.adjoin K (Set.range fun j => x j / x l) ≤ B := Algebra.adjoin_le (Set.range_subset_iff.2 onePoint_3)
   have nlImpl : ∀ a : R, (∀ O' : ValuationSubring R, Local K x O ⊆ O' → a ∈ O') → a ∈ Local K x O := fun a h => by
-    obtain ⟨a, measureInProof_2, s, ms, u, rfl⟩ := Vright.idealEqLog (Algebra.adjoin K (Set.range fun j => x j / x l)) O fun W hW => h W fun w m => by
+    obtain ⟨a, argumentInProof_487, s, ms, u, rfl⟩ := Vright.idealEqLog (Algebra.adjoin K (Set.range fun j => x j / x l)) O fun W hW => h W fun w m => by
       obtain ⟨f, g, u, rfl⟩ := rep x0 matrixMembership_4 m
       rw [div_eq_mul_inv]
       exact mul_mem (hW _ ((iterateAttributeLe _).2 ⟨f, rfl⟩)).1 ((hW _ ((iterateAttributeLe _).2 ⟨g, rfl⟩)).2 u)
-    exact (mBImpl _).2 (mul_mem (AB measureInProof_2) ((dom s (AB ms)).2 u))
+    exact (mBImpl _).2 (mul_mem (AB argumentInProof_487) ((dom s (AB ms)).2 u))
   have δ0 := (valuationIff_24.1 valuationSubringInProof_7).1
   have ackBound_4 : (evalInProof D fun k => x (S k) / x l) ≠ 0 := fun b => by
     have h := valuationBound_20 D z1Impl evalAlgebraMapInProof_6 r ⊤ (fun _ => ValuationSubring.mem_top _) (fun _ => ValuationSubring.mem_top _)
@@ -123,7 +123,7 @@ theorem cutRangeIdentityMap : EffectiveChartAtData → ValuationSubringOverCondi
     rwa [show y ∘ IsHomogeneousXPowEmptyTheory.inlEqOne n = Sum.elim Empty.elim fun u : Unit × Fin n => y u.2 from funext (by rintro (⟨⟨⟩⟩ | _); rfl)] at this
   exact (o.effectiveInProof_6 N n d 0 M K K R _ Empty Unit (algebraMap K R) G Empty.elim _ Fin.elim0 (fun _ => x) _ g hd
     (fun _ => ((o.gen N K _ G).1 R _ x).1.2 ⟨bddSigmaLe, mvPolynomialInProof_10⟩) (fun t => Subalgebra.algebraMap_mem _ _) (fun i => i.elim0)
-    (top_le_iff.1 (rangeIdentity_3.2.ge.trans (IntermediateField.adjoin.mono _ _ _ fun w h => .inr ⟨(), h⟩))) hUniformBoundsEqBy (IsHomogeneousXPowEmptyTheory.valuationLtOne (IsHomogeneousXPowEmptyTheory.inlEqOne n) (Vright.valuationLtOne coeffIffRange)) W
+    (top_le_iff.1 (argumentInProof_500.2.ge.trans (IntermediateField.adjoin.mono _ _ _ fun w h => .inr ⟨(), h⟩))) hUniformBoundsEqBy (IsHomogeneousXPowEmptyTheory.valuationLtOne (IsHomogeneousXPowEmptyTheory.inlEqOne n) (Vright.valuationLtOne coeffIffRange)) W
     (fun a => BallEvalCondition _ (B.algebraMap_mem a)) (fun i => i.elim0) (fun _ => l) (fun _ => S) (fun _ => ι) (fun _ => κ)
     fun _ => ⟨r, x0, fun j => BallEvalCondition _ (onePoint_3 j), hValuationEqValuationIff⟩).trans_eq (congrArg (W.valuation · ^ M)
       (Matrix.det_submatrix_equiv_self (⟨Prod.snd, fun i => ((), i), fun _ => rfl, fun _ => rfl⟩ : Unit × Fin n ≃ Fin n) (Matrix.of fun a b => D a (x (S b) / x l))))

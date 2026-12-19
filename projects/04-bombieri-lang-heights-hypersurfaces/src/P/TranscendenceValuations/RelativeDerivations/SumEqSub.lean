@@ -19,7 +19,7 @@ def sumEqSub {Ω R τ κ : Type} [Field Ω] [Field R] [Algebra AlgebraicClosureC
   ∃ (_ : subringMvPolynomial_3 (W Ω p) (W R p)) (C : _) (j : ℕ) (i : Fin (n + 1)) (F : Submodule (UniformBoundedness.ReductionModP.ValuationSubringOverCondition (W Ω p)) (UniformBoundedness.ReductionModP.ValuationSubringOverCondition (W R p))), GenLinMonPerfectFieldData p (submoduleInProof_2 (W R p) ∘ Sum.elim (algebraMap Ω R ∘ t) y) C ∧
     p = s * j + (s * (N + i) + 1) ∧ F ≤ grpOver (W Ω p) (W R p) V ∧ UniformBounds.ValuationSubringFintyCondition p (submoduleInProof_2 _ ∘ y) C (span _ (submoduleInProof_2 (W R p) '' F₀ p) ^ (a * j) * grpOver _ _ (K i)) F ∧
       (∃ h ≠ 0, ∀ x ∈ insert 1 (range (submoduleInProof_2 (W R p) ∘ z)), h * x ∈ F) ∧ G = UniformBounds.finrankEqGenus W V p F
-theorem mulIdentity_75 (uniformPoints_61 : UniformPoints.V.GeneralTypeInsertCondition) (commuteRefl : UniformPoints.V.ValuationConditionLieCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (pderivGt : UniformBounds.MvPolynomialCardCondition) (pow : UniformBounds.NumberFieldSubfieldCondition) (subMembership : UniformBounds.SubringSubCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (cert : UniformBounds.GeneralTypeCardCondition_2) (init : UniformBounds.CardAevalIdentityCondition) (uniformBounds_22 : UniformBounds.SubmoduleToLinearMapCondition)
+theorem mulIdentity_75 (uniformPoints_61 : UniformPoints.V.GeneralTypeInsertCondition) (commuteRefl : UniformPoints.V.ValuationConditionLieCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (pderivGt : UniformBounds.MvPolynomialCardCondition) (pow : UniformBounds.NumberFieldSubfieldCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) (cert : UniformBounds.GeneralTypeCardCondition_2) (init : UniformBounds.CardAevalIdentityCondition) (uniformBounds_22 : UniformBounds.SubmoduleToLinearMapCondition)
     (lim : UniformBounds.SubringCharZeroCondition_2) : UniformPoints.V.UniformBoundsIsTranscendenceBasis := by
   intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D permInProof_13 tb argumentInProof_444 aMemIntermediateField gt W hW z l analyticAtInProof g g0Impl tendstoGtAtTop_2 hg
   have := zeroLocusGt AlgebraicClosureCarrier Ω
@@ -90,7 +90,7 @@ theorem mulIdentity_75 (uniformPoints_61 : UniformPoints.V.GeneralTypeInsertCond
   obtain ⟨M₀, ptsImage, hM, isUnitEqMul⟩ := valuationLtIsAlgebraic I L ι finrankEqSubmodule
   have : ∀ i : Fin (n + 1), ∃ (U : Submodule AlgebraicClosureCarrier L) (c : ℕ), U.FG ∧ span Ω (U : Set L) = pm ι (K i) ∧ ∀ g ∈ U, ValuationCondition AlgebraicClosureCarrier t y ι ((s * (N + i) + 1) * a + 1) c (instMulIdentityCard t) g := fun i => by
     obtain ⟨c, q⟩ := hK' i I
-    obtain ⟨U, c', u1, primrecGtUnpair, wittVector⟩ := UniformPoints.ValuationLeOneIffPowLePowLeftTheory.V.algebIdentity subMembership (instMulIdentityCard t) al (q L ι finrankEqSubmodule)
+    obtain ⟨U, c', u1, primrecGtUnpair, wittVector⟩ := UniformPoints.ValuationLeOneIffPowLePowLeftTheory.V.algebIdentity argumentInProof_508 (instMulIdentityCard t) al (q L ι finrankEqSubmodule)
     rw [wt] at wittVector
     exact ⟨U, c', u1, by rw [primrecGtUnpair, prodEqAevalIdentity, submoduleMatrix_6], wittVector⟩
   choose 𝒦 c k1Impl k2Impl k3 using this

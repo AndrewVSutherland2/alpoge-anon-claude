@@ -105,7 +105,7 @@ theorem atTopIdentity {B : submoduleAddSubmonoid p} [FiniteDimensional (ZMod p) 
   refine ⟨g, (hg 0).1, ?_⟩
   filter_upwards [bBound_21 (B.map (g⁻¹).1.toLinearMap)] with n hn v hvImpl
   have signIdentity : v n = 0 := iffCoordIffFiniteDimensional.1 (hn hvImpl) n le_rfl
-  have isOpenMemTarget : v 0 = 0 := by
+  have argumentInProof_479 : v 0 = 0 := by
     obtain ⟨w, hw, rfl⟩ := hvImpl
     exact (LinearMap.congr_fun (hg 0).2 w).trans (h₂ w hw)
   ext i

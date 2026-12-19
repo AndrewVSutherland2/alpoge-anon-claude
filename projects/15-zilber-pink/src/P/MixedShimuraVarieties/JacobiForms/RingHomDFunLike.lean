@@ -121,24 +121,24 @@ open Matrix PureShimura Set OptimalSubvarieties.JacobiForms
 open SubmoduleFinAttributeCandData hiding up
 open SiegelModularVarieties.F (isHomogeneousIdentity)
 theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCongruenceSubgroupIff) (pd : AdelicGaloisAction.divisorsImageImage) : EqvConditionCondition := by
-  rintro traceMemSpan l1 argumentInProof_399 emb autInProof aut psImpl grp valFderiv evalGt ta aevalLeMul submoduleEqAdjoin tendstoGtCoeff mod alg ⟨S, zp⟩ n D μ₀ Γ p a a₁ ha
+  rintro traceMemSpan l1 argumentInProof_399 emb autInProof aut psImpl grp valFderiv argumentInProof_465 ta aevalLeMul submoduleEqAdjoin tendstoGtCoeff mod alg ⟨S, zp⟩ n D μ₀ Γ p a a₁ ha
   obtain ⟨n1, n2Impl, aLePow, kroneckerMapEqTrace, tr, mu⟩ : SiegelModularVarieties.F.submoduleMatrix ∧ SiegelModularVarieties.F.submoduleMatrix_16 ∧ SiegelModularVarieties.F.SubgroupClosedCondition ∧ SiegelModularVarieties.F.ModelClosedConditionCondition ∧ OptimalSubvarieties.BijOnClosedCondition ∧ OptimalSubvarieties.SubIsSymmCondition_2 :=
     ⟨A.G.f.submoduleMatrix_13, A.G.f.submoduleMatrix_71, A.G.f.conjInProof_32, A.G.f.coeffX_2, A.k.conjInProof_20, A.b.conjInProof_8⟩
   obtain ⟨g, r, B, 𝔲, ⟨e⟩⟩ := emb n D μ₀ p
-  obtain ⟨M, M0, h⟩ := subMembership (subMembership (subMembership (argumentInProof_399 g) (grp n D μ₀ p g r B 𝔲 e)) (subMembership (valFderiv g) (evalGt g)))
+  obtain ⟨M, M0, h⟩ := subMembership (subMembership (subMembership (argumentInProof_399 g) (grp n D μ₀ p g r B 𝔲 e)) (subMembership (valFderiv g) (argumentInProof_465 g)))
     (subMembership (subMembership (mod g) (subMembership (alg g) (zp g))) (mu g))
   have maxLeMaxRightMap := dvd_mul_right 3 M
-  obtain ⟨⟨⟨argumentInProof_399, Γ₀, gp⟩, valFderiv, evalGt⟩, ⟨mod, alg, zp⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
+  obtain ⟨⟨⟨argumentInProof_399, Γ₀, gp⟩, valFderiv, argumentInProof_465⟩, ⟨mod, alg, zp⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
   obtain ⟨𝒟⟩ := mu r 𝔲 e.subIsSymm.1
   have bs := ((S.C B.D).base _ (mul_pos three_pos M0) maxLeMaxRightMap).1
   have gen := (argumentInProof_399 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs).2
   replace valFderiv := valFderiv r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
-  replace evalGt := evalGt r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
+  replace argumentInProof_465 := argumentInProof_465 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
   obtain ⟨⟨𝒯, minpolyIdentity⟩, par⟩ := mod r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs
   replace alg := alg r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs
   replace zp := zp r 𝔲 𝒟 maxLeMaxRightMap B
-  beta_reduce at valFderiv evalGt alg zp
-  generalize intermediateFieldIdentity 𝒟.θ ((S.C B.D).θ (3 * M)) = θ at gen valFderiv evalGt minpolyIdentity par alg zp
+  beta_reduce at valFderiv argumentInProof_465 alg zp
+  generalize intermediateFieldIdentity 𝒟.θ ((S.C B.D).θ (3 * M)) = θ at gen valFderiv argumentInProof_465 minpolyIdentity par alg zp
   clear argumentInProof_399 mod mu bs h
   obtain ⟨l1, l2Impl⟩ := l1 g r B
   replace l1 := l1 𝔲 e.subIsSymm.1
@@ -167,7 +167,7 @@ theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCo
     have : DifferentiableExpSubmoduleDimData (3 * M) 𝔲 (e.σ a₁) (fixedFieldMemIcc (3 * M) (e.σ '' ringHomBound D μ₀ a₁ U)) :=
       ⟨E₂, e₂, 𝔥, G, pr, (v.image _).mono fun _ => xMembership, k1Impl, by rw [k2Impl]⟩
     rwa [uo _ (fun _ x => x.1) (topIdentity_2.1 _ this).1]
-  have totalDegreeIffEval : ∀ Z, DifferentiableExpSubmoduleDimData (3 * M) 𝔲 (e.σ a₁) Z → ∀ x ∈ hermitianDomain D μ₀, e.σ x ∈ Z → ∃ U, submoduleInProof_49 D U ∧ x ∈ ringHomBound D μ₀ a₁ U ∧ ∀ y ∈ ringHomBound D μ₀ a₁ U, e.σ y ∈ Z := by
+  have argumentInProof_518 : ∀ Z, DifferentiableExpSubmoduleDimData (3 * M) 𝔲 (e.σ a₁) Z → ∀ x ∈ hermitianDomain D μ₀, e.σ x ∈ Z → ∃ U, submoduleInProof_49 D U ∧ x ∈ ringHomBound D μ₀ a₁ U ∧ ∀ y ∈ ringHomBound D μ₀ a₁ U, e.σ y ∈ Z := by
     intro Z s x u v
     have c := computableGtSub (topIdentity_2.1 _ s).1
     obtain ⟨E', e', 𝔥, G, pderivCMul, -, k, rfl⟩ := s
@@ -187,8 +187,8 @@ theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCo
   have m0 : μ₀ ∈ domain D μ₀ ⊤ := evalEqSuccAbove.ge (mem_connectedComponentIn p)
   have sY := logBound_4 ▸ sU ⊤ hTMembership ⟨_, logBound_4.ge ha⟩
   have mvPolynomialEqAeval_2 := fun Λ Z b h => submoduleEqAdjoin _ D μ₀ p Λ Z b ((tendstoGtCoeff _ D μ₀ p Λ a₁ ha).1 Z h)
-  have submoduleInProof_54 := fun {W} c => closedInProof_3 (topIdentity_2.1 _ sY).1 (evalGt W c)
-  have mu := fun {W} c {x} => mvPolynomialIffEven m (evalGt W c) (p := x)
+  have submoduleInProof_54 := fun {W} c => closedInProof_3 (topIdentity_2.1 _ sY).1 (argumentInProof_465 W c)
+  have mu := fun {W} c {x} => mvPolynomialIffEven m (argumentInProof_465 W c) (p := x)
   have isUnitDet : ∀ W, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ₀) W → {x ∈ hermitianDomain D μ₀ | e.σ x ∈ up (B.X r) θ e.σ W} = W := fun W c =>
     Set.ext fun x => ⟨fun h => (mu c h.1).1 h.2, fun h => ⟨computableGtSub c h, (mu c (computableGtSub c h)).2 h⟩⟩
   have := countableSubmodule (n := n)
@@ -211,7 +211,7 @@ theorem ringHomDFunLike (A : SubmoduleFrameSubalgebraEmbGraphData) (lv : F.MemCo
       obtain ⟨_, ⟨U, ⟨u, t, l⟩, rfl⟩, q⟩ := gen _ ((fun U => up (B.X r) θ e.σ (ringHomBound D μ₀ a₁ U)) ''
         {U | submoduleInProof_49 D U ∧ (ringHomBound D μ₀ a₁ U).Nonempty ∧ ringHomBound D μ₀ a₁ U ⊆ Z}) (topIdentity_2.1 _ s) ((to_countable _).image _)
         (forall_mem_image.2 fun U u => (topIdentity_2.1 _ (sU U u.1 u.2.1)).1) fun T ⟨t, x, v, q⟩ => by
-          obtain ⟨U, u, i, k⟩ := totalDegreeIffEval _ s x (computableGtSub c v) ((mu c (computableGtSub c v)).2 v)
+          obtain ⟨U, u, i, k⟩ := argumentInProof_518 _ s x (computableGtSub c v) ((mu c (computableGtSub c v)).2 v)
           exact ⟨_, ⟨U, ⟨u, ⟨x, i⟩, fun y z => (mu c z.1).1 (k y z)⟩, rfl⟩, t, x, i, q⟩
       exact ⟨U, u.1, u.2, t.mono l, Subset.antisymm (fun x v => (q ((mu c (computableGtSub c v)).2 v)).2.imp fun y z =>
         ⟨z.1, (valuationLtOne_3 _ z.1.1 _ (computableGtSub c v)).1 z.2⟩) fun x ⟨y, z, w⟩ => (hl _ c).le ⟨y, l z, w⟩⟩⟩

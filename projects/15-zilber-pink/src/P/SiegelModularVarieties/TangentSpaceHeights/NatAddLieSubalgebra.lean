@@ -109,14 +109,14 @@ lemma logHeightLeU {T : Pt (g + r)} (h : (vEqZero T).det ≠ 0) (j : Fin r) : gr
   simpa [low] using congrFun c (.inl (Fin.natAdd g j))
 
 theorem unipotentBlock_mem_of_valuation (sys : MatrixCoreConditionCondition) (mvPolynomialMvPolynomial_2 : NumberFieldValuationSubringCondition_5) (modelInProof : DetMatrixCondition) (sizeInProof : LieIntegralBoundCondition) : NumberFieldValuationSubringCondition_2 := by
-  intro g M lw r T k _ y O π c κ a pts valuationInProof_88 genIdentity hValuationLtOne_5 argumentInProof_406 sym valuationBound hvImpl
+  intro g M lw r T k _ y O π c κ a argumentInProof_498 valuationInProof_88 genIdentity hValuationLtOne_5 argumentInProof_406 sym valuationBound hvImpl
   obtain ⟨d, d0, S, hS⟩ := cardIdentityEqSingle κ
   have matrixLog_2 : (d : ℚ) ≠ 0 := by exact_mod_cast d0
   rw [← inv_smul_smul₀ matrixLog_2 (analyticAtIdentity 0 0 0 κ), ← derivationIdentity_89 hS]
   refine (OptimalSubvarieties.subDep T).smul_mem _ ?_
   rcases isEmpty_or_nonempty (Fin r) with hr | ⟨⟨j₀⟩⟩
   · rw [derivationIdentity_89 (κ := κ) (d := 0) fun i => hr.elim i, Int.cast_zero, zero_smul]; exact zero_mem _
-  have hT := pts.1
+  have hT := argumentInProof_498.1
   have mvPolynomialLocalization : (π : ℂ) ≠ 0 := by exact_mod_cast argumentInProof_406
   have hValuationIdentity_111 := (Valuation.ne_zero_iff O.valuation).2 mvPolynomialLocalization
   have n0 : OptimalSubvarieties.co M T (none, c none) ≠ 0 := fun e => by
@@ -161,7 +161,7 @@ theorem unipotentBlock_mem_of_valuation (sys : MatrixCoreConditionCondition) (mv
     have := Nat.le_of_dvd (by omega) (pDvdN _ lp c vp); omega)
   have inlEqMvPolynomial : ∀ A : matrixSymplecticGroup (g + r) ℤ, derivationInProof A ∈ closedBallMembership ⊥ T → derivationInProof (kkImpl g S * A - A * kkImpl g S) ∈ closedBallMembership ⊥ T := fun A hA =>
     aMemV_2 lp.one_lt (closedBallMembership ⊥ T).toSubmodule _ fun n => by
-      obtain ⟨N, s, cs, ⟨nlImpl, -⟩, finrankEqProd, hq⟩ := mvPolynomialMvPolynomial_2 g r M lw (c none) T k y ⊥ l n a₁ O π ϖ pts n0
+      obtain ⟨N, s, cs, ⟨nlImpl, -⟩, finrankEqProd, hq⟩ := mvPolynomialMvPolynomial_2 g r M lw (c none) T k y ⊥ l n a₁ O π ϖ argumentInProof_498 n0
         (fun S h => by rw [(Submodule.mem_bot ℚ).1 h]; exact isSymm_zero) lp (by omega)
         (by rw [map_mul, valuationInProof_88, polynomialMvPolynomial_3, one_mul]) ϖ.2
         (fun e => WithZero.exp_ne_zero (hϖ.symm.trans (by rw [show ϖ = 0 from Subtype.ext e, map_zero])))

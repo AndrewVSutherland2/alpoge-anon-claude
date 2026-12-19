@@ -57,8 +57,8 @@ structure PrimeIcoLinearIndependentIndicator (p : ℕ) [Fact p.Prime] (η l : �
       fibZMod p (onePointZMod_5 p) (fun v => B.F (S.indicator fun _ => l.toNNReal) (onePointZMod_9 p d d' v)) (6 : ZMod p) =
         B.F (S.indicator primeInProof_36) (onePointZMod_9 p d d' (6 : ZMod p)) ⊞₂ B.F (S.indicator primeInProof_37) (onePointZMod_9 p d d' (2 : ZMod p))
 theorem existsIndicator (h : IsAdmissibleWindow p η l) : ∃ primeInProof_36 primeInProof_37, PrimeIcoLinearIndependentIndicator p η l primeInProof_36 primeInProof_37 :=
-  let ⟨primeInProof_36, primeInProof_37, hp, hm, val, aevalEqAlgebraMap⟩ := icoEqIndicator h
-  ⟨primeInProof_36, primeInProof_37, hp, hm, fun μ hμ => ⟨(val μ hμ).1, (val μ hμ).2.1⟩, aevalEqAlgebraMap⟩
+  let ⟨primeInProof_36, primeInProof_37, hp, hm, val, argumentInProof_446⟩ := icoEqIndicator h
+  ⟨primeInProof_36, primeInProof_37, hp, hm, fun μ hμ => ⟨(val μ hμ).1, (val μ hμ).2.1⟩, argumentInProof_446⟩
 
 theorem indicatorIdentity_5 (S : Set ℝ) (γ : ℝ → ℝ≥0) :
     S.indicator γ * windowIndicator η l = (S ∩ window η l).indicator γ ∧

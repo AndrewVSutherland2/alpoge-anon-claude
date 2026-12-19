@@ -35,7 +35,7 @@ theorem detLog (s s' : K.S) {F g : E n → V} (z : ∀ x ∉ c.source, K.ι s' x
 theorem ackMembership (u v : K.S) {f : E n → V} (t : IsCompactContDiffCondition A f) (e : K.ι v = G.ext c f) : K.P.Q (K.d u) v = -K.P.Q u (K.d v) := by
   have R := C.D2 n V G Z
   have powIdentity_6 := (R.2.2.1 _ ((K.range _).1 ⟨u, rfl⟩)).2 c sc
-  have zMod_7 := (R.2.2.1 _ ((K.range _).1 ⟨v, rfl⟩)).2 c sc
+  have argumentInProof_525 := (R.2.2.1 _ ((K.range _).1 ⟨v, rfl⟩)).2 c sc
   obtain ⟨-, x1, x2Impl⟩ := R.2.2.2 c A f sc a t
   rw [← e] at x1 x2Impl
   obtain ⟨A₁, k, i, l⟩ := exists_compact_between t.1 c.open_target a
@@ -44,7 +44,7 @@ theorem ackMembership (u v : K.S) {f : E n → V} (t : IsCompactContDiffConditio
       rw [K.d_eq, (powIdentity_6 y (a m)).2]
       exact existsFderivContDiff (mem_of_superset (mem_interior_iff_mem_nhds.1 (i m)) fun z w => (e' z w).symm),
     detLog C K sc a u (K.d v) (F := f') (g := G.contDiffAtInProof f) (fun x m => by rw [K.d_eq, x2Impl]; exact Set.indicator_of_notMem m _) (fun y m => by
-      rw [K.d_eq, (zMod_7 y m).2]
+      rw [K.d_eq, (argumentInProof_525 y m).2]
       exact existsFderivContDiff (mem_of_superset (c.open_target.mem_nhds m) x1)) (fun y m => (existsFderivContDiff (mem_of_superset (t.1.isClosed.isOpen_compl.mem_nhds m) t.2.2)).trans (finrankStrictBound y))
       fun y m => (e' y (interior_subset (i m))).symm]
   exact C.E3 n V G A' A f' f t' t

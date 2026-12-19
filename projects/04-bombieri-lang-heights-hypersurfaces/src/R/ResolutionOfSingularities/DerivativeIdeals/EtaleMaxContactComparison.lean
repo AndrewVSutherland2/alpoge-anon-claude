@@ -153,8 +153,8 @@ private theorem exists_etale_maxContactIdeal_comparison_of_finite_cover {k : Typ
     {P : Scheme.{u}}
     (p : P ⟶ Spec (CommRingCat.of k)) [AlgebraicGeometry.Smooth p] [LocallyOfFiniteType p]
     (A : P.IdealSheafData) (μ : ℕ) (N : List P.IdealSheafData) (H₁ H₂ : P.IdealSheafData)
-    {ι : Type u} [Finite ι] (pts : ι → ↥P)
-    (c : ∀ i, EtaleMaxContactComparison k p A μ N H₁ H₂ (pts i))
+    {ι : Type u} [Finite ι] (argumentInProof_498 : ι → ↥P)
+    (c : ∀ i, EtaleMaxContactComparison k p A μ N H₁ H₂ (argumentInProof_498 i))
     (hcov : orderAtLeastLocus A μ ⊆ ⋃ i, (Set.range ⇑(c i).f₁.base ∩ Set.range ⇑(c i).f₂.base)) :
     ∃ (V : Scheme.{u}) (g₁ : V ⟶ P) (g₂ : V ⟶ P) (_ : Etale g₁) (_ : Etale g₂)
       (_ : QuasiCompact (g₁ ≫ p)) (hlft : LocallyOfFiniteType (g₁ ≫ p)),

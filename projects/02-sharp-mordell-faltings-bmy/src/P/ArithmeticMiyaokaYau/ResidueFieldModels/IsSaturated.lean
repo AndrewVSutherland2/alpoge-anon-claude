@@ -236,9 +236,9 @@ theorem algebraMapMemEval [IsAlgClosed E] (hQ : Q ≠ ⊤) {n : ℕ} (A : Fin n 
       obtain ⟨d, d1, d2⟩ := ((hs q).mem x).1 (k hx)
       exact ⟨b hx, k hx, d, d1, l _ (maxInProof j q k _ (sub_mem hx (m j d d1)) d2), hyperfilterInProof (hs q).le d2⟩
     · exact (ofRealInv j q k).imp fun y l => ⟨subset_span l.1, l.2 W a b⟩
-  let ValuationCondition (κ : E) : Prop := ∀ j, (∃ W : ValuationSubring K, Scheme.HermiteCondition Q W ∧ (A j : Set K) ⊆ W) → ∀ y : ι → K,
+  let argumentInProof_520 (κ : E) : Prop := ∀ j, (∃ W : ValuationSubring K, Scheme.HermiteCondition Q W ∧ (A j : Set K) ⊆ W) → ∀ y : ι → K,
     (∀ q, y q ∈ span (A j) (Y j q)) → algebraMap E K κ * (f * t j) * ∏ q, y q ∈ A j
-  have one : ∀ κ j q (W : ValuationSubring K), ValuationCondition κ → Scheme.HermiteCondition Q W → A j ≤ isOpenMemTarget Q W (V q) → ∃ s ∈ A j,
+  have one : ∀ κ j q (W : ValuationSubring K), argumentInProof_520 κ → Scheme.HermiteCondition Q W → A j ≤ isOpenMemTarget Q W (V q) → ∃ s ∈ A j,
       s ∉ W.nonunits ∧ ∀ z ∈ A j, z ∈ (R q).nonunits → algebraMap E K κ * (f * t j) * (z * s) ∈ A j := by
     intro κ j q W g a b
     have b' : (A j : Set K) ⊆ W := fun x k => (b k).1
@@ -250,7 +250,7 @@ theorem algebraMapMemEval [IsAlgClosed E] (hQ : Q ≠ ⊤) {n : ℕ} (A : Fin n 
     rw [← Finset.prod_update_of_mem (Finset.mem_univ q)]
     exact g j ⟨W, a, b'⟩ _ ((Function.forall_update_iff y fun q y => y ∈ span (A j) (Y j q)).2
       ⟨maxInProof j q (fun x k => (b k).2.1) z z1Impl z2Impl, k1Impl⟩)
-  have int : ∀ κ, ValuationCondition κ → κ ∈ Q := fun κ g =>
+  have int : ∀ κ, argumentInProof_520 κ → κ ∈ Q := fun κ g =>
     have ⟨s, s1, s2, s3Impl⟩ := one κ i₀ q₀ _ g (hs q₀).aevalEqZero_3 fun x k => (hs q₀).isOpenMemTarget (h₀ k)
     bound κ s s1 s2 s3Impl
   have := fun j q => (y1Impl j q).to_subtype
@@ -260,7 +260,7 @@ theorem algebraMapMemEval [IsAlgClosed E] (hQ : Q ≠ ⊤) {n : ℕ} (A : Fin n 
   choose κ k1Impl k2Impl using fun p : T => scale p.1.1 p.2.1 _ (z1Impl p _) (fun q k => by
     rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ q)]
     exact mulMemNonunits (k (z1Impl p _)) (hRLeY _ q k (p.1.2 q).2)) p.2.2
-  have good : ∀ k, (∀ p, Q.valuation k ≤ Q.valuation (κ p)) → ValuationCondition k := fun k h j a => valueEqZero_17 fun y hy => by
+  have good : ∀ k, (∀ p, Q.valuation k ≤ Q.valuation (κ p)) → argumentInProof_520 k := fun k h j a => valueEqZero_17 fun y hy => by
     by_cases c : f * t j * ∏ q, y q = 0
     · rw [mul_assoc, c, mul_zero]
       exact zero_mem _

@@ -115,10 +115,10 @@ theorem completionIdentityGoodReduction : SubmoduleConditionCondition_3 := by
       obtain ⟨b1Impl, b2Impl⟩ := abs_le.1 (F.le w)
       have hlt : |N w - N v| < ((P : ℕ) : ℤ) := abs_lt.2 ⟨by omega, by omega⟩
       exact F.inj (Int.eq_of_sub_eq_zero (Int.eq_zero_of_abs_lt_dvd hd hlt)).symm
-    have isOpenMemTarget := PrimesMassTheory.distRes F.E F.existsIsUnitFactorial P (b := 4 * ((k : ℝ) * ρ) * S.η)
+    have argumentInProof_479 := PrimesMassTheory.distRes F.E F.existsIsUnitFactorial P (b := 4 * ((k : ℝ) * ρ) * S.η)
       (fun E' red off => ((completionIdentity P E' red).2 s off).trans (by
         rw [hCardLeR]
         exact mul_le_mul_of_nonneg_left q1Impl (by positivity))) hinj hP2 hP1
-    exact ⟨q2Impl, hinj, hP1, Real.le_sqrt_of_sq_le isOpenMemTarget⟩
+    exact ⟨q2Impl, hinj, hP1, Real.le_sqrt_of_sq_le argumentInProof_479⟩
 
 end Arithmetic.E.PminBigOperatorsTheory.filterInProof.SubmodulePminCondition

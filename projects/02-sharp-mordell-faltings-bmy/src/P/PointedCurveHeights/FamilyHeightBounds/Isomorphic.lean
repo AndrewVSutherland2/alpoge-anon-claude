@@ -47,12 +47,12 @@ theorem isOfFinOrderEqValuationIdentity (b : DualDualConditionExpansionData) {C 
     · exact valuationLtOne_20 hPoleIdentity
 
 theorem exists_algEquiv_apply_eq_of_transcendental {F K L : Type} [Field F] [Field K] [Field L] [Algebra F K] [Algebra F L] {u : K} {v : L}
-    (submoduleInProof_36 : Transcendental F u) (fderivEqAdd : Transcendental F v) (hu : F⟮u⟯ = ⊤) (hvImpl : F⟮v⟯ = ⊤) :
+    (submoduleInProof_36 : Transcendental F u) (argumentInProof_470 : Transcendental F v) (hu : F⟮u⟯ = ⊤) (hvImpl : F⟮v⟯ = ⊤) :
     ∃ e : K ≃ₐ[F] L, e u = v := by
   let a := ((RatFunc.algEquivOfTranscendental u submoduleInProof_36).trans (equivOfEq hu)).trans topEquiv
-  let c := ((RatFunc.algEquivOfTranscendental v fderivEqAdd).trans (equivOfEq hvImpl)).trans topEquiv
+  let c := ((RatFunc.algEquivOfTranscendental v argumentInProof_470).trans (equivOfEq hvImpl)).trans topEquiv
   have ha : a RatFunc.X = u := RatFunc.algEquivOfTranscendental_X u submoduleInProof_36
-  have hc : c RatFunc.X = v := RatFunc.algEquivOfTranscendental_X v fderivEqAdd
+  have hc : c RatFunc.X = v := RatFunc.algEquivOfTranscendental_X v argumentInProof_470
   exact ⟨a.symm.trans c, by rw [← hc, AlgEquiv.trans_apply, (AlgEquiv.symm_apply_eq a).2 ha.symm]⟩
 
 theorem topEqAlg (b : DualDualConditionExpansionData) (c : SupportMonomialCondition) {C C' : SmoothCurve E} (g : C.genus = 0) (g' : C'.genus = 0)

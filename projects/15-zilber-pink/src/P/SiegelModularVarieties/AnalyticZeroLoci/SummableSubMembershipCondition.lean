@@ -42,8 +42,8 @@ lemma measurableGtMvPolynomial (cn : BasisAevalIdentityCondition) (mult : suppor
 variable {M a i q m e e' : ℕ} {𝒜 : Fin (a + 1) → FlipCondition D.n ℚ} {c₀ : Fin (C.r M)} {c₁ : Fin (C.r 3)} {I : Fin s → Fin (C.r 3)}
   {β : CsImpl s → Fin (C.r M) ⊕ Fin (a + 1) × Fin (C.r 3) × Fin (C.r 3) → ℂ} {F : (CsImpl s → CsImpl c.N) → CsImpl s → ℂ} {Ψ : MatrixMvPolynomialCondition D.n ℝ → ℝ}
   {u : D.subMembership 3 → ℝ} {p : MatrixMvPolynomialCondition D.n ℝ} {U : CoeffConstantZeroCondition D.n} {z : CsImpl s → CsImpl c.N} (K : existsSingle_2 (C.θ 3) i c₁ (D.submoduleSubmodule U p) F q m e' Ψ) (J : SummableSubMembershipCondition D Ψ e u)
-  (L : MatrixZModCondition M 𝒜) (A0Impl : 𝒜 0 = 1) (evalEqFderiv : ∀ α, SubalgebraEndFilterRelData D q α → ∃ i, ∃ δ ∈ D.subMembership 3, α = algebraMapIffMul δ * 𝒜 i) (p1 : C.θ 3 p c₁ ≠ 0)
-include K J L A0Impl evalEqFderiv p1
+  (L : MatrixZModCondition M 𝒜) (A0Impl : 𝒜 0 = 1) (argumentInProof_463 : ∀ α, SubalgebraEndFilterRelData D q α → ∃ i, ∃ δ ∈ D.subMembership 3, α = algebraMapIffMul δ * 𝒜 i) (p1 : C.θ 3 p c₁ ≠ 0)
+include K J L A0Impl argumentInProof_463 p1
 lemma summableBound (h : mvPowerSeries_2 (subringMembership C M 𝒜 c₀ p) (fun b => .inr (0, c₁, I b)) β w) (l : KInProof c z 𝒜 c₀ β w) :
     ∃ v : D.subMembership M → ℝ, Summable v ∧ ∀ᶠ w' in 𝓝 w, ∀ γ : D.subMembership M, ‖matrixGtCoeff c (D.submoduleSubmodule U p) F (arithmeticActionBij c γ z) w'‖ ≤ v γ := by
   obtain ⟨x, x1, finValuation⟩ := oneBound_131 h.1 i
@@ -54,7 +54,7 @@ lemma summableBound (h : mvPowerSeries_2 (subringMembership C M 𝒜 c₀ p) (fu
     a1.continuousAt).norm).eventually_le_const (lt_add_one _)
   refine ⟨_, (injectiveIdentity.mul_left ((1 + ‖c.pt (z w)‖ + 1) ^ e)).mul_left (x ^ e'), ?_⟩
   filter_upwards [finValuation, l.eventually_nhds, h.2, valuationLePow] with w' finValuation l y r γ
-  have := toLinearMapToAddMonoidHom K J.1 L A0Impl evalEqFderiv l (A := hasFDerivAtIdentity s) analyticAt_const x1 (fun j _ => finValuation j) c₁ γ.2
+  have := toLinearMapToAddMonoidHom K J.1 L A0Impl argumentInProof_463 l (A := hasFDerivAtIdentity s) analyticAt_const x1 (fun j _ => finValuation j) c₁ γ.2
   have o := aevalEqZero_21 y.1 (X (.inr (0, c₁, c₁)) - 1) (by
     rw [map_sub, aeval_X, map_one, show subringMembership C M 𝒜 c₀ p _ = _ from congrFun (subringMembershipIdentity_2 A0Impl c₁ p) c₁, totalDegreeEqAeval, div_self p1, sub_self])
   rw [map_sub, aeval_X, map_one, sub_eq_zero] at o
@@ -62,7 +62,7 @@ lemma summableBound (h : mvPowerSeries_2 (subringMembership C M 𝒜 c₀ p) (fu
     one_mul, mul_one] at this
   exact this.trans (mul_le_mul_of_nonneg_left (((J.2.2.2 _ (bijSubMembershipMem l.self_of_nhds.2.1)).1 ⟨γ, subMembershipLePow (aevalIdentity_8 L) γ.2⟩).trans
     (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) r e) (J.2.2.1 _))) (by positivity))
-lemma inrGt_2 (mvPolynomialEqT : CardAlgOfSizeCondition) (subMembership : SubringSubCondition) (hp : p ∈ D.X) (p0 : C.θ M p c₀ ≠ 0) (f1 : ∀ z z' w, z =ᶠ[𝓝 w] z' → F z w = F z' w)
+lemma inrGt_2 (mvPolynomialEqT : CardAlgOfSizeCondition) (argumentInProof_508 : SubringSubCondition) (hp : p ∈ D.X) (p0 : C.θ M p c₀ ≠ 0) (f1 : ∀ z z' w, z =ᶠ[𝓝 w] z' → F z w = F z' w)
     (f2 : ∀ z w, AnalyticAt ℂ z w → z w ∈ c.Ω → AnalyticAt ℂ (F z) w) (nz : ∀ z, endInProof c (C.θ 3) c₁ p I z →
       ∑' γ : D.subMembership M, matrixGtCoeff c (D.submoduleSubmodule U p) F (arithmeticActionBij c γ z) (totalDegreeEqAeval (C.θ 3) c₁ p ∘ I) ≠ 0) :
     MvPolynomialEvalCondition_26 (subringMembership C M 𝒜 c₀ p) (fun b => .inr (0, c₁, I b)) fun j => .inr (0, c₁, j) := by
@@ -76,11 +76,11 @@ lemma inrGt_2 (mvPolynomialEqT : CardAlgOfSizeCondition) (subMembership : Subrin
   · simp only [map_prod, eval_X]
     exact Finset.prod_ne_zero_iff.2 fun j hj => div_ne_zero (Finset.prod_ne_zero_iff.1 t0 j hj) p0
   · simp only [map_prod, eval_X] at n
-    obtain ⟨x, m, x0, e⟩ := (subMembership D C M _ 𝒜 c₀ L p hp p0).1 _ h.2.self_of_nhds.1 ⟨T, hT, n⟩
-    obtain ⟨z, l, -⟩ := lift (c := c) L mvPolynomialEqT subMembership hp p0 hT h n m x0 e
+    obtain ⟨x, m, x0, e⟩ := (argumentInProof_508 D C M _ 𝒜 c₀ L p hp p0).1 _ h.2.self_of_nhds.1 ⟨T, hT, n⟩
+    obtain ⟨z, l, -⟩ := lift (c := c) L mvPolynomialEqT argumentInProof_508 hp p0 hT h n m x0 e
     refine ⟨fun β' k => (powerSeriesCoeff_13 β' w z ((l.and k).mono fun _ k => ⟨k.1.1, k.1.2.1, k.1.2.2.1, k.1.2.2.2.trans k.2⟩)).trans
       (powerSeriesCoeff_13 β w z l).symm, ?_, fun A x monotoneIterateOfIdLeAckLe x1 finValuation j => ?_⟩
-    · obtain ⟨v, mvPolynomialInProof_9, hvImpl⟩ := summableBound K J L A0Impl evalEqFderiv p1 h l
+    · obtain ⟨v, mvPolynomialInProof_9, hvImpl⟩ := summableBound K J L A0Impl argumentInProof_463 p1 h l
       obtain ⟨r, tendstoGtAtTop, hr⟩ := Metric.eventually_nhds_iff_ball.1 (hvImpl.and l)
       exact (analyticAtGtSum_2 tendstoGtAtTop mvPolynomialInProof_9 (fun γ => differentiableOnSubmoduleSubmodule f2 fun w' k => ⟨analyticAtInProof_21 γ.2 (hr w' k).2.2.1 (hr w' k).2.1, (arithmeticActionIdentity_55 γ.2 (hr w' k).2.2.1).1⟩)
         fun γ w' k => (hr w' k).1 γ).congr (l.eventually_nhds.mono fun w' k => (powerSeriesCoeff_13 β w' z k).symm)
@@ -89,15 +89,15 @@ lemma inrGt_2 (mvPolynomialEqT : CardAlgOfSizeCondition) (subMembership : Subrin
       Subtype.ext (congrArg Subtype.val (mul_right_cancel k) :)
     rw [powerSeriesCoeff_13 β w z l, ← tsum_mul_left, ← tsum_mul_right, mul_comm (∑' γ, u γ)]
     exact (tsum_of_norm_bounded ((J.2.1.comp_injective inj).hasSum.mul_left (x ^ e')) fun γ =>
-      (toLinearMapToAddMonoidHom K J.1 L A0Impl evalEqFderiv l monotoneIterateOfIdLeAckLe x1 finValuation j γ.2).trans (mul_le_mul_of_nonneg_left (hδ ⟨γ, subMembershipLePow (aevalIdentity_8 L) γ.2⟩) (by positivity))).trans
+      (toLinearMapToAddMonoidHom K J.1 L A0Impl argumentInProof_463 l monotoneIterateOfIdLeAckLe x1 finValuation j γ.2).trans (mul_le_mul_of_nonneg_left (hδ ⟨γ, subMembershipLePow (aevalIdentity_8 L) γ.2⟩) (by positivity))).trans
         (mul_le_mul_of_nonneg_left (tsum_comp_le_tsum_of_inj J.2.1 J.2.2.1 inj) (by positivity))
-  obtain ⟨e1, z, l, b⟩ := uniformBounds_33 (c := c) mvPolynomialEqT subMembership L A0Impl hp p0 h e
+  obtain ⟨e1, z, l, b⟩ := uniformBounds_33 (c := c) mvPolynomialEqT argumentInProof_508 L A0Impl hp p0 h e
   rw [powerSeriesCoeff_13 β _ z l, e1]
   exact nz z b
 
-omit K J L A0Impl evalEqFderiv p1
+omit K J L A0Impl argumentInProof_463 p1
 theorem impSymInjInd : AnaConditionCondition := by
-  intro impSym injInd sec subringInProof_26 minpolyIdentity cn _ _ _ mult mulCommLinearMap tb detIdentity_11 jt mvPolynomialEqT bijAnalyticAtPiIff conclusionInProof subMembership D C p hp c₁ p1
+  intro impSym injInd sec subringInProof_26 minpolyIdentity cn _ _ _ mult mulCommLinearMap tb detIdentity_11 jt mvPolynomialEqT bijAnalyticAtPiIff conclusionInProof argumentInProof_508 D C p hp c₁ p1
   obtain ⟨c, -⟩ := subringInProof_26 D
   obtain ⟨k, -, hk⟩ := (b3Impl C).full
   have isHomogeneousIdentity : ∀ i, D.subringInProof_4 3 k fun y => C.θ 3 y i := fun i =>
@@ -109,11 +109,11 @@ theorem impSymInjInd : AnaConditionCondition := by
     obtain ⟨c₀, p0⟩ := Function.ne_iff.1 ((baseInProof_5 L C).model.ne p hp)
     have b : MvPolynomialMemEvalIsPrimeData (subringMembership C M 𝒜 c₀ p) fun b => .inr (0, c₁, I b) := by
       rw [MvPolynomialMemEvalIsPrimeData, show (subringMembership C M 𝒜 c₀ p ∘ fun b => .inr (0, c₁, I b)) = _ from congrArg (· ∘ I) (subringMembershipIdentity_2 A0Impl c₁ p)]
-      exact ⟨bas.1, fun j => ((subMembership D C M _ 𝒜 c₀ L p hp p0).2 c₁ j p1).adjoin_of_forall_isAlgebraic
+      exact ⟨bas.1, fun j => ((argumentInProof_508 D C M _ 𝒜 c₀ L p hp p0).2 c₁ j p1).adjoin_of_forall_isAlgebraic
         (by rintro _ ⟨⟨j, rfl⟩, -⟩; exact bas.2 j)⟩
     obtain ⟨f, pairIdentity, hf⟩ := sec s _ _ _ b
     obtain ⟨β, h, v, -⟩ := hf _ mem_zeroLocus_vanishingIdeal_self pairIdentity
-    obtain ⟨e, z, l, r⟩ := uniformBounds_33 (c := c) mvPolynomialEqT subMembership L A0Impl hp p0 h (v.self_of_nhds mem_zeroLocus_vanishingIdeal_self).symm
+    obtain ⟨e, z, l, r⟩ := uniformBounds_33 (c := c) mvPolynomialEqT argumentInProof_508 L A0Impl hp p0 h (v.self_of_nhds mem_zeroLocus_vanishingIdeal_self).symm
     rw [e] at h l
     exact ⟨c₀, p0, b, β, z, h, l, r⟩
   obtain ⟨_, M₁, 𝒜₁, m1, a1, l1, -⟩ := conclusionInProof D 1 one_pos
@@ -129,19 +129,19 @@ theorem impSymInjInd : AnaConditionCondition := by
   obtain ⟨e, hj⟩ := measurableGtMvPolynomial cn mult detIdentity_11 isHomogeneousIdentity
   obtain ⟨n, q, m, e', C₀, q0, C0, K⟩ := cardFactorial (c₁ := c₁) impSym minpolyIdentity cn mulCommLinearMap jt (b3Impl C) isHomogeneousIdentity hp hT tb e
   obtain ⟨u, J⟩ := hj (1 + 2 * T.card) C₀ C0
-  obtain ⟨a, M₀, 𝒜, m0, A0Impl, L, evalEqFderiv⟩ := conclusionInProof D q q0
+  obtain ⟨a, M₀, 𝒜, m0, A0Impl, L, argumentInProof_463⟩ := conclusionInProof D q q0
   have f1 := selfOfNhdsMonoEq (θ := C.θ 3) (g := g) (P := P) (σ := σ) (T := T) (c₁ := c₁) n
   have argumentInProof_159 := fun z' (b : endInProof c (C.θ 3) c₁ p I z') γ => eventuallyCongrMonoEq (W := D.submoduleSubmodule U p) f1
     ((pairIdentitySecEq sec mvPolynomialEqT (b3Impl C) hp p1 bas colIdentity b).fun_comp fun v => c.cd (arithmeticAction γ (c.pt v)))
   obtain ⟨M, M0, d, nz⟩ := computableGtTail (a := fun γ => matrixGtCoeff c (D.submoduleSubmodule U p) (hcoordEachInl (C.θ 3) g P σ T c₁ n) (arithmeticActionBij c γ z) (totalDegreeEqAeval (C.θ 3) c₁ p ∘ I)) m0 (by
     obtain ⟨c₀, -, -, β, z', h, l, b⟩ := ex (L _ m0 dvd_rfl) A0Impl
-    obtain ⟨v, mvPolynomialInProof_9, hvImpl⟩ := summableBound K J (L _ m0 dvd_rfl) A0Impl evalEqFderiv p1 h l
+    obtain ⟨v, mvPolynomialInProof_9, hvImpl⟩ := summableBound K J (L _ m0 dvd_rfl) A0Impl argumentInProof_463 p1 h l
     exact mvPolynomialInProof_9.of_norm_bounded fun γ => (congrArg norm (argumentInProof_159 z' b γ).symm).trans_le (hvImpl.self_of_nhds γ)) (by
     rw [eventuallyCongrMonoEq (z := arithmeticActionBij c 1 z) (z' := z) f1 ((colIdentity.1.continuousAt.eventually (c.op.1.mem_nhds idealEqTop)).mono fun w h =>
       (congrArg c.cd (AutomorphicForms.P.arithmeticActionEqEval _)).trans (c.bij.1 _ h).2), matrixGtCoeff, if_pos hDenThreePos, hcoordEachInl, colIdentity.2.1, v2]
     exact mul_ne_zero (mul_ne_zero p1 (pow_ne_zero 2 t0)) (pow_ne_zero n argumentInProof_399))
   obtain ⟨c₀, p0, b, -⟩ := ex (L M M0 d) A0Impl
-  exact ⟨M, a, s, 𝒜, c₀, I, A0Impl, L M M0 d, p0, b, inrGt_2 K J (L M M0 d) A0Impl evalEqFderiv p1 mvPolynomialEqT subMembership hp p0 f1 (analyticAtInProof_28 minpolyIdentity cn (b3Impl C) n)
+  exact ⟨M, a, s, 𝒜, c₀, I, A0Impl, L M M0 d, p0, b, inrGt_2 K J (L M M0 d) A0Impl argumentInProof_463 p1 mvPolynomialEqT argumentInProof_508 hp p0 f1 (analyticAtInProof_28 minpolyIdentity cn (b3Impl C) n)
     fun z' b' => (tsum_congr fun γ : D.subMembership M => argumentInProof_159 z' b' γ).trans_ne nz⟩
 
 end PureShimura.Z.valuationSubringInProof

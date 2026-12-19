@@ -65,13 +65,13 @@ theorem univBound_2 (c : ℝ≥0) : radius (fibZMod p Finset.univ (onePointZMod_
   have one : IsBoundedWeight p 1 := IsBoundedWeight.const 1
   have eqv : ∀ {x : PrimePowerFiltrationRule W (j + 1)}, Eqv x → Eqv fun L => c • x L := fun hx g L hL => by
     rw [smul_comm, hx g L hL]
-  have isOpenMemTarget : ∀ {Ξ x y : W.M.F}, IsAsymptotic Ξ x y → IsAsymptotic Ξ (c • x) (c • y) := fun hn => by
+  have argumentInProof_479 : ∀ {Ξ x y : W.M.F}, IsAsymptotic Ξ x y → IsAsymptotic Ξ (c • x) (c • y) := fun hn => by
     rw [IsAsymptotic, distMeasureIdentity, hn, mul_zero]
   have zero : ∀ L, IsUniformLocal L → liftDigitFiltration D η l j c 0 L = c • liftDigitFiltration D η l j 1 0 L := fun L hL => by
     rw [← starIdentity_5 (γ := 0) c (IsBoundedWeight.const 0) hL, _root_.smul_zero]
   have := (spanUnivGeMatrixCondition_2 (D := D) h (one.smul c) (eqv (hG.eqvReflInd h).eqv) (eqv (eqvReflSubmoduleMatrix h hG).eqv)
-    (fun L hL => starIdentity_5 (D := D) c one hL ▸ isOpenMemTarget (hG.matrixInProof_207 h hL).1)
-    (fun L hL => zero L hL ▸ isOpenMemTarget (hG.matrixInProof_207 h hL).2)
+    (fun L hL => starIdentity_5 (D := D) c one hL ▸ argumentInProof_479 (hG.matrixInProof_207 h hL).1)
+    (fun L hL => zero L hL ▸ argumentInProof_479 (hG.matrixInProof_207 h hL).2)
     submoduleZModFinrankIdentity Finset.univ OnePoint.infty).1
   rwa [univFinsuppEqUniv, (powEqIntegral_2 _).choose_spec.2.2 _ _ _ _ (linearIndependentZMod_2 zero_ne_one) _ (one.smul c), D.m_B,
     D.measureIdentity_2 (by linarith [h.seven_le])]
@@ -114,12 +114,12 @@ theorem succConditionEqFinsupp (c : ℝ≥0) (v : OnePoint (ZMod p)) : O.Z.SuccC
   rw [O.Z.smulEq one c (finsuppNeZero v), ← zModEqFinsupp_3 (j := j), eqvInProof_8, submoduleZModIdentity_16, ← h₀, ← h₁]
   refine ⟨cone.smul c _ (cone.box _ k₁ _ k₀), ?_⟩
   obtain ⟨φ, hφ, hd⟩ := isHomogeneousIffClosure (zModNeZero g 0)
-  have topInProof := O.Z.topInProof one hφ hd
+  have argumentInProof_516 := O.Z.topInProof one hφ hd
   rw [embed, (distIdentity_9 h hG O.T (subset_closure ⟨_, (finsuppSingle_16 h hG g 0 c).1⟩)
     (subset_closure ⟨_, (finsuppSingle_16 h hG g 1 c).2⟩)).2.1, O.T.huMatrixEq, O.T.huMatrixEq, ← boxIdentity, ← boxIdentity]
   congr 1
   rw [boxMidIdentityEq, boxMidIdentityEq (O.Z.F _ _),
-    ConePairingsCancelAt.elimInProof topInProof ((topInProof.sEqStep _).1 (k₁ _ φ hφ hd)) ((topInProof.sEqStep _).1 (k₀ _ φ hφ hd)),
+    ConePairingsCancelAt.elimInProof argumentInProof_516 ((argumentInProof_516.sEqStep _).1 (k₁ _ φ hφ hd)) ((argumentInProof_516.sEqStep _).1 (k₀ _ φ hφ hd)),
     ← O.xLeExp h hG (zModNeZero g 0)]
 
 theorem cardLePow_28 (c : ℝ≥0) (C : Finset (OnePoint (ZMod p))) (s) :

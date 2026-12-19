@@ -30,7 +30,7 @@ theorem ackBound {A W d g C C' : ℝ} {m : ℕ} (g0Impl : 0 ≤ g) (submoduleInP
 
 theorem prodLeNorm : IsCoveringMapOnCondition_3 := by
   classical
-  intro adjoinIffDetMatrix mvPolynomialIffAeval lieAddBound D M w β s a 𝒰 N M0 M3Impl hβ fs fa evalEqFderiv nz
+  intro adjoinIffDetMatrix mvPolynomialIffAeval lieAddBound D M w β s a 𝒰 N M0 M3Impl hβ fs fa argumentInProof_463 nz
   obtain ⟨cd, c⟩ := ex adjoinIffDetMatrix hβ
   obtain ⟨C', hC'⟩ := lieAddBound D β hβ
   obtain ⟨C, hC⟩ := (mvPolynomialIffAeval D M (w * (N + 1)) _ (fun x j => a x ^ N * s x j) β id M0 M3Impl
@@ -42,7 +42,7 @@ theorem prodLeNorm : IsCoveringMapOnCondition_3 := by
   have := (Metric.isOpen_ball (x := (0 : Fin (existsFderivContDiff D) → ℂ)) (ε := 1)).locallyPathConnectedSpace
   have hMetricIdentity_9 : DifferentiableOn ℂ (fun v => (Fin.cons 1 (ψ v) : Fin (existsFderivContDiff D + 1) → ℂ)) (Metric.ball 0 1) :=
     differentiableOn_pi.2 (Fin.cases (differentiableOn_const 1) (differentiableOn_pi.1 subRightInProof))
-  obtain ⟨L, ⟨hLNonneg, L1⟩, -⟩ := evalEqFderiv.existsUnique_continuousMap_lifts 
+  obtain ⟨L, ⟨hLNonneg, L1⟩, -⟩ := argumentInProof_463.existsUnique_continuousMap_lifts 
     (⟨fun v => Fin.cons 1 (ψ v), hMetricIdentity_9.continuousOn.restrict⟩ : C(Metric.ball (0 : Fin (existsFderivContDiff D) → ℂ) 1, Fin (existsFderivContDiff D + 1) → ℂ)) (a₀ := ⟨0, o⟩)
     (e₀ := (⟨y, hy⟩, (Units.mk0 _ s0)⁻¹)) (funext (Fin.cases (inv_mul_cancel₀ s0) fun j => (div_eq_inv_mul _ _).symm.trans (congrFun castAddEqEval j).symm))
     fun v => hLiftsAndNatDegreeEqAndMonicScale v v.2

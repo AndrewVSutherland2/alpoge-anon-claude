@@ -75,13 +75,13 @@ theorem existsCoprime {d N : ℕ} {δ : FlipCondition D.n ℚ} (h : matrixInProo
     (congrArg Rat.den (congrFun (congrFun hB j) i)).symm.trans (Rat.den_intCast _)⟩⟩
 section
 variable {a a' η : FlipCondition n (expAevalIdentity p)} {δ : FlipCondition n ℚ} {d N : ℕ} (e : a * a' = 1) (ha : ∀ q, PosLinMonLinData q 1 a ∧ PosLinMonLinData q 1 a') (hd : d.Coprime p)
-  (totalDegreeIffEval : MvPolynomialIsHomogeneousCondition_2 d δ) (h : matrixInProof_10 p δ * a = a * η)
+  (argumentInProof_518 : MvPolynomialIsHomogeneousCondition_2 d δ) (h : matrixInProof_10 p δ * a = a * η)
 include e h in
 theorem matrixEqMulEqOneComm : matrixInProof_10 p δ = cjImpl e (mul_eq_one_comm.1 e) η := by
   rw [show cjImpl e _ η = a * η * a' from rfl, ← h, Matrix.mul_assoc, e, Matrix.mul_one]
-include e ha hd totalDegreeIffEval h
+include e ha hd argumentInProof_518 h
 theorem matrixInProof_242 (hη : IsUnitMvPolynomialCondition N η) : MvPolynomialIsHomogeneousCondition_2 N δ := by
-  obtain ⟨h0, h1, A, B, hA, hB⟩ := totalDegreeIffEval
+  obtain ⟨h0, h1, A, B, hA, hB⟩ := argumentInProof_518
   have k : ∀ {α : FlipCondition n ℚ} {A z}, isAlgebraicIff A = (d : ℚ) • α → matrixInProof_10 p α = a * z * a' → SubfieldCoprimeCondition 1 ((N : expAevalIdentity p) • z) 0 →
       ∃ B, isAlgebraicIff B = (N : ℚ) • α := fun hA e' c => existsNumMatrix hd h0 (by rw [matrixMapInjectiveEq, hA, smul_comm]) fun q => by
     rw [matrixIdentity_83, e', ← Matrix.smul_mul, ← Matrix.mul_smul]
@@ -93,7 +93,7 @@ theorem matrixInProof_242 (hη : IsUnitMvPolynomialCondition N η) : MvPolynomia
       rw [mul_nonsing_inv _ ((isUnit_iff_isUnit_det _).1 hη.2.1), map_one]))) hη.2.2.2
   exact ⟨hη.1, h1, A', B', hA', hB'⟩
 theorem bMemO (hη : ValuationConditionSubfieldCondition_2 N η) : IsIntegral ℤ ((N : ℚ) • δ) := by
-  obtain ⟨h0, -, A, -, hA, -⟩ := totalDegreeIffEval
+  obtain ⟨h0, -, A, -, hA, -⟩ := argumentInProof_518
   obtain ⟨-, d', h1, h2⟩ := hη
   let f : FlipCondition n ℤ →ₗ[ℤ] FlipCondition n ℚ := ((DistribSMul.toAddMonoidHom _ (d' : ℚ)⁻¹).comp
     (Int.castRingHom ℚ).mapMatrix.toAddMonoidHom).toIntLinearMap
@@ -108,7 +108,7 @@ theorem bMemO (hη : ValuationConditionSubfieldCondition_2 N η) : IsIntegral �
         ← Nat.cast_smul_eq_nsmul (expAevalIdentity p), ← Nat.cast_smul_eq_nsmul (expAevalIdentity p)]
       exact ((ha q).1.valuationIdentity_13 (iffMatrixMatrix.1 (h2 k) q)).valuationIdentity_13 (ha q).2
   exact ⟨B, show (d' : ℚ)⁻¹ • isAlgebraicIff B = _ by rw [hB, inv_smul_smul₀ (Nat.cast_ne_zero.2 h1.ne')]⟩
-omit ha hd totalDegreeIffEval in
+omit ha hd argumentInProof_518 in
 theorem minpolyBound_3 (q : primesSubringMonomial p) : (minpoly ℚ_[q.1.1] (η.map (· q))).natDegree ≤ (minpoly ℚ δ).natDegree := by
   let φ : FlipCondition n ℚ →+* FlipCondition n ℚ_[q.1.1] := (Pi.evalRingHom (fun q : primesSubringMonomial p => ℚ_[q.1.1]) q).mapMatrix.comp
     ((cjImpl (mul_eq_one_comm.1 e) e).comp (subringMonomial p).mapMatrix)

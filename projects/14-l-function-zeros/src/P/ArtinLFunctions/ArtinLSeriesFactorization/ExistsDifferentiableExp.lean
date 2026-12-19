@@ -156,10 +156,10 @@ theorem expEqPow_2 (hH : NumberFieldDifferentiableCondition) (hR : NumberFieldIs
         rw [key i]
         split_ifs <;> ring
       simp_rw [hk]
-      have hsum : ∀ countablePolynomial countableAlgebraicNumbers matrixInProof_11 : ℤ, ∑ i, n i * (countablePolynomial * (a i : ℤ) + countableAlgebraicNumbers * (b i : ℤ) - matrixInProof_11 * (trivialCharIndicator (ψ i) : ℤ)) =
-          countablePolynomial * ∑ i, n i * (a i : ℤ) + countableAlgebraicNumbers * ∑ i, n i * (b i : ℤ) -
+      have hsum : ∀ countablePolynomial argumentInProof_456 matrixInProof_11 : ℤ, ∑ i, n i * (countablePolynomial * (a i : ℤ) + argumentInProof_456 * (b i : ℤ) - matrixInProof_11 * (trivialCharIndicator (ψ i) : ℤ)) =
+          countablePolynomial * ∑ i, n i * (a i : ℤ) + argumentInProof_456 * ∑ i, n i * (b i : ℤ) -
             matrixInProof_11 * ∑ i, n i * (trivialCharIndicator (ψ i) : ℤ) := by
-        intro countablePolynomial countableAlgebraicNumbers matrixInProof_11
+        intro countablePolynomial argumentInProof_456 matrixInProof_11
         rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib,
           ← Finset.sum_sub_distrib]
         exact Finset.sum_congr rfl fun i _ => by ring

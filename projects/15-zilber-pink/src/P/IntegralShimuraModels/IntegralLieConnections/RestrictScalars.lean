@@ -133,8 +133,8 @@ theorem existsLieSubalgebraRestrictScalars (b : (rootSystem H).Base) :
       lie_e_f := Subtype.ext (ef_sl2 i).lie_e_f
       lie_h_e_nsmul := Subtype.ext (ef_sl2 i).lie_h_e_nsmul
       lie_h_f_nsmul := Subtype.ext (ef_sl2 i).lie_h_f_nsmul }
-  let TrdegGeneralTypeCondition : LieSubalgebra ℚ V := lieSpan ℚ V (range hq)
-  let rulesImpl : LieAlgebra.Basis b.support TrdegGeneralTypeCondition :=
+  let argumentInProof_519 : LieSubalgebra ℚ V := lieSpan ℚ V (range hq)
+  let rulesImpl : LieAlgebra.Basis b.support argumentInProof_519 :=
     { A := b.cartanMatrix
       h := hq
       e := eq'
@@ -150,7 +150,7 @@ theorem existsLieSubalgebraRestrictScalars (b : (rootSystem H).Base) :
       lie_e_f_ne := fun i j hij => Subtype.ext (valueEqZero_1133 b e f univMembership_2 fMembership_4 i j hij) }
   refine ⟨V, ?_, ?_⟩
   · intro x hxV hxH
-    have mvPolynomialEval_43 : ∀ y : V, y ∈ TrdegGeneralTypeCondition → restrictScalarsInProof_3 L (y : RestrictScalars ℚ ℂ L) ∈ H := by
+    have mvPolynomialEval_43 : ∀ y : V, y ∈ argumentInProof_519 → restrictScalarsInProof_3 L (y : RestrictScalars ℚ ℂ L) ∈ H := by
       intro y hy
       induction hy using lieSpan_induction with
       | mem y hy => obtain ⟨i, rfl⟩ := hy; exact ((rootSystem H).coroot i).2
@@ -161,7 +161,7 @@ theorem existsLieSubalgebraRestrictScalars (b : (rootSystem H).Base) :
         rw [restrictScalarsIdentity_2]; exact H.smul_mem _ hy
       | lie y z _ _ hy hz => exact H.lie_mem hy hz
     letI := rulesImpl.isLieAbelian_cartan
-    have h0 : (⟨_, hxV⟩ : V) ∈ rootSpace TrdegGeneralTypeCondition (0 : TrdegGeneralTypeCondition → ℚ) := by
+    have h0 : (⟨_, hxV⟩ : V) ∈ rootSpace argumentInProof_519 (0 : argumentInProof_519 → ℚ) := by
       rw [mem_genWeightSpace]
       intro y
       refine ⟨1, ?_⟩
@@ -171,9 +171,9 @@ theorem existsLieSubalgebraRestrictScalars (b : (rootSystem H).Base) :
       have : ⁅(⟨_, hy⟩ : H), (⟨x, hxH⟩ : H)⁆ = 0 := trivial_lie_zero _ _ _ _
       have h5 := congrArg Subtype.val this
       exact h5
-    have hc1 : TrdegGeneralTypeCondition.toLieSubmodule = rootSpace TrdegGeneralTypeCondition 0 := rulesImpl.cartan_eq
-    have hc2Impl : (TrdegGeneralTypeCondition : Submodule ℚ V) = Submodule.span ℚ (range hq) := rulesImpl.coe_cartan_eq_span
-    have h1 : (⟨_, hxV⟩ : V) ∈ TrdegGeneralTypeCondition := by rw [← hc1] at h0; exact h0
+    have hc1 : argumentInProof_519.toLieSubmodule = rootSpace argumentInProof_519 0 := rulesImpl.cartan_eq
+    have hc2Impl : (argumentInProof_519 : Submodule ℚ V) = Submodule.span ℚ (range hq) := rulesImpl.coe_cartan_eq_span
+    have h1 : (⟨_, hxV⟩ : V) ∈ argumentInProof_519 := by rw [← hc1] at h0; exact h0
     have h2 : (⟨_, hxV⟩ : V) ∈ Submodule.span ℚ (range hq) := by rw [← hc2Impl]; exact h1
     have hSubmoduleBound_3 : ∀ v ∈ Submodule.span ℚ (range hq), ∃ c : b.support → ℚ,
         restrictScalarsInProof_3 L (v : RestrictScalars ℚ ℂ L) = ∑ i, (c i : ℂ) • (((rootSystem H).coroot i : H) : L) := by

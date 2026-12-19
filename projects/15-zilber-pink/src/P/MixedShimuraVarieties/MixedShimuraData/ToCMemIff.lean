@@ -195,7 +195,7 @@ theorem existsBaseVarSubalgebra (l1 : SiegelModularVarieties.ComplexStructureFac
     rw [c', e, mulVec_smul, map_smul, smul_inv_smul₀ i2Impl, show (idealIdentity ℝ δ).map ofReal = δ.1.map Int.cast by ext; simp, ← castInProof_22, castIdentity_11]
     rfl
 
-theorem intDerivationIff (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) (pts : FamIsAlgClosedCondition) (subringCoefficientNormMap : ValuationSubringMvPolynomial_6) : SubringCharZeroCondition_4 := by
+theorem intDerivationIff (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (M : SubringSubalgebraCondition) (M2 : CharZeroSymplecticGroupCondition) (NumberFieldValuationCondition : DetMatrixCondition) (argumentInProof_498 : FamIsAlgClosedCondition) (subringCoefficientNormMap : ValuationSubringMvPolynomial_6) : SubringCharZeroCondition_4 := by
   rintro n g r 𝔲 D ρ T₀ μ₀ Q h₀ Λ hΛ ⟨G, hG⟩
   choose! A hA using existsMemPtsSubalgebra M2 Q
   obtain ⟨w, vAddRingChar⟩ := (Q.int D.w).2 (derivationIff_6.1 (Q.w ▸ (subringIdentity_34 (one_mem _) evalEqZero_11).existsCharZeroIsAlgClosed))
@@ -213,7 +213,7 @@ theorem intDerivationIff (l1 : SiegelModularVarieties.ComplexStructureFacts) (l2
     funext i
     simp only [zeroLocusGt, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     exact_mod_cast eq_add_of_sub_eq' (hz i)
-  obtain ⟨β, p, q⟩ := existsBaseVarSubalgebra l1 l2Impl M M2 NumberFieldValuationCondition Q (pts n g r 𝔲 D ρ T₀ μ₀ Q h₀).2 ((S.subringInProof_15 D μ₀).mul_mem ((S.subringInProof_15 D μ₀).inv_mem h1) h)
+  obtain ⟨β, p, q⟩ := existsBaseVarSubalgebra l1 l2Impl M M2 NumberFieldValuationCondition Q (argumentInProof_498 n g r 𝔲 D ρ T₀ μ₀ Q h₀).2 ((S.subringInProof_15 D μ₀).mul_mem ((S.subringInProof_15 D μ₀).inv_mem h1) h)
     (z := ((t k)⁻¹).1 *ᵥ z) (by
       rw [vAddRingChar, idealIdentityIdentity_2, ← mulVec_mulVec, e, mulVec_add, mulVec_mulVec, (idealIdentityIdentity _).2, one_mulVec, mulVec_smul, castIdentity_59])
   obtain ⟨β', b, p', m⟩ := hG β p

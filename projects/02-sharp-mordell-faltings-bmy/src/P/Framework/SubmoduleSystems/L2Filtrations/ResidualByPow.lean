@@ -120,8 +120,8 @@ theorem mulBoundInProof_72 {x : submonoidEnd_2 Λ M} {y : submonoidEnd_2 Λ N} {
     a * y.ringHomEqSupport ≤ b * x.ringHomEqSupport := by
   simp only [submonoidEnd_2.ringHomEqSupport, ENNReal.mul_iSup, ENNReal.mul_iInf_of_ne (Nat.cast_ne_zero.2 ha) (ENNReal.natCast_ne_top a),
     ENNReal.mul_iInf_of_ne (Nat.cast_ne_zero.2 hb) (ENNReal.natCast_ne_top b)]
-  refine iSup₂_mono fun ε _ => le_iInf₂ fun f 𝔟 => le_iInf fun isOpenMemTarget => ?_
-  obtain ⟨g, 𝔠, valuationIff_2, le⟩ := h ε f 𝔟 isOpenMemTarget
+  refine iSup₂_mono fun ε _ => le_iInf₂ fun f 𝔟 => le_iInf fun argumentInProof_479 => ?_
+  obtain ⟨g, 𝔠, valuationIff_2, le⟩ := h ε f 𝔟 argumentInProof_479
   refine iInf₂_le_of_le g 𝔠 (iInf_le_of_le valuationIff_2 ?_)
   rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul a.cast_nonneg,
     ← ENNReal.ofReal_mul b.cast_nonneg]
@@ -141,9 +141,9 @@ theorem isClosedLeClosureSubsetLe {c c' : submonoidEnd_2 Λ M → ℝ} {A A' : �
     (Continuous.tendsto' (by fun_prop) 0 _ (by simp)).mono_left nhdsWithin_le_nhds
   refine ge_of_tendsto lim (eventually_nhdsWithin_of_forall fun ε hε => ?_)
   obtain ⟨f, 𝔟, hb⟩ := x.2 ε hε
-  have isOpenMemTarget : √(rankDistance x (submonoidEnd_2.gen Λ f 𝔟 hb.1)) ≤ √ε := Real.sqrt_le_sqrt ((submonoidEnd_2.iffSubBoundMonotone ..).2 hb.2)
-  have h₁ := (hc x _).trans (mul_le_mul_of_nonneg_left isOpenMemTarget hA)
-  have h₂ := (hc' _ x).trans (mul_le_mul_of_nonneg_left (supCommInfCommEq x _ ▸ isOpenMemTarget) hA')
+  have argumentInProof_479 : √(rankDistance x (submonoidEnd_2.gen Λ f 𝔟 hb.1)) ≤ √ε := Real.sqrt_le_sqrt ((submonoidEnd_2.iffSubBoundMonotone ..).2 hb.2)
+  have h₁ := (hc x _).trans (mul_le_mul_of_nonneg_left argumentInProof_479 hA)
+  have h₂ := (hc' _ x).trans (mul_le_mul_of_nonneg_left (supCommInfCommEq x _ ▸ argumentInProof_479) hA')
   linarith [h f 𝔟 hb.1]
 
 theorem submonoidEndIdentity_4 {F : submonoidEnd_2 Λ M → submonoidEnd_2 Λ N} (hF : Monotone F) (hvImpl : ∀ x, val (F x) = val x) {k : ℝ} (hk : 0 ≤ k)

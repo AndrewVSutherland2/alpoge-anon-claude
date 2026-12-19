@@ -457,13 +457,13 @@ private lemma existsMvPolynomialRingHom (hA : ThetaEntireInZ) (hQ : MatrixIsSymm
         MvPolynomial (CharZeroDerivationRankGermData g M) ℂ ⧸ idealMvPolynomial_7 ℂ (RingHom.id ℂ) τ M σ ε,
       AlgebraicIndependent ℂ v := by
   classical
-  set evalEqZero_3 : Option (Fin g) → CharZeroDerivationRankGermData g M → ℂ := fun s =>
+  set argumentInProof_464 : Option (Fin g) → CharZeroDerivationRankGermData g M → ℂ := fun s =>
     s.elim (fun c => ε c * expInProof_2 M τ 0 (σ c)) fun j c =>
       fderiv ℂ (fun w => ε c * expInProof_2 M τ w (σ c)) 0 (Pi.single j 1) with hfam
   have hli := linearIndependentGtElim hA hI τ σ ε hM hM2 hτ hε
-  obtain ⟨L, hL⟩ := LinearMap.exists_leftInverse_of_injective (Fintype.linearCombination ℂ evalEqZero_3)
+  obtain ⟨L, hL⟩ := LinearMap.exists_leftInverse_of_injective (Fintype.linearCombination ℂ argumentInProof_464)
     (LinearMap.ker_eq_bot.mpr hli.fintypeLinearCombination_injective)
-  have hSingleIdentity_16 : ∀ s, L (evalEqZero_3 s) = Pi.single s 1 := by
+  have hSingleIdentity_16 : ∀ s, L (argumentInProof_464 s) = Pi.single s 1 := by
     intro s
     have := congrArg (fun f => f (Pi.single s (1 : ℂ))) hL
     simpa using this

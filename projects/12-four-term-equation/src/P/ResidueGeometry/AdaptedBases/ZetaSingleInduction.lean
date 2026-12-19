@@ -108,12 +108,12 @@ private theorem prodIdentity_63 (β : σ) (w : ZMod (p ^ (j β + 1))) {N : subri
 private theorem specIdentity_2 : L2Filtration.TopComapBoundConstData (fun α : σ × Bool => d.Z α.1 (.span _ {basisVec α.2.toNat}))
     fun α => d.Z α.1 (hyp 1 α.2.toNat) := by
   have frame := fun β => (d.b.X β).bGt.toSubfieldSubringMassModulesData.spanGt_3 1
-  have topInProof := fun α : σ × Bool => FiniteMassSubmoduleSystem.coneInProof_5 _ (d.b.logLeNatAbs α.1 Unit) ((frame α.1).topInProof α.2.toNat)
-  refine ⟨topInProof, fun ⟨β, b⟩ ⟨β', b'⟩ => ?_⟩
+  have argumentInProof_516 := fun α : σ × Bool => FiniteMassSubmoduleSystem.coneInProof_5 _ (d.b.logLeNatAbs α.1 Unit) ((frame α.1).topInProof α.2.toNat)
+  refine ⟨argumentInProof_516, fun ⟨β, b⟩ ⟨β', b'⟩ => ?_⟩
   rcases eq_or_ne β β' with rfl | ne
   · exact ((frame β).comapBound b.toNat b'.toNat).imp (d.coneMatrixIdentity ((frame β).topInProof _)) (d.coneMatrixIdentity ((frame β).topInProof _))
-  · exact ⟨d.supportIdentityHA ne (spanSubring _) (subringInProof_294 _) (spanSubring _) (topInProof (β, b)),
-      d.supportIdentityHA ne (spanSubring _) (subringInProof_294 _) (subringInProof_294 _) (topInProof (β, b))⟩
+  · exact ⟨d.supportIdentityHA ne (spanSubring _) (subringInProof_294 _) (spanSubring _) (argumentInProof_516 (β, b)),
+      d.supportIdentityHA ne (spanSubring _) (subringInProof_294 _) (subringInProof_294 _) (argumentInProof_516 (β, b))⟩
 
 theorem cellIff : ∃ C, d.ZIdentityComapBoundClipData C := by
   obtain ⟨C, coord, comapBound⟩ := d.specIdentity_2.cellIff
@@ -132,19 +132,19 @@ theorem cellIff_2 : d.ZIdentityComapBoundClipData d.C := d.cellIff.choose_spec
 
 include d in
 theorem submoduleZModGt_8 (z : σ → ℤ) : IsUniformLocal fun ω α => submoduleZMod_57 z E α ω := by
-  let mvPolynomialDvdAeval : (σ → ℤ) → (σ × Bool → ZMod (p ^ n)) → σ × Bool → ZMod (p ^ n) := fun z x α =>
+  let argumentInProof_489 : (σ → ℤ) → (σ × Bool → ZMod (p ^ n)) → σ × Bool → ZMod (p ^ n) := fun z x α =>
     if α.2 then x α else x α + z α.1 * x (α.1, true)
-  have inv : ∀ z z' x, z + z' = 0 → mvPolynomialDvdAeval z (mvPolynomialDvdAeval z' x) = x := fun z z' x e => funext fun ⟨β, b⟩ => by
+  have inv : ∀ z z' x, z + z' = 0 → argumentInProof_489 z (argumentInProof_489 z' x) = x := fun z z' x e => funext fun ⟨β, b⟩ => by
     have : (z β : ZMod (p ^ n)) + z' β = 0 := by rw [← Int.cast_add, ← Pi.add_apply, e, Pi.zero_apply, Int.cast_zero]
     cases b
-    · simp only [mvPolynomialDvdAeval, Bool.false_eq_true, ite_false, ite_true]
+    · simp only [argumentInProof_489, Bool.false_eq_true, ite_false, ite_true]
       linear_combination x (β, true) * this
-    · simp [mvPolynomialDvdAeval]
+    · simp [argumentInProof_489]
   let e : (σ × Bool → ZMod (p ^ n)) ≃ (σ × Bool → ZMod (p ^ n)) :=
-    ⟨mvPolynomialDvdAeval z, mvPolynomialDvdAeval (-z), fun x => inv _ _ x (neg_add_cancel z), fun x => inv _ _ x (add_neg_cancel z)⟩
+    ⟨argumentInProof_489 z, argumentInProof_489 (-z), fun x => inv _ _ x (neg_add_cancel z), fun x => inv _ _ x (add_neg_cancel z)⟩
   convert d.valuationIdentity_2.comp (uniqueApplySymmApply e) using 1
   ext ω ⟨β, b⟩
-  cases b <;> simp [submoduleZMod_57, e, mvPolynomialDvdAeval]
+  cases b <;> simp [submoduleZMod_57, e, argumentInProof_489]
 
 private theorem submoduleZModIdentity_24 (z : σ → ℤ) (β : σ) (b : Bool) {s t : σ → ℝ≥0}
     (e : ∀ α : σ × Bool, (if α.2 then t α.1 else s α.1) = if α = (β, b) then 1 else 0) :
@@ -259,14 +259,14 @@ private theorem cellEqSpan (β : σ) (a : ℝ) :
 
 theorem prodIdentityCell (β : σ) (w : ZMod (p ^ (j β + 1))) {F : Set (σ → ℝ)} (hF : MeasurableSet F) :
     (d.prodIdentity_5 β w).MeasurableSetCellCondition (d.C.cell (morGt ⁻¹' F)) := by
-  have finsuppEqAdd : ∀ β', ModulesCondition (.span _ {basisVec 0} ⊔ .span _ {basisVec 1} : subringInProof_5 p (j β')) := fun _ => (spanSubring _).submoduleEqTop (spanSubring _)
+  have argumentInProof_472 : ∀ β', ModulesCondition (.span _ {basisVec 0} ⊔ .span _ {basisVec 1} : subringInProof_5 p (j β')) := fun _ => (spanSubring _).submoduleEqTop (spanSubring _)
   have sumMemSubmodule_2 : ∀ β', ModulesCondition (hyp 1 0 ⊓ hyp 1 1 : subringInProof_5 p (j β')) := fun _ => (subringInProof_294 0).degreeOfLeN (subringInProof_294 1)
   refine (d.prodIdentity_5 β w).isOpposite.botTop_2.cellMembership d.C measurableMorGt (fun β' a => ?_) (fun β' a => ?_) hF
   · rw [(d.cellEqSpan β' a).1]
     rcases eq_or_ne β β' with rfl | ne
-    · exact d.prodIdentity_63 β w (finsuppEqAdd β) (.inr (Submodule.add_mem_sup (Submodule.mem_span_singleton_self _)
+    · exact d.prodIdentity_63 β w (argumentInProof_472 β) (.inr (Submodule.add_mem_sup (Submodule.mem_span_singleton_self _)
         (Submodule.smul_mem _ w (Submodule.mem_span_singleton_self _)))) a
-    · exact d.prodIdentity_62 ne w (finsuppEqAdd β') a
+    · exact d.prodIdentity_62 ne w (argumentInProof_472 β') a
   · rw [(d.cellEqSpan β' a).2]
     rcases eq_or_ne β β' with rfl | ne
     · exact d.prodIdentity_63 β w (sumMemSubmodule_2 β) (.inl inf_le_left) a

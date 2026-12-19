@@ -206,8 +206,8 @@ theorem orderEncardMem (hS : NormedAddCommGroupInnerProduct_4) {g : ℕ} (C : Mv
   rw [Finset.card_range] at hsum
   have hle : subgroupInProof_63.card + g ≤ 2 * g := by
     have hch : ∀ k : subgroupInProof_63, ∃ f ∈ A, f ≠ 0 ∧ f.order = -(k : ℤ) := fun k => (Finset.mem_filter.mp k.2).2
-    choose valuationSubringValuation hzAImpl hz0Impl hzo using hch
-    have := hU valuationSubringValuation (fun k => ⟨hzAImpl k, hz0Impl k, valuationWithZero_4 _ (by
+    choose argumentInProof_521 hzAImpl hz0Impl hzo using hch
+    have := hU argumentInProof_521 (fun k => ⟨hzAImpl k, hz0Impl k, valuationWithZero_4 _ (by
         rw [hzo k]
         have := Finset.mem_range.mp (Finset.mem_filter.mp k.2).1
         omega)⟩)

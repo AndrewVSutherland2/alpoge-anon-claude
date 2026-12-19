@@ -160,7 +160,7 @@ private theorem matrixInProof_24.filterLeDeg (h : S.matrixInProof_24 T) (h' : S.
   refine ⟨C + C' + 1, ?_⟩
   filter_upwards [hC, hC', cLeLam_2 (S := S) 4] with i hi hi' four
   have main := S.d.degBoundInProof (h.word i) (h'.word i)
-  have polynomialMvPolynomial_2 : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * S.A.localJoinDefect ℓ (T i) (T' i) :=
+  have argumentInProof_496 : 0 ≤ ∑' ℓ : Nat.Primes, Real.log ℓ * S.A.localJoinDefect ℓ (T i) (T' i) :=
     tsum_nonneg fun ℓ => mul_nonneg (Real.log_natCast_nonneg _) ENNReal.toReal_nonneg
   rw [Fintype.card_unit, Nat.cast_one] at main
   linarith

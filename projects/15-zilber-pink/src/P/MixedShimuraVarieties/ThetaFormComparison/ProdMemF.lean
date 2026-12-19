@@ -118,7 +118,7 @@ theorem evalIdentity_35 {μ : MatrixMvPolynomialCondition n ℂ} (h : μ ∈ Mix
   refine ⟨u, ?_⟩
   rw [addIffEq h4 _ _ u, isDomainIdeal h4 t, b2Impl, matrixEqComapIdentity_3, a2, a3, primrecGtUnpair_2, mulVec_smul, smul_smul, Finset.smul_sum]
   exact congrArg (rootMultiplicityEqD · _) (Finset.sum_congr rfl fun i _ => smul_smul _ _ _)
-theorem evalEqZero_21 (l1 : SiegelModularVarieties.ComplexStructureFacts) (pts : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) {Y : Pt ((g + g') + (r + 0))} (h : Y ∈ upperLeftSiegelDomain (g + g') (r + 0)) {μ : MatrixMvPolynomialCondition n ℂ} {w : MatrixMvPolynomialCondition m ℂ}
+theorem evalEqZero_21 (l1 : SiegelModularVarieties.ComplexStructureFacts) (argumentInProof_498 : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) {Y : Pt ((g + g') + (r + 0))} (h : Y ∈ upperLeftSiegelDomain (g + g') (r + 0)) {μ : MatrixMvPolynomialCondition n ℂ} {w : MatrixMvPolynomialCondition m ℂ}
     (u : OptimalSubvarieties.grImpl Y = primrecGtUnpair_2 e c ℂ ((2 * I) • μ) w) : μ ∈ MixedShimura.hermitianDomain D μ₀ ∧ boundedDegreeMembership (e.σ μ).1 (τ (e.σ μ).2) = Y := by
   obtain ⟨s, T, rfl⟩ := detEqFromCols h4 h u
   obtain ⟨a1, a2⟩ := (addIff_5 _ _).1 h
@@ -126,7 +126,7 @@ theorem evalEqZero_21 (l1 : SiegelModularVarieties.ComplexStructureFacts) (pts :
   have t : T ∈ pNeEval (g' + 0) := a2.2
   rw [isDomainIdeal h4 a2] at b2Impl
   generalize hy : e.α.map (Rat.cast : ℚ → ℂ) *ᵥ (2 * I) • μ = y at b2Impl
-  obtain ⟨x, x1, -, x2Impl⟩ := pts _ _ _ _ _ c B.D.mem T ⟨t, ofRealIdentity T, (toRMemSubmodule c _).2 ⟨fun i => (y i).re, fun i => (w i).re,
+  obtain ⟨x, x1, -, x2Impl⟩ := argumentInProof_498 _ _ _ _ _ c B.D.mem T ⟨t, ofRealIdentity T, (toRMemSubmodule c _).2 ⟨fun i => (y i).re, fun i => (w i).re,
     Matrix.ext fun p q => by simpa [matrixInProof_12, castInProof_3, castInProof_10, Matrix.sum_apply] using congrArg re (congrFun₂ b2Impl p q)⟩,
     (((l1 _).1 T t).2.2.2.2 _).2 rfl⟩
   rw [x2Impl, matrixEqComapIdentity_3] at b2Impl
@@ -139,7 +139,7 @@ theorem evalEqZero_21 (l1 : SiegelModularVarieties.ComplexStructureFacts) (pts :
   exact ⟨d1, congrArg (boundedDegreeMembership s) ((l1 _).2.1 (natDegreeEqQ x x1).1.1 t ((natDegreeEqQ x x1).2.trans x2Impl.symm))⟩
 omit h4 natDegreeEqQ
 
-theorem submoduleInProof_394 (l1 : SiegelModularVarieties.ComplexStructureFacts) (logLeMul : SiegelModularVarieties.ModelSequenceOfBlowupsCondition) (h4 : OptimalSubvarieties.DetMatrixCondition) (pts : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) : submoduleInProof_44 := by
+theorem submoduleInProof_394 (l1 : SiegelModularVarieties.ComplexStructureFacts) (logLeMul : SiegelModularVarieties.ModelSequenceOfBlowupsCondition) (h4 : OptimalSubvarieties.DetMatrixCondition) (argumentInProof_498 : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) : submoduleInProof_44 := by
   intro n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R s z natDegreeEqQ _ _ _ _
   have f := fun μ => evalIdentity_35 (g' := g') (c := c) (μ := μ) e h4 natDegreeEqQ
   have k := fun μ h => (integralBoundIff_11 (g' := g') e c).2 ⟨_, _, (f μ h).2⟩
@@ -147,7 +147,7 @@ theorem submoduleInProof_394 (l1 : SiegelModularVarieties.ComplexStructureFacts)
   refine ⟨prodMemF (g' := g') e c, ⟨(f _ o).1, evalIffAeval e _ logLeMul, k _ o⟩, logHeightLeFinrank_2 e _ denIsIntegral s z, Set.ext fun Y => ⟨fun h => ?_, ?_⟩⟩
   · obtain ⟨x, w, u⟩ := (integralBoundIff_11 e _).1 ((Submodule.sub_mem_iff_left _ (k _ o)).1 h.2)
     rw [← smul_inv_smul₀ (mul_ne_zero two_ne_zero I_ne_zero) x] at u
-    exact ⟨_, evalEqZero_21 (g' := g') (c := c) e h4 natDegreeEqQ l1 pts h.1 u⟩
+    exact ⟨_, evalEqZero_21 (g' := g') (c := c) e h4 natDegreeEqQ l1 argumentInProof_498 h.1 u⟩
   · rintro ⟨μ, h, rfl⟩
     exact ⟨(f μ h).1, sub_mem (k μ h) (k _ o)⟩
 end MixedShimuraBounds.commuteInProof.ValuationMatrixCondition

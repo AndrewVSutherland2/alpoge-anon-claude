@@ -15,7 +15,7 @@ open LieAlgebra LieSubalgebra in
 theorem valueEqZero_174 {K 𝔤 : Type} [Field K] [CharZero K] [LieRing 𝔤] [LieAlgebra K 𝔤] [FiniteDimensional K 𝔤] [IsKilling K 𝔤] (h : 𝔤) :
     ∃ a : 𝔤, (∀ b : 𝔤, ⁅a, ⁅a, b⁆⁆ = 0 → ⁅a, b⁆ = 0) ∧ ∀ b : 𝔤, ⁅a, b⁆ = 0 → (∃ k : ℕ, (LieAlgebra.ad K 𝔤 h ^ k) b = 0) ∧
       ∀ b' : 𝔤, ⁅a, b'⁆ = 0 → ⁅b, b'⁆ = 0 := by
-  obtain ⟨_, ⟨x, le, rfl⟩, aevalEqZero⟩ := (wellFounded_lt (α := Submodule K 𝔤)).has_min
+  obtain ⟨_, ⟨x, le, rfl⟩, argumentInProof_447⟩ := (wellFounded_lt (α := Submodule K 𝔤)).has_min
     {V | ∃ x, engel K x ≤ engel K h ∧ V = (engel K x).toSubmodule} ⟨_, h, le_rfl, rfl⟩
   haveI : Infinite K := Infinite.of_injective _ (Nat.cast_injective (R := K))
   haveI : IsCartanSubalgebra (engel K x) := ⟨isNilpotent_of_forall_le_engel _ fun y hy =>
@@ -24,7 +24,7 @@ theorem valueEqZero_174 {K 𝔤 : Type} [Field K] [CharZero K] [LieRing 𝔤] [L
         rintro ⟨_, z, hz0Impl, rfl⟩ hz
         have hz' : engel K z ≤ engel K x := hz
         have : (engel K z).toSubmodule = (engel K x).toSubmodule :=
-          eq_of_le_of_not_lt hz' (aevalEqZero _ ⟨z, hz'.trans le, rfl⟩)
+          eq_of_le_of_not_lt hz' (argumentInProof_447 _ ⟨z, hz'.trans le, rfl⟩)
         exact (LieSubalgebra.toSubmodule_injective this).ge) ⟨engel K y, y, hy, rfl⟩, normalizer_engel _ _⟩
   have k : ∀ b : 𝔤, ⁅x, b⁆ = 0 → b ∈ engel K x := fun b e => (mem_engel_iff _ _ _).2 ⟨1, by simpa using e⟩
   exact ⟨x, fun b e => congrArg Subtype.val (trivial_lie_zero (engel K x) (engel K x) ⟨x, self_mem_engel _ _⟩
@@ -114,7 +114,7 @@ theorem submoduleMembership_51 (valuationLePow : GaloisActionOnPoints.ExistsPowM
   obtain ⟨o, oneMemPow, powBoundInProof⟩ := submoduleEqV (K := ℚ) D.mem
   refine Submodule.span_mono (by rintro _ ⟨γ, m, rfl⟩; exact ⟨γ, m, rfl⟩) (sp x ?_)
   rw [← powBoundInProof U, oneMemPow]
-  intro a measureInProof_2
+  intro a argumentInProof_487
   rw [h a (GaloisActionOnPoints.ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.valueEqZero_288 fun y hy => ?_), zero_dotProduct]
   have m : y - D.y₀ ∈ submoduleInProof_2 U := (s.ge hy).2
   rw [traceIdentityTraceMulCommEq]
@@ -122,7 +122,7 @@ theorem submoduleMembership_51 (valuationLePow : GaloisActionOnPoints.ExistsPowM
   induction m using Submodule.span_induction with
   | mem z m =>
     obtain ⟨z, m, rfl⟩ := m
-    simpa [isAdicCompleteIdeal, killingMatrix, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → ℝ) ((oneMemPow U a).1 measureInProof_2 z m)
+    simpa [isAdicCompleteIdeal, killingMatrix, mulVec, dotProduct] using congrArg (Rat.cast : ℚ → ℝ) ((oneMemPow U a).1 argumentInProof_487 z m)
   | zero => exact zero_dotProduct _
   | add _ _ _ _ a b => rw [add_dotProduct, a, b, add_zero]
   | smul _ _ _ a => rw [smul_dotProduct, a, smul_zero]

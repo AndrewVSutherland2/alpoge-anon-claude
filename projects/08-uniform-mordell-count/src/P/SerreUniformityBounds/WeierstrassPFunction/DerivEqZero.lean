@@ -116,7 +116,7 @@ private lemma powEqZero_32 {x y d1 d2 d3 e1 e2 e3Impl m1 prodEqMul maxLeMaxRight
       d1 ^ 4 * (x ^ 2 - 1968 * x + 2654208) = 0)
     (s2 : (2 * e1 * e3Impl - 3 * e2 ^ 2) * (y ^ 2 * (y - 1728) ^ 2) +
       e1 ^ 4 * (y ^ 2 - 1968 * y + 2654208) = 0)
-    (submoduleInProof_8 : 2 * m1 * maxLeMaxRightMap - 3 * prodEqMul ^ 2 = 0) (hd : d1 ≠ 0) :
+    (argumentInProof_510 : 2 * m1 * maxLeMaxRightMap - 3 * prodEqMul ^ 2 = 0) (hd : d1 ≠ 0) :
     (2 * p1 * p3Impl - 3 * p2 ^ 2) * (x ^ 2 * (x - 1728) ^ 2 * (y ^ 2 * (y - 1728) ^ 2)) +
       p1 ^ 4 * (y ^ 2 - 1968 * y + 2654208) * (x ^ 2 * (x - 1728) ^ 2) -
       p1 ^ 2 * (x ^ 2 - 1968 * x + 2654208) * (y ^ 2 * (y - 1728) ^ 2) = 0 := by
@@ -124,7 +124,7 @@ private lemma powEqZero_32 {x y d1 d2 d3 e1 e2 e3Impl m1 prodEqMul maxLeMaxRight
       p1 ^ 4 * (y ^ 2 - 1968 * y + 2654208) * (x ^ 2 * (x - 1728) ^ 2) -
       p1 ^ 2 * (x ^ 2 - 1968 * x + 2654208) * (y ^ 2 * (y - 1728) ^ 2)) * d1 ^ 4 = 0 := by
     linear_combination (m1 ^ 4 * (x ^ 2 * (x - 1728) ^ 2)) * s2 +
-      (e1 ^ 2 * (x ^ 2 * (x - 1728) ^ 2) * (y ^ 2 * (y - 1728) ^ 2)) * submoduleInProof_8 -
+      (e1 ^ 2 * (x ^ 2 * (x - 1728) ^ 2) * (y ^ 2 * (y - 1728) ^ 2)) * argumentInProof_510 -
       (p1 ^ 2 * (y ^ 2 * (y - 1728) ^ 2)) * s1 +
       (2 * (x ^ 2 * (x - 1728) ^ 2) * (y ^ 2 * (y - 1728) ^ 2) *
           (p3Impl * d1 ^ 3 + 3 * p2 * d1 * d2 + p1 * d3) +
@@ -219,11 +219,11 @@ theorem derivEqZero {j₀ : ℂ} {ψ : ℂ → ℂ} {τ₀ : ℂ} {a b c d : ℤ
     have hx : j₀ + (modularFormUpperHalfPlane τ - j₀) = modularFormUpperHalfPlane τ := by ring
     have S1 := derivEqZero_6 hValueNeZero_47
     have S2Impl := derivEqZero_6 hOneLePowIdentity
-    have submoduleInProof_8 := derivEqZero_8 (a := a) (b := b) hKaehlerDifferentialIdentity
+    have argumentInProof_510 := derivEqZero_8 (a := a) (b := b) hKaehlerDifferentialIdentity
     unfold derivInProof
     rw [hx, ← hLogBound_67]
     exact powEqZero_32 (c1.symm.trans (q1Impl.trans k1Impl)) (c2.symm.trans (q2Impl.trans k2Impl))
-      (c3Impl.symm.trans (q3Impl.trans k3)) S1 S2Impl submoduleInProof_8 hd
+      (c3Impl.symm.trans (q3Impl.trans k3)) S1 S2Impl argumentInProof_510 hd
   have han : AnalyticAt ℂ (derivInProof j₀ ψ) 0 := by
     have h1 := hψ.deriv
     have h2 := h1.deriv

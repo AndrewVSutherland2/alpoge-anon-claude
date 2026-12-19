@@ -10,7 +10,7 @@ open scoped NNReal Classical Matrix
 
 theorem meanInfinite : ArithmeticCondition_203 := by
   intro k hY hH hG L Ω F _ _ _ _ _ _ t hb hg ρ r E η ξ hE K _ _ _ _ hK B hI n d hd ι _ s m z s0 hs hz hm
-  have aevalEqZero := k.meanInProof hb
+  have argumentInProof_447 := k.meanInProof hb
   have := hb.infiniteInProof
   obtain ⟨⟨analyticAtInProof, l1⟩, hh⟩ := hH L Ω F t hb hg ρ r E η ξ hE
   obtain ⟨⟨u0, u1⟩, ⟨g0Impl, g1⟩, -⟩ := hh n d hd
@@ -48,14 +48,14 @@ theorem meanInfinite : ArithmeticCondition_203 := by
     rw [← this, EqnLocallyOpensToBaseData.asIdealEqP, Finsupp.sum, Finsupp.sum, Int.cast_sum]
   set A := evalLePow Ω σ + aMemB Ω s with hA
   have smImpl : ∀ y ∈ A.support, SubmoduleColIdentityCondition ((A y : ℝ) • ψ y) := fun y _ =>
-    aevalEqZero.map₂ (fun u _ => (A y : ℝ) * u) _ _ (by simp) (hψ y) (hψ y)
-  obtain ⟨s1, s2⟩ := aevalEqZero.vInProof.mprInProof aevalEqZero.both A.support _ smImpl
-  have le := aevalEqZero.vInProof.mono aevalEqZero.both s1 hz fun b => by
+    argumentInProof_447.map₂ (fun u _ => (A y : ℝ) * u) _ _ (by simp) (hψ y) (hψ y)
+  obtain ⟨s1, s2⟩ := argumentInProof_447.vInProof.mprInProof argumentInProof_447.both A.support _ smImpl
+  have le := argumentInProof_447.vInProof.mono argumentInProof_447.both s1 hz fun b => by
     obtain ⟨μ, q1Impl, q2Impl⟩ := primrecGtPair b
     rw [sumInProof_4, ← hs, ← hA, Finsupp.sum] at q2Impl
     rw [Finset.sum_apply]
     exact (Finset.sum_le_sum fun y _ => mul_le_mul_of_nonneg_left (differentiableOnInProof_13 y b μ q1Impl) (by exact_mod_cast pos y)).trans q2Impl
-  rw [s2, Finset.sum_congr rfl fun y _ => aevalEqZero.vInProof.smul _ _ (hψ y)] at le
+  rw [s2, Finset.sum_congr rfl fun y _ => argumentInProof_447.vInProof.smul _ _ (hψ y)] at le
   have e : 3 * ∑ y ∈ A.support, (A y : ℝ) * eNNRealLeBall (ψ y) = 3 * A.sum (fun y c => c * heightAt L (fun i : d => i.1.s) t y) +
       A.sum (fun y c => c * heightAt L (fun q : E.l => q.1) t y) - E.k * A.sum (fun _ c => (c : ℝ)) -
         3 * A.sum fun y c => c * heightAt L (fun i : d => i.1.g.2) t y := by

@@ -60,10 +60,10 @@ theorem intCardMap : IdealMvPolynomialCondition_13 → SubringContainsSpecialLin
   obtain ⟨MatrixCenDecData, 𝒮, Γ, ρ, hC, s, hs, s1, s2, s3Impl, s4Impl⟩ := modInProof_9 L I c₀ t τ τ' S X Z T ξ ev N hD ((finrankEqSubmodule (by omega)).trans hZImpl)
   replace hC := hC.mono (finrankEqSubmodule (Nat.le_add_right c1 1))
   have hXLeY : X ≤ X ^ (c1 + 1) := Nat.le_self_pow (by omega) X
-  obtain ⟨r, y, k, β, mapsToIdentity, R, hP, hG⟩ := intCard_5 (Fin m) (X ^ (c1 + 1) : ℕ) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ ρ (by exact_mod_cast logLeSubmodule.trans hXLeY)
+  obtain ⟨r, y, k, β, argumentInProof_484, R, hP, hG⟩ := intCard_5 (Fin m) (X ^ (c1 + 1) : ℕ) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ ρ (by exact_mod_cast logLeSubmodule.trans hXLeY)
     hC.size ⟨MvPolynomial.rename (finSuccEquiv n) MatrixCenDecData, by simp [mvPolynomialInProof_26]⟩ hC.evalEqFderiv hC.hs hC.conn hC.detEqFromCols hC.four hC.valuationInProof_11
     (modInProof_12 L I c₀ S X Z T ξ ev N _ MatrixCenDecData 𝒮 Γ ρ hD.mod logLeSubmodule hXLeY hC)
-  have hL := conjInProof_10 g M m n lv L I c₀ t τ τ' S X Z T ξ ev N _ MatrixCenDecData 𝒮 Γ ρ r y k β mapsToIdentity R hD hC hP
+  have hL := conjInProof_10 g M m n lv L I c₀ t τ τ' S X Z T ξ ev N _ MatrixCenDecData 𝒮 Γ ρ r y k β argumentInProof_484 R hD hC hP
   have hκ : ∀ i, ∃ κ : submoduleAddSubmonoid g, (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) → t.isLeft → κ ∈ adjoinLeSubmodule g M ∧ CoreCondition 32 κ.1 1 ∧
       ∃ b, spanBound M (sym b) c₀ ≠ 0 ∧ subfieldInProof_3 (fun u => symSubmatrix false (β i u).1) b ∧
         subfieldInProof_3 (fun u => symSubmatrix true (β i u).1) (submoduleInProof_13 κ b) := fun i => by
@@ -184,7 +184,7 @@ theorem intCardMap : IdealMvPolynomialCondition_13 → SubringContainsSpecialLin
     rw [map_one] at this
     exact absurd h (not_lt.2 this)
   have colIdentityReplace := fun i (γ : Γ) v' (h : SubgroupConditionCondition.valuation ((β i u₀).2 I.z) < 1) =>
-    modInProof_8 g M m n lv L I c₀ t X T ξ _ MatrixCenDecData 𝒮 Γ ρ r y (β i) (mapsToIdentity i) l (R i) γ (κ i) u₀ SubgroupConditionCondition v v' hb totalDegreeGt hD.ty x0 hC (hP.colIdentity i)
+    modInProof_8 g M m n lv L I c₀ t X T ξ _ MatrixCenDecData 𝒮 Γ ρ r y (β i) (argumentInProof_484 i) l (R i) γ (κ i) u₀ SubgroupConditionCondition v v' hb totalDegreeGt hD.ty x0 hC (hP.colIdentity i)
       hOrdNonneg (z0 i) lp LowGenExceptionalUncurryData (hP.mapsToIdentity i).1 (hP.mapsToIdentity i).2.2 (hP.aevalIdentity i false).1 (hP.aevalIdentity i false).2 (hκ i (hTendstoInMeasureGtAtTop i h))
   refine ⟨G, evalEqZero_5, SubgroupConditionCondition.comap G.j, { hD with mod := { hD.mod with
       optionEquivLeftEqAeval := fun i => by rw [← e1.2.1 i, s4Impl]
@@ -979,13 +979,13 @@ theorem hscalarInProof_5 : ContainsSpecialLinearNumberField_6 → NumberFieldPri
   have nW : W ≤ n := Nat.le_ceil W
   have hPowEqCeilLtAddOne_2 : (n : ℝ) ≤ W ^ 2 := by nlinarith [Nat.ceil_lt_add_one (by linarith : 0 ≤ W)]
   have n2Impl : 2 ≤ n := by exact_mod_cast (by linarith : (2 : ℝ) ≤ n)
-  have totalDegreeIffEval : d ≤ n := detLeCard.trans (by exact_mod_cast (by linarith : (Module.finrank ℚ k : ℝ) ≤ n))
+  have argumentInProof_518 : d ≤ n := detLeCard.trans (by exact_mod_cast (by linarith : (Module.finrank ℚ k : ℝ) ≤ n))
   set P := n ^ (A0Impl + 2 + (B + continuousGtFderiv)) with hP
   have instProperSpaceMatrix : n ^ 2 ≤ P := Nat.pow_le_pow_right (by omega) (by omega)
   have argumentInProof_136 : 2 * n ≤ P := by nlinarith
   have AP : 2 * (A0Impl + 1) * (d ^ B * d ^ continuousGtFderiv) ≤ P := by
     rw [hP, pow_add n (A0Impl + 2), ← pow_add d]
-    refine Nat.mul_le_mul ?_ (Nat.pow_le_pow_left totalDegreeIffEval _)
+    refine Nat.mul_le_mul ?_ (Nat.pow_le_pow_left argumentInProof_518 _)
     have := Nat.lt_two_pow_self (n := A0Impl + 1)
     calc 2 * (A0Impl + 1) ≤ 2 ^ (A0Impl + 2) := by rw [pow_succ]; omega
       _ ≤ _ := Nat.pow_le_pow_left n2Impl _

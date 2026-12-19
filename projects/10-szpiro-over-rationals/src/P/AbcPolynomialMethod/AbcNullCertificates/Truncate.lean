@@ -165,7 +165,7 @@ end Main
 end MainPredTheory
 
 namespace MainPredTheory
-section CoordinateDegreeAtMost
+section Auxiliary
 variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {r m : ℕ}
 
 theorem submoduleDepOut_2 {T : Finset (LtImpl r)} {g : LtImpl r → ℕ} {z : Pt p (LtImpl r) (idealMvPowerSeries K (arithmeticInProof_2 r m))}
@@ -301,7 +301,7 @@ theorem natDegreeLeTotalDegree_3 (hr : 2 ≤ r) (x y : ℝ) (Q : idealMvPowerSer
     have := submoduleDepOut_2 hz (hw ▸ hab)
     rw [mvPolynomialEq]; exact this
 
-end CoordinateDegreeAtMost
+end Auxiliary
 end MainPredTheory
 
 theorem truncateInProof_3 : PrimeMvPolynomialCondition_57 := by

@@ -46,7 +46,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
     (submoduleZMod_8 : FiniteDimensional ℚ K) (j : K →+* AlgebraicNumbersImpl) (hj : ∀ a, (j a).1 = a) (hKMembership_4 : C.ζ 3 ∈ K) {ξ : 𝓞 K} {d₀ N₀ N' R₀ : ℕ}
     {ϑ : Fin 2 → AlgebraicNumbersImpl} (d0 : 0 < d₀) (n0 : 0 < N₀) (v1 : d₀ ∣ N₀) (v2 : 2 ∣ N₀) (v3 : (killingMatrix s.L ℤ).det.natAbs ∣ N₀) (gLePow : N' ∣ N₀)
     (t0 : ϑ 0 = j ξ) (t1 : ϑ 1 = (d₀ : AlgebraicNumbersImpl)⁻¹) (cs : ∀ i, ↑(a i).cs = range ϑ) {O : Subring AlgebraicNumbersImpl} (hO : O = .closure (range ϑ))
-    (genIdentity : ∀ b : 𝓞 K, j b ∈ O) (evalEqFderiv : ∀ c ∈ m.χ, ∃ (k : ℕ) (b : Fin r → T.R), (∀ i, b i ∈ Algebra.adjoin O (range m.z)) ∧
+    (genIdentity : ∀ b : 𝓞 K, j b ∈ O) (argumentInProof_463 : ∀ c ∈ m.χ, ∃ (k : ℕ) (b : Fin r → T.R), (∀ i, b i ∈ Algebra.adjoin O (range m.z)) ∧
       m.optionEquivLeftEqZero c ^ k = ∑ i, b i * (a i).u) (ρ : ∀ i, Fin 2 ⊕ Option m.κ → (a i).A)
     (r1 : ∀ i, T.φ (ρ i (.inl 0)) = T.ι (algebraMap AlgebraicNumbersImpl T.R (ϑ 0)))
     (r2 : ∀ i l, T.φ (ρ i (.inr (some l))) = T.ι (m.z l) / T.ι (m.z ((a i).I 0))) (hLe_87 : T.k ≤ R₀) (subgroupInProof_126 : subgroupInProof_3 R₀ ξ)
@@ -72,12 +72,12 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
       fun t x => by simp [fun i => matrixIffPow.1 (m.z1Impl i) t x, Finset.prod_mul_distrib]) (a j).hu.1 (mulNotMemNonunits j)
       ⟨k + k', _, mul_mem u1 wittVector, by rw [pow_add, primrecGtUnpair, u4, mul_mul_mul_comm]⟩
     exact ⟨A, q, k, d, Q, p', p, by simpa using e⟩
-  choose A hA k d Q countableAlgebraicNumbers hQ eQImpl using U
+  choose A hA k d Q argumentInProof_456 hQ eQImpl using U
   have V : ∀ q : Finset (Fin (C.r 3)) × Fin (C.r 3), ∃ (M : ℕ) (b : Fin r → MvPolynomial (Fin (C.r 3)) AlgebraicNumbersImpl), (∀ j e, (b j).coeff e ∈ O) ∧ (q.1 ∈ C.𝒯 3 →
       (∏ l ∈ insert q.2 q.1, m.z (ε.symm l)) ^ M = ∑ j, aeval (m.z ∘ ε.symm) (b j) * (a j).u ^ (k j + 1)) := fun q => by
     by_cases h : q.1 ∈ C.𝒯 3
     · obtain ⟨c, p, v⟩ := c2 _ h q.2
-      obtain ⟨_, b, b1Impl, b2Impl⟩ := evalEqFderiv c p
+      obtain ⟨_, b, b1Impl, b2Impl⟩ := argumentInProof_463 c p
       exact (mvPolynomialEqAeval_12 ε mulNotMemNonunits b1Impl b2Impl (prod_mem fun _ _ => idealEqTop _) v fun j => k j + 1).imp fun _ h => h.imp fun _ h => ⟨h.1, fun _ => h.2⟩
     · exact ⟨0, 0, fun _ _ => zero_mem O, (absurd · h)⟩
   choose M b cbImpl hb using V
@@ -120,7 +120,7 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
   obtain ⟨a₀, hE⟩ := powIdentity_228 κ (hMulIdentity_508 N₀ v1) (E := ⋃ i, ((Q i).coeffs ∪ ⋃ q, (b q i).coeffs)) (Set.toFinite _) (by
     have : ∀ P : MvPolynomial (Fin (C.r 3)) AlgebraicNumbersImpl, (∀ e, P.coeff e ∈ O) → (P.coeffs : Set AlgebraicNumbersImpl) ⊆ Subring.closure (range ϑ) :=
       fun P h z p => by obtain ⟨e, -, rfl⟩ := MvPolynomial.mem_coeffs_iff.1 p; exact hO.le (h e)
-    exact iUnion_subset fun i => union_subset (this _ (countableAlgebraicNumbers i)) (iUnion_subset fun q => this _ (cbImpl q i)))
+    exact iUnion_subset fun i => union_subset (this _ (argumentInProof_456 i)) (iUnion_subset fun q => this _ (cbImpl q i)))
   obtain ⟨N₂, hN⟩ : ∃ N₂, N₂ = N₀ ^ (a₀ + 1) := ⟨_, rfl⟩
   rw [← hN] at hE
   have natDegreeEqQ : ∀ (P : MvPolynomial (Fin (C.r 3)) AlgebraicNumbersImpl) i, ↑P.coeffs ⊆ ((Q i).coeffs ∪ ⋃ q, (b q i).coeffs : Set AlgebraicNumbersImpl) →
@@ -271,11 +271,11 @@ theorem sMemEval (pt : FamIsAlgClosedCondition) {C₀ C : D.BaseBaseIsAlgebraicY
       exact (hc2Impl i i' g x ((sl i x).1 q) ((sl i' _).1 q')).imp fun _ h => ⟨fun u v => (sigmaInProof _ _ _).2 (h.1 u v), h.2⟩
 
 open ComplexityBounds (up le1Impl factorialBoundIdentity containsSpecialLinear_2 submoduleCompletionMonotoneIterate algebraMapIff_2 rBound_9 submoduleDet subringInProof_94 b2Impl) in
-theorem containsSpecialLinearGenIdentity {F : ℕ → ℕ} (g : PureShimuraBounds.submoduleCompletion F) (pt : FamIsAlgClosedCondition) (vb : AlgebraicNumbersSubringCondition_2 F) (existsNumberFieldFinrank : ContainsSpecialLinearElimCard_3 F) (algebraMapInProof_10 : AlgebraMapLocalizationCondition F) (sl : SubsemiringDepAlgebraMapCondition F) : SubringFactorialCondition (casesZero F) :=
+theorem containsSpecialLinearGenIdentity {F : ℕ → ℕ} (g : PureShimuraBounds.submoduleCompletion F) (pt : FamIsAlgClosedCondition) (vb : AlgebraicNumbersSubringCondition_2 F) (argumentInProof_468 : ContainsSpecialLinearElimCard_3 F) (algebraMapInProof_10 : AlgebraMapLocalizationCondition F) (sl : SubsemiringDepAlgebraMapCondition F) : SubringFactorialCondition (casesZero F) :=
     fun T D o C₀ m matInProof_16 C ε R s l H ν 𝒬 E₀ is li smImpl sh coeffEqSign al => by
   classical
   have b : IsLarge R := smImpl.2.1.1.1
-  obtain ⟨ξ, d₀, d0, d1, genIdentity, el, cl, differentiableOnIdentity⟩ := existsNumberFieldFinrank (F R) (factorialBoundIdentity g b)
+  obtain ⟨ξ, d₀, d0, d1, genIdentity, el, cl, differentiableOnIdentity⟩ := argumentInProof_468 (F R) (factorialBoundIdentity g b)
   have hKMembership_4 : C.ζ 3 ∈ M.existsSingle_2 (F R) := IntermediateField.subset_adjoin _ _ (AckLeAckLtAckRightTheory.subringMono al (le1Impl g R))
   obtain ⟨R₂, e2⟩ : ∃ x, F (F R) = x := ⟨_, rfl⟩
   obtain ⟨R₃, e3Impl⟩ : ∃ x, F R₂ = x := ⟨_, rfl⟩
@@ -305,7 +305,7 @@ theorem containsSpecialLinearGenIdentity {F : ℕ → ℕ} (g : PureShimuraBound
     funext (Fin.forall_fin_two.2 ⟨hj _, (map_inv₀ (algebraMap AlgebraicNumbersImpl ℂ) _).trans (congrArg _ (map_natCast _ d₀))⟩)
   have existsIdealMemSpanSingletonSelf : ∀ z : AlgebraicNumbersImpl, IsAlgebraicSubringCondition (F R) z → AnalyticOnNhdBallMapsToKroneckerData R₂ ![j ξ, (d₀ : AlgebraicNumbersImpl)⁻¹] z := fun z h =>
     coeffMembershipIdentity_6 (algebraMap AlgebraicNumbersImpl ℂ) (RingHom.injective _) (by rw [hAlgebraMapEqExistsSingle]; exact el _ (algebraMapIff_2 _ h))
-  obtain ⟨r, a, -, hk, evalEqFderiv, pd⟩ := vb T D o C₀ m matInProof_16 R s l H ν 𝒬 E₀ R₂ _ smImpl sh coeffEqSign l2Impl (Fin.forall_fin_two.2
+  obtain ⟨r, a, -, hk, argumentInProof_463, pd⟩ := vb T D o C₀ m matInProof_16 R s l H ν 𝒬 E₀ R₂ _ smImpl sh coeffEqSign l2Impl (Fin.forall_fin_two.2
     ⟨algebraMapIff_2 (j.comp (algebraMap (𝓞 (M.existsSingle_2 (F R))) (M.existsSingle_2 (F R)))) genIdentity.1, AckLeAckLtAckRightTheory.subringFderivIdentity (by
       simpa using AckLeAckLtAckRightTheory.subringInProof_14 (K := AlgebraicNumbersImpl) (c := d₀) (R := R₂) (by simpa using d1) (by omega))⟩) existsIdealMemSpanSingletonSelf
   choose cs ρ pd r1 r2 using pd
@@ -319,7 +319,7 @@ theorem containsSpecialLinearGenIdentity {F : ℕ → ℕ} (g : PureShimuraBound
       refine Subring.closure_mono ?_ (cl c)
       rintro _ (rfl | rfl)
       exacts [⟨0, rfl⟩, ⟨1, rfl⟩])) (fun c p => by
-      obtain ⟨k, b, b1Impl, b2Impl⟩ := evalEqFderiv c p
+      obtain ⟨k, b, b1Impl, b2Impl⟩ := argumentInProof_463 c p
       exact ⟨k, fun j => b (e j), fun j => fMemAdjoin (fun z h => aMemSubring (existsIdealMemSpanSingletonSelf z h)) (b1Impl _), b2Impl.trans (Fintype.sum_of_injective
         (fun j => (e j).1) (Subtype.val_injective.comp e.injective) _ _ (fun j q => mul_eq_zero_of_right _
           (not_not.1 fun z => q ⟨e.symm ⟨j, z⟩, by simp⟩)) fun _ => rfl).symm⟩) (fun i => ρ (e i)) (fun i => r1 _ 0) (fun i => r2 _)

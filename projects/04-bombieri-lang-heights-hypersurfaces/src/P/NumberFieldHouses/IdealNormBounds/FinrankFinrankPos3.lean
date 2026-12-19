@@ -7,16 +7,16 @@ open NumberField Height
 theorem finrankFinrankPos_2 : NumberFieldAlgebraMapCondition := by
   intro F _ _ y
   have hd : (0 : ℝ) < Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have mapDomainEqDegree : ((totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F := by
+  have argumentInProof_483 : ((totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F := by
     exact_mod_cast totalWeight_eq_finrank F
   have h1 : logHeight₁ (y + 1) ≤ Module.finrank ℚ F * Real.log 2 + logHeight₁ y := by
     have := logHeight₁_add_le y (1 : F)
-    rw [logHeight₁_one, mapDomainEqDegree] at this
+    rw [logHeight₁_one, argumentInProof_483] at this
     linarith
   have h2 : logHeight₁ (2 : F) ≤ Module.finrank ℚ F * Real.log 2 := by
     have e : (2 : F) = 1 + 1 := by norm_num
     have := logHeight₁_add_le (1 : F) 1
-    rw [logHeight₁_one, mapDomainEqDegree] at this
+    rw [logHeight₁_one, argumentInProof_483] at this
     rw [e]
     linarith
   have h3 : logHeight₁ (2 * y) ≤ Module.finrank ℚ F * Real.log 2 + logHeight₁ y := by

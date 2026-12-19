@@ -27,11 +27,11 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.mapsToIdentity
   filter_upwards [Arithmetic.AbsoluteValueCastCondition.subIff_6,
     Arithmetic.AbsoluteValueCastCondition.arithmeticSubIff_4 n h₀] with s hs hat 𝒮 j hj B G y R D D' ε ε' ς e hG hy move
   refine ((hy.shadow.depGt hG.lift).depGt move).mono le_rfl ?_
-  rintro p ⟨⟨⟨yo, sh, -, isOpenMemTarget⟩, lift⟩, move⟩
+  rintro p ⟨⟨⟨yo, sh, -, argumentInProof_479⟩, lift⟩, move⟩
   obtain ⟨E, hE⟩ := hat _ B.naturalInProof_2 (oneBound_19 n j) p
   have weight := mul_le_mul_of_nonneg_right hs.arithmeticLeLam (dist_nonneg.trans (lift E hE))
-  exact ⟨yo, sh, (resLam_3 (𝒮 p) (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _) B hj.le sh.eqv isOpenMemTarget lift move).mono
-    (by linarith), isOpenMemTarget⟩
+  exact ⟨yo, sh, (resLam_3 (𝒮 p) (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _) B hj.le sh.eqv argumentInProof_479 lift move).mono
+    (by linarith), argumentInProof_479⟩
 include hA
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.iterate (b : ℕ) (hb : 0 < b)
     [Arithmetic.AbsoluteValueCastCondition.Bd (n : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C₀ : ℝ)] [Arithmetic.AbsoluteValueCastCondition.Bd (C : ℝ)] (hAddLeArithmetic_2 : 9 * b + 18 ≤ Arithmetic.AbsoluteValueCastCondition.subringInProof.al) : ∃ a : ℕ, a = 12 * b + 21 ∧ (∀ c : ℕ, 2 * c + 900 ≤ Arithmetic.AbsoluteValueCastCondition.subringInProof.be → ∃ C' : ℕ, C' = 2 * c + 899 ∧ (∀ᶠ s : Sc in Arithmetic.AbsoluteValueCastCondition.subIff_2, ∀ (𝒮 : FamImpl A n C₀ s) (j : ℕ),
@@ -77,7 +77,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.iterate (b : ℕ) (hb : 0 <
   refine (existsValuationCondition (M := M) (N := fun y => radius y ^ 2) (N₀ := (s.t * s.lam) ^ 2)
     (κ := s.erImpl (2 * b) * s.lam ^ 2 / 2)
     (St := fun i y => MvPolynomialSmallAevalIsLeftData d 𝒮 B y (s.lam ^ 2 + i * (4 * s.lam * s.t)) (s.lam ^ C₁ + i * s.lam ^ C₂) ((i + 1) * ε))
-    (ValuationCondition := fun y => MatrixAlgCondition B y G (s.erImpl b) (3 * (s.erImpl b * s.lam) + 1))
+    (argumentInProof_520 := fun y => MatrixAlgCondition B y G (s.erImpl b) (3 * (s.erImpl b * s.lam) + 1))
     (by have := hs.valuePos_4 (2 * b); positivity) (fun _ => sq_nonneg _) ?_ ?_ ?_).elim
     fun i ⟨hi, y, hy, move⟩ => ⟨y, ratMono hs hy (normLeEval i hi).1 (normLeEval i hi).2.1 (normLeEval i hi).2.2, move⟩
   · have h₁ : s.t ^ (2 * b + 2) * s.erImpl (2 * b) = s.t ^ 2 := by
@@ -121,6 +121,6 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.starIdentity {j : ℕ} (hj 
   obtain ⟨y, hy, move⟩ := hitImpl 𝒮 j hj B G (arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (by omega)))
   have small := mul_le_mul_of_nonneg_right (hs.addBound_26 a') hs.lamStrictBound.le
   refine ⟨B.naturalInProof_3, y, hy.rat, (hper 𝒮 j hj B G y _ _ _ _ _ _ _ (arithmeticInitCondition hG (hs.powLePowOfLeOneInvPosLe (show a' + 1 ≤ _ by omega)))
-    hy move).mono (by linarith [hs.addBound_26 a', hs.valuePos_4 (a' + 1)]) fun p ⟨yo, sh, hp, isOpenMemTarget⟩ =>
-      ⟨yo, sh.mono (by linarith), hp.mono (by linarith), isOpenMemTarget.trans (by linarith)⟩⟩
+    hy move).mono (by linarith [hs.addBound_26 a', hs.valuePos_4 (a' + 1)]) fun p ⟨yo, sh, hp, argumentInProof_479⟩ =>
+      ⟨yo, sh.mono (by linarith), hp.mono (by linarith), argumentInProof_479.trans (by linarith)⟩⟩
 end ArithmeticProofFramework.ResidueGeometry.MvPolynomialReflMoveIntegerCases

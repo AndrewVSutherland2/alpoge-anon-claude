@@ -115,12 +115,12 @@ private theorem existsNeZeroLog_2 {τ : Matrix (Fin 2) (Fin 2) K} (h : τ 0 1 = 
     rw [arithmeticActionEqCastLE he, stepIdentity_25 z (m := R - i + if i < j then 1 else 0)
       (by simp [apply_ite (Int.cast (R := ℝ))])] at this
     exact (Fin.ext hk : k = i.castLE he) ▸ this
-  have supportMemIdeal : arithmeticAction M.W (trunc K (2 * R + 1) e) (arithmeticAction M.W (symPowMatrix τ e) y) ∈ (𝔟.truncComap g (2 * R + 1)).1 :=
+  have argumentInProof_512 : arithmeticAction M.W (trunc K (2 * R + 1) e) (arithmeticAction M.W (symPowMatrix τ e) y) ∈ (𝔟.truncComap g (2 * R + 1)).1 :=
     le_iSup (fun e => ((𝔟.b e).comap (symPowMatrix g e)).map (trunc K (2 * R + 1) e)) e
       ⟨_, by rwa [SetLike.mem_coe, submoduleSystemIffArithmeticAction, arithmeticActionIdentity_4, ← matrixIdentity_16], rfl⟩
   rw [submoduleSystemIffArithmeticAction, iffIffSub_3, arithmeticActionIdentity_23, arithmeticActionEqCastLE he]
-  rw [arithmeticActionEqCastLE he] at supportMemIdeal
-  refine stepIffAdd.2 ⟨_, Submodule.smul_mem _ (symPowMatrix τ e (j.castLE he) (j.castLE he))⁻¹ supportMemIdeal, fun i => ?_, ?_⟩
+  rw [arithmeticActionEqCastLE he] at argumentInProof_512
+  refine stepIffAdd.2 ⟨_, Submodule.smul_mem _ (symPowMatrix τ e (j.castLE he) (j.castLE he))⁻¹ argumentInProof_512, fun i => ?_, ?_⟩
   · refine Submodule.smul_mem _ _ (arithmeticActionMemU_2 hT fun k hk => ?_)
     have hk' : (k : ℕ) ≤ i := hk
     refine hALe (antitoneInProof_2 z ?_) (hy' k ⟨k, by omega⟩ rfl)

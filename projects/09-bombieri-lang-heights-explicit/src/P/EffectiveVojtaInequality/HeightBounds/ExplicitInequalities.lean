@@ -64,15 +64,15 @@ theorem normalLead (explicitConstantsForm : ArithmeticCondition_212) (normal : S
 def ExplicitInequalitiesImpl : Prop := ∀ rangeMemNonunits 𝒟 e B C, MvPolynomialCardCondition_21 rangeMemNonunits 𝒟 e B C →
   NumberFieldMvPolynomialCondition_20 rangeMemNonunits 𝒟 (valuationIdentity_5 e) (lift e B) (lift e C) ∧ NumberFieldMvPolynomialCondition_18 rangeMemNonunits 𝒟 (valuationIdentity_5 e) (lift e B) (lift e C)
 
-theorem exists_uniform_heightBounds (named : ExplicitInequalitiesImpl) (algebraicIndependentIdentity : ArithmeticCondition_425) (h : PairNumberFieldCondition_2 Set.univ fun C L => C * (1 + L)) :
+theorem exists_uniform_heightBounds (named : ExplicitInequalitiesImpl) (argumentInProof_448 : ArithmeticCondition_425) (h : PairNumberFieldCondition_2 Set.univ fun C L => C * (1 + L)) :
     TangentFormHeights.UniformImpl := by
-  obtain ⟨e, C, hG⟩ := algebraicIndependentIdentity Set.univ 0 1 (by simpa using h)
+  obtain ⟨e, C, hG⟩ := argumentInProof_448 Set.univ 0 1 (by simpa using h)
   have hG' : MvPolynomialCardCondition_21 True Set.univ e C C := by simpa using hG
   exact ⟨_, _, named _ _ _ _ _ hG'⟩
 
-theorem computableCurves (named : ExplicitInequalitiesImpl) (algebraicIndependentIdentity : ArithmeticCondition_425) (h : ∀ d, PairNumberFieldCondition_2 {d} fun C L => L + C) : CosSinDistCondition := by
+theorem computableCurves (named : ExplicitInequalitiesImpl) (argumentInProof_448 : ArithmeticCondition_425) (h : ∀ d, PairNumberFieldCondition_2 {d} fun C L => L + C) : CosSinDistCondition := by
   intro d
-  obtain ⟨e, C, hG⟩ := algebraicIndependentIdentity {d} 1 0 (by simpa using h d)
+  obtain ⟨e, C, hG⟩ := argumentInProof_448 {d} 1 0 (by simpa using h d)
   have hG' : MvPolynomialCardCondition_21 True {d} e (fun _ _ => 1) C := by simpa using hG
   have one : lift e (fun _ _ => 1) = fun _ _ => 1 := by
     funext n d'

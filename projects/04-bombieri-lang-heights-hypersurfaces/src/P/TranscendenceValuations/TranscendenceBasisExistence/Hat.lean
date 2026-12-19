@@ -55,7 +55,7 @@ theorem evalEqZero_7 {L : Type} [Field L] {O : ValuationSubring L} (f : Polynomi
   rw [map_pow]
   exact pow_lt_one₀ zero_le' v (Nat.sub_ne_zero_of_lt (Finset.mem_range.1 hi))
 
-theorem generalType_8 (sub : GeneralTypeIsAlgebraicCondition) (totalDegreeIffEval : SubringContainsSpecialLinear_2) {k F' L' S N π : Type} [Field k] [CharZero k] [Field F'] [Field L'] [Field S] [Field N] [Algebra k F'] [Algebra F' L'] [Algebra k L']
+theorem generalType_8 (sub : GeneralTypeIsAlgebraicCondition) (argumentInProof_518 : SubringContainsSpecialLinear_2) {k F' L' S N π : Type} [Field k] [CharZero k] [Field F'] [Field L'] [Field S] [Field N] [Algebra k F'] [Algebra F' L'] [Algebra k L']
     [IsScalarTower k F' L'] [Algebra k S] [Algebra N S] (p : π → F') (adjoinRange_34 : adjoin k (range p) = ⊤) (g : L' →ₐ[k] S) (hk : ∀ c : k, IsAlgebraic N (algebraMap k S c))
     (hp : ∀ l, IsAlgebraic N (g (algebraMap F' L' (p l)))) (fg : IntermediateFieldCharZeroCondition N S) (al : Algebra.IsAlgebraic (adjoin N (range g)) S) (gt : GeneralType F' L') : GeneralType N S := by
   have := zeroLocusGt k F'
@@ -78,7 +78,7 @@ theorem generalType_8 (sub : GeneralTypeIsAlgebraicCondition) (totalDegreeIffEva
   have elimInProof_8 : Algebra.IsAlgebraic N M := ⟨fun x => (isAlgebraic_algebraMap_iff (A := S) (algebraMap M S).injective).1 (mem_algebraicClosure_iff.1 (le x.2))⟩
   have a1 : GeneralType M S := sub F' M S L' g' gt (IntermediateFieldAllSubringXData.intermediateFieldInProof_45 fg) ⟨fun x => IntermediateFieldAllSubringXData.up (A := adjoin N (range g)) (adjoin M (range g')) (fun a =>
     (adjoin_le_iff (T := (adjoin M (range g')).restrictScalars N)).2 (fun y hy => subset_adjoin M _ hy) a.2) (al.isAlgebraic x)⟩
-  refine totalDegreeIffEval N M S S (AlgHom.id N S) fg ⟨top_unique fun x _ => subset_adjoin M _ ⟨x, rfl⟩, ?_⟩ a1
+  refine argumentInProof_518 N M S S (AlgHom.id N S) fg ⟨top_unique fun x _ => subset_adjoin M _ ⟨x, rfl⟩, ?_⟩ a1
   have z : Algebra.trdeg N M = 0 := by
     first
     | exact Algebra.trdeg_eq_zero_iff.2 elimInProof_8
@@ -211,7 +211,7 @@ theorem valuationIffAeval {y : σ → L} {η : π → F} {y' : σ → L'} {p : �
 theorem valuationLtOne_7 {ν : Type} (hk : ∀ c : k, algebraMap k L c ∈ O) {ζ : ν → L} {ζ' : ν → L'} (hζ : ∀ i, ζ i ∈ O) (LE : ∀ b : MvPolynomial ν k, O.valuation (aeval ζ b) < 1 ↔ aeval ζ' b = 0)
     {θ : L} {θ' : L'} (R : Polynomial (MvPolynomial ν k)) {e : ℕ} (hd : R.natDegree ≤ e) (tendstoGtAtTop : R.eval₂ (aeval ζ : _ →ₐ[k] L).toRingHom θ = 0)
     (submoduleSubsetSpan : R.eval₂ (aeval ζ' : _ →ₐ[k] L').toRingHom θ' = 0) (finrankIdentity_2 : R.map (aeval ζ' : _ →ₐ[k] L').toRingHom ≠ 0)
-    (aevalEqZero : ∀ f : Polynomial L', f ≠ 0 → (∀ i, f.coeff i ∈ adjoin k (range ζ')) → f.eval θ' = 0 → e ≤ f.natDegree) :
+    (argumentInProof_447 : ∀ f : Polynomial L', f ≠ 0 → (∀ i, f.coeff i ∈ adjoin k (range ζ')) → f.eval θ' = 0 → e ≤ f.natDegree) :
     θ ∈ O ∧ ∀ Q : Polynomial (MvPolynomial ν k), Q.eval₂ (aeval ζ' : _ →ₐ[k] L').toRingHom θ' = 0 → O.valuation (Q.eval₂ (aeval ζ : _ →ₐ[k] L).toRingHom θ) < 1 := by
   have matrixSumApply : ∀ b : MvPolynomial ν k, aeval ζ' b ∈ adjoin k (range ζ') := fun b => by
     have : (aeval ζ' : _ →ₐ[k] L').range ≤ (adjoin k (range ζ')).toSubalgebra := by
@@ -219,7 +219,7 @@ theorem valuationLtOne_7 {ν : Type} (hk : ∀ c : k, algebraMap k L c ∈ O) {�
       exact Algebra.adjoin_le (subset_adjoin k _)
     exact this ⟨b, rfl⟩
   have de : (R.map (aeval ζ' : _ →ₐ[k] L').toRingHom).natDegree = e :=
-    le_antisymm (Polynomial.natDegree_map_le.trans hd) (aevalEqZero _ finrankIdentity_2 (fun i => by rw [Polynomial.coeff_map]; exact matrixSumApply _) (by rw [Polynomial.eval_map]; exact submoduleSubsetSpan))
+    le_antisymm (Polynomial.natDegree_map_le.trans hd) (argumentInProof_447 _ finrankIdentity_2 (fun i => by rw [Polynomial.coeff_map]; exact matrixSumApply _) (by rw [Polynomial.eval_map]; exact submoduleSubsetSpan))
   have ce : aeval ζ' (R.coeff e) ≠ 0 := fun z => finrankIdentity_2 (Polynomial.leadingCoeff_eq_zero.1 (by rw [Polynomial.leadingCoeff, de, Polynomial.coeff_map]; exact z))
   have hθ : θ ∈ O := evalEqZero_7 (R.map (aeval ζ : _ →ₐ[k] L).toRingHom) e (Polynomial.natDegree_map_le.trans hd) (fun i => by rw [Polynomial.coeff_map]; exact IntermediateFieldAllSubringXData.evalEqMatrix hk hζ _)
     (by rw [Polynomial.coeff_map]; exact le_antisymm ((O.valuation_le_one_iff _).2 (IntermediateFieldAllSubringXData.evalEqMatrix hk hζ _)) (not_lt.1 fun l => ce ((LE _).1 l))) (by rw [Polynomial.eval_map]; exact tendstoGtAtTop)
@@ -263,7 +263,7 @@ theorem valuationLtOne_7 {ν : Type} (hk : ∀ c : k, algebraMap k L c ∈ O) {�
     rwa [Polynomial.eval₂_add, Polynomial.eval₂_mul, rr, zero_mul, zero_add, qq] at this
   have c0 : q' % r' = 0 := by
     by_contra n
-    have h1 := aevalEqZero ((q' % r').map (algebraMap (adjoin k (range ζ')) L')) (Polynomial.map_ne_zero n) (fun i => by rw [Polynomial.coeff_map]; exact Subtype.mem _)
+    have h1 := argumentInProof_447 ((q' % r').map (algebraMap (adjoin k (range ζ')) L')) (Polynomial.map_ne_zero n) (fun i => by rw [Polynomial.coeff_map]; exact Subtype.mem _)
       (by rw [Polynomial.eval_map]; exact cm)
     rw [Polynomial.natDegree_map] at h1
     have h2 := Polynomial.natDegree_mod_lt q' fractionRingAlgebraMap
@@ -310,14 +310,14 @@ theorem aevalNeZero_66 {y : σ → L} (algebraicIndependentElim : AlgebraicIndep
     (hat R).map (aeval (Sum.elim y (algebraMap F L ∘ η)) : _ →ₐ[k] L).toRingHom ≠ 0 := fun z => by
   rw [hat, Polynomial.map_map, aevalIdentity_5, ← Polynomial.map_map, contDiffAtEqFderiv_2] at z
   exact n ((map_eq_zero_iff _ (optionEquivLeft F σ).injective).1 (Polynomial.map_injective _ (algebraicIndependent_iff_injective_aeval.1 algebraicIndependentElim) (z.trans (Polynomial.map_zero _).symm)))
-theorem adjoinEqTop_6 {ι : Type} {p : π → F} {w : ι → L} (evalEqSuccAbove : adjoin k (range p) = ⊤) (mapDomainEqDegree : adjoin F (range w) = ⊤) {X : Set L} (hp : ∀ l, algebraMap F L (p l) ∈ X) (hw : ∀ o, w o ∈ X) : adjoin k X = ⊤ := by
+theorem adjoinEqTop_6 {ι : Type} {p : π → F} {w : ι → L} (evalEqSuccAbove : adjoin k (range p) = ⊤) (argumentInProof_483 : adjoin F (range w) = ⊤) {X : Set L} (hp : ∀ l, algebraMap F L (p l) ∈ X) (hw : ∀ o, w o ∈ X) : adjoin k X = ⊤ := by
   have a : ∀ c, algebraMap F L c ∈ adjoin k X := fun c => by
     have : adjoin k (range p) ≤ (adjoin k X).comap (IsScalarTower.toAlgHom k F L) := adjoin_le_iff.2 (range_subset_iff.2 fun i => subset_adjoin k X (hp i))
     exact this (x := c) (evalEqSuccAbove ▸ mem_top)
   have b : (adjoin F (range w)).toSubfield ≤ (adjoin k X).toSubfield := by
     rw [IntermediateField.adjoin_toSubfield]
     exact Subfield.closure_le.2 (union_subset (range_subset_iff.2 a) (range_subset_iff.2 fun o => subset_adjoin k X (hw o)))
-  exact top_unique fun x _ => b (mapDomainEqDegree ▸ mem_top : x ∈ adjoin F (range w))
+  exact top_unique fun x _ => b (argumentInProof_483 ▸ mem_top : x ∈ adjoin F (range w))
 end
 
 theorem minpolyLeNatDegree_3 {k F' L' σ π : Type} [Field k] [Field F'] [Field L'] [Algebra k F'] [Algebra F' L'] [Algebra k L'] [IsScalarTower k F' L'] (w' : Option σ → L') (p : π → F') (f : Polynomial L') (pairIdentity : f ≠ 0)
@@ -419,7 +419,7 @@ theorem adjoinEqTop_12 (adjoinRange_29 : adjoin k (range p) = ⊤) (adjoinRange_
     | none => exact ⟨none, rfl⟩
     | some s => exact ⟨some (.inl s), rfl⟩
 
-theorem generalType_3 (sub : GeneralTypeIsAlgebraicCondition) (totalDegreeIffEval : SubringContainsSpecialLinear_2) (adjoinRange_29 : adjoin k (range p) = ⊤) (h0 : ∀ P : MvPolynomial π k, aeval η P = 0 → aeval p P = 0) (adjoinRange_28 : adjoin F (range w) = ⊤)
+theorem generalType_3 (sub : GeneralTypeIsAlgebraicCondition) (argumentInProof_518 : SubringContainsSpecialLinear_2) (adjoinRange_29 : adjoin k (range p) = ⊤) (h0 : ∀ P : MvPolynomial π k, aeval η P = 0 → aeval p P = 0) (adjoinRange_28 : adjoin F (range w) = ⊤)
     (adjoinRange_31 : adjoin F' (range w') = ⊤) (algebraicIndependentElim : AlgebraicIndependent F (w ∘ some)) (algebraicIndependent_60 : AlgebraicIndependent F' (w' ∘ some)) (algebraMapEqSingle : aeval w (map (aeval η : _ →ₐ[k] F).toRingHom R) = 0)
     (aevalInProof_97 : aeval w' (map (aeval p : _ →ₐ[k] F').toRingHom R) = 0) (finrankIdentity_2 : map (aeval p : _ →ₐ[k] F').toRingHom R ≠ 0)
     (hd : R.degreeOf none ≤ (minpoly (adjoin F' (range (w' ∘ some))) (w' none)).natDegree) (gt : GeneralType F' L') {Y : Set π} (hY : IsTranscendenceBasis k fun j : Y => p j)
@@ -438,11 +438,11 @@ theorem generalType_3 (sub : GeneralTypeIsAlgebraicCondition) (totalDegreeIffEva
     cases o with
     | none => exact ⟨_, hg none⟩
     | some s => exact ⟨_, hg (some (.inl s))⟩
-  refine generalType_8 sub totalDegreeIffEval p adjoinRange_29 g (fun c => IsScalarTower.algebraMap_apply k F L c ▸ isAlgebraic_algebraMap _) (fun l => ?_) (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 adjoinRange_28)
+  refine generalType_8 sub argumentInProof_518 p adjoinRange_29 g (fun c => IsScalarTower.algebraMap_apply k F L c ▸ isAlgebraic_algebraMap _) (fun l => ?_) (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 adjoinRange_28)
     ⟨fun x => isAlgebraic_algebraMap (⟨x, (adjoinRange_28.ge.trans (adjoin.mono _ _ _ (range_subset_iff.2 hw))) mem_top⟩ : adjoin F (range g))⟩ gt
   exact (show g (algebraMap F' L' (p l)) = algebraMap F L (η l) from hg (some (.inr l))) ▸ isAlgebraic_algebraMap _
 
-theorem generalType_5 (uniformBounds : UpdateSubringCondition) (sub : GeneralTypeIsAlgebraicCondition) (totalDegreeIffEval : SubringContainsSpecialLinear_2) (natDegreeEqQ : ValuationSubringIsTranscendence) (adjoinRange_29 : adjoin k (range p) = ⊤)
+theorem generalType_5 (uniformBounds : UpdateSubringCondition) (sub : GeneralTypeIsAlgebraicCondition) (argumentInProof_518 : SubringContainsSpecialLinear_2) (natDegreeEqQ : ValuationSubringIsTranscendence) (adjoinRange_29 : adjoin k (range p) = ⊤)
     (h0 : ∀ P : MvPolynomial π k, aeval η P = 0 → aeval p P = 0) (adjoinRange_28 : adjoin F (range w) = ⊤)
     (adjoinRange_31 : adjoin F' (range w') = ⊤) (algebraicIndependentElim : AlgebraicIndependent F (w ∘ some)) (algebraicIndependent_60 : AlgebraicIndependent F' (w' ∘ some)) (algebraMapEqSingle : aeval w (map (aeval η : _ →ₐ[k] F).toRingHom R) = 0)
     (aevalInProof_97 : aeval w' (map (aeval p : _ →ₐ[k] F').toRingHom R) = 0) (finrankIdentity_2 : map (aeval p : _ →ₐ[k] F').toRingHom R ≠ 0)
@@ -486,7 +486,7 @@ theorem generalType_5 (uniformBounds : UpdateSubringCondition) (sub : GeneralTyp
     rw [IntermediateFieldAllSubringXData.evalEqZero_8 hk φ hTotalDegreeLePow _ hξ Q, cardEqLinearMap φ lo]
     exact iff Q
   refine natDegreeEqQ k₂ F L S Z σ t _ i _ φ (fun o => φ ⟨_, valuationSubringInProof_7 (.inl o.1)⟩) fL d₀.1 d' injectiveIdentity lo hc (fun o => ⟨_, rfl⟩) ?_
-  refine generalType_8 sub totalDegreeIffEval p adjoinRange_29 g (fun c => isAlgebraic_algebraMap
+  refine generalType_8 sub argumentInProof_518 p adjoinRange_29 g (fun c => isAlgebraic_algebraMap
     (⟨_, (adjoin k₂ (range fun o : {j // j ≠ i} => φ ⟨_, valuationSubringInProof_7 (.inl o.1)⟩)).algebraMap_mem (algebraMap k k₂ c)⟩ : adjoin k₂ (range fun o : {j // j ≠ i} => φ ⟨_, valuationSubringInProof_7 (.inl o.1)⟩)))
     (fun l => ?_) (IntermediateFieldAllSubringXData.intermediateFieldInProof_45 dualInProof_2) (IntermediateFieldAllSubringXData.vanishingIdealIff mvPowerSeries_4 _ ?_) gt
   · obtain ⟨S₀, _, _, φ₀, hFinrankBoundEmpty, isLocalHomInProof_8, hc₀, -⟩ := IntermediateFieldAllSubringXData.finrankBound (k := k₂) (σ := Empty) comapInProof_12.2
@@ -509,7 +509,7 @@ theorem generalType_5 (uniformBounds : UpdateSubringCondition) (sub : GeneralTyp
       exact IntermediateField.algebraMap_mem _ (⟨_, m⟩ : adjoin k₂ (range fun o : {j // j ≠ i} => φ ⟨_, valuationSubringInProof_7 (.inl o.1)⟩))
     · exact subset_adjoin _ _ ⟨_, hg (some (.inl o))⟩
 
-theorem generalType (natDegreeBound : SubalgebraIsTranscendenceBasis) (uniformBounds : UpdateSubringCondition) (sub : GeneralTypeIsAlgebraicCondition) (totalDegreeIffEval : SubringContainsSpecialLinear_2) (natDegreeEqQ : ValuationSubringIsTranscendence) (adjoinRange_30 : adjoin k (range η) = ⊤) (adjoinRange_29 : adjoin k (range p) = ⊤)
+theorem generalType (natDegreeBound : SubalgebraIsTranscendenceBasis) (uniformBounds : UpdateSubringCondition) (sub : GeneralTypeIsAlgebraicCondition) (argumentInProof_518 : SubringContainsSpecialLinear_2) (natDegreeEqQ : ValuationSubringIsTranscendence) (adjoinRange_30 : adjoin k (range η) = ⊤) (adjoinRange_29 : adjoin k (range p) = ⊤)
     (h0 : ∀ P : MvPolynomial π k, aeval η P = 0 → aeval p P = 0) (adjoinRange_28 : adjoin F (range w) = ⊤)
     (adjoinRange_31 : adjoin F' (range w') = ⊤) (algebraicIndependentElim : AlgebraicIndependent F (w ∘ some)) (algebraicIndependent_60 : AlgebraicIndependent F' (w' ∘ some)) (algebraMapEqSingle : aeval w (map (aeval η : _ →ₐ[k] F).toRingHom R) = 0)
     (aevalInProof_97 : aeval w' (map (aeval p : _ →ₐ[k] F').toRingHom R) = 0) (finrankIdentity_2 : map (aeval p : _ →ₐ[k] F').toRingHom R ≠ 0)
@@ -531,12 +531,12 @@ theorem generalType (natDegreeBound : SubalgebraIsTranscendenceBasis) (uniformBo
         exact fun z => s0 (by rw [algebraicIndependent_iff.1 hY.1 s z, map_zero])
       · rw [aeval_rename, aeval_rename, e]
         exact div_mul_cancel₀ _ s0
-  obtain ⟨A, a, specInProof, measureInProof_2, a0, ia, hA⟩ := valuationLtOne_25 k₂ η p h0 h2 ne
+  obtain ⟨A, a, specInProof, argumentInProof_487, a0, ia, hA⟩ := valuationLtOne_25 k₂ η p h0 h2 ne
   have adjoinRange_33 : adjoin k₂ (range η) = ⊤ := top_unique fun x _ =>
     (adjoin_le_iff (T := (adjoin k₂ (range η)).restrictScalars k)).2 (subset_adjoin k₂ _) (adjoinRange_30 ▸ mem_top : x ∈ adjoin k (range η))
   obtain ⟨Z, hZImpl⟩ := IntermediateFieldAllSubringXData.linearIndependentMemSubmodule (k := k₂) η adjoinRange_33
   have := Fintype.ofFinite Z
-  obtain ⟨valuationSubringRatFunc_4, t, i, d₀, submoduleSubfield_3, va⟩ := natDegreeBound k₂ F (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 adjoinRange_33) Z _ A a hZImpl specInProof measureInProof_2 a0 ia
+  obtain ⟨valuationSubringRatFunc_4, t, i, d₀, submoduleSubfield_3, va⟩ := natDegreeBound k₂ F (IntermediateFieldAllSubringXData.intermediateFieldEqTop_2 adjoinRange_33) Z _ A a hZImpl specInProof argumentInProof_487 a0 ia
   obtain ⟨hValueNonneg_4, N₀⟩ := hA valuationSubringRatFunc_4 submoduleSubfield_3 va
   have hk₂ : ∀ c : k₂, algebraMap k₂ F c ∈ valuationSubringRatFunc_4 := fun c => submoduleSubfield_3 (A.algebraMap_mem c)
   have hk₀ : ∀ c : k, algebraMap k F c ∈ valuationSubringRatFunc_4 := fun c => hk₂ (algebraMap k k₂ c)
@@ -545,6 +545,6 @@ theorem generalType (natDegreeBound : SubalgebraIsTranscendenceBasis) (uniformBo
   have d₁ : ∀ P : MvPolynomial π k, valuationSubringRatFunc_4.valuation (aeval η P) < 1 ↔ aeval p P = 0 := fun P => ⟨IntermediateFieldAllSubringXData.inj hk₀ hValueNonneg_4 (Subtype.val : Y → π) (fun j => by
     rw [← Algebra.adjoin_range_eq_range_aeval]
     exact hY.isAlgebraic.isAlgebraic _) N₀ U₀ P, N₀ P⟩
-  exact generalType_5 uniformBounds sub totalDegreeIffEval natDegreeEqQ adjoinRange_29 h0 adjoinRange_28 adjoinRange_31 algebraicIndependentElim algebraicIndependent_60 algebraMapEqSingle aevalInProof_97 finrankIdentity_2 hd gt hY adjoinRange_33 d₀ hValueNonneg_4 hk₂ hk₀ d₁
+  exact generalType_5 uniformBounds sub argumentInProof_518 natDegreeEqQ adjoinRange_29 h0 adjoinRange_28 adjoinRange_31 algebraicIndependentElim algebraicIndependent_60 algebraMapEqSingle aevalInProof_97 finrankIdentity_2 hd gt hY adjoinRange_33 d₀ hValueNonneg_4 hk₂ hk₀ d₁
 end UniformPoints.MapEvalPushNegTheory.Y
 end

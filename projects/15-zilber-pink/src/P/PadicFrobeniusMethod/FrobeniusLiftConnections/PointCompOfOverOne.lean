@@ -150,15 +150,15 @@ theorem polynomialIdentity_2 (i : IsAlgebraicInlIdentityCondition e P) {Q : Prop
   exact ⟨_, (lamToNNReal m m' o h).2 s, (t _ ((lamToNNReal m m' o h).2 s)).trans q⟩
 theorem existsSubMembershipAdjoinIff (i : IsAlgebraicInlIdentityCondition e P) (m : a ∈ e.𝒜 M) (c : d.Coprime p) (u : DenEqvCondition D D d α) (h : a.subringInProof_3 x (algebraicIndependentEqZero α e.c) E) :
     ∃ k, SubringSubmoduleCondition_7 a x α k ∧ (P a x k ↔ P e.a₀ e.x₀ 1) := by
-  obtain ⟨-, b, submoduleInProof_8, j, s⟩ := e.F.subMembership M a m
+  obtain ⟨-, b, argumentInProof_510, j, s⟩ := e.F.subMembership M a m
   have X := (subringMatrix_2 e.hSubringMembership.2).choose_spec.1
   have u1 : DenEqvCondition D D d 1 := mulOneMatrix u.1
   have finiteIndexInProof_14 := (adjoinIff e.c).symm ▸ e.hSubringMembership.2
-  obtain ⟨e₁, m₁, x₁, η₁, g₁, ⟨E₁, o₁⟩, q₁, v₁⟩ := e.F.subringEqOver 1 d α e.c b submoduleInProof_8 _ _ (Nat.coprime_one_left p) c u X (point_comp_of_over_one m s.2 h)
+  obtain ⟨e₁, m₁, x₁, η₁, g₁, ⟨E₁, o₁⟩, q₁, v₁⟩ := e.F.subringEqOver 1 d α e.c b argumentInProof_510 _ _ (Nat.coprime_one_left p) c u X (point_comp_of_over_one m s.2 h)
   obtain ⟨e₂, m₂, x₂, η₂, g₂, ⟨E₂, o₂⟩, q₂, v₂⟩ := e.F.subringEqOver 1 d 1 e.c e.a₀ e.hSubringMembership.1 _ _ (Nat.coprime_one_left p) c u1 X finiteIndexInProof_14
   obtain ⟨e₃, m₃, ξ₁, ξ₂, f₁, f₂, x₃, w₁, w₂, rfl, rfl, E₃, curInProof⟩ := e.F.meet _ e₁ m₁ e₂ m₂ _ _ _ _ _ o₁ o₂
   rw [← adjoinIff e.c] at o₁ o₂ curInProof
-  rw [polynomialIdentity_2 i m submoduleInProof_8 c u1 s.2 u h, ← q₁, one_mul, ← mul_one α, ← polynomialIdentity_2 i m₁ submoduleInProof_8 c u v₁ u1 o₁, ← mul_one (1 : FlipCondition D.n ℚ),
+  rw [polynomialIdentity_2 i m argumentInProof_510 c u1 s.2 u h, ← q₁, one_mul, ← mul_one α, ← polynomialIdentity_2 i m₁ argumentInProof_510 c u v₁ u1 o₁, ← mul_one (1 : FlipCondition D.n ℚ),
     ← polynomialIdentity_2 i m₃ m₁ c u1 w₁ u1 curInProof, polynomialIdentity_2 i m₃ m₂ c u1 w₂ u1 curInProof, mul_one (1 : FlipCondition D.n ℚ), polynomialIdentity_2 i m₂ e.hSubringMembership.1 c u1 v₂ u1 o₂, q₂, mul_one]
   exact ⟨1, ⟨_, finiteIndexInProof_14, by rw [singleIdentity_4, map_one, Matrix.mul_one, Matrix.one_mul]⟩, Iff.rfl⟩
 theorem iffInjectiveGIdentity (i : IsAlgebraicInlIdentityCondition e P) (m : a ∈ e.𝒜 M) (h : submoduleInProof_28 a x k) : P a x k ↔ P e.a₀ e.x₀ 1 := by
@@ -180,10 +180,10 @@ theorem submoduleSubmoduleIdentity_6 (h : y ∈ D.X) (c) : y ∈ D.submoduleSubm
     simp [isAdicCompleteIdeal, Pi.single_apply, apply_ite (Rat.cast : ℚ → ℝ)]⟩)⟩
 theorem den (m : a ∈ e.𝒜 M) : MvPolynomialIsHomogeneousCondition_2 p {x | ∃ k, submoduleInProof_28 a x k} := fun f n => by
   obtain ⟨⟨M, rfl, c⟩, -⟩ := e.F.subMembership M a m
-  obtain ⟨b, submoduleInProof_8, η, l⟩ := e.F.loc _ a m f n
-  obtain ⟨x, y, E, o⟩ := (e.F.dom _ b submoduleInProof_8).2
+  obtain ⟨b, argumentInProof_510, η, l⟩ := e.F.loc _ a m f n
+  obtain ⟨x, y, E, o⟩ := (e.F.dom _ b argumentInProof_510).2
   obtain ⟨α, x', E', ⟨⟨j, u⟩, -⟩, o', t⟩ := e.F.xInProof_2 M c a m ⊤ (.inl rfl) _ y (submoduleSubmoduleIdentity_6 (subringMatrix_2 o).choose_spec.1 _) E 1 1 (fun _ => f)
-    (point_comp_of_over_one submoduleInProof_8 l.1.2 o) (by simpa using l.2.1.map x)
+    (point_comp_of_over_one argumentInProof_510 l.1.2 o) (by simpa using l.2.1.map x)
   exact ⟨x', (subalgebraConditionGt m (e.isRelPrimeBind.pow_left j) u o').imp fun _ s => ⟨_, _, e.isRelPrimeBind.pow_left j, u, s⟩, by simpa using t⟩
 
 end PureShimura.FrobeniusDivisibility.N

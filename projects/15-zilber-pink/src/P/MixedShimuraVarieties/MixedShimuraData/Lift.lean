@@ -153,8 +153,8 @@ theorem sMemEval : SubringPullCondition := fun n D y₀ h => by
   obtain ⟨t1, t2, t3Impl⟩ := LieCastCondition h (affineHeightIdeal.appIdentity_4 a) x0 e (A.powerSeries h a x0 e (f ▸ u1) (f ▸ primrecGtUnpair.symm)) (mvPolynomialDistBound c)
   have univPiFinset := add_mem d (Submodule.smul_mem _ (2 : ℂ)⁻¹ (mulVecMulVecMulVecSmulMem_2 (mvPolynomialDistBound c) t1))
   obtain ⟨p0, p1, p2⟩ := toPIdentity x0 t1 univPiFinset
-  have ltOfLeOfNeSubAddCancel := (b0Impl _).symm.trans ((congrArg (fun x => reLm ∘ (mvPolynomialInProof_5 ℂ α *ᵥ x)) p0).trans f)
-  refine ⟨_, ⟨?_, (congrArg (· ∈ _) ltOfLeOfNeSubAddCancel).mpr u1⟩, ?_⟩
+  have argumentInProof_482 := (b0Impl _).symm.trans ((congrArg (fun x => reLm ∘ (mvPolynomialInProof_5 ℂ α *ᵥ x)) p0).trans f)
+  refine ⟨_, ⟨?_, (congrArg (· ∈ _) argumentInProof_482).mpr u1⟩, ?_⟩
   · rw [mem_ofPred, mulVec_add, mulVec_add _ ξ, e, t2, coeffIdentity_3 h univPiFinset]; abel
-  · simp only [ltOfLeOfNeSubAddCancel, primrecGtUnpair, g y a, lift, p1, p2, t3Impl, reLmEqV (affineHeightIdeal.appIdentity_4 a) c, add_sub_cancel_right]
+  · simp only [argumentInProof_482, primrecGtUnpair, g y a, lift, p1, p2, t3Impl, reLmEqV (affineHeightIdeal.appIdentity_4 a) c, add_sub_cancel_right]
 end MixedShimura.S

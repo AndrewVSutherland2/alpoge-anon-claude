@@ -126,9 +126,9 @@ theorem submoduleIdentity_265 (ln : CardCondition_2 F) : ∃ (n : ℕ) (L : LieL
   exact subringMonoSubringCard (F := F) g (containsSpecialLinear_2 g b 9) (subringInProof_14 ((Nat.abs_cast _).trans_le (Int.ofNat_le.2 ((ValInvImpTheory.traceEqZero (j := 0) (containsSpecialLinear_2 g b 8) le_rfl).trans (monotoneSubmoduleCompletion (F := F) g _))))
     (b2Impl (containsSpecialLinear_2 g b 9))) (subringMono (s k p q) (up g R 5 9))
 end
-theorem cardPosEquivFinOfCardEq (h : WithTopCondition F G) (ln : CardCondition_2 F) (submoduleEqM : GenNeBotCondition F) (kt : ProConditionCharPCondition F) (residueEqZero : LieRangeCondition F) : LieRangeCondition_2 G := fun D E r A P R s cm sp z differentiableOnIdentity => by
+theorem cardPosEquivFinOfCardEq (h : WithTopCondition F G) (ln : CardCondition_2 F) (submoduleEqM : GenNeBotCondition F) (kt : ProConditionCharPCondition F) (argumentInProof_503 : LieRangeCondition F) : LieRangeCondition_2 G := fun D E r A P R s cm sp z differentiableOnIdentity => by
   have g := h.1
-  obtain ⟨t, ne, Q, c, sh, subalgebraInProof_270⟩ := residueEqZero D E r A P R s cm sp differentiableOnIdentity
+  obtain ⟨t, ne, Q, c, sh, subalgebraInProof_270⟩ := argumentInProof_503 D E r A P R s cm sp differentiableOnIdentity
   obtain ⟨_, -, ⟨κ, d, a, -⟩, -⟩ := kt R E s.1 sp.1
   have p := ne.card_pos
   obtain ⟨Q', e1, e2⟩ := Q.blockDiagonalIdentity_7 (Fintype.equivFinOfCardEq (α := t × Fin 3) (n := t.card * 3 - 1 + 1) (by simp; omega)).symm

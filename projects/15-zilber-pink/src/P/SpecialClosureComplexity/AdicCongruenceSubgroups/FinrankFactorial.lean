@@ -43,37 +43,37 @@ theorem finrankFactorial [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
   · exact one (tor _ s.R τ.h sl detBound.mu.2.2.2.2.2 τ.evalEqSuccAbove.mem.1 (fun _ => ⟨isOpenMemTarget tendstoGtAtTop.le _, isOpenMemTarget tendstoGtAtTop.le _⟩) f)
   · exact one (tor _ s.R' τ.hw sl' le' τ.evalEqSuccAbove.w.1 N f)
   obtain ⟨realInProof_38, h'⟩ := ex l rep
-  have mapDomainEqDegree := s.hy.2.2.1
+  have argumentInProof_483 := s.hy.2.2.1
   have d : (killingMatrix D.L ℂ).det ≠ 0 := detNeZero D.mem
   have caImpl := fun g => aevalIff_3 h (τ.v l) g (f g).1
   have prodEqZero := fun g => prodEqZero h (τ.v l) g h' (f g).2.2
   have ca' : ∀ g, ∀ a ∈ integralBound i.U', (matrixValuationSubring (τ.v l) (realInProof_38 g)).1 *ᵥ a ∈ integralBound i.U' := fun g =>
     (integralBoundLeLinearMap (P := (integralBound i.U').comap (matrixValuationSubring (τ.v l) (realInProof_38 g)).1.mulVecLin)).2 fun a m => by
-      obtain ⟨b, u, rfl⟩ := mapDomainEqDegree.iso.1.ge m
+      obtain ⟨b, u, rfl⟩ := argumentInProof_483.iso.1.ge m
       have u' := integralBoundLeLinearMap.1 le_rfl b u
       rw [Submodule.mem_comap, mulVecLin_apply, mulVecLin_apply, ← matrixIdentity_785, prodEqZero g _ u']
-      exact matrixMemIntegralBound_3 (fun a m => mapDomainEqDegree.iso.1.le ⟨a, m, rfl⟩) _ (caImpl g _ u')
+      exact matrixMemIntegralBound_3 (fun a m => argumentInProof_483.iso.1.le ⟨a, m, rfl⟩) _ (caImpl g _ u')
   obtain ⟨A, A0Impl, A1, A2⟩ := adjoinLeSubmodule d ((Units.coeHom _).comp ((matrixValuationSubring (τ.v l)).comp ϱ)) (fun g => (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h _ g).1).1)
     fun g => mapMatrixIdentity_5 (kroneckerMapEqTrace h _ g).1 (caImpl g)
   obtain ⟨B, argumentInProof_141, B1Impl, B2Impl⟩ := adjoinLeSubmodule (detNeZero D'.mem) ((Units.coeHom _).comp ((matrixValuationSubring (τ.v l)).comp realInProof_38)) (fun g => (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h' _ g).1).1)
     fun g => mapMatrixIdentity_5 (kroneckerMapEqTrace h' _ g).1 (ca' g)
-  have toSubmoduleInProof_2 := mulVecMulVecValuationSubring psImpl.1 (valuationSubringInProof_3 mapDomainEqDegree.fac.1)
+  have toSubmoduleInProof_2 := mulVecMulVecValuationSubring psImpl.1 (valuationSubringInProof_3 argumentInProof_483.fac.1)
   have ce : ∀ g ∈ A, i.e * (matrixValuationSubring (τ.v l) (ϱ g)).1 = (matrixValuationSubring (τ.v l) (ϱ g)).1 * i.e := fun g m => A2 g m _ toSubmoduleInProof_2
   have hMulIdentity_70 : ∀ g ∈ B, i.e' * (matrixValuationSubring (τ.v l) (realInProof_38 g)).1 = (matrixValuationSubring (τ.v l) (realInProof_38 g)).1 * i.e' := fun g m =>
-    B2Impl g m _ (mulVecMulVecValuationSubring psImpl.2.1 (valuationSubringInProof_3 mapDomainEqDegree.fac.2))
+    B2Impl g m _ (mulVecMulVecValuationSubring psImpl.2.1 (valuationSubringInProof_3 argumentInProof_483.fac.2))
   have eeImpl : i.ψ * s.ε = i.ψ := by
-    rw [← mapDomainEqDegree.psi.1, Matrix.mul_assoc, swap d psImpl.1.2.1 (matrixIdentity_191 detBound.fa.2.2.1) detBound.fa.2.1]
+    rw [← argumentInProof_483.psi.1, Matrix.mul_assoc, swap d psImpl.1.2.1 (matrixIdentity_191 detBound.fa.2.2.1) detBound.fa.2.1]
   have eq : ∀ g ∈ A ⊓ B, ∀ y, i.ψ *ᵥ (matrixValuationSubring (τ.v l) (ϱ g)).1 *ᵥ y = (matrixValuationSubring (τ.v l) (realInProof_38 g)).1 *ᵥ i.ψ *ᵥ y := fun g m y => by
     have := (submoduleLeW (P := (i.ψ.mulVecLin ∘ₗ (matrixValuationSubring (τ.v l) (ϱ g)).1.mulVecLin).eqLocus
       ((matrixValuationSubring (τ.v l) (realInProof_38 g)).1.mulVecLin ∘ₗ i.ψ.mulVecLin))).2 (fun ω u a v => ?_) (toSubmoduleInProof_2.1.2.2.1 y)
     · replace this : i.ψ *ᵥ (matrixValuationSubring (τ.v l) (ϱ g)).1 *ᵥ i.e *ᵥ y = (matrixValuationSubring (τ.v l) (realInProof_38 g)).1 *ᵥ i.ψ *ᵥ i.e *ᵥ y := this
-      rwa [mulVec_mulVec y, ← ce g m.1, ← mulVec_mulVec, mulVec_mulVec _ i.ψ i.e, mulVec_mulVec _ i.ψ i.e, mapDomainEqDegree.psi.1] at this
+      rwa [mulVec_mulVec y, ← ce g m.1, ← mulVec_mulVec, mulVec_mulVec _ i.ψ i.e, mulVec_mulVec _ i.ψ i.e, argumentInProof_483.psi.1] at this
     · obtain ⟨z, hz⟩ := detBound.fa.2.2.2 _ (matrixMemCen u)
       have k : ∀ b, i.ψ *ᵥ matrixInProof_8 ω *ᵥ b = z • i.ψ *ᵥ b := fun b => by
         rw [mulVec_mulVec, ← eeImpl, Matrix.mul_assoc, hz, Matrix.mul_smul, smul_mulVec]
       show i.ψ *ᵥ (matrixValuationSubring (τ.v l) (ϱ g)).1 *ᵥ matrixInProof_8 ω *ᵥ a = (matrixValuationSubring (τ.v l) (realInProof_38 g)).1 *ᵥ i.ψ *ᵥ matrixInProof_8 ω *ᵥ a
-      rw [mulVec_mulVec a, ← (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h _ g).1).2 _ (matrixMemCen u), ← mulVec_mulVec, k, k, mulVec_smul, mapDomainEqDegree.psi.2 _ (caImpl g a v),
-        mapDomainEqDegree.psi.2 a v, ← prodEqZero g a v, mulVec_mulVec _ i.e', hMulIdentity_70 g m.2, ← mulVec_mulVec]
+      rw [mulVec_mulVec a, ← (iffSubmoduleMemIInf.1 (kroneckerMapEqTrace h _ g).1).2 _ (matrixMemCen u), ← mulVec_mulVec, k, k, mulVec_smul, argumentInProof_483.psi.2 _ (caImpl g a v),
+        argumentInProof_483.psi.2 a v, ← prodEqZero g a v, mulVec_mulVec _ i.e', hMulIdentity_70 g m.2, ← mulVec_mulVec]
   obtain ⟨expSymElim, SubDegCondition⟩ := polynomialInProof ((A ⊓ B).map ((matrixValuationSubring (τ.v l)).comp ϱ)) ⟨by
     rintro _ ⟨g, m, rfl⟩
     exact ⟨kroneckerMapEqTrace h _ g, mulIff_2.2 fun z u => u ▸ ce g m.1⟩, by

@@ -41,18 +41,18 @@ theorem fieldIdentity (s0 : 0 ≤ s) (hvImpl : ∀ p q, v (p + q) ≤ exp s * ma
 theorem detLog (s0 : 0 ≤ s) (hvImpl : ∀ p q, v (p + q) ≤ exp s * max (v p) (v q)) {ρ n : ℕ} {ν : Type}
     (x : (Fin ρ ⊕ Fin n) ⊕ ν → F) (V : Fin ρ ⊕ Fin n → (Fin ρ ⊕ Fin n) ⊕ ν → F)
     (hV : ∀ s t, V s (.inl t) = if s = t then 1 else 0) (d : Fin ρ → ν → F) (D : Matrix (Fin ρ) (Fin ρ) F)
-    (hd : ∀ i j, d i j = ∑ l, D i l * V (.inl l) (.inr j)) (I : Fin ρ → ν) (logLeNatAbs : Fin ρ → Bool)
-    (h0 : (Matrix.of fun i j => d i (I j)).det ≠ 0) (h1 : ∀ j, logLeNatAbs j = true → x (.inr (I j)) ≠ 0) :
+    (hd : ∀ i j, d i j = ∑ l, D i l * V (.inl l) (.inr j)) (I : Fin ρ → ν) (argumentInProof_481 : Fin ρ → Bool)
+    (h0 : (Matrix.of fun i j => d i (I j)).det ≠ 0) (h1 : ∀ j, argumentInProof_481 j = true → x (.inr (I j)) ≠ 0) :
     D.det ≠ 0 ∧ ∃ f, arithmeticEqMvPolynomial x V f ≠ 0 ∧ (∀ t, primeInProof (x (f t).1) (f t).2 ≠ 0) ∧ log (v (Matrix.of fun i j => d i (I j)).det) -
-      (∑ j, if logLeNatAbs j then log (v (x (.inr (I j)))) else 2 * posLog (v (x (.inr (I j))))) ≤
+      (∑ j, if argumentInProof_481 j then log (v (x (.inr (I j)))) else 2 * posLog (v (x (.inr (I j))))) ≤
         log (v D.det) + log (v (arithmeticEqMvPolynomial x V f)) + 2 * ∑ c, posLog (v (x (.inl (.inr c)))) + (ρ + n) * s ∧
-      (s = 0 → (∀ j, logLeNatAbs j = true → v (x (.inr (I j))) = 1) → ∀ t, v (primeInProof (x (f t).1) (f t).2) = 1) := by
+      (s = 0 → (∀ j, argumentInProof_481 j = true → v (x (.inr (I j))) = 1) → ∀ t, v (primeInProof (x (f t).1) (f t).2) = 1) := by
   have e : (Matrix.of fun i j => d i (I j)) = D * Matrix.of fun l j => V (.inl l) (.inr (I j)) :=
     Matrix.ext fun i j => hd i (I j)
   rw [e, Matrix.det_mul] at h0 ⊢
-  have : ∀ j, ∃ i, fderivIdentity_3 (x (.inr (I j))) i / primeInProof (x (.inr (I j))) i ≠ 0 ∧ -(if logLeNatAbs j then log (v (x (.inr (I j)))) else
+  have : ∀ j, ∃ i, fderivIdentity_3 (x (.inr (I j))) i / primeInProof (x (.inr (I j))) i ≠ 0 ∧ -(if argumentInProof_481 j then log (v (x (.inr (I j)))) else
       2 * posLog (v (x (.inr (I j))))) - s ≤ log (v (fderivIdentity_3 (x (.inr (I j))) i / primeInProof (x (.inr (I j))) i)) ∧
-      (s = 0 → (logLeNatAbs j = true → v (x (.inr (I j))) = 1) → v (primeInProof (x (.inr (I j))) i) = 1) := fun j => by
+      (s = 0 → (argumentInProof_481 j = true → v (x (.inr (I j))) = 1) → v (primeInProof (x (.inr (I j))) i) = 1) := fun j => by
     split_ifs with h
     · refine ⟨0, one_div_ne_zero (h1 j h), ?_, fun _ a => a h⟩
       change _ ≤ log (v (1 / x _))
@@ -148,10 +148,10 @@ theorem addGtCard {K : snocLast} [NumberField K] {ρ n : ℕ} {ν β : Type} [Fi
     (hd : ∀ i j, d i j = ∑ l, D i l * V (.inl l) (.inr j)) (X : ∀ b, κ b → K) (e : β → ℤ) (a m : ℕ)
     {supportLeLog : ValuationSubring ℂ → Prop} {t : ℝ} (hW : submoduleInProof_3 K supportLeLog t) (xNeZeroIsHomogeneousXNotMem : ∀ b, X b ≠ 0)
     (h : ∀ (v : AbsoluteValue K ℝ) (s : ℝ), 0 ≤ s → (∀ p q, v (p + q) ≤ exp s * max (v p) (v q)) →
-      ∃ (I : Fin ρ → ν) (logLeNatAbs : Fin ρ → Bool), (Matrix.of fun i j => d i (I j)).det ≠ 0 ∧
-      (∀ j, logLeNatAbs j = true → x (.inr (I j)) ≠ 0 ∧ ∀ O : ValuationSubring ℂ, (∀ p : K, (p : ℂ) ∈ O ↔ v p ≤ 1) → ¬ supportLeLog O →
+      ∃ (I : Fin ρ → ν) (argumentInProof_481 : Fin ρ → Bool), (Matrix.of fun i j => d i (I j)).det ≠ 0 ∧
+      (∀ j, argumentInProof_481 j = true → x (.inr (I j)) ≠ 0 ∧ ∀ O : ValuationSubring ℂ, (∀ p : K, (p : ℂ) ∈ O ↔ v p ≤ 1) → ¬ supportLeLog O →
         v (x (.inr (I j))) = 1) ∧ ∑ b, e b * log (⨆ i, v (X b i)) ≤ a * (log (v (Matrix.of fun i j => d i (I j)).det) -
-        ∑ j, if logLeNatAbs j then log (v (x (.inr (I j)))) else 2 * posLog (v (x (.inr (I j))))) + m * s) :
+        ∑ j, if argumentInProof_481 j then log (v (x (.inr (I j)))) else 2 * posLog (v (x (.inr (I j))))) + m * s) :
     ∃ A B, (∀ w, arithmeticEqMvPolynomial x V (A w) ≠ 0) ∧ (∀ w, arithmeticEqMvPolynomial x V (B w) ≠ 0) ∧ ∑ b, e b * logHeight (X b) ≤
       a * (sumIdentity_5 (arithmeticEqMvPolynomial x V) (fun I s => primeInProof (x (I s).1) (I s).2) A B + t * Module.finrank ℚ K +
         2 * ∑ c, logHeight₁ (x (.inl (.inr c)))) + (a * (ρ + n) + m) * Module.finrank ℚ K := by
@@ -162,8 +162,8 @@ theorem addGtCard {K : snocLast} [NumberField K] {ρ n : ℕ} {ν β : Type} [Fi
       ∃ f, arithmeticEqMvPolynomial x V f ≠ 0 ∧ (∀ t, primeInProof (x (f t).1) (f t).2 ≠ 0) ∧ L v ≤ a * log (v (arithmeticEqMvPolynomial x V f)) + (a * (ρ + n) + m) * s ∧
       (s = 0 → ∀ O : ValuationSubring ℂ, (∀ p : K, (p : ℂ) ∈ O ↔ v p ≤ 1) → ¬ supportLeLog O →
         ∀ t, v (primeInProof (x (f t).1) (f t).2) = 1) := fun v s s0 hvImpl => by
-    obtain ⟨I, logLeNatAbs, h0, h1, h2⟩ := h v s s0 hvImpl
-    obtain ⟨a1, f, a2, a3, a4Impl, ackBound_2⟩ := detLog v s0 hvImpl x V hV d D hd I logLeNatAbs h0 fun j b => (h1 j b).1
+    obtain ⟨I, argumentInProof_481, h0, h1, h2⟩ := h v s s0 hvImpl
+    obtain ⟨a1, f, a2, a3, a4Impl, ackBound_2⟩ := detLog v s0 hvImpl x V hV d D hd I argumentInProof_481 h0 fun j b => (h1 j b).1
     refine ⟨a1, f, a2, a3, ?_, fun b O c c' => ackBound_2 b fun j hj => (h1 j hj).2 O c c'⟩
     have := mul_le_mul_of_nonneg_left a4Impl (Nat.cast_nonneg a)
     simp only [L, Pi.sub_apply, Pi.smul_apply, Pi.add_apply, Finset.sum_apply, smul_eq_mul, ciSup_const]

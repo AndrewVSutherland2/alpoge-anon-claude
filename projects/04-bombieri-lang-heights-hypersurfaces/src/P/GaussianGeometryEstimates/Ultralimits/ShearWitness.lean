@@ -136,19 +136,19 @@ theorem distInlCondition (hn : 0 < R.n) (F : S.ShearWitness Z α γ w k N a)
       dist ((k : ℝ≥0)⁻¹ • x) (S.K (Function.update Z α (s₂ • Z α + s₁ • Z γ)) w) ≤ tendstoGtCoeff + √(2 * m / k) := by
   intro z₀ tendstoGtCoeff m
   have unit := hs.mono fun _ hi => hi.1
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
-  obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow hZImpl.1 evalEqZero_3.2
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
+  obtain ⟨E, hE⟩ := UltrafilterFilterAtTopUniformOnData.zModLePow hZImpl.1 argumentInProof_464.2
   obtain ⟨x, y, rep, fibre⟩ := F.onePointInfinite.filterIdentity_2 h₁ h₂ hs
   have hx := F.onePointInfinite.polynomialIdentity hN h₁ h₂ (hs.mono fun _ hi => ⟨hi.1, hi.2.2⟩) rep (fibre.mono fun _ hi => hi.1)
-  have hz : S.KillingFormToSubmoduleCondition _ (updateZMod S E α γ w s₁ s₂) := S.overIdentityUnfoldGt (evalEqZero_3.mvPolynomialDvdAeval hNeInProof h₂ unit hL).1 (hE.mvPolynomialDvdAeval hNeInProof h₂ unit) w
+  have hz : S.KillingFormToSubmoduleCondition _ (updateZMod S E α γ w s₁ s₂) := S.overIdentityUnfoldGt (argumentInProof_464.mvPolynomialDvdAeval hNeInProof h₂ unit hL).1 (hE.mvPolynomialDvdAeval hNeInProof h₂ unit) w
   have norm : idealEqLog (S.K (Function.update Z α (s₂ • Z α + s₁ • Z γ)) w) = idealEqLog z₀ := by
     rw [← sq_eq_sq₀ dist_nonneg dist_nonneg, MetricSpaceZeroMulActionCombClass.powEqFinrank, MetricSpaceZeroMulActionCombClass.powEqFinrank]
-    exact (S.valuationLePow_3.matrixEqMin (evalEqZero_3.mvPolynomialDvdAeval hNeInProof h₂ unit hL) w w).trans (S.valuationLePow_3.matrixEqMin evalEqZero_3 w w).symm
+    exact (S.valuationLePow_3.matrixEqMin (argumentInProof_464.mvPolynomialDvdAeval hNeInProof h₂ unit hL) w w).trans (S.valuationLePow_3.matrixEqMin argumentInProof_464 w w).symm
   have evalBoundInProof := distBound_135 S hN (fun v p => S.A.reduceFiltration p.2 ((F.E p.1).z v)) (fun v => updateZMod_2 S E α γ w (N v)) s₁ s₂
-  obtain ⟨lower, isOpenMemTarget⟩ := limit_pairing_ge_and_dist_le hk hx hz (evalBoundInProof.mono fun _ hp => hp.1) (F.tendstoGtDist_12 hZImpl hNeInProof hE)
+  obtain ⟨lower, argumentInProof_479⟩ := limit_pairing_ge_and_dist_le hk hx hz (evalBoundInProof.mono fun _ hp => hp.1) (F.tendstoGtDist_12 hZImpl hNeInProof hE)
     (by simpa only [← sub_div] using (tendstoGtLam_4 S fun j => w (α, j)).sub (tendstoGtLam_4 S fun j => w (γ, j)))
     (univBound_2 S w hE hNeInProof hN h₂ unit) (updateZModBound S w hn hE hNeInProof hN hw h₂ unit)
-  refine ⟨x, y, rep, fibre, ?_, ?_, isOpenMemTarget⟩
+  refine ⟨x, y, rep, fibre, ?_, ?_, argumentInProof_479⟩
   · rw [← norm]
     exact lower.trans (le_of_abs_le (MetricSpaceZeroMulActionCombClass.matrixLeMul _ _))
   · refine le_trans (le_of_tendsto_of_tendsto hx.tendstoGtLam F.tendstoGtRes_2 (evalBoundInProof.mono fun p hp => ?_))

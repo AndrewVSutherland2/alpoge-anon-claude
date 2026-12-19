@@ -147,11 +147,11 @@ theorem existsSubmodulePrime_2 {submoduleInProof_30 : ℕ} (factorialBoundIdenti
       rwa [show s * (S.C D).θ 3 y j * w * ((S.C D).θ 3 y i / (S.C D).θ 3 y j) = w * s * (S.C D).θ 3 y i by field_simp] at this)
   haveI := FiniteDimensional.of_injective (IntermediateField.inclusion le).toLinearMap (IntermediateField.inclusion_injective le)
   haveI : NumberField (IntermediateField.adjoin ℚ G) := ⟨⟩
-  have submoduleInProof_8 : ∀ i, w * s * (S.C D).θ 3 y i ∈ IntermediateField.adjoin ℚ G := fun i =>
+  have argumentInProof_510 : ∀ i, w * s * (S.C D).θ 3 y i ∈ IntermediateField.adjoin ℚ G := fun i =>
     IntermediateField.subset_adjoin _ _ (hG ▸ Or.inr ⟨i, rfl⟩)
   have p0 : 0 ≤ finrank ℚ k * η := by positivity
-  refine ⟨_, inferInstance, le, ⟨hy, inferInstance, ?_, fun i i' => mul_div_mul_left _ _ argumentInProof_399 ▸ div_mem (submoduleInProof_8 i) (submoduleInProof_8 i')⟩,
-    ⟨p0, _, argumentInProof_399, fun i => ⟨submoduleInProof_8 i, hb i⟩⟩, (discrLeFinrank_2 (submoduleEqTop_2 (B := finrank ℚ k * η + c) (by positivity) ?_)).trans ?_⟩
+  refine ⟨_, inferInstance, le, ⟨hy, inferInstance, ?_, fun i i' => mul_div_mul_left _ _ argumentInProof_399 ▸ div_mem (argumentInProof_510 i) (argumentInProof_510 i')⟩,
+    ⟨p0, _, argumentInProof_399, fun i => ⟨argumentInProof_510 i, hb i⟩⟩, (discrLeFinrank_2 (submoduleEqTop_2 (B := finrank ℚ k * η + c) (by positivity) ?_)).trans ?_⟩
   · have := div_mem (IntermediateField.subset_adjoin ℚ G (hG.ge (Or.inl rfl))) (intCast_mem _ m)
     rwa [mul_div_cancel_left₀ _ (Int.cast_ne_zero.2 m0)] at this
   · rw [hG]

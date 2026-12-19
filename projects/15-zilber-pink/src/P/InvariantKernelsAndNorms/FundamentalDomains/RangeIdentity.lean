@@ -113,7 +113,7 @@ theorem rangeIdentity_164 {x y z : G} {r : ℕ} (hr : r.Prime) (e : x * y = y * 
     rw [norm_sub_sq_real, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, real_inner_smul_left, s1 r le_rfl, s2] at s3Impl
     refine le_of_mul_le_mul_left ?_ (mul_pos e0 tendstoGtAtTop)
     nlinarith [mul_le_mul_of_nonneg_right e1 (sq_nonneg ‖q‖)]
-  have subMembership : ∀ (m : ℕ) (p q : H), p ∈ rangeIdentity_2 H x → q ∈ rangeIdentity_2 H y → p ∈ (rangeIdentity_2 H x ⊓ rangeIdentity_2 H y)ᗮ → p ∈ rangeIdentity_2 H (z ^ r ^ m) →
+  have argumentInProof_508 : ∀ (m : ℕ) (p q : H), p ∈ rangeIdentity_2 H x → q ∈ rangeIdentity_2 H y → p ∈ (rangeIdentity_2 H x ⊓ rangeIdentity_2 H y)ᗮ → p ∈ rangeIdentity_2 H (z ^ r ^ m) →
       2 * ⟪p, q⟫ ≤ ε * (‖p‖ ^ 2 + ‖q‖ ^ 2) := fun m => by
     induction m with
     | zero =>
@@ -144,7 +144,7 @@ theorem rangeIdentity_164 {x y z : G} {r : ℕ} (hr : r.Prime) (e : x * y = y * 
     refine hd.induction ?_ (isClosed_le (by fun_prop) (by fun_prop)) u
     rintro u ⟨m, hu⟩
     obtain ⟨p₀, q₀, a, b, c, d1, d2, d3⟩ := dec m p q hp hq ho
-    have t1 := subMembership m p₀ q₀ a.1 a.2.1 a.2.2 b.1
+    have t1 := argumentInProof_508 m p₀ q₀ a.1 a.2.1 a.2.2 b.1
     have t2 : ⟪p - p₀, q - q₀⟫ = ⟪p - u, q - q₀⟫ := by rw [inner_sub_left, inner_sub_left, c.2 _ b.1, c.2 _ hu]
     have t3Impl := (real_inner_le_norm (p - u) (q - q₀)).trans (mul_le_mul_of_nonneg_left
       (abs_le_of_sq_le_sq' (show ‖q - q₀‖ ^ 2 ≤ ‖q‖ ^ 2 by linarith [sq_nonneg ‖q₀‖]) (norm_nonneg _)).2 (norm_nonneg _))

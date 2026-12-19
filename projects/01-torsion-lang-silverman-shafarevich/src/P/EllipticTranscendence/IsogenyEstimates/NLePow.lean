@@ -17,7 +17,7 @@ open Polynomial IntermediateField WeierstrassCurve.Affine
 
 noncomputable section
 
-section CoordinateDegreeAtMost
+section Auxiliary
 
 theorem mvPolynomialLeTotalDegree_17 (G : MvPolynomial (Fin 2) ℚ) {K : Type} [Field K] [CharZero K] (c : K) :
     (MvPolynomial.aeval ![Polynomial.C c, Polynomial.X] G).natDegree ≤ G.totalDegree := by
@@ -96,7 +96,7 @@ theorem isIntegralLeTotalDegree {l : E} (hl : Transcendental F l) (G : MvPolynom
   rw [IntermediateField.adjoin.finrank hint]
   exact (natDegree_le_of_dvd (minpoly.dvd _ _ hHEqSpan) hH0).trans (mvPolynomialLeTotalDegree_17 G _)
 
-end CoordinateDegreeAtMost
+end Auxiliary
 
 section Int
 

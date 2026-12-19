@@ -91,11 +91,11 @@ theorem addLePow_16 {d k R : ℝ} (hd1Impl : 1 ≤ d) (hk1Impl : 1 ≤ k) (hR1 :
   have e1 : d * (k * R) ≤ d * (k ^ 2 * R) := by nlinarith
   nlinarith
 
-theorem addBound_99 {c1 dEqAdd K Λ linearIndependentInProof_56 : ℝ} (hc1 : 0 ≤ c1) (hK : 0 ≤ K) (hCardLeR : dEqAdd = K) (hR2Impl : dEqAdd + 1 ≤ 2 * K)
-    (hValueNonneg_145 : 0 ≤ linearIndependentInProof_56) (hLogBound_43 : linearIndependentInProof_56 ≤ 2 * Λ) : 2 * dEqAdd * (c1 * (dEqAdd + 1) * linearIndependentInProof_56) ≤ 8 * c1 * K ^ 2 * Λ := by
+theorem addBound_99 {c1 argumentInProof_457 K Λ linearIndependentInProof_56 : ℝ} (hc1 : 0 ≤ c1) (hK : 0 ≤ K) (hCardLeR : argumentInProof_457 = K) (hR2Impl : argumentInProof_457 + 1 ≤ 2 * K)
+    (hValueNonneg_145 : 0 ≤ linearIndependentInProof_56) (hLogBound_43 : linearIndependentInProof_56 ≤ 2 * Λ) : 2 * argumentInProof_457 * (c1 * (argumentInProof_457 + 1) * linearIndependentInProof_56) ≤ 8 * c1 * K ^ 2 * Λ := by
   subst hCardLeR
-  have h1 : (dEqAdd + 1) * linearIndependentInProof_56 ≤ (2 * dEqAdd) * (2 * Λ) := mul_le_mul hR2Impl hLogBound_43 hValueNonneg_145 (by linarith)
-  have h2 : 0 ≤ 2 * dEqAdd * c1 := by positivity
+  have h1 : (argumentInProof_457 + 1) * linearIndependentInProof_56 ≤ (2 * argumentInProof_457) * (2 * Λ) := mul_le_mul hR2Impl hLogBound_43 hValueNonneg_145 (by linarith)
+  have h2 : 0 ≤ 2 * argumentInProof_457 * c1 := by positivity
   have := mul_le_mul_of_nonneg_left h1 h2
   nlinarith
 

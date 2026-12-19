@@ -91,13 +91,13 @@ theorem detLog {p l n r r' a M N D : ℕ} {Δ : ℝ} (pp : p.Prime) (pl : l.Prim
     r * M * Real.log p ≤ 2 * D * ∑ i, |Real.log (v (c i))| ∨ a * r * Real.log p ≤ 4 * N * D * Δ := by
   obtain ⟨π, hMapNatCastIff, argumentInProof_406, isUnitInProof_122, hπ⟩ := hPowIdentity_18
   obtain ⟨ϖ, hInlInr_11, valuedInProof, hPowDistinctFinrankBound, hϖ⟩ := inlInr_6
-  have logLeNatAbs : ∀ z ∈ F, z ≠ 0 → v z < 1 → Real.log p ≤ D * -Real.log (v z) ∧ 0 ≤ -Real.log (v z) := fun z m z0 z1Impl => by
+  have argumentInProof_481 : ∀ z ∈ F, z ≠ 0 → v z < 1 → Real.log p ≤ D * -Real.log (v z) ∧ 0 ≤ -Real.log (v z) := fun z m z0 z1Impl => by
     have := Real.log_le_log (pow_pos (v.pos z0) D) (d z m z1Impl)
     rw [Real.log_pow, Real.log_inv] at this
     exact ⟨by linarith, neg_nonneg.2 (Real.log_nonpos (v.nonneg z) z1Impl.le)⟩
   choose m hm using fun i => hπ _ (hc i).1 (hc i).2.1
   refine (logPos_2 tendstoGtAtTop hN j m).imp (fun h => ?_) fun ⟨j₀, m₀, I, hI, h⟩ => ?_
-  · obtain ⟨l1, analyticAtInProof⟩ := logLeNatAbs π (hF π hMapNatCastIff).1 argumentInProof_406 isUnitInProof_122
+  · obtain ⟨l1, analyticAtInProof⟩ := argumentInProof_481 π (hF π hMapNatCastIff).1 argumentInProof_406 isUnitInProof_122
     have h1 := (Finset.card_nsmul_le_sum (Finset.univ.filter fun i => (M : ℤ) < |m i|) (fun i => |Real.log (v (c i))|) (M * -Real.log (v π)) fun i hi => by
       rw [hm, Real.log_zpow, abs_mul, abs_of_nonpos (neg_nonneg.1 analyticAtInProof)]
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast (Finset.mem_filter.1 hi).2.le) analyticAtInProof).trans (Finset.sum_le_univ_sum_of_nonneg fun i => abs_nonneg _)
@@ -105,7 +105,7 @@ theorem detLog {p l n r r' a M N D : ℕ} {Δ : ℝ} (pp : p.Prime) (pl : l.Prim
     have h2 : (r : ℝ) ≤ 2 * (Finset.univ.filter fun i => (M : ℤ) < |m i|).card := by exact_mod_cast h
     refine le_trans ?_ (mul_le_mul_of_nonneg_left h1 (by positivity))
     exact (mul_le_mul (mul_le_mul_of_nonneg_right h2 M.cast_nonneg) l1 (Real.log_natCast_nonneg p) (by positivity)).trans_eq (by ring)
-  · obtain ⟨l1, analyticAtInProof⟩ := logLeNatAbs ϖ hInlInr_11 valuedInProof hPowDistinctFinrankBound
+  · obtain ⟨l1, analyticAtInProof⟩ := argumentInProof_481 ϖ hInlInr_11 valuedInProof hPowDistinctFinrankBound
     have hSubalgebraEqForallFinTwo : subalgebraInProof k ![1, π ^ (-m₀)] := Fin.forall_fin_two.2 ⟨one_mem k, zpow_mem hMapNatCastIff _⟩
     have hs' : ∀ z ∈ k, v z ≤ 1 → v (s z - z) ≤ v ϖ := fun z idealMvPolynomial z1Impl => by
       by_cases e : s z - z = 0

@@ -68,7 +68,7 @@ theorem existsMvPolynomialTotalDegree (f1 : ThetaFunctions.hcoordEach) (hasDeriv
   haveI : NumberField ℚ⟮C.ζ M⟯ := {}
   have submoduleInProof_24 := mul_ne_zero inlInr_2.ne' (Int.natAbs_ne_zero.2 (discr_ne_zero ℚ⟮C.ζ M⟯))
   refine (ackBound (∑ p ∈ (N * (discr ℚ⟮C.ζ M⟯).natAbs).primeFactors, Real.log p) (finrank ℚ ℚ⟮C.ζ M⟯ * Δ.card) e).imp
-    fun c hc y k _ R I idealMembership x m p c₀ => ?_
+    fun c hc y k _ R I argumentInProof_477 x m p c₀ => ?_
   obtain ⟨c₁, n1⟩ := Function.ne_iff.1 ((b3Impl C).model.ne x m)
   have key : ∀ σ : ℂ ≃+* ℂ, (∀ b ∈ k, σ b = b) → σ (C.ζ M) = C.ζ M → ∃ γ ∈ D.subMembership 3,
       SiegelModularVarieties.F.ClosedConditionDimCondition_2 D.X (C.θ M) σ x (arithmeticAction γ x) ∧ ∀ c₀ j, σ (subringMembership C M 𝒜 c₀ x j) = subringMembership C M 𝒜 c₀ (arithmeticAction γ x) j := fun σ s wittVectorLow => by
@@ -85,15 +85,15 @@ theorem existsMvPolynomialTotalDegree (f1 : ThetaFunctions.hcoordEach) (hasDeriv
   have le : adjoin ℚ (Set.range (subringMembership C M 𝒜 c₀ x)) ≤ K := adjoin_le_iff.2 (Set.range_subset_iff.2 K2)
   haveI := FiniteDimensional.of_injective (inclusion le).toLinearMap (inclusion le).injective
   haveI existsNumberFieldFinrank : NumberField (adjoin ℚ (Set.range (subringMembership C M 𝒜 c₀ x))) := {}
-  have logLeNatAbs : ∀ q : ℕ, 0 ≤ Real.log q := Real.log_natCast_nonneg
-  refine ⟨_, existsNumberFieldFinrank, fun j => subset_adjoin _ _ ⟨j, rfl⟩, hc _ _ _ R (Finset.sum_nonneg fun q _ => logLeNatAbs q)
-    (Finset.sum_empty.ge.trans (idealMembership ∅ (by simp))) finrank_pos ((LinearMap.finrank_le_finrank_of_injective
+  have argumentInProof_481 : ∀ q : ℕ, 0 ≤ Real.log q := Real.log_natCast_nonneg
+  refine ⟨_, existsNumberFieldFinrank, fun j => subset_adjoin _ _ ⟨j, rfl⟩, hc _ _ _ R (Finset.sum_nonneg fun q _ => argumentInProof_481 q)
+    (Finset.sum_empty.ge.trans (argumentInProof_477 ∅ (by simp))) finrank_pos ((LinearMap.finrank_le_finrank_of_injective
       (f := (inclusion le).toLinearMap) (inclusion le).injective).trans (K1.trans ((Nat.mul_le_mul (finrank_sup_le _ _)
         Finset.card_image_le).trans (mul_assoc _ _ _).le))) ((he _).trans (mul_le_mul_of_nonneg_left ?_ (by positivity)))⟩
   rw [← Finset.sum_filter_add_sum_filter_not _ fun q : ℕ => (q : ℤ) ∣ discr k ∨
     ∃ O : ValuationSubring ℂ, O.valuation (q : ℂ) < 1 ∧ notInPrime C y O]
-  refine add_le_add (idealMembership _ fun q h => (Finset.mem_filter.1 h).imp_left Nat.prime_of_mem_primeFactors)
-    (Finset.sum_le_sum_of_subset_of_nonneg (fun q h => ?_) fun q _ _ => logLeNatAbs q)
+  refine add_le_add (argumentInProof_477 _ fun q h => (Finset.mem_filter.1 h).imp_left Nat.prime_of_mem_primeFactors)
+    (Finset.sum_le_sum_of_subset_of_nonneg (fun q h => ?_) fun q _ _ => argumentInProof_481 q)
   obtain ⟨h, h'⟩ := Finset.mem_filter.1 h
   have qp := Nat.prime_of_mem_primeFactors h
   refine Nat.mem_primeFactors.2 ⟨qp, by_contra fun nd => ?_, submoduleInProof_24⟩

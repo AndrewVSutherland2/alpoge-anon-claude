@@ -33,13 +33,13 @@ theorem setoidIdentity_26 (h : Compatible Z X) (s t) :
 
 theorem topParEq_2 (h : Compatible Z X) {s t} (hst : s ≠ t) :
     (Z.F (pointVector s) ⊞₂ X.H (pointCovector t)) ⊞₂ (Z.F (pointVector t) ⊞₂ X.H (pointCovector s)) = hdInProof_3 Z X ⊞₂ hdInProof_3 Z X := by
-  obtain ⟨topInProof, par⟩ := matrixIdentityHnEq (X.zeroNeOneSub.smul (1 / 2)).symm (Z.zeroNeOneSub.smul (1 / 2)) (zModOnePointGe h).1.symm
+  obtain ⟨argumentInProof_516, par⟩ := matrixIdentityHnEq (X.zeroNeOneSub.smul (1 / 2)).symm (Z.zeroNeOneSub.smul (1 / 2)) (zModOnePointGe h).1.symm
     (zModOnePointGe h).2.symm
-  have comapBoundZeroLeOneLe := fun s t => ConePairingsCancelAt.box topInProof (par _ (setoidGe h s).symm (setoidGe Z.topConstSmul s))
+  have comapBoundZeroLeOneLe := fun s t => ConePairingsCancelAt.box argumentInProof_516 (par _ (setoidGe h s).symm (setoidGe Z.topConstSmul s))
     (par _ (setoidGe X.topConstSmul t).symm (setoidGe h.symm t))
   have zero := (matrixIdentityHnEq (X.setoidInProof_4 hst.symm) (Z.setoidInProof_4 hst) (setoidInProof_6 h hst).symm (setoidInProof_6 h hst.symm)).1
   rw [setoidIdentity_26 h, setoidIdentity_26 h, hdInProof_3,
-    ConePairingsCancelAt.elimBoxEq_2 topInProof topInProof (comapBoundZeroLeOneLe s t) (comapBoundZeroLeOneLe t s) (comapBoundZeroLeOneLe s t) (comapBoundZeroLeOneLe t s) (matrixIdentitySmul topInProof), zero, xIdentity]
+    ConePairingsCancelAt.elimBoxEq_2 argumentInProof_516 argumentInProof_516 (comapBoundZeroLeOneLe s t) (comapBoundZeroLeOneLe t s) (comapBoundZeroLeOneLe s t) (comapBoundZeroLeOneLe t s) (matrixIdentitySmul argumentInProof_516), zero, xIdentity]
 
 theorem SetoidCondition_3.finsuppEqAdd (hf : SetoidCondition_3 Z X) (h : Compatible Z X) {s t u} (hst : s ≠ t) (hsuImpl : s ≠ u) :
     Z.F (pointVector s) ⊞₂ X.H (pointCovector t) = Z.F (pointVector s) ⊞₂ X.H (pointCovector u) := by

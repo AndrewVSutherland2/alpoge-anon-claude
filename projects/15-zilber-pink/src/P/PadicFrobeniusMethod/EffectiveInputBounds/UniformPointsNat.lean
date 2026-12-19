@@ -147,12 +147,12 @@ theorem uniformPointsNat : MvPolynomialTopCondition_150 := fun _ _ _ lx uniformP
       mulIdentity_465 (aevalIdentity_7 (isAlgebraicValuation a) _), mulVec_neg, mulVec_smul, ringHomMapMulVecEq, mulVec_smul, Matrix.mul_assoc, ← Matrix.mul_assoc _ _ F₀,
       show j⁻¹.map _ * comapIffValuation e j = _ from (map_mul (comapIffValuation e) _ _).symm, nonsing_inv_mul _ (analyticAtGtDet a), map_one, Matrix.one_mul] at this)⟩
   rw [pow_one] at ln ⊢
-  obtain ⟨ψ, rfl, -, bindEqAdd, hEvalIdentity_13⟩ := h2 c.R (subMemSubmodule c) x _ (subalgebraSubring matrixInProof_8) t'
+  obtain ⟨ψ, rfl, -, argumentInProof_452, hEvalIdentity_13⟩ := h2 c.R (subMemSubmodule c) x _ (subalgebraSubring matrixInProof_8) t'
   clear h2 u₀ finiteIndexInProof_14 v
   obtain ⟨ψ', a1, a2, hAevalIdentity_237, aevalIdentity_6⟩ := matrixZeroSmul D C e.tosubmoduleInProof_7 _ _ g ξ y F₀ _ w rationalPointAlgebraicNumbersMem ln
   have a0 : ∀ r, ((ψ (ι r)).map e.w.V.subtype).constantCoeff = ξ r := fun r => congrArg Subtype.val (DFunLike.congr_fun hx r)
   obtain rfl := toPIdentityMapMul D C e.tosubmoduleInProof_7 _ _ g _ ψ' _ (fun r => (a0 r).trans (a1 r).symm) (fun b => (coeffEqSupport _ (map_isIntegral_int g.o
-    (NumberField.RingOfIntegers.isIntegral b))).trans ((congrArg _ (a0 _)).trans (a2 b).symm)) (aevalIdentity_55 E.valuationLtOne _ ι ht bindEqAdd) hAevalIdentity_237
+    (NumberField.RingOfIntegers.isIntegral b))).trans ((congrArg _ (a0 _)).trans (a2 b).symm)) (aevalIdentity_55 E.valuationLtOne _ ι ht argumentInProof_452) hAevalIdentity_237
   have co : matrixInProof_3.OverSpecOpensData c g.i (ι ∘ g.f) := fun x y F o => by
     obtain ⟨m, -, v, -⟩ := g.fr _ _ _ ((on _ _ _).1 o)
     have z : C.θ 3 y g.i ≠ 0 := fun z => bs.model.ne y m (funext fun j => (v j).symm.trans (mul_eq_zero_of_right _ z))

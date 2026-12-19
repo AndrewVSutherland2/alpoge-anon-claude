@@ -93,14 +93,14 @@ theorem existsLinkFin (Γ : ℕ → Subgroup mixedRenamingGroup) (p : (S.surject
   have one := fun i => IsCompleteCAT0.distBound_87 (G := Γ i) (X := S.A.X) (valueEqZero_7 (u i)) (fun _ => logPos_5)
     (fun ℓ => (S.A.pl ℓ).integralIdentityIdentity_5) (fun _ => L2Point.o) (fun g ℓ => (S.A.integralIdentityIdentity_3 ℓ g.1 L2Point.o).2) (n i)
     fun g ℓ => ⟨S.A.B_pl_eq_univ ℓ ▸ Set.mem_univ _, (S.A.integralIdentityIdentity_3 ℓ g.1 _).1.trans (valuationLePow.1 i ℓ)⟩
-  choose n' h mem fix isOpenMemTarget using one
+  choose n' h mem fix argumentInProof_479 using one
   obtain ⟨existsCharZeroDet, submoduleGt_4⟩ := link.existsSmulInvSmulCastNeZero (fun i => h i) n valuationLePow
   have existsMatrixFull := link.distEqPow _ _ existsCharZeroDet valuationLePow
   rw [← submoduleGt_4, hp _ fun i => (h i).2, dist_self, zero_pow two_ne_zero] at existsMatrixFull
   have close : Tendsto (S.logFactorization u n' n) (R.U : Filter ℕ) (𝓝 0) := by
     refine squeeze_zero (S.valueNonneg_224 _ _) (fun i => ?_) (by simpa using existsMatrixFull.const_mul 2)
     rw [logFactorization, logFactorization, ← mul_div_assoc]
-    exact div_le_div_of_nonneg_right (isOpenMemTarget i) (mul_nonneg (Real.log_natCast_nonneg _) (sq_nonneg _))
+    exact div_le_div_of_nonneg_right (argumentInProof_479 i) (mul_nonneg (Real.log_natCast_nonneg _) (sq_nonneg _))
   have sumGtNorm : S.IntegralIdentityFilterCondition u n' := by
     obtain ⟨C, hC⟩ := valuationLePow.2
     refine ⟨fun i ℓ => (mem i ℓ).2, 2 * 1 + 2 * C, ?_⟩

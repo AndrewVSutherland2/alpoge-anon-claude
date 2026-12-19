@@ -63,13 +63,13 @@ theorem cBound_13 (H : LstSubgroupCondition) (G : ValuationCondition g M c 𝒯)
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity), mul_comm _ (C ^ 2), mul_assoc]
   gcongr
 
-theorem valuationSubringGt (H : LstSubgroupCondition) (b1Impl : B1Impl) (G : ValuationCondition g M c 𝒯) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (x : elimAddCases g r M) :
+theorem valuationSubringGt (H : LstSubgroupCondition) (b1Impl : B1Impl) (G : ValuationCondition g M c 𝒯) (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) (x : elimAddCases g r M) :
     valuationSubringInProof_5 M 1 (evalGtIdentity x.1) fun T => co M T x := by
   refine ⟨fun T t => (((b1Impl g r).1 _ t).2.2.1 _).differentiableAt.differentiableWithinAt, fun T t S s => ?_, ?_⟩
   · obtain ⟨a, b, d, -⟩ := H.arithmeticActionIdentity_3 t s
     rw [addIdentity_11 b1Impl a, addIdentity_11 b1Impl t, b, d, H.morGtIdentity_12 t s, addEqMul_19]; ring
   · obtain ⟨C, c0, hC⟩ := G.low
-    obtain ⟨e, e0, finsuppAntidiagIffDegree⟩ := submoduleInProof_8.mono
+    obtain ⟨e, e0, finsuppAntidiagIffDegree⟩ := argumentInProof_510.mono
     refine cBound_13 H G c0.le fun γ a T t => ?_
     obtain ⟨π, ζ, z, -, h⟩ := finsuppAntidiagIffDegree γ a
     obtain ⟨s, s1, s2⟩ := h T t.1
@@ -168,7 +168,7 @@ theorem matrixBound_106 (c : ℝ) {v : subringInProof_9 g r ℝ} (h : ∀ i j, |
 theorem valuationSubringInProof_44 (H : LstSubgroupCondition) (G : ValuationCondition g M c 𝒯) {Γ : Subgroup (submoduleAddSubmonoid (g + r))} (hΓ : BaseVarCondition Γ)
     (h : SubgroupMatrixDifferentiableOnFrom Γ k μ f) : valuationSubringInProof_5 M (2 * k) μ f := by
   obtain ⟨N, inlInr_2, hN⟩ := hΓ.2
-  obtain ⟨G₀, subgroupInProof_16, residueEqZero⟩ := submoduleZModEqAlg (g := g) (r := r) N inlInr_2 baseVarInProof
+  obtain ⟨G₀, subgroupInProof_16, argumentInProof_503⟩ := submoduleZModEqAlg (g := g) (r := r) N inlInr_2 baseVarInProof
   have c0 := G.red.1
   have : ∀ γ : submoduleAddSubmonoid (g + r), ∃ C : ℝ, baseVarInProof γ → ∀ T ∈ upperLeftSiegelDomain g r,
       (T.map im - (c ^ 2 / 2) • (1 : Matrix (Fin (g + r)) (Fin (g + r)) ℝ)).PosSemidef →
@@ -181,7 +181,7 @@ theorem valuationSubringInProof_44 (H : LstSubgroupCondition) (G : ValuationCond
   obtain ⟨E, subalgebraInProof_4, hE⟩ : ∃ E : ℝ, 0 ≤ E ∧ ∀ v : subringInProof_9 g r ℝ, (∀ i j, |v i j| ≤ 1) → ‖charPIsLocalRing μ (-matrixInProof_43 c v)‖ ≤ E :=
     ⟨_, (Real.exp_pos _).le, fun v a => normLeExp_14 μ _ (matrixBound_106 c a)⟩
   refine ⟨h.holo, h.index, cBound_13 H G (mul_nonneg (abs_nonneg B) subalgebraInProof_4) fun γ a T t => ?_⟩
-  obtain ⟨γ', x, y, -, z⟩ := residueEqZero γ a
+  obtain ⟨γ', x, y, -, z⟩ := argumentInProof_503 γ a
   have ε := baseVarInProof.mul a (baseVarInProof.fderivIdentity y)
   obtain ⟨η, rfl⟩ : ∃ η, γ = η * γ' := ⟨_, (inv_mul_cancel_right _ _).symm⟩
   rw [mul_inv_cancel_right] at z ε
@@ -205,10 +205,10 @@ theorem valuationSubringInProof_44 (H : LstSubgroupCondition) (G : ValuationCond
   refine (mul_le_mul_of_nonneg_left (mul_le_mul (mul_le_mul_of_nonneg_left (hE v bv) (norm_nonneg _)) b (norm_nonneg _)
     (mul_nonneg (norm_nonneg _) subalgebraInProof_4)) (pow_nonneg (norm_nonneg _) k)).trans_eq (by ring)
 
-theorem closedIdentity_2 (b1Impl : B1Impl) (subringInProof_18 : ValuationConditionDifferentiableOn) (G : ValuationCondition g M c 𝒯) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (h : f ∈ submoduleInProof_61 g M k Q)
+theorem closedIdentity_2 (b1Impl : B1Impl) (subringInProof_18 : ValuationConditionDifferentiableOn) (G : ValuationCondition g M c 𝒯) (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) (h : f ∈ submoduleInProof_61 g M k Q)
     (hom : ∀ T ∈ upperLeftSiegelDomain g r, ∀ T' ∈ upperLeftSiegelDomain g r, ∀ s : ℂ, co M T' = s • co M T → f T' = s ^ k * f T) :
     F.ClosedImpl (upperLeftSiegelDomain g r) (F.isHomogeneousIdentity (co M)) {T ∈ upperLeftSiegelDomain g r | f T = 0} := by
-  obtain ⟨D, grImpl⟩ := submoduleInProof_8.matrixEqFinitePlace
+  obtain ⟨D, grImpl⟩ := argumentInProof_510.matrixEqFinitePlace
   obtain ⟨u, w, -, rfl⟩ := valuationSubringEqSupport h
   choose C C0 hC using fun μ => (w μ).valuationLePow
   choose N hN using fun μ : subalgebraInProof_3 r ℚ => exists_nat_ge (2 * Real.pi * (∑ i, ∑ j, |(μ i j : ℝ)|) * D)

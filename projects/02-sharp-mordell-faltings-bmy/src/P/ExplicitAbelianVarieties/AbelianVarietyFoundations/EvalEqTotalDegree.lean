@@ -457,21 +457,21 @@ theorem evalEqTotalDegree (ht : Fintype.card κ ≤ t) (hρ : adjInProof_2 t ≤
   obtain ⟨k, hk⟩ := exists_nat_ge (Φ P / ε)
   rw [div_le_iff₀ ε₀] at hk
   replace hc := hc.symm
-  obtain ⟨countableAlgebraicNumbers, countablePolynomial⟩ := hc
+  obtain ⟨argumentInProof_456, countablePolynomial⟩ := hc
   induction k generalizing P with
   | zero | succ k ih => ?_
   all_goals
-    by_cases isOpenMemTarget : Φ P ≤ (2 * t * ρ : ℕ)
+    by_cases argumentInProof_479 : Φ P ≤ (2 * t * ρ : ℕ)
     · refine ⟨1, fun i => i.casesOn P fun _ => Q, rfl, rfl, ?_, ?_⟩
       · rintro (_ | i) -
         exacts [⟨hP, p⟩, ⟨hQ, q⟩]
       · rintro (_ | i) hi
         · refine fun x =>
-            (below _ P hP (fun i => ((single Q hQ.posDef i).trans hMulEqSumLeCardNsmul).trans ?_) isOpenMemTarget x).trans ?_
+            (below _ P hP (fun i => ((single Q hQ.posDef i).trans hMulEqSumLeCardNsmul).trans ?_) argumentInProof_479 x).trans ?_
           · exact_mod_cast (by nlinarith : t * ρ ≤ 2 * t * ρ)
           · exact mul_le_mul_of_nonneg_right (by simp) (valueNonneg_143 hP.posDef x)
         · omega
-  · exact absurd (hk.trans (by simp; positivity)) isOpenMemTarget
+  · exact absurd (hk.trans (by simp; positivity)) argumentInProof_479
   obtain ⟨G, hG, g, le⟩ := (hP.convexOnGt hQ ε₀ ε₁).existsAdjBelow ht
   simp only [BelowInProof, one_mul, valueIdentity_32] at le
   have hAddEqBy_72 : Φ G ≤ (1 - ε) * Φ P + ε * Φ Q := by
@@ -480,10 +480,10 @@ theorem evalEqTotalDegree (ht : Fintype.card κ ≤ t) (hρ : adjInProof_2 t ≤
   have one : (1 : ℝ) ≤ t * ρ := by
     rcases Nat.eq_zero_or_pos t with rfl | pos
     · have : IsEmpty κ := Fintype.card_eq_zero_iff.1 (Nat.le_zero.1 ht)
-      exact absurd (by simp [Φ]) isOpenMemTarget
+      exact absurd (by simp [Φ]) argumentInProof_479
     · exact_mod_cast Nat.mul_pos pos ρ₁
-  push_cast at isOpenMemTarget hk
-  rw [not_le] at isOpenMemTarget
+  push_cast at argumentInProof_479 hk
+  rw [not_le] at argumentInProof_479
   have maximalIdealIdentity : SecNilIsNilpotentSecData ρ G := g.imp fun x k => ⟨k.1, fun i => (k.2 i).trans (Nat.cast_le.2 hρ)⟩
   obtain ⟨n, F, rfl, last, all, step⟩ := ih hG maximalIdealIdentity (by nlinarith) (by nlinarith)
   refine ⟨n + 1, fun i => i.casesOn P F, rfl, last, ?_, ?_⟩
@@ -491,7 +491,7 @@ theorem evalEqTotalDegree (ht : Fintype.card κ ≤ t) (hρ : adjInProof_2 t ≤
     exacts [⟨hP, p⟩, all i (by omega)]
   · rintro (_ | i) hi
     · intro x
-      have h₁ := below c P hP (fun i => (single Q hQ.posDef i).trans countableAlgebraicNumbers) countablePolynomial x
+      have h₁ := below c P hP (fun i => (single Q hQ.posDef i).trans argumentInProof_456) countablePolynomial x
       have h₂ := valueNonneg_143 hP.posDef x
       have h₃ : (0 : ℝ) ≤ adjInProof t (2 * t * ρ) := Nat.cast_nonneg _
       have h₄ : ε * valueImpl Q x ≤ valueImpl P x := by nlinarith

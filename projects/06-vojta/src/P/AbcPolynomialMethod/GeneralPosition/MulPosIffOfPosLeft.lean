@@ -90,18 +90,18 @@ theorem sumMemMap : SubmoduleForAllDataCondition_2 matrixInProof_219 primeSubmod
   have hp2 : p ≠ 2 := by
     rintro rfl
     exact absurd (two.trans_le hp) (by norm_num)
-  obtain ⟨fromBlocksIdentity⟩ := ValuationSubringMvPolynomial.blocks ex (fIff (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n)) (elimInrSubmodule E) (fIffLtN hn) (elimInrFIffGt valuationIdentity_2)
-  let d : CardSubMembershipCondition ζ (σ ^ 2) (fIff (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n)) (elimInrSubmodule E) := ⟨ex, fIffLtN hn, elimInrFIffGt valuationIdentity_2, fromBlocksIdentity⟩
+  obtain ⟨argumentInProof_473⟩ := ValuationSubringMvPolynomial.blocks ex (fIff (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n)) (elimInrSubmodule E) (fIffLtN hn) (elimInrFIffGt valuationIdentity_2)
+  let d : CardSubMembershipCondition ζ (σ ^ 2) (fIff (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n)) (elimInrSubmodule E) := ⟨ex, fIffLtN hn, elimInrFIffGt valuationIdentity_2, argumentInProof_473⟩
   obtain ⟨D, m, ⟨h⟩⟩ := equivFinIdentity d ok hCutEqMin hp2
   let S := mulPosIffOfPosLeft_2 d ok hCutEqMin h
   have analyticAtInProof : primesInProof_25 = S.X.analyticAtInProof S.P := congrArg₂ RealValuedLattice.rel (depInProof_25 d InrGtCondition) (depInProof_24 d InrGtCondition EmptyCarrier hMulIdentity_53)
   have pair := evalEqZero d ok hCutEqMin h hn (s := ⟨A, ε, hA, εpos⟩) InrGtCondition EmptyCarrier hMulIdentity_53
   refine ⟨?_, fun q hq => ?_⟩
-  · have isOpenMemTarget := (abs_le.1 S.analyticAtLeCard).1
+  · have argumentInProof_479 := (abs_le.1 S.analyticAtLeCard).1
     have small : 10 * b * P.ε ≤ 1 / 2 := by rw [hEmptyCarrierSubring]; nlinarith
     have pos : 0 ≤ P.r * volume.real (coeffCondition (PrimePowerModules.WittCoordinatePolynomials.elimInr (PrimePowerModules.WittCoordinatePolynomials.depInProof_17 n)) P.N) := hvImpl.le.trans integralIdentity
     rw [analyticAtInProof]
-    change -(10 * b * P.ε * (P.r * volume.real (coeffCondition _ P.N))) ≤ S.X.analyticAtInProof S.P - P.r * volume.real (coeffCondition _ P.N) at isOpenMemTarget
+    change -(10 * b * P.ε * (P.r * volume.real (coeffCondition _ P.N))) ≤ S.X.analyticAtInProof S.P - P.r * volume.real (coeffCondition _ P.N) at argumentInProof_479
     nlinarith
   · have key := H S (hEmptyCarrierSubring.le.trans (min_le_left _ _)) _ (fun a => (UltrafilterTendstoAtTopRepData.S ⟨A, ε, hA, εpos⟩ n a).eval (prodGt_2 ζ E σ))
       (submoduleSubfield_11 p (ResidueGeometry.PrimeFieldClosure p) n P.N) (q.1.map (IhCases.map y)) (q.2.map (IhCases.map y))

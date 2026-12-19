@@ -49,15 +49,15 @@ theorem haMatrix : SubmoduleConditionCondition_16 := by
     have logBound : m + 2 * S.lamBinEntropy_2 < S.W.card := by linarith
     obtain ⟨g, hoff, hnorm, hIsSymmEqMatrix⟩ := numInProof_5 S I y e m low hsym he logBound
     have fg : A.IsFiniteStepGenerated (g • y) := argumentInProof_444.valuationStrictBound g
-    have logLeNatAbs : BinaryForms.IsIntegerStepWithin (g • y) S.ratFuncSubmodule := TransIsBigOCeilLtAddOneTheory.mapTopMapBot (ly.mono hRStrictBound) g
+    have argumentInProof_481 : BinaryForms.IsIntegerStepWithin (g • y) S.ratFuncSubmodule := TransIsBigOCeilLtAddOneTheory.mapTopMapBot (ly.mono hRStrictBound) g
     have hSupportMonomialIdentity_2 : BinaryForms.IsIntegerStepWithin (g • y) ρ := TransIsBigOCeilLtAddOneTheory.mapTopMapBot ly g
     have Dg : d.D (g • y) = d.D y := d.actNatAbsEq g argumentInProof_444
-    have hMonoIdentity_8 : S.SubmoduleCondition (g • y) := ⟨fg, logLeNatAbs, by rw [Dg]; exact low.2.2⟩
+    have hMonoIdentity_8 : S.SubmoduleCondition (g • y) := ⟨fg, argumentInProof_481, by rw [Dg]; exact low.2.2⟩
     have hb := hΦ.box y (g • y) low hMonoIdentity_8
     have hi := hΦ.inv g y hoff low
     have subringInProof_8 : A.IsFiniteStepGenerated (y ⊞₂ g • y) := argumentInProof_444.box fg
     have mvPolynomialInProof_15 : BinaryForms.IsIntegerStepWithin (y ⊞₂ g • y) (2 * ρ) := by rw [two_mul]; exact ly.box hSupportMonomialIdentity_2
-    have prodMulDistribHprod := TransIsBigOCeilLtAddOneTheory.logBound_70 d c0 S.hA.box S.one_le argumentInProof_444 fg (ly.mono hRStrictBound) logLeNatAbs
+    have prodMulDistribHprod := TransIsBigOCeilLtAddOneTheory.logBound_70 d c0 S.hA.box S.one_le argumentInProof_444 fg (ly.mono hRStrictBound) argumentInProof_481
     have SizedSubringUnivDescPochhammerClass : d.D (y ⊞₂ g • y) ≤ 2 * D + 2 * S.c₀ * (S.ratFuncSubmodule : ℝ) ^ 2 := by linarith
     have hPowIdentity_395 : 2 ^ j * ((2 * D + 2 * S.c₀ * (S.ratFuncSubmodule : ℝ) ^ 2) + 2 * S.c₀ * (S.ratFuncSubmodule : ℝ) ^ 2) ≤
         S.TrdegOverCondition := by linarith

@@ -27,12 +27,12 @@ theorem mvPolynomialEqOne_27 {M : ℕ} (M0 : 0 < M) : ThetaGaloisOrbits.mvPolyno
   field_simp
 
 theorem goodAevalIdentity (l2Impl : TendstoFilterCondition) (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (withReducibleInProof_5 : SequenceOfBlowupsCondition.SubmoduleSubalgebraSubringCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (c0 : SequenceOfBlowupsCondition.addSubgroupToAffine) (ci : SequenceOfBlowupsCondition.AnalyticAtInjectiveCondition) (dq : GaloisOrbitLemmas.SubfieldCountableCondition_3) (prodEqMul : CharZeroSymplecticGroupCondition)
-    (maxLeMaxRightMap : MorGtIsSymmCondition) (sizeInProof : LieIntegralBoundCondition) (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (submoduleInProof_8 : MBImpl) (gc : MvPolynomialCondition) (cl : IsDomainHenselianLocalRingCondition) : UltrafilterDerivationCondition := by
+    (maxLeMaxRightMap : MorGtIsSymmCondition) (sizeInProof : LieIntegralBoundCondition) (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (argumentInProof_510 : MBImpl) (gc : MvPolynomialCondition) (cl : IsDomainHenselianLocalRingCondition) : UltrafilterDerivationCondition := by
   intro g
   obtain ⟨M₀, h₀, hM⟩ := good g
   refine ⟨M₀, h₀, fun M M0 hd r 𝒰 T finiteIndexInProof_24 δ hT h1 h2 => ?_⟩
   obtain ⟨c', 𝒯, valuationLtOne⟩ := hM M M0 hd
-  have b := submoduleInProof_8 g r M c' 𝒯 valuationLtOne
+  have b := argumentInProof_510 g r M c' 𝒯 valuationLtOne
   have U := MonoidSymTheory.aevalIdentity l2Impl j2Impl hValuationSubringGtPowerSeries prodEqMul maxLeMaxRightMap b1Impl b
   obtain ⟨𝔭, -, hp⟩ := (sizeInProof g r).2.1
   obtain ⟨c₀, hc₀⟩ := Ultrafilter.eventually_exists_iff.1

@@ -27,7 +27,7 @@ theorem maximalIdealMembership_6 [IsLocalRing R] {S : Subalgebra R L} (fg : S.to
     Submodule.span R (Set.range x) = S.toSubmodule ∧
       ∀ u : Fin (n + 1) → R, ∑ i, u i • x i ∈ maximalIdeal R • S.toSubmodule → ∀ j, u j ∈ maximalIdeal R := by
   have subtypeIdentity_2 := fun N => Submodule.le_of_le_smul_of_le_jacobson_bot (N := N) fg (maximalIdeal_le_jacobson _)
-  obtain ⟨n, ⟨x, x0, x1⟩, aevalEqZero⟩ := wellFounded_lt.has_min {n | ∃ x : Fin (n + 1) → L, x 0 = 1 ∧
+  obtain ⟨n, ⟨x, x0, x1⟩, argumentInProof_447⟩ := wellFounded_lt.has_min {n | ∃ x : Fin (n + 1) → L, x 0 = 1 ∧
       Submodule.span R (Set.range x) = S.toSubmodule} (by
     obtain ⟨n, x, e⟩ := Submodule.fg_iff_exists_fin_generating_family.1 fg
     exact ⟨n, Fin.cons 1 x, rfl, by rw [Fin.range_cons, Submodule.span_insert_eq_span (e.ge S.one_mem), e]⟩)
@@ -39,7 +39,7 @@ theorem maximalIdealMembership_6 [IsLocalRing R] {S : Subalgebra R L} (fg : S.to
   have s : ∀ j : Fin n, u j.succ ∈ maximalIdeal R := fun j => by_contra fun m => by
     obtain _ | n := n
     · exact j.elim0
-    refine aevalEqZero n ⟨x ∘ j.succ.succAbove, x0, le_antisymm ((Submodule.span_mono (Set.range_comp_subset_range _ _)).trans x1.le)
+    refine argumentInProof_447 n ⟨x ∘ j.succ.succAbove, x0, le_antisymm ((Submodule.span_mono (Set.range_comp_subset_range _ _)).trans x1.le)
       (subtypeIdentity_2 _ (x1.ge.trans (Submodule.span_le.2 (Set.range_subset_iff.2 ((Fin.forall_iff_succAbove j.succ).2
         ⟨k _ m _ (fun i => Submodule.smul_mem _ _ ?_) le_sup_right, fun i => ?_⟩)))))⟩ n.lt_succ_self
     all_goals exact Submodule.mem_sup_left (Submodule.subset_span ⟨i, rfl⟩)

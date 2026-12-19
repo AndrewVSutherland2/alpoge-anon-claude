@@ -31,11 +31,11 @@ theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : RenamedBlock} {E : Fin n �
     (hB : B.Is fun ω α => E α ω) : ∃ g : mixedRenamingGroup,
       (∀ d, IsSupportedBelow p n d → moveVar g (linearForm p ι d) = fun ω => ∑ α : Fin n, d α * E α ω) ∧
         g • negCoordinateFiltration W (cardLeMul p ι (Finset.range n)) = B.smulNegCoordinateFiltration W := by
-  obtain ⟨g, hg, evalEqFderiv⟩ := RenamedBlock.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
+  obtain ⟨g, hg, argumentInProof_463⟩ := RenamedBlock.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
   refine ⟨g, fun d hd => ?_, ?_⟩
   · simp only [rangeIdentity_13 hd, ← hg]
     rfl
-  · rw [← RenamedBlock.subIdentityBackEq evalEqFderiv, RenamedBlock.smulNegCoordinateFiltration]
+  · rw [← RenamedBlock.subIdentityBackEq argumentInProof_463, RenamedBlock.smulNegCoordinateFiltration]
     congr 2
     ext m
     simp [cardLeMul, Fin.exists_iff]

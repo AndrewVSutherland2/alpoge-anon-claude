@@ -79,7 +79,7 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
   generalize bbImpl C c k = β at sz boundedDegreeRename_2 ⊢
   have isHomogeneousIdentity : ∀ i, D.subringInProof_4 3 (k * 1) (polynomialMvPolynomial C i) := fun i => (wt.2 1 _).2 ⟨.X i, isHomogeneous_X _ i, fun x _ => (eval_X (f := C.θ 3 x) i).symm⟩
   let ev : MatrixMvPolynomialCondition D.n ℝ → subalgebraInProof_6 D →+* ℂ := fun x => (Pi.evalRingHom (fun _ => ℂ) x).comp (subalgebraInProof_6 D).val.toRingHom
-  have fderivEqAdd : ∀ {κ : Type} (u : κ → Fin (C.r 3)) x, (ev x).comp (aeval (t ∘ u) : MvPolynomial κ ℂ →ₐ[ℂ] _).toRingHom =
+  have argumentInProof_470 : ∀ {κ : Type} (u : κ → Fin (C.r 3)) x, (ev x).comp (aeval (t ∘ u) : MvPolynomial κ ℂ →ₐ[ℂ] _).toRingHom =
       eval fun o => C.θ 3 x (u o) := fun u x => ringHom_ext (fun a => (congrArg (ev x) (aeval_C _ a)).trans (eval_C a).symm)
     fun o => (congrArg (ev x) (aeval_X _ o)).trans ((congrFun (tt _) x).trans (eval_X (f := fun o => C.θ 3 x (u o)) o).symm)
   have hC : ∀ {κ : Type} (u : κ → Fin (C.r 3)), ((aeval fun o => e * τ (t (u o))).toRingHom.comp MvPolynomial.C : ℂ →+* Ω) =
@@ -97,7 +97,7 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
         (ValInvImpTheory.ad (j := 0) B (le_refl R) (ValInvImpTheory.coeffEqSupport B (show 2 ≤ 65536 by norm_num))))
       (submoduleInProof_668 (ValInvImpTheory.powIdentity_2 (j := 1) le_rfl) supportEqUpdate) cone ⟨P, p0, by rintro _ ⟨x, m, s, -, rfl⟩; exact v x m s⟩
     exact ⟨e', heImpl.trans_eq ValInvImpTheory.addIdentity_4, Q, q0, h, (powIdentity_806 _ _ (hC (Option.elim · a I)) (hX _) h).trans (mul_eq_zero_of_right _ ((tendstoGtAtTop_2 _).2 fun x m =>
-      (DFunLike.congr_fun (fderivEqAdd (Option.elim · a I) x) Q).trans (w _ ⟨x, m, 1, one_ne_zero, (one_smul ℂ _).symm⟩)))⟩
+      (DFunLike.congr_fun (argumentInProof_470 (Option.elim · a I) x) Q).trans (w _ ⟨x, m, 1, one_ne_zero, (one_smul ℂ _).symm⟩)))⟩
   obtain ⟨c₂, hc₂, evalEqDerivative_2⟩ := evalEqDerivative_2 (A 250 R) K (C.r 3) (ValInvImpTheory.factorialBound B) mulLeCast (ValInvImpTheory.powIdentity_2 (by omega))
   have hMaxEqLeTrans_3 : c₁ ≤ A 51 R := hc₁.trans_eq ValInvImpTheory.addIdentity_4
   have hMaxEqLeTrans_4 : c₂ ≤ A 280 R := hc₂.trans_eq ValInvImpTheory.addIdentity_4
@@ -137,7 +137,7 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
     (fun f => e ^ j * τ (b _ f.1.2.1 f.2)) j _ (c₁ * (j * (c₂ * d) * d)) _ p ((sz q _ q0).imp fun _ h => ⟨h.1, h.2.1, fun a m => h.2.2 a
       (m.imp_right fun ⟨f, w⟩ => ⟨⟨_, _, _, f.1.2.1.1, f.1.2.2, rfl⟩, w⟩)⟩) p1 (p2.trans_le s0) p3Impl fun f =>
     (evalEqNatDegree_2 _ _ (hC id) (hX id) p3Impl _).trans (mul_eq_zero_of_right _ ((Polynomial.hom_eval₂ p _ τ.toRingHom _).symm.trans
-      ((tendstoGtAtTop_2 _).2 fun x m => (Polynomial.hom_eval₂ p _ (ev x) _).trans ((congrArg (p.eval₂ · _) (fderivEqAdd id x)).trans
+      ((tendstoGtAtTop_2 _).2 fun x m => (Polynomial.hom_eval₂ p _ (ev x) _).trans ((congrArg (p.eval₂ · _) (argumentInProof_470 id x)).trans
         ((primrecGtPair ⟨x, m⟩ _).trans (Finset.prod_eq_zero ((idealMvPowerSeries_4 _).2 ⟨_, f.1.2.1, f.2, rfl⟩) (sub_self _)))))))
   refine ⟨n, p', n0, ⟨s1.1, s1.2.1.trans num, fun i => (s1.2.2 i).mono num (pow_le_pow_right₀ one_le_two num)⟩,
     s3Impl, fun g h fx a x₀ m₀ => by_contra fun ne => ?_⟩
@@ -170,7 +170,7 @@ theorem submoduleInProof_453 (ch : PureShimura.N.EqvSymCondition) (addBound_3 : 
   have E : aeval (fun i => e * τ (t i)) (P.coeff 0) = ∏ f ∈ S', e ^ (j * p'.natDegree) * -τ (G f) := by
     rw [Finset.prod_mul_distrib, Finset.prod_const, ← pow_mul, ← argumentInProof_136]
     refine (powIdentity_806 _ _ (hC id) (hX id) (subIff 0)).trans (congrArg _ ((mapMulMulNeZeroEq _ (∏ f ∈ S', -G f) fun x m => ?_).trans (by simp)))
-    refine (DFunLike.congr_fun (fderivEqAdd id x) _).trans ((Polynomial.eval₂_at_zero _).symm.trans ((ModelSpecCondition ⟨x, m⟩ 0).trans
+    refine (DFunLike.congr_fun (argumentInProof_470 id x) _).trans ((Polynomial.eval₂_at_zero _).symm.trans ((ModelSpecCondition ⟨x, m⟩ 0).trans
       (.trans (Finset.prod_congr rfl fun f a => ?_) (map_prod (ev x) _ _).symm)))
     exact (zero_sub _).trans (congrArg _ (congrFun (hG f a) _))
   have fl : submoduleInProof_30.Flat _ (p'.eval₂ (eval₂Hom (Int.castRingHom Ω) fun o => e * τ (t o)) (n * (e ^ j * τ (b g h a)))) := s4Impl (⟨g, h, fx⟩, a)

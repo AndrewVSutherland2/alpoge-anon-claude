@@ -16,7 +16,7 @@ theorem singleIdentity_5 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   haveI : IsScalarTower AlgebraicClosureCarrier F Ω := .of_algebraMap_eq fun _ => rfl
   haveI : IsScalarTower AlgebraicClosureCarrier Ω R := .of_algebraMap_eq fun c => IsScalarTower.algebraMap_apply F Ω R _
   obtain ⟨m, m0, l, r, ψ, bi, h1, h2⟩ := wp Ω R (σ ⊕ τ) κ (Sum.elim (algebraMap F Ω ∘ s) t) y D (IntermediateFieldCharZeroCondition.trans argumentInProof_439 permInProof_13) (isTranscendenceBasisElim hs tb) isHomogeneousIdentity aMemIntermediateField gt
-  have countableAlgebraicNumbers : Fintype.card σ ≤ Q := by
+  have argumentInProof_456 : Fintype.card σ ≤ Q := by
     rw [← hs.cardinalMk_eq_trdeg, Cardinal.mk_fintype] at hQ
     exact_mod_cast hQ
   refine ⟨m, m0, l, r, ψ, bi, h1, fun Λ _ _ => (h2 Λ).imp fun a h => ⟨h.1, fun L _ _ _ _ ι finrankEqSubmodule D' f' O o => ?_⟩⟩

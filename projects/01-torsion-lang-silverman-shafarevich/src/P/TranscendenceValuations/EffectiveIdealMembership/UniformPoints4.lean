@@ -69,8 +69,8 @@ theorem valuationBound_6 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
     rw [Fintype.card_fin]
     exact (Nat.mul_le_mul (by omega) (Nat.pow_le_pow_left (by omega) 2)).trans (hω σ))
   obtain ⟨f1, f2⟩ := finrankLePow _ j₀ d0 h0
-  obtain ⟨s, g₀, hs, hg, mapDomainEqDegree⟩ := valueEqZero_11 (UniformBounds.ratFuncSubmodule D (ω σ)) (f2.trans ((Nat.pow_le_pow_right (Nat.succ_pos _) hN).trans (hC σ).2.2)) gen
-  refine ⟨_, mapDomainEqDegree, fun j => ?_⟩
+  obtain ⟨s, g₀, hs, hg, argumentInProof_483⟩ := valueEqZero_11 (UniformBounds.ratFuncSubmodule D (ω σ)) (f2.trans ((Nat.pow_le_pow_right (Nat.succ_pos _) hN).trans (hC σ).2.2)) gen
+  refine ⟨_, argumentInProof_483, fun j => ?_⟩
   obtain ⟨-, d, d1, h⟩ := key j
   choose P p1 p2 using h
   refine ⟨fun i => P _ (hs i), P _ hg, fun i => (p1 _ _).trans (hC σ).2.1, (p1 _ _).trans (hC σ).2.1, fun i => ?_⟩
@@ -88,11 +88,11 @@ theorem uniformPoints_84 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   have maxLeTotalMem : ∀ P, aeval finiteIndexInProof P = 0 ↔ ∀ x ∈ X, eval x P = 0 := fun P => by
     rw [← gp, ← ev]
     exact Subtype.ext_iff
-  obtain ⟨w, mapDomainEqDegree, hw⟩ := (h σ).2 k K W N hN X finiteIndexInProof cut maxLeTotalMem evalEqSuccAbove lv ⟨IntermediateField.inclusion le'⟩
+  obtain ⟨w, argumentInProof_483, hw⟩ := (h σ).2 k K W N hN X finiteIndexInProof cut maxLeTotalMem evalEqSuccAbove lv ⟨IntermediateField.inclusion le'⟩
   obtain ⟨a, b, a1, b1Impl, e⟩ := hw (IntermediateField.inclusion le')
   obtain ⟨n, z, D, m, g, tb, argumentInProof_167, m0, hMem_34, r⟩ := lv
   refine ⟨L, _, _, ξ, a, b, W, gp, a1, b1Impl, ?_, ne, n, z, D, m, g, tb, argumentInProof_167, m0, hMem_34.trans (h σ).1, r⟩
-  have q := congrArg IntermediateField.lift mapDomainEqDegree
+  have q := congrArg IntermediateField.lift argumentInProof_483
   rw [IntermediateField.lift_adjoin, IntermediateField.lift_top, ← Set.range_comp] at q
   refine q.symm.trans (congrArg (fun x => adjoin k (range x)) (funext fun i => ?_))
   rw [← ev, ← ev]

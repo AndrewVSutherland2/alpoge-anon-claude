@@ -19,7 +19,7 @@ theorem addGtValuationCondition (E : Ext) (h0 : submoduleField) (wt : kroneckerM
     ThetaGaloisOrbits.SubNumberFieldCondition_4 (j + 2) (SiegelOptimalBounds.E 1 R₀) g r M fun _ T' O => ValuationCondition_3 M T' O := by
   obtain ⟨cc, mapMapEvalEq, rc⟩ := rc
   obtain ⟨_, _, valuationLtOne, -⟩ := l.2.1 g (.inl rfl)
-  have submoduleInProof_8 := E.b.2.2.2.2.1 g r M _ _ valuationLtOne
+  have argumentInProof_510 := E.b.2.2.2.2.1 g r M _ _ valuationLtOne
   have M0 := valuationLtOne.maxIdentity.1
   obtain ⟨q, eq⟩ : ∃ q, Fintype.card (elimAddCases g r M) ^ 2 = q := ⟨_, rfl⟩
   have hq := eq.le
@@ -95,18 +95,18 @@ theorem addGtValuationCondition (E : Ext) (h0 : submoduleField) (wt : kroneckerM
       ((add_le_add_left (addBound_387 y0Impl (by linarith) SubmoduleMatrixCondition_2 q0 (Nat.cast_pos.2 n0) n1 hy ?_) _).trans (by linarith))
     · rintro O ⟨p, hp, vp⟩ ⟨⟨mv, genIdentity, hQ⟩, valuationInProof_88⟩
       refine or_iff_not_imp_left.2 fun oneLtValuation => or_iff_not_imp_left.2 fun closedBallMembership => ?_
-      obtain ⟨π, isUnitInProof_122, argumentInProof_406, primrecSucc⟩ := valuationIdentity_110 k hp.ne_zero vp
+      obtain ⟨π, isUnitInProof_122, argumentInProof_406, argumentInProof_497⟩ := valuationIdentity_110 k hp.ne_zero vp
       have v0 : O.valuation (π : ℂ) ≠ 0 := (map_ne_zero _).2 fun x => argumentInProof_406 (Subtype.ext x)
       have toAffinePoint : ∀ o, ∃ s, co M T' (o, s) ≠ 0 ∧ ∀ s', O.valuation (co M T' (o, s')) ≤ O.valuation (co M T' (o, s)) :=
         fun o => by
-          obtain ⟨s₀, h₀⟩ := (submoduleInProof_8.off T' hT'.1).2 o
+          obtain ⟨s₀, h₀⟩ := (argumentInProof_510.off T' hT'.1).2 o
           have : Nonempty (toLexInProof g M) := ⟨s₀⟩
           obtain ⟨s, h⟩ := Finite.exists_max fun s => O.valuation (co M T' (o, s))
           exact ⟨s, fun z => h₀ (by simpa [z] using h s₀), h⟩
       choose s s0 hs using toAffinePoint
       have ne : ∀ o o', y' ((o, s o), (o', s o')) ≠ 0 := fun o o' z =>
         div_ne_zero (s0 o) (s0 o') ((hT'.2.2 ((o, s o), (o', s o'))).symm.trans (congrArg Subtype.val z))
-      choose a ha using fun m => primrecSucc (y' (isIntegrallyClosedMvPolynomial s m)) (ne _ _)
+      choose a ha using fun m => argumentInProof_497 (y' (isIntegrallyClosedMvPolynomial s m)) (ne _ _)
       have ha' := ha
       simp only [hT'.2.2] at ha'
       refine ⟨s, a, fun m => abs_le.2 ⟨le_of_not_gt fun x => closedBallMembership ⟨_, ne none (some m), π, isUnitInProof_122, ?_⟩,
@@ -144,7 +144,7 @@ theorem addGtValuationCondition (E : Ext) (h0 : submoduleField) (wt : kroneckerM
   obtain ⟨-, -, b3Impl, -, π, -, pointSubmoduleLePow, phiInProof⟩ := b
   have no := hQ.resolve_right (notValuationLeAntisymm b3Impl ((map_ne_zero _).2 fun x => pointSubmoduleLePow (Subtype.ext x)) phiInProof (𝔲.smul_mem _ hk) (idealSpanIdentity_22 a))
   exact prodLeProdPowLePowLeftLe ((rc 𝔲 T₁ T₁' K z z' hu p p').2.resolve_right fun x => subringInProof_24 (nilToSubmodule E hu l2Impl (submoduleSpanInProof_22 ha) hT'.1 w' x))
-    (fun _ x => ⟨x.1, x.2, .inl fun o => no (submoduleSubmoduleMembership_2 E (fun γ h => ((submoduleInProof_8.mem γ).1 h).1) hT'.1
+    (fun _ x => ⟨x.1, x.2, .inl fun o => no (submoduleSubmoduleMembership_2 E (fun γ h => ((argumentInProof_510.mem γ).1 h).1) hT'.1
       ⟨w.1, integralBoundBound_2 (matrixBound_15 E l2Impl) w.2⟩ ⟨w'.1, integralBoundBound_2 (matrixBound_15 E l2Impl) w'.2⟩ o)⟩) le_rfl
 end OptimalSubvarieties.EffectiveLieBounds
 end
@@ -206,7 +206,7 @@ theorem existsSubNumberField (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (
   obtain ⟨S, hS, idealMvPowerSeries_4⟩ := logLeFinrank hLe_70 y₀ dg
   have hh' := hh.trans (mul_le_mul_of_nonneg_left (add_le_add_left
     (heightIdentity_5 h0 σ₁ hT.2.2 (fun i => congrFun e₁ i) (hq g le_rfl)) 1) (zero_le_one.trans E1Impl))
-  have evalEqZero_3 : ∀ {O σ}, IsAlgebraicValuationCondition O σ → O.valuation (M : ℂ) = 1 → (rtImpl (OptimalSubvarieties.co M T') = fun i => σ (rtImpl (OptimalSubvarieties.co M T) i)) →
+  have argumentInProof_464 : ∀ {O σ}, IsAlgebraicValuationCondition O σ → O.valuation (M : ℂ) = 1 → (rtImpl (OptimalSubvarieties.co M T') = fun i => σ (rtImpl (OptimalSubvarieties.co M T) i)) →
       σ.symm (ThetaGaloisOrbits.mvPolynomialInProof_7 M) = ThetaGaloisOrbits.mvPolynomialInProof_7 M ∧ ∀ i, σ.symm (rtImpl (OptimalSubvarieties.co M T') i) = rtImpl (OptimalSubvarieties.co M T) i := fun i v e =>
     ⟨mvPolynomialIdentity_120 (surjectiveIsAlgebraic i) M0 h8Impl v, fun j => by rw [e, RingEquiv.symm_apply_apply]⟩
   refine prodLeProdPowLePowLeftLe (submoduleCard_10 wt S (fun s O => O.valuation (M : ℂ) = 1 ∧ ∃ σ, IsAlgebraicValuationCondition O σ ∧
@@ -215,7 +215,7 @@ theorem existsSubNumberField (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (
   · have := valueNonneg_2 y₀
     positivity
   · rintro O₂ ⟨v₂, σ₂, i₂, e₂, s₂⟩
-    obtain ⟨z₂, r₂⟩ := evalEqZero_3 i₂ v₂ e₂
+    obtain ⟨z₂, r₂⟩ := argumentInProof_464 i₂ v₂ e₂
     obtain ⟨imageInProof_22, -, -, cjImpl⟩ := gc a r M M0 (ih a elimMono).2 σ₂.symm (mvPolynomialIdentity_72 M0 z₂) T₀ h₀.1
     have polynomialEqMvPolynomial : ∀ i, rtImpl (OptimalSubvarieties.co M imageInProof_22) i = σ₂.symm (y₀ i) := fun i => by rw [mulDivMulLeftEq cjImpl.2.2, colIdentityIdentity_3, h₀.2.2]
     obtain ⟨K, submoduleZMod_8, hXIdentity_3, addSubmonoidInProof_2, toAffinePoint_10⟩ := pairEqBase k _ (Sum.elim (fun i => (y₀ i : ℂ)) fun i => σ₂.symm (y₀ i))
@@ -246,7 +246,7 @@ theorem existsSubNumberField (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (
     refine ⟨_, idealMvPowerSeries_4 (σ.symm.trans σ₁) fun b hb => ?_, v, σ, i, e, fun _ => rfl⟩
     have := intermediateFieldAdjoin_4 σ.symm σ₁.symm (by
       rintro _ (rfl | ⟨j, rfl⟩)
-      exacts [(evalEqZero_3 i v e).1.trans (evalEqZero_3 i₁ v₁ e₁).1.symm, ((evalEqZero_3 i v e).2 j).trans ((evalEqZero_3 i₁ v₁ e₁).2 j).symm]) b hb
+      exacts [(argumentInProof_464 i v e).1.trans (argumentInProof_464 i₁ v₁ e₁).1.symm, ((argumentInProof_464 i v e).2 j).trans ((argumentInProof_464 i₁ v₁ e₁).2 j).symm]) b hb
     simp [this]
 theorem addGtTrue (E : Ext) (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (argumentInProof_168 : ThetaGaloisOrbits.NumberFieldValuationSubringCondition_2) (hCardBound_3 : LieCondition) (rc : ThetaGaloisOrbits.ContainsSpecialLinearValuation) (fractionRingAlgebraMap : ThetaGaloisOrbits.ContainsSpecialLinearNumberField_2) (d1 : ThetaGaloisOrbits.ContainsSpecialLinearSubCondition_2)
     (d2 : ThetaGaloisOrbits.ElimCardContainsSpecialLinear_2) {M R : ℕ} (hR : SiegelOptimalBounds.IsLarge R) (hr : r ≤ R) (hM : M ≤ R) (g : ℕ) : g ≤ R →

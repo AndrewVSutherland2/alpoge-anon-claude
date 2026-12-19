@@ -45,7 +45,7 @@ theorem subZeroLattice (hm : totalRank L = 1) {x : L2Filtration L} {r : ℝ} (h 
   exact this.trans (h.filterLeB hr hm.le)
 end Lattice
 
-section SampleClassTuple
+section Auxiliary
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y : M.F} {ρ : ℕ}
 
 theorem lowCeilLe (h : BinaryForms.IsIntegerStepWithin y ρ) (n : ℕ) : BinaryForms.IsIntegerStepWithin (y.truncate n) n := by
@@ -73,7 +73,7 @@ theorem inlBoundOnePos {r : ℝ} (h : y.LowStepFtopData r) {θ : ℝ} (hθ : θ 
 theorem mapTopMapBot {A : GaussianGeometry K} {y : A.M.F} (h : BinaryForms.IsIntegerStepWithin y ρ) (g : renamingGroup MixedAlphabetIndex) : BinaryForms.IsIntegerStepWithin (A.actFiltration g y) ρ :=
   ⟨fun a => congrArg ((A.act.hom g).app Unit) (h.1 a), (congrArg _ h.2.1).trans (SubmoduleSystem.Hom.appEqTop _),
     (congrArg _ h.2.2).trans (SubmoduleSystem.Hom.appEqBot _)⟩
-end SampleClassTuple
+end Auxiliary
 
 section HyperbolicUniformPointsCondition
 variable {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {y z : A.M.F}

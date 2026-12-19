@@ -115,7 +115,7 @@ theorem inlBound (hA : NumberFieldAlgebraMapCondition d C) (h : IsRat d y R B) {
   have d₂ := L2Filtration.distLeMul (θ := θ) hδ y
   rw [hm, Real.sqrt_one, mul_one, dist_comm] at d₂
   rw [abs_neg, abs_of_nonneg hθ.1] at d₁
-  have isOpenMemTarget := (dist_triangle _ _ y).trans (add_le_add d₁.le d₂)
+  have argumentInProof_479 := (dist_triangle _ _ y).trans (add_le_add d₁.le d₂)
   refine ⟨_, (h.fin.inlBound θ hδ).natAbsInProof _, ⟨fun a => ?_, ?_, fun a ha => ?_⟩,
     (natAbsIdentity_5 _ _).trans_le (hD.trans h.ht), by linarith [hθ.2],
     (distBound_311 _ y h.mean).trans (by linarith [hθ.2])⟩

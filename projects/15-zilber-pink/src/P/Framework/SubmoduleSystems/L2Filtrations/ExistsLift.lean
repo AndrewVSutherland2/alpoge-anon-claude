@@ -61,9 +61,9 @@ def eNNRealOfReal_3 (x : submonoidEnd_2 Λ M) (ε : ℝ) : ℝ≥0∞ :=
 omit [Infinite K] in
 theorem adjoinEqPow (x : submonoidEnd_2 Λ M) : ringHomEqSupport x = ⨆ ε ∈ Set.Ioi (0 : ℝ), eNNRealOfReal_3 x ε := rfl
 
-theorem eNNRealBound_31 {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : SaturatedFamily M} {h : 𝔟.HasFiniteDegree} {ε : ℝ} (isOpenMemTarget : rankDistance x (gen Λ f 𝔟 h) ≤ ε) :
+theorem eNNRealBound_31 {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : SaturatedFamily M} {h : 𝔟.HasFiniteDegree} {ε : ℝ} (argumentInProof_479 : rankDistance x (gen Λ f 𝔟 h) ≤ ε) :
     eNNRealOfReal_3 x ε ≤ ENNReal.ofReal (𝔟.degree / Λ.Q f) := by
-  unfold eNNRealOfReal_3; exact iInf₂_le_of_le f 𝔟 (iInf_le_of_le ((genIff h).2 isOpenMemTarget) le_rfl)
+  unfold eNNRealOfReal_3; exact iInf₂_le_of_le f 𝔟 (iInf_le_of_le ((genIff h).2 argumentInProof_479) le_rfl)
 
 theorem genLeENNReal (f : ℕ) (𝔟 : SaturatedFamily M) (h : 𝔟.HasFiniteDegree) : ringHomEqSupport (gen Λ f 𝔟 h) ≤ ENNReal.ofReal (𝔟.degree / Λ.Q f) := by
   rw [adjoinEqPow]; exact iSup₂_le fun ε hε => eNNRealBound_31 ((valueEqZero_30 _).le.trans (le_of_lt hε))

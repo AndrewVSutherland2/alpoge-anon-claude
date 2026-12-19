@@ -36,18 +36,18 @@ theorem arithmeticLeRfl_4 : SubringArithmeticCondition_7 := by
       d.D u ≤ ncardCard v * (c * (D₁ + D₂ + s.lam ^ (3 * 1 + 2))) ∧ dist u (ncardCard v • c • w) ≤ 2 ∧ |u.firstMoment| ≤ 2 := by
     intro v
     have hvImpl : (ncardCard v : ℝ) ≤ 1 := by unfold ncardCard; split_ifs <;> norm_num
-    obtain ⟨u, fin, cellInProof, hD, isOpenMemTarget, mean⟩ := (hz.smul hA (ncardCard v)).inlBound hA one_pos
+    obtain ⟨u, fin, cellInProof, hD, argumentInProof_479, mean⟩ := (hz.smul hA (ncardCard v)).inlBound hA one_pos
       (R' := R) (by
         refine le_trans ?_ (Nat.le_ceil _)
         have : 0 ≤ (c : ℝ) * (Arithmetic.ScaleRegime.sumIffAeval s + 1 + (Arithmetic.ScaleRegime.sumIffAeval s + 1) + 1) := by positivity
         nlinarith [(ncardCard v).2])
-    exact ⟨u, fin, cellInProof, hD, by simpa using isOpenMemTarget, by simpa using mean⟩
-  choose u fin cellInProof hD isOpenMemTarget mean using round
+    exact ⟨u, fin, cellInProof, hD, by simpa using argumentInProof_479, by simpa using mean⟩
+  choose u fin cellInProof hD argumentInProof_479 mean using round
   have spanUniv_33 : ∀ v, (ncardCard v • U.g v • c • w).firstMoment = 0 := fun v => by
     rw [L2Filtration.mulIdentity_2, (actIndEq _ _).2, hz.mean, mul_zero]
   have valuationAlgebraMap_5 : ∀ v, dist (U.g v • u v) (ncardCard v • U.g v • c • w) ≤ 2 := fun v => by
     rw [← smul_comm (U.g v) (ncardCard v), _root_.dist_smul]
-    exact isOpenMemTarget v
+    exact argumentInProof_479 v
   refine ⟨fun v => U.g v • c • w, fun v => U.g v • u v, R, radius (c • w), ?_, fun v => ⟨(fin v).valuationStrictBound _,
     supportMonomialIff.1 ((stepCondition_3 (U.g v)).2 (cellInProof v)), by rw [(actIndEq _ _).2]; exact mean v, by rw [radius, radius, ← _root_.dist_smul (U.g v) (c • w) 0, valueEqZero_4], valuationAlgebraMap_5 v,
     (distBound_2 (subEqOne A) _ (spanUniv_33 v)).1.trans (valuationAlgebraMap_5 v)⟩, ?_, ?_⟩

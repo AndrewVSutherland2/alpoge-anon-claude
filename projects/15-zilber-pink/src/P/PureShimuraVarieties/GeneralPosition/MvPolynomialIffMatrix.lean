@@ -87,10 +87,10 @@ theorem fullEqSingle (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRang
   refine ⟨PP.card + (B * A ^ 2 + 4 + 1) * K, {y | ∃ P ∈ PP, D.KillingFormToSubmoduleCondition P c y}, re, fun y ⟨P, hP, hr⟩ U X tiImpl de => ?_⟩
   obtain ⟨v, hvImpl, idealSpan⟩ := leCiSupBddAboveRangeLe P U y X hr tiImpl.1 de
   obtain ⟨y₁, w, fullEqSingle⟩ := t1 D t U y X v pt tiImpl.1 ⟨de.1, idealSpan⟩
-  choose Q countableAlgebraicNumbers hQ using fun P' => t3Impl P P' y U X (B * (A * X ^ 2) ^ 2) hr tiImpl de
+  choose Q argumentInProof_456 hQ using fun P' => t3Impl P P' y U X (B * (A * X ^ 2) ^ 2) hr tiImpl de
   have tr := hB v (A * X ^ 2) fun p q => by
     exact_mod_cast (hvImpl p q).trans (mul_le_mul_of_nonneg_right (hA P hP) (by positivity))
-  refine ⟨y₁, w, _, fullEqSingle, PP.biUnion Q, (Finset.card_biUnion_le_card_mul _ _ _ fun P' h => (countableAlgebraicNumbers P').trans
+  refine ⟨y₁, w, _, fullEqSingle, PP.biUnion Q, (Finset.card_biUnion_le_card_mul _ _ _ fun P' h => (argumentInProof_456 P').trans
     (Nat.pow_le_pow_right (by omega) (hK P hP P' h))).trans (CountGeneralPositionCondition.finrankLeNcard le_rfl), fun σ u mk => ?_⟩
   obtain ⟨t', x, u', a1, a2, a3, a4Impl⟩ := t2 D _ σ y u U _ y₁ mk tiImpl w fullEqSingle
   obtain ⟨δ, hδ, P', hP', r'⟩ := re x a1.1

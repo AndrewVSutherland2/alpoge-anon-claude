@@ -174,7 +174,7 @@ end
 def subringPadicAlgCl (D : Dt) {p : ℕ} (v : MatrixSubmoduleArithmeticAction p) (x : MatrixMvPolynomialCondition D.n ℝ) (δ : FlipCondition D.n ℚ) : Prop := (∃ d, d.Coprime p ∧ DenEqvCondition D D d δ) ∧ matrixInProof_3.algebraicIndependentEqZero δ x = x ∧
   ∃ wt : ℂ → ℤ, (∀ z b, matrixInProof_3.idealEqFinrank δ *ᵥ z = b • z → ad D.L ℂ (I • comapIdentity x) *ᵥ z = (wt b : ℂ) • z) ∧
     ∀ b ∈ rtImpl δ, (∀ ε : ℝ, 0 < ε → ∃ q : ℚ, v.ν (b - q) < ε) ∧ ∀ b' ∈ rtImpl δ, v.ν (b - b') < 1 → wt b = wt b'
-theorem idealMemAdjoin (c : D.FiniteDimensionalStarCondition x) {N p : ℕ} (totalDegreeIffEval : D.MatrixSubmoduleCondition (D.subDep x) N) (v : MatrixSubmoduleArithmeticAction p) (mulVecAddMulVecSmul : ¬ p ∣ 6) (filterIdentity : ¬ (p : ℤ) ∣ N * (killingMatrix D.L ℤ).det)
+theorem idealMemAdjoin (c : D.FiniteDimensionalStarCondition x) {N p : ℕ} (argumentInProof_518 : D.MatrixSubmoduleCondition (D.subDep x) N) (v : MatrixSubmoduleArithmeticAction p) (mulVecAddMulVecSmul : ¬ p ∣ 6) (filterIdentity : ¬ (p : ℤ) ∣ N * (killingMatrix D.L ℤ).det)
     (K : Top.dualNumber) [FiniteDimensional ℚ K] [IsGalois ℚ K] (matrixInProof_172 : I ∈ K) (cardBound_4 : ∀ i, comapIdentity x i ∈ K) (o : SpecialPointFrobenius.One v K) :
     ∃ δ, subringPadicAlgCl D v x δ := by
   classical
@@ -192,7 +192,7 @@ theorem idealMemAdjoin (c : D.FiniteDimensionalStarCondition x) {N p : ℕ} (tot
   obtain ⟨g, g1, g2, continuousLinearMapInProof⟩ := t a a.2 a0
   rw [List.map_map] at continuousLinearMapInProof
   have hi : ∀ σ i, prodMemF x σ i ∈ subringInProof_3 v.sumLeMul := fun σ i => by
-    have := mapIsIntegralIntMapMulLe v (isIntegralDet_3 c totalDegreeIffEval σ i)
+    have := mapIsIntegralIntMapMulLe v (isIntegralDet_3 c argumentInProof_518 σ i)
     rwa [← Int.cast_natCast, ← Int.cast_mul, map_mul, mvPolynomialIdentity v.sumLeMul v.hp.1 (SpecialPointFrobenius.valuationLePow_4 v) filterIdentity, one_mul] at this
   have t2 : (2 : ℂ)⁻¹ ∈ subringInProof_3 v.sumLeMul := (map_inv₀ v.ν 2).trans_le (by rw [primrecGtUnpair, inv_one])
   have a4Impl : ∀ τ, (s τ a)⁻¹ ∈ subringInProof_3 v.sumLeMul := fun τ => (map_inv₀ v.ν _).trans_le (by rw [a3, inv_one])

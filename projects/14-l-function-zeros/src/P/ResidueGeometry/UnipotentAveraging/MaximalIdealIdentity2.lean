@@ -27,8 +27,8 @@ theorem aevalIdentity_8 {j : ℕ} (hj : j < n) (a' : ℕ) :
   set q' := s.powAddTwo n C₀ (ex n (j + 1) + 1)
   set e := s.erImpl (b + a' + 3)
   have hl := hs.lamStrictBound
-  obtain ⟨l, y, hy, algebraMapGt⟩ := h 𝒮
-  obtain ⟨yo, hyo⟩ := existsEpsilonMono algebraMapGt
+  obtain ⟨l, y, hy, argumentInProof_449⟩ := h 𝒮
+  obtain ⟨yo, hyo⟩ := existsEpsilonMono argumentInProof_449
   obtain ⟨l', hl'⟩ := mDistinct q' (coordIndex q l)
   obtain ⟨B, hBX, matrixInProof_88⟩ := jStrictBound (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ _) hl'
   have hu : IsUniformLocal (pairVariables (coordVar q l) (coordVar q' l')) :=
@@ -36,12 +36,12 @@ theorem aevalIdentity_8 {j : ℕ} (hj : j < n) (a' : ℕ) :
   obtain ⟨hX, hX', hi⟩ := indepIff.1 hu
   have hW : IsUniformLocal (mvPolynomialPolynomial_2 (coordVar q l) (lieLeNorm (coordVar q' l'))) :=
     indepEquiv hX (hi.mono (fun _ _ e => e) fun _ _ e => by simp only [lieLeNorm, e])
-  obtain ⟨w, hw, isOpenMemTarget⟩ := rangeInProof_117 𝒮 (coordVar q' l') (mvPolynomialPolynomial_2 (coordVar q l) (lieLeNorm (coordVar q' l'))) y
+  obtain ⟨w, hw, argumentInProof_479⟩ := rangeInProof_117 𝒮 (coordVar q' l') (mvPolynomialPolynomial_2 (coordVar q l) (lieLeNorm (coordVar q' l'))) y
     (fun p => yo p (coordVar q l)) hX'.1 hW (small _ (sumLeCard n j)) hy
   have hcop := hcop 𝒮 w _ _ (fun p => projFixedByStabilizer (coordVar q' l') (s.tPowNNReal r • yo p (coordVar q l) ⊞₂
     s.lamIdentity • entropyFiltration (𝒮 p).W (mvPolynomialPolynomial_2 (coordVar q l) (lieLeNorm (coordVar q' l')))))
     hw le_rfl (by linarith [hs.powBoundInProof_72])
-  refine ⟨l', w, hw, ((hyo.depGt isOpenMemTarget).depGt hcop).mono ?_ fun p hp => ?_⟩
+  refine ⟨l', w, hw, ((hyo.depGt argumentInProof_479).depGt hcop).mono ?_ fun p hp => ?_⟩
   · linarith [hs.powLePowOfLeOneInvPosLe (show a' + 1 ≤ b + a' + 3 + r by omega), hs.addBound_26 a', hs.valuePos_4 (a' + 1),
       hs.powLePowOfLeOneInvPosLe_2 (show 1 ≤ 4 by omega)]
   obtain ⟨⟨⟨hsh, hLogEmbeddingIdentity, valueEqZero_14⟩, mulIdentity_9⟩, hpr⟩ := hp
@@ -78,7 +78,7 @@ theorem castAddEqV {j : ℕ} (hj : j < n) (a' : ℕ) :
   set q' := s.powAddTwo n C₀ (ex n (j + 1) + 1)
   set a := b + a' + 3
   have hl := hs.lamStrictBound
-  obtain ⟨l, y, hy, algebraMapGt⟩ := h3 𝒮
+  obtain ⟨l, y, hy, argumentInProof_449⟩ := h3 𝒮
   obtain ⟨l₂, hl₂⟩ := mDistinct (s.powAddTwo n C₀ 1) (coordIndex q' l)
   obtain ⟨B, rfl, rfl⟩ := jStrictBound (s.leAddLeftLamIdentityLe n C₀ _) (s.leAddLeftLamIdentityLe n C₀ 1) hl₂
   obtain ⟨G, hG, subgroupInProof_125⟩ := hslImpl 𝒮 (lieLeNorm B.Y) (elimSym_2 1 B.naturalInProof_2 le_rfl) fun ω =>
@@ -100,9 +100,9 @@ theorem castAddEqV {j : ℕ} (hj : j < n) (a' : ℕ) :
         radius (polynomialIff (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z.1))) ≤ s.erImpl b * s.lam →
         ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.submoduleZMod_5) → dist (projFixedByStabilizer B.submoduleZMod_5 (boxTranslateCombination (toNNRealSubmodule_3 s.subringMembership s.lam) B z.1)) ((𝒮 p).T.q j E) ≤
           s.erImpl (a' + 1) * s.lam) :=
-    algebraMapGt.mono le_rfl fun p ⟨yh, mid, isOpenMemTarget⟩ => by
+    argumentInProof_449.mono le_rfl fun p ⟨yh, mid, argumentInProof_479⟩ => by
       obtain ⟨z, subringInProof_8, nz, fin⟩ := h4 p (𝒮 p).W (𝒮 p).T j hj B _ yh mid
-      exact ⟨⟨z, subringInProof_8⟩, ⟨yh, isOpenMemTarget, nz⟩, fin⟩
+      exact ⟨⟨z, subringInProof_8⟩, ⟨yh, argumentInProof_479, nz⟩, fin⟩
   have : ∀ p : submoduleInProof_12 C₀ s.J, Nonempty {z : (𝒮 p).W.M.F // IsFixedByStabilizer (pairVariables B.X B.Y) z} :=
     fun _ => ⟨⟨0, submoduleMatrix_12 _⟩⟩
   obtain ⟨valueNonpos, hzo⟩ := existsEpsilonMono hQ
@@ -168,7 +168,7 @@ theorem maximalIdealIdentity_2 {j : ℕ} (hj : j < n) (a' : ℕ) :
   rw [hV'] at hlift'
   choose E₀ distInProof_12 hd using fun p : submoduleInProof_12 C₀ s.J =>
     hloc p (𝒮 p).W (𝒮 p).T j hj (coordVar q' l') V hX hi elimSym_2 hV
-  obtain ⟨w, hw, isOpenMemTarget⟩ := rangeInProof_117 𝒮 V (mvPolynomialPolynomial_2 (coordVar q' l') V) (g • y)
+  obtain ⟨w, hw, argumentInProof_479⟩ := rangeInProof_117 𝒮 V (mvPolynomialPolynomial_2 (coordVar q' l') V) (g • y)
     (fun p => (𝒮 p).T.q j (E₀ p)) elimSym_2.1
     (indepEquiv hX hi) (small _ (sumLeCard n (j + 1))) (hy.g hA g)
   set k := (s.lam⁻¹).toNNReal
@@ -177,7 +177,7 @@ theorem maximalIdealIdentity_2 {j : ℕ} (hj : j < n) (a' : ℕ) :
     (by rw [NNReal.coe_mul, hk, hs.lamIdentity, NNReal.coe_one, inv_mul_cancel₀ hl.ne'])
   have lift : RedAlgebraMapMapAlgebraMapOnFunData 𝒮 (s.erImpl (a' + 2 + r) + 2 * s.tiImpl 1)
       (s.erImpl (a' + 2) + 3 * s.tiImpl 1 + s.erImpl (a' + 1)) (k • w)
-      (fun p => (𝒮 p).T.G (j + 1)) V := (hlift'.depGt isOpenMemTarget).mono le_rfl fun p ⟨h₁, h₂⟩ E hE => by
+      (fun p => (𝒮 p).T.G (j + 1)) V := (hlift'.depGt argumentInProof_479).mono le_rfl fun p ⟨h₁, h₂⟩ E hE => by
     have e₁ : (𝒮 p).evalEqZero_2 ((𝒮 p).T.G (j + 1) E) = k • (𝒮 p).evalEqZero_2 (s.lamIdentity • (𝒮 p).T.G (j + 1) E) := by
       rw [LamDenseIsDenseLamData.isometryDistEqEq, smul_smul, argumentInProof_398, one_smul]
     rw [ArithmeticGaussianGeometry.resIdentity, e₁, RadialMetricAction.distIdentity, hk, inv_mul_le_iff₀ hl]

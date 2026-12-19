@@ -64,7 +64,7 @@ theorem submonoidEndBound_9 {Δ Γ Θ : Type} [Fintype Γ] [AddCommGroup Γ] {T 
   have hTT : ∀ {carrierInProof : Type} {Z : MixedSampleSpace → carrierInProof} {u : W.M.F}, IsDeterminedBy Z T → IsFixedByStabilizer Z u → IsFixedByStabilizer T u := fun hZImpl h => h.mono hZImpl
   have traceEqZero := hR.eqv.aevalEqU locInProof_63
   have notBallCountable := hR.isCentered _ locInProof_63
-  have existsNumberFieldFinrank := hR.isCentered _ hL
+  have argumentInProof_468 := hR.isCentered _ hL
   have e1 : x L ⊞₂ R (fun ω => L ω + -A ω) = x A ⊞₂ R (fun ω => L ω + -A ω) := by
     have h := hle A (fun ω => L ω + -A ω) hAddEqIndepIff.swap
     have hsum : (fun ω => A ω + (L ω + -A ω)) = L := funext fun ω => by abel
@@ -83,7 +83,7 @@ theorem submonoidEndBound_9 {Δ Γ Θ : Type} [Fintype Γ] [AddCommGroup Γ] {T 
     rw [← (distIdentity_3 hIndepEqMono.symm hz' submoduleMatrix_225 (hfix (hV (hx.eqv.aevalEqU hA)) (hSubmoduleMatrixEqMono_6 traceEqZero)) (hV (hR.eqv.aevalEqU hA))).2,
       boxMidIdentityEq (x A), ← (distIdentity_3 hAddEqIndepIff.pEqZero notBallCountable traceEqZero (hx.eqv.aevalEqU hA) (hR.eqv.aevalEqU hA)).2,
       boxMidIdentityEq (x A) (R A), (distIdentity_3 hAddEqIndepIff.pEqZero notBallCountable traceEqZero (hR.eqv.aevalEqU hA) (hx.eqv.aevalEqU hA)).2, ← e2,
-      ← (distIdentity_3 hCoeffMemL.symm existsNumberFieldFinrank (hR.eqv.aevalEqU hL) (hR.eqv.aevalEqU hA) (hx.eqv.aevalEqU hA)).2,
+      ← (distIdentity_3 hCoeffMemL.symm argumentInProof_468 (hR.eqv.aevalEqU hL) (hR.eqv.aevalEqU hA) (hx.eqv.aevalEqU hA)).2,
       (distIdentity_3 hIndepEqMono.symm hz' submoduleMatrix_225 (hVMemL (hR.eqv.aevalEqU hL)) (hV (hfix (hR.eqv.aevalEqU hA) (hx.eqv.aevalEqU hA)))).2,
       boxMidIdentityEq (z' ⊞₂ R L), boxMidIdentityEq (R A) (x A)]
   have hu : IsFixedByStabilizer T (z' ⊞₂ R L) := hfix (hTT logInProof_158 submoduleMatrix_225) (hTT hLogBound_47 (hR.eqv.aevalEqU hL))

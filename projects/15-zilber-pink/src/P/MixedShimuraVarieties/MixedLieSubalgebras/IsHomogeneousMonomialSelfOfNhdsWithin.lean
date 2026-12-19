@@ -89,7 +89,7 @@ include G l b finrankIdentity_2 hg ms hΓ
 theorem idealEqLog {S : Set (Pt (g + r))} (h : D.EncArrTopEncData S N) {q : Pt (g + r)} (hq : q ∈ S) : ∃ δ ∈ Γ, ∃ H ∈ box (g + r) ((N + 2) ^ e), ∃ y,
     baseVarInProof δ ∧ MorGtSubringCondition y ∧ y ∈ mvPolynomialEqAdjoin H ∧ MvPolynomialTotalDegreeCondition_2 Empty ((4 * ((g + r) * (g + r)) + 1) * 2) (existsMvPolynomialIdeal fun x => (H x : ℂ)) ∧
       IdealIndRenameBindData (co M q) (co M (arithmeticActionImpl δ⁻¹.1 y)) ∧ S = fixedFieldMemIcc (subgroupInProof_5 g r M) (arithmeticActionImpl δ⁻¹.1 '' mvPolynomialEqAdjoin H) := by
-  have submoduleInProof_8 := b.extInProof_2 g r M c 𝒯 hg
+  have argumentInProof_510 := b.extInProof_2 g r M c 𝒯 hg
   obtain ⟨𝔥, T, a₀, z, rfl⟩ := h
   obtain ⟨ε, e1, x, hx, rfl⟩ := hq
   have a := a₀.submoduleSubmoduleIff.1 hx
@@ -108,7 +108,7 @@ theorem idealEqLog {S : Set (Pt (g + r))} (h : D.EncArrTopEncData S N) {q : Pt (
   refine ⟨δ, hδ, fun x => h x.1 x.2.1 x.2.2, Fintype.mem_piFinset.2 fun x => Finset.mem_Icc.2 (abs_le.1 (by
     exact_mod_cast h1 x.1 x.2.1 x.2.2)), arithmeticActionImpl γ.1 x, i, red, argumentInProof_167.ge ⟨x, yMemSubmoduleSubmodule _ a.1, rfl⟩, dt ▸ integralBound_16 l _ a', ?_, ?_⟩
   · rw [← arithmeticActionIdentity G l hγ (baseVarInProof_3 l i) a.1]
-    exact OptimalSubvarieties.C.mulNeZeroSmulSmul (invNeZeroSmulSmul (((submoduleInProof_8.mem _).1 e1).2 x a.1)) (((submoduleInProof_8.mem _).1 m).2 x a.1)
+    exact OptimalSubvarieties.C.mulNeZeroSmulSmul (invNeZeroSmulSmul (((argumentInProof_510.mem _).1 e1).2 x a.1)) (((argumentInProof_510.mem _).1 m).2 x a.1)
   · rw [argumentInProof_167, Set.image_image, Set.image_congr fun y (h : y ∈ submoduleSubmodule 𝔥 x) => (arithmeticActionIdentity G l hγ (baseVarInProof_3 l i) h.1).symm]
     symm
     refine Set.Subset.antisymm (OptimalSubvarieties.C.equivMulRight G l (fun _ h => h.1) ?_) (OptimalSubvarieties.C.equivMulRight G l ?_ fun y hy =>
@@ -131,7 +131,7 @@ theorem cardBox {δ K w : ℕ} (logLeFinrank : MvPolynomialEmptyCondition g r M 
     (h2 : ∀ p ∈ Q, ∀ q ∈ Q, IdealIndRenameBindData (D.θ p) (D.θ q) → p = q) :
     Q.card ≤ K * (Fintype.card (Ox r → toLexInProof g M) * (Γ.card * (box (g + r) ((N + 2) ^ e)).card)) := by
   classical
-  have submoduleInProof_8 := b.extInProof_2 g r M c 𝒯 hg
+  have argumentInProof_510 := b.extInProof_2 g r M c 𝒯 hg
   choose Z z1Impl z2Impl using OptimalSubvarieties.C.tMembership_3 (g := g) (M := M) D.symm
   have d2 : ∀ o i, ((Z o).β' i).degree ≤ δ := fun o i => (z1Impl o i).trans_le (by omega)
   obtain ⟨n, hn⟩ := OptimalSubvarieties.C.degreeEqN D
@@ -140,7 +140,7 @@ theorem cardBox {δ K w : ℕ} (logLeFinrank : MvPolynomialEmptyCondition g r M 
       arithmeticActionImpl γ⁻¹.1 y ∈ starIdentity_3 D c₀ j s (Z o) ∧ IdealIndRenameBindData (D.θ p) (D.θ (arithmeticActionImpl γ⁻¹.1 y)) := fun ⟨p, hp⟩ => by
     obtain ⟨a1, a2, a3⟩ := h1 p hp
     have m := wSubsetX_2 cl a1
-    choose o ho using (submoduleInProof_8.off p m).2
+    choose o ho using (argumentInProof_510.off p m).2
     obtain ⟨b3Impl, -, -, _, -, b4Impl⟩ := (b.conjInProof_11 g r M c 𝒯 hg 𝔲 D).2 _ p (z2Impl o p m ho)
     obtain ⟨-, -, -, n2Impl⟩ := ((l.extInProof_3 g r).2.2 p m).2.2.2.2.2 𝔲 D.symm
     obtain ⟨q, q1Impl, q2Impl⟩ : ∃ q ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲) p, q ∈ (Z o).Z :=
@@ -165,7 +165,7 @@ theorem cardBox {δ K w : ℕ} (logLeFinrank : MvPolynomialEmptyCondition g r M 
   obtain ⟨β, β', _, f, u, f1, f2⟩ := mvPolynomialIffArithmeticAction_2 D c₀ j s (Z (o p₁)) d1 (d2 _) (basicInProof G l b) hg.maxIdentity.1
     (dvd_trans ⟨2, rfl⟩ hg.maxIdentity.2.1) (baseVarInProof_3 l (k3 p₁))
   have f3Impl := fun p hp => (f2 _ (k4 p).1).2 (by rw [← (hU p hp).1, ← (hU p hp).2.1]; exact frameInProof_7 p)
-  obtain ⟨_, a, T, t1, t2, ⟨t, t3Impl, univPiFinset⟩, ltOfLeOfNeSubAddCancel⟩ := logLeFinrank 𝒬 β (U.image y) f Subtype.val (fun k => ⟨f1 k, fun _ => trivial⟩)
+  obtain ⟨_, a, T, t1, t2, ⟨t, t3Impl, univPiFinset⟩, argumentInProof_482⟩ := logLeFinrank 𝒬 β (U.image y) f Subtype.val (fun k => ⟨f1 k, fun _ => trivial⟩)
     (fun P => (q1Impl P.1 P.2).trans d3) (Finset.forall_mem_image.2 fun p hp => ⟨k4 p, (f3Impl p hp).1,
       fun d P => (q2Impl d _ (k4 p).1).2 (by rw [← (hU p hp).2.2]; exact (k5 p).2) P.1 P.2⟩) (by
       rwa [Finset.card_image_of_injOn fun p hp p' hp' e => Subtype.ext (h2 _ p.2 _ p'.2 (OptimalSubvarieties.C.mulNeZeroSmulSmul (frameInProof_21 p) (by
@@ -176,7 +176,7 @@ theorem cardBox {δ K w : ℕ} (logLeFinrank : MvPolynomialEmptyCondition g r M 
     (analyticOnNhdGtEval (compOfEqDifferentiableAtGt b t1 M) (u k) 0 (mem_ball_self one_pos)).continuousAt.eventually_ne (y := 0)
       (show eval (co M (T 0)) (u k) ≠ 0 by rw [t2]; exact (f3Impl p hp).2 k)] with t a1 a2
   have m := t1.2 t a1
-  obtain ⟨a3, d, a4Impl⟩ := ltOfLeOfNeSubAddCancel t a1
+  obtain ⟨a3, d, a4Impl⟩ := argumentInProof_482 t a1
   have := arithmeticActionIdentity_2 G l (baseVarInProof_3 l (k3 p₁)) m
   rw [inv_inv] at this
   exact ⟨_, ⟨(frameInProof_6 p₁).ge (xMembership _ ⟨_, ⟨m, (q2Impl d _ m).1 fun P h => a4Impl ⟨P, h⟩⟩, rfl⟩), (f2 _ m).1 ⟨a3, a2⟩⟩, this⟩

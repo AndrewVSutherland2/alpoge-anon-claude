@@ -105,7 +105,7 @@ theorem sysFull : CanonicalHeightsSubMembership_4 := by
       simpa using IsHomogeneous.prod T.1 X (fun _ => 1) fun i _ => isHomogeneous_X ℂ i, fun y _ => by simp⟩)
     fun y hy => let ⟨T, a, n⟩ := b.model.aevalIdentity_3 y hy; ⟨⟨T, a⟩, n⟩
   obtain ⟨B, e, B1Impl, hB⟩ := intermediateFieldInProof_30 b.differentiableAtGtTop
-  obtain ⟨𝒞, singleMembership, evalEqFderiv, ext⟩ := b.low
+  obtain ⟨𝒞, singleMembership, argumentInProof_463, ext⟩ := b.low
   choose! C hC using fun a ha => (ext a ha).elim fun _ h => existsMatrixFinrank a h.1 h.2
   obtain ⟨C₂, h₂⟩ := (singleMembership.image C).bddAbove
   obtain ⟨C₃, h₃⟩ := sys D c
@@ -120,7 +120,7 @@ theorem sysFull : CanonicalHeightsSubMembership_4 := by
     rw [← mul_div_assoc, le_div_iff₀' (pow_pos (norm_pos_iff.2 (b.model.ne y (yMembership_9 hy))) _)]
     exact mul_le_mul_of_nonneg_right ((pow_le_pow_left₀ (norm_nonneg _) (hB y (yMembership_9 hy)) _).trans (pow_le_pow_right₀
       (one_le_mul_of_one_le_of_one_le B1Impl (one_le_pow₀ (AutomorphicForms.P.logBound_2 y))) T.card_le_univ)) (norm_nonneg _)
-  obtain ⟨γ, g, a, ha, m⟩ := evalEqFderiv y (yMembership_9 hy)
+  obtain ⟨γ, g, a, ha, m⟩ := argumentInProof_463 y (yMembership_9 hy)
   obtain ⟨s, s0, s1, s2⟩ := hC a ha _ m
   have l := (h₂ ⟨a, ha, rfl⟩).trans (le_abs_self C₂)
   have := h₃ _ (yMembership_9 m) γ⁻¹ (subgroupEquiv_2 (inv_mem g))
@@ -141,13 +141,13 @@ theorem arithmeticActionDistinct {M k : ℕ} (isHomogeneousIdentity : ∀ i, D.s
 theorem intermediateFieldSingleMembership (valuationEqMatrix : BaseExpCondition) (cn : BasisAevalIdentityCondition) : ballInProof_2 := by
   intro D κ _ θ 𝒯 k b isHomogeneousIdentity c
   obtain ⟨B, e, B1Impl, hB⟩ := intermediateFieldInProof_30 b.differentiableAtGtTop
-  obtain ⟨𝒞, singleMembership, evalEqFderiv, -⟩ := b.low
+  obtain ⟨𝒞, singleMembership, argumentInProof_463, -⟩ := b.low
   obtain ⟨_, _, grImpl, -⟩ := (cn D).2.2.2.2
   choose C C0 hC using valuationEqMatrix D κ θ 𝒯 b
   choose P hP using fun a => valuationLtOne_3 (C0 a) ((1 + e * 2) * c)
   obtain ⟨E, hE⟩ := (singleMembership.image fun a => C a * (2 * B ^ 2) ^ c * P a).bddAbove
   refine ⟨E, fun y hy => ?_⟩
-  obtain ⟨γ, g, a, ha, m⟩ := evalEqFderiv y hy
+  obtain ⟨γ, g, a, ha, m⟩ := argumentInProof_463 y hy
   refine ⟨γ, g, le_trans ?_ (hE ⟨a, ha, rfl⟩)⟩
   have x := yMembership_9 m
   have i1Impl : ‖θ y‖ ^ 2 * cardEqT D y ^ k = ‖θ (arithmeticAction γ y)‖ ^ 2 * cardEqT D (arithmeticAction γ y) ^ k := by

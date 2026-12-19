@@ -17,7 +17,7 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
   obtain ⟨lt, argumentInProof_406, isUnitInProof_122⟩ := valuationDistinct_7 G pi
   have p0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 G.1.ne_zero
   have rNeEval := (rangeGam T m V p G x I τ c).1 aevalMemSubmodule
-  have valuationSubringValuation : ∀ i, m.z i ∈ T.aevalEqU m.Γ := fun i => (m.full _).2 (Algebra.subset_adjoin ⟨i, rfl⟩)
+  have argumentInProof_521 : ∀ i, m.z i ∈ T.aevalEqU m.Γ := fun i => (m.full _).2 (Algebra.subset_adjoin ⟨i, rfl⟩)
   obtain ⟨ω, hω⟩ : ∃ ω, ω = σ π / π := ⟨_, rfl⟩
   have hOneLtIdentity : ω ∈ V := (aMemAlgebraicClosure V G.1.one_lt (by
     rw [← mul_pow_sub_one G.1.ne_zero, hω, div_pow, ← map_pow, pi, map_neg, map_natCast, div_self (neg_ne_zero.2 p0), mul_one])).1
@@ -42,9 +42,9 @@ theorem colIdentityIntegrableGt_2 (matrixMembership : FinrankValuationConditionC
   simp only [← hu] at evalMemMul
   have hRangeEqZMod : ∀ f ∈ T.aevalEqU A, subringInProof_21 V (τ f) → u f ∈ V := fun f h i => sub_add_cancel (u f) _ ▸ add_mem (matrixMembership_7 (evalMemMul f h i))
     (sum_mem fun d _ => mul_mem (i _) (hS d).1)
-  have z1Impl : ∀ i, m.z i ∈ T.aevalEqU A := fun i a k => valuationSubringValuation i a (le k).1
+  have z1Impl : ∀ i, m.z i ∈ T.aevalEqU A := fun i a k => argumentInProof_521 i a (le k).1
   have z2Impl : ∀ i, subringInProof_21 V (τ (m.z i)) := fun i => integrableGt _ (fMembership_2 (le.trans inf_le_left) (onePointSubfield m V i).2)
-  have powMemAddSubmonoid : ∀ i, Θ (m.z i) ∈ T.aevalEqU A := fun i a k => subEqZeroMatrixMembershipEq matrixMembership pb (valuationSubringValuation i _ (le k).2)
+  have powMemAddSubmonoid : ∀ i, Θ (m.z i) ∈ T.aevalEqU A := fun i a k => subEqZeroMatrixMembershipEq matrixMembership pb (argumentInProof_521 i _ (le k).2)
   have injectiveIdentity : ∀ i, V.valuation (σ (u (m.z i)) - u (m.z i)) < 1 := fun i => by
     simpa only [pow_one] using algebraMapIdentity_5 _ (hRangeEqZMod _ (z1Impl i) (z2Impl i)) (mem_algebraicClosure_iff.1 (hu _ ▸ div_mem (sub_mem (ry i) (aevalMemSubmodule i)) hAlgebraicNumbersEqMemAlgebraic))
   have sV : ∀ i, σ (u (m.z i)) ∈ V := fun i => sub_add_cancel (σ (u (m.z i))) _ ▸ add_mem (matrixMembership_7 (injectiveIdentity i)) (hRangeEqZMod _ (z1Impl i) (z2Impl i))

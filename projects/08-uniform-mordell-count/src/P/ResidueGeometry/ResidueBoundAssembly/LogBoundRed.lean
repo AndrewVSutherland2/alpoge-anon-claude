@@ -75,7 +75,7 @@ end ArithmeticCondition_98
 
 open ArithmeticCondition_98 in
 theorem logBoundRed : ArithmeticCondition_98 := by
-  intro logBound onePointInfinite red lines polynomialMvPolynomial_2 testInProof K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hj hQ argumentInProof_397 he₁ he₂ hPowBound_73 hPowBound_75
+  intro logBound onePointInfinite red lines argumentInProof_496 testInProof K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hj hQ argumentInProof_397 he₁ he₂ hPowBound_73 hPowBound_75
   obtain ⟨hT, halImpl, hbe, -⟩ := hW.ok
   have ht : 10 ^ 6 ≤ sumIffAeval s := (Arithmetic.ScaleRegime.xLeSubring le_rfl).trans hT
   have hl : sumIffAeval s ^ 20 ≤ s.lam := (pow_le_pow_right₀ (by linarith) hW.exponent).trans halImpl
@@ -94,7 +94,7 @@ theorem logBoundRed : ArithmeticCondition_98 := by
   have hlo : s.lam / 2 ≤ lo (subringMembership s) s.lam := hw.mulBoundInProof_2
   have hScIdentity_5 : lo (subringMembership s) s.lam ≤ s.lam := hw.lo_le
   have hDisjointUnionIdentity : 1 ≤ (disjointUnionImpl (sumIffAeval s) : ℝ) * lo (subringMembership s) s.lam := by rw [hT0Impl]; nlinarith
-  obtain ⟨y, z, R, r, hR, hvImpl, hDz, isOpenMemTarget⟩ := onePointInfinite U hA hW hj hPowBound_73 hPowBound_75
+  obtain ⟨y, z, R, r, hR, hvImpl, hDz, argumentInProof_479⟩ := onePointInfinite U hA hW hj hPowBound_73 hPowBound_75
   choose hf hz spanUniv_33 hy hzy hcyImpl using hvImpl
   have comapInProof_11 : ∑ v, d.D (z v) ≤ s.J ^ 4 := hDz.trans (powBoundInProof_677 (by rw [hT0Impl]; positivity)
     (by rw [hT0Impl]; linarith) (by linarith) hScIdentity_5 hPowBound_73 hPowBound_75 (by linarith) hPowLeJ_7)
@@ -114,14 +114,14 @@ theorem logBoundRed : ArithmeticCondition_98 := by
   have hti : s.tiImpl 1 ≤ 10⁻¹ := by
     rw [Sc.tiImpl, pow_one]
     exact inv_anti₀ (by norm_num) (by linarith)
-  obtain ⟨p, valuationAlgebraMap_5, hDepGt_3⟩ := (isOpenMemTarget.depGt hred).jLeFinrank (by linarith) hnPImpl
+  obtain ⟨p, valuationAlgebraMap_5, hDepGt_3⟩ := (argumentInProof_479.depGt hred).jLeFinrank (by linarith) hnPImpl
   have hAddLeFoldl := logBound hW p
   have hLtInProof_11 : ε₁ + ε₂ ≤ 2 * (sumIffAeval s)⁻¹ ^ 5 := by
     have e5 : erImpl s 5 = (sumIffAeval s)⁻¹ ^ 5 := rfl
     linarith
   obtain ⟨hν, hHprod, hprodImpl⟩ := testInProof hAddLeFoldl hj hε0 hLtInProof_11
   have hLogBound_36 := (lines (𝒮 p) hAddLeFoldl hj (U.valuationIdentity_2 p)).2
-  have hdefImpl := polynomialMvPolynomial_2 (r := r) (r₀ := 2) (fun v => A.reduceFiltration p.1 (y v)) (fun v => A.reduceFiltration p.1 (z v).shiftByNegFirstMoment) (Q : ℤ)
+  have hdefImpl := argumentInProof_496 (r := r) (r₀ := 2) (fun v => A.reduceFiltration p.1 (y v)) (fun v => A.reduceFiltration p.1 (z v).shiftByNegFirstMoment) (Q : ℤ)
     hAddLeFoldl hν hLogBound_36 hHprod fun v => ⟨(resIdentity_2 p.1 (y v)).2.trans (hy v), (valuationAlgebraMap_5 v).trans (by linarith),
       (resIdentity_2 p.1 _).1.trans (L2Filtration.valueEqZero_13 (subEqOne A) _),
       by rw [← ArithmeticGaussianGeometry.resIdentity]; exact (distBound_3 p.1 _ _).trans (hcyImpl v)⟩
@@ -181,7 +181,7 @@ theorem logBoundRed : ArithmeticCondition_98 := by
   · push_cast
     exact cardLeOne hk' hR (Nat.cast_nonneg _) (by linarith)
   · exact topBound_4 le_rfl hDz hLogLePow_12 hDisjointUnionIdentity (by linarith)
-  · refine (isOpenMemTarget.depGt hred).mono (by linarith) fun q ⟨h₁, h₂⟩ => ?_
+  · refine (argumentInProof_479.depGt hred).mono (by linarith) fun q ⟨h₁, h₂⟩ => ?_
     have hkp : sumIdentity_11 (sumIffAeval s) + 2 ≤ (q.1 : ℕ) := by
       have : s.J ≤ s.J ^ 10 := le_self_pow₀ (by linarith) (by norm_num)
       exact_mod_cast hk.trans ((hLamEqLeSelfPow_3.trans hPowLeJ_7).trans (this.trans q.2.1))

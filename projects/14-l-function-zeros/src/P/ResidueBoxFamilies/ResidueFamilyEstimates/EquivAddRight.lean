@@ -129,7 +129,7 @@ private theorem distLeAdd_53 (hab : ∀ m μ, a m μ ≤ b m μ) {Q q Q₂ : ℕ
     rw [dist_self, add_zero, dist_comm]
     refine hparImpl.trans ?_
     linarith
-  have ltOfLeOfNeSubAddCancel : (J₂.Y E ⊞₂ MvPolynomialSubringCondition_2) ⊞₂ Jb.Y C = J₂.Y E ⊞₂ (Jb.Y C ⊞₂ MvPolynomialSubringCondition_2) := by
+  have argumentInProof_482 : (J₂.Y E ⊞₂ MvPolynomialSubringCondition_2) ⊞₂ Jb.Y C = J₂.Y E ⊞₂ (Jb.Y C ⊞₂ MvPolynomialSubringCondition_2) := by
     rw [matrixConditionMatrixConditionEq hIndepIdentity_71 (J₂.mean E hScIdentity_7) (J₂.fix E hScIdentity_7) hSubmoduleMatrixEqSubmodule_6 hSubmoduleMatrixEqFix_7, boxMidIdentityEq MvPolynomialSubringCondition_2 (Jb.Y C)]
   have hByIdentity_565 : ∀ ω, |((lieLeNorm X ω : ℤ) : ℝ)| ≤ (q : ℝ) := by
     intro ω
@@ -163,7 +163,7 @@ private theorem distLeAdd_53 (hab : ∀ m μ, a m μ ≤ b m μ) {Q q Q₂ : ℕ
     linarith
   rw [t1] at s2
   rw [t3Impl] at t2
-  rw [← ltOfLeOfNeSubAddCancel] at powBoundInProof_10
+  rw [← argumentInProof_482] at powBoundInProof_10
   have d1 := dist_triangle (J₂.Y Z ⊞₂ (ζ.Y X ⊞₂ MvPolynomialSubringCondition_2)) (J₂.Y Z ⊞₂ (Jb.Y C ⊞₂ MvPolynomialSubringCondition_2)) (J₂.Y addSubgroupSized ⊞₂ (ζ.Y X ⊞₂ MvPolynomialSubringCondition_2))
   have d2 := dist_triangle (J₂.Y Z ⊞₂ (Jb.Y C ⊞₂ MvPolynomialSubringCondition_2)) ((J₂.Y E ⊞₂ MvPolynomialSubringCondition_2) ⊞₂ Jb.Y C)
     (J₂.Y addSubgroupSized ⊞₂ (ζ.Y X ⊞₂ MvPolynomialSubringCondition_2))

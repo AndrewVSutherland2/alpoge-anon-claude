@@ -144,7 +144,7 @@ theorem sMemEval {T T' : Pt (g + r)} (h : OptimalSubvarieties.IntegralIdentityLo
 theorem gen {σ : Type} [Fintype σ] {S : σ → ℂ} {I : Ideal (MvPolynomial σ ℂ)} (hI : SubringValuationCondition R S I)
     (ia : Fin s.m' → σ) (ixImpl hInrIdentity_22 : elimAddCases g r M → σ) (isIntegralZMod : Fin s.D.n → σ)
     (finiteIndexInProof_41 : Fin s.D₁.n → σ) (ha : S ∘ ia = s.a) (hx : S ∘ ixImpl = s.x) (hx' : S ∘ hInrIdentity_22 = s.x') (hy : S ∘ isIntegralZMod = s.y)
-    (hy' : S ∘ finiteIndexInProof_41 = s.y') (coeffEqSupport : ∀ i, X (ia i) - C (s.a i) ∈ I) :
+    (hy' : S ∘ finiteIndexInProof_41 = s.y') (argumentInProof_455 : ∀ i, X (ia i) - C (s.a i) ∈ I) :
     ∃ (ξ : σ → ℂ) (T T' : Pt (g + r)), (∀ P ∈ I, eval ξ P = 0) ∧ (∀ P, Over F.AlgebraicNumbersImpl P → eval ξ P = 0 → P ∈ I) ∧
       OptimalSubvarieties.IntegralIdentityLogCondition s.𝔮 T ∧ OptimalSubvarieties.IntegralIdentityLogCondition s.lieInProof_139 T' ∧ T' ∈ OptimalSubvarieties.submoduleSubmodule s.𝔟 T ∧ T ∈ ZModTailDistSigData (upperLeftSiegelDomain g r) s.D.θ s.𝒢 (s.a ∘ s.e₁) ∧
       s.p ∈ s.D.detLog F.AlgebraicNumbersImpl T ∧ (s.D.θ T s.i ≠ 0 ∧ F.totalDegreeEqAeval s.D.θ s.i T = ξ ∘ isIntegralZMod) ∧
@@ -155,7 +155,7 @@ theorem gen {σ : Type} [Fintype σ] {S : σ → ℂ} {I : Ideal (MvPolynomial �
     (evalEqAeval_4 ξ f).symm.trans (z _ (hI.2.2 f a b))
   have ne : ∀ i, S i ≠ 0 → ξ i ≠ 0 := fun i h k =>
     h ((eval_X i).symm.trans (hI.2.1 _ (genIdentity _ (overMvPolynomial _ i) ((eval_X i).trans k))))
-  have singleIdentity : ξ ∘ ia = s.a := funext fun i => by simpa [sub_eq_zero] using z _ (coeffEqSupport i)
+  have singleIdentity : ξ ∘ ia = s.a := funext fun i => by simpa [sub_eq_zero] using z _ (argumentInProof_455 i)
   have z1Impl : S (ia s.e₃) = _ := (congrFun ha s.e₃).trans s.mvPolynomialInProof_7
   have z2Impl : ξ (ia s.e₃) = _ := (congrFun singleIdentity s.e₃).trans s.mvPolynomialInProof_7
   obtain ⟨T, t1, t2, t3Impl, univPiFinset⟩ := chartImpl s.eq s.D s.dg.1 s.hp.1 (s.off _ s.hp.1) s.ne.1 s.ne.2.2.1 rel ne z1Impl z2Impl hx hy
@@ -207,11 +207,11 @@ theorem fullEqSingle {σ : Type} {S ξ : σ → ℂ} {I : Ideal (MvPolynomial σ
   rwa [e]
 
 theorem inrMemI_2 {I} (hI : SubringValuationCondition R (Sum.elim (Sum.elim s.a s.y') (Sum.elim (Sum.elim s.x s.x') s.y)) I)
-    (coeffEqSupport : ∀ i, X (.inl i) - C (Sum.elim s.a s.y' i) ∈ I) (j : Fin s.D.n) : X (.inr (.inr j)) - C (s.y j) ∈ I := by
+    (argumentInProof_455 : ∀ i, X (.inl i) - C (Sum.elim s.a s.y' i) ∈ I) (j : Fin s.D.n) : X (.inr (.inr j)) - C (s.y j) ∈ I := by
   obtain ⟨ξ, T, T', z, genIdentity, a1, a2, a3, a4Impl, ackBound_2, ⟨-, ackBound_3⟩, a7, ackBound_5⟩ := s.gen hI (fun i => .inl (.inl i))
     (fun i => .inr (.inl (.inl i))) (fun i => .inr (.inl (.inr i))) (fun i => .inr (.inr i)) (fun i => .inl (.inr i))
-    rfl rfl rfl rfl rfl fun i => coeffEqSupport (.inl i)
-  have e : F.totalDegreeEqAeval s.D₁.θ s.i' T' = s.y' := ackBound_5.trans (funext fun i => by simpa [sub_eq_zero] using z _ (coeffEqSupport (.inr i)))
+    rfl rfl rfl rfl rfl fun i => argumentInProof_455 (.inl i)
+  have e : F.totalDegreeEqAeval s.D₁.θ s.i' T' = s.y' := ackBound_5.trans (funext fun i => by simpa [sub_eq_zero] using z _ (argumentInProof_455 (.inr i)))
   have k := (s.sMemEval a1 a2 a3 a4Impl ackBound_2 (le_add_right (submoduleLeW s.G s.al.2 s.hq.1 ⟨a2.1, by
     rintro _ ⟨k, P, hk, -, rfl⟩ h
     exact (evalIff_18 hk (invNeZeroDivEqInvMul a7)).1 (by rw [e]; exact (evalIff_18 hk (invNeZeroDivEqInvMul s.ne.2.2.2)).2 h)⟩))).1
@@ -220,11 +220,11 @@ theorem inrMemI_2 {I} (hI : SubringValuationCondition R (Sum.elim (Sum.elim s.a 
 
 theorem inrMemI (maxMatrix : ∀ j, s.y j ∈ F.AlgebraicNumbersImpl) {I}
     (hI : SubringValuationCondition R (Sum.elim (Sum.elim s.a s.y) (Sum.elim (Sum.elim s.x s.x') s.y')) I)
-    (coeffEqSupport : ∀ i, X (.inl i) - C (Sum.elim s.a s.y i) ∈ I) (j : Fin s.D₁.n) : X (.inr (.inr j)) - C (s.y' j) ∈ I := by
+    (argumentInProof_455 : ∀ i, X (.inl i) - C (Sum.elim s.a s.y i) ∈ I) (j : Fin s.D₁.n) : X (.inr (.inr j)) - C (s.y' j) ∈ I := by
   obtain ⟨ξ, T, T', z, genIdentity, a1, a2, a3, -, -, ⟨ackBound_2, ackBound_3⟩, -, ackBound_5⟩ := s.gen hI (fun i => .inl (.inl i))
     (fun i => .inr (.inl (.inl i))) (fun i => .inr (.inl (.inr i))) (fun i => .inl (.inr i)) (fun i => .inr (.inr i))
-    rfl rfl rfl rfl rfl fun i => coeffEqSupport (.inl i)
-  have e : F.totalDegreeEqAeval s.D.θ s.i T = s.y := ackBound_3.trans (funext fun i => by simpa [sub_eq_zero] using z _ (coeffEqSupport (.inr i)))
+    rfl rfl rfl rfl rfl fun i => argumentInProof_455 (.inl i)
+  have e : F.totalDegreeEqAeval s.D.θ s.i T = s.y := ackBound_3.trans (funext fun i => by simpa [sub_eq_zero] using z _ (argumentInProof_455 (.inr i)))
   have k := unfoldAlgebraicIndependentLe s.rk (s.D.evalIffFilter a1.1) (s.D₁.evalIffFilter a2.1) (s.pMemIdeal T T' a1 a3 a2)
   rw [(iffDivZeroZeroMem s.rk (s.D.evalIffFilter a1.1)).2 fun c i => (congrFun (mulDivMulLeftEq (invNeZeroDivEqInvMul ackBound_2)) (i, c)).subst
     (motive := (· ∈ F.AlgebraicNumbersImpl)) (by rw [e]; exact div_mem (maxMatrix i) (maxMatrix c)), Nat.le_zero,
@@ -239,13 +239,13 @@ theorem lift (valuationLtOne : ContainsSpecialLinearCardCondition_3) (hR : IsLar
     ¬ s.D₁.ClosedConditionDimCondition (ZModTailDistSigData (upperLeftSiegelDomain g r) s.D₁.θ (s.valueEqZero_46 (E 3 R)) s.a) s.q := by
   rintro ⟨W, w1Impl, w2Impl, submoduleExpSym, submoduleInProof_20, hValuationEqMax⟩
   obtain ⟨pr, hz, -⟩ := ((s.G.f.coeffX_3 _ _ _ s.D₁.θ s.D₁.𝒯 s.D₁.model).2 s.i').1 W w1Impl ⟨_, w2Impl, s.ne.2.2.2⟩
-  have measureInProof_2 : ∀ P, P ∈ F.existsDifferentiableOnMetric s.D₁.θ s.i' W ↔ ∀ τ ∈ W, s.D₁.θ τ s.i' ≠ 0 → eval (F.totalDegreeEqAeval s.D₁.θ s.i' τ) P = 0 := fun P =>
+  have argumentInProof_487 : ∀ P, P ∈ F.existsDifferentiableOnMetric s.D₁.θ s.i' W ↔ ∀ τ ∈ W, s.D₁.θ τ s.i' ≠ 0 → eval (F.totalDegreeEqAeval s.D₁.θ s.i' τ) P = 0 := fun P =>
     ⟨fun h τ a b => (mem_vanishingIdeal_iff.1 h _ ⟨τ, ⟨a, b⟩, rfl⟩ :),
       fun h => mem_vanishingIdeal_iff.2 (by rintro _ ⟨τ, ⟨a, b⟩, rfl⟩; exact h τ a b)⟩
-  obtain ⟨I, hI, totalDegreeIffEval⟩ := valuationLtOne _ _ R hR c1 c2 (Sum.elim s.a s.y') (Sum.elim (Sum.elim s.x s.x') s.y)
+  obtain ⟨I, hI, argumentInProof_518⟩ := valuationLtOne _ _ R hR c1 c2 (Sum.elim s.a s.y') (Sum.elim (Sum.elim s.x s.x') s.y)
     ((F.existsDifferentiableOnMetric s.D₁.θ s.i' W).comap (mvPolynomialInProof_9 s.a)) ⟨Ideal.comap_isPrime _ _, fun P h =>
-      (evalIdentity_157 _ _ P).symm.trans ((measureInProof_2 _).1 (Ideal.mem_comap.1 h) _ w2Impl s.ne.2.2.2),
-      fun f a b => Ideal.mem_comap.2 <| (measureInProof_2 _).2 fun τ t1 t2 => by
+      (evalIdentity_157 _ _ P).symm.trans ((argumentInProof_487 _).1 (Ideal.mem_comap.1 h) _ w2Impl s.ne.2.2.2),
+      fun f a b => Ideal.mem_comap.2 <| (argumentInProof_487 _).2 fun τ t1 t2 => by
         obtain ⟨P, p1, p2, p3Impl⟩ := aevalIdentity_191 IntegralClosureBounds.subgroupInProof_6.subInProof_7 a s.i'
         have quotientCarrier : Le 0 (E 2 R) (E 2 R) := Le.subInProof_2 le_rfl
         rw [evalIdentity_157, evalEqAeval_4, ← p3Impl _ _ (div_self t2), aevalIff_31 _ p2 (invNeZeroDivEqInvMul t2)]
@@ -259,10 +259,10 @@ theorem lift (valuationLtOne : ContainsSpecialLinearCardCondition_3) (hR : IsLar
   obtain ⟨ξ, T, T', z, genIdentity, a1, a2, a3, a4Impl, ackBound_2, -, a7, ackBound_5⟩ := s.gen hI (fun i => .inl (.inl i))
     (fun i => .inr (.inl (.inl i))) (fun i => .inr (.inl (.inr i))) (fun i => .inr (.inr i)) (fun i => .inl (.inr i))
     rfl rfl rfl rfl rfl fun i => by
-      have := (totalDegreeIffEval (X (.inl i) - C (s.a i))).2 (by simp [Ideal.mem_comap, mvPolynomialInProof_9])
+      have := (argumentInProof_518 (X (.inl i) - C (s.a i))).2 (by simp [Ideal.mem_comap, mvPolynomialInProof_9])
       rwa [map_sub, rename_X, rename_C] at this
   have up : ∀ Q, rename (fun i => Sum.inl (Sum.inr i)) Q ∈ I ↔ Q ∈ F.existsDifferentiableOnMetric s.D₁.θ s.i' W := fun Q => by
-    have := totalDegreeIffEval (rename Sum.inr Q)
+    have := argumentInProof_518 (rename Sum.inr Q)
     rw [rename_rename, Ideal.mem_comap, mvPolynomialInProof_9, bind₁_rename, Sum.elim_comp_inr, bind₁_X_left] at this
     exact this
   have m1 : T' ∈ W := hz.subset ⟨a2.1, fun Q hQ k hk => (evalIff_18 hk (invNeZeroDivEqInvMul a7)).1 (by

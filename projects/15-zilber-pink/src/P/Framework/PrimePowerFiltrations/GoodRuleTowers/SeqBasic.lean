@@ -135,7 +135,7 @@ theorem zModIdentity_100 {ϱ : ℝ≥0} (h0 : ϱ ≠ 0) (hLamBound_3 : ∀ i μ,
   exact zModIdentity_44 D hβ (fun _ => IsBoundedWeight.const c) h0 hLamBound_3 (zModGt h)
 
 theorem spanUnivSubmoduleEqv (hp : 3 ≤ p) {x : PrimePowerFiltrationRule W (n + 1)} (hx : Eqv x)
-    (isOpenMemTarget : ∀ L, IsUniformLocal L → IsAsymptotic (truncEntropySum W (n + 1) L) (x L) (digitFiltration D (n + 1) β L))
+    (argumentInProof_479 : ∀ L, IsUniformLocal L → IsAsymptotic (truncEntropySum W (n + 1) L) (x L) (digitFiltration D (n + 1) β L))
     {L L' : MixedSampleSpace → ZMod (p ^ (n + 1))} (h : IsUniformLocal (pairVariables L L')) :
     IsAsymptotic (spanUniv_4 W (n + 1) ![L, L']) (submoduleEqv c x L L') (zMod_137 D c β L L') := by
   have hL : IsUniformLocal fun ω => L ω + L' ω := submoduleHASubmodule (addGt_2 h)
@@ -158,7 +158,7 @@ theorem spanUnivSubmoduleEqv (hp : 3 ≤ p) {x : PrimePowerFiltrationRule W (n +
       ⟨by simp only [Matrix.cons_val_zero, analyticAtInProof]; exact (submoduleMatrixIsClosed _).1.smul c _ (submoduleMatrix_3 hL.1),
         by simp only [Matrix.cons_val_one, l1]; exact hx.aevalEqU (submoduleHASubmodule h)⟩)
     (Fin.forall_fin_two.2 ⟨by simp only [Matrix.cons_val_zero, analyticAtInProof, iooCarrier]; simp [IsAsymptotic, asymptoticDist],
-      by simp only [Matrix.cons_val_one, l1]; exact isOpenMemTarget L' (submoduleHASubmodule h)⟩) hp
+      by simp only [Matrix.cons_val_one, l1]; exact argumentInProof_479 L' (submoduleHASubmodule h)⟩) hp
   rw [spanIdentity_6, spanIdentity_6] at ch
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at ch
   rw [submoduleEqv, zModEqSpan_3, boxMidIdentityEq (x L'), boxMidIdentityEq (boxSum _ fun i => D.weightedFiltration (β i) _)]
@@ -166,11 +166,11 @@ theorem spanUnivSubmoduleEqv (hp : 3 ≤ p) {x : PrimePowerFiltrationRule W (n +
     simp [submoduleZMod_14, natDegreeNeEval, g, Fin.sum_univ_two, zModEqOne_6, zModEqZero_3]
 
 omit [W.IsDense] in
-theorem zMod_122 {Ξ hyInProof_2 : W.M.F} (topInProof : L2Filtration.IsOpposite Ξ hyInProof_2) {L L' : MixedSampleSpace → ZMod (p ^ n)}
+theorem zMod_122 {Ξ hyInProof_2 : W.M.F} (argumentInProof_516 : L2Filtration.IsOpposite Ξ hyInProof_2) {L L' : MixedSampleSpace → ZMod (p ^ n)}
     (h : IsUniformLocal (pairVariables L L'))
     (comapBound : ∀ i < n, ∀ y, IsFixedByStabilizer (pairVariables (digitAt p i ∘ L) (digitAt p i ∘ L')) y → L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 y) :
     L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (zMod_137 D c β L L') := by
-  have cone := (coneSmul W.mass topInProof).cone
+  have cone := (coneSmul W.mass argumentInProof_516).cone
   have hd : ∀ i < n, IsUniformLocal (pairVariables (digitAt p i ∘ L) (digitAt p i ∘ L')) := fun i hi =>
     indepIff.2 ⟨(submoduleSubmoduleHA h).comp (zModZMod hi), (submoduleHASubmodule h).comp (zModZMod hi),
       (indepInProof_6 h).mono (fun _ _ e => by simp [e]) fun _ _ e => by simp [e]⟩
@@ -211,7 +211,7 @@ theorem spanUnivEqMatrix_2 {σ : Type} [Fintype σ] [DecidableEq σ] {E : σ →
 
 theorem logHeightLeFinrank_3 (hp : 3 ≤ p) {ϱ : ℝ≥0} (h0 : ϱ ≠ 0) (hLamBound_3 : ∀ i μ, β i μ ≤ ϱ) {x : PrimePowerFiltrationRule W (n + 1)}
     (hx : Eqv x)
-    (isOpenMemTarget : ∀ L, IsUniformLocal L → IsAsymptotic (truncEntropySum W (n + 1) L) (x L) (digitFiltration D (n + 1) β L))
+    (argumentInProof_479 : ∀ L, IsUniformLocal L → IsAsymptotic (truncEntropySum W (n + 1) L) (x L) (digitFiltration D (n + 1) β L))
     {E : ℕ → MixedSampleSpace → ZMod (p ^ (n + 1))} (hE : SubmoduleSubmoduleIndepCondition E) :
     radius (shiftProj W c x (E 0)) ^ 2 +
       asymptoticDist (truncEntropySum W (n + 1) (E 0)) (shiftProj W c x (E 0))
@@ -224,13 +224,13 @@ theorem logHeightLeFinrank_3 (hp : 3 ≤ p) {ϱ : ℝ≥0} (h0 : ϱ ≠ 0) (hLam
   have hU := hE (Fin (N + 2)) Fin.valEmbedding
   obtain ⟨Z, -, ind⟩ := isRatLeSqrt Unit hU.1
   obtain ⟨B, hB, -⟩ := hU.rangeIdentity ind.symm
-  obtain ⟨hyInProof_2, topInProof, -, -, -, comapBound⟩ :=
+  obtain ⟨hyInProof_2, argumentInProof_516, -, -, -, comapBound⟩ :=
     existsSpanUnivMatrixCondition_2 (W := W) (n := n + 1) (E := fun α : Fin (N + 2) => E α) hU hB
-  refine ⟨_, hyInProof_2, topInProof, fun i hi => ⟨?_, ?_⟩, ?_⟩
-  · exact zMod_122 D c hβ topInProof (hE.evalEqZero (by omega : 0 ≠ i + 1)) fun j hj y hy => comapBound j hj y
+  refine ⟨_, hyInProof_2, argumentInProof_516, fun i hi => ⟨?_, ?_⟩, ?_⟩
+  · exact zMod_122 D c hβ argumentInProof_516 (hE.evalEqZero (by omega : 0 ≠ i + 1)) fun j hj y hy => comapBound j hj y
       (hy.mono fun _ _ e => Prod.ext (congrFun e ⟨0, by omega⟩) (congrFun e ⟨i + 1, by omega⟩))
   · have hp2 := hE.evalEqZero (by omega : 0 ≠ i + 1)
-    have finrankEqProd := spanUnivSubmoduleEqv D c hβ hp hx isOpenMemTarget hp2
+    have finrankEqProd := spanUnivSubmoduleEqv D c hβ hp hx argumentInProof_479 hp2
     let emb : Fin 2 ↪ Fin (N + 2) := ⟨![⟨0, by omega⟩, ⟨i + 1, by omega⟩], by
       intro a b h; fin_cases a <;> fin_cases b <;> simp_all [Fin.ext_iff]⟩
     have fx : ∀ {z : _ → _ → W.M.F},

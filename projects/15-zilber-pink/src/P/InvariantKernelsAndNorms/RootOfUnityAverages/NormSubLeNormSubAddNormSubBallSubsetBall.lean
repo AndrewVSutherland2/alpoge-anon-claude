@@ -276,7 +276,7 @@ theorem subalgebraInProof_3.powBoundInProof_460 {ρ : ℝ} (realInProof_37 : ρ 
   have d1 := finrankEqSubmodule ofNatCond d0.le (show 0 < 9 by omega)
   have t2 : B * τ < ρ := by linarith
   have t3Impl : τ ^ 2 ≤ τ := pow_le_of_le_one t0.le (by linarith) two_ne_zero
-  have ltOfLeOfNeSubAddCancel := mul_le_mul_of_nonneg_left (ackBound_3.trans ackBound_2) (show 0 ≤ S.c ^ 2 by positivity)
+  have argumentInProof_482 := mul_le_mul_of_nonneg_left (ackBound_3.trans ackBound_2) (show 0 ≤ S.c ^ 2 by positivity)
   have powBoundInProof_10 := mul_le_mul_of_nonneg_left ackBound_2 c0.le
   have submoduleIffSubalgebra : S.c * R * τ < 1 := by linarith [mul_le_mul_of_nonneg_right a1 t0.le]
   have t8 := mul_le_mul_of_nonneg_left (ackBound_3.trans t1) (show 0 ≤ S.c ^ 20 by positivity)
@@ -293,7 +293,7 @@ theorem subalgebraInProof_3.detLog (mvPowerSeriesPderiv : ∀ x, S.q S.y x ≤ 1
   have inlInr_2 := Q.inlInr_2
   obtain ⟨m, i, b, T, T', hm, hT, tNotMem, hb⟩ := Q.natDegreeNeEval
   obtain ⟨ρ, ackBound_4, realInProof_37, impCastHomEq, hPowEqOne_3⟩ := Q.matrixZMod
-  obtain ⟨⟨d0, d1, t2, a1, a2⟩, ⟨a3, powBoundInProof_10, submoduleIffSubalgebra, ltOfLeOfNeSubAddCancel⟩, a4Impl, ackBound_2, ackBound_3, a7⟩ := Q.powBoundInProof_460 R1Impl hB s0 hδ s1 t0 t1 realInProof_37 hPowEqOne_3
+  obtain ⟨⟨d0, d1, t2, a1, a2⟩, ⟨a3, powBoundInProof_10, submoduleIffSubalgebra, argumentInProof_482⟩, a4Impl, ackBound_2, ackBound_3, a7⟩ := Q.powBoundInProof_460 R1Impl hB s0 hδ s1 t0 t1 realInProof_37 hPowEqOne_3
   have ho := Q.normStrictBound t0 s1 a4Impl ackBound_2 W
   rw [hm]
   have hSubringIdentityDistinct : 0 < (8 + 8 * N) * (2 * (S.c ^ 9 * δ)) := by positivity
@@ -327,13 +327,13 @@ theorem subalgebraInProof_3.detLog (mvPowerSeriesPderiv : ∀ x, S.q S.y x ≤ 1
     have nb : ∀ t ∈ ball (0 : ℂ) 2, ‖t • κ • b j‖ ≤ B * τ := fun t ht => by
       rw [smul_comm, norm_smul, norm_smul, mul_comm ‖t‖]
       exact powEqMul_2 _ (mul_le_mul (hb j).1 (mem_ball_zero_iff.1 ht).le (norm_nonneg _) hValuePos_27)
-    have submoduleInProof_8 : ∀ t ∈ ball (0 : ℂ) 2, t • κ • b j ∈ ball 0 ρ := fun t ht => mem_ball_zero_iff.2 ((nb t ht).trans_lt t2)
+    have argumentInProof_510 : ∀ t ∈ ball (0 : ℂ) 2, t • κ • b j ∈ ball 0 ρ := fun t ht => mem_ball_zero_iff.2 ((nb t ht).trans_lt t2)
     refine ⟨_, (W.differentiableAtGtTop a (g * u) (i j)).comp (f := fun t : ℂ => t • κ • b j) (by fun_prop)
-      fun t ht => ball_subset_ball realInProof_37 (submoduleInProof_8 t ht), fun t ht => ?_⟩
-    obtain ⟨m1, prodEqMul⟩ := mv _ (submoduleInProof_8 t ht)
+      fun t ht => ball_subset_ball realInProof_37 (argumentInProof_510 t ht), fun t ht => ?_⟩
+    obtain ⟨m1, prodEqMul⟩ := mv _ (argumentInProof_510 t ht)
     obtain ⟨p1, p2⟩ := hp _ (valuationEqOne_6 hw j ht)
     rw [norm_sub_rev]
-    refine v2 _ p2 a _ ((W.fr a _ fa _).2 (by rw [mulBoundInProof]; exact (S.hBallEqNorm _ _ (ball_subset_ball realInProof_37 (submoduleInProof_8 t ht))).1)) ?_
+    refine v2 _ p2 a _ ((W.fr a _ fa _).2 (by rw [mulBoundInProof]; exact (S.hBallEqNorm _ _ (ball_subset_ball realInProof_37 (argumentInProof_510 t ht))).1)) ?_
     have maxLeMaxRightMap := prodEqMul 0 (mem_ball_self ackBound_4)
     have modelInProof := S.evalBoundInProof (mv 0 (mem_ball_self ackBound_4)).1 (z := g • S.y) (by rw [e]; linarith [mul_le_mul_of_nonneg_left w2Impl c0.le])
     have sizeInProof := S.mulBoundInProof_74 (sq_nonneg τ) hu
@@ -351,7 +351,7 @@ theorem subalgebraInProof_3.detLog (mvPowerSeriesPderiv : ∀ x, S.q S.y x ≤ 1
     refine ((S.hBallIdentity _ p1).2 _ (S.fderivIdentity m1).1).2.trans ?_
     rw [norm_sub_rev]
     refine le_trans (le_of_eq ?_) ((norm_add_le_of_le maxLeMaxRightMap modelInProof).trans (by
-      linarith [mul_le_mul_of_nonneg_left sizeInProof c0.le, mul_le_mul_of_nonneg_right ltOfLeOfNeSubAddCancel t0.le]))
+      linarith [mul_le_mul_of_nonneg_left sizeInProof c0.le, mul_le_mul_of_nonneg_right argumentInProof_482 t0.le]))
     rw [e2, map_add, map_smul, map_smul, map_smul, (hb j).2, smul_add, smul_comm κ t]
     congr 1; abel) hSubringIdentityDistinct
   have hw : ∀ z, S.q S.y z < R * τ → κ⁻¹ • T' (S.A z) ∈ ball 0 1 ∧ S.χ (κ • T (κ⁻¹ • T' (S.A z))) = z := fun z hz => by

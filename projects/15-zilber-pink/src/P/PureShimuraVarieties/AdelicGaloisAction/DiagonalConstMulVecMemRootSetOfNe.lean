@@ -174,13 +174,13 @@ theorem fullEqSingle (lieClosure : F.LieClosureCondition) (aut : SiegelModularVa
   have b3Impl : ∀ i j, ad L ℂ (ad L ℂ (e j) *ᵥ f j) *ᵥ w i = A i j • w i := fun i j => by
     rw [← hs, mulVec_smul, (g2 i j).1, smul_comm]
   have b4Impl : ∀ i, star (w i) = (c i * s i) • (s i)⁻¹ • f i := fun i => by rw [mul_smul, smul_inv_smul₀ (s0 i), hc]
-  have mapDomainEqDegree := fun (σ : ℂ ≃+* ℂ) i => powIdentityMatrixEq σ (submoduleExpSym i _ (h2 σ.symm _ h1)).1
-  choose μ _ hμ using fun σ i => mulEqDiagonal_2 p (coeffReverseNe σ (w1Impl i)) (mapDomainEqDegree σ i)
+  have argumentInProof_483 := fun (σ : ℂ ≃+* ℂ) i => powIdentityMatrixEq σ (submoduleExpSym i _ (h2 σ.symm _ h1)).1
+  choose μ _ hμ using fun σ i => mulEqDiagonal_2 p (coeffReverseNe σ (w1Impl i)) (argumentInProof_483 σ i)
   have constantCoeffEqAdd : ∀ W, Sub L W → (∀ i, w i ∈ W ∧ (s i)⁻¹ • f i ∈ W) → S ⊆ W := fun W u v => subgroupInProof_2 W u fun i =>
     ⟨(W.smul_mem_iff (s0 i)).1 (hs i ▸ (v i).1), (W.smul_mem_iff (inv_ne_zero (s0 i))).1 (v i).2⟩
   refine ⟨y, hy, E, r, A, cm, ⟨w, fun i => (s i)⁻¹ • f i, fun i => c i * s i, μ, aevalIff_3, fun i => ⟨w1Impl i, fun k => ⟨w2Impl i k, ?_⟩, b4Impl i⟩,
     fun i j => ⟨(congrArg (ad L ℂ · *ᵥ _) (b2Impl j)).trans (b3Impl i j), fun d => (b1Impl i j).trans (smul_eq_zero_of_right _ ((g2 i j).2 d))⟩,
-    fun σ i => hμ σ i ▸ mapDomainEqDegree σ i, fun σ i j => h3 _ (h2 σ _ ((b2Impl i).symm ▸ (g1 i).2.2.1 :)) _ ((b2Impl j).symm ▸ (g1 j).2.2.1 :),
+    fun σ i => hμ σ i ▸ argumentInProof_483 σ i, fun σ i j => h3 _ (h2 σ _ ((b2Impl i).symm ▸ (g1 i).2.2.1 :)) _ ((b2Impl j).symm ▸ (g1 j).2.2.1 :),
     ⟨⟨fun _ _ _ _ => submoduleIff_3.2 fun _ => trivial, fun _ _ => submoduleIff_3.2 fun _ => trivial⟩, fun W u => ?_⟩,
     fun W u v σ i j => ?_⟩, fun σ v k => ?_⟩
   · have st : ∀ k, star (w i) k ∈ E := fun k => (cm.2.2 starRingAut _ (w2Impl i k)).1

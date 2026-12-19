@@ -78,7 +78,7 @@ theorem mulLeLen {submoduleCompletionLen g σ J submoduleCompletion memOfValuati
   rw [eL, eRImpl]
   exact key
 
-section ShiftParameterBounds
+section Auxiliary
 variable {A : SubmoduleMaskElimMaskData} {n : ℕ} {K : RealDepData A n}
 
 theorem sigLePow (h : K.LamLowDepData) : K.erImpl 2 / K.sig ≤ 2 / (K.Q : ℝ) ^ 2 := by
@@ -157,7 +157,7 @@ theorem sigLeMul (h : K.LamLowDepData) : K.Q * K.sig * K.S.memOfValuationLeOne +
   rw [e, a2] at a1
   linarith
 
-end ShiftParameterBounds
+end Auxiliary
 
 section Auxiliary
 variable {A : SubmoduleMaskElimMaskData} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData A n} {dep : ι → ℕ}

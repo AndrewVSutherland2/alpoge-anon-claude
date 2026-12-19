@@ -41,7 +41,7 @@ theorem mulIff_32 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl
       (∀ x, (∀ i, ad L ℂ x *ᵥ P.e i = 0 ∧ ad L ℂ x *ᵥ P.f i = 0) → Q.ρ x = 0) ∧ ∀ y : s → ℂ,
         (y ⟨0, o⟩ = 1 ∧ ∀ (m m' : s) i, m'.1 = m.1 + Pi.single i 1 → y m' * -P.c i = y m) ↔ y = Q.h := by
   have : LieAlgebra.IsKilling ℂ (G L) := letIInProof_2 L ℂ hJImpl
-  obtain ⟨ϖ, ⟨argumentInProof_399, w⟩, mapDomainEqDegree⟩ := differentiableOnIdentity
+  obtain ⟨ϖ, ⟨argumentInProof_399, w⟩, argumentInProof_483⟩ := differentiableOnIdentity
   have d := detNeZero_3 P.aevalIff_3.1
   have t := P.aevalIff_3.1.two
   obtain ⟨s, a, ratFuncEqTop, valuationLePow⟩ := rangeLePow_2 d w
@@ -74,7 +74,7 @@ theorem mulIff_32 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) (hJImpl
     ⟨(xIdentitySubgroupEq (P.torsionPoints σ i)).trans (congrArg (· • P.e i) (by rw [map_mul, map_intCast])),
       (xIdentitySubgroupEq (PullBindCondition.relIndexIdentity P cm σ i)).trans (congrArg (· • P.f i) (by rw [map_neg, map_mul, map_intCast]))⟩
   obtain ⟨j, hj⟩ := addIdentity_233 (ν := fun m : s => m.1 ⬝ᵥ P.μ σ) fun m m' =>
-    (sub_dotProduct _ _ _).symm.trans_le (mapDomainEqDegree _ ⟨σ, rfl⟩ _ _ ((a _).1 m.2) ((a _).1 m'.2))
+    (sub_dotProduct _ _ _).symm.trans_le (argumentInProof_483 _ ⟨σ, rfl⟩ _ _ ((a _).1 m.2) ((a _).1 m'.2))
   refine ⟨2 * q - 2 * j - 1, (-1) ^ j, fun m => 2 * j + 1 - 2 * (m.1 ⬝ᵥ P.μ σ : ℤ), zpow_ne_zero _ (by norm_num), fun m => ?_, ?_⟩
   · have u : 0 < ∏ i, ((-(σ (P.c i)).re)⁻¹ * (-1) ^ P.μ σ i) ^ m.1 i := Finset.prod_pos fun i _ => zpow_pos (PullBindCondition.mvPolynomialPolynomial_3 P hJImpl cm σ i) _
     have v : σ (∏ i, (-P.c i)⁻¹ ^ m.1 i) = (∏ i, (-(σ (P.c i)).re)⁻¹ ^ m.1 i : ℝ) := by

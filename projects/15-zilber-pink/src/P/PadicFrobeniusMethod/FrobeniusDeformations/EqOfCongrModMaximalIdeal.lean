@@ -76,7 +76,7 @@ theorem matrixInProof_416 (s : submoduleInProof_7) {E E'} {Γ : FlipCondition s.
   obtain ⟨S, hS⟩ := matrixZModEqOne f
   obtain ⟨S', hS'⟩ := matrixZModEqOne f'
   let Q : FlipCondition s.s.N ℂ → FlipCondition s.s.N ℂ := fun J => (2 : ℂ)⁻¹ • (Complex.I • J - J ^ 2)
-  have mapDomainEqDegree : ∀ {m : ℕ} (W : Matrix (Fin s.s.N) (Fin m) ℂ) (A : FlipCondition m ℂ) B, W * A = B * W →
+  have argumentInProof_483 : ∀ {m : ℕ} (W : Matrix (Fin s.s.N) (Fin m) ℂ) (A : FlipCondition m ℂ) B, W * A = B * W →
       W * ((2 : ℂ)⁻¹ • (Complex.I • A - A ^ 2)) = Q B * W := fun W A B t => by
     simp only [Q, pow_two, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_sub, Matrix.sub_mul, ← Matrix.mul_assoc, t]
     rw [Matrix.mul_assoc B W, t, Matrix.mul_assoc]
@@ -86,10 +86,10 @@ theorem matrixInProof_416 (s : submoduleInProof_7) {E E'} {Γ : FlipCondition s.
     have z : ∀ X : FlipCondition s.s.N ℂ, (X * E) a = 0 → X a b = 0 := fun X t => by
       rw [← mul_one X, ← hS, ← Matrix.mul_assoc, mul_apply, t]; simp
     refine ⟨fun t => z _ ?_, fun t => z _ ?_⟩
-    · rw [← mapDomainEqDegree E (-D.ofRealIdentity_2 y) _ (by rw [Matrix.mul_neg, Matrix.neg_mul]; exact congrArg _ (f.2.1 _))]
+    · rw [← argumentInProof_483 E (-D.ofRealIdentity_2 y) _ (by rw [Matrix.mul_neg, Matrix.neg_mul]; exact congrArg _ (f.2.1 _))]
       refine (congrArg (E a ᵥ* ·) ?_).trans ((f.2.2.2.2 a).1 t)
       simp only [natDegreeNeEval_2, smul_neg, neg_sq, ← neg_add']
-    · rw [Matrix.sub_mul, ← mapDomainEqDegree E (D.ofRealIdentity_2 y) _ (f.2.1 _), Matrix.one_mul]
+    · rw [Matrix.sub_mul, ← argumentInProof_483 E (D.ofRealIdentity_2 y) _ (f.2.1 _), Matrix.one_mul]
       exact sub_eq_zero.2 ((f.2.2.2.2 a).2 t).symm
   set J := ad s.s.L ℂ (E *ᵥ comapIdentity y)
   set J' := ad s.s.L ℂ (E' *ᵥ comapIdentity (algebraicIndependentEqZero α y))
@@ -107,7 +107,7 @@ theorem matrixInProof_416 (s : submoduleInProof_7) {E E'} {Γ : FlipCondition s.
     (Finset.sum_eq_zero fun i _ => Matrix.mul_apply.trans <| Finset.sum_eq_zero fun j _ => by_contra fun z => by
       have := s.s.grImpl _ _ _ (left_ne_zero_of_mul z); have := s.s.grImpl _ _ _ (right_ne_zero_of_mul z); omega)
   have du : ∀ x, killingMatrix s.s.L ℂ * Q (ad s.s.L ℂ x) = (Q (-ad s.s.L ℂ x))ᵀ * killingMatrix s.s.L ℂ := fun x => by
-    rw [mapDomainEqDegree _ _ (-ad s.s.L ℂ x)ᵀ (by rw [transpose_neg, neg_mul, L.mulIdentity_13, neg_neg])]
+    rw [argumentInProof_483 _ _ (-ad s.s.L ℂ x)ᵀ (by rw [transpose_neg, neg_mul, L.mulIdentity_13, neg_neg])]
     simp [Q, transpose_pow]
   have col : ∀ (X Y : FlipCondition s.s.N ℂ) b, killingMatrix s.s.L ℂ * X = Yᵀ * killingMatrix s.s.L ℂ → (∀ a u, (s.s.w a : ℕ) + s.s.w b = 2 → Y a u = 0) →
       ∀ a, (Γ * X) a b = 0 := fun X Y b t z a => by
@@ -121,14 +121,14 @@ theorem matrixInProof_416 (s : submoduleInProof_7) {E E'} {Γ : FlipCondition s.
   by_cases z : s.s.w a = 0
   · have h1 := col _ _ b (du _) (fun a u t => (row f a u).1 fun z => by rw [z] at t; omega) a
     have h2 := opMvPolynomial _ a b fun u => (row f' a u).2 z
-    rwa [sub_mul, one_mul, ← mapDomainEqDegree Γ J J' i, Matrix.sub_apply, h1, sub_zero] at h2
+    rwa [sub_mul, one_mul, ← argumentInProof_483 Γ J J' i, Matrix.sub_apply, h1, sub_zero] at h2
   · have z' : (s.s.w a : ℕ) ≠ 0 := fun t => z (Fin.ext t)
     have h1 := col (1 - Q (-J)) (1 - Q J) b (by
       have := du (-(E *ᵥ comapIdentity y)); rw [L.matrixMapNegEq, neg_neg] at this
       rw [mul_sub, this, transpose_sub, sub_mul, mul_one, transpose_one, one_mul])
       (fun a u t => (row f a u).2 (Fin.ext (by show _ = 0; omega))) a
     have h2 := opMvPolynomial _ a b fun u => (row f' a u).1 fun z => by rw [z] at t; omega
-    rwa [mul_sub, mul_one, mapDomainEqDegree Γ (-J) (-J') (by rw [mul_neg, neg_mul, i]), Matrix.sub_apply, h2, sub_zero] at h1
+    rwa [mul_sub, mul_one, argumentInProof_483 Γ (-J) (-J') (by rw [mul_neg, neg_mul, i]), Matrix.sub_apply, h2, sub_zero] at h1
 variable [Fact p.Prime] {e : padicAlgCl D 𝒞 p} {a : EtaleCoordinates e.w 𝒞 e.s L} {b : EtaleCoordinates e.w 𝒞 e.s L'} {x x' : a.R →+* e.w.V} {E E' : subringInProof_4 e}
   {η : b.R →+* a.R} {g : GL (Fin e.s.N) a.R} {P Q T : Pt e}
 theorem powIdentity_29 (h : M.Coprime p) : 0 < M := Nat.pos_of_ne_zero fun z => (mvPolynomialIsHomogeneous (p := p)).ne_one (by simpa [z] using h)

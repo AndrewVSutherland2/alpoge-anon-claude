@@ -174,9 +174,9 @@ theorem integralLtTop {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
   let N : ℤ := ⌈R / M⌉
   let S : Finset ((Fin g → ℤ) × (Fin g → ℤ)) :=
     Finset.Icc (fun _ => -N) (fun _ => N) ×ˢ Finset.Icc (fun _ => -N) (fun _ => N)
-  let T : S → Set (Fin g → ℂ) := fun natDegreeEqEval =>
-    (fun z => z - matrixMulVec_2 τ M natDegreeEqEval.1.1 natDegreeEqEval.1.2) ⁻¹' icoMatrix τ M
-  have hcover : K ⊆ ⋃ natDegreeEqEval, T natDegreeEqEval := by
+  let T : S → Set (Fin g → ℂ) := fun argumentInProof_493 =>
+    (fun z => z - matrixMulVec_2 τ M argumentInProof_493.1.1 argumentInProof_493.1.2) ⁻¹' icoMatrix τ M
+  have hcover : K ⊆ ⋃ argumentInProof_493, T argumentInProof_493 := by
     intro z hz
     obtain ⟨⟨x, y⟩, rfl⟩ := surjectiveInProof_22 hτ z
     have hxy : ‖(x, y)‖ ≤ R := hR _ (by exact hz)
@@ -189,20 +189,20 @@ theorem integralLtTop {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : SiegelImpl τ)
     simp only [S, Finset.mem_product, Finset.mem_Icc]
     exact ⟨⟨fun j => (iccMembership_13 hM (hx j)).1, fun j => (iccMembership_13 hM (hx j)).2⟩,
       ⟨fun j => (iccMembership_13 hM (hy j)).1, fun j => (iccMembership_13 hM (hy j)).2⟩⟩
-  have hT : ∀ natDegreeEqEval, ∫⁻ z in T natDegreeEqEval, f z = ∫⁻ z in icoMatrix τ M, f z := by
-    intro natDegreeEqEval
-    set v := matrixMulVec_2 τ M natDegreeEqEval.1.1 natDegreeEqEval.1.2
+  have hT : ∀ argumentInProof_493, ∫⁻ z in T argumentInProof_493, f z = ∫⁻ z in icoMatrix τ M, f z := by
+    intro argumentInProof_493
+    set v := matrixMulVec_2 τ M argumentInProof_493.1.1 argumentInProof_493.1.2
     have hembImpl := (MeasurableEquiv.subRight v).measurableEmbedding
     have hmp : MeasurePreserving (fun z => z - v) volume volume := measurePreserving_sub_right _ v
-    calc ∫⁻ z in T natDegreeEqEval, f z = ∫⁻ z in T natDegreeEqEval, (fun w => f (w + v)) (z - v) := by
+    calc ∫⁻ z in T argumentInProof_493, f z = ∫⁻ z in T argumentInProof_493, (fun w => f (w + v)) (z - v) := by
           simp only [sub_add_cancel]
       _ = ∫⁻ w in icoMatrix τ M, f (w + v) :=
           hmp.setLIntegral_comp_preimage_emb hembImpl (fun w => f (w + v)) (icoMatrix τ M)
       _ = ∫⁻ w in icoMatrix τ M, f w := lintegral_congr_ae (ae_restrict_of_ae (hper _ _))
-  calc ∫⁻ z in K, f z ≤ ∫⁻ z in ⋃ natDegreeEqEval, T natDegreeEqEval, f z := lintegral_mono_set hcover
-    _ ≤ ∑' natDegreeEqEval, ∫⁻ z in T natDegreeEqEval, f z := lintegral_iUnion_le _ _
+  calc ∫⁻ z in K, f z ≤ ∫⁻ z in ⋃ argumentInProof_493, T argumentInProof_493, f z := lintegral_mono_set hcover
+    _ ≤ ∑' argumentInProof_493, ∫⁻ z in T argumentInProof_493, f z := lintegral_iUnion_le _ _
     _ < ⊤ := by
       rw [tsum_fintype]
-      exact ENNReal.sum_lt_top.2 fun natDegreeEqEval _ => by rw [hT natDegreeEqEval]; exact hD
+      exact ENNReal.sum_lt_top.2 fun argumentInProof_493 _ => by rw [hT argumentInProof_493]; exact hD
 
 end Arithmetic.AbelianHeights.MeasurePreservingSubRightFloorNegTheory

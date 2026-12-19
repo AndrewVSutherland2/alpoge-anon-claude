@@ -366,7 +366,7 @@ lemma mvPolynomialDistinct_8 (hl : ModelCondition) (F : SpaceMvPolynomialIsCover
   obtain ⟨a, R, hR⟩ := mvPolynomialDistinct_22 F.Δ t ht
   let subringInProof_28 : Matrix (Fin F.asIdealEqP) (Fin F.asIdealEqP) (MvPolynomial (Fin 1) ℂ) :=
     Matrix.of fun i j => R (Sum.inl (i, j))
-  let zMod_7 : Fin F.asIdealEqP → MvPolynomial (Fin 1) ℂ := fun j => R (Sum.inr j)
+  let argumentInProof_525 : Fin F.asIdealEqP → MvPolynomial (Fin 1) ℂ := fun j => R (Sum.inr j)
   have enum : ∀ ξ, MvPolynomial.eval ξ F.Δ ≠ 0 → ∃ e : Fin F.asIdealEqP → Y, BijOn e univ (F.detLogIff ξ) := by
     intro ξ hξ
     have hopen : IsOpen {ζ : Space 1 | MvPolynomial.eval ζ F.Δ ≠ 0} :=
@@ -383,7 +383,7 @@ lemma mvPolynomialDistinct_8 (hl : ModelCondition) (F : SpaceMvPolynomialIsCover
   have hmat : ∀ ξ, MvPolynomial.eval ξ F.Δ ≠ 0 → ∀ e : Fin F.asIdealEqP → Y, BijOn e univ (F.detLogIff ξ) →
       subringInProof_28.map (MvPolynomial.eval ξ) = (MvPolynomial.eval ξ F.Δ ^ a) •
         ((Matrix.vandermonde fun l => u (e l)).transpose * Matrix.vandermonde fun l => u (e l)) ∧
-      (fun j => MvPolynomial.eval ξ (zMod_7 j)) = (MvPolynomial.eval ξ F.Δ ^ a) •
+      (fun j => MvPolynomial.eval ξ (argumentInProof_525 j)) = (MvPolynomial.eval ξ F.Δ ^ a) •
         (Matrix.vandermonde fun l => u (e l)).transpose.mulVec fun l => f (e l) := by
     intro ξ hξ e he
     constructor
@@ -393,13 +393,13 @@ lemma mvPolynomialDistinct_8 (hl : ModelCondition) (F : SpaceMvPolynomialIsCover
       rw [← hR _ ξ hξ]
       simp only [t, Sum.elim_inl, hsum ξ e he, pow_add]
     · ext j
-      simp only [zMod_7, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct,
+      simp only [argumentInProof_525, Pi.smul_apply, smul_eq_mul, Matrix.mulVec, dotProduct,
         Matrix.transpose_apply, Matrix.vandermonde_apply]
       rw [← hR _ ξ hξ]
       simp only [t, Sum.elim_inr, hsum ξ e he]
       congr 1
       exact Finset.sum_congr rfl fun l _ => mul_comm _ _
-  refine ⟨subringInProof_28.det, fun j => if hj : j < F.asIdealEqP then (subringInProof_28.adjugate.mulVec zMod_7) ⟨j, hj⟩ else 0, ?_, ?_⟩
+  refine ⟨subringInProof_28.det, fun j => if hj : j < F.asIdealEqP then (subringInProof_28.adjugate.mulVec argumentInProof_525) ⟨j, hj⟩ else 0, ?_, ?_⟩
   · intro ξ hξ hinj
     obtain ⟨e, he⟩ := enum ξ hξ
     rw [RingHom.map_det, RingHom.mapMatrix_apply, (hmat ξ hξ e he).1, Matrix.det_smul,
@@ -417,9 +417,9 @@ lemma mvPolynomialDistinct_8 (hl : ModelCondition) (F : SpaceMvPolynomialIsCover
     have hs := congrFun (matrixIdentity_874 (fun l => u (e l)) (fun l => f (e l))
       (MvPolynomial.eval (F.p y) F.Δ ^ a)) l
     rw [← h1, ← h2] at hs
-    have hN : ∀ j, MvPolynomial.eval (F.p y) ((subringInProof_28.adjugate.mulVec zMod_7) j) =
+    have hN : ∀ j, MvPolynomial.eval (F.p y) ((subringInProof_28.adjugate.mulVec argumentInProof_525) j) =
         ((subringInProof_28.map (MvPolynomial.eval (F.p y))).adjugate.mulVec
-          fun j => MvPolynomial.eval (F.p y) (zMod_7 j)) j := by
+          fun j => MvPolynomial.eval (F.p y) (argumentInProof_525 j)) j := by
       intro j
       rw [RingHom.map_mulVec, ← RingHom.mapMatrix_apply (MvPolynomial.eval (F.p y)) subringInProof_28.adjugate,
         RingHom.map_adjugate]

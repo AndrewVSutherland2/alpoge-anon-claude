@@ -35,10 +35,10 @@ public theorem chartSep : ConeConditionCondition_2 := by
       apply lift_injective
       rw [lift_adjoin, lift_top, ← Set.range_comp]
       rfl
-    have algebraicIndependentIdentity : ContinuousOnPtsCondition s.v (v.comap (algebraMap E F)) t := fun P => by
+    have argumentInProof_448 : ContinuousOnPtsCondition s.v (v.comap (algebraMap E F)) t := fun P => by
       rw [← g' P, Valuation.comap_apply]
       exact congrArg v (MvPolynomial.aeval_algebraMap_apply F t P).symm
-    exact ⟨T', hvImpl, hE.1 E F s v y g t (hG AlgebraicClosureCarrier E g t s s.v _ (hC s).1 top algebraicIndependentIdentity).1 hy (hE.2 E s _ g t top algebraicIndependentIdentity), g',
+    exact ⟨T', hvImpl, hE.1 E F s v y g t (hG AlgebraicClosureCarrier E g t s s.v _ (hC s).1 top argumentInProof_448).1 hy (hE.2 E s _ g t top argumentInProof_448), g',
       sep, y, hy⟩
   refine ⟨chartImpl, ?_⟩
   rintro _ _ ⟨hvImpl, T, ψ, hT, rfl, rfl⟩

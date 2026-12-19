@@ -62,7 +62,7 @@ theorem idealEqComap (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (mvPo
   exact ⟨ξ, fun z => g.map (ξ z) * W.E j (w z), rfl, rfl, h.mono fun z h => ⟨⟨h.1, rfl⟩, h.2⟩⟩
 omit A
 
-theorem maximalSpectrumIdeal (evalEqFderiv : SubringCharZeroCondition) (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (imp : EtaleNhdsCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (pt : SubmoduleCondition_6) (reg : IsOfFinAddOrderLinearIndependent) (commuteIff : SubmoduleMatrixSubringCondition)
+theorem maximalSpectrumIdeal (argumentInProof_463 : SubringCharZeroCondition) (aevalEqPolynomial : SubmoduleAnalyticOnNhdCondition) (mvPolynomialEval_4 : IsNoetherianRingFiniteTypeCondition) (imp : EtaleNhdsCondition) (residueEqZero_2 : EtaleValuationSubringCondition) (pt : SubmoduleCondition_6) (reg : IsOfFinAddOrderLinearIndependent) (commuteIff : SubmoduleMatrixSubringCondition)
     (conn : IntegralLieConnections.ClosureIsPreconnectedCondition) : LiePlaceMaxCondition := fun D C s K W l H N A R₀ ⟨_, ζ, z1Impl, z⟩ G => by
   have k : ∀ j (𝔪 : MaximalSpectrum (W.S j)), ∃ (a : DomIsDomainIsUnitSubringData C s K N) (φ : _) (g : _), (W.EtaleLamEtaleSubsemiringDepToData a j φ g ∧ MatrixAttributeFromColsData R₀ a) ∧
       ∃ q : Ideal a.R, q.IsPrime ∧ q.comap φ = 𝔪.asIdeal := fun j 𝔪 => by
@@ -71,7 +71,7 @@ theorem maximalSpectrumIdeal (evalEqFderiv : SubringCharZeroCondition) (aevalEqP
       (by rw [Nat.cast_one]; exact (Ideal.ne_top_iff_one _).1 𝔪.isMaximal.ne_top)
     exact e ▸ idealEqComap A aevalEqPolynomial mvPolynomialEval_4 imp pt conn a b q c z1Impl z2Impl powMemAddSubmonoid finCasesExacts connInProof connInProof_2
   choose a φ g h1 h2 using k
-  choose E hE using fun j => (evalEqFderiv _ _ (fun 𝔪 => (a j 𝔪).R) (φ j) fun 𝔪 => (h1 j 𝔪).1.etaleLam.1).2 ⊥ fun 𝔪 m _ => ⟨⟨𝔪, m⟩, h2 j _⟩
+  choose E hE using fun j => (argumentInProof_463 _ _ (fun 𝔪 => (a j 𝔪).R) (φ j) fun 𝔪 => (h1 j 𝔪).1.etaleLam.1).2 ⊥ fun 𝔪 m _ => ⟨⟨𝔪, m⟩, h2 j _⟩
   obtain ⟨𝒢, pr, ok⟩ : ∃ 𝒢, (∀ g ∈ 𝒢, MatrixAttributeFromColsData R₀ g) ∧ W.IsAlgClosedSubringCondition_2 N 𝒢 := ⟨⋃ j, a j '' E j, fun _ m =>
     (Set.mem_iUnion.1 m).elim fun j ⟨𝔪, _, e⟩ => e ▸ (h1 j 𝔪).2, Set.finite_iUnion fun j => (E j).finite_toSet.image _, fun _ m =>
     (Set.mem_iUnion.1 m).imp fun j ⟨𝔪, _, e⟩ => e ▸ ⟨_, _, (h1 j 𝔪).1⟩, fun j k _ _ x => by

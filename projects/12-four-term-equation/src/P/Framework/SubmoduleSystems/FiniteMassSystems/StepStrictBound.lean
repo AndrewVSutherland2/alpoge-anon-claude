@@ -91,14 +91,14 @@ theorem stepIdentity_70 {W : M.F} (hW : (Set.range W.step).Finite) : ∃ (C : M.
 
 theorem stepStrictBound (V : M.F) {ε : ℝ} (hε : 0 < ε) : ∃ (C : M.SubAntiAntitoneCastSuccLeSuccData) (v : Fin C.n → ℝ),
     (∀ j, C.c j = ⊤ ∨ C.c j = ⊥ ∨ ∃ a, C.c j = V.step a) ∧ dist (C.stepCondition_4 V) (C.univTopIdentity v) < ε := by
-  obtain ⟨W, fin, steps, isOpenMemTarget⟩ := V.rangeStrictBound_2 hε
+  obtain ⟨W, fin, steps, argumentInProof_479⟩ := V.rangeStrictBound_2 hε
   obtain ⟨C, v, hC, e⟩ := stepIdentity_70 fin
   refine ⟨C, v, fun j => ?_, ?_⟩
   · rcases hC j with h | ⟨a, h⟩
     · exact .inr (.inl h)
     · rw [h]; exact steps a
   · rw [← e]
-    exact lt_of_le_of_lt (by simpa [SubAntiAntitoneCastSuccLeSuccData.appGt] using C.valueNonnegPolynomialLe.lipschitzWithInProof_2.dist_le_mul V W) isOpenMemTarget
+    exact lt_of_le_of_lt (by simpa [SubAntiAntitoneCastSuccLeSuccData.appGt] using C.valueNonnegPolynomialLe.lipschitzWithInProof_2.dist_le_mul V W) argumentInProof_479
 end FiniteMassSubmoduleSystem
 
 end ArithmeticProofFramework

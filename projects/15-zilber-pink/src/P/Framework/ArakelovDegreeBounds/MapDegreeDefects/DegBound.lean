@@ -198,7 +198,7 @@ theorem degBoundInProof_3 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.
   have tm := primesBound_2 d (matrixInProof_195 t) hFibIdentity hHmonoIdentity_3 (by rw [← hinf, iX, iX, iX])
   rw [iX, iX] at tm
   have sl := d.degBoundInProof hFibIdentity hHmonoIdentity_3
-  have logLeNatAbs := congrArg (· * Real.log (denMatrix t)) (FiniteMassSubmoduleSystem.rank_sup_add_rank_inf U U')
+  have argumentInProof_481 := congrArg (· * Real.log (denMatrix t)) (FiniteMassSubmoduleSystem.rank_sup_add_rank_inf U U')
   simp only [degIdentity_11 d ht, hsup, hinf]
   nlinarith
 end FromColsCardSumTheory

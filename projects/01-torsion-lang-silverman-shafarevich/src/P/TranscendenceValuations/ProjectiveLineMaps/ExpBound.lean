@@ -176,11 +176,11 @@ theorem logBound_442 (hr : 5 ≤ r) (τ₁ : Fin r ⊕ Fin r ≃ Fin (m + 3)) (v
     rcases max_choice (v (mvPolynomialGtBit y i - mvPolynomialGtBit y j)) (v (mvPolynomialGtBit y j - mvPolynomialGtBit y k)) with h' | h' <;> rw [h'] at h <;> linarith
   have : Nonempty (Fin r ⊕ Fin r ≃ Fin (m + 3)) := ⟨τ₁⟩
   obtain ⟨τ₀, hminImpl⟩ := Finite.exists_min fun τ : Fin r ⊕ Fin r ≃ Fin (m + 3) => subInProof_89 τ D
-  choose q hq isOpenMemTarget using fun k : Fin (m + 2) =>
+  choose q hq argumentInProof_479 using fun k : Fin (m + 2) =>
     exists_min_image (Iio k.succ) (D k.succ) ⟨0, mem_Iio.2 k.succ_pos⟩
-  simp only [mem_Iio] at hq isOpenMemTarget
+  simp only [mem_Iio] at hq argumentInProof_479
   have hq0Impl : ∀ k : Fin (m + 2), 1 < k.succ → q k ≠ 0 := fun k hk h => by
-    have := isOpenMemTarget k 1 hk
+    have := argumentInProof_479 k 1 hk
     rw [h, hD1 _ _ k.succ_ne_zero (.inr rfl), hD2Impl _ _ hk.ne' k.succ_ne_zero addNeZero_47] at this
     linarith [(hΛ k.succ 1).2]
   have hp : ∀ k : Fin m, q k.succ.succ ≠ 0 ∧ q k.succ.succ < vEqAlgebraicIndependent k := fun k => ⟨hq0Impl _ (oneStrictBound_24 k), hq _⟩
@@ -226,7 +226,7 @@ theorem logBound_442 (hr : 5 ≤ r) (τ₁ : Fin r ⊕ Fin r ≃ Fin (m + 3)) (v
       · exact ⟨(2, 1), (vEqAlgebraicIndependent k, q k.succ.succ), (hp k).2.ne', ⟨addNeZero_44, addNeZero_47⟩, by
           rwa [h21, transcendentalAlgebraMap_9, zero_sub]⟩
   have main := powBoundInProof_895 hr τ₀ τ q hi lo D hκ symm (fun i j k => by rw [hD0]; exact (hb j k).1) (fun i j => (hb i j).2)
-    (fun j hj => hD1 _ _ (Ne.symm hj) (.inl rfl)) hyperfilterNeMul hminImpl isOpenMemTarget hlo hhi
+    (fun j hj => hD1 _ _ (Ne.symm hj) (.inl rfl)) hyperfilterNeMul hminImpl argumentInProof_479 hlo hhi
   rw [reprIdentity_7, (logIdentity_148 hy v hD τ).1, (logIdentity_148 hy v hD τ₀).2, hSuccIdentity_6, h10Impl] at main
   have h5 : (5 : ℝ) ≤ r := by exact_mod_cast hr
   have := mul_le_mul_of_nonneg_left hc (show (0 : ℝ) ≤ r - 1 by linarith)

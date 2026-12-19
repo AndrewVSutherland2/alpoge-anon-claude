@@ -15,7 +15,7 @@ include hj
 
 theorem high {lam η : ℝ} {T : DigitLevelRules W n lam η} {yh : (MixedSampleSpace → ZMod (p ^ n)) → W.M.F} (hy : Eqv yh) {c : ℝ≥0}
     (hc : lam ≤ c) {δ₁ δ₂ D ν : ℝ} (up : DistSubmoduleCondition δ₁ yh fun E => lam.toNNReal • entropyFiltration W E)
-    (mapsToIdentity : ∀ E E', IsUniformLocal (pairVariables E E') → dist (c • T.G j E' ⊞₂ yh (isHomogeneousMemAlgebraMap E E' p)) (c • T.G j E' ⊞₂ yh E) ≤ δ₂)
+    (argumentInProof_484 : ∀ E E', IsUniformLocal (pairVariables E E') → dist (c • T.G j E' ⊞₂ yh (isHomogeneousMemAlgebraMap E E' p)) (c • T.G j E' ⊞₂ yh E) ≤ δ₂)
     (hD : ∀ E E' : MixedSampleSpace → ZMod (p ^ n), IsUniformLocal E → IsUniformLocal E' → radius (lam.toNNReal • entropyFiltration W E ⊞₂ c • T.G j E') ≤ D)
     (hν : ∀ E, IsUniformLocal E → radius (polynomialIff (yh E)) ≤ ν) :
     DistSubmoduleCondition (δ₁ + 2 * δ₂ + 2 * √(2 * D * ν)) yh fun E => lam.toNNReal • T.f j E := fun E E₀ hu => by
@@ -62,8 +62,8 @@ theorem high {lam η : ℝ} {T : DigitLevelRules W n lam η} {yh : (MixedSampleS
   obtain ⟨hNegNeZeroIdentity, hIndepIdentity_7⟩ := shift eInProof hElim_2 (submoduleInjective_2 _ _)
   obtain ⟨a₀, b₀, affineInProof⟩ := step subInProof_14 eInProof hIndepIdentity_15 hElim_2
   obtain ⟨a₁, b₁, -⟩ := step powMemMem hNegNeZeroIdentity iA (indepInProof_2 hIndepIdentity_7 (by traceDivisibilityY))
-  have hIndepIdentity_35 := (distBound_18 _ _ x).trans (mapsToIdentity E E' (finTwoArrowEquivLinearIndependent subInProof_14 eInProof (indepInProof_2 hElim_2 (by traceDivisibilityY)).symm))
-  have hIndepIdentity_41 := (distBound_18 _ _ x).trans (mapsToIdentity _ _ (finTwoArrowEquivLinearIndependent powMemMem hNegNeZeroIdentity (indepInProof_2 hIndepIdentity_7 (by traceDivisibilityY)).symm))
+  have hIndepIdentity_35 := (distBound_18 _ _ x).trans (argumentInProof_484 E E' (finTwoArrowEquivLinearIndependent subInProof_14 eInProof (indepInProof_2 hElim_2 (by traceDivisibilityY)).symm))
+  have hIndepIdentity_41 := (distBound_18 _ _ x).trans (argumentInProof_484 _ _ (finTwoArrowEquivLinearIndependent powMemMem hNegNeZeroIdentity (indepInProof_2 hIndepIdentity_7 (by traceDivisibilityY)).symm))
   have flat := T.hLe_15 j hj.le _ _ (finTwoArrowEquivLinearIndependent eInProof hZMod_27 (indepInProof_2 hElim_2 (submoduleInjective_2 _ _)))
   rw [b₀] at hIndepIdentity_35
   rw [b₁, ← boxIdentity, flat, boxIdentity, show isHomogeneousMemAlgebraMap (fun ω => E ω + E₀ ω) (fun ω => E' ω + schemeIdealSheafData_4 ω) p =
@@ -134,7 +134,7 @@ theorem low (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ �
     simp only [pairVariables, Prod.mk.injEq] at e ⊢
     exact ⟨by simpa [e.2] using e.1, e.2⟩
   have hIndepIdentity_53 : Indep B argumentInProof_131 := indepInProof_2 iMemRules (zInProof_2 fWImpl (submoduleInjective_2 _ _))
-  have totalDegreeIffEval := hS.totalDegreeIffEval argumentInProof_131 hValuationEqValuationIff B hComapEqHB hIndepIdentity_53
+  have argumentInProof_518 := hS.totalDegreeIffEval argumentInProof_131 hValuationEqValuationIff B hComapEqHB hIndepIdentity_53
   have wrap := (submoduleZModLePow eqvInProof_51 (V := fun ω => -lieLeNorm E ω) (indepInProof_2 iX (by traceDivisibilityY)) (m := (p : ℝ) ^ n)
     fun ω => by simpa using qBound E ω).trans realInProof_31
   have dq := dist_le_of_eventProbability_le h.powBoundLamLe h.logBound_27 eqvRefl.eqv (valuationIffComap.1 (T.diagonalLePow j hj)) (indepIff.1 u₁).1
@@ -150,7 +150,7 @@ theorem low (realInProof_31 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hρ : 1 ≤ �
     refine (distBound_18 _ _ _).trans ?_
     rw [RadialMetricAction.distIdentity]
     refine mul_le_mul_of_nonneg_left ((dist_triangle _ _ _).trans
-      ((add_le_add ((distBound_18 _ _ _).trans dq) totalDegreeIffEval).trans ?_)) ρ.coe_nonneg
+      ((add_le_add ((distBound_18 _ _ _).trans dq) argumentInProof_518).trans ?_)) ρ.coe_nonneg
     linarith [h.mulLeOne_3 h.lamBound_17.2]
   rw [b₀] at a₀
   rw [b₁, argumentInProof_159, projMonoEq (Z' := pairVariables E' E) (by traceDivisibilityY) part, dist_comm] at a₁

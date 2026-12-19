@@ -39,8 +39,8 @@ theorem factorialRangeGt {G : ℕ → ℕ} (h : IsWeightedHomogeneousLogHeightTh
 
 end
 
-theorem subMembership_38 {subMembership B' : ℕ → ℕ} {A' : ℕ → ℕ → ℕ} (h0 : ∀ g, 0 < subMembership g)
-    (h : ∀ g M, M ≠ 0 → subMembership g ∣ M → ExplicitAbelianVarieties.NumberFieldLogHeightCondition_4 g M fun d => A' g M * d ^ B' g) : SubMembershipSubIffCondition subMembership A' B' := by
+theorem subMembership_38 {argumentInProof_508 B' : ℕ → ℕ} {A' : ℕ → ℕ → ℕ} (h0 : ∀ g, 0 < argumentInProof_508 g)
+    (h : ∀ g M, M ≠ 0 → argumentInProof_508 g ∣ M → ExplicitAbelianVarieties.NumberFieldLogHeightCondition_4 g M fun d => A' g M * d ^ B' g) : SubMembershipSubIffCondition argumentInProof_508 A' B' := by
   refine fun g => ⟨h0 g, fun M hM hd τ k _ c₀ y ⟨hτ, _, hζ, _⟩ hc₀ hy => ?_⟩
   haveI : NeZero M := ⟨hM.ne'⟩
   have hM' : (M : ℂ) ≠ 0 := Nat.cast_ne_zero.2 hM.ne'

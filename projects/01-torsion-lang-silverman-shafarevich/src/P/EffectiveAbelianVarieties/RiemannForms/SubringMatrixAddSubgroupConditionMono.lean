@@ -23,14 +23,14 @@ theorem funPropGood_2 (c : ComputableMatrixCondition_9) (s : ComputableMatrixCon
   obtain ⟨S, hS, s⟩ := s
   obtain ⟨F, hF, f⟩ := f
   refine ⟨fun n => F (S (C n + 16 * n) + 16 * n), by fun_prop, fun n K _ A σ U t u hK hd good hu => ?_⟩
-  obtain ⟨Ω, fac, mvPolynomialLeFinrank⟩ := c n K A σ U t u hK hd good hu
-  obtain ⟨j, mapsToIdentity, pr⟩ := existsMatrixOfReal fac.1
+  obtain ⟨Ω, fac, argumentInProof_491⟩ := c n K A σ U t u hK hd good hu
+  obtain ⟨j, argumentInProof_484, pr⟩ := existsMatrixOfReal fac.1
   have card : Fintype.card (Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A) ⊕ Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A)) ≤ 16 * n := by
     rw [Fintype.card_sum, Fintype.card_fin]
     omega
   have span := s _ j _ (C n + 16 * n) (card.trans (Nat.le_add_left _ _)) pr
-    ((mvPolynomialLeFinrank j mapsToIdentity).mono (Nat.le_add_right _ _))
-  exact fac.altPos mapsToIdentity (Nat.factorial_ne_zero _)
+    ((argumentInProof_491 j argumentInProof_484).mono (Nat.le_add_right _ _))
+  exact fac.altPos argumentInProof_484 (Nat.factorial_ne_zero _)
     (f _ j _ _ (card.trans (Nat.le_add_left _ _)) pr (span.mono (Nat.le_add_right _ _)))
 
 theorem addSubgroupCard (p : ComputableFactorialCondition_5) (c : ComputableAddSubgroupCondition) : ComputableAddSubgroupCondition_3 := by

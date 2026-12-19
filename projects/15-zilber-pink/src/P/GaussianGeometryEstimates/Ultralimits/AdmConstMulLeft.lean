@@ -197,15 +197,15 @@ theorem InlCondition.smul (h : S.InlCondition y x) (t : ℝ≥0) : ∃ y', S.Inl
     (∀ i, dist (y' i) (t • y i) ≤ 2) ∧
     ∀ i ρ, BinaryForms.IsIntegerStepWithin (y i) ρ → BinaryForms.IsIntegerStepWithin (y' i) (⌈(t : ℝ) * ρ⌉₊ + 1) := by
   obtain ⟨ha, hy, rfl⟩ := h
-  choose y' fin le isOpenMemTarget lab using fun i => existsAlgebraMapRange S.d (ha.fin i) t
+  choose y' fin le argumentInProof_479 lab using fun i => existsAlgebraMapRange S.d (ha.fin i) t
   obtain ⟨ρ, hρ, hAbsurdIdentity⟩ := ha.range
   have e := tendstoGtDist_6 (y := fun i => t • y i) (c := 2)
-    (.of_forall fun i => (dist_comm _ _).trans_le (isOpenMemTarget i))
+    (.of_forall fun i => (dist_comm _ _).trans_le (argumentInProof_479 i))
   have adm : S.IntegralIdentityLogCondition y' := ⟨fin, ⟨_, fun i => lab i _ (hρ i),
       addEqFilter (fun i => by positivity) (hAbsurdIdentity.const_mul_left _) 1⟩,
     filterIdentity_32 (by simpa only [L2Filtration.mulIdentity_2] using ha.mean.const_mul_left (t : ℝ)) e,
     IntegralIdentityLogCondition.filterIdentity_10 ha fin le⟩
-  refine ⟨y', ?_, IntegralIdentityLogCondition.heightLogHeight ha adm le, isOpenMemTarget, lab⟩
+  refine ⟨y', ?_, IntegralIdentityLogCondition.heightLogHeight ha adm le, argumentInProof_479, lab⟩
   exact submoduleInProof_22.rep (separationQuotientUltrafilter.distTendstoNhdsUnique t ⟨y, hy⟩) adm e
 theorem InlCondition.valuationStrictBound (h : S.InlCondition y x) (g : RenamingSeq) :
     S.InlCondition (fun i => g i • y i) (S.filterInProof_13 g x) ∧ S.ht (fun i => g i • y i) = S.ht y := by
@@ -222,16 +222,16 @@ theorem InlCondition.inlConditionLeDist (h : S.InlCondition y x) (a : ℝ≥0) :
     ∀ i, BinaryForms.IsIntegerStepWithin (y' i) ⌈((2 * a : ℝ≥0) : ℝ) * S.lam i⌉₊ := by
   obtain ⟨ha, hy, rfl⟩ := h
   obtain ⟨ρ, hρ, -⟩ := ha.range
-  choose y' fin le isOpenMemTarget lab using fun i => distBound_29 S.d (ha.fin i) (hρ i) (a * S.lam i)
+  choose y' fin le argumentInProof_479 lab using fun i => distBound_29 S.d (ha.fin i) (hρ i) (a * S.lam i)
   have lab' i : BinaryForms.IsIntegerStepWithin (y' i) ⌈((2 * a : ℝ≥0) : ℝ) * S.lam i⌉₊ := by
     convert lab i using 2; push_cast; ring
   have e := tendstoGtDist_6 (y := fun i => ((y i).truncate (a * S.lam i)).shiftByNegFirstMoment) (c := 2)
-    (.of_forall fun i => (dist_comm _ _).trans_le (isOpenMemTarget i))
+    (.of_forall fun i => (dist_comm _ _).trans_le (argumentInProof_479 i))
   have le1Impl i : S.d.D (y' i) ≤ 1 * S.d.D (y i) := by rw [one_mul]; exact le i
   have adm : S.IntegralIdentityLogCondition y' := ⟨fin, ⟨_, lab', lamEqFilter_5 (2 * a)⟩, filterIdentity_32 (by
     simp only [L2Filtration.valueEqZero_13 (matrixIdentity_7 S.A)]; exact isLittleO_zero _ _) e,
     IntegralIdentityLogCondition.filterIdentity_10 ha fin le1Impl⟩
-  refine ⟨y', ?_, by simpa using IntegralIdentityLogCondition.heightLogHeight ha adm le1Impl, fun i => (isOpenMemTarget i).trans (by norm_num), lab'⟩
+  refine ⟨y', ?_, by simpa using IntegralIdentityLogCondition.heightLogHeight ha adm le1Impl, fun i => (argumentInProof_479 i).trans (by norm_num), lab'⟩
   rw [S.filterIdentity_20]
   exact submoduleInProof_22.rep (submoduleInProof_22.inlConditionLeDist a ⟨y, hy⟩) adm e
 theorem lamInProof_5.powDvdIdeal {a} (h : x ∈ S.lamInProof_5 a) : x ∈ S.lamInProof := by

@@ -163,11 +163,11 @@ theorem distLePow_19 {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i
     d.locInProof_4 top.2 top.1 r fun V hV hi => Real.le_sqrt_of_sq_le ?_)
   refine distLePow_54 W o d (finInProof_4 hP) hg.1 hl hV hi ?_
   have cVImpl : R.LocMeasureCondition_2 ![V, X] _ := measureRealNonneg hV d.detLog hi 0 h
-  have evalEqZero_3 : FamImpl R ![V + (1 : IntSeq) • X, V] :=
+  have argumentInProof_464 : FamImpl R ![V + (1 : IntSeq) • X, V] :=
     famInProof_17 (.famInProof_2 (finCasesInProof cVImpl)) d.exp d.ne (d.detLogBelow hV hi).1
-  rw [one_smul] at evalEqZero_3 ⊢
+  rw [one_smul] at argumentInProof_464 ⊢
   have clean : W.IsClean (.fin P) (Set.range (W.K ![V + X, V])) :=
     hg.2.1 _ _ cVImpl (Fin.forall_fin_two.2 ⟨top.1, zMembership_3 hx⟩) (by simpa using d.factorialBound)
-  exact clean _ (W.rangeMembership_4 evalEqZero_3 r 0) _ (W.rangeMembership_4 evalEqZero_3 r 1)
+  exact clean _ (W.rangeMembership_4 argumentInProof_464 r 0) _ (W.rangeMembership_4 argumentInProof_464 r 1)
 
 end ArithmeticProofFramework.Ultralimits.ILeSqrtOfSqLeTheory

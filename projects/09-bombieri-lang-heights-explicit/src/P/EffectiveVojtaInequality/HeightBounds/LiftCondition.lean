@@ -13,7 +13,7 @@ open NumberField Height Module MvPolynomial Finset
 
 variable {n : ℕ}
 
-section FourTermHeightAlternative
+section Auxiliary
 
 variable {R : Type} [CommRing R]
 
@@ -70,7 +70,7 @@ private theorem mapSumEq {S : Type} [CommRing S] (f : R →+* S) (y : Fin n → 
     f (algebraMapIff y j) = algebraMapIff (f ∘ y) j := by
   induction j using schemeSetting_5 <;> simp [map_sum]
 
-end FourTermHeightAlternative
+end Auxiliary
 
 private def mvPolynomialEmpty_2 (n : ℕ) : Fin (n + 2) → MvPolynomial (Fin n ⊕ Empty) ℤ :=
   algebraMapIff fun i => X (.inl i)

@@ -98,12 +98,12 @@ theorem polynomialIdentity_2 (S : Finset ι) : ∀ g : Matrix ι ι K, FamElimIn
   push Not at z
   obtain ⟨i, auxTerm, j, measurableGtMvPolynomial, n⟩ := z
   obtain ⟨⟨a, c⟩, m, l⟩ := (S ×ˢ S).exists_max_image (fun t => O.valuation (g t.1 t.2)) ⟨(i, j), Finset.mk_mem_product auxTerm measurableGtMvPolynomial⟩
-  obtain ⟨measureInProof_2, matrixInProof_8⟩ := Finset.mem_product.1 m
+  obtain ⟨argumentInProof_487, matrixInProof_8⟩ := Finset.mem_product.1 m
   have z : g a c ≠ 0 := O.valuation.pos_iff.1 ((O.valuation.pos_iff.2 n).trans_le (l (i, j) (Finset.mk_mem_product auxTerm measurableGtMvPolynomial)))
   have k : κ a = κ c := by_contra fun n => z (b a c n)
   have k' : ∀ i, κ (Equiv.swap a c i) = κ i := Equiv.apply_swap_eq_self k
-  have s' : ∀ i, (Equiv.swap a c i ∈ S) = (i ∈ S) := Equiv.apply_swap_eq_self (v := (· ∈ S)) (propext (iff_of_true measureInProof_2 matrixInProof_8))
-  have fx : ∀ i ∉ S, Equiv.swap a c i = i := fun i h => Equiv.swap_apply_of_ne_of_ne (fun t => h (t ▸ measureInProof_2)) fun t => h (t ▸ matrixInProof_8)
+  have s' : ∀ i, (Equiv.swap a c i ∈ S) = (i ∈ S) := Equiv.apply_swap_eq_self (v := (· ∈ S)) (propext (iff_of_true argumentInProof_487 matrixInProof_8))
+  have fx : ∀ i ∉ S, Equiv.swap a c i = i := fun i h => Equiv.swap_apply_of_ne_of_ne (fun t => h (t ▸ argumentInProof_487)) fun t => h (t ▸ matrixInProof_8)
   have := (finiteIndexInProof_25 (g.submatrix (Equiv.swap a c) id) (fun i j n => b _ j (by rwa [k'])) (fun i j n c => o _ j (fun t => n (c.elim
     (fun c => (fx i c).symm.trans t) fun c => (Equiv.swap a _).injective (t.trans (fx j c).symm))) (by rwa [s'])) c matrixInProof_8 (by simpa using z) fun i auxTerm j measurableGtMvPolynomial => by
       simpa using l (Equiv.swap a c i, j) (Finset.mk_mem_product (by rwa [s']) measurableGtMvPolynomial)).mul (a := (1 : Matrix ι ι O).submatrix (Equiv.swap a c) id)

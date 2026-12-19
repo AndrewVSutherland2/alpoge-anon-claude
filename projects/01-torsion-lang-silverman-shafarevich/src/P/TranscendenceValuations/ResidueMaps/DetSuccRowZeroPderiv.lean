@@ -114,14 +114,14 @@ theorem totalDegreeEqAeval {y : ι → K} {o : ι} {e : μ → ι} (h : Algebrai
   rw [algebraicIndependent_iff.1 h Q a, map_zero]
 theorem mvPolynomialIdentity {A B : MvPolynomial ι k} (h : (A * B).IsHomogeneous δ) (z : A * B ≠ 0) (a : eval 0 A ≠ 0) : IsUnit A := by
   classical
-  obtain ⟨m, hm, aevalEqZero⟩ := B.support.exists_min_image Finsupp.degree (support_nonempty.2 (right_ne_zero_of_mul z))
+  obtain ⟨m, hm, argumentInProof_447⟩ := B.support.exists_min_image Finsupp.degree (support_nonempty.2 (right_ne_zero_of_mul z))
   have a' : A.coeff 0 ≠ 0 := by simpa [constantCoeff_eq] using a
   have c : (A * B).coeff m = A.coeff 0 * B.coeff m := by
     rw [coeff_mul]
     refine Finset.sum_eq_single (0, m) (fun p hp ne => ?_) (by simp)
     by_contra q
     have e : p.1 + p.2 = m := by simpa using hp
-    have l := aevalEqZero _ (mem_support_iff.2 (right_ne_zero_of_mul q))
+    have l := argumentInProof_447 _ (mem_support_iff.2 (right_ne_zero_of_mul q))
     rw [← e, map_add] at l
     have p0 : p.1 = 0 := (Finsupp.degree_eq_zero_iff _).1 (by omega)
     exact ne (Prod.ext p0 (by rw [← e, p0, zero_add]))

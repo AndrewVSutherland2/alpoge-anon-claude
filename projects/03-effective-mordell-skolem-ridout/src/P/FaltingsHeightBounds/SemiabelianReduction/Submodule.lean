@@ -191,14 +191,14 @@ theorem rangeIdentity_21 {a : O} (hΔ : IsUnit (comapIffValuation a).Δ) {y : Fi
     ((hJImpl u).1 u₁ t) ((hJImpl v).1 v₁ t) (map_pow i _ N ▸ lamSubmodule) v₂
   obtain ⟨r, r₀, r₁, r₂⟩ := (q.map i).exists_le_prime_disjoint (η.primeCompl.map j)
     (Set.disjoint_left.2 fun _ m ⟨s, p, e⟩ => p (signIdentity η le s (e ▸ m)))
-  obtain ⟨v, hvImpl, t, wittVector_6⟩ := HasPrimitiveCoordsMod.intermediateFieldGt hφ hΔ (r := r) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, fun m => Set.disjoint_left.1 r₂
+  obtain ⟨v, hvImpl, t, argumentInProof_524⟩ := HasPrimitiveCoordsMod.intermediateFieldGt hφ hΔ (r := r) ⟨_, hQ z par (nz isHomogeneousDvdCastRingHom), l, fun m => Set.disjoint_left.1 r₂
       m ⟨_, isHomogeneousDvdCastRingHom, rfl⟩⟩
     ⟨x, hw.trans ((congrArg _ (funext fun t => (congrArg φ (hx t)).trans (map_mul φ _ _))).trans
       (WeierstrassCurve.Projective.smul_eq _ ((map_ne_zero_iff φ hφ).2 w₁).isUnit)), 1,
       (mul_eq_left₀ w₁).1 (hx 1).symm ▸ r₀.one_notMem⟩
   rw [sub_sub_cancel] at hvImpl
   choose s m d using fun u => down (Dvd.intro _ ((lamInProof_9 hφ (hP y (fun _ _ => mul_comm _ _) y₀) hvImpl t u).trans
-    (mul_comm _ _))) fun m => wittVector_6 (r₁ m)
+    (mul_comm _ _))) fun m => argumentInProof_524 (r₁ m)
   choose x e using fun u => (d u).trans (mul_dvd_mul_right (Finset.dvd_prod_of_mem s (Finset.mem_univ u)) _)
   have s₀ : ∏ u, s u ∉ q := prod_mem (S := q.primeCompl) fun u _ => m u
   have isSymmOneUnivIdentity : y t ≠ 0 := fun k => y₀ (funext fun u => (mul_eq_zero.1 ((e u).trans (by rw [k, zero_mul]))).resolve_left

@@ -78,7 +78,7 @@ theorem detBound_11 (hA : SiegelModularVarieties.F.SubfieldCountableCondition) (
   haveI : IsTotallyReal F := ⟨fun v => InfinitePlace.isReal_iff.2 (ComplexEmbedding.isReal_iff.2 (RingHom.ext fun z =>
     (tr.2 _ (hx v.embedding z ▸ (tr.2 z z.2 _).1) (.refl ℂ)).2))⟩
   obtain ⟨ε, rfl⟩ : ∃ ε₀ : FlipCondition D.n F, ε₀.map (algebraMap F ℂ) = ε := ⟨of fun i j => ⟨_, subtypeEqA i j⟩, rfl⟩
-  obtain ⟨D₁, P, ι, m, O, X, ⟨s1, n1, toAffinePoint, dt, ci⟩, one, e1, e2, varLocalHeight, om, kl, totalDegreeIffEval⟩ := hB F D ε sD
+  obtain ⟨D₁, P, ι, m, O, X, ⟨s1, n1, toAffinePoint, dt, ci⟩, one, e1, e2, varLocalHeight, om, kl, argumentInProof_518⟩ := hB F D ε sD
     (fun y => aEqB_10 (algebraMap F ℂ) (by rw [ofRealIdentity_4, ofRealIdentity_4, subIff_2, hε])) (aEqB_10 (algebraMap F ℂ) (by rw [ofRealIdentity_4, id])) (fun z => ε0 (by rw [z, matrixEqZero_4]))
     fun Y y => by
       obtain ⟨z, e⟩ := sc _ (aevalGtEval (algebraMap F ℂ) y)
@@ -105,7 +105,7 @@ theorem detBound_11 (hA : SiegelModularVarieties.F.SubfieldCountableCondition) (
       exact congrArg x (RingHom.ext fun z => (hx φ z).symm.trans (r z z.2).symm)⟩
   have submoduleExpIdentity_5 : ∀ i k, IsIntegral ℤ ((discr F : ℂ) * (killingMatrix D.L ℂ * P.map (algebraMap F ℂ)) i k) := fun i k => by
     rw [← aevalMatrixEq (algebraMap F ℂ), ← ofRealIdentity_4, ← map_intCast (algebraMap F ℂ), map_apply, ← map_mul]
-    exact (totalDegreeIffEval i k).map (algebraMap F ℂ).toIntAlgHom
+    exact (argumentInProof_518 i k).map (algebraMap F ℂ).toIntAlgHom
   have resInProof_5 (z) (m : z ∈ F) : ∃ ω ∈ cenImpl D₁.L ℚ, P.map (algebraMap F ℂ) * matrixInProof_8 ω = z • P.map (algebraMap F ℂ) :=
     (om ⟨z, m⟩).imp fun ω h => ⟨h.1, by
       rw [show matrixInProof_8 ω = (ω.map (Rat.cast : ℚ → F)).map (algebraMap F ℂ) from Matrix.ext fun _ _ => (map_ratCast (algebraMap F ℂ) _).symm, ← ofRealIdentity_4, h.2]; rfl⟩

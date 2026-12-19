@@ -31,9 +31,9 @@ theorem stepInProof_15 {S : SubalgebraEndUZeroStabData M} {y : OneCoordFiltratio
 
 theorem distLeAdd_19 (z : OneCoordFiltration M) : ∀ᶠ R : ℕ in atTop, dist z (roundedTruncation R z) ≤
     1 + √M.mass := by
-  have isOpenMemTarget := ((L2Filtration.tendstoGeAtTop z).comp tendsto_natCast_atTop_atTop).eventually
+  have argumentInProof_479 := ((L2Filtration.tendstoGeAtTop z).comp tendsto_natCast_atTop_atTop).eventually
       (Metric.ball_mem_nhds z one_pos)
-  filter_upwards [isOpenMemTarget] with R hR
+  filter_upwards [argumentInProof_479] with R hR
   have clip : dist z (L2Filtration.truncate (R : ℝ≥0) z) ≤ 1 := by
     rw [dist_comm]
     exact (Metric.mem_ball.1 hR).le
@@ -111,15 +111,15 @@ theorem distLeCard_36 (e : ℕ) {f g : (ZMod p)[X]} (powMemO : IsMaxOrderIndexSe
   have smImpl : ∀ x : OnePoint K → OneCoordFiltration M, (p : ℝ≥0) ^ e • frobeniusLimit p (C.map (onePointEmbedding p)) x (onePointEmbedding p s) =
       frobeniusLimit p (C.map (onePointEmbedding p)) (fun u => (p : ℝ≥0) ^ e • x u) (onePointEmbedding p s) := fun x => by
     rw [← powIdentity_16 p x (onePointEmbedding p s) C e, (inftyMapPow (K := K) p e s).1]
-  have isOpenMemTarget : ∀ v ∈ C, ∀ᶠ R : ℕ in atTop, dist ((p : ℝ≥0) ^ e • y (onePointEmbedding p v))
+  have argumentInProof_479 : ∀ v ∈ C, ∀ᶠ R : ℕ in atTop, dist ((p : ℝ≥0) ^ e • y (onePointEmbedding p v))
       (roundedTruncation R ((p : ℝ≥0) ^ e • y (onePointEmbedding p v))) ≤ 1 + √M.mass := fun v _ =>
           distLeAdd_19 _
-  obtain ⟨R, hR⟩ := ((Filter.eventually_all_finset C).2 isOpenMemTarget).exists
+  obtain ⟨R, hR⟩ := ((Filter.eventually_all_finset C).2 argumentInProof_479).exists
   obtain ⟨z', hz'⟩ : ∃ z' : OnePoint K → OneCoordFiltration M, ∀ v, z' (onePointEmbedding p v) =
       ((2 * ⌊(p : ℝ≥0) ^ e * ω v / 2⌋₊ : ℕ) : ℝ≥0) • S.isWeightedHomogeneousIffFilter (onePointEmbedding p v) ⊞₂ roundedTruncation R
           ((p : ℝ≥0) ^ e • y (onePointEmbedding p v)) :=
     ⟨Function.extend (onePointEmbedding p) _ 0, fun v => (onePointEmbedding p).injective.extend_apply _ _ v⟩
-  have subMembership := toNatIdentity p hS C (n := fun v => ⌊(p : ℝ≥0) ^ e * ω v / 2⌋₊) powMemO
+  have argumentInProof_508 := toNatIdentity p hS C (n := fun v => ⌊(p : ℝ≥0) ^ e * ω v / 2⌋₊) powMemO
     (z := fun u => roundedTruncation R ((p : ℝ≥0) ^ e • y u)) (z' := z')
         (fun v _ => ⟨R, BinaryForms.rangeStepIdentity R _⟩)
     (fun v hvImpl a => stepInProof_15 (hy v hvImpl) hq R a) (fun v _ => hz' v) s
@@ -149,7 +149,7 @@ theorem distLeCard_36 (e : ℕ) {f g : (ZMod p)[X]} (powMemO : IsMaxOrderIndexSe
       (((matrixIdentityOnePoint (wt p ω e) C f g).toNat : ℝ≥0) • S.isWeightedHomogeneousIffFilter (onePointEmbedding p (onePoint_4 f g s)) ⊞₂
         frobeniusLimit p (C.map (onePointEmbedding p)) (fun u => (p : ℝ≥0) ^ e • y u) (onePointEmbedding p s)) ≤
             C.card * (1 + √M.mass) := by
-    rw [subMembership]
+    rw [argumentInProof_508]
     exact (distBound_18 _ _ _).trans round
   rw [smImpl, smImpl]
   exact (dist_triangle _ _ _).trans ((add_le_add signIdentity mid).trans_eq (by ring))

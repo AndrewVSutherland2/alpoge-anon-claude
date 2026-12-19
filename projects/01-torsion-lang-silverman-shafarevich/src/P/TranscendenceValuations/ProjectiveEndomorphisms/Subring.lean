@@ -278,7 +278,7 @@ theorem cardLeAdd_22 {B : ℕ} (pp : HFCondition K 2 B) (hf : ∀ i, ∃ F, f.F 
     rw [← hc, subringInProof_10, ← o.φ.commutes, ← map_sub, finrankBoundIff_3, (hS O hO).2, ← (hS v hvImpl).2, ← finrankBoundIff_3, map_sub,
       o.φ.commutes, hc, one_pow] at a
     exact mul_left_cancel₀ c0 (((algebraMapMemSubring v c).mul (s.pow _)).eq a)
-  have existsCastSubmatrix : ∀ σ τ', subgroupInProof P' σ τ' → τ' u = u ∨ τ' u * u = 1 := fun σ τ' t' => by
+  have argumentInProof_466 : ∀ σ τ', subgroupInProof P' σ τ' → τ' u = u ∨ τ' u * u = 1 := fun σ τ' t' => by
     obtain ⟨τ, t⟩ := d σ
     have t0 := (map_ne_zero τ').2 u0
     have a : ∀ v, v ≠ v₀ → v ≠ v₁ → v.valuationIdentity (τ' u) = 0 := fun v a b => by
@@ -337,7 +337,7 @@ theorem cardLeAdd_22 {B : ℕ} (pp : HFCondition K 2 B) (hf : ∀ i, ∃ F, f.F 
       have s1 := ((hS v hvImpl).1.oneLeFinrank t _ _).2 s
       rw [map_sub, t.1] at s1
       rw [map_add, map_inv₀]
-      rcases existsCastSubmatrix σ τ t with q | q
+      rcases argumentInProof_466 σ τ t with q | q
       · rw [q] at s1
         rw [subringInProof_10.eq s1 s]
       · rw [eq_inv_of_mul_eq_one_left ((subringInProof_10.mul s1 s).eq (by simp [q, subringInProof_10])), inv_inv, add_comm]

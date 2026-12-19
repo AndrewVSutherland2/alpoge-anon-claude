@@ -19,13 +19,13 @@ theorem haveILeRfl : SubringSupportMonomialCondition := by
   obtain ⟨_, _, _, anti⟩ := ScaleRegime.iffSubIffSubring.1 ScaleRegime.antitoneStrictBound s hok
   obtain ⟨ht, htlImpl, hLamEqDivEqMulInv⟩ := ScaleRegime.iffSubIffSubring.1 ScaleRegime.lamBound_2 s hok
   have hl : 2 ≤ s.lam := ht.trans htlImpl
-  have dEqAdd : ((dataExtIff z R hf hz).sumR : ℝ) ≤ s.lam * s.lam ^ 2 := by
+  have argumentInProof_457 : ((dataExtIff z R hf hz).sumR : ℝ) ≤ s.lam * s.lam ^ 2 := by
     have : (dataExtIff z R hf hz).sumR = k * R := by simp [BinaryForms.Data.sumR, dataExtIff, dataInProof]
     rw [this, Nat.cast_mul]
     gcongr
   have hSLeUniv := ScaleRegime.iffSubIffSubring.1 (ScaleRegime.sumLeData hA h₀ 5
       (ScaleRegime.mvPolynomialInProof_3 (by intro _ _; omega))) s hok
-    (dataExtIff z R hf hz) (dEqAdd.trans (by rw [← pow_succ']; gcongr <;> linarith))
+    (dataExtIff z R hf hz) (argumentInProof_457.trans (by rw [← pow_succ']; gcongr <;> linarith))
     ((Real.log_le_self (by positivity)).trans ?_) hD
   · refine (hSLeUniv.depGt (hdvd k Q hQ hk argumentInProof_397)).mono
         (by linarith [anti (show 1 ≤ 5 by norm_num)]) fun p hp x => ?_

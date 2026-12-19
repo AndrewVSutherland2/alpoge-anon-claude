@@ -10,11 +10,11 @@ def CellConditionSystemCondition_2 : Prop := CoversAndRothBounds.NumberFieldFini
     SystemCondition (fun s => ack 18 (s + 5)) → CellSmallCondition → AckCondition_4 ∧ ArithmeticCondition_68
 
 theorem ackCondition_11 (bGt : ModelCondition) (iooNeHasDerivAt : TopologicalSpaceMeromorphicAt) (argumentInProof_160 : CoversAndRothBounds.NumberFieldFinitePlaceCondition) (cells : TopIntSmulSubData)
-    (existsMvPolynomialAeval_3 : PrimeCharPCondition_20) (maximalInProof_2 : CellCondition System.ModelCondition) (zXConditionY : SystemCharZeroCondition_2) (existsSubalgebraDistCondition : CellFiniteTypeCondition)
+    (existsMvPolynomialAeval_3 : PrimeCharPCondition_20) (maximalInProof_2 : CellCondition System.ModelCondition) (zXConditionY : SystemCharZeroCondition_2) (argumentInProof_469 : CellFiniteTypeCondition)
     (argumentInProof_163 : IsDomainCharZeroCondition_2) (filterTop_2 : TopologicalSpaceEvalIdentity) (weights : CellConditionSystemCondition) (formsImpl : SystemCondition_2)
     (height : SystemCondition fun s => ack 18 (s + 5)) (cellInProof_5 : CellSmallCondition) (last : CellConditionSystemCondition_2) :
     AckCondition_4 ∧ ArithmeticCondition_68 :=
   last argumentInProof_160 existsMvPolynomialAeval_3 maximalInProof_2 (fun g S Q co cell hg h => formsImpl Q (maximalInProof_2 g S Q co cell hg h)
-    (weights bGt iooNeHasDerivAt cells maximalInProof_2 zXConditionY existsSubalgebraDistCondition argumentInProof_163 filterTop_2 g S Q co cell hg h)) height cellInProof_5
+    (weights bGt iooNeHasDerivAt cells maximalInProof_2 zXConditionY argumentInProof_469 argumentInProof_163 filterTop_2 g S Q co cell hg h)) height cellInProof_5
 
 end Arithmetic.MilnorWood.PointedCurveNormalForms

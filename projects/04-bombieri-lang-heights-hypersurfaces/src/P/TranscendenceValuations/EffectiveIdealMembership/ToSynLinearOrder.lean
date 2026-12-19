@@ -37,7 +37,7 @@ theorem elim (toFinsetBotLe : IsNoetherianRingMonomialOrder) (k : Type) {σ κ :
   obtain ⟨G, hG⟩ := toFinsetBotLe _ k σ m J
   refine ⟨G.sup totalDegree, fun s hs x hx => ?_⟩
   obtain ⟨c, hc⟩ := hJImpl s hs
-  have totalDegreeIffEval : ∀ a b : σ →₀ ℕ, m.toSyn a ≤ m.toSyn b → (∀ i ∉ range e, b i = 0) → ∀ i ∉ range e, a i = 0 := fun a b h hb i hi => by
+  have argumentInProof_518 : ∀ a b : σ →₀ ℕ, m.toSyn a ≤ m.toSyn b → (∀ i ∉ range e, b i = 0) → ∀ i ∉ range e, a i = 0 := fun a b h hb i hi => by
     rcases h.eq_or_lt with h | h
     · exact m.toSyn.injective h ▸ hb i hi
     · obtain ⟨l, h1, h2⟩ := Finsupp.Lex.lt_iff.1 (MonomialOrder.lex_lt_iff.1 h)
@@ -49,7 +49,7 @@ theorem elim (toFinsetBotLe : IsNoetherianRingMonomialOrder) (k : Type) {σ κ :
     intro p hp h0 hd
     obtain ⟨A, rfl⟩ := exists_rename_eq_of_vars_subset_range p e he fun i hi => by
       obtain ⟨a, ha, hi⟩ := (mem_vars i).1 hi
-      exact not_not.1 fun h => Finsupp.mem_support_iff.1 hi (totalDegreeIffEval _ _ (m.le_degree ha) h0 i h)
+      exact not_not.1 fun h => Finsupp.mem_support_iff.1 hi (argumentInProof_518 _ _ (m.le_degree ha) h0 i h)
     rw [ev]
     refine hx A (le_trans (Finset.sup_le fun a ha => ?_) hd) hp
     have := le_totalDegree (p := rename e A) (s := a.mapDomain e) (by
@@ -69,7 +69,7 @@ theorem elim (toFinsetBotLe : IsNoetherianRingMonomialOrder) (k : Type) {σ κ :
         (le_trans (Finset.sup_mono (support_map_subset _ g)) (Finset.le_sup (f := totalDegree) g1))
       have hu : IsUnit (m.leadingCoeff (map (eval c) g)) := (m.leadingCoeff_ne_zero_iff.2 continuousLinearMapInProof).isUnit
       have h1 := m.degree_reduce_lt hu subgroupInProof_2 hz
-      have h2 := ih _ h1 _ rfl (sub_mem hp (Ideal.mul_mem_left _ _ decayLog)) (totalDegreeIffEval _ _ h1.le h0)
+      have h2 := ih _ h1 _ rfl (sub_mem hp (Ideal.mul_mem_left _ _ decayLog)) (argumentInProof_518 _ _ h1.le h0)
       rwa [MonomialOrder.reduce, map_sub, map_mul, liftExistsNatGe, mul_zero, sub_zero] at h2
   refine fun P hP => (ev P).symm.trans (key _ _ rfl hP fun i hi => ?_)
   by_cases h : rename e P = 0

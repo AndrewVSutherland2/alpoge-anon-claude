@@ -35,16 +35,16 @@ theorem cardCondition_9 (span : WittCoordinateVanishing.PrimeIsAlgClosedConditio
   evalDistinct_2 _ (loc span _ (cardIdentityDepHne subfieldIff L rule))
 
 section
-variable (idealMembership : ∀ j, 2 ≤ j → RationalAbc.LogRadicalBoundAbove j (RationalAbc.logRadicalCutoff (towerConstantsSize arithmeticInProof_7) j))
+variable (argumentInProof_477 : ∀ j, 2 ≤ j → RationalAbc.LogRadicalBoundAbove j (RationalAbc.logRadicalCutoff (towerConstantsSize arithmeticInProof_7) j))
   (argumentInProof_163 : LogRadicalCutoffLeTower)
-include idealMembership argumentInProof_163
+include argumentInProof_477 argumentInProof_163
 
 theorem abcStatementNaturalInequalityAt (nat : RationalAbc.NaturalInequalityAtOfLogRadicalBound) (n : ℕ) :
     AbcStatement.NaturalInequalityAt (1 / (n + 1)) (AbcStatement.tower 3 (12 * n + 90) : ℕ) :=
-  nat n _ (12 * (n + 2) + 65) (argumentInProof_163 _ (by omega)) (idealMembership _ (by omega))
+  nat n _ (12 * (n + 2) + 65) (argumentInProof_163 _ (by omega)) (argumentInProof_477 _ (by omega))
 
 theorem towerIdealMembership (h : RationalAbc.AbcStatementTowerCondition_3) : RationalAbc.CoprimeLogbCondition (12 : ℕ) (78 : ℕ) :=
-  h 12 65 (by norm_num) fun j hj => ⟨_, argumentInProof_163 j hj, idealMembership j hj⟩
+  h 12 65 (by norm_num) fun j hj => ⟨_, argumentInProof_163 j hj, argumentInProof_477 j hj⟩
 end
 
 end Arithmetic.AbcPolynomialMethod

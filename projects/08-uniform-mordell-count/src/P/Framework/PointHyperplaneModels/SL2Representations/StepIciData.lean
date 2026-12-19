@@ -148,8 +148,8 @@ theorem subLeDist_22 (x y : M.F) {ε : ℝ} (hε : 0 < ε) : ∃ δ > 0, ∀ O :
   obtain ⟨δ, hδ, h⟩ := subLeDist_21 x y (ε := ε ^ 2 / (2 * dist x y + 1)) (by positivity)
   refine ⟨δ, hδ, fun O hO => (abs_le_of_sq_le_sq' ?_ hε.le).2⟩
   refine (IocSubsetIoiSelfVolumeRealIocOfLeTheory.distBound_111 (distBound_96 ⊤ O le_top) (stepApplyIteEq ⊤ O le_top) x y).trans ?_
-  have isOpenMemTarget := h O hO
-  rw [← sub_le_iff_le_add', le_div_iff₀ (by positivity)] at isOpenMemTarget
+  have argumentInProof_479 := h O hO
+  rw [← sub_le_iff_le_add', le_div_iff₀ (by positivity)] at argumentInProof_479
   have short := sub_nonneg.2 (distBound_96 ⊤ O le_top x y)
   nlinarith [mul_nonneg short short]
 

@@ -87,8 +87,8 @@ theorem matrixConditionEqImage : IsPolarToInvariants (hyperplaneFiltration D η 
   obtain ⟨d, hd⟩ := eventually_atTop.1 hφ.2
   rw [finsuppSingleIdentity h hG hφ hd]
   refine ⟨?_, fun s hs => ?_⟩
-  · obtain ⟨topInProof, topInProof_2, on, comapBound, -⟩ := supportSubsetRange h hG (submoduleEqElim d)
-    simpa [hyperplaneFiltrationAt] using (matrixCondition_5 topInProof ⟨(matrixNonneg_2 h hG le_rfl).1, _, rangeImageOnePoint h hG le_rfl⟩ ⟨topInProof_2, _, on⟩
+  · obtain ⟨argumentInProof_516, topInProof_2, on, comapBound, -⟩ := supportSubsetRange h hG (submoduleEqElim d)
+    simpa [hyperplaneFiltrationAt] using (matrixCondition_5 argumentInProof_516 ⟨(matrixNonneg_2 h hG le_rfl).1, _, rangeImageOnePoint h hG le_rfl⟩ ⟨topInProof_2, _, on⟩
       (matrixNonneg_2 h hG inf_le_right).1 (comapBound (LinearMap.ker φ ⊓ coordSubspace p d) d inf_le_right le_rfl) 1).2
   · obtain ⟨g, i, t, hi, ht, -, supp, e⟩ := existsSubgroupZModFinsupp_2 h hG hφ
     rw [e d hd]
@@ -96,12 +96,12 @@ theorem matrixConditionEqImage : IsPolarToInvariants (hyperplaneFiltration D η 
 theorem matrixEqZero_35 : ∀ᶠ d in atTop, conePairing (coordBoxSum G d) (hyperplaneFiltration D η l G φ) = 0 := by
   obtain ⟨d₀, hd₀⟩ := eventually_atTop.1 hφ.2
   filter_upwards [eventually_ge_atTop d₀] with d hd
-  obtain ⟨topInProof, -, -, comapBound, -⟩ := supportSubsetRange h hG (submoduleEqElim d)
+  obtain ⟨argumentInProof_516, -, -, comapBound, -⟩ := supportSubsetRange h hG (submoduleEqElim d)
   have par : ∀ BsImpl ≤ coordSubspace p d, RadialMetricAction.ConePairingsCancelAt (hyperplaneCorrection D η l 1 d) (Vf G d) (subspaceFiltration G BsImpl d) := fun BsImpl hB =>
-    RadialMetricAction.ConePairingsCancelAt.symm ((topInProof.sEqStep _).1 (comapBound BsImpl d hB le_rfl))
+    RadialMetricAction.ConePairingsCancelAt.symm ((argumentInProof_516.sEqStep _).1 (comapBound BsImpl d hB le_rfl))
   have bot := par ⊥ bot_le
   rw [finsuppSingleIdentity h hG hφ fun i hi => hd₀ i (hd.trans hi), hyperplaneFiltrationAt, ← onePointEqRangeRenaming h hG,
-    RadialMetricAction.ConePairingsCancelAt.matrixBound ((boxMidIdentityEq _ _).trans topInProof) (par _ inf_le_right) bot, (matrixEqFinrank h hG bot_le inf_le_right).1]
+    RadialMetricAction.ConePairingsCancelAt.matrixBound ((boxMidIdentityEq _ _).trans argumentInProof_516) (par _ inf_le_right) bot, (matrixEqFinrank h hG bot_le inf_le_right).1]
   rw [RadialMetricAction.ConePairingsCancelAt, Vf, (matrixEqFinrank h hG bot_le le_rfl).1] at bot
   rw [bot_inf_eq] at bot ⊢
   linarith

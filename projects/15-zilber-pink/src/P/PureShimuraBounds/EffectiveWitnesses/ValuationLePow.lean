@@ -186,11 +186,11 @@ theorem matrixLogMulBound (lin : MatrixContainsSpecialLinearCondition_4) (pos : 
     (congrArg Rat.den r).dvd⟩)
   obtain ⟨hideal, phiInProof, connInProof_2⟩ := totalDegreeEqElim toAffinePoint.1
   obtain ⟨baseInProof_2, phiInProof_2, hDistB⟩ := totalDegreeEqElim (denIdentity polynomialDerivative_8 (denIdentity hAlgebraicIndependentEqOfComp.2.2 hToBlocks.1))
-  have aevalEqZero : m ≤ m₀ * n := (Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun z => d₀.cut.existsMvPolynomialIdeal.1.1 (funext fun i =>
+  have argumentInProof_447 : m ≤ m₀ * n := (Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun z => d₀.cut.existsMvPolynomialIdeal.1.1 (funext fun i =>
     (Fin.cast z i).elim0))).trans (hm.trans_le (Nat.mul_le_mul_left _ hn))
   have aclInProof : 0 < (killingMatrix D.L ℤ).det.natAbs ∧ (killingMatrix D.L ℤ).det.natAbs ≤ X := ⟨Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
     rw [matrixInProof_58, ← Int.cast_det, z, Int.cast_zero]), by have := R.cut.2.2.1; rw [Int.abs_eq_natAbs] at this; exact_mod_cast this⟩
-  obtain ⟨q, q0, q1Impl, natDegreeBound⟩ := elimPos_8 hn aevalEqZero c.factorial_pos hValuePos_49 b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof phiInProof_2 aclInProof
+  obtain ⟨q, q0, q1Impl, natDegreeBound⟩ := elimPos_8 hn argumentInProof_447 c.factorial_pos hValuePos_49 b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof phiInProof_2 aclInProof
   have finsuppAntidiagIffDegree : ∀ {x : FlipCondition m ℝ} {r k}, k ≠ 0 → r • x ∈ Λ m → r ^ k • x ∈ Λ m := fun {x r k} mvPolynomialInProof w => by
     simpa only [smul_smul, ← pow_succ, Nat.sub_one_add_one mvPolynomialInProof] using nsmul_mem w (r ^ (k - 1))
   have dq := fun k => isHomogeneousDvdCastRingHom (finCasesExacts k q (natDegreeBound (.inl k)))

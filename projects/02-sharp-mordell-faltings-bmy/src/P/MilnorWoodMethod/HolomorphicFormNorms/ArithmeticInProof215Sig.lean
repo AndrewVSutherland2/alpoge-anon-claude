@@ -223,7 +223,7 @@ lemma trace (tr : SubalgebraCoeffConditionCondition_5) {A : Subalgebra ℂ ℂ�
   simp only [sig, idealEqFinrank, h2 n]
   split_ifs <;> simp
 
-lemma wEqZero {A : Subalgebra ℂ ℂ⸨X⸩} {γ k : ℕ} (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (hA : OrderEncardCondition A γ) (hk : 0 < k)
+lemma wEqZero {A : Subalgebra ℂ ℂ⸨X⸩} {γ k : ℕ} (argumentInProof_466 : IsAdmissibleSubalgebraCondition) (hA : OrderEncardCondition A γ) (hk : 0 < k)
     {p : ℂ⸨X⸩} (hp : CoeffCondition_2 k p) (w : ℂ⸨X⸩)
     (h : ∀ y ∈ A, ∀ m : ℤ, (w * y * p ^ m).coeff (-1) = 0) : w = 0 := by
   by_contra hw
@@ -238,7 +238,7 @@ lemma wEqZero {A : Subalgebra ℂ ℂ⸨X⸩} {γ k : ℕ} (existsCastSubmatrix 
   have hMk : (M : ℤ) ≤ k * M := by nlinarith
   have hj : 0 ≤ 1 + o + k * M := by nlinarith [abs_nonneg o]
   have hj2 : ((2 * γ : ℕ) : ℤ) ≤ 1 + o + k * M := by push_cast; nlinarith [abs_nonneg o]
-  obtain ⟨y, hyA, hy⟩ := (existsCastSubmatrix.2 A γ hA).1 (1 + o + k * M).toNat (by omega)
+  obtain ⟨y, hyA, hy⟩ := (argumentInProof_466.2 A γ hA).1 (1 + o + k * M).toNat (by omega)
   obtain ⟨hy0, hyo⟩ := yNeOrder_4 hy
   have hq0Impl : p ^ (-(M : ℤ)) ≠ 0 := zpow_ne_zero _ hp0
   have hu0 : y * p ^ (-(M : ℤ)) ≠ 0 := mul_ne_zero hy0 hq0Impl

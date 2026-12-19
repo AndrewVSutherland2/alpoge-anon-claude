@@ -66,7 +66,7 @@ private lemma powPos_15 {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 < c₁) :
   have t2 : 0 ≤ (g : ℝ) ^ 2 * c₁⁻¹ * c⁻¹ ^ 2 := by positivity
   have t3Impl : 0 ≤ c₁⁻¹ * c⁻¹ := by positivity
   have univPiFinset : 0 ≤ (g : ℝ) * c₁⁻¹ * c⁻¹ := by positivity
-  have ltOfLeOfNeSubAddCancel : 0 ≤ (g : ℝ) ^ 2 * c₁⁻¹ * c⁻¹ := by positivity
+  have argumentInProof_482 : 0 ≤ (g : ℝ) ^ 2 * c₁⁻¹ * c⁻¹ := by positivity
   have powBoundInProof_10 : 0 ≤ ((g : ℝ) ^ 2 * c⁻¹ ^ 2 / 2 + 1) * c⁻¹ := by positivity
   unfold fromBlocksApply_2
   refine ⟨by positivity, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith

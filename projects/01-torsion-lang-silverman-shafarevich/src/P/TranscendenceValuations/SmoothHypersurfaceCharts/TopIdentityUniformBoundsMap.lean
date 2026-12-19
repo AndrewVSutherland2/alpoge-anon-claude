@@ -22,21 +22,21 @@ variable {k Ω R L τ κ : Type} [Field k] [CharZero k] [Field Ω] [Field R] [Al
 
 theorem evalMemMul (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (rel : UniformBounds.MvPolynomialCardCondition) (pow : UniformBounds.NumberFieldSubfieldCondition) (diag : DerivationIsTranscendenceBasis) [Field L] [Algebra Ω L] [Algebra k L] [IsScalarTower k Ω L]
     (permInProof_13 : subringInProof_4 t D₀) (submoduleZMod_10 : subringInProof_4 y D) (aMemIntermediateField : NumberFieldHeightOneSpectrum Ω R) {O : ValuationSubring R} {u : τ → Ω} {w : κ → R} {i₀ : τ}
-    (hd : IsTranscendenceBasisValuation k O (Sum.elim (algebraMap Ω R ∘ u) w) (.inl i₀)) (submoduleInProof_36 : IsTranscendenceBasis k u) (mapDomainEqDegree : IsTranscendenceBasis Ω w) {n : ℕ}
+    (hd : IsTranscendenceBasisValuation k O (Sum.elim (algebraMap Ω R ∘ u) w) (.inl i₀)) (submoduleInProof_36 : IsTranscendenceBasis k u) (argumentInProof_483 : IsTranscendenceBasis Ω w) {n : ℕ}
     {ι : Fin (n + 1) → R →ₐ[Ω] L} (P : PadicAlgClCondition ι) {A : Type} [Fintype A] {a : A → Ω} {φ : A → Fin (n + 1) → R} {m c l : ℕ} {b : Fin l → Ω}
     {ν : submoduleInProof_69 Ω R} (good : SubringSubalgebraCondition_4 k ν t y ι m c b (∑ J, a J • ∏ i, ι i (φ J i))) {β p : Ω}
     (hβ : ht b (O.comap (algebraMap Ω R)) ≤ (O.comap (algebraMap Ω R)).valuation β) (hp : p = u i₀) :
     (∑ J, a J • ∏ i, φ J i) * algebraMap Ω R p ^ m / (algebraMap Ω R β ^ c * (algebraMap Ω R (evalInProof D₀ u) * evalInProof D w ^ (n + 1)) ^ m) ∈ O := by
   have := zeroLocusGt k Ω
   obtain ⟨AddSubgroupCondition, primeInProof⟩ := finrankIdentity vEqZero permInProof_13.fg submoduleInProof_36
-  obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity vEqZero submoduleZMod_10.fg mapDomainEqDegree
+  obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity vEqZero submoduleZMod_10.fg argumentInProof_483
   have j0Impl := (matrixMvPolynomial vEqZero permInProof_13 primeInProof).1
   have j1Impl := (matrixMvPolynomial vEqZero submoduleZMod_10 submoduleInProof_37).1
   obtain ⟨fL, -, -, tb, -⟩ := pow.2 Ω R submoduleZMod_10.fg aMemIntermediateField L _ ι P
   have fkImpl := IntermediateFieldCharZeroCondition.trans permInProof_13.fg fL
   obtain ⟨E, submoduleZMod⟩ := finrankIdentity vEqZero fL (tb κ y submoduleZMod_10.tb)
   obtain ⟨idealInProof_7, mvPolynomialLam⟩ := finrankIdentity vEqZero fkImpl (isTranscendenceBasisElim permInProof_13.tb submoduleZMod.tb)
-  obtain ⟨D₁, f₁⟩ := finrankIdentity vEqZero fkImpl (isTranscendenceBasisElim submoduleInProof_36 (tb κ w mapDomainEqDegree))
+  obtain ⟨D₁, f₁⟩ := finrankIdentity vEqZero fkImpl (isTranscendenceBasisElim submoduleInProof_36 (tb κ w argumentInProof_483))
   obtain ⟨d1, -⟩ := diag k Ω R τ κ u w arithmeticInProof_3 permInProof_13.fg submoduleInProof_36 submoduleInProof_37 aMemIntermediateField O i₀ hd n L ι P
   have e := oneLtLog (fun _ => AlgHom.id Ω R) a φ p β (evalInProof D₀ u) (evalInProof D w) m c
   simp only [AlgHom.id_apply, Finset.prod_const, Finset.card_univ, Fintype.card_fin] at e
@@ -89,17 +89,17 @@ theorem topIdentityUniformBoundsMap : SmoothHypersurfacesProjectiveData → Subm
     · exact ⟨1, one_ne_zero, fun n u i a b => (h ⟨⟨n, u, i, a⟩, b⟩).elim⟩
     obtain ⟨⟨n, v, i, hvImpl⟩, no⟩ := h
     obtain ⟨e⟩ := Cardinal.eq.1 ((isTranscendenceBasisElim tb isHomogeneousIdentity.tb).cardinalMk_eq hvImpl.1)
-    obtain ⟨u, w, i₀, hd, hd₀, hUniformBoundsResolveLeft, mapDomainEqDegree⟩ := (o.uniformBounds_20 AlgebraicClosureCarrier Ω R fkImpl _ _ t _ O _ tb (comapAlgebraMap_2 hvImpl e)).resolve_left no
+    obtain ⟨u, w, i₀, hd, hd₀, hUniformBoundsResolveLeft, argumentInProof_483⟩ := (o.uniformBounds_20 AlgebraicClosureCarrier Ω R fkImpl _ _ t _ O _ tb (comapAlgebraMap_2 hvImpl e)).resolve_left no
     obtain ⟨β, -, b0Impl, eβ⟩ := valuationDistinct b (O.comap (algebraMap Ω R))
     obtain ⟨AddSubgroupCondition, primeInProof⟩ := finrankIdentity o.vEqZero fg hd₀.1
-    obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity o.vEqZero isHomogeneousIdentity.fg mapDomainEqDegree
+    obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity o.vEqZero isHomogeneousIdentity.fg argumentInProof_483
     have j0Impl := (map_ne_zero (algebraMap Ω R)).2 (matrixMvPolynomial o.vEqZero f₀ primeInProof).1
     have j1Impl := (matrixMvPolynomial o.vEqZero isHomogeneousIdentity submoduleInProof_37).1
     have b1Impl := (map_ne_zero (algebraMap Ω R)).2 b0Impl
     have p0 := (map_ne_zero (algebraMap Ω R)).2 hUniformBoundsResolveLeft.1
     refine ⟨algebraMap Ω R β ^ c * algebraMap Ω R (evalInProof D₀ u) ^ m / algebraMap Ω R (u i₀) ^ m, by positivity,
       fun _ _ _ _ _ s L _ _ _ _ ι P a g => ⟨w, fun j => (o.uniformBounds AlgebraicClosureCarrier R fkImpl _ O _ _ hd).2.1 (.inr j), ?_⟩⟩
-    have := evalMemMul o.vEqZero o.uniformBounds o.rel o.pow uniformPointsSucc f₀ isHomogeneousIdentity ge hd hd₀.1 mapDomainEqDegree P g eβ.ge rfl
+    have := evalMemMul o.vEqZero o.uniformBounds o.rel o.pow uniformPointsSucc f₀ isHomogeneousIdentity ge hd hd₀.1 argumentInProof_483 P g eβ.ge rfl
     rw [← map_pow O.valuation, ← map_mul, ← valuationIff_4 _ (by positivity)]
     convert this using 1
     rw [mul_pow, ← pow_mul, mul_comm (s + 1)]

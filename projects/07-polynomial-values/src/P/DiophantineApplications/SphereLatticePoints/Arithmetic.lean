@@ -72,14 +72,14 @@ theorem powGt_83 (K : ℕ → ℕ) (hK : UnivGcdCondition_12 K) :
   xMembershipHa _ (powGt_79 _ (hBToFinset K hK))
 
 theorem arithmeticCardCondition (G G' : ℕ → ℕ) (lift : Arithmetic.V.EffectiveForm.Lift G G') (fibre : Corollaries.ModelValuationSubringFieldAdjoinData.CorollariesCondition_4 G)
-    (aevalEqAlgebraMap : Arithmetic.IntegerPointCounting.TopIntSmulSubData.MvPolynomialTotalDegreeCondition_16 G) : Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.CardCondition_40 G' :=
+    (argumentInProof_446 : Arithmetic.IntegerPointCounting.TopIntSmulSubData.MvPolynomialTotalDegreeCondition_16 G) : Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.CardCondition_40 G' :=
   Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.liftCondition_178 Arithmetic.IntegerPointCounting.Pair.keyHcard Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.famBox_14
     Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.divisorsSmall Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.hdiffHbound_2
     (Arithmetic.IntegerPointCounting.TopIntSmulSubData.hcardHsize Arithmetic.IntegerPointCounting.FramesImpl.arithmeticUnfold) Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.hcHm
     Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.hnormHcont Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.polynomialFinSumFinEquiv
     (Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.hprimeIdealIdentity Arithmetic.IntegerPointCounting.TopIntSmulSubData.idealSpan_30 Arithmetic.IntegerPointCounting.TopIntSmulSubData.hprimePrime_2
       Arithmetic.IntegerPointCounting.TopIntSmulSubData.ringKrullDimEqOfRingEquiv)
-    Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.fibreCount Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.hliftUnfold Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.hdiffHcast G G' lift fibre aevalEqAlgebraMap
+    Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.fibreCount Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.hliftUnfold Arithmetic.IntegerPointCounting.OrderLinearOrderCondition.hdiffHcast G G' lift fibre argumentInProof_446
 
 theorem arithmeticInProof_287 (K G' : ℕ → ℕ) (hP : Arithmetic.IntegerPointCounting.MFourierUnitAddTorusTheory.PrimeCardCondition K)
     (lift : Arithmetic.V.EffectiveForm.Lift (fun n => 8 * Arithmetic.IntegerPointCounting.factorialInProof_8 n * K (2 * n + 1)) G') :

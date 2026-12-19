@@ -74,7 +74,7 @@ theorem finrankIdentity_115 {F K₀ K : Type} [Field F] [Field K₀] [Field K] [
 end schemeTower
 
 theorem schemeTower : ValuationConditionBaseBoundCondition := by
-  intro evalEqPow schemeInProof_5 detIdentityLeM schemeInProof_3 schemeInProof_6 argumentInProof_163 F _ _ C n z G hG
+  intro evalEqPow schemeInProof_5 argumentInProof_460 schemeInProof_3 schemeInProof_6 argumentInProof_163 F _ _ C n z G hG
   obtain ⟨hff, idealSpan_48, -, -⟩ := evalEqPow.functionFieldGenusAndPoints F C
   obtain ⟨-, ⟨t, ht⟩, hbij⟩ := evalEqPow.mvPolynomialInProof_17 F C.field hff.1
   obtain ⟨d, hdt, -, -, hDimIdentity_3, -⟩ := schemeInProof_5 F C t ht.1
@@ -85,7 +85,7 @@ theorem schemeTower : ValuationConditionBaseBoundCondition := by
   clear hEmb_9 hEmb_11 hESubtypeRange
   have hxr : X.x ∈ Set.range (algebraMap C.field K) := ⟨t, hx.symm⟩
   obtain ⟨P, hH, hH0, logHeightLeNum, -⟩ := schemeInProof_6 F C.field hff K X d hadj hxr hD0 n z G hG
-  obtain ⟨-, -, hind⟩ := detIdentityLeM F C.field hff K X d hadj hxr hD0
+  obtain ⟨-, -, hind⟩ := argumentInProof_460 F C.field hff K X d hadj hxr hD0
   obtain ⟨hR, hgen, -⟩ := schemeInProof_3 F C.field hff K X d hadj hxr hD0 1
   refine ⟨K, iK, hEmb_16, hEmb_14, hPolynomialMembership, algebraMap C.field K, P, ⟨fun a => ?_, hadj⟩, ?_, hH, hH0, logHeightLeNum⟩
   · rw [← IsScalarTower.algebraMap_apply F C.field K, IsScalarTower.algebraMap_apply F AlgebraicClosureCarrier K]

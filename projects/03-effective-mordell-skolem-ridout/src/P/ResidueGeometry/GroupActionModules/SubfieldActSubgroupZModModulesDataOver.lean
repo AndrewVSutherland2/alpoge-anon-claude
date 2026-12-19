@@ -77,8 +77,8 @@ private theorem isHomogeneousIdentity_8 (X : SubfieldActSubgroupZModModulesData 
       (∀ N ∈ {N | FinrankIdentityCondition g l N}, n.PairingsCancelOnSteps (isHomogeneousInProof h (X.ζ N))) ∧
       ∀ {N : subringInProof_5 p m} {x : Ω.F}, N.FG → N ≤ hyp g l → X.Over {N | FinrankIdentityCondition g l N} x → n.PairingsCancelOnSteps (isHomogeneousInProof h (x ⊞₂ X.ζ N)) ∧
         isHomogeneousInProof h (x ⊞₂ X.ζ (N ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) j)) = isHomogeneousInProof h (x ⊞₂ X.ζ N) ⊞₂ n.up := by
-  obtain ⟨M, Φ, h, o, topInProof, comapBound⟩ := X.zMod_10 g l j hj
-  let n : OppositeFiltrationPair M := ⟨isHomogeneousInProof h (X.ζ (isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) j)), o, topInProof⟩
+  obtain ⟨M, Φ, h, o, argumentInProof_516, comapBound⟩ := X.zMod_10 g l j hj
+  let n : OppositeFiltrationPair M := ⟨isHomogeneousInProof h (X.ζ (isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) j)), o, argumentInProof_516⟩
   have off : ∀ N ∈ {N | FinrankIdentityCondition g l N}, n.PairingsCancelOnSteps (isHomogeneousInProof h (X.ζ N)) := fun N hN => comapBound N (.inr hN)
   refine ⟨M, Φ, h, n, off, fun {N x} hN hN' hx => ⟨(hx.box (.zeta (.inl ⟨hN, hN'⟩))) M Φ h n off, ?_⟩⟩
   rw [X.aevalIdentityIdentity_11 (.inl hN) (.inl (submoduleFgSpanSingleton _ _)) (SpanSingletonEqRangeMapComapEqSelfTheory.disjointInProof_6 hN' j)]
@@ -90,16 +90,16 @@ variable {g : stableGLModPow p m} {l j : ℕ} (hj : j ≤ m + 1) {N : subringInP
 include hj hN hN' hx hy
 theorem hNTop (h : ShiftClose (x ⊞₂ X.ζ (N ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) j)) (y ⊞₂ X.ζ (N ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) j)) c) :
     ShiftClose (x ⊞₂ X.ζ N) (y ⊞₂ X.ζ N) c := by
-  obtain ⟨M, Φ, logLeNatAbs, n, -, add⟩ := isHomogeneousIdentity_8 X g l hj
-  rw [← isHomogeneousIff logLeNatAbs, (add hN hN' hx).2, (add hN hN' hy).2] at h
-  exact (isHomogeneousIff logLeNatAbs).1 (h.equivEqZero n.isOpposite (add hN hN' hx).1 (add hN hN' hy).1)
+  obtain ⟨M, Φ, argumentInProof_481, n, -, add⟩ := isHomogeneousIdentity_8 X g l hj
+  rw [← isHomogeneousIff argumentInProof_481, (add hN hN' hx).2, (add hN hN' hy).2] at h
+  exact (isHomogeneousIff argumentInProof_481).1 (h.equivEqZero n.isOpposite (add hN hN' hx).1 (add hN hN' hy).1)
 theorem offHN (hφ : X.SubfieldIsHomogeneousCondition {N | FinrankIdentityCondition g l N} φ)
     (h : LocSubmoduleCondition_2 φ (x ⊞₂ X.ζ (N ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) j)) (y ⊞₂ X.ζ (N ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) j)) c) :
     LocSubmoduleCondition_2 φ (x ⊞₂ X.ζ N) (y ⊞₂ X.ζ N) c := by
-  obtain ⟨M, Φ, logLeNatAbs, n, off, add⟩ := isHomogeneousIdentity_8 X g l hj
-  rw [← isHomogeneousIff_3 logLeNatAbs, (add hN hN' hx).2, (add hN hN' hy).2] at h
-  exact (isHomogeneousIff_3 logLeNatAbs).1
-    (h.equivEqZero n.isOpposite (add hN hN' hx).1 (add hN hN' hy).1 (OppositeFiltrationPair.stabIff.1 (hφ M Φ logLeNatAbs n off)).2)
+  obtain ⟨M, Φ, argumentInProof_481, n, off, add⟩ := isHomogeneousIdentity_8 X g l hj
+  rw [← isHomogeneousIff_3 argumentInProof_481, (add hN hN' hx).2, (add hN hN' hy).2] at h
+  exact (isHomogeneousIff_3 argumentInProof_481).1
+    (h.equivEqZero n.isOpposite (add hN hN' hx).1 (add hN hN' hy).1 (OppositeFiltrationPair.stabIff.1 (hφ M Φ argumentInProof_481 n off)).2)
 end ratFuncSubmodule
 theorem inductionOnEmpty (g : stableGLModPow p m) (s : Finset ℕ) {j : ℕ → ℕ} (hj : ∀ l ∈ s, j l ≤ m + 1)
     (hx : ∀ l ∈ s, X.Over {N | FinrankIdentityCondition g l N} x) (hy : ∀ l ∈ s, X.Over {N | FinrankIdentityCondition g l N} y)
@@ -145,9 +145,9 @@ private theorem subringConditionErase {a : ℕ} (hB : B.FG) (off : B ≤ hyp 1 a
   rw [← erase] at hc
   have overLine := overInProof_18 (X := X) (𝒩 := {N | FinrankIdentityCondition 1 a N}) (k := k.erase a) fun l hl =>
     SpanSingletonEqRangeMapComapEqSelfTheory.aevalIdentitySubmoduleSubfield fun e => hl (e ▸ Finsupp.erase_same)
-  refine ⟨c, hc.mono fun D hD i f hf mapsToIdentity => ?_⟩
+  refine ⟨c, hc.mono fun D hD i f hf argumentInProof_484 => ?_⟩
   have hSubmoduleIdentity_29 := offHN (g := 1) hj hB off .aevalIff .aevalIff (.instMulIdentityCard overLine.1 overLine.2 f)
-    (by rw [xIdentity]; exact hD i f hf mapsToIdentity)
+    (by rw [xIdentity]; exact hD i f hf argumentInProof_484)
   simpa only [xIdentity] using hSubmoduleIdentity_29
 theorem proj (hB : B.FG) (a : ℕ) (h : X.SubringCondition_6 k B) : X.SubringCondition_6 (k.erase a) (B.map (continuousLinearMapProj a)) := by
   have line : (aevalIdentity_2 (basisVec a) : subringInProof_5 p m).FG := Submodule.fg_span_singleton _

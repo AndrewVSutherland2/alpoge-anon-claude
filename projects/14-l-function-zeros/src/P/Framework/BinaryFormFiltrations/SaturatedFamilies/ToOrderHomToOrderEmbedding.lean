@@ -34,7 +34,7 @@ def valueNonnegPolynomialLe {N : FiniteMassSubmoduleSystem.{0} K} (d : FiniteMas
   L2Filtration.mapRankPreserving (submonoidEnd_2.valueNonnegPolynomialLe d) (submonoidEnd_2.clsIdentitySubmonoidEndEq d) (submonoidEnd_2.submonoidEndEqTop_3 d) ξ
 end submonoidEnd
 theorem SaturatedFiltration.submonoidEndGt (c : SaturatedFiltration M) (Λ : Frobenius K) (f : ℕ) : IsL2Filtration fun a => submonoidEnd_2.gen Λ f (c.step a) (c.deg a) := by
-  have coeffEqSupport : ∀ S (h : (SaturatedFamily.const S : SaturatedFamily M).HasFiniteDegree), submonoidEnd_2.gen Λ f _ h = submonoidEnd_2.coeffEqSupport Λ S := fun S _ =>
+  have argumentInProof_455 : ∀ S (h : (SaturatedFamily.const S : SaturatedFamily M).HasFiniteDegree), submonoidEnd_2.gen Λ f _ h = submonoidEnd_2.coeffEqSupport Λ S := fun S _ =>
     submonoidEnd_2.ext fun _ => SaturatedFamily.constEqS S _
   let F : SaturatedFamily M → submonoidEnd_2 Λ M := fun x => ⨆ (y : SaturatedFamily M) (hy : y.HasFiniteDegree) (_ : y ≤ x), submonoidEnd_2.gen Λ f y hy
   have hF : ∀ x hx, F x = submonoidEnd_2.gen Λ f x hx := fun x hx => le_antisymm
@@ -42,8 +42,8 @@ theorem SaturatedFiltration.submonoidEndGt (c : SaturatedFiltration M) (Λ : Fro
     (le_iSup_of_le x (le_iSup_of_le hx (le_iSup_of_le le_rfl le_rfl)))
   convert c.stepGt F
     (fun x y hxy => iSup_mono fun _ => iSup_mono fun _ => iSup_mono' fun h => ⟨h.trans hxy, le_rfl⟩)
-    (by rw [hF (SaturatedFamily.const ⊤) (c.low.choose_spec ▸ c.deg _), coeffEqSupport, submonoidEnd_2.subEqTop_4])
-    (by rw [hF (SaturatedFamily.const ⊥) (c.high.choose_spec ▸ c.deg _), coeffEqSupport, submonoidEnd_2.subEqBot_7]) using 2 with a
+    (by rw [hF (SaturatedFamily.const ⊤) (c.low.choose_spec ▸ c.deg _), argumentInProof_455, submonoidEnd_2.subEqTop_4])
+    (by rw [hF (SaturatedFamily.const ⊥) (c.high.choose_spec ▸ c.deg _), argumentInProof_455, submonoidEnd_2.subEqBot_7]) using 2 with a
   exact (hF _ (c.deg a)).symm
 def SaturatedFiltration.submonoidEnd_3 (c : SaturatedFiltration M) (Λ : Frobenius K) (f : ℕ) : submonoidEnd Λ M := (c.submonoidEndGt Λ f).toL2Filtration
 

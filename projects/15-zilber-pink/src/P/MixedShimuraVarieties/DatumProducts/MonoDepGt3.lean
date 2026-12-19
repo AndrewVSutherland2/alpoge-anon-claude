@@ -52,11 +52,11 @@ theorem _root_.ModSpecTheory.monoDepGt_2 {infinitePlaceInProof : ℕ} (lb : ModS
     obtain ⟨⟨_, -, -, -, t⟩, _, -, -, -, t'⟩ := And.intro ((traceMemSpan g r B).1 γ₀ (OptimalSubvarieties.baseVarInProof_2 a.l g1) δ₀ (subMembershipLePow x₀.lv _ h3 g2)) ((traceMemSpan g r B).1 γ i δ d)
     obtain ⟨l', -, -, t1, t2⟩ := t l
     obtain ⟨l'', -, -, t3Impl, univPiFinset⟩ := t' l'
-    obtain ⟨ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra, -⟩ := t2 w w1Impl
-    rw [← show z = valuationStrictBound γ₀ δ₀ w from subgroupInProof_2] at ltOfLeOfNeSubAddCancel powBoundInProof_10 submoduleIffSubalgebra
-    obtain ⟨-, t8, t9, -⟩ := univPiFinset z ltOfLeOfNeSubAddCancel
+    obtain ⟨argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra, -⟩ := t2 w w1Impl
+    rw [← show z = valuationStrictBound γ₀ δ₀ w from subgroupInProof_2] at argumentInProof_482 powBoundInProof_10 submoduleIffSubalgebra
+    obtain ⟨-, t8, t9, -⟩ := univPiFinset z argumentInProof_482
     refine ⟨l'', t8 (powBoundInProof_10 ((((L _ _).1 v2).2 w).1 continuousLinearMapInProof)), rangePolynomialIdentityLe (t3Impl _ (t1 _ v3)) (by rw [pow_one]; omega), t9.ge.trans ((Set.image_mono
-      (ringHomBound a x₀ traceMemSpan l1 h3 l2Impl expLeNorm D.symm ltOfLeOfNeSubAddCancel (submoduleIffSubalgebra.ge.trans ?_))).trans (submoduleSubmoduleIdentity_2 traceMemSpan l1 D.symm i d z1Impl).2.1.le)⟩
+      (ringHomBound a x₀ traceMemSpan l1 h3 l2Impl expLeNorm D.symm argumentInProof_482 (submoduleIffSubalgebra.ge.trans ?_))).trans (submoduleSubmoduleIdentity_2 traceMemSpan l1 D.symm i d z1Impl).2.1.le)⟩
     rintro _ ⟨o, oneMemPow, rfl⟩
     exact gLePow.ge ⟨γ₀, g1, δ₀, g2, o, w2Impl.le oneMemPow, rfl⟩
   exact ⟨fun g => MixedSiegelBounds.SubringSubCondition_4.mono (key g) fun M _ h r 𝔲 D h3 B κ _ θ 𝒯 hb => (h r 𝔲 D h3 B κ θ 𝒯 hb).1,

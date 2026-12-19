@@ -80,17 +80,17 @@ theorem aevalIdentity_3 (l : n ≤ R) {M : FlipCondition n ℚ} (h : subringInPr
           simp [dotProduct, add_mul, sub_mul, sum_add_distrib, Pi.single_apply, k], by
           rw [map_sub] at hψ
           simpa using (Rat.cast_ne_zero (α := ℂ)).2 hψ⟩
-      have rangeMeasure : ∀ i, ((x i).num : ℚ) = x i := fun i => Rat.coe_int_num_of_den_eq_one (x2Impl i).1
+      have argumentInProof_501 : ∀ i, ((x i).num : ℚ) = x i := fun i => Rat.coe_int_num_of_den_eq_one (x2Impl i).1
       refine ⟨fun i => (x i).num, fun p q r k => ?_, fun i => ?_, fun k => powBoundInProof_2 ?_⟩
       · have := x1 _ ⟨p, q, r, k, rfl⟩
         simp only [dotProduct, add_mul, sub_mul, sum_add_distrib, sum_sub_distrib, Pi.single_apply, ite_mul, one_mul, zero_mul,
           sum_ite_eq', mem_univ, if_true, sub_eq_zero] at this
-        rw [← rangeMeasure p, ← rangeMeasure q, ← rangeMeasure r] at this
+        rw [← argumentInProof_501 p, ← argumentInProof_501 q, ← argumentInProof_501 r] at this
         exact_mod_cast this.symm
       · have := (x2Impl i).2
-        rw [← rangeMeasure i] at this
+        rw [← argumentInProof_501 i] at this
         exact_mod_cast this
-      · rw [map_sub, MvPolynomial.eval_X, MvPolynomial.eval_X, ← rangeMeasure a, ← rangeMeasure a', show (x a).num = (x a').num from k, sub_self])
+      · rw [map_sub, MvPolynomial.eval_X, MvPolynomial.eval_X, ← argumentInProof_501 a, ← argumentInProof_501 a', show (x a).num = (x a').num from k, sub_self])
     (M := F^[7] R) (evalGtIdentity g b 6 (evalIdentity_4 g b 5 (natDegreeNeEval_2 g b 4 (evalGtIdentity g b 3 (b2Impl (B 3)) b3Impl) (b2Impl (B 4))) (lc.trans (up g R 0 5)))
       ((evalGtIdentity g b 3 b3Impl b3Impl).trans (up g R 4 6)))
   replace u1 : u ≤ F^[11] R := u1.trans (evalGtIdentity g b 10 ((evalGtIdentity g b 0 lc lc).trans (up g R 1 10))

@@ -30,7 +30,7 @@ theorem impOfNatLe_5 {D : Dt} {y} (h : PureShimuraBounds.mvPowerSeries D R y) (p
 
 theorem subringInfinitePlace (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : LieCanonicalHeightsAddBoundGraphData) (y₀ : SubgroupZModSpanIdentityDerivation) (traceMemSpan : BaseVarSubMembershipCondition) (l1 : LieMinpolyIdentityCondition) (l2Impl : MinpolyIdentityIsOpenCondition) (expLeNorm : IsOpenIsConnectedCondition_2) (two : MeasurableSpaceMeasureCondition) (subringInProof_501 : AutomorphicForms.SubalgebraCastGtCondition) (finrankIdentity_2 : SiegelModularVarieties.N.ArithmeticActionPolynomialIdentity)
     {infinitePlaceInProof : ℕ} (hκ : infinitePlaceInProof ≤ 7) (valuationLtOne : OptimalSubvarieties.InfinitePlaceValuationCondition infinitePlaceInProof) (finsuppAntidiagIffDegree : ModSpecTheory.ModelSubmoduleSubmoduleCondition infinitePlaceInProof) (fderivGt : ModSpecTheory.InfinitePlaceModelCondition infinitePlaceInProof) (al : ModSpecTheory.MatrixOptCondition infinitePlaceInProof) (ju : ModSpecTheory.InfinitePlaceClosedCondition_3 infinitePlaceInProof) : MixedShimuraBounds.BallCondition_11 := by
-  rintro Φ 𝒮 pxImpl ⟨pd, mapDomainEqDegree, cn, existsMulAutConj⟩ g M lv ⟨r, 𝔲, D, B⟩ φ R finiteTypeEqSpec
+  rintro Φ 𝒮 pxImpl ⟨pd, argumentInProof_483, cn, existsMulAutConj⟩ g M lv ⟨r, 𝔲, D, B⟩ φ R finiteTypeEqSpec
   have prodEqZero : MixedSiegelBounds.subringInProof infinitePlaceInProof g M := lv.mono hκ le_rfl
   have addLePow_2 : MixedSiegelBounds.subringInProof 6 g M := lv.mono (by norm_num) le_rfl
   have M0 := lv.1
@@ -89,11 +89,11 @@ theorem subringInfinitePlace (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : 
     obtain ⟨⟨_, -, -, -, t⟩, _, -, -, -, t'⟩ := And.intro ((traceMemSpan g r B).1 γ₀ (OptimalSubvarieties.baseVarInProof_2 a.l g1) δ₀ (subMembershipLePow x₀.lv _ h3 g2)) ((traceMemSpan g r B).1 γ i δ d)
     obtain ⟨l', -, -, t1, t2⟩ := t l
     obtain ⟨l'', -, -, t3Impl, univPiFinset⟩ := t' l'
-    obtain ⟨ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra, -⟩ := t2 w w1Impl
-    rw [← show z = valuationStrictBound γ₀ δ₀ w from subgroupInProof_2] at ltOfLeOfNeSubAddCancel powBoundInProof_10 submoduleIffSubalgebra
-    obtain ⟨-, t8, t9, -⟩ := univPiFinset z ltOfLeOfNeSubAddCancel
+    obtain ⟨argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra, -⟩ := t2 w w1Impl
+    rw [← show z = valuationStrictBound γ₀ δ₀ w from subgroupInProof_2] at argumentInProof_482 powBoundInProof_10 submoduleIffSubalgebra
+    obtain ⟨-, t8, t9, -⟩ := univPiFinset z argumentInProof_482
     refine ⟨l'', t8 (powBoundInProof_10 ((((L _ _).1 v2).2 w).1 continuousLinearMapInProof)), rangePolynomialIdentityLe (t3Impl _ (t1 _ v3)) (by rw [pow_one]; omega), t9.ge.trans ((Set.image_mono
-      (ringHomBound a x₀ traceMemSpan l1 h3 l2Impl expLeNorm D.symm ltOfLeOfNeSubAddCancel (submoduleIffSubalgebra.ge.trans ?_))).trans (submoduleSubmoduleIdentity_2 traceMemSpan l1 D.symm i d z1Impl).2.1.le)⟩
+      (ringHomBound a x₀ traceMemSpan l1 h3 l2Impl expLeNorm D.symm argumentInProof_482 (submoduleIffSubalgebra.ge.trans ?_))).trans (submoduleSubmoduleIdentity_2 traceMemSpan l1 D.symm i d z1Impl).2.1.le)⟩
     rintro _ ⟨o, oneMemPow, rfl⟩
     exact gLePow.ge ⟨γ₀, g1, δ₀, g2, o, w2Impl.le oneMemPow, rfl⟩
   have hV : ClosedImpl (B.X r) (isHomogeneousIdentity (intermediateFieldIdentity D.θ ((𝒮.C B.D).θ M))) V := cut.nontrivialTensorProduct subset_rfl
@@ -107,7 +107,7 @@ theorem subringInfinitePlace (a : SubmoduleFrameSubalgebraEmbGraphData) (x₀ : 
   rw [s1] at hRedIdentity_3
   obtain ⟨⟨a₁, j1Impl, k1Impl⟩, a₂, j2Impl, k2Impl⟩ := And.intro (AdelicGaloisAction.FiniteDimensionalMatrixCondition.mulBoundCastBound B.E _ (𝔰.factorialBoundIdentity 0) (ofNatLeNatCastNatAbs_3 (ofNatLeSubsemiringDep mulBoundInProof.2.2.1 (up 0)))) (AdelicGaloisAction.FiniteDimensionalMatrixCondition.mulBoundCastBound E₂ _ d₃.1 (ofNatLeNatCastNatAbs_3 d₃))
   obtain ⟨c, hValuationSubringGtPowerSeries, k3⟩ := existsMulIdentity 𝔰 q₂ x₀ hRedIdentity_3 k1Impl k2Impl ⟨𝔰.up⟩ ⟨(j1Impl.trans (s2 _)).trans 𝔰.up⟩ ⟨(j2Impl.trans (s2 _)).trans 𝔰.up⟩
-  obtain ⟨n, hPowerSeriesGt, hEdge⟩ := subMembershipMembership_3 𝔰 a l1 D.symm x₀ traceMemSpan q k3 (mapDomainEqDegree g r B B B₂ e₁ E₂ e₂ _ q q₂ (le_seq_of_le 𝔰 _ _) (submoduleSpanMono_6 mulBoundInProof (up _)) (submoduleSpanMono_6 mulBoundInProof (up _)) rationalInProof_4
+  obtain ⟨n, hPowerSeriesGt, hEdge⟩ := subMembershipMembership_3 𝔰 a l1 D.symm x₀ traceMemSpan q k3 (argumentInProof_483 g r B B B₂ e₁ E₂ e₂ _ q q₂ (le_seq_of_le 𝔰 _ _) (submoduleSpanMono_6 mulBoundInProof (up _)) (submoduleSpanMono_6 mulBoundInProof (up _)) rationalInProof_4
     (ofNatLeSubsemiringDep d₃ 𝔰.up)) finiteTypeEqSpec.1.2.2.2 hValuationSubringGtPowerSeries ⟨(s1 _).le⟩ i1Impl
   obtain ⟨γ₁, i₁, δ₁, d₁, r₁⟩ := red s hs
   refine evalEqSuccAbove V cut _ _ (mvPolynomialSubmoduleMatrixGt a l1 y₀ two existsMulAutConj addLePow_2 φ (submoduleSpanMono_5 finiteTypeEqSpec (up 20)) q (submoduleSpanMono_6 rationalInProof_4 𝔰.up)) n e0 (le_seq_of_le 𝔰 _ _) ⟨_, r₁⟩ k ⌊N⌋₊ N F n1

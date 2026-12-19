@@ -43,7 +43,7 @@ def ContainsSpecialLinearCoeffCondition : Prop := ∀ g r, ∀ R₀ : ℕ, IsLar
 def ContainsSpecialLinearCardCondition_18 : Prop := ∀ (g r c₀ : ℕ) (d : Type) [Fintype d], ∀ R₀ : ℕ, IsLarge R₀ → g ≤ R₀ → r ≤ R₀ → c₀ ≤ R₀ → Fintype.card d ≤ R₀ → ∃ c : ℕ, c ≤ E 40 R₀ ∧
   ∀ (X : ℕ) (e : Type) [Fintype e]
   (h : MvPolynomial (Option d) ℤ) (S : Set (inrIdentitySubmodule (subgroupEquiv g r) (Option d) e)) Γ ρ, 2 ≤ X → MvPolynomial.X none ∣ h →
-  submonoidEnd_2 c₀ X h S Γ ρ → ∃ s y n β mapsToIdentity T π, ∃ (A : Set Γ) (α : Bool → submoduleAddSubmonoid (g + r)), PullBindCondition (mvPolynomialInProof_16 h) S Γ ρ X s y n β mapsToIdentity T ∧
+  submonoidEnd_2 c₀ X h S Γ ρ → ∃ s y n β argumentInProof_484 T π, ∃ (A : Set Γ) (α : Bool → submoduleAddSubmonoid (g + r)), PullBindCondition (mvPolynomialInProof_16 h) S Γ ρ X s y n β argumentInProof_484 T ∧
     MemBaseVarCoeffMembershipData ρ π (adjoinMembership_2 S) ∧ Submonoid.closure A = ⊤ ∧ (∀ j, baseVarInProof (α j) ∧ ∀ γ ∈ A ∪ Set.range T,
       Bd (2 ^ X ^ c) (α j * ρ j γ * (α j)⁻¹).1 ∧ Bd (2 ^ X ^ c) (α j * (ρ j γ)⁻¹ * (α j)⁻¹).1) ∧
     (∀ i (κ : submoduleAddSubmonoid (g + r)) b, baseVarInProof κ → TendstoAtTopCondition (fun u => tj false (β i u).1) b → TendstoAtTopCondition (fun u => tj true (β i u).1) (arithmeticActionImpl κ.1 b) →
@@ -55,7 +55,7 @@ def ContainsSpecialLinearSubCondition_2 : Prop := ∀ g r, ∀ R₀ : ℕ, IsLar
 def ContainsSpecialLinearCardCondition_30 : Prop := ∀ (g r M c₀ : ℕ) (d : Type) [Fintype d], ∀ R₀ : ℕ, IsLarge R₀ → g ≤ R₀ → r ≤ R₀ → M ≤ R₀ → c₀ ≤ R₀ → Fintype.card d ≤ R₀ → ∃ c : ℕ, c ≤ E 42 R₀ ∧
   ∀ X : ℕ, 2 ≤ X → ∃ B : ℕ, B ≤ E 21 (E 42 R₀ + X) ∧ ∀ (e : Type) [Fintype e]
   (h : MvPolynomial (Option d) ℤ) (S : Set (inrIdentitySubmodule (subgroupEquiv g r) (Option d) e)) Γ ρ, MvPolynomial.X none ∣ h → submonoidEnd_2 c₀ X h S Γ ρ →
-  ∃ s y n β mapsToIdentity T, PullBindCondition (mvPolynomialInProof_16 h) S Γ ρ X s y n β mapsToIdentity T ∧ ∀ (K : ℕ) (κ : Fin n → submoduleAddSubmonoid (g + r)) (t : ExpCondition_3 g r M), ∃ mulIdentity : ℕ, 0 < mulIdentity ∧
+  ∃ s y n β argumentInProof_484 T, PullBindCondition (mvPolynomialInProof_16 h) S Γ ρ X s y n β argumentInProof_484 T ∧ ∀ (K : ℕ) (κ : Fin n → submoduleAddSubmonoid (g + r)) (t : ExpCondition_3 g r M), ∃ mulIdentity : ℕ, 0 < mulIdentity ∧
     (mulIdentity : ℝ) ≤ Real.exp ((X + K) ^ c) ∧ ∀ p ∈ S, ∀ 𝔲 : Sub r, IsSymmSubCondition 𝔲 →
       Module.finrank ℚ (closedBallMembership 𝔲 (tj false p.2.1)) = Module.finrank ℚ (closedBallMembership 𝔲 (tj true p.2.1)) →
       ThetaCaseWitness 𝔲 (X ^ c) B (tj false p.2.1) (tj true p.2.1) t ∨ ∀ l : ℕ, l.Prime → ¬ l ∣ mulIdentity → ∃ n₀ : ℕ, 0 < n₀ ∧ ∀ i,

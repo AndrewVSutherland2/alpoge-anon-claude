@@ -223,19 +223,19 @@ theorem elimInrMemSubmodule {p : ℕ} [Fact p.Prime] {m b δ D k θ : ℕ}
       submoduleInProof_17 p K (m + 1) (Sum.elim (Sum.elim (fun o : Option ι => o.elim u u') t) y)
           (k + θ + 1 : ℕ) := by
   classical
-  set evalEqZero_3 : (Option ι ⊕ ι) ⊕ Option ι × κ → WittVector p S :=
+  set argumentInProof_464 : (Option ι ⊕ ι) ⊕ Option ι × κ → WittVector p S :=
     Sum.elim (Sum.elim (fun o : Option ι => o.elim u u') t) y with hfam
-  set φ := ev K (fun _ : (Option ι ⊕ ι) ⊕ Option ι × κ => m + 1) evalEqZero_3 with hφ
+  set φ := ev K (fun _ : (Option ι ⊕ ι) ⊕ Option ι × κ => m + 1) argumentInProof_464 with hφ
   set U := aevalIdentity_149 p m K ι κ with hU
   have hdegImpl := elimInrMemAdd (κ := κ) b δ D k θ hδ R aevalCoeff_5 J hJImpl
   have hX : ∀ v : (Option ι ⊕ ι) ⊕ Option ι × κ, ∀ j (hj : j < m + 1),
       φ (X (σ := elimInr fun _ : (Option ι ⊕ ι) ⊕ Option ι × κ => m + 1) ⟨(v, j), hj⟩) =
-        (evalEqZero_3 v).coeff j := by
+        (argumentInProof_464 v).coeff j := by
     intro v j hj
     rw [hφ]
     unfold ev
     erw [aeval_X]
-  have hE : ∀ v, rowInProof (m + 1) (WittVector.map (φ : _ →+* S) (U v)) (evalEqZero_3 v) := by
+  have hE : ∀ v, rowInProof (m + 1) (WittVector.map (φ : _ →+* S) (U v)) (argumentInProof_464 v) := by
     intro v j hj
     rw [WittVector.map_coeff]
     simp only [hU, aevalIdentity_149, aevalIdentity, WittVector.coeff_mk, dite_eq_left hj]

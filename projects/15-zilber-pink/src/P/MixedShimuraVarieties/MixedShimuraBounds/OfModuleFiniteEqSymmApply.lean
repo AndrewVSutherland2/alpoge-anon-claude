@@ -79,7 +79,7 @@ theorem algebraMapMemEval (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 
   obtain ⟨N, inlInr_2, un⟩ := un _ hζ
   obtain ⟨r, hr⟩ : ∃ r : ℝ, r = Fintype.card (Fin (C.r 3)) ^ 2 := ⟨_, rfl⟩
   have tendstoGtAtTop : 0 ≤ r := by rw [hr]; positivity
-  refine ⟨⌈2 * r * |c₂| + 2 + |c₃| + Real.log N⌉₊, fun y y' x k₀ k _ _ b Q A A' B q i₀ kkImpl i' matrixAddBoundGt hy hQ idealMembership A1 A0Impl argumentInProof_141 hq hA => ?_⟩
+  refine ⟨⌈2 * r * |c₂| + 2 + |c₃| + Real.log N⌉₊, fun y y' x k₀ k _ _ b Q A A' B q i₀ kkImpl i' matrixAddBoundGt hy hQ argumentInProof_477 A1 A0Impl argumentInProof_141 hq hA => ?_⟩
   refine or_iff_not_imp_left.2 fun nb => ?_
   have hx := matrixAddBoundGt.1.1
   let ρ := fun z => rtImpl (C.θ 3 z)
@@ -105,7 +105,7 @@ theorem algebraMapMemEval (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 
   have t0 : 0 ≤ t := ht' ▸ add_nonneg (div_nonneg (mul_nonneg tendstoGtAtTop (ht0Impl _)) A0Impl) argumentInProof_141
   have R : ∀ (E : snocLast) [NumberField E], k₀ ≤ E → (∀ i, ρ x i ∈ E) → ∀ z ∈ D.X, (∀ i, ρ z i ∈ E) →
       submoduleInProof_3 E (fun O => H.notInPrime C x O ∨ NotInPrimeSubalgebraCondition (ρ x) (ρ z) O ∧ ρ z ≠ ρ x) t := fun E _ l h z hz h' => by
-    refine prodLeProdPowLePowLeftLe (idealMembership z E (fun i => ⟨_, h i⟩) ⟨pt E l x hx h, fun _ => rfl⟩ (pt E l z hz h'))
+    refine prodLeProdPowLePowLeftLe (argumentInProof_477 z E (fun i => ⟨_, h i⟩) ⟨pt E l x hx h, fun _ => rfl⟩ (pt E l z hz h'))
       (fun O c => c.imp_right fun c => ⟨c.1, fun o => c.2 ((rangeIff_3 hx hz).2 o)⟩) ?_
     have a := (h0.1 _ (C.θ 3 x)).2.2.2
     rw [ht']

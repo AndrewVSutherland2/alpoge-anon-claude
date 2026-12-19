@@ -11,7 +11,7 @@ theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
   intro o L Ω F _ _ _ _ _ _ t hb hg ρ r E η ξ hE z n d hz hd hG
   obtain ⟨k, hA, hC, hP, hY, hH⟩ : SchemeBranchSmoothCurveIntegralData ∧ SubmoduleConditionCondition_25 ∧ DistConditionCountCondition ∧ TailGtCountCondition ∧ CharZeroTrdegCondition ∧ ValuationSubringIntermediateField :=
     ⟨o.k, o.repIdentity_3, o.parInProof_9, o.parInProof_6, o.idealIdentity_8, o.aMemB⟩
-  have aevalEqZero := k.meanInProof hb
+  have argumentInProof_447 := k.meanInProof hb
   have := hb.infiniteInProof
   obtain ⟨b₀⟩ := k.algebraMapIff_4 hb
   obtain ⟨⟨analyticAtInProof, -⟩, hh⟩ := hH L Ω F t hb hg ρ r E η ξ hE
@@ -19,7 +19,7 @@ theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
   obtain ⟨⟨N₀, hN₀⟩, hz0Impl⟩ := hz
   obtain ⟨N, j, hN, hj⟩ := hA L Ω F t hb hg ρ r E η ξ hE N₀
   choose lv hlv using hj.cont
-  obtain ⟨N', h0, h1, h2, -⟩ := submoduleEqDep aevalEqZero (d.biUnion fun i => Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}) lv N
+  obtain ⟨N', h0, h1, h2, -⟩ := submoduleEqDep argumentInProof_447 (d.biUnion fun i => Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}) lv N
     (d.biUnion fun i => insert i.c (Finset.univ.image i.e))
   have fix : ∀ γ : Ω ≃ₐ[N'.1] Ω, ∀ i ∈ d, ExplicitConstantsFormCarrier.valuationStrictBound (j (finitePlaceLeInfinitePlace h0 γ)) i = i := fun γ i hi => by
     have e1 : ∀ f ∈ Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}, (j (finitePlaceLeInfinitePlace h0 γ)).σ f = f := fun f hf => by
@@ -31,7 +31,7 @@ theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
     simp only [ExplicitConstantsFormCarrier.valuationStrictBound, ExplicitConstantsFormCarrier.mk.injEq, Prod.mk.injEq]
     exact ⟨⟨funext fun m => e1 _ (by simp), e1 _ (by simp)⟩, e1 _ (by simp), funext fun m => e2 _ (by simp),
       e2 _ (by simp), e1 _ (by simp)⟩
-  obtain ⟨s, hs⟩ := aevalEqZero.finite N' _ (aevalEqZero.both _ _ hz0Impl (hP L Ω F t hb hg ρ r E η ξ hE n d hd))
+  obtain ⟨s, hs⟩ := argumentInProof_447.finite N' _ (argumentInProof_447.both _ _ hz0Impl (hP L Ω F t hb hg ρ r E η ξ hE n d hd))
   choose z' μ 𝒱 hpr hc using hG
   have main : ∀ (ι : Type) [Fintype ι] (u : ι → F) (m : ℤ) (ζ : FieldPointAbsoluteValueStrictData L t → ℝ), u ≠ 0 → (∀ i, u i ∈ E.X.R m 0) →
       (∀ (γ : Ω ≃ₐ[N'.1] Ω) i, (j (finitePlaceLeInfinitePlace h0 γ)).σ (u i) = u i) → (∀ b, z b = 0 → ζ b = 0) →
@@ -46,7 +46,7 @@ theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
     obtain ⟨q0, hq⟩ := hl l hl'
     rcases hs b with ⟨e, -, -, -, h, -⟩ | ⟨b', hb', e⟩
     · exact ⟨0, h.depth, by simp [sumInProof_4, naturalInProof_46 b e]⟩
-    obtain ⟨γ, hm⟩ := aevalEqZero.conj N' b b' e
+    obtain ⟨γ, hm⟩ := argumentInProof_447.conj N' b b' e
     have hf := hj.fixed (finitePlaceLeInfinitePlace h0 γ)
     obtain ⟨μ', subInProof_60, p1, p2⟩ := hC L Ω F t hb hg ρ r E η ξ hE _ hf b b' n d _ _ _
       (fun a => by rw [hj.base, arithmeticEq, hm a]) (hc b')
@@ -72,17 +72,17 @@ theorem repIdentityIdealIdentity : ArithmeticAbelianHeightsCondition_28 := by
 theorem twistRepIdentity : RulesConditionUniformCondition := by
   intro o hL hO hF L Ω F _ _ _ _ _ _ t hb hg ρ r E η ξ hE φ ε hφ hc hε
   obtain ⟨k, hT, hA, hP⟩ : SchemeBranchSmoothCurveIntegralData ∧ CharZeroInjectiveCondition ∧ SubmoduleConditionCondition_25 ∧ TopIdentityGenusCondition := ⟨o.k, o.twist, o.repIdentity_3, o.elimExtend⟩
-  have aevalEqZero := k.meanInProof hb
-  obtain ⟨a, ha0, ha⟩ := aevalEqZero.both _ _ hφ.2 (hP L Ω F t hb hg ρ r E η ξ hE).2
+  have argumentInProof_447 := k.meanInProof hb
+  obtain ⟨a, ha0, ha⟩ := argumentInProof_447.both _ _ hφ.2 (hP L Ω F t hb hg ρ r E η ξ hE).2
   have hi : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => if logLeNatAbs (b.1 a) = 0 then (0 : ℝ) else 1 :=
-    aevalEqZero.map₂ (fun u _ => if u = 0 then (0 : ℝ) else 1) _ _ (by simp) (aevalEqZero.product a ha0).1 hφ
+    argumentInProof_447.map₂ (fun u _ => if u = 0 then (0 : ℝ) else 1) _ _ (by simp) (argumentInProof_447.product a ha0).1 hφ
   set χ : FieldPointAbsoluteValueStrictData L t → ℝ := fun b => if logLeNatAbs (b.1 a) = 0 then (0 : ℝ) else 1 with hχ
-  have hm : 0 ≤ eNNRealLeBall χ := aevalEqZero.vInProof.nonneg χ hi fun b => by
+  have hm : 0 ≤ eNNRealLeBall χ := argumentInProof_447.vInProof.nonneg χ hi fun b => by
     simp only [hχ, Pi.zero_apply]
     split_ifs <;> norm_num
   have he : 0 < ε / (eNNRealLeBall χ + 1) := by positivity
-  have hs : SubmoduleColIdentityCondition ((ε / (eNNRealLeBall χ + 1)) • χ) := aevalEqZero.map₂ (fun u _ => (ε / (eNNRealLeBall χ + 1)) * u) _ _ (by simp) hi hi
-  have hy : SubmoduleColIdentityCondition (φ + (ε / (eNNRealLeBall χ + 1)) • χ) := aevalEqZero.map₂ (fun u v => u + v) _ _ (by simp) hφ hs
+  have hs : SubmoduleColIdentityCondition ((ε / (eNNRealLeBall χ + 1)) • χ) := argumentInProof_447.map₂ (fun u _ => (ε / (eNNRealLeBall χ + 1)) * u) _ _ (by simp) hi hi
+  have hy : SubmoduleColIdentityCondition (φ + (ε / (eNNRealLeBall χ + 1)) • χ) := argumentInProof_447.map₂ (fun u v => u + v) _ _ (by simp) hφ hs
   set y := φ + (ε / (eNNRealLeBall χ + 1)) • χ with distInProof_13
   have good : ∀ b : FieldPointAbsoluteValueStrictData L t, b.1 a = 1 → ∀ n ≥ 3, ∃ d d', ValuationCondition L t E (n * n) n b.1 d d' (y b) := fun b h n hn => by
     obtain ⟨h0, S, M, hM, hS, hc⟩ := ha b h
@@ -107,15 +107,15 @@ theorem twistRepIdentity : RulesConditionUniformCondition := by
   choose n₀ h₀ hn₀ using all
   obtain ⟨N₀, hN₀⟩ := hy.1
   obtain ⟨N, j, hN, hj⟩ := hA L Ω F t hb hg ρ r E η ξ hE N₀
-  obtain ⟨s, hs'⟩ := aevalEqZero.finite N (fun b => b.1 a = 1) ⟨a, ha0, fun _ h => h⟩
+  obtain ⟨s, hs'⟩ := argumentInProof_447.finite N (fun b => b.1 a = 1) ⟨a, ha0, fun _ h => h⟩
   have hp : 0 < 3 * ∏ b ∈ s, n₀ b := mul_pos (by norm_num) (Finset.prod_pos fun b _ => h₀ b)
   refine ⟨y, (3 * ∏ b ∈ s, n₀ b) * (3 * ∏ b ∈ s, n₀ b), _, hp, hy, ?_, fun b => ?_⟩
-  · rw [distInProof_13, aevalEqZero.vInProof.add _ _ hφ hs, aevalEqZero.vInProof.smul _ _ hi, add_le_add_iff_left, div_mul_eq_mul_div,
+  · rw [distInProof_13, argumentInProof_447.vInProof.add _ _ hφ hs, argumentInProof_447.vInProof.smul _ _ hi, add_le_add_iff_left, div_mul_eq_mul_div,
       div_le_iff₀ (by positivity)]
     nlinarith
   rcases hs' b with h | ⟨b', hb', h⟩
   · exact good b h _ (Nat.le_of_dvd hp (dvd_mul_right _ _))
-  obtain ⟨γ, hm⟩ := aevalEqZero.conj N b b' h
+  obtain ⟨γ, hm⟩ := argumentInProof_447.conj N b b' h
   obtain ⟨d, d', h1⟩ := hn₀ b' _ hp ((Finset.dvd_prod_of_mem _ hb').mul_left 3)
   have hm' : b.MatrixAlgCondition (j γ).τ b' := fun a => by rw [hj.base, hm a]
   have e : y b = y b' := hN₀ b b' fun a ha' => h a (hN ha')
@@ -123,7 +123,7 @@ theorem twistRepIdentity : RulesConditionUniformCondition := by
 
 theorem inlInrMean : InterPositivityCondition := by
   intro o hF hM hS hP hB L Ω F _ _ _ _ _ _ t hb hg ρ r E η ξ hE y n N inlInr hy hex
-  have aevalEqZero := o.k.meanInProof hb
+  have argumentInProof_447 := o.k.meanInProof hb
   obtain ⟨⟨N₀, hN₀⟩, hy0⟩ := hy
   obtain ⟨T, j, hN, ha⟩ := o.repIdentity_3 L Ω F t hb hg ρ r E η ξ hE N₀
   have l1 : ∀ (f : ExplicitConstantsFormCarrier Ω F ρ → ExplicitConstantsFormCarrier Ω F ρ) (d : Finset (ExplicitConstantsFormCarrier Ω F ρ ⊕ ExplicitConstantsFormCarrier Ω F ρ)),
@@ -132,7 +132,7 @@ theorem inlInrMean : InterPositivityCondition := by
   have addBound_2 : ∀ i : ExplicitConstantsFormCarrier Ω F ρ, ∃ N' : GenElimCondition L t, ∀ γ γ', (∀ a ∈ N'.1, γ a = γ' a) → i.valuationStrictBound (j γ) = i.valuationStrictBound (j γ') := by
     intro i
     choose lv hlv using ha.cont
-    obtain ⟨N', -, h1, h2, -⟩ := submoduleEqDep aevalEqZero (Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}) lv T
+    obtain ⟨N', -, h1, h2, -⟩ := submoduleEqDep argumentInProof_447 (Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}) lv T
       (insert i.c (Finset.univ.image i.e))
     refine ⟨N', fun γ γ' h => ?_⟩
     have e1 : ∀ f ∈ Finset.univ.image i.g.1 ∪ {i.g.2, i.s, i.φ}, (j γ).σ f = (j γ').σ f :=
@@ -156,7 +156,7 @@ theorem inlInrMean : InterPositivityCondition := by
     convert this
   · obtain ⟨d, d', h⟩ := hex b
     exact ⟨d.disjSum d', by simpa using h⟩
-  · refine hNNInProof (aevalEqZero.both _ _ hy0 (aevalEqZero.both _ _ (hP L Ω F t hb hg ρ r E η ξ hE b n N _ _ inlInr h.1)
+  · refine hNNInProof (argumentInProof_447.both _ _ hy0 (argumentInProof_447.both _ _ (hP L Ω F t hb hg ρ r E η ξ hE b n N _ _ inlInr h.1)
       (o.parInProof_6 L Ω F t hb hg ρ r E η ξ hE n _ h.1.adm))) fun b' ⟨h0, h1, _, h2, _, h3, _⟩ => ?_
     exact ⟨h1.1, 0, 0, ∅, h0 ▸ h2, by rwa [mul_zero]⟩
   · refine hM L Ω F t hb hg ρ r E η ξ hE b n N _ _ _ _ _ h (Finset.toLeft_subset_toLeft hs)

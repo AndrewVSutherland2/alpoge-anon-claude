@@ -212,7 +212,7 @@ theorem rangeIdentity_4 {x : H} {p y} (u : CanonicalHeightsSubMembership b x p) 
     rw [ad_apply, smul_lie, v', LieHom.coe_toLinearMap, ← f.map_lie, W'.mulEqDiagonal_2, (E.ac t t' ν (fun y => v' ▸ (f.map_lie _ y).symm) v).mprInProof,
       l, map_smul, smul_smul]
     simp
-theorem finrankEqLinearMap (T : PrimrecPrimrecRelCondition b'.A) (l : Fintype.card ι ≤ 7) (aevalEqZero : ∀ q, N q q ≤ 1 → q = 0) (rk : (b.A.map (Int.cast : ℤ → ZMod 2)).rank ≤ 6)
+theorem finrankEqLinearMap (T : PrimrecPrimrecRelCondition b'.A) (l : Fintype.card ι ≤ 7) (argumentInProof_447 : ∀ q, N q q ≤ 1 → q = 0) (rk : (b.A.map (Int.cast : ℤ → ZMod 2)).rank ≤ 6)
     {x : H} {p} (u : CanonicalHeightsSubMembership b x p) : Module.finrank ℂ ↥(commuteCast f ⊓ Module.End.eigenspace (LieAlgebra.ad ℂ 𝔤 x) 1) < 6 ∧
       ∃ ν ∈ H, aevalEqU ν = ⊤ ∧ LinearMap.ker (LieAlgebra.ad ℂ 𝔤 ν) = f.range.toSubmodule ⊔ H.toSubmodule := by
   classical
@@ -230,7 +230,7 @@ theorem finrankEqLinearMap (T : PrimrecPrimrecRelCondition b'.A) (l : Fintype.ca
       exact Int.cast_eq_zero.1 ((e' _).symm.trans (W.submoduleEqTop (by rw [← lie_skew, e, cenIff.1 m.1]; simp) n))
     obtain rfl | ⟨j, m⟩ := S.eq_empty_or_nonempty
     · simp
-    have k := h.k6 aevalEqZero rk (β := β * F) (by rw [← g, ← E.grImpl, transpose_mul]; simp only [Matrix.mul_assoc])
+    have k := h.k6 argumentInProof_447 rk (β := β * F) (by rw [← g, ← E.grImpl, transpose_mul]; simp only [Matrix.mul_assoc])
       (insert (-w j) (S.image w)) ((forall_mem_insert _ _ _).2 ⟨⟨matrixMatrixMembership h.aevalIff_3.two (W.rtImpl j (n j m)), by
         rw [← mulVec_mulVec, mulVec_neg, mulVec_neg, ((s j).1 m).2, neg_zero, mulVec_zero]⟩, forall_mem_image.2 fun j m =>
         ⟨W.rtImpl j (n j m), by rw [← mulVec_mulVec, ((s j).1 m).2, mulVec_zero]⟩⟩)

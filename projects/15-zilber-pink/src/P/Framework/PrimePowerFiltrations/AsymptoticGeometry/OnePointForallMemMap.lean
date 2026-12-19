@@ -274,12 +274,12 @@ theorem cardIdentity_65 {I : Set ℝ} (hI : γ = I.indicator Real.toNNReal) (ω 
     (N : Finset (OnePoint (ZMod p))) {y : OnePoint (ZMod p) → M.F} (hy : ∀ v ∈ N, ElimInrCondition_2 B γ (y v))
     (s) : fibZMod p N (fun v => ω • natDegreeNeEval B γ v ⊞₂ y v) s =
       ((N.card * ω - onePointZMod_10 N ω) / 2) • V B γ ⊞₂ onePointZMod_10 N ω • natDegreeNeEval B γ (existsMatrixTrace N ω s) ⊞₂ fibZMod p N y s := by
-  have topInProof := zeroNeOneSub B hγ
+  have argumentInProof_516 := zeroNeOneSub B hγ
   have lieInProof_7 := fun v => (setoidInProof_7 B hγ hγ v).1
   have step1Impl : ∀ v ∈ N, ω • natDegreeNeEval B γ v ⊞₂ y v = (ω • setoidInProof B γ v ⊞₂ y v) ⊞₂ (ω * (1 / 2)) • V B γ :=
     fun v hvImpl => by
       rw [← (setoidIdentity_2 B hγ v).1, boxIdentity, smul_smul]
-      exact elimHyEq topInProof ((lieInProof_7 v).smul ω) ((hy v hvImpl).setoidInProof_7 hγ) _
+      exact elimHyEq argumentInProof_516 ((lieInProof_7 v).smul ω) ((hy v hvImpl).setoidInProof_7 hγ) _
   have step2Impl : fibZMod p N (fun v => ω • setoidInProof B γ v ⊞₂ y v) s =
       onePointZMod_10 N ω • setoidInProof B γ (existsMatrixTrace N ω s) ⊞₂ fibZMod p N y s := by
     have := hLMonoFibreGt p (matrixIdentity_7 B) (setoidGt hγ hI) N
@@ -292,9 +292,9 @@ theorem cardIdentity_65 {I : Set ℝ} (hI : γ = I.indicator Real.toNNReal) (ω 
   have hk : onePointZMod_10 N ω * (1 / 2) + (N.card * ω - onePointZMod_10 N ω) / 2 = N.card * (ω * (1 / 2)) := by
     apply NNReal.eq; push_cast [NNReal.coe_sub hd]; ring
   rw [memMapInvFunEq N s step1Impl,
-    cardIdentity_36 N s topInProof (fun v hvImpl => ConePairingsCancelAt.box topInProof ((lieInProof_7 v).smul ω) ((hy v hvImpl).setoidInProof_7 hγ)), step2Impl,
+    cardIdentity_36 N s argumentInProof_516 (fun v hvImpl => ConePairingsCancelAt.box argumentInProof_516 ((lieInProof_7 v).smul ω) ((hy v hvImpl).setoidInProof_7 hγ)), step2Impl,
     ← (setoidIdentity_2 B hγ _).1, boxIdentity, smul_smul, boxMidIdentityEq _ (_ • setoidInProof B γ _ ⊞₂ _),
-    (((lieInProof_7 _).smul _).addIdentity_25 topInProof _ _).1, hk,
-    elimHyEq topInProof ((lieInProof_7 _).smul _) (invFunCard N s topInProof fun v hvImpl => (hy v hvImpl).setoidInProof_7 hγ)]
+    (((lieInProof_7 _).smul _).addIdentity_25 argumentInProof_516 _ _).1, hk,
+    elimHyEq argumentInProof_516 ((lieInProof_7 _).smul _) (invFunCard N s argumentInProof_516 fun v hvImpl => (hy v hvImpl).setoidInProof_7 hγ)]
 
 end ArithmeticProofFramework.ResidueGeometry.OnePointMeasurableRealToNNRealTheory

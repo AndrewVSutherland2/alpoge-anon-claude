@@ -175,14 +175,14 @@ theorem uniformBounds_63 : UniformBounds.SubfieldAddSubmonoidCondition := by
     have a3 : ∀ a : Ω, IsAlgebraic (Φ F ψ j) (RingHom.id B (algebraMap Ω B a)) := fun a => isAlgebraicInProof_32 (algebraMap Ω B) a1 a2 (tb.isAlgebraic_field.isAlgebraic a)
     have a4Impl : Algebra.IsAlgebraic (adjoin Ω (Φ F ψ j : Set B)) B := h₁ N h5 B j pj
     exact ⟨fun x => isAlgebraicInProof_32 (RingHom.id B) a3 (fun x hx => isAlgebraicInProof_2 hx) (a4Impl.isAlgebraic x)⟩
-  obtain ⟨M, M', hM, aevalEqZero⟩ := rangeEqIdeal hP hD hC (IntermediateFieldCharZeroCondition.top F permInProof_13) isHomogeneousIdentity.fg ge bi c hm b h4 j pj al
+  obtain ⟨M, M', hM, argumentInProof_447⟩ := rangeEqIdeal hP hD hC (IntermediateFieldCharZeroCondition.top F permInProof_13) isHomogeneousIdentity.fg ge bi c hm b h4 j pj al
   obtain ⟨g, g0Impl, hg⟩ := hb ((Fin M ⊕ Fin M') × Fin N)
   refine ⟨Fintype.card (((Fin M ⊕ Fin M') × Fin N) × Fin r), Fintype.card_pos_iff.2 ⟨((.inl ⟨0, hM⟩, ⟨0, by omega⟩), ⟨0, bi.1⟩)⟩, fun L _ _ _ _ ι₀ p₀ => ?_⟩
   obtain ⟨ι, permInProof_14⟩ : ∃ ι : ((Fin M ⊕ Fin M') × Fin N) × Fin r → R →ₐ[Ω] L, PadicAlgClCondition ι := ⟨_, iSupCompFieldRange p₀ (Fintype.equivFin _)⟩
   obtain ⟨fL, -, -, hEvalEqBy, -⟩ := hP.2 Ω R isHomogeneousIdentity.fg ge L _ ι permInProof_14
   have mvPolynomialEval_2 : IntermediateFieldCharZeroCondition AlgebraicClosureCarrier L := IntermediateFieldCharZeroCondition.trans permInProof_13 fL
   obtain ⟨D', hTopInProof_45, -⟩ := (hF F L (IntermediateFieldCharZeroCondition.top F mvPolynomialEval_2) _ (Z (fun i : ↥Aᶜ => t i) y ι) (isTranscendenceBasisElim isTranscendenceBasisInProof_33 (hEvalEqBy κ y isHomogeneousIdentity.tb))).1
-  obtain ⟨g1, g2⟩ := aevalEqZero L ι permInProof_14 _ _ D' g g0Impl hTopInProof_45 fun π O o => by
+  obtain ⟨g1, g2⟩ := argumentInProof_447 L ι permInProof_14 _ _ D' g g0Impl hTopInProof_45 fun π O o => by
     obtain ⟨-, -, -, hSubfieldIdentity_8, -⟩ := hP.2 Ω R isHomogeneousIdentity.fg ge L _ (ι ∘ π) (iSupCompFieldRange permInProof_14 π)
     obtain ⟨D₁, f₁, -⟩ := (hF AlgebraicClosureCarrier L mvPolynomialEval_2 _ (Z t y (ι ∘ π)) (isTranscendenceBasisElim tb (hSubfieldIdentity_8 κ y isHomogeneousIdentity.tb))).1
     let ε := (Function.Embedding.subtype (· ∈ Aᶜ)).sumMap (π.symm.toEmbedding.prodMap (Function.Embedding.refl κ))

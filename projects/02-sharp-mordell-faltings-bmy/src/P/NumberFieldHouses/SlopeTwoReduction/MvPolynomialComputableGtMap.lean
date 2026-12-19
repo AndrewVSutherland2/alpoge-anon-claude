@@ -130,7 +130,7 @@ theorem mvPolynomialComputableGtMap {P Q : Type} [Fintype Q] (t : ℕ) {S₀ S :
     (dropped : ∀ v ∈ S₀, v ∉ S → o v ≤ cellInProof t ^ 2 * δ v)
     (lower : d * (3 * h - 20) ≤ ∑ v ∈ S₀, o v * μ v + ∑ v, mult v * hMaxIdentity_3 v)
     (upper : ∑ v ∈ S₀, o v * μ v + ∑ v, mult v * hMaxIdentity_3 v ≤ d * (3 * (h + ν)))
-    (idealMembership : ∑ v ∈ S₀, μ v ≤ d * N) (aevalDistinct : ∑ v ∈ S₀, δ v * μ v ≤ d * L) (hL : 4 * L ≤ ν) (hν : (cellInProof t : ℝ) ≤ ν)
+    (argumentInProof_477 : ∑ v ∈ S₀, μ v ≤ d * N) (aevalDistinct : ∑ v ∈ S₀, δ v * μ v ≤ d * L) (hL : 4 * L ≤ ν) (hν : (cellInProof t : ℝ) ≤ ν)
     (size : matrixIdentity_3 t * ν ≤ h) (hN : N ≤ (1 - 1 / (t + 1)) * h) :
     let g : FrameTopSideSideData (cellInProof t) → ℕ := fun f => f.mvPolynomialInProof_4 (arithmeticMonicCondition 3) (computableGt_3 t) (sizeDepthFactorial 3 (computableGt_3 t))
     let C : ℕ := submoduleMaxBeta_4 (arithmeticMonicCondition 3) (computableGt_3 t) (sizeDepthFactorial 3 (computableGt_3 t))
@@ -236,7 +236,7 @@ theorem mvPolynomialComputableGtMap {P Q : Type} [Fintype Q] (t : ℕ) {S₀ S :
       rw [← hd, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
       exact Finset.sum_le_sum fun v _ => by linarith [mul_le_mul_of_nonneg_left (inf v).1 (hmult v)]
     have s₃ := mul_le_mul_of_nonneg_left lower α₀
-    have s₄ := mul_le_mul_of_nonneg_left idealMembership periodPair_4
+    have s₄ := mul_le_mul_of_nonneg_left argumentInProof_477 periodPair_4
     have s₅ := mul_le_mul_of_nonneg_left aevalDistinct β₀
     have c₁ := mul_le_mul_of_nonneg_left (powLeAdd u₁ hr hl (by linarith) hL hν size hN) (show 0 ≤ T by linarith)
     have c₂ : (T * (2 * (l + 61)) + 4) * (h + ν) ≤

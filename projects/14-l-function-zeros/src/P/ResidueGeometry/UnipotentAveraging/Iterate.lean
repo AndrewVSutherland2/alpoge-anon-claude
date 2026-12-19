@@ -20,13 +20,13 @@ theorem ratMono {s : Sc} (hs : toAffinePoint_2 s) {𝒮 : FamImpl A n C₀ s} {j
     (hε : ε ≤ ε') :
     MvPolynomialSmallAevalIsLeftData d 𝒮 B y R' D' ε' := by
   have hl : ε * s.lam ≤ ε' * s.lam := mul_le_mul_of_nonneg_right hε hs.lamStrictBound.le
-  exact ⟨h.rat.mono hR hD, h.hDistBound_3, h.shadow.mono hε fun _ ⟨yo, sh, range, isOpenMemTarget⟩ =>
-    ⟨yo, sh.mono hl, range.mono hR, isOpenMemTarget.trans hl⟩⟩
+  exact ⟨h.rat.mono hR hD, h.hDistBound_3, h.shadow.mono hε fun _ ⟨yo, sh, range, argumentInProof_479⟩ =>
+    ⟨yo, sh.mono hl, range.mono hR, argumentInProof_479.trans hl⟩⟩
 
 theorem resLam_3 {s : Sc} {p : Nat.Primes} (S : LamDenseIsDenseLamData (p := p) (A.res p) n s.lam s.subringMembership) {q q' : ℕ}
     [NeZero q] [NeZero q'] (hq : 2 ≤ q) (hq' : 2 ≤ q') (B : Box q q') {j : ℕ} (hj : j ≤ n)
     {y G : (A.res p).M.F}
-    {yo : (MixedSampleSpace → ZMod q) → S.W.M.F} (eqv : Eqv yo) {δ ε e : ℝ} (isOpenMemTarget : dist y (S.evalEqZero_2 (yo B.X)) ≤ δ)
+    {yo : (MixedSampleSpace → ZMod q) → S.W.M.F} (eqv : Eqv yo) {δ ε e : ℝ} (argumentInProof_479 : dist y (S.evalEqZero_2 (yo B.X)) ≤ δ)
     (lift : ∀ E, FilterPrimesPrimesCondition s E (lieLeNorm B.Y) → dist G (S.evalEqZero_2 (S.T.G j E)) ≤ ε)
     (move : dist (B.g p • (y ⊞₂ hiN s.subringMembership s.lam • G)) (y ⊞₂ hiN s.subringMembership s.lam • G) ≤ e) :
     PderivGtCondition S.T s j (e + 2 * δ + 2 * (hiN s.subringMembership s.lam * ε)) q' yo := by
@@ -64,7 +64,7 @@ theorem resLam_3 {s : Sc} {p : Nat.Primes} (S : LamDenseIsDenseLamData (p := p) 
       have side : ∀ w, dist G w ≤ ε → dist z (a ⊞₂ c • w) ≤ δ + c * ε := fun w hw => by
         refine (distBound y (c • G) a (c • w)).trans ?_
         rw [RadialMetricAction.distIdentity]
-        exact add_le_add isOpenMemTarget (mul_le_mul_of_nonneg_left hw c.2)
+        exact add_le_add argumentInProof_479 (mul_le_mul_of_nonneg_left hw c.2)
       have one := side b (lift E₂ hLamSubmoduleIdentity)
       have two := side (g • b) (hb ▸ lift _ hByIdentity_36)
       rw [dist_comm, ← _root_.dist_smul g] at one
@@ -79,11 +79,11 @@ theorem mapsToIdentity : ∀ᶠ s : Sc in subIff_2, ∀ (𝒮 : FamImpl A n C₀
       dist (A.reduceFiltration p.1 y) ((𝒮 p).evalEqZero_2 (yo B.X)) ≤ ε * s.lam := by
   filter_upwards [subIff_6, arithmeticSubIff_4 n h₀] with s hs expIdentityBound 𝒮 j hj B G y R D D' ε ε' ς e famZMod_3 st mv
   refine (st.shadow.depGt famZMod_3.lift).depGt mv |>.mono le_rfl
-    fun p ⟨⟨⟨yo, sh, _, isOpenMemTarget⟩, lift⟩, move⟩ => ?_
+    fun p ⟨⟨⟨yo, sh, _, argumentInProof_479⟩, lift⟩, move⟩ => ?_
   obtain ⟨E₀, distInProof_12⟩ := expIdentityBound (ex n j) B.naturalInProof_2 (oneBound_19 n j) p
   have := (lift E₀ distInProof_12).trans' dist_nonneg
-  refine ⟨yo, sh, (resLam_3 (𝒮 p) (s.leAddLeftLamIdentityLe _ _ _) (s.leAddLeftLamIdentityLe _ _ _) B hj.le sh.eqv isOpenMemTarget lift
-    move).mono (by nlinarith [hs.arithmeticLeLam]), isOpenMemTarget⟩
+  refine ⟨yo, sh, (resLam_3 (𝒮 p) (s.leAddLeftLamIdentityLe _ _ _) (s.leAddLeftLamIdentityLe _ _ _) B hj.le sh.eqv argumentInProof_479 lift
+    move).mono (by nlinarith [hs.arithmeticLeLam]), argumentInProof_479⟩
 
 include hA
 theorem iterate (b : ℕ) (hb : 0 < b) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2,
@@ -129,7 +129,7 @@ theorem iterate (b : ℕ) (hb : 0 < b) : ∃ a : ℕ, ∀ c : ℕ, ∃ C' : ℕ,
   obtain ⟨i, hi, y, hy, good⟩ := existsValuationCondition (M := M) (N₀ := (s.t * s.lam) ^ 2)
     (St := fun i y => MvPolynomialSmallAevalIsLeftData d 𝒮 B y (s.lam ^ 2 + i * (4 * s.lam * s.t))
       (s.lam ^ C₂ + i * s.lam ^ C₁) ((i + 1) * s.erImpl (3 * b + 4))) (N := fun y : A.M.F => radius y ^ 2)
-    (ValuationCondition := fun y => MatrixAlgCondition B y G (s.erImpl b) (3 * (s.erImpl b * s.lam) + 1))
+    (argumentInProof_520 := fun y => MatrixAlgCondition B y G (s.erImpl b) (3 * (s.erImpl b * s.lam) + 1))
     (κ := s.erImpl (2 * b) * s.lam ^ 2 / 2)
     (by positivity) (fun y => sq_nonneg _) (by nlinarith [mul_pos e₂ (pow_pos argumentInProof_405 2)])
     (by
@@ -172,7 +172,7 @@ theorem starIdentity {j : ℕ} (hj : j < n) (a' : ℕ) :
     nlinarith [hs.valuePos_4 a']
   have hxl : s.erImpl (a' + 1) * s.lam ≤ s.erImpl a' * s.lam := by nlinarith [hs.valuePos_4 (a' + 1)]
   refine ⟨B.naturalInProof_3, y, hy.rat, (hper 𝒮 j hj B G y _ _ _ _ _ _ _ hG hy algebraMapInProof_147).mono ?_
-    fun p ⟨yo, sh, mapsToIdentity, isOpenMemTarget⟩ => ⟨yo, sh.mono hxl, mapsToIdentity.mono ?_, isOpenMemTarget.trans hxl⟩⟩
+    fun p ⟨yo, sh, argumentInProof_484, argumentInProof_479⟩ => ⟨yo, sh.mono hxl, argumentInProof_484.mono ?_, argumentInProof_479.trans hxl⟩⟩
   · linarith [hs.addBound_26 a', hs.powLePowOfLeOneInvPosLe (le_max_right a₀ (a' + 1)), hs.valuePos_4 (a' + 1)]
   · nlinarith [mul_le_mul_of_nonneg_right (hs.powLePowOfLeOneInvPosLe (le_max_right a₀ (a' + 1))) argumentInProof_405.le]
 

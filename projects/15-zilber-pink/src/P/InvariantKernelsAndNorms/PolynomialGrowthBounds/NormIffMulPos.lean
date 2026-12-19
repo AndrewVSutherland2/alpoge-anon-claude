@@ -30,7 +30,7 @@ set_option maxHeartbeats 800000 in
 theorem normIffMulPos_2 (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (addBound_3 : F.LieSubmoduleCondition) (mu : MvPolynomialSubringCondition_5) (up : MvPolynomialTopCondition_31) (normIff : MvPolynomialSubringCondition_7) (fg : SubringCondition_3) (detMatrix : MatrixSubringCondition_2) (subringEqOne : MvPolynomialTopCondition_29) (factorialBound_4 : PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialFamCondition) (re : PureShimura.AevalIdentityDenseConditionCondition.MatrixSubringCondition_32) :
     PureShimura.AevalIdentityDenseConditionCondition.MvPolynomialSubringCondition_19 := fun g => by
   obtain ⟨⟨M₁, m1, mu⟩, M₂, prodEqMul, normIff⟩ := mu g, normIff g
-  refine ⟨_, Nat.mul_pos m1 prodEqMul, fun M M0 d q p b c₁ _ submoduleInProof_8 D₀ y₀ t₀ C n => ?_⟩
+  refine ⟨_, Nat.mul_pos m1 prodEqMul, fun M M0 d q p b c₁ _ argumentInProof_510 D₀ y₀ t₀ C n => ?_⟩
   obtain ⟨cr, hr⟩ := PureShimuraBounds.SizeBounds.valuationBound_33 re n
   obtain ⟨⟨isUnitComap, up⟩, c₂, detMatrix⟩ := up n g q, detMatrix D₀ C.existsMvPolynomialIdeal.1 n
   obtain ⟨⟨cs, _, -, subringEqOne⟩, cc, _, -, factorialBound_4⟩ := subringEqOne D₀ y₀ t₀ C n, factorialBound_4 1 one_pos D₀ y₀ t₀ C n
@@ -63,7 +63,7 @@ theorem normIffMulPos_2 (l2Impl : SiegelModularVarieties.TendstoFilterCondition)
     obtain ⟨σ, -, e⟩ := evalIffAeval l2Impl st _ (sg y (matrixIff_7.2 m)).1
     have := polynomialMvPolynomial.eqv γ (L.1 a.1) δ (fun i j => Dvd.dvd.trans ⟨2 * M ^ 2, by push_cast; ring⟩ (d1 i j)) (by simp)
       (fun y m => d2 y m.1) y (matrixIff_7.2 m)
-    rw [fderivEqAdd, fderivEqAdd, d2 y m, e, Pi.smul_apply, smul_eq_mul, mul_pow, submoduleInProof_8 δ σ _ (sg y (matrixIff_7.2 m)).1 st e, ← mul_assoc, this, mul_one,
+    rw [fderivEqAdd, fderivEqAdd, d2 y m, e, Pi.smul_apply, smul_eq_mul, mul_pow, argumentInProof_510 δ σ _ (sg y (matrixIff_7.2 m)).1 st e, ← mul_assoc, this, mul_one,
       mul_assoc]⟩
   unfold ModelEmbZetaZetaData at fr
   unfold MvPolynomialMemEvalIsPrimeData at bs ⊢
@@ -135,7 +135,7 @@ theorem normIffMulPos_2 (l2Impl : SiegelModularVarieties.TendstoFilterCondition)
       · exact mul_pow σ _ _ ▸ AevalIdentityDenseConditionCondition.P.pow (s1 (.inl _)) (k + 1)
       · exact (congrArg (PowLePowRightOneLeTwoCondition _) (show (σ * (D.castGt (adjoinEqA D γ) y ^ p * θ y (i₀ y))) ^ (k + 1) = σ ^ (k + 1) *
           (D.castGt (adjoinEqA D γ) y ^ (p * (k + 1)) * θ y (i₀ y) ^ (k + 1)) by ring)).mp (AevalIdentityDenseConditionCondition.P.pow (s1 (.inr (i₀ y))) (k + 1))⟩
-  clear factorialBound_4 fr bs submoduleInProof_8 mu normIff up u b1Impl polynomialMvPolynomial comapIffValuation detMatrix q4Impl p1 p2 p3Impl primrecGtPair l2Impl L₁
+  clear factorialBound_4 fr bs argumentInProof_510 mu normIff up u b1Impl polynomialMvPolynomial comapIffValuation detMatrix q4Impl p1 p2 p3Impl primrecGtPair l2Impl L₁
   obtain ⟨g1, g2⟩ := fg D _ _ p _ θ s L₂ p0 (fun i => mul_one p ▸ hNormEqPiNormLeIffOfNonneg i) fun j f h => b2Impl _ 1 j f ⟨le_rfl, by simp⟩ (arithmeticActionIff.2 h)
   obtain ⟨continuousGtFderiv, c1, hDvd_6⟩ := hr (existsFderivContDiff D) (by omega)
   choose e e0 _ e1 using fun j => by

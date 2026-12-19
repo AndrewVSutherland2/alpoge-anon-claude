@@ -114,9 +114,9 @@ theorem tNeAlgebraMap (k : SchemeBranchSmoothCurveIntegralData) (hR : CharZeroDe
     have h0 := (hvImpl (v 0)).2 ⟨0, rfl⟩
     obtain ⟨i, hi⟩ := hu (v 0) h0
     exact ⟨i, show ContinuousOnPtsCondition b.1 (M.v i) u by rw [hi]; exact h0⟩
-  let normLeN : S.ι → L := fun i => if h : ∃ l' : L, M.v i (u - coeffEqSupport Ω l') < 1 then h.choose else 0
+  let argumentInProof_494 : S.ι → L := fun i => if h : ∃ l' : L, M.v i (u - coeffEqSupport Ω l') < 1 then h.choose else 0
   let supportLeLog : Finset L := (insert β (insert (S.topInProof β) S.rangeBound)).image (fun γ => M.ev γ u) ∪
-    Finset.univ.image normLeN
+    Finset.univ.image argumentInProof_494
   have := hb.infiniteInProof
   obtain ⟨l, hl⟩ := Infinite.exists_notMem_finset supportLeLog
   have hul : u - coeffEqSupport Ω l ≠ 0 := fun h => hc (algebraMap L Ω l) (sub_eq_zero.1 h)
@@ -139,15 +139,15 @@ theorem tNeAlgebraMap (k : SchemeBranchSmoothCurveIntegralData) (hR : CharZeroDe
           by_contra h3
           push Not at h3
           exact hi' ⟨h1, fun l' => not_lt.2 (h3 l')⟩
-        have hli : l ≠ normLeN i := fun e =>
+        have hli : l ≠ argumentInProof_494 i := fun e =>
           hl (Finset.mem_union_right _ (Finset.mem_image.2 ⟨i, Finset.mem_univ _, e.symm⟩))
-        have hell : M.v i (u - coeffEqSupport Ω (normLeN i)) < 1 := by
-          simp only [normLeN, dif_pos h2]
+        have hell : M.v i (u - coeffEqSupport Ω (argumentInProof_494 i)) < 1 := by
+          simp only [argumentInProof_494, dif_pos h2]
           exact h2.choose_spec
-        have e1 : u - coeffEqSupport Ω l = (u - coeffEqSupport Ω (normLeN i)) + coeffEqSupport Ω (normLeN i - l) := by
+        have e1 : u - coeffEqSupport Ω l = (u - coeffEqSupport Ω (argumentInProof_494 i)) + coeffEqSupport Ω (argumentInProof_494 i - l) := by
           simp only [coeffEqSupport, map_sub]
           ring
-        have e2 : M.v i (coeffEqSupport Ω (normLeN i - l)) = 1 := by
+        have e2 : M.v i (coeffEqSupport Ω (argumentInProof_494 i - l)) = 1 := by
           rw [hV.ext]
           exact hb.const _ (sub_ne_zero.2 hli.symm)
         rw [e1, Valuation.map_add_eq_of_lt_right _ (by rw [e2]; exact hell), e2]

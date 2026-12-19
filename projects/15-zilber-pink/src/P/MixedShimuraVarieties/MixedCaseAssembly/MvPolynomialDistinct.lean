@@ -69,7 +69,7 @@ theorem mvPolynomialDistinct_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (y₀ 
       refine ⟨T, T', e, fun Z z Z' z' => (hLowIff _).2 ⟨Z, Z', rfl, a1.submoduleSubmoduleIff.1 (OptimalSubvarieties.submoduleSubmoduleInclusion (botBound a _) _ z),
         a2.submoduleSubmoduleIff.1 (OptimalSubvarieties.submoduleSubmoduleInclusion (botBound a _) _ z'), z'.1, ?_⟩⟩
       simpa using sub_mem (add_mem (OptimalSubvarieties.integralBoundBound_2 (botBound a _) z'.2) a3.2) (OptimalSubvarieties.integralBoundBound_2 (botBound a _) z.2)
-  have mapDomainEqDegree : ∀ z z', KeepKeepData B B e₂ 𝔥 G z z' ↔ SubSubmoduleCondition l z ∧ z' ∈ submoduleSubmodule l z := fun z z' => by
+  have argumentInProof_483 : ∀ z z', KeepKeepData B B e₂ 𝔥 G z z' ↔ SubSubmoduleCondition l z ∧ z' ∈ submoduleSubmodule l z := fun z z' => by
     have q3Impl := g2 (AdelicGaloisAction.degreeOfEqMinpoly e₂ (B.filterInProof_4 z) (B.filterInProof_4 z'))
     rw [inlEqA, inrEqB] at q3Impl
     refine ⟨fun ⟨c1, c2, _, c3Impl⟩ => ?_, fun w => ⟨(hLowIff _).2 ⟨_, _, rfl, (aMembership _).1 w.1.1,
@@ -98,7 +98,7 @@ theorem mvPolynomialDistinct_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (y₀ 
     rw [congrFun (hP u).2.2 (p, q)]
     exact (iff_of_eq (congrArg (· = 0) (PureShimura.G.hom (hP u).1 (s * s') _))).trans (mul_eq_zero.trans
       (or_iff_right (pow_ne_zero _ (mul_ne_zero s0 s1))))
-  · simp only [Set.mem_setOf_eq, mapDomainEqDegree]
+  · simp only [Set.mem_setOf_eq, argumentInProof_483]
     refine ⟨fun ⟨_, z, c1, z', c2, c3Impl, ofNatCond⟩ => ?_, fun ⟨y, c1, c2, c3Impl⟩ => ?_⟩
     · obtain ⟨_, rfl, d1, -⟩ := xMembership_5 a (Set.singleton_subset_iff.2 hp) c1
       obtain ⟨_, rfl, d2, -⟩ := xMembership_5 a (Set.singleton_subset_iff.2 hq) c2

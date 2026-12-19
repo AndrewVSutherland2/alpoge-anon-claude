@@ -77,7 +77,7 @@ theorem linearIndependentEqInl (submoduleInProof_192 : SubalgebraAckMembershipCo
     ext a b
     exact (isHomogeneousIdentity.dual (.inl a) (.inl b)).trans (by simp [Matrix.one_apply])
   have cr := fun (u : I → Fin n → R) (g : I → L) => sMemEval vEqZero valuationIff uniformBounds isHomogeneousIdentity o p (m := m) (algebraMap Ω L ∘ t) (fun i b => e i (u i b)) (fun i => e i (evalInProof D (u i))) g
-    (by have fromBlocksIdentity := (UniformBounds.DetPermuteExistsMaxTheory.elimEqMatrix tb co e isHomogeneousIdentity.dual).2.2 t u; rwa [dg, Matrix.det_one, one_mul] at fromBlocksIdentity) fun a => ⟨(map_ne_zero _).2 (tb.1.ne_zero a), hc _ (.inl ⟨a, rfl⟩)⟩
+    (by have argumentInProof_473 := (UniformBounds.DetPermuteExistsMaxTheory.elimEqMatrix tb co e isHomogeneousIdentity.dual).2.2 t u; rwa [dg, Matrix.det_one, one_mul] at argumentInProof_473) fun a => ⟨(map_ne_zero _).2 (tb.1.ne_zero a), hc _ (.inl ⟨a, rfl⟩)⟩
   have hg' : ∀ i, O.valuation (e i (g (K i))) ≤ UniformBounds.ht (algebraMap Ω L ∘ b) O * O.valuation (e i (evalInProof D (u i)) / ∏ b, e i (u i b)) ^ m := fun i => by
     have r := CeilDivOneCeilDivZeroTheory.algebraicIndependentEqZero (e i) O H1 (hT _) (hu i)
     rwa [valuationEqMatrix, map_div₀, map_prod] at r

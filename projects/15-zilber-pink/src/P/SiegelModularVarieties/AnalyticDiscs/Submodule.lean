@@ -416,7 +416,7 @@ theorem cEqPow_2 (c₁ C c₀ : ℕ) : ∃ c : ℕ, c = 3 * (C + 3) + (c₁ + 1)
     nlinarith [mul_le_mul_of_nonneg_left h2 (zero_le_one.trans h1)]
 theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMCondition → SequenceOfBlowupsCondition.IdealCondition → SequenceOfBlowupsCondition.MatrixIntermediateFieldCondition_3 → ComputableTrdegCondition → MvPolynomialSubgroupCondition_17 → ContainsSpecialLinearMvPolynomial_5 → AevalIdentityArithmeticAction → EqvSymCondition → AnalyticOnNhdMapsToCondition_3 → submoduleInProof_70 → MvPolynomialSubgroupCondition_10 → BallAlgebraicIndependentCondition → ContainsSpecialLinearMvPolynomial → MapsToCondition → MvPolynomialSubgroupCondition_3 → ContainsSpecialLinearMvPolynomial_3 := by
   classical
-  intro j2Impl _ powBoundLeTrans specialisesElim isHomogeneousDvdCastRingHom short valuationEqOne_5 ch prodEqOne colIdentity isOpenMemTarget ind bp uniqInProof_5 evalEqZero_3 g c₀ R₀ hR hg₀ hLe_138
+  intro j2Impl _ powBoundLeTrans specialisesElim isHomogeneousDvdCastRingHom short valuationEqOne_5 ch prodEqOne colIdentity argumentInProof_479 ind bp uniqInProof_5 argumentInProof_464 g c₀ R₀ hR hg₀ hLe_138
   obtain ⟨c₁, b₁, bp⟩ := bp R₀ hR
   obtain ⟨C, b₂, short⟩ := short R₀ hR
   obtain ⟨c, e₁, hc⟩ := cEqPow_2 c₁ C c₀
@@ -448,7 +448,7 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
       | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
       | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun d e _ _ X h S Γ ρ hX heightLeFinrank hz hS hH hcon hB h4 hO hA => ?_⟩
   obtain ⟨n1, n2Impl⟩ := hc X hX
-  have hF := evalEqZero_3 g _ e _ S Γ ρ hS hH hcon hB h4
+  have hF := argumentInProof_464 g _ e _ S Γ ρ hS hH hcon hB h4
   obtain ⟨r, ε, a, o, D, hr, hε, hNeInProof, hD, ho, hfin, hnon, hcard, hsep, logHeightLeNum⟩ :=
     bp d h X hX heightLeFinrank (fun h0 => hS.ne (by rw [h0]; exact map_zero _)) hz
   have hb := hNeInProof a (mem_ball_self hε) I iMembership
@@ -490,7 +490,7 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
       ∀ j, Eqv κ (sym (symSubmatrix j p.2.1)) (sym (symSubmatrix j q.2.1)) := fun p hp q hq κ hκ =>
     ((hvImpl _).2 (hm p hp)).2.2.2 κ _ (hm q hq) (by rwa [← hd p hp, ← hd q hq])
   obtain ⟨mvPolynomialInProof_1018, h₀⟩ := hLogBound_36 0 (mem_ball_self hok.1)
-  obtain ⟨ε', hε', valuationAlgebraMap_5⟩ := isOpenMemTarget _ _ e _ S Γ _ hS hH hb
+  obtain ⟨ε', hε', valuationAlgebraMap_5⟩ := argumentInProof_479 _ _ e _ S Γ _ hS hH hb
   obtain ⟨y, hy, hind⟩ := ind d a (min ε ε') (lt_min hε hε')
   have hBallSubsetBallIdentity := hNeInProof y (ball_subset_ball (min_le_left _ _) hy)
   have hyb : mvPolynomialEqLam r y I ∈ ball (mvPolynomialEqLam r a I) ε' := by
@@ -517,8 +517,8 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
     exact (((E2 _ (hH _ h₀)).2.2.2 _ (hH _ (hS.intermediateFieldAlgebraicNumbers γ hγ _ hq))).2 _ (by linarith) e5).2.1 _ hk3
   choose β γ hγ hβ hWeightNotMem hNotMemEraseIdentity using h1
   have h2 := fun i => (hbrImpl _ (hβ i)).2
-  choose mapsToIdentity T hT hp0 hpX hper using h2
-  have hM := fun i j => prodEqOne g (mapsToIdentity i) (fun u => symSubmatrix j (β i u).1) (ρ j ⟨T i, hT i⟩)
+  choose argumentInProof_484 T hT hp0 hpX hper using h2
+  have hM := fun i j => prodEqOne g (argumentInProof_484 i) (fun u => symSubmatrix j (β i u).1) (ρ j ⟨T i, hT i⟩)
     ((han j Set.univ).comp (analyticOnNhdGt_2 (hβ i).1) (Set.mapsTo_univ _ _)) (fun u hu => hm _ ((hβ i).2 u hu) j) (hp0 i)
     (hF.four j _) fun u hu => by
       rw [hper i u hu]
@@ -530,7 +530,7 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
   have hok' : (a₀.map (symSubmatrix false)).subalgebraSubring :=
     (((ch _ 0 a₀ hok).1 a₀ ⟨fun _ => a₀, rfl, rfl, fun _ h => absurd h (Nat.not_lt_zero _)⟩).2.2 g _ (han false _)
       (hpr false)).1
-  refine ⟨r, y, T₀.card, β, mapsToIdentity, fun i => ⟨T i, hT i⟩, _, a₀.map (symSubmatrix false), fun j => sym (symSubmatrix j (a₀.β 0)),
+  refine ⟨r, y, T₀.card, β, argumentInProof_484, fun i => ⟨T i, hT i⟩, _, a₀.map (symSubmatrix false), fun j => sym (symSubmatrix j (a₀.β 0)),
     ⟨hind, hr, hBallSubsetBallIdentity, hT₀, hβ, fun β' hβ' => ?_, hFieldTermLeMul, fun i => ⟨hp0 i, hpX i, hper i⟩,
       fun i j => ⟨(hM i j).1, (hM i j).2.1⟩, fun i j => (hM i j).2.2.1, fun i j => (hM i j).2.2.2.1⟩,
     ⟨by linarith, hF, hgen, ⟨hok', hc0, le_trans (Real.exp_le_exp.2 (by linarith)) hR, ⟨_, h₀, rfl⟩, rfl⟩,
@@ -569,8 +569,8 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
   · have hI := (hβ i).2 I iMembership
     have e1 : Eqv (Real.exp V) (sym (symSubmatrix j (a₀.β 0))) (sym (symSubmatrix j (β i I).1)) := hE _ h₀ _ hI _ (hNotMemEraseIdentity i) j
     have hsIImpl : sym (symSubmatrix j (β i I).1) ∈ pNeEval g := hm _ hI j
-    have hp := (powLeExp_11 k (mapsToIdentity i) V hVLeK (by linarith [hpX i])).2
-    have hp1 : (1 : ℝ) ≤ mapsToIdentity i := by exact_mod_cast hp0 i
+    have hp := (powLeExp_11 k (argumentInProof_484 i) V hVLeK (by linarith [hpX i])).2
+    have hp1 : (1 : ℝ) ≤ argumentInProof_484 i := by exact_mod_cast hp0 i
     obtain ⟨f1, -, f2, -⟩ := ((E1Impl _ (hs₀ j)).2.2.2 _ hsIImpl).2 _ hV1 e1
     have hVV : 1 ≤ Real.exp V * Real.exp V := one_le_mul_of_one_le_of_one_le hV1 hV1
     refine ⟨?_, fun b hb => ?_⟩
@@ -580,7 +580,7 @@ theorem submoduleInProof_182 : SequenceOfBlowupsCondition.NumberFieldIsCMConditi
         (Real.exp_pos V).le e3Impl
       exact (((E1Impl _ (hs₀ j)).2.2.2 _ (hsa _ (hm _ h₀ j) _)).2 _ (one_le_mul_of_one_le_of_one_le hVV hV1) e4).2.1 _ hVW
     · have e2 := (((E1Impl _ hsIImpl).2.2.2 _ hb.1).2 _ (by linarith) ((hM i j).2.2.2.2.2 b hb)).2.1 _
-        (le_trans (by nlinarith [sq_nonneg ((mapsToIdentity i : ℝ) - 2)]) hp)
+        (le_trans (by nlinarith [sq_nonneg ((argumentInProof_484 i : ℝ) - 2)]) hp)
       exact (((E1Impl _ (hs₀ j)).2.2.2 _ hb.1).2 _ hVV (f2 _ _ (Real.exp_pos V).le e2)).2.1 _ hExpEqBy_25
 end SiegelModularVarieties.GaloisOrbitLemmas
 end

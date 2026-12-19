@@ -77,16 +77,16 @@ theorem subgroupSubsetC_2 (gp : IsHomogeneousAevalCondition) {D : Dt} {C : Submo
   have nb : ∀ᶠ g in 𝓝[{g | N.IsUnitCondition D g}] 1, g ∈ C := mem_of_superset (subgroupInProof_2 _ univ_mem) (by
     rintro _ ⟨v, -, rfl⟩
     exact top v)
-  refine fun g m => isPreconnected_connectedComponentIn.induction₂' (fun a b => a ∈ C → b ∈ C) (fun a measureInProof_2 => ?_)
+  refine fun g m => isPreconnected_connectedComponentIn.induction₂' (fun a b => a ∈ C → b ∈ C) (fun a argumentInProof_487 => ?_)
     (fun _ _ _ _ _ _ p q => q ∘ p) (subgroupMembership_6 D) m (one_mem C)
   by_cases h : a ∈ C
   · have : Tendsto (a⁻¹ * ·) (𝓝[subgroupInProof_4 D] a) (𝓝[{g | N.IsUnitCondition D g}] 1) := tendsto_nhdsWithin_iff.2
-      ⟨nonsing_inv_mul a (continuousLinearMapInProof a measureInProof_2).1.1.1 ▸ ((continuous_const_mul _).tendsto a).mono_left nhdsWithin_le_nhds,
-        eventually_mem_nhdsWithin.mono fun b submoduleInProof_8 => (continuousLinearMapInProof _ ((continuousLinearMapInProof _ (continuousLinearMapInProof a measureInProof_2).2.1).2.2 b submoduleInProof_8)).1.1⟩
-    exact (this.eventually nb).mono fun b k => ⟨fun _ => mul_nonsing_inv_cancel_left a b (continuousLinearMapInProof a measureInProof_2).1.1.1 ▸ mul_mem h k, fun _ => h⟩
+      ⟨nonsing_inv_mul a (continuousLinearMapInProof a argumentInProof_487).1.1.1 ▸ ((continuous_const_mul _).tendsto a).mono_left nhdsWithin_le_nhds,
+        eventually_mem_nhdsWithin.mono fun b argumentInProof_510 => (continuousLinearMapInProof _ ((continuousLinearMapInProof _ (continuousLinearMapInProof a argumentInProof_487).2.1).2.2 b argumentInProof_510)).1.1⟩
+    exact (this.eventually nb).mono fun b k => ⟨fun _ => mul_nonsing_inv_cancel_left a b (continuousLinearMapInProof a argumentInProof_487).1.1.1 ▸ mul_mem h k, fun _ => h⟩
   · exact mem_nhdsWithin_of_mem_nhds (mem_of_superset (cl.isOpen_compl.mem_nhds h) fun b k => ⟨fun p => (h p).elim, fun p => (k p).elim⟩)
 theorem subgroupSubsetC (gp : IsHomogeneousAevalCondition) (cardIdentityEqZero : ChevalleyGroups.CharZeroSubmoduleCondition_2) {D : Dt} {M : ℕ} {τ : FlipCondition D.n ℚ} (sp : W.IsStarProjectionCondition D) (M0 : 0 < M) (iso : D.subsemiringDep D τ) {x} (hx : x ∈ D.X)
-    (fx : matrixInProof_6 τ *ᵥ x = x) (existsNumberFieldFinrank : ¬ IsOfFinOrder τ) {C : Submonoid (FlipCondition D.n ℝ)} (cl : IsClosed (C : Set (FlipCondition D.n ℝ))) (m1 : matrixInProof_6 τ ∈ C)
+    (fx : matrixInProof_6 τ *ᵥ x = x) (argumentInProof_468 : ¬ IsOfFinOrder τ) {C : Submonoid (FlipCondition D.n ℝ)} (cl : IsClosed (C : Set (FlipCondition D.n ℝ))) (m1 : matrixInProof_6 τ ∈ C)
     (prodEqMul : ∀ γ ∈ D.subMembership M, idealIdentity ℝ γ ∈ C) : subgroupInProof_4 D ⊆ C := by
   obtain ⟨-, -, -, subgroupInProof_2, -⟩ := gp D
   obtain ⟨c, hc⟩ : ∃ c : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ), ∀ v, v ∈ c ↔ ∀ t : ℝ, exp (t • ad D.L ℝ v) ∈ C :=
@@ -126,13 +126,13 @@ theorem subgroupSubsetC (gp : IsHomogeneousAevalCondition) (cardIdentityEqZero :
   choose j v v1 v2 using ap
   obtain ⟨k, z⟩ : ∃ k, P (v k) = 0 := by
     by_contra! n
-    have mapDomainEqDegree : Tendsto (fun k => ‖P (v k)‖) atTop (𝓝[>] 0) := tendsto_nhdsWithin_iff.2 ⟨by
+    have argumentInProof_483 : Tendsto (fun k => ‖P (v k)‖) atTop (𝓝[>] 0) := tendsto_nhdsWithin_iff.2 ⟨by
       simpa using ((P.continuous_of_finiteDimensional.tendsto 0).comp (squeeze_zero_norm (fun k => (mem_ball_zero_iff.1 (v1 k)).le)
         tendsto_one_div_add_atTop_nhds_zero_nat)).norm, .of_forall fun k => norm_pos_iff.2 (n k)⟩
     obtain ⟨w, w1Impl, φ, finsuppAntidiagIffDegree, t⟩ := (isCompact_sphere (0 : MatrixMvPolynomialCondition D.n ℝ) 1).tendsto_subseq (x := fun k => ‖P (v k)‖⁻¹ • P (v k)) fun k =>
       mem_sphere_zero_iff_norm.2 (norm_smul_inv_norm (𝕜 := ℝ) (n k))
     refine Metric.ne_of_mem_sphere w1Impl one_ne_zero (disjointCen w ((hc w).2 (expMemC_4 cl (x := fun k => ad D.L ℝ (P (v (φ k)))) (fun k => ?_)
-      (tendsto_inv_nhdsGT_zero.comp (mapDomainEqDegree.comp finsuppAntidiagIffDegree.tendsto_atTop)) ((((matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional.tendsto w).comp t).congr
+      (tendsto_inv_nhdsGT_zero.comp (argumentInProof_483.comp finsuppAntidiagIffDegree.tendsto_atTop)) ((((matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional.tendsto w).comp t).congr
         fun k => matrixMapSmulEq _ _))) ((o c).closed_of_finiteDimensional.mem_of_tendsto t (.of_forall fun k => (o c).smul_mem _ (hP _).1)))
     have u := (hc _).1 (hP (v (φ k))).2
     have q : Commute (ad D.L ℝ (v (φ k) - P (v (φ k)))) (ad D.L ℝ (v (φ k))) := by
@@ -153,17 +153,17 @@ theorem subgroupSubsetC (gp : IsHomogeneousAevalCondition) (cardIdentityEqZero :
     exact Submodule.subset_span ⟨_, sumMemMulCommMem (isAdicCompleteIdeal y) b m, φ, by rw [matrixIdentity_12, matrixIdentity_24]; rfl⟩
   · exact cardIdentity_2 c fun b m => (submoduleIff (U := ⊥) (W := ⊥)).2 (fun y e => by rw [show y = 0 from e]; exact _root_.funext fun _ => Rat.cast_zero)
       (toRMemSubmodule.2 fun φ => h.le (Submodule.subset_span ⟨b, m, φ, rfl⟩))
-  refine (existsNumberFieldFinrank (isOfFinOrder_iff_pow_eq_one.2 ⟨_, (j k).succ_pos, mulVec_injective (_root_.funext fun y => ?_)⟩)).elim
+  refine (argumentInProof_468 (isOfFinOrder_iff_pow_eq_one.2 ⟨_, (j k).succ_pos, mulVec_injective (_root_.funext fun y => ?_)⟩)).elim
   refine (Submodule.span_le (p := LinearMap.eqLocus (τ ^ (j k + 1)).mulVecLin (1 : FlipCondition D.n ℚ).mulVecLin)).2 ?_ (h.ge (x := y) trivial)
   rintro _ ⟨b, m, φ, rfl⟩
   exact (matrixIdentity_24 φ _ b).symm.trans (by rw [arrGt b m]; exact (one_mulVec _).symm)
 theorem denseInProof_3 : SubalgebraPrimeCondition_4 := by
-  intro gp cardIdentityEqZero D M τ sp M0 iso ⟨_, hx, fx⟩ existsNumberFieldFinrank
+  intro gp cardIdentityEqZero D M τ sp M0 iso ⟨_, hx, fx⟩ argumentInProof_468
   have m := Submonoid.subset_closure (s := insert τ (isAlgebraicIff '' D.subMembership M))
   generalize Submonoid.closure (insert τ (isAlgebraicIff '' D.subMembership M)) = S at m ⊢
   have e : ((S.map (E.IsRegularIsAdicCompleteCondition.idealEqFinrank ℝ)).topologicalClosure : Set (FlipCondition D.n ℝ)) = closure (matrixInProof_6 '' S) := congrArg closure (Submonoid.coe_map _ _)
   rw [← e]
-  exact subgroupSubsetC gp cardIdentityEqZero sp M0 iso hx fx existsNumberFieldFinrank (Submonoid.isClosed_topologicalClosure _) (e.ge (subset_closure ⟨_, m (Set.mem_insert _ _), rfl⟩))
+  exact subgroupSubsetC gp cardIdentityEqZero sp M0 iso hx fx argumentInProof_468 (Submonoid.isClosed_topologicalClosure _) (e.ge (subset_closure ⟨_, m (Set.mem_insert _ _), rfl⟩))
     fun γ g => e.ge (subset_closure ⟨_, m (Set.mem_insert_of_mem _ ⟨γ, g, rfl⟩), E.ContinuousOnPiNormIntLeOneTheory.mapMatrixIdentity_9 γ⟩)
 
 end PureShimura.InvariantKernel.M

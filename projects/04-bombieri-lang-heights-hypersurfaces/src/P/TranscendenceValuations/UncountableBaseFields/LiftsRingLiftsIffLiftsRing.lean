@@ -94,7 +94,7 @@ theorem valuationIffMul {k K ι : Type} [Field k] [Field K] [Algebra k K] [Finty
     · rw [← e, ← map_mul, Subsingleton.elim i 0]
       exact b O o
 
-theorem sMemEval (uniformPoints_23 : UniformPoints.W.RangeInsertCondition) (uniformPoints_16 : UniformPoints.W.AddSubgroupPreCondition) (evalEqFderiv : UniformPoints.W.SubringCharZeroCondition) (canonicalHeights_19 : UniformPoints.W.GroundNumberFieldCondition_4) (eta : UniformBounds.ValuationSubringPolynomialCondition) {k F K : Type} [Field k] [CharZero k] [Field F] [Field K] [Algebra k F] [Algebra F K] [Algebra k K]
+theorem sMemEval (uniformPoints_23 : UniformPoints.W.RangeInsertCondition) (uniformPoints_16 : UniformPoints.W.AddSubgroupPreCondition) (argumentInProof_463 : UniformPoints.W.SubringCharZeroCondition) (canonicalHeights_19 : UniformPoints.W.GroundNumberFieldCondition_4) (eta : UniformBounds.ValuationSubringPolynomialCondition) {k F K : Type} [Field k] [CharZero k] [Field F] [Field K] [Algebra k F] [Algebra F K] [Algebra k K]
     [IsScalarTower k F K] {n d S B : ℕ} (al : IsAlgebraicSubringCondition n S B) (d2 : 2 ≤ d) (nd : n ≤ d) (hS : (d + 1) ^ (3 * d + 2) ≤ S) {z : Fin (n + 1) → K} {y : Fin n → F}
     (e : ∀ i, algebraMap F K (y i) = z i.succ) (tb : IsTranscendenceBasis k z) (fg : IntermediateFieldCharZeroCondition k K) (top : adjoin k (range y) = ⊤) (tr : Transcendental F (z 0)) {T : Set K}
     {p : MvPolynomial (Fin (n + 1)) k} (p0 : p ≠ 0) (pd : p.totalDegree ≤ d) (hp : ∀ O, Over k O → (∀ i, z i ∈ O) → O.valuation (MvPolynomial.aeval z p) = 1 →
@@ -185,7 +185,7 @@ theorem sMemEval (uniformPoints_23 : UniformPoints.W.RangeInsertCondition) (unif
       (B := (((algebraicClosure F⟮t⟯ K).restrictScalars F).restrictScalars k).toSubalgebra) (constantCoeffEqAdd _ (mem_algebraicClosure_iff'.2 ⟨_, hAlgebraMapEqSubOfLeft, hYIdentity⟩))
     have h2 : IsAlgebraic (algebraicClosure F⟮t⟯ K) a := h1
     exact h2.restrictScalars _⟩
-  have c2 := evalEqFderiv k F⟮t⟯ K (UniformBounds.IntermediateFieldCharZeroCondition.fin (UniformBounds.IntermediateFieldCharZeroCondition.top (k := k) (Ω := F⟮t⟯) (K := K) fg)) _ _ _ T c1 fun O o hu => by
+  have c2 := argumentInProof_463 k F⟮t⟯ K (UniformBounds.IntermediateFieldCharZeroCondition.fin (UniformBounds.IntermediateFieldCharZeroCondition.top (k := k) (Ω := F⟮t⟯) (K := K) fg)) _ _ _ T c1 fun O o hu => by
     have h1 : ∀ τ ∈ insert c (Finset.univ.image y ∪ A.offDiag.image fun q => q.1 - q.2), O.valuation (algebraMap F K τ) = 1 := fun τ h => hu _ (.inl ⟨τ, h, rfl⟩)
     have h2 : ∀ a ∈ A, O.valuation (t - algebraMap F K a) = 1 := fun a h => hu _ (.inr ⟨a, h, rfl⟩)
     have h3 : ∀ i, algebraMap F K (y i) ∈ O := fun i => (O.valuation_le_one_iff _).1 (h1 _ (by simp)).le
@@ -274,12 +274,12 @@ theorem sMemEval (uniformPoints_23 : UniformPoints.W.RangeInsertCondition) (unif
     rw [map_div₀, map_mul]
     rfl
 
-theorem uniformPoints_24 (uniformPoints_23 : UniformPoints.W.RangeInsertCondition) (uniformPoints_16 : UniformPoints.W.AddSubgroupPreCondition) (evalEqFderiv : UniformPoints.W.SubringCharZeroCondition) (canonicalHeights_19 : UniformPoints.W.GroundNumberFieldCondition_4) (argumentInProof_177 : UniformPoints.W.MvPolynomialTotalDegreeCondition_26) (eta : UniformBounds.ValuationSubringPolynomialCondition) : UniformPoints.W.SubmoduleCondition_28 := by
+theorem uniformPoints_24 (uniformPoints_23 : UniformPoints.W.RangeInsertCondition) (uniformPoints_16 : UniformPoints.W.AddSubgroupPreCondition) (argumentInProof_463 : UniformPoints.W.SubringCharZeroCondition) (canonicalHeights_19 : UniformPoints.W.GroundNumberFieldCondition_4) (argumentInProof_177 : UniformPoints.W.MvPolynomialTotalDegreeCondition_26) (eta : UniformBounds.ValuationSubringPolynomialCondition) : UniformPoints.W.SubmoduleCondition_28 := by
   intro n s B al k K _ _ _ _ z θ T uniformPointsSucc
   obtain ⟨p, p0, pd, hp⟩ := argumentInProof_177 k K n s z θ T uniformPointsSucc
   obtain ⟨evalEqOne, tb, top, -⟩ := uniformPointsSucc
   obtain ⟨a, b⟩ := ackBound (s + 2) (Nat.le_add_left _ _)
-  refine sMemEval uniformPoints_23 uniformPoints_16 evalEqFderiv canonicalHeights_19 eta (F := adjoin k (range (z ∘ Fin.succ))) al (by omega) (by omega) b (y := fun i => ⟨z i.succ, subset_adjoin _ _ ⟨i, rfl⟩⟩) (fun _ => rfl) tb
+  refine sMemEval uniformPoints_23 uniformPoints_16 argumentInProof_463 canonicalHeights_19 eta (F := adjoin k (range (z ∘ Fin.succ))) al (by omega) (by omega) b (y := fun i => ⟨z i.succ, subset_adjoin _ _ ⟨i, rfl⟩⟩) (fun _ => rfl) tb
     (fg_def.2 ⟨_, (finite_range z).insert θ, top⟩) (lift_injective _ (by rw [lift_adjoin, lift_top, ← range_comp]; rfl)) (transcendental_adjoin_iff.2 ?_) p0 pd hp
   rw [range_comp]
   exact tb.1.transcendental_adjoin fun ⟨i, h⟩ => Fin.succ_ne_zero i h

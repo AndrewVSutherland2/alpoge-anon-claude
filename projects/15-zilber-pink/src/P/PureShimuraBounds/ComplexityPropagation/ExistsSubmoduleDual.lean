@@ -34,8 +34,8 @@ theorem existsSubmoduleDual (iffSchemeSetting : ∀ g M, 0 < M → ∀ T, T ∈ 
   rw [addIdentity_3] at c
   have io : Fintype.card (idealMvPowerSeries_2 g) ≤ E 1 b := by
     rw [Fintype.card_sum, Fintype.card_fin]; exact integralBoundEqMin factorialBoundIdentity (.add (.subInProof_2 valuationLtOne.subalgebraBound_2) (.subInProof_2 valuationLtOne.subalgebraBound_2))
-  have residueEqZero : (0 : ℝ) < 1 / SiegelModularVarieties.N.polynomialIdentity g := one_div_pos.2 (by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g)
-  obtain ⟨c₁, p1, s4Impl⟩ := powBoundInProof_3 g _ residueEqZero b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)
+  have argumentInProof_503 : (0 : ℝ) < 1 / SiegelModularVarieties.N.polynomialIdentity g := one_div_pos.2 (by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g)
+  obtain ⟨c₁, p1, s4Impl⟩ := powBoundInProof_3 g _ argumentInProof_503 b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)
   obtain ⟨c₂, p2, s1⟩ := n1 (idealMvPowerSeries_2 g) c₁ s4Impl.1 _ (factorialBoundIdentity.E 2) (up io) p1
   rw [addIdentity_3] at p2
   have c3Impl := lt_min s4Impl.1 s1.1
@@ -49,5 +49,5 @@ theorem existsSubmoduleDual (iffSchemeSetting : ∀ g M, 0 < M → ∀ T, T ∈ 
   exact ⟨u io (by decide), ⟨M, ValInvImpTheory.up m, hM, (Nat.Coprime.mul_dvd_of_dvd_of_dvd (m := 3) (n := 4) (by decide) d3
     (dvd_trans ⟨16, rfl⟩ valuationLtOne.dvd) :), ⟨_, _, valuationLtOne.base⟩, valuationLtOne.overSpec, _, u le_rfl (by decide), _, u le_rfl (by decide), c⟩,
     (colLeSpan g b factorialBoundIdentity valuationLtOne.subalgebraBound_2).imp fun _ p => ⟨u p.1 (by decide), p.2⟩, _, c₁, c₂, C,
-    ⟨residueEqZero, fun τ m => (valuationLtOne.red.1 τ m).imp fun _ => valuationLtOne.red.2.1 _⟩, s4Impl, s1, cardGt, p3Impl.trans (Nat.cast_le.2 (u le_rfl (by decide)))⟩
+    ⟨argumentInProof_503, fun τ m => (valuationLtOne.red.1 τ m).imp fun _ => valuationLtOne.red.2.1 _⟩, s4Impl, s1, cardGt, p3Impl.trans (Nat.cast_le.2 (u le_rfl (by decide)))⟩
 end PureShimuraBounds.AbsEqNatAbsIterateSuccApplyTheory

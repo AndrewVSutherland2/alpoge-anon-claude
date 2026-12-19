@@ -14,7 +14,7 @@ theorem singleMembershipGenIdentityMap : BombieriLang.CharZeroModelCondition_3 �
   obtain ⟨u, w, u0, hw, t⟩ := finitePlaceLeHeight.pull argumentInProof_406 hπ c0 pairIdentity (fun i => (hq i).2) g0Impl
   refine ⟨u, w, u0, hw, fun F _ _ T fg => (h F T fg).subset ?_⟩
   rintro v ⟨y, on, n, good, hvImpl⟩
-  obtain ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := t F y _ rfl on n
-  exact ⟨_, ⟨t1, fun P _ _ => t2 P⟩, t3Impl, oneLeValuation_3 F T y on good, fun i => by rw [hvImpl, ltOfLeOfNeSubAddCancel, div_mul_cancel₀ _ univPiFinset]⟩
+  obtain ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := t F y _ rfl on n
+  exact ⟨_, ⟨t1, fun P _ _ => t2 P⟩, t3Impl, oneLeValuation_3 F T y on good, fun i => by rw [hvImpl, argumentInProof_482, div_mul_cancel₀ _ univPiFinset]⟩
 
 end SmoothHypersurfaces

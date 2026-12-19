@@ -73,7 +73,7 @@ theorem ackBound (n B m l : ℕ) (e : B = 2 ^ 2 ^ (n + 10)) (h : l ≤ B) (hm : 
     _ ≤ B * B ^ 3 := Nat.mul_le_mul_right _ (by omega)
     _ = B ^ 2 ^ 2 := by ring
 
-theorem aevalEqU [CharZero k] [Fintype σ] [DecidableEq σ] (uniformBounds_4 : SubmoduleSubalgebraCondition) (subMembership : SubringSubCondition) {z y : σ → K} {D : σ → Derivation k K K} (isHomogeneousIdentity : subringInProof_4 z D) {μ : ValuationSubring K → ℕ} {T : Finset K}
+theorem aevalEqU [CharZero k] [Fintype σ] [DecidableEq σ] (uniformBounds_4 : SubmoduleSubalgebraCondition) (argumentInProof_508 : SubringSubCondition) {z y : σ → K} {D : σ → Derivation k K K} (isHomogeneousIdentity : subringInProof_4 z D) {μ : ValuationSubring K → ℕ} {T : Finset K}
     (hT : ∀ O, (∀ t ∈ T, t ∈ O) → μ O = 1) {l : ℕ} (analyticAtInProof : 0 < l) (ty : IsTranscendenceBasis k y) {g : K} (g0Impl : g ≠ 0) (h : ∀ a ∈ insert 1 (range y), subalgebraInProof_8 D μ l (fun _ => 1) (g * a)) :
     ∃ w > 0, ∃ G ≠ 0, ∀ a ∈ insert 1 (range y), subalgebraInProof_8 D (fun O => if μ O = 0 then w else μ O) w (fun _ => 1) (G * a) := by
   have g1 : subalgebraInProof_8 D μ l (fun O => (ht y O)⁻¹) g := fun O o π u => by
@@ -87,7 +87,7 @@ theorem aevalEqU [CharZero k] [Fintype σ] [DecidableEq σ] (uniformBounds_4 : S
       rw [add_mul (e + 1), one_mul]
       simp only [pow_succ, ← mul_assoc]
       exact ((uniformBounds_4 k K isHomogeneousIdentity.fg σ z D isHomogeneousIdentity μ _ _).2.2 _ ih).1 l _ g g1
-  obtain ⟨d, d0, e, hd⟩ := subMembership k K σ T y Subtype.val fun i => ty.isAlgebraic_field.isAlgebraic _
+  obtain ⟨d, d0, e, hd⟩ := argumentInProof_508 k K σ T y Subtype.val fun i => ty.isAlgebraic_field.isAlgebraic _
   obtain ⟨w, vAddRingChar⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.mul_pos e.succ_pos analyticAtInProof).ne'
   refine ⟨w + 1, w.succ_pos, d * g * g ^ e, mul_ne_zero (mul_ne_zero d0 g0Impl) (pow_ne_zero _ g0Impl), fun a m O o π u => ?_⟩
   have q := (finrankEqSubmodule a m e O o π u).smul (g' := d) (γ' := (ht (Subtype.val : T → K) O)⁻¹) (by

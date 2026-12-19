@@ -69,7 +69,7 @@ theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeig
   have b0Impl := ((S.C B.D).base M lv.1 maxLeMaxRightMap).1
   have b3Impl := ((S.C B.E).base 3 three_pos dvd_rfl).1
   have lm := aevalIdentityElim g M (lv.mono (by omega) le_rfl) r B _ _ _ b0Impl
-  obtain ⟨U, valueNeZero_26, submoduleInProof_166, totalDegreeIffEval, H⟩ := tgt g r B R l x mulBoundInProof finiteTypeEqSpec.2 ad sz
+  obtain ⟨U, valueNeZero_26, submoduleInProof_166, argumentInProof_518, H⟩ := tgt g r B R l x mulBoundInProof finiteTypeEqSpec.2 ad sz
   obtain ⟨G, instLogDetMax, hG⟩ := addBoundMinpolyIdentity_2 g B.DsImpl B.ρ B.π B.singleIdentity_6 M R lv finiteTypeEqSpec.1 matrixGeneralLinearGroup_2 mulBoundInProof.2.1 mulBoundInProof.2.2.2
   obtain ⟨𝒯, finsuppAntidiagIffDegree⟩ := lm.mod
   have n1 := a.G.f.submoduleMatrix_13 _ _ _ (a.G.f.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1
@@ -116,7 +116,7 @@ theorem cmpCon (a : SubmoduleFrameSubalgebraEmbGraphData) (xs : LieCanonicalHeig
       simpa only [inrIdentity_3] using ((B.prodIdentity_2.2.1 _ _).1 m).2
   have detLaw := outerProduct_complexity_le (s := s) (fun c => (none, c)) (eqvAddSubmonoid (con g M lv r R finiteTypeEqSpec _ _ ad.1 sz.1) (powBoundInProof_5 g0Impl (n := 4) (by omega) R))
     (eqvAddSubmonoid (subMembershipAddBound B.E (F R) ⟨s.factorialBoundIdentity 1, ⟨mulBoundInProof.2.2.1.2.1.1.trans u0, fun i j k => (mulBoundInProof.2.2.1.2.1.2 i j k).trans (Int.ofNat_le.2 u0)⟩,
-      fun j => PureShimuraBounds.AckLeAckLtAckRightTheory.subringMono (mulBoundInProof.2.2.1.2.2 j) u0⟩ U _ valueNeZero_26.2 totalDegreeIffEval) (s.up (i := 2))) (eqvAddSubmonoid g1 u1) (eqvAddSubmonoid g2 u1) (eqvAddSubmonoid instLogDetMax u1)
+      fun j => PureShimuraBounds.AckLeAckLtAckRightTheory.subringMono (mulBoundInProof.2.2.1.2.2 j) u0⟩ U _ valueNeZero_26.2 argumentInProof_518) (s.up (i := 2))) (eqvAddSubmonoid g1 u1) (eqvAddSubmonoid g2 u1) (eqvAddSubmonoid instLogDetMax u1)
   refine eqvAddSubmonoid (cmp _ _ _ _ 𝒯 (s.mvPolynomialInProof_3 40) _ _ finsuppAntidiagIffDegree (s.factorialBoundIdentity 40) (le_seq_of_le s _ _) ratFunc_6 ⟨⟨posOfNeZero.1, fun z h => ?_⟩, fun W ⟨w, intermediateFieldSubsetAdjoin_3⟩ inrEqPow => ?_⟩
     ((congrArg (ElimCardValuationSubringCondition _) (funext fun z => propext ⟨?_, ?_⟩)).mpr detLaw)) ((g0Impl.le _).trans ((s.succImpl 40).ge.trans (s.up (j := 99))))
   · have realInProof_2 := nonnegativeStarIdentity posOfNeZero.1.1 h

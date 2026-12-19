@@ -15,7 +15,7 @@ theorem hMap_21.fderivEqAdd {N : ℕ} {A B J : Type} [CommRing A] [CommRing B] (
   DFunLike.congr_fun (ringHom_ext' (RingHom.ext_int _ _) fun u => by simp [mvPolynomialInProof_133, toAffinePoint, coeff_map] : mvPolynomialInProof_133 (toAffinePoint f G) = f.comp (mvPolynomialInProof_133 G)) P
 
 theorem aevalIdentityOneLeMap : RingsProductRootAdaptData → ProjectiveVarietiesCondition_10 → CharZeroAlgebraicClosureCondition_2 → MvPolynomialAevalCondition_21 → CharZeroIsHomogeneousCondition_2 → MvPolynomialAevalCondition_22 → MvPolynomialAlgebraicClosure_3 → NumberFieldFinrankCondition_154 := by
-  intro o eeImpl fb polynomialMvPolynomial existsCastSubmatrix gt sp N n d q r
+  intro o eeImpl fb polynomialMvPolynomial argumentInProof_466 gt sp N n d q r
   obtain ⟨ι, _, G, hom, cf, surjectiveMulVec⟩ := ContainsSpecialLinearCondition_4.aevalIdentity_23 (Fin N) (Fin q) d
   obtain ⟨e⟩ := eeImpl N (N - (n + 1)) d (Fin q)
   have one_le : ∀ (F : Type) [Field F] [NumberField F], (1 : ℝ) ≤ |(discr F : ℝ)| := fun F _ _ => by
@@ -36,7 +36,7 @@ theorem aevalIdentityOneLeMap : RingsProductRootAdaptData → ProjectiveVarietie
     · obtain ⟨u, u0, h⟩ := gt N n d K (Fin q) ι y G top hom
       exact ⟨u, 0, u0, fun F _ _ y' k ne _ _ _ p => absurd (h F y' k ne p) pxImpl⟩
     obtain ⟨fa, R, _, _, x, g1, g2, continuousLinearMapInProof, subgroupInProof_2⟩ := pxImpl
-    obtain ⟨pt, -, -, up⟩ := existsCastSubmatrix N d K R (Fin q) _ x fa.1 g1
+    obtain ⟨pt, -, -, up⟩ := argumentInProof_466 N d K R (Fin q) _ x fa.1 g1
     obtain ⟨⟨R', _, _, j, valuationEqMatrix⟩, up⟩ := up (AlgebraicClosure K) (algebraMap K _)
     obtain ⟨p, m, τ, π, ind, argumentInProof_406, differentiableOnGtEval, fr⟩ := fb N n d K R R' (Fin q) ι y _ x j top fa pt g2 continuousLinearMapInProof subgroupInProof_2 valuationEqMatrix
     obtain ⟨u₀, w, u0, hw⟩ := MvPolynomialContainsSpecialLinear.den top τ

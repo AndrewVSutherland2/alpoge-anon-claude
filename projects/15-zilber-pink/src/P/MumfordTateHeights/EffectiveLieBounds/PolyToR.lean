@@ -195,10 +195,10 @@ theorem polyConst_2 : ExtMatrixConditionCondition_6 := by
         inv_eq_right_inv (B := rootMultiplicityEqD (OptimalSubvarieties.toC α)⁻¹ (OptimalSubvarieties.toC α')⁻¹) (by rw [mulIdentity_378, submoduleInProof_74 h, submoduleInProof_74 h', addEqOne_11]), mulIdentity_378, mulIdentity_378]
   obtain ⟨hT, hT'⟩ := ((hCardBound_3 g r g r).1 _ _).1.1 n2Impl.1
   obtain ⟨lieInProof_139, cjImpl⟩ := PolynomialBounds.existsExistsDerivationIsUnitNonsing hPoly_3 𝔮
-  have totalDegreeIffEval : MvPolynomialIsHomogeneousCondition_2 D (rootMultiplicityEqD α α') := ⟨D0Impl, rootMultiplicityEqD Z Z', (matrixMapAddEq (Int.castRingHom ℚ) _ _).trans (by
+  have argumentInProof_518 : MvPolynomialIsHomogeneousCondition_2 D (rootMultiplicityEqD α α') := ⟨D0Impl, rootMultiplicityEqD Z Z', (matrixMapAddEq (Int.castRingHom ℚ) _ _).trans (by
     erw [hZImpl, hZ']; rw [fromBlocksIdentity_8, fromBlocksIdentity_8, algebraMapIdentity_30, algebraMapIdentity_30, smul_add])⟩
   have hν := mulMemMulVecMulVec_2 hμ ((prodEqMul _ _).2.2.1 _ (ThetaGaloisOrbits.G.baseVarInProof_3 hδ)).1
-  obtain ⟨γ, hγ, smImpl⟩ := hnfImpl _ D hν (by simpa only [oneIdentity_5, one_mul] using derivationInProof_15 totalDegreeIffEval 1 δ⁻¹.1)
+  obtain ⟨γ, hγ, smImpl⟩ := hnfImpl _ D hν (by simpa only [oneIdentity_5, one_mul] using derivationInProof_15 argumentInProof_518 1 δ⁻¹.1)
   obtain ⟨E, subalgebraInProof_4, -, ib⟩ := sMODIffPow.1 (smImpl.mono (Nat.pow_le_pow_left (show D + 2 ≤ D + N + 2 by omega) c))
   refine ⟨lieInProof_139, (D + N + 2) ^ e, by push_cast; gcongr, act T hT T' hT' ▸ (((modelInProof_3 _ _ _ hμ).2.2.2 _ _ cjImpl).2.2 _ n2Impl.1).2.1 n2Impl,
     ⟨γ, hγ, fun A hA => ?_⟩, fun T₀ h0 T₁ h1 ad => ?_⟩

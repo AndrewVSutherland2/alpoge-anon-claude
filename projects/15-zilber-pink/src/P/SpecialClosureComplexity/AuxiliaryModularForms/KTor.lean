@@ -164,8 +164,8 @@ theorem isoCore (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIf
   obtain ⟨c₂, b2Impl⟩ : PbImpl fun W => (3 * ((W + W ^ c₁ + 2) ^ c + W * W ^ c₁ + W)) ^ countablePolynomial := by pb
   obtain ⟨c₃, b3Impl⟩ : PbImpl fun W => (W + W ^ c₁ + W ^ c₂ + 2) ^ c + W ^ c₁ * W ^ c₂ := by pb
   obtain ⟨c₄, b4Impl⟩ : PbImpl fun W => W ^ c₃ * (3 * W ^ c₃ + W) ^ c₃ := by pb
-  refine ⟨2 * c₄, fun y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex totalDegreeIffEval mapDomainEqDegree prodEqZero => ?_⟩
-  specialize absoluteValueEqNorm y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex totalDegreeIffEval mapDomainEqDegree prodEqZero
+  refine ⟨2 * c₄, fun y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex argumentInProof_518 argumentInProof_483 prodEqZero => ?_⟩
+  specialize absoluteValueEqNorm y hy y' hy' k η U U' t B β e e' ψ i1Impl h1 i2Impl h2 gp ex argumentInProof_518 argumentInProof_483 prodEqZero
   have x0 : ∀ W : ℕ, finrank ℚ k + η + B + 2 ≤ W → finrank ℚ k ≤ W ∧ B ≤ W ∧ 2 ≤ W ∧ η ≤ W := fun W w => by
     have := h1.1
     have : (0 : ℝ) ≤ B := B.cast_nonneg
@@ -189,7 +189,7 @@ theorem isoCore (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIf
     obtain ⟨p, v, E₁, P, p1, p2, p3Impl⟩ := absoluteValueEqNorm ⊥ r (by simp) tendstoGtAtTop
     replace p2 := (valuationLePow _ r W _ (p + E₁) w1Impl le_self_add le_add_self (w2Impl.trans le_self_add) (by exact_mod_cast p2)).trans (b1Impl W hValuationEqMax)
     obtain ⟨K, _, k1Impl, k2Impl⟩ := core y y' U U' t W β e e' ψ P ⟨⟨gp.evalInProof_2.1, gp.evalInProof_2.2.imp fun _ u => ⟨u.1.trans submoduleInProof_20, u.2⟩⟩, gp.fullEqSingle.1,
-      fun i => (gp.fullEqSingle.2.1 i).trans (Int.ofNat_le.2 submoduleInProof_20), gp.fullEqSingle.2.2⟩ ex (totalDegreeIffEval.imp fun _ u => ⟨u.1.trans submoduleInProof_20, u.2⟩) mapDomainEqDegree
+      fun i => (gp.fullEqSingle.2.1 i).trans (Int.ofNat_le.2 submoduleInProof_20), gp.fullEqSingle.2.2⟩ ex (argumentInProof_518.imp fun _ u => ⟨u.1.trans submoduleInProof_20, u.2⟩) argumentInProof_483
     have c1 := v.hp.1.coprime_iff_not_dvd.2 p1
     obtain ⟨x, 𝔱, δ, q1Impl, q2Impl, q3Impl, -⟩ := p3Impl 3 ⟨three_pos, dvd_rfl, (c1.coprime_dvd_right addBound).symm⟩
     have k3 := (k2Impl p E₁ x 𝔱 δ v.hp.1 q1Impl q2Impl q3Impl).1.trans (Nat.pow_le_pow_left (show _ ≤ W + W ^ c₁ + 2 by omega) c)
@@ -198,7 +198,7 @@ theorem isoCore (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIf
       (le_self_add.trans p2)).trans (le_add_self.trans le_self_add)) (by exact_mod_cast primrecGt)).trans (b2Impl W hValuationEqMax)
     have c3Impl := c1.mul_left (v'.hp.1.coprime_iff_not_dvd.2 primrecGtPair).coprime_mul_right_right
     have ne : p ≠ p' := fun e => primrecGtPair (e ▸ dvd_mul_left p r)
-    have nlImpl := isLeast_csInf (s := {N | MatrixSubmoduleCondition_6 ψ (p * p') N}) (existsFinMatrix dimInProof_2 gp.evalInProof_2.1.1 ex.1 mapDomainEqDegree _)
+    have nlImpl := isLeast_csInf (s := {N | MatrixSubmoduleCondition_6 ψ (p * p') N}) (existsFinMatrix dimInProof_2 gp.evalInProof_2.1.1 ex.1 argumentInProof_483 _)
     generalize sInf {N | MatrixSubmoduleCondition_6 ψ (p * p') N} = N at nlImpl
     obtain ⟨M₀, m1, prodEqMul, maxLeMaxRightMap, modelInProof⟩ := powDivisibility_3 (c3Impl.coprime_dvd_right addBound) (N ^ c)
     obtain ⟨x, 𝔱, δ, q1Impl, q2Impl, q3Impl, -, q4Impl, -⟩ := p3Impl M₀ ⟨m1, prodEqMul, maxLeMaxRightMap.coprime_mul_right_right⟩

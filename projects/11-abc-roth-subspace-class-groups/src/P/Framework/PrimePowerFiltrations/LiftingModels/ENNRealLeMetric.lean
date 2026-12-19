@@ -22,19 +22,19 @@ theorem spanRangeEqZero (B : RenamedBlock) : B.smulNegCoordinateFiltration W ⊞
 
 theorem topElimEq {B : RenamedBlock} {x x' : W.M.F} (hx : B.subringInProof_3 x) (hx' : B.subringInProof_3 x') (e : x ⊞₂ x' = B.top W) :
     (x' ⊞₂ B.smulNegCoordinateFiltration W) ⊞₂ (x ⊞₂ B.smulNegCoordinateFiltration W) = B.smulNegCoordinateFiltration W := by
-  have topInProof := spanRangeEqZero (W := W) B
-  rw [← ConePairingsCancelAt.elimInProof topInProof (ConePairingsCancelAt.box topInProof (topInProof_9 hx') (matrixIdentitySmul topInProof)) (topInProof_9 hx), boxMidIdentityEq _ x,
-    ← ConePairingsCancelAt.elimInProof topInProof (topInProof_9 hx) (topInProof_9 hx'), e, B.topInProof, xIdentity]
+  have argumentInProof_516 := spanRangeEqZero (W := W) B
+  rw [← ConePairingsCancelAt.elimInProof argumentInProof_516 (ConePairingsCancelAt.box argumentInProof_516 (topInProof_9 hx') (matrixIdentitySmul argumentInProof_516)) (topInProof_9 hx), boxMidIdentityEq _ x,
+    ← ConePairingsCancelAt.elimInProof argumentInProof_516 (topInProof_9 hx) (topInProof_9 hx'), e, B.topInProof, xIdentity]
 
 variable (h : IsAdmissibleWindow p η l) (hG : IsGoodRule D η l j G) (g : stableGLModPow p j) (i : ℕ)
 include h hG
 
 theorem atTopTop : ∀ᶠ n in atTop, L2Filtration.PairingsCancelOnSteps ((matrixZModSubgroupZMod evenEmbedding g i).top W) ((matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W) (coordBoxSum G n) := by
   filter_upwards [rangeRenamingEqSubmoduleZMod h hG g i] with n hn
-  have topInProof := (matrixZModSubgroupZMod evenEmbedding g i).topInProof (W := W)
-  rw [hn, topInProof.sEqStep]
-  exact ConePairingsCancelAt.box topInProof (topInProof_9 (subringInProof_62 (matrixConditionSubmoduleZMod h hG (zModNeZero g i)).2)).symm
-    ((topInProof.sEqStep _).1 (RenamedBlock.lamInProof_4 (eraseInProof h hG g i _)))
+  have argumentInProof_516 := (matrixZModSubgroupZMod evenEmbedding g i).topInProof (W := W)
+  rw [hn, argumentInProof_516.sEqStep]
+  exact ConePairingsCancelAt.box argumentInProof_516 (topInProof_9 (subringInProof_62 (matrixConditionSubmoduleZMod h hG (zModNeZero g i)).2)).symm
+    ((argumentInProof_516.sEqStep _).1 (RenamedBlock.lamInProof_4 (eraseInProof h hG g i _)))
 
 theorem matrixIdentity_461 : ∀ᶠ n in atTop, conePairing (coordBoxSum G n) ((matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W) = -(j * windowMass η) ∧
     ∀ x, (matrixZModSubgroupZMod evenEmbedding g i).subringInProof_3 x → conePairing (coordBoxSum G n) (x ⊞₂ (matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W) = conePairing (coordBoxSum G n) x - j * windowMass η := by
@@ -102,15 +102,15 @@ theorem submoduleZModEqFinsupp_2 (i : ℕ) : O.embed (offWindowHighDigits D η l
   obtain ⟨iso, add⟩ := O.T.distIdentity_27 (u := G.up (j + 1) (evenForm (column 1 i))) (u' := v) (by
     filter_upwards [matrixEqZero_35 h hG (finsuppLapply_2 i), matrixEqMul_8 h hG ha, eVImpl] with n e₁ e₂ e₃
     rw [← logInProof_5, e₁, e₂, e₃, add_neg_cancel])
-  have topInProof := O.finrankIdentityLowRange_2 h hG 1 i
+  have argumentInProof_516 := O.finrankIdentityLowRange_2 h hG 1 i
   have h₁ : conePairing (O.embed v) (O.G' (column 1 i)) = -(j * windowMass η) := by
     rw [matrixIdentity, conePairing, O.matrixIdentityEq_2, O.matrixIdentityEq_2, iso]
     exact hDLeG
   have h₂ : j * windowMass η ≤ conePairing (O.embed v) (O.lowRange 1 i) := O.rLeMatrix_2 h hG 1 i (eVImpl.mono fun n hn => by
     rw [hn, matrixIdentity, matrixEqZero_8 hN hon (eraseInProof h hG 1 i _), zero_sub, neg_neg])
-  have par : RadialMetricAction.ConePairingsCancelAt (O.G' (column 1 i)) (O.lowRange 1 i) (O.embed v) := le_antisymm (topInProof.matrixNonpos _) (by linarith)
+  have par : RadialMetricAction.ConePairingsCancelAt (O.G' (column 1 i)) (O.lowRange 1 i) (O.embed v) := le_antisymm (argumentInProof_516.matrixNonpos _) (by linarith)
   rw [O.H_one_eq_embed _ (finsuppLapply_2 i), logInProof_5, add, boxMidIdentityEq _ (O.T.embed.mapFiltration v)]
-  exact (ConePairingsCancelAt.equivEqZero topInProof par).symm
+  exact (ConePairingsCancelAt.equivEqZero argumentInProof_516 par).symm
 
 include hγ
 theorem matrixIdentity_7 (i i' : ℕ) :
@@ -155,11 +155,11 @@ theorem matrixIdentity_7 (i i' : ℕ) :
 theorem eNNRealLeMetric (g : stableGLModPow p j) (i i' : ℕ) :
     conePairing (O.embed ((matrixZModSubgroupZMod evenEmbedding g i).top W)) (O.Z.F γ (reduceModP (column g i'))) = (if i = i' then ∫ μ, (γ μ : ℝ) ∂O.Z.m else 0) ∧
     conePairing (O.embed ((matrixZModSubgroupZMod evenEmbedding g i).smulNegCoordinateFiltration W)) (O.Z.F γ (reduceModP (column g i'))) = -(if i = i' then ∫ μ, (γ μ : ℝ) ∂O.Z.m else 0) := by
-  have detEqFromCols : matrixZModSubgroupZMod evenEmbedding g i = (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).move (stableGLToRenaming _ evenEmbedding g) := by simp [matrixZModSubgroupZMod, RenamedBlock.move]
+  have argumentInProof_458 : matrixZModSubgroupZMod evenEmbedding g i = (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i).move (stableGLToRenaming _ evenEmbedding g) := by simp [matrixZModSubgroupZMod, RenamedBlock.move]
   obtain ⟨top, neg⟩ := RenamedBlock.moveEqTop (W := W) (stableGLToRenaming _ evenEmbedding g) (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) i)
   have act := O.actEqMove h hG hγ g (zModNeZero 1 i')
   rw [finrankLeTotalDegree, zModEqFinsupp] at act
-  rw [detEqFromCols, top, neg, ← subgroupZModEqMatrixZMod, ← subgroupZModEqMatrixZMod, embed, embed, ← O.T.stepEq, ← O.T.stepEq, ← act, matrixIdentity_111, matrixIdentity_111]
+  rw [argumentInProof_458, top, neg, ← subgroupZModEqMatrixZMod, ← subgroupZModEqMatrixZMod, embed, embed, ← O.T.stepEq, ← O.T.stepEq, ← act, matrixIdentity_111, matrixIdentity_111]
   exact O.matrixIdentity_7 h hG hγ i i'
 end LiftingModel
 

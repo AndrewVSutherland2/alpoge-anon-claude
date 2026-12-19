@@ -269,10 +269,10 @@ theorem huToFinset : ArithmeticAllDegreesFormCondition_9 := by
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [sub_eq_add_neg, addIdentity_37, submoduleSubfieldSubfieldEq]
     abel
-  have isOpenMemTarget := sumMembership_27 X (finiteDimensionalAdjoin (subfieldInProof_78 u')) S _ fun a ha =>
+  have argumentInProof_479 := sumMembership_27 X (finiteDimensionalAdjoin (subfieldInProof_78 u')) S _ fun a ha =>
     ⟨Finset.ne_of_mem_erase ha, subfieldInProof_80 hc a⟩
-  rw [← e] at isOpenMemTarget
-  obtain ⟨c, hc⟩ := ((X.valuationBound_35 _).trans isOpenMemTarget).trans (X.valuationBound_35 _).symm
+  rw [← e] at argumentInProof_479
+  obtain ⟨c, hc⟩ := ((X.valuationBound_35 _).trans argumentInProof_479).trans (X.valuationBound_35 _).symm
   exact ⟨c, hc.mono fun D hD => by rw [valuationBoundIdentity_28, valuationBoundIdentity_28]; exact hD D⟩
 
 end ArtinLSeries.WittLinearExtension.ModuleRealization

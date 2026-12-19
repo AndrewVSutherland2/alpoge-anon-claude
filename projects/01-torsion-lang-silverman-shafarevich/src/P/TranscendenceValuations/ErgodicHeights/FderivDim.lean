@@ -51,9 +51,9 @@ def LieSubmoduleSubmoduleCondition_8 : Prop := FrameElimCondition_2 fun f Y => �
 theorem submoduleInProof_317 {N d n : ℕ} {f : MvPolynomialIsHomogeneousAlgebraic ℂ N d} {Y} (h : f.submoduleInProof_22 (f.eNNRealIdentity^[n] '' Y)) : f.submoduleInProof_22 Y :=
   let ⟨a, b, l, e⟩ := h
   ⟨a + n, b + n, by omega, by simpa only [Function.iterate_add, Set.image_comp] using e⟩
-theorem addSubgroupInProof_31 (ex : NumberFieldHeightCondition) (smImpl : P.AtTopDetCondition) (finiteTypeEqSpec : EvalMatrixCondition) (pu : DimEvalCondition) (ch : BasisDifferentiableCondition) (en : SubfieldAddSubmonoidCondition) (totalDegreeIffEval : SubringContainsSpecialLinear_2) (bkImpl : SubmoduleBijectiveCondition) : BijectiveFderivSubmoduleCondition := by
+theorem addSubgroupInProof_31 (ex : NumberFieldHeightCondition) (smImpl : P.AtTopDetCondition) (finiteTypeEqSpec : EvalMatrixCondition) (pu : DimEvalCondition) (ch : BasisDifferentiableCondition) (en : SubfieldAddSubmonoidCondition) (argumentInProof_518 : SubringContainsSpecialLinear_2) (bkImpl : SubmoduleBijectiveCondition) : BijectiveFderivSubmoduleCondition := by
   refine fun N d f hd Y y => ⟨fun h => ?_, fun h => bkImpl N d f Y hd y h.1 h.2⟩
-  obtain ⟨b, p, q⟩ := totalDegreeIffEval N d f Y hd y h
+  obtain ⟨b, p, q⟩ := argumentInProof_518 N d f Y hd y h
   obtain ⟨A, -⟩ := ex
   obtain ⟨G, hG⟩ := finiteTypeEqSpec A N d f Y hd y (smImpl A N d f Y hd y p)
   obtain ⟨g, g0Impl, hg⟩ := ch N d f G hd

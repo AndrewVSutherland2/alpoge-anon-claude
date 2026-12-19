@@ -100,14 +100,14 @@ theorem sMemEval (constantCoeffEqAdd : IdealInrBoundCondition) (gb : SubringGenC
   have memOfValuationLeOne_2 : ∀ l f, f ∉ I → X l ^ E * f ∉ I := fun l f h z => (idealValuationSubring.mem_or_mem z).elim (fun z => hMemOfPowMem l (idealValuationSubring.mem_of_pow_mem _ z)) h
   choose! c f₀ f1 f2 f3Impl using fun (p : Fin N × (Fin a → Fin (n + 1) → Fin N)) h =>
     addBound_2 _ _ le_self_add ((isHomogeneous_X_pow p.1 E).mul (c1.1 p.1 p.2)) (memOfValuationLeOne_2 p.1 _ h)
-  obtain ⟨p₀, m₀, aevalEqZero⟩ := Finset.exists_max_image _ (fun p => O.valuation (c p)) ex
+  obtain ⟨p₀, m₀, argumentInProof_447⟩ := Finset.exists_max_image _ (fun p => O.valuation (c p)) ex
   replace m₀ := (Finset.mem_filter.1 m₀).2
   have c0 : c p₀ ≠ 0 := fun z => memOfValuationLeOne_2 p₀.1 _ m₀ (by simpa [z] using f3Impl p₀ m₀)
   have mk : ∀ l S, ∃ g : AddSubmonoidSubmoduleCarrier N O, g.IsHomogeneous (E + e₀ + a * (n + 1) + b) ∧ X l ^ E * γ₀ l S - C (c p₀) * map O.subtype g ∈ I ∧
       ((l, S) = p₀ → g ∉ P) := fun l S => by
     by_cases h : γ₀ l S ∈ I
     · exact ⟨0, isHomogeneous_zero _ _ _, by rw [map_zero, mul_zero, sub_zero]; exact I.mul_mem_left _ h, fun z => (m₀ (z ▸ h)).elim⟩
-    obtain ⟨t, etaleLam⟩ := (O.valuation_le_iff _ _).1 (aevalEqZero (l, S) (Finset.mem_filter.2 ⟨Finset.mem_univ _, h⟩))
+    obtain ⟨t, etaleLam⟩ := (O.valuation_le_iff _ _).1 (argumentInProof_447 (l, S) (Finset.mem_filter.2 ⟨Finset.mem_univ _, h⟩))
     refine ⟨C t * f₀ (l, S), ?_, ?_, fun z k => ?_⟩
     · simpa only [add_assoc] using (f1 (l, S) h).C_mul t
     · rw [map_mul, map_C, ← mul_assoc, ← C_mul, mul_comm (c p₀), O.subtype_apply, etaleLam]

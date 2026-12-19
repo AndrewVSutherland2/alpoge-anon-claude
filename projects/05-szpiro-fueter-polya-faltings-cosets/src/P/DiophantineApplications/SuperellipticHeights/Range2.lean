@@ -31,7 +31,7 @@ theorem computableRange {c : ℕ → ℕ} (hc : Computable c) :
     fun hf hg => Primrec.nat_mul.to_comp.comp hf hg
   have pow : ∀ {f g : ℕ × ℕ → ℕ}, Computable f → Computable g → Computable fun a => f a ^ g a :=
     fun hf hg => (Primrec₂.unpaired'.1 Nat.Primrec.pow).to_comp.comp hf hg
-  have coeffEqSupport : ∀ n : ℕ, Computable fun _ : ℕ × ℕ => n := fun n => Computable.const n
+  have argumentInProof_455 : ∀ n : ℕ, Computable fun _ : ℕ × ℕ => n := fun n => Computable.const n
   have hs : Computable fun n : ℕ => ∑ j ∈ Finset.range n, c j := by
     refine (Computable.nat_rec (f := id) (g := fun _ => 0)
       (h := fun _ (p : ℕ × ℕ) => p.2 + c p.1) Computable.id (Computable.const 0)
@@ -42,14 +42,14 @@ theorem computableRange {c : ℕ → ℕ} (hc : Computable c) :
     | succ n ih => simp [Finset.sum_range_succ, ← ih]
   have hk : Computable fun a : ℕ × ℕ => a.1 := Computable.fst
   have hH : Computable fun a : ℕ × ℕ => a.2 := Computable.snd
-  have hN := pow hH (add hk (coeffEqSupport 1))
-  have hR := add (mul (add hk (coeffEqSupport 1)) hN) (coeffEqSupport 1)
-  have hP := add (add (add (add (coeffEqSupport 1) (mul (coeffEqSupport 2) hR)) (mul (mul (coeffEqSupport 12) (pow hk (coeffEqSupport 12))) hR))
-    (mul (coeffEqSupport 2) hH)) (mul (coeffEqSupport 4) (mul (add hk (coeffEqSupport 1)) (add (add (mul (pow (coeffEqSupport 2) hk) hN)
-      (mul hk hR)) (coeffEqSupport 1))))
+  have hN := pow hH (add hk (argumentInProof_455 1))
+  have hR := add (mul (add hk (argumentInProof_455 1)) hN) (argumentInProof_455 1)
+  have hP := add (add (add (add (argumentInProof_455 1) (mul (argumentInProof_455 2) hR)) (mul (mul (argumentInProof_455 12) (pow hk (argumentInProof_455 12))) hR))
+    (mul (argumentInProof_455 2) hH)) (mul (argumentInProof_455 4) (mul (add hk (argumentInProof_455 1)) (add (add (mul (pow (argumentInProof_455 2) hk) hN)
+      (mul hk hR)) (argumentInProof_455 1))))
   have hS : Computable fun a : ℕ × ℕ => ∑ j ∈ Finset.range (a.1 ^ 2 + 1), c j :=
-    hs.comp (add (pow hk (coeffEqSupport 2)) (coeffEqSupport 1))
-  exact (add (mul (coeffEqSupport 3) (pow hk (coeffEqSupport 2))) (mul (coeffEqSupport 2) (add (mul (add hk (coeffEqSupport 1)) hH)
+    hs.comp (add (pow hk (argumentInProof_455 2)) (argumentInProof_455 1))
+  exact (add (mul (argumentInProof_455 3) (pow hk (argumentInProof_455 2))) (mul (argumentInProof_455 2) (add (mul (add hk (argumentInProof_455 1)) hH)
     (mul hk (mul hS hP))))).of_eq fun a => rfl
 
 

@@ -120,9 +120,9 @@ variable {d : LaxHom M N} {a' : N.F} (grImpl : TopComapBoundLowIdentityCastSuccL
 include grImpl h
 
 theorem topDistIdentityEq : d.mapFiltration b = a' := by
-  have topInProof : L2Filtration.IsOpposite (d.mapFiltration a) (d.mapFiltration b) :=
+  have argumentInProof_516 : L2Filtration.IsOpposite (d.mapFiltration a) (d.mapFiltration b) :=
     d.supComm h (L2Filtration.distIdentity_50 _ _ _ ((matrixIdentity _ _).trans ((grImpl.lowIdentity b).trans (matrixIdentity _ _))))
-  exact grImpl.topInProof.equivEqZero (grImpl.comapBound b) grImpl.topInProof.constSmulConst (Eq.trans topInProof.symm (Eq.symm grImpl.topInProof.symm))
+  exact grImpl.topInProof.equivEqZero (grImpl.comapBound b) grImpl.topInProof.constSmulConst (Eq.trans argumentInProof_516.symm (Eq.symm grImpl.topInProof.symm))
 
 theorem topMatrixIdentityEq {y : M.F} (hy : L2Filtration.PairingsCancelOnSteps a b y) : d.mapFiltration (y ⊞₂ b) = d.mapFiltration y ⊞₂ a' := by
   rw [d.continuousContinuousEq, topDistIdentityEq grImpl h]

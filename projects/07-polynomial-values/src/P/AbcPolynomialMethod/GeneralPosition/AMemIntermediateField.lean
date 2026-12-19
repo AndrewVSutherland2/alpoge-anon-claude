@@ -66,8 +66,8 @@ private theorem univLeAdd : ∃ f : σ × Bool → Lp ℝ 2 d.subringMvPolynomia
     rintro ⟨β, _ | _⟩ a
     · exact ⟨d.cellIff_2.hCellEqProdIdentity β a, d.cellIff_2.hCellEqProdIdentity_2 β a⟩
     · exact ⟨d.cellIff_2.hCellEqStep β a, d.cellIff_2.hCellEqStep_2 β a⟩
-  choose f hf subMembership _ using L2Filtration.univLeAdd d.subringMvPolynomial_2 cells
-  exact ⟨f, hf, fun q => (subMembership q).trans (d.subringToVal q)⟩
+  choose f hf argumentInProof_508 _ using L2Filtration.univLeAdd d.subringMvPolynomial_2 cells
+  exact ⟨f, hf, fun q => (argumentInProof_508 q).trans (d.subringToVal q)⟩
 
 include d in
 private theorem spanGtAdd_2 (w : (σ × Bool) × Fin n → ℝ≥0) (a : σ × Bool → ℝ≥0) (b : ℝ≥0) :
@@ -86,8 +86,8 @@ private theorem matrixEqAdd_18 (q q' : σ × Bool) : conePairing (ζ E (inrEqPow
   · rfl
 
 private theorem measureIdentity_48 : d.subringMvPolynomial_2.ν = Measure.pi fun q => gaussianReal 0 ((j q.1 + 1) * κ).toNNReal := by
-  obtain ⟨f, hf, subMembership⟩ := d.univLeAdd
-  rw [measureIdentity_21 d.subringMvPolynomial_2 hf subMembership (fun a => by simpa using d.spanGtAdd_2 0 a 0) fun q q' ne => by simp [d.matrixEqAdd_18, ne]]
+  obtain ⟨f, hf, argumentInProof_508⟩ := d.univLeAdd
+  rw [measureIdentity_21 d.subringMvPolynomial_2 hf argumentInProof_508 (fun a => by simpa using d.spanGtAdd_2 0 a 0) fun q q' ne => by simp [d.matrixEqAdd_18, ne]]
   simp only [← matrixEqPow, d.matrixEqAdd_18, ite_true]
 
 theorem castGtNeSec : d.C.ν = existsCastSubmatrix j κ := (flat σ).map_measurableEquiv_injective (d.measureIdentity_48.trans (flatEqMeasure j κ).symm)
@@ -110,12 +110,12 @@ theorem matrixIdentity_5 (β : σ) : (d.prodIdentity_5 β 0).up ⊞₂ (d.prodId
 private theorem isHomogeneousInProof_42 (β β' : σ) {l : ℕ} (hl : l = 0 ∨ l = 1) :
     L2Filtration.PairingsCancelOnSteps (isHomogeneousInProof (d.b.logLeNatAbs β') ((d.b.X β').ζ (isHomogeneousMemAlgebraMap (basisVec l) (j β' + 1)))) (isHomogeneousInProof (d.b.logLeNatAbs β') ((d.b.X β').ζ (hyp 1 l)))
       (d.addSubmonoidGerm β) := by
-  have topInProof : L2Filtration.IsOpposite ((d.b.X β').ζ (isHomogeneousMemAlgebraMap (basisVec l) (j β' + 1))) ((d.b.X β').ζ (hyp 1 l)) :=
+  have argumentInProof_516 : L2Filtration.IsOpposite ((d.b.X β').ζ (isHomogeneousMemAlgebraMap (basisVec l) (j β' + 1))) ((d.b.X β').ζ (hyp 1 l)) :=
     (d.b.X β').bGt.toSubfieldSubringMassModulesData.topInProof (.inl (submoduleFgSpanSingleton _ _)) (.inr (filterUpwardsEventuallyNeAtTop 1 l)) (addEqSpan (basisVec l : VectorModPow p (j β')) ▸ isComplSpan 1 l)
   rw [isHomogeneousIdentity_10]
   rcases eq_or_ne β β' with rfl | ne
-  · exact coneInProof_4 _ _ topInProof (subringInProof_149 (d.b.X β).bGt.toSubfieldSubringMassModulesData hl)
-  · rw [(coneInProof_5 _ _ topInProof).sEqStep, d.b.supportIdentity _ _ _ _ ne (.inl subringInProof_167) (.inl (submoduleFgSpanSingleton _ _)),
+  · exact coneInProof_4 _ _ argumentInProof_516 (subringInProof_149 (d.b.X β).bGt.toSubfieldSubringMassModulesData hl)
+  · rw [(coneInProof_5 _ _ argumentInProof_516).sEqStep, d.b.supportIdentity _ _ _ _ ne (.inl subringInProof_167) (.inl (submoduleFgSpanSingleton _ _)),
       d.b.supportIdentity _ _ _ _ ne (.inl subringInProof_167) (.inr (filterUpwardsEventuallyNeAtTop 1 l)), add_zero]
 
 theorem stepInProof_10 (β : σ) (a : ℝ) : d.C.MeasurableSetCellCondition ((d.addSubmonoidGerm β).step a) :=
@@ -132,8 +132,8 @@ private theorem prodIdentityIdentity_2 (β : σ) : d.addSubmonoidGerm β ⊞₂ 
     ← d.isHomogeneousEqAdd_2 β (Nat.zero_le _), ← d.isHomogeneousIdentity_7 β le_rfl, prodIdentityEqSpan_2]
 
 private theorem stepInProof (β : σ) (a : ℝ) : d.subringMvPolynomial_2.MeasurableSetCellCondition ((ζ E (cellInProof_4 n j β)).step a) := fun F hF => by
-  obtain ⟨f, -, subMembership⟩ := d.univLeAdd
-  rw [← d.prodIdentityIdentity_2, show (d.prodIdentity_5 β 0).up = _ from d.subringToVal (β, false), ← subMembership]
+  obtain ⟨f, -, argumentInProof_508⟩ := d.univLeAdd
+  rw [← d.prodIdentityIdentity_2, show (d.prodIdentity_5 β 0).up = _ from d.subringToVal (β, false), ← argumentInProof_508]
   exact (d.subringMvPolynomial_2.subMembershipIdentity_9 (fun b G hG => d.stepInProof_10 β b _ ((flat σ).measurable hG)) _ 0).2 a F hF
 
 private def singleInProof_12 (j : σ → ℕ) (β : σ) : σ × Bool → ℝ :=
@@ -189,8 +189,8 @@ theorem cellLeExp (β : σ) (A : Set (subringInProof σ)) (a a' s : ℝ) (hA : M
     (h : ∀ ω ∈ A, a ≤ (ω β).1 ∧ (ω β).1 + (j β * (ω β).1 + (ω β).2) / (j β + 1) + s ≤ a + a') :
     rank (d.C.cell A ⊓ (fractionRingSubring ζ j E (Pi.single β (p ^ j β)) (Pi.single β 1) 0).step a') ≤
       Real.exp (-s ^ 2 / (4 * κ)) * d.C.ν.real A := by
-  obtain ⟨f, hf, subMembership⟩ := d.univLeAdd
-  obtain ⟨μ, _, fst, measurableSetReal, law⟩ := sumEqGaussianReal d.subringMvPolynomial_2 hf subMembership (d.stepInProof β) (d.spanGtAdd_2 _)
+  obtain ⟨f, hf, argumentInProof_508⟩ := d.univLeAdd
+  obtain ⟨μ, _, fst, measurableSetReal, law⟩ := sumEqGaussianReal d.subringMvPolynomial_2 hf argumentInProof_508 (d.stepInProof β) (d.spanGtAdd_2 _)
   have pos := d.ex.pos
   have back : flat σ ⁻¹' ((flat σ).symm ⁻¹' A) = A := by ext; simp
   have hA' := (flat σ).symm.measurable hA

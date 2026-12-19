@@ -127,9 +127,9 @@ theorem fIffIdeal (q : SubsemiringDepSubringCondition D a) (s : d.σ = c.σ) (e 
     ∀ k f f' f'', K.J d k f f' → (K.J T k f'' f' ↔ K.J c k (idealInProof D (matrixInProof_4 a) k f) f'') := by
   obtain ⟨u, u1, primrecGtUnpair, wittVector, u4, hNLeT_2, hSupportEqSumLeCardNsmul⟩ := pre K H q c.ok.1 e
   obtain ⟨c', a1, a2, a3, a4Impl, ackBound_2, ackBound_3⟩ := (H.matrixIdentityEqToP D K c).2.2.2.2.2.2.1
-  obtain ⟨T, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := comp K H c' u (primrecGtUnpair.trans a3.symm)
+  obtain ⟨T, t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := comp K H c' u (primrecGtUnpair.trans a3.symm)
   refine ⟨T, by rw [t1, a1, u1, s]; ext z; simp, t2.trans a2, t3Impl.trans wittVector, ?_, by
-    rw [ltOfLeOfNeSubAddCancel, u1, s, hNLeT_2, mul_right_comm, ackBound_2, one_mul], fun k f f' f'' j => (powBoundInProof_10 _ _ _ _ (hSupportEqSumLeCardNsmul _ _ _ j)).trans (ackBound_3 _ _ _).symm⟩
+    rw [argumentInProof_482, u1, s, hNLeT_2, mul_right_comm, ackBound_2, one_mul], fun k f f' f'' j => (powBoundInProof_10 _ _ _ _ (hSupportEqSumLeCardNsmul _ _ _ j)).trans (ackBound_3 _ _ _).symm⟩
   rw [univPiFinset, u4, a4Impl, u1, s, show (c.h⁻¹.map c.σ.symm).map c.σ = c.h⁻¹ from Matrix.ext fun _ _ => c.σ.apply_symm_apply _,
     nonsing_inv_mul_cancel_right _ _ c.ok.2.2.1.1]
 

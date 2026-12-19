@@ -84,12 +84,12 @@ theorem monicEqAlgebraMap : ∃ (y : Fin (Fintype.card σ) → K) (θ : K), IsTr
   rw [(Equiv.surjective _).range_comp, ← union_singleton, ← IntermediateField.adjoin_adjoin_left, h, IntermediateField.restrictScalars_top]
 include fg
 theorem isPrimeIffEval (uniformBounds_2 : BoundedByJacobianPowCardCondition) (vEqZero : MatrixIsHomogeneousCondition) (d2 : UpdateSubringCondition) {h w : σ → K} {D' : σ → Derivation k K K} (f' : subringInProof_4 h D') {O : ValuationSubring K} {i : σ} (d : IsTranscendenceBasisValuation k O w i)
-    (logLeNatAbs : ∀ a c, O.valuation (h a * D' a c) ≤ O.valuation c) : ∃ π, IooCarrierCondition O π ∧ ∀ m g, BoundedByJacobianPow D O m g 1 → O.valuation (g / (evalInProof D h / ∏ a, h a) ^ m) ≤ O.valuation π ^ m := by
+    (argumentInProof_481 : ∀ a c, O.valuation (h a * D' a c) ≤ O.valuation c) : ∃ π, IooCarrierCondition O π ∧ ∀ m g, BoundedByJacobianPow D O m g 1 → O.valuation (g / (evalInProof D h / ∏ a, h a) ^ m) ≤ O.valuation π ^ m := by
   obtain ⟨comapInProof, -, ⟨π, un⟩, up, -⟩ := d2 k K fg σ O w i d
   refine ⟨π, un, fun m g a => ?_⟩
   obtain ⟨j0Impl, ch⟩ := (vEqZero k K fg σ h f'.tb).2 z D isHomogeneousIdentity
   rw [(uniformBounds_2 k K fg σ z D isHomogeneousIdentity O comapInProof).2.1 _ i m g 1 (up π un) (by rwa [Function.update_self]), one_mul, ch D' f'] at a
-  have r := valuationBound_28 O (Matrix.of fun a b => D' a (Function.update w i π b)) h _ i (d2 k K fg σ O _ i (up π un)).2.1 fun a b => logLeNatAbs a _
+  have r := valuationBound_28 O (Matrix.of fun a b => D' a (Function.update w i π b)) h _ i (d2 k K fg σ O _ i (up π un)).2.1 fun a b => argumentInProof_481 a _
   rw [Function.update_self] at r
   rw [div_eq_mul_inv, ← inv_pow, map_mul, map_pow]
   refine (mul_le_mul' a le_rfl).trans ?_

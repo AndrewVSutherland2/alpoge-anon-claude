@@ -275,7 +275,7 @@ theorem exceptionalLeLogHeight (hc : 0 ≤ c) (hκ : Tendsto (fun J => windowSec
 theorem distIdentity_20 (hb : 3 ≤ b) (h : ∀ᶠ i in (R.U : Filter ℕ),
     PrimesResSubmoduleErrData d c b C (R.J i) (windowSecondMoment (R.J i) (Λ (R.J i)))
       (ζ (R.J i)) j (z i) (L i) (y i) (supportLeLog i) (err i))
-    (polynomialMvPolynomial_2 : ∀ᶠ i in (R.U : Filter ℕ), ∀ T : Finset Nat.Primes, ∑ P ∈ T, err i P * Real.log P ≤
+    (argumentInProof_496 : ∀ᶠ i in (R.U : Filter ℕ), ∀ T : Finset Nat.Primes, ∑ P ∈ T, err i P * Real.log P ≤
         R.J i ^ 4)
     {E : ∀ p : ℕ × Nat.Primes, Unit → MixedSampleSpace → ZMod ((p.2 : ℕ) ^ R.n)} (valuationIdentity_2 : ∀ p,
         IsUniformLocal fun ω α => E p α ω)
@@ -289,7 +289,7 @@ theorem distIdentity_20 (hb : 3 ≤ b) (h : ∀ᶠ i in (R.U : Filter ℕ),
     have := R.tendstoIffSqueezeZeroNotMem supportLeLog _ hδ (h.mono fun i hi => hi.hCardLeLog)
     exact (R.filterPrimesIffPrime (q := fun p => (p.2 : ℕ) ∉ supportLeLog p.1)).2 (this.mono fun _ hp _ => hp)
   have small : ∀ᶠ p in R.filterPrimes, err p.1 p.2 ≤ 1 / R.J p.1 ^ 2 :=
-    R.powBoundInProof_58 err (h.mono fun i hi => hi.valueNonneg_13) polynomialMvPolynomial_2
+    R.powBoundInProof_58 err (h.mono fun i hi => hi.valueNonneg_13) argumentInProof_496
   refine fIdentity_30 (fromRowsEqMul.comp R.tendstoFilterPrimes) ?_
   filter_upwards [R.tendstoFilterPrimes.eventually h, powBoundInProof_316, hByIdentity_608, small, hat,
     filterPrimes_7 (R := R) (Real.tendsto_log_atTop.eventually_ge_atTop 3),
@@ -335,7 +335,7 @@ theorem exists_liftImpl (hA : d.NumberFieldAlgebraMapCondition c) (hb : 3 ≤ b)
       positivity
     have all T := (hi T).trans (mul_le_mul_of_nonneg_right hg pos.le)
     exact ⟨pos, by simpa using all ∅, all⟩
-  have polynomialMvPolynomial_2 : ∀ᶠ i in (R.U : Filter ℕ), ∀ T : Finset Nat.Primes, ∑ P ∈ T, err i P * Real.log P ≤
+  have argumentInProof_496 : ∀ᶠ i in (R.U : Filter ℕ), ∀ T : Finset Nat.Primes, ∑ P ∈ T, err i P * Real.log P ≤
       R.J i ^ 4 := by
     filter_upwards [base, filterInProof_3 (Real.tendsto_log_atTop.eventually_ge_atTop 3),
         filterInProof_3 (eventually_ge_atTop M),
@@ -352,7 +352,7 @@ theorem exists_liftImpl (hA : d.NumberFieldAlgebraMapCondition c) (hb : 3 ≤ b)
   refine ⟨fun i => ResidueGeometry.submoduleInProof_60 (z i) 0, y, E, ⟨fun _ i => locInProof_9 (z i), fun _ => hz, ?_⟩,
     ⟨fun i => (hy i).1, ⟨fun i => ⌊Real.log (R.J i) ^ (b + 5)⌋₊, fun i => (hy i).2, ?_⟩, ?_, ?_⟩,
         ?_,
-    ⟨.of_forall valuationIdentity_2, ?_⟩, distIdentity_20 hb hs polynomialMvPolynomial_2 valuationIdentity_2 hat⟩
+    ⟨.of_forall valuationIdentity_2, ?_⟩, distIdentity_20 hb hs argumentInProof_496 valuationIdentity_2 hat⟩
   ·
     refine (isBigO_zero (fun i => 1 / R.J i) _).congr' ?_ EventuallyEq.rfl
     filter_upwards [hz.1] with i hi

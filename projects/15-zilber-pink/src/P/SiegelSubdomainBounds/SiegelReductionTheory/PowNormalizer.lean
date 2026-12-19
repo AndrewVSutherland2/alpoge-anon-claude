@@ -537,9 +537,9 @@ theorem existsValuationSubringLie_2 (l2Impl : TendstoFilterCondition) (m1 : Subr
   obtain ⟨f, pf, hf⟩ := existsValuationSubringLie m1 prodEqMul g r R d1
   refine ⟨_, (pf.comp ⟨e, heImpl, fun _ => le_rfl⟩).mono, fun 𝔩 T N hT hS hN => ?_⟩
   obtain ⟨q, v, s, 𝔨, q0, q1Impl, hs, hvImpl, hs', cjImpl, hw, hA, s0, s1, s2⟩ := he 𝔩 T N hT hN hS
-  have natDegreeEqEval := mulMembership_2 prodEqMul (one_mem _) ((q : ℚ)⁻¹ • aevalIdentity_14 ℚ v) ((hs.map (Int.cast : ℤ → ℚ)).smul (q : ℚ)⁻¹)
-  have hu := isUnitDet_6 natDegreeEqEval
-  obtain ⟨pq', dvdRflAlg, -, h6Impl⟩ := modelInProof_3 g r _ natDegreeEqEval
+  have argumentInProof_493 := mulMembership_2 prodEqMul (one_mem _) ((q : ℚ)⁻¹ • aevalIdentity_14 ℚ v) ((hs.map (Int.cast : ℤ → ℚ)).smul (q : ℚ)⁻¹)
+  have hu := isUnitDet_6 argumentInProof_493
+  obtain ⟨pq', dvdRflAlg, -, h6Impl⟩ := modelInProof_3 g r _ argumentInProof_493
   have n1 := (((modelInProof_3 g r _ pq').2.2.2 _ _ (derivationInProof_5 hu cjImpl)).2.2 T hT.1).1 hN
   obtain ⟨-, -, a3, -⟩ := lieInProof_5 g r _ n1.1
   obtain ⟨t1, t2, t3Impl, univPiFinset⟩ := a3 𝔨 n1.2.1 hw
@@ -552,7 +552,7 @@ theorem existsValuationSubringLie_2 (l2Impl : TendstoFilterCondition) (m1 : Subr
   rw [e0, e1, e2, ← w1Impl] at w2Impl
   have b1Impl := (h6Impl _ _ c2).2.2 _ n1.1
   have b2Impl := ((h6Impl _ _ cjImpl).2.2 _ n1.1).2.2.1
-  rw [tIdentity_7 l2Impl modelInProof modelInProof_3 natDegreeEqEval hT.1] at b1Impl b2Impl
+  rw [tIdentity_7 l2Impl modelInProof modelInProof_3 argumentInProof_493 hT.1] at b1Impl b2Impl
   refine ⟨fun h => key true 𝔩 (t3Impl (hA h) ▸ cjImpl :), lieInProof_138, key false lieInProof_138 c2, (iffDerivationMatrix hu c2 cjImpl).1 t2, b1Impl.1 n2Impl,
     by rw [← b1Impl.2.2.1, w2Impl, b2Impl], fun 𝔲 h => (iffDerivationMatrix hu (dvdRflAlg 𝔲) c2).1 fun A hA => ?_⟩
   obtain ⟨S, -, rfl⟩ := ((m1 g r).2.2.1 𝔲 A).1 hA

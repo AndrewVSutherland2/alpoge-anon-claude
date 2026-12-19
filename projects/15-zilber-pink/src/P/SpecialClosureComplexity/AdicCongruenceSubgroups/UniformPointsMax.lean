@@ -64,7 +64,7 @@ theorem powStrictBound_25 {l r : ℝ} (l1 : 1 < l) (tendstoGtAtTop : 0 < r) {c k
       rw [← e] at hdm
       omega
   have prodEqZero : (1 : ℝ) < l ^ k := one_lt_pow₀ l1 (by omega)
-  have residueEqZero : 0 < r ^ (2 * c ^ 2) := pow_pos tendstoGtAtTop _
+  have argumentInProof_503 : 0 < r ^ (2 * c ^ 2) := pow_pos tendstoGtAtTop _
   have r1 : r < 1 := by
     by_contra h
     have : 1 ≤ r ^ (2 * c ^ 2) := one_le_pow₀ (not_lt.1 h)
@@ -76,13 +76,13 @@ theorem powStrictBound_25 {l r : ℝ} (l1 : 1 < l) (tendstoGtAtTop : 0 < r) {c k
     have e : (r * l ^ (2 * a - 2)) ^ (2 * c ^ 2) = r ^ (2 * c ^ 2) * l ^ (2 * c ^ 2 * (2 * a - 2)) := by
       rw [mul_pow, ← pow_mul, mul_comm (2 * a - 2)]
     rw [e] at h2
-    nlinarith [mul_lt_mul_of_pos_left h3 residueEqZero]
+    nlinarith [mul_lt_mul_of_pos_left h3 argumentInProof_503]
   · have hc3 : 2 * c ^ 2 ≤ c ^ 3 := by
       calc 2 * c ^ 2 ≤ c * c ^ 2 := Nat.mul_le_mul_right _ c2
         _ = c ^ 3 := by ring
     have h4 : r ^ c ^ 3 ≤ r ^ (2 * c ^ 2) := pow_le_pow_of_le_one tendstoGtAtTop.le r1.le hc3
     have h5 : l ^ a ≤ l ^ k := pow_le_pow_right₀ l1.le ackBound_6
-    calc r ^ c ^ 3 * l ^ a ≤ r ^ (2 * c ^ 2) * l ^ k := mul_le_mul h4 h5 (by positivity) residueEqZero.le
+    calc r ^ c ^ 3 * l ^ a ≤ r ^ (2 * c ^ 2) * l ^ k := mul_le_mul h4 h5 (by positivity) argumentInProof_503.le
       _ ≤ 1 := hK
 
 theorem normIdentity_102 {l : ℕ} [Fact l.Prime] (v : valuationSubringInProof l) (m : ℕ) : v.ν (m : ℂ) = ‖(m : ℚ_[l])‖ := by

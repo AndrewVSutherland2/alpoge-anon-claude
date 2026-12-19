@@ -57,18 +57,18 @@ private theorem inlIdentityIdentity_10 (h : PermEquivPermPhaseData.MatrixEndKerQ
     ((φ ⟨σ, PermEquivPermPhaseData.explicitBoundsMem hσ⟩).toAddMonoidHom.comp
       (j.comp (AddMonoidHom.snd _ _))).eqLocus
       (j.comp (P.symm.toLinearEquiv.toLinearMap.toAddMonoidHom.comp (AddMonoidHom.fst _ _)))
-  have aevalEqZero {z a} :
+  have argumentInProof_447 {z a} :
     (z, a) ∈ G ↔ φ ⟨σ, PermEquivPermPhaseData.explicitBoundsMem hσ⟩ (j a) = j (P.symm z) := Iff.rfl
   have cg : PermEquivPermPhaseData.MatrixRingAutAddSubgroupQuotientData Ω σ Λ j.ker G := ⟨h.sg, lt, h.ker,
     fun z => (PermEquivPermPhaseData.memImp h hσ (P.symm z)).2.imp fun _ k => k.2,
-    fun a => (PermEquivPermPhaseData.memImp h hσ a).1.elim fun a' k => ⟨P a', aevalEqZero.2 (by
+    fun a => (PermEquivPermPhaseData.memImp h hσ a).1.elim fun a' k => ⟨P a', argumentInProof_447.2 (by
       rw [P.symm_apply_apply, k.2])⟩,
     fun z => by
-      rw [aevalEqZero, map_zero, map_zero]
+      rw [argumentInProof_447, map_zero, map_zero]
       exact ⟨fun k => ⟨_, k.symm, P.apply_symm_apply z⟩, by
         rintro ⟨l, hl, rfl⟩
         exact (hl.symm.trans (congrArg j (P.symm_apply_apply l).symm))⟩,
-    fun a => by rw [aevalEqZero, map_zero, map_zero,
+    fun a => by rw [argumentInProof_447, map_zero, map_zero,
       map_eq_zero_iff _ (PermEquivPermPhaseData.injectiveInProof_77 _)]; rfl,
     fun x => (h.differentiableAtGtTop ⟨σ, PermEquivPermPhaseData.explicitBoundsMem hσ⟩ x).imp fun q k =>
       k.mono fun z k => ⟨k.1, fun a c =>
@@ -87,7 +87,7 @@ private theorem inlIdentityIdentity_10 (h : PermEquivPermPhaseData.MatrixEndKerQ
     fun a ha b hb => (AddSubgroupMatrixWIdentitySuccData.addIdentity_120 aevalMemSubmodule_2 lt t0).2.1 _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
   refine ⟨H, A, ϑ ∘ P, aevalMemSubmodule_2.wIdentity_2, fun a b => hP ▸ rfl, aevalMemSubmodule_2.diff.continuous.comp P.continuous,
     fun l hl a => (congrArg ϑ (map_add P a l)).trans (hP ▸ q1Impl (P l) ⟨l, hl, rfl⟩ (P a)),
-    fun a a' k => q2Impl _ a (aevalEqZero.2 (by rw [P.symm_apply_apply, k])),
+    fun a a' k => q2Impl _ a (argumentInProof_447.2 (by rw [P.symm_apply_apply, k])),
       PermEquivPermPhaseData.expCondition_2 hσ int fun n n0 => ?_⟩
   obtain ⟨U, d, hU⟩ := q3Impl n n0
   have p (x) : P ((P.symm.toLinearEquiv.toLinearMap ∘ₗ U) x) = U x := P.apply_symm_apply _

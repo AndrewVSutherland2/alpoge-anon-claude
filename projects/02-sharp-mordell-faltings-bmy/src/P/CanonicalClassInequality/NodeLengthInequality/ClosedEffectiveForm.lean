@@ -60,19 +60,19 @@ theorem effectiveForm_13 (k : SchemeBranchSmoothCurveIntegralData) (prodEqZero :
     (hN : ∀ b V, ValuationConditionConjCondition b.1 V → ∀ u, IsLocalEquation N V u → algebraMap Ω K (c b) / u ∈ V) (q : ℚ)
     (hq : (q : ℝ) < eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b))) : IsEffective L Ω (N - q • ringHomBound K t) := by
   obtain ⟨hT, hTm, -⟩ := prodEqZero.redInProof_3 L Ω t hL
-  have aevalEqZero := k.meanInProof hL
+  have argumentInProof_447 := k.meanInProof hL
   have hPowEqLeTrans_14 : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => (q : ℝ) * logLeNatAbs (max 1 (b.1 t)) :=
-    SubmoduleColIdentityCondition.map₂ aevalEqZero.both (fun y _ => (q : ℝ) * y) (by simp) hT hT
+    SubmoduleColIdentityCondition.map₂ argumentInProof_447.both (fun y _ => (q : ℝ) * y) (by simp) hT hT
   have hψ : SubmoduleColIdentityCondition fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b)) + (q : ℝ) * logLeNatAbs (max 1 (b.1 t)) :=
-    SubmoduleColIdentityCondition.map₂ aevalEqZero.both (· + ·) (by simp) hs hPowEqLeTrans_14
+    SubmoduleColIdentityCondition.map₂ argumentInProof_447.both (· + ·) (by simp) hs hPowEqLeTrans_14
   have hm : eNNRealLeBall (fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b)) + (q : ℝ) * logLeNatAbs (max 1 (b.1 t))) =
       (eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b))) - q := by
     have h1 : eNNRealLeBall (fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b)) + (q : ℝ) * logLeNatAbs (max 1 (b.1 t))) =
         (eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => -logLeNatAbs (b.1 (c b))) + eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => (q : ℝ) * logLeNatAbs (max 1 (b.1 t)) :=
-      aevalEqZero.vInProof.add _ _ hs hPowEqLeTrans_14
+      argumentInProof_447.vInProof.add _ _ hs hPowEqLeTrans_14
     have h2 : (eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => (q : ℝ) * logLeNatAbs (max 1 (b.1 t))) =
         (q : ℝ) * eNNRealLeBall fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs (max 1 (b.1 t)) :=
-      aevalEqZero.vInProof.smul (q : ℝ) _ hT
+      argumentInProof_447.vInProof.smul (q : ℝ) _ hT
     rw [h1, h2, hTm]
     ring
   obtain ⟨a, ha0, ha⟩ := prodEqZero.bijectiveKer L Ω t hL _ hψ (by rw [hm]; linarith)

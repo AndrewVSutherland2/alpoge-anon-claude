@@ -759,8 +759,8 @@ theorem valueEqZero_1103 (μ : Fin 8 → ℤ) (h : TwoNegCondition_2 E₈ μ) : 
     intro μ hμ
     have := constantCoeffEqAdd μ hμ
     have t0 := this 0; have t1 := this 1; have t2 := this 2; have t3Impl := this 3
-    have univPiFinset := this 4; have ltOfLeOfNeSubAddCancel := this 5; have powBoundInProof_10 := this 6; have submoduleIffSubalgebra := this 7
-    rw [abs_le] at t0 t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel powBoundInProof_10 submoduleIffSubalgebra
+    have univPiFinset := this 4; have argumentInProof_482 := this 5; have powBoundInProof_10 := this 6; have submoduleIffSubalgebra := this 7
+    rw [abs_le] at t0 t1 t2 t3Impl univPiFinset argumentInProof_482 powBoundInProof_10 submoduleIffSubalgebra
     simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero]
     simp
     omega
@@ -773,10 +773,10 @@ theorem valueEqZero_1103 (μ : Fin 8 → ℤ) (h : TwoNegCondition_2 E₈ μ) : 
       have r := hμ _ hθ
       have := constantCoeffEqAdd μ hμ
       have t0 := this 0; have t1 := this 1; have t2 := this 2; have t3Impl := this 3
-      have univPiFinset := this 4; have ltOfLeOfNeSubAddCancel := this 5; have powBoundInProof_10 := this 6; have submoduleIffSubalgebra := this 7
+      have univPiFinset := this 4; have argumentInProof_482 := this 5; have powBoundInProof_10 := this 6; have submoduleIffSubalgebra := this 7
       have d0 := hdom 0; have d1 := hdom 1; have d2 := hdom 2; have d3 := hdom 3
       have mulLePow := hdom 4; have valuationIdentity_8 := hdom 5; have argumentInProof_441 := hdom 6; have hPrimrecGtZip := hdom 7
-      rw [abs_le] at t0 t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel powBoundInProof_10 submoduleIffSubalgebra r
+      rw [abs_le] at t0 t1 t2 t3Impl univPiFinset argumentInProof_482 powBoundInProof_10 submoduleIffSubalgebra r
       simp only [dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero] at r
       simp at r
       fin_cases k <;> simp at hk <;> omega

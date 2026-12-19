@@ -96,13 +96,13 @@ theorem tendstoGtDist_4 (hl : ScaleGrowth σ lam) (hy : A.SubmoduleSubmoduleCond
 theorem idealInclusionIdentity_18 (hl : ScaleGrowth σ lam) (hy : A.SubmoduleSubmoduleConditionCondition_2 lam c y) (g : ℕ → renamingGroup MixedAlphabetIndex) {γ₀ : 𝔏 → 𝔏}
     (h : ∀ S, γ₀ (𝔘.cls S) = 𝔘.cls fun J => (A.act.hom (g J)).app Unit (S J)) (β : ℝ) :
     (idealInclusion 𝔘 lam fun J => A.toGaussianGeometry.actFiltration (g J) (y J)).step β = γ₀ ((idealInclusion 𝔘 lam y).step β) := by
-  have logLeNatAbs : ∀ J (S : A.M.Sub Unit), val ((A.act.hom (g J)).app Unit S) = val S :=
+  have argumentInProof_481 : ∀ J (S : A.M.Sub Unit), val ((A.act.hom (g J)).app Unit S) = val S :=
     fun J => A.rank_act (g J) Unit
   obtain ⟨F, hF, -⟩ := 𝔘.injectiveEqIsPushout 𝔘 (fun J S => (A.act.hom (g J)).app Unit S) 1
-    (.of_forall fun J => ⟨fun _ _ => (A.act.hom (g J)).mono, fun a b _ => by rw [logLeNatAbs, logLeNatAbs, one_mul]⟩)
+    (.of_forall fun J => ⟨fun _ _ => (A.act.hom (g J)).mono, fun a b _ => by rw [argumentInProof_481, argumentInProof_481, one_mul]⟩)
   have hvImpl : ∀ S, val (F S) = val S := fun S => by
     obtain ⟨S, rfl⟩ := 𝔘.surj S
-    simp only [hF, 𝔘.hClsEqTendstoGt, logLeNatAbs]
+    simp only [hF, 𝔘.hClsEqTendstoGt, argumentInProof_481]
   have ht : F ⊤ = ⊤ := by
     rw [← 𝔘.idealInclusionEqTop, hF]
     exact congrArg 𝔘.cls (funext fun J => (A.act.hom (g J)).appEqTop)
@@ -222,7 +222,7 @@ theorem tendstoGtLam_8 (hl : ScaleGrowth σ lam) (hy : A.SubmoduleSubmoduleCondi
   have hSqrtIdentity_2 : (0 : ℝ) < δ * (2 * K) := by linarith [c.cast_nonneg (α := ℝ)]
   obtain ⟨η, hη, e⟩ : ∃ η : ℝ, 0 < η ∧ δ * (2 * K) * η = ε / 3 :=
     ⟨ε / 3 / (δ * (2 * K)), by positivity, mul_div_cancel₀ _ hSqrtIdentity_2.ne'⟩
-  have isOpenMemTarget := v.iocGrpOver (idealInclusionLam 𝔘 hl hy) hδ hφ h0 hb
+  have argumentInProof_479 := v.iocGrpOver (idealInclusionLam 𝔘 hl hy) hδ hφ h0 hb
     (C := fun i => 𝔘.cls fun J => (y J).step (i * δ * lam J))
     (fun i => idealInclusionLeCls 𝔘 hl hy (by push_cast; linarith)) (fun i => clsLeIdealInclusion 𝔘 hl hy _) hK
   have argumentInProof_160 := (tendsto_finsetSum (Finset.Ioc (-(K : ℤ)) K) fun i _ =>
@@ -234,8 +234,8 @@ theorem tendstoGtLam_8 (hl : ScaleGrowth σ lam) (hy : A.SubmoduleSubmoduleCondi
   simp only [L2Filtration.stepIdentity_33 ne _ (_ * δ), show totalRank (A.M.Sub Unit) = 1 from A.mass, mul_one,
     mul_add δ] at h₂
   rw [Real.dist_eq, abs_lt] at h₁ ⊢
-  rw [abs_le] at h₂ isOpenMemTarget
-  constructor <;> linarith [h₁.1, h₁.2, h₂.1, h₂.2, isOpenMemTarget.1, isOpenMemTarget.2, e]
+  rw [abs_le] at h₂ argumentInProof_479
+  constructor <;> linarith [h₁.1, h₁.2, h₂.1, h₂.2, argumentInProof_479.1, argumentInProof_479.2, e]
 end Sum
 
 theorem tendstoGtIoc_3 (hl : ScaleGrowth σ lam) {r : ℕ → ℕ} (hr : ∀ J, r J ≤ c * lam J) {a : ℕ → ℝ}

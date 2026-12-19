@@ -84,7 +84,7 @@ theorem hformHC (bGt : ModelCondition) (constantInProof : IsAdmissibleNotInPrime
     ⟨fun x => if x ∈ U.Ω then C x else C x₀, fun x hx => if_pos hx, fun x => by
       by_cases hx : x ∈ U.Ω
       exacts [⟨x, hx, if_pos hx⟩, ⟨x₀, hx₀, if_neg hx⟩]⟩
-  have evalEqZero_3 : TopologicalSpacePosFibreData U C' S₀ ψ := by
+  have argumentInProof_464 : TopologicalSpacePosFibreData U C' S₀ ψ := by
     refine ⟨hg, fun x => ?_, fun j w => (bGt.detIdentityZeroLeOne n X U hU.1).2.2.1 _ _ (hmodImpl j w) fun x hx => ?_, hψ,
       fun σ hσ => ?_⟩
     · obtain ⟨y, hy, e⟩ := hallImpl x
@@ -97,10 +97,10 @@ theorem hformHC (bGt : ModelCondition) (constantInProof : IsAdmissibleNotInPrime
   · cases n with
     | zero => exact effectiveForm_16 hU _
     | succ n =>
-      refine effectiveForm_17 (factorialBound n g _ X U C' S₀ ψ _ hU evalEqZero_3 (rangeIccSmall constantInProof evalEqZero_3) ε hε) fun x hx => ?_
+      refine effectiveForm_17 (factorialBound n g _ X U C' S₀ ψ _ hU argumentInProof_464 (rangeIccSmall constantInProof argumentInProof_464) ε hε) fun x hx => ?_
       rw [Nat.cast_smul_eq_nsmul]
       simp only [Pi.add_apply, Pi.sub_apply, expEqLog_3, hC' x hx]
   · rintro rfl hle -
-    exact ⟨C' x₀, fun x hx => hC' x hx ▸ normLePadicAlgCl g X U C' S₀ ψ hU evalEqZero_3 hle x hx x₀ hx₀⟩
+    exact ⟨C' x₀, fun x hx => hC' x hx ▸ normLePadicAlgCl g X U C' S₀ ψ hU argumentInProof_464 hle x hx x₀ hx₀⟩
 
 end Arithmetic.MilnorWood.PointedCurveNormalForms

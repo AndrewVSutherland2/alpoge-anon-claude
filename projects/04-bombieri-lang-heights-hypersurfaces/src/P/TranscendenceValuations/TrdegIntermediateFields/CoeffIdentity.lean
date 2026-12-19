@@ -32,7 +32,7 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
   obtain ⟨i₀⟩ : Nonempty σ := Fintype.card_pos_iff.1 (by omega)
   have b0Impl : b none ≠ 0 := (div_ne_zero_iff.1 (tb.1.ne_zero i₀)).2
   choose T T1 T2Impl using surjectiveEqTop σ uniformBounds fg
-  obtain ⟨O, u, i, A, m, t₀, m0, hSmallIdentity_4, nb, subalgebraExpSym, hμ, hMoveSmoothHypersurfaces, wittVector_6⟩ := selImpl k K fg σ z D isHomogeneousIdentity (Option σ) b μ w w (card σ + 1) T singleMembership (fun O => by
+  obtain ⟨O, u, i, A, m, t₀, m0, hSmallIdentity_4, nb, subalgebraExpSym, hμ, hMoveSmoothHypersurfaces, argumentInProof_524⟩ := selImpl k K fg σ z D isHomogeneousIdentity (Option σ) b μ w w (card σ + 1) T singleMembership (fun O => by
       by_cases q : ∀ o, b o ∈ O
       · rw [if_pos q]; exact argumentInProof_443 O q
       · rw [if_neg q]; exact μ1 O q) ⟨argumentInProof_399, _, b none * Θ ^ w, tb, mul_ne_zero b0Impl (pow_ne_zero _ hValueNeZero_37), by
@@ -43,12 +43,12 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
   have ⟨natDegreeBound, un, ⟨powMemMem, E, submoduleZMod, _⟩, IdealMvPolynomialCondition_12, _⟩ := nb
   obtain ⟨J0Impl, ch⟩ := differentiableAtEqToP vEqZero isHomogeneousIdentity submoduleZMod
   obtain ⟨comapInProof, valuationSubringInProof_7, -, -, -, q⟩ := uniformBounds k K fg σ O u i natDegreeBound
-  obtain ⟨S, _, _, φ, sj, lo, coeffEqSupport, top⟩ := T2Impl O u i natDegreeBound
-  obtain ⟨dualInProof_2, mvPowerSeries_4⟩ := q S φ (fun j => φ ⟨u j, valuationSubringInProof_7 j⟩) sj lo coeffEqSupport fun j => ⟨valuationSubringInProof_7 j, rfl⟩
+  obtain ⟨S, _, _, φ, sj, lo, argumentInProof_455, top⟩ := T2Impl O u i natDegreeBound
+  obtain ⟨dualInProof_2, mvPowerSeries_4⟩ := q S φ (fun j => φ ⟨u j, valuationSubringInProof_7 j⟩) sj lo argumentInProof_455 fun j => ⟨valuationSubringInProof_7 j, rfl⟩
   obtain ⟨Δ, hHasFiniteSupportIdentity, -⟩ := (vEqZero k S dualInProof_2 _ _ mvPowerSeries_4).1
   obtain ⟨t, gt, v1⟩ : ∃ t, subalgebraInProof_8 E μ m (fun U => (ht (Subtype.val : A → K) U)⁻¹ ^ (card σ + 1)) t ∧ O.valuation (u i ^ m * t) = 1 :=
     ⟨t₀ / evalInProof D u ^ m, fun U d π p => by rw [div_mul_eq_mul_div]; exact (ch U _ _ _).1 (hMoveSmoothHypersurfaces U d π p), by
-      rw [← mul_div_assoc, mul_comm, map_div₀, wittVector_6, map_pow, div_self (pow_pos (valuationPos J0Impl) m).ne']⟩
+      rw [← mul_div_assoc, mul_comm, map_div₀, argumentInProof_524, map_pow, div_self (pow_pos (valuationPos J0Impl) m).ne']⟩
   have i1Impl : ∀ U, (ht (Subtype.val : A → K) U)⁻¹ ≤ 1 := fun U => inv_le_one_of_one_le₀ (oneBound_2 _ U)
   have ga : ∀ o : Option A, subalgebraInProof_8 E μ m (fun U => (ht (Subtype.val : A → K) U)⁻¹) (o.elim 1 Subtype.val * t) := fun o U d π p => by
     rw [mul_assoc]
@@ -57,7 +57,7 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
       | none => exact (map_one U.valuation).trans_le (oneBound_2 _ U)
       | some a => exact heightBound (Subtype.val : A → K) U a
     · rw [pow_two, mul_inv_cancel_left₀ (valuePos_14 _ U).ne']
-  choose r1 r2 addBound using fun o => inlEqElim k K S σ _ O φ u i E (Equiv.refl _) _ Δ sj lo coeffEqSupport submoduleZMod natDegreeBound un (fun j => ⟨valuationSubringInProof_7 j, rfl⟩) hHasFiniteSupportIdentity A μ _ m m0 nb singleMembership hμ (ga o)
+  choose r1 r2 addBound using fun o => inlEqElim k K S σ _ O φ u i E (Equiv.refl _) _ Δ sj lo argumentInProof_455 submoduleZMod natDegreeBound un (fun j => ⟨valuationSubringInProof_7 j, rfl⟩) hHasFiniteSupportIdentity A μ _ m m0 nb singleMembership hμ (ga o)
   obtain ⟨ν, hValuePos_28, argumentInProof_195, hLeAddLeftIdentity⟩ : ∃ ν : ValuationSubring K → ℕ, ν O = 0 ∧ (∀ U, μ U = 1 → ν U = 1) ∧ ∀ U ≠ O, μ U ≠ 1 → ν U = m + 1 :=
     ⟨fun U => if μ U = 1 then 1 else if U = O then 0 else m + 1, (if_neg (by omega)).trans (if_pos rfl), fun U q => if_pos q, fun U q q' => (if_neg q').trans (if_neg q)⟩
   have hElimIdentity_37 : ∀ U ≠ O, 0 < ν U := fun U q => (em (μ U = 1)).elim (fun x => (argumentInProof_195 U x).ge) fun x => (hLeAddLeftIdentity U q x).symm ▸ m.succ_pos
@@ -108,12 +108,12 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
   obtain ⟨n, powBoundInProof_14, n0, y, g, ty, g0Impl, hg⟩ := hp k S dualInProof_2 _ _ Δ hHasFiniteSupportIdentity (submoduleInProof_8 Δ m β) m algebraMapIdentity_5 False.elim (cardEqD cs i) (fun U => Nat.one_pos.trans_le (le_max_left 1 _)) f1
     ((k1Impl _ m).2.2.2 m0 ((Submodule.ne_bot_iff _).2 ⟨_, f2 hCardEqPolynomialIdentity_2 none, hValuePos_27⟩)
       ⟨fun a => isAlgebraic_algebraMap (⟨a, (gen (submoduleInProof_30 Δ (submoduleInProof_8 Δ m β) m) (range_subset_iff.2 (f2 hCardEqPolynomialIdentity_2))).ge mem_top⟩ : adjoin k _)⟩)
-  obtain ⟨c, c0, a, hc⟩ := ext k K S σ _ O φ u i E (Equiv.refl _) _ Δ sj lo coeffEqSupport submoduleZMod natDegreeBound un (fun j => ⟨valuationSubringInProof_7 j, rfl⟩) hHasFiniteSupportIdentity ν _ _ β (fun o : Option {j // j ≠ i} => g * o.elim 1 y) m m0 n n0 algebraMapIdentity_5 hValuePos_28
+  obtain ⟨c, c0, a, hc⟩ := ext k K S σ _ O φ u i E (Equiv.refl _) _ Δ sj lo argumentInProof_455 submoduleZMod natDegreeBound un (fun j => ⟨valuationSubringInProof_7 j, rfl⟩) hHasFiniteSupportIdentity ν _ _ β (fun o : Option {j // j ≠ i} => g * o.elim 1 y) m m0 n n0 algebraMapIdentity_5 hValuePos_28
     (fun e => hValuePos_27 (congrFun e none)) (fun o => ⟨hAevalEqDFunLike o, hCardEqPolynomialIdentity_2 o⟩) (gen _ subset_rfl) ⟨_, hValuePos_27, hCardEqPolynomialIdentity⟩ fun o => hg _ (by
       cases o with
       | none => exact .inl rfl
       | some j => exact .inr ⟨j, rfl⟩)
-  obtain ⟨h, h0, hh⟩ := mvPolynomialEqT k K S σ _ O φ u i E (Equiv.refl _) _ Δ sj lo coeffEqSupport submoduleZMod natDegreeBound un (fun j => ⟨valuationSubringInProof_7 j, rfl⟩) hHasFiniteSupportIdentity ν y g c a m n n0 algebraMapIdentity_5 hValuePos_28 hElimIdentity_37 ty g0Impl c0
+  obtain ⟨h, h0, hh⟩ := mvPolynomialEqT k K S σ _ O φ u i E (Equiv.refl _) _ Δ sj lo argumentInProof_455 submoduleZMod natDegreeBound un (fun j => ⟨valuationSubringInProof_7 j, rfl⟩) hHasFiniteSupportIdentity ν y g c a m n n0 algebraMapIdentity_5 hValuePos_28 hElimIdentity_37 ty g0Impl c0
     (fun j l => ⟨_, hValuePos_27, (Nat.le_one_iff_eq_zero_or_eq_one.1 l).elim (fun e => e ▸ hAevalEqDFunLike none) fun e => e ▸ hCardEqPolynomialIdentity⟩) fun J p q => hc J _ (powMemUniformBounds g y J p q)
   rw [cardEqD cs i] at hh
   obtain ⟨N, matrixInProof_52⟩ : ∃ N, (d + 3) * n + 1 = N := ⟨_, rfl⟩
@@ -133,7 +133,7 @@ theorem coeffIdentity_23 (selImpl : UniformPoints.C.ValuationSubringTranscendent
     have := un.1
     rw [← G2, mul_pow, div_pow]
     field_simp)
-  refine ⟨N, inlInr_2, by rw [← matrixInProof_52]; nlinarith, fun j => x j / (u i * (Θ / evalInProof D u)) ^ N, isTranscendenceBasisInProof_21 isHomogeneousIdentity.tb lo coeffEqSupport (i := i) ?_ ty.1 fun j => ?_, fun U d j l => ⟨fun π p => ?_, fun q => ?_⟩⟩
+  refine ⟨N, inlInr_2, by rw [← matrixInProof_52]; nlinarith, fun j => x j / (u i * (Θ / evalInProof D u)) ^ N, isTranscendenceBasisInProof_21 isHomogeneousIdentity.tb lo argumentInProof_455 (i := i) ?_ ty.1 fun j => ?_, fun U d j l => ⟨fun π p => ?_, fun q => ?_⟩⟩
   · obtain ⟨o, q⟩ := not_forall.1 fun q => (argumentInProof_443 O q).1.ne' hSmallIdentity_4
     have := ((uniformBounds_2 k K fg σ u E submoduleZMod O comapInProof).2.1 u i _ _ _ natDegreeBound un).1 ((ch O _ _ _).1 (idealMemAdjoin un ((cardIdentity_14 argumentInProof_399).2.2.2 w argumentInProof_399) (kl o O comapInProof _ un) (not_le.1 ((O.valuation_le_one_iff _).not.2 q)).le))
     rw [valuationLeOne_11 submoduleZMod, map_one, pow_one, pow_one, mul_one] at this

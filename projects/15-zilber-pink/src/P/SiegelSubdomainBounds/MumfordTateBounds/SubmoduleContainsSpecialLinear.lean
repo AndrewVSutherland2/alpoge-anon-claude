@@ -208,7 +208,7 @@ theorem submoduleInProof_299 {submoduleInProof_30 : ℕ} (factorialBoundIdentity
     change (N : ℝ) • matrixInProof_33 γ.1 *ᵥ x - matrixInProof_33 (γ.1 * v) *ᵥ y ∈ _
     rw [mulIdentity_21, ← mulVec_mulVec, ← mulVec_smul, ← mulVec_sub, e, ← smul_sub, ← sub_add]
     exact TorCondition.arithmeticActionMemSubmodule (Submodule.smul_mem _ _ (add_mem m.2 hu))
-theorem submoduleInProof_512 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition) (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (fractionRingAlgebraMap : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.MemPtsEvalGtCondition D submoduleInProof_30) : PureShimuraBounds.MatrixNatCastNatAbsTheory.subgroupZModTop D (PureShimuraBounds.A 50 submoduleInProof_30) := by
+theorem submoduleInProof_512 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (argumentInProof_482 : PrimesIntegralIdentityCondition) (s : PureShimuraBounds.ValInvImpTheory.TotalDegreeCondition D submoduleInProof_30) (fractionRingAlgebraMap : PureShimuraBounds.ReplaceNormAddLeOfLeTheory.MemPtsEvalGtCondition D submoduleInProof_30) : PureShimuraBounds.MatrixNatCastNatAbsTheory.subgroupZModTop D (PureShimuraBounds.A 50 submoduleInProof_30) := by
   obtain ⟨c, PP, ⟨hc, R⟩, -, h1⟩ := fractionRingAlgebraMap
   obtain ⟨a, _, ha⟩ := mulBoundCastBound D submoduleInProof_30 factorialBoundIdentity s
   have : submoduleInProof_30 ≤ submoduleInProof_30 := le_rfl
@@ -219,13 +219,13 @@ theorem submoduleInProof_512 {submoduleInProof_30 : ℕ} (factorialBoundIdentity
   have o' := (TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g ((dimInProof_3 D U y o).1 x m).1).1
   have e := (mulVecLinArithmeticAction D D _ U y ((lv D 1).2 γ g) o).2.2.2.1
   rw [TorCondition.matrixEqArithmeticAction] at e
-  obtain ⟨V, a1, a2, d'⟩ := (((ltOfLeOfNeSubAddCancel D).2 x m.1).2 N₁ ofRealIdentity).1 γ hγ
+  obtain ⟨V, a1, a2, d'⟩ := (((argumentInProof_482 D).2 x m.1).2 N₁ ofRealIdentity).1 γ hγ
   obtain ⟨b1Impl, b2Impl⟩ := subIff_2 o' (TorCondition.aevalMemO g o.1) (e ▸ Submodule.map_mono hm) ((TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g o).2.1.le ⟨x, m, rfl⟩).2 a1 a2
   have s1 := mono (Y := submoduleInProof_30 * (X + N₁) ^ 2) (powBoundInProof_709 (h1 P hP).1 _ _ X r o' (TorCondition.mulVecLinInProof g d)).1 (by gcongr; omega)
   have s2 := mono (Y := submoduleInProof_30 * (X + N₁) ^ 2) (powBoundInProof_709 (h1 P hP).1 _ _ N₁ r (submoduleSpanInduction a1) d').1 (by gcongr; omega)
-  obtain ⟨N, nb, totalDegreeIffEval⟩ := (ha _ _ (submoduleEqTop (mono s1 (Nat.le_add_left _ _)) (mono ((ha _ _ (mono s2 (Nat.le_add_left _ _))).2 _
+  obtain ⟨N, nb, argumentInProof_518⟩ := (ha _ _ (submoduleEqTop (mono s1 (Nat.le_add_left _ _)) (mono ((ha _ _ (mono s2 (Nat.le_add_left _ _))).2 _
     (mono ((ha _ _ s1).2 _ s1).2 (Nat.le_add_right _ _))).1 (Nat.le_add_right _ _)))).1 _ (submoduleSpanInduction b1Impl)
-  have := (((ltOfLeOfNeSubAddCancel D).2 _ b1Impl.1).2 N ⟨_, b1Impl, b2Impl, totalDegreeIffEval⟩).1 γ⁻¹ (inv_mem hγ)
+  have := (((argumentInProof_482 D).2 _ b1Impl.1).2 N ⟨_, b1Impl, b2Impl, argumentInProof_518⟩).1 γ⁻¹ (inv_mem hγ)
   rw [← TorCondition.arithmeticActionIdentity, inv_mul_cancel, TorCondition.arithmeticActionEqEval] at this
   exact ⟨N, this, nb.trans (hk _)⟩
 theorem polynomialIdentityEqIdeal (addBound_3 : F.LieSubmoduleCondition) : PureShimuraBounds.MatrixNatCastNatAbsTheory.ExtSubalgebraCondition := fun F g re D R b s u => by

@@ -227,12 +227,12 @@ private def addSubgroupInProof_37 (g : stableGLModPow p m) : AddSubgroup ((ℕ �
     ((congrArg (X.act.linearMapIff g) X.powBoundIdentity_5.2).trans ((X.act.valueEqZero_66 g).trans X.powBoundIdentity_5.2.symm))
   add_mem' {q q'} h h' := by
     have up : ∀ {N N'}, X.subfieldInProof_8 g N = N' → X.act.linearMapIff g N.up = N'.up := congrArg OppositeFiltrationPair.up
-    have totalDegreeIffEval : ∀ {N N'}, X.subfieldInProof_8 g N = N' → X.act.linearMapIff g N.down = N'.down := congrArg OppositeFiltrationPair.down
+    have argumentInProof_518 : ∀ {N N'}, X.subfieldInProof_8 g N = N' → X.act.linearMapIff g N.down = N'.down := congrArg OppositeFiltrationPair.down
     refine OppositeFiltrationPair.ext ?_ ?_
     · change X.act.linearMapIff g (X.powBoundInProof_16 (q.1 + q'.1)).up = (X.powBoundInProof_16 (q.2 + q'.2)).up
       rw [(X.powBoundIdentity_9 _ _).1, (X.powBoundIdentity_9 _ _).1, X.act.continuousContinuousEq, up h, up h']
     · change X.act.linearMapIff g (X.powBoundInProof_16 (q.1 + q'.1)).down = (X.powBoundInProof_16 (q.2 + q'.2)).down
-      rw [(X.powBoundIdentity_9 _ _).2, (X.powBoundIdentity_9 _ _).2, X.act.continuousContinuousEq, totalDegreeIffEval h, totalDegreeIffEval h']
+      rw [(X.powBoundIdentity_9 _ _).2, (X.powBoundIdentity_9 _ _).2, X.act.continuousContinuousEq, argumentInProof_518 h, argumentInProof_518 h']
   neg_mem' {q} h := by
     change X.subfieldInProof_8 g (X.powBoundInProof_16 (-q.1)) = X.powBoundInProof_16 (-q.2)
     rw [powBoundIdentity, powBoundIdentity]

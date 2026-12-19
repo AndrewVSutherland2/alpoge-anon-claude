@@ -38,10 +38,10 @@ theorem OnePointFibreZModFibreData.algebraMapIdentity_20 {L : OnePoint K → One
     fun y hy s s' ne => abs_nonpos_iff.1 (rNonpos_2 fun ε hε => (h ε hε).par y hy s s' ne)⟩
 
 theorem OnePointFibreZModFibreData.approx {L L' : OnePoint K → OneCoordFiltration M} {Y : Set (OneCoordFiltration M)} {ε : ℝ} (h : OnePointFibreZModFibreData p L' Y)
-    (isOpenMemTarget : ∀ s, dist (L' (onePointEmbedding p s)) (L (onePointEmbedding p s)) ≤ ε) : IsHomogeneousSubalgebraCondition p L Y ε where
+    (argumentInProof_479 : ∀ s, dist (L' (onePointEmbedding p s)) (L (onePointEmbedding p s)) ≤ ε) : IsHomogeneousSubalgebraCondition p L Y ε where
   fibre C y hy ω w hw s := by
     have box : ∀ (a : ℝ≥0) v z, dist (a • L' (onePointEmbedding p v) ⊞₂ z) (a • L (onePointEmbedding p v) ⊞₂ z) ≤ a * ε := fun a v z =>
-      (distBound _ _ _ _).trans (by rw [dist_self, add_zero, RadialMetricAction.distIdentity]; gcongr; exact isOpenMemTarget v)
+      (distBound _ _ _ _).trans (by rw [dist_self, add_zero, RadialMetricAction.distIdentity]; gcongr; exact argumentInProof_479 v)
     have evalBoundInProof := distBound_8 p (C.map (onePointEmbedding p)) (fun v => w v • L' v ⊞₂ y v) (fun v => w v • L v ⊞₂ y v) (onePointEmbedding p s)
     rw [Finset.sum_map, h.fibre C y hy ω w hw s] at evalBoundInProof
     refine (dist_triangle_left _ _ _).trans (add_le_add (evalBoundInProof.trans ?_) (box _ _ _) |>.trans_eq (add_mul _ _ _).symm)
@@ -49,7 +49,7 @@ theorem OnePointFibreZModFibreData.approx {L L' : OnePoint K → OneCoordFiltrat
     exact Finset.sum_le_sum fun v hvImpl => hw v hvImpl ▸ box _ _ _
   par y hy s s' ne := by
     have evalBoundInProof : ∀ v, |conePairing y (L' (onePointEmbedding p v)) - conePairing y (L (onePointEmbedding p v))| ≤ radius y * ε := fun v =>
-      (matrixLeDist_2 _ _ _).trans (mul_le_mul_of_nonneg_left (isOpenMemTarget v) (valueNonneg y))
+      (matrixLeDist_2 _ _ _).trans (mul_le_mul_of_nonneg_left (argumentInProof_479 v) (valueNonneg y))
     have zero : conePairing y (L' (onePointEmbedding p s)) + conePairing y (L' (onePointEmbedding p s')) = 0 := h.par y hy s s' ne
     rw [abs_le]
     constructor <;> linarith [abs_le.1 (evalBoundInProof s), abs_le.1 (evalBoundInProof s')]

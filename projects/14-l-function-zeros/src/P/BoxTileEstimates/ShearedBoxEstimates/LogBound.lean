@@ -291,27 +291,27 @@ theorem logBound_289 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     induction u using Fin.lastCases with
     | last => rw [ExistsFinSuccSumImageLeOfNonnegTheory.rangeBoundIdentity_3]; exact hsvImpl
     | cast u => rw [ExistsFinSuccSumImageLeOfNonnegTheory.rangeBoundIdentity_4]; exact zMod_271 u
-  set dEqAdd : ℝ := (D'.sumR : ℝ) with hSumIdentity_11
-  set S : ℝ := dEqAdd + radius lastCasesInProof_4 + sc.G ^ 4 + 2 with hSdef
-  set K : ℝ := o ^ 2 / (8 * S + 4 * dEqAdd + 1) with hLogIdentity_4
-  have dirInProof_9 : 0 ≤ dEqAdd := Nat.cast_nonneg _
+  set argumentInProof_457 : ℝ := (D'.sumR : ℝ) with hSumIdentity_11
+  set S : ℝ := argumentInProof_457 + radius lastCasesInProof_4 + sc.G ^ 4 + 2 with hSdef
+  set K : ℝ := o ^ 2 / (8 * S + 4 * argumentInProof_457 + 1) with hLogIdentity_4
+  have dirInProof_9 : 0 ≤ argumentInProof_457 := Nat.cast_nonneg _
   have subgroupInProof_13 : 0 ≤ sc.G ^ 4 := by positivity
   have hS2 : 2 ≤ S := by have := valueNonneg lastCasesInProof_4; linarith
-  have hden : 0 < 8 * S + 4 * dEqAdd + 1 := by linarith
+  have hden : 0 < 8 * S + 4 * argumentInProof_457 + 1 := by linarith
   have hK : 0 < K := div_pos (by positivity) hden
-  have hPowEqAdd_3 : o ^ 2 = 8 * (S * K) + 4 * (dEqAdd * K) + K := by
-    have : K * (8 * S + 4 * dEqAdd + 1) = o ^ 2 := div_mul_cancel₀ _ hden.ne'
+  have hPowEqAdd_3 : o ^ 2 = 8 * (S * K) + 4 * (argumentInProof_457 * K) + K := by
+    have : K * (8 * S + 4 * argumentInProof_457 + 1) = o ^ 2 := div_mul_cancel₀ _ hden.ne'
     rw [← this]; ring
-  have hS : dEqAdd + |lastCasesInProof_4.firstMoment| + 2 * o ≤ S := by
+  have hS : argumentInProof_457 + |lastCasesInProof_4.firstMoment| + 2 * o ≤ S := by
     have := L2Filtration.sqEqSqValueNonnegLe (subEqOne w.A) lastCasesInProof_4
     linarith
   have hS' : sc.G ^ 4 + 2 * o ≤ S := by linarith [valueNonneg lastCasesInProof_4]
-  have hCardLeR : dEqAdd ≤ sc.T * sc.G ^ 7 := by
+  have hCardLeR : argumentInProof_457 ≤ sc.T * sc.G ^ 7 := by
     have h1 : D'.sumR ≤ (k + 1) * R := by
       unfold BinaryForms.Data.sumR
       calc ∑ u, D'.R u ≤ ∑ _u : Fin (k + 1), R := Finset.sum_le_sum fun u _ => by rw [hLastCases_5]; exact (hRMembership u).le
         _ = (k + 1) * R := by simp
-    have h2 : dEqAdd ≤ ((k : ℝ) + 1) * R := by rw [hSumIdentity_11]; exact_mod_cast h1
+    have h2 : argumentInProof_457 ≤ ((k : ℝ) + 1) * R := by rw [hSumIdentity_11]; exact_mod_cast h1
     exact h2.trans (mul_le_mul (by linarith) hR2Impl (Nat.cast_nonneg _) (by linarith))
   have hValueNonneg_125 : 0 ≤ ∑ u, w.d.D (D'.z u) := Finset.sum_nonneg fun u _ => ArakelovDegree.valueNonneg_4 w.d (hfin u)
   have hSLeMul_2 : ∑ u, w.d.D (D'.z u) ≤ (2 * k + 2) * (σ' * sc.G ^ 20) := by
@@ -325,22 +325,22 @@ theorem logBound_289 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
   have hsh : o + ((k : ℝ) + 2) ^ 2 * Real.log (2 * H) / sc.ω.Λ ≤
       (sc.T ^ (c₁ + 10))⁻¹ + (sc.T + 1) ^ 2 * (1 + sc.T) / sc.ω.Λ :=
     DivLeDivOfNonnegRightMulNonnegTheory.expLePow (by linarith) (by linarith) hLogEqLogNonneg_72 hLogEqBy_169 hValueNonneg_23
-  have hε := DivDivEqMulDivInvEqOneDivTheory.powLtOne_3 (o := o) (T := sc.T) (G := sc.G) (σ' := σ') (k := 2 * k + 2) (dEqAdd := dEqAdd)
+  have hε := DivDivEqMulDivInvEqOneDivTheory.powLtOne_3 (o := o) (T := sc.T) (G := sc.G) (σ' := σ') (k := 2 * k + 2) (argumentInProof_457 := argumentInProof_457)
     (NF := radius lastCasesInProof_4) (S := S) (K := K) (Λ := sc.ω.Λ) (hSumEqBy := ∑ u, w.d.D (D'.z u)) (existsLinearMapMkContinuous := IntegerPointFiber.existsLinearMapMkContinuous w D' sc.T)
     (frameIsForm := IntegerPointFiber.logInProof_47 w D' sc.T) c₁ c hT hIndepGt hLastCases (by positivity) hPowEqPowLePowRight_80 inlLogInr dirInProof_9 hCardLeR (valueNonneg _) hIdealInclusionIdentity_3
     rfl rfl hValueNonneg_125 hSLeMul_2 rfl rfl (by omega) hΛ hsh
   have hfin' := OnePointCoreTheory.powLeMatrix_16 w sc.ω D' (ExistsFinSuccSumImageLeOfNonnegTheory.rangeBound ν v) hg' hfin hLogLeAdd_2 s hs' (logInProof_157 _ realInProof_43) hymImpl hyA hONonneg_2
     hS hS' hK hDepGtIdentity hε
   rw [← hSumIdentity_11, ← hCountSizeIdentity] at hfin'
-  clear_value K S dEqAdd
-  have hr : √(4 * dEqAdd * K) ≤ o := by
+  clear_value K S argumentInProof_457
+  have hr : √(4 * argumentInProof_457 * K) ≤ o := by
     apply sqrtLeT _ _ hONonneg_2.le
     have : 0 ≤ S * K := by positivity
     linarith [hK.le]
   have he₀ : 2 * (o + 4 * o) + √(8 * S * K) ≤ 11 * o := by
     have : √(8 * S * K) ≤ o := by
       apply sqrtLeT _ _ hONonneg_2.le
-      have : 0 ≤ dEqAdd * K := by positivity
+      have : 0 ≤ argumentInProof_457 * K := by positivity
       linarith [hK.le]
     linarith
   have hdist : dist (D.saturatedFiltration.fiber ((s : ℚ), 1)) lastCasesInProof_4 ≤ k * (3 * (σ' * o) + 10) + (3 * (lo * g₄) + 10) := by
@@ -359,7 +359,7 @@ theorem logBound_289 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     (Pl := Fintype.card Pl) (lo := lo) (hi := hi) (ϖ := √(10 * Real.log CoprimeSupportSupMatrixToEData / CoprimeSupportSupMatrixToEData))
     (q := √(Fintype.card σ : ℝ) * Θ * √(10 * Real.log CoprimeSupportSupMatrixToEData / CoprimeSupportSupMatrixToEData)) (g := g₄) (subalgebraInProof_3 := rangeIoi_4 sc.n st)
     (Dg := rangeIoi_10 e sc.n st - lo * rangeIoi_13 e sc.n st) (I := conePairing (D.saturatedFiltration.fiber ((s : ℚ), 1)) y) (I' := conePairing lastCasesInProof_4 y)
-    (r := √(4 * dEqAdd * K)) (e₀ := 2 * (o + 4 * o) + √(8 * S * K))
+    (r := √(4 * argumentInProof_457 * K)) (e₀ := 2 * (o + 4 * o) + √(8 * S * K))
     hk3 hLastCases_3 hLastCases hT hONonneg_2.le hPrimrecSuccIdentity hPowBound_115 (valueNonneg _) hYBound_3 hTBound_10 (Real.sqrt_nonneg _) hByIdentity_277 (Real.sqrt_nonneg _) hXLePow
     (Real.sqrt_nonneg _) hTBound_12 (hcaseImpl.imp id fun h => ⟨h.1, h.2.1⟩) hPowLeMul_6 (Nat.cast_nonneg _) hPl
     (by exact_mod_cast (by omega : 200 ≤ c)) hValueNeZero_16 hOneLeLo hlh hMulBound_60 rfl hg0 evalEvalInProof_15 (valueNonneg _) hNF (Real.sqrt_nonneg _) hr

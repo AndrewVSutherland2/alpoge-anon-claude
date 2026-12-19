@@ -178,8 +178,8 @@ theorem existsCastMatrixCoeffMembership_2 (F : frameInProof) (logLeMul : ModelSe
     obtain ⟨v, S'', -, -, univPiFinset⟩ := F.coeffMembershipIdentity_6 (mulIdentity_5 γ)
     rw [map_one, xIdentity_13, neg_sub, univPiFinset, existsIsUnitFactorial_2, F.mulEqAdd_4 _ _ _ _ _ _ (xs γ) filterUpwardsEventuallyGeAtTopGt] at t3Impl
     simp only [mul_zero, zero_mul, sub_zero, Matrix.zero_mul, zero_smul, add_zero, neg_zero] at t3Impl
-    obtain ⟨_, ltOfLeOfNeSubAddCancel⟩ := F.lieMembership (m s hs _) t3Impl
-    exact F.lieMembership_2 (m s hs _) ltOfLeOfNeSubAddCancel
+    obtain ⟨_, argumentInProof_482⟩ := F.lieMembership (m s hs _) t3Impl
+    exact F.lieMembership_2 (m s hs _) argumentInProof_482
   · obtain ⟨y1Impl, y2⟩ := toRIdentity F.l2Impl (π true (1 * R * 1⁻¹)) evalEqOne.1
     have hRLeY : castMatrix ℝ (π true (1 * R * 1⁻¹)) - 1 ∈ submoduleInProof_2 𝒰 := matrixEqCastMatrix_3 (K := ℝ) _ ▸ toRMemSubmodule_2 (u1.ge (Submodule.subset_span ⟨1, rfl⟩))
     have maxInProof := neg_mem (submoduleMembership_17 evalEqOne.2.2 _ hRLeY)

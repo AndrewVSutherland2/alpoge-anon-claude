@@ -16,7 +16,7 @@ theorem computableGt (a : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiege
   have G := go g M (lv.mono (by norm_num) le_rfl)
   have l := G.good.maxIdentity
   have H : OptimalSubvarieties.JacobiForms.LstSubgroupCondition := ⟨a.G.f.coeffX, a.G.f.submoduleMatrix_17, a.l.extInProof_7, a.l.extInProof_10, a.l.extInProof_8, a.l.extInProof_9⟩
-  have submoduleInProof_8 := a.b.extInProof_2 g r M _ _ G.good
+  have argumentInProof_510 := a.b.extInProof_2 g r M _ _ G.good
   have c0 := fun (T : Pt (g + r)) t => OptimalSubvarieties.JacobiForms.spanBoundIdentity (M := M) a.b.hB1 (T := T) t
   have m : M ≤ R := (SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1
   have hAckBound : IsLarge R := lv.arithmeticAllDegreesForm_3.mono m
@@ -25,7 +25,7 @@ theorem computableGt (a : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiege
   have M0 := lv.1
   have d0 : ∀ T ∈ upperLeftSiegelDomain g r, 0 < detLaw T := fun T t => t.2.2.det_pos
   refine ⟨_, integralBoundEqMin hAckBound (cardFactorial_2 g1 m).mono, ⟨by positivity, fun β h => ?_⟩, ?_, fun T₁ t₁ => ?_, fun T₁ t₁ => ?_⟩
-  · obtain ⟨matrixInProof, p⟩ := (submoduleInProof_8.mem β).1 h
+  · obtain ⟨matrixInProof, p⟩ := (argumentInProof_510.mem β).1 h
     obtain ⟨γ₀, b, c, d⟩ := H.mulEqSubring matrixInProof
     have k : ∀ T ∈ upperLeftSiegelDomain g r, ∀ s : ℂ, co M (SiegelModularVarieties.arithmeticActionImpl β.1 T) = s • co M T → spanBound M (SiegelModularVarieties.arithmeticActionImpl γ₀.1 (rankLeMinpoly T)) = s • spanBound M (rankLeMinpoly T) :=
       fun T t s hs => funext fun x => by rw [← H.actIdentity_3 d t, ← c0 _ (H.aevalMemO matrixInProof t), hs, Pi.smul_apply, c0 T t]; rfl
@@ -39,7 +39,7 @@ theorem computableGt (a : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiege
   · obtain ⟨C, _, _, _, p, -, -, -, s⟩ := sqrtBound l
     exact ⟨C, fun T t => (s _ t.2).1.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _)
       ((pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun i => (congrArg _ (c0 T t i)).ge.trans (norm_le_pi_norm _ _)) 4) (d0 T t).le) p)⟩
-  · obtain ⟨⟨U, hU, u⟩, w⟩ := submoduleInProof_8.off T₁ t₁
+  · obtain ⟨⟨U, hU, u⟩, w⟩ := argumentInProof_510.off T₁ t₁
     choose c hc using w
     have grImpl := OptimalSubvarieties.B.RealDepData.univFilter_41 (r := r) ⟨a.G.f.coeffX, a.G.f.submoduleMatrix_17, a.G.f.submoduleCondition_5, a.l.extInProof_7, a.l.extInProof_10, a.l.extInProof_8, a.l.extInProof_9, a.b.extInProof_26, a.b.hB1,
       a.b.conjInProof_41⟩ G
@@ -80,11 +80,11 @@ theorem computableGt (a : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiege
     · rw [Real.exp_nat_mul, Real.exp_log (by linarith), ← mul_pow, pow_mul, ← mul_pow, mul_mul_mul_comm, ← Finset.prod_mul_distrib,
         mul_assoc 2, div_mul_cancel₀ _ p0.ne', Finset.prod_congr rfl fun o _ => div_mul_cancel₀ _ (z0 o).ne', Finset.prod_const, pow_add,
         mul_assoc, Finset.card_univ]
-  · obtain ⟨⟨U, hU, u⟩, -⟩ := submoduleInProof_8.off T₁ t₁
+  · obtain ⟨⟨U, hU, u⟩, -⟩ := argumentInProof_510.off T₁ t₁
     have cd := G.good.base.card U hU
     refine ⟨U, cd.trans_le (integralBoundEqMin hAckBound (.pow .of_le_65536 (.subInProof_2 g1))), u, fun k A => ?_⟩
     obtain ⟨K, hK⟩ := spanBoundLeK l hU k
-    choose C C0 hC using fun x => (OptimalSubvarieties.JacobiForms.valuationSubringGt H a.b.hB1 G.good submoduleInProof_8 x).valuationLePow
+    choose C C0 hC using fun x => (OptimalSubvarieties.JacobiForms.valuationSubringGt H a.b.hB1 G.good argumentInProof_510 x).valuationLePow
     obtain ⟨K', mvPolynomialInProof, k1Impl⟩ : ∃ K' : ℝ, 0 ≤ K' ∧ ∀ x, C x * Real.exp (2 * Real.pi * (∑ i, ∑ j, |(OptimalSubvarieties.JacobiForms.evalGtIdentity x.1 i j : ℝ)|) * A) ≤ K' :=
       have := fun x (_ : x ∈ Finset.univ) => mul_nonneg (C0 x) (Real.exp_pos (2 * Real.pi * (∑ i, ∑ j, |(OptimalSubvarieties.JacobiForms.evalGtIdentity x.1 i j : ℝ)|) * A)).le
       ⟨_, Finset.sum_nonneg this, fun x => Finset.single_le_sum this (Finset.mem_univ x)⟩

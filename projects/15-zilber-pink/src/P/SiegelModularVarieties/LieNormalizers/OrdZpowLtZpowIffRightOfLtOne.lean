@@ -106,7 +106,7 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
   obtain ⟨C, c, hC⟩ := hC g r M m lw
   obtain ⟨normedFieldEqNorm, n0, n1⟩ := valuePos_100 r
   obtain ⟨c', 𝒯, valuationLtOne, hT⟩ := lw.2.1 g (.inl rfl)
-  have submoduleInProof_8 := hM g r M c' 𝒯 valuationLtOne
+  have argumentInProof_510 := hM g r M c' 𝒯 valuationLtOne
   obtain ⟨q₀, hq₀⟩ : ∃ q, Fintype.card (toLexInProof g M) = q := ⟨_, rfl⟩
   obtain ⟨q, hq⟩ : ∃ q, Fintype.card (elimAddCases g r M) = q := ⟨_, rfl⟩
   have pAImpl := (PbImpl.const 2).mul PbImpl.idImpl
@@ -119,12 +119,12 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
   refine ⟨2 * e, fun A A2 T k _ y hy => or_iff_not_imp_right.2 fun nd => ?_⟩
   obtain ⟨a, a2, a1, top⟩ := powBoundInProof_337 A2
   replace top := top e _ (he a a2)
-  obtain ⟨⟨U₀, u1, primrecGtUnpair⟩, wittVector⟩ := submoduleInProof_8.off T hy.1
-  have evalEqFderiv := fun O p => addGt_55 (A := 2 * a) (O := O) (p := p) M0 hy ((hT _).1 u1) (Finset.prod_ne_zero_iff.1 primrecGtUnpair) n0
+  obtain ⟨⟨U₀, u1, primrecGtUnpair⟩, wittVector⟩ := argumentInProof_510.off T hy.1
+  have argumentInProof_463 := fun O p => addGt_55 (A := 2 * a) (O := O) (p := p) M0 hy ((hT _).1 u1) (Finset.prod_ne_zero_iff.1 primrecGtUnpair) n0
     (fun o => (n1 o).2) C (by omega)
   beta_reduce at top
-  generalize 2 * a + (C + 1) * (2 * a) * (2 * a) * r = E at top evalEqFderiv
-  generalize (C + 1) * (2 * a) = N₀ at top evalEqFderiv
+  generalize 2 * a + (C + 1) * (2 * a) * (2 * a) * r = E at top argumentInProof_463
+  generalize (C + 1) * (2 * a) = N₀ at top argumentInProof_463
   obtain ⟨n, hn⟩ : ∃ n, q₀ * (q₀ * E ^ q) = n := ⟨_, rfl⟩
   obtain ⟨W, hW⟩ : ∃ W, (2 * E + 1) * (1 + N₀ * r) = W := ⟨_, rfl⟩
   obtain ⟨P, hP⟩ : ∃ P, 2 * a * (n * (m * W)) + E + 2 = P := ⟨_, rfl⟩
@@ -247,7 +247,7 @@ theorem mPosValuePos (SubringSubtypeCondition : DomIntegralIdentityFinFaceData) 
     Fintype.card_fin, hq, smul_smul, smul_smul, mul_assoc q₀, hn, nsmul_eq_mul] at f2
   refine prodLeProdPowLePowLeftLe (submoduleInProof_114 wt ((wt k).2.1 M M0) (submoduleInProof_114 wt f1 f2 fun _ _ h => h) fun O ⟨p, pp, vp⟩ h => ?_) (fun _ h => h) ?_
   · refine ((O.valuation_le_one_iff _).2 (natCast_mem O M)).lt_or_eq.imp_right fun v => or_iff_not_imp_left.2 fun hn => ?_
-    exact evalEqFderiv O p pp vp v h fun i y0Impl π isUnitInProof_122 => not_le.1 fun le => hn ⟨i, y0Impl, π, isUnitInProof_122, le⟩
+    exact argumentInProof_463 O p pp vp v h fun i y0Impl π isUnitInProof_122 => not_le.1 fun le => hn ⟨i, y0Impl, π, isUnitInProof_122, le⟩
   · have := addBound_191 (n := n) (w := m * W) (P := P) h00Impl A2 a1 (by omega)
     have := Real.log_le_self w2Impl
     have : ht y / (2 * a : ℕ) ≤ ht y / A / 2 := by

@@ -114,11 +114,11 @@ theorem isNilpotentDistinct (ln : n < l) (u1 : ‖(killingMatrix L ℚ_[l]).det�
     exact (pi_norm_lt_iff one_pos).2 fun i => by
       rw [Pi.sub_apply, ← map_sub, ← padicIntIffAlgebraMap, map_sub, congrFun hx i, sub_self]
   have hColIdentityIdentity := (addGt_3 (L := L) x).trans casesZero
-  obtain ⟨Q, hMulLeQ, mQ, countableAlgebraicNumbers, id, -, cl⟩ := mulEqCard (submatrixIdentity_3 hColIdentityIdentity E.IsRegularIsAdicCompleteCondition.matrixEqN)
+  obtain ⟨Q, hMulLeQ, mQ, argumentInProof_456, id, -, cl⟩ := mulEqCard (submatrixIdentity_3 hColIdentityIdentity E.IsRegularIsAdicCompleteCondition.matrixEqN)
   have sAImpl : ad L ℚ_[l] x - 1 ∈ adjoinLeSubmodule V := sub_mem (h.2.2.2.2 x valuationBound) (one_mem _)
   obtain ⟨z, hz⟩ : ∃ z, z = y - ((ad L ℚ_[l] x - 1) * Q) *ᵥ y := ⟨_, rfl⟩
   have z0 : z ≠ 0 := fun e => by
-    rw [hz, sub_eq_zero, countableAlgebraicNumbers, ← mulVec_mulVec] at e
+    rw [hz, sub_eq_zero, argumentInProof_456, ← mulVec_mulVec] at e
     exact (n1.symm.trans_le ((congrArg norm e).trans_le (normBoundInProof_3 hMulLeQ _))).not_gt d
   have zeroLocusGt := (cl z).1 (by rw [hz, mulVec_sub, mulVec_mulVec, id, sub_self])
   rw [map_sub, toLin'_one, ← End.one_eq_id, ← one_smul ℚ_[l] (1 : End _ _)] at zeroLocusGt
@@ -236,7 +236,7 @@ theorem finrankStrongInductionOn : DetDiagonalFMembershipCondition_2 := by
   generalize j Y = y at *
   have ny := (addGt_3 (L := L) y).trans n1.le
   have subIffAsIdeal := mulIdentity_963 u h (h.2.2.2.2 y (le my))
-  obtain ⟨Q, hMulLeQ, mQ, countableAlgebraicNumbers, id, ⟨k, hk⟩, cl⟩ := mulEqCard ((nlImpl ny _).trans ny)
+  obtain ⟨Q, hMulLeQ, mQ, argumentInProof_456, id, ⟨k, hk⟩, cl⟩ := mulEqCard ((nlImpl ny _).trans ny)
   have c2 : Commute (ad L ℚ_[l] y * ad L ℚ_[l] y) (up P) := Commute.mul_left subIffAsIdeal subIffAsIdeal
   have countablePolynomial : Commute Q (up P) := (mQ (nonUnitalSubalgebra (up P) 0).toSubmodule fun k => ⟨c2.pow_left k, mul_zero _⟩).1
   have subIsSymm : (ad L ℚ_[l] y * ad L ℚ_[l] y)ᵀ * killingMatrix L ℚ_[l] = killingMatrix L ℚ_[l] * (ad L ℚ_[l] y * ad L ℚ_[l] y) := by
@@ -250,11 +250,11 @@ theorem finrankStrongInductionOn : DetDiagonalFMembershipCondition_2 := by
     rw [toLin'_mul]
     exact ⟨fun a => subringIdentity_3 (m := 2) (toLinInProof n1.le) (by rw [pow_two]; exact a), fun a => a.mul (Commute.refl _) (toLinInProof n1.le)⟩)
   have sU : (ad L ℚ_[l] y * ad L ℚ_[l] y * Q)ᵀ * killingMatrix L ℚ_[l] = killingMatrix L ℚ_[l] * (ad L ℚ_[l] y * ad L ℚ_[l] y * Q) := by
-    rw [transpose_mul, mul_assoc, subIsSymm, ← mul_assoc, sQ, mul_assoc, ← countableAlgebraicNumbers]
+    rw [transpose_mul, mul_assoc, subIsSymm, ← mul_assoc, sQ, mul_assoc, ← argumentInProof_456]
   have cUImpl := c2.mul_left countablePolynomial
   obtain ⟨U, hU⟩ := existsElimSingle ((nlImpl ((nlImpl ny _).trans ny) Q).trans hMulLeQ)
   have k1Impl : ∀ x, ad L ℚ_[l] y *ᵥ x = 0 → up U *ᵥ x = 0 := fun x e => by
-    rw [hU, countableAlgebraicNumbers, ← mulVec_mulVec, ← mulVec_mulVec, e, mulVec_zero, mulVec_zero]
+    rw [hU, argumentInProof_456, ← mulVec_mulVec, ← mulVec_mulVec, e, mulVec_zero, mulVec_zero]
   have k2Impl : ∀ x, ad L ℚ_[l] y *ᵥ (ad L ℚ_[l] y * Q) *ᵥ x = up U *ᵥ x := fun x => by rw [hU, mulVec_mulVec, mul_assoc]
   have sz : ∀ x ∈ V, (ad L ℚ_[l] y * Q) *ᵥ x ∈ V := fun x m => by
     rw [← xIdentity_50 h m, mulVec_mulVec, (Commute.mul_left subIffAsIdeal countablePolynomial).eq, ← mulVec_mulVec]; exact aevalIdentityMembership_5 h _

@@ -73,7 +73,7 @@ theorem arithmeticActionIdentity_67 (hq : 2 ≤ q) (g : (ℕ →₀ ZMod q) ≃�
 
 theorem renamingGt_2 (hq : 2 ≤ q) {π : Equiv.Perm MixedSampleSpace} {g : (ℕ →₀ ZMod q) → ℕ →₀ ZMod q}
     (formsImpl : ∀ ω a, ev q ι (π.symm ω) a = ev q ι ω (g a)) (other : ∀ ω n, (∀ l, coordIndex q (ι l) ≠ n) → π.symm ω n = ω n)
-    {T : Finset ℕ} (signIdentity : ∀ l ∉ T, g (single l 1) = single l 1) (isOpenMemTarget : ∀ l ∈ T, (g (single l 1)).support ⊆ T) :
+    {T : Finset ℕ} (signIdentity : ∀ l ∉ T, g (single l 1) = single l 1) (argumentInProof_479 : ∀ l ∈ T, (g (single l 1)).support ⊆ T) :
     Renaming π (T.image fun l => coordIndex q (ι l)) := by
   refine Renaming.fderivIdentity (g := π.symm) ⟨fun ω => funext fun ⟨n, hn⟩ => ?_, fun ω ω' h => funext fun ⟨n, hn⟩ => ?_⟩
   · by_cases e : ∃ l, coordIndex q (ι l) = n
@@ -84,6 +84,6 @@ theorem renamingGt_2 (hq : 2 ≤ q) {π : Equiv.Perm MixedSampleSpace} {g : (ℕ
   · obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hn
     refine (coordIff hq).1 ?_
     rw [← singleEqCoord, ← singleEqCoord, formsImpl, formsImpl]
-    exact evalIdentity_5 ι fun k hk => congrFun h ⟨_, Finset.mem_image_of_mem _ (isOpenMemTarget l hl hk)⟩
+    exact evalIdentity_5 ι fun k hk => congrFun h ⟨_, Finset.mem_image_of_mem _ (argumentInProof_479 l hl hk)⟩
 
 end ArithmeticProofFramework.ResidueGeometry.SymmCompCompSymmTheory

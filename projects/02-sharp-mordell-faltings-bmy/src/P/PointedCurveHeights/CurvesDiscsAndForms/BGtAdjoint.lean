@@ -115,11 +115,11 @@ theorem bGtAdjoint : ContainsSpecialLinearMatrixCondition_5 := by
     exact ⟨x, by_contra fun icc_27 => hx (hz x icc_27), hx⟩
   obtain ⟨x₂, hx₂, hConnectedComponentIn⟩ := support h₂ hh₂.2.1 hCenterNeTop
   have dense := (fderivIdentity_2.2.2.2.2.2.2.1 hU.2.isPreconnected h₁ hh₁.1 (support h₁ hh₁.2.1 hValueNeZero_31)).1 hx₂
-  have isOpenMemTarget : ∀ᶠ x in 𝓝[U.Ω] x₂, h₂ x ≠ 0 :=
+  have argumentInProof_479 : ∀ᶠ x in 𝓝[U.Ω] x₂, h₂ x ≠ 0 :=
     (fderivIdentity_2.2.2.2.2.2.1 h₂ hh₂.1 x₂ hx₂).eventually_ne hConnectedComponentIn
   have : (𝓝[{x ∈ U.Ω | h₁ x ≠ 0}] x₂).NeBot := mem_closure_iff_nhdsWithin_neBot.1 dense
   have ev : ∀ᶠ x in 𝓝[{x ∈ U.Ω | h₁ x ≠ 0}] x₂, h₂ x ≠ 0 ∧ x ∈ {x ∈ U.Ω | h₁ x ≠ 0} :=
-    (isOpenMemTarget.filter_mono (nhdsWithin_mono _ fun x (hx : x ∈ {x ∈ U.Ω | h₁ x ≠ 0}) => hx.1)).and self_mem_nhdsWithin
+    (argumentInProof_479.filter_mono (nhdsWithin_mono _ fun x (hx : x ∈ {x ∈ U.Ω | h₁ x ≠ 0}) => hx.1)).and self_mem_nhdsWithin
   obtain ⟨x₀, hContinuousOn_3, hByIdentity_22, hContinuousOn_2⟩ := ev.exists
   have hEffectiveFormEqBy_2 : U.IsEffective Λ := by
     refine ⟨q * k₁ * k₂, by positivity, h₁ ^ (M * q * k₂) * h₂ ^ (M * k₁), ?_, ?_⟩

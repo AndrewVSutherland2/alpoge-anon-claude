@@ -62,7 +62,7 @@ theorem distBound_48 (hp : 7 ≤ p) (hd : EqvReflSubmoduleIndepSourceData l θ R
   set u := (q (isHomogeneousMemAlgebraMap A₁ A₂ 6) ⊞₂ R • x'.up (j + 1) A₂) ⊞₂
     isDenseSubmodule θ fun v => y (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ y'.up (j + 1) E₂
   set w := isDenseSubmodule θ fun v => (l • x (isHomogeneousMemAlgebraMap A₁ A₂ (toNNRealSubmodule v)) ⊞₂ l • x'.up (j + 1) A₂) ⊞₂ (y (isHomogeneousMemAlgebraMap E₁ E₂ (toNNRealSubmodule v)) ⊞₂ y'.up (j + 1) E₂)
-  have isOpenMemTarget : dist w u ≤ √(20 * l * t * π) := by
+  have argumentInProof_479 : dist w u ≤ √(20 * l * t * π) := by
     refine Real.le_sqrt_of_sq_le (split.trans ?_)
     have : (0 : ℝ) ≤ 20 * l * t := by positivity
     exact mul_le_mul_of_nonneg_left hπ' this

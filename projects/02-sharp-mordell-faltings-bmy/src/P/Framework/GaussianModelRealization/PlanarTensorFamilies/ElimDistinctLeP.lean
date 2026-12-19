@@ -134,7 +134,7 @@ theorem elimDistinctLeP (hF : F.IsPositivelyHomogeneous) (hx : TagCondition I x)
     ring
   have ha : (1 - θ) * y + θ * y = y := by ring
   rw [hs, ha] at conv
-  have isOpenMemTarget := mul_le_mul_of_nonneg_left h1 (sub_nonneg.2 hθ.2)
+  have argumentInProof_479 := mul_le_mul_of_nonneg_left h1 (sub_nonneg.2 hθ.2)
   have signIdentity := mul_le_mul_of_nonneg_left ((evalIffBound_4 (b := b) (ε := ε) (Ξ := Ξ) hF hδ.1.le S y).trans h3.le) hθ.1.le
   refine (WeightedLabelledTensor.ZXCondition.sumLeCard F (matrixInProof_132 (PlanarTensorFamily.ZXCondition.reflImpl _) (eqvEvalIff hx.1.1 hy0).1) one_pos).trans ?_
   rw [expIdentity_7 F (evalIffNeZero (by exact valueNeZero_76 x) 1), div_one, ← Real.le_log_iff_exp_le hp0]

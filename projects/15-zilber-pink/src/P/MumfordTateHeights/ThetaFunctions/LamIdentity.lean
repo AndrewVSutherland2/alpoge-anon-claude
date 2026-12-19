@@ -179,10 +179,10 @@ theorem lamIdentity_30 (c0 : addSubgroupToAffine) (z1Impl : ContainsSpecialLinea
   obtain ⟨a4Impl, hFinrankEqBy_7, e4⟩ := e4 ι R₀ hR hκ
   refine ⟨(a3 + a4Impl + 2) * a2 + (c.factorial + (a3 + (a3 + a4Impl + 2) * a1)) * c, SiegelOptimalBounds.polynomialIdentity_2 (k := 4) hR (by have := SiegelOptimalBounds.up (k := 4) hValuePos_27; have := SiegelOptimalBounds.up (k := 4) hAevalEqDFunLike; have := SiegelOptimalBounds.up (k := 4) hCardEqPolynomialIdentity; have := SiegelOptimalBounds.up (k := 4) hFinrankEqBy_7; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.sqrtInProof_2 (by with_reducible assumption) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.abs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.of_le_65536 | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536), ?_⟩
   clear hValuePos_27 hAevalEqDFunLike hCardEqPolynomialIdentity hCardEqPolynomialIdentity_2 hFinrankEqBy_7 hκ hR
-  intro E J θ k _ η X 𝔫 q T D hE xNeZeroIsHomogeneousXNotMem hJImpl pf mt totalDegreeIffEval G
+  intro E J θ k _ η X 𝔫 q T D hE xNeZeroIsHomogeneousXNotMem hJImpl pf mt argumentInProof_518 G
   obtain ⟨C, env⟩ := e2 ι E J T.mNePolynomial
   obtain ⟨pr, e, e0, m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof, modelInProof_3⟩ := e4 E J X C T.mNePolynomial hE xNeZeroIsHomogeneousXNotMem hJImpl env
-  have q0 := totalDegreeIffEval.1
+  have q0 := argumentInProof_518.1
   obtain ⟨𝒰, hU⟩ : ∃ 𝒰 : Set (Matrix ι ι ℤ), ∀ u, u ∈ 𝒰 ↔ (IsCoprime u.det q ∧
     MatrixCoreConditionCondition_3 (𝔫 : Set (Matrix ι ι ℚ)) q u) ∧ MatrixMatrixCondition_7 J (e * (e * q)) u := ⟨_, fun _ => Iff.rfl⟩
   obtain ⟨δ, δ0, hδ, H⟩ := e3Impl E J θ k η X C (AddSubgroup.closure (𝒰 ∪ Set.range fun m => (e * q) • m)) (e * q)
@@ -261,7 +261,7 @@ theorem lamIdentity_30 (c0 : addSubgroupToAffine) (z1Impl : ContainsSpecialLinea
   obtain ⟨N, modularFormDiscriminant_2, hN⟩ := (z1Impl _ _ (by positivity) intermediateFieldSubmatrix).2 env.nd
   have inlInr_2 := modularFormDiscriminant_2.1
   refine ⟨(z2Impl _ (by positivity)).1 _ _ ((pYImpl a2).trans (pow_le_pow_right₀ (by linarith) (by omega))) ?_,
-    (c.factorial * (δ * N)) ^ c, matrixInProof_242 (U := 𝔫.toSubmodule) totalDegreeIffEval (by positivity)
+    (c.factorial * (δ * N)) ^ c, matrixInProof_242 (U := 𝔫.toSubmodule) argumentInProof_518 (by positivity)
       (lamIdentity 𝔫 q _ 𝒰 pf q0 (by positivity) (fun u hu => ((hU u).1 hu).1) fun r aevalIff_2 x hx h i j => ?_), ?_⟩
   · rw [env.cenImpl]
     exact ((z2Impl _ (by positivity)).2.2 _ ⊥ intermediateFieldSubmatrix fun x hx => hx ▸ Submodule.zero_mem _).2.2

@@ -99,7 +99,7 @@ theorem sMemEval [Fintype ι] [Fintype κ] {P : MvPolynomial ι ℂ} (p : Prime 
   have r : ∀ c i, aeval z (A c) * (x i / x c) = aeval z (A i) := fun c i => by
     rw [hA, hA, mul_right_comm, mul_div_cancel₀ _ (x0 c)]
   have toPArithmeticAction : ∀ i, aeval z (A o) * x i = aeval z (A i) := fun i => by simpa only [sigInProof, div_one] using r o i
-  have totalDegreeIffEval : ∀ w H, eval w P = 0 → aeval z H = 0 → aeval w H = 0 := fun w H e k => by
+  have argumentInProof_518 : ∀ w H, eval w P = 0 → aeval z H = 0 → aeval w H = 0 := fun w H e k => by
     obtain ⟨u, rfl⟩ := (h H).1 k
     rw [aeval_eq_eval, map_mul, e, zero_mul]
   obtain ⟨N, H, hH⟩ := valuationEqAeval (A o) A g
@@ -114,7 +114,7 @@ theorem sMemEval [Fintype ι] [Fintype κ] {P : MvPolynomial ι ℂ} (p : Prime 
     exact ⟨w, _, ⟨e, k2Impl o, k3⟩, fun i => div_ne_zero (k2Impl i) (k2Impl o), right_ne_zero_of_mul ((hH ℂ w _ k3).symm.trans_ne (left_ne_zero_of_mul k))⟩
   · rintro rfl i
     obtain ⟨N', H', hHImpl⟩ := valuationEqAeval (A c) A (f i)
-    have := totalDegreeIffEval w (A c ^ N * H' - X i * A c ^ N' * H) e (by
+    have := argumentInProof_518 w (A c ^ N * H' - X i * A c ^ N' * H) e (by
       simp only [map_sub, map_mul, map_pow, aeval_X, hH K z x toPArithmeticAction, hHImpl K z x toPArithmeticAction, hf]
       ring)
     simp only [map_sub, map_mul, map_pow, aeval_X, hH ℂ w q k, hHImpl ℂ w q k] at this
@@ -122,7 +122,7 @@ theorem sMemEval [Fintype ι] [Fintype κ] {P : MvPolynomial ι ℂ} (p : Prime 
     refine mul_left_cancel₀ (pow_ne_zero (N + N') c0) ?_
     linear_combination this
   · obtain ⟨N', H', hHImpl⟩ := valuationEqAeval (A c) A G
-    have := totalDegreeIffEval w H' e (by rw [hHImpl K z _ (r c), hG, mul_zero])
+    have := argumentInProof_518 w H' e (by rw [hHImpl K z _ (r c), hG, mul_zero])
     rw [hHImpl ℂ w q k] at this
     exact (mul_eq_zero.1 this).resolve_left (pow_ne_zero _ c0)
 

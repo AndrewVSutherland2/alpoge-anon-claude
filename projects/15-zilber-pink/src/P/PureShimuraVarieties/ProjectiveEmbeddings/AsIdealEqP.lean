@@ -93,9 +93,9 @@ theorem asIdealEqP : intCard_2 := fun v A κ _ X θ 𝒯 subMembershipSubalgebra
       (by rw [← div_div_div_cancel_right₀ c0]; exact div_mem (al b) (al a))
     refine ⟨L, l1, l2Impl.trans ?_, expLeNorm c₀⟩
     choose q cjImpl _ using fun i => S.overSpec (σ i) (s1 i ζ (e1 hToSubringFlipCondition)) p pxImpl
-    have natDegreeEqEval : ∀ i i', SiegelModularVarieties.IdealIndRenameBindData (θ (q i)) (θ (q i')) → i = i' := fun i i' u => s2 i i' (cardOneNeZero (cjImpl i).2.2 u (cjImpl i').2.2)
+    have argumentInProof_493 : ∀ i i', SiegelModularVarieties.IdealIndRenameBindData (θ (q i)) (θ (q i')) → i = i' := fun i i' u => s2 i i' (cardOneNeZero (cjImpl i).2.2 u (cjImpl i').2.2)
     have := h _ (CommuteDiagonalDiagonalMapTheory.ringHomBound M.ne cut c₀ j fun i => SiegelModularVarieties.F.totalDegreeEqAeval θ c₀ p (j i)) (Finset.univ.image q) (fun x u => ?_) fun x u y u' z => ?_
-    · rwa [Finset.card_image_of_injective _ fun i i' u => natDegreeEqEval i i' ⟨1, one_ne_zero, by rw [u, one_smul]⟩, Finset.card_fin] at this
+    · rwa [Finset.card_image_of_injective _ fun i i' u => argumentInProof_493 i i' ⟨1, one_ne_zero, by rw [u, one_smul]⟩, Finset.card_fin] at this
     · obtain ⟨i', -, rfl⟩ := Finset.mem_image.1 u
       obtain ⟨c1, t⟩ := invNeZeroDivEqInvMul (cjImpl i').2.2 c0
       have tiImpl : ∀ k, SiegelModularVarieties.F.totalDegreeEqAeval θ c₀ (q i') (j k) = SiegelModularVarieties.F.totalDegreeEqAeval θ c₀ p (j k) := fun k => (t (j k)).trans (s1 i' _ (e2 k))
@@ -105,7 +105,7 @@ theorem asIdealEqP : intCard_2 := fun v A κ _ X θ 𝒯 subMembershipSubalgebra
       exact ⟨⟨w.2.1 (lq.le (matrixIdentity_5 _ (cjImpl i').2.1)), fun k => ((congrArg (· * _) (tiImpl k).symm).trans (div_mul_cancel₀ _ c1)).symm⟩, this⟩
     · obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 u
       obtain ⟨i', -, rfl⟩ := Finset.mem_image.1 u'
-      rw [natDegreeEqEval i i' z]
+      rw [argumentInProof_493 i i' z]
   rw [← r1] at R
   choose F pairIdentity f1 f2 using pMembership v.k1Impl p1 hj R
   choose Q q1Impl q2Impl using fun k => evalIdentity_477 (rename (Fin.cons k j : Fin (d + 1) → κ) (F k)) c₀ ((totalDegree_rename_le _ _).trans

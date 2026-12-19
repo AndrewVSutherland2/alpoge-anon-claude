@@ -144,10 +144,10 @@ private theorem isCoprimeRingHom {A : Type} [CommRing A] [Algebra ℂ A] {x y : 
 theorem absurdRange : ArithmeticGeneratorsCondition_13 := by
   intro E co g k C x f hC hn hk hf
   have cl := E.leadingInProof
-  have existsCastSubmatrix := E.arithmeticCondition_3
+  have argumentInProof_466 := E.arithmeticCondition_3
   have fl := E.leadingInProof_2
   obtain ⟨e, he⟩ := submoduleEqLinearMap cl hC
-  have hA := existsCastSubmatrix.1 g C hC
+  have hA := argumentInProof_466.1 g C hC
   have hMatrixBound : ∀ j, 2 * g ≤ j → j ∉ C.cardLeDistBound := fun j hj h => absurd (hC.range j h).2 (not_lt.2 hj)
   have hmonImpl : ∀ j (hj : 2 * g ≤ j), CoeffCondition_2 j (e ⟨j, hMatrixBound j hj⟩).1 := fun j hj => by
     simpa using coeffConditionNotMem cl hC e he hj (hMatrixBound j hj) 0
@@ -165,7 +165,7 @@ theorem absurdRange : ArithmeticGeneratorsCondition_13 := by
     intro l U c hU hUc hc2Impl hl hlen
     have hrk : Module.rank ℂ (C.ring ⧸ (l.map fun y => RingHom.ker y).prod) = (c + 1 : ℕ) := by rw [hr l, hlen]
     exact ha l U c hU hUc hl hrk
-      (subalgebraEqTop_2 cl existsCastSubmatrix hC e he _ (rankIdentity_4 hrk) (by omega) (by omega)) _
+      (subalgebraEqTop_2 cl argumentInProof_466 hC e he _ (rankIdentity_4 hrk) (by omega) (by omega)) _
   have hmem : ∀ y ∈ pts φ (x φ), φ - algebraMap ℂ C.ring (x φ) ∈ RingHom.ker y := fun y hy => by
     rw [RingHom.mem_ker, map_sub, AlgHom.commutes, show y φ = x φ from hy, Algebra.algebraMap_self_apply, sub_self]
   have hx : x ∈ pts φ (x φ) := rfl

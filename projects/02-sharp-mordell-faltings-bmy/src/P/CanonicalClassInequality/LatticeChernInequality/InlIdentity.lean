@@ -136,13 +136,13 @@ theorem placeInlIdentity : BaseValuationConditionCondition := by
   obtain ⟨-, IsNoetherianRingIsAlgebraicCondition, hAevalNeZero_4, hQ1Impl⟩ := hA3 (placeInlIdentity.inlIdentity S colIdentityMemValuationSubring) analyticAtInProof hAlgebraMapDistinct_30
   have hz : ∀ P : PlaceImpl Ω F, ∃ z : S → L, z ≠ 0 ∧ ∀ l : S → L, l ⬝ᵥ z ≠ 0 →
       ∑ i, algebraMap L Ω (l i) • placeInlIdentity.inlIdentity S P i ≠ 0 := fun P => hA2 Ω (placeInlIdentity.inlIdentity S P) (periodPair P)
-  choose valuationSubringValuation zpowNeZero hzf using hz
-  obtain ⟨l1, hl1Impl⟩ := hA1 (IsNoetherianRingIsAlgebraicCondition ∪ (evalLePow Ω (placeInlIdentity.gramEqDet Ω S analyticAtInProof) + natDegreeBound Ω S).support.image valuationSubringValuation) (by
+  choose argumentInProof_521 zpowNeZero hzf using hz
+  obtain ⟨l1, hl1Impl⟩ := hA1 (IsNoetherianRingIsAlgebraicCondition ∪ (evalLePow Ω (placeInlIdentity.gramEqDet Ω S analyticAtInProof) + natDegreeBound Ω S).support.image argumentInProof_521) (by
     rw [Finset.mem_union, not_or, Finset.mem_image]
     exact ⟨hAevalNeZero_4, fun ⟨P, _, h⟩ => zpowNeZero P h⟩)
   have hV1 : ∀ P ∈ (evalLePow Ω (placeInlIdentity.gramEqDet Ω S analyticAtInProof) + natDegreeBound Ω S).support,
       ∑ i, algebraMap L Ω (l1 i) * placeInlIdentity.inlIdentity S P i ≠ 0 := fun P hP => by
-    have := hzf P l1 (hl1Impl _ (Finset.mem_union_right _ (Finset.mem_image_of_mem valuationSubringValuation hP)))
+    have := hzf P l1 (hl1Impl _ (Finset.mem_union_right _ (Finset.mem_image_of_mem argumentInProof_521 hP)))
     simpa only [smul_eq_mul] using this
   have hBinaryPolynomialIdentity := hV1 argumentInProof_136 hP2
   have hp2 := (hA3 (placeInlIdentity.inlIdentity S argumentInProof_136) l1 hBinaryPolynomialIdentity).1

@@ -52,7 +52,7 @@ namespace Arithmetic.Parshin.CanonicalClassInequality
 
 theorem toLexIdentity (k : SchemeBranchSmoothCurveIntegralData) (prodEqZero : UnderRingsCentreRedData) (mvPolynomialInProof_9 : SubElimCondition.CharZeroIntermediateFieldCondition_10) : SubringOrderExponentTestData.CramerGeneratesSolutionsGlobalData :=
   have triImpl := spanRangeNorm k
-  have mapDomainEqDegree := preValueNonneg k prodEqZero
+  have argumentInProof_483 := preValueNonneg k prodEqZero
   have keep := spanCondition_4 k prodEqZero
   have can := pointsCondition_6 k prodEqZero
   have aMemB := unfoldCan k
@@ -62,10 +62,10 @@ theorem toLexIdentity (k : SchemeBranchSmoothCurveIntegralData) (prodEqZero : Un
     flags := meanInrGt k (meanSpanRange k (spanRangeDegree k)) (spanRangeFiniteDimensional k) (groundCondition_6 k prodEqZero triImpl), triImpl := triImpl
     projectiveVarieties_2 := meanHspan k prodEqZero, parInProof_14 := closedEffectiveForm k prodEqZero appIdentityMapInv
     thin := closedMatrixZMod k prodEqZero appIdentityMapInv (algebraMapToAlgebra_2 mvPolynomialInProof_9 charZeroCharZeroOfInjectiveAlgebra_8 spanIdentityAlgebraMap), flag := sndSum k prodEqZero appIdentityMapInv
-    parInProof_10 := closedShape k prodEqZero appIdentityMapInv, twist := mapDomainEqDegree, parInProof_5 := can, mean := pointsCondition_4 k prodEqZero
+    parInProof_10 := closedShape k prodEqZero appIdentityMapInv, twist := argumentInProof_483, parInProof_5 := can, mean := pointsCondition_4 k prodEqZero
     adapted := pointsCondition_3 k prodEqZero (pointsCondition_4 k prodEqZero), frames := modelPre_2 k prodEqZero (pointsCondition_4 k prodEqZero) (hTsubHTcard k prodEqZero)
-    parInProof_11 := spanCondition k prodEqZero (genTop k prodEqZero mapDomainEqDegree) keep, span := finiteDimensionalHspan k prodEqZero keep, ideal := spanCondition_3 k prodEqZero
-    parInProof_2 := spanCondition_2 k prodEqZero mapDomainEqDegree (finiteDimensionalHspan k prodEqZero keep) (spanCondition_3 k prodEqZero) (spanCondition_5 k prodEqZero), arithmeticCondition_134 := lamSubIff k prodEqZero can
+    parInProof_11 := spanCondition k prodEqZero (genTop k prodEqZero argumentInProof_483) keep, span := finiteDimensionalHspan k prodEqZero keep, ideal := spanCondition_3 k prodEqZero
+    parInProof_2 := spanCondition_2 k prodEqZero argumentInProof_483 (finiteDimensionalHspan k prodEqZero keep) (spanCondition_3 k prodEqZero) (spanCondition_5 k prodEqZero), arithmeticCondition_134 := lamSubIff k prodEqZero can
     zeros := ringsOver k prodEqZero, parInProof_15 := arithmeticCondition_34 k, exists_ext := hliftMulIdentity k prodEqZero, closure := isAlgClosedCharZero_2 k
     repIdentity_3 := familyLift k, parInProof_9 := valuationSubringSup k, bounded := adjoinSimpleGen k prodEqZero aMemB
     parInProof_6 := meanHd k prodEqZero aMemB, glue := domHmono k, elimExtend := familyMean k prodEqZero, idealIdentity_8 := hoverNeIff, aMemB := aMemB

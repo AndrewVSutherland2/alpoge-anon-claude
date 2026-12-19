@@ -83,7 +83,7 @@ theorem addSubgroupIdentity {L : Type} [Field L] [NumberField L] (z : MatrixRoot
     (P := fun b => pderiv b (Q b)) fun b hb => ⟨(hom b).pderiv, (hρ b (Finset.mem_filter.1 hb).2).2⟩
   obtain ⟨a, ha, c, hc, -⟩ := mulMemOfReal l
   obtain ⟨a₀, -, c₀, hc₀, zero⟩ := mulMemOfReal 0
-  have isOpenMemTarget := (inlIdentitySmulSmul mvPowerSeriesPderiv).neZeroExistsEtaleChartEq (inlIdentitySmulSmul h) he (d := d) (Q := Q) hc fun b hb => by
+  have argumentInProof_479 := (inlIdentitySmulSmul mvPowerSeriesPderiv).neZeroExistsEtaleChartEq (inlIdentitySmulSmul h) he (d := d) (Q := Q) hc fun b hb => by
     refine ⟨hom b, fun i hi => ?_, evalEqZero_121 mvPowerSeriesPderiv (hom b) (hρ b hb).1, evalEqZero_121 h (hom b) fun a => ?_, ?_⟩
     · rw [show Q b = rename (·.elim b e) (∑ m, C (z.i (ρ b m)) * ∏ j, X (m j)) by simp [Q]] at hi
       obtain ⟨_ | o, -, rfl⟩ := mem_vars_rename _ _ hi
@@ -100,7 +100,7 @@ theorem addSubgroupIdentity {L : Type} [Field L] [NumberField L] (z : MatrixRoot
       rw [← ha, ht, mvPolynomialIdentity_5 (hom b).pderiv] at this
       exact right_ne_zero_of_mul this
   exact (inlIdentitySmulSmul mvPowerSeriesPderiv).coverIdentity (inlIdentitySmulSmul h)
-    ((inlIdentitySmulSmul mvPowerSeriesPderiv).isIntegralGtPow_2 (inlIdentitySmulSmul h) isOpenMemTarget) ⟨c₀, by
+    ((inlIdentitySmulSmul mvPowerSeriesPderiv).isIntegralGtPow_2 (inlIdentitySmulSmul h) argumentInProof_479) ⟨c₀, by
       have origin (W : Matrix (Fin g) (Fin g) ℂ) : mapsToIdentity W 0 = 0 := by
         funext i
         simp [mapsToIdentity, ofRealIdentity, mulVec, dotProduct]

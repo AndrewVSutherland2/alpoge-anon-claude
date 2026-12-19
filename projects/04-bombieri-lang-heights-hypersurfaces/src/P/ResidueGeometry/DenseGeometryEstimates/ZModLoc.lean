@@ -134,7 +134,7 @@ theorem zModLoc_3 : PrimeNeZeroCondition_32 := by
     push_cast
     ring
   obtain ⟨mulMemOfReal, dimInProof⟩ := powLeBinEntropy hN hj hs.size.2.2
-  have isOpenMemTarget := distLeBinEntropy_2 (eqvSmul (eqvSubmodule (W := W)) l) (valuationIffComap.1 ((submoduleInProof_68 (W := W)).smul l)) hHVIdentity hValuationEqValuationIff hpr mulMemOfReal
+  have argumentInProof_479 := distLeBinEntropy_2 (eqvSmul (eqvSubmodule (W := W)) l) (valuationIffComap.1 ((submoduleInProof_68 (W := W)).smul l)) hHVIdentity hValuationEqValuationIff hpr mulMemOfReal
   rw [argumentInProof_159]
   linarith
 

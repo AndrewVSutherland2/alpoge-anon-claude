@@ -25,11 +25,11 @@ theorem cardLog_7 (hH : ZeroFreeHalfPlane.Field.GaloisPrimeEstimates.NeZeroMeasu
     obtain ⟨x₁, hx₁⟩ := hGamPrimitiveElementConstant c₁ le_rfl B
     obtain ⟨x₂, hx₂⟩ := hmainImpl c₀ le_rfl gam_2 argumentInProof_152 c₁ B
     refine ⟨max x₁ x₂, ?_⟩
-    intro x hx η hOneBound_22 hLe_52 K hK w _ sc h hS q _ hq1Impl hq2Impl N I detEqFromCols hN hI hAddBound_18 start num ψ hψ hnum finsuppSingle_54 hst hap D J
+    intro x hx η hOneBound_22 hLe_52 K hK w _ sc h hS q _ hq1Impl hq2Impl N I argumentInProof_458 hN hI hAddBound_18 start num ψ hψ hnum finsuppSingle_54 hst hap D J
       scInProof_7
     let subalgebraInProof : QuantitativeNeZeroStartScData L β₀ 12 a c₁ B :=
       { x := x, η := η, K := K, w := w, sc := sc, h := h, q := q, neZeroInProof := inferInstance, N := N, I := I,
-        detEqFromCols := detEqFromCols, start := start, num := num, ψ := ψ, D := D, J := J, hPowBound_8 := hOneBound_22, hLe_3 := hLe_52, valuationIdentityIdentity_5 := hK,
+        detEqFromCols := argumentInProof_458, start := start, num := num, ψ := ψ, D := D, J := J, hPowBound_8 := hOneBound_22, hLe_3 := hLe_52, valuationIdentityIdentity_5 := hK,
         scales := hS, hPowLeLog := hq1Impl, logBound_14 := hq2Impl, expBound_3 := hN, bMembership_3 := hI, hUnivLeX := hAddBound_18, hNumBound := hψ,
         num_le := hnum, ψ_zero := finsuppSingle_54, powBoundInProof_61 := hst, matrixInProof_15 := hap, hNeZeroGt := scInProof_7 }
     by_cases hI0 : I = 0

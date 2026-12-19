@@ -153,10 +153,10 @@ theorem matrixGt_7 (nlImpl : ValuationSubringVolumeCondition) {t : FrameMatrix D
   exact mul_le_mul (le_abs_self C) (pow_le_pow_left₀ (by positivity) (by nlinarith [norm_nonneg μ]) N) (by positivity) (abs_nonneg C)
 end
 
-theorem coeffIdentity_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (toAffinePoint : PrimeMatrixCondition) (pts : FamIsAlgClosedCondition) (subringCoefficientNormMap : ValuationSubringMvPolynomial_6) (vEqZero : MatrixIsHomogeneousCondition) (nlImpl : ValuationSubringVolumeCondition) (aut : SubfieldCountableCondition) : C2Impl := by
+theorem coeffIdentity_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (toAffinePoint : PrimeMatrixCondition) (argumentInProof_498 : FamIsAlgClosedCondition) (subringCoefficientNormMap : ValuationSubringMvPolynomial_6) (vEqZero : MatrixIsHomogeneousCondition) (nlImpl : ValuationSubringVolumeCondition) (aut : SubfieldCountableCondition) : C2Impl := by
   intro n g r 𝔲 D ρ T₀ μ₀ pb h₀ M c 𝒯 Γ G _ 𝒟 f hf
   classical
-  obtain ⟨p0, pt⟩ := pts n g r 𝔲 D ρ T₀ μ₀ pb h₀
+  obtain ⟨p0, pt⟩ := argumentInProof_498 n g r 𝔲 D ρ T₀ μ₀ pb h₀
   obtain ⟨-, B, t, -, subIsSymm, ht⟩ := vEqZero n g r 𝔲 D ρ T₀ μ₀ pb h₀
   obtain ⟨k, m, d, w⟩ := submoduleSubmodule a G 𝒟 hf
   obtain ⟨u, valuationSubringInProof_3, q, rfl⟩ := OptimalSubvarieties.JacobiForms.valuationSubringEqSupport w

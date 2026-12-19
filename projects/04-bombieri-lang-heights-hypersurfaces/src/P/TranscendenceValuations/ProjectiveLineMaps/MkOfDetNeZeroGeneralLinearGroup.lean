@@ -63,11 +63,11 @@ theorem mvPolynomialIInfNonnegMap : M3Impl → NumberFieldValuationCondition →
 
 theorem pairEqBase : hcoordEach := by
   intro K L _ _ σ σ' a b c e X hX hNeInProof h
-  obtain ⟨p, hp, q, hq, r, hr, natDegreeEqEval, pr, matrixInProof_4⟩ := two_lt_card.1 hX
+  obtain ⟨p, hp, q, hq, r, hr, argumentInProof_493, pr, matrixInProof_4⟩ := two_lt_card.1 hX
   have d : (!![q - r, -p * (q - r); q - p, -r * (q - p)] : Matrix (Fin 2) (Fin 2) K).det ≠ 0 := by
     rw [Matrix.det_fin_two_of, show (q - r) * (-r * (q - p)) - -p * (q - r) * (q - p) = (q - r) * (q - p) * (p - r) by
       ring]
-    exact mul_ne_zero (mul_ne_zero (sub_ne_zero.2 matrixInProof_4) (sub_ne_zero.2 natDegreeEqEval.symm)) (sub_ne_zero.2 pr)
+    exact mul_ne_zero (mul_ne_zero (sub_ne_zero.2 matrixInProof_4) (sub_ne_zero.2 argumentInProof_493.symm)) (sub_ne_zero.2 pr)
   refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ d, fun x hx t ht => ?_⟩
   have v0 : (Matrix.GeneralLinearGroup.mkOfDetNeZero _ d).1.mulVec ![x, 1] 0 = (x - p) * (q - r) := by
     simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; ring

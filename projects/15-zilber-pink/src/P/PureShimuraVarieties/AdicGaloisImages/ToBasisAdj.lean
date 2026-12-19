@@ -219,7 +219,7 @@ theorem aevalEqZero {J : Type} [Fintype J] (x : J → E) (hx : Submodule.span �
     simp only [LinearMap.sub_apply, End.mul_apply, p i, p j, map_smul, LinearMap.smul_apply] at this
     rw [injectiveNeSubmatrix _ _ (l j + l i) (by rw [add_smul, this, add_sub_cancel]), injectiveNeSubmatrix _ _ _ (p i), injectiveNeSubmatrix _ _ _ (p j), map_smul, map_smul,
       LinearMap.smul_apply, smul_smul, Complex.exp_add]
-  have totalDegreeIffEval : ∀ g, subgroupInProof_52 B M g → g.IsSymmetric → (∀ v, v ≠ 0 → 0 < (⟪v, g v⟫_ℂ).re) → ∃ h ∈ PpImpl B M σ, X (B h) = g := fun g G y z => by
+  have argumentInProof_518 : ∀ g, subgroupInProof_52 B M g → g.IsSymmetric → (∀ v, v ≠ 0 → 0 < (⟪v, g v⟫_ℂ).re) → ∃ h ∈ PpImpl B M σ, X (B h) = g := fun g G y z => by
     obtain ⟨b, ν, p⟩ := mulIdentity_75 y
     have n0 : ∀ i, 0 < ν i := fun i => by
       have := z _ (b.orthonormal.ne_zero i)
@@ -287,7 +287,7 @@ theorem aevalEqZero {J : Type} [Fintype J] (x : J → E) (hx : Submodule.span �
   rw [fderivGt _ p]
   refine addBound fun t => ?_
   obtain ⟨G', y', z'⟩ := up _ (Submodule.smul_mem _ t m)
-  obtain ⟨h, heightLeExp, e⟩ := totalDegreeIffEval (X (B r) * (X (B (t • q)) * X (B r))) (G.mul (G'.mul G)) (fun u v => by
+  obtain ⟨h, heightLeExp, e⟩ := argumentInProof_518 (X (B r) * (X (B (t • q)) * X (B r))) (G.mul (G'.mul G)) (fun u v => by
     simp only [End.mul_apply]; rw [y, y', y]) fun v k => by
       rw [End.mul_apply, End.mul_apply, ← y]
       exact z' _ fun o => by simpa [o] using z v k

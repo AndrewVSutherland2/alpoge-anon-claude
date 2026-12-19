@@ -58,7 +58,7 @@ theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_2 (hA : NumberFieldAlgebraMapCond
   have rat : ∀ i < N, IsRat d (liftInProof_7 θ v i) R B := fun i hi => by
     rw [liftInProof_7, dite_eq_left hi]
     exact hvImpl.g hA _
-  obtain ⟨w, hw, isOpenMemTarget, hMeanRat⟩ := mean _ N R B hN rat up (hR.trans (pow_le_pow_right₀ h1 (by omega))) hB
+  obtain ⟨w, hw, argumentInProof_479, hMeanRat⟩ := mean _ N R B hN rat up (hR.trans (pow_le_pow_right₀ h1 (by omega))) hB
   refine ⟨w, hw, ?_, (hMeanRat.depGt hPMembership_2).mono (by linarith) fun p ⟨h₁, h₂⟩ => ?_⟩
   · have : dist (spanToList (liftInProof_7 θ v) N) (projInProof S v) ≤ s.tiImpl c :=
       (sq_le_sq₀ dist_nonneg (pos c).le).1 (hθ.trans ((le_div_self (by positivity) (pos c) hOneBound_28).trans small))

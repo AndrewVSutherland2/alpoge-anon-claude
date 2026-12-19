@@ -16,7 +16,7 @@ theorem varArithmeticDep_6 : DepConditionHeightTransferCondition_2 := by
   intro varArithmetic liouvilleInProof liouvilleInProof_2 A d n ι _ _ K dep τ hstdImpl hshapeImpl
   obtain ⟨unfoldMeasure, unfoldMeasure_2, -, -, -, -, -, boxMeasureIdentity, derivationDetLaw, -⟩ := varArithmetic.var
   have bGt := liouvilleInProof K dep τ hstdImpl.num hshapeImpl
-  have residueEqZero := liouvilleInProof_2 K hstdImpl.num (toLexInProof K dep)
+  have argumentInProof_503 := liouvilleInProof_2 K hstdImpl.num (toLexInProof K dep)
   obtain ⟨hDepInl, I₁, -, hIndepEqMono⟩ := boxMeasureIdentity (∅ : Finset MixedAlphabetIndex) (logHeightLeFinrank_2 K dep ∘ Sum.inl)
   obtain ⟨hHdisjDep, I₂, hdisj, ratFunc_85⟩ := boxMeasureIdentity I₁ (logHeightLeFinrank_2 K dep ∘ Sum.inr)
   have hDepIdentity_8 := derivationDetLaw hDepInl (logHeightLeFinrank_2 K dep ∘ Sum.inl) 0 0 hHdisjDep (fun _ _ => 0) (logHeightLeFinrank_2 K dep ∘ Sum.inr)
@@ -55,10 +55,10 @@ theorem varArithmeticDep_6 : DepConditionHeightTransferCondition_2 := by
     hElimGt := elimInProof_171
     depFilter := hElimIdentity_9
     inlDep := hy₀
-    depInProof_9 := residueEqZero.ext Sum.inl _ _ _ _ _ _ _ Sum.inl_injective (fun _ _ => rfl) ha0 hy₀
+    depInProof_9 := argumentInProof_503.ext Sum.inl _ _ _ _ _ _ _ Sum.inl_injective (fun _ _ => rfl) ha0 hy₀
     toPDet := ⟨hFilterGt, hyp⟩
     depMatrix := fun ω => (hΘ ω).2.1
-    depInProof_16 := fun ω => residueEqZero.ext (algebraMapIdentity K dep τ) _ _ _ _ _ _ _ bGt.injectiveInProof_2 (bGt.hDepIdentity ω).1
+    depInProof_16 := fun ω => argumentInProof_503.ext (algebraMapIdentity K dep τ) _ _ _ _ _ _ _ bGt.injectiveInProof_2 (bGt.hDepIdentity ω).1
       (bGt.hDepIdentity ω).2 (hΘ ω).2.1 }⟩
 
 end Arithmetic.E.RuleSystemTransfer

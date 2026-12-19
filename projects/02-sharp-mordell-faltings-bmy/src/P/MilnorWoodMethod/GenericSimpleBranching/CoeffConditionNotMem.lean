@@ -37,12 +37,12 @@ theorem submoduleEqLinearMap (cl : CardInjectiveSupportMonomialPrimes) (hC : C.I
     exact Submodule.zero_mem _
   · exact Submodule.subset_span ⟨⟨j, hj⟩, rfl⟩
 
-theorem subalgebraEqTop_2 (cl : CardInjectiveSupportMonomialPrimes) (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (hC : C.IsAdmissibleImpl)
+theorem subalgebraEqTop_2 (cl : CardInjectiveSupportMonomialPrimes) (argumentInProof_466 : IsAdmissibleSubalgebraCondition) (hC : C.IsAdmissibleImpl)
     (e : Module.Basis {j : ℕ // j ∉ C.cardLeDistBound} ℂ C.ring) (he : ∀ j, (e j).1 = C.f j) (A' : Subalgebra ℂ C.ring) {δ : ℕ}
     (hδ : Module.rank ℂ (C.ring ⧸ Subalgebra.toSubmodule A') = δ) (hk : 0 < k) (hcomapInProof_2 : 2 * (g + δ) ≤ k) :
     Subalgebra.toSubmodule A' ⊔ Submodule.span ℂ (e '' ((Finset.range k).subtype (· ∉ C.cardLeDistBound))) = ⊤ := by
   refine eq_top_iff.2 fun y _ => ?_
-  obtain ⟨y', hy', a, h⟩ := polynomialIdentity_28 cl existsCastSubmatrix hC A' hδ hk hcomapInProof_2 y
+  obtain ⟨y', hy', a, h⟩ := polynomialIdentity_28 cl argumentInProof_466 hC A' hδ hk hcomapInProof_2 y
   have hy : y = y' + ∑ j, a j • subsetAdjoin_3 C j := Subtype.ext (by
     simpa only [Subalgebra.coe_add, AddSubmonoidClass.coe_finsetSum, smulDefSubalgebraEq, subsetAdjoin_3] using h)
   rw [hy]

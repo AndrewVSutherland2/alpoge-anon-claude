@@ -237,9 +237,9 @@ theorem integrableGtPowBound (auImpl : SiegelModularVarieties.F.SubfieldCountabl
     rwa [← q', ← map_mul, ← map_sub, map_mul (T.ρ g), show ∀ a a' b b' : T.R, a' * b' - a * b - (a' - a) * b' = a * (b' - b) from
       fun _ _ _ _ => by ring, map_mul, map_mul, (valuationIffCoeff v (powBoundInProof_77 s s1 n).1).2 z, one_mul] at this
   have z0 : (⟨_, r (I 0)⟩ : AlgebraicNumbersImpl) ≠ 0 := fun z => by simpa [show T.ev x _ = 0 from congrArg Subtype.val z] using valuationEqOne_133 h c u
-  have valuationSubringValuation := fun i t (k : t ∈ A) => m.fMembership_2 i t (l.le k)
+  have argumentInProof_521 := fun i t (k : t ∈ A) => m.fMembership_2 i t (l.le k)
   have eq := bijectiveKer auImpl hp h.existsMvPolynomialTotalDegree.1 (τ.comp (subgroupRingAut A).val) ((τ.comp (T.ρ g).toAlgHom).comp (subgroupRingAut A).val) (fun b =>
-    ⟨⟨_, valuationSubringValuation (I b.succ)⟩ - algebraMap AlgebraicNumbersImpl _ ⟨_, r (I b.succ)⟩, by
+    ⟨⟨_, argumentInProof_521 (I b.succ)⟩ - algebraMap AlgebraicNumbersImpl _ ⟨_, r (I b.succ)⟩, by
       simp only [map_sub, AlgHom.commutes]
       exact ⟨sub_eq_of_eq_add' (ty.2.2 b), sub_eq_of_eq_add' ((congrArg τ (m.fMembership_2 _ g a)).trans (ty.2.2 b))⟩⟩)
     (fun b => ⟨isAlgebraicMatrix_2 h c u ty r _, isAlgebraicMatrix_2 h c u ty r _⟩) fun ⟨b, t⟩ o o' => by
@@ -258,7 +258,7 @@ theorem integrableGtPowBound (auImpl : SiegelModularVarieties.F.SubfieldCountabl
       change subringInProof_5 V (τ (T.ρ g b) - τ b)
       rw [← e1, ← e g a, ← map_sub]
       refine (hvImpl _ fun d => by rw [map_sub, map_sub]; exact sub_mem (o' d) (o d)).2.1 (hom (T.gam b).natDegree b' ((subgroupRingAut A).sum_mem fun j _ =>
-        mul_mem (gamMembership_2 t j) (pow_mem ((subgroupRingAut A).smul_mem (valuationSubringValuation _) _) _)) (fun s y => ?_) (hvImpl _ o).1 (hvImpl _ o').1)
+        mul_mem (gamMembership_2 t j) (pow_mem ((subgroupRingAut A).smul_mem (argumentInProof_521 _) _) _)) (fun s y => ?_) (hvImpl _ o).1 (hvImpl _ o').1)
       simp only [b', map_sum, Finset.mul_sum]
       refine Finset.sum_congr rfl fun j q => ?_
       have := totalDegreeLeC (matrixGam b j) (diagonalIdentity (f := z) (j := 1) (fun s y => by simp [z, renameEqAeval]) ((T.gam b).natDegree - j)) s y

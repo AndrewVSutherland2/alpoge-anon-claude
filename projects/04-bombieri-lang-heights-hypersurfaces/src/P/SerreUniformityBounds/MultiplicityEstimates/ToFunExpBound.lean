@@ -16,8 +16,8 @@ theorem sumIdentity_645 {X : Type} (S : Submodule ℂ (X → ℂ)) [FiniteDimens
   have : Finite κ := hli.finite
   have := Fintype.ofFinite κ
   let e := Fintype.equivFin κ
-  let pts : Fin (Fintype.card κ) → X := a ∘ e.symm
-  let Φ : S →ₗ[ℂ] (Fin (Fintype.card κ) → ℂ) := LinearMap.pi fun j => ev (pts j)
+  let argumentInProof_498 : Fin (Fintype.card κ) → X := a ∘ e.symm
+  let Φ : S →ₗ[ℂ] (Fin (Fintype.card κ) → ℂ) := LinearMap.pi fun j => ev (argumentInProof_498 j)
   have hkerImpl : LinearMap.ker Φ = ⊥ := by
     rw [LinearMap.ker_eq_bot']
     intro F hF
@@ -28,15 +28,15 @@ theorem sumIdentity_645 {X : Type} (S : Submodule ℂ (X → ℂ)) [FiniteDimens
       | mem φ hφ =>
         obtain ⟨k, rfl⟩ := hφ
         have := congrFun hF (e k)
-        simpa [Φ, pts] using this
+        simpa [Φ, argumentInProof_498] using this
       | zero => simp
       | add _ _ _ _ h₁ h₂ => simp [h₁, h₂]
       | smul c _ _ h => simp [h]
     exact Subtype.ext (funext fun x => by simpa [ev] using hallImpl (ev x) (Submodule.subset_span ⟨x, rfl⟩))
   obtain ⟨L, hL⟩ := Φ.exists_leftInverse_of_injective hkerImpl
-  refine ⟨_, pts, fun j => (L (Pi.single j 1) : X → ℂ), fun j => (L _).2, fun F hF => ?_⟩
+  refine ⟨_, argumentInProof_498, fun j => (L (Pi.single j 1) : X → ℂ), fun j => (L _).2, fun F hF => ?_⟩
   have h₁ : (⟨F, hF⟩ : S) = L (Φ ⟨F, hF⟩) := (LinearMap.congr_fun hL _).symm
-  have h₂ : Φ ⟨F, hF⟩ = ∑ j, F (pts j) • Pi.single j 1 := by
+  have h₂ : Φ ⟨F, hF⟩ = ∑ j, F (argumentInProof_498 j) • Pi.single j 1 := by
     ext j
     simp [Φ, ev, Finset.sum_apply, Pi.single_apply]
   have h₃ := congrArg Subtype.val h₁

@@ -324,20 +324,20 @@ theorem aevalIdentity_5 {B : RenamedBlock} {x pointSubmodule : W.M.F} (hx : IsPo
     ∀ u, B.subringInProof_3 u → (L2Filtration.PairingsCancelOnSteps x (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) u ↔ conePairing u (B.top W) ≤ conePairing u x + conePairing u pointSubmodule) := by
   have ihInProof_2 := (RenamedBlock.topInProof (W := W) B).symm
   have toSubringInProof := (RenamedBlock.topInProof_3 hxc.2).symm
-  have topInProof : L2Filtration.IsOpposite x (box pointSubmodule (RenamedBlock.smulNegCoordinateFiltration W B)) := by
+  have argumentInProof_516 : L2Filtration.IsOpposite x (box pointSubmodule (RenamedBlock.smulNegCoordinateFiltration W B)) := by
     unfold L2Filtration.IsOpposite
     rw [← L2Filtration.IsOpposite.elimShiftEq ihInProof_2 (RenamedBlock.topInProof_3 hx.2).symm toSubringInProof, h]
     exact RenamedBlock.topInProof B
   have hSubringTopIdentity := (RenamedBlock.subringTop (W := W) B).2
-  refine ⟨topInProof, fun p hp => ?_, (subringIsClosed (X := W.M.F) B).1.box _ hxc.2 _ hSubringTopIdentity,
+  refine ⟨argumentInProof_516, fun p hp => ?_, (subringIsClosed (X := W.M.F) B).1.box _ hxc.2 _ hSubringTopIdentity,
     fun u hu => ?_⟩
   · have hoff : RenamedBlock.InvSmulStepsMemDisjointStepClosure W B p := IsFixedByStabilizer.existsMvPolynomialAeval (IsRenamingInvariant.aevalEqU hp fun _ => ())
       ⟨⟨∅, fun _ _ _ => rfl⟩, fun _ _ _ => rfl⟩
     rw [matrixIdentity, L2Filtration.IsOpposite.matrixBound ihInProof_2 toSubringInProof (RenamedBlock.lamInProof_4 hoff).symm, matrixIdentity p, matrixIdentity p]
     linarith [matrixEqZero_8 hxc.1 hxc.2 hoff, matrixEqZero_8 (RenamedBlock.topInProof_2 B).2 hSubringTopIdentity hoff]
   · have e := (L2Filtration.IsOpposite.sEqStep (RenamedBlock.topInProof B) u).1 (RenamedBlock.topInProof_3 hu)
-    have le := L2Filtration.IsOpposite.matrixNonpos topInProof u
-    rw [L2Filtration.IsOpposite.sEqStep topInProof]
+    have le := L2Filtration.IsOpposite.matrixNonpos argumentInProof_516 u
+    rw [L2Filtration.IsOpposite.sEqStep argumentInProof_516]
     rw [L2Filtration.IsOpposite.matrixBound ihInProof_2 toSubringInProof (RenamedBlock.topInProof_3 hu).symm] at le ⊢
     constructor <;> intro h <;> linarith
 

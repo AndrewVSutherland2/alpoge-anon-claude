@@ -92,9 +92,9 @@ theorem ackCondition_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
   have lv := intCard hM hd
   have addLePow_2 : subringInProof 6 g M := lv.mono (by norm_num) le_rfl
   have valuationLtOne := (go g M addLePow_2).good
-  have submoduleInProof_8 := b.extInProof_2 g (n + 1) M _ _ valuationLtOne
+  have argumentInProof_510 := b.extInProof_2 g (n + 1) M _ _ valuationLtOne
   obtain ⟨⟨finiteSet, md'⟩, -⟩ := b.conjInProof_5 g (n + 1) M _ _ valuationLtOne
-  obtain ⟨D₀, e, d1, d2⟩ := matrixGt_7 l.extInProof_3 submoduleInProof_8 md'
+  obtain ⟨D₀, e, d1, d2⟩ := matrixGt_7 l.extInProof_3 argumentInProof_510 md'
   obtain ⟨D⟩ := mu' g M addLePow_2 (n + 1) (subInProof_14 n) isSymmInProof_7
   have s1 := sp g M addLePow_2 _ _ D
   obtain ⟨P, hP⟩ := (l.extInProof_10 g (n + 1)).2.1
@@ -118,11 +118,11 @@ theorem ackCondition_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
     refine ⟨fun h Q x => x.2 _ h, fun h => by_contra fun x => ?_⟩
     obtain ⟨_, ⟨j, Q, q1Impl, -, rfl⟩, q2Impl, q3Impl⟩ := valueNeZero_41 ((closedIffMvPolynomial b valuationLtOne).1 c2).1 (addMembership_7 H (smImpl p hp) t) x
     exact q3Impl (h Q ⟨⟨j, q1Impl⟩, q2Impl⟩)
-  rintro δ Dg matrixInProof_38 h0 ⟨K, _, 𝒢, k1Impl, k2Impl, eVImpl⟩
+  rintro δ Dg argumentInProof_485 h0 ⟨K, _, 𝒢, k1Impl, k2Impl, eVImpl⟩
   have am : ∀ (x : elimAddCases g (n + 1) M → ℂ) β β', aeval x (monomial β (1 : K) - monomial β' 1) = 0 ↔ aevalEqZero x β = aevalEqZero x β' :=
     fun x β β' => by simp only [map_sub, aeval_monomial, map_one, one_mul, sub_eq_zero, aevalEqZero]
   have k3 : ∀ Q ∈ 𝒢 ∪ {Q | ∃ β β', DegreeAevalIdentityCondition g n M β β' ∧ Q = monomial β 1 - monomial β' 1},
-      (∃ j ≤ δ + n + 1, Q.IsHomogeneous j) ∧ ∀ m, Height.logHeight₁ (Q.coeff m) ≤ matrixInProof_38 * Module.finrank ℚ K := by
+      (∃ j ≤ δ + n + 1, Q.IsHomogeneous j) ∧ ∀ m, Height.logHeight₁ (Q.coeff m) ≤ argumentInProof_485 * Module.finrank ℚ K := by
     rintro Q (h | ⟨β, β', x, rfl⟩)
     · exact ⟨(k2Impl Q h).1.imp fun j y => ⟨by omega, y.2⟩, (k2Impl Q h).2⟩
     · refine ⟨⟨n + 1, by omega, (isHomogeneous_monomial _ x.1).sub (isHomogeneous_monomial _ x.2.1)⟩, fun m =>
@@ -131,17 +131,17 @@ theorem ackCondition_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
       simp only [coeff_sub, coeff_monomial]
       split_ifs <;> simp
   obtain ⟨ω, ⟨n1, n2Impl, -⟩, w1Impl, w2Impl, submoduleExpSym⟩ := matrixLeDim z lv D₀ e d1 d2 h0 k1Impl k3 (Z := up (upperLeftSiegelDomain g (n + 1)) D.θ mvPolynomialPolynomial_3 V) (by
-    rw [liftIdentity_7 H generalPositionGt l.extInProof_3 submoduleInProof_8 D (computableGtSub cVImpl)]
+    rw [liftIdentity_7 H generalPositionGt l.extInProof_3 argumentInProof_510 D (computableGtSub cVImpl)]
     refine Set.Subset.antisymm ?_ fun T h => ?_
     · rintro _ ⟨γ, a, _, ⟨p, hp, t, rfl⟩, rfl⟩
       have m := addMembership_7 H (smImpl p (computableGtSub cVImpl hp)) t
-      refine ⟨H.aevalMemO ((submoduleInProof_8.mem γ).1 a).1 m, fun Q h => ?_⟩
+      refine ⟨H.aevalMemO ((argumentInProof_510.mem γ).1 a).1 m, fun Q h => ?_⟩
       obtain ⟨j, -, y⟩ := (k3 Q h).1
-      refine aevalEqZero_26 y (((submoduleInProof_8.mem γ).1 a).2 _ m) ?_
+      refine aevalEqZero_26 y (((argumentInProof_510.mem γ).1 a).2 _ m) ?_
       rcases h with h | ⟨β, β', x, rfl⟩
       exacts [(eVImpl p (computableGtSub cVImpl hp) t).1 hp Q h, (am _ _ _).2 (x.2.2 p (computableGtSub cVImpl hp) t)]
-    · obtain ⟨p, hp, t, x⟩ := addIdentity_265 H generalPositionGt b.hB1 h.1 (submoduleInProof_8.off T h.1).2 fun β β' x => (am _ _ _).1 (h.2 _ (Or.inr ⟨β, β', x, rfl⟩))
-      obtain ⟨γ, a, y⟩ := submoduleInProof_8.sep _ (addMembership_7 H (smImpl p hp) t) T h.1 (x ▸ oneNeZeroOneSmul _)
+    · obtain ⟨p, hp, t, x⟩ := addIdentity_265 H generalPositionGt b.hB1 h.1 (argumentInProof_510.off T h.1).2 fun β β' x => (am _ _ _).1 (h.2 _ (Or.inr ⟨β, β', x, rfl⟩))
+      obtain ⟨γ, a, y⟩ := argumentInProof_510.sep _ (addMembership_7 H (smImpl p hp) t) T h.1 (x ▸ oneNeZeroOneSmul _)
       exact ⟨γ, a, _, ⟨p, (eVImpl p hp t).2 fun Q q => x ▸ h.2 Q (Or.inl q), t, rfl⟩, y⟩)
   rw [e2] at w1Impl w2Impl submoduleExpSym
   have of := fun W => addIdentity_336 G l k b valuationLtOne s1 topIdentity_2 c2 (W := W)
@@ -168,7 +168,7 @@ theorem ackCondition_3 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
     refine ⟨_, powBoundInProof_2 _ ⟨fun _ h => h.1, maxInProof.symm ▸ y1Impl.1.1⟩ (maxInProof.symm ▸ y1Impl), 𝔥, ω, n1, hRLeY, congrArg _ (Set.ext fun p =>
       and_congr_right fun hp => ?_)⟩
     rw [← st _ cS p hp 0, ← (((l.extInProof_3 g _).2.2 T y2.1).2.2.1 𝔥 y2).2]
-    refine ⟨fun ⟨γ, a, T', x, y⟩ => ⟨T', x, y ▸ ((submoduleInProof_8.mem γ).1 a).2 T' x.1⟩, fun ⟨T', x, y⟩ => ?_⟩
-    obtain ⟨γ, a, w⟩ := submoduleInProof_8.sep T' x.1 _ (addMembership_7 H (smImpl p hp) 0) y
+    refine ⟨fun ⟨γ, a, T', x, y⟩ => ⟨T', x, y ▸ ((argumentInProof_510.mem γ).1 a).2 T' x.1⟩, fun ⟨T', x, y⟩ => ?_⟩
+    obtain ⟨γ, a, w⟩ := argumentInProof_510.sep T' x.1 _ (addMembership_7 H (smImpl p hp) 0) y
     exact ⟨γ, a, T', x, w⟩
 end OptimalSubvarieties.JacobiForms

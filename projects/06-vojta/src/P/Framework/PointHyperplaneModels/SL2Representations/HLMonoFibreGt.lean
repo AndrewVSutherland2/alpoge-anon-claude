@@ -32,16 +32,16 @@ private theorem oneLtOut {L : OnePoint K → OneCoordFiltration M} (hL : OnePoin
   have one_lt : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
   have lim := (tendsto_pow_atTop_atTop_of_one_lt one_lt).const_div_atTop (3 / 2 * √M.mass)
   obtain ⟨j, hj⟩ := (lim.eventually_le_const hε).exists
-  obtain ⟨S, intermediateFieldAlgebraicNumbers, isOpenMemTarget⟩ := hL.stepLePow p ha j
-  exact (((stepInProof_19 p S).mono intermediateFieldAlgebraicNumbers).smulSmulMulInv j).approx fun s => (isOpenMemTarget s).trans hj
+  obtain ⟨S, intermediateFieldAlgebraicNumbers, argumentInProof_479⟩ := hL.stepLePow p ha j
+  exact (((stepInProof_19 p S).mono intermediateFieldAlgebraicNumbers).smulSmulMulInv j).approx fun s => (argumentInProof_479 s).trans hj
 
 private theorem hLMono (hM : M.mass = 1) {L : OnePoint K → OneCoordFiltration M} (hL : OnePointTopPlaceData p L) :
     OnePointFlagTheory.OnePointFibreZModFibreData p L {y | OnePointInftyCondition L y} := by
   refine .algebraMapIdentity_20 fun ε hε => ?_
-  obtain ⟨M', φ, hφ, L', hL', ha, isOpenMemTarget, comapBoundZeroLeOneLe⟩ := hL.existsSub_4 p hM hε
+  obtain ⟨M', φ, hφ, L', hL', ha, argumentInProof_479, comapBoundZeroLeOneLe⟩ := hL.existsSub_4 p hM hε
   have hConeIdentity_16 : OnePointFlagTheory.OnePointFibreZModFibreData p L' (FiniteMassSubmoduleSystem.mapFiltration φ hφ '' {y | OnePointInftyCondition L y}) :=
     (oneLtOut p hL' ha).mono (Set.forall_mem_image.2 comapBoundZeroLeOneLe)
-  exact (hConeIdentity_16.approx (L := fun v => FiniteMassSubmoduleSystem.mapFiltration φ hφ (L v)) isOpenMemTarget).appOnePoint_2
+  exact (hConeIdentity_16.approx (L := fun v => FiniteMassSubmoduleSystem.mapFiltration φ hφ (L v)) argumentInProof_479).appOnePoint_2
 
 theorem hLMonoFibreGt (hM : M.mass = 1) {L : OnePoint K → OneCoordFiltration M} (hL : OnePointTopPlaceData p L) (C : Finset (OnePoint (ZMod p)))
     (y : OnePoint K → OneCoordFiltration M) (hy : ∀ v ∈ C, OnePointInftyCondition L (y (onePointEmbedding p v))) (ω : OnePoint (ZMod p) → ℝ≥0)

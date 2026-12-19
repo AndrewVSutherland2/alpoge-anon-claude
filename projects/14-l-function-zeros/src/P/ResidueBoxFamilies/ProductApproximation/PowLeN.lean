@@ -96,17 +96,17 @@ theorem oneLtValuation {N X T : ℝ} (coefficientNormInProof : 1 ≤ T) (inlInr 
   have hX' : X ≤ T ^ (1 / 2000 : ℝ) := hX.trans (Real.rpow_le_rpow_of_exponent_le coefficientNormInProof (by norm_num))
   rw [e]; exact mul_le_mul hN hX' hClosedBallMembership (Real.rpow_nonneg h0.le _)
 
-theorem powBoundInProof_784 {N X h T logLeNatAbs : ℝ} (coefficientNormInProof : 1 ≤ T) (inlInr : 0 ≤ N) (hN : N ≤ T) (hClosedBallMembership : 0 ≤ X)
-    (hX : X * T * 10 ^ 20 ≤ h * T ^ 2) (hValueNonneg_53 : 0 ≤ logLeNatAbs) (hlg : T ^ 8 * logLeNatAbs * 10 ^ 12 ≤ h * T ^ 2) :
-    N * (X + T ^ 6 * logLeNatAbs) + T ^ 5 * logLeNatAbs ≤ h * T ^ 2 / 10 ^ 10 := by
+theorem powBoundInProof_784 {N X h T argumentInProof_481 : ℝ} (coefficientNormInProof : 1 ≤ T) (inlInr : 0 ≤ N) (hN : N ≤ T) (hClosedBallMembership : 0 ≤ X)
+    (hX : X * T * 10 ^ 20 ≤ h * T ^ 2) (hValueNonneg_53 : 0 ≤ argumentInProof_481) (hlg : T ^ 8 * argumentInProof_481 * 10 ^ 12 ≤ h * T ^ 2) :
+    N * (X + T ^ 6 * argumentInProof_481) + T ^ 5 * argumentInProof_481 ≤ h * T ^ 2 / 10 ^ 10 := by
   have h5 : T ^ 5 ≤ T ^ 8 := pow_le_pow_right₀ coefficientNormInProof (by norm_num)
   have h7 : T ^ 7 ≤ T ^ 8 := pow_le_pow_right₀ coefficientNormInProof (by norm_num)
   have e1 : N * X ≤ T * X := mul_le_mul_of_nonneg_right hN hClosedBallMembership
-  have e2 : N * (T ^ 6 * logLeNatAbs) ≤ T ^ 7 * logLeNatAbs := by
-    have : N * (T ^ 6 * logLeNatAbs) ≤ T * (T ^ 6 * logLeNatAbs) := mul_le_mul_of_nonneg_right hN (by positivity)
+  have e2 : N * (T ^ 6 * argumentInProof_481) ≤ T ^ 7 * argumentInProof_481 := by
+    have : N * (T ^ 6 * argumentInProof_481) ≤ T * (T ^ 6 * argumentInProof_481) := mul_le_mul_of_nonneg_right hN (by positivity)
     nlinarith
-  have e3Impl : T ^ 7 * logLeNatAbs ≤ T ^ 8 * logLeNatAbs := mul_le_mul_of_nonneg_right h7 hValueNonneg_53
-  have e4 : T ^ 5 * logLeNatAbs ≤ T ^ 8 * logLeNatAbs := mul_le_mul_of_nonneg_right h5 hValueNonneg_53
+  have e3Impl : T ^ 7 * argumentInProof_481 ≤ T ^ 8 * argumentInProof_481 := mul_le_mul_of_nonneg_right h7 hValueNonneg_53
+  have e4 : T ^ 5 * argumentInProof_481 ≤ T ^ 8 * argumentInProof_481 := mul_le_mul_of_nonneg_right h5 hValueNonneg_53
   nlinarith
 
 theorem sqrtLeAdd_7 {x : ℝ} (hx : 0 ≤ x) : Real.sqrt x ≤ x + 1 := by

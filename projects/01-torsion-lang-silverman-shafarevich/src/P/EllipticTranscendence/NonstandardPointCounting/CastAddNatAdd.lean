@@ -387,24 +387,24 @@ theorem tendstoFilter_3 : UnlikelyIntersections.F.TendstoFilterCondition_5 := by
 
 theorem cardInProof_39 : UnlikelyIntersections.F.TendstoFilterCondition_11 := by
   classical
-  intro α T hT S η hη hS evalEqFderiv hcov
-  have hex : ∀ m, ∃ B : Finset α, (∀ x ∈ S m, ∃ B' ∈ evalEqFderiv m, x ∈ B') → (S m).Nonempty →
-      B ∈ evalEqFderiv m ∧ (S m).card ≤ (evalEqFderiv m).card * (S m ∩ B).card := by
+  intro α T hT S η hη hS argumentInProof_463 hcov
+  have hex : ∀ m, ∃ B : Finset α, (∀ x ∈ S m, ∃ B' ∈ argumentInProof_463 m, x ∈ B') → (S m).Nonempty →
+      B ∈ argumentInProof_463 m ∧ (S m).card ≤ (argumentInProof_463 m).card * (S m ∩ B).card := by
     intro m
-    by_cases h1 : ∀ x ∈ S m, ∃ B' ∈ evalEqFderiv m, x ∈ B'
+    by_cases h1 : ∀ x ∈ S m, ∃ B' ∈ argumentInProof_463 m, x ∈ B'
     · by_cases h2 : (S m).Nonempty
-      · obtain ⟨B, hB, hc⟩ := FderivZeroOfNotDifferentiableAtTheory_3.isAlgebraicGt (S m) (evalEqFderiv m) h1 h2
+      · obtain ⟨B, hB, hc⟩ := FderivZeroOfNotDifferentiableAtTheory_3.isAlgebraicGt (S m) (argumentInProof_463 m) h1 h2
         exact ⟨B, fun _ _ => ⟨hB, hc⟩⟩
       · exact ⟨∅, fun _ h => absurd h h2⟩
     · exact ⟨∅, fun h => absurd h h1⟩
   choose FInProof hBf using hex
-  have key : ∀ᶠ m in filterInProof_5, FInProof m ∈ evalEqFderiv m ∧ T m ^ (η / 2) ≤ ((S m ∩ FInProof m).card : ℝ) := by
+  have key : ∀ᶠ m in filterInProof_5, FInProof m ∈ argumentInProof_463 m ∧ T m ^ (η / 2) ≤ ((S m ∩ FInProof m).card : ℝ) := by
     filter_upwards [hT.eventually_gt_atTop 0, hS, hcov] with m hm hValuationIdentity_2 hcmImpl
     obtain ⟨hB, hc⟩ := hBf m hcmImpl.2 (FderivZeroOfNotDifferentiableAtTheory_3.cardPosRpowPosOfPos hm hValuationIdentity_2)
     refine ⟨hB, FderivZeroOfNotDifferentiableAtTheory_3.powLeA_5 hm (Nat.cast_nonneg _) hcmImpl.1 ?_⟩
     calc T m ^ η ≤ ((S m).card : ℝ) := hValuationIdentity_2
-      _ ≤ (((evalEqFderiv m).card * (S m ∩ FInProof m).card : ℕ) : ℝ) := by exact_mod_cast hc
-      _ = ((evalEqFderiv m).card : ℝ) * ((S m ∩ FInProof m).card : ℝ) := by push_cast; ring
+      _ ≤ (((argumentInProof_463 m).card * (S m ∩ FInProof m).card : ℕ) : ℝ) := by exact_mod_cast hc
+      _ = ((argumentInProof_463 m).card : ℝ) * ((S m ∩ FInProof m).card : ℝ) := by push_cast; ring
   exact ⟨fun m => S m ∩ FInProof m, fun m => Finset.inter_subset_left,
     ⟨η / 2, half_pos hη, key.mono fun m hm => hm.2⟩,
     key.mono fun m hm => ⟨FInProof m, hm.1, Finset.inter_subset_right⟩⟩

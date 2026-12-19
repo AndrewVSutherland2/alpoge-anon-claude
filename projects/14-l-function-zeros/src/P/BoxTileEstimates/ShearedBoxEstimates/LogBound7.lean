@@ -189,7 +189,7 @@ theorem logBound_463 (hS : NeZeroMeasurableConditionCondition) (c₁ : ℕ) :
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h1
     push_cast at h1
     exact PowEqZeroIffSqrtNonnegTheory.divisorsImageLePow_4 coefficientNormInProof hIndepGt hEquivMapDomain hExpEqBy_9 hMatrixIdentity_3 hsh (by linarith) h1
-  have hbig := ClearValueLogLeSelfTheory.divisorsImageLePow_3 (dEqAdd := (D'.sumR : ℝ)) (divisorsImage := ∑ v, w.d.D (D'.z v)) (t := t) (S := S)
+  have hbig := ClearValueLogLeSelfTheory.divisorsImageLePow_3 (argumentInProof_457 := (D'.sumR : ℝ)) (divisorsImage := ∑ v, w.d.D (D'.z v)) (t := t) (S := S)
     hTBound_2 hIndepGt hEquivMapDomain flipApply hPowEqBy_695 hDivisorsImageNonneg numInProof_5 hΛ (by omega) htdef hSdef
   have hMvPolynomialIdentity_6 : existsLinearMapMkContinuous w D' sc.T + (logInProof_47 w D' sc.T + sc.G ^ 20 + 2000 * S * (2 * S / t)) =
       2 * (D'.sumR : ℝ) * (∑ v, w.d.D (D'.z v) + 2000 * (D'.sumR : ℝ) ^ 2 * (sc.T ^ 2 + Real.log (2 * D'.sumR))) +

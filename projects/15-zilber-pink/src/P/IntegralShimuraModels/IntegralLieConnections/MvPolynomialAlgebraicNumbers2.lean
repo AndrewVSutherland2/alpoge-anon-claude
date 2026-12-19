@@ -678,11 +678,11 @@ theorem hxSucc : SubgroupSubalgebraCondition_2 := by
   have hSymmetric : T.ι u ≠ 0 := valueNeZero_625 tendstoAtTop_26
   have hUEqTwo : T.ι u = T.ι (m.z (I 0)) * T.ι (m.J I) * T.ι (m.optionEquivLeftEqZero c') * ∏ f ∈ S, T.ι (SubringMvPolynomialCondition f) := by
     simp only [u, u', map_mul, map_prod]
-  let rangeEqTop : Set T.Ω := insert (T.ι (m.z (I 0)) ^ e / T.ι u)
+  let argumentInProof_499 : Set T.Ω := insert (T.ι (m.z (I 0)) ^ e / T.ι u)
     ((fun q => T.ι (algebraMap AlgebraicNumbersImpl T.R q)) '' (cs : Set AlgebraicNumbersImpl) ∪ Set.range fun i => T.ι (m.z i) / T.ι (m.z (I 0)))
-  let C : Subring T.Ω := Subring.closure rangeEqTop
+  let C : Subring T.Ω := Subring.closure argumentInProof_499
   let A : Subring T.F := C.comap T.φ
-  have hgr : rangeEqTop ⊆ T.φ.range := by
+  have hgr : argumentInProof_499 ⊆ T.φ.range := by
     intro y hy
     rcases hy with rfl | ⟨q, -, rfl⟩ | ⟨i, rfl⟩
     · exact (T.rangeIff _).2 ⟨e, _, u, by have h := matrixInProof_602 (m.z1Impl (I 0)) e; rwa [one_mul] at h, hdu, by rw [map_pow]⟩
@@ -796,7 +796,7 @@ theorem hxSucc : SubgroupSubalgebraCondition_2 := by
       linear_combination V * h - (d i V) * hVU
     rw [h2]
     exact A.mul_mem (A.neg_mem (A.mul_mem hAlgebraMapMemA hAlgebraMapMemA)) (((hBmem _).1 hPolynomialIdentity_2).2 i)
-  have hgB : rangeEqTop ⊆ (B.map T.φ : Set T.Ω) := by
+  have hgB : argumentInProof_499 ⊆ (B.map T.φ : Set T.Ω) := by
     intro y hy
     rcases hy with rfl | ⟨q, hq, rfl⟩ | ⟨l, rfl⟩
     · exact Subring.mem_map.2 ⟨V, hVBImpl, hV⟩

@@ -31,7 +31,7 @@ private theorem sumGt_18 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A}
     exacts [hP.1, hP.2 y hy]
 
 theorem varArithmeticHouse : DepConditionLiouvilleCondition := by
-  intro varArithmetic depCondition_8 evalEqZero_3 liouvilleInProof_8 liouvilleInProof_7 A d n ι _ _ K dep τ a hK hS V 𝒲 M epInProof_3 hsum hM hLamBound_6
+  intro varArithmetic depCondition_8 argumentInProof_464 liouvilleInProof_8 liouvilleInProof_7 A d n ι _ _ K dep τ a hK hS V 𝒲 M epInProof_3 hsum hM hLamBound_6
   obtain ⟨-, -, -, -, -, -, -, primesCondition_5, hAnd, -, hEx, univInvFun, -, hTypeInProof_11, -⟩ := varArithmetic.leAddRightGood
   have hμ : 0 ≤ K.μ := hK.valueNonneg_10
   have injectiveWord : ∀ x ∈ 𝒲, K.S.EvalGtNcardCondition (subalgebraMvPolynomial_2 x * (4 * K.μ)) fun P => P ≠ a.q ∧
@@ -49,7 +49,7 @@ theorem varArithmeticHouse : DepConditionLiouvilleCondition := by
   have hdvd := hTypeInProof_11 K.S M (K.Q * K.J) hM hLamBound_6
   have hNeInProof : K.S.EvalGtNcardCondition 1 fun P => P ≠ a.q :=
     ⟨{a.q}, by simp, fun P _ hP => by simpa using hP⟩
-  have hfam := (evalEqZero_3 K hK a.F a.F a.wittVector_4 1 a.hElimGt (fun α => (a.size α).2) (depCondition_8 K dep τ hK hS).card.2.2).1
+  have hfam := (argumentInProof_464 K hK a.F a.F a.wittVector_4 1 a.hElimGt (fun α => (a.size α).2) (depCondition_8 K dep τ hK hS).card.2.2).1
   obtain ⟨P, hPW, ⟨⟨hMemCons, hPowBound_76⟩, realInProof_31⟩, E, hE⟩ :=
     hEx K.S _ _ (hAnd K.S _ _ _ _ (hAnd K.S _ _ _ _ (hAnd K.S _ _ _ _ hallImpl hdvd) hNeInProof) hfam) (hK.xLtCard (by
       have h1 : ((𝒲.map subalgebraMvPolynomial_2).sum : ℝ) * (4 * K.μ) ≤ K.Q * (4 * K.μ) :=

@@ -81,14 +81,14 @@ theorem distLePow_14 {x : ι → M.F} {x₀ : M.F} {c₀ : K} {χ mvPolynomialIn
     (supportIdentity : ∀ i, conePairing (L.evalIdentity_14 (ν i) mvPolynomialInProof_1018) (x i) = 0) (matrixEvalIdentity_6 : conePairing (L.evalIdentity_14 c₀ mvPolynomialInProof_1018) x₀ = 0)
     (hε : 2 * (π * (2 * R * ((L.stepSub_2 χ).toReal + (L.stepSub_2 mvPolynomialInProof_1018).toReal))) ≤ ε ^ 2) :
     dist (L.evalIdentity_14 c₀ (χ ⊞₂ mvPolynomialInProof_1018)) (L.evalIdentity_14 c₀ χ ⊞₂ L.evalIdentity_14 c₀ mvPolynomialInProof_1018) ^ 2 ≤ 4 * m * β + ε ^ 2 := by
-  have isOpenMemTarget : ∀ c y, dist (L.evalIdentity_14 c χ) y ≤ β → conePairing (L.evalIdentity_14 c mvPolynomialInProof_1018) y = 0 →
+  have argumentInProof_479 : ∀ c y, dist (L.evalIdentity_14 c χ) y ≤ β → conePairing (L.evalIdentity_14 c mvPolynomialInProof_1018) y = 0 →
       |conePairing (L.evalIdentity_14 c χ) (L.evalIdentity_14 c mvPolynomialInProof_1018)| ≤ m * β := fun c y hy h => by
     have := matrixLeDist_2 (L.evalIdentity_14 c mvPolynomialInProof_1018) (L.evalIdentity_14 c χ) y
     rw [h, sub_zero, matrixIdentity, L.evalIdentityIdentity_11] at this
     exact this.trans (mul_le_mul hm hy dist_nonneg ((valueNonneg mvPolynomialInProof_1018).trans hm))
   have low := (Fintype.expect_const (-(m * β) - conePairing χ mvPolynomialInProof_1018)).symm.trans_le (Finset.expect_le_expect
-    fun i _ => sub_le_sub_right (abs_le.1 (isOpenMemTarget (ν i) (x i) (hx i) (supportIdentity i))).1 (conePairing χ mvPolynomialInProof_1018))
+    fun i _ => sub_le_sub_right (abs_le.1 (argumentInProof_479 (ν i) (x i) (hx i) (supportIdentity i))).1 (conePairing χ mvPolynomialInProof_1018))
   linarith [L.matrixLeToReal hν hR hχ stepCondition_30 fin hStepSubDistinct, L.distLeMatrix_7 c₀ χ mvPolynomialInProof_1018,
-    (abs_le.1 (isOpenMemTarget c₀ x₀ hx₀ matrixEvalIdentity_6)).2]
+    (abs_le.1 (argumentInProof_479 c₀ x₀ hx₀ matrixEvalIdentity_6)).2]
 
 end ArithmeticProofFramework.ResidueGeometry.InjInjectivePadicValNatData

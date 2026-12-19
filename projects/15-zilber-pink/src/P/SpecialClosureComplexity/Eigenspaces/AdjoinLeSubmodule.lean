@@ -171,7 +171,7 @@ theorem isCompactInProof_10 : IsCompact {v | ValuationSubringRelativeInequality 
   rw [e]
   exact (isCompact_closedBall (1 : FlipCondition n ℚ_[l]) _).inter_right (isClosedInProof_17.inter (intermediateFieldSubsetClosure.preimage (continuous_sub_right 1)))
 
-theorem mulVecLinLeNorm {b : ℝ} {a a' : MatrixMvPolynomialCondition n ℚ_[l]} (measureInProof_2 : a ∈ V) (ma' : a' ∈ V) (s : Lie.Sub L V) (b1Impl : 1 ≤ b) (sumLeMul : ‖a‖ ≤ 1)
+theorem mulVecLinLeNorm {b : ℝ} {a a' : MatrixMvPolynomialCondition n ℚ_[l]} (argumentInProof_487 : a ∈ V) (ma' : a' ∈ V) (s : Lie.Sub L V) (b1Impl : 1 ≤ b) (sumLeMul : ‖a‖ ≤ 1)
     (differentiableOnIdentity : ∀ x ∈ V ⊓ kroneckerMapEqTrace L a, V ⊓ kroneckerMapEqTrace L a ≤ kroneckerMapEqTrace L x) (dec : ∀ x ∈ V, ∃ z ∈ V, ‖z‖ ≤ b * ‖x‖ ∧ x - ad L ℚ_[l] a *ᵥ z ∈ kroneckerMapEqTrace L a)
     (smImpl : b ^ 4 * ‖a' - a‖ ≤ ‖(l : ℚ_[l])‖ ^ 3) :
     ∃ v, (ValuationSubringRelativeInequality L V v ∧ (V ⊓ kroneckerMapEqTrace L a).map v.mulVecLin = V ⊓ kroneckerMapEqTrace L a') ∧ ‖v - 1‖ ≤ b * ‖a' - a‖ := by
@@ -187,7 +187,7 @@ theorem mulVecLinLeNorm {b : ℝ} {a a' : MatrixMvPolynomialCondition n ℚ_[l]}
   have mulLeCast : ∀ k z x : MatrixMvPolynomialCondition n ℚ_[l], ‖k‖ ≤ b * δ → ‖z‖ ≤ b * ‖x‖ → ‖ad L ℚ_[l] k *ᵥ z‖ ≤ ‖(l : ℚ_[l])‖ * ‖x‖ := fun k z x h h' =>
     (mulLePow_8 k z).trans ((mul_le_mul h h' (norm_nonneg _) (by positivity)).trans (by
       rw [mul_left_comm, ← mul_assoc]; exact mul_le_mul_of_nonneg_right (q2Impl.trans addBound) (norm_nonneg _)))
-  obtain ⟨⟨v, k⟩, ⟨⟨hvImpl, natDegreeBound⟩, mulIdentity_16, mk⟩, aevalEqZero⟩ := (((isCompactInProof_10 (L := L) (V := V)).inter_right
+  obtain ⟨⟨v, k⟩, ⟨⟨hvImpl, natDegreeBound⟩, mulIdentity_16, mk⟩, argumentInProof_447⟩ := (((isCompactInProof_10 (L := L) (V := V)).inter_right
     (Metric.isClosed_closedBall (x := 1) (ε := b * δ))).prod ((isCompact_closedBall (0 : MatrixMvPolynomialCondition n ℚ_[l]) (b * δ)).inter_right
     (V ⊓ kroneckerMapEqTrace L a).closed_of_finiteDimensional)).exists_isMinOn
     ⟨(1, 0), ⟨normIffNoncommRing, Metric.mem_closedBall_self (by positivity)⟩, Metric.mem_closedBall_self (by positivity), zero_mem _⟩
@@ -200,9 +200,9 @@ theorem mulVecLinLeNorm {b : ℝ} {a a' : MatrixMvPolynomialCondition n ℚ_[l]}
   obtain ⟨y, my, eyImpl⟩ := mvPolynomialInProof_9.ge ma'
   replace eyImpl : v *ᵥ y = a' := eyImpl
   obtain ⟨x, hx⟩ : ∃ x, x = y - (a + k) := ⟨_, rfl⟩
-  have valuationBound : x ∈ V := hx ▸ sub_mem my (add_mem measureInProof_2 mk.1)
+  have valuationBound : x ∈ V := hx ▸ sub_mem my (add_mem argumentInProof_487 mk.1)
   have pairIdentity : ‖x‖ ≤ ‖a' - v *ᵥ (a + k)‖ := by rw [← eyImpl, ← mulVec_sub, ← hx]; exact normBoundInProof_72 hvImpl x
-  have casesZero : ‖x‖ ≤ δ := pairIdentity.trans ((aevalEqZero (a := (1, 0)) ⟨⟨normIffNoncommRing, Metric.mem_closedBall_self (by positivity)⟩,
+  have casesZero : ‖x‖ ≤ δ := pairIdentity.trans ((argumentInProof_447 (a := (1, 0)) ⟨⟨normIffNoncommRing, Metric.mem_closedBall_self (by positivity)⟩,
     Metric.mem_closedBall_self (by positivity), zero_mem _⟩).trans_eq (by simp [hδ]))
   obtain ⟨z, idealMvPolynomial, nz, cardBound_4⟩ := dec x valuationBound
   have hCover : ‖z‖ ≤ b * δ := nz.trans (mul_le_mul_of_nonneg_left casesZero (by positivity))
@@ -210,10 +210,10 @@ theorem mulVecLinLeNorm {b : ℝ} {a a' : MatrixMvPolynomialCondition n ℚ_[l]}
   have hNormEqHk : ‖k'‖ ≤ b * δ := hk' ▸ addLeMax_4 mulIdentity_16 (submatrixIdentity_3 (casesZero.trans (le_mul_of_one_le_left δ0 b1Impl)) ((normBoundInProof_3 ((addGt_3 a).trans sumLeMul) z).trans hCover))
   obtain ⟨hE, contDiffAtInProof, r, cardInProof_2, finrankEqProd⟩ := expEqNorm (L := L) (neg_mem idealMvPolynomial) (by
     rw [norm_neg]; exact hCover.trans (q1Impl.trans (pow_le_pow_of_le_one p0.le p1.le (by norm_num))))
-  have x0 : x = 0 := xEqZero_37 (pairIdentity.trans ((aevalEqZero (a := (_, k')) ⟨⟨normIffNoncommRing_2 hvImpl hE, mem_closedBall_iff_norm.2 (by
+  have x0 : x = 0 := xEqZero_37 (pairIdentity.trans ((argumentInProof_447 (a := (_, k')) ⟨⟨normIffNoncommRing_2 hvImpl hE, mem_closedBall_iff_norm.2 (by
       rw [show ∀ u, v * u - 1 = v * (u - 1) + (v - 1) from fun u => by noncomm_ring]
       exact addLeMax_4 ((nlImpl normedFieldEqNorm _).trans (contDiffAtInProof.trans ((norm_neg z).trans_le hCover))) natDegreeBound)⟩, mem_closedBall_zero_iff.2 hNormEqHk,
-      hk' ▸ add_mem mk ⟨sub_mem valuationBound (s a measureInProof_2 z idealMvPolynomial), cardBound_4⟩⟩).trans (by
+      hk' ▸ add_mem mk ⟨sub_mem valuationBound (s a argumentInProof_487 z idealMvPolynomial), cardBound_4⟩⟩).trans (by
     have e : y - (1 + ad L ℚ_[l] (-z) + r) *ᵥ (a + k') = -(ad L ℚ_[l] k' *ᵥ z) - r *ᵥ (a + k') := by
       rw [add_mulVec, add_mulVec, one_mulVec, matrixMapNegEq, neg_mulVec, ← mulVecDotProductEq, addIdentity_2, add_mulVec, eq_add_of_sub_eq hx.symm]
       nth_rw 1 [hk']
@@ -227,13 +227,13 @@ theorem mulVecLinLeNorm {b : ℝ} {a a' : MatrixMvPolynomialCondition n ℚ_[l]}
     rw [mul_left_comm, ← mul_assoc]
     exact (mul_le_mul_of_nonneg_right q2Impl (norm_nonneg _)).trans_eq (by ring)))) p1
   rw [x0, eq_comm, sub_eq_zero] at hx
-  have sqrtInProof_4 : y ∈ V ⊓ kroneckerMapEqTrace L a := hx ▸ add_mem ⟨measureInProof_2, valueEqZero_5 a⟩ mk
+  have sqrtInProof_4 : y ∈ V ⊓ kroneckerMapEqTrace L a := hx ▸ add_mem ⟨argumentInProof_487, valueEqZero_5 a⟩ mk
   have e1 : V ⊓ kroneckerMapEqTrace L a = V ⊓ kroneckerMapEqTrace L y := by
     refine Submodule.eq_of_le_of_finrank_le (le_inf inf_le_left (differentiableOnIdentity y sqrtInProof_4)) ?_
     have h1 := Submodule.finrank_mono (subtypeIdentity_2 (S := V.map (ad L ℚ_[l] y).mulVecLin ⊔ V ⊓ kroneckerMapEqTrace L a) (V := V)
       (sup_le (by rintro _ ⟨w, m, rfl⟩; exact s y my w m) inf_le_left) p1 fun w m => by
         obtain ⟨z, idealMvPolynomial, nz, kw⟩ := dec w m
-        refine ⟨_, Submodule.add_mem_sup ⟨z, idealMvPolynomial, rfl⟩ ⟨sub_mem m (s a measureInProof_2 z idealMvPolynomial), kw⟩, ?_⟩
+        refine ⟨_, Submodule.add_mem_sup ⟨z, idealMvPolynomial, rfl⟩ ⟨sub_mem m (s a argumentInProof_487 z idealMvPolynomial), kw⟩, ?_⟩
         rw [mulVecLin_apply, Lie.colIdentity, hx, addIdentity_2, add_mulVec, show ∀ p q : MatrixMvPolynomialCondition n ℚ_[l], w - (p + q + (w - p)) = -q from fun p q => by abel,
           norm_neg]
         exact mulLeCast _ _ _ mulIdentity_16 nz)
@@ -248,7 +248,7 @@ theorem mulVecLinLeNorm {b : ℝ} {a a' : MatrixMvPolynomialCondition n ℚ_[l]}
     rw [mulVecLin_apply, hvImpl.1.colIdentity, eyImpl]
     exact norm_eq_zero.2 m.2
 
-theorem measureMa : LieSubCondition_2 := fun _ _ _ _ _ _ _ _ measureInProof_2 _ ma' s b1Impl sumLeMul differentiableOnIdentity dec smImpl => (mulVecLinLeNorm measureInProof_2 ma' s b1Impl sumLeMul differentiableOnIdentity dec smImpl).imp fun _ => And.left
+theorem measureMa : LieSubCondition_2 := fun _ _ _ _ _ _ _ _ argumentInProof_487 _ ma' s b1Impl sumLeMul differentiableOnIdentity dec smImpl => (mulVecLinLeNorm argumentInProof_487 ma' s b1Impl sumLeMul differentiableOnIdentity dec smImpl).imp fun _ => And.left
 
 theorem evalMemCard {R : Type} [Ring R] (S : Subring R) {A : R} (h : A ∈ S) (g : Polynomial ℤ) : Polynomial.aeval A g ∈ S :=
   Algebra.adjoin_le (S := subalgebraOfSubring S) (Set.singleton_subset_iff.2 h) (Polynomial.aeval_mem_adjoin_singleton ℤ A)
@@ -338,7 +338,7 @@ theorem submodulePderivGt : DiagonalFMembershipSubalgebra := by
   have addBound : ‖(l : ℚ_[l])‖ ^ 3 < 1 := pow_lt_one₀ p0.le residueIffSub (by norm_num)
   obtain ⟨Q, hMulLeQ, eQImpl, mQ⟩ := qMemS submoduleInProof_36
   have sQ : ∀ x ∈ V, Q *ᵥ x ∈ V := mQ (adjoinLeSubmodule V) (normalizerIffMul.1 sumLeMul)
-  have countableAlgebraicNumbers : ad L ℚ_[l] a * Q = Q * ad L ℚ_[l] a := mQ (Subalgebra.centralizer _ {ad L ℚ_[l] a})
+  have argumentInProof_456 : ad L ℚ_[l] a * Q = Q * ad L ℚ_[l] a := mQ (Subalgebra.centralizer _ {ad L ℚ_[l] a})
     (fun _ m => Set.mem_singleton_iff.1 m ▸ rfl) _ rfl
   have ePImpl : ∀ x, (1 - ad L ℚ_[l] a * Q) *ᵥ x = x - ad L ℚ_[l] a *ᵥ Q *ᵥ x := fun x => by rw [sub_mulVec, one_mulVec, mulVec_mulVec]
   have endInProof_4 : ∀ x ∈ V, x - ad L ℚ_[l] a *ᵥ Q *ᵥ x ∈ V ⊓ kroneckerMapEqTrace L a := fun x m =>
@@ -346,7 +346,7 @@ theorem submodulePderivGt : DiagonalFMembershipSubalgebra := by
   have evalMemMul : ∀ x ∈ T', ‖ad L ℚ_[l] a *ᵥ Q *ᵥ x‖ ≤ ‖(l : ℚ_[l])‖ ^ 3 * ‖x‖ := fun x m => by
     obtain ⟨x₀, m₀, d⟩ := pderivGt x (le m)
     have e : ad L ℚ_[l] a *ᵥ Q *ᵥ x = Q *ᵥ ad L ℚ_[l] a *ᵥ (x - x₀) := by
-      rw [mulVec_sub, iffAndCongrLeftMulVecMulVec.1 m₀.2, sub_zero, mulVec_mulVec, mulVec_mulVec, countableAlgebraicNumbers]
+      rw [mulVec_sub, iffAndCongrLeftMulVecMulVec.1 m₀.2, sub_zero, mulVec_mulVec, mulVec_mulVec, argumentInProof_456]
     have d' := (normBoundInProof_12 (g - g') x).trans (mul_le_mul_of_nonneg_right ((normIff (by positivity)).1 gg) (norm_nonneg _))
     rw [sub_mulVec, (hT x m).1] at d'
     rw [e]

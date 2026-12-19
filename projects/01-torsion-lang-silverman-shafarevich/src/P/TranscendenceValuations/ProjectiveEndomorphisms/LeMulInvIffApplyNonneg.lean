@@ -136,7 +136,7 @@ theorem valuationBound_39 (v : FinitePlace F) : ∃ l, v ((2 ^ g).factorial : �
 
 omit b e n in
 theorem matrixLoc (al : CharZeroFamCondition) (cd : MvPolynomialBoundedDegreeCondition_8) (subringInProof_18 : CharZeroFamCondition_2) : CharZeroNumberFieldCondition_2 := by
-  intro L F τ κ ι ι' B κ' _ _ _ _ _ _ _ _ _ _ g r y w z a b g₀ j u C evalEqZero_3 coeffIffRange differentiableOnGtEval a0 g0Impl matrixInProof_10 qjImpl loc fs
+  intro L F τ κ ι ι' B κ' _ _ _ _ _ _ _ _ _ _ g r y w z a b g₀ j u C argumentInProof_464 coeffIffRange differentiableOnGtEval a0 g0Impl matrixInProof_10 qjImpl loc fs
   have s0 : r * g + g + (g + g) + g ≤ T 1 g := le_trans (by nlinarith) (sq1Impl g)
   generalize hs : r * g + g + (g + g) = s at s0
   have valuationLtIsAlgebraic : g ≤ s := by omega
@@ -152,12 +152,12 @@ theorem matrixLoc (al : CharZeroFamCondition) (cd : MvPolynomialBoundedDegreeCon
       rintro x ⟨⟨p, q, a, b, n, e⟩, -⟩
       exact ⟨(p, q), ⟨a, b⟩, (eq_div_of_mul_eq n ((mul_comm _ _).trans e)).symm⟩))
       ((Set.encard_image_le (fun p : _ × _ => aeval w p.1 / aeval w p.2) _).trans (mvPolynomialLeCard (g := s) cd)))
-    have k1Impl : T 8 (s + card κ) ≤ T 10 g := sumIffAeval (le_trans (by have := evalEqZero_3.2.1; omega) s0)
+    have k1Impl : T 8 (s + card κ) ≤ T 10 g := sumIffAeval (le_trans (by have := argumentInProof_464.2.1; omega) s0)
     obtain ⟨O, o, k⟩ : ∃ O : ValuationSubring L, (∀ q : ℚ, (q : L) ∈ O) ∧ ∀ x, QuotOfSize s w x → 1 ≤ O.valuation x → δ ≤ f (z.val x) := by
       by_contra! n
-      obtain ⟨R, r1, r2, addBound⟩ := subringInProof_18 L τ {x | QuotOfSize s w x ∧ f (z.val x) < δ} (T 12 g) y (↑) ⟨evalEqZero_3.1, le_T_of_tower_bound 2 10
-        ((Le.subInProof_2 (le_T_of_le 10 (by have := evalEqZero_3.2.1; omega))).add (((Le.subInProof_2 k1Impl).mul (Le.subInProof_2 k1Impl)).lamInProof_2 c)), fun l =>
-        (al L τ κ s y w l ⟨evalEqZero_3.1, evalEqZero_3.2.1.trans valuationLtIsAlgebraic, fun l => (evalEqZero_3.2.2 l).imp fun _ h => ⟨h.1, boundedDegree_10 h.2.1 valuationLtIsAlgebraic, h.2.2⟩⟩ l.2.1).imp fun _ h =>
+      obtain ⟨R, r1, r2, addBound⟩ := subringInProof_18 L τ {x | QuotOfSize s w x ∧ f (z.val x) < δ} (T 12 g) y (↑) ⟨argumentInProof_464.1, le_T_of_tower_bound 2 10
+        ((Le.subInProof_2 (le_T_of_le 10 (by have := argumentInProof_464.2.1; omega))).add (((Le.subInProof_2 k1Impl).mul (Le.subInProof_2 k1Impl)).lamInProof_2 c)), fun l =>
+        (al L τ κ s y w l ⟨argumentInProof_464.1, argumentInProof_464.2.1.trans valuationLtIsAlgebraic, fun l => (argumentInProof_464.2.2 l).imp fun _ h => ⟨h.1, boundedDegree_10 h.2.1 valuationLtIsAlgebraic, h.2.2⟩⟩ l.2.1).imp fun _ h =>
           ⟨h.1, boundedDegree_10 h.2.1 (boxInProof ((T_mono le_rfl (Nat.le_add_right _ _)).trans k1Impl)), h.2.2⟩⟩
         fun O o => let ⟨x, p, q, t⟩ := n O o; ⟨⟨x, p, t⟩, q⟩
       obtain ⟨l, m⟩ := h _ R (fun l => z.val l.1) (boundedDegree_10 r1 (sumIffAeval le_rfl)) (submoduleAddSubmonoid.aevalIff (z := z) (by

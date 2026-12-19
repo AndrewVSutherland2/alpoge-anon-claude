@@ -36,13 +36,13 @@ theorem IsAsymptotic.topInProof_2 {Ξ hyInProof_2 x y : W.M.F} (powerSeriesCoeff
     (hk : ∀ p : W.M.F, IsRenamingInvariant p → L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 p ∧ conePairing Ξ p = 0) (t : ℝ≥0) : IsPolarToInvariants (x ⊞₂ t • Ξ) := fun p hp => by
   have pyImpl := evalIffSmul_2 powerSeriesCoeff_13 hy
   have comapBoundZeroLeOneLe : L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 (y ⊞₂ t • Ξ) := (powerSeriesCoeff_13.sEqStep _).2 (ConePairingsCancelAt.box powerSeriesCoeff_13 pyImpl ((matrixIdentitySmul powerSeriesCoeff_13).smul t))
-  have isOpenMemTarget : asymptoticDist Ξ (x ⊞₂ t • Ξ) (y ⊞₂ t • Ξ) = 0 := by
+  have argumentInProof_479 : asymptoticDist Ξ (x ⊞₂ t • Ξ) (y ⊞₂ t • Ξ) = 0 := by
     have lim := (tendstoGeDist_2 Ξ x y).comp (tendsto_atTop_mono (fun s => le_add_self (a := s) (b := t)) tendsto_id)
     rw [h] at lim
     refine tendsto_nhds_unique (tendstoGeDist_2 Ξ _ _) ?_
     simpa only [addIdentity_28, Function.comp_def] using lim
   have := matrixBound_28 (x := x ⊞₂ t • Ξ) powerSeriesCoeff_13 comapBoundZeroLeOneLe (hk p hp).1
-  rw [isOpenMemTarget, zero_mul, add_zero, matrixIdentity_1050 powerSeriesCoeff_13 pyImpl (evalIffSmul_2 powerSeriesCoeff_13 (hk p hp).1), (hk p hp).2, mul_zero,
+  rw [argumentInProof_479, zero_mul, add_zero, matrixIdentity_1050 powerSeriesCoeff_13 pyImpl (evalIffSmul_2 powerSeriesCoeff_13 (hk p hp).1), (hk p hp).2, mul_zero,
     add_zero] at this
   exact this.trans (hN p hp)
 
@@ -252,11 +252,11 @@ theorem matrixCondition_5 {a a' x : W.M.F} (h : L2Filtration.IsOpposite a a') (h
 theorem aevalIdentity_5 {B : RenamedBlock} {x pointSubmodule : W.M.F} (hx : IsPolarToInvariants x ∧ B.subringInProof_3 x) (hxc : IsPolarToInvariants pointSubmodule ∧ B.subringInProof_3 pointSubmodule) (h : x ⊞₂ pointSubmodule = B.top W) :
     L2Filtration.IsOpposite x (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) ∧ IsPolarToInvariants (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) ∧ B.subringInProof_3 (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) ∧
     ∀ u, B.subringInProof_3 u → (L2Filtration.PairingsCancelOnSteps x (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) u ↔ conePairing u (B.top W) ≤ conePairing u x + conePairing u pointSubmodule) := by
-  have topInProof : B.smulNegCoordinateFiltration W ⊞₂ B.top W = 0 := (boxMidIdentityEq _ _).trans B.topInProof
+  have argumentInProof_516 : B.smulNegCoordinateFiltration W ⊞₂ B.top W = 0 := (boxMidIdentityEq _ _).trans B.topInProof
   have par : ∀ u : W.M.F, B.subringInProof_3 u → ConePairingsCancelAt (B.smulNegCoordinateFiltration W) (B.top W) u := fun u hu =>
     (evalIffSmul_2 B.topInProof (RenamedBlock.topInProof_3 hu)).symm
   have valueEqZero_32 : L2Filtration.IsOpposite x (pointSubmodule ⊞₂ B.smulNegCoordinateFiltration W) := by
-    rw [L2Filtration.IsOpposite, ← ConePairingsCancelAt.elimInProof topInProof (par x hx.2) (par pointSubmodule hxc.2), h]
+    rw [L2Filtration.IsOpposite, ← ConePairingsCancelAt.elimInProof argumentInProof_516 (par x hx.2) (par pointSubmodule hxc.2), h]
     exact B.topInProof
   refine ⟨valueEqZero_32, ?_, (subringIsClosed B).1.box _ hxc.2 _ B.subringTop.2, fun u hu => ?_⟩
   · simpa using (matrixCondition_5 B.topInProof ⟨B.topInProof_2.1, B.subringTop.1.monoSubsetUnionLeft⟩ ⟨B.topInProof_2.2, B.subringTop.2.monoSubsetUnionLeft⟩ hxc.1
@@ -264,7 +264,7 @@ theorem aevalIdentity_5 {B : RenamedBlock} {x pointSubmodule : W.M.F} (hx : IsPo
   · have h₁ := matrixBound u x pointSubmodule
     have h₂ : conePairing u (B.smulNegCoordinateFiltration W) + conePairing u (B.top W) = 0 := par u hu
     rw [h] at h₁
-    rw [valueEqZero_32.sEqStep, ConePairingsCancelAt.matrixBound topInProof (par pointSubmodule hxc.2) (par u hu)]
+    rw [valueEqZero_32.sEqStep, ConePairingsCancelAt.matrixBound argumentInProof_516 (par pointSubmodule hxc.2) (par u hu)]
     constructor <;> intro <;> linarith
 
 theorem matrixCondition_4 (h : IndependentRanksMultiply PartitionPath.IsFinitelySupportedFiltration W.F) {x : W.M.F} (hx : x.firstMoment = 0) : IsPolarToInvariants x := fun p hp => by

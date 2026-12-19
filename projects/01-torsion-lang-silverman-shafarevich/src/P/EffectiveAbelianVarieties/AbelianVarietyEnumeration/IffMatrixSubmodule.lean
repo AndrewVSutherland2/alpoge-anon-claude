@@ -25,12 +25,12 @@ variable {n : Type} [Fintype n] {f : ZmultiplesCarrier n → ℝ} {m : ℝ} {t :
   (m0 : 0 < m)
 include pairIdentity even prodLeSum m0
 
-private theorem mBound_25 (mapsToIdentity : ∀ a, ∀ l ∈ submoduleInProof_19 n, f (a + l) = f a) (nine : ∀ b ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 9, f b ≤ m)
+private theorem mBound_25 (argumentInProof_484 : ∀ a, ∀ l ∈ submoduleInProof_19 n, f (a + l) = f a) (nine : ∀ b ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 9, f b ≤ m)
     (t₁ : t ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 9) (lamSubmodule : f (3 • t) = m) (a' : ZmultiplesCarrier n) : f a' ≤ m := by
   have up : ∀ {x}, x ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 3 → x ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 9 := fun h => ExistsMemIcoZpowMemISupOfDirectedTheory.maxBound (by decide) h
   classical
   obtain ⟨N, inlInr_2, o⟩ := nNeSubmodule a'
-  obtain ⟨a, a₁, a₂⟩ := ExistsMemIcoZpowMemISupOfDirectedTheory.valuationDistinct_3 (mul_ne_zero inlInr_2 (by decide : 9 ≠ 0)) mapsToIdentity
+  obtain ⟨a, a₁, a₂⟩ := ExistsMemIcoZpowMemISupOfDirectedTheory.valuationDistinct_3 (mul_ne_zero inlInr_2 (by decide : 9 ≠ 0)) argumentInProof_484
   refine (a₂ a' (ExistsMemIcoZpowMemISupOfDirectedTheory.maxBound (dvd_mul_right _ _) o)).trans ?_
   obtain ⟨β, b₁, b₂⟩ := prodLeSum a (-a) a a a (3 • t) (a + t) (by module)
   have w : ∀ {x}, x ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 9 → x ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n (N * 9) := fun h => ExistsMemIcoZpowMemISupOfDirectedTheory.maxBound (dvd_mul_left _ _) h
@@ -72,17 +72,17 @@ private theorem mulLePow_31 (le : ∀ a, f a ≤ m) (top : ∀ b ∈ ExistsMemIc
   refine le_of_mul_le_mul_right (a := m) ?_ m0
   linarith
 
-private theorem addEqM_2 {j : ℕ} (mapsToIdentity : ∀ a, ∀ l ∈ submoduleInProof_19 n, f (a + l) = f a)
+private theorem addEqM_2 {j : ℕ} (argumentInProof_484 : ∀ a, ∀ l ∈ submoduleInProof_19 n, f (a + l) = f a)
     (low : ∀ a, ∃ x, 3 ^ j • x ∈ submoduleInProof_19 n ∧ f (a + x) ≠ 0) (nine : ∀ b ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 9, f b ≤ m)
     (top : ∀ b ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 9, ∃ c, c - b ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 3 ∧ f c = m) (a : ZmultiplesCarrier n) :
     f a ≤ m ∧ ∃ b ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 3, f (a + b) = m := by
   obtain ⟨u, u₁, lamSubmodule⟩ := top 0 (zero_mem _)
   obtain ⟨t, t₁, rfl⟩ : ∃ t ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 9, 3 • t = u :=
     ⟨_, (ExistsMemIcoZpowMemISupOfDirectedTheory.mulMembership_35 three_ne_zero (sub_zero u ▸ u₁ : u ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 3) :), by module⟩
-  have le := mBound_25 pairIdentity even prodLeSum m0 mapsToIdentity nine t₁ lamSubmodule
+  have le := mBound_25 pairIdentity even prodLeSum m0 argumentInProof_484 nine t₁ lamSubmodule
   have step := expPos_8 pairIdentity even prodLeSum m0 le lamSubmodule
   choose B B₁ B₂ using fun a => ExistsMemIcoZpowMemISupOfDirectedTheory.valuationDistinct_3 (n := n) (by decide : 9 ≠ 0) (g := fun b => f (a + b))
-    fun b l hl => by rw [← add_assoc, mapsToIdentity _ l hl]
+    fun b l hl => by rw [← add_assoc, argumentInProof_484 _ l hl]
   have valuationBound : ∀ a x, x - a ∈ ExistsMemIcoZpowMemISupOfDirectedTheory.T n 9 → f x ≤ f (a + B a) := fun a x h => by simpa using B₂ a _ h
   have triple := fun a => mulLePow_31 pairIdentity even prodLeSum m0 le top (valuationBound a) (B₁ (3 • a))
   have deep : ∀ i a, 3 ^ i • a ∈ submoduleInProof_19 n → m ≤ f (a + B a) := fun i => by
@@ -128,10 +128,10 @@ private theorem addIffSubmodule {b b' : toLexInProof (Fin g) 9} :
 omit [NumberField L] in
 theorem iffMatrixSubmodule (t : p ≠ 3) : (∃ a₀, SubmoduleCondition_3 ι X.θ a₀) ↔ ToLexCondition ι fun c => X.θ (natDegreeEqEval c) := by
   have h := ringHomOneNeZeroGt (X.avImpl.matrixInProof_21 3 (by decide)) ι
-  have mapsToIdentity : ∀ a, ∀ l ∈ submoduleInProof_19 (Fin g), ‖ι (X.θ (a + l))‖ = ‖ι (X.θ a)‖ := fun a l hl => by
+  have argumentInProof_484 : ∀ a, ∀ l ∈ submoduleInProof_19 (Fin g), ‖ι (X.θ (a + l))‖ = ‖ι (X.θ a)‖ := fun a l hl => by
     rw [h.mapsToIdentity a l hl, norm_mul, ExistsMemIcoZpowMemISupOfDirectedTheory.normEqOne_12 h, one_mul]
   have red : ∀ x, 9 • x ∈ submoduleInProof_19 (Fin g) → ∃ d : toLexInProof (Fin g) 9, x - natDegreeEqEval d ∈ submoduleInProof_19 (Fin g) ∧ ‖ι (X.θ x)‖ = ‖ι (X.θ (natDegreeEqEval d))‖ :=
-    fun x o => (NatCastPosMemZmultiplesIffTheory.subMembership_4 (by decide) o).imp fun d l => ⟨l, by rw [← mapsToIdentity (natDegreeEqEval d) _ l, add_sub_cancel]⟩
+    fun x o => (NatCastPosMemZmultiplesIffTheory.subMembership_4 (by decide) o).imp fun d l => ⟨l, by rw [← argumentInProof_484 (natDegreeEqEval d) _ l, add_sub_cancel]⟩
   constructor
   · rintro ⟨a₀, z, m⟩ a b
     obtain ⟨β, b₁, b₂⟩ := (m (natDegreeEqEval b)).2
@@ -148,7 +148,7 @@ theorem iffMatrixSubmodule (t : p ≠ 3) : (∃ a₀, SubmoduleCondition_3 ι X.
   have m0 : 0 < ‖ι (X.θ (natDegreeEqEval c))‖ := (norm_pos_iff.2 ((_root_.map_ne_zero ι).2 d₀)).trans_le (hc d)
   obtain ⟨j, C, hj⟩ := mulNeZeroTwoNeZeroGt_2 X.minpolyIdentity.sg (r := 3) (by decide) e X.minpolyIdentity.polynomialMvPolynomial ι
   refine ⟨natDegreeEqEval c, fun z => by simp [z] at m0, addEqM_2 (f := fun a => ‖ι (X.θ a)‖) (j := j)
-    (fun _ => norm_nonneg _) (fun a => congrArg _ (h.even a)) (fun a b c d u v s o => ?_) m0 mapsToIdentity
+    (fun _ => norm_nonneg _) (fun a => congrArg _ (h.even a)) (fun a b c d u v s o => ?_) m0 argumentInProof_484
     (fun a => (hj a 0 (by simp)).imp fun _ o => ⟨o.1, norm_ne_zero_iff.2 o.2.1⟩)
     (fun b o => (red b o).elim fun d l => l.2.trans_le (hc d)) fun b o => ?_⟩
   · have := ExistsMemIcoZpowMemISupOfDirectedTheory.prodLeSum h three_ne_zero (padicAlgClEqOne fun d => t ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_three).1 d))

@@ -92,8 +92,8 @@ theorem redSubMembership (red : SubmoduleIsHomogeneousCondition) (auImpl : Subfi
   have ib := fun γ (g : γ ∈ D.subMembership 3) => (((lv D 3).1 γ⁻¹).1 (inv_mem g)).1
   have q : ∀ γ : memPts D.n, (matrixInProof_4 (algebraMapIffMul γ)).mulVec = arithmeticAction γ := fun γ => by
     rw [show matrixInProof_4 (algebraMapIffMul γ) = idealIdentity ℝ γ by ext; simp [matrixInProof_4, algebraMapIffMul]]; rfl
-  have mapDomainEqDegree := fun γ : D.subMembership 3 => mulVecLinArithmeticAction D D _ U y ((lv D 3).2 _ (ia γ)) h
-  choose 𝒞 f1 f2 f3Impl using fun p : memPts D.n × D.subMembership 3 => bp D M p.1 c _ _ M0 c0 (mapDomainEqDegree p.2).1
+  have argumentInProof_483 := fun γ : D.subMembership 3 => mulVecLinArithmeticAction D D _ U y ((lv D 3).2 _ (ia γ)) h
+  choose 𝒞 f1 f2 f3Impl using fun p : memPts D.n × D.subMembership 3 => bp D M p.1 c _ _ M0 c0 (argumentInProof_483 p.2).1
   have : NeZero M := ⟨M0.ne'⟩
   obtain ⟨T, T1, T2Impl, SpanBoundArithmeticActionCondition⟩ := Set.Finite.exists_subset_finite_image_eq
     (s := {p : memPts D.n × D.subMembership 3 | p.1 ∈ PP ∧ (arithmeticAction p.2.1 '' D.submoduleSubmodule U y ∩ {x | D.KillingFormToSubmoduleCondition p.1 c x}).Nonempty})
@@ -105,7 +105,7 @@ theorem redSubMembership (red : SubmoduleIsHomogeneousCondition) (auImpl : Subfi
     obtain ⟨p, hp, e⟩ := SpanBoundArithmeticActionCondition.ge ⟨(P, ⟨γ, g⟩), ⟨hP, _, ⟨x, hx, rfl⟩, r⟩, rfl⟩
     obtain ⟨rfl, e1, e2⟩ : p.1 = P ∧ arithmeticAction p.2.1 '' D.submoduleSubmodule U y = arithmeticAction γ '' D.submoduleSubmodule U y ∧ idealIdentity (ZMod M) p.2.1 = idealIdentity (ZMod M) γ := by
       simpa only [Prod.mk.injEq] using e
-    obtain ⟨a, ha, t, t0, x', m, tr⟩ := f2 p (arithmeticAction γ x) (by rw [← (mapDomainEqDegree p.2).2.1, q, e1]; exact ⟨x, hx, rfl⟩) r
+    obtain ⟨a, ha, t, t0, x', m, tr⟩ := f2 p (arithmeticAction γ x) (by rw [← (argumentInProof_483 p.2).2.1, q, e1]; exact ⟨x, hx, rfl⟩) r
     refine ⟨p.2.1⁻¹ * γ, ((lv D M).1 _).2 ⟨ia ⟨_, mul_mem (inv_mem p.2.2) g⟩, fun i j =>
       (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 ?_⟩, _,
       Set.mem_biUnion hp ⟨a, ha, rfl⟩, t, t0, _, ⟨x', m, rfl⟩, ?_⟩
@@ -119,7 +119,7 @@ theorem redSubMembership (red : SubmoduleIsHomogeneousCondition) (auImpl : Subfi
     refine ⟨?_, fun j => ?_, k, _, mvPolynomialInProof, ((subringInProof_501 D).2.2 _ k f (ib _ (inv_mem p.2.2))).2.1 M hf,
       idealInProof_40 auImpl cn subringInProof_501 _ (ib _ (inv_mem p.2.2)) l⟩
     · rintro _ ⟨x, hx, rfl⟩
-      obtain ⟨x', hx', rfl⟩ := (mapDomainEqDegree p.2).2.1.ge (b1Impl hx)
+      obtain ⟨x', hx', rfl⟩ := (argumentInProof_483 p.2).2.1.ge (b1Impl hx)
       rwa [q, arithmeticActionIdentity_4, inv_mul_cancel, arithmeticActionEqX_3]
     · obtain ⟨x, hx, e⟩ := b2Impl j
       have : zeroLocusGt ((arithmeticActionImage auImpl (ib _ p.2.2) a).N j) = idealIdentity ℚ p.2.1⁻¹ *ᵥ zeroLocusGt (a.N j) :=

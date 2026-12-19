@@ -89,25 +89,25 @@ theorem matrixEqMul_59 : ∀ j (T₀ : Fin j → Pt (g + r)), (∀ i, T₀ i ∈
 omit prodEqMul
 
 variable (x : LieCanonicalHeightsAddBoundGraphData) {B : SubmoduleFinAttributeCandData g} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {𝒯 : Finset (Finset κ)} {𝒮 : Finset (Finset (SiegelModularVarieties.toLexInProof g M))}
-  (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒮) (b : B.D.Base M θ 𝒯)
+  (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒮) (b : B.D.Base M θ 𝒯)
 include x
 omit m0 in
 theorem subsemiringDepMemOfEqOfMemMem {N γ δ} (u : baseVarInProof γ) (v : δ ∈ B.D.subMembership N) {p} (h : p ∈ B.X r) : valuationStrictBound γ δ p ∈ B.X r :=
   ⟨OptimalSubvarieties.arithmeticActionMembership a.G a.l u h.1, mvPolynomialInProof_2.arithmeticActionMembership x.lv v h.2⟩
-include submoduleInProof_8 b
+include argumentInProof_510 b
 omit m0 in
 theorem rangeWittVector {γ δ} (u : baseVarInProof γ) (v : δ ∈ B.D.subMembership 1) : SubInfinitePlaceBasicTagCases (B.X r) (isHomogeneousIdentity (SubmoduleFinAttributeCandData.intermediateFieldIdentity (co M) θ)) fun p z => p ∈ B.X r ∧ z = valuationStrictBound γ δ p := by
   have fwd : ∀ {γ δ}, baseVarInProof γ → δ ∈ B.D.subMembership 1 → ∀ f ∈ isHomogeneousIdentity (SubmoduleFinAttributeCandData.intermediateFieldIdentity (co M) θ), ∃ f' ∈ isHomogeneousIdentity (SubmoduleFinAttributeCandData.intermediateFieldIdentity (co M) θ), ∀ p ∈ B.X r,
       f p = 0 ↔ f' (valuationStrictBound γ δ p) = 0 := by
     rintro γ δ u v _ ⟨n, P, hP, -, rfl⟩
-    obtain ⟨e, e0, m⟩ := submoduleInProof_8.mono
+    obtain ⟨e, e0, m⟩ := argumentInProof_510.mono
     obtain ⟨π, ζ, h1, -, h3⟩ := m γ u
     obtain ⟨G, g1, g2⟩ := natDegreeNeEval x b v
     refine ⟨_, ⟨_, bind₁ (fun i => C (ζ i.1)⁻¹ * rename ((i.1.1, π i.1.1 i.1.2), ·) (G i.2)) P,
       hP.aeval _ fun i => (g1 i.2).rename_isHomogeneous.C_mul _, fun _ => trivial, rfl⟩, fun p w => ?_⟩
     obtain ⟨s, -, hs⟩ := h3 _ w.1
     have h : IdealIndRenameBindData (co M p.1) fun i => (ζ i)⁻¹ * co M (SiegelModularVarieties.arithmeticActionImpl γ.1 p.1) (i.1, π i.1 i.2) :=
-      ⟨s, fun z => OptimalSubvarieties.C.finsuppSupportedIUnionNe submoduleInProof_8 (OptimalSubvarieties.arithmeticActionMembership a.G a.l u w.1) (funext fun i => by simpa [z] using hs (i.1, (π i.1).symm i.2)),
+      ⟨s, fun z => OptimalSubvarieties.C.finsuppSupportedIUnionNe argumentInProof_510 (OptimalSubvarieties.arithmeticActionMembership a.G a.l u w.1) (funext fun i => by simpa [z] using hs (i.1, (π i.1).symm i.2)),
         funext fun i => by
           rw [inv_mul_eq_iff_eq_mul₀ fun z => by simpa [z, e0.ne'] using h1 i, hs, Pi.smul_apply, smul_eq_mul]; ring⟩
     refine (evalIff_9 hP (mulNeZeroMulMulMulCommMap h (g2 _ w.2))).symm.trans (Eq.congr_left ((OptimalSubvarieties.evalIdentity_8 _ _ _).trans
@@ -120,13 +120,13 @@ theorem rangeWittVector {γ δ} (u : baseVarInProof γ) (v : δ ∈ B.D.subMembe
     fun f h => (fwd u' (inv_mem v) f h).imp fun f' y => ⟨y.1, fun p z h => by rw [h.2, y.2 _ (subsemiringDepMemOfEqOfMemMem a x u v h.1), subringEqNorm a u δ h.1]⟩⟩
 theorem isRatInProof_3 {W : Set (B.P r)} (c : ClosedImpl (B.X r) (isHomogeneousIdentity (SubmoduleFinAttributeCandData.intermediateFieldIdentity (co M) θ)) W) :
     {Y | ∃ γ, baseVarInProof γ ∧ ∃ δ ∈ B.D.subMembership 1, Y = valuationStrictBound γ δ '' W}.Finite := by
-  obtain ⟨G, hG⟩ := submoduleInProof_8.fin
+  obtain ⟨G, hG⟩ := argumentInProof_510.fin
   have := ((x.idx B.D).1 M m0).2
   have s := (closedIffMvPolynomial.1 c).1
   have k : ∀ {γ γ' δ δ'}, baseVarInProof γ' → γ'⁻¹ * γ ∈ OptimalSubvarieties.subgroupInProof_5 g r M → δ'⁻¹ * δ ∈ B.D.subMembership M → valuationStrictBound γ δ '' W ⊆ valuationStrictBound γ' δ' '' W := by
     rintro γ γ' δ δ' u v w _ ⟨p, m, rfl⟩
     have o := subsemiringDepMemOfEqOfMemMem a x (OptimalSubvarieties.baseVarInProof_2 a.l v) w (s m)
-    exact ⟨_, qMemW c m o ((MixedShimura.NumberFieldLogHeightCondition_2.totalDegreeEqAeval_2 submoduleInProof_8 b (s m) o).2 ⟨_, v, _, w, p, rfl, rfl⟩), by
+    exact ⟨_, qMemW c m o ((MixedShimura.NumberFieldLogHeightCondition_2.totalDegreeEqAeval_2 argumentInProof_510 b (s m) o).2 ⟨_, v, _, w, p, rfl, rfl⟩), by
       rw [← mulIdentity_18 a (OptimalSubvarieties.baseVarInProof_2 a.l v) u _ _ (s m), mul_inv_cancel_left, mul_inv_cancel_left]⟩
   refine ((G.finite_toSet.prod (finite_univ (α := B.D.subMembership 1 ⧸ (B.D.subMembership M).subgroupOf (B.D.subMembership 1)))).image
     fun t => valuationStrictBound t.1 t.2.out.1 '' W).subset ?_
@@ -137,7 +137,7 @@ theorem isRatInProof_3 {W : Set (B.P r)} (c : ClosedImpl (B.X r) (isHomogeneousI
   have w2Impl := QuotientGroup.eq.1 w'.symm
   exact ⟨(γ', QuotientGroup.mk ⟨δ, v⟩), ⟨m, trivial⟩, (k u (by simpa using inv_mem w) w2Impl).antisymm (k u' w w1Impl)⟩
 
-omit m0 submoduleInProof_8 b
+omit m0 argumentInProof_510 b
 omit a x in
 theorem updateIdentity_19 {A ι : Type} {φ : A → ι → ℂ} {p : Fin j → A} {c : Fin j → ι} (h : ∏ i, φ (p i) (c i) ≠ 0) (i t) :
     totalDegreeEqAeval (fun (p : Fin j → A) (c : Fin j → ι) => ∏ i, φ (p i) (c i)) c p (update c i t) = totalDegreeEqAeval φ (c i) (p i) t := by

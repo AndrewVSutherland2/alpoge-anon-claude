@@ -17,7 +17,7 @@ theorem PrimesSubCondition.algebraicIndependentIdentity {N : ℕ} {L Ω F : Type
   rw [b, ← map_sub]
   exact valuationLtOne_8 ir g.2.1.2.1 m (by rw [map_sub, ← a]; exact i _ hc)
 theorem coneCondition_15 : RingsProductRootAdaptData → CharZeroIsHomogeneousCondition_2 → CharZeroInrBoundCondition → ConeCondition_2 → IdealIsSmoothCondition_2 → ValuationSubringIsDiscreteCondition_4 → NumberFieldIsAlgClosureCondition_3 := by
-  intro o existsCastSubmatrix _ ge isUnitDet_2 tt N n d K Ω R _ _ _ _ _ _ _ _ S I I' x x' O σ α β valuationLtOne relativeInequalityAtValuation f f' u i h k
+  intro o argumentInProof_466 _ ge isUnitDet_2 tt N n d K Ω R _ _ _ _ _ _ _ _ S I I' x x' O σ α β valuationLtOne relativeInequalityAtValuation f f' u i h k
   have : CharZero Ω := charZero_of_injective_algebraMap (algebraMap K Ω).injective
   rw [Nat.cast_mul, map_mul] at u
   have n1 := fun a : ℕ => (O.valuation_le_one_iff _).2 (natCast_mem O a)
@@ -43,7 +43,7 @@ theorem coneCondition_15 : RingsProductRootAdaptData → CharZeroIsHomogeneousCo
   obtain ⟨π, ir⟩ := IsDiscreteValuationRing.exists_irreducible (O.comap (algebraMap L Ω))
   obtain ⟨a1, a2, a3⟩ := transitionMapImpl o.sat o.field o.closure o.bGt hj O m smImpl one ty hz
   obtain ⟨b1Impl, b2Impl, b3Impl⟩ := transitionMapImpl o.sat o.field o.closure o.bGt hj O m' subgroupZMod_6 one' ty' hz'
-  obtain ⟨aevalLeMul, hGenField⟩ := PrimesSubCondition.generalTypeAdjoin o.gen o.field (valuationIdentitySatMap o.toCramerGeneratesSolutionsGlobalData o.toUniformBoundsValuationIffUniformData o.hMap_18) (integralAlgebraicClosureMap o.toCramerGeneratesSolutionsGlobalData o.toUniformBoundsValuationIffUniformData) existsCastSubmatrix m hMoveSmoothHypersurfaces (Function.ne_iff.2 ⟨l, one.trans_ne one_ne_zero⟩) a3
+  obtain ⟨aevalLeMul, hGenField⟩ := PrimesSubCondition.generalTypeAdjoin o.gen o.field (valuationIdentitySatMap o.toCramerGeneratesSolutionsGlobalData o.toUniformBoundsValuationIffUniformData o.hMap_18) (integralAlgebraicClosureMap o.toCramerGeneratesSolutionsGlobalData o.toUniformBoundsValuationIffUniformData) argumentInProof_466 m hMoveSmoothHypersurfaces (Function.ne_iff.2 ⟨l, one.trans_ne one_ne_zero⟩) a3
   obtain ⟨V, g⟩ := ge N n d L F _ π _ y natDegreeBound ir a1 a2 a3
   obtain ⟨V', g'⟩ := ge N n d L F _ π _ y' natDegreeBound ir b1Impl b2Impl b3Impl
   obtain rfl := isUnitDet_2 N n d L F _ π _ y natDegreeBound ir a1 a2 a3 d _ y' V V' b1Impl b2Impl b3Impl aevalLeMul hGenField g g'

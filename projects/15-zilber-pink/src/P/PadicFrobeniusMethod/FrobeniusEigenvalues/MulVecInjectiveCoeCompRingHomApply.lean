@@ -27,12 +27,12 @@ theorem logHeightBound (k : ℕ) : ∃ K : ℕ, ∀ S : Finset ℂ, S.card ≤ k
       have := congrArg (algebraMap ℤ ℚ) q
       rw [map_add, hw, hw, hw, ← smul_add, ← sub_eq_zero, ← smul_sub, ← map_add, ← map_sub] at this
       exact (smul_eq_zero.1 this).resolve_left (nonZeroDivisors.coe_ne_zero d))⟩⟩
-  refine ⟨fun b => if h : b ∈ S then V {t | y t.1 + y t.2.1 = y t.2.2} (e ⟨b, h⟩) else 0, fun b => ?_, fun a measureInProof_2 b submoduleInProof_8 c matrixInProof_8 => ?_⟩
+  refine ⟨fun b => if h : b ∈ S then V {t | y t.1 + y t.2.1 = y t.2.2} (e ⟨b, h⟩) else 0, fun b => ?_, fun a argumentInProof_487 b argumentInProof_510 c matrixInProof_8 => ?_⟩
   · beta_reduce
     split_ifs with h
     · exact mem_Icc.2 (abs_le.1 ((Int.abs_eq_natAbs _).trans_le (Int.ofNat_le.2 (hK ⟨(_, _), rfl⟩))))
     · exact zeroMembership_2
-  · simpa only [dif_pos measureInProof_2, dif_pos submoduleInProof_8, dif_pos matrixInProof_8, Set.mem_setOf_eq, hy] using this (e ⟨a, measureInProof_2⟩, e ⟨b, submoduleInProof_8⟩, e ⟨c, matrixInProof_8⟩)
+  · simpa only [dif_pos argumentInProof_487, dif_pos argumentInProof_510, dif_pos matrixInProof_8, Set.mem_setOf_eq, hy] using this (e ⟨a, argumentInProof_487⟩, e ⟨b, argumentInProof_510⟩, e ⟨c, matrixInProof_8⟩)
 variable (𝔱) in
 def diagonalFMembership (π : FlipCondition D.n ℚ) : Prop := (∀ z, π *ᵥ z ∈ 𝔱) ∧ (∀ z ∈ 𝔱, π *ᵥ z = z) ∧ ∀ t ∈ 𝔱, π * ad D.L ℚ t = ad D.L ℚ t * π
 theorem idealSpanIdentity_24 (wr : CharZeroCastCondition) (D : Dt) : ∃ c, ∀ 𝔱 x π, DetTopCondition_2 D 𝔱 x → diagonalFMembership 𝔱 π → ∃ h E, CastCharZeroIntegerData D.L c h E ∧ E 0 = idealSpan_3 ℂ π := by
@@ -92,16 +92,16 @@ theorem idealSpanIdentity_24 (wr : CharZeroCastCondition) (D : Dt) : ∃ c, ∀ 
   have d3 : ∀ b ∈ insert 0 T, ∀ v, idealSpan_3 ℂ A *ᵥ v = b • v → δ *ᵥ v = (w b : ℂ) • v := fun b u v e => by
     rw [← vIdentity_14 u e, mulVec_mulVec, d1 b u, smul_mulVec]
   obtain ⟨y, rfl⟩ := existsIsUnitTraceLinearMap D.mem (δ := δ) (h.ext (f := matrixInProof_14 D.L ℂ ∘ₗ toLin' δ)
-    (f' := (LinearMap.mulLeft ℂ δ - LinearMap.mulRight ℂ δ) ∘ₗ matrixInProof_14 D.L ℂ) fun a measureInProof_2 u euImpl => mulVec_injective (funext (h.ext
-      (f := toLin' (ad D.L ℂ (δ *ᵥ u))) (f' := toLin' (δ * ad D.L ℂ u - ad D.L ℂ u * δ)) fun b submoduleInProof_8 v ev => by
+    (f' := (LinearMap.mulLeft ℂ δ - LinearMap.mulRight ℂ δ) ∘ₗ matrixInProof_14 D.L ℂ) fun a argumentInProof_487 u euImpl => mulVec_injective (funext (h.ext
+      (f := toLin' (ad D.L ℂ (δ *ᵥ u))) (f' := toLin' (δ * ad D.L ℂ u - ad D.L ℂ u * δ)) fun b argumentInProof_510 v ev => by
         have e : idealSpan_3 ℂ A *ᵥ ad D.L ℂ u *ᵥ v = (a + b) • ad D.L ℂ u *ᵥ v := by
           rw [ackBound_6] at euImpl ev ⊢
           rw [arithmeticEqMvPolynomial, euImpl, ev, matrixMapSmulEq, smul_mulVec, mulVec_smul, add_smul]
-        rw [toLin'_apply, toLin'_apply, sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, d3 a measureInProof_2 u euImpl, d3 b submoduleInProof_8 v ev, matrixMapSmulEq, smul_mulVec,
+        rw [toLin'_apply, toLin'_apply, sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, d3 a argumentInProof_487 u euImpl, d3 b argumentInProof_510 v ev, matrixMapSmulEq, smul_mulVec,
           mulVec_smul]
         by_cases z : ad D.L ℂ u *ᵥ v = 0
         · simp [z]
-        · rw [d3 _ (h.zModIff e z) _ e, ← (hw a measureInProof_2 b submoduleInProof_8 _ (h.zModIff e z)).1 rfl, Int.cast_add, add_smul, add_sub_cancel_right])))
+        · rw [d3 _ (h.zModIff e z) _ e, ← (hw a argumentInProof_487 b argumentInProof_510 _ (h.zModIff e z)).1 rfl, Int.cast_add, add_smul, add_sub_cancel_right])))
   have fb : ∀ b ∈ insert 0 T, ∑ a ∈ insert 0 T with w a = w b, degreeOfEqMinpoly (insert 0 T) A a = degreeOfEqMinpoly _ A b := fun b u =>
     sum_eq_single_of_mem b (mem_filter.2 ⟨u, rfl⟩) fun a v z => absurd (wi a (mem_filter.1 v).1 b u (mem_filter.1 v).2) z
   have pairIdentity := (fb 0 z0).trans e0

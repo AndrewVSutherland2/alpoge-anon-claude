@@ -6,13 +6,13 @@ namespace UniformPoints.ValuationLeOneIffPowLePowLeftTheory
 open UniformBounds ValuationHeightToolkit UniformBoundedness.ReductionModP.J Set
 
 theorem pts_3 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) : UniformPoints.SubringCharZeroCondition_5 := by
-  rintro k K _ _ _ _ fg σ _ _ z D f ι _ x O b J π m c e g w ⟨a, x1⟩ ⟨b0Impl, submoduleInProof_8, u, i, d, hu⟩ efImpl un valuationLtOne le
+  rintro k K _ _ _ _ fg σ _ _ z D f ι _ x O b J π m c e g w ⟨a, x1⟩ ⟨b0Impl, argumentInProof_510, u, i, d, hu⟩ efImpl un valuationLtOne le
   obtain ⟨o, -, -, up, -⟩ := uniformBounds k K fg σ O u i d
   obtain ⟨argumentInProof_399, polynomialInProof, -⟩ := uniformPoints_11 k K fg σ z D f O _ o.2 efImpl
   obtain ⟨g1, g2⟩ := addGtCard vEqZero valuationIff aevalEqPolynomial uniformBounds_2 f b0Impl (y := fun a => x (J a) / x b) (fun j => ⟨J j, rfl⟩) hu argumentInProof_399 valuationLtOne
   have vb : 0 < O.valuation (x b) := (Valuation.pos_iff _).2 b0Impl
   have l : ∀ j, O.valuation (x j) ≤ O.valuation (x b) := fun j => by
-    have := (O.valuation_le_one_iff _).2 (submoduleInProof_8 j)
+    have := (O.valuation_le_one_iff _).2 (argumentInProof_510 j)
     rwa [map_div₀, div_le_one₀ vb] at this
   have n0 : x b ^ c * w ^ m ≠ 0 := mul_ne_zero (pow_ne_zero _ b0Impl) (pow_ne_zero _ argumentInProof_399)
   have valuationLeOne : 0 < O.valuation (x b ^ c * w ^ m) := (Valuation.pos_iff _).2 n0

@@ -252,13 +252,13 @@ theorem isNoetherianNoetherian_5 (hB : IsAlgClosedCondition_2) (conjInProof_6 : 
   obtain ⟨hq, hpq, hminImpl⟩ := hopt
   obtain ⟨valuationLtIsAlgebraic, hgs⟩ : q.FG := IsNoetherian.noetherian q
   obtain ⟨bs, hbs, hAdjoinToSubfield_2⟩ := totalDegreeLeIdeal hCutEqMin
-  let coeffEqSupport : Fin n → ℂ := fun i => if h : ∃ c : ℂ, ∀ y ∈ mvPolynomialAeval_3 q, y i = c then h.choose else 0
-  have hcst : ∀ i, (∃ c : ℂ, ∀ y ∈ mvPolynomialAeval_3 q, y i = c) → ∀ y ∈ mvPolynomialAeval_3 q, y i = coeffEqSupport i := by
+  let argumentInProof_455 : Fin n → ℂ := fun i => if h : ∃ c : ℂ, ∀ y ∈ mvPolynomialAeval_3 q, y i = c then h.choose else 0
+  have hcst : ∀ i, (∃ c : ℂ, ∀ y ∈ mvPolynomialAeval_3 q, y i = c) → ∀ y ∈ mvPolynomialAeval_3 q, y i = argumentInProof_455 i := by
     intro i h y hy
-    simp only [coeffEqSupport, dif_pos h]
+    simp only [argumentInProof_455, dif_pos h]
     exact h.choose_spec y hy
   obtain ⟨mvPolynomialInProof, hMvPolynomial_54, hMvPolynomial_59, hMvPolynomialExistsMaxImage⟩ := zMemMvPolynomial
-    (valuationLtIsAlgebraic.biUnion (fun g => g.coeffs) ∪ bs.biUnion (fun g => g.coeffs) ∪ Finset.univ.image coeffEqSupport)
+    (valuationLtIsAlgebraic.biUnion (fun g => g.coeffs) ∪ bs.biUnion (fun g => g.coeffs) ∪ Finset.univ.image argumentInProof_455)
   have hQb : algebraicClosure ℚ ℂ ≤ mvPolynomialInProof := algebraicClosureLeMvPolynomial hMvPolynomial_59
   have hRangeIdentity_54 : ∀ g ∈ valuationLtIsAlgebraic, g ∈ Set.range (MvPolynomial.map (algebraMap mvPolynomialInProof ℂ)) := fun g hg =>
     gMemRange_2 fun c hc => hMvPolynomialExistsMaxImage c (by
@@ -298,8 +298,8 @@ theorem isNoetherianNoetherian_5 (hB : IsAlgClosedCondition_2) (conjInProof_6 : 
     intro i hi h
     apply hi
     rw [hJmem, hcst i h x hxq]
-    have h2 : coeffEqSupport i ∈ mvPolynomialInProof := hMvPolynomialExistsMaxImage _ (by simp)
-    exact isAlgebraic_algebraMap (R := mvPolynomialInProof) (A := ℂ) ⟨coeffEqSupport i, h2⟩
+    have h2 : argumentInProof_455 i ∈ mvPolynomialInProof := hMvPolynomialExistsMaxImage _ (by simp)
+    exact isAlgebraic_algebraMap (R := mvPolynomialInProof) (A := ℂ) ⟨argumentInProof_455 i, h2⟩
   have hwne : {r : ℕ | CardCondition_61 (mvPolynomialAeval_3 q) r}.Nonempty :=
     ⟨n, Finset.univ, by simp, fun i => Or.inr ⟨i, Finset.mem_univ _, 1, fun y _ => UnlikelyIntersections.Z.EffectiveCaseTorsionCondition.ofFunInProof_2 _⟩⟩
   obtain ⟨T1, hPowEqOneLePow_21, coefficientNormInProof⟩ := Nat.sInf_mem hwne

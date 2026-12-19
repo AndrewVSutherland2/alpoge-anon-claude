@@ -155,7 +155,7 @@ theorem comapIffValuation_2 (a : valuationSubringRatFunc_4) : (algebraMap valuat
 theorem valuationIdentity_2 [IsDiscreteValuationRing O] (t : Ω) (ht : t ∉ valuationSubringRatFunc_4) : ∃ π : valuationSubringRatFunc_4, (π : Ω) ≠ 0 ∧ valuationSubringRatFunc_4.valuation π < 1 ∧
     O.valuation (algebraMap Ω R π) < 1 ∧ ∀ a, valuationSubringRatFunc_4.valuation a < 1 → valuationSubringRatFunc_4.valuation a ≤ valuationSubringRatFunc_4.valuation π := by
   have t0 : t ≠ 0 := fun e => ht (e ▸ zero_mem valuationSubringRatFunc_4)
-  obtain ⟨π, ⟨p0, p1⟩, aevalEqZero⟩ := (InvImage.wf (algebraMap valuationSubringRatFunc_4 O) wellFounded_dvdNotUnit).has_min
+  obtain ⟨π, ⟨p0, p1⟩, argumentInProof_447⟩ := (InvImage.wf (algebraMap valuationSubringRatFunc_4 O) wellFounded_dvdNotUnit).has_min
     {x : valuationSubringRatFunc_4 | (x : Ω) ≠ 0 ∧ ¬IsUnit x} ⟨⟨t⁻¹, (valuationSubringRatFunc_4.mem_or_inv_mem t).resolve_left ht⟩, inv_ne_zero t0, fun e => by
       have := (valuationSubringRatFunc_4.valuation_eq_one_iff _).1 e
       rw [map_inv₀, inv_eq_one] at this
@@ -169,7 +169,7 @@ theorem valuationIdentity_2 [IsDiscreteValuationRing O] (t : Ω) (ht : t ∉ val
     exact not_lt_zero g
   obtain ⟨c, hc⟩ := (valuationSubringRatFunc_4.valuation_le_iff _ _).1 g.le
   lift a to valuationSubringRatFunc_4 using (valuationSubringRatFunc_4.valuation_le_one_iff _).1 ha.le
-  refine aevalEqZero a ⟨a0, (valuationSubringRatFunc_4.valuation_lt_one_iff a).2 ha⟩ ⟨fun e => a0 ?_, algebraMap valuationSubringRatFunc_4 O c, fun e => g.ne ?_, ?_⟩
+  refine argumentInProof_447 a ⟨a0, (valuationSubringRatFunc_4.valuation_lt_one_iff a).2 ha⟩ ⟨fun e => a0 ?_, algebraMap valuationSubringRatFunc_4 O c, fun e => g.ne ?_, ?_⟩
   · have := comapIffValuation_2 (O := O) a
     rw [e] at this
     exact (map_eq_zero _).1 this.symm

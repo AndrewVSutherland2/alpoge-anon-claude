@@ -61,11 +61,11 @@ theorem isIntegralToSubring_2 {k σ F Ω : Type*} [Field k] {V : ValuationSubrin
   set L := IntermediateField.adjoin F ({e, e'} : Set Ω)
   have : FiniteDimensional F L := IntermediateField.finiteDimensional_adjoin (by
     rintro _ (rfl | rfl); exacts [he.tower_top, heImpl.tower_top])
-  have totalDegreeIffEval : ∀ (S : Subring F) (y : L), IsIntegral S y ↔ IsIntegral S y.1 := fun S y =>
+  have argumentInProof_518 : ∀ (S : Subring F) (y : L), IsIntegral S y ↔ IsIntegral S y.1 := fun S y =>
     (isIntegral_algHom_iff (L.val.restrictScalars S) Subtype.val_injective).symm
   exact (isIntegralToSubring (L := L) (e := ⟨e, IntermediateField.subset_adjoin _ _ (.inl rfl)⟩)
-    (e' := ⟨e', IntermediateField.subset_adjoin _ _ (.inr rfl)⟩) ne argumentInProof_406 hVMembership_5 arch ((totalDegreeIffEval _ _).mpr he) ((totalDegreeIffEval _ _).mpr heImpl)
-    ((totalDegreeIffEval _ _).mpr h) ((totalDegreeIffEval _ _).mpr h')).imp (totalDegreeIffEval _ _).mp (totalDegreeIffEval _ _).mp
+    (e' := ⟨e', IntermediateField.subset_adjoin _ _ (.inr rfl)⟩) ne argumentInProof_406 hVMembership_5 arch ((argumentInProof_518 _ _).mpr he) ((argumentInProof_518 _ _).mpr heImpl)
+    ((argumentInProof_518 _ _).mpr h) ((argumentInProof_518 _ _).mpr h')).imp (argumentInProof_518 _ _).mp (argumentInProof_518 _ _).mp
 
 variable {k σ Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] (V : ValuationSubring k) (x : σ → Ω)
 def subgroupInProof_8 (w : ValuationSubring Ω) : Prop := (∀ c, V.valuation c < 1 → w.valuation (algebraMap k Ω c) < 1) ∧

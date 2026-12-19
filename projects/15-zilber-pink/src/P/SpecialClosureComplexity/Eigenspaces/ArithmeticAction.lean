@@ -176,21 +176,21 @@ theorem aEqB_39 (f : FlipCondition n ℚ →ₗ[ℚ] ℚ) {A : FlipCondition n �
 def ValuationPrimesCenCondition : Prop := ∀ (D : Dt) U y π π', D.valuationPrimes U y → ValuationSubmonoidCondition D.L π π' → (∀ x, x ∈ U ↔ π *ᵥ x = x) → (∀ x, x ∈ D.cenImpl U ↔ π' *ᵥ x = x) →
   ∀ x ∈ U, ad D.L ℚ x ∈ Submodule.span ℚ {A | ∃ γ ∈ D.subMembership 3, CharZeroDetCondition D.L π π' (idealIdentity ℚ γ) ∧ A = idealIdentity ℚ γ - 1}
 open AdelicGaloisAction AdelicGaloisAction.MvPolynomialBallCondition PureShimura.TorCondition in
-theorem maxMem (S : EvenAevalIdentityValuationData) (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) (fpImpl : TorCondition) (alg : CharZeroFamCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (arrGt : F.IsOpenSubmoduleSubmoduleCondition) (fkImpl : F.IsCompactRelBoundCondition)
+theorem maxMem (S : EvenAevalIdentityValuationData) (base : SubringBaseCondition) (argumentInProof_465 : CharZeroFamCondition_2) (fpImpl : TorCondition) (alg : CharZeroFamCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (arrGt : F.IsOpenSubmoduleSubmoduleCondition) (fkImpl : F.IsCompactRelBoundCondition)
     (hx : mvPolynomialInProof_2.CastGtContinuousOnCondition) (c1 : MvPolynomialAlgebraicNumbers) (c2 : F.C2Impl) (ofNatCond : logHeightDistinct) : ValuationPrimesCenCondition := by
   intro D U y π π' ht r mU maxInProof_6
   have u := detNeZero (R := ℚ) D.mem
   obtain ⟨_, θ, 𝒯, b⟩ := base D 3 three_pos dvd_rfl
   replace alg := alg D 3 _ θ 𝒯 three_pos dvd_rfl b
   have submoduleInProof_90 := (alg U y ht.1).1
-  obtain ⟨B, h, U', hB, hh, ⟨w, hw, argumentInProof_399⟩, evalEqFderiv, vanishingIdealEqIdeal, tiImpl, mono⟩ := fpImpl D 3 _ θ 𝒯 three_pos dvd_rfl b _ submoduleInProof_90
-  obtain ⟨⟨T, s1, s2⟩, s3Impl⟩ := (evalGt D 3 _ θ 𝒯 three_pos dvd_rfl b _).1 (powZeroTransLeMem hh)
+  obtain ⟨B, h, U', hB, hh, ⟨w, hw, argumentInProof_399⟩, argumentInProof_463, vanishingIdealEqIdeal, tiImpl, mono⟩ := fpImpl D 3 _ θ 𝒯 three_pos dvd_rfl b _ submoduleInProof_90
+  obtain ⟨⟨T, s1, s2⟩, s3Impl⟩ := (argumentInProof_465 D 3 _ θ 𝒯 three_pos dvd_rfl b _).1 (powZeroTransLeMem hh)
   obtain ⟨f, f1, z, z1Impl, z2Impl⟩ : ∃ f ∈ T, ∃ z ∈ D.submoduleSubmodule U y, f z ≠ 0 := by
     by_contra! k
     exact argumentInProof_399 (s3Impl.subset (lieSubset (fun z a => s2.symm.subset ⟨a.1, fun f l => k f l z a⟩) hw)).2
   obtain ⟨O, oneMemPow, powBoundInProof⟩ := continuousOn_iff'.1 ((hx D).2.1 f (s1 f1).1).1 {0}ᶜ isOpen_compl_singleton
   obtain ⟨x, x1, hg⟩ := arrGt D U y O ht.1 oneMemPow ⟨z, (powBoundInProof.subset ⟨z2Impl, z1Impl.1⟩).1, z1Impl⟩
-  obtain ⟨ε, a, x', hx', ex⟩ := evalEqFderiv x (xInclusion _ _ hg.1) fun h0 => (powBoundInProof.symm.subset ⟨x1, hg.1.1⟩).1 ((s2.subset ⟨hg.1.1, h0⟩).2 f f1)
+  obtain ⟨ε, a, x', hx', ex⟩ := argumentInProof_463 x (xInclusion _ _ hg.1) fun h0 => (powBoundInProof.symm.subset ⟨x1, hg.1.1⟩).1 ((s2.subset ⟨hg.1.1, h0⟩).2 f f1)
   have TrdegSubmoduleCondition := hB.trans (wSubsetX_2 submoduleInProof_90.1)
   have m₂ := ((S.C D).one x' (TrdegSubmoduleCondition hx') x fun _ => ε.1).2 ⟨ε, a, ex, fun _ _ => expSym_3⟩
   obtain ⟨δ, a', ⟨t, t1, t2⟩, finrankBound_4⟩ := ofNatCond D (linExpSym (S.C D)) _ x' x _ U y B (c1 D _) m₂ ht.1 hx' TrdegSubmoduleCondition vanishingIdealEqIdeal fun b k =>
@@ -210,8 +210,8 @@ theorem maxMem (S : EvenAevalIdentityValuationData) (base : SubringBaseCondition
     refine (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff (nonUnitalSubalgebra π π').toSubmodule _).1 fun φ hφ => ?_
     have := aEqB_39 φ (A := (ε * γ i * ε⁻¹).1 - 1) fun N p => by
       obtain ⟨_, toSubmoduleInProof_3, v, m₁, c⟩ := finrankBound_4 N p _ ((hγ i).2 x' hx')
-      obtain ⟨β, submoduleInProof_8, rfl, c'⟩ := ((S.C D).one _ (TrdegSubmoduleCondition ((hγ i).2 x' hx')) _ v).1 m₁
-      have m' := mul_mem (mul_mem submoduleInProof_8 (hγ i).1) (inv_mem a)
+      obtain ⟨β, argumentInProof_510, rfl, c'⟩ := ((S.C D).one _ (TrdegSubmoduleCondition ((hγ i).2 x' hx')) _ v).1 m₁
+      have m' := mul_mem (mul_mem argumentInProof_510 (hγ i).1) (inv_mem a)
       obtain ⟨g1, g2⟩ := c2 D U y _ m' ht (hg.2 _ m' (by rwa [ex, TorCondition.arithmeticActionIdentity, inlEqOne_2, TorCondition.arithmeticActionIdentity]))
       refine ⟨(β * γ i * ε⁻¹).1 - 1, fun p' q => ?_, (Submodule.mem_dualAnnihilator φ).1 hφ _ ?_⟩
       · rw [sub_sub_sub_cancel_right]
@@ -232,7 +232,7 @@ theorem maxMem (S : EvenAevalIdentityValuationData) (base : SubringBaseCondition
     exact (mU _).2 (by rw [e]; exact r.colIdentity (li v m).1 (r.pp v'))))
   obtain ⟨γ, m, s⟩ := (fkImpl D U' x' (tiImpl x' hx').1.1).2 3 U y ht.1 ((xInclusion _ _).trans ((submoduleInProof_90.2.2 _ _ (alg U' x' (tiImpl x' hx').1.1).1.1
     (powZeroTransLeMem hh) fun t a => (em (h t = 0)).elim (fun z => .inr ⟨wSubsetX_2 submoduleInProof_90.1 a, z⟩)
-      fun z => .inl (lieSubset (tiImpl x' hx').2 (evalEqFderiv t a z))).resolve_right fun s => argumentInProof_399 (s hw).2))
+      fun z => .inl (lieSubset (tiImpl x' hx').2 (argumentInProof_463 t a z))).resolve_right fun s => argumentInProof_399 (s hw).2))
   have q : matrixInProof_4 (algebraMapIffMul γ) = idealIdentity ℝ γ := E.ContinuousOnPiNormIntLeOneTheory.mapMatrixIdentity_9 γ
   have := Submodule.finrank_mono (((dimInProof_2 D U y).2 ht).2.2 _ _ (iso γ m).1 (by rw [← (iso γ m).2.1, q]; exact s))
   rw [finrankIdentity_11, ← finrankIdentity_11 ε U'] at this
@@ -286,9 +286,9 @@ theorem vMemEnd {H : FlipCondition n K} {v : MatrixMvPolynomialCondition n K} (h
       rw [hS, Submodule.map_iSup]
       exact iSup_mono fun j => Submodule.map_le_iff_le_comap.2 (End.mapsTo_maxGenEigenspace_of_comm
         (hf ▸ (Commute.refl _).sub_right ((Commute.one_right _).smul_right _)) _)
-    obtain ⟨_, ⟨j, rfl⟩, aevalEqZero⟩ := (wellFounded_lt (α := adjoinFiniteDimensional n K)).has_min (Set.range fun j : ℕ => S.map (f ^ j)) ⟨_, 0, rfl⟩
+    obtain ⟨_, ⟨j, rfl⟩, argumentInProof_447⟩ := (wellFounded_lt (α := adjoinFiniteDimensional n K)).has_min (Set.range fun j : ℕ => S.map (f ^ j)) ⟨_, 0, rfl⟩
     obtain ⟨u, mu, e⟩ := (eq_of_le_of_not_lt (show S.map (f ^ (j + 1)) ≤ S.map (f ^ j) by
-      rw [pow_succ, End.mul_eq_comp, Submodule.map_comp]; exact Submodule.map_mono st) (aevalEqZero _ ⟨j + 1, rfl⟩)).ge
+      rw [pow_succ, End.mul_eq_comp, Submodule.map_comp]; exact Submodule.map_mono st) (argumentInProof_447 _ ⟨j + 1, rfl⟩)).ge
       ⟨f v, by rw [hS, hf]; exact ih, rfl⟩
     rw [← sub_add_cancel v u]
     exact add_mem (Submodule.mem_iSup_of_mem k ((End.mem_maxGenEigenspace _ _ _).2 ⟨j + 1, by
@@ -346,7 +346,7 @@ theorem rangeIdentityIdentity_3 {𝔤 M : Type} [LieRing 𝔤] [LieAlgebra K �
     [LieModule K 𝔤 M] [FiniteDimensional K M] (nd : ∀ y : 𝔤, (∀ z, traceForm K 𝔤 M y z = 0) → y = 0) (h : 𝔤) :
     ∃ a : 𝔤, (∀ b : 𝔤, ⁅a, ⁅a, b⁆⁆ = 0 → ⁅a, b⁆ = 0) ∧ ∀ b : 𝔤, ⁅a, b⁆ = 0 → (∃ k : ℕ, (LieAlgebra.ad K 𝔤 h ^ k) b = 0) ∧
       ∀ b' : 𝔤, ⁅a, b'⁆ = 0 → ⁅b, b'⁆ = 0 := by
-  obtain ⟨_, ⟨x, le, rfl⟩, aevalEqZero⟩ := (wellFounded_lt (α := Submodule K 𝔤)).has_min
+  obtain ⟨_, ⟨x, le, rfl⟩, argumentInProof_447⟩ := (wellFounded_lt (α := Submodule K 𝔤)).has_min
     {V | ∃ x, engel K x ≤ engel K h ∧ V = (engel K x).toSubmodule} ⟨_, h, le_rfl, rfl⟩
   haveI : Infinite K := Infinite.of_injective _ (Nat.cast_injective (R := K))
   haveI : LieRing.IsNilpotent (engel K x) := isNilpotent_of_forall_le_engel _ fun y hy =>
@@ -355,7 +355,7 @@ theorem rangeIdentityIdentity_3 {𝔤 M : Type} [LieRing 𝔤] [LieAlgebra K �
         rintro ⟨_, z, hz0Impl, rfl⟩ hz
         have hz' : engel K z ≤ engel K x := hz
         have : (engel K z).toSubmodule = (engel K x).toSubmodule :=
-          eq_of_le_of_not_lt hz' (aevalEqZero _ ⟨z, hz'.trans le, rfl⟩)
+          eq_of_le_of_not_lt hz' (argumentInProof_447 _ ⟨z, hz'.trans le, rfl⟩)
         exact (LieSubalgebra.toSubmodule_injective this).ge) ⟨engel K y, y, hy, rfl⟩
   have lieLeNorm : ∀ (k : ℕ) y z, (LieAlgebra.ad K 𝔤 x ^ k) y = 0 → traceForm K 𝔤 M y ((LieAlgebra.ad K 𝔤 x ^ k) z) = 0 := fun k => by
     induction k with
@@ -388,8 +388,8 @@ theorem existsLetILieSubalgebra {V : adjoinFiniteDimensional n K} (s : Lie.Sub L
     induction j with
     | zero => simp
     | succ j ih => rw [pow_succ', pow_succ', ← mulVec_mulVec, ← ih]; rfl
-  exact ⟨a.1, a.2, fun b submoduleInProof_8 => ⟨fun z => congrArg Subtype.val (k ⟨b, submoduleInProof_8⟩ (Subtype.ext z)), fun z =>
-    ⟨(k' ⟨b, submoduleInProof_8⟩ (Subtype.ext z)).1.imp fun j hj => (e j ⟨b, submoduleInProof_8⟩).symm.trans (congrArg Subtype.val hj),
-      fun b' mb' z' => congrArg Subtype.val ((k' ⟨b, submoduleInProof_8⟩ (Subtype.ext z)).2 ⟨b', mb'⟩ (Subtype.ext z'))⟩⟩⟩
+  exact ⟨a.1, a.2, fun b argumentInProof_510 => ⟨fun z => congrArg Subtype.val (k ⟨b, argumentInProof_510⟩ (Subtype.ext z)), fun z =>
+    ⟨(k' ⟨b, argumentInProof_510⟩ (Subtype.ext z)).1.imp fun j hj => (e j ⟨b, argumentInProof_510⟩).symm.trans (congrArg Subtype.val hj),
+      fun b' mb' z' => congrArg Subtype.val ((k' ⟨b, argumentInProof_510⟩ (Subtype.ext z)).2 ⟨b', mb'⟩ (Subtype.ext z'))⟩⟩⟩
 
 end PureShimura.GaloisRepresentations.A

@@ -91,10 +91,10 @@ open SiegelModularVarieties.GaloisOrbitLemmas (Bd BoundCondition EvalGtMvPolynom
 open SiegelModularVarieties.SequenceOfBlowupsCondition (HsInProof)
 open PureShimura.MonodromyFramework (MatrixMvPolynomialMatrixZeroLocus inrIdentitySubmodule ZModTailDistSigData MvPolynomialSubgroupMemZeroLocusData inrIdentity submoduleInProof_13 submoduleAddSubmonoid submoduleInProof_9)
 attribute [local irreducible] PureShimuraBounds.A
-theorem hscalarInProof_5 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (S : EvenAevalIdentityValuationData) (D : Dt) (sz : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.H.canonicalHeightsUniformBounds S D c) (idealMembership : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.H.ValuationConditionCondition_3 S D c) :
+theorem hscalarInProof_5 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (S : EvenAevalIdentityValuationData) (D : Dt) (sz : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.H.canonicalHeightsUniformBounds S D c) (argumentInProof_477 : ∃ c ≤ submoduleInProof_30, PureShimuraBounds.H.ValuationConditionCondition_3 S D c) :
     ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.SubalgebraSubIffCondition_2 (S.C D) c := by
   obtain ⟨c, q, sz⟩ := sz
-  obtain ⟨c', q', idealMembership⟩ := idealMembership
+  obtain ⟨c', q', argumentInProof_477⟩ := argumentInProof_477
   refine ⟨(c + 2) * (c' + 3), by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity,
     fun y k N hk hN => or_iff_not_imp_right.2 fun no => ?_⟩
   obtain ⟨k₀, g⟩ := generalPositionEqOne hk
@@ -126,7 +126,7 @@ theorem hscalarInProof_5 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : P
     induction n with
     | zero => exact lmulInProof h le_rfl (by rw [pow_zero, mul_one]; exact le_add_of_nonneg_right (by positivity))
     | succ n ih =>
-      refine lmulInProof (sz y k₀ _ g.1 ((idealMembership y k₀ N _ A g hN ih a1).resolve_right fun ⟨U, X, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩ =>
+      refine lmulInProof (sz y k₀ _ g.1 ((argumentInProof_477 y k₀ N _ A g hN ih a1).resolve_right fun ⟨U, X, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow⟩ =>
         no ⟨U, X, b1Impl, b2Impl, b3Impl, b4Impl, pointSubmoduleLePow.trans (pow_le_pow_right₀ (by linarith) (by omega))⟩)) le_rfl ?_
       have := ih.1
       refine (mul_le_mul_of_nonneg_right ((le_div_iff₀' two_pos).2 a2) (by positivity)).trans_eq ?_
@@ -143,11 +143,11 @@ theorem isPrimeLeComap {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {c c' : ℕ} (h
   have e := pow_le_pow_right₀ (show 1 ≤ Module.finrank ℚ k * Real.log (3 * N) + 2 from
     one_le_two.trans (le_add_of_nonneg_left (by positivity))) l
   exact (h y k N a b).imp (lmulInProof · le_rfl e) fun ⟨U, X, p, q, r, s, t⟩ => ⟨U, X, p, q, r, s, t.trans e⟩
-theorem ht1Impl : PureShimuraBounds.H.AdjoinRangeCondition_3 := fun S D _ factorialBoundIdentity sz idealMembership => let ⟨_, q, h⟩ := hscalarInProof_5 factorialBoundIdentity S D sz idealMembership; isPrimeLeComap h q
-theorem heightLeFinrank_5 : PureShimuraBounds.H.SubIffHscalarCondition := fun aevalIff_3 forAllDataDetIdentity idealMembership ht S D R i => by
+theorem ht1Impl : PureShimuraBounds.H.AdjoinRangeCondition_3 := fun S D _ factorialBoundIdentity sz argumentInProof_477 => let ⟨_, q, h⟩ := hscalarInProof_5 factorialBoundIdentity S D sz argumentInProof_477; isPrimeLeComap h q
+theorem heightLeFinrank_5 : PureShimuraBounds.H.SubIffHscalarCondition := fun aevalIff_3 forAllDataDetIdentity argumentInProof_477 ht S D R i => by
   have factorialBoundIdentity := i.totalDegreeEqElim.factorialBound
   have u : R ≤ PureShimuraBounds.A 20 R := PureShimuraBounds.ValInvImpTheory.powIdentity_2 le_rfl
   obtain ⟨ζ, a, z, e, m, b, smImpl⟩ := forAllDataDetIdentity D _ R factorialBoundIdentity i.r i.cl i.smImpl
-  exact isPrimeLeComap (ht S D (PureShimuraBounds.A 380 R) (PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity) (PureShimuraBounds.ValInvImpTheory.analyticAtInProof i.sz) (PureShimuraBounds.ValInvImpTheory.filterInProof_4 (idealMembership S D ζ _ m ⟨i.totalDegreeEqElim.up u, z, ⟨PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity, i.r.trans u, a, PureShimuraBounds.H.impMvPolynomial i.cl u⟩,
+  exact isPrimeLeComap (ht S D (PureShimuraBounds.A 380 R) (PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity) (PureShimuraBounds.ValInvImpTheory.analyticAtInProof i.sz) (PureShimuraBounds.ValInvImpTheory.filterInProof_4 (argumentInProof_477 S D ζ _ m ⟨i.totalDegreeEqElim.up u, z, ⟨PureShimuraBounds.ValInvImpTheory.factorialBound factorialBoundIdentity, i.r.trans u, a, PureShimuraBounds.H.impMvPolynomial i.cl u⟩,
     PureShimuraBounds.ValInvImpTheory.analyticAtInProof i.matrixIdentity_5, PureShimuraBounds.ValInvImpTheory.analyticAtInProof i.evalMemMul, e⟩ (aevalIff_3 S D) (b.trans u) (PureShimuraBounds.ValInvImpTheory.analyticAtInProof smImpl)))) (PureShimuraBounds.ValInvImpTheory.addIdentity_4.le.trans (PureShimuraBounds.ValInvImpTheory.monotoneIterateOfIdLeLtAckRightLe (by decide)))
 end PureShimura.MonodromyBounds.PbImpl

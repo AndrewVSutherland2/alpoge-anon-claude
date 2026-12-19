@@ -43,14 +43,14 @@ theorem totalDegreeEqTrace (hT : UniformBounds.MatrixLogAddSubgroupCondition) (h
     rw [injectiveIdentity] at h3
     obtain ⟨j', h4⟩ := UniformBounds.InjectiveOfLinearIndependentIsTheory.adjoinEqTrdeg j hl (adjoin Ω (range c))
     exact hD Ω F _ _ j' (UniformBounds.InjectiveOfLinearIndependentIsTheory.intermediateFieldInProof_34 _ (fg_adjoin_of_finite (finite_range c))) h4 h3
-  have totalDegreeIffEval : ∀ c x, H k (j ∘ z) c (j x) → H k z c x := fun c x => (hmapImpl (j.restrictScalars k)).1
+  have argumentInProof_518 : ∀ c x, H k (j ∘ z) c (j x) → H k z c x := fun c x => (hmapImpl (j.restrictScalars k)).1
   obtain ⟨φ, p0, p1, p2⟩ := mvPolynomialNeAeval (k := k) (z := z) (c := s * s + s + 1) (x := Sum.elim (Sum.elim (algebraMap Ω R ∘ e) c) fun o : Option _ => o.elim realInProof_3 z) (by
     rintro ((i | ⟨i, m⟩) | _ | i)
     · obtain ⟨-, -, φ, p, b1Impl, b2Impl⟩ := D _ (.inr (.inr ⟨i, rfl⟩))
-      exact ⟨φ, p, (totalDegreeIffEval _ _ b1Impl).mono (by omega), (totalDegreeIffEval s _ (by rw [map_mul]; exact (j.commutes (e i)).symm ▸ b2Impl)).mono (by omega)⟩
+      exact ⟨φ, p, (argumentInProof_518 _ _ b1Impl).mono (by omega), (argumentInProof_518 s _ (by rw [map_mul]; exact (j.commutes (e i)).symm ▸ b2Impl)).mono (by omega)⟩
     · obtain ⟨-, -, φ, p, b1Impl, b2Impl⟩ := D _ (.inr (.inl ⟨i, rfl⟩))
       have l : s * m + s ≤ s * s + s + 1 := by have := Nat.mul_le_mul_left s m.2.le; omega
-      refine ⟨φ₁ ^ (m : ℕ) * φ, mul_ne_zero (pow_ne_zero _ mvPolynomialAeval_74) p, ((hpowImpl (totalDegreeIffEval _ _ a1) m).mul (totalDegreeIffEval _ _ b1Impl)).mono l, (totalDegreeIffEval _ _ ?_).mono l⟩
+      refine ⟨φ₁ ^ (m : ℕ) * φ, mul_ne_zero (pow_ne_zero _ mvPolynomialAeval_74) p, ((hpowImpl (argumentInProof_518 _ _ a1) m).mul (argumentInProof_518 _ _ b1Impl)).mono l, (argumentInProof_518 _ _ ?_).mono l⟩
       change H k _ _ (j (_ * c (i, m)))
       rw [map_mul, hc, Finset.mul_sum]
       refine (submoduleInProof_11 k (j ∘ z) _).sum_mem fun a _ => ?_

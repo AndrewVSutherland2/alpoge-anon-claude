@@ -53,7 +53,7 @@ theorem yIdentity_15 (auImpl : DetMatrixCondition_2) (R : CoeffEvalCondition e x
     ∃ finiteIndexInProof G, e.ι.comp finiteIndexInProof = ξ ∧ MatrixLiftCondition e c e.toRingHomSubtype finiteIndexInProof G ∧ filterPadicAlgCl e.s.w (G.map (ofRealIdentity e e.ι)) := by
   classical
   obtain ⟨-, ⟨d, cd, hk⟩, fx, wt, hw, hr⟩ := R
-  obtain ⟨M, a, measureInProof_2, z, η, η', K, k, s, s', r, r', g, eq⟩ := starIdentity H matrixInProof_8 matrixInProof_8 cd hk o ((congrArg (c.subringInProof_3 ξ · E) fx).mpr o)
+  obtain ⟨M, a, argumentInProof_487, z, η, η', K, k, s, s', r, r', g, eq⟩ := starIdentity H matrixInProof_8 matrixInProof_8 cd hk o ((congrArg (c.subringInProof_3 ξ · E) fx).mpr o)
   have F := (c.fr _ _ _ o).2.1
   have grImpl := matrixMembership F (yMembership_13 o) (e.hH.2.1 ▸ e.hH.1.isKillingDistinct)
   have sp := (auImpl D x (yMembership_13 o) δ hk.2.1.1 (det_ne_zero_of_left_inverse hk.2.2.choose_spec.2.1) fx).2.1
@@ -98,7 +98,7 @@ theorem yIdentity_15 (auImpl : DetMatrixCondition_2) (R : CoeffEvalCondition e x
           rw [matrixMapSmulEq, smul_mulVec, valueEqZero_5, smul_zero]))).resolve_right x0, zero_smul, one_smul] at u
       exact y0Impl u.symm)) fun j => ⟨0, (map_zero _).trans ((map_sub z _ _).trans (sub_eq_zero.2
         (DFunLike.congr_fun (s'.trans s.symm) (c.t j)))).symm⟩
-  obtain ⟨G₀, u₀⟩ := canonicalHeights_5 H measureInProof_2 ζ
+  obtain ⟨G₀, u₀⟩ := canonicalHeights_5 H argumentInProof_487 ζ
   obtain ⟨G, u⟩ := canonicalHeights_5 H matrixInProof_8 (ζ.comp η)
   have t : ζ.comp η = ζ.comp η' := RingHom.ext fun y => Subtype.ext (Subtype.ext (congrArg (fun t : e.w.V => t.1)
     (DFunLike.congr_fun (s.trans s'.symm) y)))
@@ -130,7 +130,7 @@ theorem subringEqRingHom {ξ : c.R →+* e.W} {G : FlipCondition e.s.N e.W} (o :
     exact (congrArg ρ h.symm).trans (by
       rw [map_mul, show ρ p = 0 from (IsLocalRing.residue_eq_zero_iff _).2 ((isUnitIff_6 e).not.2 (not_le.2
         ((congrArg e.v.ν (map_natCast (ofRealIdentity e e.ι) p)).trans_lt (valuationLePow_4 _)))), mul_zero])))).trans (Matrix.map_one ρ ρ.map_zero ρ.map_one)
-  obtain ⟨b, submoduleInProof_8, η, k, y, φ', pMemIdeal, ⟨E', o'⟩, s, f', hFiniteIUnionIdentity⟩ := e.matrixInProof_50.can 3 c matrixInProof_8 φ _ x E f o
+  obtain ⟨b, argumentInProof_510, η, k, y, φ', pMemIdeal, ⟨E', o'⟩, s, f', hFiniteIUnionIdentity⟩ := e.matrixInProof_50.can 3 c matrixInProof_8 φ _ x E f o
     ((IsLocalRing.residue_ne_zero_iff_isUnit _).1 (by
       have := (isUnit_det_of_left_inverse ((fromBlocksIdentity_2 q (fg.fderivIdentity i) fg).symm.trans ((congrArg (detEqFromCols q) i).trans (matrixInProof_278 q)))).map ρ
       refine fun z => this.ne_zero (Eq.trans ?_ z)
@@ -139,14 +139,14 @@ theorem subringEqRingHom {ξ : c.R →+* e.W} {G : FlipCondition e.s.N e.W} (o :
       have w := e.hH.2.2 i
       rw [map_apply, PadicFrobenius.derivationSubmodule, diagonal_mul, show (1 - e.H.wt i ⬝ᵥ e.μ).toNat = 0 by have := i.2; omega, pow_zero, one_mul] at this
       exact this))
-  obtain ⟨K, r, -⟩ := finiteDimensionalNeIsIntegral H submoduleInProof_8 matrixInProof_8 dvd_rfl dvd_rfl p.coprime_one_left (botLtIdentity one_pos) pMemIdeal o' (by rw [s, adjoinIff]; exact o)
+  obtain ⟨K, r, -⟩ := finiteDimensionalNeIsIntegral H argumentInProof_510 matrixInProof_8 dvd_rfl dvd_rfl p.coprime_one_left (botLtIdentity one_pos) pMemIdeal o' (by rw [s, adjoinIff]; exact o)
   obtain ⟨ζ, rfl⟩ := xIdentity_74 e H.valuationEqMinpoly H.elimBound b y _ (isUnitGtDet r.evalInProof (detBound_5 fun b y y0Impl h => (r.valuationLtOne.mulEqDiagonal_2 _ b y y0Impl h).ge))
     fun j => ⟨_, (DFunLike.congr_fun s (c.t j)).symm⟩
   obtain rfl : ζ.comp η = ξ := RingHom.ext fun y => Subtype.ext (Subtype.ext (congrArg (fun t : e.w.V => t.1) (DFunLike.congr_fun s y)))
-  obtain ⟨_, Y', t', rfl⟩ := H.fb 3 b submoduleInProof_8 φ' f' ζ
+  obtain ⟨_, Y', t', rfl⟩ := H.fb 3 b argumentInProof_510 φ' f' ζ
   have v := r.fr ζ _ _ rfl ⟨φ', f', Y', t', rfl⟩ u
   obtain ⟨K', g', i'⟩ := r.valuationLtOne.fderivIdentity
-  obtain ⟨-, -, h, hΦ⟩ := (e.matrixInProof_50.phi 3 b submoduleInProof_8).2.2 φ' f'
+  obtain ⟨-, -, h, hΦ⟩ := (e.matrixInProof_50.phi 3 b argumentInProof_510).2.2 φ' f'
   obtain ⟨Ψ, j⟩ : ∃ Ψ, Ψ * (e.Φ b φ').map (ofRealIdentity e (e.ι.comp ζ)) = 1 := IsUnit.exists_left_inv (by
     rw [hΦ, Matrix.map_mul, diagonal_map (map_zero _)]
     exact (isUnit_diagonal.2 (Pi.isUnit_iff.2 fun a => by rw [map_pow, map_natCast]; exact (pow_ne_zero _ p0).isUnit)).mul
@@ -155,7 +155,7 @@ theorem subringEqRingHom {ξ : c.R →+* e.W} {G : FlipCondition e.s.N e.W} (o :
   rw [v, ← mul_assoc, ← Matrix.map_mul, i', Matrix.map_one _ (map_zero _) (map_one _), one_mul, Matrix.map_mul, mul_assoc] at this
   change filterPadicAlgCl e.s.w (Y'.map (ofRealIdentity e e.ι) * ((e.Φ b φ').map (ofRealIdentity e (e.ι.comp ζ)) * Ψ)) at this
   rw [mul_eq_one_comm.1 j, mul_one] at this
-  exact ⟨b, submoduleInProof_8, ζ, φ', E', o', f', hFiniteIUnionIdentity, (H.ty 3 b submoduleInProof_8 φ' f' _ _ Y' t').2 ((dualIff e).2 fun i k l => inj _ (this i k l))⟩
+  exact ⟨b, argumentInProof_510, ζ, φ', E', o', f', hFiniteIUnionIdentity, (H.ty 3 b argumentInProof_510 φ' f' _ _ Y' t').2 ((dualIff e).2 fun i k l => inj _ (this i k l))⟩
 
 omit H matrixInProof_8
 theorem traceEqSum (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditionCondition) (elimBound : PadicFrobenius.SubringCountableCondition) (lv : F.MemCongruenceSubgroupIff) (c2 : F.C2Impl) (m0 : AdelicGaloisAction.modelInProof_2) (auImpl : DetMatrixCondition_2) (ok : PadicFrobenius.MatrixLiftCondition_2) (ty : PadicFrobenius.PointsUniformCondition)
@@ -165,9 +165,9 @@ theorem traceEqSum (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditi
   have p0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.2 e.v.hp.1.ne_zero
   obtain ⟨c, matrixInProof_8, ξ, E, o⟩ := e.matrixInProof_50.cover 1 x p.coprime_one_left R.1
   obtain ⟨ξ, G, rfl, t, fl⟩ := yIdentity_15 H matrixInProof_8 auImpl R o
-  obtain ⟨b, submoduleInProof_8, ζ, φ, E', o', f, hFiniteIUnionIdentity, cm⟩ := subringEqRingHom H matrixInProof_8 o t fl
-  obtain ⟨γ, hγ, fr, E₁, E₂, o₁, o₂, eq⟩ := e.matrixInProof_50.ord b submoduleInProof_8 φ f hFiniteIUnionIdentity _ x E' o'
-  obtain ⟨i, θ, co, -⟩ := e.matrixInProof_50.fn 3 b submoduleInProof_8
+  obtain ⟨b, argumentInProof_510, ζ, φ, E', o', f, hFiniteIUnionIdentity, cm⟩ := subringEqRingHom H matrixInProof_8 o t fl
+  obtain ⟨γ, hγ, fr, E₁, E₂, o₁, o₂, eq⟩ := e.matrixInProof_50.ord b argumentInProof_510 φ f hFiniteIUnionIdentity _ x E' o'
+  obtain ⟨i, θ, co, -⟩ := e.matrixInProof_50.fn 3 b argumentInProof_510
   obtain ⟨j, hδ⟩ := e.oneLtLog.mulEqPow_2.1
   replace hδ := mulApplyOfRealAdd hδ (subMembershipAddIff lv hγ)
   change DenEqvCondition D D _ (e.δ * matrixInProof_3.isAlgebraicIff γ.1) at hδ
@@ -203,8 +203,8 @@ theorem traceEqSum (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditi
     obtain rfl : k = 0 := Int.cast_eq_zero.1 ((smul_eq_zero.1 (hz.symm.trans (by
       rw [matrixMapSmulEq, smul_mulVec]; exact smul_eq_zero_of_right _ (cp x c1.1)))).resolve_right z0)
     obtain ⟨γ₁, h₁, -, -, off⟩ := fr _ _ u MatrixPderivGtNotAndCases mk 1 1 p.coprime_one_left
-    obtain ⟨-, -, B', -, iMemRules, -, totalDegreeIffEval⟩ := mulApplyOfRealAdd hβ (subMembershipAddIff lv (mul_mem hγ' (inv_mem h₁)))
-    rw [mul_one] at totalDegreeIffEval
+    obtain ⟨-, -, B', -, iMemRules, -, argumentInProof_518⟩ := mulApplyOfRealAdd hβ (subMembershipAddIff lv (mul_mem hγ' (inv_mem h₁)))
+    rw [mul_one] at argumentInProof_518
     obtain ⟨u', wf, -⟩ := (m0 D (AdelicGaloisAction.linExpSym C) _ _ _ u mk).1
     choose Z hZImpl using (wf.inv p e.v.hp.1.pos).1
     obtain ⟨s, i, s1, s2⟩ := monicEqAlgebraMap e.v z0
@@ -222,11 +222,11 @@ theorem traceEqSum (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditi
       exact (congrArg e.v.ν this).trans_lt (smImpl ((e.valuationLePow_2 _).1 (hy i)))
     have le : ∀ {U}, ValuationSubringValuationCondition e.v U → ∀ {z : MatrixMvPolynomialCondition D.n ℂ}, (∀ i, e.v.ν (z i) ≤ 1) → ∀ i, e.v.ν ((U *ᵥ z) i) ≤ 1 := fun h _ k i =>
       le_of_forall_gt fun r l => h.valuationStrictBound (one_pos.trans l) (fun j => (k j).trans_lt l) i
-    have a1 := le (topCardGt cd fun i j => (totalDegreeIffEval i j).1) (fun i => sub_add_cancel _ ((idealEqFinrank (matrixInProof_3.isAlgebraicIff (u p)) *ᵥ z) i) ▸
+    have a1 := le (topCardGt cd fun i j => (argumentInProof_518 i j).1) (fun i => sub_add_cancel _ ((idealEqFinrank (matrixInProof_3.isAlgebraicIff (u p)) *ᵥ z) i) ▸
       (e.v.sumLeMul _ _).trans (max_le (differentiableOnGtEval i).le (le (subringPos_3 _) s2 i))) i
     rw [ha, Pi.smul_apply, s1, smul_eq_mul, mul_one] at a1
     refine a1.eq_of_not_lt fun l => ?_
-    have a2 := (topCardGt cd fun i j => (totalDegreeIffEval j i).2).valuationStrictBound one_pos (z := a • z) fun i =>
+    have a2 := (topCardGt cd fun i j => (argumentInProof_518 j i).2).valuationStrictBound one_pos (z := a • z) fun i =>
       (map_mul _ _ _).trans_lt (mul_lt_one_of_nonneg_of_lt_one_left (e.v.ν.nonneg _) l (s2 i))
     rw [← ha, mulVec_mulVec, ← castEqMatrix, iMemRules, singleIdentity_4, one_mulVec] at a2
     have a3 := Top.TopAdjoinIUnionTheory.subStrictBound_2 e.v.sumLeMul ((subringPos_3 (u' p)).valuationStrictBound one_pos (fun i => sub_sub_cancel _ ((idealEqFinrank (matrixInProof_3.isAlgebraicIff (u p)) *ᵥ z) i) ▸
@@ -235,9 +235,9 @@ theorem traceEqSum (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditi
       eq_add_of_sub_eq (Matrix.ext fun i k => by simpa [mul_apply, one_apply] using congrArg (Int.cast : ℤ → ℂ) (hZImpl i k)),
       add_mulVec, one_mulVec, smul_mulVec, Pi.add_apply, Pi.smul_apply, smul_eq_mul, add_sub_cancel_left, s1, map_one] at a3
     exact a3.false
-  obtain ⟨-, -, -, -, -, -, -, K, -, -, -, -, dotProductInProof, eK⟩ := starIdentity H submoduleInProof_8 submoduleInProof_8 ((mul_one d).symm ▸ cd) (mulApplyOfRealAdd hβ (subMembershipAddIff lv hγ')) o₂
+  obtain ⟨-, -, -, -, -, -, -, K, -, -, -, -, dotProductInProof, eK⟩ := starIdentity H argumentInProof_510 argumentInProof_510 ((mul_one d).symm ▸ cd) (mulApplyOfRealAdd hβ (subMembershipAddIff lv hγ')) o₂
     (by rw [mulIdentity_6, arithmeticActionMulIdentity, hx]; exact o₁)
-  obtain ⟨-, -, h, hΦ⟩ := (e.matrixInProof_50.phi 3 b submoduleInProof_8).2.2 φ f
+  obtain ⟨-, -, h, hΦ⟩ := (e.matrixInProof_50.phi 3 b argumentInProof_510).2.2 φ f
   have hConeEquivFrame : (e.Φ b φ).map (ofRealIdentity e (e.ι.comp ζ)) = diagonal (fun c => (p : ℂ) ^ (2 - e.s.w c : ℕ)) * h.1.map (ofRealIdentity e (e.ι.comp ζ)) := by
     rw [hΦ, Matrix.map_mul, diagonal_map (map_zero _)]; simp only [map_pow, map_natCast]
   have mvPolynomialPowerSeries := filterPadicAlgCl.map (f := ofRealIdentity e (e.ι.comp ζ)) hFiniteIUnionIdentity (map_zero _)
@@ -250,11 +250,11 @@ theorem traceEqSum (valuationEqMinpoly : PadicFrobenius.CoprimeSubalgebraConditi
   rw [hz, mulVec_smul] at submoduleGt_4
   have grImpl := matrixMembership F c1.1 (e.hH.2.1 ▸ e.hH.1.isKillingDistinct)
   generalize E₁ *ᵥ z = y at z1Impl ev submoduleGt_4
-  obtain ⟨i, hi, aevalEqZero⟩ := exists_min_image (univ.filter fun i => y i ≠ 0) e.s.w ((Function.ne_iff.1 z1Impl).imp fun i h =>
+  obtain ⟨i, hi, argumentInProof_447⟩ := exists_min_image (univ.filter fun i => y i ≠ 0) e.s.w ((Function.ne_iff.1 z1Impl).imp fun i h =>
     mem_filter.2 ⟨mem_univ _, h⟩)
   replace hi := (mem_filter.1 hi).2
   let q := Equiv.refl {a // e.s.w a = e.s.w i}
-  have y0Impl : ∀ c, e.s.w c < e.s.w i → y c = 0 := fun c l => by_contra fun z => (aevalEqZero c (mem_filter.2 ⟨mem_univ _, z⟩)).not_gt l
+  have y0Impl : ∀ c, e.s.w c < e.s.w i → y c = 0 := fun c l => by_contra fun z => (argumentInProof_447 c (mem_filter.2 ⟨mem_univ _, z⟩)).not_gt l
   have k1Impl := congrFun (consIdentity q grImpl.linearMapIff y0Impl) ⟨i, rfl⟩
   rw [grImpl.detEqFromCols, submoduleGt_4, smul_mulVec, one_mulVec] at k1Impl
   obtain rfl : 1 - ((e.s.w i : ℕ) : ℤ) = k := by exact_mod_cast mul_right_cancel₀ hi k1Impl

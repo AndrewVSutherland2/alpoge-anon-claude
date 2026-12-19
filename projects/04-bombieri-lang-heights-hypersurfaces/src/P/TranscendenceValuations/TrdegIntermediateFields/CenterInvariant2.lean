@@ -11,14 +11,14 @@ open UniformPoints.P (matrixInProof_19 BallEvalCondition_3)
 open UniformBoundedness.ReductionModP.J (evalInProof)
 variable {k K σ : Type} [Field k] [CharZero k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] {z : σ → K} {D : σ → Derivation k K K}
 
-theorem varAtlas (polynomialInProof : UniformPoints.W.SubmoduleCondition_20) (subMembership : UniformBounds.SubringSubCondition) (isHomogeneousIdentity : subringInProof_4 z D) (T : Finset K) (t0 : 0 ∉ T) : ∃ Ξ : Finset K, UniformPoints.W.submonoidEnd_2 k σ (T : Set K) Ξ := by
+theorem varAtlas (polynomialInProof : UniformPoints.W.SubmoduleCondition_20) (argumentInProof_508 : UniformBounds.SubringSubCondition) (isHomogeneousIdentity : subringInProof_4 z D) (T : Finset K) (t0 : 0 ∉ T) : ∃ Ξ : Finset K, UniformPoints.W.submonoidEnd_2 k σ (T : Set K) Ξ := by
   classical
   obtain ⟨c, -, al⟩ := polynomialInProof
   obtain ⟨e⟩ : Nonempty (σ ≃ Fin (Fintype.card σ)) := ⟨Fintype.equivFin σ⟩
   have f := subringInProof_255 isHomogeneousIdentity e.symm
   obtain ⟨θ, top⟩ := monicEqAlgebraMap f
   have argumentInProof_167 : ∀ τ, ∀ᶠ s in atTop, UniformPoints.W.TrdegOverCondition k (z ∘ e.symm) s ![τ] := fun τ => by
-    obtain ⟨d, d0, l, h⟩ := subMembership k K _ _ (z ∘ e.symm) ![τ] fun i => f.tb.isAlgebraic_field.1 _
+    obtain ⟨d, d0, l, h⟩ := argumentInProof_508 k K _ _ (z ∘ e.symm) ![τ] fun i => f.tb.isAlgebraic_field.1 _
     exact (eventually_ge_atTop l).mono fun s le => ⟨d, d0, fun O o => (h O o).trans (pow_le_pow_right' (oneBound_2 _ O) le)⟩
   obtain ⟨s, ⟨q1Impl, q2Impl⟩, q3Impl, q4Impl, q5⟩ := (((eventually_ge_atTop (Fintype.card σ)).and (eventually_ge_atTop (Module.finrank (adjoin k (range (z ∘ e.symm))) K))).and
     ((eventually_ge_atTop T.card).and ((argumentInProof_167 θ).and ((eventually_all_finset T).2 fun τ _ => argumentInProof_167 τ)))).exists
@@ -59,9 +59,9 @@ theorem centerInvariant (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondi
     | add a b _ _ p q =>
       rw [map_add]
       exact ⟨add_mem p.1 q.1, add_mem p.2 q.2⟩
-    | mul a b measureInProof_2 submoduleInProof_8 p q =>
+    | mul a b argumentInProof_487 argumentInProof_510 p q =>
       rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
-      exact ⟨mul_mem p.1 q.1, add_mem (mul_mem measureInProof_2 q.2) (mul_mem submoduleInProof_8 p.2)⟩
+      exact ⟨mul_mem p.1 q.1, add_mem (mul_mem argumentInProof_487 q.2) (mul_mem argumentInProof_510 p.2)⟩
   refine ⟨fun _ ⟨w, hOMembership_4, hw⟩ => ?_, fun e r l a => ?_⟩
   · rw [hJImpl mkSingle baseSuppIdentity w] at hw
     have := intermediateFieldBound (N := 1) J0Impl one_ne_zero hw (valuationBound_28 O _ h (fun _ => 1) i (fun _ => one_mem _) fun a b =>
@@ -72,7 +72,7 @@ theorem centerInvariant (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondi
     exact overEqLift l un.1 (intermediateFieldBound J0Impl un.1 hw ((valuationBound_28 O _ h _ i (uniformBounds k K isHomogeneousIdentity.fg σ O _ i (mulLePow π un)).2.1 fun a b => (st a).2 β addBound_2.mem.2.1 e
       (fun c q => (addBound a _ (addBound a c (r1 c q)).2).1) ((ddImpl a).1 O comapInProof.2 fun b q => a1 b (s1' q)) _).trans_eq (by rw [Function.update_self])) (pow_one _).le)
 
-theorem uniformPoints_52 (polynomialInProof : UniformPoints.W.SubmoduleCondition_20) (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (uniformPoints_53 : UniformPoints.P.SubringEvalCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (subMembership : UniformBounds.SubringSubCondition) :
+theorem uniformPoints_52 (polynomialInProof : UniformPoints.W.SubmoduleCondition_20) (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (uniformPoints_53 : UniformPoints.P.SubringEvalCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (existsMvPolynomialTotalDegree : UniformBounds.IsIntegralComapCondition) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) :
     UniformPoints.C.ValuationSubringMatrixCondition_2 := by
   intro k K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity ι _ b μ w ⟨T₀, h₀⟩ hμ
   classical
@@ -83,7 +83,7 @@ theorem uniformPoints_52 (polynomialInProof : UniformPoints.W.SubmoduleCondition
     have := hμ O
     rwa [ite_eq_right o] at this
   obtain ⟨B, hB⟩ : ∃ B : Finset K, ∀ c, c ∈ B ↔ c ∈ range b := ⟨_, fun c => (finite_range b).mem_toFinset⟩
-  obtain ⟨Ξ, comapIffValuation⟩ := varAtlas polynomialInProof subMembership isHomogeneousIdentity ((T₀ ∪ B).erase 0) (Finset.notMem_erase _ _)
+  obtain ⟨Ξ, comapIffValuation⟩ := varAtlas polynomialInProof argumentInProof_508 isHomogeneousIdentity ((T₀ ∪ B).erase 0) (Finset.notMem_erase _ _)
   obtain ⟨N, inlInr_2, hN⟩ := logHeightBound (σ := σ) vEqZero uniformBounds existsMvPolynomialTotalDegree fg (Ξ ∪ B).finite_toSet
   obtain ⟨W, fWImpl, w1Impl, w2Impl⟩ : ∃ W : Set K, W.Finite ∧ (∀ c ∈ Ξ ∪ B, c ∈ W) ∧ ∀ a ∈ Ξ, ∀ c ∈ Ξ, ∀ p ≤ N * w * N, ∀ q ≤ N * w * N, a ^ p / c ^ q ∈ W :=
     have f := Ξ.finite_toSet.image2 (fun (a : K) (p : ℕ) => a ^ p) (finite_Iic (N * w * N))

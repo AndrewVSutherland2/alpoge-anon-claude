@@ -100,7 +100,7 @@ theorem supportMonomialPos {a c : ℕ} (ha : 0 < a) (hac : a ≤ c) (he : 2 * R�
   rw [ArakelovDegree.logBound_16]
   set S₀ := subInProof_37 y R₀
   set t := matrixInProof_110 (c / a) R₀
-  have mapsToIdentity : ∀ j : Fin (2 * R₁),
+  have argumentInProof_484 : ∀ j : Fin (2 * R₁),
       d.rationalMapDegreeDefect (directSumSubspace S₀ (z.step (R₁ - j))) (fromCols (evalIff c (c / a) R₀ e j • t) (q • 1)) ≤
       subInProof_50 z R₁ j *
           (e * Real.log 2 + (e - 1 - j) * Real.log c - (R₀ - j - y.firstMoment) * Real.log (c / a)) -
@@ -110,7 +110,7 @@ theorem supportMonomialPos {a c : ℕ} (ha : 0 < a) (hac : a ≤ c) (he : 2 * R�
     rw [Fintype.card_fin, show 2 * (2 * R₀ + 1) + 1 = 4 * R₀ + 3 by ring, logIdentity_131 ha hc] at h
     rw [subInProof_50]
     linear_combination h + sectionsInProof_2
-  have key := Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => mapsToIdentity j
+  have key := Finset.sum_le_sum fun j (_ : j ∈ Finset.univ) => argumentInProof_484 j
   rw [iocEqRange R₁ fun s : ℝ =>
     d.supportGtLog S₀ t (z.step s) - FiniteMassSubmoduleSystem.rank (z.step s) * (y.firstMoment * Real.log |((c / a : ℚ) : ℝ)|)]
   simp only [BinaryForms.mulEqPrime, BinaryForms.sumIdentity_7, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_const,

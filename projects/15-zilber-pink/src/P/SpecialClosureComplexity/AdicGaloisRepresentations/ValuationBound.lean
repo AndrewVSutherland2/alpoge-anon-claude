@@ -35,11 +35,11 @@ theorem valuationBound_5 (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteD
   have natStarIdentityGt := morSubalgebraEndGt F₁ F₁ _ B' fr hF.symm le_rfl fun x m => ⟨⟨f, T.mNePolynomial.1, Polynomial.aeval_eq_zero_of_mem_rootSet m⟩,
     fun σ => T.mNePolynomial.2.2.2.2 _ (rtImpl σ x m)⟩
   obtain ⟨d₂, 𝓑, d0, dbImpl, cbImpl, fixedFieldMemIcc⟩ := fixedFieldMemIcc k y R U t B ‹_› G p v σ E x w 𝔱 δ₀ s h
-  obtain ⟨hEval_6, nb, totalDegreeIffEval⟩ := G.evalInProof_2.2
-  obtain ⟨⟨Ω, optionEquivLeftEqPolynomial, oneMemPow, evalEqFderiv⟩, -⟩ := wf D.L e _ (detNeZero D.mem) smImpl caImpl
+  obtain ⟨hEval_6, nb, argumentInProof_518⟩ := G.evalInProof_2.2
+  obtain ⟨⟨Ω, optionEquivLeftEqPolynomial, oneMemPow, argumentInProof_463⟩, -⟩ := wf D.L e _ (detNeZero D.mem) smImpl caImpl
   obtain ⟨r, hr⟩ : ∃ r, r = (discr F₁).natAbs * d * d₂ * p * hEval_6 := ⟨_, rfl⟩
   have p3Impl := h.1
-  have tendstoGtAtTop : 0 < r := by have := Int.natAbs_pos.2 (discr_ne_zero F₁); have := T.valuationBound_5.1; have := totalDegreeIffEval.1; rw [hr]; positivity
+  have tendstoGtAtTop : 0 < r := by have := Int.natAbs_pos.2 (discr_ne_zero F₁); have := T.valuationBound_5.1; have := argumentInProof_518.1; rw [hr]; positivity
   have mvPolynomialInProof := Int.natAbs_pos.2 (discr_ne_zero K)
   choose τ t1 t2 using fun ω : Ω => primeInProof _ (oneMemPow ω.2)
   choose l u _ l1 l2Impl expLeNorm logLeMul using fun ω : Ω => ch (matrixInProof_61 F₁ ⊓ matrixInProof_61 K) (τ ω) (r * (discr K).natAbs) 𝓑 ⟨F₁ ⊔ K, inferInstance,
@@ -56,14 +56,14 @@ theorem valuationBound_5 (chartAtEqFderiv : ChebotarevBound → SubmoduleFiniteD
       ne ω ((Nat.prime_dvd_prime_iff_eq v.hp.1 (u ω).hp.1).1 (v.hp.1.dvd_of_dvd_pow i)).symm
     have natAbsInProof_2 := subringInProof_30 v'.hp.1 h'.1 n'
     generalize ∏ ω, l ω ^ (c₂ + 3) = N at *
-    refine fin jd (a := matrixInProof_8 (isAlgebraicIff (w (3 * N)).1)) (a' := (matrixInProof_8 (isAlgebraicIff (w' (3 * N)).1))⁻¹) smImpl caImpl evalEqFderiv fun ω m => ?_
+    refine fin jd (a := matrixInProof_8 (isAlgebraicIff (w (3 * N)).1)) (a' := (matrixInProof_8 (isAlgebraicIff (w' (3 * N)).1))⁻¹) smImpl caImpl argumentInProof_463 fun ω m => ?_
     obtain ⟨ω, rfl⟩ : ∃ ω' : Ω, ω'.1 = ω := ⟨⟨ω, m⟩, rfl⟩
     haveI := Fact.mk (u ω).hp.1
     haveI := existsNumberFieldFinrank (F₁ ⊔ K)
     obtain ⟨ν, ⟨τ', supportEqUpdate, elimMono⟩, -⟩ := oneIdentity_20 _ (u ω) (F₁ ⊔ K)
     have hStarRingAutEqStar : ∀ {A : snocLast}, A ≤ F₁ ⊔ K → (τ ω)⁻¹ * (u ω).σ ∈ matrixInProof_61 A → ∀ a ∈ A, τ' a = τ ω a := fun i j a m =>
       (elimMono a (i m)).trans ((RingEquiv.symm_apply_eq _).1 (matrixIff_2.1 j a m))
-    exact polynomialIdentity_2 oneLtValuation prodEqZero genIdentity st submoduleInProof_140 submodulePderivGt R G matrixInProof_6 F s s' h h' T T' caImpl ca' eeImpl totalDegreeIffEval (ne ω) (fun j => n' (by
+    exact polynomialIdentity_2 oneLtValuation prodEqZero genIdentity st submoduleInProof_140 submodulePderivGt R G matrixInProof_6 F s s' h h' T T' caImpl ca' eeImpl argumentInProof_518 (ne ω) (fun j => n' (by
       rw [← j]; exact (dvd_pow_self _ (by omega)).trans (natDegreeBound ω))) (fun j => l1 ω (by rw [hr]; exact (j.mul_left _).mul_right _))
       (fun j => l1 ω (by rw [hr]; exact ((((j.mul_left _).mul_right _).mul_right _).mul_right _).mul_right _)) (natDegreeBound ω) cn
       (fun W => fixedFieldMemIcc _ W (fun j => l1 ω (by rw [hr, mul_assoc _ d₂]; exact ((j.mul_left _).mul_right _).mul_right _)) (l2Impl ω)) lv natAbsInProof_2 supportEqUpdate

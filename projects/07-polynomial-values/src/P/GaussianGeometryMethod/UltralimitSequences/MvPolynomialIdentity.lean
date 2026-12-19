@@ -80,13 +80,13 @@ theorem mvPolynomialIdentity_10 (W : ConeActMulActionDepthData R) {𝔖 : Set (�
     ∃ p : W.B (.fin fun i => ∏ P ∈ Ps i, P), (∀ g ∈ G, g • p = p) ∧
       dist p (W.ν _ ((r : ℝ≥0) • W.K Z fun p => top R.n 1 p.2)) ≤ depthInProof_6 R.n r * r * √W.z2Impl := by
   have : IsIsometricSMul G (W.B (.fin fun i => ∏ P ∈ Ps i, P)) := ⟨fun g => isometry_smul _ (g : RenamingSeq)⟩
-  obtain ⟨p, fix, isOpenMemTarget⟩ := IsCompleteCAT0.distLeR (G := G)
+  obtain ⟨p, fix, argumentInProof_479⟩ := IsCompleteCAT0.distLeR (G := G)
     (W.ν (.fin fun i => ∏ P ∈ Ps i, P) ((r : ℝ≥0) • W.K Z fun p => top R.n 1 p.2)) (depthInProof_6 R.n r * r * √W.z2Impl)
     fun g => by
       rw [Subgroup.smul_def, ← W.subgroupEquiv_5 _ _ _ ok, W.projectiveVarieties_8, W.impSmulGt _ _ _ fun α => ⟨_, h.addGtLog α⟩, dist_comm]
       refine W.distLeE Ps _ _ _ (fun i P hP => (Finset.mem_filter.1 (hIcoInclusion i hP)).2) ok fun P hP => ?_
       refine W.distLeMul_41 (hP.mono fun i hi => hIcoInclusion i hi) (hgood P hP) hσ hz h (h.smul g) hr fun α => ?_
       exact realZMODCondition_5 (hG g g.2 α) (hP.mono fun i hi => pow_dvd_pow_of_dvd (Finset.dvd_prod_of_mem _ hi) r)
-  exact ⟨p, fun g hg => fix ⟨g, hg⟩, isOpenMemTarget⟩
+  exact ⟨p, fun g hg => fix ⟨g, hg⟩, argumentInProof_479⟩
 
 end ArithmeticProofFramework.Ultralimits.AsymptoticsMeasureRealNonnegTheory

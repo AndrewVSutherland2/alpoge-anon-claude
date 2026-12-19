@@ -11,7 +11,7 @@ namespace ProjectiveVarieties.D
 open MvPolynomial hiding funext
 open IsLocalRing ProjectiveVarieties.B ProjectiveVarieties.B.SpanBoundArithmeticActionCondition UniformBoundedness.ReductionModP.J
 theorem addBoundRangeIdentityMap : IdealIdentitySummandData → IsPrimeIsHomogeneousCondition → IsCompactDomainCondition → DerivationBirationalCaseCondition := by
-  intro o addBound_2 pr N n d a b K _ _ O I m smImpl R _ _ x V y D rangeIdentity_3 ⟨hV, v3, gLePow⟩ isHomogeneousIdentity
+  intro o addBound_2 pr N n d a b K _ _ O I m smImpl R _ _ x V y D argumentInProof_500 ⟨hV, v3, gLePow⟩ isHomogeneousIdentity
   obtain ⟨-, -, toExtInProof, e₀, cn⟩ := addBound_2 N n d a b K O I m smImpl
   have nN : n + 1 ≤ N := ((o.bGt N n O _).2 smImpl).2.2 inferInstance
   have iffIdealMemSpanSingleton : (I.comap (map O.subtype)).map (map O.subtype) = I := (o.closure N K K O O (RingHom.id _) I fun _ => rfl).1
@@ -21,9 +21,9 @@ theorem addBoundRangeIdentityMap : IdealIdentitySummandData → IsPrimeIsHomogen
   have hJImpl : ∀ f ∈ I.comap (map O.subtype), ∀ k, homogeneousComponent k f ∈ I.comap (map O.subtype) := fun f h k =>
     Ideal.mem_comap.2 (T2Impl.homogeneousComponentEqBind O.subtype k f ▸ ((o.bGt N n K I).1 d a b m).2.1 _ h k)
   have submoduleSubmoduleZMod : ∀ f ∈ I.comap (map O.subtype), ∀ k, f.IsHomogeneous k → eval₂ ψ x f = 0 := fun f h k q =>
-    (logHeightLeFinrank x f).symm.trans ((rangeIdentity_3.1 _ k (q.map _)).1 h)
+    (logHeightLeFinrank x f).symm.trans ((argumentInProof_500.1 _ k (q.map _)).1 h)
   have x0 : ∀ l, x l ≠ 0 := fun l z => toExtInProof l (submoduleMatrix_10.iLeInrBound _ (Ideal.mem_map_of_mem _ (Ideal.mem_comap.2
-    ((rangeIdentity_3.1 _ 1 ((isHomogeneous_X O l).map _)).2 (by rw [map_X, aeval_X, z])))))
+    ((argumentInProof_500.1 _ 1 ((isHomogeneous_X O l).map _)).2 (by rw [map_X, aeval_X, z])))))
   have zMemO_2 : ∀ c : K, algebraMap K R c ∈ V → c ∈ O := fun c h => hV.le h
   have can := W.submoduleInProof_24.isHomogeneousOneOneNeZero smImpl.smooth
   simp only [logHeightLeFinrank] at v3 gLePow
@@ -113,7 +113,7 @@ theorem addBoundRangeIdentityMap : IdealIdentitySummandData → IsPrimeIsHomogen
     simp only [cardIdentityEqZero] at b ⊢
     exact (o.effectiveInProof_6 N n d' 0 M K O R _ Empty Unit ψ F Empty.elim _ Fin.elim0 (fun _ => x) _ g (fun j => (f1 j).2)
       (fun _ => ((o.gen N O _ F).1 R ψ x).1.2 ⟨bddSigmaLe, fun j => submoduleSubmoduleZMod _ (f1 j).1 _ (f1 j).2⟩)
-      (fun t => by rw [hψ]; exact Subalgebra.algebraMap_mem _ _) (fun i => i.elim0) (top_le_iff.1 (rangeIdentity_3.2.ge.trans (IntermediateField.adjoin.mono _ _ _ fun w h => .inr ⟨(), h⟩))) hUniformBoundsEqBy
+      (fun t => by rw [hψ]; exact Subalgebra.algebraMap_mem _ _) (fun i => i.elim0) (top_le_iff.1 (argumentInProof_500.2.ge.trans (IntermediateField.adjoin.mono _ _ _ fun w h => .inr ⟨(), h⟩))) hUniformBoundsEqBy
       (IsHomogeneousXPowEmptyTheory.valuationLtOne (IsHomogeneousXPowEmptyTheory.inlEqOne n) valuationLtOne) W a (fun i => i.elim0) (fun _ => l) (fun _ => S) (fun _ => id) (fun _ => κ) fun _ => ⟨r, x0 l, b, e⟩).trans_eq (congrArg (W.valuation · ^ M)
         (Matrix.det_submatrix_equiv_self (⟨Prod.snd, fun i => ((), i), fun _ => rfl, fun _ => rfl⟩ : Unit × Fin n ≃ Fin n) (Matrix.of fun a b => D a (x (S b) / x l))))
   obtain ⟨δ0, -, hValuationIffSpanUniv⟩ := valuationIff_24.1 spanUniv_9
@@ -121,8 +121,8 @@ theorem addBoundRangeIdentityMap : IdealIdentitySummandData → IsPrimeIsHomogen
   have realInProof_37 := nz ackBound_4 le'
   have hPowLePowLeftIdentity := (valuationIffPow realInProof_37 M).1 (le.trans (pow_le_pow_left₀ zero_le le' M))
   obtain ⟨T, _, d₁, G, g1, g2⟩ := T2Impl.rangeEqTop O.subtype hJImpl
-  have subgroupNormSq : FilterCondition (toAffinePoint O.subtype G) x := ⟨bddSigmaLe, fun f k h => (SetLike.ext_iff.1 (g2.trans ((congrArg inrBound iffIdealMemSpanSingleton).trans frameInProof_97)) f).trans (rangeIdentity_3.1 f k h)⟩
-  have fr : IsFractionRing (Algebra.adjoin K (Set.range fun j => x j / x l)) R := EqOnAdjoinAddMemCancelRightTheory.mvPolynomialEqEval (top_le_iff.1 (rangeIdentity_3.2.ge.trans (IntermediateField.adjoin_le_iff.2 (by
+  have subgroupNormSq : FilterCondition (toAffinePoint O.subtype G) x := ⟨bddSigmaLe, fun f k h => (SetLike.ext_iff.1 (g2.trans ((congrArg inrBound iffIdealMemSpanSingleton).trans frameInProof_97)) f).trans (argumentInProof_500.1 f k h)⟩
+  have fr : IsFractionRing (Algebra.adjoin K (Set.range fun j => x j / x l)) R := EqOnAdjoinAddMemCancelRightTheory.mvPolynomialEqEval (top_le_iff.1 (argumentInProof_500.2.ge.trans (IntermediateField.adjoin_le_iff.2 (by
     rintro _ ⟨a, b, rfl⟩
     rw [← div_div_div_cancel_right₀ (x0 l)]
     exact div_mem (IntermediateField.subset_adjoin _ _ ⟨a, rfl⟩) (IntermediateField.subset_adjoin _ _ ⟨b, rfl⟩)))))
@@ -144,7 +144,7 @@ theorem addBoundRangeIdentityMap : IdealIdentitySummandData → IsPrimeIsHomogen
   rw [← ht, ← e1] at sV ⊢
   generalize X l ^ e₀ * f = f' at sV hIsHomogeneousXPowIdentity ⊢
   have zeroMembership_2 : ∀ f ∈ I, f.IsHomogeneous (e₀ + k) → aeval (z l) f = 0 := fun f q h => by
-    rw [← logDetEqMax, aeval_def, T2Impl.aevalEqPolynomial_2 _ _ _ h, ← aeval_def, (rangeIdentity_3.1 f _ h).1 q, mul_zero]
+    rw [← logDetEqMax, aeval_def, T2Impl.aevalEqPolynomial_2 _ _ _ h, ← aeval_def, (argumentInProof_500.1 f _ h).1 q, mul_zero]
   by_cases q : f' ∈ I
   · rw [zeroMembership_2 f' q hIsHomogeneousXPowIdentity]
     exact zero_mem _

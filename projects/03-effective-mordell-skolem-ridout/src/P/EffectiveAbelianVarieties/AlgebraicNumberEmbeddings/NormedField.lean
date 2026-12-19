@@ -300,7 +300,7 @@ theorem mulNeZeroTwoNeZeroGt_2 (h : subringMvPolynomial Ω) {r : ℕ} (hr : 2 �
     exact left_ne_zero_of_mul hb
   have up : ∀ b : ZmultiplesCarrier n, r ^ (j + 1) • b ∈ submoduleInProof_19 n → m • b ∈ submoduleInProof_19 n := fun b hb => by
     rw [hm, mul_smul]; exact nsmul_mem hb _
-  have pts : ∀ a : ZmultiplesCarrier n, ∃ (d : ℂ) (w : toLexInProof n m → AlgebraicNumberSetting.AlgebraicNumbers), d ≠ 0 ∧ (∀ i, ‖e (w i)‖ = 1) ∧
+  have argumentInProof_498 : ∀ a : ZmultiplesCarrier n, ∃ (d : ℂ) (w : toLexInProof n m → AlgebraicNumberSetting.AlgebraicNumbers), d ≠ 0 ∧ (∀ i, ‖e (w i)‖ = 1) ∧
       periodPair m Ω (mapsToIdentity Ω (existsEncArr a)) = d • fun i => ι (w i * θ (m • a + natDegreeEqEval i)) := fun a => by
     choose w w1Impl w2Impl using fun i : toLexInProof n m => normIdentity_100 ι e (subIsSymm (natDegreeEqEval i) (m • a))
     refine ⟨_, w, mul_ne_zero (inv_ne_zero (valueNeZero_7
@@ -313,7 +313,7 @@ theorem mulNeZeroTwoNeZeroGt_2 (h : subringMvPolynomial Ω) {r : ℕ} (hr : 2 �
     simp only [Complex.ofReal_one, one_mul, Complex.ofReal_ratCast]
     ring
   obtain ⟨S, hS⟩ := algebraMapIffUniv h toSubmoduleInProof_2 m0 ι fun a => by
-    obtain ⟨d, w, -, -, k⟩ := pts a
+    obtain ⟨d, w, -, -, k⟩ := argumentInProof_498 a
     exact ⟨d, _, k⟩
   have idealMvPolynomial : ∀ x : (Σ _ : Unit, toLexInProof n m) → AlgebraicNumberSetting.AlgebraicNumbers, (∀ c : AlgebraicNumberSetting.AlgebraicNumbers, ∀ p ∈ S,
       eval₂ (algebraMap subringInProof_16 AlgebraicNumberSetting.AlgebraicNumbers) (fun i => c * x i) p = 0) ↔
@@ -339,7 +339,7 @@ theorem mulNeZeroTwoNeZeroGt_2 (h : subringMvPolynomial Ω) {r : ℕ} (hr : 2 �
       exact nz x x0 () (by rw [hd, k1Impl, zero_smul])
   refine ⟨j, C, fun a b hb => ?_⟩
   obtain ⟨i, l, rfl⟩ := addIdentity_214 m0 (up b hb)
-  obtain ⟨d, w, d0, w1Impl, k⟩ := pts ((m : ℚ)⁻¹ • a)
+  obtain ⟨d, w, d0, w1Impl, k⟩ := argumentInProof_498 ((m : ℚ)⁻¹ • a)
   rw [← Nat.cast_smul_eq_nsmul ℚ m, smul_inv_smul₀ (Nat.cast_ne_zero.2 m0)] at k
   have x0 : (fun i : Σ _ : Unit, toLexInProof n m => w i.2 * θ (a + natDegreeEqEval i.2)) ≠ 0 := fun z => by
     have k1Impl := h.valueNeZero_10 toSubmoduleInProof_2 m0 (existsEncArr ((m : ℚ)⁻¹ • a))

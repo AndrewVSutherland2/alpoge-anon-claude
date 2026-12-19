@@ -58,9 +58,9 @@ theorem matrixInProof_763 (w : SubringCountableCondition) (valuationEqMinpoly : 
 def MvPolynomialTopCondition_188 : Prop := SubgroupTopCondition (naturalInProof_36 := (PureShimuraBounds.Y.mvPolynomialInProof_3 28)) (Sₜ := PureShimuraBounds.Y.EncArrTopEncData.top) fun {_ _ p _} e _ => ∀ N k, MatrixLiftCondition_4 e k fun I => ∀ n b κ V π y g, submoduleInProof_7 N b κ I n V π y g → ∀ z ∈ V.mvPowerSeries_2,
   ∀ z' : V.S →+* e.W, z.comp π = z'.comp π → (∀ i f, matrixInProof_3.OverSpecOpensData b i f → ∀ l, z (y (f l)) = z' (y (f l))) ∧
     ((∀ r, (p : e.W) ∣ z (y r) - z' (y r)) → z.comp y = z'.comp y ∧ g.map z = g.map z')
-theorem prodIdentityValuationSubring (w : SubringCountableCondition) (toAffinePoint : PrimeMatrixCondition) (mvPolynomialSubring : IsHausdorffCondition) (zMod_11 : NontrivialIsSaturatedCondition) (psImpl : MvPolynomialTopCondition_15) (isHomogeneousIdentity : MvPolynomialTopCondition_17) (mapDomainEqDegree : MvPolynomialTopCondition_111) (sp : MvPolynomialTopCondition_72) : MvPolynomialTopCondition_188 := PureShimura.PadicFrobenius.SubgroupTopCondition.up (
-  mvPolynomialDepGt psImpl <| mvPolynomialDepGt isHomogeneousIdentity <| mvPolynomialDepGt mapDomainEqDegree <| mvPolynomialDepGt sp <|
-    mvPolynomialTop fun D _ p _ e _ h3 _ sp _ mapDomainEqDegree _ isHomogeneousIdentity _ psImpl N k M countableMvPolynomial a m U φ I _ _ n b κ V π y g s z hz z' e1 => by
+theorem prodIdentityValuationSubring (w : SubringCountableCondition) (toAffinePoint : PrimeMatrixCondition) (mvPolynomialSubring : IsHausdorffCondition) (zMod_11 : NontrivialIsSaturatedCondition) (psImpl : MvPolynomialTopCondition_15) (isHomogeneousIdentity : MvPolynomialTopCondition_17) (argumentInProof_483 : MvPolynomialTopCondition_111) (sp : MvPolynomialTopCondition_72) : MvPolynomialTopCondition_188 := PureShimura.PadicFrobenius.SubgroupTopCondition.up (
+  mvPolynomialDepGt psImpl <| mvPolynomialDepGt isHomogeneousIdentity <| mvPolynomialDepGt argumentInProof_483 <| mvPolynomialDepGt sp <|
+    mvPolynomialTop fun D _ p _ e _ h3 _ sp _ argumentInProof_483 _ isHomogeneousIdentity _ psImpl N k M countableMvPolynomial a m U φ I _ _ n b κ V π y g s z hz z' e1 => by
   obtain ⟨T, ρ, ρ', h1, h2, h4, x⟩ := prodIdentity_2 (valuationSubringInProof_3 w _) toAffinePoint mvPolynomialSubring s.2.2.1 s.2.2.1
   have finrankEqSubmodule := (valuationSubringInProof_3 w e.toLoc).2.1
   obtain ⟨v, rfl, rfl⟩ := x _ z z' finrankEqSubmodule.2 e1.symm
@@ -68,7 +68,7 @@ theorem prodIdentityValuationSubring (w : SubringCountableCondition) (toAffinePo
   obtain ⟨m', k', -, ⟨u', -⟩, s2⟩ := submoduleInProof_500 w zMod_11 mvPolynomialSubring s h2
   have q := nonsing_inv_mul_cancel_right _ (g.map ρ') (isUnitDet u)
   rw [h4, ← q, mul_assoc, mul_assoc, ← mul_assoc (g.map ρ)] at s2
-  have P := ((psImpl _ 0 b m' b m' _ _ _ _ _ _).2 (mapDomainEqDegree M countableMvPolynomial a m b m' b m' N κ k' κ k' T _ _ _ _ _
+  have P := ((psImpl _ 0 b m' b m' _ _ _ _ _ _).2 (argumentInProof_483 M countableMvPolynomial a m b m' b m' N κ k' κ k' T _ _ _ _ _
     (u'.mul (isUnit_nonsing_inv_iff.2 u)) s1 s2)).1 _ v
   obtain ⟨q1Impl, _, c, c', q2Impl, q3Impl⟩ := sp M countableMvPolynomial b m' e.W (v.comp T.j) finrankEqSubmodule _ (mulMemExistsSingle k' (existsSingleMembership h3 k'))
   refine ⟨fun i f cf l => ?_, fun d => ?_⟩
@@ -115,9 +115,9 @@ theorem matrixInProof_802 (w : SubringCountableCondition) (mvPolynomialSubring :
   obtain ⟨d', hd⟩ := existsDerivation_4 W mvPolynomialSubring π V.pad.2.toIsHausdorff δ (fun i l => (hm.2 l).symm ▸ (hδ i).2 l) d
   exact sysMemMatrixCondition inj hd (F.fl φ φ' d'))
 theorem matrixGenIdentity (w : SubringCountableCondition) (finrankIdentityNeZero : PrimeLiftCondition) (el : IdealIsAdicCompleteCondition) (ex : SubmonoidSubmoduleCondition) (toAffinePoint : PrimeMatrixCondition) (e1 : ProdSymCondition) (mvPolynomialSubring : IsHausdorffCondition) (zMod_11 : NontrivialIsSaturatedCondition) (morSubalgebraEndGt : IntermediateFieldIsAlgClosed) (coeffIffRange : MvPolynomialTopCondition_39) (ar : MvPolynomialTopCondition_129)
-    (matrixInProof_23 : MvPolynomialTopCondition_12) (cn : MvPolynomialTopCondition_16) (genIdentity : MvPolynomialTopCondition_95) (ch : MvPolynomialTopCondition_109) (finrankEqSubmodule : MvPolynomialTopCondition_191) (evalEqSuccAbove : MvPolynomialTopCondition_188) (totalDegreeIffEval : MvPolynomialTopCondition_187) : MvPolynomialTopCondition_24 := PureShimura.PadicFrobenius.SubgroupTopCondition.up (
-  mvPolynomialDepGt (mvPolynomialToLoc coeffIffRange) <| mvPolynomialDepGt (mvPolynomialToLoc ar) <| mvPolynomialDepGt matrixInProof_23 <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax cn)) <| mvPolynomialDepGt genIdentity <| mvPolynomialDepGt ch <| mvPolynomialDepGt finrankEqSubmodule <| mvPolynomialDepGt evalEqSuccAbove <| mvPolynomialDepGt totalDegreeIffEval <|
-    mvPolynomialTop fun D _ p _ e _ _ _ totalDegreeIffEval _ evalEqSuccAbove _ finrankEqSubmodule _ ch _ genIdentity _ cn _ matrixInProof_23 _ ar _ ⟨r⟩ N M countableMvPolynomial a m U φ I l nb n hn P hP pPImpl => by
+    (matrixInProof_23 : MvPolynomialTopCondition_12) (cn : MvPolynomialTopCondition_16) (genIdentity : MvPolynomialTopCondition_95) (ch : MvPolynomialTopCondition_109) (finrankEqSubmodule : MvPolynomialTopCondition_191) (evalEqSuccAbove : MvPolynomialTopCondition_188) (argumentInProof_518 : MvPolynomialTopCondition_187) : MvPolynomialTopCondition_24 := PureShimura.PadicFrobenius.SubgroupTopCondition.up (
+  mvPolynomialDepGt (mvPolynomialToLoc coeffIffRange) <| mvPolynomialDepGt (mvPolynomialToLoc ar) <| mvPolynomialDepGt matrixInProof_23 <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax cn)) <| mvPolynomialDepGt genIdentity <| mvPolynomialDepGt ch <| mvPolynomialDepGt finrankEqSubmodule <| mvPolynomialDepGt evalEqSuccAbove <| mvPolynomialDepGt argumentInProof_518 <|
+    mvPolynomialTop fun D _ p _ e _ _ _ argumentInProof_518 _ evalEqSuccAbove _ finrankEqSubmodule _ ch _ genIdentity _ cn _ matrixInProof_23 _ ar _ ⟨r⟩ N M countableMvPolynomial a m U φ I l nb n hn P hP pPImpl => by
   have W := valuationSubringInProof_3 w e.toLoc
   obtain ⟨-, pa, -, hCardIdentity_7, -, ac, -⟩ := w.2 p e.toLoc
   have cn := fun U I => ((cn _ _ _ ((matrixInProof_23 _ a m).2 _ l).1 e.W rfl e.toRingHomSubtype U W hCardIdentity_7).2 (4 * N + 1) I).1
@@ -150,14 +150,14 @@ theorem matrixGenIdentity (w : SubringCountableCondition) (finrankIdentityNeZero
       _ hz (uniformPoints_5 (.inl ⟨_, rfl⟩) (finrankEqSubmodule r N M countableMvPolynomial a m U₁ φ I₁ l hMatIdentity_2 n hn b κ V _ y g s f F f1 f3Impl matrixInProof))).imp fun _ =>
         .imp fun _ => .imp_left MvPowerSeries.isUnit_iff_constantCoeff.2
   obtain ⟨I₂, P₂⟩ := cn U₁ I₁ U₂ τ b1Impl
-  obtain ⟨y₀, g₀, s₂⟩ := totalDegreeIffEval N M countableMvPolynomial a m U₂ φ I₂ l (P₂.2.1 ▸ hMatIdentity_2.pull b1Impl) d2 n hn b κ V₂ ω _ _
+  obtain ⟨y₀, g₀, s₂⟩ := argumentInProof_518 N M countableMvPolynomial a m U₂ φ I₂ l (P₂.2.1 ▸ hMatIdentity_2.pull b1Impl) d2 n hn b κ V₂ ω _ _
     ((submoduleIff_60 P₂ b3Impl).1 (b4Impl ▸ submoduleInProof_500 w zMod_11 mvPolynomialSubring s b2Impl)) n2Impl pointSubmoduleLePow
   obtain ⟨Q, -, q⟩ := ((zMod_11 p _ _ U W).2 U₂ _ (a1.comp b1Impl)).2.2.2 P ((idealValuationSubring p e.W).comap (constantCoeff.comp f')) hP inferInstance pPImpl le
   exact ⟨b, κ, U₂, _, _, _, (submoduleIff_60 P₁ b1Impl).2 ((submoduleIff_60 P₂ MvPolynomialIsHomogeneousCondition.idImpl).2 s₂), Q, q⟩)
 theorem matrixZMod_29 (w : SubringCountableCondition) (finrankIdentityNeZero : PrimeLiftCondition) (valuationEqMinpoly : CoprimeSubalgebraConditionCondition) (el : IdealIsAdicCompleteCondition) (ex : SubmonoidSubmoduleCondition) (toAffinePoint : PrimeMatrixCondition) (e1 : ProdSymCondition) (mvPolynomialSubring : IsHausdorffCondition) (zMod_11 : NontrivialIsSaturatedCondition) (morSubalgebraEndGt : IntermediateFieldIsAlgClosed) (coeffIffRange : MvPolynomialTopCondition_39)
-    (ar : MvPolynomialTopCondition_129) (matrixInProof_23 : MvPolynomialTopCondition_12) (psImpl : MvPolynomialTopCondition_15) (hf : MvPolynomialTopCondition_116) (cn : MvPolynomialTopCondition_16) (ld : MvPolynomialTopCondition_120) (hc : MvPolynomialTopCondition_59) (isHomogeneousIdentity : MvPolynomialTopCondition_17) (genIdentity : MvPolynomialTopCondition_95) (mapDomainEqDegree : MvPolynomialTopCondition_111) (sp : MvPolynomialTopCondition_72)
+    (ar : MvPolynomialTopCondition_129) (matrixInProof_23 : MvPolynomialTopCondition_12) (psImpl : MvPolynomialTopCondition_15) (hf : MvPolynomialTopCondition_116) (cn : MvPolynomialTopCondition_16) (ld : MvPolynomialTopCondition_120) (hc : MvPolynomialTopCondition_59) (isHomogeneousIdentity : MvPolynomialTopCondition_17) (genIdentity : MvPolynomialTopCondition_95) (argumentInProof_483 : MvPolynomialTopCondition_111) (sp : MvPolynomialTopCondition_72)
     (ch : MvPolynomialTopCondition_109) : MvPolynomialTopCondition_24 :=
   have a := matrixInProof_763 w valuationEqMinpoly matrixInProof_23 psImpl cn isHomogeneousIdentity hc ld
-  have b := prodIdentityValuationSubring w toAffinePoint mvPolynomialSubring zMod_11 psImpl isHomogeneousIdentity mapDomainEqDegree sp
+  have b := prodIdentityValuationSubring w toAffinePoint mvPolynomialSubring zMod_11 psImpl isHomogeneousIdentity argumentInProof_483 sp
   matrixGenIdentity w finrankIdentityNeZero el ex toAffinePoint e1 mvPolynomialSubring zMod_11 morSubalgebraEndGt coeffIffRange ar matrixInProof_23 cn genIdentity ch a b (matrixInProof_802 w mvPolynomialSubring zMod_11 morSubalgebraEndGt coeffIffRange ar matrixInProof_23 hf a b)
 end PureShimura.PadicEtaleCharts.ToIsHausdorffIsRegularTheory

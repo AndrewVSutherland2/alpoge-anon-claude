@@ -287,8 +287,8 @@ theorem existsCastMatrixCoeffMembership (F : frameInProof) (logLeMul : ModelSequ
     obtain ⟨v, S'', -, -, univPiFinset⟩ := F.coeffMembershipIdentity_6 (mulIdentity_5 γ)
     rw [map_one, xIdentity_13, neg_sub, univPiFinset, existsIsUnitFactorial_2, F.mulEqAdd_4 _ _ _ _ _ _ (xs γ) filterUpwardsEventuallyGeAtTopGt] at t3Impl
     simp only [mul_zero, zero_mul, sub_zero, Matrix.zero_mul, zero_smul, add_zero, neg_zero] at t3Impl
-    obtain ⟨_, ltOfLeOfNeSubAddCancel⟩ := F.lieMembership (m s hs _) t3Impl
-    exact F.lieMembership_2 (m s hs _) ltOfLeOfNeSubAddCancel
+    obtain ⟨_, argumentInProof_482⟩ := F.lieMembership (m s hs _) t3Impl
+    exact F.lieMembership_2 (m s hs _) argumentInProof_482
   · obtain ⟨y1Impl, y2⟩ := toRIdentity F.l2Impl (π true (1 * R * 1⁻¹)) evalEqOne.1
     have hRLeY : castMatrix ℝ (π true (1 * R * 1⁻¹)) - 1 ∈ submoduleInProof_2 𝒰 := matrixEqCastMatrix_3 (K := ℝ) _ ▸ toRMemSubmodule_2 (u1.ge (Submodule.subset_span ⟨1, rfl⟩))
     have maxInProof := neg_mem (submoduleMembership_17 evalEqOne.2.2 _ hRLeY)
@@ -460,7 +460,7 @@ theorem mulIdentityPos_4 (aevalEqSpan : GaloisOrbitLemmas.ContainsSpecialLinearC
 theorem addBoundAddIdentity (F : frameInProof) (expLeNorm : SubmoduleFinrankCondition) (aevalEqSpan : GaloisOrbitLemmas.ContainsSpecialLinearCondition_8) (gp : ContainsSpecialLinearCardCondition_22) (e1 : ContainsSpecialLinearSubCondition) (e2 : ContainsSpecialLinearCoeffCondition) (evalEqSuccAbove : ContainsSpecialLinearCardCondition_18) : ContainsSpecialLinearCardCondition_30 :=
   fun g r M c₀ d _ R₀ hB₀ hg₀ hr₀ hOneBound_23 hc₀ hd₀ => by
   obtain ⟨c₁, hCardFactorialCardBound, evalEqSuccAbove⟩ := evalEqSuccAbove g r c₀ d R₀ hB₀ hg₀ hr₀ hc₀ hd₀
-  obtain ⟨c₂, hMatrixMembershipLie, mvPolynomialLeFinrank⟩ := mulIdentityPos_4 aevalEqSpan gp (g + r) _ (hB₀.E 1) (MixedSiegelBounds.R.addBound_37 hB₀ hg₀ hr₀)
+  obtain ⟨c₂, hMatrixMembershipLie, argumentInProof_491⟩ := mulIdentityPos_4 aevalEqSpan gp (g + r) _ (hB₀.E 1) (MixedSiegelBounds.R.addBound_37 hB₀ hg₀ hr₀)
   rw [SiegelOptimalBounds.addIdentity_3] at hMatrixMembershipLie
   obtain ⟨c₃, hDerivationIdentityCardFactorial, e2⟩ := e2 g r R₀ hB₀ hg₀ hr₀
   obtain ⟨c₄, hValuationIdentityCard, pb⟩ := SiegelOptimalBounds.powBoundInProof_26 3 (c₁ + c₂ + 1)
@@ -470,8 +470,8 @@ theorem addBoundAddIdentity (F : frameInProof) (expLeNorm : SubmoduleFinrankCond
     (le_add_right hr₀) (le_add_right hOneBound_23) (Nat.le_add_left _ _)
   refine ⟨B, MixedSiegelBounds.R.shift (hB₀.E 42) (SiegelOptimalBounds.rBound _ _) (SiegelOptimalBounds.up hCardFactorialCardBound) le_rfl hMonoLeAddRight, fun e _ h S Γ ρ hd comapIffValuation => ?_⟩
   clear hMonoLeAddRight hCardFactorialCardBound hMatrixMembershipLie hDerivationIdentityCardFactorial hValuationIdentityCard
-  obtain ⟨s, y, n, β, mapsToIdentity, T, π, A, α, existsIsUnitFactorial_2, D, gen, b1Impl, b2Impl, a, ha, s1, s2, ad⟩ := evalEqSuccAbove X e h S Γ ρ hX hd comapIffValuation
-  refine ⟨s, y, n, β, mapsToIdentity, T, existsIsUnitFactorial_2, fun K κ t => ?_⟩
+  obtain ⟨s, y, n, β, argumentInProof_484, T, π, A, α, existsIsUnitFactorial_2, D, gen, b1Impl, b2Impl, a, ha, s1, s2, ad⟩ := evalEqSuccAbove X e h S Γ ρ hX hd comapIffValuation
+  refine ⟨s, y, n, β, argumentInProof_484, T, existsIsUnitFactorial_2, fun K κ t => ?_⟩
   have hX' : (2 : ℝ) ≤ X := by exact_mod_cast hX
   have hE : (2 : ℝ) ≤ 2 ^ X ^ c₁ := le_self_pow₀ (by norm_num) (by positivity)
   have hMap_3 : (2 : ℝ) ^ X ^ c₁ ≤ (2 ^ X ^ c₁) ^ 3 := bLePow_2 hE 2
@@ -501,7 +501,7 @@ theorem addBoundAddIdentity (F : frameInProof) (expLeNorm : SubmoduleFinrankCond
   have hα := fun j => (b1Impl j).1
   rcases t with t | t
   · obtain ⟨mulIdentity, n1, n2Impl, toNNRealSubmodule⟩ := powPos_6 hW (fun i => endInProof ρ (fun u => (β i u).1) (κ i) (T i) (.inl t : ExpCondition_3 g r M)) _
-      fun i ⟨st, b, l1, l2Impl⟩ => mvPolynomialLeFinrank Γ (ρ true) (ρ false) (α true) (α false) A (kroneckerMapCast_2 (κ i)) K _ gen (f4 _) (f4 _)
+      fun i ⟨st, b, l1, l2Impl⟩ => argumentInProof_491 Γ (ρ true) (ρ false) (α true) (α false) A (kroneckerMapCast_2 (κ i)) K _ gen (f4 _) (f4 _)
         (hE.trans hMap_3) (by
           have := b2Impl i _ b (baseVarInProof_8 st.1) l1 l2Impl
           rw [← mulIdentity_89, ← mulIdentity_89]
@@ -550,7 +550,7 @@ theorem addBoundAddIdentity (F : frameInProof) (expLeNorm : SubmoduleFinrankCond
       simp only [← mulIdentity_89, mulIdentity_252]
       exact this
   · obtain ⟨mulIdentity, n1, n2Impl, toNNRealSubmodule⟩ := powPos_6 hW (fun i => endInProof ρ (fun u => (β i u).1) (κ i) (T i) (.inr t : ExpCondition_3 g r M)) _
-      fun i _ => mvPolynomialLeFinrank Γ (ρ true) (ρ true) (α true) (α true) A (kroneckerMapCast ((ρ true (T i)).1 - 1)) K _ gen (f4 _) (f4 _)
+      fun i _ => argumentInProof_491 Γ (ρ true) (ρ true) (α true) (α true) A (kroneckerMapCast ((ρ true (T i)).1 - 1)) K _ gen (f4 _) (f4 _)
         (hE.trans hMap_3) (by
           rw [mulIdentity_179, mul_sub, sub_mul, mul_one, mulEqOne_28]
           exact xLePow (matrixPowBound (normSubLeAddLeAdd ((b1Impl true).2 _ (.inr ⟨i, rfl⟩)).1 matrixInProof_122)) (expIdentity hE).2) (sh _) (sh _)

@@ -16,7 +16,7 @@ theorem prodIdentityExtTUCondition (E : Ext) (modelInProof_5 : LieSubmoduleSubmo
     (insFib E modelInProof_5 hCardBound_3 lowOneApply morSubalgebraEndGt)
 theorem rBoundContainsSpecialLinear_2 (E : Ext) (h0 : submoduleField) (wt : kroneckerMapTraceEnd) (argumentInProof_168 : NumberFieldValuationSubringCondition_2) (hCardBound_3 : LieCondition) (rc : ContainsSpecialLinearValuation) (fractionRingAlgebraMap : ContainsSpecialLinearNumberField_2) (d1 : ContainsSpecialLinearSubCondition_2) (d2 : ElimCardContainsSpecialLinear_2)
     {j : ℕ} (hj : j ≤ 55) (lw : ∀ g M, MixedSiegelBounds.subringInProof 8 g M → Lw g M)
-    (evalEqFderiv : ∀ g M, MixedSiegelBounds.subringInProof 8 g M → ∀ r R, MixedSiegelBounds.repEqTop g r M R → ContainsSpecialLinearCharZero_6 g r M (SiegelOptimalBounds.E j R)) : MixedSiegelBounds.SubringSubCondition_5 := by
+    (argumentInProof_463 : ∀ g M, MixedSiegelBounds.subringInProof 8 g M → ∀ r R, MixedSiegelBounds.repEqTop g r M R → ContainsSpecialLinearCharZero_6 g r M (SiegelOptimalBounds.E j R)) : MixedSiegelBounds.SubringSubCondition_5 := by
   intro g M lv r R finiteTypeEqSpec
   have hM : M ≤ R := (SiegelOptimalBounds.rBound 95 M).trans finiteTypeEqSpec.1
   have hR : SiegelOptimalBounds.IsLarge R := le_trans (Nat.le_add_left _ g) ((SiegelOptimalBounds.rBound 8 _).trans ((Nat.self_le_factorial _).trans
@@ -25,7 +25,7 @@ theorem rBoundContainsSpecialLinear_2 (E : Ext) (h0 : submoduleField) (wt : kron
   have la : ∀ a ≤ g, MixedSiegelBounds.subringInProof 8 a M := fun a ha =>
     ⟨lv.1, (Nat.factorial_dvd_factorial (SiegelOptimalBounds.stepIffWIdentityLe 8 (Nat.add_le_add_right ha _))).trans lv.2⟩
   obtain ⟨c, toAffinePoint, h⟩ := addGtTrue E h0 wt argumentInProof_168 hCardBound_3 rc fractionRingAlgebraMap d1 d2 (hR.E 55) (SiegelOptimalBounds.cardLeMinpoly _ ((Nat.le_add_left r g).trans finiteTypeEqSpec.2))
-    (SiegelOptimalBounds.cardLeMinpoly _ hM) g (SiegelOptimalBounds.cardLeMinpoly _ hg) fun a ha => ⟨lw a M (la a ha), fun m n R₀ x y => evalEqFderiv a M (la a ha) r R
+    (SiegelOptimalBounds.cardLeMinpoly _ hM) g (SiegelOptimalBounds.cardLeMinpoly _ hg) fun a ha => ⟨lw a M (la a ha), fun m n R₀ x y => argumentInProof_463 a M (la a ha) r R
       ⟨finiteTypeEqSpec.1, (Nat.add_le_add_right ha r).trans finiteTypeEqSpec.2⟩ m n R₀ x ((SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe hj R).trans y)⟩
   rw [SiegelOptimalBounds.addIdentity_3] at toAffinePoint h
   have b : SiegelOptimalBounds.iteratedTower (198 * (g + 1)) (SiegelOptimalBounds.E (71 + 55) R) ≤ SiegelOptimalBounds.E 128 R := by

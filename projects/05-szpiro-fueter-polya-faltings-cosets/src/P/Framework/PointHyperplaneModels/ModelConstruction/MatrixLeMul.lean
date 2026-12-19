@@ -44,10 +44,10 @@ theorem existsNullCondition_5 (O : FamIsClosedIInterData K (eventuallyFixingGL p
     rw [← j.logLeNatAbs, FiniteMassSubmoduleSystem.appIdentity_14]
     simp only [SubmoduleSystem.Hom.appIdentity_6]
     exact e
-  have logLeNatAbs : ∀ κ [Fintype κ] (A : valuationSubringRatFunc_4.M.Sub κ), FiniteMassSubmoduleSystem.rank (M := O₂.M) (φ.app κ A) = FiniteMassSubmoduleSystem.rank A :=
+  have argumentInProof_481 : ∀ κ [Fintype κ] (A : valuationSubringRatFunc_4.M.Sub κ), FiniteMassSubmoduleSystem.rank (M := O₂.M) (φ.app κ A) = FiniteMassSubmoduleSystem.rank A :=
     fun κ _ A => by rw [hφ, FiniteMassSubmoduleSystem.LaxHom.rank_app]
-  have linearMapIff : ∀ x, FiniteMassSubmoduleSystem.mapFiltration φ (logLeNatAbs Unit) x = c.linearMapIff (j.linearMapIff x) := fun x => L2Filtration.ext (funext fun t => hφ Unit _)
-  exact ⟨O₂.M, φ, logLeNatAbs, V', linearMapIff u ▸ grImpl.topInProof, fun x => linearMapIff u ▸ linearMapIff x ▸ grImpl.comapBound _⟩
+  have linearMapIff : ∀ x, FiniteMassSubmoduleSystem.mapFiltration φ (argumentInProof_481 Unit) x = c.linearMapIff (j.linearMapIff x) := fun x => L2Filtration.ext (funext fun t => hφ Unit _)
+  exact ⟨O₂.M, φ, argumentInProof_481, V', linearMapIff u ▸ grImpl.topInProof, fun x => linearMapIff u ▸ linearMapIff x ▸ grImpl.comapBound _⟩
 set_option linter.unusedVariables false in
 theorem ZModTailDistSigData.matrixLeMul_5 (hM : M.mass = 1) (hc : SublatticeMemMemIsComplData a) {X : PointHyperplaneModel a} {ε ε' : ℝ} (Φ : ZModTailDistSigData X ε) (hΦ : Φ.DerivationIntermediateFieldCondition ε)
     (Ψ : ZModTailDistSigData X.evalIdentity_3 ε') : conePairing Φ.fromBlocksIdentity (a.smul (subgroupZMod_5 p 0 1) Ψ.fromBlocksIdentity) ≤ ε * radius Ψ.fromBlocksIdentity := by

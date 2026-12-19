@@ -467,8 +467,8 @@ theorem isDomainDom : IsIntegralElemCondition := by
     have h1 := (matrixInProof_954 A ev O hJt b (k * n) (k - l.length - 1 + 1) (aeval x N) hNV).1 l hO
     rw [((hJt.ord b).2 _ _ h1).2, mul_zero]
   obtain ⟨r, hr⟩ : ∃ r, r = (e + 1) * n := ⟨_, rfl⟩
-  let pts : A × ℕ → Fin (e + 1) → ℂ := fun q i => ev q.1 ((q.2 : ℂ) + 1) (x i)
-  let S : Finset (Fin (e + 1) → ℂ) := (T ×ˢ Finset.range (r + 1)).image pts
+  let argumentInProof_498 : A × ℕ → Fin (e + 1) → ℂ := fun q i => ev q.1 ((q.2 : ℂ) + 1) (x i)
+  let S : Finset (Fin (e + 1) → ℂ) := (T ×ˢ Finset.range (r + 1)).image argumentInProof_498
   have hTotalDegreeLeD : N.totalDegree = k * n := hHDvdAlgebraMap.totalDegree inlInr
   obtain ⟨Ψ, hXIdentity_4, hHahnSeries_3, hEncardUnionLe_3⟩ := toFinsuppInProof_4 (Fin (e + 1)) S N k r inlInr
     (by

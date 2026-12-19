@@ -145,11 +145,11 @@ theorem powEqRange (withLpEqStar : FixedLocusForms.SubsemiringDepCoprimeConditio
         (W * matrixZMod (Fin N) γ.1).map (Int.castRingHom ℝ) * matrixZMod (Fin N) (idealIdentity ℝ Q) →
       T ≤ T ^ a * ℓ ^ 2 / cardEqT D u * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2 ∧ MvPolynomialCardCondition_2 ((W * matrixZMod (Fin N) γ.1 * matrixZMod (Fin N) Q.1).map (Int.castRingHom ℝ))
         ((T ^ a * ℓ ^ 2 / cardEqT D u * ‖D.castGt (g * adjoinEqA D γ) u‖ ^ 2) ^ (e + 1)) := fun u mu F Q L ℓ γ ia hF hL analyticAtInProof eL => by
-    obtain ⟨σ, p, k, R, hValueNonneg_29, residueEqZero, rk, algebraMapIdentity_6, hR, e1, e2, e3Impl⟩ := grpOverEqSpan u mu γ ia
+    obtain ⟨σ, p, k, R, hValueNonneg_29, argumentInProof_503, rk, algebraMapIdentity_6, hR, e1, e2, e3Impl⟩ := grpOverEqSpan u mu γ ia
     replace eL := (Matrix.map_mul.trans (congrArg _ (aevalIdentity_31 _ Q.1))).trans eL.symm
     have cr : ∀ A : Matrix (Fin d) (Fin N → Fin D.n) ℤ, (A.map (Int.castRingHom ℝ)).map ofRealHom = A.map (Int.castRingHom ℂ) :=
       fun A => Matrix.ext fun _ _ => ofReal_intCast _
-    exact co D T x P N d _ l N2 l2Impl w1Impl d0 K w2Impl _ F p k L R ℓ σ _ _ u mu hF hL analyticAtInProof (valuePos_19 mu) hValueNonneg_29 residueEqZero rk algebraMapIdentity_6 hR (injectiveMatrixZMod (injectiveMatrixZMod submoduleInProof_20 γ) Q)
+    exact co D T x P N d _ l N2 l2Impl w1Impl d0 K w2Impl _ F p k L R ℓ σ _ _ u mu hF hL analyticAtInProof (valuePos_19 mu) hValueNonneg_29 argumentInProof_503 rk algebraMapIdentity_6 hR (injectiveMatrixZMod (injectiveMatrixZMod submoduleInProof_20 γ) Q)
       (by rw [eL, e1, Matrix.smul_mul, Matrix.mul_assoc _ _ L])
       (by rw [← cr, eL, Matrix.map_mul, cr, e2, Matrix.smul_mul, Matrix.mul_assoc _ _ L, Matrix.mul_assoc R, ← Matrix.map_mul]) e3Impl
   have mulIdentity_28 : ∀ γ γ' Q : memPts D.n, W * matrixZMod (Fin N) γ.1 * matrixZMod (Fin N) Q.1 = W * matrixZMod (Fin N) γ'.1 * matrixZMod (Fin N) Q.1 →

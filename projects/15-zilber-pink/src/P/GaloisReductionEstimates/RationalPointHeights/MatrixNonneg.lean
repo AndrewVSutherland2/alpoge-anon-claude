@@ -112,7 +112,7 @@ theorem matrixNonneg_18 {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelConditio
   have hf' := isRatInProof_8 h hf g
   have hSqrtCard := isRatInProof_8 h hS₁ g'
   obtain ⟨y₁, Jy, hMvPolynomialEqBy, argumentInProof_444, my, hHy_6, pyImpl, valueEqZero_14, -, hHy_9⟩ := disjointLeDist h hL (I₀ := J) hy' toExtInProof_21 hδ hδ1 hR
-  obtain ⟨f₁, matrixMorGt, hJInvIdentity, rangeIdentity_3, memSupportIffCoeffSum, hRangeIdentityHf, pf, differentiableOnGtEval, htf, -⟩ := disjointLeDist h hL (I₀ := J) hf' hIf hδ hδ1 hR
+  obtain ⟨f₁, matrixMorGt, hJInvIdentity, argumentInProof_500, memSupportIffCoeffSum, hRangeIdentityHf, pf, differentiableOnGtEval, htf, -⟩ := disjointLeDist h hL (I₀ := J) hf' hIf hδ hδ1 hR
   obtain ⟨S₀, hHIJ_7, hHIJ_2, hMulIdentity_97, hHIJ_4, hHIJ_6⟩ :=
     SqrtOneTopUniqueTheory.heightBound_3 h.toExt (R' := R + 2) hδ hSqrtCard.fin hSqrtCard.range (by linarith) hJSubsetIci
   have hDisjointIdentity_3 : Disjoint (I ∪ Jy ∪ matrixMorGt) J :=
@@ -125,7 +125,7 @@ theorem matrixNonneg_18 {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelConditio
   have hUnionIdentity_5 : RenamingDisjointCondition (I ∪ Jy ∪ matrixMorGt) f₁ :=
     hRangeIdentityHf.mono (by intro a ha; simp only [Finset.mem_union] at ha ⊢; tauto)
   have hxI : RenamingDisjointCondition (I ∪ Jy ∪ matrixMorGt) (y₁ ⊞₂ f₁) := (isClosedInProof _).1.box _ hUnionIdentity_4 _ hUnionIdentity_5
-  have fx : h.RangeStepCondition (y₁ ⊞₂ f₁) := h.toExt.piFiniteIccLe argumentInProof_444 rangeIdentity_3
+  have fx : h.RangeStepCondition (y₁ ⊞₂ f₁) := h.toExt.piFiniteIccLe argumentInProof_444 argumentInProof_500
   have valuationBound : StepLogCondition (y₁ ⊞₂ f₁) δ (2 * algebraMapInProof * R + 4) := by
     have := StepLogCondition.box hδ my memSupportIffCoeffSum
     rwa [show algebraMapInProof * R + 2 + (algebraMapInProof * R + 2) = 2 * algebraMapInProof * R + 4 by ring] at this
@@ -139,7 +139,7 @@ theorem matrixNonneg_18 {algebraMapInProof : ℝ} {m0 : ℕ} (hL : ModelConditio
     simpa only [xIdentity, boxEqTop] using this
   have hchain := differentialEqAevalAeval h hL ν hdisj hsupp
     (m := algebraMapInProof + algebraMapInProof * (2 * algebraMapInProof * R + 4) * Real.log (2 * (2 * algebraMapInProof * R + 4) / δ) ^ 2)
-    (R₁ := 4 * algebraMapInProof * R + 10) hδ (by linarith) hHIJ_8 argumentInProof_444 rangeIdentity_3 (h.toExt.piFiniteIccLe hHIJ_8 argumentInProof_444)
+    (R₁ := 4 * algebraMapInProof * R + 10) hδ (by linarith) hHIJ_8 argumentInProof_444 argumentInProof_500 (h.toExt.piFiniteIccLe hHIJ_8 argumentInProof_444)
     (HIJDisjointUnionLeftTheory.monotoneInProof_24 hHIJ_5 (by linarith)) (HIJDisjointUnionLeftTheory.monotoneInProof_24 my (by linarith))
     (HIJDisjointUnionLeftTheory.monotoneInProof_24 memSupportIffCoeffSum (by linarith))
     (HIJDisjointUnionLeftTheory.monotoneInProof_24 (StepLogCondition.box hδ hHIJ_5 my) (by linarith)) (by rw [hprodImpl]; linarith)

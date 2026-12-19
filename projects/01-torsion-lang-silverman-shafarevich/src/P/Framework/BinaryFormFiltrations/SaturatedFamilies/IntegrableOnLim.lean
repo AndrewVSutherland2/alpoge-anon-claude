@@ -46,11 +46,11 @@ private theorem existsTendstoAtTop_2 {c : ℕ → ℝ}
     (h : ∀ ε > 0, ∃ (c' : ℕ → ℝ) (m : ℝ), Tendsto c' atTop (𝓝 m) ∧ ∀ q, |c q - c' q| ≤ ε) :
     ∃ m, Tendsto c atTop (𝓝 m) := by
   refine cauchySeq_tendsto_of_complete (Metric.cauchySeq_iff'.2 fun ε hε => ?_)
-  obtain ⟨c', m, lim, isOpenMemTarget⟩ := h (ε / 3) (by positivity)
+  obtain ⟨c', m, lim, argumentInProof_479⟩ := h (ε / 3) (by positivity)
   obtain ⟨N, hN⟩ := Metric.cauchySeq_iff'.1 lim.cauchySeq (ε / 3) (by positivity)
   refine ⟨N, fun q hq => ?_⟩
-  have h₁ := abs_le.1 (isOpenMemTarget q)
-  have h₂ := abs_le.1 (isOpenMemTarget N)
+  have h₁ := abs_le.1 (argumentInProof_479 q)
+  have h₂ := abs_le.1 (argumentInProof_479 N)
   have h₃ := abs_lt.1 (hN q hq)
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith [h₁.1, h₁.2, h₂.1, h₂.2, h₃.1, h₃.2]

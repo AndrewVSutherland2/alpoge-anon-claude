@@ -64,13 +64,13 @@ theorem distLeCard_31 {sc : UltrafilterTendstoAtTopRepData} {c : ℕ} {B : ℝ} 
     (hnm : ∀ τ, w.NameSpanChartKindData sc.ω n (a τ) τ X (rationalInProof_11 τ) matrixInProof_52 τ₁ ε₁)
     (hst : ∀ τ, MeasurableCondition n (a τ)) (hR1 : 1 ≤ submoduleInProof_30) (hB0 : 0 ≤ BbImpl) (he₁ : 0 < e₁) (hOneBound_63 : e₁ ≤ 1)
     (heN : 0 ≤ matrixInProof_52) (hε0 : 0 ≤ ε₁) (hε : (Fintype.card w.D : ℝ) * ε₁ ≤ 1 / 20)
-    (hτ : (Fintype.card w.D : ℝ) / sc.lo ≤ τ₁) {S₀ matrixInProof_38 S : ℝ}
+    (hτ : (Fintype.card w.D : ℝ) / sc.lo ≤ τ₁) {S₀ argumentInProof_485 S : ℝ}
     (hCardIdentity_4 : S₀ = (Fintype.card w.D : ℝ) * (submoduleInProof_30 + 2))
-    (hHt : matrixInProof_38 = (Fintype.card w.D : ℝ) * BbImpl +
+    (hHt : argumentInProof_485 = (Fintype.card w.D : ℝ) * BbImpl +
       w.algebraMapInProof * (Fintype.card w.D : ℝ) * S₀ * Real.log (2 * S₀ / e₁))
     (hS : S = 2 * S₀ + sc.G + 2 * sc.e)
-    (cardInProof_133 : (Fintype.card w.D : ℝ) * (8 * S₀ * (Fintype.card w.D : ℝ) ^ 3 * matrixInProof_38) / sc.e ^ 3 ≤ sc.ω.Λ)
-    (cardInProof_135 : (Fintype.card w.D : ℝ) * (matrixInProof_38 + sc.G + w.algebraMapInProof * S * (2 * S / sc.e)) /
+    (cardInProof_133 : (Fintype.card w.D : ℝ) * (8 * S₀ * (Fintype.card w.D : ℝ) ^ 3 * argumentInProof_485) / sc.e ^ 3 ≤ sc.ω.Λ)
+    (cardInProof_135 : (Fintype.card w.D : ℝ) * (argumentInProof_485 + sc.G + w.algebraMapInProof * S * (2 * S / sc.e)) /
       (sc.e ^ 2 / (8 * S) * sc.ω.Λ) ≤ 1 / 2) :
     dist (boxSum Finset.univ fun τ => rationalInProof_11 τ) (R.fractionRingAlgebraMap a q X) ≤
       70 * (Fintype.card w.D : ℝ) * e₁ + (Fintype.card w.D : ℝ) * matrixInProof_52 + 13 * sc.e := by

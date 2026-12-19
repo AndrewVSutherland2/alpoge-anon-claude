@@ -56,8 +56,8 @@ theorem zIdentityLeMul (hM : M.mass = 1) (H : ComapBoundStepData α α' β β') 
       (∀ i, SupportMonomialComapBoundStepStep e (c i) fun m => supportMonomial_3 p H.hValueEqZero_2 j (Int.fract ((((i : ℕ) : ℝ) - m) / J)) ϱ) ∧
       ∑ i, dist (ξ.subInProof_12 j s (c i)) (ξ.subInProof_12 j s (supportMonomial_3 p hβ j ((i : ℕ) / J) ϱ)) ≤ J * ε := by
   obtain ⟨realInProof_75, J, hJImpl, main⟩ := supportMonomialDistinct (p := p) hM H hβ ξ hξ s hε
-  exact ⟨realInProof_75, J, hJImpl, fun ϱ hLamBound_3 j => let ⟨e, c, κ, R, _, he, hc, isOpenMemTarget⟩ := main ϱ hLamBound_3 j
-    ⟨e, c, he.appInProof_2, ⟨κ, R, by rw [he.z, L2Filtration.natAbsEqX]⟩, hc, isOpenMemTarget⟩⟩
+  exact ⟨realInProof_75, J, hJImpl, fun ϱ hLamBound_3 j => let ⟨e, c, κ, R, _, he, hc, argumentInProof_479⟩ := main ϱ hLamBound_3 j
+    ⟨e, c, he.appInProof_2, ⟨κ, R, by rw [he.z, L2Filtration.natAbsEqX]⟩, hc, argumentInProof_479⟩⟩
 theorem icoGe (hM : M.mass = 1) (H : ComapBoundStepData α α' β β') (hβ : L2Filtration.IsOpposite β' β)
     (ξ : MonotoneCharZeroCondition p M) (hξ : ∀ t, L2Filtration.PairingsCancelOnSteps (α ⊞₂ β) (α' ⊞₂ β') (ξ.ringHomBound t)) (s : OnePoint K)
     (d : FiniteMassSubmoduleSystem.LaxHom M N) (hd : L2Filtration.IsOpposite (d.mapFiltration (α ⊞₂ β)) (d.mapFiltration (α' ⊞₂ β'))) (z : N.F)

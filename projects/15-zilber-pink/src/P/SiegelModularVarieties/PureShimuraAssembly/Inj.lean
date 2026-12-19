@@ -91,20 +91,20 @@ theorem mvPowerSeriesDvdDiagonal : submoduleInProof_11 := by
   let e := e₀.localizationLocalization K A⁰ L
   have condInr : ∀ i, IsIntegral A (e i) := fun i => by
     rw [show e i = _ from e₀.localizationLocalization_apply K A⁰ L i]; exact (e₀ i).2
-  have residueEqZero : ∀ y i, e.repr y i = trace K L (y * e.traceDual i) := fun y i => by
+  have argumentInProof_503 : ∀ y i, e.repr y i = trace K L (y * e.traceDual i) := fun y i => by
     have := e.traceDual.traceDual_repr_apply y i
     rwa [Basis.traceDual_traceDual] at this
   have aevalMemSubmodule : ∀ y i, IsIntegral A y → ∃ a, algebraMap A K a = e.repr y i := fun y i h =>
     ⟨_, (e₀.localizationLocalization_repr_algebraMap K A⁰ L ⟨y, h⟩ i).symm⟩
   have detMatrix : ∀ i, IsIntegral A ((finrank K L * algebraMap A L π) * e.traceDual i) := fun i =>
-    isIntegralFinrank hπ fun b hb => by rw [mul_comm, ← residueEqZero]; exact aevalMemSubmodule b i hb
+    isIntegralFinrank hπ fun b hb => by rw [mul_comm, ← argumentInProof_503]; exact aevalMemSubmodule b i hb
   have ci : IsIntegral A (finrank K L * algebraMap A L π : L) := by
     rw [← map_natCast (algebraMap A L), ← map_mul]; exact isIntegral_algebraMap
   have one : ∑ i, e i * e.traceDual i = 1 := by
     refine e.traceDual.repr.injective (Finsupp.ext fun k => ?_)
     rw [Basis.traceDual_repr_apply, Basis.traceDual_repr_apply, traceForm_apply, traceForm_apply, one_mul, Finset.sum_mul, map_sum,
       trace_eq_matrix_trace e (e k)]
-    exact Finset.sum_congr rfl fun i _ => by rw [Matrix.diag_apply, leftMulMatrix_eq_repr_mul, residueEqZero]; congr 1; ring
+    exact Finset.sum_congr rfl fun i _ => by rw [Matrix.diag_apply, leftMulMatrix_eq_repr_mul, argumentInProof_503]; congr 1; ring
   generalize (finrank K L * algebraMap A L π : L) = c at detMatrix ci
   intro f ν
   induction' hd : ν.degree using Nat.strong_induction_on with d ih generalizing f ν
@@ -117,7 +117,7 @@ theorem mvPowerSeriesDvdDiagonal : submoduleInProof_11 := by
     (Finset.sum_congr rfl fun j _ => by rw [← hM, Algebra.smul_def, ← IsScalarTower.algebraMap_apply])
   have e2 : ∀ j, f * e.traceDual j = ∑ i, algebraMap A L (M i j) * e.traceDual i := fun j => (e.traceDual.sum_repr _).symm.trans
     (Finset.sum_congr rfl fun i _ => by
-      rw [Basis.traceDual_repr_apply, traceForm_apply, mul_right_comm, ← residueEqZero, ← hM, Algebra.smul_def, ← IsScalarTower.algebraMap_apply])
+      rw [Basis.traceDual_repr_apply, traceForm_apply, mul_right_comm, ← argumentInProof_503, ← hM, Algebra.smul_def, ← IsScalarTower.algebraMap_apply])
   set S := Finset.HasAntidiagonal.antidiagonal ν
   have lb := (hT ν (hd ▸ argumentInProof_167)).1
   have k : ∑ p ∈ S, ∑ i, T p.1 f * T p.2 (e i) * e.traceDual i =

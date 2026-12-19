@@ -16,10 +16,10 @@ theorem matrixZModEqOne {a : K} (m : a ∈ W) (m' : a⁻¹ ∈ W) : submoduleInP
   by_cases z : a = 0
   · rw [z, inv_zero, submoduleEqZero, inv_zero]
   · exact eq_inv_of_mul_eq_one_right (by rw [← submoduleIdentity_6 m m', mul_inv_cancel₀ z, submoduleEqW])
-theorem submoduleIdentity_55 {a b : K} (measureInProof_2 : a ∈ W) (m : b ∈ W) (m' : b⁻¹ ∈ W) : submoduleInProof_2 W (a / b) = submoduleInProof_2 W a / submoduleInProof_2 W b := by
-  rw [div_eq_mul_inv, submoduleIdentity_6 measureInProof_2 m', matrixZModEqOne m m', div_eq_mul_inv]
-theorem detMembership {a b : K} (measureInProof_2 : a ∈ W) (m' : b⁻¹ ∈ W) : a / b ∈ W := by
-  rw [div_eq_mul_inv]; exact mul_mem measureInProof_2 m'
+theorem submoduleIdentity_55 {a b : K} (argumentInProof_487 : a ∈ W) (m : b ∈ W) (m' : b⁻¹ ∈ W) : submoduleInProof_2 W (a / b) = submoduleInProof_2 W a / submoduleInProof_2 W b := by
+  rw [div_eq_mul_inv, submoduleIdentity_6 argumentInProof_487 m', matrixZModEqOne m m', div_eq_mul_inv]
+theorem detMembership {a b : K} (argumentInProof_487 : a ∈ W) (m' : b⁻¹ ∈ W) : a / b ∈ W := by
+  rw [div_eq_mul_inv]; exact mul_mem argumentInProof_487 m'
 theorem submoduleIdentity_206 {κ : Type} [Fintype κ] [DecidableEq κ] {D : κ → K → K} {D' : κ → ValuationSubringOverCondition W → ValuationSubringOverCondition W}
     (hD : ∀ i, ∀ a ∈ W, D i a ∈ W ∧ D' i (submoduleInProof_2 W a) = submoduleInProof_2 W (D i a)) {l : ℕ} {e : Fin l → K} {h : κ → K} (toSubmoduleInProof_2 : ∀ j, e j ∈ W)
     (heightLeExp : ∀ c, h c ∈ W) (auxTerm : (∏ c, h c)⁻¹ ∈ W) (minpolyIdentity : (Matrix.of fun a c => D a (h c)).det ∈ W) (m : ℕ) :

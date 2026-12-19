@@ -110,19 +110,19 @@ theorem topIntermediateField (fx : CharZeroIntermediateFieldCondition_7) (mv : I
   by_cases ex : ∃ (K : Type) (_ : Field K) (_ : Algebra Ω K) (z : Fin m → _ → K), subgroupInProof_4 Φ.I ℓ Ω z ∧ adjoin Ω (range (uncurry z)) = ⊤
   swap
   · exact ⟨1, by simp, fun L _ _ _ _ _ _ _ w _ h _ => let ⟨_, z, _, p⟩ := g.pts h; absurd ⟨_, _, _, z, p⟩ ex⟩
-  obtain ⟨K, _, _, w, p, mapDomainEqDegree⟩ := ex
-  have := coeffIffRange mapDomainEqDegree
+  obtain ⟨K, _, _, w, p, argumentInProof_483⟩ := ex
+  have := coeffIffRange argumentInProof_483
   choose ι hι using fun i => g.hom (p.1 i) (p.ackMembership i)
   obtain ⟨-, i2Impl, i3Impl⟩ := algebraMapEqPow g.valuationIdentity_7.1 ν
   have s0 : 0 < Φ.δ ^ ν := pow_pos (by have := Φ.two; omega) ν
   obtain ⟨k, hk⟩ := (nu Ω R _ _ S.x _ _ s0 (fun O o => (i3Impl O (fun _ => o _) fun _ => o _).ge) fun j => i2Impl (subset_span ⟨j, rfl⟩)).exists
   obtain ⟨E, fr⟩ := (fx K _ (S.Z ι) subringPadicAlgCl.fg (by
-    convert trdegEqCardinal ht (p.2.isTranscendenceBasis_iff_isAlgebraic.2 (g.oneLtValuation.vanishingIdealIff p.1 mapDomainEqDegree)) using 1
+    convert trdegEqCardinal ht (p.2.isTranscendenceBasis_iff_isAlgebraic.2 (g.oneLtValuation.vanishingIdealIff p.1 argumentInProof_483)) using 1
     exact _root_.funext (Sum.rec (fun _ => rfl) fun r => show ι r.1 (algebraMap Y R (S.y r.2)) = matrixInProof_43 ℓ (w r.1) r.2 by
       rw [← hι, matrixIdentity_168, ← hy]; rfl))).1
   obtain ⟨M, sp, hM⟩ := finValuationFrame _ (a + i) n e Ω Y R S ratFunc_6 (fun c h => g.idealMemAdjoin c (h.tower_top Ω)) ok
     ((Fin.forall_fin_two (p := fun i : Fin 2 => S.StableWithDenominator (a + i) n e)).2 ⟨pairIdentity, f1⟩ i) K m ι _
-    ((eNNRealIdentity Φ.F)^[ν] S.x) _ k _ Φ.b (fun c h => g.oneLtValuation.idealMemAdjoin p mapDomainEqDegree (h.tower_top Ω)) ⟨E, fr⟩ s0 (le_antisymm (by rw [pow_add]; exact mul_le_mul_left i2Impl _) hk) prodEvalIdentity
+    ((eNNRealIdentity Φ.F)^[ν] S.x) _ k _ Φ.b (fun c h => g.oneLtValuation.idealMemAdjoin p argumentInProof_483 (h.tower_top Ω)) ⟨E, fr⟩ s0 (le_antisymm (by rw [pow_add]; exact mul_le_mul_left i2Impl _) hk) prodEvalIdentity
     fun O o b => (i3Impl O (fun c => IsScalarTower.algebraMap_apply ℚ Ω R c ▸ o c) b).ge
   have ne : M.Nonempty := nonempty_iff_ne_empty.2 fun t => by
     have : 1 ≤ span Ω M := sp.symm ▸ Finset.one_le_prod' fun r _ => Submodule.one_le.2 (Submodule.mem_map.2 ⟨1, o _, map_one (ι r)⟩)
@@ -132,7 +132,7 @@ theorem topIntermediateField (fx : CharZeroIntermediateFieldCondition_7) (mv : I
   refine ⟨C, C0, fun L _ _ _ _ n' D' y' v cr h hy' => ?_⟩
   obtain ⟨u, w', hu, p', hAlgebraMapIdentity_31⟩ := g.pts h
   generalize adjoin Ω (range (uncurry v)) = F at u w' hu p' hAlgebraMapIdentity_31 hy' ⊢
-  obtain ⟨ψ, hψ⟩ := existsIsFractionRingAeval mapDomainEqDegree (g.oneLtValuation.aevalIff_33 p p')
+  obtain ⟨ψ, hψ⟩ := existsIsFractionRingAeval argumentInProof_483 (g.oneLtValuation.aevalIff_33 p p')
   have ev : ∀ r, v r = (u r : L) • ((F.val.comp ψ).comp (ι r) ∘ S.x) := fun r => (hu r).2.trans (_root_.funext fun j =>
     congrArg (fun a : F => (u r : L) * a) ((hψ (r, j)).symm.trans (congrArg ψ (congrFun (hι r) j).symm)))
   have sj : ∀ b : F, ∃ c, ψ c = b := fun b => (adjoin_le_iff (T := ψ.fieldRange)).2 (range_subset_iff.2 fun s => ⟨_, hψ s⟩)

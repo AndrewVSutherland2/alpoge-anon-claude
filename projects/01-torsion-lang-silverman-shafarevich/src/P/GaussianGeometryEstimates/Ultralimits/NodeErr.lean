@@ -41,7 +41,7 @@ theorem powBoundInProof_603 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree
   have r : (3 * ρ + 1 : ℝ) ≤ t ^ 4 := by
     have := powBoundInProof_25 ht t1 (by norm_num : 3 < 4)
     linarith [one_le_pow₀ (n := 3) t1]
-  have logLeNatAbs : Real.log (2 * (3 * ρ + 1)) ≤ 2 * t ^ 4 :=
+  have argumentInProof_481 : Real.log (2 * (3 * ρ + 1)) ≤ 2 * t ^ 4 :=
     (Real.log_le_self (by positivity)).trans (by linarith)
   have wIdentity_5 : 0 ≤ Real.log (2 * (3 * ρ + 1)) := Real.log_nonneg (by linarith [Nat.cast_nonneg (α := ℝ) ρ])
   have inner : ∑ v, d.D (y v) + (3 * ρ + 1) ^ 2 * Real.log (2 * (3 * ρ + 1)) ≤ 5 * t ^ 24 := by
@@ -91,10 +91,10 @@ theorem SubmoduleCondition_8.box (h : S.SubmoduleCondition_8 1 y) (h' : S.Submod
     (supportMonomialIff.2 r) (supportMonomialIff.2 r')
   simp only [ArakelovDegree.trivIdentity, div_one] at box
   have c0 := S.hA.nonneg
-  have logLeNatAbs : Real.log (2 * R.matrixZMod i) ≤ 4 * R.sumIffAeval i ^ 3 := (Real.log_le_self (by positivity)).trans (by linarith)
+  have argumentInProof_481 : Real.log (2 * R.matrixZMod i) ≤ 4 * R.sumIffAeval i ^ 3 := (Real.log_le_self (by positivity)).trans (by linarith)
   calc S.d.D (y i ⊞₂ z i) ≤ R.sumIffAeval i ^ 23 + R.sumIffAeval i ^ 23 + S.c₀ * (2 * R.sumIffAeval i ^ 3) * (4 * R.sumIffAeval i ^ 3) := by
         refine box.trans (add_le_add (add_le_add hD hD') ?_)
-        refine (mul_le_mul_of_nonneg_left logLeNatAbs (by positivity)).trans ?_
+        refine (mul_le_mul_of_nonneg_left argumentInProof_481 (by positivity)).trans ?_
         gcongr
     _ = 2 * R.sumIffAeval i ^ 23 + 8 * S.c₀ * R.sumIffAeval i ^ 6 := by ring
     _ ≤ 2 * R.sumIffAeval i ^ 23 + 8 * S.c₀ * R.sumIffAeval i ^ 23 := by gcongr; norm_num

@@ -27,7 +27,7 @@ theorem finitePlaceDistinct_5 (y : F) : {w : FinitePlace F | y ≠ 0 ∧ w y ≠
   · simp
   · exact (FinitePlace.hasFiniteMulSupport hy).subset fun w hw => hw.2
 
-section FourTermHeightAlternative
+section Auxiliary
 variable {Z σ ν : Type} [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν]
 
 open Classical in
@@ -78,7 +78,7 @@ theorem normFinrankNonneg_3 (z : Z → F) (w : FinitePlace F) : 0 ≤ normFinran
   · exact le_rfl
   · exact logNonneg_3 w
 
-end FourTermHeightAlternative
+end Auxiliary
 
 open Classical in
 def logIdeal_13 {B ι : Type} (u : B → ι → F) (I : B) (w : FinitePlace F) : ℝ :=

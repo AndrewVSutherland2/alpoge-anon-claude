@@ -22,7 +22,7 @@ theorem aevalDistinct (analyticAtGtPolynomial : DifferentiableOn ℂ θ Ω) (d :
   refine .fun_sum fun w _ => .mul ((differentiableOn_pi.1 d (m, w)).comp differentiableOn_fst fun _ h => h.1) ?_
   exact ((AnalyticOnNhd.eval_mvPolynomial _).differentiableOn.comp (analyticAtGtPolynomial.comp differentiableOn_snd fun _ h => h.2)
     fun _ _ => Set.mem_univ _).congr fun p _ => e w _
-theorem sMemEval (existsCastSubmatrix : PlaceMaxPrimeCondition) (coeffIffRange : IsAlgClosedCharZeroCondition_4) (o : IsOpen Ω) (valuationLePow : Bornology.IsBounded Ω) (analyticAtGtPolynomial : DifferentiableOn ℂ θ Ω) (derivationMvPolynomial : AnalyticOnNhdDifferentiableOn Ω θ) (mvPolynomialInProof : 0 < k)
+theorem sMemEval (argumentInProof_466 : PlaceMaxPrimeCondition) (coeffIffRange : IsAlgClosedCharZeroCondition_4) (o : IsOpen Ω) (valuationLePow : Bornology.IsBounded Ω) (analyticAtGtPolynomial : DifferentiableOn ℂ θ Ω) (derivationMvPolynomial : AnalyticOnNhdDifferentiableOn Ω θ) (mvPolynomialInProof : 0 < k)
     {Y' : Set (μ → ℂ)} (z : 0 ∉ Y') (d : DifferentiableOn ℂ γ (ball 0 1)) (g : ∀ t ∈ ball (0 : ℂ) 1, ValuationCondition (addSubgroupLam Ω θ) Y' k (evalIdentity_12 (γ t)))
     (L : topIdentity_9 Ω fun v => matrixInProof_44 (evalIdentity_12 (γ 0)) (θ v)) {x} (m : x ∈ addSubgroupLam Ω θ) :
     ∃ e : ℂ, HasDerivAt (fun t => matrixInProof_44 (evalIdentity_12 (γ t)) x) (e • matrixInProof_44 (evalIdentity_12 (γ 0)) x) 0 := by
@@ -35,7 +35,7 @@ theorem sMemEval (existsCastSubmatrix : PlaceMaxPrimeCondition) (coeffIffRange :
     obtain ⟨f, f1, f2, f3Impl⟩ := derivationMvPolynomial v m v' m' (g0Impl.inj _ (distBoundEqOne θ m) _ (distBoundEqOne θ m') p)
     exact ⟨f, f1, f2, fun w o => ⟨(f3Impl w o).1, hDataConditionGtPolynomialIdentity.divNeZeroMapNeZero g0Impl.hom (f3Impl w o).2⟩⟩
   have nz : ∀ v ∈ Ω, matrixInProof_44 (evalIdentity_12 (γ 0)) (θ v) ≠ 0 := fun v m q => z (by rw [← q]; exact im 0 (mem_ball_self one_pos) v m)
-  obtain ⟨ε, h'⟩ := coeffIffRange N μ Ω _ o valuationLePow differentiableOnGtEval (existsCastSubmatrix N μ Ω _ o L hFrameIdentity_13) (fun v m => ⟨nz v m, fun t u => E.ge (im t u v m)⟩) v m
+  obtain ⟨ε, h'⟩ := coeffIffRange N μ Ω _ o valuationLePow differentiableOnGtEval (argumentInProof_466 N μ Ω _ o L hFrameIdentity_13) (fun v m => ⟨nz v m, fun t u => E.ge (im t u v m)⟩) v m
   have d0 : DifferentiableAt ℂ (fun t => matrixInProof_44 (evalIdentity_12 (γ t)) (θ v)) 0 :=
     (differentiableOnGtEval.comp (f := fun t : ℂ => (t, v)) (differentiableOn_id.prodMk (differentiableOn_const v)) fun _ u => ⟨u, m⟩).differentiableAt
       (ball_mem_nhds 0 one_pos)
@@ -45,7 +45,7 @@ theorem sMemEval (existsCastSubmatrix : PlaceMaxPrimeCondition) (coeffIffRange :
     (mem_of_superset (ball_mem_nhds 0 one_pos) fun t u => matrixIdentity_71 (g t u).hom s _)
 end
 
-theorem cardDistinct (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (analyticAtInProof : BaseConditionAnalyticOnNhdCondition) (l1 : MvPolynomialIsOpenCondition) (existsCastSubmatrix : PlaceMaxPrimeCondition) (coeffIffRange : IsAlgClosedCharZeroCondition_4) (constantCoeffEqAlgebraMap : SubgroupAlgebraicIndependent) (subringEqOne : EvalExpCondition) : PlaceGenusCondition := by
+theorem cardDistinct (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (analyticAtInProof : BaseConditionAnalyticOnNhdCondition) (l1 : MvPolynomialIsOpenCondition) (argumentInProof_466 : PlaceMaxPrimeCondition) (coeffIffRange : IsAlgClosedCharZeroCondition_4) (constantCoeffEqAlgebraMap : SubgroupAlgebraicIndependent) (subringEqOne : EvalExpCondition) : PlaceGenusCondition := by
   intro D M κ _ θ 𝒯 M0 M3Impl B μ _ k a₀ mvPolynomialInProof h lieLeNorm R b n n' l y y'
   classical
   obtain ⟨c, -⟩ := addBound_2 D
@@ -57,7 +57,7 @@ theorem cardDistinct (addBound_2 : MonodromyFramework.BasisDifferentiableConditi
   rw [bijGt c fun y => matrixInProof_44 a₀ (θ y)] at y'
   have z : 0 ∉ addSubgroupLam c.Ω fun v => matrixInProof_44 a₀ (θ (c.pt v)) := fun ⟨v, m, s, s0, e⟩ => smul_ne_zero s0 (singleInProof_2 v m).1 e.symm
   obtain ⟨a, a1, a2⟩ := small constantCoeffEqAlgebraMap subringEqOne b n n' l y y' z g₀ fun γ d g x m =>
-    sMemEval existsCastSubmatrix coeffIffRange c.op.1 c.op.2.2.1 analyticAtGtPolynomial.differentiableOn derivationMvPolynomial mvPolynomialInProof z d g (L _ (g 0 (mem_ball_self one_pos))) m
+    sMemEval argumentInProof_466 coeffIffRange c.op.1 c.op.2.2.1 analyticAtGtPolynomial.differentiableOn derivationMvPolynomial mvPolynomialInProof z d g (L _ (g 0 (mem_ball_self one_pos))) m
   exact ⟨a, a1, fun y m => a2 _ ((bijGt c θ).le (distBoundEqOne θ m))⟩
 
 end PureShimuraBounds.NeIffEvalMvPolynomialTheory.KillKillData

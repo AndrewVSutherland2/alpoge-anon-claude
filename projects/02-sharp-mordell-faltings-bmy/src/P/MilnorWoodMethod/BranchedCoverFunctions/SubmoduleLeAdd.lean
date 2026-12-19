@@ -75,12 +75,12 @@ theorem fEqZero_38 (sh : FderivMvPolynomialCondition) (be : TopologicalSpaceSpac
     exact key r hr.1 (hr.2.trans_le (min_le_left _ _)) (hr.2.le.trans (min_le_right _ _))
   simpa using le_antisymm h₀ (sq_nonneg _)
 
-theorem submoduleLeAdd_7 (sh : FderivMvPolynomialCondition) (measureInProof_2 : TopologicalSpaceT2SpaceCondition) (be : TopologicalSpaceSpaceCondition_4) (mulIdentity_28 : TopologicalSpaceSubmoduleCondition_2) (hU : U.MvPolynomialEvalCondition) (m : ℕ) :
+theorem submoduleLeAdd_7 (sh : FderivMvPolynomialCondition) (argumentInProof_487 : TopologicalSpaceT2SpaceCondition) (be : TopologicalSpaceSpaceCondition_4) (mulIdentity_28 : TopologicalSpaceSubmoduleCondition_2) (hU : U.MvPolynomialEvalCondition) (m : ℕ) :
     Module.Finite ℂ (Submodule.span ℂ (U.isBoundedAtImInftyGtModularForm ((m : ℝ) • U.α))) ∧
       dim (U.isBoundedAtImInftyGtModularForm ((m : ℝ) • U.α)) ≤ U.asIdealEqP * (m + n).choose n := by
   obtain ⟨ξ, hξ⟩ := evalNeZero hU.1
   have hA : ∀ f ∈ Submodule.span ℂ (U.isBoundedAtImInftyGtModularForm ((m : ℝ) • U.α)), f ∈ U.isBoundedAtImInftyGtModularForm ((m : ℝ) • U.α) := fun f hf => by
-    rw [← (measureInProof_2 n X U hU).2.2.1]
+    rw [← (argumentInProof_487 n X U hU).2.2.1]
     exact hf
   obtain ⟨l, hl⟩ := mulIdentity_28 n (m + 1) X U _ ξ hU hξ fun f hf => (hA f hf).1
   have inj : Function.Injective l := by

@@ -126,7 +126,7 @@ theorem msInProof (Y : filterInProof_5) (relIndexNeZero : AutomorphicModel.IsOpe
         exact (mul_eq_zero.1 ((k _ _).symm.trans (h _ fun y t s => by
           rw [k, psImpl o₁ t y y.2, psImpl o s _ (l.mem y y.2), b y y.2, zero_mul]))).resolve_right (pow_ne_zero _ (mul_ne_zero v0 u0))⟩⟩,
       fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
-  obtain ⟨b, b0Impl, N, W, ok, evalEqFderiv⟩ := S.valuationIdentity_6
+  obtain ⟨b, b0Impl, N, W, ok, argumentInProof_463⟩ := S.valuationIdentity_6
   choose ι n0 using fun y => m.valueNeZero_12 (S.l y)
   obtain ⟨s, ws⟩ : ∃ s : Fin N → D₁.X → ℂ, ∀ a i y, W a i y = s a y * S.η i y :=
     ⟨fun a y => W a (ι y) y / S.η (ι y) y, fun a i y => (eq_div_of_mul_eq (n0 y) ((ok a).2 i _ y)).trans (mul_div_right_comm _ _ _)⟩
@@ -166,7 +166,7 @@ theorem msInProof (Y : filterInProof_5) (relIndexNeZero : AutomorphicModel.IsOpe
       (((Λ a).toRingHom.comp (m.A ⊤ ⊤).subtype).codRestrict (E T').range fun f => u f f.2)) (Λ a).toRingHom (RingHom.ext fun f => hValueEqZero_31 ⟨_, u f f.2⟩) :)
   refine ⟨T', m', e, ⟨_, N, fun a => ψ.toAlgHom.comp ((Λ a).codRestrict _ (r a)), σ, b, ⟨b0Impl, fun a j f d =>
     ⟨(hValueEqZero_31 ⟨_, r a f⟩).symm.subst (motive := MvPolynomialIsHomogeneousCondition _) (hm a j f d), fun y => (congrFun (hValueEqZero_31 _) y).trans (ev a j f d y)⟩⟩, fun y =>
-      (evalEqFderiv (S.π (e.x y))).imp fun a ⟨i, n⟩ => mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) (left_ne_zero_of_mul (ws a i _ ▸ n))⟩,
+      (argumentInProof_463 (S.π (e.x y))).imp fun a ⟨i, n⟩ => mul_ne_zero (pow_ne_zero _ (Units.ne_zero _)) (left_ne_zero_of_mul (ws a i _ ▸ n))⟩,
     can, fun y => ?_, fun j f d => ((factorialBoundIdentity j _ d).1 ⟨f, fun _ => rfl⟩).1⟩
   rw [← s2]
   exact (congrArg o.pr (s3Impl _)).trans (o.sc _ (l.mem _ (S.π _).2)).1

@@ -130,7 +130,7 @@ theorem idealQuotientXBound (c0 : SequenceOfBlowupsCondition.addSubgroupToAffine
   have p0 : ∀ j, aeval (y 0 ∘ elimIdentity_3 I j) (pderiv none (P j)) ≠ 0 := fun j => by
     rw [y0Impl]; exact (aevalIdentity_672 (z ∘ elimIdentity_3 I j) _).trans_ne (mvPolynomialNeZero_2 (ch.sep j))
   have zMod_4 := eventually_all.2 fun j => (pa j).continuousAt.eventually_ne (p0 j)
-  have bindEqAdd : ∀ (a u : γ ⊕ ν → ℂ) j, aeval (a ∘ elimIdentity_3 I j) (pderiv none (P j)) ≠ 0 → natDegreeBound a u (rename (elimIdentity_3 I j) (P j)) = 0 →
+  have argumentInProof_452 : ∀ (a u : γ ⊕ ν → ℂ) j, aeval (a ∘ elimIdentity_3 I j) (pderiv none (P j)) ≠ 0 → natDegreeBound a u (rename (elimIdentity_3 I j) (P j)) = 0 →
       u j = ∑ s, u (I s) * fderivEqZero a I P s j := fun a u j h1 h2 => by
     rw [renameEqAeval_2] at h2
     simp only [fderivEqZero, ← mul_div_assoc, ← Finset.sum_div, mul_neg, Finset.sum_neg_distrib]
@@ -145,7 +145,7 @@ theorem idealQuotientXBound (c0 : SequenceOfBlowupsCondition.addSubgroupToAffine
       exact (hasDerivAt_pi.1 hu (I s)).unique (a2.congr_of_eventuallyEq a3)
     refine hu.congr_deriv (funext fun j => ?_)
     have a4Impl : (fun t => aeval (y t) (rename (elimIdentity_3 I j) (P j))) =ᶠ[𝓝 t] fun _ => 0 := t3Impl.mono fun _ h => h j
-    simpa only [a1] using bindEqAdd _ u j (univPiFinset j) ((hasDerivAtGtAeval_6 hu _).unique ((hasDerivAt_const t 0).congr_of_eventuallyEq a4Impl))
+    simpa only [a1] using argumentInProof_452 _ u j (univPiFinset j) ((hasDerivAtGtAeval_6 hu _).unique ((hasDerivAt_const t 0).congr_of_eventuallyEq a4Impl))
   have hideal : ∀ f, subringInProof_5 Y f → aeval z f = 0 → ∀ᶠ t in 𝓝 (0 : ℂ), aeval (y t) f = 0 := fun f s pairIdentity => by
     refine valuationIdentity (σ := Fin ρ ⊕ Fin n) ((fun f s => aeval (y s) f) '' q) ?_ _ ⟨f, q2Impl f s pairIdentity, rfl⟩
     rintro _ ⟨f, hf, rfl⟩
@@ -180,7 +180,7 @@ theorem idealQuotientXBound (c0 : SequenceOfBlowupsCondition.addSubgroupToAffine
   refine ⟨fun t i => y t (.inr i), analyticAt_pi_iff.2 fun i => analyticAt_pi_iff.1 maxMatrix _,
     funext fun i => by simp only [y0Impl, hz]; rfl, hasDerivAt_pi.2 fun i => (hasDerivAt_pi.1 hboundaryEq.self_of_nhds _).congr_deriv ?_,
     fun f s pairIdentity => ?_⟩
-  · refine (bindEqAdd (y 0) (comapIdentity w) _ (p0 _) ?_).symm.trans (by rw [hw]; rfl)
+  · refine (argumentInProof_452 (y 0) (comapIdentity w) _ (p0 _) ?_).symm.trans (by rw [hw]; rfl)
     rw [y0Impl]
     refine (aevalIdentity_96 (algebraMap k ℂ) _).2.symm.trans ?_
     rw [hvImpl _ (submoduleRename ((ch.sz _).mono (addBound_457 st.factorialBound)) _) (by rw [aeval_rename, ch.root]), map_zero]

@@ -184,7 +184,7 @@ theorem KillingFormToSubmoduleCondition.stepGt_5 (h : S.KillingFormToSubmoduleCo
   refine Tendsto.add (tendsto_order.2 ⟨fun ε hε => .of_forall fun _ => hε.trans_le (relNonneg _ _), fun ε hε => ?_⟩)
     (tendsto_order.2 ⟨fun ε hε => .of_forall fun _ => hε.trans_le (relNonneg _ _), fun ε hε => ?_⟩)
   ·
-    obtain ⟨γ, isOpenMemTarget, lt⟩ := (((hc.eventually (lt_mem_nhds (sub_lt_self _ hε))).filter_mono
+    obtain ⟨γ, argumentInProof_479, lt⟩ := (((hc.eventually (lt_mem_nhds (sub_lt_self _ hε))).filter_mono
       nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Set.Ioi β))).exists
     have small : rel (S.idealInclusion T) (S.idealInclusion (S.matrixAckMembership ((S.supIdentity x).step γ))) < ε := by
       rw [e, S.idealInclusionEqT, drop (le_of_lt lt)]
@@ -192,7 +192,7 @@ theorem KillingFormToSubmoduleCondition.stepGt_5 (h : S.KillingFormToSubmoduleCo
     filter_upwards [relStrictBound small (h.tendstoGtRel_13 hb lt (S.idealInclusionEqT _).le)] with p hp
     exact (relBound_2 _ _ _).trans_lt hp
   ·
-    obtain ⟨γ, isOpenMemTarget, lt⟩ := (((hc.eventually (gt_mem_nhds (lt_add_of_pos_right _ hε))).filter_mono
+    obtain ⟨γ, argumentInProof_479, lt⟩ := (((hc.eventually (gt_mem_nhds (lt_add_of_pos_right _ hε))).filter_mono
       nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Set.Iio β))).exists
     have small : rel (S.idealInclusion (S.matrixAckMembership ((S.supIdentity x).step γ))) (S.idealInclusion T) < ε := by
       rw [e, S.idealInclusionEqT, drop (le_of_lt lt)]

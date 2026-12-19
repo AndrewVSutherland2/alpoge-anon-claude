@@ -8,7 +8,7 @@ open IntermediateField Set Module Submodule Filter
 
 theorem chartAtEqFderiv (uniformPoints_43 : UniformPoints.C.TrdegSubmoduleCondition_2) (elimEqMonomial : UniformBounds.IntermediateFieldInrInlCondition) : UniformPoints.C.SubmoduleFiniteDimensionalCondition := by
   intro k K _ _ _ _ fg g n e U τ isUnitMemMaximalIdeal _ g1 t0 analyticAtGtPolynomial h
-  refine differentialEqAevalAeval elimEqMonomial (c := 2 ^ (2 * (n + 2) ^ 2)) (by positivity) t0 analyticAtGtPolynomial h (fun F _ _ _ _ d totalDegreeIffEval g e d0 => ?_) n k le_rfl g e 1 0 1 0 one_pos one_pos le_rfl
+  refine differentialEqAevalAeval elimEqMonomial (c := 2 ^ (2 * (n + 2) ^ 2)) (by positivity) t0 analyticAtGtPolynomial h (fun F _ _ _ _ d argumentInProof_518 g e d0 => ?_) n k le_rfl g e 1 0 1 0 one_pos one_pos le_rfl
     ((elimEqMonomial k k K _ _).1 (by rw [pow_zero]; exact one_ne_zero)) (by simp) (fun i _ _ => ?_) fun z => (z rfl).elim
   · have : CharZero F := charZero_of_injective_algebraMap (algebraMap k F).injective
     have f1 : UniformBounds.IntermediateFieldCharZeroCondition F K := by

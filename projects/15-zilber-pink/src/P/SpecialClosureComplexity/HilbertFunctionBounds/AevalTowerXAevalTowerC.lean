@@ -49,7 +49,7 @@ theorem asIdealEqP : BinaryPolynomialIsAlgClosedCondition := fun A ι _ 𝓕 Z z
     rw [← sum_homogeneousComponent P]
     exact Finset.sum_eq_zero fun d _ => b d _ (homogeneousComponent_isHomogeneous _ _) fun y m => (ev π _ y).symm.trans (v2 _ _
       (zModIff G a (homogeneousComponent_isHomogeneous _ _)) (co π P d ▸ (T _).1 ((jt Γ t π P).trans z) d) y m)
-  obtain ⟨n, ⟨π, p1, p2⟩, aevalEqZero⟩ := wellFounded_lt.has_min {n | ∃ π : Fin n → A → ℂ, (∀ i, π i ∈ 𝓕 w) ∧
+  obtain ⟨n, ⟨π, p1, p2⟩, argumentInProof_447⟩ := wellFounded_lt.has_min {n | ∃ π : Fin n → A → ℂ, (∀ i, π i ∈ 𝓕 w) ∧
     ∀ i, subringInProof_21 (fun i => Γ (π i) * t) (Γ (z · i) * t)} ⟨_, fun i => (z · ((Fintype.equivFin ι).symm i)), fun _ => hz _,
       fun i => subringInProof_142 _ (X (Fintype.equivFin ι i)) (by simp)⟩
   have l := finrankBound_2 (algebraicIndependentElim (fun i => (z · (I i))) (fun _ => hz _) hI) fun i => p2 (I i)
@@ -57,7 +57,7 @@ theorem asIdealEqP : BinaryPolynomialIsAlgClosedCondition := fun A ι _ 𝓕 Z z
   · omega
   have idealValuationSubring : MvPolynomialIsHomogeneousCondition_19 Z fun y i => π i y := fun d P a b => by_contra fun P0 => by
     obtain ⟨c, hc⟩ := succGt (fun i => Γ (π i) * t) a P0 (by rw [aevalIdentity_62 Γ t π a, v1 _ fun y m => (ev π P y).trans (b y m), zero_mul])
-    refine aevalEqZero n ⟨fun j => π j.succ - c j • π 0, fun j => (intermediateFieldGt G w).sub_mem (p1 _) ((intermediateFieldGt G w).smul_mem _ (p1 _)), fun i => ?_⟩
+    refine argumentInProof_447 n ⟨fun j => π j.succ - c j • π 0, fun j => (intermediateFieldGt G w).sub_mem (p1 _) ((intermediateFieldGt G w).smul_mem _ (p1 _)), fun i => ?_⟩
       n.lt_succ_self
     simp only [map_sub, map_smul, sub_mul, smul_mul_assoc]
     exact .algebraicIndependentEqZero hc (p2 i)

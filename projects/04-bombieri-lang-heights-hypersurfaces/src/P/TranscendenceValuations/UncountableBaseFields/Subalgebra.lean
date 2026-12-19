@@ -38,18 +38,18 @@ theorem symGt (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (subgroupIn
   have pMemIdeal : ∀ O, Pa k σ A O → Over k O := fun O ⟨_, _, _, d, _⟩ => overInProof_15 d
   have mvPolynomialIff : ∀ O, Pa k σ A O → ∀ i, ∀ a ∈ O, h i * D i a ∈ O := fun O pa i a ha =>
     (subgroupInProof_5 k K fg σ A O (h i • D i) pa).1 (subalgebraInProof_46 k A) (fun b => subalgebraInProof_87) (adjoinEqTop_10 isHomogeneousIdentity.tb maxLeMaxRightMap) (fun a ha => ⟨ha O (pMemIdeal O pa) pa.1, (de i).2 a ha⟩) a trivial ha
-  have logLeNatAbs : ∀ O, Pa k σ A O → O.valuation β < 1 → ∀ i c, O.valuation (h i * D i c) ≤ O.valuation c := fun O pa l i =>
+  have argumentInProof_481 : ∀ O, Pa k σ A O → O.valuation β < 1 → ∀ i c, O.valuation (h i * D i c) ≤ O.valuation c := fun O pa l i =>
     (subgroupInProof_5 k K fg σ A O (h i • D i) pa).2 β prodEqMul l (fun b hb => mvPolynomialIff O pa i b (pa.1 b hb)) ((de i).1 O (pMemIdeal O pa) pa.1)
   refine ⟨fun i τ hτ => ht2Impl k K fg σ h D isHomogeneousIdentity A ⟨fun x => (isHomogeneousIdentity.tb.isAlgebraic.isAlgebraic x).tower_top_of_subalgebra_le (B := (adjoin k (A : Set K)).toSubalgebra)
     (Algebra.adjoin_le (range_subset_iff.2 fun i => subset_adjoin k (A : Set K) (maxLeMaxRightMap i)))⟩ _ fun O pa => ?_,
-    fun O pa => ⟨fun e => ⟨fun i => pa.1 _ (maxLeMaxRightMap i), D, isHomogeneousIdentity, fun i a _ ha => ?_⟩, logLeNatAbs O pa⟩⟩
+    fun O pa => ⟨fun e => ⟨fun i => pa.1 _ (maxLeMaxRightMap i), D, isHomogeneousIdentity, fun i a _ ha => ?_⟩, argumentInProof_481 O pa⟩⟩
   · rw [← O.valuation_le_one_iff, map_div₀]
     refine div_le_one_of_le₀ ?_ zero_le'
     rcases ((O.valuation_le_one_iff _).2 (pa.1 β m1)).eq_or_lt with e | l
     · have u := un O (pMemIdeal O pa) pa.1 e τ (.inl hτ)
       rw [u]
       exact (O.valuation_le_one_iff _).2 (mvPolynomialIff O pa i τ ((O.valuation_le_one_iff _).1 u.le))
-    · exact logLeNatAbs O pa l i τ
+    · exact argumentInProof_481 O pa l i τ
   · have := (O.valuation_le_one_iff _).2 (mvPolynomialIff O pa i a ha)
     rwa [map_mul, un O (pMemIdeal O pa) pa.1 e _ (.inr ⟨i, rfl⟩), one_mul, O.valuation_le_one_iff] at this
 end UniformPoints.RangeSubsetIffTowerTopOfSubalgebraTheory.W

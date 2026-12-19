@@ -85,12 +85,12 @@ theorem finiteTypeSubalgebra : ArithmeticConditionCondition_83 := by
       smul_mem' := fun r x hx => by
         simpa only [Set.mem_ofPred_eq, smul_eq_mul, Subalgebra.coe_mul, mul_assoc] using
           mulMemAsIdeal q r.2 hx }
-  choose rangeEqTop submoduleSpanInProof_54 using fun i => IsNoetherian.noetherian (J i)
-  have hAsIdealIdentity_5 : ∀ i, ∀ g ∈ rangeEqTop i, (g : K) / z i ∈ asIdealInProof A q := fun i g hg => by
+  choose argumentInProof_499 submoduleSpanInProof_54 using fun i => IsNoetherian.noetherian (J i)
+  have hAsIdealIdentity_5 : ∀ i, ∀ g ∈ argumentInProof_499 i, (g : K) / z i ∈ asIdealInProof A q := fun i g hg => by
     have hgJ : g ∈ J i := submoduleSpanInProof_54 i ▸ Ideal.subset_span hg
     exact hL.coprime i g (hCoeffMemL _ g.2) (by rw [mul_div_assoc]; exact hgJ)
   obtain ⟨l, hl, uniformPoints_2, hMatrixBound, hmono⟩ := hL.monomial
-  let f : Fin n ⊕ (G × Fin n) ⊕ (Σ i, rangeEqTop i) ⊕ Fin d ⊕ Bool → K :=
+  let f : Fin n ⊕ (G × Fin n) ⊕ (Σ i, argumentInProof_499 i) ⊕ Fin d ⊕ Bool → K :=
     Sum.elim z (Sum.elim (fun p => c p.1 p.2) (Sum.elim (fun p => (p.2 : K) / z p.1)
       (Sum.elim (fun j => y j / y l) fun b => cond b
         (completionIdentity (fun j => y j / y l) / ∏ i, z i ^ a i) ((∏ i, z i ^ a i) / completionIdentity fun j => y j / y l))))
@@ -140,7 +140,7 @@ theorem finiteTypeSubalgebra : ArithmeticConditionCondition_83 := by
       rw [h]
       exact A.mul_mem (A.pow_mem s.2 e) heImpl
     rw [← submoduleSpanInProof_54 i] at hu
-    have key : ∀ x ∈ Ideal.span (rangeEqTop i : Set A), (x : K) / z i ∈ localizationAwayMap A s := by
+    have key : ∀ x ∈ Ideal.span (argumentInProof_499 i : Set A), (x : K) / z i ∈ localizationAwayMap A s := by
       intro x hx
       induction hx using Submodule.span_induction with
       | mem x hx => exact hs (.inr (.inr (.inl ⟨i, x, hx⟩)))

@@ -13,14 +13,14 @@ theorem valGt (a : SubmoduleFrameSubalgebraEmbGraphData) {g r M : ℕ} {B : Subm
   refine ⟨⟨M0, h3, go, _, b⟩, finsuppAntidiagIffDegree, fun x u z v => ?_, al⟩
   obtain ⟨c, 𝒮, go⟩ := go
   obtain ⟨_, finsuppAntidiagIffDegree⟩ := finsuppAntidiagIffDegree
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c 𝒮 go
+  have argumentInProof_510 := a.b.extInProof_2 g r M c 𝒮 go
   refine ⟨fun p => ?_, ?_⟩
   · obtain ⟨p1, p2⟩ := MixedShimura.M.neIffMulNeZeroIff_2 p (finsuppAntidiagIffDegree.ne _ v)
-    obtain ⟨γ, c, e⟩ := submoduleInProof_8.sep _ u.1 _ v.1 p1
+    obtain ⟨γ, c, e⟩ := argumentInProof_510.sep _ u.1 _ v.1 p1
     obtain ⟨δ, d, e'⟩ := (b.sep _ u.2 _ v.2).1 p2
     exact ⟨γ, c, δ, d, x, rfl, Prod.ext e e'⟩
   · rintro ⟨γ, c, δ, d, y, rfl, rfl⟩
-    exact MixedShimura.T.mulNeZeroMulMulMulCommMap (((submoduleInProof_8.mem γ).1 c).2 _ u.1) ((b.sep _ u.2 _ v.2).2 ⟨δ, d, rfl⟩)
+    exact MixedShimura.T.mulNeZeroMulMulMulCommMap (((argumentInProof_510.mem γ).1 c).2 _ u.1) ((b.sep _ u.2 _ v.2).2 ⟨δ, d, rfl⟩)
 theorem subIsSymm {r : ℕ} : ∀ S ∈ (⊥ : OptimalSubvarieties.Sub r), S.IsSymm := fun S u => by rw [show S = 0 from u]; exact Matrix.isSymm_zero
 theorem aevalIdentityElim (a : SubmoduleFrameSubalgebraEmbGraphData) (f : ModSpecTheory.subgroupRingAut 7) : SubringBaseCondition_2 := fun g M l r B κ _ θ 𝒯 b =>
   have h3 := ModSpecTheory.aevalIdentity_8 l

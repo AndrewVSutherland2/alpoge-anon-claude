@@ -73,10 +73,10 @@ theorem mulMemOfReal (fx : ∀ c : ℂ, (∀ σ : ℂ ≃+* ℂ, σ c = c) → �
       map_add' := fun x z => by simp only [mvPolynomialIsHomogeneous_2, map_add, add_kronecker, kronecker_add, transpose_add]; abel
       map_smul' := fun c x => by
         simp only [mvPolynomialIsHomogeneous_2, map_smul, smul_kronecker, kronecker_smul, transpose_smul, smul_sub, RingHom.id_apply] }
-  have rangeMeasure : ∀ x, X x = mvPolynomialIsHomogeneous_2 (ρ₂ x) (ρ₁ x) := fun _ => rfl
+  have argumentInProof_501 : ∀ x, X x = mvPolynomialIsHomogeneous_2 (ρ₂ x) (ρ₁ x) := fun _ => rfl
   have ofRealMulVec : ∀ x, matrixInProof_30 X ℝ x = mvPolynomialIsHomogeneous_2 (matrixInProof_30 ρ₂ ℝ x) (matrixInProof_30 ρ₁ ℝ x) := fun x => by
     ext ⟨a, b⟩ ⟨c, d⟩
-    simp only [matrixInProof_30, Fintype.linearCombination_apply, Matrix.sum_apply, rangeMeasure, mvPolynomialIsHomogeneous_2, Matrix.smul_apply, map_apply,
+    simp only [matrixInProof_30, Fintype.linearCombination_apply, Matrix.sum_apply, argumentInProof_501, mvPolynomialIsHomogeneous_2, Matrix.smul_apply, map_apply,
       Matrix.sub_apply,
       kroneckerMap_apply, transpose_apply, one_apply, smul_eq_mul, Finset.sum_mul, Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
@@ -89,7 +89,7 @@ theorem mulMemOfReal (fx : ∀ c : ℂ, (∀ σ : ℂ ≃+* ℂ, σ c = c) → �
       rw [mulVecDotProductEq, neg_eq_zero, subIdentity, sub_mulVec, sub_eq_zero] at this
       exact this.symm) p2 (fun x e z f => aEqB_151 fun T => by
       rw [sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec]
-      simp only [rangeMeasure, morGtIdentity_22, morGtIdentity_21, r₁.r x e z f, r₂.r x e z f]
+      simp only [argumentInProof_501, morGtIdentity_22, morGtIdentity_21, r₁.r x e z f, r₂.r x e z f]
       congr 1; noncomm_ring) (q2Impl.kronecker q1Impl.inv) (fun x e => aEqB_151 fun T => by
       have s : Q₁ᵀ = Q₁ := q1Impl.1
       have i : IsUnit Q₁.det := q1Impl.det_pos.ne'.isUnit
@@ -107,7 +107,7 @@ theorem mulMemOfReal (fx : ∀ c : ℂ, (∀ σ : ℂ ≃+* ℂ, σ c = c) → �
   · exact (mulVec_mulVec (morGt T) (X x) π).trans (by rw [hVNotMem x e, zero_mulVec]; rfl)
   · refine (morGtEqTrace_2 ψ _).symm.trans (((dotProduct_mulVec _ π (morGt T)).trans ?_).trans (morGtEqTrace_2 ψ T))
     rw [hDetBoundMulVecLin _ fun x f => by
-      rw [← mulVec_transpose, rangeMeasure, transposeSubKroneckerMapTransposeEq, morGtIdentity_22, ← transpose_mul, ← transpose_mul, e x f, sub_self]; rfl]
+      rw [← mulVec_transpose, argumentInProof_501, transposeSubKroneckerMapTransposeEq, morGtIdentity_22, ← transpose_mul, ← transpose_mul, e x f, sub_self]; rfl]
 
 theorem fieldIdentity {ρ : MatrixMvPolynomialCondition D.n ℚ →ₗ[ℚ] Matrix ι ι ℚ} {i : Matrix ι ι ℚ} (i1Impl : i * i = -1) (i2Impl : ∀ x ∈ U, i * ρ x = ρ x * i)
     (isIntegralInProof : i ∈ Γ.matrix) (u : ((2 : ℕ) : ℚ)⁻¹ ∈ Γ) {B : Subalgebra ℚ (Matrix ι ι ℚ)}

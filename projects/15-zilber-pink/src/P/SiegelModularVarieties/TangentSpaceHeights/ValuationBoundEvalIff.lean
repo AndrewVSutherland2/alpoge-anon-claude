@@ -192,9 +192,9 @@ theorem valuationBoundEvalIff_2 (sys : MatrixCoreConditionCondition) (uniformPoi
   obtain ⟨q, q0, subIffIdeal⟩ := pNeValuation O (isAlgebraicInProof k hMapNatCastIff) argumentInProof_406 hValuationLtOne_5
   obtain ⟨σ, fx, valuationLtOne_6, ne⟩ := existsMvPolynomialTotalDegree k (invMemNonunitsIff aut) O q0 subIffIdeal (ta.pow (l ^ n)) fun b hb e => by
     rw [pow_succ, pow_mul, map_pow] at hValuationLtOne_5 valuationBound
-    have wittVector_6 := (pow_lt_one_iff_of_nonneg zero_le' analyticAtInProof.ne').1 hValuationLtOne_5
-    exact (pow_lt_self_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 (pow_ne_zero _ t0))) wittVector_6
-      lp.one_lt).not_ge (e.symm.le.trans (valuationBound b hb (e.trans_lt wittVector_6)))
+    have argumentInProof_524 := (pow_lt_one_iff_of_nonneg zero_le' analyticAtInProof.ne').1 hValuationLtOne_5
+    exact (pow_lt_self_of_lt_one₀ (zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 (pow_ne_zero _ t0))) argumentInProof_524
+      lp.one_lt).not_ge (e.symm.le.trans (valuationBound b hb (e.trans_lt argumentInProof_524)))
   have pr := isPrimitiveRoot p1.ne'
   have : NeZero (l ^ (n + 1)) := ⟨p1.ne'⟩
   obtain ⟨i, -, hi⟩ := pr.eq_pow_of_pow_eq_one (ξ := σ t / t) (by rw [div_pow, ← map_pow, fx _ hMapNatCastIff, div_self argumentInProof_406])

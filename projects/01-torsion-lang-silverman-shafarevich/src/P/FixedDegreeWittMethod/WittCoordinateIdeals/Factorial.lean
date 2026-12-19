@@ -241,13 +241,13 @@ theorem factorialInProof_99 : CardConditionLenConditionCondition_3 := by
   replace he : e ≤ subalgebraInProof_8 := by rw [monicInProof_33]; exact he
   obtain ⟨ι, hι, 𝒜, hCardEqHbound, h𝒜, hcl1, hcl2⟩ := hPlainIdentity s r D W T (r * (l - submoduleSubfield_4 - 4)) e G2 mvPolynomialInl φ P 𝓛
     (lenInProof_9 hquotInProof_2 hLen_3) (boundedDegree_42 modelCondition_11 logInProof_160) (by rw [hSubmoduleSubfieldIdentity_2]; omega)
-  obtain ⟨len, hlen, evalEqZero_3, hfam, hLenSubmoduleSubfield⟩ := hLen_8 s r W T (r * (l - submoduleSubfield_4 - 4)) (2 ^ l) G2 maxInProof_7 φ P
+  obtain ⟨len, hlen, argumentInProof_464, hfam, hLenSubmoduleSubfield⟩ := hLen_8 s r W T (r * (l - submoduleSubfield_4 - 4)) (2 ^ l) G2 maxInProof_7 φ P
     (lenInProof_9 hquotInProof_2 (by omega)) hbalanced hB (by
       beta_reduce; rw [← monicInProof_33]; have := Nat.le_self_pow (by norm_num : (20 : ℕ) ≠ 0) (mvPolynomialInl + 2); omega)
 
   have hTotalDegreeIdentity_11 : ∀ {R : Type} [CommRing R] (c' : 𝓛.γ → R) (i : Fin r), (subst c' (𝓛.ρ i)).totalDegree ≤ 2 ^ 2 ^ L :=
     fun c' i => (totalDegreeBound_2 c' _).trans (modelCondition_11.2.2 i).1
-  have hCA : ∀ (p : ℕ) [Fact p.Prime], equivFinInProof < p → ∀ c', 𝒜.SubfieldWittVectorCondition_2 p (2 ^ l + 1) equivFinInProof len evalEqZero_3 c' := by
+  have hCA : ∀ (p : ℕ) [Fact p.Prime], equivFinInProof < p → ∀ c', 𝒜.SubfieldWittVectorCondition_2 p (2 ^ l + 1) equivFinInProof len argumentInProof_464 c' := by
     intro p _ hp c' S _ _ RowSubmoduleCondition E
     dsimp only
     intro hE
@@ -293,7 +293,7 @@ theorem factorialInProof_99 : CardConditionLenConditionCondition_3 := by
     have := lenLeY hK hY hlen hCardEqHbound hSubmoduleSubfieldSubmoduleZMod (cardBound_49 (s := s) (r := r) hK)
     simpa only [Fintype.card_prod, Fintype.card_option, Fintype.card_fin] using this
   have errInProof_15 : (G2 : ℝ) ≤ equivFinInProof := by exact_mod_cast (by omega : G2 ≤ equivFinInProof)
-  refine orderInProof_33 𝓛.γ ι (LeadCarrier s r) φ (Option (Fin (s + 1))) (Fin r × Option (Fin s)) 𝒜 (2 ^ l + 1) len Y equivFinInProof evalEqZero_3
+  refine orderInProof_33 𝓛.γ ι (LeadCarrier s r) φ (Option (Fin (s + 1))) (Fin r × Option (Fin s)) 𝒜 (2 ^ l + 1) len Y equivFinInProof argumentInProof_464
     (Nat.succ_pos _) hInfinitePlaceIdentity_8 (by omega) (by have := modelCondition_11.1; omega) (boundedDegree_60 h𝒜 (by omega)) hCA F J c t
     (fun _ => a₀) (fun _ => b₀) ?_ (fun i => (cardLeOfAddLeRight i).trans (mul_le_mul_of_nonneg_right errInProof_15 hJ0Impl)) hD0 ?_
     (fun i => (hMaximalIdealEqIdeal i).trans (hrel i)) ?_ ?_ ?_
@@ -310,8 +310,8 @@ theorem factorialInProof_99 : CardConditionLenConditionCondition_3 := by
   · intro j w i; rw [(hBGtIdentity j _).2 i]; exact hinf j w i
   · intro j w i; rw [(hBGtIdentity j _).2 i]; exact hfin j w i
   · intro i _
-    have hfunImpl : (fun f => derivationInProof_2 c t (𝒜.β (evalEqZero_3 i) f) / derivationInProof_2 c t 𝒜.D) = z₀.β (evalEqZero_3 i) := funext fun f => (hBGtIdentity _ f).1
+    have hfunImpl : (fun f => derivationInProof_2 c t (𝒜.β (argumentInProof_464 i) f) / derivationInProof_2 c t 𝒜.D) = z₀.β (argumentInProof_464 i) := funext fun f => (hBGtIdentity _ f).1
     rw [hfunImpl]
-    exact horder (evalEqZero_3 i) fun j' h => hfam i j' h
+    exact horder (argumentInProof_464 i) fun j' h => hfam i j' h
 
 end Arithmetic.FixedDegree

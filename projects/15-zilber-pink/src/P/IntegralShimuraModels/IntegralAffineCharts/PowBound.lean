@@ -52,7 +52,7 @@ theorem submoduleInProof_499 (k : DenEqvCondition D D d α) (o : W.submoduleInPr
     (hL : PrimesPminLogPminData L) (e : M ∣ L) (e' : M' * d ^ 2 ∣ L) (r : S ≤ T) (r' : W.pS α S' ≤ T) (v : T ≤ W.subringInProof L)
     (w : T ≤ W.toSubringIff (S ⊔ W.pS α S' ⊔ coeffEqSupport W.F ⊤)) : W.submoduleInProof_28 ⊤ L i T := by
   obtain ⟨h, m, hl, h0, hi, ha⟩ := subringDistinct_2 o
-  obtain ⟨g, m', existsCastSubmatrix, g0Impl, gi, ga⟩ := subringDistinct_2 o'
+  obtain ⟨g, m', argumentInProof_466, g0Impl, gi, ga⟩ := subringDistinct_2 o'
   have z := A.valueNeZero_96 k n'
   have hSubringIdentityDistinct := div_ne_zero z n
   have finiteIndexInProof_18 := (A.val d α k i i').1
@@ -71,7 +71,7 @@ theorem submoduleInProof_499 (k : DenEqvCondition D D d α) (o : W.submoduleInPr
   have MvPolynomialIsHomogeneousCondition := mul_mem m (mul_mem finiteIndexInProof_18 idealIdentity)
   have lieLeNorm : ∀ x, x ≠ 0 → ∀ b ∈ W.toSubringIff (W.Z ⊤ i), h * (ω * (ω ^ t * W.π α g)) = b * x → x⁻¹ ∈ subringInProof_25 _ _ MvPolynomialIsHomogeneousCondition := fun x x0 b u q =>
     ⟨1, by rwa [pow_one, q, mul_inv_cancel_right₀ x0]⟩
-  refine ⟨hL, v, _, mul_mem (subringBound_3 e hl) (mul_mem inlIdentity_73 (mul_mem (pow_mem inlIdentity_73 t) (subringBound_3 e' (A.subringMembership_16 k existsCastSubmatrix)))), by simp [*], ?_, fun a u => ?_⟩
+  refine ⟨hL, v, _, mul_mem (subringBound_3 e hl) (mul_mem inlIdentity_73 (mul_mem (pow_mem inlIdentity_73 t) (subringBound_3 e' (A.subringMembership_16 k argumentInProof_466)))), by simp [*], ?_, fun a u => ?_⟩
   · rw [mul_inv, mul_inv, mul_inv, ← inv_pow, ← map_inv₀]
     exact mul_mem (sBoundIsIntegralLe (sup_le_sup_right r _) hi) (mul_mem hSBoundIdentity (mul_mem (pow_mem hSBoundIdentity t) (psImpl _ gi)))
   obtain ⟨q, u⟩ := subringBound_7 MvPolynomialIsHomogeneousCondition (sup_le (sup_le (ha.trans (subringBound m h0 (sLeSubring MvPolynomialIsHomogeneousCondition) (lieLeNorm h h0 _ (mul_mem finiteIndexInProof_18 idealIdentity) (mul_comm _ _)))) (by

@@ -77,7 +77,7 @@ theorem distLeAdd_30 (hj : j < n) (h : submoduleInProof_7 T j δ yo) (hX : IsUni
   refine (distBound _ _ _ _).trans ?_
   have shift := h.totalDegreeIffEval V hV _ hL iVImpl
   have hL' : IsUniformLocal fun ω => isHomogeneousMemAlgebraMap E₁ E₂ s ω + finrankBound p n (V ω) := (iVImpl.mvPolynomialDvdAeval hL fun c => Equiv.addRight (finrankBound p n c)).1
-  have isOpenMemTarget := mod _ _ (hL.locInProof g) hL' (le_of_eq_of_le (congrArg eventProbability (funext fun ω => ?_)) wrap)
+  have argumentInProof_479 := mod _ _ (hL.locInProof g) hL' (le_of_eq_of_le (congrArg eventProbability (funext fun ω => ?_)) wrap)
   · have triImpl := distBound (T.q j (moveVar g (isHomogeneousMemAlgebraMap E₁ E₂ s))) (yo V) (T.q j fun ω => isHomogeneousMemAlgebraMap E₁ E₂ s ω + finrankBound p n (V ω)) (yo V)
     rw [dist_self] at triImpl ⊢
     linarith [dist_triangle (T.q j (moveVar g (isHomogeneousMemAlgebraMap E₁ E₂ s)) ⊞₂ yo V)
@@ -118,7 +118,7 @@ theorem finrankBoundLoc (hj : j < n) (h : submoduleInProof_7 T j δ yo) (hX : Is
     (hs : LowOrbitRangeActionData L ν ϑ R τ D (pairVariables X Z) (fun i => yo (mvPolynomialPolynomial_2 X fun ω => f i (Z ω)) ⊞₂ y) u)
     (hy : dist y (hiN η lam • T.G j fun ω => ε (Z ω)) ≤ τ) {a : ℝ≥0} (ha : (a : ℝ) ≤ R)
     (clip : ∀ E₁ E₂ s, IsUniformLocal (pairVariables E₁ E₂) → dist (polynomialInProof_2 T j E₁ E₂ s) ((polynomialInProof_2 T j E₁ E₂ s).truncate a) ≤ τ)
-    (aevalEqAlgebraMap : ∀ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) → ∃ χ : L2Filtration L.S, StepCondition χ R ∧ L.stepSub_2 χ ≠ ∞ ∧ ϑ * (L.stepSub_2 χ).toReal ≤ 1 ∧
+    (argumentInProof_446 : ∀ E₁ E₂, IsUniformLocal (pairVariables E₁ E₂) → ∃ χ : L2Filtration L.S, StepCondition χ R ∧ L.stepSub_2 χ ≠ ∞ ∧ ϑ * (L.stepSub_2 χ).toReal ≤ 1 ∧
       ∀ s : ℤ, dist (L.evalIdentity_14 (s : AlgebraicClosure (ZMod p)) χ) (polynomialInProof_2 T j E₁ E₂ s) ≤ 3)
     (wrap : ∀ i, eventProbability (fun ω => finrankBound p n (X ω) + c i * ε (Z ω) ≠ finrankBound p n (mvPolynomialPolynomial_2 X (fun ω => f i (Z ω)) ω)) ≤ τ')
     (mod : ∀ L L', IsUniformLocal L → IsUniformLocal L' → eventProbability (fun ω => L ω ≠ L' ω) ≤ τ' → dist (T.q j L) (T.q j L') ≤ κ)
@@ -131,11 +131,11 @@ theorem finrankBoundLoc (hj : j < n) (h : submoduleInProof_7 T j δ yo) (hX : Is
   obtain ⟨g, inlInProof_2, dualNumberModel_2⟩ := locIdentity_5 h₁₂ i₁₂ fun z => Equiv.addRight (finrankBound p n z.1, ε z.2)
   have g₁ : moveVar g E₁ = fun ω => E₁ ω + finrankBound p n (X ω) := congrArg (Prod.fst ∘ ·) inlInProof_2
   have g₂ : moveVar g E₂ = fun ω => E₂ ω + ε (Z ω) := congrArg (Prod.snd ∘ ·) inlInProof_2
-  obtain ⟨χ, range, fin, dg, isOpenMemTarget⟩ := aevalEqAlgebraMap E₁ E₂ h₁₂
+  obtain ⟨χ, range, fin, dg, argumentInProof_479⟩ := argumentInProof_446 E₁ E₂ h₁₂
   have existsMatrixFull := hs (pairVariables E₁ E₂) (fun i => polynomialInProof_2 T j E₁ E₂ (c i)) (fun i => (polynomialInProof_2 T j E₁ E₂ (c i)).truncate a)
     (polynomialInProof_2 T j E₁ E₂ 0) χ g (δ + κ + 4 * τ) h₁₂ i₁₂ (fun i => ⟨(matrixConditionPolynomial hj h₁₂ _).1, (matrixConditionPolynomial hj h₁₂ _).2,
       (stepCondition_2 a _).mono ha, dist_comm _ _ |>.trans_le (clip E₁ E₂ _ h₁₂)⟩) (matrixConditionPolynomial hj h₁₂ 0).1
-    (matrixConditionPolynomial hj h₁₂ 0).2 range fin dg (fun i => hν i ▸ isOpenMemTarget (c i)) (by simpa using isOpenMemTarget 0) fun i => by
+    (matrixConditionPolynomial hj h₁₂ 0).2 range fin dg (fun i => hν i ▸ argumentInProof_479 (c i)) (by simpa using argumentInProof_479 0) fun i => by
       set v := yo (mvPolynomialPolynomial_2 X fun ω => f i (Z ω))
       have inner := distBound v y v (hiN η lam • T.G j fun ω => ε (Z ω))
       have dualNumber_2 := distBound ((polynomialInProof_2 T j E₁ E₂ (c i)).truncate a) (v ⊞₂ y) (polynomialInProof_2 T j E₁ E₂ (c i))

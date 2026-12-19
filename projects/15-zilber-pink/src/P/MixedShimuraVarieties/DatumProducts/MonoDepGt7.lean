@@ -13,10 +13,10 @@ open OptimalSubvarieties (co matrixInProof_12 ssImpl upperLeftSiegelDomain)
 open OptimalSubvarieties.UniformizingMaps (elimCard_4 elimCard_2)
 variable {n g r M : ℕ} {B : SubmoduleFinAttributeCandData g} {κ : Type} [Fintype κ] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {𝔲 : OptimalSubvarieties.Sub r}
 theorem _root_.ModSpecTheory.monoDepGt_8 {infinitePlaceInProof : ℕ} (lb : ModSpecTheory.FrameCondition infinitePlaceInProof) (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (subringInProof_19 : subringInProof_16) (d : SubMembershipIsFormCondition) (t : BaseVarSubMembershipCondition) (lc : IsCompactSubgroupCondition) (finsuppAntidiagIffDegree : ModSpecTheory.ModelSubmoduleSubmoduleCondition infinitePlaceInProof) (fderivGt : ModSpecTheory.InfinitePlaceModelCondition infinitePlaceInProof) (al : ModSpecTheory.MatrixOptCondition infinitePlaceInProof) (argumentInProof_167 : IsAlgClosedDenCondition) (auImpl : SubfieldCountableCondition)
-    (psImpl : ClosedFormsCondition) (totalDegreeIffEval : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) : ModSpecTheory.InfinitePlaceClosedCondition infinitePlaceInProof := fun g => MixedSiegelBounds.SubringSubCondition_4.mono (MixedSiegelBounds.SubringSubCondition_4.depGt (MixedSiegelBounds.SubringSubCondition_4.depGt (lb.good g) (finsuppAntidiagIffDegree g))
+    (psImpl : ClosedFormsCondition) (argumentInProof_518 : IsAlgClosedMvPolynomialCondition_2) (fx : CharZeroIntermediateFieldCondition_7) (im : ComapIdentityOfRealCondition) : ModSpecTheory.InfinitePlaceClosedCondition infinitePlaceInProof := fun g => MixedSiegelBounds.SubringSubCondition_4.mono (MixedSiegelBounds.SubringSubCondition_4.depGt (MixedSiegelBounds.SubringSubCondition_4.depGt (lb.good g) (finsuppAntidiagIffDegree g))
       (MixedSiegelBounds.SubringSubCondition_4.depGt (fderivGt g) (MixedSiegelBounds.SubringSubCondition_4.depGt (al g) (ModSpecTheory.aevalEqZero_6 lb a d fderivGt al g)))) fun M M0 ⟨⟨⟨c, hMinpolyIdentityPar, valuationLtOne⟩, finsuppAntidiagIffDegree⟩, fderivGt, al, a0⟩ r 𝔲 𝒟 M3Impl B κ _ θ hBaseInProof_4 b
         n D μ₀ e Γ h₀ gp W cl => by
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c hMinpolyIdentityPar valuationLtOne
+  have argumentInProof_510 := a.b.extInProof_2 g r M c hMinpolyIdentityPar valuationLtOne
   obtain ⟨-, finsuppAntidiagIffDegree⟩ := finsuppAntidiagIffDegree r 𝔲 𝒟 M3Impl B κ θ hBaseInProof_4 b
   obtain ⟨⟨𝒯, minpolyIdentity⟩, fderivGt, -⟩ := fderivGt r 𝔲 𝒟 M3Impl B κ θ hBaseInProof_4 b
   have top : domain D μ₀ ⊤ = hermitianDomain D μ₀ := Set.ext fun μ => and_iff_left (PureShimura.L.submoduleIff_3.2 fun _ => trivial)
@@ -56,7 +56,7 @@ theorem _root_.ModSpecTheory.monoDepGt_8 {infinitePlaceInProof : ℕ} (lb : ModS
   obtain ⟨j, S', f, f1, f2⟩ := s fractionRingMvPolynomial_13
   obtain ⟨c₀, 𝒰, c0, evalIdentity_4, un⟩ := valuationIdentity_2 a y subringInProof_19 M0 valuationLtOne b minpolyIdentity (X p m')
   obtain ⟨U, o⟩ := un _ G Φ π idealIdentity mvPolynomialInProof_9
-  obtain ⟨φ, g1, -, g2, continuousLinearMapInProof⟩ := existsMatrixTrace a auImpl totalDegreeIffEval fx im h₀ e gp le_rfl y.lv submoduleInProof_8 b (fun χ m => (f1 χ m).1) c₀
+  obtain ⟨φ, g1, -, g2, continuousLinearMapInProof⟩ := existsMatrixTrace a auImpl argumentInProof_518 fx im h₀ e gp le_rfl y.lv argumentInProof_510 b (fun χ m => (f1 χ m).1) c₀
   replace g1 : ∀ μ ∈ hermitianDomain D μ₀, e.σ μ ∈ elimCard_4 (B.X r) (intermediateFieldIdentity (co M) θ) 𝒰 → (φ (e.σ μ) = 0 ↔ F μ = 0) ∧ ∃ v ∈ U.Ω, Φ v = e.σ μ := fun μ m i =>
     let ⟨_, l, _⟩ := (fx n D μ₀ h₀ g r B 𝔲 e μ m).2
     let ⟨v, l', l''⟩ := idealIdentity.im.1.ge ⟨μ, m, rfl⟩
@@ -81,9 +81,9 @@ theorem _root_.ModSpecTheory.monoDepGt_8 {infinitePlaceInProof : ℕ} (lb : ModS
       (MvPolynomial.bind₁ (fun o => Option.elim o 0 MvPolynomial.X) R)
     simp only [ev] at l'
     refine (l' _ (X p m')).2 ⟨evalIdentity_4, by rw [← e1, ← show U.x v = elimCard_2 _ _ _ (Φ v) from congrFun o.x v]; exact c⟩
-      ((OptimalSubvarieties.evalIff_2 l (memSep y submoduleInProof_8 b (X p m') k).1).1 (h f ⟨l, fun z j => ?_⟩))
+      ((OptimalSubvarieties.evalIff_2 l (memSep y argumentInProof_510 b (X p m') k).1).1 (h f ⟨l, fun z j => ?_⟩))
     obtain ⟨μ, j, j'⟩ := p3Impl z j
-    refine (OptimalSubvarieties.evalIff_2 l (memSep y submoduleInProof_8 b (X μ (wd j)) j').1).2 (by_contra fun c => ?_)
+    refine (OptimalSubvarieties.evalIff_2 l (memSep y argumentInProof_510 b (X μ (wd j)) j').1).2 (by_contra fun c => ?_)
     obtain ⟨c, c'⟩ := (l' _ (X μ (wd j))).1 c
     obtain ⟨h2, v', m₂, e2⟩ := g1 μ (wd j) c
     exact c' (MvPolynomial.mem_zeroLocus_iff.1 ((Set.ext_iff.1 wittVector _).2 ⟨v', m₂, congrArg₂ (fun a b o => Option.elim o a b)

@@ -372,22 +372,22 @@ theorem submoduleEvalIff : ArithmeticCondition_101 := by
   set ν := sumIdentity_16 η l j with hν
   have onePoint_34 : 2 ≤ ν := by nlinarith
   set q := aevalNeIdeal S.T j E₁ E₂ with hq
-  have evalEqZero_3 := (factorialSubmodule S hR hj hE).1
-  obtain ⟨γ, μ, hγ⟩ := hT hR onePoint_34 evalEqZero_3
+  have argumentInProof_464 := (factorialSubmodule S hR hj hE).1
+  obtain ⟨γ, μ, hγ⟩ := hT hR onePoint_34 argumentInProof_464
   have hDivEqMulInvIdentity : 3 / t = 3 * t⁻¹ := div_eq_mul_inv _ _
   have hμ : ν - 3 * t⁻¹ ≤ μ := by
     have := distBound_15 (q σ) (γ σ)
-    rw [(evalEqZero_3 σ).1, (hγ σ).1, dist_comm] at this
+    rw [(argumentInProof_464 σ).1, (hγ σ).1, dist_comm] at this
     linarith [(hγ σ).2.1]
   set a : Fin (sumIdentity_11 t + 2) → S.W.M.F := fun v => ncardCard v • q (existsIdealMvPolynomial _ v) with ha
   have spanUniv_33 : ∀ v, (a v).firstMoment = 0 := fun v => by
     simp only [ha]
-    rw [L2Filtration.mulIdentity_2, (evalEqZero_3 _).2.1, mul_zero]
+    rw [L2Filtration.mulIdentity_2, (argumentInProof_464 _).2.1, mul_zero]
   have htermImpl : ∀ v : Fin (sumIdentity_11 t + 2),
       (if (v : ℕ) < 2 then ν - 6 * t⁻¹ else ν / 2 - 6 * t⁻¹) ≤ μ - dist (a v) (γ (existsIdealMvPolynomial _ v)) := by
     intro v
     have hDetIdentityEqNormIdentity := hγ (existsIdealMvPolynomial _ v)
-    have hqv := (evalEqZero_3 (existsIdealMvPolynomial _ v)).1
+    have hqv := (argumentInProof_464 (existsIdealMvPolynomial _ v)).1
     simp only [ha, ncardCard]
     split_ifs with hvImpl
     · rw [one_smul, dist_comm]
@@ -409,14 +409,14 @@ theorem submoduleEvalIff : ArithmeticCondition_101 := by
     ring
   have two := factorialInProof_9 a (ν / 2) σ hKpImpl fun v hvImpl => by
     simp only [ha, ncardCard, show ¬ (v : ℕ) < 2 by omega, ite_false]
-    rw [valuationIdentity_3, (evalEqZero_3 _).1]
+    rw [valuationIdentity_3, (argumentInProof_464 _).1]
     norm_num
     linarith
   have hV : a 0 ⊞₂ a 1 = q 0 ⊞₂ q (-1) := by simp [ha, ncardCard, existsIdealMvPolynomial]
   rw [hV] at two
   set V := q 0 ⊞₂ q (-1) with hVdef
   obtain ⟨hIntermediateFieldIdentity, hCombEqSubMem⟩ := sigmaInProof_5 S σ hR.par hF hj hE
-  have hSupportIdentity_3 : radius V ≤ 2 * ν := spanLeCard _ _ (by linarith) (evalEqZero_3 0).1 (evalEqZero_3 (-1)).1
+  have hSupportIdentity_3 : radius V ≤ 2 * ν := spanLeCard _ _ (by linarith) (argumentInProof_464 0).1 (argumentInProof_464 (-1)).1
   obtain ⟨h, hh⟩ : ∃ h, h = hZImpl p (existsIdealMvPolynomial (sumIdentity_11 t + 2)) a σ := ⟨_, rfl⟩
   rw [← hh] at two
   rw [← hh]
@@ -432,7 +432,7 @@ theorem submoduleEvalIff : ArithmeticCondition_101 := by
   have hWr : (W : ℝ) = (sumIdentity_11 t : ℝ) / 2 := by rw [hW]; push_cast; ring
   have hTSubsetIcc : disjointUnionImpl t = W + 2 := by rw [hW, disjointUnionImpl, add_comm]
   have hA := distBound_78 h (q σ) V W
-  rw [(evalEqZero_3 σ).1, hIntermediateFieldIdentity, hWr] at hA
+  rw [(argumentInProof_464 σ).1, hIntermediateFieldIdentity, hWr] at hA
   have hA' : dist h (W • q σ ⊞₂ V) ^ 2 ≤ 2 * ((sumIdentity_11 t : ℝ) / 2) * (2 * lo η l ^ 2 * t⁻¹ ^ 4) := by
     have e1 := mul_le_mul_of_nonneg_left hip (show 0 ≤ (sumIdentity_11 t : ℝ) / 2 by positivity)
     have e2 : dist h V ^ 2 ≤ ((sumIdentity_11 t : ℝ) / 2 * ν) ^ 2 :=

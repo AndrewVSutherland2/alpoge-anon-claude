@@ -28,11 +28,11 @@ theorem sMemEval [CharZero k] {O : ValuationSubring K} {π : K} (argumentInProof
   have c0 := one_pos.trans c1
   have p0 : 0 < O.valuation π := (Valuation.pos_iff _).2 argumentInProof_406
   have valuationLePow : ∀ a ∈ O, O.valuation (δ a) ≤ O.valuation (δ π) := fun a m => by
-    obtain ⟨b, submoduleInProof_8, q⟩ := h a m
+    obtain ⟨b, argumentInProof_510, q⟩ := h a m
     rw [← sub_add_cancel (δ a) (δ π * b)]
     refine O.valuation.map_add_le (((O.valuation_le_one_iff _).2 q).trans c1.le) ?_
     rw [map_mul]
-    exact mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 submoduleInProof_8)
+    exact mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 argumentInProof_510)
   have oneLtValuation : ∀ e : ℕ, O.valuation ((e + 1 : ℕ) : K) = 1 := fun e => by
     have q : ((e + 1 : ℕ) : K) * algebraMap k K ((e + 1 : ℕ) : k)⁻¹ = 1 := by
       rw [← map_natCast (algebraMap k K), ← map_mul, mul_inv_cancel₀ (Nat.cast_ne_zero.2 e.succ_ne_zero), map_one]
@@ -56,12 +56,12 @@ theorem sMemEval [CharZero k] {O : ValuationSubring K} {π : K} (argumentInProof
       exact Nat.lt_succ_of_le ((pow_le_pow_iff_right_of_lt_one₀ p0 isUnitInProof_122).1 ((le_mul_of_one_le_right' c1.le).trans b.ge))
     obtain ⟨n, s⟩ := ih e' l w' q' (r ▸ dA _ m)
     exact ⟨n + 1, by rw [pow_succ γ, ← s, ← r, b, map_mul, q, one_mul, map_pow, pow_succ, mul_assoc, mul_comm _ γ, hγ]⟩
-  obtain ⟨a, measureInProof_2, b, submoduleInProof_8, q⟩ := fr
+  obtain ⟨a, argumentInProof_487, b, argumentInProof_510, q⟩ := fr
   obtain ⟨a0, b0Impl⟩ := div_ne_zero_iff.1 (q.symm.trans_ne argumentInProof_406)
-  obtain ⟨e, w, r, rfl⟩ := fac a (IdealMvPolynomialCondition_12 a measureInProof_2) a0
-  obtain ⟨e', w', r', rfl⟩ := fac b (IdealMvPolynomialCondition_12 b submoduleInProof_8) b0Impl
-  obtain ⟨n, s⟩ := key e w r measureInProof_2
-  obtain ⟨n', s'⟩ := key e' w' r' submoduleInProof_8
+  obtain ⟨e, w, r, rfl⟩ := fac a (IdealMvPolynomialCondition_12 a argumentInProof_487) a0
+  obtain ⟨e', w', r', rfl⟩ := fac b (IdealMvPolynomialCondition_12 b argumentInProof_510) b0Impl
+  obtain ⟨n, s⟩ := key e w r argumentInProof_487
+  obtain ⟨n', s'⟩ := key e' w' r' argumentInProof_510
   have t := congrArg O.valuation ((eq_div_iff b0Impl).1 q)
   rw [s, map_mul, s'] at t
   have g1 := gcdInProof_2.trans isUnitInProof_122
@@ -82,8 +82,8 @@ theorem adjoinLeSubmodule (D : Derivation k K K) {ξ : ι → K} {T : Set ι} {�
     ∀ a ∈ Algebra.adjoin k (range ξ), Δ * D a ∈ Algebra.adjoin k (range ξ) := by
   classical
   have am : ∀ P : MvPolynomial ι k, aeval ξ P ∈ Algebra.adjoin k (range ξ) := fun P => (Algebra.adjoin_range_eq_range_aeval k ξ).ge ⟨P, rfl⟩
-  intro a measureInProof_2
-  obtain ⟨P, rfl⟩ := (Algebra.adjoin_range_eq_range_aeval k ξ).le measureInProof_2
+  intro a argumentInProof_487
+  obtain ⟨P, rfl⟩ := (Algebra.adjoin_range_eq_range_aeval k ξ).le argumentInProof_487
   show Δ * D (aeval ξ P) ∈ _
   rw [differentialEqAevalAeval, Finset.mul_sum]
   refine sum_mem fun i _ => ?_

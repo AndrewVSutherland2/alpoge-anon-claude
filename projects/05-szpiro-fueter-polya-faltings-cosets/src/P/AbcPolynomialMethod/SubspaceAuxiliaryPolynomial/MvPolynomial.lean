@@ -323,15 +323,15 @@ section binary
 variable {p : ℕ} [Fact p.Prime] {ι : Type} {dep : ι → ℕ} {K : Type} [Field K] {d : ℕ}
 
 theorem mvPolynomialMemSubmoduleDep {HasDerivAtCondition : Type} (V : Submodule K (idealMvPowerSeries K dep)) (adm : HasDerivAtCondition → Prop) (ψ : Fin d → idealMvPowerSeries K dep)
-    (x : Fin d → HasDerivAtCondition → idealMvPowerSeries K dep) (ValuationCondition : Fin d → Set (MvPolynomial (Fin 2) K))
+    (x : Fin d → HasDerivAtCondition → idealMvPowerSeries K dep) (argumentInProof_520 : Fin d → Set (MvPolynomial (Fin 2) K))
     (form : Fin d → MvPolynomial (Fin 2) K → idealMvPowerSeries K dep) {δ₀ b : ℝ}
     (h0 : ∀ ch : Fin d → HasDerivAtCondition, (∀ i, adm (ch i)) → ∏ i, ψ i * x i (ch i) ∈ V * submoduleDep p dep K 1 δ₀)
     (hNeInProof : ∃ c, adm c) (submoduleDep_17 : ∀ i (nonUnitalSubalgebra : Submodule K (idealMvPowerSeries K dep)), (∀ c, adm c → x i c ∈ nonUnitalSubalgebra) →
-      ∃ h ∈ ValuationCondition i, form i h ∈ nonUnitalSubalgebra * submoduleDep p dep K 1 b) :
-    ∃ h : Fin d → MvPolynomial (Fin 2) K, (∀ i, h i ∈ ValuationCondition i) ∧
+      ∃ h ∈ argumentInProof_520 i, form i h ∈ nonUnitalSubalgebra * submoduleDep p dep K 1 b) :
+    ∃ h : Fin d → MvPolynomial (Fin 2) K, (∀ i, h i ∈ argumentInProof_520 i) ∧
       ∏ i, ψ i * form i (h i) ∈ V * submoduleDep p dep K 1 (δ₀ + d * b) := by
   classical
-  have key : ∀ s : Finset (Fin d), ∃ h : Fin d → MvPolynomial (Fin 2) K, (∀ i ∈ s, h i ∈ ValuationCondition i) ∧
+  have key : ∀ s : Finset (Fin d), ∃ h : Fin d → MvPolynomial (Fin 2) K, (∀ i ∈ s, h i ∈ argumentInProof_520 i) ∧
       ∀ ch : Fin d → HasDerivAtCondition, (∀ i, adm (ch i)) →
         ∏ i, ψ i * (if i ∈ s then form i (h i) else x i (ch i)) ∈ V * submoduleDep p dep K 1 (δ₀ + s.card * b) := by
     intro s

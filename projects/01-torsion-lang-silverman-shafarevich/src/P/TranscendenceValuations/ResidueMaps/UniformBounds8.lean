@@ -26,10 +26,10 @@ theorem _root_.UniformBounds.CeilDivEqAddPredDivValRevTheory.subringElim_3 {μ :
   have specInProof_3 : B.FG := hB ▸ fg_span ((finite_range _).insert 1)
   have grpOverEqSpan := centerInvariant hW t ptsImage secInProof_6 hB m (Fintype.card τ) N i
   have cr := aevalIff_3 uniformBounds_22 hW f₀ f₁ f₂
-  obtain ⟨M', hSpanEqBy_2, hLimSuccPos, aevalEqZero, val⟩ := lim W hW L _ (Z t y ι) (m + 2) (1 + (m + 2) * (N + i)) _ _ (Nat.succ_pos _) ((ptsImage.pow (m + 1)).mul (specInProof_3.pow (Fintype.card τ * (m + 2))))
+  obtain ⟨M', hSpanEqBy_2, hLimSuccPos, argumentInProof_447, val⟩ := lim W hW L _ (Z t y ι) (m + 2) (1 + (m + 2) * (N + i)) _ _ (Nat.succ_pos _) ((ptsImage.pow (m + 1)).mul (specInProof_3.pow (Fintype.card τ * (m + 2))))
     (((ptsImage.pow (1 + (N + i) * m)).mul secInProof_6).mul (specInProof_3.pow (Fintype.card τ * (m + 2) * (N + i)))) D₂ f₂
   unfold subringInProof_10 at argumentInProof_154 ⊢
-  have hUBound := aevalEqZero Ω (pm ι V) (prodMembership Finset.univ fun i => fVImpl.map (ι i).toLinearMap) (by
+  have hUBound := argumentInProof_447 Ω (pm ι V) (prodMembership Finset.univ fun i => fVImpl.map (ι i).toLinearMap) (by
     unfold UniformBoundedness.RelativeReductionModP.ValuationCondition
     filter_upwards [filterInProof_19 Ω R L hW, hom ι hW, cr, grpOverEqSpan, argumentInProof_154, grpOverIdentity_12 ι hW fVImpl, grpOverIdentity_12 ι hW submoduleZMod_8, spanEqGrpOver Ω hW secInProof_6] with p o hm cr grpOverEqSpan argumentInProof_154 bV wittVector_5 powBoundCastInjective _ C' hC' j r hr hp g hg
     obtain ⟨⟨_⟩, ⟨_⟩, -, ⟨_⟩, ⟨_⟩⟩ := o

@@ -74,7 +74,7 @@ theorem detEqProd {H : Matrix κ κ ℂ} {X Y h : ι → Matrix κ κ ℂ} {B : 
   have c' : -H * -H * -H = -H := by linear_combination (norm := noncomm_ring) -c
   have cbImpl : ∀ Z : Matrix d κ ℂ, C * (B * Z) = Z := fun Z => by rw [← Matrix.mul_assoc, e2, Matrix.one_mul]
   have addGt_14 : ∀ Z : Matrix d d ℂ, C * (B * Z) = Z := fun Z => by rw [← Matrix.mul_assoc, e2, Matrix.one_mul]
-  choose p q p1 q1Impl natDegreeEqEval z using fun a => mulEqPow_25 (P := noncommRing H) (hh a).1 (hh a).2 (finitePlaceLeInfinitePlace c (submoduleIffMul_4.1 (hX a))).1 (by
+  choose p q p1 q1Impl argumentInProof_493 z using fun a => mulEqPow_25 (P := noncommRing H) (hh a).1 (hh a).2 (finitePlaceLeInfinitePlace c (submoduleIffMul_4.1 (hX a))).1 (by
       linear_combination (norm := (simp only [noncommRing_2, noncommRing, mul_add, add_mul, mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, mul_assoc, mul_one, one_mul, mul_neg, neg_mul, mul_zero, zero_mul, pow_succ, pow_zero]; module)) (finitePlaceLeInfinitePlace c' (submoduleIffMul_4.1 (hY a))).2.1) (by
       have k : Commute (h a) H := by
         rw [← (hh a).1]
@@ -87,7 +87,7 @@ theorem detEqProd {H : Matrix κ κ ℂ} {X Y h : ι → Matrix κ κ ℂ} {B : 
       rw [Matrix.sub_mul, Matrix.one_mul, Matrix.mul_sub, e2, det_one_sub_mul_comm, Matrix.mul_assoc, e1, smul_mul_assoc, k.2,
         detEqRank k.1]
   refine ⟨fun a => (p a).rank + (q a).rank, fun a => by
-    rw [← natDegreeEqEval, trace_add, SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.finrankEqA_2 (p1 a).1, SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.finrankEqA_2 (q1Impl a).1, Nat.cast_add], fun t s => ?_⟩
+    rw [← argumentInProof_493, trace_add, SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.finrankEqA_2 (p1 a).1, SymplecticEmbeddingZilberPink.RankConjTransposeMulSelfMatrixConjTheory.finrankEqA_2 (q1Impl a).1, Nat.cast_add], fun t s => ?_⟩
   induction s using Finset.induction_on with
   | empty => simp [toFunInvFun_2, e2]
   | insert a s ha ih =>

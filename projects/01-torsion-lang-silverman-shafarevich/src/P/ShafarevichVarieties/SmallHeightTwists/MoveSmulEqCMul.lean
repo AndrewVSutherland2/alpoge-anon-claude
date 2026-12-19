@@ -104,12 +104,12 @@ theorem polynomialSingleMembershipMap : IdealIdentitySummandData → CharZeroAlg
   refine ⟨c, fun I valuationLtOne => ?_⟩
   obtain ⟨l1, l2Impl⟩ := lb K T I valuationLtOne
   obtain ⟨h1, h2⟩ := ha K
-  obtain ⟨y, ⟨g, sd⟩, χ, m, n0, R, _, _, x, t, rangeIdentity_3, r⟩ := hc {y | ∃ g, SubmoduleSpanCondition_36 D (move g I) (ringHomBound (mvPolynomialInProof_385 N D q) y)}
+  obtain ⟨y, ⟨g, sd⟩, χ, m, n0, R, _, _, x, t, argumentInProof_500, r⟩ := hc {y | ∃ g, SubmoduleSpanCondition_36 D (move g I) (ringHomBound (mvPolynomialInProof_385 N D q) y)}
     ⟨fun y h => h.elim fun g sd => subgroupInProof_6.fixedFieldMemIcc o (fun _ _ => subgroupInProof_6.inj) (fun y => (h2 y).2) sd, fun O hO => by
       obtain ⟨g, G, sd, go⟩ := l2Impl O hO
       obtain ⟨y, rfl⟩ := h1 G (l1 g G sd).2.1.1
       exact ⟨y, ⟨g, sd⟩, ((h2 y).1 O).2 go⟩⟩ fun y h => h.elim fun g sd => (l1 g _ sd).2
-  rw [(l1 g _ sd).1, (o.move N K I g).2.2.2.2.2.1] at rangeIdentity_3
-  exact ⟨χ, m, n0, R, inferInstance, inferInstance, _, t, PrimesSubCondition.valuationStrictBound o.move rangeIdentity_3, r⟩
+  rw [(l1 g _ sd).1, (o.move N K I g).2.2.2.2.2.1] at argumentInProof_500
+  exact ⟨χ, m, n0, R, inferInstance, inferInstance, _, t, PrimesSubCondition.valuationStrictBound o.move argumentInProof_500, r⟩
 
 end ProjectiveVarieties.D

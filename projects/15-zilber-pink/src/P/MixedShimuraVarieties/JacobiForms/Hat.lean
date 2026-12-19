@@ -31,10 +31,10 @@ theorem subgroupInlInrMem (H : LstSubgroupCondition) {Γ : Subgroup (submoduleAd
 theorem inlInrSubgroup (H : LstSubgroupCondition) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ} (inlInr_2 : 0 < N) (hN : ∀ γ : submoduleAddSubmonoid g, CoreCondition N γ.1 1 → γ ∈ Γ) :
     BaseVarCondition (hat H Γ r) :=
   ⟨fun _ h => h.1, N, inlInr_2, fun γ p h => subgroupInlInrMem H hN p fun i j => by rw [← coeffMembershipEqOne (r := r)]; exact h _ _⟩
-theorem subgroupLeAdd (H : LstSubgroupCondition) (submoduleInProof_8 : OffMonoBaseVarTData g (n + 1) M 𝒯) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ}
+theorem subgroupLeAdd (H : LstSubgroupCondition) (argumentInProof_510 : OffMonoBaseVarTData g (n + 1) M 𝒯) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ}
     (hN : ∀ γ : submoduleAddSubmonoid g, CoreCondition N γ.1 1 → γ ∈ Γ) (natDegreeBound : N ∣ M) : subgroupInProof_5 g (n + 1) M ≤ hat H Γ (n + 1) := fun δ h =>
-  subgroupInlInrMem H hN ((submoduleInProof_8.mem δ).1 h).1 (colIdentityMemValuationSubring.coreCondition (natDegreeBound.mul_left 2)
-    ((submoduleInProof_8.idealIdentity_2 δ h).1.resolve_right fun a => n.succ_ne_zero a.1))
+  subgroupInlInrMem H hN ((argumentInProof_510.mem δ).1 h).1 (colIdentityMemValuationSubring.coreCondition (natDegreeBound.mul_left 2)
+    ((argumentInProof_510.idealIdentity_2 δ h).1.resolve_right fun a => n.succ_ne_zero a.1))
 
 def evalEqZero_11 (T : Pt (g + (n + 1))) : Fin g → ℂ := fun i => T (Fin.castAdd _ i) (Fin.natAdd g 0)
 theorem reindexApplySubmatrixApplyGt (τ : Pt g) (V : subringInProof_9 g (n + 1) ℝ) (s : Pt (n + 1)) : evalEqZero_11 (mvPolynomialEqAeval τ V s) = fromRealCoords τ fun i => V i 0 := by
@@ -174,7 +174,7 @@ theorem sEqSingle {S : Pt (n + 1)} (h : S ∈ submoduleMatrix_6 ℂ (subInProof_
   split_ifs <;> simp
 
 theorem closedIdentity_7 (H : LstSubgroupCondition) (st : SubgroupOverCondition) (sizeInProof : LieIntegralBoundCondition) (b1Impl : B1Impl) (subringInProof_18 : ValuationConditionDifferentiableOn) (fderivGt : SubringMonomialIsOfFinAdCondition) (generalPositionGt : SurjectiveDenSubgroupCondition) (G : ValuationCondition g M c 𝒯)
-    (submoduleInProof_8 : OffMonoBaseVarTData g (n + 1) M 𝒯) (D : distLeAdd g (n + 1) M (subInProof_14 n)) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ} (inlInr_2 : 0 < N)
+    (argumentInProof_510 : OffMonoBaseVarTData g (n + 1) M 𝒯) (D : distLeAdd g (n + 1) M (subInProof_14 n)) {Γ : Subgroup (submoduleAddSubmonoid g)} {N : ℕ} (inlInr_2 : 0 < N)
     (hN : ∀ γ : submoduleAddSubmonoid g, CoreCondition N γ.1 1 → γ ∈ Γ) (natDegreeBound : N ∣ M) {Φ : JacobiAmbient g n → ℂ} (h : Φ ∈ fromRowsInProof Γ n) :
     F.ClosedImpl (jacobiDomain g n) (F.isHomogeneousIdentity fun p => D.θ (mvPolynomialPolynomial_3 p)) {p ∈ jacobiDomain g n | Φ p = 0} := by
   obtain ⟨k, m, s, f, hf, rfl⟩ := h
@@ -189,7 +189,7 @@ theorem closedIdentity_7 (H : LstSubgroupCondition) (st : SubgroupOverCondition)
     refine ⟨∑ α ∈ s, finiteTypeEqSpec m (f α) * ∏ j, (fun T => co M T (succLeRfl j, x)) ^ α j * (fun T => co M T (none, x)) ^ (A - α j),
       fun T => by simp, Submodule.sum_mem _ fun α a => ?_⟩
     have := (valuationSubringInProof_44 H G (inlInrSubgroup H inlInr_2 hN) (singleInProof_45 H generalPositionGt (hf α a))).mul (valuationSubringInProof_5.inlMemInr Finset.univ fun j =>
-      ((valuationSubringGt H b1Impl G submoduleInProof_8 (succLeRfl j, x)).pow (α j)).mul ((valuationSubringGt H b1Impl G submoduleInProof_8 (none, x)).pow (A - α j)))
+      ((valuationSubringGt H b1Impl G argumentInProof_510 (succLeRfl j, x)).pow (α j)).mul ((valuationSubringGt H b1Impl G argumentInProof_510 (none, x)).pow (A - α j)))
     rw [show ∑ j, (α j * 1 + (A - α j) * 1) = n * A by simp [hA α a]] at this
     exact this.submoduleSubmodule trivial
   have sc : ∀ (t : ℂ) (α : Fin n → ℕ), α ∈ s → ∀ (y : Fin n → ℂ) (u : ℂ),
@@ -197,16 +197,16 @@ theorem closedIdentity_7 (H : LstSubgroupCondition) (st : SubgroupOverCondition)
     rw [mul_comm n, pow_mul, ← Fin.prod_const, ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun j _ => ?_
     rw [mul_pow, mul_pow, mul_mul_mul_comm, ← pow_add, Nat.add_sub_cancel' (hA α a j)]
-  have c1 := closedIdentity_2 b1Impl subringInProof_18 G submoduleInProof_8 (powMemSubmodule_4 univGt_2 (d := 0) w e) fun T t T' t' u hu => by
-    obtain ⟨y, hy⟩ := (submoduleInProof_8.off T' t').2 none
-    obtain ⟨δ, a, rfl⟩ := submoduleInProof_8.sep T t T' t' ⟨u, fun z => hy (by rw [hu, z, zero_smul]; rfl), hu⟩
+  have c1 := closedIdentity_2 b1Impl subringInProof_18 G argumentInProof_510 (powMemSubmodule_4 univGt_2 (d := 0) w e) fun T t T' t' u hu => by
+    obtain ⟨y, hy⟩ := (argumentInProof_510.off T' t').2 none
+    obtain ⟨δ, a, rfl⟩ := argumentInProof_510.sep T t T' t' ⟨u, fun z => hy (by rw [hu, z, zero_smul]; rfl), hu⟩
     have k1Impl : Ψ (arithmeticActionImpl δ.1 T) = (den δ.1 T).det ^ k * u ^ (n * A) * Ψ T := by
       rw [hMeanEqIdentity, hMeanEqIdentity, Finset.mul_sum]
       refine Finset.sum_congr rfl fun α b => ?_
       simp only [hu, Pi.smul_apply, smul_eq_mul]
-      rw [sc u α b, (singleInProof_45 H generalPositionGt (hf α b)).inv δ (subgroupLeAdd H submoduleInProof_8 hN natDegreeBound a) T t]; ring
+      rw [sc u α b, (singleInProof_45 H generalPositionGt (hf α b)).inv δ (subgroupLeAdd H argumentInProof_510 hN natDegreeBound a) T t]; ring
     rw [Pi.pow_apply, Pi.pow_apply, k1Impl, mul_pow, mul_pow, ← pow_mul, mul_comm k, pow_mul,
-      ← mvPolynomialAddBound δ ((submoduleInProof_8.mem δ).1 a).1 ((submoduleInProof_8.mem δ).1 a).2 T t u hu]
+      ← mvPolynomialAddBound δ ((argumentInProof_510.mem δ).1 a).1 ((argumentInProof_510.mem δ).1 a).2 T t u hu]
     ring
   have q := ((fderivGt g _ M c 𝒯 G _ D).2.1 ⊤).2.1 {T ∈ upperLeftSiegelDomain g (n + 1) | (Ψ ^ e) T = 0}
   rw [Subfield.coe_top] at q
@@ -217,10 +217,10 @@ theorem closedIdentity_7 (H : LstSubgroupCondition) (st : SubgroupOverCondition)
     have k1Impl : Ψ (T + lowerRightBlock g (u • single 0 0 1)) =
         charPIsLocalRing (r := n + 1) ((m : ℚ) • single 0 0 1) (u • single 0 0 1) * Ψ T := by
       have a : ∀ j, co M (T + lowerRightBlock g (u • single 0 0 1)) (succLeRfl j, x) = co M T (succLeRfl j, x) := fun j => by
-        rw [(valuationSubringGt H b1Impl G submoduleInProof_8 (succLeRfl j, x)).idx T t.1 _ (singleIsSymm_2 u), succIdentity_19]
+        rw [(valuationSubringGt H b1Impl G argumentInProof_510 (succLeRfl j, x)).idx T t.1 _ (singleIsSymm_2 u), succIdentity_19]
         simp [ex, (Fin.succ_ne_zero j).symm]
       have b : co M (T + lowerRightBlock g (u • single 0 0 1)) (none, x) = co M T (none, x) := by
-        rw [(valuationSubringGt H b1Impl G submoduleInProof_8 (none, x)).idx T t.1 _ (singleIsSymm_2 u), oneIdentity_389, one_mul]
+        rw [(valuationSubringGt H b1Impl G argumentInProof_510 (none, x)).idx T t.1 _ (singleIsSymm_2 u), oneIdentity_389, one_mul]
       rw [hMeanEqIdentity, hMeanEqIdentity, Finset.mul_sum]
       refine Finset.sum_congr rfl fun α y => ?_
       simp only [a, b]

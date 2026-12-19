@@ -31,14 +31,14 @@ theorem measureMatrix (a b c d x y u v : ℝ) (ha : ∃ m : ℤ, a = m) (hb : �
     |a| ≤ 10 * (a * d - b * c) ^ 2 ∧ |b| ≤ 10 * (a * d - b * c) ^ 2 ∧
       |c| ≤ 10 * (a * d - b * c) ^ 2 ∧ |d| ≤ 10 * (a * d - b * c) ^ 2 := by
   have hN1 : 1 ≤ a * d - b * c := by
-    obtain ⟨measureInProof_2, rfl⟩ := ha
-    obtain ⟨submoduleInProof_8, rfl⟩ := hb
+    obtain ⟨argumentInProof_487, rfl⟩ := ha
+    obtain ⟨argumentInProof_510, rfl⟩ := hb
     obtain ⟨matrixInProof_8, rfl⟩ := hc
     obtain ⟨minpolyIdentity, rfl⟩ := hd
-    have e : (measureInProof_2 : ℝ) * minpolyIdentity - submoduleInProof_8 * matrixInProof_8 = ((measureInProof_2 * minpolyIdentity - submoduleInProof_8 * matrixInProof_8 : ℤ) : ℝ) := by push_cast; ring
+    have e : (argumentInProof_487 : ℝ) * minpolyIdentity - argumentInProof_510 * matrixInProof_8 = ((argumentInProof_487 * minpolyIdentity - argumentInProof_510 * matrixInProof_8 : ℤ) : ℝ) := by push_cast; ring
     rw [e] at hN ⊢
-    have h0 : (0 : ℤ) < measureInProof_2 * minpolyIdentity - submoduleInProof_8 * matrixInProof_8 := by exact_mod_cast hN
-    have h1 : (1 : ℤ) ≤ measureInProof_2 * minpolyIdentity - submoduleInProof_8 * matrixInProof_8 := h0
+    have h0 : (0 : ℤ) < argumentInProof_487 * minpolyIdentity - argumentInProof_510 * matrixInProof_8 := by exact_mod_cast hN
+    have h1 : (1 : ℤ) ≤ argumentInProof_487 * minpolyIdentity - argumentInProof_510 * matrixInProof_8 := h0
     exact_mod_cast h1
   have hy0 : 0 < y := by linarith
   have hv0Impl : 0 < v := by linarith

@@ -10,7 +10,7 @@ open scoped NNReal Classical Matrix
 
 theorem meanAnalyticAt : PrimeConditionCondition_20 := by
   intro k hC hH hD hN hV L Ω F _ _ _ _ _ _ t hb hg ρ r E η ξ hE K _ _ _ _ hK B hI n d z e hd hz hInlIdentityIdentity m1 prodEqMul maxLeMaxRightMap
-  have aevalEqZero := k.meanInProof hb
+  have argumentInProof_447 := k.meanInProof hb
   obtain ⟨⟨analyticAtInProof, l1⟩, hh⟩ := hH L Ω F t hb hg ρ r E η ξ hE
   obtain ⟨⟨s0, s1⟩, ⟨g0Impl, g1⟩, -⟩ := hh n d hd
   obtain ⟨c1, c2, c3Impl⟩ := hN L Ω F t hb hg ρ r E η ξ hE K hK B hI
@@ -19,7 +19,7 @@ theorem meanAnalyticAt : PrimeConditionCondition_20 := by
   have d1 := dot _ _ _ z g0Impl g1 hz m1
   have d2 := dot _ _ _ 0 s0 s1 oneNeZeroMap prodEqMul
   have d3 := dot _ _ _ 0 analyticAtInProof l1 oneNeZeroMap maxLeMaxRightMap
-  rw [aevalEqZero.vInProof.aevalIff] at d2 d3
+  rw [argumentInProof_447.vInProof.aevalIff] at d2 d3
   have finInProof_2 : ∀ (ι : Type) [Fintype ι] (s : ι → K), s ≠ 0 → EffectiveFormCondition L Ω B (idealInclusion s) := fun ι _ s hs => by
     obtain ⟨i, hi⟩ := Function.ne_iff.1 hs
     rw [idealInclusion, dif_pos ⟨s i, by simp, hi⟩]

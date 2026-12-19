@@ -126,7 +126,7 @@ theorem valuationPrimesEqLim {x : ℕ → ∀ i, (N i).F} (hx : valuationPrimes 
   have hxn n : valuationPrimes 𝒰 (x n) := L2Filtration.FilterDistCondition.valuationToNNRealCoe hx (.of_forall (hl n))
   obtain ⟨B, hB⟩ : ∃ B, ∀ᶠ i in (𝒰 : Filter I), radius (x 0 i) ^ 2 < B :=
     ⟨_, (((V.subInProof_35 Unit).tendstoGtLam hx).pow 2).eventually (gt_mem_nhds (lt_add_one _))⟩
-  have isOpenMemTarget n : ∀ᶠ i in (𝒰 : Filter I),
+  have argumentInProof_479 n : ∀ᶠ i in (𝒰 : Filter I),
       dist (trdegEqCardinal fun k => x k i) (distLimUnder (fun k => x k i) n) ≤ √(B / (n + 1)) :=
     hB.mono fun i hi => by
     rw [dist_comm]
@@ -137,11 +137,11 @@ theorem valuationPrimesEqLim {x : ℕ → ∀ i, (N i).F} (hx : valuationPrimes 
     simpa [div_eq_mul_inv] using (tendsto_one_div_add_atTop_nhds_zero_nat.const_mul B).sqrt
   have hT : valuationPrimes 𝒰 fun i => trdegEqCardinal fun k => x k i := L2Filtration.FilterDistCondition.rootFilter fun ε hε => by
     obtain ⟨n, hn⟩ := (hr.eventually (ge_mem_nhds hε)).exists
-    exact ⟨_, (U.valuationPrimesEqLim_4 h hxn n).1, (isOpenMemTarget n).mono fun i hi => hi.trans hn⟩
+    exact ⟨_, (U.valuationPrimesEqLim_4 h hxn n).1, (argumentInProof_479 n).mono fun i hi => hi.trans hn⟩
   refine ⟨hT, tendsto_nhds_unique (tendsto_iff_dist_tendsto_zero.2
     (squeeze_zero (fun _ => dist_nonneg) (fun n => ?_) hr)) heImpl.tendstoGtAtTop_5⟩
   rw [← (U.valuationPrimesEqLim_4 h hxn n).2, dist_comm]
-  exact le_of_tendsto (U.tendstoGtDist h hT (U.valuationPrimesEqLim_4 h hxn n).1) (isOpenMemTarget n)
+  exact le_of_tendsto (U.tendstoGtDist h hT (U.valuationPrimesEqLim_4 h hxn n).1) (argumentInProof_479 n)
 theorem subEqApp (Γ : I → Subgroup G) (hΓ : ∀ g, ∀ᶠ i in (𝒰 : Filter I), g ∈ Γ i)
     (b : ∀ i, Action (Γ i) (N i)) :
     ∃ a : Action G Ω, ∀ g ι [Fintype ι] (S T : ∀ i, (N i).Sub ι),

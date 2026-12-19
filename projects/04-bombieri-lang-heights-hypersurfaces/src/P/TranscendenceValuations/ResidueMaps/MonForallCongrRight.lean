@@ -72,7 +72,7 @@ theorem uniformBounds_111 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition)
   obtain ⟨E, submoduleZMod⟩ := (vEqZero AlgebraicClosureCarrier L fg _ _ natDegreeBound.1).1.exists
   obtain ⟨r1, r2⟩ := rel AlgebraicClosureCarrier Ω L _ σ _ E D .inr submoduleZMod f (Sum.forall.2 ⟨fun j _ => ⟨_, rfl⟩, fun a n => (n ⟨a, rfl⟩).elim⟩)
   have hw : ∀ j, mvPowerSeries φ (Sum.elim (algebraMap Ω L ∘ t) y j.1) (Sum.elim s y' (comapAlgebraMap_2 β σ j)) := (comapAlgebraMap_2 β σ).symm.forall_congr_right.1 (Sum.forall.2 ⟨hs, hy⟩)
-  have logLeNatAbs := (log AlgebraicClosureCarrier L fg _ _ E submoduleZMod O _ _ E natDegreeBound un ((Function.update_eq_self (.inl none) (Sum.elim (algebraMap Ω L ∘ t) y)).symm ▸ submoduleZMod)).2 S φ
+  have argumentInProof_481 := (log AlgebraicClosureCarrier L fg _ _ E submoduleZMod O _ _ E natDegreeBound un ((Function.update_eq_self (.inl none) (Sum.elim (algebraMap Ω L ∘ t) y)).symm ▸ submoduleZMod)).2 S φ
     (Sum.elim s y' ∘ comapAlgebraMap_2 β σ) (Δ ∘ comapAlgebraMap_2 β σ) lo cs hw ⟨f'.fg, (isTranscendenceBasis_equiv _).2 f'.tb, fun a b =>
       (f'.dual _ _).trans (if_congr (comapAlgebraMap_2 β σ).injective.eq_iff rfl rfl)⟩
   refine ⟨fun w c => ⟨⟨⟨finrankBound φ {g | TwoFamGenSymData D w (fun O' => ht (fun i => (x i : L)) O' ^ c) g}, ?_⟩, 0,
@@ -91,7 +91,7 @@ theorem uniformBounds_111 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition)
     rwa [← pow_add] at this
   · choose a G e using H
     have wxImpl : mvPowerSeries φ (pderivDivisibility (D ·) fun o => (a o).1) (pderivDivisibility (Δ <| .inr ·) g) := mvPowerSeries.det (Option.forall.2 ⟨fun o => ⟨_, e o⟩, fun b o =>
-      show mvPowerSeries φ (D b (a o).1) (Δ (.inr b) (g o)) from r1 b (a o).1 ▸ e o ▸ logLeNatAbs ((comapAlgebraMap_2 β σ).symm (.inr b)) (a o)⟩)
+      show mvPowerSeries φ (D b (a o).1) (Δ (.inr b) (g o)) from r1 b (a o).1 ▸ e o ▸ argumentInProof_481 ((comapAlgebraMap_2 β σ).symm (.inr b)) (a o)⟩)
     refine ⟨⟨_, wxImpl.1⟩, fun U d => ?_, wxImpl.2⟩
     have := boundedByJacobianPowCard uniformBounds_2 f d fun o => G o U d
     rwa [← pow_mul'] at this

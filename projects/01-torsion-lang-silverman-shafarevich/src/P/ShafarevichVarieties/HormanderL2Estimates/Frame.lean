@@ -25,7 +25,7 @@ theorem detLog [Finite ι] {γ : ι → E} (hA : A = Algebra.adjoin k (range γ)
     rcases eq_or_ne i j with rfl | o
     · simp [hd, (hz i).2]
     · simp [hd, o, o.symm]
-  have logLeNatAbs : ∀ i, z i * d i e / e ∈ mulMemToSubmodule q := fun i => by
+  have argumentInProof_481 : ∀ i, z i * d i e / e ∈ mulMemToSubmodule q := fun i => by
     let Q : Submonoid E :=
       { carrier := {w | w ≠ 0 ∧ z i * d i w / w ∈ mulMemToSubmodule q}
         one_mem' := ⟨one_ne_zero, by simp⟩
@@ -43,7 +43,7 @@ theorem detLog [Finite ι] {γ : ι → E} (hA : A = Algebra.adjoin k (range γ)
     exact t.2
   obtain ⟨σ, s0, s⟩ := den q (y := fun l : Fin p × Option ι => l.2.elim (z l.1 * d l.1 e / e) fun j => z l.1 * d l.1 (γ j)) fun l => by
     rcases l with ⟨i, _ | j⟩
-    exacts [logLeNatAbs i, mvPolynomialIff i _ (idealIdentity j)]
+    exacts [argumentInProof_481 i, mvPolynomialIff i _ (idealIdentity j)]
   refine ⟨σ, s0, fun i => (σ : E) • z i • d i, z, fun i => ⟨fun a m => ?_, mem_of_eq_of_mem (mul_div_assoc _ _ _) (show _ ∈ (A : Set E) from s (i, none))⟩, fun i j => ?_⟩
   · show ((σ : E) • z i • d i) a ∈ A
     generalize hD : (σ : E) • z i • d i = D

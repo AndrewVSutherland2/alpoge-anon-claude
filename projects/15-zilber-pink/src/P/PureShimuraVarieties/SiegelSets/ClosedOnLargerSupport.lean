@@ -122,12 +122,12 @@ theorem isUnitComap (w : mvPolynomialInProof_2.submoduleInProof_3 D M θ k) (a :
 theorem prodIdentity_5 (bp : AutomorphicForms.SubmoduleSubmoduleSubringCondition) (fractionRingAlgebraMap : PureShimura.SubmoduleIsHomogeneousCondition) (w : mvPolynomialInProof_2.submoduleInProof_3 D 3 θ k) : ∃ E : ℝ, ∀ y ∈ D.X, 1 ≤ E * ‖θ y‖ := by
   obtain ⟨c, PP, c0, red⟩ := fractionRingAlgebraMap D
   obtain ⟨_, _, g, -⟩ := (cn D).2.2.2.2
-  choose 𝒞 fin evalEqFderiv lo using fun P => bp D 3 P c ⊤ D.y₀ three_pos c0 ⟨AutomorphicForms.P.mvPolynomialEqSum, fun _ _ _ _ => trivial, fun _ _ => L.yMemSubmodule⟩
+  choose 𝒞 fin argumentInProof_463 lo using fun P => bp D 3 P c ⊤ D.y₀ three_pos c0 ⟨AutomorphicForms.P.mvPolynomialEqSum, fun _ _ _ _ => trivial, fun _ _ => L.yMemSubmodule⟩
   obtain ⟨E, E1Impl, hE⟩ := ((eventually_ge_atTop (1 : ℝ)).and ((eventually_all_finset PP).2 fun P _ =>
     (eventually_all_finite (fin P)).2 fun a m => isUnitComap cn subringInProof_501 w a (lo P a m).2.2)).exists
   refine ⟨E, fun y m => ?_⟩
   obtain ⟨γ, p, P, q, u⟩ := red y m
-  obtain ⟨a, v, v'⟩ := evalEqFderiv P _ ⟨u.1, L.yMemSubmodule⟩ u
+  obtain ⟨a, v, v'⟩ := argumentInProof_463 P _ ⟨u.1, L.yMemSubmodule⟩ u
   have e : ‖θ (arithmeticAction γ y)‖ ^ 2 * cardEqT D (arithmeticAction γ y) ^ k = ‖θ y‖ ^ 2 * cardEqT D y ^ k := by
     rw [show θ (arithmeticAction γ y) = D.castGt (AutomorphicForms.adjoinEqA D γ) y ^ k • θ y from funext fun i => (cIdentity_32 w i).2 γ p y m, ← (AutomorphicForms.P.valuationSubringValuation cn (Z.idealMvPolynomial_2.subgroupEquiv_2 p) m).2.2,
       norm_smul, norm_pow]

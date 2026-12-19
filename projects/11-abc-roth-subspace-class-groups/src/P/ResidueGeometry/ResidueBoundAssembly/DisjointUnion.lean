@@ -161,9 +161,9 @@ def ArithmeticCondition_72 : Prop := SubringArithmeticCondition_9 → MaxLogCond
 theorem topSizes (num : DenseGeometryEstimates.SubringSubmoduleCondition) (zero : DenseGeometryEstimates.SubringArithmeticCondition) (succ : DenseGeometryEstimates.SubringArithmeticCondition_3)
     (small : DenseGeometryEstimates.SubringArithmeticCondition_2) (mulMemOfReal : PrimeNeZeroCondition_55) (test : PrimeNeZeroCondition_14) (two : PrimeNeZeroCondition_56) (lines : PrimeNeZeroCondition)
     (cons : PrimeNeZeroCondition_48) (testInProof : SumIdentityCondition) (logBound : SubringSubmoduleCondition_6) (onePointInfinite : SubringArithmeticCondition_7) (red : SubringSupportMonomialCondition)
-    (polynomialMvPolynomial_2 : ArithmeticCondition_90) (zMod_47 : ArithmeticCondition_77) (placeForm : ArithmeticCondition_101) (aevalEqAlgebraMap : ArithmeticCondition_98) (fibre : ArithmeticCondition_97)
+    (argumentInProof_496 : ArithmeticCondition_90) (zMod_47 : ArithmeticCondition_77) (placeForm : ArithmeticCondition_101) (argumentInProof_446 : ArithmeticCondition_98) (fibre : ArithmeticCondition_97)
     (symDistinct : ArithmeticCondition_89) (least : ArithmeticCondition_91) (sizes : ArithmeticCondition_76) (top : ArithmeticCondition_72) : MaxLogCondition :=
-  top (sizes (least num zero succ small) (symDistinct (fibre logBound (aevalEqAlgebraMap logBound onePointInfinite red lines (polynomialMvPolynomial_2 test mulMemOfReal) testInProof)
+  top (sizes (least num zero succ small) (symDistinct (fibre logBound (argumentInProof_446 logBound onePointInfinite red lines (argumentInProof_496 test mulMemOfReal) testInProof)
     (placeForm test mulMemOfReal two lines (zMod_47 cons)))))
 
 end Arithmetic.E.WidthExponentTheory

@@ -70,16 +70,16 @@ theorem idealSpanIdentity_18 (wr : CharZeroCastCondition) (D : Dt) : PureShimura
   have d3 : ∀ b ∈ insert 0 T, ∀ v, idealSpan_3 ℂ A *ᵥ v = b • v → δ *ᵥ v = (w b : ℂ) • v := fun b u v e => by
     rw [← vIdentity_14 u e, mulVec_mulVec, d1 b u, smul_mulVec]
   obtain ⟨y, rfl⟩ := existsIsUnitTraceLinearMap D.mem (δ := δ) (h.ext (f := matrixInProof_14 D.L ℂ ∘ₗ toLin' δ)
-    (f' := (LinearMap.mulLeft ℂ δ - LinearMap.mulRight ℂ δ) ∘ₗ matrixInProof_14 D.L ℂ) fun a measureInProof_2 u euImpl => mulVec_injective (funext (h.ext
-      (f := toLin' (ad D.L ℂ (δ *ᵥ u))) (f' := toLin' (δ * ad D.L ℂ u - ad D.L ℂ u * δ)) fun b submoduleInProof_8 v ev => by
+    (f' := (LinearMap.mulLeft ℂ δ - LinearMap.mulRight ℂ δ) ∘ₗ matrixInProof_14 D.L ℂ) fun a argumentInProof_487 u euImpl => mulVec_injective (funext (h.ext
+      (f := toLin' (ad D.L ℂ (δ *ᵥ u))) (f' := toLin' (δ * ad D.L ℂ u - ad D.L ℂ u * δ)) fun b argumentInProof_510 v ev => by
         have e : idealSpan_3 ℂ A *ᵥ ad D.L ℂ u *ᵥ v = (a + b) • ad D.L ℂ u *ᵥ v := by
           rw [ackBound_6] at euImpl ev ⊢
           rw [arithmeticEqMvPolynomial, euImpl, ev, matrixMapSmulEq, smul_mulVec, mulVec_smul, add_smul]
-        rw [toLin'_apply, toLin'_apply, sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, d3 a measureInProof_2 u euImpl, d3 b submoduleInProof_8 v ev, matrixMapSmulEq, smul_mulVec,
+        rw [toLin'_apply, toLin'_apply, sub_mulVec, ← mulVec_mulVec, ← mulVec_mulVec, d3 a argumentInProof_487 u euImpl, d3 b argumentInProof_510 v ev, matrixMapSmulEq, smul_mulVec,
           mulVec_smul]
         by_cases z : ad D.L ℂ u *ᵥ v = 0
         · simp [z]
-        · rw [d3 _ (h.zModIff e z) _ e, ← (hw a measureInProof_2 b submoduleInProof_8 _ (h.zModIff e z)).1 rfl, Int.cast_add, add_smul, add_sub_cancel_right])))
+        · rw [d3 _ (h.zModIff e z) _ e, ← (hw a argumentInProof_487 b argumentInProof_510 _ (h.zModIff e z)).1 rfl, Int.cast_add, add_smul, add_sub_cancel_right])))
   have fb : ∀ b ∈ insert 0 T, ∑ a ∈ insert 0 T with w a = w b, degreeOfEqMinpoly (insert 0 T) A a = degreeOfEqMinpoly _ A b := fun b u =>
     sum_eq_single_of_mem b (mem_filter.2 ⟨u, rfl⟩) fun a v z => absurd (wi a (mem_filter.1 v).1 b u (mem_filter.1 v).2) z
   have pairIdentity := (fb 0 z0).trans e0

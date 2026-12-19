@@ -30,9 +30,9 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p} [W.IsDense] {D
 
 private theorem measurableConditionGtAdd {n : ℕ} {a b : ℕ → ℝ → ℝ≥0} (ha : ZeroFreeHalfPlane.MeasurableCondition n a) (hb : ZeroFreeHalfPlane.MeasurableCondition n b) :
     ZeroFreeHalfPlane.MeasurableCondition n (a + b) := by
-  obtain ⟨measureInProof_2, ⟨A, hA⟩, uniformPointsSucc, matrixInProof_62⟩ := ha
-  obtain ⟨submoduleInProof_8, ⟨B, hB⟩, dbImpl, subringInProof_19⟩ := hb
-  refine ⟨fun m => (measureInProof_2 m).add (submoduleInProof_8 m), ⟨A + B, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
+  obtain ⟨argumentInProof_487, ⟨A, hA⟩, uniformPointsSucc, matrixInProof_62⟩ := ha
+  obtain ⟨argumentInProof_510, ⟨B, hB⟩, dbImpl, subringInProof_19⟩ := hb
+  refine ⟨fun m => (argumentInProof_487 m).add (argumentInProof_510 m), ⟨A + B, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
   · exact add_le_add (hA m μ) (hB m μ)
   · exact add_le_add (uniformPointsSucc m μ) (dbImpl m μ)
   · rw [Pi.add_apply, matrixInProof_62 m hm, subringInProof_19 m hm, add_zero]

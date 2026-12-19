@@ -268,7 +268,7 @@ theorem subNeNorm {n g : ℕ} {y : FactorialCarrier (Fin g) 8 → algebraicClosu
     simp only [nsmul_eq_mul]
     push_cast
     exact ⟨fun h => by linarith, fun h => by linarith⟩
-  have isOpenMemTarget (b b' : FactorialCarrier (Fin g) 8) (t) :
+  have argumentInProof_479 (b b' : FactorialCarrier (Fin g) 8) (t) :
     valuationInteger b' = valuationInteger b + 2 • t ↔
     4 • (explicitBounds_4 b' - explicitBounds_4 b) = explicitBounds_2 t := by
     simp only [Prod.ext_iff, funext_iff]
@@ -276,9 +276,9 @@ theorem subNeNorm {n g : ℕ} {y : FactorialCarrier (Fin g) 8 → algebraicClosu
   refine ⟨fun h p _ ι lt b => ?_, fun h a b p _ ι lt => ?_⟩
   · obtain ⟨a, ha⟩ := Finite.exists_max fun a => ‖ι (y a)‖
     obtain ⟨_, ⟨c, ⟨t, q⟩, rfl⟩, z, le⟩ := h a b p ι lt
-    exact ⟨c, ⟨t, (isOpenMemTarget b c t).1 q⟩, z, fun a' => (ha a').trans le⟩
+    exact ⟨c, ⟨t, (argumentInProof_479 b c t).1 q⟩, z, fun a' => (ha a').trans le⟩
   · obtain ⟨c, ⟨t, q⟩, z, le⟩ := h p ι lt b
-    exact ⟨_, ⟨c, ⟨t, (isOpenMemTarget b c t).2 q⟩, rfl⟩, z, le a⟩
+    exact ⟨_, ⟨c, ⟨t, (argumentInProof_479 b c t).2 q⟩, rfl⟩, z, le a⟩
 
 theorem lowInfinitePlace : NumberFieldAlgebraicNumbersCondition_4 := by
   rintro K _ A e g F Ω k n y n₂ k₀ ⟨s, N, N₀, low, up⟩ ⟨κ, infinitePlaceInProof, hy⟩
@@ -306,7 +306,7 @@ theorem lowInfinitePlace : NumberFieldAlgebraicNumbersCondition_4 := by
   have value (c) : κ * e (y c) = X.c * e (X.θ (explicitBounds_9 c)) :=
     (congrFun hy c).symm.trans (point c ▸ X.minpolyIdentity.polynomialMvPolynomial (explicitBounds_9 c) :)
   have c₀ : X.c ≠ 0 := (algebraicClosureNeZero X.minpolyIdentity 0).elim fun _ => left_ne_zero_of_mul
-  have isOpenMemTarget (c c' : FactorialCarrier (Fin g) 8) :
+  have argumentInProof_479 (c c' : FactorialCarrier (Fin g) 8) :
     4 • (explicitBounds_9 c' - explicitBounds_9 c) ∈ submoduleInProof_55 _ ↔ ∃ l,
     4 • (explicitBounds_4 c' - explicitBounds_4 c) = explicitBounds_2 l := by
     rw [submoduleIff_10,
@@ -321,7 +321,7 @@ theorem lowInfinitePlace : NumberFieldAlgebraicNumbersCondition_4 := by
         h.2 _ ⟨p, ι, E.above⟩ lt γ ⟨⟨p, ι, E.above⟩, f⟩ m R fun d =>
           o (Int.natCast_dvd_natCast.1 ((E.iffAboveAlgebraicClosure _).1 d))
     exact ⟨fun p _ ι lt c => ((key p ι lt).2 c).imp fun c' q =>
-      ⟨(isOpenMemTarget c c').1 q.1, normDistinct ι c₀
+      ⟨(argumentInProof_479 c c').1 q.1, normDistinct ι c₀
       (fun a => (value a).symm) q.2⟩, fun w E γ R lt f => (key E.p E.e lt).1 γ f R⟩
   let D : SubalgebraValuationCondition w := ⟨E'.p, E'.e, E'.above⟩
   have eq : E'.p = E.p :=
@@ -331,7 +331,7 @@ theorem lowInfinitePlace : NumberFieldAlgebraicNumbersCondition_4 := by
   exact (iffPrimeOut (ι := E'.e) b (by omega) (by
     decide) dvd_rfl).2 ⟨fun γ f R => h.2 w E' γ R lt f, fun c =>
     (h.1 _ E'.e lt c).imp fun c' q =>
-      ⟨(isOpenMemTarget c c').2 q.1, normDistinct _ infinitePlaceInProof value q.2⟩⟩ γ f m R
+      ⟨(argumentInProof_479 c c').2 q.1, normDistinct _ infinitePlaceInProof value q.2⟩⟩ γ f m R
       fun d => o ((D.iffAboveAlgebraicClosure _).2 (Int.natCast_dvd_natCast.2 d))
 
 end ExplicitAbelianVarieties

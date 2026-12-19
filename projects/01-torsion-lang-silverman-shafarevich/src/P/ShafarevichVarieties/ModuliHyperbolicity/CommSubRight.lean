@@ -69,7 +69,7 @@ open submoduleMatrix_9 in
 theorem addBoundEtaleCoordinatesMap : ModelCondition := by
   intro n S _ _ M
   have ad := M.alg.adj
-  have measureInProof_2 := M.eMembership
+  have argumentInProof_487 := M.eMembership
   have mulMemToSubmodule : ∀ i j, Commute (M.c (.inl i)) (M.c' (.inr j)) := fun i j => sub_eq_zero.1 ((M.alg.hMulIdentity_5 _ _).trans (by simp))
   have pderivGt : ∀ i j, Commute (M.c (.inr i)) (M.c' (.inl j)) := fun i j => sub_eq_zero.1 ((M.alg.hMulIdentity_5 _ _).trans (by simp))
   have instNoIndexOfNat : ∀ i j, M.c (.inl i) * M.c' (.inl j) - M.c' (.inl j) * M.c (.inl i) = if i = j then 1 else 0 := fun i j => (M.alg.hMulIdentity_5 _ _).trans (by simp)
@@ -88,8 +88,8 @@ theorem addBoundEtaleCoordinatesMap : ModelCondition := by
       rw [M.hInlIdentity_2, ← rr, neg_mul, mul_neg, mul_add, add_mul, (M.alg.comm' _ _).eq]
       abel) g]
     noncomm_ring
-  have d1 := fun i g => colIdentity (measureInProof_2 g) (ad (.inr i)).symm (measureInProof_2 _) (ofNatCond i g)
-  have mulLePow := fun i g => colIdentity (ad (.inl i)) (measureInProof_2 g) (measureInProof_2 _) (c1 i g)
+  have d1 := fun i g => colIdentity (argumentInProof_487 g) (ad (.inr i)).symm (argumentInProof_487 _) (ofNatCond i g)
+  have mulLePow := fun i g => colIdentity (ad (.inl i)) (argumentInProof_487 g) (argumentInProof_487 _) (c1 i g)
   have prodEqMul : ∀ g h, Commute (M.m g) (M.m' h) := fun g h => (mvPolynomialNeAeval M.m (fun j => sub_eq_zero.1 (by
     rw [M.hInlIdentity_2, ← sub_self (M.m' (pderiv j h))]
     nth_rw 1 [← mulLePow j h]
@@ -113,21 +113,21 @@ theorem addBoundEtaleCoordinatesMap : ModelCondition := by
   have e3Impl : ∀ s g, Commute (M.e' s) (M.m g) := fun s => mvPolynomialNeAeval M.m fun j => M.hInlIdentity_2 j ▸ (M.polynomialEqMvPolynomial s _).2.2.2.add_right (M.polynomialEqMvPolynomial s _).2.2.1
   exact
     { commuteInProof_20 := pa
-      add' := fun g h => toPIdentity (measureInProof_2 _) (map_add M.m g h ▸ add (measureInProof_2 g) (measureInProof_2 h))
-      isRatInProof := fun a g => toPIdentity (measureInProof_2 _) (map_smul M.m a g ▸ smul a (measureInProof_2 g))
-      mul' := fun g h => toPIdentity (measureInProof_2 _) (by rw [mul_comm g, map_mul]; exact mul (measureInProof_2 h) (measureInProof_2 g))
-      one' := toPIdentity (measureInProof_2 _) (by rw [map_one]; exact fun _ _ => rfl)
-      X' := fun i => toPIdentity (measureInProof_2 _) (M.hInlIdentity_2 i ▸ add (ad _).symm (ad _))
-      mm := fun g h => ⟨mm g h, prodEqMul g h, specIdentity_2 (measureInProof_2 g) (measureInProof_2 h) (mm g h)⟩
+      add' := fun g h => toPIdentity (argumentInProof_487 _) (map_add M.m g h ▸ add (argumentInProof_487 g) (argumentInProof_487 h))
+      isRatInProof := fun a g => toPIdentity (argumentInProof_487 _) (map_smul M.m a g ▸ smul a (argumentInProof_487 g))
+      mul' := fun g h => toPIdentity (argumentInProof_487 _) (by rw [mul_comm g, map_mul]; exact mul (argumentInProof_487 h) (argumentInProof_487 g))
+      one' := toPIdentity (argumentInProof_487 _) (by rw [map_one]; exact fun _ _ => rfl)
+      X' := fun i => toPIdentity (argumentInProof_487 _) (M.hInlIdentity_2 i ▸ add (ad _).symm (ad _))
+      mm := fun g h => ⟨mm g h, prodEqMul g h, specIdentity_2 (argumentInProof_487 g) (argumentInProof_487 h) (mm g h)⟩
       cm := fun i g => ⟨c1 i g, c2 i g, c3Impl i g, ofNatCond i g⟩
-      valuationBound_23 := fun i g => ⟨d1 i g, specIdentity_2 (ad _).symm (measureInProof_2 g) (c3Impl i g), specIdentity_2 (ad _) (measureInProof_2 g) (c2 i g), mulLePow i g⟩
-      pm := fun i g => ⟨p1 i g, p2 i g, specIdentity_2 (pa i).symm (measureInProof_2 g) (p2 i g), colIdentity (pa i) (measureInProof_2 g) (measureInProof_2 _) (p1 i g)⟩
+      valuationBound_23 := fun i g => ⟨d1 i g, specIdentity_2 (ad _).symm (argumentInProof_487 g) (c3Impl i g), specIdentity_2 (ad _) (argumentInProof_487 g) (c2 i g), mulLePow i g⟩
+      pm := fun i g => ⟨p1 i g, p2 i g, specIdentity_2 (pa i).symm (argumentInProof_487 g) (p2 i g), colIdentity (pa i) (argumentInProof_487 g) (argumentInProof_487 _) (p1 i g)⟩
       pp := fun i j => ⟨q1Impl i j, q2Impl i j, specIdentity_2 (pa i) (pa j) (q1Impl i j)⟩
-      em := fun s g => ⟨e1 s g, specIdentity_2 (M.aevalIff_3.adj s).symm (measureInProof_2 g) (e3Impl s g), e3Impl s g, specIdentity_2 (M.aevalIff_3.adj s) (measureInProof_2 g) (e1 s g)⟩
+      em := fun s g => ⟨e1 s g, specIdentity_2 (M.aevalIff_3.adj s).symm (argumentInProof_487 g) (e3Impl s g), e3Impl s g, specIdentity_2 (M.aevalIff_3.adj s) (argumentInProof_487 g) (e1 s g)⟩
       epImpl := fun s i => ⟨((M.polynomialEqMvPolynomial s _).1.sub_right (M.polynomialEqMvPolynomial s _).2.1).smul_right _, ((M.polynomialEqMvPolynomial s _).2.1.sub_right (M.polynomialEqMvPolynomial s _).1).smul_right _,
         ((M.polynomialEqMvPolynomial s _).2.2.1.sub_right (M.polynomialEqMvPolynomial s _).2.2.2).smul_right _, ((M.polynomialEqMvPolynomial s _).2.2.2.sub_right (M.polynomialEqMvPolynomial s _).2.2.1).smul_right _⟩
       enorm := fun s => zMemRange (M.aevalIff_3.adj s) ((M.aevalIff_3.aevalIff_3 s s).trans (by simp))
-      univSup_3 := fun g => norm_adjoint_apply_eq_of_commute (measureInProof_2 g) (prodEqMul g g)
+      univSup_3 := fun g => norm_adjoint_apply_eq_of_commute (argumentInProof_487 g) (prodEqMul g g)
       expLenTagIdentity := fun i => norm_adjoint_apply_eq_of_commute (pa i) (q2Impl i i) }
 
 end SmoothHypersurfaces.Hodge

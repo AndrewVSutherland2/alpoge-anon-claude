@@ -142,14 +142,14 @@ theorem lamToNat : LamSubfieldCondition_2 := by
   intro p _ _ W _ D S U lam o hU hI ok ξ ι Ω X φ hφ hξ val
   refine ⟨submoduleZModGt_6 ι, fun z => ?_⟩
   let i : Bool ↪ ℕ := ⟨Bool.toNat, fun a b h => by cases a <;> cases b <;> simp_all⟩
-  obtain ⟨N, hN, up, totalDegreeIffEval⟩ := hξ.1.2 ι i false (fun k => if k then z else 1) rfl
+  obtain ⟨N, hN, up, argumentInProof_518⟩ := hξ.1.2 ι i false (fun k => if k then z else 1) rfl
   have hNX : N = (X.finsuppEqAdd z).map hφ := by
     refine OppositeFiltrationPair.ext ?_ ?_
     · rw [up]
       change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).up
       rw [SubfieldActSubgroupZModModulesData.algebraMapEqFinrank, isHomogeneousInProof, val _ (.inl (submoduleFgSpanSingleton _ _)), submoduleSubfieldEqAevalIdentity]
       rfl
-    · rw [totalDegreeIffEval]
+    · rw [argumentInProof_518]
       change _ = isHomogeneousInProof hφ (X.finsuppEqAdd z).down
       rw [SubfieldActSubgroupZModModulesData.stabEq_2, isHomogeneousInProof, val _ (.inr (filterUpwardsEventuallyNeAtTop _ _))]
       rfl
@@ -375,11 +375,11 @@ theorem lamFull : LamGamCondition_5 := by
               (hnInProof b ω).symm
       _ = _ := (hAevalIffEval.2.zMod_5 _ _ _ g hV0 (matrixFinrank_2 z)).symm
   refine ⟨c, hc.mono fun D hD x hx => ?_⟩
-  have isOpenMemTarget := (isHomogeneousIff (W.rank_act g)).2 (hD x hx)
-  rw [isHomogeneousEqSubgroupSub (W.rank_act g), unitsIdentity _ _ (W.rank_act g)] at isOpenMemTarget
+  have argumentInProof_479 := (isHomogeneousIff (W.rank_act g)).2 (hD x hx)
+  rw [isHomogeneousEqSubgroupSub (W.rank_act g), unitsIdentity _ _ (W.rank_act g)] at argumentInProof_479
   beta_reduce
   rw [rhs]
-  exact isOpenMemTarget
+  exact argumentInProof_479
 
 end Arithmetic.AllDegreesForm.ModFibreTransportBotData
 

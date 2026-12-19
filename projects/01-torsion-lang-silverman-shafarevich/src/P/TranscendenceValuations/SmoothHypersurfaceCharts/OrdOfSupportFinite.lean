@@ -209,7 +209,7 @@ theorem detNeLog (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : Updat
   push_cast
   ring
 
-theorem valuationLePow_3 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (subMembership : SubringSubCondition) (a : subringInProof_4 z D) {P : Type} (O : P → ValuationSubring E) (u : P → Fin n → E)
+theorem valuationLePow_3 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (argumentInProof_508 : SubringSubCondition) (a : subringInProof_4 z D) {P : Type} (O : P → ValuationSubring E) (u : P → Fin n → E)
     (i : P → Fin n) (hd : ∀ p, IsTranscendenceBasisValuation k (O p) (u p) (i p) ∧ IooCarrierCondition (O p) (u p (i p))) (hf : ∀ f, {p | f ∉ O p}.Finite)
     (hk : {p | ¬ ∀ j, DifferentiableOnIccCondition (D j) (O p) univ}.Finite) (ν : P → ℕ) (hν : {p | ν p ≠ 1}.Finite) (x : Fin l → E)
     (al : Algebra.IsAlgebraic (adjoin k (range x)) E) :
@@ -259,7 +259,7 @@ theorem valuationLePow_3 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds
     rw [(ho p).aevalIff (map_one _)] at this
     show (0 : ℚ) ≤ -ord p (SmoothHypersurfaces.ackMembership x (t p))
     exact_mod_cast neg_nonneg.2 this
-  · obtain ⟨d, d0, c, h⟩ := subMembership k E (Fin l) (Fin 1) x (fun _ => (u p (i p))⁻¹) fun _ => al.isAlgebraic _
+  · obtain ⟨d, d0, c, h⟩ := argumentInProof_508 k E (Fin l) (Fin 1) x (fun _ => (u p (i p))⁻¹) fun _ => al.isAlgebraic _
     obtain ⟨γ, m, hγ⟩ := hΓ d d0
     refine ⟨γ, m, c, fun q => ?_⟩
     have key : ∀ j, SmoothHypersurfaces.ackMembership (fun _ : Fin 1 => (u p (i p))⁻¹) j ≠ 0 →

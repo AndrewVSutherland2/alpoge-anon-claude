@@ -20,15 +20,15 @@ theorem vMemValuation {t : F} {w v : Valuation F Γ} (hw : w ∈ valuationInProo
       exact le_antisymm ((h _ _).2 e'.le) ((h _ _).2 e'.ge)
     rw [this]; exact Finset.le_sup (f := fun n => v (ι (P.coeff n))) hn
 
-variable {D : Derivation K F F} {base : Set F} {algebraMapIff : (F → F) → Set F}
+variable {D : Derivation K F F} {base : Set F} {argumentInProof_450 : (F → F) → Set F}
 
-def ValuationCondition_21 (C : Complex 2 K F D base algebraMapIff) (t : F) (x : C.V) : Prop := (C.S x).baseValuation ∈ valuationInProof K t
+def ValuationCondition_21 (C : Complex 2 K F D base argumentInProof_450) (t : F) (x : C.V) : Prop := (C.S x).baseValuation ∈ valuationInProof K t
 
-inductive MatrixTranslateIsSymmPhaseCases (C : Complex 2 K F D base algebraMapIff) (t : F) : (Σ x, (C.S x).Dir) → (Σ x, (C.S x).Dir) → Prop
+inductive MatrixTranslateIsSymmPhaseCases (C : Complex 2 K F D base argumentInProof_450) (t : F) : (Σ x, (C.S x).Dir) → (Σ x, (C.S x).Dir) → Prop
   | edge {e e'} : C.Edge e e' → MatrixTranslateIsSymmPhaseCases C t e e'
   | toFunInvFun {z : C.V} (d d' : (C.S z).Dir) : ¬ ValuationCondition_21 C t z → MatrixTranslateIsSymmPhaseCases C t ⟨z, d⟩ ⟨z, d'⟩
 
-variable (C : Complex 2 K F D base algebraMapIff) (t : F)
+variable (C : Complex 2 K F D base argumentInProof_450) (t : F)
 
 def RelationTransGenCondition (e e' : Σ x : {x // ValuationCondition_21 C t x}, (C.S x.1).Dir) : Prop :=
   Relation.TransGen (MatrixTranslateIsSymmPhaseCases C t) ⟨e.1.1, e.2⟩ ⟨e'.1.1, e'.2⟩
@@ -80,7 +80,7 @@ def fieldIdentity (hc : ∀ x, LevelSeven.PrimrecSuccBaseCondition (C.S x) ∅) 
     · exact r
     · exact absurd x.2 h
 
-section mem_gaussValuations
+section Auxiliary
 variable [IsUltrametricDist K] [IsAlgClosed K]
 
 theorem normedFieldEqNorm (x : K) : NormedField.toAbsoluteValue K x = ‖x‖ := rfl
@@ -172,7 +172,7 @@ theorem valuationInProof_8 (w : Valuation F Γ) (hN : IsNormCompatible K w) {t :
   · have := Polynomial.le_gaussNorm (v := NormedField.toAbsoluteValue K) (c := 1) (p := P) (hc := zero_le_one) (i := n)
     rw [normedFieldEqNorm, one_pow, mul_one] at this
     rw [hm]; exact this
-end mem_gaussValuations
+end Auxiliary
 
 theorem oneBound_237 {S : DirectionalSystem 2 K F D} (d : S.Dir) {g : F} (h : S.baseValuation g ≤ 1) (ho : ord (S.w d g) = 0) :
     S.w d g ≤ 1 := by
@@ -202,8 +202,8 @@ theorem iccBound (S : DirectionalSystem 2 K F D) {t : F} (hspImpl : ¬ (S.baseVa
     exact this.trans (max_le (oneStrictBound_2 (S := S) d hc).le (oneBound_237 d hc1 (S.const d c)))
   · exact Or.inr fun d => by simpa using ltOfNotGeNotGeLt (S := S) d (show S.baseValuation 1 < S.baseValuation t by simpa using h)
 
-theorem formallySmoothIsLocalRing (C : Complex 2 K F D base algebraMapIff) (core : Core C) {t : F} (h1 : (1 : F) ∈ base) (htbImpl : t ∈ base)
-    (hT : ∀ δ, t ∈ algebraMapIff δ) (hD : D t ≠ 0) :
+theorem formallySmoothIsLocalRing (C : Complex 2 K F D base argumentInProof_450) (core : Core C) {t : F} (h1 : (1 : F) ∈ base) (htbImpl : t ∈ base)
+    (hT : ∀ δ, t ∈ argumentInProof_450 δ) (hD : D t ≠ 0) :
     ∃ x, (C.S x).baseValuation t = 1 ∧ ∀ c : K, ¬ (C.S x).baseValuation (t - ι c) < 1 := by
   by_contra hno
   push_neg at hno
@@ -229,8 +229,8 @@ theorem formallySmoothIsLocalRing (C : Complex 2 K F D base algebraMapIff) (core
       exact (sg z).resolve_right fun h => not_le.2 (h e2) (this.1 (ih e1))
   exact not_lt.2 (key x' (relationGtEdge C _ _) d') hx'
 
-theorem existsValuationCondition_2 [IsUltrametricDist K] [IsAlgClosed K] (C : Complex 2 K F D base algebraMapIff) (core : Core C)
-    (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) {t : F} (h1 : (1 : F) ∈ base) (htbImpl : t ∈ base) (hT : ∀ δ, t ∈ algebraMapIff δ)
+theorem existsValuationCondition_2 [IsUltrametricDist K] [IsAlgClosed K] (C : Complex 2 K F D base argumentInProof_450) (core : Core C)
+    (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) {t : F} (h1 : (1 : F) ∈ base) (htbImpl : t ∈ base) (hT : ∀ δ, t ∈ argumentInProof_450 δ)
     (hD : D t ≠ 0) : ∃ x, ValuationCondition_21 C t x := by
   obtain ⟨x, a, b⟩ := formallySmoothIsLocalRing C core h1 htbImpl hT hD
   exact ⟨x, valuationInProof_8 _ (hN x) a b⟩

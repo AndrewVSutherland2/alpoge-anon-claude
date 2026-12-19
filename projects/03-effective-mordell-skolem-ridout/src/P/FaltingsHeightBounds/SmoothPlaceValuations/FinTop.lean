@@ -74,7 +74,7 @@ public theorem finTop_2 : ValuationConditionFilterCondition_4 := by
     obtain rfl : l.comp μ = e := G.injective _ _ (by rw [he, ← G.map_pt, ← G.map_pt, ← G.map_pt, hμ, map_add])
     have lv := (hL F F Ψ _ _ s w (constLevel hw) L K K π π f full hπ hL' hL' ha.2 hb.2).1
     generalize hK' : Subfield.closure (l.comp i₁ '' K ∪ l.comp i₂ '' K) = K' at lv
-    have coeffEqSupport : ∀ c ∈ L, algebraMap AlgebraicClosureCarrier Ψ c ∈ K' := fun c h =>
+    have argumentInProof_455 : ∀ c ∈ L, algebraMap AlgebraicClosureCarrier Ψ c ∈ K' := fun c h =>
       hK' ▸ Subfield.subset_closure (.inl ⟨_, hL' c h, AlgHom.commutes _ c⟩)
     have le : K ≤ K'.comap (l.comp μ : F →+* Ψ) := Subfield.closure_le.2 (by
       rintro y (h | ⟨c, h, rfl⟩)
@@ -82,8 +82,8 @@ public theorem finTop_2 : ValuationConditionFilterCondition_4 := by
         rintro _ ((⟨z, hz, rfl⟩ | ⟨z, hz, rfl⟩) | ⟨c, hc, rfl⟩)
         · exact hK' ▸ Subfield.subset_closure (.inl ⟨z, hS hz, rfl⟩)
         · exact hK' ▸ Subfield.subset_closure (.inr ⟨z, hS hz, rfl⟩)
-        · exact show l _ ∈ K' from l.commutes c ▸ coeffEqSupport c (sub (Finset.mem_biUnion.2 ⟨y, h, hc⟩))
-      · exact show l.comp μ _ ∈ K' from (l.comp μ).commutes c ▸ coeffEqSupport c h)
+        · exact show l _ ∈ K' from l.commutes c ▸ argumentInProof_455 c (sub (Finset.mem_biUnion.2 ⟨y, h, hc⟩))
+      · exact show l.comp μ _ ∈ K' from (l.comp μ).commutes c ▸ argumentInProof_455 c h)
     exact ⟨hL' π hπ, lv.2.1, lv.2.2.1, fun y hy y₀ => lv.2.2.2 _ (le hy) (by simpa using y₀)⟩
 
 end Arithmetic.AbelianHeights.SmoothPlaces

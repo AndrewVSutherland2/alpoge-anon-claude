@@ -308,7 +308,7 @@ of the 59 target theorems and all 50 replays pass, and so do all 480 checks of t
 > 17 December and have not been extracted again for the names and file names changed on 18 December. A copy run
 > from these files shows the names of 17 December, cannot load the Lean text of 576 files renamed since then, and
 > in the other files changed since then places its links by the earlier text
-> ([`tools/explorer/check_sources.py`](tools/explorer/check_sources.py) counts the 576 files, and 4,600 further
+> ([`tools/explorer/check_sources.py`](tools/explorer/check_sources.py) counts the 576 files, and 4,783 further
 > files in which a link no longer lies within its line). The data will be extracted again from the builds of the
 > repeated verification.
 
@@ -484,7 +484,9 @@ its declarations.
      carry it, and they are other statements, not copies. The readers named, and a text comparison found,
      declarations outside the list that have the text of a renamed item, carry the same false word in the same
      development, or are named after a definition that was renamed; these were read in the same way, and then
-     the names that followed from those: 228 items in all, of which 202 were renamed. The 25 declarations
+     the names that followed from those: 228 items in all. 202 of them had a name that is false or misleading;
+     200 were renamed, and two are theorems of a file under `src/Statements/`, where this review changes no
+     name: they keep their word, `rootIff_3`. The 25 declarations
      called `subgroupEquivEval` now have 23 different names, and 18 of the 19 called `PostCarrier` have 17.
    * **Names cited in this repository's documents.** Every declaration that the README and
      [`further/`](further/) cite by name had been read. The edited theorems that
@@ -502,7 +504,14 @@ its declarations.
      not have (`rEqZero` on a hypothesis that something is not zero), `hMap` and six others. The dictionary
      gave one word to every local name with the same code, so no word can be true of all of them, and a
      neutral one was chosen, as above, in about 45,000 places; 15 findings were on names that are already
-     neutral.
+     neutral. Another 81 words that this reading replaced on a declaration, a field or a namespace also name
+     locals, in about 51,000 places, where the dictionary's word had stayed; they were made neutral in the same
+     way.
+   * **Section labels.** A `section` label has the code of some declaration and so the dictionary's word for it.
+     31 of the words that this reading replaced also label sections. For 29 of them, replaced on at least four
+     in five of the declarations that carry them and were read, the label became `Auxiliary`, as in December
+     (550 sections): a label that followed one declaration's new name would stand over sections that have
+     nothing to do with it. `PlaceImpl` and `pts`, kept on most of their declarations, remain.
    * **The heights of the subspace theorem.** Six findings concern names of the published statement
      [`EffectiveSubspace`](statements/EffectiveSubspace.lean), which are the authors' and are kept: there
      `relativeLogHeight x` is the product of the local sup norms of `x`, with no logarithm, and
@@ -511,12 +520,12 @@ its declarations.
      the height of an affine point is `formHeight`, which adjoins a coordinate 1. The internal declarations
      of the same names follow the published spelling.
 
-   In all the third reading read 944 declarations, fields and namespaces: 750 are renamed and 194 keep their
+   In all the third reading read 944 declarations, fields and namespaces: 748 are renamed and 196 keep their
    name. 714 of them were read for the first time (663 dictionary words, and 51 names that had only followed a
    rule), and of the 230 that a reader had judged before, 84 were renamed: 55 that had been kept, and 29 that
-   had been given a name. The second readers changed 37 names and corrected 178 descriptions, and seven names
-   were settled after the two readings, five of them because a definition they are built on was renamed later
-   in the same pass ([`tools/inherited-words/third-pass.tsv`](tools/inherited-words/third-pass.tsv) has every
+   had been given a name. The second readers changed 37 names and corrected 178 descriptions, and nine names
+   were settled after the two readings: five because a definition they are built on was renamed later in the
+   same pass, and the two theorems under `src/Statements/` above ([`tools/inherited-words/third-pass.tsv`](tools/inherited-words/third-pass.tsv) has every
    decision with the review's proposal, both readings and the reason).
 
    With the third reading, 891 files are renamed in all ([`names/final-modules.tsv`](names/final-modules.tsv)),
@@ -530,14 +539,17 @@ its declarations.
    The names were applied as in step 4, per occurrence and from the tree before the final names
    ([`tools/inherited-words/`](tools/inherited-words/README.md)), and
    [`tools/check_final.py`](tools/check_final.py) again reproduces all 100,481 files from the release and the
-   tables: 329,231 lines in 47,322 files differ from the edition of 16 December, in names only
+   tables: 372,716 lines in 50,773 files differ from the edition of 16 December, in names only
    ([`tools/inherited-words/shape.py`](tools/inherited-words/shape.py)): in every changed line the text around the
    identifiers and module names is the same byte for byte, comments, strings and numbers included, with three
    exceptions. Four lines declare the one renamed local notation, whose name is the string of its declaration.
-   One continuation line stands two columns further right, with the tactic block that it continues, because a
+   Two continuation lines stand further right, each with the tactic block that it continues, because a
    name before that block grew (Lean reads a tactic block by its column). And in 21 comment lines of 12 files,
    all of them comments that the [edits](edits/EDITS.md) wrote, a theorem that was renamed is cited by its new
-   name. **Draft of 18 December: the verification has not yet been repeated on these files. The results
+   name. In the library files that no proof file imports the names are applied from the text alone (step 4),
+   and where several declarations carry one word the declaration that an occurrence refers to is guessed.
+   Compiling those files found 15 lines, in four files of project 15, where the guess was wrong; they are
+   corrected ([`tools/inherited-words/unbuilt-guesses.tsv`](tools/inherited-words/unbuilt-guesses.tsv)). **Draft of 18 December: the verification has not yet been repeated on these files. The results
    reported under [Verification](#verification) are those of 17 December, for the tree before the changes of
    18 December.**
 

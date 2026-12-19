@@ -21,9 +21,9 @@ theorem powIffAdd (a : ℕ) : ∃ g : Fin (4 ^ a) → Fin (a * a) → NumberFiel
   UnusedVariablesUnusedSectionVarsTheory.powIffAdd a
 
 theorem sumGt_15 {V P : Type} [Fintype V] [DecidableEq V] [Fintype P] [DecidableEq P] [Nonempty P]
-    {weierstrassCurveSubmodule : V → Type} (en : P → Bool → V)
+    {argumentInProof_522 : V → Type} (en : P → Bool → V)
     (hc : ∀ S : V → Prop, (∀ p, S (en p false) ↔ S (en p true)) → ∀ u v, S u → S v) {l w J : ℕ} (hJImpl : J ≤ 2 ^ w)
-    (t : Fin J → (∀ v, weierstrassCurveSubmodule v) → ℤ) (s : Finset (Fin J)) (ht : ∀ j, SignTypeCondition en (fun _ => l) (t j)) :
+    (t : Fin J → (∀ v, argumentInProof_522 v) → ℤ) (s : Finset (Fin J)) (ht : ∀ j, SignTypeCondition en (fun _ => l) (t j)) :
     SignTypeCondition en (fun _ => l + w) (∑ j ∈ s, t j) :=
   UnusedVariablesUnusedSectionVarsTheory.sumGt_15 hc hJImpl t s ht
 
@@ -53,7 +53,7 @@ private theorem cardInProof_71
   have hgood : ∀ j, SignTypeCondition en (fun _ => l * n) (t j) := fun j =>
     powIff_5.2 ((ht j).equivOfCardEqSumEquiv (by simp [pow_mul]))
   have : Nonempty V := ⟨en (Classical.arbitrary P) false⟩
-  have hzeroImpl : SignTypeCondition (weierstrassCurveSubmodule := fun _ => Fin (2 ^ (β * n)) × Fin (2 ^ (β * n))) en (fun _ => l * n) 0 :=
+  have hzeroImpl : SignTypeCondition (argumentInProof_522 := fun _ => Fin (2 ^ (β * n)) × Fin (2 ^ (β * n))) en (fun _ => l * n) 0 :=
     powIff_5.2 edgeInProof_2
   rw [show (C + C' + (l * Fintype.card P + 3)) * n = (C + (l * Fintype.card P + 3)) * n + C' * n by ring, add_one_mul]
   refine MvPolynomialHouseExpHouseData.accInProof (J := 2 ^ n) (fun t s ht => sumGt_15 en hc le_rfl t s ht) ?_

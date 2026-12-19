@@ -12,9 +12,9 @@ theorem existsLam_3 {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGeometry.Res
     (card : Λ.card * ResidueGeometry.windowMass η ≤ 2) {lam : ℝ≥0} (hl : ∀ l ∈ Λ, ResidueGeometry.hiEnd η l ≤ lam) :
     ∃ (ζ' : BotStepLinesCases W n) (ξ : SubmoduleZModCarrier W n),
       PrimeNeZeroLamSideData η Λ lam ζ' (tendstoGtElimDistinct 𝒥) ∧ ModFibreTransportBotData ζ' ξ (zetaInProof η Λ) lam := by
-  obtain ⟨ζ', ξ, lamInProof_3, cont, isOpenMemTarget⟩ := h ne sub lam hl
+  obtain ⟨ζ', ξ, lamInProof_3, cont, argumentInProof_479⟩ := h ne sub lam hl
   refine ⟨ζ', ξ, ⟨lamInProof_3, cont.exact, fun E a hE =>
-    le_of_sq_le_sq ((isOpenMemTarget E a hE).trans ?_) (by positivity)⟩, cont⟩
+    le_of_sq_le_sq ((argumentInProof_479 E a hE).trans ?_) (by positivity)⟩, cont⟩
   calc _ ≤ n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * 2) := by gcongr
     _ = _ := by
       rw [mul_pow, mul_pow, mul_pow, mul_pow, Real.sq_sqrt (by positivity)]

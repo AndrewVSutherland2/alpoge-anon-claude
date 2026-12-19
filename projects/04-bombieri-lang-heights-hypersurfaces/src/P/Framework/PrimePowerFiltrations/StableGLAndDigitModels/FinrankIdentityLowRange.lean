@@ -82,9 +82,9 @@ theorem existsSubgroupZModSubgroup (W : ResidueGaussianGeometry p) (j d : ℕ) :
   obtain ⟨e, e'⟩ := move l (Finset.mem_range.1 (hβ hl))
   have var : ((matrixZModSubgroupZMod evenEmbedding g l).move τ).movedCoordinatePartition = (matrixZModSubgroupZMod submoduleSubfieldZMod_4 g l).movedCoordinatePartition := by
     rw [RenamedBlock.movedCoordinatePartition, RenamedBlock.move, matrixZModSubgroupZMod, comm g hg, Subgroup.coe_mul, SamplePartition.move_mul, e]; rfl
-  have evalEqFderiv : ((matrixZModSubgroupZMod evenEmbedding g l).move τ).movedOutsidePartition = (matrixZModSubgroupZMod submoduleSubfieldZMod_4 g l).movedOutsidePartition := by
+  have argumentInProof_463 : ((matrixZModSubgroupZMod evenEmbedding g l).move τ).movedOutsidePartition = (matrixZModSubgroupZMod submoduleSubfieldZMod_4 g l).movedOutsidePartition := by
     rw [RenamedBlock.movedOutsidePartition, RenamedBlock.move, matrixZModSubgroupZMod, comm g hg, Subgroup.coe_mul, SamplePartition.move_mul, e']; rfl
-  rw [subMembershipIdentity_17, ← (RenamedBlock.moveEqTop _ _).1, ← (RenamedBlock.moveEqTop _ _).2, RenamedBlock.subIdentityBackEq evalEqFderiv, RenamedBlock.top, var, ← RenamedBlock.top]
+  rw [subMembershipIdentity_17, ← (RenamedBlock.moveEqTop _ _).1, ← (RenamedBlock.moveEqTop _ _).2, RenamedBlock.subIdentityBackEq argumentInProof_463, RenamedBlock.top, var, ← RenamedBlock.top]
 
 variable [W.IsDense]
 theorem zMembership_11 {I : Finset MixedAlphabetIndex} {z : W.M.F} (h : RenamingDisjointCondition I ((stableGLToRenaming _ ι g)⁻¹ • z))

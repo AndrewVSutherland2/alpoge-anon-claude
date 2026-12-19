@@ -173,7 +173,7 @@ theorem existsTagMatrix (hs : 0 < s) (hu : LabelRadiusTendstoZero 𝒰 u) (ht : 
       exact_mod_cast (((hN _ a _).column hs hu (a' := a ∘ e) (q := (selImpl e).transpose) fun i j h =>
         notNotIteEqRightEq (f := e) h ▸ le_rfl) (hN _ _ _)).trans ((hN b a M).row hs ht (p := selImpl f)
         (fun k j h => notNotIteEqRightEq h ▸ le_rfl) (hN (b ∘ f) _ _))
-  have cardLeMinpoly {C : Type} : Tag.up (C := C) 0 = id := funext fun x => by simp [Tag.up]
+  have argumentInProof_453 {C : Type} : Tag.up (C := C) 0 = id := funext fun x => by simp [Tag.up]
   refine ⟨⟨N, fun b a => ?_, fun b a a' m q hq => ?_, fun b b' a m p hp => ?_,
     fun b b' a a' m m' w => ?_⟩, hN, ⟨fun b a m c => ?_, fun b a m c => ?_⟩⟩
   · exact_mod_cast tendsto_nhds_unique (hN b a 0)
@@ -200,7 +200,7 @@ theorem existsTagMatrix (hs : 0 < s) (hu : LabelRadiusTendstoZero 𝒰 u) (ht : 
     · exact_mod_cast subfieldInProof_3.addLeSubmodule hs (Sum.elim 1 0) (Sum.elim 0 1) 1 (m := Matrix.fromBlocks m w 0 m')
         (by rintro (k | k) (i | i) h <;> simp at h ⊢)
         (lim (m' := Matrix.fromBlocks m 0 0 m') (by ext (k | k) (i | i) <;> simp)) (hN _ _ _)
-  · simpa using subfieldInProof_3.shift hs c 0 (hN b a m) (by rw [cardLeMinpoly]; exact hN _ _ _)
-  · simpa using subfieldInProof_3.shift hs 0 c (hN b a m) (by rw [cardLeMinpoly]; exact hN _ _ _)
+  · simpa using subfieldInProof_3.shift hs c 0 (hN b a m) (by rw [argumentInProof_453]; exact hN _ _ _)
+  · simpa using subfieldInProof_3.shift hs 0 c (hN b a m) (by rw [argumentInProof_453]; exact hN _ _ _)
 
 end ArithmeticProofFramework.FlatRealization.RpowSumBoolTheory

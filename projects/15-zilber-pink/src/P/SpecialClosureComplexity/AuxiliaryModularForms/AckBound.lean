@@ -61,8 +61,8 @@ theorem ackBoundMemSubmodule (c : ε ∈ prodGt D.L (intermediateFieldInProof_12
     mulVec_zero, mulVec_zero, mulVec_zero]
 
 theorem existsInjectiveLoc (S : EvenAevalIdentityValuationData) : LatticeSubgroupExtCondition S := by
-  intro w2Impl existsInjective measureValuationBound loc idemCen evalEqFderiv engelBound subringInProof_18 D₀ U₀ y k l _ ε selImpl cr mt aevalEqZero ikImpl pr lieSub_15 I
-  obtain ⟨k', p, v, E, x, w, 𝔱, W, minimalInProof_3, a, ⟨a0, a1⟩, st, le, nz, analyticAtInProof, l1, constantCoeffEqAdd, ht, valuationBound⟩ := existsInjective D₀ U₀ y k l ε selImpl cr mt aevalEqZero ikImpl pr
+  intro w2Impl existsInjective measureValuationBound loc idemCen argumentInProof_463 engelBound subringInProof_18 D₀ U₀ y k l _ ε selImpl cr mt argumentInProof_447 ikImpl pr lieSub_15 I
+  obtain ⟨k', p, v, E, x, w, 𝔱, W, minimalInProof_3, a, ⟨a0, a1⟩, st, le, nz, analyticAtInProof, l1, constantCoeffEqAdd, ht, valuationBound⟩ := existsInjective D₀ U₀ y k l ε selImpl cr mt argumentInProof_447 ikImpl pr
   refine or_iff_not_imp_left.2 fun ne => ?_
   have c := mvPolynomialIff_2.2 pr.2.1
   have kw := (adjugateMatrix_4 st).1
@@ -84,7 +84,7 @@ theorem existsInjectiveLoc (S : EvenAevalIdentityValuationData) : LatticeSubgrou
   obtain ⟨c₁, hz⟩ := subringInProof_18 D l M ε' smImpl prodEqMul maxLeMaxRightMap modelInProof pl Z w₀ _ _ _ em (idemCen D l M ε' smImpl prodEqMul maxLeMaxRightMap modelInProof pl (.inr ⟨D₀, ι, X₀, sl, toAffinePoint⟩) oneLtLog)
     (t1 Z (.inr t2)).1 t3Impl univPiFinset
   obtain ⟨c₂, he⟩ := engelBound D₀ D ι sl cr
-  obtain ⟨k₂, k1Impl, k2Impl, hc⟩ := evalEqFderiv D₀ U₀ y k' l p v E x w 𝔱 W st D ι ε' t W' 𝔥 𝔰 h' Z M powerSeriesCardLe m1 prodEqMul maxLeMaxRightMap modelInProof
+  obtain ⟨k₂, k1Impl, k2Impl, hc⟩ := argumentInProof_463 D₀ U₀ y k' l p v E x w 𝔱 W st D ι ε' t W' 𝔥 𝔰 h' Z M powerSeriesCardLe m1 prodEqMul maxLeMaxRightMap modelInProof
   have isIntegralZMod := valuationLeOne_6 st.pt.1 k1Impl k2Impl.2.1
   have ixImpl := valuationLeOne_6 st.pt.2.1 k1Impl k2Impl.2.1
   obtain ⟨η, hy⟩ := existsNeIffBase isIntegralZMod

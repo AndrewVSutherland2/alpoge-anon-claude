@@ -9,20 +9,20 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 open Arithmetic.E (submoduleInProof_16 LocMeasureCondition subalgebraMvPolynomial submoduleInProof_21 ZModCondition)
 open Arithmetic.E.RuleSystemTransfer (eNNRealIdentity topBot SubmoduleLiftCondition)
 
-theorem depFinrankBound (depCondition_8 : DepCondition_3) (ref : DepStdCondition_4) (good : DepStdCondition) (weierstrassPIdentity : DepPrimesCondition_4) (top : DepPrimesCondition_3)
-    (mvPolynomialInProof_4 : DepPrimesCondition_7) (small : DepPrimesCondition_9) (mvPolynomialEqLam : DepPrimesCondition_6) (mvPolynomialDvdAeval : DepPrimesCondition_8) (atTopAlgebraMap : DepPrimesCondition_10) :
+theorem depFinrankBound (depCondition_8 : DepCondition_3) (ref : DepStdCondition_4) (good : DepStdCondition) (argumentInProof_523 : DepPrimesCondition_4) (top : DepPrimesCondition_3)
+    (argumentInProof_490 : DepPrimesCondition_7) (small : DepPrimesCondition_9) (mvPolynomialEqLam : DepPrimesCondition_6) (argumentInProof_489 : DepPrimesCondition_8) (argumentInProof_451 : DepPrimesCondition_10) :
     DepStdCondition_3 := by
   intro A n ι _ _ K dep τ hK sh finrankBound_7 M hc hM hM'
   obtain ⟨R⟩ := ref K dep τ hK sh
   obtain ⟨q, m, hq, oneDivisibility, clean⟩ := good K dep τ hK.num sh R finrankBound_7 M hc hM hM'
-  obtain ⟨valuationBound, mv, existsFull, off⟩ := atTopAlgebraMap K dep τ hK.num sh R q m hq
+  obtain ⟨valuationBound, mv, existsFull, off⟩ := argumentInProof_451 K dep τ hK.num sh R q m hq
   have r := depCondition_8 K dep τ hK.num sh
   refine ⟨⟨q, R.mvPolynomialEqAeval q m, R.F, logHeightLeFinrank_2 K dep ∘ algebraMapIdentity K dep τ, fun l => m * rangeInclusion K τ l, mv, hq.le,
     ((A.natDegreeNeEval_2 q).integralIdentityIdentity _ 0).2.1, R.depFilter, fun α => ⟨(r.kind.2 α ▸ (r.size (algebraMapIdentity K dep τ α)).1 :), (r.size _).2⟩, valuationBound, existsFull, fun z hz => (off z hz).2,
-    (weierstrassPIdentity K dep τ hK.num sh R q m hq).2.2, top K dep τ hK.num sh R q m hq, mvPolynomialInProof_4 K dep τ hK.num sh R q m hq,
+    (argumentInProof_523 K dep τ hK.num sh R q m hq).2.2, top K dep τ hK.num sh R q m hq, argumentInProof_490 K dep τ hK.num sh R q m hq,
     small K dep τ hK.num sh R q m hq⟩, oneDivisibility, fun ω hω hτ => ⟨R.subInProof_19 q m ω, ((A.natDegreeNeEval_2 q).integralIdentityIdentity _ 0).2.1,
     mvPolynomialEqLam K dep τ hK.num sh R q m hq ω hτ (clean ω hω), fun z hz supp =>
-      mvPolynomialDvdAeval K dep τ hK.num sh R q m hq ω z _ supp (off z fun l I => (hz l I).trans
+      argumentInProof_489 K dep τ hK.num sh R q m hq ω z _ supp (off z fun l I => (hz l I).trans
         (mul_le_mul_of_nonneg_right (by norm_num) (by positivity))).1⟩⟩
 
 structure SchemeBranchSmoothCurveIntegralData : Prop where

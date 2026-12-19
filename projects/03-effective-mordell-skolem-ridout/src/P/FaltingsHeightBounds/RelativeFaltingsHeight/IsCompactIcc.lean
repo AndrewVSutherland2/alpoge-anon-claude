@@ -11,8 +11,8 @@ namespace Arithmetic.AbelianHeights
 open MeasureTheory Matrix
 
 private def arithmeticAbelianHeights_260 {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ)
-    (natDegreeEqEval : (Fin g → ℝ) × (Fin g → ℝ)) : Fin g → ℂ :=
-  (fun j => (natDegreeEqEval.1 j : ℂ)) + τ *ᵥ fun j => (natDegreeEqEval.2 j : ℂ)
+    (argumentInProof_493 : (Fin g → ℝ) × (Fin g → ℝ)) : Fin g → ℂ :=
+  (fun j => (argumentInProof_493.1 j : ℂ)) + τ *ᵥ fun j => (argumentInProof_493.2 j : ℂ)
 
 private theorem continuousInProof_60 {g : ℕ} (τ : Matrix (Fin g) (Fin g) ℂ) :
     Continuous (arithmeticAbelianHeights_260 τ) := by

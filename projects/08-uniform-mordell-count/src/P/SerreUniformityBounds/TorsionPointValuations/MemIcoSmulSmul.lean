@@ -31,7 +31,7 @@ private lemma affineIdentity_10 {W : WeierstrassCurve L} {x₁ y₁ x₂ y₂ : 
     (x₁ - x₂) - (W.a₂ + x₁ + x₂) * (x₁ - x₂) ^ 2 = matrixInProof_2
   have hu : (x₁ - x₂) ^ 2 * (AevalMatrixCondition_2 / (x₁ - x₂) ^ 2) = AevalMatrixCondition_2 := mul_div_cancel₀ _ hd
   have hvImpl : (x₁ - x₂) ^ 2 * (matrixInProof_2 / (x₁ - x₂) ^ 2) = matrixInProof_2 := mul_div_cancel₀ _ hd
-  generalize AevalMatrixCondition_2 / (x₁ - x₂) ^ 2 = residueEqZero at hu ⊢
+  generalize AevalMatrixCondition_2 / (x₁ - x₂) ^ 2 = argumentInProof_503 at hu ⊢
   generalize matrixInProof_2 / (x₁ - x₂) ^ 2 = zMod_10 at hvImpl ⊢
   subst hNLeP hMatrixBound_9
   constructor

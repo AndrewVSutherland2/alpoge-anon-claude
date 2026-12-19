@@ -66,9 +66,9 @@ theorem Lift.bindEqAdd (l : Lift F x φ) (h : EncPrimrecCondition d F) (D : Kill
     have euImpl : M (matrixMvPolynomial F) *ᵥ x = (d : k) • fun i => aeval x (F i) := funext fun i => by
       rw [mv, Pi.smul_apply, Nat.cast_smul_eq_nsmul, ← map_nsmul, ← (h.hom i).sum_X_mul_pderiv, map_sum]
       exact Finset.sum_congr rfl fun a _ => by rw [map_mul, aeval_X, mul_comm]
-    have submoduleInProof_8 : M B = matrixInProof_104 (fun i => aeval x (F i)) fun i => aeval x (contDiffAtEqFderiv D (F i)) := Matrix.ext fun i j => by
+    have argumentInProof_510 : M B = matrixInProof_104 (fun i => aeval x (F i)) fun i => aeval x (contDiffAtEqFderiv D (F i)) := Matrix.ext fun i j => by
       rw [hM, hB, matrixEqMul_38, matrixEqMul_38, map_sub, map_mul, map_mul]
-    rw [hL, submoduleInProof_8, hω, matrixIdentity_474 d0 euImpl]
+    rw [hL, argumentInProof_510, hω, matrixIdentity_474 d0 euImpl]
     refine Matrix.ext fun i j => ?_
     have x0 : x i ≠ 0 := l.ind.ne_zero i
     have c1 : ∀ a, ((fun i => aeval x (contDiffAtEqFderiv D (F i))) + M (matrixMvPolynomial F) *ᵥ fun i => E (x i)) a = E (φ (x a)) := fun a => by

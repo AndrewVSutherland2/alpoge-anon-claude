@@ -69,7 +69,7 @@ theorem orderOfCard : FiniteDimensionalCharZeroCondition_2 := by
     simp [Subgroup.mem_map, MonoidHom.mem_ker]
   have hn0Impl : (n : ℂ) ≠ 0 := by exact_mod_cast hnpos.ne'
   have hk0Impl : (Nat.card ψ.ker : ℂ) ≠ 0 := by exact_mod_cast Nat.card_pos.ne'
-  have mapsToIdentity : ∀ x : G, (∑ j ∈ Finset.range n,
+  have argumentInProof_484 : ∀ x : G, (∑ j ∈ Finset.range n,
       if hy : x⁻¹ * g * x ∈ H then ((ψ ^ j) ⟨x⁻¹ * g * x, hy⟩ : ℂ) else 0) =
       n * if x⁻¹ * g * x ∈ ψ.ker.map H.subtype then 1 else 0 := by
     intro x
@@ -84,7 +84,7 @@ theorem orderOfCard : FiniteDimensionalCharZeroCondition_2 := by
       exact Finset.sum_eq_zero fun j _ => dif_neg hy
   simp only [inducedLinearCharacter, subtypeToMonoidHom, MonoidHom.one_apply, Units.val_one, dite_eq_ite]
   rw [← Finset.mul_sum, Finset.sum_comm]
-  simp_rw [mapsToIdentity]
+  simp_rw [argumentInProof_484]
   rw [← Finset.mul_sum, hK, ← hcountImpl, mul_inv, mul_comm (n : ℂ)⁻¹, mul_assoc,
     inv_mul_cancel_left₀ hn0Impl]
 

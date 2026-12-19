@@ -58,8 +58,8 @@ theorem sMemEval (constantCoeffEqAdd : IdealInrBoundCondition) (gb : SubringGenC
   classical
   obtain ⟨idealValuationSubring, frameInProof_97, hMemOfPowMem⟩ := pr
   obtain ⟨e₀, γ₀, h0, c0⟩ := m.canonical
-  obtain ⟨u, u0, totalDegreeIffEval⟩ := den O fun p : Fin N × (Fin a → Fin (n + 1) → Fin N) => γ₀ p.1 p.2
-  choose γ₁ g1 using fun l S => totalDegreeIffEval (l, S)
+  obtain ⟨u, u0, argumentInProof_518⟩ := den O fun p : Fin N × (Fin a → Fin (n + 1) → Fin N) => γ₀ p.1 p.2
+  choose γ₁ g1 using fun l S => argumentInProof_518 (l, S)
   have c1 : IsHomogeneousEvalCondition n a b e₀ I fun l S => map O.subtype (γ₁ l S) := ⟨fun l S => by
     beta_reduce
     rw [g1]
@@ -70,7 +70,7 @@ theorem sMemEval (constantCoeffEqAdd : IdealInrBoundCondition) (gb : SubringGenC
     rw [g1, eval₂_mul, eval₂_C, primrecGtPair]
     ring⟩
   have h1 : ∀ l S, (γ₁ l S).IsHomogeneous (e₀ + a * (n + 1) + b) := fun l S => (c1.1 l S).of_map O.subtype_injective
-  clear g1 c0 h0 totalDegreeIffEval u0 u γ₀
+  clear g1 c0 h0 argumentInProof_518 u0 u γ₀
   have iffIdealMemSpanSingleton : J.map (map O.subtype) = I := hJImpl ▸ (cl N K K O O (RingHom.id _) I fun _ => rfl).1
   obtain ⟨hDLeG, -, bG, -⟩ := (gb N O _ G).2.2.2 K O.subtype
   have submoduleMatrix_6 : inrBound (gen (toAffinePoint O.subtype G)) = I := by
@@ -103,14 +103,14 @@ theorem sMemEval (constantCoeffEqAdd : IdealInrBoundCondition) (gb : SubringGenC
       exact no ⟨(l, S), Finset.mem_filter.2 ⟨Finset.mem_univ _, fun z => ne (o.2 _ z)⟩⟩)) l₀
     exact (ord l₀).1 (comapSubtype (fl π _ ir.ne_zero (mul_comm (X l₀) (C π) ▸ isPrimeInProof_24.mem_of_pow_mem r h)))
   choose! k e f₀ f1 f2 f3Impl using fun (p : Fin N × (Fin a → Fin (n + 1) → Fin N)) h => (ord p.1).2 _ _ h (h1 p.1 p.2)
-  obtain ⟨p₀, m₀, aevalEqZero⟩ := Finset.exists_min_image _ k ex
+  obtain ⟨p₀, m₀, argumentInProof_447⟩ := Finset.exists_min_image _ k ex
   replace m₀ := (Finset.mem_filter.1 m₀).2
   obtain ⟨E, hE⟩ : ∃ E, ∀ p, e p ≤ E := ⟨_, fun p => Finset.le_sup (f := e) (Finset.mem_univ p)⟩
   have mk : ∀ l S, ∃ g : AddSubmonoidSubmoduleCarrier N O, g.IsHomogeneous (E + e₀ + a * (n + 1) + b) ∧ X l ^ E * γ₁ l S - C π ^ k p₀ * g ∈ J ∧ ((l, S) = p₀ → g ∉ inrBound (J ⊔ Ideal.span {C π})) := fun l S => by
     by_cases h : γ₁ l S ∈ J
     · exact ⟨0, isHomogeneous_zero _ _ _, by rw [mul_zero, sub_zero]; exact J.mul_mem_left _ h, fun z => (m₀ (z ▸ h)).elim⟩
     obtain ⟨s, mvPolynomialSubring⟩ := Nat.exists_eq_add_of_le (hE (l, S))
-    obtain ⟨t, etaleLam⟩ := Nat.exists_eq_add_of_le (aevalEqZero (l, S) (Finset.mem_filter.2 ⟨Finset.mem_univ _, h⟩))
+    obtain ⟨t, etaleLam⟩ := Nat.exists_eq_add_of_le (argumentInProof_447 (l, S) (Finset.mem_filter.2 ⟨Finset.mem_univ _, h⟩))
     refine ⟨C (π ^ t) * (X l ^ s * f₀ (l, S)), ?_, ?_, fun z c => ?_⟩
     · convert ((isHomogeneous_X_pow l s).mul (f1 (l, S) h)).C_mul (π ^ t) using 1
       omega

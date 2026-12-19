@@ -108,7 +108,7 @@ theorem generalType_3 (C : RealDepData K t) {z1Impl z2Impl al IsNoetherianRingIs
     rw [(((addSubgroupLam.contDiffAtEqFderiv_2 2).pow 2).mul caImpl).primrecSuccNonneg_3, ((addSubgroupLam.contDiffAtEqFderiv_2 2).pow 2).primrecSuccNonneg_3, primrecSuccNonneg_2, primrecSuccNonneg_2, C.n2Impl]
     nlinarith [mul_pos (mul_pos s0 hp) (mul_pos (by linarith : (0 : ℝ) < subringNorm al - subringNorm π)
       (by linarith : (0 : ℝ) < subringNorm al + subringNorm π))]
-  have ltOfLeOfNeSubAddCancel : ∀ g, subringNorm (π ^ 4 * g) < subringNorm al ^ 3 * subringNorm π / 4 := fun g => by
+  have argumentInProof_482 : ∀ g, subringNorm (π ^ 4 * g) < subringNorm al ^ 3 * subringNorm π / 4 := fun g => by
     refine (nonnegativeBound _ _).trans_lt ?_
     rw [primrecSuccNonneg_2]
     have hd : (0 : ℝ) < subringNorm al / 2 - subringNorm π := by linarith
@@ -116,7 +116,7 @@ theorem generalType_3 (C : RealDepData K t) {z1Impl z2Impl al IsNoetherianRingIs
   have hw : subringNorm ((C.z * z2Impl) ^ 3 * q1Impl - (C.x * (z1Impl * T)) ^ 3 * q2Impl) < 1 := by
     refine hc4Impl.nonnegativeLtOne ?_
     rw [key, nonnegativeIdentity, ofNatCond]
-    exact nonnegativeLtR (nonnegativeLtR (nonnegativeLtR (nonnegativeLtR (t1 _) (t2 _)) (t3Impl _)) (univPiFinset _)) (ltOfLeOfNeSubAddCancel _)
+    exact nonnegativeLtR (nonnegativeLtR (nonnegativeLtR (nonnegativeLtR (t1 _) (t2 _)) (t3Impl _)) (univPiFinset _)) (argumentInProof_482 _)
   obtain ⟨R, -, -, r1, r2⟩ := C.red [(2, q1Impl), (2, q2Impl)] ⟨hTwoMulIdentity 2 g1, hGt_30 2 g2⟩
   have isAlgebraicIff : ∀ v, R.ρ v q1Impl = 0 ∧ R.ρ v q2Impl = 0 := fun v => by
     have e0 := R.z hw v
@@ -260,12 +260,12 @@ theorem htdefLeTrans (C : RealDepData K t) {z1Impl z2Impl al e1 e2 : A} (c1 : ad
         subringNorm q < 1 ∨ subringNorm (q + w) < 1 := fun f q w cf d k => by
       rcases mul_eq_zero.1 k with k | k
       · left
-        have existsNumberFieldFinrank : subringNorm f < 1 := R.hOneStrictBound f cf v k
-        have := nonnegativeLtR d ((nonnegativeBound f w).trans_lt existsNumberFieldFinrank)
+        have argumentInProof_468 : subringNorm f < 1 := R.hOneStrictBound f cf v k
+        have := nonnegativeLtR d ((nonnegativeBound f w).trans_lt argumentInProof_468)
         rwa [sub_add_cancel] at this
       · right
-        have existsNumberFieldFinrank : subringNorm (1 + f) < 1 := R.hOneStrictBound (1 + f) (addSubgroupLam.ackMembership.add cf) v (by rw [map_add, map_one]; exact k)
-        have := nonnegativeLtR d ((nonnegativeBound (1 + f) w).trans_lt existsNumberFieldFinrank)
+        have argumentInProof_468 : subringNorm (1 + f) < 1 := R.hOneStrictBound (1 + f) (addSubgroupLam.ackMembership.add cf) v (by rw [map_add, map_one]; exact k)
+        have := nonnegativeLtR d ((nonnegativeBound (1 + f) w).trans_lt argumentInProof_468)
         rwa [show q - f * w + (1 + f) * w = q + w by ring] at this
     have hPowEqNegPow : ∀ {z : A}, z ^ 8 = -1 → (-z) ^ 8 = -1 := fun h => by rw [neg_pow, h]; norm_num
     obtain ⟨w2Impl, mvPolynomialSubmoduleMatrixGt, hw2Impl, sq2Impl, hLocBoundIdentity⟩ : ∃ w2Impl : A, addSubgroupLam w2Impl ∧ w2Impl ^ 8 = -1 ∧ w2Impl ^ 2 = z2Impl ^ 2 ∧

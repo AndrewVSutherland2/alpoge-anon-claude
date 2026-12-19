@@ -119,10 +119,10 @@ theorem subgroupZModEqSubmoduleZMod (i : ℕ) : (matrixZModSubgroupZMod_2 (subgr
         rcases hk with rfl | rfl | rfl | rfl <;> split_ifs at hl <;> simp_all [flatInProof, oneLeMulOfOneLeOfOneLe_2]
   simp only [RenamedBlock.smulNegCoordinateFiltration, matrixZModSubgroupZMod_2]
   rw [hJImpl.unionIdentity hd]
-  have existsNumberFieldFinrank : stableGLToRenaming _ evenEmbedding (subgroupZMod_7 p j i) • negCoordinateFiltration W (flatInProof p j 0 1 ∪ flatInProof p j (2 * i + 2) (2 * i + 3)) =
+  have argumentInProof_468 : stableGLToRenaming _ evenEmbedding (subgroupZMod_7 p j i) • negCoordinateFiltration W (flatInProof p j 0 1 ∪ flatInProof p j (2 * i + 2) (2 * i + 3)) =
       negCoordinateFiltration W (flatInProof p j 0 1 ∪ flatInProof p j (2 * i + 2) (2 * i + 3)) :=
     (RenamedBlock.subIdentityBackEq (B := ⟨_, _⟩) (B' := RenamedBlock.ofFinset _) hR.valuationBoundIdentity.2).trans (one_smul _ _)
-  rw [show ∀ (g : mixedRenamingGroup) (x y : W.M.F), g • (x ⊞₂ y) = g • x ⊞₂ g • y from W.subgroupEquivNatAbsEq_2, existsNumberFieldFinrank,
+  rw [show ∀ (g : mixedRenamingGroup) (x y : W.M.F), g • (x ⊞₂ y) = g • x ⊞₂ g • y from W.subgroupEquivNatAbsEq_2, argumentInProof_468,
     locIdentity _ hJImpl.is.detLog, submoduleZMod_24, generalPosition_2]
   congr 2
   rw [locIdentity_12, (finrankIdentityEqSubmoduleSubfield i).1, (finrankIdentityEqSubmoduleSubfield i).2.1]

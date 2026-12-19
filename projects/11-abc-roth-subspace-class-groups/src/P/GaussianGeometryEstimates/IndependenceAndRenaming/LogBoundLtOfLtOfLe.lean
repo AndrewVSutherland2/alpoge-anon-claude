@@ -45,15 +45,15 @@ theorem logBoundLtOfLtOfLe (hR : SubalgebraDifferentiableOnCondition.DistConditi
     have low : S.NumberFieldLogHeightCondition_3 y := ⟨argumentInProof_444, ly.mono hRStrictBound, by linarith⟩
     obtain ⟨g, hoff, hnorm, hIsSymmEqMatrix⟩ := subgroupEquiv_16 hR S I y e m low hsym he (by linarith)
     have fg : A.IsFiniteStepGenerated (g • y) := argumentInProof_444.valuationStrictBound g
-    have logLeNatAbs : BinaryForms.IsIntegerStepWithin (g • y) S.dimCondition := TransIsBigOCeilLtAddOneTheory.mapTopMapBot (ly.mono hRStrictBound) g
+    have argumentInProof_481 : BinaryForms.IsIntegerStepWithin (g • y) S.dimCondition := TransIsBigOCeilLtAddOneTheory.mapTopMapBot (ly.mono hRStrictBound) g
     have Dg : d.D (g • y) = d.D y := d.actNatAbsEq g argumentInProof_444
-    have hMonoIdentity_8 : S.NumberFieldLogHeightCondition_3 (g • y) := ⟨fg, logLeNatAbs, by rw [Dg]; exact low.2.2⟩
+    have hMonoIdentity_8 : S.NumberFieldLogHeightCondition_3 (g • y) := ⟨fg, argumentInProof_481, by rw [Dg]; exact low.2.2⟩
     have hb := hΦ.box y (g • y) low hMonoIdentity_8
     have hi := hΦ.inv g y hoff low
     have mvPolynomialInProof_15 : BinaryForms.IsIntegerStepWithin (y ⊞₂ g • y) (2 * ρ) := by
       rw [two_mul]; exact ly.box (TransIsBigOCeilLtAddOneTheory.mapTopMapBot ly g)
     have prodMulDistribHprod := TransIsBigOCeilLtAddOneTheory.logBound_70 d c0 S.finrankFinrankPos_2.box S.hOneLeDimCondition argumentInProof_444 fg (ly.mono
-        hRStrictBound) logLeNatAbs
+        hRStrictBound) argumentInProof_481
     have IH := ih (y ⊞₂ g • y) (2 * ρ) (2 * D + 2 * S.rootAck * (S.dimCondition : ℝ) ^ 2) (2 *
         e + S.dimCondition_2)
       (m + S.rootAck_2) (argumentInProof_444.box fg) mvPolynomialInProof_15 (by linarith) algebraMapInProof_151 (by linarith) hIsSymmEqMatrix (by linarith)

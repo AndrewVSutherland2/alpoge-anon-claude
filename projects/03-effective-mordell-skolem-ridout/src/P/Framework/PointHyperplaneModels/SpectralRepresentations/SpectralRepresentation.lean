@@ -126,9 +126,9 @@ private theorem matrixEqZero_53 {A C : PointHyperplaneModel a} (h : Compatible A
   rw [h.matrixEqIntegral_2 (eventuallyGtAtTopMono i) (valueNeZero_3 i), ite_eq_right (by simp)]
 theorem subMembership_7 (γ γ' i) : L2Filtration.IsOpposite (B.pointHyperplaneBoxSum γ γ' i) (B.pointHyperplaneBoxSum γ' γ i) := by
   have hc := B.topBoxCondition γ γ'
-  have topInProof : ∀ A : PointHyperplaneModel a, L2Filtration.IsOpposite (A.f i) (A.h i) := fun A => A.valueEqZero_32 (eventuallyGtAtTopMono i) (by simp)
+  have argumentInProof_516 : ∀ A : PointHyperplaneModel a, L2Filtration.IsOpposite (A.f i) (A.h i) := fun A => A.valueEqZero_32 (eventuallyGtAtTopMono i) (by simp)
   rw [L2Filtration.IsOpposite, pointHyperplaneBoxSum, pointHyperplaneBoxSum, boxMidIdentityEq ((B.ofWeight γ').f i)]
-  refine (matrixIdentityHnEq (topInProof _).symm (topInProof _) ?_ ?_).1
+  refine (matrixIdentityHnEq (argumentInProof_516 _).symm (argumentInProof_516 _) ?_ ?_).1
   · rw [ConePairingsCancelAt, matrixEqZero_53 hc, hc.matrixEqIntegral (valueNeZero_3 i), neg_add_cancel]
   · rw [ConePairingsCancelAt, hc.matrixEqIntegral_3 (eventuallyGtAtTopMono i), matrixIdentity, matrixEqZero_53 hc.symm, matrixIdentityEq_4, add_neg_cancel]
 theorem subMembershipEqIntegral (γ γ' i) : radius (B.pointHyperplaneBoxSum γ γ' i) ^ 2 = ∫ μ, (γ.1 μ - γ'.1 μ : ℝ) ^ 2 ∂B.m := by

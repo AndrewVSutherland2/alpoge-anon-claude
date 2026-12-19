@@ -106,8 +106,8 @@ theorem neZeroValuationCondition : ArithmeticSubmoduleMatrixCondition_35 := by
   intro hI L _ _ _ ι _ Φ w q N hq
   classical
   obtain ⟨M, hM⟩ := existsAsIdeal w hq.1.ne_zero (N : ℤ)
-  let ValuationCondition : (L ≃ₐ[ℚ] L) → Prop := fun γ => ∃ d : L ≃ₐ[ℚ] L, DifferentiableOnIccCondition w d ∧ d (Φ.ρ Φ.i₀) = γ (Φ.ρ Φ.i₀)
-  have hValuationIff : ∀ γ γ', idealInProof_48 w γ' = idealInProof_48 w γ → ValuationCondition γ' → ValuationCondition γ := by
+  let argumentInProof_520 : (L ≃ₐ[ℚ] L) → Prop := fun γ => ∃ d : L ≃ₐ[ℚ] L, DifferentiableOnIccCondition w d ∧ d (Φ.ρ Φ.i₀) = γ (Φ.ρ Φ.i₀)
+  have hValuationIff : ∀ γ γ', idealInProof_48 w γ' = idealInProof_48 w γ → argumentInProof_520 γ' → argumentInProof_520 γ := by
     rintro γ γ' hP ⟨d, hd, hNormBound_5⟩
     have hδ : idealInProof_48 w (γ'.symm.trans γ) = w.asIdeal := by
       ext x
@@ -124,15 +124,15 @@ theorem neZeroValuationCondition : ArithmeticSubmoduleMatrixCondition_35 := by
     obtain ⟨γ, _, rfl⟩ := Finset.mem_image.mp hP
     exact primeIdeal w γ
   obtain ⟨e, he⟩ := IsDedekindDomain.exists_forall_sub_mem_ideal (s := S) id (fun _ => M) hSprime
-    (fun _ _ _ _ h => h) (fun P => if ∃ γ, ValuationCondition γ ∧ idealInProof_48 w γ = P.1 then 1 else 0)
+    (fun _ _ _ _ h => h) (fun P => if ∃ γ, argumentInProof_520 γ ∧ idealInProof_48 w γ = P.1 then 1 else 0)
   have hmem : ∀ γ, idealInProof_48 w γ ∈ S := fun γ => Finset.mem_image_of_mem _ (Finset.mem_univ γ)
-  have hgood : ∀ γ, ValuationCondition γ → RingOfIntegers.mapAlgEquiv γ e - 1 ∈ w.asIdeal ^ M := by
+  have hgood : ∀ γ, argumentInProof_520 γ → RingOfIntegers.mapAlgEquiv γ e - 1 ∈ w.asIdeal ^ M := by
     intro γ hγ
     have h1 := he (idealInProof_48 w γ) (hmem γ)
     rw [if_pos ⟨γ, hγ, rfl⟩] at h1
     have h2 := ringOfIntegersMemAsIdeal_2 h1
     rwa [map_sub, map_one] at h2
-  have hUnivGtGood : ∀ γ, ¬ ValuationCondition γ → RingOfIntegers.mapAlgEquiv γ e ∈ w.asIdeal ^ M := by
+  have hUnivGtGood : ∀ γ, ¬ argumentInProof_520 γ → RingOfIntegers.mapAlgEquiv γ e ∈ w.asIdeal ^ M := by
     intro γ hγ
     have h1 := he (idealInProof_48 w γ) (hmem γ)
     rw [if_neg (fun ⟨γ', hγ', hP⟩ => hγ (hValuationIff γ γ' hP hγ')), sub_zero] at h1

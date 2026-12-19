@@ -213,9 +213,9 @@ theorem yMembershipSubringMatrix {c c' : EtaleCoordinates e.w C e.s 3} (m : c �
   have o := Nat.coprime_one_left p
   have l : 3 ∣ 3 * 1 * d ^ 2 := ⟨d ^ 2, by ring⟩
   have t := adjoinIff y
-  obtain ⟨a, measureInProof_2, ξ, φ, g, ⟨F, u⟩, rfl, w⟩ := e.matrixInProof_50.subringEqOver 1 d α y c' m' x' E' o cd hk X h'
-  obtain ⟨b, submoduleInProof_8, finiteIndexInProof, φ', g', ⟨F', u'⟩, rfl, w'⟩ := e.matrixInProof_50.subringEqOver 1 d 1 y c m x E o cd (mulOneMatrix hk.1) X (t.symm ▸ h)
-  obtain ⟨f, -, ψ, ψ', j, j', ζ, v, v', rfl, rfl, F'', u''⟩ := e.matrixInProof_50.meet _ a measureInProof_2 b submoduleInProof_8 ξ finiteIndexInProof y F F' u u'
+  obtain ⟨a, argumentInProof_487, ξ, φ, g, ⟨F, u⟩, rfl, w⟩ := e.matrixInProof_50.subringEqOver 1 d α y c' m' x' E' o cd hk X h'
+  obtain ⟨b, argumentInProof_510, finiteIndexInProof, φ', g', ⟨F', u'⟩, rfl, w'⟩ := e.matrixInProof_50.subringEqOver 1 d 1 y c m x E o cd (mulOneMatrix hk.1) X (t.symm ▸ h)
+  obtain ⟨f, -, ψ, ψ', j, j', ζ, v, v', rfl, rfl, F'', u''⟩ := e.matrixInProof_50.meet _ a argumentInProof_487 b argumentInProof_510 ξ finiteIndexInProof y F F' u u'
   have A := eIdentityCastOne h3 l l v u'' (t.symm ▸ u)
   have B := eIdentityCastOne h3 l l v' u'' (t.symm ▸ u')
   have B' := eIdentityCastOne h3 l dvd_rfl w' u' (t.symm ▸ h)

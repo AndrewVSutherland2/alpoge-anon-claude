@@ -110,11 +110,11 @@ theorem existsLam {p : ℕ} [Fact p.Prime] [NeZero p] {W : ResidueGaussianGeomet
     {Λ : Finset ℝ} {𝒥 : ExpSymSubmoduleValuationSubringData W n η Λ} (h : LamSubmoduleCondition 𝒥) (hη : 0 ≤ η) (ne : Λ.Nonempty)
     (sub : ∀ l ∈ Λ, window η l ⊆ windowRange p) (card : Λ.card * windowMass η ≤ 2) {lam : ℝ≥0}
     (hl : ∀ l ∈ Λ, hiEnd η l ≤ lam) : ∃ ζ', PrimeNeZeroLamSideData η Λ lam ζ' (tendstoGtElimDistinct 𝒥) := by
-  obtain ⟨ζ, zeta, exact, isOpenMemTarget⟩ := h ne sub lam hl
+  obtain ⟨ζ, zeta, exact, argumentInProof_479⟩ := h ne sub lam hl
   refine ⟨ζ, zeta, exact, fun E a hE => ?_⟩
   refine (pow_le_pow_iff_left₀ dist_nonneg (by positivity) two_ne_zero).1 ?_
   rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
-  calc _ ≤ _ := isOpenMemTarget E a hE
+  calc _ ≤ _ := argumentInProof_479 E a hE
     _ ≤ n * (∑ q, (a q : ℝ)) ^ 2 * ((η * lam) ^ 2 * 2) := by gcongr
     _ = _ := by ring
 

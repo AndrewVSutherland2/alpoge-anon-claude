@@ -30,8 +30,8 @@ theorem cBound_2 (x : ℕ → submonoidEnd_2 Λ M) (y : submonoidEnd_2 Λ M) (c 
     (hc : ∀ i, ringHomEqSupport (x i) ≤ c) : ringHomEqSupport y ≤ c := BiSupAddNonemptyIoiTheory.cBound_2 x y c h hc
 theorem genEqAeval (x : submonoidEnd_2 Λ M) (h : ringHomEqSupport x ≠ ∞) {ε : ℝ} (hε : 0 < ε) (f₀ : ℕ) :
     ∃ f ≥ f₀, ∃ 𝔟, CondSuccCondition Λ x.1 f 𝔟 ε ∧ 𝔟.degree / Λ.Q f ≤ (ringHomEqSupport x).toReal + ε := by
-  obtain ⟨f, hf, 𝔟, hb, isOpenMemTarget, deg⟩ := ((eventually_ge_atTop f₀).and (BiSupAddNonemptyIoiTheory.genEqAeval x h hε)).exists
-  exact ⟨f, hf, 𝔟, (BiSupAddNonemptyIoiTheory.genIff hb).2 isOpenMemTarget, deg⟩
+  obtain ⟨f, hf, 𝔟, hb, argumentInProof_479, deg⟩ := ((eventually_ge_atTop f₀).and (BiSupAddNonemptyIoiTheory.genEqAeval x h hε)).exists
+  exact ⟨f, hf, 𝔟, (BiSupAddNonemptyIoiTheory.genIff hb).2 argumentInProof_479, deg⟩
 theorem addBound_63 (x y : submonoidEnd_2 Λ M) : ringHomEqSupport (x ⊔ y) + ringHomEqSupport (x ⊓ y) ≤ ringHomEqSupport x + ringHomEqSupport y := BiSupAddNonemptyIoiTheory.addBound_63 x y
 theorem drop (x y : submonoidEnd_2 (Frobenius.identity K) M) (T : Finset (OnePoint K)) :
     ringHomEqSupport (x ⊔ y) + ringHomEqSupport (x ⊓ y) + ∑ s ∈ T, ENNReal.ofReal (val (x.1 s ⊓ y.1 s) - val (x ⊓ y)) ≤ ringHomEqSupport x + ringHomEqSupport y :=

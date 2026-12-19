@@ -271,9 +271,9 @@ theorem subfieldInProof_3.topInProof_2 (hΦ : subfieldInProof_3 O η' l' u Φ) :
   have p₁ := exactsConst (η := η) (l := l) (j := j) (ϱ := hiEndNNReal η' l') (unfoldFunProp (p := p) η' l')
   have p₂ := exactsConst (η := η) (l := l) (j := j) (ϱ := hiEndNNReal η' l') (IsBoundedWeight.const (p := p) 0)
   have g₀ := generalPositionSubmoduleZMod (p := p) (j := j) zero_ne_one
-  have isOpenMemTarget : IsAsymptotic Ξ Φ (submoduleZMod_27 D η l j η' l') := (R.two 0 two_pos 1 one_lt_two zero_ne_one _ _ hΦ.on
+  have argumentInProof_479 : IsAsymptotic Ξ Φ (submoduleZMod_27 D η l j η' l') := (R.two 0 two_pos 1 one_lt_two zero_ne_one _ _ hΦ.on
     (g₀.renamingZIdentity (submoduleMatrix_18 (spanRange_5 p₁).eqv (spanRange_5 p₂).eqv g₀.valuationIdentity_2))).trans hΦ.isOpenMemTarget
-  simpa using isOpenMemTarget.topInProof_2 R.topInProof ((evalIffSmul R.topInProof).box _ (R.submoduleZMod_35 D p₁ two_pos) _
+  simpa using argumentInProof_479.topInProof_2 R.topInProof ((evalIffSmul R.topInProof).box _ (R.submoduleZMod_35 D p₁ two_pos) _
       (R.submoduleZMod_35 D p₂ one_lt_two))
     (matrixCondition_12 (spanRange_5 p₁) (spanRange_5 p₂) g₀.valuationIdentity_2) R.inv 0
 
@@ -364,7 +364,7 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O η' l' u Φ) : IsF
     simpa using (congrFun e (γ.1 ω)).symm
   have k₀ := keep hγ
   have k₁ := keep (Renaming.zIdentity_2 hI signIdentity.symm minSqrt.mvPolynomialEqZero)
-  have evalEqFderiv := subgroupPowBoundEq (g := subgroupZMod_13 p j i) (by omega) c₂ c₃ c₄
+  have argumentInProof_463 := subgroupPowBoundEq (g := subgroupZMod_13 p j i) (by omega) c₂ c₃ c₄
   have cov' := subgroupPowBoundEq (g := subgroupZMod_7 p j i * subgroupZMod_13 p j i) (m := 2 * i + 2) (m' := 2 * i + 3) (by omega)
     (by rw [finrankIdentityIdentity, c₂]; exact a₂ 0 (by omega) (by omega))
         (by rw [finrankIdentityIdentity, c₃]; exact a₂ 1 (by omega) (by omega))
@@ -374,7 +374,7 @@ theorem subfieldInProof_3.aevalEqU (hΦ : subfieldInProof_3 O η' l' u Φ) : IsF
   rw [c₀, c₁] at is
   rw [finrankIdentityIdentity, finrankIdentityIdentity, c₀, c₁, ← column, ← column, a₀, a₁, evenForm, evenForm, formEqSym, formEqSym] at is'
   have on : RenamingDisjointCondition (flatInProof p j (2 * i + 2) (2 * i + 3)) (stableGLToRenaming _ evenEmbedding (subgroupZMod_13 p j i) • Φ) :=
-    subringIff.1 ((RenamedBlock.subringIff_2 (is.symm.trans minSqrt.is) evalEqFderiv _).1 (hΦ.move h hG _).2.2)
+    subringIff.1 ((RenamedBlock.subringIff_2 (is.symm.trans minSqrt.is) argumentInProof_463 _).1 (hΦ.move h hG _).2.2)
   have fixed : γ • stableGLToRenaming _ evenEmbedding (subgroupZMod_7 p j i * subgroupZMod_13 p j i) • Φ = stableGLToRenaming _ evenEmbedding (subgroupZMod_7 p j i * subgroupZMod_13 p j i) • Φ :=
     yIdentity_8 (hΦ.move h hG _).2.2 (fun ω => is' ▸ Prod.ext
         (congrArg₂ (· + ·) (congrArg Prod.fst (k₀ ω)) (congrArg Prod.fst (k₁ ω)))

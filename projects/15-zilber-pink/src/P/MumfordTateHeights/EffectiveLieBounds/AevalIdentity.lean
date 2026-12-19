@@ -36,8 +36,8 @@ theorem aevalIdentity_28 : EffectiveLieBounds.ExtSubmoduleFieldCondition_4 := by
   obtain ⟨c₁, b₁⟩ := ((((EffectiveLieBounds.PrImpl.const (2 * M)).mul (EffectiveLieBounds.PrImpl.idImpl.pow 2)).add EffectiveLieBounds.PrImpl.starIdentity).pow c).add
     (((EffectiveLieBounds.PrImpl.const (c * (r ^ 2 + 1))).mul (EffectiveLieBounds.PrImpl.const (C + 1 + Fintype.card (elimAddCases g r M)))).add
       ((EffectiveLieBounds.PrImpl.starIdentity.mul EffectiveLieBounds.PrImpl.idImpl).pow (Fintype.card (idealMvPowerSeries_2 g))))
-  refine ⟨c₁, fun T k α D mulIdentity_5 natDegreeEqEval ⟨D0Impl, A, hA⟩ => ?_⟩
-  obtain ⟨γ, hγ, b, s, hs, rfl⟩ := (((E.matrixIdentity_5.2.1 g r).1 ℚ).1 α).1 natDegreeEqEval
+  refine ⟨c₁, fun T k α D mulIdentity_5 argumentInProof_493 ⟨D0Impl, A, hA⟩ => ?_⟩
+  obtain ⟨γ, hγ, b, s, hs, rfl⟩ := (((E.matrixIdentity_5.2.1 g r).1 ℚ).1 α).1 argumentInProof_493
   have hT := mulIdentity_5.1
   have hτ : rankLeMinpoly T ∈ pNeEval g := hT.2
   obtain ⟨eT, hTMembership, -⟩ := (E.matrixIdentity_5.2.2.1 g r).1 T hT

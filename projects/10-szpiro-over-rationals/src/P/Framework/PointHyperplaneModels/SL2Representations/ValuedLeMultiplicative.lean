@@ -53,7 +53,7 @@ include hr
 theorem eventuallyGeMemNhdsGt (s : OnePoint K) : L2Filtration.FilterDistCondition 𝒰 fun i => (S i).T s := fun ε hε => by
   obtain ⟨A, hA⟩ := ((L2Filtration.tendstoGtDist_2 (L s)).eventually (ge_mem_nhds (half_pos hε))).exists
   refine ⟨A + ρ, .of_forall fun i => ?_⟩
-  obtain ⟨y, hy, isOpenMemTarget⟩ := (S i).tail s A
+  obtain ⟨y, hy, argumentInProof_479⟩ := (S i).tail s A
   have := L2Filtration.distBound_53 (x := (S i).T s) (R := A + ρ) (hy.mono (by push_cast; linarith [hr i]))
   linarith
 

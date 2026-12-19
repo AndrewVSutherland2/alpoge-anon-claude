@@ -42,10 +42,10 @@ instance (x x' : PartitionPath MixedAlphabetIndex) : IsProbabilityMeasure (L2Fil
 
 theorem moveIdentity_30 (hx : x.IsFinitelySupportedFiltration) (hx' : x'.IsFinitelySupportedFiltration) (g : renamingGroup MixedAlphabetIndex) :
     L2Filtration.jointRankMeasure (P.F (x.move g.1)) (P.F (x'.move g.1)) = L2Filtration.jointRankMeasure (P.F x) (P.F x') := by
-  obtain ⟨act, logLeNatAbs, step⟩ := P.rep.subEqApp aevalIffImpMap P.model P.gen
+  obtain ⟨act, argumentInProof_481, step⟩ := P.rep.subEqApp aevalIffImpMap P.model P.gen
   refine L2Filtration.measureIdentity _ _ fun a b => ?_
   rw [L2Filtration.jointRankMeasure_Ici_prod_Ici, ← step g x a hx, ← step g x' b hx']
-  exact (logLeNatAbs g Unit _).symm.trans (congrArg FiniteMassSubmoduleSystem.rank ((act.hom g).appIdentity _ _))
+  exact (argumentInProof_481 g Unit _).symm.trans (congrArg FiniteMassSubmoduleSystem.rank ((act.hom g).appIdentity _ _))
 
 theorem evalIffIdentity_21 (hx : x.IsFiltrationOn I) (hx' : x'.IsFiltrationOn I) (c : ℕ) {w : ℝ} (hw : 0 < w) :
     L2Filtration.jointRankMeasure (P.F ((x.mvPolynomialIffAeval_2 c).dilate w)) (P.F ((x'.mvPolynomialIffAeval_2 c).dilate w)) =

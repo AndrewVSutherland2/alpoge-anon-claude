@@ -32,8 +32,8 @@ theorem tendstoBound_2 {d : ℕ} (h : N ≤ low p m d) : ∃ (g : stableGLModPow
     stableGL.ActsBelow g d ∧ stableGL.ActsBelow g⁻¹ d ∧ (∀ l, j l ≤ m + 1) ∧ N = wittVector_3 g j := by
   refine (relationReflTransGen_3 (lowInProof d) h).head_induction_on ⟨1, fun _ => m + 1, submoduleEqElim d,
     subalgebraInProof_39 (submoduleEqElim d), fun _ => le_rfl, lowEqAdd d⟩ ?_
-  rintro K _ evalEqFderiv - ⟨g, j, hg, -, hj, rfl⟩
-  obtain ⟨k, l₀, hk, -, -, rfl⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj evalEqFderiv
+  rintro K _ argumentInProof_463 - ⟨g, j, hg, -, hj, rfl⟩
+  obtain ⟨k, l₀, hk, -, -, rfl⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj argumentInProof_463
   exact ⟨g * k, _, subalgebraInProof_30 hg hk, subalgebraInProof_39 (subalgebraInProof_30 hg hk), updateLeAdd hj l₀, rfl⟩
 
 theorem ModulesCondition.fEqCoeff (h : ModulesCondition N) : ∃ g, ArithmeticCondition g N := by
@@ -54,11 +54,11 @@ theorem chainClear (hN : N.FG) (le : N₀ ≤ N) {P : subringInProof_5 p m → P
       P (wittVector_3 g (Function.update j l (j l + 1)))) : P N := by
   obtain ⟨d, hd⟩ := lowIff.1 hN
   refine ((relationReflTransGen_3 hN le).rec (motive := fun K _ => K ≤ N → N₀ ≤ K ∧ P K)
-    (fun _ => ⟨le_rfl, h₀⟩) (fun _ evalEqFderiv ih hK' => ?_) le_rfl).2
-  obtain ⟨hLe_70, hP⟩ := ih (evalEqFderiv.le.trans hK')
+    (fun _ => ⟨le_rfl, h₀⟩) (fun _ argumentInProof_463 ih hK' => ?_) le_rfl).2
+  obtain ⟨hLe_70, hP⟩ := ih (argumentInProof_463.le.trans hK')
   obtain ⟨g, j, -, -, hj, rfl⟩ := tendstoBound_2 (hK'.trans hd)
-  obtain ⟨k, l₀, -, pos, e, rfl⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj evalEqFderiv
+  obtain ⟨k, l₀, -, pos, e, rfl⟩ := ValuationSubringMatrixCondition.subgroupEqWittVector hj argumentInProof_463
   have := step (g * k) d _ l₀ (updateLeAdd hj l₀) (by have := hj l₀; simp; omega) hLe_70 hP
-  exact ⟨hLe_70.trans evalEqFderiv.le, e ▸ by simpa [Nat.sub_add_cancel pos] using this⟩
+  exact ⟨hLe_70.trans argumentInProof_463.le, e ▸ by simpa [Nat.sub_add_cancel pos] using this⟩
 
 end ArithmeticProofFramework.PrimePowerModules

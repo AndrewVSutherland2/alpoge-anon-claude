@@ -109,8 +109,8 @@ theorem existsSubmodule_33 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   obtain ⟨K, _, hK⟩ : ∃ K ≤ submoduleInProof_30, ∀ i j k, (D.L.c i j k).natAbs ≤ K := ⟨_, le_rfl, hK⟩
   generalize hm : (D.n + 1) * (D.n + 1) = m
   generalize hZImpl : 2 * (D.n ^ 7 * K * C + 1) = Z
-  refine ⟨(Z + 4 * m) * m, by subst hm hZImpl; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun 𝔱 x δ N o ce h totalDegreeIffEval fx => ?_⟩
-  obtain ⟨d₁, b₁, ddImpl⟩ := den o h totalDegreeIffEval fx
+  refine ⟨(Z + 4 * m) * m, by subst hm hZImpl; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun 𝔱 x δ N o ce h argumentInProof_518 fx => ?_⟩
+  obtain ⟨d₁, b₁, ddImpl⟩ := den o h argumentInProof_518 fx
   obtain ⟨γ, hγ, r⟩ := R x o.1
   have auImpl := ((canonicalHeights D 3).1 γ).1 hγ |>.1
   have finrankEqProd := (TorCondition.algebraicIndependentEqZero canonicalHeights injMatrix auImpl (submoduleSpanInduction o)).1

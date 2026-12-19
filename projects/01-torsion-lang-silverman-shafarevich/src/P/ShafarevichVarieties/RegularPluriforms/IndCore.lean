@@ -25,12 +25,12 @@ theorem generalTypeAdjoin [CharZero K] [Algebra K Ω] [Algebra K R] [Algebra Ω 
   exact o.sub K Ω R' R ⟨j, valuationEqMatrix.1⟩ h f ⟨fun a => isAlgebraic_algebraMap (⟨a, valuationEqMatrix.2.1.ge mem_top⟩ : adjoin Ω (range j))⟩
 
 theorem exists_specialization (sp : Spec) [CharZero E] [IsAlgClosed E] [Algebra E Ω] [Algebra E R₀] [Algebra Ω R'] {j : R₀ →+* R'} (fg : UniformBounds.IntermediateFieldCharZeroCondition E R₀)
-    (valuationEqMatrix : AlgebraMapIntermediateFieldCondition (algebraMap E Ω) j) {G : J → AddSubmonoidSubmoduleCarrier N Ω} (evalEqZero_3 : IsHomogeneousGenCondition n d 0 0 G) {x : Fin N → R'} {l : Fin N} (xl : x l = 1)
+    (valuationEqMatrix : AlgebraMapIntermediateFieldCondition (algebraMap E Ω) j) {G : J → AddSubmonoidSubmoduleCarrier N Ω} (argumentInProof_464 : IsHomogeneousGenCondition n d 0 0 G) {x : Fin N → R'} {l : Fin N} (xl : x l = 1)
     (top : adjoin Ω (range x) = ⊤) (on : ∀ i, aeval x (G i) = 0) : ∃ T : Set Ω, T.Finite ∧ ∀ (B : Subalgebra E Ω) (G₀ : J → AddSubmonoidSubmoduleCarrier N B),
       T ⊆ B → toAffinePoint (B.val : B →+* Ω) G₀ = G → ∀ σ : B →ₐ[E] E, ∃ x' : Fin N → R₀,
         IsHomogeneousGenCondition n d 0 0 (toAffinePoint (σ : B →+* E) G₀) ∧ DistCondition_3 (toAffinePoint (σ : B →+* E) G₀) x' := by
   obtain ⟨T₁, f1, h1⟩ := sp E Ω R₀ R' j fg valuationEqMatrix (Fin N) Unit x (fun _ => univ) fun _ => image_univ.symm ▸ top
-  obtain ⟨T₂, f2, h2⟩ := o.hMap_13 N n d 0 0 Ω J G evalEqZero_3
+  obtain ⟨T₂, f2, h2⟩ := o.hMap_13 N n d 0 0 Ω J G argumentInProof_464
   refine ⟨T₁ ∪ T₂, f1.union f2, ?_⟩
   rintro B G₀ h rfl σ
   obtain ⟨x', a, b⟩ := h1 B σ (subset_union_left.trans h)
@@ -48,7 +48,7 @@ theorem rangeEqIdeal (eeImpl : ProjectiveVarietiesCondition_10) (sp : Spec) (com
     [CharZero K] [CharZero Ω] [Algebra K Ω] [IsAlgClosure K Ω] [Algebra K R] [Algebra Ω R'] [Finite ι] [inst : Algebra ℚ Ω]
     (ld : ∀ (O : ValuationSubring Ω) (y : Ω), Over ℚ O → ∃ (q : ℕ) (z : Fin q → K) (c : Fin q → Ω), (∀ i, z i ≠ 0 ∧ c i ∈ O) ∧
       ∀ D : Derivation ℚ Ω Ω, D y / y = ∑ i, c i * (D (algebraMap K Ω (z i)) / algebraMap K Ω (z i)))
-    {y : ι → K} {G : J → AddSubmonoidSubmoduleCarrier N K} {x : Fin N → R} {j : R →+* R'} (top : adjoin ℚ (range y) = ⊤) (evalEqZero_3 : IsHomogeneousGenCondition n d 0 0 G) (pt : DistCondition_3 G x)
+    {y : ι → K} {G : J → AddSubmonoidSubmoduleCarrier N K} {x : Fin N → R} {j : R →+* R'} (top : adjoin ℚ (range y) = ⊤) (argumentInProof_464 : IsHomogeneousGenCondition n d 0 0 G) (pt : DistCondition_3 G x)
     (tr : Algebra.trdeg K R = n) (g : GT.GeneralType K R) (valuationEqMatrix : AlgebraMapIntermediateFieldCondition (algebraMap K Ω) j) {τ : Fin p → K} (p0 : 0 < p)
     (ind : AlgebraicIndependent ℚ τ) (differentiableOnGtEval : AdjoinRangeCondition_4 n R' (algebraMap K Ω ∘ τ)) (le : ProjectiveVarietiesCondition_8 n p Ω R') :
     ∃ (m : ℕ) (π : (Fin m → Fin p) → Ω), π ≠ 0 ∧ ∀ O : ValuationSubring Ω, Over ℚ (O.comap (algebraMap K Ω)) →
@@ -61,9 +61,9 @@ theorem rangeEqIdeal (eeImpl : ProjectiveVarietiesCondition_10) (sp : Spec) (com
   have t1 := genIdentity valuationEqMatrix.1 valuationEqMatrix.2.1 (CardCondition_7.idealEqLog n0 pt.2)
   have lamGt_3 := valuationEqMatrix.2.2.trans tr
   obtain ⟨R₀, _, _, j₀, fg, hLamGt_3, -, g₀⟩ := morSubalgebraEndGt n p E Ω R' τ' lamGt_3 (hPowIdentity_20.symm ▸ differentiableOnGtEval)
-  obtain ⟨T₁, f1, h1⟩ := exists_specialization o sp fg hLamGt_3 (up o (algebraMap K Ω) evalEqZero_3) (l := l₀) ((congrArg j (inv_mul_cancel₀ n0)).trans (map_one j)) t1
+  obtain ⟨T₁, f1, h1⟩ := exists_specialization o sp fg hLamGt_3 (up o (algebraMap K Ω) argumentInProof_464) (l := l₀) ((congrArg j (inv_mul_cancel₀ n0)).trans (map_one j)) t1
     fun i => by
-      have := congrArg j ((CardCondition_7.submoduleMemSubring (evalEqZero_3.1 i) (x l₀)⁻¹ x).trans (mul_eq_zero_of_right _ (show aeval x (G i) = 0 from pt.1.2 (G i) (Ideal.subset_span ⟨i, rfl⟩))))
+      have := congrArg j ((CardCondition_7.submoduleMemSubring (argumentInProof_464.1 i) (x l₀)⁻¹ x).trans (mul_eq_zero_of_right _ (show aeval x (G i) = 0 from pt.1.2 (G i) (Ideal.subset_span ⟨i, rfl⟩))))
       rw [map_zero, aeval_def, eval₂_comp_left, show j.comp (algebraMap K R) = (algebraMap Ω R').comp (algebraMap K Ω) from
         RingHom.ext valuationEqMatrix.1] at this
       exact (eval₂_map (algebraMap K Ω) _ (algebraMap Ω R') (G i)).trans this
@@ -80,7 +80,7 @@ theorem rangeEqIdeal (eeImpl : ProjectiveVarietiesCondition_10) (sp : Spec) (com
   replace hG : toAffinePoint (B.val : B →+* Ω) G₀ = toAffinePoint (algebraMap K Ω) G := _root_.funext hG
   obtain ⟨s, hs⟩ : ∃ s : ∀ l, T l → B, ∀ l c, (s l c : Ω) = algebraMap K Ω c :=
     ⟨fun l c => ⟨_, hB (.inr ⟨c, .inr (mem_iUnion.2 ⟨l, c.2⟩), rfl⟩)⟩, fun _ _ => rfl⟩
-  choose q P A z D hA evalEqFderiv using fun l => gc ℚ K (T l) (submoduleInProof_51 l) (aevalIff_5 l)
+  choose q P A z D hA argumentInProof_463 using fun l => gc ℚ K (T l) (submoduleInProof_51 l) (aevalIff_5 l)
   choose D' hD using fun l ν b => ((o.smoothHypersurfaces ℚ Ω).2.2 K).1 (D l ν b)
   choose r φ hφ using fun l ν =>
     haveI := mvPolynomialEqEval (aevalIff_5 l) (hA l ν).2.1
@@ -103,9 +103,9 @@ theorem rangeEqIdeal (eeImpl : ProjectiveVarietiesCondition_10) (sp : Spec) (com
     exact h a
   refine ⟨m, π, argumentInProof_406, fun O hO => ?_⟩
   by_cases h : (∀ i, y i ∈ O.comap (algebraMap K Ω)) ∧ SubtypeCondition (N - (n + 1)) (O.comap (algebraMap K Ω)) G
-  · obtain ⟨k1Impl, l, k2Impl⟩ := (e.good K _ G evalEqZero_3.1).1 h.2
+  · obtain ⟨k1Impl, l, k2Impl⟩ := (e.good K _ G argumentInProof_464.1).1 h.2
     obtain ⟨k2Impl, k3, k4⟩ := matrixCondition_9.valuationIff_5.1 k2Impl
-    obtain ⟨ν, hν⟩ := evalEqFderiv l _ hO ((hT l).le.trans (union_subset (pair_subset k3 k4) (union_subset (range_subset_iff.2 h.1) (c2 _ k1Impl))))
+    obtain ⟨ν, hν⟩ := argumentInProof_463 l _ hO ((hT l).le.trans (union_subset (pair_subset k3 k4) (union_subset (range_subset_iff.2 h.1) (c2 _ k1Impl))))
     obtain ⟨-, -, a1, a2⟩ := hA l ν
     refine topIdentity_2 K Ω p m _ O _ τ π _ _ ind a1 (fun i => ⟨fun _ => matrixCondition_9.valuationIff_5.2 ⟨a1.tb.1.ne_zero i, hν (a2 i).1, hν (a2 i).2.1⟩, hν (a2 i).1⟩)
       fun i I => hφ l ν _ (fun O₂ u b1Impl b2Impl => ?_) O (image_subset_iff.2 hν)
@@ -144,7 +144,7 @@ theorem rangeEqIdeal (eeImpl : ProjectiveVarietiesCondition_10) (sp : Spec) (com
 end derivativeEqSubmodule
 
 theorem specInProof_12 : RingsProductRootAdaptData → ProjectiveVarietiesCondition_10 → Spec → IsAlgebraicCondition → CharZeroTrdegCondition_2 → MvPolynomialEvalCondition_18 → CharZeroIsAlgClosedCondition_49 → SubalgebraIsFractionRingCondition → CharZeroAdjoinCondition_4 → CharZeroValuationSubringCondition_6 → CharZeroAlgebraicClosureCondition_2 := by
-  intro o eeImpl sp comapInProof morSubalgebraEndGt finsuppAntidiagIffDegree ci pu gc topIdentity_2 N n d K R R' J ι _ _ _ _ _ _ _ _ y G x j top evalEqZero_3 pt tr ge g valuationEqMatrix
+  intro o eeImpl sp comapInProof morSubalgebraEndGt finsuppAntidiagIffDegree ci pu gc topIdentity_2 N n d K R R' J ι _ _ _ _ _ _ _ _ y G x j top argumentInProof_464 pt tr ge g valuationEqMatrix
   obtain ⟨p, τ, ind, differentiableOnGtEval, le⟩ := finsuppAntidiagIffDegree n K R R' j (CardCondition_7.intermediateFieldEqTop_2 pt.2) ge tr valuationEqMatrix
   rcases Nat.eq_zero_or_pos p with rfl | p0
   · refine ⟨0, 0, τ, fun _ => 1, ind, fun z => one_ne_zero (congrFun z Fin.elim0), differentiableOnGtEval, fun O _ =>
@@ -154,7 +154,7 @@ theorem specInProof_12 : RingsProductRootAdaptData → ProjectiveVarietiesCondit
     unfold singleIdentity_2
     exact sum_mem fun _ _ => mul_mem O.one_mem (prod_mem fun t _ => t.elim0)
   obtain ⟨m, π, argumentInProof_406, h⟩ := derivativeEqSubmodule.rangeEqIdeal o eeImpl sp comapInProof morSubalgebraEndGt ci pu gc topIdentity_2 (inst := AlgebraicClosure.instAlgebra K) (o.smoothHypersurfaces_6 ℚ K)
-    top evalEqZero_3 pt tr g valuationEqMatrix p0 ind differentiableOnGtEval le
+    top argumentInProof_464 pt tr g valuationEqMatrix p0 ind differentiableOnGtEval le
   obtain ⟨r, f, pairIdentity, hn⟩ := o.hMap_71 ℚ K p m τ π argumentInProof_406
   refine ⟨p, r, τ, f, ind, pairIdentity, differentiableOnGtEval, fun O pMemIdeal => hn O _ ?_⟩
   rintro O' rfl

@@ -187,12 +187,12 @@ theorem sumMembership_8 {C : Finset (OnePoint (ZMod p))} {β : OnePoint (ZMod p)
     {z : OnePoint (ZMod p) → W.M.F}
     (hz : ∀ v ∈ C, RangeImageTopCondition d g (β v) (z v)) (s) : RangeImageTopCondition d g (∑ v ∈ C, β v) (fibZMod p C z s) := by
   obtain ⟨I, hI, hO⟩ := powNotMemI fun v hvImpl => (hz v hvImpl).1
-  have subMembership := cardIdentity_18 (s := s) evalIffSmul_3 (fun v hvImpl => uMembership_9 (hz v hvImpl).1 g)
+  have argumentInProof_508 := cardIdentity_18 (s := s) evalIffSmul_3 (fun v hvImpl => uMembership_9 (hz v hvImpl).1 g)
     (fun v => sumGt submoduleSubfieldZMod_4 g (β v)) (sumGt_3 submoduleSubfieldZMod_4 g C β)
   refine iffSubmoduleSizeRangeImage.2 ⟨⟨I, fun σ I' hσ hd => ?_, hO⟩,
     (cardIdentity_13 (submoduleSize_3 _) fun v hvImpl => (iffSubmoduleSizeRangeImage.1 (hz v hvImpl)).2.1).1, fun σ hσ => ?_⟩
   · rw [actSubmoduleGt]; exact memMapInvFunEq fun v hvImpl => hI v hvImpl σ I' hσ hd
-  · rw [← subMembership, actSubmoduleGt]
+  · rw [← argumentInProof_508, actSubmoduleGt]
     exact memMapInvFunEq fun v hvImpl => (iffSubmoduleSizeRangeImage.1 (hz v hvImpl)).2.2 σ hσ
 
 theorem offSubmoduleSize (h : SubmoduleDependsOnCondition p j u) : RangeImageTopCondition d g 0 u := by

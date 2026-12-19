@@ -520,16 +520,16 @@ theorem neZeroSubgroup : CorollariesCondition_357 := by
     convert this using 1
     simp
     ring
-  · let evalEqZero_3 : Q → ℍ → ℂ := fun q => if q = q0 then ⇑ModularForm.E₄ else ⇑G - ⇑G ∣[(4 : ℤ)] γ q
-    have hfam : ∏ q, evalEqZero_3 q ≠ 0 := by
+  · let argumentInProof_464 : Q → ℍ → ℂ := fun q => if q = q0 then ⇑ModularForm.E₄ else ⇑G - ⇑G ∣[(4 : ℤ)] γ q
+    have hfam : ∏ q, argumentInProof_464 q ≠ 0 := by
       rw [Ne, UpperHalfPlane.prod_eq_zero_iff (fun q _ => ?_)]
       · rintro ⟨q, -, hq⟩
         by_cases hq' : q = q0
-        · simp only [evalEqZero_3, hq', ↓reduceIte] at hq
+        · simp only [argumentInProof_464, hq', ↓reduceIte] at hq
           exact hMap_7 hq
-        · simp only [evalEqZero_3, hq', ↓reduceIte] at hq
+        · simp only [argumentInProof_464, hq', ↓reduceIte] at hq
           exact hstab q hq' (sub_eq_zero.mp hq).symm
-      · simp only [evalEqZero_3]
+      · simp only [argumentInProof_464]
         split_ifs
         · exact ModularForm.E₄.holo'
         · exact G.holo'.sub (G.holo'.slash _ _)
@@ -537,10 +537,10 @@ theorem neZeroSubgroup : CorollariesCondition_357 := by
     refine ⟨τ, ?_⟩
     rw [logHeightLeFinrank E InrGtCondition eisSummandInProof_6 τ]
     rw [Finset.prod_apply, ← Finset.mul_prod_erase _ _ (Finset.mem_univ q0)] at hτ
-    have h1 : evalEqZero_3 q0 τ = ModularForm.E₄ τ := by simp [evalEqZero_3]
-    have h2 : ∏ q ∈ Finset.univ.erase q0, evalEqZero_3 q τ = ∏ q' ∈ Finset.univ.erase q0,
+    have h1 : argumentInProof_464 q0 τ = ModularForm.E₄ τ := by simp [argumentInProof_464]
+    have h2 : ∏ q ∈ Finset.univ.erase q0, argumentInProof_464 q τ = ∏ q' ∈ Finset.univ.erase q0,
         (zMODEisensteinSeries M τ - (⇑G ∣[(4 : ℤ)] γ q') τ) :=
-      Finset.prod_congr rfl fun q hq => by simp [evalEqZero_3, Finset.ne_of_mem_erase hq]; rfl
+      Finset.prod_congr rfl fun q hq => by simp [argumentInProof_464, Finset.ne_of_mem_erase hq]; rfl
     rw [h1, h2] at hτ
     exact mul_ne_zero (pow_ne_zero _ (left_ne_zero_of_mul hτ)) hτ
   · rw [logHeightLeFinrank E InrGtCondition eisSummandInProof_6 τ, map_mul, logHeightLeFinrank h PB hMemInsertOfMemIdentity τ, MvPolynomial.eval_X]

@@ -74,7 +74,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
   obtain ⟨C, c, hC⟩ := hC g r M m lw
   obtain ⟨N₀, diag⟩ := nLeLieTCondition SubringSubtypeCondition l g r
   obtain ⟨c', 𝒯, valuationLtOne, -⟩ := lw.2.1 g (.inl rfl)
-  have submoduleInProof_8 := hM g r M c' 𝒯 valuationLtOne
+  have argumentInProof_510 := hM g r M c' 𝒯 valuationLtOne
   obtain ⟨n, hn⟩ : ∃ n, Fintype.card (toLexInProof g M × Finset (elimAddCases g r M) × elimAddCases g r M) = n := ⟨_, rfl⟩
   obtain ⟨q, hq⟩ : ∃ q, Fintype.card (elimAddCases g r M) = q := ⟨_, rfl⟩
   obtain ⟨e, he⟩ := (PbImpl.const (M + 1 + N₀)).add ((PbImpl.const (n + 1)).mul
@@ -98,8 +98,8 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
     fun h => submoduleInProof_279 (by positivity) fun O ⟨_, p, q⟩ => q.elim (· h) fun ⟨χ, x, _, t⟩ =>
       p.2 ⟨χ, x, fun S hS => by rw [(Submodule.mem_bot ℚ).1 hS]; simp [idealSpan_2], t⟩
   by_cases eq : rtImpl (OptimalSubvarieties.co M T') = rtImpl (OptimalSubvarieties.co M T)
-  · obtain ⟨x, hx⟩ := (submoduleInProof_8.off T hy.1).2 none
-    obtain ⟨γ, g1, g2⟩ := submoduleInProof_8.sep T hy.1 T' hy'.1 (simpAllOneNeZero (fun z => hx (congrFun z _)) eq)
+  · obtain ⟨x, hx⟩ := (argumentInProof_510.off T hy.1).2 none
+    obtain ⟨γ, g1, g2⟩ := argumentInProof_510.sep T hy.1 T' hy'.1 (simpAllOneNeZero (fun z => hx (congrFun z _)) eq)
     exact ⟨.inr (g2 ▸ diag 𝔲 γ _ (baseVarInProof_2 l g1) (by linarith) T hy.1), .inl (emp ⟨γ, g1, T, yMemSubmoduleSubmodule _ hy.1, g2⟩)⟩
   by_cases out : ∃ t, ThetaCaseWitness (M := M) 𝔲 (P ^ c) B T T' (.inl t)
   · obtain ⟨t, o⟩ := out
@@ -192,7 +192,7 @@ theorem uniformPointsAevalIff (SubringSubtypeCondition : DomIntegralIdentityFinF
     · rintro (_ | i) -
       exacts [(wt k).2.1 M M0, cls i]
     · rcases ((O.valuation_le_one_iff _).2 (natCast_mem O M)).eq_or_lt with v | v
-      · obtain ⟨i, hi⟩ := existsHaveIExistsMax M0 hy hy' ((submoduleInProof_8.off T' hy'.1).2 none) eq v h.1 h.2.1 h.2.2
+      · obtain ⟨i, hi⟩ := existsHaveIExistsMax M0 hy hy' ((argumentInProof_510.off T' hy'.1).2 none) eq v h.1 h.2.1 h.2.2
         exact ⟨some i, Finset.mem_univ _, hi⟩
       · exact ⟨none, Finset.mem_univ _, v⟩
     · simp only [Fintype.sum_option, Option.elim, Finset.sum_const, Finset.card_univ, hn, nsmul_eq_mul]

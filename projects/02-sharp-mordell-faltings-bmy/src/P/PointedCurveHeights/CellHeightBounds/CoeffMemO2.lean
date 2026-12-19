@@ -20,7 +20,7 @@ variable {L : Type} [Field L] (O : ValuationSubring L) {g : ℕ} (D : MvPolynomi
   (F : ℕ → MvPolynomial (Fin 2) L)
 
 set_option maxHeartbeats 800000 in
-theorem coeffMemO_9 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubringPolynomialCondition_3) (algebraicIndependentIdentity : valuationInProof) (hg : 0 < g)
+theorem coeffMemO_9 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubringPolynomialCondition_3) (argumentInProof_448 : valuationInProof) (hg : 0 < g)
     (hs : IsUnit (small g : O)) (hD : D.IsAdmissibleImpl)
     (hY : ∀ j ∈ Set.Icc (2 * g) (4 * g + 1), Y j ∈ (D.map O.subtype).ring ∧ CoeffCondition_2 j (Y j))
     (hF : ∀ j ∈ Set.Icc (2 * g) (4 * g),
@@ -29,7 +29,7 @@ theorem coeffMemO_9 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubri
     ∀ n, (Y (2 * g)).coeff n ∈ O := by
   classical
   set A := (D.map O.subtype).ring with hA
-  obtain ⟨V, red, hG1Impl, hG⟩ := algebraicIndependentIdentity L (FractionRing A) O g D hD
+  obtain ⟨V, red, hG1Impl, hG⟩ := argumentInProof_448 L (FractionRing A) O g D hD
   set ι : A →+* FractionRing A := algebraMap A (FractionRing A) with hι
   have hmapImpl : ∀ y ∈ D.ring, y.map O.subtype ∈ A := fun y hy =>
     ((cells.rootIff.genusInProof O g D hD).2.2.2.2.2.1 L O.subtype).2.2.2.1 y hy
@@ -507,14 +507,14 @@ theorem coeffMemO_9 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubri
   exact OrderTopAddEqRightOrderTopSingleTheory.polynomialAeval_7 hg _ hOrderDistinct (red z₀) hzmemImpl hVAddEqCard _ _ hm1.1 hm2Impl.1 hm1.2.1 hm2Impl.2.1
     ⟨colIdentityMemValuationSubring, IsNoetherianRingIsAlgebraicCondition, hQ1Impl, h1⟩ ⟨argumentInProof_136, valuationSubringInProof_4, hQ2Impl, h2⟩
 
-theorem coeffMemO_5 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubringPolynomialCondition_3) (algebraicIndependentIdentity : valuationInProof) (hg : 0 < g)
+theorem coeffMemO_5 (cells : TopIntSmulSubData) (maximalInProof : ValuationSubringPolynomialCondition_3) (argumentInProof_448 : valuationInProof) (hg : 0 < g)
     (hs : IsUnit (small g : O)) (hD : D.IsAdmissibleImpl)
     (hY : ∀ j ∈ Set.Icc (2 * g) (4 * g + 1), Y j ∈ (D.map O.subtype).ring ∧ CoeffCondition_2 j (Y j))
     (hF : ∀ j ∈ Set.Icc (2 * g) (4 * g),
       MvPolynomialAevalCondition_4 j (j + 1) (Y j) (Y (j + 1)) (F j) ∧ (∀ m, (F j).coeff m ∈ O) ∧
         ∀ m, m ≠ Finsupp.single 1 j → m ≠ Finsupp.single 0 (j + 1) → O.valuation ((F j).coeff m) < 1) :
     ∀ j ∈ Set.Icc (2 * g) (4 * g + 1), ∀ n, (Y j).coeff n ∈ O :=
-  CoeffSingleSameCMulEqSmulTheory.coeffMemO_2 O D Y F cells algebraicIndependentIdentity hg hD hY hF
-    (coeffMemO_9 O D Y F cells maximalInProof algebraicIndependentIdentity hg hs hD hY hF)
+  CoeffSingleSameCMulEqSmulTheory.coeffMemO_2 O D Y F cells argumentInProof_448 hg hD hY hF
+    (coeffMemO_9 O D Y F cells maximalInProof argumentInProof_448 hg hs hD hY hF)
 
 end Arithmetic.MilnorWood.PointedCurveNormalForms.CellHeightBounds.HxvalCoeffSingleSameTheory

@@ -144,12 +144,12 @@ lemma weierstrassPIdentity {m : ℕ} (h : ∀ a, zeroLocusGt a ∈ U → ∃ A, 
   ext i j
   simpa [derivationInProof] using congrArg (Rat.cast : ℚ → ℂ) (congrFun (congrFun (e a p) i) j)
 lemma mulEqSubringIdentity_2 (submoduleInProof_36 : AdelicGaloisAction.ValuationPrimesExpSymCondition) (t : D.valuationPrimes U y) {m : ℕ} (m0 : m ≠ 0) (h : ∀ a, zeroLocusGt a ∈ U → ∃ A, derivationInProof A = (m : ℚ) • ρ (zeroLocusGt a))
-    (measureInProof_2 : intermediateFieldMatrix C σ y y a) {u v} (mu : C.SrcTgtCoreConditionToRData σ y y u) (hb : ∀ j, coeffIffRange j b = SiegelModularVarieties.MumfordTateBounds.fractionRingAlgebraMap _ (v (l ^ j))) (elimMono : InsertUnionCondition U ρ u v) :
+    (argumentInProof_487 : intermediateFieldMatrix C σ y y a) {u v} (mu : C.SrcTgtCoreConditionToRData σ y y u) (hb : ∀ j, coeffIffRange j b = SiegelModularVarieties.MumfordTateBounds.fractionRingAlgebraMap _ (v (l ^ j))) (elimMono : InsertUnionCondition U ρ u v) :
     ∀ x ∈ integralBound U, b.map (padicAlgCl_2 P) * matrixInProof_30 ρ ℂ x = matrixInProof_30 ρ ℂ (a.map (padicAlgCl_2 P) *ᵥ x) * b.map (padicAlgCl_2 P) := fun x hx => by
   obtain ⟨B, b1Impl, b2Impl⟩ := weierstrassPIdentity h
   obtain ⟨d, d0, elimMono⟩ := elimMono
   refine smul_right_injective _ ((Nat.cast_ne_zero (R := ℂ)).2 m0) (show (m : ℂ) • _ = (m : ℂ) • _ from ?_)
-  rw [← mul_smul_comm, ← b2Impl x hx, ← smul_mul_assoc, ← b2Impl (a.map (padicAlgCl_2 P) *ᵥ x) (mvPolynomialIffMatrix P submoduleInProof_36 t measureInProof_2 hx)]
+  rw [← mul_smul_comm, ← b2Impl x hx, ← smul_mul_assoc, ← b2Impl (a.map (padicAlgCl_2 P) *ᵥ x) (mvPolynomialIffMatrix P submoduleInProof_36 t argumentInProof_487 hx)]
   refine (wMembership_6 (W := LinearMap.eqLocus (LinearMap.mulLeft ℂ (b.map (padicAlgCl_2 P)) ∘ₗ rangeInclusion ℂ B) (LinearMap.mulRight ℂ (b.map (padicAlgCl_2 P)) ∘ₗ
     rangeInclusion ℂ B ∘ₗ (a.map (padicAlgCl_2 P)).mulVecLin))).2 (fun x hx => ?_) hx
   have e : d • (b * rangeInclusion _ B (isIntegrallyClosedMvPolynomial _ x)) = d • (rangeInclusion _ B (a *ᵥ isIntegrallyClosedMvPolynomial _ x) * b) := (bIdentity_26 fun j => by
@@ -163,7 +163,7 @@ lemma mulEqSubringIdentity_2 (submoduleInProof_36 : AdelicGaloisAction.Valuation
     have r : ∀ x, coeffIffRange j (rangeInclusion _ B x) = rangeInclusion _ B (toZModPow (p := l) j ∘ x) := fun x => rangeInclusionIdentity_2 _ x
     have r' : ∀ x, SiegelModularVarieties.MumfordTateBounds.fractionRingAlgebraMap (l ^ j) (rangeInclusion _ B x) = rangeInclusion _ B (isIntegrallyClosedMvPolynomial _ x) := fun x => rangeInclusionIdentity_2 _ x
     simp only [map_mul, map_nsmul, mul_smul_comm, smul_mul_assoc, r, r', hb, mapIntCastComapIdentityEq] at this ⊢
-    rwa [polynomialIdentity (expSym_10 measureInProof_2 mu inlInr_2 (dvd_mul_left _ _) AdelicGaloisAction.expSym_3), subIffZMod_2.1 fun i => (Int.natCast_dvd_natCast.2 (dvd_mul_left _ d)).trans (z2Impl i)])
+    rwa [polynomialIdentity (expSym_10 argumentInProof_487 mu inlInr_2 (dvd_mul_left _ _) AdelicGaloisAction.expSym_3), subIffZMod_2.1 fun i => (Int.natCast_dvd_natCast.2 (dvd_mul_left _ d)).trans (z2Impl i)])
   replace e : b * rangeInclusion _ B (isIntegrallyClosedMvPolynomial _ x) = rangeInclusion _ B (a *ᵥ isIntegrallyClosedMvPolynomial _ x) * b :=
     Matrix.ext fun p q => smul_right_injective ℤ_[l] d0.ne' (congrFun (congrFun e p) q)
   change b.map (padicAlgCl_2 P) * rangeInclusion ℂ B (isIntegrallyClosedMvPolynomial ℂ x) = rangeInclusion ℂ B (a.map (padicAlgCl_2 P) *ᵥ isIntegrallyClosedMvPolynomial ℂ x) * b.map (padicAlgCl_2 P)

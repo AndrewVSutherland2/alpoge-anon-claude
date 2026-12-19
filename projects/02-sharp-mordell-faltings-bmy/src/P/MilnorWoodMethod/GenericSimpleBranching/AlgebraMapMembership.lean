@@ -20,12 +20,12 @@ theorem subalgebraEqZero_2 {A B : Subalgebra ℂ ℂ⸨X⸩} (i : A ≤ B) {c : 
   have := congrArg (Subalgebra.inclusion i) h
   simpa only [existsMvPolynomialAeval_2, map_add, map_sub, map_pow, map_sum, map_smul, map_mul, map_zero] using this
 
-theorem algebraMapMembership_21 (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (dl : SubalgebraCoeffConditionCondition_2) (colIdentity : SubalgebraCoeffConditionCondition_3) {A B : Subalgebra ℂ ℂ⸨X⸩}
+theorem algebraMapMembership_21 (argumentInProof_466 : IsAdmissibleSubalgebraCondition) (dl : SubalgebraCoeffConditionCondition_2) (colIdentity : SubalgebraCoeffConditionCondition_3) {A B : Subalgebra ℂ ℂ⸨X⸩}
     (hA : OrderEncardCondition A g) (hB : IsCompositumAlgebraMapCondition A B) (hk : 0 < k) (hd : d + 1 = 2 * g + k) {φ f : A} {u : ComputableIrreducibleCondition k d}
     (hu : CoeffConditionCondition φ f u) {β : ℂ} {n : ℕ} (h₂ : u.CardConnectedComponentsCondition β n)
     (h₃ : (orderEqLeadingCoeff u.2).rootMultiplicity β + n = d + 1) :
     OrderEncardCondition B 0 ∧ ∀ y ∈ B, ((φ - algebraMap ℂ A β) ^ g : A).1 * y ∈ A := by
-  obtain ⟨i, hn, γ', hγ⟩ := hB.bGt existsCastSubmatrix hA
+  obtain ⟨i, hn, γ', hγ⟩ := hB.bGt argumentInProof_466 hA
   obtain ⟨hφ, hf, he, hD⟩ := hu
   obtain ⟨D', η, hD', hd', hη, hmul, hdegImpl, hmem⟩ := dl.monicEqNatDegree_2 hA hγ i hk hφ hf (monicInProof_2 _) hD
   obtain ⟨hb, hm, -⟩ := colIdentity B γ' k d _ _ u D' β hγ hk hφ hf (subalgebraEqZero_2 i he) hn hd'

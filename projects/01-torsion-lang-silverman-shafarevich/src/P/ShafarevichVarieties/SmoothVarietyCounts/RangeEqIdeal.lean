@@ -14,11 +14,11 @@ theorem aevalMemSubmodule_2 {A : Type} [CommRing A] [IsDomain A] {c : ℕ} {F : 
       exact (congrArg _ ((map_mul (Ideal.Quotient.mk _) (C u) g).symm.trans (Ideal.Quotient.eq_zero_iff_mem.2 m))).trans (map_zero _)))
   exact ⟨n, Ideal.Quotient.eq_zero_iff_mem.1 (by rw [map_mul, map_pow, ← hr]; exact w)⟩
 
-theorem rangeEqIdeal {N c : ℕ} {k : Type} [Field k] {G : Fin c → AddSubmonoidSubmoduleCarrier N k} {κ : Fin c → Fin N} {P : Ideal (AddSubmonoidSubmoduleCarrier N k)} (pr : P.IsPrime) (le : gen G ≤ P) (aevalEqZero : adjugateEqPerm G id κ ∉ P)
+theorem rangeEqIdeal {N c : ℕ} {k : Type} [Field k] {G : Fin c → AddSubmonoidSubmoduleCarrier N k} {κ : Fin c → Fin N} {P : Ideal (AddSubmonoidSubmoduleCarrier N k)} (pr : P.IsPrime) (le : gen G ≤ P) (argumentInProof_447 : adjugateEqPerm G id κ ∉ P)
     (loc : ∀ f ∈ P, ∃ h ∉ P, h * f ∈ gen G) (f : MvPolynomial {i // i ∉ Set.range κ} k) (hf : rename Subtype.val f ∈ P) : f = 0 := by
   classical
   by_contra pairIdentity
-  have inj : Function.Injective κ := fun a b e => by_contra fun n => aevalEqZero (by
+  have inj : Function.Injective κ := fun a b e => by_contra fun n => argumentInProof_447 (by
     rw [show adjugateEqPerm G id κ = 0 from Matrix.det_zero_of_column_eq n fun i => by simp only [Matrix.of_apply, e]]; exact P.zero_mem)
   obtain ⟨u, u1, primrecGtUnpair⟩ : ∃ u : Fin N → AddSubmonoidSubmoduleCarrier c (MvPolynomial {i // i ∉ Set.range κ} k), (∀ j, u (κ j) = X j) ∧ ∀ i : {i // i ∉ Set.range κ}, u i = C (X i) :=
     ⟨fun i => if h : i ∈ Set.range κ then X h.choose else C (X ⟨i, h⟩), fun j => (dif_pos ⟨j, rfl⟩).trans (congrArg X (inj (Exists.choose_spec (⟨j, rfl⟩ : κ j ∈ Set.range κ)))),
@@ -47,5 +47,5 @@ theorem rangeEqIdeal {N c : ℕ} {k : Type} [Field k] {G : Fin c → AddSubmonoi
   rw [em, ← map_pow, ← map_mul] at w
   have v := Ideal.mem_map_of_mem b w
   rw [be, Ideal.map_span, ← Set.range_comp, show b ∘ aeval u ∘ G = G from _root_.funext fun i => be _] at v
-  exact (pr.mem_or_mem (le v)).elim (fun t => aevalEqZero (pr.mem_of_pow_mem n t)) h0
+  exact (pr.mem_or_mem (le v)).elim (fun t => argumentInProof_447 (pr.mem_of_pow_mem n t)) h0
 end ProjectiveVarieties.F.AlgebraicNumbersIsCMCondition_2

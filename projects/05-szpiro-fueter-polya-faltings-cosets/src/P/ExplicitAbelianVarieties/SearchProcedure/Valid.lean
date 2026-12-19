@@ -107,7 +107,7 @@ theorem valueEqOrigin_2 (k₀ : k ≠ 0) {C : SpacePtsConditionCondition g k m} 
       b.distIdentity_20 0 rfl
 
 theorem AevalCondition_2.valid (a : AevalCondition_2 k ζ y Z κ δ c v o F) (k₀ : k ≠ 0) (nine : 9 ∣ k)
-    (mvPolynomialDistinct : (∀ i, φ (o i) ∈ K) ∧ ∀ i μ, φ (F i μ) ∈ K) (formallyUnramifiedLocalization : ∀ z ∈ K,
+    (argumentInProof_488 : (∀ i, φ (o i) ∈ K) ∧ ∀ i μ, φ (F i μ) ∈ K) (formallyUnramifiedLocalization : ∀ z ∈ K,
       PrimeAlgebraicNumbersCondition_2 ν z)
     (unit : ∀ (p : ℕ) [Fact p.Prime] (ι : AlgebraicClosureCarrier →+* PadicAlgCl p), ν < p → ‖ι (2 * φ δ)‖ = 1) :
     (classesTable φ ζ y c v o F).IsAdmissibleImpl K ν ∧ (classesTable φ ζ y c v o F).AlgebraicNumbersFixedClassesPadic K (2 * φ δ) ∧
@@ -116,7 +116,7 @@ theorem AevalCondition_2.valid (a : AevalCondition_2 k ζ y Z κ δ c v o F) (k�
   refine ⟨⟨k₀, zero, null.evalIdentityLtOfLtOfLe (factorialBound_6 g (by omega)) (Dvd.dvd.mul_right (by
     omega) _)
     (dvd_mul_right _ _) h.injective, genInProof, kernel,
-      ⟨mvPolynomialDistinct.1, List.forall_mem_ofFn_iff.2 mvPolynomialDistinct.2⟩,
+      ⟨argumentInProof_488.1, List.forall_mem_ofFn_iff.2 argumentInProof_488.2⟩,
     fun l hl => ⟨origin l hl, fun b b' e => congrArg φ ?_⟩, fun a b p _ ι hp =>
       two.distIdentity_20 a b p ι (unit p ι hp),
     fun l a ha t e i i' p _ ι γ hp fr => two.fixed l a ha t e i i' p ι

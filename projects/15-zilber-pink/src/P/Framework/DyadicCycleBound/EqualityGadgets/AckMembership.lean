@@ -66,10 +66,10 @@ theorem subalgebraEmbedding [V : Val] {E argumentInProof_435 Y Bl subalgebraInPr
   have pAImpl : ∀ c v, submoduleInProof_14 (V := ackMembership i φ) s (S.ring i (Q none) q e c v) := fun c v =>
     submoduleInProof_27 (V₀ := ackMembership i φ) (MaskedFourVertexModel.submoduleCard_12 (V := ackMembership i φ) hR hw h1 h2 h3 h4 hσ c v) hs
   have morMvPolynomialGt : ∀ b, submoduleInProof_14 (V := ackMembership i φ) s fun X : Fin 4 × addSubgroupInProof x w → F =>
-      S.matrixNeNatAbs i (Q (some b)) fun fromBlocksIdentity v r => X (v, e (fromBlocksIdentity, r)) := by
+      S.matrixNeNatAbs i (Q (some b)) fun argumentInProof_473 v r => X (v, e (argumentInProof_473, r)) := by
     intro b
     have h := MaskedFourVertexModel.submoduleGt_23 (V := ackMembership i φ) (ι := Unit ⊕ (Fin 4 × addSubgroupInProof x w)) hR (Q (some b))
-      (y := fun X fromBlocksIdentity v r => X (.inr (v, e (fromBlocksIdentity, r)))) fun fromBlocksIdentity v r => Comp.CompCondition.existsArithmeticAbelianHeights _
+      (y := fun X argumentInProof_473 v r => X (.inr (v, e (argumentInProof_473, r)))) fun argumentInProof_473 v r => Comp.CompCondition.existsArithmeticAbelianHeights _
     refine submoduleInProof_27 (V₀ := ackMembership i φ) (@submoduleGtElim_2 (ackMembership i φ) _ _ _ _ h fun _ => 0) ?_
     simp only [Fintype.card_prod] at h3 ⊢
     have hP : 1 ≤ (σ + 2) ^ 3 := Nat.one_le_pow _ _ (by omega)
@@ -77,14 +77,14 @@ theorem subalgebraEmbedding [V : Val] {E argumentInProof_435 Y Bl subalgebraInPr
     have a2 : (card argumentInProof_435 + 2) * (card Bl + 1) ≤ (card argumentInProof_435 + 2) * Z := Nat.mul_le_mul_left _ h1
     have a3 : card Bl * card subalgebraInProof_5 ≤ Z := le_trans (le_trans (Nat.le_add_right _ _) hq) h2
     nlinarith
-  refine ⟨fun c v => S.ring i (Q none) q e c v, fun b X => S.matrixNeNatAbs i (Q (some b)) fun fromBlocksIdentity v r => X (v, e (fromBlocksIdentity, r)),
+  refine ⟨fun c v => S.ring i (Q none) q e c v, fun b X => S.matrixNeNatAbs i (Q (some b)) fun argumentInProof_473 v r => X (v, e (argumentInProof_473, r)),
     fun c v => submoduleInProof_27 (submoduleInProof_14.lift' hle (pAImpl c v)) hs', fun b => submoduleInProof_27 (submoduleInProof_14.lift' hle (morMvPolynomialGt b)) hs',
     fun c v y => ⟨submoduleInProof_14.epImpl (V := ackMembership i φ) (pAImpl c v) hok y,
       (submoduleInProof_14.filterLeB (V := ackMembership i φ) (pAImpl c v) hok y).trans (pow_le_pow_right₀ (by norm_num) (by omega))⟩,
     fun b y => (submoduleInProof_14.filterLeB (V := ackMembership i φ) (morMvPolynomialGt b) hok y).trans (pow_le_pow_right₀ (by norm_num) (by omega)),
     fun c c' v v' y y' h h' hy => MaskedFourVertexModel.cIdentity_7 h h' hy, fun c v y h b j hj => MaskedFourVertexModel.inrEqZero_2 hm h b j hj, fun X => ?_⟩
   have hX : submoduleInProof_252 (fun c v => S.ring i (Q none) q e c v)
-      (fun b X => S.matrixNeNatAbs i (Q (some b)) fun fromBlocksIdentity v r => X (v, e (fromBlocksIdentity, r))) X =
+      (fun b X => S.matrixNeNatAbs i (Q (some b)) fun argumentInProof_473 v r => X (v, e (argumentInProof_473, r))) X =
       fun t => S.matrixNeNatAbs i (Q t) fun b v r => X (v, e (b, r)) := by
     funext t
     cases t with
@@ -94,7 +94,7 @@ theorem subalgebraEmbedding [V : Val] {E argumentInProof_435 Y Bl subalgebraInPr
   refine triImpl X fun t => ?_
   cases t with
   | none =>
-    have h := submoduleLePow_15 (D := D) (fun b X => S.matrixNeNatAbs i (Q (some b)) fun fromBlocksIdentity v r => X (v, e (fromBlocksIdentity, r)))
+    have h := submoduleLePow_15 (D := D) (fun b X => S.matrixNeNatAbs i (Q (some b)) fun argumentInProof_473 v r => X (v, e (argumentInProof_473, r)))
       (fun c v y => submoduleInProof_14.filterLeB (V := ackMembership i φ) (pAImpl c v) hok y) X
     rw [congrFun hX none] at h
     exact h.trans (pow_le_pow_right₀ (by norm_num) hp)
@@ -138,7 +138,7 @@ lemma addBound_385 {x x' w l K : ℕ} (hx : x' ≤ x) (hw : 0 < w) (hl : 0 < l) 
   nlinarith
 
 theorem specHC {x C C' β n b J K : ℕ} {B : FamElimInrDepNilData (Fin 4 → Fin (2 ^ n)) J (β * n)}
-    (hG : ∀ j, ∃ p ≤ n, SignTypeCondition (weierstrassCurveSubmodule := fun _ => Fin (2 ^ n)) resultantIffRoots ![p, p, n - p, n - p] (B.t j))
+    (hG : ∀ j, ∃ p ≤ n, SignTypeCondition (argumentInProof_522 := fun _ => Fin (2 ^ n)) resultantIffRoots ![p, p, n - p, n - p] (B.t j))
     (hB : B.Spec ((C + β) * n) (C' * n) (C * n) fun y => y 0 = y 2 ∧ y 1 = y 3) (hC : 1 ≤ C)
     (hC' : 32 * (x + 1) * (C + β) ≤ C') (hb : 11 ≤ b) (hn : 6 * (x + 1) * b ≤ n)
     (hJImpl : card (BsImpl J (β * n)) ≤ 2 ^ (b + 2)) (hK : K = 48 * 10 ^ 6 * (x + 1) * (x + 6) ^ 3) :

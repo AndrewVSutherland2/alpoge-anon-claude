@@ -313,7 +313,7 @@ theorem isLocalRingNeZero {p : O[X]} (hp : SubgroupCondition O p) :
 
 end DepSubalgebraEndDegreeDepData
 
-section PairingsCancelOnSteps
+section Auxiliary
 variable {F K : Type} [Field F] [Field K] [Algebra F K] (O : ValuationSubring F) {y : K}
 variable (hy : Transcendental F y) (htop : F⟮y⟯ = ⊤)
 
@@ -365,7 +365,7 @@ theorem genInProof_6 (monicInProof_37 : PerfectFieldTranscendentalCondition) (pe
   · rw [IntermediateField.finrank_eq_one_iff_eq_top.mpr htop',
       IntermediateField.finrank_eq_one_iff_eq_top.mpr (show F⟮(gen O hy htop).1⟯ = ⊤ from htop)]
 
-end PairingsCancelOnSteps
+end Auxiliary
 
 section FiniteDimensionalSubalgebraCondition
 variable {F : Type} [Field F]

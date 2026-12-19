@@ -105,7 +105,7 @@ theorem triv (addBound_3 : F.LieSubmoduleCondition) (addBound_2 : AdelicGaloisAc
 theorem formallyUnramifiedFiniteType : MatrixCondition_32 := by
   classical
   rintro ⟨-, -, -, -, -, -, -, -, -, -, pc, -, -, sp, -⟩ addBound_3 addBound_2 detMatrix submoduleFiniteDimensional oneLtLog finiteTypeEqSpec efImpl factorialBoundIdentity lm un S al D D' α z c 𝔱 l b
-  obtain ⟨d, d0, fderivEqAdd⟩ := triv addBound_3 addBound_2 pc sp l
+  obtain ⟨d, d0, argumentInProof_470⟩ := triv addBound_3 addBound_2 pc sp l
   obtain ⟨T, o, m, is⟩ := exists_level_three_model detMatrix (S.C D')
   obtain ⟨T₁, o₁, m₁, hSec⟩ := exists_level_three_model detMatrix (S.C D)
   obtain ⟨T', m', e, L, can, pl, -⟩ := lm D' _ 3 T o m three_pos dvd_rfl is D _ 3 T₁ o₁ m₁ three_pos dvd_rfl hSec α z l
@@ -136,7 +136,7 @@ theorem formallyUnramifiedFiniteType : MatrixCondition_32 := by
       obtain ⟨u', mk', -⟩ := existsExpSym_2 three_pos dvd_rfl (f1.2 σ (valuationLtOne_6 _ f1.1 (z1Impl.tower_top k))) (o.im.1.le ⟨_, rfl⟩)
         (matrixEqMul_12 is s2 (RingHom.eqLocusField σ.toRingHom (RingHom.id ℂ)) fun i =>
           ez i ▸ fx _ (Finset.mem_image₂_of_mem (Finset.mem_univ a) (Finset.mem_univ i)))
-      exact fderivEqAdd _ _ σ _ u u' M mk (pyImpl ▸ mk') elimInProof_8.1 (un _ (subringCard_2 elimInProof_8 ad) ((algebraicClosure k ℂ).restrictScalars ℚ) σ _ u'
+      exact argumentInProof_470 _ _ σ _ u u' M mk (pyImpl ▸ mk') elimInProof_8.1 (un _ (subringCard_2 elimInProof_8 ad) ((algebraicClosure k ℂ).restrictScalars ℚ) σ _ u'
         (matrixEqMul_12 is s2 (algebraicClosure k ℂ).toSubfield fun i => ez i ▸ mem_algebraicClosure_iff.2 (isAlgebraicInProof_3 rk _))
         (fun x r a => valuationLtOne_6 x r ((show IsAlgebraic (algebraicClosure k ℂ) x from a).restrictScalars k)) ((g.2.1 _).2 ⟨1, by rwa [one_smul]⟩) mk').1
   exact ⟨N₀, inlInr_2, fun p hp n v => h p hp n v.V v.lt v.lt⟩

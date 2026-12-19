@@ -52,12 +52,12 @@ private theorem actionEqY_2 (hW : PosMoveAddData.AtTopMeasureCondition W) {x x' 
   refine ⟨p, q, r, ?_, fun f C hf bound => ?_⟩
   · have sq₁ := (L2Filtration.memLpGtMeasure (P.F x) (P.F x')).integrable_sq
     have sq₂ := (L2Filtration.memLpGtMeasure_2 (P.F x) (P.F x')).integrable_sq
-    have detEqUniv := (L2Filtration.integrableGtMeasure_4 (P.F x) (P.F x')).const_mul 2
+    have argumentInProof_459 := (L2Filtration.integrableGtMeasure_4 (P.F x) (P.F x')).const_mul 2
     have expand : ∀ z : ℝ × ℝ, (z.1 - z.2) ^ 2 = z.1 ^ 2 - 2 * (z.1 * z.2) + z.2 ^ 2 := fun z => by ring
-    have left : Integrable (fun z : ℝ × ℝ => z.1 ^ 2 - 2 * (z.1 * z.2)) _ := sq₁.sub detEqUniv
+    have left : Integrable (fun z : ℝ × ℝ => z.1 ^ 2 - 2 * (z.1 * z.2)) _ := sq₁.sub argumentInProof_459
     rw [L2Filtration.dist_sq_eq_integral_sq_sub]
     simp only [expand]
-    rw [integral_add left sq₂, integral_sub sq₁ detEqUniv, integral_const_mul, ← hp, ← hq, ← hr]
+    rw [integral_add left sq₂, integral_sub sq₁ argumentInProof_459, integral_const_mul, ← hp, ← hq, ← hr]
     ring
   · simpa only [P.matrixIdentity_835 _ hx hx', integralEqGaussianReal p q r hf] using lim f C hf bound
 

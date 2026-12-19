@@ -25,7 +25,7 @@ namespace ArtinLSeries.Filter.IndicatorConeTheory_2
 
 open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry RadialMetricAction ArtinLSeries.ProjectiveLineCones ArtinLSeries.Filter
 
-section ShiftParameterBounds
+section Auxiliary
 
 theorem logLeCard_2 {κ m : ℕ} (Q : Fin (m + 1) → ℕ) [∀ i, NeZero (Q i)] {L : ℝ}
     (hL : ∀ i, Real.log (Q i) ≤ L) :
@@ -191,7 +191,7 @@ theorem logBound_517 {T G adjoinRange_35 logBound_713 : ℝ} (hT : 100 ≤ T) (h
   exact ⟨by nlinarith, one_div_le_one_div_of_le (by positivity) (hPowEqPowLePowLeft_34.trans (pow_le_pow_right₀ hG1Impl (by norm_num))),
     hPowEqPowLePowRight_157, by nlinarith, by linarith, aevalInProof_82.trans hCardIdentity_14, hBuImpl, inlInr, hNS, hq _ hsq1, hq _ hsq2⟩
 
-end ShiftParameterBounds
+end Auxiliary
 
 section scInProof_15
 

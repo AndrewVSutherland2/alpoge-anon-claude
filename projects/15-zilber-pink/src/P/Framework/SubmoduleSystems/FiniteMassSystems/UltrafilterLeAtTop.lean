@@ -89,13 +89,13 @@ theorem UltrafilterSubmoduleSystemProduct.subIdentityPowGt (U : UltrafilterSubmo
 end Pow
 
 theorem LaxHom.distBound_241 {M N : FiniteMassSubmoduleSystem.{u} R} {d : LaxHom M N} {V : M.F} {V' : N.F}
-    (topInProof : L2Filtration.IsOpposite (d.mapFiltration V) V') (comapBound : ∀ x, L2Filtration.PairingsCancelOnSteps (d.mapFiltration V) V' (d.mapFiltration x))
+    (argumentInProof_516 : L2Filtration.IsOpposite (d.mapFiltration V) V') (comapBound : ∀ x, L2Filtration.PairingsCancelOnSteps (d.mapFiltration V) V' (d.mapFiltration x))
     (lowIdentity : ∀ x, conePairing (d.mapFiltration x) (d.mapFiltration V) = conePairing x V) (x y : M.F) (t : ℝ≥0) :
     dist (d.mapFiltration x) (d.mapFiltration y) ≤ dist (x ⊞₂ t • V) (y ⊞₂ t • V) := by
   have hb : ∀ z, d.mapFiltration (z ⊞₂ t • V) = d.mapFiltration z ⊞₂ t • d.mapFiltration V := fun z => by
     rw [← d.continuousContinuousEq_2]
     exact d.continuousContinuousEq (by rw [d.continuousContinuousEq_2, matrixIdentity_2, matrixIdentity_2, lowIdentity])
-  rw [← (topInProof.smul t).distBound (topInProof.smulStepCondition (comapBound x) t) (topInProof.smulStepCondition (comapBound y) t), ← hb,
+  rw [← (argumentInProof_516.smul t).distBound (argumentInProof_516.smulStepCondition (comapBound x) t) (argumentInProof_516.smulStepCondition (comapBound y) t), ← hb,
     ← hb]
   simpa using d.lipschitzWithInProof_2.dist_le_mul (x ⊞₂ t • V) (y ⊞₂ t • V)
 
@@ -113,51 +113,51 @@ private theorem stepConditionGt {I : Type} {𝒰 : Ultrafilter I} {M : FiniteMas
 section Limit
 variable {M N : FiniteMassSubmoduleSystem.{u} R} {I : Type} {𝒰 : Ultrafilter I} {C : I → M.SubAntiAntitoneCastSuccLeSuccData}
   (U : UltrafilterSubmoduleSystemProduct 𝒰 (fun i => (C i).grImpl) N) {V : M.F} {v : ∀ i, Fin (C i).n → ℝ}
-  (isOpenMemTarget : Tendsto (fun i => dist ((C i).stepCondition_4 V) ((C i).univTopIdentity (v i))) 𝒰 (𝓝 0))
-include isOpenMemTarget
+  (argumentInProof_479 : Tendsto (fun i => dist ((C i).stepCondition_4 V) ((C i).univTopIdentity (v i))) 𝒰 (𝓝 0))
+include argumentInProof_479
 
 theorem powGt_52 : L2Filtration.FilterDistCondition 𝒰 fun i => (C i).univTopIdentity (v i) :=
-  (stepConditionGt C V).rootFilterEventuallyLeConst isOpenMemTarget
+  (stepConditionGt C V).rootFilterEventuallyLeConst argumentInProof_479
 
 theorem topGt_4 : L2Filtration.FilterDistCondition 𝒰 fun i => (C i).univTopIdentity fun j => -v i j :=
-  (powGt_52 isOpenMemTarget).topInProof fun i => (C i).matrixFiniteRangeGt (v i)
+  (powGt_52 argumentInProof_479).topInProof fun i => (C i).matrixFiniteRangeGt (v i)
 
 theorem UltrafilterSubmoduleSystemProduct.appGtGt_2 :
     (U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V = U.ultralimitFiltration fun i => (C i).univTopIdentity (v i) := by
   simpa only [U.appGt, SubAntiAntitoneCastSuccLeSuccData.appGt] using
-    (U.subInProof_35 Unit).distEqZeroTendstoNhdsUniqueEq (stepConditionGt C V) isOpenMemTarget
+    (U.subInProof_35 Unit).distEqZeroTendstoNhdsUniqueEq (stepConditionGt C V) argumentInProof_479
 
 theorem UltrafilterSubmoduleSystemProduct.topGtClsGt (S : M.Sub ι) :
     L2Filtration.PairingsCancelAt (subInProof_49 ι ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V))
       (subInProof_49 ι (U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j))
       ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).app ι S) := by
-  have h1 := powGt_52 isOpenMemTarget
-  have h2 := topGt_4 isOpenMemTarget
-  rw [U.appGtGt_2 isOpenMemTarget, U.subIdentityPowGt h1, U.subIdentityPowGt h2, U.idealInclusionIdentity_8]
+  have h1 := powGt_52 argumentInProof_479
+  have h2 := topGt_4 argumentInProof_479
+  rw [U.appGtGt_2 argumentInProof_479, U.subIdentityPowGt h1, U.subIdentityPowGt h2, U.idealInclusionIdentity_8]
   exact (U.subInProof_35 ι).clsInProof_6 (posCardGt h1) (posCardGt h2) fun i =>
     (C i).stepIdentityLeTotalGt_2 (v i) S
 
 theorem UltrafilterSubmoduleSystemProduct.lamGtTopGt (hC : ∀ i j, (C i).c j = ⊤ ∨ (C i).c j = ⊥ ∨ ∃ t, (C i).c j = V.step t) :
     TopComapBoundLowIdentityCastSuccLe (U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe) V (U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j) := by
-  have h1 := powGt_52 isOpenMemTarget
-  have h2 := topGt_4 isOpenMemTarget
-  have topInProof : L2Filtration.IsOpposite ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V)
+  have h1 := powGt_52 argumentInProof_479
+  have h2 := topGt_4 argumentInProof_479
+  have argumentInProof_516 : L2Filtration.IsOpposite ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V)
       (U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j) := by
-    rw [U.appGtGt_2 isOpenMemTarget]
+    rw [U.appGtGt_2 argumentInProof_479]
     exact (U.subInProof_35 Unit).limIdentityConstIdentity h1 fun i => (C i).matrixFiniteRangeGt (v i)
   have comapBound : ∀ x, L2Filtration.PairingsCancelOnSteps ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V)
       (U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j) ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration x) :=
     fun x a => by
-      rw [U.appGtGt_2 isOpenMemTarget, LaxHom.stepEqApp, U.idealInclusionIdentity_8]
+      rw [U.appGtGt_2 argumentInProof_479, LaxHom.stepEqApp, U.idealInclusionIdentity_8]
       exact (U.subInProof_35 Unit).clsInProof_6 h1 h2 fun i => (C i).stepIdentityLeTotalGt (v i) (x.step a)
   have lowIdentity : ∀ x, conePairing ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration x)
       ((U.valueNonnegPolynomialLe fun i => (C i).valueNonnegPolynomialLe).mapFiltration V) = conePairing x V := fun x => by
     simp only [U.appGt, SubAntiAntitoneCastSuccLeSuccData.appGt]
     exact tendsto_nhds_unique ((U.subInProof_35 Unit).tendstoGtLim (stepConditionGt C x) (stepConditionGt C V))
       (tendsto_const_nhds.congr fun i => ((C i).matrixIdentity_371 (hC i) x).symm)
-  refine ⟨topInProof, comapBound, lowIdentity, fun x y => ?_⟩
+  refine ⟨argumentInProof_516, comapBound, lowIdentity, fun x y => ?_⟩
   convert tendstoGeDist_3 V x y using 2
-  refine le_antisymm (le_ciInf fun t => LaxHom.distBound_241 topInProof comapBound lowIdentity x y t) ?_
+  refine le_antisymm (le_ciInf fun t => LaxHom.distBound_241 argumentInProof_516 comapBound lowIdentity x y t) ?_
   simp only [U.appGt, SubAntiAntitoneCastSuccLeSuccData.appGt]
   exact ge_of_tendsto ((U.subInProof_35 Unit).tendstoGtDist (stepConditionGt C x) (stepConditionGt C y))
     (Eventually.of_forall fun i => (C i).distGe (hC i) x y)
@@ -176,7 +176,7 @@ theorem ultrafilterLeAtTop_2 (M : FiniteMassSubmoduleSystem.{u} R) (V : M.F) {G 
   let 𝒰 : Ultrafilter ℕ := hyperfilter ℕ
   have hle : (𝒰 : Filter ℕ) ≤ atTop := hyperfilter_le_cofinite.trans_eq Nat.cofinite_eq_atTop
   obtain ⟨N, ⟨U⟩⟩ := subGt 𝒰 (fun i => (C i).grImpl) M.mass fun i => (LaxHom.eNNRealLeMetric (C i).valueNonnegPolynomialLe).le
-  have isOpenMemTarget : Tendsto (fun i => dist ((C i).stepCondition_4 V) ((C i).univTopIdentity (v i))) 𝒰 (𝓝 0) :=
+  have argumentInProof_479 : Tendsto (fun i => dist ((C i).stepCondition_4 V) ((C i).univTopIdentity (v i))) 𝒰 (𝓝 0) :=
     (squeeze_zero (fun _ => dist_nonneg) (fun n => (valuationAlgebraMap_5 n).le)
       tendsto_one_div_add_atTop_nhds_zero_nat).mono_left hle
   have isCartanSubalgebraEqC : ∀ i g j, (a.hom g).app Unit ((C i).c j) = (C i).c j := fun i g j => by
@@ -185,8 +185,8 @@ theorem ultrafilterLeAtTop_2 (M : FiniteMassSubmoduleSystem.{u} R) (V : M.F) {G 
   choose bbImpl hbe hbl using fun i => (C i).subEqApp a (isCartanSubalgebraEqC i)
   obtain ⟨B, hB⟩ := U.appEqIdealInclusion bbImpl
   refine ⟨C, 𝒰, N, U, U.ultralimitFiltration fun i => (C i).univTopIdentity fun j => -v i j, B, hC, hle,
-    U.lamGtTopGt isOpenMemTarget hC, U.ultraproductLaxHom_equivariant _ hbe hB, fun g => ?_, fun ι _ S => U.topGtClsGt isOpenMemTarget S⟩
-  rw [U.srcEqLim (fun i => (bbImpl i).coneStep g) (fun S => hB g Unit S) (topGt_4 isOpenMemTarget)]
+    U.lamGtTopGt argumentInProof_479 hC, U.ultraproductLaxHom_equivariant _ hbe hB, fun g => ?_, fun ι _ S => U.topGtClsGt argumentInProof_479 S⟩
+  rw [U.srcEqLim (fun i => (bbImpl i).coneStep g) (fun S => hB g Unit S) (topGt_4 argumentInProof_479)]
   exact congrArg U.ultralimitFiltration (funext fun i => (C i).injectiveSubAppEq (isCartanSubalgebraEqC i) (hbl i) g _)
 end FiniteMassSubmoduleSystem
 

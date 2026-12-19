@@ -39,7 +39,7 @@ theorem NumberFieldLogHeightCondition_2.mvPolynomialNeAeval (polynomialMvPolynom
   ring
 
 theorem matrixIdentityMatrixMap : BijectiveInlIdentityCondition → AddSubmonoidCoeffCondition → AddSubmonoidIsHomogeneousCondition_3 → MatrixCommuteCondition → MatrixAnalyticAtCondition → AddSubmonoidMatrixCondition_2 := by
-  intro polynomialMvPolynomial_3 sl matrixIdentity_5 logLeNatAbs morSubalgebraEndGt n d r θ hg p Φ ξ η t₀ N κ hContainsSpecialLinearEqMono smImpl subgroupInProof_126 matrixInProof_91 g0Impl hN e0 hκ
+  intro polynomialMvPolynomial_3 sl matrixIdentity_5 argumentInProof_481 morSubalgebraEndGt n d r θ hg p Φ ξ η t₀ N κ hContainsSpecialLinearEqMono smImpl subgroupInProof_126 matrixInProof_91 g0Impl hN e0 hκ
   obtain ⟨F, hF⟩ : ∃ F, Φ t₀ = F := ⟨_, rfl⟩
   obtain ⟨s1, -, s3Impl, s4Impl⟩ := sl n d
   obtain ⟨hη, C₀, h₀⟩ := (s4Impl Φ t₀ hContainsSpecialLinearEqMono).2.2 η matrixInProof_91
@@ -83,7 +83,7 @@ theorem matrixIdentityMatrixMap : BijectiveInlIdentityCondition → AddSubmonoid
   have univPiFinset : ‖inlIdentity (θ F ζ)‖ ^ 4 ≤ (c * K) ^ 4 * ‖s‖ ^ 3 := (pow_le_pow_left₀ (norm_nonneg _) arithmeticSchemeSetting 4).trans ((mul_pow _ _ _).trans_le
     (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one u0 a4Impl.le (by norm_num)) (by positivity)))
   obtain ⟨U, V, du, cl⟩ := fr ζ a2 (hKMembership_4.trans_lt ackBound_2)
-  have lo := logLeNatAbs r p _ U V N (fun b => θ (F + ζ) (ξ b t)) _ du (fun a => ⟨by obtain ⟨x, e⟩ := (hN a).2; exact e ▸ hg.comm F ζ x argumentInProof_439, (hN a).1⟩)
+  have lo := argumentInProof_481 r p _ U V N (fun b => θ (F + ζ) (ξ b t)) _ du (fun a => ⟨by obtain ⟨x, e⟩ := (hN a).2; exact e ▸ hg.comm F ζ x argumentInProof_439, (hN a).1⟩)
     (mul_nonneg C0 (pow_nonneg (NumberFieldLogHeightCondition_2.aIdentity ζ) 3)) (powMemAddSubmonoid.trans ((mul_le_mul_of_nonneg_left (pow_le_of_le_one u0 a4Impl.le three_ne_zero) (by positivity)).trans ackBound_3.le)) (arithmeticSchemeSetting.trans a7.le)
   have p1 : 0 ≤ r * (C * K ^ 3 * L) * ‖s‖ ^ 3 := by positivity
   have p2 : 0 ≤ (Q + p * (6 * (C * K ^ 3) + 2 * (c * K) ^ 4)) * ‖s‖ ^ 3 := by positivity

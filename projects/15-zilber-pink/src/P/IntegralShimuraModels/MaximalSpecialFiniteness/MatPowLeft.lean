@@ -141,16 +141,16 @@ theorem iffNeZero (pderivGt : matrixInProof_72) (finiteTypeEqSpec : SubringRange
 
 theorem valuationBound_12 {V : ValuationSubring ℂ} {f : T.R} (h : f ∈ m.B V A) : IsIntegral (m.A V ⊤) f :=
   (Subring.closure_le (t := (integralClosure (m.A V ⊤) T.R).toSubring)).2 (fun _ a => a.2) h
-theorem colIdentityIntegrableGt (ta : MBImpl.ForAllDataIsLocalRingCondition) (h2 : MBImpl.SubgroupSubsemiringDepCondition) (injSubringIdentity : SubringIsDomainCondition) (adjoinIffDetMatrix : ElimMvPolynomialCondition) (logLeNatAbs : SubmoduleCompletionCoprimeCondition) : CoprimeSubalgebraConditionCondition_2 := fun D C M T o m M0 M3Impl is => by
-  refine impOnePos (maxGt_3 (adjoinIffDetMatrix D C M T o m M0 M3Impl is).2 (logLeNatAbs D C M T o m M0 M3Impl is).2.1) fun p V _ _ ⟨colIdentity, logLeNatAbs⟩ lt integrableGt d cd al η h η' hη => ?_
+theorem colIdentityIntegrableGt (ta : MBImpl.ForAllDataIsLocalRingCondition) (h2 : MBImpl.SubgroupSubsemiringDepCondition) (injSubringIdentity : SubringIsDomainCondition) (adjoinIffDetMatrix : ElimMvPolynomialCondition) (argumentInProof_481 : SubmoduleCompletionCoprimeCondition) : CoprimeSubalgebraConditionCondition_2 := fun D C M T o m M0 M3Impl is => by
+  refine impOnePos (maxGt_3 (adjoinIffDetMatrix D C M T o m M0 M3Impl is).2 (argumentInProof_481 D C M T o m M0 M3Impl is).2.1) fun p V _ _ ⟨colIdentity, argumentInProof_481⟩ lt integrableGt d cd al η h η' hη => ?_
   obtain ⟨G, pt, -⟩ := colIdentity lt
   obtain ⟨k, hk⟩ : ∃ k, DenEqvCondition D D (d ^ k) (o.mat η') := by
     obtain ⟨Δ, hΔ⟩ := grImpl o (fun α => ∃ k, DenEqvCondition D D (d ^ k) α) ⟨0, mulOneMatrix (pow_pos h.1 0)⟩
       (fun _ _ ⟨a, u⟩ ⟨b, w⟩ => ⟨a + b, pow_add d a b ▸ mulApplyOfRealAdd u w⟩) fun _ => .imp fun _ => addIff
     exact (hΔ _).1 (Subgroup.zpowers_le.2 ((hΔ η).2 ⟨1, (pow_one d).symm ▸ h⟩) hη)
   have matrixInProof_23 := cd.pow_left k
-  obtain ⟨A₀, -, l₀, -, tgtInProof_2⟩ := logLeNatAbs lt 1 0 (Nat.coprime_one_left p)
-  obtain ⟨A, iA, l, ixImpl, -⟩ := logLeNatAbs lt _ 0 (matrixInProof_23.pow_left 2)
+  obtain ⟨A₀, -, l₀, -, tgtInProof_2⟩ := argumentInProof_481 lt 1 0 (Nat.coprime_one_left p)
+  obtain ⟨A, iA, l, ixImpl, -⟩ := argumentInProof_481 lt _ 0 (matrixInProof_23.pow_left 2)
   have etaleLam := al.elim (fun a => ta T m V p G A l (ixImpl rfl (powMembership_2 (powMembership_2 a k) 2))) fun a => a _ A (matrixInProof_23.pow_left 2) iA
   have c₁ : ∀ a ∈ A, η' * a * η'⁻¹ ∈ m.Γ := fun a u => l₀.2.1 (tgtInProof_2 _ η' A matrixInProof_23 hk (by rwa [mul_one]) u)
   have c₂ : ∀ a ∈ A, η'⁻¹ * a * η' ∈ m.Γ := fun a u => by

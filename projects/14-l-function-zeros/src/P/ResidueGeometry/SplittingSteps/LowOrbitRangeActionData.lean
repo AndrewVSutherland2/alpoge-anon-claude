@@ -43,13 +43,13 @@ theorem arithmeticSubIff_11 : ∀ᶠ s : Sc in subIff_2, ∀ {K : Type} [Field K
     LowOrbitRangeActionData L ν (s.tiImpl 16) (s.lam ^ 5) (s.tiImpl 17) (20 * √(m + 1)) Z z (L.evalIdentity_14 0 mvPolynomialInProof_1018) := by
   filter_upwards [_root_.ArithmeticProofFramework.ResidueGeometry.split 16, lamPos_2, cLeLam 1] with s sp ⟨pos, argumentInProof_405, cardInl⟩ hl
     K _ _ W _ L ι Δ _ _ ν m Z z mvPolynomialInProof_1018 hν hz h₀ r₀
-  intro Γ _ E x pointSubmodule x₀ χ g δ hE hi hx n₀ f₀ hχ fin stepSub_4 isOpenMemTarget distLeMul_2 hg
+  intro Γ _ E x pointSubmodule x₀ χ g δ hE hi hx n₀ f₀ hχ fin stepSub_4 argumentInProof_479 distLeMul_2 hg
   have hm : 0 ≤ m := (valueNonneg _).trans (hz (Classical.arbitrary ι)).2.2
   have lab : ∀ i, StepCondition (pointSubmodule i ⊞₂ z i) (2 * s.lam ^ 5) := fun i => by
     simpa [two_mul] using (hx i).2.2.1.box (hz i).2.1
   obtain ⟨ξ, hξ, subsetInsert⟩ := L.existsMatrixIsUnit hν pos (by positivity) cardInl _ lab
   have sq := sp W L ν (s.tiImpl 16) (s.lam ^ 5) m E Z x pointSubmodule z x₀ 0 χ mvPolynomialInProof_1018 ξ hν le_rfl
-    (pow_le_pow_right₀ hl (by norm_num)) hm hE hi hx n₀ f₀ hz hχ fin stepSub_4 isOpenMemTarget distLeMul_2 h₀ r₀ hξ subsetInsert
+    (pow_le_pow_right₀ hl (by norm_num)) hm hE hi hx n₀ f₀ hz hχ fin stepSub_4 argumentInProof_479 distLeMul_2 h₀ r₀ hξ subsetInsert
   have liftBound := (pow_le_pow_iff_left₀ dist_nonneg (by positivity) two_ne_zero).1 (sq.trans
     (by rw [mul_pow, Real.sq_sqrt (by linarith)]; norm_num : _ ≤ (10 * √(m + 1)) ^ 2))
   have move := distBound_69 L pos.le g hξ hξ hg ⟨_, _, hν, pos, by positivity, cardInl, lab⟩ 0

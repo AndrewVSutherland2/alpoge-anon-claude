@@ -73,8 +73,8 @@ private theorem isHomogeneousIdentity_8 (X : SubfieldActSubgroupZModModulesData 
       ∀ {N : subringInProof_5 p m} {x : Ω.F}, N.FG → N ≤ hyp g l → X.Over {N | FinrankIdentityCondition g l N} x →
         n.PairingsCancelOnSteps (isHomogeneousInProof h (x ⊞₂ X.ζ N)) ∧
         isHomogeneousInProof h (x ⊞₂ X.ζ (N ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column g l) j)) = isHomogeneousInProof h (x ⊞₂ X.ζ N) ⊞₂ n.up := by
-  obtain ⟨M, Φ, hΦ, o, topInProof, comapBound⟩ := X.zMod_10 g l j hj
-  let n : OppositeFiltrationPair M := ⟨_, o, topInProof⟩
+  obtain ⟨M, Φ, hΦ, o, argumentInProof_516, comapBound⟩ := X.zMod_10 g l j hj
+  let n : OppositeFiltrationPair M := ⟨_, o, argumentInProof_516⟩
   have off : ∀ N ∈ {N | FinrankIdentityCondition g l N}, n.PairingsCancelOnSteps (isHomogeneousInProof hΦ (X.ζ N)) := fun N hN => comapBound N (.inr hN)
   refine ⟨M, Φ, hΦ, n, off, fun {N x} hN hN' hx =>
     ⟨(hx.box (.zeta (.inl ⟨hN, hN'⟩))) M Φ hΦ n off, ?_⟩⟩
@@ -149,9 +149,9 @@ private theorem subringConditionErase {a : ℕ} (hB : B.FG) (off : B ≤ hyp 1 a
     (SpanSingletonEqRangeMapComapEqSelfTheory.finsuppSingle_8 off line (-k a)))
   have w := overInProof_18 (X := X) (𝒩 := {N | FinrankIdentityCondition 1 a N}) (k := k.erase a) fun l hl =>
     SpanSingletonEqRangeMapComapEqSelfTheory.aevalIdentitySubmoduleSubfield fun e => hl (e ▸ Finsupp.erase_same)
-  refine ⟨c, hc.mono fun D hD i f hf mapsToIdentity => ?_⟩
+  refine ⟨c, hc.mono fun D hD i f hf argumentInProof_484 => ?_⟩
   simpa only [xIdentity] using offHN (g := 1) hj hB off .aevalIff .aevalIff (.instMulIdentityCard w.1 w.2 f)
-    (by rw [xIdentity]; exact hD i f hf mapsToIdentity)
+    (by rw [xIdentity]; exact hD i f hf argumentInProof_484)
 theorem proj (hB : B.FG) (a : ℕ) (h : X.SubringCondition_6 k B) : X.SubringCondition_6 (k.erase a) (B.map (continuousLinearMapProj a)) := by
   have line : (aevalIdentity_2 (basisVec a) : subringInProof_5 p m).FG := Submodule.fg_span_singleton _
   have fg : ((B ⊔ aevalIdentity_2 (basisVec a)) ⊓ hyp 1 a).FG := leLowIff (hB.sup line) inf_le_left

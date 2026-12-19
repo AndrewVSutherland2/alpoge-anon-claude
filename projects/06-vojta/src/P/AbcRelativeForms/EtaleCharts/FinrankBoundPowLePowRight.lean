@@ -38,7 +38,7 @@ theorem dualContractionCoordinateCompare : SharpInequalityOfSteps := by
   have pos : ∀ s L, 0 < sizeMvPolynomial d n s L := by
     rintro (_ | s) L
     exacts [Nat.succ_pos _, Nat.pow_pos (Nat.succ_pos _)]
-  have mapDomainEqDegree : ∀ {L L' : ℕ}, L ≤ L' → 2 ^ 2 ^ L ≤ 2 ^ 2 ^ L' := fun h =>
+  have argumentInProof_483 : ∀ {L L' : ℕ}, L ≤ L' → 2 ^ 2 ^ L ≤ 2 ^ 2 ^ L' := fun h =>
     Nat.pow_le_pow_right two_pos (Nat.pow_le_pow_right two_pos h)
   have factorialBound : ∀ L : ℕ, L < 2 ^ 2 ^ L := fun L => Nat.lt_two_pow_self.trans Nat.lt_two_pow_self
   have ContainsSpecialLinearPtsCondition : 0 ≤ AbcStatement.logarithmicRadical x₀ + Real.log |(discr F : ℝ)| / d :=
@@ -84,10 +84,10 @@ theorem dualContractionCoordinateCompare : SharpInequalityOfSteps := by
           rw [e1]
           exact Nat.mul_lt_mul_of_pos_left (by omega) (by positivity))
           (leMulOfPosRightLeSucc s.succ_pos (by omega) hX' hX2 (step (low (Nat.pow_le_pow_left (by omega) _))))
-      obtain ⟨S', hS'⟩ := hM.1 _ _ _ _ _ _ _ _ S hX ecInProof_2 (mapDomainEqDegree (by omega : L ≤ L' + 1))
+      obtain ⟨S', hS'⟩ := hM.1 _ _ _ _ _ _ _ _ S hX ecInProof_2 (argumentInProof_483 (by omega : L ≤ L' + 1))
       obtain ⟨S''⟩ := hD X' _ s r d _ S' hr hX' (by have := factorialBound (L' + 1); omega) (hS' ▸ hrel)
       obtain ⟨S₃, -⟩ := hM.1 _ _ _ (2 ^ 2 ^ (L' + 6)) _ _ _ _ S'' hX' le_rfl
-        ((powBoundInProof_588 (mapDomainEqDegree (by omega : 2 ≤ L' + 1))).trans (by
+        ((powBoundInProof_588 (argumentInProof_483 (by omega : 2 ≤ L' + 1))).trans (by
           rw [← pow_mul]
           exact Nat.pow_le_pow_right two_pos (by rw [show L' + 6 = L' + 1 + 5 by ring, pow_add _ _ 5]; omega)))
       exact next X' (by omega) (by omega) hX' S₃ hX1

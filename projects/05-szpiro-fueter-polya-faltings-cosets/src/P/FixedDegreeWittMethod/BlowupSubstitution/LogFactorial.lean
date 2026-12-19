@@ -29,7 +29,7 @@ theorem powBoundInProof_1704 {J X subBound_86 : ℝ} {k k' l D₀ c s C₁ W A d
     (hl : k * ((2 * D₀ + c + s + 3) * C₁ + 3) ≤ l) (hk' : 1 ≤ k') (hJ0Impl : 0 ≤ J)
     (hbig : (D₀ : ℝ) + W + A * dg ^ 2 ≤ J) (hE : (A : ℝ) * subBound_86 ≤ J) (hX : J / k ≤ X) :
     J / k' ≤ l * X - (2 * (D₀ : ℝ) + c + s + 3) * ((C₁ : ℝ) * J) - D₀ - W - A * (subBound_86 + (dg : ℝ) ^ 2) := by
-  have mvPolynomialInProof_4 := subBound_2 J X subBound_86 k k' _ D₀ c s C₁ W A dg hk rfl hk' hJ0Impl hbig hE hX
+  have argumentInProof_490 := subBound_2 J X subBound_86 k k' _ D₀ c s C₁ W A dg hk rfl hk' hJ0Impl hbig hE hX
   have more := mul_le_mul_of_nonneg_right (Nat.cast_le (α := ℝ).2 hl)
     ((div_nonneg hJ0Impl (Nat.cast_nonneg k)).trans hX)
   linarith

@@ -100,10 +100,10 @@ theorem filterConditionGtFin_3 (x z : S.X) : R.FilterCondition fun P => S.valuat
   refine ((UltrafilterFilterAtTopUniformOnData.primesIdentity (IndepCondition.localBoxSumDefectLeDist hρ)).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P ⟨⟨ℓ, hℓ⟩, hP⟩ => ?_
   intro p
   obtain ⟨n, hn, rfl⟩ := (S.finInProof_3 hP).surj p
-  have isOpenMemTarget := hℓ.mono fun i hi => hi.1
-  have lim := ((tendstoGtLam_9 hP isOpenMemTarget hy hn).add (tendstoGtLam_9 hP isOpenMemTarget hy' hn)).sub (tendstoGtLam_19 S 1)
+  have argumentInProof_479 := hℓ.mono fun i hi => hi.1
+  have lim := ((tendstoGtLam_9 hP argumentInProof_479 hy hn).add (tendstoGtLam_9 hP argumentInProof_479 hy' hn)).sub (tendstoGtLam_19 S 1)
   rw [sub_zero] at lim
-  refine le_of_tendsto_of_tendsto lim (tendstoGtLam_9 (x := x ⊞ z) hP isOpenMemTarget prodMulDistribHprod hn) ?_
+  refine le_of_tendsto_of_tendsto lim (tendstoGtLam_9 (x := x ⊞ z) hP argumentInProof_479 prodMulDistribHprod hn) ?_
   filter_upwards [hℓ, hρ, TransIsBigOCeilLtAddOneTheory.oneBound_6 R] with i hi hr hJImpl
   obtain ⟨-, hc, -⟩ := hi
   obtain ⟨argumentInProof_444, closeInProof, ly, hHy_3, -⟩ := hr

@@ -56,13 +56,13 @@ theorem analyticAtGtMatrix (b1Impl : B1Impl) (M : ℕ) {T : Pt (g + r)} (hT : T 
     AnalyticAt ℂ (fun T' : normedAddCommGroupNormedSpace_2 (g + r) => co M (Matrix.of T') k) T := ((b1Impl g r).1 T hT).2.2.1 _
 theorem analyticAtGtMatrix_3 (b1Impl : B1Impl) {M : ℕ} {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r) {c₀ : elimAddCases g r M} (h0 : co M T c₀ ≠ 0) (k : elimAddCases g r M) :
     AnalyticAt ℂ (fun T' : normedAddCommGroupNormedSpace_2 (g + r) => F.totalDegreeEqAeval (co M) c₀ (Matrix.of T') k) T := (analyticAtGtMatrix b1Impl M hT k).div (analyticAtGtMatrix b1Impl M hT c₀) h0
-theorem valueEqZero_347 (b1Impl : B1Impl) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {T : Pt (g + r)}
+theorem valueEqZero_347 (b1Impl : B1Impl) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) {T : Pt (g + r)}
     (hT : T ∈ upperLeftSiegelDomain g r) {c₀ : elimAddCases g r M} (h0 : co M T c₀ ≠ 0) : ∃ L : Pt (g + r) →ₗ[ℂ] elimAddCases g r M → ℂ,
     (∀ Δ, differentiableOnGtFderiv (F.totalDegreeEqAeval (co M) c₀) T Δ = L Δ) ∧ ∀ Δ : Pt (g + r), Δ.IsSymm → L Δ = 0 → Δ = 0 := by
   refine ⟨LinearMap.pi fun k => (fderiv ℂ (fun T' : normedAddCommGroupNormedSpace_2 (g + r) => F.totalDegreeEqAeval (co M) c₀ (Matrix.of T') k) T).toLinearMap,
     fun Δ => funext fun k => (hasDerivAtGtFderiv_5 (analyticAtGtMatrix_3 b1Impl hT h0 k).differentiableAt Δ).deriv, fun Δ hs h => ?_⟩
   have hd : ∀ k, HasDerivAt (fun t : ℂ => co M (T + t • Δ) k) _ 0 := fun k => hasDerivAtGtFderiv_5 (analyticAtGtMatrix b1Impl M hT k).differentiableAt Δ
-  refine submoduleInProof_8.imm T hT Δ (deriv (fun t : ℂ => co M (T + t • Δ) c₀) 0 / co M T c₀) hs fun k => ?_
+  refine argumentInProof_510.imm T hT Δ (deriv (fun t : ℂ => co M (T + t • Δ) c₀) 0 / co M T c₀) hs fun k => ?_
   have e1 : HasDerivAt (fun t : ℂ => co M (T + t • Δ) k / co M (T + t • Δ) c₀) 0 0 := by
     have := hasDerivAtGtFderiv_5 (analyticAtGtMatrix_3 b1Impl hT h0 k).differentiableAt Δ
     rwa [show fderiv ℂ (fun T' : normedAddCommGroupNormedSpace_2 (g + r) => F.totalDegreeEqAeval (co M) c₀ (Matrix.of T') k) T Δ = 0 from congrFun h k] at this

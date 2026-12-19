@@ -155,7 +155,7 @@ theorem eBound_17 (l2Impl : TendstoFilterCondition) (addBound_3 : LieSubmoduleCo
     exact mul_le_mul (by linarith) pxImpl x0 (by positivity)
 
 theorem eBound_12 (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (dimInProof_3 : LieSubmoduleSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (liftInProof_8 : SiegelOptimalBounds.ContainsSpecialLinearCondition_5) (jSquaredOneApply : StdIntermediateFieldCondition) (a4Impl : CoreConditionRingEquivCondition)
-    (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (z2Impl : ThetaFunctions.ContainsSpecialLinearCardCondition_21) (subgroupInProof_2 : subgroupInProof_6) (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) (t1 : LieCastCondition) (t2 : T2Impl) (t3Impl : ContainsSpecialLinearCardCondition_36) (univPiFinset : BaseContainsSpecialLinearCondition) (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition) {g M R₀ : ℕ}
+    (c2 : ThetaFunctions.MatrixIntermediateFieldCondition) (z2Impl : ThetaFunctions.ContainsSpecialLinearCardCondition_21) (subgroupInProof_2 : subgroupInProof_6) (liftExistsNatGe : ContainsSpecialLinearLieCondition_3) (t1 : LieCastCondition) (t2 : T2Impl) (t3Impl : ContainsSpecialLinearCardCondition_36) (univPiFinset : BaseContainsSpecialLinearCondition) (argumentInProof_482 : PrimesIntegralIdentityCondition) {g M R₀ : ℕ}
     (G : SiegelOptimalBounds.ValuationCondition g M R₀) : ∃ e, e ≤ SiegelOptimalBounds.E 16 R₀ ∧ SiegelOptimalBounds.SubalgebraValuationPrimesCondition_2 g M e := by
   obtain ⟨hR, hκ⟩ := SiegelOptimalBounds.containsSpecialLinearLeR G
   obtain ⟨c, -, -, polynomialEqMvPolynomial, c0, hcR, B, red, -⟩ := SiegelOptimalBounds.spanBoundLeExp G
@@ -203,7 +203,7 @@ theorem eBound_12 (l2Impl : TendstoFilterCondition) (logLeMul : ModelSequenceOfB
     exact ⟨τ', u', δ, a4Impl, hS hAckBound_7 t' τ' δ a1 a2 a3 ackBound_2 (by rw [ackBound_3]; exact_mod_cast tr) hδ⟩
   refine ⟨τ₁, k₁, i₁, d₁.trans (Nat.mul_le_mul_left _ ((finrankLeNcard cS).trans
     (Nat.pow_le_pow_right (by omega) (by omega)))), isHomogeneousIdentity ▸ Submodule.finrank_lt_finrank_of_lt
-      (s := (subDep τ₁).toSubmodule) (t := (subDep τ).toSubmodule) (ltOfLeOfNeSubAddCancel g 𝔫 _ τ τ₁ tiImpl le ne w fullEqSingle), fun N₁ h => ?_⟩
+      (s := (subDep τ₁).toSubmodule) (t := (subDep τ).toSubmodule) (argumentInProof_482 g 𝔫 _ τ τ₁ tiImpl le ne w fullEqSingle), fun N₁ h => ?_⟩
   obtain ⟨N, cN, hN⟩ := powBoundInProof_10 𝔫 τ τ₁ X N₁ tiImpl.1 le w de h
   exact ⟨N, back N cN, hN.trans (Nat.pow_le_pow_right (by omega) (by omega))⟩
 

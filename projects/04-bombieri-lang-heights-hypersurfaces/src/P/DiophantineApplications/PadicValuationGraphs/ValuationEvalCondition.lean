@@ -178,7 +178,7 @@ theorem specialisesNeInfinite [Algebra.IsAlgebraic ℚ k] {f : k[X]} {t w : E} (
     rcases hb with rfl | h₀
     · simp
     · simp [pow_eq_zero_iff two_ne_zero |>.1 ((he c).trans (by rw [h₀, map_zero]))]
-  have mvPolynomialLeFinrank : ∀ P, ψ P ≠ 0 → {c | φ c P = 0}.Finite := fun P h => by
+  have argumentInProof_491 : ∀ P, ψ P ≠ 0 → {c | φ c P = 0}.Finite := fun P h => by
     obtain ⟨a, b, hP⟩ := qEqNatDegree f P
     replace h : aeval t a + aeval t b * w ≠ 0 := hP E t w hw ▸ h
     have ne : a ^ 2 - b ^ 2 * f ≠ 0 := fun h₀ => by
@@ -204,7 +204,7 @@ theorem specialisesNeInfinite [Algebra.IsAlgebraic ℚ k] {f : k[X]} {t w : E} (
   obtain ⟨P, N, hP⟩ := aevalIdentity_49 r s ρ
   have P₀ : ψ P ≠ 0 := hP E ψ hs ▸ mul_ne_zero (hr ▸ hρ) (pow_ne_zero _ hs)
   intro hfin
-  refine (Set.infinite_univ.sdiff ((mvPolynomialLeFinrank s hs).union (mvPolynomialLeFinrank P P₀))) (Set.Finite.of_finite_fibers z (hfin.subset ?_) ?_)
+  refine (Set.infinite_univ.sdiff ((argumentInProof_491 s hs).union (argumentInProof_491 P P₀))) (Set.Finite.of_finite_fibers z (hfin.subset ?_) ?_)
   · rintro _ ⟨c, ⟨-, hc⟩, rfl⟩
     have s₀ : φ c s ≠ 0 := fun h => hc (.inl h)
     refine ⟨fun H hH => (val c H).2 ?_, fun h => hc (.inr ?_)⟩
@@ -215,7 +215,7 @@ theorem specialisesNeInfinite [Algebra.IsAlgebraic ℚ k] {f : k[X]} {t w : E} (
     · show φ c P = 0
       rw [← hP k _ s₀, (val c ρ).1 h, zero_mul]
   · rintro y -
-    refine (mvPolynomialLeFinrank (r i₀ - MvPolynomial.C (y i₀ : k) * s) fun h => hx (y i₀) ?_).subset fun c ⟨⟨_, hc⟩, hy⟩ => ?_
+    refine (argumentInProof_491 (r i₀ - MvPolynomial.C (y i₀ : k) * s) fun h => hx (y i₀) ?_).subset fun c ⟨⟨_, hc⟩, hy⟩ => ?_
     · rw [map_sub, map_mul, sub_eq_zero] at h
       rw [hr]
       simp only [h, mul_div_cancel_right₀ _ hs]

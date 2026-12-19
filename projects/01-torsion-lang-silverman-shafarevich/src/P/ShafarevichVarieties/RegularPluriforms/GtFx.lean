@@ -115,7 +115,7 @@ theorem evalEqZero_3 [CharZero Ω] (constantCoeffEqAdd : IdealInrBoundCondition)
   obtain ⟨j, z⟩ := (constantCoeffEqAdd N Ω _).2.2.2.2.1 _ (fun L _ φ x o => (m L _ φ x o).2 ι κ) l
   exact e.ge ((p.mem_or_mem (p.mem_of_pow_mem j (e.le ((constantCoeffEqAdd N Ω _).1 z)))).resolve_left (r l)) l
 
-theorem rangeEqIdeal (constantCoeffEqAdd : IdealInrBoundCondition) (gb : SubringGenCondition) (fb : IdealAlgebraMapCondition) (ge : GeneratesInProof) (sh : NumberFieldExpCondition) (existsCastSubmatrix : CharZeroIsHomogeneousCondition_2) (pb : CharZeroInrBoundCondition) (sz : BirationalCase.SzpiroImpl) : BirationalCase.NumberFieldHeightOneSpectrum := by
+theorem rangeEqIdeal (constantCoeffEqAdd : IdealInrBoundCondition) (gb : SubringGenCondition) (fb : IdealAlgebraMapCondition) (ge : GeneratesInProof) (sh : NumberFieldExpCondition) (argumentInProof_466 : CharZeroIsHomogeneousCondition_2) (pb : CharZeroInrBoundCondition) (sz : BirationalCase.SzpiroImpl) : BirationalCase.NumberFieldHeightOneSpectrum := by
   intro N n d K _ _ S
   classical
   obtain ⟨c, hc⟩ := sz N n d (finrank ℚ K)
@@ -132,7 +132,7 @@ theorem rangeEqIdeal (constantCoeffEqAdd : IdealInrBoundCondition) (gb : Subring
   obtain ⟨R₀, _, _, x₀, g₀, r₀, u₀⟩ := pb N n d L s _ isHomogeneousIdentity (by rw [inrBoundIdentity_10 fb, e]; exact (adjoinMembership_2 constantCoeffEqAdd (up constantCoeffEqAdd fb minpolyIdentity)).2.1)
   have mvPolynomialInProof_10 : BaseCondition_2 (Subtype.val : s → _) x := ⟨⟨fun z => g₀.1.1 (funext fun l => ((adjoinMembership_2 constantCoeffEqAdd minpolyIdentity).2.2 l ((fx.1 _ 1 (isHomogeneous_X L l)).2 (by simp [z]))).elim),
     fun p k h => (Iff.of_eq (congrArg (p ∈ ·) e)).trans (fx.1 p k h)⟩, fx.2⟩
-  obtain ⟨-, -, un, ex⟩ := existsCastSubmatrix N d L R s _ x isHomogeneousIdentity.1 mvPolynomialInProof_10
+  obtain ⟨-, -, un, ex⟩ := argumentInProof_466 N d L R s _ x isHomogeneousIdentity.1 mvPolynomialInProof_10
   obtain ⟨ε⟩ := un R₀ x₀ g₀
   let φ : L →ₐ[K] Ω := IsAlgClosed.lift
   obtain ⟨⟨R', _, _, j, li⟩, ex⟩ := ex Ω φ.toRingHom

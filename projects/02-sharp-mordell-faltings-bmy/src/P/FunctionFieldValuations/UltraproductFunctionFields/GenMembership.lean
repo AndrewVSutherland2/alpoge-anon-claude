@@ -78,9 +78,9 @@ theorem genMembership_3 (_h : ValuationDataValuationData) : ExistsLocalGenerator
     rintro _ (rfl | rfl | ⟨i, -, rfl⟩ | ⟨j, -, rfl⟩)
     exacts [us.2.2, algebraMapInProof_10.2.2, fs i, fr j]
   · simp only [Finset.mem_insert, Finset.mem_union, Finset.mem_image] at m
-    have measureInProof_2 := fun i => coeffMemE (m _ (.inr (.inr (.inl ⟨i, Finset.mem_univ _, rfl⟩)))) (ha i)
-    have submoduleInProof_8 := fun j => coeffMemE (m _ (.inr (.inr (.inr ⟨j, Finset.mem_univ _, rfl⟩)))) (hb j)
-    exact logGt_3 g0Impl k₁ measureInProof_2 submoduleInProof_8 (valuationEqOne a0 (measureInProof_2 _) (coeffMemE (m _ (.inl rfl)) (fderivIdentity (ha _) a0)))
-      (valuationEqOne b0Impl (submoduleInProof_8 _) (coeffMemE (m _ (.inr (.inl rfl))) (fderivIdentity (hb _) b0Impl)))
+    have argumentInProof_487 := fun i => coeffMemE (m _ (.inr (.inr (.inl ⟨i, Finset.mem_univ _, rfl⟩)))) (ha i)
+    have argumentInProof_510 := fun j => coeffMemE (m _ (.inr (.inr (.inr ⟨j, Finset.mem_univ _, rfl⟩)))) (hb j)
+    exact logGt_3 g0Impl k₁ argumentInProof_487 argumentInProof_510 (valuationEqOne a0 (argumentInProof_487 _) (coeffMemE (m _ (.inl rfl)) (fderivIdentity (ha _) a0)))
+      (valuationEqOne b0Impl (argumentInProof_510 _) (coeffMemE (m _ (.inr (.inl rfl))) (fderivIdentity (hb _) b0Impl)))
 
 end Arithmetic.FunctionFieldValuations.SubringMapsCondition

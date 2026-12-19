@@ -2640,7 +2640,7 @@ theorem powLeMax_39 {a b c d z N e : Γ} (hN : N ≠ 0) (he : e ≠ 0) (hz0Impl 
     (ha : a ≤ N) (hb : b ≤ N) (hc : c ≤ N) (hd : d ≤ N)
     (hex : a = N ∨ b = N ∨ c = N ∨ d = N) (hz : z < N)
     (t1 : a ≤ max z d) (t2 : d ≤ max z a) (t3Impl : b ≤ max z c) (univPiFinset : c ≤ max z b)
-    (ltOfLeOfNeSubAddCancel : z ≤ max b c) (powBoundInProof_10 : z ≤ max a d) :
+    (argumentInProof_482 : z ≤ max b c) (powBoundInProof_10 : z ≤ max a d) :
     a * c * ((e * N) ^ 7 / N ^ 2) ≤ max (a * b) (c * d) * ((e * N) ^ 7 / N ^ 2) ∧
     b * d * ((e * N) ^ 7 / N ^ 2) ≤ max (a * b) (c * d) * ((e * N) ^ 7 / N ^ 2) ∧
     a * d * ((e * z) ^ 7 / N ^ 2) ≤ max (a * b) (c * d) * ((e * N) ^ 7 / N ^ 2) ∧
@@ -2671,7 +2671,7 @@ theorem powLeMax_39 {a b c d z N e : Γ} (hN : N ≠ 0) (he : e ≠ 0) (hz0Impl 
       exact mul_le_mul_left (le_max_right _ _) _
     · rw [mul_comm b N]
       exact mul_le_mul_left (le_max_left _ _) _
-    · rcases le_max_iff.mp ltOfLeOfNeSubAddCancel with h | h
+    · rcases le_max_iff.mp argumentInProof_482 with h | h
       · exact (powBoundInProof_1722 hN hz0Impl he hz.le h).trans
           (mul_le_mul_left (le_max_left _ _) _)
       · refine (powBoundInProof_1722 hN hz0Impl he hz.le h).trans ?_

@@ -24,7 +24,7 @@ theorem fixedFieldMemIcc (ta : subalgebraExpSym) (logBound_4 : logBound_19) (ran
   obtain ⟨p3Impl, r₀, γ, c, e', δ, mk, hAppIdentity_4, injectiveIdentity⟩ := h
   rw [sumLeIsNonarchimedean] at mk
   obtain ⟨d₂, d2, d3, logBound_4⟩ := logBound_4 𝔱 x _ z f d₁ hAppIdentity_4.tor.1 ta
-  obtain ⟨N₁, n1, totalDegreeIffEval⟩ := G.evalInProof_2.2
+  obtain ⟨N₁, n1, argumentInProof_518⟩ := G.evalInProof_2.2
   obtain ⟨tg, ce, -⟩ := st D U y G.evalInProof_2.1.1
   have expIdentity_19 : ∀ M, subringInProof p M → existsIsUnitFactorial (w M) ∈ subgroupSubalgebra D := fun M q => ((canonicalHeights D 3).2 _ (((canonicalHeights D 3).1 _).1 (hAppIdentity_4.zModIdentity M q).1).1).2.2
   have h1 : ∀ M, subringInProof p M → ∀ a ∈ aevalIdentity_2 D U, isAlgebraicIff (w M).1 *ᵥ a ∈ aevalIdentity_2 D U := fun M q => by
@@ -52,7 +52,7 @@ theorem fixedFieldMemIcc (ta : subalgebraExpSym) (logBound_4 : logBound_19) (ran
     obtain ⟨s, q, A, s1, s2, s3Impl, s4Impl, cardGt, synthInstanceCheckSynthOrder⟩ := logBound_4 l M nd.1.1.1.2 M0 countableMvPolynomial
     obtain ⟨s, rfl⟩ := (isUnit_iff_isUnit_det s).2 s4Impl.2.1.isUnit
     have valuationSubringMembership := kkImpl.1 (intermediateFieldMembership_2 s4Impl (l.2.coprime_iff_not_dvd.1 (s3Impl.of_dvd_right (dvd_mul_right _ _)).symm))
-    obtain ⟨π, pj⟩ := subgroupInProof_6.inlGtInr (l := l) tg.1.2.1 totalDegreeIffEval nd.1.1.2
+    obtain ⟨π, pj⟩ := subgroupInProof_6.inlGtInr (l := l) tg.1.2.1 argumentInProof_518 nd.1.1.2
     obtain ⟨r1, r2⟩ := R.lim σ γ mk l
     obtain ⟨Z, z1Impl, z2Impl, powMemAddSubmonoid⟩ := rangeLeStar _ D.L l ⟨_, D.mem⟩ (by have := (factorialBound l m).1; omega) (by
         rw [← mapMatrixIdentity_6 (Int.castRingHom ℚ_[l]), ← RingHom.map_det, eq_intCast]
@@ -103,7 +103,7 @@ theorem fixedFieldMemIcc (ta : subalgebraExpSym) (logBound_4 : logBound_19) (ran
       ⟨⟨⟨{s | s ∈ subgroupSubalgebra D ∧ (∀ b ∈ 𝔱, s.1 *ᵥ b = b) ∧ ∃ d : ℕ, d.Coprime N ∧ MvPolynomialIsHomogeneousCondition_2 d s.1}, fun ⟨a, b, _, c, d⟩ ⟨a', b', _, c', d'⟩ =>
         ⟨mul_mem a a', fun x m => by rw [Units.val_mul, ← mulVec_mulVec, b' x m, b x m], _, c.mul_left c', derivationInProof_15 d d'⟩⟩,
         one_mem _, fun _ _ => one_mulVec _, 1, N.coprime_one_left, one_pos, by simp, 1, 1, by simp [isAlgebraicIff], by simp [isAlgebraicIff]⟩, fun _ => Iff.rfl⟩
-    have aevalEqZero := lNeCard 𝒮 u T fun l m => by
+    have argumentInProof_447 := lNeCard 𝒮 u T fun l m => by
       obtain ⟨s, s1, q, A, s2, s3Impl, s4Impl, cardGt, synthInstanceCheckSynthOrder⟩ := primrecGtUnpair l m
       have natDegreeBound : ∀ a ∈ T, a ≠ l → a.1 ^ (2 * D.n + 1) ∣ _ := fun a b c =>
         (dvd_prod_of_mem (fun a : PrImpl => a.1 ^ (2 * D.n + 1)) (mem_erase.2 ⟨c, b⟩)).mul_left 3
@@ -139,7 +139,7 @@ theorem fixedFieldMemIcc (ta : subalgebraExpSym) (logBound_4 : logBound_19) (ran
     rw [← card_powerset, ← Nat.cast_le (α := ℕ∞), ← Set.encard_coe_eq_coe_finsetCard]
     refine le_trans (Set.encard_le_encard fun J m => ?_) ((Set.encard_image_le
       (fun Λ : Set (FlipCondition D.n ℚ) => T.filter fun l => ¬ ∀ B ∈ Λ, ‖(u l)⁻¹.1 * canonicalHeights_3 B‖ ≤ 1) _).trans this)
-    obtain ⟨s, s1, s2⟩ := aevalEqZero J (mem_powerset.1 m)
+    obtain ⟨s, s1, s2⟩ := argumentInProof_447 J (mem_powerset.1 m)
     obtain ⟨s3Impl, s4Impl, d, cardGt, synthInstanceCheckSynthOrder⟩ := (hS s).1 s1
     have e4 : s.1 * isAlgebraicIff (w (N ^ 2))⁻¹.1 * (ω * g).1 = (s * g).1 := congrArg Units.val (show s * (existsIsUnitFactorial (w (N ^ 2)))⁻¹ * (ω * g) = s * g by
       rw [← o, mul_assoc, inv_mul_cancel_left])
@@ -163,7 +163,7 @@ theorem fixedFieldMemIcc (ta : subalgebraExpSym) (logBound_4 : logBound_19) (ran
     have := Nat.mul_le_mul_left (Y ^ c₁) (Nat.pow_le_pow_left (show 2 ≤ Y by omega) 2)
     have := Nat.pow_pos (n := c₁) (show 0 < Y by omega)
     rw [pow_add]; omega
-  refine ⟨d₁ * d₂ * N₁ * c₀, fin.toFinset.image (·.1), Nat.mul_pos (Nat.mul_pos (Nat.mul_pos ta.valuationBound_5.1 d2) totalDegreeIffEval.1) (hc ▸ Nat.mul_pos
+  refine ⟨d₁ * d₂ * N₁ * c₀, fin.toFinset.image (·.1), Nat.mul_pos (Nat.mul_pos (Nat.mul_pos ta.valuationBound_5.1 d2) argumentInProof_518.1) (hc ▸ Nat.mul_pos
     (Nat.factorial_pos _) (Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem ((Int.cast_det (killingMatrix D.L ℤ)).symm.trans (by rw [z, Int.cast_zero])))), ?_,
     (Nat.pow_le_pow_right two_pos card_image_le).trans (logLeFinrank _ fin.coe_toFinset.le), fun l _ W a b c x m => ?_⟩
   · rw [← hY, pow_add, pow_add, pow_add, pow_add, pow_mul, pow_one]

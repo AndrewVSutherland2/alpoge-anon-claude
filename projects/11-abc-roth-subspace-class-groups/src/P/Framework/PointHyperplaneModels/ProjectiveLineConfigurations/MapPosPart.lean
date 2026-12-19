@@ -107,7 +107,7 @@ theorem distLeMul_82 {R η : ℝ} (hR : 0 ≤ R) (hx : LowStepFtopData x R) (hy 
 
 theorem distBound_77 {η : ℝ} (h : ∀ a, rankDistance (x.step a) (y.step a) ≤ η) (A : ℝ≥0) :
     dist x y ≤ dist x (x.truncate A) + dist y (y.truncate A) + 2 * A * √η := by
-  have isOpenMemTarget : dist (x.truncate A) (y.truncate A) ≤ 2 * A * √η :=
+  have argumentInProof_479 : dist (x.truncate A) (y.truncate A) ≤ 2 * A * √η :=
     distLeMul_82 A.2 (lowIteEqLeft x A) (lowIteEqLeft y A) fun a => by
       rw [stepIdentity, stepIdentity]
       split_ifs

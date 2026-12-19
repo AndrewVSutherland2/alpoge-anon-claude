@@ -98,8 +98,8 @@ def ArithmeticAbelianHeightsCondition_5 : Prop := IdealMvPolynomialCondition_21 
 def SideConditionFramesCondition : Prop := (IdealMvPolynomialCondition_21 fun _ => True) → ModelIdealCondition_9 Set.univ
 def ArgCondition_4 : Prop := ∀ 𝒟, ModelIdealCondition_9 𝒟 → MatrixDetNumberFieldCondition 𝒟
 
-theorem maxField (mvPolynomialDistinct : LiftCountCondition_2) (cover : ArithmeticAbelianHeightsCondition_5) (model : SideConditionFramesCondition) (field : ArgCondition_4) :
-    UnivDualConditionCondition_2 := fun maxInProof_9 => field _ (model (cover (mvPolynomialDistinct maxInProof_9)))
+theorem maxField (argumentInProof_488 : LiftCountCondition_2) (cover : ArithmeticAbelianHeightsCondition_5) (model : SideConditionFramesCondition) (field : ArgCondition_4) :
+    UnivDualConditionCondition_2 := fun maxInProof_9 => field _ (model (cover (argumentInProof_488 maxInProof_9)))
 
 theorem pairCondition_4 (h : PairCondition_4) : PairCondition_2 := fun P m k N f hf d ε hε =>
   let ⟨U, hU⟩ := h P m k N f hf ε hε

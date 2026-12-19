@@ -39,10 +39,10 @@ theorem distLePolynomialIff (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a' : �
   have analyticAtInProof : 0 < s.lam := by linarith
   have t0 : 0 ≤ s.t := by linarith
   have k1Impl : s.lam * (20 * s.lam)⁻¹ = 1 / 20 := by field_simp
-  obtain ⟨z, subringInProof_8, isOpenMemTarget, sh⟩ :=
+  obtain ⟨z, subringInProof_8, argumentInProof_479, sh⟩ :=
     distLeLam (T := T) (ok p) (hp p) hj B (sz p _ _ (by unfold ex; omega) (by omega))
-  simp only [k1Impl] at isOpenMemTarget sh
-  refine ⟨z, subringInProof_8, fun E hE => (isOpenMemTarget E hE).trans (by norm_num), fun hπ => (sh _ hπ).mono ?_⟩
+  simp only [k1Impl] at argumentInProof_479 sh
+  refine ⟨z, subringInProof_8, fun E hE => (argumentInProof_479 E hE).trans (by norm_num), fun hπ => (sh _ hπ).mono ?_⟩
   have r := hs (256 * (20 * s.lam * s.t * (s.erImpl (2 * a' + 1 + 1) * s.lam + 6 * (1 / 20))))
     (by nlinarith [mul_nonneg (mul_nonneg analyticAtInProof.le t0) (sub_nonneg.2 h2)])
   rw [Real.sqrt_mul (by norm_num), show (256 : ℝ) = 16 ^ 2 by norm_num,
@@ -69,10 +69,10 @@ theorem polynomialIffLeLam (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a' : ℕ
   have t0 : 0 ≤ s.t := by linarith
   have k : s.lam * (20 * s.lam)⁻¹ = 1 / 20 ∧ 2 * s.lam * (20 * s.lam)⁻¹ = 1 / 10 :=
     ⟨by field_simp, by field_simp; norm_num⟩
-  obtain ⟨z, subringInProof_8, isOpenMemTarget, last⟩ :=
+  obtain ⟨z, subringInProof_8, argumentInProof_479, last⟩ :=
     lamLeSubmoduleZMod (ok p) (hp p) hj B (sz p 1 _ le_rfl (by unfold ex; omega)) mid
-  simp only [k, pow_zero, mul_one, add_zero] at isOpenMemTarget last h32
-  refine ⟨z, subringInProof_8, fun E₁ E₂ h₁ h₂ => (isOpenMemTarget E₁ E₂ h₁ h₂).trans (by linarith),
+  simp only [k, pow_zero, mul_one, add_zero] at argumentInProof_479 last h32
+  refine ⟨z, subringInProof_8, fun E₁ E₂ h₁ h₂ => (argumentInProof_479 E₁ E₂ h₁ h₂).trans (by linarith),
     fun hδ hπ hπ' E hE => ?_⟩
   have eA := mul_le_mul_of_nonneg_right (anti (by omega : b ≤ 2 * b + 1 + 1)) analyticAtInProof.le
   have eB := mul_le_mul_of_nonneg_right (anti (by omega : a' + 1 ≤ b)) analyticAtInProof.le

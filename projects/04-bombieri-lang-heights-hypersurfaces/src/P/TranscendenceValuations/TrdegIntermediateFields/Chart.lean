@@ -47,8 +47,8 @@ end
 
 theorem uniformPoints_6 (varAtlas : UniformPoints.W.SubmoduleCondition_20) (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (subringInProof_26 : UniformBounds.ValuationSubringOverCondition_4) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (d2 : UniformBounds.UpdateSubringCondition) : UniformPoints.C.ValuationSubringOverCondition_3 := by
   intro F K _ _ _ _ fg σ _ _ z D isHomogeneousIdentity ι κ _ _ Θ b f m m0 hValueNeZero_37 H O o
-  refine or_iff_not_imp_left.2 fun existsNumberFieldFinrank => ?_
-  obtain ⟨_, ⟨j₁, rfl⟩, n1⟩ := not_subset.1 existsNumberFieldFinrank
+  refine or_iff_not_imp_left.2 fun argumentInProof_468 => ?_
+  obtain ⟨_, ⟨j₁, rfl⟩, n1⟩ := not_subset.1 argumentInProof_468
   have : Nonempty κ := ⟨j₁⟩
   obtain ⟨j, hj⟩ := Finite.exists_max fun j => O.valuation (f j)
   have v1 : 1 < O.valuation (f j) := (not_le.1 fun a => n1 ((O.valuation_le_one_iff _).1 a)).trans_le (hj j₁)

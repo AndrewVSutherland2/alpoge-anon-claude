@@ -34,13 +34,13 @@ private theorem indicatorGt_2 {𝒥 : Set ℝ} (measurableSetInProof_35 : Measur
   · simp [Set.indicator_of_notMem h]
 
 theorem matrixBound_40 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hrp : r < p) (hn : 1 ≤ n) (hrn : r ≤ n)
-    {κ : ℕ} {Z : MixedSampleSpace → Fin κ → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) {subMembership : ℝ≥0} (hlev : 1 ≤ subMembership)
+    {κ : ℕ} {Z : MixedSampleSpace → Fin κ → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) {argumentInProof_508 : ℝ≥0} (hlev : 1 ≤ argumentInProof_508)
     {𝒥 : Set ℝ} (measurableSetInProof_35 : MeasurableSet 𝒥) (hIooIdentity : 𝒥 ⊆ windowRange p) :
-    IsFixedByStabilizer Z (ArithmeticProofFramework.ResidueGeometry.aevalEqRange W (subMembership * r) (spanUniv_27 S subMembership 𝒥 Z)) ∧
+    IsFixedByStabilizer Z (ArithmeticProofFramework.ResidueGeometry.aevalEqRange W (argumentInProof_508 * r) (spanUniv_27 S argumentInProof_508 𝒥 Z)) ∧
     ∀ t : FinSignTypeAttributeData r, MeasurableConditionCondition n t → (∀ i j μ, t i j μ ≤ 1) → ∀ u : SpecAlgebraicClosureCarrier,
-      conePairing (spanUniv_27 S subMembership 𝒥 Z) (boxSum Finset.univ fun k : Fin κ => coneRev S n t (fun ω => Z ω k) u) -
-               subMembership * r * κ * coneInProof_9 p n t ≤
-        conePairing (ArithmeticProofFramework.ResidueGeometry.aevalEqRange W (subMembership * r) (spanUniv_27 S subMembership 𝒥 Z))
+      conePairing (spanUniv_27 S argumentInProof_508 𝒥 Z) (boxSum Finset.univ fun k : Fin κ => coneRev S n t (fun ω => Z ω k) u) -
+               argumentInProof_508 * r * κ * coneInProof_9 p n t ≤
+        conePairing (ArithmeticProofFramework.ResidueGeometry.aevalEqRange W (argumentInProof_508 * r) (spanUniv_27 S argumentInProof_508 𝒥 Z))
           (boxSum Finset.univ fun k : Fin κ => coneRev S n t (fun ω => Z ω k) u) := by
   have hPowEqPowAdd : ∀ k, IsUniformLocal fun ω => Z ω k := fun k =>
     hZImpl.comp (cardEqFintypeCardCardSubtype (Pi.evalAddMonoidHom (fun _ : Fin κ => Fin (r + 1) → ZMod (p ^ n)) k)
@@ -49,7 +49,7 @@ theorem matrixBound_40 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hrp
   have hSubmoduleMatrixEqBy_2 : ∀ t : FinSignTypeAttributeData r, MeasurableConditionCondition n t → ∀ u : SpecAlgebraicClosureCarrier,
       IsFixedByStabilizer Z (boxSum Finset.univ fun k : Fin κ => coneRev S n t (fun ω => Z ω k) u) := fun t ht u =>
     (submoduleMatrixIsClosed (X := W.M.F) Z).1.spanInProof fun k _ => (submoduleMatrix_22 S ht (hPowEqPowAdd k) u).mono (hfunImpl k)
-  have hAddBound_23 : IsFixedByStabilizer Z (spanUniv_27 S subMembership 𝒥 Z) :=
+  have hAddBound_23 : IsFixedByStabilizer Z (spanUniv_27 S argumentInProof_508 𝒥 Z) :=
     (submoduleMatrix_36 (W := W) Z).fib _ _ _ fun x _ => hSubmoduleMatrixEqBy_2 _ (indicatorGt_2 measurableSetInProof_35 hrn _) _
   refine ⟨submoduleMatrix_35 hZImpl.1 hAddBound_23 _, fun t ht _ u => ?_⟩
   obtain ⟨J, hJImpl⟩ := hZImpl.1
@@ -58,19 +58,19 @@ theorem matrixBound_40 (hW : ZeroFreeHalfPlane.IooCondition) (hp : 7 ≤ p) (hrp
   have hvImpl := (hSubmoduleMatrixEqBy_2 t ht u).mono dependsOnInProof_16
   rw [iocIdentity hB (hAddBound_23.mono dependsOnInProof_16)]
   have h1 := (projIdentity (submoduleMatrixIsClosed (X := W.M.F) (submoduleSize J)).1 (submoduleMatrixIsClosed (X := W.M.F) (submoduleSize J)).2
-    (spanUniv_27 S subMembership 𝒥 Z ⊞₂ (subMembership * r : ℝ≥0) • (RenamedBlock.ofFinset J).smulNegCoordinateFiltration W)).2.2.1 _ hvImpl
+    (spanUniv_27 S argumentInProof_508 𝒥 Z ⊞₂ (argumentInProof_508 * r : ℝ≥0) • (RenamedBlock.ofFinset J).smulNegCoordinateFiltration W)).2.2.1 _ hvImpl
   have h2 := ZeroSmulMetricSpaceTheory.matrixBound (boxSum Finset.univ fun k : Fin κ => coneRev S n t (fun ω => Z ω k) u)
-    (spanUniv_27 S subMembership 𝒥 Z) ((subMembership * r : ℝ≥0) • (RenamedBlock.ofFinset J).smulNegCoordinateFiltration W)
+    (spanUniv_27 S argumentInProof_508 𝒥 Z) ((argumentInProof_508 * r : ℝ≥0) • (RenamedBlock.ofFinset J).smulNegCoordinateFiltration W)
   have h3 := matrixBound_2 ((RenamedBlock.ofFinset J).smulNegCoordinateFiltration W) Finset.univ fun k : Fin κ => coneRev S n t (fun ω => Z ω k) u
   have h4 : ∀ k ∈ (Finset.univ : Finset (Fin κ)),
       -coneInProof_9 p n t ≤ conePairing ((RenamedBlock.ofFinset J).smulNegCoordinateFiltration W) (coneRev S n t (fun ω => Z ω k) u) := fun k _ => by
     rw [ZeroSmulMetricSpaceTheory.matrixIdentity]; exact coneLeMatrix_4 S ht (hPowEqPowAdd k) u _
   have h5 := Finset.sum_le_sum h4
   simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h5
-  rw [ZeroSmulMetricSpaceTheory.matrixIdentity_2, ZeroSmulMetricSpaceTheory.matrixIdentity _ (spanUniv_27 S subMembership 𝒥 Z),
+  rw [ZeroSmulMetricSpaceTheory.matrixIdentity_2, ZeroSmulMetricSpaceTheory.matrixIdentity _ (spanUniv_27 S argumentInProof_508 𝒥 Z),
     ZeroSmulMetricSpaceTheory.matrixIdentity _ ((RenamedBlock.ofFinset J).smulNegCoordinateFiltration W),
-    ZeroSmulMetricSpaceTheory.matrixIdentity _ (spanUniv_27 S subMembership 𝒥 Z ⊞₂ (subMembership * r : ℝ≥0) • (RenamedBlock.ofFinset J).smulNegCoordinateFiltration W)] at h2
-  have hθ : (0 : ℝ) ≤ ((subMembership * r : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
+    ZeroSmulMetricSpaceTheory.matrixIdentity _ (spanUniv_27 S argumentInProof_508 𝒥 Z ⊞₂ (argumentInProof_508 * r : ℝ≥0) • (RenamedBlock.ofFinset J).smulNegCoordinateFiltration W)] at h2
+  have hθ : (0 : ℝ) ≤ ((argumentInProof_508 * r : ℝ≥0) : ℝ) := NNReal.coe_nonneg _
   have h6Impl := mul_le_mul_of_nonneg_left (h5.trans h3) hθ
   push_cast at h6Impl h2 ⊢
   unfold projFixedByStabilizer

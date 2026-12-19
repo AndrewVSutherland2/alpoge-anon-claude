@@ -97,7 +97,7 @@ end DerivationPointCondition
 open DerivationPointCondition in
 theorem dualBGt_2 : LiftHeightTransferCondition_11 := by
   intro dual ext G G' hL bGt cramer E _ g ι F _ _ x D z hy hD hF hgen
-  obtain ⟨algOfSizeNatAbs, mvPolynomialDistinct, dependent, -, -, -, -, deriv, -⟩ := bGt
+  obtain ⟨algOfSizeNatAbs, argumentInProof_488, dependent, -, -, -, -, deriv, -⟩ := bGt
   obtain ⟨hτ, -, hx⟩ := hF
   have hG := hL.1
   have isAlgebraicInProof_2 : ∀ {f : E.K} {e : ℕ}, AlgOfSize e E.y f → e ≤ G' g → f ∈ z.A :=
@@ -129,7 +129,7 @@ theorem dualBGt_2 : LiftHeightTransferCondition_11 := by
       by_contra hNeInProof
       have hm := mvPolynomialIdentity_16 z x (z.val ∘ x) hxA p
       have heightLeFinrank : AlgOfSize (G g) E.y (aeval x p) :=
-        (mvPolynomialDistinct E g ι).1 x _ hx ⟨p, 1, hp, boundedDegreeMvPolynomial_2 g, by simp, by simp⟩
+        (argumentInProof_488 E g ι).1 x _ hx ⟨p, 1, hp, boundedDegreeMvPolynomial_2 g, by simp, by simp⟩
       have hi : (aeval x p)⁻¹ ∈ z.A :=
         isAlgebraicInProof_2 (algOfSizeNatAbs E (G g) _ _ heightLeFinrank heightLeFinrank).2.2.2.1 (cardLePow hL (k := 1) (by norm_num) le_rfl)
       exact (eqOrNeInvZeroEq z hm.1 hi hNeInProof).2 (hm.2.trans hp0)

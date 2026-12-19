@@ -117,7 +117,7 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
   have subalgebraMatrixOfReal := coneLam S hγ hE lam
   have gVImpl := coneInProof_11 S hγ hV
   have inlInProof_2 := coneInProof_11 S hγ hE
-  have totalDegreeIffEval : N'.down ⊞₂ N.down =
+  have argumentInProof_518 : N'.down ⊞₂ N.down =
       (S.co (gam U) lam (o + 1) V ⊞₂ S.co (gam U) lam (m + 1) E) ⊞₂ lam • negCoordinateFiltration W (I₀ ∪ I₁) := by
     rw [hGamIdentity_8, hGamIdentity_10, UnionSdiffOfSubsetDisjointSdiffTheory.lamSubmoduleIdentity_2 hd (cVImpl.2.renamingZIdentity mvPolynomialInProof_44) (subalgebraMatrixOfReal.2.renamingZIdentity contDiffAtInProof)]
   have top : (S.G (gam U) (o + 1) (o + 1) V ⊞₂ S.G (gam U) (m + 1) (m + 1) E) ⊞₂
@@ -146,7 +146,7 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
   have low : ∀ γ, S.G γ (m + 1) (o + 1) Za = S.G γ (o + 1) (o + 1) V := fun γ => by
     rw [← S.addIdentityFilterEq le_rfl hj]
     exact congrArg _ hred
-  have mvPolynomialDvdAeval : ∀ γ, IsWindowRangeWeight p γ → S.G γ (o + 1) (o + 1) V ⊞₂ S.G γ (m + 1) (m + 1) E =
+  have argumentInProof_489 : ∀ γ, IsWindowRangeWeight p γ → S.G γ (o + 1) (o + 1) V ⊞₂ S.G γ (m + 1) (m + 1) E =
       S.G γ (m + 1) (o + 1) Y ⊞₂ S.G γ (m + 1) (m + 1) E := fun γ linkInProof_2 => by
     have sh := S.submoduleZMod_25 linkInProof_2 hj le_rfl (by omega : o + 1 ≤ m + 1 + c) 1 Za E hZE
     simp only [mul_one] at sh
@@ -183,7 +183,7 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
   obtain ⟨-, -, -, comapBound⟩ := pointSubmoduleMatrixCondition (B := RenamedBlock.ofFinset (I₀ ∪ I₁)) ⟨hxc.1, subringIff_3.2 hxc.2⟩
       (subringIff_3.2 hx)
     (by rw [topEqSubmoduleSize_2]; exact top)
-  rw [zMod_14, depInProof_51, totalDegreeIffEval, ← oneSmulSubringEq]
+  rw [zMod_14, depInProof_51, argumentInProof_518, ← oneSmulSubringEq]
   have hConeIdentity_10 := (coneInProof_11 S hγ hYSubsetMulAction).2
   refine comapBound _ (subringIff_3.2 (hConeIdentity_10.renamingZIdentity fun ω ω' h => ?_)) ?_
   · rw [split, split, mvPolynomialInProof_44 fun n hn => h n (hUnionEqCoeSubset hn), contDiffAtInProof fun n hn => h n (hUnionEqCoeSubset_2 hn)]
@@ -205,7 +205,7 @@ theorem lamHunif_2 : LamSubmoduleCondition_12 := by
         show submoduleZMod_147 ω = submoduleZMod_147 ω'
         rw [split, split, show V ω = V ω' from e₁, show E ω = E ω' from e₂]
     rw [e, (matrixIdentity_19 hIndepIdentity_62 hConeIdentity_10).1, matrixIdentity, S.matrixEqMul_2 hγ le_rfl hYSubsetMulAction]
-  rw [topEqSubmoduleSize_2, mass, hGamIdentity_3, mvPolynomialDvdAeval _ hγ, zMod_8, mvPolynomialDvdAeval _ hγ']
+  rw [topEqSubmoduleSize_2, mass, hGamIdentity_3, argumentInProof_489 _ hγ, zMod_8, argumentInProof_489 _ hγ']
   have pos : ∀ u, SubmoduleMatrixSubmoduleSize u → 0 ≤ RadialMetricAction.conePairing (S.G (gam U) (m + 1) (o + 1) Y) u := fun u hu =>
     matrixNonneg (S.eqvReflSubmoduleMatrix hγ hj) (S.diffHj hγ hγ le_rfl le_rfl hj) hY hu
   have n₁ := pos _ ⟨I₁, inlInProof_2.2.mono (submoduleSize_2 contDiffAtInProof)⟩
@@ -311,9 +311,9 @@ theorem lamElimBind : LamSubmoduleCondition_11 := by
       rw [ResidueGeometry.polynomialIdentityEqZMod hle, map_pow, map_natCast]
     rw [ResidueGeometry.polynomialIdentityIdentity_2 hle, ResidueGeometry.polynomialIdentityIdentity hle, ez, e0, e1, hp]
   have up := (IsAlgClosedCharZeroCondition.lamAevalIdentity p W Dg S U lam o hU hI ok ι 0 (o + 1) le_rfl).2 g I hg hd
-  have totalDegreeIffEval := (lamSubmoduleSubfield p W Dg S U lam o ι 0 hU hI ok).2 g I hg hd
+  have argumentInProof_518 := (lamSubmoduleSubfield p W Dg S U lam o ι 0 hU hI ok).2 g I hg hd
   have hfix : N'.map (W.rank_act g) = N' := OppositeFiltrationPair.ext (by show g • N'.up = N'.up; rw [hMulEqDivMulLeSelf]; exact up)
-    (by show g • N'.down = N'.down; rw [lamHunif_5]; exact totalDegreeIffEval)
+    (by show g • N'.down = N'.down; rw [lamHunif_5]; exact argumentInProof_518)
   obtain ⟨c', hc'⟩ := existsAtTopGam S hU hI ok ι ha N' hMulEqDivMulLeSelf lamHunif_5
   refine ⟨c', hc'.mono fun D hD => ?_⟩
   have key := (OppositeFiltrationPair.TorCondition.isHomogeneousIff_2 (W.rank_act g)).2 hD

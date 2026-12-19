@@ -31,10 +31,10 @@ structure subringInProof_10 (C : D.BaseBaseIsAlgebraicYData) (o : SubgroupMatRan
   pt : ∀ x, MvPolynomialIsHomogeneousCondition_4 v C (o.pr x) ↔ ∃ t : ℂˣ, m.Pt v.V (t • x)
   logLeNatAbs : ∀ N j : ℕ, N.Coprime p → ∃ A, SubalgebraCondition_5 v o (3 * N) j A ∧ subringInProof m A ∧ (j = 0 → N ∈ ActValidCondition D.n p → ¬ p ∣ A.relIndex m.Γ) ∧
     ∀ (d : ℕ) η A', d.Coprime p → DenEqvCondition D D d (o.mat η) → SubalgebraCondition_5 v o (3 * N * d ^ 2) j A' → A' ≤ cjImpl η A
-theorem mulIdentity_304 (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (factorialBoundIdentity : ElimMvPolynomialCondition) (logLeNatAbs : SubmoduleCompletionCoprimeCondition) (mk : ExpSymCoprimeCondition) (is : Is o 1 C 3 m) :
+theorem mulIdentity_304 (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) (tendstoGtAtTop_2 : AdelicGaloisAction.ExpSymSubgroupCondition) (factorialBoundIdentity : ElimMvPolynomialCondition) (argumentInProof_481 : SubmoduleCompletionCoprimeCondition) (mk : ExpSymCoprimeCondition) (is : Is o 1 C 3 m) :
     ∃ E, expAevalIdentity fun _ v => subringInProof_10 C o m E v := let ⟨E, P, h⟩ := continuousLinearMapProj epImpl e2 tendstoGtAtTop_2 D
   ⟨E, impMulPos (maxGt_2 (maxGt_2 (maxGt_2 h (impPrimeGt (primeFactorsCardMem D.n three_pos))) (factorialBoundIdentity D C 3 T o m three_pos dvd_rfl is).2)
-    (maxGt_2 (logLeNatAbs D C 3 T o m three_pos dvd_rfl is).2.1 (mk D C 3 T o m three_pos dvd_rfl is))) fun _ _ _ ⟨⟨⟨a, b⟩, c⟩, d, e⟩ =>
+    (maxGt_2 (argumentInProof_481 D C 3 T o m three_pos dvd_rfl is).2.1 (mk D C 3 T o m three_pos dvd_rfl is))) fun _ _ _ ⟨⟨⟨a, b⟩, c⟩, d, e⟩ =>
       ⟨is, P, a, c.1, b, e, fun N j A r s t => (c.2.2.2.2 N j A r s t).imp_right And.left, c.2.1, d⟩⟩
 def AIdentityRationalPointCondition (C : D.BaseBaseIsAlgebraicYData) (o : SubgroupMatRangeMatData T D) (m : T.AlgebraicNumbersMatrixIntermediate) (x : T.X) (σ : ℂ ≃+* ℂ) : Prop := σ (C.ζ 3) = C.ζ 3 ∧
   (∃ u, C.SrcTgtCoreConditionToRData σ (o.pr x) (o.pr x) u) ∧ RationalPointAlgebraicNumbers_4 C o m x σ ∧ ∀ x' i, o.pr x' = o.pr x → T.ev x' (m.z i) = 1 → RationalPointAlgebraicNumbers_4 C o m x' σ
@@ -113,10 +113,10 @@ theorem matrixEqMul_14 {S : EvenAevalIdentityValuationData} (al : matrixInProof_
     expAevalIdentity fun _ v => ∀ d α y, DenEqvCondition D D d α → MvPolynomialIsHomogeneousCondition_4 v (S.C D) y → MvPolynomialIsHomogeneousCondition_4 v (S.C D) (algebraicIndependentEqZero α y) :=
   (al D D).imp fun _ h => ⟨h.1, fun p a b V _ l => (h.2 p a b ⟨V, l⟩).2.1⟩
 theorem detMatrixInj_4 (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) : SubgroupZModModelCondition_6 := by
-  intro _ tendstoGtAtTop_2 detMatrix powDvdIdeal subtypeEqIdeal _ inj _ matrixMemSubgroup aevalEqSubring canonicalHeights_5 factorialBoundIdentity fkImpl traceEqZero pderivGt logLeNatAbs mk rec mvPolynomialIff valuationEqMinpoly S al D c 𝔱 factorialBound
+  intro _ tendstoGtAtTop_2 detMatrix powDvdIdeal subtypeEqIdeal _ inj _ matrixMemSubgroup aevalEqSubring canonicalHeights_5 factorialBoundIdentity fkImpl traceEqZero pderivGt argumentInProof_481 mk rec mvPolynomialIff valuationEqMinpoly S al D c 𝔱 factorialBound
   obtain ⟨T, o, m, is⟩ := exists_level_three_model detMatrix (S.C D)
   obtain ⟨x, rfl, r⟩ := (factorialBoundIdentity D _ 3 T o m three_pos dvd_rfl is).1 c (pderivGt D c 𝔱 factorialBound).1
-  obtain ⟨E, ev⟩ := mulIdentity_304 epImpl e2 tendstoGtAtTop_2 factorialBoundIdentity logLeNatAbs mk is
+  obtain ⟨E, ev⟩ := mulIdentity_304 epImpl e2 tendstoGtAtTop_2 factorialBoundIdentity argumentInProof_481 mk is
   have h := maxGt_2 (maxGt_2 ev (impPrimeGt ((subtypeEqIdeal T m m).2 x r))) (aIdentity_5 fkImpl traceEqZero is r (pderivGt D _ 𝔱 factorialBound).1).1
   obtain ⟨⟨r1, r2⟩, -⟩ := rec D (S.C D) _ 𝔱 ⟨S⟩ factorialBound
   refine ⟨impMulPos (maxGt_2 h r1) ?_, impValuationSubring (maxGt (maxGt r2 (valuationEqMinpoly S al D _ 𝔱 3 T o m factorialBound three_pos dvd_rfl is))
@@ -152,9 +152,9 @@ theorem subringMembership_57 (aevalEqSubring : ValuationSubringCondition_5) (G :
   obtain ⟨t, e⟩ := QuotientGroup.mk_out_eq_mul (A.subgroupOf m.Γ) ⟨g, a⟩⁻¹
   exact b2Impl (⟨g, a⟩⁻¹ : m.Γ) t.1.1 t.2 (by simpa [e] using sumBound_8 (inf_le_right.trans (iInf_le B _)) on)
 theorem canonicalHeightsPderivGt (epImpl : GaloisActionOnPoints.IsAlgebraicSubringCondition_2) (e2 : GaloisActionOnPoints.OfRealCondition) : SubgroupZModModelCondition_4 := by
-  rintro _ tendstoGtAtTop_2 _ _ _ _ aevalEqSubring canonicalHeights_5 factorialBoundIdentity fkImpl traceEqZero pderivGt logLeNatAbs mk rec valuationEqMinpoly S al D c 𝔱 _ T o m factorialBound M0 M3Impl is rfl
+  rintro _ tendstoGtAtTop_2 _ _ _ _ aevalEqSubring canonicalHeights_5 factorialBoundIdentity fkImpl traceEqZero pderivGt argumentInProof_481 mk rec valuationEqMinpoly S al D c 𝔱 _ T o m factorialBound M0 M3Impl is rfl
   obtain ⟨x₀, rfl, r⟩ := (factorialBoundIdentity D _ 3 T o m M0 M3Impl is).1 c (pderivGt D c 𝔱 factorialBound).1
-  obtain ⟨E, ev⟩ := mulIdentity_304 epImpl e2 tendstoGtAtTop_2 factorialBoundIdentity logLeNatAbs mk is
+  obtain ⟨E, ev⟩ := mulIdentity_304 epImpl e2 tendstoGtAtTop_2 factorialBoundIdentity argumentInProof_481 mk is
   refine impValuationSubring (maxGt (maxGt (rec D (S.C D) _ 𝔱 ⟨S⟩ factorialBound).1.2 (valuationEqMinpoly S al D _ 𝔱 3 T o m factorialBound M0 M3Impl is))
     (maxGt (primeImp ev) (aIdentity_5 fkImpl traceEqZero is r (pderivGt D _ 𝔱 factorialBound).1).2)) ?_
   rintro p v hp ⟨⟨rc, etaleLam⟩, ev, fx⟩ s δ Φ x I τ w y ty pxImpl z1Impl B W pt h

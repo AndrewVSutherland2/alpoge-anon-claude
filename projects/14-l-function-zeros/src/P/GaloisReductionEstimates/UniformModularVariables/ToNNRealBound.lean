@@ -31,19 +31,19 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 set_option maxHeartbeats 800000 in
 theorem toNNRealBound_7 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCondition L) : ∀ infinitePlaceInProof k : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
-    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
+    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (argumentInProof_458 : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
-      E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
+      E.CardInfinitePlaceCondition infinitePlaceInProof argumentInProof_458 m q q' X Xb →
     ∀ (r : ℕ) (t : ℝ), 0 ≤ t → t ≤ E.A → E.P ^ r ∣ q' → (r : ℝ) ≤ E.Z ^ 3 →
     ∀ (a : MeasurableBddAboveCarrier L) (k₁ : κ), E.MatrixPosCardBitsData m a q →
       E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (t.toNNReal • entropyFiltration E.w.W (E.finrankBound r (X k₁)))) - E.g.β * (E.Z ^ k)⁻¹ ≤
-          E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (t.toNNReal • E.submoduleInProof_159 detEqFromCols (E.P ^ r) X Xb)) ∧
-        -(E.g.β * (E.Z ^ k)⁻¹) ≤ E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (t.toNNReal • E.submoduleInProof_159 detEqFromCols (E.P ^ r) X Xb)) := by
+          E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (t.toNNReal • E.submoduleInProof_159 argumentInProof_458 (E.P ^ r) X Xb)) ∧
+        -(E.g.β * (E.Z ^ k)⁻¹) ≤ E.S.b (E.ℛ.fractionRingAlgebraMap a q (X k₁)) (E.S.isUnitIffEval (t.toNNReal • E.submoduleInProof_159 argumentInProof_458 (E.P ^ r) X Xb)) := by
   intro infinitePlaceInProof k
   obtain ⟨k', c₁, logInProof_154⟩ := matrixBound_51 (L := L) (infinitePlaceInProof + 5) (k + 1)
   obtain ⟨c₂, sqrtLog_7⟩ := powBoundInProof_44 (L := L)
   refine ⟨max (max c₁ c₂) (infinitePlaceInProof + k + 10), ?_⟩
-  intro E hE ι κ _ _ _ _ detEqFromCols m q q' _ _ X Xb hF r t ht0Impl htA hr realInProof_42 a k₁ elimSym_2
+  intro E hE ι κ _ _ _ _ argumentInProof_458 m q q' _ _ X Xb hF r t ht0Impl htA hr realInProof_42 a k₁ elimSym_2
   have hCoeffMemExpBound : E.SubringLamCondition c₁ := hE.mono (le_trans (le_max_left _ _) (le_max_left _ _))
   have monicInProof_35 : E.SubringLamCondition c₂ := hE.mono (le_trans (le_max_right _ _) (le_max_left _ _))
   have hMonoIdentity : E.SubringLamCondition (infinitePlaceInProof + k + 10) := hE.mono (le_max_right _ _)
@@ -103,23 +103,23 @@ theorem toNNRealBound_7 (hH : GaloisPrimeEstimates.NeZeroMeasurableConditionCond
     nlinarith
   have initInProof_2 := ArtinLSeries.LocalResolutionData.AndTruePowDvdPowTheory.lamMatrix E elimSym_2
   obtain ⟨hU, hpr, hG, hLocIdentity_40, hLogIdentity_20, hLogIdentity_34⟩ :=
-    ArtinLSeries.RingHomSurjectiveSurjInvEqTheory.sizeZMod E detEqFromCols m q q' X Xb infinitePlaceInProof hF r hr realInProof_42 k₁
-  set optionInProof_2 := ArtinLSeries.RingHomSurjectiveSurjInvEqTheory.submoduleExpIdentity_22 E detEqFromCols r X Xb k₁ with artinLSeries_85
-  set V := ArtinLSeries.RingHomSurjectiveSurjInvEqTheory.zModExpIdentity E detEqFromCols r X Xb k₁ with hVdef
+    ArtinLSeries.RingHomSurjectiveSurjInvEqTheory.sizeZMod E argumentInProof_458 m q q' X Xb infinitePlaceInProof hF r hr realInProof_42 k₁
+  set optionInProof_2 := ArtinLSeries.RingHomSurjectiveSurjInvEqTheory.submoduleExpIdentity_22 E argumentInProof_458 r X Xb k₁ with artinLSeries_85
+  set V := ArtinLSeries.RingHomSurjectiveSurjInvEqTheory.zModExpIdentity E argumentInProof_458 r X Xb k₁ with hVdef
   obtain ⟨hMulEqE, hUV, overIndep_2⟩ := indepIff.1 hU
   obtain ⟨hMatrixIdentity_252, hMatrixIdentity_73⟩ := entropyFiltration_pair_and_orthogonal_of_indep (W := E.w.W) overIndep_2
   have argumentInProof_255 := (ArtinLSeries.LamDenseIsDenseLamData.matrixIdentity_247 E.S hU).2
-  set G := E.submoduleInProof_159 detEqFromCols (E.P ^ r) X Xb with hGdef
+  set G := E.submoduleInProof_159 argumentInProof_458 (E.P ^ r) X Xb with hGdef
   have hGIdentity_6 : G = entropyFiltration E.w.W optionInProof_2 ⊞₂ entropyFiltration E.w.W V := hG.symm.trans hMatrixIdentity_252
   have hNormIdentityIdentity_4 : (entropyFiltration E.w.W optionInProof_2).firstMoment = 0 := (E.w.W.normIdentity (setoidKer hMulEqE.1)).1
   have hNormIdentityIdentity_3 : (entropyFiltration E.w.W V).firstMoment = 0 := (E.w.W.normIdentity (setoidKer hUV.1)).1
   have monicInProof_33 : G.firstMoment = 0 := by rw [← hG]; exact (E.w.W.normIdentity (setoidKer hU.1)).1
   have hFinrankBoundEqNormIdentity : (entropyFiltration E.w.W (E.finrankBound r (X k₁))).firstMoment = 0 := (E.w.W.normIdentity (setoidKer hLocIdentity_40)).1
   have hLogEqLogNatCastNonneg_9 : 0 ≤ Real.log (Fintype.card (expIdentity E.w.D (E.P ^ r))) := Real.log_natCast_nonneg _
-  have hExpIdentityIdentity_6 : 0 ≤ Real.log (Fintype.card ((κ → expIdentity E.w.D q) × ({b : ι // b ≠ detEqFromCols k₁} → expIdentity E.w.D (E.P ^ r)))) :=
+  have hExpIdentityIdentity_6 : 0 ≤ Real.log (Fintype.card ((κ → expIdentity E.w.D q) × ({b : ι // b ≠ argumentInProof_458 k₁} → expIdentity E.w.D (E.P ^ r)))) :=
     Real.log_natCast_nonneg _
   have hsum : Real.log (Fintype.card (expIdentity E.w.D (E.P ^ r))) +
-      Real.log (Fintype.card ((κ → expIdentity E.w.D q) × ({b : ι // b ≠ detEqFromCols k₁} → expIdentity E.w.D (E.P ^ r)))) ≤
+      Real.log (Fintype.card ((κ → expIdentity E.w.D q) × ({b : ι // b ≠ argumentInProof_458 k₁} → expIdentity E.w.D (E.P ^ r)))) ≤
         E.sc.T := by
     have a1 : E.Z ^ 4 ≤ E.Z ^ (infinitePlaceInProof + 4) := pow_le_pow_right₀ hZ1 (by omega)
     have a3 : (3 : ℝ) ≤ E.Z ^ 2 := by nlinarith

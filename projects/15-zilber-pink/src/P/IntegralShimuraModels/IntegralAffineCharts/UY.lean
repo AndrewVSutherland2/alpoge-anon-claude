@@ -128,10 +128,10 @@ def hcoordEachInl (S : EvenAevalIdentityValuationData) : Prop := MulSemiringActi
     W.FinFiniteDimensionalAlgebraicData H N₀ ∧ W.PrimeValuationSubringCondition_4 N₀ ∧ W.SubmoduleParSubalgebraMatrixBindData o m ε.symm ∧ ∀ p : ℕ, p.Prime → ¬ p ∣ N₀ → ∀ (v : valuationSubringInProof p) r m₀ δ,
       MulSemiringActionCarrier.SubgroupValuationSubringCoprimePhi (S.C D) 𝔱 o m x v K r m₀ δ → W.PrimeSubgroupEquivEtaleLamToData N₀ v
 
-theorem evalEqZero_3 (S : EvenAevalIdentityValuationData) (rangeIdentity_3 : hcoordEachInl S) (existsCastSubmatrix : PlaceMaxPrimeCondition) (c1 : MvPolynomialAlgebraicNumbers) (c2 : C2Impl) (c3Impl : fEqFinrank) (ofNatCond : logHeightDistinct) (ofNatCond_2 : matrixLeSubmodule) (dvdRflAlg : evalNeEvalEval) (dvdRflMk : xMemCard) (htFinrankBound : derivativeEqSubmodule)
+theorem evalEqZero_3 (S : EvenAevalIdentityValuationData) (argumentInProof_500 : hcoordEachInl S) (argumentInProof_466 : PlaceMaxPrimeCondition) (c1 : MvPolynomialAlgebraicNumbers) (c2 : C2Impl) (c3Impl : fEqFinrank) (ofNatCond : logHeightDistinct) (ofNatCond_2 : matrixLeSubmodule) (dvdRflAlg : evalNeEvalEval) (dvdRflMk : xMemCard) (htFinrankBound : derivativeEqSubmodule)
     (mkHu : CardMvPolynomialCondition) (inj : IntegralExpansions.ValuationSubringAevalCondition) : MulSemiringActionCarrier.MvPolynomialSubgroupCondition_3 S := fun D 𝔱 T o m x b hm hx ε li N K₁ n0 fd => by
-  obtain ⟨s, l, H, μ, N₀, K, W, sh, h1, h2, A, g, prodEqZero, h⟩ := rangeIdentity_3 D 𝔱 T o m x b hm hx ε li N K₁ n0 fd
-  obtain ⟨𝒢, ok, G⟩ := existsCastSubmatrix _ _ _ _ W _ H _ A g
+  obtain ⟨s, l, H, μ, N₀, K, W, sh, h1, h2, A, g, prodEqZero, h⟩ := argumentInProof_500 D 𝔱 T o m x b hm hx ε li N K₁ n0 fd
+  obtain ⟨𝒢, ok, G⟩ := argumentInProof_466 _ _ _ _ W _ H _ A g
   refine ⟨s, l, H, μ, N₀, K, 𝒢, sh, A.fin.2.2.1, h1, h2, G, fun p hp n v r m₀ δ inrLeValuation => ⟨W.etaleCoordinates_2 v, ?_⟩⟩
   have h := h p hp.out n v r m₀ δ inrLeValuation
   obtain ⟨a1, a2, a3, a4Impl, ackBound_2, ackBound_3, a7⟩ := c1 _ _ _ _ W _ H _ A p v h 𝒢 ok

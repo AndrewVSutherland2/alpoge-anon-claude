@@ -117,8 +117,8 @@ private theorem stepLeReal_2 (H : ComapBoundStepData α α' β β') (hβ : L2Fil
     (hc : SupportMonomialComapBoundStepStep e c fun m => supportMonomial_3 p H.hValueEqZero_2 j (Int.fract ((((i : ℕ) : ℝ) - m) / J)) ϱ) (t : ℝ) :
     RealValuedLattice.rankDistance ((ξ.subInProof_12 j s c).step t) ((ξ.subInProof_12 j s (supportMonomial_3 p hβ j ((i : ℕ) / J) ϱ)).step t) ≤
       4 * ν.real (matrixAckMembership a b ϱ ∪ (fun ω => ((p : ℝ) ^ j * a ω, (p : ℝ) ^ j * -b ω)) ⁻¹' depInProof_6 J i) := by
-  have measureInProof_2 := Φ.measurableGtENNReal ha
-  have submoduleInProof_8 := Φ.measurableGtENNReal hb
+  have argumentInProof_487 := Φ.measurableGtENNReal ha
+  have argumentInProof_510 := Φ.measurableGtENNReal hb
   let k : ℤ → ℤ := fun m => if m ∈ mulMemLinearMap e then ⌊(((i : ℕ) : ℝ) - m) / J⌋ else 0
   obtain ⟨c', hc'⟩ := existsIntMono (R := ϱ * p ^ j + (mulMemLinearMap e).sup fun m => (k m).natAbs) e
     (fun m => supportMonomial_11 (supportMonomial_3 p H.hValueEqZero_2 j (Int.fract ((((i : ℕ) : ℝ) - m) / J)) ϱ) (k m))
@@ -134,7 +134,7 @@ private theorem stepLeReal_2 (H : ComapBoundStepData α α' β β') (hβ : L2Fil
     exact maxMinMemIcc _ x
   refine (hc'.maxIdentity maxIdentity (fun ω => mem _) fun m => ((supportMonomialGe p H.hValueEqZero_2 j _ ϱ).maxIdentity ha ha').shift (k m)).stepLeReal
     ((supportMonomialGe p hβ j _ ϱ).maxIdentity hb' (by simpa only [neg_neg] using hb))
-    ((measurableSetInProof_17 measureInProof_2 submoduleInProof_8 ϱ).union ((measurableSetDep_2 J i).preimage (by fun_prop))) (fun ω hω => ?_) ξ j s t
+    ((measurableSetInProof_17 argumentInProof_487 argumentInProof_510 ϱ).union ((measurableSetDep_2 J i).preimage (by fun_prop))) (fun ω hω => ?_) ξ j s t
   simp only [matrixAckMembership, mem_union, mem_ofPred_eq, not_or, not_lt, mem_preimage] at hω
   simp only [k, mem, ite_true]
   push_cast
@@ -181,8 +181,8 @@ theorem supportMonomialDistinct (hM : M.mass = 1) (H : ComapBoundStepData α α'
   obtain ⟨B, hB⟩ : ∃ B : Fin J → Set Ω, ∀ i,
     B i = (fun ω => ((p : ℝ) ^ j * f true ω, (p : ℝ) ^ j * -f false ω)) ⁻¹' depInProof_6 J i := ⟨_, fun _ => rfl⟩
   have sum : ∑ i, ν.real (B i) ≤ 1 := by
-    have measureInProof_2 := Φ.measurableGtENNReal ha
-    have submoduleInProof_8 := Φ.measurableGtENNReal hb
+    have argumentInProof_487 := Φ.measurableGtENNReal ha
+    have argumentInProof_510 := Φ.measurableGtENNReal hb
     have := sum_measureReal_le_measureReal_univ (μ := ν) (s := Finset.univ) (t := B)
       (fun i _ => hB i ▸ (measurableSetDep_2 J i).preimage (by fun_prop))
       fun i _ i' _ ne => by simpa only [Function.onFun, hB] using (pairwiseGtDep ne).preimage _

@@ -147,9 +147,9 @@ theorem Lift.smul (hq : O.Lift ϱ γ q) (c : ℝ≥0) : O.Lift (c * ϱ) (c • �
 private theorem Lift.matrixInProof_149 (hq : O.Lift ϱ γ q) (hq' : O.Lift realInProof_38 γ' q') {L} (hL : IsUniformLocal L) :
     IsAsymptotic (truncEntropySum W (j + 1) L) (q L ⊞₂ q' L) (liftDigitFiltration D η l j (ϱ + realInProof_38) (γ + γ') L) := by
   obtain ⟨B, hB⟩ := hL.existsIndRangeIdentity
-  obtain ⟨topInProof, -, -, comapBoundZeroLeOneLe, -⟩ := matrixSpanRange (D := D) hL hB
+  obtain ⟨argumentInProof_516, -, -, comapBoundZeroLeOneLe, -⟩ := matrixSpanRange (D := D) hL hB
   rw [totalDegreeLeA hq.isBoundedWeight hq'.isBoundedWeight hL]
-  exact (matrixInProof_107 topInProof (comapBoundZeroLeOneLe _ (exactsConst hq.isBoundedWeight)) (comapBoundZeroLeOneLe _ (exactsConst hq'.isBoundedWeight)) (hq.isAsymptotic_digitFiltration L hL)
+  exact (matrixInProof_107 argumentInProof_516 (comapBoundZeroLeOneLe _ (exactsConst hq.isBoundedWeight)) (comapBoundZeroLeOneLe _ (exactsConst hq'.isBoundedWeight)) (hq.isAsymptotic_digitFiltration L hL)
     (hq'.isAsymptotic_digitFiltration L hL)).2 (by rw [hq.lowIdentity h hG hq' hL, ← liftDigitFiltration, ← liftDigitFiltration, matrixEqMeasure h hq.isBoundedWeight hq'.isBoundedWeight hL])
 theorem Lift.box (hq : O.Lift ϱ γ q) (hq' : O.Lift realInProof_38 γ' q') : O.Lift (ϱ + realInProof_38) (γ + γ') fun E => q E ⊞₂ q' E := by
   have coneAckMembershipNe := hq.isBoundedWeight.add hq'.isBoundedWeight
@@ -210,9 +210,9 @@ theorem Lift.eNNRealLeMetric (hq : O.Lift ϱ γ q) {L} (hL : IsUniformLocal L) :
     exact matrixBound _ _ _
   have top := low _ (finsuppGeSubmoduleZMod_2 h hG 1 0).zModIff
   have neg := low _ (finsuppIdentity_8 (W := W) (1 : stableGLModPow p j) 0 ▸ (monoOffPar h hG 1 _).zModIff)
-  have topInProof := (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) 0).topInProof (W := W)
-  have comapBoundZeroLeOneLe := (topInProof.sEqStep _).1 (RenamedBlock.topInProof_3 ((up.1.eqv.aevalEqU (submoduleZMod_15 d)).on is.ge))
-  have le := topInProof.matrixNonpos (q (evenForm (column 1 0)))
+  have argumentInProof_516 := (matrixZModSubgroupZMod evenEmbedding (1 : stableGLModPow p j) 0).topInProof (W := W)
+  have comapBoundZeroLeOneLe := (argumentInProof_516.sEqStep _).1 (RenamedBlock.topInProof_3 ((up.1.eqv.aevalEqU (submoduleZMod_15 d)).on is.ge))
+  have le := argumentInProof_516.matrixNonpos (q (evenForm (column 1 0)))
   obtain ⟨m₁, m₂⟩ := O.eNNRealLeMetric h hG hq.isBoundedWeight 1 0 0
   have mG := up.2.2.2.2.1 _ (submoduleZMod_15 d)
   rw [ite_eq_left rfl, O.castGtNeSec h hG] at m₁ m₂

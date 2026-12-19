@@ -118,11 +118,11 @@ theorem adjoinIdentity_2 (C₁ : ℝ) (κ : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc i
     rw [existsIdealMvPolynomial, Int.cast_neg, abs_neg, Int.cast_natCast, abs_of_nonneg v.1.cast_nonneg]
     exact (show ((v : ℕ) : ℝ) ≤ k by exact_mod_cast v.2.le).trans (zeroLeCardDistinct.trans hlt))
   choose E' eInProof hElim_2 hSubmoduleDistinct_2 using hat
-  choose E₁ E₂ u₁₂ isOpenMemTarget proj using fun p : submoduleInProof_12 C₀ s.J => loc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j (α - 1 / k))
+  choose E₁ E₂ u₁₂ argumentInProof_479 proj using fun p : submoduleInProof_12 C₀ s.J => loc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j (α - 1 / k))
     ((𝒮 p).T.ValuationMvPolynomialCondition j (1 / k)) _ _ _ (E' p) (icc_5 _ hj hα₁) (icc_5 _ hj hk₁) (loLe _ hj hα₁)
     (loLe _ hj hk₁) nonnegativeStarIdentity.detLog sY.detLog (mulEqCard z _ (by linarith) hL) (eInProof p) (hElim_2 p) (hSubmoduleDistinct_2 p)
   let U : IndepCondition d 𝒮 j k α ε₁ ε₂ D₁ D₂ := ⟨X, Y, nonnegativeStarIdentity.detLog, sY.detLog, y₁, y₂, r₁, r₂, l₁, l₂, g, E₁, E₂,
-    u₁₂, fun p v => locInProof_15 (by linarith) (u₁₂ p) (isOpenMemTarget p) (hg v)⟩
+    u₁₂, fun p v => locInProof_15 (by linarith) (u₁₂ p) (argumentInProof_479 p) (hg v)⟩
   obtain ⟨w, hw, red⟩ := fibre 𝒮 j k (expSubIff z) α ε₁ ε₂ D₁ D₂ U hj hk zeroLeCardDistinct hQ1Impl (by linarith) hα hα'
     hε hPowBound_73 hPowBound_75
   have hε₀ : ε₁ + ε₂ ≤ 1 / 80 := by

@@ -37,21 +37,21 @@ lemma cardGt_8 {I : Type} [Fintype I] {p : I → (zMod T → ι → F) → Prop}
 
 variable [Fintype J] [Fintype J']
 
-def SubmoduleValuationConditionCondition (Kv : Type) (s : ℕ) (ValuationCondition : (J → C → F) → Prop) (φ : (J → C → F) → J → Option P) : Prop :=
-  submoduleInProof_14 s fun x : (J ⊕ P) × (C ⊕ Kv) → F => adjoinEqTop (ValuationCondition (fun a t => x (.inl a, .inl t)) ∧
+def SubmoduleValuationConditionCondition (Kv : Type) (s : ℕ) (argumentInProof_520 : (J → C → F) → Prop) (φ : (J → C → F) → J → Option P) : Prop :=
+  submoduleInProof_14 s fun x : (J ⊕ P) × (C ⊕ Kv) → F => adjoinEqTop (argumentInProof_520 (fun a t => x (.inl a, .inl t)) ∧
     ∀ p r, x (.inr p, r) = valuationStrictBound (φ fun a t => x (.inl a, .inl t)) (fun a => x (.inl a, r)) p)
 
-def ValuationConditionInlCondition (Kv : Type) (s : ℕ) (ValuationCondition : (zMod T × J → C → F) → Prop)
+def ValuationConditionInlCondition (Kv : Type) (s : ℕ) (argumentInProof_520 : (zMod T × J → C → F) → Prop)
     (Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × P)) : Prop :=
-  subalgebraInProof_7 s fun x : zMod T → (J ⊕ P) × (C ⊕ Kv) → F => adjoinEqTop (ValuationCondition (fun o t => x o.1 (.inl o.2, .inl t)) ∧
+  subalgebraInProof_7 s fun x : zMod T → (J ⊕ P) × (C ⊕ Kv) → F => adjoinEqTop (argumentInProof_520 (fun o t => x o.1 (.inl o.2, .inl t)) ∧
     ∀ g p r, x g (.inr p, r) = valuationStrictBound (Ψ fun o t => x o.1 (.inl o.2, .inl t)) (fun o => x o.1 (.inl o.2, r)) (g, p))
 
-lemma ValuationConditionInlCondition.mono {ValuationCondition : (zMod T × J → C → F) → Prop} {Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × P)}
-    (h : ValuationConditionInlCondition Kv s ValuationCondition Ψ) (hs : s ≤ s') : ValuationConditionInlCondition Kv s' ValuationCondition Ψ :=
+lemma ValuationConditionInlCondition.mono {argumentInProof_520 : (zMod T × J → C → F) → Prop} {Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × P)}
+    (h : ValuationConditionInlCondition Kv s argumentInProof_520 Ψ) (hs : s ≤ s') : ValuationConditionInlCondition Kv s' argumentInProof_520 Ψ :=
   submoduleArg h hs fun _ => rfl
 
-lemma SubmoduleValuationConditionCondition.addGtCard {ValuationCondition : (J → C → F) → Prop} {φ : (J → C → F) → J → Option P} (h : SubmoduleValuationConditionCondition Kv s ValuationCondition φ) (d : P → zMod T) :
-    ValuationConditionInlCondition Kv s (fun c => ∀ g, ValuationCondition fun a => c (g, a)) fun c => addGtCard d fun g => φ fun a => c (g, a) := by
+lemma SubmoduleValuationConditionCondition.addGtCard {argumentInProof_520 : (J → C → F) → Prop} {φ : (J → C → F) → J → Option P} (h : SubmoduleValuationConditionCondition Kv s argumentInProof_520 φ) (d : P → zMod T) :
+    ValuationConditionInlCondition Kv s (fun c => ∀ g, argumentInProof_520 fun a => c (g, a)) fun c => addGtCard d fun g => φ fun a => c (g, a) := by
   refine submoduleArg (prodGt_3 (T := T) (submoduleGt_5 h fun y => ((Sum.elim 0 d y.1 : zMod T), y))) le_rfl fun x => ?_
   rw [← submoduleEqProd]; congr 1
   simp only [Sum.elim_inl, Sum.elim_inr, Pi.zero_apply, add_zero, eq_iff_iff]
@@ -69,10 +69,10 @@ lemma SubmoduleValuationConditionCondition.addGtCard {ValuationCondition : (J �
 def rangeEqD {O G : Type} [Fintype O] (Ψ : O → Option (G × (J' ⊕ P))) (c : O → C → F) (o : G × J') (t : C) : F :=
   valuationStrictBound (mvPolynomialEqT Ψ) (c · t) o
 
-lemma ValuationConditionInlCondition.aevalIdentity_5 [Fintype C] [Fintype Kv] {ValuationCondition : (zMod T × J → C → F) → Prop} {zMod_275 : (zMod T × J' → C → F) → Prop}
+lemma ValuationConditionInlCondition.aevalIdentity_5 [Fintype C] [Fintype Kv] {argumentInProof_520 : (zMod T × J → C → F) → Prop} {zMod_275 : (zMod T × J' → C → F) → Prop}
     {Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × (J' ⊕ P))}
-    {toAffinePoint_50 : (zMod T × J' → C → F) → zMod T × J' → Option (zMod T × Q)} (h : ValuationConditionInlCondition Kv s ValuationCondition Ψ) (h' : ValuationConditionInlCondition Kv s' zMod_275 toAffinePoint_50) :
-    ValuationConditionInlCondition Kv (card J' * (card C + card Kv) + (s + s')) (fun c => ValuationCondition c ∧ zMod_275 (rangeEqD (Ψ c) c))
+    {toAffinePoint_50 : (zMod T × J' → C → F) → zMod T × J' → Option (zMod T × Q)} (h : ValuationConditionInlCondition Kv s argumentInProof_520 Ψ) (h' : ValuationConditionInlCondition Kv s' zMod_275 toAffinePoint_50) :
+    ValuationConditionInlCondition Kv (card J' * (card C + card Kv) + (s + s')) (fun c => argumentInProof_520 c ∧ zMod_275 (rangeEqD (Ψ c) c))
       fun c => aevalIdentity_5 (Ψ c) (toAffinePoint_50 (rangeEqD (Ψ c) c)) := by
   let r1 : (J ⊕ (J' ⊕ P)) × (C ⊕ Kv) → (J ⊕ (Q ⊕ P)) × (C ⊕ Kv) ⊕ J' × (C ⊕ Kv) := fun i =>
     i.1.elim (fun a => .inl (.inl a, i.2)) fun k => k.elim (fun j => .inr (j, i.2)) fun p => .inl (.inr (.inr p), i.2)
@@ -81,7 +81,7 @@ lemma ValuationConditionInlCondition.aevalIdentity_5 [Fintype C] [Fintype Kv] {V
   have H := addGt_40 (argRelGt (f := fun z i => z (r1 i)) h fun i => ⟨r1 i, id, fun _ => rfl⟩)
     (argRelGt (f := fun z i => z (r2 i)) h' fun i => ⟨r2 i, id, fun _ => rfl⟩)
   let c : (zMod T → (J ⊕ (Q ⊕ P)) × (C ⊕ Kv) → F) → zMod T × J → C → F := fun x o t => x o.1 (.inl o.2, .inl t)
-  have H2 := cardGt_7 (q := fun x => (ValuationCondition (c x) ∧ zMod_275 (rangeEqD (Ψ (c x)) (c x))) ∧ ∀ g p r,
+  have H2 := cardGt_7 (q := fun x => (argumentInProof_520 (c x) ∧ zMod_275 (rangeEqD (Ψ (c x)) (c x))) ∧ ∀ g p r,
       x g (.inr p, r) = valuationStrictBound (Routing.aevalIdentity_5 (Ψ (c x)) (toAffinePoint_50 (rangeEqD (Ψ (c x)) (c x)))) (fun o => x o.1 (.inl o.2, r)) (g, p)) H
     (fun x g mvPolynomialInProof_22 => valuationStrictBound (mvPolynomialEqT (Ψ (c x))) (fun o => x o.1 (.inl o.2, mvPolynomialInProof_22.2)) (g, mvPolynomialInProof_22.1)) ?_
   · rw [show card J' * (card C + card Kv) = card (J' × (C ⊕ Kv)) by simp]

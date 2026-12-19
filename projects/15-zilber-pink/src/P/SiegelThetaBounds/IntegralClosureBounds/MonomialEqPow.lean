@@ -94,15 +94,15 @@ theorem facInlInr : NumberFieldValuationSubringCondition_8 := by
   choose! s _ hs using fun (t : Fin n → K) b (h : b ∈ subringInProof_15 t) => conj h
   have isLeftIsRight := mul_pos inlInr_2 M0
   refine ⟨Ψ, _, (((Fintype.piFinset fun _ : Fin n => Ψ) ×ˢ Ψ).sup fun p => (s p.1 ((N * M : ℕ) * p.2)).card).factorial, sub, isLeftIsRight,
-    Nat.factorial_pos _, hΨ, fun a => (H a).imp fun t mapDomainEqDegree => ?_⟩
-  have aMembership : ∀ b ∈ subringInProof_15 x, b ∈ subringInProof_12 t := fun b h => aMemO_2.2 fun O o r => aMemO.1 h O (mapDomainEqDegree.int O o (by simpa using r (N : ℚ)⁻¹))
-  have mt := Fintype.mem_piFinset.2 mapDomainEqDegree.mem
+    Nat.factorial_pos _, hΨ, fun a => (H a).imp fun t argumentInProof_483 => ?_⟩
+  have aMembership : ∀ b ∈ subringInProof_15 x, b ∈ subringInProof_12 t := fun b h => aMemO_2.2 fun O o r => aMemO.1 h O (argumentInProof_483.int O o (by simpa using r (N : ℚ)⁻¹))
+  have mt := Fintype.mem_piFinset.2 argumentInProof_483.mem
   have az : ∀ b ∈ Ψ ∪ B, (N * M : ℕ) * b ∈ subringInProof_15 t := fun b h => by
     rw [Nat.cast_mul, mul_assoc]
     exact mul_mem (natCast_mem _ N) (hM (t, b) (Finset.mem_product.2 ⟨mt, h⟩)
       (aMembership b ((Finset.mem_union.1 h).elim (fun h => (hΨ b h).2) (hB b))))
   have hMemUnionLeftIdentity_3 := fun ψ m => az ψ (Finset.mem_union_left _ m)
-  refine ⟨algebraicIndependent_9 hx fun i => aMembership _ (subringMembership_6 x i), mapDomainEqDegree.mem, hMemUnionLeftIdentity_3, fun L _ _ _ j => ?_⟩
+  refine ⟨algebraicIndependent_9 hx fun i => aMembership _ (subringMembership_6 x i), argumentInProof_483.mem, hMemUnionLeftIdentity_3, fun L _ _ _ j => ?_⟩
   have he : ∀ ι : L ≃+* L, (∀ i, ι (j (t i)) = j (t i)) → ∀ ψ ∈ Ψ, (ι ^ (((Fintype.piFinset fun _ : Fin n => Ψ) ×ˢ Ψ).sup
       fun p => (s p.1 ((N * M : ℕ) * p.2)).card).factorial) (j ψ) = j ψ := fun ι h ψ m => by
     have := mapsToIdentity ((s t ((N * M : ℕ) * ψ)).image j) (fun i => Finset.mem_image.2 (hs t _ (hMemUnionLeftIdentity_3 ψ m) L j (ι ^ i) fun k => powEqU_2 (h k) i))
@@ -110,11 +110,11 @@ theorem facInlInr : NumberFieldValuationSubringCondition_8 := by
         (b := (t, ψ)) (Finset.mem_product.2 ⟨mt, m⟩)))
     rw [map_mul j, map_natCast j, map_mul, map_natCast] at this
     exact mul_left_cancel₀ (Nat.cast_ne_zero.2 isLeftIsRight.ne') this
-  refine ⟨fun ι h => ⟨he ι h, (mapDomainEqDegree.oneLtLog L j ι h).imp And.left fun ⟨ψ, m, ψ', m', b, hb, e⟩ => ⟨ψ, m, ψ', m', _,
+  refine ⟨fun ι h => ⟨he ι h, (argumentInProof_483.oneLtLog L j ι h).imp And.left fun ⟨ψ, m, ψ', m', b, hb, e⟩ => ⟨ψ, m, ψ', m', _,
     az b (Finset.mem_union_right _ hb), by rw [map_mul j, map_natCast, mul_left_comm, e]⟩⟩,
     fun σ _ T i₀ f W q V A E hT subalgebraInProof_4 hf hq q0 q1Impl hN ha O o ψ m => ?_⟩
   rw [pow_mul, ← map_pow]
-  exact mapDomainEqDegree.ord L j _ _ A ((ofRealIdentity algebraicIndependent fac hT (Nat.factorial_pos _) subalgebraInProof_4 hMemUnionLeftIdentity_3 he hf hq q0 q1Impl hN ha).mono isLeftIsRight (dvd_mul_right _ _)
+  exact argumentInProof_483.ord L j _ _ A ((ofRealIdentity algebraicIndependent fac hT (Nat.factorial_pos _) subalgebraInProof_4 hMemUnionLeftIdentity_3 he hf hq q0 q1Impl hN ha).mono isLeftIsRight (dvd_mul_right _ _)
     (fun i => ⟨i, rfl⟩) subset_rfl) ψ m O o
 
 theorem monomialEqPow : CharZeroIsAlgClosedCondition_32 := facInlInr algebraicIndependent isAlgebraicFieldIntermediateField ForAllDataInProof.mvPolynomialDvdAeval

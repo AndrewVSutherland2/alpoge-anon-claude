@@ -6,7 +6,7 @@ set_option maxSynthPendingDepth 3
 
 namespace UniformPoints.IdsLeSelfAddTheory.Y
 open BoundedComplexity UniformPoints.W
-theorem prodIdentity_5 (differentiableOnIdentity : UniformPoints.Y.StdSubgroupCondition) (mNePolynomial : BoundedComplexity.MvPolynomialTotalDegreeCondition_3) (idsInProof : BoundedComplexity.SubringIdealCondition) (ids : BoundedComplexity.AlgebraicIndependentMatrixCondition) (totalDegreeIffEval : UniformBounds.SubringContainsSpecialLinear_2) : UniformPoints.Y.TightValInvCornerData := by
+theorem prodIdentity_5 (differentiableOnIdentity : UniformPoints.Y.StdSubgroupCondition) (mNePolynomial : BoundedComplexity.MvPolynomialTotalDegreeCondition_3) (idsInProof : BoundedComplexity.SubringIdealCondition) (ids : BoundedComplexity.AlgebraicIndependentMatrixCondition) (argumentInProof_518 : UniformBounds.SubringContainsSpecialLinear_2) : UniformPoints.Y.TightValInvCornerData := by
   obtain ⟨C, hC, differentiableOnIdentity⟩ := differentiableOnIdentity
   refine ⟨fun g => U 4 (C (U 40 (g + g)) + U 40 (g + g)), fun g => ?_, fun g K σ _ _ _ w s gt nb => ?_⟩
   · have a := Bd.eNNRealIdentity (k := 19) (UniformPoints.IsAlgebraicAdjoinSimpleLeIffTheory.W.addBound_29 40 (g + g)) (.add (j := 0) (x := g) .subInProof_2 .subInProof_2)
@@ -14,7 +14,7 @@ theorem prodIdentity_5 (differentiableOnIdentity : UniformPoints.Y.StdSubgroupCo
   · have l : g ≤ U 40 (g + g) := le_self_add.trans (xBound_3 _ _)
     have l1 : U 1 g ≤ U 40 (g + g) := monotoneLe
     let e := (Fintype.equivFin σ).symm
-    obtain ⟨E, _, _, n, x, T, a1, a2, a3, a4Impl, i, h⟩ := cardIdentity ids totalDegreeIffEval s gt nb e
+    obtain ⟨E, _, _, n, x, T, a1, a2, a3, a4Impl, i, h⟩ := cardIdentity ids argumentInProof_518 s gt nb e
     obtain ⟨P, p1, p2, p3Impl⟩ := ackMembership mNePolynomial idsInProof (f := e ∘ T) (g := C (U 40 (g + g)) + U 40 (g + g)) i (s.1.trans (l.trans le_add_self))
     refine ⟨P, p1, p2, fun y m le => p3Impl y ?_⟩
     obtain ⟨F, _, _, φ, f1, f2, f3Impl, f4⟩ := existsNumberFieldFinrank g

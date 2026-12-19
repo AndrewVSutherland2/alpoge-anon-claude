@@ -260,7 +260,7 @@ theorem spanIdentity_76 (hx : SmoothSmoothBijContDiffOnData x m) {E : σ → Mix
   let P : Matrix σ σ (ZMod (p ^ (j + 1))) → Prop := fun N =>
     (IsUniformLocal fun ω α => natDegreeNeEval (N α) E ω) ∧
       (boxSum Finset.univ fun α => x (natDegreeNeEval (N α) E)) = boxSum Finset.univ fun α => x (E α)
-  have atTopAlgebraMap : (∀ N (l : σ) (β : (ZMod (p ^ (j + 1)))ˣ), P N → P
+  have argumentInProof_451 : (∀ N (l : σ) (β : (ZMod (p ^ (j + 1)))ˣ), P N → P
       (N.updateRow l ((β : ZMod (p ^ (j + 1))) • N l))) ∧
       ∀ N (l l' : σ) (c : ZMod (p ^ (j + 1))), l ≠ l' → P N → P
           (N.updateRow l (N l + c • N l')) := by
@@ -298,9 +298,9 @@ theorem spanIdentity_76 (hx : SmoothSmoothBijContDiffOnData x m) {E : σ → Mix
   have honeImpl : ∀ α, natDegreeNeEval ((1 : Matrix σ σ (ZMod (p ^ (j + 1)))) α) E = E α := fun α =>
     funext fun ω => by simp [natDegreeNeEval, Matrix.one_apply]
   have hP1 : P 1 := ⟨by simpa only [honeImpl] using hE, by simp only [honeImpl]⟩
-  exact (zModIsUnit (n := j) ∅ P hP1 atTopAlgebraMap.1
-      (fun N l l' h _ hN => by simpa using atTopAlgebraMap.2 N l l' 1 h hN)
-    (fun N l l' h hN => atTopAlgebraMap.2 N l l' _ h hN) M hM (by simp)).2
+  exact (zModIsUnit (n := j) ∅ P hP1 argumentInProof_451.1
+      (fun N l l' h _ hN => by simpa using argumentInProof_451.2 N l l' 1 h hN)
+    (fun N l l' h hN => argumentInProof_451.2 N l l' _ h hN) M hM (by simp)).2
 
 theorem matrixConditionMembership_3 (hx : IsCenteredEquivariant x) (ι : ℕ ↪ ℕ) (g : stableGLModPow p j) (s : Finset ℕ) :
     ∃ 𝒦 : Set W.M.F, IsPairingAdditiveCone 𝒦 ∧ (∀ l ∈ s, x (vEqZero ι g l) ∈ 𝒦) ∧ ∀ y ∈ 𝒦, IsPolarToInvariants y := by

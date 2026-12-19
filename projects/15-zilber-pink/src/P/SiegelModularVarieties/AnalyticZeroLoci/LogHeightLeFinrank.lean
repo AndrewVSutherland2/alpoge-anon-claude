@@ -45,7 +45,7 @@ theorem resultantLeLog {F : ℕ → ℕ} (g : submoduleCompletion F) {R i : ℕ}
   rw [mvPolynomialPolynomial, ← Function.iterate_mul, ← Function.iterate_add_apply, ← Function.iterate_add_apply]
   exact (matrixEqTrace g (by omega) R).trans_eq (congrFun (Function.iterate_mul F 99 _) R)
 attribute [local irreducible] A
-theorem logHeightLeFinrank_2 (subMembership : SubringSubCondition) (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (f3Impl : ThetaFunctions.hscalarImpl) : YUConditionMatrixConditionCondition := by
+theorem logHeightLeFinrank_2 (argumentInProof_508 : SubringSubCondition) (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (f3Impl : ThetaFunctions.hscalarImpl) : YUConditionMatrixConditionCondition := by
   intro derivationEqTop subringAddBound aevalEqSpan mulEqPow_2 logHeightBound valuationBoundImage plus colOfRealNeZero ncardUniv D C c F R g polyInProof_5
   classical
   refine ⟨_, le_rfl, fun y k _ r hi hr => ?_⟩
@@ -113,7 +113,7 @@ theorem logHeightLeFinrank_2 (subMembership : SubringSubCondition) (h0 : Optimal
     ⟨matrixInProof_151 (matrixMemMvPolynomial (bG 1) countableMvPolynomial _ ((card_finset_fin_le T').trans (le_trans (by omega) (up (Nat.zero_le 1))))) (st 1 1 (by omega) le_rfl), by
       rw [map_prod]; simp only [eval_X]; exact genNeZero t1 p0⟩) aevalEqSpan (K.P.starIdentity (bG 2) (k := 1)) (fun j => .inr (0, c₁, j)) (I' := I) rfl
     (x := totalDegreeEqAeval (C.θ 3) c₁ y) (by rw [hMapRingHomIdentity_2, Yv, e2.trans e1]; exact inlInProof) (indepInProof_15 ind (st 1 2 (by omega) (by omega)))
-  obtain ⟨x, hx, x0, rfl⟩ := (subMembership D C M _ 𝒜 c₀ L p hp p0).1 y' y1Impl ⟨T', hT', by simpa only [map_prod, eval_X] using hRLeY ()⟩
+  obtain ⟨x, hx, x0, rfl⟩ := (argumentInProof_508 D C M _ 𝒜 c₀ L p hp p0).1 y' y1Impl ⟨T', hT', by simpa only [map_prod, eval_X] using hRLeY ()⟩
   have maxInProof := (hMapRingHomIdentity_2 x).symm.trans y2
   obtain ⟨k', _, k1Impl, k2Impl, k3⟩ := ncardUniv D C _ M a 𝒜 (bG 20) (addSubgroupInProof.mono (up (by omega))) y k r hi hr x hx (lamInProof_9 n₁ (fun u => one_ne_zero
     ((div_self n₁).symm.trans ((congrFun maxInProof c₁).symm.trans (by rw [totalDegreeEqAeval, u, div_zero])))) (congrFun maxInProof)) c₀

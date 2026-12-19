@@ -67,7 +67,7 @@ variable {n : Type} [Fintype n] {f : ExplicitBoundsCarrier n → ℝ} {m : ℝ} 
   (m0 : 0 < m)
 include pairIdentity even prodLeSum m0
 
-private theorem mBound_25 (mapsToIdentity : ∀ a, ∀ l ∈ submoduleInProof_55 n,
+private theorem mBound_25 (argumentInProof_484 : ∀ a, ∀ l ∈ submoduleInProof_55 n,
     f (a + l) = f a) (nine : ∀ b ∈ addSubgroupInProof_36 n 9, f b ≤ m)
     (t₁ : t ∈ addSubgroupInProof_36 n 9) (lamSubmodule : f (3 • t) = m) (a' : ExplicitBoundsCarrier n) : f a' ≤ m := by
   have up : ∀ {x}, x ∈ addSubgroupInProof_36 n 3 → x ∈ addSubgroupInProof_36 n 9 :=
@@ -75,7 +75,7 @@ private theorem mBound_25 (mapsToIdentity : ∀ a, ∀ l ∈ submoduleInProof_55
   classical
   obtain ⟨N, inlInr_2, o⟩ := CompletionCondition.nNeSubmodule_2 a'
   obtain ⟨a, a₁, a₂⟩ :=
-    addSubgroupBound_4 (mul_ne_zero inlInr_2 (by decide : 9 ≠ 0)) mapsToIdentity
+    addSubgroupBound_4 (mul_ne_zero inlInr_2 (by decide : 9 ≠ 0)) argumentInProof_484
   refine (a₂ a' (addSubgroupBound_3 (dvd_mul_right _ _) o)).trans ?_
   obtain ⟨β, b₁, b₂⟩ := prodLeSum a (-a) a a a (3 • t) (a + t) (by module)
   have w : ∀ {x}, x ∈ addSubgroupInProof_36 n 9 → x ∈ addSubgroupInProof_36 n (N * 9) :=
@@ -124,7 +124,7 @@ private theorem mulLePow_31 (le : ∀ a, f a ≤ m) (top : ∀ b ∈ addSubgroup
   refine le_of_mul_le_mul_right (a := m) ?_ m0
   linarith
 
-private theorem addEqM_2 {j : ℕ} (mapsToIdentity : ∀ a, ∀ l ∈ submoduleInProof_55 n, f (a + l) = f a)
+private theorem addEqM_2 {j : ℕ} (argumentInProof_484 : ∀ a, ∀ l ∈ submoduleInProof_55 n, f (a + l) = f a)
     (low : ∀ a, ∃ x, 3 ^ j • x ∈ submoduleInProof_55 n ∧
       f (a + x) ≠ 0) (nine : ∀ b ∈ addSubgroupInProof_36 n 9, f b ≤ m)
     (top : ∀ b ∈ addSubgroupInProof_36 n 9, ∃ c, c - b ∈ addSubgroupInProof_36 n 3 ∧
@@ -134,11 +134,11 @@ private theorem addEqM_2 {j : ℕ} (mapsToIdentity : ∀ a, ∀ l ∈ submoduleI
   obtain ⟨t, t₁, rfl⟩ : ∃ t ∈ addSubgroupInProof_36 n 9, 3 • t = u :=
     ⟨_, (addSubgroupMembership_21 three_ne_zero
       (sub_zero u ▸ u₁ : u ∈ addSubgroupInProof_36 n 3) :), by module⟩
-  have le := mBound_25 pairIdentity even prodLeSum m0 mapsToIdentity nine t₁ lamSubmodule
+  have le := mBound_25 pairIdentity even prodLeSum m0 argumentInProof_484 nine t₁ lamSubmodule
   have step := expPos_8 pairIdentity even prodLeSum m0 le lamSubmodule
   choose B B₁ B₂ using fun a => addSubgroupBound_4 (n := n) (by
     decide : 9 ≠ 0) (g := fun b => f (a + b))
-    fun b l hl => by rw [← add_assoc, mapsToIdentity _ l hl]
+    fun b l hl => by rw [← add_assoc, argumentInProof_484 _ l hl]
   have valuationBound : ∀ a x, x - a ∈ addSubgroupInProof_36 n 9 → f x ≤ f (a + B a) :=
     fun a x h => by simpa using B₂ a _ h
   have triple := fun a => mulLePow_31 pairIdentity even prodLeSum m0 le top (valuationBound a) (B₁ (3 • a))
@@ -197,13 +197,13 @@ omit [NumberField L] in
 theorem iffMatrixSubmodule (t : p ≠ 3) : (∃ a₀, SubmoduleCondition_3 ι X.θ a₀) ↔ ToLexCondition ι fun c =>
     X.θ (explicitBounds_9 c) := by
   have h := ringHomOneNeZeroGt_2 (X.avImpl.matrixInProof_21 3 (by decide)) ι
-  have mapsToIdentity : ∀ a, ∀ l ∈ submoduleInProof_55 (Fin g), ‖ι (X.θ (a + l))‖ = ‖ι (X.θ a)‖ := fun a l hl => by
+  have argumentInProof_484 : ∀ a, ∀ l ∈ submoduleInProof_55 (Fin g), ‖ι (X.θ (a + l))‖ = ‖ι (X.θ a)‖ := fun a l hl => by
     rw [h.mapsToIdentity a l hl, norm_mul, normEqOne_9 h, one_mul]
   have red : ∀ x, 9 • x ∈ submoduleInProof_55 (Fin g) → ∃ d : FactorialCarrier (Fin g) 9,
     x - explicitBounds_9 d ∈ submoduleInProof_55 (Fin g) ∧
     ‖ι (X.θ x)‖ = ‖ι (X.θ (explicitBounds_9 d))‖ :=
     fun x o => (subMemSubmodule_3 (by decide) o).imp fun d l => ⟨l, by
-      rw [← mapsToIdentity (explicitBounds_9 d) _ l, add_sub_cancel]⟩
+      rw [← argumentInProof_484 (explicitBounds_9 d) _ l, add_sub_cancel]⟩
   constructor
   · rintro ⟨a₀, z, m⟩ a b
     obtain ⟨β, b₁, b₂⟩ := (m (explicitBounds_9 b)).2
@@ -225,7 +225,7 @@ theorem iffMatrixSubmodule (t : p ≠ 3) : (∃ a₀, SubmoduleCondition_3 ι X.
   obtain ⟨j, C, hj⟩ := submoduleConditionGt_4 X.minpolyIdentity.sg (r := 3) (by decide) e X.minpolyIdentity.polynomialMvPolynomial ι
   refine ⟨explicitBounds_9 c, fun z => by
     simp [z] at m0, addEqM_2 (f := fun a => ‖ι (X.θ a)‖) (j := j)
-    (fun _ => norm_nonneg _) (fun a => congrArg _ (h.even a)) (fun a b c d u v s o => ?_) m0 mapsToIdentity
+    (fun _ => norm_nonneg _) (fun a => congrArg _ (h.even a)) (fun a b c d u v s o => ?_) m0 argumentInProof_484
     (fun a => (hj a 0 (by simp)).imp fun _ o => ⟨o.1, norm_ne_zero_iff.2 o.2.1⟩)
     (fun b o => (red b o).elim fun d l => l.2.trans_le (hc d)) fun b o => ?_⟩
   · have := prodLeSum_7 h three_ne_zero
@@ -304,7 +304,7 @@ theorem SubmoduleCondition_3.aEqAdd (h : SubmoduleCondition_3 ι X.θ a₀) (t :
     ⟨fun c b => w (explicitBounds_7 (explicitBounds_9 b) (9 • c)) * ϑ (9 • c + explicitBounds_9 b),
       fun c b => (map_mul ρ _ _).symm, fun c b => by
       rw [explicitBounds_24, hθ (9 • c + explicitBounds_9 b), mul_left_comm, MulMemClass.coe_mul]⟩
-  have isOpenMemTarget (b) : ‖ι (x a b - κ * x a' b)‖ < 1 := by
+  have argumentInProof_479 (b) : ‖ι (x a b - κ * x a' b)‖ < 1 := by
     have := k b
     rwa [v', v', mul_left_comm, ← mul_sub, map_mul, norm_mul, mul_lt_iff_lt_one_right pos] at this
   have law : LawMvPolynomialIsWeightedData_2 3 (explicitBounds_24 9 (fun s => ρ (w s)) fun c => ρ (ϑ c)) :=
@@ -312,13 +312,13 @@ theorem SubmoduleCondition_3.aEqAdd (h : SubmoduleCondition_3 ι X.θ a₀) (t :
   have κ₁ : κ ∈ R := by
     obtain ⟨b, hb⟩ := Function.ne_iff.1 (law.ne a')
     rw [v] at hb
-    have := (hR _).1 (R.sub_mem (x a b).2 ((hR _).2 (isOpenMemTarget b).le))
+    have := (hR _).1 (R.sub_mem (x a b).2 ((hR _).2 (argumentInProof_479 b).le))
     rw [sub_sub_cancel, map_mul, norm_mul] at this
     exact (hR _).2 ((le_mul_of_one_le_right (norm_nonneg _) (not_lt.1 (mt (hρ _).2 hb))).trans this)
   obtain ⟨d, hd⟩ := addIdentity_410 law (a := a) (a' :=
     a') (c := ρ ⟨κ, κ₁⟩) (funext fun b => by
     rw [Pi.smul_apply, v, v, smul_eq_mul, ← map_mul, ← sub_eq_zero, ← map_sub]
-    exact (hρ _).2 (isOpenMemTarget b)) (-a')
+    exact (hρ _).2 (argumentInProof_479 b)) (-a')
   rw [add_neg_cancel, ← sub_eq_add_neg] at hd
   exact aMemSubmodule_11 matrixInProof_21 Nat.prime_three three supp prim
     (mt (CharP.cast_eq_zero_iff F p N).1 n) o hd

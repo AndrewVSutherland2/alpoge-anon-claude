@@ -66,14 +66,14 @@ theorem aLeComap {d : WittCoordinatePolynomials.elimInr dep → ℕ} (h : d ∈ 
     a ≤ S.comapInProof d β ∧ S.comapInProof d β < a + S.P.Δ + 1 := by
   simp only [elimInrDep_7, Set.mem_iUnion, framePreIffMul (oneBound_81 S), exists_prop] at h
   obtain ⟨t, ht, hd⟩ := h
-  have isOpenMemTarget := comapBound_5 S hd β
+  have argumentInProof_479 := comapBound_5 S hd β
   constructor <;> linarith [(ht β).1, (ht β).2]
 
 theorem dMembership {d : WittCoordinatePolynomials.elimInr dep → ℕ} (h : ∀ β, a + 1 ≤ S.comapInProof d β ∧ S.comapInProof d β < a + S.P.Δ) :
     d ∈ elimInrDep_7 S a := by
   have own : d ∈ S.integralBound fun β => d β / S.p ^ S.ddImpl := fun _ => rfl
   refine powIff_35.2 fun β => ⟨_, rfl, ?_⟩
-  have isOpenMemTarget := comapBound_5 S own β
+  have argumentInProof_479 := comapBound_5 S own β
   constructor <;> linarith [(h β).1, (h β).2]
 
 theorem framePreIdentity_4 {Z : S.m.N.Sub Unit} (h : S.m.a.G.IsLocalRingIdealCondition Z) :
@@ -93,7 +93,7 @@ theorem liftBound_13 : S.m.a.G.intermediateFieldGt (elimInrDep_7 S a) ≤
   · rw [Set.ofPred_forall]
     exact .iInter fun β => measurableSet_le
       (((measurable_pi_apply β).comp S.P.measurableSubring).sub_const _).abs measurable_const
-  · have isOpenMemTarget := abs_le.1 (hω.2 β)
+  · have argumentInProof_479 := abs_le.1 (hω.2 β)
     have hDep_3 := aLeComap hd β
     constructor <;> linarith
 
@@ -102,7 +102,7 @@ theorem liftBound_11 : S.m.lift (S.X.C.cell (S.P.subringInProof_124 (expIdentity
   refine (S.m.liftLeComap _ (S.P.measurableSetSubring_5 (measurableSetExpIdentity _ _))).trans (S.m.a.G.sBoundSubLe ?_)
   rintro d ⟨ω, hω, hd⟩ -
   refine dMembership fun β => ?_
-  have isOpenMemTarget := abs_le.1 (hd β)
+  have argumentInProof_479 := abs_le.1 (hd β)
   have hSubIffIdentity_2 := subIff_14.1 hω.1.2 β
   constructor <;> linarith
 

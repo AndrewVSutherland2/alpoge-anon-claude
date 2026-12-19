@@ -108,7 +108,7 @@ theorem isHomogeneousEqEval_5 (w : SubringCountableCondition) (zMod_11 : Nontriv
   obtain ⟨I, rfl⟩ := c1 x F.nb.1.1 (F.nb.2 _ l₀)
   obtain ⟨⟨⟨u, -⟩, -⟩, -, i3Impl, G, g1, g2⟩ := I.fr
   obtain ⟨⟨G', continuousLinearMapInProof, -⟩, subgroupInProof_2⟩ := fb _ _ _ amInProof U.S I.c.φ x' U.pad I.ok.1.pad.2
-  have totalDegreeIffEval : U.MvPolynomialIsHomogeneousCondition_2 {z | (G' * Γ).map z = (Γ.map I.c.φ * G).map z ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (G'.map z)} := F.totalDegreeIffEval.mono fun z s ⟨α, y, o, t⟩ => by
+  have argumentInProof_518 : U.MvPolynomialIsHomogeneousCondition_2 {z | (G' * Γ).map z = (Γ.map I.c.φ * G).map z ∧ AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (G'.map z)} := F.totalDegreeIffEval.mono fun z s ⟨α, y, o, t⟩ => by
     obtain ⟨-, x₀, x₁, ε, ε', ν, r, hr, e1, e2, -, e3Impl, ⟨a1, a2, a3⟩, b1Impl, b2Impl, b3Impl⟩ := submonoidClosure rtImpl c m m' o t
     obtain rfl : z.comp I.x = x₀ := RingHom.ext fun f => injectiveInProof_9 _ (DFunLike.congr_fun e1 f)
     obtain rfl : z.comp x' = x₁ := RingHom.ext fun f => injectiveInProof_9 _ (DFunLike.congr_fun e2 f)
@@ -121,12 +121,12 @@ theorem isHomogeneousEqEval_5 (w : SubringCountableCondition) (zMod_11 : Nontriv
     rw [Matrix.map_mul, Matrix.map_mul, Matrix.map_map, ← RingHom.coe_comp, v]
     exact this
   refine ⟨fun B _ φ z G₁ G₂ pb l ⟨_, l1, f1⟩ ⟨_, l2Impl, f2⟩ => ?_, fun φ l => h _ a' m' _ _ _ G' φ U.pad I.ok.1.pad.2 l ⟨_, l₁, continuousLinearMapInProof⟩
-    (isUnitInProof_4 (singleEqAdd e.tosubmoduleInProof_7) U.pad.1 (subgroupInProof_2 _ continuousLinearMapInProof).1 fun i j r => inlLeExp (valuationSubringInProof_3 w _) zMod_11 totalDegreeIffEval fun z _ o => (o.2 i j r).trans (map_zero z).symm)⟩
+    (isUnitInProof_4 (singleEqAdd e.tosubmoduleInProof_7) U.pad.1 (subgroupInProof_2 _ continuousLinearMapInProof).1 fun i j r => inlLeExp (valuationSubringInProof_3 w _) zMod_11 argumentInProof_518 fun z _ o => (o.2 i j r).trans (map_zero z).symm)⟩
   obtain ⟨⟨G₀, g0Impl, -⟩, -⟩ := fb _ _ _ I.ok.1 B φ z pb l
   have u' : IsUnit (I.e⁻¹.map z) := (isUnit_nonsing_inv_iff.2 u).map z.mapMatrix
   have := gInProof (mulNonsingInvCancelRightMulAssoc u' (cm _ _ _ I.ok.1 B _ _ _ _ _ _ _ ok (fun i => nonsingInvMulMulNonsingInv u (i3Impl _)) g1 (mulNonsingInvCancelRightMulAssoc u g2) φ z _ _ pb l g0Impl
     ((k₀ _ l1).2 _ l₀ B φ _ _ pb l f1))) (cm _ _ _ I.ok.1 B _ _ _ _ _ _ _ amInProof (fun i => flatInProof_2 (nonsingInvMulMulNonsingInv u (i3Impl _)) (F.fl _ _ _)) continuousLinearMapInProof
-      (gInProof (mulNonsingInvCancelRightMulAssoc u g2) (padicIntIffAlgebraMap (valuationSubringInProof_3 w _) zMod_11 totalDegreeIffEval fun _ _ o => o.1)) φ z _ _ pb l g0Impl ((k₁ _ l2Impl).2 _ l₁ B φ _ _ pb l f2))
+      (gInProof (mulNonsingInvCancelRightMulAssoc u g2) (padicIntIffAlgebraMap (valuationSubringInProof_3 w _) zMod_11 argumentInProof_518 fun _ _ o => o.1)) φ z _ _ pb l g0Impl ((k₁ _ l2Impl).2 _ l₁ B φ _ _ pb l f2))
   rwa [Matrix.map_mul, mul_nonsing_inv_cancel_right _ _ (isUnitDet u')] at this
 def OverIsEtaleModP : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => PrimeMvPolynomialCondition_3 e fun a => PrimeMvPolynomialCondition_3 e fun b => ∀ η g β, PIntegralAutomorphism D p β → Over a b η g β → EtaleIdealCondition p η
 theorem zModMatrix_9 (nb : mulIdentityEqMatrix) (sp : SubmoduleAdjoinCondition) : OverIsEtaleModP := submoduleAbsLeGt nb <| submoduleAbsLeGt sp <| largePrimes_of_forall_gt_three fun _ _ _ _ _ _ _ _ sp _ nb M c a m M' c' b m' η g β k o =>
@@ -139,7 +139,7 @@ theorem matrixEtaleLam (w : SubringCountableCondition) (zMod_11 : NontrivialIsSa
   have l : 3 ∣ 3 * M := dvd_mul_right _ _
   refine ⟨P, (((psImpl _ N a m a' m' κ _ _ x x' Γ).2 P).2.1 U.pad).2, (f1 M countableMvPolynomial a m a' m' N κ U x x' Γ F).1, (f1 M countableMvPolynomial a m a' m' N κ U x x' Γ F).2,
     fun z u => ((hc M countableMvPolynomial a m a' m' N κ).1 _ _ _).2 fun f h => ?_, fun V π => F.pull w zMod_11 mvPolynomialSubring,
-    fun b submoduleInProof_8 c matrixInProof_8 γ k η g η' g' o o' A _ z ζ caImpl ez => ?_⟩
+    fun b argumentInProof_510 c matrixInProof_8 γ k η g η' g' o o' A _ z ζ caImpl ez => ?_⟩
   · rw [← u, ← unfoldSearchProcedureGt, inlLeExp (valuationSubringInProof_3 w _) zMod_11 F.totalDegreeIffEval (g := 0) fun v s ⟨α, y, o, t⟩ => injectiveInProof_9 _ ((unfoldSearchProcedureGt (e.ι.comp v) _ _ _ _ f).trans (by
       rw [ringHomCompAssocEq s, h α y _ _ _ (submonoidClosure rtImpl countableMvPolynomial m m' o t).1 t, map_zero, map_zero])), map_zero]
   obtain ⟨B, _, i, y, h1, h2, h3Impl, h4⟩ := toAffinePoint p _ _ U.S η mvPolynomialIsHomogeneous ⟨c.aevalMemSubmodule_2, c.tendstoGtCompletion⟩ (etaleLam M countableMvPolynomial c matrixInProof_8 M countableMvPolynomial a' m' η g 1 pIntegralAutomorphism_one o) x' U.pad.1

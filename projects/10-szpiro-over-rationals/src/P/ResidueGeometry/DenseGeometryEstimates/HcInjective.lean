@@ -14,9 +14,9 @@ theorem hcInjective : PrimeNeZeroCondition_33 := by
   obtain ⟨B, hB, hZ'⟩ := hEImpl.rangeIdentity hi'
   have hG := L.good j
   have eqvRefl : IsCenteredEquivariant (offWindowDigitFiltration D η l j) := spanRange_5 fun _ => (IsBoundedWeight.const 1).intermediateFieldGt (indicatorBase_2 (p := p) η l).1
-  obtain ⟨topInProof, topInProof_2, on, -⟩ := aevalIdentity_5 ⟨hG.isCenteredEquivariant.isCentered _ hEImpl, (hG.isCenteredEquivariant.eqv.aevalEqU hEImpl).on hB.ge⟩
+  obtain ⟨argumentInProof_516, topInProof_2, on, -⟩ := aevalIdentity_5 ⟨hG.isCenteredEquivariant.isCentered _ hEImpl, (hG.isCenteredEquivariant.eqv.aevalEqU hEImpl).on hB.ge⟩
     ⟨eqvRefl.isCentered _ hEImpl, (eqvRefl.eqv.aevalEqU hEImpl).on hB.ge⟩ ((hG.injectiveNotMemRange h hEImpl).1.trans hB.top.symm)
-  have keep := mulIdentity_245 p hc' topInProof (fun v => (matrixIdentity_58 topInProof ⟨hG.isCenteredEquivariant.isCentered _ hEImpl, (hG.isCenteredEquivariant.eqv.aevalEqU hEImpl).on hB.ge⟩
+  have keep := mulIdentity_245 p hc' argumentInProof_516 (fun v => (matrixIdentity_58 argumentInProof_516 ⟨hG.isCenteredEquivariant.isCentered _ hEImpl, (hG.isCenteredEquivariant.eqv.aevalEqU hEImpl).on hB.ge⟩
     ⟨topInProof_2, on⟩ ((hy v).existsMvPolynomialAeval hZ')).1) α s
   simp only [PrimePowerFiltrationRule.up, boxMidIdentityEq (α • _), boxMidIdentityEq (((k : ℝ≥0) * α) • _)]
   exact keep

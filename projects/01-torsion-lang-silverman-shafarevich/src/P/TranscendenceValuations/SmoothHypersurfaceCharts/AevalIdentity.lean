@@ -51,14 +51,14 @@ theorem sumBound_34 {v : AbsoluteValue L ℝ} (sumLeMul : IsNonarchimedean v) {�
 theorem detLog [Fintype J] {v : AbsoluteValue L ℝ} (sumLeMul : IsNonarchimedean v) (F : Subfield L) (ξ : Fin n → Derivation k L L)
     (sub : ∀ a, algebraMap E L a ∈ F) (keep : ∀ j, ∀ a ∈ F, ξ j a ∈ F ∧ (v a ≤ 1 → v (ξ j a) ≤ 1))
     (η : Fin r → Derivation k E E) (c : Matrix (Fin r) (Fin r) L) (hc : c.det ≠ 0)
-    (weierstrassPIdentity : ∀ i, ∃ κ : Fin n → L, (∀ j, κ j ∈ F ∧ v (κ j) ≤ 1) ∧
+    (argumentInProof_523 : ∀ i, ∃ κ : Fin n → L, (∀ j, κ j ∈ F ∧ v (κ j) ≤ 1) ∧
       ∀ a, ∑ j, κ j * ξ j (algebraMap E L a) = ∑ j, c i j * algebraMap E L (η j a))
     (a b : J → E) (t : E) (t0 : t ≠ 0) (ha : ∀ j, v (algebraMap E L (a j)) ≤ v (algebraMap E L t))
     (hb : ∀ j, v (algebraMap E L (b j)) ≤ v (algebraMap E L t)) (m : ℕ)
     (valuationBound_4 : ∀ w : List (Fin r), w.length < m → ∑ j, a j * w.foldr (fun i f => η i f) (b j) = 0) (I : Fin m → Fin r) :
     v (∑ K : Fin m → Fin r, (∏ s, c (I s) (K s)) * algebraMap E L (∑ j, a j * (List.ofFn K).foldr (fun i f => η i f) (b j))) ≤
       v (algebraMap E L t) ^ 2 := by
-  choose κ hκ hl using weierstrassPIdentity
+  choose κ hκ hl using argumentInProof_523
   obtain ⟨ζ, hζ⟩ : ∃ ζ : Fin r → Derivation k L L, ∀ i f, ζ i f = ∑ j, κ i j * ξ j f :=
     ⟨fun i => ∑ j, κ i j • ξ j, fun i f => by simp⟩
   obtain ⟨θ, hθ⟩ : ∃ θ : Fin r → Derivation k L L, ∀ f, (fun i => θ i f) = c⁻¹ *ᵥ fun i => ζ i f :=
@@ -128,7 +128,7 @@ theorem finrankEqSubmodule {v : AbsoluteValue L ℝ} (sumLeMul : IsNonarchimedea
 theorem fderivLeNonnegative [Fintype J] {v : AbsoluteValue L ℝ} (sumLeMul : IsNonarchimedean v) (F : Subfield L) (ξ : Fin n → Derivation k L L)
     (sub : ∀ a, algebraMap E L a ∈ F) (keep : ∀ j, ∀ a ∈ F, ξ j a ∈ F ∧ (v a ≤ 1 → v (ξ j a) ≤ 1))
     (η : Fin r → Derivation k E E) (c : Matrix (Fin r) (Fin r) L) (hc : c.det ≠ 0)
-    (weierstrassPIdentity : ∀ i, ∃ κ : Fin n → L, (∀ j, κ j ∈ F ∧ v (κ j) ≤ 1) ∧
+    (argumentInProof_523 : ∀ i, ∃ κ : Fin n → L, (∀ j, κ j ∈ F ∧ v (κ j) ≤ 1) ∧
       ∀ a, ∑ j, κ j * ξ j (algebraMap E L a) = ∑ j, c i j * algebraMap E L (η j a))
     (hk : ∀ c : k, v (algebraMap E L (algebraMap k E c)) ≤ 1) {l : ℕ} (y : Fin (l + 1) → E) (h1 : 1 ≤ ⨆ i, v (algebraMap E L (y i)))
     {N : ℕ} (a b : J → E) (hab : ∀ j, a j ∈ Submodule.span k (Set.range y) ^ N ∧ b j ∈ Submodule.span k (Set.range y) ^ N) (m : ℕ)
@@ -140,7 +140,7 @@ theorem fderivLeNonnegative [Fintype J] {v : AbsoluteValue L ℝ} (sumLeMul : Is
   have b0Impl := zero_le_one.trans h1
   have e' : v (algebraMap E L (y i ^ N)) = (⨆ i, v (algebraMap E L (y i))) ^ N := by rw [map_pow, map_pow, ← e]
   rw [← e']
-  refine detLog sumLeMul F ξ sub keep η c hc weierstrassPIdentity a b _ (pow_ne_zero _ fun q => ?_) (fun j => (finrankEqSubmodule sumLeMul hk _ b0Impl le (hab j).1).trans_eq e'.symm)
+  refine detLog sumLeMul F ξ sub keep η c hc argumentInProof_523 a b _ (pow_ne_zero _ fun q => ?_) (fun j => (finrankEqSubmodule sumLeMul hk _ b0Impl le (hab j).1).trans_eq e'.symm)
     (fun j => (finrankEqSubmodule sumLeMul hk _ b0Impl le (hab j).2).trans_eq e'.symm) m valuationBound_4 I
   have := h1.trans_eq e.symm
   rw [q, map_zero, map_zero] at this

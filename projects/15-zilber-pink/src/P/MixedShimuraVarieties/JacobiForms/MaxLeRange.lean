@@ -93,10 +93,10 @@ theorem algebraicNumbers_11 {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))
   exact ⟨s m.1, kMembership_5 hN (finsuppSupportedIUnionNe b m.1.1) m.2⟩
 
 include G l k b1Impl in
-theorem algebraicNumbersAlgebraicNumbers (submoduleInProof_8 : MBImpl) (commuteRefl : ValuationConditionLieCondition) : SubringMonomialIsOfFinAdCondition := by
+theorem algebraicNumbersAlgebraicNumbers (argumentInProof_510 : MBImpl) (commuteRefl : ValuationConditionLieCondition) : SubringMonomialIsOfFinAdCondition := by
   intro g r M c 𝒯 hg 𝔲 D
   classical
-  have b := submoduleInProof_8 g r M c 𝒯 hg
+  have b := argumentInProof_510 g r M c 𝒯 hg
   obtain ⟨N, hN⟩ := degreeEqN D
   have d0 : F.MvPolynomialIsHomogeneousCondition_9 D.θ F.AlgebraicNumbersImpl (upperLeftSiegelDomain g r) :=
     algebraicNumbers_11 G b1Impl hg b commuteRefl D fun T h => ⟨_, ((l.extInProof_3 g r).2.2 T h).1, fun _ a => a.1⟩

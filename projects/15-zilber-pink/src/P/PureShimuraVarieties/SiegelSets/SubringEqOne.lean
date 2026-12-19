@@ -59,14 +59,14 @@ theorem existsIsLUBMulLeMul {R b₁ b₂ b₃ b₄ T b : ℕ} (intermediateField
     nlinarith
   have s0 : 0 ≤ s := (finrankEqProd _ (mem_closedBall_self (by positivity))).elim fun _ h => (norm_nonneg _).trans h.2
   have key : σ ≤ 2 * T * s := not_lt.1 fun n => by
-    have fromBlocksIdentity : ∀ y ∈ Bl D b₁, ball (c.cd y) (2 * (2 * b₂ : ℝ)⁻¹) ⊆ c.Ω := fun y m v n =>
+    have argumentInProof_473 : ∀ y ∈ Bl D b₁, ball (c.cd y) (2 * (2 * b₂ : ℝ)⁻¹) ⊆ c.Ω := fun y m v n =>
       (cbImpl y m v (closedBall_subset_closedBall (le_of_eq (by field_simp)) (ball_subset_closedBall n))).1
     have eT : (2 * b₄ : ℝ)⁻¹ ^ 2 ^ b₂ ^ 3 = (T : ℝ)⁻¹ := by rw [inv_pow, e]; push_cast; rfl
     have : σ ≤ σ * b₄ * (2 * b₄ : ℝ)⁻¹ := hσ.2 (by
       rintro _ ⟨y, m, rfl⟩
       rw [← (c.bij.2 y m.1).2.1]
       refine sMemEval (G := fun v => f (c.pt v)) (w := c.cd y) (n := b₂ ^ 3) (r := (b₂ ^ 2 : ℝ)⁻¹) c.op.2.1 (differentiableAtGtTop hf.1.1) (fun v o => (g _ (c.bij.1 v (o (mem_ball_self (by positivity)))).1).trans
-        (mul_le_mul_of_nonneg_left ?_ hValueNonneg_29)) (fromBlocksIdentity x x1) (fromBlocksIdentity y m) (by positivity) ((norm_sub_le_of_le (ch.2.2 y m.1).1 (ch.2.2 x hx.1).1).trans ?_)
+        (mul_le_mul_of_nonneg_left ?_ hValueNonneg_29)) (argumentInProof_473 x x1) (argumentInProof_473 y m) (by positivity) ((norm_sub_le_of_le (ch.2.2 y m.1).1 (ch.2.2 x hx.1).1).trans ?_)
         (by positivity) ?_ (by positivity) (inv_le_one_of_one_le₀ (by linarith)) fun v o => ?_
       · refine (pow_le_pow_right₀ oneBound_64 (Nat.succ_le_succ hk)).trans ((pow_le_pow_left₀ valuePos_23.le (powBoundInProof_53 (a := b₃)
           ((ch.2.1 v _ (by linarith) o).trans ?_) le_rfl) _).trans ?_)

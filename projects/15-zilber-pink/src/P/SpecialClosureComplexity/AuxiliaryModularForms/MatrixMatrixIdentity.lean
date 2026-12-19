@@ -13,9 +13,9 @@ open SubgroupZModCondition (MvPolynomialIsHomogeneousCondition_2)
 open Algebra (adjoin)
 section
 variable {l : ℕ} [Fact l.Prime] {D₀ D : Dt} {ι : submoduleInProof_31 D₀ D} {C : D₀.BaseBaseIsAlgebraicYData} {k : snocLast} {y : MatrixMvPolynomialCondition D₀.n ℝ} {g : FlipCondition D₀.n ℚ_[l]}
-theorem submoduleMemAdjoin (logLeNatAbs : EncArrCondition) (n : ∀ u, DualCondition C k y u → expSym (l ^ 2) (u (l ^ 2)) 1) (m : g ∈ subfieldOneMem l C k y) :
+theorem submoduleMemAdjoin (argumentInProof_481 : EncArrCondition) (n : ∀ u, DualCondition C k y u → expSym (l ^ 2) (u (l ^ 2)) 1) (m : g ∈ subfieldOneMem l C k y) :
     ∃ a, submoduleInProof_23 D₀.L g a ∧ g ∈ adjoin ℚ_[l] {ad D₀.L ℚ_[l] a} :=
-  let ⟨⟨a, p⟩, q⟩ := logLeNatAbs _ D₀.L l g ⟨_, D₀.mem⟩ (adjugateMatrix_3 m)
+  let ⟨⟨a, p⟩, q⟩ := argumentInProof_481 _ D₀.L l g ⟨_, D₀.mem⟩ (adjugateMatrix_3 m)
   ⟨a, p, (q a p).2.2 (unitMapOne (j := 0) (normBoundInProof_37 (fun u v => ⟨_, mvPolynomialPolynomial 2, dvd_rfl, n u v⟩) m))⟩
 theorem existsIntermediateFieldSubgroup (x : submoduleZModEqCol ι) {u : IsHomogeneousAevalCondition D₀.n l} (a : u ∈ intermediateFieldInProof_13 l D₀.L ⊓ subgroupInProof_24 l D₀.L) : ∃ u' ∈ intermediateFieldInProof_13 l D.L ⊓ subgroupInProof_24 l D.L, u'.1 = x.ex _ u.1 :=
   let ⟨u', p, q⟩ := gIdentity_16 (x.adjugateMatrix_5 a.2.2 (intermediateFieldIffAdjugateMatrix.1 a.1))
@@ -23,10 +23,10 @@ theorem existsIntermediateFieldSubgroup (x : submoduleZModEqCol ι) {u : IsHomog
 theorem gIdentity_48 (a : adjugateMatrix D₀.L g) (b : ProjectiveVarietiesCondition_3 D₀ g) : ∃ u ∈ intermediateFieldInProof_13 l D₀.L ⊓ subgroupInProof_24 l D₀.L, u.1 = g :=
   let ⟨u, p, q⟩ := gIdentity_16 a
   ⟨u, ⟨p, p.1, q ▸ evalIff_10.1 b⟩, q⟩
-theorem commuteCanonicalHeights (logLeNatAbs : EncArrCondition) (t1 : CoreConditionSpanInsertCondition) (x : submoduleZModEqCol ι) {𝔱} (a : D₀.IntegralIdentityLogCondition 𝔱 y) (c : D₀.cenImpl 𝔱 = 𝔱) {t : FlipCondition D.n ℚ} (h : MvPolynomialIsHomogeneousCondition D.L t)
+theorem commuteCanonicalHeights (argumentInProof_481 : EncArrCondition) (t1 : CoreConditionSpanInsertCondition) (x : submoduleZModEqCol ι) {𝔱} (a : D₀.IntegralIdentityLogCondition 𝔱 y) (c : D₀.cenImpl 𝔱 = 𝔱) {t : FlipCondition D.n ℚ} (h : MvPolynomialIsHomogeneousCondition D.L t)
     (f : ∀ a ∈ 𝔱, t *ᵥ ι *ᵥ a = ι *ᵥ a) (n : ∀ u, DualCondition C k y u → expSym (l ^ 2) (u (l ^ 2)) 1) (m : g ∈ subfieldOneMem l C k y) :
     Commute (x.ex _ g) (canonicalHeights_3 t) := by
-  obtain ⟨b, p, q⟩ := submoduleMemAdjoin logLeNatAbs n m
+  obtain ⟨b, p, q⟩ := submoduleMemAdjoin argumentInProof_481 n m
   have u := yMemSubmodule_4 (U := 𝔱) (y := b) fun s v => LT.A.K.valueEqZero_82 (valueEqZero_136 p (expConditionConstEq t1 m (submoduleIffSubmoduleMembershipMem c a.2.2) v))
   rw [c] at u
   have e : canonicalHeights_3 t *ᵥ mvPolynomialInProof_5 ℚ_[l] ι *ᵥ b = mvPolynomialInProof_5 ℚ_[l] ι *ᵥ b := (Submodule.span_le (p := LinearMap.eqLocus ((mvPolynomialInProof_5 ℚ_[l] t).mulVecLin ∘ₗ
@@ -48,7 +48,7 @@ end
 
 set_option maxHeartbeats 1000000 in
 theorem matrixMatrixIdentity_6 (valuationLePow : GaloisActionOnPoints.ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (fractionRingAlgebraMap : SiegelModularVarieties.SubmoduleIsHomogeneousCondition) (l2Impl : SiegelModularVarieties.TendstoFilterCondition) (sp : MvPolynomialSubgroupCondition) (primeInProof : YUCondition) (t1 : CoreConditionSpanInsertCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (m0 : modelInProof_2)
-    (mulBoundInProof : E.DerivationCondition) (ul : PrimeCoprimeCondition) (isMaximalIffAlgebraMap : MapsToBallCondition) (logLeFinrank : BinaryPolynomialTopCondition) (logLeNatAbs : EncArrCondition) (subInProof_11 : SubalgebraExpSymCondition) (differentiableOnIdentity : AdicIndexBounds.SubalgebraSubMembershipCondition) {S : EvenAevalIdentityValuationData} (w2Impl : InvariantKernel.EtaleCoordinatesCondition S) (hm : SubalgebraFinrankCondition_2 S) :
+    (mulBoundInProof : E.DerivationCondition) (ul : PrimeCoprimeCondition) (isMaximalIffAlgebraMap : MapsToBallCondition) (logLeFinrank : BinaryPolynomialTopCondition) (argumentInProof_481 : EncArrCondition) (subInProof_11 : SubalgebraExpSymCondition) (differentiableOnIdentity : AdicIndexBounds.SubalgebraSubMembershipCondition) {S : EvenAevalIdentityValuationData} (w2Impl : InvariantKernel.EtaleCoordinatesCondition S) (hm : SubalgebraFinrankCondition_2 S) :
     LieSubCoprimeCondition S := by
   intro D₀ U₀ y k l _ p v E x w 𝔱 W st D ι ε t W' 𝔥 𝔰 h Z M powerSeriesCardLe _ maxLeMaxRightMap matrixInProof_8 matrixIdentity_5
   classical
@@ -94,7 +94,7 @@ theorem matrixMatrixIdentity_6 (valuationLePow : GaloisActionOnPoints.ExistsPowM
   have off : ∀ b, ε *ᵥ b = b → ∀ v, ε *ᵥ v = 0 → ad D.L _ b *ᵥ v = 0 := fun b u v z => by rw [← u, mulVecMulVecPolynomialIdentityEq hAddEqAddMul, z, mulVec_zero]
   have pa : ∀ g ∈ subfieldOneMem l (S.C D₀) k' y, matrixInProof_30.ex _ g ∈ adjoin ℚ_[l] (ad D.L ℚ_[l] '' ↑(wt D.L h 0 ⊓ inlEqMvPolynomial D.L 𝔰 ⊔ ⨆ i > 0, wt D.L h i)) :=
     fun g u => by
-      obtain ⟨a, p, q⟩ := submoduleMemAdjoin logLeNatAbs n1 (gMembership_9 (k2Impl.trans k3) u)
+      obtain ⟨a, p, q⟩ := submoduleMemAdjoin argumentInProof_481 n1 (gMembership_9 (k2Impl.trans k3) u)
       refine Algebra.adjoin_mono (Set.singleton_subset_iff.2 (Set.mem_image_of_mem _ ?_)) (matrixInProof_30.adjoinMembership_13 q)
       have z : ε *ᵥ (mvPolynomialInProof_5 _ ι *ᵥ a - ε *ᵥ mvPolynomialInProof_5 _ ι *ᵥ a) = 0 := by rw [mulVec_sub, mulVec_mulVec _ ε ε, pl.1.1, sub_self]
       rw [← add_sub_cancel (ε *ᵥ mvPolynomialInProof_5 _ ι *ᵥ a) (mvPolynomialInProof_5 _ ι *ᵥ a)]
@@ -191,7 +191,7 @@ theorem matrixMatrixIdentity_6 (valuationLePow : GaloisActionOnPoints.ExistsPowM
       ((ExistsSubsetImageFiniteAndNonsingTheory.detIff hLocBoundIdentity).1 dbImpl) dt m0' finValuation.2 realInProof_50 hPowEqMulLeMulLeft (ext_iff_mulVec.2 fun v => by
         rw [← mulVec_mulVec, hMulEqLeMulOfPosRight _ (by rw [mulVec_mulVec, elimIdentity_3, zero_mulVec]), mulVec_mulVec]) (Units.ext hzInProof_3) argumentInProof_195.2 (by
           rw [hLeAddLeftIdentity, ← matrixInProof_30.xEqN, ← map_sub]; exact (matrixInProof_30.rangeLePow _).trans hMemPtsIdentity) g1.2 ⟨g1.1, matrixInProof_472 (g2 ▸ mvPolynomialIff _ auxTerm)⟩
-      (Units.ext (show Commute v'.1 (canonicalHeights_3 t.1) from v2 ▸ commuteCanonicalHeights logLeNatAbs t1 matrixInProof_30 axImpl addBound_2 ht.1 finiteTypeEqSpec n2Impl (gMembership_9 k3 mv))) ?_, ?_⟩
+      (Units.ext (show Commute v'.1 (canonicalHeights_3 t.1) from v2 ▸ commuteCanonicalHeights argumentInProof_481 t1 matrixInProof_30 axImpl addBound_2 ht.1 finiteTypeEqSpec n2Impl (gMembership_9 k3 mv))) ?_, ?_⟩
     · rintro _ (rfl | rfl)
       · exact (normLeHouse (by positivity)).2 fun i i' => (b1Impl _ (intermediateFieldIffAdjugateMatrix.1 g1.1) evalFderiv _ s constantCoeffEqAdd i i').trans ((le_max_left _ _).trans hs.le)
       · exact (normLeHouse (by positivity)).2 fun i i' => (b2Impl _ (intermediateFieldIffAdjugateMatrix.1 g1.1) evalFderiv _ s constantCoeffEqAdd i i').trans ((le_max_right _ _).trans hs.le)

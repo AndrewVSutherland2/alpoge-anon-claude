@@ -96,17 +96,17 @@ theorem submoduleMatrixSpan_8 {Γ : Type} {Z : MixedSampleSpace → Γ} {σ : Ty
     simp only [List.map_cons, List.foldr_cons]
     exact ShareDistSmulTheory.submoduleMatrixGt (hl a (by simp)) (ih fun i hi => hl i (by simp [hi]))
 
-theorem submoduleMatrixSubMembership {κ r n : ℕ} (subMembership : ℝ≥0) {𝒥 : Set ℝ} (measurableSetInProof_35 : MeasurableSet 𝒥)
+theorem submoduleMatrixSubMembership {κ r n : ℕ} (argumentInProof_508 : ℝ≥0) {𝒥 : Set ℝ} (measurableSetInProof_35 : MeasurableSet 𝒥)
     {Z : MixedSampleSpace → Fin κ → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) (hrn : r ≤ n) :
-    IsFixedByStabilizer Z (spanUniv_27 S subMembership 𝒥 Z) := by
+    IsFixedByStabilizer Z (spanUniv_27 S argumentInProof_508 𝒥 Z) := by
   unfold spanUniv_27
   refine ArithmeticProofFramework.PrimePowerModules.AddEquivToEquivTheory.submoduleMatrix_48 (fun x _ => submoduleMatrixSpan_8 _ _ fun k _ => ?_) _
   refine IsFixedByStabilizer.mono (ArtinLSeries.ProjectiveLineCones.submoduleMatrix_22 S (fun i => ?_) (evalAddMonoidHomZModGt_2 hZImpl k) _) fun ω ω' h => by rw [h]
   exact ArtinLSeries.CoeLeCoeLeTsubOfAddLeRightTheory.measurableCondition_2 (ZeroFreeHalfPlane.Cone.CoeMaxCoeMinTheory.measurableCondition_4 (coneGt_4 measurableSetInProof_35 i) hrn) _
 
-theorem subMembershipIdentity_19 {κ r n : ℕ} (hrn : r ≤ n) (subMembership : ℝ≥0) {𝒥 : Set ℝ} (measurableSetInProof_35 : MeasurableSet 𝒥)
+theorem subMembershipIdentity_19 {κ r n : ℕ} (hrn : r ≤ n) (argumentInProof_508 : ℝ≥0) {𝒥 : Set ℝ} (measurableSetInProof_35 : MeasurableSet 𝒥)
     {Z : MixedSampleSpace → Fin κ → Fin (r + 1) → ZMod (p ^ n)} (hZImpl : IsUniformLocal Z) :
-    spanUniv_27 S subMembership 𝒥 Z = spanUniv_27 S subMembership 𝒥 (fun ω k i => lowDigits p r (Z ω k i)) := by
+    spanUniv_27 S argumentInProof_508 𝒥 Z = spanUniv_27 S argumentInProof_508 𝒥 (fun ω k i => lowDigits p r (Z ω k i)) := by
   unfold spanUniv_27
   congr 1
   funext x

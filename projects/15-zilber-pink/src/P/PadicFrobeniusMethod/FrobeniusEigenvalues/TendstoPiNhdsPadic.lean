@@ -147,9 +147,9 @@ theorem AbsNatAbsMaxNoIndexClass.aevalEqU (t1 : CoreConditionSpanInsertCondition
   submoduleLeW (W := LinearMap.eqLocus g.mulVecLin LinearMap.id) (fun a h => tendsto_nhds_unique (t.valuationStrictBound (b := fun _ => a) fun k i =>
     t1 D C σ y u m a (submoduleIff_4.1 (submoduleMembership h) y (subDep_2 (C.wf _ _ _ _ m).1).2.2) _ i (prodEqZero k)) tendsto_const_nhds)
     (Submodule.subset_span ⟨a, h, rfl⟩)
-variable (logLeNatAbs : EncArrCondition) (P : valuationSubringInProof l)
-include logLeNatAbs P
-theorem ringHomEqSupport {g X : FlipCondition n ℚ_[l]} (h : submoduleInProof_23 g X) : matrixInProof_16 l g X := ((logLeNatAbs l _ P.j).2.1 g X h).2.2
+variable (argumentInProof_481 : EncArrCondition) (P : valuationSubringInProof l)
+include argumentInProof_481 P
+theorem ringHomEqSupport {g X : FlipCondition n ℚ_[l]} (h : submoduleInProof_23 g X) : matrixInProof_16 l g X := ((argumentInProof_481 l _ P.j).2.1 g X h).2.2
 theorem deep (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (fin : MvPolynomialEvalCondition_4) (h : C.subalgebraInProof k y) : ∃ E : snocLast, FiniteDimensional ℚ E ∧ k ≤ E ∧ ∀ σ, submoduleMatrix_2 E σ →
     ∃ (g : FlipCondition D.n ℚ_[l]) (x : _), subgroupInProof_3 C y σ g x := by
   obtain ⟨E, _, hE⟩ := (fin D C k y h _ (prodEqZero (l := l) 2)).2
@@ -157,9 +157,9 @@ theorem deep (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundConditi
   refine ⟨k ⊔ E, inferInstance, le_sup_left, fun σ f => ?_⟩
   obtain ⟨u, m⟩ := (univPiFinset D C k y h).2.1 σ fun a x => f a (le_sup_left (b := E) x)
   obtain ⟨g, t⟩ := existsCauchySeqTendstoOfComplete (l := l) (C.wf _ _ _ _ m).2.2.2.1
-  obtain ⟨X, e⟩ := (logLeNatAbs l _ P.j).1 g fun i j => (congrArg _ (by simp [one_apply])).trans_le ((Padic.nonarchimedean _ _).trans
+  obtain ⟨X, e⟩ := (argumentInProof_481 l _ P.j).1 g fun i j => (congrArg _ (by simp [one_apply])).trans_le ((Padic.nonarchimedean _ _).trans
     (max_le (t.mvPolynomialIffHyperfilter (C.wf _ _ _ _ m).2.2.2.1 2 i j) (normLeHouse (hE σ u (fun a x => f a (le_sup_right (a := k) x)) m i j))))
-  have d := ringHomEqSupport logLeNatAbs P e
+  have d := ringHomEqSupport argumentInProof_481 P e
   obtain ⟨x, rfl⟩ := existsIsUnitTraceLinearMap (TorCondition.xMemPts h.1) (δ := X) fun a => by
     have z := ((tendsto_pow_atTop_nhds_zero_of_norm_lt_one (Padic.norm_p_lt_one (p := l))).smul d).add_const 1
     rw [zero_smul, zero_add] at z
@@ -179,7 +179,7 @@ theorem canonicalHeightsIdentity_8 (a : k ≤ k') [FiniteDimensional ℚ k'] : c
   · exact inlInr_2.false.elim
   refine (canonicalHeightsLeDegree.2 fun σ g x f => canonicalHeightsLeDegree.1 le_rfl σ g x fun b m => f b (a m)).antisymm (canonicalHeightsLeDegree.2 fun σ g x _ h => ?_)
   have := canonicalHeightsLeDegree.1 (le_refl (canonicalHeights_2 C k' y P)) _ _ (((N + 1 : ℕ) : ℚ_[l]) • x) (hN σ) ⟨h.1.pow N, by
-    rw [matrixMapSmulEq, Nat.cast_smul_eq_nsmul]; exact ((logLeNatAbs l _ P.j).2.1 _ _ h.2).2.1 _⟩
+    rw [matrixMapSmulEq, Nat.cast_smul_eq_nsmul]; exact ((argumentInProof_481 l _ P.j).2.1 _ _ h.2).2.1 _⟩
   rwa [show P.j ∘ (((N + 1 : ℕ) : ℚ_[l]) • x) = ((N + 1 : ℕ) : ℂ) • P.j ∘ x from funext fun i => by simp,
     Submodule.smul_mem_iff _ (Nat.cast_ne_zero.2 inlInr_2.ne')] at this
 theorem lieSub_12 : Lie.Sub D.L (canonicalHeights_2 C k y P) := fun a ha b hb => by
@@ -191,7 +191,7 @@ theorem lieSub_12 : Lie.Sub D.L (canonicalHeights_2 C k y P) := fun a ha b hb =>
     (canonicalHeightsLeDegree (W := (canonicalHeights_2 C k y P).comap (g.map P.j).mulVecLin)).2 fun τ c z f' w => (mapMulVecFIffEq P.j g z ▸ canonicalHeightsLeDegree.1 le_rfl _ _ _
       ((rangeIdentity_2 k).mul_mem ((rangeIdentity_2 k).mul_mem f f') ((rangeIdentity_2 k).inv_mem f)) ⟨(h.1.mul w.1).mul h', h.1.mvPolynomialIsHomogeneous_2.singleIdentity_3 e z ▸
         submoduleInProof_436 w.2 e h.1.choose_spec.2.int h'.choose_spec.2.int⟩ : g.map P.j *ᵥ _ ∈ _)
-  have := ((logLeNatAbs l _ P.j).2.1 _ _ h.2).1.ge (Algebra.self_mem_adjoin_singleton _ _)
+  have := ((argumentInProof_481 l _ P.j).2.1 _ _ h.2).1.ge (Algebra.self_mem_adjoin_singleton _ _)
   generalize ad D.L _ x = X at this
   induction this using Algebra.adjoin_induction generalizing b with
   | mem _ z => exact z ▸ st b hb

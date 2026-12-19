@@ -11,7 +11,7 @@ open OptimalSubvarieties (boundedDegreeMembership co detNeAlgebraMap)
 
 theorem oneNeZeroOneSmul_3 {κ : Type} (v : κ → ℂ) : IdealIndRenameBindData v v := ⟨1, one_ne_zero, (one_smul _ _).symm⟩
 theorem addPos (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) {g r M : ℕ} {𝔲 : OptimalSubvarieties.Sub r} {B : SubmoduleFinAttributeCandData g} {B₂ : SubmoduleFinAttributeCandData (g + g)} {e : Fin B.D.n ⊕ Fin B.D.n ≃ Fin B₂.D.n}
-    (valuationLtOne_3 : SubgroupZModCondition_2 e) (maxLeMaxRightMap : 3 ∣ M) {𝒮 fderivGtValuationBound} (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒮) (andInProof_2 : OptimalSubvarieties.OffMonoBaseVarTData (g + g) (r + r) M fderivGtValuationBound) (𝒟 : OptimalSubvarieties.distLeAdd g r M 𝔲)
+    (valuationLtOne_3 : SubgroupZModCondition_2 e) (maxLeMaxRightMap : 3 ∣ M) {𝒮 fderivGtValuationBound} (argumentInProof_510 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒮) (andInProof_2 : OptimalSubvarieties.OffMonoBaseVarTData (g + g) (r + r) M fderivGtValuationBound) (𝒟 : OptimalSubvarieties.distLeAdd g r M 𝔲)
     (andInProof : OptimalSubvarieties.distLeAdd (g + g) (r + r) M (primrecGtUnpair 𝔲)) {κ κ₂ : Type} [Fintype κ] [Fintype κ₂] {θ : MatrixMvPolynomialCondition B.D.n ℝ → κ → ℂ} {Θ : MatrixMvPolynomialCondition B₂.D.n ℝ → κ₂ → ℂ}
     {𝒯 hBaseInProof_4} (b : B.D.Base M θ 𝒯) (b₂ : B₂.D.Base M Θ hBaseInProof_4) (W) :
     ClosedImpl (B.X r ×ˢ B.X r) (isHomogeneousIdentity fun p => evalEqSuccAbove (SubmoduleFinAttributeCandData.intermediateFieldIdentity 𝒟.θ θ p.1) (SubmoduleFinAttributeCandData.intermediateFieldIdentity 𝒟.θ θ p.2)) W ↔
@@ -21,8 +21,8 @@ theorem addPos (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
   have sp : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain g r, ∀ Z ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) T, IdealIndRenameBindData (𝒟.θ T) (𝒟.θ Z) := fun T t Z u => (𝒟.sep T t Z u.1).2 (OptimalSubvarieties.xMembership _ u)
   have hSubmoduleSubmoduleIdentity_10 : ∀ T ∈ OptimalSubvarieties.upperLeftSiegelDomain _ _, ∀ Z ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap (g + g) (primrecGtUnpair 𝔲)) T, IdealIndRenameBindData (andInProof.θ T) (andInProof.θ Z) := fun T t Z u =>
     (andInProof.sep T t Z u.1).2 (OptimalSubvarieties.xMembership _ u)
-  have n1 := fun p (h : p ∈ B.X r ×ˢ B.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe submoduleInProof_8 h.1.1
-  have n2Impl := fun p (h : p ∈ B.X r ×ˢ B.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe submoduleInProof_8 h.2.1
+  have n1 := fun p (h : p ∈ B.X r ×ˢ B.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe argumentInProof_510 h.1.1
+  have n2Impl := fun p (h : p ∈ B.X r ×ˢ B.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe argumentInProof_510 h.2.1
   have toNNRealSubmodule := fun p (h : p ∈ B.X r ×ˢ B.X r) => valueNeZero_49 (b.model.ne _ h.1.2) (b.model.ne _ h.2.2)
   have matrixMvPolynomial := fun p (h : p ∈ B.X r ×ˢ B.X r) => (arithmeticMemR_2 valuationLtOne_3).2 h
   have powBoundInProof_3 : ∀ p ∈ B.X r ×ˢ B.X r, co M (boundedDegreeMembership p.1.1 p.2.1) ≠ 0 := fun p h => OptimalSubvarieties.C.finsuppSupportedIUnionNe (T := boundedDegreeMembership p.1.1 p.2.1) andInProof_2 (matrixMvPolynomial p h).1
@@ -51,8 +51,8 @@ theorem addPos (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
       obtain ⟨Z, u, Z', u', rfl⟩ := (submoduleSubmoduleIff_2 a.l 𝒟.symm m.1.1 m.2.1).1 t
       have := mulNeZeroMulMulMulCommMap (mulNeZeroMulMulMulCommMap (sp _ m.1.1 _ u) (oneNeZeroOneSmul_3 (θ p.1.2))) (mulNeZeroMulMulMulCommMap (sp _ m.2.1 _ u') (oneNeZeroOneSmul_3 (θ p.2.2)))
       exact ⟨((Z, p.1.2), (Z', p.2.2)), qMemW c h ⟨⟨u.1, m.1.2⟩, u'.1, m.2.2⟩ this, rfl, rfl⟩
-    · obtain ⟨u, hu⟩ := (submoduleInProof_8.off _ h.1.1).2 none
-      obtain ⟨u', hu'⟩ := (submoduleInProof_8.off _ h.2.1).2 none
+    · obtain ⟨u, hu⟩ := (argumentInProof_510.off _ h.1.1).2 none
+      obtain ⟨u', hu'⟩ := (argumentInProof_510.off _ h.2.1).2 none
       refine ⟨1 + 1, fun q => co M q.1.1 (none, u) * co M q.2.1 (none, u'), mul_ne_zero hu hu', fun k => ?_⟩
       obtain ⟨i, i1Impl, i2Impl⟩ := injectiveIdentity k.1 (none, u') (.inr rfl)
       obtain ⟨j, j1Impl, j2Impl⟩ := injectiveIdentity (none, u) k.2 (.inl rfl)

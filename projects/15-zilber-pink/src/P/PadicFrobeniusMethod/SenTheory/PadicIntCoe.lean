@@ -157,10 +157,10 @@ theorem detMatrixInlCondition : SubmoduleConditionCondition_49 := fun ex sumLeMu
   have evalEqSuccAbove : ∀ j, t j ^ p ^ j = e .X := fun j => j.rec (by rw [pow_zero, pow_one, ht.1]) fun j ih => by rw [pow_succ', pow_mul, ht.2, ih]
   obtain ⟨u', s, g1, g2⟩ := ga p u e t O h2 a ht
   obtain ⟨R, l, ⟨ζ', A', T'⟩, cp, coeffIffRange, addBound_2, pt⟩ := ar p u e t O h2 a ht n ρ u' s ⟨r, algebraMapInProof_10⟩ g1 g2
-  have logLeNatAbs : ∀ g, l g ∈ subgroupInProof_15 u e t := fun g => coeffIffRange ▸ ⟨g, rfl⟩
+  have argumentInProof_481 : ∀ g, l g ∈ subgroupInProof_15 u e t := fun g => coeffIffRange ▸ ⟨g, rfl⟩
   obtain ⟨N₀, m₀, -⟩ := addBound_2 1 one_pos
   obtain ⟨Ψ, insertSubring⟩ := intermediateFieldEqTrdeg ex cp T' addBound_2 m₀ ⟨by beta_reduce; rw [map_one, r.1, oneIdentity_152], fun g _ g' _ => by
-    beta_reduce; rw [map_mul, r.2.1 _ (logLeNatAbs g).1 _ (logLeNatAbs g').1, mulIdentity_168]⟩
+    beta_reduce; rw [map_mul, r.2.1 _ (argumentInProof_481 g).1 _ (argumentInProof_481 g').1, mulIdentity_168]⟩
   obtain ⟨f₀, n₀, b₀, -⟩ := pt u _ _ _ s₀ (M u) fun x v => v.elim (fun ⟨f, y⟩ => s1 f x y.symm ▸ Subtype.prop _) fun ⟨j, y⟩ => by
     rw [pow_eq_zero_iff (pow_pos (Fact.out : p.Prime).pos j).ne' |>.1 ((map_pow s₀ x _).symm.trans
       ((s1 .X (x ^ p ^ j) (by rw [SubmonoidClass.coe_pow, ← y, evalEqSuccAbove])).trans (by simp)))]
@@ -170,11 +170,11 @@ theorem detMatrixInlCondition : SubmoduleConditionCondition_49 := fun ex sumLeMu
       (pow_pos (Fact.out : p.Prime).pos j).ne').1 (by rw [← map_pow, ← map_pow, evalEqSuccAbove]; exact ((u'.hW _).1 (g1 _).1).2)⟩ : s x ∈ _)
   refine (ι u).injective ?_
   rw [aevalIdentity_11 (M u), map_zero, un u _ _ _ r₀ (toAffinePoint p _ _ f₀ _ _ _ _ n₀ (fun N m => (b₀ N m).imp fun N' m' => ⟨m'.1, fun σ v =>
-    (m'.2 σ v).imp fun g c => ⟨c.1, congrArg evalEqFderivGt (t₀ _ (logLeNatAbs g).1 _ (neBotIffMemIff u σ) c.2.2.1), c.2.1, c.2.2.2⟩⟩) insertSubring)]
+    (m'.2 σ v).imp fun g c => ⟨c.1, congrArg evalEqFderivGt (t₀ _ (argumentInProof_481 g).1 _ (neBotIffMemIff u σ) c.2.2.1), c.2.1, c.2.2.2⟩⟩) insertSubring)]
   refine (MvPolynomial.comp_aeval_apply (fun i : Fin n × Fin n => Ψ i.1 i.2) f₀ Q).symm.trans ?_
   refine (congrArg f₀ (z rfl (fun _ => rfl) _ fun g₀ => ?_)).trans (map_zero f₀)
   let s' := s.comp (l g₀).toRingHom
-  have starIdentity_2 : ∀ f, s' (e f) = s (e f) := fun f => congrArg s ((logLeNatAbs g₀).1 f)
+  have starIdentity_2 : ∀ f, s' (e f) = s (e f) := fun f => congrArg s ((argumentInProof_481 g₀).1 f)
   have sk : ∀ x ∈ e.range, s' x ∈ u'.K := fun _ ⟨f, y⟩ => y ▸ starIdentity_2 f ▸ ((u'.hW _).1 (g1 f).1).1
   have st : ∀ τ ∈ u'.G ∅, ∀ x, τ (s' x) ∈ Set.range s' := fun τ m x =>
     pNeNatDegree (φ := τ.toRingHom.comp s') (fun y v => m.2.1 _ (sk y v)) (a.alg x)
@@ -197,9 +197,9 @@ theorem detMatrixInlCondition : SubmoduleConditionCondition_49 := fun ex sumLeMu
   obtain ⟨g, c1, c2, c3Impl, ofNatCond⟩ := m'.2 σ v
   have ofNatCond_2 : ∀ x, s (l g x) = k u' σ (s x) := fun x => by
     obtain ⟨⟨_, d, rfl⟩, d0, i⟩ := (a.alg x).exists_integral_multiple
-    have := c3Impl ⟨e d * x, (a.int _).2 i⟩ ⟨_, (a.int _).2 (i.map (⟨(l g).toRingHom, fun ⟨_, f, y⟩ => y ▸ (logLeNatAbs g).1 f⟩ : ℂ →ₐ[e.range] ℂ))⟩ rfl
+    have := c3Impl ⟨e d * x, (a.int _).2 i⟩ ⟨_, (a.int _).2 (i.map (⟨(l g).toRingHom, fun ⟨_, f, y⟩ => y ▸ (argumentInProof_481 g).1 f⟩ : ℂ →ₐ[e.range] ℂ))⟩ rfl
     change k u' σ (s (e d * x)) = s (l g (e d * x)) at this
-    rw [map_mul, map_mul, map_mul, map_mul, (logLeNatAbs g).1, (neBotIffMemIff u' σ).2.1 _ ((u'.hW _).1 (g1 d).1).1] at this
+    rw [map_mul, map_mul, map_mul, map_mul, (argumentInProof_481 g).1, (neBotIffMemIff u' σ).2.1 _ ((u'.hW _).1 (g1 d).1).1] at this
     exact (mul_left_cancel₀ ((map_ne_zero s).2 fun y => d0 (Subtype.ext y)) this).symm
   refine ⟨g₀⁻¹ * g * g₀, (T'.inlEqMvPolynomial N m).1.conj_mem' _ c1 _, congrArg (fun σ => evalEqFderivGt (ρ σ)) (DerivationMatrixCondition _ (neBotIffMemIff u' σ) _ fun x => ?_),
     by rw [c2, map_mul, map_mul, map_inv, inv_mul_cancel_comm], fun x => ?_⟩

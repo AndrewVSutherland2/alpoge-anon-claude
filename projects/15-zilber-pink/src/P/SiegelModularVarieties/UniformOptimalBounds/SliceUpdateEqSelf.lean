@@ -66,7 +66,7 @@ theorem valuationEqOne_6 {α : Type} {V : Set α} {τ : Fin j → α} (h : ∀ i
   split_ifs
   exacts [hx, h l]
 
-theorem isHomogeneousEqEval_3 (detEqFromCols : IdealInjectiveCondition) {P : MvPolynomial (toLexInProof (j * g) M) ℂ} {k : ℕ} (hP : P.IsHomogeneous k) {τ : Fin j → Pt g}
+theorem isHomogeneousEqEval_3 (argumentInProof_458 : IdealInjectiveCondition) {P : MvPolynomial (toLexInProof (j * g) M) ℂ} {k : ℕ} (hP : P.IsHomogeneous k) {τ : Fin j → Pt g}
     (h : ∀ i, τ i ∈ pNeEval g) (i : Fin j) : ∃ Q : MvPolynomial (toLexInProof g M) ℂ, Q.IsHomogeneous k ∧
       ∀ x ∈ pNeEval g, eval (spanBound M x) Q = eval (spanBound M (fromBlocksIdentity (Function.update τ i x))) P := by
   refine ⟨aeval (fun c => C (∏ l ∈ Finset.univ.erase i, spanBound M (τ l) (c ∘ Sum.map (idealInProof l) (idealInProof l))) *
@@ -75,7 +75,7 @@ theorem isHomogeneousEqEval_3 (detEqFromCols : IdealInjectiveCondition) {P : MvP
   rw [mvPolynomialIdentity_35]
   congr 2
   funext c
-  rw [((detEqFromCols g j).1 _ (valuationEqOne_6 h i hx)).2, ← Finset.prod_erase_mul _ _ (Finset.mem_univ i), Function.update_self, map_mul,
+  rw [((argumentInProof_458 g j).1 _ (valuationEqOne_6 h i hx)).2, ← Finset.prod_erase_mul _ _ (Finset.mem_univ i), Function.update_self, map_mul,
     eval_C, eval_X]
   exact congrArg (· * _) (Finset.prod_congr rfl fun l hl => by rw [Function.update_of_ne (Finset.ne_of_mem_erase hl)])
 
@@ -95,7 +95,7 @@ theorem both {V : Set (Pt g)} (hV : Sub M V) {P Q : MvPolynomial (toLexInProof g
 def subgroupInProof_19 (V : Set (Pt g)) (P : MvPolynomial (toLexInProof (j * g) M) ℂ) : Prop :=
   ∃ τ : Fin j → Pt g, (∀ i, τ i ∈ V) ∧ eval (spanBound M (fromBlocksIdentity τ)) P ≠ 0
 
-theorem subgroupInProof_19.mul (detEqFromCols : IdealInjectiveCondition) {V : Set (Pt g)} (hV : Sub M V) {P Q : MvPolynomial (toLexInProof (j * g) M) ℂ} {k l : ℕ}
+theorem subgroupInProof_19.mul (argumentInProof_458 : IdealInjectiveCondition) {V : Set (Pt g)} (hV : Sub M V) {P Q : MvPolynomial (toLexInProof (j * g) M) ℂ} {k l : ℕ}
     (hP : P.IsHomogeneous k) (hQ : Q.IsHomogeneous l) (p : subgroupInProof_19 V P) (q : subgroupInProof_19 V Q) : subgroupInProof_19 V (P * Q) := by
   have key : ∀ s : Finset (Fin j), ∃ a b : Fin j → Pt g, (∀ i, a i ∈ V) ∧ (∀ i, b i ∈ V) ∧
       eval (spanBound M (fromBlocksIdentity a)) P ≠ 0 ∧ eval (spanBound M (fromBlocksIdentity b)) Q ≠ 0 ∧ ∀ i ∈ s, a i = b i := by
@@ -107,8 +107,8 @@ theorem subgroupInProof_19.mul (detEqFromCols : IdealInjectiveCondition) {V : Se
       exact ⟨a, b, a1, b1Impl, a2, b2Impl, by simp⟩
     | insert i s _ ih =>
       obtain ⟨a, b, a1, b1Impl, a2, b2Impl, e⟩ := ih
-      obtain ⟨P', p1, p2⟩ := isHomogeneousEqEval_3 detEqFromCols hP (fun i => computableGtSub hV.1 (a1 i)) i
-      obtain ⟨Q', q1Impl, q2Impl⟩ := isHomogeneousEqEval_3 detEqFromCols hQ (fun i => computableGtSub hV.1 (b1Impl i)) i
+      obtain ⟨P', p1, p2⟩ := isHomogeneousEqEval_3 argumentInProof_458 hP (fun i => computableGtSub hV.1 (a1 i)) i
+      obtain ⟨Q', q1Impl, q2Impl⟩ := isHomogeneousEqEval_3 argumentInProof_458 hQ (fun i => computableGtSub hV.1 (b1Impl i)) i
       obtain ⟨x, hx, x1, x2Impl⟩ := both hV p1 q1Impl (a1 i) (b1Impl i)
         (by rwa [p2 _ (computableGtSub hV.1 (a1 i)), Function.update_eq_self])
         (by rwa [q2Impl _ (computableGtSub hV.1 (b1Impl i)), Function.update_eq_self])
@@ -120,7 +120,7 @@ theorem subgroupInProof_19.mul (detEqFromCols : IdealInjectiveCondition) {V : Se
   obtain rfl : a = b := funext fun i => e i (Finset.mem_univ i)
   exact ⟨a, a1, by rw [map_mul]; exact mul_ne_zero a2 b2Impl⟩
 
-theorem cIdentity_15 (detEqFromCols : IdealInjectiveCondition) {V : Set (Pt g)} (hV : Sub M V) (D : ℕ) (t : Finset (Set (Pt (j * g))))
+theorem cIdentity_15 (argumentInProof_458 : IdealInjectiveCondition) {V : Set (Pt g)} (hV : Sub M V) (D : ℕ) (t : Finset (Set (Pt (j * g))))
     (h : ∀ W ∈ t, ∃ P, SubfieldWittVectorCondition Set.univ D P ∧ subgroupInProof_19 V P ∧ ∀ T ∈ W, eval (spanBound M T) P = 0) :
     ∃ (Θ : MvPolynomial (toLexInProof (j * g) M) ℂ) (k : ℕ), k ≤ t.card * D ∧ Θ.IsHomogeneous k ∧ subgroupInProof_19 V Θ ∧
       ∀ W ∈ t, ∀ T ∈ W, eval (spanBound M T) Θ = 0 := by
@@ -133,13 +133,13 @@ theorem cIdentity_15 (detEqFromCols : IdealInjectiveCondition) {V : Set (Pt g)} 
     obtain ⟨Θ, k, a1, a2, a3, a4Impl⟩ := ih fun W' m => h W' (Finset.mem_insert_of_mem m)
     obtain ⟨P, ⟨⟨l, b1Impl, b2Impl⟩, -⟩, b3Impl, b4Impl⟩ := h W (Finset.mem_insert_self _ _)
     refine ⟨Θ * P, k + l, by rw [Finset.card_insert_of_notMem hW, add_mul, one_mul]; omega, a2.mul b2Impl,
-      a3.mul detEqFromCols hV a2 b2Impl b3Impl, fun W' m T hT => ?_⟩
+      a3.mul argumentInProof_458 hV a2 b2Impl b3Impl, fun W' m T hT => ?_⟩
     rw [map_mul]
     rcases Finset.mem_insert.1 m with rfl | m
     · rw [b4Impl T hT, mul_zero]
     · rw [a4Impl W' m T hT, zero_mul]
 
-theorem isHomogeneousEqZero (detEqFromCols : IdealInjectiveCondition) {V : Set (Pt g)} (hV : Sub M V) {Θ : MvPolynomial (toLexInProof (j * g) M) ℂ} {k D : ℕ} (hk : k ≤ D)
+theorem isHomogeneousEqZero (argumentInProof_458 : IdealInjectiveCondition) {V : Set (Pt g)} (hV : Sub M V) {Θ : MvPolynomial (toLexInProof (j * g) M) ℂ} {k D : ℕ} (hk : k ≤ D)
     (hΘ : Θ.IsHomogeneous k) (nz : subgroupInProof_19 V Θ) (z : ∀ W : Fin j → Set (Pt g), (∀ i, Sub M (W i) ∧ W i ⊆ V ∧
       differentiableOnGtEval M (W i) < differentiableOnGtEval M V) → ∀ τ : Fin j → Pt g, (∀ i, τ i ∈ W i) → eval (spanBound M (fromBlocksIdentity τ)) Θ = 0) : MvPolynomialUnivCondition_2 M D V := by
   by_contra hn
@@ -152,7 +152,7 @@ theorem isHomogeneousEqZero (detEqFromCols : IdealInjectiveCondition) {V : Set (
       exact ⟨a, a1, a2, by simp⟩
     | insert i s _ ih =>
       obtain ⟨a, a1, a2, e⟩ := ih
-      obtain ⟨Q, q1Impl, q2Impl⟩ := isHomogeneousEqEval_3 detEqFromCols hΘ (fun i => computableGtSub hV.1 (a1 i)) i
+      obtain ⟨Q, q1Impl, q2Impl⟩ := isHomogeneousEqEval_3 argumentInProof_458 hΘ (fun i => computableGtSub hV.1 (a1 i)) i
       by_contra hc
       refine hn ⟨Q, ⟨⟨k, hk, q1Impl⟩, fun _ => trivial⟩, ⟨a i, a1 i, by
         rwa [q2Impl _ (computableGtSub hV.1 (a1 i)), Function.update_eq_self]⟩, fun W w1Impl w2Impl submoduleExpSym x hx => by_contra fun x0 =>
@@ -209,7 +209,7 @@ theorem evalEqUniv (f : subgroupRingAut) (alg : LieSubmoduleSubmoduleCondition_6
   omega
 
 theorem lowGen (f : subgroupRingAut) (alg : LieSubmoduleSubmoduleCondition_6) : HImageDisjointSubfieldCondition := by
-  intro detEqFromCols up low gen cut g j M μ δ ω R V lv natAbsInProof_2 hR hM hω hj hV mvPolynomialLeFinrank deg
+  intro argumentInProof_458 up low gen cut g j M μ δ ω R V lv natAbsInProof_2 hR hM hω hj hV argumentInProof_491 deg
   classical
   obtain ⟨K, K1, K2⟩ : ∃ K : Subfield ℂ, Countable K ∧ IsAlgClosed K := by
     haveI := subalgebraInProof_13.countableSubfield ∅
@@ -218,7 +218,7 @@ theorem lowGen (f : subgroupRingAut) (alg : LieSubmoduleSubmoduleCondition_6) : 
   have sV := computableGtSub hV.1
   obtain ⟨Z, hZImpl⟩ : ∃ Z, Z = {T ∈ pNeEval (j * g) | ∀ P ∈ {P : MvPolynomial (toLexInProof (j * g) M) ℂ | SubfieldWittVectorCondition rangeCast δ P ∧
     ∀ T ∈ fromBlocksIdentity '' {τ : Fin j → Pt g | ∀ i, τ i ∈ V}, eval (spanBound M T) P = 0}, eval (spanBound M T) P = 0} := ⟨_, rfl⟩
-  obtain ⟨oneMemPow, powBoundInProof, oneBound⟩ := mvPolynomialLeFinrank Z ⟨_, fun P h => h.1, hZImpl⟩
+  obtain ⟨oneMemPow, powBoundInProof, oneBound⟩ := argumentInProof_491 Z ⟨_, fun P h => h.1, hZImpl⟩
   have derivationInProof_3 : ∀ W, Sub M W → W ⊆ Z → algDim M W ≤ μ + j * algDim M V := fun W a b => dimBound f natAbsInProof_2 a (K := rangeCast) (ω := δ) fun c => by
     obtain ⟨e, P, e1, P0, ⟨⟨n, n1, n2Impl⟩, cf⟩, z⟩ := deg c
     refine ⟨e, P, e1, P0, ⟨⟨n, n1, n2Impl⟩, cf⟩, fun T hT => ?_⟩
@@ -233,31 +233,31 @@ theorem lowGen (f : subgroupRingAut) (alg : LieSubmoduleSubmoduleCondition_6) : 
   obtain ⟨𝔩, τ₀, n, hl, algebraMapIdentity_6⟩ := Nat.find_spec ex
   obtain ⟨p₀, g1, g2, -⟩ := gen g j M (fun _ => V) K lv natAbsInProof_2 K1 K2 fun _ => hV
   have lo := low g j M V p₀ _ lv hV (fun i => (g1 i).1) (fun lieInProof_138 τ a b => Nat.find_min' ex ⟨lieInProof_138, τ, a, b, rfl⟩)
-    fun τ h => (subIdentity_264 f natAbsInProof_2 K2 ((detEqFromCols g j).1 p₀ fun i => sV (g1 i).1).1).2.1 (g2 τ h)
+    fun τ h => (subIdentity_264 f natAbsInProof_2 K2 ((argumentInProof_458 g j).1 p₀ fun i => sV (g1 i).1).1).2.1 (g2 τ h)
   rw [← algebraMapIdentity_6] at lo
-  obtain ⟨Θ, k, t1, t2, t3Impl, univPiFinset⟩ := cIdentity_15 detEqFromCols hV (E 1 R) (oneMemPow.toFinset.filter fun W => fromBlocksIdentity p₀ ∉ W) fun W m => by
+  obtain ⟨Θ, k, t1, t2, t3Impl, univPiFinset⟩ := cIdentity_15 argumentInProof_458 hV (E 1 R) (oneMemPow.toFinset.filter fun W => fromBlocksIdentity p₀ ∉ W) fun W m => by
     obtain ⟨m1, prodEqMul⟩ := Finset.mem_filter.1 m
     have maxLeMaxRightMap := oneMemPow.mem_toFinset.1 m1
     obtain ⟨𝒢, c1, c2⟩ := cut _ M ω R W natAbsInProof_2 hR hM hω maxLeMaxRightMap.1 (oneBound W maxLeMaxRightMap)
     by_contra hc
-    refine prodEqMul (c2.superset ⟨((detEqFromCols g j).1 p₀ fun i => sV (g1 i).1).1, fun P hP => by_contra fun P0 =>
+    refine prodEqMul (c2.superset ⟨((argumentInProof_458 g j).1 p₀ fun i => sV (g1 i).1).1, fun P hP => by_contra fun P0 =>
       hc ⟨P, c1 P hP, ⟨p₀, fun i => (g1 i).1, P0⟩, fun T hT => (c2.subset hT).2 P hP⟩⟩)
-  refine isHomogeneousEqZero detEqFromCols hV (t1.trans ?_) t2 t3Impl fun W hW τ hτ => ?_
+  refine isHomogeneousEqZero argumentInProof_458 hV (t1.trans ?_) t2 t3Impl fun W hW τ hτ => ?_
   · have : (oneMemPow.toFinset.filter fun W => fromBlocksIdentity p₀ ∉ W).card ≤ R :=
       (Finset.card_filter_le _ _).trans ((Set.ncard_eq_toFinset_card _ oneMemPow ▸ powBoundInProof).trans hω)
     exact polynomialIdentity_2 (k := 1) hR ((Le.mul (Le.subInProof_2 (cardLeMinpoly 1 this)) (Le.subInProof_2 le_rfl) : Le 1 _ _).mono)
   obtain ⟨p, h1, h2, h3⟩ := gen g j M W K lv natAbsInProof_2 K1 K2 fun i => (hW i).1
   have pV := fun i => (hW i).2.1 (h1 i).1
-  have bp := ((detEqFromCols g j).1 p fun i => sV (pV i)).1
+  have bp := ((argumentInProof_458 g j).1 p fun i => sV (pV i)).1
   obtain ⟨d1, -, d2⟩ := subIdentity_264 f natAbsInProof_2 K2 bp
   obtain ⟨W', w1Impl, w2Impl, submoduleExpSym⟩ := existsSSupMemDim f natAbsInProof_2 derivationInProof_3 d1 fun T hT => hZImpl.superset ⟨hT.1, fun P ⟨⟨⟨n, _, n2Impl⟩, cf⟩, z⟩ =>
     hT.2 _ ⟨n, P, n2Impl, fun m => let ⟨q, e⟩ := cf m; e ▸ SubfieldClass.ratCast_mem K q, rfl⟩ (z _ ⟨p, pV, rfl⟩)⟩
   refine univPiFinset W' (Finset.mem_filter.2 ⟨oneMemPow.mem_toFinset.2 w1Impl, fun m => ?_⟩) _ (w2Impl (h2 τ hτ))
   choose γ _ q q1Impl q2Impl using fun i => hl (pV i)
-  obtain ⟨γ', hγ⟩ := (detEqFromCols g j).2.2 γ
+  obtain ⟨γ', hγ⟩ := (argumentInProof_458 g j).2.2 γ
   have e1 : sd (fromBlocksIdentity p) = sd (fromBlocksIdentity q) := by
     rw [funext q2Impl, ← hγ q fun i => (q1Impl i).1]
-    exact arithmeticActionIdentity_38 f.coeffX f.coeffX_6 γ' ((detEqFromCols g j).1 q fun i => (q1Impl i).1).1
+    exact arithmeticActionIdentity_38 f.coeffX f.coeffX_6 γ' ((argumentInProof_458 g j).1 q fun i => (q1Impl i).1).1
   have u := up g j 𝔩 τ₀ q n q1Impl
   have s1 : ∑ i, (Module.finrank ℂ ↥(slice 𝔩 (q i) ⊓ slice (subDep (q i)) (q i)) + (algDim M V + 1)) ≤
       ∑ i, (algDim M (W i) + minpolyIdentity 𝔩 τ₀) := Finset.sum_le_sum fun i _ => by

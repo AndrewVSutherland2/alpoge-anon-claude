@@ -131,13 +131,13 @@ theorem aevalIff_3 (hx : x ∈ D.X) : (∃ d, TwoNegPosLieSubalgebraData K k θ 
     eventuallyMemNhdsWithinMono H (h.2 i) (fun _ _ => rfl) (isPreconnectedConnectedComponentIn H (y1Impl i).1.1 (R i).1 c.ok.2.1 (((fIff H (y1Impl i).2).2.2.2 _).1 (x1 i).2)), h.1.2.1⟩⟩
 
 omit B subIdentity_4 evalInProof t inlInr_2 v in
-theorem hk0Impl (existsCastSubmatrix : PlaceMaxPrimeCondition) : SubgroupSubsemiringDepCondition := by
+theorem hk0Impl (argumentInProof_466 : PlaceMaxPrimeCondition) : SubgroupSubsemiringDepCondition := by
   intro D K k r θ B e c subIdentity_4 he evalInProof t
   classical
   have ex : ∀ N g, ∃ a, SubsemiringDepSubringCondition D g → SubsemiringDepSubringCondition D a ∧ (0 < N → 3 ∣ N → InlCondition K k c N g a) := fun N g => by
     by_cases h : SubsemiringDepSubringCondition D g ∧ 0 < N ∧ 3 ∣ N
     · obtain ⟨d, ⟨d1, d2, d3⟩, mulLePow⟩ := (aevalIff_3 H lv ixImpl bs B subIdentity_4 evalInProof t h.2.1 h.2.2 ((aevalMemSubmodule H h.1).2 _ c.ok.1)).1
-      obtain ⟨a, q, -, -, p⟩ := (existsCastSubmatrix D K k r θ B e c subIdentity_4 he evalInProof t).2 g d h.1 d1 mulLePow d2
+      obtain ⟨a, q, -, -, p⟩ := (argumentInProof_466 D K k r θ B e c subIdentity_4 he evalInProof t).2 g d h.1 d1 mulLePow d2
       exact ⟨a, fun _ => ⟨q, fun _ _ => ⟨q, by
         rintro _ f f' ⟨j, rfl⟩ m m' J
         exact p j f f' (d3 _ f f' (dvd_mul_right k j) m m' J)⟩⟩⟩
@@ -170,7 +170,7 @@ theorem hk0Impl (existsCastSubmatrix : PlaceMaxPrimeCondition) : SubgroupSubsemi
     exact (hNLeT_2 _ _ _ n'.1).1 (idealEqSubring (γ := β) ▸ (p j f f').1 (d3 _ f f' (dvd_mul_right k j) n n' J))
   obtain ⟨d, d1, rfl, d3⟩ := (t p hp).1
   have heImpl : ∀ i j, d.σ (e i j) = e i j := d1 ▸ he
-  obtain ⟨δ', q', -, p1, p2⟩ := (existsCastSubmatrix D K k r θ B e d subIdentity_4 heImpl d3 (d1 ▸ t)).2 δ d q rfl z.symm d3
+  obtain ⟨δ', q', -, p1, p2⟩ := (argumentInProof_466 D K k r θ B e d subIdentity_4 heImpl d3 (d1 ▸ t)).2 δ d q rfl z.symm d3
   have ch := (H.epImpl D e subIdentity_4).2.2.1 d heImpl
   refine ⟨δ', d.h, q', d.ok.2.2.1, ch, ?_, fun N inlInr_2 v => ?_⟩
   · rw [show (e * matrixInProof_4 δ').map ofReal = e.map ofReal * idealEqFinrank D δ' from Matrix.map_mul (f := ofRealHom),
@@ -190,7 +190,7 @@ theorem hk0Impl (existsCastSubmatrix : PlaceMaxPrimeCondition) : SubgroupSubsemi
   exact ⟨κ, k1Impl, β, b, by rw [mulIdentity_35, mul_assoc (algebraMapIffMul β), ← y, mul_assoc, show algebraMapIffMul κ * algebraMapIffMul κ⁻¹ = 1 from (L.idealIdentityIdentity κ).1, mul_one]⟩
 
 omit H B subIdentity_4 evalInProof t inlInr_2 v in
-theorem hk2Impl (cn : AutomorphicForms.BasisAevalIdentityCondition) (ofRealIdentity : ToRCondition) (matrixIdentityEqToP : LamBijectiveCondition) (epImpl : OfRealCondition) (it : DifferentiableAnalyticOnNhdCondition) (rk : ProConditionIdealCondition) (un : MatrixIsNilpotentCondition) (natDegreeEqQ : ProConditionSubmoduleCondition) (fromBlocksIdentity : ContractibleSpaceIsPreconnected) (el : IsAlgebraicSubDepCondition)
-    (existsCastSubmatrix : PlaceMaxPrimeCondition) : SubgroupSubsemiringDepCondition := hk0Impl ⟨cn, ofRealIdentity, matrixIdentityEqToP, epImpl, it, rk, un, natDegreeEqQ, fromBlocksIdentity, el⟩ lv ixImpl bs existsCastSubmatrix
+theorem hk2Impl (cn : AutomorphicForms.BasisAevalIdentityCondition) (ofRealIdentity : ToRCondition) (matrixIdentityEqToP : LamBijectiveCondition) (epImpl : OfRealCondition) (it : DifferentiableAnalyticOnNhdCondition) (rk : ProConditionIdealCondition) (un : MatrixIsNilpotentCondition) (natDegreeEqQ : ProConditionSubmoduleCondition) (argumentInProof_473 : ContractibleSpaceIsPreconnected) (el : IsAlgebraicSubDepCondition)
+    (argumentInProof_466 : PlaceMaxPrimeCondition) : SubgroupSubsemiringDepCondition := hk0Impl ⟨cn, ofRealIdentity, matrixIdentityEqToP, epImpl, it, rk, un, natDegreeEqQ, argumentInProof_473, el⟩ lv ixImpl bs argumentInProof_466
 
 end PureShimura.GaloisActionOnPoints.subgroupInProof_12

@@ -37,8 +37,8 @@ theorem distStrictBound (W : ConeActMulActionDepthData R) {Z : σ → IntVariabl
     ∃ (r : ℕ) (k : σ → ℕ), 0 < r ∧ (∀ α, 0 < k α ∧ (k α : ℝ) ≤ r * t α) ∧
       DerivationIntermediateFieldCondition W Z z k (elimInProof_19 o fun α => k α) (e * r) ∧
       dist (W.K Z (elimInProof_19 o fun α => k α)) ((r : ℝ≥0) • W.K Z (elimInProof_19 o t)) ≤ e * r := by
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 h
-  obtain ⟨C, hC⟩ := distBound_82 W evalEqZero_3
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 h
+  obtain ⟨C, hC⟩ := distBound_82 W argumentInProof_464
   have factorialBound : ∀ {s : ℝ}, 0 < s → ∀ c : ℝ, ∀ᶠ r : ℕ in atTop, c ≤ r * s := fun hs c =>
     (tendsto_natCast_atTop_atTop.atTop_mul_const hs).eventually_ge_atTop c
   obtain ⟨r, hr, one, signIdentity, step⟩ := ((eventually_gt_atTop 0).and ((eventually_all.2 fun α =>
@@ -49,7 +49,7 @@ theorem distStrictBound (W : ConeActMulActionDepthData R) {Z : σ → IntVariabl
   · exact mul_le_mul_of_nonneg_left
       (Finset.single_le_sum (f := fun α => (t α : ℝ)) (fun α _ => (t α).coe_nonneg) (Finset.mem_univ α))
       r.cast_nonneg
-  · rw [← W.combIdentityFamEq evalEqZero_3, mul_comm e]
+  · rw [← W.combIdentityFamEq argumentInProof_464, mul_comm e]
     exact (hC _ _ (elimSmulApply o t r)).trans signIdentity
 
 theorem tNeZMod {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a b c) {Z : σ → IntVariableSeq} {z} (h : R.LocMeasureCondition_2 Z z)
@@ -66,9 +66,9 @@ theorem tNeZMod {a b c : ℕ → ℕ} (W : DistGtValuationSubringFilterDepth R a
       _ = m * v * t α := by field_simp
       _ < 1 * t α := by gcongr
       _ ≤ R.scaledUltralimit (z α) := (one_mul _).trans_le (ht α).2
-  obtain ⟨u, pt, ok, isRelPrimeBind, squarefreePull, fixed, isOpenMemTarget⟩ := unionEqNumberField W h st (fun α => (hk α).1) m (div_pos hvImpl hr') hkjInProof
+  obtain ⟨u, pt, ok, isRelPrimeBind, squarefreePull, fixed, argumentInProof_479⟩ := unionEqNumberField W h st (fun α => (hk α).1) m (div_pos hvImpl hr') hkjInProof
   have valuationIff_2 : ∀ β, dist (pt β) (W.ν _ ((r : ℝ≥0) • ω)) ≤ r * (2 * e) := fun β => by
-    have := (dist_triangle _ _ _).trans (add_le_add (isOpenMemTarget β) ((W.hDistBound _ _ _ (ok β).1).trans close))
+    have := (dist_triangle _ _ _).trans (add_le_add (argumentInProof_479 β) ((W.hDistBound _ _ _ (ok β).1).trans close))
     linarith
   have hValuationSubringBound : ∀ β, (valuationSubringInProof.fin (u β)).depth R * dist (pt β) (W.ν _ 0) ≤ v * (idealEqLog ω + 2 * e) := fun β => by
     have h₁ := distLeAdd_21 W.toConeActMulActionDepthData (ok β).1 _ _ (valuationIff_2 β)

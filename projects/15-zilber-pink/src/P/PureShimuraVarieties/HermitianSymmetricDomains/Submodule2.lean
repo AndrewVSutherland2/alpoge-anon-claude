@@ -16,7 +16,7 @@ theorem tendstoGtFilter_6 {ι A : Type} [Fintype ι] (𝒰 : Ultrafilter A) (χ 
       (∀ y, ψ y 0 = 0 ∧ ∀ b ∈ Set.range a, ∀ c ∈ Set.range a, b + c ∈ Set.range a → ψ y (b + c) = ψ y b + ψ y c) ∧
       ∀ b ∈ Set.range a, ∀ c ∈ Set.range a, c < b → Tendsto (fun y => ψ y b - ψ y c) (𝒰 : Filter A) atTop := by
   classical
-  obtain ⟨a, φ, C, isOpenMemTarget, h⟩ := NumberFieldHeightOneSpectrum_7.subalgebraGt _ A 𝒰 fun y i => -Real.log (χ y i) / 2
+  obtain ⟨a, φ, C, argumentInProof_479, h⟩ := NumberFieldHeightOneSpectrum_7.subalgebraGt _ A 𝒰 fun y i => -Real.log (χ y i) / 2
   have nb : ∀ {f : A → ℝ} (B : ℝ), Tendsto f (𝒰 : Filter A) atTop → ¬ ∀ᶠ y in (𝒰 : Filter A), f y ≤ B := fun B t k =>
     let ⟨_, u, v⟩ := (k.and (t.eventually_gt_atTop B)).exists
     u.not_gt v
@@ -25,7 +25,7 @@ theorem tendstoGtFilter_6 {ι A : Type} [Fintype ι] (𝒰 : Ultrafilter A) (χ 
   have h1 : ∀ s : ℤ, |s| ≤ 4 → (s * a none = 0 → ∀ y, s * φ y none = 0) ∧
       (0 < s * a none → Tendsto (fun y => s * φ y none) (𝒰 : Filter A) atTop) := fun s hs => by
     simpa [Pi.single_apply, -mul_eq_zero] using h (Pi.single none s) ((s1 _ s).trans_le hs)
-  have n0 : ∀ᶠ y in (𝒰 : Filter A), |φ y none| ≤ C := isOpenMemTarget.mono fun y k => by simpa [h0] using k none
+  have n0 : ∀ᶠ y in (𝒰 : Filter A), |φ y none| ≤ C := argumentInProof_479.mono fun y k => by simpa [h0] using k none
   have a0 : a none = 0 := le_antisymm
     (le_of_not_gt fun k => nb C ((h1 1 (by simp)).2 (by simpa using k)) (n0.mono fun y k => by simpa using (abs_le.1 k).2))
     (le_of_not_gt fun k => nb C ((h1 (-1) (by simp)).2 (by simpa using k))
@@ -48,12 +48,12 @@ theorem tendstoGtFilter_6 {ι A : Type} [Fintype ι] (𝒰 : Ultrafilter A) (χ 
     linarith
   refine ⟨a, fun y b => φ y (Function.invFun a b), Real.exp (2 * C), Real.exp_pos _, a0, ?_, fun γ i j k l hValuePos_30 hy => ?_,
     fun y => ⟨(a0 ▸ e y none :).trans (p0 y), ?_⟩, ?_⟩
-  · filter_upwards [isOpenMemTarget, pos] with y n p i
+  · filter_upwards [argumentInProof_479, pos] with y n p i
     rw [e, ← Real.exp_nat_mul, ← Real.exp_log (p i), ← Real.exp_add, ← Real.exp_add, Real.one_le_exp_iff]
     push_cast
     linarith [(abs_le.1 (n i)).2]
   · refine le_of_not_gt fun q => nb (4 * C - Real.log γ / 2) ((h4 i j k l).2 (by omega)) ?_
-    filter_upwards [isOpenMemTarget, pos, hy] with y n p q
+    filter_upwards [argumentInProof_479, pos, hy] with y n p q
     have := Real.log_le_log (mul_pos hValuePos_30 (mul_pos (p k) (p l))) q
     rw [Real.log_mul hValuePos_30.ne' (mul_pos (p k) (p l)).ne', Real.log_mul (p k).ne' (p l).ne',
       Real.log_mul (p i).ne' (p j).ne'] at this

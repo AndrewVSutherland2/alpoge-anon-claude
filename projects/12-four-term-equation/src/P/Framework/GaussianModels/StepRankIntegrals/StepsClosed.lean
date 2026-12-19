@@ -147,7 +147,7 @@ theorem hCHl (hm : M.mass = 1) (h : M.Indep 𝒲 matrixSub_16) (c : SubmoduleSys
   have c₁ := SubAntiAntitoneCastSuccLeSuccData.submoduleSystemClosed_2 c maxInProof_6
   have c₁' := SubAntiAntitoneCastSuccLeSuccData.submoduleSystemClosed h c c' maxInProof_6
   have hHCIdentity_3 := hC'.zModIff c₁' (hT'.stepCondition_4 C)
-  have subMembership : |C.existsLogCard l| ≤ η := (C.subZeroSubLe hm l (by rw [L2Filtration.mulIdentity_2, m₀, mul_zero])).trans hl
+  have argumentInProof_508 : |C.existsLogCard l| ≤ η := (C.subZeroSubLe hm l (by rw [L2Filtration.mulIdentity_2, m₀, mul_zero])).trans hl
   have nBound_8 : |C'.existsLogCard l'| ≤ η :=
     (C'.subZeroSubLe hm₁ l' (by rw [L2Filtration.mulIdentity_2, C.stepConditionIdentity_5, m₀', mul_zero])).trans hl'
   have split : ∀ {y y' : M.F}, StepCondition_5 𝒲 y → StepCondition_5 matrixSub_16 y' →
@@ -172,7 +172,7 @@ theorem hCHl (hm : M.mass = 1) (h : M.Indep 𝒲 matrixSub_16) (c : SubmoduleSys
     lower := fun hvImpl y y' β hy hy' hs L hL => ?_ }⟩
   · simp only [fun i => split (hy i) (hy' i)]
     linarith [C'.cardBound_206 hm₁ hvImpl l' nBound_8 (fun i => C.mvPolynomialPolynomial_2 l (y i ⊞₂ y' i)) β,
-      C.cardBound_206 hm hvImpl l subMembership (fun i => y i ⊞₂ y' i) β]
+      C.cardBound_206 hm hvImpl l argumentInProof_508 (fun i => y i ⊞₂ y' i) β]
   · simp only [fun i => split (hy i) (hy' i)]
     rw [two_mul, ← sub_sub]
     refine C'.cardBound_218 hm₁ hvImpl l' nBound_8 ((C.stepConditionIdentity_5 T').trans m₀') (fun a => by rw [C.stepConditionIdentity_2, na']) hC' _ β
@@ -183,7 +183,7 @@ theorem hCHl (hm : M.mass = 1) (h : M.Indep 𝒲 matrixSub_16) (c : SubmoduleSys
         boxMidIdentityEq (C.mvPolynomialPolynomial_2 l _),
         h₁.elimShiftEq c₁' c₁ ((hT'.stepCondition_4 C).smul c₁' σ) ((hy' i).stepCondition_4 C) ((hy i).mvPolynomialPolynomial_2 C l)]
     simp only [e]
-    refine C.cardBound_218 hm hvImpl l subMembership m₀ sumLeMul hC _ β fun τ => ?_
+    refine C.cardBound_218 hm hvImpl l argumentInProof_508 m₀ sumLeMul hC _ β fun τ => ?_
     simp only [fun i => (h.elimShiftEq c c' (hT.smul c τ) (hy i) (hs σ i)).symm]
     exact hL τ σ
 

@@ -137,7 +137,7 @@ theorem ht1Impl : SubalgebraPrimeCondition_5 := fun fin ty oneLtValuation tan fp
   suffices ∃ h, numberFieldHeight (colIdentity D.L ℂ) μ h ∧ ∀ Q, (∀ σ a, submoduleMatrix_2 k σ → intermediateFieldMatrix (S.C D) σ y y a → polynomialEqMvPolynomial Q (monotoneAffineHeight symInProof a) = 0) → ∀ z, z ≠ 0 →
       polynomialEqMvPolynomial Q (residueIdentity (ad D.L ℂ h) z) = 0 from let ⟨h, a, b⟩ := this; sg.elim (fun e => ⟨h, c0.trans (e ▸ a), b⟩) fun e =>
     ⟨-h, c0.trans (e ▸ colIdentity_14 a), fun Q q z z0 => by rw [matrixMapNegEq, residueIdentityIdentity_3]; exact b Q q _ (inv_ne_zero z0)⟩
-  obtain ⟨κ, d, R, inrGt, residueEqZero⟩ := rep D μ continuousLinearMapInProof
+  obtain ⟨κ, d, R, inrGt, argumentInProof_503⟩ := rep D μ continuousLinearMapInProof
   by_contra valuationSubringInProof_2
   choose F hcoordEach NumberFieldLamCondition using fun τ : Set (Fin D.n → ℤ) × (Fin d → Fin κ → Fin D.n) => show ∃ F : MvPolynomial _ ℂ,
       F.eval (fderivEqAdd R (exp (ad D.L ℂ μ))) ≠ 0 ∧ (F.aeval (polynomialMvPolynomial_6 τ.2) ∈ rel τ.1 ∨ ∃ x, (∀ f ∈ rel τ.1, MvPolynomial.eval x f = 0) ∧
@@ -175,10 +175,10 @@ theorem ht1Impl : SubalgebraPrimeCondition_5 := fun fin ty oneLtValuation tan fp
     have arrGt : ∀ ν : MatrixMvPolynomialCondition D.n ℤ, IsOfFinOrder (∏ i, a (π i) ^ ν i) ↔ ∏ i, g i ^ ν i = 1 := fun ν =>
       have e : (∏ i, a (π i) ^ ν i) ^ e = (∏ i, g i ^ ν i) ^ N := by simp only [finrankEqSubmodule, hπ]
       ⟨fun h => aevalMemSubmodule_2 ν (.of_pow (e ▸ h.pow) inlInr_2.ne'), fun h => isOfFinOrder_iff_pow_eq_one.2 ⟨_, e0, by rw [e, h, one_pow]⟩⟩
-    obtain ⟨J, j1Impl, j2Impl⟩ := centerInvariant residueEqZero u (e2 ▸ mul_mem (mul_mem submoduleExpSym m) w1Impl) continuousLinearMapInProof (N := N) fun s s' h => (prodIff_5 g0Impl s s').1 (aevalMemSubmodule_2 _
+    obtain ⟨J, j1Impl, j2Impl⟩ := centerInvariant argumentInProof_503 u (e2 ▸ mul_mem (mul_mem submoduleExpSym m) w1Impl) continuousLinearMapInProof (N := N) fun s s' h => (prodIff_5 g0Impl s s').1 (aevalMemSubmodule_2 _
       (isOfFinOrder_iff_pow_eq_one.2 ⟨_, inlInr_2, (finrankEqSubmodule _ _ _).trans ((prodIff_5 (fun i => pow_ne_zero N (g0Impl i)) s s').2 (by
         simpa only [← Finset.prod_pow, pow_right_comm _ N] using h))⟩))
-    rw [hQ, ← mulIdentity_1089 residueEqZero w1Impl submoduleExpSym w m, e2, ← funext j1Impl, map_prod]
+    rw [hQ, ← mulIdentity_1089 argumentInProof_503 w1Impl submoduleExpSym w m, e2, ← funext j1Impl, map_prod]
     have mem := (ty D.n c).mem_toFinset.2 ⟨q, minpoly ℚ δ, fun i => a (π i), v.hp.1, (natDegree_le_of_dvd (minpoly_dvd_charpoly δ)
       δ.charpoly_monic.ne_zero).trans_eq (δ.charpoly_natDegree_eq_dim.trans (Fintype.card_fin _)), d3,
         fun i => mem_rootSet'.2 ((mem_roots'.1 (aevalMemSubmodule _)).imp_right (eval_map_algebraMap _ _).symm.trans), rfl⟩
@@ -204,6 +204,6 @@ theorem ht1Impl : SubalgebraPrimeCondition_5 := fun fin ty oneLtValuation tan fp
   rw [hQ, one_smul, show fderivEqAdd R _ = fderivEqAdd R (exp (ad D.L ℂ μ)) from funext (Sum.forall.2 ⟨fun i => ?_, fun i => ?_⟩), map_prod] at B
   · exact Finset.prod_ne_zero_iff.2 (fun τ _ => hcoordEach τ) B
   · simpa only [fderivEqAdd, Sum.elim_inl, Nat.cast_smul_eq_nsmul, Matrix.exp_nsmul, matrixIdentity_13] using cls D _ (matrixInProof_14 D.L ℂ) θ μ mulIdentity_3 h1 i
-  simpa only [fderivEqAdd, Sum.elim_inr, Nat.cast_smul_eq_nsmul, Matrix.exp_nsmul, residueEqZero.ex] using cls D _ inrGt θ μ residueEqZero.lie h1 i
+  simpa only [fderivEqAdd, Sum.elim_inr, Nat.cast_smul_eq_nsmul, Matrix.exp_nsmul, argumentInProof_503.ex] using cls D _ inrGt θ μ argumentInProof_503.lie h1 i
 
 end PureShimura.FlipClosedCondition.K

@@ -46,15 +46,15 @@ def DirectionalSystem.HasStableSubalgebra (S : DirectionalSystem p K F D) (base 
   ∃ R : Subalgebra K F, (∀ g ∈ base, g ∈ R ∧ g⁻¹ ∈ R) ∧
     ∀ g ∈ R, D g ∈ R ∧ S.δ d g ∈ R ∧ 0 ≤ ord (S.w d g)
 
-def DirectionalSystem.HasComparisonValuation (S : DirectionalSystem p K F D) (algebraMapIff : Set F) (n : ℤ) (d : S.Dir) : Prop :=
+def DirectionalSystem.HasComparisonValuation (S : DirectionalSystem p K F D) (argumentInProof_450 : Set F) (n : ℤ) (d : S.Dir) : Prop :=
   ∃ u : Valuation F Γ, (∀ g, logSize (u g) = 0) ∧ (∀ c : K, ord (u (algebraMap K F c)) = 0) ∧
     (∀ g, D g ≠ 0 → (0 ≤ ord (u g) → n ≤ ord (u (D g))) ∧ n - 1 ≤ ord (u (D g)) - ord (u g)) ∧
     (∀ g, u (S.δ d g) ≤ u g) ∧
-    ∀ g ∈ algebraMapIff, ord (S.w d g) = ord (u g) ∧ (S.w d g ≤ 1 → u g ≤ 1)
+    ∀ g ∈ argumentInProof_450, ord (S.w d g) = ord (u g) ∧ (S.w d g ≤ 1 → u g ≤ 1)
 
 variable (p K F D)
 
-structure Complex (base : Set F) (algebraMapIff : (F → F) → Set F) where
+structure Complex (base : Set F) (argumentInProof_450 : (F → F) → Set F) where
   V : Type
   finite : Finite V
   root : V
@@ -62,21 +62,21 @@ structure Complex (base : Set F) (algebraMapIff : (F → F) → Set F) where
   Edge : (Σ x, (S x).Dir) → (Σ x, (S x).Dir) → Prop
   symm : ∀ e e', Edge e e' → Edge e' e
   kinds : ∀ x d, (∃ e', Edge ⟨x, d⟩ e') ∨ (S x).HasStableSubalgebra base d ∨
-    ∃ n : ℤ, 0 ≤ n ∧ (S x).HasComparisonValuation (algebraMapIff ((S x).δ d)) n d
+    ∃ n : ℤ, 0 ≤ n ∧ (S x).HasComparisonValuation (argumentInProof_450 ((S x).δ d)) n d
   edge : ∀ e e', Edge e e' → (S e.1).δ e.2 = (S e'.1).δ e'.2 ∧ ∃ len : ℝ, 0 < len ∧
-    ∀ g ∈ algebraMapIff ((S e.1).δ e.2), ord ((S e'.1).w e'.2 g) = -ord ((S e.1).w e.2 g) ∧
+    ∀ g ∈ argumentInProof_450 ((S e.1).δ e.2), ord ((S e'.1).w e'.2 g) = -ord ((S e.1).w e.2 g) ∧
       logSize ((S e'.1).w e'.2 g) = logSize ((S e.1).w e.2 g) - len * ord ((S e.1).w e.2 g) ∧
       ((S e.1).w e.2 g ≤ 1 ↔ (S e'.1).w e'.2 g ≤ 1)
   conn : ∀ x, Relation.ReflTransGen (fun y z => ∃ d d', Edge ⟨y, d⟩ ⟨z, d'⟩) root x
 
 variable {p K F D}
 
-structure Complex.Rooting {base : Set F} {algebraMapIff : (F → F) → Set F} (C : Complex p K F D base algebraMapIff)
+structure Complex.Rooting {base : Set F} {argumentInProof_450 : (F → F) → Set F} (C : Complex p K F D base argumentInProof_450)
     (R : Subalgebra K F) where
   up : ∀ x, (C.S x).Dir
   height : C.V → ℕ
   hasGaussApproximation : ∀ x, (C.S x).HasGaussApproximation
-  top : (C.S C.root).HasComparisonValuation (algebraMapIff ((C.S C.root).δ (up C.root))) 2 (up C.root)
+  top : (C.S C.root).HasComparisonValuation (argumentInProof_450 ((C.S C.root).δ (up C.root))) 2 (up C.root)
   parent : ∀ x, x ≠ C.root → ∃ y d, d ≠ up y ∧ C.Edge ⟨x, up x⟩ ⟨y, d⟩ ∧ height x < height y
   child : ∀ x d e', d ≠ up x → C.Edge ⟨x, d⟩ e' → e'.2 = up e'.1 ∧ height e'.1 < height x
   edgeInProof_3 : ∀ x e', C.Edge ⟨x, up x⟩ e' → e'.2 ≠ up e'.1
@@ -93,9 +93,9 @@ def PrimePadicAlgClCondition : Prop := ∀ (p : ℕ) [Fact p.Prime], ∃ l : Pad
 
 def ExistsRootedRatFuncComplex : Prop := ∀ (p : ℕ) [Fact p.Prime],
   ∃ D : Derivation (PadicAlgCl p) (RatFunc (PadicAlgCl p)) (RatFunc (PadicAlgCl p)), D RatFunc.X = 1 ∧
-  ∀ (base : Set (RatFunc (PadicAlgCl p))) (algebraMapIff : (_ → _) → Set (RatFunc (PadicAlgCl p))),
-    base.Finite → (∀ δ, (algebraMapIff δ).Finite) →
-    ∃ C : Complex p (PadicAlgCl p) (RatFunc (PadicAlgCl p)) D base algebraMapIff,
+  ∀ (base : Set (RatFunc (PadicAlgCl p))) (argumentInProof_450 : (_ → _) → Set (RatFunc (PadicAlgCl p))),
+    base.Finite → (∀ δ, (argumentInProof_450 δ).Finite) →
+    ∃ C : Complex p (PadicAlgCl p) (RatFunc (PadicAlgCl p)) D base argumentInProof_450,
       Nonempty (C.Rooting (Algebra.adjoin (PadicAlgCl p) {RatFunc.X}))
 
 def UniformCondition : Prop := PrimePadicAlgClCondition → ExistsRootedRatFuncComplex

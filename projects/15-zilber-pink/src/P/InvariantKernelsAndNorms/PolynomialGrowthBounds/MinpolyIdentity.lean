@@ -49,13 +49,13 @@ theorem minpolyIdentity_7 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCon
   have mvPolynomialInProof : 0 < k ∧ c₁ ≤ k ∧ c₁ ≤ c + (2 * a + 1) + (a + c + 4) * w + (2 * b + 3) * e := by omega
   generalize c + (2 * a + 1) + (a + c + 4) * w + (2 * b + 3) * e = c' at *
   generalize aevalIff_2 ι y₀ = y at *
-  have logLeNatAbs := fun γ (m : γ ∈ Γ) => castRingHomMemSubgroup withLpEqStar s (v.1 m)
+  have argumentInProof_481 := fun γ (m : γ ∈ Γ) => castRingHomMemSubgroup withLpEqStar s (v.1 m)
   obtain ⟨-, g1, g2, -, continuousLinearMapInProof⟩ := gp D
   have natDegreeEqQ : ∀ i l, KInProof D B (t i) l → ∃ α ∈ subgroupInProof_4 D, matrixInProof_6 l * α = α * matrixInProof_6 (t i) ∧ α *ᵥ y ∈ subgroupRingAut D (matrixInProof_6 l) := fun i l ⟨α, m, e⟩ =>
     have e' : matrixInProof_6 l * matrixInProof_6 α = matrixInProof_6 α * matrixInProof_6 (t i) := (mulIdentity_4 _ _).symm.trans ((congrArg matrixInProof_4 e).trans (mulIdentity_4 _ _))
     ⟨_, m.2.1, e', m.1.2.2.2 y hy, by rw [mulVec_mulVec, e', ← mulVec_mulVec, show matrixInProof_6 (t i) *ᵥ y = y from (toAffinePoint i).2.2.1]⟩
   letI : MulAction Γ {q : Fin 2 × FlipCondition D.n ℚ // KInProof D B (t q.1) q.2} :=
-    { smul := fun γ q => ⟨(q.1.1, isAlgebraicIff γ.1 * q.1.2 * isAlgebraicIff γ.1⁻¹), matrixMulIdentity gp (v.1 γ.2) (logLeNatAbs _ γ.2) q.2⟩
+    { smul := fun γ q => ⟨(q.1.1, isAlgebraicIff γ.1 * q.1.2 * isAlgebraicIff γ.1⁻¹), matrixMulIdentity gp (v.1 γ.2) (argumentInProof_481 _ γ.2) q.2⟩
       one_smul := fun q => Subtype.ext (Prod.ext rfl (show isAlgebraicIff 1 * _ * isAlgebraicIff 1⁻¹ = _ by
         rw [inv_one, show isAlgebraicIff 1 = 1 from L.idealIdentityEqOne, one_mul, mul_one]))
       mul_smul := fun γ δ q => Subtype.ext (Prod.ext rfl (show idealIdentity ℚ (γ.1 * δ.1) * _ * idealIdentity ℚ (γ.1 * δ.1)⁻¹ =
@@ -85,7 +85,7 @@ theorem minpolyIdentity_7 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCon
       rw [(q1Impl 0).1, (q1Impl 1).1]
       exact T.2 (fun i => (q i).1.2) x' (fun i => (q1Impl i).1.subst (motive := fun z => KInProof D B (t z) _) (q i).2) ⟨⟨mulLeMulOfNonnegRightCastLe_3 x1.1 primrecGt, x1.2.1, x1.2.2.imp fun _ z =>
         ⟨z.1.trans primrecGt, z.2⟩⟩, powBoundInProof_2, h, h1, fun i => (q1Impl i).2⟩,
-    fun γ m => ⟨logLeNatAbs γ m, fun _ => arithmeticActionInProof_15 (v.1 m), fun x n e => congrArg Subtype.val (AutomorphicForms.P.vEqAlgebraicIndependent canonicalHeights dvd_rfl n ⟨γ, v.1 m⟩ e)⟩,
+    fun γ m => ⟨argumentInProof_481 γ m, fun _ => arithmeticActionInProof_15 (v.1 m), fun x n e => congrArg Subtype.val (AutomorphicForms.P.vEqAlgebraicIndependent canonicalHeights dvd_rfl n ⟨γ, v.1 m⟩ e)⟩,
     fun r => (fin hy r).subset fun γ m => ⟨v.1 m.1, m.2⟩,
     fun γ q => ⟨rfl, by
       change matrixInProof_4 (isAlgebraicIff γ.1 * q.1.2 * isAlgebraicIff γ.1⁻¹) * _ = _

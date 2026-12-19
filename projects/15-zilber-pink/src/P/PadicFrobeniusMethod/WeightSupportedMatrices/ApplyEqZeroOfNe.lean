@@ -25,7 +25,7 @@ structure InrInlCondition_2 (i : Fin n) (ν measureInProof_22 ν' : Fin l → �
   hValuePos_12 : ∀ a, a ≠ i → H.wt a ∈ Λ → 0 < H.wt a ⬝ᵥ ν → 0 < H.wt a ⬝ᵥ measureInProof_22 ∧ 0 < H.wt a ⬝ᵥ ν'
 theorem polynomialIdentity_2 (σ : Std H) (hν : subringPadicAlgCl H Λ ν) (h : ∃ i, H.wt i ∈ Λ ∧ 0 < H.wt i ⬝ᵥ ν ∧ H.wt i ⬝ᵥ μ < 0) :
     ∃ i measureInProof_22 ν', H.wt i ⬝ᵥ μ < 0 ∧ InrInlCondition_2 H Λ i ν measureInProof_22 ν' := by
-  obtain ⟨i, hi, aevalEqZero⟩ := Set.exists_min_image {i | H.wt i ∈ Λ ∧ 0 < H.wt i ⬝ᵥ ν ∧ H.wt i ⬝ᵥ μ < 0} (fun i => H.wt i ⬝ᵥ ν) (Set.toFinite _) h
+  obtain ⟨i, hi, argumentInProof_447⟩ := Set.exists_min_image {i | H.wt i ∈ Λ ∧ 0 < H.wt i ⬝ᵥ ν ∧ H.wt i ⬝ᵥ μ < 0} (fun i => H.wt i ⬝ᵥ ν) (Set.toFinite _) h
   obtain ⟨h1, h2, h3⟩ := hi
   obtain ⟨j, e⟩ := topInProof σ i
   obtain ⟨_, ρ, c⟩ := σ.arithmeticActionIdentity_3 (valueNeZero_39 h2.ne') e
@@ -49,9 +49,9 @@ theorem polynomialIdentity_2 (σ : Std H) (hν : subringPadicAlgCl H Λ ν) (h :
     have q6 : 0 < H.wt b ⬝ᵥ ν := by
       by_contra f
       by_cases f' : H.wt a ⬝ᵥ μ < 0
-      · have : H.wt i ⬝ᵥ ν ≤ H.wt a ⬝ᵥ ν := aevalEqZero a ⟨a2, a3, f'⟩
+      · have : H.wt i ⬝ᵥ ν ≤ H.wt a ⬝ᵥ ν := argumentInProof_447 a ⟨a2, a3, f'⟩
         omega
-      · have : H.wt i ⬝ᵥ ν ≤ H.wt b' ⬝ᵥ ν := aevalEqZero b' ⟨topMemRangeBound_2 e' b1Impl, by omega, by omega⟩
+      · have : H.wt i ⬝ᵥ ν ≤ H.wt b' ⬝ᵥ ν := argumentInProof_447 b' ⟨topMemRangeBound_2 e' b1Impl, by omega, by omega⟩
         omega
     have := mul_nonneg h2.le (sub_nonneg.2 b2Impl)
     constructor <;> nlinarith

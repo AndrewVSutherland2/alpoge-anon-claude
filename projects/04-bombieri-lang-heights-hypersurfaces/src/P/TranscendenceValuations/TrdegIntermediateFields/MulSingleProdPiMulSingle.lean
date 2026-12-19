@@ -79,13 +79,13 @@ theorem detEqFromCols [Fintype ρ] [DecidableEq ρ] (P : ValuationSubring S) (M 
   exact mul_le_of_le_one_right' (by simpa [mul_comm] using this)
 
 variable [CharZero k]
-theorem valuationLePow_3 (subMembership : SubringSubCondition) {n : ℕ} {z : Fin n → K} {D : Fin n → Derivation k K K} (f : subringInProof_4 z D) (T : Finset K) : ∃ (s : ℕ) (θ : K), n ≤ s ∧
+theorem valuationLePow_3 (argumentInProof_508 : SubringSubCondition) {n : ℕ} {z : Fin n → K} {D : Fin n → Derivation k K K} (f : subringInProof_4 z D) (T : Finset K) : ∃ (s : ℕ) (θ : K), n ≤ s ∧
     adjoin k (insert θ (range z)) = ⊤ ∧ Module.finrank (adjoin k (range z)) K ≤ s ∧ T.card ≤ s ∧ ∀ t, t = θ ∨ t ∈ T →
       ∃ φ ≠ (0 : K), ∀ O, Over k O → O.valuation φ * ht ![t] O ≤ ht z O ^ s := by
   have := f.fin
   have := f.totalDegreeEqAeval_2
   obtain ⟨θ, hθ⟩ := Field.exists_primitive_element (adjoin k (range z)) K
-  obtain ⟨d, d0, l, hl⟩ := subMembership k K _ (Option T) z (fun o => o.elim θ Subtype.val) fun _ => f.tb.isAlgebraic_field.isAlgebraic _
+  obtain ⟨d, d0, l, hl⟩ := argumentInProof_508 k K _ (Option T) z (fun o => o.elim θ Subtype.val) fun _ => f.tb.isAlgebraic_field.isAlgebraic _
   refine ⟨n + Module.finrank (adjoin k (range z)) K + T.card + l, θ, by omega, ?_, by omega, by omega, fun t ht => ⟨d, d0, fun O o =>
     ((mul_le_mul' le_rfl (logHeightBound_2 ?_)).trans (hl O o)).trans (pow_le_pow_right' (oneBound_2 _ _) (by omega))⟩⟩
   · rw [← union_singleton, ← adjoin_adjoin_left, hθ, restrictScalars_top]

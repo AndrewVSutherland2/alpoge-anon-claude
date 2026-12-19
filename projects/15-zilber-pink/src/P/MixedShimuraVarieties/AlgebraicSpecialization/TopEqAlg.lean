@@ -123,10 +123,10 @@ theorem topEqAlg : ContainsSpecialLinearCardCondition_2 := by
   replace k2Impl := k2Impl.trans ((Nat.pow_le_pow_right (by omega) (card_image_le.trans hγ)).trans n2Impl)
   generalize IntermediateField.adjoin k ((univ.image fun j => b (e j) : Finset ℂ) : Set ℂ) = K at this k2Impl k3
   have mulIdentity_16 : NumberField K := NumberField.of_module_finite k K
-  have existsNumberFieldFinrank : NumberField (K.restrictScalars ℚ) := mulIdentity_16
+  have argumentInProof_468 : NumberField (K.restrictScalars ℚ) := mulIdentity_16
   have k4 : Module.finrank ℚ K ≤ Z * d :=
     (Module.finrank_mul_finrank ℚ k K).ge.trans ((Nat.mul_le_mul y1Impl k2Impl).trans_eq (mul_comm _ _))
-  refine ⟨K.restrictScalars ℚ, existsNumberFieldFinrank, Sum.elim (fun i => ⟨y i, K.algebraMap_mem (y i)⟩) fun j => ⟨_, k3 j⟩, k4,
+  refine ⟨K.restrictScalars ℚ, argumentInProof_468, Sum.elim (fun i => ⟨y i, K.algebraMap_mem (y i)⟩) fun j => ⟨_, k3 j⟩, k4,
     Sum.rec (fun _ => rfl) fun _ => rfl, ?_⟩
   have hb := IsogenyEstimates.G.coreInProof_30 _ _ (algebraMap (K.restrictScalars ℚ) ℂ)
   have h0 : 0 ≤ ht y := by rw [logIdentity_2]; exact sum_nonneg fun _ _ => ((DimFinrankCondition_2.ModelSpecCondition.isAlgClosedLift_3 k).1 _ 0).1
@@ -137,7 +137,7 @@ theorem topEqAlg : ContainsSpecialLinearCardCondition_2 := by
   have t2 : ((univ : Finset γ).card : ℝ) ≤ T := Nat.cast_le.2 (hγ.trans addBound)
   have t3Impl : 3 * (T : ℝ) ^ 3 ≤ Z := by exact_mod_cast toNNRealSubmodule
   have univPiFinset : 1 ≤ (T : ℝ) ^ 3 := one_le_pow₀ t1
-  have ltOfLeOfNeSubAddCancel : 1 ≤ T * (H + 1) := one_le_mul_of_one_le_of_one_le t1 (by linarith)
+  have argumentInProof_482 : 1 ≤ T * (H + 1) := one_le_mul_of_one_le_of_one_le t1 (by linarith)
   rw [nsmul_eq_mul]
   calc _ ≤ T ^ 3 * (H + 1) + T * (T * (T * (H + 1) + T * (H + 1))) := by
         gcongr

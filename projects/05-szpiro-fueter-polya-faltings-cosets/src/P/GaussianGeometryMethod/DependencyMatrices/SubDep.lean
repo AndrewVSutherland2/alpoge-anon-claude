@@ -91,7 +91,7 @@ theorem sumBound_187 {α : Type} (l : List α) (lm ln g : α → ℝ) {σ J γ R
   rw [← sumIdentity_250, ← sumIdentity_250]
   exact sumBound_180 (fun i => lm l[i]) (fun i => ln l[i]) (fun i => g l[i]) hσ hJImpl h6Impl hL hE
 
-section ShiftParameterBounds
+section Auxiliary
 variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {K : RealDepData d n}
 
 theorem sigLePow (h : K.LamLowDepData) : K.erImpl 2 / K.sig ≤ 2 / (K.Q : ℝ) ^ 2 := by
@@ -150,7 +150,7 @@ theorem mulLeSig {m : ℕ} (h : K.LamLowDepData) (hQ : K.Q = 100 * m ^ 3) :
       mul_le_mul_of_nonneg_right (by linarith) hc.le
     linarith
 
-end ShiftParameterBounds
+end Auxiliary
 
 section Auxiliary
 variable {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι] [DecidableEq ι] {K : RealDepData d n} {dep : ι → ℕ}

@@ -13,7 +13,7 @@ open Arithmetic.ScaleRegime (subringInProof sumIffAeval subringMembership erImpl
 variable (num : SubringSubmoduleCondition) (zero : SubringArithmeticCondition) (succ : SubringArithmeticCondition_3) (small : SubringArithmeticCondition_2)
 include num zero succ small
 
-section CoeffCondition
+section Auxiliary
 variable [K : subringInProof] {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {C : ℝ} {n : ℕ} [ScaleRegime.Bd (n : ℝ)] [ScaleRegime.Bd ((10 : ℕ) : ℝ)] [ScaleRegime.Bd C]
 theorem filterUpwardsMonotoneLift (hA : d.NumberFieldAlgebraMapCondition C) (hn : 1 ≤ n) (halImpl : (108 * n + 72) * (n + 1) + 9 ≤ K.al) {j a c : ℕ} (hj : j ≤ n)
     (ha : a ≤ 9 * n + 5) (hc : 256 ≤ c) : ArithmeticSubIffCondition_2 d (n := n) (C₀ := 10) (fun _ 𝒮 => ∀ p, CoeffConditionCondition_2 (𝒮 p)) j a c := by
@@ -57,15 +57,15 @@ theorem zLeArithmetic (hA : d.NumberFieldAlgebraMapCondition C) (hn : 1 ≤ n) (
     with s H m 𝒮 hMem_30 z h₁ h₂ L hL
   obtain ⟨y, hy, hl⟩ := H 𝒮 hMem_30 z h₁ h₂ L hL
   exact ⟨y, hy.mono le_rfl (by linarith [m.2]), hl⟩
-end CoeffCondition
+end Auxiliary
 
 theorem resLogGt {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A) {C : ℝ} (h : d.NumberFieldAlgebraMapCondition C) {n m b c : ℕ} {C₁ J t : ℝ} (hn : 1 ≤ n)
-    (aevalEqZero : n ≤ m) (modelInProof_8 : 10 ≤ m) (hMBound_14 : C₁ ≤ m) (maxInProof_6 : C ≤ m) (hb : (108 * n + 72) * (n + 1) + m + 10 ≤ b) (hc : 530 + 224 * n ≤ c)
+    (argumentInProof_447 : n ≤ m) (modelInProof_8 : 10 ≤ m) (hMBound_14 : C₁ ≤ m) (maxInProof_6 : C ≤ m) (hb : (108 * n + 72) * (n + 1) + m + 10 ≤ b) (hc : 530 + 224 * n ≤ c)
     (hT : 10 ^ 6 * ((m : ℝ) + 1) ^ 3 ≤ t) (finsuppSingle_53 : t ^ (b * c) ≤ J) (argumentInProof_397 : Real.log J ≤ t) :
     Arithmetic.ScaleRegime.resLog d (fun p _ _ _ 𝒥 => PrimePowerModules.LamSubmoduleCondition (p := p) 𝒥) n 10 C₁ b
       (max (b * c) (10 * ((n + 4) * 10 + 21))) J t := by
   let K : subringInProof := ⟨m, b - 1, c, t, by omega, by omega⟩
-  have : ScaleRegime.Bd (n : ℝ) := ⟨Nat.cast_le.2 aevalEqZero⟩
+  have : ScaleRegime.Bd (n : ℝ) := ⟨Nat.cast_le.2 argumentInProof_447⟩
   have : ScaleRegime.Bd ((10 : ℕ) : ℝ) := ⟨Nat.cast_le.2 modelInProof_8⟩
   have : ScaleRegime.Bd C₁ := ⟨hMBound_14⟩
   have : ScaleRegime.Bd C := ⟨maxInProof_6⟩

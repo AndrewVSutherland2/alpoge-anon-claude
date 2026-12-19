@@ -79,7 +79,7 @@ theorem matrixInProof_25.existsCastMulVecLin (h : matrixInProof_25 e e₂ b b' b
   have sp : SubmoduleSpanCondition _ (F (F Z) * N ^ 2) := LeAddOneMapMonoTheory.idealBound hvImpl o' fun i => Submodule.subset_span ⟨(hvImpl.2 _).1, _, rfl, fun j => by
     rw [show (v *ᵥ Pi.single i 1) j = v j i by simp]
     exact_mod_cast (fractionRingAlgebraMap E₂ _ (castLeMatrix s₂ (rStrictBound grImpl Z).le)).2.1 _ _ N v q o' hvImpl j i⟩
-  obtain ⟨N', nb, totalDegreeIffEval⟩ := (ha _ (E₂.n * (A 5 Z * (F (F Z) * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop sp fun w u v =>
+  obtain ⟨N', nb, argumentInProof_518⟩ := (ha _ (E₂.n * (A 5 Z * (F (F Z) * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop sp fun w u v =>
     Submodule.subset_span ⟨⟨_, u, rfl⟩, Λ *ᵥ w, (TorCondition.castInProof _ _).symm, fun i => FiniteDimensionalMatrixCondition.valuationLePow (hA i) v⟩))).1 _
     (h.evalIdentity.inlEqMvPolynomial (fun w => by rw [matrixCast_4, h.colIdentity]) (h.castInProof_13 a₀.l o'.1) o')
   obtain ⟨η, i, j⟩ := h.subgroupEquiv_2 a₀.G.f.coefficientNormInProof_4 a₀.G.f.coeffX x.lv (inv_mem hγ)
@@ -93,7 +93,7 @@ theorem matrixInProof_25.existsCastMulVecLin (h : matrixInProof_25 e e₂ b b' b
     have : PureShimuraBounds.K.mulIdentity (cardGt z) (A 5 Z) 0 := ⟨c 5 (by omega)⟩
     have : PureShimuraBounds.K.mulIdentity (cardGt z) (F (F Z)) 0 := ⟨powBoundInProof_28 grImpl (m := 2) (by omega) Z⟩
     exact (containsSpecialLinearIntermediate z _).trans (((MixedShimuraBounds.monotoneIterateOfIdLeLtAckRightLe_2 (by omega) _).trans (grImpl.le _)).trans (powBoundInProof_66 grImpl le_rfl))
-  convert TorCondition.mulVecLinInProof i totalDegreeIffEval using 1
+  convert TorCondition.mulVecLinInProof i argumentInProof_518 using 1
   rw [← Submodule.map_comp, ← Submodule.map_comp]
   refine congrArg (Submodule.map · _) (LinearMap.ext fun w => ?_)
   simp only [LinearMap.comp_apply, mulVecLin_apply, j]

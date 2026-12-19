@@ -272,8 +272,8 @@ theorem subDivisibility_14 (m : Fin 4 → ℤ) (h1 : 7 ∣ m 1 - m 0) (h2 : 7 �
   rwa [sub_sub_sub_cancel_right] at this
 
 theorem addIdentity_976 (m : Fin 4 → ℤ) (h : ∃ j, ∀ i, m i = m j ∨ m j + 7 ≤ m i) :
-    ∃ aevalEqZero, (m 0 = aevalEqZero ∨ aevalEqZero + 7 ≤ m 0) ∧ (m 1 = aevalEqZero ∨ aevalEqZero + 7 ≤ m 1) ∧ (m 2 = aevalEqZero ∨ aevalEqZero + 7 ≤ m 2) ∧
-      (m 3 = aevalEqZero ∨ aevalEqZero + 7 ≤ m 3) ∧ (m 0 = aevalEqZero ∨ m 1 = aevalEqZero ∨ m 2 = aevalEqZero ∨ m 3 = aevalEqZero) := by
+    ∃ argumentInProof_447, (m 0 = argumentInProof_447 ∨ argumentInProof_447 + 7 ≤ m 0) ∧ (m 1 = argumentInProof_447 ∨ argumentInProof_447 + 7 ≤ m 1) ∧ (m 2 = argumentInProof_447 ∨ argumentInProof_447 + 7 ≤ m 2) ∧
+      (m 3 = argumentInProof_447 ∨ argumentInProof_447 + 7 ≤ m 3) ∧ (m 0 = argumentInProof_447 ∨ m 1 = argumentInProof_447 ∨ m 2 = argumentInProof_447 ∨ m 3 = argumentInProof_447) := by
   obtain ⟨j, hj⟩ := h
   refine ⟨m j, hj 0, hj 1, hj 2, hj 3, ?_⟩
   fin_cases j <;> simp
@@ -332,7 +332,7 @@ theorem primrecSuccNonneg_54 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ bounded
   have hminImpl : ∀ j, ValuationComplexes.ord (v (u 0)) ≤ ValuationComplexes.ord (v (u j)) := fun j =>
     submatrixLeTrace hvImpl ht hT (hL j) (hL 0) (hNeInProof j) (hNeInProof 0)
       (hmax ▸ Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ j))
-  obtain ⟨aevalEqZero, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => ValuationComplexes.ord (v (u i))) isIntegralInProof_181
+  obtain ⟨argumentInProof_447, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => ValuationComplexes.ord (v (u i))) isIntegralInProof_181
   have m1 := hminImpl 1; have prodEqMul := hminImpl 2; have maxLeMaxRightMap := hminImpl 3
   set n : ℤ := if ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) ∧ ValuationComplexes.ord (v (u 2)) = ValuationComplexes.ord (v (u 3)) then 0 else 1 with hn
   have hn' : (n = 0 ∧ ValuationComplexes.ord (v (u 1)) = ValuationComplexes.ord (v (u 3)) ∧ ValuationComplexes.ord (v (u 2)) = ValuationComplexes.ord (v (u 3))) ∨ n = 1 := by
@@ -396,7 +396,7 @@ theorem primrecSuccNonneg_28 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ bounded
   have hminImpl_2 : ∀ j, ValuationComplexes.ord (v (u 3)) ≤ ValuationComplexes.ord (v (u j)) := fun j =>
     submatrixLeTrace hvImpl ht hT (hL j) (hL 3) (hNeInProof j) (hNeInProof 3)
       (memAppendLeft_2 ▸ Finset.le_sup (f := fun i => w (u i)) (Finset.mem_univ j))
-  obtain ⟨aevalEqZero, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => ValuationComplexes.ord (v (u i))) isIntegralInProof_181
+  obtain ⟨argumentInProof_447, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => ValuationComplexes.ord (v (u i))) isIntegralInProof_181
   have m0 := hminImpl 0; have m1 := hminImpl 1; have maxLeMaxRightMap := hminImpl 3; have prodEqMul := hminImpl_2 2
   have hMulMemAdjoin : prodMemF D δ q (u ∘ Equiv.swap 0 2) = natDegreeIdentity D δ q (-u 1 / u 3) (-u 0 / u 3) := by
     simp [prodMemF, Equiv.swap_apply_of_ne_of_ne]
@@ -472,7 +472,7 @@ theorem primrecSuccNonneg_48 (e : padicAlgCl D δ q v t) (hT : ∀ g ∈ bounded
     rw [Fin.prod_univ_four]; field_simp
   have hXm : (∏ i, u i) ^ 2 * (gam_3 D δ q u / u 0) ^ 7 / u 0 ∈ boundedLaurentMonomials 400 L := by
     rw [h1]; exact powMemUnivImage_4 u hL hNeInProof hM hM0Impl 8 (by norm_num)
-  obtain ⟨aevalEqZero, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => ValuationComplexes.ord (v (u i))) isIntegralInProof_181
+  obtain ⟨argumentInProof_447, a0, a1, a2, a3, aaImpl⟩ := addIdentity_976 (fun i => ValuationComplexes.ord (v (u i))) isIntegralInProof_181
   rw [Fin.sum_univ_four] at hsum
   have hw01 : w (u 0) = w (u 1) := by
     have := w.map_sub_eq_of_lt_right hn1

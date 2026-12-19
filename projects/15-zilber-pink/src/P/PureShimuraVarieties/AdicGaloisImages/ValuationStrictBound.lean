@@ -92,13 +92,13 @@ theorem finrankBound : MvPolynomialExpCondition := fun ℓ _ j D D₁ f ι Ω θ
   refine ⟨P₁, ⟨sub_eq_zero.1 (q4Impl _ ?_), fun k n => q4Impl _ (by rw [hP, G.off k n, Matrix.zero_mul]), fun k l n => q4Impl _ (by
     rw [Matrix.map_mul, ← Matrix.mul_assoc, hP, Matrix.mul_assoc, hP, ← Matrix.mul_assoc, G.killingFormEqZero k l n, Matrix.zero_mul]),
     fun k l m x n => addBound (hP m) (aevalMemSubmodule _) (hP l) (by rw [mv, mulVec_mulVec, hP, ← mulVec_mulVec]; exact G.colIdentity k l m _ n)⟩,
-    fun U h b submoduleInProof_8 k mvPolynomialInProof => ?_, fun g g₁ a b h k l n => addBound (hP l) (q3Impl g₁ g a b) (hP k) (h k l n)⟩
+    fun U h b argumentInProof_510 k mvPolynomialInProof => ?_, fun g g₁ a b h k l n => addBound (hP l) (q3Impl g₁ g a b) (hP k) (h k l n)⟩
   · rw [← RingHom.mapMatrix_apply, map_sub, map_sum, map_one, Matrix.mul_sub, Matrix.mul_sum, Matrix.mul_one]
     simp only [RingHom.mapMatrix_apply, hP]
     rw [← Matrix.sum_mul, G.sum, Matrix.one_mul, sub_self]
   · have e : P₁ k *ᵥ ι.map (Int.castRingHom ℚ_[ℓ]) *ᵥ (Rat.castHom ℚ_[ℓ] ∘ b) = 0 := by
       rw [← e0]
-      exact (congrArg (P₁ k *ᵥ ·) (funext ((Rat.castHom ℚ_[ℓ]).map_mulVec _ b)).symm).trans (h _ ⟨b, submoduleInProof_8, rfl⟩ k mvPolynomialInProof)
+      exact (congrArg (P₁ k *ᵥ ·) (funext ((Rat.castHom ℚ_[ℓ]).map_mulVec _ b)).symm).trans (h _ ⟨b, argumentInProof_510, rfl⟩ k mvPolynomialInProof)
     have := congrArg (fun x => Q *ᵥ (j ∘ x)) e
     simp only [mv] at this
     rw [mulVec_mulVec, hP, mulVec_mulVec, Matrix.mul_assoc, q0, Matrix.mul_one,

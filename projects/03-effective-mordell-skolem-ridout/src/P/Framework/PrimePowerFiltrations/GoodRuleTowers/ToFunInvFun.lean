@@ -32,10 +32,10 @@ theorem addIdentity_56 (hx : IsCenteredEquivariant x) (hy : IsCenteredEquivarian
   have fix : ∀ {z : (MixedSampleSpace → Γ) → W.M.F} {A A' : MixedSampleSpace → Γ}, Eqv z → IsUniformLocal (pairVariables A A') →
       IsFixedByStabilizer (pairVariables A A') (z A' ⊞₂ c • entropyFiltration W fun ω => A ω + A' ω) := fun hz hA =>
     ((eqvStarIdentity hz hF.eqv).comp (uniqueApplySymmApply (toFunInvFun Γ).toEquiv)).aevalEqU hA
-  have isOpenMemTarget := distBound_55 ind (submoduleInjective E E') (submoduleInjective V V') (fix hx.eqv u) (fix hy.eqv u')
+  have argumentInProof_479 := distBound_55 ind (submoduleInjective E E') (submoduleInjective V V') (fix hx.eqv u) (fix hy.eqv u')
     (topEqv hx hF (u.addGt id).swap) (addIdentity_17 hx.eqv c u ▸ hx'.isCentered E u.computableGt)
-  rw [← addIdentity_17 hx.eqv c u, ← addIdentity_17 hy.eqv c u', (matrixConditionIffPolynomialIff _).1 (hy'.isCentered V u'.computableGt), valueEqZero_8, mul_zero] at isOpenMemTarget
-  exact dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm isOpenMemTarget (sq_nonneg _)))
+  rw [← addIdentity_17 hx.eqv c u, ← addIdentity_17 hy.eqv c u', (matrixConditionIffPolynomialIff _).1 (hy'.isCentered V u'.computableGt), valueEqZero_8, mul_zero] at argumentInProof_479
+  exact dist_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm argumentInProof_479 (sq_nonneg _)))
 
 theorem indAllInProof_2 (hx : IsCenteredEquivariant x) (hy : IsCenteredEquivariant y) (c : ℝ≥0) (hx' : IsCenteredEquivariant (shiftProj W c x)) (hy' : IsCenteredEquivariant (shiftProj W c y))
     (h : Le x y) : Le (shiftProj W c x) (shiftProj W c y) := fun E V hE => by

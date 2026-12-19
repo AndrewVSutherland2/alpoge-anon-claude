@@ -52,12 +52,12 @@ variable (R) in
 def EvalBallCondition (U : CoeffConstantZeroCondition D.n) (t : MatrixMvPolynomialCondition D.n ℤ) (e : FlipCondition D.n ℂ) (K : snocLast) (𝔰 : adjoinFiniteDimensional D.n ℂ) (N : ℕ) (s : matrixInProof_61 k) (ω : FlipCondition D.n ℂ) : Prop :=
   ∀ p (v : MatrixSubmoduleArithmeticAction p) (σ : matrixInProof_61 k) E x w 𝔱 δ₀ M, v.σ = σ → s⁻¹ * σ ∈ B.K R N → SubAevalIdentityCondition C y U t v E x w 𝔱 δ₀ → subringInProof p M → N ∣ M →
     IsUnitSubmonoidCondition D.L e (matrixInProof_8 (isAlgebraicIff (w M).1))⁻¹ ∧ ∃ τ ∈ matrixInProof_61 K, ∃ g ∈ submonoidInProof_4 D.L e, MulVecLinMatrixCondition D.L e 𝔰 (etaleLam e 𝔱) τ ω ((matrixInProof_8 (isAlgebraicIff (w M).1))⁻¹ * g * 1)
-theorem ackMembership (mapDomainEqDegree : RangeFilterFiniteDimensional) (ap : SubmoduleCardCondition_2) (hComputableGt_7 : LieSubCondition_2) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (prodEqZero : MatrixPrimeCondition) (genIdentity : SubfieldSubringCondition) (st : ValuationConditionLieCondition) (ta : subalgebraExpSym) (sl : MvPolynomialSubgroupCondition) {U t B₀ e 𝔰 ω} {K K' : snocLast}
+theorem ackMembership (argumentInProof_483 : RangeFilterFiniteDimensional) (ap : SubmoduleCardCondition_2) (hComputableGt_7 : LieSubCondition_2) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (prodEqZero : MatrixPrimeCondition) (genIdentity : SubfieldSubringCondition) (st : ValuationConditionLieCondition) (ta : subalgebraExpSym) (sl : MvPolynomialSubgroupCondition) {U t B₀ e 𝔰 ω} {K K' : snocLast}
     (rk : ∀ (l : ℕ) [Fact l.Prime], ∀ x ∈ U, submoduleMatrixProjectiveVarieties x ∈ lieSub l C k y) (G : subgroupInProof_4 D y U t B₀) (matrixInProof_6 : CoreConditionGeneralPosition D (aevalIdentity_2 D U)) (F : MatrixOverCondition D U e) (caImpl : TwoNegPosLieSubalgebraData D.L e 𝔰)
     (m : ω ∈ rangeFilter D.L e 𝔰) (fd : FiniteDimensional ℚ K') (kkImpl : K ≤ K') (eK : ∀ i j, e i j ∈ K') (submoduleMatrix_6 : ∀ ν ∈ sNeMass D.L e 𝔰, ∀ i, ν i ∈ K') {r : ℕ}
     (submoduleSubsetSpan : 0 < r) : ∃ l, l.Prime ∧ ¬ l ∣ r ∧ ∀ G₀ : Subgroup (matrixInProof_61 k), G₀.index ≠ 0 → ∃ j, ∃ s ∈ G₀, EvalBallCondition R U t e K 𝔰 (l ^ j) s ω := by
   obtain ⟨smImpl, -, -, sc, coeffIffRange, -⟩ := (st D U y G.evalInProof_2.1.1).2.2 e F
-  obtain ⟨l, _, ν, τ, a₀, caInProof, mulMemToSubmodule, normLeR, supportEqUpdate, m₀, z₀, g₀, i₀, t₀⟩ := (mapDomainEqDegree D.n).choose_spec D.L e 𝔰 (detNeZero D.mem) smImpl caImpl ω m K' r fd submoduleSubsetSpan eK submoduleMatrix_6
+  obtain ⟨l, _, ν, τ, a₀, caInProof, mulMemToSubmodule, normLeR, supportEqUpdate, m₀, z₀, g₀, i₀, t₀⟩ := (argumentInProof_483 D.n).choose_spec D.L e 𝔰 (detNeZero D.mem) smImpl caImpl ω m K' r fd submoduleSubsetSpan eK submoduleMatrix_6
   obtain ⟨a, sumLeMul, m₁, z₁⟩ : ∃ a : MatrixMvPolynomialCondition D.n ℚ_[l], ‖a‖ ≤ 1 ∧ ν.κ ∘ a ∈ caInProof ∧ ∀ b, e *ᵥ b = b → ad D.L ℂ (ν.κ ∘ a) *ᵥ b = 0 → b ∈ caInProof := by
     obtain ⟨j, hj⟩ := (evalEqZero_8 (l := l) ‖a₀‖ one_pos).exists
     refine ⟨(l : ℚ_[l]) ^ j • a₀, by rw [norm_smul, norm_pow]; exact hj.le, mapMulKeyHconnEq (κ := ν.κ) _ a₀ ▸ caInProof.smul_mem _ m₀, fun b p q => z₀ b p ?_⟩
@@ -138,7 +138,7 @@ theorem ackMembership (mapDomainEqDegree : RangeFilterFiniteDimensional) (ap : S
   rw [mulVecLin_apply, ← mapMulVecEq, ← mulVec_mulVec, show g *ᵥ c' = _ from j', mapMulVecEq, primrecGtUnpair, mulVec_mulVec, evalIff_3 w2Impl.1.1.1, (lamGt w2Impl.decreasingByInProof.1).2,
     one_mulVec, matrixInProof_58]
 
-theorem exists_frobenius_congruence_class (mapDomainEqDegree : ChebotarevBound → RangeFilterFiniteDimensional) (ap : SubmoduleCardCondition_2) (hComputableGt_7 : LieSubCondition_2) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (jd : RangeFilterMatrixCondition) (wf : ArithmeticBoundConditionCondition) (prodEqZero : MatrixPrimeCondition) (genIdentity : SubfieldSubringCondition) (st : ValuationConditionLieCondition) (ta : subalgebraExpSym) (sl : MvPolynomialSubgroupCondition)
+theorem exists_frobenius_congruence_class (argumentInProof_483 : ChebotarevBound → RangeFilterFiniteDimensional) (ap : SubmoduleCardCondition_2) (hComputableGt_7 : LieSubCondition_2) (oneLtValuation : NumberFieldMvPolynomialCondition_2) (jd : RangeFilterMatrixCondition) (wf : ArithmeticBoundConditionCondition) (prodEqZero : MatrixPrimeCondition) (genIdentity : SubfieldSubringCondition) (st : ValuationConditionLieCondition) (ta : subalgebraExpSym) (sl : MvPolynomialSubgroupCondition)
     (S : EvenAevalIdentityValuationData) : FrobeniusCongruenceStep S := by
   refine fun ch rk ty D => ⟨0, fun k y R U t B₀ ikImpl G e K G₀ F fd ixImpl => ?_⟩
   by_cases h : ∃ p, ∃ v : MatrixSubmoduleArithmeticAction p, ∃ E x w 𝔱 δ₀, SubAevalIdentityCondition (S.C D) y U t v E x w 𝔱 δ₀
@@ -148,16 +148,16 @@ theorem exists_frobenius_congruence_class (mapDomainEqDegree : ChebotarevBound �
   obtain ⟨le, _, z, f, d, -, T⟩ := (tor ta D).choose_spec h
   obtain ⟨-, caImpl, -, -, iooCarrier, sF⟩ := sl D U y e 𝔱 _ z f d G.evalInProof_2.1.1 F T le
   have smImpl := ((st D U y G.evalInProof_2.1.1).2.2 e F).1
-  obtain ⟨⟨Ω, -, oneMemPow, evalEqFderiv⟩, -⟩ := (wf D.n).choose_spec D.L e _ (detNeZero D.mem) smImpl caImpl
+  obtain ⟨⟨Ω, -, oneMemPow, argumentInProof_463⟩, -⟩ := (wf D.n).choose_spec D.L e _ (detNeZero D.mem) smImpl caImpl
   haveI := (detIdentity_2 T).1
   have key : ∀ r > 0, ∃ P > 0, P.Coprime r ∧ ∀ G₀ : Subgroup (matrixInProof_61 k), G₀.index ≠ 0 → ∃ N j, N ∣ P ^ j ∧ ∃ s ∈ G₀,
       ∀ ω ∈ Ω, EvalBallCondition R U t e K (etaleLam e 𝔱) N s ω := by
-    clear evalEqFderiv
+    clear argumentInProof_463
     induction Ω using Finset.cons_induction with
     | empty => exact fun r _ => ⟨1, one_pos, by simp, fun G₀ _ => ⟨1, 0, dvd_rfl, 1, one_mem _, by simp⟩⟩
     | cons ω Ω _ ih =>
       intro r tendstoGtAtTop
-      obtain ⟨l, lp, mulMemToSubmodule, a⟩ := ackMembership (R := R) (mapDomainEqDegree ch) ap hComputableGt_7 oneLtValuation prodEqZero genIdentity st ta sl (rk D y k U ikImpl G.evalInProof_2.1) G (ty D U y G.evalInProof_2.1).1 F caImpl (oneMemPow (Finset.mem_cons_self _ _))
+      obtain ⟨l, lp, mulMemToSubmodule, a⟩ := ackMembership (R := R) (argumentInProof_483 ch) ap hComputableGt_7 oneLtValuation prodEqZero genIdentity st ta sl (rk D y k U ikImpl G.evalInProof_2.1) G (ty D U y G.evalInProof_2.1).1 F caImpl (oneMemPow (Finset.mem_cons_self _ _))
         inferInstance (le_sup_right : K ≤ _ ⊔ K) (fun i j => le_sup_left (b := K) (iooCarrier i j)) (fun ν m i => le_sup_left (b := K) (sF ν m i)) tendstoGtAtTop
       obtain ⟨P, P0, cp, b⟩ := ih (fun _ m => oneMemPow (Finset.mem_cons_of_mem m)) (r * l) (Nat.mul_pos tendstoGtAtTop lp.pos)
       have LatticeSubmoduleCondition := Nat.mul_pos lp.pos P0
@@ -179,7 +179,7 @@ theorem exists_frobenius_congruence_class (mapDomainEqDegree : ChebotarevBound �
       · exact hs ω' m p v σ E x w 𝔱 δ₀ M q (by simpa [mul_assoc] using mul_mem p1 (B.monotoneLe_2 (dvd_mul_left _ _) c)) h lv ((dvd_mul_left _ _).trans matrixInProof_35)
   obtain ⟨P, P0, -, a⟩ := key 1 one_pos
   obtain ⟨N, j, sumSubDistribSubEqAddNegGt, s, ms, hs⟩ := a G₀ ixImpl
-  exact ⟨N, s, ms, Nat.pos_of_dvd_of_pos sumSubDistribSubEqAddNegGt (pow_pos P0 j), fun p v σ E x w divisorsInProof_3 δ₀ q n c h => fin jd smImpl caImpl evalEqFderiv fun ω m =>
+  exact ⟨N, s, ms, Nat.pos_of_dvd_of_pos sumSubDistribSubEqAddNegGt (pow_pos P0 j), fun p v σ E x w divisorsInProof_3 δ₀ q n c h => fin jd smImpl caImpl argumentInProof_463 fun ω m =>
     ⟨decreasingByEqOne, hs ω m p v σ E x w divisorsInProof_3 δ₀ _ q (B.mulIff_12.1 c) h (subringInProof_30 v.hp.1 h.1 n) (dvd_mul_left _ _)⟩⟩
 
 end PureShimura.GaloisRepresentations.subgroupInProof_6

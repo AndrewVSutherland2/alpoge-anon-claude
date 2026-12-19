@@ -44,12 +44,12 @@ private lemma prodIdentity_51 {a j n : ℕ} (h : n ≤ 2 ^ j * a) {J submoduleSu
 theorem existsCardValuationCondition_2 : ∃ c, ∀ (T W a j k : ℕ) (Q J submoduleSubmonoidEnd Kv : Type) [Fintype Q] [Fintype J] [Fintype submoduleSubmonoidEnd] [Fintype Kv],
     card Q ≤ W → card J ≤ 2 ^ j * a → a ≤ 2 ^ k → 2 ^ (T / 2 + 1 + j) ≤ W → W ≤ 2 ^ T → 2 * j ≤ T →
     T ≤ a * (card submoduleSubmonoidEnd + card Kv + 1) →
-    ∃ (Q' J' : Type) (_ : Fintype Q') (_ : Fintype J') (ValuationCondition : (zMod T × Q × J → F) → Prop),
+    ∃ (Q' J' : Type) (_ : Fintype Q') (_ : Fintype J') (argumentInProof_520 : (zMod T × Q × J → F) → Prop),
       card J' ≤ c * (j + 1) * 2 ^ j * a ∧ 2 ^ j * card Q' ≤ c * (j + 1) ^ 4 * W ∧
-      (∀ S, wt S ≤ a * W * 2 ^ T → ValuationCondition S) ∧
+      (∀ S, wt S ≤ a * W * 2 ^ T → argumentInProof_520 S) ∧
       SubmoduleCardCondition_4 (c * 8 ^ j * W * a * (card submoduleSubmonoidEnd + card Kv + k + 1)) 0 (c * 8 ^ j * W * a * (card submoduleSubmonoidEnd + card Kv + 1))
         (fun x : zMod T → Q × J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F =>
-          adjoinEqTop (ValuationCondition fun p => x p.1 (p.2.1, p.2.2, .inl (.inl true))) * submoduleInProof_87 x)
+          adjoinEqTop (argumentInProof_520 fun p => x p.1 (p.2.1, p.2.2, .inl (.inl true))) * submoduleInProof_87 x)
         (submoduleInProof_87 (Q := Q') (J := J') (submoduleSubmonoidEnd := Fin j ⊕ submoduleSubmonoidEnd) (Kv := Kv)) := by
   obtain ⟨cbImpl, hb⟩ := IntermediateFieldSubmoduleRangeData.existsCardValuationCondition
   refine ⟨128 * (cbImpl + 1) ^ 2, ?_⟩

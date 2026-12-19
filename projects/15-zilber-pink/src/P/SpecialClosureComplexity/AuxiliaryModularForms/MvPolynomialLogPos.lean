@@ -93,10 +93,10 @@ theorem mvPolynomialLogPos (addBound_2 : MonodromyFramework.BasisDifferentiableC
   obtain ⟨r, w, z, e0, z0, -, w₁, w₂, -, h⟩ := h D 1 _ s0 le_rfl detNatAbs
   obtain ⟨ρ, d, k, B₀, ackBound_4, d0, mvPolynomialInProof, -, t0⟩ := mvPolynomialInProof_7 D _ _ _ _ _ al e0 z0
   obtain ⟨b, hb⟩ := exists_nat_ge B₀
-  refine ⟨b + k + k * w₂ + ((killingMatrix D.L ℤ).det.natAbs + 3 + 1) * (c + 1), fun y q η α N hValuePos_3 p hm totalDegreeIffEval => ?_⟩
-  have dα := denDvdQ_2 totalDegreeIffEval.1 (detIff.1 totalDegreeIffEval).2.2.1
+  refine ⟨b + k + k * w₂ + ((killingMatrix D.L ℤ).det.natAbs + 3 + 1) * (c + 1), fun y q η α N hValuePos_3 p hm argumentInProof_518 => ?_⟩
+  have dα := denDvdQ_2 argumentInProof_518.1 (detIff.1 argumentInProof_518).2.2.1
   have m := hm.2 y q
-  obtain ⟨-, s, s0, hs⟩ := (pl _ _ _ _ _ _ _ _ _ _ (h N α (detNatAbs_2 (idealIsGeneral hm totalDegreeIffEval.2.1) totalDegreeIffEval.1 dα) dα totalDegreeIffEval.1)).1 y q η hValuePos_3 (supIdentityEqNone e0 m) p
+  obtain ⟨-, s, s0, hs⟩ := (pl _ _ _ _ _ _ _ _ _ _ (h N α (detNatAbs_2 (idealIsGeneral hm argumentInProof_518.2.1) argumentInProof_518.1 dα) dα argumentInProof_518.1)).1 y q η hValuePos_3 (supIdentityEqNone e0 m) p
   obtain ⟨t, e⟩ := IsAlgClosed.exists_pow_nat_eq ((s / ρ) ^ k * d) z0.1
   have analyticAtInProof := Real.log_natCast_nonneg N
   refine ⟨(b3Impl _).model.ne _ m, t, ne_zero_pow z0.1.ne' (e.trans_ne (mul_ne_zero (pow_ne_zero _ (div_ne_zero s0 ackBound_4))

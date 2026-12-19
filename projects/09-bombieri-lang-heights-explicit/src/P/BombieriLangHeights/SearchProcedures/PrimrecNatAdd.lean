@@ -27,13 +27,13 @@ def cardInProof (a : List ℕ × SpacePtsConditionCondition) : ℕ :=
 theorem primrecCard : Primrec cardInProof := by
   have c1 : Primrec fun a : List ℕ × SpacePtsConditionCondition => a.2.2.1 := Primrec.fst.comp (Primrec.snd.comp Primrec.snd)
   have c2 : Primrec fun a : List ℕ × SpacePtsConditionCondition => a.2.2.2 := Primrec.snd.comp (Primrec.snd.comp Primrec.snd)
-  have countableAlgebraicNumbers : Primrec fun a : List ℕ × SpacePtsConditionCondition => a.2.2.2.1 := Primrec.fst.comp c2
+  have argumentInProof_456 : Primrec fun a : List ℕ × SpacePtsConditionCondition => a.2.2.2.1 := Primrec.fst.comp c2
   have cm : Primrec fun a : List ℕ × SpacePtsConditionCondition => a.2.2.2.2.1 := Primrec.fst.comp (Primrec.snd.comp c2)
   have cf : Primrec fun a : List ℕ × SpacePtsConditionCondition => a.2.2.2.2.2.1 :=
     Primrec.fst.comp (Primrec.snd.comp (Primrec.snd.comp c2))
   have gam_2 : Primrec fun a : List ℕ × SpacePtsConditionCondition => a.1.length := Primrec.list_length.comp Primrec.fst
   have hQ : Primrec fun a : List ℕ × SpacePtsConditionCondition => (a.2.2.2.1.map size).sum :=
-    primrecSum countableAlgebraicNumbers (primrecSize.comp Primrec.snd)
+    primrecSum argumentInProof_456 (primrecSize.comp Primrec.snd)
   have hF : Primrec fun a : List ℕ × SpacePtsConditionCondition => (a.2.2.2.2.2.1.map fun u => size u.1 + size u.2).sum :=
     primrecSum cf (Primrec.nat_add.comp (primrecSize.comp (Primrec.fst.comp Primrec.snd))
       (primrecSize.comp (Primrec.snd.comp Primrec.snd)))

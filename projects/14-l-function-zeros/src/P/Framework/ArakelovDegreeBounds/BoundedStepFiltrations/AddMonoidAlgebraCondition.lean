@@ -82,15 +82,15 @@ theorem subInProof {η l : ℝ} (h0 : 0 < η) (h4 : η < 1 / 4) (hl : 0 ≤ l) :
   have hq : 0 < (1 + η / 2) / (1 - η / 4) := by positivity
   have hw : windowMass η = Real.log ((1 + η / 2) / (1 - η / 4)) := rfl
   have up := Real.log_le_sub_one_of_pos hq
-  have totalDegreeIffEval := Real.one_sub_inv_le_log_of_pos hq
-  rw [inv_div, one_sub_div (by positivity), div_le_iff₀ (by linarith), ← hw] at totalDegreeIffEval
+  have argumentInProof_518 := Real.one_sub_inv_le_log_of_pos hq
+  rw [inv_div, one_sub_div (by positivity), div_le_iff₀ (by linarith), ← hw] at argumentInProof_518
   rw [div_sub_one hx.ne', le_div_iff₀ hx, ← hw] at up
   have hw0 : 0 ≤ windowMass η := by nlinarith
   refine ⟨h0, h4, by nlinarith, by nlinarith, ?_, by simp only [lo]; nlinarith,
     by simp only [lo]; nlinarith, ?_⟩
   · rw [hw, Real.exp_log hq, div_le_iff₀ hx]; nlinarith
   · simp only [hiEnd, lo]
-    nlinarith [mul_le_mul_of_nonneg_left totalDegreeIffEval hl, mul_nonneg (mul_nonneg hl hw0) h0.le,
+    nlinarith [mul_le_mul_of_nonneg_left argumentInProof_518 hl, mul_nonneg (mul_nonneg hl hw0) h0.le,
       mul_nonneg (mul_nonneg hl hw0) (mul_nonneg h0.le (by linarith : (0 : ℝ) ≤ 1 - η))]
 
 theorem arithmeticSubIff_2 : ∀ᶠ s : Sc in subIff_2, AddMonoidAlgebraCondition s.subringMembership s.lam := by

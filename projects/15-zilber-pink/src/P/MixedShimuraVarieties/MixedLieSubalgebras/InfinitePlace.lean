@@ -18,9 +18,9 @@ variable (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
 include G l
 open MixedSiegelBounds (SubringSubCondition_4 OfAssociativeAlgebraCondition)
 
-theorem infinitePlaceInProof_25 {infinitePlaceInProof : ℕ} (b1Impl : B1Impl) (good : InfinitePlaceValuationCondition infinitePlaceInProof) (submoduleInProof_8 : MBImpl) (cjImpl : SubIsSymmCondition) (gc : MvPolynomialCondition) (commuteRefl : ValuationConditionLieCondition) (cl : IsDomainHenselianLocalRingCondition) (fderivGt : SubringMonomialIsOfFinAdCondition) : InfinitePlaceSpecCondition infinitePlaceInProof := by
+theorem infinitePlaceInProof_25 {infinitePlaceInProof : ℕ} (b1Impl : B1Impl) (good : InfinitePlaceValuationCondition infinitePlaceInProof) (argumentInProof_510 : MBImpl) (cjImpl : SubIsSymmCondition) (gc : MvPolynomialCondition) (commuteRefl : ValuationConditionLieCondition) (cl : IsDomainHenselianLocalRingCondition) (fderivGt : SubringMonomialIsOfFinAdCondition) : InfinitePlaceSpecCondition infinitePlaceInProof := by
   refine fun g => SubringSubCondition_4.mono (good g) fun M _ ⟨c, 𝒯, hg⟩ r 𝔲 D => ?_
-  have b := submoduleInProof_8 g r M c 𝒯 hg
+  have b := argumentInProof_510 g r M c 𝒯 hg
   obtain ⟨d0, q, -⟩ := fderivGt g r M c 𝒯 hg 𝔲 D
   obtain ⟨q1Impl, q2Impl, q3Impl⟩ := q F.AlgebraicNumbersImpl
   have key : ∀ 𝔥 T, IntegralIdentityLogCondition 𝔥 T → detNeAlgebraMap g 𝔲 ≤ 𝔥 → F.Subvariety (upperLeftSiegelDomain g r) D.isHomogeneousIdentity (fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔥 T)) ∧
@@ -92,10 +92,10 @@ variable (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
 include G l
 open MixedSiegelBounds (SubringSubCondition_4 OfAssociativeAlgebraCondition)
 
-theorem infinitePlaceInProof_19 {infinitePlaceInProof : ℕ} (b1Impl : B1Impl) (good : InfinitePlaceValuationCondition infinitePlaceInProof) (submoduleInProof_8 : MBImpl) (gc : MvPolynomialCondition) (cl : IsDomainHenselianLocalRingCondition) : InfinitePlaceLieCondition_2 (infinitePlaceInProof + 1) := by
+theorem infinitePlaceInProof_19 {infinitePlaceInProof : ℕ} (b1Impl : B1Impl) (good : InfinitePlaceValuationCondition infinitePlaceInProof) (argumentInProof_510 : MBImpl) (gc : MvPolynomialCondition) (cl : IsDomainHenselianLocalRingCondition) : InfinitePlaceLieCondition_2 (infinitePlaceInProof + 1) := by
   refine fun g => SubringSubCondition_4.mono (SubringSubCondition_4.depGt (good g).up (good (g + g)).adjoinIdentity_2) ?_
   rintro M - ⟨⟨c, 𝒯, hg⟩, c₂, hBaseInProof_4, hg₂⟩ r 𝔮 𝔟 lieInProof_139 subInProof_23 a a' sl ha hw ha'
-  have b := submoduleInProof_8 g r M c 𝒯 hg
+  have b := argumentInProof_510 g r M c 𝒯 hg
   obtain ⟨𝔥, hLowIff⟩ := (l.lieCondition g r g r).2.2.2 𝔮 𝔟 lieInProof_139 ha.2.1 sl.le.1 sl.le.2.1 sl.le.2.2.1
   have a₂ := (hLowIff _).2 ⟨a, a', rfl, ha, ha', hw⟩
   obtain ⟨π₁, π₂, hπ, injectiveIdentity⟩ := (b1Impl g r).2 g r M
@@ -110,7 +110,7 @@ theorem infinitePlaceInProof_19 {infinitePlaceInProof : ℕ} (b1Impl : B1Impl) (
   have key : ∀ p ∈ upperLeftSiegelDomain g r, ∀ p' ∈ upperLeftSiegelDomain g r, (∀ P ∈ 𝒜, eval (fun k => co M p k.1 * co M p' k.2) P = 0) →
       ∃ γ ∈ subgroupInProof_5 g r M, ∃ γ' ∈ subgroupInProof_5 g r M, IntegralIdentityLogCondition 𝔮 (arithmeticActionImpl γ.1 p) ∧ IntegralIdentityLogCondition lieInProof_139 (arithmeticActionImpl γ'.1 p') ∧
         arithmeticActionImpl γ'.1 p' ∈ submoduleSubmodule 𝔟 (arithmeticActionImpl γ.1 p) := fun p hp p' hp' h => by
-    obtain ⟨z, hz, s, s0, e⟩ := existsSubmoduleSubmodule_3 cl hg₂ a₂ ((submoduleInProof_8 _ _ M c₂ hBaseInProof_4 hg₂).off _ (((l.lieCondition g r g r).1 p p').1.2 ⟨hp, hp'⟩))
+    obtain ⟨z, hz, s, s0, e⟩ := existsSubmoduleSubmodule_3 cl hg₂ a₂ ((argumentInProof_510 _ _ M c₂ hBaseInProof_4 hg₂).off _ (((l.lieCondition g r g r).1 p p').1.2 ⟨hp, hp'⟩))
       fun n P hP o z => by
         rw [funext (hπ p hp p' hp')]
         refine (eval_rename (fun k => (π₁ k, π₂ k)) (fun k => co M p k.1 * co M p' k.2) P).symm.trans
@@ -179,10 +179,10 @@ variable {M : ℕ}
 open Finsupp (degree mapDomain linearCombination)
 open MixedSiegelBounds (SubringSubCondition_4 OfAssociativeAlgebraCondition)
 
-theorem infinitePlaceInProof_21 {infinitePlaceInProof : ℕ} (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1Impl : B1Impl) (good : InfinitePlaceValuationCondition infinitePlaceInProof) (submoduleInProof_8 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : InfinitePlaceSubCondition infinitePlaceInProof := by
+theorem infinitePlaceInProof_21 {infinitePlaceInProof : ℕ} (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1Impl : B1Impl) (good : InfinitePlaceValuationCondition infinitePlaceInProof) (argumentInProof_510 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : InfinitePlaceSubCondition infinitePlaceInProof := by
   refine fun g => SubringSubCondition_4.mono (good g) fun M _ ⟨c₁, 𝒯, hg⟩ r 𝔲 subIsSymm => ?_
   classical
-  have b := submoduleInProof_8 g r M c₁ 𝒯 hg
+  have b := argumentInProof_510 g r M c₁ 𝒯 hg
   obtain ⟨𝔭, T₀, a₀, e₀, -⟩ := aMembership_18 G l (g := g) (r := r)
   have im := (cl g r M c₁ 𝒯 hg 𝔭 T₀ a₀).2.2.2
   rw [e₀] at im

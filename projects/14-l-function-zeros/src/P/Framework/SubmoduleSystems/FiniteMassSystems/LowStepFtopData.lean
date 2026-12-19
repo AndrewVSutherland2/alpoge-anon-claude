@@ -225,9 +225,9 @@ theorem denseMembership {𝒟 : Set L} (top : ⊤ ∈ 𝒟) (bot : ⊥ ∈ 𝒟)
   let y : L2Filtration L := ofIsL2Filtration _ (stepGt_20 hz hLogLeR_2 hf finiteTypeEqSpec fb)
   have hyR : LowStepFtopData y R := ⟨fun a ha => (congrArg f (hLogLeR_2.low a ha)).trans finiteTypeEqSpec,
     fun a ha => (congrArg f (hLogLeR_2.high a ha)).trans fb⟩
-  have isOpenMemTarget : ∀ a, rel (z.step a) (y.step a) ≤ ε' ∧ rel (y.step a) (z.step a) ≤ ε' :=
+  have argumentInProof_479 : ∀ a, rel (z.step a) (y.step a) ≤ ε' ∧ rel (y.step a) (z.step a) ≤ ε' :=
     fun a => hfsImpl _ (hz.mem_toFinset.2 ⟨a, rfl⟩)
-  have hzy := distBound_35 R.2 hLogLeR_2 hyR (fun a => (isOpenMemTarget a).1) (fun a => (isOpenMemTarget a).2)
+  have hzy := distBound_35 R.2 hLogLeR_2 hyR (fun a => (argumentInProof_479 a).1) (fun a => (argumentInProof_479 a).2)
   have hs : √(16 * (R : ℝ) ^ 2 * ε') < ε / 2 := by
     rw [Real.sqrt_lt' (half_pos hε), hε', ← mul_div_assoc, div_lt_iff₀ (by positivity)]
     nlinarith [mul_nonneg (sq_nonneg (R : ℝ)) (sq_nonneg ε), sq_pos_of_pos hε]

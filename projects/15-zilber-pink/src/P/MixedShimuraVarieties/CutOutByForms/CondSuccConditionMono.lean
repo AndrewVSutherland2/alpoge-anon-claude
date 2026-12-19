@@ -75,12 +75,12 @@ theorem ackBound {s g R M N q b Δ R' δ : ℕ} (g1 : g ≤ E 8 (s + 65536)) (r 
   exact ((A.analyticAtIdentity powBoundCastInjective (Le.add (Le.mul (Le.mul (Le.mul Le.of_le_65536 (Le.subInProof_2 (q1Impl.trans a2.mono))) (Le.subInProof_2 differentiableOnIdentity.mono)) (Le.add (Le.pow (Le.subInProof_2 a7)
     (gg 176 _)) (Le.pow Le.of_le_65536 (Le.subInProof_2 elimMono.mono)))) (Le.subInProof_2 (r'.trans a3.mono)))).E1Impl powBoundCastInjective).mono
 
-theorem top (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) : HImageDisjointAckConditionCondition := fun commuteRefl bal convexOnIcc den sep colLeSpan evalEqAlgebraMap mul isAlgebraicInProof_9 evalIdentityDetDistinct fib algInProof_12 mvPolynomialLeFinrank traceIdentity_3 pullIdentity ixImpl good powBoundInProof_36
+theorem top (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) : HImageDisjointAckConditionCondition := fun commuteRefl bal convexOnIcc den sep colLeSpan evalEqAlgebraMap mul isAlgebraicInProof_9 evalIdentityDetDistinct fib algInProof_12 argumentInProof_491 traceIdentity_3 pullIdentity ixImpl good powBoundInProof_36
     n L J₀ Γ s g₀ m₀ c₀ h₀ h₁ h₂ h₃ h₄ => by
   let D : Dt := ⟨n, L, J₀, h₀⟩
   have n0 : CondSuccCondition D (s + 65536) := ⟨Nat.le_add_left _ _, ⟨h₁.1.trans (Nat.le_add_right _ _), fun i j k => (h₁.2 i j k).trans
     (Nat.cast_le.2 (Nat.le_add_right _ _))⟩, h₄.imp fun _ a => ⟨a.1, fun i => (a.2 i).trans (Nat.cast_le.2 (Nat.le_add_right _ _))⟩⟩
-  obtain ⟨g, m, c, q, q0, q1Impl, cs, fromBlocksIdentity⟩ := bal D g₀ m₀ c₀ _ n0 (comapDistinctCardCarrier h₃ (Nat.le_add_right _ _))
+  obtain ⟨g, m, c, q, q0, q1Impl, cs, argumentInProof_473⟩ := bal D g₀ m₀ c₀ _ n0 (comapDistinctCardCarrier h₃ (Nat.le_add_right _ _))
   obtain ⟨y, u, tr, -⟩ := commuteRefl D _ n0
   choose! τ natDegreeEqQ using on g _ m _ _ c D.mem
   obtain ⟨R, hR⟩ : ∃ R, R = E 8 (s + 65536) + E 20 (SiegelOptimalBounds.subMembership g) := ⟨_, rfl⟩
@@ -90,10 +90,10 @@ theorem top (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : S
   have b := n1.1
   have c1 := comapDistinctCardCarrier cs r1
   have g0Impl := good g _ (Nat.factorial_pos _) dvd_rfl
-  have residueEqZero : (0 : ℝ) < 1 / SiegelModularVarieties.N.polynomialIdentity g := one_div_pos.2 (by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g)
+  have argumentInProof_503 : (0 : ℝ) < 1 / SiegelModularVarieties.N.polynomialIdentity g := one_div_pos.2 (by exact_mod_cast SiegelModularVarieties.N.polynomialIdentityPos g)
   have aevalIff_2 : (1 / SiegelModularVarieties.N.polynomialIdentity g : ℝ)⁻¹ ≤ R := by rw [one_div, inv_inv]; exact_mod_cast g0Impl.red.2.2.trans r2
-  have fractionRingAlgebraMap : ∀ k, ArithmeticActionSubmoduleCondition g (E k R) := fun k => ⟨_, residueEqZero, SiegelOptimalBounds.xBound_4 k aevalIff_2, fun σ h => (g0Impl.red.1 σ h).imp fun _ => g0Impl.red.2.1 _⟩
-  obtain ⟨B, b1Impl, comapIffValuation⟩ := convexOnIcc D g m c R n1 c1 q τ q0 fromBlocksIdentity natDegreeEqQ
+  have fractionRingAlgebraMap : ∀ k, ArithmeticActionSubmoduleCondition g (E k R) := fun k => ⟨_, argumentInProof_503, SiegelOptimalBounds.xBound_4 k aevalIff_2, fun σ h => (g0Impl.red.1 σ h).imp fun _ => g0Impl.red.2.1 _⟩
+  obtain ⟨B, b1Impl, comapIffValuation⟩ := convexOnIcc D g m c R n1 c1 q τ q0 argumentInProof_473 natDegreeEqQ
   obtain ⟨N₀, d1, d2⟩ := den D g m c R n1 c1
   obtain ⟨N, inlInr_2, submoduleMatrix, sp⟩ := sep D g m c R n1 c1 (SiegelOptimalBounds.rIdentity_4 R ▸ fractionRingAlgebraMap 0) τ natDegreeEqQ
   obtain ⟨M, hM⟩ : ∃ M, M = 3 * N * SiegelOptimalBounds.subMembership g := ⟨_, rfl⟩
@@ -102,8 +102,8 @@ theorem top (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : S
   have M2 : ∀ k, E k M ≤ E (k + 21) R := fun k => (SiegelOptimalBounds.stepIffWIdentityLe k M1Impl).trans_eq (SiegelOptimalBounds.addIdentity_3 _ _ _)
   have minpolyIdentity : SiegelOptimalBounds.subMembership g ∣ M := by rw [hM]; exact dvd_mul_left _ _
   obtain ⟨bM, intermediateFieldInProof_7⟩ := SiegelOptimalBounds.U.containsSpecialLinearLeM M0 minpolyIdentity
-  obtain ⟨lv, algebraMapIdentity_3, submoduleInProof_37⟩ := mvPolynomialLeFinrank g M M0 minpolyIdentity
-  obtain ⟨submoduleInProof_8, cg⟩ := mul g M _ lv.1
+  obtain ⟨lv, algebraMapIdentity_3, submoduleInProof_37⟩ := argumentInProof_491 g M M0 minpolyIdentity
+  obtain ⟨argumentInProof_510, cg⟩ := mul g M _ lv.1
   obtain ⟨𝒥, polynomialMvPolynomial⟩ := evalEqAlgebraMap D g _ τ B q y u comapIffValuation tr
   have fx : ∀ v : MatrixMvPolynomialCondition D.n ℝ, W.matrixInProof_6 1 *ᵥ v = v := fun v => by rw [show W.matrixInProof_6 1 = 1 from PureShimura.L.matrixEqOne, one_mulVec]
   obtain ⟨Λ, hΛ⟩ : ∃ Λ : Subgroup (memPts D.n), ∀ γ, γ ∈ Λ ↔ ∃ δ ∈ adjoinLeSubmodule g M, IsNeronIsProperCondition τ γ δ :=
@@ -123,25 +123,25 @@ theorem top (pt : SymplecticEmbeddingZilberPink.FamIsAlgClosedCondition) (on : S
     fun γ δ k t => (hΛ γ).2 ⟨δ, cg δ k, t⟩
   have ad := SymplecticEmbeddingZilberPink.B.subIff_2 SiegelModularVarieties.submoduleIdentityLie (natDegreeEqQ _ AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨⟨Z, z1Impl, z2Impl⟩, up'⟩ := algInProof_12 g M _ _ _ lv ad (fib g M _ _ (E 44 R) N₀ _ _ (good g M M0 minpolyIdentity) algebraMapIdentity_3 (up (M2 20)) (M2 23)
-    ((powBoundInProof_36 g _ R b c1.1 residueEqZero aevalIff_2).mono (SiegelOptimalBounds.castLeRBound le_rfl)) ad d2 (up d1))
+    ((powBoundInProof_36 g _ R b c1.1 argumentInProof_503 aevalIff_2).mono (SiegelOptimalBounds.castLeRBound le_rfl)) ad d2 (up d1))
   rw [SiegelOptimalBounds.addIdentity_3] at i1Impl z1Impl up'
   have b0Impl : 0 < 8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial := by positivity
   have b2Impl : 8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial ≤ E 1 M := integralBoundEqMin bM (.mul (.mul .of_le_65536 (.pow (.subInProof_2 le_rfl) .of_le_65536))
     (.factorial (.lamInProof_2 (by simp) (.pow (.subInProof_2 le_rfl) (.add (.subInProof_2 intermediateFieldInProof_7) (.subInProof_2 intermediateFieldInProof_7))))))
   have ev : Even (8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial) := ((show Even 8 by decide).mul_right _).mul_right _
-  generalize 8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial = β at submoduleInProof_8 b0Impl b2Impl ev
+  generalize 8 * M ^ 2 * (Fintype.card (SiegelModularVarieties.toLexInProof g M)).factorial = β at argumentInProof_510 b0Impl b2Impl ev
   have cm : Monotone fun δ => ack 8 (δ + M + 3) := fun _ _ h => ack_le_ack le_rfl (by omega)
   have am : Monotone fun k => E (2 + 44) R * (2 * β * k) + ack 8 (E (2 + 44) R + M + 3) := fun _ _ h => by beta_reduce; gcongr
   have t3Impl : 3 ∣ M := by rw [hM]; exact (dvd_mul_right 3 N).mul_right _
   refine SubgroupClosedCondition_2.mono (ixImpl D Λ Γ _ _ (b.E _) i1Impl (comapDistinct h₂ (cardLeMinpoly _ ((Nat.le_add_right _ _).trans ((rBound 8 _).trans r1)))) ?_
     (pullIdentity D g m c τ M Λ _ (fun ω => 2 * q * β * (ω + 4 ^ g)) _ natDegreeEqQ lv lm am
       (fun x => (Nat.le_add_right _ _).trans (Nat.le_mul_of_pos_left _ (by positivity)))
-      (isAlgebraicInProof_9 D g m c τ M _ Λ _ β 𝒥 natDegreeEqQ lv.1 t3Impl lm (by omega) b0Impl ev submoduleInProof_8 polynomialMvPolynomial) (fun k f h => ?_) fun δ V v o =>
+      (isAlgebraicInProof_9 D g m c τ M _ Λ _ β 𝒥 natDegreeEqQ lv.1 t3Impl lm (by omega) b0Impl ev argumentInProof_510 polynomialMvPolynomial) (fun k f h => ?_) fun δ V v o =>
         traceIdentity_3 g M _ _ _ V lv cm (fun x => le_trans (by omega) (lt_ack_right 8 _).le) submoduleInProof_37 z2Impl.1 (((submoduleInProof_37 _ Z z1Impl).2.2 _ z2Impl).imp fun _ k =>
           ⟨fun P p => isHomogeneousIdentity (k.1 P p) (Nat.le_add_left _ _), k.2⟩) v o))
     fun δ => ackBound cs.1 hR M1Impl le_rfl (q1Impl.trans r1) b2Impl (up le_rfl) (up le_rfl)
   · exact fun _ _ h => Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.pow_le_pow_left (cm.iterate _ (am h)) _) _)
-  obtain ⟨w, w1Impl, w2Impl⟩ := evalIdentityDetDistinct D g m c τ M _ Λ _ β 𝒥 natDegreeEqQ lv.1 t3Impl lm (by omega) b0Impl ev submoduleInProof_8 polynomialMvPolynomial k f h
+  obtain ⟨w, w1Impl, w2Impl⟩ := evalIdentityDetDistinct D g m c τ M _ Λ _ β 𝒥 natDegreeEqQ lv.1 t3Impl lm (by omega) b0Impl ev argumentInProof_510 polynomialMvPolynomial k f h
   have e : τ '' cardIdentity_2 D f = {σ ∈ SiegelModularVarieties.existsSurjectiveMapRingHom c.prodMemF | w σ = 0} := Set.ext fun σ => ⟨by
     rintro ⟨x, hx, rfl⟩
     exact ⟨(natDegreeEqQ x hx.1).1, (w2Impl x hx.1).2 hx⟩, fun ⟨h1, h2⟩ => by

@@ -1683,18 +1683,18 @@ theorem adjoinLeRank {m : ℕ} (u u' : Fin m → Ω) (hu' : AlgebraicIndependent
   set s := Module.finrank A' (extendScalars hA'B)
   let b := Module.finBasis A' (extendScalars hA'B)
   have hmem : ∀ i, ((b i : extendScalars hA'B) : Ω) ∈ B := fun i => (b i).2
-  choose P mvPowerSeries_6 hPQ using fun i => (mem_adjoin_range_iff k t _).1 (hmem i)
+  choose P argumentInProof_492 hPQ using fun i => (mem_adjoin_range_iff k t _).1 (hmem i)
   have complexInProof_10 : ∀ i, ((b i : extendScalars hA'B) : Ω) ≠ 0 := fun i h0 => b.ne_zero i (Subtype.ext h0)
-  have hQ : ∀ i, aeval t (mvPowerSeries_6 i) ≠ 0 := fun i h0 => complexInProof_10 i (by rw [hPQ i, h0, div_zero])
-  set Δ := ∏ i, aeval t (mvPowerSeries_6 i) with hΔ
+  have hQ : ∀ i, aeval t (argumentInProof_492 i) ≠ 0 := fun i h0 => complexInProof_10 i (by rw [hPQ i, h0, div_zero])
+  set Δ := ∏ i, aeval t (argumentInProof_492 i) with hΔ
   have hValueNonneg_26 : Δ ≠ 0 := Finset.prod_ne_zero_iff.2 fun i _ => hQ i
-  let R : Fin s → MvPolynomial (Fin m ⊕ Fin m) k := fun i => P i * ∏ j ∈ Finset.univ.erase i, mvPowerSeries_6 j
+  let R : Fin s → MvPolynomial (Fin m ⊕ Fin m) k := fun i => P i * ∏ j ∈ Finset.univ.erase i, argumentInProof_492 j
   have hR : ∀ i, aeval t (R i) = Δ * (b i : Ω) := by
     intro i
-    have h1 : aeval t (P i) = (b i : Ω) * aeval t (mvPowerSeries_6 i) := by
+    have h1 : aeval t (P i) = (b i : Ω) * aeval t (argumentInProof_492 i) := by
       rw [hPQ i, div_mul_cancel₀ _ (hQ i)]
     simp only [R, map_mul, map_prod, h1, hΔ]
-    rw [← Finset.mul_prod_erase Finset.univ (fun j => aeval t (mvPowerSeries_6 j)) (Finset.mem_univ i)]
+    rw [← Finset.mul_prod_erase Finset.univ (fun j => aeval t (argumentInProof_492 j)) (Finset.mem_univ i)]
     ring
   refine ⟨Finset.univ.sup fun i => (R i).totalDegree, fun Q => ?_⟩
   set S := (Finset.range (Q + 1)).biUnion fun j => (Finset.univ : Finset (Fin m)).finsuppAntidiag j with hS

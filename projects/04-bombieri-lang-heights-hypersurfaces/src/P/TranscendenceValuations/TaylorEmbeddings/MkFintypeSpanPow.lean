@@ -184,10 +184,10 @@ theorem boundedByJacobianPow_of_valuation_le_sup [Fintype ι] [Nonempty ι] {D :
     (l : O.valuation f ≤ valueGroupInProof O g) : BoundedByJacobianPow D O m f γ := by
   obtain ⟨α, -, e⟩ := Finset.exists_mem_eq_sup Finset.univ Finset.univ_nonempty fun α => O.valuation (g α)
   exact (h α).imp fun _ p => ⟨p.1, (l.trans_eq e).trans p.2⟩
-theorem algebraMapMemEval (subMembership : SubringSubCondition) (factorialBound : NumberFieldFinrankCondition_2) (evalIff_7 : NumberFieldSubringCondition_3) (fin : MvPolynomialEvalCondition_4) [CharZero Ω] [Fintype ι] {y : κ → L} {D : κ → Derivation Ω L L} (f : subringInProof_4 y D) (x : ι → L) (a C : ℕ)
+theorem algebraMapMemEval (argumentInProof_508 : SubringSubCondition) (factorialBound : NumberFieldFinrankCondition_2) (evalIff_7 : NumberFieldSubringCondition_3) (fin : MvPolynomialEvalCondition_4) [CharZero Ω] [Fintype ι] {y : κ → L} {D : κ → Derivation Ω L L} (f : subringInProof_4 y D) (x : ι → L) (a C : ℕ)
     (H : ∀ J, ∃ m, 0 < m ∧ m ≤ C * (J + 1) ∧ ∃ g : (κ → Fin (J + 1)) → L, LinearIndependent Ω g ∧ ∀ α, TwoFamGenSymData D m (fun O => ht x O ^ a) (g α)) : GeneralType Ω L := by
   obtain ⟨δ, d, c, n, μ, hf⟩ := fin Ω L f.fg κ y D f ι x
-  obtain ⟨u, u0, l, hl⟩ := subMembership Ω L κ ι y x fun _ => f.tb.isAlgebraic_field.1 _
+  obtain ⟨u, u0, l, hl⟩ := argumentInProof_508 Ω L κ ι y x fun _ => f.tb.isAlgebraic_field.1 _
   set q := Fintype.card κ
   set l' := l * (a * (q + 1)) + 1 with el
   set J := l' * (n * (c * (C + a + 1) + 1) ^ (q - 1)) with finiteIndexInProof_19

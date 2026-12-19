@@ -110,7 +110,7 @@ theorem aevalRenameTotalDegreeRenameLe {σ F' : Type} [Field F'] [Algebra k F'] 
     fun S => (h.2.2 (S.image f)).imp (fun a => a.comp (fun i : S => ⟨f i, mem_image_of_mem f i.2⟩)
       fun _ _ e => Subtype.ext (hf (congrArg (·.1) e))) (imageIff hf).1⟩
 
-theorem existsDerivation_6 (supportMemIdeal : MvPolynomialSpanBoundCondition) [CharZero k] [Fintype ι] {E Ω : Type} [Field E] [Field Ω] [Algebra k E] [Algebra k Ω]
+theorem existsDerivation_6 (argumentInProof_512 : MvPolynomialSpanBoundCondition) [CharZero k] [Fintype ι] {E Ω : Type} [Field E] [Field Ω] [Algebra k E] [Algebra k Ω]
     (φ : E →ₐ[k] Ω) (ψ : E →ₐ[k] F) (y l : ι → E) (h : ∀ G : MvPolynomial ι k, aeval (fun i => ψ (y i)) G = 0 →
       ∑ j, aeval (fun i => ψ (y i)) (pderiv j G) * ψ (l j) = 0) : ∃ D : Derivation k Ω Ω, ∀ j, D (φ (y j)) = φ (l j) := by
   classical
@@ -118,17 +118,17 @@ theorem existsDerivation_6 (supportMemIdeal : MvPolynomialSpanBoundCondition) [C
     by_contra fun n => n ⟨0, .inl (algebraicIndependentGt (y := fun i => φ (y i)) fun G a b =>
       by_contra fun c => n ⟨_, .inr ⟨G, c, le_rfl, a, b⟩⟩)⟩
   choose d hd using ex
-  refine supportMemIdeal k Ω ι (univ.sup d) _ (fun i => φ (l i)) (fun S => (hd S).imp_right (subalgebraInProof_198 (le_sup (mem_univ S))))
+  refine argumentInProof_512 k Ω ι (univ.sup d) _ (fun i => φ (l i)) (fun S => (hd S).imp_right (subalgebraInProof_198 (le_sup (mem_univ S))))
     fun G _ z => ?_
   have a : ∀ G : MvPolynomial ι k, aeval (fun i => φ (y i)) G = φ (aeval y G) := fun G => by rw [comp_aeval_apply]
   have b : ∀ G : MvPolynomial ι k, aeval (fun i => ψ (y i)) G = ψ (aeval y G) := fun G => by rw [comp_aeval_apply]
   simp only [a, b, ← map_mul, ← map_sum, map_eq_zero] at h z ⊢
   exact h G z
 
-theorem inlEqInr_5 (supportMemIdeal : MvPolynomialSpanBoundCondition) [CharZero k] [Fintype ι] {d : ℕ} (h2 : 2 ≤ d) {η : ι ⊕ ι → F} {y : ι → F} {D : Derivation k F F}
+theorem inlEqInr_5 (argumentInProof_512 : MvPolynomialSpanBoundCondition) [CharZero k] [Fintype ι] {d : ℕ} (h2 : 2 ≤ d) {η : ι ⊕ ι → F} {y : ι → F} {D : Derivation k F F}
     (h : MvPolynomialAevalCondition_37 k d (d ^ 2) η (Sum.elim y fun i => D (y i))) : ∃ D' : Derivation k F F, ∀ j, D' (η (.inl j)) = η (.inr j) := by
   have c := aevalRenameTotalDegreeRenameLe Sum.inl_injective h
-  refine supportMemIdeal k F ι d (η ∘ .inl) (η ∘ .inr) c.2.2 fun G g z => ?_
+  refine argumentInProof_512 k F ι d (η ∘ .inl) (η ∘ .inr) c.2.2 fun G g z => ?_
   have z' : aeval y G = 0 := c.1 G z
   simpa [aeval_rename] using h.2.1 (∑ j, rename .inl (pderiv j G) * X (.inr j)) (totalDegree_finsetSum_le fun j _ =>
     (totalDegree_mul _ _).trans ((add_le_add ((totalDegree_rename_le _ _).trans (pderivLeTotalDegree_6 j (g.trans d.le_succ)))
@@ -222,20 +222,20 @@ theorem keyInsert : MvPolynomialSpanBoundCondition := by
   omega
 
 theorem intermediateFieldCountableMap : MvPolynomialSpanBoundCondition → IsAlgClosedAlgCondition := by
-  intro supportMemIdeal K F ι κ _ _ _ _ y l w _ h
+  intro argumentInProof_512 K F ι κ _ _ _ _ y l w _ h
   obtain ⟨E, _, u, hu⟩ : ∃ E : IntermediateField K F, Countable E ∧ ∃ u : (ι ⊕ ι) ⊕ κ → E,
       ∀ i, (u i : F) = Sum.elim (Sum.elim y l) w i :=
     ⟨_, countableIntermediateField (Set.countable_range _), fun i => ⟨_, IntermediateField.subset_adjoin _ _ ⟨i, rfl⟩⟩, fun _ => rfl⟩
   obtain ⟨φ⟩ := evalIdentityEqZero_2 K E
   have a : ∀ i, E.val (u (.inl (.inl i))) = y i := fun i => hu _
   have b : ∀ i, E.val (u (.inl (.inr i))) = l i := fun i => hu _
-  obtain ⟨D, hD⟩ := existsDerivation_6 supportMemIdeal φ E.val (fun i => u (.inl (.inl i))) (fun i => u (.inl (.inr i))) (by simpa only [a, b] using h)
+  obtain ⟨D, hD⟩ := existsDerivation_6 argumentInProof_512 φ E.val (fun i => u (.inl (.inl i))) (fun i => u (.inl (.inr i))) (by simpa only [a, b] using h)
   exact ⟨E, φ, D, _, _, fun k => u (.inr k), fun j => ⟨a j, b j, hD j⟩, fun _ => hu _⟩
 
 theorem elimInlMap : MvPolynomialSpanBoundCondition → IntermediateFieldCountableCondition → IntermediateFieldDerivationCondition := by
-  intro supportMemIdeal hMap_212 K ι _ M δ y D hK hM hδ h2
+  intro argumentInProof_512 hMap_212 K ι _ M δ y D hK hM hδ h2
   obtain ⟨d, η, d1, d2, h⟩ := hMap_212 K (ι ⊕ ι) M δ (Sum.elim y fun i => D (y i)) hK (by simp; omega) hδ h2
-  obtain ⟨D', hD⟩ := inlEqInr_5 supportMemIdeal (h2.trans d1) h
+  obtain ⟨D', hD⟩ := inlEqInr_5 argumentInProof_512 (h2.trans d1) h
   refine ⟨d, η ∘ .inl, D', d1, d2, ?_⟩
   rw [show (Sum.elim (η ∘ .inl) fun i => D' ((η ∘ .inl) i)) = η from funext (by rintro (i | i); exacts [rfl, hD i])]
   exact ⟨h.1, fun G g => h.2.1 G (g.trans (Nat.le_self_pow two_ne_zero d)), h.2.2⟩

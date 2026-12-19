@@ -17,25 +17,25 @@ theorem hMap_56.renameEqCoeff (matrixInProof_23 : PrimrecFactorialCondition) {c 
   have a := ad (ad (mu h₂ (k (1 + 1))) h) (k 1)
   exact finrankEqSubmodule (k 2) (ad (ad (ad (ad h₃ a) (k 1)) (ad (ad (ad (finrankEqSubmodule (ad (mu (k 6) i) (k 13)) i) (ad (ad (ad (ad i (k 0)) (k 1)) a) (k 1))) (k 1)) i)) (k 1))
 
-theorem hMap_56.ackBound (fromBlocksIdentity : SmoothHypersurfacesEffectiveForm) {c c₂ c₃ n d σ : ℕ} {N E : ℝ} (submoduleMatrix : 1 ≤ N) (subalgebraInProof_4 : 0 ≤ E) (hE : E ≤ valuationLePow c₂ 1 (valuationLePow c 1 N)) (hn : n ≤ σ) (hd : d ≤ σ) :
+theorem hMap_56.ackBound (argumentInProof_473 : SmoothHypersurfacesEffectiveForm) {c c₂ c₃ n d σ : ℕ} {N E : ℝ} (submoduleMatrix : 1 ≤ N) (subalgebraInProof_4 : 0 ≤ E) (hE : E ≤ valuationLePow c₂ 1 (valuationLePow c 1 N)) (hn : n ≤ σ) (hd : d ≤ σ) :
     c₃ * valuationLePow c₂ 1 (valuationLePow c 1 N) * ((6 * n + 13) ^ n * (d * N * E)) ^ d ≤ (2 * N) ^ hMap_56.ex c c₂ c₃ σ := by
   have inlInr_2 : 0 ≤ N := zero_le_one.trans submoduleMatrix
-  have p : ∀ x, N ≤ valuationLePow x 1 N := fun x => (fromBlocksIdentity x 0 1 1 0 N N le_rfl submoduleMatrix).1
+  have p : ∀ x, N ≤ valuationLePow x 1 N := fun x => (argumentInProof_473 x 0 1 1 0 N N le_rfl submoduleMatrix).1
   have mul : ∀ {u v : ℝ} {x y : ℕ}, 0 ≤ v → u ≤ valuationLePow x 1 N → v ≤ valuationLePow y 1 N → u * v ≤ valuationLePow (x + y + 1) 1 N := fun {_ _ x y} v0 hu hvImpl =>
-    (mul_le_mul hu hvImpl v0 (inlInr_2.trans (p x))).trans (fromBlocksIdentity x y 1 1 0 N N le_rfl submoduleMatrix).2.2.2.1
-  have nat : ∀ {k K : ℕ}, k ≤ K → (k : ℝ) ≤ valuationLePow K 1 N := fun {_ K} h => (Nat.cast_le.2 h).trans (fromBlocksIdentity 0 0 1 1 K N N le_rfl submoduleMatrix).2.1
-  have a := ((fromBlocksIdentity c₂ c 1 1 1 N N le_rfl submoduleMatrix).2.2.2.2.2.2.1 le_rfl).1
+    (mul_le_mul hu hvImpl v0 (inlInr_2.trans (p x))).trans (argumentInProof_473 x y 1 1 0 N N le_rfl submoduleMatrix).2.2.2.1
+  have nat : ∀ {k K : ℕ}, k ≤ K → (k : ℝ) ≤ valuationLePow K 1 N := fun {_ K} h => (Nat.cast_le.2 h).trans (argumentInProof_473 0 0 1 1 K N N le_rfl submoduleMatrix).2.1
+  have a := ((argumentInProof_473 c₂ c 1 1 1 N N le_rfl submoduleMatrix).2.2.2.2.2.2.1 le_rfl).1
   have k4 : ((6 * n + 13) ^ n : ℝ) ≤ valuationLePow ((6 * σ + 13) ^ σ) 1 N := by
     have := nat ((Nat.pow_le_pow_left (by omega : 6 * n + 13 ≤ 6 * σ + 13) n).trans (Nat.pow_le_pow_right (by omega) hn))
     push_cast at this
     exact this
   have b := mul (by positivity) k4 (mul subalgebraInProof_4 (mul inlInr_2 (nat hd) (p 0)) (hE.trans a))
-  have b' := ((pow_le_pow_left₀ (by positivity) b d).trans (fromBlocksIdentity _ 0 1 1 d N N le_rfl submoduleMatrix).2.2.2.2.1).trans
-    ((fromBlocksIdentity _ _ 1 1 0 N N le_rfl submoduleMatrix).2.2.1 (Nat.add_le_add_left hd _) le_rfl le_rfl)
+  have b' := ((pow_le_pow_left₀ (by positivity) b d).trans (argumentInProof_473 _ 0 1 1 d N N le_rfl submoduleMatrix).2.2.2.2.1).trans
+    ((argumentInProof_473 _ _ 1 1 0 N N le_rfl submoduleMatrix).2.2.1 (Nat.add_le_add_left hd _) le_rfl le_rfl)
   exact mul (by positivity) (mul (subalgebraInProof_4.trans hE) (nat (le_refl c₃)) a) b'
 
 theorem matrixNumberFieldMap : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldMvPolynomialCondition_83 → ValuationSubringMvPolynomial_5 → AddSubmonoidIsHomogeneousCondition_6 → FreeNormedAddCommGroupCondition → FinrankDiscrCondition → ComputableMvPolynomialCondition := by
-  rintro matrixInProof_23 fromBlocksIdentity constantCoeffEqAdd ilImpl ⟨f₂, k₂, tm⟩ normedFieldEqNorm ⟨f₃, k₃, sumLeMul⟩ fractionRingAlgebraMap ⟨f, k₁, ms⟩
+  rintro matrixInProof_23 argumentInProof_473 constantCoeffEqAdd ilImpl ⟨f₂, k₂, tm⟩ normedFieldEqNorm ⟨f₃, k₃, sumLeMul⟩ fractionRingAlgebraMap ⟨f, k₁, ms⟩
   refine ⟨_, hMap_56.renameEqCoeff matrixInProof_23 k₁ k₂ k₃, fun n d hd F D hF D0Impl hD => ?_⟩
   have hc : ∀ (K : Type) [Field K] [NumberField K], finrank ℚ K = 1 → ∀ (N : ℕ) (F : MvPolynomial (Fin n) K), 0 < N → F.IsHomogeneous d → AlgebraicNumbersFixedClassesPadic N F →
       ∃ g : GL (Fin n) K, ∀ α, DerivationMvPolynomialCondition (valuationLePow (f (n + d)) 1 (N * |(discr K : ℝ)|)) ((subst g.val F).coeff α) := fun K _ _ e N F p q r => by
@@ -60,7 +60,7 @@ theorem matrixNumberFieldMap : PrimrecFactorialCondition → SmoothHypersurfaces
       · rwa [e] at h
       · rwa [e, Valuation.map_neg] at h))⟩
   have submoduleMatrix : (1 : ℝ) ≤ |(D : ℝ)| := by exact_mod_cast Int.one_le_abs D0Impl
-  have H1 : 1 ≤ valuationLePow (f (n + d)) 1 |(D : ℝ)| := submoduleMatrix.trans (fromBlocksIdentity _ 0 1 1 0 _ 0 le_rfl submoduleMatrix).1
+  have H1 : 1 ≤ valuationLePow (f (n + d)) 1 |(D : ℝ)| := submoduleMatrix.trans (argumentInProof_473 _ 0 1 1 0 _ 0 le_rfl submoduleMatrix).1
   simp only [discr_rat, Int.cast_one, abs_one, mul_one, Nat.cast_natAbs, Int.cast_abs] at hg
   obtain ⟨b, E, b0Impl, subalgebraInProof_4, hE, t1, t2, t3Impl⟩ := h₂ ℚ _ _ (finrank_self ℚ) H1 (s3Impl g.val d hQ) (cardGt g (smImpl hD (Int.cast_ne_zero.2 D0Impl).isUnit)) fun α =>
     ⟨⟨1, one_pos, Nat.cast_one.trans_le H1, by rw [Nat.cast_one, one_mul]; exact (hg α).1⟩, (hg α).2⟩
@@ -83,6 +83,6 @@ theorem matrixNumberFieldMap : PrimrecFactorialCondition → SmoothHypersurfaces
     (one_le_mul_of_one_le_of_one_le ofNatCond_2 T1) hu α
   rw [← ((constantCoeffEqAdd n ℚ _).2.2.2.2.2.1 ℂ _).1, s2, Units.mul_inv_cancel_left, ← ((constantCoeffEqAdd n ℤ F).2.2.2.2.2.1 ℚ _).1, coeff_map, coeff_map, eq_intCast, map_intCast, Complex.norm_intCast] at k
   rw [Int.cast_mul, Int.cast_mul, abs_mul, abs_mul, Int.cast_natCast, Int.cast_natCast, Nat.abs_cast, Nat.abs_cast] at k
-  have := k.trans (hMap_56.ackBound fromBlocksIdentity submoduleMatrix (Nat.cast_nonneg E) hE (Nat.le_add_right n d) (Nat.le_add_left d n))
+  have := k.trans (hMap_56.ackBound argumentInProof_473 submoduleMatrix (Nat.cast_nonneg E) hE (Nat.le_add_right n d) (Nat.le_add_left d n))
   exact_mod_cast this
 end SmoothHypersurfaces.EffectiveFormImpl

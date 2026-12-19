@@ -219,7 +219,7 @@ theorem cardIffValuationIdentity (hS : NeZeroMeasurableConditionCondition) :
     have hnfImpl := CardPiLeLogIffExpLeTheory.matrixLePow_26 w (hSupportMonomialData_3.saturatedFiltration.fiber ((s : ℚ), 1))
       ((subInProof_30 e (fun α => (J α).toNeZeroSubmoduleZModDigitsData.toFamImpl) s N).Y Z) (a := k * σ') (by positivity)
     have valuationInProof_86 := A2NegLeTheory.mvPolynomialLePow_8 hstdImpl countablePolynomial (Nat.cast_nonneg _) hKP (hErr_3 s realInProof_43) hnfImpl
-      (mvPolynomialInProof_4 := -rangeIoi_10 e sc.n st + lo * rangeIoi_13 e sc.n st) (by linarith)
+      (argumentInProof_490 := -rangeIoi_10 e sc.n st + lo * rangeIoi_13 e sc.n st) (by linarith)
     have hps : ((s : ℚ), (1 : ℚ)) ≠ 0 := fun h0 => one_ne_zero (congrArg Prod.snd h0)
     have hfeq : radius (hSupportMonomialData_3.saturatedFiltration.fiber ((s : ℚ), 1)) = radius (hSupportMonomialData_3.saturatedFiltration.fiber (0, 1)) := by
       rw [hSupportMonomialData_3.saturatedFiltration.oneMulSqrtSqEq hps, hSupportMonomialData_3.saturatedFiltration.oneMulSqrtSqEq hPowBound_94]

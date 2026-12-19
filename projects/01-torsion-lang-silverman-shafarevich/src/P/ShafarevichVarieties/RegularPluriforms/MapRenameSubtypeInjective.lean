@@ -139,7 +139,7 @@ theorem rangeEqIdeal {J τ : Type} [IsAlgClosed Ω] [Fintype J] [Fintype σ] [Fi
   obtain ⟨Z, rfl⟩ := isMaximal_iff_eq_vanishingIdeal_singleton.1 m1
   have hZImpl : ∀ i, eval Z (HsImpl G g l i) = 0 := fun i =>
     (mem_vanishingIdeal_singleton_iff Z _).1 (prodEqMul ((aevalIff_62 G g l Y).2 ⟨hRLeY, ContainsSpecialLinearPtsCondition, y1Impl⟩ i))
-  obtain ⟨T, ⟨⟨t1, t2⟩, t3Impl, univPiFinset⟩, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := ((((natDegreeEqQ g).and (natDegreeEqQ q)).and ((eventually_all.2 fun o => natDegreeEqQ (a o)).and
+  obtain ⟨T, ⟨⟨t1, t2⟩, t3Impl, univPiFinset⟩, argumentInProof_482, powBoundInProof_10⟩ := ((((natDegreeEqQ g).and (natDegreeEqQ q)).and ((eventually_all.2 fun o => natDegreeEqQ (a o)).and
     (eventually_all.2 fun j => natDegreeEqQ (p j)))).and ((eventually_all.2 fun o => expIdentity_5 (Z o)).and (eventually_all.2 fun i => subtypeEqIdeal (mem _ (hF i))))).exists
   refine ⟨T, T.finite_toSet, ?_⟩
   rintro A G χ L R' _ _ _ ψ x' u rfl rfl h'
@@ -147,10 +147,10 @@ theorem rangeEqIdeal {J τ : Type} [IsAlgClosed Ω] [Fintype J] [Fintype σ] [Fi
   obtain ⟨q, rfl⟩ := t2 A u
   choose a' singleIdentity using fun o => t3Impl o A u
   choose p' epImpl using fun j => univPiFinset j A u
-  obtain ⟨z1Impl, z2Impl, powMemAddSubmonoid⟩ := (aevalIff_62 (fun j => map ψ (G j)) (map ψ g) l (ψ ∘ fun o => ⟨Z o, ltOfLeOfNeSubAddCancel o A u⟩)).1 fun i => by
+  obtain ⟨z1Impl, z2Impl, powMemAddSubmonoid⟩ := (aevalIff_62 (fun j => map ψ (G j)) (map ψ g) l (ψ ∘ fun o => ⟨Z o, argumentInProof_482 o A u⟩)).1 fun i => by
     rw [← mapRenameRootGt, aeval_eq_eval, ← map_eval, A.subtype_injective (a₂ := 0) ((map_eval A.subtype _ _).trans (by
       rw [mapRenameRootGt]; exact hZImpl i)), map_zero]
-  generalize (ψ ∘ fun o => ⟨Z o, ltOfLeOfNeSubAddCancel o A u⟩) = V at z1Impl z2Impl powMemAddSubmonoid
+  generalize (ψ ∘ fun o => ⟨Z o, argumentInProof_482 o A u⟩) = V at z1Impl z2Impl powMemAddSubmonoid
   have n' : x' l ≠ 0 := fun z => by
     obtain ⟨e, w⟩ := (h'.1.2 (X l) 1 (isHomogeneous_X L l)).2 ((aeval_X x' l).trans z) l
     have : aeval (V ∘ some) (X l ^ e * X l : MvPolynomial σ L) = 0 :=

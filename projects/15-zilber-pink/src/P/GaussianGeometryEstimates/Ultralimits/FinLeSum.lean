@@ -41,12 +41,12 @@ theorem relBound_45 (hw : S.valuationLePow_3.Top (P₀ R) w) (hD : S.D Θ = 0) (
   obtain ⟨hok, hDepPos_3⟩ := valuationSubringEqOne (R := R)
   have up : ∀ {V : S.subalgebraInProof_3}, S.matrixInProof_24 V → S.matrixPowerSeries (w ⊞ Θ) V ≤ MetricSpaceZeroMulActionCombClass.matrixInProof (S.representedPointOrZero V) Θ := fun {V} hV => by
     unfold matrixPowerSeries indepCondition; linarith [ConeActMulActionDepthData.Top.logHeightLeFinrank_3 hok hDepPos_3 hw hD hi (S.representedPointOrZero V), hV.inlConditionTransEqLe]
-  have totalDegreeIffEval : ∀ {z V}, S.valuationPrimes z V → S.valuationLePow_3.SubmoduleMatrixCondition_3 (P₀ R) z Θ →
+  have argumentInProof_518 : ∀ {z V}, S.valuationPrimes z V → S.valuationLePow_3.SubmoduleMatrixCondition_3 (P₀ R) z Θ →
       MetricSpaceZeroMulActionCombClass.matrixInProof (S.representedPointOrZero V) Θ ≤ S.matrixPowerSeries (z ⊞ Θ) V := fun {z V} hV algebraMapEqSingle => by
     have := hV.2; unfold matrixPowerSeries indepCondition at this ⊢; linarith [algebraMapEqSingle (S.representedPointOrZero V)]
-  have locInProof_64 := totalDegreeIffEval h r'
+  have locInProof_64 := argumentInProof_518 h r'
   rw [e, h.1.matrixIdentity_370] at locInProof_64
-  have hSizeIdentity_10 := totalDegreeIffEval h' r
+  have hSizeIdentity_10 := argumentInProof_518 h' r
   rw [h'.1.matrixIdentity_370] at hSizeIdentity_10
   have us := up (h.1.submoduleEqTop h'.1)
   rw [(h.1.submoduleEqTop h'.1).matrixIdentity_370, S.idealInclusionIdentity] at us

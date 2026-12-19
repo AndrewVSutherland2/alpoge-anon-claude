@@ -60,7 +60,7 @@ theorem spanEqTop_3 {W : Wf AlgebraicClosureCarrier} (red : KillingFormToSubmodu
     (show algebraMap (UniformBoundedness.ReductionModP.ValuationSubringOverCondition (W E p)) (UniformBoundedness.ReductionModP.ValuationSubringOverCondition (W K p)) ((submoduleInProof_2 (W E p) ∘ z) j) = submoduleInProof_2 (W K p) (algebraMap E K (z j)) from o.boundedDegreeRename_2.2 _), Function.comp_apply]
   ring
 
-theorem uniformPoints_48 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (subMembership : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformPoints.CardTrdegCondition := by
+theorem uniformPoints_48 (lim : UniformBounds.SubringCharZeroCondition_2) (rel : UniformBounds.MvPolynomialCardCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) : UniformPoints.CardTrdegCondition := by
   intro k K _ _ _ _ submoduleZMod_8 σ _ _ z D f _ fkImpl c c0 ne m m0
   obtain ⟨g, valuationLtOne, g0Impl⟩ := (Submodule.ne_bot_iff _).1 ne
   replace valuationLtOne := submoduleIff_5.1 valuationLtOne
@@ -84,7 +84,7 @@ theorem uniformPoints_48 (lim : UniformBounds.SubringCharZeroCondition_2) (rel :
     exact isTranscendenceBasisElim prodEvalIdentity f.tb)).1
   have r := (rel AlgebraicClosureCarrier k K _ σ _ D₁ D Function.Embedding.inr f₁ (by rw [z2Impl]; exact f) (Sum.forall.2 ⟨fun i _ => ⟨_, (z1Impl i).symm⟩, fun i n => (n ⟨i, rfl⟩).elim⟩)).2
   obtain ⟨n, ⟨b⟩⟩ : ∃ n, Nonempty (Module.Basis (Fin n) (adjoin k (range z)) K) := ⟨_, ⟨Module.finBasis _ _⟩⟩
-  obtain ⟨d, d0, l, hl⟩ := subMembership k K σ _ z b fun i => f.tb.isAlgebraic_field.isAlgebraic _
+  obtain ⟨d, d0, l, hl⟩ := argumentInProof_508 k K σ _ z b fun i => f.tb.isAlgebraic_field.isAlgebraic _
   obtain ⟨W, red⟩ := UniformBoundedness.RelativeReductionModP.isIntegralIdeal (k := AlgebraicClosureCarrier)
   obtain ⟨s, hs⟩ : ∃ s, s = c * (l + 1) := ⟨_, rfl⟩
   have leCiSupBddAboveRangeLe : l < s := hs ▸ Nat.le_mul_of_pos_left _ c0

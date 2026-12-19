@@ -147,9 +147,9 @@ theorem intermediateFieldAdjoin_11 : ArithmeticCondition_598 := by
       · refine ⟨(u i₀)⁻¹, inv_ne_zero hu0, ?_⟩
         rw [map_inv₀]
         exact inv_lt_one_of_one_lt₀ hgt
-    let ValuationCondition : K → Prop := fun y => ∃ x, O.valuation x < 1 ∧
+    let argumentInProof_520 : K → Prop := fun y => ∃ x, O.valuation x < 1 ∧
       (y = x ^ Δ.level ∨ ∃ j, Δ.GroundMvPolynomialMonicDownData O j x ∧ y = x ^ Δ.weight j)
-    have mulLeAdd : ∀ i a e, ∃ y, ValuationCondition y ∧ (∏ j, O.valuation (z i a e j) ^ (lab i a e j).elim 0 Δ.weight) *
+    have mulLeAdd : ∀ i a e, ∃ y, argumentInProof_520 y ∧ (∏ j, O.valuation (z i a e j) ^ (lab i a e j).elim 0 Δ.weight) *
         O.valuation (matrixDependent D (z i a e) / J) ^ Δ.level ≤ O.valuation y := by
       intro i a e
       by_cases hex : ∃ j, O.valuation (z i a e j) ≠ 1
@@ -180,7 +180,7 @@ theorem intermediateFieldAdjoin_11 : ArithmeticCondition_598 := by
         refine ⟨(matrixDependent D (z i a e) / J) ^ Δ.level, ⟨_, hlt, Or.inl rfl⟩, ?_⟩
         simp [hu1, map_pow]
     obtain ⟨y, hPowEqAeval, hy0, hy⟩ := ptsLeEval O Δ.valuePos_15 c z (fun i a e j => (lab i a e j).elim 0 Δ.weight)
-      (fun i a e => matrixDependent D (z i a e) / J) hc ValuationCondition (x₀ ^ Δ.level) (pow_ne_zero _ hNeZeroOfMemUnitSphereDistinct)
+      (fun i a e => matrixDependent D (z i a e) / J) hc argumentInProof_520 (x₀ ^ Δ.level) (pow_ne_zero _ hNeZeroOfMemUnitSphereDistinct)
       ⟨x₀, hx₀, Or.inl rfl⟩ mulLeAdd
     refine ⟨y, hIntermediateFieldIdentity_11, hJ0Impl, hy0, fun i => ?_, Or.inr hPowEqAeval⟩
     rw [hf']

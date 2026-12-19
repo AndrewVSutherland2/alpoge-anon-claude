@@ -58,10 +58,10 @@ theorem submoduleMatrix_11 (Z : MixedSampleSpace → Γ) (x : W.M.F) : IsFixedBy
 theorem valueEqZero_100 (Z : MixedSampleSpace → Γ) {x : W.M.F} (hx : x.firstMoment = 0) : (projFixedByStabilizer Z x).firstMoment = 0 := by
   have fix : IsFixedByStabilizer Z (projFixedByStabilizer Z x).shiftByNegFirstMoment := fun g hg => by
     rw [L2Filtration.shiftByNegFirstMoment, W.arithmeticActionLeftMulMatrix, W.natAbsIdentity_3, ← W.arithmeticActionLeftMulMatrix, submoduleMatrix_11 Z x g hg]
-  have isOpenMemTarget : dist x (projFixedByStabilizer Z x).shiftByNegFirstMoment ≤ dist x (projFixedByStabilizer Z x) := by
+  have argumentInProof_479 : dist x (projFixedByStabilizer Z x).shiftByNegFirstMoment ≤ dist x (projFixedByStabilizer Z x) := by
     rw [dist_comm, dist_comm x]
     exact (distBound_2 (matrixIdentity_7 W) _ hx).1
-  have e : (projFixedByStabilizer Z x).shiftByNegFirstMoment = projFixedByStabilizer Z x := pEqProj ((submoduleMatrixIsClosed Z).1.projIdentitySmul (submoduleMatrixIsClosed Z).2) fix isOpenMemTarget
+  have e : (projFixedByStabilizer Z x).shiftByNegFirstMoment = projFixedByStabilizer Z x := pEqProj ((submoduleMatrixIsClosed Z).1.projIdentitySmul (submoduleMatrixIsClosed Z).2) fix argumentInProof_479
   rw [← e, L2Filtration.valueEqZero_13 (matrixIdentity_7 W)]
 
 theorem distBound_16 {A : ArithmeticGaussianGeometry} (u : A.M.F) : radius (polynomialIff u) ≤ |u.firstMoment| := by

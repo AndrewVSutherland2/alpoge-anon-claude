@@ -430,11 +430,11 @@ theorem isAlgebraicInProof_11 : ElimConditionHcoordEachCondition_2 := by
   refine ⟨part, fun v1 hv1 hi φ hφ hinv ht => ?_⟩
   choose R intermediateFieldFrame hR using part
   obtain ⟨Q, hQ⟩ := coreInProof_13 _ (m ⊕ Empty) (Sum.elim R Empty.elim) (by rintro (j | j); exacts [intermediateFieldFrame j, j.elim])
-  have bindEqAdd : ∀ p ∈ openPartialHomeomorphEqTarget U Q, IsSolutionAt U Q p.1 p.2 := fun p ⟨σ, _, a, b⟩ => a ▸ b.self_of_nhds
+  have argumentInProof_452 : ∀ p ∈ openPartialHomeomorphEqTarget U Q, IsSolutionAt U Q p.1 p.2 := fun p ⟨σ, _, a, b⟩ => a ▸ b.self_of_nhds
   obtain ⟨T, powerSeries, hT⟩ := valuationBoundImage G _ Empty Q.h _ U.Γ (c1 G m _ Empty U Q) (fun p => φ p.2.1)
-    (fun p hp => AnalyticAt.comp (g := φ) (f := fun p : inrIdentitySubmodule G (matrixInProof_34 G) Empty => p.2.1) (hφ _ (bindEqAdd p hp).2.1)
+    (fun p hp => AnalyticAt.comp (g := φ) (f := fun p : inrIdentitySubmodule G (matrixInProof_34 G) Empty => p.2.1) (hφ _ (argumentInProof_452 p hp).2.1)
       (analyticAt_fst.comp analyticAt_snd))
-    (fun γ hγ p hp => hinv γ hγ _ (bindEqAdd p hp).2.1) fun β hβ => ht _ (rtImpl G m _ Empty U Q _ β bindEqAdd hβ).1
+    (fun γ hγ p hp => hinv γ hγ _ (argumentInProof_452 p hp).2.1) fun β hβ => ht _ (rtImpl G m _ Empty U Q _ β argumentInProof_452 hβ).1
   refine ⟨Polynomial.C Q.h * T, mul_ne_zero (Polynomial.C_ne_zero.2 Q.ne) powerSeries,
     AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero
       (f := fun v => subInProof_4 (Polynomial.C Q.h * T) (fun p => U.x v (f p)) (φ v))

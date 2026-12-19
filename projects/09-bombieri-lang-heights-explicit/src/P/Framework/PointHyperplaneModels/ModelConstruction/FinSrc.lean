@@ -77,11 +77,11 @@ theorem valuationConditionEqPush {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m 
   obtain ⟨T, E, Φ, Ψ, good, le⟩ := valuationConditionLeMatrix σ.S (σ.constInProof_3 l).aevalIff_3 _ hz
   obtain ⟨Φ', hMvPolynomialAeval, hTendstoIffDistTendstoZero⟩ := sigIdentity_3 (evalIdentityFinrankBoundEq_2 E.i l σ.X) Φ
   obtain ⟨toAffinePoint_50, insertSubring, -⟩ := sigIdentity_3 ((congrArg PointHyperplaneModel.evalIdentity_3 (evalIdentityFinrankBoundEq_2 E.i l σ.X)).trans (evalIdentityIdentity_6 l _)) Ψ
-  have subMembership : (σ.push E).B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0 = E.i'.linearMapIff (σ.B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0) := by
+  have argumentInProof_508 : (σ.push E).B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0 = E.i'.linearMapIff (σ.B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0) := by
     rw [SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.evalIdentityFinrankBoundEq, SpectralRepresentation.evalIdentityFinrankBoundEq]
     exact (coneIdentity _ _ _ _).symm
   refine ⟨T, E, Φ, good, hTendstoIffDistTendstoZero ▸ (σ.push E).subMembershipIdentity_20 (by rwa [SpectralRepresentation.evalIdentityEq]) Φ' toAffinePoint_50 ?_⟩
-  rwa [subMembership, hMvPolynomialAeval, insertSubring]
+  rwa [argumentInProof_508, hMvPolynomialAeval, insertSubring]
 private theorem genEqAeval {l : ℝ≥0} (hl : 0 < l) {G γ} (h : σ.SrcCompatAevalIffTgtData G γ) {C : ℝ≥0} (hG : Le G (C • σ.X)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ≥0), ∃ Y₁ Y₂, IsBoxSum (l • σ.X) (ε • G) Y₁ ∧ IsBoxSum (ε • G) Y₂ (l • σ.X) ∧
       σ.SrcCompatAevalIffTgtData Y₁ ((BoundedWeight.const l).add (γ.smul ε)) ∧ σ.SrcCompatAevalIffTgtData Y₂ ((BoundedWeight.const l).sub (γ.smul ε)) := by

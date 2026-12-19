@@ -364,7 +364,7 @@ private theorem powIdentity_1111 (b : G) (n : ℕ) : c (n • b) = (c b / c 0) ^
 theorem mulIdentity_628 {ρ : G → G → ℂ} {L : AddSubgroup G} (r₁ : ∀ a a' b,
     ρ (a + a') b = ρ a b * ρ a' b)
     (r₂ : ∀ a b, ρ a b * ρ b a = 1) (r₃ : ∀ a, ρ a a = 1)
-    (mapsToIdentity : ∀ a, ∀ l ∈ L, c (a + l) = ρ a l * c a) {n : ℕ} {a b : G} (ha : (n * (4 * n)) • a ∈ L)
+    (argumentInProof_484 : ∀ a, ∀ l ∈ L, c (a + l) = ρ a l * c a) {n : ℕ} {a b : G} (ha : (n * (4 * n)) • a ∈ L)
     (hb : (n * (4 * n)) • b ∈ L) : c ((4 * n) • a) = c 0 ∧ ρ ((4 * n) • a) ((4 * n) • b) = 1 := by
   have tendstoGtAtTop : ∀ a b, ρ a b ≠ 0 := fun a b => left_ne_zero_of_mul_eq_one (r₂ a b)
   have z : ∀ b, ρ 0 b = 1 := fun b => mul_left_cancel₀ (tendstoGtAtTop 0 b) (by rw [← r₁, add_zero, mul_one])
@@ -379,8 +379,8 @@ theorem mulIdentity_628 {ρ : G → G → ℂ} {L : AddSubgroup G} (r₁ : ∀ a
     exact eq_inv_of_mul_eq_one_left (by rw [← r₁, neg_add_cancel, z])
   generalize hK : n * (4 * n) = K at ha hb
   constructor
-  · have e1 := mapsToIdentity 0 _ ha
-    have e2 := mapsToIdentity a _ ha
+  · have e1 := argumentInProof_484 0 _ ha
+    have e2 := argumentInProof_484 a _ ha
     rw [zero_add, z, one_mul, powIdentity_1111 c0 q, mul_eq_right₀ (c0 0)] at e1
     rw [p2, r₃, one_pow, one_mul, ← succ_nsmul', powIdentity_1111 c0 q, ← eq_div_iff (c0 0),
       show (K + 1) ^ 2 = K ^ 2 + 2 * K + 1 by ring, pow_succ, pow_add, e1, one_mul,
@@ -390,7 +390,7 @@ theorem mulIdentity_628 {ρ : G → G → ℂ} {L : AddSubgroup G} (r₁ : ∀ a
   · have k : ∀ a b, K • b ∈ L → ρ a b ^ K = (c (a + b) / c (a - b)) ^ K * ρ b a ^ K :=
       fun a b hb => by
         have e := addEqPow_58 c0 q a b K
-        rw [mapsToIdentity a _ hb, sub_eq_add_neg a (K • b), mapsToIdentity a _ (neg_mem hb), valuationSubringInProof_2, p1, p2,
+        rw [argumentInProof_484 a _ hb, sub_eq_add_neg a (K • b), argumentInProof_484 a _ (neg_mem hb), valuationSubringInProof_2, p1, p2,
           ← mul_assoc] at e
         exact mul_right_cancel₀ (c0 a) e
     have e1 := k a b hb

@@ -89,9 +89,9 @@ theorem box {K : Type} [Field K] [Algebra K L] {u : κ → L} (h : ∀ j, IsInte
     obtain ⟨_, p, t, q, rfl⟩ := Finset.mem_mul.1 m
     obtain ⟨⟨i, p', rfl⟩, l, u, rfl⟩ := And.intro (Finset.mem_image.1 p) (b t q)
     exact ⟨.replicate i j ++ l, by have := (h j).2; simp [mul_add] at p' ⊢; omega, by simp⟩
-variable (totalDegreeIffEval : DenseRange (algebraMap E ℂ)) {t : σ → ℂ} (ht : AlgebraicIndependent E t) (K : Type) [Field K] [Algebra (MvPolynomial σ E) K]
+variable (argumentInProof_518 : DenseRange (algebraMap E ℂ)) {t : σ → ℂ} (ht : AlgebraicIndependent E t) (K : Type) [Field K] [Algebra (MvPolynomial σ E) K]
   [IsFractionRing (MvPolynomial σ E) K] [Algebra K L] [IsScalarTower (MvPolynomial σ E) K L] [CharZero K]
-include totalDegreeIffEval ht
+include argumentInProof_518 ht
 theorem algebraicIndependentEqZero [FiniteDimensional K L] (h : PosIioData σ E N x) : ∃ p : MvPolynomial σ E, p.totalDegree ≤ N ∧ algebraMap _ K p = Algebra.trace K L x := by
   obtain ⟨c, -, h⟩ := h
   have k : ∀ p q : MvPolynomial σ E, algebraMap _ K p = Algebra.trace K L x * algebraMap _ K q → ∀ v : σ → ℂ,
@@ -99,7 +99,7 @@ theorem algebraicIndependentEqZero [FiniteDimensional K L] (h : PosIioData σ E 
     have addBound_2 : ∀ p : MvPolynomial σ E, Continuous fun v : σ → ℂ => aeval (v + t) p := fun p => by
       simp only [aeval_def, eval₂_eq']; fun_prop
     rw [← sub_add_cancel v t]
-    refine (DenseRange.piMap fun _ => totalDegreeIffEval).induction_on (v - t) (isClosed_le (addBound_2 p).norm (.mul (by fun_prop) (addBound_2 q).norm)) fun a => ?_
+    refine (DenseRange.piMap fun _ => argumentInProof_518).induction_on (v - t) (isClosed_le (addBound_2 p).norm (.mul (by fun_prop) (addBound_2 q).norm)) fun a => ?_
     have i : AlgebraicIndependent E (Pi.map (fun _ => algebraMap E ℂ) a + t) := by
       simpa [Pi.add_def, add_comm] using ht.polynomial_aeval_of_transcendental (f := fun i => .X + .C (a i)) fun i =>
         Polynomial.transcendental _ (by simp) (by simp)

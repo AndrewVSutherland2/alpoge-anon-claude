@@ -95,14 +95,14 @@ private theorem powBoundInProof_383 {K a c : ℕ} (hc : a + K ≤ c) {Θ : ℝ} 
     exact le_trans h2 (pow_le_pow_left₀ (by norm_num) hΘ _)
   exact mul_le_mul_of_nonneg_right h1 (pow_nonneg (by linarith) _)
 
-private theorem powBoundInProof_1056 {k σ S Dg existsNumberFieldFinrank ny evalTaylor_4 T powBoundAlgebraMap_2 stdInProof_6 Φ frameInProof_99 M algebraMapInProof hi ϖ hDim_4 hLogIdentity_108 : ℝ}
+private theorem powBoundInProof_1056 {k σ S Dg argumentInProof_468 ny evalTaylor_4 T powBoundAlgebraMap_2 stdInProof_6 Φ frameInProof_99 M algebraMapInProof hi ϖ hDim_4 hLogIdentity_108 : ℝ}
     (hk1Impl : 1 ≤ k) (hσ : 1 ≤ σ) (hT : 0 < T) (coefficientNormInProof : 1 ≤ T) (hM : 1 ≤ M) (hValueNonneg_173 : 0 ≤ hLogIdentity_108) (hMBound_13 : hLogIdentity_108 ≤ M) (hLe_89 : σ ≤ hDim_4)
     (hhi : 0 ≤ hi) (hϖ : 0 ≤ ϖ) (hAlgebraMapLeT : 0 ≤ algebraMapInProof) (hValueNonneg_67 : 0 ≤ powBoundAlgebraMap_2) (hValueNonneg_112 : 0 ≤ stdInProof_6) (hTBound_3 : powBoundAlgebraMap_2 ≤ Φ) (hLe_122 : stdInProof_6 ≤ Φ)
     (castAddCard : 1 ≤ Φ) (coeffInProof_58 : (14 * algebraMapInProof + 4) * Φ ≤ frameInProof_99)
-    (hupImpl : existsNumberFieldFinrank ≤ k ^ 2 * σ ^ 2 * S - 2 * k * σ * Dg + stdInProof_6 * M * (hi ^ 2 + M * k ^ 2 * hDim_4 + k ^ 2 * σ ^ 2 / T))
+    (hupImpl : argumentInProof_468 ≤ k ^ 2 * σ ^ 2 * S - 2 * k * σ * Dg + stdInProof_6 * M * (hi ^ 2 + M * k ^ 2 * hDim_4 + k ^ 2 * σ ^ 2 / T))
     (hcs : ny ≤ S + T⁻¹)
     (hlowImpl : k * σ * S - Dg - (algebraMapInProof * powBoundAlgebraMap_2 * (M * (hi * ϖ + k) + (k + 1) * (2 + σ / T ^ 2) * hLogIdentity_108) + k * σ * T⁻¹) ≤ evalTaylor_4) :
-    existsNumberFieldFinrank + (k * σ) ^ 2 * ny - 2 * (k * σ) * evalTaylor_4 ≤
+    argumentInProof_468 + (k * σ) ^ 2 * ny - 2 * (k * σ) * evalTaylor_4 ≤
       frameInProof_99 * M * (k * hi * σ * ϖ + hi ^ 2 + M * k ^ 2 * hDim_4 + k ^ 2 * σ ^ 2 / T) := by
   have hk0Impl : 0 ≤ k := by linarith
   have algebraMapInProof_146 : 0 ≤ σ := by linarith
@@ -131,7 +131,7 @@ private theorem powBoundInProof_1056 {k σ S Dg existsNumberFieldFinrank ny eval
     rw [← hMulNonneg_2]; ring
   have e0 : k ^ 2 * σ ^ 2 * S = (k * σ) ^ 2 * S := by ring
   have mulIdentity_22 : 2 * k * σ * Dg = 2 * (k * σ) * Dg := by ring
-  have h1 : existsNumberFieldFinrank + (k * σ) ^ 2 * ny - 2 * (k * σ) * evalTaylor_4 ≤
+  have h1 : argumentInProof_468 + (k * σ) ^ 2 * ny - 2 * (k * σ) * evalTaylor_4 ≤
       stdInProof_6 * M * (hi ^ 2 + M * k ^ 2 * hDim_4 + k ^ 2 * σ ^ 2 / T) + 3 * (k ^ 2 * σ ^ 2 / T) + 2 * (k * σ) * E +
         2 * (k * σ) * E3 := by
     linarith

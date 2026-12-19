@@ -58,12 +58,12 @@ theorem mvPolynomialMvPolynomial_2 (addBound_3 : F.LieSubmoduleCondition) (sp : 
   obtain ⟨x, m, polynomialMvPolynomial⟩ := h W D l _ o Λ.i dl (MulNeZeroMapMulCondition.zModIff Λ memConnectedComponentInMemMem)
   obtain ⟨P, B⟩ := w D _ x (o.mono (Nat.le_self_pow c3Impl.succ_ne_zero W)) polynomialMvPolynomial
   obtain ⟨y, m', rfl⟩ := MulNeZeroMapMulCondition.surjectiveMulVec Λ m.1 m.2
-  obtain ⟨k, mvPolynomialInProof, totalDegreeIffEval⟩ := MulNeZeroMapMulCondition.totalDegreeIffEval Λ dp w2Impl m'
+  obtain ⟨k, mvPolynomialInProof, argumentInProof_518⟩ := MulNeZeroMapMulCondition.totalDegreeIffEval Λ dp w2Impl m'
   have w1Impl := Nat.le_self_pow (by omega : 3 + (c3Impl + 1) * (ofNatCond + 1) ≠ 0) W
   have hn : H.n ≤ n := (Λ.S.hom.2.1.ge.trans (rank_le_height _)).trans o.1
   have supportEqUpdate := (metricStrictBound hn (o.2.2.2.trans w1Impl) m' fun u _ => by
     rw [Nat.cast_pow, pow_add, pow_mul, ← Nat.cast_pow W (c3Impl + 1), ← smul_mem_iff _ mvPolynomialInProof, ← MulNeZeroMapMulCondition.residueIffSub Λ u]
-    exact span_mono (Set.image_subset_iff.2 fun v a => by exact totalDegreeIffEval _ v a) (apply_mem_span_image_of_mem_span (k • (matrixInProof_4 ψ).mulVecLin)
+    exact span_mono (Set.image_subset_iff.2 fun v a => by exact argumentInProof_518 _ v a) (apply_mem_span_image_of_mem_span (k • (matrixInProof_4 ψ).mulVecLin)
       (topLeSpan B (mem_top (x := matrixInProof_4 φ *ᵥ u))))).trans
     (Nat.cast_le.2 (powBoundInProof_305 (o.2.2.2.trans w1Impl) (Nat.le_succ _)))
   replace w1Impl := w1Impl.trans (Nat.le_self_pow (n * n + n).succ_ne_zero _)

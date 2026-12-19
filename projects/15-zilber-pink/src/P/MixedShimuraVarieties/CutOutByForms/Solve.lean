@@ -143,13 +143,13 @@ theorem isoMatrixCons (H : filterInProof_5) : ModelSpecCondition_6 := by
         exact lt_of_not_ge hc)
     obtain ⟨ξ, x, rfl⟩ := Finset.mem_image.1 m
     exact f4 ξ (fin.mem_toFinset.1 x) j
-  have bindEqAdd := solve c0 hNeZeroIffDistinct (Nat.cast_nonneg _) (Nat.cast_nonneg _) (by linarith) (Nat.floor_le (by linarith)) key hMap_26
+  have argumentInProof_452 := solve c0 hNeZeroIffDistinct (Nat.cast_nonneg _) (Nat.cast_nonneg _) (by linarith) (Nat.floor_le (by linarith)) key hMap_26
   obtain ⟨N, b1Impl, b2Impl⟩ := ofRealIdentity (RingEquiv.refl ℂ) p hp.1 rfl
   have hSolve := hMemOfMemNhdsWithinIdentity.E 33
   have c2 : ((E 30 (E 2 U) : ℕ) : ℝ) * U ≤ E 33 U := by
     rw [SiegelOptimalBounds.addIdentity_3]
     exact_mod_cast SiegelOptimalBounds.polynomialIdentity_2 hMemOfMemNhdsWithinIdentity (Le.mono (j := 1) (Le.mul (Le.subInProof_2 le_rfl) (Le.subInProof_2 (SiegelOptimalBounds.rBound 32 U))))
-  have c3Impl : Y ≤ (E 33 U * (d + t + 2)) ^ 2 := (hMap_26.trans (mul_le_mul_of_nonneg_right bindEqAdd (by positivity))).trans
+  have c3Impl : Y ≤ (E 33 U * (d + t + 2)) ^ 2 := (hMap_26.trans (mul_le_mul_of_nonneg_right argumentInProof_452 (by positivity))).trans
     (le_trans (le_of_eq (by ring)) (pow_le_pow_left₀ (by positivity)
       (mul_le_mul_of_nonneg_right c2 (show 0 ≤ d + t + 2 by linarith)) 2))
   refine ⟨N, (xLePow_19 hSolve logLeSubmodule ?_).trans (pow_le_pow_right₀ (by linarith) ?_), b2Impl⟩

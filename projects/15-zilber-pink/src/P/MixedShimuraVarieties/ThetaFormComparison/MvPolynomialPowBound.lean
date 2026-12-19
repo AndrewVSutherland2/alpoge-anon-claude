@@ -94,8 +94,8 @@ theorem mvPolynomialPowBound (x : SubmoduleFrameSubalgebraEmbGraphData) (γ : su
   obtain ⟨_, _⟩ := idealInProof (s := starIdentity_4 0 (s.factorialBoundIdentity 20)) (smImpl 20) le_rfl
   have : mulIdentity (starIdentity_4 0 (s.factorialBoundIdentity 20)) r 0 := ⟨le_seq_of_le s _ 20⟩
   have : CsImpl ℚ (starIdentity_4 0 (s.factorialBoundIdentity 20)) χ 0 := ⟨ofNatCond⟩
-  obtain ⟨g, existsCastSubmatrix, k, rfl, ofNatCond_2⟩ := matrixIdentity_516 (s := starIdentity_4 0 (s.factorialBoundIdentity 20)) h χ p
-  have : mulIdentity s g 2 := ⟨existsCastSubmatrix.trans (le_seq_of_le s _ _)⟩
+  obtain ⟨g, argumentInProof_466, k, rfl, ofNatCond_2⟩ := matrixIdentity_516 (s := starIdentity_4 0 (s.factorialBoundIdentity 20)) h χ p
+  have : mulIdentity s g 2 := ⟨argumentInProof_466.trans (le_seq_of_le s _ _)⟩
   have : mulIdentity (sAImpl (s.factorialBoundIdentity 22)) g 0 := ⟨le_seq_of_le s _ 22⟩
   have : mulIdentity (sAImpl (s.factorialBoundIdentity 22)) r 0 := ⟨le_seq_of_le s _ 22⟩
   have : CsImpl ℚ (sAImpl (s.factorialBoundIdentity 22)) k.χ 0 := ⟨subringMonoMatrix ofNatCond s.up⟩

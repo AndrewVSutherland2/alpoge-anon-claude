@@ -66,7 +66,7 @@ theorem subIdentityEval_2 (la : ProConditionConjugatesJetsAt) (cm : SubsemiringD
   · exact (up H B evalInProof (fun x hx => (t x hx).2) (ι := Unit) (fun _ => dvd_mul_right k j) fun _ => m).elim fun f h => ⟨_, h.1 ()⟩
   · exact (transitionMapImpl H B evalInProof t (ι := Unit) (fun _ => dvd_mul_right k j) fun _ => m).elim fun f h => ⟨_, h.1 ()⟩
   obtain ⟨η, e1, e2⟩ := up H B evalInProof (fun x hx => (t x hx).2) (fun _ => dvd_rfl) fun i => idealGt (K := K) H B dvd_rfl (finiteSingletonSubset H B i) q
-  obtain ⟨T, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10⟩ := fIffIdeal K H q s p
+  obtain ⟨T, t1, t2, t3Impl, univPiFinset, argumentInProof_482, powBoundInProof_10⟩ := fIffIdeal K H q s p
   have ballInProof : K.idealInProof_4 T k (fun y i => η i y) θ := fun i => (powBoundInProof_10 _ _ _ _ (jd i)).2 (e1 i).2
   obtain ⟨Γ, i, hΓ⟩ := adjoinLeSubmodule H fun i => (e1 i).1
   obtain ⟨a, matrixInProof_10, a1, a2⟩ := ofRealIdentity_31 K H cm subIdentity_4 t1 i fun γ m maxLeMaxRightMap => by
@@ -81,7 +81,7 @@ theorem subIdentityEval_2 (la : ProConditionConjugatesJetsAt) (cm : SubsemiringD
     exact ⟨β, b1Impl, by rw [← b2Impl t1, u4, ← matrixMatrixEq_3, mul_assoc, mul_assoc, ofRealIdentity_5 K H T subIdentity_4 (subringMatrix_11 H maxLeMaxRightMap), ← mul_assoc, ← mul_assoc, gLePow]⟩
   have ch := (H.epImpl D e subIdentity_4).2.2.1 c he
   have l1 : K.lam T ^ k = 1 := mul_right_cancel₀ (pow_ne_zero k (H.matrixIdentityEqToP D K c).1) (by
-    rw [← mul_pow, ltOfLeOfNeSubAddCancel, one_mul]
+    rw [← mul_pow, argumentInProof_482, one_mul]
     exact la D K k r θ B _ θ (fun x hx => (t x hx).2) _ d _ c ⟨s, rfl, jd⟩ ⟨rfl, rfl, evalInProof⟩)
   refine ⟨a, matrixInProof_10, by rw [← t2, a2, t3Impl], by rw [← univPiFinset, mul_assoc, mul_assoc, ch, ← mul_assoc, ← mul_assoc, a1], fun j f f' J =>
     (powBoundInProof_10 _ _ _ _ J).1 ((((H.matrixIdentityEqToP D K T).2.2.2.2.2.2.2.2.1 t1).2 _ _ _).2 ⟨t3Impl ▸ (fIff H J).2.1,
@@ -90,7 +90,7 @@ theorem subIdentityEval_2 (la : ProConditionConjugatesJetsAt) (cm : SubsemiringD
   rw [pow_mul, l1, one_pow, one_smul, ← idealIdentity_65 K H matrixInProof_10 hx, isHomogeneousEqEval_3, isHomogeneousEqEval_3, z1Impl, z2Impl]
 
 omit H B in
-theorem ballContinuousAt (cn : AutomorphicForms.BasisAevalIdentityCondition) (ofRealIdentity : ToRCondition) (matrixIdentityEqToP : LamBijectiveCondition) (epImpl : OfRealCondition) (it : DifferentiableAnalyticOnNhdCondition) (rk : ProConditionIdealCondition) (un : MatrixIsNilpotentCondition) (natDegreeEqQ : ProConditionSubmoduleCondition) (fromBlocksIdentity : ContractibleSpaceIsPreconnected) (el : IsAlgebraicSubDepCondition)
-    (la : ProConditionConjugatesJetsAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := subIdentityEval_2 ⟨cn, ofRealIdentity, matrixIdentityEqToP, epImpl, it, rk, un, natDegreeEqQ, fromBlocksIdentity, el⟩ la cm
+theorem ballContinuousAt (cn : AutomorphicForms.BasisAevalIdentityCondition) (ofRealIdentity : ToRCondition) (matrixIdentityEqToP : LamBijectiveCondition) (epImpl : OfRealCondition) (it : DifferentiableAnalyticOnNhdCondition) (rk : ProConditionIdealCondition) (un : MatrixIsNilpotentCondition) (natDegreeEqQ : ProConditionSubmoduleCondition) (argumentInProof_473 : ContractibleSpaceIsPreconnected) (el : IsAlgebraicSubDepCondition)
+    (la : ProConditionConjugatesJetsAt) (cm : SubsemiringDepMatrixCondition_4) : PlaceMaxPrimeCondition := subIdentityEval_2 ⟨cn, ofRealIdentity, matrixIdentityEqToP, epImpl, it, rk, un, natDegreeEqQ, argumentInProof_473, el⟩ la cm
 
 end PureShimura.GaloisActionOnPoints.subgroupInProof_12

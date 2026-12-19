@@ -23,13 +23,13 @@ private theorem comapBoundCellIff (n : OppositeFiltrationPair M) {ι : Type} (S 
   exact stabInProof_11 ((comapBound (S i)).2 (h i)) _
 
 private theorem stepIdentity_57 {L : Type} [CompleteRankLattice L] (z : ℕ → L2Filtration L) (w : L2Filtration L) (e : ℕ → ℝ)
-    (he : Tendsto e atTop (𝓝 0)) (isOpenMemTarget : ∀ D, ShiftClose (z D) w (e D)) (a : ℝ) :
+    (he : Tendsto e atTop (𝓝 0)) (argumentInProof_479 : ∀ D, ShiftClose (z D) w (e D)) (a : ℝ) :
     w.step a = ⨅ D, (z D).step (a - e D) := by
-  refine le_antisymm (le_iInf fun D => (isOpenMemTarget D).2 a) ?_
+  refine le_antisymm (le_iInf fun D => (argumentInProof_479 D).2 a) ?_
   rw [w.left a]
   refine le_iInf₂ fun b hb => ?_
   obtain ⟨D, hD⟩ := (he.eventually (gt_mem_nhds (half_pos (sub_pos.2 (Set.mem_Iio.1 hb))))).exists
-  refine (iInf_le _ D).trans (((isOpenMemTarget D).1 (a - e D)).trans (w.anti ?_))
+  refine (iInf_le _ D).trans (((argumentInProof_479 D).1 (a - e D)).trans (w.anti ?_))
   linarith
 
 private theorem limEventuallyAtTop {p : ℕ} (hp : 1 < p) (n : OppositeFiltrationPair M) {z : ℕ → M.F} {w : M.F}
@@ -39,10 +39,10 @@ private theorem limEventuallyAtTop {p : ℕ} (hp : 1 < p) (n : OppositeFiltratio
   have pos : (1 : ℝ) < p := by exact_mod_cast hp
   have he : Tendsto (fun D : ℕ => |c| / (p : ℝ) ^ (D + D₀)) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop ((tendsto_pow_atTop_atTop_of_one_lt pos).comp (tendsto_add_atTop_nat D₀))
-  have isOpenMemTarget : ∀ D, ShiftClose (z (D + D₀)) w (|c| / (p : ℝ) ^ (D + D₀)) := fun D =>
+  have argumentInProof_479 : ∀ D, ShiftClose (z (D + D₀)) w (|c| / (p : ℝ) ^ (D + D₀)) := fun D =>
     (hFactorialIdentity _ (Nat.le_add_left D₀ D)).mono (div_le_div_of_nonneg_right (le_abs_self c) (by positivity))
   intro a
-  rw [stepIdentity_57 (fun D => z (D + D₀)) w _ he isOpenMemTarget a]
+  rw [stepIdentity_57 (fun D => z (D + D₀)) w _ he argumentInProof_479 a]
   exact comapBoundCellIff n _ fun D => hz (D + D₀) _
 
 theorem limOut : PrimeSubfieldCondition_15 := by

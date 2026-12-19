@@ -118,7 +118,7 @@ theorem intermediateFieldInProof.aevalEqU {t θ N} (polynomialMvPolynomial : int
   have := Subalgebra.mem_map.2 ⟨_, (polynomialMvPolynomial.2.2 m h0).1, (rfl : (Rat.castHom F).mapMatrix.toRatAlgHom _ = _)⟩
   rwa [AlgHom.map_adjoin, Set.image_singleton, map_pow] at this
 
-theorem oneBound (grp : AddSubgroupMatrixCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) (red : SubmoduleIsHomogeneousCondition) (rat : MvPolynomialAnalyticOnNhdCondition) (logPos_2 : CardNcardCondition_2) (selGrp_3 : IntermediateFieldMatrixCondition) (keep : LieCondition_2) (evalEqSum : CoreConditionSpanInsertCondition) (logLeNatAbs : PrimeLieCondition) (finiteDimensionalLeN : CharZeroCondition_8)
+theorem oneBound (grp : AddSubgroupMatrixCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) (red : SubmoduleIsHomogeneousCondition) (rat : MvPolynomialAnalyticOnNhdCondition) (logPos_2 : CardNcardCondition_2) (selGrp_3 : IntermediateFieldMatrixCondition) (keep : LieCondition_2) (evalEqSum : CoreConditionSpanInsertCondition) (argumentInProof_481 : PrimeLieCondition) (finiteDimensionalLeN : CharZeroCondition_8)
     (subalgebraInProof_271 : SpecialPointFrobenius.DetMatrixCondition_2) : OfFunCondition_2 := fun D C g selImpl => by
   obtain ⟨cG, hG, grp⟩ := grp D C g selImpl
   obtain ⟨spanBoundSubmodule, hI, withLpEqStar⟩ := withLpEqStar D C g selImpl
@@ -137,7 +137,7 @@ theorem oneBound (grp : AddSubgroupMatrixCondition) (withLpEqStar : SubsemiringD
   have hBsInProof := bs.2.2.2.1
   have u0 : (killingMatrix D.L ℚ).det ≠ 0 := detNeZero D.mem
   have lq : ∀ M, ∀ k ∈ existsSingle D p M, rulesImpl ‖(q.1.1 : ℚ_[q.1.1])‖ (evalIdentity_26 q k - 1) → ∃ a, ad D.L _ a ∈ Algebra.adjoin ℚ_[q.1.1] {evalIdentity_26 q k} ∧
-      ∀ z, ad D.L _ a *ᵥ z = 0 ↔ evalIdentity_26 q k *ᵥ z = z := fun M k m a => logLeNatAbs D _ _ h2 (lieEvalIdentity (arrGtSubring k m.1).1 q) fun i j => ⟨a i j, by
+      ∀ z, ad D.L _ a *ᵥ z = 0 ↔ evalIdentity_26 q k *ᵥ z = z := fun M k m a => argumentInProof_481 D _ _ h2 (lieEvalIdentity (arrGtSubring k m.1).1 q) fun i j => ⟨a i j, by
     rw [inv_eq_right_inv (B := evalIdentity_26 q k⁻¹) (by rw [← map_mul, K.mulEqOne_4 p3Impl m.1, map_one])]
     exact iffMatrixMatrix.1 m.2.2 q i j⟩
   have matrixInProof_58 : ∀ M, ∀ k ∈ existsSingle D p M, rulesImpl ‖(M : ℚ_[q.1.1])‖ (evalIdentity_26 q k - 1) := fun M k m => by

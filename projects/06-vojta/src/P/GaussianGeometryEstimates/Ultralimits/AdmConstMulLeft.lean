@@ -187,14 +187,14 @@ theorem InlCondition.smul (h : S.InlCondition y x) (t : ℝ≥0) : ∃ y', S.Inl
     (∀ i, dist (y' i) (t • y i) ≤ 2) ∧
     ∀ i ρ, BinaryForms.IsIntegerStepWithin (y i) ρ → BinaryForms.IsIntegerStepWithin (y' i) (⌈(t : ℝ) * ρ⌉₊ + 1) := by
   obtain ⟨adm, b, rfl⟩ := h
-  choose y' fin hD isOpenMemTarget lab using fun i => existsAlgebraMapRange S.d (adm.fin i) t
+  choose y' fin hD argumentInProof_479 lab using fun i => existsAlgebraMapRange S.d (adm.fin i) t
   obtain ⟨ρ, hy, hρ⟩ := adm.range
   have e : Tendsto (fun i => dist (t • y i) (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 0) :=
-    tendstoGtDist_6 (.of_forall fun i => (dist_comm _ _).trans_le (isOpenMemTarget i))
+    tendstoGtDist_6 (.of_forall fun i => (dist_comm _ _).trans_le (argumentInProof_479 i))
   have hMulVecLinIdentity : S.IntegralIdentityLogCondition y' :=
     ⟨fin, ⟨_, fun i => lab i _ (hy i), addEqFilter (fun i => by positivity) (hρ.const_mul_left t) 1⟩,
       filterIdentity_32 (by simpa only [L2Filtration.mulIdentity_2] using adm.mean.const_mul_left t) e, IntegralIdentityLogCondition.filterIdentity_10 adm fin hD⟩
-  exact ⟨y', submoduleInProof_22.rep (separationQuotientUltrafilter.distTendstoNhdsUnique t ⟨y, b⟩) hMulVecLinIdentity e, IntegralIdentityLogCondition.heightLogHeight adm hMulVecLinIdentity hD, isOpenMemTarget, lab⟩
+  exact ⟨y', submoduleInProof_22.rep (separationQuotientUltrafilter.distTendstoNhdsUnique t ⟨y, b⟩) hMulVecLinIdentity e, IntegralIdentityLogCondition.heightLogHeight adm hMulVecLinIdentity hD, argumentInProof_479, lab⟩
 theorem InlCondition.valuationStrictBound (h : S.InlCondition y x) (g : RenamingSeq) :
     S.InlCondition (fun i => g i • y i) (S.filterInProof_13 g x) ∧ S.ht (fun i => g i • y i) = S.ht y := by
   obtain ⟨adm, b, rfl⟩ := h
@@ -209,17 +209,17 @@ theorem InlCondition.inlConditionLeDist (h : S.InlCondition y x) (a : ℝ≥0) :
     ∀ i, BinaryForms.IsIntegerStepWithin (y' i) ⌈((2 * a : ℝ≥0) : ℝ) * S.lam i⌉₊ := by
   obtain ⟨adm, b, rfl⟩ := h
   obtain ⟨ρ, hy, -⟩ := adm.range
-  choose y' fin hD isOpenMemTarget lab using fun i => distBound_29 S.d (adm.fin i) (hy i) (a * S.lam i)
+  choose y' fin hD argumentInProof_479 lab using fun i => distBound_29 S.d (adm.fin i) (hy i) (a * S.lam i)
   have lab' : ∀ i, BinaryForms.IsIntegerStepWithin (y' i) ⌈((2 * a : ℝ≥0) : ℝ) * S.lam i⌉₊ := fun i => by
     simpa only [NNReal.coe_mul, NNReal.coe_ofNat, NNReal.coe_natCast, mul_assoc] using lab i
   have hD' : ∀ i, S.d.D (y' i) ≤ 1 * S.d.D (y i) := fun i => (hD i).trans_eq (one_mul _).symm
   have e : Tendsto (fun i => dist ((y i).truncate (a * S.lam i)).shiftByNegFirstMoment (y' i) / S.lam i) (R.U : Filter ℕ) (𝓝 0) :=
-    tendstoGtDist_6 (.of_forall fun i => (dist_comm _ _).trans_le (isOpenMemTarget i))
+    tendstoGtDist_6 (.of_forall fun i => (dist_comm _ _).trans_le (argumentInProof_479 i))
   have hMulVecLinIdentity : S.IntegralIdentityLogCondition y' :=
     ⟨fin, ⟨_, lab', addEqFilter (fun i => by positivity) ((lamEqFilter S).const_mul_left _) 0⟩,
       filterIdentity_32 (by simpa only [L2Filtration.valueEqZero_13 (matrixIdentity_7 S.A)] using isLittleO_zero _ _) e,
       IntegralIdentityLogCondition.filterIdentity_10 adm fin hD'⟩
-  refine ⟨y', ?_, one_mul (S.ht y) ▸ IntegralIdentityLogCondition.heightLogHeight adm hMulVecLinIdentity hD', fun i => (isOpenMemTarget i).trans (by norm_num), lab'⟩
+  refine ⟨y', ?_, one_mul (S.ht y) ▸ IntegralIdentityLogCondition.heightLogHeight adm hMulVecLinIdentity hD', fun i => (argumentInProof_479 i).trans (by norm_num), lab'⟩
   rw [S.filterIdentity_20 a ⟨y, b⟩]
   exact submoduleInProof_22.rep _ hMulVecLinIdentity e
 

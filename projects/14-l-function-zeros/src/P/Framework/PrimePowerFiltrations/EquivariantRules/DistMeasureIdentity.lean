@@ -109,7 +109,7 @@ theorem grpOverLeAdd (u : ℕ → X) (N : ℕ) : (N + 1) * radius (grpOver u N) 
   · rw [← z, mul_zero]; exact valueNonneg _
   · nlinarith
 
-theorem grpOverLeDist {ξ : X} {P N : ℕ → X} (topInProof : ∀ i, N i ⊞₂ P i = 0)
+theorem grpOverLeDist {ξ : X} {P N : ℕ → X} (argumentInProof_516 : ∀ i, N i ⊞₂ P i = 0)
     (hξ : ∀ i, conePairing ξ (N i) = 0 ∧ conePairing ξ (P i) = 0)
     (hN : ∀ i i', i' ≠ i → conePairing (N i') (N i) = 0 ∧ conePairing (N i') (P i) = 0) {C : ℝ}
     (hC : ∀ i, radius (N i) ^ 2 = C) (n : ℕ) :
@@ -125,13 +125,13 @@ theorem grpOverLeDist {ξ : X} {P N : ℕ → X} (topInProof : ∀ i, N i ⊞₂
     | zero => simp [partialBoxSum]
     | succ m ih =>
       obtain ⟨o, a, b⟩ := ih
-      have q := matrixIdentity_654 (topInProof m) (o m le_rfl) (hξ m)
+      have q := matrixIdentity_654 (argumentInProof_516 m) (o m le_rfl) (hξ m)
       have e : partialBoxSum w (m + 1) = partialBoxSum w m ⊞₂ ξ ⊞₂ N m := by
-        rw [partialBoxSum, hw, RadialMetricAction.ConePairingsCancelAt.elimInProof (topInProof m) (par (o m le_rfl)) (par (hξ m))]
+        rw [partialBoxSum, hw, RadialMetricAction.ConePairingsCancelAt.elimInProof (argumentInProof_516 m) (par (o m le_rfl)) (par (hξ m))]
       refine ⟨fun i hi => ?_, ?_⟩
       · rw [e]
-        exact matrixIdentity_654 (topInProof i) (matrixIdentity_654 (topInProof i) (o i (by omega)) (hξ i)) (hN i m (by omega))
-      rw [e, RadialMetricAction.ConePairingsCancelAt.matrixBound (topInProof m) (par q) (par (hξ m)), matrixIdentity_31, (hξ m).1, powEqMatrix,
+        exact matrixIdentity_654 (argumentInProof_516 i) (matrixIdentity_654 (argumentInProof_516 i) (o i (by omega)) (hξ i)) (hN i m (by omega))
+      rw [e, RadialMetricAction.ConePairingsCancelAt.matrixBound (argumentInProof_516 m) (par q) (par (hξ m)), matrixIdentity_31, (hξ m).1, powEqMatrix,
         powEqMatrix, q.1, hC, matrixIdentity _ ξ, a, b]
       push_cast
       constructor <;> ring

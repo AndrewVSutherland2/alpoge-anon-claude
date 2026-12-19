@@ -121,8 +121,8 @@ theorem sMemEval {U V : CoeffConstantZeroCondition D.n} (sqrtInProof : D.SubSubm
 
 theorem colLeSpan : ContainsSpecialLinearCardCondition := by
   intro D
-  refine ⟨((killingMatrix D.L ℤ).det.natAbs + 3) * D.n, fun U V y N sqrtInProof oLeToSubring le id pf totalDegreeIffEval => ?_⟩
-  obtain ⟨v, idealSpan⟩ := AdelicGaloisAction.existsSingleMatrixIff totalDegreeIffEval
+  refine ⟨((killingMatrix D.L ℤ).det.natAbs + 3) * D.n, fun U V y N sqrtInProof oLeToSubring le id pf argumentInProof_518 => ?_⟩
+  obtain ⟨v, idealSpan⟩ := AdelicGaloisAction.existsSingleMatrixIff argumentInProof_518
   obtain ⟨M, w, finrankEqSubmodule⟩ := existsCastEqZeroSubmoduleMembership oLeToSubring
   have M0 : (M : ℝ) ≠ 0 := (AdelicGaloisAction.LeAddOneMapMonoTheory.valuationBound_7 finrankEqSubmodule).ne'
   have E : diagonalFMembership D (submoduleInProof_2 U) N (cardIdentity_2 v) := ⟨AdelicGaloisAction.LeAddOneMapMonoTheory.valuationEqOne_3 idealSpan, fun a _ m => AdelicGaloisAction.LeAddOneMapMonoTheory.subInProof_7 idealSpan a m, wEqZero_2 sqrtInProof⟩
@@ -179,7 +179,7 @@ theorem colLeSpan : ContainsSpecialLinearCardCondition := by
           ← Pi.single_smul, smul_eq_mul]
       · rw [← Int.cast_abs, ← Nat.cast_natAbs]
         exact (by exact_mod_cast Nat.lt_two_pow_self.le : _ ≤ (2 : ℝ) ^ d.natAbs).trans (by gcongr)
-  have ltOfLeOfNeSubAddCancel : ∀ k c, cardIdentity_2 T ^ k *ᵥ c = 0 → p *ᵥ c = 0 := fun k => by
+  have argumentInProof_482 : ∀ k c, cardIdentity_2 T ^ k *ᵥ c = 0 → p *ᵥ c = 0 := fun k => by
     induction k with
     | zero => exact fun c e => by rw [← one_mulVec c, ← pow_zero (cardIdentity_2 T), e, mulVec_zero]
     | succ k ih => exact fun c e => t2 c (by rw [← t1, ← mulVec_mulVec, ih _ (by rw [mulVec_mulVec, ← pow_succ, e])])
@@ -189,7 +189,7 @@ theorem colLeSpan : ContainsSpecialLinearCardCondition := by
   · rw [mulIdentity_7, map_mul, ← t1, mul_assoc, ← mulVec_mulVec]
     exact P.mem _
   · have e := P.killingFormEqZero (isAdicCompleteIdeal (zeroLocusGt (((N' : ℤ) • (1 : FlipCondition D.n ℤ) - T * S) *ᵥ a))) _ (submoduleMembership m)
-    rw [ltOfLeOfNeSubAddCancel k _ (by rw [mulIdentity_7, mulVec_mulVec, ← map_pow, ← map_mul, n2Impl, map_zero, zero_mulVec]), zero_dotProduct, one_mul,
+    rw [argumentInProof_482 k _ (by rw [mulIdentity_7, mulVec_mulVec, ← map_pow, ← map_mul, n2Impl, map_zero, zero_mulVec]), zero_dotProduct, one_mul,
       TorCondition.mulVecDotProductEq_3, sub_mulVec, smul_mulVec, one_mulVec] at e
     exact (congrArg (· ⬝ᵥ _) (funext fun i => by simp [zeroLocusGt])).trans (Rat.cast_eq_zero.1 e.symm)
 

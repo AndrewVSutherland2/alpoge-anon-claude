@@ -17,21 +17,21 @@ open AbcStatement
 
 theorem constantTuple_3 : ArithmeticCondition_64 := MvPolynomialEvalCondition_2.maxCard cardIdentityDepHne ConstantTuple.constantSizeCInProof_3 blockSizeInProof
 
-variable (mvPolynomialDistinct : LiftCountCondition_2) (model : SideConditionFramesCondition)
-include mvPolynomialDistinct model
+variable (argumentInProof_488 : LiftCountCondition_2) (model : SideConditionFramesCondition)
+include argumentInProof_488 model
 
-theorem univInProof_20 : MatrixDetNumberFieldCondition Set.univ := maxField mvPolynomialDistinct UniformlyEncardCondition.logInProof_28 model MvPolynomialPolynomialRootClsData.unfoldHunitFiniteGenerator constantTuple_3
+theorem univInProof_20 : MatrixDetNumberFieldCondition Set.univ := maxField argumentInProof_488 UniformlyEncardCondition.logInProof_28 model MvPolynomialPolynomialRootClsData.unfoldHunitFiniteGenerator constantTuple_3
 
 theorem taylorExpansion_5 : PairCondition_4 :=
-  dualContraction_2 constantTuple_3 DerivationCharZeroTheory.dualCondition DerivationCharZeroTheory.arithmeticInProof_78 (fun _ => univInProof_20 mvPolynomialDistinct model) CharZeroCondition.dualContractionCoordinateCompare
+  dualContraction_2 constantTuple_3 DerivationCharZeroTheory.dualCondition DerivationCharZeroTheory.arithmeticInProof_78 (fun _ => univInProof_20 argumentInProof_488 model) CharZeroCondition.dualContractionCoordinateCompare
     PairForm.hGGHcard_3
 
-theorem taylorExpansion_4 : PairCondition_2 := pairCondition_4 (taylorExpansion_5 mvPolynomialDistinct model)
+theorem taylorExpansion_4 : PairCondition_2 := pairCondition_4 (taylorExpansion_5 argumentInProof_488 model)
 
-theorem taylorExpansion : IsCMConditionCurvesCondition := succTranscendentalMap (taylorExpansion_4 mvPolynomialDistinct model)
+theorem taylorExpansion : IsCMConditionCurvesCondition := succTranscendentalMap (taylorExpansion_4 argumentInProof_488 model)
 
-theorem taylorExpansion_6 : MvPolynomialIsHomogeneousCondition_15 := arithmeticHqHpqMap (taylorExpansion_4 mvPolynomialDistinct model)
+theorem taylorExpansion_6 : MvPolynomialIsHomogeneousCondition_15 := arithmeticHqHpqMap (taylorExpansion_4 argumentInProof_488 model)
 
-theorem taylorExpansion_3 : NumberFieldMvPolynomialCondition_32 := PairForm.gluePointsHqHpq (taylorExpansion mvPolynomialDistinct model)
+theorem taylorExpansion_3 : NumberFieldMvPolynomialCondition_32 := PairForm.gluePointsHqHpq (taylorExpansion argumentInProof_488 model)
 
 end Arithmetic.V

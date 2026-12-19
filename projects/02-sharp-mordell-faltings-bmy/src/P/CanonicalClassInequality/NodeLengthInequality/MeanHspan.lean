@@ -11,7 +11,7 @@ open scoped NNReal Classical
 
 theorem meanHspan : ArithmeticConditionCondition_34 := by
   intro k prodEqZero L Ω _ _ _ t hB r ν P a hν ha
-  have aevalEqZero := k.meanInProof hB
+  have argumentInProof_447 := k.meanInProof hB
   obtain ⟨N, r', e, hspanImpl, logHeightLeNum, -⟩ := hν.2
   obtain ⟨k₀, hk⟩ := prodEqZero.redInProof_6 L Ω t hB (Fin (r + 1) → Ω) ν ⊤ hν
   obtain ⟨A, hA⟩ := hk k₀ le_rfl
@@ -19,9 +19,9 @@ theorem meanHspan : ArithmeticConditionCondition_34 := by
     (Submodule.mem_span_range_iff_exists_fun Ω).1 (hspanImpl ▸ Submodule.mem_top)
   choose co hcoImpl using hcoImpl
   obtain ⟨N', hNN', hN'⟩ : ∃ N' : GenElimCondition L t, N.1 ≤ N'.1 ∧ ∀ v ∈ A ∪ P, ∀ i, co v i ∈ N'.1 := by
-    obtain ⟨N', h1, h2, -⟩ := aevalEqZero.level N ((A ∪ P).biUnion fun v => Finset.univ.image (co v))
+    obtain ⟨N', h1, h2, -⟩ := argumentInProof_447.level N ((A ∪ P).biUnion fun v => Finset.univ.image (co v))
     exact ⟨N', h1, fun v hvImpl i => h2 _ (Finset.mem_biUnion.2 ⟨v, hvImpl, Finset.mem_image_of_mem _ (Finset.mem_univ i)⟩)⟩
-  obtain ⟨s, hs⟩ := aevalEqZero.finite N' (fun b => b.1 a = 1) ⟨a, ha, fun b hb => hb⟩
+  obtain ⟨s, hs⟩ := argumentInProof_447.finite N' (fun b => b.1 a = 1) ⟨a, ha, fun b hb => hb⟩
   obtain ⟨b₀⟩ := k.algebraMapIff_4 hB
   have ht0Impl : t ≠ 0 := hB.trans.ne_zero
   let τ : FieldPointAbsoluteValueStrictData L t → Ω := fun b => if b.1 t ≤ 1 then 1 else t ^ k₀
@@ -96,7 +96,7 @@ theorem meanHspan : ArithmeticConditionCondition_34 := by
   rw [hMatrixIdentity_4] at hvImpl
   obtain ⟨d, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun Ω).1 hvImpl
   obtain ⟨b, hbs, hValuationIff⟩ := (hs b').resolve_left hb'
-  obtain ⟨γ, hγ⟩ := aevalEqZero.conj N' b b' fun x hx => (hValuationIff x hx).symm
+  obtain ⟨γ, hγ⟩ := argumentInProof_447.conj N' b b' fun x hx => (hValuationIff x hx).symm
   have hfix : ∀ x ∈ N'.1, γ x = x := fun x hx => γ.commutes ⟨x, hx⟩
   have homogeneousComponentMemMove := logHeightLeNum (finitePlaceLeInfinitePlace hNN' γ) b b' fun x => by rw [arithmeticEq]; exact hγ x
   choose η hNBound_9 lamInProof_91 using hη

@@ -23,8 +23,8 @@ theorem isSymmInProof_3 {U : Sub r} (h : ∀ S ∈ U, S.IsSymm) {S : Pt r} (m : 
   | smul c x _ a => exact a.smul c
 theorem spanIdentity_13 : SubringIsHomogeneousOneData (0 : matrixSymplecticGroup g ℚ) := by simp [SubringIsHomogeneousOneData]
 def subMemSubmodule (S : Pt r) (o : Ox r) : ℂ := (fun j => (inlIdentity o j : ℂ)) ⬝ᵥ S *ᵥ (fun j => (inlIdentity o j : ℂ)) / 2
-theorem finsuppSupportedIUnionNe {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
-    co M T ≠ 0 := fun e => let ⟨c, hc⟩ := (submoduleInProof_8.off T h).2 none; hc (congrFun e _)
+theorem finsuppSupportedIUnionNe {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) {T : Pt (g + r)} (h : T ∈ upperLeftSiegelDomain g r) :
+    co M T ≠ 0 := fun e => let ⟨c, hc⟩ := (argumentInProof_510.off T h).2 none; hc (congrFun e _)
 theorem analyticAtGtMatrix (b1Impl : B1Impl) {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {Φ : E → Pt (g + r)} {w : E}
     (h : ∀ i j, AnalyticAt ℂ (fun w => Φ w i j) w) (m : Φ w ∈ upperLeftSiegelDomain g r) (M : ℕ) (k : elimAddCases g r M) :
     AnalyticAt ℂ (fun w => co M (Φ w) k) w :=
@@ -106,10 +106,10 @@ theorem idealMembership : ∃ 𝔯 : Lie (g + r), ∀ T ∈ upperLeftSiegelDomai
     rw [e0, z] at b2Impl
     omega
 
-theorem idealMembershipNeIff (k : ConjData) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl) (cjImpl : SubIsSymmCondition) (gc : MvPolynomialCondition) : DifferentiableOnBallCondition_3 := by
+theorem idealMembershipNeIff (k : ConjData) (b1Impl : B1Impl) (argumentInProof_510 : MBImpl) (cjImpl : SubIsSymmCondition) (gc : MvPolynomialCondition) : DifferentiableOnBallCondition_3 := by
   intro g r M c 𝒯 hg T hT
   obtain ⟨𝔯, primeInProof_35⟩ := idealMembership G l (g := g) (r := r)
-  have x0 := finsuppSupportedIUnionNe (submoduleInProof_8 g r M c 𝒯 hg) hT
+  have x0 := finsuppSupportedIUnionNe (argumentInProof_510 g r M c 𝒯 hg) hT
   obtain ⟨c₀, hc⟩ := Function.ne_iff.1 x0
   have toXInProof := countableDetIdentity F.AlgebraicNumbersImpl (spanBound M (rankLeMinpoly T))
   obtain ⟨j, hj⟩ := ((k.hRK _ _ (detIdentity_2 F.AlgebraicNumbersImpl (spanBound M (rankLeMinpoly T))) _ _ x0 x0).1 c₀ hc _).1 le_rfl
@@ -145,7 +145,7 @@ theorem idealMembershipNeIff (k : ConjData) (b1Impl : B1Impl) (submoduleInProof_
     exact ⟨_, ⟨_, ⟨x, m, by dsimp only; omega⟩, rfl⟩, x, m, funext fun i => by
       rw [← hσ, map_div₀]; exact invNeZeroDivEqInvMul_2 par _ _⟩
 
-theorem detMatrixInj_2 (k : ConjData) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl) (aevalLeMul : DifferentiableOnBallCondition_3) : ValuationConditionLieCondition := by
+theorem detMatrixInj_2 (k : ConjData) (b1Impl : B1Impl) (argumentInProof_510 : MBImpl) (aevalLeMul : DifferentiableOnBallCondition_3) : ValuationConditionLieCondition := by
   intro g r M c 𝒯 hg 𝔥 T a
   obtain ⟨v₀, s₀, subIsSymm, hw⟩ := (l.extInProof_23 g r T a.1).1
   obtain ⟨m₁, -, mul⟩ := (l.extInProof_9 g r T a.1).2.2.2 _ (mulMembership_2 l v₀ subIsSymm)
@@ -214,6 +214,6 @@ theorem detMatrixInj_2 (k : ConjData) (b1Impl : B1Impl) (submoduleInProof_8 : MB
     simp
   intro c₀ i
   rw [addIdentity_49, (distBoundEqMul_2 l b1Impl hMaxEqLeTrans subalgebraInProof_77).2, (distBoundEqMul_2 l b1Impl hMaxEqLeTrans subalgebraInProof_77).2, mul_div_mul_comm]
-  exact mul_mem (div_mem (hc _) (hc _)) ((iffDivZeroZeroMem k.hRK (finsuppSupportedIUnionNe (submoduleInProof_8 g r M c 𝒯 hg) hMaxEqLeTrans)).1 (by omega) _ _)
+  exact mul_mem (div_mem (hc _) (hc _)) ((iffDivZeroZeroMem k.hRK (finsuppSupportedIUnionNe (argumentInProof_510 g r M c 𝒯 hg) hMaxEqLeTrans)).1 (by omega) _ _)
 
 end OptimalSubvarieties.C

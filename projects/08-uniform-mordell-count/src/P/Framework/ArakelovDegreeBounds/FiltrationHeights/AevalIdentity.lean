@@ -138,10 +138,10 @@ theorem finitePlaceEqFinrank {m : ℝ} (sectionsInProof_2 : d.rationalMapDegreeD
   have e₄ := mul_le_mul_of_nonneg_left (schemeSettingLePow (z := E.z 3) (R := R₁)) Υ
   have e₅ := mul_le_mul_of_nonneg_left
     (show (R₁ - (E.z 3).firstMoment) * (R₁ - 1 - (E.z 3).firstMoment) ≤ 4 * R₁ ^ 2 by nlinarith) Υ
-  have dEqAdd : (E.sumR : ℝ) = 3 * R₀ + R₁ := by exact_mod_cast h.dEqAdd
+  have argumentInProof_457 : (E.sumR : ℝ) = 3 * R₀ + R₁ := by exact_mod_cast h.dEqAdd
   rw [Fin.sum_univ_four]
   push_cast at real
-  rw [dEqAdd] at real e₃ ⊢
+  rw [argumentInProof_457] at real e₃ ⊢
   linarith
 
 end SubIffFamCondition

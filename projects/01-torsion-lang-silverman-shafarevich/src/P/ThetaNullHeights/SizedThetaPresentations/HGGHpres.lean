@@ -19,9 +19,9 @@ theorem addBound_712 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (g M : ℕ) : a
   exact (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 _)
 
 theorem hstInProof {𝒞 : Cone} {s s' : ℕ} (hs : s ≤ s') (h : 𝒞.CardEqnCondition s) : 𝒞.CardEqnCondition s' := by
-  obtain ⟨rangeEqTop, q, hI, hc, submoduleSpanInProof_54, hq, hθ, hη, hΦ, hA, hwt, hk, hW, hΔ, hConeMemRange⟩ := h
+  obtain ⟨argumentInProof_499, q, hI, hc, submoduleSpanInProof_54, hq, hθ, hη, hΦ, hA, hwt, hk, hW, hΔ, hConeMemRange⟩ := h
   have hz : ((s : ℤ)) ≤ s' := by exact_mod_cast hs
-  refine ⟨rangeEqTop, q, hI, hc.trans hs, fun G hG => ⟨(submoduleSpanInProof_54 G hG).1.trans hs, fun a => ((submoduleSpanInProof_54 G hG).2 a).trans hz⟩,
+  refine ⟨argumentInProof_499, q, hI, hc.trans hs, fun G hG => ⟨(submoduleSpanInProof_54 G hG).1.trans hs, fun a => ((submoduleSpanInProof_54 G hG).2 a).trans hz⟩,
     fun y => ⟨(hq y).1, (hq y).2.1, (hq y).2.2.1.trans hs, fun k => ⟨((hq y).2.2.2 k).1.trans hs,
       fun a => (((hq y).2.2.2 k).2 a).trans hz⟩⟩, hθ.trans hs, hη.trans hs, hΦ.trans hs, hA.trans hs,
     fun y => (hwt y).trans hs, hk.trans hs, fun f => ⟨(hW f).1.trans hs, fun a => ((hW f).2 a).trans hz⟩,

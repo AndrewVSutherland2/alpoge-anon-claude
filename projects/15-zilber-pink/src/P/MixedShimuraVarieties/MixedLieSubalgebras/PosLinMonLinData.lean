@@ -131,13 +131,13 @@ theorem existsBall_2 {z : ℂ → B₂.P (r + r)} (u : MetricBallCondition z) {s
     u.2.2.2.imp fun t m => ⟨m.1, fun v => m.2 (by rw [hPrimrecGtZip t m.1, v, hPrimrecGtZip 0 z0])⟩⟩, eventuallyMem, fun t m => ⟨hPrimrecGtZip t m, d3 t m⟩,
     fun n v j => (v (φ' ∘ j)).imp fun P o => ⟨o.1, fun t m => (congrArg (eval · P) (funext fun i => (k t m (j i)).2)).trans (o.2 t m)⟩⟩
 include l1 subIsSymm
-theorem twoOffGt (y₀ : SubgroupZModSpanIdentityDerivation) (two : MeasurableSpaceMeasureCondition) (submoduleInProof_8 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) (hb : B.D.Base M θ finiteSet) (h : ∀ (β : Type) [Fintype β] δ ε, 0 < ε →
+theorem twoOffGt (y₀ : SubgroupZModSpanIdentityDerivation) (two : MeasurableSpaceMeasureCondition) (argumentInProof_510 : OptimalSubvarieties.OffMonoBaseVarTData g r M 𝒯) (hb : B.D.Base M θ finiteSet) (h : ∀ (β : Type) [Fintype β] δ ε, 0 < ε →
       MvPolynomialTotalDegreeCondition (intermediateFieldIdentity (blockProductFamily (OptimalSubvarieties.co M)) (AdelicGaloisAction.intermediateFieldIdentity e θ θ)) β δ ε {z | ∃ s p : B.P r, mvPowerSeries PP c s ∧ mvPowerSeries PP c p ∧ z = jjImpl e s p}) :
     PosLinMonLinData (intermediateFieldIdentity (OptimalSubvarieties.co M) θ) 𝔲 PP c fun (s : {s : B.P r // mvPowerSeries PP c s}) => SubmoduleSubmoduleLieCondition_3 e 𝔲 s.1 := fun f ε hf hε => by
   classical
   obtain ⟨E₂, e₂, q₂⟩ := y₀.pd B.E B.E
-  obtain ⟨mapDomainEqDegree, -⟩ := two g r B B B₂ e E₂ e₂ q q₂
-  obtain ⟨β, _, δ, k⟩ := aevalNeEval a q (fun T h => let ⟨i, u⟩ := (submoduleInProof_8.off T h).2 none; Function.ne_iff.2 ⟨_, u⟩) submoduleInProof_8.sep hb hf
+  obtain ⟨argumentInProof_483, -⟩ := two g r B B B₂ e E₂ e₂ q q₂
+  obtain ⟨β, _, δ, k⟩ := aevalNeEval a q (fun T h => let ⟨i, u⟩ := (argumentInProof_510.off T h).2 none; Function.ne_iff.2 ⟨_, u⟩) argumentInProof_510.sep hb hf
   refine (h β δ ε hε).imp fun C h ⟨s, hs⟩ _ N F submoduleMatrix hF hc => ?_
   obtain ⟨f₂, f1, f2, f3Impl⟩ := k s hs.zModIff
   choose! l b1Impl b2Impl b3Impl using fun p m => (hF p m).2.2.2
@@ -154,7 +154,7 @@ theorem twoOffGt (y₀ : SubgroupZModSpanIdentityDerivation) (two : MeasurableSp
   have ad := (((L _ _).1 (b1Impl p' m')).2 _).1 u
   obtain ⟨n2Impl, toNNRealSubmodule⟩ := (L _ _).1 ad
   obtain ⟨v3, gLePow⟩ := submoduleSubmoduleIdentity_4 a v (((l1 g r B).2 _ _).1 ((l1 g r B).1 𝔲 subIsSymm _ (hF _ m).1.zModIff).1).1
-  obtain ⟨⟨k₂, k1Impl, k2Impl, -⟩, k₃, k3, k4, k5⟩ := And.intro (mapDomainEqDegree s hs.zModIff k _ v) (mapDomainEqDegree s hs.zModIff _ _ v3)
+  obtain ⟨⟨k₂, k1Impl, k2Impl, -⟩, k₃, k3, k4, k5⟩ := And.intro (argumentInProof_483 s hs.zModIff k _ v) (argumentInProof_483 s hs.zModIff _ _ v3)
   obtain ⟨v1, v2⟩ := submoduleSubmoduleIdentity_4 a k1Impl n2Impl
   refine tendstoBound_5 (powBoundInProof_2 _ (wittVector k₂ k1Impl fun t o => k2Impl.ge ⟨_, w t o, (x2Impl t o).1.symm⟩)) (Nat.add_le_add_left ((minpolyIdentityBound_4 l1 v1 k3 ?_).trans k5.le) 1)
   rw [v2, k2Impl, k4, gLePow, ← slice_eq_of_mem_of_dim_le a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' _ (hF _ m).1.zModIff ad) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]

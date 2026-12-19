@@ -50,7 +50,7 @@ theorem stepIdentity_36 [l.NeBot] {G : ℝ → ℝ} (cont : Continuous G)
     le_of_tendsto_of_tendsto' tendsto_const_nhds
       (by simpa using (lim c).add (tendstoGtRel_4 hm h hcd).2)
       fun i => relBound_90 _ _
-  have totalDegreeIffEval : ∀ c d, c < d → G d ≤ val (y.step c) := fun c d hcd =>
+  have argumentInProof_518 : ∀ c d, c < d → G d ≤ val (y.step c) := fun c d hcd =>
     le_of_tendsto_of_tendsto' (lim d)
       (by simpa using tendsto_const_nhds.add (tendstoGtRel_4 hm h hcd).1)
       fun i => relBound_90 _ _
@@ -58,17 +58,17 @@ theorem stepIdentity_36 [l.NeBot] {G : ℝ → ℝ} (cont : Continuous G)
   · exact ge_of_tendsto (cont.tendsto b |>.mono_left nhdsWithin_le_nhds)
       (eventually_nhdsWithin_of_forall (s := Iio b) fun c hc => up c b hc)
   · exact le_of_tendsto (cont.tendsto b |>.mono_left nhdsWithin_le_nhds)
-      (eventually_nhdsWithin_of_forall (s := Ioi b) fun d hd => totalDegreeIffEval b d hd)
+      (eventually_nhdsWithin_of_forall (s := Ioi b) fun d hd => argumentInProof_518 b d hd)
 
 theorem tendstoGtStep_9 {b : ℝ} (cont : ContinuousAt (fun c => val (y.step c)) b) :
     Tendsto (fun i => rankDistance ((x i).step b) (y.step b)) l (𝓝 0) := by
   rw [Metric.tendsto_nhds]
   intro ε hε
   obtain ⟨δ, hδ, traceInProof_6⟩ := Metric.continuousAt_iff.1 cont (ε / 4) (by positivity)
-  have isOpenMemTarget : ∀ c, |c - b| < δ → |val (y.step c) - val (y.step b)| < ε / 4 := fun c hc => by
+  have argumentInProof_479 : ∀ c, |c - b| < δ → |val (y.step c) - val (y.step b)| < ε / 4 := fun c hc => by
     simpa [Real.dist_eq] using traceInProof_6 (by simpa [Real.dist_eq] using hc)
-  have h1 := isOpenMemTarget (b - δ / 2) (by rw [abs_lt]; constructor <;> linarith)
-  have h2 := isOpenMemTarget (b + δ / 2) (by rw [abs_lt]; constructor <;> linarith)
+  have h1 := argumentInProof_479 (b - δ / 2) (by rw [abs_lt]; constructor <;> linarith)
+  have h2 := argumentInProof_479 (b + δ / 2) (by rw [abs_lt]; constructor <;> linarith)
   have e1 := (tendstoGtRel_4 hm h (a := b) (b := b - δ / 2) (by linarith)).1
   have e2 := (tendstoGtRel_4 hm h (a := b + δ / 2) (b := b) (by linarith)).2
   filter_upwards [(tendsto_order.1 e1).2 (ε / 4) (by positivity),

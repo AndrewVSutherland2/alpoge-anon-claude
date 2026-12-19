@@ -136,33 +136,33 @@ theorem factorialBound_11 (n d C₃ finitePlace_24 : ℕ) (hn : 1 ≤ n) :
   have hf : (1 : ℝ) ≤ (n.factorial : ℝ) + 1 := by linarith
   set cc : ℝ := (C₃ : ℝ) + finitePlace_24 + 1
   set bbImpl : ℝ := (d : ℝ) + 1
-  set rangeIdentity_3 : ℝ := (n.factorial : ℝ) + 1
-  set Q := cc * bbImpl * rangeIdentity_3
+  set argumentInProof_500 : ℝ := (n.factorial : ℝ) + 1
+  set Q := cc * bbImpl * argumentInProof_500
   have hcb : 1 ≤ cc * bbImpl := one_le_mul_of_one_le_of_one_le hc hb
-  have hbf : 1 ≤ bbImpl * rangeIdentity_3 := one_le_mul_of_one_le_of_one_le hb hf
+  have hbf : 1 ≤ bbImpl * argumentInProof_500 := one_le_mul_of_one_le_of_one_le hb hf
   have hQ1Impl : 1 ≤ Q := one_le_mul_of_one_le_of_one_le hcb hf
   have hQc : cc ≤ Q := by
-    have : cc * 1 ≤ cc * (bbImpl * rangeIdentity_3) := mul_le_mul_of_nonneg_left hbf (by linarith)
+    have : cc * 1 ≤ cc * (bbImpl * argumentInProof_500) := mul_le_mul_of_nonneg_left hbf (by linarith)
     simp only [Q]; nlinarith
-  have hQf : rangeIdentity_3 ≤ Q := by
-    have : 1 * rangeIdentity_3 ≤ (cc * bbImpl) * rangeIdentity_3 := mul_le_mul_of_nonneg_right hcb (by linarith)
+  have hQf : argumentInProof_500 ≤ Q := by
+    have : 1 * argumentInProof_500 ≤ (cc * bbImpl) * argumentInProof_500 := mul_le_mul_of_nonneg_right hcb (by linarith)
     simp only [Q]; linarith
-  have hRangeIdentityEqBy : bbImpl * rangeIdentity_3 ≤ Q := by
-    have : 1 * (bbImpl * rangeIdentity_3) ≤ cc * (bbImpl * rangeIdentity_3) := mul_le_mul_of_nonneg_right hc (by linarith)
+  have hRangeIdentityEqBy : bbImpl * argumentInProof_500 ≤ Q := by
+    have : 1 * (bbImpl * argumentInProof_500) ≤ cc * (bbImpl * argumentInProof_500) := mul_le_mul_of_nonneg_right hc (by linarith)
     simp only [Q]; nlinarith
   have hQb : bbImpl ≤ Q := by
-    have : bbImpl * 1 ≤ bbImpl * rangeIdentity_3 := mul_le_mul_of_nonneg_left hf (by linarith)
+    have : bbImpl * 1 ≤ bbImpl * argumentInProof_500 := mul_le_mul_of_nonneg_left hf (by linarith)
     linarith
   have hn0Impl : (0 : ℝ) ≤ n := by linarith
   have a1 : (n : ℝ) * cc ≤ n * Q := mul_le_mul_of_nonneg_left hQc hn0Impl
-  have a2 : (n : ℝ) * (bbImpl * rangeIdentity_3) ≤ n * Q := mul_le_mul_of_nonneg_left hRangeIdentityEqBy hn0Impl
+  have a2 : (n : ℝ) * (bbImpl * argumentInProof_500) ≤ n * Q := mul_le_mul_of_nonneg_left hRangeIdentityEqBy hn0Impl
   have a3 : (n : ℝ) ^ 2 * bbImpl ≤ n ^ 2 * Q := mul_le_mul_of_nonneg_left hQb (by positivity)
   have a4Impl : ((n : ℝ) + 1) * 1 ≤ ((n : ℝ) + 1) * Q := mul_le_mul_of_nonneg_left hQ1Impl (by linarith)
   have ackBound_2 : (C₃ : ℝ) ≤ n * C₃ := le_mul_of_one_le_left (Nat.cast_nonneg _) hn'
-  have ackBound_3 : (n : ℝ) * bbImpl * (n.factorial + n) = n * (bbImpl * rangeIdentity_3) - n * bbImpl + n ^ 2 * bbImpl := by
-    simp only [rangeIdentity_3]; ring
+  have ackBound_3 : (n : ℝ) * bbImpl * (n.factorial + n) = n * (bbImpl * argumentInProof_500) - n * bbImpl + n ^ 2 * bbImpl := by
+    simp only [argumentInProof_500]; ring
   have a7 : (0 : ℝ) ≤ n * bbImpl := by positivity
-  have ackBound_5 : cc * (n + 2) ^ 2 * bbImpl * rangeIdentity_3 = Q * (n ^ 2 + 4 * n + 4) := by simp only [Q]; ring
+  have ackBound_5 : cc * (n + 2) ^ 2 * bbImpl * argumentInProof_500 = Q * (n ^ 2 + 4 * n + 4) := by simp only [Q]; ring
   rw [ackBound_5]
   nlinarith
 

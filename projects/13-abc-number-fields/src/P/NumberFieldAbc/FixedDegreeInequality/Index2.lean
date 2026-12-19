@@ -269,8 +269,8 @@ def LenCondition (G : ℕ → ℕ → ℕ) : Prop := ∀ m D : ℕ, ∃ e ≤ G 
     ∀ (s r W T θ B t g : ℕ) (φ : Type) (P : ShapeKindData s r φ),
   P.NumberFieldLogHeightCondition W T θ g → D + 1 ≤ T → 2 * (s + r) ^ 2 * (D + 1) < B →
       m + s + r + W + T + B + t + G m (D + 1) ≤ g →
-  ∃ len ≤ 10 * (m + 1) * ((s + r + 1) * (D + 2)) ^ 3, ∃ evalEqZero_3 : ℕ → Option (Fin (s + 1)),
-    (∀ a j, evalEqZero_3 a = some j → P.j₁ ≤ j.val) ∧ ∀ (p : ℕ) [Fact p.Prime], g < p →
+  ∃ len ≤ 10 * (m + 1) * ((s + r + 1) * (D + 2)) ^ 3, ∃ argumentInProof_464 : ℕ → Option (Fin (s + 1)),
+    (∀ a j, argumentInProof_464 a = some j → P.j₁ ≤ j.val) ∧ ∀ (p : ℕ) [Fact p.Prime], g < p →
     ∀ (K S η : Type) [Field K] [CharP K p] [Infinite K] [Field S] [Algebra K S]
       (ρ : Fin r → MvPolynomial (Fin s ⊕ Fin r) (WittVector p K))
       (Q : MatrixCoeffCarrier K (m + 1) (Fin s ⊕ Fin r))
@@ -280,8 +280,8 @@ def LenCondition (G : ℕ → ℕ → ℕ) : Prop := ∀ m D : ℕ, ∃ e ≤ G 
       P.FieldIdentitySubmatrixCondition z (FilterAevalIdentityCondition p m K w g) → FilterAevalIdentityCondition p m K w g (mvPolynomialWittVector p K z.x (matrixDependent ρ)) →
       P.EvalIdentityShapeCondition z (OfEquivEquivCondition p K (m + 1) w g) → ∀ k ≥ (g + 2) ^ 100, SubmoduleLenCondition (submoduleInProof_17 p K (m + 1) w k)
         (submoduleInProof_57 p K (m + 1) k (evalEqZero_4 (fun i => (ρ i).map (WittVector.map (algebraMap K S))) z))
-        (fun a f => Submodule.span K {(z.β (evalEqZero_3 a) f).coeff 0 ^ p ^ m} * submoduleInProof_17 p K (m + 1)
-            (P.evalIdentity_2 z (evalEqZero_3 a) f) k) len
+        (fun a f => Submodule.span K {(z.β (argumentInProof_464 a) f).coeff 0 ^ p ^ m} * submoduleInProof_17 p K (m + 1)
+            (P.evalIdentity_2 z (argumentInProof_464 a) f) k) len
 
 def CardCondition_65 : Prop := ∀ (s r D W T θ e t g : ℕ) (φ : Type) [Fintype φ] (P : ShapeKindData s r φ)
     (𝓛 : IsAlgClosedCharZeroCondition_2 (Fin s) r),

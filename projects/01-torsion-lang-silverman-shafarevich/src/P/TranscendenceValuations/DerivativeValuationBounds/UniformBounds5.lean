@@ -10,21 +10,21 @@ variable {k Ω R L τ κ : Type} [Field k] [CharZero k] [Field Ω] [Field R] [Al
 
 theorem evalMemMul (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uniformBounds : UniformBounds.UpdateSubringCondition) (rel : UniformBounds.MvPolynomialCardCondition) (pow : UniformBounds.NumberFieldSubfieldCondition) (diag : UniformBounds.ValuationSubringElimCondition) [Field L] [Algebra Ω L] [Algebra k L] [IsScalarTower k Ω L]
     (permInProof_13 : subringInProof_4 t D₀) (submoduleZMod_10 : subringInProof_4 y D) (aMemIntermediateField : NumberFieldHeightOneSpectrum Ω R) (gt : GeneralType Ω R) {O : ValuationSubring R} {u : τ → Ω} {w : κ → R} {i₀ : τ}
-    (hd : IsTranscendenceBasisValuation k O (Sum.elim (algebraMap Ω R ∘ u) w) (.inl i₀)) (submoduleInProof_36 : IsTranscendenceBasis k u) (mapDomainEqDegree : IsTranscendenceBasis Ω w) {n : ℕ}
+    (hd : IsTranscendenceBasisValuation k O (Sum.elim (algebraMap Ω R ∘ u) w) (.inl i₀)) (submoduleInProof_36 : IsTranscendenceBasis k u) (argumentInProof_483 : IsTranscendenceBasis Ω w) {n : ℕ}
     {ι : Fin (n + 1) → R →ₐ[Ω] L} (P : PadicAlgClCondition ι) {A : Type} [Fintype A] {a : A → Ω} {φ : A → Fin (n + 1) → R} {m c l : ℕ} {b : Fin l → Ω}
     (good : ValuationCondition k t y ι m c b (∑ J, a J • ∏ i, ι i (φ J i))) {β p : Ω}
     (hβ : ht b (O.comap (algebraMap Ω R)) ≤ (O.comap (algebraMap Ω R)).valuation β) (hp : p = u i₀ ∨ p = 1 ∧ IooCarrierCondition O (algebraMap Ω R (u i₀))) :
     (∑ J, a J • ∏ i, φ J i) * algebraMap Ω R p ^ m / (algebraMap Ω R β ^ c * (algebraMap Ω R (evalInProof D₀ u) * evalInProof D w ^ (n + 1)) ^ m) ∈ O := by
   have := zeroLocusGt k Ω
   obtain ⟨AddSubgroupCondition, primeInProof⟩ := finrankIdentity vEqZero permInProof_13.fg submoduleInProof_36
-  obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity vEqZero submoduleZMod_10.fg mapDomainEqDegree
+  obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity vEqZero submoduleZMod_10.fg argumentInProof_483
   have j0Impl := (matrixMvPolynomial vEqZero permInProof_13 primeInProof).1
   have j1Impl := (matrixMvPolynomial vEqZero submoduleZMod_10 submoduleInProof_37).1
   obtain ⟨fL, -, -, tb, -⟩ := pow.2 Ω R submoduleZMod_10.fg aMemIntermediateField L _ ι P
   have fkImpl := IntermediateFieldCharZeroCondition.trans permInProof_13.fg fL
   obtain ⟨E, submoduleZMod⟩ := finrankIdentity vEqZero fL (tb κ y submoduleZMod_10.tb)
   obtain ⟨idealInProof_7, mvPolynomialLam⟩ := finrankIdentity vEqZero fkImpl (isTranscendenceBasisElim permInProof_13.tb submoduleZMod.tb)
-  obtain ⟨D₁, f₁⟩ := finrankIdentity vEqZero fkImpl (isTranscendenceBasisElim submoduleInProof_36 (tb κ w mapDomainEqDegree))
+  obtain ⟨D₁, f₁⟩ := finrankIdentity vEqZero fkImpl (isTranscendenceBasisElim submoduleInProof_36 (tb κ w argumentInProof_483))
   obtain ⟨d1, d2⟩ := diag k Ω R τ κ u w arithmeticInProof_3 permInProof_13.fg submoduleInProof_36 submoduleInProof_37 aMemIntermediateField gt O i₀ hd n L ι P
   have e := oneLtLog (fun _ => AlgHom.id Ω R) a φ p β (evalInProof D₀ u) (evalInProof D w) m c
   simp only [AlgHom.id_apply, Finset.prod_const, Finset.card_univ, Fintype.card_fin] at e
@@ -69,7 +69,7 @@ theorem valuationBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
   refine boundedByJacobianPowIff_3 (β := algebraMap Ω R β ^ N) ?_ (pow_pos (valuePos_14 _ _) _) ((pow_le_pow_left' hb N).trans_eq (map_pow _ _ _).symm)
   rcases valuationIff k R f'.fg _ _ D' f' O comapInProof with h | ⟨v, i, hvImpl, -⟩
   · exact boundedByJacobianPow_of_forall_one h (by positivity) _
-  rcases uniformBounds_20 k Ω R f'.fg τ κ t v O i permInProof_13.tb hvImpl with o | ⟨u, w, i₀, hd, hd₀, hUniformBoundsResolveLeft, mapDomainEqDegree⟩
+  rcases uniformBounds_20 k Ω R f'.fg τ κ t v O i permInProof_13.tb hvImpl with o | ⟨u, w, i₀, hd, hd₀, hUniformBoundsResolveLeft, argumentInProof_483⟩
   · have hComapIdentity_4 : KillKillData Ω O := ⟨comapInProof.1, o⟩
     refine ((pderivGt rel submoduleZMod_10 f').2 O hComapIdentity_4 _ _ _).2 ?_
     have h : ∑ J, a J • ∏ i, ψ (J i) ∈ submoduleInProof_104 D ((n + 1 + 1) * m) 1 Ω o := sum_mem fun J _ => smul_mem _ _ (show BoundedByJacobianPow D O _ _ 1 by
@@ -77,7 +77,7 @@ theorem valuationBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
     rw [mul_assoc, mul_comm (_ ^ m₁), ← map_pow, ← map_pow, ← map_mul]
     exact (BoundedByJacobianPow.pow h m₁).smul (by rw [one_pow, mul_one]; exact (O.valuation_le_one_iff _).2 (o _))
   obtain ⟨AddSubgroupCondition, primeInProof⟩ := finrankIdentity vEqZero permInProof_13.fg hd₀.1
-  obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity vEqZero submoduleZMod_10.fg mapDomainEqDegree
+  obtain ⟨arithmeticInProof_3, submoduleInProof_37⟩ := finrankIdentity vEqZero submoduleZMod_10.fg argumentInProof_483
   have j0Impl := (matrixMvPolynomial vEqZero permInProof_13 primeInProof).1
   have hAlgebraMapNeMapNeZero_4 : algebraMap Ω R (evalInProof D₀ u) ≠ 0 := (map_ne_zero _).2 j0Impl
   have j1Impl := (matrixMvPolynomial vEqZero submoduleZMod_10 submoduleInProof_37).1
@@ -87,7 +87,7 @@ theorem valuationBound_4 (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) 
     rw [le_inv_mul_iff₀ (valuePos_14 _ _), ← eβ, ← map_pow, ← map_mul] at this
     simpa only [map_mul, map_pow, valuationIff_4 _ (pow_ne_zero m₁ hAlgebraMapNeMapNeZero_4)] using comapIffValuation_2 (algebraMap Ω R) rfl this
   have h4 : 1 / algebraMap Ω R β ∈ O := (valuationIff_4 _ b1Impl).2 ((map_one _).trans_le ((oneBound_2 _ _).trans hb))
-  have h1 := fun p => evalMemMul vEqZero uniformBounds rel pow diag permInProof_13 submoduleZMod_10 aMemIntermediateField gt hd hd₀.1 mapDomainEqDegree P good (β := β) (p := p)
+  have h1 := fun p => evalMemMul vEqZero uniformBounds rel pow diag permInProof_13 submoduleZMod_10 aMemIntermediateField gt hd hd₀.1 argumentInProof_483 P good (β := β) (p := p)
     ((logHeightBound_2 (by rintro _ ⟨i, rfl⟩; exact ⟨.inl i, rfl⟩)).trans eβ.ge)
   have e := detEqFromCols rel permInProof_13 submoduleZMod_10 f' u w
   by_cases un : IooCarrierCondition O (algebraMap Ω R (u i₀))

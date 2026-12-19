@@ -99,13 +99,13 @@ theorem maxLeFinitePlace {N d δ k c e c' e' m : ℕ} {H : ℝ} (d1 : 1 ≤ d) (
     (((Nat.pow_le_pow_left derivationMvPolynomial _).trans_eq (by rw [mul_pow, mul_comm])).trans (Nat.mul_le_mul_left _ (pow_le_pow_right₀ d1 le_add_self)))))
 
 set_option maxHeartbeats 400000 in
-theorem monoDepGt_9 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) (idealMembership : OptimalSubvarieties.ThetaGaloisOrbits.NumberFieldLieCondition) (lc : NumberFieldLieCondition_3) (hb : InfinitePlaceMvPolynomialCondition) (subMembershipBound : NumberFieldValuationSubringCondition_4) (finsuppAntidiagIffDegree : ModelSubmoduleSubmoduleCondition) (recInProof_15 : InfinitePlaceClosedCondition_2) (cutHsPolynomialIdentity : ClosedDimCondition_2) (S : EvenAevalIdentityValuationData)
+theorem monoDepGt_9 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) (argumentInProof_477 : OptimalSubvarieties.ThetaGaloisOrbits.NumberFieldLieCondition) (lc : NumberFieldLieCondition_3) (hb : InfinitePlaceMvPolynomialCondition) (subMembershipBound : NumberFieldValuationSubringCondition_4) (finsuppAntidiagIffDegree : ModelSubmoduleSubmoduleCondition) (recInProof_15 : InfinitePlaceClosedCondition_2) (cutHsPolynomialIdentity : ClosedDimCondition_2) (S : EvenAevalIdentityValuationData)
     (mk : InfinitePlaceIsAlgebraicCondition S) (mvPolynomialEqAeval_2 : IsAlgebraicSpecCondition S) (expIdentity_23 : NumberFieldSubalgebraCondition_4 S) (hyperfilterInProof_2 : NumberFieldSubmoduleCondition_5 S) (addBound_54 : NumberFieldSubalgebraCondition_10 S) (ofRealIdentity : ToRCondition S) : SubfieldFiniteDimensionalCondition S := by
   classical
   intro g
   refine OptimalSubvarieties.PrimesPminLogPminData.mono (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.extInProof_13 g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (finsuppAntidiagIffDegree g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (recInProof_15 g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (cutHsPolynomialIdentity g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (hb g)
-    (OptimalSubvarieties.PrimesPminLogPminData.depGt (idealMembership g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (lc g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (mk g) (mvPolynomialEqAeval_2 g))))))))) ?_
-  rintro M M0 ⟨⟨c₀, 𝒯, hg⟩, finsuppAntidiagIffDegree, recInProof_15, cutHsPolynomialIdentity, hb, idealMembership, lc, mk, mvPolynomialEqAeval_2⟩ r 𝔲 𝒟 M3Impl B E V submoduleZMod hV
+    (OptimalSubvarieties.PrimesPminLogPminData.depGt (argumentInProof_477 g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (lc g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (mk g) (mvPolynomialEqAeval_2 g))))))))) ?_
+  rintro M M0 ⟨⟨c₀, 𝒯, hg⟩, finsuppAntidiagIffDegree, recInProof_15, cutHsPolynomialIdentity, hb, argumentInProof_477, lc, mk, mvPolynomialEqAeval_2⟩ r 𝔲 𝒟 M3Impl B E V submoduleZMod hV
   have A := SiegelModularVarieties.hPowIdentity_8.invMemNonunitsIff a.G.f.coeffX_5
   have hu : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲 := 𝒟.symm
   have bs := ((S.C B.D).base M M0 M3Impl).1
@@ -126,7 +126,7 @@ theorem monoDepGt_9 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonical
         ((S.C B.E).base 3 three_pos dvd_rfl).2], le_sup_left (a := E₀), m 1, M0, M3Impl, hg.overSpec, m 0, m 3, m 4, m 5,
       fun σ s x x' c => (mk σ (s _ (m 2)) x c.1).2 x' c⟩
   obtain ⟨n, hn⟩ := OptimalSubvarieties.ThetaGaloisOrbits.isAlgebraicLeN a.G a.l a.b hg 𝒟
-  obtain ⟨c1, idealMembership⟩ := idealMembership r
+  obtain ⟨c1, argumentInProof_477⟩ := argumentInProof_477 r
   obtain ⟨c2, expIdentity_23⟩ := expIdentity_23 B.D
   obtain ⟨c3Impl, addBound_54⟩ := addBound_54 B.E
   obtain ⟨c, l1, l2Impl, expLeNorm⟩ : ∃ c, c1 ≤ c ∧ c2 ≤ c ∧ c3Impl ≤ c := ⟨c1 + c2 + c3Impl, by omega⟩
@@ -135,16 +135,16 @@ theorem monoDepGt_9 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonical
   obtain ⟨algebraMapInProof, commuteInProof_2, hLNonneg, subMembershipBound⟩ := subMembershipBound _ (S.C B.D) M M0 M3Impl
   obtain ⟨C, cutHsPolynomialIdentity⟩ := cutHsPolynomialIdentity r 𝔲 𝒟 M3Impl B _ _ _ bs V ((2 * (c + 1) : ℕ) : ℝ)⁻¹ hV' (by positivity)
   obtain ⟨μ, _, α, 𝒢, g1, g2⟩ := ringHomBound (K := K) (OptimalSubvarieties.closedInProof mulIdentity_290 hV)
-  obtain ⟨EqvSymCondition, hb⟩ := hb r 𝔲 𝒟 _ 𝒢 g1
+  obtain ⟨argumentInProof_462, hb⟩ := hb r 𝔲 𝒟 _ 𝒢 g1
   obtain ⟨continuousGtFderiv, valuationBound_5⟩ := OptimalSubvarieties.ThetaGaloisOrbits.ValuationAlgebraMapNatTraceDualData.metricStrictBound a.G.f.coeffX_5 K
   obtain ⟨N, inlInr_2, aIdentity_10⟩ := OptimalSubvarieties.ThetaGaloisOrbits.ValuationAlgebraMapNatTraceDualData.aIdentity_10 K
   obtain ⟨mvPolynomialBound_4, eXImpl, ofRealIdentity⟩ := existsNumberFieldSubmoduleSubmodule (B := B) (M := M) a b ofRealIdentity hu
-  obtain ⟨P, hP⟩ : ∃ P : ℝ, P = 1 + |EqvSymCondition| + |matrixInProof_81| + |algebraMapInProof| + n ^ 3 * (1 + 4 * |C|) + n := ⟨_, rfl⟩
+  obtain ⟨P, hP⟩ : ∃ P : ℝ, P = 1 + |argumentInProof_462| + |matrixInProof_81| + |algebraMapInProof| + n ^ 3 * (1 + 4 * |C|) + n := ⟨_, rfl⟩
   obtain ⟨β, hβ⟩ : ∃ β : ℝ, β = 14 * P ^ 4 := ⟨_, rfl⟩
   have B2Impl : 2 ≤ β := by
     linarith [one_le_pow₀ (show 1 ≤ P by rw [hP]; simp only [add_assoc]; exact le_add_of_nonneg_right (by positivity)) (n := 4)]
   have A0Impl : 2 ≤ (β * 2 ^ 0) ^ 2 := by nlinarith
-  obtain ⟨valuationSubringTotalDegree, hIdealMembershipIdentity⟩ := idealMembership _ A0Impl
+  obtain ⟨valuationSubringTotalDegree, hIdealMembershipIdentity⟩ := argumentInProof_477 _ A0Impl
   have lamIdentity := Real.log_natCast_nonneg N
   have lL := Real.log_natCast_nonneg commuteInProof_2
   have α0 := valueNonneg_2 α
@@ -184,7 +184,7 @@ theorem monoDepGt_9 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonical
         exact funext (Sum.rec (congrFun e) fun i => (s _ (prodEqMul i)).trans (s' _ (prodEqMul i)).symm))
       (OptimalSubvarieties.ThetaGaloisOrbits.ncardLeFinrank k _ fun i => adjoinIffMvPolynomial k (etaleLam 𝒟 (S.C B.D) (S.C B.E) x) (Sum.inl i)).1).trans natAddEqOne
     exact ⟨_, this, le_sup_left, adjoinIffMvPolynomial k _, u, OptimalSubvarieties.ThetaGaloisOrbits.valuationIffTotalDegree A k isAlgebraicInProof_151 u⟩
-  obtain ⟨y, pts⟩ : ∃ y, MvPolynomialAevalCondition M x.1 k₁ y := ⟨_, (F.pts inlInProof (subalgebraInProof_15.trans hSnocLastNumberField_2) hHMembership).1⟩
+  obtain ⟨y, argumentInProof_498⟩ : ∃ y, MvPolynomialAevalCondition M x.1 k₁ y := ⟨_, (F.pts inlInProof (subalgebraInProof_15.trans hSnocLastNumberField_2) hHMembership).1⟩
   obtain ⟨ω, hω⟩ : ∃ ω : _ → k, ∀ i, (ω i : ℂ) = rtImpl ((S.C B.D).θ M x.2) i := ⟨fun i => ⟨_, prodEqMul (.inr (.inl i))⟩, fun _ => rfl⟩
   obtain ⟨⟨z, primrecGtEncode, e4⟩, lv⟩ := subMembershipBound _ inlInProof.2 k ω (subalgebraInProof_15 F.powMemAddSubmonoid) (subalgebraInProof_15 F.wittVectorLow) hω
   obtain ⟨integerInProof_28, hInl⟩ := OptimalSubvarieties.ThetaGaloisOrbits.ncardLeFinrank K k fun i => prodEqMul (.inl i)
@@ -228,7 +228,7 @@ theorem monoDepGt_9 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonical
       have e' := (subNeIffGt cjImpl).trans (funext s2)
       obtain ⟨p1, q1Impl⟩ := F.pts inlInProof (subalgebraInProof_15.trans hAbsLeIdentity_2) maxLeMaxRightMap
       obtain ⟨p2, q2Impl⟩ := F.pts cjImpl.2.1 (subalgebraInProof_15.trans hAbsLeIdentity_2) (e ▸ modelInProof)
-      have hy := (logIdentity_2 a.h0 fun i => (p1.2.2 i).trans (pts.2.2 i).symm).trans_le (show ht y ≤ ht y + ht z + logDiscr_2 k by linarith)
+      have hy := (logIdentity_2 a.h0 fun i => (p1.2.2 i).trans (argumentInProof_498.2.2 i).symm).trans_le (show ht y ≤ ht y + ht z + logDiscr_2 k by linarith)
       have hz := (logIdentity_2 a.h0 fun i => (q1Impl.2 i).trans (primrecGtEncode.2 i).symm).trans_le (show ht z ≤ ht y + ht z + logDiscr_2 k by linarith)
       have A2 := (aevalEqPolynomial_2 B2Impl countInProof j1Impl l1).2.1.trans' B2Impl
       rw [← e]
@@ -240,7 +240,7 @@ theorem monoDepGt_9 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonical
           linarith [aMemIntermediateField_2 0 j1Impl _ l2Impl _ hz]
         · exact ((hIdealMembershipIdentity 𝔲 _ _ k₃ _ _ hu p1 p2).2.resolve_right (hRec _ _ s1 cjImpl).1).mono (fun O m => ⟨valuationSubringSymmApplyApply m .inl, trivial, .inl o⟩)
             (by linarith [aMemIntermediateField_2 0 j1Impl _ l1 _ hy])
-      obtain ⟨_, relIndexNeZero⟩ := idealMembership _ A2
+      obtain ⟨_, relIndexNeZero⟩ := argumentInProof_477 _ A2
       rcases (relIndexNeZero 𝔲 _ _ k₃ _ _ hu p1 p2).1 with w | ⟨𝔮, N₁, w1Impl, w⟩
       · exact w.mono (fun O m => ⟨valuationSubringSymmApplyApply m .inl, trivial⟩) (by linarith [aMemIntermediateField_2 i j1Impl _ l1 _ hy])
       obtain ⟨k₀, _, _, f1, f2, f3Impl, f4⟩ := logDiscrIdentity σ hk (k₃ := k₃) (fun t u => (s1 t u).symm ▸ hAbsLeIdentity_2 (subalgebraInProof_15 u)) fun i => modelInProof (.inr (.inl i))
@@ -257,8 +257,8 @@ theorem monoDepGt_9 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonical
   have e2 := hyperfilterInProof_2 _ k z _ primrecGtEncode (((expIdentity_23 _ A0Impl _ _ k z primrecGtEncode primrecGtEncode.1).resolve_left evalEqOne).mono (fun _ => .inl) (le1Impl _ l2Impl _ (by linarith)))
   have e3Impl := hb k k₁ (Sum.elim (fun i => ⟨_, subalgebraInProof_15 (α i).2⟩) ω) {T | (T, x.2) ∈ V} ((g2 _ inlInProof.2 (bs.model.ne _ inlInProof.2)).trans (by
       rw [show Sum.elim (fun i => (α i : ℂ)) (rtImpl ((S.C B.D).θ M x.2)) = fun i => ((Sum.elim (fun i => ⟨_, subalgebraInProof_15 (α i).2⟩) ω : _ → k) i : ℂ)
-        from funext (Sum.rec (fun _ => rfl) fun i => (hω i).symm)])) x.1 (IsCMConditionUniformBoundsCondition.1 hp) y _ (subalgebraInProof_15 F.z) m1 pts nm
-    (recInProof_15 x (IsCMConditionUniformBoundsCondition.1 hp) fun u => matrixCons (ballInProof u)) (((a.wt k).2.2.2 k₁ _ _ n hSnocLastNumberField_2).2 hSnocLastNumberField (((hIdealMembershipIdentity 𝔲 _ _ k₁ y y hu pts pts).2.resolve_right subringInProof_24).mono
+        from funext (Sum.rec (fun _ => rfl) fun i => (hω i).symm)])) x.1 (IsCMConditionUniformBoundsCondition.1 hp) y _ (subalgebraInProof_15 F.z) m1 argumentInProof_498 nm
+    (recInProof_15 x (IsCMConditionUniformBoundsCondition.1 hp) fun u => matrixCons (ballInProof u)) (((a.wt k).2.2.2 k₁ _ _ n hSnocLastNumberField_2).2 hSnocLastNumberField (((hIdealMembershipIdentity 𝔲 _ _ k₁ y y hu argumentInProof_498 argumentInProof_498).2.resolve_right subringInProof_24).mono
       (fun O u => ⟨⟨RingEquiv.refl ℂ, fun t _ _ => by simp, rfl⟩, trivial, .inr u⟩) (le1Impl _ l1 _ (by linarith))))
   rw [show ht (Sum.elim (fun i => ⟨_, subalgebraInProof_15 (α i).2⟩) ω : _ → k) = ht α + ht ω by
     rw [← logIdentity_2 a.h0 (y := α) (y' := fun i => (⟨_, subalgebraInProof_15 (α i).2⟩ : k)) fun _ => rfl]
@@ -269,14 +269,14 @@ theorem monoDepGt_9 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonical
     (Nat.cast_le.2 cS) (pow_le_pow_right₀ derivationInProof_10 le_add_self) (by
       rw [hY, mul_left_comm, ← pow_succ']
       exact mul_le_mul_of_nonneg_left (pow_le_pow_right₀ derivationInProof_10 (by omega)) submoduleInProof_24) hP (sj.trans_eq (by rw [hβ])) e1 (hβ ▸ e2) e4 (hβ ▸ e3Impl)
-  obtain ⟨𝔥, N', s1, s2, s3Impl, s4Impl⟩ := lc _ k₁ y pts
+  obtain ⟨𝔥, N', s1, s2, s3Impl, s4Impl⟩ := lc _ k₁ y argumentInProof_498
   refine ofRealIdentity p x.1 𝔥 N' k pm subgroupInProof s1 s2 s3Impl (fun i => ex ▸ prodEqMul (.inr (.inr (.inr i)))) _ (maxLeFinitePlace d1 (by positivity) derivationMvPolynomial (s4Impl.trans
     (pow_le_pow_left₀ (by positivity) (le_trans ?_ e5) _)))
   have : (finrank ℚ k₁ : ℝ) ≤ n * finrank ℚ k := by exact_mod_cast hSnocLastNumberField
   linarith
 
-theorem idealMembershipSubmoduleConditionMap (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) (idealMembership : OptimalSubvarieties.ThetaGaloisOrbits.NumberFieldLieCondition) (lc : OptimalSubvarieties.ThetaGaloisOrbits.SubringNumberFieldCondition_2) : InfinitePlaceMvPolynomialCondition → NumberFieldValuationSubringCondition_4 → ModelSubmoduleSubmoduleCondition → InfinitePlaceClosedCondition_2 → ClosedDimCondition_2 →
-    ∀ S, InfinitePlaceIsAlgebraicCondition S → IsAlgebraicSpecCondition S → NumberFieldSubalgebraCondition_4 S → NumberFieldSubmoduleCondition_5 S → NumberFieldSubalgebraCondition_10 S → ToRCondition S → SubfieldFiniteDimensionalCondition S := monoDepGt_9 a b idealMembership (monoImp_2 a.l lc)
-theorem submoduleCondition_66 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) : SubmoduleCondition_54 := fun idealMembership lc hb _ lv _ _ _ finsuppAntidiagIffDegree _ => monoDepGt_9 a b idealMembership (monoImp_4 a.l lc) hb lv finsuppAntidiagIffDegree
+theorem idealMembershipSubmoduleConditionMap (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) (argumentInProof_477 : OptimalSubvarieties.ThetaGaloisOrbits.NumberFieldLieCondition) (lc : OptimalSubvarieties.ThetaGaloisOrbits.SubringNumberFieldCondition_2) : InfinitePlaceMvPolynomialCondition → NumberFieldValuationSubringCondition_4 → ModelSubmoduleSubmoduleCondition → InfinitePlaceClosedCondition_2 → ClosedDimCondition_2 →
+    ∀ S, InfinitePlaceIsAlgebraicCondition S → IsAlgebraicSpecCondition S → NumberFieldSubalgebraCondition_4 S → NumberFieldSubmoduleCondition_5 S → NumberFieldSubalgebraCondition_10 S → ToRCondition S → SubfieldFiniteDimensionalCondition S := monoDepGt_9 a b argumentInProof_477 (monoImp_2 a.l lc)
+theorem submoduleCondition_66 (a : SubmoduleFrameSubalgebraEmbGraphData) (b : LieCanonicalHeightsAddBoundGraphData) : SubmoduleCondition_54 := fun argumentInProof_477 lc hb _ lv _ _ _ finsuppAntidiagIffDegree _ => monoDepGt_9 a b argumentInProof_477 (monoImp_4 a.l lc) hb lv finsuppAntidiagIffDegree
 
 end MixedShimura.NumberFieldFinrankCondition_4

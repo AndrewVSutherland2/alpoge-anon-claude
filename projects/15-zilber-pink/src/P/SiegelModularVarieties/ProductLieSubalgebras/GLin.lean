@@ -45,8 +45,8 @@ def ContainsSpecialLinearMvPolynomial_4 : Prop := ∀ R₀ : ℕ, IsLarge R₀ �
   ∀ (G G' : ℕ) (d e : Type) [Fintype d] [Fintype e] (X : ℝ) (h : MvPolynomial (Option d) ℤ)
   (S : Set (inrIdentitySubmodule G (Option d) e)) (Γ : Subgroup (submoduleAddSubmonoid G)) (f : submoduleInProof_9 G → submoduleInProof_9 G') (π : Γ →* submoduleAddSubmonoid G'), 2 ≤ X → CardNatAbsCondition X h →
   MvPolynomial.X none ∣ h → MvPolynomialSubgroupMemZeroLocusData (mvPolynomialInProof_16 h) S Γ → IsConnected S → CardInrIdentityCondition X S Γ → SubgroupSubmoduleAnalyticOnNhdGData S Γ f π (Real.exp (X ^ c)) →
-  ∃ s y n β mapsToIdentity T, ∃ (A : Set Γ) (b o : Option d → ℂ) (σ : ℂ → ZModTailDistSigData G e) (a : AnalyticOnNhdBallMapsToKroneckerData G') (k : ℕ),
-    MvPolynomialSubgroupIndGData (mvPolynomialInProof_16 h) S Γ X s y n β mapsToIdentity T ∧ (∀ u ∈ HsInProof, ‖mvPolynomialEqLam s y u‖ ≤ Real.exp (X ^ c)) ∧ X ≤ X ^ c ∧
+  ∃ s y n β argumentInProof_484 T, ∃ (A : Set Γ) (b o : Option d → ℂ) (σ : ℂ → ZModTailDistSigData G e) (a : AnalyticOnNhdBallMapsToKroneckerData G') (k : ℕ),
+    MvPolynomialSubgroupIndGData (mvPolynomialInProof_16 h) S Γ X s y n β argumentInProof_484 T ∧ (∀ u ∈ HsInProof, ‖mvPolynomialEqLam s y u‖ ≤ Real.exp (X ^ c)) ∧ X ≤ X ^ c ∧
     a.subalgebraSubring ∧ a.c = 0 ∧ Real.exp (-X ^ c) ≤ a.R ∧ (∀ t, a.β t = f (σ t).1) ∧
     (∀ t ∈ ball (0 : ℂ) a.R, (b + t • o, σ t) ∈ S ∧ ‖b + t • o‖ ≤ Real.exp (X ^ c)) ∧
     (∀ m Q : ℕ, 0 < Q → m ≤ Q → ExpElimCondition (X ^ c + Real.log Q) (b + ((m : ℂ) / Q) • o)) ∧

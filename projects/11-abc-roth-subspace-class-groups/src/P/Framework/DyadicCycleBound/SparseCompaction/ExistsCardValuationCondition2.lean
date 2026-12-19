@@ -44,12 +44,12 @@ private lemma prodIdentity_51 {a j n : ℕ} (h : n ≤ 2 ^ j * a) {J submoduleSu
 theorem existsCardValuationCondition_2 : ∃ c, ∀ (T W a j k : ℕ) (Q J submoduleSubmonoidEnd Kv : Type) [Fintype Q] [Fintype J] [Fintype submoduleSubmonoidEnd] [Fintype Kv],
     card Q ≤ W → card J ≤ 2 ^ j * a → a ≤ 2 ^ k → 2 ^ (T / 2 + 1 + j) ≤ W → W ≤ 2 ^ T → 2 * j ≤ T →
     T ≤ a * (card submoduleSubmonoidEnd + card Kv + 1) →
-    ∃ (Q' J' : Type) (_ : Fintype Q') (_ : Fintype J') (ValuationCondition : (zMod T × Q × J → F) → Prop),
+    ∃ (Q' J' : Type) (_ : Fintype Q') (_ : Fintype J') (argumentInProof_520 : (zMod T × Q × J → F) → Prop),
       card J' ≤ c * (j + 1) * 2 ^ j * a ∧ 2 ^ j * card Q' ≤ c * (j + 1) ^ 4 * W ∧
-      (∀ S, wt S ≤ a * W * 2 ^ T → ValuationCondition S) ∧
+      (∀ S, wt S ≤ a * W * 2 ^ T → argumentInProof_520 S) ∧
       SubmoduleCardCondition_4 (c * 8 ^ j * W * a * (card submoduleSubmonoidEnd + card Kv + k + 1)) 0 (c * 8 ^ j * W * a * (card submoduleSubmonoidEnd + card Kv + 1))
         (fun x : zMod T → Q × J × ((Bool ⊕ submoduleSubmonoidEnd) ⊕ Kv) → F =>
-          adjoinEqTop (ValuationCondition fun p => x p.1 (p.2.1, p.2.2, .inl (.inl true))) * submoduleInProof_87 x)
+          adjoinEqTop (argumentInProof_520 fun p => x p.1 (p.2.1, p.2.2, .inl (.inl true))) * submoduleInProof_87 x)
         (submoduleInProof_87 (Q := Q') (J := J') (submoduleSubmonoidEnd := Fin j ⊕ submoduleSubmonoidEnd) (Kv := Kv)) := by
   obtain ⟨c, H⟩ := IntermediateFieldSubmoduleRangeData.existsCardValuationCondition
   refine ⟨128 * (c + 1) ^ 2, fun T W a j k Q J submoduleSubmonoidEnd Kv _ _ _ _ hQ hJImpl hk hW hW' _ hT => ?_⟩
@@ -64,13 +64,13 @@ theorem existsCardValuationCondition_2 : ∃ c, ∀ (T W a j k : ℕ) (Q J submo
   have a0 : 0 < a := Nat.pos_of_mul_pos_right (lt_of_lt_of_le (by omega) hT)
   have hjW : 2 ^ j ≤ W := (Nat.pow_le_pow_right two_pos (by omega)).trans hW
   have hκ : ∀ κ : Fin (j + 1), κ.1 ≤ j := fun κ => Nat.le_of_lt_succ κ.2
-  choose Q₁ J₁ _ _ ValuationCondition Z b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow using fun κ : Fin (j + 1) =>
+  choose Q₁ J₁ _ _ argumentInProof_520 Z b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow using fun κ : Fin (j + 1) =>
     H T W a j k κ Q J submoduleSubmonoidEnd Kv hQ hJImpl hk a0 (hκ κ) hW hW' hT
   choose m ρ r1 r2 using fun κ : Fin (j + 1) => IntermediateFieldSubmoduleRangeData.elimEqProd_3 (Q := Q₁ κ) (J := J₁ κ) (submoduleSubmonoidEnd := submoduleSubmonoidEnd) (Kv := Kv)
     (N := c * (j + 1) * 2 ^ j * a) (hκ κ) ((Nat.mul_le_mul_left _ (b2Impl κ)).trans_eq (by
       rw [← pow_sub_mul_pow 2 (hκ κ)]; ring))
   have c1 : c ≤ 128 * (c + 1) ^ 2 := by nlinarith
-  refine ⟨Σ κ, Fin (m κ), Fin (c * (j + 1) * 2 ^ j * a), inferInstance, inferInstance, fun S => ∀ κ, ValuationCondition κ S,
+  refine ⟨Σ κ, Fin (m κ), Fin (c * (j + 1) * 2 ^ j * a), inferInstance, inferInstance, fun S => ∀ κ, argumentInProof_520 κ S,
     by rw [Fintype.card_fin]; gcongr, ?_, fun S h κ => b3Impl κ S h, ?_⟩
   · have : ∀ κ, 2 ^ j * m κ ≤ (c + 1) * (j + 1) ^ 3 * W := fun κ => by
       have := r1 κ; have := b1Impl κ

@@ -125,19 +125,19 @@ theorem measurePrimeIdentity_45 (σ : ℝ≥0) (m : ℕ) :
       σ * (weightInner p (ZeroFreeHalfPlane.aevalEqRange p (a m)) (ZeroFreeHalfPlane.aevalEqRange p (a m)) + weightInner p (ZeroFreeHalfPlane.aevalEqRange p (c m)) (ZeroFreeHalfPlane.aevalEqRange p (c m))) := by
   obtain ⟨MatrixFrameConeData, hOneLePow⟩ := ha.2.1
   obtain ⟨Bc, hBc⟩ := hc.2.1
-  have measureInProof_2 := ha.1 m
+  have argumentInProof_487 := ha.1 m
   have matrixInProof_8 := hc.1 m
   have b1Impl : ∀ μ, (σ • a + σ • c) m μ ≤ σ * MatrixFrameConeData + σ * Bc := fun μ =>
     add_le_add (mul_le_mul_of_nonneg_left (hOneLePow m μ) zero_le) (mul_le_mul_of_nonneg_left (hBc m μ) zero_le)
   have b2Impl : ∀ μ, ((σ • c) m + (σ • (a - c)) m) μ ≤ σ * Bc + σ * MatrixFrameConeData := fun μ =>
     add_le_add (mul_le_mul_of_nonneg_left (hBc m μ) zero_le) (mul_le_mul_of_nonneg_left (tsub_le_self.trans (hOneLePow m μ)) zero_le)
   have i1Impl : Integrable (fun μ => (ZeroFreeHalfPlane.aevalEqRange p ((σ • a + σ • c) m) μ : ℝ) * ZeroFreeHalfPlane.aevalEqRange p (c m) μ) (logMeasure p) :=
-    integrableGtVolume (p := p) ((measureInProof_2.const_smul σ).add (matrixInProof_8.const_smul σ)) matrixInProof_8 b1Impl (hBc m)
+    integrableGtVolume (p := p) ((argumentInProof_487.const_smul σ).add (matrixInProof_8.const_smul σ)) matrixInProof_8 b1Impl (hBc m)
   have i2Impl : Integrable (fun μ => (ZeroFreeHalfPlane.aevalEqRange p ((σ • c) m + (σ • (a - c)) m) μ : ℝ) * ZeroFreeHalfPlane.aevalEqRange p (a m - c m) μ)
       (logMeasure p) :=
-    integrableGtVolume (p := p) ((matrixInProof_8.const_smul σ).add ((measureInProof_2.sub matrixInProof_8).const_smul σ)) (measureInProof_2.sub matrixInProof_8) b2Impl
+    integrableGtVolume (p := p) ((matrixInProof_8.const_smul σ).add ((argumentInProof_487.sub matrixInProof_8).const_smul σ)) (argumentInProof_487.sub matrixInProof_8) b2Impl
     (fun μ => tsub_le_self.trans (hOneLePow m μ))
-  have i3Impl := integrableGtVolume (p := p) measureInProof_2 measureInProof_2 (hOneLePow m) (hOneLePow m)
+  have i3Impl := integrableGtVolume (p := p) argumentInProof_487 argumentInProof_487 (hOneLePow m) (hOneLePow m)
   have i4Impl := integrableGtVolume (p := p) matrixInProof_8 matrixInProof_8 (hBc m) (hBc m)
   unfold weightInner
   rw [← integral_add i1Impl i2Impl, ← integral_add i3Impl i4Impl, ← integral_const_mul]
@@ -157,10 +157,10 @@ theorem measurePrimeIdentity_46 {lo : ℝ≥0} (hsupp : ∀ m μ, a m μ ≠ 0 �
       lo * weightMass p (ZeroFreeHalfPlane.aevalEqRange p (a m)) := by
   obtain ⟨MatrixFrameConeData, hOneLePow⟩ := ha.2.1
   obtain ⟨Bc, hBc⟩ := hc.2.1
-  have measureInProof_2 := ha.1 m
+  have argumentInProof_487 := ha.1 m
   have matrixInProof_8 := hc.1 m
   have i1Impl := integrableGtVolume (p := p) (measurable_const (a := lo)) matrixInProof_8 (fun _ => le_rfl) (hBc m)
-  have i2Impl := integrableGtVolume (p := p) (measurable_const.min measurable_real_toNNReal) (measureInProof_2.sub matrixInProof_8)
+  have i2Impl := integrableGtVolume (p := p) (measurable_const.min measurable_real_toNNReal) (argumentInProof_487.sub matrixInProof_8)
     (fun μ => min_le_left lo μ.toNNReal) (fun μ => tsub_le_self.trans (hOneLePow m μ))
   unfold weightInner weightMass
   rw [← integral_add i1Impl i2Impl, ← integral_const_mul]
@@ -186,17 +186,17 @@ theorem measurePrimeIdentity_50 {hi : ℝ≥0} (hsupp : ∀ m μ, a m μ ≠ 0 �
       hi * weightMass p (ZeroFreeHalfPlane.aevalEqRange p (c m)) + ∫ μ in windowRange p, ((a m μ : ℝ) - c m μ) * μ ∂logMeasure p := by
   obtain ⟨MatrixFrameConeData, hOneLePow⟩ := ha.2.1
   obtain ⟨Bc, hBc⟩ := hc.2.1
-  have measureInProof_2 := ha.1 m
+  have argumentInProof_487 := ha.1 m
   have matrixInProof_8 := hc.1 m
   have i1Impl := integrableGtVolume (p := p) (measurable_const (a := hi)) matrixInProof_8 (fun _ => le_rfl) (hBc m)
-  have i2Impl := integrableGtVolume (p := p) (measurable_const.min measurable_real_toNNReal) (measureInProof_2.sub matrixInProof_8)
+  have i2Impl := integrableGtVolume (p := p) (measurable_const.min measurable_real_toNNReal) (argumentInProof_487.sub matrixInProof_8)
     (fun μ => min_le_left hi μ.toNNReal) (fun μ => tsub_le_self.trans (hOneLePow m μ))
   have i3Impl : Integrable (fun μ => (hi : ℝ) * ZeroFreeHalfPlane.aevalEqRange p (c m) μ) (logMeasure p) :=
     (integrableGtMeasure_9 (matrixInProof_8.indicator measurableSetInProof).coe_nnreal_real Bc fun μ => by
       rw [abs_of_nonneg (NNReal.coe_nonneg _)]
       exact_mod_cast (Set.indicator_le_self _ _ μ).trans (hBc m μ)).const_mul _
   have i4Impl : Integrable ((windowRange p).indicator fun μ => ((a m μ : ℝ) - c m μ) * μ) (logMeasure p) := by
-    refine integrableGtMeasure_9 ((((measureInProof_2.coe_nnreal_real).sub matrixInProof_8.coe_nnreal_real).mul measurable_id).indicator
+    refine integrableGtMeasure_9 ((((argumentInProof_487.coe_nnreal_real).sub matrixInProof_8.coe_nnreal_real).mul measurable_id).indicator
       measurableSetInProof) ((MatrixFrameConeData + Bc) * p) fun μ => ?_
     by_cases hμ : μ ∈ windowRange p
     · rw [Set.indicator_of_mem hμ, abs_mul]

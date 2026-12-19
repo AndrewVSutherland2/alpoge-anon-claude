@@ -227,7 +227,7 @@ private theorem IsometryEquivCondition.addIdentity_445 (h : IsometryEquivConditi
   refine ⟨h', ?_⟩
   obtain ⟨q, hq⟩ : ∃ q, q = trdegEqCardinal fun i => r • trdegEqCardinal x ⊞₂ x i := ⟨_, rfl⟩
   have split : ∀ y : X, (r + 1) • y = r • y ⊞₂ y := fun y => by rw [← addIdentity_5, one_smul]
-  have isOpenMemTarget : ∀ i, dist q (r • trdegEqCardinal x ⊞₂ x i) ≤ dist (trdegEqCardinal x) (x 0) := fun i => by
+  have argumentInProof_479 : ∀ i, dist q (r • trdegEqCardinal x ⊞₂ x i) ≤ dist (trdegEqCardinal x) (x 0) := fun i => by
     have := h'.limUnderEq.var ((r + 1) • trdegEqCardinal x) (dist (trdegEqCardinal x) (x 0)) (.of_forall fun k => by
       simpa only [split, dist_self, zero_add, h.limUnderEq.dist_eq k] using distBound (r • trdegEqCardinal x) (trdegEqCardinal x) (r • trdegEqCardinal x) (x k))
     rw [← h'.limUnderEq.dist_eq i, ← hq] at this
@@ -241,7 +241,7 @@ private theorem IsometryEquivCondition.addIdentity_445 (h : IsometryEquivConditi
     have h₂ := dist_triangle q (r • trdegEqCardinal x ⊞₂ x i) ((r + 1) • x i)
     rw [← RadialMetricAction.distIdentity, smul_inv_smul₀ ne]
     push_cast
-    linarith [isOpenMemTarget i]
+    linarith [argumentInProof_479 i]
   rw [← hq, ← back, smul_inv_smul₀ ne]
 
 private theorem matrixIdentity_121 (b y : X) (r : ℝ≥0) : conePairing b (r • b ⊞₂ y) = r * radius b ^ 2 + conePairing b y := by
@@ -282,7 +282,7 @@ private theorem distBound_232 {c : X → Y} (hc : LipschitzWith 1 c) (u v : X) :
   rw [mid] at ⊢
   linarith
 
-section IdealIndRenameBindData
+section Auxiliary
 variable {n n' y z : X} (o : n ⊞₂ n' = 0) (hy : ConePairingsCancelAt n n' y) (hz : ConePairingsCancelAt n n' z)
 include o hy
 private theorem boxSmul (a : ℝ≥0) : ConePairingsCancelAt n n' (y ⊞₂ a • n) := hy.box o ((matrixIdentitySmul o).smul a)
@@ -293,7 +293,7 @@ include hz
 private theorem addIdentity_483 (a t : ℝ≥0) : (y ⊞₂ a • n) ⊞₂ (z ⊞₂ t • n) = (y ⊞₂ z) ⊞₂ (a + t) • n := by
   rw [← ConePairingsCancelAt.elimInProof (valueEqZero_12 o t) ((boxSmul o hy a).stepCondition t) (hz.stepCondition t), boxMidIdentityEq _ z,
     ← ConePairingsCancelAt.elimInProof (valueEqZero_12 o a) (hz.stepCondition a) (hy.stepCondition a), boxMidIdentityEq z, (ConePairingsCancelAt.addIdentity_25 o (hy.box o hz) a t).1]
-end IdealIndRenameBindData
+end Auxiliary
 
 private structure EqnCondition (c : X → Y) (b : X) (b' : Y) : Prop where
   evalBoundInProof : LipschitzWith 1 c

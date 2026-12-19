@@ -411,12 +411,12 @@ theorem isUnitDvdCastRingHom {K : Type} [Field K] [CharZero K] (k : ℕ) (H : Mv
   classical
   have hinj : Function.Injective (map (σ := Fin 3) (Int.castRingHom ℚ)) :=
     map_injective _ (RingHom.injective_int _)
-  set TrdegGeneralTypeCondition := map (Int.castRingHom ℚ) H with mvPolynomialEval_43
-  have hMapZeroDistinct_20 : TrdegGeneralTypeCondition ≠ 0 := fun h => hH (hinj (by rw [← mvPolynomialEval_43, h, map_zero]))
-  have hIsHomogeneousIdentity_12 : TrdegGeneralTypeCondition.IsHomogeneous k := hk.map _
-  have polynomialAeval_26 : aeval v TrdegGeneralTypeCondition = 0 := by
+  set argumentInProof_519 := map (Int.castRingHom ℚ) H with mvPolynomialEval_43
+  have hMapZeroDistinct_20 : argumentInProof_519 ≠ 0 := fun h => hH (hinj (by rw [← mvPolynomialEval_43, h, map_zero]))
+  have hIsHomogeneousIdentity_12 : argumentInProof_519.IsHomogeneous k := hk.map _
+  have polynomialAeval_26 : aeval v argumentInProof_519 = 0 := by
     rw [mvPolynomialEval_43, aevalIdentity_603, hvImpl]
-  obtain ⟨F, hSubmoduleDepIdentity, hVolumeIdentity⟩ : ∃ F ∈ UniqueFactorizationMonoid.factors TrdegGeneralTypeCondition, aeval v F = 0 := by
+  obtain ⟨F, hSubmoduleDepIdentity, hVolumeIdentity⟩ : ∃ F ∈ UniqueFactorizationMonoid.factors argumentInProof_519, aeval v F = 0 := by
     obtain ⟨u, hu⟩ := UniqueFactorizationMonoid.factors_prod hMapZeroDistinct_20
     have h := congrArg (aeval v) hu
     rw [map_mul, polynomialAeval_26, map_multiset_prod] at h

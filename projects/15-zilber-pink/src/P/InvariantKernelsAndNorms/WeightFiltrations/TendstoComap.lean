@@ -19,11 +19,11 @@ theorem mulEqSubring (u : CardMatrixConditionCondition) (algebraMapInProof_10 : 
   obtain ⟨c₃, -, ry⟩ := mvPolynomialEqLam n
   obtain ⟨c₀, u⟩ := u n
   obtain ⟨c, u⟩ := u (c₂ + (c₃ + 4)) n
-  refine ⟨c, fun D X l s d Γ Y t B k κ f v a tt ⟨q, q0, q1Impl, totalDegreeIffEval⟩ mvPolynomialInProof hf b y m oneLtValuation => ?_⟩
+  refine ⟨c, fun D X l s d Γ Y t B k κ f v a tt ⟨q, q0, q1Impl, argumentInProof_518⟩ mvPolynomialInProof hf b y m oneLtValuation => ?_⟩
   obtain ⟨𝒯, -, u⟩ := u D (X + Y + B + k + κ) l s (d.trans (by exact_mod_cast (by omega : X ≤ X + Y + B + k + κ))) l
   obtain ⟨T, -, t1, t2, x, h, S⟩ := u y m.1
   have r := subringMatrix_3 a
-  have natDegreeLeIffCoeffEqZeroCoeffEq : DenMatrixCondition T t := ⟨q, q0, by omega, totalDegreeIffEval⟩
+  have natDegreeLeIffCoeffEqZeroCoeffEq : DenMatrixCondition T t := ⟨q, q0, by omega, argumentInProof_518⟩
   have e := matrixEqH (by omega) S r.1 natDegreeLeIffCoeffEqZeroCoeffEq m.2
   obtain ⟨P, b', ψ, -, K, eyImpl⟩ := elimEqInl S
   have ex : matrixInProof_6 t *ᵥ x = x := by

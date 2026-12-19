@@ -114,14 +114,14 @@ theorem IsCMCondition.subfieldGtElim_3 (h : R.IsCMCondition X Y W x y w u) :
         (Sum.elim (fun _ => R.scaledUltralimit y - R.scaledUltralimit fun i => Real.log (u i)) fun β => R.scaledUltralimit (w β))) :=
   subfieldGtElim_2 h.hElimGt h.oneLeExp_8 (h.tendstoGtLog_20 h.tendstoGtFilter_5) (h.tendstoGtLog_21 h.transLt.tendstoGtAtTop_5)
 theorem existsProjectiveVarietiesReal_2 {σ ι : Type} [Fintype σ] [DecidableEq κ] [DecidableEq ι] {Z : σ → IntVariableSeq} (l : ∀ α i, Loc (Z α i))
-    (detEqFromCols : σ → ι) (c : κ → ι) (Q : κ → ℕ → ℕ) (hQ : ∀ᶠ i in (R.U : Filter ℕ), (∀ b, 2 ≤ Q b i) ∧
+    (argumentInProof_458 : σ → ι) (c : κ → ι) (Q : κ → ℕ → ℕ) (hQ : ∀ᶠ i in (R.U : Filter ℕ), (∀ b, 2 ≤ Q b i) ∧
       Pairwise fun b b' => Nat.Coprime (Q b i) (Q b' i))
-    (hu : R.MeasureUniformOnCondition_3 Z fun α i => ∏ b with c b = detEqFromCols α, Q b i) :
-    ∃ H : κ → Set RenamingSeq, IsDisjointBlockStabilizerFamily H ∧ ∀ b, ∀ g ∈ H b, ∀ α, detEqFromCols α = c b → R.RealZMODCondition (Q b) (Z α) (g • Z α) := by
+    (hu : R.MeasureUniformOnCondition_3 Z fun α i => ∏ b with c b = argumentInProof_458 α, Q b i) :
+    ∃ H : κ → Set RenamingSeq, IsDisjointBlockStabilizerFamily H ∧ ∀ b, ∀ g ∈ H b, ∀ α, argumentInProof_458 α = c b → R.RealZMODCondition (Q b) (Z α) (g • Z α) := by
   obtain ⟨idx⟩ := nonempty_embedding_nat (κ × σ)
   let I : κ → ℕ → Finset MixedAlphabetIndex := fun b i => Finset.univ.image fun α => ResidueGeometry.coordIndex (Q b i) (idx (b, α))
   choose! g hg using fun i (hi : (∀ b, 2 ≤ Q b i) ∧ Pairwise fun b b' => Nat.Coprime (Q b i) (Q b' i)) =>
-    exists_etaleChart detEqFromCols c (fun α => l α i) hi.1 hi.2 idx
+    exists_etaleChart argumentInProof_458 c (fun α => l α i) hi.1 hi.2 idx
   refine ⟨_, ⟨g, I, fun i b b' hb => ?_, fun _ => rfl⟩, fun b h hh α hα => ?_⟩
   · refine Finset.disjoint_left.2 fun m hm hm' => ?_
     obtain ⟨α, -, rfl⟩ := Finset.mem_image.1 hm

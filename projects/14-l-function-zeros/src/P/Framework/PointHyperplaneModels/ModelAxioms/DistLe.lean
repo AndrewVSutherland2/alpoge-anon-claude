@@ -103,7 +103,7 @@ theorem subInProof_65 : StepCondition_7 c.z b := fun a => by
 
 theorem filterLeDist : dist ((k : ℝ≥0)⁻¹ • c.z) b ≤ √M.mass / k + dist b (b.truncate k) := by
   have hk' : (k : ℝ≥0) ≠ 0 := Nat.cast_ne_zero.2 hk
-  have isOpenMemTarget : dist ((k : ℝ≥0)⁻¹ • c.z) (b.truncate k) ≤ √M.mass / k := by
+  have argumentInProof_479 : dist ((k : ℝ≥0)⁻¹ • c.z) (b.truncate k) ≤ √M.mass / k := by
     rw [← inv_smul_smul₀ hk' (b.truncate k), RadialMetricAction.distIdentity, hc.z, BinaryForms.roundedTruncation, Nat.cast_mul,
       mulIdentity_191 hk', dist_comm, div_eq_inv_mul]
     push_cast

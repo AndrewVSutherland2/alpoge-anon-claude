@@ -77,7 +77,7 @@ theorem mulIdentity_830 (schemeSetting : ExpSymExpCondition) (elimEqMonomial : I
   have hM : submoduleInProof_23 g M := ⟨(succPowLePowRightLe 3 (by omega)).trans valuationLtOne.low, dvd_trans ⟨16, rfl⟩ valuationLtOne.dvd⟩
   obtain ⟨I₀, _, _, Y, y1Impl, -, hRLeY, maxInProof, ofRealInv, hAddEqCastAdd⟩ := ch g r
   have intermediateFieldFrame : 65536 ≤ R := valuationLtOne.factorialBound.mono hb
-  have dEqAdd : 65536 * R ≤ R * R := Nat.mul_le_mul_right R intermediateFieldFrame
+  have argumentInProof_457 : 65536 * R ≤ R * R := Nat.mul_le_mul_right R intermediateFieldFrame
   have n2Impl := (topEqLam valuationLtOne hb (Nat.zero_le _) (Nat.zero_le _)).2.1
   have spanBoundSubmodule : Fintype.card (I₀ ⊕ Fin a ⊕ Fin a) ≤ 9 * (R * R) := by
     have := y1Impl.trans (Nat.mul_le_mul_left 2 (sq R ▸ Nat.pow_le_pow_left (show g + r ≤ R by omega) 2))

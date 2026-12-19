@@ -20,8 +20,8 @@ attribute [local irreducible] Computable in
 theorem levelFunProp : NatAbsComputableCondition := by
   refine ⟨fun e C => ⟨fun h _ k _ n level => factorialRangeBound h level k n, fun he hC =>
     computableGtFactorialRange he hC (by fun_prop) (by fun_prop) (by fun_prop) (by fun_prop)⟩, fun e C =>
-    ⟨fun g k N d level h => factorialInProof_146 level fun _ _ L _ _ _ _ o η deg _ algebraMapGt _ =>
-      ((ltOfLtOfLeUnfold_5 e C).1 g N _ level.1 level.2.1).1 (.trans (by decide) level.2.2) h L o η deg trivial algebraMapGt,
+    ⟨fun g k N d level h => factorialInProof_146 level fun _ _ L _ _ _ _ o η deg _ argumentInProof_449 _ =>
+      ((ltOfLtOfLeUnfold_5 e C).1 g N _ level.1 level.2.1).1 (.trans (by decide) level.2.2) h L o η deg trivial argumentInProof_449,
       fun he hC => ?_⟩⟩
   have hd : Computable fun x : (ℕ × ℕ) × ℕ × ℕ => factorialInProof_87 x.1.1 x.1.2 x.2.1 x.2.2 := by
     unfold factorialInProof_87

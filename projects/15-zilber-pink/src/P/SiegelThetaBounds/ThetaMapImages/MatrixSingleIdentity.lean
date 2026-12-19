@@ -174,8 +174,8 @@ theorem depConditionNumberField {c : ℕ} (polynomialEqMvPolynomial : c = Siegel
     cases o <;> simp [hOrd_3, hLogBound_4, hSubmoduleMatrixEqPos]
   have w1Impl := (valuationLePow_2 p b).ge.trans_lt (isUnitInProof_122 p b)
   have mvPolynomialEqEval_2 : ∀ ψ ∈ Ψ, p.valuation (f ψ) = p.valuation w ^ a ψ := fun ψ q => by rw [hf _ (.inl (i₁ q)), ord p b _ q, valuationLePow_2 p b]
-  obtain ⟨ϖ, -, hPowDistinctFinrankBound, valuationBound, primrecSucc⟩ := valuationIdentity_2 _ argumentInProof_399 ((comapIffValuation_6 (algebraMap k' ℂ) p w).2 w1Impl)
-  obtain ⟨i, hi⟩ := primrecSucc w ((p.valuation_le_one_iff _).1 w1Impl.le) argumentInProof_399
+  obtain ⟨ϖ, -, hPowDistinctFinrankBound, valuationBound, argumentInProof_497⟩ := valuationIdentity_2 _ argumentInProof_399 ((comapIffValuation_6 (algebraMap k' ℂ) p w).2 w1Impl)
+  obtain ⟨i, hi⟩ := argumentInProof_497 w ((p.valuation_le_one_iff _).1 w1Impl.le) argumentInProof_399
   refine ⟨hallImpl (fun x => (x : ℂ) ∈ p) (zero_mem _) ((p.valuation_le_one_iff _).1 w1Impl.le)
     (hSubmoduleMatrixEqPos none ▸ SiegelModularVarieties.hPowIdentity_8.isIntegralGtPow _ z.1) (fun _ => ?_) (fun _ c => hSubmoduleMatrixEqPos (some c) ▸ mem p b c) (fun _ => zero_mem _) (fun T => ?_)
     (Sum.forall.2 ⟨fun ψ => ?_, fun i => ?_⟩), fun ψ q => ⟨by have := (h0 ψ q).2; omega, by
@@ -296,8 +296,8 @@ theorem valuationLtPow_2 (subringInProof_18 : PureShimuraBounds.IdealMvPolynomia
   rotate_right
   · obtain ⟨mem, supportLeLog⟩ := hQ O b
     have wp := (comapIffValuation_6 (algebraMap k₁ ℂ) O (p : k₁)).2 (by simpa using vp)
-    obtain ⟨π, -, isUnitInProof_122, valuationBound, primrecSucc⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero) wp
-    choose j hj using fun ψ => primrecSucc (f ψ) (by
+    obtain ⟨π, -, isUnitInProof_122, valuationBound, argumentInProof_497⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero) wp
+    choose j hj using fun ψ => argumentInProof_497 (f ψ) (by
       have := (O.valuation_le_one_iff _).2 (aMemO.1 (subringIffIsIntegralElem.2 ⟨q, hq.1, rtImpl ⟨ψ, (hF _).2 (.inl (Finset.mem_insert_of_mem ψ.2))⟩⟩) O
         (Option.forall.2 ⟨SiegelModularVarieties.hPowIdentity_8.isIntegralGtPow O z.1, mem⟩))
       rwa [map_mul, SubringClassBasTheory.isUnitInProof_7 (dvd_mul_right _ _) (mvPolynomialIdentity nd), one_mul, O.valuation_le_one_iff, ← hf] at this) (pairIdentity ψ)
@@ -308,8 +308,8 @@ theorem valuationLtPow_2 (subringInProof_18 : PureShimuraBounds.IdealMvPolynomia
     rw [← map_pow, SiegelModularVarieties.hPowIdentity_8.comapIffValuation_7, map_pow, map_pow] at this
     simp only [ex, dif_pos h]
     exact (congrArg _ (hf ⟨ψ, h⟩).symm).trans this
-  · obtain ⟨t, mapDomainEqDegree, smImpl⟩ := tow (ex a)
-    exact (hclImpl t smImpl _ mapDomainEqDegree y k k₁ η _ pt g _ A A' B hinImpl.1 hValuePos_3 (l₀.trans l₁) n0 hp (fun ψ h => ⟨h0 ψ h, by simp only [ex, dif_pos h]; exact (a _).2⟩)
+  · obtain ⟨t, argumentInProof_483, smImpl⟩ := tow (ex a)
+    exact (hclImpl t smImpl _ argumentInProof_483 y k k₁ η _ pt g _ A A' B hinImpl.1 hValuePos_3 (l₀.trans l₁) n0 hp (fun ψ h => ⟨h0 ψ h, by simp only [ex, dif_pos h]; exact (a _).2⟩)
       hb ((Nat.mul_le_mul_right A r₁).trans_eq (mul_right_comm _ _ _)) A1 (by omega) ne fun _ => id).mono (fun _ h => h.mono hValuePos_3 le_rfl (by omega)) le_rfl le_rfl
   · have : ((M * G.M + 1 : ℕ) : ℝ) ≤ B := Nat.cast_le.2 (by omega)
     rw [Nat.cast_succ] at this

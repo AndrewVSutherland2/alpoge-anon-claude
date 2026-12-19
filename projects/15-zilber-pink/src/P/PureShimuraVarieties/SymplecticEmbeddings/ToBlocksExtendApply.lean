@@ -159,7 +159,7 @@ theorem totalDegreeEqAeval {M N : ℕ} {c : ℝ} {𝒯 : _} (b : Base g M c 𝒯
     rw [mp, ← inv_eq_left_inv addLtR]
     simp
   obtain ⟨p1, -, p2⟩ := (expLeNorm p hp).2 τ hτ
-  have totalDegreeIffEval : (matrixInProof_8 α).toBlocks₂₁ * τ + (matrixInProof_8 α).toBlocks₂₂ = den δ.1 (castToBlocks p τ) * ((N : ℂ)⁻¹ • ThetaGaloisAction.matrixInProof_8 d) := by
+  have argumentInProof_518 : (matrixInProof_8 α).toBlocks₂₁ * τ + (matrixInProof_8 α).toBlocks₂₂ = den δ.1 (castToBlocks p τ) * ((N : ℂ)⁻¹ • ThetaGaloisAction.matrixInProof_8 d) := by
     rw [ha, ofRealIdentity_7, matrixIdentity_149, ← fromBlocks_toBlocks (ThetaGaloisAction.matrixInProof_8 δ.1), mp, fromBlocks_multiply, ap, den, Matrix.add_mul,
       Matrix.mul_assoc, Matrix.mul_assoc, addLtR, toBlocks_fromBlocks₂₁, toBlocks_fromBlocks₂₂, Matrix.mul_zero, add_zero,
       Matrix.mul_one, Matrix.mul_add, Matrix.mul_assoc, add_assoc]
@@ -173,7 +173,7 @@ theorem totalDegreeEqAeval {M N : ℕ} {c : ℝ} {𝒯 : _} (b : Base g M c 𝒯
   replace h := fun i : toLexInProof g M => h (fun j => ((i j : ℕ) : ℚ) / M) (fun j => (i j : ℕ) * (2 * N ^ 4 * M)) fun j => by
     rw [hQ]; push_cast; field_simp
   have intermediateFieldFrame : 0 < 2 * N ^ 4 * M ^ 2 := by positivity
-  rw [totalDegreeIffEval, ha, p2 _ (l2Impl δ).1, ← l1, det_mul, det_smul, Fintype.card_fin]
+  rw [argumentInProof_518, ha, p2 _ (l2Impl δ).1, ← l1, det_mul, det_smul, Fintype.card_fin]
   generalize 2 * N ^ 4 * M ^ 2 = R, (den δ.1 (castToBlocks p τ)).det = Δ at *
   have R1Impl : (R : ℂ) ≠ 0 := by exact_mod_cast intermediateFieldFrame.ne'
   refine ⟨(R ^ g * s) ^ 2 * N ^ g / Δ, by simp [R1Impl, s0, n1, d0], ?_⟩

@@ -10,9 +10,9 @@ open PointedCurveNormalForms
 
 variable {A B : Subalgebra ℂ ℂ⸨X⸩} {γ k : ℕ}
 
-theorem IsCompositumAlgebraMapCondition.bGt (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (hA : OrderEncardCondition A γ) (hB : IsCompositumAlgebraMapCondition A B) :
+theorem IsCompositumAlgebraMapCondition.bGt (argumentInProof_466 : IsAdmissibleSubalgebraCondition) (hA : OrderEncardCondition A γ) (hB : IsCompositumAlgebraMapCondition A B) :
     A ≤ B ∧ IsIntegrallyClosed B ∧ ∃ γ', OrderEncardCondition B γ' := by
-  obtain ⟨B', γ', h₁, h₂, h₃, h₄, -⟩ := (existsCastSubmatrix.2 A γ hA).2.2.2
+  obtain ⟨B', γ', h₁, h₂, h₃, h₄, -⟩ := (argumentInProof_466.2 A γ hA).2.2.2
   obtain rfl : B' = B := SetLike.ext fun y => (h₁ y).trans (hB y).symm
   exact ⟨h₂, h₄, γ', h₃⟩
 
@@ -25,11 +25,11 @@ theorem SubalgebraCoeffConditionCondition_2.monicEqNatDegree_2 (dl : SubalgebraC
   obtain ⟨η, h⟩ := (dl A γ k φ f hA hk hφ hf).2.2.2 B γ' i D D' hB hD h₁ hd h₂
   exact ⟨D', η, h₁, h₂, h⟩
 
-theorem hBBGt (existsCastSubmatrix : IsAdmissibleSubalgebraCondition) (fl : SubalgebraCoeffConditionCondition) (dl : SubalgebraCoeffConditionCondition_2) (hA : OrderEncardCondition A γ) (hB : IsCompositumAlgebraMapCondition A B) :
+theorem hBBGt (argumentInProof_466 : IsAdmissibleSubalgebraCondition) (fl : SubalgebraCoeffConditionCondition) (dl : SubalgebraCoeffConditionCondition_2) (hA : OrderEncardCondition A γ) (hB : IsCompositumAlgebraMapCondition A B) :
     (arithmeticInProof_45 A B).Finite := by
-  obtain ⟨i, -, γ', hB'⟩ := hB.bGt existsCastSubmatrix hA
-  obtain ⟨φ, hφA, hφ⟩ := (existsCastSubmatrix.2 A γ hA).1 (2 * γ + 1) (by omega)
-  obtain ⟨f, hfA, hf⟩ := (existsCastSubmatrix.2 A γ hA).1 (2 * γ + 1 + 1) (by omega)
+  obtain ⟨i, -, γ', hB'⟩ := hB.bGt argumentInProof_466 hA
+  obtain ⟨φ, hφA, hφ⟩ := (argumentInProof_466.2 A γ hA).1 (2 * γ + 1) (by omega)
+  obtain ⟨f, hfA, hf⟩ := (argumentInProof_466.2 A γ hA).1 (2 * γ + 1 + 1) (by omega)
   have hk : 0 < 2 * γ + 1 := by omega
   obtain ⟨D, ⟨hD, hd⟩, -⟩ := (dl A γ _ ⟨φ, hφA⟩ ⟨f, hfA⟩ hA hk hφ hf).1
   obtain ⟨-, η, -, -, hη, -, -, h⟩ := dl.monicEqNatDegree_2 hA hB' i hk (φ := ⟨φ, hφA⟩) (f := ⟨f, hfA⟩) hφ hf hD hd

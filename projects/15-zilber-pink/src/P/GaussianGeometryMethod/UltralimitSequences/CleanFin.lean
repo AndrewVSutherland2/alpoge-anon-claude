@@ -177,12 +177,12 @@ theorem distLePow_19 {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter ℕ), P i
   refine (Real.le_sqrt dist_nonneg h0).1 <| distLeE_6 W o (finInProof_4 hP) hg.1 h h₂
     (zMembership_3 hx) (zMembership_3 hx) d.locInProof_4 hUnfoldIdentity_4 hz0Impl r fun V hV hi => Real.le_sqrt_of_sq_le ?_
   have cVImpl : R.LocMeasureCondition_2 ![V, X] _ := measureRealNonneg hV d.detLog hi 0 h
-  have evalEqZero_3 : FamImpl R ![V + (1 : IntSeq) • X, V] :=
+  have argumentInProof_464 : FamImpl R ![V + (1 : IntSeq) • X, V] :=
     famInProof_17 (.famInProof_2 (finCasesInProof cVImpl)) d.exp d.ne (d.detLogBelow hV hi).1
-  rw [one_smul] at evalEqZero_3
+  rw [one_smul] at argumentInProof_464
   have clean := hg.2.1 _ _ cVImpl (Fin.forall_fin_two.2 ⟨hz0Impl, zMembership_3 hx⟩)
     (d.factorialBound.mono fun i hi => by simpa using hi)
   refine distLePow_54 W o d (finInProof_4 hP) hg.1 hl hV hi ?_
   rw [one_smul]
-  exact clean _ (W.rangeMembership_4 (o := o) evalEqZero_3 r 0) _ (W.rangeMembership_4 (o := o) evalEqZero_3 r 1)
+  exact clean _ (W.rangeMembership_4 (o := o) argumentInProof_464 r 0) _ (W.rangeMembership_4 (o := o) argumentInProof_464 r 1)
 end ArithmeticProofFramework.Ultralimits.ILeSqrtOfSqLeTheory

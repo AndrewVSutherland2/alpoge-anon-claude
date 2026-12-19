@@ -166,14 +166,14 @@ private theorem labToNNReal {x : PrimePowerFiltrationRule W n} (hx : x = (lowDig
     congrArg (fun a : ZMod (p ^ n) × ZMod (p ^ n) => (lowDigits p (j + 1) a.1, lowDigits p (j + 1) a.2)) e
   rw [← addIdentity_22 j.le_succ hj G, tagEq _ x', tagEq l.toNNReal (G.up _), tagEq (hiEndNNReal η l), labIdentity_4 hj, labIdentity_4 hj]
   exact ⟨fun Z y C s hZImpl hy => lift.labIdentity h hG u C (hZImpl.mono low fun _ _ e => e) y hy s, matrixConditionEqLab h hG hq hS hA lift u⟩
-private theorem toNNRealLePow {ρ : ℝ≥0} (hρ : 1 ≤ ρ) (isOpenMemTarget : ∀ L, IsUniformLocal L →
+private theorem toNNRealLePow {ρ : ℝ≥0} (hρ : 1 ≤ ρ) (argumentInProof_479 : ∀ L, IsUniformLocal L →
       dist (shiftProj W l.toNNReal (fun E => ρ • q E) L) (l.toNNReal • G' L) ^ 2 ≤ l ^ 2 / ρ) :
     IsCenteredEquivariant (shiftProj W l.toNNReal (PrimePowerFiltrationRule.mul ρ (q.up n))) ∧ ∀ E, IsUniformLocal E →
       dist (shiftProj W l.toNNReal (PrimePowerFiltrationRule.mul ρ (q.up n)) E) (l.toNNReal • G'.up n E) ^ 2 ≤ l ^ 2 / ρ := by
   have eqv : Eqv (PrimePowerFiltrationRule.mul ρ q) := hq.isCenteredEquivariant.eqv.smul ρ
   rw [tagEq]
   refine ⟨⟨eqvInProof_6 (eqv.comp (polynomialIdentityZMod hj)) _, fun E hE => ?_⟩, fun E hE => ?_⟩ <;> rw [polynomialIdentityIdentity_10 hj eqv _ hE]
-  exacts [(O.liftGt h hG hq hρ).isCenteredEquivariant.isCentered _ (polynomialIdentity_4 hj hE), isOpenMemTarget _ (polynomialIdentity_4 hj hE)]
+  exacts [(O.liftGt h hG hq hρ).isCenteredEquivariant.isCentered _ (polynomialIdentity_4 hj hE), argumentInProof_479 _ (polynomialIdentity_4 hj hE)]
 private theorem labDist (C : Finset (OnePoint (ZMod p))) (s) (hE : IsUniformLocal (pairVariables E₁ E₂)) (hC : 3 ≤ C.card) :
     let Φ := lab (q.up n) (PrimePowerFiltrationRule.mul (hiEndNNReal η l) (G.up n)) E₁ E₂
     dist (fibZMod p C Φ s) ((C.card : ℝ≥0) • Φ s) ≤ 7 * l * √(windowMass η) := by

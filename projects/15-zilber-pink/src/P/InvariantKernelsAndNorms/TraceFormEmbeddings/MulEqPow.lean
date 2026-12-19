@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.FixedLocusForms.OperatorTraceMulCommTheory
 open Matrix Polynomial TraceFormEmbeddings InvariantKernel.A
 open W (aevalIff_2 matrixInProof_6 subgroupInProof_4 Pair)
-theorem mulEqPow_2 : SubalgebraEndCondition_2 := fun _ m => ⟨0, fun D ρ ψ a z y t e X q _ R fderivEqAdd => by
+theorem mulEqPow_2 : SubalgebraEndCondition_2 := fun _ m => ⟨0, fun D ρ ψ a z y t e X q _ R argumentInProof_470 => by
   obtain ⟨p, a0, evalIdentity_4⟩ := R.pair
   have hy := R.cut.2.1
   let φ := (ofRealIdentity.restrictScalars ℚ).comp (matrixInProof_82 (m := m))
@@ -45,7 +45,7 @@ theorem mulEqPow_2 : SubalgebraEndCondition_2 := fun _ m => ⟨0, fun D ρ ψ a 
     exact Complex.ofReal_injective ((c 0).trans ((Finset.sum_congr rfl fun l k => by rw [d l k]).trans (c 1).symm))
   push Not at d
   obtain ⟨l₀, h₀, d⟩ := d
-  choose! ε e1 e2 using fun i l => centerInvariant p hy R.cut.2.2.2 fderivEqAdd s1 (fun l h => ⟨(hs l h).1, (hs l h).2.2.2⟩) (l := l) h₀
+  choose! ε e1 e2 using fun i l => centerInvariant p hy R.cut.2.2.2 argumentInProof_470 s1 (fun l h => ⟨(hs l h).1, (hs l h).2.2.2⟩) (l := l) h₀
     (Fin.forall_fin_two.2 ⟨d, d.symm⟩) i
   choose u hu hvImpl using fun i => mk s1 hs' (e1 i)
   refine ⟨fun i => u (i + 1), fun i => hu _, fun h e' x H k => .inr ?_⟩

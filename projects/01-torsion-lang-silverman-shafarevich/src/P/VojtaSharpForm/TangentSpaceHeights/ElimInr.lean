@@ -273,8 +273,8 @@ theorem sizeGt_4 (hR : CharZeroGermCondition) (hP : CharZeroGermCondition_10) {F
             𝒮.ValuationIdentityElimCondition (algebraMap ℚ F ∘ c) (𝒢.z.val ∘ 𝒢.T ∘ j) (𝒢.z.val ϑ) fun b k => (z b k : F) := by
   intro hr hu hS hc hValuePos_4 hgen z hz hspanImpl
   have hRegularIdentityIdentity := (regularIdentity 𝒢 j ξ 𝒮 c ϑ hR hP hr hu hS hc hValuePos_4 hgen).1
-  set countableAlgebraicNumbers : γ ⊕ (Fin (card σ) × γ) → ℚ := Sum.elim c fun p => (z p.1 p.2 : ℚ) with hBoundedDegreeIdentity_3
-  have hmapImpl : ∀ (E : Type) [Field E] [CharZero E], algebraMap ℚ E ∘ countableAlgebraicNumbers =
+  set argumentInProof_456 : γ ⊕ (Fin (card σ) × γ) → ℚ := Sum.elim c fun p => (z p.1 p.2 : ℚ) with hBoundedDegreeIdentity_3
+  have hmapImpl : ∀ (E : Type) [Field E] [CharZero E], algebraMap ℚ E ∘ argumentInProof_456 =
       Sum.elim (algebraMap ℚ E ∘ c) fun p : Fin (card σ) × γ => (z p.1 p.2 : E) := by
     intro E _ _
     rw [hBoundedDegreeIdentity_3, Sum.comp_elim]
@@ -282,7 +282,7 @@ theorem sizeGt_4 (hR : CharZeroGermCondition) (hP : CharZeroGermCondition_10) {F
     funext p
     simp
   obtain ⟨J, hJImpl⟩ := (submoduleMembership_25 𝒮 hgen.2.2.1 _).1 hspanImpl
-  have hK : evalDerivation (algebraMap ℚ 𝒢.K ∘ countableAlgebraicNumbers) (𝒢.T ∘ j) ϑ (polynomialMvPolynomial_23 𝒮 J) ≠ 0 := by
+  have hK : evalDerivation (algebraMap ℚ 𝒢.K ∘ argumentInProof_456) (𝒢.T ∘ j) ϑ (polynomialMvPolynomial_23 𝒮 J) ≠ 0 := by
     rw [hmapImpl 𝒢.K]
     exact (elimEqSubmatrix 𝒮 _ (fun b k => (z b k : 𝒢.K)) _ ϑ J).trans_ne hJImpl
   have hg := sizeBound_4 L
@@ -300,13 +300,13 @@ theorem sizeGt_4 (hR : CharZeroGermCondition) (hP : CharZeroGermCondition_10) {F
     exact mLeSize (by nlinarith)
   have hN : 2 * (card σ * (13 * size L + 6 + card σ)) + 1 ≤ size (L + 3) :=
     mLeSize (by nlinarith)
-  have hSizeEqBy_10 : ∀ k, ht (countableAlgebraicNumbers k) ≤ size L * Real.log X := by
+  have hSizeEqBy_10 : ∀ k, ht (argumentInProof_456 k) ≤ size L * Real.log X := by
     rintro (k | p)
     · exact hc k
     · exact hz p.1 p.2
-  have hvImpl := evalDerivationNeZero_2 𝒢 hR hP j countableAlgebraicNumbers ϑ hr hCardEqBy_21 hSizeEqBy_10 hValuePos_4 _
+  have hvImpl := evalDerivationNeZero_2 𝒢 hR hP j argumentInProof_456 ϑ hr hCardEqBy_21 hSizeEqBy_10 hValuePos_4 _
     (cardInProof_64 𝒮 hS J) hN hK
-  rw [(evalDerivationIdentity_3 𝒢 j countableAlgebraicNumbers ϑ hValuePos_4.1 _).2, hmapImpl F] at hvImpl
+  rw [(evalDerivationIdentity_3 𝒢 j argumentInProof_456 ϑ hValuePos_4.1 _).2, hmapImpl F] at hvImpl
   exact (submoduleMembership_25 𝒮 hRegularIdentityIdentity _).2 ⟨J, (elimEqSubmatrix 𝒮 _ (fun b k => (z b k : F)) _ _ J).symm.trans_ne hvImpl⟩
 
 

@@ -29,10 +29,10 @@ private lemma abcStatementIdentity_6 (x : F) (n : ℕ) : AbcStatement.ht (x ^ n)
 private lemma abcStatementLeLog_2 {α : Type*} (s : Finset α) (x : α → F) :
     AbcStatement.ht (∑ a ∈ s, x a) ≤ Real.log s.card + ∑ a ∈ s, AbcStatement.ht (x a) := by
   have hd : (0 : ℝ) < Module.finrank ℚ F := by exact_mod_cast Module.finrank_pos
-  have mapDomainEqDegree : ((totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F := by
+  have argumentInProof_483 : ((totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F := by
     exact_mod_cast totalWeight_eq_finrank F
   have h := logHeight₁_sum_le s x
-  rw [mapDomainEqDegree] at h
+  rw [argumentInProof_483] at h
   unfold AbcStatement.ht
   rw [← Finset.sum_div, div_le_iff₀ hd, add_mul, div_mul_cancel₀ _ hd.ne']
   linarith

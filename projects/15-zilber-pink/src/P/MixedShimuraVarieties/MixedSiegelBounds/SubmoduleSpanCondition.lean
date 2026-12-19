@@ -38,7 +38,7 @@ attribute [local irreducible] SiegelOptimalBounds.E in
 theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (gc : MvPolynomialCondition) (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (go : InfinitePlaceValuationCondition 8) (al : InfinitePlaceSpecCondition 8) (recInProof_15 : InfinitePlaceClosedCondition_4 8)
     (li : SubringConditionSubmoduleSubmodule) (starIdentityLie : SubmoduleSpanCondition_15) : SubringSubCondition_7 := by
   classical
-  intro cutHsPolynomialIdentity hb idealMembership g M lv r 𝔲 D R finiteTypeEqSpec μ hμ 𝒢 pr a d H t p hp A1 A2 matrixCons
+  intro cutHsPolynomialIdentity hb argumentInProof_477 g M lv r 𝔲 D R finiteTypeEqSpec μ hμ 𝒢 pr a d H t p hp A1 A2 matrixCons
   have M0 := lv.1
   have powerSeriesCardLe : subringInProof 7 g M := lv.mono (by norm_num) le_rfl
   obtain ⟨c₀, 𝒯, hg⟩ := go g M lv
@@ -58,7 +58,7 @@ theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : subm
     obtain ⟨hValuationSubringGtPowerSeries, hPowerSeriesGt⟩ := (j2Impl ((σ : ℂ →+* ℂ).eqLocusField (RingHom.id ℂ)) fun y h => h).2 _
       ((mvPolynomialCastRingHom_2 _ _ pr le_rfl (K := (σ : ℂ →+* ℂ).eqLocusField (RingHom.id ℂ)) fun i => s (some i)).nontrivialTensorProduct subset_rfl)
     exact ⟨hValuationSubringGtPowerSeries.1 m, j1Impl, fun k => n (hPowerSeriesGt k)⟩
-  obtain ⟨c, subalgebraMatrixOfReal, idealMembership⟩ := idealMembership g M lv r R finiteTypeEqSpec.1
+  obtain ⟨c, subalgebraMatrixOfReal, argumentInProof_477⟩ := argumentInProof_477 g M lv r R finiteTypeEqSpec.1
   obtain ⟨pairIdentity, f1, f2, f3Impl⟩ := addBound_467 hAckBound subalgebraMatrixOfReal
   have cutHsPolynomialIdentity := cutHsPolynomialIdentity g M powerSeriesCardLe r 𝔲 D _ (leTransSubmodule finiteTypeEqSpec (rBound 131 R)) g r (2 * (c + 1)) _ le_rfl le_rfl (by omega) pairIdentity cut
   have hb := hb g M powerSeriesCardLe r 𝔲 D _ (leTransSubmodule finiteTypeEqSpec (rBound 131 R)) μ (hμ.trans (rBound 131 R)) 𝒢
@@ -82,7 +82,7 @@ theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : subm
   have hPowIdentity_619 : ∀ i : ℕ, 2 ≤ B * 2 ^ i ∧ 2 ≤ (B * 2 ^ i) ^ 2 := fun i => by
     have : B ≤ B * 2 ^ i := le_mul_of_one_le_right (by linarith) (one_le_pow₀ one_le_two)
     exact ⟨by linarith, by nlinarith⟩
-  have hIdealMembershipIdentity := idealMembership _ (hPowIdentity_619 0).2 Q SubmoduleMatrixCondition_4 q0
+  have hIdealMembershipIdentity := argumentInProof_477 _ (hPowIdentity_619 0).2 Q SubmoduleMatrixCondition_4 q0
   refine or_iff_not_imp_right.2 fun hGt_20 => ?_
   have hT := subgroupInProof.1
   have idealMvPolynomial_4 : IdealIndRenameBindData (D.θ p) (D.θ T) := (D.sep p pm T hT).2 (xMembership _ subgroupInProof)
@@ -116,7 +116,7 @@ theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : subm
   replace natAddEqOne := natAddEqOne.trans instIsUltrametricDistMatrix
   obtain ⟨k₁, _, hSnocLastNumberField_2, hHMembership, hSnocLastNumberField⟩ : ∃ (k₁ : snocLast) (_ : NumberField k₁), k ≤ k₁ ∧ (∀ i, η i ∈ k₁) ∧
       Module.finrank ℚ k₁ ≤ U * Module.finrank ℚ k := ⟨_, numberFieldIntermediateField k isAlgebraicInProof_151, le_sup_left, adjoinIffMvPolynomial k η, valuationIffTotalDegree A k isAlgebraicInProof_151 natAddEqOne⟩
-  obtain ⟨y, pts⟩ : ∃ y, MvPolynomialAevalCondition M T k₁ y := ⟨fun i => ⟨η i, hHMembership i⟩, hT, hSnocLastNumberField_2 aevalIdentity_14, fun _ => rfl⟩
+  obtain ⟨y, argumentInProof_498⟩ : ∃ y, MvPolynomialAevalCondition M T k₁ y := ⟨fun i => ⟨η i, hHMembership i⟩, hT, hSnocLastNumberField_2 aevalIdentity_14, fun _ => rfl⟩
   have hRec : ∀ (σ : ℂ ≃+* ℂ) T', (∀ o, σ (a' o) = a' o) → F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) (OptimalSubvarieties.co M) σ T T' → ¬ SubValuationSubringCondition 𝔲 (E 170 Q) T' := by
     rintro σ T' hσ cjImpl ⟨𝔫, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩
     obtain ⟨s1, s2, s3Impl⟩ := finrankLtMinpolyIdentity l hu n1 n2Impl
@@ -177,21 +177,21 @@ theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : subm
       have p2 : MvPolynomialAevalCondition M T' k₃ fun a => ⟨_, maxLeMaxRightMap a⟩ := ⟨cjImpl.2.1, expLeNorm aevalIdentity_14, fun a => (congrFun e'' a).symm⟩
       have le : ht (k := k₃) (fun a => ⟨η a, prodEqMul a⟩) / (B * 2 ^ i) ^ 2 + ((B * 2 ^ i) ^ 2) ^ c ≤
           ht y * (1 / (B * 2 ^ i) ^ 2) + Y := by
-        rw [mul_one_div, (logIdentity_2 h0 fun i => (pts.2.2 i).symm : ht (k := k₃) (fun a => ⟨η a, prodEqMul a⟩) = ht y)]
+        rw [mul_one_div, (logIdentity_2 h0 fun i => (argumentInProof_498.2.2 i).symm : ht (k := k₃) (fun a => ⟨η a, prodEqMul a⟩) = ht y)]
         exact add_le_add le_rfl (hPowIdentity_8 i j1Impl)
       rw [← e'']
       rcases j2Impl with rfl | instValuationSubringMax
       · exact ((hIdealMembershipIdentity 𝔲 T T' k₃ _ _ hu p1 p2).2.resolve_right (hRec _ _ s1 cjImpl)).mono (fun O x => ⟨x,
           .inl fun o => ne (e'.symm.trans (congrArg _ (mulDivMulLeftEq ((D.sep T hT T' cjImpl.2.1).2 o))))⟩) le
-      · exact ((idealMembership _ (hPowIdentity_619 i).2 (R + ⌈(B * 2 ^ i) ^ 2⌉₊) (Nat.le_add_right _ _) ((Nat.le_ceil _).trans (Nat.cast_le.2
+      · exact ((argumentInProof_477 _ (hPowIdentity_619 i).2 (R + ⌈(B * 2 ^ i) ^ 2⌉₊) (Nat.le_add_right _ _) ((Nat.le_ceil _).trans (Nat.cast_le.2
           (Nat.le_add_left _ _))) 𝔲 T T' k₃ _ _ hu p1 p2).1.resolve_right fun x => instValuationSubringMax ⟨T', ⟨_, s1, cjImpl⟩, e', x⟩).mono
           (fun O x => x) le
   have argumentInProof_141 : 0 < B := by linarith
   have e2 : submoduleInProof_3 k (DimFinrankCondition M 𝔲 T) (U * (ht y / B + Y)) := ((wt k).2.2.2 k₁ _ _ U hSnocLastNumberField_2).2 hSnocLastNumberField
-    (((hIdealMembershipIdentity 𝔲 T T k₁ y y hu pts pts).2.resolve_right (hRec (RingEquiv.refl ℂ) T (fun _ => rfl) ⟨hT, hT, 1, one_ne_zero,
+    (((hIdealMembershipIdentity 𝔲 T T k₁ y y hu argumentInProof_498 argumentInProof_498).2.resolve_right (hRec (RingEquiv.refl ℂ) T (fun _ => rfl) ⟨hT, hT, 1, one_ne_zero,
       (one_smul _ _).symm⟩)).mono (fun O x => ⟨⟨RingEquiv.refl ℂ, fun a _ _ => by simp, rfl⟩, .inr x⟩)
       (add_le_add (div_le_div_of_nonneg_left h0Impl argumentInProof_141 (by rw [pow_zero, mul_one]; nlinarith)) (hPowIdentity_8 0 (Nat.zero_le _))))
-  have e3Impl := hb k k₁ (fun i => ⟨a i, mk (.inl (some i))⟩) T IsCMConditionUniformBoundsCondition y _ aevalIdentity_14 (fun i => mk (.inr i)) pts nm (fun Φ a1 a2 a3 a4Impl => by
+  have e3Impl := hb k k₁ (fun i => ⟨a i, mk (.inl (some i))⟩) T IsCMConditionUniformBoundsCondition y _ aevalIdentity_14 (fun i => mk (.inr i)) argumentInProof_498 nm (fun Φ a1 a2 a3 a4Impl => by
     by_contra! x
     have := recInProof_15 g M lv r 𝔲 D _ Φ hV' a1 a3 a4Impl (by rwa [a2])
     exact ballInProof (by rwa [a2] at this)) e2
@@ -216,7 +216,7 @@ theorem idealMembershipMatrixCons (G : DomIntegralIdentityFinFaceData) (l : subm
     (le_self_pow₀ (one_le_mul_of_one_le_of_one_le IsNoetherianRingIsAlgebraicCondition (by linarith)) (by omega))
   obtain ⟨_, cc, -, n0, -⟩ := nm
   obtain ⟨m1, prodEqMul⟩ := matrixInProof_498 h0 D.α (x := F.totalDegreeEqAeval (OptimalSubvarieties.co M) (none, cc none) T) ⟨k₁, inferInstance, le_rfl, fun i => hHMembership (i, _)⟩
-    (fun i => ((matrixLeT h0 ⟨k₁, inferInstance, y, le_rfl, pts.2.2, e6⟩).2.1 (i, _) :)) (by linarith)
+    (fun i => ((matrixLeT h0 ⟨k₁, inferInstance, y, le_rfl, argumentInProof_498.2.2, e6⟩).2.1 (i, _) :)) (by linarith)
     fun i => (finiteTypeEqSpec.2.2.1 i).trans SubmoduleMatrixCondition_4
   have maxLeMaxRightMap := heightLogHeight_6 h0 m1 prodEqMul
   rw [degreeFinsuppEq D (invNeZeroDivEqInvMul n0)] at maxLeMaxRightMap

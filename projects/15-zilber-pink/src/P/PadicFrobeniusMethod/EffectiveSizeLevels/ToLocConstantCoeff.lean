@@ -178,7 +178,7 @@ theorem polynomialMemExistsSingle_2 {matrixMulVec : DerivationConditionMConditio
   have ackBound_6 : DerivationSubmoduleDiagonalCondition e.H ⊤ Δ.k := ⟨f1, fun _ _ _ => trivial⟩
   have z := psImpl p 1 _ _ mvPolynomialIsHomogeneous E.valuationInProof_2 (liftInProof E)
   have q := comapIdentity psImpl mvPolynomialIsHomogeneous r.finrankEqSubmodule.1
-  have evalEqZero_3 := famInProof_21 K o (E.K ⊤) (phiReplace e u.1 f) ackBound_6 (isoPhiReplace E nb Δ φ) f2 f3Impl f4 le_top z.2.2.1 (z.2.1 _ r.finrankEqSubmodule.1) fa
+  have argumentInProof_464 := famInProof_21 K o (E.K ⊤) (phiReplace e u.1 f) ackBound_6 (isoPhiReplace E nb Δ φ) f2 f3Impl f4 le_top z.2.2.1 (z.2.1 _ r.finrankEqSubmodule.1) fa
   obtain ⟨Y', hY, ty⟩ : ∃ Y', (Δ.k.map (constantCoeff.comp ξ))⁻¹ * Y * Δ.k.map constantCoeff = Y' ∧ PrimrecPrimrecRelCondition e.H (subMemSubmodule Δ.c)
       (Ideal.span {(p : e.W)}) (constantCoeff.comp Δ.F) (constantCoeff.comp (ξ.comp Δ.F)) Y' :=
     ⟨_, rfl, nilCons (pull K o (E.K ⊤) (phiReplace e u.1 f) ackBound_6 (isoPhiReplace E nb Δ φ) E.pderivEqTotalDegree y.1 y) (subMemSubmodule Δ.c).φ (subMemSubmodule Δ.c).G⟩
@@ -196,8 +196,8 @@ theorem polynomialMemExistsSingle_2 {matrixMulVec : DerivationConditionMConditio
   have k2Impl : (κ * Δ.k.map ξ).map constantCoeff ∈ ChevalleyGroups.G e.H ⊤ ⊤ := by
     rw [← mul_nonsing_inv_cancel_right _ (Matrix.map _ _) (analyticAtGtDet (E.subgroupEquiv_2 (.id _) y1Impl).1), e1]
     exact mul_mem (mul_mem j1Impl k1Impl) (E.subgroupEquiv_2 (.id _) y1Impl).2.1
-  refine ⟨ξ, κ, _, fa.1, fa.2.1, polynomialInProof_122, y.1, subringInProof_140 n' s, isNonarchimedeanFactorial, ?_, ⟨φ, f, evalEqZero_3⟩, E', on, rfl⟩
-  obtain ⟨-, b2Impl, F', b3Impl, b4Impl⟩ := evalEqZero_3
+  refine ⟨ξ, κ, _, fa.1, fa.2.1, polynomialInProof_122, y.1, subringInProof_140 n' s, isNonarchimedeanFactorial, ?_, ⟨φ, f, argumentInProof_464⟩, E', on, rfl⟩
+  obtain ⟨-, b2Impl, F', b3Impl, b4Impl⟩ := argumentInProof_464
   exact ⟨_, E.subInProof_6.2 ⟨_, k2Impl, rfl⟩, kerRange (kerRange b2Impl _) _, mul_mem (adjoinEqTop_4 w.1) ((E.subgroupEquiv_2 (.id _) k2Impl).2.2 _), Δ.c, _, presentedInChartIff v s, φ, _, f,
     ringHomCompAssoc_2 b3Impl _ q, differentiableAtEqToP w.2.2 (mvPolynomialInProof_41 b4Impl _ q)⟩
 

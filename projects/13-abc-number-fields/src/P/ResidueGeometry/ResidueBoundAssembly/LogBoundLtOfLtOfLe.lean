@@ -68,7 +68,7 @@ private theorem finsuppMembership (logBound : ParWidthFactorialBoundTestData p n
     rw [div_le_one mvPolynomialInProof]
     have : (3 : ℝ) ≤ ⌈l⌉₊ := by exact_mod_cast k3
     linarith [hw.expBound_4, hw.small]
-  obtain ⟨norm, isOpenMemTarget⟩ := T.toNNRealDist j hj ⌈l⌉₊ (fun v => ((v : ℕ) : ℤ) + 1) σ 1 E₁ E₂ k3
+  obtain ⟨norm, argumentInProof_479⟩ := T.toNNRealDist j hj ⌈l⌉₊ (fun v => ((v : ℕ) : ℤ) + 1) σ 1 E₁ E₂ k3
     (injectiveGtAdd (ZMod p) mvPolynomialIff) hα le_rfl hE
   have h₁ : ∀ v : Fin ⌈l⌉₊, (⌈l⌉₊ * radius (aevalNeIdeal T j E₁ E₂ (((v : ℕ) : ℤ) + 1))) ^ 2 - radius g ^ 2 ≤
       2 * ⌈l⌉₊ * lo η l * (hiEnd η l - lo η l) := by
@@ -77,7 +77,7 @@ private theorem finsuppMembership (logBound : ParWidthFactorialBoundTestData p n
   have h₂ : dist (((⌈l⌉₊ : ℝ≥0) * toNNRealSubmodule_2 η l)⁻¹ • g)
       (T.ValuationMvPolynomialCondition j (1 - 1 / ⌈l⌉₊) (isHomogeneousMemAlgebraMap E₁ E₂ σ) ⊞₂ T.ValuationMvPolynomialCondition j (1 / ⌈l⌉₊) E₂) ≤ η * √(2 * windowMass η) / ⌈l⌉₊ := by
     subst hg
-    exact isOpenMemTarget
+    exact argumentInProof_479
   refine ⟨?_, ?_⟩
   · have := h₁ ⟨0, by omega⟩
     rw [(shiftZModEqvEq T hj hE existsToAlgebraIsIntegral.le _).1] at this
@@ -139,14 +139,14 @@ end Tower
 
 theorem evalIdentity_9 : PrimeNeZeroCondition := by
   intro p _ _ submoduleInProof_29 n j t η l S E₁ E₂ logBound hj hE
-  have evalEqZero_3 := finsuppMembership S.T hj hE logBound
-  refine ⟨evalEqZero_3, fun σ => ?_⟩
-  obtain ⟨hPar_10, hPar_9, aevalEqAlgebraMap⟩ := evalEqZero_3 σ
+  have argumentInProof_464 := finsuppMembership S.T hj hE logBound
+  refine ⟨argumentInProof_464, fun σ => ?_⟩
+  obtain ⟨hPar_10, hPar_9, argumentInProof_446⟩ := argumentInProof_464 σ
   refine ⟨by rw [(S.coneIdentityMatrixIdentityEq _).2, hPar_10], by rw [(S.coneIdentityMatrixIdentityEq _).1, hPar_9], fun g hg => ?_⟩
   have mvPolynomialIff : ⌈l⌉₊ ≤ p := Nat.ceil_le.2 (by linarith [logBound.par.lp, logBound.par.two_le_l])
-  obtain ⟨factorialBound, isOpenMemTarget⟩ := aevalEqAlgebraMap _ rfl
+  obtain ⟨factorialBound, argumentInProof_479⟩ := argumentInProof_446 _ rfl
   rw [hg, ← S.appIncGt (injectiveGtAdd _ mvPolynomialIff), (S.coneIdentityMatrixIdentityEq _).2, ← S.isometryDistEqEq, S.distIdentity_8]
-  exact ⟨factorialBound, isOpenMemTarget⟩
+  exact ⟨factorialBound, argumentInProof_479⟩
 
 end Arithmetic.E.WidthExponentTheory
 

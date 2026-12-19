@@ -54,7 +54,7 @@ theorem existsDimSubgroupEquiv [u : submoduleInProof_25 s D.L 0] [CsImpl ℚ s D
       linear_combination (norm := noncomm_ring) -(q4Impl * N⁻¹ + Qᵀ * d) * Qᵀ * killingMatrix D.L ℚ - q3Impl * killingMatrix D.L ℚ, zero_mulVec]
 
 theorem evalEqFderiv (x : SubmoduleFrameSubalgebraEmbGraphData) {F : ℕ → ℕ} (γ : submoduleCompletion F) : SubringCharZeroCondition (casesZero F) := by
-  intro n D μ₀ h₀ g r B 𝔲 e f R ⟨smImpl, existsCastSubmatrix, ⟨sd, _⟩, c1, c2, _⟩
+  intro n D μ₀ h₀ g r B 𝔲 e f R ⟨smImpl, argumentInProof_466, ⟨sd, _⟩, c1, c2, _⟩
   obtain ⟨y₀, v, t, h, hvImpl, ht, rfl⟩ := id h₀
   obtain ⟨s, b, l⟩ : ∃ s : Sc, s.R = R ∧ s.mvPolynomialInProof_3 60 ≤ casesZero F R := ⟨sAImpl sd.1, rfl, powBoundInProof_5 γ (by omega) R⟩
   subst b
@@ -94,7 +94,7 @@ theorem evalEqFderiv (x : SubmoduleFrameSubalgebraEmbGraphData) {F : ℕ → ℕ
   refine ⟨n, ⟨fun i => primrecEqAdd e (β *ᵥ Pi.single i 1), fun i => primrecEqAdd e ((subgroupEquiv_4 D ℚ - β * e.α) *ᵥ Pi.single i 1), mvPolynomialInProof_22 μ, OptimalSubvarieties.rankLeMinpoly (e.σ μ).1,
     Fintype.linearIndependent_iff.2 fun c o => congrFun (?_ : c = 0), fun i j => ?_, fun _ => (idealSpanIdentity_4 e x _).2.1, fun _ => (idealSpanIdentity_4 e x _).2.1,
     fun _ => ⟨fun _ => z1Impl _ _ (a.mvPolynomialMembership_19 _), fun _ => z1Impl _ _ (z0 _)⟩, (vMembership_4 e m).1.1.2, (((x.G.f.coefficientNormInProof_4 g).1 _ (vMembership_4 e m).1.1.2).2.2.2.2 _).2 (mEqN fun φ => ?_)⟩,
-    (le_of_add_le_left existsCastSubmatrix).trans ((s.up (i := 0)).trans l), (le_seq_of_le s _ _).trans l, fun i => c3Impl _ ⟨integralBound s _⟩, fun i => c3Impl _ ⟨integralBound s _⟩⟩
+    (le_of_add_le_left argumentInProof_466).trans ((s.up (i := 0)).trans l), (le_seq_of_le s _ _).trans l, fun i => c3Impl _ ⟨integralBound s _⟩, fun i => c3Impl _ ⟨integralBound s _⟩⟩
   · rw [smImpl] at o
     have := congrArg (e.α *ᵥ ·) (f (β *ᵥ c - mapDomainEqDegree D ℚ (β *ᵥ c) • D.w) (sub_mem (S := Submodule ℚ _) (a.mvPolynomialMembership_19 c) ((G D ℚ 0).smul_mem _ finsuppStrictBound)) ?_)
     · simpa [mulVec_sub, mulVec_smul, subringInProof_25 e, a.inv] using this

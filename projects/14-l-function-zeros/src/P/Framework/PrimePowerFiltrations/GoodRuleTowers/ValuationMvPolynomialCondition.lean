@@ -128,15 +128,15 @@ theorem zeroGe_2 {G' : PrimePowerFiltrationRule W (j + 1)} (hG' : O.Lift 1 (wind
   have coneAckMembershipNe := mulIdentity_113 h hα hk eγ
   have hon := smulMeasurableRealToNNReal hq.isBoundedWeight C.card
   have hoff := indicatorMeasurableSetSingleton hq.isBoundedWeight
-  have aevalEqAlgebraMap := aevalIdentityEqCard (O := O) hq.isBoundedWeight g C (fun μ _ => (coneAckMembershipNe μ).1) s
+  have argumentInProof_446 := aevalIdentityEqCard (O := O) hq.isBoundedWeight g C (fun μ _ => (coneAckMembershipNe μ).1) s
   have existsLogAbsoluteValue := powIdentity_35 O.Z law h d₁ hoff 0 1 fun μ _ => by rw [(coneAckMembershipNe μ).2.2]; ring
   refine ⟨?_, ?_, ?_⟩
-  · rw [powEqCard h hG hq, powEqMatrixIdentity h hG hq, aevalEqAlgebraMap, powEqMatrix, O.Z.matrixEqZero_7 hon hoff ind, existsLogAbsoluteValue,
+  · rw [powEqCard h hG hq, powEqMatrixIdentity h hG hq, argumentInProof_446, powEqMatrix, O.Z.matrixEqZero_7 hon hoff ind, existsLogAbsoluteValue,
       powIdentity_35 O.Z law h d₀ hon (C.card * α * lo η l) (-1) fun μ _ => by
         rw [(coneAckMembershipNe μ).2.1]; ring,
       powIdentity_35 O.Z law h d₀ hq.isBoundedWeight (lo η l * α) 0 fun μ _ => by rw [eγ]; ring]
     ring
-  · rw [distIdentity_49 h hG hq, aevalEqAlgebraMap, ← boxEqTop (O.Z.F ((C.card : ℝ≥0) • γ) (matrixIdentity_10 g s)),
+  · rw [distIdentity_49 h hG hq, argumentInProof_446, ← boxEqTop (O.Z.F ((C.card : ℝ≥0) • γ) (matrixIdentity_10 g s)),
       ← valueEqZero_25 O.Z d₁, distIdentity_33 O.Z ind hon hoff (hq.isBoundedWeight.smul _) constMeasure, valueEqZero_25 O.Z d₁,
       ← radius, existsLogAbsoluteValue, distEqPow_2 O.Z law h d₀ hon (hq.isBoundedWeight.smul _) 0 (-1) fun μ _ => by
         simp [(coneAckMembershipNe μ).2.1, eγ]; ring]
@@ -156,7 +156,7 @@ theorem zeroGe_2 {G' : PrimePowerFiltrationRule W (j + 1)} (hG' : O.Lift 1 (wind
   have T := starIdentity O h hG g
   rw [← (distIdentity_9 h hG O.T ((isClosedInProof_3 h hG g).1.smul _ _ mem) (AtTopMatrixCondition.uMembership mem')).1, O.T.huMatrixEq,
     ← LiftingModel.embed, ← LiftingModel.embed, grImpl, hClsIdentity, boxIdentity _ (aevalIdentity_3 O γ g C s), smul_smul,
-    inv_mul_cancel₀ toSubringInProof, aevalEqAlgebraMap, boxIdentity, ← O.Z.smulEq hon _ d₀, ← O.Z.smulEq hoff _ d₁,
+    inv_mul_cancel₀ toSubringInProof, argumentInProof_446, boxIdentity, ← O.Z.smulEq hon _ d₀, ← O.Z.smulEq hoff _ d₁,
     T.distBound (T.boxOnePoint (memInProof O h hG g (hon.smul _) d₀) (memInProof O h hG g (hoff.smul _) d₁))
       (T.boxOnePoint (memInProof O h hG g l₀.isBoundedWeight d₀) (memInProof O h hG g l₁.isBoundedWeight d₁))]
   have hCardEqDivNonneg : 0 ≤ η / C.card := div_nonneg h.eta_pos.le mvPolynomialInProof.le

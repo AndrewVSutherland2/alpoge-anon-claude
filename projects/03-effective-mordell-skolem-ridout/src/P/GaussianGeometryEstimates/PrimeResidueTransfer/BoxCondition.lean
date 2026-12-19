@@ -79,7 +79,7 @@ theorem existsErrSupportMonomial {C : ℝ} (hA : d.NumberFieldAlgebraMapConditio
       have mono : ∀ {e : ℝ}, e ≤ A.localBoxSumDefect P (y l) Y + err P → √(8 * ρ * e) ≤ √(8 * ρ * (A.localBoxSumDefect P (y l) Y + err P)) :=
         fun he => Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left he (by positivity))
       have new := (Real.le_sqrt_of_sq_le step).trans (mono (le_add_of_nonneg_right (h.valueNonneg_13 P)))
-      have toLexIdentity := mul_le_mul_of_nonneg_left (mono (le_add_of_nonneg_left (col P))) (Nat.cast_nonneg (α := ℝ) s.card)
+      have argumentInProof_514 := mul_le_mul_of_nonneg_left (mono (le_add_of_nonneg_left (col P))) (Nat.cast_nonneg (α := ℝ) s.card)
       have both := distBound (A.reduceFiltration P (y l)) (A.reduceFiltration P Y) (f (a l)) (f (∑ l ∈ s, a l))
       have triImpl := dist_triangle (A.reduceFiltration P (y l ⊞₂ Y)) (A.reduceFiltration P (y l) ⊞₂ A.reduceFiltration P Y) (f (a l) ⊞₂ f (∑ l ∈ s, a l))
       simp only [Finset.sum_cons, Finset.card_cons, Nat.cast_add, Nat.cast_one, add]

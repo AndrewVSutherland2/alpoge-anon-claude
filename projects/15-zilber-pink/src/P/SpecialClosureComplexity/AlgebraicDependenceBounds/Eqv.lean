@@ -126,8 +126,8 @@ theorem totalDegreeEqAeval (a2 : SiegelModularVarieties.F.SubfieldCountableCondi
   rw [← hL] at hLNonneg ⊢
   have : NeZero L := ⟨hLNonneg.ne'⟩
   have := (finrankLeNcard D.n (L := L)).1
-  refine ⟨_, Nat.card_pos, (finrankLeNcard D.n).2, fun α I totalDegreeIffEval => ?_⟩
-  obtain ⟨α', b⟩ := existsDetNatAbs_3 I totalDegreeIffEval
+  refine ⟨_, Nat.card_pos, (finrankLeNcard D.n).2, fun α I argumentInProof_518 => ?_⟩
+  obtain ⟨α', b⟩ := existsDetNatAbs_3 I argumentInProof_518
   have cjImpl : ∀ σ : ℂ ≃+* ℂ, (∀ a ∈ AlgebraicNumbersImpl, σ a = a) → ∀ y ∈ D'.X, ∃ y' ∈ D'.X, ∃ t : ℂ, t ≠ 0 ∧ ∀ i j,
       z (aevalIff_2 α y') i * z' y' j = t * σ (z (aevalIff_2 α y) i * z' y j) := fun σ s y hy => by
     obtain ⟨y', u, m, g⟩ := ((S.C D').ex L σ hLNonneg valuationIdentity_8 (baseMvPolynomialEq s hLNonneg valuationIdentity_8)).1 y hy

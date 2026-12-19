@@ -73,13 +73,13 @@ theorem isMaximalIffAlgebraMap (la : IsAlgClosedLaurentSeriesCondition) [IsAlgCl
     (s' : Function.Surjective ρ') (z : RingHom.ker ρ' = idealValuationSubring p S) (c : ρ'.comp i = f.comp ρ) (c1 : ∀ c, f (psImpl k (C c)) = psImpl k (C c))
     (c2 : ∀ v, v ∈ (psImpl k).range ↔ (f.comp (psImpl k)).IsIntegralElem v) {x : R →+* S} (h : baseVarInProof ρ' x) {a b : Fin n → R}
     (q : (p : R) ∣ ∑ l, a l * b l - 1) : IsUnit (∑ l, γ (x (a l)) * γ' (x (b l))) := by
-  obtain ⟨τ, g, -, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := surjectiveIffIsIntegralElem la u s' z
+  obtain ⟨τ, g, -, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := surjectiveIffIsIntegralElem la u s' z
   obtain ⟨g', powBoundInProof_10⟩ := PureShimura.PadicFrobenius.EqLiftRingHomFactorPowTheory.cardEqAlgebraMap ρ' s' (τ.comp γ') fun r v => t2.ge (PureShimura.FrobeniusLifts.atomBound γ' (z.le v))
   have submoduleIffSubalgebra : g'.comp f = g.comp f := (RingHom.cancel_right s).1 (by
     rw [RingHom.comp_assoc, RingHom.comp_assoc, ← c, ← RingHom.comp_assoc _ _ g, ← t3Impl, RingHom.comp_assoc, e]
     exact RingHom.ext fun r => powBoundInProof_10 _)
   obtain ⟨y, hy⟩ := xIdentity_103 injectiveInProof_76 (ρ'.comp x) h
-  obtain ⟨m, hm⟩ := xIdentity_103 injectiveInProof_76 (g.comp (psImpl k)) fun r => (ltOfLeOfNeSubAddCancel _).2 (RingHom.isIntegralElem_map _)
+  obtain ⟨m, hm⟩ := xIdentity_103 injectiveInProof_76 (g.comp (psImpl k)) fun r => (argumentInProof_482 _).2 (RingHom.isIntegralElem_map _)
   obtain ⟨m', hm'⟩ := xIdentity_103 injectiveInProof_76 (g'.comp (psImpl k)) fun r => matrixMvPolynomial_9 (f := g'.comp (f.comp (psImpl k))) (fun r => by
     obtain ⟨v, w⟩ := (c2 _).2 (RingHom.isIntegralElem_map (x := r) _)
     exact ⟨m v, (DFunLike.congr_fun hm v).trans ((congrArg g w).trans (DFunLike.congr_fun submoduleIffSubalgebra _).symm)⟩) (((c2 _).1 ⟨r, rfl⟩).map g')
@@ -135,13 +135,13 @@ theorem intermediateFieldEqTrdeg (w : SubringCountableCondition) (mvPolynomialSu
     (PureShimura.FrobeniusLifts.atomBound z₀ (Ideal.mem_span_singleton_self _))
   obtain ⟨T, _, ψ, i, z₁, u₁, addBound, -⟩ := un.1 p _ _ T₀ π₁ mvPolynomialIsHomogeneous V₁.pad ((mvPolynomialSubring p _ _ J (valuationSubringInProof_3 w _)).1 _ _ S₁.2.2.1) matrixInProof_953 z₀ Q u₀.self r1 r2
   have u' := u₀.comp u₁
-  obtain ⟨ρ', f, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := surjectiveIffIsIntegralElem la u' s (o.2.2.2.eq_of_le (RingHom.ker_ne_top ρ) ((Ideal.span_singleton_le_iff_mem _).2 z)).symm
+  obtain ⟨ρ', f, t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := surjectiveIffIsIntegralElem la u' s (o.2.2.2.eq_of_le (RingHom.ker_ne_top ρ) ((Ideal.span_singleton_le_iff_mem _).2 z)).symm
   have e3Impl : z₁.comp (π₁.comp I.x) = (i.comp i₀).comp x := by rw [← RingHom.comp_assoc, addBound, RingHom.comp_assoc, ← e1]; rfl
-  obtain ⟨V, v, b, π, y, g, -, ⟨submoduleInProof_8, hExistsSingleMembership_2, hm, elimMono, S⟩, rfl, isIntegralZMod⟩ := ch N _ M countableMvPolynomial a m J φ₀ I l₀ nb n a₁ κ V₁ π₁ y₁ g₁ S₁ T k ρ' z₁ u₁.1 t1 t2 fun r => by
+  obtain ⟨V, v, b, π, y, g, -, ⟨argumentInProof_510, hExistsSingleMembership_2, hm, elimMono, S⟩, rfl, isIntegralZMod⟩ := ch N _ M countableMvPolynomial a m J φ₀ I l₀ nb n a₁ κ V₁ π₁ y₁ g₁ S₁ T k ρ' z₁ u₁.1 t1 t2 fun r => by
     obtain ⟨d, hd⟩ := matrixInProof r
     rw [e3Impl, show ρ' ((i.comp i₀).comp x r) = f _ from (DFunLike.congr_fun t3Impl (x r)).trans (congrArg f hd.symm)]
-    exact (ltOfLeOfNeSubAddCancel _).2 (RingHom.isIntegralElem_map (f.comp (PadicEtaleCharts.psImpl k)))
-  obtain ⟨f1, -, f3Impl, -⟩ := isHomogeneousIdentity M countableMvPolynomial a m b submoduleInProof_8 N κ V _ _ _ S
+    exact (argumentInProof_482 _).2 (RingHom.isIntegralElem_map (f.comp (PadicEtaleCharts.psImpl k)))
+  obtain ⟨f1, -, f3Impl, -⟩ := isHomogeneousIdentity M countableMvPolynomial a m b argumentInProof_510 N κ V _ _ _ S
   have e4 : v.comp V.j = (i.comp i₀).comp j := by rw [← hm.jjImpl, ← RingHom.comp_assoc π₁, addBound, RingHom.comp_assoc, ← e2]; rfl
   have a2 := addMemIsUnitNonsingInvIff (aevalIdentity_7 (coeffGt elimMono) v) (isAlgebraicValuation (aevalIdentity_7 (coeffGt a₀) i))
   have e5 : (g * n.map V.j * I.e.map (π.comp π₁)).map v = g.map v * (g₀.map i)⁻¹ * (constInProof φ G Γ N).map (i.comp i₀) := by
@@ -149,7 +149,7 @@ theorem intermediateFieldEqTrdeg (w : SubringCountableCondition) (mvPolynomialSu
       ← nonsing_inv_mul_cancel_right _ (Matrix.map _ i₀) (analyticAtGtDet (aevalIdentity_7 (coeffGt valuationIdentity_15) z₀)), q, Matrix.map_mul, Matrix.map_mul, ← mul_assoc, ← mul_assoc,
       nonsing_inv_mul_cancel_right _ _ (analyticAtGtDet (aevalIdentity_7 (coeffGt a₀) i))]
     rfl
-  have P₁ := ((psImpl _ N a m b submoduleInProof_8 κ _ _ _ _ _).2 f1).1 T v
+  have P₁ := ((psImpl _ N a m b argumentInProof_510 κ _ _ _ _ _).2 f1).1 T v
   replace f3Impl := f3Impl T ψ v
   rw [e5, show v.comp ((π.comp π₁).comp I.x) = _ from e3Impl] at P₁ f3Impl
   rw [e4] at P₁
@@ -160,27 +160,27 @@ theorem intermediateFieldEqTrdeg (w : SubringCountableCondition) (mvPolynomialSu
   have key : ∀ (T' : Type) [CommRing T'] χ (γ γ' : T →+* T'), PrimeAlgebraicNumbersCondition p ψ χ γ → γ.comp ι = γ'.comp ι →
       γ.comp y' = γ'.comp y' ∧ g'.map γ = g'.map γ' := fun T' _ χ γ γ' d d' => by
     have d₁ := u'.comp d
-    have A := ((psImpl _ N a m b submoduleInProof_8 κ _ _ _ _ _).2 P₁).1 T' γ'
-    have A₀ := ((psImpl _ N a m b submoduleInProof_8 κ _ _ _ _ _).2 P₁).1 T' γ
+    have A := ((psImpl _ N a m b argumentInProof_510 κ _ _ _ _ _).2 P₁).1 T' γ'
+    have A₀ := ((psImpl _ N a m b argumentInProof_510 κ _ _ _ _ _).2 P₁).1 T' γ
     rw [Matrix.map_mul] at A₀
     have inlInrSubmodule := analyticAtGtDet (aevalIdentity_7 a2 γ)
     rw [← RingHom.comp_assoc j, ← RingHom.comp_assoc x, Matrix.map_mul, show (Matrix.map _ ι).map γ' = (constInProof φ G Γ N).map (γ'.comp ι) from rfl,
       ← d', ← nonsing_inv_mul_cancel_right _ (g'.map γ') inlInrSubmodule, mul_assoc] at A
-    obtain ⟨_, r, r', d2, d3⟩ := (sp M countableMvPolynomial b submoduleInProof_8 T' ((γ.comp ι).comp j) d.1 _ (mulMemExistsSingle hExistsSingleMembership_2 (existsSingleMembership h3 hExistsSingleMembership_2))).2
+    obtain ⟨_, r, r', d2, d3⟩ := (sp M countableMvPolynomial b argumentInProof_510 T' ((γ.comp ι).comp j) d.1 _ (mulMemExistsSingle hExistsSingleMembership_2 (existsSingleMembership h3 hExistsSingleMembership_2))).2
     obtain ⟨mulLePow, valuationIdentity_8, -⟩ := d3 _ _ _ (lamGt M countableMvPolynomial a m T' _ χ ⟨d.1, d.2.2.1, by
-      rw [← RingHom.comp_assoc, d₁.2.2.2.1, RingHom.comp_assoc, o.2.2.1]; rfl, d.2.1⟩ N _ _ b submoduleInProof_8 b submoduleInProof_8 κ hExistsSingleMembership_2 κ hExistsSingleMembership_2 _ _ _ _
+      rw [← RingHom.comp_assoc, d₁.2.2.2.1, RingHom.comp_assoc, o.2.2.1]; rfl, d.2.1⟩ N _ _ b argumentInProof_510 b argumentInProof_510 κ hExistsSingleMembership_2 κ hExistsSingleMembership_2 _ _ _ _
       ⟨_, l₀, ringHomCompAssoc F d₁.2.2.2.1.symm⟩ ((h.map (γ.comp ι)).imp fun _ u => u.trans (mapDetIsRegularEq _).symm) (addMemIsUnitNonsingInvIff (aevalIdentity_7 a2 γ') (isAlgebraicValuation (aevalIdentity_7 a2 γ))).1.1
-      A₀ A) (isMaximalIffAlgebraMap la d d' s t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel isIntegralZMod d2) (mvPolynomialEqAdjoin d.1 d.2.1).toNontrivial
+      A₀ A) (isMaximalIffAlgebraMap la d d' s t1 t2 t3Impl univPiFinset argumentInProof_482 isIntegralZMod d2) (mvPolynomialEqAdjoin d.1 d.2.1).toNontrivial
     exact ⟨mulLePow, by rw [← nonsing_inv_mul_cancel_right _ (g'.map γ') inlInrSubmodule, valuationIdentity_8, one_mul]⟩
   obtain ⟨x', rfl⟩ := xIdentity_103 ijImpl y' fun r => un.2 p O T φ ψ ι _ mvPolynomialIsHomogeneous o' u' fun T' _ χ γ γ' d _ d' => DFunLike.congr_fun (key T' χ γ γ' d d').1 r
   choose g₂ hg using fun r t => un.2 p O T φ ψ ι (g' r t) mvPolynomialIsHomogeneous o' u' fun T' _ χ γ γ' d _ d' => congrFun₂ (key T' χ γ γ' d d').2 r t
   obtain rfl : (of g₂).map ι = g' := Matrix.ext hg
   rw [← Matrix.map_mul] at P₁ f3Impl
-  obtain ⟨⟨argumentInProof_201, lb⟩, cardFactorial⟩ := matrixInProof_23 _ b submoduleInProof_8
+  obtain ⟨⟨argumentInProof_201, lb⟩, cardFactorial⟩ := matrixInProof_23 _ b argumentInProof_510
   obtain ⟨⟨G₂, decayLog, -⟩, -⟩ := fb _ _ _ (cardFactorial _ lb).1 O φ x' o.1 o.2.1
-  refine ⟨b, submoduleInProof_8, κ, hExistsSingleMembership_2, x', of g₂, G₂, fun r => matrixMvPolynomial_9 (fun r => ⟨r, rfl⟩) (RingHom.IsIntegralElem.of_map f.injective
-    ((ltOfLeOfNeSubAddCancel _).1 ((DFunLike.congr_fun t3Impl (x' r)) ▸ isIntegralZMod r))), ⟨isUnitInProof_34 o.1 o.2.2.2 u'.2.1.ne_top ι a2.1.1, fun r => Matrix.map_injective ijImpl (by
-      simp only [Matrix.map_mul, ← algebraMapIdentity_2, ← ringHomMapMulVecEq, a2.1.2])⟩, ((psImpl _ N a m b submoduleInProof_8 κ O j x x' _).1 T ι).2.2 (o'.inrBound u') u'.1.1 P₁, ⟨_, lb, decayLog⟩, ?_⟩
+  refine ⟨b, argumentInProof_510, κ, hExistsSingleMembership_2, x', of g₂, G₂, fun r => matrixMvPolynomial_9 (fun r => ⟨r, rfl⟩) (RingHom.IsIntegralElem.of_map f.injective
+    ((argumentInProof_482 _).1 ((DFunLike.congr_fun t3Impl (x' r)) ▸ isIntegralZMod r))), ⟨isUnitInProof_34 o.1 o.2.2.2 u'.2.1.ne_top ι a2.1.1, fun r => Matrix.map_injective ijImpl (by
+      simp only [Matrix.map_mul, ← algebraMapIdentity_2, ← ringHomMapMulVecEq, a2.1.2])⟩, ((psImpl _ N a m b argumentInProof_510 κ O j x x' _).1 T ι).2.2 (o'.inrBound u') u'.1.1 P₁, ⟨_, lb, decayLog⟩, ?_⟩
   obtain ⟨-, ⟨-, ⟨Γ', d1⟩, -⟩, d2⟩ := (mulIdentity_5 O φ N G G' Γ o.1 ⟨⟨((fb _ _ _ ok O φ x o.1 o.2.1).2 G F).1, wn⟩,
     mul_one Γ ▸ up O φ (.id O) 1 o' (isUnitOneDiagonal (Λ := ⊤)).1, c⟩).1
   have d3 : CommuteIsHomogeneousCondition φ G G₂ (of g₂ * constInProof φ G Γ N) := Matrix.map_injective ijImpl (Matrix.map_mul.trans ((f3Impl _ _ u'.1 u'.2.2.1

@@ -210,15 +210,15 @@ theorem algebraMapBound_14 {T B d algebraMapInProof Λ : ℝ} {c cH c'' c' : ℕ
     (OutParamAbsLeScaleClass.powBoundInProof_80 hT2Impl (c + 10)) 3
   exact (h.valDual hB hT2Impl (by omega) (by omega)).trans hΛ
 
-theorem algebraMapLeC {T B d algebraMapInProof Λ : ℝ} {c cH c'' c' totalDegreeIffEval : ℕ} (hT : 100 ≤ T) (hB : 1 ≤ B) (hdn : (totalDegreeIffEval : ℝ) = d)
+theorem algebraMapLeC {T B d algebraMapInProof Λ : ℝ} {c cH c'' c' argumentInProof_518 : ℕ} (hT : 100 ≤ T) (hB : 1 ≤ B) (hdn : (argumentInProof_518 : ℝ) = d)
     (hd : 1 ≤ d) (hdc : d ≤ algebraMapInProof) (hcTImpl : algebraMapInProof ≤ T) (hcImpl : 2 * cH + 5 * c + 50 ≤ c'') (hc' : 21 * (c'' + c) ≤ c')
     (hΛ : (B * T) ^ c' ≤ Λ) :
-    d * (8 * (totalDegreeIffEval * (T ^ cH + 2)) * (totalDegreeIffEval : ℝ) ^ 3 * (totalDegreeIffEval * (B * T ^ cH) + algebraMapInProof * totalDegreeIffEval * (totalDegreeIffEval * (T ^ cH + 2)) *
-        Real.log (2 * (totalDegreeIffEval * (T ^ cH + 2)) / (T ^ (c + 10))⁻¹))) / 1 ^ 3 ≤ Λ ∧
-      2 * (totalDegreeIffEval * (T ^ cH + 2)) ≤ B * T ^ c'' ∧
-      totalDegreeIffEval * (B * T ^ cH) + algebraMapInProof * totalDegreeIffEval * (totalDegreeIffEval * (T ^ cH + 2)) * Real.log (2 * (totalDegreeIffEval * (T ^ cH + 2)) / (T ^ (c + 10))⁻¹) ≤
+    d * (8 * (argumentInProof_518 * (T ^ cH + 2)) * (argumentInProof_518 : ℝ) ^ 3 * (argumentInProof_518 * (B * T ^ cH) + algebraMapInProof * argumentInProof_518 * (argumentInProof_518 * (T ^ cH + 2)) *
+        Real.log (2 * (argumentInProof_518 * (T ^ cH + 2)) / (T ^ (c + 10))⁻¹))) / 1 ^ 3 ≤ Λ ∧
+      2 * (argumentInProof_518 * (T ^ cH + 2)) ≤ B * T ^ c'' ∧
+      argumentInProof_518 * (B * T ^ cH) + algebraMapInProof * argumentInProof_518 * (argumentInProof_518 * (T ^ cH + 2)) * Real.log (2 * (argumentInProof_518 * (T ^ cH + 2)) / (T ^ (c + 10))⁻¹) ≤
         B * T ^ c'' ∧
-      20 * totalDegreeIffEval * (T ^ (c + 10))⁻¹ ≤ (T ^ c)⁻¹ / T ^ 2 := by
+      20 * argumentInProof_518 * (T ^ (c + 10))⁻¹ ≤ (T ^ c)⁻¹ / T ^ 2 := by
   have hT2Impl : (2:ℝ) ≤ T := by linarith
   have coefficientNormInProof : (1:ℝ) ≤ T := by linarith
   have hT0Impl : (0:ℝ) < T := by linarith
@@ -227,11 +227,11 @@ theorem algebraMapLeC {T B d algebraMapInProof Λ : ℝ} {c cH c'' c' totalDegre
   have h2 : OutParamAbsLeScaleClass B T 2 0 1 := OutParamAbsLeScaleClass.small (by norm_num) hT2Impl
   have h8Impl : OutParamAbsLeScaleClass B T 8 0 1 := OutParamAbsLeScaleClass.small (by norm_num) (by linarith)
   have hd' : OutParamAbsLeScaleClass B T d 0 1 := OutParamAbsLeScaleClass.small (by linarith) (hdc.trans hcTImpl)
-  have hn : OutParamAbsLeScaleClass B T (totalDegreeIffEval : ℝ) 0 1 := OutParamAbsLeScaleClass.small (Nat.cast_nonneg _) (by rw [hdn]; linarith)
+  have hn : OutParamAbsLeScaleClass B T (argumentInProof_518 : ℝ) 0 1 := OutParamAbsLeScaleClass.small (Nat.cast_nonneg _) (by rw [hdn]; linarith)
   have hAlgebraMapLeT : OutParamAbsLeScaleClass B T algebraMapInProof 0 1 := OutParamAbsLeScaleClass.small (by linarith) hcTImpl
   have hP2 := (OutParamAbsLeScaleClass.powBoundInProof_80 (B := B) hT2Impl cH).add hB hT2Impl h2
   have hnPImpl := hn.mul hB hT2Impl hP2
-  have h1 : (1:ℝ) ≤ 2 * (totalDegreeIffEval * (T ^ cH + 2)) / (T ^ (c + 10))⁻¹ :=
+  have h1 : (1:ℝ) ≤ 2 * (argumentInProof_518 * (T ^ cH + 2)) / (T ^ (c + 10))⁻¹ :=
     oneBound_338 (by rw [hdn]; nlinarith) hE1
   have hJImpl := (hn.mul hB hT2Impl ((OutParamAbsLeScaleClass.algebraMapIdentity hB).mul hB hT2Impl (OutParamAbsLeScaleClass.powBoundInProof_80 hT2Impl cH))).add hB hT2Impl
     (((hAlgebraMapLeT.mul hB hT2Impl hn).mul hB hT2Impl hnPImpl).mul hB hT2Impl
@@ -248,15 +248,15 @@ theorem algebraMapLeC {T B d algebraMapInProof Λ : ℝ} {c cH c'' c' totalDegre
     rw [hsplit, div_eq_mul_inv]
     have ha : 0 ≤ (T ^ c)⁻¹ * (T ^ 2)⁻¹ :=
       mul_nonneg (inv_nonneg.2 (pow_nonneg hT0Impl.le _)) (inv_nonneg.2 (pow_nonneg hT0Impl.le _))
-    have hdt : (totalDegreeIffEval : ℝ) * T⁻¹ ≤ 1 := by
-      calc (totalDegreeIffEval : ℝ) * T⁻¹ ≤ T * T⁻¹ :=
+    have hdt : (argumentInProof_518 : ℝ) * T⁻¹ ≤ 1 := by
+      calc (argumentInProof_518 : ℝ) * T⁻¹ ≤ T * T⁻¹ :=
             mul_le_mul_of_nonneg_right (by rw [hdn]; linarith) (inv_nonneg.2 hT0Impl.le)
         _ = 1 := mul_inv_cancel₀ hT0Impl.ne'
     have hq : (T ^ 7)⁻¹ ≤ 1 / 10 ^ 6 := powBoundInProof_978 hT (by norm_num)
     have hq0Impl : 0 ≤ (T ^ 7)⁻¹ := inv_nonneg.2 (pow_nonneg hT0Impl.le _)
-    have hprodImpl : (totalDegreeIffEval : ℝ) * T⁻¹ * (T ^ 7)⁻¹ ≤ 1 * (1 / 10 ^ 6) := mul_le_mul hdt hq hq0Impl zero_le_one
-    calc 20 * (totalDegreeIffEval : ℝ) * ((T ^ c)⁻¹ * ((T ^ 2)⁻¹ * (T⁻¹ * (T ^ 7)⁻¹)))
-        = (T ^ c)⁻¹ * (T ^ 2)⁻¹ * (20 * ((totalDegreeIffEval : ℝ) * T⁻¹ * (T ^ 7)⁻¹)) := by ring
+    have hprodImpl : (argumentInProof_518 : ℝ) * T⁻¹ * (T ^ 7)⁻¹ ≤ 1 * (1 / 10 ^ 6) := mul_le_mul hdt hq hq0Impl zero_le_one
+    calc 20 * (argumentInProof_518 : ℝ) * ((T ^ c)⁻¹ * ((T ^ 2)⁻¹ * (T⁻¹ * (T ^ 7)⁻¹)))
+        = (T ^ c)⁻¹ * (T ^ 2)⁻¹ * (20 * ((argumentInProof_518 : ℝ) * T⁻¹ * (T ^ 7)⁻¹)) := by ring
       _ ≤ (T ^ c)⁻¹ * (T ^ 2)⁻¹ * 1 := mul_le_mul_of_nonneg_left (by linarith) ha
       _ = (T ^ c)⁻¹ * (T ^ 2)⁻¹ := mul_one _
 

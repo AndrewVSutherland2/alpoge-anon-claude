@@ -121,9 +121,9 @@ theorem valueNonnegPolynomialLe (d : FiniteMassSubmoduleSystem.LaxHom M N) (hd :
   obtain ⟨e, he⟩ := existsComapBoundInvInv hd hk
   have hz : e.z = d.mapFiltration c.z := by rw [he.z, hc.z, zIdentityIdentity_5, d.continuousContinuousEq_2]
   obtain ⟨comapBoundZeroLeOneLe, hip, -⟩ := matrixIdentity_36 d hd (hc.comapBoundZeroLeOneLe (matrixIdentityMatrixBound d hd)).2
-  have topInProof : L2Filtration.IsOpposite (d.mapFiltration c.z') (d.mapFiltration c.z) :=
+  have argumentInProof_516 : L2Filtration.IsOpposite (d.mapFiltration c.z') (d.mapFiltration c.z) :=
     matrixIdentity_124 d c.topInProof.symm ((hc.subInProof_65 hk).lawEq d hip.le).le
-  exact ⟨e, he, hz, (wIdentity_10 e.topInProof (hz ▸ topInProof.symm) (he.comapBound _ comapBoundZeroLeOneLe)).symm⟩
+  exact ⟨e, he, hz, (wIdentity_10 e.topInProof (hz ▸ argumentInProof_516.symm) (he.comapBound _ comapBoundZeroLeOneLe)).symm⟩
 
 theorem clipStepConditionEq (d : FiniteMassSubmoduleSystem.LaxHom M N) (hd : L2Filtration.IsOpposite (d.mapFiltration b) (d.mapFiltration b')) {x : M.F}
     (hip : conePairing (d.mapFiltration x) (d.mapFiltration b) ≤ conePairing x b) (hx : L2Filtration.PairingsCancelOnSteps (d.mapFiltration b) (d.mapFiltration b') (d.mapFiltration x)) :
@@ -139,11 +139,11 @@ theorem isLocalRingIdentity {G : Type} [Group G] (a : Action G M) (g : G) (hb : 
     conv_rhs => rw [hc.z, ← hb]
     rw [hc.z]
     exact congrArg (L2Filtration.discretize 1 0 one_pos) ((coneIdentity_6 _ _ _ _).trans (congrArg _ (coneIdentity_2 _ _ _ _)))
-  have topInProof : L2Filtration.IsOpposite (a.smul g c.z) (a.smul g c.z') := (coneInProof_5 _ _).2 c.topInProof
+  have argumentInProof_516 : L2Filtration.IsOpposite (a.smul g c.z) (a.smul g c.z') := (coneInProof_5 _ _).2 c.topInProof
   have comapBoundZeroLeOneLe : L2Filtration.PairingsCancelOnSteps (a.smul g b) (a.smul g b') (a.smul g c.z') := (coneInProof_4 _ _).2 (hc.comapBoundZeroLeOneLe h).2
-  rw [hz] at topInProof
+  rw [hz] at argumentInProof_516
   rw [hb, hb'] at comapBoundZeroLeOneLe
-  exact ⟨hz, wIdentity_10 c.topInProof topInProof (hc.comapBound _ comapBoundZeroLeOneLe)⟩
+  exact ⟨hz, wIdentity_10 c.topInProof argumentInProof_516 (hc.comapBound _ comapBoundZeroLeOneLe)⟩
 end ZIdentityComapBoundClipData
 
 end ArithmeticProofFramework.ResidueGeometry.DistLeCoePosTheory

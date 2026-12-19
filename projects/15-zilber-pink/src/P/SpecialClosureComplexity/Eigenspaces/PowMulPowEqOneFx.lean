@@ -195,7 +195,7 @@ theorem subMembershipStrictBound {M : ℕ} (M0 : 0 < M) (sp : ∀ x, π *ᵥ x =
   have padicIntDistinct : ∀ y, ad D.L ℚ_[l] y ∈ nonUnitalSubalgebra P P' → y - P *ᵥ y ∈ W := fun y li => (hW _).2 (powPosFilterUpwards _ (by
     rw [subIdentity]; exact sub_mem li (r.linearIndependentAdjoin (r.pp y))) (r.hCIdentity_2 _ (r.ad_sub_mulVec_mul_eq_zero li.1)))
   obtain ⟨o, oneMemPow, powBoundInProof⟩ := submoduleEqV (K := ℚ_[l]) D.mem
-  have z : ∀ b ∈ o (W ⊓ LinearMap.range P.mulVecLin), P *ᵥ b = 0 := fun b submoduleInProof_8 => by
+  have z : ∀ b ∈ o (W ⊓ LinearMap.range P.mulVecLin), P *ᵥ b = 0 := fun b argumentInProof_510 => by
     have k2Impl : ∀ y, ad D.L ℚ_[l] (P *ᵥ y) ∈ submoduleInProof_31 {P *ᵥ b} ⊥ := hEqInProof_40 _ fun γ m a x valuationBound => by
       obtain rfl : x = P *ᵥ b := valuationBound
       haveI : NeZero M := ⟨M0.ne'⟩
@@ -211,7 +211,7 @@ theorem subMembershipStrictBound {M : ℕ} (M0 : 0 < M) (sp : ∀ x, π *ᵥ x =
       have e2 := submoduleExpSym (P *ᵥ b) (by
         rw [← r.act' li.1 (r.pp b), mulVec_mulVec b, r.sub, ← mulVec_mulVec]
         exact yEqZero_7 u fun x => by
-          rw [← r.lamNeZero_2, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, neg_dotProduct, (oneMemPow _ b).1 submoduleInProof_8 _ ⟨id x _ toSubmoduleInProof_3, r.lieSub _ ⟨_, rfl⟩ _ ⟨_, rfl⟩⟩,
+          rw [← r.lamNeZero_2, ← neg_eq_zero, ← vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, neg_dotProduct, (oneMemPow _ b).1 argumentInProof_510 _ ⟨id x _ toSubmoduleInProof_3, r.lieSub _ ⟨_, rfl⟩ _ ⟨_, rfl⟩⟩,
             neg_zero])
       choose A hA using (((canonicalHeights D 3).1 γ).1 m).2
       have e3Impl : γ.1 - 1 = (3 : ℤ) • (of A : FlipCondition D.n ℤ) := Matrix.ext fun p q => hA p q

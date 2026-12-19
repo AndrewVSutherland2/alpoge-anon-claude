@@ -119,7 +119,7 @@ theorem maxIdentity [IsAlgClosed L] [Fintype τ] {al : ℕ → ℕ} (H : IsAlgeb
         (∀ b ∈ A', w b = v b) → (∀ r ∈ S, w (x - r) = max (v (x - c)) (w (c - r))) →
           ∃ σ : L ≃ₐ[k] L, (σ x = x ∧ ∀ t, σ (y t) = y t) ∧ ∀ b ∈ A, w (σ b) = v b := by
   classical
-  obtain ⟨l, B, logLeNatAbs, b0Impl, bAImpl, Ab⟩ : ∃ (l : ℕ) (B : Fin l → L), l ≤ A.card ∧ (∀ i, B i ≠ 0) ∧ (∀ i, B i ∈ A) ∧ ∀ b ∈ A, b ≠ 0 → ∃ i, B i = b :=
+  obtain ⟨l, B, argumentInProof_481, b0Impl, bAImpl, Ab⟩ : ∃ (l : ℕ) (B : Fin l → L), l ≤ A.card ∧ (∀ i, B i ≠ 0) ∧ (∀ i, B i ∈ A) ∧ ∀ b ∈ A, b ≠ 0 → ∃ i, B i = b :=
     ⟨_, fun i => (A.erase 0).equivFin.symm i, Finset.card_erase_le, fun i => Finset.ne_of_mem_erase (Subtype.prop _), fun i =>
       Finset.mem_of_mem_erase (Subtype.prop _), fun b m z => ⟨(A.erase 0).equivFin ⟨b, Finset.mem_erase.2 ⟨z, m⟩⟩, by simp⟩⟩
   have hy : AlgebraicIndependent k y := h.comp some (Option.some_injective _)

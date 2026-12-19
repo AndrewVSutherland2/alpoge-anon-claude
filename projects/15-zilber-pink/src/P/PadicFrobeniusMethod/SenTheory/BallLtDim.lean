@@ -5,7 +5,7 @@ noncomputable section
 namespace PureShimura.SenOperators.CountGeneralPositionCondition
 open Filter Topology Finset
 variable {p : ℕ} [Fact p.Prime] {S : SubringGenEvalCanData p} {ζ : ℕ → S.Λ} {A : Subalgebra ℚ_[p] S.Λ}
-theorem uniformPoints_24 (T : S.subalgebraPowerSeries ζ A) (totalDegreeIffEval : MatrixSubmoduleCondition p) {B : Subalgebra ℚ_[p] S.Λ} (b1Impl : A ≤ B) (b2Impl : ∀ j, ζ j ∈ B) (b3Impl : ∀ g, ∀ y ∈ B, S.a g y ∈ B)
+theorem uniformPoints_24 (T : S.subalgebraPowerSeries ζ A) (argumentInProof_518 : MatrixSubmoduleCondition p) {B : Subalgebra ℚ_[p] S.Λ} (b1Impl : A ≤ B) (b2Impl : ∀ j, ζ j ∈ B) (b3Impl : ∀ g, ∀ y ∈ B, S.a g y ∈ B)
     {x : S.Λ} (f : S.subgroupRingAut ⊤ x) {ε : ℝ} (e : 0 < ε) : ∃ y ∈ B, S.subgroupRingAut ⊤ y ∧ ‖x - y‖ ≤ ε := by
   classical
   have hp : p.Prime := Fact.out
@@ -28,13 +28,13 @@ theorem uniformPoints_24 (T : S.subalgebraPowerSeries ζ A) (totalDegreeIffEval 
   have z0 : S.χ γ ≠ 1 := fun h => (zpow_pos valuationBound_7 _).not_ge (z2Impl.trans_eq (by simp [SubringGenEvalCanData.z, h]))
   have q : (1 : ℝ) ≤ p * p ^ 2 := one_le_mul_of_one_le_of_one_le valuationEqOne_3.le (one_le_pow₀ valuationEqOne_3.le)
   obtain ⟨x', a, f', d⟩ := aevalIdentity_16 T (fun g _ => f g trivial) (div_pos e (one_pos.trans_le q))
-  obtain ⟨y, b, c⟩ := isOpenMemTarget T totalDegreeIffEval z1Impl z0 a f' (le_of_eq_of_le (congrArg norm (by rw [map_sub, f γ trivial]; ring))
+  obtain ⟨y, b, c⟩ := isOpenMemTarget T argumentInProof_518 z1Impl z0 a f' (le_of_eq_of_le (congrArg norm (by rw [map_sub, f γ trivial]; ring))
     (submatrixIdentity_3 d ((T.iso γ _).trans_le d)))
   rw [← mul_assoc, mul_div_cancel₀ _ (one_pos.trans_le q).ne'] at b
   have yb : x' - y ∈ B := sub_mem (b1Impl a) ((AddSubgroup.closure_le B.toSubring.toAddSubgroup).2
     (by rintro _ ⟨c, a, j, i, -, -, rfl⟩; exact B.mul_mem (b1Impl a) (pow_mem (b2Impl j) i)) b)
   let φ : S.G →* (ZMod p)ˣ := (Units.map (PadicInt.toZMod (p := p)).toMonoidHom).comp S.χ
-  have k : S.subgroupRingAut φ.ker (x' - y) := fun g u => aevalEqU T totalDegreeIffEval z1Impl z0 (.inr rfl) trivial
+  have k : S.subgroupRingAut φ.ker (x' - y) := fun g u => aevalEqU T argumentInProof_518 z1Impl z0 (.inr rfl) trivial
     (fun h v => by rw [map_sub, f' h v.2, subringInProof_5.rangeIdentity_2 (zIdentity_28 T e.le b).1 h v.2]) c trivial (valuationBound g (by
       change ‖(S.χ g).1 - 1‖ < 1
       rw [← PadicInt.mem_nonunits, ← IsLocalRing.mem_maximalIdeal, ← PadicInt.ker_toZMod, RingHom.mem_ker, map_sub, map_one, sub_eq_zero]
@@ -89,21 +89,21 @@ theorem isLocalRingIdentity (K : Subfield ℂ) {a : ℂ} (h : IsAlgebraic K a) (
   rw [← IsScalarTower.algebraMap_apply, AlgEquiv.eq_symm_apply, AlgEquiv.commutes] at hP
   exact hP ▸ c.2
 
-theorem ballLtDim (logLeNatAbs : PrimeMatrixCondition_15) (existsCastSubmatrix : FiniteDimensionalFinrankCondition) (fl : ContainsSpecialLinearNcardCondition) : PadicPlaces.PrimeMvPolynomialCondition_5 := fun p _ u a h2 => by
+theorem ballLtDim (argumentInProof_481 : PrimeMatrixCondition_15) (argumentInProof_466 : FiniteDimensionalFinrankCondition) (fl : ContainsSpecialLinearNcardCondition) : PadicPlaces.PrimeMvPolynomialCondition_5 := fun p _ u a h2 => by
   have hp : p.Prime := Fact.out
   refine ⟨fun f => yIdentity_25 u fun ε e => ?_, fun m f => ?_⟩
   · obtain ⟨S, ι, k, ζ, A, M, T, al⟩ := fl p u h2
     have neBotIffMemIff : ∀ g, k g ∈ u.G ∅ := fun g => M.overSpec.2.1 ▸ ⟨g, rfl⟩
     let B : Subalgebra ℚ_[p] S.Λ := ⟨((integralClosure u.K ℂ).toSubring.map ι.toRingHom).toSubsemiring, fun c =>
       ⟨_, isIntegral_algebraMap (x := (⟨_, (u.hj c).1⟩ : u.K)), (M.cp.2.2 c).symm⟩⟩
-    obtain ⟨_, ⟨y, i, rfl⟩, f', d⟩ := uniformPoints_24 T (den logLeNatAbs h2) (B := B) (x := ι a)
+    obtain ⟨_, ⟨y, i, rfl⟩, f', d⟩ := uniformPoints_24 T (den argumentInProof_481 h2) (B := B) (x := ι a)
       (fun x v => ⟨ι.symm x, (al _ (by simpa using v)).isIntegral, ι.apply_symm_apply x⟩)
       (fun j => ⟨ι.symm (ζ j), IsIntegral.of_pow (pow_pos hp.pos j) (by
         rw [← map_pow, show ζ j ^ p ^ j = 1 by simpa [T.rtImpl.1] using residueIdentity T j 0, map_one]; exact isIntegral_one), ι.apply_symm_apply _⟩)
       (fun g _ ⟨y, i, e⟩ => ⟨k g y, IsIntegral.map (R := u.K) (⟨(k g).toRingHom, fun c => (neBotIffMemIff g).2.1 c c.2⟩ : ℂ →ₐ[u.K] ℂ) i,
         e ▸ ((M.overSpec.2.2 g).2 y).symm⟩) (fun g _ => by rw [(M.overSpec.2.2 g).2, f _ (neBotIffMemIff g)]) e
     refine ⟨y, isLocalRingIdentity _ (IsIntegral.isAlgebraic i) fun σ s => ?_, by rw [← M.cp.2.1, map_sub]; exact d⟩
-    obtain ⟨τ, t1, t2⟩ := (existsCastSubmatrix p u).1 σ s
+    obtain ⟨τ, t1, t2⟩ := (argumentInProof_466 p u).1 σ s
     obtain ⟨g, rfl⟩ := M.overSpec.2.1.ge t1
     exact (t2 y (IsIntegral.isAlgebraic i)).symm.trans (ι.injective (((M.overSpec.2.2 g).2 y).symm.trans (f' g trivial)))
   · have valuationIdentity_7 : u.v.ν p = (p : ℝ)⁻¹ := u.v.hp.2

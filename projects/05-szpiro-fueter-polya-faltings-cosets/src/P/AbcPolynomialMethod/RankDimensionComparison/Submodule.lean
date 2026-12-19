@@ -25,7 +25,7 @@ theorem zModBound_5 (τ : WittCoordinatePolynomials.elimInr dep → ℝ) {c c' N
   mul_le_mul_of_nonneg_left (volumeBound hc hN) S.ok.r_pos.le
 theorem volumeLeAnalyticAt_2 : S.P.r * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) S.P.N) ≤ 2 * S.X.analyticAtInProof S.P := by
   have pos : 0 ≤ S.P.r * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) S.P.N) := zModNonneg S 0 0 _
-  have isOpenMemTarget := (abs_le.1 S.analyticAtLeCard).1
+  have argumentInProof_479 := (abs_le.1 S.analyticAtLeCard).1
   nlinarith [cardLeOne_5 S]
 theorem zModBound (τ : WittCoordinatePolynomials.elimInr dep → ℝ) (c : ℝ) : zMod_7 S τ c S.P.N ≤ 2 * S.X.analyticAtInProof S.P := by
   refine le_trans (mul_le_mul_of_nonneg_left (measureReal_mono ?_ (volumeNeTop _ _ _)) S.ok.r_pos.le) (volumeLeAnalyticAt_2 S)
@@ -85,7 +85,7 @@ theorem cardBound_94 (dep : ι → ℕ) (C₀ : ℝ) : ∃ C : ℝ, 0 ≤ C ∧ 
     (s := CoeffEvalCondition τ (c + Fintype.card (WittCoordinatePolynomials.elimInr dep)) (S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep))))
   have wide : (Fintype.card (WittCoordinatePolynomials.elimInr dep) : ℝ) * 1 ≤ Fintype.card (WittCoordinatePolynomials.elimInr dep) * (4 * S.P.Δ) :=
     mul_le_mul_of_nonneg_left (by linarith [S.factorialBoundValuePosLe]) (Nat.cast_nonneg _)
-  have isOpenMemTarget := (zModBound_5 S τ hc (N₁ := S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep)) (by linarith)).trans (cardBound_2 S τ c' hτ)
+  have argumentInProof_479 := (zModBound_5 S τ hc (N₁ := S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep)) (by linarith)).trans (cardBound_2 S τ c' hτ)
   have small : C * S.P.ε * S.X.analyticAtInProof S.P ≤ C * 1 * S.X.analyticAtInProof S.P := by gcongr; exact oneBound_44 S
   have bound : zMod_7 S τ (c + Fintype.card (WittCoordinatePolynomials.elimInr dep)) (S.P.N + Fintype.card (WittCoordinatePolynomials.elimInr dep)) ≤ (2 + C) * S.X.analyticAtInProof S.P := by
     linarith [zModBound S τ c']

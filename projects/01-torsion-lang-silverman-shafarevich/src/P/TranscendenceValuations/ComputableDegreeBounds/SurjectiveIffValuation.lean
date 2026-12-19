@@ -27,10 +27,10 @@ theorem isDiscreteValuationRingIff (R : Subring K) [IsNoetherianRing R] {π : K}
     rw [inv_div]
     exact (le_total l' l).imp (key _ _ _ _ p1 q2Impl) (key _ _ _ _ q1Impl p2)⟩
   have : IsNoetherianRing O := ‹IsNoetherianRing R›
-  have existsNumberFieldFinrank : ¬ IsField O := fun f => by
+  have argumentInProof_468 : ¬ IsField O := fun f => by
     obtain ⟨b, e⟩ := f.mul_inv_cancel (a := ⟨π, m⟩) fun q => argumentInProof_406 (congrArg Subtype.val q)
     exact n (by rw [inv_eq_of_mul_eq_one_right (congrArg Subtype.val e)]; exact b.2)
-  exact ⟨O, fun _ => Iff.rfl, ((IsDiscreteValuationRing.TFAE O existsNumberFieldFinrank).out 1 2).2 (inferInstance : ValuationRing O)⟩
+  exact ⟨O, fun _ => Iff.rfl, ((IsDiscreteValuationRing.TFAE O argumentInProof_468).out 1 2).2 (inferInstance : ValuationRing O)⟩
 theorem aevalIdentity_94 [Fintype τ] (δ : Derivation k K K) (η : τ → K) (P : MvPolynomial τ k) : δ (aeval η P) = ∑ o, aeval η (pderiv o P) * δ (η o) := by
   classical
   induction P using MvPolynomial.induction_on with

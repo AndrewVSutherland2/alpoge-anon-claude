@@ -1727,22 +1727,22 @@ theorem coeffLtM {K : Type} [Field K] (v : Valuation K Γ) (a : K[X]) (m : Γ) (
       Finset.mem_filter.2 ⟨mem_support_iff.2 hn0Impl, h⟩
     exact absurd (Finset.le_max' _ n hmem) (not_le.2 hn)
 
-theorem coeffEqMeasure {K : Type} [Field K] (v : Valuation K Γ) (a b : K[X]) (measureInProof_2 submoduleInProof_8 : Γ)
-    (argumentInProof_395 : measureInProof_2 ≠ 0) (hmb : submoduleInProof_8 ≠ 0) (uniformPointsSucc dbImpl : ℕ) (ha1Impl : v (a.coeff uniformPointsSucc) = measureInProof_2)
-    (ha2Impl : ∀ n, v (a.coeff n) ≤ measureInProof_2) (ha3Impl : ∀ n, uniformPointsSucc < n → v (a.coeff n) < measureInProof_2)
-    (hb1 : v (b.coeff dbImpl) = submoduleInProof_8) (hb2 : ∀ n, v (b.coeff n) ≤ submoduleInProof_8)
-    (coeffInProof_53 : ∀ n, dbImpl < n → v (b.coeff n) < submoduleInProof_8) :
-    (∀ k, uniformPointsSucc + dbImpl < k → v ((a * b).coeff k) < measureInProof_2 * submoduleInProof_8) ∧ v ((a * b).coeff (uniformPointsSucc + dbImpl)) = measureInProof_2 * submoduleInProof_8 := by
-  have finsuppSingle_53 : ∀ i j, (uniformPointsSucc < i ∨ dbImpl < j) → v (a.coeff i * b.coeff j) < measureInProof_2 * submoduleInProof_8 := by
+theorem coeffEqMeasure {K : Type} [Field K] (v : Valuation K Γ) (a b : K[X]) (argumentInProof_487 argumentInProof_510 : Γ)
+    (argumentInProof_395 : argumentInProof_487 ≠ 0) (hmb : argumentInProof_510 ≠ 0) (uniformPointsSucc dbImpl : ℕ) (ha1Impl : v (a.coeff uniformPointsSucc) = argumentInProof_487)
+    (ha2Impl : ∀ n, v (a.coeff n) ≤ argumentInProof_487) (ha3Impl : ∀ n, uniformPointsSucc < n → v (a.coeff n) < argumentInProof_487)
+    (hb1 : v (b.coeff dbImpl) = argumentInProof_510) (hb2 : ∀ n, v (b.coeff n) ≤ argumentInProof_510)
+    (coeffInProof_53 : ∀ n, dbImpl < n → v (b.coeff n) < argumentInProof_510) :
+    (∀ k, uniformPointsSucc + dbImpl < k → v ((a * b).coeff k) < argumentInProof_487 * argumentInProof_510) ∧ v ((a * b).coeff (uniformPointsSucc + dbImpl)) = argumentInProof_487 * argumentInProof_510 := by
+  have finsuppSingle_53 : ∀ i j, (uniformPointsSucc < i ∨ dbImpl < j) → v (a.coeff i * b.coeff j) < argumentInProof_487 * argumentInProof_510 := by
     intro i j hij
     rw [map_mul]
     rcases hij with hi | hj
-    · calc v (a.coeff i) * v (b.coeff j) ≤ v (a.coeff i) * submoduleInProof_8 := mul_le_mul' le_rfl (hb2 j)
-        _ < measureInProof_2 * submoduleInProof_8 := mulStrictBound_17 (ha3Impl i hi) hmb
-    · calc v (a.coeff i) * v (b.coeff j) ≤ measureInProof_2 * v (b.coeff j) := mul_le_mul' (ha2Impl i) le_rfl
-        _ = v (b.coeff j) * measureInProof_2 := mul_comm _ _
-        _ < submoduleInProof_8 * measureInProof_2 := mulStrictBound_17 (coeffInProof_53 j hj) argumentInProof_395
-        _ = measureInProof_2 * submoduleInProof_8 := mul_comm _ _
+    · calc v (a.coeff i) * v (b.coeff j) ≤ v (a.coeff i) * argumentInProof_510 := mul_le_mul' le_rfl (hb2 j)
+        _ < argumentInProof_487 * argumentInProof_510 := mulStrictBound_17 (ha3Impl i hi) hmb
+    · calc v (a.coeff i) * v (b.coeff j) ≤ argumentInProof_487 * v (b.coeff j) := mul_le_mul' (ha2Impl i) le_rfl
+        _ = v (b.coeff j) * argumentInProof_487 := mul_comm _ _
+        _ < argumentInProof_510 * argumentInProof_487 := mulStrictBound_17 (coeffInProof_53 j hj) argumentInProof_395
+        _ = argumentInProof_487 * argumentInProof_510 := mul_comm _ _
   constructor
   · intro k hk
     rw [coeff_mul]
@@ -1792,10 +1792,10 @@ theorem coeffEqMul_5 {K : Type} [Field K] (v : Valuation K Γ) (α : K) (hα : v
     have t2 : v ((a * b).coeff (j + 2)) < m * m := Q.1 _ (by omega)
     have t3Impl : v ((a * b).coeff (j + 3)) < m * m := Q.1 _ (by omega)
     have univPiFinset : v ((b * b).coeff j) < m * m := R.1 _ (by omega)
-    have ltOfLeOfNeSubAddCancel : v (α * (a * b).coeff (j + 2) + (a * b).coeff (j + 3)) < m * m :=
+    have argumentInProof_482 : v (α * (a * b).coeff (j + 2) + (a * b).coeff (j + 3)) < m * m :=
       v.map_add_lt (by rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' hα) t2) t3Impl
     have powBoundInProof_10 : v ((a * a).coeff (j + 3) - (α * (a * b).coeff (j + 2) + (a * b).coeff (j + 3))) =
-        m * m := by rw [v.map_sub_eq_of_lt_left (by rw [t1]; exact ltOfLeOfNeSubAddCancel), t1]
+        m * m := by rw [v.map_sub_eq_of_lt_left (by rw [t1]; exact argumentInProof_482), t1]
     rw [v.map_sub_eq_of_lt_left (by rw [powBoundInProof_10]; exact univPiFinset), powBoundInProof_10]
   · refine ⟨dbImpl + dbImpl + 3, ?_⟩
     rw [hcf]
@@ -1803,9 +1803,9 @@ theorem coeffEqMul_5 {K : Type} [Field K] (v : Valuation K Γ) (α : K) (hα : v
     have t2 : v ((a * b).coeff (dbImpl + dbImpl + 2)) < m * m := Q.1 _ (by omega)
     have t3Impl : v ((a * b).coeff (dbImpl + dbImpl + 3)) < m * m := Q.1 _ (by omega)
     have univPiFinset : v ((b * b).coeff (dbImpl + dbImpl)) = m * m := R.2
-    have ltOfLeOfNeSubAddCancel : v (α * (a * b).coeff (dbImpl + dbImpl + 2) + (a * b).coeff (dbImpl + dbImpl + 3)) < m * m :=
+    have argumentInProof_482 : v (α * (a * b).coeff (dbImpl + dbImpl + 2) + (a * b).coeff (dbImpl + dbImpl + 3)) < m * m :=
       v.map_add_lt (by rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' hα) t2) t3Impl
-    rw [v.map_sub_eq_of_lt_right (by rw [univPiFinset]; exact (v.map_sub _ _).trans_lt (max_lt t1 ltOfLeOfNeSubAddCancel)), univPiFinset]
+    rw [v.map_sub_eq_of_lt_right (by rw [univPiFinset]; exact (v.map_sub _ _).trans_lt (max_lt t1 argumentInProof_482)), univPiFinset]
 
 theorem algebraMapAeval_6 {K F : Type} [Field K] [Field F] [Algebra K F] {W : Valuation F Γ}
     {x y : F} {α : K} (hG : AevalSupportCondition (K := K) W x)

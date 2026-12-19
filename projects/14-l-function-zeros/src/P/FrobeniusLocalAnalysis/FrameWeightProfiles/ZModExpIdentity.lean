@@ -15,29 +15,29 @@ open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry Arithmeti
 
 variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
-def submoduleExpIdentity_22 (E : LocalResolutionData L) {ι κ : Type} (detEqFromCols : κ → ι) (r : ℕ) {q q' : ℕ} (X : κ → MixedSampleSpace → expIdentity E.w.D q)
+def submoduleExpIdentity_22 (E : LocalResolutionData L) {ι κ : Type} (argumentInProof_458 : κ → ι) (r : ℕ) {q q' : ℕ} (X : κ → MixedSampleSpace → expIdentity E.w.D q)
     (Xb : ι → MixedSampleSpace → expIdentity E.w.D q') (k₁ : κ) : MixedSampleSpace → expIdentity E.w.D (E.P ^ r) :=
-  fun o => E.finrankBound r (Xb (detEqFromCols k₁)) o + E.finrankBound r (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o
+  fun o => E.finrankBound r (Xb (argumentInProof_458 k₁)) o + E.finrankBound r (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o
 
-def zModExpIdentity (E : LocalResolutionData L) {ι κ : Type} (detEqFromCols : κ → ι) (r : ℕ) {q q' : ℕ} (X : κ → MixedSampleSpace → expIdentity E.w.D q)
+def zModExpIdentity (E : LocalResolutionData L) {ι κ : Type} (argumentInProof_458 : κ → ι) (r : ℕ) {q q' : ℕ} (X : κ → MixedSampleSpace → expIdentity E.w.D q)
     (Xb : ι → MixedSampleSpace → expIdentity E.w.D q') (k₁ : κ) :
-    MixedSampleSpace → (κ → expIdentity E.w.D q) × ({b : ι // b ≠ detEqFromCols k₁} → expIdentity E.w.D (E.P ^ r)) :=
-  fun o => (fun k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o, fun b => E.finrankBound r (Xb b.1) o)
+    MixedSampleSpace → (κ → expIdentity E.w.D q) × ({b : ι // b ≠ argumentInProof_458 k₁} → expIdentity E.w.D (E.P ^ r)) :=
+  fun o => (fun k => E.submoduleExpIdentity_10 argumentInProof_458 X Xb k o, fun b => E.finrankBound r (Xb b.1) o)
 
 theorem sizeZMod (E : LocalResolutionData L) {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
-    (detEqFromCols : κ → ι) (m q q' : ℕ) [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q)
-    (Xb : ι → MixedSampleSpace → expIdentity E.w.D q') (infinitePlaceInProof : ℕ) (hF : E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb) (r : ℕ)
+    (argumentInProof_458 : κ → ι) (m q q' : ℕ) [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q)
+    (Xb : ι → MixedSampleSpace → expIdentity E.w.D q') (infinitePlaceInProof : ℕ) (hF : E.CardInfinitePlaceCondition infinitePlaceInProof argumentInProof_458 m q q' X Xb) (r : ℕ)
     (hr : E.P ^ r ∣ q') (realInProof_42 : (r : ℝ) ≤ E.Z ^ 3) (k₁ : κ) :
-    IsUniformLocal (pairVariables (submoduleExpIdentity_22 E detEqFromCols r X Xb k₁) (zModExpIdentity E detEqFromCols r X Xb k₁)) ∧
-      eventProbability (fun o => E.finrankBound r (X k₁) o ≠ submoduleExpIdentity_22 E detEqFromCols r X Xb k₁ o) ≤ E.sc.τ / 32 ∧
-      entropyFiltration E.w.W (pairVariables (submoduleExpIdentity_22 E detEqFromCols r X Xb k₁) (zModExpIdentity E detEqFromCols r X Xb k₁)) = E.submoduleInProof_159 detEqFromCols (E.P ^ r) X Xb ∧
+    IsUniformLocal (pairVariables (submoduleExpIdentity_22 E argumentInProof_458 r X Xb k₁) (zModExpIdentity E argumentInProof_458 r X Xb k₁)) ∧
+      eventProbability (fun o => E.finrankBound r (X k₁) o ≠ submoduleExpIdentity_22 E argumentInProof_458 r X Xb k₁ o) ≤ E.sc.τ / 32 ∧
+      entropyFiltration E.w.W (pairVariables (submoduleExpIdentity_22 E argumentInProof_458 r X Xb k₁) (zModExpIdentity E argumentInProof_458 r X Xb k₁)) = E.submoduleInProof_159 argumentInProof_458 (E.P ^ r) X Xb ∧
       Loc (E.finrankBound r (X k₁)) ∧
       Real.log (Fintype.card (expIdentity E.w.D (E.P ^ r))) ≤ E.Z ^ 4 ∧
-      Real.log (Fintype.card ((κ → expIdentity E.w.D q) × ({b : ι // b ≠ detEqFromCols k₁} → expIdentity E.w.D (E.P ^ r)))) ≤
+      Real.log (Fintype.card ((κ → expIdentity E.w.D q) × ({b : ι // b ≠ argumentInProof_458 k₁} → expIdentity E.w.D (E.P ^ r)))) ≤
         2 * E.Z ^ (infinitePlaceInProof + 4) := by
   classical
-  have hV := ArtinLSeries.IsGaloisProdCongrTheory.liftInProof_4 E detEqFromCols m q q' X Xb infinitePlaceInProof hF
-  set b₀ := detEqFromCols k₁ with hb₀
+  have hV := ArtinLSeries.IsGaloisProdCongrTheory.liftInProof_4 E argumentInProof_458 m q q' X Xb infinitePlaceInProof hF
+  set b₀ := argumentInProof_458 k₁ with hb₀
   have hρ : ∀ {n : ℕ} (x : expIdentity E.w.D n) (j : E.w.D),
       ZeroFreeHalfPlane.Field.expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (E.P ^ r) (ZeroFreeHalfPlane.Field.lieLeNorm (E.w.linearIndependentMemSubmodule 1) x) j = (((x j).val : ℤ) : ZMod (E.P ^ r)) := by
     intro n x j
@@ -92,8 +92,8 @@ theorem sizeZMod (E : LocalResolutionData L) {ι κ : Type} [Fintype ι] [Decida
       right_inv := fun z => Prod.ext (sub_add_cancel _ _) rfl }
   have extInProof := IsUniformLocal.comp hV.1 (cardEqFintypeCardCardSubtype h hsh)
   have argumentInProof_197 := submoduleIndep extInProof g2
-  have pairInProof_27 : pairVariables (submoduleExpIdentity_22 E detEqFromCols r X Xb k₁) (zModExpIdentity E detEqFromCols r X Xb k₁) =
-      fun o => g2 (h ((fun b => Xb b o), fun k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o)) := rfl
+  have pairInProof_27 : pairVariables (submoduleExpIdentity_22 E argumentInProof_458 r X Xb k₁) (zModExpIdentity E argumentInProof_458 r X Xb k₁) =
+      fun o => g2 (h ((fun b => Xb b o), fun k => E.submoduleExpIdentity_10 argumentInProof_458 X Xb k o)) := rfl
   have hBoundedDegreeIdentity : IsUniformLocal (X k₁) := (iffCardSubmoduleIndep.1 (submoduleSubmoduleHA hF.2.2.1)).1 k₁
   have hLogLeS : ∀ (n : ℕ) [NeZero n], Real.log (Fintype.card (expIdentity E.w.D n)) = Fintype.card E.w.D * Real.log n := by
     intro n _
@@ -121,10 +121,10 @@ theorem sizeZMod (E : LocalResolutionData L) {ι κ : Type} [Fintype ι] [Decida
       have ha := congrArg Prod.snd he
       refine Prod.ext ?_ (Prod.ext ha ?_)
       · have h1 : E.finrankBound r (Xb b₀) o = E.finrankBound r (Xb b₀) o' := congrFun hb b₀
-        have h2 : E.finrankBound r (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o = E.finrankBound r (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o' :=
+        have h2 : E.finrankBound r (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o = E.finrankBound r (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o' :=
           congrArg (fun z => ZeroFreeHalfPlane.Field.expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (E.P ^ r) (ZeroFreeHalfPlane.Field.lieLeNorm (E.w.linearIndependentMemSubmodule 1) z)) (congrFun ha k₁)
-        show E.finrankBound r (Xb b₀) o + E.finrankBound r (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o =
-          E.finrankBound r (Xb b₀) o' + E.finrankBound r (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o'
+        show E.finrankBound r (Xb b₀) o + E.finrankBound r (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o =
+          E.finrankBound r (Xb b₀) o' + E.finrankBound r (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o'
         rw [h1, h2]
       · funext b
         exact congrFun hb b.1
@@ -135,10 +135,10 @@ theorem sizeZMod (E : LocalResolutionData L) {ι κ : Type} [Fintype ι] [Decida
       refine Prod.ext (funext fun b => ?_) hA
       by_cases hb : b = b₀
       · subst hb
-        have h2 : E.finrankBound r (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o = E.finrankBound r (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o' :=
+        have h2 : E.finrankBound r (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o = E.finrankBound r (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o' :=
           congrArg (fun z => ZeroFreeHalfPlane.Field.expIdentity_2 (E.w.linearIndependentMemSubmodule 1) (E.P ^ r) (ZeroFreeHalfPlane.Field.lieLeNorm (E.w.linearIndependentMemSubmodule 1) z)) (congrFun hA k₁)
-        have hEImpl : E.finrankBound r (Xb b₀) o + E.finrankBound r (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o =
-            E.finrankBound r (Xb b₀) o' + E.finrankBound r (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o' := hE
+        have hEImpl : E.finrankBound r (Xb b₀) o + E.finrankBound r (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o =
+            E.finrankBound r (Xb b₀) o' + E.finrankBound r (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o' := hE
         rw [h2] at hEImpl
         exact add_right_cancel hEImpl
       · exact congrFun hR ⟨b, hb⟩

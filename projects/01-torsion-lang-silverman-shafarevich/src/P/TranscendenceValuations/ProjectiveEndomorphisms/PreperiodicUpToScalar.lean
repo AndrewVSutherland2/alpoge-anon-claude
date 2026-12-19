@@ -119,13 +119,13 @@ theorem archDesc : CardConditionCondition_7 := by
   have ex : ∃ (U : ℕ) (u : GL (Fin 3) K), SubmoduleCondition U ((u.1 *ᵥ ·) '' preperiodicUpToScalar f₀.xIdentity_2) :=
     (lowEqZero_2 derivationInProof_10).imp fun U h => ⟨1, preperiodicUpToScalar_conj (f := f₀.xIdentity_2) 1 ▸ h⟩
   obtain ⟨u₀, lo⟩ := Nat.find_spec ex
-  have aevalEqZero : ∀ (u v : GL (Fin 3) K) (V : ℕ), SubmoduleCondition V ((v.1 *ᵥ ·) '' ((u.1 *ᵥ ·) '' ((u₀.1 *ᵥ ·) '' preperiodicUpToScalar f₀.xIdentity_2))) →
+  have argumentInProof_447 : ∀ (u v : GL (Fin 3) K) (V : ℕ), SubmoduleCondition V ((v.1 *ᵥ ·) '' ((u.1 *ᵥ ·) '' ((u₀.1 *ᵥ ·) '' preperiodicUpToScalar f₀.xIdentity_2))) →
       Nat.find ex ≤ V := fun u v V h => Nat.find_min' ex ⟨v * (u * u₀), by
     simpa only [Set.image_image, mulVec_mulVec, Units.val_mul] using h⟩
   replace g := g.natDegreeNeEval u₀
-  generalize Nat.find ex = U at lo aevalEqZero
-  rw [← preperiodicUpToScalar_conj] at lo aevalEqZero g
-  generalize f₀.xIdentity_2.conj u₀ u₀ = f at lo aevalEqZero g
+  generalize Nat.find ex = U at lo argumentInProof_447
+  rw [← preperiodicUpToScalar_conj] at lo argumentInProof_447 g
+  generalize f₀.xIdentity_2.conj u₀ u₀ = f at lo argumentInProof_447 g
   have d1 : 1 ≤ finrank ℚ K := Module.finrank_pos
   obtain ⟨a, a1, a2⟩ : ∃ a, w * finrank ℚ K ^ w ≤ δ ^ a ∧ δ ^ a ≤ δ * (w * finrank ℚ K ^ w) :=
     ⟨_, (Nat.lt_pow_succ_log_self derivationInProof_10 _).le, (pow_succ' _ _).trans_le
@@ -192,8 +192,8 @@ theorem archDesc : CardConditionCondition_7 := by
     norm_num at this
     linarith [(lo x z).2]⟩
   replace g := fun n h => (g n h).natDegreeNeEval u
-  replace aevalEqZero := aevalEqZero u
-  rw [← preperiodicUpToScalar_conj] at g aevalEqZero
+  replace argumentInProof_447 := argumentInProof_447 u
+  rw [← preperiodicUpToScalar_conj] at g argumentInProof_447
   generalize f.conj u u = f' at *
   generalize algebraMap K₁ K = ι at powBoundInProof
   have ddImpl : finrank ℚ K₁ ≤ finrank ℚ K := LinearMap.finrank_le_finrank_of_injective (f := K₁.val.toLinearMap)
@@ -233,7 +233,7 @@ theorem archDesc : CardConditionCondition_7 := by
   have s2 := up δ (k + 1 + 1) (by omega)
   have := restrictImpl_2 derivationInProof_10 oneBound (preperiodicUpToScalar_conj (f := f') (v.map ι) ▸ (g _ (by omega)).natDegreeNeEval _)
   rw [preperiodicUpToScalar_conj, ← hC] at this
-  have := aevalEqZero _ (U - 1) fun x y => ⟨(this x y).1, (this x y).2.trans (by
+  have := argumentInProof_447 _ (U - 1) fun x y => ⟨(this x y).1, (this x y).2.trans (by
     have : C * ((650 * (C + 1 : ℝ))⁻¹ * (325 * U)) ≤ U / 2 := by
       rw [mul_left_comm, inv_mul_le_iff₀ (by positivity)]
       linarith

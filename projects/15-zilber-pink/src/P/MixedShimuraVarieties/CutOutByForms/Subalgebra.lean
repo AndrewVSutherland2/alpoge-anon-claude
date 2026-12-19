@@ -43,8 +43,8 @@ theorem evalBoundInProof_3 (a : SubmoduleFrameSubalgebraEmbGraphData) {β : subm
   rw [show OptimalSubvarieties.JacobiForms.matrixInProof_81 b = 0 from Matrix.ext fun i j => by simpa [OptimalSubvarieties.matrixInProof_4] using congrFun (congrFun k1Impl i) j,
     show c = 0 from Matrix.ext fun i j => by simpa [OptimalSubvarieties.matrixInProof_4, OptimalSubvarieties.matrixInProof_12] using congrFun (congrFun k2Impl i) j, oneIdentity_18]
   exact ((a.l.extInProof_10 g r).1 ℚ).2.1.trans oneIdentity_18.symm
-theorem subgroupBound_5 (fromBlocksIdentity : OptimalSubvarieties.matrixInProof_45.CharZeroGeneralTypeCondition) {N : ℕ} (h : 0 < M) (d : N ∣ M) : subgroupInProof_5 g r M ≤ subgroupInProof_5 g r N :=
-  let ⟨_, k⟩ := (fromBlocksIdentity g r 0 N).2 M h d
+theorem subgroupBound_5 (argumentInProof_473 : OptimalSubvarieties.matrixInProof_45.CharZeroGeneralTypeCondition) {N : ℕ} (h : 0 < M) (d : N ∣ M) : subgroupInProof_5 g r M ≤ subgroupInProof_5 g r N :=
+  let ⟨_, k⟩ := (argumentInProof_473 g r 0 N).2 M h d
   Subgroup.closure_mono fun _ p => ⟨p.1, fun T t => (p.2 T t).imp fun s o => ⟨o.1, funext fun i =>
     (k _ i).trans ((congrFun o.2 _).trans (congrArg (s * ·) (k _ i).symm))⟩⟩
 theorem mulIff_45 {κ κ₁ κ₂ : Type} {x x' : κ₁ → ℂ} {y y' : κ₂ → ℂ} {p : κ → κ₁} {q : κ → κ₂} (s : ∀ i j, ∃ k, p k = i ∧ q k = j)

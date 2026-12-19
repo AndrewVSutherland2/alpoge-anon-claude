@@ -146,7 +146,7 @@ theorem matrixGt_23 {P : ι → Finset ℕ} (idealNeZero : ∀ ℓ : ℕ, ℓ.Pr
         tendsto_finsetSum _ fun ℓ hℓ => ((tendstoGtMatrix_23 (h (hP ℓ hℓ)) (ex.valid hs)).const_sub _).const_mul _
       have sub : ∀ᶠ a in (U : Filter ι), ∀ ℓ ∈ P₀, ℓ ∈ P a :=
         (eventually_all_finset P₀).2 fun ℓ hℓ => idealNeZero ℓ (hP ℓ hℓ)
-      obtain ⟨a, isOpenMemTarget, hvImpl, hsub⟩ :=
+      obtain ⟨a, argumentInProof_479, hvImpl, hsub⟩ :=
         ((lim.eventually (lt_mem_nhds (sub_lt_self _ (half_pos hε)))).and ((ex.valid hs).and sub)).exists
       obtain ⟨sh, w, share, cardBound_3, dimInProof⟩ := star a s hvImpl (ε / 2) (half_pos hε)
       have more : ∑ ℓ ∈ P₀, Real.log ℓ * (J s - Δ a ℓ s) ≤ ∑ ℓ ∈ P a, Real.log ℓ * (J s - Δ a ℓ s) :=

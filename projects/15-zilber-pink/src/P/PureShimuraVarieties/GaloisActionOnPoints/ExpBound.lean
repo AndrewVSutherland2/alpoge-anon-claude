@@ -126,10 +126,10 @@ theorem expBound_7 (cn : AutomorphicForms.BasisAevalIdentityCondition) (matrixId
   · by_cases q : y ∈ Q
     · obtain ⟨d, ⟨b1Impl, b2Impl, -⟩, b3Impl, b4Impl, -⟩ := h _ (sub (z1Impl y q))
       have hvImpl := up m m.le_succ (pow_subset_pow_left s1 (v1 y q))
-      have zMod_7 := aevalMemSubmodule _ (univIdentityMemSpan _ _ hvImpl)
-      obtain ⟨e, u1, primrecGtUnpair, wittVector, u4⟩ := lamGt_3 (K := K) cn matrixIdentityEqToP ofRealIdentity zMod_7 d
+      have argumentInProof_525 := aevalMemSubmodule _ (univIdentityMemSpan _ _ hvImpl)
+      obtain ⟨e, u1, primrecGtUnpair, wittVector, u4⟩ := lamGt_3 (K := K) cn matrixIdentityEqToP ofRealIdentity argumentInProof_525 d
       have := A e fun a => mvPolynomialInProof_22 matrixIdentityEqToP (u4 _ _ _ (mvPolynomialInProof_22 matrixIdentityEqToP (b4Impl (⟨_, hvImpl⟩, a)) op (b2Impl.symm ▸ z1Impl y q) fun x t =>
-        (e0 _ t).trans (E a _ le_rfl _ hvImpl hvImpl t.1))) submoduleInProof_117 e.ok.2.1 (overEqLift cn zMod_7)
+        (e0 _ t).trans (E a _ le_rfl _ hvImpl hvImpl t.1))) submoduleInProof_117 e.ok.2.1 (overEqLift cn argumentInProof_525)
       exact ⟨e, ⟨u1.trans b1Impl, by rw [wittVector, b2Impl, z2Impl y q], this.1⟩, fun _ => by rw [primrecGtUnpair, b3Impl ⟨y, q, rfl⟩, z2Impl y q], this.2⟩
     · exact ⟨d, ⟨d1.1, d1.2.1, d3.1⟩, fun t => (q t).elim, d3.2⟩
   · have := fun a => mvPolynomialInProof_22 matrixIdentityEqToP (d2 (⟨g, s2 q⟩, a)) submoduleInProof_117 d.ok.2.1 (E a _ le_rfl g (s2 q) _)

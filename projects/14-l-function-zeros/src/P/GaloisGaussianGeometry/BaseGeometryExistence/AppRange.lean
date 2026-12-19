@@ -37,7 +37,7 @@ theorem FiniteMassSubmoduleSystem.BaseChange.appRange (P : Nat.Primes) [Fact P.1
     rfl
   have r1 := B.reg F b tFImpl A
   have r2 := B.reg F b (tFImpl.map σ) A
-  have mapDomainEqDegree := cardInProof_43 (M := M) σ b b tFImpl A
+  have argumentInProof_483 := cardInProof_43 (M := M) σ b b tFImpl A
   rw [h1] at r1
   rw [h2] at r2
   change _ = FiniteMassSubmoduleSystem.rank (M := M) ((SubmoduleSystem.Sub.pi fun _ => A).map (matrixInProof_179 b tFImpl)) at r1
@@ -47,6 +47,6 @@ theorem FiniteMassSubmoduleSystem.BaseChange.appRange (P : Nat.Primes) [Fact P.1
     exact_mod_cast Module.finrank_pos
   refine mul_left_cancel₀ pos.ne' ?_
   rw [r1, r2]
-  exact mul_left_cancel₀ pos.ne' mapDomainEqDegree
+  exact mul_left_cancel₀ pos.ne' argumentInProof_483
 
 end ArithmeticProofFramework

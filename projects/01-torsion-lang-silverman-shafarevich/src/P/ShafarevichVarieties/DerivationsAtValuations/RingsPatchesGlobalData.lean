@@ -146,7 +146,7 @@ theorem starIdentityLift (f : SmoothHypersurfaces.TangentTangentSmoothHypersurfa
   have k := matrixRadical f l m
   have isNonarchimedeanFactorial := k.toSmoothHypersurfacesSatGenFlowData
   have gg := m.globalInProof_9 k
-  have existsCastSubmatrix := m.globalInProof k (m.globalInProof_12 k) gg
+  have argumentInProof_466 := m.globalInProof k (m.globalInProof_12 k) gg
   have starIdentity_2 := m.smoothHypersurfacesLift k.aevalInProof f.lift
   have sl := m.globalInProof_6 k.aevalInProof
   have mm := t.globalInProof_11 isNonarchimedeanFactorial
@@ -159,12 +159,12 @@ theorem starIdentityLift (f : SmoothHypersurfaces.TangentTangentSmoothHypersurfa
   have ta := t.powDvdIdeal k f.smoothHypersurfaces_5 gg (t.globalInProof_15 isNonarchimedeanFactorial) m.existsIdealIsPrime
   have sz := t.hGGIndep k.aevalInProof f.smoothHypersurfaces_5
   ⟨k, l.cramer, l.matrixNeZero, l.adjoinEqTop_2 k.sat k.gen k.field l.cramer l.matrixNeZero, l.globalInProof_5 k.gen l.cramer, l.solutions k.gen,
-    l.reg k.gen (l.free k.gen) (l.existsSubmonoidIsLocalization k.gen) l.flowInProof_5, m.globalInProof_3 k, m.globalInProof_4 k, m.globalInProof_12 k, gg, existsCastSubmatrix,
+    l.reg k.gen (l.free k.gen) (l.existsSubmonoidIsLocalization k.gen) l.flowInProof_5, m.globalInProof_3 k, m.globalInProof_4 k, m.globalInProof_12 k, gg, argumentInProof_466,
     m.tangent k (m.globalInProof_4 k), sl, m.base k f.smoothHypersurfaces starIdentity_2 sl, m.subInProof_61 k (m.globalInProof_3 k) (m.globalInProof_12 k) starIdentity_2 sl x.smoothHypersurfaces_2,
     m.globalInProof_16 f.flow, m.coeffInProof_10 k, m.normLePow_2 decreasingByInProof, m.specialiseImpl k.aevalInProof f.cardBound f.smoothHypersurfaces_3 f.sizeRootImpl, m.existsIdealIsPrime, t.globalInProof_10,
     mm, t.globalInProof_15 isNonarchimedeanFactorial, t.derive, aevalMemSubmodule, t.globalInProof_14 t.globalInProof_10, cl, fl, sf, t.stabInProof_7 k st (t.hMap_54 k (m.globalInProof_4 k)),
     t.stabInProof_4 k st, t.globalInProof_13 k.aevalInProof f.smoothHypersurfaces f.sizeRootImpl m.existsIdealIsPrime, ta, sz,
-    t.global k f.smoothHypersurfaces_5 f.smoothHypersurfaces_3 f.glue existsCastSubmatrix fl sf ta sz, equivPerm, f.smoothHypersurfaces, f.intermediateFieldAlgebraicNumbers, f.flow, f.smoothHypersurfaces_10, x.smoothHypersurfaces_2,
+    t.global k f.smoothHypersurfaces_5 f.smoothHypersurfaces_3 f.glue argumentInProof_466 fl sf ta sz, equivPerm, f.smoothHypersurfaces, f.intermediateFieldAlgebraicNumbers, f.flow, f.smoothHypersurfaces_10, x.smoothHypersurfaces_2,
     x.smoothHypersurfaces_6, x.submoduleChart, f.cardBound, f.smoothHypersurfaces_5, f.smoothHypersurfaces_3, f.sizeRootImpl, f.dualBasis f.reduced,
     f.algebraicIndependentGtIdeal f.smoothHypersurfaces_5 (f.dualBasis f.reduced) (f.traceDual f.smoothHypersurfaces_5) f.flowInProof_3, f.smoothHypersurfaces_9⟩
 

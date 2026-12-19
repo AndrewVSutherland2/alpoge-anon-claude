@@ -43,7 +43,7 @@ private theorem DenseDenseBaseToNNRealCoeData.subgroupEquivEqApp [IsAlgClosed K]
     refine .inr (.inr ⟨l, by simpa [h₁, h₂] using ht, rfl, by exact_mod_cast not_le.1 h₁,
       by exact_mod_cast not_le.1 h₂, ?_⟩)
     simp only [Q, h₁, h₂, ite_false, Real.toNNReal_coe]
-  have countableAlgebraicNumbers : ∀ {W}, (∀ l ∈ P.Λ, Compatible (P.P l) W) → ∀ t ∈ _, Compatible (Q t) W := fun h t ht => by
+  have argumentInProof_456 : ∀ {W}, (∀ l ∈ P.Λ, Compatible (P.P l) W) → ∀ t ∈ _, Compatible (Q t) W := fun h t ht => by
     obtain ⟨-, e⟩ | ⟨-, e⟩ | ⟨l, hl, -, -, -, e⟩ := hcaseImpl t ht <;> rw [e]
     exacts [h _ h₀, CompatPerfectRingTheory.xIdentitySmul (h _ h₀) _, h l hl]
   have hpP : Le (P.P l₀) ((p : ℝ≥0) • P.P l₀) := by simpa only [PointHyperplaneModel.xIdentity_5] using actSmul (P.P l₀) hp.le
@@ -55,8 +55,8 @@ private theorem DenseDenseBaseToNNRealCoeData.subgroupEquivEqApp [IsAlgClosed K]
     exacts [hpP, Le.reflImpl _, (P.mono _ h₀ l hl hpos h₁ h₂).2]
   have hle := fun l hl => (P.hMem_6 l hl).le hM
   have mvPolynomialBound_4 := P.base _ h₀
-  refine CompatPerfectRingTheory.subgroupEquivEqApp hM Q (P.hMem_6 _ h₀).placeInProof mvPolynomialBound_4.symm (countableAlgebraicNumbers fun l hl => (P.base l hl).symm)
-    (fun s hs t ht => countableAlgebraicNumbers (fun l hl => (countableAlgebraicNumbers (fun l' hl' => P.compat l' hl' l hl) t ht).symm) s hs)
+  refine CompatPerfectRingTheory.subgroupEquivEqApp hM Q (P.hMem_6 _ h₀).placeInProof mvPolynomialBound_4.symm (argumentInProof_456 fun l hl => (P.base l hl).symm)
+    (fun s hs t ht => argumentInProof_456 (fun l hl => (argumentInProof_456 (fun l' hl' => P.compat l' hl' l hl) t ht).symm) s hs)
     (fun t ht => ?_) ge le (fun s hs t ht h => ?_) (fun t _ h => ite_eq_left h.le)
     (fun t _ h => (ite_eq_right (hlt.trans_le h).not_ge).trans (ite_eq_left h)) (fun t ht => ?_) fun t ht h => ?_
   · obtain ⟨-, e⟩ | ⟨-, e⟩ | ⟨l, hl, -, -, -, e⟩ := hcaseImpl t ht <;> rw [e]

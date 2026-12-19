@@ -130,15 +130,15 @@ theorem powIdentity_557 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMemV
 omit [IsUltrametricDist K] [IsAlgClosed K] in
 theorem indepConditionGt {V : Type} [Finite V] (S : V → DirectionalSystem 2 K F D) {b : Fin 4 → F} {l : K} (W : FourTermEighthPowers.FrameGenusCondition) (hf : PairSpaceCondition D)
     (hc : IsCurveFunctionField K F) (s : FourTermEighthPowers.EighthPowerSolution D b) (analyticAtInProof : l ≠ 0) (hN : ∀ x, IsNormCompatible K (S x).baseValuation)
-    (evalEqFderiv : ∀ w ∈ valuationInProof K (b 1 / b 3), ∃ x, (S x).baseValuation.IsEquiv w)
+    (argumentInProof_463 : ∀ w ∈ valuationInProof K (b 1 / b 3), ∃ x, (S x).baseValuation.IsEquiv w)
     (h : ∀ x, (∃ w ∈ valuationInProof K (b 1 / b 3), (S x).baseValuation.IsEquiv w) → (S x).baseValuation (b 3) = maxCoordinateValuation (S x).baseValuation b ∧
       (∀ i j, (S x).baseValuation (coordinateWronskian D b i j / b 3 ^ 2) ≤ (S x).baseValuation (algebraMap K F l)) ∧
       (S x).baseValuation (coordinateWronskian D b 2 0 / (b 3 ^ 2 * algebraMap K F l) - b 0 / b 3 * (b 2 / b 3)) < 1) :
     IndepCondition D (fun j => b j / b 3) l := by
   have le : ∀ g, (∀ x, (∃ w ∈ valuationInProof K (b 1 / b 3), (S x).baseValuation.IsEquiv w) → (S x).baseValuation g ≤ 1) → Le K (b 1 / b 3) g 1 :=
-    fun g z => by simpa using hcInProof_2 S (c := 1) hN evalEqFderiv fun x hx => by simpa using z x hx
+    fun g z => by simpa using hcInProof_2 S (c := 1) hN argumentInProof_463 fun x hx => by simpa using z x hx
   refine ⟨hf, hc, divNeZeroDivPowGt s, powBoundOneBound_5 hf W (divNeZeroDivPowGt s), div_self (s.ne 3), analyticAtInProof,
-    fun i j => ⟨le _ fun x hx => ?_, le _ fun x hx => ?_⟩, scaleIsEmptyOrNonempty S hN evalEqFderiv fun x hx => ?_⟩
+    fun i j => ⟨le _ fun x hx => ?_, le _ fun x hx => ?_⟩, scaleIsEmptyOrNonempty S hN argumentInProof_463 fun x hx => ?_⟩
   · rw [map_div₀, div_le_one₀ (zero_lt_iff.2 ((S x).baseValuation.ne_zero_iff.2 (s.ne 3))), (h x hx).1]
     exact leSupMemUnivLe_2 _ _ _
   · rw [scaledWronskian, powIdentity_229 b (s.ne 3), map_div₀,
@@ -177,7 +177,7 @@ theorem interCondition_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMem
     fun _ => (univImage_27 _ _).union submoduleZMod
   haveI := C.finite
   have hN := fun x => (h1 x).2
-  have evalEqFderiv := fun i => h3 (b i 1) (Or.inr ⟨(i, 1), rfl⟩) (b i 3) (Or.inr ⟨(i, 3), rfl⟩)
+  have argumentInProof_463 := fun i => h3 (b i 1) (Or.inr ⟨(i, 1), rfl⟩) (b i 3) (Or.inr ⟨(i, 3), rfl⟩)
   have hd : ∀ x, Nonempty (C.S x).Dir := fun x => ⟨c.up x⟩
   have ce := fun i => algebraMapIdentity_26 C (k i) fun _ => Or.inr (hE i 0 0).2.2.2
   have hAlgebraMapIffNorm : ∀ x {y : K}, ‖y‖ < 1 → (C.S x).baseValuation (algebraMap K F y) < 1 := fun x y h =>
@@ -189,7 +189,7 @@ theorem interCondition_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMem
     fun _ => Set.subset_union_left
   obtain ⟨X, -, hO | ⟨i, L, hF⟩⟩ := hP K F D a ζ _ (finiteRoot C sub) hζ hs ms Set.subset_union_left (coreFiniteRoot c sub)
   · replace hO : ∀ x d, FourTermEighthPowers.NoBoundedPairingAt D ((C.S x).w d) ((C.S x).δ d) a (algebraMap K F ζ) X := hO
-    have comapIffValuation := evalEqFderiv 0
+    have comapIffValuation := argumentInProof_463 0
     have hw0 := hw 0
     have hz0Impl := hz 0
     have hE0 := fun j l => (hE 0 j l).2.1
@@ -240,7 +240,7 @@ theorem interCondition_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMem
       have continuousLinearMapInProof := (hF x).2.1
       rw [FourTermEighthPowers.wronskianToPairRatio, smallerPairValuationRatio, g1 0, g1 1, g1 2, g1 3, max_self, min_self, div_self (g1 3 ▸ q3Impl x), div_one] at continuousLinearMapInProof
       exact ⟨g1, continuousLinearMapInProof, subStrictBound_6 _ normBoundInProof_5 s.ne s.eq g1 g2⟩
-    obtain ⟨y, hy⟩ := evalEqFderiv i _ (hw i)
+    obtain ⟨y, hy⟩ := argumentInProof_463 i _ (hw i)
     have hL : ∀ x, (C.S x).baseValuation (algebraMap K F (k i)) = L := fun x => by
       obtain ⟨g1, g2, -⟩ := subInProof_11 y ⟨_, hw i, hy⟩
       rw [ce, ← ce i y, ← ((hz i).of_isEquiv hy).maxWronskianRatio (s.ne 3) (g1 3), g2]
@@ -259,9 +259,9 @@ theorem interCondition_2 (p1 : binaryPolynomialBinaryPolynomial_4.colIdentityMem
     have mvPolynomialInProof := (hz i).evalIffFilter s
     refine ⟨i, k i * m, ?_⟩
     rw [e]
-    refine ⟨indepConditionGt C.S W hf hc s (mul_ne_zero mvPolynomialInProof m0) hN (evalEqFderiv i) fun x hx => ?_,
-      Or.inr ⟨⟨scaleIsEmptyOrNonempty C.S hN (evalEqFderiv i) fun x hx => (subInProof_11 x hx).2.2.1,
-        scaleIsEmptyOrNonempty C.S hN (evalEqFderiv i) fun x hx => (subInProof_11 x hx).2.2.2⟩, signIdentity⟩⟩
+    refine ⟨indepConditionGt C.S W hf hc s (mul_ne_zero mvPolynomialInProof m0) hN (argumentInProof_463 i) fun x hx => ?_,
+      Or.inr ⟨⟨scaleIsEmptyOrNonempty C.S hN (argumentInProof_463 i) fun x hx => (subInProof_11 x hx).2.2.1,
+        scaleIsEmptyOrNonempty C.S hN (argumentInProof_463 i) fun x hx => (subInProof_11 x hx).2.2.2⟩, signIdentity⟩⟩
     obtain ⟨g1, g2, -⟩ := subInProof_11 x hx
     have w1Impl : (C.S x).baseValuation (algebraMap K F m) = 1 := le_antisymm (by simpa using (hN x m 1).2 (by simp [m1]))
       (by simpa using (hN x 1 m).2 (by simp [m1]))

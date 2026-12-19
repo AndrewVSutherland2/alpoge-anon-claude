@@ -88,20 +88,20 @@ theorem lamHaveI_2 : CorollariesLogCotangentCondition_12 := by
   set ℓ := aeval (Sum.elim ζ₂ β₂) (G.law j₀ o')
   obtain ⟨hb, -, hCoef_4⟩ := CorollariesLogCotangentCondition_12.derivationEqZero_4 (E := E) β₂
   obtain ⟨hz, -, hCoef_5⟩ := CorollariesLogCotangentCondition_12.derivationEqZero_4 (E := E) z'
-  let rangeEqTop : Set K₂ := Set.range ζ₂ ∪ Set.range β₂ ∪ Set.range z' ∪
+  let argumentInProof_499 : Set K₂ := Set.range ζ₂ ∪ Set.range β₂ ∪ Set.range z' ∪
     Set.range (fun x : Fin (r + 1) × Fin p => A x.1 x.2) ∪ Set.range (fun x : Fin (r + 1) × Fin m' => B x.1 x.2) ∪
     Set.range (fun l => (aeval β₂ (hb l))⁻¹) ∪ Set.range (fun l => (aeval z' (hz l))⁻¹) ∪ {ℓ⁻¹}
-  let S : Subalgebra E K₂ := Algebra.adjoin E rangeEqTop
-  have hgSImpl : ∀ x ∈ rangeEqTop, x ∈ S := fun x hx => Algebra.subset_adjoin hx
-  have hCoef : ∀ l, ζ₂ l ∈ S := fun l => hgSImpl _ (by simp [rangeEqTop])
-  have hWittVectorIdentity : ∀ l, β₂ l ∈ S := fun l => hgSImpl _ (by simp [rangeEqTop])
-  have hCoeffMemS : ∀ l, z' l ∈ S := fun l => hgSImpl _ (by simp [rangeEqTop])
-  have hASImpl : ∀ l j, A l j ∈ S := fun l j => hgSImpl _ (by simp [rangeEqTop])
-  have hBS : ∀ l s, B l s ∈ S := fun l s => hgSImpl _ (by simp [rangeEqTop])
-  have hbSImpl : ∀ l, (aeval β₂ (hb l))⁻¹ ∈ S := fun l => hgSImpl _ (by simp [rangeEqTop])
-  have hAevalIdentity_211 : ∀ l, (aeval z' (hz l))⁻¹ ∈ S := fun l => hgSImpl _ (by simp [rangeEqTop])
-  have hMulLeMulIdentity_2 : ℓ⁻¹ ∈ S := hgSImpl _ (by simp [rangeEqTop])
-  have hfin : rangeEqTop.Finite :=
+  let S : Subalgebra E K₂ := Algebra.adjoin E argumentInProof_499
+  have hgSImpl : ∀ x ∈ argumentInProof_499, x ∈ S := fun x hx => Algebra.subset_adjoin hx
+  have hCoef : ∀ l, ζ₂ l ∈ S := fun l => hgSImpl _ (by simp [argumentInProof_499])
+  have hWittVectorIdentity : ∀ l, β₂ l ∈ S := fun l => hgSImpl _ (by simp [argumentInProof_499])
+  have hCoeffMemS : ∀ l, z' l ∈ S := fun l => hgSImpl _ (by simp [argumentInProof_499])
+  have hASImpl : ∀ l j, A l j ∈ S := fun l j => hgSImpl _ (by simp [argumentInProof_499])
+  have hBS : ∀ l s, B l s ∈ S := fun l s => hgSImpl _ (by simp [argumentInProof_499])
+  have hbSImpl : ∀ l, (aeval β₂ (hb l))⁻¹ ∈ S := fun l => hgSImpl _ (by simp [argumentInProof_499])
+  have hAevalIdentity_211 : ∀ l, (aeval z' (hz l))⁻¹ ∈ S := fun l => hgSImpl _ (by simp [argumentInProof_499])
+  have hMulLeMulIdentity_2 : ℓ⁻¹ ∈ S := hgSImpl _ (by simp [argumentInProof_499])
+  have hfin : argumentInProof_499.Finite :=
     (((((((Set.finite_range _).union (Set.finite_range _)).union (Set.finite_range _)).union
       (Set.finite_range _)).union (Set.finite_range _)).union (Set.finite_range _)).union
       (Set.finite_range _)).union (Set.finite_singleton _)

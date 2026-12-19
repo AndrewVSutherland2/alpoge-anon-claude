@@ -37,14 +37,14 @@ theorem partInductionOnGt {P : Set M.F} (hP : SmulBoxSpanDisjointUnionRightData 
     | insert a D ha ih =>
       intro hD
       obtain ⟨y, hy, e⟩ := ih ((Finset.subset_insert a D).trans hD)
-      obtain ⟨n', topInProof, par⟩ := (hx a).lamEqFinrankIdentity
+      obtain ⟨n', argumentInProof_516, par⟩ := (hx a).lamEqFinrankIdentity
       have mem : ∀ v ∈ N, (if v ∈ D then z v ⊞₂ x v else z v) ∈ P := fun v hvImpl => by
         split_ifs
         exacts [hP.box _ (hz v hvImpl) _ (hx v).mem, hz v hvImpl]
-      have one := toNatIdentity topInProof (fun v hvImpl => par _ (mem v hvImpl)) (fun v => if v = a then 1 else 0) s
+      have one := toNatIdentity argumentInProof_516 (fun v hvImpl => par _ (mem v hvImpl)) (fun v => if v = a then 1 else 0) s
       rw [Finset.sum_ite_eq', ite_eq_left (hD (Finset.mem_insert_self a D)), one_smul] at one
       refine ⟨y ⊞₂ x a, (hy.box hP (hx a)).congr fun u _ => by rw [Finset.sum_insert ha, add_comm], ?_⟩
-      rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof topInProof (precInProof topInProof (fun v hvImpl => par _ (hz v hvImpl)) s) (par y hy.mem), ← e, ← one]
+      rw [← RadialMetricAction.ConePairingsCancelAt.elimInProof argumentInProof_516 (precInProof argumentInProof_516 (fun v hvImpl => par _ (hz v hvImpl)) s) (par y hy.mem), ← e, ← one]
       refine rangeConditionOnePointEq p _ _ _ _ fun v _ => ?_
       by_cases hvImpl : v = a
       · simp [hvImpl, ha]

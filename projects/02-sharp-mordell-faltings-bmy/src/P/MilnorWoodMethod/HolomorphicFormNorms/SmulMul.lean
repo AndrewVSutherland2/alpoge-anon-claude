@@ -270,7 +270,7 @@ lemma hahnSeriesMemForms {g : ℕ} {C C' : MvPolynomialPolynomialConstBallData �
 
 end change
 
-section isCurveFunctionField
+section Auxiliary
 variable {g : ℕ} {C : MvPolynomialPolynomialConstBallData ℂ g}
 
 lemma ofPredMembership (C : MvPolynomialPolynomialConstBallData ℂ g) : (Set.ofPred (· ∈ C.cardLeDistBound)).Finite := C.cardLeDistBound.finite_toSet
@@ -459,7 +459,7 @@ lemma formsIffCoeff (hV : C.IsAdmissibleImpl) (ω : ℂ⸨X⸩) :
       simp only [Nat.cast_add, Nat.cast_one, add_sub_cancel_right]
       rw [e, neg_add_cancel]
 
-end isCurveFunctionField
+end Auxiliary
 
 end rangeIdentity_50
 

@@ -184,13 +184,13 @@ theorem atTopLow {n n' : M.F} (h : L2Filtration.IsOpposite n n') (hk : ∀ᶠ d 
     L2Filtration.IsOpposite (T.embed.mapFiltration n) (T.embed.mapFiltration n') ∧ (∀ u, L2Filtration.PairingsCancelOnSteps n n' u → L2Filtration.PairingsCancelOnSteps (T.embed.mapFiltration n) (T.embed.mapFiltration n') (T.embed.mapFiltration u)) ∧
     ∀ x, UnifSqIntegrableDiff V x → (∀ᶠ d in atTop, L2Filtration.PairingsCancelOnSteps n n' (x d)) → L2Filtration.PairingsCancelOnSteps (T.embed.mapFiltration n) (T.embed.mapFiltration n') (T.low x) := by
   have zero : n ⊞₂ n' = 0 := h
-  have topInProof : L2Filtration.IsOpposite (T.embed.mapFiltration n) (T.embed.mapFiltration n') := by
+  have argumentInProof_516 : L2Filtration.IsOpposite (T.embed.mapFiltration n) (T.embed.mapFiltration n') := by
     have := (T.distIdentity_27 (u := n) (u' := n') <| hk.mono fun d hd => by
       rw [zero, matrixEqZero, (h.sEqStep _).1 hd]).2
     rw [zero, FiniteMassSubmoduleSystem.LaxHom.valueEqZero_66] at this
     exact this.symm
-  refine ⟨topInProof, fun u hu => (topInProof.sEqStep _).2 (le_antisymm (topInProof.matrixNonpos _) ?_),
-    fun x hx hx' => (topInProof.sEqStep _).2 (le_antisymm (topInProof.matrixNonpos _) ?_)⟩
+  refine ⟨argumentInProof_516, fun u hu => (argumentInProof_516.sEqStep _).2 (le_antisymm (argumentInProof_516.matrixNonpos _) ?_),
+    fun x hx hx' => (argumentInProof_516.sEqStep _).2 (le_antisymm (argumentInProof_516.matrixNonpos _) ?_)⟩
   · linarith [(h.sEqStep _).1 hu, T.embed.matrixNonpos u n, T.embed.matrixNonpos u n']
   · refine T.eNNRealBound_3 tendsto_const_nhds ((T.tendstoGtLim hx n).add (T.tendstoGtLim hx n')) ?_
     filter_upwards [hk, hx'] with d h₁ h₂

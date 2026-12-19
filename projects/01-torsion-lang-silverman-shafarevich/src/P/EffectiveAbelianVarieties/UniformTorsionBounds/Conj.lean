@@ -63,13 +63,13 @@ theorem gen (leRflSubMembership : MatrixSubgroupCondition) (spanIdentity_17 : Co
   generalize finrankEqSubmodule 12 (SiegelOptimalBounds.E 2 R) N = X at y0Impl smImpl
   have hMap_4 : 1 ≤ Y := le_trans (by norm_num) (le_trans factorialBound y1Impl)
   have ratFunc_6 : card (idealMvPowerSeries_2 h) ≤ Y := by omega
-  have measureInProof_2 := smImpl ((P.SubalgebraEndMatrixCondition.subgroupIffMul (.stabInProof_5 (-ofRealIdentity τ)) (γ.1 * a * (γ⁻¹).1)).2 (by rw [mulIdentity_14, mulIdentity_14]; exact conj e2 e1 ha))
+  have argumentInProof_487 := smImpl ((P.SubalgebraEndMatrixCondition.subgroupIffMul (.stabInProof_5 (-ofRealIdentity τ)) (γ.1 * a * (γ⁻¹).1)).2 (by rw [mulIdentity_14, mulIdentity_14]; exact conj e2 e1 ha))
   have singleIdentity : a = (γ⁻¹).1 * (γ.1 * a * (γ⁻¹).1) * γ.1 := by
     rw [Matrix.mul_assoc, Matrix.mul_assoc, h1, Matrix.mul_one, ← Matrix.mul_assoc, h1, Matrix.one_mul]
   rw [singleIdentity]
   clear singleIdentity
-  generalize γ.1 * a * (γ⁻¹).1 = x at measureInProof_2
-  induction measureInProof_2 using AddSubgroup.closure_induction with
+  generalize γ.1 * a * (γ⁻¹).1 = x at argumentInProof_487
+  induction argumentInProof_487 using AddSubgroup.closure_induction with
   | mem b hb =>
     refine AddSubgroup.subset_closure ⟨by rw [mulIdentity_14, mulIdentity_14]; exact conj e1 e2 hb.1.1, ?_⟩
     rw [traceIdentity_111 (SymplecticGroup.mem_iff.1 γ.2) (by

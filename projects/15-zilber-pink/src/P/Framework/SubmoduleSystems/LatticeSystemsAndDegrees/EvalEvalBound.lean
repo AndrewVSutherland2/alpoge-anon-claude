@@ -76,7 +76,7 @@ theorem subIdentity_26 (gen : ∀ (ι : Type) [Fintype ι], M.genClosure (Set.ra
       ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (t : Matrix κ ι ℤ) (S : M.Sub ι),
         f κ (S.map (intMatrixCast ℚ t)) = subCarrier t (f ι S) := by
   have dense (ι : Type) [Fintype ι] (S : M.Sub ι) : S ∈ RealValuedLattice.rankClosure {S | ∃ d : PosSubmoduleEquivTendstoLocallyData A ι, d.eval U = S} :=
-    fun ε hε => ((gen ι).ge trivial ε hε).imp fun _ ⟨hB, isOpenMemTarget⟩ => ⟨PosSubmoduleEquivTendstoLocallyData.evalEqX top hB, isOpenMemTarget⟩
+    fun ε hε => ((gen ι).ge trivial ε hε).imp fun _ ⟨hB, argumentInProof_479⟩ => ⟨PosSubmoduleEquivTendstoLocallyData.evalEqX top hB, argumentInProof_479⟩
   have key (ι : Type) [Fintype ι] : ∃ f : M.Sub ι → SubCarrier T ι, (∀ d : PosSubmoduleEquivTendstoLocallyData A ι, f (d.eval U) = evalEvalBound pure d) ∧
       (∀ S, RealValuedLattice.val (f S) = RealValuedLattice.val S) ∧ ∀ S S', f (S ⊓ S') = f S ⊓ f S' := by
     obtain ⟨f, ext, val, inf⟩ := RealValuedLattice.appEqRel (L := M.Sub ι) (L' := SubCarrier T ι)
@@ -88,7 +88,7 @@ theorem subIdentity_26 (gen : ∀ (ι : Type) [Fintype ι], M.genClosure (Set.ra
       (by
         rintro _ _ _ _ ⟨d, rfl, rfl⟩ ⟨d', rfl, rfl⟩
         exact ⟨d.degreeOfLeN d', PosSubmoduleEquivTendstoLocallyData.evalIdentity_20 U d d', pureIdentity pure d d'⟩)
-      (fun S ε hε => (dense ι S ε hε).elim fun B ⟨⟨d, hd⟩, isOpenMemTarget⟩ => ⟨B, ⟨_, d, hd, rfl⟩, isOpenMemTarget⟩)
+      (fun S ε hε => (dense ι S ε hε).elim fun B ⟨⟨d, hd⟩, argumentInProof_479⟩ => ⟨B, ⟨_, d, hd, rfl⟩, argumentInProof_479⟩)
     exact ⟨f, fun d => ext _ _ ⟨d, rfl, rfl⟩, val, inf⟩
   have iso (ι : Type) [Fintype ι] (S S' : M.Sub ι) :
       RealValuedLattice.rankDistance ((key ι).choose S) ((key ι).choose S') = RealValuedLattice.rankDistance S S' := by

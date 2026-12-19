@@ -60,7 +60,7 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
     (PrimesPminLogPminData.depGt (b.conjInProof_33 g) (ar g))))))) ?_
   rintro M hM ⟨⟨c, 𝒯, hg⟩, mu, al, wz, rangeLeStar, pr, ar⟩ r
   have alg : ∀ 𝔲 (D : distLeAdd g r M 𝔲), D.AlgImpl := al r
-  have submoduleInProof_8 := b.extInProof_2 g r M c 𝒯 hg
+  have argumentInProof_510 := b.extInProof_2 g r M c 𝒯 hg
   have pl := fun (𝒰 : Ultrafilter ℕ) (p : ℕ → Pt (g + r)) => tendstoGtAtTop_22 g r M c 𝒯 hg F.AlgebraicNumbersImpl 𝒰 p inferInstance le_rfl
   have hAlgebraicNumbersIdentity_7 : ∀ 𝔲 (D : distLeAdd g r M 𝔲), ∀ T ∈ upperLeftSiegelDomain g r, D.aevalLeMul T = finrankLeMinpoly F.AlgebraicNumbersImpl (D.θ T) := fun 𝔲 D T hT =>
     (((b.conjInProof_4 g r M c 𝒯 hg 𝔲 D).2.1 F.AlgebraicNumbersImpl).2.2 T hT).2.2.1 inferInstance
@@ -153,7 +153,7 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
         have e0 : D.algDim (D.detLog F.AlgebraicNumbersImpl (p m)) = 0 := Nat.eq_zero_of_not_pos h0
         rw [distLeAdd.dimIdentity_4 G hs F.AlgebraicNumbersImpl lim.1, distLeAdd.dimIdentity_4 G hs F.AlgebraicNumbersImpl (hp m), ← e]
         omega
-      obtain ⟨𝒩, memPts_5, subringInProof_503⟩ := algebraMapIffIntegralClosure G l hg submoduleInProof_8 h₀ c₁
+      obtain ⟨𝒩, memPts_5, subringInProof_503⟩ := algebraMapIffIntegralClosure G l hg argumentInProof_510 h₀ c₁
       have optionEquivLeftEqAeval_2 : ∀ᶠ m in (𝒰 : Filter ℕ), ∃ hAckBound_7 ∈ 𝒩, ∃ x, (IntegralIdentityLogCondition 𝔮 x ∧ SubSubmoduleCondition hAckBound_7 x ∧ detNeAlgebraMap g 𝔲 ≤ hAckBound_7 ∧
           submoduleSubmodule hAckBound_7 x ⊆ submoduleSubmodule (lieInProof_2 𝔲 x) x ∧ Module.finrank ℚ 𝔲 < minpolyIdentity hAckBound_7 x ∧ D.aevalLeMul x = 0 ∧ x ∈ D.detLog F.AlgebraicNumbersImpl q) ∧
           D.detLog E x = D.detLog E (p m) ∧ D.algDim (D.aevalIdentity_2 x) = D.algDim (D.aevalIdentity_2 (p m)) := by
@@ -172,7 +172,7 @@ theorem algebraicIndependentGt (G : DomIntegralIdentityFinFaceData) (l : submodu
         have par := D.coeffMembershipIdentity_2 G l hγ n1.1
         obtain ⟨hExistsDerivation_3, hExistsDerivation_2⟩ := existsDerivation G γ 𝔫
         obtain ⟨t1, -, t2, t3Impl⟩ := (traceDivisibility G l rootChainTop hExistsDerivation_2).2.2 _ n1.1
-        obtain ⟨-, -, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := (traceDivisibility G l rootChainTop (derivationLie G l rootChainTop 𝔲 n1.1)).2.2 _ n1.1
+        obtain ⟨-, -, univPiFinset, argumentInProof_482⟩ := (traceDivisibility G l rootChainTop (derivationLie G l rootChainTop 𝔲 n1.1)).2.2 _ n1.1
         have lq : D.detLog F.AlgebraicNumbersImpl (arithmeticActionImpl γ.1 p'') = D.detLog F.AlgebraicNumbersImpl p'' := detLogIdentity_2 _ par
         refine ⟨hAckBound_7, m', _, ⟨g1, g2, subgroupInProof_2 𝔲 n2Impl, by rw [continuousLinearMapInProof, ← univPiFinset]; exact Set.image_mono toNNRealSubmodule, ?_, ?_, ?_⟩, ?_, ?_⟩
         · have := (minpolyIdentityBound_3 l (t1 n1) g2 (by rw [continuousLinearMapInProof, t2])).trans (minpolyIdentityBound inf_le_right _)

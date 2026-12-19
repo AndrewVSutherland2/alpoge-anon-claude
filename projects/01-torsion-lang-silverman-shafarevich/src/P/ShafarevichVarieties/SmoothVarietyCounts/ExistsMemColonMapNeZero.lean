@@ -30,10 +30,10 @@ theorem rangeEqIdeal [IsAlgClosed k] {I : Ideal (MvPolynomial (Fin N) k)} (hI : 
   have law : ∀ y (P : Ideal (MvPolynomial (Fin N) k)), (∀ f, f ∈ P ↔ ∃ h, eval y h ≠ 0 ∧ h * f ∈ I) → I ≤ P ∧ ∀ Q : Ideal (MvPolynomial (Fin N) k), Q.IsPrime → I ≤ Q → (∀ f ∈ Q, eval y f = 0) → P ≤ Q :=
     fun y P h => ⟨fun f m => (h f).2 ⟨1, by simp, by simpa⟩, fun Q q l z f m => ((h f).1 m).elim fun g t => (q.mem_or_mem (l t.2)).resolve_left fun o => t.1 (z g o)⟩
   obtain ⟨P, p, hP⟩ := loc x x0 hx
-  obtain ⟨le, aevalEqZero⟩ := law x P hP
-  have z : ∀ f ∈ P, eval x f = 0 := aevalEqZero (RingHom.ker (eval x)) (RingHom.ker_isPrime _) hx fun _ => id
+  obtain ⟨le, argumentInProof_447⟩ := law x P hP
+  have z : ∀ f ∈ P, eval x f = 0 := argumentInProof_447 (RingHom.ker (eval x)) (RingHom.ker_isPrime _) hx fun _ => id
   obtain ⟨Q, q, l, c, hQ⟩ := sMemEval hI p le
-  have hom : ∀ f ∈ P, ∀ m, homogeneousComponent m f ∈ P := fun f t m => c (hQ f (aevalEqZero Q q l (fun f o => z f (c o)) t) m)
+  have hom : ∀ f ∈ P, ∀ m, homogeneousComponent m f ∈ P := fun f t m => c (hQ f (argumentInProof_447 Q q l (fun f o => z f (c o)) t) m)
   refine ⟨P, p, hom, le, (Function.ne_iff.1 x0).imp fun l n m => n (by simpa using z _ m), ?_⟩
   have : ∀ l, ∀ᶠ e in atTop, X l ^ e ∈ P ⊔ I.colon P := fun l => by
     obtain ⟨e, he⟩ : X l ∈ (P ⊔ I.colon P).radical := by
@@ -44,7 +44,7 @@ theorem rangeEqIdeal [IsAlgClosed k] {I : Ideal (MvPolynomial (Fin N) k)} (hI : 
       have zy : ∀ f ∈ P, eval y f = 0 := fun f o => m f (Ideal.mem_sup_left o)
       obtain ⟨P', p', hP'⟩ := loc y (fun e => n (congrFun e l)) fun f o => zy f (le o)
       obtain ⟨le', mn'⟩ := law y P' hP'
-      obtain ⟨h, h1, h0⟩ := exists_mem_colon_map_ne_zero (eval y) fun f o => (hP' f).1 (aevalEqZero P' p' le' (fun f o => z f (mn' _ p le zy o)) o)
+      obtain ⟨h, h1, h0⟩ := exists_mem_colon_map_ne_zero (eval y) fun f o => (hP' f).1 (argumentInProof_447 P' p' le' (fun f o => z f (mn' _ p le zy o)) o)
       exact h0 (m h (Ideal.mem_sup_right h1))
     exact (eventually_ge_atTop e).mono fun _ => Ideal.pow_mem_of_pow_mem _ he
   obtain ⟨e, he⟩ := (eventually_all.2 this).exists

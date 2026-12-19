@@ -115,7 +115,7 @@ theorem zModIdeal : LamSubmoduleCondition_5 := by
     show (_, τ (c k)) = _
     rw [hτ]
     rfl
-  obtain ⟨g₀, hg₀, act, atTopAlgebraMap⟩ := renamingEqValuationBound σ
+  obtain ⟨g₀, hg₀, act, argumentInProof_451⟩ := renamingEqValuationBound σ
     (fun n => by show (σ n).1 + 2 = n.1 + 2; rw [keep]) S₀ fix
   let π : ResidueGeometry.mixedRenamingGroup := ⟨g₀, S₀, hg₀⟩
   have hπ : ∀ k, ResidueGeometry.moveVar π (E (c k)) = E (t k) := fun k => by
@@ -163,13 +163,13 @@ theorem zModIdeal : LamSubmoduleCondition_5 := by
       ResidueGeometry.RenamingDisjointCondition {ResidueGeometry.coordIndex (p ^ (m + 1)) (c (.inr b))} y → (g * π) • y = π • y := by
     intro J g hJImpl sub y hy
     rw [mul_smul]
-    refine subringInvSmulSmul hy σ π atTopAlgebraMap g J hJImpl (Finset.disjoint_singleton_left.2 fun h => signIdentity b (sub ?_))
+    refine subringInvSmulSmul hy σ π argumentInProof_451 g J hJImpl (Finset.disjoint_singleton_left.2 fun h => signIdentity b (sub ?_))
     rw [hσ] at h
     exact h
   have up := elimBindLam S ok.pf lam ι m (c (.inr b))
-  have totalDegreeIffEval := (hz p W D S U lam m ι (c (.inr b)) hU hUI ok).2
+  have argumentInProof_518 := (hz p W D S U lam m ι (c (.inr b)) hU hUI ok).2
   refine OppositeFiltrationPair.ext ?_ ?_
   · rw [gamIdentity_24, gamIdentity_24, move hI Finset.subset_union_left up, move hI' Finset.subset_union_right up]
-  · rw [gamIdentity_20, gamIdentity_20, move hI Finset.subset_union_left totalDegreeIffEval, move hI' Finset.subset_union_right totalDegreeIffEval]
+  · rw [gamIdentity_20, gamIdentity_20, move hI Finset.subset_union_left argumentInProof_518, move hI' Finset.subset_union_right argumentInProof_518]
 
 end ArtinLSeries.WittLinearExtension.ModuleRealization

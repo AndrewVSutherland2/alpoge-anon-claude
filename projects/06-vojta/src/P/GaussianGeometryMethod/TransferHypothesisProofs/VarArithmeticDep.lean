@@ -8,9 +8,9 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
 
 theorem varArithmeticDep_7 : DepConditionCondition_12 := by
-  intro levelInProof submoduleConditionFilter residueEqZero A n ι _ _ K dep τ a hK _ w x b hx sqrtLog_7 hD
+  intro levelInProof submoduleConditionFilter argumentInProof_503 A n ι _ _ K dep τ a hK _ w x b hx sqrtLog_7 hD
   have ExpSpanBoundCondition := submoduleConditionFilter K hK
-  have matrixInProof_72 := residueEqZero K hK a.F (K.mvPolynomialIffEval (matrixInProof_2 dep))
+  have matrixInProof_72 := argumentInProof_503 K hK a.F (K.mvPolynomialIffEval (matrixInProof_2 dep))
   have SL := levelInProof K.S a.F
   obtain ⟨hLe, hL2, hAbsPosIdentity, hLinearCombinationIdentity_3⟩ := hK.mulBoundInProof_13
   set L : ℕ := ⌈K.erImpl 4⌉₊
@@ -61,7 +61,7 @@ theorem varArithmeticDep_7 : DepConditionCondition_12 := by
     nlinarith
   have univPiFinset : K.erImpl 49 * (K.lam * K.J) + K.erImpl 40 * (K.lam * K.J) ≤ K.erImpl 9 * (K.lam * K.J) := by
     nlinarith
-  have ltOfLeOfNeSubAddCancel : 4 * (K.erImpl 9 * (K.lam * K.J)) ≤ K.erImpl 8 * (K.lam * K.J) := by nlinarith
+  have argumentInProof_482 : 4 * (K.erImpl 9 * (K.lam * K.J)) ≤ K.erImpl 8 * (K.lam * K.J) := by nlinarith
   have hAddLePow : -A.logInProof_2 a.q a.Λ r + A.logInProof_2 a.q a.Λ x ≤ K.erImpl 8 * (K.lam * K.J) := by
     have hD' : A.logInProof_2 a.q a.Λ x ≤ 2 * (K.erImpl 9 * (K.lam * K.J)) := by linarith
     linarith

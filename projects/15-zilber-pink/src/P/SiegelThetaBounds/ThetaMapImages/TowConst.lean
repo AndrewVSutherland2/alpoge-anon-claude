@@ -108,8 +108,8 @@ theorem valuationLtPow (tow : ∀ a, ∃ t : Fin G.n → G.K, DepCondition Ψ N 
     obtain ⟨b, nd⟩ := h₁ p b
     obtain ⟨pp, O, vp, mem, supportLeLog⟩ := hQ p b
     have wp := (comapIffValuation_6 (algebraMap k₁ ℂ) O (p : k₁)).2 (by simpa using vp)
-    obtain ⟨π, -, isUnitInProof_122, valuationBound, primrecSucc⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero) wp
-    choose j hj using fun ψ => primrecSucc (f ψ) (by
+    obtain ⟨π, -, isUnitInProof_122, valuationBound, argumentInProof_497⟩ := valuationIdentity_2 _ (Nat.cast_ne_zero.2 pp.ne_zero) wp
+    choose j hj using fun ψ => argumentInProof_497 (f ψ) (by
       have := (O.valuation_le_one_iff _).2 (aMemO.1 (subringIffIsIntegralElem.2 ⟨q, hq.1, rtImpl ⟨ψ, (hF _).2 (.inl (Finset.mem_insert_of_mem ψ.2))⟩⟩) O
         (Option.forall.2 ⟨SiegelModularVarieties.hPowIdentity_8.isIntegralGtPow O z.1, mem⟩))
       rwa [map_mul, valuationEqOne_16 O vp pp fun h => nd (h.mul_right _), one_mul, O.valuation_le_one_iff, ← hf] at this) (pairIdentity ψ)
@@ -120,9 +120,9 @@ theorem valuationLtPow (tow : ∀ a, ∃ t : Fin G.n → G.K, DepCondition Ψ N 
     rw [← map_pow, SiegelModularVarieties.hPowIdentity_8.comapIffValuation_7, map_pow, map_pow] at this
     simp only [ex, dif_pos h]
     exact (congrArg _ (hf ⟨ψ, h⟩).symm).trans this
-  · obtain ⟨t, mapDomainEqDegree⟩ := tow (ex a)
-    have := hc₁ t mapDomainEqDegree.2.1
-    exact (hclImpl t _ mapDomainEqDegree y k₁ η U N₀ v s pt g _ A A' B hinImpl.1 hValuePos_3 sumBound hpr n0 hp (fun ψ h => ⟨h0 ψ h, by simp only [ex, dif_pos h]; exact (a _).2⟩)
+  · obtain ⟨t, argumentInProof_483⟩ := tow (ex a)
+    have := hc₁ t argumentInProof_483.2.1
+    exact (hclImpl t _ argumentInProof_483 y k₁ η U N₀ v s pt g _ A A' B hinImpl.1 hValuePos_3 sumBound hpr n0 hp (fun ψ h => ⟨h0 ψ h, by simp only [ex, dif_pos h]; exact (a _).2⟩)
       hb (Nat.mul_le_mul_right A r₁) A1 (by omega) ne h).mono (fun _ h => h.mono hValuePos_3 le_rfl (by omega)) le_rfl le_rfl
   · have : ((M * G.M + 1 : ℕ) : ℝ) ≤ B := Nat.cast_le.2 (by omega)
     rw [Nat.cast_succ] at this

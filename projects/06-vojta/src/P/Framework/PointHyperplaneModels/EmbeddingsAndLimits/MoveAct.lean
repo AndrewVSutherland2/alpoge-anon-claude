@@ -129,7 +129,7 @@ theorem distLeRange_2 (y : W.M.F) {ε : ℝ} (hε : 0 < ε) : ∃ (I : Finset Mi
 theorem RenamingDisjointCondition.existsMvPolynomialAeval {I I' : Finset MixedAlphabetIndex} {y : W.M.F} (h : RenamingDisjointCondition I y) (hd : Disjoint I' I) :
     StepsMemDisjointStepClosure W I' y := by
   intro t ε hε
-  obtain ⟨T, hT, isOpenMemTarget⟩ := submoduleSystemStrictBound (y.step t) hε
+  obtain ⟨T, hT, argumentInProof_479⟩ := submoduleSystemStrictBound (y.step t) hε
   obtain ⟨J, hJImpl⟩ := exists_finset_generatedBy hT
   obtain ⟨σ, size, xIdentity_14, indepFunGt, fix⟩ := nIdentity_4 I' (I ∪ J)
   obtain ⟨g, hg, -, move⟩ := renamingEqValuationBound σ (fun n => congrArg (· + 2) (size n)) _ fix
@@ -143,6 +143,6 @@ theorem RenamingDisjointCondition.existsMvPolynomialAeval {I I' : Finset MixedAl
   refine ⟨(W.act.hom γ).app Unit T, (W.act.hom γ).matrixNeNatAbs (fun U hU => .gen ?_) hJImpl, ?_⟩
   · exact ⟨_, hJ', actMembership (move J).1 (move J).2 hU⟩
   · rw [← hy, stepEqAct_2]
-    exact (FiniteMassSubmoduleSystem.subApp (W.rank_act γ Unit) _ _).trans_lt isOpenMemTarget
+    exact (FiniteMassSubmoduleSystem.subApp (W.rank_act γ Unit) _ _).trans_lt argumentInProof_479
 
 end ArithmeticProofFramework.ResidueGeometry

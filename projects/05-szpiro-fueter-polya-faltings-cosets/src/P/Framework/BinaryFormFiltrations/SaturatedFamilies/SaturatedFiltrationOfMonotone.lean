@@ -61,9 +61,9 @@ theorem distLeAdd_34 {y : submonoidEnd Λ M} (fin : (range y.step).Finite) (hy :
   have hc : L2Filtration.LowStepFtopData (c.submonoidEnd_3 Λ f) R :=
     ⟨fun a ha => (submonoidEndIdentity_8 ((congrArg F (hR.low a ha)).trans top) (c.deg a)).trans submonoidEnd_2.subEqTop_4,
       fun a ha => (submonoidEndIdentity_8 ((congrArg F (hR.high a ha)).trans bot) (c.deg a)).trans submonoidEnd_2.subEqBot_7⟩
-  have isOpenMemTarget : ∀ a, rankDistance (y.step a) ((c.submonoidEnd_3 Λ f).step a) ≤ δ := fun a => (good _ (mem a)).rankDistance_le
-  refine ⟨c, (L2Filtration.distBound_35 R.coe_nonneg hR hc (fun a => (relBound_10 _ _).trans (isOpenMemTarget a))
-    fun a => (relBound_10 _ _).trans ((supCommInfCommEq _ _).trans_le (isOpenMemTarget a))).trans (Real.sqrt_le_iff.2 ⟨hε.le, δ₁⟩), ?_⟩
+  have argumentInProof_479 : ∀ a, rankDistance (y.step a) ((c.submonoidEnd_3 Λ f).step a) ≤ δ := fun a => (good _ (mem a)).rankDistance_le
+  refine ⟨c, (L2Filtration.distBound_35 R.coe_nonneg hR hc (fun a => (relBound_10 _ _).trans (argumentInProof_479 a))
+    fun a => (relBound_10 _ _).trans ((supCommInfCommEq _ _).trans_le (argumentInProof_479 a))).trans (Real.sqrt_le_iff.2 ⟨hε.le, δ₁⟩), ?_⟩
   have integralIdentityCoeffIdentity : ∫ a, ((c.step a).degree / Λ.Q f - (y.step a).ringHomEqSupport.toReal) ≤ 2 * R * δ :=
     hR.tailLeENNReal R.coe_nonneg fin (fun x => (F x).degree / Λ.Q f - x.ringHomEqSupport.toReal)
       (by simp [bot, (SaturatedFamily.constEqZero _).2, botIdentity_7]) (by simp [top, (SaturatedFamily.constEqZero _).2, submonoidEndEqZero_2])
@@ -75,13 +75,13 @@ theorem distLeAdd_34 {y : submonoidEnd Λ M} (fin : (range y.step).Finite) (hy :
 
 theorem distBound_134 (ξ : submonoidEnd Λ M) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ f in atTop, ∃ c : SaturatedFiltration M, dist ξ (c.submonoidEnd_3 Λ f) ≤ ε := by
-  obtain ⟨y, fin, hy, isOpenMemTarget⟩ := existsIsAlgebraicEval ξ (half_pos hε)
+  obtain ⟨y, fin, hy, argumentInProof_479⟩ := existsIsAlgebraicEval ξ (half_pos hε)
   filter_upwards [distLeAdd_34 fin hy (half_pos hε)] with f ⟨c, hc, _⟩
   exact ⟨c, by linarith [dist_triangle ξ y (c.submonoidEnd_3 Λ f)]⟩
 
 theorem distLeAdd_24 {ξ : submonoidEnd Λ M} (h : ξ.MatrixSubmonoidEndCondition) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ f in atTop, ∃ c : SaturatedFiltration M, dist ξ (c.submonoidEnd_3 Λ f) ≤ ε ∧ c.ringHomEqSupport / Λ.Q f ≤ ξ.ringHomEqSupport + ε := by
-  obtain ⟨y, fin, hy, isOpenMemTarget, le⟩ := rangeStrictBound_3 h (half_pos hε)
+  obtain ⟨y, fin, hy, argumentInProof_479, le⟩ := rangeStrictBound_3 h (half_pos hε)
   filter_upwards [distLeAdd_34 fin hy (half_pos hε)] with f ⟨c, hc, dg⟩
   exact ⟨c, by linarith [dist_triangle ξ y (c.submonoidEnd_3 Λ f)], by linarith⟩
 

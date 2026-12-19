@@ -104,10 +104,10 @@ theorem topEqAlg {P : ℚ[X]} (P0 : aeval (0 : ℂ) P = 1) (p : ∀ μ ∈ submo
       ∀ b, ad D.L ℚ a *ᵥ b = 0 → aeval (ad D.L ℚ a) P *ᵥ b = b := by
   have x := @ex D y h a H A hA
   subst hA
-  have coeffEqSupport : ∀ B : FlipCondition D.n ℚ, (matrixInProof_4 B).map Complex.ofReal = B.map (Rat.cast : ℚ → ℂ) := fun B =>
+  have argumentInProof_455 : ∀ B : FlipCondition D.n ℚ, (matrixInProof_4 B).map Complex.ofReal = B.map (Rat.cast : ℚ → ℂ) := fun B =>
     Matrix.ext fun i j => Complex.ofReal_ratCast _
   have hr := matrixIdentity_12 (L := D.L) a
-  have hc : ad D.L ℂ (comapIdentity (isAdicCompleteIdeal a)) = _ := (comapIdentityEqOfRealHom _).trans ((congrArg (·.map Complex.ofReal) hr).trans (coeffEqSupport _))
+  have hc : ad D.L ℂ (comapIdentity (isAdicCompleteIdeal a)) = _ := (comapIdentityEqOfRealHom _).trans ((congrArg (·.map Complex.ofReal) hr).trans (argumentInProof_455 _))
   generalize ad D.L ℚ a = A at *
   have hm : MvPolynomialIsHomogeneousCondition D.L ((aeval A P).map (Rat.cast : ℚ → ℂ)) := fun z => x fun μ m _ u e => by
     rw [← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq z, mulVecDotProductEq (_ *ᵥ z), mulVec_neg, mulVec_mulVec, mulVec_mulVec z]
@@ -126,7 +126,7 @@ theorem topEqAlg {P : ℚ[X]} (P0 : aeval (0 : ℂ) P = 1) (p : ∀ μ ∈ submo
     rw [matrixInProof_4, AdelicGaloisAction.ExistsEvalEqIffExistsEqMulSelfTheory.ev (k.trans (zero_smul ℝ v).symm), show aeval (0 : ℝ) P = 1 from Complex.ofReal_injective
       ((aeval_algHom_apply (Complex.ofRealAm.restrictScalars ℚ) 0 P).symm.trans P0), one_smul]
   have j := (mulIdentity_4 _ _).symm.trans ((congrArg matrixInProof_4 i).trans matrixEqOne)
-  have hm' : MvPolynomialIsHomogeneousCondition D.L (matrixInProof_4 (aeval A P)) := AdelicGaloisAction.ExistsEvalEqIffExistsEqMulSelfTheory.mapMatrixInProof Complex.ofRealHom ((coeffEqSupport _).symm ▸ hm :)
+  have hm' : MvPolynomialIsHomogeneousCondition D.L (matrixInProof_4 (aeval A P)) := AdelicGaloisAction.ExistsEvalEqIffExistsEqMulSelfTheory.mapMatrixInProof Complex.ofRealHom ((argumentInProof_455 _).symm ▸ hm :)
   exact ⟨GaloisActionOnPoints.CosAddSinAddTheory.subsemiringDepIffMvPolynomial.2 ⟨⟨isUnit_det_of_right_inverse j, hm'⟩, fun _ => GaloisActionOnPoints.TraceZeroMulVecInjectiveTheory.mvPolynomialIffMatrix hm' j h
     ((fx y (by rw [← hr, mulVecDotProductEq, H, neg_zero])).symm ▸ h)⟩, i, fun b k => funext fun l => Rat.cast_injective (α := ℝ)
       (congrFun ((matrixIdentity_8 _ b).symm.trans (fx _ ((matrixIdentity_8 A b).trans ((congrArg isAdicCompleteIdeal k).trans (funext fun _ => Rat.cast_zero))))) l)⟩

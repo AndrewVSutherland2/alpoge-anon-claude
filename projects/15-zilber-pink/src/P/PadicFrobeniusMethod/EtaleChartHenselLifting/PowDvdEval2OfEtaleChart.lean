@@ -136,12 +136,12 @@ theorem pow_dvd_eval2_of_etaleChart (el : IdealIsAdicCompleteCondition) : Valuat
     exact (map_dvd t (mem_span_singleton.1 hc)).trans (add_sub_cancel_left _ _).symm.dvd
   let ξ : Localization.Away s →+* _ := IsLocalization.Away.lift s injectiveIdentity
   have hAlgebraMapEqIsLocalization : ξ.comp (algebraMap T _) = t.comp (y.comp φ) := IsLocalization.Away.lift_comp s injectiveIdentity
-  have mapDomainEqDegree := IsScalarTower.algebraMap_eq (MvPolynomial (Fin m) W) T (Localization.Away s)
+  have argumentInProof_483 := IsScalarTower.algebraMap_eq (MvPolynomial (Fin m) W) T (Localization.Away s)
   let ι : MvPolynomial (Fin m) W →+* MvPolynomial (Fin m ⊕ κ) W := (MvPolynomial.rename Sum.inl).toRingHom
   obtain ⟨K, N, hN⟩ := rep P ι (fun k => .X (.inr k)) (F'.map (algebraMap T _))
   let e := t.comp (MvPolynomial.eval₂Hom (y.comp U.j) (Sum.elim (y ∘ U.t) v))
   have he : e.comp ι = ξ.comp (algebraMap _ _) := by
-    rw [mapDomainEqDegree, ← RingHom.comp_assoc, hAlgebraMapEqIsLocalization, RingHom.comp_assoc _ _ t, RingHom.comp_assoc _ _ t, RingHom.comp_assoc _ _ y, mvPolynomialAeval_74]
+    rw [argumentInProof_483, ← RingHom.comp_assoc, hAlgebraMapEqIsLocalization, RingHom.comp_assoc _ _ t, RingHom.comp_assoc _ _ t, RingHom.comp_assoc _ _ y, mvPolynomialAeval_74]
     exact congrArg t.comp (MvPolynomial.ringHom_ext (fun c => by simp [ι]) fun j => by simp [ι])
   have z : ((P.g.map ι ^ (P.f.natDegree * i) * N) %ₘ P.f.map ι).map e = 0 := Polynomial.ext fun j => by
     rw [coeff_map, coeff_zero]
@@ -162,7 +162,7 @@ theorem pow_dvd_eval2_of_etaleChart (el : IdealIsAdicCompleteCondition) : Valuat
         have hZeroGe_4 : ζ P.x = a := (congrArg (P.P.lift a ⟨h1, isUnitIff_5 w h2⟩) P.equivRing_x).trans (P.P.lift_X a _)
         obtain ⟨z, hz⟩ := mvPolynomialEqAeval el w.1 w.2.1 φ U.pad (mvPolynomialAeval_74 ▸ U.etaleLam) mvPolynomialInProof_1022 (ζ.toRingHom.comp (algebraMap T _))
         have z1Impl : z.comp (MvPolynomial.eval₂Hom U.j U.t) = MvPolynomial.eval o.1 := by
-          rw [← mvPolynomialAeval_74, ← RingHom.comp_assoc, hz, RingHom.comp_assoc, ← mapDomainEqDegree]; exact ζ.comp_algebraMap
+          rw [← mvPolynomialAeval_74, ← RingHom.comp_assoc, hz, RingHom.comp_assoc, ← argumentInProof_483]; exact ζ.comp_algebraMap
         have := hN W ζ.toRingHom _ (zMod_11.trans ζ.comp_algebraMap.symm)
         rw [show ζ.toRingHom P.x = a from hZeroGe_4, MvPolynomial.eval₂_map, ← hz,
           show ⇑(MvPolynomial.eval (Sum.elim o.1 o.2)) ∘ (fun k => MvPolynomial.X (Sum.inr k)) = o.2 from

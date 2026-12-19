@@ -108,8 +108,8 @@ theorem aevalIdentity_46 (fractionRingAlgebraMap : SubmoduleIsHomogeneousConditi
   obtain ⟨K, hK⟩ := (Set.finite_range fun q : Fin D.n × Fin D.n × Fin D.n => (D.L.c q.1 q.2.1 q.2.2).natAbs).bddAbove
   generalize hm : (D.n + 1) * (D.n + 1) = m
   generalize hZImpl : 2 * (D.n ^ 7 * K * PP.sup C + 1) = Z
-  refine ⟨(Z + 4 * m) * m, fun 𝔱 x δ N o ce h totalDegreeIffEval fx => ?_⟩
-  obtain ⟨d₁, b₁, ddImpl⟩ := den o h totalDegreeIffEval fx
+  refine ⟨(Z + 4 * m) * m, fun 𝔱 x δ N o ce h argumentInProof_518 fx => ?_⟩
+  obtain ⟨d₁, b₁, ddImpl⟩ := den o h argumentInProof_518 fx
   obtain ⟨γ, hγ, P, hP, r⟩ := R x o.1
   have auImpl := ((canonicalHeights D 3).1 γ).1 hγ |>.1
   have finrankEqProd := (TorCondition.algebraicIndependentEqZero canonicalHeights injMatrix auImpl (submoduleSpanInduction o)).1

@@ -28,13 +28,13 @@ theorem jumpGenerator (generator : LiftCondition_164) (comparison : LiftConditio
     (value : NumberFieldIdealSheafDataCondition_4) (computableConst : ComputableJumpCondition) (goodHGArithmeticVariants : ValuationConditionAckCondition)
     (hconstJumpBaseHG : ValuationConditionJumpAckCondition) (weak : ExplicitHeights.ArithmeticCondition_14) (elimInProof_3 : ExplicitHeights.CosSinDistCondition) :
     ComputableCondition_95 := by
-  obtain ⟨subInProof_6, -, mapDomainEqDegree⟩ := goodHGArithmeticVariants
+  obtain ⟨subInProof_6, -, argumentInProof_483⟩ := goodHGArithmeticVariants
   obtain ⟨valuationLtIsAlgebraic, -, existsSubalgebraIsAlgebraic⟩ := hconstJumpBaseHG
   have hw := subInProof_6.jumpImpl
   have hs := valuationLtIsAlgebraic.jumpImpl
   obtain ⟨hJumpGenerator_2, hJumpGenerator_4⟩ := jumpInProof_25 generator comparison subInProof_6
   obtain ⟨hJumpGenerator_3, hJumpGenerator⟩ := jumpInProof_25 generator comparison valuationLtIsAlgebraic
-  have lw : SizeCalculus.ModelCondition ExplicitHeights.jumpAckBound13 := (mapDomainEqDegree _ fun b => by
+  have lw : SizeCalculus.ModelCondition ExplicitHeights.jumpAckBound13 := (argumentInProof_483 _ fun b => by
     simpa [ExplicitHeights.jumpAckBound13] using subInProof_6.powLeJump (i := 0) (by norm_num) b).existsLift.1
   have leCiSupBddAboveRangeLe : SizeCalculus.ModelCondition ExplicitHeights.effectiveFormJump_3 := (existsSubalgebraIsAlgebraic _ fun b => by
     simpa [ExplicitHeights.effectiveFormJump_3] using valuationLtIsAlgebraic.powLeJump (i := 0) (by norm_num) b).weak.existsLift.1
@@ -48,9 +48,9 @@ theorem jumpExistsLift (model : LiftCondition_215)
     (trdeg : NumberFieldCharZeroCondition_4) (expansionInProof : CharZeroHasTrdegCondition_2)
     (evaluation : NumberFieldCharZeroCondition_2) (aevalInProof_2 : PairMatrixCondition) (computableConst : ComputableJumpCondition)
     (goodHGArithmeticVariants : ValuationConditionAckCondition) (weak : ExplicitHeights.ArithmeticCondition_14) : ComputableCondition_101 := by
-  obtain ⟨subInProof_6, -, mapDomainEqDegree⟩ := goodHGArithmeticVariants
+  obtain ⟨subInProof_6, -, argumentInProof_483⟩ := goodHGArithmeticVariants
   have hw := subInProof_6.jumpImpl
-  have existsLift := (mapDomainEqDegree _ fun b => by simpa using subInProof_6.powLeJump (i := 0) (by norm_num) b).existsLift
+  have existsLift := (argumentInProof_483 _ fun b => by simpa using subInProof_6.powLeJump (i := 0) (by norm_num) b).existsLift
   exact ⟨computableConst _ weak.1, model trdeg expansionInProof evaluation aevalInProof_2 _ _ (liftJump_2 hw)
     existsLift.1 existsLift.2.2.2.2.2.2.2.1 existsLift.2.2.1 weak.2.2.2.1⟩
 

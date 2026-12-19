@@ -138,8 +138,8 @@ theorem submoduleAddSubmonoid.normLeBoundedContinuousFunction (h : submoduleAddS
       simpa using prod_le_prod₀ (s := range n) (fun _ _ => h.valueNonneg_3 T) fun ω _ =>
           (h.intermediateFieldGt (fun _ t _ => t) fun x => by
             simp [push, up, hσ]).trans (h.finrankBound (MeasureSubgroupEquivCondition.push (σ ω) hT))
-  refine ⟨φ', hφ', hT, (and_iff_right_of_imp fun submoduleInProof_8 u v => le_antisymm ?_ ?_).2 fun a b => ?_⟩
-  · simpa [hσ, hn] using submoduleInProof_8 (f u) (f v)
+  refine ⟨φ', hφ', hT, (and_iff_right_of_imp fun argumentInProof_510 u v => le_antisymm ?_ ?_).2 fun a b => ?_⟩
+  · simpa [hσ, hn] using argumentInProof_510 (f u) (f v)
   · exact indAllInProof ((h.matrixEqPow_5 u v v).symm.trans_le
       ((hT _).trans_eq (hφ'.matrixEqPow_5 (f u) (f v) (f v))))
   have pos : 0 < B (matrixInProof_26 (aevalIdentity K Bool a b b)) := hB _ ▸ Real.rpow_pos_of_pos (prod_pos fun ω _ =>

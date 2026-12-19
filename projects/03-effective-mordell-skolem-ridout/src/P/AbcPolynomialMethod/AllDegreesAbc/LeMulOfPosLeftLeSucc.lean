@@ -179,7 +179,7 @@ theorem aevalEqEval_11 {ι : Type} (z : ι → ℤ) (U : MvPolynomial ι ℤ) :
   · simp [*]
   · simp [*]
 
-section ShiftParameterBounds
+section Auxiliary
 
 theorem powLePowRightLeTransLe {ι : Type} (n k : ℕ) (τ : ι → ℝ) (hτ : ∀ l, τ l ≤ 1 / 4) (l : ι) :
     varWeight n k τ l ≤ (n + 1) * k ^ 2 := by
@@ -207,7 +207,7 @@ theorem unfoldOneLePowLe {k : ℕ} (hk : 1 ≤ k) : 2 ≤ traceEqMul k := by
   have : 1 ≤ k ^ 8 := Nat.one_le_pow _ _ hk
   linarith
 
-end ShiftParameterBounds
+end Auxiliary
 
 section Values
 

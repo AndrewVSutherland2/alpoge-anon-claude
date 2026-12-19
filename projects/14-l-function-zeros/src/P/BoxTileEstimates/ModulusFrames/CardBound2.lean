@@ -60,7 +60,7 @@ theorem cardBound_18 {T e HsImpl Hc IsHomogeneousIsNoetherianRing : ℝ} (hT : 1
   have univPiFinset : e * √Hc * T ^ 2 ≤ e * T ^ 3 := by
     calc e * √Hc * T ^ 2 ≤ e * T * T ^ 2 := by gcongr
       _ = e * T ^ 3 := by ring
-  have ltOfLeOfNeSubAddCancel : e * √IsHomogeneousIsNoetherianRing * T ^ 2 ≤ e * T ^ 3 := by
+  have argumentInProof_482 : e * √IsHomogeneousIsNoetherianRing * T ^ 2 ≤ e * T ^ 3 := by
     calc e * √IsHomogeneousIsNoetherianRing * T ^ 2 ≤ e * T * T ^ 2 := by gcongr
       _ = e * T ^ 3 := by ring
   have hValuationIdentity : T / (2 * T ^ 3) * T ^ 2 = 1 / 2 := by field_simp

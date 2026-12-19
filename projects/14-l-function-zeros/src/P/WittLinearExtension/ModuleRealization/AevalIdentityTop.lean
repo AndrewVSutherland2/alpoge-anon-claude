@@ -53,10 +53,10 @@ theorem aevalIdentityTop : PrimeSubfieldCondition_17 := by
   have topInProof_12 := (X.nlImpl 0).isOpposite.stepInProof (pairingsCancelOnSteps_of_over hx) (evalDistinctBotLe_2 k)
   have topInProof_13 := (X.nlImpl 0).isOpposite.stepInProof (pairingsCancelOnSteps_of_over hy) (evalDistinctBotLe_2 k)
   rw [X.aevalIdentityIdentity_2 0] at topInProof_12 topInProof_13
-  have isOpenMemTarget := h.equivEqZero hz topInProof_12 topInProof_13
+  have argumentInProof_479 := h.equivEqZero hz topInProof_12 topInProof_13
   have sup : (⊥ : subringInProof_5 p m) ⊔ isHomogeneousMemAlgebraMap (ResidueGeometry.column 1 0) k = isHomogeneousMemAlgebraMap (basisVec 0) k := bot_sup_eq _
-  rw [← sup] at isOpenMemTarget
-  have hSubmoduleIdentity_29 := SubfieldActSubgroupZModModulesData.hNTop (g := 1) (l := 0) hk Submodule.fg_bot bot_le hx hy isOpenMemTarget
+  rw [← sup] at argumentInProof_479
+  have hSubmoduleIdentity_29 := SubfieldActSubgroupZModModulesData.hNTop (g := 1) (l := 0) hk Submodule.fg_bot bot_le hx hy argumentInProof_479
   simpa [X.bGt.bot, boxEqTop] using hSubmoduleIdentity_29
 
 end ArtinLSeries.WittLinearExtension.ModuleRealization.IsAlgClosedCharZeroCondition

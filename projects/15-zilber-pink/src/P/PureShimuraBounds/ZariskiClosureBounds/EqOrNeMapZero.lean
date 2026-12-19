@@ -8,9 +8,9 @@ open Module IntermediateField
 theorem finrankBound_20 (denIsIntegral : IsIntegralFactorialCondition) {R : ℕ} (factorialBound : 4 ≤ R) : ∃ c, subringInProof R 20 c ∧ ∀ (σ τ : Type) [Fintype σ] [Fintype τ] (x : σ → ℂ) (z : τ → ℂ) k η,
     Fintype.card σ ≤ R → Fintype.card τ ≤ R → HsImpl k η x → SubmoduleMatrixCondition ℂ R x z → ∀ c' ≥ c, ∃ k', k ≤ k' ∧ finrank ℚ k' ≤ c' * finrank ℚ k ∧
       HsImpl k' (c' * (η + 1)) z := by
-  obtain ⟨-, d, existsNumberFieldFinrank, -⟩ := sMemEval denIsIntegral factorialBound (polynomialBUnionRootsFinite R).toFinset fun z => (polynomialBUnionRootsFinite R).mem_toFinset.1
+  obtain ⟨-, d, argumentInProof_468, -⟩ := sMemEval denIsIntegral factorialBound (polynomialBUnionRootsFinite R).toFinset fun z => (polynomialBUnionRootsFinite R).mem_toFinset.1
   obtain ⟨K, d, f, m⟩ : ∃ K : IntermediateField ℚ ℂ, subringInProof R 6 (finrank ℚ K) ∧ FiniteDimensional ℚ K ∧ ∀ z, IsAlgebraicSubringCondition R z → z ∈ K :=
-    ⟨_, d, existsNumberFieldFinrank.to_finiteDimensional, fun z a => subset_adjoin _ _ ((polynomialBUnionRootsFinite R).mem_toFinset.2 a)⟩
+    ⟨_, d, argumentInProof_468.to_finiteDimensional, fun z a => subset_adjoin _ _ ((polynomialBUnionRootsFinite R).mem_toFinset.2 a)⟩
   have r : subringInProof R 0 R := ⟨factorialBound, le_rfl⟩
   have t : subringInProof R 0 2 := r.subringLinearMap (by omega)
   have o := r.add (t.subringLinearMap one_le_two)

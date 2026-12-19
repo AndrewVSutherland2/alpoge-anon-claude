@@ -90,7 +90,7 @@ theorem grpOverLeAdd (u : ℕ → X) (N : ℕ) : (N + 1) * radius (grpOver u N) 
       rw [← h₁]; field_simp
     nlinarith
 
-theorem grpOverLeDist {ξ : X} {P N : ℕ → X} (topInProof : ∀ i, N i ⊞₂ P i = 0) (hξ : ∀ i, conePairing ξ (N i) = 0 ∧ conePairing ξ (P i) = 0)
+theorem grpOverLeDist {ξ : X} {P N : ℕ → X} (argumentInProof_516 : ∀ i, N i ⊞₂ P i = 0) (hξ : ∀ i, conePairing ξ (N i) = 0 ∧ conePairing ξ (P i) = 0)
     (hN : ∀ i i', i' ≠ i → conePairing (N i') (N i) = 0 ∧ conePairing (N i') (P i) = 0) {C : ℝ} (hC : ∀ i, radius (N i) ^ 2 = C)
     (n : ℕ) : radius (grpOver (fun i => ξ ⊞₂ N i) n) ^ 2 ≤ radius ξ ^ 2 + C / (n + 1) ∧
       dist (grpOver (fun i => ξ ⊞₂ N i) n) ξ ^ 2 ≤ C / (n + 1) := by
@@ -104,10 +104,10 @@ theorem grpOverLeDist {ξ : X} {P N : ℕ → X} (topInProof : ∀ i, N i ⊞₂
     | zero => simp [partialBoxSum]
     | succ m ih =>
       obtain ⟨i₁, i₂, i₃⟩ := ih
-      have p₁ := matrixIdentity_654 (topInProof m) (i₁ m le_rfl) (hξ m)
-      refine ⟨fun i hi => matrixIdentity_654 (topInProof i) (i₁ i (by omega)) (matrixIdentity_654 (topInProof i) (hξ i) (hN i m (by omega))), ?_⟩
-      rw [partialBoxSum, ← RadialMetricAction.ConePairingsCancelAt.elimInProof (topInProof m) (par (i₁ m le_rfl)) (par (hξ m)),
-        RadialMetricAction.ConePairingsCancelAt.matrixBound (topInProof m) (par p₁) (par (hξ m)), matrixIdentity_31, powEqMatrix, powEqMatrix, p₁.1, (hξ m).1,
+      have p₁ := matrixIdentity_654 (argumentInProof_516 m) (i₁ m le_rfl) (hξ m)
+      refine ⟨fun i hi => matrixIdentity_654 (argumentInProof_516 i) (i₁ i (by omega)) (matrixIdentity_654 (argumentInProof_516 i) (hξ i) (hN i m (by omega))), ?_⟩
+      rw [partialBoxSum, ← RadialMetricAction.ConePairingsCancelAt.elimInProof (argumentInProof_516 m) (par (i₁ m le_rfl)) (par (hξ m)),
+        RadialMetricAction.ConePairingsCancelAt.matrixBound (argumentInProof_516 m) (par p₁) (par (hξ m)), matrixIdentity_31, powEqMatrix, powEqMatrix, p₁.1, (hξ m).1,
         matrixIdentity _ ξ, i₂, i₃, hC]
       push_cast
       constructor <;> ring

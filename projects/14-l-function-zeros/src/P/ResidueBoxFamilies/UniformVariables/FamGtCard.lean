@@ -327,12 +327,12 @@ theorem famGtCard_3 (hT : TendstoNhdsCondition sc) {Q₀ : σ → ℕ} [∀ α, 
   by_cases hτ : τ ≤ 1 / 4
   · obtain ⟨hXLeExp, -⟩ := (iffCardSubmoduleIndep (E := fun α ω => X ω α)).1 hX
     obtain ⟨hIndepIffIdentity, -⟩ := (iffCardSubmoduleIndep (E := fun α ω => X' ω α)).1 hX'
-    have mapsToIdentity : ∀ α, dist ((J₀ α).Y fun o => X o α) ((J₀ α).Y fun o => X' o α) ≤
+    have argumentInProof_484 : ∀ α, dist ((J₀ α).Y fun o => X o α) ((J₀ α).Y fun o => X' o α) ≤
         20 * sc.e + 20 * binEntropyBound (2 * τ + 2 * sc.τ) sc.T := fun α =>
       PairMemDomUpperData.AtTopMeasureCondition.distLeAdd_3 w (J₀ α) (J₀ α) (hXLeExp α) (hIndepIffIdentity α) hτ
         ((unfoldLe_18 _ _).trans ((ArithmeticProofFramework.ResidueGeometry.AbsSubLeExpectEqSumDivCardTheory.measureRealMonoSubmoduleLe fun ω h heq => h (congrFun heq α)).trans hpr))
     calc _ ≤ _ := prodMulDistribHprod
-      _ ≤ ∑ _α : σ, (20 * sc.e + 20 * binEntropyBound (2 * τ + 2 * sc.τ) sc.T) := Finset.sum_le_sum fun α _ => mapsToIdentity α
+      _ ≤ ∑ _α : σ, (20 * sc.e + 20 * binEntropyBound (2 * τ + 2 * sc.τ) sc.T) := Finset.sum_le_sum fun α _ => argumentInProof_484 α
       _ = Fintype.card σ * (20 * sc.e + 20 * binEntropyBound (2 * τ + 2 * sc.τ) sc.T) := by
         simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
       _ ≤ Fintype.card σ * (sc.T ^ (-10 : ℝ) + 100 * √sc.T * toFunToLex τ S) :=

@@ -202,7 +202,7 @@ theorem SubfieldWittVectorCondition.kerEqIdeal {v : (MvPolynomial (Fin n) k ⧸ 
   have t3Impl : IsScalarTower k T C := .of_algebraMap_eq fun a =>
     ((congr($e1 (algebraMap k _ a))).trans (congrArg l (((evalGtIdentity A k B B').comp p).commutes a))).symm
   have univPiFinset : IsScalarTower k C K := .of_algebraMap_eq fun a => (congr($e2 (algebraMap k B' a))).symm
-  have ltOfLeOfNeSubAddCancel : IsScalarTower T C K := .of_algebraMap_eq fun a => rfl
+  have argumentInProof_482 : IsScalarTower T C K := .of_algebraMap_eq fun a => rfl
   have powBoundInProof_10 : IsScalarTower k T K := .to₁₂₄ k T C K
   have hm : (evalGtIdentity A k S T).toRingHom = f := RingHom.ext fun z => by
     induction z with

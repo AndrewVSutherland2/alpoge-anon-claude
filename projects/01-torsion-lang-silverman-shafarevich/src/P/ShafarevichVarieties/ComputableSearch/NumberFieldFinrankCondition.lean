@@ -18,11 +18,11 @@ def DerivationSubalgebraCondition : Prop := CharZeroMvPolynomialCondition_31 fun
   ∃ (q M₀ : ℕ) (z : Fin q → K) (T : Finset K), 0 < M₀ ∧ (∀ l, z l ≠ 0) ∧ ∀ (B : Subalgebra ℚ K) (F : Type) [Field F]
     [CharZero F] (φ : B →+* F) (ev : K → F) (v : AbsoluteValue F ℝ) (t : Fin m → σ → F) (a), (T : Set K) ⊆ B →
     (∀ u : B, ev u = φ u) → let val := ev (ackMembership τ a) * singleIdentity_2 (ev ∘ π) fun i b => ∑ c, t i c * ev (δ c (τ b))
-    let logLeNatAbs := fun i l => (∑ c, t i c * ev (δ c (z l))) / ev (z l)
-    (∀ Λ : ℝ, 1 ≤ Λ → (∀ i l, v (logLeNatAbs i l) ≤ Λ) → ((∀ c : ℚ, v c = |(c : ℝ)|) → v val ≤ M₀ * Λ ^ m) ∧
+    let argumentInProof_481 := fun i l => (∑ c, t i c * ev (δ c (z l))) / ev (z l)
+    (∀ Λ : ℝ, 1 ≤ Λ → (∀ i l, v (argumentInProof_481 i l) ≤ Λ) → ((∀ c : ℚ, v c = |(c : ℝ)|) → v val ≤ M₀ * Λ ^ m) ∧
       (IsNonarchimedean v → v (M₀ * val) ≤ Λ ^ m)) ∧
     (IsNonarchimedean v → v M₀ = 1 → (∀ i, v (ev (x i)) ≤ 1) → (∃ l, v (aeval (ev ∘ x) (ψ l)) = 1) →
-      (∀ i l, v (ev (z l)) = 1 → v (logLeNatAbs i l) ≤ 1) → v val ≤ 1)
+      (∀ i l, v (ev (z l)) = 1 → v (argumentInProof_481 i l) ≤ 1) → v val ≤ 1)
 
 def CharZeroIntermediateFieldCondition_15 : Prop := ∀ (K ι : Type) [Field K] [CharZero K] [Fintype ι] (x : ι → K) (T : Finset K),
   IntermediateField.adjoin ℚ (Set.range x) = ⊤ → ∃ (u : MvPolynomial ι ℚ) (B : Subalgebra ℚ K) (c : ℕ), aeval x u ≠ 0 ∧

@@ -884,7 +884,7 @@ theorem genIdentityFinMap_2 : TendstoFilterCondition → LieSubmoduleSubmoduleCo
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_31
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
       | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
-      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun G _ ρ 𝒯 A a τ₀ Y α κ b 𝔥 N v K D hb s hs ha hp hN submoduleInProof_8 cl q0 q1Impl ne => ?_⟩
+      | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun G _ ρ 𝒯 A a τ₀ Y α κ b 𝔥 N v K D hb s hs ha hp hN argumentInProof_510 cl q0 q1Impl ne => ?_⟩
   let β : Bool → submoduleAddSubmonoid g := fun j => cond j (α * κ⁻¹) α
   have D' := (matrixEqArithmeticAction_2 g).1 c₀ G ρ 𝒯 A a τ₀ Y β D
   obtain ⟨g1, g2⟩ := (matrixEqArithmeticAction_2 g).2 α _ ha.1.1
@@ -897,11 +897,11 @@ theorem genIdentityFinMap_2 : TendstoFilterCondition → LieSubmoduleSubmoduleCo
   obtain ⟨z1Impl, z2Impl, powMemAddSubmonoid, -⟩ := sz _ hE
   have m0 := D.evalEqZero_3.mem _ D.base.2.2.2.1
   have m1 := D'.evalEqZero_3.mem _ D'.base.2.2.2.1
-  have mb' := (toRIdentity l2Impl α submoduleInProof_8).1
-  have mk := (toRIdentity l2Impl κ submoduleInProof_8).1
-  have evalIdentity : arithmeticActionImpl (α * κ⁻¹).1 (arithmeticActionImpl κ.1 b) = arithmeticActionImpl α.1 b := by rw [← arithmeticActionIdentity l2Impl _ _ submoduleInProof_8, inv_mul_cancel_right]
+  have mb' := (toRIdentity l2Impl α argumentInProof_510).1
+  have mk := (toRIdentity l2Impl κ argumentInProof_510).1
+  have evalIdentity : arithmeticActionImpl (α * κ⁻¹).1 (arithmeticActionImpl κ.1 b) = arithmeticActionImpl α.1 b := by rw [← arithmeticActionIdentity l2Impl _ _ argumentInProof_510, inv_mul_cancel_right]
   have hb' := xLePow hb le
-  have b1Impl := (((valuationEqOne_5 _ (m1 false)).2.2.2 _ mb').2 _ hEImpl ((((valuationEqOne_5 _ (m0 false)).2.2.2 _ submoduleInProof_8).2 _ hEImpl q0).2.2.2.1 α)).2.2.2.2.1
+  have b1Impl := (((valuationEqOne_5 _ (m1 false)).2.2.2 _ mb').2 _ hEImpl ((((valuationEqOne_5 _ (m0 false)).2.2.2 _ argumentInProof_510).2 _ hEImpl q0).2.2.2.1 α)).2.2.2.2.1
     _ hb
   have q2Impl := (((valuationEqOne_5 _ (m0 true)).2.2.2 _ mk).2 _ hEImpl q1Impl).2.2.2.1 (α * κ⁻¹)
   rw [evalIdentity] at q2Impl
@@ -918,7 +918,7 @@ theorem genIdentityFinMap_2 : TendstoFilterCondition → LieSubmoduleSubmoduleCo
     have co : ContinuousOn (valuationStrictBound β) {τ | ∀ j, τ j ∈ pNeEval g} := continuousOn_pi.2 fun j => by
       simp only [valuationStrictBound, (l2Impl g).1]
       exact ((l2Impl g).2.2.2 _ ((l2Impl g).2.1 _).1).1.comp (continuous_apply j).continuousOn fun τ h => h j
-    have := ((co (fun j => cond j (arithmeticActionImpl κ.1 b) b) (by rintro (_ | _); exacts [submoduleInProof_8, mk])).mono
+    have := ((co (fun j => cond j (arithmeticActionImpl κ.1 b) b) (by rintro (_ | _); exacts [argumentInProof_510, mk])).mono
       D.evalEqZero_3.mem).mem_closure_image cl
     convert this using 1
     funext j
@@ -987,8 +987,8 @@ theorem submoduleConditionWittVectorMap : SequenceOfBlowupsCondition.NumberField
       | with_reducible apply SiegelOptimalBounds.Le.cardInProof_26
       | (apply SiegelOptimalBounds.Le.of_le_65536'; decide)
       | (apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536'; norm_num; done)), fun e _ X h S Γ ρ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe => ?_⟩
-  obtain ⟨r, y, n, β, mapsToIdentity, T, A, a, τ₀, hP, hG, hXY, ⟨α, hα⟩, hE⟩ := h1 d e X h S Γ ρ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe
-  refine ⟨r, y, n, β, mapsToIdentity, T, hP, fun s hs 𝔥 N v K κ b1Impl b2Impl b3Impl => ?_⟩
+  obtain ⟨r, y, n, β, argumentInProof_484, T, A, a, τ₀, hP, hG, hXY, ⟨α, hα⟩, hE⟩ := h1 d e X h S Γ ρ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe
+  refine ⟨r, y, n, β, argumentInProof_484, T, hP, fun s hs 𝔥 N v K κ b1Impl b2Impl b3Impl => ?_⟩
   by_cases hsmImpl : MatrixDerivationCondition (sym (symSubmatrix false s.2.1)) (X ^ ((c1 + 2) * (c2 + c3Impl) + 2))
   · exact Or.inl hsmImpl
   have hX1 : 1 ≤ X := by linarith

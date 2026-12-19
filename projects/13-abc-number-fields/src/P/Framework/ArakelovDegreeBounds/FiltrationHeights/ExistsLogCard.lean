@@ -63,13 +63,13 @@ def algebraMapIdentity (C : ℝ) : ℝ := ∑ v, d.D (E.z v) + C * E.sumR ^ 2 * 
 
 theorem mulGt_36 {C : ℝ} (hC : d.LogDegCondition C) {e : ℕ} (he : e ≤ 2 * E.sumR + 1) (hR : 1 ≤ E.sumR) :
     ∃ ε, SubResPrimesWordData d (E.sections e) (fun P (E' : KillingFormToSubmoduleCondition E P) => E'.1.sections e) ε (2 * algebraMapIdentity d E C) := by
-  obtain ⟨deg, δ, nonneg, sum, isOpenMemTarget⟩ := hC E e he hR
+  obtain ⟨deg, δ, nonneg, sum, argumentInProof_479⟩ := hC E e he hR
   rw [Finset.sum_neg_distrib] at deg
   refine ⟨δ, finInProof E.toData E.fin e, nonneg, fun s => ?_, fun P E' => ?_⟩
   · rw [algebraMapIdentity]
     linarith [sum s]
   · rw [RealValuedLattice.supCommInfCommEq, FiniteMassSubmoduleSystem.subIdentity_3 (resBound E P E'.1 E'.2 e), A.rank_red]
-    linarith [isOpenMemTarget P E'.1 E'.2, nonneg P]
+    linarith [argumentInProof_479 P E'.1 E'.2, nonneg P]
 
 theorem zModNeZero_3 (K : Type) [Field K] {p : ℤ × ℤ} (hp : IsCoprime p.1 p.2) : ((p.1 : K), (p.2 : K)) ≠ 0 :=
   fun h => (hp.map (Int.castRingHom K)).ne_zero_or_ne_zero.elim (· (congrArg Prod.fst h)) (· (congrArg Prod.snd h))

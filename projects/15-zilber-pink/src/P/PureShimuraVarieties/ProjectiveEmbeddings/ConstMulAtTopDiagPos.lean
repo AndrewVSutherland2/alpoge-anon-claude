@@ -311,7 +311,7 @@ theorem vEqZero : CanonicalHeightsCondition_4 := fun lv fr ho D Γ le W => by
       exact hC y _ (h y u).1
     · obtain ⟨w, argumentInProof_399, w1Impl, -⟩ := ((h y u).2.2.2.2.2 F b).2
       exact (congrArg f w1Impl).trans ((mul_eq_zero_iff_right (pow_ne_zero k argumentInProof_399)).1 ((a.wt _ _ (h y u).1 w argumentInProof_399).trans z))
-  have totalDegreeIffEval : ∀ f ∈ coeffEqSign D Γ, ∃ f' k, IsForm D.L D.y₀ Γ k f' ∧ ∀ y ∈ D.X, f y = 0 ↔ f' (starIdentity_3 D B y) = 0 := by
+  have argumentInProof_518 : ∀ f ∈ coeffEqSign D Γ, ∃ f' k, IsForm D.L D.y₀ Γ k f' ∧ ∀ y ∈ D.X, f y = 0 ↔ f' (starIdentity_3 D B y) = 0 := by
     rintro f ⟨k, a, l, C, hC⟩
     obtain ⟨φ, p1, p2⟩ := ((ho D).2.1 f a).2.1
     have v : ∀ y F, IsFrame D.L D.y₀ y F → φ (T F) = f y ∧ d F ≠ 0 := fun y F b =>
@@ -345,7 +345,7 @@ theorem vEqZero : CanonicalHeightsCondition_4 := fun lv fr ho D Γ le W => by
     (up f k a).1, e.trans (Set.ext fun y => and_congr_right fun u => ?_)⟩, fun ⟨S, s, e⟩ => ?_⟩
   · rw [forall_mem_image]
     exact forall₂_congr fun f v => (s f v).elim fun k a => ((up f k a).2 y u).symm
-  · choose! g k g1 g2 using totalDegreeIffEval
+  · choose! g k g1 g2 using argumentInProof_518
     refine ⟨g '' S, forall_mem_image.2 fun f u => ⟨_, g1 f (s u)⟩, e.trans (Set.ext fun y => and_congr_right fun u => ?_)⟩
     rw [forall_mem_image]
     exact forall₂_congr fun f v => (g2 f (s v) y u).trans ((up _ _ (g1 f (s v))).2 y u)

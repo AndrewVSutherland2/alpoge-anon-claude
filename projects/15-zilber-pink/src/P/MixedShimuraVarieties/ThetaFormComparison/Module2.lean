@@ -132,14 +132,14 @@ theorem valuationBound_44 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCan
     exact MixedShimuraBounds.E.pNeNatDegree_3 this.1 this.2
   · obtain ⟨β, depInProof_7, δ, mδ, r1, r2⟩ := G.2.1 γ m
     obtain ⟨κ, 𝒯, argumentInProof_184⟩ := go g M lv
-    have submoduleInProof_8 := a.b.extInProof_2 g r M κ 𝒯 argumentInProof_184
+    have argumentInProof_510 := a.b.extInProof_2 g r M κ 𝒯 argumentInProof_184
     have countableMvPolynomial : (c : ℤ) ∣ M := Int.natCast_dvd_natCast.2 ((Nat.dvd_factorial c0 ((hc.trans (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by omega) _)).trans l)).trans natDegreeBound)
     have c2 : (c : ℤ) ∣ (2 * M : ℕ) := countableMvPolynomial.trans (Int.natCast_dvd_natCast.2 (dvd_mul_left M 2))
     obtain ⟨ε, u, o, w⟩ : ∃ ε : ℤ, (ε : ℚ) * ε = 1 ∧ (Fin r → ε = 1) ∧ ∀ i j, (c : ℤ) ∣ (OptimalSubvarieties.coeffMembership β.1 - ε • (1 : matrixSymplecticGroup g ℤ)) i j := by
-      obtain w | ⟨tendstoGtAtTop, w⟩ := (submoduleInProof_8.idealIdentity_2 β depInProof_7).1
+      obtain w | ⟨tendstoGtAtTop, w⟩ := (argumentInProof_510.idealIdentity_2 β depInProof_7).1
       · exact ⟨1, by simp, fun _ => rfl, fun i j => by rw [one_smul]; exact c2.trans (w i j)⟩
       · exact ⟨-1, by simp, fun j => absurd j.2 (by omega), fun i j => by rw [neg_one_smul]; exact c2.trans (w i j)⟩
-    obtain ⟨k, q⟩ := iC.mul (sMemEval e hSubalgebraEqDen (subalgebraCast γ.1) u (continuousAtGt ((submoduleInProof_8.mem β).1 depInProof_7).1 h o w)
+    obtain ⟨k, q⟩ := iC.mul (sMemEval e hSubalgebraEqDen (subalgebraCast γ.1) u (continuousAtGt ((argumentInProof_510.mem β).1 depInProof_7).1 h o w)
       (subalgebraCast_2 fun i j => countableMvPolynomial.trans ((((x.lv B.D M).1 δ).1 mδ).2 i j)) ⟨r1, fun y => by
         have : cjImpl (c : ℚ)⁻¹⁻¹ (cjImpl (c : ℚ)⁻¹ (e.ρ (γ.1.map Int.cast *ᵥ y)) * derivationInProof β.1) =
             cjImpl (c : ℚ)⁻¹⁻¹ (derivationInProof β.1 * cjImpl (c : ℚ)⁻¹ (e.ρ y)) := congrArg _ (r2 y)

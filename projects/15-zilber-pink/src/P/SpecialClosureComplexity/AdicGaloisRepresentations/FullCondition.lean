@@ -931,7 +931,7 @@ theorem primeOut_13 : MatrixPrimeCondition := by
 
   have hgateInProof : ∀ ω ∈ W.TrdegOverCondition_2 D, tailIdentity_2 * E.canonicalHeights_3 (l := l) ω = E.canonicalHeights_3 (l := l) ω * tailIdentity_2 := by
     intro ω hω
-    obtain ⟨d, hd, f, hf⟩ := mulIdentity_1330 (fun natDegreeEqEval : Fin D.n × Fin D.n => ω natDegreeEqEval.1 natDegreeEqEval.2)
+    obtain ⟨d, hd, f, hf⟩ := mulIdentity_1330 (fun argumentInProof_493 : Fin D.n × Fin D.n => ω argumentInProof_493.1 argumentInProof_493.2)
     set Ω : FlipCondition D.n ℤ := Matrix.of fun i j => f (i, j) with spaceBall
     have mvPowerSeriesPderiv : (Int.castRingHom ℚ).mapMatrix Ω = (d : ℚ) • ω := by ext i j; simp [Ω, hf, RingHom.mapMatrix_apply]
     have hcomm : ∀ j, (w (3 * l ^ j)).1 * Ω = Ω * (w (3 * l ^ j)).1 := by

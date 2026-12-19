@@ -30,14 +30,14 @@ theorem existsMvPolynomialTotalDegree {p : ℚ[X]} (h : p ≠ 0) : ∃ r : ℕ, 
   let T := (p.aroots ℂ).toFinset
   have t : ∀ a, a ∈ T ↔ aeval a p = 0 := fun a => by simp [T, h]
   have al : ∀ a ∈ T, IsAlgebraic ℚ a := fun a m => ⟨p, h, (t a).1 m⟩
-  refine ⟨∏ x ∈ T ×ˢ T, ρ x.2 * ρ (x.1 - x.2)⁻¹, Finset.prod_pos fun x m => ?_, fun a m q O σ natDegreeEqEval d v s => by_contra fun n => ?_⟩
+  refine ⟨∏ x ∈ T ×ˢ T, ρ x.2 * ρ (x.1 - x.2)⁻¹, Finset.prod_pos fun x m => ?_, fun a m q O σ argumentInProof_493 d v s => by_contra fun n => ?_⟩
   · rw [Finset.mem_product] at m
     exact mul_pos (tendstoGtAtTop _ (al _ m.2)) (tendstoGtAtTop _ ((al _ m.1).sub (al _ m.2)).inv)
   have m1 := (t a).2 m
   have prodEqMul := (t (σ a)).2 ((aeval_algHom_apply σ.toRingHom.toRatAlgHom a p).trans (by rw [m, map_zero]))
   have k := Finset.dvd_prod_of_mem (fun x : ℂ × ℂ => ρ x.2 * ρ (x.1 - x.2)⁻¹) (Finset.mk_mem_product prodEqMul m1)
-  have := comapIffValuation_9 ((O.valuation_le_one_iff _).2 (r1 _ ((al _ prodEqMul).sub (al _ m1)).inv q O natDegreeEqEval
-    (fun x => d ((x.mul_left _).trans k)) v)) (s a (r1 _ (al _ m1) q O natDegreeEqEval (fun x => d ((x.mul_right _).trans k)) v) (al _ m1))
+  have := comapIffValuation_9 ((O.valuation_le_one_iff _).2 (r1 _ ((al _ prodEqMul).sub (al _ m1)).inv q O argumentInProof_493
+    (fun x => d ((x.mul_left _).trans k)) v)) (s a (r1 _ (al _ m1) q O argumentInProof_493 (fun x => d ((x.mul_right _).trans k)) v) (al _ m1))
   rw [← map_mul, inv_mul_cancel₀ (sub_ne_zero.2 n), map_one] at this
   exact lt_irrefl _ this
 variable {ι : Type} [Fintype ι] [DecidableEq ι]

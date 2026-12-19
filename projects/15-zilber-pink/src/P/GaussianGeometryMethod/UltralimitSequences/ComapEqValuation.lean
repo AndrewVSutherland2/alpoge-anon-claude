@@ -279,8 +279,8 @@ theorem prodGt_11 {σ : Type} [Fintype σ] {Z : σ → IntVariableSeq} {z} (h : 
   have t2 : tvDist (Q.map fa) (P.map fa) ≤ tvDist Q P := ciSupLeMapMeasureRealApplyLe Q P fa
   have t3Impl : tvDist (Q.map traceEqZero) (P.map traceEqZero) ≤ tvDist Q P := ciSupLeMapMeasureRealApplyLe Q P traceEqZero
   have univPiFinset := prodLeAdd (Q.map fa) (P.map fa) (Q.map traceEqZero) (P.map traceEqZero)
-  have ltOfLeOfNeSubAddCancel := addBound_17 (P.map f) (Q.map f) ((P.map fa).prod (P.map traceEqZero))
-  rw [e4] at t1 ltOfLeOfNeSubAddCancel
+  have argumentInProof_482 := addBound_17 (P.map f) (Q.map f) ((P.map fa).prod (P.map traceEqZero))
+  rw [e4] at t1 argumentInProof_482
   rw [absSubCommMeasureEq Q P] at t2 t3Impl
   linarith
 

@@ -120,19 +120,19 @@ theorem matrixNonneg_8 {g : stableGLModPow p j} {i : ℕ} {u : W.M.F} (hu : (mat
 
 theorem finrankIdentityEqZero_2 (g : stableGLModPow p j) (i : ℕ) {d : FpSpace p} (hd : d ≠ 0) :
     L2Filtration.PairingsCancelOnSteps (O.G' (column g i)) (O.lowRange g i) (O.Z.F γ d) ∧ conePairing (O.lowRange g i) (O.Z.F γ d) = 0 := by
-  obtain ⟨topInProof, off⟩ := O.finrankIdentityEqZero h hG g i
+  obtain ⟨argumentInProof_516, off⟩ := O.finrankIdentityEqZero h hG g i
   obtain ⟨n, hn, hi⟩ := ((stableGL.atTopSubgroup g).and (eventually_gt_atTop i)).exists
   have h₁ : 0 ≤ conePairing (O.lowRange g i) (O.Z.F γ d) := by
     refine (O.Z.coneImpl (matrixBound_58 O.T.mass (O.lowRange g i)) n (fun d hd => ?_) (fun φ hφ hφ' => ?_) hγ).1 d hd
     · exact O.matrixNonneg_26 h hG g i (dNeZero_2 hd)
     · obtain ⟨I, hI, on⟩ := existsDisjointRangeImage h hG hφ hφ'
       obtain ⟨k, e⟩ := off _ (fixMatrixZMod hn hi hI on)
-      rw [topInProof.sEqStep, matrixIdentity, e, zero_add] at k
+      rw [argumentInProof_516.sEqStep, matrixIdentity, e, zero_add] at k
       rw [Set.mem_ofPred_eq, O.H_one_eq_embed φ hφ, matrixIdentity]
       exact k.ge
   have h₂ := ((O.succCondition_2 h hG (zModNeZero g i)).coneAckMembershipNe hγ).1 d hd
-  have h₃ := topInProof.matrixNonpos (O.Z.F γ d)
-  rw [topInProof.sEqStep]
+  have h₃ := argumentInProof_516.matrixNonpos (O.Z.F γ d)
+  rw [argumentInProof_516.sEqStep]
   rw [matrixIdentity] at h₁ h₂
   rw [matrixIdentity (O.lowRange g i)]
   constructor <;> linarith

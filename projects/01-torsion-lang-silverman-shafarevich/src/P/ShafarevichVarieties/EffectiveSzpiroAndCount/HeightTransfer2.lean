@@ -41,7 +41,7 @@ theorem finiteDimensionalIdentity {K Ω : Type} [Field K] [Field Ω] (φ : K →
   exact ⟨L, inferInstance, inferInstance, algebraMap L Ω, Matrix.GeneralLinearGroup.mkOfDetNeZero v d, f, by simpa using l, rfl, rfl⟩
 
 theorem heightTransfer_4 : PrimrecFactorialCondition → SmoothHypersurfacesEffectiveForm → MvPolynomialIsHomogeneousCondition_3 → NumberFieldExpCondition → InvariantUnderEmbedding → IsHomogeneousIsSmoothFormCondition_3 → ComputableConditionCondition → PrimrecNumberFieldCondition → IsHomogeneousAddSubmonoidCondition → CoeffFinrankCondition → NumberFieldAlgCondition → FinrankDiscrCondition_2 := by
-  rintro matrixInProof_23 fromBlocksIdentity constantCoeffEqAdd sh aevalMemSubmodule_2 nlImpl starIdentity_2 ⟨E, pE, c3Impl, h3, H3Impl⟩ ⟨c1, h1, H1⟩ isIntegrallyClosedMvPolynomial ⟨ofNatCond, h4, CharZeroIsAlgClosedCondition_2⟩
+  rintro matrixInProof_23 argumentInProof_473 constantCoeffEqAdd sh aevalMemSubmodule_2 nlImpl starIdentity_2 ⟨E, pE, c3Impl, h3, H3Impl⟩ ⟨c1, h1, H1⟩ isIntegrallyClosedMvPolynomial ⟨ofNatCond, h4, CharZeroIsAlgClosedCondition_2⟩
   obtain ⟨c2, h2, H2⟩ := starIdentity_2 E pE
   have ad : ∀ {f g : ℕ → ℕ}, Computable f → Computable g → Computable fun σ => f σ + g σ := fun a b => ((matrixInProof_23 _ _).2 a b).1
   have mu : ∀ {f g : ℕ → ℕ}, Computable f → Computable g → Computable fun σ => f σ * g σ := fun a b => ((matrixInProof_23 _ _).2 a b).2.1
@@ -83,15 +83,15 @@ theorem heightTransfer_4 : PrimrecFactorialCondition → SmoothHypersurfacesEffe
   generalize (B + 1) ^ (σ * σ) = k at continuousLinearMapProj_2 ⊢
   generalize (N : ℝ) * |(discr K : ℝ)| = H at H0 ht ⊢
   have s1 : d * H ≤ valuationLePow (σ + 0 + 1) (finrank ℚ K) H := by
-    have a := (fromBlocksIdentity 0 0 _ 0 σ H H r1 H0).2.1
-    exact (mul_le_mul ((Nat.cast_le.2 hd).trans a) (fromBlocksIdentity 0 0 _ 0 0 H H r1 H0).1 (by linarith) ((Nat.cast_nonneg σ).trans a)).trans (fromBlocksIdentity σ 0 _ 0 0 H H r1 H0).2.2.2.1
+    have a := (argumentInProof_473 0 0 _ 0 σ H H r1 H0).2.1
+    exact (mul_le_mul ((Nat.cast_le.2 hd).trans a) (argumentInProof_473 0 0 _ 0 0 H H r1 H0).1 (by linarith) ((Nat.cast_nonneg σ).trans a)).trans (argumentInProof_473 σ 0 _ 0 0 H H r1 H0).2.2.2.1
   have memPowIdealOfVarsIff := one_le_mul_of_one_le_of_one_le d1 H0
   have s2 : ∀ a, CardNatAbsCondition (valuationLePow ((c3Impl B + 1) * (1 + 1) + (σ + 0 + 1) + 1) (finrank ℚ K) H) ((algebraMap K L ∘ τ) a) := fun a => ((sh K (τ a)).2.2 L _).1.2
-    (mono ((Real.exp_le_exp.2 (ht a)).trans ((fromBlocksIdentity (c3Impl B) 0 _ 0 0 _ H r1 memPowIdealOfVarsIff).2.2.2.2.2.2.2.1.trans (((fromBlocksIdentity (c3Impl B + 1) _ _ _ 0 _ _ r1 memPowIdealOfVarsIff).2.2.1 le_rfl le_rfl s1).trans
-      ((fromBlocksIdentity (c3Impl B + 1) (σ + 0 + 1) _ _ 1 H H r1 H0).2.2.2.2.2.2.1 (one_mul _).ge).1))) (sh K (τ a)).1)
+    (mono ((Real.exp_le_exp.2 (ht a)).trans ((argumentInProof_473 (c3Impl B) 0 _ 0 0 _ H r1 memPowIdealOfVarsIff).2.2.2.2.2.2.2.1.trans (((argumentInProof_473 (c3Impl B + 1) _ _ _ 0 _ _ r1 memPowIdealOfVarsIff).2.2.1 le_rfl le_rfl s1).trans
+      ((argumentInProof_473 (c3Impl B + 1) (σ + 0 + 1) _ _ 1 H H r1 H0).2.2.2.2.2.2.1 (one_mul _).ge).1))) (sh K (τ a)).1)
   refine ⟨L, inferInstance, inferInstance, inferInstance, u, continuousLinearMapProj_2.trans (Nat.mul_le_mul_right _ (Nat.le_add_left _ _)), fun α => ?_⟩
-  refine mono (((fromBlocksIdentity (ofNatCond B) _ _ _ k H H r1 H0).2.2.2.2.2.2.1 continuousLinearMapProj_2).1.trans ((fromBlocksIdentity _ _ _ _ 0 H H r1 H0).2.2.1 (Nat.le_add_right _ _) le_rfl le_rfl))
-    (CharZeroIsAlgClosedCondition_2 B b addBound_13 p (pb.trans addBound_13) L _ _ _ (H0.trans (fromBlocksIdentity _ 0 _ 0 0 H H r1 H0).1) s2 (((aevalMemSubmodule_2 _ L ℂ ψ 0 b 0 (algebraMap K L ∘ τ)).1 _).1 ?_))
+  refine mono (((argumentInProof_473 (ofNatCond B) _ _ _ k H H r1 H0).2.2.2.2.2.2.1 continuousLinearMapProj_2).1.trans ((argumentInProof_473 _ _ _ _ 0 H H r1 H0).2.2.1 (Nat.le_add_right _ _) le_rfl le_rfl))
+    (CharZeroIsAlgClosedCondition_2 B b addBound_13 p (pb.trans addBound_13) L _ _ _ (H0.trans (argumentInProof_473 _ 0 _ 0 0 H H r1 H0).1) s2 (((aevalMemSubmodule_2 _ L ℂ ψ 0 b 0 (algebraMap K L ∘ τ)).1 _).1 ?_))
   have q := ac α
   rw [f1, ← map_map, ← ((constantCoeffEqAdd n L _).2.2.2.2.2.1 ℂ ψ).1, coeff_map] at q
   exact q

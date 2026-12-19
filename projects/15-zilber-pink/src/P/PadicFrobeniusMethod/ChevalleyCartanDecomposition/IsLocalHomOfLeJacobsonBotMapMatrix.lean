@@ -98,7 +98,7 @@ theorem StdIsUnitSepData.mvPolynomialIffHyperfilter {p : ℕ → FlipCondition n
     ((mapMatrixIdentity_14 (Ideal.Quotient.mk (I ^ j)) _ i).trans (sub_eq_zero.2 (((γ.map (Ideal.Quotient.mk _)).submoduleBound_2 (f4 j)).1 _))) a b)) e sh (submoduleMembership_68 e sh) (f4 1),
     pow_one I ▸ idealIff_2.2 ((idealIff_2.1 (f2 0)).trans (idealIff_2.1 (f3Impl 1))), fun j => ⟨_, (f1 j).2, f3Impl j⟩⟩
 theorem StdIsUnitSepData.mulEqMapMatrix (σ : R →+* R) (hσ : ∀ a ∈ I, σ a ∈ I) (hm : MvPolynomialIsHomogeneousCondition H.L θ) (e : θ * θ' = 1) (k : θ ∈ intermediateFieldAlgebraicClosure H R Λ) (hg : g * θ' ∈ G H Λ ⊤)
-    (bindEqAdd : ∀ (A : Type) [CommRing A] [Algebra R A] (J : Ideal A) (τ : A →+* A), Function.Surjective (algebraMap R A) →
+    (argumentInProof_452 : ∀ (A : Type) [CommRing A] [Algebra R A] (J : Ideal A) (τ : A →+* A), Function.Surjective (algebraMap R A) →
       τ.comp (algebraMap R A) = (algebraMap R A).comp σ → (∀ a ∈ I, ∀ b ∈ J, a • b = 0) → (∀ a ∈ J, ∀ b ∈ J, a * b = 0) → (∀ b ∈ J, τ b ∈ J) →
       ∀ y ∈ submoduleInProof_336 H Λ J, ∀ h h' : FlipCondition n A, h * h' = 1 → h * (algebraMap R A).mapMatrix g * τ.mapMatrix h' = (1 + ad H.L A y) * (algebraMap R A).mapMatrix θ →
         ∃ z ∈ submoduleInProof_336 H Λ J, z + y = (algebraMap R A).mapMatrix θ *ᵥ (τ ∘ z))
@@ -126,7 +126,7 @@ theorem StdIsUnitSepData.mulEqMapMatrix (σ : R →+* R) (hσ : ∀ a ∈ I, σ 
     replace y2 : π.mapMatrix h * π.mapMatrix g * τ.mapMatrix (π.mapMatrix h') = (1 + ad H.L _ y) * π.mapMatrix θ := by
       rw [← y2, ofRealIdentity_4, t, ← ofRealIdentity_4, ← map_mul, ← map_mul, ← map_mul]
       simp only [mul_assoc, ← mul_assoc θ' θ, e', one_mul, mul_one]
-    obtain ⟨v, v1, v2⟩ := bindEqAdd _ _ τ sj t z z' (sj.forall.2 fun b q => (m _).2 (sp _ ((m b).1 q))) y y1Impl _ _ (by rw [← map_mul, a2, map_one]) y2
+    obtain ⟨v, v1, v2⟩ := argumentInProof_452 _ _ τ sj t z z' (sj.forall.2 fun b q => (m _).2 (sp _ ((m b).1 q))) y y1Impl _ _ (by rw [← map_mul, a2, map_one]) y2
     have := isLocalHom_of_le_jacobson_bot (I ^ (j + 2)) ((Ideal.pow_le_self (by omega)).trans (IsAdicComplete.le_jacobson_bot I))
     obtain ⟨r, r1, r2⟩ := gEqSubtype π γ.two sj ((γ.map π).addMemTop z' (δ.map π) v1)
     refine ⟨_, mul_mem r1 a, idealIff_2.2 (show π.mapMatrix _ = π.mapMatrix _ from ?_), idealIff_2.2 ?_⟩

@@ -103,12 +103,12 @@ theorem matrixInProof_25.castBound (l : OptimalSubvarieties.submoduleFrame) (G :
   have s : SubmoduleSpanCondition (U.map (algebraMapIffMul γ).mulVecLin) (R * N ^ 2) := LeAddOneMapMonoTheory.idealBound idealSpan o' fun i => Submodule.subset_span ⟨(idealSpan.2 _).1, _, rfl, fun j => by
     rw [show (v *ᵥ Pi.single i 1) j = v j i by simp]
     exact_mod_cast leCiSupBddAboveRangeLe _ _ N v q o' idealSpan j i⟩
-  obtain ⟨N', nb, totalDegreeIffEval⟩ := (ha _ (E₂.n * (R * (R * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop s fun w u v =>
+  obtain ⟨N', nb, argumentInProof_518⟩ := (ha _ (E₂.n * (R * (R * N ^ 2))) (Submodule.map_le_iff_le_comap.2 (FiniteDimensionalMatrixCondition.adjoinEqTop s fun w u v =>
     Submodule.subset_span ⟨⟨_, u, rfl⟩, Λ *ᵥ w, (TorCondition.castInProof _ _).symm, fun i => FiniteDimensionalMatrixCondition.valuationLePow (hA i) v⟩))).1 _
     (h.evalIdentity.inlEqMvPolynomial (fun w => by rw [matrixCast_4, h.colIdentity]) (h.castInProof_13 l o'.1) o')
   obtain ⟨η, i, j⟩ := h.subgroupEquiv_2 G.f.coefficientNormInProof_4 G.f.coeffX x.lv (inv_mem hγ)
   refine ⟨N', nb.trans (hk _), ?_⟩
-  convert TorCondition.mulVecLinInProof i totalDegreeIffEval using 1
+  convert TorCondition.mulVecLinInProof i argumentInProof_518 using 1
   rw [← Submodule.map_comp, ← Submodule.map_comp]
   refine congrArg (Submodule.map · _) (LinearMap.ext fun w => ?_)
   simp only [LinearMap.comp_apply, mulVecLin_apply, j]

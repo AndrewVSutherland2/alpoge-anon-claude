@@ -132,12 +132,12 @@ theorem eNNRealInvPos (h : ∀ ι [Fintype ι] (A : ℕ → M.Sub ι), CauchySeq
     ∃ Y, Tendsto (fun n => φ.app ι (A n)) atTop (𝓝 Y)) : (submoduleSystemRelGt φ).IsComplete :=
   cauchySeqTendstoConstNhds fun ι _ X hX => by
     choose A hA using fun n : ℕ => genEqAeval φ (X n) (ENNReal.inv_pos.2 (ENNReal.natCast_ne_top n))
-    have isOpenMemTarget : Tendsto (fun n => (φ.app ι (A n), (submoduleSystem_15 φ).app ι (X n))) atTop (uniformity _) :=
+    have argumentInProof_479 : Tendsto (fun n => (φ.app ι (A n), (submoduleSystem_15 φ).app ι (X n))) atTop (uniformity _) :=
       uniformity_basis_edist.tendsto_right_iff.2 fun ε hε =>
         (ENNReal.tendsto_inv_nat_nhds_zero.eventually_lt_const hε).mono fun n hn => (hA n).trans hn
     have hX' : CauchySeq fun n => (submoduleSystem_15 φ).app ι (X n) := cauchySeqIffRel.2 (cauchySeqIffRel.1 hX :)
-    obtain ⟨Y, hY⟩ := h ι A (cauchySeqInProof_2 hX' isOpenMemTarget)
-    exact ⟨⟨Y.1, submoduleIff_59.2 ⟨A, hY⟩⟩, filterIff.2 (filterIff.1 (hY.congr_uniformity isOpenMemTarget) :)⟩
+    obtain ⟨Y, hY⟩ := h ι A (cauchySeqInProof_2 hX' argumentInProof_479)
+    exact ⟨⟨Y.1, submoduleIff_59.2 ⟨A, hY⟩⟩, filterIff.2 (filterIff.1 (hY.congr_uniformity argumentInProof_479) :)⟩
 end Closure
 
 def diagonalHom (𝒰 : Ultrafilter ℕ) (M : MeasuredSubmoduleSystem.{u} R) : M.toSubmoduleSystem.Hom (ultra 𝒰 fun _ => M).toSubmoduleSystem :=

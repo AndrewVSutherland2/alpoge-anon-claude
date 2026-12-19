@@ -247,12 +247,12 @@ theorem logBound_264 (w : SubringCountableCondition) (valuationSubringInProof_3 
         rw [valuationLtOne_3, hVNotMem _ ((Submodule.smul_mem_iff _ a₀).1 ⟨_, w2Impl, (mulVec_mulVec _ _ _).trans (q.mulVec_single_eq_smul_single a₀ f)⟩)]
         by_cases b : a = i <;> simp [b])⟩
   obtain ⟨isOfFinOrderInProof_8, z1Impl, z2Impl⟩ := (valuationSubringInProof_3.2 p e.toLoc (by omega)).2.2
-  obtain ⟨two, mapDomainEqDegree⟩ := (residue_ne_zero_iff_isUnit (2 : e.W)).1 (by
+  obtain ⟨two, argumentInProof_483⟩ := (residue_ne_zero_iff_isUnit (2 : e.W)).1 (by
     simpa [map_ofNat] using valueNeZero_142 e.v.hp.1 (residueEqZero_3 w e.toLoc) two_ne_zero (by omega))
   have cardIdentity_2 : ∀ (j : ℤ), residue e.W (two ^ j).1 = 2 ^ j ∧ e.toRingHomSubtype (two ^ j).1 = (two ^ j).1 := fun j =>
-    ⟨by rw [← map_ofNat (residue e.W) 2, ← mapDomainEqDegree]; exact (congrArg Units.val (map_zpow (Units.map (residue e.W : e.W →* ResidueField e.W)) two j)).trans
+    ⟨by rw [← map_ofNat (residue e.W) 2, ← argumentInProof_483]; exact (congrArg Units.val (map_zpow (Units.map (residue e.W : e.W →* ResidueField e.W)) two j)).trans
           (Units.val_zpow_eq_zpow_val _ _),
-      congrArg Units.val ((map_zpow (Units.map (e.toRingHomSubtype : e.W →* e.W)) two j).trans (congrArg (· ^ j) (Units.ext (by simp [mapDomainEqDegree, map_ofNat]))))⟩
+      congrArg Units.val ((map_zpow (Units.map (e.toRingHomSubtype : e.W →* e.W)) two j).trans (congrArg (· ^ j) (Units.ext (by simp [argumentInProof_483, map_ofNat]))))⟩
   obtain ⟨y, mLeN, g, g1, ζ, ε, y1Impl, y2, e1, e2⟩ := t.comapEqValuation r rangeLeStar flipCondition valuationSubringInProof_3 (by omega) (fun o u => (h₅ (r.arithmeticActionIdentity_3 o (r.rtImpl o u))).trans_lt (by omega))
     (fun o => if o = k then isOfFinOrderInProof_8 else two ^ (e.H₀.wt o ⬝ᵥ ν₁)) (fun o => if o = k then -1 else 1) (fun o u => by
       split_ifs
@@ -267,7 +267,7 @@ theorem logBound_264 (w : SubringCountableCondition) (valuationSubringInProof_3 
       rw [dotProduct_sub, dotProduct_sum, Finset.sum_eq_single_of_mem o v fun o' a b => by rw [dotProduct_smul, r.inlIdentity_2 v a b.symm, smul_zero],
         dotProduct_smul, dotProduct_smul, (r.arithmeticActionIdentity_3 o (r.rtImpl o v)).two, smul_eq_mul, smul_eq_mul, mul_comm, sub_self]
     rcases b with rfl | rfl
-    exacts [this, by rw [(r.arithmeticActionIdentity_3 o (r.rtImpl o v)).existsCharZeroIsAlgClosed, neg_dotProduct, this, neg_zero]]) (b := two) (by simp [mapDomainEqDegree, map_ofNat])
+    exacts [this, by rw [(r.arithmeticActionIdentity_3 o (r.rtImpl o v)).existsCharZeroIsAlgClosed, neg_dotProduct, this, neg_zero]]) (b := two) (by simp [argumentInProof_483, map_ofNat])
   obtain ⟨s1, s2, s3Impl⟩ := totalDegreeEqAeval_2 w e.toLoc r flipCondition (by omega) h₄ (ε := ε) (ζ := ζ) b2Impl (fun v => ((residueIffSub_2 w e.toLoc).2 (b3Impl v)).trans (cardIdentity_2 _).1) b4Impl z2Impl
     (fun o u b => by simpa [b, (cardIdentity_2 _).1] using e1 o u) (by simpa using e1 k flipCondition)
   have γ := (mvPolynomialInProof_10 d.σ).1
@@ -286,7 +286,7 @@ theorem logBound_264 (w : SubringCountableCondition) (valuationSubringInProof_3 
       mul_assoc (idealEqFinrank θ₁), Matrix.map_mul, aevalMemSubmodule, show (idealEqFinrank θ₁).map σ = idealEqFinrank θ₁ from Matrix.ext fun i j => map_ratCast σ (θ₁ i j)]
   generalize (u₁ * fun j => ∏ o ∈ s, ζ o ^ ν o j) = u at *
   have c := t.existsNeZeroInjective (A := e.w.V.toSubring) (submoduleMembership_59 e.toLoc)
-  have i2Impl : IsUnit (2 : e.w.V.toSubring) := map_ofNat e.ι 2 ▸ (mapDomainEqDegree ▸ two.isUnit).map e.ι
+  have i2Impl : IsUnit (2 : e.w.V.toSubring) := map_ofNat e.ι 2 ▸ (argumentInProof_483 ▸ two.isUnit).map e.ι
   have en : ∀ u i j, (e.P₀ * g * padicIntDistinct e (logBound_4 e.H₀ u) * (g' * e.P₀⁻¹)) i j ∈ e.w.V.toSubring := fun u =>
     normLeCard (normLeCard (normLeCard c.1 (aMembership_3 i2Impl (le g1))) fun _ _ => submoduleMembership_59 e.toLoc _) (normLeCard (aMembership_3 i2Impl (le g2)) c.2)
   obtain ⟨θ', t1, t2, t3Impl⟩ := mulIdentity_5 D p e.w _ _ y mLeN e.v.hp.1 (matrixIff_3.1 ((lm.mul (matrixIff_3.2 (logBoundIdentity_7 e.H₀ u ▸ Decompositions.logBound_51 _))).mul (lm.fderivIdentity pp))) (by
@@ -297,7 +297,7 @@ theorem logBound_264 (w : SubringCountableCondition) (valuationSubringInProof_3 
   obtain ⟨g₀, continuousLinearMapInProof, subgroupInProof_2⟩ := q.mulIdentity_50 (monotoneLe (fun i a b _ _ => submonoidSubsetClosureMem_2 a b (Subring.mem_top _)) g2)
   have decayLog : g₀ * padicIntDistinct e F = padicIntDistinct e F * (e.P₀ * (g' * e.P₀⁻¹)) := by
     rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, subgroupInProof_2, Matrix.mul_assoc, Matrix.mul_assoc, d.r, Matrix.mul_one]
-  have fderivEqAdd : ∀ u, padicIntDistinct e F * e.P₀ * padicIntDistinct e (logBound_4 e.H₀ u) = padicIntDistinct e (logBound_4 e.H fun k => subMemSubmodule u (V k)) * (padicIntDistinct e F * e.P₀) := fun u => by
+  have argumentInProof_470 : ∀ u, padicIntDistinct e F * e.P₀ * padicIntDistinct e (logBound_4 e.H₀ u) = padicIntDistinct e (logBound_4 e.H fun k => subMemSubmodule u (V k)) * (padicIntDistinct e F * e.P₀) := fun u => by
     rw [logBoundIdentity_7, logBoundIdentity_7, sigmaInProof.logBound_4]
     exact congrArg (logBound_4 e.H · * _) (funext fun k => Units.ext (unitsIdentity_2 _ _ _).symm)
   obtain ⟨i', m', ν', ci⟩ := e.hH.1.existsTop_2 f
@@ -307,7 +307,7 @@ theorem logBound_264 (w : SubringCountableCondition) (valuationSubringInProof_3 
       fun a b ne => ?_, fun a z => by simp [z, Decompositions.oneIdentity_16], fun a => ?_⟩, ⟨i, traceEqZero, by simpa only [← sigmaInProof i k a₀] using s3Impl⟩, fun ν₂ b kroneckerMapEqTrace constantCoeffEqAdd => ?_⟩
   · convert toCMemIntegralBound.1 (hT ▸ y2) (φ.comp (reLm.restrictScalars ℚ)) using 1
     exact funext fun j => by simp [comapIdentity]
-  · rw [decayLog, t1, Matrix.mul_assoc, mul_assoc, mul_assoc (_ * g), ← mul_assoc (g' * _), hMulEqSubEqZero, one_mul, ← Matrix.mul_assoc, ← Matrix.mul_assoc, fderivEqAdd]
+  · rw [decayLog, t1, Matrix.mul_assoc, mul_assoc, mul_assoc (_ * g), ← mul_assoc (g' * _), hMulEqSubEqZero, one_mul, ← Matrix.mul_assoc, ← Matrix.mul_assoc, argumentInProof_470]
     simp only [logBound_4, prodZpowProdCommGt, Matrix.mul_assoc]
   · obtain ⟨a', x1⟩ := q.row a
     obtain ⟨b', x2Impl⟩ := q.row b
@@ -333,7 +333,7 @@ theorem logBound_264 (w : SubringCountableCondition) (valuationSubringInProof_3 
       exact (smul_eq_zero.1 this.symm).resolve_left (mul_ne_zero u o)
     · exact x1 a (funext fun j => by simpa using o j)) constantCoeffEqAdd
   refine ⟨θ, _, tendstoGtAtTop_2 (u := fun k => subMemSubmodule v (V k)) fun k => outMembership v3 _, v1, ?_, fun a a' => ?_, injectiveInProof_12 ?_, v6, hCardEqCardFin⟩
-  · rw [← Matrix.mul_one (_ * idealEqFinrank θ), ← d.r, ← Matrix.mul_assoc, Matrix.mul_assoc _ (idealEqFinrank θ), v2, ← Matrix.mul_assoc, fderivEqAdd, mulIdentity_33, Matrix.mul_assoc,
+  · rw [← Matrix.mul_one (_ * idealEqFinrank θ), ← d.r, ← Matrix.mul_assoc, Matrix.mul_assoc _ (idealEqFinrank θ), v2, ← Matrix.mul_assoc, argumentInProof_470, mulIdentity_33, Matrix.mul_assoc,
       Matrix.mul_assoc, d.r, Matrix.mul_one]
   · rw [logBound_4, SingleSubmoduleSpanCoprimeData.finrankEqSubmodule, diagonal_sub, diagonal_apply, pow_one, Ideal.mem_span_singleton]
     split_ifs

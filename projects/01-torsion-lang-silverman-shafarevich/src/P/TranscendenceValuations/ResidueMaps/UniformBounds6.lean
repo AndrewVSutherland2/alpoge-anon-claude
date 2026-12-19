@@ -64,7 +64,7 @@ theorem uniformBounds_103 : UniformBounds.UniformBoundsCondition_6 := by
       obtain ⟨_, C, j, J, F, n, -, -, -, q, rfl⟩ := h
       exact fun g => ⟨fun a c => ⟨MvPolynomialCardCondition_5 a, c, (q.2 ρ).2.1 (Submodule.subset_span ⟨g, a, rfl⟩)⟩, fun a => ⟨a.1, a.2.1⟩⟩
     · exact ⟨{g | g ∈ E ∧ g ∈ W R p}, fun g => ⟨And.intro, fun a => ⟨MvPolynomialCardCondition_5 a.1, a.2⟩⟩, fun a => (h a).elim⟩
-  choose G hG mapDomainEqDegree using key
+  choose G hG argumentInProof_483 using key
   have ex : ∀ᶠ p in filterInProof, p % m = 1 → subgroupInProof W t y m N ρ E V K p (G p) := by
     filter_upwards [ev, (UniformBoundedness.RelativeReductionModP.evalEqPow W hW Ω R).1, (UniformBoundedness.RelativeReductionModP.evalEqPow W hW AlgebraicClosureCarrier R).1, (UniformBoundedness.RelativeReductionModP.indFinBasis W hW R R).2 _ _ D' f'.finrankIdentity, UniformBoundedness.RelativeReductionModP.inlInr_2.filterPrime,
       (eventually_ge_atTop (m * N + 1)).filter_mono (inf_le_left : filterInProof ≤ atTop)] with p a ⟨⟨_⟩, _⟩ ⟨⟨_⟩, _, _⟩ c pp logLeNatAbs h
@@ -74,7 +74,7 @@ theorem uniformBounds_103 : UniformBounds.UniformBoundsCondition_6 := by
     have e2 : N ≤ (m - 1) * (p / m) + 1 := ((Nat.le_of_mul_le_mul_left (Nat.le_of_add_le_add_right (logLeNatAbs.trans_eq e1)) (by omega)).trans
       (Nat.le_mul_of_pos_left _ (by omega))).trans (Nat.le_succ _)
     obtain ⟨F, n, q⟩ := a C _ _ hC e1 (Nat.sub_add_cancel e2)
-    exact mapDomainEqDegree p ⟨_, _, C, _, _, F, n, hC, e1, Nat.sub_add_cancel e2, q, rfl⟩
+    exact argumentInProof_483 p ⟨_, _, C, _, _, F, n, hC, e1, Nat.sub_add_cancel e2, q, rfl⟩
   refine ⟨m, m1, (Fintype.card τ + 1) * m, lb, b, E, V, G, fVImpl, subalgebraInProof_4, MvPolynomialCardCondition_5, E1Impl, fun g => (hV g).1, hG, fun I _ _ L _ _ _ _ ι finrankEqSubmodule => ?_⟩
   have s4Impl := uniformBounds_64 Ω R τ κ t y D μ permInProof_13 tb argumentInProof_444 aMemIntermediateField sys W hW I L ι finrankEqSubmodule V
   have gen : ∀ {n w c l' : ℕ} {b' : Fin l' → Ω} (g : Fin n → R), range b' ⊆ range b → (∀ J : I → Fin n, SubringSubalgebraCondition_4 AlgebraicClosureCarrier μ t y ι w c b' (∏ i, ι i (g (J i)))) →

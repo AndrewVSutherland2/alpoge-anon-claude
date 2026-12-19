@@ -20,9 +20,9 @@ theorem prodNeElimCard {A κ : Type} {θ : A → κ → ℂ} (c₀ : κ) (𝒰 :
     rw [h, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul, mul_div_mul_left _ _ hs]
 
 theorem pairIdentityValuationBound : SubmoduleSpanBoundCondition_2 := by
-  intro l2Impl charZeroSymplecticGroup connInProof_3 detFinsuppIdentity symInProof_5 exactsSubmoduleIdentity submoduleInProof_8 cl analyticAtAnalyticAtConst pairIdentity_2 valuationBound g r M c 𝒯 hG
+  intro l2Impl charZeroSymplecticGroup connInProof_3 detFinsuppIdentity symInProof_5 exactsSubmoduleIdentity argumentInProof_510 cl analyticAtAnalyticAtConst pairIdentity_2 valuationBound g r M c 𝒯 hG
   classical
-  have hB := submoduleInProof_8 g r M c 𝒯 hG
+  have hB := argumentInProof_510 g r M c 𝒯 hG
   obtain ⟨hopImpl, hcvImpl, 𝓗, hH, -, -, intermediateFieldAdjoin_53, -⟩ := valuationBound g r
   have hA : ∀ k, AnalyticOnNhd ℂ (fun v => co M (sym v) k) (submoduleZModIdentity g r) := fun k => ((hH _).1 (intermediateFieldAdjoin_53 M k)).1
   have chartImpl : ∀ c₀, ∀ v ∈ submoduleZModIdentity g r, co M (sym v) c₀ ≠ 0 → ∃ f : matrixInProof_34 (g + r) → elimAddCases g r M,

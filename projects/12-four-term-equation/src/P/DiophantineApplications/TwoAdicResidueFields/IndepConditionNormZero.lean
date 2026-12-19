@@ -25,14 +25,14 @@ theorem indepConditionNormZero : ForAllDataIndepConditionCondition := by
     (-(algebraMap K F κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 1) / (a 1 * algebraMap K F la) - y1Impl) / algebraMap K F π
   let base : Set F := {1, a 1, y0Impl, y1Impl} ∪ Set.range a ∪ Set.range (fun ijImpl : Fin 4 × Fin 4 => scaledWronskian D a la ijImpl.1 ijImpl.2) ∪
     Prod.snd '' G
-  let algebraMapIff : (F → F) → Set F := fun δ => {a 1, (a 1)⁻¹, algebraMap K F (8 * κ / π), Y δ, Y' δ, Y δ / 1 ^ 3,
+  let argumentInProof_450 : (F → F) → Set F := fun δ => {a 1, (a 1)⁻¹, algebraMap K F (8 * κ / π), Y δ, Y' δ, Y δ / 1 ^ 3,
     Y' δ / 1 ^ 3, Y δ / a 1 ^ 3, Y' δ / a 1 ^ 3} ∪ Set.range a ∪
     Set.range (fun ijImpl : Fin 4 × Fin 4 => scaledWronskian D a la ijImpl.1 ijImpl.2) ∪ Prod.snd '' G ∪ (fun s : ℕ × F => s.2 / a 1 ^ s.1) '' G
   have hbf : base.Finite :=
     (((Set.toFinite _).union (Set.finite_range _)).union (Set.finite_range _)).union (hG.image _)
-  have htf : ∀ δ, (algebraMapIff δ).Finite := fun δ =>
+  have htf : ∀ δ, (argumentInProof_450 δ).Finite := fun δ =>
     ((((Set.toFinite _).union (Set.finite_range _)).union (Set.finite_range _)).union (hG.image _)).union (hG.image _)
-  obtain ⟨C, ⟨core⟩, hcnImpl, hcov, hlast⟩ := hW base algebraMapIff hbf htf
+  obtain ⟨C, ⟨core⟩, hcnImpl, hcov, hlast⟩ := hW base argumentInProof_450 hbf htf
   have hN : ∀ x, IsNormCompatible K (C.S x).baseValuation := fun x => (hcnImpl x).2
   have hc : ∀ x, LevelSeven.PrimrecSuccBaseCondition (C.S x) ∅ := fun x => (hcnImpl x).1
   have h1 : (1 : F) ∈ base := by simp [base]
@@ -41,14 +41,14 @@ theorem indepConditionNormZero : ForAllDataIndepConditionCondition := by
   have hpb : ∀ i j, scaledWronskian D a la i j ∈ base := fun i j => Or.inl (Or.inr ⟨(i, j), rfl⟩)
   have hyb : y0Impl ∈ base ∧ y1Impl ∈ base := ⟨by simp [base], by simp [base]⟩
   have hBaseMembership : ∀ s ∈ G, s.2 ∈ base := fun s hs => Or.inr ⟨s, hs, rfl⟩
-  have tendstoFilter_6 : ∀ δ, a 1 ∈ algebraMapIff δ ∧ (a 1)⁻¹ ∈ algebraMapIff δ := fun δ => ⟨by simp [algebraMapIff], by simp [algebraMapIff]⟩
+  have tendstoFilter_6 : ∀ δ, a 1 ∈ argumentInProof_450 δ ∧ (a 1)⁻¹ ∈ argumentInProof_450 δ := fun δ => ⟨by simp [argumentInProof_450], by simp [argumentInProof_450]⟩
   have hcov' : ∀ w ∈ valuationInProof K (a 1), ∃ x, (C.S x).baseValuation.IsEquiv w := fun w hw =>
     hcov (a 1) ha1Impl 1 h1 w (by rwa [div_one])
   obtain ⟨x0, hx0⟩ := existsValuationCondition_2 C core hN h1 ha1Impl (fun δ => (tendstoFilter_6 δ).1) hD
   obtain ⟨θ, hθ, hF, hF'⟩ : ∃ θ < 0, FamImpl C Y (a 1) 3 θ ∧ FamImpl C Y' (a 1) 3 θ :=
     EdgeEdgeTheory.famGt_13 C core hN hs h2 hμ hκ hπ hy0 hy1 h1 hab hpb hyb fun δ =>
-      ⟨(tendstoFilter_6 δ).1, (tendstoFilter_6 δ).2, by simp [algebraMapIff], fun i => Or.inl (Or.inl (Or.inl (Or.inr ⟨i, rfl⟩))),
-        fun i j => Or.inl (Or.inl (Or.inr ⟨(i, j), rfl⟩)), by simp [algebraMapIff, Y], by simp [algebraMapIff, Y']⟩
+      ⟨(tendstoFilter_6 δ).1, (tendstoFilter_6 δ).2, by simp [argumentInProof_450], fun i => Or.inl (Or.inl (Or.inl (Or.inr ⟨i, rfl⟩))),
+        fun i j => Or.inl (Or.inl (Or.inr ⟨(i, j), rfl⟩)), by simp [argumentInProof_450, Y], by simp [argumentInProof_450, Y']⟩
   have hflatImpl : ∀ z : C.V, ¬ ValuationCondition_21 C (a 1) z → logSize ((C.S z).baseValuation (a 1)) = 0 → ∀ d, ord ((C.S z).w d (a 1)) = 0 :=
     fun z hz h0 d => by rw [flat (C.S z) ht0Impl (fun ⟨p, q⟩ => hz (valuationInProof_8 _ (hN z) p q)) h0 d, normRightCongrRight]
   have hsG : ∀ x, ValuationCondition_21 C (a 1) x → (C.S x).baseValuation (a 1 ^ 7 * Y (C.S x).δ0 + Y' (C.S x).δ0) ≤ 1 := by
@@ -67,9 +67,9 @@ theorem indepConditionNormZero : ForAllDataIndepConditionCondition := by
   refine ⟨fieldIdentity hc hcov' ⟨x0, hx0⟩, completionIdentityGt core hN hc hcov' ⟨x0, hx0⟩ G hD h1 ha1Impl hBaseMembership
     (fun δ => ⟨(tendstoFilter_6 δ).1, (tendstoFilter_6 δ).2, fun s hs => ⟨Or.inl (Or.inr ⟨s, hs, rfl⟩), Or.inr ⟨s, hs, rfl⟩⟩⟩) hlast,
     fun x => Y (C.S x.1).δ0, fun x => Y' (C.S x.1).δ0,
-    elimGtSubmodule hN hc hcov' ⟨x0, hx0⟩ hF hθ ht0Impl ha1Impl (fun δ => by simp [algebraMapIff]) (fun δ => by simp [algebraMapIff])
+    elimGtSubmodule hN hc hcov' ⟨x0, hx0⟩ hF hθ ht0Impl ha1Impl (fun δ => by simp [argumentInProof_450]) (fun δ => by simp [argumentInProof_450])
       (fun z => (hb z).1) hlast,
-    elimGtSubmodule hN hc hcov' ⟨x0, hx0⟩ hF' hθ ht0Impl ha1Impl (fun δ => by simp [algebraMapIff]) (fun δ => by simp [algebraMapIff])
+    elimGtSubmodule hN hc hcov' ⟨x0, hx0⟩ hF' hθ ht0Impl ha1Impl (fun δ => by simp [argumentInProof_450]) (fun δ => by simp [argumentInProof_450])
       (fun z => (hb z).2) hlast,
     fun x => LastcLtIffLtOfLeIffLeTheory.algebraMapMemEval (C.S x.1) x.2 hs h2 hμ hμ1 hsi hAlgebraMapNeMapPow hκ hπ y0Impl y1Impl⟩
 

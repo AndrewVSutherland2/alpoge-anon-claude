@@ -205,14 +205,14 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g g₀ g₁ r : ℕ}
 theorem extTUCondition : Ext → TUCondition → submoduleField → ContainsSpecialLinearSubCondition_6 → ContainsSpecialLinearCondition_18 → subringMvPowerSeries → ContainsSpecialLinearElimCard_3 → ElimCardContainsSpecialLinear_3 → ElimCardContainsSpecialLinear_4 → SubLieTConditionCondition → ThetaGaloisOrbits.ElimCardContainsSpecialLinear_2 := by
   intro E g2 h0 hQ hL hD hN hH hP hB g M lv r R₀ hR hg hr hM
-  obtain ⟨-, -, -, -, submoduleInProof_8, gc⟩ := E.b
+  obtain ⟨-, -, -, -, argumentInProof_510, gc⟩ := E.b
   have M0 : 0 < M := (lv g le_rfl).elim fun _ x => x.elim fun _ y => y.maxIdentity.1
   obtain ⟨cN, bN, hN⟩ := hN g r R₀ hR hg hr
   obtain ⟨cH, discriminantDerivDeriv, hH⟩ := hH g M (lv g le_rfl) r R₀ hR hg hr hM
   choose! countablePolynomial matrixInProof_86 hP using fun a (ha : a ≤ g) => hP a M (lv a ha) (g - a) r R₀ hR ((Nat.sub_le g a).trans hg) (ha.trans hg) hr hM
   choose! algebraMapInProof bL hL using fun a (ha : a ≤ g) => hL a r R₀ hR (ha.trans hg) hr
-  choose! countableAlgebraicNumbers bQ hQ using fun a (ha : a ≤ g) => hQ a r R₀ hR (ha.trans hg) hr
-  obtain ⟨c1, b1Impl, h1⟩ : ∃ c1 ≤ SiegelOptimalBounds.E 13 R₀, ∀ a ≤ g, countablePolynomial a + algebraMapInProof a + countableAlgebraicNumbers a + cH + Fintype.card (elimAddCases a r M) ^ 2 ≤ c1 :=
+  choose! argumentInProof_456 bQ hQ using fun a (ha : a ≤ g) => hQ a r R₀ hR (ha.trans hg) hr
+  obtain ⟨c1, b1Impl, h1⟩ : ∃ c1 ≤ SiegelOptimalBounds.E 13 R₀, ∀ a ≤ g, countablePolynomial a + algebraMapInProof a + argumentInProof_456 a + cH + Fintype.card (elimAddCases a r M) ^ 2 ≤ c1 :=
     ⟨_, le_rfl, fun a ha => by
       have x1 := matrixInProof_86 a ha
       have x2Impl := bL a ha
@@ -262,13 +262,13 @@ theorem extTUCondition : Ext → TUCondition → submoduleField → ContainsSpec
       _ = V * V * Module.finrank ℚ k := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_trans (le_add_of_nonneg_left (by positivity)) hX1) (Nat.cast_nonneg _)
   · have y0Impl := valueNonneg_2 y
-    have a := ((h0.1 _ _).2.2.2 k y (finsuppSupportedIUnionNe (submoduleInProof_8 _ r M _ _ valuationLtOne) hT.1) hT.2.2).1
+    have a := ((h0.1 _ _).2.2.2 k y (finsuppSupportedIUnionNe (argumentInProof_510 _ r M _ _ valuationLtOne) hT.1) hT.2.2).1
     have a₁ : sInfAlg (co M (morSubalgebraEndGt T₀ T₁)) ≤ V * (ht y + 1) := t₁.trans
       ((mul_le_mul_of_nonneg_left (add_le_add_left a 1) (by positivity)).trans (by gcongr))
     have a₂ : sInfAlg (co M (T₀ + lowerRightBlock g₀ S)) ≤ V * ((V + 1) * (ht y + 1)) := t₂.trans
       ((mul_le_mul_of_nonneg_left (show _ ≤ (V + 1) * (ht y + 1) by linarith) (by positivity)).trans (by gcongr))
     have a₃ : (Fintype.card (elimAddCases g₀ r M) : ℝ) ^ 2 ≤ c1 := by exact_mod_cast le_trans (Nat.le_add_left _ _) b₀
-    refine ((h0.1 _ _).2.2.2 k₂ _ (finsuppSupportedIUnionNe (submoduleInProof_8 _ r M _ _ hTgt_8) p₂.1) fun _ => rfl).2.trans ?_
+    refine ((h0.1 _ _).2.2.2 k₂ _ (finsuppSupportedIUnionNe (argumentInProof_510 _ r M _ _ hTgt_8) p₂.1) fun _ => rfl).2.trans ?_
     calc _ ≤ (Fintype.card (elimAddCases g₀ r M) : ℝ) ^ 2 * (V * ((V + 1) * (ht y + 1))) := by gcongr
       _ ≤ c1 * (V * ((V + 1) * (ht y + 1))) := by gcongr
       _ = c1 * (V * (V + 1)) * (ht y + 1) := by ring
@@ -281,8 +281,8 @@ theorem extTUCondition : Ext → TUCondition → submoduleField → ContainsSpec
   obtain ⟨U, u, mk, cUImpl⟩ := gc _ r M M0 valuationLtOne.overSpec σ (mvPolynomialIdentity_72 M0 z) T hT.1
   obtain ⟨U₀, u₀, mk₀, hOverSpec⟩ := gc _ r M M0 hTgt_8.overSpec σ (mvPolynomialIdentity_72 M0 z) _ p₂.1
   obtain ⟨U₁, u₁, mk₁, -⟩ := gc _ r M M0 hTgt_15.overSpec σ (mvPolynomialIdentity_72 M0 z) _ n₁
-  obtain ⟨γ, hCone, derivationMk_3, rfl⟩ := existsSepDerivation E (submoduleInProof_8 _ r M _ _ valuationLtOne) cUImpl cjImpl
-  obtain ⟨γ₀, hSubmodule_14, hSubmodule_15, e₀⟩ := existsSepDerivation E (submoduleInProof_8 _ r M _ _ hTgt_8) tgtInProof_2 hOverSpec
+  obtain ⟨γ, hCone, derivationMk_3, rfl⟩ := existsSepDerivation E (argumentInProof_510 _ r M _ _ valuationLtOne) cUImpl cjImpl
+  obtain ⟨γ₀, hSubmodule_14, hSubmodule_15, e₀⟩ := existsSepDerivation E (argumentInProof_510 _ r M _ _ hTgt_8) tgtInProof_2 hOverSpec
   have hOneIdentityIdentity := hQ g₀ (by omega) γ₀ 1 1 _ Z _ _ hSubmodule_14 oneMemOneMulVec hSubmodule_15 (colIdentityMemValuationSubring.oneIdentity_5 ▸ MvPolynomialIsHomogeneousCondition_2.int 1) (submoduleMemSup hu t.1.2.1) nb
   rw [← e₀, ((E.fr.hL2 _).2.2.1 _).1] at hOneIdentityIdentity
   obtain ⟨lamSubmodule, mk₂, -⟩ := ((E.overSpec.2.1 _ _).1 σ _ _ _ (((E.overSpec.2.1 _ _).1 σ _ _ _ mk₁).2.2.1 _ _ _ _ _ mk₀)).2.2.2 r (ringHomEqSupport r)
@@ -306,7 +306,7 @@ theorem extTUCondition : Ext → TUCondition → submoduleField → ContainsSpec
     have v2 : (Y : ℝ) ≤ (X + Z + 2) ^ cN := hY.trans (by gcongr; linarith)
     have v3 : (D : ℝ) ≤ (X + Z + 2) ^ cN := (Nat.cast_le.2 IdealBindTheory).trans v2
     have gLePow : (D₁ : ℝ) ≤ ((X + Z + 2) ^ cN + 2) ^ c1 := le_trans (by exact_mod_cast hTgt_13) v1
-    have argumentInProof_181 : (1 + Z + 2) ^ countableAlgebraicNumbers g₀ ≤ (1 + (X + Z) + 2) ^ c1 :=
+    have argumentInProof_181 : (1 + Z + 2) ^ argumentInProof_456 g₀ ≤ (1 + (X + Z) + 2) ^ c1 :=
       (pow_le_pow_right₀ (by linarith) (show _ ≤ c1 by omega)).trans (by gcongr; linarith)
     push_cast
     refine (pow_le_pow_right₀ (le_add_of_nonneg_of_le (by positivity) one_le_two) (show _ ≤ c1 by omega)).trans ?_

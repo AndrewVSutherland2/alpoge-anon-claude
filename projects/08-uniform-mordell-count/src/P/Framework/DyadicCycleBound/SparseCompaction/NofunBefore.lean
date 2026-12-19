@@ -59,7 +59,7 @@ lemma aIdentity_71 (h : equivPerm_21 E valuationLtIsAlgebraic A B a = some s) (h
   induction valuationLtIsAlgebraic generalizing A B with
   | nil => exact absurd h nofun
   | cons g valuationLtIsAlgebraic ih =>
-    have detEqUniv : ∀ {a a'}, hitImpl E g A B a → ¬ hitImpl E g A B a' → equivPerm_21 E (g :: valuationLtIsAlgebraic) A B a = some s →
+    have argumentInProof_459 : ∀ {a a'}, hitImpl E g A B a → ¬ hitImpl E g A B a' → equivPerm_21 E (g :: valuationLtIsAlgebraic) A B a = some s →
         equivPerm_21 E (g :: valuationLtIsAlgebraic) A B a' ≠ some s := fun c c' h h' => by
       obtain rfl := Option.some.inj ((equivPermIdentity_13 c).symm.trans h)
       exact (equivPermIff_2.1 (nilAbsurdEq ((equivPermIdentity_11 c').symm.trans h')).2.1).2 (by simpa using c)
@@ -67,8 +67,8 @@ lemma aIdentity_71 (h : equivPerm_21 E valuationLtIsAlgebraic A B a = some s) (h
     · rw [equivPermIdentity_13 c] at h
       rw [equivPermIdentity_13 c', ← h] at h'
       exact (g.injective (Option.some.inj h')).symm
-    · exact absurd h' (detEqUniv c c' h)
-    · exact absurd h (detEqUniv c' c h')
+    · exact absurd h' (argumentInProof_459 c c' h)
+    · exact absurd h (argumentInProof_459 c' c h')
     · exact ih ((equivPermIdentity_11 c).symm.trans h) ((equivPermIdentity_11 c').symm.trans h')
 
 lemma sDistinct_5 (ha : A a = 1) (hs : B s = 1) (e : E a s) (h : equivPerm_21 E valuationLtIsAlgebraic A B a = none)
@@ -139,24 +139,24 @@ lemma submoduleGtEquivPerm (valuationLtIsAlgebraic : List (Equiv.Perm J)) : ∀ 
     · simp [equivPerm_21, existsMatrixFull]
   | cons g valuationLtIsAlgebraic ih =>
     intro ι A B m f f' u o hA hB hm hf hf' hu ho
-    have toLexIdentity : ∀ {φ : (ι → F) → F}, CompCondition φ →
+    have argumentInProof_514 : ∀ {φ : (ι → F) → F}, CompCondition φ →
         CompCondition fun x : (ι ⊕ J) ⊕ (J ⊕ J) ⊕ J ⊕ J × Kv → F => φ fun i => x (.inl (.inl i)) :=
       fun h => h.supportEqAlgebraMap fun i => Sum.inl (Sum.inl i)
     have hh : ∀ a, CompCondition fun x : (ι ⊕ J) ⊕ (J ⊕ J) ⊕ J ⊕ J × Kv → F => x (.inl (.inr a)) := fun _ => .existsArithmeticAbelianHeights _
     have hSupportMembership := ih (ι := (ι ⊕ J) ⊕ (J ⊕ J) ⊕ J ⊕ J × Kv) (A := fun x a => x (.inr (.inl (.inl a))))
       (B := fun x s => x (.inr (.inl (.inr s)))) (m := fun x a => x (.inr (.inr (.inl a))))
       (o := fun x s v => x (.inr (.inr (.inr (s, v))))) (fun _ => .existsArithmeticAbelianHeights _) (fun _ => .existsArithmeticAbelianHeights _) (fun _ => .existsArithmeticAbelianHeights _)
-      (fun a t => toLexIdentity (hf a t)) (fun s t => toLexIdentity (hf' s t)) (fun a v => toLexIdentity (hu a v)) fun _ _ => .existsArithmeticAbelianHeights _
+      (fun a t => argumentInProof_514 (hf a t)) (fun s t => argumentInProof_514 (hf' s t)) (fun a v => argumentInProof_514 (hu a v)) fun _ _ => .existsArithmeticAbelianHeights _
     have update := submoduleGtElim_6 (s := 128) (G := fun x : ι ⊕ J → F => Sum.elim
       (Sum.elim (fun a => A (fun i => x (.inl i)) a + x (.inr a)) fun s =>
         B (fun i => x (.inl i)) s + x (.inr (g.symm s)))
       (Sum.elim (fun a => m (fun i => x (.inl i)) a + x (.inr a)) fun p =>
         o (fun i => x (.inl i)) p.1 p.2 + x (.inr (g.symm p.1)) * u (fun i => x (.inl i)) (g.symm p.1) p.2)) (by
         rintro ((a | s) | a | ⟨s, v⟩)
-        · exact submoduleInProof_27 (submoduleGt_2 (.existsArithmeticAbelianHeights _) (toLexIdentity (hA a)) (hh a) fun w c h => w = c + h) (by omega)
-        · exact submoduleInProof_27 (submoduleGt_2 (.existsArithmeticAbelianHeights _) (toLexIdentity (hB s)) (hh (g.symm s)) fun w c h => w = c + h) (by omega)
-        · exact submoduleInProof_27 (submoduleGt_2 (.existsArithmeticAbelianHeights _) (toLexIdentity (hm a)) (hh a) fun w c h => w = c + h) (by omega)
-        · exact submoduleGt_10 (.existsArithmeticAbelianHeights _) (toLexIdentity (ho s v)) (hh (g.symm s)) (toLexIdentity (hu (g.symm s) v)) fun w c h y => w = c + h * y) hSupportMembership
+        · exact submoduleInProof_27 (submoduleGt_2 (.existsArithmeticAbelianHeights _) (argumentInProof_514 (hA a)) (hh a) fun w c h => w = c + h) (by omega)
+        · exact submoduleInProof_27 (submoduleGt_2 (.existsArithmeticAbelianHeights _) (argumentInProof_514 (hB s)) (hh (g.symm s)) fun w c h => w = c + h) (by omega)
+        · exact submoduleInProof_27 (submoduleGt_2 (.existsArithmeticAbelianHeights _) (argumentInProof_514 (hm a)) (hh a) fun w c h => w = c + h) (by omega)
+        · exact submoduleGt_10 (.existsArithmeticAbelianHeights _) (argumentInProof_514 (ho s v)) (hh (g.symm s)) (argumentInProof_514 (hu (g.symm s) v)) fun w c h y => w = c + h * y) hSupportMembership
     have round := submoduleGtElim_6 (G := fun x a => adjoinEqTop (hitImpl (fun a s => ∀ t, f x a t = f' x s t) g (A x) (B x) a))
       (fun a => submoduleInProof_40 (submoduleGt_83 univ (.existsArithmeticAbelianHeights (.inr a)) ((hA a).supportEqAlgebraMap .inl) ((hB (g a)).supportEqAlgebraMap .inl)
         (fun t => (hf a t).supportEqAlgebraMap .inl) fun t => (hf' (g a) t).supportEqAlgebraMap .inl) fun x => by simp [hitImpl]) update

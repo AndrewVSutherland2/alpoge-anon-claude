@@ -89,7 +89,7 @@ private theorem isRatIdentity {A : ArithmeticGaussianGeometry} {d : ArakelovDegr
       ((k : ℝ≥0)⁻¹ • E.ringHomBound (atTopElim (0, 1))).firstMoment = μ := by
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
   have ne : atTopElim (0, 1) ≠ 0 := onePointInfty_2.1
-  have dEqAdd : (E.sumR : ℝ) = k * R₀ := by
+  have argumentInProof_457 : (E.sumR : ℝ) = k * R₀ := by
     simp [BinaryForms.Data.sumR, hR]
   have fib := E.stepIdentityUnusedVariablesEq onePointInfty_2
   have mean : ((k : ℝ≥0)⁻¹ • E.ringHomBound (atTopElim (0, 1))).firstMoment = μ := by
@@ -101,7 +101,7 @@ private theorem isRatIdentity {A : ArithmeticGaussianGeometry} {d : ArakelovDegr
     have := (InjInjectivePadicValNatData.leBotIffLtCeil (E.onePointInfty ne)).smul (k : ℝ≥0)⁻¹
     rw [fib] at this
     convert this using 1
-    rw [dEqAdd]
+    rw [argumentInProof_457]
     push_cast
     field_simp
   have fin := (ArithmeticGaussianGeometry.imageSubset E.toData E.fin (atTopElim (0, 1))).smul (k : ℝ≥0)⁻¹
@@ -112,7 +112,7 @@ private theorem isRatIdentity {A : ArithmeticGaussianGeometry} {d : ArakelovDegr
     simpa using d.natAbsEqMul_2 (k : ℝ≥0)⁻¹ 0 (E.ringHomBound (atTopElim (0, 1)))
   have hsum : ∑ a, d.D (E.z a) ≤ k * B := by
     simpa using Finset.sum_le_card_nsmul Finset.univ _ B fun a _ => hD a
-  rw [ht0Impl, dEqAdd] at h₁
+  rw [ht0Impl, argumentInProof_457] at h₁
   rw [hs, inv_mul_le_iff₀ hk']
   nlinarith
 

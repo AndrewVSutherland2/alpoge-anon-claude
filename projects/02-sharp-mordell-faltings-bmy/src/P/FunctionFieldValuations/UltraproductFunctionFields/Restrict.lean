@@ -154,7 +154,7 @@ theorem locGen (_h : ValuationData_6) : CharZeroPointCondition_10 := by
     fun u f g f' a b i j => mvPolynomialGtBit φ hl h₀ n₀ (hα₀ i) (hβ₀ j)⟩, rfl, fun z O hO => ?_⟩
   have spanInProof_21 : ∀ f, f ∈ localRing z ↔ f ∈ O := fun f => by rw [← hO]; rfl
   obtain ⟨κ, mvPolynomialInProof, hκ, h₁, f, hf, e, he, h₂⟩ := hl.2.2 z
-  obtain ⟨a, ha, measureInProof_2, arithmeticActionDistBound⟩ := restrictImpl φ hO (E (φ.i z)).1
+  obtain ⟨a, ha, argumentInProof_487, arithmeticActionDistBound⟩ := restrictImpl φ hO (E (φ.i z)).1
   have sp : comapAlgebraMap φ.q ⤳ φ.i z := gen ▸ (genericPoint_specializes z).map φ.i.continuous
   have isUnitComap : IsUnitAt (comapAlgebraMap φ.q) (Φ.f (φ.i z) / Φ.f (comapAlgebraMap φ.q)) := ((co (φ.i z)).filter_mono sp).self_of_nhds
   have a0 : a ≠ 0 := left_ne_zero_of_mul ((evalIff_8 (mul ha (fderivIdentity h₀ n₀))).2 (div_eq_mul_inv (G := Φ.K) _ _ ▸ isUnitComap))
@@ -165,7 +165,7 @@ theorem locGen (_h : ValuationData_6) : CharZeroPointCondition_10 := by
   have eg : g / Φ.f (φ.i z) * Φ.f (φ.i z) = g := div_mul_cancel₀ _ ((evalIff_8 ha).1 a0).1
   have matrixVandermondeEq : Value φ.q g (w * a) := eg ▸ mul hw ha
   have expInProof_15 : O.valuation (w * a) = O.valuation a := by rw [map_mul, w1Impl, one_mul]
-  refine ⟨κ * l, w * a, mul_mem toSubmoduleInProof_3 measureInProof_2, size φ hO h₀ n₀ hκ mvPolynomialInProof ha a0 hα₀ hi₀ hβ₀
+  refine ⟨κ * l, w * a, mul_mem toSubmoduleInProof_3 argumentInProof_487, size φ hO h₀ n₀ hκ mvPolynomialInProof ha a0 hα₀ hi₀ hβ₀
     (div_ne_zero (mul_ne_zero mvPolynomialInProof hl.1) (mul_ne_zero argumentInProof_399 a0)) (by rw [map_div₀, map_div₀, expInProof_15]), fun f hf => ?_,
     ⟨f, (spanInProof_21 f).1 hf, by rw [h₂, map_mul, (valuationIffCoeff hO).1 he, one_mul]⟩, fun lt => ?_, ?_⟩
   · obtain ⟨e, m, h⟩ := h₁ f ((spanInProof_21 f).2 hf)
@@ -179,6 +179,6 @@ theorem locGen (_h : ValuationData_6) : CharZeroPointCondition_10 := by
       rw [hl.2.1 g _ _ _ ?_ matrixVandermondeEq (mul (mul v₁ v₂) hκ), mul_assoc, map_mul, map_mul, x₁.2 u₁, x₂.2 lamSubmodule, one_mul, one_mul]
       rw [NodalFamily.SubgroupEquivBoxPminData] at s ⊢
       rw [s, mul_assoc (e₁ * e₂), div_mul_cancel₀ _ (locInProof_2.restrictInProof_4 Φ.toNodalFamily _).1]
-  · rw [expInProof_15, ((O.valuation_le_one_iff _).2 measureInProof_2).lt_iff_ne, Ne, arithmeticActionDistBound, (E _).2, not_not]
+  · rw [expInProof_15, ((O.valuation_le_one_iff _).2 argumentInProof_487).lt_iff_ne, Ne, arithmeticActionDistBound, (E _).2, not_not]
 
 end Arithmetic.FunctionFieldValuations.SubringMapsCondition

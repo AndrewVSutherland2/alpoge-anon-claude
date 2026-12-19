@@ -110,7 +110,7 @@ theorem coreIffValuation (cm : FiniteDimensionalStarCondition E) (ρ : MatrixMvP
     fun i j => by rw [lie, lie, t.relIndexIdentity, map_smul, ← Int.cast_neg, Int.cast_smul_eq_zsmul], fun i j d => by rw [lie, t.efImpl i j d, map_zero]⟩
   obtain ⟨l, analyticAtInProof, v, v0, q⟩ := pderivGt.wt (V := Fin k → ℂ) t.two ne ⟨0, P.aevalIff_3.2⟩ fun q =>
     ne _ (ext_of_mulVec_single fun i => (LinearMap.congr_fun q _).trans (zero_mulVec _).symm)
-  have mapDomainEqDegree : ∀ σ, KeepKeepData A l (P.μ σ) := fun σ => by
+  have argumentInProof_483 : ∀ σ, KeepKeepData A l (P.μ σ) := fun σ => by
     have a : ∀ i, ⁅(2 * I) • ρ (S σ.symm (-I • comapIdentity J)), ρ (P.e i)⁆ = (P.μ σ i * (2 * I)) • ρ (P.e i) ∧
         ⁅(2 * I) • ρ (S σ.symm (-I • comapIdentity J)), ρ (P.f i)⁆ = -(P.μ σ i * (2 * I)) • ρ (P.f i) := fun i => by
       rw [smul_lie, smul_lie, lie, lie, (castGtDistinct P cm σ i).1, (castGtDistinct P cm σ i).2, map_smul ρ, map_smul ρ]
@@ -126,6 +126,6 @@ theorem coreIffValuation (cm : FiniteDimensionalStarCondition E) (ρ : MatrixMvP
       beta_reduce
       rw [smul_smul, mul_sub, mul_div_cancel₀ _ z, mul_comm]
     exact fun m m' o o' => e _ _ (k m' o') _ (k m o) _ (by rw [sub_dotProduct, Int.cast_sub]; ring)
-  exact ⟨l, ⟨analyticAtInProof, conNeIff P.aevalIff_3.1 u (mapDomainEqDegree σ)⟩, Set.forall_mem_range.2 mapDomainEqDegree⟩
+  exact ⟨l, ⟨analyticAtInProof, conNeIff P.aevalIff_3.1 u (argumentInProof_483 σ)⟩, Set.forall_mem_range.2 argumentInProof_483⟩
 
 end PureShimura.LT.A.K

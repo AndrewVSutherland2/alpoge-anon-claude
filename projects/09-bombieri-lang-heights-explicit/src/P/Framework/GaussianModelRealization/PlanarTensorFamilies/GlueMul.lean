@@ -13,12 +13,12 @@ variable {A B ι : Type} [Fintype ι] {c : ι → PlanarTensorFamily A} {e : Pla
 theorem locInProof_47 (n : ∀ i, (∀ l, (c i).X l) → ∀ l, e.X l)
     (hT : ∀ ω x, e.T ω x = ∑ y, aevalIdentity_3 (x = n ω.1 y) * (c ω.1).T ω.2 y) (hw : ∀ i y, e.totalWeight (n i y) ≤ (c i).totalWeight y)
     (g : (Σ i, (c i).L) → e.L) (hd : ∀ q, e.d (g q) = (c q.1).d q.2) (r : ∀ q, (c q.1).X q.2 → e.X (g q))
-    (hr : ∀ i y l, n i y (g ⟨i, l⟩) = r ⟨i, l⟩ (y l)) (fromBlocksIdentity : ∀ l, ι → e.X l)
-    (hbl : ∀ l, e.d l = 0 ∨ ∀ i j, fromBlocksIdentity l i = fromBlocksIdentity l j) (hn : ∀ i y l, (∀ l', g ⟨i, l'⟩ ≠ l) → n i y l = fromBlocksIdentity l i) :
+    (hr : ∀ i y l, n i y (g ⟨i, l⟩) = r ⟨i, l⟩ (y l)) (argumentInProof_473 : ∀ l, ι → e.X l)
+    (hbl : ∀ l, e.d l = 0 ∨ ∀ i j, argumentInProof_473 l i = argumentInProof_473 l j) (hn : ∀ i y l, (∀ l', g ⟨i, l'⟩ ≠ l) → n i y l = argumentInProof_473 l i) :
     e.Loc (glue c) := by
   refine Loc.locInProof_28 n hT hw (J := (Σ i, (c i).L) ⊕ e.L) (Sum.elim (fun q => e.d (g q)) e.d)
     (Sum.elim (fun q x x' => ∀ v, x' (some q) = some v → x (g q) = r q v)
-      fun l x x' => (∀ q, g q = l → x' (some q) = none) → x l = fromBlocksIdentity l (x' none)) ?_
+      fun l x x' => (∀ q, g q = l → x' (some q) = none) → x l = argumentInProof_473 l (x' none)) ?_
     fun i y x => ⟨fun h => funext fun l => ?_, ?_⟩
   · rintro (q | l) x₁ x₂ x₁' x₂' h h'
     · exact congrArg₂ (fun (a : e.X (g q)) (o : Option _) => ∀ v, o = some v → a = r q v) (h (g q) rfl)
@@ -26,7 +26,7 @@ theorem locInProof_47 (n : ∀ i, (∀ l, (c i).X l) → ∀ l, e.X l)
     · refine congrArg₂ (· → ·) (forall_congr fun q => propext (imp_congr_right fun hq => ?_))
         (congrArg₂ (· = ·) (h l rfl) ?_)
       · rw [h' (some q) ((hd q).symm.trans (congrArg e.d hq))]
-      · exact (hbl l).elim (fun h0 => congrArg (fromBlocksIdentity l) (h' none h0.symm)) fun hb => hb _ _
+      · exact (hbl l).elim (fun h0 => congrArg (argumentInProof_473 l) (h' none h0.symm)) fun hb => hb _ _
   · by_cases hl : ∃ l', g ⟨i, l'⟩ = l
     · obtain ⟨l', rfl⟩ := hl
       exact (h (.inl ⟨i, l'⟩) _ (supIdentityIdentity_4 y l')).trans (hr i y l').symm

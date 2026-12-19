@@ -48,18 +48,18 @@ theorem powBoundInProof_565 {valuationSubringRatFunc_4 O₁ : FamIsClosedIInterD
   obtain ⟨w, hw⟩ : ∃ w, w = T.src.a.smul (subgroupZMod_5 p 0 1) toAffinePoint_50.fromBlocksIdentity := ⟨_, rfl⟩
   have hWEqLim : w = E.U.lim fun n => j.linearMapIff (valuationSubringRatFunc_4.a.smul (subgroupZMod_5 p 0 1) (Ψ n).fromBlocksIdentity) := by
     simp only [hw, hbq, E.srcEqLim _ hSrc_11, j.zModEq]
-  have mapDomainEqDegree : valuationPrimes (hyperfilter ℕ) (N := fun _ => O₁.M) fun n => j.linearMapIff (valuationSubringRatFunc_4.a.smul (subgroupZMod_5 p 0 1) (Ψ n).fromBlocksIdentity) :=
+  have argumentInProof_483 : valuationPrimes (hyperfilter ℕ) (N := fun _ => O₁.M) fun n => j.linearMapIff (valuationSubringRatFunc_4.a.smul (subgroupZMod_5 p 0 1) (Ψ n).fromBlocksIdentity) :=
     hSrc_11.valuationToNNRealCoe fun n => by rw [j.zModEq]; exact FiniteMassSubmoduleSystem.coneIdentity_3 _ _ _
   have minAnalyticAt : radius w = radius toAffinePoint_50.fromBlocksIdentity := hw ▸ PerfectRingInfiniteTheory.coneIdentityActIdentityEq_2 _ _ _
   have supportIdentity : conePairing Φ'.fromBlocksIdentity w ≤ 0 := by
     have lim := hε.mul (E.U.tendstoGtLam one hSrc_11)
     rw [zero_mul] at lim
     rw [hbl, hWEqLim]
-    refine le_of_tendsto_of_tendsto' (E.U.tendstoGtLim one argumentInProof_170 mapDomainEqDegree) lim fun n => ?_
+    refine le_of_tendsto_of_tendsto' (E.U.tendstoGtLim one argumentInProof_170 argumentInProof_483) lim fun n => ?_
     simpa only [matrixIdentity_146, coneIdentityDistEqEq_2] using indep n
   have col : radius w ^ 2 ≤ conePairing Φ'.sig w := by
     have lim := (E.U.tendstoGtLim one hSrc_8 hSrc_11).sub hε
-    have lim' := E.U.tendstoGtLim one argumentInProof_244 mapDomainEqDegree
+    have lim' := E.U.tendstoGtLim one argumentInProof_244 argumentInProof_483
     rw [sub_zero, ← hSrc_4, ← hbq, toAffinePoint_50.matrixEqPow_9, ← minAnalyticAt] at lim
     rw [← hsigImpl, ← hWEqLim] at lim'
     refine le_of_tendsto_of_tendsto' lim lim' fun n => ?_

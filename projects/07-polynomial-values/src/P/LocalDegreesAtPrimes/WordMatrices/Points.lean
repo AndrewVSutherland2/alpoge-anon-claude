@@ -56,9 +56,9 @@ theorem oneIdentity_196 : totalRank 𝔏 = 1 := by
   exact tendsto_nhds_unique (𝔘.tendstoGtAtTop_8 ⊤) (tendsto_const_nhds.congr fun _ => A.mass.symm)
 theorem subEqS (S : 𝔏) : ∃ S' : ℕ → A.M.Sub Unit, (∀ J, A.IsStepGenerated (S' J)) ∧ 𝔘.cls S' = S := by
   obtain ⟨S₀, rfl⟩ := 𝔘.surj S
-  choose S' word isOpenMemTarget using fun J : ℕ => A.dense Unit (S₀ J) (1 / ((J : ℝ) + 1)) Nat.one_div_pos_of_nat
+  choose S' word argumentInProof_479 using fun J : ℕ => A.dense Unit (S₀ J) (1 / ((J : ℝ) + 1)) Nat.one_div_pos_of_nat
   refine ⟨S', word, (RealValuedLattice.aEqB_5 (tendsto_nhds_unique (𝔘.tendstoGtStep_2 S₀ S') ?_)).symm⟩
-  exact squeeze_zero (fun _ => RealValuedLattice.valueNonneg_8 _ _) (fun J => (isOpenMemTarget J).le)
+  exact squeeze_zero (fun _ => RealValuedLattice.valueNonneg_8 _ _) (fun J => (argumentInProof_479 J).le)
     (tendsto_one_div_add_atTop_nhds_zero_nat.mono_left σ.le)
 theorem subIdentity_26 : ∃ grpOver : 𝔏 →o R.C.Sub Unit, (∀ S, R.C.IsPure (grpOver S)) ∧ (∀ S, R.C.localRank (grpOver S) = val S) ∧
     ∀ S (h : ∀ J, A.IsStepGenerated (S J)), grpOver (𝔘.cls S) = R.U (intermediateFieldGt S h) := by
@@ -97,8 +97,8 @@ private theorem placeMemClosure_2 {y : L2Filtration 𝔏} (hy : (Set.range y.ste
 theorem placeMemClosure (y : L2Filtration 𝔏) : (placeInProof_13 R 𝔘).realizeFiltration y ∈ closure (pointsImpl R) := by
   have dense : y ∈ closure {y : L2Filtration 𝔏 | (placeInProof_13 R 𝔘).realizeFiltration y ∈ closure (pointsImpl R)} :=
     Metric.mem_closure_iff.2 fun ε hε =>
-      let ⟨y', _, fin, hr, isOpenMemTarget⟩ := y.rangeStrictBound hε
-      ⟨y', placeMemClosure_2 R 𝔘 fin hr, isOpenMemTarget⟩
+      let ⟨y', _, fin, hr, argumentInProof_479⟩ := y.rangeStrictBound hε
+      ⟨y', placeMemClosure_2 R 𝔘 fin hr, argumentInProof_479⟩
   exact (isClosed_closure.preimage (placeInProof_13 R 𝔘).continuous_realizeFiltration).closure_subset dense
 def surjectiveIffValuation : GeometryPlace 𝔏 :=
   { placeInProof_13 R 𝔘 with
@@ -109,13 +109,13 @@ theorem grpOverIdentity_16 (S : ℕ → A.M.Sub Unit) (h : ∀ J, A.IsStepGenera
 private theorem clsEqTop (g : ℕ → renamingGroup MixedAlphabetIndex) : ∃ γ₀ : 𝔏 →o 𝔏,
     (∀ S, γ₀ (𝔘.cls S) = 𝔘.cls fun J => (A.act.hom (g J)).app Unit (S J)) ∧ (∀ S, val (γ₀ S) = val S) ∧
       γ₀ ⊤ = ⊤ ∧ ∀ S S', γ₀ (S ⊓ S') = γ₀ S ⊓ γ₀ S' := by
-  have logLeNatAbs : ∀ J (S : A.M.Sub Unit), val ((A.act.hom (g J)).app Unit S : A.M.Sub Unit) = val S :=
+  have argumentInProof_481 : ∀ J (S : A.M.Sub Unit), val ((A.act.hom (g J)).app Unit S : A.M.Sub Unit) = val S :=
     fun J => A.rank_act (g J) Unit
   obtain ⟨γ₀, cls, -⟩ := 𝔘.injectiveEqIsPushout 𝔘 (fun J S => (A.act.hom (g J)).app Unit S) 1
-    (.of_forall fun J => ⟨fun _ _ => (A.act.hom (g J)).mono, fun a b _ => by rw [logLeNatAbs, logLeNatAbs, one_mul]⟩)
+    (.of_forall fun J => ⟨fun _ _ => (A.act.hom (g J)).mono, fun a b _ => by rw [argumentInProof_481, argumentInProof_481, one_mul]⟩)
   refine ⟨γ₀, cls, fun S => ?_, ?_, fun S S' => ?_⟩
   · obtain ⟨S, rfl⟩ := 𝔘.surj S
-    simp only [cls, 𝔘.hClsEqTendstoGt, logLeNatAbs]
+    simp only [cls, 𝔘.hClsEqTendstoGt, argumentInProof_481]
   · rw [← 𝔘.idealInclusionEqTop, cls]
     exact congrArg 𝔘.cls (funext fun J => (A.act.hom (g J)).appEqTop)
   · obtain ⟨S, rfl⟩ := 𝔘.surj S

@@ -27,7 +27,7 @@ private theorem distLeOne_4 {n j Q : ℕ} [NeZero Q] {l θ R : ℝ≥0} {t J : �
     have : J⁻¹ ≤ 1 / 16 := by rw [inv_eq_one_div]; exact one_div_le_one_div_of_le (by norm_num) hJImpl
     calc J⁻¹ ^ 3 ≤ J⁻¹ := pow_le_of_le_one (by positivity) (this.trans (by norm_num)) (by norm_num)
       _ ≤ 1 / 16 := this
-  have isOpenMemTarget := distLeBinEntropy_2 (x := entropyFiltration W) eqvSubmodule (ENNRealIsDenseTheory.oneSmulGe submoduleInProof_68) hU hU' hpr (by linarith)
+  have argumentInProof_479 := distLeBinEntropy_2 (x := entropyFiltration W) eqvSubmodule (ENNRealIsDenseTheory.oneSmulGe submoduleInProof_68) hU hU' hpr (by linarith)
   have hp : (0 : ℝ) ≤ Real.log p := Real.log_natCast_nonneg p
   have card : Real.log (Fintype.card (ZMod (p ^ j) × ZMod Q)) ≤ 2 * J := by
     rw [Fintype.card_prod, ZMod.card, ZMod.card, Nat.cast_mul, Real.log_mul (by exact_mod_cast pow_ne_zero j (NeZero.ne p)) (by
@@ -42,7 +42,7 @@ private theorem distLeOne_4 {n j Q : ℕ} [NeZero Q] {l θ R : ℝ≥0} {t J : �
   have hl : (0 : ℝ) ≤ l := l.coe_nonneg
   have hs := Real.sqrt_nonneg (Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)
   calc (l : ℝ) * dist (entropyFiltration W U) (entropyFiltration W U') ≤ l * (4 * √(Real.binEntropy (2 * J⁻¹ ^ 3) + 2 * J⁻¹ ^ 3 * J)) := by
-        refine mul_le_mul_of_nonneg_left (isOpenMemTarget.trans ?_) hl
+        refine mul_le_mul_of_nonneg_left (argumentInProof_479.trans ?_) hl
         simp only [NNReal.coe_one, mul_zero, zero_add, mul_one]
         linarith
     _ ≤ 1 := by nlinarith

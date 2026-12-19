@@ -13,18 +13,18 @@ theorem monoDepGt_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
     PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (b.extInProof_13 g) (b.conjInProof_13 g)) (ju g)) (jt g))
     fun M M0 ⟨⟨⟨⟨c, 𝒯, hg⟩, ha⟩, ju⟩, jt⟩ r 𝔲 D g₁ r₁ V ε hV hε => by
   classical
-  have submoduleInProof_8 := b.extInProof_2 g r M c 𝒯 hg
+  have argumentInProof_510 := b.extInProof_2 g r M c 𝒯 hg
   have hs := (ha r 𝔲 D).1
   obtain ⟨c₁, _, hg₁⟩ := (b.extInProof_13 g₁).choose_spec.2 _ (b.extInProof_13 g₁).choose_spec.1 dvd_rfl
   have c0 := lt_min hg.red.1 hg₁.red.1
-  obtain ⟨Γ, hΓ⟩ := submoduleInProof_8.fin
+  obtain ⟨Γ, hΓ⟩ := argumentInProof_510.fin
   obtain ⟨⟨𝒮, s0, s1⟩, s2⟩ := b.conjInProof_11 g r M c 𝒯 hg 𝔲 D
   have := s0.fintype
   obtain ⟨N₀, auImpl⟩ := addIffSubmoduleSubmodule_2 G l D.symm g₁ r₁
   obtain ⟨B, hB⟩ : ∃ B, ∀ U (T : Pt (g₁ + g + (r₁ + r))), bMemV U T < B ∧ rNeDistBound U T < B := ⟨_ + _ + 1, fun U T =>
     ⟨Nat.lt_succ_of_le ((Submodule.finrank_le _).trans le_self_add), Nat.lt_succ_of_le ((Submodule.finrank_le _).trans le_add_self)⟩⟩
   have hEvalDistinctEqPull : ∀ γ : Γ.filter baseVarInProof, baseVarInProof γ.1 := fun γ => (Finset.mem_filter.1 γ.2).2
-  choose Z hZImpl using fun (γ : Γ.filter baseVarInProof) (Z : 𝒮) => subgroupMembership_5 G l submoduleInProof_8 Z.1 (hEvalDistinctEqPull γ)
+  choose Z hZImpl using fun (γ : Γ.filter baseVarInProof) (Z : 𝒮) => subgroupMembership_5 G l argumentInProof_510 Z.1 (hEvalDistinctEqPull γ)
   choose C hC using fun x : (Γ.filter baseVarInProof × 𝒮) × Fin B × Fin B => ballMembership_8 G l k b M0 hg (ha r 𝔲 D)
     (closedIdentity G b hg D (hEvalDistinctEqPull x.1.1) hV).1 (Z x.1.1 x.1.2) g₁ r₁ c0 hε x.2.1 x.2.2
   refine ⟨(∑ x, C x) * (1 + N₀ : ℕ) ^ ε, fun s hs' n N S submoduleMatrix h1 h2 h3 => ?_⟩

@@ -32,8 +32,8 @@ theorem depMax_3 : ComparisonConstantDiagonalCondition_2 := by
   obtain ⟨t, ht⟩ := depInProof_141 dep S hS
   have encodeBound : ∀ a, ExpAlgebraMapCondition S (Z a) (b a) → (S.X.idealMvPowerSeries S.P ≤ Z a ∧ Z a ≤ S.X.M S.P) ∧
       RealValuedLattice.rankDistance (S.existsAlgebraicIndepOnInjective t (Z a)) (S.subDep t (b a)) ≤ C * S.P.ε * S.X.analyticAtInProof S.P := fun a pa =>
-    have isOpenMemTarget := DepDepConditionCondition_5.subDepLeMax depInProof_146 depInProof_144 depInProof_143 S hS ht pa
-    ⟨isOpenMemTarget.1, isOpenMemTarget.2.trans (analyticAtBound_2 S (le_max_of_le_left (le_max_of_le_left le_rfl)))⟩
+    have argumentInProof_479 := DepDepConditionCondition_5.subDepLeMax depInProof_146 depInProof_144 depInProof_143 S hS ht pa
+    ⟨argumentInProof_479.1, argumentInProof_479.2.trans (analyticAtBound_2 S (le_max_of_le_left (le_max_of_le_left le_rfl)))⟩
   have addBound_58 : ∀ Z', S.X.idealMvPowerSeries S.P ≤ Z' → Z' ≤ S.X.M S.P →
       |rank (S.existsAlgebraicIndepOnInjective t Z') - (rank Z' - rank (S.X.idealMvPowerSeries S.P))| ≤ C * S.P.ε * S.X.analyticAtInProof S.P := fun Z' low high =>
     (depInProof_140 dep _ S hS t ht Z' low high).trans (analyticAtBound_2 S (le_max_of_le_left (le_max_right _ _)))

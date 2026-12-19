@@ -14,12 +14,12 @@ theorem updateEqCard_4 (q : Q) (f : (Q → A) → ℝ) :
   rw [← Fintype.sum_prod_type', ← inv.bijective.sum_comp, Fintype.sum_prod_type]
   simp [mul_sum]
 
-theorem sumLeCard_9 (subMembership : Q → ℕ) (P : Q → (Q → A) → ℝ) {c : ℝ} (hc : 0 ≤ c) (h0 : ∀ q z, 0 ≤ P q z)
-    (hDepPos_3 : ∀ q q' z a, q' ≠ q → subMembership q ≤ subMembership q' → P q (Function.update z q' a) = P q z)
+theorem sumLeCard_9 (argumentInProof_508 : Q → ℕ) (P : Q → (Q → A) → ℝ) {c : ℝ} (hc : 0 ≤ c) (h0 : ∀ q z, 0 ≤ P q z)
+    (hDepPos_3 : ∀ q q' z a, q' ≠ q → argumentInProof_508 q ≤ argumentInProof_508 q' → P q (Function.update z q' a) = P q z)
     (hsum : ∀ q z, ∑ a, P q (Function.update z q a) ≤ c) : ∑ z, ∏ q, P q z ≤ c ^ Fintype.card Q := by
   have key : ∀ s : Finset Q, (Fintype.card A : ℝ) ^ #s * ∑ z, ∏ q ∈ s, P q z ≤
       c ^ #s * Fintype.card (Q → A) := fun s => by
-    induction s using Finset.induction_on_max_value subMembership with
+    induction s using Finset.induction_on_max_value argumentInProof_508 with
     | empty => simp
     | insert q s hq hmax ih =>
       have step : (Fintype.card A : ℝ) * ∑ z, ∏ q' ∈ insert q s, P q' z ≤ c * ∑ z, ∏ q' ∈ s, P q' z := by

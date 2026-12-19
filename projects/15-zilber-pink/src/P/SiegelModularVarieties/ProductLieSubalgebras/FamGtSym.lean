@@ -88,7 +88,7 @@ theorem rangeMembership_16 (hValuationSubringGtPowerSeries : SequenceOfBlowupsCo
 
 theorem famGtSym (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) (hValuationSubringGtPowerSeries : SequenceOfBlowupsCondition.IdealCondition) (dbImpl : MapsToCondition) (sumBound : SequenceOfBlowupsCondition.MatrixIdealConditionCondition) (ht : KroneckerMapMatrixCondition) (k4 : SequenceOfBlowupsCondition.IntermediateFieldSubgroupEquiv) (mon : SequenceOfBlowupsCondition.SubmoduleCondition_7)
     (coreInProof_8 : SequenceOfBlowupsCondition.SubgroupLieSubalgebraCondition) (addBound_3 : LieSubmoduleCondition) (hc : MvPolynomialSubgroupMemZeroLocusData h S Γ) (cn : IsConnected S) (X : PderivGtCondition S Γ (g + g)) (ρ : Bool → Γ →* submoduleAddSubmonoid g)
-    (fromBlocksIdentity : (∀ p ∈ S, ∃ v, X.pr p.2.1 = fromBlocksSym v) ∧ ∀ γ : Γ, (X.π γ).1 = fromBlocksSubmatrix fun j => (ρ j γ).1)
+    (argumentInProof_473 : (∀ p ∈ S, ∃ v, X.pr p.2.1 = fromBlocksSym v) ∧ ∀ γ : Γ, (X.π γ).1 = fromBlocksSubmatrix fun j => (ρ j γ).1)
     (f4 : ∀ γ : Γ, CoreCondition 4 (X.π γ).1 1) : FamImpl ρ ((fun p j => sym (symSubmatrix j (X.pr p.2.1))) '' S) := by
   have hH : ∀ p ∈ S, X.pr p.2.1 ∈ submoduleInProof_11 (g + g) := fun p a => (X.analyticAtGtPolynomial p a).2
   obtain ⟨b1Impl, -, b2Impl, b⟩ := dbImpl g
@@ -96,15 +96,15 @@ theorem famGtSym (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) 
   have ijImpl : ∀ j, Function.Injective (matrixInProof_73 j : nonUnitalSubalgebra g → _) := fun j =>
     Sum.map_injective.2 ⟨fun _ _ e => (supIdentityIff.1 e).2, fun _ _ e => (supIdentityIff.1 e).2⟩
   have idealSpan : ∀ p ∈ S, (X.pr p.2.1) = fromBlocksSym fun j => symSubmatrix j (X.pr p.2.1) := fun p a => by
-    obtain ⟨v, x⟩ := fromBlocksIdentity.1 p a; simp only [x, (b v).1]
+    obtain ⟨v, x⟩ := argumentInProof_473.1 p a; simp only [x, (b v).1]
   have B := fun p a => (b _).2 fun j => b2Impl j (hH p a)
   have rangeInProof_5 : ∀ p ∈ S, ∀ j, evalFinrankIdentity (matrixInProof_73 j) (castAddNatAdd (X.pr p.2.1)) (ofRealIdentity (sym (symSubmatrix j (X.pr p.2.1)))) := fun p a j =>
     ((congrArg castAddNatAdd (idealSpan p a)).trans (B p a).2.1).symm ▸ matrixInProof_569 (fun j => castAddNatAdd (symSubmatrix j (X.pr p.2.1))) j
-  have hMatrixIdentity_67 : ∀ (γ : Γ) j, evalFinrankIdentity (matrixInProof_73 j) (X.π γ).1 (ρ j γ).1 := fun γ j => (fromBlocksIdentity.2 γ).symm ▸ matrixInProof_569 _ j
+  have hMatrixIdentity_67 : ∀ (γ : Γ) j, evalFinrankIdentity (matrixInProof_73 j) (X.π γ).1 (ρ j γ).1 := fun γ j => (argumentInProof_473.2 γ).symm ▸ matrixInProof_569 _ j
   have bi : ∀ (γ : Γ) j, evalFinrankIdentity (matrixInProof_73 j) ((X.π γ)⁻¹).1 ((ρ j γ)⁻¹).1 := fun γ j => by
     rw [← map_inv, ← map_inv]; exact hMatrixIdentity_67 γ⁻¹ j
   have hAckBound : ∀ (γ : Γ) j, evalFinrankIdentity (matrixInProof_73 j) (castMatrix ℝ (X.π γ)) (castMatrix ℝ (ρ j γ)) := fun γ j => by
-    rw [castMatrix, fromBlocksIdentity.2 γ, matrixMapApplyGt Int.cast Int.cast_zero]; exact matrixInProof_569 _ j
+    rw [castMatrix, argumentInProof_473.2 γ, matrixMapApplyGt Int.cast Int.cast_zero]; exact matrixInProof_569 _ j
   have bAImpl : ∀ (γ : Γ) j Z, (castMatrixMatrix ℝ (X.π γ) Z).submatrix (matrixInProof_73 j) (matrixInProof_73 j) = castMatrixMatrix ℝ (ρ j γ) (Z.submatrix (matrixInProof_73 j) (matrixInProof_73 j)) := fun γ j Z => by
     rw [castMatrixMatrix, castMatrixMatrix, ← map_inv, ← map_inv, ← (hAckBound γ j).submatrixIdentity (ijImpl j), ← (hAckBound γ⁻¹ j).r (ijImpl j)]
   have b1Impl : ∀ j, evalFinrankIdentity (matrixInProof_73 j) (1 : matrixSymplecticGroup (g + g) ℝ) 1 := fun j => (ofLinearMapToFun g ℝ).map_one ▸ matrixInProof_569 1 j
@@ -112,7 +112,7 @@ theorem famGtSym (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition) 
   · rintro _ ⟨p, a, rfl⟩ j; exact b2Impl j (hH p a)
   · rintro γ _ ⟨p, a, rfl⟩
     refine ⟨_, hc.intermediateFieldAlgebraicNumbers γ γ.2 p a, funext fun j => Eq.trans (congrArg sym ?_) (arithmeticActionEqSym j2Impl _ (b2Impl j (hH p a))).symm⟩
-    exact (congrArg (symSubmatrix j) ((X.zMod_5 γ p a).trans ((congrArg _ (idealSpan p a)).trans ((B p a).2.2.1 _ _ (fromBlocksIdentity.2 γ))))).trans ((b _).1 j)
+    exact (congrArg (symSubmatrix j) ((X.zMod_5 γ p a).trans ((congrArg _ (idealSpan p a)).trans ((B p a).2.2.1 _ _ (argumentInProof_473.2 γ))))).trans ((b _).1 j)
   · simp only [← hπ]
     exact ((submoduleInProof_100 g).continuous_of_finiteDimensional.comp (π j).continuous).comp_continuousOn fun p a =>
       (ContinuousAt.comp (f := fun p : inrIdentitySubmodule G d e => p.2.1) (X.analyticAtGtPolynomial p a).1.continuousAt (by fun_prop)).continuousWithinAt

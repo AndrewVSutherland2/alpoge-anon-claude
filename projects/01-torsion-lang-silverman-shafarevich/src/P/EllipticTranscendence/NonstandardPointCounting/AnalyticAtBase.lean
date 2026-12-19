@@ -68,9 +68,9 @@ def TendstoFilterCondition_5 : Prop :=
 def TendstoFilterCondition_11 : Prop :=
   ∀ (α : Type) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ (S : ArgCarrier α) (η : ℝ), 0 < η →
     (∀ᶠ m in filterInProof_5, T m ^ η ≤ ((S m).card : ℝ)) →
-    ∀ evalEqFderiv : ℕ → Finset (Finset α),
-      (∀ᶠ m in filterInProof_5, ((evalEqFderiv m).card : ℝ) ≤ T m ^ (η / 2) ∧ ∀ x ∈ S m, ∃ B ∈ evalEqFderiv m, x ∈ B) →
-      ∃ S' : ArgCarrier α, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ∀ᶠ m in filterInProof_5, ∃ B ∈ evalEqFderiv m, S' m ⊆ B
+    ∀ argumentInProof_463 : ℕ → Finset (Finset α),
+      (∀ᶠ m in filterInProof_5, ((argumentInProof_463 m).card : ℝ) ≤ T m ^ (η / 2) ∧ ∀ x ∈ S m, ∃ B ∈ argumentInProof_463 m, x ∈ B) →
+      ∃ S' : ArgCarrier α, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ∀ᶠ m in filterInProof_5, ∃ B ∈ argumentInProof_463 m, S' m ⊆ B
 
 theorem existsSequenceOfBlowupsContains (h : TendstoFilterCondition_5) (N ℓ : ℕ) (T : ℕ → ℝ) (hT : Tendsto T filterInProof_5 atTop) (S : SequenceOfBlowups_2 N ℓ)
     (ι : Type) [Fintype ι] (F : ι → SequenceOfBlowups_2 N ℓ) (hS : PolynomiallyLarge T S)
@@ -80,10 +80,10 @@ theorem existsSequenceOfBlowupsContains (h : TendstoFilterCondition_5) (N ℓ : 
 
 theorem containsSpecialLinearMembership (h : TendstoFilterCondition_11) (N ℓ : ℕ) (T : ℕ → ℝ) (hT : Tendsto T filterInProof_5 atTop) (S : SequenceOfBlowups_2 N ℓ)
     (η : ℝ) (hη : 0 < η) (hS : ∀ᶠ m in filterInProof_5, T m ^ η ≤ ((S m).card : ℝ))
-    (evalEqFderiv : ℕ → Finset (Finset (X N ℓ)))
-    (hc : ∀ᶠ m in filterInProof_5, ((evalEqFderiv m).card : ℝ) ≤ T m ^ (η / 2) ∧ ∀ x ∈ S m, ∃ B ∈ evalEqFderiv m, x ∈ B) :
-    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ∀ᶠ m in filterInProof_5, ∃ B ∈ evalEqFderiv m, S' m ⊆ B :=
-  h (X N ℓ) T hT S η hη hS evalEqFderiv hc
+    (argumentInProof_463 : ℕ → Finset (Finset (X N ℓ)))
+    (hc : ∀ᶠ m in filterInProof_5, ((argumentInProof_463 m).card : ℝ) ≤ T m ^ (η / 2) ∧ ∀ x ∈ S m, ∃ B ∈ argumentInProof_463 m, x ∈ B) :
+    ∃ S' : SequenceOfBlowups_2 N ℓ, ArgCondition_2 S' S ∧ PolynomiallyLarge T S' ∧ ∀ᶠ m in filterInProof_5, ∃ B ∈ argumentInProof_463 m, S' m ⊆ B :=
+  h (X N ℓ) T hT S η hη hS argumentInProof_463 hc
 
 def TendstoFilterCondition_10 : Prop :=
   ∀ (N ℓ : ℕ) (T : ℕ → ℝ), Tendsto T filterInProof_5 atTop → ∀ (S : SequenceOfBlowups_2 N ℓ) (π : IdealIndRenameBindData ℓ) (Q : π.W N → Prop),

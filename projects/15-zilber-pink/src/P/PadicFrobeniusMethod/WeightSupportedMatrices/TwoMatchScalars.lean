@@ -120,7 +120,7 @@ theorem EvalDistinctExpSymCondition.ackMembership (c : EvalDistinctExpSymConditi
     match_scalars <;> grind
   generalize x H i a * x H j b = P at *
   generalize x H j (b * u⁻¹.1) * H.finrankEqSubmodule ν u * x H i (a * u⁻¹.1) = Q at *
-  have totalDegreeIffEval : ∀ {v}, P *ᵥ v = Q *ᵥ v → P *ᵥ ad H.L R (Pi.single j 1) *ᵥ v = Q *ᵥ ad H.L R (Pi.single j 1) *ᵥ v := fun h => by rw [p1.colIdentity, p2.colIdentity, fj, h]
+  have argumentInProof_518 : ∀ {v}, P *ᵥ v = Q *ᵥ v → P *ᵥ ad H.L R (Pi.single j 1) *ᵥ v = Q *ᵥ ad H.L R (Pi.single j 1) *ᵥ v := fun h => by rw [p1.colIdentity, p2.colIdentity, fj, h]
   have cn : ∀ {t : R} {v}, IsUnit t → P *ᵥ t • v = Q *ᵥ t • v → P *ᵥ v = Q *ᵥ v := fun f h =>
     f.smul_left_cancel.1 (by rwa [mulVec_smul, mulVec_smul] at h)
   have t2 := fun v (h : v ∈ submoduleInProof_3 H R ν 2) => top 2 le_rfl h (z (singleMemSubmodule_5 h c.two) (by omega))
@@ -129,13 +129,13 @@ theorem EvalDistinctExpSymCondition.ackMembership (c : EvalDistinctExpSymConditi
     have h2 := singleMemSubmodule_5 h c.two
     have := top 0 zero_le_two (sub_mem (Submodule.smul_mem _ (2 * μ) h) (singleMemSubmodule_5 h2 j2Impl)) (by
       rw [mulVec_sub, colIdentity h2, z (singleMemSubmodule_5 h2 c.two) (by omega), mulVec_smul]; simp)
-    rw [mulVec_sub, mulVec_sub, totalDegreeIffEval (t2 _ h2), sub_left_inj] at this
+    rw [mulVec_sub, mulVec_sub, argumentInProof_518 (t2 _ h2), sub_left_inj] at this
     exact cn (γ.two.mul mu) this
   have matrixInProof_26 : ∀ {k v}, v ∈ submoduleInProof_3 H R ν k → k < 0 → IsUnit ((k : R) * μ) → P *ᵥ ad H.L R (Pi.single i 1) *ᵥ v = Q *ᵥ ad H.L R (Pi.single i 1) *ᵥ v → P *ᵥ v = Q *ᵥ v :=
     fun h f g t => cn g (by
       have := colIdentity h
       rw [z (singleMemSubmodule_5 h j2Impl) (by omega), mulVec_zero, eq_comm, add_eq_zero_iff_neg_eq] at this
-      rw [← this, mulVec_neg, mulVec_neg, totalDegreeIffEval t])
+      rw [← this, mulVec_neg, mulVec_neg, argumentInProof_518 t])
   refine Matrix.ext_of_mulVec_single fun s => ?_
   have h := sg s
   obtain ⟨l1, l2Impl⟩ := c.valuationLePow s

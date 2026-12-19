@@ -111,9 +111,9 @@ theorem submoduleInProof_22.transitionMapImpl (p : submoduleInProof_22 e c o) (l
       End.mul_apply, End.mul_apply, p.polynomialEqMvPolynomial, one a List.mem_cons_self, one_smul, p.coeffEqF _ (List.forall_mem_map.2 h), map_zero, sub_zero]
     exact ih finrankEqSubmodule fun b k => one b (List.mem_cons_of_mem _ k)
 
-theorem submoduleInProof_22.toPIdentity (p : submoduleInProof_22 e c o) {T : V} (eT : ∀ x, e x T = 0) (L : List (Dual ℂ W)) (totalDegreeIffEval : (L.map c).reverse.prod T = o)
+theorem submoduleInProof_22.toPIdentity (p : submoduleInProof_22 e c o) {T : V} (eT : ∀ x, e x T = 0) (L : List (Dual ℂ W)) (argumentInProof_518 : (L.map c).reverse.prod T = o)
     (μ : V →ₗ[ℂ] ℂ) (m1 : μ T = 0) (prodEqMul : ∀ d u, μ (c d u) = 0) (u : V) : μ u = 0 := by
-  obtain ⟨S, hT, hc, aevalEqZero⟩ : ∃ S : Submodule ℂ V, T ∈ S ∧ (∀ d, ∀ u ∈ S, c d u ∈ S) ∧
+  obtain ⟨S, hT, hc, argumentInProof_447⟩ : ∃ S : Submodule ℂ V, T ∈ S ∧ (∀ d, ∀ u ∈ S, c d u ∈ S) ∧
       ∀ S' : Submodule ℂ V, T ∈ S' → (∀ d, ∀ u ∈ S', c d u ∈ S') → S ≤ S' :=
     ⟨sInf {S | T ∈ S ∧ ∀ d, ∀ u ∈ S, c d u ∈ S}, Submodule.mem_sInf.2 fun _ h => h.1,
       fun d u m => Submodule.mem_sInf.2 fun S h => h.2 d u (Submodule.mem_sInf.1 m S h), fun _ a b => sInf_le ⟨a, b⟩⟩
@@ -124,15 +124,15 @@ theorem submoduleInProof_22.toPIdentity (p : submoduleInProof_22 e c o) {T : V} 
       intro u m
       rw [List.map_cons, List.reverse_cons, List.prod_append, List.prod_singleton, End.mul_apply]
       exact ih _ (hc d u m)
-  have st : ∀ x, S ≤ S ⊓ S.comap (e x) := fun x => aevalEqZero _ ⟨hT, by
+  have st : ∀ x, S ≤ S ⊓ S.comap (e x) := fun x => argumentInProof_447 _ ⟨hT, by
       change e x T ∈ S
       rw [eT]
       exact S.zero_mem⟩ fun d u m => ⟨hc d u m.1, by
       change e x (c d u) ∈ S
       rw [eq_sub_of_add_eq' (eq_sub_iff_add_eq.1 (p.polynomialEqMvPolynomial d x u))]
       exact S.sub_mem (S.smul_mem _ m.1) (hc d _ m.2)⟩
-  have top := p.cyc S (totalDegreeIffEval ▸ pr L T hT) fun x u m => (st x m).2
-  exact aevalEqZero (LinearMap.ker μ) m1 (fun d u _ => prodEqMul d u) (Submodule.eq_top_iff'.1 top u)
+  have top := p.cyc S (argumentInProof_518 ▸ pr L T hT) fun x u m => (st x m).2
+  exact argumentInProof_447 (LinearMap.ker μ) m1 (fun d u _ => prodEqMul d u) (Submodule.eq_top_iff'.1 top u)
 
 theorem submoduleInProof_22.natDegreeIdentity (p : submoduleInProof_22 e c o) (κ : W →ₗ⋆[ℂ] W) (τ : V →ₗ[ℂ] ℂ) :
     ∃ q : V →ₗ[ℂ] V →ₗ⋆[ℂ] ℂ, (∀ u, q o u = conj (τ u)) ∧ ∀ x v u, q (e x v) u = q v (e (κ x) u) := by
@@ -156,7 +156,7 @@ theorem submoduleInProof_22.conjIdentity (p : submoduleInProof_22 e c o) (κ : W
       (∀ d d' : Dual ℂ W, (∀ x, d' x = conj (d (κ x))) → ∀ v u, q v (c d u) = q (c d' v) u) ∧ (∀ v u, conj (q v u) = q u v) ∧
       q ((m.map e).prod o) ((m.map e).prod o) = 1 := by
   obtain ⟨ε, hMulLeftCancelIdentity, -⟩ := p.univ ℂ 0 (fun _ => by simp) 1
-  have totalDegreeIffEval := p.transitionMapImpl l finrankEqSubmodule one
+  have argumentInProof_518 := p.transitionMapImpl l finrankEqSubmodule one
   have eT : ∀ x, e x * ((l.map Prod.fst).map e).prod = 0 := fun x => by
     induction s1 x using Submodule.span_induction with
     | mem y k => exact prodEqZero_2 p.eeImpl _ k
@@ -169,9 +169,9 @@ theorem submoduleInProof_22.conjIdentity (p : submoduleInProof_22 e c o) (κ : W
     | zero => rw [map_zero, mul_zero]
     | add y z _ _ a b => rw [map_add, mul_add, a, b, add_zero]
     | smul a y _ b => rw [map_smul, mul_smul_comm, b, smul_zero]
-  have un := p.toPIdentity (T := ((l.map Prod.fst).map e).prod o) (fun x => by rw [← End.mul_apply, eT]; rfl) _ totalDegreeIffEval
+  have un := p.toPIdentity (T := ((l.map Prod.fst).map e).prod o) (fun x => by rw [← End.mul_apply, eT]; rfl) _ argumentInProof_518
   obtain ⟨τ, t1, t2⟩ : ∃ τ : V →ₗ[ℂ] ℂ, τ (((l.map Prod.fst).map e).prod o) = 1 ∧ ∀ d u, τ (c d u) = 0 :=
-    ⟨ε ∘ₗ ((l.map Prod.snd).map c).reverse.prod, by rw [LinearMap.comp_apply, totalDegreeIffEval, hMulLeftCancelIdentity], fun d u => by
+    ⟨ε ∘ₗ ((l.map Prod.snd).map c).reverse.prod, by rw [LinearMap.comp_apply, argumentInProof_518, hMulLeftCancelIdentity], fun d u => by
       rw [LinearMap.comp_apply, ← End.mul_apply, Dc]
       simp⟩
   rw [hl, List.map_append, List.prod_append, End.mul_apply] at un t1

@@ -73,10 +73,10 @@ theorem filterPrimesLeLam (hE : ∀ᶠ p in R.filterPrimes, IsUniformLocal fun �
 
 theorem filterIdentity_2 {y : ℕ → S.A.M.F} (adm : S.IntegralIdentityLogCondition y) (hE : ∀ᶠ p in R.filterPrimes,
     IsUniformLocal fun ω α => E p α ω) {a}
-    (isOpenMemTarget : S.CondSuccCondition (fun p => S.A.reduceFiltration p.2 (y p.1)) fun p => S.ζ p (E p) a) : ∃ x : S.X,
+    (argumentInProof_479 : S.CondSuccCondition (fun p => S.A.reduceFiltration p.2 (y p.1)) fun p => S.ζ p (E p) a) : ∃ x : S.X,
         S.InlCondition y x.1 := by
   obtain ⟨c, hc⟩ := filterPrimesLeLam (S := S) hE a
-  have close (ε : ℝ) (hε : 0 < ε) := primeLtOne (hc.and ((isLittleO_iff.1 isOpenMemTarget hε).and
+  have close (ε : ℝ) (hε : 0 < ε) := primeLtOne (hc.and ((isLittleO_iff.1 argumentInProof_479 hε).and
     ((lamStrictBound (S := S)).and (S.lamInProof_3.and hE))))
   obtain ⟨x, rep⟩ := adm.idealBound_2 ⟨c + 1, (close 1 one_pos).mono fun i ⟨P, hn, hd, _⟩ => by
     rw [← ArithmeticGaussianGeometry.resIdentity_3 P, add_mul, one_mul]

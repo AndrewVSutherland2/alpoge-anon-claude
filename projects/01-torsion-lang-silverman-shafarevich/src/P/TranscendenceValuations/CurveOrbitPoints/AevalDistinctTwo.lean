@@ -108,7 +108,7 @@ theorem aevalDistinctTwo : AevalConditionCondition_9 := fun isRelPrimeBind aeval
     rw [q]; exact ⟨(p _).2 w, (p _).1⟩
   · obtain ⟨s, hs⟩ := existsSubalgebraSubfield S f A B
     obtain ⟨c₀, inrLeValuation⟩ := inrLeValuation s
-    have residueEqZero : ∀ v, IsRelPrime (f.pull^[v] A) (f.pull^[v] B) := fun v => by
+    have argumentInProof_503 : ∀ v, IsRelPrime (f.pull^[v] A) (f.pull^[v] B) := fun v => by
       induction v with
       | zero => exact r
       | succ v ih => simp only [Function.iterate_succ_apply']; exact (isRelPrimeBind.1 _ _ f).2 _ _ ih
@@ -116,7 +116,7 @@ theorem aevalDistinctTwo : AevalConditionCondition_9 := fun isRelPrimeBind aeval
       w.2 ▸ w.1) (bMembership S hf u (fun j => (ln j).mono fun _ => And.left) (fun v j n x => eval (mvPolynomialEqAeval (S.ι n j) x.rep)
         (S.comapIffValuation_2 n (f.pull^[v] A)) = 0 ∧ eval (mvPolynomialEqAeval (S.ι n j) x.rep) (S.comapIffValuation_2 n (f.pull^[v] B)) = 0) c₀ (fun v j =>
         ((inrLeValuation _ _ _ (fun n => S.degreeOfEqMinpoly n j) (aevalLeMul j) _ (algebraMapIdentity_11 (isHomogeneousIdentity v a)) (hs v).1).1 _ (algebraMapIdentity_11 (isHomogeneousIdentity v b)) (hs v).2
-          (isRelPrimeAlgebraMap (residueEqZero v))).mono fun n w => w.imp fun T y => ⟨y.1, fun x z => y.2 x z.1 z.2⟩) (fun v j => ?_) j)
+          (isRelPrimeAlgebraMap (argumentInProof_503 v))).mono fun n w => w.imp fun T y => ⟨y.1, fun x z => y.2 x z.1 z.2⟩) (fun v j => ?_) j)
     simp only [Function.iterate_succ_apply']
     exact ((ez j _ (isHomogeneousIdentity v a)).and (ez j _ (isHomogeneousIdentity v b))).mono fun n w x => And.imp (w.1 x) (w.2 x)
   · obtain ⟨s, hs⟩ := existsSubalgebraSubfield S f H H

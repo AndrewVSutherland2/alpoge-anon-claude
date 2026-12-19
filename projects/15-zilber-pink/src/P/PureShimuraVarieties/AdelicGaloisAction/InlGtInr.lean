@@ -27,8 +27,8 @@ theorem powBoundInProof_1787 (fractionRingAlgebraMap : SubmoduleIsHomogeneousCon
     (mulVec_mulVec x _ _).trans ((congrArg (· *ᵥ x) (idealIdentityIdentity (R := ℚ) γ).2).trans (one_mulVec x))
   have s' := ((ha _ _ (submoduleEqTop (submoduleEqTop (s A (by simp)) (s B (by simp))) (s G (by simp)))).2 _ (s H (by simp))).1
   rw [← Submodule.map_sup, ← Submodule.map_sup, ← Submodule.map_inf _ (Function.LeftInverse.injective lieLeNorm)] at s'
-  obtain ⟨N, nb, totalDegreeIffEval⟩ := (ha _ _ s').1 _ (TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g o).1
-  have := TorCondition.mulVecLinInProof (((lv E 3).1 γ⁻¹).1 (inv_mem hγ)).1 totalDegreeIffEval
+  obtain ⟨N, nb, argumentInProof_518⟩ := (ha _ _ s').1 _ (TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g o).1
+  have := TorCondition.mulVecLinInProof (((lv E 3).1 γ⁻¹).1 (inv_mem hγ)).1 argumentInProof_518
   rw [← Submodule.map_comp, show (algebraMapIffMul γ⁻¹).mulVecLin ∘ₗ (algebraMapIffMul γ).mulVecLin = LinearMap.id from LinearMap.ext lieLeNorm,
     Submodule.map_id] at this
   exact ⟨N, nb.trans (hk _), this⟩
@@ -142,11 +142,11 @@ theorem leRflSubMembership (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondi
         ⟨rfl, neg_mem ht⟩
   have o := sumProd_3 (submoduleSpanInduction hColIdentityIdentity) (TorCondition.submoduleMemBot a1.1)
   rw [← e] at o
-  obtain ⟨N, nb, totalDegreeIffEval⟩ := hk _ _ _ _ _ N' (List.forall_mem_cons.2 ⟨⟨n1, submoduleMatrix, by omega, d1⟩, List.forall_mem_cons.2
+  obtain ⟨N, nb, argumentInProof_518⟩ := hk _ _ _ _ _ N' (List.forall_mem_cons.2 ⟨⟨n1, submoduleMatrix, by omega, d1⟩, List.forall_mem_cons.2
     ⟨⟨sumProd_3 (TorCondition.submoduleMemBot h) (submoduleSpanInduction a1), N', by omega, sumProd d⟩, List.forall_mem_cons.2 ⟨⟨n2Impl, N2, by omega, d2⟩,
       List.forall_mem_singleton.2 ⟨toNNRealSubmodule, onePoint_2, by omega, d3⟩⟩⟩⟩) o
-  rw [e] at totalDegreeIffEval
-  refine ⟨N, ⟨U, hColIdentityIdentity, fun x hx x' hx' => ?_, zeroLocusSubsetClosure totalDegreeIffEval⟩, nb⟩
+  rw [e] at argumentInProof_518
+  refine ⟨N, ⟨U, hColIdentityIdentity, fun x hx x' hx' => ?_, zeroLocusSubsetClosure argumentInProof_518⟩, nb⟩
   obtain ⟨u, a, u', a', e⟩ := key x hx x' hx'
   have l' : D'.subDep (matrixInProof_4 α *ᵥ y + z) ≤ (D.subDep y).map α.mulVecLin ⊔ T := sInf_le ⟨fun p hp q hq => by
       obtain ⟨_, ⟨m, hm, rfl⟩, t, ht, rfl⟩ := Submodule.mem_sup.1 hp

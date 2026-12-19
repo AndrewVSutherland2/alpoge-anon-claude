@@ -8,7 +8,7 @@ open MvPolynomial NumberField Height Module V.EffectiveForm HeightTransfer Brody
 
 variable {K G G₁ G' : ℕ → ℕ}
 
-theorem secInd (mono : MvPolynomialAlgebraicIndependent) (existsCountable : MvPolynomialCondition_7) (adj : TopologicalSpaceSpaceCondition_2) (lift : Lift K G) (mvPolynomialLeFinrank : MvPolynomialDataCondition_9 K)
+theorem secInd (mono : MvPolynomialAlgebraicIndependent) (existsCountable : MvPolynomialCondition_7) (adj : TopologicalSpaceSpaceCondition_2) (lift : Lift K G) (argumentInProof_491 : MvPolynomialDataCondition_9 K)
     (hL : Lift G G') (impArithmeticGt : MvPolynomialDataCondition_4 G) : LevelWith G' := by
   intro g M r m B e X f hd hX m₀ hm ne sec ind F _ _ y hy
   have hG := hL.1
@@ -18,7 +18,7 @@ theorem secInd (mono : MvPolynomialAlgebraicIndependent) (existsCountable : MvPo
     rcases Nat.eq_zero_or_pos X.n with n₀ | n₀
     · exact ⟨0, Nat.zero_le _, 1, 1, one_pos, one_ne_zero, fun i O _ hO => absurd (X.topIdentity_11 n₀ O hO.1) hO.2.1⟩
     have two : g + 2 ≤ K^[1] g := lift.1.addBound_4 g
-    exact cRkRange (Q := fun g X B => ∃ v ≤ K^[4] g, IsClosedIsOpenCondition X B v) lift existsCountable mvPolynomialLeFinrank
+    exact cRkRange (Q := fun g X B => ∃ v ≤ K^[4] g, IsClosedIsOpenCondition X B v) lift existsCountable argumentInProof_491
       (fun _ _ _ _ _ _ _ valuationLtIsAlgebraic _ _ _ _ ⟨v, hvImpl, h⟩ => ⟨v, hvImpl.trans (lift.1.iterate_mono le_rfl valuationLtIsAlgebraic), h⟩) g g M r B e X le_rfl
       hd hX ne n₀ ⟨_, lift.1.up (lift.1.pow_le_iterate_succ (lift.1.mul_le_iterate_succ (show X.n ≤ K^[1] g by omega) (hm.trans (by omega)))
         (lift.1.up (show X.n ≤ K^[1] g by omega) (by norm_num))) (by norm_num), mono M r m B X f n₀ m₀ sec ind⟩

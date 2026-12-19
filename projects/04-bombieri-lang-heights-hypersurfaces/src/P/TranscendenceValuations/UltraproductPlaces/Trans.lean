@@ -4522,7 +4522,7 @@ theorem detIdentityIdentity_21 [IsAlgClosed Ω] {l e : ℕ} {y : S.ι → Ω} (h
   · rw [(hr.eNNRealIdentity hc.1 S hy'.2.2.2.1 l).1, (hr.eNNRealIdentity hc.1 S hc.2.1 l).1, hy'.2.1]
   choose ζ z1Impl z2Impl using fun i => hs (b i)
   obtain rfl : r ∘ ζ = b := funext z2Impl
-  have isOpenMemTarget : ∀ {a b : S.ι → Ω}, (∀ i, b i ∈ O) → (∀ i, O.valuation (a i - b i) < 1) → (∀ i, a i ∈ O) ∧ r ∘ a = r ∘ b :=
+  have argumentInProof_479 : ∀ {a b : S.ι → Ω}, (∀ i, b i ∈ O) → (∀ i, O.valuation (a i - b i) < 1) → (∀ i, a i ∈ O) ∧ r ∘ a = r ∘ b :=
     fun {a b} hb hab => by
       have ha : ∀ i, a i ∈ O := fun i => by simpa using add_mem ((O.valuation_le_one_iff _).1 (hab i).le) (hb i)
       exact ⟨ha, funext fun i => (hr.valuationIff_9 (ha i) (hb i)).2 (hab i)⟩
@@ -4530,14 +4530,14 @@ theorem detIdentityIdentity_21 [IsAlgClosed Ω] {l e : ℕ} {y : S.ι → Ω} (h
     (fun P hP => ((hr.isMaximalIffAlgebraMap hc.1 z1Impl).2.2 P).1 ((hb.1.trans h0).ge (hI hP))) fun i =>
       (hr.valuationIff_9 ((hr.eNNRealIdentity hc.1 S z1Impl l).2 i) ((hr.eNNRealIdentity hc.1 S hc.2.1 l).2 i)).1
         (congrFun ((hr.eNNRealIdentity hc.1 S z1Impl l).1.symm.trans (hb.2.trans (hr.eNNRealIdentity hc.1 S hc.2.1 l).1)) i)
-  obtain ⟨a4Impl, ackBound_2⟩ := isOpenMemTarget z1Impl a3
+  obtain ⟨a4Impl, ackBound_2⟩ := argumentInProof_479 z1Impl a3
   have isMaximalIffAlgebraMap : ∀ {a : S.ι → Ω}, (∀ i, a i ∈ O) → r ∘ a = r ∘ ζ → OverValuationCondition O a D := fun {a} ha e => by
     have := hr.isMaximalIffAlgebraMap hc.1 ha
     rwa [e, hb.1, h0] at this
   refine Eq.trans (congrArg Set.ncard ?_) (h Ω y' O ((S.subringIffGeneralPosition_2 a1 l).2.1 (by rw [a2]; exact hg)) (isMaximalIffAlgebraMap a4Impl ackBound_2))
   refine Set.ext fun a => ⟨fun ha => ⟨ha.1.1, ha.1.2.1.trans a2.symm, fun i => ?_⟩, fun ha => ?_⟩
   · exact (hr.valuationIff_9 (ha.1.2.2.2.1 i) (a4Impl i)).1 (congrFun (ha.2.trans ackBound_2.symm) i)
-  · obtain ⟨b1Impl, b2Impl⟩ := isOpenMemTarget a4Impl ha.2.2
+  · obtain ⟨b1Impl, b2Impl⟩ := argumentInProof_479 a4Impl ha.2.2
     exact ⟨⟨ha.1, ha.2.1.trans a2, isMaximalIffAlgebraMap b1Impl (b2Impl.trans ackBound_2)⟩, b2Impl.trans ackBound_2⟩
 theorem eIdentity_31 {l e e₀ : ℕ} {y : S.ι → Ω} (hy : S.GeneralPositionImpl y) (ht : S.detIdentity_2 y = ⊤) {D} (hD : S.IsPrimeTrdegCondition D) {w : PlaceImpl k Ω}
     (hc : OverValuationCondition (valuationSubringInProof_12 w) y D) (h : S.Loc l D e) {v : PlaceImpl k (S.detIdentity_2 (S.eNNRealIdentity^[l] y))}
@@ -4552,10 +4552,10 @@ theorem eIdentity_31 {l e e₀ : ℕ} {y : S.ι → Ω} (hy : S.GeneralPositionI
   have hcvImpl : OverValuationCondition (valuationSubringInProof_12 v) (aLeCard.transitionMapImpl k (S.eNNRealIdentity^[l] y)) (S.push^[l] D) := by
     rw [← hvw]
     exact (aLeCard.comapIff (S.detIdentity_2 (S.eNNRealIdentity^[l] y)).val (aLeCard.transitionMapImpl k (S.eNNRealIdentity^[l] y)) _).2 (aLeCard.pushInProof_8 S hc l)
-  have fderivEqAdd := (aLeCard.resConditionValuationSubring v).top (aLeCard.yIdentity_7 v) hcvImpl (S.placeIffAeval ((aLeCard.evalIffIdealEq _).trans ((S.subringIffGeneralPosition_2 hy.ge l).2.2 hy)) (aLeCard.adjoinEqTop_7 (S.eNNRealIdentity^[l] y))
+  have argumentInProof_470 := (aLeCard.resConditionValuationSubring v).top (aLeCard.yIdentity_7 v) hcvImpl (S.placeIffAeval ((aLeCard.evalIffIdealEq _).trans ((S.subringIffGeneralPosition_2 hy.ge l).2.2 hy)) (aLeCard.adjoinEqTop_7 (S.eNNRealIdentity^[l] y))
     (S.pushInProof_23 hD l) hcvImpl).2
   have lw := (S.placeIffAeval hy ht hD hc).2
-  have mapDomainEqDegree := (aLeCard.resConditionValuationSubring w).top (aLeCard.yIdentity_7 w) hc lw
+  have argumentInProof_483 := (aLeCard.resConditionValuationSubring w).top (aLeCard.yIdentity_7 w) hc lw
   obtain ⟨ψ, hψ⟩ := polynomialIdentityIdentity_15 _ hl
   obtain ⟨O, hO, -⟩ := comapEqMvPolynomial (L := AlgebraicClosure Ω) (valuationSubringInProof_12 w) (Empty.elim : Empty → AlgebraicClosure Ω)
     (algebraicIndependent_empty_type_iff.2 (algebraMap Ω (AlgebraicClosure Ω)).injective)
@@ -4582,8 +4582,8 @@ theorem eIdentity_31 {l e e₀ : ℕ} {y : S.ι → Ω} (hy : S.GeneralPositionI
   have c3Impl : S.detIdentity_2 (S.eNNRealIdentity^[l] (polynomialIdentity w ∘ y)) = ψ.fieldRange := by
     rw [((aLeCard.resConditionValuationSubring w).eNNRealIdentity hc.1 S hc.2.1 l).1, show polynomialIdentity w ∘ S.eNNRealIdentity^[l] y = ψ ∘ polynomialIdentity v ∘ aLeCard.transitionMapImpl k (S.eNNRealIdentity^[l] y) from
       funext fun i => (hψ (aLeCard.transitionMapImpl k (S.eNNRealIdentity^[l] y) i)).symm, S.detIdentityIdentity_25, AlgHom.fieldRange_eq_map]
-    exact congrArg (IntermediateField.map ψ) fderivEqAdd
-  rw [← hj, aLeCard.powIdentity_249 S j, S.detIdentityIdentity_25 j, S.detIdentityIdentity_25 j, relfinrank_map_map, c3Impl, show S.detIdentity_2 (polynomialIdentity w ∘ y) = ⊤ from mapDomainEqDegree,
+    exact congrArg (IntermediateField.map ψ) argumentInProof_470
+  rw [← hj, aLeCard.powIdentity_249 S j, S.detIdentityIdentity_25 j, S.detIdentityIdentity_25 j, relfinrank_map_map, c3Impl, show S.detIdentity_2 (polynomialIdentity w ∘ y) = ⊤ from argumentInProof_483,
     relfinrank_top_right] at c1 c2
   have ofNatCond := ValuationHeightToolkit.D.comapEqMul O v (by
     rw [IsScalarTower.algebraMap_eq _ Ω (AlgebraicClosure Ω), ← ValuationSubring.comap_comap, hO, hvw]) w e₀ hl ψ hψ
@@ -7560,7 +7560,7 @@ theorem actEqX {K β : Type} [Field K] [IsAlgClosed K] (T : Set β) (hT : T.Fini
     (x : β) (hx : ∀ a, a ≠ 0 → act a x ∈ T) (a : K) (ha : a ≠ 0) : act a x = x := by
   classical
   set N := hT.toFinset.card
-  have mapsToIdentity : ∀ μ : K, μ ≠ 0 → ∀ i j, i < j → j ≤ N → act (μ ^ i) x = act (μ ^ j) x →
+  have argumentInProof_484 : ∀ μ : K, μ ≠ 0 → ∀ i j, i < j → j ≤ N → act (μ ^ i) x = act (μ ^ j) x →
       act (μ ^ N.factorial) x = x := by
     intro μ hμ i j hij hj he
     have hp : act (μ ^ (j - i)) x = x := by
@@ -7582,8 +7582,8 @@ theorem actEqX {K β : Type} [Field K] [IsAlgClosed K] (T : Set β) (hT : T.Fini
       (fun j _ => by simpa using hx _ (pow_ne_zero j hμ))
     rw [Finset.mem_range] at hi hj
     rcases lt_or_gt_of_ne hij with hlt | hlt
-    · exact mapsToIdentity μ hμ i j hlt (by omega) he
-    · exact mapsToIdentity μ hμ j i hlt (by omega) he.symm
+    · exact argumentInProof_484 μ hμ i j hlt (by omega) he
+    · exact argumentInProof_484 μ hμ j i hlt (by omega) he.symm
   obtain ⟨μ, hμ⟩ := IsAlgClosed.exists_pow_nat_eq a (Nat.factorial_pos N)
   have hμ0 : μ ≠ 0 := by
     rintro rfl

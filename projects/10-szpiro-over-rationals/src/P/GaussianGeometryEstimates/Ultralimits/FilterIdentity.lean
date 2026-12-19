@@ -59,10 +59,10 @@ theorem filterPrimesLeLam (hE : ∀ᶠ p in R.filterPrimes, IsUniformLocal fun �
   exact (div_le_iff₀ pos).1 (Real.le_sqrt_of_sq_le hp)
 
 theorem filterIdentity_2 {y : ℕ → S.A.M.F} (adm : S.IntegralIdentityLogCondition y) (hE : ∀ᶠ p in R.filterPrimes, IsUniformLocal fun ω α => E p α ω) {a}
-    (isOpenMemTarget : S.CondSuccCondition (fun p => S.A.reduceFiltration p.2 (y p.1)) fun p => S.ζ p (E p) a) : ∃ x : S.X, S.InlCondition y x.1 := by
+    (argumentInProof_479 : S.CondSuccCondition (fun p => S.A.reduceFiltration p.2 (y p.1)) fun p => S.ζ p (E p) a) : ∃ x : S.X, S.InlCondition y x.1 := by
   obtain ⟨c, hc⟩ := filterPrimesLeLam (S := S) hE a
   obtain ⟨x, rep⟩ := adm.idealBound_2 ⟨1 + c, by
-    filter_upwards [primeLtOne (hc.and (isOpenMemTarget.def one_pos))] with i ⟨P, h₁, h₂⟩
+    filter_upwards [primeLtOne (hc.and (argumentInProof_479.def one_pos))] with i ⟨P, h₁, h₂⟩
     rw [Real.norm_of_nonneg dist_nonneg, Real.norm_natCast] at h₂
     rw [← ArithmeticGaussianGeometry.resIdentity_3 P, add_mul]
     exact (dist_triangle _ _ _).trans (add_le_add h₂ h₁)⟩
@@ -75,7 +75,7 @@ theorem filterIdentity_2 {y : ℕ → S.A.M.F} (adm : S.IntegralIdentityLogCondi
     linarith
   refine ⟨A, ?_⟩
   filter_upwards [primeLtOne ((S.lamInProof_3.and hE).and
-    ((hc.and (isOpenMemTarget.def (show 0 < ε / 3 by positivity))).and (lamStrictBound (S := S))))] with i ⟨P, ⟨hζ, hu⟩, ⟨h₁, h₂⟩, h₃⟩
+    ((hc.and (argumentInProof_479.def (show 0 < ε / 3 by positivity))).and (lamStrictBound (S := S))))] with i ⟨P, ⟨hζ, hu⟩, ⟨h₁, h₂⟩, h₃⟩
   rw [Real.norm_of_nonneg dist_nonneg, Real.norm_natCast] at h₂
   have tail := distLePow_20 hζ hu a (A := A) (t := S.lam i) (by exact_mod_cast pos) (by exact_mod_cast h₃) h₁
   have move := distBound_109 (S.A.reduceFiltration P (y i)) (S.ζ (i, P) (E (i, P)) a) (A * S.lam i)

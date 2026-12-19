@@ -19,12 +19,12 @@ variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
 
 private lemma measurableCondition_24 {n : ℕ} {a b c : ℕ → ℝ → ℝ≥0} (ha : MeasurableCondition n a) (hb : MeasurableCondition n b)
     (hc : MeasurableCondition n c) : MeasurableCondition n (a + b + c) := by
-  obtain ⟨measureInProof_2, ⟨MatrixFrameConeData, hOneLePow⟩, uniformPointsSucc, matrixInProof_62⟩ := ha
-  obtain ⟨submoduleInProof_8, ⟨BbImpl, hBBound_6⟩, dbImpl, subringInProof_19⟩ := hb
+  obtain ⟨argumentInProof_487, ⟨MatrixFrameConeData, hOneLePow⟩, uniformPointsSucc, matrixInProof_62⟩ := ha
+  obtain ⟨argumentInProof_510, ⟨BbImpl, hBBound_6⟩, dbImpl, subringInProof_19⟩ := hb
   obtain ⟨matrixInProof_8, ⟨Bc, hBc⟩, supportEqUpdate, zc⟩ := hc
   refine ⟨fun m => ?_, ⟨MatrixFrameConeData + BbImpl + Bc, fun m μ => ?_⟩, fun m μ => ?_, fun m hm => ?_⟩
   · simp only [Pi.add_apply]
-    exact ((measureInProof_2 m).add (submoduleInProof_8 m)).add (matrixInProof_8 m)
+    exact ((argumentInProof_487 m).add (argumentInProof_510 m)).add (matrixInProof_8 m)
   · simp only [Pi.add_apply]
     exact add_le_add (add_le_add (hOneLePow m μ) (hBBound_6 m μ)) (hBc m μ)
   · simp only [Pi.add_apply]

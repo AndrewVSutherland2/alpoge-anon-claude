@@ -11,11 +11,11 @@ open scoped NNReal Classical
 theorem primrecSuccSmulDef : LocalCondition := by
   intro hC L Ω F _ _ _ _ _ _ t hB X b S M hM F' _ _ _ j hj
   have hV := hM.toValuationAlgebraMapInjRedData
-  have primrecSucc := fun x f => (hC.ratFunc_12 _ _ _ j x f).1
+  have argumentInProof_497 := fun x f => (hC.ratFunc_12 _ _ _ j x f).1
   have smImpl : ∀ (c : Ω) (a : F'), j.σ (c • a) = j.τ c • j.σ a := fun c a => by
     rw [Algebra.smul_def, Algebra.smul_def, map_mul, j.comm]
   have ge : ∀ (x : PlaceImpl Ω F') a, (x.injectiveIdentity_2 j).oneLeFinrank 0 (j.σ a) ↔ x.oneLeFinrank 0 a := fun x a => by
-    rw [PlaceImpl.oneLeFinrank, PlaceImpl.oneLeFinrank, primrecSucc, map_eq_zero]
+    rw [PlaceImpl.oneLeFinrank, PlaceImpl.oneLeFinrank, argumentInProof_497, map_eq_zero]
   have hO : ∀ β a, a ∈ (M.move j).idealMvPowerSeries β ↔ j.σ a ∈ M.idealMvPowerSeries β := fun β a => and_congr_left'
     ⟨fun h => (PlaceImpl.bijectivePlace j).2.forall.mpr fun x hx => (ge x a).mpr (h x hx),
       fun h x hx => (ge x a).mp (h _ hx)⟩
@@ -32,7 +32,7 @@ theorem primrecSuccSmulDef : LocalCondition := by
     exact hV.frame i
   · have := hM.slope β (j.σ a) (j.τ c) (j.τ c') (smImpl c a ▸ h) (smImpl c' a ▸ h')
     rw [← smImpl, ← smImpl, ← finsum_comp _ (PlaceImpl.bijectivePlace j)] at this
-    simp only [primrecSucc] at this
+    simp only [argumentInProof_497] at this
     exact this
   · obtain ⟨h1, h2, h3⟩ := hM.par β
     rw [← j.σ.apply_symm_apply (M.par β)] at h1 h2

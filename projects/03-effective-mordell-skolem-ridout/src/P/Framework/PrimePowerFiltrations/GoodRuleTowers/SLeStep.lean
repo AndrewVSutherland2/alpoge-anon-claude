@@ -60,7 +60,7 @@ private theorem exists_liftImpl (O : LiftingModel D η l G) {q' : PrimePowerFilt
 theorem sLeStep (sub : window η' l' ⊆ window η l) {G₁ hScIdentity q q' : PrimePowerFiltrationRule W (j + 1)} (hG₁ : IsGoodRule D η l (j + 1) G₁)
     (step : IsGoodStep D η l G G₁ q) (stepIdentity_8 : IsGoodStep D η' l' G' hScIdentity q') : Le hScIdentity G₁ := by
   obtain ⟨O, lift, -⟩ := step
-  obtain ⟨O', -, hq', isOpenMemTarget⟩ := stepIdentity_8
+  obtain ⟨O', -, hq', argumentInProof_479⟩ := stepIdentity_8
   obtain ⟨q'', hq'', le₁⟩ := exists_liftImpl h h' hG hG' le O hq'
   have factorialBound := lift.smul h hG (hiEndNNReal η' l')
   have le₂ : Le q' fun E => hiEndNNReal η' l' • G₁ E := le₁.trans hq'.isCenteredEquivariant.eqv hq''.isCenteredEquivariant factorialBound.isCenteredEquivariant.eqv
@@ -79,7 +79,7 @@ theorem sLeStep (sub : window η' l' ⊆ window η l) {G₁ hScIdentity q q' : P
   have lim : Tendsto (fun n : ℕ => l' ^ 2 / ((n + 1 : ℝ≥0) : ℝ)) atTop (𝓝 0) := by
     simpa [div_eq_mul_inv] using tendsto_one_div_add_atTop_nhds_zero_nat.const_mul (l' ^ 2)
   refine tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg)
-    (fun n => Real.le_sqrt_of_sq_le (isOpenMemTarget _ (one_le n) E hE)) ?_)
+    (fun n => Real.le_sqrt_of_sq_le (argumentInProof_479 _ (one_le n) E hE)) ?_)
   simpa using lim.sqrt
 
 end ArithmeticProofFramework.PrimePowerModules.AddEquivToEquivTheory

@@ -10,8 +10,8 @@ private theorem logNonneg_15 (F : Type) [Field F] [NumberField F] : 0 ≤ Real.l
   exact_mod_cast h
 
 theorem rootEuler : SystemLeadCondition_14 := by
-  intro evalEqFderiv maximalIdealEqLog rootInProof euler 𝒟 a b frames S Λ ε hε lead hl
-  obtain ⟨k, M, hcov⟩ := evalEqFderiv S lead hl
+  intro argumentInProof_463 maximalIdealEqLog rootInProof euler 𝒟 a b frames S Λ ε hε lead hl
+  obtain ⟨k, M, hcov⟩ := argumentInProof_463 S lead hl
   choose G hG using fun j => frames S lead (M j) ε hε
   choose subringMvPolynomial_2 hCf using hG
   obtain ⟨e, H, hH, finsuppSingle_53, hptImpl⟩ := hcov G

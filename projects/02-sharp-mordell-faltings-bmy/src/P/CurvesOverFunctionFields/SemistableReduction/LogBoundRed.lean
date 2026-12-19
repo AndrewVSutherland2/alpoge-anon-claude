@@ -10,11 +10,11 @@ open scoped NNReal Classical
 theorem logBoundRed_2 : ValuationConditionCondition_11 := by
   intro hC hP hG hOneLeMul_4 L Ω F _ _ _ _ _ _ b S V hb hV
   have cl : ∀ i (l : L), V.v i (coeffEqSupport Ω l : F) ≤ 1 := fun i l => by rw [hV.ext]; exact hb.logBound_5 l
-  have algebraicIndependentIdentity : ∀ i f, ContinuousOnPtsCondition b (V.v i) f ↔ V.v i f ≤ 1 ∧ ∀ l : L, V.red i f ≠ algebraMap L (S.K i) l := fun i f => by
+  have argumentInProof_448 : ∀ i f, ContinuousOnPtsCondition b (V.v i) f ↔ V.v i f ≤ 1 ∧ ∀ l : L, V.red i f ≠ algebraMap L (S.K i) l := fun i f => by
     rw [(hG L Ω F b hb _ f).1 (hV.ext i)]
     refine and_congr_right fun hf => forall_congr' fun l => not_congr ?_
     rw [← hV.polynomialIdentityEqZero _ _ (hV.subLeOne hf (cl i l)), hV.redIdentity hf (cl i l), hV.polynomialIdentityEqAlgebraMap, sub_eq_zero]
-  have existsIsUnitFactorial : ∀ i, ContinuousOnPtsCondition b (V.v i) (V.z i) := fun i => (algebraicIndependentIdentity i _).2 ⟨(hV.frame i).1, fun l h => by
+  have existsIsUnitFactorial : ∀ i, ContinuousOnPtsCondition b (V.v i) (V.z i) := fun i => (argumentInProof_448 i _).2 ⟨(hV.frame i).1, fun l h => by
     have := (S.X i).hD
     rw [← (hV.frame i).2, h] at this
     simp at this⟩
@@ -41,7 +41,7 @@ theorem logBoundRed_2 : ValuationConditionCondition_11 := by
     rw [e1, submoduleInProof_2 _ _ l _ hl h.le, Algebra.smul_def, β.2.valuationIdentityIdentity_7 hC.unfoldVAdd hC.ratFunc ((hb.iffMapAddEqOfLtRightAlgebraMap hl).1 h1)]
   refine ⟨ex, hV.mulIdentity_27, scale, hV.redEqZero, hV.redEqOne, fun i a => hV.redIdentity_7, fun i a a' => hV.redIdentity,
     fun i a n h => hV.redIdentity_4 h n, fun i a => hV.redIdentity_2, fun i J s a h => (hV.polynomialIdentityEqIsLocalRing s a h).1,
-    fun i J s a h => (hV.redIdentity_10 s a h).1, const, submoduleInProof_2, fun i f p p' hf h => ?_, algebraicIndependentIdentity, existsIsUnitFactorial, sl, fun β a a' ha ha' => ?_,
+    fun i J s a h => (hV.redIdentity_10 s a h).1, const, submoduleInProof_2, fun i f p p' hf h => ?_, argumentInProof_448, existsIsUnitFactorial, sl, fun β a a' ha ha' => ?_,
     fun β c hc => ?_⟩
   · have hp : ∀ n : ℕ, V.v i (f ^ n) ≤ 1 := fun n => by rw [map_pow]; exact pow_le_one₀ zero_le hf
     rw [aeval_eq_sum_range' (Nat.lt_succ_of_le (le_max_left p.natDegree p'.natDegree)),

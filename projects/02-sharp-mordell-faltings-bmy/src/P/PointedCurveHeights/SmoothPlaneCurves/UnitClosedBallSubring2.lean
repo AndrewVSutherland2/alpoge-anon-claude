@@ -138,7 +138,7 @@ theorem iffValuationMapSubLt {δ : ℕ} {Δ : MvPolynomial (Fin 3 →₀ ℕ) �
     map_zero]
 
 theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (position : IsAlgClosedIdealCondition_2) (powOneAlgebraMap : NumberFieldCondition_19) {δ : ℕ}
-    (aevalEqAlgebraMap : ∀ {O : Type} [CommRing O] [IsDomain O] [IsLocalRing O] {G₀ : SubfieldWittVectorCondition O} {X₀ : Fin 3 → O⸨X⸩},
+    (argumentInProof_446 : ∀ {O : Type} [CommRing O] [IsDomain O] [IsLocalRing O] {G₀ : SubfieldWittVectorCondition O} {X₀ : Fin 3 → O⸨X⸩},
       IsHomogeneousIsSmoothFormCondition_2 δ G₀ X₀ → ∃ D : MvPolynomialPolynomialConstBallData O (genusImpl δ), D.IsAdmissibleImpl ∧ D.IsAlgClosedCondition (fun _ : Unit => 1) ∧
         ∀ (R' : Type) [CommRing R'] [IsDomain R'] (φ : O →+* R'), (D.map φ).ring = funcGtCardIdentity fun i => (X₀ i).map φ)
     {Δ : MvPolynomial (Fin 3 →₀ ℕ) ℤ} (hδ : 3 ≤ δ) (hΔ : IsHomogeneousSupportCondition δ Δ) {F : Type} [Field F]
@@ -205,7 +205,7 @@ theorem goodReductionGenus (pointedInProof_2 : IsHomogeneousEvalCondition_3) (po
     nlinarith [apply_nonneg w (((δ + 2).factorial : ℕ) : F), apply_nonneg w (k : F)]
   obtain ⟨M, c, X₁, argumentInProof_403, argumentInProof_299⟩ := position δ (unitClosedBallSubring w) G₁ x₁ isWeightedHomogeneousExpBound (isSmoothForm_4 hΔ isWeightedHomogeneousExpBound hu)
     heval ⟨i, hunit⟩ hfac
-  obtain ⟨D, hDv, hDd, hDr⟩ := aevalEqAlgebraMap argumentInProof_299
+  obtain ⟨D, hDv, hDd, hDr⟩ := argumentInProof_446 argumentInProof_299
   obtain ⟨ρ₁, hb₁⟩ := argumentInProof_299.2.2.2.2.2
   have hbF := ((pointedInProof_2 δ (unitClosedBallSubring w) _ argumentInProof_299.1).2 _ X₁ ρ₁ hb₁).2.1 F (unitClosedBallSubring w).subtype
   let M' : GL (Fin 3) F := Matrix.GeneralLinearGroup.map (unitClosedBallSubring w).subtype M

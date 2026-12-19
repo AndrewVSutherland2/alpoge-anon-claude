@@ -183,7 +183,7 @@ theorem integralIdentityIdentity_11 {ν ν' : FieldPointAbsoluteValueStrictData 
   exact Finset.prod_congr rfl fun i _ =>
     h b _ (Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (framePreMembership U j))
 
-theorem submoduleEqZero_2 (aevalEqZero : BothOffVData L t) (ν : FieldPointAbsoluteValueStrictData L t → V → ℝ≥0) : integralIdentity_2 ν (⊥ : Submodule Ω V) = 0 := by
+theorem submoduleEqZero_2 (argumentInProof_447 : BothOffVData L t) (ν : FieldPointAbsoluteValueStrictData L t → V → ℝ≥0) : integralIdentity_2 ν (⊥ : Submodule Ω V) = 0 := by
   have h : ∀ (r : ℕ) (e : Fin r → V) (b : FieldPointAbsoluteValueStrictData L t), r = 0 → integralIdentity Ω (ν b) e = 1 := by
     rintro r e b rfl
     simp [integralIdentity]
@@ -192,7 +192,7 @@ theorem submoduleEqZero_2 (aevalEqZero : BothOffVData L t) (ν : FieldPointAbsol
         congr 1
         funext b
         rw [h _ _ b (finrank_bot Ω V), map_one]
-    _ = 0 := (aevalEqZero.product 1 one_ne_zero).2
+    _ = 0 := (argumentInProof_447.product 1 one_ne_zero).2
 
 theorem kerEquiv {V' : Type} [AddCommGroup V'] [Module Ω V'] (ν : V → ℝ≥0) (f : V →ₗ[Ω] V')
     {W₁ W₂ : Submodule Ω V} (h12 : W₁ ≤ W₂) (hk : W₂ ⊓ LinearMap.ker f ≤ W₁) {y : V'}

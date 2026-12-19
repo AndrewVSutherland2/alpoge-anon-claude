@@ -99,9 +99,9 @@ theorem pull (vEqZero : MatrixIsHomogeneousCondition) [CharZero k] {W : Type} [F
     show IntermediateField.FG _
     rw [← evalEqSuccAbove]
     exact IntermediateField.fg_adjoin_of_finite (Set.finite_range ξ)
-  have mapDomainEqDegree : adjoin W (range ξ) = ⊤ := eq_top_iff.2 fun x _ =>
+  have argumentInProof_483 : adjoin W (range ξ) = ⊤ := eq_top_iff.2 fun x _ =>
     (show adjoin k (range ξ) ≤ (adjoin W (range ξ)).restrictScalars k from adjoin_le_iff.2 (subset_adjoin W _)) (by rw [evalEqSuccAbove]; exact IntermediateField.mem_top)
-  obtain ⟨I, _, x, hI, idealValuationSubring_2⟩ := rangeInclusion_2 (Set.finite_range ξ) mapDomainEqDegree
+  obtain ⟨I, _, x, hI, idealValuationSubring_2⟩ := rangeInclusion_2 (Set.finite_range ξ) argumentInProof_483
   obtain ⟨t, -, y, hJImpl, prodEvalIdentity⟩ := rangeInclusion_2 (Set.finite_range ξ) evalEqSuccAbove
   have logMax_2 := tb.sumElim_comp idealValuationSubring_2
   obtain ⟨e⟩ : Nonempty (I ⊕ Fin n ≃ t) := Cardinal.eq.1 (logMax_2.cardinalMk_eq prodEvalIdentity)

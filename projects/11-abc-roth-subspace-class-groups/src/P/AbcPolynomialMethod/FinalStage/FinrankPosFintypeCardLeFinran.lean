@@ -128,7 +128,7 @@ theorem padicValNatLePow {d s q : ℕ} (hd : 1 ≤ d) (hs : s ≤ d) (hq : q.Pri
   have t3Impl : (s : ℝ) * d ≤ d * d := mul_le_mul_of_nonneg_right hs' (by linarith)
   have univPiFinset : (s : ℝ) * d * (padicValNat q d.factorial * Real.log q) ≤ d * d * (d * d) :=
     mul_le_mul t3Impl t2 (mul_nonneg hv0Impl hlq.le) (by positivity)
-  have ltOfLeOfNeSubAddCancel : (s : ℝ) * d * Real.log (4 * d * 4 ^ d) ≤ d * d * (5 * d) :=
+  have argumentInProof_482 : (s : ℝ) * d * Real.log (4 * d * 4 ^ d) ≤ d * d * (5 * d) :=
       mul_le_mul t3Impl hK hK0 (by positivity)
   have hdd : (1 : ℝ) ≤ d * d := by nlinarith
   have hd2Impl : (d : ℝ) * d ≤ d ^ 4 := by

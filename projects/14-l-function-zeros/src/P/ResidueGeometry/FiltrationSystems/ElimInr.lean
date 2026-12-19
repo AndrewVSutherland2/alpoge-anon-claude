@@ -115,9 +115,9 @@ theorem submoduleSubfieldBound (l : ℕ) {j : ℕ} (hj : j ≤ m + 1) : ∃ o,
   obtain ⟨y, computableGtMatrix, normBoundInProof, sum, valuationLePow⟩ := S.existsCommuteStab ok hj hE
   have on : ∀ {x : W.M.F}, IsFixedByStabilizer (isHomogeneousIdentity ι (basisVec l : VectorModPow p m)) x → (RenamedBlock.ofFinset {elimBind p m ι l}).subringInProof_3 x :=
     fun h => h.on hB.ge
-  obtain ⟨topInProof, topInProof_2, hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition ⟨computableGtMatrix, on normBoundInProof⟩ (on ((S.eqvReflSubmoduleMatrix ok.pf hj).eqv.aevalEqU hE))
+  obtain ⟨argumentInProof_516, topInProof_2, hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition ⟨computableGtMatrix, on normBoundInProof⟩ (on ((S.eqvReflSubmoduleMatrix ok.pf hj).eqv.aevalEqU hE))
     (by rw [hB.top]; exact sum)
-  exact ⟨_, topInProof, topInProof_2, SupportSingleSubsetIsDenseTheory.subringIff_3.1 hcovInProof, fun j' hj' =>
+  exact ⟨_, argumentInProof_516, topInProof_2, SupportSingleSubsetIsDenseTheory.subringIff_3.1 hcovInProof, fun j' hj' =>
     comapBound _ (on ((S.eqvReflSubmoduleMatrix ok.pf (hj'.trans hj)).eqv.aevalEqU hE)) (by rw [hB.top]; exact valuationLePow j' hj')⟩
 theorem spanEqLam (hl : l < d) :
     (boxSum (Finset.range d) fun k => S.co γ lam (m + 1) (isHomogeneousIdentity ι (basisVec k : VectorModPow p m))) =
@@ -158,7 +158,7 @@ theorem elimInrLam (hl : l < d) (signIdentity : ∀ k, d ≤ k → basisVec k �
         (Finset.ne_of_mem_erase hk))))
   have subgroupInProof_16 := (S.eqvReflSubmoduleMatrix ok.pf le_rfl).eqv.aevalEqU hE
   have submoduleMembership_58 := co.eqv.aevalEqU hE
-  have topInProof := valueEqZero_12 ((boxMidIdentityEq _ _).trans (submoduleSize_3 (W := W) (coordIndices (p ^ (m + 1)) ι d))) lam
+  have argumentInProof_516 := valueEqZero_12 ((boxMidIdentityEq _ _).trans (submoduleSize_3 (W := W) (coordIndices (p ^ (m + 1)) ι d))) lam
   have par := fun {x : W.M.F} (h : RenamingDisjointCondition (coordIndices (p ^ (m + 1)) ι d) x) =>
     (UnionSdiffOfSubsetDisjointSdiffTheory.topInProof_9 h).symm.stepCondition lam
   have lc := traceEqZero.renamingZIdentity (SupportSingleSubsetIsDenseTheory.dependsOnSubmoduleSize _)
@@ -170,13 +170,13 @@ theorem elimInrLam (hl : l < d) (signIdentity : ∀ k, d ≤ k → basisVec k �
     ← inf,
     ← S.wittVectorIdentity_15 (ι := ι) (N := isHomogeneousMemAlgebraMap (basisVec l : VectorModPow p m) (m + 1)) ok.pf (Submodule.fg_span_singleton _) fg,
     S.wittVectorEqAdd ok.pf submoduleSubfield_7 le_rfl, spanRange_6, S.spanEqLam ok hl,
-    ← ConePairingsCancelAt.elimInProof topInProof ((par (subgroupInProof_16.renamingZIdentity contDiffAtInProof)).box topInProof pc)
-      ((par (submoduleMembership_58.renamingZIdentity contDiffAtInProof)).box topInProof pB),
+    ← ConePairingsCancelAt.elimInProof argumentInProof_516 ((par (subgroupInProof_16.renamingZIdentity contDiffAtInProof)).box argumentInProof_516 pc)
+      ((par (submoduleMembership_58.renamingZIdentity contDiffAtInProof)).box argumentInProof_516 pB),
     (distIdentity_2 (indepInProof (dependsOnSubmoduleSubfield (Finset.mem_singleton_self _))
       (SupportSingleSubsetIsDenseTheory.dependsOnSubmoduleSize _) disjointElimBind) ((S.eqvReflSubmoduleMatrix ok.pf le_rfl).isCentered _ hE)
       (co.isCentered _ hE) (by rw [toAffinePoint]; exact (matrixCondition hE.1).smul lam)
       subgroupInProof_16 submoduleMembership_58 traceEqZero specInProof_3).2.2, toAffinePoint, boxMidIdentityEq (lam • _),
-    ConePairingsCancelAt.elimInProof topInProof (pc.box topInProof pB) ((par ((submoduleMatrix_3 (W := W) hE.1).renamingZIdentity contDiffAtInProof)).smul lam),
+    ConePairingsCancelAt.elimInProof argumentInProof_516 (pc.box argumentInProof_516 pB) ((par ((submoduleMatrix_3 (W := W) hE.1).renamingZIdentity contDiffAtInProof)).smul lam),
     hF, ← boxIdentity, ← elimInrEqRangeImage hl, ← unionIdentity disjointElimBind.symm]
   exact (isClosedInProof _).1.box _ ((isClosedInProof _).1.box _ lc _ linearIndependentInProof_56) _
     ((isClosedInProof _).1.smul _ _ (UnionSdiffOfSubsetDisjointSdiffTheory.leTopMatrixCondition _))

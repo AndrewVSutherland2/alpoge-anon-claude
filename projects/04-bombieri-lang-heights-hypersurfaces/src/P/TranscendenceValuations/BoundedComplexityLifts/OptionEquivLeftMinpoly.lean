@@ -87,8 +87,8 @@ theorem isIntegralIsAlgebraic_2 : GroundNumberFieldCondition_14 := by
   have i : ∀ a : AlgebraicClosureCarrier, IsIntegral ℚ a := fun a => (Algebra.IsAlgebraic.isAlgebraic a).isIntegral
   refine ⟨fun g a d h => (affineHeightBound_3 ℚ⟮a⟯ (adjoin.finiteDimensional (i a)) (le_T_of_le 12 ((adjoin.finrank (i a)).trans_le d))
     (mem_adjoin_simple_self ℚ a) h).mono (leRflLeRfl (xBound_3 0 g)), fun Ω τ _ _ _ _ G M g hG hy => ?_⟩
-  obtain ⟨existsNumberFieldFinrank, r, -⟩ := (GrpLeadingCoeffNeZeroTheory.ackBound g).2.2.2.2.2.2
-  have fd : FiniteDimensional ℚ (intermediateFieldAlgebraicNumbers_2 g) := existsNumberFieldFinrank.to_finiteDimensional
+  obtain ⟨argumentInProof_468, r, -⟩ := (GrpLeadingCoeffNeZeroTheory.ackBound g).2.2.2.2.2.2
+  have fd : FiniteDimensional ℚ (intermediateFieldAlgebraicNumbers_2 g) := argumentInProof_468.to_finiteDimensional
   by_cases c : card τ ≤ g
   swap
   · exact ⟨⟨intermediateFieldAlgebraicNumbers_2 g, fd⟩, r.trans (leRflLeRfl (xBound_3 1 g)), fun a h => absurd h.1 c⟩

@@ -54,26 +54,26 @@ theorem logFactorial_9 (hPL : NumberFieldPlaceCondition) (hSubmoduleLeM : Absolu
   have logHeightLeNum := hZ2 E (fun a ha => hZImpl a (by simp [ha]))
   have hs : s ≤ N₀ := by have := hP.le; omega
   have hinj : Function.Injective b' := fun i j h => hP.branch.inj (by simp only [h])
-  obtain ⟨rr, dEqAdd, sqrtCard_3, hsum⟩ := gam_3 E s hs b' hinj
+  obtain ⟨rr, argumentInProof_457, sqrtCard_3, hsum⟩ := gam_3 E s hs b' hinj
   have hFinrankIdentity : 0 ≤ ht fun i => up (b' i) :=
     (hPL.part.1 (Fin s) (Fin s) _ _ fun j => Or.inr (Or.inr ⟨j, rfl⟩)).1
-  have hWithAbs : ∀ v, 1 ≤ dEqAdd v / rr v := fun v => by
+  have hWithAbs : ∀ v, 1 ≤ argumentInProof_457 v / rr v := fun v => by
     have h0 := (sqrtCard_3 v).2.1
     rw [le_div_iff₀ h0]; linarith [(sqrtCard_3 v).1]
-  have hX1 : ∀ v, 1 ≤ A' * (dEqAdd v / rr v) ^ δ := fun v => by
+  have hX1 : ∀ v, 1 ≤ A' * (argumentInProof_457 v / rr v) ^ δ := fun v => by
     have := Real.one_le_rpow (hWithAbs v) hδ.le
     nlinarith
-  set M : InfinitePlace E → ℕ := fun v => ⌈A' * (dEqAdd v / rr v) ^ δ⌉₊ with hMdefImpl
-  have hM1 : ∀ v, A' * (dEqAdd v / rr v) ^ δ ≤ M v := fun v => Nat.le_ceil _
-  have hM2 : ∀ v, (M v : ℝ) ≤ 2 * A' * (dEqAdd v / rr v) ^ δ := fun v => by
-    have := Nat.ceil_lt_add_one (show 0 ≤ A' * (dEqAdd v / rr v) ^ δ by linarith [hX1 v])
-    have h' : (M v : ℝ) = (⌈A' * (dEqAdd v / rr v) ^ δ⌉₊ : ℝ) := rfl
+  set M : InfinitePlace E → ℕ := fun v => ⌈A' * (argumentInProof_457 v / rr v) ^ δ⌉₊ with hMdefImpl
+  have hM1 : ∀ v, A' * (argumentInProof_457 v / rr v) ^ δ ≤ M v := fun v => Nat.le_ceil _
+  have hM2 : ∀ v, (M v : ℝ) ≤ 2 * A' * (argumentInProof_457 v / rr v) ^ δ := fun v => by
+    have := Nat.ceil_lt_add_one (show 0 ≤ A' * (argumentInProof_457 v / rr v) ^ δ by linarith [hX1 v])
+    have h' : (M v : ℝ) = (⌈A' * (argumentInProof_457 v / rr v) ^ δ⌉₊ : ℝ) := rfl
     linarith [hX1 v]
   have hMPos : ∀ v, (0 : ℝ) < M v := fun v => by linarith [hX1 v, hM1 v]
-  have hMeasureLeAdd : ∀ v, Real.log (M v) ≤ Real.log (2 * A') + δ * Real.log (dEqAdd v / rr v) :=
+  have hMeasureLeAdd : ∀ v, Real.log (M v) ≤ Real.log (2 * A') + δ * Real.log (argumentInProof_457 v / rr v) :=
     fun v => by
     have h1 := Real.log_le_log (hMPos v) (hM2 v)
-    have hp : 0 < dEqAdd v / rr v := by linarith [hWithAbs v]
+    have hp : 0 < argumentInProof_457 v / rr v := by linarith [hWithAbs v]
     rw [Real.log_mul (by linarith) (Real.rpow_pos_of_pos hp _).ne', Real.log_rpow hp] at h1
     exact h1
   have hMatrix_2 : ∀ (c : E) (g : Matrix (Fin r) (Fin r) E) i,
@@ -130,14 +130,14 @@ theorem logFactorial_9 (hPL : NumberFieldPlaceCondition) (hSubmoduleLeM : Absolu
       obtain ⟨_, hEvalGtElim⟩ := hValueNonneg_24 v.1 v' hHvIdentity_2
       have hfunImpl : (⇑v' : AlgebraicClosureCarrier → ℝ) = fun a => ‖σ a‖ := funext hv'
       rw [hfunImpl] at hEvalGtElim
-      refine isCoprimeAlgebraMap_2 K X s _ hP.branch hP.le hN hw σ (rr v) (dEqAdd v) _ (hAdjoinEqBy _ i) (hEvalGtElim i)
+      refine isCoprimeAlgebraMap_2 K X s _ hP.branch hP.le hN hw σ (rr v) (argumentInProof_457 v) _ (hAdjoinEqBy _ i) (hEvalGtElim i)
         ⟨(sqrtCard_3 v).2.1, fun i j hij => ?_⟩ (q v) ?_
       · show rr v ≤ ‖σ (up (b' i) - up (b' j))‖ ∧
-          ‖σ (up (b' i) - up (b' j))‖ ≤ dEqAdd v
+          ‖σ (up (b' i) - up (b' j))‖ ≤ argumentInProof_457 v
         rw [← map_sub, hσ]; exact (sqrtCard_3 v).2.2 i j hij
       · have hqr : ((q v : ℚ) : ℝ) = (M v : ℝ)⁻¹ := by simp [rangePolynomial_2]
         rw [hqr, abs_inv, Nat.abs_cast, inv_mul_le_iff₀ (hMPos v), mul_one]
-        calc matrixInProof_19 * (dEqAdd v / rr v) ^ δ ≤ A' * (dEqAdd v / rr v) ^ δ :=
+        calc matrixInProof_19 * (argumentInProof_457 v / rr v) ^ δ ≤ A' * (argumentInProof_457 v / rr v) ^ δ :=
               mul_le_mul_of_nonneg_right (le_max_left _ _)
                 (Real.rpow_nonneg (by linarith [hWithAbs v]) _)
           _ ≤ M v := hM1 v
@@ -194,7 +194,7 @@ theorem logFactorial_9 (hPL : NumberFieldPlaceCondition) (hSubmoduleLeM : Absolu
     have hinf : ∀ v : InfinitePlace E,
         (v.mult : ℝ) * -Real.log (placeInProof_2 (T.inf v) X (fun i => up (b' i)) N w f)
           ≤ v.mult * Real.log (v ((((q v : ℚ) : E)) • hValuePos_30 v.1).det)
-            + v.mult * r * (Real.log (2 * A') + δ * Real.log (dEqAdd v / rr v)) := by
+            + v.mult * r * (Real.log (2 * A') + δ * Real.log (argumentInProof_457 v / rr v)) := by
       intro v
       have hd0Impl : v (hValuePos_30 v.1).det ≠ 0 := left_ne_zero_of_mul_eq_one (hInfinitePlace_10 v)
       have hq1Impl : v ((q v : ℚ) : E) ^ r ≠ 0 := by
@@ -209,9 +209,9 @@ theorem logFactorial_9 (hPL : NumberFieldPlaceCondition) (hSubmoduleLeM : Absolu
     have hm : ∑ v : InfinitePlace E, (v.mult : ℝ) = finrank ℚ E := by
       rw [← Nat.cast_sum, InfinitePlace.sum_mult_eq]
     have hexpImpl : ∑ v : InfinitePlace E,
-        (v.mult : ℝ) * r * (Real.log (2 * A') + δ * Real.log (dEqAdd v / rr v))
+        (v.mult : ℝ) * r * (Real.log (2 * A') + δ * Real.log (argumentInProof_457 v / rr v))
         = r * Real.log (2 * A') * ∑ v : InfinitePlace E, (v.mult : ℝ)
-          + r * δ * ∑ v : InfinitePlace E, (v.mult : ℝ) * Real.log (dEqAdd v / rr v) := by
+          + r * δ * ∑ v : InfinitePlace E, (v.mult : ℝ) * Real.log (argumentInProof_457 v / rr v) := by
       rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
       exact Finset.sum_congr rfl fun v _ => by ring
     have hFinitePlace_2 : ∀ v : FinitePlace E,

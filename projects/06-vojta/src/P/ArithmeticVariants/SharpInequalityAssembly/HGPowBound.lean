@@ -177,7 +177,7 @@ private theorem quotOfSize_25 (j b : Fin (P.M + 1)) :
 
 end Pair
 
-section CoeffCondition
+section Auxiliary
 variable {G : ℕ → ℕ}
 
 private theorem powBoundInProof_1762 (a b : ℕ) : (b + 2) ^ 100 ≤ arithmeticInProof a b := by
@@ -194,7 +194,7 @@ private theorem addBound_481 (hbig : ∀ b, (b + 2) ^ 100 ≤ G b) (b : ℕ) :
   have : (b + 2) ^ 2 = b * b + 4 * b + 4 := by ring
   omega
 
-end CoeffCondition
+end Auxiliary
 
 section Sections
 variable {G : ℕ → ℕ} {P : Pair} {T : Fin P.n → Fin (P.M + 1)}

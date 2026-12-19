@@ -81,7 +81,7 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
   have mk := arithmeticCondition K hN
   have rk := liouvilleInProof_2 K hN (matrixInProof_2 dep)
   have pderivGt := liouvilleInProof K dep τ hN shape
-  have existsCastSubmatrix := liouvilleInProof_4 K dep τ hN shape
+  have argumentInProof_466 := liouvilleInProof_4 K dep τ hN shape
   obtain ⟨-, -, locSubmodule, -, unfoldLeTrans, -⟩ := varArithmetic.var
   obtain ⟨e1, e2, -⟩ := varArithmetic.steps
   have powBoundInProof_10 := varArithmetic.exact.powBoundInProof_10
@@ -97,7 +97,7 @@ theorem varArithmeticDep_8 : DepConditionLiouvilleCondition_6 := by
     rw [e₁, e₀]
     exact pderivGt.lamBound_6 b₀ 0
   have hsum : ∑ x, (G.wt (n := n) dep s 0 x : ℝ) ≤ (K.Q : ℝ) ^ 28 := by
-    have h₁ := (existsCastSubmatrix.depInProof_13 1 s 0 hwk).2
+    have h₁ := (argumentInProof_466.depInProof_13 1 s 0 hwk).2
     have h₂ := hN.powLeF (i := 1) (j := 28) (by norm_num)
     have h₃ := hN.starPos
     rw [pow_one] at h₂

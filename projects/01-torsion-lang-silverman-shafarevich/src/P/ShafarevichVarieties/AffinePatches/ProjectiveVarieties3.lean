@@ -13,7 +13,7 @@ theorem ProjectiveVarieties.projectiveVarieties_21 : ProjectiveVarieties.CramerG
     (fun ψ R _ _ => ⟨zero_le_one, by split_ifs <;> norm_num⟩) fun U Φ hU w hw => ⟨continuousAt_const,
       fun z => absurd z one_ne_zero, fun _ => ⟨(analyticAt_const (v := if ν (Φ w) = ν φ' then (1 : ℂ) else 0)).congr
         ((hν U Φ hU w hw).mono fun w' e => by simp only [e]), fun _ => ⟨fun _ => 0, 0, analyticAt_const, by simp, by simp⟩⟩⟩
-  have isOpenMemTarget : ∀ ψ : A →ₐ[ℂ] ℂ, ∃ ψ' : A →ₐ[ℂ] ℂ, ψ' g ≠ 0 ∧ ν ψ' = ν ψ := fun ψ => by
+  have argumentInProof_479 : ∀ ψ : A →ₐ[ℂ] ℂ, ∃ ψ' : A →ₐ[ℂ] ℂ, ψ' g ≠ 0 ∧ ν ψ' = ν ψ := fun ψ => by
     have s0 : 0 ≤ ∑ i, ‖ψ (y i)‖ := Finset.sum_nonneg fun _ _ => norm_nonneg _
     obtain ⟨Φ, h1, h2, -⟩ := starIdentity_2 ψ (1 + ∑ i, ‖ψ (y i)‖) (le_add_of_nonneg_right s0) fun i =>
       (Finset.single_le_sum (f := fun i => ‖ψ (y i)‖) (fun _ _ => norm_nonneg _) (Finset.mem_univ i)).trans
@@ -21,8 +21,8 @@ theorem ProjectiveVarieties.projectiveVarieties_21 : ProjectiveVarieties.CramerG
     have mem := Metric.mem_ball_self (x := fun i => ψ (τ i)) (ε := (B * (1 + ∑ i, ‖ψ (y i)‖) ^ c)⁻¹) (by positivity)
     obtain ⟨w, h3, h4⟩ := (((de g g0Impl).2 _ Φ h1 _ mem).and_eventually (hν _ Φ h1 _ mem)).exists
     exact ⟨Φ w, h3, h4.trans (congrArg ν h2)⟩
-  obtain ⟨ψ, a1, a2⟩ := isOpenMemTarget φ
-  obtain ⟨ψ', b1Impl, b2Impl⟩ := isOpenMemTarget φ'
+  obtain ⟨ψ, a1, a2⟩ := argumentInProof_479 φ
+  obtain ⟨ψ', b1Impl, b2Impl⟩ := argumentInProof_479 φ'
   by_contra ne
   have c1 : (0 : ℂ) = ψ f / ψ g := (if_neg fun w => ne (a2.symm.trans w)).symm.trans (h ψ a1).2
   have c2 : (1 : ℂ) = ψ' f / ψ' g := (if_pos b2Impl).symm.trans (h ψ' b1Impl).2

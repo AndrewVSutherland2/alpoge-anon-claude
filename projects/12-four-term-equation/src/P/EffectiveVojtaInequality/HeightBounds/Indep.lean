@@ -155,7 +155,7 @@ theorem algOfSizePowBound : LiftDualConditionCondition_3 := by
       AlgOfSize (G^[i + 1] g) (P.x ∘ T) (a * b) := fun ha hb => by rw [← hs]; exact (phiInProof_4 E _ _ _ ha hb).2.1
   have inv : ∀ {i} {a : P.K}, AlgOfSize (G^[i] g) (P.x ∘ T) a → AlgOfSize (G^[i + 1] g) (P.x ∘ T) a⁻¹ :=
     fun ha => by rw [← hs]; exact (phiInProof_4 E _ _ _ ha ha).2.2.2.1
-  have coeffEqSupport : ∀ i (c : ℤ), c.natAbs ≤ 1 → AlgOfSize (G^[i + 1] g) (P.x ∘ T) (c : P.K) := fun i c hc => by
+  have argumentInProof_455 : ∀ i (c : ℤ), c.natAbs ≤ 1 → AlgOfSize (G^[i + 1] g) (P.x ∘ T) (c : P.K) := fun i c hc => by
     rw [← hs]; exact (phiInProof_4 E _ _ _ (hx0 i) (hx0 i)).2.2.2.2.2 c (hc.trans Nat.one_le_two_pow)
   have det : ∀ {i} {ι : Type} [Fintype ι] [DecidableEq ι] (A : Matrix ι ι P.K), Fintype.card ι ≤ G^[i] g →
       (∀ a b, AlgOfSize (G^[i] g) (P.x ∘ T) (A a b)) → AlgOfSize (G^[i + 1] g) (P.x ∘ T) A.det := fun A hc hA => by
@@ -179,8 +179,8 @@ theorem algOfSizePowBound : LiftDualConditionCondition_3 := by
   have hdy : ∀ j i, AlgOfSize (G^[1] g) (P.x ∘ T) (P.aevalEqPolynomial j (P.x (T i))) := fun j i => by
     rw [hD i j]
     split_ifs
-    · simpa using coeffEqSupport 0 1 (by norm_num)
-    · simpa using coeffEqSupport 0 0 (by norm_num)
+    · simpa using argumentInProof_455 0 1 (by norm_num)
+    · simpa using argumentInProof_455 0 0 (by norm_num)
   have hderImpl : ∀ j {a : P.K}, AlgOfSize (G^[1] g) (P.x ∘ T) a → AlgOfSize (G^[2] g) (P.x ∘ T) (P.aevalEqPolynomial j a) := fun j a ha => by
     rw [← hs]
     have h1 := hg2 (i := 1) le_rfl
@@ -203,14 +203,14 @@ theorem algOfSizePowBound : LiftDualConditionCondition_3 := by
       · rcases o with _ | l
         · exact up (poly _ (hC.2.2.1 t₀ i a)) (by norm_num)
         · exact hJImpl t₀ a l
-      · simpa using coeffEqSupport 3 0 (by norm_num)
+      · simpa using argumentInProof_455 3 0 (by norm_num)
   have hsum : ∀ i, AlgOfSize (G^[8] g) (P.x ∘ T)
       (∑ a, aeval P.x (C.c t₀ i a) * ∏ l, P.matrixDet (C.u t₀ a l)) := fun i => by
     rw [sumEqMatrix_5]
     have h1 := hg2 (i := 6) (by norm_num)
-    refine add (det _ (by rw [Fintype.card_fin]; omega) fun a b => ?_) (by simpa using coeffEqSupport 6 (-1) (by norm_num))
+    refine add (det _ (by rw [Fintype.card_fin]; omega) fun a b => ?_) (by simpa using argumentInProof_455 6 (-1) (by norm_num))
     rw [matrixEqAdd_12]
-    exact add (coeffEqSupport 4 _ (by split_ifs <;> norm_num)) (htermImpl i a)
+    exact add (argumentInProof_455 4 _ (by split_ifs <;> norm_num)) (htermImpl i a)
   have hfsImpl : ∀ i, AlgOfSize (G^[9] g) (P.x ∘ T) (f i) := fun i => by
     rw [aevalIdentity_450 C ht₀ hs₀ i]
     exact mul (up (inv (poly _ (hC.2.1 t₀).1)) (by norm_num)) (hsum i)

@@ -74,7 +74,7 @@ theorem expIdentity_184 {Z₀ : MatrixMvPolynomialCondition n ℂ} (t : ofRealId
     rw [matrixInProof_17, ← matrixIdentity_114 h, map_neg, map_mul, neg_mulVec, dotProduct_neg, ← mulVec_mulVec, dotProduct_mulVec,
       show ofRealIdentity (matrixInProof_21 L y)ᵀ = (ofRealIdentity (matrixInProof_21 L y))ᵀ from rfl, vecMul_transpose, e, ofRealIdentity_10]
     rfl
-  obtain ⟨Z, ⟨z1Impl, z2Impl, powMemAddSubmonoid⟩, aevalEqZero⟩ := (isCompactInProof_4 (matrixPosDef_2 h) (-(Z₀ ⬝ᵥ killingMatrix L ℂ *ᵥ Z₀)).re (S := {Z | ofRealIdentity (matrixInProof_21 L y) *ᵥ star Z = Z ∧
+  obtain ⟨Z, ⟨z1Impl, z2Impl, powMemAddSubmonoid⟩, argumentInProof_447⟩ := (isCompactInProof_4 (matrixPosDef_2 h) (-(Z₀ ⬝ᵥ killingMatrix L ℂ *ᵥ Z₀)).re (S := {Z | ofRealIdentity (matrixInProof_21 L y) *ᵥ star Z = Z ∧
       exp (ad L ℂ Z) = exp (ad L ℂ Z₀) ∧ Z ⬝ᵥ killingMatrix L ℂ *ᵥ Z = Z₀ ⬝ᵥ killingMatrix L ℂ *ᵥ Z₀})
     ((isClosed_eq (continuous_const.matrix_mulVec continuous_star) continuous_id).inter ((isClosed_eq
       (expIdentity_26.comp (matrixInProof_14 L ℂ).continuous_of_finiteDimensional) continuous_const).inter (isClosed_eq
@@ -93,7 +93,7 @@ theorem expIdentity_184 {Z₀ : MatrixMvPolynomialCondition n ℂ} (t : ofRealId
     rw [smul_zero, NormedSpace.exp_zero, mul_one, mul_one, ← coe_smul, ← matrixMapSmulEq]
     have i := expEqOne_2 (ad L ℂ ((s : ℂ) • w))
     have a := rangeEqExp (L := L) ((s : ℂ) • w)
-    refine (congrArg (fun v => (comapIdentity y ⬝ᵥ killingMatrix L ℂ *ᵥ v).re) (one_mulVec Z)).trans_le (aevalEqZero ⟨?_, ?_, (detIdentity_3 a i _ _).trans powMemAddSubmonoid⟩)
+    refine (congrArg (fun v => (comapIdentity y ⬝ᵥ killingMatrix L ℂ *ᵥ v).re) (one_mulVec Z)).trans_le (argumentInProof_447 ⟨?_, ?_, (detIdentity_3 a i _ _).trans powMemAddSubmonoid⟩)
     · rw [starEqStarRingEnd_2, mulVec_mulVec, expIdentity_195 m (by rw [star_smul, mulVec_smul, w1Impl]; simp), ← mulVec_mulVec, z1Impl]
     · rw [← mul_one (exp (ad L ℂ (_ *ᵥ Z))), ← i, ← mul_assoc, ← expIdentity_57 (a Z), ← expIdentity_57 (g := exp (ad L ℂ Z))
         (A := ad L ℂ ((s : ℂ) • w)) (by rw [rangeEqExp Z, mulVec_smul, w2Impl]), mul_assoc, i, mul_one, z2Impl]
@@ -171,7 +171,7 @@ theorem idealEqLog {P : Set (FlipCondition D.n ℝ)} (cl : IsClosed P) (cjImpl :
   obtain ⟨R', hR'⟩ := (subgroupInProof_2 R).bddAbove_image (f := fun u => derivLogDeriv D D.y₀ (u *ᵥ u *ᵥ D.y₀))
     (isAdicCompleteIdeal.comp (continuous_id.matrix_mulVec (continuous_id.matrix_mulVec continuous_const))).continuousOn
   have hContinuousEqContinuousOfFinite : Continuous fun s => l (s * k) := l.continuous_of_finiteDimensional.comp (continuous_mul_const k)
-  obtain ⟨s, ⟨s1, s2, s3Impl⟩, aevalEqZero⟩ := ((subgroupInProof_2 R').of_isClosed_subset (t := {s | s ∈ subgroupInProof_4 D ∧ s * k ∈ P ∧ l (s * k) ≤ l g})
+  obtain ⟨s, ⟨s1, s2, s3Impl⟩, argumentInProof_447⟩ := ((subgroupInProof_2 R').of_isClosed_subset (t := {s | s ∈ subgroupInProof_4 D ∧ s * k ∈ P ∧ l (s * k) ≤ l g})
     (g1.inter ((cl.preimage (continuous_mul_const k)).inter (isClosed_le hContinuousEqContinuousOfFinite continuous_const))) fun s ⟨s1, _, s3Impl⟩ => ⟨s1, by
       obtain ⟨u, e, q⟩ := mid gp h ((continuousLinearMapInProof s s1).1.2 _ h)
       change -(_ ⬝ᵥ _ *ᵥ _ *ᵥ _) ≤ _ at s3Impl
@@ -189,7 +189,7 @@ theorem idealEqLog {P : Set (FlipCondition D.n ℝ)} (cl : IsClosed P) (cjImpl :
     rw [smul_neg, ← matrixMapSmulEq]
     have p := cjImpl _ s2 _ _ (expEqOne_2 (ad D.L ℝ (t • w)))
     rw [← matrixMapNegEq, mul_assoc, mul_assoc, expIdentity_57 (k1Impl.1.2 _), ← mul_assoc, ← mul_assoc] at p ⊢
-    exact (le_total _ (l g)).elim (fun o => aevalEqZero ⟨(continuousLinearMapInProof _ ((continuousLinearMapInProof _ (g2 _)).2.2 _ s1)).2.2 _ (g2 _), p, o⟩) s3Impl.trans
+    exact (le_total _ (l g)).elim (fun o => argumentInProof_447 ⟨(continuousLinearMapInProof _ ((continuousLinearMapInProof _ (g2 _)).2.2 _ s1)).2.2 _ (g2 _), p, o⟩) s3Impl.trans
   clear * - cr c1 c2 c3Impl gp h
   generalize s * k = c, g⁻¹ * exp (ad D.L ℝ v) * s⁻¹ = c' at *
   have t1 := matrixInProof_920 gp h
@@ -227,14 +227,14 @@ theorem detNePow (T : Subgroup ℂˣ) (hT : ∀ u ∈ T, ∀ d, 0 < d → u ^ d 
       MvPolynomialIsHomogeneousCondition.isKillingDistinct r.1.2 i * c' * matrixInProof_21 D.L D.y₀) (by rw [← map_mul, k, map_mul _ _ c])
   obtain ⟨φ, hφ⟩ := logBound_33 T hT (finSuccEquivEqAeval (ofRealIdentity c)) (ev c m)
   have z : ∀ a ∈ subringInProof_10 (ofRealIdentity c), a ≠ 0 := fun a ha => (hφ a ha).1 ▸ exp_ne_zero _
-  have logLeNatAbs : ∀ a ∈ subringInProof_10 (ofRealIdentity c), ∀ b ∈ subringInProof_10 (ofRealIdentity c), (Real.log ‖a * b‖ : ℂ) = Real.log ‖a‖ + Real.log ‖b‖ := fun a ha b hb => by
+  have argumentInProof_481 : ∀ a ∈ subringInProof_10 (ofRealIdentity c), ∀ b ∈ subringInProof_10 (ofRealIdentity c), (Real.log ‖a * b‖ : ℂ) = Real.log ‖a‖ + Real.log ‖b‖ := fun a ha b hb => by
     rw [norm_mul, Real.log_mul (norm_ne_zero_iff.2 (z a ha)) (norm_ne_zero_iff.2 (z b hb)), ofReal_add]
   have st : ∀ (a : ℂ) v, ofRealIdentity c *ᵥ v = a • v → ofRealIdentity c *ᵥ star v = star a • star v := fun a v e => by
     rw [← star_smul, ← e, starEqStarRingEnd_2, starRingEndIdentity_14]
-  obtain ⟨A, a1, a2⟩ := aevalEqPolynomial D.mem (ofRealHomInProof r.1.2) d (ψ := fun a => Real.log ‖a‖) logLeNatAbs (g := 1) (fun x => by simp) (mul_one _) fun a _ =>
+  obtain ⟨A, a1, a2⟩ := aevalEqPolynomial D.mem (ofRealHomInProof r.1.2) d (ψ := fun a => Real.log ‖a‖) argumentInProof_481 (g := 1) (fun x => by simp) (mul_one _) fun a _ =>
     ⟨star a, by rw [norm_star]; exact (conj_ofReal _).symm, fun v e => by rw [map_one, one_mulVec, st a v e]⟩
   obtain ⟨Z, z1Impl, z2Impl⟩ := aevalEqPolynomial D.mem (ofRealHomInProof r.1.2) d (ψ := fun a => φ a - Real.log ‖a‖) (fun a ha b hb => by
-    rw [(hφ a ha).2.2 b hb, logLeNatAbs a ha b hb]; ring) t1 t2 fun a ha => ⟨a⁻¹, by
+    rw [(hφ a ha).2.2 b hb, argumentInProof_481 a ha b hb]; ring) t1 t2 fun a ha => ⟨a⁻¹, by
       have : Real.log ‖a‖ = (φ a).re := by rw [← Real.log_exp (φ a).re, ← norm_exp, (hφ a ha).1]
       rw [(hφ a ha).2.1, norm_inv, Real.log_inv, this]
       apply Complex.ext <;> simp, fun v e => by

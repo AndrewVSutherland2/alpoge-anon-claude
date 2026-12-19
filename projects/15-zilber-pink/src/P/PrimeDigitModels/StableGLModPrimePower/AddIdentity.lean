@@ -117,7 +117,7 @@ theorem addIdentity_56 {a c x b : (MixedSampleSpace → Γ) → W.M.F} (ha : IsC
     (disjointSpan : ∀ E, IsUniformLocal E → conePairing (b E) (entropyFiltration W E) ≤ conePairing (b E) (c E)) (ϱ : ℝ≥0) {E E' : MixedSampleSpace → Γ}
     (hE : IsUniformLocal (pairVariables E E')) :
     projFixedByStabilizer E ((x E' ⊞₂ ϱ • a E') ⊞₂ ((x fun ω => E ω + E' ω) ⊞₂ b fun ω => E ω + E' ω)) = x E := by
-  obtain ⟨a', topInProof, p₁, p₂, p₃⟩ := lamEqFinrankIdentity ha hc flat compl hE
+  obtain ⟨a', argumentInProof_516, p₁, p₂, p₃⟩ := lamEqFinrankIdentity ha hc flat compl hE
   have v₁ := submoduleSubmoduleHA hE
   have v₂ := submoduleHASubmodule hE
   have v₃ := submoduleHASubmodule (addGt_2 hE)
@@ -131,7 +131,7 @@ theorem addIdentity_56 {a c x b : (MixedSampleSpace → Γ) → W.M.F} (ha : IsC
   have mulIdentity_5 : RadialMetricAction.ConePairingsCancelAt (a E') a' (x E' ⊞₂ (x T ⊞₂ b T)) := by
     rw [(distIdentity_3 i₂ (hx.isCentered _ v₂) (hx.eqv.aevalEqU v₂) (hx.eqv.aevalEqU v₃) (hb.eqv.aevalEqU v₃)).2,
       boxMidIdentityEq (x E'), eqvInProof_58 E E' hE]
-    exact RadialMetricAction.ConePairingsCancelAt.box topInProof (RadialMetricAction.ConePairingsCancelAt.box topInProof (p₁ _ (hx.eqv.aevalEqU v₁))
+    exact RadialMetricAction.ConePairingsCancelAt.box argumentInProof_516 (RadialMetricAction.ConePairingsCancelAt.box argumentInProof_516 (p₁ _ (hx.eqv.aevalEqU v₁))
       (p₂ _ (hx.eqv.aevalEqU v₂) (hx.isCentered _ v₂) (add _ v₂)))
       (p₃ _ (hb.eqv.aevalEqU v₃) (hb.isCentered _ v₃) (disjointSpan _ v₃))
   have sh : x E' ⊞₂ (x T ⊞₂ b T) = x E ⊞₂ (x T ⊞₂ b T) := by
@@ -140,7 +140,7 @@ theorem addIdentity_56 {a c x b : (MixedSampleSpace → Γ) → W.M.F} (ha : IsC
   have K := submoduleMatrixIsClosed (X := W.M.F) E
   rw [projFixedByStabilizer, projectionToBase_congr K.1 K.2 (z' := x E) fun v hvImpl => ?_]
   · exact projEqX (K.1.projIdentitySmul K.2) (hx.eqv.aevalEqU v₁)
-  rw [re, matrixIdentity, RadialMetricAction.ConePairingsCancelAt.matrixBound (valueEqZero_12 topInProof ϱ) (mulIdentity_5.stepCondition ϱ) ((p₁ v hvImpl).stepCondition ϱ), sh,
+  rw [re, matrixIdentity, RadialMetricAction.ConePairingsCancelAt.matrixBound (valueEqZero_12 argumentInProof_516 ϱ) (mulIdentity_5.stepCondition ϱ) ((p₁ v hvImpl).stepCondition ϱ), sh,
     matrixIdentity v, matrixIdentity v, matrixEqZero_3 (indepInProof_6 hE).symm ((ha.isCentered _ v₂).smul ϱ) fa hvImpl, add_zero,
     boxMidIdentityEq, matrixIdentity_167 i₁.symm (hxb.isCentered _ v₃) (hxb.eqv.aevalEqU v₃) (hx.eqv.aevalEqU v₁) hvImpl]
 

@@ -155,23 +155,23 @@ theorem ruleZeta : ArithmeticAllDegreesFormCondition_2 := by
       fun {ρ} _ _ =>
     coeffBasisFun (Function.Embedding.refl ρ) _ fun k α => by
       by_cases h : α = k <;> simp [Matrix.one_apply, h, Ne.symm]
-  obtain ⟨E, hE, isOpenMemTarget⟩ := tr Z w L b hZImpl hw fun b => by cases b; exacts [singleEqOne, isTranscendenceBasisElim_2]
+  obtain ⟨E, hE, argumentInProof_479⟩ := tr Z w L b hZImpl hw fun b => by cases b; exacts [singleEqOne, isTranscendenceBasisElim_2]
   have hEi : IsUniformLocal fun ω k => E (i k) ω := zModToFunGt_2 hE i
-  have evalEqZero_3 : (fun k ω => ∑ β, ((S k β : ℤ) : ZMod (p ^ n)) * E β ω) = fun k => E (i k) := by
+  have argumentInProof_464 : (fun k ω => ∑ β, ((S k β : ℤ) : ZMod (p ^ n)) * E β ω) = fun k => E (i k) := by
     funext k ω
     simp [S, Matrix.one_apply]
   have hU : IsUniformLocal fun ω k => ∑ β, ((S k β : ℤ) : ZMod (p ^ n)) * E β ω := by
     convert hEi using 3 with ω k
-    exact congrFun (congrFun evalEqZero_3 k) ω
+    exact congrFun (congrFun argumentInProof_464 k) ω
   have pulled := rule.pull E S (1 : Matrix τ τ (WittVectorSubfieldCarrier p)) a' hE hU singleEqOne
-  rw [evalEqZero_3, rule.base _ a' hEi, Matrix.one_mul] at pulled
+  rw [argumentInProof_464, rule.base _ a' hEi, Matrix.one_mul] at pulled
   have base := rule.base E a hE
   have hMulEqSubmatrix : S.map (Int.cast : ℤ → WittVectorSubfieldCarrier p) * w = w.submatrix i id := by
     ext k l
     simp [S, Matrix.mul_apply, Matrix.one_apply]
   have sub := hζ.sub E i a hE ha
   refine xEqY_2 fun ε hε => ?_
-  obtain ⟨Φ, Ψ, hΦ, hΨ, -, hn'⟩ := isOpenMemTarget (ε / 2) (half_pos hε)
+  obtain ⟨Φ, Ψ, hΦ, hΨ, -, hn'⟩ := argumentInProof_479 (ε / 2) (half_pos hε)
   have h0 : ShiftClose (isHomogeneousInProof hΦ (ζ E a)) (ξ Z w a) (ε / 2) := by
     have := hn' false
     rw [← base]

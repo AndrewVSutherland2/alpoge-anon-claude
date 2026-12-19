@@ -25,8 +25,8 @@ theorem existsPrime_5 (n l : ℕ) [Fact l.Prime] : ∃ c ≤ l ^ (n * n), PureSh
         rw [map_mul, e', mul_add, mul_one, Matrix.mul_smul, smul_add, ← add_assoc, ← e]⟩
       one_mem' := ⟨G₂.one_mem, 0, zero_mem _, by simp⟩
       inv_mem' := fun {g} ⟨h, a, ha, e⟩ => ⟨G₂.inv_mem h, by simpa using q g h 1 (-a) (neg_mem ha) (by simp [e])⟩ }
-  obtain ⟨_, ⟨g₁, h₁, rfl⟩, aevalEqZero⟩ := wellFounded_dvdNotUnit.has_min ((fun g => ξ (ϱ (s * g))) '' G₂) ⟨_, g₀, h₀, rfl⟩
-  have natDegreeBound : ∀ g ∈ G₂, ξ (ϱ (s * g₁)) ∣ ξ (ϱ (s * g)) := fun g h => by_contra fun c => aevalEqZero _ ⟨g, h, rfl⟩
+  obtain ⟨_, ⟨g₁, h₁, rfl⟩, argumentInProof_447⟩ := wellFounded_dvdNotUnit.has_min ((fun g => ξ (ϱ (s * g))) '' G₂) ⟨_, g₀, h₀, rfl⟩
+  have natDegreeBound : ∀ g ∈ G₂, ξ (ϱ (s * g₁)) ∣ ξ (ϱ (s * g)) := fun g h => by_contra fun c => argumentInProof_447 _ ⟨g, h, rfl⟩
     (dvdNotUnit_of_dvd_of_not_dvd ((ValuationRing.dvd_total _ _).resolve_left c) c)
   obtain ⟨k, hk⟩ := (Ideal.span {(l : ℤ_[l])}).exists_pow_inf_eq_pow_smul A
   have : Module.Finite ℤ_[l] A := Module.Finite.iff_fg.2 (IsNoetherian.noetherian A)
@@ -301,7 +301,7 @@ theorem existsSubmodule_10 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have powBoundInProof_3 : ((3 ^ 2 * N : ℕ) : ℝ) ≤ X ^ 4 := by
     push_cast; exact powAddMulLeMul (e := 2) (f := 2) (by linarith) (by nlinarith) (by nlinarith)
   obtain ⟨t, t0, t1, t2⟩ := zMod_10 R _ X h1 h2 M0 (by linarith) powBoundInProof_3
-  obtain ⟨t', t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := hPrimRed R' _ X h3 h4 M0 (by linarith) powBoundInProof_3
+  obtain ⟨t', t3Impl, univPiFinset, argumentInProof_482⟩ := hPrimRed R' _ X h3 h4 M0 (by linarith) powBoundInProof_3
   have le : K R (3 ^ 2 * N) ⊓ K R' (3 ^ 2 * N) ≤ K R (3 ^ 2) ⊓ K R' (3 ^ 2) := inf_le_inf (monotoneLe_2 (dvd_mul_right _ _)) (monotoneLe_2 (dvd_mul_right _ _))
   have op := fun j => (submoduleInProof_221 R (pow_pos M0 j)).degreeOfLeN (submoduleInProof_221 R' (pow_pos M0 j))
   have ddImpl : ∀ j j', j ≤ j' → 3 ^ j ∣ (3 ^ 2 * N) ^ j' := fun j j' f => pow_dvd_pow_of_dvd_of_le ((dvd_pow_self 3 two_ne_zero).mul_right N) f
@@ -314,7 +314,7 @@ theorem existsSubmodule_10 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have s2 := (le_inf (s1 j') (inf_le_right.trans (monotoneLe_2 (ddImpl j' _ (by omega))))).trans pointSubmoduleLePow
   obtain ⟨p, v, g, c1, c2, c3Impl, ofNatCond, ofNatCond_2⟩ := pl k B (g₀ * g₁ * g₂) (r * (t * t')) (b3Impl _ (mul_mem m1 (le (a2 b1Impl)))) (by positivity)
     ((op _).mono s2) (finiteDimensionalMatrix u (dvd_mul_right _ _)) fun q O σ a b c d => s2 ⟨t2 _ q O σ a (mt (fun f => (f.mul_right _).mul_left _) b) c d,
-      ltOfLeOfNeSubAddCancel _ q O σ a (mt (fun f => (f.mul_left _).mul_left _) b) c d⟩
+      argumentInProof_482 _ q O σ a (mt (fun f => (f.mul_left _).mul_left _) b) c d⟩
   have prodEqMul := mul_mem b1Impl (b2Impl c1)
   have maxLeMaxRightMap := mul_mem m1 (le (a2 prodEqMul))
   have modelInProof : g₀⁻¹ * (g₀ * g₁ * g₂ * g) ∈ K R (3 ^ 2 * N) ⊓ K R' (3 ^ 2 * N) := by simpa only [mul_assoc, inv_mul_cancel_left] using mul_mem a1 (a2 prodEqMul)
@@ -361,14 +361,14 @@ theorem existsSubmodule_40 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
       cenIff.trans (prodEqZero.tor.2.1 b).symm) ⟨(isUnit_iff_isUnit_det _).2 d3.2.1.isUnit, d1.1⟩ d2 ω h).symm).eq.symm) n2Impl powBoundInProof_3 addLePow
   have t := submoduleBound_3 D _ k y R _ p w r₀ γ c E f z ω 𝔱 δ₀ δ (by omega) mk prodEqZero
   obtain ⟨W', -, submoduleInProof_20, hValuationEqMax, mvPolynomialEval, -⟩ := t 3 (by omega)
-  refine ⟨d, (dl.trans ?_).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_left _ _)), d0, fun l _ v a o logLeNatAbs => ?_⟩
+  refine ⟨d, (dl.trans ?_).trans (Nat.pow_le_pow_right (by omega) (Nat.le_add_left _ _)), d0, fun l _ v a o argumentInProof_481 => ?_⟩
   · have p2 : (2 : ℝ) ≤ p := by exact_mod_cast (by omega : 2 ≤ p)
     exact_mod_cast powMulPowLePowLeft (addLePow_6 p2 (addLePow_6 p2 (show (N : ℝ) ≤ p ^ c' by exact_mod_cast n1) (show (N' : ℝ) ≤ p ^ c' by exact_mod_cast toNNRealSubmodule))
       (p2.trans_eq (pow_one _).symm)) c₂
   obtain ⟨W, -, w1Impl, w2Impl, submoduleExpSym, -⟩ := t l o
   have u := w1Impl.1.1.map v.κ.mapMatrix
   obtain ⟨A, a1, a2⟩ : ∃ A ∈ Algebra.adjoin ℂ {matrixInProof_8 θ}, SemiconjBy (W.map v.κ) A (ad D.L ℂ (v.κ ∘ a)) := by
-    obtain ⟨a, q, -, hSupportMonomialIdentity_2, rfl⟩ := qNeSubmodule log logLeNatAbs (mul_pos c0 pairIdentity)
+    obtain ⟨a, q, -, hSupportMonomialIdentity_2, rfl⟩ := qNeSubmodule log argumentInProof_481 (mul_pos c0 pairIdentity)
     rw [← algebraMapIdentity_2, matrixMapSmulEq]
     refine semiconjByMembership ?_ _ (kMembership v.κ (Subalgebra.smul_mem _ ((log _ _ l _ ⟨_, D.mem⟩ (isNonarchimedeanFactorial R l _)).2 a hSupportMonomialIdentity_2).1 q))
     rintro _ rfl
@@ -377,9 +377,9 @@ theorem existsSubmodule_40 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
     exact SemiconjBy.map submoduleExpSym v.κ.mapMatrix
   refine ⟨fun π m e => ?_, fun U ex => idealMvPolynomial D U y _ (commuteRefl D U y ex.1).1 (integralBoundIff_4.2 (Submodule.span_mono (Set.image_mono (subDepLeAevalIdentity dimInProof_2 ex.1 ex.2.1))
     (integralBoundIff_4.1 (normalizerIffMul.2 (vMembership_7 (mvPolynomialIffMatrix (polynomialEqMatrix R mk) (x.prodEqZero.2.2.2.2.1 D σ y γ _ mk (subDep_2 hi.1)) v.κ) (algebraMapIdentity_2 v.κ a ▸ kMembership v.κ
-      ((log _ _ l _ ⟨_, D.mem⟩ (isNonarchimedeanFactorial R l σ)).2 a logLeNatAbs).1)))))) (minpolySeparable_5 (sep.map (f := Rat.castHom ℂ)) ((aevalIdentity_47 (Rat.castHom ℂ) θ _).symm.trans
+      ((log _ _ l _ ⟨_, D.mem⟩ (isNonarchimedeanFactorial R l σ)).2 a argumentInProof_481).1)))))) (minpolySeparable_5 (sep.map (f := Rat.castHom ℂ)) ((aevalIdentity_47 (Rat.castHom ℂ) θ _).symm.trans
         (by rw [minpoly.aeval]; simp)) a1 u a2) fun ε e b q => (addLeM_2 valuationBound log fullCondition_66 v e (fun τ => extInProof_123 x D U₀ s y hy k η R i σ hi hh top l v ε τ e)
-          (rk D y k U hi ex l) logLeNatAbs b q).trans ?_⟩
+          (rk D y k U hi ex l) argumentInProof_481 b q).trans ?_⟩
   · obtain ⟨π', m', e'⟩ := semiconjByMembership (W := W.map v.κ) (𝒜 := vanishingIdealIff D (matrixInProof_8 θ)) (by
       rintro _ (rfl | ⟨ω, h, rfl⟩)
       exacts [⟨A, Algebra.adjoin_mono (by simp) a1, a2⟩, ⟨_, Algebra.subset_adjoin (.inr ⟨ω, h, rfl⟩), (commuteMatrix_3 v.κ w2Impl ω h).symm⟩]) π m
@@ -393,7 +393,7 @@ theorem existsSubmodule_40 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have o' := mul_pos (mul_pos c0 pairIdentity) o
   rw [← pow_mul] at h
   rw [← powIdentity_72 i oneLtValuation log (show σ ∈ K R (3 ^ 2) from top.1) e o', powEqMatrix_2 i fullCondition_66 submoduleInProof_20 hValuationEqMax mvPolynomialEval e, ← powEqMatrix_2 v.κ fullCondition_66 w1Impl w2Impl submoduleExpSym e]
-  obtain ⟨a', q, q0, hSupportMonomialIdentity_2, e'⟩ := qNeSubmodule log logLeNatAbs o'
+  obtain ⟨a', q, q0, hSupportMonomialIdentity_2, e'⟩ := qNeSubmodule log argumentInProof_481 o'
   refine spectrumBound D.mem (algebraMapIdentity_2 v.κ a ▸ kMembership v.κ (Algebra.adjoin_le ?_ (adjoinMembership_8 log h hSupportMonomialIdentity_2))) (mapMatrixInProof _ (isNonarchimedeanFactorial R l _).1.2)
     ((isNonarchimedeanFactorial R l _).1.1.map v.κ.mapMatrix) e.1 (e.2.1 _)
   rintro _ rfl

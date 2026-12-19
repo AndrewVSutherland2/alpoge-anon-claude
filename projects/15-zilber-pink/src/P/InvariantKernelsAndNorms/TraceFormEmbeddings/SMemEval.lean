@@ -174,7 +174,7 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
     simpa only [univ_unique, sum_singleton, map_one, star_one, one_smul, one_mul, k.one] using factorialBound _ (.inl (.inl rfl)) 2
   have e3Impl : 1 + s x + grpOver (s x) = 1 + (q ^ 3 * N) • q ^ 5 • (s u + grpOver (s u)) := by
     simp only [← hx, map_nsmul]; module
-  have rangeMeasure : s x * up Z e = s x := by rw [← (t.sl (CardBoxCondition eCImpl) x).2, ← hx, smul_mul_assoc, valuationIdentity_15]
+  have argumentInProof_501 : s x * up Z e = s x := by rw [← (t.sl (CardBoxCondition eCImpl) x).2, ← hx, smul_mul_assoc, valuationIdentity_15]
   obtain ⟨h1, h2, h3, h4⟩ := f.pull (O := O) τ (fun z m => ⟨(isIntegral_algHom_iff (algebraMap Z R).toIntAlgHom inj).1 (r.st _ m).2.1,
     fun h => by_contra fun z0 => by
       obtain ⟨v, hvImpl⟩ := (r.cenImpl _ fun _ => (Algebra.commutes z _).symm).2 m ((map_ne_zero_iff _ inj).2 z0)
@@ -186,9 +186,9 @@ theorem sMemEval (f : modularFormInProof ψ a e A C U Ψ) : ∃ (S S' : Set (M n
       simp only [map_mul, map_add, map_one] at prodEqMul
       rw [map_add, map_add, sk.ackMembership, ← t.hStarEqGrpOver, show ringHomEqSupport ψ (s x) = grpOver (s (star x)) by rw [t.hStarEqGrpOver, mapMatrixIdentity_11, grpOverIdentity_11]]
       linear_combination (norm := noncomm_ring) m1 + prodEqMul + oneMemPow (star x) x + powBoundInProof (star x) x) (by
-      have := congrArg grpOver rangeMeasure
+      have := congrArg grpOver argumentInProof_501
       rw [map_mul, mapMatrixIdentity_4] at this
-      linear_combination (norm := noncomm_ring) -rangeMeasure - this) fun y p h => by
+      linear_combination (norm := noncomm_ring) -argumentInProof_501 - this) fun y p h => by
       have := sc (CardBoxCondition p) (hx ▸ (submoduleInProof_54 (maxInProof_7 y ⟨p, h⟩)).smul_right _ : Commute (κ y) x)
       exact ((Commute.one_right _).add_right this).add_right (by simpa only [mapMatrixIdentity_4] using this.map grpOver)
   have bG : grpOver (subringInProof_10 Ψ (1 + s x + grpOver (s x))) = subringInProof_10 Ψ (1 + s x + grpOver (s x)) := by

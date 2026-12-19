@@ -449,12 +449,12 @@ theorem factorialLePow_6 (M D : ℕ) (hM : M ≤ 10 ^ 16) (hD : D ≤ 10 ^ 9) :
   have hB : factorialInProof_73 M ≤ 2 ^ (E * G + 110) := by
     unfold factorialInProof_73
     rw [pow_add]
-    have ltOfLeOfNeSubAddCancel : (M + 1) ^ 2 * factorialInProof_166 M ^ (300 * M) ≤ 2 ^ 108 * 2 ^ (E * G) :=
+    have argumentInProof_482 : (M + 1) ^ 2 * factorialInProof_166 M ^ (300 * M) ≤ 2 ^ 108 * 2 ^ (E * G) :=
       Nat.mul_le_mul t3Impl t2
-    generalize 2 ^ (E * G) = Y at t1 univPiFinset ltOfLeOfNeSubAddCancel ⊢
+    generalize 2 ^ (E * G) = Y at t1 univPiFinset argumentInProof_482 ⊢
     have hPowIdentity_522 : (2 : ℕ) ^ 108 = 324518553658426726783156020576256 := by norm_num
     have hPowIdentity_90 : (2 : ℕ) ^ 110 = 1298074214633706907132624082305024 := by norm_num
-    rw [hPowIdentity_522] at ltOfLeOfNeSubAddCancel
+    rw [hPowIdentity_522] at argumentInProof_482
     rw [hPowIdentity_90]
     omega
   have hD2Impl : 2 * D ≤ W := by omega

@@ -10,7 +10,7 @@ namespace LeSubOfAddLeDZeroTheory
 
 open Polynomial MulEqLinearIndependentSmulTheory CommutesPowerSeriesTheory DerivMulNotMemTheory
 
-section SignIdentityWittVectorCondition
+section Auxiliary
 
 variable {L : Type} [Field L]
 
@@ -69,7 +69,7 @@ theorem SignIdentityWittVectorCondition.eqOrNeMvPolynomial {c Q : L[X]} {d N : �
   · rw [natDegree_mul hQ hc] at h
     exact Or.inr (by omega)
 
-end SignIdentityWittVectorCondition
+end Auxiliary
 
 variable {k K : Type} [Field k] [Field K] [Algebra k K] {𝓑 : MatrixIsSymmHermiteHermiteData k K} {ι : Type} [DecidableEq ι]
   {P : PadicAlgClCondition 𝓑.D (𝓑.CardCarrier ⊕ ι)} (Y : EtaleCoordinatesCoordConstPrimesData P)

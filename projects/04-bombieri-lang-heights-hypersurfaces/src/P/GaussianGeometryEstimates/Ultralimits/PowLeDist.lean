@@ -149,9 +149,9 @@ theorem OnePointZModCondition.polynomialIdentity (h : OnePointZModCondition S E 
     (linear.comp_tendsto R.tendstoFilterPrimes)) two_ne_zero)
   filter_upwards [small, eventually_all.2 off, injectiveGtZMod_2 R hN, zModNeZero_3 h₂ (hs.mono fun _ hi => hi.1),
     R.tendstoFilterPrimes.eventually argumentInProof_159, R.tendstoFilterPrimes.eventually (oneBound_6 R)] with p small off inj unit argumentInProof_159 hJImpl
-  have isOpenMemTarget := distRes (E p.1) (h.existsIsUnitFactorial p.1) p.2 (fun E' red => (completionIdentity p.1 p.2 E' red).2 (s₁ p.1, s₂ p.1)) inj unit off
+  have argumentInProof_479 := distRes (E p.1) (h.existsIsUnitFactorial p.1) p.2 (fun E' red => (completionIdentity p.1 p.2 E' red).2 (s₁ p.1, s₂ p.1)) inj unit off
   have le_one : evalInProof_2 p.1 p.2 ≤ 1 := small.trans ((div_le_one (by positivity)).2 (one_le_pow₀ hJImpl))
   rw [Pi.pow_apply, Real.norm_of_nonneg (sq_nonneg _), argumentInProof_159]
-  exact isOpenMemTarget.trans ((mul_le_of_le_one_right (by positivity) le_one).trans (le_abs_self _))
+  exact argumentInProof_479.trans ((mul_le_of_le_one_right (by positivity) le_one).trans (le_abs_self _))
 
 end ArithmeticProofFramework.Ultralimits.PrimesMassTheory

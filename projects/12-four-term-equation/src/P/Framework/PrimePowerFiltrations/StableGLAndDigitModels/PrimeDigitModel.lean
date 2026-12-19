@@ -225,9 +225,9 @@ private theorem diteEqLeftConstEq {M : FiniteMassSubmoduleSystem.{0} (PrimeField
       integral_congr_ae (ae.mono fun μ hμ => congrArg (fun b : ℝ≥0 => ((ϱ • (1 : ℝ → ℝ≥0)) μ * b : ℝ)) hμ)]
     ring
   obtain ⟨𝒦, flat, mem, -⟩ := B.flatIdentity (fun _ : Unit => d) (fun _ => φ) (fun _ => hφ) fun _ _ => by simp [hd]
-  have topInProof : B.F _ d ⊞₂ B.H _ φ = 0 := B.topInProof sumMemSubmodule_2 hφ (hd ▸ one_ne_zero)
+  have argumentInProof_516 : B.F _ d ⊞₂ B.H _ φ = 0 := B.topInProof sumMemSubmodule_2 hφ (hd ▸ one_ne_zero)
   rw [← B.smulTopEq constIndicatorBase ϱ hφ, congr, B.addIdentity_121 hγ sumMemSubmodule_2 hφ,
-    flat.elimInProof (mem _ () hγ).2 (mem _ () sumMemSubmodule_2).2 (mem _ () sumMemSubmodule_2).1, boxMidIdentityEq (B.H _ φ) (B.F _ d), topInProof,
+    flat.elimInProof (mem _ () hγ).2 (mem _ () sumMemSubmodule_2).2 (mem _ () sumMemSubmodule_2).1, boxMidIdentityEq (B.H _ φ) (B.F _ d), argumentInProof_516,
     boxEqTop]
 
 omit [W.IsDense] in

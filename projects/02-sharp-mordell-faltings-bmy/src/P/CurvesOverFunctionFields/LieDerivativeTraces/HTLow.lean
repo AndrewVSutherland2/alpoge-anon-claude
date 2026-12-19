@@ -16,8 +16,8 @@ theorem sumNbij.icoEqRange {k : Type} [Field k] (N : ℕ) (φ : ℤ → k) (M : 
       (fun l hl => ⟨l.toNat, ?_, ?_⟩) fun _ _ => rfl).symm <;> simp at hl ⊢ <;> omega
 
 theorem hTLow : IntegralPointsCondition := by
-  intro fl rtImpl fromBlocksIdentity k A B _ _ _ Y s T T' D N hs hT hT'
-  obtain ⟨low, add, indicatorIdentity⟩ := fromBlocksIdentity k A B Y
+  intro fl rtImpl argumentInProof_473 k A B _ _ _ Y s T T' D N hs hT hT'
+  obtain ⟨low, add, indicatorIdentity⟩ := argumentInProof_473 k A B Y
   have out : ∀ {U}, Y.OfSupportFiniteCoeCondition U D N → ∀ y ∉ D ×ˢ Finset.range N, ∀ f, Y.G y.1 0 f → Y.c y.1 (valuationSubringInProof_2 y.2) (U f) = 0 :=
     fun hU y hy f hf => by
       by_cases c : y.1 ∈ D

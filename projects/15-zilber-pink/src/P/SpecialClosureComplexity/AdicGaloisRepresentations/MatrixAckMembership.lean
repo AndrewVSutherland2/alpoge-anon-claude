@@ -200,20 +200,20 @@ end
 theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.MemCongruenceSubgroupIff) (dimInProof_2 : F.LieValuationPrimesCondition) (impCoprimeFactorialOfLt : ValuationSubringIsHomogeneous) (val : FiniteDimensionalFinrankCondition_2) (submoduleBound_3 : MatrixPrimeCondition) (log : EncArrCondition) (wf : ArithmeticBoundConditionCondition) (ta : subalgebraExpSym) (oneLtLog : MvPolynomialSubgroupCondition) (commuteRefl : ValuationConditionLieCondition)
     (gen : SubfieldSubringCondition) (pxImpl : AdicIndexBounds.MatrixSubalgebraCondition) : FrobeniusDataTransferStep S := fun mvPolynomialIff ty D' D => by
   refine ⟨1, ?_⟩
-  rintro k y R U t B - gp y' R' U' β e e' ψ F p v σ E d m x w 𝔱 δ ex mapDomainEqDegree ev ⟨p3Impl, r₀, γ, c, f, δ₁, mk, prodEqZero, -, constantCoeffEqAdd, submatrixEqMul, -⟩ primeInProof subringInProof_24 m0 H M valueEqZero_22
+  rintro k y R U t B - gp y' R' U' β e e' ψ F p v σ E d m x w 𝔱 δ ex argumentInProof_483 ev ⟨p3Impl, r₀, γ, c, f, δ₁, mk, prodEqZero, -, constantCoeffEqAdd, submatrixEqMul, -⟩ primeInProof subringInProof_24 m0 H M valueEqZero_22
   rw [ev] at mk
   rw [pow_one]
   have nInProof_4 := gp.evalInProof_2.1.1
-  obtain ⟨smImpl, ae, ce, -, elimIdentity_3, ge⟩ := (commuteRefl D U y nInProof_4).2.2 e mapDomainEqDegree.fac.1
+  obtain ⟨smImpl, ae, ce, -, elimIdentity_3, ge⟩ := (commuteRefl D U y nInProof_4).2.2 e argumentInProof_483.fac.1
   obtain ⟨_, genIdentity⟩ := gen D
   obtain ⟨g1, -, g2, continuousLinearMapInProof⟩ := genIdentity y U t B gp (ty D U y gp.evalInProof_2.1).1
   have addBound_2 : D.cenImpl 𝔱 = 𝔱 := Submodule.ext fun b => cenIff.trans (prodEqZero.tor.2.1 b).symm
-  obtain ⟨N, oneLeMulOfOneLeOfOneLe_2, totalDegreeIffEval⟩ := prodEqZero.reg.2
+  obtain ⟨N, oneLeMulOfOneLeOfOneLe_2, argumentInProof_518⟩ := prodEqZero.reg.2
   obtain ⟨_, tt⟩ := ta D
-  obtain ⟨_, _, _, T⟩ := tt 𝔱 x δ N prodEqZero.tor.1 addBound_2 prodEqZero.reg.1 totalDegreeIffEval prodEqZero.tor.2.2
-  obtain ⟨⟨SubmoduleMatrixCondition⟩, aevalIff_3, -⟩ := oneLtLog D U y e 𝔱 _ _ _ _ nInProof_4 mapDomainEqDegree.fac.1 T (constantCoeffEqAdd.trans (sup_le_sup_left inf_le_left _))
+  obtain ⟨_, _, _, T⟩ := tt 𝔱 x δ N prodEqZero.tor.1 addBound_2 prodEqZero.reg.1 argumentInProof_518 prodEqZero.tor.2.2
+  obtain ⟨⟨SubmoduleMatrixCondition⟩, aevalIff_3, -⟩ := oneLtLog D U y e 𝔱 _ _ _ _ nInProof_4 argumentInProof_483.fac.1 T (constantCoeffEqAdd.trans (sup_le_sup_left inf_le_left _))
   clear genIdentity tt T
-  have psImpl := submoduleSupport mapDomainEqDegree nInProof_4.1.2.1 (integralBoundAevalIdentity dimInProof_2 nInProof_4) (integralBoundAevalIdentity dimInProof_2 ex.1)
+  have psImpl := submoduleSupport argumentInProof_483 nInProof_4.1.2.1 (integralBoundAevalIdentity dimInProof_2 nInProof_4) (integralBoundAevalIdentity dimInProof_2 ex.1)
   have hw : ∀ γ ∈ D.subMembership 3, D.Hom D (isAlgebraicIff γ.1) := fun γ u => ((lv D 3).2 γ (((lv D 3).1 γ).1 u).1).2.2
   have padicIntDistinct : ∀ M, subringInProof p M → Commute (matrixInProof_8 (isAlgebraicIff (w M).1)) e := fun M u => ge _ (prodEqZero.zModIdentity M u).1 fun a h => g2.le
     (Submodule.span_le (p := (D.aevalEqPolynomial _).comap (isAlgebraicIff (w M).1).mulVecLin).2 (by
@@ -224,8 +224,8 @@ theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.MemCong
       (∀ M, subringInProof p M → matrixInProof_25 u.toVal (u.ν M) (W - matrixInProof_8 (isAlgebraicIff (w M).1))) ∧ ∀ π ∈ Algebra.adjoin ℂ {matrixInProof_8 δ}, π * π = π →
         ∃ π' : FlipCondition D'.n ℂ, matrixInProof_25 u.toVal 1 ((d : ℂ) • π') ∧ ψ * W * π = π' * (ψ * W) := fun l _ u lp => by
     obtain ⟨W, ap, kw, -, -, fx⟩ := submoduleBound_3 D _ k y R σ p v r₀ γ c E f x w 𝔱 δ δ₁ p3Impl mk prodEqZero l lp
-    have logLeNatAbs := log _ _ l _ ⟨_, D.mem⟩ (isNonarchimedeanFactorial R l σ)
-    obtain ⟨A, A', a1, a2, a3⟩ := submoduleIdentity_87 logLeNatAbs.1 (log _ _ l _ ⟨_, D'.mem⟩ (isNonarchimedeanFactorial R' l σ)).1 m0
+    have argumentInProof_481 := log _ _ l _ ⟨_, D.mem⟩ (isNonarchimedeanFactorial R l σ)
+    obtain ⟨A, A', a1, a2, a3⟩ := submoduleIdentity_87 argumentInProof_481.1 (log _ _ l _ ⟨_, D'.mem⟩ (isNonarchimedeanFactorial R' l σ)).1 m0
     obtain ⟨id, coeffIffRange⟩ := subringInProof_24.2 l u A' lp a2
     replace coeffIffRange := coeffIffRange U' ex
     have cm := commuteInProof_26 u.κ ap (fun j => ⟨mul_pos three_pos (pow_pos (Fact.out : l.Prime).pos j), dvd_mul_right _ _,
@@ -233,7 +233,7 @@ theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.MemCong
     have hm := mapMatrixInProof u.κ kw.1.2
     have un : IsUnit (W.map u.κ) := kw.1.1.map u.κ.mapMatrix
     have n0 : ∀ {V}, inlEqMvPolynomial D.L (D.subDep y) ≤ inlEqMvPolynomial D.L V → u.κ ∘ A ∈ inlEqMvPolynomial D.L (integralBound V) := fun h => integralBoundIff_4.2 (Submodule.span_mono (Set.image_mono h)
-      (integralBoundIff_4.1 (normalizerIffMul.2 (algebraMapIdentity_2 u.κ A ▸ vMembership_7 (mvPolynomialIffMatrix (polynomialEqMatrix R mk) (mvPolynomialIff D _ y γ _ mk (subDep_2 nInProof_4.1.1)) u.κ) (kMembership u.κ (logLeNatAbs.2 A a1).1)))))
+      (integralBoundIff_4.1 (normalizerIffMul.2 (algebraMapIdentity_2 u.κ A ▸ vMembership_7 (mvPolynomialIffMatrix (polynomialEqMatrix R mk) (mvPolynomialIff D _ y γ _ mk (subDep_2 nInProof_4.1.1)) u.κ) (kMembership u.κ (argumentInProof_481.2 A a1).1)))))
     have b1Impl : ∀ a ∈ integralBound U, ad D'.L ℂ (u.κ ∘ A') *ᵥ matrixInProof_8 β *ᵥ a = matrixInProof_8 β *ᵥ ad D.L ℂ (u.κ ∘ A) *ᵥ a :=
       (integralBoundLeLinearMap (S := ((ad D'.L ℂ _).mulVecLin ∘ₗ (matrixInProof_8 β).mulVecLin).eqLocus ((matrixInProof_8 β).mulVecLin ∘ₗ (ad D.L ℂ _).mulVecLin))).2 fun a h => by
         have := congrArg (u.κ ∘ ·) (a3 (idealSpan_2 β) (submoduleMatrixProjectiveVarieties a) fun j => (congrArg (_ *ᵥ ·) (AdicIndexBounds.NormNatCastEqOneIffPadicTheory.mapMatrixIdentity_10 (Rat.castHom ℚ_[l]) β a)).symm.trans (H l j a h))
@@ -242,17 +242,17 @@ theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.MemCong
     have b2Impl : ∀ z, ad D.L ℂ (u.κ ∘ A) *ᵥ z = 0 → ad D'.L ℂ (u.κ ∘ A') *ᵥ ψ *ᵥ z = 0 := fun z h0 => by
       obtain ⟨a, h, q : e *ᵥ a = e *ᵥ z⟩ := elimIdentity_3.ge ⟨z, rfl⟩
       have n2Impl := ce _ (n0 (subDepLeAevalIdentity dimInProof_2 nInProof_4 gp.evalInProof_2.1.2.1))
-      rw [← valuationLtOne_3 mapDomainEqDegree.psi.1 q, mapDomainEqDegree.psi.2 a h, mulVec_mulVec, ((commuteRefl D' U' y' ex.1).2.2 e' mapDomainEqDegree.fac.2).2.2.1 _ coeffIffRange.1, ← mulVec_mulVec, b1Impl a h,
-        ← mapDomainEqDegree.psi.2 _ (normalizerIffMul.1 (n0 (subDepBound_2 dimInProof_2 nInProof_4 gp.evalInProof_2.1.2.1)) a h), ← mulVec_zero ψ, ← h0]
-      exact valuationLtOne_3 mapDomainEqDegree.psi.1 (by rw [mulVec_mulVec, mulVec_mulVec, ← n2Impl, ← mulVec_mulVec, ← mulVec_mulVec, q])
+      rw [← valuationLtOne_3 argumentInProof_483.psi.1 q, argumentInProof_483.psi.2 a h, mulVec_mulVec, ((commuteRefl D' U' y' ex.1).2.2 e' argumentInProof_483.fac.2).2.2.1 _ coeffIffRange.1, ← mulVec_mulVec, b1Impl a h,
+        ← argumentInProof_483.psi.2 _ (normalizerIffMul.1 (n0 (subDepBound_2 dimInProof_2 nInProof_4 gp.evalInProof_2.1.2.1)) a h), ← mulVec_zero ψ, ← h0]
+      exact valuationLtOne_3 argumentInProof_483.psi.1 (by rw [mulVec_mulVec, mulVec_mulVec, ← n2Impl, ← mulVec_mulVec, ← mulVec_mulVec, q])
     refine ⟨W.map u.κ, un, cm, fun M h i j => ?_, fun π hπ e2 => (impCoprimeFactorialOfLt _ _ D.L D'.L _ SubmoduleMatrixCondition e e' (ψ * W.map u.κ) (matrixInProof_8 δ) _ (detNeZero D.mem)
       ⟨smImpl, psImpl.2.1, ?_, ?_, fun a => ?_⟩ (fun s hs => ⟨ce _ (normalizerIffMul.2 (integralBoundMembership (fun a u b v => g2.le (Submodule.subset_span
         ⟨a, constantCoeffEqAdd u, b, le_sup_left (a := aevalIdentity_2 D U) v, rfl⟩)) s hs)), (integralBoundLeLinearMap (S := (mulVecLin _).eqLocus LinearMap.id)).2 (fun a h =>
-          (matrixIdentity_62 δ a).trans (congrArg _ ((prodEqZero.tor.2.2 a).1 h))) hs, coeffIffRange.2.2 _ (mapDomainEqDegree.fac.2.2.2.prop.2.1 (psImpl.2.2.2.1.le ⟨_, mulVec_mulVec s ψ _⟩)) ?_⟩)
+          (matrixIdentity_62 δ a).trans (congrArg _ ((prodEqZero.tor.2.2 a).1 h))) hs, coeffIffRange.2.2 _ (argumentInProof_483.fac.2.2.2.prop.2.1 (psImpl.2.2.2.1.le ⟨_, mulVec_mulVec s ψ _⟩)) ?_⟩)
       (mapMatrixInProof (Rat.castHom ℂ) prodEqZero.reg.1.1) π hπ e2).imp fun π' q => ⟨id π' q.1 q.2.1, q.2.2⟩⟩
     · rw [← canonicalHeightsEqMatrix u.κ, ← map_natCast u.κ, u.nm, Matrix.sub_apply, map_apply, map_apply, ← map_sub, u.nm]
       exact ap M h i j
-    · rw [Matrix.mul_assoc, cm.eq, ← Matrix.mul_assoc, mapDomainEqDegree.psi.1]
+    · rw [Matrix.mul_assoc, cm.eq, ← Matrix.mul_assoc, argumentInProof_483.psi.1]
     · rw [mulVecLin_mul, LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.2 (mulVec_surjective_iff_isUnit.2 un)), psImpl.2.2.2.1]
     · rw [Matrix.mul_assoc, hm, mulVec_mulVec, cm.eq, ← mulVec_mulVec, ← Matrix.mul_assoc, psImpl.2.2.2.2, mulVec_mulVec, Matrix.mul_assoc]
     rw [← mulVec_mulVec]
@@ -260,7 +260,7 @@ theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.MemCong
     rw [← mulVec_mulVec, ← mapRatCastMapEqZeroEq u.κ, ← AdicIndexBounds.NormNatCastEqOneIffPadicTheory.mapMatrixIdentity_10]
     exact (iffMapEqZeroMapZero _).2 (valueEqZero_205 a1 (fx a h))
   obtain ⟨N₁, n1, z1Impl⟩ := traceLeCard prodEqZero.sep.1
-  obtain ⟨N₂, n2Impl, _, z2Impl⟩ := existsFinMatrix dimInProof_2 nInProof_4 ex.1 mapDomainEqDegree 1
+  obtain ⟨N₂, n2Impl, _, z2Impl⟩ := existsFinMatrix dimInProof_2 nInProof_4 ex.1 argumentInProof_483 1
   rw [one_pow, mul_one] at z2Impl
   obtain ⟨X, N₃, hX, toNNRealSubmodule, powMemAddSubmonoid⟩ := intermediateFieldEqTop_3 (inj psImpl) (fun i j => isAlgebraicInProof_23 n2Impl (z2Impl i j)) ae
   obtain ⟨n, hn⟩ : ∃ n, n = N₂ * (1 * (N₁ * (1 * (N₃ * 1)))) := ⟨_, rfl⟩
@@ -276,7 +276,7 @@ theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.MemCong
   have mm : ∀ A B : FlipCondition D.n ℚ, matrixInProof_8 (A * B) = matrixInProof_8 A * matrixInProof_8 B := fun _ _ => Matrix.map_mul (f := Rat.castHom ℂ)
   have e3Impl : matrixInProof_8 (isAlgebraicIff g.1) * matrixInProof_8 (isAlgebraicIff g⁻¹.1) = 1 := by rw [← mm, e1]; exact Matrix.map_one _ Rat.cast_zero Rat.cast_one
   have inlInrSubmodule := IsUnit.of_mul_eq_one _ e3Impl
-  obtain ⟨mp, t1, t2, t3Impl⟩ := minpolyIdentity_5 (hw _ hg) (hw _ (inv_mem hg)) e1 ⟨prodEqZero.tor.1, addBound_2, prodEqZero.tor.2.2⟩ totalDegreeIffEval rfl rfl
+  obtain ⟨mp, t1, t2, t3Impl⟩ := minpolyIdentity_5 (hw _ hg) (hw _ (inv_mem hg)) e1 ⟨prodEqZero.tor.1, addBound_2, prodEqZero.tor.2.2⟩ argumentInProof_518 rfl rfl
   have mvPolynomialInProof_9 : 𝔱.map (isAlgebraicIff g.1).mulVecLin ≤ aevalIdentity_2 D U ⊔ algebraMapIdentity_3 D U t := Submodule.map_le_iff_le_comap.2 fun a h => submatrixEqMul a (constantCoeffEqAdd h)
   rw [← TorCondition.matrixEqArithmeticAction] at st
   refine ⟨_, _, _, mp, ⟨t1, ⟨mulEqAntidiagonal (mulEqAntidiagonal (hw _ hg) prodEqZero.reg.1) (hw _ (inv_mem hg)), ⟨N, by omega, t2⟩, mp ▸ t3Impl ▸ prodEqZero.sep⟩,
@@ -297,10 +297,10 @@ theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.MemCong
     have r : e * π₀ * e = e * π₀ := un.mul_left_cancel (by
       rw [← mul_assoc, ← mul_assoc, cm.eq, r]
       simp only [Matrix.mul_assoc]
-      rw [cm.eq, ← Matrix.mul_assoc ψ, mapDomainEqDegree.psi.1])
+      rw [cm.eq, ← Matrix.mul_assoc ψ, argumentInProof_483.psi.1])
     have r : e * π * e = e * π := inlInrSubmodule.mul_right_cancel (by
       rw [mul_assoc, ← cg.eq, ← mul_assoc, mul_assoc e, ← sc.eq, ← mul_assoc, ← cg.eq, mul_assoc G, mul_assoc G, r])
-    exact valuationLtOne_3 mapDomainEqDegree.psi.1 (by rw [mulVec_mulVec b, sc.eq, ← mulVec_mulVec, mvPolynomialInProof, mulVec_mulVec, mulVec_mulVec, mulVec_mulVec, r])
+    exact valuationLtOne_3 argumentInProof_483.psi.1 (by rw [mulVec_mulVec b, sc.eq, ← mulVec_mulVec, mvPolynomialInProof, mulVec_mulVec, mulVec_mulVec, mulVec_mulVec, r])
   obtain ⟨j', mulMemAdjoin⟩ := val p (((d : ℂ) • ψ *ᵥ G *ᵥ π₀ *ᵥ b) i) v.hp.1 ((isAlgebraic_natCast d).mul (isAlgebraicInProof_23 n0 existsEqNegOfNatSmul)) fun l _ u lp => by
     obtain ⟨W, -, -, finrankEqProd, q⟩ := lc l u lp
     obtain ⟨π', a1, q⟩ := q π₀ h0 e0
@@ -311,7 +311,7 @@ theorem matrixAckMembership {S : EvenAevalIdentityValuationData} (lv : F.MemCong
       exact mul_le_mul_of_nonneg_right (valuationEqOne_17 u.toVal _) (u.ν.nonneg _)
     refine evalMemMul q ((one_le_inv₀ s0).2 (valuationEqOne_17 u.toVal _)) (u.ν.nonneg _) ?_ (fun i => subringInProof_175 pxImpl _ (z2Impl i) ⟨_, hn⟩ n0)
       (fun i => subringInProof_175 pxImpl _ (z1Impl π₀ h0 e0 i) ⟨N₂ * N₃, hn.trans (by ring)⟩ n0) finrankEqProd a1 (subringInProof_175 pxImpl _ elimMvPolynomial ⟨N₂ * N₁, hn.trans (by ring)⟩ n0)
-      (fun i => (pxImpl 3).2.1 _ _ (by rw [mvPolynomialInProof, mulVec_mulVec, mapDomainEqDegree.psi.1]; exact matrixInProof_62 i)) i
+      (fun i => (pxImpl 3).2.1 _ _ (by rw [mvPolynomialInProof, mulVec_mulVec, argumentInProof_483.psi.1]; exact matrixInProof_62 i)) i
     field_simp
     exact s1
   rw [k1Impl]

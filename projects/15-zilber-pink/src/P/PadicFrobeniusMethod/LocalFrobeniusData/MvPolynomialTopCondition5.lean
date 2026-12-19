@@ -93,11 +93,11 @@ theorem matrixIntegrableGt (w : SubringCountableCondition) (mvPolynomialSubring 
   rw [r, castEqMatrix _ β, ← Matrix.mul_assoc E', ← Matrix.smul_mul, q, ← Matrix.mul_assoc, ← Matrix.mul_assoc (padicIntDistinct e n), ← mulIdentity_33, a2, mulIdentity_33 k,
     Matrix.mul_assoc (padicIntDistinct e k)]
   exact ((subalgebraInProof_85 u).symm.trans (subalgebraInProof_85 (s2.1.map z.mapMatrix))).mul _)
-theorem injectiveIdentity_17 (w : SubringCountableCondition) (existsCastSubmatrix : MvPolynomialTopCondition_103) (rtImpl : MvPolynomialTopCondition_22) (grImpl : MvPolynomialTopCondition_158) (up : MvPolynomialTopCondition_180) (tr : MvPolynomialTopCondition_185) (injectiveIdentity : MvPolynomialTopCondition_192) : MvPolynomialTopCondition_77 := PureShimura.PadicFrobenius.SubgroupTopCondition.up (
-  mvPolynomialDepGt (mvPolynomialToLoc existsCastSubmatrix) <| mvPolynomialDepGt rtImpl <| mvPolynomialDepGt grImpl <| mvPolynomialDepGt up <| mvPolynomialDepGt tr <| mvPolynomialDepGt injectiveIdentity <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax subalgebraAutSubmoduleMatrix)) <|
-    mvPolynomialTop fun D C p _ e _ h3 _ K _ injectiveIdentity _ tr _ up _ grImpl _ ⟨E₀, rtImpl⟩ _ existsCastSubmatrix N β hAddBoundIdentity => by
+theorem injectiveIdentity_17 (w : SubringCountableCondition) (argumentInProof_466 : MvPolynomialTopCondition_103) (rtImpl : MvPolynomialTopCondition_22) (grImpl : MvPolynomialTopCondition_158) (up : MvPolynomialTopCondition_180) (tr : MvPolynomialTopCondition_185) (injectiveIdentity : MvPolynomialTopCondition_192) : MvPolynomialTopCondition_77 := PureShimura.PadicFrobenius.SubgroupTopCondition.up (
+  mvPolynomialDepGt (mvPolynomialToLoc argumentInProof_466) <| mvPolynomialDepGt rtImpl <| mvPolynomialDepGt grImpl <| mvPolynomialDepGt up <| mvPolynomialDepGt tr <| mvPolynomialDepGt injectiveIdentity <| mvPolynomialDepGt (mvPolynomialToLoc (mvPolynomialInstMax subalgebraAutSubmoduleMatrix)) <|
+    mvPolynomialTop fun D C p _ e _ h3 _ K _ injectiveIdentity _ tr _ up _ grImpl _ ⟨E₀, rtImpl⟩ _ argumentInProof_466 N β hAddBoundIdentity => by
   obtain ⟨-, finrankEqSubmodule, -⟩ := w.2 p e.toLoc
-  obtain ⟨g1, s, sl, g2⟩ := existsCastSubmatrix N
+  obtain ⟨g1, s, sl, g2⟩ := argumentInProof_466 N
   choose! A A1 A2 using injectiveIdentity N E₀ rtImpl
   obtain ⟨F, t, ht, f, rfl⟩ := rtImpl.1
   obtain ⟨S, hS⟩ := f.sec
@@ -160,6 +160,6 @@ theorem injectiveIdentity_17 (w : SubringCountableCondition) (existsCastSubmatri
   obtain ⟨d, cd, i⟩ := pIntegralAutomorphism_mul k₂ (pIntegralAutomorphism_inv k₁)
   obtain ⟨γ, l, y⟩ := ratLog i cd three_pos (c3Impl h3) (by rw [z, matrixIdentity_17, ← matrixIdentity_45 h]; exact mulMemExistsSingle (matrixMemExistsSingle_4 g').2.2 (existsSingleMembership h3 (matrixMemExistsSingle_4 g).2.2))
   exact ⟨γ, l, (by rw [← y, z, mul_assoc, mulEqOne_2 h, mul_one] : α' = algebraMapIffMul γ * α)⟩)
-theorem injectiveIdentityMatrix (w : SubringCountableCondition) (mvPolynomialSubring : ProdSymCondition) (matrixInProof_23 : MvPolynomialTopCondition_12) (gp : MvPolynomialTopCondition_7) (cn : MvPolynomialTopCondition_16) (existsCastSubmatrix : MvPolynomialTopCondition_103) (up : MvPolynomialTopCondition_180) (nb : MvPolynomialTopCondition_19) (rtImpl : MvPolynomialTopCondition_22) (integrableGt : MvPolynomialTopCondition_65) (isHomogeneousIdentity : MvPolynomialTopCondition_17)
-    (ge : MvPolynomialTopCondition_95) (existsSubalgebraIsAlgebraic : MvPolynomialTopCondition_85) (grImpl : MvPolynomialTopCondition_158) : MvPolynomialTopCondition_77 := injectiveIdentity_17 w existsCastSubmatrix rtImpl grImpl up (coprimeOneLeftObta existsSubalgebraIsAlgebraic gp) (matrixIntegrableGt w mvPolynomialSubring matrixInProof_23 cn nb integrableGt ge isHomogeneousIdentity (coprimeOneLeftObta existsSubalgebraIsAlgebraic gp))
+theorem injectiveIdentityMatrix (w : SubringCountableCondition) (mvPolynomialSubring : ProdSymCondition) (matrixInProof_23 : MvPolynomialTopCondition_12) (gp : MvPolynomialTopCondition_7) (cn : MvPolynomialTopCondition_16) (argumentInProof_466 : MvPolynomialTopCondition_103) (up : MvPolynomialTopCondition_180) (nb : MvPolynomialTopCondition_19) (rtImpl : MvPolynomialTopCondition_22) (integrableGt : MvPolynomialTopCondition_65) (isHomogeneousIdentity : MvPolynomialTopCondition_17)
+    (ge : MvPolynomialTopCondition_95) (existsSubalgebraIsAlgebraic : MvPolynomialTopCondition_85) (grImpl : MvPolynomialTopCondition_158) : MvPolynomialTopCondition_77 := injectiveIdentity_17 w argumentInProof_466 rtImpl grImpl up (coprimeOneLeftObta existsSubalgebraIsAlgebraic gp) (matrixIntegrableGt w mvPolynomialSubring matrixInProof_23 cn nb integrableGt ge isHomogeneousIdentity (coprimeOneLeftObta existsSubalgebraIsAlgebraic gp))
 end PureShimura.PadicEtaleCharts.subringInProof_3

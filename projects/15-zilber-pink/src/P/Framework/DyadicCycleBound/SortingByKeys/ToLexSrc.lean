@@ -79,9 +79,9 @@ lemma signTypeLeRflLe [LT I] [LT I'] (r : Fin L) (h1 : ∀ p, Y p (.inr none) = 
     (h2 : ∀ p q, p < q → Y p (.inr none) = 1 → Y q (.inr none) = 1 →
       signType r (Y p) ≤ signType r (Y q) ∧ (signType r (Y p) = signType r (Y q) → src p < src q))
     (c : InrInlCondition_2 (r.1 + 1 ≤ ·.1.1) X) : InrInlCondition_2 (r.1 ≤ ·.1.1) Y := by
-  intro p q u natDegreeEqEval aLePow hp hq hu e ⟨t, b⟩ ht
+  intro p q u argumentInProof_493 aLePow hp hq hu e ⟨t, b⟩ ht
   have hSignTypeIdentity : signType r (Y p) = signType r (Y u) := congrArg normedFieldEqNorm (funext fun b => e _ le_rfl)
-  obtain ⟨d1, s1⟩ := h2 p q natDegreeEqEval hp hq
+  obtain ⟨d1, s1⟩ := h2 p q argumentInProof_493 hp hq
   obtain ⟨d2, s2⟩ := h2 q u aLePow hq hu
   have dpq : signType r (Y p) = signType r (Y q) := by omega
   rcases Nat.eq_or_lt_of_le ht with h | h

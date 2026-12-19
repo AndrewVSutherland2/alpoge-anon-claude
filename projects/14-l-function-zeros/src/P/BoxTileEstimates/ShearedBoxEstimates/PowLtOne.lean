@@ -9,13 +9,13 @@ noncomputable section
 
 namespace ArtinLSeries.BoxTileEstimates.DivDivEqMulDivInvEqOneDivTheory
 
-theorem powLtOne_3 {o T G σ' k dEqAdd NF S K Λ hSumEqBy existsLinearMapMkContinuous frameIsForm sh : ℝ} (c₁ c : ℕ)
+theorem powLtOne_3 {o T G σ' k argumentInProof_457 NF S K Λ hSumEqBy existsLinearMapMkContinuous frameIsForm sh : ℝ} (c₁ c : ℕ)
     (hT : 100 ≤ T) (hIndepGt : T ≤ G) (hσ : 1 ≤ σ') (hk0Impl : 0 ≤ k) (hkT : k ≤ T) (ho : o = (T ^ (c₁ + 10))⁻¹)
-    (dirInProof_9 : 0 ≤ dEqAdd) (hCardLeR : dEqAdd ≤ T * G ^ 7) (hNFNonneg : 0 ≤ NF) (hNF : NF ≤ k * (σ' * T + σ' + 4))
-    (hS : S = dEqAdd + NF + G ^ 4 + 2) (hK : K = o ^ 2 / (8 * S + 4 * dEqAdd + 1))
+    (dirInProof_9 : 0 ≤ argumentInProof_457) (hCardLeR : argumentInProof_457 ≤ T * G ^ 7) (hNFNonneg : 0 ≤ NF) (hNF : NF ≤ k * (σ' * T + σ' + 4))
+    (hS : S = argumentInProof_457 + NF + G ^ 4 + 2) (hK : K = o ^ 2 / (8 * S + 4 * argumentInProof_457 + 1))
     (hValueNonneg_125 : 0 ≤ hSumEqBy) (hSLeMul_2 : hSumEqBy ≤ k * (σ' * G ^ 20))
-    (hLogIdentity_48 : existsLinearMapMkContinuous = 2 * dEqAdd * (hSumEqBy + 2000 * dEqAdd ^ 2 * (T ^ 2 + Real.log (2 * dEqAdd))))
-    (hfH : frameIsForm = hSumEqBy + dEqAdd ^ 2 * T ^ 2 + 2000 * dEqAdd ^ 2 * (T ^ 2 + Real.log (2 * dEqAdd)))
+    (hLogIdentity_48 : existsLinearMapMkContinuous = 2 * argumentInProof_457 * (hSumEqBy + 2000 * argumentInProof_457 ^ 2 * (T ^ 2 + Real.log (2 * argumentInProof_457))))
+    (hfH : frameIsForm = hSumEqBy + argumentInProof_457 ^ 2 * T ^ 2 + 2000 * argumentInProof_457 ^ 2 * (T ^ 2 + Real.log (2 * argumentInProof_457)))
     (hc : 3 * c₁ + 100 ≤ c) (hΛ : (σ' * G * T) ^ c ≤ Λ)
     (hsh : sh ≤ (T ^ (c₁ + 10))⁻¹ + (T + 1) ^ 2 * (1 + T) / Λ) :
     sh + existsLinearMapMkContinuous / (K * Λ) + (frameIsForm + G ^ 20 + 2000 * S * (2 * S / o)) / (K * Λ) < 1 := by
@@ -31,8 +31,8 @@ theorem powLtOne_3 {o T G σ' k dEqAdd NF S K Λ hSumEqBy existsLinearMapMkConti
   have hPowBound_95 : ∀ a : ℕ, G ^ a ≤ σ' * G ^ a := fun a => le_mul_of_one_le_left (hMatrixIdentity_2 a).le hσ
   have hKMembership_2 : k ≤ G := hkT.trans hIndepGt
   have hMap_15 : 1 ≤ G ^ 8 := one_le_pow₀ hG1Impl
-  have hPowEqBy_379 : dEqAdd ≤ G ^ 8 := by
-    calc dEqAdd ≤ T * G ^ 7 := hCardLeR
+  have hPowEqBy_379 : argumentInProof_457 ≤ G ^ 8 := by
+    calc argumentInProof_457 ≤ T * G ^ 7 := hCardLeR
       _ ≤ G * G ^ 7 := mul_le_mul_of_nonneg_right hIndepGt (hMatrixIdentity_2 7).le
       _ = G ^ 8 := by ring
   have hPowEqBy_257 : NF ≤ 6 * σ' * G ^ 2 := by
@@ -54,7 +54,7 @@ theorem powLtOne_3 {o T G σ' k dEqAdd NF S K Λ hSumEqBy existsLinearMapMkConti
     have := (hMatrixIdentity_2 4).le
     rw [hS]
     linarith
-  set den : ℝ := 8 * S + 4 * dEqAdd + 1 with renameElim
+  set den : ℝ := 8 * S + 4 * argumentInProof_457 + 1 with renameElim
   have hden0Impl : 0 < den := by linarith
   have hden : den ≤ 85 * σ' * G ^ 8 := by
     have h5 := hPowBound_95 8
@@ -63,16 +63,16 @@ theorem powLtOne_3 {o T G σ' k dEqAdd NF S K Λ hSumEqBy existsLinearMapMkConti
     calc hSumEqBy ≤ k * (σ' * G ^ 20) := hSLeMul_2
       _ ≤ G * (σ' * G ^ 20) := mul_le_mul_of_nonneg_right hKMembership_2 (by positivity)
       _ = σ' * G ^ 21 := by ring
-  have argumentInProof_397 : Real.log (2 * dEqAdd) ≤ 2 * G ^ 8 := (Real.log_le_self (by positivity)).trans (by linarith)
+  have argumentInProof_397 : Real.log (2 * argumentInProof_457) ≤ 2 * G ^ 8 := (Real.log_le_self (by positivity)).trans (by linarith)
   have hT2Impl : T ^ 2 ≤ G ^ 2 := pow_le_pow_left₀ hT0Impl.le hIndepGt 2
-  have hL : T ^ 2 + Real.log (2 * dEqAdd) ≤ 3 * G ^ 8 := by
+  have hL : T ^ 2 + Real.log (2 * argumentInProof_457) ≤ 3 * G ^ 8 := by
     have := hDetEqBy 2 8 (by norm_num)
     linarith
-  have hDistEqBy_2 : dEqAdd ^ 2 ≤ G ^ 16 := by
-    calc dEqAdd ^ 2 ≤ (G ^ 8) ^ 2 := pow_le_pow_left₀ dirInProof_9 hPowEqBy_379 2
+  have hDistEqBy_2 : argumentInProof_457 ^ 2 ≤ G ^ 16 := by
+    calc argumentInProof_457 ^ 2 ≤ (G ^ 8) ^ 2 := pow_le_pow_left₀ dirInProof_9 hPowEqBy_379 2
       _ = G ^ 16 := by ring
-  have hW : 2000 * dEqAdd ^ 2 * (T ^ 2 + Real.log (2 * dEqAdd)) ≤ 6000 * G ^ 24 := by
-    calc 2000 * dEqAdd ^ 2 * (T ^ 2 + Real.log (2 * dEqAdd)) ≤ 2000 * dEqAdd ^ 2 * (3 * G ^ 8) :=
+  have hW : 2000 * argumentInProof_457 ^ 2 * (T ^ 2 + Real.log (2 * argumentInProof_457)) ≤ 6000 * G ^ 24 := by
+    calc 2000 * argumentInProof_457 ^ 2 * (T ^ 2 + Real.log (2 * argumentInProof_457)) ≤ 2000 * argumentInProof_457 ^ 2 * (3 * G ^ 8) :=
           mul_le_mul_of_nonneg_left hL (by positivity)
       _ ≤ 2000 * G ^ 16 * (3 * G ^ 8) :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hDistEqBy_2 (by norm_num)) (by positivity)
@@ -81,14 +81,14 @@ theorem powLtOne_3 {o T G σ' k dEqAdd NF S K Λ hSumEqBy existsLinearMapMkConti
   have zModCastHom_3 := hPowBound_95 24
   have hPowEqBy_681 : existsLinearMapMkContinuous ≤ 12002 * σ' * G ^ 32 := by
     rw [hLogIdentity_48]
-    have hY : hSumEqBy + 2000 * dEqAdd ^ 2 * (T ^ 2 + Real.log (2 * dEqAdd)) ≤ 6001 * σ' * G ^ 24 := by linarith
-    calc 2 * dEqAdd * (hSumEqBy + 2000 * dEqAdd ^ 2 * (T ^ 2 + Real.log (2 * dEqAdd))) ≤ 2 * dEqAdd * (6001 * σ' * G ^ 24) :=
+    have hY : hSumEqBy + 2000 * argumentInProof_457 ^ 2 * (T ^ 2 + Real.log (2 * argumentInProof_457)) ≤ 6001 * σ' * G ^ 24 := by linarith
+    calc 2 * argumentInProof_457 * (hSumEqBy + 2000 * argumentInProof_457 ^ 2 * (T ^ 2 + Real.log (2 * argumentInProof_457))) ≤ 2 * argumentInProof_457 * (6001 * σ' * G ^ 24) :=
           mul_le_mul_of_nonneg_left hY (by positivity)
       _ ≤ 2 * G ^ 8 * (6001 * σ' * G ^ 24) := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
       _ = 12002 * σ' * G ^ 32 := by ring
   have hPowEqBy_515 : frameIsForm ≤ 6002 * σ' * G ^ 24 := by
     rw [hfH]
-    have h1 : dEqAdd ^ 2 * T ^ 2 ≤ G ^ 16 * G ^ 2 := mul_le_mul hDistEqBy_2 hT2Impl (by positivity) (by positivity)
+    have h1 : argumentInProof_457 ^ 2 * T ^ 2 ≤ G ^ 16 * G ^ 2 := mul_le_mul hDistEqBy_2 hT2Impl (by positivity) (by positivity)
     have h2 : G ^ 16 * G ^ 2 ≤ σ' * G ^ 24 := by
       calc G ^ 16 * G ^ 2 = G ^ 18 := by ring
         _ ≤ G ^ 24 := hDetEqBy 18 24 (by norm_num)

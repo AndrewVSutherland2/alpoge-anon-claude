@@ -45,12 +45,12 @@ theorem polynomialIdentity_2 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (hN
   intro z₀ tendstoGtCoeff m
   obtain ⟨F⟩ := S.logBoundRep hZImpl hNeInProof hz w (injectiveGtZMod_2 k) a
   rw [evalIdentity_11] at hL ⊢
-  obtain ⟨x, y, hy, e, lower, upper, isOpenMemTarget⟩ := S.distInlCondition hn F hZImpl hNeInProof k.succ_pos (injectiveGtZMod_2 k) hw 𝔭.finInf (den 𝔭)
+  obtain ⟨x, y, hy, e, lower, upper, argumentInProof_479⟩ := S.distInlCondition hn F hZImpl hNeInProof k.succ_pos (injectiveGtZMod_2 k) hw 𝔭.finInf (den 𝔭)
     (finInfDen hWeightedHomogeneousComponent).1 (finInfDen hWeightedHomogeneousComponent).2 (denNeIsCoprime hWeightedHomogeneousComponent k) hL
   have pos : (0 : ℝ) < k + 1 := by positivity
   have depth := (tendstoGtLog hWeightedHomogeneousComponent).2
   have bGt := S.bGt hWeightedHomogeneousComponent
-  refine ⟨((k + 1 : ℕ) : ℝ≥0)⁻¹ • x, by exact_mod_cast isOpenMemTarget, ?_⟩
+  refine ⟨((k + 1 : ℕ) : ℝ≥0)⁻¹ • x, by exact_mod_cast argumentInProof_479, ?_⟩
   push_cast at lower upper
   have main := div_le_div_of_nonneg_right (depthBound_3 F hWeightedHomogeneousComponent hy e) pos.le
   have distBound_4 := mul_le_mul_of_nonneg_left (sumBound_40 k.cast_nonneg lower) depth

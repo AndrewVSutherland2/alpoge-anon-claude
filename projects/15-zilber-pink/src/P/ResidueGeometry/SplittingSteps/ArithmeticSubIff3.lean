@@ -164,7 +164,7 @@ theorem arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ
     nlinarith
   have algebraMapEqSingle : ∀ i : Fin (s.boxSubmoduleZMod C₀ + 1), StepCondition (B.g (i + 1) • w) (R + 2 * s.lam * s.t) :=
     fun i => (stepCondition_3 (δ := 0) _).1 subringInProof_507
-  have mvPolynomialDvdAeval : (fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => B.g (i + 1) • w) =
+  have argumentInProof_489 : (fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => B.g (i + 1) • w) =
       fun i : Fin (s.boxSubmoduleZMod C₀ + 1) => yo (mvPolynomialPolynomial_2 B.X fun ω => ((i : ℕ) + 1 : ℕ) * lieLeNorm B.Y ω) ⊞₂ y := by
     funext i
     rw [algebraMapInProof_188, isometrySmulLipschitzWithEq, hsh.eqv _ _ hX, B.mvPolynomialInl, argumentInProof_444 _ (hgEImpl _)]
@@ -177,11 +177,11 @@ theorem arithmeticSubIff_12 (n : ℕ) {C₀ : ℕ} (h₀ : 10 ≤ C₀) (a : ℕ
     (derivationInProof_135 p) (inv_nonneg.2 (by linarith)) hLam_44 (by linarith)
     (by rw [intermediateFieldAdjoin_53]; linarith) (fun i => B.g (i + 1)) subringInProof_507 hzb (intermediateFieldAdjoin_53 ▸ hξ)
   refine ⟨L.evalIdentity_14 0 ξ, err, e0, e1, (L.stepConditionIff 0).2 rationalPoint_11, ?_, fun σ hσ => (e2 σ hσ).trans ?_⟩
-  · rw [mvPolynomialDvdAeval] at hξ
+  · rw [argumentInProof_489] at hξ
     refine subIff_91 p S.W S.T L j hj B.X B.Y E yo δ y ξ hsh hX hE.1 hXE argumentInProof_444 valueEqZero_14 hwr (fun i => ?_) hξ
       (rationalPoint_11.mono hboundaryEq)
     dsimp only
-    rw [← congrFun mvPolynomialDvdAeval i, radius, ← valueEqZero_4 (B.g (i + 1)), _root_.dist_smul, ← radius]
+    rw [← congrFun argumentInProof_489 i, radius, ← valueEqZero_4 (B.g (i + 1)), _root_.dist_smul, ← radius]
     exact ⟨(algebraMapEqSingle i).mono hboundaryEq, by nlinarith [spanLeCard (yo B.X) y, (ry.filterLeB S.W.mass).1]⟩
   · have d1 := distBound (yo B.X) (hiN s.subringMembership s.lam • S.T.G j E) (yo B.X) y
     rw [dist_self, dist_comm _ y, ← S.distIdentity_8] at d1

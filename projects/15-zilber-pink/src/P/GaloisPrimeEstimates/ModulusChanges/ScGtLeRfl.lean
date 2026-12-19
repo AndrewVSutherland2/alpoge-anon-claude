@@ -72,21 +72,21 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
       _ ≤ 3 * sc.T := by linarith
   obtain ⟨submoduleInProof_23, hLdef⟩ : ∃ submoduleInProof_23 : ℝ, submoduleInProof_23 = Real.log (2 * S / e₀) := ⟨_, rfl⟩
   rw [← hLdef] at hL0Impl hL
-  obtain ⟨matrixInProof_38, hMatrixAlgebraMap⟩ : ∃ matrixInProof_38 : ℝ, matrixInProof_38 = ((2 : ℕ) : ℝ) * G₀ + w.algebraMapInProof * ((2 : ℕ) : ℝ) * S * submoduleInProof_23 := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_485, hMatrixAlgebraMap⟩ : ∃ argumentInProof_485 : ℝ, argumentInProof_485 = ((2 : ℕ) : ℝ) * G₀ + w.algebraMapInProof * ((2 : ℕ) : ℝ) * S * submoduleInProof_23 := ⟨_, rfl⟩
   have hSLImpl : S * submoduleInProof_23 ≤ (6 * G₀) * (3 * sc.T) := mul_le_mul hPowBound_77 hL hL0Impl (by positivity)
   have hLogIdentity_86 : w.algebraMapInProof * (S * submoduleInProof_23) ≤ 18 * X := by
     have h := mul_le_mul_of_nonneg_left hSLImpl (by linarith : (0 : ℝ) ≤ w.algebraMapInProof)
     have e : w.algebraMapInProof * ((6 * G₀) * (3 * sc.T)) = 18 * X := by rw [hAlgebraMapEqEval]; ring
     linarith
   have hAlgebraMapEqMulNonneg_3 : 0 ≤ w.algebraMapInProof * (S * submoduleInProof_23) := mul_nonneg (by linarith) (mul_nonneg hS0 hL0Impl)
-  have hHspecIdentity : matrixInProof_38 = 2 * G₀ + 2 * (w.algebraMapInProof * (S * submoduleInProof_23)) := by rw [hMatrixAlgebraMap]; push_cast; ring
-  have hMatrixIdentity_11 : 0 ≤ matrixInProof_38 := by rw [hHspecIdentity]; linarith
-  have hHt : matrixInProof_38 ≤ sc.G := by rw [hHspecIdentity]; linarith
+  have hHspecIdentity : argumentInProof_485 = 2 * G₀ + 2 * (w.algebraMapInProof * (S * submoduleInProof_23)) := by rw [hMatrixAlgebraMap]; push_cast; ring
+  have hMatrixIdentity_11 : 0 ≤ argumentInProof_485 := by rw [hHspecIdentity]; linarith
+  have hHt : argumentInProof_485 ≤ sc.G := by rw [hHspecIdentity]; linarith
   have hSLeSubmoduleCompletion : 2 * S ≤ sc.G := by linarith
   have hZeroLocusDistinct : S ≤ sc.G := by linarith
   have hDLeCard : (Fintype.card w.D : ℝ) ≤ sc.G := by nlinarith
   have hScEqLeTrans : (100 : ℝ) ≤ sc.G := hT.trans hIndepGt
-  have hΛ : (Fintype.card w.D : ℝ) * (8 * S * ((2 : ℕ) : ℝ) ^ 3 * matrixInProof_38) / (sc.e / 4) ^ 3 ≤ sc.ω.Λ := by
+  have hΛ : (Fintype.card w.D : ℝ) * (8 * S * ((2 : ℕ) : ℝ) ^ 3 * argumentInProof_485) / (sc.e / 4) ^ 3 ≤ sc.ω.Λ := by
     refine le_trans ?_ sc.hPowBound
     rw [div_le_iff₀ (by positivity), div_pow, div_pow]
     have hR : sc.G ^ 20 / sc.e ^ 20 * (sc.e ^ 3 / 4 ^ 3) = sc.G ^ 20 / (64 * sc.e ^ 17) := by
@@ -97,14 +97,14 @@ theorem submoduleGt_100 (sc : UltrafilterTendstoAtTopRepData) (σ : L ≃ₐ[ℚ
     have hPowEqMulLeMulOfNonnegRight_2 : (4096 : ℝ) ≤ sc.G ^ 17 :=
       calc (4096 : ℝ) ≤ 100 ^ 17 := by norm_num
         _ ≤ sc.G ^ 17 := pow_le_pow_left₀ (by norm_num) hScEqLeTrans 17
-    have hCoeffInProof_8 : S * matrixInProof_38 ≤ sc.G * sc.G := mul_le_mul hZeroLocusDistinct hHt hMatrixIdentity_11 (by linarith)
-    have hCardIdentity_94 : (Fintype.card w.D : ℝ) * (S * matrixInProof_38) ≤ sc.G * (sc.G * sc.G) :=
+    have hCoeffInProof_8 : S * argumentInProof_485 ≤ sc.G * sc.G := mul_le_mul hZeroLocusDistinct hHt hMatrixIdentity_11 (by linarith)
+    have hCardIdentity_94 : (Fintype.card w.D : ℝ) * (S * argumentInProof_485) ≤ sc.G * (sc.G * sc.G) :=
       mul_le_mul hDLeCard hCoeffInProof_8 (mul_nonneg hS0 hMatrixIdentity_11) (by linarith)
-    have h8Impl : (Fintype.card w.D : ℝ) * (S * matrixInProof_38) * sc.e ^ 17 ≤ sc.G * (sc.G * sc.G) * 1 :=
+    have h8Impl : (Fintype.card w.D : ℝ) * (S * argumentInProof_485) * sc.e ^ 17 ≤ sc.G * (sc.G * sc.G) * 1 :=
       mul_le_mul hCardIdentity_94 hPowEqPowLeOne_2 (by positivity) (by positivity)
     have hMDivisibility := mul_le_mul_of_nonneg_right hPowEqMulLeMulOfNonnegRight_2 (by positivity : (0 : ℝ) ≤ sc.G ^ 3)
-    have e1 : (Fintype.card w.D : ℝ) * (8 * S * ((2 : ℕ) : ℝ) ^ 3 * matrixInProof_38) * (64 * sc.e ^ 17) =
-        4096 * ((Fintype.card w.D : ℝ) * (S * matrixInProof_38) * sc.e ^ 17) := by push_cast; ring
+    have e1 : (Fintype.card w.D : ℝ) * (8 * S * ((2 : ℕ) : ℝ) ^ 3 * argumentInProof_485) * (64 * sc.e ^ 17) =
+        4096 * ((Fintype.card w.D : ℝ) * (S * argumentInProof_485) * sc.e ^ 17) := by push_cast; ring
     have e2 : sc.G * (sc.G * sc.G) * 1 = sc.G ^ 3 := by ring
     have e3Impl : sc.G ^ 17 * sc.G ^ 3 = sc.G ^ 20 := by ring
     rw [e1]

@@ -48,13 +48,13 @@ end IsLittleOLogRpowAtTopRpowLtRpowOfTheory
 
 theorem scIdentity_3 (hH : NeZeroMeasurableConditionCondition) : ∃ hScIdentity_24 : ℕ, ∀ ce : ℕ, hScIdentity_24 ≤ ce → ∃ cS c₁ : ℕ,
     ∀ (continuousGtFderiv subalgebraMatrixOfReal K : ℕ), subalgebraMatrixOfReal ≤ ce → ∀ (ϑ h₀ a elimInProof_8 : ℝ), 0 < ϑ → (K * subalgebraMatrixOfReal + 1 : ℝ) ≤ h₀ →
-    ∀ countableAlgebraicNumbers : ℕ, c₁ * (ce + continuousGtFderiv + subalgebraMatrixOfReal + cS + K + ⌈a⌉₊ + ⌈elimInProof_8⌉₊ + ⌈h₀⌉₊ + 1) ≤ countableAlgebraicNumbers →
+    ∀ argumentInProof_456 : ℕ, c₁ * (ce + continuousGtFderiv + subalgebraMatrixOfReal + cS + K + ⌈a⌉₊ + ⌈elimInProof_8⌉₊ + ⌈h₀⌉₊ + 1) ≤ argumentInProof_456 →
     ∀ B : ℝ, ∃ x₀ : ℝ, ∀ x : ℝ, x₀ ≤ x → ∀ η : ℝ, x ^ (-a) ≤ η → η ≤ x ^ (-h₀) →
     ∀ n : ℕ, x ^ ϑ ≤ n → (n : ℝ) ≤ x ^ (0.95 : ℝ) →
-    ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), IndepCondition countableAlgebraicNumbers B x sc h → ∀ k₀ : ℤ, 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
+    ∀ (w : PairMemDomUpperData) (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), IndepCondition argumentInProof_456 B x sc h → ∀ k₀ : ℤ, 0 ≤ k₀ → |(k₀ : ℝ) * η| ≤ 1 →
     ∃ sc' : UltrafilterTendstoAtTopRepData, sc'.n = n ∧ sc'.T = sc.T ∧ sc'.Y = sc.Y ∧ sc'.e = (sc.T ^ ce)⁻¹ ∧ ResidueFamilyEstimates.TendstoNhdsCondition sc' ∧
       (∀ c : ℕ, c ≤ continuousGtFderiv → AddBoundThinThinData ce c B x sc' (h * Real.exp (-(k₀ * η)))) ∧
-      x ^ countableAlgebraicNumbers ≤ sc.T ∧ 0 < Real.log sc.Y ∧ Real.log sc.T ≤ Real.log sc.Y ∧ Real.log sc.Y ≤ B * Real.log x ∧
+      x ^ argumentInProof_456 ≤ sc.T ∧ 0 < Real.log sc.Y ∧ Real.log sc.T ≤ Real.log sc.Y ∧ Real.log sc.Y ≤ B * Real.log x ∧
       (∀ c : ℕ, c ≤ subalgebraMatrixOfReal → ∀ Θ : ℝ, (n : ℝ) ^ 4 ≤ Θ → Θ ≤ x ^ K → ∀ M : ℕ, (M : ℝ) ≤ x ^ elimInProof_8 →
         padicAlgCl c Θ sc' (h * Real.exp (-(k₀ * η))) η M) ∧
       LogCondition_9 w sc' (h * Real.exp (-(k₀ * η))) η cS ∧
@@ -65,7 +65,7 @@ theorem scIdentity_3 (hH : NeZeroMeasurableConditionCondition) : ∃ hScIdentity
   have hLeTransIdentity_170 : hHjj_5 ≤ ce := le_trans (le_max_left _ _) hce
   have hLeTransIdentity_26 : 20 ≤ ce := le_trans (le_max_right _ _) hce
   obtain ⟨cS, hcSImpl⟩ := hS ce hLeTransIdentity_170
-  refine ⟨cS, 2000, fun continuousGtFderiv subalgebraMatrixOfReal K hMulLeJ ϑ h₀ a elimInProof_8 hValuePos_4 hh₀ countableAlgebraicNumbers hBoundedDegreeIdentity_3 B => ?_⟩
+  refine ⟨cS, 2000, fun continuousGtFderiv subalgebraMatrixOfReal K hMulLeJ ϑ h₀ a elimInProof_8 hValuePos_4 hh₀ argumentInProof_456 hBoundedDegreeIdentity_3 B => ?_⟩
   obtain ⟨sumSubtypeAddSumSubtype, hNNRealIdentity_4⟩ : ∃ t : ℝ, t = min ϑ (1 / 20) := ⟨_, rfl⟩
   have hLtMinIdentity_12 : 0 < sumSubtypeAddSumSubtype := by rw [hNNRealIdentity_4]; exact lt_min hValuePos_4 (by norm_num)
   have hMinLeLeftIdentity_23 : sumSubtypeAddSumSubtype ≤ ϑ := by rw [hNNRealIdentity_4]; exact min_le_left _ _
@@ -88,7 +88,7 @@ theorem scIdentity_3 (hH : NeZeroMeasurableConditionCondition) : ∃ hScIdentity
   clear hHxpos_7
   have hx1 : 1 ≤ x := le_trans (by norm_num) hLeTransIdentity_119
   have hxpos : 0 < x := lt_of_lt_of_le one_pos hx1
-  obtain ⟨c0, rfl⟩ : ∃ c0, countableAlgebraicNumbers = c0 + 1 := ⟨countableAlgebraicNumbers - 1, by omega⟩
+  obtain ⟨c0, rfl⟩ : ∃ c0, argumentInProof_456 = c0 + 1 := ⟨argumentInProof_456 - 1, by omega⟩
   have hTBound_2 : (100 : ℝ) ≤ sc.T := sc.tEqLeSelfPowLe
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith
   have hLtOfLtOfLeIdentity : 0 < sc.T := by linarith

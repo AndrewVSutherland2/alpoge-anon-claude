@@ -130,7 +130,7 @@ abbrev LieSubmoduleSubmoduleCondition_2 (G : ℕ) := Fin G → Fin G → ℂ
 def coneImpl (g r M : ℕ) (x : ℂ × LieSubmoduleSubmoduleCondition_2 (g + r)) : (elimAddCases g r M → ℂ) × LieSubmoduleSubmoduleCondition_2 (g + r) :=
   (fun k => x.1 * co M (Matrix.of x.2) k, fun i j => x.2 i j - x.2 j i)
 
-theorem vEqZero_31 (b1Impl : B1Impl) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) (x : ℂ × LieSubmoduleSubmoduleCondition_2 (g + r))
+theorem vEqZero_31 (b1Impl : B1Impl) {M : ℕ} {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) (x : ℂ × LieSubmoduleSubmoduleCondition_2 (g + r))
     (hs : x.1 ≠ 0) (hT : Matrix.of x.2 ∈ upperLeftSiegelDomain g r) :
     AnalyticAt ℂ (coneImpl g r M) x ∧ ∀ v, fderiv ℂ (coneImpl g r M) x v = 0 → v = 0 := by
   have hcoImpl : ∀ k, AnalyticAt ℂ (fun T' : LieSubmoduleSubmoduleCondition_2 (g + r) => co M (Matrix.of T') k) x.2 := fun k =>
@@ -162,11 +162,11 @@ theorem vEqZero_31 (b1Impl : B1Impl) {M : ℕ} {𝒯 : Finset (Finset (toLexInPr
     have h3 := ((hl x.1 v.1).mul h2).unique h1
     rw [h2.deriv]
     simpa using h3
-  have h2 : Matrix.of v.2 = 0 := submoduleInProof_8.imm _ hT _ (-v.1 / x.1) hsym fun k => by
+  have h2 : Matrix.of v.2 = 0 := argumentInProof_510.imm _ hT _ (-v.1 / x.1) hsym fun k => by
     have := hk k
     field_simp
     linear_combination this
-  obtain ⟨c, hc⟩ := (submoduleInProof_8.off _ hT).2 none
+  obtain ⟨c, hc⟩ := (argumentInProof_510.off _ hT).2 none
   have h1 : v.1 = 0 := by
     have := hk (none, c)
     rw [h2] at this
@@ -181,7 +181,7 @@ theorem lift (L : submoduleFrame) (B : MvPolynomialSubringCondition_2) {M : ℕ}
     ∃ (w₀ : Fin n → ℂ) (ρ : ℝ) (β : (Fin n → ℂ) → Pt (g + r)), 0 < ρ ∧ Metric.ball w₀ ρ ⊆ U ∧
       (∀ i j, AnalyticOnNhd ℂ (fun w => β w i j) (Metric.ball w₀ ρ)) ∧
       ∀ w ∈ Metric.ball w₀ ρ, IntegralIdentityLogCondition 𝔮 (β w) ∧ IdealIndRenameBindData (co M (β w)) (Y w) ∧ β w ∈ F.detLog (upperLeftSiegelDomain g r) (co M) F.AlgebraicNumbersImpl p := by
-  have submoduleInProof_8 := B.extInProof_2 g r M c 𝒯 hg
+  have argumentInProof_510 := B.extInProof_2 g r M c 𝒯 hg
   obtain ⟨-, -, hdefImpl, hclImpl⟩ := B.extInProof_5 g r M c 𝒯 hg 𝔮 p hp
   have hNormalIdentity : SubSubmoduleCondition 𝔮 p := (((L.extInProof_3 g r).2.2 p hp.1).2.2.1 𝔮 hp).1
   obtain ⟨hAevalEqPow, -, hclosed, -⟩ := L.extInProof_12 g r 𝔮 p hNormalIdentity
@@ -204,7 +204,7 @@ theorem lift (L : submoduleFrame) (B : MvPolynomialSubringCondition_2) {M : ℕ}
   obtain ⟨w₀, ρ, β, hρ, h1, h2, h3⟩ := metricIdentity_5 W (coneImpl g r M) (fun w => (Y w, 0)) 0 δ hδ
     (fun w hw => (analyticAt_pi_iff.2 (hb hw).2.2).prod analyticAt_const)
     (fun w hw => by
-      obtain ⟨⟨V, hV, hV'⟩, ho⟩ := submoduleInProof_8.off p hp.1
+      obtain ⟨⟨V, hV, hV'⟩, ho⟩ := argumentInProof_510.off p hp.1
       obtain ⟨T, hT, s, hs, e⟩ := hclImpl (Y w)
         ⟨⟨V, hV, Finset.prod_ne_zero_iff.2 fun a ha => (hb hw).2.1 _ (Finset.prod_ne_zero_iff.1 hV' a ha)⟩,
           fun o => (ho o).imp fun a ha => (hb hw).2.1 _ ha⟩ fun k P hk hP => by
@@ -227,7 +227,7 @@ theorem lift (L : submoduleFrame) (B : MvPolynomialSubringCondition_2) {M : ℕ}
         map_mem_closure (f := fun x : ℂ × LieSubmoduleSubmoduleCondition_2 (g + r) => Matrix.of x.2) continuous_snd hx' fun y hy => hy.2
       have e4 : IsClosed {T : Pt (g + r) | T.IsSymm} := isClosed_eq continuous_id.matrix_transpose continuous_id
       exact hclosed _ (h.2 (closure_minimal (fun T hT => hT.1.1) e4 e3Impl)) e3Impl)
-    (fun x hx => vEqZero_31 B.hB1 submoduleInProof_8 x hx.1 hx.2.1)
+    (fun x hx => vEqZero_31 B.hB1 argumentInProof_510 x hx.1 hx.2.1)
   refine ⟨w₀, ρ, fun w => Matrix.of (β w).2, hρ, fun w hw => (hb (Metric.ball_subset_closedBall (h1 hw))).1,
     fun i j w hw => analyticAt_pi_iff.1 (analyticAt_pi_iff.1 (analyticAt_snd.comp (h2 w hw)) i) j, fun w hw => ?_⟩
   obtain ⟨⟨hs, hT⟩, e⟩ := h3 w hw

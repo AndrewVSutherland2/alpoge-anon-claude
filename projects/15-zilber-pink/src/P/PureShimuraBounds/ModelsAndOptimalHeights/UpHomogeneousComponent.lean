@@ -40,9 +40,9 @@ theorem isHomogeneousMemAlgebraMap {D : Dt} {r k : ℕ} {θ : Fin r → FrameMat
   · rintro ⟨_, rfl, s, s0, e⟩
     exact (derivationRatFunc_2 _ u).elim fun F h => ⟨_, rfl, F, h, _, mul_ne_zero s0 (argumentInProof_399 _ F h), by beta_reduce at e; rw [e, f3Impl _ F h, smul_smul]; rfl⟩
 include isHomogeneousIdentity evalEqOne n1
-theorem fin : MvPolynomialEvalCondition_4 := fun isUnitComap mapDomainEqDegree leCiSupBddAboveRangeLe n L J M s m sl M0 M3Impl l Γ ixImpl r' Θ isOfFinOrderInProof_8 m₀ => by
-  obtain ⟨R, R1Impl, k, B, r, θ, ζ, 𝒬, lamBinEntropy, finsuppAntidiagIffDegree, q1Impl, q2Impl⟩ := mapDomainEqDegree n L J M s m sl M0 M3Impl l Γ ixImpl r' Θ isOfFinOrderInProof_8 m₀
-  obtain ⟨fromBlocksIdentity, el⟩ := leCiSupBddAboveRangeLe n L J M R m ⟨sl.1.trans k, fun a b c => (sl.2 a b c).trans (Int.ofNat_le.2 k)⟩ M0 M3Impl (l.trans k) r θ ζ finsuppAntidiagIffDegree
+theorem fin : MvPolynomialEvalCondition_4 := fun isUnitComap argumentInProof_483 leCiSupBddAboveRangeLe n L J M s m sl M0 M3Impl l Γ ixImpl r' Θ isOfFinOrderInProof_8 m₀ => by
+  obtain ⟨R, R1Impl, k, B, r, θ, ζ, 𝒬, lamBinEntropy, finsuppAntidiagIffDegree, q1Impl, q2Impl⟩ := argumentInProof_483 n L J M s m sl M0 M3Impl l Γ ixImpl r' Θ isOfFinOrderInProof_8 m₀
+  obtain ⟨argumentInProof_473, el⟩ := leCiSupBddAboveRangeLe n L J M R m ⟨sl.1.trans k, fun a b c => (sl.2 a b c).trans (Int.ofNat_le.2 k)⟩ M0 M3Impl (l.trans k) r θ ζ finsuppAntidiagIffDegree
   have m1 : congruenceSubgroup L J M ≤ congruenceSubgroup L J 1 := fun _ u => mvPolynomialInProof_2.subMembershipMembership (D := ⟨n, L, J, m⟩) lv (mvPolynomialInProof_2.subgroupEquiv_2 (M := M) lv u)
   obtain ⟨φ, c1⟩ := finsuppAntidiagIffDegree.form.elim fun _ u => isHomogeneousMemAlgebraMap (D := ⟨n, L, J, m⟩) lv fr ho m1 u.2.2.1
   obtain ⟨Z, c2⟩ := lamBinEntropy.form.elim fun _ u => isHomogeneousMemAlgebraMap (D := ⟨n, L, J, m⟩) lv fr ho (inf_le_right.trans m1) u.2.2.1
@@ -92,7 +92,7 @@ theorem fin : MvPolynomialEvalCondition_4 := fun isUnitComap mapDomainEqDegree l
       rw [e1] at this
       rw [Pi.smul_apply, smul_eq_mul, div_mul_eq_mul_div, eq_div_iff a0, mul_comm]
       exact (map_mul σ _ _).symm.trans this⟩
-    obtain ⟨a1, a2, a3⟩ := SubgroupEqDivIffTheory.OfNatLeRelIndexTheory.impCastMul fromBlocksIdentity (lt_of_lt_of_le (by omega) (sBound_7 R)) (matrixValuationSubring.mono R1Impl.le) Γ
+    obtain ⟨a1, a2, a3⟩ := SubgroupEqDivIffTheory.OfNatLeRelIndexTheory.impCastMul argumentInProof_473 (lt_of_lt_of_le (by omega) (sBound_7 R)) (matrixValuationSubring.mono R1Impl.le) Γ
       ⟨ixImpl.1, ixImpl.2.imp fun _ t => ⟨t.1.trans k, t.2⟩⟩ V c r' Θ δ d e K e0 f z comapIffValuation matrixInProof_23
     have oneMemPow : ∀ e, (R : ℝ) * towerBound n (ackermannBound R) δ e ≤ towerBound n (ackermannBound (ackermannBound s)) δ e := fun e => by
       exact_mod_cast SubgroupEqDivIffTheory.OfNatLeRelIndexTheory.mulLeSubmodule_4 n δ e (sBound_7 R) le_rfl (algebraMapMemV R1Impl)

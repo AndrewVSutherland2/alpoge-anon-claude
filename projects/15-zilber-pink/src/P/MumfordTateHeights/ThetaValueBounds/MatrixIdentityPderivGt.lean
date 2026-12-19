@@ -79,10 +79,10 @@ theorem wordInProof {m n : Type} {U : Submodule ℚ (Matrix m n ℚ)} {X Y : ℕ
   h.trans (Submodule.span_mono fun _ h => ⟨h.1, h.2.imp fun _ h => ⟨fun i j => (h.1 i j).trans (by exact_mod_cast le), h.2⟩⟩)
 
 theorem matrixIdentityPderivGt_2 : ExtSubmoduleFieldCondition_3 := by
-  intro ⟨f, f3Impl, _, matrixIdentity_5, _, b, _⟩ h0 h1 n1 grpOverEqSpan detEqFromCols pt dg pderivGt mvPolynomialSubring gp c1 g c c0
+  intro ⟨f, f3Impl, _, matrixIdentity_5, _, b, _⟩ h0 h1 n1 grpOverEqSpan argumentInProof_458 pt dg pderivGt mvPolynomialSubring gp c1 g c c0
   refine impInProof (dvdMulRightDvdMulLeftGt (dvdMulRightDvdMulLeftGt (mvPolynomialSubring g c c0) (gp g)) (dvdMulRightDvdMulLeftGt (b.2.2.1 g c c0) (f.frameInProof_26 g c c0))) ?_
   rintro M M0 ⟨⟨⟨e₁, mvPolynomialSubring⟩, C, gp⟩, ⟨C₀, C0, lo⟩, modelInProof, -⟩ r
-  obtain ⟨m, e₂, detEqFromCols⟩ := detEqFromCols (idealMvPowerSeries_2 g)
+  obtain ⟨m, e₂, argumentInProof_458⟩ := argumentInProof_458 (idealMvPowerSeries_2 g)
   obtain ⟨e₃, dg⟩ := dg (idealMvPowerSeries_2 g)
   obtain ⟨e₄, pderivGt⟩ := pderivGt (idealMvPowerSeries_2 g) M (m * r) modelInProof M0
   obtain ⟨e₅, c1⟩ := c1 g r m
@@ -133,8 +133,8 @@ theorem matrixIdentityPderivGt_2 : ExtSubmoduleFieldCondition_3 := by
     rw [hp]
     push_cast
     gcongr
-  obtain ⟨A, D, a1, a2⟩ := detEqFromCols _ _ p T'.mNePolynomial d.1 (Nat.cast_nonneg _) (sizeInProof_2 b3Impl pPImpl)
-  clear detEqFromCols
+  obtain ⟨A, D, a1, a2⟩ := argumentInProof_458 _ _ p T'.mNePolynomial d.1 (Nat.cast_nonneg _) (sizeInProof_2 b3Impl pPImpl)
+  clear argumentInProof_458
   rw [show ((p : ℝ) + 2) ^ e₂ = δ by exact_mod_cast hδ.symm] at a1
   have hDivNat : ∀ l, D l ≤ δ := fun l => by exact_mod_cast (a1 l).2.1
   obtain ⟨k₁, _, l1, d1, gp⟩ := gp τ k hk

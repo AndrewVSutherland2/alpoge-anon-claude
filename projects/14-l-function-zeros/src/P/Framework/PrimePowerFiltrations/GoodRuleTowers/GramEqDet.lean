@@ -152,11 +152,11 @@ private theorem spanGe (hp : 3 ≤ p) (a : σ × Λ × Fin n → ℝ≥0) :
     fun α i => funext fun ω => by
       simp [submoduleZMod_14, natDegreeNeEval, Matrix.one_apply, apply_ite (digitAt p 0 : ZMod (p ^ (m + 1)) → ZMod p),
         ConjMetricSpaceTheory.zModIdentity_8]
-  have isOpenMemTarget := chartImpl (D := D) hE 1 isUnit_one _ hγ (fun α => spanUniv_10 T (fun q => a (α, q)) (E α))
+  have argumentInProof_479 := chartImpl (D := D) hE 1 isUnit_one _ hγ (fun α => spanUniv_10 T (fun q => a (α, q)) (E α))
     (by simpa only [one] using fun α => (matrixConditionSubmoduleMatrix (hU α) h (addMemIcc T (E α) _)).2)
     (by simpa only [one] using fun α => matrixGtIndicatorBase_2 T (hU α) h fun q => a (α, q)) hp
-  simp only [digit] at isOpenMemTarget
-  exact ⟨_, _, hγ, isOpenMemTarget⟩
+  simp only [digit] at argumentInProof_479
+  exact ⟨_, _, hγ, argumentInProof_479⟩
 theorem integrableLeDoubleFactorial (hp : 3 ≤ p) (a : σ × Λ × Fin n → ℝ≥0) : IntegrableDoubleFactorialCondition (gramEqDet T E a) := by
   obtain ⟨Ξ, γ, hγ, hn⟩ := spanGe T h hE hp a
   obtain ⟨𝒦, flat, mem, -⟩ := D.flat (IsDenseHjTheory.zModGt hE)

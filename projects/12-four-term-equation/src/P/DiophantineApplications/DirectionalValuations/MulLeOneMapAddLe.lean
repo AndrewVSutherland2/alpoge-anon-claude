@@ -288,15 +288,15 @@ theorem powIdentity_628 (x y z : F) : instValuationSubringMax D x y z =
       y ^ 2 * (pairEqBase D z * pairEqInt D x) + z ^ 2 * (pairEqBase D x * pairEqInt D y) + -(z ^ 2 * (pairEqBase D y * pairEqInt D x)) := by
   unfold instValuationSubringMax; ring
 
-theorem addLeM (u : Valuation F Γ) {M : Γ} (t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel powBoundInProof_10 : F) (h1 : u t1 ≤ M)
-    (h2 : u t2 ≤ M) (h3 : u t3Impl ≤ M) (h4 : u univPiFinset ≤ M) (h5 : u ltOfLeOfNeSubAddCancel ≤ M) (h6Impl : u powBoundInProof_10 ≤ M) :
-    u (t1 + -t2 + -t3Impl + univPiFinset + ltOfLeOfNeSubAddCancel + -powBoundInProof_10) ≤ M := by
+theorem addLeM (u : Valuation F Γ) {M : Γ} (t1 t2 t3Impl univPiFinset argumentInProof_482 powBoundInProof_10 : F) (h1 : u t1 ≤ M)
+    (h2 : u t2 ≤ M) (h3 : u t3Impl ≤ M) (h4 : u univPiFinset ≤ M) (h5 : u argumentInProof_482 ≤ M) (h6Impl : u powBoundInProof_10 ≤ M) :
+    u (t1 + -t2 + -t3Impl + univPiFinset + argumentInProof_482 + -powBoundInProof_10) ≤ M := by
   rw [← Valuation.map_neg u t2, ← Valuation.map_neg u t3Impl, ← Valuation.map_neg u powBoundInProof_10] at *
   exact u.map_add_le (u.map_add_le (u.map_add_le (u.map_add_le (u.map_add_le h1 h2) h3) h4) h5) h6Impl
 
-theorem addLtM_3 (u : Valuation F Γ) {M : Γ} (t1 t2 t3Impl univPiFinset ltOfLeOfNeSubAddCancel powBoundInProof_10 : F) (h1 : u t1 < M)
-    (h2 : u t2 < M) (h3 : u t3Impl < M) (h4 : u univPiFinset < M) (h5 : u ltOfLeOfNeSubAddCancel < M) (h6Impl : u powBoundInProof_10 < M) :
-    u (t1 + -t2 + -t3Impl + univPiFinset + ltOfLeOfNeSubAddCancel + -powBoundInProof_10) < M := by
+theorem addLtM_3 (u : Valuation F Γ) {M : Γ} (t1 t2 t3Impl univPiFinset argumentInProof_482 powBoundInProof_10 : F) (h1 : u t1 < M)
+    (h2 : u t2 < M) (h3 : u t3Impl < M) (h4 : u univPiFinset < M) (h5 : u argumentInProof_482 < M) (h6Impl : u powBoundInProof_10 < M) :
+    u (t1 + -t2 + -t3Impl + univPiFinset + argumentInProof_482 + -powBoundInProof_10) < M := by
   rw [← Valuation.map_neg u t2, ← Valuation.map_neg u t3Impl, ← Valuation.map_neg u powBoundInProof_10] at *
   exact u.map_add_lt (u.map_add_lt (u.map_add_lt (u.map_add_lt (u.map_add_lt h1 h2) h3) h4) h5) h6Impl
 

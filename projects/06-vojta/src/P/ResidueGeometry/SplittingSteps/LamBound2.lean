@@ -49,11 +49,11 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.distBound_63 (n C₀ : ℕ)
   have mulMemOfReal : s.J⁻¹ ^ 3 ≤ 1 / 2 :=
     calc s.J⁻¹ ^ 3 ≤ 2⁻¹ ^ 3 := by gcongr
       _ ≤ 1 / 2 := by norm_num
-  have isOpenMemTarget := distLeBinEntropy (T.hLtInProof_2 j hj).eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hL hL' h mulMemOfReal
+  have argumentInProof_479 := distLeBinEntropy (T.hLtInProof_2 j hj).eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hL hL' h mulMemOfReal
   have dimInProof := binEntropyBound _ _ (by positivity) le_rfl (log p)
   have small : s.tiImpl 2 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (by linarith))
-  rw [ZMod.card, mul_zero, zero_add] at isOpenMemTarget
-  refine isOpenMemTarget.trans (le_trans ?_ (dimInProof.trans small))
+  rw [ZMod.card, mul_zero, zero_add] at argumentInProof_479
+  refine argumentInProof_479.trans (le_trans ?_ (dimInProof.trans small))
   gcongr
   nlinarith
 theorem _root_.Arithmetic.AbsoluteValueCastCondition.distBound_64 (n C₀ : ℕ)
@@ -87,7 +87,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.lamBound_24 : ∀ᶠ s : Sc
     Arithmetic.AbsoluteValueCastCondition.lamBound_4 2 1 17 (Arithmetic.AbsoluteValueCastCondition.xLeSubring (by norm_num)),
     Arithmetic.AbsoluteValueCastCondition.lamBound_16,
     Arithmetic.AbsoluteValueCastCondition.lamBound_2] with s clip tiImpl ⟨_, hi⟩ ⟨h2, hl, _⟩ L _ x a hx ha h
-  have isOpenMemTarget := clip x a hx (ha.trans (pow_le_pow_right₀ (by linarith) (by norm_num))) <|
+  have argumentInProof_479 := clip x a hx (ha.trans (pow_le_pow_right₀ (by linarith) (by norm_num))) <|
     (abs_le_of_sq_le_sq' (by rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith)]; linarith) a.coe_nonneg).2
-  exact (mul_le_mul hi isOpenMemTarget dist_nonneg (by linarith)).trans (by simpa using tiImpl)
+  exact (mul_le_mul hi argumentInProof_479 dist_nonneg (by linarith)).trans (by simpa using tiImpl)
 end ArithmeticProofFramework.ResidueGeometry.InjInjectivePadicValNatData

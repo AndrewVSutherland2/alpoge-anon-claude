@@ -47,13 +47,13 @@ private theorem lowIdentity_11 (hE : IsUniformLocal E) (h : IsBoundedWeight p γ
 variable (D) in
 theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim (hp : 7 ≤ p) (hE : IsUniformLocal E) :
     ∃ hyInProof_2, FlatComapBoundMemSpanData (truncEntropySum W n E) hyInProof_2 (IsDenseHjTheory.spanRange_7 D E) (SpanGenerator D E) := by
-  obtain ⟨hyInProof_2, topInProof, comapBound⟩ := lamEqFinrankIdentity D hE
+  obtain ⟨hyInProof_2, argumentInProof_516, comapBound⟩ := lamEqFinrankIdentity D hE
   have mass : ∀ {η l : ℝ} (h : ResidueGeometry.IsAdmissibleWindow p η l) (L : GoodRuleTower D η l) {j : ℕ}, j ≤ n →
       conePairing (low D n (windowIndicator η l) j E) (entropyFiltration W E) ≤ conePairing ((L.G j).up n E) (entropyFiltration W E) := by
     intro η l h L j hj
     rw [matrixIdentity, matrixIdentity _ (entropyFiltration W E), matrixEqMul_22 hp hE (indicatorBase_2 _ _) hj, weightMass, h.indicatorBaseIdentity.1,
       ((L.good _).matrixGtIndicatorBase h hj).2.2.2.2.1 E hE]
-  refine ⟨hyInProof_2, topInProof, IsDenseHjTheory.spanRange_9 hE, comapBound, fun x y hxy => ?_, fun x y hxy => ?_,
+  refine ⟨hyInProof_2, argumentInProof_516, IsDenseHjTheory.spanRange_9 hE, comapBound, fun x y hxy => ?_, fun x y hxy => ?_,
     fun x y x' y' hxy hxy' => ?_⟩
   · cases hxy
     exacts [lowMembership (indicatorBase_2 _ _) _, ⟨_, fun _ => IsBoundedWeight.const 1, (spanRangeIdentity_2 hE).symm⟩]
@@ -132,9 +132,9 @@ theorem FamImpl.box (hp : 7 ≤ p) (F : FamImpl D γ X) (F' : FamImpl D γ' X') 
   eqv j g E hE := by rw [isometrySmulLipschitzWithEq, F.eqv j g E hE, F'.eqv j g E hE]
   unit j β E hE := by simp only [F.unit j β E hE, F'.unit j β E hE]
   sh n j j' i hj hj' hi := addIdentity_73 (F.eqvRefl hp hj) (F'.eqvRefl hp hj) (fun E hE => by
-      have isOpenMemTarget := (exists_span_eq_maximalIdeal_card_eq_ringKrullDim D hp hE).choose_spec.genRefl ((F.span hj hE).box (F'.span hj hE))
-      rw [← lowIdentity_11 hE F.coneAckMembershipNe F'.coneAckMembershipNe] at isOpenMemTarget
-      exact matrixCondition_20 hp hE (lowInProof_4 (F.coneAckMembershipNe.add F'.coneAckMembershipNe) j) isOpenMemTarget)
+      have argumentInProof_479 := (exists_span_eq_maximalIdeal_card_eq_ringKrullDim D hp hE).choose_spec.genRefl ((F.span hj hE).box (F'.span hj hE))
+      rw [← lowIdentity_11 hE F.coneAckMembershipNe F'.coneAckMembershipNe] at argumentInProof_479
+      exact matrixCondition_20 hp hE (lowInProof_4 (F.coneAckMembershipNe.add F'.coneAckMembershipNe) j) argumentInProof_479)
     (F.eqvRefl hp hj').eqv (F'.eqvRefl hp hj').eqv (F.sh n j j' i hj hj' hi) (F'.sh n j j' i hj hj' hi)
 variable (D) in
 theorem matrixPos (hp : 7 ≤ p) (h : IsWindowRangeWeight p γ) {ε : ℝ} (hε : 0 < ε) :

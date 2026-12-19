@@ -57,7 +57,7 @@ theorem filterLeBound (τ : S.valuationLePow_3.CharZeroInjectiveCondition) : ∃
       norm_num
       linarith
   obtain ⟨g, I, n, hI, hn⟩ := S.pairwiseEqValuationBound τ
-  choose ν detEqFromCols mem pts sum using fun i =>
+  choose ν argumentInProof_458 mem argumentInProof_498 sum using fun i =>
     suppEqSum hm (fun k => τ.u k i) (fun k => n k i) fun k => (hn k).1.1 i
   refine ⟨ν, fun i ℓ h => ⟨_, Nat.dvd_of_mem_primeFactors (primeFactorsIff.1 (mem i ℓ h))⟩, fun x y hy => ?_,
     fun y ρ c ε hε hy => ?_⟩
@@ -81,13 +81,13 @@ theorem filterLeBound (τ : S.valuationLePow_3.CharZeroInjectiveCondition) : ∃
     filter_upwards [hy, size, S.oneLeLam_3, S.logBound_146 (C := S.c₀ * (τ.m : ℝ) ^ (3 / 2 : ℝ)) (B := τ.m)
       (mul_nonneg S.hA.nonneg (by positivity)) (Nat.cast_nonneg _) a0 (half_pos hε)]
       with i ⟨fin, int, hρ, hc⟩ size ⟨hl, hJImpl, _⟩ err
-    have ssImpl := S.hA.clsInProof_5 τ.m (fun k => I k i) (g i) (ν i) (detEqFromCols i) (a * (S.lam i * R.J i)) (hI i)
-      (fun ℓ hℓ h hh => pts i ℓ ▸ (hn _).2.2 i ℓ (mem i ℓ hℓ) h hh) (fun k => le_trans ?_ (size k)) _ _ fin int
+    have ssImpl := S.hA.clsInProof_5 τ.m (fun k => I k i) (g i) (ν i) (argumentInProof_458 i) (a * (S.lam i * R.J i)) (hI i)
+      (fun ℓ hℓ h hh => argumentInProof_498 i ℓ ▸ (hn _).2.2 i ℓ (mem i ℓ hℓ) h hh) (fun k => le_trans ?_ (size k)) _ _ fin int
     · have main := mul_le_mul_of_nonneg_left hc
         (show 0 ≤ 5 * (τ.m : ℝ) ^ (3 / 4 : ℝ) * (a * (S.lam i * R.J i)) by positivity)
       have := mul_le_mul_of_nonneg_right close.le (show 0 ≤ (S.lam i : ℝ) ^ 2 * R.J i by positivity)
       linarith [err _ (Nat.cast_nonneg _) hρ]
-    · rw [Finset.sum_congr rfl fun ℓ hℓ => by rw [pts i ℓ, (Finset.mem_filter.1 hℓ).2]]
+    · rw [Finset.sum_congr rfl fun ℓ hℓ => by rw [argumentInProof_498 i ℓ, (Finset.mem_filter.1 hℓ).2]]
       refine Finset.sum_le_sum_of_subset_of_nonneg (fun ℓ hℓ => ?_) fun ℓ _ _ =>
         mul_nonneg dist_nonneg (Real.log_natCast_nonneg _)
       exact (Finset.mem_filter.1 hℓ).2 ▸ mem i ℓ (Finset.mem_filter.1 hℓ).1

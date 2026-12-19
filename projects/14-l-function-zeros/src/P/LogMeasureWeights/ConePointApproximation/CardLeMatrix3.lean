@@ -161,7 +161,7 @@ theorem cardLeMatrix_11 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
     · exact (ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.submoduleMatrixSpanRange_2 S (MeasurableSetConeTheory.LeTsubOfAddLeRightZeroTsubTheory.measurableConditionGt_2 n hi)
         (ExportDependsOnTheory.submoduleHASubmodule (U1Impl π))).mono (zInProof_2 (ExportDependsOnTheory.submoduleInjective_2 _ _) (hOnePoint π))
     · exact (ZeroFreeHalfPlane.HLIndicatorOfNotMemTheory.submoduleMatrixSpanRange_2 S (MeasurableSetConeTheory.LeTsubOfAddLeRightZeroTsubTheory.measurableConditionGt_2 n hi) (U2Impl i)).mono (hByIdentity_103 i)
-  have finsuppEqAdd : ∀ π, (N.card : ℝ) * σ * weightNormSqSum p n (a π) (c π) + hi * eNNRealLeMetric p n (c π) - 2 ≤
+  have argumentInProof_472 : ∀ π, (N.card : ℝ) * σ * weightNormSqSum p n (a π) (c π) + hi * eNNRealLeMetric p n (c π) - 2 ≤
       conePairing (fibZMod p (insert OnePoint.infty N) z s) (labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s) := by
     intro π
     refine ArtinLSeries.InftyHsuppTheory.subfieldSubmonoidEnd S hW (ha π) (hc π) (hac π) (ha1Impl π) hlo hlh hhi (hsupp π) (U1Impl π) N
@@ -249,7 +249,7 @@ theorem cardLeMatrix_11 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
     (Sum.elim (fun π => labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s) (fun i => spanRange S n (d i) (F i)))
   rw [Fintype.sum_sum_type] at hmainImpl
   simp only [Sum.elim_inl, Sum.elim_inr] at hmainImpl
-  have hP := Finset.sum_le_sum fun π (_ : π ∈ Finset.univ) => finsuppEqAdd π
+  have hP := Finset.sum_le_sum fun π (_ : π ∈ Finset.univ) => argumentInProof_472 π
   have hI := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => idle i
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
     Finset.card_univ, nsmul_eq_mul] at hP hI

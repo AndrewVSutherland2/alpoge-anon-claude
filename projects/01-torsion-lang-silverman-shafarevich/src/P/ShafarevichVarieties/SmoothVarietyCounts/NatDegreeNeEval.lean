@@ -6,17 +6,17 @@ namespace ProjectiveVarieties.F.CompLeftSmulEqZeroOfLeftTheory
 open MvPolynomial SmoothHypersurfaces IsLocalRing
 variable {N : ℕ}
 
-theorem homogeneousComponentMemMove {A : Type} [CommRing A] (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (submoduleInProof_8 : IdealMoveCondition) {I : Ideal (AddSubmonoidSubmoduleCarrier N A)} (h : ∀ f ∈ I, ∀ m, homogeneousComponent m f ∈ I) (g : GL (Fin N) A)
+theorem homogeneousComponentMemMove {A : Type} [CommRing A] (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (argumentInProof_510 : IdealMoveCondition) {I : Ideal (AddSubmonoidSubmoduleCarrier N A)} (h : ∀ f ∈ I, ∀ m, homogeneousComponent m f ∈ I) (g : GL (Fin N) A)
     (f : AddSubmonoidSubmoduleCarrier N A) (hf : f ∈ move g I) (m : ℕ) : homogeneousComponent m f ∈ move g I := by
   obtain ⟨f, rfl⟩ : ∃ f', subst g.val f' = f := ⟨subst (g⁻¹).val f, by rw [(constantCoeffEqAdd N A f).2.1, g.inv_mul, (constantCoeffEqAdd N A f).1]⟩
-  replace hf := ((submoduleInProof_8 N A I g).2.1 f).1 hf
+  replace hf := ((argumentInProof_510 N A I g).2.1 f).1 hf
   have e : subst g.val f = ∑ j ∈ Finset.range (f.totalDegree + 1), subst g.val (homogeneousComponent j f) :=
     (congrArg _ (sum_homogeneousComponent f).symm).trans (map_sum (aeval _) _ _)
   rw [e, map_sum]
   refine Ideal.sum_mem _ fun j _ => ?_
   rw [homogeneousComponent_of_mem ((constantCoeffEqAdd N A _).2.2.1 g.val j (homogeneousComponent_isHomogeneous j f))]
   split_ifs
-  exacts [((submoduleInProof_8 N A I g).2.1 _).2 (h f hf j), zero_mem _]
+  exacts [((argumentInProof_510 N A I g).2.1 _).2 (h f hf j), zero_mem _]
 variable {O : Type} [CommRing O] [IsLocalRing O] {π : O} (hπ : maximalIdeal O = Ideal.span {π}) (J : Ideal (AddSubmonoidSubmoduleCarrier N O))
 include hπ
 theorem polynomialIdentity : (inrBound (J.map (map (residue O)))).comap (map (residue O)) = inrBound (J ⊔ Ideal.span {C π}) := by

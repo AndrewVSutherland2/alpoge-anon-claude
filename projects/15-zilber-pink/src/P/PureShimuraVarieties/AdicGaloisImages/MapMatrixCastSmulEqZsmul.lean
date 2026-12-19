@@ -133,20 +133,20 @@ theorem idealMembership_2 : StdSingleCondition := by
     rw [idealIdentityIdentity_5 (auImpl γ m).1]
     exact ((hW x).1 valuationBound).conj valuationLePow ⟨γ, m, rfl⟩ ⟨_, Γ.inv_mem m, rfl⟩ (idealIdentityIdentity γ).1
   obtain ⟨o, oneMemPow, powBoundInProof⟩ := submoduleEqV (K := ℚ_[l]) D.mem
-  have z : ∀ b ∈ o W, b = 0 := fun b submoduleInProof_8 => by
+  have z : ∀ b ∈ o W, b = 0 := fun b argumentInProof_510 => by
     have k1Impl : ∀ w ∈ W, ad D.L ℚ_[l] w *ᵥ b = 0 := fun w toSubmoduleInProof_3 =>
       eq_zero_of_mulVec_eq_zero (detNeZero (R := ℚ_[l]) D.mem) (funext fun i => by
         have e := vecMulTransposeDotProductMulVecEq (L := D.L) w (Pi.single i 1) b
-        rw [mulVecDotProductEq, neg_dotProduct, (oneMemPow W b).1 submoduleInProof_8 _ (id _ w toSubmoduleInProof_3), neg_inj] at e
+        rw [mulVecDotProductEq, neg_dotProduct, (oneMemPow W b).1 argumentInProof_510 _ (id _ w toSubmoduleInProof_3), neg_inj] at e
         simpa using e.symm)
     have k2Impl : ∀ y, ad D.L ℚ_[l] y ∈ submoduleInProof_31 {b} ⊥ := sMembership_5 sp _ fun γ m x valuationBound => by
       obtain rfl : x = b := valuationBound
       obtain ⟨j, j0Impl, disjointCen⟩ := finrankEqSubmodule valuationLePow ⟨γ, m, rfl⟩ (pow_pos (tendstoGtAtTop (l := l)) 2)
       obtain ⟨a, X, a1, a2, a3⟩ := logLeNatAbs (l := l) disjointCen.le
-      have measureInProof_2 : ∀ k, 1 + (l : ℚ_[l]) ^ k • a k ∈ mvPolynomialIdentity_8 l Γ := fun k => by
+      have argumentInProof_487 : ∀ k, 1 + (l : ℚ_[l]) ^ k • a k ∈ mvPolynomialIdentity_8 l Γ := fun k => by
         rw [a1]; exact pow_mem (pow_mem (show idealIdentity ℚ_[l] γ ∈ mvPolynomialIdentity_8 l Γ from ⟨γ, m, rfl⟩) j) _
-      obtain ⟨w, rfl⟩ := aevalEqPolynomial D.mem X _ a (fun k => ⟨pow_ne_zero k analyticAtInProof, hm _ (measureInProof_2 k)⟩) tendstoGtAtTop_10 a2
-      have e1 := a3 (of fun i _ => x i) (Matrix.ext fun i _ => congrFun (k1Impl w ((hW w).2 (Tn.filterUpwardsMetric measureInProof_2 a2))) i)
+      obtain ⟨w, rfl⟩ := aevalEqPolynomial D.mem X _ a (fun k => ⟨pow_ne_zero k analyticAtInProof, hm _ (argumentInProof_487 k)⟩) tendstoGtAtTop_10 a2
+      have e1 := a3 (of fun i _ => x i) (Matrix.ext fun i _ => congrFun (k1Impl w ((hW w).2 (Tn.filterUpwardsMetric argumentInProof_487 a2))) i)
       have e2 : (idealIdentity ℚ_[l] γ ^ j - 1) *ᵥ x = 0 := funext fun i => congrFun (congrFun e1 i) i
       choose A hA using (auImpl γ m).2
       have e3Impl : γ.1 - 1 = (3 : ℤ) • (of A : FlipCondition D.n ℤ) := Matrix.ext fun p q => hA p q

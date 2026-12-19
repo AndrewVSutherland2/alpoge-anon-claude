@@ -131,7 +131,7 @@ lemma rankLeCoreCondition {X : Type} [Fintype X] {s h k₀ k₁ k₂ r : ℕ} {�
 lemma accAcc {X : Type} [Fintype X] [Nonempty X] {s h r n R Δ : ℕ} (hX : card X = 2 ^ n) (A : Matrix X X ℚ)
     (hA : (A.rank : ℝ) ≤ R * card X / 2 ^ Δ) (ha : ∀ x y, |A x y| ≤ 2 ^ (h + 1 + r))
     (hc : ∀ x y, CoreCondition (2 * r / 2 ^ s) (adjoinEqTop (x = y) / 2) (A x y)) (acc : 64 * r * 2 ^ n ≤ 2 ^ s)
-    (mvPolynomialInProof_4 : R * (h + r + n + 9) < 2 ^ Δ) : False := by
+    (argumentInProof_490 : R * (h + r + n + 9) < 2 ^ Δ) : False := by
   have acc' : (64 * r * 2 ^ n : ℚ) ≤ 2 ^ s := by exact_mod_cast acc
   have h1 := cardLeRank_2 A ha fun x y => (hc x y).mono (by
     rw [hX, div_le_div_iff₀ (by positivity) (by positivity)]
@@ -146,7 +146,7 @@ lemma accAcc {X : Type} [Fintype X] [Nonempty X] {s h r n R Δ : ℕ} (hX : card
       _ = A.rank * 2 ^ Δ * (h + r + n + 9) := by ring
       _ ≤ R * 2 ^ n * (h + r + n + 9) := Nat.mul_le_mul_right _ h2
       _ = 2 ^ n * (R * (h + r + n + 9)) := by ring
-  exact mvPolynomialInProof_4.not_ge (Nat.le_of_mul_le_mul_left h3 (by positivity))
+  exact argumentInProof_490.not_ge (Nat.le_of_mul_le_mul_left h3 (by positivity))
 
 end
 end ArithmeticProofFramework.DyadicCycleBound.PrimeCharPCondition_11

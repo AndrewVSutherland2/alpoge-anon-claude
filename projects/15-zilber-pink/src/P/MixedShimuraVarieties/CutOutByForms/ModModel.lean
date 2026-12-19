@@ -11,9 +11,9 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable (a : SubmoduleFrameSubalgebraEmbGraphData) (y : LieCanonicalHeightsAddBoundGraphData) (fx : SiegelOptimalBounds.subgroupRingAut)
 include a y fx
 
-theorem modModel : MatrixMonotoneCondition_2 := fun t l1 bkImpl mapDomainEqDegree g r j B B' e valuationLtOne_3 M M' κ κ' _ _ θ θ' natDegreeBound L L' => by
+theorem modModel : MatrixMonotoneCondition_2 := fun t l1 bkImpl argumentInProof_483 g r j B B' e valuationLtOne_3 M M' κ κ' _ _ θ θ' natDegreeBound L L' => by
   obtain ⟨b1Impl, b2Impl, ⟨k, b3Impl⟩, b4Impl, pointSubmoduleLePow⟩ := bkImpl g r j B B' e valuationLtOne_3
-  obtain ⟨T1, T2Impl⟩ := mapDomainEqDegree g r j B B' e valuationLtOne_3 M M' κ κ' θ θ' natDegreeBound L L'
+  obtain ⟨T1, T2Impl⟩ := argumentInProof_483 g r j B B' e valuationLtOne_3 M M' κ κ' θ θ' natDegreeBound L L'
   obtain ⟨𝒯, finsuppAntidiagIffDegree⟩ := L.mod
   obtain ⟨finiteSet, modelInProof_6⟩ := L'.mod
   obtain ⟨hConjLeRfl, measurableGtMvPolynomial⟩ := xLePow_6 finsuppAntidiagIffDegree j

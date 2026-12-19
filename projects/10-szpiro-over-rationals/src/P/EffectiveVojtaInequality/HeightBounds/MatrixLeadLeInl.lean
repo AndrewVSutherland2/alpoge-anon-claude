@@ -13,13 +13,13 @@ theorem inlNeAbv {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.
     (h : S.OrderReductionHypotheses x v) {lead : S.B → S.σ} (hl : S.InlLeadCondition_2 lead) (hN : S.InlLeadCondition lead x)
     (abv : AbsoluteValue F ℝ) (κ : ℝ) (hOneStrictBound_3 : 1 ≤ κ)
     (hκ : ∀ (f : S.σ → F) (m : ℝ), 0 ≤ m → (∀ i, abv (f i) ≤ m) → abv (∑ i, f i) ≤ κ * m) :
-    ∃ (fromBlocksIdentity : S.B → S.σ ⊕ S.ν) (I : S.σ → S.σ ⊕ S.ν),
-      (∀ t, abv (x (I t)) ≤ abv (x (fromBlocksIdentity (S.β (.inl t))))) ∧ (∀ t, x (fromBlocksIdentity (S.β (.inl t))) ≠ 0) ∧
-      (∀ s, abv (x (fromBlocksIdentity (S.β (.inl s)))) = ⨆ l : {l // S.β l = S.β (.inl s)}, abv (x l)) ∧
-      ∀ c : S.σ → Fin 3, (∀ t, S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t ≠ 0) →
-        S.matrixLead lead x v (fromBlocksIdentity, I, c) ≠ 0 ∧ ∀ J, abv (S.inlInProof_3 v J) ≤ κ ^ Fintype.card S.σ *
-          ((∏ s, abv (x (fromBlocksIdentity (S.β (.inl s))))) * (∏ t, abv (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t)) *
-            abv (S.matrixLead lead x v (fromBlocksIdentity, I, c))) := by
+    ∃ (argumentInProof_473 : S.B → S.σ ⊕ S.ν) (I : S.σ → S.σ ⊕ S.ν),
+      (∀ t, abv (x (I t)) ≤ abv (x (argumentInProof_473 (S.β (.inl t))))) ∧ (∀ t, x (argumentInProof_473 (S.β (.inl t))) ≠ 0) ∧
+      (∀ s, abv (x (argumentInProof_473 (S.β (.inl s)))) = ⨆ l : {l // S.β l = S.β (.inl s)}, abv (x l)) ∧
+      ∀ c : S.σ → Fin 3, (∀ t, S.inlInProof_8 lead x (argumentInProof_473, I, c) t ≠ 0) →
+        S.matrixLead lead x v (argumentInProof_473, I, c) ≠ 0 ∧ ∀ J, abv (S.inlInProof_3 v J) ≤ κ ^ Fintype.card S.σ *
+          ((∏ s, abv (x (argumentInProof_473 (S.β (.inl s))))) * (∏ t, abv (S.inlInProof_8 lead x (argumentInProof_473, I, c) t)) *
+            abv (S.matrixLead lead x v (argumentInProof_473, I, c))) := by
   classical
   have hbl : ∀ B, ∃ b : S.σ ⊕ S.ν, (∃ s, S.β (.inl s) = B) →
       S.β b = B ∧ ∀ l, S.β l = B → abv (x l) ≤ abv (x b) := by
@@ -30,25 +30,25 @@ theorem inlNeAbv {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.
         ⟨.inl s, by simp [hs]⟩
       exact ⟨b, fun _ => ⟨(Finset.mem_filter.mp hb).2, fun l hl' => hmax l (by simp [hl'])⟩⟩
     · exact ⟨.inl (lead B), fun h' => absurd h' hB⟩
-  choose fromBlocksIdentity hbl using hbl
-  have hb : ∀ s, S.β (fromBlocksIdentity (S.β (.inl s))) = S.β (.inl s) := fun s => (hbl _ ⟨s, rfl⟩).1
-  have hmax : ∀ s l, S.β l = S.β (.inl s) → abv (x l) ≤ abv (x (fromBlocksIdentity (S.β (.inl s)))) :=
+  choose argumentInProof_473 hbl using hbl
+  have hb : ∀ s, S.β (argumentInProof_473 (S.β (.inl s))) = S.β (.inl s) := fun s => (hbl _ ⟨s, rfl⟩).1
+  have hmax : ∀ s l, S.β l = S.β (.inl s) → abv (x l) ≤ abv (x (argumentInProof_473 (S.β (.inl s)))) :=
     fun s => (hbl _ ⟨s, rfl⟩).2
-  have honeImpl : ∀ s, 1 ≤ abv (x (fromBlocksIdentity (S.β (.inl s)))) := by
+  have honeImpl : ∀ s, 1 ≤ abv (x (argumentInProof_473 (S.β (.inl s)))) := by
     intro s
     have h1 := hmax s (.inl (lead (S.β (.inl s)))) (hl s)
     rwa [hN.2 s, map_one] at h1
-  have hxb : ∀ s, x (fromBlocksIdentity (S.β (.inl s))) ≠ 0 := fun s h0 => by
+  have hxb : ∀ s, x (argumentInProof_473 (S.β (.inl s))) ≠ 0 := fun s h0 => by
     have := honeImpl s
     rw [h0, map_zero] at this
     linarith
-  obtain ⟨I, hI, hlead, hIsMaximalEqIdeal_2⟩ := inlLeCard_3 S (lead := lead) h abv κ hOneStrictBound_3 hκ fromBlocksIdentity hb hmax hxb
-  refine ⟨fromBlocksIdentity, I, fun t => hmax t (I t) (hI t), hxb, fun s => ?_, fun c hu => ?_⟩
+  obtain ⟨I, hI, hlead, hIsMaximalEqIdeal_2⟩ := inlLeCard_3 S (lead := lead) h abv κ hOneStrictBound_3 hκ argumentInProof_473 hb hmax hxb
+  refine ⟨argumentInProof_473, I, fun t => hmax t (I t) (hI t), hxb, fun s => ?_, fun c hu => ?_⟩
   · apply le_antisymm
     · exact le_ciSup (f := fun l : {l // S.β l = S.β (.inl s)} => abv (x l)) (Finite.bddAbove_range _)
-        ⟨fromBlocksIdentity (S.β (.inl s)), hb s⟩
+        ⟨argumentInProof_473 (S.β (.inl s)), hb s⟩
     · exact Real.iSup_le (fun l => hmax s l.1 l.2) (abv.nonneg _)
-  have hfac := inlIdentity_39 S h hl hN (fromBlocksIdentity, I, c) hI hlead hxb hu
+  have hfac := inlIdentity_39 S h hl hN (argumentInProof_473, I, c) hI hlead hxb hu
   have hidImpl : selectedColumnDet S v Sum.inl = 1 := by
     have hvImpl := h.2.2.1
     rw [selectedColumnDet]
@@ -65,15 +65,15 @@ theorem inlNeAbv {F : Type} [Field F] {x : S.σ ⊕ S.ν → F} {v : S.σ → S.
     linarith
   refine ⟨fun hJ0Impl => ?_, fun J => ?_⟩
   · have : selectedColumnDet S v I = 0 := by
-      show selectedColumnDet S v (fromBlocksIdentity, I, c).2.1 = 0
+      show selectedColumnDet S v (argumentInProof_473, I, c).2.1 = 0
       rw [hfac, hJ0Impl, mul_zero]
     rw [this, map_zero] at hpos
     exact lt_irrefl _ hpos
   · have hJImpl : ∀ t, S.β (J.1 t) = S.β (.inl t) := fun t => congrFun J.2 t
     have h1 := hIsMaximalEqIdeal_2 J.1 hJImpl
-    have h2 : abv (selectedColumnDet S v I) = (∏ s, abv (x (fromBlocksIdentity (S.β (.inl s))))) *
-        (∏ t, abv (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t)) * abv (S.matrixLead lead x v (fromBlocksIdentity, I, c)) := by
-      show abv (selectedColumnDet S v (fromBlocksIdentity, I, c).2.1) = _
+    have h2 : abv (selectedColumnDet S v I) = (∏ s, abv (x (argumentInProof_473 (S.β (.inl s))))) *
+        (∏ t, abv (S.inlInProof_8 lead x (argumentInProof_473, I, c) t)) * abv (S.matrixLead lead x v (argumentInProof_473, I, c)) := by
+      show abv (selectedColumnDet S v (argumentInProof_473, I, c).2.1) = _
       rw [hfac, map_mul, map_mul, map_prod, map_prod]
     rw [← h2]
     exact h1
@@ -102,13 +102,13 @@ theorem matrixLeadLeCard {F : Type} [Field F] [NumberField F] {x : S.σ ⊕ S.ν
         ((∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.matrixLead lead x v k)) := by
   classical
   have hOneStrictBound_3 : (1 : ℝ) ≤ (Fintype.card S.σ : ℝ) + 1 := by linarith [(Nat.cast_nonneg _ : (0 : ℝ) ≤ Fintype.card S.σ)]
-  obtain ⟨fromBlocksIdentity, I, hle, hxb, hsup, hfr⟩ := inlNeAbv S h hl hN w.1 _ hOneStrictBound_3 (abvLeCard S w.1)
-  set c : S.σ → Fin 3 := fun t => if x (I t) / x (fromBlocksIdentity (S.β (.inl t))) + 1 = 0 then 2 else 1 with hc
-  have hcvImpl : ∀ t, (((c t : ℕ)) : F) = if x (I t) / x (fromBlocksIdentity (S.β (.inl t))) + 1 = 0 then 2 else 1 := by
+  obtain ⟨argumentInProof_473, I, hle, hxb, hsup, hfr⟩ := inlNeAbv S h hl hN w.1 _ hOneStrictBound_3 (abvLeCard S w.1)
+  set c : S.σ → Fin 3 := fun t => if x (I t) / x (argumentInProof_473 (S.β (.inl t))) + 1 = 0 then 2 else 1 with hc
+  have hcvImpl : ∀ t, (((c t : ℕ)) : F) = if x (I t) / x (argumentInProof_473 (S.β (.inl t))) + 1 = 0 then 2 else 1 := by
     intro t
     simp only [hc]
     split_ifs <;> simp
-  have hu : ∀ t, S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t ≠ 0 := by
+  have hu : ∀ t, S.inlInProof_8 lead x (argumentInProof_473, I, c) t ≠ 0 := by
     intro t
     simp only [System.inlInProof_8, hcvImpl]
     split_ifs with h0
@@ -116,10 +116,10 @@ theorem matrixLeadLeCard {F : Type} [Field F] [NumberField F] {x : S.σ ⊕ S.ν
       have : (1 : F) = 0 := by linear_combination h2 - h0
       exact one_ne_zero this
     · exact h0
-  have hu3 : ∀ t, w.1 (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t) ≤ 3 := by
+  have hu3 : ∀ t, w.1 (S.inlInProof_8 lead x (argumentInProof_473, I, c) t) ≤ 3 := by
     intro t
     simp only [System.inlInProof_8, hcvImpl]
-    have hr : w.1 (x (I t) / x (fromBlocksIdentity (S.β (.inl t)))) ≤ 1 := by
+    have hr : w.1 (x (I t) / x (argumentInProof_473 (S.β (.inl t)))) ≤ 1 := by
       rw [map_div₀]
       exact (div_le_one (w.1.pos (hxb t))).mpr (hle t)
     have h2 : w.1 (2 : F) ≤ 2 := by
@@ -127,22 +127,22 @@ theorem matrixLeadLeCard {F : Type} [Field F] [NumberField F] {x : S.σ ⊕ S.ν
         _ ≤ w.1 1 + w.1 1 := w.1.add_le _ _
         _ = 2 := by rw [map_one]; norm_num
     split_ifs
-    · linarith [w.1.add_le (x (I t) / x (fromBlocksIdentity (S.β (.inl t)))) 2]
-    · linarith [w.1.add_le (x (I t) / x (fromBlocksIdentity (S.β (.inl t)))) 1, map_one w.1]
+    · linarith [w.1.add_le (x (I t) / x (argumentInProof_473 (S.β (.inl t)))) 2]
+    · linarith [w.1.add_le (x (I t) / x (argumentInProof_473 (S.β (.inl t)))) 1, map_one w.1]
   obtain ⟨hJ0Impl, hbound⟩ := hfr c hu
-  refine ⟨(fromBlocksIdentity, I, c), ⟨hJ0Impl, hu⟩, fun J => ?_⟩
-  have hprodImpl : ∏ t, w.1 (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t) ≤ 3 ^ Fintype.card S.σ := by
-    calc ∏ t, w.1 (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t) ≤ ∏ _t : S.LeadInlCarrier lead, (3 : ℝ) :=
+  refine ⟨(argumentInProof_473, I, c), ⟨hJ0Impl, hu⟩, fun J => ?_⟩
+  have hprodImpl : ∏ t, w.1 (S.inlInProof_8 lead x (argumentInProof_473, I, c) t) ≤ 3 ^ Fintype.card S.σ := by
+    calc ∏ t, w.1 (S.inlInProof_8 lead x (argumentInProof_473, I, c) t) ≤ ∏ _t : S.LeadInlCarrier lead, (3 : ℝ) :=
           Finset.prod_le_prod₀ (fun t _ => w.1.nonneg _) (fun t _ => hu3 t)
       _ = 3 ^ Fintype.card (S.LeadInlCarrier lead) := by simp
       _ ≤ 3 ^ Fintype.card S.σ := pow_le_pow_right₀ (by norm_num) (Fintype.card_subtype_le _)
-  have hP : 0 ≤ ∏ s, w.1 (x (fromBlocksIdentity (S.β (.inl s)))) := Finset.prod_nonneg fun s _ => w.1.nonneg _
+  have hP : 0 ≤ ∏ s, w.1 (x (argumentInProof_473 (S.β (.inl s)))) := Finset.prod_nonneg fun s _ => w.1.nonneg _
   have hb2 := hbound J
   have hValueNonneg_22 : (0 : ℝ) ≤ ((Fintype.card S.σ : ℝ) + 1) ^ Fintype.card S.σ := by positivity
   calc w (S.inlInProof_3 v J) = w.1 (S.inlInProof_3 v J) := rfl
     _ ≤ _ := hb2
     _ ≤ ((Fintype.card S.σ : ℝ) + 1) ^ Fintype.card S.σ *
-        ((∏ s, w.1 (x (fromBlocksIdentity (S.β (.inl s))))) * 3 ^ Fintype.card S.σ * w.1 (S.matrixLead lead x v (fromBlocksIdentity, I, c))) := by
+        ((∏ s, w.1 (x (argumentInProof_473 (S.β (.inl s))))) * 3 ^ Fintype.card S.σ * w.1 (S.matrixLead lead x v (argumentInProof_473, I, c))) := by
       gcongr
     _ = _ := by
       simp only [InfinitePlace.coe_apply, hsup]
@@ -155,40 +155,40 @@ theorem matrixLeadLeInl {F : Type} [Field F] [NumberField F] {x : S.σ ⊕ S.ν 
       (∀ t, w (S.inlInProof_8 lead x k t) = 1) ∧
       ∀ J, w (S.inlInProof_3 v J) ≤ (∏ s, ⨆ l : {l // S.β l = S.β (.inl s)}, w (x l)) * w (S.matrixLead lead x v k) := by
   classical
-  obtain ⟨fromBlocksIdentity, I, hle, hxb, hsup, hfr⟩ := inlNeAbv S h hl hN w.1 1 le_rfl
+  obtain ⟨argumentInProof_473, I, hle, hxb, hsup, hfr⟩ := inlNeAbv S h hl hN w.1 1 le_rfl
     (fun f m hm hf => by rw [one_mul]; exact sumLeM w univ f m hm hf)
-  set c : S.σ → Fin 3 := fun t => if w (x (I t) / x (fromBlocksIdentity (S.β (.inl t)))) = 1 then 0 else 1 with hc
-  have hcvImpl : ∀ t, (((c t : ℕ)) : F) = if w (x (I t) / x (fromBlocksIdentity (S.β (.inl t)))) = 1 then 0 else 1 := by
+  set c : S.σ → Fin 3 := fun t => if w (x (I t) / x (argumentInProof_473 (S.β (.inl t)))) = 1 then 0 else 1 with hc
+  have hcvImpl : ∀ t, (((c t : ℕ)) : F) = if w (x (I t) / x (argumentInProof_473 (S.β (.inl t)))) = 1 then 0 else 1 := by
     intro t
     simp only [hc]
     split_ifs <;> simp
-  have hu1 : ∀ t, w (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t) = 1 := by
+  have hu1 : ∀ t, w (S.inlInProof_8 lead x (argumentInProof_473, I, c) t) = 1 := by
     intro t
     simp only [System.inlInProof_8, hcvImpl]
-    have hr : w (x (I t) / x (fromBlocksIdentity (S.β (.inl t)))) ≤ 1 := by
+    have hr : w (x (I t) / x (argumentInProof_473 (S.β (.inl t)))) ≤ 1 := by
       rw [map_div₀]
       exact (div_le_one (w.1.pos (hxb t))).mpr (hle t)
     split_ifs with h1
     · simpa using h1
-    · have hlt : w (x (I t) / x (fromBlocksIdentity (S.β (.inl t)))) < 1 := lt_of_le_of_ne hr h1
+    · have hlt : w (x (I t) / x (argumentInProof_473 (S.β (.inl t)))) < 1 := lt_of_le_of_ne hr h1
       apply le_antisymm
       · exact (FinitePlace.add_le w _ _).trans (max_le hr (by simp))
       · by_contra hlt2
         push_neg at hlt2
-        have h3 : w (1 : F) ≤ max (w (x (I t) / x (fromBlocksIdentity (S.β (.inl t))) + 1)) (w (-(x (I t) / x (fromBlocksIdentity (S.β (.inl t)))))) := by
-          have := FinitePlace.add_le w (x (I t) / x (fromBlocksIdentity (S.β (.inl t))) + 1) (-(x (I t) / x (fromBlocksIdentity (S.β (.inl t)))))
+        have h3 : w (1 : F) ≤ max (w (x (I t) / x (argumentInProof_473 (S.β (.inl t))) + 1)) (w (-(x (I t) / x (argumentInProof_473 (S.β (.inl t)))))) := by
+          have := FinitePlace.add_le w (x (I t) / x (argumentInProof_473 (S.β (.inl t))) + 1) (-(x (I t) / x (argumentInProof_473 (S.β (.inl t)))))
           simpa using this
         rw [map_one, map_neg_eq_map] at h3
         have := max_lt hlt2 hlt
         linarith
-  have hu : ∀ t, S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t ≠ 0 := fun t h0 => by
+  have hu : ∀ t, S.inlInProof_8 lead x (argumentInProof_473, I, c) t ≠ 0 := fun t h0 => by
     have := hu1 t
     rw [h0, map_zero] at this
     exact zero_ne_one this
   obtain ⟨hJ0Impl, hbound⟩ := hfr c hu
-  refine ⟨(fromBlocksIdentity, I, c), ⟨hJ0Impl, hu⟩, hu1, fun J => ?_⟩
+  refine ⟨(argumentInProof_473, I, c), ⟨hJ0Impl, hu⟩, hu1, fun J => ?_⟩
   have hb2 := hbound J
-  have hU : ∏ t, w.1 (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t) = 1 := Finset.prod_eq_one fun t _ => hu1 t
+  have hU : ∏ t, w.1 (S.inlInProof_8 lead x (argumentInProof_473, I, c) t) = 1 := Finset.prod_eq_one fun t _ => hu1 t
   calc w (S.inlInProof_3 v J) = w.1 (S.inlInProof_3 v J) := rfl
     _ ≤ _ := hb2
     _ = _ := by

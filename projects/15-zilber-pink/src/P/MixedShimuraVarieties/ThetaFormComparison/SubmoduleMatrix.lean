@@ -178,18 +178,18 @@ theorem algebraMapIdentity_4 : PrimesPminLogPminData fun M => ∀ μ ∈ hermiti
   obtain ⟨φ, q⟩ := mvPolynomialEqMul e a
   obtain ⟨-, k1Impl, k2Impl⟩ := key φ _ _ _ _ (q μ m _ rfl).1 (by simp [SubringIsHomogeneousOneData])
   simp only [mul_zero, zero_mul, Matrix.zero_mul, sub_zero, one_smul, (valueEqZero_104 _).2.1, smul_zero, mul_one, smul_smul] at k1Impl k2Impl
-  have submoduleInProof_8 : b ∈ LinearMap.range (idealSpan e) := by
+  have argumentInProof_510 : b ∈ LinearMap.range (idealSpan e) := by
     rw [← sub_eq_iff_eq_add'.2 k1Impl]; exact sub_mem ⟨_, rfl⟩ (h _).2
   obtain ⟨z, hz⟩ : (2 : ℚ)⁻¹ • c ∈ LinearMap.range (psImpl e) := Submodule.smul_mem _ _ (by
     rw [mul_inv_cancel₀ two_ne_zero, one_smul] at k2Impl
-    rw [← sub_eq_iff_eq_add'.2 k2Impl]; exact sub_mem ⟨_, rfl⟩ (add_mem ⟨_, rfl⟩ (r2 _ submoduleInProof_8 _ (h _).2)))
+    rw [← sub_eq_iff_eq_add'.2 k2Impl]; exact sub_mem ⟨_, rfl⟩ (add_mem ⟨_, rfl⟩ (r2 _ argumentInProof_510 _ (h _).2)))
   rw [← (pPImpl e a z).2.2] at hz
   have prodEqMul := prodEqMul (D := D) z
   generalize weightTwoProjector D ℚ *ᵥ z = z at hz prodEqMul
   obtain ⟨u, hu⟩ := mvPolynomialDistinct_10 e (β := mulMembership (derivationInProof γ.1) b 0) (δ := algebraMapIffMul δ) fun x => by
     obtain ⟨⟨y, y1Impl, y2⟩, hRLeY⟩ := h x
-    obtain ⟨v, hvImpl⟩ := add_mem (sub_mem hRLeY (r1 y _ submoduleInProof_8)) (Submodule.smul_mem _ (-mapDomainEqDegree D ℚ x) submoduleInProof_8)
-    obtain ⟨t, ht⟩ := sub_mem (add_mem (LinearMap.mem_range_self _ x) (r2 _ submoduleInProof_8 _ hRLeY)) (Submodule.smul_mem _ (2 : ℚ)⁻¹ (r2 _ submoduleInProof_8 _ (r1 y _ submoduleInProof_8)))
+    obtain ⟨v, hvImpl⟩ := add_mem (sub_mem hRLeY (r1 y _ argumentInProof_510)) (Submodule.smul_mem _ (-mapDomainEqDegree D ℚ x) argumentInProof_510)
+    obtain ⟨t, ht⟩ := sub_mem (add_mem (LinearMap.mem_range_self _ x) (r2 _ argumentInProof_510 _ hRLeY)) (Submodule.smul_mem _ (2 : ℚ)⁻¹ (r2 _ argumentInProof_510 _ (r1 y _ argumentInProof_510)))
     obtain ⟨u, u1, primrecGtUnpair⟩ := mk e a (-mapDomainEqDegree D ℚ x) y v t
     exact ⟨u, by rw [natDegreeIdentity e a h₀ x, cjImpl a s _ _ _ _ _ (idealSpanIdentity_4 e a x).2.1, u1, hvImpl, ht, y1Impl, smul_zero, add_zero], primrecGtUnpair.trans y2⟩
   have e3Impl : mulMembership 1 0 (psImpl e z) * mulMembership (derivationInProof γ.1) b 0 = derivationInProof β.1 := by

@@ -181,11 +181,11 @@ theorem intermediateFieldEqZero_2 (lead : TotalDegreeCondition_2) (κ κ' : Type
     refine ⟨univ.sup c + b + ∏ i, (P i).natDegree, fun x k E t _ e i s => ?_⟩
     obtain ⟨w, w1Impl, w2Impl⟩ := p2 _ t.1 t.2 (s.imp fun z => (ce x z).2)
     let x' : MvPolynomial κ ℚ →ₐ[ℚ] k := aeval fun j => ⟨x j, (i j).1⟩
-    have rangeMeasure : (algebraMap k ℂ).comp x'.toRingHom = (aeval x).toRingHom := ringHom_ext' (Subsingleton.elim _ _) fun j => by simp [x']
+    have argumentInProof_501 : (algebraMap k ℂ).comp x'.toRingHom = (aeval x).toRingHom := ringHom_ext' (Subsingleton.elim _ _) fun j => by simp [x']
     obtain ⟨k', k1Impl, k2Impl, k3, k4⟩ := detIdentity_2 k univ w _ fun j => ⟨_, (p1 j).map x'.toRingHom, Polynomial.natDegree_map_le, by
-      rw [Polynomial.aeval_def, Polynomial.eval₂_map, rangeMeasure, w1Impl]⟩
+      rw [Polynomial.aeval_def, Polynomial.eval₂_map, argumentInProof_501, w1Impl]⟩
     refine ⟨_, k', k1Impl, k2Impl, k3.trans (Nat.mul_le_mul_right _ (Nat.le_add_left _ _)), fun j => ⟨mul_mem (k4 j (mem_univ j))
-      (inv_mem (k1Impl (rangeMeasure ▸ (x' a).2))), addSubgroupInProof_12.up e (Nat.le_add_right _ _) ?_⟩, (ce x _).1 w2Impl⟩
+      (inv_mem (k1Impl (argumentInProof_501 ▸ (x' a).2))), addSubgroupInProof_12.up e (Nat.le_add_right _ _) ?_⟩, (ce x _).1 w2Impl⟩
     rw [pow_add]
     exact ((hc j E x _ e (fun l => (i l).2) (w1Impl j)).up e (le_sup (mem_univ j))).mul (hb E x e fun l => (i l).2).fderivIdentity
   exact (this ⊥).imp fun c h x k E => h x k E bot_le

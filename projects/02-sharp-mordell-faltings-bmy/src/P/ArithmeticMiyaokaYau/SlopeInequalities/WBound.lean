@@ -52,7 +52,7 @@ theorem FinitePlacePrimePrimeData.valueNonneg_121 (P : FinitePlacePrimePrimeData
 
 end primeAlgebraicNumbers
 
-section Rooting
+section Auxiliary
 
 variable {K : Type} [Field K] [Algebra AlgebraicClosureCarrier K] {β : Valuation AlgebraicClosureCarrier ℝ≥0} {x : K} {c : AlgebraicClosureCarrier} {ρ : ℝ}
   {μ : Valuation K ℝ≥0}
@@ -90,7 +90,7 @@ theorem matrixLeT_2 (V : Val.ModelCondition) [IrreducibleSubmoduleCondition Alge
 theorem oneBound_118 (v : AbsoluteValue AlgebraicClosureCarrier ℝ) {r : ℕ} (i : Fin r) : ⨆ j, v ((Pi.single i 1 : Fin r → AlgebraicClosureCarrier) j) ≤ 1 :=
   Real.iSup_le (fun j => by by_cases h : j = i <;> simp [h]) zero_le_one
 
-end Rooting
+end Auxiliary
 
 theorem wBound {n₀ n₁ w : ℕ} (h₀ : 2 ≤ n₀) (h₁ : 2 ≤ n₁) (h : w ∈ toNNRealIdentity n₀ n₁) : 2 ≤ w := by
   simp only [toNNRealIdentity, Finset.mem_insert, Finset.mem_singleton] at h

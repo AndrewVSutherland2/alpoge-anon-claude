@@ -27,11 +27,11 @@ theorem freeAlgebraLePow (lv : F.MemCongruenceSubgroupIff) (go : MixedSiegelBoun
   have ms := fun y u => (natDegreeEqQ y u).1.1
   obtain ⟨C, C0, hC⟩ := detDistinct_4 polynomialMvPolynomial ms
   have b1Impl := cardFactorial_2 (cs.1.trans (le_self_add : R ≤ R + M)) le_add_self
-  have submoduleInProof_8 := (mu g' M _ l).1
+  have argumentInProof_510 := (mu g' M _ l).1
   have M0 := valueEqZero_22.1
   have b0Impl : 0 < 8 * M ^ 2 * (Fintype.card (toLexInProof g' M)).factorial := by positivity
   have evalIdentity : Even (8 * M ^ 2 * (Fintype.card (toLexInProof g' M)).factorial) := ((show Even 8 from ⟨4, rfl⟩).mul_right _).mul_right _
-  generalize 8 * M ^ 2 * (Fintype.card (toLexInProof g' M)).factorial = b at b1Impl submoduleInProof_8 b0Impl evalIdentity
+  generalize 8 * M ^ 2 * (Fintype.card (toLexInProof g' M)).factorial = b at b1Impl argumentInProof_510 b0Impl evalIdentity
   replace hAckBound := hAckBound.mono (le_self_add : R ≤ R + M)
   have k : ∀ y ∈ B.D.X, ‖𝒥 y ^ b‖ ^ 2 * AutomorphicForms.cardEqT B.D y ^ (2 * q * b) = (C * ((τ y).map im).det) ^ b := fun y u => by
     rw [norm_pow, pow_right_comm, pow_mul, ← mul_pow, (hC y u).2]
@@ -41,7 +41,7 @@ theorem freeAlgebraLePow (lv : F.MemCongruenceSubgroupIff) (go : MixedSiegelBoun
   · rintro δ ⟨δ', v, t⟩
     refine ⟨mvPolynomialInProof_2.subgroupEquiv_2 lv t.1, fun y u => ?_⟩
     obtain ⟨s, -, hs⟩ := ((SiegelModularVarieties.submoduleMatrix_24 _ M _ l).1 δ').1 v _ (ms y u)
-    exact ⟨s, (congrArg (spanBound M) (t.2 y u)).trans hs, arithmeticActionEqCastGt_2 polynomialMvPolynomial ms l (valueEqZero_22.aDvdM (by norm_num) (cardLeMinpoly 9 (by omega))) evalIdentity submoduleInProof_8 v t u hs⟩
+    exact ⟨s, (congrArg (spanBound M) (t.2 y u)).trans hs, arithmeticActionEqCastGt_2 polynomialMvPolynomial ms l (valueEqZero_22.aDvdM (by norm_num) (cardLeMinpoly 9 (by omega))) evalIdentity argumentInProof_510 v t u hs⟩
   · obtain ⟨C₁, _, _, _, -, -, -, -, s⟩ := sqrtBound l
     refine ⟨(C₁ / C) ^ b, fun y u => (one_le_pow₀ (n := b) (s _ (ms y u)).1).trans_eq ?_⟩
     rw [k y u, show 2 * (2 * b) = 4 * b by ring, pow_mul, ← mul_pow, ← mul_pow, mul_left_comm _ C, ← mul_assoc (C₁ / C),

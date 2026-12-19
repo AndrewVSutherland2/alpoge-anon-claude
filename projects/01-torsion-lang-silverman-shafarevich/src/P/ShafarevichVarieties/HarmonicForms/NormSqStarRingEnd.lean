@@ -148,9 +148,9 @@ theorem ackMembership [FiniteDimensional ℂ V] (pl : ProjectiveVarietiesConditi
 end MvPolynomialTotalDegreeCondition_6
 
 theorem pderivGtContinuousLinearMapMap : ProjectiveVarietiesCondition_7 → DetPullCondition → ContinuousLinearMapContDiffCondition → SingleCondition → PosDefCommuteCondition → PosDefCommuteCondition_2 → PosDefStarCondition_2 := by
-  intro pl instNoIndexOfNat existsCastSubmatrix dl fl pderivGt n V _ _ _ G g X c p hX u
+  intro pl instNoIndexOfNat argumentInProof_466 dl fl pderivGt n V _ _ _ G g X c p hX u
   obtain ⟨-, -, A, A', a, a', r, l, d, rfl⟩ := (instNoIndexOfNat n).2.1 g p
-  obtain ⟨g1, g2, -, -, decayLog, -⟩ := existsCastSubmatrix n V G
+  obtain ⟨g1, g2, -, -, decayLog, -⟩ := argumentInProof_466 n V G
   obtain ⟨-, -, -, n1, -, n2Impl⟩ := (instNoIndexOfNat n).1 A a
   have k := (((dl n V G).2.2.2.1 A (A ∘L X ∘L A') X (by
     rw [ContinuousLinearMap.comp_assoc, ContinuousLinearMap.comp_assoc, l, ContinuousLinearMap.comp_id])).2 a).1

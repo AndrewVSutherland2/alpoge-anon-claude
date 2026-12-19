@@ -179,7 +179,7 @@ theorem cardBox (expLeNorm : IsOpenIsConnectedCondition_2) {K w : ℕ} (cn : add
     (h2 : ∀ p ∈ Q, ∀ q ∈ Q, IdealIndRenameBindData (intermediateFieldIdentity D.θ θ p) (intermediateFieldIdentity D.θ θ q) → p = q) :
     Q.card ≤ K * (Fintype.card (Ox r → SiegelModularVarieties.toLexInProof g M) * (G.card * 𝒩.card)) := by
   classical
-  have submoduleInProof_8 := a.b.extInProof_2 g r M _ _ hg
+  have argumentInProof_510 := a.b.extInProof_2 g r M _ _ hg
   choose Z z1Impl z2Impl using OptimalSubvarieties.C.tMembership_3 (g := g) (M := M) D.symm
   have d2 : ∀ o i, ((Z o).β' i).degree < b := fun o i => (z1Impl o i).trans_lt d3
   obtain ⟨n, hn⟩ := OptimalSubvarieties.C.degreeEqN D
@@ -188,7 +188,7 @@ theorem cardBox (expLeNorm : IsOpenIsConnectedCondition_2) {K w : ℕ} (cn : add
         IdealIndRenameBindData (intermediateFieldIdentity D.θ θ p) (intermediateFieldIdentity D.θ θ (valuationStrictBound t.1⁻¹ t.2⁻¹ y)) := fun ⟨p, hp⟩ => by
     obtain ⟨a1, a2, a3⟩ := h1 p hp
     have m := wSubsetX_2 cl a1
-    choose o ho using (submoduleInProof_8.off p.1 m.1).2
+    choose o ho using (argumentInProof_510.off p.1 m.1).2
     obtain ⟨b3Impl, -, -, _, -, b4Impl⟩ := (a.b.conjInProof_11 g r M _ _ hg 𝔲 D).2 _ p.1 (z2Impl o p.1 m.1 ho)
     obtain ⟨-, -, -, n2Impl⟩ := ((a.l.extInProof_3 g r).2.2 p.1 m.1).2.2.2.2.2 𝔲 D.symm
     obtain ⟨q, q1Impl, q2Impl⟩ : ∃ q ∈ OptimalSubvarieties.submoduleSubmodule (detNeAlgebraMap g 𝔲) p.1, q ∈ (Z o).Z :=
@@ -197,7 +197,7 @@ theorem cardBox (expLeNorm : IsOpenIsConnectedCondition_2) {K w : ℕ} (cn : add
       mulNeZeroMulMulMulCommMap ((D.sep _ m.1 q q1Impl.1).2 (OptimalSubvarieties.xMembership _ q1Impl)) ⟨1, one_ne_zero, (one_smul _ _).symm⟩
     obtain ⟨t, ht, l, y, i, d, y1Impl, y2, hRLeY, maxInProof, ofRealInv⟩ := idealEqLog a x₀ hg hb traceMemSpan l1 red hG subringInProof_503 h (ackMembershipMembership cl a1 (b := (q, p.2)) ⟨q1Impl.1, m.2⟩ subDep_3)
     have m' : valuationStrictBound t.1⁻¹ t.2⁻¹ y ∈ B.X r := wSubsetX_2 cl (ofRealInv.ge (xMembership ⟨y, hRLeY, rfl⟩))
-    obtain ⟨hAddEqCastAdd, hMulEqCastMul⟩ := MixedShimura.M.neIffMulNeZeroIff_2 maxInProof (valueNeZero_49 (OptimalSubvarieties.C.finsuppSupportedIUnionNe submoduleInProof_8 m'.1) (hb.model.ne _ m'.2))
+    obtain ⟨hAddEqCastAdd, hMulEqCastMul⟩ := MixedShimura.M.neIffMulNeZeroIff_2 maxInProof (valueNeZero_49 (OptimalSubvarieties.C.finsuppSupportedIUnionNe argumentInProof_510 m'.1) (hb.model.ne _ m'.2))
     refine ⟨o, t, ht, l, y, i, d, y1Impl, y2, hRLeY, ofRealInv, ((starIdentity_57 a hg hb c₀ j s d1 (d2 o)).evalIffAeval (z := (q, p.2)) ⟨q1Impl.1, m.2⟩ m' maxInProof).1
       ⟨⟨b3Impl q1Impl, q2Impl⟩, ?_⟩, mulNeZeroSmulSmul subDep_3 (mulNeZeroMulMulMulCommMap (OptimalSubvarieties.C.powNeZeroDegreeIdentity hn hAddEqCastAdd) hMulEqCastMul)⟩
     obtain ⟨t, t0, e⟩ := subDep_3

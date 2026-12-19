@@ -24,10 +24,10 @@ theorem existsRedCanonicalHeights {c : ℕ} (c1 : c ≤ A 30 R) (h : ∀ U X, Su
     rw [show (p *ᵥ Pi.single i 1) j = p j i by simp]
     exact ((red D _ (castLeMatrix s (J.idLeG g R))).2.1 _ _ N p r (tr U o) q j i).trans
       (by exact_mod_cast Nat.mul_le_mul_left (F (F R)) (Nat.pow_le_pow_left l 2))
-  obtain ⟨N, l, totalDegreeIffEval⟩ := h _ _ (FiniteDimensionalMatrixCondition.submoduleEqTop (k U m u m1 d) (k V n v n1 e)) _ (Submodule.map_sup U V (algebraMapIffMul γ).mulVecLin ▸ tr _ w)
+  obtain ⟨N, l, argumentInProof_518⟩ := h _ _ (FiniteDimensionalMatrixCondition.submoduleEqTop (k U m u m1 d) (k V n v n1 e)) _ (Submodule.map_sup U V (algebraMapIffMul γ).mulVecLin ▸ tr _ w)
   have : mulIdentity (monoMvPolynomial g s.1) c 4 := ⟨c1.trans (powBoundInProof_5 g (n := 4) (by omega) R)⟩
   refine ⟨N, l.trans (le_seq_of_le (monoMvPolynomial g s.1) _ 99), ?_⟩
-  have := TorCondition.mulVecLinInProof (a _ (inv_mem hγ)) totalDegreeIffEval
+  have := TorCondition.mulVecLinInProof (a _ (inv_mem hγ)) argumentInProof_518
   rwa [← Submodule.map_sup, ← Submodule.map_comp, ← mulVecLin_mul, show algebraMapIffMul γ⁻¹ * algebraMapIffMul γ = 1 from (idealIdentityIdentity γ).2, mulVecLin_one,
     Submodule.map_id] at this
 end MixedShimuraBounds.OfNatLeMemConnectedComponentInTheory

@@ -36,9 +36,9 @@ private lemma absDivAbsOfPos {E : ℤ} {lo acc : ℕ} (h : |(E : ℚ) / 2 ^ lo| 
   have : |(E : ℚ)| ≤ 2 ^ z := le_of_mul_le_mul_right (h.trans h3) h2
   exact_mod_cast this
 
-theorem existsValuationConditionSpec {I : X → Prop} {_ : DecidablePred I} {ValuationCondition : (X → ℤ) → Prop} {lo hi acc : ℕ}
-    (h : MvPolynomialHouseExpHouseData (fun x => if I x then 1 else 0) ValuationCondition J lo hi acc z) (hz : lo ≤ acc + z) :
-    ∃ B : FamElimInrDepNilData X J z, (∀ j, ValuationCondition (B.t j)) ∧ B.Spec lo hi acc I := by
+theorem existsValuationConditionSpec {I : X → Prop} {_ : DecidablePred I} {argumentInProof_520 : (X → ℤ) → Prop} {lo hi acc : ℕ}
+    (h : MvPolynomialHouseExpHouseData (fun x => if I x then 1 else 0) argumentInProof_520 J lo hi acc z) (hz : lo ≤ acc + z) :
+    ∃ B : FamElimInrDepNilData X J z, (∀ j, argumentInProof_520 (B.t j)) ∧ B.Spec lo hi acc I := by
   obtain ⟨t, e, E, Z, h1, h2⟩ := h
   choose contDiffAtInProof hSubmoduleIdentity_3 using fun x => expBound_5 (absDivAbsOfPos (h2 x).2.1 hz)
   choose derivationInProof_3 cardinalInProof_2 using fun x => expBound_5 (h2 x).2.2

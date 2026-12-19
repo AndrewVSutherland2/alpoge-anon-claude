@@ -23,7 +23,7 @@ theorem submoduleGt_113 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : Pu
 end PureShimura.AlgebraicCoordinates.K
 namespace PureShimura.AlgebraicCoordinates.K
 open Matrix MvPolynomial W W.LtPowSelfAddOneLeExpTheory A Filter Topology
-theorem existsSubmodule_7 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (bs : SubringBaseCondition) (adjoinIffDetMatrix : ElimMvPolynomialCondition) (pr : InvariantKernel.ClosureRangeCondition) (totalDegreeIffEval : IdealMvPolynomialCondition_14) (evalEqFderiv : SubringCharZeroCondition) (sd : IsOpenDifferentiableOnCondition_4) {n : ℕ} (h0 : n ≤ submoduleInProof_30) :
+theorem existsSubmodule_7 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30) (bs : SubringBaseCondition) (adjoinIffDetMatrix : ElimMvPolynomialCondition) (pr : InvariantKernel.ClosureRangeCondition) (argumentInProof_518 : IdealMvPolynomialCondition_14) (argumentInProof_463 : SubringCharZeroCondition) (sd : IsOpenDifferentiableOnCondition_4) {n : ℕ} (h0 : n ≤ submoduleInProof_30) :
     ∃ c ≤ PureShimuraBounds.A 43 submoduleInProof_30, PureShimuraBounds.ContainsSpecialLinearCardCondition_7.valuationLePow (fun h : AlgebraicCoordinates.ValuationSubringOverCondition_4 => h n) c := by
   obtain ⟨k, h1, hk⟩ : ∃ c ≤ PureShimuraBounds.A 43 submoduleInProof_30, ∀ e ≤ n, (∀ x : ℝ, x ≥ 0 → |matrixInProof_43 n x * (matrixInProof_43 n x * (e + 1) ^ e * matrixInProof_43 n x)| ≤ (x + 2) ^ c) ∧
       ∀ x : ℝ, x ≥ 0 → |pointSubmoduleLePow e (matrixInProof_43 n x) x x| ≤ (x + 2) ^ c := ⟨_, le_rfl, fun e l => submoduleGt_113 factorialBoundIdentity (l.trans h0) (submoduleGtMatrix factorialBoundIdentity h0)⟩
@@ -34,7 +34,7 @@ theorem existsSubmodule_7 {submoduleInProof_30 : ℕ} (factorialBoundIdentity : 
   have e1 : ((matrixInProof_43 n Δ : ℕ) : ℝ) = matrixInProof_43 n (Δ : ℝ) := by simp [matrixInProof_43]
   have hLNonneg : 0 ≤ Real.log (1 + Ξ.card) := Real.log_nonneg (by simp)
   have D0Impl : (0 : ℝ) ≤ Δ := Nat.cast_nonneg _
-  refine c.chartImpl E bs totalDegreeIffEval pr sd evalEqFderiv argumentInProof_141 hL y1Impl y2 hRLeY maxInProof ?_ Ξ powerSeriesCoeff_13 (le_trans ?_ ((le_abs_self _).trans ((hk _ y0Impl).2 _ (by positivity))))
+  refine c.chartImpl E bs argumentInProof_518 pr sd argumentInProof_463 argumentInProof_141 hL y1Impl y2 hRLeY maxInProof ?_ Ξ powerSeriesCoeff_13 (le_trans ?_ ((le_abs_self _).trans ((hk _ y0Impl).2 _ (by positivity))))
   · have := (le_abs_self _).trans ((hk _ y0Impl).1 _ D0Impl)
     rw [← e1] at this
     exact_mod_cast this

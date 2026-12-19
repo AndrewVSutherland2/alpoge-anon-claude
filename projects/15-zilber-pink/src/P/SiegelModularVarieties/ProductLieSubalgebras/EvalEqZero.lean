@@ -183,15 +183,15 @@ theorem subMemIntegralBound (F : frameInProof) {G : Type} [Group G] {ρ : Bool �
     (ha : a ∈ 𝒯) : grImpl (a true) - castMatrixMatrix ℂ κ (grImpl (a false)) ∈ OptimalSubvarieties.integralBound (lieInProof_12 (ρ true) (closedBallMembership 𝔲 (s true))) := by
   have hβ : ∀ j : Bool, baseVarInProof (cond j 1 κ) := by rintro (_ | _); exacts [hκ, baseVarInProof_6]
   obtain ⟨π', D'⟩ := F.idealEqK D hβ
-  have submoduleInProof_8 := (F.arithmeticActionIdentity_24 hb hκ).1
+  have argumentInProof_510 := (F.arithmeticActionIdentity_24 hb hκ).1
   have e1 : ∀ T : Bool → Pt (g + r), valuationStrictBound (fun j => cond j 1 κ) T true = T true := fun T => GaloisOrbitLemmas.G.arithmeticActionEqEval F.l2Impl _
   have e2 : ∀ T : Bool → Pt (g + r), valuationStrictBound (fun j => cond j 1 κ) T false = arithmeticActionImpl κ.1 (T false) := fun T => rfl
-  have hContinuousEqContinuousOfFinite := F.closureMembership_3 hβ D.mem (by rintro (_ | _); exacts [hb, submoduleInProof_8]) cl
+  have hContinuousEqContinuousOfFinite := F.closureMembership_3 hβ D.mem (by rintro (_ | _); exacts [hb, argumentInProof_510]) cl
   rw [show valuationStrictBound (fun j => cond j 1 κ) (fun j => cond j (arithmeticActionImpl κ.1 b) b) = fun _ => arithmeticActionImpl κ.1 b from
     funext fun j => by cases j; exacts [e2 _, e1 _]] at hContinuousEqContinuousOfFinite
   refine algebraMapIff_5.2 fun l γ => ?_
   have c := F.derivationArithmeticAction (𝔲 := 𝔲) (D.mem s hs true) (D.baseVarInProof_4 true γ⁻¹).1
-  have := aevalDistinct F g r G _ π' _ 𝔲 _ D' u submoduleInProof_8 hContinuousEqContinuousOfFinite _ ⟨_, D.adjoinLeSubmodule γ⁻¹ s hs, rfl⟩ (fun β => by
+  have := aevalDistinct F g r G _ π' _ 𝔲 _ D' u argumentInProof_510 hContinuousEqContinuousOfFinite _ ⟨_, D.adjoinLeSubmodule γ⁻¹ s hs, rfl⟩ (fun β => by
     rw [e1]
     refine ofRealIdentity_8 (mulIdentity_51 (mulIdentity_51 c (mulIdentity_51 (cjImpl (γ * β)) (starEqAeval (cjImpl γ)))) (starEqAeval c)) ?_
     simp only [cond_true, cond_false, mulIdentity_186, map_mul, map_inv]; group) _ ⟨a, ha, rfl⟩

@@ -68,13 +68,13 @@ theorem fullCondition_22 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
   have argumentInProof_333 : PureShimuraBounds.T.SizeBoundAt ((((PureShimuraBounds.T.subringInProof_5 D).depGt (PureShimuraBounds.T.subringInProof_5 D')).depGt (PureShimuraBounds.T.subringInProof_5 padicIntDistinct)).depGt (PureShimuraBounds.T.subringInProof_5 j)) (PureShimuraBounds.T.subringInProof_5 e₅) (Nat.mul (Nat.pow 1000 18) (PureShimuraBounds.T.mvPolynomialInProof_3 7)) := inferInstance
   have argumentInProof_335 : PureShimuraBounds.T.SizeBoundAt ((((PureShimuraBounds.T.subringInProof_5 D).depGt (PureShimuraBounds.T.subringInProof_5 D')).depGt (PureShimuraBounds.T.subringInProof_5 padicIntDistinct)).depGt (PureShimuraBounds.T.subringInProof_5 j)) (PureShimuraBounds.T.subringInProof_5 cd) (Nat.mul (Nat.pow 1000 19) (PureShimuraBounds.T.mvPolynomialInProof_3 7)) := inferInstance
   have argumentInProof_337 : PureShimuraBounds.T.SizeBoundAt ((((PureShimuraBounds.T.subringInProof_5 D).depGt (PureShimuraBounds.T.subringInProof_5 D')).depGt (PureShimuraBounds.T.subringInProof_5 padicIntDistinct)).depGt (PureShimuraBounds.T.subringInProof_5 j)) (PureShimuraBounds.T.subringInProof_5 e₆) (Nat.mul (Nat.pow 1000 20) (PureShimuraBounds.T.mvPolynomialInProof_3 7)) := inferInstance
-  refine ⟨e₆ + CsImpl + CsImpl * MvPolynomialTotalDegreeCondition + 3, fun y y' U U' t B β e e' ψ P gp ex totalDegreeIffEval mapDomainEqDegree => ?_⟩
+  refine ⟨e₆ + CsImpl + CsImpl * MvPolynomialTotalDegreeCondition + 3, fun y y' U U' t B β e e' ψ P gp ex argumentInProof_518 argumentInProof_483 => ?_⟩
   obtain ⟨K, hAbsNormMulFinprodFinitePlaceEqOne, k1Impl, k2Impl, injectiveIdentity⟩ := injectiveIdentity P
   refine ⟨K, hAbsNormMulFinprodFinitePlaceEqOne, by omega, fun p E x 𝔱 δ pp hP tor grImpl => ?_⟩
   obtain ⟨addSubmonoidInProof_2, injectiveIdentity⟩ := injectiveIdentity y U t E x 𝔱 δ hP tor
   refine ⟨addSubmonoidInProof_2.trans ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))),
     fun p' x' divisorsInProof_3 δ' N hMulEqSubEqZero _ c3Impl subsemiringDepEqCast_2 hClsIdentity ir hN => ?_⟩
-  obtain ⟨q, hq, ⟨s⟩⟩ := injectiveIdentity y' U' B β e e' ψ p p' x' divisorsInProof_3 δ' N gp ex totalDegreeIffEval mapDomainEqDegree pp hMulEqSubEqZero c3Impl grImpl subsemiringDepEqCast_2 hClsIdentity ir hN
+  obtain ⟨q, hq, ⟨s⟩⟩ := injectiveIdentity y' U' B β e e' ψ p p' x' divisorsInProof_3 δ' N gp ex argumentInProof_518 argumentInProof_483 pp hMulEqSubEqZero c3Impl grImpl subsemiringDepEqCast_2 hClsIdentity ir hN
   have inlInr_2 : 0 < N := hN.1.1
   obtain ⟨W, hW⟩ : ∃ W, W = B + E + p + p' + 2 := ⟨_, rfl⟩
   rw [← hW] at hq ⊢
@@ -119,17 +119,17 @@ theorem fullCondition_22 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
   obtain ⟨⟨w, emb, -⟩, -⟩ := polynomialMvPolynomial κ.D₁ (idealEqTop ℚ κ.b.ι) (q₁ + 3) 3 κ.b.toAffinePoint.1 n1 ⟨let ⟨a, a0, a1, a2⟩ := toAffinePoint.1; ⟨a, a0, by omega, a2⟩,
     toAffinePoint.2.1, toAffinePoint.2.2.1, toAffinePoint.2.2.2.1, toAffinePoint.2.2.2.2.1.trans (by push_cast; omega), toAffinePoint.2.2.2.2.2⟩ three_pos dvd_rfl (by omega)
   have hMap_4 : u ≤ u ^ k := (pow_one u).ge.trans (up le_rfl (by omega))
-  have logLeNatAbs : ∀ m : ℕ, m ≤ 2 * N ^ (9 * c₁ ^ 2 + 3) → Real.log m ≤ (u ^ k : ℕ) := fun m h => hu ▸
+  have argumentInProof_481 : ∀ m : ℕ, m ≤ 2 * N ^ (9 * c₁ ^ 2 + 3) → Real.log m ≤ (u ^ k : ℕ) := fun m h => hu ▸
     logBound_412 (le_trans (by omega) (Nat.le_mul_of_pos_right _ powerSeries)) (by omega) h
   have := Nat.pow_le_pow_left n1 2
   refine ⟨κ.D₁, κ.g.Γ, κ.M, κ.b.algebraicIndependentEqZero R, 𝒢, u ^ k, (∏ l ∈ κ.g.T, κ.g.I l) * u ^ e₃, _, set _ _ _ _ _ κ.b s.detBound.1.fa.2.2.1 _ _ _ _ _
     (by omega) lv (fun a m => ⟨(r2 m).1, matrixInProof_35 a (r2 m)⟩) (by exact_mod_cast (by omega : 2 ≤ u ^ k)) (Nat.cast_le.2 (by omega))
-    (logLeNatAbs _ (M3Impl.trans ((Nat.pow_le_pow_right inlInr_2 (by omega)).trans (Nat.le_mul_of_pos_left _ two_pos))))
-    (logLeNatAbs _ (addBound.trans (Nat.mul_le_mul_left 2 ((pow_le_pow_mul_of_le M3Impl _).trans (Nat.pow_le_pow_right inlInr_2 (by omega)))))), g1 R r2 zMod_4,
+    (argumentInProof_481 _ (M3Impl.trans ((Nat.pow_le_pow_right inlInr_2 (by omega)).trans (Nat.le_mul_of_pos_left _ two_pos))))
+    (argumentInProof_481 _ (addBound.trans (Nat.mul_le_mul_left 2 ((pow_le_pow_mul_of_le M3Impl _).trans (Nat.pow_le_pow_right inlInr_2 (by omega)))))), g1 R r2 zMod_4,
     κ.num.2.2.2.1, M3Impl.trans (Nat.pow_le_pow_right inlInr_2 (by omega)), by omega, Nat.lt_succ_self _, submoduleSubmodule_6
       (mulIdentityPos_2 _ _ _ _ _ q₁ _ _ _ κ.g n1 emb κ.mulIdentity_9.1 _ (toAffinePoint.2.2.2.1 x s.rtImpl.1.pt.1.1) κ.mulIdentity_9.2.2) ?_ (Nat.mul_le_mul_left _ ?_),
     subtypeEqIdeal _ _ _ _ s τ q₁ κ k2Impl E _ _ R R' r1 hboundaryEq ((up (by omega) (by omega)).trans_lt factorialBound) (up (by omega) (by omega)) ?_,
-    fun G _ ρ ρ' residueEqZero h => ?_⟩
+    fun G _ ρ ρ' argumentInProof_503 h => ?_⟩
   · rintro _ ⟨_, m, rfl⟩
     obtain ⟨a, m', rfl⟩ := mem_image.1 m
     exact ⟨a, r2 m', (congrArg (· *ᵥ x) (L.mulIdentity_4 _ _)).trans (mulVec_mulVec _ _ _).symm⟩
@@ -145,6 +145,6 @@ theorem fullCondition_22 [PureShimuraBounds.T.Sc] [PureShimuraBounds.T.SizedImpl
     calc _ ≤ u ^ C' * (u * ((∏ l ∈ κ.g.T, κ.g.I l) * u ^ e₃ * (u ^ k) ^ j) * u ^ k) :=
           Nat.mul_le_mul h2 (Nat.mul_le_mul (succLeMul (by omega) h3) h1)
       _ = _ := by rw [h₄]; ring
-  · obtain ⟨G₁, a, b, d⟩ := g2 G ρ residueEqZero fun l m ϱ li => subsemiringDep_9 _ q s τ l m G ρ ρ' ϱ ⟨residueEqZero, h⟩ li
+  · obtain ⟨G₁, a, b, d⟩ := g2 G ρ argumentInProof_503 fun l m ϱ li => subsemiringDep_9 _ q s τ l m G ρ ρ' ϱ ⟨argumentInProof_503, h⟩ li
     exact ⟨G₁, a, b.trans (up ((Nat.mul_le_mul_right _ (by omega)).trans u1) (by omega)), d⟩
 end PureShimura.AdicIndexBounds.DivisorsPrimePowOneMemDivisorsTheory

@@ -50,10 +50,10 @@ theorem rangeEqIdeal {I : ℕ → (F ≃+* F) → Prop} (supportEqUpdate : ∀ (
     (hT : ∀ s (P : Finset ℕ), Ω ≤ ∑ p ∈ P, Real.log p → (∀ p ∈ P, ∃ s', I p s' ∧ ∀ z ∈ k, s' z = s z) → T s) :
     ∃ (k₁ : IntermediateField ℚ F) (_ : NumberField k₁), k₁ ≤ k ∧ (∀ z ∈ k, (∀ s, T s → s z = z) → z ∈ k₁) ∧
       Real.log |(NumberField.discr k₁ : ℝ)| ≤ 2 * finrank ℚ k ^ 3 * Ω := by
-  obtain ⟨k₁, existsNumberFieldFinrank, le, h⟩ := detIdentity_2 k T
+  obtain ⟨k₁, argumentInProof_468, le, h⟩ := detIdentity_2 k T
   have : NumberField k := ⟨⟩
   choose! s s1 s2 using fun p (m : p ∈ (NumberField.discr k₁).natAbs.primeFactors) => hasDerivAtEqEta k₁ p (Nat.prime_of_mem_primeFactors m) (Nat.dvd_of_mem_primeFactors m)
-  refine ⟨k₁, existsNumberFieldFinrank, fun z m => ((h z).1 m).1, fun z a b => (h z).2 ⟨a, b⟩, (logLeNatAbs (supportEqUpdate k₁)).trans (ackBound le h0 ?_)⟩
+  refine ⟨k₁, argumentInProof_468, fun z m => ((h z).1 m).1, fun z a b => (h z).2 ⟨a, b⟩, (logLeNatAbs (supportEqUpdate k₁)).trans (ackBound le h0 ?_)⟩
   have c := idealInclusion (fun p => (s p : F →+* F).comp (algebraMap k F)) h0 fun p m U u e => not_le.1 fun l => s2 p m fun z a =>
     ((h z).1 a).2 _ (hT _ U l fun q r => ⟨s q, s1 q (u r), fun y b => RingHom.congr_fun (e q r) ⟨y, b⟩⟩)
   rwa [NumberField.Embeddings.card] at c

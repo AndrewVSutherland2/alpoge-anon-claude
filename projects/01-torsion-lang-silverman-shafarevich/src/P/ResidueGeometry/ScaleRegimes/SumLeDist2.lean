@@ -89,7 +89,7 @@ theorem _root_.Arithmetic.ScaleRegime.supportMonomialLeLam
   have hlo : 0 ≤ lo (Arithmetic.ScaleRegime.subringMembership s) s.lam := by linarith [hw.mulBoundInProof_2]
   have e : (toNNRealSubmodule_2 (Arithmetic.ScaleRegime.subringMembership s) s.lam : ℝ) = lo (Arithmetic.ScaleRegime.subringMembership s) s.lam := Real.coe_toNNReal _ hlo
   obtain ⟨w, hw₀, -, hred⟩ := prodMulDistribHprod y₁ y₂ _ _ _ _ h₁ h₂ (by linarith) (by linarith) hPowBound_73 hPowBound_75
-  obtain ⟨z, fin, cellInProof, hD, isOpenMemTarget, mean⟩ := (hw₀.smul hA (toNNRealSubmodule_2 (Arithmetic.ScaleRegime.subringMembership s) s.lam)).inlBound hA one_pos
+  obtain ⟨z, fin, cellInProof, hD, argumentInProof_479, mean⟩ := (hw₀.smul hA (toNNRealSubmodule_2 (Arithmetic.ScaleRegime.subringMembership s) s.lam)).inlBound hA one_pos
     (Nat.le_ceil (toNNRealSubmodule_2 (Arithmetic.ScaleRegime.subringMembership s) s.lam * ((Arithmetic.ScaleRegime.sumIffAeval s) + 1 + ((Arithmetic.ScaleRegime.sumIffAeval s) + 1) + 1) + 2 * 1))
   refine ⟨z, _, fin, supportMonomialIff.1 cellInProof, ?_, by simpa using mean, e ▸ hD, hred.mono le_rfl fun p hp a b => ?_⟩
   · refine (Nat.ceil_lt_add_one (by positivity)).le.trans ?_
@@ -99,7 +99,7 @@ theorem _root_.Arithmetic.ScaleRegime.supportMonomialLeLam
   · have hti : lo (Arithmetic.ScaleRegime.subringMembership s) s.lam * s.tiImpl 1 ≤ 1 := by
       rw [Sc.tiImpl, pow_one, ← div_eq_mul_inv, div_le_one (by linarith)]
       exact hw.lo_le
-    have h₃ := (distBound_3 p.1 _ _).trans isOpenMemTarget
+    have h₃ := (distBound_3 p.1 _ _).trans argumentInProof_479
     rw [ArithmeticGaussianGeometry.resIdentity] at h₃
     have h₄ := (dist_triangle _ _ _).trans (add_le_add hp (distBound _ _ a b))
     have h₅ := dist_triangle (A.reduceFiltration p.1 z) (toNNRealSubmodule_2 (Arithmetic.ScaleRegime.subringMembership s) s.lam • A.reduceFiltration p.1 w) (toNNRealSubmodule_2 (Arithmetic.ScaleRegime.subringMembership s) s.lam • (a ⊞₂ b))
@@ -116,11 +116,11 @@ theorem _root_.Arithmetic.ScaleRegime.sumLeDist (C₁ : ℝ)
     Arithmetic.ScaleRegime.lamBound_2]
     with s hSLeUniv hdvd ⟨_, _, _, anti⟩ ⟨ht, htlImpl, hLamEqDivEqMulInv⟩ 𝒮 k z R Q hf hz hQ hk hR differentiableOnEqExp hD
   have hl : 2 ≤ s.lam := ht.trans htlImpl
-  have dEqAdd : ((dataExtIff z R hf hz).sumR : ℝ) ≤ s.lam * s.lam ^ 2 := by
+  have argumentInProof_457 : ((dataExtIff z R hf hz).sumR : ℝ) ≤ s.lam * s.lam ^ 2 := by
     have : (dataExtIff z R hf hz).sumR = k * R := by simp [BinaryForms.Data.sumR, dataExtIff, dataInProof]
     rw [this, Nat.cast_mul]
     gcongr
-  have hSLeUniv := hSLeUniv (dataExtIff z R hf hz) (dEqAdd.trans (by rw [← pow_succ']; gcongr <;> linarith))
+  have hSLeUniv := hSLeUniv (dataExtIff z R hf hz) (argumentInProof_457.trans (by rw [← pow_succ']; gcongr <;> linarith))
     ((Real.log_le_self (by positivity)).trans ?_) hD
   · refine (hSLeUniv.depGt (hdvd k Q hQ hk differentiableOnEqExp)).mono (by linarith [anti (show 1 ≤ 5 by norm_num)]) fun p hp x => ?_
     have hkp : k ≤ p.1 := by

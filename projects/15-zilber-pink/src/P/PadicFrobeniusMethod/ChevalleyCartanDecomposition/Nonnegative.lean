@@ -181,14 +181,14 @@ omit γ δ μ
 theorem toOverFromSpecStalk : ForAllDataIsLocalRingCondition_2 := fun n l H σ => by
   obtain ⟨c1, c0, h1⟩ := σ.existsIsUnitFactorial
   obtain ⟨c2, h2⟩ := ringHomEqP (H := H)
-  refine ⟨c1 + c2, by omega, fun Λ O _ _ _ _ _ τ q θ hq ok t1 aut fromBlocksIdentity g hg => ?_⟩
+  refine ⟨c1 + c2, by omega, fun Λ O _ _ _ _ _ τ q θ hq ok t1 aut argumentInProof_473 g hg => ?_⟩
   obtain ⟨γ, δ⟩ := h1 _ le_self_add O ok.unit'
   have μ := h2 _ le_add_self _ (map_natCast (residue O) _ ▸ ok.unit'.map (residue O))
   have γ' := γ.map (residue O)
   obtain ⟨θ', e⟩ := aut.1.exists_right_inv
   have mvPolynomialIff : ∀ {A : Type} [CommRing A] (φ : O →+* A), φ.mapMatrix θ ∈ intermediateFieldAlgebraicClosure H A Λ ∧ φ.mapMatrix θ ∈ intermediateFieldAlgebraicClosure H A (Λ : Set _)ᶜ := fun φ =>
-    ⟨mulIff_4.2 fun a b p q => (congrArg φ (by_contra fun z => p ((fromBlocksIdentity a b z).2 q))).trans (map_zero φ),
-      mulIff_4.2 fun a b p q => (congrArg φ (by_contra fun z => q ((fromBlocksIdentity a b z).1 (not_not.1 p)))).trans (map_zero φ)⟩
+    ⟨mulIff_4.2 fun a b p q => (congrArg φ (by_contra fun z => p ((argumentInProof_473 a b z).2 q))).trans (map_zero φ),
+      mulIff_4.2 fun a b p q => (congrArg φ (by_contra fun z => q ((argumentInProof_473 a b z).1 (not_not.1 p)))).trans (map_zero φ)⟩
   have fr : ∀ h : FlipCondition n O, ((residue O).mapMatrix h).map (· ^ q) = (residue O).mapMatrix (τ.mapMatrix h) := fun h =>
     Matrix.ext fun a b => (map_pow _ _ _).symm.trans (Ideal.Quotient.eq.2 (t1 _)).symm
   have e1 : (residue O).mapMatrix θ * (residue O).mapMatrix θ' = 1 := by rw [← map_mul, e, map_one]

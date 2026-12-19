@@ -14,7 +14,7 @@ open SiegelModularVarieties.IntegralClosureBounds (submoduleInProof_10 Indep)
 open IsPrimeMvPolynomialCondition (mvPolynomialInProof_2 Ls rangeNatDegree_2)
 attribute [local irreducible] A
 
-theorem valuationBoundImage (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (p1 : SiegelModularVarieties.F.colIdentityMemValuationSubring) (s1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (s3Impl : SiegelModularVarieties.IntegralClosureBounds.subIff) (sec : ValuationConditionSubCondition) (aevalMemSubmodule : IdealMvPolynomialCondition_28) (ib : IdealMvPolynomialCondition_7) (existsCastSubmatrix : LogHeightCondition_2) :
+theorem valuationBoundImage (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (p1 : SiegelModularVarieties.F.colIdentityMemValuationSubring) (s1 : SiegelModularVarieties.IntegralClosureBounds.colIdentityMemValuationSubring) (s3Impl : SiegelModularVarieties.IntegralClosureBounds.subIff) (sec : ValuationConditionSubCondition) (aevalMemSubmodule : IdealMvPolynomialCondition_28) (ib : IdealMvPolynomialCondition_7) (argumentInProof_466 : LogHeightCondition_2) :
     SubMembershipSubalgebraCondition := by
   intro matrixInProof_17 hn eq sp finrankIdentity_2 morSubalgebraEndGt differentiableOnIdentity leCiSupBddAboveRangeLe s κ _ η I R b n pre ι _ J k _ y n' hI ⟨c₀, hc₀⟩ ⟨h, Ξ, m, i, e, C, le, g0Impl, H, H0⟩ hy ind hk
   classical
@@ -80,7 +80,7 @@ theorem valuationBoundImage (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submodul
   obtain rfl : y = Y ∘ π := funext fun c => Subtype.ext (congrFun ex c).symm
   obtain ⟨z, hz'⟩ : ∃ z : k, (z : ℂ) = eval (fun q => (Y q : ℂ)) a₂ / eval (fun q => (Y q : ℂ)) b₂ :=
     ⟨⟨_, div_mem (eval_mem (fun i _ => hk _ (p2.2 i)) commuteIdentity) (eval_mem (fun i _ => hk _ (p3Impl.2 i)) commuteIdentity)⟩, rfl⟩
-  refine (top h0 (existsCastSubmatrix matrixInProof_17 hn) (I := π ∘ I) (a := m * t + E) (m := A 1 (A 60 R)) S hL.ge (fun c => π (J c)) u0 hx
+  refine (top h0 (argumentInProof_466 matrixInProof_17 hn) (I := π ∘ I) (a := m * t + E) (m := A 1 (A 60 R)) S hL.ge (fun c => π (J c)) u0 hx
     (fun a => (hI a).imp fun c => congrArg π) (fun q => ⟨submoduleInProof_319 (q1Impl q) (monotoneIterateOfIdLeLtAckRightLe_2 (show 8 ≤ 66 by omega) R), q2Impl q, fun c => impMulDivCan (some (some q))
       ((evalEqMatrix _ _).trans ((aevalIdentity_14 Y _).symm.trans (congrArg Subtype.val ((optionEquivLeftEqAeval_5 Y q _).trans c))))⟩)
     (mul_ne_zero (Nat.cast_ne_zero.2 (A 60 R).factorial_ne_zero) (show z ≠ 0 from fun c => div_ne_zero (impMulDivCan none) (impMulDivCan (some none))

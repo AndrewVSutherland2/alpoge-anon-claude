@@ -238,25 +238,25 @@ private lemma logHeightLeFinrank_19 {L : Type} [Field L] [NumberField L] {θ : L
     mul_le_mul_of_nonneg_right (by push_cast; linarith) hτ
   linarith
 
-private lemma addBound_241 {w d T P C' logLeNatAbs : ℝ} (hw : 0 ≤ w) (hWLeD : w ≤ d) (hT : 1 ≤ T)
-    (hP : 0 ≤ P) (hC' : 0 ≤ C') (hlg : 0 ≤ logLeNatAbs) :
-    w * logLeNatAbs + (d + 1) * (2 * w * (C' * (w * (P * T) + 1) + logLeNatAbs) + d * (w * (P * T))) ≤
-      w * ((logLeNatAbs + (d + 1) * (2 * (C' * (d * P + 1) + logLeNatAbs) + d * P)) * T) := by
+private lemma addBound_241 {w d T P C' argumentInProof_481 : ℝ} (hw : 0 ≤ w) (hWLeD : w ≤ d) (hT : 1 ≤ T)
+    (hP : 0 ≤ P) (hC' : 0 ≤ C') (hlg : 0 ≤ argumentInProof_481) :
+    w * argumentInProof_481 + (d + 1) * (2 * w * (C' * (w * (P * T) + 1) + argumentInProof_481) + d * (w * (P * T))) ≤
+      w * ((argumentInProof_481 + (d + 1) * (2 * (C' * (d * P + 1) + argumentInProof_481) + d * P)) * T) := by
   have hd : 0 ≤ d := hw.trans hWLeD
   have hPdimT : 0 ≤ P * T := mul_nonneg hP (by linarith)
-  have e1 : w * logLeNatAbs ≤ w * (logLeNatAbs * T) := mul_le_mul_of_nonneg_left (le_mul_of_one_le_right hlg hT) hw
+  have e1 : w * argumentInProof_481 ≤ w * (argumentInProof_481 * T) := mul_le_mul_of_nonneg_left (le_mul_of_one_le_right hlg hT) hw
   have e2 : C' * (w * (P * T) + 1) ≤ C' * ((d * P + 1) * T) := by
     refine mul_le_mul_of_nonneg_left ?_ hC'
     have := mul_le_mul_of_nonneg_right hWLeD hPdimT
     linarith
-  have e3Impl : 2 * w * (C' * (w * (P * T) + 1) + logLeNatAbs) ≤ 2 * w * (C' * ((d * P + 1) * T) + logLeNatAbs * T) :=
+  have e3Impl : 2 * w * (C' * (w * (P * T) + 1) + argumentInProof_481) ≤ 2 * w * (C' * ((d * P + 1) * T) + argumentInProof_481 * T) :=
     mul_le_mul_of_nonneg_left (add_le_add e2 (le_mul_of_one_le_right hlg hT)) (by linarith)
   have e4 := mul_le_mul_of_nonneg_left (add_le_add_left e3Impl (d * (w * (P * T))))
     (by linarith : (0 : ℝ) ≤ d + 1)
-  have e5 : w * (logLeNatAbs * T) + (d + 1) * (d * (w * (P * T)) + 2 * w * (C' * ((d * P + 1) * T) +
-      logLeNatAbs * T)) = w * ((logLeNatAbs + (d + 1) * (2 * (C' * (d * P + 1) + logLeNatAbs) + d * P)) * T) := by ring
-  have e6 : (d + 1) * (2 * w * (C' * (w * (P * T) + 1) + logLeNatAbs) + d * (w * (P * T))) =
-      (d + 1) * (d * (w * (P * T)) + 2 * w * (C' * (w * (P * T) + 1) + logLeNatAbs)) := by ring
+  have e5 : w * (argumentInProof_481 * T) + (d + 1) * (d * (w * (P * T)) + 2 * w * (C' * ((d * P + 1) * T) +
+      argumentInProof_481 * T)) = w * ((argumentInProof_481 + (d + 1) * (2 * (C' * (d * P + 1) + argumentInProof_481) + d * P)) * T) := by ring
+  have e6 : (d + 1) * (2 * w * (C' * (w * (P * T) + 1) + argumentInProof_481) + d * (w * (P * T))) =
+      (d + 1) * (d * (w * (P * T)) + 2 * w * (C' * (w * (P * T) + 1) + argumentInProof_481)) := by ring
   linarith
 
 private lemma addLeMul_12 {w K1 K2 P T B : ℝ} (hw : 0 ≤ w) (hK1 : 0 ≤ K1) (hT : 1 ≤ T)

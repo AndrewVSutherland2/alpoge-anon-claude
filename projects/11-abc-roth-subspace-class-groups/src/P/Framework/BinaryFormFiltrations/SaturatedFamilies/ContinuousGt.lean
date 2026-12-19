@@ -19,8 +19,8 @@ theorem isClosedLeClosureSubsetLe_2 {F G : submonoidEnd Λ M → submonoidEnd Λ
     (h : ∀ f (c c' : SaturatedFiltration M), F (c.submonoidEnd_3 Λ f) (c'.submonoidEnd_3 Λ f) ≤ G (c.submonoidEnd_3 Λ f) (c'.submonoidEnd_3 Λ f)) (ξ η : submonoidEnd Λ M) :
     F ξ η ≤ G ξ η := by
   refine (isClosed_le hF hG).closure_subset (a := (ξ, η)) (Metric.mem_closure_iff.2 fun ε hε => ?_)
-  obtain ⟨f, -, c, c', isOpenMemTarget, valuationIff_2⟩ := submonoidEnd.isAdmissibleEqRange ξ η (half_pos hε) 0
-  exact ⟨(c.submonoidEnd_3 Λ f, c'.submonoidEnd_3 Λ f), h f c c', (max_le isOpenMemTarget valuationIff_2).trans_lt (half_lt_self hε)⟩
+  obtain ⟨f, -, c, c', argumentInProof_479, valuationIff_2⟩ := submonoidEnd.isAdmissibleEqRange ξ η (half_pos hε) 0
+  exact ⟨(c.submonoidEnd_3 Λ f, c'.submonoidEnd_3 Λ f), h f c c', (max_le argumentInProof_479 valuationIff_2).trans_lt (half_lt_self hε)⟩
 
 theorem continuousFstLe {F G : submonoidEnd Λ M → ℝ} (hF : Continuous F) (hG : Continuous G)
     (h : ∀ f (c : SaturatedFiltration M), F (c.submonoidEnd_3 Λ f) ≤ G (c.submonoidEnd_3 Λ f)) (ξ : submonoidEnd Λ M) : F ξ ≤ G ξ :=

@@ -58,11 +58,11 @@ theorem sumIdentity_444 (ρ : S →+* K) (hρ : Function.Injective ρ) (b : ℕ 
     rw [finsum_of_infinite_support hfin, finsum_of_infinite_support (by rwa [hs])]
     exact map_zero _
 
-theorem sizeBound (fromBlocksIdentity : IsAdmissibleCoeffCondition) (ρ : S →+* K) (hρ : Function.Injective ρ) (C₀ : MvPolynomialPolynomialConstBallData S g)
+theorem sizeBound (argumentInProof_473 : IsAdmissibleCoeffCondition) (ρ : S →+* K) (hρ : Function.Injective ρ) (C₀ : MvPolynomialPolynomialConstBallData S g)
     (hC₀ : C₀.IsAdmissibleImpl) (w : S⸨X⸩) (hw : w.map ρ ∈ (C₀.map ρ).ring) : w ∈ C₀.ring := by
-  have hB := fromBlocksIdentity S g C₀ hC₀
+  have hB := argumentInProof_473 S g C₀ hC₀
   have hV : (C₀.map ρ).IsAdmissibleImpl := (hB.2.2.2.2.2.1 K ρ).1
-  have h1 := ((fromBlocksIdentity K g (C₀.map ρ) hV).1 (w.map ρ)).1 hw
+  have h1 := ((argumentInProof_473 K g (C₀.map ρ) hV).1 (w.map ρ)).1 hw
   refine (hB.1 w).2 (injectiveTensorProduct ρ hρ ?_)
   rw [sumIdentity_444 ρ hρ]
   exact h1
@@ -79,7 +79,7 @@ theorem cellsRootIff : ArithmeticGenusCondition_34 := by
   intro cells
   have cl := cells.rootIff.genusInProof_2
   have rtImpl := cells.rootIff.root
-  have fromBlocksIdentity := cells.rootIff.genusInProof
+  have argumentInProof_473 := cells.rootIff.genusInProof
   intro K _ g C D μ Φ hg hiso hD
   classical
   have hsymm : CoeffCondition_4 μ⁻¹ Φ.symm := (((cl K).2 μ).2 Φ hiso.1).1
@@ -91,8 +91,8 @@ theorem cellsRootIff : ArithmeticGenusCondition_34 := by
   refine ⟨(Finset.range (2 * g + 1)).image (fun l : ℕ => z.coeff (-(l : ℤ))), ?_⟩
   intro S _ ρ C₀ D₀ μ₀ hρ hT finsuppSingle_53 hC₀ hFactorialIdentity hC hD' hμ
   subst hC hD'
-  have hB := fromBlocksIdentity S g C₀ hC₀
-  have hBD := fromBlocksIdentity S g D₀ hFactorialIdentity
+  have hB := argumentInProof_473 S g C₀ hC₀
+  have hBD := argumentInProof_473 S g D₀ hFactorialIdentity
   have hcoverAdm : (C₀.map ρ).IsAdmissibleImpl := (hB.2.2.2.2.2.1 K ρ).1
   have hzmemImpl : z ∈ (C₀.map ρ).ring := by
     have h1 : (D₀.map ρ).f (2 * g) ∈ (D₀.map ρ).ring := Algebra.subset_adjoin ⟨2 * g, rfl⟩
@@ -115,7 +115,7 @@ theorem cellsRootIff : ArithmeticGenusCondition_34 := by
   have ha : ∀ l, ρ (a l) = z.coeff (-(l : ℤ)) := fun l => (hinImpl l).choose_spec
   let z₀ : S⸨X⸩ := ∑ᶠ l, a l • C₀.f l
   have hHahnSeries_24 : z₀.map ρ = z := by
-    have hexpImpl := ((fromBlocksIdentity K g _ hcoverAdm).1 z).1 hzmemImpl
+    have hexpImpl := ((argumentInProof_473 K g _ hcoverAdm).1 z).1 hzmemImpl
     calc z₀.map ρ = ∑ᶠ l, ρ (a l) • (C₀.f l).map ρ := cellsRootIff.sumIdentity_444 ρ hρ _ _
       _ = ∑ᶠ l : ℕ, z.coeff (-(l : ℤ)) • (C₀.map ρ).f l := by simp only [ha]; rfl
       _ = z := hexpImpl.symm
@@ -124,7 +124,7 @@ theorem cellsRootIff : ArithmeticGenusCondition_34 := by
     rw [← hHahnSeries_24]
     simp
   have hHahnSeries_13 : z₀ ∈ C₀.ring :=
-    cellsRootIff.sizeBound fromBlocksIdentity ρ hρ C₀ hC₀ z₀ (by rw [hHahnSeries_24]; exact hzmemImpl)
+    cellsRootIff.sizeBound argumentInProof_473 ρ hρ C₀ hC₀ z₀ (by rw [hHahnSeries_24]; exact hzmemImpl)
   have hUnitsIdentity_9 : Units.map (ρ : S →* K) μ₀ = μ := Units.ext (by simpa using hμ)
   have valuationInProof_90 : ρ ((μ₀ ^ (-((2 * g : ℕ) : ℤ)) : Sˣ) : S) = ((μ ^ (-((2 * g : ℕ) : ℤ)) : Kˣ) : K) := by
     rw [← hUnitsIdentity_9, ← map_zpow]
@@ -213,13 +213,13 @@ theorem cellsRootIff : ArithmeticGenusCondition_34 := by
   constructor
   · intro hy
     obtain ⟨x, hx, rfl⟩ := Subalgebra.mem_map.1 hy
-    apply cellsRootIff.sizeBound fromBlocksIdentity ρ hρ D₀ hFactorialIdentity
+    apply cellsRootIff.sizeBound argumentInProof_473 ρ hρ D₀ hFactorialIdentity
     show ((Ψ.trans Λ) x).map ρ ∈ _
     rw [← hExtra_3, hRootIffIdentity, ← hiso.2]
     exact Subalgebra.mem_map.2 ⟨x.map ρ, (hB.2.2.2.2.2.1 K ρ).2.2.2.1 x hx, rfl⟩
   · intro hy
     refine Subalgebra.mem_map.2 ⟨(Ψ.trans Λ).symm y, ?_, by simp⟩
-    apply cellsRootIff.sizeBound fromBlocksIdentity ρ hρ C₀ hC₀
+    apply cellsRootIff.sizeBound argumentInProof_473 ρ hρ C₀ hC₀
     have h1 : Φ (((Ψ.trans Λ).symm y).map ρ) = y.map ρ := by
       rw [← hRootIffIdentity, hExtra_3, AlgEquiv.apply_symm_apply]
     have h2 : y.map ρ ∈ (C₀.map ρ).ring.map (Φ : K⸨X⸩ →ₐ[K] K⸨X⸩) := by

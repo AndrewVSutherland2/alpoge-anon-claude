@@ -146,10 +146,10 @@ def CellConditionSystemCondition_3 : Prop := PrimeCharPCondition_20 → CellCond
 
 def CellDataCondition_2 : Prop := ∀ (g r : ℕ) (ε B : ℝ), MarkedHeightAt g 0 r ε B → PointHeightAt g r ε B
 
-theorem lastBGt (existsMvPolynomialAeval_3 : PrimeCharPCondition_20) (bGt : CellCondition System.ModelCondition) (zXConditionY : SystemCharZeroCondition_2) (existsSubalgebraDistCondition : CellFiniteTypeCondition)
+theorem lastBGt (existsMvPolynomialAeval_3 : PrimeCharPCondition_20) (bGt : CellCondition System.ModelCondition) (zXConditionY : SystemCharZeroCondition_2) (argumentInProof_469 : CellFiniteTypeCondition)
     (argumentInProof_163 : IsDomainCharZeroCondition_2) (filterTop_2 : TopologicalSpaceEvalIdentity) (weights : CellConditionSystemCondition) (formsImpl : SystemCondition_2)
     (cellInProof_5 : CellSmallCondition) (last : CellConditionSystemCondition_3) : ValuationConditionJumpCondition_3 :=
   last existsMvPolynomialAeval_3 bGt (fun g n S Q co cell hg h => formsImpl Q (bGt g n S Q co cell hg h)
-    (weights bGt zXConditionY existsSubalgebraDistCondition argumentInProof_163 filterTop_2 g n S Q co cell hg h)) cellInProof_5
+    (weights bGt zXConditionY argumentInProof_469 argumentInProof_163 filterTop_2 g n S Q co cell hg h)) cellInProof_5
 
 end Arithmetic.MilnorWood.MarkedCurves

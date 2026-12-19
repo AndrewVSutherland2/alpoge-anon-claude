@@ -158,7 +158,7 @@ theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (h : D.
   obtain ⟨Λ, hLamAddSubmonoid, hΛ⟩ := lam K addSubmonoidInProof_2 fun f m => (hK _).2 fun σ a => by
     rw [Pi.inv_apply, Pi.inv_apply, ofReal_inv, ofReal_inv, map_inv₀, (hK _).1 m]
   have := submoduleInProof_223 Y
-  have coeffEqSupport : ∀ B : FlipCondition D.n ℚ, B.map (Rat.cast : ℚ → ℂ) = (matrixInProof_4 B).map ofReal := fun B =>
+  have argumentInProof_455 : ∀ B : FlipCondition D.n ℚ, B.map (Rat.cast : ℚ → ℂ) = (matrixInProof_4 B).map ofReal := fun B =>
     Matrix.ext fun i j => (ofReal_ratCast _).symm
   have sZ : ∀ (t : Y → ℝ) (ε : submoduleInProof_3 Y) v, (∀ a, D.ofRealIdentity_2 (w a) *ᵥ v = ε.1 a • v) →
       (ad D.L ℝ (Fintype.linearCombination ℝ w t)).map ofReal *ᵥ v = (∑ a, t a * ε.1 a) • v := fun t ε v hvImpl => by
@@ -173,9 +173,9 @@ theorem tor (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (h : D.
         map_sum, map_mul, hπ, (hK _).1 hb]
       exact (π σ).sum_comp fun a => (b a : ℂ) * w a i
     exact ⟨x, funext fun i => ofReal_injective ((ofReal_ratCast _).trans (hx i))⟩
-  have s1 := fun t α (e : matrixInProof_4 α = _) ε v hvImpl => (congrArg (· *ᵥ v) ((coeffEqSupport α).trans (congrArg (·.map ofReal) e))).trans
+  have s1 := fun t α (e : matrixInProof_4 α = _) ε v hvImpl => (congrArg (· *ᵥ v) ((argumentInProof_455 α).trans (congrArg (·.map ofReal) e))).trans
     (normedSpaceEqExp_2 _ (sZ t ε v hvImpl))
-  have s2 := fun b x (e : isAdicCompleteIdeal x = _) ε v hvImpl => (congrArg (· *ᵥ v) ((coeffEqSupport _).trans (congrArg (·.map ofReal)
+  have s2 := fun b x (e : isAdicCompleteIdeal x = _) ε v hvImpl => (congrArg (· *ᵥ v) ((argumentInProof_455 _).trans (congrArg (·.map ofReal)
     ((matrixIdentity_12 x).symm.trans (congrArg (ad D.L ℝ) e))))).trans (sZ b ε v hvImpl)
   refine ⟨Y, inferInstance, Fintype.linearCombination ℝ w, Λ, ⟨_, z0⟩, idealEqTop, hLamAddSubmonoid, fun t ht => ?_, ?_, fun x hx => ?_⟩
   · have k : ∀ σ : ℂ ≃+* ℂ, ((NormedSpace.exp (ad D.L ℝ (Fintype.linearCombination ℝ w t))).map ofReal).map (σ : ℂ →+* ℂ) =

@@ -17,9 +17,9 @@ private lemma maxBound_80 (F : ℕ → ℕ) (M : ℕ) : F M ≤ maxInProof_56 F 
 
 private lemma hstInProof {𝒞 : Cone} {N M : ℕ} (h : 𝒞.CardEqnCondition N) (hNM : N ≤ M) :
     𝒞.CardEqnCondition M := by
-  obtain ⟨rangeEqTop, q, hspanImpl, hcard, hG, hq, hθ, hη, hΦ, hA, hwt, hk, hW, hΔ, heq⟩ := h
+  obtain ⟨argumentInProof_499, q, hspanImpl, hcard, hG, hq, hθ, hη, hΦ, hA, hwt, hk, hW, hΔ, heq⟩ := h
   have hZImpl : (N : ℤ) ≤ M := by exact_mod_cast hNM
-  refine ⟨rangeEqTop, q, hspanImpl, hcard.trans hNM,
+  refine ⟨argumentInProof_499, q, hspanImpl, hcard.trans hNM,
     fun G hG' => ⟨(hG G hG').1.trans hNM, fun a => ((hG G hG').2 a).trans hZImpl⟩,
     fun y => ⟨(hq y).1, (hq y).2.1, (hq y).2.2.1.trans hNM,
       fun k => ⟨((hq y).2.2.2 k).1.trans hNM, fun a => (((hq y).2.2.2 k).2 a).trans hZImpl⟩⟩,

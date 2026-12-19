@@ -107,7 +107,7 @@ theorem evalDistinct_36 {ι d E : Type} [Countable ι] [Nonempty ι] [Fintype d]
 
 theorem freeAlgebraLePow (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (k2Impl : SiegelModularVarieties.F.ModelClosedConditionCondition_2) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (coreInProof_13 : PolynomialMvPolynomialCondition_4) (f1 : hcoordEach) (f2 : NumberFieldLamCondition) (f3Impl : hscalarImpl) (pairIdentity_2 : MvPolynomialElimCardCondition) (subringInProof_26 : BasisDifferentiableCondition)
     (ub : AffineCoordinateCharts) : G.ValuationConditionSubCondition := by
-  intro D M κ _ θ 𝒯 hM h3 hB c' W W' c₀ V y hW hW' evalEqOne h0 _ evalEqFderiv
+  intro D M κ _ θ 𝒯 hM h3 hB c' W W' c₀ V y hW hW' evalEqOne h0 _ argumentInProof_463
   obtain ⟨c, hc⟩ := subringInProof_26 D
   obtain ⟨a, ρ, TotalDegreeValuationSubringCondition, matrixInProof_24, integrableGt, h₁, h₂⟩ := hc M
   obtain ⟨y1Impl, hy1, ny⟩ := Set.not_subset.1 evalEqOne
@@ -140,7 +140,7 @@ theorem freeAlgebraLePow (k1Impl : SiegelModularVarieties.F.submoduleMatrix_9) (
   obtain ⟨w, γ, w1Impl, w2Impl⟩ := evalDistinct_36 b (f := fun w => c.pt (σ w)) (S := fun γ : D.subMembership M => {x | arithmeticAction γ.1⁻¹ x - y ∈ submoduleInProof_2 V})
     (fun γ => (submoduleInProof_2 V).closed_of_finiteDimensional.preimage ((continuous_const.matrix_mulVec continuous_id).sub
       continuous_const)) (fun w h => ⟨(c.analyticAtGtPolynomial.1 _ h.2.1).continuousAt.comp h.1.continuousAt, by
-        obtain ⟨γ, k, x, m, e⟩ := evalEqFderiv h.2.2.1.1
+        obtain ⟨γ, k, x, m, e⟩ := argumentInProof_463 h.2.2.1.1
         exact ⟨⟨γ, k⟩, by rw [Set.mem_setOf_eq, e, ← TorCondition.arithmeticActionIdentity, inv_mul_cancel, TorCondition.arithmeticActionEqEval]; exact m.2⟩⟩) intermediateFieldFrame
   have submoduleExpSym := w2Impl.self_of_nhds.1
   have ev := (show Tendsto (w + ·) (𝓝 0) (𝓝 w) from (continuous_const.add continuous_id).tendsto' _ _ (add_zero w)).eventually w2Impl

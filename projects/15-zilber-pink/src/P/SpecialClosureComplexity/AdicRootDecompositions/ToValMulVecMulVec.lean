@@ -105,7 +105,7 @@ theorem MvPolynomialTotalDegreeCondition.idealSpan_4 {c c' : ℕ} {E E' : Matrix
     (r : subalgebraInProof_9 b v e e₀) (eeImpl : ε * e₀ = e₀) (he : e₁ * e = e) (hh : e₁ *ᵥ h = h) (hx : e₁ *ᵥ x = x) (hE : e₁ *ᵥ E = E)
     (hF : e₁ *ᵥ E' = E') : PrimrecPrimrecRelCondition D₁.L c' e h x E E' P := by
   have s1 {y} (h : e *ᵥ y = y) : e₁ *ᵥ y = y := by rw [← h, mulVec_mulVec, he]
-  have totalDegreeIffEval {y} (h : e *ᵥ y = y) : e₀ *ᵥ polynomialMvPolynomial b v y = polynomialMvPolynomial b v y := by rw [← r.inlIdentity, h]
+  have argumentInProof_518 {y} (h : e *ᵥ y = y) : e₀ *ᵥ polynomialMvPolynomial b v y = polynomialMvPolynomial b v y := by rw [← r.inlIdentity, h]
   have up {y} (h : e₁ *ᵥ y = y) (p : e₀ *ᵥ polynomialMvPolynomial b v y = polynomialMvPolynomial b v y) : e *ᵥ y = y :=
     t.xEqY_86 (by rw [mulVec_mulVec, he]) h ((r.inlIdentity y).trans p)
   have nz {y} (h : e *ᵥ y = y) (p : polynomialMvPolynomial b v y = 0) : y = 0 := t.xEqY_86 (s1 h) (mulVec_zero _) (p.trans valueEqZero_423.symm)
@@ -114,11 +114,11 @@ theorem MvPolynomialTotalDegreeCondition.idealSpan_4 {c c' : ℕ} {E E' : Matrix
   have e' : e₀ * ε = e₀ := ((isUnit_iff_isUnit_det _).2 (PureShimura.L.detNeZero D.mem).isUnit).mul_left_cancel (by
     rw [← mul_assoc, ← T.powMemIdeal.2.1, mul_assoc, ← mulIdentity_236 hε, ← mul_assoc, ← transpose_mul, eeImpl])
   refine ⟨⟨t.aEqB_32 (s3Impl _) he (r.mul r) r T.powMemIdeal.1, aEqB_10 v.κ ?_, fun a p => ⟨t.aEqB_32 (s2 a) (s3Impl _) ((subalgebraInProof_262 hε a).mul r) (r.mul (subalgebraInProof_262 hε a))
-      (T.powMemIdeal.2.2 _ (totalDegreeIffEval p)).1, fun z => nz p ((T.powMemIdeal.2.2 _ (totalDegreeIffEval p)).2 ?_)⟩⟩, ⟨up hh T.mem.1, up hE T.mem.2.1, up hF T.mem.2.2.1,
+      (T.powMemIdeal.2.2 _ (argumentInProof_518 p)).1, fun z => nz p ((T.powMemIdeal.2.2 _ (argumentInProof_518 p)).2 ?_)⟩⟩, ⟨up hh T.mem.1, up hE T.mem.2.1, up hF T.mem.2.2.1,
       t.aEqB_32 (s2 _) (mul_zero _) ((subalgebraInProof_262 hε _).mul r) subalgebraInProof_266 (by rw [subIdentity_232, r.inlIdentity, T.mem.2.2.2.1]),
       fun z => T.mem.2.2.2.2.1 (z ▸ valueEqZero_423), fun z => T.mem.2.2.2.2.2 (z ▸ valueEqZero_423)⟩,
     ⟨(t.cjImpl hh le_rfl).cardIdentityEqZero hε (topUniqueBiSupMono T.cardIdentityEqZero.1 le), (t.cjImpl hx le_rfl).cardIdentityEqZero hε T.cardIdentityEqZero.2.1, t.isUnitInProof hε hx T.cardIdentityEqZero.2.2.1, t.isUnitInProof hε hE T.cardIdentityEqZero.2.2.2.1,
-      t.isUnitInProof hε hF T.cardIdentityEqZero.2.2.2.2⟩, fun y i k p m m' n => T.subalgebraGt _ i k (totalDegreeIffEval p) (reflSubalgebraMem hε m) (reflSubalgebraMem hε m') (mt (nz p) n),
+      t.isUnitInProof hε hF T.cardIdentityEqZero.2.2.2.2⟩, fun y i k p m m' n => T.subalgebraGt _ i k (argumentInProof_518 p) (reflSubalgebraMem hε m) (reflSubalgebraMem hε m') (mt (nz p) n),
     fun n => t.isUnitInProof hε hE (T.one n), fun n => ?_⟩
   · rw [ofRealIdentity_4, ofRealIdentity_4, aevalMatrixEq, transpose_map]
     refine mulIdentity_795 b hε fun σ => ?_
@@ -130,5 +130,5 @@ theorem MvPolynomialTotalDegreeCondition.idealSpan_4 {c c' : ℕ} {E E' : Matrix
     rwa [mul_assoc, e', zero_mul] at this
   · obtain ⟨a1, a2, a3, a4Impl, m, ackBound_2⟩ := T.two n
     exact ⟨up hx a1, t.isUnitInProof hε hE a2, t.isUnitInProof hε hF a3, t.xEqY_86 (by rw [mulVec_mulVec, t.distBound_5 hε, ← mulVec_mulVec, hF]) hx
-      (((subalgebraInProof_262 hε E).inlIdentity E').trans a4Impl), m, fun y i p w n => ackBound_2 _ i (totalDegreeIffEval p) (reflSubalgebraMem hε w) (mt (nz p) n)⟩
+      (((subalgebraInProof_262 hε E).inlIdentity E').trans a4Impl), m, fun y i p w n => ackBound_2 _ i (argumentInProof_518 p) (reflSubalgebraMem hε w) (mt (nz p) n)⟩
 end PureShimura.AdicIndexBounds.WeilRestrictionEmbeddings

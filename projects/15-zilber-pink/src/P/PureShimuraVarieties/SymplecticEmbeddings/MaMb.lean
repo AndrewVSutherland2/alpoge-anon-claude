@@ -110,18 +110,18 @@ theorem wIdentity_2 {ι : Type} [Fintype ι] [DecidableEq ι] {H X : Matrix ι �
         rw [star_mulVec, ← dotProduct_mulVec, mulVec_mulVec, e', ← mulVec_mulVec,
           ih _ (by rwa [pow_succ, ← mulVec_mulVec] at h)]; simp)
   exact toLin'.map_eq_zero_iff.1 (LinearMap.ext fun u => z _ u (by rw [k, zero_mulVec]))
-theorem factorialComapIdentity (hy : y ∈ D.X) {a b : MatrixMvPolynomialCondition D.n ℝ} (measureInProof_2 : a ∈ submoduleInProof_2 (zzImpl y)) (submoduleInProof_8 : b ∈ submoduleInProof_2 (D.aevalEqPolynomial (D.subDep y))) (e : a + b = y) :
+theorem factorialComapIdentity (hy : y ∈ D.X) {a b : MatrixMvPolynomialCondition D.n ℝ} (argumentInProof_487 : a ∈ submoduleInProof_2 (zzImpl y)) (argumentInProof_510 : b ∈ submoduleInProof_2 (D.aevalEqPolynomial (D.subDep y))) (e : a + b = y) :
     Zd (D.n.factorial * (1 + D.n ^ 2)) (ad D.L ℂ ((D.n.factorial : ℂ) • I • comapIdentity a)) := by
   have algebraMapAddApply := (subDep_2 hy).2.2
   refine wIdentity_2 (H := matrixInProof_178 (D.summableGtExp y)) (matrixPosDef_6 (bijSubMembershipMem hy).2) ?_ fun t v n h => ?_
   · have := mulEqMatrix_3 hy a
-    rw [matrixEqAdd_8, submoduleIff_4.1 (submoduleIff_2.2 inf_le_right measureInProof_2) y algebraMapAddApply, mulVec_zero, smul_zero, add_zero] at this
+    rw [matrixEqAdd_8, submoduleIff_4.1 (submoduleIff_2.2 inf_le_right argumentInProof_487) y algebraMapAddApply, mulVec_zero, smul_zero, add_zero] at this
     have := congrArg matrixInProof_178 this
     rw [map_mul, map_neg, map_mul, ← matrixIdentity_264, show matrixInProof_178 (ad D.L ℝ a) = ad D.L ℂ (comapIdentity a) from (comapIdentityEqOfRealHom a).symm] at this
     generalize matrixInProof_178 (D.summableGtExp y) = H at this
     simp [matrixMapSmulEq, this]
   have c : ∀ x ∈ integralBound (D.subDep y), ad D.L ℂ x *ᵥ (I • comapIdentity a) = 0 := fun x m =>
-    mvPolynomialNeAeval (B := zzImpl y) inf_le_right x m _ (smul_mem _ _ (comapIdentityMemIntegralBound.2 measureInProof_2))
+    mvPolynomialNeAeval (B := zzImpl y) inf_le_right x m _ (smul_mem _ _ (comapIdentityMemIntegralBound.2 argumentInProof_487))
   have m : I • comapIdentity y ∈ integralBound (D.subDep y) := smul_mem _ _ (comapIdentityMemIntegralBound.2 algebraMapAddApply)
   have hRLeY : ∀ x, ad D.L ℂ (I • comapIdentity y) *ᵥ ad D.L ℂ (I • comapIdentity y) *ᵥ ad D.L ℂ (I • comapIdentity y) *ᵥ x = ad D.L ℂ (I • comapIdentity y) *ᵥ x := fun x => by
     rw [mulVec_mulVec, mulVec_mulVec, ← pow_three', matrixMapSmulEq, _root_.smul_pow, comapIdentityIdentity (bijSubMembershipMem hy), I_pow_three, neg_smul_neg]
@@ -133,7 +133,7 @@ theorem factorialComapIdentity (hy : y ∈ D.X) {a b : MatrixMvPolynomialConditi
   obtain ⟨Q, q⟩ := totalDegreeEqAeval ((span ℂ {Z | ∃ Y ∈ ad D.L ℂ '' integralBound (D.subDep y), ∃ Y' ∈ ad D.L ℂ '' integralBound (D.subDep y),
     Y * Y' - Y' * Y = Z}).comap (matrixInProof_14 D.L ℂ))
   have g := fun (l : ℂ) w => cardEqK_3 (X := ad D.L ℂ (I • comapIdentity b)) (integralBoundLeLinearMap (fun x a => (q x).1 (aBound_25 (fun x a z b => (q _).2
-    (subset_span ⟨_, ⟨_, comapIffValuation_2 a, rfl⟩, _, ⟨_, comapIffValuation_2 b, rfl⟩, by rw [← mulIdentity_3, comapIdentityIdentity_33]; rfl⟩)) a)) (smul_mem _ I (comapIdentityMemIntegralBound.2 submoduleInProof_8)))
+    (subset_span ⟨_, ⟨_, comapIffValuation_2 a, rfl⟩, _, ⟨_, comapIffValuation_2 b, rfl⟩, by rw [← mulIdentity_3, comapIdentityIdentity_33]; rfl⟩)) a)) (smul_mem _ I (comapIdentityMemIntegralBound.2 argumentInProof_510)))
     (by
       rintro _ ⟨x, m, rfl⟩ _ _ rfl rfl
       rw [k x m, k _ (st x m), k _ (st _ (st x m)), hRLeY]) (l := l) (v := w)
@@ -162,8 +162,8 @@ theorem factorialComapIdentity (hy : y ∈ D.X) {a b : MatrixMvPolynomialConditi
   exact mul_le_mul_of_nonneg_left ((norm_le_norm_add_norm_sub _ _).trans (add_le_add s1 g1)) (Nat.cast_nonneg _)
 theorem cardIdentityEqZero (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (D : Dt) : ∃ c : ℕ, ∀ y ∈ D.X, integralBound (zzImpl y) ≤ span ℂ {z ∈ integralBound (zzImpl y) | Zd c (ad D.L ℂ z)} := by
   refine ⟨D.n.factorial * (1 + D.n ^ 2), fun y hy => ?_⟩
-  obtain ⟨a, measureInProof_2, b, submoduleInProof_8, e⟩ := mem_sup.1 (submoduleIdentity_9.le (submoduleIff_2.2 (polynomialIdentity hy).ge (subDep_2 hy).2.2))
-  have k := factorialComapIdentity hy measureInProof_2 submoduleInProof_8 e
+  obtain ⟨a, argumentInProof_487, b, argumentInProof_510, e⟩ := mem_sup.1 (submoduleIdentity_9.le (submoduleIff_2.2 (polynomialIdentity hy).ge (subDep_2 hy).2.2))
+  have k := factorialComapIdentity hy argumentInProof_487 argumentInProof_510 e
   generalize D.n.factorial * (1 + D.n ^ 2) = c at k
   obtain ⟨Q, q⟩ := totalDegreeEqAeval (span ℂ {z ∈ integralBound (zzImpl y) | Zd c (ad D.L ℂ z)})
   have l : Q ≤ zzImpl y := fun x m => submoduleIff_8.1 (comapIdentityMemIntegralBound.1 (span_le.2 (fun _ => And.left) ((q x).1 m)))
@@ -180,7 +180,7 @@ theorem cardIdentityEqZero (a2 : SiegelModularVarieties.F.SubfieldCountableCondi
   have l' : Q ⊔ D.aevalEqPolynomial (D.subDep y) ≤ D.subDep y := sup_le (l.trans inf_le_left) (derived_le_self hy)
   have s : D.subDep y ≤ Q ⊔ D.aevalEqPolynomial (D.subDep y) := sInf_le ⟨fun _ a _ b => mem_sup_right (submoduleMembership_44 (l' a) (l' b)),
     submoduleIdentity_9.ge (mem_sup.2 ⟨a, comapIdentityMemIntegralBound.1 ((smul_mem_iff _ I_ne_zero).1 ((smul_mem_iff _ (Nat.cast_ne_zero.2 D.n.factorial_ne_zero)).1
-      (d (subset_span ⟨smul_mem _ _ (smul_mem _ _ (comapIdentityMemIntegralBound.2 measureInProof_2)), k⟩)))), b, submoduleInProof_8, e⟩)⟩
+      (d (subset_span ⟨smul_mem _ _ (smul_mem _ _ (comapIdentityMemIntegralBound.2 argumentInProof_487)), k⟩)))), b, argumentInProof_510, e⟩)⟩
   refine integralBoundLeLinearMap fun z m => (q z).1 ?_
   obtain ⟨u, u1, w, w1Impl, rfl⟩ := mem_sup.1 (s m.1)
   rwa [vEqZero_18 hy w1Impl ((Submodule.add_mem_iff_right _ (l u1)).1 m).2, add_zero]
@@ -221,17 +221,17 @@ theorem andSelfMemNhdsWithin (h : D.SubSubmoduleCondition A y) {x : MatrixMvPoly
     smul_mem _ _ (sub_mem (smul_mem _ _ (k x a)) (k _ (k x a)))⟩
 theorem submoduleAddSubmonoid.ext (s : submoduleAddSubmonoid y A σ) (h : D.SubSubmoduleCondition A y) (h' : D.SubSubmoduleCondition B y) (c : B ≤ D.cenImpl A) {π : MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] MatrixMvPolynomialCondition D.n ℂ}
     (p : ∀ a ∈ integralBound A, ∀ b ∈ integralBound B, π (a + b) = a) : submoduleAddSubmonoid y (A ⊔ B) (σ ∘ₗ π) := fun x m => by
-  obtain ⟨a, measureInProof_2, b, submoduleInProof_8, rfl⟩ := mem_sup.1 (integralBoundIdentity_2 m)
+  obtain ⟨a, argumentInProof_487, b, argumentInProof_510, rfl⟩ := mem_sup.1 (integralBoundIdentity_2 m)
   refine ⟨fun z m => ?_, fun e τ => ?_⟩
   · obtain ⟨a', ma', b', mb', rfl⟩ := mem_sup.1 (integralBoundIdentity_2 m)
     simp only [LinearMap.comp_apply]
-    rw [p a measureInProof_2 b submoduleInProof_8, p a' ma' b' mb', ← (s a measureInProof_2).1 a' ma', ← p _ (lieSub_4 h.2.1 a measureInProof_2 a' ma') _ (lieSub_4 h'.2.1 b submoduleInProof_8 b' mb')]
-    simp only [colIdentity, addIdentity_2, add_mulVec, mulVec_add, mvPolynomialNeAeval c a measureInProof_2 b' mb', mulVecDotProductEq b a', mvPolynomialNeAeval c a' ma' b submoduleInProof_8, neg_zero, add_zero,
+    rw [p a argumentInProof_487 b argumentInProof_510, p a' ma' b' mb', ← (s a argumentInProof_487).1 a' ma', ← p _ (lieSub_4 h.2.1 a argumentInProof_487 a' ma') _ (lieSub_4 h'.2.1 b argumentInProof_510 b' mb')]
+    simp only [colIdentity, addIdentity_2, add_mulVec, mulVec_add, mvPolynomialNeAeval c a argumentInProof_487 b' mb', mulVecDotProductEq b a', mvPolynomialNeAeval c a' ma' b argumentInProof_510, neg_zero, add_zero,
       zero_add]
   rw [LinearMap.comp_apply, show τ ∘ (a + b) = τ ∘ a + τ ∘ b from funext fun _ => map_add τ _ _,
-    p _ (integralBoundMembership_5 τ measureInProof_2) _ (integralBoundMembership_5 τ submoduleInProof_8)]
-  exact (s a measureInProof_2).2 (e.imp (fun e => by rw [← p _ (andSelfMemNhdsWithin h measureInProof_2).1 _ (andSelfMemNhdsWithin h' submoduleInProof_8).1, ← mulVec_add, e, p a measureInProof_2 b submoduleInProof_8])
-    fun e => by rw [← p _ (andSelfMemNhdsWithin h measureInProof_2).2 _ (andSelfMemNhdsWithin h' submoduleInProof_8).2, ← mulVec_add, e, p a measureInProof_2 b submoduleInProof_8]) τ
+    p _ (integralBoundMembership_5 τ argumentInProof_487) _ (integralBoundMembership_5 τ argumentInProof_510)]
+  exact (s a argumentInProof_487).2 (e.imp (fun e => by rw [← p _ (andSelfMemNhdsWithin h argumentInProof_487).1 _ (andSelfMemNhdsWithin h' argumentInProof_510).1, ← mulVec_add, e, p a argumentInProof_487 b argumentInProof_510])
+    fun e => by rw [← p _ (andSelfMemNhdsWithin h argumentInProof_487).2 _ (andSelfMemNhdsWithin h' argumentInProof_510).2, ← mulVec_add, e, p a argumentInProof_487 b argumentInProof_510]) τ
 theorem sq0Impl {J X : E} {s : ℂ} (j : J * J = -1) (s0 : s ≠ 0) (h : J * X - X * J = s • X) : X ^ 2 = 0 := by
   have a : J * X = -(X * J) := smul_right_injective _ s0 (by
     change s • _ = s • _
@@ -299,11 +299,11 @@ theorem ex (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (hy : y ∈ D.X) :
     submoduleAddSubmonoid.algebraMapLeMul (σ := (σ ∘ₗ π).prod (matrixInProof_30 ρ ℂ ∘ₗ (1 - π))) (fun x a => ⟨fun z b => Prod.ext ((s1 x a).1 z b) ((s2 x a).1 z b),
       fun e τ => Prod.ext ((s1 x a).2 e τ) ((s2 x a).2 e τ)⟩) fun x c e => ?_⟩
     (left_lt_sup.2 fun c => n0 (eq_bot_iff.2 fun v a => d v (c a) a))
-  obtain ⟨a, measureInProof_2, b, submoduleInProof_8, rfl⟩ := mem_sup.1 (integralBoundIdentity_2 c)
+  obtain ⟨a, argumentInProof_487, b, argumentInProof_510, rfl⟩ := mem_sup.1 (integralBoundIdentity_2 c)
   have e1 : σ (π (a + b)) = σ 0 := (congrArg Prod.fst e).trans σ.map_zero.symm
   have e2 : matrixInProof_30 ρ ℂ ((1 - π) (a + b)) = 0 := congrArg Prod.snd e
-  rw [p a measureInProof_2 b submoduleInProof_8] at e1
-  rw [add_comm, p' b submoduleInProof_8 a measureInProof_2] at e2
-  rw [i measureInProof_2 (zero_mem _) e1, (isNonarchimedeanIff r).2 b submoduleInProof_8 e2, add_zero]
+  rw [p a argumentInProof_487 b argumentInProof_510] at e1
+  rw [add_comm, p' b argumentInProof_510 a argumentInProof_487] at e2
+  rw [i argumentInProof_487 (zero_mem _) e1, (isNonarchimedeanIff r).2 b argumentInProof_510 e2, add_zero]
 
 end PureShimura.MatrixLieAlgebras.idealMvPolynomial_6

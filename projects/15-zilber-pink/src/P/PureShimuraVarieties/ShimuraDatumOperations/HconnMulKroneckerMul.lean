@@ -171,7 +171,7 @@ theorem centerInvariant : HImageDisjointSubfieldCondition := by
     ((R.pos v hvImpl).1.conjTranspose_mul_mul_same hinj).det_pos
   have analyticAtGtPolynomial := ((u1 ℝ _ g.X).2.2 _ _ ((u1 ℝ _ g.X).1 _ _ _ _ (fun _ => A) ((u1 ℝ _ g.X).1 _ _ _ (fun _ => Aᵀ) _
     (fun _ _ => analyticOnNhd_const) R.analyticAtGtPolynomial.2).1 fun _ _ => analyticOnNhd_const).1).1
-  have coeffEqSupport := memValuationBound g d e h S Γ hcov hconn.2 (fun x => logDet_2 (R.H x.2.1) A) (fun x hx =>
+  have argumentInProof_455 := memValuationBound g d e h S Γ hcov hconn.2 (fun x => logDet_2 (R.H x.2.1) A) (fun x hx =>
     pr (f := fun v => logDet_2 (R.H v) A) x ((analyticAt_log (pos _ (hX x hx))).comp
       (f := fun v => (Aᵀ * R.H v * A).det) (analyticAtGtPolynomial _ (hX x hx)))) (fun γ hγ x hx => inv γ hγ _ (hX x hx)) (fun β u h1 h2 => by
       obtain ⟨a1, a2, a3⟩ := constantCoeffEqAlgebraMap R (pc h1) (h2.mono fun t => hX _)
@@ -200,7 +200,7 @@ theorem centerInvariant : HImageDisjointSubfieldCondition := by
     pr (f := fun v => l' (R.K v)) x (analyticAtGt_3 l' fun i j => R.analyticAtGtPolynomial.1 i j _ (hX x hx))) (fun β h1 h2 => ?_) q hq q' hq'
   obtain ⟨a1, a2, a3⟩ := constantCoeffEqAlgebraMap R (pc h1) (h2.mono fun t => hX _)
   obtain ⟨C, hC⟩ := (k1Impl p _ _ _ A 0 a1 a2 a3 hinj).2 (by
-    have a4Impl : (fun t => logDet_2 (R.H (β t).2.1) A) =ᶠ[𝓝 0] fun _ => logDet_2 (R.H q.2.1) A := h2.mono fun t ht => coeffEqSupport _ ht q hq
+    have a4Impl : (fun t => logDet_2 (R.H (β t).2.1) A) =ᶠ[𝓝 0] fun _ => logDet_2 (R.H q.2.1) A := h2.mono fun t ht => argumentInProof_455 _ ht q hq
     have ackBound_2 : ∀ w, fderiv ℝ (fun z => fderiv ℝ (fun t => logDet_2 (R.H (β t).2.1) A) z w) 0 w = 0 := fun w => by
       rw [Filter.EventuallyEq.fderiv_eq (f := fun _ => (0 : ℝ)) ((a4Impl.fderiv (𝕜 := ℝ)).mono fun t ht => by simp [ht])]
       simp

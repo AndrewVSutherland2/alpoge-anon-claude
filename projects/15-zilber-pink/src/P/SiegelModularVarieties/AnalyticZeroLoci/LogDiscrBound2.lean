@@ -66,7 +66,7 @@ theorem logDiscrBound (wt : kroneckerMapTraceEnd) (f1 : ThetaFunctions.hcoordEac
         ⟨σ ζ, Multiset.mem_toFinset.2 (Polynomial.mem_aroots.2 ⟨P0, (Polynomial.aeval_algHom_apply (σ : ℂ →+* ℂ).toIntAlgHom _ P).trans
           (by rw [hP, map_zero])⟩), rfl⟩⟩
   have submoduleInProof_24 := Int.natAbs_pos.2 (discr_ne_zero ℚ⟮ζ⟯)
-  have logLeNatAbs : ∀ q : ℕ, 0 ≤ Real.log q := Real.log_natCast_nonneg
+  have argumentInProof_481 : ∀ q : ℕ, 0 ≤ Real.log q := Real.log_natCast_nonneg
   have v1 : ∀ (O : ValuationSubring ℂ) (q : ℕ), O.valuation (q : ℂ) ≤ 1 := fun O q => (O.valuation_le_one_iff _).2 (natCast_mem O q)
   obtain ⟨k₁, _, l1, z1Impl, d1, b1Impl⟩ := hc k Unit (fun _ => ζ) S _ _ _ cS (fun σ _ => hS σ) ((wt k).2.1 _ submoduleInProof_24)
     fun O q σ τ qp v valuationLtOne_6 _ _ e ne => by
@@ -82,7 +82,7 @@ theorem logDiscrBound (wt : kroneckerMapTraceEnd) (f1 : ThetaFunctions.hcoordEac
     obtain ⟨γ, g, u, a1, a2⟩ := powEqZero C L.1 M3Impl powMemAddSubmonoid wittVectorLow m n1 fun i =>
       s _ (l1 (Set.mem_of_eq_of_mem (mulDivMulLeftMulNeZeroIffLeftEq p c₁ i) (I.2.2.2 i c₁)))
     exact ⟨γ, g, (C.ex M σ L.1 M3Impl wittVectorLow).2 _ _ _ a1 a2, ga D C M _ 𝒜 σ x _ u L powMemAddSubmonoid wittVectorLow a1 a2⟩
-  obtain ⟨k₂, existsNumberFieldFinrank, l2Impl, z2Impl, d2, b2Impl⟩ := hc k₁ _ (fun j : _ × _ => subringMembership C M 𝒜 j.1 x j.2)
+  obtain ⟨k₂, argumentInProof_468, l2Impl, z2Impl, d2, b2Impl⟩ := hc k₁ _ (fun j : _ × _ => subringMembership C M 𝒜 j.1 x j.2)
     (Δ.image fun δ j => subringMembership C M 𝒜 j.1 (arithmeticAction δ x) j.2) _ _ _ (Finset.card_image_le.trans hEvalEqMvPolynomial_2)
     (fun σ s => by
       obtain ⟨γ, g, -, h⟩ := key σ s
@@ -102,7 +102,7 @@ theorem logDiscrBound (wt : kroneckerMapTraceEnd) (f1 : ThetaFunctions.hcoordEac
   have xNeZeroIsHomogeneousXNotMem : (0 : ℝ) ≤ A 31 b := Nat.cast_nonneg _
   have instNoIndexOfNat : ∀ {q : ℕ}, q ≤ A 31 b → A 31 b * Real.log q ≤ A 31 b * A 31 b := fun h =>
     mul_le_mul_of_nonneg_left ((Real.log_le_self (Nat.cast_nonneg _)).trans (Nat.cast_le.2 h)) xNeZeroIsHomogeneousXNotMem
-  refine ⟨k₂, existsNumberFieldFinrank, fun c₀ j => z2Impl (c₀, j), fun z h => l2Impl (smImpl z h), (natDegreeNeEval zero_le_two xNeZeroIsHomogeneousXNotMem (logLeNatAbs _) xNeZeroIsHomogeneousXNotMem (logLeNatAbs _) (logDiscrNonneg_3 k) (tNonneg supportLeLog) (natDegreeLeN_2 k)
+  refine ⟨k₂, argumentInProof_468, fun c₀ j => z2Impl (c₀, j), fun z h => l2Impl (smImpl z h), (natDegreeNeEval zero_le_two xNeZeroIsHomogeneousXNotMem (argumentInProof_481 _) xNeZeroIsHomogeneousXNotMem (argumentInProof_481 _) (logDiscrNonneg_3 k) (tNonneg supportLeLog) (natDegreeLeN_2 k)
     (Nat.cast_nonneg _) (Nat.cast_nonneg _) d1 d2 b1Impl b2Impl).trans (mul_le_mul_of_nonneg_right ?_
       (add_nonneg (add_nonneg (logDiscrNonneg_3 k) (tNonneg supportLeLog)) (sq_nonneg _)))⟩
   have a1 := instNoIndexOfNat uniformPointsIffValuationSubring

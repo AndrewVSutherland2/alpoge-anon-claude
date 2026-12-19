@@ -38,7 +38,7 @@ theorem _root_.TorsionPoints.P.adjInlInr : MatrixAddSubgroupCondition_2 := by
   obtain ⟨v, hvImpl⟩ : ∃ v : Matrix (ι × ι) (ι × ι) ℤ, ∀ q p, v q p = y p q.1 q.2 := ⟨of fun q p => _, fun _ _ => rfl⟩
   have key : ∀ a ∈ U, (fun q : ι × ι => (a q.1 q.2 : ℝ)) ᵥ* (kroneckerMap (· * ·) Q Q⁻¹ * matrixInProof_33 v) =
       (N : ℝ) • (fun q : ι × ι => (a q.1 q.2 : ℝ)) ᵥ* kroneckerMap (· * ·) Q Q⁻¹ := fun a m => by
-    obtain ⟨k, b, mvPolynomialInProof, submoduleInProof_8, e⟩ := adj a m
+    obtain ⟨k, b, mvPolynomialInProof, argumentInProof_510, e⟩ := adj a m
     have e' : adjoinEqA ℝ b = k • (Q⁻¹ * ((adjoinEqA ℝ a)ᵀ * Q)) := by
       rw [← Matrix.mul_smul, ← e, nonsing_inv_mul_cancel_left _ _ pd.det_pos.ne'.isUnit]
     have f : ∀ q, k * ((fun q : ι × ι => (a q.1 q.2 : ℝ)) ᵥ* kroneckerMap (· * ·) Q Q⁻¹) q = b q.2 q.1 := fun q => by
@@ -49,7 +49,7 @@ theorem _root_.TorsionPoints.P.adjInlInr : MatrixAddSubgroupCondition_2 := by
     rw [← vecMul_vecMul]
     generalize _ ᵥ* kroneckerMap (· * ·) Q Q⁻¹ = x at f
     ext p
-    have := tr p b submoduleInProof_8
+    have := tr p b argumentInProof_510
     rw [sub_mul, trace_sub, sub_eq_zero, Matrix.smul_mul, trace_smul, trace_single_mul, one_smul, nsmul_eq_mul] at this
     refine mul_left_cancel₀ (Nat.cast_pos.2 mvPolynomialInProof).ne' ?_
     rw [Pi.smul_apply, smul_eq_mul, mul_left_comm, f, ← Int.cast_natCast N, ← Int.cast_mul, this]

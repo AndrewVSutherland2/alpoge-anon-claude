@@ -37,8 +37,8 @@ theorem all {ι : Type*} [Countable ι] {Q : ι → (ℕ → ℕ) → Prop} (h :
   · exact filterCondition fun _ => isEmptyElim
   obtain ⟨item, gEqInl⟩ := exists_surjective_nat ι
   choose A hA hQ using h
-  obtain ⟨𝒢, -, algebraMapGt, sub⟩ := R.filterMembership_3 (fun m => A (item m)) fun m => hA _
-  refine ⟨_, algebraMapGt, fun P hP t => ?_⟩
+  obtain ⟨𝒢, -, argumentInProof_449, sub⟩ := R.filterMembership_3 (fun m => A (item m)) fun m => hA _
+  refine ⟨_, argumentInProof_449, fun P hP t => ?_⟩
   obtain ⟨m, rfl⟩ := gEqInl t
   refine hQ _ P ?_
   filter_upwards [hP, sub m] with i hi hm using hm _ hi
@@ -51,8 +51,8 @@ theorem tailGt {ι : Type*} {s : Set ι} (hs : s.Countable) {Q : ι → (ℕ →
 theorem jLeFinrank (h : R.FilterCondition Q) : ∃ 𝒢 : ℕ → Finset ℕ, (∀ i, 𝒢 i ⊆ R.subInProof i) ∧
     {p : ℕ × ℕ | p.2 ∈ 𝒢 p.1} ∈ R.primeDensityFilter ∧ ∀ P : ℕ → ℕ, (∀ᶠ i in (R.U : Filter ℕ), P i ∈ 𝒢 i) → Q P := by
   obtain ⟨A, hA, hQ⟩ := h
-  obtain ⟨𝒢, subInProof, algebraMapGt, sub⟩ := R.filterMembership_3 (fun _ => A) fun _ => hA
-  refine ⟨𝒢, subInProof, algebraMapGt, fun P hP => hQ P ?_⟩
+  obtain ⟨𝒢, subInProof, argumentInProof_449, sub⟩ := R.filterMembership_3 (fun _ => A) fun _ => hA
+  refine ⟨𝒢, subInProof, argumentInProof_449, fun P hP => hQ P ?_⟩
   filter_upwards [hP, sub 0] with i hi hm using hm _ hi
 end FilterCondition
 

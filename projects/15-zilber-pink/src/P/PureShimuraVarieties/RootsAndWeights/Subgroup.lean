@@ -92,13 +92,13 @@ theorem subIdentity_285 (two : ∀ i, (M * Mᵀ) i i = 2) {t : ℤ} {ϖ m : ι �
       show M.row i ⬝ᵥ M.row i = 2 from two i]
     ring
 theorem algebraMapIdentity_22 (h : matrixInProof_2 (M * Mᵀ) ρ) (i₀ : σ)
-    (weierstrassPIdentity : ∀ i j, (∃ v, v ᵥ* M = Pi.single i 1 + Pi.single j 1) ∧ ∃ v, v ᵥ* M = Pi.single i 1 - Pi.single j 1) [Nontrivial σ] :
+    (argumentInProof_523 : ∀ i j, (∃ v, v ᵥ* M = Pi.single i 1 + Pi.single j 1) ∧ ∃ v, v ᵥ* M = Pi.single i 1 - Pi.single j 1) [Nontrivial σ] :
     ∃ P : Matrix σ ι ℤ, (∀ x, M *ᵥ P *ᵥ x = (2 : ℤ) • x) ∧ (∀ u, (u ᵥ* P) ᵥ* M = (2 : ℤ) • u) ∧ 
       (M *ᵥ Pi.single i₀ 1 ≠ 0 ∧ coreInProof_2 ρ (M *ᵥ Pi.single i₀ 1)) ∧
       (∃ ϖ, (ϖ ≠ 0 ∧ coreInProof_2 ρ ϖ) ∧ ∀ x, coreInProof_2 ρ x → ¬ subgroupInProof (O ϖ) x → ∀ i, P i ⬝ᵥ x ≠ 0) ∧ ∀ x, coreInProof_2 ρ x →
       (¬ subgroupInProof (O (M *ᵥ Pi.single i₀ 1)) x → Even (P i₀ ⬝ᵥ x)) ∧
         (Even (P i₀ ⬝ᵥ x) → ∀ i, P i ⬝ᵥ x ≠ 0 → P *ᵥ x = Pi.single i (P i ⬝ᵥ x)) := by
-  choose P p using fun i => (weierstrassPIdentity i i).1
+  choose P p using fun i => (argumentInProof_523 i i).1
   have p1 : ∀ u, (u ᵥ* of P) ᵥ* M = (2 : ℤ) • u := fun u => by
     rw [vecMul_vecMul, show of P * M = 1 + 1 from Matrix.ext fun i j => (congrFun (p i) j).trans (by
       simp [Pi.single_apply, one_apply, eq_comm]), vecMul_add, vecMul_one, two_smul]
@@ -110,7 +110,7 @@ theorem algebraMapIdentity_22 (h : matrixInProof_2 (M * Mᵀ) ρ) (i₀ : σ)
       ((mulIdentity_288 v).symm.trans (h.iff.1 r)) (by rw [← dotProduct_mulVec, a, dotProduct_smul, smul_eq_mul])⟩
   have valuationLePow : ∀ x, coreInProof_2 ρ x → ∀ i j, i ≠ j → (∃ a, |a| ≤ 1 ∧ P i ⬝ᵥ x + P j ⬝ᵥ x = 2 * a) ∧
       ∃ a, |a| ≤ 1 ∧ P i ⬝ᵥ x - P j ⬝ᵥ x = 2 * a := fun x m i j d => by
-    obtain ⟨⟨v, a⟩, w, b⟩ := weierstrassPIdentity i j
+    obtain ⟨⟨v, a⟩, w, b⟩ := argumentInProof_523 i j
     exact ⟨⟨_, m v (h.iff.2 (by simp [mulIdentity_288, a, d, d.symm])), by simpa [a] using! derivationRatFunc_2 v x⟩,
       _, m w (h.iff.2 (by simp [mulIdentity_288, b, d, d.symm])), by simpa [b] using! derivationRatFunc_2 w x⟩
   have b1Impl : ∀ x, coreInProof_2 ρ x → ∀ i, |P i ⬝ᵥ x| ≤ 2 ∧ (Even (P i ⬝ᵥ x) ↔ Even (P i₀ ⬝ᵥ x)) := fun x m i => by
@@ -128,7 +128,7 @@ theorem algebraMapIdentity_22 (h : matrixInProof_2 (M * Mᵀ) ρ) (i₀ : σ)
     have := Int.even_iff.1 ((b1Impl x m i).2.2 e)
     rw [Pi.single_eq_of_ne d, abs_le] at *
     exact (by omega : P j ⬝ᵥ x = 0)
-  have mapDomainEqDegree : ∀ (t : ℤ) u ϖ x, 0 < t → (∀ m, O ϖ m → |(u - t • m ᵥ* M) ⬝ᵥ of P *ᵥ x| ≤ t) → subgroupInProof (O ϖ) x :=
+  have argumentInProof_483 : ∀ (t : ℤ) u ϖ x, 0 < t → (∀ m, O ϖ m → |(u - t • m ᵥ* M) ⬝ᵥ of P *ᵥ x| ≤ t) → subgroupInProof (O ϖ) x :=
     fun t u ϖ x l a m m' o o' => by
     have p := abs_le.1 (a m o)
     have q := abs_le.1 (a m' o')
@@ -142,8 +142,8 @@ theorem algebraMapIdentity_22 (h : matrixInProof_2 (M * Mᵀ) ρ) (i₀ : σ)
     simp only [mul_sub, sum_sub_distrib, t] at this
     exact (by omega : ∑ i, M a i * 1 = 2 * (1 - ϖ a))
   refine ⟨of P, fun x => funext fun a => by simpa [-mulVec_mulVec] using! derivationRatFunc_2 (Pi.single a 1) x, p1, toSubmoduleInProof_3 1 _ _ (one_smul _ _).symm (by simp) fun y c a b => ?_,
-    ⟨_, toSubmoduleInProof_3 2 _ _ s1 one_ne_zero fun y c a b => ?_, fun x m n i z => n (mapDomainEqDegree 2 1 _ x two_pos fun k o => ?_)⟩,
-    fun x m => ⟨fun n => by_contra fun e => n (mapDomainEqDegree 1 (Pi.single i₀ 1) _ x one_pos fun k o => (detLeCard fun i => ?_).trans_eq
+    ⟨_, toSubmoduleInProof_3 2 _ _ s1 one_ne_zero fun y c a b => ?_, fun x m n i z => n (argumentInProof_483 2 1 _ x two_pos fun k o => ?_)⟩,
+    fun x m => ⟨fun n => by_contra fun e => n (argumentInProof_483 1 (Pi.single i₀ 1) _ x one_pos fun k o => (detLeCard fun i => ?_).trans_eq
       ((subIdentity_285 optionEquivLeftEqPolynomial h.two (one_smul _ _).symm o).trans (by simp))), b2Impl x m⟩⟩
   · have := (single_le_sum (f := fun i => y i * y i) (fun _ _ => mul_self_nonneg _) (mem_univ i₀)).trans_eq a
     rw [show y i₀ = c by simpa using b] at this

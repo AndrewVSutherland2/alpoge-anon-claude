@@ -281,7 +281,7 @@ include hε
 
 theorem ratMulIdentityGt (k : FlipCondition D.n ℂ) (hk : ∀ T ∈ cenImpl D.L ℂ, k * T = T * k) : b.ext ℂ k = flipCondition_11 b fun _ => k := by
   have hs : ∑ σ ∈ b.s, (b.J * b.J').map σ = 1 := b.rat.2.2.2.2.2
-  have mapsToIdentity : ∀ σ ∈ b.s, (b.J * b.J').map σ * b.ext ℂ k = b.J.map σ * k * b.J'.map σ := by
+  have argumentInProof_484 : ∀ σ ∈ b.s, (b.J * b.J').map σ * b.ext ℂ k = b.J.map σ * k * b.J'.map σ := by
     intro σ _
     have h := (kfInProof b hε).mapDomainEqDegree σ
     have hP : (b.J * b.J').map σ = b.J.map σ * b.J'.map σ := mulIdentity_1015 _ _ _
@@ -299,7 +299,7 @@ theorem ratMulIdentityGt (k : FlipCondition D.n ℂ) (hk : ∀ T ∈ cenImpl D.L
     rw [Finset.sum_congr rfl fun i _ => term i, ← Matrix.mul_sum, ← Matrix.mul_sum, sumEqOne_15, Matrix.mul_one,
       ← Matrix.mul_assoc, hK]
   calc b.ext ℂ k = (∑ σ ∈ b.s, (b.J * b.J').map σ) * b.ext ℂ k := by rw [hs, Matrix.one_mul]
-    _ = flipCondition_11 b (fun _ => k) := by rw [Matrix.sum_mul]; exact Finset.sum_congr rfl mapsToIdentity
+    _ = flipCondition_11 b (fun _ => k) := by rw [Matrix.sum_mul]; exact Finset.sum_congr rfl argumentInProof_484
 
 variable (kf : (ℂ ≃+* ℂ) → FlipCondition D.n ℂ)
 

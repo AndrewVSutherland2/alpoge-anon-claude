@@ -81,7 +81,7 @@ theorem lcmLcmPos_2 : ArithmeticAbelianHeightsCondition_86 := by
   have hmem := hzeroToEmbeddingMem hχ hT hvImpl hscImpl hB hM h4 h1 hzeroImpl φ k hk hφ σ hσ
     τ hτ
   simp only [universalThetaCone, Set.mem_ofPred_eq] at hmem
-  choose mvPowerSeriesFac hCardIdentity_10 valuationSubringValuation sf ratFuncEqTop hxf using hmem
+  choose mvPowerSeriesFac hCardIdentity_10 argumentInProof_521 sf ratFuncEqTop hxf using hmem
   have hε : ∀ c : CharZeroDerivationRankGermData g M, expInProof_14 M k c ≠ 0 := valueNeZero_122 hscImpl hM k
   have hinl : ∀ z c, sf z * expInProof M (mvPowerSeriesFac z) (σ c) =
       φ (expInProof M τ c) / expInProof_14 M k c := by
@@ -90,7 +90,7 @@ theorem lcmLcmPos_2 : ArithmeticAbelianHeightsCondition_86 := by
     simp only [inlIdentity_44, Sum.elim_inl, Pi.smul_apply, smul_eq_mul,
       expInProof_4] at this
     exact this.symm
-  have hinr : ∀ z c, ratFuncEqTop z * expInProof_2 M (mvPowerSeriesFac z) (valuationSubringValuation z) (σ c) =
+  have hinr : ∀ z c, ratFuncEqTop z * expInProof_2 M (mvPowerSeriesFac z) (argumentInProof_521 z) (σ c) =
       φ (expInProof_2 M τ z c) / expInProof_14 M k c := by
     intro z c
     have := congrFun (hxf z) (Sum.inr (σ c))
@@ -119,7 +119,7 @@ theorem lcmLcmPos_2 : ArithmeticAbelianHeightsCondition_86 := by
       rw [div_mul_eq_mul_div, eq_div_iff (hs 0)]
       linear_combination h0
     obtain ⟨z', κ, hκ, hprop⟩ :=
-      hValuationIff M hM h2 (mvPowerSeriesFac z) (mvPowerSeriesFac 0) (hCardIdentity_10 z) (hCardIdentity_10 0) mvPolynomialInProof_1019 (valuationSubringValuation z)
+      hValuationIff M hM h2 (mvPowerSeriesFac z) (mvPowerSeriesFac 0) (hCardIdentity_10 z) (hCardIdentity_10 0) mvPolynomialInProof_1019 (argumentInProof_521 z)
     refine ⟨ratFuncEqTop z / κ, z', funext fun c => ?_⟩
     have hp := congrFun hprop (σ c)
     simp only [expInProof_9, Pi.smul_apply, smul_eq_mul] at hp

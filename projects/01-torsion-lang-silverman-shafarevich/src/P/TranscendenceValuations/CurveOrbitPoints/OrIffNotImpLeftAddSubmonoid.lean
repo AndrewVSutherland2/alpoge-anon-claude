@@ -49,7 +49,7 @@ theorem orIffNotImpLeftAddSubmonoid (isRelPrimeBind : IsAlgClosedPrimeCondition_
   have ex : ∀ A : addSubmonoidInProof κ 2, A ≠ 0 → 0 < A.totalDegree → ∃ p, Prime p ∧ p ∣ A := fun A a b =>
     (WfDvdMonoid.exists_irreducible_factor (fun u => b.ne' (isUnit_iff_totalDegree_of_isReduced.1 u).2) a).imp
       fun _ h => ⟨h.1.prime, h.2⟩
-  have mapsToIdentity : ∀ E, Prime E → SubElimCondition f E → ∃ l, 0 < l ∧ E ∣ (f.pow l).pull E := fun E a b => by
+  have argumentInProof_484 : ∀ E, Prime E → SubElimCondition f E → ∃ l, 0 < l ∧ E ∣ (f.pow l).pull E := fun E a b => by
     choose p p1 p2 using fun n => ex _ ((f.pow n).pullEqTotalDegree b.1).1.1 
       ((mul_pos (f.pow n).d_pos (totalDegreePos_3 a)).trans_eq ((f.pow n).pullEqTotalDegree b.1).2.symm)
     choose t t1 t2 using fun n => UniqueFactorizationMonoid.exists_mem_factors_of_dvd EvalEvalCondition (p1 n).irreducible
@@ -60,7 +60,7 @@ theorem orIffNotImpLeftAddSubmonoid (isRelPrimeBind : IsAlgClosedPrimeCondition_
       rw [← pullIdentity_25, ← add_assoc]; exact ((t2 i).trans ((Associated.of_eq e).trans (t2 _).symm)).dvd.trans (p2 _))⟩
   have fx : ∀ E l, Prime E → SubElimCondition f E → E ∣ (f.pow l).pull E → ∃ c, c ≠ 0 ∧ (f.pow l).pull E = C c * E ^ (f.pow l).d :=
     fun E l a b h => cNePull _ a b.1 fun p c d => by
-      obtain ⟨l', analyticAtInProof, h'⟩ := mapsToIdentity p c (up E l p a b d)
+      obtain ⟨l', analyticAtInProof, h'⟩ := argumentInProof_484 p c (up E l p a b d)
       obtain ⟨l', rfl⟩ := Nat.exists_eq_add_of_lt analyticAtInProof
       refine (a.associated_of_dvd c (cp (l + l * l') p p E c a (by
         rw [pullIdentity_25]; exact d.trans (map_dvd _ (qDvdPull h l'))) ?_)).symm
@@ -75,8 +75,8 @@ theorem orIffNotImpLeftAddSubmonoid (isRelPrimeBind : IsAlgClosedPrimeCondition_
   obtain ⟨p, hp, pp, sumLeMul⟩ : ∃ p, Prime p ∧ SubElimCondition f p ∧ ¬ Associated p q := by
     by_contra! c
     exact u c
-  obtain ⟨l, analyticAtInProof, h⟩ := mapsToIdentity p hp pp
-  obtain ⟨l', hValueNeZero_32, h'⟩ := mapsToIdentity q hq (jp q dq)
+  obtain ⟨l, analyticAtInProof, h⟩ := argumentInProof_484 p hp pp
+  obtain ⟨l', hValueNeZero_32, h'⟩ := argumentInProof_484 q hq (jp q dq)
   obtain ⟨c, c0, hc⟩ := fx p _ hp pp (qDvdPull h l')
   obtain ⟨c', hValueNonneg_32, hc'⟩ := fx q (l * l') hq (jp q dq) (by rw [mul_comm l]; exact qDvdPull h' l)
   have D0Impl := (f.pow (l * l')).d_pos

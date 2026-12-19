@@ -46,7 +46,7 @@ private theorem minIdentity_3 {n : ℕ} (a b : V (Fin n)) :
   simp [sym, J, fromBlocks_neg, fromBlocks_mulVec, sub_eq_add_neg, neg_mulVec]
 
 theorem MatrixLinearAdjointSymData.matrixEqLinearMap (mvPowerSeriesPderiv : subringMvPolynomial Ω) (h : MatrixLinearAdjointSymData Ω e) (δ₀ : δ ≠ 0)
-    (mvPolynomialDistinct : ∀ l, ∃ l', δ • e (weierstrassPIdentity l) = weierstrassPIdentity l') : ∃ c ≤ g, ∃ (Ω' : Matrix (Fin c) (Fin c) ℂ)
+    (argumentInProof_488 : ∀ l, ∃ l', δ • e (weierstrassPIdentity l) = weierstrassPIdentity l') : ∃ c ≤ g, ∃ (Ω' : Matrix (Fin c) (Fin c) ℂ)
       (T : V (Fin c) →ₗ[ℝ] V (Fin g)), MatrixLinearFormSymData Ω Ω' T ∧ LinearMap.range T = LinearMap.range e := by
   let s (n : ℕ) := LinearEquiv.sumArrowLequivProdArrow (Fin n) (Fin n) ℝ ℝ
   have elim {n} (x) : Sum.elim (s n x).1 (s n x).2 = x := Sum.elim_comp_inl_inr x
@@ -58,7 +58,7 @@ theorem MatrixLinearAdjointSymData.matrixEqLinearMap (mvPowerSeriesPderiv : subr
   have hE (x) : e (s g x) = s g (E *ᵥ x) := by
     rw [LinearMap.toMatrix'_mulVec]
     exact ((s g).apply_symm_apply _).symm
-  choose f hf using fun i : Fin g ⊕ Fin g => mvPolynomialDistinct (Pi.single i 1 ∘ .inl, Pi.single i 1 ∘ .inr)
+  choose f hf using fun i : Fin g ⊕ Fin g => argumentInProof_488 (Pi.single i 1 ∘ .inl, Pi.single i 1 ∘ .inr)
   obtain ⟨L, hL⟩ := h.linear
   obtain ⟨c, hc, W, A, U, S, hW, hA, form, int, supportSup, US⟩ := mulIdentity_821 mvPowerSeriesPderiv δ₀ (E := E) (L := L)
     (F := of fun k i => Sum.elim (f i).1 (f i).2 k)

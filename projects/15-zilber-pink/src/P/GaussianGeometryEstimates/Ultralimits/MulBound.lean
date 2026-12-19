@@ -36,13 +36,13 @@ theorem bothLamGt [DecidableEq σ] {Z : σ → IntVariableSeq} {E E'} (h : R.Fil
 
 theorem singleGt_2 {Z : IntVariableSeq} {z} (h : R.MeasureUniformOnCondition Z z) (j : Fin R.n) : ∃ x : S.X, S.D x ≤ (j + 1) * S.κ * R.scaledUltralimit z ∧
     ∀ E, R.FilterPrimesPrimesCondition (fun _ : Unit => Z) E → S.KillingFormToSubmoduleCondition x fun p => S.ζ p (E p) (Pi.single ((), j) 1) := by
-  obtain ⟨L, y, E₀, hL, adm, hD, distInProof_12, isOpenMemTarget⟩ := S.lift z (h.2.1 ()) j
-  obtain ⟨x, hx⟩ := IsBigOReflAsymptoticsTheory.filterIdentity_2 adm distInProof_12.1 isOpenMemTarget
+  obtain ⟨L, y, E₀, hL, adm, hD, distInProof_12, argumentInProof_479⟩ := S.lift z (h.2.1 ()) j
+  obtain ⟨x, hx⟩ := IsBigOReflAsymptoticsTheory.filterIdentity_2 adm distInProof_12.1 argumentInProof_479
   obtain ⟨g, hg⟩ := UltrafilterFilterAtTopUniformOnData.existsProjectiveVarietiesReal (Z := fun _ : Unit => L) (Z' := fun _ : Unit => Z) hL.1 h.1
     (UltrafilterFilterAtTopUniformOnData.LocMeasureCondition_2.monoValueNonneg hL h)
   refine ⟨g • x, (S.antisymmInvSmulSmulEq g x).trans_le ((S.csInfLeInlConditionLe hx).trans hD), fun E hE => ?_⟩
   have hgEImpl := (distInProof_12.smul hL.1 g).fIdentityIsBigO hg
-  refine ((KillingFormToSubmoduleCondition.valuationStrictBound ⟨y, hx, isOpenMemTarget⟩ g).congr (isLittleOZeroMono ?_)).congr
+  refine ((KillingFormToSubmoduleCondition.valuationStrictBound ⟨y, hx, argumentInProof_479⟩ g).congr (isLittleOZeroMono ?_)).congr
     (IsBigOReflAsymptoticsTheory.rootFilterPrimesGt hgEImpl hE _)
   filter_upwards [S.lamInProof_3, distInProof_12.1] with p hz hu using hz.zMod_5 _ _ _ hu
 

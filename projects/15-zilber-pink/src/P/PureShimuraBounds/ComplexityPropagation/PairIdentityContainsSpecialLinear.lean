@@ -17,7 +17,7 @@ theorem uniformPoints_17 (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvP
     ∃ (r : ℕ) (θ' : Fin r → FrameMatrix D.L D.y₀ → ℂ), ModelInProof D.L D.y₀ θ' M R ζ' ∧ subgroupInProof D θ θ' ζ' 2 := by
   classical
   have le : D.subMembership M ≤ D.subMembership 1 := fun _ u => mvPolynomialInProof_2.subMembershipMembership lv (mvPolynomialInProof_2.subgroupEquiv_2 lv u)
-  obtain ⟨d, d0, derivationRatFunc_2, up, totalDegreeIffEval⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
+  obtain ⟨d, d0, derivationRatFunc_2, up, argumentInProof_518⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
   obtain ⟨⟨𝒯, b, one⟩, mvPolynomialInProof, pairIdentity, -, full⟩ := bs
   obtain ⟨m, hm⟩ : ∃ m : {t : Fin n // {t} ∈ 𝒯} → MvPolynomial (Fin n) ℂ, ∀ p, m p = X p.1 := ⟨_, fun _ => rfl⟩
   have valuationBound : ∀ y ∈ D.X, ∃ p, eval (θ y) (m p) ≠ 0 := fun y u => by
@@ -52,7 +52,7 @@ theorem uniformPoints_17 (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvP
       exact ⟨mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop _, fun γ u y v => (congrArg (eval · (μ s)) (funext fun i => (pairIdentity i).2 γ u y v)).trans
         ((OptimalSubvarieties.mvPolynomialIdentity_2 (hIsHomogeneousEqIsHomogeneousX s) _ (θ y)).trans (congrArg (· * _) (pow_mul _ _ _).symm))⟩
     obtain ⟨Q, hQ⟩ := (mp (e s).1).2.2.1
-    exact totalDegreeIffEval _ _ isHomogeneousIdentity.1.1 isHomogeneousIdentity.2 (mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 b (e s).1.2 (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop (Q * X (e s).2)).2 isHomogeneousIdentity.2 fun y => by
+    exact argumentInProof_518 _ _ isHomogeneousIdentity.1.1 isHomogeneousIdentity.2 (mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 b (e s).1.2 (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop (Q * X (e s).2)).2 isHomogeneousIdentity.2 fun y => by
       simp only [hΘ, hμ, map_mul, hQ, mul_assoc])
   choose θ' f1 f2 using this
   have argumentInProof_399 := fun y F h => pow_ne_zero (k * 2) (d0 y F h)

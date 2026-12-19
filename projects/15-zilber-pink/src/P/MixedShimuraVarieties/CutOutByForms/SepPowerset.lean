@@ -19,7 +19,7 @@ section
 variable {n R R' : ℕ} {D : Datum n} {μ₀ : MatrixMvPolynomialCondition n ℂ} {Γ : Subgroup (memPts n)} {P κ : Type} [Fintype κ] {X Z : Set P} {Θ : P → κ → ℂ}
   {𝒯 : Finset (Finset κ)} {subMembershipSubalgebra : Set P → Prop} {σ : MatrixMvPolynomialCondition n ℂ → P}
 theorem closedEqInrBound (fx : SiegelOptimalBounds.subgroupRingAut) (psImpl : ClosedFormsCondition) (p : μ₀ ∈ MixedShimura.periodPoints D) (a : MixedShimura.Arithmetic D μ₀ Γ) (minpolyIdentity : SiegelModularVarieties.F.ModelInProof X Θ 𝒯) (s0 : SiegelModularVarieties.F.ClosedConditionIsLeastCondition X (isHomogeneousIdentity Θ) subMembershipSubalgebra)
-    (mp : submoduleInProof_31 D μ₀ Γ X Θ subMembershipSubalgebra σ) {c} (totalDegreeIffEval : MvPolynomialIsHomogeneousCondition_2 D μ₀ Γ X Θ σ c) (up : mvPolynomialInProof_6 D μ₀ Γ X Θ σ c) :
+    (mp : submoduleInProof_31 D μ₀ Γ X Θ subMembershipSubalgebra σ) {c} (argumentInProof_518 : MvPolynomialIsHomogeneousCondition_2 D μ₀ Γ X Θ σ c) (up : mvPolynomialInProof_6 D μ₀ Γ X Θ σ c) :
     ∀ V, SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D.numberFieldEqOne μ₀) (MixedShimura.forms D.numberFieldEqOne μ₀ Γ) V → SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity Θ) (inrBound X Θ σ V) ∧
       isPullbackSpec (MixedShimura.hermitianDomain D.numberFieldEqOne μ₀) σ (inrBound X Θ σ V) = V ∧ ∀ W, OptimalWithin D.numberFieldEqOne μ₀ Γ V W →
         ∃ W', SiegelModularVarieties.F.Optimal X (isHomogeneousIdentity Θ) subMembershipSubalgebra (inrBound X Θ σ V) W' ∧ isPullbackSpec (MixedShimura.hermitianDomain D.numberFieldEqOne μ₀) σ W' = W := by
@@ -44,11 +44,11 @@ theorem closedEqInrBound (fx : SiegelOptimalBounds.subgroupRingAut) (psImpl : Cl
         obtain ⟨F, f, f1, f2⟩ := valueNeZero_41 y v fun h => n ⟨u, x, h, w⟩
         obtain ⟨δ, f'⟩ := gBound f
         have k : CutOutInWeight D.numberFieldEqOne μ₀ Γ δ _ := ⟨{F}, singleton_subset_iff.2 f', rfl⟩
-        have c := closedUniv (totalDegreeIffEval _ _ k)
+        have c := closedUniv (argumentInProof_518 _ _ k)
         have o : Y ⊆ {p ∈ MixedShimura.hermitianDomain D.numberFieldEqOne μ₀ | ∀ f ∈ ({F} : Set _), f p = 0} := fun z i => ⟨computableGtSub y i, by rintro _ rfl; exact f1 z i⟩
         exact (valueNeZero_41 c u fun h => f2 (((grpOverEqSpan _ (countableSubfield_2 k)).le ⟨v, (ackMembershipMembership c (mp.mem v) u w).1 h⟩).2 F rfl)).imp fun G g =>
           ⟨g.1, fun t h => g.2.1 t (mulNotMemNonunits o h), g.2.2⟩
-      · exact (valueNeZero_41 (closedUniv (totalDegreeIffEval _ _ mvPolynomialBound_4)) u s).imp fun G g => ⟨g.1, fun t h => g.2.1 t (mulNotMemNonunits (computableGtSub y) h), g.2.2⟩
+      · exact (valueNeZero_41 (closedUniv (argumentInProof_518 _ _ mvPolynomialBound_4)) u s).imp fun G g => ⟨g.1, fun t h => g.2.1 t (mulNotMemNonunits (computableGtSub y) h), g.2.2⟩
   have mulIdentity_9 : ∀ Z, SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity Θ) Z → ∃ δ, CutOutInWeight D.numberFieldEqOne μ₀ Γ δ (isPullbackSpec (MixedShimura.hermitianDomain D.numberFieldEqOne μ₀) σ Z) := fun Z z =>
     (existsUniv no z).elim fun _ k => ⟨_, up _ _ k⟩
   intro V v
@@ -148,9 +148,9 @@ theorem inlInrSubMembership (fx : SiegelOptimalBounds.subgroupRingAut) (psImpl :
     (hF : ∀ R, IsLarge R → F R ≤ ack 23 R) (nm : PureShimuraBounds.ExplicitInequalitiesImpl F S) (emb : ContainsSpecialLinearSubCondition_8 F) (grp : FactorialCardCarrierCondition F) (sumMemMap : SubringConstantFamilyCondition F S) (hx : submoduleZModIdentity F S) (rat : MvPolynomialAnalyticOnNhdCondition F S)
     (starIdentityLie : SubmoduleSpanCondition_15 F) : Heights := fun n D μ₀ N s h₀ h₁ inlInr_2 AnalyticAtCondition_3 => by
   have lt := rStrictBound grImpl
-  obtain ⟨g, r, B, 𝔲, e, s1, subMembership⟩ := emb n D μ₀ h₀ (s + 65536) N (Nat.le_add_left _ _) (LeOfAddRightLeOfNatLeTheory.cardDistinct h₁ (Nat.le_add_right _ _)) inlInr_2 (by omega)
+  obtain ⟨g, r, B, 𝔲, e, s1, argumentInProof_508⟩ := emb n D μ₀ h₀ (s + 65536) N (Nat.le_add_left _ _) (LeOfAddRightLeOfNatLeTheory.cardDistinct h₁ (Nat.le_add_right _ _)) inlInr_2 (by omega)
   have tendstoGtAtTop := (lt (s + 65536)).le
-  generalize hR : F (s + 65536) = R at s1 tendstoGtAtTop subMembership
+  generalize hR : F (s + 65536) = R at s1 tendstoGtAtTop argumentInProof_508
   obtain ⟨M, hM⟩ : ∃ M, M = N * (E 9 (g + 65536) + F R).factorial := ⟨_, rfl⟩
   have m0 : 0 < M := (Nat.mul_pos inlInr_2 (Nat.factorial_pos _)).trans_eq hM.symm
   have lv : ∀ k ≤ 9, MixedSiegelBounds.subringInProof k g M := fun k l => ⟨m0,
@@ -181,14 +181,14 @@ theorem inlInrSubMembership (fx : SiegelOptimalBounds.subgroupRingAut) (psImpl :
   have factorialBoundIdentity := fun y (l : Q ≤ y) => show IsLarge y from (sq y l).2.2.1.1.1
   have L := lm g M (lv 7 (by norm_num)) r B _ _ _ ((S.C B.D).base M m0 maxLeMaxRightMap).1
   obtain ⟨topIdentity_2, mp, du⟩ := pderivIdentity_3 n D μ₀ h₀ g r B 𝔲 e M _ _ Λ L gp
-  obtain ⟨totalDegreeIffEval, up⟩ := du _ (sumMemMap n D μ₀ h₀ g r B 𝔲 e Q M Λ (sq Q le_rfl) dimInProof_3 (by omega) gp)
+  obtain ⟨argumentInProof_518, up⟩ := du _ (sumMemMap n D μ₀ h₀ g r B 𝔲 e Q M Λ (sq Q le_rfl) dimInProof_3 (by omega) gp)
   replace rat := rat n D μ₀ h₀ g r B 𝔲 e Q M Λ (sq Q le_rfl) dimInProof_3 (by omega) gp
   obtain ⟨𝒯, minpolyIdentity⟩ := L.mod
   have sep := L.sep
   have alg := L.alg
   dsimp only at hx
   generalize intermediateFieldIdentity (OptimalSubvarieties.co M) ((S.C B.D).θ M) = Θ at *
-  have op := closedEqInrBound fx psImpl h₀ gp.1 minpolyIdentity topIdentity_2 mp totalDegreeIffEval up
+  have op := closedEqInrBound fx psImpl h₀ gp.1 minpolyIdentity topIdentity_2 mp argumentInProof_518 up
   have no := (fx.coeffX_2 _ _ _ _ _ minpolyIdentity).1
   have le : ∀ y i, y ≤ F^[i] y := fun y i => powBoundInProof_28 (m := 0) (n := i) grImpl (Nat.zero_le _) y
   have a3 : ∀ y i, A 20 (F^[i] y) ≤ F^[3 + i] y := fun y i =>
@@ -217,7 +217,7 @@ theorem inlInrSubMembership (fx : SiegelOptimalBounds.subgroupRingAut) (psImpl :
   simp only [zero_add] at pairIdentity
   have f1 : F Q ≤ ackermannBound s := pairIdentity (i := 1) (by norm_num)
   refine ⟨Λ, _, inferInstance, fun μ => Θ (e.σ μ), LeOfAddRightLeOfNatLeTheory.comapDistinct i1Impl ((grImpl.mono (by omega)).trans f1), 
-    subMembership M Λ dimInProof_3 ((Nat.factorial_dvd_factorial (lt R).le).trans ((dvd_mul_left _ N).trans natDegreeBound)) gp,
+    argumentInProof_508 M Λ dimInProof_3 ((Nat.factorial_dvd_factorial (lt R).le).trans ((dvd_mul_left _ N).trans natDegreeBound)) gp,
     ⟨le_trans (by omega) ((lt Q).le.trans f1), fun μ₁ m => ?_, ?_, fun μ m μ' m' h => ?_, fun V v => ?_,
       existsMvPolynomialAeval_2 zeroLocusGt (factorialBoundIdentity _ (le Q 2)) (le_trans (by omega) (le Q 2)) mp.mem minpolyIdentity (hT Q le_rfl).1 (hT Q le_rfl).2 ((a3 Q 2).trans (pairIdentity (by norm_num)))⟩,
     fun ω U u v => ?_, fun Γ l a V b v c => ?_⟩
@@ -259,7 +259,7 @@ theorem inlInrSubMembership (fx : SiegelOptimalBounds.subgroupRingAut) (psImpl :
       exact le_trans (LeOfAddRightLeOfNatLeTheory.L.evalIdentity_4 grImpl (x := b + Q) (i := 0) (j := 4) (show 2 ≤ b + Q by omega) (d2.trans u4)) (singleMembership b (by norm_num))
     obtain ⟨𝒮, t, rfl⟩ := i w
     refine matrixAckMembership zeroLocusGt (factorialBoundIdentity _ q4Impl) (by omega) mp.mem ?_ (fun w x w' x' z ⟨p, ⟨W', t1, t2⟩, t3Impl⟩ =>
-      let ⟨p', univPiFinset, ltOfLeOfNeSubAddCancel⟩ := mvPolynomialOfNatLe (d3 W' (t t1)) u4 w x w' x' z ⟨p, t2, t3Impl⟩; ⟨p', ⟨W', t1, univPiFinset⟩, ltOfLeOfNeSubAddCancel⟩) ((a3 _ 4).trans (singleMembership b (by norm_num)))
+      let ⟨p', univPiFinset, argumentInProof_482⟩ := mvPolynomialOfNatLe (d3 W' (t t1)) u4 w x w' x' z ⟨p, t2, t3Impl⟩; ⟨p', ⟨W', t1, univPiFinset⟩, argumentInProof_482⟩) ((a3 _ 4).trans (singleMembership b (by norm_num)))
     have f := d1.subset t
     clear w
     induction 𝒮, f using Set.Finite.induction_on with

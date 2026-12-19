@@ -76,7 +76,7 @@ theorem mvPolynomialEqOne_5 {M : ℕ} (hM : 0 < M) : ThetaGaloisOrbits.mvPolynom
 def mulEqDiagonal {α₀ α β : Type} {j M : ℕ} (c : elimAddCases g r M) (a₀ : α₀ → ℂ) (a : α → ℂ) (b : β → ℂ) (p : Fin j → Pt (g + r)) :
     (α₀ ⊕ α) ⊕ β ⊕ Fin j × elimAddCases g r M → ℂ := Sum.elim (Sum.elim a₀ a) (Sum.elim b fun x => F.totalDegreeEqAeval (co M) c (p x.1) x.2)
 theorem valueEqZero_11 (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) {α₀ α β : Type} [Fintype α₀] [Fintype α] [Fintype β] {R j M : ℕ} (hAckBound : SiegelOptimalBounds.IsLarge R)
-    (hM : 0 < M) (submoduleInProof_8 : OffMonoBaseVarTData g r M (univFilter_2 g M)) (eq : InlInrCondition_4 g r M R) (c0 : 8 * M ^ 2 ≤ R) (c1 : Fintype.card (α₀ ⊕ α) ≤ R)
+    (hM : 0 < M) (argumentInProof_510 : OffMonoBaseVarTData g r M (univFilter_2 g M)) (eq : InlInrCondition_4 g r M R) (c0 : 8 * M ^ 2 ≤ R) (c1 : Fintype.card (α₀ ⊕ α) ≤ R)
     (c2 : Fintype.card β + j * Fintype.card (elimAddCases g r M) + 1 ≤ R) (K : Subfield ℂ) [Countable K] [IsAlgClosed K]
     (c : elimAddCases g r M) (a₀ : α₀ → ℂ) (a : α → ℂ) (b : β → ℂ) {p : Fin j → Pt (g + r)}
     (hp : ∀ i, p i ∈ upperLeftSiegelDomain g r ∧ co M (p i) c ≠ 0) : (∃ f : MvPolynomial (α₀ ⊕ α) ℤ, submoduleInProof_10 f (E 2 R) (2 ^ E 2 R) ∧
@@ -98,7 +98,7 @@ theorem valueEqZero_11 (valuationLtOne : ContainsSpecialLinearCardCondition_3) (
       (fun o => by cases o <;> exact MvPolynomialSubmoduleCondition_2.existsArithmeticAbelianHeights _) (by omega) le_rfl)
     simp only [Sum.elim_inr, Option.elim_none, Option.elim_some, ← sub_eq_zero.1 z2Impl] at key
     exact key ((e1 f hf).2 _ (hp i).1 (hp i).2)) (by
-    obtain ⟨⟨U, u1, primrecGtUnpair⟩, wittVector⟩ := submoduleInProof_8.off _ (hp i).1
+    obtain ⟨⟨U, u1, primrecGtUnpair⟩, wittVector⟩ := argumentInProof_510.off _ (hp i).1
     have nz : ∀ k, co M (p i) k ≠ 0 → b' (some (Sum.inr (i, k))) ≠ 0 := fun k h z =>
       div_ne_zero h (hp i).2 (h3 _ (submoduleSubmodule_2.existsArithmeticAbelianHeights (Sum.inr (some (Sum.inr (i, k))))) z)
     exact ⟨⟨U, u1, Finset.prod_ne_zero_iff.2 fun x hx => nz _ (Finset.prod_ne_zero_iff.1 primrecGtUnpair x hx)⟩,

@@ -77,7 +77,7 @@ theorem intermediateFieldBoundCondition (kf : PureShimuraBounds.submoduleInProof
   have t2 : D.n ^ 2 ≤ PureShimuraBounds.A 321 (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) := finrankEqSubmodule bindEqAlgebraMap topEquivFin (coeffEqSupport bindEqAlgebraMap (by decide))
   have t3Impl : (3 * c1 + 2) * D.n ^ 2 ≤ PureShimuraBounds.A 323 (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) := evalGtIdentity bindEqAlgebraMap t1 (up t2)
   have univPiFinset : (c1 + 2) * c0 ≤ PureShimuraBounds.A 322 (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) := evalGtIdentity bindEqAlgebraMap (ad bindEqAlgebraMap k1Impl (coeffEqSupport bindEqAlgebraMap (by decide))) (up hc0)
-  have ltOfLeOfNeSubAddCancel : (3 * c1 + 2) * D.n ^ 2 + (c1 + 2) * c0 + c1 ≤ PureShimuraBounds.A 325 (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) :=
+  have argumentInProof_482 : (3 * c1 + 2) * D.n ^ 2 + (c1 + 2) * c0 + c1 ≤ PureShimuraBounds.A 325 (F (PureShimuraBounds.A 80 (PureShimuraBounds.A 60 R))) :=
     ad bindEqAlgebraMap (ad bindEqAlgebraMap t3Impl (up univPiFinset)) (up k1Impl)
   have spanBoundSubmodule : Fintype.card (toLexInProof C c) = C.r 3 ^ (c.N + 1) * ((c.N + 1) * C.r 3) := by simp [toLexInProof]
   have m1 : Fintype.card (toLexInProof C c) ≤ PureShimuraBounds.A 3 R := by
@@ -85,7 +85,7 @@ theorem intermediateFieldBoundCondition (kf : PureShimuraBounds.submoduleInProof
     have n1 : c.N + 1 ≤ PureShimuraBounds.A 1 R := ad B (powIdentity_2 (by omega)) (coeffEqSupport B (by decide))
     rw [spanBoundSubmodule]; exact evalGtIdentity B (finrankEqSubmodule B r1 n1) (up (evalGtIdentity B n1 r1))
   refine ⟨ζ, impOfNatLe_6 hCos (aBound_28 equivFinInProof R _ ((monotoneInProof_86 1 eRImpl).trans (monotoneIterateOfIdLeLtAckRightLe (by decide)))), mvPolynomialInProof_7, Fintype.card (toLexInProof C c),
-    aBound_28 equivFinInProof R _ (m1.trans ((monotoneInProof_86 3 eRImpl).trans (monotoneIterateOfIdLeLtAckRightLe (by decide)))), _, aBound_28 equivFinInProof R _ ltOfLeOfNeSubAddCancel, fun Z N DerivationMvPowerSeriesCondition n0 hInlEqBy_3 => ?_⟩
+    aBound_28 equivFinInProof R _ (m1.trans ((monotoneInProof_86 3 eRImpl).trans (monotoneIterateOfIdLeLtAckRightLe (by decide)))), _, aBound_28 equivFinInProof R _ argumentInProof_482, fun Z N DerivationMvPowerSeriesCondition n0 hInlEqBy_3 => ?_⟩
   obtain ⟨l, q, O, lp, subringInProof_37, lamIdentity, lq, q0, hAddEqLeTrans_3, polynomialMvPolynomial_3, nIdentity_3, fl⟩ := mulIdentityCard Z N DerivationMvPowerSeriesCondition n0 hInlEqBy_3
   obtain ⟨r, p, tendstoGtAtTop, p1, p2, p3Impl⟩ := cardDistinct q q0
   obtain ⟨_, -, -, cos⟩ := cos D q q0
@@ -123,11 +123,11 @@ theorem intermediateFieldBoundCondition (kf : PureShimuraBounds.submoduleInProof
     obtain ⟨M, M0, un⟩ := un 1 one_pos
     have g := G.2.2 σ u α β M e d.1.1 i M0 fun a b m => (un a b m).imp fun _ => And.left
     rw [hj] at g
-    obtain ⟨⟨u', -, subalgebraIdentity_2, lieLeNorm⟩, -, -, totalDegreeIffEval⟩ := m0 D (AdelicGaloisAction.linExpSym C) σ x x' u mk
+    obtain ⟨⟨u', -, subalgebraIdentity_2, lieLeNorm⟩, -, -, argumentInProof_518⟩ := m0 D (AdelicGaloisAction.linExpSym C) σ x x' u mk
     refine ⟨β, (h𝒜 β).2 ⟨factorialBoundCut D C σ _ _ u _ _ v α β q mk mk' prodEqZero i d, fun a t b => ?_⟩, ⟨_, _, v, mk', prodEqZero⟩, fun i a => ?_⟩
     · have M3Impl := mul_pos three_pos M0
       obtain ⟨t', m⟩ := (AdelicGaloisAction.linExpSym C).tot (3 * M) _ _ _ u' M3Impl (dvd_mul_right _ _) subalgebraIdentity_2 t b
-      obtain ⟨s, -, s1, s2⟩ := g t' t ((totalDegreeIffEval _ _ _ M3Impl (dvd_mul_right _ _) ((lieLeNorm _ M3Impl _ _).2 m)).1 M (dvd_mul_left _ _))
+      obtain ⟨s, -, s1, s2⟩ := g t' t ((argumentInProof_518 _ _ _ M3Impl (dvd_mul_right _ _) ((lieLeNorm _ M3Impl _ _).2 m)).1 M (dvd_mul_left _ _))
       have := congrArg σ.toRingHom (h a t' (m.elim fun _ m => (C.wf _ _ _ _ m.1).2.1))
       rw [Polynomial.hom_eval₂, map_mul, map_natCast, map_zero, show σ.toRingHom.comp (mvPolynomialInProof_8 (C.θ 3 t')) = mvPolynomialInProof_8 fun i => σ (C.θ 3 t' i) from
         RingHom.ext (aevalIdentity_56 σ.toRingHom _)] at this

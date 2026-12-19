@@ -20,11 +20,11 @@ theorem snd (s : submoduleSubgroup_2 L S) : ∀ x ∈ S, (∀ y ∈ S, subalgebr
     (fun _ k => Subtype.ext (xEqZero_2 hJImpl (mulVec_injective (funext fun v => (k v).trans (zero_mulVec v).symm)))) fun y =>
     (LieModule.traceForm_apply_apply ..).trans ((congrArg (LinearMap.trace ℂ (MatrixMvPolynomialCondition n ℂ)) (LinearMap.ext fun v =>
       mulVec_mulVec v (ad L ℂ x) (ad L ℂ y.1))).trans ((trace_toLin'_eq _).trans ((traceIdentity x y.1).symm.trans (h _ y.2)))))
-variable (d : matrixInProof_16 (ad L ℂ a)) (measureInProof_2 : a ∈ H) (valuationBound : ∀ b ∈ H, (spectrum ℂ (ad L ℂ b)).ncard ≤ (spectrum ℂ (ad L ℂ a)).ncard)
-include d measureInProof_2 valuationBound
+variable (d : matrixInProof_16 (ad L ℂ a)) (argumentInProof_487 : a ∈ H) (valuationBound : ∀ b ∈ H, (spectrum ℂ (ad L ℂ b)).ncard ≤ (spectrum ℂ (ad L ℂ a)).ncard)
+include d argumentInProof_487 valuationBound
 theorem detNeSingle (s : submoduleSubgroup_2 L S) (l : S ≤ H) (h : Lie.Sub L H) (N : ∀ y ∈ S, ad L ℂ a *ᵥ y ∈ S) (m : b ∈ S) (k : ad L ℂ a *ᵥ b = 0) :
     ad L ℂ b ∈ adjoin ℂ {ad L ℂ a} := by
-  obtain ⟨t, ⟨-, t1⟩, t2, t3Impl⟩ := isNilpotentEqZero hJImpl (I := ⊤) (fun _ _ _ => trivial) d le_top measureInProof_2 valuationBound (h a measureInProof_2) b (Submodule.mem_sup_left (l m)) k
+  obtain ⟨t, ⟨-, t1⟩, t2, t3Impl⟩ := isNilpotentEqZero hJImpl (I := ⊤) (fun _ _ _ => trivial) d le_top argumentInProof_487 valuationBound (h a argumentInProof_487) b (Submodule.mem_sup_left (l m)) k
   replace t1 : ad L ℂ t ∈ adjoin ℂ {ad L ℂ a} := t1
   obtain ⟨u, u1, primrecGtUnpair⟩ := mulEqSubring (z := b - t) s.1 (snd hJImpl s) fun w q => by
     rw [subIdentity, sub_mulVec]; exact sub_mem (s.1 b m w q) (adjoinLeSubmodule t1 N w q)
@@ -65,7 +65,7 @@ theorem adjoinEqA (c : ∀ x ∈ Z, ad L ℂ a *ᵥ x = 0 ∧ ∀ y ∈ Z, ad L 
     obtain ⟨w, ω, argumentInProof_399, w1Impl, rfl, w2Impl⟩ := t μ ν v o p q
     obtain ⟨w', ω', hNormIdentity_3, hSuccIdentity, rfl, hConstMulIdentity⟩ := t μ ν' v' o' p' q'
     refine h w w' ω ω' argumentInProof_399 hNormIdentity_3 w2Impl hConstMulIdentity fun x r => ?_
-    obtain ⟨s, ⟨-, s1⟩, s2⟩ := sMemEval hJImpl (I := ⊤) (fun _ _ _ => trivial) d le_top measureInProof_2 valuationBound r.2 (c x r.1).1
+    obtain ⟨s, ⟨-, s1⟩, s2⟩ := sMemEval hJImpl (I := ⊤) (fun _ _ _ => trivial) d le_top argumentInProof_487 valuationBound r.2 (c x r.1).1
     obtain ⟨ψ, f⟩ := existsCast (show ad L ℂ s ∈ adjoin ℂ {ad L ℂ a} from s1)
     have e : ∀ w (ν : ℂ), w ≠ 0 → ad L ℂ a *ᵥ w = μ • w → ad L ℂ x *ᵥ w = ν • w → ν = ψ μ := fun w ν o p q => by
       have : ad L ℂ (x - s) *ᵥ w = (ν - ψ μ) • w := by rw [subIdentity, sub_mulVec, q, f μ w p, sub_smul]
@@ -80,21 +80,21 @@ theorem adjoinEqA (c : ∀ x ∈ Z, ad L ℂ a *ᵥ x = 0 ∧ ∀ y ∈ Z, ad L 
 end
 theorem xMemIntegralBound_3 {D : Dt} {y} {V 𝔰 : subringInProof_5 D.n ℂ} {a c} (hu : IntegralBoundSubDepCondition y V) (constantCoeffEqAdd : Lie.Sub D.L V) (e : 𝔰 = integralBound (D.aevalEqPolynomial (D.subDep y)) ⊓ (V ⊔ integralBound (zzImpl y)))
     (k : SubColIdentityCondition D.L 𝔰) (l : 𝔰 ≤ V) (m : D.subDep y = zzImpl y ⊔ D.aevalEqPolynomial (D.subDep y)) (z : integralBound (zzImpl y) ≤ Submodule.span ℂ {z ∈ integralBound (zzImpl y) | Zd c (ad D.L ℂ z)})
-    (measureInProof_2 : a ∈ V) (d : matrixInProof_16 (ad D.L ℂ a)) (valuationBound : ∀ b ∈ V, (spectrum ℂ (ad D.L ℂ b)).ncard ≤ (spectrum ℂ (ad D.L ℂ a)).ncard) :
+    (argumentInProof_487 : a ∈ V) (d : matrixInProof_16 (ad D.L ℂ a)) (valuationBound : ∀ b ∈ V, (spectrum ℂ (ad D.L ℂ b)).ncard ≤ (spectrum ℂ (ad D.L ℂ a)).ncard) :
     ∃ 𝔱 ≤ 𝔰, (∀ x ∈ 𝔰, CommuteIsHomogeneousCondition D.L x 𝔱 → x ∈ 𝔱) ∧ ∀ s ∈ 𝔱 ⊔ integralBound (zzImpl y), ad D.L ℂ s ∈ adjoin ℂ {ad D.L ℂ a} := by
   have c : ∀ x ∈ integralBound (D.subDep y), ∀ w ∈ integralBound (zzImpl y), ad D.L ℂ x *ᵥ w = 0 := fun x p w q => (integralBoundLeLinearMap (S := ⊥)).2
     (fun _ r => (congrArg _ ((Submodule.mem_bot ℚ).1 r)).trans (map_zero _)) (integralBoundMembership (V := D.subDep y) (W := zzImpl y) (W' := ⊥) (fun x p w q => cenIff.1 q.2 x p) x p w q)
   have isHomogeneousDvdCastRingHom : integralBound (zzImpl y) ≤ integralBound (D.subDep y) := integralBoundLeLinearMap.2 fun _ r => qParamIff r.1
   obtain ⟨w, w1Impl, s, s1, rfl⟩ := Submodule.mem_sup.1 ((integralBoundLeLinearMap (S := integralBound (zzImpl y) ⊔ integralBound (D.aevalEqPolynomial (D.subDep y)))).2 (fun x p => by
     obtain ⟨w, w1Impl, s, s1, rfl⟩ := Submodule.mem_sup.1 (m.le p)
-    exact map_add (LT.linearMapCompLeft D.n) w s ▸ Submodule.add_mem_sup (qParamIff w1Impl) (qParamIff s1)) (hu.1 measureInProof_2))
-  have s2 : s ∈ 𝔰 := e.ge ⟨s1, add_sub_cancel_left w s ▸ sub_mem (Submodule.mem_sup_left measureInProof_2) (Submodule.mem_sup_right w1Impl)⟩
+    exact map_add (LT.linearMapCompLeft D.n) w s ▸ Submodule.add_mem_sup (qParamIff w1Impl) (qParamIff s1)) (hu.1 argumentInProof_487))
+  have s2 : s ∈ 𝔰 := e.ge ⟨s1, add_sub_cancel_left w s ▸ sub_mem (Submodule.mem_sup_left argumentInProof_487) (Submodule.mem_sup_right w1Impl)⟩
   have r : ∀ x ∈ 𝔰, ad D.L ℂ (w + s) *ᵥ x = ad D.L ℂ s *ᵥ x := fun x p => by
     rw [addIdentity_2, add_mulVec, valueEqZero_82 (c x (hu.1 (l p)) w w1Impl), zero_add]
   refine ⟨𝔰 ⊓ LinearMap.ker (ad D.L ℂ (w + s)).mulVecLin, inf_le_left, fun x p q => ⟨p, (r x p).trans (valueEqZero_82 (q s ⟨s2,
     (r s s2).trans (valueEqZero_5 s)⟩))⟩, fun _ p => sup_le (c := (adjoin ℂ {ad D.L ℂ (w + s)}).toSubmodule.comap (matrixInProof_14 D.L ℂ)) (fun b p =>
-      detNeSingle D.mem d measureInProof_2 valuationBound (W.submoduleSubgroup_4 k) l constantCoeffEqAdd (fun x q => (r x q).symm ▸ k.1 s s2 x q) p.1 p.2) (z.trans (Submodule.span_le.2 fun b p =>
-        adjoinEqA D.mem d measureInProof_2 valuationBound (fun x q => ⟨c _ (hu.1 measureInProof_2) x q, c x (isHomogeneousDvdCastRingHom q)⟩) p.1 (matrixInProof_204 (minpolySeparable p.2)) fun v v' ω ω' o o' f f' g => ?_)) p⟩
+      detNeSingle D.mem d argumentInProof_487 valuationBound (W.submoduleSubgroup_4 k) l constantCoeffEqAdd (fun x q => (r x q).symm ▸ k.1 s s2 x q) p.1 p.2) (z.trans (Submodule.span_le.2 fun b p =>
+        adjoinEqA D.mem d argumentInProof_487 valuationBound (fun x q => ⟨c _ (hu.1 argumentInProof_487) x q, c x (isHomogeneousDvdCastRingHom q)⟩) p.1 (matrixInProof_204 (minpolySeparable p.2)) fun v v' ω ω' o o' f f' g => ?_)) p⟩
   have := hu.2 2 ![1, -1] ![v, v'] ![ω, ω'] (Fin.forall_fin_two.2 ⟨⟨o, f⟩, o', f'⟩) (fun x q => by
     obtain ⟨u, u1, t, t1, rfl⟩ := Submodule.mem_sup.1 q.2
     simp [-map_add, g _ ⟨q.1, add_mem u1 (l (e.ge ⟨t1, add_sub_cancel_left u t ▸ sub_mem (Submodule.mem_sup_right q.1)

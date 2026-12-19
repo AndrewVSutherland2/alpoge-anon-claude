@@ -108,7 +108,7 @@ theorem chartImpl (l1 : ComplexStructureFacts) {g M b₁ b : ℕ} (t : Submodule
     (ht q m')), ← SiegelOptimalBounds.tailIdentity] at this
 omit casesOnInProof_4 padicIntDistinct
 
-theorem cmpUnit (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (addBound_3 : LieSubmoduleCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) : MvPolynomialEvalCondition_25 := fun casesOnInProof_4 padicIntDistinct g M b₀ b₁ b N 𝔥 σ G t h0 h1 leCiSupBddAboveRangeLe ad totalDegreeIffEval hN U F P hF hP => by
+theorem cmpUnit (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (addBound_3 : LieSubmoduleCondition) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) : MvPolynomialEvalCondition_25 := fun casesOnInProof_4 padicIntDistinct g M b₀ b₁ b N 𝔥 σ G t h0 h1 leCiSupBddAboveRangeLe ad argumentInProof_518 hN U F P hF hP => by
   classical
   have argumentInProof_167 : ∀ x, x ∈ existsSurjectiveMapRingHom 𝔥 ↔ IntegralIdentityLogCondition 𝔥 x := fun x => ⟨fun ⟨u, _, v, w⟩ => ⟨u, ad.2.1, (((l1 g).1 x u).2.2.2.2 _).1 w ▸ v⟩,
     fun u => ⟨u.1, _, u.2.2, (((l1 g).1 x u.1).2.2.2.2 _).2 rfl⟩⟩
@@ -130,9 +130,9 @@ theorem cmpUnit (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (
     obtain ⟨n, -, n1, n2Impl, -⟩ := w2Impl x a.1
     rw [← funext ((l2Impl g).1 γ.1)] at n n1 n2Impl
     replace n := n ⟨a.1, a.2.1, fun A u => ((expLeNorm g).2.2 𝔥).2.2.1 _ a.2.2 _ ((((expLeNorm g).2.2 𝔥).2.1 A).2 u)⟩
-    obtain ⟨v, v1, v2⟩ := leCiSupBddAboveRangeLe 𝔨 _ N (G.red.2.1 _ r) n (w1Impl γ rfl N totalDegreeIffEval)
-    obtain ⟨e1, e2, -⟩ := (addBound_3 g 𝔨 _ n).2.2.2.2.2 N v ⟨totalDegreeIffEval.1, v2⟩
-    exact ⟨γ, 𝔨, v, r, v1, fun Y => ⟨fun e => ((submoduleInProof_2 𝔨).smul_mem_iff (Nat.cast_pos.2 totalDegreeIffEval.1).ne').1 (e ▸ e1 Y), e2 Y⟩, (n1 a).2.2, n2Impl⟩
+    obtain ⟨v, v1, v2⟩ := leCiSupBddAboveRangeLe 𝔨 _ N (G.red.2.1 _ r) n (w1Impl γ rfl N argumentInProof_518)
+    obtain ⟨e1, e2, -⟩ := (addBound_3 g 𝔨 _ n).2.2.2.2.2 N v ⟨argumentInProof_518.1, v2⟩
+    exact ⟨γ, 𝔨, v, r, v1, fun Y => ⟨fun e => ((submoduleInProof_2 𝔨).smul_mem_iff (Nat.cast_pos.2 argumentInProof_518.1).ne').1 (e ▸ e1 Y), e2 Y⟩, (n1 a).2.2, n2Impl⟩
   have g0Impl := G.subalgebraBound_2.trans h0
   have a : ∀ {n j}, n ≤ b → Le j b n := Le.subInProof_2
   have c3Impl : Le 4 b (2 * (1 + b + 2 * (b * b))) :=

@@ -40,10 +40,10 @@ theorem limRule_2 : ArithmeticAllDegreesFormCondition_11 := by
   obtain ⟨κ₁, l, z⟩ := ex.zeta
   classical
   refine ⟨fun {A σ} _ _ _ Z w a b hZImpl hw => ?_, fun {A σ} _ _ _ Z w t a hZImpl hw => ?_⟩
-  · obtain ⟨E, hE, isOpenMemTarget⟩ := tr (I := Fin 3) (τ := fun _ => σ) Z w (fun _ => 1) ![a, b, a + b] hZImpl hw
+  · obtain ⟨E, hE, argumentInProof_479⟩ := tr (I := Fin 3) (τ := fun _ => σ) Z w (fun _ => 1) ![a, b, a + b] hZImpl hw
       fun _ => matrixInProof_136
     refine xEqY_2 lim 3 fun ε hε => ?_
-    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := isOpenMemTarget ε hε
+    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := argumentInProof_479 ε hε
     have n0 := hN 0
     have n1 := hN 1
     have n2Impl := hN 2
@@ -52,10 +52,10 @@ theorem limRule_2 : ArithmeticAllDegreesFormCondition_11 := by
     rw [isHomogeneousInProof, FiniteMassSubmoduleSystem.coneIdentity] at n2Impl
     have := n2Impl.symm.trans (n0.box n1)
     exact this.mono (by linarith)
-  · obtain ⟨E, hE, isOpenMemTarget⟩ := tr (I := Fin 2) (τ := fun _ => σ) Z w (fun _ => 1) ![a, t • a] hZImpl hw
+  · obtain ⟨E, hE, argumentInProof_479⟩ := tr (I := Fin 2) (τ := fun _ => σ) Z w (fun _ => 1) ![a, t • a] hZImpl hw
       fun _ => matrixInProof_136
     refine xEqY_2 lim (1 + t) fun ε hε => ?_
-    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := isOpenMemTarget ε hε
+    obtain ⟨Φ, Ψ, hΦ, hΨ, -, hN⟩ := argumentInProof_479 ε hε
     have n0 := hN 0
     have n1 := hN 1
     simp only [Matrix.one_mul, Matrix.cons_val_zero, Matrix.cons_val_one, rule.base E _ hE,

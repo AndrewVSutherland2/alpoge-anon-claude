@@ -214,15 +214,15 @@ theorem leadingCoeffHsurj {argumentInProof_168 FractionRingMvPolynomialCarrier :
     have hCoeffEqBy_22 : ∀ n, ρ ∣ P.coeff n := by
       intro n
       obtain ⟨a, ha⟩ := (hAddValuation_18 _).1 (hIdealIdentity_26 n)
-      obtain ⟨totalDegreeIffEval, hHlift_13, hdn, bddSigmaLe, hxn⟩ := hlift a
-      have h1 : mulLePow * totalDegreeIffEval * P.coeff n = ackBound_4 * bddSigmaLe := by
+      obtain ⟨argumentInProof_518, hHlift_13, hdn, bddSigmaLe, hxn⟩ := hlift a
+      have h1 : mulLePow * argumentInProof_518 * P.coeff n = ackBound_4 * bddSigmaLe := by
         apply hι
         rw [map_mul, map_mul, map_mul, ha, kInProof, hxn]; ring
-      have h2 : ρ ∣ (mulLePow * totalDegreeIffEval) * P.coeff n := h1 ▸ dvd_mul_of_dvd_left hAckBound_12 bddSigmaLe
+      have h2 : ρ ∣ (mulLePow * argumentInProof_518) * P.coeff n := h1 ▸ dvd_mul_of_dvd_left hAckBound_12 bddSigmaLe
       rcases hρ.dvd_or_dvd h2 with h3 | h3
       · exfalso
         obtain ⟨y, hy⟩ := h3
-        apply hAddValuation_16 (mulLePow * totalDegreeIffEval) (Z.mul_mem hAckBoundHlift hHlift_13) (mul_ne_zero distInProof_14 hdn)
+        apply hAddValuation_16 (mulLePow * argumentInProof_518) (Z.mul_mem hAckBoundHlift hHlift_13) (mul_ne_zero distInProof_14 hdn)
         rw [hy, map_mul]
         exact Ideal.mul_mem_right _ _ hAddValuation_30
       · exact h3

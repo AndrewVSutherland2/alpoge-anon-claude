@@ -95,13 +95,13 @@ include h
 theorem topDistIdentity {x x' : M.F} (ho : L2Filtration.IsOpposite x x') (hk : L2Filtration.PairingsCancelOnSteps x x' V) : L2Filtration.IsOpposite (c.mapFiltration x) (c.mapFiltration x') ∧
     L2Filtration.PairingsCancelOnSteps (c.mapFiltration x) (c.mapFiltration x') (c.mapFiltration V) ∧ L2Filtration.PairingsCancelOnSteps (c.mapFiltration x) (c.mapFiltration x') V' := by
   have zero : x ⊞₂ x' = 0 := ho
-  have topInProof : L2Filtration.IsOpposite (c.mapFiltration x) (c.mapFiltration x') :=
+  have argumentInProof_516 : L2Filtration.IsOpposite (c.mapFiltration x) (c.mapFiltration x') :=
     c.supComm ho (h.distIdentity_6 (by rw [zero, matrixEqZero, (ho.sEqStep _).1 hk]))
-  have comapBoundZeroLeOneLe := (matrixIdentity_36 c topInProof hk).1
-  refine ⟨topInProof, comapBoundZeroLeOneLe, (topInProof.sEqStep _).2 ?_⟩
+  have comapBoundZeroLeOneLe := (matrixIdentity_36 c argumentInProof_516 hk).1
+  refine ⟨argumentInProof_516, comapBoundZeroLeOneLe, (argumentInProof_516.sEqStep _).2 ?_⟩
   have h₁ := (h.topInProof.sEqStep _).1 (h.comapBound x)
   have h₂ := (h.topInProof.sEqStep _).1 (h.comapBound x')
-  have h₃ := (topInProof.sEqStep _).1 comapBoundZeroLeOneLe
+  have h₃ := (argumentInProof_516.sEqStep _).1 comapBoundZeroLeOneLe
   rw [matrixIdentity V', matrixIdentity V']
   rw [matrixIdentity (c.mapFiltration V), matrixIdentity (c.mapFiltration V)] at h₃
   linarith

@@ -8,8 +8,8 @@ open Matrix Polynomial Dt
 open SubgroupZModCondition (MatrixSubmoduleArithmeticAction isAlgebraicIff Eqv subringInProof natDegreeBound)
 
 theorem mapPowPowNeZero {R : Set ℂ} {P : ℚ[X]} (h : AevalCondition_10 R P) (T : ℕ) : AevalCondition_10 R (P ^ T) := fun a m =>
-  ⟨by rw [map_pow]; exact pow_ne_zero _ (h a m).1, fun b submoduleInProof_8 wLeCen => by
-    rw [map_pow, map_pow, map_pow, (h a m).2 b submoduleInProof_8 wLeCen, mul_pow]⟩
+  ⟨by rw [map_pow]; exact pow_ne_zero _ (h a m).1, fun b argumentInProof_510 wLeCen => by
+    rw [map_pow, map_pow, map_pow, (h a m).2 b argumentInProof_510 wLeCen, mul_pow]⟩
 
 theorem commuteAeval {A : Type} [Ring A] [Algebra ℚ A] {a y : A} (h : Commute a y) (P : ℚ[X]) :
     Commute a (aeval y P) := by

@@ -29,13 +29,13 @@ theorem subringEqValuationSubring {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P 
   obtain ⟨sf, pderivGt⟩ : _ ∧ ValuationSubmonoidCondition (L := G D.L) A P.e P.f := PullBindCondition.pderivGt P cm (RingEquiv.refl ℂ)
   have ne := fun i => (P.mem i).1
   obtain ⟨ρ', hValPderivGt, val', z'⟩ := pderivGt.mulEqZero_4 d w.two ne r' matrixIdentity_163 top
-  have rangeMeasure : ∀ i, submoduleZMod_4 A ϖ s col (Pi.single i 1) = matrixInProof_97 s i := fun i => Matrix.ext w.submoduleZModEqSingle
+  have argumentInProof_501 : ∀ i, submoduleZMod_4 A ϖ s col (Pi.single i 1) = matrixInProof_97 s i := fun i => Matrix.ext w.submoduleZModEqSingle
   have sk := equivPerm_3 (starRingEndInProof_3 D.L) subgroupInProof_5 xIdentity_43 (fun i => (P.mem i).2.2) top hValPderivGt val' z' sf
-  have kroneckerMapEqTrace := fun x => cardEqLinearMap (x := x) top hValPderivGt val' pderivGt r' d w.two ne fun i => rangeMeasure i ▸ w.submoduleZModNeZero i
+  have kroneckerMapEqTrace := fun x => cardEqLinearMap (x := x) top hValPderivGt val' pderivGt r' d w.two ne fun i => argumentInProof_501 i ▸ w.submoduleZModNeZero i
   have dq := fun σ : valuationSubringArithmeticAction => wittVector_3 (L := G D.L) (x := σ.symm ∘ comapIdentity J) hValPderivGt val' z' pderivGt d (matrixEqDiagonal w.two w.ratFuncEqTop w.valuationLePow) (γ := σ.symm I) (μ := P.μ σ)
     fun i => ⟨(xIdentitySubgroupEq (P.torsionPoints σ i)).trans (congrArg (· • P.e i) (by rw [map_mul, map_intCast])),
       (xIdentitySubgroupEq (PullBindCondition.relIndexIdentity P cm σ i)).trans (congrArg (· • P.f i) (by rw [map_neg, map_mul, map_intCast]))⟩
-  have valuationSubringValuation : ∀ σ : valuationSubringArithmeticAction, valuationSubringInProof E σ (.refl ℂ) ∨ ∀ i, ρ' (σ ∘ P.e i) = 0 ∧ ρ' (σ ∘ P.f i) = 0 := fun σ => (primeInProof σ).imp_right fun u i =>
+  have argumentInProof_521 : ∀ σ : valuationSubringArithmeticAction, valuationSubringInProof E σ (.refl ℂ) ∨ ∀ i, ρ' (σ ∘ P.e i) = 0 ∧ ρ' (σ ∘ P.f i) = 0 := fun σ => (primeInProof σ).imp_right fun u i =>
     ⟨z' _ (u i), (smul_eq_zero.1 ((ρ'.map_smul _ _).symm.trans ((congrArg ρ' (PullBindCondition.starIdentity_2 P cm σ i).symm).trans (z' _ (starIdentityLieSmulMem (starRingEndInProof_3 D.L) subgroupInProof_5
       xIdentity_43 (fun i => (P.mem i).2.2) sf (u i)))))).resolve_left ((PullBindCondition.pderivGt P cm σ).1 i).1⟩
   have l := w.natDegreeEqZeroLocus (I := Finset.univ)
@@ -43,10 +43,10 @@ theorem subringEqValuationSubring {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P 
   obtain ⟨ρ, rfl⟩ : ∃ ρ : MatrixMvPolynomialCondition D.n ℂ →ₗ[ℂ] PrimrecConstCondition s, ρ = ρ' := ⟨_, rfl⟩
   have lie : ∀ x y, ρ (ad D.L ℂ x *ᵥ y) = ρ x * ρ y - ρ y * ρ x := hValPderivGt
   have val : ∀ i, ρ (P.e i) = matrixInProof_97 s i ∧ ρ (P.f i) = (matrixInProof_97 s i)ᵀ := val'
-  replace valuationSubringValuation : ∀ σ : valuationSubringArithmeticAction, _ ∨ ∀ i, ρ (σ ∘ P.e i) = 0 ∧ ρ (σ ∘ P.f i) = 0 := valuationSubringValuation
+  replace argumentInProof_521 : ∀ σ : valuationSubringArithmeticAction, _ ∨ ∀ i, ρ (σ ∘ P.e i) = 0 ∧ ρ (σ ∘ P.f i) = 0 := argumentInProof_521
   replace dq : ∀ σ : valuationSubringArithmeticAction, ∃ q : ℚ, ρ (σ.symm ∘ comapIdentity J) = diagonal fun p : s => σ.symm I * (q - (p.1 ⬝ᵥ P.μ σ : ℤ)) := dq
   have m0 : ∀ i, ρ (P.e i) ∈ ofRealIdentity_4 A ϖ s col Finset.univ ∧ ρ (P.f i) ∈ ofRealIdentity_4 A ϖ s col Finset.univ := fun i => by
-    rw [(val i).1, (val i).2, ← rangeMeasure]; exact l.1.2 i (Finset.mem_univ i)
+    rw [(val i).1, (val i).2, ← argumentInProof_501]; exact l.1.2 i (Finset.mem_univ i)
   have m1 : ∀ y x, ρ y ∈ ofRealIdentity_4 A ϖ s col Finset.univ → ρ x ∈ ofRealIdentity_4 A ϖ s col Finset.univ →
       ρ (ad D.L ℂ y *ᵥ x) ∈ ofRealIdentity_4 A ϖ s col Finset.univ := fun y x u v => by rw [lie]; exact l.1.1 _ u _ v
   have matrixSumApply : ∀ i p q, matrixInProof_97 s i p q ∈ E := fun i p q => by rw [matrixInProof_97, of_apply]; split_ifs; exacts [one_mem _, zero_mem _]
@@ -57,9 +57,9 @@ theorem subringEqValuationSubring {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P 
     Finset.prod_ne_zero_iff.2 fun i _ => zpow_ne_zero _ (inv_ne_zero (neg_ne_zero.2 (sf i).1))⟩⟩, lie, singleSubmodule ρ lie (fun i =>
     ⟨(P.mem i).2.1, by rw [(val i).1]; exact matrixSumApply i, by rw [(val i).2]; exact fun p q => matrixSumApply i q p⟩) z' top, sk, fun x b => xEqZero_2 pt (ext_of_mulVec_single
     fun l => (PullBindCondition.gen P (LinearMap.ker (ad D.L ℂ x).mulVecLin) (fun x u y v => ?_) (fun σ i => ?_) _).trans (zero_mulVec _).symm),
-    ran m0 fun i x u => ⟨(m1 _ x (m0 i).1 u :), (m1 _ x (m0 i).2 u :)⟩, fun X u => (mem_lowerBounds.1 l.2 (V.map ρ) ⟨?_, fun i _ => ⟨⟨_, (hV _).2 fun σ => (valuationSubringValuation σ).imp_right fun y =>
-    (y i).1, (val i).1.trans (rangeMeasure i).symm⟩, _, (hV _).2 fun σ => (valuationSubringValuation σ).imp_right fun y => (y i).2, (val i).2.trans
-    (congrArg _ (rangeMeasure i).symm)⟩⟩ u).imp fun x y =>
+    ran m0 fun i x u => ⟨(m1 _ x (m0 i).1 u :), (m1 _ x (m0 i).2 u :)⟩, fun X u => (mem_lowerBounds.1 l.2 (V.map ρ) ⟨?_, fun i _ => ⟨⟨_, (hV _).2 fun σ => (argumentInProof_521 σ).imp_right fun y =>
+    (y i).1, (val i).1.trans (argumentInProof_501 i).symm⟩, _, (hV _).2 fun σ => (argumentInProof_521 σ).imp_right fun y => (y i).2, (val i).2.trans
+    (congrArg _ (argumentInProof_501 i).symm)⟩⟩ u).imp fun x y =>
     ⟨y.2, (hV x).1 y.1⟩, fun σ x => ?_⟩, fun σ => (dq σ).imp fun q e => by simp [natDegreeNeEval_2, e, diagonalIdentity_8], fun i => ?_⟩
   · simp only [star_prod, star_zpow₀, star_inv₀, star_neg, show ∀ i, star (P.c i) = P.c i from fun i => (sf i).2.1]
   · rw [LinearMap.mem_ker, mulVecLin_apply] at u v ⊢
@@ -86,7 +86,7 @@ theorem subringEqValuationSubring {r : ℕ} {A : Matrix (Fin r) (Fin r) ℤ} (P 
     · rw [show σ.symm ∘ (ad D.L ℂ (P.e i) *ᵥ P.f i) = -(ad D.L ℂ (P.e i) *ᵥ P.f i) from
         (hBoundedDegreeIdentity_2.conj y).trans ((LT.A.triImpl P).mvPolynomialPolynomial_2 i), map_neg, neg_mul_neg, H]
       simp [pow_two]
-  · rw [mulVecDotProductEq_6, lie, ((valuationSubringValuation _).resolve_left u i).1]; simp
+  · rw [mulVecDotProductEq_6, lie, ((argumentInProof_521 _).resolve_left u i).1]; simp
 theorem matrixContainsSpecialLinear (lv : MinusculeLieAlgebraSimple) : LieColCondition := fun D J E r A P ϖ s col n hJImpl cm primeInProof w hn => by
   classical
   have pt : J ∈ periodPoints D.L := connectedComponentIn_subset _ _ hJImpl

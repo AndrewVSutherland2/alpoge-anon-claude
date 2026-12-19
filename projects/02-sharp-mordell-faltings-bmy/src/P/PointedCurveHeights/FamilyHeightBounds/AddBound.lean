@@ -30,8 +30,8 @@ theorem reducePres {G : ℕ → ℕ} (rangeIdentity_21 : WeilOfDiscs) (metricStr
   rintro γ n hn hyp h ⟨Φ, ν, ν', s, r, k, c, reduceInProof, -, hk, presImpl, all⟩
   obtain ⟨c', hc⟩ := rangeIdentity_21 γ (n - 1) (by omega) Φ ν ν' s r k reduceInProof hk presImpl
   refine ⟨c + c', fun d F _ _ deg le P gen card => ?_⟩
-  obtain ⟨w, hw, isOpenMemTarget⟩ := all F P gen card
-  linarith [(abs_le.1 isOpenMemTarget).2, hc F P w gen hw _ (metricStrictBound d F P deg (by omega))]
+  obtain ⟨w, hw, argumentInProof_479⟩ := all F P gen card
+  linarith [(abs_le.1 argumentInProof_479).2, hc F P w gen hw _ (metricStrictBound d F P deg (by omega))]
 
 theorem xLeJump {G : ℕ → ℕ} (h : ∀ b, b < G b) (b : ℕ) : G b ≤ V.EffectiveForm.jump G b := by
   have le (n b : ℕ) : b ≤ G^[n] b := Function.id_le_iterate_of_id_le (fun b => (h b).le) n b

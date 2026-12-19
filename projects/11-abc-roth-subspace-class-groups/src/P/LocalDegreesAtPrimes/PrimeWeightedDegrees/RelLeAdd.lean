@@ -19,9 +19,9 @@ theorem addLeEvalDistinct {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Suppor
     rw [Data.sectionCoeffCountAt, show ((E.sumR : ℝ) - j : ℝ) = ((E.sumR - j : ℤ) : ℝ) by push_cast; rfl,
       Int.ceil_intCast]
     omega
-  have supportMemIdeal := submoduleInProof_28.stepBoundInProof_8 E.toData hk det (pt ▸ hs) ((E.sumR : ℝ) - j) (j + 1)
+  have argumentInProof_512 := submoduleInProof_28.stepBoundInProof_8 E.toData hk det (pt ▸ hs) ((E.sumR : ℝ) - j) (j + 1)
   rw [pt, E.stepIdentityUnusedVariablesEq hs,
-    show E.saturatedFiltration.step ((E.sumR : ℝ) - j) = E.saturatedHull (j + 1) from congrArg E.saturatedHull idx] at supportMemIdeal
+    show E.saturatedFiltration.step ((E.sumR : ℝ) - j) = E.saturatedHull (j + 1) from congrArg E.saturatedHull idx] at argumentInProof_512
   have one : trunc ℚ (j + 1) (j + 1) = 1 := by
     ext a b
     simp [trunc, Matrix.one_apply, Fin.ext_iff]
@@ -34,7 +34,7 @@ theorem addLeEvalDistinct {A : ArithmeticGaussianGeometry} {k : ℕ} (E : Suppor
       ((E.sections (j + 1)).comap (symPowMatrix g (j + 1))).map (symPowMatrix g (j + 1)) := by
     rw [comapIdentity (Matrix.mul_nonsing_inv _ unit) (Matrix.nonsing_inv_mul _ unit),
       comapEqV, Matrix.mul_nonsing_inv _ unit, comapIffValuation_4]
-  refine back.le.trans (monoIdentity _ ((low.trans supportMemIdeal).trans (subTopUniqueLe fun i => L2Filtration.anti _ ?_)))
+  refine back.le.trans (monoIdentity _ ((low.trans argumentInProof_512).trans (subTopUniqueLe fun i => L2Filtration.anti _ ?_)))
   have : (0 : ℝ) ≤ (i : ℕ) := Nat.cast_nonneg _
   have hk' : (2 : ℝ) ≤ k := by exact_mod_cast hk
   nlinarith

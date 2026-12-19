@@ -143,8 +143,8 @@ theorem comapBound {n n' : O.M.F} (ho : L2Filtration.IsOpposite n n') (hk : ∀ 
     L2Filtration.IsOpposite (T.d.linearMapIff n) (T.d.linearMapIff n') ∧ ∀ i, L2Filtration.PairingsCancelOnSteps (T.d.linearMapIff n) (T.d.linearMapIff n') (T.H (coordFunctional p i)) := by
   have level := fun i m => topStep_2 (T.filterInProof_3 m) ho (coordInProof_8 hQ ho hk _)
     (coordIdentity_7 (p := p) (Finset.range m) i ▸ coordInProof_8 hQ ho hk _)
-  have topInProof : L2Filtration.IsOpposite (T.d.linearMapIff n) (T.d.linearMapIff n') := T.U.matrixIdentity_124 T.c (.of_forall fun m => (level 0 m).1)
-  refine ⟨topInProof, fun i => (topInProof.sEqStep _).2 ?_⟩
+  have argumentInProof_516 : L2Filtration.IsOpposite (T.d.linearMapIff n) (T.d.linearMapIff n') := T.U.matrixIdentity_124 T.c (.of_forall fun m => (level 0 m).1)
+  refine ⟨argumentInProof_516, fun i => (argumentInProof_516.sEqStep _).2 ?_⟩
   have lamGt := T.hyperfilterLow hQ (eventuallyGtAtTopMono i).1
   have lim := ((T.U.subInProof_35 Unit).tendstoGtLim lamGt (FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.ofForallGt T.c n)).add
     ((T.U.subInProof_35 Unit).tendstoGtLim lamGt (FiniteMassSubmoduleSystem.UltrafilterSubmoduleSystemProduct.ofForallGt T.c n'))
@@ -158,8 +158,8 @@ theorem existsNullCondition_3 (O : FamIsClosedIInterData K (eventuallyFixingGL p
       ∀ G : PointHyperplaneModel O.a, Q.AtTopCondition_3 G → ∃ G' : PointHyperplaneModel O'.a, d.NullCondition G G' ∧ PointHyperplaneModel.Compatible G' P := by
   obtain ⟨T⟩ := existsWittVectorTruncate hQ
   refine ⟨T.Ω, T.d, (T.smulEqLowGt hQ).toModel, fun _ _ => rfl, fun G hG => ?_⟩
-  obtain ⟨topInProof, comapBoundZeroLeOneLe⟩ := T.comapBound hQ G.antipodal (eqOrNeFix hG)
-  have hTopIdentity_27 := fun i => (matrixIdentity_36 T.d.toLaxHom topInProof (eqOrNeFix hG i)).1
-  exact ⟨G.map T.d topInProof, PointHyperplaneModel.nullCondition_6 T.d topInProof, PointHyperplaneModel.Compatible.symm ⟨hTopIdentity_27 0, comapBoundZeroLeOneLe 0, hTopIdentity_27 1, comapBoundZeroLeOneLe 1⟩⟩
+  obtain ⟨argumentInProof_516, comapBoundZeroLeOneLe⟩ := T.comapBound hQ G.antipodal (eqOrNeFix hG)
+  have hTopIdentity_27 := fun i => (matrixIdentity_36 T.d.toLaxHom argumentInProof_516 (eqOrNeFix hG i)).1
+  exact ⟨G.map T.d argumentInProof_516, PointHyperplaneModel.nullCondition_6 T.d argumentInProof_516, PointHyperplaneModel.Compatible.symm ⟨hTopIdentity_27 0, comapBoundZeroLeOneLe 0, hTopIdentity_27 1, comapBoundZeroLeOneLe 1⟩⟩
 
 end ArithmeticProofFramework.ResidueGeometry.Top

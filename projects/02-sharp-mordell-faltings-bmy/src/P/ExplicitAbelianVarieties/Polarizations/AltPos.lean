@@ -199,7 +199,7 @@ theorem existsMatrixOfReal {Ω : Matrix (Fin g) (Fin g) ℂ} (h : IsSymmPosDefCo
     Matrix.map_one _ Complex.ofReal_zero Complex.ofReal_one
   have c : Y.map ((↑) : ℝ → ℂ) * (Y⁻¹).map Complex.ofReal = 1 := by
     rw [← ofRealIdentity_41, mul_nonsing_inv _ u, one]
-  have mapsToIdentity : BijectiveCondition (matrixInProof_84 (X.map Complex.ofReal + Complex.I • Y.map Complex.ofReal))
+  have argumentInProof_484 : BijectiveCondition (matrixInProof_84 (X.map Complex.ofReal + Complex.I • Y.map Complex.ofReal))
       (fromBlocks (Y⁻¹ * X) Y⁻¹ (-(Y + X * Y⁻¹ * X)) (-(X * Y⁻¹))) := by
     constructor
     · rw [fromBlocks_map, fromCols_mul_fromBlocks]
@@ -215,7 +215,7 @@ theorem existsMatrixOfReal {Ω : Matrix (Fin g) (Fin g) ℂ} (h : IsSymmPosDefCo
       ext x a
       simp [hL, explicitBounds_3, explicitBounds_5, mulVec, dotProduct, Fintype.sum_sum_type, one_apply,
         Equiv.sumArrowEquivProdArrow]
-  refine ⟨_, mapsToIdentity, mapsToIdentity.mulIdentity_1076, by rw [transpose_neg, J_transpose], ?_, ?_⟩
+  refine ⟨_, argumentInProof_484, argumentInProof_484.mulIdentity_1076, by rw [transpose_neg, J_transpose], ?_, ?_⟩
   · have := (fromBlocksPosDef hY hY.inv).conjTranspose_mul_mul_same (B := fromBlocks 1 0 X 1)
       (mulVec_injective_of_isUnit (by simp [isUnit_iff_isUnit_det]))
     convert this using 1
@@ -378,7 +378,7 @@ end altInProof_2
 
 theorem BijectiveCondition.altPos {P : Matrix (Fin g) κ ℂ} {Λ : AddSubgroup (Fin g →
     ℂ)} (p : BijectiveCondition P j)
-    (alt : Eᵀ = -E) (pos : (jᵀ * E.map ((↑) : ℤ → ℝ)).PosDef) (weierstrassPIdentity : ∀ z, z ∈ Λ ↔ ∃ m : κ → ℤ,
+    (alt : Eᵀ = -E) (pos : (jᵀ * E.map ((↑) : ℤ → ℝ)).PosDef) (argumentInProof_523 : ∀ z, z ∈ Λ ↔ ∃ m : κ → ℤ,
       P *ᵥ ((↑) ∘ m) = z)
     (ker : ∀ (x : κ → ℝ) (y : κ → ℤ), E.map (↑) *ᵥ x = (↑) ∘ y → ∃ z : κ → ℤ, k • x = (↑) ∘ z) :
     MatrixDetCondition_5 Λ k := by
@@ -386,7 +386,7 @@ theorem BijectiveCondition.altPos {P : Matrix (Fin g) κ ℂ} {Λ : AddSubgroup 
   have inj : Function.Injective M.mulVec := mulVec_injective_iff_isUnit.2
     ((isUnit_iff_isUnit_det M).2 (isUnit_iff_ne_zero.2 hM))
   refine ⟨Ω, M, mvPowerSeriesPderiv, hM, fun z hz => ?_, fun z hz => ?_⟩
-  · obtain ⟨m, hm⟩ := (weierstrassPIdentity _).1 hz
+  · obtain ⟨m, hm⟩ := (argumentInProof_523 _).1 hz
     rw [← hP, ← mulVec_mulVec, ← mulVec_mulVec, mulVecDotProductEq_10] at hm
     exact ⟨C *ᵥ m, inj hm⟩
   · obtain ⟨m, rfl⟩ := latticeIff.1 hz
@@ -399,7 +399,7 @@ theorem BijectiveCondition.altPos {P : Matrix (Fin g) κ ℂ} {Λ : AddSubgroup 
       simpa using inj hx'
     obtain ⟨w, hw⟩ := ker x ((Cᵀ * -J (Fin g) ℤ) *ᵥ m) (by
       rw [← hE, castIdentity_2, ← mulVec_mulVec x, hC, mulVecDotProductEq_10])
-    refine (weierstrassPIdentity _).2 ⟨w, ?_⟩
+    refine (argumentInProof_523 _).2 ⟨w, ?_⟩
     rw [← hx', ← mulVec_smul]
     congr 1
     funext i
@@ -481,7 +481,7 @@ theorem mulIdentityMulVecMulVec {h : ℕ} {Λ : AddSubgroup (Fin g →
     obtain ⟨z, hz⟩ := ker _ y hy
     refine ⟨A *ᵥ z, ?_⟩
     rw [← mulVecDotProductEq_10, ← hz, hAlt_4, mulVec_smul, hAlt]
-  have mapsToIdentity : BijectiveCondition (Q * P * B.map ((↑) : ℤ → ℂ)) (A.map ((↑) : ℤ → ℝ) * j * B.map ((↑) : ℤ →
+  have argumentInProof_484 : BijectiveCondition (Q * P * B.map ((↑) : ℤ → ℂ)) (A.map ((↑) : ℤ → ℝ) * j * B.map ((↑) : ℤ →
     ℝ)) := by
     refine ⟨?_, fun x y hxy => ?_, fun z => ?_⟩
     · rw [ofRealIdentity_12, ofRealIdentity_12, altEq, altEq,
@@ -510,7 +510,7 @@ theorem mulIdentityMulVecMulVec {h : ℕ} {Λ : AddSubgroup (Fin g →
       ∃ z : Fin r → ℤ, k • x = (↑) ∘ z := fun x y hy => hAlt_3 x (Aᵀ *ᵥ y) (by
     rw [mulVec_mulVec, ← castIdentity_2, ← AE, castIdentity_2, ← mulVec_mulVec x, hy,
       mulVecDotProductEq_10])
-  refine mapsToIdentity.altPos (E := Bᵀ * G * B) ?_ (posDefInProof_9 mapsToIdentity.mulEqDet_2 k₀ ?_ hAlt_2)
+  refine argumentInProof_484.altPos (E := Bᵀ * G * B) ?_ (posDefInProof_9 argumentInProof_484.mulEqDet_2 k₀ ?_ hAlt_2)
     (fun z => ?_) hAlt_2
   · rw [transpose_mul, transpose_mul, transpose_transpose, alt, Matrix.neg_mul, Matrix.mul_neg,
       Matrix.mul_assoc]

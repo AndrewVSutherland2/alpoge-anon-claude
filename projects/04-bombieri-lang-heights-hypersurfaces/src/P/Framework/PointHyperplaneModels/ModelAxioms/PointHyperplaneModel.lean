@@ -130,10 +130,10 @@ private theorem Compatible.impTop (h : Compatible X Y) {u v φ ψ} (fr : frameIn
   simp only [m.f₀, m.f₁, m.h₀, m.h₁]
   exact ⟨impInProof_21 g h.1, impInProof_21 g h.2.1, impInProof_21 g h.2.2.1, impInProof_21 g h.2.2.2⟩
 theorem Compatible.symm (h : Compatible X Y) : Compatible Y X := by
-  have isOpenMemTarget := matrixNonposMatrixIdentity X.antipodal Y.antipodal h.1 h.2.1
+  have argumentInProof_479 := matrixNonposMatrixIdentity X.antipodal Y.antipodal h.1 h.2.1
   have mvPolynomialInProof_342 := h.impTop (frameInProof_53 one_ne_zero)
   have signIdentity := matrixNonposMatrixIdentity X.antipodal (Y.valueEqZero_32 (eventuallyGtAtTopMono 1) (by simp)) mvPolynomialInProof_342.2.2.1 mvPolynomialInProof_342.2.2.2
-  exact ⟨isOpenMemTarget.1, isOpenMemTarget.2, signIdentity.1, signIdentity.2⟩
+  exact ⟨argumentInProof_479.1, argumentInProof_479.2, signIdentity.1, signIdentity.2⟩
 theorem Compatible.congr {X' Y'} (h : Compatible X Y) (hX : Eqv X X') (hY : Eqv Y Y') : Compatible X' Y' := by
   have f₁ : X.f 1 = X'.f 1 := hX.F (valueNeZero_3 1)
   have h₁ : X.h 1 = X'.h 1 := hX.H (eventuallyGtAtTopMono 1)
@@ -158,15 +158,15 @@ theorem Compatible.impTopLeftNeZeroOfSmul (h : Compatible X Y) {d φ ψ} (hφ : 
 theorem powIdentity_44 (X : PointHyperplaneModel a) (ι : ℕ ↪ ℕ) (n) :
     radius (succAddIdentity (fun i => X.f (ι i)) n) ^ 2 = radius (X.f 0) ^ 2 * n ∧
       radius (succAddIdentity (fun i => X.h (ι i)) n) ^ 2 = radius (X.f 0) ^ 2 * n := by
-  have topInProof : ∀ i, L2Filtration.IsOpposite (X.f (ι i)) (X.h (ι i)) := fun i => X.valueEqZero_32 (eventuallyGtAtTopMono _) (by simp)
+  have argumentInProof_516 : ∀ i, L2Filtration.IsOpposite (X.f (ι i)) (X.h (ι i)) := fun i => X.valueEqZero_32 (eventuallyGtAtTopMono _) (by simp)
   have fr : ∀ {i k}, i < k → frameInProof (e p (ι k)) (e p (ι i)) (coordFunctional p (ι k)) (coordFunctional p (ι i)) :=
     fun hik => frameInProof_53 (ι.injective.ne hik.ne')
-  refine ⟨powIdentity_134 topInProof (fun i => X.powIdentity_12 (valueNeZero_3 _)) (fun i k hik => ?_) n,
-    powIdentity_134 (fun i => (topInProof i).symm) (fun i => X.matrixEqMatrixEq (eventuallyGtAtTopMono _)) (fun i k hik => ?_) n⟩
+  refine ⟨powIdentity_134 argumentInProof_516 (fun i => X.powIdentity_12 (valueNeZero_3 _)) (fun i k hik => ?_) n,
+    powIdentity_134 (fun i => (argumentInProof_516 i).symm) (fun i => X.matrixEqMatrixEq (eventuallyGtAtTopMono _)) (fun i k hik => ?_) n⟩
   · obtain ⟨g, m⟩ := exists_smul_eq_of_frame a (fr hik)
-    exact ⟨(topInProof k).evalIffAeval (X.topConstSmul.impTop (fr hik)).2.2.1, by rw [f, f, m.f₀, m.f₁, matrixIdentity_145, X.conePairing_F_F_eq_zero]⟩
+    exact ⟨(argumentInProof_516 k).evalIffAeval (X.topConstSmul.impTop (fr hik)).2.2.1, by rw [f, f, m.f₀, m.f₁, matrixIdentity_145, X.conePairing_F_F_eq_zero]⟩
   · obtain ⟨g, m⟩ := exists_smul_eq_of_frame a (fr hik)
-    exact ⟨((topInProof k).evalIffAeval (X.topConstSmul.impTop (fr hik)).2.2.2).symm, by rw [h, h, m.h₀, m.h₁, matrixIdentity_145, X.conePairing_H_H_eq_zero]⟩
+    exact ⟨((argumentInProof_516 k).evalIffAeval (X.topConstSmul.impTop (fr hik)).2.2.2).symm, by rw [h, h, m.h₀, m.h₁, matrixIdentity_145, X.conePairing_H_H_eq_zero]⟩
 
 private theorem matrixBound_210 (X Y : PointHyperplaneModel a) : (conePairing (X.f 1) (Y.f 0) ≤ 0 ∧ conePairing (X.f 1) (Y.h 0) ≤ 0) ∧
     conePairing (X.h 1) (Y.f 0) ≤ 0 ∧ conePairing (X.h 1) (Y.h 0) ≤ 0 := by

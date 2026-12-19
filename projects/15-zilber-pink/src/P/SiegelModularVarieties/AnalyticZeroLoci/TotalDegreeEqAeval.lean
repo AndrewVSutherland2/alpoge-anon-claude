@@ -4,9 +4,9 @@ set_option autoImplicit false
 noncomputable section
 namespace PureShimuraBounds.Z.hMap_29
 open MvPolynomial Matrix Module
-variable {σ κ E : Type} [Fintype σ] [Fintype κ] [Field E] [Algebra E ℂ] {R : ℕ} (totalDegreeIffEval : DenseRange (algebraMap E ℂ)) {t : σ → ℂ}
+variable {σ κ E : Type} [Fintype σ] [Fintype κ] [Field E] [Algebra E ℂ] {R : ℕ} (argumentInProof_518 : DenseRange (algebraMap E ℂ)) {t : σ → ℂ}
   (ht : AlgebraicIndependent E t) (n : Fintype.card κ ≤ R) (I : σ → κ)
-include totalDegreeIffEval ht n
+include argumentInProof_518 ht n
 theorem sMemEval {L : Type} [Field L] [Algebra (MvPolynomial σ E) L] [Algebra E L] (K : Type) [Field K] [Algebra (MvPolynomial σ E) K]
     [IsFractionRing (MvPolynomial σ E) K] [Algebra K L] [IsScalarTower (MvPolynomial σ E) K L] [CharZero K] {y : κ → L}
     (hI : ∀ p : MvPolynomial σ E, aeval y (rename I p) = algebraMap _ L p) (top : ∀ z : L, ∃ p q : MvPolynomial κ E, aeval y p / aeval y q = z)
@@ -15,7 +15,7 @@ theorem sMemEval {L : Type} [Field L] [Algebra (MvPolynomial σ E) L] [Algebra E
     ∃ a b : MvPolynomial κ E, a.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧ b.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧
       aeval y b ≠ 0 ∧ ω * aeval y b = aeval y a := by
   classical
-  have mapDomainEqDegree := IsScalarTower.algebraMap_apply (MvPolynomial σ E) K L
+  have argumentInProof_483 := IsScalarTower.algebraMap_apply (MvPolynomial σ E) K L
   have nz : ∀ {p : MvPolynomial σ E}, p ≠ 0 → algebraMap _ K p ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective _ K)).2
   have hC : ∀ a : E, algebraMap (MvPolynomial σ E) L (C a) = algebraMap E L a := fun a => by rw [← hI, rename_C, aeval_C]
   have dp : ∀ s : Finset κ, (∏ j ∈ s, (Q j).leadingCoeff).totalDegree ≤ R * R := fun s => (totalDegree_finset_prod _ _).trans
@@ -46,7 +46,7 @@ theorem sMemEval {L : Type} [Field L] [Algebra (MvPolynomial σ E) L] [Algebra E
       (Polynomial.natDegree_map_le.trans (q j).2.1)⟩) .univ
   have mem : ∀ p : MvPolynomial κ E, aeval y p ∈ Algebra.adjoin K (y '' (Finset.univ : Finset κ)) := fun p => by
     induction p using MvPolynomial.induction_on with
-    | C a => rw [aeval_C, ← hC, mapDomainEqDegree]; exact Subalgebra.algebraMap_mem _ _
+    | C a => rw [aeval_C, ← hC, argumentInProof_483]; exact Subalgebra.algebraMap_mem _ _
     | add _ _ a b => rw [map_add]; exact add_mem a b
     | mul_X _ j a => rw [map_mul, aeval_X]; exact mul_mem a (Algebra.subset_adjoin ⟨j, by simp, rfl⟩)
   obtain ⟨B, b1Impl, b2Impl, b3Impl⟩ := exists_linearIndependent K (T : Set L)
@@ -60,7 +60,7 @@ theorem sMemEval {L : Type} [Field L] [Algebra (MvPolynomial σ E) L] [Algebra E
   have : ∀ i, ∃ p : MvPolynomial κ E, p.totalDegree ≤ (R + 1) ^ 4 ∧ PosIioData σ E ((R + 1) ^ 4) (b i) ∧ b i = aeval y p := fun i => by
     obtain ⟨l, a, e⟩ := t2 i (b1Impl i.2)
     obtain ⟨p, u, v, w⟩ := valuationLtOne ((R + 1) ^ 2) l (a.trans ((Nat.mul_le_mul_left R n).trans (by nlinarith)))
-    rw [Basis.isUnitSMul_apply, Basis.mk_apply, Algebra.smul_def, map_pow, ← mapDomainEqDegree, ← e, w]
+    rw [Basis.isUnitSMul_apply, Basis.mk_apply, Algebra.smul_def, map_pow, ← argumentInProof_483, ← e, w]
     exact ⟨p, u.trans (pow_add _ 2 2).ge, v.up (pow_add _ 2 2).ge, rfl⟩
   choose p p1 p2 p3Impl using this
   have zMod_4 : (R * R + R) * R ≤ (R + 1) ^ 4 := by ring_nf; omega
@@ -71,8 +71,8 @@ theorem sMemEval {L : Type} [Field L] [Algebra (MvPolynomial σ E) L] [Algebra E
       exact mul_le_mul_of_nonneg_left ((g ⟨τ, fun a => hC a ▸ e a⟩).trans (mul_le_mul (le_abs_self c) (pow_le_pow_left₀ (by positivity) (by
         simpa using (pi_norm_le_iff_of_nonneg (x := τ ∘ y) (by positivity)).2 fun j => Finset.single_le_sum (f := fun j => ‖τ (y j)‖)
           (fun _ _ => norm_nonneg _) (Finset.mem_univ j)) R) (by positivity) (abs_nonneg c))) (by positivity)).up zMod_4
-  choose M m1 prodEqMul using fun i j => algebraicIndependentEqZero totalDegreeIffEval ht K ((p2 i).mul (p2 j))
-  choose w w1Impl w2Impl using fun i => algebraicIndependentEqZero totalDegreeIffEval ht K (z.mul (p2 i))
+  choose M m1 prodEqMul using fun i j => algebraicIndependentEqZero argumentInProof_518 ht K ((p2 i).mul (p2 j))
+  choose w w1Impl w2Impl using fun i => algebraicIndependentEqZero argumentInProof_518 ht K (z.mul (p2 i))
   have e : (algebraMap _ K).mapMatrix (of M) = Algebra.traceMatrix K b := Matrix.ext prodEqMul
   have cd : ∀ A : Matrix B B (MvPolynomial σ E), (∀ i j, (A i j).totalDegree ≤ (R + 1) ^ 4 + (R + 1) ^ 4) → ∀ f : MvPolynomial κ E,
       f.totalDegree ≤ (R + 1) ^ 4 → (rename I A.det * f).totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 := fun A a f u => by
@@ -84,11 +84,11 @@ theorem sMemEval {L : Type} [Field L] [Algebra (MvPolynomial σ E) L] [Algebra E
   refine ⟨∑ i, rename I (cramer (of M) w i) * p i, rename I (of M).det * rename I Δ ^ R, totalDegree_finsetSum_le fun i _ => cd _
     (fun k l => by rw [updateCol_apply]; split_ifs; exacts [w1Impl k, m1 k l]) _ (p1 i), cd _ m1 _ ((totalDegree_pow _ _).trans (by nlinarith)), ?_, ?_⟩ <;>
     simp only [map_mul, map_pow, map_sum, hI, ← p3Impl]
-  · rw [mapDomainEqDegree, mapDomainEqDegree, RingHom.map_det, e]
+  · rw [argumentInProof_483, argumentInProof_483, RingHom.map_det, e]
     exact mul_ne_zero ((map_ne_zero _).2 (Algebra.discr_not_zero_of_basis K b)) (pow_ne_zero _ ((map_ne_zero _).2 (nz d0)))
   rw [mul_comm, mul_assoc, ← b.sum_equivFun (_ * ω), Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Algebra.smul_def, ← mul_assoc, mapDomainEqDegree, mapDomainEqDegree (cramer _ _ _), ← map_mul, cramer_eq_adjugate_mulVec, RingHom.map_mulVec, ← RingHom.mapMatrix_apply,
+  rw [Algebra.smul_def, ← mul_assoc, argumentInProof_483, argumentInProof_483 (cramer _ _ _), ← map_mul, cramer_eq_adjugate_mulVec, RingHom.map_mulVec, ← RingHom.mapMatrix_apply,
     RingHom.map_adjugate, RingHom.map_det, e, show algebraMap _ K ∘ w = _ from (funext w2Impl).trans
       (Algebra.traceMatrix_of_basis_mulVec b _).symm, mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec]
   rfl
@@ -111,7 +111,7 @@ theorem isHomogeneousEqEval (P : Ideal (MvPolynomial κ E)) [P.IsPrime] (i : ∀
   let := FractionRing.liftAlgebra (MvPolynomial σ E) L
   have := (algebraMap E ℂ).charZero
   choose Q q1Impl q2Impl q3Impl using q
-  obtain ⟨a', b', u, v, w, e⟩ := sMemEval totalDegreeIffEval ht n I (FractionRing (MvPolynomial σ E)) (fun _ => rfl) top (fun j => optionEquivLeft E σ (Q j))
+  obtain ⟨a', b', u, v, w, e⟩ := sMemEval argumentInProof_518 ht n I (FractionRing (MvPolynomial σ E)) (fun _ => rfl) top (fun j => optionEquivLeft E σ (Q j))
     (fun j => ⟨(map_ne_zero_iff _ (AlgEquiv.injective _)).2 (q1Impl j), (natDegree_optionEquivLeft E _).trans_le
       ((degreeOf_le_totalDegree _ _).trans (q2Impl j)), fun i => (totalDegree_coeff_optionEquivLeft_le _ _ _ _).trans (q2Impl j), by
         rw [← (k _).2 (q3Impl j)]
@@ -123,7 +123,7 @@ theorem isHomogeneousEqEval (P : Ideal (MvPolynomial κ E)) [P.IsPrime] (i : ∀
       rw [map_div₀, ← e, ← e]
       exact g _ (fun p m => by rw [e, (k p).2 m, map_zero]) (e b ▸ (map_ne_zero τ).2 (mt (k b).1 o))
   exact ⟨a', b', u, v, mt (k _).2 w, (k _).1 (by rw [map_sub, map_mul, map_mul, ← e, mul_right_comm, div_mul_cancel₀ _ (mt (k b).1 o), sub_self])⟩
-omit totalDegreeIffEval ht in
+omit argumentInProof_518 ht in
 theorem totalDegreeEqAeval {G : Set (MvPolynomial κ ℂ)} [(Ideal.span G).IsPrime] {S : Set ℂ} (s : S.Countable) (h : ∀ P ∈ G, ∀ m, P.coeff m ∈ S)
     (ex : ∀ E : Subfield ℂ, Countable E → ∃ t : σ → ℂ, AlgebraicIndependent E t)
     (mv : ∀ t, AlgebraicIndependent ℚ t → ∃ x ∈ zeroLocus ℂ (.span G), x ∘ I = t) (q : ∀ j, ∃ Q : MvPolynomial (Option σ) ℤ, Q ≠ 0 ∧
@@ -131,7 +131,7 @@ theorem totalDegreeEqAeval {G : Set (MvPolynomial κ ℂ)} [(Ideal.span G).IsPri
     (g : ∀ x ∈ zeroLocus ℂ (.span G), eval x b ≠ 0 → ‖eval x a / eval x b‖ ≤ c * (1 + ‖x‖) ^ R) :
     ∃ a' b' : MvPolynomial κ ℂ, a'.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧ b'.totalDegree ≤ (2 * R ^ R + 1) * (R + 1) ^ 4 ∧
       b' ∉ Ideal.span G ∧ a * b' - a' * b ∈ Ideal.span G := by
-  obtain ⟨D, d, totalDegreeIffEval⟩ := TopologicalSpace.exists_countable_dense ℂ
+  obtain ⟨D, d, argumentInProof_518⟩ := TopologicalSpace.exists_countable_dense ℂ
   obtain ⟨E, e, l⟩ : ∃ E : Subfield ℂ, Countable E ∧ (S ∪ D) ∪ (.range a.coeff ∪ .range b.coeff) ⊆ E := ⟨.closure _, Cardinal.mk_le_aleph0_iff.1
     ((Subfield.cardinalMk_closure_le_max _).trans (max_le ((s.union d).union ((Set.countable_range _).union
       (Set.countable_range _))).le_aleph0 le_rfl)), Subfield.subset_closure⟩
@@ -143,7 +143,7 @@ theorem totalDegreeEqAeval {G : Set (MvPolynomial κ ℂ)} [(Ideal.span G).IsPri
   obtain ⟨b, rfl⟩ := natDegreeEqQ b fun m => l (.inr (.inr ⟨m, rfl⟩))
   obtain ⟨t, ht⟩ := ex E e
   obtain ⟨x, x1, rfl⟩ := mv t (ht.restrictScalars (algebraMap ℚ E).injective)
-  obtain ⟨a', b', u, v, w, z⟩ := isHomogeneousEqEval (E := E) (totalDegreeIffEval.mono fun z m => ⟨⟨z, l (.inl (.inr m))⟩, rfl⟩) ht n I ((Ideal.span G).comap (map (algebraMap E ℂ)))
+  obtain ⟨a', b', u, v, w, z⟩ := isHomogeneousEqEval (E := E) (argumentInProof_518.mono fun z m => ⟨⟨z, l (.inl (.inr m))⟩, rfl⟩) ht n I ((Ideal.span G).comap (map (algebraMap E ℂ)))
     (fun p m => ht.eq_zero_of_aeval_eq_zero p (by rw [← aeval_rename, ← aeval_map_algebraMap ℂ]; exact x1 _ m))
     (fun j => (q j).elim fun Q r => ⟨map (Int.castRingHom E) Q, (map_ne_zero_iff _ (map_injective _ (RingHom.injective_int _))).2 r.1,
       (dg _ Q).trans r.2.1, Ideal.subset_span (by rw [← map_rename, MvPolynomial.map_map, RingHom.eq_intCast' (.comp _ _)]; exact r.2.2)⟩)

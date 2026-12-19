@@ -53,17 +53,17 @@ theorem existsIsRelPrimePderiv (h : y ∈ D.X) (m : u ∈ subgroupInProof_4 D) (
   have q : (D.summableGtExp y * exp (ad D.L ℝ v)).PosDef := by
     have := (PpImpl.ex (yMemPts h) (Y := -v) ((mulVec_neg _ _).trans (congrArg _ idealSpan))).2.2.1
     rwa [matrixMapNegEq, neg_neg] at this
-  have measureInProof_2 := expMemSubgroup (D := D) v
-  generalize exp (ad D.L ℝ v) = a at e q measureInProof_2
-  obtain ⟨b, submoduleInProof_8, rfl⟩ : ∃ b ∈ subgroupInProof_4 D, u = a * b := ⟨_, mulMemSubgroup (subgroupMembership measureInProof_2) m, by rw [← mul_assoc, (cardEqA measureInProof_2).1, one_mul]⟩
-  have f := AutomorphicForms.P.matrixIdentity_77 (connectedComponentInSubsetIsClosed submoduleInProof_8).1 y
-  rw [mulVec_injective_of_isUnit (.of_mul_eq_one _ (cardEqA measureInProof_2).1) ((mulVec_mulVec y a b).trans e)] at f
-  refine ⟨a, b, b⁻¹, (connectedComponentInSubsetIsClosed measureInProof_2).1, (connectedComponentInSubsetIsClosed submoduleInProof_8).1, fun _ w => ⟨(congrArg (aᵀ * ·) p.1.symm).trans ((transpose_mul _ a).symm.trans q.1), rfl,
+  have argumentInProof_487 := expMemSubgroup (D := D) v
+  generalize exp (ad D.L ℝ v) = a at e q argumentInProof_487
+  obtain ⟨b, argumentInProof_510, rfl⟩ : ∃ b ∈ subgroupInProof_4 D, u = a * b := ⟨_, mulMemSubgroup (subgroupMembership argumentInProof_487) m, by rw [← mul_assoc, (cardEqA argumentInProof_487).1, one_mul]⟩
+  have f := AutomorphicForms.P.matrixIdentity_77 (connectedComponentInSubsetIsClosed argumentInProof_510).1 y
+  rw [mulVec_injective_of_isUnit (.of_mul_eq_one _ (cardEqA argumentInProof_487).1) ((mulVec_mulVec y a b).trans e)] at f
+  refine ⟨a, b, b⁻¹, (connectedComponentInSubsetIsClosed argumentInProof_487).1, (connectedComponentInSubsetIsClosed argumentInProof_510).1, fun _ w => ⟨(congrArg (aᵀ * ·) p.1.symm).trans ((transpose_mul _ a).symm.trans q.1), rfl,
     mulEqDiagonal_2 p fun z => and_self_iff.2 (mulVec_mulVec w _ a ▸ q.dotProduct_mulVec_pos z)⟩, fun _ w => ⟨(congrArg (bᵀ * ·) f).trans (by
-      rw [← mul_assoc, ← transpose_mul, (cardEqA submoduleInProof_8).2, transpose_one, one_mul]), (cardEqA submoduleInProof_8).1.trans (cardEqA submoduleInProof_8).2.symm, mulEqDiagonal_2 q fun z => ⟨?_, ?_⟩⟩, rfl⟩
+      rw [← mul_assoc, ← transpose_mul, (cardEqA argumentInProof_510).2, transpose_one, one_mul]), (cardEqA argumentInProof_510).1.trans (cardEqA argumentInProof_510).2.symm, mulEqDiagonal_2 q fun z => ⟨?_, ?_⟩⟩, rfl⟩
   · simpa only [← mulVec_mulVec] using k' w z
-  have := k' (b⁻¹ *ᵥ w) fun c => z (by rw [← one_mulVec w, ← (cardEqA submoduleInProof_8).1, ← mulVec_mulVec, c, mulVec_zero])
-  rwa [mulVec_mulVec w, mul_assoc, (cardEqA submoduleInProof_8).1, mul_one, mulVec_mulVec, equivPerm q] at this
+  have := k' (b⁻¹ *ᵥ w) fun c => z (by rw [← one_mulVec w, ← (cardEqA argumentInProof_510).1, ← mulVec_mulVec, c, mulVec_zero])
+  rwa [mulVec_mulVec w, mul_assoc, (cardEqA argumentInProof_510).1, mul_one, mulVec_mulVec, equivPerm q] at this
 theorem mulIdentity_896 (A : FlipCondition m ℝ) : ∀ᶠ B in 𝓝 A, ∃ P Q, A = P * B * Q := by
   obtain ⟨r, e⟩ := (toLin' A).rangeRestrict.exists_rightInverse_of_surjective (toLin' A).range_rangeRestrict
   obtain ⟨b, rfl⟩ := r.exists_extend

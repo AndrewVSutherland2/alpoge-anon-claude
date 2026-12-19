@@ -48,7 +48,7 @@ theorem distBound_248 {x x' : L2Filtration 𝔏} {c : ℝ} (h : v.b x' (v.isUnit
     have low := (v.matrixEqDist x' (x ⊞₂ (2 : ℝ≥0) • x')).1
     rw [two] at low
     linarith
-  have isOpenMemTarget : dist (v.isUnitIffEval (x ⊞₂ x')) (mid (v.isUnitIffEval x) (v.isUnitIffEval (x ⊞₂ (2 : ℝ≥0) • x'))) ≤ √c := by
+  have argumentInProof_479 : dist (v.isUnitIffEval (x ⊞₂ x')) (mid (v.isUnitIffEval x) (v.isUnitIffEval (x ⊞₂ (2 : ℝ≥0) • x'))) ≤ √c := by
     refine Real.le_sqrt_of_sq_le ((distBound_20 _ _ _).trans ?_)
     have h₁ := pow_le_pow_left₀ dist_nonneg d₀₁ 2
     have h₂ := pow_le_pow_left₀ dist_nonneg d₁₂ 2
@@ -60,7 +60,7 @@ theorem distBound_248 {x x' : L2Filtration 𝔏} {c : ℝ} (h : v.b x' (v.isUnit
     have low := (v.matrixEqDist x (x ⊞₂ x')).1
     have sup := matrixBound x.shiftByNegFirstMoment x.shiftByNegFirstMoment x'.shiftByNegFirstMoment
     have triImpl := mul_le_mul_of_nonneg_left ((dist_triangle_right (v.isUnitIffEval x') (v.isUnitIffEval (x ⊞₂ x')) _).trans
-      (add_le_add le_rfl isOpenMemTarget)) (valueNonneg x.shiftByNegFirstMoment)
+      (add_le_add le_rfl argumentInProof_479)) (valueNonneg x.shiftByNegFirstMoment)
     rw [addIdentityNegAddRevEq] at low
     rw [matrixEqPow] at sup
     rw [matrixIdentity] at h'
@@ -88,7 +88,7 @@ theorem leTransSubNonneg : HeightTransferCondition_18 := by
   have d₂ : dist (v.isUnitIffEval ((2 : ℝ≥0)⁻¹ • (x ⊞₂ x'))) (v.isUnitIffEval x') ≤ (1 - 1 / 2) * dist x.shiftByNegFirstMoment x'.shiftByNegFirstMoment := by
     refine (v.integralIdentityIdentity _ _).1.trans_eq ?_
     rw [mean, mid, distIdentity_16 _ _ mulMemOfReal]
-  have isOpenMemTarget : dist (v.isUnitIffEval ((2 : ℝ≥0)⁻¹ • (x ⊞₂ x'))) (mid (v.isUnitIffEval x) (v.isUnitIffEval x')) ≤
+  have argumentInProof_479 : dist (v.isUnitIffEval ((2 : ℝ≥0)⁻¹ • (x ⊞₂ x'))) (mid (v.isUnitIffEval x) (v.isUnitIffEval x')) ≤
       √(2 * c + radius x.shiftByNegFirstMoment * √c) := by
     refine Real.le_sqrt_of_sq_le ((distBound_20 _ _ _).trans ?_)
     have h₁ := pow_le_pow_left₀ dist_nonneg d₁ 2
@@ -98,7 +98,7 @@ theorem leTransSubNonneg : HeightTransferCondition_18 := by
   have matrixInProof_170 := v.distSubZero T (v.isUnitIffEval x) (v.isUnitIffEval x') _ mulMemOfReal
   have evalBoundInProof := (abs_le.1 (E.ValuationSubringMvPolynomial.subLeDist_10 v T (v.isUnitIffEval ((2 : ℝ≥0)⁻¹ • (x ⊞₂ x')))
       (mid (v.isUnitIffEval x) (v.isUnitIffEval x')))).1
-  have := mul_le_mul_of_nonneg_left isOpenMemTarget (valueNonneg T.shiftByNegFirstMoment)
+  have := mul_le_mul_of_nonneg_left argumentInProof_479 (valueNonneg T.shiftByNegFirstMoment)
   rw [mid] at evalBoundInProof this
   linarith
 

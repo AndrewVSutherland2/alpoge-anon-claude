@@ -47,7 +47,7 @@ theorem reduceLogBound (fin : FiniteBad) (H : ∀ g n, 2 < 2 * g + n → Pointed
   rintro γ n d hn - hyp ε hε h ⟨Φ, ν, ν', s, r, k, c, reduceInProof, logBound_13, hk, presImpl, all⟩
   obtain ⟨B, hB⟩ := H γ (n - 1) (by omega) Φ ν ν' s r k reduceInProof logBound_13 hk presImpl d ε hε
   refine ⟨|B| + c, fun F _ _ deg P gen card => ?_⟩
-  obtain ⟨w, ⟨E, _, _, _, σ, t, i, a, b, h₁, h₂, h₃, h₄, rfl⟩, isOpenMemTarget⟩ := all F P gen card
+  obtain ⟨w, ⟨E, _, _, _, σ, t, i, a, b, h₁, h₂, h₃, h₄, rfl⟩, argumentInProof_479⟩ := all F P gen card
   obtain ⟨good, eq⟩ := finEqFinrank (fin F P) (1 + ε) B
   have le := hB F E P σ _ deg gen good t i a b h₁ h₂ h₃ h₄
   have one : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast finrank_pos
@@ -61,6 +61,6 @@ theorem reduceLogBound (fin : FiniteBad) (H : ∀ g n, 2 < 2 * g + n → Pointed
     have : B ≤ finrank ℚ F * |B| := (le_abs_self B).trans (le_mul_of_one_le_left (abs_nonneg B) one)
     calc _ ≤ k * finrank F E * (finrank ℚ F * ((1 + ε) * P.conductor) + finrank ℚ F * |B|) := by gcongr
       _ = _ := by ring
-  linarith [(abs_le.1 isOpenMemTarget).2]
+  linarith [(abs_le.1 argumentInProof_479).2]
 
 end Arithmetic.SmoothCurve

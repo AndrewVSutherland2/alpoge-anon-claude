@@ -26,7 +26,7 @@ def subringMembership : Pt p (Fin 2) (idealMvPowerSeries K (depInProof_17 (m + 1
 
 theorem subEqAddNeg_4 {S : Type} [CommRing S] {Φ : WittVectorDegrees.MulCompatibleAddSubgroups S} {g : ℤ} {a b : WittVector p S} (ha : WittVectorDegrees.AnalyticAtCondition Φ g m a)
     (hb : WittVectorDegrees.AnalyticAtCondition Φ g m b) : WittVectorDegrees.AnalyticAtCondition Φ g m (a - b) := by
-  rw [sub_eq_add_neg]; exact ha.add hb.smulNegCoordinateFiltration
+  rw [sub_eq_add_neg]; exact ha.add hb.existsCharZeroIsAlgClosed
 
 theorem depAevalIdentity_5 {T : Finset (Fin 7)} {l : Fin 7} (hl : l ≠ 6) (h : l ∈ T) :
     WittVectorDegrees.AnalyticAtCondition (depInProof_4 p _ K (m + 1) T) 1 m (aevalIdentity p (depInProof_17 (m + 1)) K l) := by

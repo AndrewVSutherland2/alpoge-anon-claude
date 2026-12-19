@@ -91,10 +91,10 @@ theorem submonoidCondition.qDvdG_2 [IsAlgClosed κ] [CharZero κ] (aevalDistinct
 theorem genMembership_3 : SubringContainsSpecialLinear_7 := by
   intro aevalDistinct_2 κ _ _ _ f _ kt b m ι q φ Y hc h
   let _ : Algebra κ (submoduleInProof_103 κ) := (π.comp (Pi.constRingHom ℕ κ)).toAlgebra
-  have coeffEqSupport : ∀ {τ : Type} (G : MvPolynomial τ κ), subfieldInProof_3 (fun _ => G) (map (algebraMap κ (submoduleInProof_103 κ)) G) := subfieldInProof_3.const
+  have argumentInProof_455 : ∀ {τ : Type} (G : MvPolynomial τ κ), subfieldInProof_3 (fun _ => G) (map (algebraMap κ (submoduleInProof_103 κ)) G) := subfieldInProof_3.const
   have polynomialIdentity_3 : ∀ {τ : Type} (y : ℕ → τ → κ) (G : MvPolynomial τ κ),
       aeval (fun i => π fun n => y n i) G = π fun n => eval (y n) G := fun y G => by
-    rw [aeval_def, ← eval_map]; exact (coeffEqSupport G).eval y
+    rw [aeval_def, ← eval_map]; exact (argumentInProof_455 G).eval y
   choose m' m1 prodEqMul using fun j => constEqC (m := fun n => m (n + j)) (.of_forall fun n => (h.chartAtEqFderiv.pr _).1)
   choose ι' q' p1 p2 p3Impl using fun j => repEqCoeff (m := m' j) (ι := fun n => ι (n + j)) (q := fun n => q (n + j))
     ((prodEqMul j).mono fun n e => e ▸ (h.chartAtEqFderiv.pr _).2)
@@ -104,11 +104,11 @@ theorem genMembership_3 : SubringContainsSpecialLinear_7 := by
   have hAevalEqEval_4 : ∀ t : ℕ → Fin 2 → κ, mvPolynomialEqAeval (ι' 0) (fun i => π fun n => t n i) = fun i => π fun n => mvPolynomialEqAeval (ι n) (t n) i :=
     fun t => by simp only [wittVectorIdentity]; exact funext fun i => (p2 0 i).eval t
   refine ⟨submoduleInProof_103 κ, _, nontrivialTensorProduct, _, filterEqOne kt, m', ι', q', φ', ⟨fun j => ⟨m1 j, p1 j⟩, fun j => ?_⟩, surjectivePolynomial_2 hc,
-    fun j i α => ?_, fun P Q a c => ?_, fun G d => fin G ((p3Impl 0).mulIdentity_10 (coeffEqSupport G) d), fun l Z analyticAtInProof z0 z1Impl z2Impl t t' t0 a => ?_,
+    fun j i α => ?_, fun P Q a c => ?_, fun G d => fin G ((p3Impl 0).mulIdentity_10 (argumentInProof_455 G) d), fun l Z analyticAtInProof z0 z1Impl z2Impl t t' t0 a => ?_,
     fun l ψ R M hAlgebraMapIdentity_28 hM a P hP => by_contra fun ne => ?_⟩
   · choose c hc using h.chartAtEqFderiv.step
     exact ⟨π fun n => c (n + j), fun i => ((subfieldInProof_3.accCard (f1 j) (p2 (j + 1) i)).eq ((subfieldInProof_3.C _).mul (subfieldInProof_3.accCard (p2 j)
-      (coeffEqSupport (f.F i))))).2 (.of_forall fun n => (hc (n + j) i).trans (by rw [Algebra.algebraMap_self, MvPolynomial.map_id]))⟩
+      (argumentInProof_455 (f.F i))))).2 (.of_forall fun n => (hc (n + j) i).trans (by rw [Algebra.algebraMap_self, MvPolynomial.map_id]))⟩
   · rw [(f1 j i).coeff]
     exact monoFilterIffMem (.of_forall fun n => h.subfieldIdentity_2 _ i α)
   · choose r hr using fun x : filterEqOne kt => x.2

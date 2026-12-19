@@ -79,7 +79,7 @@ omit hA h₀ in
 theorem resLam {p : Nat.Primes} {lam η : ℝ} (S : LamDenseIsDenseLamData (p := p) (A.res p) n lam η) {q q' : ℕ}
     [NeZero q] (hq : 2 ≤ q) (B : Box q q') {u : S.W.M.F} {w : A.M.F} {j : ℕ} {δ e : ℝ} {R : ℝ≥0}
     (hw : StepCondition w R) (hsh : submoduleInProof_7 S.T j δ (locInProof_3 B.submoduleZMod_5 (projFixedByStabilizer B.submoduleZMod_5 u)))
-    (isOpenMemTarget : dist (B.g 6 • A.reduceFiltration p w) (S.evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e) :
+    (argumentInProof_479 : dist (B.g 6 • A.reduceFiltration p w) (S.evalEqZero_2 (projFixedByStabilizer B.submoduleZMod_5 u)) ≤ e) :
     ∃ yo, submoduleInProof_7 S.T j (δ + 4 * e) yo ∧ StepCondition (yo B.X) R ∧
       dist (A.reduceFiltration p w) (S.evalEqZero_2 (yo B.X)) ≤ e := by
   set v := projFixedByStabilizer B.submoduleZMod_5 u

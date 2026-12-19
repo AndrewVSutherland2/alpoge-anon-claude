@@ -53,7 +53,7 @@ theorem specIdentity_35 {M : Type} [Field M] [Algebra E M] {P : Set (ValuationSu
     have : ∀ b, ((RingHom.fst _ _).comp D.subtype).comp (i b) = Subring.subtype _ := fun b =>
       RingHom.ext fun y => congrArg Prod.fst (hi b y)
     rw [← Category.assoc, ← Category.assoc, specIdentity_6, specIdentity_6, this, this, inlInrSubmodule b b'])
-  have evalEqFderiv : MvPolynomialSubmoduleSubgroupData (pullback π t) w := by
+  have argumentInProof_463 : MvPolynomialSubmoduleSubgroupData (pullback π t) w := by
     refine ⟨fun b => MorphismProperty.of_isPullback (P := @IsOpenImmersion) (finrankEqSubmodule b).flip (uo b), fun y => ?_,
       fun b b' => pullback.hom_ext ?_ ?_⟩
     · obtain ⟨b, q, hq⟩ := cover (pullback.fst π t y) (by
@@ -66,7 +66,7 @@ theorem specIdentity_35 {M : Type} [Field M] [Algebra E M] {P : Set (ValuationSu
       rw [Category.assoc, Category.assoc, w1Impl, w1Impl, ← Category.assoc, ← Category.assoc, specIdentity_6, specIdentity_6, this, this,
         ← specIdentity_6 (i b), ← specIdentity_6 (i b'), Category.assoc, Category.assoc, agree b b']
     · rw [Category.assoc, Category.assoc, w2Impl, w2Impl, specIdentity_6, specIdentity_6, subtypeEqAlgebraMap_2, subtypeEqAlgebraMap_2]
-  exact ⟨w, evalEqFderiv, w1Impl, w2Impl⟩
+  exact ⟨w, argumentInProof_463, w1Impl, w2Impl⟩
 
 theorem finrankBoundIffToSubring {C : SmoothCurve E} {P : Set (ValuationSubring C.field)} (φ : ModelValuationSubringFieldAdjoinData Δ R Q E P) (b : Bool)
     (c : Spec (.of (ring φ b)) ⟶ C.X) [IsOpenImmersion c]
@@ -101,13 +101,13 @@ theorem chartElimMono (_ : ProjectiveData_3) : CharZeroSmoothCurveCondition := b
   have sq : ∀ b, u b ≫ S.π = spec (algebraMap _ _) ≫ a := fun b =>
     hom_ext_of_comp_eq (Subring.subtype _) Subtype.val_injective (by
       rw [reassoc_of% inlInrSubmodule, specIdentity, ← elimMono, ← Category.assoc, ← Category.assoc, specIdentity_6, specIdentity_6]; rfl)
-  obtain ⟨w, evalEqFderiv, w1Impl, w2Impl⟩ := specIdentity_35 φ (A.good j hj) S.π a u uo (fun b b' => (inlInrSubmodule b).trans (inlInrSubmodule b').symm) sq
+  obtain ⟨w, argumentInProof_463, w1Impl, w2Impl⟩ := specIdentity_35 φ (A.good j hj) S.π a u uo (fun b b' => (inlInrSubmodule b).trans (inlInrSubmodule b').symm) sq
     fun y h => by
       have : y ∈ S.π ⁻¹ᵁ S.V j := ar.le h
       rw [hπ] at this
       exact this.elim (fun h => ⟨false, (algebraMapInProof_10 false).ge h⟩) fun h => ⟨true, (algebraMapInProof_10 true).ge h⟩
   obtain ⟨c, hc, cg⟩ := specIdentity_16 C φ.x φ.tr
-  obtain ⟨e, he⟩ := hc.topEqAlg evalEqFderiv
+  obtain ⟨e, he⟩ := hc.topEqAlg argumentInProof_463
   refine ⟨t, e.hom ≫ pullback.fst _ _, ?_, fun p => ?_⟩
   · have : e.hom ≫ pullback.snd _ _ = C.hom := hc.ext fun b => hom_ext_of_comp_eq (Subring.subtype _) Subtype.val_injective (by
       rw [reassoc_of% he, w2Impl, ← reassoc_of% cg, provedInProof_2.fromSpecStalkEqSpec, specIdentity_6, subtypeEqAlgebraMap_2])

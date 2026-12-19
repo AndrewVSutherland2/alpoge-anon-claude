@@ -86,13 +86,13 @@ theorem iccLeAdd (hk : (2 * A + 1) / Q = k) (h : IsUniformLocal (pairVariables X
       𝔼 a ∈ Finset.Icc (-M : ℤ) M, if a ∈ S then (1 : ℝ) else 0| ≤
       Q / (2 * A + 1 : ℕ) + k / (2 * B + 1 : ℕ) + (2 * A + 3 * Q + 1) / (M + 1) := by
   obtain ⟨E, Y', -, hE, -, -, hτ, -⟩ := zModLeAdd_4 hk h
-  have isOpenMemTarget := (addDistinctNeComm _ _ fun a : ℤ => a + -(A + Q * B) ∈ S).trans hτ
+  have argumentInProof_479 := (addDistinctNeComm _ _ fun a : ℤ => a + -(A + Q * B) ∈ S).trans hτ
   have law := addEqIco hE (indepGt hE.1) (-(A + Q * B)) fun _ a => a ∈ S
   have ind : ∀ a : ℤ, eventProbability (fun _ => a ∈ S) = if a ∈ S then (1 : ℝ) else 0 := fun a => by
     by_cases ha : a ∈ S <;> simp [eventProbability, ha]
   simp only [ind] at law
-  rw [law, propextSubmoduleEq (B := fun ω => ((X ω).val - A + Q * ((Y ω).val - B) : ℤ) ∈ S) fun ω => by ring_nf] at isOpenMemTarget
-  exact (abs_sub_le _ _ _).trans (add_le_add isOpenMemTarget (icoIcc (NeZero.pos Q) h₁ h₂
+  rw [law, propextSubmoduleEq (B := fun ω => ((X ω).val - A + Q * ((Y ω).val - B) : ℤ) ∈ S) fun ω => by ring_nf] at argumentInProof_479
+  exact (abs_sub_le _ _ _).trans (add_le_add argumentInProof_479 (icoIcc (NeZero.pos Q) h₁ h₂
     (fun a => by positivity) fun a => by split_ifs <;> norm_num))
 
 theorem zModLeAdd (hk : (2 * A + 1) / Q = k) (hm : m ≤ k) (h : IsUniformLocal (pairVariables X Y)) :

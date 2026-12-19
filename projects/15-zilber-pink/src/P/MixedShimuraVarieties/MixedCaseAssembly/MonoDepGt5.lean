@@ -68,13 +68,13 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
   obtain ⟨𝒮, hMulIdentity_540, hMulIdentity_542, mulIdentity_62⟩ := as r
   obtain ⟨S, S1, S2Impl, NumberFieldIndepConditionCondition⟩ := valueEqZero_467 𝔲
   have hs : D.Spec := (al r 𝔲 D).1
-  have submoduleInProof_8 := b.extInProof_2 g r M c 𝒯 hg
+  have argumentInProof_510 := b.extInProof_2 g r M c 𝒯 hg
   have fderivGt := b.conjInProof_4 g r M c 𝒯 hg
   obtain ⟨⟨finiteSet, hm⟩, hd⟩ := b.conjInProof_5 g r M c 𝒯 hg
   have pl := fun p : ℕ → Pt (g + r) => tendstoGtAtTop_22 g r M c 𝒯 hg F.AlgebraicNumbersImpl 𝒰 p inferInstance le_rfl
   have hAlgebraicNumbersIdentity_7 : ∀ 𝔲 (D : distLeAdd g r M 𝔲), ∀ T ∈ upperLeftSiegelDomain g r, D.aevalLeMul T = finrankLeMinpoly F.AlgebraicNumbersImpl (D.θ T) := fun 𝔲 D T hT =>
     (((fderivGt 𝔲 D).2.1 F.AlgebraicNumbersImpl).2.2 T hT).2.2.1 inferInstance
-  have pc : ∀ γ ∈ subgroupInProof_5 g r M, ∀ T ∈ upperLeftSiegelDomain g r, IdealIndRenameBindData (co M T) (co M (arithmeticActionImpl γ.1 T)) := fun γ h => ((submoduleInProof_8.mem γ).1 h).2
+  have pc : ∀ γ ∈ subgroupInProof_5 g r M, ∀ T ∈ upperLeftSiegelDomain g r, IdealIndRenameBindData (co M T) (co M (arithmeticActionImpl γ.1 T)) := fun γ h => ((argumentInProof_510.mem γ).1 h).2
   obtain ⟨𝒥, measurableSetInProof_35, ev⟩ := (Ultrafilter.eventually_exists_mem_iff (f := 𝒰) (P := fun 𝒥 m => ∃ ω ∈ Set.Iic (minpolyIdentity 𝔮 (p 0)),
       ∃ T x, Germ D 𝔮 (p m) 𝒥.k₀ 𝒥 z ω S T x) hMulIdentity_540).1 (Eventually.of_forall fun m => by
     have := idealIdentity hg hs hu mulIdentity_62 S1 NumberFieldIndepConditionCondition (hp m).1
@@ -132,9 +132,9 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
     ((((fderivGt 𝔲 D).2.1 F.AlgebraicNumbersImpl).2.1 _).1 cS).1) (L1.zModIff cS (valuationLtIsAlgebraic.mono fun m y => xMembership _ ((hp 0).1.submoduleSubmoduleIff.2 y.adm))))
   have rootChainTop := baseVarInProof_2 l hγ
   obtain ⟨-, t1, t2⟩ := traceDivisibility G l rootChainTop cjImpl
-  obtain ⟨t3Impl, -, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := t2 T₁ oneMemPow
+  obtain ⟨t3Impl, -, univPiFinset, argumentInProof_482⟩ := t2 T₁ oneMemPow
   choose Δ hMultiEqMatrix hMultiEqPow using n2Impl
-  obtain ⟨Λ, l1, l2Impl⟩ := valueEqZero_347 b.hB1 submoduleInProof_8 oneMemPow powBoundInProof
+  obtain ⟨Λ, l1, l2Impl⟩ := valueEqZero_347 b.hB1 argumentInProof_510 oneMemPow powBoundInProof
   have hp' : (Real.pi * I : ℂ) ≠ 0 := mul_ne_zero (by exact_mod_cast Real.pi_ne_zero) I_ne_zero
   have subfieldIdentity_3 : detNeAlgebraMap g 𝔲 ≤ 𝔫 := fun A hA => by
     obtain ⟨Y, hY, rfl⟩ := ((l.extInProof_7 g r).2.2.1 𝔲 A).1 hA
@@ -175,14 +175,14 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
         (submoduleSubmoduleContainsSpecial _ false i j) hξ).2 (valuationLtIsAlgebraic.mono fun m y => ?_)
       simp only [y.val]
       exact congrFun (congrFun y.rel i) j
-  have natDegreeEqEval := pc γ hγ T₁ oneMemPow
+  have argumentInProof_493 := pc γ hγ T₁ oneMemPow
   have w1Impl : arithmeticActionImpl γ.1 T₀ ∈ submoduleSubmodule 𝔟 (arithmeticActionImpl γ.1 T₁) := univPiFinset ▸ Set.mem_image_of_mem _ argumentInProof_399
   have hBLeMax : ∀ c i, co M (arithmeticActionImpl γ.1 T₀) i / co M (arithmeticActionImpl γ.1 T₀) c ∈ C := fun c i => by
     rw [smulApplySmulEqMulEq_7 (pc γ hγ T₀ argumentInProof_399.1)]; exact t0 c i
   have L2 := L1.evalIffAeval aMembership.1 (D.coeffMembershipIdentity_2 G l hγ oneMemPow)
   have nb := t3Impl n1
   generalize arithmeticActionImpl γ.1 T₀ = T₂ at w1Impl hBLeMax
-  generalize arithmeticActionImpl γ.1 T₁ = q at aMembership ltOfLeOfNeSubAddCancel natDegreeEqEval w1Impl L2 nb
+  generalize arithmeticActionImpl γ.1 T₁ = q at aMembership argumentInProof_482 argumentInProof_493 w1Impl L2 nb
   have ub := t1 𝔲 subfieldIdentity_3
   have hAMembershipIdentity := aMembership.normalizerInProof l nb
   refine ⟨𝔟, q, ub, le, hAMembershipIdentity, L2.congr (lc.mono fun m y => ⟨by rw [y.1]; exact aMemDetLog _ _ (hp m).1.1,
@@ -207,7 +207,7 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
   obtain ⟨c₂, h₂⟩ := Function.ne_iff.1 (hm.ne T₂ w1Impl.1)
   obtain ⟨hMvPolynomialIdentity_72, hChain_2⟩ := chain C c2 T₂ w1Impl c₂ h₂ (hBLeMax c₂)
   have elimBound_4 : minpolyIdentity 𝔟 q + D₁.aevalLeMul q' + z ≤ ω + D.aevalLeMul q := by
-    have r1 := smulApplySmulEqMulEq_4 C natDegreeEqEval
+    have r1 := smulApplySmulEqMulEq_4 C argumentInProof_493
     have r2 := (((fderivGt 𝔲 D).2.1 C).2.2 q aMembership.1).2.1
     have addBound := ((k.hRK _ _ (detIdentity_2 F.AlgebraicNumbersImpl (D₁.θ q')) _ _ (D.evalIffFilter aMembership.1) (D.evalIffFilter aMembership.1)).2.2.2 C (detIdentityLeE (algebraicClosureLeMvPolynomial C) hMvPolynomialIdentity_72)).1
     obtain ⟨-, zMod_4, hboundaryEq, -⟩ := k.hRK _ _ F.AlgebraicNumbersImpl _ _ (D.evalIffFilter aMembership.1) (D₁.evalIffFilter pInProof_2.1)
@@ -218,9 +218,9 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
     omega
   obtain ⟨c₁, h₁⟩ := Function.ne_iff.1 (hm.ne q' pInProof_2.1)
   obtain ⟨U, hU, u0⟩ := hm.aevalIdentity_3 q' pInProof_2.1
-  have q0 := parNeZero natDegreeEqEval powBoundInProof
+  have q0 := parNeZero argumentInProof_493 powBoundInProof
   have totalDegreeGt : ∀ i, co M q i / co M q 𝒥.c₀ = ξ (inl (inl (inr (inl i)))) := fun i =>
-    (smulApplySmulEqMulEq_7 natDegreeEqEval _ _).trans (congrFun e1 i)
+    (smulApplySmulEqMulEq_7 argumentInProof_493 _ _).trans (congrFun e1 i)
   obtain ⟨y, hy⟩ := (addBound_87 ξ hξ).2 _ (F.totalDegreeEqAeval (co M) c₁ q') fun i => mem_algebraicClosure_iff.1
     ((chain (algebraicClosure ↥(𝒥.k₀ ⊔ Subfield.closure (Set.range ξ)) ℂ).toSubfield
       (algebraicClosure.isAlgClosure _ ℂ).isAlgClosed q (yMemSubmoduleSubmodule _ aMembership.1) _ q0 fun i => by
@@ -228,7 +228,7 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
         exact mem_algebraicClosure_iff.2 (isAlgebraicInProof_5 (SetLike.le_def.1 le_sup_right
           (Subfield.subset_closure ⟨_, rfl⟩)))).2 c₁ i)
   have valuationIdentity_2 := ((k.conjInProof_10 _ 𝒥.k₀ 𝒰 y 𝒥.logLeFinrank.1).2 _ (hy.comp inr)).1
-  obtain ⟨a'', measureInProof_2, singleIdentity⟩ := existsFilter_4 (𝒰 := 𝒰) (P := fun a => a ∈ upperLeftSiegelDomain g r)
+  obtain ⟨a'', argumentInProof_487, singleIdentity⟩ := existsFilter_4 (𝒰 := 𝒰) (P := fun a => a ∈ upperLeftSiegelDomain g r)
     (Q := fun m a => co M a c₁ ≠ 0 ∧ F.totalDegreeEqAeval (co M) c₁ a = y m) (by
       filter_upwards [valuationIdentity_2, ((submoduleSubmodule_2.existsArithmeticAbelianHeights c₁).eq (submoduleSubmodule_2.const (one_mem _)) (hy.comp inr)).1 (div_self h₁),
         ((submoduleSubmodule_2.inlMemInr U fun i => submoduleSubmodule_2.existsArithmeticAbelianHeights i).evalIffFilter (hy.comp inr)).1 (Finset.prod_ne_zero_iff.2 fun i hi =>
@@ -236,7 +236,7 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
       exact existsImageSubmodule hm hd x2Impl ⟨U, hU, powBoundInProof_2⟩ fun e P y1Impl y2 hRLeY => x1 P (y2.mono hExistsSingleMembership) (by
         change eval (F.totalDegreeEqAeval (co M) c₁ q') P = 0
         rw [rationalPointSmul, mvPolynomialIdentity_2 y1Impl, hRLeY _ pInProof_2.1, mul_zero]))
-  have SubmoduleFinrankCondition := ((pl a'' measureInProof_2).2 subInProof_23 D₁).1 q' pInProof_2.1 c₁ h₁ fun P o =>
+  have SubmoduleFinrankCondition := ((pl a'' argumentInProof_487).2 subInProof_23 D₁).1 q' pInProof_2.1 c₁ h₁ fun P o =>
     (hy.comp inr P (o.mono hExistsSingleMembership)).trans (eventually_congr (singleIdentity.mono fun m e => by simp only [e.2, Sum.elim_inr]))
   obtain ⟨-, 𝒬, IsNoetherianRingIsAlgebraicCondition, valuationSubringInProof_4⟩ := pr r _ _ lieInProof_139 subInProof_23 q q' s hAMembershipIdentity mvPolynomialEqEval_3 pInProof_2
   have rel : ∀ᶠ m in (𝒰 : Filter ℕ), ∀ P ∈ 𝒬, eval (fun e => x m (inl (inl (inr (inl e.1)))) * y m e.2) P = 0 :=
@@ -296,7 +296,7 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
           obtain ⟨𝔩, hExistsDerivation⟩ := existsDerivation G d.1 𝔟
           obtain ⟨z1Impl, -, z2Impl, -⟩ := (traceDivisibility G l (baseVarInProof_2 l y1Impl) hExistsDerivation).2.2 _ hRLeY.1
           exact ⟨𝔩, _, z1Impl (instValuationSubringMax _ hRLeY), z2Impl⟩) fun T' hT' n' hf => by
-          obtain ⟨δ, y1Impl, δ', y2, z1Impl, z2Impl, powMemAddSubmonoid⟩ := (valuationSubringInProof_4 T' hT' _ (measureInProof_2 m)).1 fun P hP => by
+          obtain ⟨δ, y1Impl, δ', y2, z1Impl, z2Impl, powMemAddSubmonoid⟩ := (valuationSubringInProof_4 T' hT' _ (argumentInProof_487 m)).1 fun P hP => by
             obtain ⟨o, d, hd⟩ := IsNoetherianRingIsAlgebraicCondition P hP
             have := hf _ (submoduleSubmodule_2.ev (Over.mono o hExistsSingleMembership) (e := fun v e => v e.1 * y m e.2)
               fun e => (submoduleSubmodule_2.existsArithmeticAbelianHeights _).mul (submoduleSubmodule_2.const (hExistsSingleMembership (powBoundInProof_2 _)))) (by rw [← e]; exact x2Impl P hP)
@@ -312,11 +312,11 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
       have connInProof := ((traceDivisibility G l (baseVarInProof_2 l y1Impl) (andCongr hExistsDerivation (derivationLie G l (baseVarInProof_2 l y1Impl) 𝔲 maxInProof.1))).2.2 _ maxInProof.1).2.2.2
       rw [ofRealInv] at powMemAddSubmonoid finCasesExacts connInProof
       have connInProof_2 := hAddEqCastAdd 𝔩 (powMemAddSubmonoid z1Impl) (by rw [← z2Impl, finCasesExacts])
-      have hDistB : D₁.detLog F.AlgebraicNumbersImpl (arithmeticActionImpl δ'.1 (a'' m)) = D₁.detLog F.AlgebraicNumbersImpl (a'' m) := detLogIdentity_2 _ (D₁.coeffMembershipIdentity_2 G l y2 (measureInProof_2 m))
+      have hDistB : D₁.detLog F.AlgebraicNumbersImpl (arithmeticActionImpl δ'.1 (a'' m)) = D₁.detLog F.AlgebraicNumbersImpl (a'' m) := detLogIdentity_2 _ (D₁.coeffMembershipIdentity_2 G l y2 (argumentInProof_487 m))
       have hPowIdentity_39 : D.detLog F.AlgebraicNumbersImpl (T m) = D.detLog F.AlgebraicNumbersImpl a := by rw [← ofRealInv]; exact detLogIdentity_2 _ (D.coeffMembershipIdentity_2 G l y1Impl maxInProof.1)
       have hAIdentity : D₁.aevalLeMul (a'' m) = 0 := by
-        rw [hAlgebraicNumbersIdentity_7 _ D₁ _ (measureInProof_2 m)]
-        exact (iffDivZeroZeroMem k.hRK (D₁.evalIffFilter (measureInProof_2 m))).2 (eMembership_6 D₁ x1.1 fun i => by
+        rw [hAlgebraicNumbersIdentity_7 _ D₁ _ (argumentInProof_487 m)]
+        exact (iffDivZeroZeroMem k.hRK (D₁.evalIffFilter (argumentInProof_487 m))).2 (eMembership_6 D₁ x1.1 fun i => by
           have := powBoundInProof_2 i
           rw [← x1.2] at this
           exact this)
@@ -324,5 +324,5 @@ theorem monoDepGt_6 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (k
       · rw [← hAIdentity]; unfold distLeAdd.aevalLeMul; simp only [hDistB]
       · simp only; omega)
   exact ⟨fun m => (A m).1, fun m => (A m).2, q', mvPolynomialEqEval_3, pInProof_2, SubmoduleFinrankCondition.congr (hA.mono fun m y =>
-    ⟨by rw [← y.1]; exact aMemDetLog _ _ y.2.2.2.2.1.1, by rw [y.1]; exact aMemDetLog _ _ (measureInProof_2 m)⟩), hA.mono fun m y => y.2⟩
+    ⟨by rw [← y.1]; exact aMemDetLog _ _ y.2.2.2.2.1.1, by rw [y.1]; exact aMemDetLog _ _ (argumentInProof_487 m)⟩), hA.mono fun m y => y.2⟩
 end OptimalSubvarieties

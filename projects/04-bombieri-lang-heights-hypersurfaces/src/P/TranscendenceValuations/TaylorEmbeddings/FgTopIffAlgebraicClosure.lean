@@ -97,8 +97,8 @@ theorem algebraMapIdentity_4 [Algebra F L] (h : (⊤ : IntermediateField F L).FG
   let y : t → adjoin k ((G : Set L) ∪ A) := fun i => ⟨i.1, subset_adjoin k _ (.inl (ht i.2))⟩
   have l : adjoin k ((G : Set L) ∪ A) ≤ (algebraicClosure (adjoin k (range (Subtype.val : t → L))) L).restrictScalars k :=
     adjoin_le_iff.2 fun x m => mem_algebraicClosure_iff.2 (isAlgebraic_adjoin_iff.2
-      (hs x (Algebra.adjoin k (range (Subtype.val : t → L))).toSubring (fun a measureInProof_2 => by
-        obtain ⟨c, rfl⟩ := hk (mem_biUnion m measureInProof_2)
+      (hs x (Algebra.adjoin k (range (Subtype.val : t → L))).toSubring (fun a argumentInProof_487 => by
+        obtain ⟨c, rfl⟩ := hk (mem_biUnion m argumentInProof_487)
         rw [← IsScalarTower.algebraMap_apply]
         exact Subalgebra.algebraMap_mem _ c) Algebra.subset_adjoin))
   have tb : IsTranscendenceBasis k y := isTranscendenceBasisGt (adjoin k ((G : Set L) ∪ A)).val y

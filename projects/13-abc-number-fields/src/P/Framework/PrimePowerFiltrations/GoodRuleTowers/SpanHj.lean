@@ -82,8 +82,8 @@ theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim : ∃ hyInProof_2, Flat
     ∀ u : W.M.F, IsRenamingInvariant u → L2Filtration.PairingsCancelOnSteps (truncEntropySum W n E) hyInProof_2 u ∧ conePairing (truncEntropySum W n E) u = 0 := by
   obtain ⟨E', -, ind⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
-  obtain ⟨topInProof, xiImpl, hIsIntegralEqIsIntegralAlgHomIff_2, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
-  refine ⟨spanRange_15 W n B E, ⟨topInProof, spanRange_9 hE, ?_, fun x y hx => ?_, fun x y hx => ?_,
+  obtain ⟨argumentInProof_516, xiImpl, hIsIntegralEqIsIntegralAlgHomIff_2, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
+  refine ⟨spanRange_15 W n B E, ⟨argumentInProof_516, spanRange_9 hE, ?_, fun x y hx => ?_, fun x y hx => ?_,
     fun _ _ _ _ => matrixBound_42 hE h⟩, fun u hu => ?_⟩
   · rintro _ ⟨γ, hγ, rfl⟩
     exact comapBound γ hγ
@@ -95,7 +95,7 @@ theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim : ∃ hyInProof_2, Flat
     | supportMemIdeal l hj => exact (T l).matrixGt_6 _ hj E hE
     | sumMemSubmodule_2 => exact IsAsymptotic.reflImpl _ _
     | top => exact IsAsymptotic.reflImpl _ _
-  · have := matrixIdentity_97 topInProof ⟨xiImpl.1, xiImpl.2.monoSubsetUnionLeft hE.1⟩ ⟨hIsIntegralEqIsIntegralAlgHomIff_2.1, hIsIntegralEqIsIntegralAlgHomIff_2.2.monoSubsetUnionLeft⟩ hu
+  · have := matrixIdentity_97 argumentInProof_516 ⟨xiImpl.1, xiImpl.2.monoSubsetUnionLeft hE.1⟩ ⟨hIsIntegralEqIsIntegralAlgHomIff_2.1, hIsIntegralEqIsIntegralAlgHomIff_2.2.monoSubsetUnionLeft⟩ hu
     exact ⟨this.1, this.2.1⟩
 
 variable (T) in

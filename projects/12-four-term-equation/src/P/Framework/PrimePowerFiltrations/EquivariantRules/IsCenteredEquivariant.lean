@@ -37,7 +37,7 @@ private theorem distBound_273 {I I' : Finset MixedAlphabetIndex} (hd : Disjoint 
   have evalBoundInProof := (lipschitzWithProj ((isClosedInProof (X := W.M.F) I).1.projIdentitySmul (isClosedInProof I).2)).dist_le_mul (x ⊞₂ y) u
   change dist (projMatrix I _) (projMatrix I _) ≤ _ at evalBoundInProof
   rw [projMatrixEqPolynomialIff_2 hd hN hx hy, projMatrixIdentity hd hZImpl hZ' hu, NNReal.coe_one, one_mul] at evalBoundInProof
-  have isOpenMemTarget : dist x (projFixedByStabilizer Z x) ≤ dist x (projFixedByStabilizer Z u) := distBound_14 cc x (projMembership cc u)
+  have argumentInProof_479 : dist x (projFixedByStabilizer Z x) ≤ dist x (projFixedByStabilizer Z u) := distBound_14 cc x (projMembership cc u)
   have triImpl := dist_triangle x (x ⊞₂ polynomialIff y) (projFixedByStabilizer Z u)
   rw [distIdentity_4] at triImpl
   linarith
@@ -82,8 +82,8 @@ theorem distBound_140 {I I' : Finset MixedAlphabetIndex} (hd : Disjoint I I') {Z
     linarith
   have mem : x₀ ⊞₂ y₀ ∈ {v : W.M.F | IsFixedByStabilizer (pairVariables Z Z') v} :=
     cone.box _ (fx.mono (submoduleInjective Z Z')) _ (argumentInProof_444.mono (submoduleInjective_2 Z Z'))
-  have isOpenMemTarget := (projIdentity cone closed (x ⊞₂ y)).2.2.2.2 _ mem
-  rw [powEqMatrix, matrixEqZero_6 hd hN₀ hRenamingZIdentityIdentity subringInProof_81, dist_comm] at isOpenMemTarget
+  have argumentInProof_479 := (projIdentity cone closed (x ⊞₂ y)).2.2.2.2 _ mem
+  rw [powEqMatrix, matrixEqZero_6 hd hN₀ hRenamingZIdentityIdentity subringInProof_81, dist_comm] at argumentInProof_479
   have sq := pow_le_pow_left₀ (valueNonneg _) step₁ 2
   rw [projFixedByStabilizer] at sq ⊢
   linarith
@@ -273,7 +273,7 @@ theorem distLeAdd {δ : ℝ} {x : (MixedSampleSpace → Γ) → W.M.F} (hx : Eqv
     dist (x E₁) (x E₂) ≤ 2 * δ + 4 * ϱ * √(H fun ω => E₁ ω - E₂ ω) := by
   obtain ⟨D, hD, ind⟩ := isRatLeSqrt Γ (h₁.1.evalEqZero h₂.1)
   obtain ⟨hD', algebraicIndependentNeZero⟩ := shift hD ind fun p => p.1 - p.2
-  have isOpenMemTarget := distLeMul_100 (W := W) hD ((h₁.1.evalEqZero h₂.1).comp fun p => p.1 - p.2) hD'
+  have argumentInProof_479 := distLeMul_100 (W := W) hD ((h₁.1.evalEqZero h₂.1).comp fun p => p.1 - p.2) hD'
   have hIndepIdentity_93 := h E₁ D (indepIff.2 ⟨h₁, hD, (indepInProof_14 ind).symm⟩)
   have move₂ := h E₂ _ (indepIff.2 ⟨h₂, hD', (indepInProof_13 algebraicIndependentNeZero).symm⟩)
   have sum : (fun ω => E₂ ω + (D ω + (E₁ ω - E₂ ω))) = fun ω => E₁ ω + D ω := funext fun _ => by abel
@@ -281,7 +281,7 @@ theorem distLeAdd {δ : ℝ} {x : (MixedSampleSpace → Γ) → W.M.F} (hx : Eqv
       ϱ * (2 * √(H fun ω => E₁ ω - E₂ ω)) := fun a =>
     (distBound _ _ _ _).trans (by
       rw [dist_self, zero_add, RadialMetricAction.distIdentity]
-      exact mul_le_mul_of_nonneg_left isOpenMemTarget ϱ.2)
+      exact mul_le_mul_of_nonneg_left argumentInProof_479 ϱ.2)
   have cancel := (distIdentity_3 ind ((matrixCondition (W := W) hD.1).smul ϱ) (submoduleMatrix_122 hD.1 ϱ)
     ((hx.aevalEqU h₁).mono (submoduleInjective E₁ E₂)) ((hx.aevalEqU h₂).mono (submoduleInjective_2 E₁ E₂))).1
   rw [sum] at move₂
@@ -340,8 +340,8 @@ theorem polynomialIffBound {δ : ℝ} {y q : (MixedSampleSpace → Γ) → W.M.F
   have evalBoundInProof := (lipschitzWithProj ((submoduleMatrixIsClosed (X := W.M.F) fun ω => E ω + E' ω).1.projIdentitySmul (submoduleMatrixIsClosed _).2)).dist_le_mul
     (q E' ⊞₂ y fun ω => E ω + E' ω) (q E' ⊞₂ y E)
   change dist (projFixedByStabilizer _ _) (projFixedByStabilizer _ _) ≤ _ at evalBoundInProof
-  have isOpenMemTarget := h E E' (indepIff.2 ⟨hE, hEImpl, ind.symm⟩)
-  rw [boxMidIdentityEq _ (q E'), boxMidIdentityEq _ (q E')] at isOpenMemTarget
+  have argumentInProof_479 := h E E' (indepIff.2 ⟨hE, hEImpl, ind.symm⟩)
+  rw [boxMidIdentityEq _ (q E'), boxMidIdentityEq _ (q E')] at argumentInProof_479
   rw [projectionToBaseCongrMatrixEq algebraicIndependentGt_7.symm (submoduleInjectiveSubmodule _) n algebraMapIdentity_5 (hy.aevalEqU hS), uIdentity_4 (hy.aevalEqU hS), NNReal.coe_one, one_mul] at evalBoundInProof
   have triImpl := dist_triangle (y fun ω => E ω + E' ω) (projFixedByStabilizer (fun ω => E ω + E' ω) (q E' ⊞₂ y E)) 0
   have argumentInProof_159 := conjHEEq hy hS hE

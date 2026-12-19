@@ -211,7 +211,7 @@ theorem spanIdentityCoefficientNorm {m q : ℕ} [NeZero q] {a : MeasurableBddAbo
     split_ifs
     · exact CastHomApplyNatCastValTheory.approxEqZero w (by positivity) (by have := S.hOneLeB; positivity) (by positivity)
     · exact (supportMemIdeal hCLeH S h β).approx X hX
-  obtain ⟨hΛ, hR, hH, he⟩ := DivMulEqDivDivCTheory.algebraMapLeC (totalDegreeIffEval := Fintype.card w.D) hT S.hOneLeB rfl hd1Impl hdc hcTImpl
+  obtain ⟨hΛ, hR, hH, he⟩ := DivMulEqDivDivCTheory.algebraMapLeC (argumentInProof_518 := Fintype.card w.D) hT S.hOneLeB rfl hd1Impl hdc hcTImpl
     S.hcImpl S.hc' S.hPowBound_67
   obtain ⟨h1, -⟩ := w.spanGtDist (Finset.univ : Finset (L ≃ₐ[ℚ] L)) (N := Fintype.card w.D)
     (by rw [Finset.card_univ, cardIdentity_126]) w.oneLeCard x (fun _ => 1) sc.ω S.thin.subalgebraInProof_10 (e₁ := 1) hx0 hx

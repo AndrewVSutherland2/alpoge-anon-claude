@@ -220,13 +220,13 @@ theorem mvPolynomialLeValuationSubring {a b c : ℕ → ℕ} (h : ∀ i, 0 < a i
   obtain ⟨w₀, r₀, e₀, l₀⟩ := S.inlConditionEqSupportMonomial h₀
   obtain ⟨w₁, r₁, e₁, l₁⟩ := S.inlConditionEqSupportMonomial h₁
   obtain ⟨wi, relIndexNeZero, condInr, li⟩ := S.inlConditionEqSupportMonomial hi
-  obtain ⟨v, zMod_7, ev, lv⟩ := S.inlConditionEqSupportMonomial hy
+  obtain ⟨v, argumentInProof_525, ev, lv⟩ := S.inlConditionEqSupportMonomial hy
   set ρ₀ : ℕ → ℕ := fun i => max 1 ⌈(A₀ : ℝ) * S.lam i⌉₊
   set ρ₁ : ℕ → ℕ := fun i => max 1 ⌈(A₁ : ℝ) * S.lam i⌉₊
   choose h' powLeAck lab' hFiniteIndexIdentity_3 bound using fun i =>
     supportMonomialLeSupp S.hA.clsInProof_4 (h i) (le_max_left 1 _) (le_max_left 1 _)
       (z₀ := w₀ i) (z₁ := w₁ i) (existsEqNegOfNatSmul := wi i) (y := v i) (ρ₀ := ρ₀ i) (ρ₁ := ρ₁ i)
-      (fun k => by fin_cases k; exacts [r₀.1.fin i, r₁.1.fin i, relIndexNeZero.1.fin i, zMod_7.1.fin i])
+      (fun k => by fin_cases k; exacts [r₀.1.fin i, r₁.1.fin i, relIndexNeZero.1.fin i, argumentInProof_525.1.fin i])
       (fun k => by
         fin_cases k
         exacts [BinaryForms.IsIntegerStepWithin.mono (l₀ i) (le_max_right _ _),
@@ -250,13 +250,13 @@ theorem mvPolynomialLeValuationSubring {a b c : ℕ → ℕ} (h : ∀ i, 0 < a i
       S.d.logBound_16 (v i) (w₀ i) (ρ₁ i) (ρ₀ i) (c i / a i)) / ((S.lam i : ℝ) ^ 2 * R.J i))
       (R.U : Filter ℕ) (𝓝 (-(S.ht v - τ.mvPolynomialInProof_4 y) + S.tendstoGtMvPolynomial a y z₀ + S.tendstoGtMvPolynomial b y z₁ +
         S.tendstoGtMvPolynomial c y existsEqNegOfNatSmul + S.infLog a c y z₀)) :=
-    (((((lim y v zMod_7).neg.add (S.tendstoGtMvPolynomial_2 ha zMod_7 r₀)).add (S.tendstoGtMvPolynomial_2 hb zMod_7 r₁)).add
-      (S.tendstoGtMvPolynomial_2 hc zMod_7 relIndexNeZero)).add (S.tendstoGtLam_15 hac hc zMod_7 r₀ hρ)).congr fun i => by ring
+    (((((lim y v argumentInProof_525).neg.add (S.tendstoGtMvPolynomial_2 ha argumentInProof_525 r₀)).add (S.tendstoGtMvPolynomial_2 hb argumentInProof_525 r₁)).add
+      (S.tendstoGtMvPolynomial_2 hc argumentInProof_525 relIndexNeZero)).add (S.tendstoGtLam_15 hac hc argumentInProof_525 r₀ hρ)).congr fun i => by ring
   have inner : Tendsto (fun i => RadialMetricAction.radius (v i).shiftByNegFirstMoment / S.lam i *
       (RadialMetricAction.radius (S.triImpl (w₀ i) (w₁ i) (wi i)) / S.lam i + RadialMetricAction.radius (v i) / S.lam i) +
       9 * ((ρ₁ i : ℝ) / S.lam i) ^ 2) (R.U : Filter ℕ)
       (𝓝 (idealEqLog y * (S.SSImpl z₀ z₁ existsEqNegOfNatSmul + idealEqLog y) + 9 * (A₁ : ℝ) ^ 2)) :=
-    ((InlCondition.tendstoGtLam zMod_7).2.1.mul ((S.tendstoGtTri r₀ r₁ relIndexNeZero).add (InlCondition.tendstoGtLam zMod_7).1)).add
+    ((InlCondition.tendstoGtLam argumentInProof_525).2.1.mul ((S.tendstoGtTri r₀ r₁ relIndexNeZero).add (InlCondition.tendstoGtLam argumentInProof_525).1)).add
       (((S.tendstoGtMax_2 A₁).pow 2).const_mul 9)
   have monoMvPolynomial : Tendsto (fun i => (Real.log (c i) * (RadialMetricAction.radius (v i).shiftByNegFirstMoment *
       (RadialMetricAction.radius (S.triImpl (w₀ i) (w₁ i) (wi i)) + RadialMetricAction.radius (v i)) + 9 * (ρ₁ i : ℝ) ^ 2) +

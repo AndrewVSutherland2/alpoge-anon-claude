@@ -167,9 +167,9 @@ theorem powerSeriesEqTeichmuller (uniformPoints_7 : MvPolynomialTotalDegreeCondi
   · exact ⟨0, fun _ Q _ y F s _ v => (r (existsExistsMatrixDvdMulLeft h3 L v (powBoundCoprimeMatrix h3 s))).elim⟩
   obtain ⟨y₀, F₀, r⟩ := r
   obtain ⟨F₁, o, -⟩ := subringEqMul_5 h3 L.2.1 r u
-  obtain ⟨a, measureInProof_2, ξ, η, g, ⟨F₂, s⟩, hξ, v⟩ := e.matrixInProof_50.subringEqOver 1 M 1 y₀ c u.1 _ F₁ c1 L.2.2 (mulOneMatrix L.1) (yMembership_3 (subringMatrix_2 o)) ((adjoinIff y₀).symm ▸ o)
+  obtain ⟨a, argumentInProof_487, ξ, η, g, ⟨F₂, s⟩, hξ, v⟩ := e.matrixInProof_50.subringEqOver 1 M 1 y₀ c u.1 _ F₁ c1 L.2.2 (mulOneMatrix L.1) (yMembership_3 (subringMatrix_2 o)) ((adjoinIff y₀).symm ▸ o)
   have l : M ∣ 3 * M ^ 2 := ⟨3 * M, by ring⟩
-  have O := E.pMemIdeal measureInProof_2 u.1 (L.2.1.trans l) c1 botLtIdentity v
+  have O := E.pMemIdeal argumentInProof_487 u.1 (L.2.1.trans l) c1 botLtIdentity v
   have iffIdealMemSpanSingleton : ∀ G : MvPowerSeries σ e.w.V, G ∈ (Ideal.span {(p : e.w.V)}).map MvPowerSeries.C ⊔ MvPowerSeriesSliceCondition.idealMvPowerSeries_5 σ _ ↔
       G.constantCoeff ∈ Ideal.span {(p : e.w.V)} := fun G => by
     rw [← pow_one (_ ⊔ _), MvPowerSeriesSliceCondition.aevalMemSubmodule_3]
@@ -177,10 +177,10 @@ theorem powerSeriesEqTeichmuller (uniformPoints_7 : MvPolynomialTotalDegreeCondi
     by_cases z : d = 0
     · simpa [z] using a
     · simp [Nat.sub_eq_zero_of_le (Nat.one_le_iff_ne_zero.2 (mt (Finsupp.degree_eq_zero_iff d).1 z))]
-  obtain ⟨χ, x1, rfl⟩ := lift ⟨mvPolynomialIsHomogeneous, h3⟩ (subalgebraSubring measureInProof_2) (subalgebraSubring u.1) O.ul (MvPowerSeriesSliceCondition.isAdicCompleteMvPowerSeries E.v.2) ((iffIdealMemSpanSingleton _).2 (by simp)) (MvPowerSeries.C.comp ξ) ψ
+  obtain ⟨χ, x1, rfl⟩ := lift ⟨mvPolynomialIsHomogeneous, h3⟩ (subalgebraSubring argumentInProof_487) (subalgebraSubring u.1) O.ul (MvPowerSeriesSliceCondition.isAdicCompleteMvPowerSeries E.v.2) ((iffIdealMemSpanSingleton _).2 (by simp)) (MvPowerSeries.C.comp ξ) ψ
     fun r => (iffIdealMemSpanSingleton _).2 (by simp [show ξ (η r) = _ from DFunLike.congr_fun hξ r])
   have n0 : rangeIoiDivisorsImage_2 ξ (constantCoeff.comp χ) := subIff_9.1 (subLtOne (subringInProof_131 h3).valuationStrictBound_2 fun r => by simpa using (iffIdealMemSpanSingleton _).1 (x1 r))
-  obtain ⟨i', f', optionEquivLeftCoeff, -, fn⟩ := e.matrixInProof_50.fn _ a measureInProof_2
+  obtain ⟨i', f', optionEquivLeftCoeff, -, fn⟩ := e.matrixInProof_50.fn _ a argumentInProof_487
   obtain ⟨w, wt⟩ := (C.base 3 three_pos dvd_rfl).1.full
   obtain ⟨m, b, r', hr⟩ := fn _ ((uniformPoints_7 D C p e.v w (3 * M ^ 2) wt (mul_pos three_pos (pow_pos L.1 2)) (L.2.1.trans l)).2.2.2 e.w n f i' e.valuationLePow_2
     ⟨isHomogeneousIdentity.1, isHomogeneousIdentity.2.1, fun γ g => isHomogeneousIdentity.2.2 γ (subMembershipLePow l g)⟩)
@@ -193,7 +193,7 @@ theorem powerSeriesEqTeichmuller (uniformPoints_7 : MvPolynomialTotalDegreeCondi
   obtain ⟨naturalInProof_64, s₂, -⟩ := O.on finiteIndexInProof _ _ s'
   rw [adjoinIff] at s₂
   have n₂ := n'.euclideanSpace_2 ((n0.euclideanSpace_2 rangeIoiDivisorsImage_2.reflImpl).euclideanSpace_2 ((toRingHomConstantCoeff χ ev).euclideanSpace_2 rangeIoiDivisorsImage_2.reflImpl))
-  obtain rfl := E.inj measureInProof_2 u.1 O n₂ (wittVectorIdentity s₂ o₂ fun f => n₂ _)
+  obtain rfl := E.inj argumentInProof_487 u.1 O n₂ (wittVectorIdentity s₂ o₂ fun f => n₂ _)
   refine ⟨(co _ _ _ o₁).1, ?_⟩
   have q : f y₂ / C.θ 3 y₂ i' ^ n = (∑ l, b l * ev (χ (r' l)) : e.w.V) := hr _ _ _ s'
   rw [arithmeticActionEqPow_2 L.2.1 isHomogeneousIdentity g (yMembership_3 (subringMatrix_2 o₂)), map_mul, map_pow, map_sum, MulMemClass.coe_mul, SubmonoidClass.coe_pow,

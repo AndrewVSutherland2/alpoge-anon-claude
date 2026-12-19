@@ -40,8 +40,8 @@ theorem hqhomInProof : SubgroupOfCondition := by
   obtain ⟨A₀, hA₀⟩ := hPs.add (LogForms.MatrixDerivationCondition.mprInProof isCMAlgebraicClosure hIs)
   obtain ⟨𝒢, h𝒢⟩ := hA₀ ε hε
   choose subalgebraInProof_5 hC using h𝒢
-  choose mvPowerSeries_6 RangeIsAlgClosedCondition minpolyIdentity hNatDegreeLeN_2 minpolyIdentity_18 hNatDegreeLeN using fun g : K => finitePlaceEqAlgebraMap (k := k) hg.2.1 hg.1.2.1 g
-  let q : MvPolynomial (Fin (r + 1)) k := X o * (∏ b ∈ isCMAlgebraicClosure, X b) * s * ∏ g ∈ 𝒢, mvPowerSeries_6 g
+  choose argumentInProof_492 RangeIsAlgClosedCondition minpolyIdentity hNatDegreeLeN_2 minpolyIdentity_18 hNatDegreeLeN using fun g : K => finitePlaceEqAlgebraMap (k := k) hg.2.1 hg.1.2.1 g
+  let q : MvPolynomial (Fin (r + 1)) k := X o * (∏ b ∈ isCMAlgebraicClosure, X b) * s * ∏ g ∈ 𝒢, argumentInProof_492 g
   have hqhom : q.IsHomogeneous (1 + ∑ b ∈ isCMAlgebraicClosure, 1 + e + ∑ g ∈ 𝒢, minpolyIdentity g) :=
     (((isHomogeneous_X k o).mul (IsHomogeneous.prod _ _ _ fun b _ => isHomogeneous_X k b)).mul hs).mul
       (IsHomogeneous.prod _ _ _ fun g _ => hNatDegreeLeN_2 g)
@@ -120,8 +120,8 @@ theorem hqhomInProof : SubgroupOfCondition := by
       rw [h2]
       exact congrArg (fun y => aeval y p) (funext fun l => (hy l).2)
     have hMemUnionLeftIdentity : ∀ g ∈ 𝒢, g ∈ aevalIdentityAeval.A := fun g hg' => by
-      have hinv := hdvd (mvPowerSeries_6 g) ((Finset.dvd_prod_of_mem mvPowerSeries_6 hg').mul_left _)
-      have : g = aeval ξ (RangeIsAlgClosedCondition g) * (aeval ξ (mvPowerSeries_6 g))⁻¹ := by rw [← hNatDegreeLeN g, mul_inv_cancel_right₀ (minpolyIdentity_18 g)]
+      have hinv := hdvd (argumentInProof_492 g) ((Finset.dvd_prod_of_mem argumentInProof_492 hg').mul_left _)
+      have : g = aeval ξ (RangeIsAlgClosedCondition g) * (aeval ξ (argumentInProof_492 g))⁻¹ := by rw [← hNatDegreeLeN g, mul_inv_cancel_right₀ (minpolyIdentity_18 g)]
       rw [this]
       exact aevalIdentityAeval.A.mul_mem (hA _) hinv
     have hAevalNeMapMul : aeval x s ≠ 0 := fun h0 => hxq (by simp only [q, map_mul, h0, mul_zero, zero_mul])

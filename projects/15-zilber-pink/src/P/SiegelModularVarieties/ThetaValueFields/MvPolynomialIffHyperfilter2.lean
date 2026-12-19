@@ -45,7 +45,7 @@ theorem tendstoGtAtTop_80 {j : Bool} {b : MatrixMvPolynomialCondition D.n ℝ} (
 omit h B
 
 theorem mvPolynomialIffHyperfilter (matrixIdentity_5 : ExpSpanBoundCondition) (pu : SiegelModularVarieties.GaloisOrbitLemmas.AlgebraicIndependentValuation) : SubringCharZeroCondition_2 := by
-  refine fun D C ζ _ m n _ => ⟨0, fun L _ _ _ I T ξ X Y J g R 𝒮 Γ r y k β mapsToIdentity M ⟨⟨T₀, hT, A, _, A0Impl, h1⟩, h2, h3⟩ h P i =>
+  refine fun D C ζ _ m n _ => ⟨0, fun L _ _ _ I T ξ X Y J g R 𝒮 Γ r y k β argumentInProof_484 M ⟨⟨T₀, hT, A, _, A0Impl, h1⟩, h2, h3⟩ h P i =>
     ⟨analyticAtPiIffAnalyticAtSndGt h (P.colIdentity i) _, fun ⟨s, hs, hz⟩ => ?_⟩⟩
   choose a ha using fun j => tendstoGtAtTop_29 pu (analyticAtPiIffAnalyticAtSndGt h (P.colIdentity i) j)
   have z0 : a I.z = 0 := tendsto_nhds_unique (ha _) (tendstoGtAtTop_20 hz hs)

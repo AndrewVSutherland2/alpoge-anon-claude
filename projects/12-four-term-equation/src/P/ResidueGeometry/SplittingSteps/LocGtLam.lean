@@ -60,8 +60,8 @@ theorem locGtLam (h : submoduleInProof_7 T j δ yo) (hX : IsUniformLocal X) (hi 
   have topInProof_2 : IsPolarToInvariants x := (matrixCondition hX'.1).smul _
   have fix : IsFixedByStabilizer X' x := submoduleMatrix_7 (submoduleMatrix_3 hX'.1) _
   have range : StepCondition pointSubmodule R := ((stepCondition_2 a _).smul _).mono ha
-  have isOpenMemTarget : dist pointSubmodule x ≤ τ := by rw [RadialMetricAction.distIdentity, dist_comm]; exact clip X' hX'
-  have existsMatrixFull := hs X' (fun _ => x) (fun _ => pointSubmodule) x (L.constantCoeffIdentity_2 pointSubmodule) g (δ + 2 * τ) hX' hi' (fun _ => ⟨topInProof_2, fix, range, isOpenMemTarget⟩)
+  have argumentInProof_479 : dist pointSubmodule x ≤ τ := by rw [RadialMetricAction.distIdentity, dist_comm]; exact clip X' hX'
+  have existsMatrixFull := hs X' (fun _ => x) (fun _ => pointSubmodule) x (L.constantCoeffIdentity_2 pointSubmodule) g (δ + 2 * τ) hX' hi' (fun _ => ⟨topInProof_2, fix, range, argumentInProof_479⟩)
     topInProof_2 fix ((L.stepConditionIff 0).1 (by rwa [L.evalIdentityEqX])) (by simp [L.valueEqZero_192]) (by simp [L.valueEqZero_192])
     (fun _ => by rw [L.evalIdentityEqX]; linarith) (by rw [L.evalIdentityEqX]; linarith) fun i => by
       have hDistBoundIdentity := distBound pointSubmodule (yo (mvPolynomialPolynomial_2 X fun ω => f i (Z ω)) ⊞₂ y) x (yo (mvPolynomialPolynomial_2 X fun ω => f i (Z ω)) ⊞₂ y)

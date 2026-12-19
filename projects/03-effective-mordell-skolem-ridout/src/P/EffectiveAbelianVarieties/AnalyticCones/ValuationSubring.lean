@@ -39,7 +39,7 @@ theorem KerIsOfFinAddOrderRangeKerData.valuationSubringInProof_3 [NumberField K]
         change AllData.specMapImpl ((σ.1 : ℂ →+* ℂ).comp (τ.1 : ℂ →+* ℂ)) ≫ P.xIdentity_2 =
           AllData.specMapImpl (σ.1 : ℂ →+* ℂ) ≫ AllData.specMapImpl (τ.1 : ℂ →+* ℂ) ≫ P.xIdentity_2
         simp [AllData.specMapImpl]) }
-  have existsCastSubmatrix (σ : AlgebraicNumberSetting.submoduleMatrix_2 (e '' K)) (ν : DualCondition K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
+  have argumentInProof_466 (σ : AlgebraicNumberSetting.submoduleMatrix_2 (e '' K)) (ν : DualCondition K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
       φ σ (io P) = io (ν • P) := AllData.Pt.ext (by
     change AllData.specMapImpl (σ.1 : ℂ →+* ℂ) ≫ AllData.specMapImpl e ≫ _ =
       AllData.specMapImpl e ≫ AllData.specMapImpl (ν.1 : AlgebraicNumbers →+* AlgebraicNumbers) ≫ _
@@ -52,14 +52,14 @@ theorem KerIsOfFinAddOrderRangeKerData.valuationSubringInProof_3 [NumberField K]
       obtain ⟨S, hS⟩ := AllData.expLtMatrix P
       refine ⟨S, fun σ k => ?_⟩
       obtain ⟨ν, hν⟩ := existsIsAlgClosureAlgebraicNumbers e (fx σ)
-      rw [existsCastSubmatrix σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
+      rw [argumentInProof_466 σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
     fun σ => t.FinrankIdentityCondition_2 (fx σ)⟩
   obtain ⟨σ, hσ⟩ := existsRingAut_2 e γ.1
   have isHomogeneousIdentity : ∀ z ∈ K, σ (e z) = e z := fun z hz => by rw [hσ, γ.2 z hz]
   have pr := submoduleMatrixConj ga ⟨σ, J.MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity⟩ (fun a ha => by
     rw [map_nsmul] at ha
     obtain ⟨P, hP⟩ := alg (by decide) ha
-    rw [← hP, existsCastSubmatrix _ γ hσ, f.1 P (inj (by rw [map_nsmul, hP, ha, map_zero]))]) (by
+    rw [← hP, argumentInProof_466 _ γ hσ, f.1 P (inj (by rw [map_nsmul, hP, ha, map_zero]))]) (by
     have : Complex.I = e (ε (1 / 8)) ^ 4 := by
       rw [X.minpolyIdentity.ex, ex, ← Complex.exp_nat_mul, ← Complex.exp_pi_div_two_mul_I]
       congr 1
@@ -96,7 +96,7 @@ theorem KerIsOfFinAddOrderRangeKerData.valuationSubringInProof_3 [NumberField K]
   · obtain ⟨_, q⟩ := (hU (existsEncArr a) (l2Impl _ (by
       rw [← Nat.cast_smul_eq_nsmul ℝ, ← normedFieldEq_2, ← hπ, ha, map_zero]))).1
     rw [hπ, v, ← q, ← hπ]
-    exact (existsCastSubmatrix _ γ hσ _).symm
+    exact (argumentInProof_466 _ γ hσ _).symm
   · have := (hU _ (l1 a ha)).2.1
     rw [← map_nsmul, four, X.minpolyIdentity.polynomialMvPolynomial, map_mul, hσ] at this
     rw [v, mul_assoc, ← this, inv_mul_cancel_left₀ ((map_ne_zero σ).2 c0)]

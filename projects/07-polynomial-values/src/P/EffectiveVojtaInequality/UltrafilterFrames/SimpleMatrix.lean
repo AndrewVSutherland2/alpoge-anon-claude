@@ -82,7 +82,7 @@ theorem prodIdentity_53 {M : Type} [Field M] (x a : M) (R : Multiset M) :
   simp only [Function.comp_def, h]
 
 theorem simpleMatrix : ArithmeticCondition_566 := by
-  intro simple matrixInProof_15 isOpenMemTarget M _ _ _ O hO K₀ x hx
+  intro simple matrixInProof_15 argumentInProof_479 M _ _ _ O hO K₀ x hx
   classical
   suffices H : ∀ N : ℕ, ∀ x : M, IsIntegral K₀ x → (minpoly K₀ x).natDegree = N →
       ∃ finiteSet_2 : Finset M, (∀ g ∈ finiteSet_2, g ∈ K₀) ∧ ∀ strict D, (∀ g ∈ finiteSet_2, ValuationStrictCondition O strict D g) →
@@ -125,7 +125,7 @@ theorem simpleMatrix : ArithmeticCondition_566 := by
     fun y hy => hminImpl y (Multiset.mem_toFinset.2 hy)
   have hStrict : y₀ ≠ x := fun h => hxR (h ▸ hToFinsetExistsMinImage_2)
   have hlt : O.valuation (x - y₀) < O.valuation x := (hminImpl_2 y₁ hStrict_3).trans_lt hy₁
-  obtain ⟨a, ha, hva⟩ := isOpenMemTarget M O hO x y₀ R hToFinsetExistsMinImage_2 hStrict hminImpl_2
+  obtain ⟨a, ha, hva⟩ := argumentInProof_479 M O hO x y₀ R hToFinsetExistsMinImage_2 hStrict hminImpl_2
   rw [← hSubMemIdeal, hF, derivative_map, eval_map_algebraMap] at ha
   have hf1 : (minpoly K₀ x).natDegree ≠ 0 := (minpoly.natDegree_pos hxi).ne'
   have hd0Impl : derivative (minpoly K₀ x) ≠ 0 := derivative_ne_zero.2 hf1

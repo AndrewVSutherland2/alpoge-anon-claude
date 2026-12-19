@@ -13,7 +13,7 @@ theorem trdegEqCardinal (h : Algebra.trdeg Ω R = n) : ∃ w : Fin n → R, IsTr
   obtain ⟨s, b⟩ := exists_isTranscendenceBasis Ω R
   obtain ⟨e⟩ : Nonempty (Fin n ≃ s) := Cardinal.eq.1 ((Cardinal.mk_fin n).trans (b.cardinalMk_eq_trdeg.trans h).symm)
   exact ⟨_, (isTranscendenceBasis_equiv e).2 b⟩
-theorem mvPolynomialIffAeval (submoduleInProof_8 : IdealMoveCondition) (matrixInProof_8 : IdealMoveCondition_2) (lw : W.ModelCondition) {T : Finset K} {I : Ideal (AddSubmonoidSubmoduleCarrier N K)} (valuationLtOne : SummandCompactnessTheory.IsSmoothIsSaturatedCondition n d T I) {O : ValuationSubring K} (hT : ∀ t ∈ T, t ∈ O)
+theorem mvPolynomialIffAeval (argumentInProof_510 : IdealMoveCondition) (matrixInProof_8 : IdealMoveCondition_2) (lw : W.ModelCondition) {T : Finset K} {I : Ideal (AddSubmonoidSubmoduleCarrier N K)} (valuationLtOne : SummandCompactnessTheory.IsSmoothIsSaturatedCondition n d T I) {O : ValuationSubring K} (hT : ∀ t ∈ T, t ∈ O)
     {x : Fin N → R} (f : IsFunctionField (I.map (MvPolynomial.map (algebraMap K Ω))) x)
     {α : R ≃+* R} (h : ∀ c, α (algebraMap Ω R (algebraMap K Ω c)) = algebraMap Ω R (algebraMap K Ω c)) (k : ∀ i j, α (x i / x j) = x i / x j) :
     ∃ (J : Ideal (AddSubmonoidSubmoduleCarrier N K)) (z : Fin N → R) (l : Fin N), IdealMvPolynomialCutMoveData n d 0 0 J ∧ SmoothCase.IsSmooth n (J.comap (MvPolynomial.map O.subtype)) ∧
@@ -22,8 +22,8 @@ theorem mvPolynomialIffAeval (submoduleInProof_8 : IdealMoveCondition) (matrixIn
   obtain ⟨g, smImpl⟩ := valuationLtOne.2.2.2 O hT
   have m := (matrixInProof_8 N n 0 0 K I g).2 d ⟨valuationLtOne.2.1, valuationLtOne.1.integral, 0, fun _ _ => 1, fun _ _ => by simpa using isHomogeneous_one _ _, fun k _ φ x a b =>
     (valuationLtOne.1.smooth k φ x a b).imp fun w c => ⟨1, c.1, c.2, one_ne_zero, by simp⟩⟩
-  rw [← (submoduleInProof_8 N K I g).1, ← mul_inv_cancel g, ← (submoduleInProof_8 N K I g).2.2.1, (submoduleInProof_8 N K _ g⁻¹).2.2.2.2.2.1] at f
-  replace f := valuationStrictBound submoduleInProof_8 f
+  rw [← (argumentInProof_510 N K I g).1, ← mul_inv_cancel g, ← (argumentInProof_510 N K I g).2.2.1, (argumentInProof_510 N K _ g⁻¹).2.2.2.2.2.1] at f
+  replace f := valuationStrictBound argumentInProof_510 f
   replace k := totalDegreeEqAeval (RingHom.eqLocusField (α : R →+* R) (RingHom.id R)) (M := (GeneralLinearGroup.map (algebraMap K Ω) g⁻¹).val.map (algebraMap Ω R)) (fun i j => h _) k
   generalize _ *ᵥ x = y at f k
   have l : Fin N := ⟨0, (Nat.succ_pos n).trans_le (((lw N n K I).2 valuationLtOne.1).2.2 inferInstance)⟩
@@ -31,7 +31,7 @@ theorem mvPolynomialIffAeval (submoduleInProof_8 : IdealMoveCondition) (matrixIn
     obtain ⟨P, -, a, b⟩ := m.integral Ω (algebraMap K Ω)
     exact X_ne_zero l (b _ ((a _).2 fun _ => ⟨0, Ideal.mul_mem_left _ _ ((f.1 _ 1 (isHomogeneous_X _ l)).2 ((aeval_X _ _).trans z))⟩) (isHomogeneous_X _ l))
   have e : ∀ i, ((y l)⁻¹ • y) i = y i / y l := fun i => (div_eq_inv_mul _ _).symm
-  refine ⟨_, (y l)⁻¹ • y, l, m, smImpl, fun R _ _ x f => valuationLtOne.2.2.1 R _ (valuationStrictBound submoduleInProof_8 f), inv_mul_cancel₀ y0Impl, fun i => e i ▸ k i l, top_unique (f.2.ge.trans (adjoin_le_iff.2 ?_)),
+  refine ⟨_, (y l)⁻¹ • y, l, m, smImpl, fun R _ _ x f => valuationLtOne.2.2.1 R _ (valuationStrictBound argumentInProof_510 f), inv_mul_cancel₀ y0Impl, fun i => e i ▸ k i l, top_unique (f.2.ge.trans (adjoin_le_iff.2 ?_)),
     fun p r hp => (f.1 p r hp).trans (by rw [CardCondition_7.submoduleMemSubring hp, mul_eq_zero, or_iff_right (pow_ne_zero _ (inv_ne_zero y0Impl))])⟩
   rintro _ ⟨i, j, rfl⟩
   rw [← div_div_div_cancel_right₀ y0Impl]

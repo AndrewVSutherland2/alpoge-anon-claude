@@ -15,7 +15,7 @@ theorem CanonicalHeights.P.intermediateFieldGt : CanonicalHeights.GeneralTypeIsA
   obtain ⟨b, hb⟩ := bs.tor z₀ _ n2Impl m
   obtain ⟨T, _, t, t1, t2⟩ := idealInclusion (U := U) bs.weierstrassPIdentity.1 n0
   obtain ⟨B, cc, hB⟩ := existsValuationSubringAlgebraMap sp
-  have mapsToIdentity : ∀ z w, z - w ∈ Λ → ∃ c : ℂ, ϑ z = c • ϑ w := fun z w h => (aevalMemSubmodule_2.mapsToIdentity _ h).elim fun χ p => ⟨_, (congrArg ϑ (add_sub_cancel w z).symm).trans (p.2 w)⟩
+  have argumentInProof_484 : ∀ z w, z - w ∈ Λ → ∃ c : ℂ, ϑ z = c • ϑ w := fun z w h => (aevalMemSubmodule_2.mapsToIdentity _ h).elim fun χ p => ⟨_, (congrArg ϑ (add_sub_cancel w z).symm).trans (p.2 w)⟩
   have polynomialMvPolynomial_3 : ∀ z a, (z, a) ∈ u → ∃ c : ℂ, c ≠ 0 ∧ e ∘ y a ≠ 0 ∧ ϑ z = c • e ∘ y a := fun z a h => (val z a h).imp fun c q =>
     ⟨(smul_ne_zero_iff.1 (q ▸ ne z)).1, (smul_ne_zero_iff.1 (q ▸ ne z)).2, q⟩
   have cn : IsOpenIsOpenConnConnData (J := Unit) (ι := fun _ => Fin k) Set.univ fun _ (w : U) => f w :=
@@ -26,7 +26,7 @@ theorem CanonicalHeights.P.intermediateFieldGt : CanonicalHeights.GeneralTypeIsA
   have key : ∀ i, ∃ q : MvPolynomial I ℂ, eval (e ∘ y b) q ≠ 0 ∧ ∀ (w : U) (P : I → ℂ) (c s : ℂ), P ≠ 0 → P = c • ϑ (t i + w) → eval (s • P) q = 0 := fun i => by
     obtain ⟨S, hS⟩ := cn.ringHomIff_2 (J := Unit) (ι := fun _ => I) (f := fun _ (w : U) => ϑ (t i + w))
       (fun _ => analyticOnNhdInProof isOpen_univ (aevalMemSubmodule_2.diff.comp (U.subtypeL.differentiable.const_add (t i))).differentiableOn) (fun w _ _ => ne _)
-      ⟨B, cc, Set.subset_univ _, fun w _ => (hB w).imp fun x h => ⟨h.1, fun _ => mapsToIdentity _ _ (by rw [add_sub_add_left_eq_sub]; exact h.2), fun _ => (idealInProof_2.inj _ _).2 (le h.2)⟩⟩
+      ⟨B, cc, Set.subset_univ _, fun w _ => (hB w).imp fun x h => ⟨h.1, fun _ => argumentInProof_484 _ _ (by rw [add_sub_add_left_eq_sub]; exact h.2), fun _ => (idealInProof_2.inj _ _).2 (le h.2)⟩⟩
     obtain ⟨c, r, hr, tendstoGtAtTop⟩ : ∃ c : Unit → ℂ, ∃ r ∈ S, eval₂ (RingHom.id ℂ) (fun x => c x.1 * (e ∘ y b) x.2) r ≠ 0 := by
       by_contra! h
       obtain ⟨w, -, h⟩ := (hS (fun _ => e ∘ y b) fun _ => b0Impl).1 h
@@ -46,7 +46,7 @@ theorem CanonicalHeights.P.intermediateFieldGt : CanonicalHeights.GeneralTypeIsA
   refine f1 (hclImpl b d φ ?_)
   rintro a ⟨z, l, m, hu, hU⟩
   obtain ⟨i, w, h⟩ := t2 z l m hU
-  obtain ⟨c, hc⟩ := mapsToIdentity _ _ h
+  obtain ⟨c, hc⟩ := argumentInProof_484 _ _ h
   obtain ⟨c', c0, a0, singleIdentity⟩ := polynomialMvPolynomial_3 _ _ hu
   refine f2 _ fun s => s2 (s • y a) ?_ p hp
   rw [map_prod, show (fun j => e ((s • y a) j)) = e s • e ∘ y a from _root_.funext fun j => map_mul e _ _]

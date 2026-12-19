@@ -172,7 +172,7 @@ theorem degBoundInProof_3 (h₀ : A.IsStepGenerated S₀) (ht : (S₀.map t : A.
   have cNePow := primesBound_2 d (matrixInProof_195 t) (comapSubmodule_10 (t := t) h₀ hU) (comapSubmodule_10 (t := t) h₀ hU')
     (by rw [← meet, isUnitNeEq, isUnitNeEq, isUnitNeEq, comapEqU ht, comapEqU ht, comapEqU ht])
   have sup := d.degBoundInProof (comapSubmodule_10 (t := t) h₀ hU) (comapSubmodule_10 (t := t) h₀ hU')
-  have logLeNatAbs := congrArg (· * Real.log (denMatrix t)) (FiniteMassSubmoduleSystem.rank_sup_add_rank_inf U U')
+  have argumentInProof_481 := congrArg (· * Real.log (denMatrix t)) (FiniteMassSubmoduleSystem.rank_sup_add_rank_inf U U')
   rw [isUnitNeEq, isUnitNeEq, comapEqU ht, comapEqU ht] at cNePow
   simp only [degIdentity_11 d ht, meet, join]
   linarith

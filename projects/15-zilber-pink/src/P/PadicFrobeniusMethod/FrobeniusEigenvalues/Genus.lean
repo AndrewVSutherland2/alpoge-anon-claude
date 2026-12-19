@@ -135,7 +135,7 @@ theorem algebraMapIdentity {p N : ℕ} (hp : p.Prime) {a : U D.n p} (h : MvPolyn
     rw [smul_mul_smul_comm, ← mulIdentity_7, ← e3Impl, ← Nat.cast_pow, matrixMapInjectiveEq, K.matrixEqOne_5, smul_smul, Nat.cast_pow, ← pow_two, inv_pow,
       inv_mul_cancel₀ (pow_ne_zero _ n0), one_smul]
   let P₀ : (FlipCondition D.n ℚ)ˣ := ⟨_, _, i, mul_eq_one_comm.1 i⟩
-  have totalDegreeIffEval : MvPolynomialIsHomogeneousCondition_2 N P₀.1 := ⟨d.1, ((isUnit_iff_isUnit_det _).1 P₀.isUnit).ne_zero, P, Y', (smul_inv_smul₀ n0 _).symm,
+  have argumentInProof_518 : MvPolynomialIsHomogeneousCondition_2 N P₀.1 := ⟨d.1, ((isUnit_iff_isUnit_det _).1 P₀.isUnit).ne_zero, P, Y', (smul_inv_smul₀ n0 _).symm,
     coe_units_inv P₀ ▸ (smul_inv_smul₀ n0 _).symm⟩
   have ε : subringMonomial p (N : ℚ)⁻¹ * N = 1 := by rw [← map_natCast (subringMonomial p), ← map_mul, inv_mul_cancel₀ n0, map_one]
   have s : ∀ A : FlipCondition D.n ℚ, matrixInProof_10 p ((N : ℚ)⁻¹ • A) = subringMonomial p (N : ℚ)⁻¹ • matrixInProof_10 p A := fun A => Matrix.ext fun i j => map_mul (subringMonomial p) _ _
@@ -150,9 +150,9 @@ theorem algebraMapIdentity {p N : ℕ} (hp : p.Prime) {a : U D.n p} (h : MvPolyn
   have k : AddSubgroupCondition 1 (a⁻¹ * aLePow p P₀) := iffDualNumberOnePos.2 fun q =>
     ⟨mulPosCastMul ((congrArg (a⁻¹.1 * ·) (s _)).trans k1Impl) <| (matrixInProof_126 X).add (((dualNumber_4.1 d).2 q).2.valuationIdentity_13 (((hBoundedDegreeIdentity_2 q).valuationIdentity_13 (matrixInProof_126 X)).add (matrixInProof_126 Y))),
       mulPosCastMul ((congrArg (· * a.1) (s _)).trans (k2Impl.trans (sub_eq_add_neg _ _))) <| (matrixInProof_126 X').add ((matrixInProof_126 Y').valuationIdentity_13 (hBoundedDegreeIdentity_2 q)).existsCharZeroIsAlgClosed⟩
-  refine ⟨P₀, ⟨⟨N, totalDegreeIffEval⟩, fun l => ?_⟩, k⟩
+  refine ⟨P₀, ⟨⟨N, argumentInProof_518⟩, fun l => ?_⟩, k⟩
   by_cases e : l.1.1 = p
-  · exact ⟨1, _, fun x => by simp, (castHomMemPadicInt totalDegreeIffEval l (e ▸ c)).1, (castHomMemPadicInt totalDegreeIffEval l (e ▸ c)).2, (one_mul _).symm⟩
+  · exact ⟨1, _, fun x => by simp, (castHomMemPadicInt argumentInProof_518 l (e ▸ c)).1, (castHomMemPadicInt argumentInProof_518 l (e ▸ c)).2, (one_mul _).symm⟩
   · let f := Pi.evalRingHom (fun q : primesSubringMonomial p => ℚ_[q.1.1]) ⟨l.1, e⟩
     exact ⟨evalGtIdentity f a, evalGtIdentity f (a⁻¹ * aLePow p P₀), mapMatrixInProof f h, (iffDualNumberOnePos.1 k ⟨l.1, e⟩).1, (iffDualNumberOnePos.1 k ⟨l.1, e⟩).2, by
       rw [← map_mul, mul_inv_cancel_left]; rfl⟩

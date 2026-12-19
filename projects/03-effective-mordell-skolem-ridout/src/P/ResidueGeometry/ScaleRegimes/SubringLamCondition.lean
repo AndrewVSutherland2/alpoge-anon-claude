@@ -81,11 +81,11 @@ theorem lamToNNReal (hp : 7 ≤ p) {j : ℕ} (hj : j < n) {r : (MixedSampleSpace
     (((T.eqvReflSubmoduleMatrix j hj.le).isCentered _ hIndepIffIdentity_4).smul _)
   have move := (distBound_92 hp (hE.1.evalEqZero hi.2.1) (y := fun v => x v ⊞₂ y v)
     (fun v => submoduleMatrixGt ((fx v).mono (submoduleInjective _ _)) ((hy v).mono (submoduleInjective_2 _ _))) (toNNRealSubmodule_3 η lam) σ).trans hδ
-  have isOpenMemTarget := distLeLamSubmodule hE hi (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) fx 6) (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) hy 6) (toNNRealSubmodule_3 η lam) nu (aevalEqZero_78 ▸ resInProof_6)
-  rw [← add Z y hi hy, aevalEqZero_78] at isOpenMemTarget
+  have argumentInProof_479 := distLeLamSubmodule hE hi (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) fx 6) (injectiveAlgebraicClosure (injectiveGtAlgebraicClosure hp) hy 6) (toNNRealSubmodule_3 η lam) nu (aevalEqZero_78 ▸ resInProof_6)
+  rw [← add Z y hi hy, aevalEqZero_78] at argumentInProof_479
   set w := isDenseSubmodule (toNNRealSubmodule_3 η lam) fun v => x v ⊞₂ y v
   have valuationIff_2 : dist w (Φ ⊞₂ spanUniv_3) ≤ √(2 * (∑ v, radius (x v) + toNNRealSubmodule_3 η lam * √(H (pairVariables E₁ E₂))) * radius (polynomialIff spanUniv_3)) := by
-    refine Real.le_sqrt_of_sq_le (isOpenMemTarget.trans ?_)
+    refine Real.le_sqrt_of_sq_le (argumentInProof_479.trans ?_)
     gcongr
     exacts [valueNonneg _, sumBound_9 p (injectiveGtAlgebraicClosure hp) x 6]
   have triImpl := dist_triangle4 (σ • (Φ ⊞₂ spanUniv_3)) (σ • w) w (Φ ⊞₂ spanUniv_3)

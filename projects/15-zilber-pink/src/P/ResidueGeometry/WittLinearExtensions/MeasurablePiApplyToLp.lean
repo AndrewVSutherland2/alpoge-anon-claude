@@ -28,14 +28,14 @@ theorem torInProof_5 {p D : ℕ} (hp : p ≠ 0) {N₁ N₂ : OppositeFiltrationP
     show C.subMembership _ = C.subMembership _ ⊞₂ C.subMembership _
     rw [← C.subMembershipIdentity]
     exact congrArg C.subMembership eL
-  have totalDegreeIffEval : (subMembershipMem (H₁.add H₂)).down = N₁.down ⊞₂ N₂.down := by
+  have argumentInProof_518 : (subMembershipMem (H₁.add H₂)).down = N₁.down ⊞₂ N₂.down := by
     rw [← e₁, ← e₂]
     show C.subMembership _ = C.subMembership _ ⊞₂ C.subMembership _
     rw [← C.subMembershipIdentity, ← neg_add]
     exact congrArg (fun f => C.subMembership (-f)) eL
   have comapBound : (subMembershipMem (H₁.add H₂)).PairingsCancelOnSteps y := by
     show L2Filtration.PairingsCancelOnSteps _ _ y
-    rw [up, totalDegreeIffEval]
+    rw [up, argumentInProof_518]
     exact hk
   have F₀ : (subMembershipMem (H₁.add H₂)).TorCondition p D 0 y := OppositeFiltrationPair.TorCondition.zeroDivStab comapBound
   have F₁ : (subMembershipMem H₁).TorCondition p D c y := e₁ ▸ hF
@@ -54,9 +54,9 @@ theorem torInProof_5 {p D : ℕ} (hp : p ≠ 0) {N₁ N₂ : OppositeFiltrationP
     simp
   have fix : subgroupSub ((subMembershipMem (H₁.add H₂)).tor p D t) • y = y :=
     subgroupSubEqX fun a => by rw [OppositeFiltrationPair.torEqPow]; exact OppositeFiltrationPair.stabInProof (comapBound a) _
-  have isOpenMemTarget := torInProof H₁ H₂ hp F₁ F₂ t
-  rw [fix, e₁, e₂, map_mul, mul_smul] at isOpenMemTarget
-  have := isOpenMemTarget.symm.smul (subgroupSub (N₁.tor p D t))⁻¹
+  have argumentInProof_479 := torInProof H₁ H₂ hp F₁ F₂ t
+  rw [fix, e₁, e₂, map_mul, mul_smul] at argumentInProof_479
+  have := argumentInProof_479.symm.smul (subgroupSub (N₁.tor p D t))⁻¹
   rw [inv_smul_smul, ← map_inv, ← map_inv] at this
   exact this.symm
 

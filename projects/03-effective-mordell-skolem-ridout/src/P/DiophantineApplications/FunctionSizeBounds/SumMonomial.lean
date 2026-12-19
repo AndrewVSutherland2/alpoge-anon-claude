@@ -364,15 +364,15 @@ lemma leRflMono_2 (hG : IsGrowthFunction G) {X : F[X][X]} {g k k' : ℕ} {H : �
 lemma leRflIterateSuccApply (hG : IsGrowthFunction G) {X : F[X][X]} {g k j : ℕ} {H : ℝ} (hH : 0 ≤ H)
     (hkj : k < j) (hX : SizePolyCentreClassesData X (G^[j] g) (G^[j] g * (1 + G^[k] g * (1 + H)))) :
     SizePolyCentreClassesData X (G^[j + 1] g) (G^[j + 1] g * (1 + H)) := by
-  have fromBlocksIdentity := iterateSuccPos G hG
-  have hj : G^[j] g ≤ G^[j + 1] g := fromBlocksIdentity.2.2.2.1 j (j + 1) g g (by omega) le_rfl
+  have argumentInProof_473 := iterateSuccPos G hG
+  have hj : G^[j] g ≤ G^[j + 1] g := argumentInProof_473.2.2.2.1 j (j + 1) g g (by omega) le_rfl
   have hk : G^[k] g + 1 ≤ G^[j] g := by
-    have h1 : G^[k] g < G (G^[k] g) := fromBlocksIdentity.1 _
+    have h1 : G^[k] g < G (G^[k] g) := argumentInProof_473.1 _
     have h2 : G (G^[k] g) ≤ G^[j] g := by
       rw [← Function.iterate_succ_apply' G k g]
-      exact fromBlocksIdentity.2.2.2.1 (k + 1) j g g hkj le_rfl
+      exact argumentInProof_473.2.2.2.1 (k + 1) j g g hkj le_rfl
     omega
-  have hsq : G^[j] g * G^[j] g ≤ G^[j + 1] g := (fromBlocksIdentity.2.2.2.2.1 j g _ _ le_rfl le_rfl).2.1
+  have hsq : G^[j] g * G^[j] g ≤ G^[j + 1] g := (argumentInProof_473.2.2.2.2.1 j g _ _ le_rfl le_rfl).2.1
   refine hX.mono hj ?_
   have hValueEqZero_15 : (G^[k] g : ℝ) + 1 ≤ G^[j] g := by exact_mod_cast hk
   have hPowIdentity_327 : (G^[j] g : ℝ) * G^[j] g ≤ G^[j + 1] g := by exact_mod_cast hsq

@@ -55,7 +55,7 @@ theorem continuousOnGt_2 (i) : ContinuousOn (fun p => intermediateFieldIdentity 
     continuousOn_fst fun _ t => t.1) (((x.differentiableMulVecLin _).2.1 _ (b.differentiableAtGtTop i.2).1).1.comp continuousOn_snd fun _ t => t.2)
 end
 
-theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModSpanIdentityDerivation) (l1 : LieMinpolyIdentityCondition) (fderivGt : InfinitePlaceModelCondition) (al : MatrixOptCondition) (commuteRefl : ValuationConditionClosureCondition) (mapDomainEqDegree : MeasurableSpaceMeasureCondition) : InfinitePlaceSubfieldCondition := by
+theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModSpanIdentityDerivation) (l1 : LieMinpolyIdentityCondition) (fderivGt : InfinitePlaceModelCondition) (al : MatrixOptCondition) (commuteRefl : ValuationConditionClosureCondition) (argumentInProof_483 : MeasurableSpaceMeasureCondition) : InfinitePlaceSubfieldCondition := by
   refine fun g => OptimalSubvarieties.PrimesPminLogPminData.mono (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.extInProof_13 g) (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.extInProof_13 (g + g)) (OptimalSubvarieties.PrimesPminLogPminData.depGt (a.b.conjInProof_8 (g + g))
     (OptimalSubvarieties.PrimesPminLogPminData.depGt (al (g + g)) (fderivGt (g + g)))))) ?_
   rintro M m0 ⟨⟨c, 𝒮, hg⟩, ⟨c₂, fderivGtValuationBound, hg₂⟩, mu, al, fderivGt⟩ maxLeMaxRightMap r 𝔲 subInProof_188 𝒟 onBaseInProof B B' E₂ e₂ 𝔥 G κ κ' _ _ θ θ' 𝒯 finiteSet K p₂ b b' le cm valuationBound_23 hLowIff
@@ -63,7 +63,7 @@ theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
   have maxInProof_2 : ∀ p, p ∈ W ↔ (p.1 ∈ B.X r ∧ p.2 ∈ B'.X r) ∧ ∃ z ∈ fixedFieldMemIcc M {p.1}, ∃ z' ∈ fixedFieldMemIcc M {p.2}, KeepKeepData B B' e₂ 𝔥 G z z' :=
     fun p => hW ▸ Iff.rfl
   have toSubringMembership : W ⊆ B.X r ×ˢ B'.X r := fun p h => ((maxInProof_2 p).1 h).1
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c 𝒮 hg
+  have argumentInProof_510 := a.b.extInProof_2 g r M c 𝒮 hg
   have andInProof_2 := a.b.extInProof_2 _ (r + r) M c₂ fderivGtValuationBound hg₂
   obtain ⟨π₁, π₂, hπ, injectiveIdentity⟩ := (a.b.hB1 g r).2 g r M
   obtain ⟨B₂, e, valuationLtOne_3⟩ : ∃ (B₂ : SubmoduleFinAttributeCandData (g + g)) (e : Fin B.D.n ⊕ Fin B'.D.n ≃ Fin B₂.D.n), SubgroupZModCondition_2 e :=
@@ -71,9 +71,9 @@ theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
     let ⟨S, ρ, π, s⟩ := y.spanIdentity_13 (g + g)
     let ⟨E, f, q⟩ := y.pd S D
     ⟨⟨D, S, E, ρ, π, f, s, q⟩, e, valuationLtOne_3⟩
-  obtain ⟨-, _, mapDomainEqDegree⟩ := mapDomainEqDegree g r B B' B₂ e E₂ e₂ valuationLtOne_3 p₂
-  obtain ⟨U, -, mapDomainEqDegree⟩ := mapDomainEqDegree G
-  replace mapDomainEqDegree := mapDomainEqDegree 𝔥
+  obtain ⟨-, _, argumentInProof_483⟩ := argumentInProof_483 g r B B' B₂ e E₂ e₂ valuationLtOne_3 p₂
+  obtain ⟨U, -, argumentInProof_483⟩ := argumentInProof_483 G
+  replace argumentInProof_483 := argumentInProof_483 𝔥
   let J : B.P r × B'.P r → B₂.P (r + r) := fun p => (boundedDegreeMembership p.1.1 p.2.1, degreeOfEqMinpoly e p.1.2 p.2.2)
   have idealMvPowerSeries_5 : ∀ p, J p ∈ B₂.X (r + r) ↔ p ∈ B.X r ×ˢ B'.X r := fun p =>
     (and_congr ((a.l.lieCondition g r g r).1 _ _).1 (valuationLtOne_3.2.1 _ _)).trans and_and_and_comm
@@ -81,7 +81,7 @@ theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
   have sp : ∀ Z, IntegralIdentityLogCondition (B := B₂) (𝔥, U) Z → ∃ p ∈ W, Z = J p ∧ KeepKeepData B B' e₂ 𝔥 G p.1 p.2 := fun ⟨Z, w⟩ h => by
     obtain ⟨T, T', rfl, -⟩ := hLowIff Z h.1
     obtain ⟨w, w', rfl⟩ := uEqElimBound e w
-    have t := (mapDomainEqDegree (T, w) (T', w')).1 h
+    have t := (argumentInProof_483 (T, w) (T', w')).1 h
     exact ⟨((T, w), (T', w')), (maxInProof_2 _).2 ⟨(idealMvPowerSeries_5 ((T, w), (T', w'))).1 ⟨h.1.1, ((B₂.prodIdentity_2.2.1 _ _).1 h.2.1).2⟩,
       _, ⟨1, one_mem _, 1, one_mem _, _, rfl, Prod.ext (OptimalSubvarieties.arithmeticActionEqEval _).symm (TorCondition.arithmeticActionEqEval _).symm⟩,
       _, ⟨1, one_mem _, 1, one_mem _, _, rfl, Prod.ext (OptimalSubvarieties.arithmeticActionEqEval _).symm (TorCondition.arithmeticActionEqEval _).symm⟩, t⟩, rfl, t⟩
@@ -89,14 +89,14 @@ theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
     funext (hπ _ h.1.1 _ h.2.1)
   have s1 := fun u k => injectiveIdentity k (none, u) (.inr rfl)
   have s2 := fun u k => (injectiveIdentity (none, u) k (.inl rfl)).imp fun _ => And.symm
-  have n1 := fun p (h : p ∈ B.X r ×ˢ B'.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe submoduleInProof_8 h.1.1
-  have n2Impl := fun p (h : p ∈ B.X r ×ˢ B'.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe submoduleInProof_8 h.2.1
+  have n1 := fun p (h : p ∈ B.X r ×ˢ B'.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe argumentInProof_510 h.1.1
+  have n2Impl := fun p (h : p ∈ B.X r ×ˢ B'.X r) => OptimalSubvarieties.C.finsuppSupportedIUnionNe argumentInProof_510 h.2.1
   have toNNRealSubmodule := fun p (h : p ∈ B.X r ×ˢ B'.X r) => valueNeZero_49 (b.model.ne _ h.1.2) (b'.model.ne _ h.2.2)
   have cl : ClosedImpl (B.X r ×ˢ B'.X r) (isHomogeneousIdentity fun p => evalEqSuccAbove (intermediateFieldIdentity 𝒟.θ θ p.1) (intermediateFieldIdentity onBaseInProof.θ θ' p.2)) W := by
     obtain rfl | ⟨p₀, h₀⟩ := W.eq_empty_or_nonempty
     · exact closedIffMvPolynomial.2 ⟨toSubringMembership, fun _ _ _ => ⟨0, 1, MvPolynomial.isHomogeneous_one _ _, nofun, by simp⟩⟩
     obtain ⟨-, z₀, -, valuationBound_151, -, t₀⟩ := (maxInProof_2 _).1 h₀
-    obtain ⟨o, w⟩ := ad _ ((mapDomainEqDegree _ _).2 t₀)
+    obtain ⟨o, w⟩ := ad _ ((argumentInProof_483 _ _).2 t₀)
     obtain ⟨andInProof⟩ := mu (r + r) ⊥ fun S h => (Submodule.mem_bot ℚ).1 h ▸ isSymm_zero
     obtain ⟨n, Θ, hBaseInProof_4, b₂⟩ := x.base B₂.D M m0 maxLeMaxRightMap
     have c0 := ((((fderivGt _ _ andInProof maxLeMaxRightMap B₂ _ Θ hBaseInProof_4 b₂).2.1 ⊤).1 _).1 (al _ _ andInProof maxLeMaxRightMap B₂ _ Θ hBaseInProof_4 b₂ _ _ o (LieSubalgebra.lieSpan_le.2 (by
@@ -128,10 +128,10 @@ theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
       have m : (z, z') ∈ B.X r ×ˢ B'.X r := ⟨(zMembership_16 a x 𝒟 b h.1 u).1, (zMembership_16 a x onBaseInProof b' h.2 u').1⟩
       obtain ⟨γ, u, δ, v, _, rfl, rfl⟩ := u
       obtain ⟨γ', u', δ', v', _, rfl, rfl⟩ := u'
-      obtain ⟨s, s0, q⟩ := invNeZeroSmulSmul (mulNeZeroMulMulMulCommMap (((submoduleInProof_8.mem γ).1 u).2 _ h.1.1) (((submoduleInProof_8.mem γ').1 u').2 _ h.2.1))
+      obtain ⟨s, s0, q⟩ := invNeZeroSmulSmul (mulNeZeroMulMulMulCommMap (((argumentInProof_510.mem γ).1 u).2 _ h.1.1) (((argumentInProof_510.mem γ').1 u').2 _ h.2.1))
       obtain ⟨β, k, k'⟩ := andInProof_2.sep _ ((idealMvPowerSeries_5 _).2 m).1 _ ((idealMvPowerSeries_5 p).2 h).1 (by
         rw [subringInProof_20 _ m, subringInProof_20 p h]; exact ⟨s, s0, funext fun i => congrFun q (_, _)⟩)
-      refine ⟨β, k, _, inv_mem ((subMembershipIff_2 valuationLtOne_3 x.lv maxLeMaxRightMap _).2 ⟨δ, v, δ', v', rfl⟩), _, (w _).2 ((mapDomainEqDegree _ _).2 t), Prod.ext k' ?_⟩
+      refine ⟨β, k, _, inv_mem ((subMembershipIff_2 valuationLtOne_3 x.lv maxLeMaxRightMap _).2 ⟨δ, v, δ', v', rfl⟩), _, (w _).2 ((argumentInProof_483 _ _).2 t), Prod.ext k' ?_⟩
       change elimBound_2 e _ _ = arithmeticAction _ (elimBound_2 e (arithmeticAction δ _) (arithmeticAction δ' _))
       rw [← arithmeticActionEqElimBound, ← TorCondition.arithmeticActionIdentity, inv_mul_cancel, TorCondition.arithmeticActionEqEval]
     · rintro ⟨β, k, δ, v, Z, t, q⟩
@@ -139,10 +139,10 @@ theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
       have m := toSubringMembership m
       have pa := invNeZeroSmulSmul (((andInProof_2.mem β).1 k).2 _ ((idealMvPowerSeries_5 z).2 m).1)
       rw [← show (J p).1 = SiegelModularVarieties.arithmeticActionImpl β.1 (J z).1 from congrArg Prod.fst q, subringInProof_20 p h, subringInProof_20 z m] at pa
-      obtain ⟨u, hu⟩ := (submoduleInProof_8.off _ h.1.1).2 none
-      obtain ⟨u', hu'⟩ := (submoduleInProof_8.off _ h.2.1).2 none
-      obtain ⟨γ, i, j⟩ := submoduleInProof_8.sep _ h.1.1 _ m.1.1 (injectiveIdentitySmulApply (s1 u') hu' pa (n1 p h))
-      obtain ⟨γ', i', j'⟩ := submoduleInProof_8.sep _ h.2.1 _ m.2.1 (injectiveIdentitySmulApply (b' := co M z.1.1) (s2 u) hu (by simpa only [mul_comm] using pa) (n2Impl p h))
+      obtain ⟨u, hu⟩ := (argumentInProof_510.off _ h.1.1).2 none
+      obtain ⟨u', hu'⟩ := (argumentInProof_510.off _ h.2.1).2 none
+      obtain ⟨γ, i, j⟩ := argumentInProof_510.sep _ h.1.1 _ m.1.1 (injectiveIdentitySmulApply (s1 u') hu' pa (n1 p h))
+      obtain ⟨γ', i', j'⟩ := argumentInProof_510.sep _ h.2.1 _ m.2.1 (injectiveIdentitySmulApply (b' := co M z.1.1) (s2 u) hu (by simpa only [mul_comm] using pa) (n2Impl p h))
       obtain ⟨α, f, α', f', d⟩ := (subMembershipIff_2 valuationLtOne_3 x.lv maxLeMaxRightMap _).1 (inv_mem v)
       have d2 : elimBound_2 e z.1.2 z.2.2 = elimBound_2 e (arithmeticAction α p.1.2) (arithmeticAction α' p.2.2) := by
         rw [← arithmeticActionEqElimBound, ← d, show elimBound_2 e p.1.2 p.2.2 = arithmeticAction δ (J z).2 from congrArg Prod.snd q, ← TorCondition.arithmeticActionIdentity, inv_mul_cancel,
@@ -171,14 +171,14 @@ theorem monoDepGt_5 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonical
       (z, z') (show (z, z') ∈ B.X r ×ˢ B'.X r from ⟨m1, prodEqMul⟩)).mono fun _ h => toSubringMembership h.1).mem_closure_image ?_)
   rw [← πJ (z, z')]
   refine map_mem_closure (f := π) (((continuous_fst.matrix_submatrix _ _).prodMk (by fun_prop)).prodMk
-    ((continuous_fst.matrix_submatrix _ _).prodMk (by fun_prop))) (commuteRefl _ _ B₂ M c₂ fderivGtValuationBound hg₂ _ _ ((mapDomainEqDegree _ _).2 t)) fun Z h => ?_
-  obtain ⟨w, i, rfl, -⟩ := sp Z (((ad _ ((mapDomainEqDegree _ _).2 t)).2 Z).1 h.1)
+    ((continuous_fst.matrix_submatrix _ _).prodMk (by fun_prop))) (commuteRefl _ _ B₂ M c₂ fderivGtValuationBound hg₂ _ _ ((argumentInProof_483 _ _).2 t)) fun Z h => ?_
+  obtain ⟨w, i, rfl, -⟩ := sp Z (((ad _ ((argumentInProof_483 _ _).2 t)).2 Z).1 h.1)
   have j := toSubringMembership i
   obtain ⟨c1, c2⟩ := (ShimuraDatumOperations.iffForallAndAndAndAndComm valuationLtOne_3).1 h.2.2
   have q := fun i j => le (h.2.1 i j)
   rw [subringInProof_20 w j] at q
-  obtain ⟨v, hvImpl⟩ := (submoduleInProof_8.off _ j.1.1).2 none
-  obtain ⟨v', hv'⟩ := (submoduleInProof_8.off _ j.2.1).2 none
+  obtain ⟨v, hvImpl⟩ := (argumentInProof_510.off _ j.1.1).2 none
+  obtain ⟨v', hv'⟩ := (argumentInProof_510.off _ j.2.1).2 none
   rw [πJ]
   exact ⟨i, kMembership_6 (kMembership_6 (fun _ _ => OptimalSubvarieties.C.kMembership_5 hN (n1 w j) (kMembership_12 (s1 v') hv' q) _ _) (cm _ c1))
     (kMembership_6 (fun _ _ => OptimalSubvarieties.C.kMembership_5 hN' (n2Impl w j) (kMembership_12 (s2 v) hvImpl (by simpa only [mul_comm] using q)) _ _) (valuationBound_23 _ c2))⟩

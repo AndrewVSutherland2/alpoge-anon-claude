@@ -381,7 +381,7 @@ theorem existsLieIdeal {ε : FlipCondition D.n ℂ} (h : SubgroupCondition D ε)
   have infinitePlaceInProof_42 : ∀ v, f v ∈ lieIdeal_3 _ hW := fun v => by
     rw [lieIdealIff, stepSub, LinearEquiv.symm_apply_apply]
     exact ⟨_, rfl⟩
-  have rangeIdentity_3 : ∀ v, f (f v) = f v := fun v => by
+  have argumentInProof_500 : ∀ v, f (f v) = f v := fun v => by
     rw [stepSub, stepSub, LinearEquiv.symm_apply_apply, mulVec_mulVec, hidImpl]
   have fix : ∀ v ∈ lieIdeal_3 _ hW, f v = v := by
     intro v hvImpl
@@ -407,7 +407,7 @@ theorem existsLieIdeal {ε : FlipCondition D.n ℂ} (h : SubgroupCondition D ε)
         rw [disjoint_iff.1 (IsAtom.disjoint_of_ne hK hI hKI)] at m
         rw [(LieSubmodule.mem_bot _).1 m, map_zero]
       have h2 : ⁅f x, z - f z⁆ = 0 := by
-        rw [← modelInProof_50, fb, map_sub, rangeIdentity_3, sub_self, lie_zero]
+        rw [← modelInProof_50, fb, map_sub, argumentInProof_500, sub_self, lie_zero]
       rw [h1, h2, add_zero]
   apply aEqB_144
   intro x

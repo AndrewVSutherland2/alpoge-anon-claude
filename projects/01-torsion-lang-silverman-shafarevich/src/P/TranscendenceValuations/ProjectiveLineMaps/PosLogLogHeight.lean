@@ -144,7 +144,7 @@ theorem finitePlacePosIffMap : colIdentityMemValuationSubring → NumberFieldFin
     simp only [a]
     rw [div_add_one hl.ne', div_le_div_iff_of_pos_right hl]
     linarith
-  have isOpenMemTarget : (I.filter fun i => |a i| ≤ M).card ≤ ν * (2 * M + 1) := by
+  have argumentInProof_479 : (I.filter fun i => |a i| ≤ M).card ≤ ν * (2 * M + 1) := by
     refine (card_le_mul_card_image_of_maps_to (f := fun i => ⌊a i⌋) (t := Icc (-M : ℤ) M) (fun i hi => ?_) ν
       fun b _ => ?_).trans (le_of_eq ?_)
     · obtain ⟨h₁, h₂⟩ := abs_le.1 (mem_filter.1 hi).2
@@ -170,7 +170,7 @@ theorem finitePlacePosIffMap : colIdentityMemValuationSubring → NumberFieldFin
     linarith
   have sp : (I.card : ℝ) = (I.filter fun i => |a i| ≤ M).card + (I.filter fun i => ¬ |a i| ≤ M).card := by
     exact_mod_cast (card_filter_add_card_filter_not (s := I) fun i => |a i| ≤ M).symm
-  have valuationIff_2 : ((I.filter fun i => |a i| ≤ M).card : ℝ) ≤ ν * (2 * M + 1) := by exact_mod_cast isOpenMemTarget
+  have valuationIff_2 : ((I.filter fun i => |a i| ≤ M).card : ℝ) ≤ ν * (2 * M + 1) := by exact_mod_cast argumentInProof_479
   rw [sp]
   nlinarith
 

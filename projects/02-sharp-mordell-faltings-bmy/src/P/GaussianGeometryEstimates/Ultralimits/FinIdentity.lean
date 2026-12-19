@@ -16,11 +16,11 @@ variable {R : UltrafilterFilterAtTopUniformOnData} (W : ConeActMulActionDepthDat
 theorem Top.logHeightLeFinrank_3 {W : ConeActMulActionDepthData R} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hd : 𝔭.depth R = 1) {w Θ : W.X} (hw : W.Top 𝔭 w)
     (hD : W.D Θ = 0) (hi : 0 ≤ matrixInProof w Θ) (x : W.X) : W.limUnderAtTop 𝔭 x (W.ν 𝔭 (w ⊞ Θ)) ≤ W.D x + matrixInProof x Θ := by
   have upper : ∀ y, W.limUnderAtTop 𝔭 y (W.ν 𝔭 (w ⊞ Θ)) - W.D y ≤ idealEqLog y * idealEqLog Θ := fun y => by
-    have isOpenMemTarget : dist (W.ν 𝔭 (w ⊞ Θ)) (W.ν 𝔭 w) ≤ idealEqLog Θ := by
+    have argumentInProof_479 : dist (W.ν 𝔭 (w ⊞ Θ)) (W.ν 𝔭 w) ≤ idealEqLog Θ := by
       rw [dist_comm]
       exact (W.hDistBound 𝔭 _ _ hWeightedHomogeneousComponent).trans (MetricSpaceZeroMulActionCombClass.distBound_71 w Θ)
     linarith [W.lamLeDist hWeightedHomogeneousComponent y (W.ν 𝔭 (w ⊞ Θ)) (W.ν 𝔭 w), hw y,
-      mul_le_mul_of_nonneg_left isOpenMemTarget (dist_nonneg : 0 ≤ idealEqLog y)]
+      mul_le_mul_of_nonneg_left argumentInProof_479 (dist_nonneg : 0 ≤ idealEqLog y)]
   have lower : idealEqLog Θ ^ 2 ≤ W.limUnderAtTop 𝔭 Θ (W.ν 𝔭 (w ⊞ Θ)) := by
     linarith [MetricSpaceZeroMulActionCombClass.powEqFinrank Θ, MetricSpaceZeroMulActionCombClass.hMatrixBound_8 Θ w Θ, W.matrixBound_9 𝔭 Θ (w ⊞ Θ) hWeightedHomogeneousComponent, MetricSpaceZeroMulActionCombClass.matrixIdentity w Θ]
   refine AsymptoticsMeasureRealNonnegTheory.xLeY_5 (idealEqLog x ^ 2 / 2) fun ς pos _ => ?_
@@ -86,14 +86,14 @@ theorem topInProof_21 (hn : 0 < R.n) (hWeightedHomogeneousComponent : 𝔭.Subri
   intro x
   have height := W.matrixIdentity_245 hn h o (fun α => (ht α).2) (w := elimInProof_19 o t) fun α j hj => by simp [elimInProof_19, elimInProof_7, hj.ne']
   set w := W.K Z (elimInProof_19 o t) with hw
-  have polynomialMvPolynomial_2 : ∀ ς : ℝ≥0, W.D w + W.D (ς • x) - W.D (w ⊞ ς • x) ≤ ς * (W.D x - matrixInProof x w) := fun ς => by
+  have argumentInProof_496 : ∀ ς : ℝ≥0, W.D w + W.D (ς • x) - W.D (w ⊞ ς • x) ≤ ς * (W.D x - matrixInProof x w) := fun ς => by
     have low := W.distNonnegLeOfForallPosLeAddLe h o (fun α => ⟨(ht α).1, (ht α).2.le⟩) (w ⊞ ς • x)
     have add := MetricSpaceZeroMulActionCombClass.hMatrixBound_8 w w (ς • x)
     rw [MetricSpaceZeroMulActionCombClass.matrixIdentity_90, MetricSpaceZeroMulActionCombClass.matrixIdentity w x, MetricSpaceZeroMulActionCombClass.matrixIdentity w (w ⊞ ς • x)] at add
     rw [W.natAbsEqMul_2, height]
     linarith
   have bound := W.toConeActMulActionDepthData.depthLeD (fun _ : Unit => 𝔭) (fun _ => hWeightedHomogeneousComponent) Subsingleton.pairwise w x _
-    (Eventually.of_forall polynomialMvPolynomial_2) fun _ => 1
+    (Eventually.of_forall argumentInProof_496) fun _ => 1
   rw [Fintype.sum_unique, one_smul, hd, one_mul, ConeActMulActionDepthData.contDiffAtEqFderiv, MetricSpaceZeroMulActionCombClass.matrixIdentity w x] at bound
   linarith
 
@@ -127,7 +127,7 @@ private theorem distLeAdd_43 (hn : 0 < R.n) {u : ℕ → ℕ} (hu : (valuationSu
       _ ≤ R.scaledUltralimit z := htzImpl
   have step := W.distLeMul_78 hn hu pos o hZImpl depth hY hi hb
   rw [valuationSubringInProof.finInf, one_pow, one_smul] at step
-  have isOpenMemTarget : ∀ {X}, R.MeasureUniformOnCondition X z → dist (W.ν (.inf u) (r • W.toConeActMulActionDepthData.elimInProof_26 o t X))
+  have argumentInProof_479 : ∀ {X}, R.MeasureUniformOnCondition X z → dist (W.ν (.inf u) (r • W.toConeActMulActionDepthData.elimInProof_26 o t X))
       (W.ν (.inf u) (W.toConeActMulActionDepthData.elimInProof_26 o ρ X)) ≤ 3 * √W.toConeActMulActionDepthData.z2Impl := fun {X} hX => by
     refine (W.hDistBound _ _ _ hu).trans ?_
     rw [← W.toConeActMulActionDepthData.mulIdentity_332 hX, ← mul_one (r * t), ← mul_one (ρ : ℝ≥0), W.toConeActMulActionDepthData.mulIdentity_332 hX,
@@ -138,7 +138,7 @@ private theorem distLeAdd_43 (hn : 0 < R.n) {u : ℕ → ℕ} (hu : (valuationSu
     (W.ν (.inf u) (r • W.toConeActMulActionDepthData.elimInProof_26 o t Z)) (W.ν (.inf u) (W.toConeActMulActionDepthData.elimInProof_26 o ρ (Z + Y)))
     (W.ν (.inf u) (W.toConeActMulActionDepthData.elimInProof_26 o ρ Z))
   rw [dist_comm] at step
-  linarith [isOpenMemTarget hZImpl, isOpenMemTarget hZ']
+  linarith [argumentInProof_479 hZImpl, argumentInProof_479 hZ']
 
 theorem infIdentity_2 (hn : 0 < R.n) (hs : W.toConeActMulActionDepthData.UltrafilterTendstoAtTopRepData) {u : ℕ → ℕ} (hu : (valuationSubringInProof.inf u).SubringLamCondition R)
     (hd : (valuationSubringInProof.inf u).depth R = 1) (o : Fin R.n) {Z Y : IntVariableSeq} {z} (hZImpl : R.MeasureUniformOnCondition Z z) {t : ℝ≥0} (ht : 0 < t)
@@ -165,11 +165,11 @@ theorem infIdentity_2 (hn : 0 < R.n) (hs : W.toConeActMulActionDepthData.Ultrafi
   have largeImpl : 2 ≤ r * t := by
     rw [hr, div_mul_eq_mul_div, mul_div_mul_right _ _ ht.ne', le_div_iff₀ pos]
     exact mul_le_of_le_one_right zero_le_two le
-  have isOpenMemTarget := W.distLeAdd_43 hn hvImpl inv o hZImpl hZ' htzImpl largeImpl hY hi hb
+  have argumentInProof_479 := W.distLeAdd_43 hn hvImpl inv o hZImpl hZ' htzImpl largeImpl hY hi hb
   have evalBoundInProof := W.toConeActMulActionDepthData.lamLeDist hvImpl x (W.ν _ (r • x)) (W.ν _ (r • W.toConeActMulActionDepthData.elimInProof_26 o t Z))
   rw [W.toConeActMulActionDepthData.powIdentity_77 hvImpl] at evalBoundInProof
   have low : r * idealEqLog x ^ 2 - idealEqLog x * C ≤ W.limUnderAtTop _ x (W.ν (.inf v) (r • W.toConeActMulActionDepthData.elimInProof_26 o t Z)) := by
-    linarith [mul_le_mul_of_nonneg_left isOpenMemTarget (dist_nonneg : 0 ≤ idealEqLog x)]
+    linarith [mul_le_mul_of_nonneg_left argumentInProof_479 (dist_nonneg : 0 ≤ idealEqLog x)]
   have scale := hs v u r 1 x (W.toConeActMulActionDepthData.elimInProof_26 o t Z) hvImpl hu (by rw [inv, hd, mul_one, NNReal.coe_one])
   have optionEquivLeftNeAeval := mul_le_mul_of_nonneg_left low (hvImpl.2.2 v rfl).le
   rw [scale, hd, one_mul, one_smul, mul_sub, ← mul_assoc, mul_comm _ (r : ℝ), inv, natDegreeBound] at optionEquivLeftNeAeval

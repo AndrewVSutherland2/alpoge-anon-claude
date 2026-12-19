@@ -121,7 +121,7 @@ theorem coreInProof_39 : ProjectiveVarietiesCondition_4 → SmoothHypersurfacesC
     have := ap (τ b)
     rw [z] at this
     simpa [hδ] using this.symm
-  obtain ⟨q, A', ε, D, z, lc, evalEqFderiv⟩ := natDegreeEqQ k E p τ hIdealIdentity_97 fg tb f₇
+  obtain ⟨q, A', ε, D, z, lc, argumentInProof_463⟩ := natDegreeEqQ k E p τ hIdealIdentity_97 fg tb f₇
   have ex : ∀ (D : Derivation k E E) x, D x = ∑ a, D (τ a) * δ a x := fun D x =>
     (((uniformPointsSucc k E).2.2 E).2 p τ δ tb hδ D x).trans (Finset.sum_congr rfl fun a _ => mul_comm _ _)
   choose g hg using fun ν => (lc ν).1.1
@@ -132,8 +132,8 @@ theorem coreInProof_39 : ProjectiveVarietiesCondition_4 → SmoothHypersurfacesC
     ((((((((Set.finite_iUnion fun ν => (g ν).finite_toSet).union (Set.finite_range _)).union (Set.finite_range _)).union
       (Set.finite_range _)).union F.coeffs.finite_toSet).union (Set.finite_range _)).union (Set.finite_range _)).union hCoeffIdentity_104)
   simp only [Set.union_subset_iff, Set.range_subset_iff, Set.iUnion_subset_iff] at hT
-  obtain ⟨⟨⟨⟨⟨⟨⟨t1, t2⟩, t3Impl⟩, univPiFinset⟩, ltOfLeOfNeSubAddCancel⟩, powBoundInProof_10⟩, submoduleIffSubalgebra⟩, t8⟩ := hT
-  obtain ⟨F', iooCarrier⟩ := (mem_range_map_iff_coeffs_subset (f := (A.val : A →+* E)) (x := F)).2 fun x hx => ⟨⟨x, ltOfLeOfNeSubAddCancel hx⟩, rfl⟩
+  obtain ⟨⟨⟨⟨⟨⟨⟨t1, t2⟩, t3Impl⟩, univPiFinset⟩, argumentInProof_482⟩, powBoundInProof_10⟩, submoduleIffSubalgebra⟩, t8⟩ := hT
+  obtain ⟨F', iooCarrier⟩ := (mem_range_map_iff_coeffs_subset (f := (A.val : A →+* E)) (x := F)).2 fun x hx => ⟨⟨x, argumentInProof_482 hx⟩, rfl⟩
   have hF' : F'.IsHomogeneous d := IsHomogeneous.of_map (f := (A.val : A →+* E)) Subtype.val_injective (iooCarrier ▸ hF)
   obtain ⟨subgroupZMod_6, ind⟩ := h₈ A F' (fun a => coeffIdentity_6 (δ' a) F') t8 iooCarrier fun a => MvPolynomial.ext _ _ fun α => by
     rw [coeff_map, supportEqUpdate, supportEqUpdate, ← iooCarrier, coeff_map]
@@ -176,7 +176,7 @@ theorem coreInProof_39 : ProjectiveVarietiesCondition_4 → SmoothHypersurfacesC
   have hq := fun j => (hs O hO i j).elim fun β hβ => hQ j O _ m β hβ
   rw [zMod_11] at hq
   refine ⟨?_, fun j valuationLtOne => ?_⟩
-  · obtain ⟨ν, u, v⟩ := evalEqFderiv O hO
+  · obtain ⟨ν, u, v⟩ := argumentInProof_463 O hO
     exact ⟨z ν, hq (.inl ν) u v⟩
   · obtain ⟨u, l, v⟩ := (gi n d e E O _ ((constantCoeffEqAdd n E F).2.2.1 _ d hF) (by
       rw [← map_natCast (algebraMap k E)]

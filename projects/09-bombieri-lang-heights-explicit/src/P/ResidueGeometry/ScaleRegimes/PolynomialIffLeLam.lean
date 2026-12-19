@@ -42,9 +42,9 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.distLePolynomialIff (n : �
   clear hAddLeArithmetic_2
   have hl : 0 < s.lam := by linarith
   have dimInProof : s.lam * (20 * s.lam)⁻¹ = 1 / 20 := by field_simp
-  obtain ⟨z, subringInProof_8, isOpenMemTarget, main⟩ := distLeLam (T := T) (ok p) (hp p) hj B (sz p _ _ (by unfold ex; omega) (lt_add_one _))
-  rw [dimInProof] at isOpenMemTarget main
-  refine ⟨z, subringInProof_8, fun E hE => (isOpenMemTarget E hE).trans (by norm_num), fun hπ => (main _ hπ).mono ?_⟩
+  obtain ⟨z, subringInProof_8, argumentInProof_479, main⟩ := distLeLam (T := T) (ok p) (hp p) hj B (sz p _ _ (by unfold ex; omega) (lt_add_one _))
+  rw [dimInProof] at argumentInProof_479 main
+  refine ⟨z, subringInProof_8, fun E hE => (argumentInProof_479 E hE).trans (by norm_num), fun hπ => (main _ hπ).mono ?_⟩
   have := root (20 * s.lam * s.t * (s.erImpl (2 * (a' + 1) + 1 + 1) * s.lam + 6 * (1 / 20)))
     (by nlinarith [mul_pos hl (by linarith : 0 < s.t)])
   have := mul_le_mul_of_nonneg_right last hl.le
@@ -76,9 +76,9 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.polynomialIffLeLam (n : ℕ
   clear hAddLeArithmetic_2
   have hl : 0 < s.lam := by linarith
   have dimInProof : s.lam * (20 * s.lam)⁻¹ = 1 / 20 := by field_simp
-  obtain ⟨z, subringInProof_8, isOpenMemTarget, main⟩ := lamLeSubmoduleZMod (ok p) (hp p) hj B (sz p _ _ le_rfl (by unfold ex; omega)) mid
-  simp only [mul_assoc 2 s.lam, dimInProof] at isOpenMemTarget main
-  refine ⟨z, subringInProof_8, fun E₁ E₂ h₁ h₂ => (isOpenMemTarget E₁ E₂ h₁ h₂).trans (by norm_num), fun hδ hπ hπ' E hE => ?_⟩
+  obtain ⟨z, subringInProof_8, argumentInProof_479, main⟩ := lamLeSubmoduleZMod (ok p) (hp p) hj B (sz p _ _ le_rfl (by unfold ex; omega)) mid
+  simp only [mul_assoc 2 s.lam, dimInProof] at argumentInProof_479 main
+  refine ⟨z, subringInProof_8, fun E₁ E₂ h₁ h₂ => (argumentInProof_479 E₁ E₂ h₁ h₂).trans (by norm_num), fun hδ hπ hπ' E hE => ?_⟩
   set x := s.erImpl (2 * b + 1 + 1) * s.lam with hx
   have idealQuotient : x ≤ s.erImpl b * s.lam := mul_le_mul_of_nonneg_right (anti (by omega)) hl.le
   have pointSubmodule_2 : s.erImpl b * s.lam ≤ s.erImpl c * s.lam := mul_le_mul_of_nonneg_right (anti (by omega)) hl.le

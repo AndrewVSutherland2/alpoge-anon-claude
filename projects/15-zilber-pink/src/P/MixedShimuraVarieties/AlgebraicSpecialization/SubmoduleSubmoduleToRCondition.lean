@@ -117,9 +117,9 @@ theorem valuationBoundIff_6 (l1 : ComplexStructureFacts) (logLeMul : ModelSequen
     {t : matrixSymplecticGroup g ℚ} (ht : SubmoduleSubmoduleToRCondition (valuationBound_7 𝔟) t) (L : Sub r) (hL : L = subInProof_7 𝔮) : ∃ 𝔷 : Lie g, (∀ A, A ∈ 𝔷 ↔ A * t = t * A) ∧
       ConstVarSaturationData (valuationBound_7 𝔮 ⊓ 𝔷) (valuationEqOne_3 𝔮 ⊓ (subringIdentity g r ℚ).orthogonal (valuationEqOne_3 𝔟)) L ∧
       LieSubNormalizerClsData 𝔮 𝔟 (mk true (valuationBound_7 𝔮 ⊓ 𝔷) (valuationEqOne_3 𝔮 ⊓ (subringIdentity g r ℚ).orthogonal (valuationEqOne_3 𝔟)) L) (L ⊓ subInProof_7 𝔟) := by
-  have natDegreeEqEval := hA.2.1
-  have pb : ∀ A ∈ 𝔟, LowLieCondition A := fun A h => natDegreeEqEval A (h1 h)
-  obtain ⟨logBound_4, -, eq, -⟩ := (lieInProof_5 g r T hA.1).2.2.1 𝔮 natDegreeEqEval (𝔮.le_normalizer hw)
+  have argumentInProof_493 := hA.2.1
+  have pb : ∀ A ∈ 𝔟, LowLieCondition A := fun A h => argumentInProof_493 A (h1 h)
+  obtain ⟨logBound_4, -, eq, -⟩ := (lieInProof_5 g r T hA.1).2.2.1 𝔮 argumentInProof_493 (𝔮.le_normalizer hw)
   replace eq := eq hw
   have nb : ∀ T, IntegralIdentityLogCondition 𝔮 T → SubSubmoduleCondition 𝔟 T := fun T h =>
     (((sizeInProof g r).2.2 T h.1).2.2.2.1 𝔟 pb).2 ((((sizeInProof g r).2.2 T h.1).2.1 𝔮 h.2.2).trans h2)
@@ -128,7 +128,7 @@ theorem valuationBoundIff_6 (l1 : ComplexStructureFacts) (logLeMul : ModelSequen
     have b := ((lieInProof_5 g r T h.1).2.1 _ _ _ a.1).2.1 (a.2.2.2 (nb T h)).1
     ⟨⟨b.1, fun x hx => (b.2.1 x hx).1⟩, (a.2.2.2 (nb T h)).2.1⟩
   have cp := isComplSubringIdentity l1 hA.1.2 (gb T hA).1.2
-  have aMemIntermediateField_2 : valuationBound_7 𝔟 ≤ valuationBound_7 𝔮 := fun _ h => (valuationBoundIff_2 m1 natDegreeEqEval).2 (h1 ((valuationBoundIff_2 m1 pb).1 h))
+  have aMemIntermediateField_2 : valuationBound_7 𝔟 ≤ valuationBound_7 𝔮 := fun _ h => (valuationBoundIff_2 m1 argumentInProof_493).2 (h1 ((valuationBoundIff_2 m1 pb).1 h))
   have le1Impl : valuationEqOne_3 𝔟 ≤ valuationEqOne_3 𝔮 := fun _ h => (iffSubmoduleSpanLe_2 m1).2 (h1 ((iffSubmoduleSpanLe_2 m1).1 h))
   have le2Impl : subInProof_7 𝔟 ≤ subInProof_7 𝔮 := fun _ h => (iffSubmoduleSpanLe m1).2 (h1 ((iffSubmoduleSpanLe m1).1 h))
   have L2 := hL.le
@@ -138,7 +138,7 @@ theorem valuationBoundIff_6 (l1 : ComplexStructureFacts) (logLeMul : ModelSequen
   simp only [Set.forall_mem_singleton] at z1Impl z2Impl
   have tr : ConstVarSaturationData (valuationBound_7 𝔮 ⊓ 𝔷) (valuationEqOne_3 𝔮 ⊓ (subringIdentity g r ℚ).orthogonal (valuationEqOne_3 𝔟)) L := ⟨fun a h => logBound_4.1 a h.1, fun S h => logBound_4.2.1 S (L2 h),
     fun a ha v hvImpl => ⟨logBound_4.2.2.1 a ha.1 v hvImpl.1, fun x hx => by
-      have h4 := (𝔟.mem_normalizer_iff _).1 (h2 ((valuationBoundIff_2 m1 natDegreeEqEval).1 ha.1)) _ ((iffSubmoduleSpanLe_2 m1).1 hx)
+      have h4 := (𝔟.mem_normalizer_iff _).1 (h2 ((valuationBoundIff_2 m1 argumentInProof_493).1 ha.1)) _ ((iffSubmoduleSpanLe_2 m1).1 hx)
       rw [mulEqAdd_4 _ _ _ _ _ _ m1 (logBound_4.1 a ha.1) filterUpwardsEventuallyGeAtTopGt] at h4
       have h5 := (submoduleIdentity m1 pb (h2 hw) h4).2.1
       simp only [Matrix.mul_zero, smul_zero, sub_zero, add_zero, zero_smul] at h5
@@ -187,10 +187,10 @@ theorem valuationBoundIff_6 (l1 : ComplexStructureFacts) (logLeMul : ModelSequen
     have := (valuationBoundIff_2 m1 d3.2.1).1 hA
     exact b3Impl A ((valuationBoundIff_2 m1 pb).2 this.2) ((z1Impl A).1 (e0.le ((valuationBoundIff_2 m1 d1.2.1).2 this.1)).2)] at mulLePow
   exact ⟨_, d2, d1, by omega⟩
-theorem pqMvPolynomial (l2Impl : TendstoFilterCondition) (modelInProof : DetMatrixCondition) (modelInProof_3 : SubDerivationCondition) {α : matrixSymplecticGroup (g + r) ℚ} (natDegreeEqEval : mapMatrixIdentity_2 α) {𝔮 𝔟 𝔨 subgroupSubmoduleSubmodule idealSheafData_10 modelLie : Lie (g + r)}
+theorem pqMvPolynomial (l2Impl : TendstoFilterCondition) (modelInProof : DetMatrixCondition) (modelInProof_3 : SubDerivationCondition) {α : matrixSymplecticGroup (g + r) ℚ} (argumentInProof_493 : mapMatrixIdentity_2 α) {𝔮 𝔟 𝔨 subgroupSubmoduleSubmodule idealSheafData_10 modelLie : Lie (g + r)}
     {𝔲 : Sub r} (isAdicCompleteIdeal : numberFieldHeight α 𝔮 subgroupSubmoduleSubmodule) (cbImpl : numberFieldHeight α 𝔟 idealSheafData_10) (matrixInProof_23 : numberFieldHeight α 𝔨 modelLie) (s : LieSubNormalizerClsData subgroupSubmoduleSubmodule idealSheafData_10 modelLie 𝔲) : LieSubNormalizerClsData 𝔮 𝔟 𝔨 𝔲 := by
-  have hu := isUnitDet_6 natDegreeEqEval
-  obtain ⟨pq', isUnitComap, -, h6Impl⟩ := modelInProof_3 g r _ natDegreeEqEval
+  have hu := isUnitDet_6 argumentInProof_493
+  obtain ⟨pq', isUnitComap, -, h6Impl⟩ := modelInProof_3 g r _ argumentInProof_493
   obtain ⟨⟨mvPolynomialInProof, k1Impl, k2Impl, k3⟩, k4⟩ := s
   have ci : numberFieldHeight α (𝔨 ⊓ 𝔟) (modelLie ⊓ idealSheafData_10) := fun A => and_congr (matrixInProof_23 A) (cbImpl A)
   refine ⟨⟨(iffDerivationMatrix hu cbImpl isAdicCompleteIdeal).2 mvPolynomialInProof, (iffDerivationMatrix hu isAdicCompleteIdeal (normalizerInProof_2 hu cbImpl)).2 k1Impl, (iffDerivationMatrix hu matrixInProof_23 isAdicCompleteIdeal).2 k2Impl, (iffDerivationMatrix hu (isUnitComap 𝔲) ci).2 k3⟩,
@@ -285,18 +285,18 @@ theorem huFactorialBound (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCon
   rw [← e2] at s2 subIsSymm
   generalize mk false (valuationBound_7 𝔨) (valuationEqOne_3 𝔨) (subInProof_7 𝔨) = valuationBound_152 at n2Impl wbImpl w2Impl constantCoeffEqAdd cbImpl s0 s1 s2 subIsSymm
   have am := (sizeInProof g r).2.2 _ n1.1
-  have natDegreeEqEval : ∀ A ∈ valuationBound_152.normalizer ⊓ 𝔭, LowLieCondition A := fun A h => (hp1 A).1 h.2
-  have aMembership : IntegralIdentityLogCondition (valuationBound_152.normalizer ⊓ 𝔭) T₂ := ⟨n1.1, natDegreeEqEval, integralBoundBound_2 (le_inf ((am.2.2.2.1 _ n2Impl.2.1).1 n2Impl)
+  have argumentInProof_493 : ∀ A ∈ valuationBound_152.normalizer ⊓ 𝔭, LowLieCondition A := fun A h => (hp1 A).1 h.2
+  have aMembership : IntegralIdentityLogCondition (valuationBound_152.normalizer ⊓ 𝔭) T₂ := ⟨n1.1, argumentInProof_493, integralBoundBound_2 (le_inf ((am.2.2.2.1 _ n2Impl.2.1).1 n2Impl)
     fun A h => (hp1 A).2 (am.1.2.1 A h)) am.1.2.2⟩
   have mvPolynomialEqEval_3 : submatrixIdentity_2 g r ∈ valuationBound_152.normalizer ⊓ 𝔭 := ⟨wbImpl, (hp1 _).2 ((aevalIff_7 m1).2 ⟨1, 0, 0, 0, filterUpwardsEventuallyGeAtTopGt, isSymm_zero, rfl⟩)⟩
   have lb : valuationBound_152 ≤ valuationBound_152.normalizer ⊓ 𝔭 := le_inf valuationBound_152.le_normalizer fun A h => (hp1 A).2 (n2Impl.2.1 A h)
   have lq : valuationBound_152.normalizer ⊓ 𝔭 ≤ valuationBound_152.normalizer := inf_le_left
-  obtain ⟨tendstoGtAtTop, r1, r2⟩ := valuationBoundToSubmodule m1 natDegreeEqEval mvPolynomialEqEval_3 (hi _ _ (hn _ _ constantCoeffEqAdd))
-  generalize valuationBound_152.normalizer ⊓ 𝔭 = normalizerAMembership at natDegreeEqEval aMembership mvPolynomialEqEval_3 lb lq tendstoGtAtTop r1 r2
+  obtain ⟨tendstoGtAtTop, r1, r2⟩ := valuationBoundToSubmodule m1 argumentInProof_493 mvPolynomialEqEval_3 (hi _ _ (hn _ _ constantCoeffEqAdd))
+  generalize valuationBound_152.normalizer ⊓ 𝔭 = normalizerAMembership at argumentInProof_493 aMembership mvPolynomialEqEval_3 lb lq tendstoGtAtTop r1 r2
   obtain ⟨t, -, it, ht⟩ := hz _ _ s0
   obtain ⟨𝔷, z1Impl, tr, sl⟩ := valuationBoundIff_6 l1 logLeMul m1 maxLeMaxRightMap sizeInProof lieInProof_5 modelInProof_5 aMembership mvPolynomialEqEval_3 lb lq ht _ rfl
   rw [show subInProof_7 normalizerAMembership ⊓ subInProof_7 valuationBound_152 = subInProof_7 valuationBound_152 from inf_eq_right.2 fun _ h => (iffSubmoduleSpanLe m1).2 (lb ((iffSubmoduleSpanLe m1).1 h))] at sl
-  obtain ⟨logBound_4, -, eq, -⟩ := a3 normalizerAMembership natDegreeEqEval (normalizerAMembership.le_normalizer mvPolynomialEqEval_3)
+  obtain ⟨logBound_4, -, eq, -⟩ := a3 normalizerAMembership argumentInProof_493 (normalizerAMembership.le_normalizer mvPolynomialEqEval_3)
   obtain ⟨𝔮, isAdicCompleteIdeal⟩ := existsDerivation hu normalizerAMembership
   obtain ⟨lieInProof_139, hComputableGt_7⟩ := existsDerivation hu (mk true (valuationBound_7 normalizerAMembership ⊓ 𝔷) (valuationEqOne_3 normalizerAMembership ⊓ (subringIdentity g r ℚ).orthogonal (valuationEqOne_3 valuationBound_152)) (subInProof_7 normalizerAMembership))
   obtain ⟨D, D1, D2⟩ := mu g M _ _ (idealIdentity g M lv).good r _ _ (hB.E 11) (SiegelOptimalBounds.cardLeMinpoly 11 hg) (SiegelOptimalBounds.cardLeMinpoly 11 hr) (SiegelOptimalBounds.cardLeMinpoly 11 hM) subIsSymm

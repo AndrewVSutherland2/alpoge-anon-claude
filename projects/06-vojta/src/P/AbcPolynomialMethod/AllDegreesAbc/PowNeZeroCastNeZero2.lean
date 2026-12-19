@@ -119,7 +119,7 @@ theorem powNeZeroCastNeZero : ArithmeticAllDegreesFormCondition_52 := by
       map_add' := fun F G => (law _ 0 F G).2.2.1
       map_smul' := fun c F => (law _ 0 F F).2.2.2.1 c } : _ →ₗ[ResidueGeometry.PrimeFieldClosure p] _) ∘ₗ Φ.toLinearMap), fun _ => Iff.rfl⟩
   have matrixValuationSubring : g i ≤ k := (hγ i hi).1
-  have toLexIdentity : ∀ j ≤ i, null p _ n k (evalWittVector_2 p n ρ) τ γ (subfieldInProof_41 p n u g) j * submoduleDep p _ _ 1 k ≤ Z := by
+  have argumentInProof_514 : ∀ j ≤ i, null p _ n k (evalWittVector_2 p n ρ) τ γ (subfieldInProof_41 p n u g) j * submoduleDep p _ _ 1 k ≤ Z := by
     intro j hj
     induction j with
     | zero => exact (Submodule.bot_mul _).le.trans bot_le
@@ -137,7 +137,7 @@ theorem powNeZeroCastNeZero : ArithmeticAllDegreesFormCondition_52 := by
   have factorialBound : P ∈ Z := by
     refine (?_ : _ ≤ Z) ((Submodule.mem_iInf _).1 hSumMemRange.2 f)
     rw [Submodule.sup_mul, Submodule.sup_mul]
-    refine sup_le (sup_le ?_ ?_) (toLexIdentity i le_rfl) <;> refine Submodule.mul_le.2 fun c hc A hA => ?_
+    refine sup_le (sup_le ?_ ?_) (argumentInProof_514 i le_rfl) <;> refine Submodule.mul_le.2 fun c hc A hA => ?_
     · obtain ⟨t, rfl⟩ := Submodule.mem_span_singleton.1 hc
       rw [smul_mul_assoc]
       exact Z.smul_mem t ((hZImpl _).2 (mul_le_mul' s1 le_rfl (mvPolynomialIffValuation i hi matrixValuationSubring A hA).2))

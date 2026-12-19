@@ -137,15 +137,15 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
       _ ≤ 3 * sc.T := by linarith
   obtain ⟨submoduleInProof_23, hLdef⟩ : ∃ submoduleInProof_23 : ℝ, submoduleInProof_23 = Real.log (2 * S / e₀) := ⟨_, rfl⟩
   rw [← hLdef] at hL0Impl hL
-  obtain ⟨matrixInProof_38, hMatrixAlgebraMap⟩ : ∃ matrixInProof_38 : ℝ, matrixInProof_38 = N * G₀ + w.algebraMapInProof * N * S * submoduleInProof_23 := ⟨_, rfl⟩
+  obtain ⟨argumentInProof_485, hMatrixAlgebraMap⟩ : ∃ argumentInProof_485 : ℝ, argumentInProof_485 = N * G₀ + w.algebraMapInProof * N * S * submoduleInProof_23 := ⟨_, rfl⟩
   have hSLImpl : S * submoduleInProof_23 ≤ (3 * N * G₀) * (3 * sc.T) := mul_le_mul frameInProof_2 hL hL0Impl (by positivity)
   have hAlgebraMapEqMulNonneg : 0 ≤ w.algebraMapInProof * N * (S * submoduleInProof_23) := mul_nonneg (by positivity) (mul_nonneg hS0 hL0Impl)
-  have hMatrixIdentity_11 : 0 ≤ matrixInProof_38 := by
+  have hMatrixIdentity_11 : 0 ≤ argumentInProof_485 := by
     rw [hMatrixAlgebraMap]
     have h1 : 0 ≤ (N : ℝ) * G₀ := by positivity
     have e : w.algebraMapInProof * N * S * submoduleInProof_23 = w.algebraMapInProof * N * (S * submoduleInProof_23) := by ring
     linarith
-  have hMatrixEqBy_25 : matrixInProof_38 ≤ 10 * K := by
+  have hMatrixEqBy_25 : argumentInProof_485 ≤ 10 * K := by
     have h1 : w.algebraMapInProof * (N : ℝ) * (S * submoduleInProof_23) ≤ w.algebraMapInProof * N * ((3 * N * G₀) * (3 * sc.T)) :=
       mul_le_mul_of_nonneg_left hSLImpl (by positivity)
     have h5 : w.algebraMapInProof * N * ((3 * N * G₀) * (3 * sc.T)) = 9 * K := by rw [hLogIdentity_4]; ring
@@ -153,7 +153,7 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
     rw [hMatrixAlgebraMap, h6Impl]
     linarith
   have hMatrixIdentity_2 : 0 ≤ sc.G := by linarith
-  have hMatrixIdentity_105 : matrixInProof_38 ≤ sc.G := by linarith
+  have hMatrixIdentity_105 : argumentInProof_485 ≤ sc.G := by linarith
   have hSLeSubmoduleCompletion : S ≤ sc.G := by linarith
   have hMulBound_25 : (N : ℝ) ≤ sc.G := by
     have h := le_mul_of_one_le_right hNpos.le hG₀
@@ -170,11 +170,11 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
     refine expLeLam sc (by positivity) ?_
     have hPowBound_4 : (N : ℝ) ^ 3 ≤ sc.G ^ 3 := pow_le_pow_left₀ (by positivity) hMulBound_25 3
     have hPowEqMulLeMul_2 : S * N ^ 3 ≤ sc.G * sc.G ^ 3 := mul_le_mul hSLeSubmoduleCompletion hPowBound_4 (by positivity) hMatrixIdentity_2
-    have hMatrixEqMulLeMul : S * N ^ 3 * matrixInProof_38 ≤ sc.G * sc.G ^ 3 * sc.G := mul_le_mul hPowEqMulLeMul_2 hMatrixIdentity_105 hMatrixIdentity_11 (by positivity)
-    have hX : (Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38) ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) :=
+    have hMatrixEqMulLeMul : S * N ^ 3 * argumentInProof_485 ≤ sc.G * sc.G ^ 3 * sc.G := mul_le_mul hPowEqMulLeMul_2 hMatrixIdentity_105 hMatrixIdentity_11 (by positivity)
+    have hX : (Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485) ≤ sc.G * (sc.G * sc.G ^ 3 * sc.G) :=
       mul_le_mul hDLeCard hMatrixEqMulLeMul (by positivity) hMatrixIdentity_2
     have hMap_14 : 0 ≤ sc.G ^ 6 := by positivity
-    have e1 : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * matrixInProof_38) = 8 * ((Fintype.card w.D : ℝ) * (S * N ^ 3 * matrixInProof_38)) := by
+    have e1 : (Fintype.card w.D : ℝ) * (8 * S * N ^ 3 * argumentInProof_485) = 8 * ((Fintype.card w.D : ℝ) * (S * N ^ 3 * argumentInProof_485)) := by
       ring
     have e2 : sc.G * (sc.G * sc.G ^ 3 * sc.G) = sc.G ^ 6 := by ring
     rw [e1]; rw [e2] at hX
@@ -212,7 +212,7 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
       Real.log_le_log (by positivity) hargImpl
     rw [Real.log_mul (by norm_num) (div_pos hScInProof_2 he₀).ne'] at hl
     rw [hLogInProof_11]; linarith
-  obtain ⟨B2Impl, hMatrixAlgebraMap_2⟩ : ∃ B2Impl : ℝ, B2Impl = 2 * matrixInProof_38 + w.algebraMapInProof * 2 * S2Impl * hLogInProof_10 := ⟨_, rfl⟩
+  obtain ⟨B2Impl, hMatrixAlgebraMap_2⟩ : ∃ B2Impl : ℝ, B2Impl = 2 * argumentInProof_485 + w.algebraMapInProof * 2 * S2Impl * hLogInProof_10 := ⟨_, rfl⟩
   have hLeTransIdentity_73 : w.algebraMapInProof * N * sc.T * G₀ ≤ K := by
     have h1 : (N : ℝ) ≤ N ^ 2 := by rw [sq]; exact le_mul_of_one_le_right hNpos.le hLogBound
     rw [hLogIdentity_4]
@@ -228,7 +228,7 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
     have e : w.algebraMapInProof * 2 * (16 * (N * G₀)) * (2 * sc.T) = 64 * (w.algebraMapInProof * N * sc.T * G₀) := by ring
     rw [hMatrixAlgebraMap_2]; linarith
   have hMulIdentity_165 : 2 * S2Impl ≤ sc.G := by linarith
-  have cardInProof_135 : (Fintype.card w.D : ℝ) * (8 * S2Impl * ((2 : ℕ) : ℝ) ^ 3 * (((2 : ℕ) : ℝ) * matrixInProof_38 +
+  have cardInProof_135 : (Fintype.card w.D : ℝ) * (8 * S2Impl * ((2 : ℕ) : ℝ) ^ 3 * (((2 : ℕ) : ℝ) * argumentInProof_485 +
       w.algebraMapInProof * ((2 : ℕ) : ℝ) * S2Impl * Real.log (2 * S2Impl / (20 * N * e₀)))) / (sc.e / 6) ^ 3 ≤ sc.ω.Λ := by
     push_cast
     rw [← hLogInProof_11, ← hMatrixAlgebraMap_2]
@@ -247,7 +247,7 @@ theorem spanGt_5 (w : PairMemDomUpperData L) {sc : UltrafilterTendstoAtTopRepDat
     linarith
   have hPadicAlgCl_4 : S2Impl = ((2 : ℕ) : ℝ) * (2 * S + 2) := by rw [hPtsBivariate]; norm_num
   obtain ⟨hLamMembership, hOrderOfEqP⟩ := w.spanGtDist (Finset.univ : Finset (Fin 2)) (N := 2) (by simp) (by norm_num)
-    ![x₁, x₂] (fun _ => 1) sc.ω hω (R₀ := 2 * S) (B₀ := matrixInProof_38) (e₀ := 20 * N * e₀) (e₁ := sc.e / 6)
+    ![x₁, x₂] (fun _ => 1) sc.ω hω (R₀ := 2 * S) (B₀ := argumentInProof_485) (e₀ := 20 * N * e₀) (e₁ := sc.e / 6)
     (fun k _ => by fin_cases k; exacts [hm₁, hm₂]) (fun k _ => by fin_cases k; exacts [hOneLeMulOfOneLeOfOneLe_9, hOneLeMulOfOneLeOfOneLe_7])
     (fun _ _ => le_rfl) (by linarith) hMatrixIdentity_11 hMulIdentity_191 argumentInProof_436 (by positivity) hPadicAlgCl_4 cardInProof_135
   simp only [one_smul] at hLamMembership hOrderOfEqP

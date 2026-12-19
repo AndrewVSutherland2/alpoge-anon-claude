@@ -32,7 +32,7 @@ theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : RenamedBlock} {E : Fin n �
     (hE : IsUniformLocal fun ω α => E α ω) (hB : B.Is fun ω α => E α ω) : ∃ g : mixedRenamingGroup,
       (∀ d, IsSupportedBelow p n d → moveVar g (linearForm p ι d) = fun ω => ∑ α : Fin n, d α * E α ω) ∧
         g • negCoordinateFiltration W (cardLeMul p ι (Finset.range n)) = B.smulNegCoordinateFiltration W := by
-  obtain ⟨g, hg, evalEqFderiv⟩ := RenamedBlock.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
+  obtain ⟨g, hg, argumentInProof_463⟩ := RenamedBlock.mvPolynomialEqAlgOfSize logHeightLeLog hB hE (Fin.valEmbedding.trans ι)
   refine ⟨g, fun d hd => ?_, ?_⟩
   · rw [rangeIdentity_13 hd]
     funext ω
@@ -41,7 +41,7 @@ theorem isUnitLeMul (ι : ℕ ↪ ℕ) {n : ℕ} {B : RenamedBlock} {E : Fin n �
         Finset.univ.image fun α : Fin n => coordIndex p (Fin.valEmbedding.trans ι α) := by
       ext; simp [cardLeMul, Fin.exists_iff]
     rw [this]
-    exact RenamedBlock.subIdentityBackEq evalEqFderiv
+    exact RenamedBlock.subIdentityBackEq argumentInProof_463
 theorem dIdentity_5 {d : FpSpace p} (hd : d ≠ 0) : ∃ g : eventuallyFixingGL p, g.1 (e p 0) = d := by
   obtain ⟨φ, hφ, h⟩ := ringHomEqLamSubmodule ![d] (linearIndependent_unique_iff.2 hd)
   obtain ⟨g, hg⟩ := eventuallyFixingGL.derivationIdentity ![d] φ hφ h

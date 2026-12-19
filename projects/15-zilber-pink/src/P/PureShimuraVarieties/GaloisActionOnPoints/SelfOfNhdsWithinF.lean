@@ -132,9 +132,9 @@ theorem idealIdentity_34 (a : StarCastGtCondition D g) (hy : y ∈ D.X) (h : Ana
     ((((H.ofRealIdentity D K _ (ofRealInProof_4 a.1) y hy _ (ofRealInProof_5 (a.2 y hy))).2.2.2 k f h).2 ξ).trans (ofRealEqIdeal_2 H K a hy))
 theorem existsReflOfReal (d : numberFieldHeight D) (a : StarCastGtCondition D g) (hy : y ∈ D.X) : ∃ m : numberFieldHeight D, m.σ = .refl ℂ ∧ m.y = y ∧ m.y' = g *ᵥ y ∧ m.h = g.map ofReal ∧
     ∀ k f, AnalyticAtCondition_2 D f (g *ᵥ y) → K.J m k (idealInProof D g k f) f := by
-  obtain ⟨t, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := (H.matrixIdentityEqToP D K d).2.2.2.2.2.2.2.2.2 _ (ofRealInProof_4 a.1) _ hy _ (ofRealInProof_5 (a.2 y hy))
+  obtain ⟨t, t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := (H.matrixIdentityEqToP D K d).2.2.2.2.2.2.2.2.2 _ (ofRealInProof_4 a.1) _ hy _ (ofRealInProof_5 (a.2 y hy))
   exact ⟨t, t1, t2, t3Impl, univPiFinset, fun k f o => (((H.matrixIdentityEqToP D K t).2.2.2.2.2.2.2.2.1 t1).2 _ _ _).2 ⟨t3Impl ▸ o,
-    eventually_mem_nhdsWithin.mono fun x hx => by rw [ltOfLeOfNeSubAddCancel, one_pow, one_smul, univPiFinset, ofRealEqIdeal_2 H K a hx]⟩⟩
+    eventually_mem_nhdsWithin.mono fun x hx => by rw [argumentInProof_482, one_pow, one_smul, univPiFinset, ofRealEqIdeal_2 H K a hx]⟩⟩
 theorem submoduleInProof_146.aevalEqPolynomial_2 (i : submoduleInProof_146 K k θ y s) (hy : y ∈ D.X) (h : ∀ i, AnalyticAtCondition_2 D (θ · i) y) (n : s ≠ 0) (n' : s' ≠ 0) : submoduleInProof_146 K k θ y s' := fun u e => by
   have a := fun s j => (addIdentityAndEq (K := K) (k := k) (z := (u.1 / s', K.B *ᵥ u.2)) H hy (h j) s).eq_of_nhds.trans (powIdentity_75 hy)
   simp only [natDegreeBound, mulIdentity_237] at a

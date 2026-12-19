@@ -65,7 +65,7 @@ theorem ratDifferentiableOnMem (D : CardSubMembershipCondition 𝔥 a j ν) (γ 
   exact mul_le_mul (le_abs_self C) (pow_le_pow_left₀ h6Impl h7 n) (pow_nonneg h6Impl n) (abs_nonneg C)
 
 theorem adjoinEqTop_6 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (n2Impl : F.submoduleMatrix_16) (q : F.SubgroupClosedCondition) : ExplicitConstantsFormCondition := by
-  intro iffClosedForms isSymmEqFromRows singleMembership g 𝔥 G _ a j ν d totalDegreeIffEval τ hτ
+  intro iffClosedForms isSymmEqFromRows singleMembership g 𝔥 G _ a j ν d argumentInProof_518 τ hτ
   have am := fun γ x hx => ((d.mul x hx).2 γ).1
   have mu := fun δ γ x hx => (((d.mul x hx).2 γ).2 δ).1
   have i1Impl : ∀ γ, ∀ x ∈ existsSurjectiveMapRingHom 𝔥, a γ⁻¹ (a γ x) = x := fun γ x h => by rw [← mu _ _ x h, inv_mul_cancel, (d.mul x h).1]
@@ -85,7 +85,7 @@ theorem adjoinEqTop_6 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondit
       mul_mem' := fun ⟨γ, u, v⟩ ⟨γ', u', v'⟩ => ⟨γ * γ', mul_mem u u', matrixIdentity_5 _ _ _ _ v v'⟩
       inv_mem' := fun ⟨γ, u, v⟩ => ⟨γ⁻¹, inv_mem u, lieLeNorm _ _ v⟩ }
   have hFiniteIndexEqBy : Γ.FiniteIndex := by
-    obtain ⟨Λ, hPowIdentityIdentity_4, h⟩ := totalDegreeIffEval
+    obtain ⟨Λ, hPowIdentityIdentity_4, h⟩ := argumentInProof_518
     choose c hc using fun δ : Λ => h δ δ.2
     have : Finite (Λ ⧸ Γ.subgroupOf Λ) := Finite.of_injective (fun y => (QuotientGroup.mk (c y.out) : G ⧸ G₁)) fun y y' e => by
       rw [← y.out_eq', ← y'.out_eq']

@@ -53,8 +53,8 @@ theorem comapBoundTopEq {u : N.F} (hu : L2Filtration.PairingsCancelOnSteps (Y'.f
     · rfl
     · rw [matrixEq, matrixIdentity_2, matrixIdentity_2, h₁.2.2]
   have h₃ : L2Filtration.PairingsCancelOnSteps (Y'.f 0) (Y'.h 0) (d.linearMapIff Φ.H₀) := by rw [hY.1, hY.2]; exact h₁.1
-  have topInProof : Y'.h 0 ⊞₂ Y'.f 0 = 0 := (boxMidIdentityEq _ _).trans Y'.antipodal
-  rw [matrixIdentity, h₂, ConePairingsCancelAt.matrixBound (valueEqZero_12 topInProof _) ((ConePairingsCancelAt.symm ((Y'.antipodal.sEqStep _).1 h₃)).stepCondition _)
+  have argumentInProof_516 : Y'.h 0 ⊞₂ Y'.f 0 = 0 := (boxMidIdentityEq _ _).trans Y'.antipodal
+  rw [matrixIdentity, h₂, ConePairingsCancelAt.matrixBound (valueEqZero_12 argumentInProof_516 _) ((ConePairingsCancelAt.symm ((Y'.antipodal.sEqStep _).1 h₃)).stepCondition _)
     ((ConePairingsCancelAt.symm ((Y'.antipodal.sEqStep _).1 hu)).stepCondition _), matrixIdentity_2, h0, mul_zero, add_zero, matrixIdentity]
 theorem addIdentity_588 {W : PointHyperplaneModel b} (hW : Compatible W Y') (i : ℕ) :
     conePairing (d.linearMapIff (hat Φ)) (W.f (i + 1)) = conePairing (d.linearMapIff Φ.H₀) (W.f (i + 1)) :=
@@ -89,10 +89,10 @@ theorem finrankBoundIdentity_36 (δ) : conePairing (d.linearMapIff Φ.H₀) (((B
     conePairing (d.linearMapIff Φ.H₀) (((B.reindex hN succSuccInjective).ofWeight δ).h 1) = 0 := by
   have signIdentity := fun t => (B.reindex hN succSuccInjective).matrixIdentity_400 hN 1 ((d.linearMapIff Φ.H₀).step t) (fun v φ hφ h0 hvImpl => by
     have hv' : zMod_14 succSuccInjective v ≠ 0 := fun h => hvImpl (by rw [← zModIdentity_18 succSuccInjective, h, map_zero])
-    have topInProof := X'.valueEqZero_32 (hφ.finsuppLcomapDomain succSuccInjective) (d := zMod_14 succSuccInjective v) (by rwa [zModIdentity_18])
+    have argumentInProof_516 := X'.valueEqZero_32 (hφ.finsuppLcomapDomain succSuccInjective) (d := zMod_14 succSuccInjective v) (by rwa [zModIdentity_18])
     change L2Filtration.PairingsCancelAt (X'.F (zMod_14 succSuccInjective v)) (X'.H (finsuppLcomapDomain succSuccInjective φ)) _
-    rw [hX.F hv', hX.H (hφ.finsuppLcomapDomain succSuccInjective)] at topInProof ⊢
-    exact (matrixIdentity_36 d.toLaxHom topInProof (Φ.zModEqZero_7 hK hφ (h0 0 one_pos) hvImpl).1).1 t) δ (e p 1) (coordFunctional p 1)
+    rw [hX.F hv', hX.H (hφ.finsuppLcomapDomain succSuccInjective)] at argumentInProof_516 ⊢
+    exact (matrixIdentity_36 d.toLaxHom argumentInProof_516 (Φ.zModEqZero_7 hK hφ (h0 0 one_pos) hvImpl).1).1 t) δ (e p 1) (coordFunctional p 1)
     (eventuallyGtAtTopMono 1) (fun i hi => by simp [hi.ne']) (by simp)
   exact ⟨matrixEqZero_31 (fun t => (signIdentity t).1) (normIdentity _ (valueNeZero_3 1)),
     matrixEqZero_31 (fun t => (signIdentity t).2) (valueEqZero_89 _ (eventuallyGtAtTopMono 1))⟩

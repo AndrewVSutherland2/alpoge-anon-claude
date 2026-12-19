@@ -36,8 +36,8 @@ theorem existsSubmoduleSubmodule (a : SubmoduleFrameSubalgebraEmbGraphData) (t :
   obtain ⟨l', cjImpl, -, -, t3Impl⟩ := t2 l
   obtain ⟨n, k⟩ := ((l1 g r B).2 l q).1 h
   obtain ⟨n', e, -⟩ := (((l1 g r B).2 l q).2 n).2.2.1 z hz
-  obtain ⟨-, univPiFinset, ltOfLeOfNeSubAddCancel, -⟩ := t3Impl z n'
-  refine ⟨l', ⟨univPiFinset ((k z).1 hz), ltOfLeOfNeSubAddCancel.ge.trans ?_⟩, (OptimalSubvarieties.traceDivisibility a.G a.l (OptimalSubvarieties.baseVarInProof_2 a.l g1) cjImpl).2.1⟩
+  obtain ⟨-, univPiFinset, argumentInProof_482, -⟩ := t3Impl z n'
+  refine ⟨l', ⟨univPiFinset ((k z).1 hz), argumentInProof_482.ge.trans ?_⟩, (OptimalSubvarieties.traceDivisibility a.G a.l (OptimalSubvarieties.baseVarInProof_2 a.l g1) cjImpl).2.1⟩
   rintro _ ⟨w, hw, rfl⟩
   exact ⟨γ, g1, δ, g2, w, e.le hw, rfl⟩
 
@@ -104,12 +104,12 @@ theorem infinitePlaceInProof_6 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : L
     obtain ⟨γ, g1, δ, g2, k, k1Impl, k2Impl⟩ := fractionRingAlgebraMap q (hFibIdentity h ((L2 _ _).2 (no h)).1)
     obtain ⟨η, -, -, -, t2⟩ := (t g r B).1 γ g1 δ g2
     obtain ⟨l', -, -, t3Impl, univPiFinset⟩ := t2 l
-    obtain ⟨-, ltOfLeOfNeSubAddCancel, powBoundInProof_10, -⟩ := univPiFinset q (no h)
+    obtain ⟨-, argumentInProof_482, powBoundInProof_10, -⟩ := univPiFinset q (no h)
     obtain ⟨γ', continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ := (hs γ g1).2
     have liftExistsNatGe := QuotientGroup.eq.1 (QuotientGroup.out_eq' (s := (B.D.subMembership M).subgroupOf (B.D.subMembership 1))
       (QuotientGroup.mk ⟨δ, AdelicGaloisAction.subMembershipLePow (one_dvd 3) g2⟩))
-    refine ⟨(γ', _, l'), ⟨continuousLinearMapInProof, ⟨QuotientGroup.mk ⟨δ, AdelicGaloisAction.subMembershipLePow (one_dvd 3) g2⟩, rfl⟩, Set.mem_biUnion k1Impl ((subringInProof_503 k l' _ k2Impl (t3Impl N sz)).1 (ltOfLeOfNeSubAddCancel h))⟩,
+    refine ⟨(γ', _, l'), ⟨continuousLinearMapInProof, ⟨QuotientGroup.mk ⟨δ, AdelicGaloisAction.subMembershipLePow (one_dvd 3) g2⟩, rfl⟩, Set.mem_biUnion k1Impl ((subringInProof_503 k l' _ k2Impl (t3Impl N sz)).1 (argumentInProof_482 h))⟩,
       .trans (congrArg _ ?_) (arithmeticActionIdentity_20 a (hFibIdentity h) decayLog liftExistsNatGe)⟩
-    rw [show {z | IntegralIdentityLogCondition l' z} = valuationStrictBound γ δ '' submoduleSubmodule l q from powBoundInProof_10 ▸ Set.ext fun z => (((L2 _ _).1 (ltOfLeOfNeSubAddCancel h)).2 z).symm, Set.image_image]
+    rw [show {z | IntegralIdentityLogCondition l' z} = valuationStrictBound γ δ '' submoduleSubmodule l q from powBoundInProof_10 ▸ Set.ext fun z => (((L2 _ _).1 (argumentInProof_482 h)).2 z).symm, Set.image_image]
     exact Set.image_congr fun z u => mulIdentity_18 a g1 (OptimalSubvarieties.baseVarInProof_3 a.l subgroupInProof_2) _ _ (hFibIdentity h u)
 end MixedShimura.MatrixSpanBoundCondition

@@ -49,17 +49,17 @@ theorem powerSeriesEqTeichmuller (cn : BasisAevalIdentityCondition) (lv : F.MemC
       exact this.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))⟩) k hk
   refine ⟨⟨s1, fun δ hδ y hy => ?_⟩, fun y hy => (s2 {y} (Set.singleton_subset_iff.2 hy) isCompact_singleton 1
     one_pos).elim fun _ h => (h y rfl).1⟩
-  obtain ⟨r, zMod_7⟩ : ∃ r : ∀ δ ∈ D.subMembership M, toLexInProof M g → toLexInProof M g, ∀ δ h i, ∀ x ∈ D.X,
+  obtain ⟨r, argumentInProof_525⟩ : ∃ r : ∀ δ ∈ D.subMembership M, toLexInProof M g → toLexInProof M g, ∀ δ h i, ∀ x ∈ D.X,
       D.castGt (g * adjoinEqA D (γ (r δ h i))) x = D.castGt (g * adjoinEqA D (γ i * δ)) x :=
     ⟨fun δ h i => ⟨_, γ i * δ, mul_mem (hγ i) h, rfl⟩, fun δ h i x hx => ev _ x hx⟩
   have rr : ∀ δ δ' h h', δ * δ' = 1 → ∀ i, r δ' h' (r δ h i) = i := fun δ δ' h h' e i => Subtype.ext (funext fun x => by
-    rw [← ev _ x.1 x.2, ← ev _ x.1 x.2, zMod_7 _ _ _ _ x.2, castMatrix_2, ← mul_assoc, (co δ' h' _ x.2).2.1, zMod_7 _ _ _ _ (am δ' h' _ x.2),
+    rw [← ev _ x.1 x.2, ← ev _ x.1 x.2, argumentInProof_525 _ _ _ _ x.2, castMatrix_2, ← mul_assoc, (co δ' h' _ x.2).2.1, argumentInProof_525 _ _ _ _ (am δ' h' _ x.2),
       ← (co δ' h' _ x.2).2.1, mul_assoc, ← castMatrix_2, mul_assoc, e, mul_one])
   show ∑' i, 1 / D.castGt (g * adjoinEqA D (γ i)) (arithmeticAction δ y) ^ k = D.castGt (adjoinEqA D δ) y ^ k * ∑' i, 1 / D.castGt (g * adjoinEqA D (γ i)) y ^ k
   rw [← (Equiv.mk (r δ hδ) (r δ⁻¹ (inv_mem hδ)) (rr _ _ _ _ (mul_inv_cancel _)) (rr _ _ _ _ (inv_mul_cancel _))).tsum_eq
     fun i => 1 / D.castGt (g * adjoinEqA D (γ i)) y ^ k, ← tsum_mul_left]
   refine tsum_congr fun i => ?_
-  rw [Equiv.coe_fn_mk, zMod_7 _ _ _ _ hy, castMatrix_2, ← mul_assoc, (co δ hδ y hy).2.1, mul_pow, one_div, one_div, mul_inv,
+  rw [Equiv.coe_fn_mk, argumentInProof_525 _ _ _ _ hy, castMatrix_2, ← mul_assoc, (co δ hδ y hy).2.1, mul_pow, one_div, one_div, mul_inv,
     mul_left_comm, mul_inv_cancel₀ (pow_ne_zero _ (co δ hδ y hy).1), mul_one]
 
 theorem val (auImpl : SubfieldCountableCondition) (cn : BasisAevalIdentityCondition) (lv : F.MemCongruenceSubgroupIff) (smImpl : CastGtCardCondition) (M : ℕ) {g : FlipCondition D.n ℂ} {C : ℝ} {c : ℕ} (h : NormedAddCommGroupNormedSpace_2 g C c)

@@ -119,7 +119,7 @@ theorem existsValuationSubringAlgebraMap (l : submoduleInProof_25 R L) (h : 0 �
       (k.mono (up g R 4 7)) o
 end
 
-theorem evalEqFderiv (h : WithTopCondition F G) (evalEqPow : ProConditionCharPCondition F) (residueEqZero : LieRangeCondition F) : SubringCharZeroCondition G := fun D E r A P R sd cm sp o => by
+theorem evalEqFderiv (h : WithTopCondition F G) (evalEqPow : ProConditionCharPCondition F) (argumentInProof_503 : LieRangeCondition F) : SubringCharZeroCondition G := fun D E r A P R sd cm sp o => by
   have g := h.1
   have b := sd.1
   obtain ⟨l, y⟩ := submoduleIff_6.1 sd
@@ -130,7 +130,7 @@ theorem evalEqFderiv (h : WithTopCondition F G) (evalEqPow : ProConditionCharPCo
     obtain ⟨c, p, q, s⟩ := existsValuationSubringAlgebraMap g l m
     exact ⟨_, l.2.1.trans (h.valuationBound_10 R 0), _, (b2Impl b).trans (h.valuationBound_10 R 0), c, fun i => subringInProof_5.mono (h.valuationBound_10 R 7) (p i), fun i => subringInProof_5.mono (h.valuationBound_10 R 7) (q i),
       s.mono (h.valuationBound_10 R 7)⟩
-  obtain ⟨s, ne, Q, q⟩ := residueEqZero D E r A P R sd cm sp o
+  obtain ⟨s, ne, Q, q⟩ := argumentInProof_503 D E r A P R sd cm sp o
   have := ne.to_subtype
   have := cm.1
   obtain ⟨E', -, hF⟩ := finiteDimensionalIffStar E

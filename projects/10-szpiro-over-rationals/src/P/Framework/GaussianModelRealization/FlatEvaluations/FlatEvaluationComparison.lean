@@ -148,8 +148,8 @@ theorem singleIdentityEqAdjoinIdentity (hF : F.IsPositivelyHomogeneous) (hx : âˆ
   have ht : 0 < 1 / L := one_div_pos.2 hL
   rw [adjoinIdentityCMFieldProperties, â† evalIffIdentity_3 F hF ht, one_div_mul_cancel hL.ne']
   simp only [TagTransposeTransposeTheory.evalIffIdentity_5]
-  have cardLeMinpoly (e : PlanarTensorFamily (UniformDyadicSample I j)) : e.up (-0) = e := by simp [PlanarTensorFamily.up]
-  rw [cardLeMinpoly]
+  have argumentInProof_453 (e : PlanarTensorFamily (UniformDyadicSample I j)) : e.up (-0) = e := by simp [PlanarTensorFamily.up]
+  rw [argumentInProof_453]
   exact WeightedLabelledTensor.notNotIteTrueEq F 1
     (zXCondition_adjoinIdentity (fun _ => (PlanarTensorFamily.evalIff_14 _).1.trans aevalIff_13.2) (fun i => (eqvEvalIff (hx i) ht.le).2.up le_rfl) _)
     (zXCondition_adjoinIdentity (fun _ => aevalIff_13.1.trans (PlanarTensorFamily.evalIff_14 _).2) (fun i => (eqvEvalIff (hx i) ht.le).1.up le_rfl) _)

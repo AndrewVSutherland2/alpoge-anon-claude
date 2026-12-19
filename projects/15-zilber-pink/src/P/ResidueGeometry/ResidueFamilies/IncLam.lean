@@ -68,16 +68,16 @@ theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_8 (h₀ : 10 ≤ C₀) (c
     with s binEntropyBound card hJImpl hl ⟨_, _, _, anti⟩ 𝒮 ς e y x V V' hx mulEqCard hVV' h
   clear hAddLeArithmetic
   refine EvalGtNcardCondition.mono h le_rfl fun p H E hE => ?_
-  obtain ⟨E₀, valuationIdentity_2, isOpenMemTarget⟩ := mulEqCard.2 p
+  obtain ⟨E₀, valuationIdentity_2, argumentInProof_479⟩ := mulEqCard.2 p
   have j0Impl : 0 ≤ s.J⁻¹ := by positivity
   have hPowerSeriesGt : s.J⁻¹ ≤ 1 / 4 := by rw [one_div]; gcongr
   have hat : FilterPrimesPrimesCondition s E₀ V := by
-    refine ⟨valuationIdentity_2, (ENNRealIsDenseTheory.addBound_5 isOpenMemTarget hVV' fun ω h₁ h₂ => ?_).trans ?_⟩
+    refine ⟨valuationIdentity_2, (ENNRealIsDenseTheory.addBound_5 argumentInProof_479 hVV' fun ω h₁ h₂ => ?_).trans ?_⟩
     · rw [not_not] at h₁ h₂ ⊢
       rw [h₁, submoduleInProof_2, submoduleInProof_2, h₂]
     · nlinarith [mul_le_mul_of_nonneg_left hPowerSeriesGt (pow_nonneg j0Impl 4)]
   have matrixInProof_15 : eventProbability (fun ω => E₀ ω ≠ E ω) ≤ s.J⁻¹ ^ 3 := by
-    refine (ENNRealIsDenseTheory.addBound_5 isOpenMemTarget hE.2 fun ω h₁ h₂ => ?_).trans ?_
+    refine (ENNRealIsDenseTheory.addBound_5 argumentInProof_479 hE.2 fun ω h₁ h₂ => ?_).trans ?_
     · rw [not_not] at h₁ h₂ ⊢
       rw [h₁, h₂]
     · nlinarith [mul_le_mul_of_nonneg_left hPowerSeriesGt (pow_nonneg j0Impl 4), mul_le_mul_of_nonneg_left hPowerSeriesGt (pow_nonneg j0Impl 3),
@@ -113,7 +113,7 @@ theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_3 (c : ℕ)
   have root : 10 * √(Arithmetic.ScaleRegime.sumIffAeval s) ≤ (Arithmetic.ScaleRegime.sumIffAeval s) := by
     have : 10 ≤ √(Arithmetic.ScaleRegime.sumIffAeval s) := Real.le_sqrt_of_sq_le (by linarith)
     nlinarith [Real.mul_self_sqrt (show 0 ≤ (Arithmetic.ScaleRegime.sumIffAeval s) by linarith)]
-  have isOpenMemTarget : ∀ p E, IsUniformLocal E → dist (A.reduceFiltration p.1 y) ((𝒮 p).evalEqZero_2 (x p E)) ≤ e →
+  have argumentInProof_479 : ∀ p E, IsUniformLocal E → dist (A.reduceFiltration p.1 y) ((𝒮 p).evalEqZero_2 (x p E)) ≤ e →
       dist (A.reduceFiltration p.1 (y.truncate a)).shiftByNegFirstMoment ((𝒮 p).evalEqZero_2 (x p E)) ≤ e + s.tiImpl (c + 1) ∧
         |(y.truncate a).firstMoment| ≤ e + s.tiImpl (c + 1) := fun p E hE H => by
     obtain ⟨sub, hn, mean⟩ := hx p E hE
@@ -129,7 +129,7 @@ theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_3 (c : ℕ)
     exact ⟨h₄.1.trans h₃, h₄.2.trans h₃⟩
   obtain ⟨p, hp⟩ := EvalGtNcardCondition.jLeFinrank h renamingInProof_10 hn
   obtain ⟨E, hE⟩ := hat mulEqCard p
-  have mean := (isOpenMemTarget p E hE.1 (hp E hE)).2
+  have mean := (argumentInProof_479 p E hE.1 (hp E hE)).2
   have mulMemOfReal : s.tiImpl (c + 1) ≤ 1 / 2 := by
     have := anti (show 0 + 0 + 1 ≤ c + 1 by omega)
     rw [pow_zero, Sc.tiImpl, Sc.tiImpl, pow_zero] at small
@@ -138,7 +138,7 @@ theorem _root_.Arithmetic.ScaleRegime.arithmeticSubIff_3 (c : ℕ)
     linarith
   refine ⟨_, (hy.inlConditionLeDist hA a).mono (by linarith) le_rfl, EvalGtNcardCondition.mono h le_rfl fun p H E hE => ?_⟩
   rw [Lift.resIdentity_6]
-  exact (isOpenMemTarget p E hE.1 (H E hE)).1.trans (by linarith [anti (Nat.le_succ c)])
+  exact (argumentInProof_479 p E hE.1 (H E hE)).1.trans (by linarith [anti (Nat.le_succ c)])
 theorem _root_.Arithmetic.ScaleRegime.bLeIsRat (c : ℕ)
     [Arithmetic.ScaleRegime.Bd (C : ℝ)] (hAddLeArithmetic : 30 * c + 49 ≤ Arithmetic.ScaleRegime.subringInProof.be) : ∃ C' : ℕ, C' = 30 * c + 47 ∧ (∀ᶠ s : Sc in Arithmetic.ScaleRegime.subIff_2, ∀ (𝒮 : Arithmetic.ScaleRegime.FamImpl A n C₀ s) {Γ : Type} (Z : MixedSampleSpace → Γ) (v : A.M.F)
     (R B : ℝ) (existsAnalyticAtMulPos : ∀ p, (𝒮 p).W.M.F), Loc Z → IsRat d v R B → R ≤ s.lam ^ c → B ≤ 2 * s.J ^ 2 →
@@ -157,8 +157,8 @@ theorem _root_.Arithmetic.ScaleRegime.bLeIsRat (c : ℕ)
   obtain ⟨I, hI, hIP⟩ := ((Lift.distBound_27 hZImpl v mvPowerSeriesConstantCoeff_5).and
     (eventually_all.2 fun p => Lift.distBound_27 hZImpl (existsAnalyticAtMulPos p) mvPowerSeriesConstantCoeff_5)).exists
   have := Lift.subgroupInProof_26 Z I
-  obtain ⟨w, hw, isOpenMemTarget, hMeanRat⟩ := mean (Lift.subgroupInProof_23 Z I) v R B hvImpl (hR.trans (pow_le_pow_right₀ hl c.le_succ)) hB
-  refine ⟨w, hw, (dist_triangle _ _ _).trans ((add_le_add isOpenMemTarget hI).trans (by linarith)),
+  obtain ⟨w, hw, argumentInProof_479, hMeanRat⟩ := mean (Lift.subgroupInProof_23 Z I) v R B hvImpl (hR.trans (pow_le_pow_right₀ hl c.le_succ)) hB
+  refine ⟨w, hw, (dist_triangle _ _ _).trans ((add_le_add argumentInProof_479 hI).trans (by linarith)),
     hMeanRat.mono (by linarith) fun p h₁ => ?_⟩
   have h₂ := Lift.distBound_59 (Lift.subgroupInProof_23 Z I) (A.reduceFiltration p.1 v) ((𝒮 p).evalEqZero_2 (existsAnalyticAtMulPos p))
   have h₃ := hIP p
@@ -176,9 +176,9 @@ theorem _root_.Arithmetic.ScaleRegime.isRelPrimeBind (c : ℕ)
     with s proj small hl ⟨_, _, pos, anti⟩ 𝒮 v R B existsAnalyticAtMulPos hvImpl hR hB
   clear hAddLeArithmetic hArithmetic_2
   rw [pow_zero, mul_one, add_zero] at small
-  obtain ⟨w, -, isOpenMemTarget, hMeanRat⟩ := proj 𝒮 (fun _ => ()) v R B existsAnalyticAtMulPos ⟨∅, fun _ _ _ => rfl⟩ hvImpl
+  obtain ⟨w, -, argumentInProof_479, hMeanRat⟩ := proj 𝒮 (fun _ => ()) v R B existsAnalyticAtMulPos ⟨∅, fun _ _ _ => rfl⟩ hvImpl
     (hR.trans (pow_le_pow_right₀ hl c.le_succ)) hB
-  rw [polynomialIffIdentity_2, (matrixConditionIffPolynomialIff v).1 (matrixCondition_2 hvImpl.mean)] at isOpenMemTarget
+  rw [polynomialIffIdentity_2, (matrixConditionIffPolynomialIff v).1 (matrixCondition_2 hvImpl.mean)] at argumentInProof_479
   refine hMeanRat.mono (anti c.le_succ) fun p h => ?_
   rw [polynomialIffIdentity_2] at h
   have := dist_triangle_left ((𝒮 p).evalEqZero_2 (polynomialIff (existsAnalyticAtMulPos p))) 0 (A.reduceFiltration p.1 w)

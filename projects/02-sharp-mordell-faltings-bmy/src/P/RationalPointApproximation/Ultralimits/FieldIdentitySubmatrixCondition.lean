@@ -49,7 +49,7 @@ theorem sumEqSubmodule (h : L.LamLowDepData) : FieldIdentitySubmatrixCondition L
       (L.U : ℝ) ^ i * (L.S.c₀ * (L.S.ratFuncSubmodule : ℝ) ^ 3) := fun {a i} a0 ha =>
     (mul_le_mul (mul_le_mul_of_nonneg_left sq c0) ha a0 (by positivity)).trans_eq (by ring)
   have xNeZeroIsHomogeneousXNotMem : 0 ≤ L.S.c₀ * (L.S.ratFuncSubmodule : ℝ) ^ 3 := by positivity
-  have logLeNatAbs : ∀ {a : ℝ}, 1 ≤ a → 0 ≤ Real.log a ∧ Real.log a ≤ a := fun ha =>
+  have argumentInProof_481 : ∀ {a : ℝ}, 1 ≤ a → 0 ≤ Real.log a ∧ Real.log a ≤ a := fun ha =>
     ⟨Real.log_nonneg ha, Real.log_le_self (zero_le_one.trans ha)⟩
   have hMulEqOneLeMulOfOneLeOfOneLe_3 : (1 : ℝ) ≤ m * L.ρ := by nlinarith
   have hJImpl : L.J ≤ L.h := by
@@ -75,11 +75,11 @@ theorem sumEqSubmodule (h : L.LamLowDepData) : FieldIdentitySubmatrixCondition L
   · rw [top]
     nlinarith [finrankEqSubmodule (show 1 < 4 by norm_num)]
   · rw [← hm, logInProof_7]
-    have t₁ := term (a := m * Real.log (2 * m)) (i := 12) (mul_nonneg (by linarith) (logLeNatAbs (by linarith)).1) (by
+    have t₁ := term (a := m * Real.log (2 * m)) (i := 12) (mul_nonneg (by linarith) (argumentInProof_481 (by linarith)).1) (by
       refine le_trans ?_ (le_mul_of_one_le_right (by positivity) R1Impl)
       rw [show 12 = 6 + 6 from rfl, pow_add]
-      exact mul_le_mul (by linarith) ((logLeNatAbs (by linarith)).2.trans (by linarith)) (logLeNatAbs (by linarith)).1 (by positivity))
-    have t₂ := term (a := Real.log (2 * m * L.ρ)) (i := 12) (logLeNatAbs (by linarith)).1 ((logLeNatAbs (by linarith)).2.trans (by
+      exact mul_le_mul (by linarith) ((argumentInProof_481 (by linarith)).2.trans (by linarith)) (argumentInProof_481 (by linarith)).1 (by positivity))
+    have t₂ := term (a := Real.log (2 * m * L.ρ)) (i := 12) (argumentInProof_481 (by linarith)).1 ((argumentInProof_481 (by linarith)).2.trans (by
       rw [mul_assoc]
       exact mul_le_mul (by linarith [finrankEqSubmodule (show 0 < 12 by norm_num)]) hMulIdentity_17 (by positivity) (by positivity)))
     have t₃ := mul_le_mul_of_nonneg_right (finrankEqSubmodule (show 18 < 60 by norm_num)) xNeZeroIsHomogeneousXNotMem
@@ -90,7 +90,7 @@ theorem sumEqSubmodule (h : L.LamLowDepData) : FieldIdentitySubmatrixCondition L
       _ ≤ L.h := by linarith
   · rw [← hm, logInProof_6, eK]
     have one' : (1 : ℝ) ≤ 2 * m * (m * L.ρ) := one_le_mul_of_one_le_of_one_le (by linarith) hMulEqOneLeMulOfOneLeOfOneLe_3
-    have t := term (i := 60) (logLeNatAbs one').1 ((logLeNatAbs one').2.trans (mul_le_mul
+    have t := term (i := 60) (argumentInProof_481 one').1 ((argumentInProof_481 one').2.trans (mul_le_mul
       (by linarith [pow_le_pow_right₀ U1Impl (show 6 ≤ 60 by norm_num)]) hMulIdentity_17 (by positivity) (by positivity)))
     have hT : L.J ≤ L.top := hJImpl.trans (top ▸ le_mul_of_one_le_left (by linarith) (one 4))
     have := mul_le_mul_of_nonneg_right (show 2 + 8 * (L.U : ℝ) ^ 5 / 2 + 1 ≤ (L.U : ℝ) ^ 14 by

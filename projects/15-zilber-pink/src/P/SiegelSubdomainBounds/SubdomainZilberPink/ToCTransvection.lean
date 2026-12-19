@@ -123,7 +123,7 @@ theorem AlgebraicNumbersMatrixIntermediate.vEqZero : ∃ (F : Pt g → FrameMatr
     LinearMap.ext fun x => Subtype.ext (show 1 * x.1 * 1ᵀ = x.1 by rw [transpose_one, one_mul, mul_one])⟩,
     fun a a' => LinearMap.ext fun x => Subtype.ext (show a * a' * x.1 * (a * a')ᵀ = a * (a' * x.1 * a'ᵀ) * aᵀ by
       simp only [transpose_mul, mul_assoc])⟩
-  obtain ⟨p, q, p0, q0, natDegreeEqEval⟩ : ∃ p q : ℕ, 0 < p ∧ 0 < q ∧ ∀ a : Pt g, a.det ≠ 0 → LinearMap.det (cg a) ^ p = a.det ^ q := by
+  obtain ⟨p, q, p0, q0, argumentInProof_493⟩ : ∃ p q : ℕ, 0 < p ∧ 0 < q ∧ ∀ a : Pt g, a.det ≠ 0 → LinearMap.det (cg a) ^ p = a.det ^ q := by
     cases g with
     | zero => exact ⟨1, 1, one_pos, one_pos, fun a _ => by rw [Subsingleton.elim a 1, map_one, map_one, det_one]⟩
     | succ m =>
@@ -145,7 +145,7 @@ theorem AlgebraicNumbersMatrixIntermediate.vEqZero : ∃ (F : Pt g → FrameMatr
     ⟨⟨h.bij.1 t, valuationBound fun x => smul_right_injective _ (two_ne_zero (α := ℂ)) ?_, ?_⟩, fun β γ a =>
       ⟨LinearMap.toMatrix B B (cg (den β.1 τ)), valuationBound fun x => overEqLift (w := β.1.map (Int.castRingHom ℂ)) (w' := β⁻¹.1.map (Int.castRingHom ℂ))
         (by rw [← Matrix.map_mul, SiegelModularVarieties.colIdentityMemValuationSubring.mulEqOne_16]; exact map_one (Int.castRingHom ℂ).mapMatrix) ?_,
-        by rw [LinearMap.det_toMatrix, natDegreeEqEval _ (((SiegelModularVarieties.zmultiplesInProof g).2.1 β).2 τ t).1]⟩⟩⟩
+        by rw [LinearMap.det_toMatrix, argumentInProof_493 _ (((SiegelModularVarieties.zmultiplesInProof g).2.1 β).2 τ t).1]⟩⟩⟩
   · have e : toC (SiegelModularVarieties.ofRealIdentity τ) = (2 : ℂ) • rangeInclusion ℂ b fun i => π τ i := by
       rw [h.ofRealIdentity τ t, ← map_smul, ← map_smul]
       exact (rangeInclusionIdentity_2 ofRealHom _).trans (congrArg _ (funext fun i => by simp))

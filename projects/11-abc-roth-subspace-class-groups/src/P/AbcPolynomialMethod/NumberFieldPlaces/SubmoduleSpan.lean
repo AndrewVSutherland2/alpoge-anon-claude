@@ -96,22 +96,22 @@ theorem submoduleSpanInProof_21 : SingleSubmoduleCondition_2 := by
   let r : Φ → Fin s → ℤ := fun φ k => freeChooseBasis.repr ⟨ν φ, hν φ⟩ (e.symm k)
   choose P hP using fun k => (Submodule.mem_span_range_iff_exists_fun ℤ).1 (hb k)
   let matrixInProof_20 : Matrix (Fin s) (Fin s) ℚ := Matrix.of fun a k => b k a
-  let countableAlgebraicNumbers : Matrix (Fin s) (Fin s) ℚ := Matrix.of fun a k => (c a k : ℚ)
-  have hCBound_2 : countableAlgebraicNumbers * matrixInProof_20ᵀ = 1 := by
+  let argumentInProof_456 : Matrix (Fin s) (Fin s) ℚ := Matrix.of fun a k => (c a k : ℚ)
+  have hCBound_2 : argumentInProof_456 * matrixInProof_20ᵀ = 1 := by
     ext a a'
     have h := hcoord _ (h1 a) a'
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, matrixInProof_20, countableAlgebraicNumbers, c,
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, matrixInProof_20, argumentInProof_456, c,
         Matrix.one_apply]
     rw [h, Pi.single_apply]
     by_cases ha : a = a'
     · subst ha; simp
     · simp [ha, Ne.symm ha]
-  have hBc : matrixInProof_20ᵀ * countableAlgebraicNumbers = 1 := mul_eq_one_comm.1 hCBound_2
+  have hBc : matrixInProof_20ᵀ * argumentInProof_456 = 1 := mul_eq_one_comm.1 hCBound_2
   have hentry : ∀ k j, ∑ a, b k a * (c a j : ℚ) = if k = j then 1 else 0 := by
     intro k j
     have h := congrFun (congrFun hBc k) j
-    simpa [Matrix.mul_apply, Matrix.one_apply, matrixInProof_20, countableAlgebraicNumbers] using h
-  have hdetImpl : countableAlgebraicNumbers.det * matrixInProof_20.det = 1 := by
+    simpa [Matrix.mul_apply, Matrix.one_apply, matrixInProof_20, argumentInProof_456] using h
+  have hdetImpl : argumentInProof_456.det * matrixInProof_20.det = 1 := by
     have h := congrArg Matrix.det hCBound_2
     rwa [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h
   set x := matrixInProof_20.det with hx
@@ -126,7 +126,7 @@ theorem submoduleSpanInProof_21 : SingleSubmoduleCondition_2 := by
           rw [Finset.sum_comm]
           exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun a _ => by ring
       _ = r φ j := by simp [hentry]
-  have hli : LinearIndependent ℚ fun j => countableAlgebraicNumbersᵀ j :=
+  have hli : LinearIndependent ℚ fun j => argumentInProof_456ᵀ j :=
     Matrix.linearIndependent_rows_of_det_ne_zero
         (by rw [Matrix.det_transpose]; exact left_ne_zero_of_mul_eq_one hdetImpl)
   let b₁ := Module.Basis.mk hli (hli.span_eq_top_of_card_eq_finrank' (by simp)).ge
@@ -158,11 +158,11 @@ theorem submoduleSpanInProof_21 : SingleSubmoduleCondition_2 := by
     rw [hb₁]
     exact addSubgroupMembership_31 fun a => c a j
   have hidx := AddSubgroup.relIndex_eq_abs_det L₁ L₂ H b₁ (Pi.basisFun ℚ (Fin s)) rfl rfl
-  have hdb : (Pi.basisFun ℚ (Fin s)).det b₁ = countableAlgebraicNumbers.det := by
-    rw [Pi.basisFun_det_apply, ← Matrix.det_transpose countableAlgebraicNumbers]
+  have hdb : (Pi.basisFun ℚ (Fin s)).det b₁ = argumentInProof_456.det := by
+    rw [Pi.basisFun_det_apply, ← Matrix.det_transpose argumentInProof_456]
     congr 1
     ext j a
-    simp [hb₁, countableAlgebraicNumbers]
+    simp [hb₁, argumentInProof_456]
   rw [hdb, eq_inv_of_mul_eq_one_left hdetImpl] at hidx
   have hR : ((L₁.relIndex L₂ : ℕ) : ℝ) = |(x : ℝ)|⁻¹ := by
     have h := congrArg (fun t : ℚ => (t : ℝ)) hidx

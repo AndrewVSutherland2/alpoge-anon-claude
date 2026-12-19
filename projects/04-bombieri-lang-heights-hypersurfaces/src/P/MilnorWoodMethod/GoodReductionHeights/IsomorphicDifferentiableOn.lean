@@ -60,7 +60,7 @@ private lemma continuousGt_2 (s : K) : Continuous fun φ : MvPolynomialAevalCond
 
 end Values
 
-section Rooting
+section Auxiliary
 variable {y : Fin d → K} (A : GenIndexLocRedData k y n) {R : Subalgebra k K} {U : SpaceMvPolynomialIsCoveringMapOnData (MvPolynomialAevalCondition R) n}
 
 private lemma normLeC_18 {b : Fin A.N} {T : ValuationAlgebraMapNatTraceDualData (MvPolynomialAevalCondition R) n} (hT : A.DifferentiableOnBallCondition b T) {s : K} (hs : s ∈ A.ring b) :
@@ -165,7 +165,7 @@ private lemma isomorphicGtLog (hR : A.SignIdentityWittVectorCondition R) {b : Fi
     rw [Real.log_mul hM2.ne' hn.ne'] at h
     linarith [le_max_right (Real.log (∑ i, M i ^ 2 + 1)) (Real.log (max M₀ 1 ^ 2))]
 
-end Rooting
+end Auxiliary
 
 section CharZeroFilterConditionCondition
 variable (A : MvPolynomialLenData k K n) {R : Subalgebra k K} {U : SpaceMvPolynomialIsCoveringMapOnData (MvPolynomialAevalCondition R) n}

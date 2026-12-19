@@ -32,7 +32,7 @@ theorem factorialBoundSubring_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : 
   have l1 := (rStrictBound grImpl R).le
   have l2Impl := (rStrictBound grImpl (F R)).le
   obtain ⟨_, _, go⟩ := valuationLtOne g M lv
-  have submoduleInProof_8 := a.b.extInProof_2 g r M _ _ go
+  have argumentInProof_510 := a.b.extInProof_2 g r M _ _ go
   obtain ⟨E', e', h', hToNNRealIdentity_2⟩ := pd _ _ R modularFormEta toNNRealInProof
   obtain ⟨U, u1, primrecGtUnpair, wittVector⟩ := wittVector_3 B.prodIdentity_2 h'
   obtain ⟨α, a1, a2, a3⟩ := subalgebraIdentity_16 B.prodIdentity_2
@@ -67,10 +67,10 @@ theorem factorialBoundSubring_3 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : 
   refine (congrArg (ElimCardValuationSubringCondition _) (funext fun z => propext ⟨?_, ?_⟩)).mp K
   · rintro ⟨u, v, w, ⟨_, ⟨γ, g1, δ, g2, q, k, rfl⟩, pa⟩, ⟨y₁, m1, s, s', s0, s1, e1⟩, ⟨y₂, prodEqMul, t, t', t0, t1, e2⟩, e⟩
     obtain ⟨p, n, rfl⟩ := (W q).1 k
-    obtain ⟨j, hj⟩ := (submoduleInProof_8.off p.1 n.1).2 none
+    obtain ⟨j, hj⟩ := (argumentInProof_510.off p.1 n.1).2 none
     have bs := ((S.C B.E).base M m0 maxLeMaxRightMap).1
     obtain ⟨p1, p2⟩ := cDistinct_2 (x := u) (x' := v) (Function.ne_iff.2 ⟨_, hj⟩) (bs.model.ne _ (filterMembership n))
-      (invNeZeroSmulSmul (mulNeZeroSmulSmul (matrixInProof_506 (((submoduleInProof_8.mem γ).1 g1).2 _ n.1) (arithmeticActionInProof_2 x (S.C B.E) m0 maxLeMaxRightMap (filterMembership n) g2)) pa))
+      (invNeZeroSmulSmul (mulNeZeroSmulSmul (matrixInProof_506 (((argumentInProof_510.mem γ).1 g1).2 _ n.1) (arithmeticActionInProof_2 x (S.C B.E) m0 maxLeMaxRightMap (filterMembership n) g2)) pa))
     obtain ⟨δ₁, d1, rfl⟩ := (bs.sep _ (filterMembership n) _ m1).1 (invNeZeroSmulSmul (mulNeZeroSmulSmul ⟨s, s0, congrArg Prod.fst e1⟩ p2))
     obtain ⟨δ₂, d2, rfl⟩ := (bs.sep _ (filterMembership n) _ prodEqMul).1 (invNeZeroSmulSmul (mulNeZeroSmulSmul ⟨t, t0, congrArg Prod.fst e2⟩ p2))
     obtain ⟨β, -, β', d3, mulLePow⟩ := ((y.lp _ _ _ _ B.prodIdentity_2).1 M δ₁ maxLeMaxRightMap).1 d1

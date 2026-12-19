@@ -28,7 +28,7 @@ theorem uniformPointsAevalIffMap (SubringSubtypeCondition : DomIntegralIdentityF
   rw [SiegelOptimalBounds.addIdentity_3] at hWithReducible_4 hPolynomialIdentityIdentity_2 hC
   obtain ⟨N₀, hDiag, diag⟩ := existsSubBaseVar SubringSubtypeCondition l g r
   obtain ⟨c', 𝒯, valuationLtOne, -⟩ := lw.2.1 g (.inl rfl)
-  have submoduleInProof_8 := hM g r M c' 𝒯 valuationLtOne
+  have argumentInProof_510 := hM g r M c' 𝒯 valuationLtOne
   obtain ⟨n, hn⟩ : ∃ n, Fintype.card (toLexInProof g M × Finset (elimAddCases g r M) × elimAddCases g r M) = n := ⟨_, rfl⟩
   obtain ⟨q, hq⟩ : ∃ q, Fintype.card (elimAddCases g r M) = q := ⟨_, rfl⟩
   have hPolynomialIdentityIdentity_8 : n ≤ SiegelOptimalBounds.E 2 R₀ := (by refine SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 (k := 1) hB₀ ?_) (by norm_num); rw [← hn, Fintype.card_prod, Fintype.card_prod, Fintype.card_finset]; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.up (by with_reducible assumption) (by norm_num)) | exact SiegelOptimalBounds.Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly _ (by with_reducible assumption)) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.max) | (apply SiegelOptimalBounds.Le.of_le_65536'; decide))
@@ -60,8 +60,8 @@ theorem uniformPointsAevalIffMap (SubringSubtypeCondition : DomIntegralIdentityF
     fun h => submoduleInProof_279 (by positivity) fun O ⟨_, p, q⟩ => q.elim (· h) fun ⟨χ, x, _, t⟩ =>
       p.2 ⟨χ, x, fun S hS => by rw [(Submodule.mem_bot ℚ).1 hS]; simp [idealSpan_2], t⟩
   by_cases eq : rtImpl (OptimalSubvarieties.co M T') = rtImpl (OptimalSubvarieties.co M T)
-  · obtain ⟨x, hx⟩ := (submoduleInProof_8.off T hy.1).2 none
-    obtain ⟨γ, g1, g2⟩ := submoduleInProof_8.sep T hy.1 T' hy'.1 (simpAllOneNeZero (fun z => hx (congrFun z _)) eq)
+  · obtain ⟨x, hx⟩ := (argumentInProof_510.off T hy.1).2 none
+    obtain ⟨γ, g1, g2⟩ := argumentInProof_510.sep T hy.1 T' hy'.1 (simpAllOneNeZero (fun z => hx (congrFun z _)) eq)
     exact ⟨.inr (g2 ▸ diag 𝔲 γ _ (baseVarInProof_2 l g1) (by linarith) T hy.1), .inl (emp ⟨γ, g1, T, yMemSubmoduleSubmodule _ hy.1, g2⟩)⟩
   by_cases out : ∃ t, ThetaCaseWitness (M := M) 𝔲 (P ^ c) B T T' (.inl t)
   · obtain ⟨t, o⟩ := out
@@ -154,7 +154,7 @@ theorem uniformPointsAevalIffMap (SubringSubtypeCondition : DomIntegralIdentityF
     · rintro (_ | i) -
       exacts [(wt k).2.1 M M0, cls i]
     · rcases ((O.valuation_le_one_iff _).2 (natCast_mem O M)).eq_or_lt with v | v
-      · obtain ⟨i, hi⟩ := existsHaveIExistsMax M0 hy hy' ((submoduleInProof_8.off T' hy'.1).2 none) eq v h.1 h.2.1 h.2.2
+      · obtain ⟨i, hi⟩ := existsHaveIExistsMax M0 hy hy' ((argumentInProof_510.off T' hy'.1).2 none) eq v h.1 h.2.1 h.2.2
         exact ⟨some i, Finset.mem_univ _, hi⟩
       · exact ⟨none, Finset.mem_univ _, v⟩
     · simp only [Fintype.sum_option, Option.elim, Finset.sum_const, Finset.card_univ, hn, nsmul_eq_mul]
@@ -188,7 +188,7 @@ theorem mPosExistsCardMap (SubringSubtypeCondition : DomIntegralIdentityFinFaceD
   rw [SiegelOptimalBounds.addIdentity_3] at hWithReducible_4 hPolynomialIdentityIdentity_2 hC
   obtain ⟨normedFieldEqNorm, n0, n1⟩ := valuePos_100 r
   obtain ⟨c', 𝒯, valuationLtOne, hT⟩ := lw.2.1 g (.inl rfl)
-  have submoduleInProof_8 := hM g r M c' 𝒯 valuationLtOne
+  have argumentInProof_510 := hM g r M c' 𝒯 valuationLtOne
   obtain ⟨q₀, hq₀⟩ : ∃ q, Fintype.card (toLexInProof g M) = q := ⟨_, rfl⟩
   obtain ⟨q, hq⟩ : ∃ q, Fintype.card (elimAddCases g r M) = q := ⟨_, rfl⟩
   have pAImpl := (SiegelOptimalBounds.addSubgroupInProof_6.const 2).mul SiegelOptimalBounds.addSubgroupInProof_6.idImpl
@@ -205,12 +205,12 @@ theorem mPosExistsCardMap (SubringSubtypeCondition : DomIntegralIdentityFinFaceD
   clear hAddSubgroupConst pAImpl filterIdentity pE existsIsUnitFactorial_2 pW pPImpl hCardBoundIdentity hCardBoundIdentity_3 hPolynomialIdentityIdentity_17 hWithReducible_4 hPolynomialIdentityIdentity_2
   obtain ⟨a, a2, a1, top⟩ := powBoundInProof_337 A2
   replace top := top e _ (he a a2)
-  obtain ⟨⟨U₀, u1, primrecGtUnpair⟩, wittVector⟩ := submoduleInProof_8.off T hy.1
-  have evalEqFderiv := fun O p => addGt_55 (A := 2 * a) (O := O) (p := p) M0 hy ((hT _).1 u1) (Finset.prod_ne_zero_iff.1 primrecGtUnpair) n0
+  obtain ⟨⟨U₀, u1, primrecGtUnpair⟩, wittVector⟩ := argumentInProof_510.off T hy.1
+  have argumentInProof_463 := fun O p => addGt_55 (A := 2 * a) (O := O) (p := p) M0 hy ((hT _).1 u1) (Finset.prod_ne_zero_iff.1 primrecGtUnpair) n0
     (fun o => (n1 o).2) C (by omega)
   beta_reduce at top
-  generalize 2 * a + (C + 1) * (2 * a) * (2 * a) * r = E at top evalEqFderiv
-  generalize (C + 1) * (2 * a) = N₀ at top evalEqFderiv
+  generalize 2 * a + (C + 1) * (2 * a) * (2 * a) * r = E at top argumentInProof_463
+  generalize (C + 1) * (2 * a) = N₀ at top argumentInProof_463
   obtain ⟨n, hn⟩ : ∃ n, q₀ * (q₀ * E ^ q) = n := ⟨_, rfl⟩
   obtain ⟨W, hW⟩ : ∃ W, (2 * E + 1) * (1 + N₀ * r) = W := ⟨_, rfl⟩
   obtain ⟨P, hP⟩ : ∃ P, 2 * a * (n * (m * W)) + E + 2 = P := ⟨_, rfl⟩
@@ -333,7 +333,7 @@ theorem mPosExistsCardMap (SubringSubtypeCondition : DomIntegralIdentityFinFaceD
     Fintype.card_fin, hq, smul_smul, smul_smul, mul_assoc q₀, hn, nsmul_eq_mul] at f2
   refine prodLeProdPowLePowLeftLe (submoduleInProof_114 wt ((wt k).2.1 M M0) (submoduleInProof_114 wt f1 f2 fun _ _ h => h) fun O ⟨p, pp, vp⟩ h => ?_) (fun _ h => h) ?_
   · refine ((O.valuation_le_one_iff _).2 (natCast_mem O M)).lt_or_eq.imp_right fun v => or_iff_not_imp_left.2 fun hn => ?_
-    exact evalEqFderiv O p pp vp v h fun i y0Impl π isUnitInProof_122 => not_le.1 fun le => hn ⟨i, y0Impl, π, isUnitInProof_122, le⟩
+    exact argumentInProof_463 O p pp vp v h fun i y0Impl π isUnitInProof_122 => not_le.1 fun le => hn ⟨i, y0Impl, π, isUnitInProof_122, le⟩
   · have := addBound_191 (n := n) (w := m * W) (P := P) h00Impl A2 a1 (by omega)
     have := Real.log_le_self w2Impl
     have : ht y / (2 * a : ℕ) ≤ ht y / A / 2 := by

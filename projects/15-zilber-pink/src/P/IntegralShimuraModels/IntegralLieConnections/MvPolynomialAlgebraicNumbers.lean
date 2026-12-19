@@ -743,16 +743,16 @@ theorem mvPolynomialIdentity_447 (m : T.AlgebraicNumbersMatrixIntermediate) (i0 
 
 
 
-theorem existsInjectiveAlgebraicNumbers {F : Type} [Field F] (countableAlgebraicNumbers : AlgebraicNumbersImpl →+* F) (A : Subring F) (ε : A →+* ℂ) :
+theorem existsInjectiveAlgebraicNumbers {F : Type} [Field F] (argumentInProof_456 : AlgebraicNumbersImpl →+* F) (A : Subring F) (ε : A →+* ℂ) :
     ∃ (S : Type) (_ : CommRing S) (ι : S →+* F) (j : A →+* S) (θ : S →+* ℂ) (σ : ℂ ≃+* ℂ),
       Function.Injective ι ∧ (∀ a, ι (j a) = a.1) ∧ (∀ a, θ (j a) = σ (ε a)) ∧
-      ∀ q : AlgebraicNumbersImpl, IsIntegral ℤ q → ∃ s, ι s = countableAlgebraicNumbers q ∧ θ s = q := by
+      ∀ q : AlgebraicNumbersImpl, IsIntegral ℤ q → ∃ s, ι s = argumentInProof_456 q ∧ θ s = q := by
   classical
-  let C : Set F := countableAlgebraicNumbers '' {q | IsIntegral ℤ q}
+  let C : Set F := argumentInProof_456 '' {q | IsIntegral ℤ q}
   let S0 : Subalgebra A F := Algebra.adjoin A C
   have hIsIntegralEqIsIntegralAlgebraMap : ∀ y ∈ C, IsIntegral A y := by
     rintro _ ⟨q, hq, rfl⟩
-    have h1 : IsIntegral ℤ (countableAlgebraicNumbers q) := hq.map countableAlgebraicNumbers.toIntAlgHom
+    have h1 : IsIntegral ℤ (argumentInProof_456 q) := hq.map argumentInProof_456.toIntAlgHom
     exact h1.tower_top
   haveI : Algebra.IsIntegral A S0 := Algebra.IsIntegral.adjoin hIsIntegralEqIsIntegralAlgebraMap
   have hinj : Function.Injective (algebraMap A S0) := fun a b h => by
@@ -760,8 +760,8 @@ theorem existsInjectiveAlgebraicNumbers {F : Type} [Field F] (countableAlgebraic
     exact Subtype.ext h'
   obtain ⟨η, hη⟩ := algebraMapIdentity_563 (R := A) (S := S0) hinj ε
   let O := integralClosure ℤ AlgebraicNumbersImpl
-  have hO : ∀ q : O, countableAlgebraicNumbers (algebraMap O AlgebraicNumbersImpl q) ∈ S0 := fun q => Algebra.subset_adjoin ⟨q.1, q.2, rfl⟩
-  let padicAlgCl_21 : O →+* S0 := (countableAlgebraicNumbers.comp (algebraMap O AlgebraicNumbersImpl)).codRestrict S0 hO
+  have hO : ∀ q : O, argumentInProof_456 (algebraMap O AlgebraicNumbersImpl q) ∈ S0 := fun q => Algebra.subset_adjoin ⟨q.1, q.2, rfl⟩
+  let padicAlgCl_21 : O →+* S0 := (argumentInProof_456.comp (algebraMap O AlgebraicNumbersImpl)).codRestrict S0 hO
   let g : O →+* ℂ := η.comp padicAlgCl_21
   have hk : RingHom.ker g = ⊥ := Ideal.eq_bot_of_under_eq_bot (R := ℤ) (by
     ext n
@@ -774,9 +774,9 @@ theorem existsInjectiveAlgebraicNumbers {F : Type} [Field F] (countableAlgebraic
   let τ : AlgebraicNumbersImpl →+* ℂ := IsFractionRing.lift hg
   obtain ⟨σ, hσ⟩ := algebraicNumbersEqQ τ
   refine ⟨S0, inferInstance, S0.val.toRingHom, algebraMap A S0, σ.toRingHom.comp η, σ, Subtype.val_injective,
-    fun a => rfl, fun a => by simp [hη], fun q hq => ⟨⟨countableAlgebraicNumbers q, Algebra.subset_adjoin ⟨q, hq, rfl⟩⟩, rfl, ?_⟩⟩
+    fun a => rfl, fun a => by simp [hη], fun q hq => ⟨⟨argumentInProof_456 q, Algebra.subset_adjoin ⟨q, hq, rfl⟩⟩, rfl, ?_⟩⟩
   have h1 : τ (algebraMap O AlgebraicNumbersImpl ⟨q, hq⟩) = g ⟨q, hq⟩ := IsFractionRing.lift_algebraMap hg _
-  have h2 : g ⟨q, hq⟩ = η ⟨countableAlgebraicNumbers q, Algebra.subset_adjoin ⟨q, hq, rfl⟩⟩ := rfl
+  have h2 : g ⟨q, hq⟩ = η ⟨argumentInProof_456 q, Algebra.subset_adjoin ⟨q, hq, rfl⟩⟩ := rfl
   show σ (η _) = _
   rw [← h2, ← h1]
   exact hσ q
@@ -784,9 +784,9 @@ theorem existsInjectiveAlgebraicNumbers {F : Type} [Field F] (countableAlgebraic
 theorem isAlgebraicAlgebraicNumbers_2 : Algebra.IsAlgebraic ℤ AlgebraicNumbersImpl :=
   (IsFractionRing.comap_isAlgebraic_iff (A := ℤ) (K := ℚ) (C := AlgebraicNumbersImpl)).mpr inferInstance
 
-theorem qIdentity_32 {F S : Type} [Field F] [CommRing S] (countableAlgebraicNumbers : AlgebraicNumbersImpl →+* F) (ι : S →+* F) (θ : S →+* ℂ)
-    (hι : Function.Injective ι) (hint : ∀ q : AlgebraicNumbersImpl, IsIntegral ℤ q → ∃ s, ι s = countableAlgebraicNumbers q ∧ θ s = q)
-    (q : AlgebraicNumbersImpl) (s : S) (hs : ι s = countableAlgebraicNumbers q) : θ s = q := by
+theorem qIdentity_32 {F S : Type} [Field F] [CommRing S] (argumentInProof_456 : AlgebraicNumbersImpl →+* F) (ι : S →+* F) (θ : S →+* ℂ)
+    (hι : Function.Injective ι) (hint : ∀ q : AlgebraicNumbersImpl, IsIntegral ℤ q → ∃ s, ι s = argumentInProof_456 q ∧ θ s = q)
+    (q : AlgebraicNumbersImpl) (s : S) (hs : ι s = argumentInProof_456 q) : θ s = q := by
   haveI := isAlgebraicAlgebraicNumbers_2
   obtain ⟨y, hy, hyqImpl⟩ := (Algebra.IsAlgebraic.isAlgebraic (R := ℤ) q).exists_integral_multiple
   obtain ⟨s', hs', hIcoMembership⟩ := hint _ hyqImpl
@@ -797,9 +797,9 @@ theorem qIdentity_32 {F S : Type} [Field F] [CommRing S] (countableAlgebraicNumb
   rw [h3] at h2
   exact mul_left_cancel₀ (Int.cast_ne_zero.2 hy) h2
 
-theorem nNeMvPolynomial_5 {F S κ : Type} [Field F] [CommRing S] [Fintype κ] (countableAlgebraicNumbers : AlgebraicNumbersImpl →+* F) (ι : S →+* F) (θ : S →+* ℂ)
-    (hint : ∀ q : AlgebraicNumbersImpl, IsIntegral ℤ q → ∃ s, ι s = countableAlgebraicNumbers q ∧ θ s = q) (u : κ → S) (P : MvPolynomial κ AlgebraicNumbersImpl) :
-    ∃ N : ℤ, N ≠ 0 ∧ ∃ s : S, ι s = N * MvPolynomial.eval₂ countableAlgebraicNumbers (ι ∘ u) P ∧
+theorem nNeMvPolynomial_5 {F S κ : Type} [Field F] [CommRing S] [Fintype κ] (argumentInProof_456 : AlgebraicNumbersImpl →+* F) (ι : S →+* F) (θ : S →+* ℂ)
+    (hint : ∀ q : AlgebraicNumbersImpl, IsIntegral ℤ q → ∃ s, ι s = argumentInProof_456 q ∧ θ s = q) (u : κ → S) (P : MvPolynomial κ AlgebraicNumbersImpl) :
+    ∃ N : ℤ, N ≠ 0 ∧ ∃ s : S, ι s = N * MvPolynomial.eval₂ argumentInProof_456 (ι ∘ u) P ∧
       θ s = N * MvPolynomial.aeval (θ ∘ u) P := by
   classical
   haveI := isAlgebraicAlgebraicNumbers_2

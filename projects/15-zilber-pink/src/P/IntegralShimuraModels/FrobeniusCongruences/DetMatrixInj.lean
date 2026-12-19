@@ -38,7 +38,7 @@ theorem detMatrixInj_2 (epImpl : GaloisActionOnPoints.IsAlgebraicSubringConditio
       (by positivity))) (maxGt (tyInProof_2 S al D _ 𝔱 factorialBound).2 (tyInProof_3 S al D _ 𝔱 3 T o m factorialBound three_pos dvd_rfl is rfl)))
       (maxGt (maxGt R.1.2 R.2) (maxGt f2 (factorialBoundRec D _ 3 T o m three_pos dvd_rfl is _ 𝔱 l factorialBound R lp (lp.coprime_iff_not_dvd.1 expLeNorm.symm) d2))))
       (primeImp (maxGt_2 (maxGt_2 (maxGt_2 b2Impl idealSpan) (coprimeGt three_pos)) (maxGt_2 f1 (impPrimeGt ((subtypeEqIdeal T m m).2 x r)))))) ?_⟩
-  rintro p v hp ⟨⟨⟨⟨totalDegreeIffEval, tr⟩, mapDomainEqDegree, fr⟩, ⟨rc, finsuppAntidiagIffDegree⟩, f2, toAffinePoint⟩, ⟨⟨⟨G, integrableGt, -, b3Impl, -⟩, i⟩, p3Impl⟩, f1, pt⟩
+  rintro p v hp ⟨⟨⟨⟨argumentInProof_518, tr⟩, argumentInProof_483, fr⟩, ⟨rc, finsuppAntidiagIffDegree⟩, f2, toAffinePoint⟩, ⟨⟨⟨G, integrableGt, -, b3Impl, -⟩, i⟩, p3Impl⟩, f1, pt⟩
   obtain ⟨δ', ty⟩ := tr _ (t1 D _ 𝔱 factorialBound).1
   obtain ⟨δ, rfl⟩ := (o.inj.2 δ').2 ⟨_, ty.1.choose_spec⟩
   have ty' : PrimrecPrimrecRelCondition v (o.pr x) 𝔱 (o.mat δ) := matrixMapApply (Dvd.intro _ rfl) ty
@@ -53,8 +53,8 @@ theorem detMatrixInj_2 (epImpl : GaloisActionOnPoints.IsAlgebraicSubringConditio
   obtain ⟨k, H, H1, H2⟩ := (b3Impl rfl).2 j f specInProof fd
   have singleMembership : ∀ {σ}, v.IsAlgebraicValuationCondition σ → IsAlgebraicCoeffCondition v.V 1 σ := fun F a h _ => by rw [pow_one]; exact F a h
   refine ⟨_, ⟨ty, fun h a b => tr h ⟨a, b⟩, fun σ F => (F.elim (fun F => f2 σ fun a h _ => F a h) fun F => f1 σ (singleMembership F)).imp_right And.left,
-    totalDegreeIffEval.1, mapDomainEqDegree, ⟨fun σ y' u F n M j a => ?_, k, H, H1, secAdjoinIffEq _ x ▸ (H2 _ c.1).2 pairIdentity, fun y un => ?_⟩, fun σ u π F => finsuppAntidiagIffDegree σ u π (singleMembership F)⟩,
-    totalDegreeIffEval.2, (b3Impl rfl).1⟩
+    argumentInProof_518.1, argumentInProof_483, ⟨fun σ y' u F n M j a => ?_, k, H, H1, secAdjoinIffEq _ x ▸ (H2 _ c.1).2 pairIdentity, fun y un => ?_⟩, fun σ u π F => finsuppAntidiagIffDegree σ u π (singleMembership F)⟩,
+    argumentInProof_518.2, (b3Impl rfl).1⟩
   · obtain ⟨u₀, n₀⟩ := (f2 σ fun a h _ => F a h).2.1
     obtain ⟨β, b, rfl, e⟩ := existsSubMembershipY n₀ n
     have M0 := Nat.mul_pos three_pos (nPos hp a)

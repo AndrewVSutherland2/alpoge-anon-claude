@@ -49,7 +49,7 @@ theorem evalGt_27 (ops : DepSubCondition_2) (hN : K.LamLowDepData) (hS : DepTauC
     · rw [hw]; push_cast; ring
     · rw [hw, add_mul]; omega
 
-theorem powBoundInProof_857 (algebraMapGt : NumberFieldCondition_3) (hR : DepCondition_3) (box : SubmoduleCardCondition_5) (ops : DepSubCondition_2)
+theorem powBoundInProof_857 (argumentInProof_449 : NumberFieldCondition_3) (hR : DepCondition_3) (box : SubmoduleCardCondition_5) (ops : DepSubCondition_2)
     (hN : K.LamLowDepData) (hS : DepTauCardDepData K dep τ) {T T' : A.M.Sub Unit} {U : matrixDep_5 K dep} {ϱ realInProof_38 : ℝ}
     {c c' : ℕ} (hT : a.submoduleInProof_47 T U ϱ c) (hT' : a.submoduleInProof_47 T' U realInProof_38 c') (hcc : c + c' ≤ K.Q ^ 9) :
     RealValuedLattice.rankDistance T T' ≤ 2 * (ϱ + realInProof_38 + 1 / (K.Q : ℝ) ^ 60) := by
@@ -68,7 +68,7 @@ theorem powBoundInProof_857 (algebraMapGt : NumberFieldCondition_3) (hR : DepCon
         _ = K.Q ^ 60 := by rw [← pow_add]
     have h1 : 1 ≤ K.Q ^ 9 := Nat.one_le_pow _ _ (by have := hN.hLe_4; omega)
     exact_mod_cast (by omega : (c + c' + 1) * 2 ≤ K.Q ^ 60)
-  obtain ⟨P, hPW, hP₁, hP₂⟩ := (algebraMapGt K.S).cardInProof_4 ((algebraMapGt K.S).and h₁ h₂) (by
+  obtain ⟨P, hPW, hP₁, hP₂⟩ := (argumentInProof_449 K.S).cardInProof_4 ((argumentInProof_449 K.S).and h₁ h₂) (by
     have hm := mul_le_mul_of_nonneg_right hPowEqBy_176 hμ
     push_cast at hm ⊢
     linarith [hN.logBound])
@@ -90,9 +90,9 @@ theorem powBoundInProof_857 (algebraMapGt : NumberFieldCondition_3) (hR : DepCon
 end DepSubCondition
 
 theorem boxOps : DepConditionCondition_26 := by
-  intro algebraMapGt hR box ops A n ι _ _ K dep τ a hN hS
+  intro argumentInProof_449 hR box ops A n ι _ _ K dep τ a hN hS
   refine ⟨fun f U ϱ c x hx hc => ?_, fun T T' U ϱ realInProof_38 c c' hT hT' hcc =>
-    DepSubCondition.powBoundInProof_857 algebraMapGt hR box ops hN hS hT hT' hcc⟩
+    DepSubCondition.powBoundInProof_857 argumentInProof_449 hR box ops hN hS hT hT' hcc⟩
   have he : (0 : ℝ) ≤ 1 / (K.Q : ℝ) ^ 60 := by positivity
   refine DepSubCondition.succPowLePowRightLe ops hN hS (DepSubCondition.evalGt_27 ops hN hS f U ϱ c x hx hc) ?_
     (Nat.sub_le _ _)

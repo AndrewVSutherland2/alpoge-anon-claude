@@ -363,7 +363,7 @@ theorem matrixEqBijective {n n₁ : ℕ} (L : LieLattice n) (L₁ : LieLattice n
   rw [← LinearMap.range_eq_top]
   by_contra hR
   set R := LinearMap.range (matrixMulVecLin_3 ι ω)
-  have mapDomainEqDegree : ∀ (ω' : Matrix (Fin n₁) (Fin n₁) ℚ), (∀ z, ω' * ad L₁ ℚ z = ad L₁ ℚ z * ω') → ∀ x w,
+  have argumentInProof_483 : ∀ (ω' : Matrix (Fin n₁) (Fin n₁) ℚ), (∀ z, ω' * ad L₁ ℚ z = ad L₁ ℚ z * ω') → ∀ x w,
       ad L₁ ℚ (ι *ᵥ x) *ᵥ ((ω' * ι) *ᵥ w) = (ω' * ι) *ᵥ (ad L ℚ x *ᵥ w) := by
     intro ω' hc x w
     rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, ← Matrix.mul_assoc, ← hc, Matrix.mul_assoc, Matrix.mul_assoc, h]
@@ -371,7 +371,7 @@ theorem matrixEqBijective {n n₁ : ℕ} (L : LieLattice n) (L₁ : LieLattice n
     rintro x _ ⟨v, rfl⟩
     refine ⟨fun a => ad L ℚ x *ᵥ v a, ?_⟩
     rw [sumIdentity_831, sumIdentity_831, Matrix.mulVec_sum]
-    exact Finset.sum_congr rfl fun a _ => (mapDomainEqDegree (ω a) (hω a) x (v a)).symm
+    exact Finset.sum_congr rfl fun a _ => (argumentInProof_483 (ω a) (hω a) x (v a)).symm
   obtain ⟨ω', x₀, hc', hx₀⟩ : ∃ (ω' : Matrix (Fin n₁) (Fin n₁) ℚ) (x : Fin n → ℚ),
       (∀ z, ω' * ad L₁ ℚ z = ad L₁ ℚ z * ω') ∧ (ω' * ι) *ᵥ x ∉ R := by
     by_contra hno
@@ -384,7 +384,7 @@ theorem matrixEqBijective {n n₁ : ℕ} (L : LieLattice n) (L₁ : LieLattice n
   set K := Submodule.comap (Matrix.mulVecLin (ω' * ι)) R
   have hK : K = ⊥ ∨ K = ⊤ := smImpl K fun x y hy => by
     show (ω' * ι) *ᵥ (ad L ℚ x *ᵥ y) ∈ R
-    rw [← mapDomainEqDegree ω' hc' x y]; exact hByIdentity_441 x _ hy
+    rw [← argumentInProof_483 ω' hc' x y]; exact hByIdentity_441 x _ hy
   have K0 : K = ⊥ := hK.resolve_right fun ht => hx₀ (show x₀ ∈ K by rw [ht]; trivial)
   have colIdentityMemValuationSubring : P (e₀ + 1) := by
     refine ⟨Fin.snoc ω ω', fun a => Fin.lastCases (by simpa using hc') (fun i => by simpa using hω i) a, ?_⟩

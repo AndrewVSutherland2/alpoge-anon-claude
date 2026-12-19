@@ -66,7 +66,7 @@ theorem sMemEval (constantCoeffEqAdd : IdealInrBoundCondition) (O : ValuationSub
   have toExtInProof : ∀ l, X l ∉ inrBound (J ⊔ Ideal.span {C π}) := fun l h => by
     rw [ePImpl, Ideal.mem_comap, map_X] at h
     exact X_ne_zero l (h1 _ h (isHomogeneous_X _ l))
-  refine ⟨isPrimeInProof_24, fun u f u0 h => (isPrimeInProof_24.mem_or_mem h).resolve_left fun c => idealValuationSubring.ne_top (I.eq_top_of_isUnit_mem ((prodApply _).1 c) ?_), p0, fun l => ⟨toExtInProof l, fun f r existsNumberFieldFinrank hf => by_contra fun no => ?_⟩⟩
+  refine ⟨isPrimeInProof_24, fun u f u0 h => (isPrimeInProof_24.mem_or_mem h).resolve_left fun c => idealValuationSubring.ne_top (I.eq_top_of_isUnit_mem ((prodApply _).1 c) ?_), p0, fun l => ⟨toExtInProof l, fun f r argumentInProof_468 hf => by_contra fun no => ?_⟩⟩
   · rw [map_C]
     exact (Ne.isUnit fun z => u0 (Subtype.ext z)).map C
   have st : ∀ k : ℕ, ∃ (e : ℕ) (g : AddSubmonoidSubmoduleCarrier N O), g.IsHomogeneous (e + r) ∧ X l ^ e * f - C π ^ k * g ∈ J := fun k => by
@@ -82,6 +82,6 @@ theorem sMemEval (constantCoeffEqAdd : IdealInrBoundCondition) (O : ValuationSub
       refine ⟨e' + e, homogeneousComponent (e' + (e + r)) t, add_assoc e' e r ▸ homogeneousComponent_isHomogeneous _ _, ?_⟩
       convert J.add_mem (J.mul_mem_left (X l ^ e') q) (J.mul_mem_left (C π ^ k) (hom j jJ (e' + (e + r)))) using 1
       linear_combination (-C π ^ k) * s'
-  obtain ⟨e, q⟩ := isIntegralEqMul isPrimeInProof_24 (fun k => (st k).imp fun _ h => h.imp fun _ h => h.2) existsNumberFieldFinrank
+  obtain ⟨e, q⟩ := isIntegralEqMul isPrimeInProof_24 (fun k => (st k).imp fun _ h => h.imp fun _ h => h.2) argumentInProof_468
   exact toExtInProof l (p0.mem_of_pow_mem e ((constantCoeffEqAdd N O _).1 q))
 end ProjectiveVarieties.W.ContainsSpecialLinearModelCondition

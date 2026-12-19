@@ -48,9 +48,9 @@ end GetEquivOfForallMemListApplyEqIffTheory
 variable (L : Type) [Field L] [NumberField L] [IsGalois ℚ L]
 
 open Classical in
-noncomputable def univFilter_15 {ν β : Type} [Fintype ν] (η : ℝ) (detEqFromCols : ν → β) (start : ν → ℕ)
+noncomputable def univFilter_15 {ν β : Type} [Fintype ν] (η : ℝ) (argumentInProof_458 : ν → β) (start : ν → ℕ)
     (ψ : ν → (L ≃ₐ[ℚ] L) → ℕ → ℕ) (b : β) : (L ≃ₐ[ℚ] L) → ℝ → ℝ := fun τ u =>
-  ∑ n ∈ Finset.univ.filter (fun n => detEqFromCols n = b), polyInProof η (fun j => (ψ n τ j : ℝ)) (start n) u
+  ∑ n ∈ Finset.univ.filter (fun n => argumentInProof_458 n = b), polyInProof η (fun j => (ψ n τ j : ℝ)) (start n) u
 
 open Classical in
 theorem existsLogNeZero_2 (hl : QuantitativeLogCondition L) (w₀ : PairMemDomUpperData L) {β₀ : ℝ} (hβ₀ : 0 < β₀) (hβ₁ : β₀ ≤ 1 / 10) :
@@ -58,23 +58,23 @@ theorem existsLogNeZero_2 (hl : QuantitativeLogCondition L) (w₀ : PairMemDomUp
     ∀ x : ℝ, x₀ ≤ x → ∀ η : ℝ, x ^ (-a) ≤ η → η ≤ 1 / 50 → ∀ K : ℕ, (K : ℝ) * η = Real.log x →
     ∀ (w : PairMemDomUpperData L), w.toSubmoduleMaskElimMaskData = w₀.toSubmoduleMaskElimMaskData → ∀ (sc : UltrafilterTendstoAtTopRepData) (h : ℝ), IndepConditionNumberFieldIsGalois w c B x sc h →
     ∀ (q : ℕ) [NeZero q], x ^ 2 ≤ Real.log q → Real.log q ≤ 2 * x ^ 2 →
-    ∀ (ν β : Type) [Fintype ν] [DecidableEq ν] [Fintype β] [DecidableEq β] (detEqFromCols : ν → β),
+    ∀ (ν β : Type) [Fintype ν] [DecidableEq ν] [Fintype β] [DecidableEq β] (argumentInProof_458 : ν → β),
       (Fintype.card ν : ℝ) ≤ x ^ a → (Fintype.card β : ℝ) ≤ x ^ a →
-      (∀ b, ((Finset.univ.filter fun n => detEqFromCols n = b).card : ℝ) ≤ x) →
+      (∀ b, ((Finset.univ.filter fun n => argumentInProof_458 n = b).card : ℝ) ≤ x) →
     ∀ (start num : ν → ℕ) (ψ : ν → (L ≃ₐ[ℚ] L) → ℕ → ℕ),
       (∀ n τ j, ψ n τ j ≤ num n) → (∀ n, (num n : ℝ) ≤ x) →
       (∀ n τ (j : ℕ), β₀ < ((j : ℝ) + 1) * η → ψ n τ j = 0) →
       (∀ n, (start n : ℝ) * η + β₀ ≤ Real.log x) →
-      (∀ n n', n ≠ n' → detEqFromCols n = detEqFromCols n' → ∀ τ, (∃ j, ψ n τ j ≠ 0) → (∃ j, ψ n' τ j ≠ 0) →
+      (∀ n n', n ≠ n' → argumentInProof_458 n = argumentInProof_458 n' → ∀ τ, (∃ j, ψ n τ j ≠ 0) → (∃ j, ψ n' τ j ≠ 0) →
         (start n : ℝ) * η + β₀ < start n' * η ∨ (start n' : ℝ) * η + β₀ < start n * η) →
     ∀ D : ℝ, ∀ J : ∀ n : ν, w.MulSemiringActionCarrier sc ((fun _ => q) n) fun τ' =>
         MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (toNatInProof_2 K (start n) (ψ n τ'))) h η,
       SubmoduleExpIdentityCondition_2 w J (x ^ a) D (x ^ (-A)) →
-      ∑ b, iicRexp (frobeniusWeight L) K₀ (Real.log x) (univFilter_15 L η detEqFromCols start ψ b) ≤
-        D / (h * x) - Real.log q * ∑ b, rexpInProof (Real.log x) (univFilter_15 L η detEqFromCols start ψ b) +
-          ∑ b, (rexpInProof (Real.log x) (univFilter_15 L η detEqFromCols start ψ b) *
-              eNNRealLeMetric (Real.log x) (univFilter_15 L η detEqFromCols start ψ b) / Fintype.card (L ≃ₐ[ℚ] L) +
-            Real.log x ^ 2 * rexpInProof (Real.log x) (univFilter_15 L η detEqFromCols start ψ b)) +
+      ∑ b, iicRexp (frobeniusWeight L) K₀ (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b) ≤
+        D / (h * x) - Real.log q * ∑ b, rexpInProof (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b) +
+          ∑ b, (rexpInProof (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b) *
+              eNNRealLeMetric (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b) / Fintype.card (L ≃ₐ[ℚ] L) +
+            Real.log x ^ 2 * rexpInProof (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b)) +
           C * ∑ n, (num n : ℝ) ^ 2 * Real.exp (-((start n : ℝ) * η)) +
           Fintype.card β / Real.sqrt x := by
   obtain ⟨K₀, C, A, hStart⟩ := hl w₀ β₀ hβ₀ hβ₁
@@ -83,25 +83,25 @@ theorem existsLogNeZero_2 (hl : QuantitativeLogCondition L) (w₀ : PairMemDomUp
   refine ⟨c, fun B => ?_⟩
   obtain ⟨x₀, hx₀⟩ := hc B
   refine ⟨x₀, ?_⟩
-  intro x hx η hη₁ hη₂ K hK w hw sc h hS q _ hq₁ hq₂ ν β _ _ _ _ detEqFromCols hν hβ hAddBound_18 start num ψ hψ hnum hEvalEqZero_2
+  intro x hx η hη₁ hη₂ K hK w hw sc h hS q _ hq₁ hq₂ ν β _ _ _ _ argumentInProof_458 hν hβ hAddBound_18 start num ψ hψ hnum hEvalEqZero_2
     hstart hdisj D J hJImpl
   obtain ⟨f, hf⟩ := GetEquivOfForallMemListApplyEqIffTheory.univIdentity_79 ν
   obtain ⟨eB⟩ : Nonempty (β ≃ Fin (Fintype.card β)) := ⟨Fintype.equivFin β⟩
   have hF : ∀ b : Fin (Fintype.card β),
-      univFilter_10 L η (fun α => eB (detEqFromCols (f α))) (fun α => start (f α)) (fun α => ψ (f α)) b =
-        univFilter_15 L η detEqFromCols start ψ (eB.symm b) := by
+      univFilter_10 L η (fun α => eB (argumentInProof_458 (f α))) (fun α => start (f α)) (fun α => ψ (f α)) b =
+        univFilter_15 L η argumentInProof_458 start ψ (eB.symm b) := by
     intro b
     funext τ u
     simp only [univFilter_10, univFilter_15, Finset.sum_filter]
     exact Fintype.sum_equiv f _ _ fun α => by simp [Equiv.apply_eq_iff_eq_symm_apply]
   have hclosedInProof : ∀ G : ((L ≃ₐ[ℚ] L) → ℝ → ℝ) → ℝ,
-      ∑ b, G (univFilter_10 L η (fun α => eB (detEqFromCols (f α))) (fun α => start (f α)) (fun α => ψ (f α)) b) =
-        ∑ b, G (univFilter_15 L η detEqFromCols start ψ b) := fun G =>
+      ∑ b, G (univFilter_10 L η (fun α => eB (argumentInProof_458 (f α))) (fun α => start (f α)) (fun α => ψ (f α)) b) =
+        ∑ b, G (univFilter_15 L η argumentInProof_458 start ψ b) := fun G =>
     Fintype.sum_equiv eB.symm _ _ fun b => by rw [hF]
   have key := hx₀ x hx η hη₁ hη₂ K hK w hw sc h hS q hq₁ hq₂ (Fintype.card ν) (Fintype.card β)
-    (fun α => eB (detEqFromCols (f α))) hν hβ
+    (fun α => eB (argumentInProof_458 (f α))) hν hβ
     (fun b => by
-      rw [Finset.card_equiv f (t := Finset.univ.filter fun n => detEqFromCols n = eB.symm b)
+      rw [Finset.card_equiv f (t := Finset.univ.filter fun n => argumentInProof_458 n = eB.symm b)
         (fun α => by simp [Equiv.apply_eq_iff_eq_symm_apply])]
       exact hAddBound_18 _)
     (fun α => start (f α)) (fun α => num (f α)) (fun α => ψ (f α))

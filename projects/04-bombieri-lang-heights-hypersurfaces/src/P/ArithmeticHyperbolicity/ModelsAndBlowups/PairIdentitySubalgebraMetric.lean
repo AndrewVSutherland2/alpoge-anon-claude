@@ -40,9 +40,9 @@ theorem pairIdentitySubalgebraMetric (hD : IsDomainFiniteTypeCondition_3) {k K �
     simp only [hboundInProof_2]
     split_ifs with h
     exacts [h, (O.mem_or_inv_mem _).resolve_left h]
-  set rangeEqTop : Set K := Set.range u ∪ Set.range w ∪ Set.range finiteIndexInProof ∪ {t'} with submoduleSpanInProof_54
-  set A : Subalgebra k K := Algebra.adjoin k rangeEqTop with hAEqAdd
-  have hgf : rangeEqTop.Finite :=
+  set argumentInProof_499 : Set K := Set.range u ∪ Set.range w ∪ Set.range finiteIndexInProof ∪ {t'} with submoduleSpanInProof_54
+  set A : Subalgebra k K := Algebra.adjoin k argumentInProof_499 with hAEqAdd
+  have hgf : argumentInProof_499.Finite :=
     (((Set.finite_range u).union (Set.finite_range w)).union (Set.finite_range finiteIndexInProof)).union
       (Set.finite_singleton t')
   have : Algebra.FiniteType k A := by

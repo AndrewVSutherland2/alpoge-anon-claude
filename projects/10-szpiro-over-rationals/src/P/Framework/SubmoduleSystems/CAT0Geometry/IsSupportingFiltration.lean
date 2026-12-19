@@ -40,9 +40,9 @@ private theorem DegERealBotData.eRealLeDeg {deg : L → EReal} (hd : DegERealBot
   let _ := RealValuedLattice.metricSpaceInProof (L := L)
   by_contra! lt
   obtain ⟨c', h₁, h₂⟩ := EReal.lt_iff_exists_real_btwn.1 lt
-  obtain ⟨δ, hδ, isOpenMemTarget⟩ := Metric.eventually_nhds_iff.1 (hd.upperSemicontinuous T c' h₁)
+  obtain ⟨δ, hδ, argumentInProof_479⟩ := Metric.eventually_nhds_iff.1 (hd.upperSemicontinuous T c' h₁)
   obtain ⟨S, h₃, h₄⟩ := h (min δ (c - c')) (lt_min hδ (sub_pos.2 (EReal.coe_lt_coe_iff.1 h₂)))
-  have := EReal.coe_lt_coe_iff.1 (h₄.trans (isOpenMemTarget (h₃.trans_le (min_le_left _ _))))
+  have := EReal.coe_lt_coe_iff.1 (h₄.trans (argumentInProof_479 (h₃.trans_le (min_le_left _ _))))
   linarith [min_le_right δ (c - c')]
 theorem DegERealBotData.degBoundInProof_10 {deg : L → EReal} (hd : DegERealBotData deg) (B : ℝ) (hB : ∀ x : L2Filtration L, (Set.range x.step).Finite →
     (∀ a, deg (x.step a) ≠ ⊥) → integratedDegree (fun S => (deg S).toReal) x ≤ B * radius x) :
@@ -55,9 +55,9 @@ theorem DegERealBotData.degBoundInProof_10 {deg : L → EReal} (hd : DegERealBot
   have top : ⊤ ∈ P := (mem _).2 hd.top
   have h0 : (deg ⊥).toReal = 0 := by simp [hd.bot]
   have real : ValBotLintegralLiminfLeTheory.SublatticeBotMemTopMemIioData P fun S => (deg S).toReal := by
-    refine ⟨bot, top, h0, sup, fun T c isOpenMemTarget => ?_, |B| * √(totalRank L), fun S hS => ?_⟩
+    refine ⟨bot, top, h0, sup, fun T c argumentInProof_479 => ?_, |B| * √(totalRank L), fun S hS => ?_⟩
     · have le : (c : EReal) ≤ deg T := hd.eRealLeDeg fun ε hε =>
-        let ⟨S, hS, h₁, h₂⟩ := isOpenMemTarget ε hε
+        let ⟨S, hS, h₁, h₂⟩ := argumentInProof_479 ε hε
         ⟨S, h₁, (EReal.coe_lt_coe_iff.2 h₂).trans_eq (coe S hS)⟩
       have hT : T ∈ P := (mem T).2 (ne_bot_of_le_ne_bot (EReal.coe_ne_bot c) le)
       exact ⟨hT, EReal.coe_le_coe_iff.1 (le.trans_eq (coe T hT).symm)⟩
@@ -76,12 +76,12 @@ private theorem eRealEqSum {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
   | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, ih, EReal.coe_add]
 theorem degBoundInProof_10 (deg : L → EReal) (h0 : deg ⊥ = 0) (h1 : deg ⊤ ≠ ⊥) (hT : ∀ a, deg a ≠ ⊤)
     (sup : ∀ a b, deg a + deg b ≤ deg (a ⊔ b) + deg (a ⊓ b))
-    (existsIdealWellFoundedGt : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _ deg)
+    (argumentInProof_467 : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _ deg)
     (B : ℝ) (hB : ∀ (n : ℕ) (S : Fin n → L) (w : Fin n → ℝ≥0) (c : ℝ≥0) (x : L2Filtration L), Antitone S →
       (∀ z, conePairing z x = ∑ i, w i * conePairing z (ofLatticeElement (S i)) - c * z.firstMoment) →
       ∑ i, ((w i : ℝ) : EReal) * deg (S i) - ((c : ℝ) : EReal) * deg ⊤ ≤ (B * radius x : ℝ)) :
     ∃ h : L2Filtration L, IsSupportingFiltration deg h := by
-  refine (DegERealBotData.degBoundInProof_10 ⟨h0, h1, hT, sup, existsIdealWellFoundedGt⟩ B fun x fin hx => ?_).imp fun _ => And.left
+  refine (DegERealBotData.degBoundInProof_10 ⟨h0, h1, hT, sup, argumentInProof_467⟩ B fun x fin hx => ?_).imp fun _ => And.left
   obtain ⟨n, β, hβ, top, chain⟩ := strictMonoEqStep fin
   let w : Fin (n + 1) → ℝ≥0 := Fin.cons (β 0).toNNReal fun i => (β i.succ - β i.castSucc).toNNReal
   have sum : ∀ f : L → ℝ, f ⊥ = 0 →
@@ -101,7 +101,7 @@ def integratedDegreeGap (deg : L → EReal) (h x : L2Filtration L) : ℝ≥0∞ 
   ∫⁻ a, (((conePairing (ofLatticeElement (x.step a)) h : ℝ) : EReal) - deg (x.step a)).toENNReal
 variable {deg totalDegreeLeMul : L → EReal} {h h' : L2Filtration L}
 theorem IsSupportingFiltration.deg_top_eq_firstMoment (H : IsSupportingFiltration deg h)
-    (existsIdealWellFoundedGt : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _ deg) :
+    (argumentInProof_467 : @UpperSemicontinuous L _ (RealValuedLattice.metricSpaceInProof (L := L)).toUniformSpace.toTopologicalSpace _ deg) :
     deg ⊤ = (h.firstMoment : ℝ) := by
   let _ := RealValuedLattice.metricSpaceInProof (L := L)
   refine le_antisymm (topIdentity_3 h ▸ H.1 ⊤) (le_of_forall_gt_imp_ge_of_dense fun c hc => ?_)
@@ -112,7 +112,7 @@ theorem IsSupportingFiltration.deg_top_eq_firstMoment (H : IsSupportingFiltratio
       (fun n => topIdentity_3 h ▸ matrixTopIdentity (h.step (-n)) ⊤ h) ?_)
     simpa using d1.sqrt.const_mul (radius h)
   refine le_of_tendsto ((continuous_coe_real_ereal.tendsto _).comp lim) ?_
-  filter_upwards [(tendsto_iff_dist_tendsto_zero.2 d1).eventually (existsIdealWellFoundedGt ⊤ c hc)] with n hn
+  filter_upwards [(tendsto_iff_dist_tendsto_zero.2 d1).eventually (argumentInProof_467 ⊤ c hc)] with n hn
   exact (H.2 _).ge.trans hn.le
 private theorem eRealIff {e : ℝ} {g : EReal} {r : ℝ} (hr : 0 ≤ r) :
     ((e : EReal) - g).toENNReal ≤ ENNReal.ofReal r ↔ ((e - r : ℝ) : EReal) ≤ g := by

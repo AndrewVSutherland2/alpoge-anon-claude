@@ -39,9 +39,9 @@ lemma renameEqZero_4 {p' : P'} (h : ¬ ∃ p, ρ p = p') : valuationStrictBound 
   valueEqZero_228 fun o e => h <| by obtain ⟨p, -, e⟩ := (renameIff ρ).1 e; exact ⟨p, e⟩
 end
 
-lemma ValuationConditionInlCondition.rename [Fintype P'] [Fintype C] [Fintype Kv] {ValuationCondition : (zMod T × J → C → F) → Prop}
-    {Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × P)} (h : ValuationConditionInlCondition Kv s ValuationCondition Ψ) (ρ : P ↪ P') :
-    ValuationConditionInlCondition Kv (s + card P' * (card C + card Kv)) ValuationCondition fun c => rename ρ (Ψ c) := by
+lemma ValuationConditionInlCondition.rename [Fintype P'] [Fintype C] [Fintype Kv] {argumentInProof_520 : (zMod T × J → C → F) → Prop}
+    {Ψ : (zMod T × J → C → F) → zMod T × J → Option (zMod T × P)} (h : ValuationConditionInlCondition Kv s argumentInProof_520 Ψ) (ρ : P ↪ P') :
+    ValuationConditionInlCondition Kv (s + card P' * (card C + card Kv)) argumentInProof_520 fun c => rename ρ (Ψ c) := by
   have hA := matrixInProof_12.comp (f := fun (y : (J ⊕ P') × (C ⊕ Kv) → F) (i : (J ⊕ P) × (C ⊕ Kv)) => y (i.1.map id ρ, i.2)) h
     fun _ => Comp.CompCondition.existsArithmeticAbelianHeights _
   have hB : submoduleInProof_14 (card P' * (card C + card Kv)) fun y : (J ⊕ P') × (C ⊕ Kv) → F =>
@@ -75,10 +75,10 @@ private lemma compGt [Nonempty P] (ε : tupleInProof_2 ↪ I × Kv) (i : I) (c :
   · exact Comp.CompCondition.existsArithmeticAbelianHeights _
   · exact extendGt (ι := (J × Fin b ⊕ (J ⊕ P) × tupleInProof_2) ⊕ P × Option (Fin b)) ε (fun w => .inl (.inr (.inr p, w))) (i, v)
 
-lemma ValuationConditionInlCondition.valuationConditionGt_2 [Fintype P] [Nonempty P] [Fintype I] [Nonempty I] {ValuationCondition : (zMod T × J → Option (Fin b) → F) → Prop}
-    {Ψ : (zMod T × J → Option (Fin b) → F) → zMod T × J → Option (zMod T × P)} (h : ValuationConditionInlCondition Kv s ValuationCondition Ψ)
+lemma ValuationConditionInlCondition.valuationConditionGt_2 [Fintype P] [Nonempty P] [Fintype I] [Nonempty I] {argumentInProof_520 : (zMod T × J → Option (Fin b) → F) → Prop}
+    {Ψ : (zMod T × J → Option (Fin b) → F) → zMod T × J → Option (zMod T × P)} (h : ValuationConditionInlCondition Kv s argumentInProof_520 Ψ)
     (ε : tupleInProof_2 ↪ I × Kv) : subalgebraInProof_7 (card P * (b + 1) + card I * s) fun x : zMod T → J × Fin b ⊕ (J ⊕ P) × tupleInProof_2 → F =>
-      adjoinEqTop (ValuationCondition (fun o => optionElimOne fun t => x o.1 (.inl (o.2, t))) ∧ ∀ g p v, x g (.inr (.inr p, v)) =
+      adjoinEqTop (argumentInProof_520 (fun o => optionElimOne fun t => x o.1 (.inl (o.2, t))) ∧ ∀ g p v, x g (.inr (.inr p, v)) =
         valuationStrictBound (Ψ fun o => optionElimOne fun t => x o.1 (.inl (o.2, t))) (fun o => x o.1 (.inr (.inl o.2, v))) (g, p)) := by
   have hallImpl := cardGt_8 (I := I) fun i => matrixInProof_12.comp (f := renameEqCoeff ε i) h (compGt ε i)
   refine submoduleArg (cardGt_7 hallImpl (fun x g pt => valuationStrictBound (Ψ fun o => optionElimOne fun t => x o.1 (.inl (o.2, t)))
@@ -138,7 +138,7 @@ theorem existsLogInjective {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ 
             (fun o => x o.1 (.inr (.inl o.2, v))) (g, p)) := by
   obtain ⟨c, hc⟩ := aevalIdentity_8 hM
   refine ⟨3 * c + 6, fun T B π q b R hq hB hBBound_6 hbT h5 h6Impl h7 h8Impl => ?_⟩
-  obtain ⟨J', _, ValuationCondition, Ψ, hJ', hk, hG⟩ := hc T B π q b hq hB hBBound_6 hbT h5 h6Impl
+  obtain ⟨J', _, argumentInProof_520, Ψ, hJ', hk, hG⟩ := hc T B π q b hq hB hBBound_6 hbT h5 h6Impl
   have hπ : 0 < π := Nat.pos_of_ne_zero fun h0 => by subst h0; simp at h5; omega
   have hR3 : 3 * card J' ≤ R := by
     refine Nat.le_of_mul_le_mul_left ?_ hq

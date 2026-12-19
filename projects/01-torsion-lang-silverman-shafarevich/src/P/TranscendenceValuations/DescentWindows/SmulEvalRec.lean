@@ -55,8 +55,8 @@ theorem subringEval {w : Fin (N + 1) → ℚ} {u : matrixInProof_7 N d → ℚ} 
   split_ifs
   · simpa using optionEquivLeftEqZero u1 ev ((Fintype.card_fin _).trans_le (le_T_of_tower_bound 1 20 (Le.add (.subInProof_2 h) .of_le_65536))) (boxInProof h') (fun i => Nat.le_of_lt_succ (μ i).2) q
   · simpa using subringInProof_89 u1 ev False
-variable (li : CardCondition_2) {D : IsSymmSubCondition M κ δ} {Y : Set (SubmoduleSubringCarrier M)} (totalDegreeIffEval : D.MvPolynomialIsHomogeneousCondition_2 G Y) (submoduleZModDerivationGtGt : ∀ x ∈ Y, D.I ≤ colLeSpan AlgebraicClosureCarrier x)
-include li totalDegreeIffEval submoduleZModDerivationGtGt
+variable (li : CardCondition_2) {D : IsSymmSubCondition M κ δ} {Y : Set (SubmoduleSubringCarrier M)} (argumentInProof_518 : D.MvPolynomialIsHomogeneousCondition_2 G Y) (submoduleZModDerivationGtGt : ∀ x ∈ Y, D.I ≤ colLeSpan AlgebraicClosureCarrier x)
+include li argumentInProof_518 submoduleZModDerivationGtGt
 section
 variable {γ : Type} (l : card ι ≤ T 26 k) (Φ : γ → (ι → AlgebraicClosureCarrier) →ₗ[AlgebraicClosureCarrier] subringInProof_4 M AlgebraicClosureCarrier) (hDLeG : d ≤ G) (hh : ∀ r u, (Φ r u).IsHomogeneous d)
   (hvImpl : ∀ x ∈ Y, ∃ c ≠ 0, ∀ r (u : ι → ℚ), (∀ i, subringInProof_5 k 0 U (u i)) → ∃ v : ℚ, subringInProof_5 k j U v ∧ c * eval x (Φ r fun i => u i) = v)
@@ -74,11 +74,11 @@ theorem linearIndependentEqInl {V : Type} [AddCommGroup V] [Module AlgebraicClos
     simp only [apply_ite (Rat.cast : ℚ → AlgebraicClosureCarrier), Rat.cast_one, Rat.cast_zero]
   obtain ⟨u', p1, p2, p3Impl, primrecGtPair⟩ := li _ ι V v φ u _ (ackMembership u1) v1 (fun a => by rw [← e, mvPolynomialMatrix.subringInProof_3.ev (submoduleZModDerivationGtGt _ a.1.2) (h _), mul_zero]) z
   refine ⟨u', fun i => mulEqDiagonal u1 (addBound_16 l) (p1 i), fun r => by_contra fun n => ?_, p3Impl, primrecGtPair⟩
-  obtain ⟨x, m, q⟩ := totalDegreeIffEval _ ⟨n, _, hDLeG, hh _ _⟩
+  obtain ⟨x, m, q⟩ := argumentInProof_518 _ ⟨n, _, hDLeG, hh _ _⟩
   exact mul_ne_zero (c0 x m) q ((e (⟨x, m⟩, r) _).trans (by exact_mod_cast p2 (⟨x, m⟩, r)))
 theorem valueEqZero_656 {μ : ι} (z : u μ ≠ 0) : ∃ u' : ι → ℚ,
     (∀ i, subringInProof_5 k (j + 2) U (u' i)) ∧ (∀ r, Φ r (fun i => u' i) ∈ D.I) ∧ u' μ = 1 ∧ ∀ i, u i = 0 → u' i = 0 := by
-  obtain ⟨u', p1, p2, p3Impl, primrecGtPair⟩ := linearIndependentEqInl u1 ev li totalDegreeIffEval submoduleZModDerivationGtGt l Φ hDLeG hh hvImpl h (LinearMap.proj μ) z
+  obtain ⟨u', p1, p2, p3Impl, primrecGtPair⟩ := linearIndependentEqInl u1 ev li argumentInProof_518 submoduleZModDerivationGtGt l Φ hDLeG hh hvImpl h (LinearMap.proj μ) z
   refine ⟨fun i => u' i / u' μ, fun i => mulEqDiagonal u1 (c := 2) (smImpl (by norm_num)) ((ev.2.1 _ _).trans ((add_le_add (p1 i) (p1 μ)).trans_eq
     (two_mul _).symm)), fun r => ?_, div_self (Rat.cast_ne_zero.1 p3Impl), fun i o => by simp [primrecGtPair i o]⟩
   rw [show (fun i => ((u' i / u' μ : ℚ) : AlgebraicClosureCarrier)) = (u' μ : AlgebraicClosureCarrier)⁻¹ • fun i => (u' i : AlgebraicClosureCarrier) from _root_.funext fun i => by
@@ -94,7 +94,7 @@ theorem mvPolynomialIffAeval (fr : MatrixIsHomogeneousCondition) (l : M ≤ k) (
       π (vEqZero fun μ => a' (s g, μ)) * Z (r g) ∈ D.I) ∧ π (vEqZero fun μ => a' (i, μ)) ∉ D.I := by
   let L i : (Fin (M + 1) × matrixInProof_7 N d → AlgebraicClosureCarrier) →ₗ[AlgebraicClosureCarrier] subringInProof_4 M AlgebraicClosureCarrier := π.toLinearMap ∘ₗ filterInProof_4 N d ∘ₗ LinearMap.funLeft AlgebraicClosureCarrier AlgebraicClosureCarrier (Prod.mk i)
   have hL : ∀ i u, (L i u).IsHomogeneous d := fun i u => hπ _ ((fr AlgebraicClosureCarrier N d).1 _).1
-  refine (linearIndependentEqInl u1 ev li totalDegreeIffEval submoduleZModDerivationGtGt (j := 5) (boxInProof (aevalIdentity_2 l (logHeightLeFinrank_2 l1 l2Impl))) (fun g => LinearMap.mulRight AlgebraicClosureCarrier (Z (s g)) ∘ₗ L (r g) -
+  refine (linearIndependentEqInl u1 ev li argumentInProof_518 submoduleZModDerivationGtGt (j := 5) (boxInProof (aevalIdentity_2 l (logHeightLeFinrank_2 l1 l2Impl))) (fun g => LinearMap.mulRight AlgebraicClosureCarrier (Z (s g)) ∘ₗ L (r g) -
     LinearMap.mulRight AlgebraicClosureCarrier (Z (r g)) ∘ₗ L (s g)) hDLeG (fun g u => ((hL _ u).mul (hZImpl _)).sub ((hL _ u).mul (hZImpl _))) (fun x m => ?_)
     (u := fun p => a p.1 p.2) h ((Ideal.Quotient.mkₐ AlgebraicClosureCarrier D.I).toLinearMap ∘ₗ L i) (mt Ideal.Quotient.eq_zero_iff_mem.1 o)).imp
       fun _ p => ⟨p.1, p.2.1, mt Ideal.Quotient.eq_zero_iff_mem.2 p.2.2.1⟩
@@ -115,7 +115,7 @@ theorem subringMembership_50 (fr : MatrixIsHomogeneousCondition) (l : M ≤ k) (
       ∑ l, (vEqZero fun μ => u (some (l, μ))) * vEqZero (fun μ => (f (l, μ) : AlgebraicClosureCarrier)) := ⟨(LinearMap.proj none).smulRight _ - ∑ l,
     LinearMap.mulRight AlgebraicClosureCarrier _ ∘ₗ filterInProof_4 M d ∘ₗ LinearMap.funLeft AlgebraicClosureCarrier AlgebraicClosureCarrier fun μ => some (l, μ), fun u => by
       rw [LinearMap.sub_apply, LinearMap.sum_apply]; rfl⟩
-  refine (valueEqZero_656 u1 ev li totalDegreeIffEval submoduleZModDerivationGtGt (j := 10) (Fintype.card_option.trans_le (le_T_of_tower_bound 1 24 (Le.add (.subInProof_2 (aevalIdentity_2 l (logHeightLeFinrank_2 (le_T_of_le 20) l2Impl)))
+  refine (valueEqZero_656 u1 ev li argumentInProof_518 submoduleZModDerivationGtGt (j := 10) (Fintype.card_option.trans_le (le_T_of_tower_bound 1 24 (Le.add (.subInProof_2 (aevalIdentity_2 l (logHeightLeFinrank_2 (le_T_of_le 20) l2Impl)))
     .of_le_65536))) (fun _ : Unit => Φ) hDLeG (fun _ u => e u ▸ IsHomogeneous.sub ((homogeneousSubmodule _ _ _).smul_mem _ (isHomogeneous_X_pow _ _))
       (.sum _ _ _ fun l _ => (hf _ _ _).mul (hf _ _ _))) (fun x m => ?_) (u := fun o => o.elim c fun q => γ q.1 q.2) (fun _ => ?_) (μ := none) c0).elim
       fun u ⟨p, q, r, _⟩ => ⟨fun q => u (some q), fun _ => p _, by simpa only [e, r, Rat.cast_one, one_smul] using q ()⟩
@@ -146,7 +146,7 @@ theorem associatedInProof (fr : MatrixIsHomogeneousCondition) {κ d : ℕ} {u u'
 theorem existsMvPolynomialIdeal (par : SubringContainsSpecialLinear_3) (submoduleFgSpanIffFgSpanFinset : TranscendentalSubmoduleCondition) (pt : SubmoduleCondition_6) (li : CardCondition_2) (ev : MvPolynomialCardCondition_5) (fr : MatrixIsHomogeneousCondition) : SubmoduleFilterCondition := fun M κ δ D k G ok coverInProof_2 U u1 low => by
   obtain ⟨d, derivationMvPolynomial, e, n, u, a, μ, nd, p, μ1, μ2, hAbsLeIdentity_4⟩ := par M κ δ D k G ok
   obtain ⟨t, idealInProof_2, C₀, ce⟩ := submoduleFgSpanIffFgSpanFinset M κ δ D k G ok
-  have totalDegreeIffEval := pt M κ δ D k G ok ((xBound_2 40 k).trans coverInProof_2) U low
+  have argumentInProof_518 := pt M κ δ D k G ok ((xBound_2 40 k).trans coverInProof_2) U low
   have le := ok.le
   have intermediateFieldMatrix : M ≤ k := by omega
   have hCardLeOfEmbeddingIdentity : κ ≤ M := by simpa using Fintype.card_le_of_embedding e
@@ -165,25 +165,25 @@ theorem existsMvPolynomialIdeal (par : SubringContainsSpecialLinear_3) (submodul
       refine Fin.cases ?_ (fun i => Fin.cases ?_ (fun j => ?_) i) i <;> simp only [Fin.cons_zero, Fin.cons_succ]
       exacts [lo u1 (h _), inlIdentity_2 u1 ev (boxInProof analyticAtInProof) nn fun i => lo u1 (h i), lo u1 (h _)], fun P => (evalIdentity_106 _ _ _ P).trans
         (congrArg (eval · P) (_root_.funext (Fin.cases (by simp) (Fin.cases (by simp) fun _ => by simp))))⟩
-  obtain ⟨u', a1, a2, a3, a4Impl⟩ := valueEqZero_656 u1 ev li totalDegreeIffEval (fun _ => And.left) (j := 4) (boxInProof (logHeightLeFinrank_2 l1 derivationMvPolynomial))
+  obtain ⟨u', a1, a2, a3, a4Impl⟩ := valueEqZero_656 u1 ev li argumentInProof_518 (fun _ => And.left) (j := 4) (boxInProof (logHeightLeFinrank_2 l1 derivationMvPolynomial))
     (fun _ : Unit => (inlGtInr e fun i => (n i : AlgebraicClosureCarrier)).toLinearMap ∘ₗ filterInProof_4 _ d) (d := d) (g derivationMvPolynomial (Nat.zero_le _)) (fun _ u => isHomogeneousInProof_21 _ _ (hf _ _ u))
     (fun x ⟨_, p, _, _, h, _, _, r, _⟩ => let ⟨w, w1Impl, w2Impl⟩ := hw p h; ⟨1, one_ne_zero, fun _ u q => ⟨_, subringEval u1 ev l1 derivationMvPolynomial
       (fun i => up u1 (q i) zero_le_two) w1Impl, by rw [one_mul, r]; exact (w2Impl _).trans (spanBound_5 fr _ _)⟩⟩)
     (fun _ => (p.key _ _ (hf _ _ u)).2 dvd_rfl) hAbsLeIdentity_4
   have as := associatedInProof fr (u' := fun i => u' i) μ1 (by simp [a3]) (fun i o => by simp [a4Impl i o]) ((p.key _ _ (hf _ _ _)).1 (a2 ()))
-  obtain ⟨a', b1Impl, b2Impl, b3Impl⟩ := mvPolynomialIffAeval u1 ev li totalDegreeIffEval (fun _ => And.left) fr intermediateFieldMatrix l1 derivationMvPolynomial _ (fun _ => isHomogeneousInProof_21 _ _) (isHomogeneous_X AlgebraicClosureCarrier)
+  obtain ⟨a', b1Impl, b2Impl, b3Impl⟩ := mvPolynomialIffAeval u1 ev li argumentInProof_518 (fun _ => And.left) fr intermediateFieldMatrix l1 derivationMvPolynomial _ (fun _ => isHomogeneousInProof_21 _ _) (isHomogeneous_X AlgebraicClosureCarrier)
     (g derivationMvPolynomial (smImpl (by norm_num))) (fun x ⟨_, p, _, _, h, _, _, r, _⟩ => let ⟨w, w1Impl, w2Impl⟩ := hw p h
       ⟨w, p, 1, one_ne_zero, w1Impl, h, r ▸ w2Impl, fun i => by simp [r]⟩) id (fun _ => e 0) p.eq p.off
   choose f hF using fun i => (fr AlgebraicClosureCarrier M δ).2.1 _ (D.isHomogeneousInProof i)
   have subfieldInProof_4 : D.F (e 0) ∉ D.I := fun m => iNotMem_2 e p.ind (mvPolynomialMatrix.mvPolynomialEqAdjoin D.prime D.hom D.isHomogeneousInProof (two_pos.trans_le D.two).ne' D.maps D.nd
     ((bind₁_X_right D.F _).symm ▸ m))
-  obtain ⟨f', c1, c2, c3Impl⟩ := mvPolynomialIffAeval u1 ev li totalDegreeIffEval (fun _ => And.left) fr intermediateFieldMatrix valueEqZero_22 hSmulEval (AlgHom.id _ _) (fun _ => id) D.isHomogeneousInProof (g hSmulEval hSmulEval)
+  obtain ⟨f', c1, c2, c3Impl⟩ := mvPolynomialIffAeval u1 ev li argumentInProof_518 (fun _ => And.left) fr intermediateFieldMatrix valueEqZero_22 hSmulEval (AlgHom.id _ _) (fun _ => id) D.isHomogeneousInProof (g hSmulEval hSmulEval)
     (fun x ⟨_, p, q, c, h, h', c0, r, r'⟩ => ⟨p, q, c, c0, fun i => lo u1 (h i), h', fun P => by rw [r]; rfl, congrFun r'⟩)
     Prod.fst Prod.snd (a := f) (fun g => by simp [hF, mul_comm]) (i := e 0) (by rwa [hF])
   obtain ⟨c, hc⟩ := mvPolynomialMatrix.aevalNeIdeal D.prime D.hom D.isHomogeneousInProof (F' := fun i => vEqZero fun μ => (f' (i, μ) : AlgebraicClosureCarrier)) (fun _ => hf _ _ _) D.nd
     (fun i j => c2 (i, j)) subfieldInProof_4
   have c0 : c ≠ 0 := fun z => c3Impl (by simpa [z] using hc (e 0))
-  choose g' d1 d2 using fun i => subringMembership_50 u1 ev li totalDegreeIffEval (fun _ => And.left) fr intermediateFieldMatrix hSmulEval lt (g lt hSmulEval)
+  choose g' d1 d2 using fun i => subringMembership_50 u1 ev li argumentInProof_518 (fun _ => And.left) fr intermediateFieldMatrix hSmulEval lt (g lt hSmulEval)
     (fun x ⟨_, p, _, _, h, _, _, r, _⟩ => ⟨p, h, r⟩) c1 c0 hc (ce i)
   let B := Sum.elim (fun i => (n i : ℚ)) (Sum.elim u' (Sum.elim a' (Sum.elim f' fun q : _ × _ => g' q.1 q.2)))
   have hB : ∀ i, subringInProof_5 k 12 U (B i) := Sum.rec (fun i => up u1 (nn i) (by norm_num)) (Sum.rec (fun i => up u1 (a1 i) (by norm_num))

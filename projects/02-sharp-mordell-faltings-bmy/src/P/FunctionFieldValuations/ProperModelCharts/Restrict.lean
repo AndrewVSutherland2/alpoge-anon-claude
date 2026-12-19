@@ -190,15 +190,15 @@ theorem specCover (h : ProjectiveData_2) : GeometricallyConnectedCondition := by
   have G := A.good j hj
   generalize natDegreeLtDerivative A.ρ j = R at hV hU hq G
   generalize A.Δ j = Δ at hU G
-  obtain ⟨v, _, zMod_7, ev⟩ := chartImpl S.T hV
+  obtain ⟨v, _, argumentInProof_525, ev⟩ := chartImpl S.T hV
   choose μ _ chartInProof_11 specOfHom using fun b => chartImpl S.X (hU b)
-  obtain ⟨hr, _, eyImpl⟩ := valuationEqAlgebraMap v y p (by rw [zMod_7]; exact hy)
+  obtain ⟨hr, _, eyImpl⟩ := valuationEqAlgebraMap v y p (by rw [argumentInProof_525]; exact hy)
   have le : ∀ b, Δ.ring R b ≤ gen R (Set.range fun x : _ × _ => Δ.e x.1 / Δ.u x.2) :=
     fun b => genBound_2 le_rfl (by rintro _ ⟨i, rfl⟩; exact ⟨(i, b), rfl⟩)
   have a3 := fun b => (restrictImpl (le b) (μ b)).trans (specOfHom b)
   have hc := h.contractInProof_4 K L m Q d k Δ R hd hq G Ω le
   have s : ∀ z, ∃ b, fst z ∈ Set.range (μ b) := fun z =>
-    (rootElimCondition H.w hπ (by rw [← zMod_7]; exact hr) z).imp fun b t => by rw [chartInProof_11]; exact t
+    (rootElimCondition H.w hπ (by rw [← argumentInProof_525]; exact hr) z).imp fun b t => by rw [chartInProof_11]; exact t
   rw [eyImpl] at H
   exact detLogIff (B := fun b => Δ.ring R b) H (fun b => specIdentity_3 S ev (specOfHom b)) (fun b => genInProof_3 (le b))
     (ext S.X _ ((a3 false).trans (a3 true).symm)) s hc

@@ -130,7 +130,7 @@ private lemma cardBound_148 {X' C L : Type} [Fintype X'] [Fintype C] [Nonempty C
 
 lemma existsCardMerge (hh : ∀ 𝓕 p j, hyp 𝓕 p j → submoduleZModIdentity 𝓕 p j) {a : ℕ} (hL : card (FrameCondition D IsSymmSubCondition) = 2 ^ a)
     (hL2 : 2 ≤ card (FrameCondition D IsSymmSubCondition))
-    (mvPolynomialInProof_4 : (card (subringMvPowerSeries D IsSymmSubCondition) : ℝ) ≤ (1 - 4 * 40960⁻¹) * 640 * card (D × FrameCondition D IsSymmSubCondition × FrameCondition D IsSymmSubCondition)) (c : ℕ) :
+    (argumentInProof_490 : (card (subringMvPowerSeries D IsSymmSubCondition) : ℝ) ≤ (1 - 4 * 40960⁻¹) * 640 * card (D × FrameCondition D IsSymmSubCondition × FrameCondition D IsSymmSubCondition)) (c : ℕ) :
     ∃ t f, OrderReductionHypothesesSubmodule hyp D (subringMvPowerSeries D IsSymmSubCondition) 1 (1 - 40960⁻¹) (1 / 2) c t f := by
   have hδ : (0 : ℝ) < 40960⁻¹ := by norm_num
   have hCStrictBound_2 : card (zMod a) = card (FrameCondition D IsSymmSubCondition) := by rw [hL]; simp
@@ -174,7 +174,7 @@ lemma existsCardMerge (hh : ∀ 𝓕 p j, hyp 𝓕 p j → submoduleZModIdentity
     omega
   · exact addLePow_120 (u := card D * c₁) hδ.le (by norm_num) ns'.valueNonneg_3
       (le_trans (mul_nonneg (by positivity) evalEqOne.valueNonneg_3) contDiffAtIdentity) hValuePos_32 (by positivity)
-      (sd.inlLeCard (by omega)) mvPolynomialInProof_4 (by omega) (by rw [hA]; exact evalEqSuccAbove)
+      (sd.inlLeCard (by omega)) argumentInProof_490 (by omega) (by rw [hA]; exact evalEqSuccAbove)
 
 lemma cardPos_5 (hh : ∀ 𝓕 p j, hyp 𝓕 p j → submoduleZModIdentity 𝓕 p j) (D : Type) [Fintype D]
     (hD : 0 < card D) :

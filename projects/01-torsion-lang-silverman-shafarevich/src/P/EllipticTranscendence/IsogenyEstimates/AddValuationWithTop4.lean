@@ -468,7 +468,7 @@ theorem iccLeLog (K0 : Subfield submoduleInProof) (e : ℕ)
 
 end Count
 
-section CoeffCondition
+section Auxiliary
 variable {l : submoduleInProof} {w : AddValuation submoduleInProof (WithTop ℤ)} {n : ℕ}
 
 theorem filterEqCard_2 (hS : UltrafilterTendstoTendstoCharZero l w n) (C : AddSubgroup (weierstrassCurveSubmodule l).toAffine.Point) [Finite C]
@@ -561,7 +561,7 @@ theorem cardLeMul_16 (L : Finset ℤ) (a W e : ℤ) (ha : 0 < a) (he : 0 < e) (h
   have : (L.card : ℤ) * e ≤ (K - 1) * e := mul_le_mul_of_nonneg_right hc' he.le
   nlinarith
 
-end CoeffCondition
+end Auxiliary
 
 theorem logBound_55 (N Z M H a L e W : ℤ) (hc : N ≤ Z + M + H + 1) (hZImpl : Z + 1 ≤ a) (hH : H ≤ a)
     (hM : M ≤ 2 * a * L) (hlev : L * e + e ≤ 2 * a * W) (he : 0 ≤ e) (ha : 0 ≤ a) :

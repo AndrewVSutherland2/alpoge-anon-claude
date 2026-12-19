@@ -36,9 +36,9 @@ private lemma ArithmeticCondition_116.fIdentity_40 [PreconnectedSpace P] {x : P 
 private lemma ArithmeticCondition_116.oneIdentity_235 [TopologicalSpace B] [SimplyConnectedSpace P] [LocallyPathConnectedSpace P]
     (hcov : TopologicalSpaceMulActionCondition) (hK : ArithmeticConeCondition K) {x : P → B} (hx : Continuous x) (p₀ : P) :
     ∃ f : P → G, ArithmeticCondition_116 K x f ∧ f p₀ = 1 := by
-  obtain ⟨t, evalEqFderiv, hnhds⟩ := hcov B G G K hK
+  obtain ⟨t, argumentInProof_463, hnhds⟩ := hcov B G G K hK
   let := t
-  obtain ⟨F, ⟨hF₀, hstalk⟩, -⟩ := evalEqFderiv.existsUnique_continuousMap_lifts ⟨x, hx⟩ p₀ (x p₀, 1) rfl
+  obtain ⟨F, ⟨hF₀, hstalk⟩, -⟩ := argumentInProof_463.existsUnique_continuousMap_lifts ⟨x, hx⟩ p₀ (x p₀, 1) rfl
   have hfst : ∀ p, (F p).1 = x p := fun p => congrFun hstalk p
   refine ⟨fun p => (F p).2, fun p => ?_, by simp [hF₀]⟩
   have h : Tendsto F (𝓝 p) (map (fun x' => (x', K (F p).1 x' • (F p).2)) (𝓝 (F p).1)) := by

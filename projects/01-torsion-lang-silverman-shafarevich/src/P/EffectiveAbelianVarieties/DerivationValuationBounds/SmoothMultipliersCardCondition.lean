@@ -314,12 +314,12 @@ theorem UniformlyEncardCondition.heightBelowDim (k : DualDualConditionExpansionD
       Real.log |(discr K : ℝ)| / finrank ℚ K) + (Fintype.card ι * δ + 6 : ℕ) * Real.log n)) := by
   have S := filterInProof_2
   have extend : ValuationCondition_22 := S.valuationCondition_16 k
-  have algebraicIndependentIdentity : AlgebraicIndependentAlgebraMap := S.valuationCondition_13 k extend
-  have basis : AlgebraMapComapCondition := S.hMap_139 k algebraicIndependentIdentity
+  have argumentInProof_448 : AlgebraicIndependentAlgebraMap := S.valuationCondition_13 k extend
+  have basis : AlgebraMapComapCondition := S.hMap_139 k argumentInProof_448
   have fields : SubfieldCountableCondition_6 := S.hMap_143 k S.uniformPoints_46
-  have hD : SmoothMultipliersCardCondition := derivationConditionTangent k algebraicIndependentIdentity S.expansionInProof (S.subgroupInProof_40 S.uniformPoints_46 (S.inertia S.decomposition))
-    (S.derivationCondition_7 k algebraicIndependentIdentity) (S.hMap_109 k algebraicIndependentIdentity basis (S.hMap_133 k algebraicIndependentIdentity basis)) S.dualInProof_4
-    (S.hMap_155 k S.expansionInProof S.exchange) (S.hMap_146 algebraicIndependentIdentity) fields
+  have hD : SmoothMultipliersCardCondition := derivationConditionTangent k argumentInProof_448 S.expansionInProof (S.subgroupInProof_40 S.uniformPoints_46 (S.inertia S.decomposition))
+    (S.derivationCondition_7 k argumentInProof_448) (S.hMap_109 k argumentInProof_448 basis (S.hMap_133 k argumentInProof_448 basis)) S.dualInProof_4
+    (S.hMap_155 k S.expansionInProof S.exchange) (S.hMap_146 argumentInProof_448) fields
     (S.tangent k S.expansionInProof S.exchange S.dualInProof_4 fields S.fieldsInProof (S.denInProof_2 k extend) S.fieldsInProof_2)
   have hx := ((k.dualInProof_8 K A.functionField A.dim).1 m).1
   have : IsLocalization (⊥ : Submonoid (𝓞 K)) (𝓞 K) := IsLocalization.self bot_le

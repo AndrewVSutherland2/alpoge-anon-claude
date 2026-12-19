@@ -161,11 +161,11 @@ theorem ackIterateSuccApply.colIdentity {x x'} (u : PresentedInChart P c x h) (u
   have X := yMembership_3 (subringMatrix_2 o)
   have c1 := Nat.coprime_one_left p
   have l : 3 ∣ 3 * 1 * d ^ 2 := ⟨d ^ 2, by ring⟩
-  obtain ⟨a, measureInProof_2, ξ, φ, g, ⟨G, s⟩, rfl, v⟩ := e.matrixInProof_50.subringEqOver 1 d β y c' u'.1 x' F' c1 cd hk X o'
-  obtain ⟨b, submoduleInProof_8, finiteIndexInProof, φ', g', ⟨G', s'⟩, rfl, v'⟩ := e.matrixInProof_50.subringEqOver 1 d 1 y c u.1 x F c1 cd (mulOneMatrix hk.1) X ((adjoinIff y).symm ▸ o)
-  obtain ⟨f, memSupportIffCoeffSum, ψ, ψ', j, j', z, r, r', rfl, rfl, G'', s''⟩ := e.matrixInProof_50.meet _ a measureInProof_2 b submoduleInProof_8 ξ finiteIndexInProof y G G' s s'
-  have oneMemPow := E.comp submoduleInProof_8 (E.pMemIdeal memSupportIffCoeffSum submoduleInProof_8 l c1 botLtIdentity r') (E.pMemIdeal submoduleInProof_8 u.1 l c1 botLtIdentity v')
-  have powBoundInProof := E.comp measureInProof_2 (E.pMemIdeal memSupportIffCoeffSum measureInProof_2 l c1 botLtIdentity r) (E.pMemIdeal measureInProof_2 u'.1 l cd hk v)
+  obtain ⟨a, argumentInProof_487, ξ, φ, g, ⟨G, s⟩, rfl, v⟩ := e.matrixInProof_50.subringEqOver 1 d β y c' u'.1 x' F' c1 cd hk X o'
+  obtain ⟨b, argumentInProof_510, finiteIndexInProof, φ', g', ⟨G', s'⟩, rfl, v'⟩ := e.matrixInProof_50.subringEqOver 1 d 1 y c u.1 x F c1 cd (mulOneMatrix hk.1) X ((adjoinIff y).symm ▸ o)
+  obtain ⟨f, memSupportIffCoeffSum, ψ, ψ', j, j', z, r, r', rfl, rfl, G'', s''⟩ := e.matrixInProof_50.meet _ a argumentInProof_487 b argumentInProof_510 ξ finiteIndexInProof y G G' s s'
+  have oneMemPow := E.comp argumentInProof_510 (E.pMemIdeal memSupportIffCoeffSum argumentInProof_510 l c1 botLtIdentity r') (E.pMemIdeal argumentInProof_510 u.1 l c1 botLtIdentity v')
+  have powBoundInProof := E.comp argumentInProof_487 (E.pMemIdeal memSupportIffCoeffSum argumentInProof_487 l c1 botLtIdentity r) (E.pMemIdeal argumentInProof_487 u'.1 l cd hk v)
   refine ⟨_, f, memSupportIffCoeffSum, z, _, _, _, _, β, oneMemPow, powBoundInProof, rfl, rfl, ?_, fun Q z' k k' R n q t' => ?_⟩
   · obtain ⟨hcoordEach, p1, q1Impl⟩ := oneMemPow.on z y _ s''
     obtain ⟨NumberFieldLamCondition, p2, q2Impl⟩ := powBoundInProof.on z y _ s''

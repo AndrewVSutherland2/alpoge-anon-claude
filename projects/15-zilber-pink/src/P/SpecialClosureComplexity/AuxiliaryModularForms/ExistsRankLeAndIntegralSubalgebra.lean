@@ -64,7 +64,7 @@ theorem polynomialIdentity_7 {R I : Type} [CommRing R] [Algebra ℂ R] [Fintype 
 theorem exists_rank_le_and_integral_subalgebra {S : EvenAevalIdentityValuationData} (cn : AutomorphicForms.BasisAevalIdentityCondition) (addBound_2 : MonodromyFramework.BasisDifferentiableCondition) (autInProof_2 : IsDomainSubmoduleCondition) (singleIdentity_5 : UniformBoundsSubringCondition S) : ValuationSubringCondition_2 S := fun n => by
   obtain ⟨c, hc⟩ := mNePolynomial (.X * 3 ^ n ^ 2 * .X ^ n * (n + 2) ^ (n + 1))
   simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, Polynomial.aeval_X] at hc
-  refine ⟨c, fun D Γ M w Ξ Y s 𝔇 β h x _ totalDegreeIffEval ch dl _ => ?_⟩
+  refine ⟨c, fun D Γ M w Ξ Y s 𝔇 β h x _ argumentInProof_518 ch dl _ => ?_⟩
   obtain ⟨lv, valueEqZero_22⟩ := ch.subMembership
   have expLeNorm := lv.2.2.1.trans lv.2.2.2
   have finrankIdentity_2 : ∀ Γ, SpecialClosureComplexity.MatrixZModCondition D Γ M → ∃ δ, recInl (submoduleInProof_9 M w Γ) x δ 𝔇 (𝔇.totalDegree - 1) := fun Γ l => by
@@ -81,7 +81,7 @@ theorem exists_rank_le_and_integral_subalgebra {S : EvenAevalIdentityValuationDa
         rw [hom autInProof_2 _ l k _ (sum_mem fun i _ => Submodule.smul_mem _ _ (m i)), map_zero]
         exact mul_eq_zero_of_right _ (by simpa [difPosCastEq y.2] using congrFun e y)))
   obtain ⟨I, _, ε, -, ⟨i₀, e₀⟩, epImpl⟩ := inlEqOne (w := w) cn addBound_2 autInProof_2 ⟨lv.1, lv.2.1, expLeNorm, le_rfl⟩
-  have en := (finrankDivLeSelfLe D).trans totalDegreeIffEval
+  have en := (finrankDivLeSelfLe D).trans argumentInProof_518
   have y2 := valueEqZero_22.2.1
   refine ⟨Δ * 3 ^ D.n ^ 2 * w ^ W.existsFderivContDiff D * (W.existsFderivContDiff D + 2) ^ (W.existsFderivContDiff D + 1), le_trans ?_ (hc Y y2), fun f _ => submoduleInProof_140 hLeTransIdentity_32 argumentInProof_399 ?_
     (argumentInProof_167 M lv.1 expLeNorm) f fun _ => (autInProof_2 D M w).2.2.1.ge trivial, (⨆ k, submoduleInProof_9 M w (D.subMembership 3) k).toSubalgebra

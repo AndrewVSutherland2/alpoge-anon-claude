@@ -95,15 +95,15 @@ theorem evalIffAeval (fn : YUCondition) (m0 : AdelicGaloisAction.modelInProof_2)
   obtain ⟨t, mv⟩ := a.2.2 3 m.Γ three_pos (fun g γ r e => (subMembershipIff_3 is).2 ⟨γ, r, e⟩) _ _ w (y ▸ show C.SrcTgtCoreConditionToRData σ _ (algebraicIndependentEqZero β (o.pr x)) w from n') expSym_3
   exact ⟨t, fun j => by rw [← mv _ (m.fMembership_2 j), a.2.1, renameEqAeval, ← T.algebraicNumbersIdentity g (m.z j) (θ • (δ⁻¹ * _) • x), m.fMembership_2 j g r₁]⟩
 theorem detMatrixMatrixMembership : CanonicalHeightsSubgroupZMod_2 := by
-  intro _ m0 fn t1 detMatrix hk2Impl matrixMembership inj cardEqNatDegree tan ofNatCond _ injSubringIdentity injKey aevalMemSubmodule mulEqDiagonal_2 isHomogeneousIffValuation colIdentityIntegrableGt_2 tor aevalDistinct_5 fkImpl traceEqZero pderivGt submoduleInProof_36 logLeNatAbs cardSubgroupZMod rc D C 𝔱 one
+  intro _ m0 fn t1 detMatrix hk2Impl matrixMembership inj cardEqNatDegree tan ofNatCond _ injSubringIdentity injKey aevalMemSubmodule mulEqDiagonal_2 isHomogeneousIffValuation colIdentityIntegrableGt_2 tor aevalDistinct_5 fkImpl traceEqZero pderivGt submoduleInProof_36 argumentInProof_481 cardSubgroupZMod rc D C 𝔱 one
   obtain ⟨ρ⟩ := cardEqNatDegree D 𝔱 one
   obtain ⟨T, o, m, is⟩ := exists_level_three_model detMatrix C
-  obtain ⟨x, pxImpl, r, h1, h2⟩ := existsRationalPointAlgebraicNumbers_2 inj ofNatCond injKey aevalMemSubmodule tor submoduleInProof_36 logLeNatAbs one ρ is
+  obtain ⟨x, pxImpl, r, h1, h2⟩ := existsRationalPointAlgebraicNumbers_2 inj ofNatCond injKey aevalMemSubmodule tor submoduleInProof_36 argumentInProof_481 one ρ is
   obtain ⟨N, matrixInProof_63, hN⟩ := isAlgebraicEqSum ρ.e ρ.alg
   refine impValuationSubring (maxGt (maxGt h2 (maxGt (rc D C 𝔱 one).2 (cardSubgroupZMod D 𝔱 one))) (primeImp (maxGt_2 (maxGt_2 h1 (maxGt_2 coprimeGtThreePosGt
-    (aIdentity_5 fkImpl traceEqZero is r (pxImpl ▸ (pderivGt D _ 𝔱 one.1).1)).1)) (maxGt_2 (logLeNatAbs D C 3 T o m three_pos dvd_rfl is).2.1
+    (aIdentity_5 fkImpl traceEqZero is r (pxImpl ▸ (pderivGt D _ 𝔱 one.1).1)).1)) (maxGt_2 (argumentInProof_481 D C 3 T o m three_pos dvd_rfl is).2.1
       (ofFiniteProdPosGt fun i => ofFiniteProdPosGt fun b => maxGt_2 (isFractionRingIsAlgebraicIffMem_2 (ρ.alg i b)) (isFractionRingIsAlgebraicIffMem_2 (matrixInProof_63 i b))))))) ?_
-  rintro p v hp ⟨⟨⟨δ, ty, colIdentity, etaleLam⟩, rc, cardSubgroupZMod⟩, ⟨⟨G, cp, pt⟩, p3Impl, fx⟩, logLeNatAbs, idealInProof_6⟩ σ u π F n hπ a b
+  rintro p v hp ⟨⟨⟨δ, ty, colIdentity, etaleLam⟩, rc, cardSubgroupZMod⟩, ⟨⟨G, cp, pt⟩, p3Impl, fx⟩, argumentInProof_481, idealInProof_6⟩ σ u π F n hπ a b
   obtain ⟨I, τ, c⟩ := (inj T m v.V p G x).1 pt
   have z0 := v.V.valuation.ne_zero_iff.1 ((valuationIdentity_32 G c).2 ▸ one_ne_zero)
   obtain ⟨τ, c⟩ := existsMvPowerSeriesMatrix c (t := (Units.mk0 _ z0)⁻¹) (by simp [(valuationIdentity_32 G c).2])
@@ -125,8 +125,8 @@ theorem detMatrixMatrixMembership : CanonicalHeightsSubgroupZMod_2 := by
   obtain ⟨s', l', e₂, -, f₂, d₂, -⟩ := matrixInProof_26 θ finiteTypeEqSpec
   have al := (constantCoeffEqAlgebraicNumbers G c B.isMaximalIffAlgebraMap.2 z f₂).2
   obtain ⟨Θ, pb⟩ := (matrixMembership T).2.2 s' θ al
-  obtain ⟨A₁, -, L₁, -, j₁⟩ := logLeNatAbs 1 0 (Nat.coprime_one_left p)
-  obtain ⟨A, iA, L, -⟩ := logLeNatAbs _ 0 (k.pow_left 2)
+  obtain ⟨A₁, -, L₁, -, j₁⟩ := argumentInProof_481 1 0 (Nat.coprime_one_left p)
+  obtain ⟨A, iA, L, -⟩ := argumentInProof_481 _ 0 (k.pow_left 2)
   have E := etaleLam _ 0 A (k.pow_left 2) iA L
   have le := fun η h => (j₁ d η A k h iA).trans (Subgroup.comap_mono L₁.2.1)
   have iso := hk2Impl T m m v.V p θ A A o.can.1 G G L.2.1 L.2.1 E E (le θ hθ) (fun a r => by simpa using le θ⁻¹ (matInProof_2 hθ) r)

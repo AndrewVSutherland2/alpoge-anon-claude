@@ -7,20 +7,20 @@ open MvPolynomial NumberField IsDedekindDomain SmoothHypersurfaces
 
 theorem cardFactorialMap_2 : CramerGeneratesSolutionsGlobalData → SizedSizedTransferSearchData → HeightOneSpectrumGoodReduction := by
   classical
-  intro toLexIdentity elimIdentity_3
-  have cardFactorial := toLexIdentity.toInrGtFlowData
-  have ilImpl := toLexIdentity.smoothHypersurfaces_5
-  have sh := toLexIdentity.smoothHypersurfaces_3
-  have ge := toLexIdentity.globalInProof
-  have primeInProof := toLexIdentity.globalInProof_2
-  have starIdentity_2 := toLexIdentity.globalInProof_7
-  have sz := toLexIdentity.hGGIndep
-  obtain ⟨c, cc, existsCastSubmatrix⟩ := elimIdentity_3.searchInProof_11
+  intro argumentInProof_514 elimIdentity_3
+  have cardFactorial := argumentInProof_514.toInrGtFlowData
+  have ilImpl := argumentInProof_514.smoothHypersurfaces_5
+  have sh := argumentInProof_514.smoothHypersurfaces_3
+  have ge := argumentInProof_514.globalInProof
+  have primeInProof := argumentInProof_514.globalInProof_2
+  have starIdentity_2 := argumentInProof_514.globalInProof_7
+  have sz := argumentInProof_514.hGGIndep
+  obtain ⟨c, cc, argumentInProof_466⟩ := elimIdentity_3.searchInProof_11
   refine ⟨fun σ₀ => c σ₀ + c σ₀ + 1, Computable.succ.comp ((elimIdentity_3.searchInProof c c).2 cc cc).1,
     fun σ₀ s N n d a b K _ _ F₀ hValuationGt a0 hF₀ S hM grImpl => ?_⟩
-  have g1 := existsCastSubmatrix σ₀ N (by omega) K
-  have g2 := existsCastSubmatrix σ₀ 1 (by omega) K
-  obtain ⟨c₃, h3⟩ := toLexIdentity.powDvdIdeal s N n d a b (Module.finrank ℚ K)
+  have g1 := argumentInProof_466 σ₀ N (by omega) K
+  have g2 := argumentInProof_466 σ₀ 1 (by omega) K
+  obtain ⟨c₃, h3⟩ := argumentInProof_514.powDvdIdeal s N n d a b (Module.finrank ℚ K)
   obtain ⟨c₄, h4⟩ := sz.2 s N d
   obtain ⟨-, D1, -⟩ := SubgroupEqDivIffTheory.idealEqLog S
   obtain ⟨i1Impl, i2Impl⟩ := ilImpl.2 K

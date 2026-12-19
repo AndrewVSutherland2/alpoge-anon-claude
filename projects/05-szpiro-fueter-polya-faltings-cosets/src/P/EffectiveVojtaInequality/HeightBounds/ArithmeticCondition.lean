@@ -58,16 +58,16 @@ def NumberFieldInjectiveCondition_8 : Prop :=
     (x : S.σ ⊕ S.ν → F) (v : S.σ → S.σ ⊕ S.ν → F), S.OrderReductionHypotheses x v → S.InlLeadCondition lead x → (∀ l ∈ Λ, x l ≠ 0) →
     ∀ (abv : AbsoluteValue F ℝ) (κ : ℝ), 1 ≤ κ →
     (∀ (f : S.σ → F) (m : ℝ), 0 ≤ m → (∀ i, abv (f i) ≤ m) → abv (∑ i, f i) ≤ κ * m) →
-      ∃ (fromBlocksIdentity : S.B → S.σ ⊕ S.ν) (I : S.σ → S.σ ⊕ S.ν), (∀ t, S.β (I t) = S.β (.inl t)) ∧
-        (∀ t, S.β (fromBlocksIdentity (S.β (.inl t))) = S.β (.inl t)) ∧ (∀ t, abv (x (I t)) ≤ abv (x (fromBlocksIdentity (S.β (.inl t))))) ∧
-        (∀ t, x (fromBlocksIdentity (S.β (.inl t))) ≠ 0) ∧
-        (∀ s, abv (x (fromBlocksIdentity (S.β (.inl s)))) = ⨆ l : {l // S.β l = S.β (.inl s)}, abv (x l)) ∧
+      ∃ (argumentInProof_473 : S.B → S.σ ⊕ S.ν) (I : S.σ → S.σ ⊕ S.ν), (∀ t, S.β (I t) = S.β (.inl t)) ∧
+        (∀ t, S.β (argumentInProof_473 (S.β (.inl t))) = S.β (.inl t)) ∧ (∀ t, abv (x (I t)) ≤ abv (x (argumentInProof_473 (S.β (.inl t))))) ∧
+        (∀ t, x (argumentInProof_473 (S.β (.inl t))) ≠ 0) ∧
+        (∀ s, abv (x (argumentInProof_473 (S.β (.inl s)))) = ⨆ l : {l // S.β l = S.β (.inl s)}, abv (x l)) ∧
         ∀ c : S.σ → Fin 3, (∀ t : S.LeadInlCarrier lead, I t.1 ∈ Λ → c t.1 = 0) →
-          (∀ t, S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t ≠ 0) → S.matrixLead lead x v (fromBlocksIdentity, I, c) ≠ 0 ∧
+          (∀ t, S.inlInProof_8 lead x (argumentInProof_473, I, c) t ≠ 0) → S.matrixLead lead x v (argumentInProof_473, I, c) ≠ 0 ∧
             ∀ I' J' : S.σ → S.σ ⊕ S.ν, S.β ∘ I' = S.β ∘ Sum.inl → S.β ∘ J' = S.β ∘ Sum.inl →
-              abv (matrixInProof_80 Λ x v I' J') ≤ κ ^ Fintype.card S.σ * ((∏ s, abv (x (fromBlocksIdentity (S.β (.inl s))))) *
-                (∏ t : S.LeadInlCarrier lead, if I t.1 ∈ Λ then 1 else abv (S.inlInProof_8 lead x (fromBlocksIdentity, I, c) t)) *
-                  abv (S.matrixLead lead x v (fromBlocksIdentity, I, c)))
+              abv (matrixInProof_80 Λ x v I' J') ≤ κ ^ Fintype.card S.σ * ((∏ s, abv (x (argumentInProof_473 (S.β (.inl s))))) *
+                (∏ t : S.LeadInlCarrier lead, if I t.1 ∈ Λ then 1 else abv (S.inlInProof_8 lead x (argumentInProof_473, I, c) t)) *
+                  abv (S.matrixLead lead x v (argumentInProof_473, I, c)))
 
 def ArithmeticCondition_572 : Prop := SystemOrderReductionHypotheses_3 → NumberFieldInjectiveCondition_8
 

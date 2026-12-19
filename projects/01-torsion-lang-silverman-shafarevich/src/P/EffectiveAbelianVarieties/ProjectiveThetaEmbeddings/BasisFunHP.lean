@@ -62,7 +62,7 @@ variable {u Ω W ρ} {e : Q →+* ℂ} {x : T → toLexInProof (Fin h) 4 → Q} 
 theorem ackMembership (B : Base Λ u) {z : Fin g → ℂ} {p p' : G} (a : (z, p) ∈ u) (b : (z, p') ∈ u) : p = p' :=
   sub_eq_zero.1 (B.ker.2 _ (by rw [← sub_self z]; exact u.sub_mem a b))
 
-theorem sMemEval (valFderiv : AddSubgroupMatrixCondition_3) (alg : CharZeroFamCondition) (canonicalHeights_4 : TypCondition) (B : Base Λ u) (s : subringMvPolynomial Ω) (s' : subringMvPolynomial W) (pts : MvPolynomialAevalCondition e W x τ ρ) (hπ : ∀ a, (mapsToIdentity Ω (existsEncArr a), π a) ∈ u)
+theorem sMemEval (valFderiv : AddSubgroupMatrixCondition_3) (alg : CharZeroFamCondition) (canonicalHeights_4 : TypCondition) (B : Base Λ u) (s : subringMvPolynomial Ω) (s' : subringMvPolynomial W) (argumentInProof_498 : MvPolynomialAevalCondition e W x τ ρ) (hπ : ∀ a, (mapsToIdentity Ω (existsEncArr a), π a) ∈ u)
     (hΛ : ∀ a, mapsToIdentity Ω a ∈ Λ → a ∈ addSubgroupInProof g) {I : Type} [Fintype I] {y : G → I → Q} {H : Matrix (Fin g) (Fin g) ℂ} {ϑ : (Fin g → ℂ) → I → ℂ} (t0 : AddSubgroupMatrixWIdentityData Λ H ϑ)
     (t1 : ∀ z, ϑ z ≠ 0) (t2 : ∀ z p, (z, p) ∈ u → ∃ κ : ℂ, ϑ z = κ • (e ∘ y p)) (t3Impl : ∀ z w (κ : ℂ), ϑ z = κ • ϑ w → z - w ∈ Λ)
     (univPiFinset : ∀ z (κ : ℂ) η, ϑ z = κ • (e ∘ η) → ∃ p, (z, p) ∈ u) (hN : ∀ a, mapsToIdentity W (existsEncArr (ψ a)) = N *ᵥ mapsToIdentity Ω (existsEncArr a)) (hk : ∀ a, π a = 0 → ψ a ∈ submoduleInProof_19 _) :
@@ -83,7 +83,7 @@ theorem sMemEval (valFderiv : AddSubgroupMatrixCondition_3) (alg : CharZeroFamCo
     exact smul_ne_zero mvPolynomialInProof (s'.valueNeZero_10 (by decide) (by decide) b)
   have polynomialMvPolynomial_3 : ∀ z b t, mapsToIdentity W b = N *ᵥ z → ρ t = b → ∃ c : ℂ, sumSubtypeAddSumSubtype z = c • (e ∘ x t) := fun z b t hb a => by
     obtain ⟨κ, -, k1Impl⟩ := r1 z b hb
-    obtain ⟨c, hc⟩ := pts.val t b a
+    obtain ⟨c, hc⟩ := argumentInProof_498.val t b a
     exact ⟨κ * c, by rw [k1Impl, hc, smul_smul]⟩
   have al := alg g G e Λ u B I _ H H' ϑ sumSubtypeAddSumSubtype y t0 tendstoGtAtTop (fun z => ⟨t1 z, nz z⟩) t2 t3Impl fun z k mvPolynomialInProof m => by
     obtain ⟨v, rfl⟩ := P.surjective z
@@ -93,19 +93,19 @@ theorem sMemEval (valFderiv : AddSubgroupMatrixCondition_3) (alg : CharZeroFamCo
       show (k : ℚ)⁻¹ • existsEncArr a = v
       rw [ha, ← Nat.cast_smul_eq_nsmul ℚ, inv_smul_smul₀ (Nat.cast_ne_zero.2 mvPolynomialInProof)])
     rw [← hP, ← e1]
-    exact (polynomialMvPolynomial_3 _ _ _ (hN _) (pts.tor _)).imp fun c hc => ⟨_, hc⟩
+    exact (polynomialMvPolynomial_3 _ _ _ (hN _) (argumentInProof_498.tor _)).imp fun c hc => ⟨_, hc⟩
   have ex : ∀ p, ∃ t, ∀ z (b : V (Fin h)), (z, p) ∈ u → mapsToIdentity W b = N *ᵥ z → ρ t = b := fun p => by
     obtain ⟨z₀, m₀⟩ := B.gEqInl p
     obtain ⟨b₀, h₀⟩ := surjectiveMulVec (N *ᵥ z₀)
     obtain ⟨κ, mvPolynomialInProof, k1Impl⟩ := r1 z₀ b₀ h₀
     obtain ⟨c, η, hc⟩ := al z₀ p m₀
-    obtain ⟨t, ht⟩ := pts.all b₀ (κ⁻¹ * c) η (by rw [← smul_smul, ← hc, k1Impl, inv_smul_smul₀ mvPolynomialInProof])
+    obtain ⟨t, ht⟩ := argumentInProof_498.all b₀ (κ⁻¹ * c) η (by rw [← smul_smul, ← hc, k1Impl, inv_smul_smul₀ mvPolynomialInProof])
     refine ⟨t, fun z b m hb => ht.trans (QuotientAddGroup.eq.2 ?_)⟩
     obtain ⟨b', m', e'⟩ := lt (z - z₀) ((B.ker.1 _).1 (by rw [← sub_self p]; exact u.sub_mem m m₀))
     rw [mulVec_sub, ← hb, ← h₀, hP', hP', hP', ← map_sub] at e'
     rwa [neg_add_eq_sub, ← P'.injective e']
   choose F hF using ex
-  have ad : ∀ p q, F (p + q) = F p + F q := fun p q => pts.inj (by
+  have ad : ∀ p q, F (p + q) = F p + F q := fun p q => argumentInProof_498.inj (by
     obtain ⟨z, m⟩ := B.gEqInl p
     obtain ⟨w, m'⟩ := B.gEqInl q
     obtain ⟨b, hb⟩ := surjectiveMulVec (N *ᵥ z)

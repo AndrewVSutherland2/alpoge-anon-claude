@@ -15,7 +15,7 @@ def CsImpl (D : Dt) (y : MatrixMvPolynomialCondition D.n ℝ) (v : FlipCondition
 def IdealMvPolynomialCondition_8 : Prop := ∀ (D : Dt) (c₀ : ℕ) (d : Type) [Fintype d], ∃ c : ℕ, ∀ (g : MatrixMvPolynomialMatrixZeroLocus) (R : PrImpl D g) (e : Type) [Fintype e] (X : ℝ)
   (h : MvPolynomial (Option d) ℤ) (S : Set (inrIdentitySubmodule g (Option d) e)) (Γ : Subgroup (submoduleAddSubmonoid g)), 2 ≤ X → CardNatAbsCondition X h →
   MvPolynomial.X none ∣ h → MvPolynomialSubgroupMemZeroLocusData (mvPolynomialInProof_16 h) S Γ → IsConnected S → (∀ γ ∈ Γ, ∀ j, expSym 4 (R.ρ j γ).1.1 1) → CardInrIdentityCondition X S Γ →
-  LieSymCondition R c₀ X S → ∃ r y n β mapsToIdentity T, MvPolynomialSubgroupIndKroneckerData R (mvPolynomialInProof_16 h) S Γ X r y n β mapsToIdentity T ∧
+  LieSymCondition R c₀ X S → ∃ r y n β argumentInProof_484 T, MvPolynomialSubgroupIndKroneckerData R (mvPolynomialInProof_16 h) S Γ X r y n β argumentInProof_484 T ∧
     ∀ s ∈ S, ∀ U (N : ℕ) v (K : ℕ) (κ : Fin n → D.subMembership 3), LieValuationPrimesCondition_3 D U (R.pt false s.2.1) → D.AddSubmonoidFormIsHomogeneousData U N v →
       MatrixDerivationCondition D (R.pt false s.2.1) (X ^ c) ∨ ∃ mulIdentity : ℕ, 0 < mulIdentity ∧ (mulIdentity : ℝ) ≤ Real.exp ((X + K) ^ c) ∧
         ∀ l : ℕ, l.Prime → ¬ l ∣ mulIdentity → ∃ w ∈ CsImpl D (R.pt false s.2.1) v, ∀ i v',

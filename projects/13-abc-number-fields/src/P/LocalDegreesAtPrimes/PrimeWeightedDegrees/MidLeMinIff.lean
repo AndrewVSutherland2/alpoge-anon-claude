@@ -101,13 +101,13 @@ theorem distBound_62 (u v : L2Filtration L) : dist (sumMemSubmodule_2 a k u) (su
 theorem distLeStep_2 {j : ℝ} (h₀ : a < j) (h₁ : j ≤ a + k) :
     dist (mid a k y) (k • ofLatticeElement (y.step j)) ^ 2 ≤ k ^ 2 * (val (y.step a) - val (y.step (a + k))) := by
   have hk := k.coe_nonneg
-  have subMembership : PrimesPminLogPminData fun t => if j ≤ t then (k : ℝ) else 0 := by
+  have argumentInProof_508 : PrimesPminLogPminData fun t => if j ≤ t then (k : ℝ) else 0 := by
     refine ⟨fun s t h => ?_, k, fun t => ?_⟩
     · split_ifs with hs ht ht
       exacts [le_rfl, absurd (hs.trans h) ht, hk, le_rfl]
     · refine le_trans ?_ (le_mul_of_one_le_right hk (by simp))
       split_ifs <;> simp
-  have argumentInProof_146 : k • ofLatticeElement (y.step j) = comp _ subMembership y := by
+  have argumentInProof_146 : k • ofLatticeElement (y.step j) = comp _ argumentInProof_508 y := by
     ext c
     rw [stepEqBot_9]
     split_ifs with c₀ c₁

@@ -60,11 +60,11 @@ theorem mvPolynomialIdentity_12 {k E : Type} [Field k] [Field E] [Algebra k E] {
 
 theorem aevalMemO_6 {k E L J : Type} [Field k] [Field E] [Field L] [Algebra k E] [Algebra k L] [Algebra E L] [IsScalarTower k E L] {N n a r m b κ p : ℕ}
     {τ : Fin p → E} {y : Fin m → E} {G : J → AddSubmonoidSubmoduleCarrier N E} {γ : singleIdentityLeD N n a E} {l : Fin N} {S : Fin n → Fin N} {x : Fin r → Fin N → L}
-    {D : Fin p ⊕ Fin r × Fin n → Derivation k L L} {ω : L} (mvPolynomialInProof_4 : DerivationIntermediateFieldPropsData b κ τ y G γ l S x D ω) {A₀ : Subalgebra k E}
+    {D : Fin p ⊕ Fin r × Fin n → Derivation k L L} {ω : L} (argumentInProof_490 : DerivationIntermediateFieldPropsData b κ τ y G γ l S x D ω) {A₀ : Subalgebra k E}
     (g : A₀ = Algebra.adjoin k (Set.range y)) (t : Fin r → L) (l' : Fin r → Fin N) (O : ValuationSubring L)
     (hc : ∀ c, (algebraMap E L).comp (A₀.val : A₀ →+* E) c ∈ O) (hx : ∀ i, (t i • x i) (l' i) ≠ 0 ∧ ∀ q, (t i • x i) q / (t i • x i) (l' i) ∈ O) :
     ω ^ a * ∏ i, aeval (x i) (gam γ l S) / x i (l' i) ^ b ∈ O := by
-  refine mvPolynomialInProof_4.int O l' (fun c => ?_) (fun i => hc ⟨y i, g.ge (Algebra.subset_adjoin ⟨i, rfl⟩)⟩) fun i => ⟨right_ne_zero_of_mul (hx i).1, fun s => ?_⟩
+  refine argumentInProof_490.int O l' (fun c => ?_) (fun i => hc ⟨y i, g.ge (Algebra.subset_adjoin ⟨i, rfl⟩)⟩) fun i => ⟨right_ne_zero_of_mul (hx i).1, fun s => ?_⟩
   · rw [IsScalarTower.algebraMap_apply k E L]
     exact hc (algebraMap k A₀ c)
   · rw [← mul_div_mul_left _ _ (left_ne_zero_of_mul (hx i).1)]

@@ -50,13 +50,13 @@ theorem mapDomainEqDegree (d : numberFieldHeight D) (h : γ ∈ D.subMembership 
     ∀ k f g, K.J d k (AutomorphicForms.idealInProof D γ k f) g → K.J d' k f g := by
   have m := arithmeticActionMembership (canonicalHeightsMulNonneg h) d.ok.1
   have a := mulEqArithmeticAction (canonicalHeightsMulNonneg (inv_mem h))
-  obtain ⟨t, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := (matrixIdentityEqToP D K d).2.2.2.2.2.2.2.2.2 _ a.1 _ m _ (a.2.2 _ m)
+  obtain ⟨t, t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := (matrixIdentityEqToP D K d).2.2.2.2.2.2.2.2.2 _ a.1 _ m _ (a.2.2 _ m)
   rw [arithmeticActionIdentity_2] at t3Impl
   obtain ⟨-, -, -, -, -, -, -, cm, ratFuncEqTop, -⟩ := matrixIdentityEqToP D K t
   obtain ⟨u, u1, -, wittVector, -, -, -, hAddEqProd⟩ := cm d t3Impl.symm
   refine ⟨u, by rw [u1, t1]; rfl, wittVector, fun k f g j => hAddEqProd _ _ _ _ (((ratFuncEqTop t1).2 _ _ _).2 ⟨t3Impl ▸ ((matrixIdentityEqToP D K d).2.2.2.1 _ _ _ j).1,
     eventually_mem_nhdsWithin.mono fun x hx => ?_⟩) j⟩
-  rw [ltOfLeOfNeSubAddCancel, one_pow, one_smul, univPiFinset, isHomogeneousEqEval_3, arithmeticActionIdentity_59 K ofRealIdentity (inv_mem h) hx]
+  rw [argumentInProof_482, one_pow, one_smul, univPiFinset, isHomogeneousEqEval_3, arithmeticActionIdentity_59 K ofRealIdentity (inv_mem h) hx]
   exact (specialLinearGroupSL2InvExplEq cn h hx).symm
 
 include auImpl

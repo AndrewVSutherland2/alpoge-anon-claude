@@ -366,7 +366,7 @@ private theorem elimIdentity_84 {n : ℕ} (a b : FinInProof (Fin n)) :
   simp [explicitBounds, J, fromBlocks_neg, fromBlocks_mulVec, sub_eq_add_neg, neg_mulVec]
 
 theorem MatrixLinearAdjointSymData.matrixEqLinearMap (mvPowerSeriesPderiv : IsSymmPosDefCondition Ω) (h : MatrixLinearAdjointSymData Ω e) (δ₀ : δ ≠ 0)
-    (mvPolynomialDistinct : ∀ l, ∃ l', δ • e (explicitBounds_2 l) = explicitBounds_2 l') :
+    (argumentInProof_488 : ∀ l, ∃ l', δ • e (explicitBounds_2 l) = explicitBounds_2 l') :
       ∃ c ≤ g, ∃ (Ω' : Matrix (Fin c) (Fin c) ℂ)
       (T : FinInProof (Fin c) →ₗ[ℝ] FinInProof (Fin g)), MatrixLinearFormSymData Ω Ω' T ∧
         LinearMap.range T = LinearMap.range e := by
@@ -382,7 +382,7 @@ theorem MatrixLinearAdjointSymData.matrixEqLinearMap (mvPowerSeriesPderiv : IsSy
   have hE (x) : e (s g x) = s g (E *ᵥ x) := by
     rw [LinearMap.toMatrix'_mulVec]
     exact ((s g).apply_symm_apply _).symm
-  choose f hf using fun i : Fin g ⊕ Fin g => mvPolynomialDistinct (Pi.single i 1 ∘ .inl, Pi.single i 1 ∘ .inr)
+  choose f hf using fun i : Fin g ⊕ Fin g => argumentInProof_488 (Pi.single i 1 ∘ .inl, Pi.single i 1 ∘ .inr)
   obtain ⟨L, hL⟩ := h.linear
   obtain ⟨c, hc, W, A, U, S, hW, hA, form, int, supportSup, US⟩ :=
     mulIdentity_821 mvPowerSeriesPderiv δ₀ (E := E) (L := L)

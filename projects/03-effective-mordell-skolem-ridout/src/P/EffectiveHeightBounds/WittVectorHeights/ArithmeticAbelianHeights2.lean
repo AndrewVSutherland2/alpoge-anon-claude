@@ -10,7 +10,7 @@ namespace Arithmetic.AbelianHeights
 
 open MvPolynomial depthInProof
 
-section CoeffCondition
+section Auxiliary
 
 def arithmeticAbelianHeights_37 (u : ℕ) : ℕ := (u + 2) ^ (2 * u + 2)
 
@@ -74,7 +74,7 @@ private theorem primrecInProof_86 (k : ℕ) : Primrec (arithmeticAbelianHeights_
   | zero => rw [Function.iterate_zero]; exact Primrec.id
   | succ k ih => rw [Function.iterate_succ']; exact primrecInProof_51.comp ih
 
-end CoeffCondition
+end Auxiliary
 
 section hdInProof_7
 
@@ -299,10 +299,10 @@ section EvalMvPolynomialCondition
 variable {𝒞 : Cone} {d₀ d' M : ℕ}
 
 private theorem inlInr_130 (hM : 2 ≤ M) (hd₀ : d₀ ≤ M) (hd' : d' ≤ M) {g : ℕ}
-    (hg : g ≤ M) (hΦ : Fintype.card 𝒞.Φ ≤ M) {rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)}
-    (submoduleSpanInProof_54 : ∀ G ∈ rangeEqTop, ArithmeticAbelianHeightsCondition_434 M 4 G) (hW : ∀ f, ArithmeticAbelianHeightsCondition_434 M 4 (𝒞.W f)) (c : Bool)
-    (i : arithmeticAbelianHeights_156 𝒞 d' rangeEqTop) :
-    ArithmeticAbelianHeightsCondition_434 M 10 (inlInr_72 (d₀ := d₀) rangeEqTop g c i) := by
+    (hg : g ≤ M) (hΦ : Fintype.card 𝒞.Φ ≤ M) {argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)}
+    (submoduleSpanInProof_54 : ∀ G ∈ argumentInProof_499, ArithmeticAbelianHeightsCondition_434 M 4 G) (hW : ∀ f, ArithmeticAbelianHeightsCondition_434 M 4 (𝒞.W f)) (c : Bool)
+    (i : arithmeticAbelianHeights_156 𝒞 d' argumentInProof_499) :
+    ArithmeticAbelianHeightsCondition_434 M 10 (inlInr_72 (d₀ := d₀) argumentInProof_499 g c i) := by
   rcases i with k | ⟨G, k⟩ | k
   · exact (monicPolynomialHdMono hM hd' (by norm_num) c
       ((monoPolynomial hM hd₀ c).comp ((polynomialHdGt hM hd' _).mono (by norm_num))) k).mono
@@ -450,8 +450,8 @@ private theorem cardBound_290 (hM : 2 ≤ M) (hd₀ : d₀ ≤ M) (hd' : d' ≤ 
 
 private theorem cardBound_230 (hM : 2 ≤ M) (hd' : d' ≤ M)
     (hθ : Fintype.card 𝒞.θ ≤ M) (hη : Fintype.card 𝒞.η ≤ M)
-    {rangeEqTop : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)} (hgcImpl : rangeEqTop.card ≤ M) :
-    Fintype.card (arithmeticAbelianHeights_97 𝒞 d' rangeEqTop) ≤ arithmeticAbelianHeights_326 M 2 := by
+    {argumentInProof_499 : Finset (MvPolynomial (𝒞.θ ⊕ 𝒞.η) ℤ)} (hgcImpl : argumentInProof_499.card ≤ M) :
+    Fintype.card (arithmeticAbelianHeights_97 𝒞 d' argumentInProof_499) ≤ arithmeticAbelianHeights_326 M 2 := by
   refine xBound_34 hM ?_
   simp only [arithmeticAbelianHeights_97, arithmeticAbelianHeights_156, depthInProof_11, Fintype.card_sum,
     Fintype.card_prod, Fintype.card_bool, Fintype.card_fin, Fintype.card_coe]
@@ -466,12 +466,12 @@ private theorem computableGt_286 :
       (Primrec.snd.comp Primrec.snd)) (Primrec.const 2))).to_comp
 
 theorem hdHMdef : ConeMvPolynomialCondition_2 arithmeticAbelianHeights_133 := by
-  intro 𝒞 N d₀ d' g e a a' a₀ α rangeEqTop hgcImpl submoduleSpanInProof_54 hθ hη hΦ hk₁ hwt hW hNatDegreeLeG_2 coeffInProof_63 hd₀ hd' hg he
+  intro 𝒞 N d₀ d' g e a a' a₀ α argumentInProof_499 hgcImpl submoduleSpanInProof_54 hθ hη hΦ hk₁ hwt hW hNatDegreeLeG_2 coeffInProof_63 hd₀ hd' hg he
   set M := N + a + a' + 2 with hMdefImpl
   have hM : 2 ≤ M := by omega
   have hN : N ≤ M := by omega
   have hτ : Fintype.card (𝒞.θ ⊕ 𝒞.η) ≤ 2 * M := by rw [Fintype.card_sum]; omega
-  have hHd : ∀ G ∈ rangeEqTop, ArithmeticAbelianHeightsCondition_434 M 4 G := fun G hG =>
+  have hHd : ∀ G ∈ argumentInProof_499, ArithmeticAbelianHeightsCondition_434 M 4 G := fun G hG =>
     (cardAddIdentity hM hN hτ (submoduleSpanInProof_54 G hG).1 (submoduleSpanInProof_54 G hG).2).mono (by norm_num)
   have hW' : ∀ f, ArithmeticAbelianHeightsCondition_434 M 4 (𝒞.W f) := fun f =>
     (cardAddIdentity hM hN hτ (hW f).1 (hW f).2).mono (by norm_num)

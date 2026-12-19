@@ -109,7 +109,7 @@ structure BallEtaleSizedIteratesData : Prop where
 
 theorem denNum (k : DualDualConditionExpansionData) (l : ShortPrimesIteratesData) (g : SizedDimDimSizeHcardPointIterates) (s : PushNotHcardLogOpenImmersionData) (o : MatrixHGGHcardGermConditionData)
     (c : LiftConditionUnfoldABoundLiftData) : BallEtaleSizedIteratesData :=
-  have mvPolynomialInProof_4 := l.bGt_5 k.maximalIdealEqLog
+  have argumentInProof_490 := l.bGt_5 k.maximalIdealEqLog
   have add := l.hGHo k.maximalIdealEqLog l.vecMulDiagonalMulOneDiv
   have dichotomy := l.shortPrimes k.maximalIdealEqLog k.short l.vecMulDiagonalMulOneDiv l.existsMaxImageUniv_2
   have etale := g.hcastMvPolynomial k.arithmeticInProof k.parameters
@@ -121,7 +121,7 @@ theorem denNum (k : DualDualConditionExpansionData) (l : ShortPrimesIteratesData
   have kerEqIdeal := g.dimSize k.arithmeticInProof k.factor sized
   have above := g.hcardPoint k.lift k.mulIdentity_31 k.ext etale
   have adjoin := g.valDual_2 k.cut reg above
-  have gate := g.linearIndependentSizeDim k.submoduleLeSum mvPolynomialInProof_4 reg linear dependent
+  have gate := g.linearIndependentSizeDim k.submoduleLeSum argumentInProof_490 reg linear dependent
   have roots := s.mvPolynomialAeval_31 s.hyUnfoldInl s.hcardInProof s.prodIdentity_37 (s.singleInProof_13 s.hyUnfoldInl
     (s.arithmeticCondition_47 s.hyUnfoldInl) (s.hcardLog s.isFractionRingInjective s.goodCardEqZero) s.rangePiFinset s.openImmersionRestriction
     s.leadingTerm) (s.pushNotInProof_15 s.hyUnfoldInl s.hcardInProof)
@@ -132,12 +132,12 @@ theorem denNum (k : DualDualConditionExpansionData) (l : ShortPrimesIteratesData
     (o.iteratesInProof reg linear (o.hGGHcard_3 k.maximalIdealEqLog l.existsMaxImageUniv_2 o.matrixInProof_633) iterates)
     (o.iteratesInProof_5 (o.iteratesInProof_4 k.maximalIdealEqLog l.vecMulDiagonalMulOneDiv) (o.iteratesInProof_2 k.maximalIdealEqLog))
     (o.iteratesInProof_6 reg linear iterates))
-  have isCartanSubalgebraInProof := c.uniformPointsHlength k.maximalIdealEqLog l.vecMulDiagonalMulOneDiv l.existsMaxImageUniv_2 mvPolynomialInProof_4 add (l.evalReflect_2 k.maximalIdealEqLog l.vecMulDiagonalMulOneDiv)
+  have isCartanSubalgebraInProof := c.uniformPointsHlength k.maximalIdealEqLog l.vecMulDiagonalMulOneDiv l.existsMaxImageUniv_2 argumentInProof_490 add (l.evalReflect_2 k.maximalIdealEqLog l.vecMulDiagonalMulOneDiv)
     l.primesPadicValRat reg linear g.zeroLeLeRfl adjoin gate dual (c.liftCondition_23 reg g.zeroLeLeRfl)
     (c.hbasisInrDsimp k.bracket k.matrixCard reg linear) (c.hbasisApplyHlength k.bracket k.maximalIdealEqLog add
       (l.hboundCard k.maximalIdealEqLog) reg linear (c.ballHu k.maximalIdealEqLog l.vecMulDiagonalMulOneDiv)) (c.keyMatrix_4 reg dual)
   ⟨l.vecMulDiagonalMulOneDiv, etale, sized, reg, linear, dependent, kerEqIdeal, g.basisHBdef kerEqIdeal, above, adjoin, g.zeroLeLeRfl,
-    lift, c.unfoldABound, c.arithmeticInProof_160 mvPolynomialInProof_4 dichotomy reg c.unfoldABound isCartanSubalgebraInProof (c.absurdNotLtZero mvPolynomialInProof_4 reg c.unfoldABound hMatrixDetIdentity_7
+    lift, c.unfoldABound, c.arithmeticInProof_160 argumentInProof_490 dichotomy reg c.unfoldABound isCartanSubalgebraInProof (c.absurdNotLtZero argumentInProof_490 reg c.unfoldABound hMatrixDetIdentity_7
       (c.liftCondition_47 k.maximalIdealEqLog l.vecMulDiagonalMulOneDiv reg linear dual s.keyMvPolynomial_4 c.unfoldABound lift gate) isCartanSubalgebraInProof)⟩
 
 end Arithmetic.V.SharpForm

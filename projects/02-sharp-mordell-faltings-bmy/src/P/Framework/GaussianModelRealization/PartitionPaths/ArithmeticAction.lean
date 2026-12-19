@@ -97,7 +97,7 @@ theorem rangeSInfIdentity_6 {φ : FpDual p} (hφ : LowStepFtopData {0, 1} φ) {d
     rangeSInf W ι φ = entropyFiltration W (linearForm p ι d) ⊞₂ negCoordinateFiltration W (cardLeMul p ι {0, 1}) := by
   rw [rangeSInfIdentity hφ, formsInProof_2, formsIdentity_2 hd]
   rintro d' ⟨sub, ker⟩
-  have finsuppEqAdd : d' = d' 0 • e p 0 + d' 1 • e p 1 := by
+  have argumentInProof_472 : d' = d' 0 • e p 0 + d' 1 • e p 1 := by
     ext l
     by_cases h₀ : l = 0
     · simp [e, h₀]
@@ -105,7 +105,7 @@ theorem rangeSInfIdentity_6 {φ : FpDual p} (hφ : LowStepFtopData {0, 1} φ) {d
     · simp [e, h₁]
     simpa [e, h₀, h₁, Finsupp.single_apply, Ne.symm h₀, Ne.symm h₁] using
       Finsupp.notMem_support_iff.1 fun h => by simpa [h₀, h₁] using sub h
-  rw [finsuppEqAdd] at ker ⊢
+  rw [argumentInProof_472] at ker ⊢
   exact Submodule.mem_span_singleton.2 (span _ _ ker)
 
 theorem rangeSInfIdentity_2 : rangeSInf W ι (coordFunctional p 0 + coordFunctional p 1) ⊞₂ rangeSInf W ι (coordFunctional p 1) =
@@ -118,10 +118,10 @@ theorem rangeSInfIdentity_2 : rangeSInf W ι (coordFunctional p 0 + coordFunctio
   have w₁ : LowStepFtopData {0, 1} (coordFunctional p 1) := (finsuppSingleEqOfNe 1).mono (by simp)
   have w₂ : LowStepFtopData {0, 1} (coordFunctional p 0 + coordFunctional p 1) := fun l hl => by
     rw [LinearMap.add_apply, w₀ l hl, w₁ l hl, add_zero]
-  have topInProof := submoduleSize_3 (W := W) (cardLeMul p ι {0, 1})
-  have valueEqZero_32 := (boxMidIdentityEq _ _).trans topInProof
+  have argumentInProof_516 := submoduleSize_3 (W := W) (cardLeMul p ι {0, 1})
+  have valueEqZero_32 := (boxMidIdentityEq _ _).trans argumentInProof_516
   have par : ∀ {d : FpSpace p}, d.support ⊆ {0, 1} → RadialMetricAction.ConePairingsCancelAt _ _ (entropyFiltration W (linearForm p ι d)) := fun hd =>
-    ConePairingsCancelAt.symm ((topInProof.sEqStep _).1 (locRenamingZIdentity hd).comapBound)
+    ConePairingsCancelAt.symm ((argumentInProof_516.sEqStep _).1 (locRenamingZIdentity hd).comapBound)
   have valuationDistinct_2 : ∀ {d d' : FpSpace p}, d.support ⊆ {0, 1} → d'.support ⊆ {0, 1} →
       (entropyFiltration W (linearForm p ι d) ⊞₂ negCoordinateFiltration W (cardLeMul p ι {0, 1})) ⊞₂ (entropyFiltration W (linearForm p ι d') ⊞₂ negCoordinateFiltration W (cardLeMul p ι {0, 1})) =
       entropyFiltration W (linearForm p ι d) ⊞₂ entropyFiltration W (linearForm p ι d') ⊞₂ negCoordinateFiltration W (cardLeMul p ι {0, 1}) ⊞₂ negCoordinateFiltration W (cardLeMul p ι {0, 1}) :=

@@ -58,7 +58,7 @@ theorem finGt_3 (hn : 0 < R.n) (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProo
   have neg : ∀ v : Fin k, -((v : ℕ) + 1 : ℤ) < 0 := fun v => by omega
   obtain ⟨F⟩ := S.logBoundRep hZImpl hNeInProof completionIdentity.logBound_298 w hN a
   have subMemSubmodule_4 : R.FilterExpCondition_2 1 := ⟨0, .of_forall fun i => by simp⟩
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
   have e0 : (1 : IntSeq) • Z α + (0 : IntSeq) • Z γ = Z α := by rw [one_smul, zero_smul, add_zero]
   obtain ⟨x₀, y₀, inlDep, hInlDep, -, hInlDep_2, distLeMul_2⟩ := S.distInlCondition hn F hZImpl hNeInProof (by omega) hN hw 0 1
     ⟨0, .of_forall fun i => by simp⟩ subMemSubmodule_4
@@ -68,15 +68,15 @@ theorem finGt_3 (hn : 0 < R.n) (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProo
   have con := filterLeFin F hk neg inlDep (hInlDep.mono fun i hi => hi.1)
   refine ((con.depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFilter).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P ⟨⟨hc, hIcoInclusion⟩, hok⟩ => ?_
   have ePImpl : (1 : IntSeq) • Z α + castNatSeq P • Z γ = Z α + castNatSeq P • Z γ := by rw [one_smul]
-  obtain ⟨x, y, rep, fib, -, -, isOpenMemTarget⟩ := S.distInlCondition hn F hZImpl hNeInProof (by omega) hN hw (castNatSeq P) 1 hok.2.1 subMemSubmodule_4
+  obtain ⟨x, y, rep, fib, -, -, argumentInProof_479⟩ := S.distInlCondition hn F hZImpl hNeInProof (by omega) hN hw (castNatSeq P) 1 hok.2.1 subMemSubmodule_4
     (.of_forall fun i => ⟨by simp, isCoprime_one_right, fun v => by have := neg v; simp only [Pi.one_apply, mul_one, castNatSeq]; omega⟩)
     (by rw [ePImpl]; exact ⟨_, completionIdentity.addGtLog hZImpl hNeInProof hIcoInclusion⟩)
-  rw [ePImpl] at isOpenMemTarget
+  rw [ePImpl] at argumentInProof_479
   have hx : idealEqLog ((k : ℝ≥0)⁻¹ • x₀) ≤ idealEqLog (S.K Z w) := by
     rw [MetricSpaceZeroMulActionCombClass.valuationIdentity_3, NNReal.coe_inv, NNReal.coe_natCast, inv_mul_le_iff₀ (by positivity)]
     exact hInlDep_2
-  refine S.valuationLePow_3.powBoundInProof_276 hok (S.valuationLePow_3.sqEqSqDistNonnegEq evalEqZero_3 (evalEqZero_3.famUpdate hNeInProof ⟨_, completionIdentity.addGtLog hZImpl hNeInProof hIcoInclusion⟩) w) hx distLeMul_2
-    isOpenMemTarget (le_add_of_nonneg_right (Real.sqrt_nonneg _)) (S.shortLipschitzWithLe a _) ?_
+  refine S.valuationLePow_3.powBoundInProof_276 hok (S.valuationLePow_3.sqEqSqDistNonnegEq argumentInProof_464 (argumentInProof_464.famUpdate hNeInProof ⟨_, completionIdentity.addGtLog hZImpl hNeInProof hIcoInclusion⟩) w) hx distLeMul_2
+    argumentInProof_479 (le_add_of_nonneg_right (Real.sqrt_nonneg _)) (S.shortLipschitzWithLe a _) ?_
   have h := mul_le_mul_of_nonneg_left (hc x y rep (fib.mono fun i hi => hi.1)) (inv_nonneg.2 (Nat.cast_nonneg (α := ℝ) k))
   rw [S.valuationLePow_3.natAbsEqMul _ _ _ _ hok, MetricSpaceZeroMulActionCombClass.valuationIdentity_3, NNReal.coe_inv, NNReal.coe_natCast]
   refine le_of_eq_of_le ?_ h
@@ -89,16 +89,16 @@ theorem finGt (hn : 0 < R.n) (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProof 
   have powNeZero := UltrafilterFilterAtTopUniformOnData.FilterCondition.tailGt isPreconnectedInProof_12 fun a ha => UltrafilterFilterAtTopUniformOnData.FilterCondition.all fun j : ℕ =>
     finGt_3 (S := S) (w := a) hn hZImpl hNeInProof completionIdentity (hTs ha) (k := j + 2) (by omega) j
   refine ((powNeZero.depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFilter).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P ⟨⟨hb, hIcoInclusion⟩, hok⟩ => ?_
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
   have hs : ∃ y, R.MeasureUniformOnCondition (Z α + castNatSeq P • Z γ) y := ⟨_, completionIdentity.addGtLog hZImpl hNeInProof hIcoInclusion⟩
-  refine S.valuationLePow_3.updateCondition_3 hok evalEqZero_3 hNeInProof hs hTcl fun a ha => ?_
+  refine S.valuationLePow_3.updateCondition_3 hok argumentInProof_464 hNeInProof hs hTcl fun a ha => ?_
   have lim := tendsto_const_nhds (x := idealEqLog (S.K Z a) ^ 2).sub
     (((tendstoGtLam_7 (S := S) (S.K Z a)
       (eNNRealLeMetric R.n S.κ (fun j => a (α, j)) - eNNRealLeMetric R.n S.κ fun j => a (γ, j))).const_mul 6).mul_const (idealEqLog (S.K Z a)))
   rw [mul_zero, zero_mul, sub_zero] at lim
   have le := le_of_tendsto' lim fun j => hb a ha j
   have d := S.valuationLePow_3.hDistBound_4 (.fin P) (S.K (Function.update Z α (Z α + castNatSeq P • Z γ)) a) (S.valuationLePow_3.ν (.fin P) (S.K Z a)) hok
-  rw [S.valuationLePow_3.hDistIdentity_3 _ _ hok, S.valuationLePow_3.sqEqSqDistNonnegEq evalEqZero_3 (evalEqZero_3.famUpdate hNeInProof hs) a] at d
+  rw [S.valuationLePow_3.hDistIdentity_3 _ _ hok, S.valuationLePow_3.sqEqSqDistNonnegEq argumentInProof_464 (argumentInProof_464.famUpdate hNeInProof hs) a] at d
   exact (dist_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 (le_antisymm (by linarith) (sq_nonneg _)))).symm
 
 end DivAtTopTendstoConstNhdsTheory

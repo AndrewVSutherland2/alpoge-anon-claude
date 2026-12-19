@@ -88,10 +88,10 @@ theorem huBall : UniformBoundsCondition_3 := by
 theorem evalIsCoveringMapRestrictPreimage : subgroupInProof_24 := by
   intro d Φ _ _ h S hc
   set U : Set (d → ℂ) := {w | eval w h ≠ 0} with hU
-  have evalEqFderiv := hc.2.isCoveringMap_restrictPreimage
+  have argumentInProof_463 := hc.2.isCoveringMap_restrictPreimage
   set p : S → d → ℂ := fun p => p.1.1 with hp
   refine ⟨fun f q hf hq => ?_, fun H a c hH h1 hac ha hcc => ?_⟩
-  · obtain ⟨Γ, hΓ, h0⟩ := evalEqFderiv.exists_path_lifts ⟨fun t => ⟨f t, hf t⟩, by fun_prop⟩ ⟨⟨(f 0, q), hq⟩, hf 0⟩ rfl
+  · obtain ⟨Γ, hΓ, h0⟩ := argumentInProof_463.exists_path_lifts ⟨fun t => ⟨f t, hf t⟩, by fun_prop⟩ ⟨⟨(f 0, q), hq⟩, hf 0⟩ rfl
     refine ⟨⟨fun t => (Γ t).1.1.2, by fun_prop⟩, by simp [h0], fun t => ?_⟩
     have : (Γ t).1.1.1 = f t := congrArg Subtype.val (congrFun hΓ t)
     rw [← this]
@@ -100,15 +100,15 @@ theorem evalIsCoveringMapRestrictPreimage : subgroupInProof_24 := by
     let a' : C(smulSmulIMulIEq, p ⁻¹' U) := ⟨fun s => ⟨⟨(H (s, 0), a s), ha s⟩, hH _⟩, by fun_prop⟩
     let c' : smulSmulIMulIEq → p ⁻¹' U := fun t => ⟨⟨(H (0, t), c t), hcc t⟩, hH _⟩
     have hc' : Continuous c' := by fun_prop
-    let L := evalEqFderiv.liftHomotopy H' a' (fun _ => rfl)
-    have hL : ∀ x, U.restrictPreimage p (L x) = H' x := congrFun (evalEqFderiv.liftHomotopy_lifts H' a' fun _ => rfl)
-    have hL0Impl : ∀ s, L (0, s) = a' s := evalEqFderiv.liftHomotopy_zero H' a' fun _ => rfl
+    let L := argumentInProof_463.liftHomotopy H' a' (fun _ => rfl)
+    have hL : ∀ x, U.restrictPreimage p (L x) = H' x := congrFun (argumentInProof_463.liftHomotopy_lifts H' a' fun _ => rfl)
+    have hL0Impl : ∀ s, L (0, s) = a' s := argumentInProof_463.liftHomotopy_zero H' a' fun _ => rfl
     have e1 : (fun t => L (t, 0)) = c' := by
-      refine evalEqFderiv.eq_of_comp_eq (by fun_prop) hc' (funext fun t => hL (t, 0)) 0 ?_
+      refine argumentInProof_463.eq_of_comp_eq (by fun_prop) hc' (funext fun t => hL (t, 0)) 0 ?_
       rw [hL0Impl]
       exact Subtype.ext (Subtype.ext (Prod.ext rfl hac))
     have e2 : L (1, 1) = L (1, 0) := by
-      refine evalEqFderiv.const_of_comp (g := fun s => L (1, s)) (by fun_prop) (fun s s' => ?_) 1 0
+      refine argumentInProof_463.const_of_comp (g := fun s => L (1, s)) (by fun_prop) (fun s s' => ?_) 1 0
       rw [hL, hL]
       exact Subtype.ext ((h1 s).trans (h1 s').symm)
     refine ⟨⟨fun t => (L (t, 1)).1.1.2, by fun_prop⟩, ?_, ?_, fun t => ?_⟩

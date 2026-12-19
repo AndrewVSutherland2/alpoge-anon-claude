@@ -57,16 +57,16 @@ theorem algebraicIndependentEqZero (vEqZero : UniformBounds.MatrixIsHomogeneousC
   · rw [← e]
     exact powNeZero uniformBounds_3 h hUniformBoundsEqBy
 
-theorem mid (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (totalDegreeIffEval : UniformBounds.SubringContainsSpecialLinear_2) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (uniformBounds_7 : UniformBounds.SubringSpanCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) [Algebra AlgebraicClosureCarrier k] {n w : ℕ}
+theorem mid (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (argumentInProof_518 : UniformBounds.SubringContainsSpecialLinear_2) (evalEqSum : UniformBounds.MatrixLogAddSubgroupCondition) (uniformBounds_7 : UniformBounds.SubringSpanCondition) (uniformBounds_3 : UniformBounds.SubringIsAlgebraicCondition) [Algebra AlgebraicClosureCarrier k] {n w : ℕ}
     (h : ∀ (k K : Type) [Field k] [CharZero k] [Field K] [Algebra k K] [Algebra AlgebraicClosureCarrier k], IntermediateFieldCharZeroCondition AlgebraicClosureCarrier k → NumberFieldHeightOneSpectrum k K →
       Algebra.trdeg k K = n → GeneralType k K → subgroupInProof_3 k K w) (aMemIntermediateField : NumberFieldHeightOneSpectrum k K) (t : Algebra.trdeg k K = n)
     (gt : GeneralType k K) : subgroupInProof_3 k K w := by
   obtain ⟨k₁, K₁, fr, f₁, f₂, hCardIdentity_189⟩ := EssFiniteTypeIffFgTopIffTheory.cardIdentity AlgebraicClosureCarrier gt.1 aMemIntermediateField
   have := zeroLocusGt AlgebraicClosureCarrier k₁
-  exact (algebraicIndependentEqZero vEqZero evalEqSum uniformBounds_7 uniformBounds_3 K₁.val f₂ hCardIdentity_189 fr w).1 (h k₁ K₁ f₁ hCardIdentity_189 (fr.2.symm.trans t) (totalDegreeIffEval k₁ k K K₁ K₁.val f₂ fr gt))
+  exact (algebraicIndependentEqZero vEqZero evalEqSum uniformBounds_7 uniformBounds_3 K₁.val f₂ hCardIdentity_189 fr w).1 (h k₁ K₁ f₁ hCardIdentity_189 (fr.2.symm.trans t) (argumentInProof_518 k₁ k K K₁ K₁.val f₂ fr gt))
 
 theorem hmkImpl : UniformBounds.GeneralPositionBoundedDegree_3 := by
-  intro vEqZero sub totalDegreeIffEval evalEqSum _ uniformBounds_7 uniformBounds_3 _ aevalDistinct_2 hm0 n
+  intro vEqZero sub argumentInProof_518 evalEqSum _ uniformBounds_7 uniformBounds_3 _ aevalDistinct_2 hm0 n
   obtain ⟨m, m0, hm⟩ := hm0 n
   refine ⟨(n + 1) * m + 1 + m + m * ((n + 1) * m + 1), fun w hw k K _ _ _ _ z D aMemIntermediateField gt tb du => ?_⟩
   have isHomogeneousIdentity : subringInProof_4 z D := ⟨gt.1, tb, fun a b => (congrFun (congrFun du a) b).trans Matrix.one_apply⟩
@@ -76,7 +76,7 @@ theorem hmkImpl : UniformBounds.GeneralPositionBoundedDegree_3 := by
       ⟨(IsAlgClosed.lift : AlgebraicClosureCarrier →ₐ[ℚ] AlgebraicClosure k).toRingHom.toAlgebra⟩⟩
   have := zeroLocusGt k F
   obtain ⟨L, _, _, _, _, j, fr⟩ := evalEqSum.2 k K gt.1 F
-  have g := powNeZero uniformBounds_3 ((algebraicIndependentEqZero vEqZero evalEqSum uniformBounds_7 uniformBounds_3 j gt.1 aMemIntermediateField fr w).2 (mid vEqZero totalDegreeIffEval evalEqSum uniformBounds_7 uniformBounds_3 (n := n)
+  have g := powNeZero uniformBounds_3 ((algebraicIndependentEqZero vEqZero evalEqSum uniformBounds_7 uniformBounds_3 j gt.1 aMemIntermediateField fr w).2 (mid vEqZero argumentInProof_518 evalEqSum uniformBounds_7 uniformBounds_3 (n := n)
     (fun k K _ _ _ _ _ f aMemIntermediateField t gt => algebraMapIdentity uniformBounds_3 aevalDistinct_2 f m0 t (hm k K f aMemIntermediateField t gt) hw) (evalEqSum.1 k F L K j gt.1 aMemIntermediateField fr).1
     (fr.2.trans (tb.cardinalMk_eq_trdeg.symm.trans (Cardinal.mk_fin n)))
     (sub k F L K j gt (InjectiveOfLinearIndependentIsTheory.intermediateFieldInProof_20 j fr.1 gt.1) (InjectiveOfLinearIndependentIsTheory.isAlgebraicAdjoin_5 _ fr.1)))) isHomogeneousIdentity

@@ -101,18 +101,18 @@ theorem pointSubmoduleMatrixCondition {B : RenamedBlock} {x pointSubmodule : W.M
     (h : x ⊞₂ pointSubmodule = ϱ • B.top W) : L2Filtration.IsOpposite x (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) ∧ IsPolarToInvariants (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) ∧
       B.subringInProof_3 (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) ∧
       ∀ u, B.subringInProof_3 u → ϱ * conePairing u (B.top W) ≤ conePairing u x + conePairing u pointSubmodule → L2Filtration.PairingsCancelOnSteps x (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) u := by
-  have topInProof : ϱ • B.smulNegCoordinateFiltration W ⊞₂ ϱ • B.top W = 0 := valueEqZero_12 ((boxMidIdentityEq _ _).trans B.topInProof) ϱ
+  have argumentInProof_516 : ϱ • B.smulNegCoordinateFiltration W ⊞₂ ϱ • B.top W = 0 := valueEqZero_12 ((boxMidIdentityEq _ _).trans B.topInProof) ϱ
   have par : ∀ u : W.M.F, B.subringInProof_3 u → RadialMetricAction.ConePairingsCancelAt (ϱ • B.smulNegCoordinateFiltration W) (ϱ • B.top W) u := fun u hu =>
     (RadialMetricAction.ConePairingsCancelAt.symm ((B.topInProof.sEqStep u).1 (RenamedBlock.topInProof_3 hu))).stepCondition ϱ
   have valueEqZero_32 : L2Filtration.IsOpposite x (pointSubmodule ⊞₂ ϱ • B.smulNegCoordinateFiltration W) := by
-    rw [L2Filtration.IsOpposite, ← RadialMetricAction.ConePairingsCancelAt.elimInProof topInProof (par x hx) (par pointSubmodule hxc.2), h, boxMidIdentityEq]
-    exact topInProof
+    rw [L2Filtration.IsOpposite, ← RadialMetricAction.ConePairingsCancelAt.elimInProof argumentInProof_516 (par x hx) (par pointSubmodule hxc.2), h, boxMidIdentityEq]
+    exact argumentInProof_516
   refine ⟨valueEqZero_32, (matrixCondition_5 B.topInProof ⟨B.topInProof_2.1, B.subringTop.1.monoSubsetUnionLeft⟩ ⟨B.topInProof_2.2, B.subringTop.2.monoSubsetUnionLeft⟩ hxc.1
     (RenamedBlock.topInProof_3 hxc.2) ϱ).2, (subringIsClosed B).1.box _ hxc.2 _ ((subringIsClosed B).1.smul _ _ B.subringTop.2), fun u hu e => ?_⟩
   have h₁ := matrixBound u x pointSubmodule
   have h₂ : conePairing u (ϱ • B.smulNegCoordinateFiltration W) + conePairing u (ϱ • B.top W) = 0 := par u hu
   rw [h] at h₁
-  rw [valueEqZero_32.sEqStep, RadialMetricAction.ConePairingsCancelAt.matrixBound topInProof (par pointSubmodule hxc.2) (par u hu)]
+  rw [valueEqZero_32.sEqStep, RadialMetricAction.ConePairingsCancelAt.matrixBound argumentInProof_516 (par pointSubmodule hxc.2) (par u hu)]
   rw [matrixIdentity_2 _ u (B.top W)] at h₁ h₂
   linarith
 
@@ -129,8 +129,8 @@ theorem existsSpanUnivMatrixCondition (hE : IsUniformLocal fun ω α => E α ω)
     rw [spanUnivEqSpan hE, ← h.flat.spanIdentity_5 (fun i hi => h.low (le i hi)) fun i _ => h.high i,
       spanIdentity fun i hi => (entropyFiltration_pair_and_orthogonal_of_indep (indepSubmoduleZMod hE (le i hi))).1.symm.trans (submoduleZModIdentity_9 (le i hi)),
       spanEqCard, Finset.card_range, hB.top]
-  obtain ⟨topInProof, topInProof_2, hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition (on _ high) (on _ h.subgroupInProof_22).2 sum
-  refine ⟨_, topInProof, on _ h.subgroupInProof_22, ⟨topInProof_2, hcovInProof⟩, fun y hy => (matrixIdentity_58 topInProof (on _ h.subgroupInProof_22) ⟨topInProof_2, hcovInProof⟩ hy).1, fun i hi y hy => ?_⟩
+  obtain ⟨argumentInProof_516, topInProof_2, hcovInProof, comapBound⟩ := pointSubmoduleMatrixCondition (on _ high) (on _ h.subgroupInProof_22).2 sum
+  refine ⟨_, argumentInProof_516, on _ h.subgroupInProof_22, ⟨topInProof_2, hcovInProof⟩, fun y hy => (matrixIdentity_58 argumentInProof_516 (on _ h.subgroupInProof_22) ⟨topInProof_2, hcovInProof⟩ hy).1, fun i hi y hy => ?_⟩
   refine comapBound y ((hy.mono fun ω ω' e => funext fun α => congrArg _ (congrFun e α)).on hB.ge) ?_
   have powNeZero : ∀ k ∈ Finset.range n, conePairing y (B.top W) = conePairing y (entropyFiltration W (zModQ k E)) + conePairing y (entropyFiltration W (submoduleZMod_39 k E)) := by
     intro k hk

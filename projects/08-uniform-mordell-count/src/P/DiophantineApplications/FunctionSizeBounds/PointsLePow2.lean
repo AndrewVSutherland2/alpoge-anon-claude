@@ -270,8 +270,8 @@ lemma pointsLePow_2 (hV : DerivationValuationCondition) (hG : IsGrowthFunction G
   have t3Impl := (addLePow_242 hG ((hLdNonneg.trans continuousLinearMapInProof).trans (mono (by norm_num))) t2).2.1
   have univPiFinset := (addLePow_242 hG (hRootsIdentity.trans (mono (i := 3) (j := 7) (by norm_num)))
     (le_refl (G^[7] g))).2.1
-  have ltOfLeOfNeSubAddCancel := (addLePow_242 hG t1 (t2.trans (mono (by norm_num)))).1
-  have powBoundInProof_10 := (addLePow_242 hG ltOfLeOfNeSubAddCancel (t3Impl.trans (mono (by norm_num)))).1
+  have argumentInProof_482 := (addLePow_242 hG t1 (t2.trans (mono (by norm_num)))).1
+  have powBoundInProof_10 := (addLePow_242 hG argumentInProof_482 (t3Impl.trans (mono (by norm_num)))).1
   have submoduleIffSubalgebra := (addLePow_242 hG powBoundInProof_10 (univPiFinset.trans (mono (by norm_num)))).1
   exact (Set.encard_le_encard hsub).trans (total.trans (by exact_mod_cast submoduleIffSubalgebra.trans (mono (by norm_num))))
 

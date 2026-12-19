@@ -8,7 +8,7 @@ def SubgroupSubMembershipCondition_2 (D : Dt) (e : FlipCondition D.n ℝ) (N₀ 
     (∀ N N', 0 < N' → N ∣ N' → expSym N (u N) (u N')) ∧ ∀ N : ℕ, 0 < N → (∀ a, expSym N (u N * ad D.L ℤ a) (ad D.L ℤ (u N *ᵥ a) * u N) ∧
       ((∀ x ∈ D.X, ad D.L ℝ x *ᵥ isAdicCompleteIdeal (zeroLocusGt a) = 0) → ∀ i, (N : ℤ) ∣ (u N *ᵥ a - a) i)) ∧ (∃ v : FlipCondition D.n ℤ, expSym N (v * u N) 1) ∧
       ∀ γ ∈ D.subMembership 3, ∀ β : memPts D.n, 3 ∣ N → ν N (algebraMapIffMul γ) = algebraMapIffMul β → expSym N (u N * γ.1) (β.1 * u N)
-theorem powerSeriesMulPos (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (mapDomainEqDegree : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) {D : Dt} {e : FlipCondition D.n ℝ} {π : FlipCondition D.n ℚ}
+theorem powerSeriesMulPos (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (fx : CharZeroIsAlgClosedCondition) (argumentInProof_483 : InjectiveSubringMonomialCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (lieClosure : F.LieClosureCondition) {D : Dt} {e : FlipCondition D.n ℝ} {π : FlipCondition D.n ℚ}
     {V} (t : D.valuationPrimes V D.y₀) (s : D.submoduleSubmodule V D.y₀ = D.X) (h : diagonalFMembership e π) (coeffIffRange : ∀ v, π *ᵥ v ∈ V) {n : Fin D.n → ℕ} {c : ∀ i, Fin (n i) → ℚ}
     {g : ∀ i, Fin (n i) → FlipCondition D.n ℚ} {γ : ∀ i, Fin (n i) → memPts D.n} (hg : ∀ i, ∑ j, c i j • g i j = ad D.L ℚ (π *ᵥ Pi.single i 1))
     (gcdInProof_2 : ∀ i j, γ i j ∈ D.subMembership 3) (gcdInProof_3 : ∀ i j, algebraMapIffMul (γ i j) - 1 = g i j) {N₀ : ℕ} (inlInr_2 : 0 < N₀) {C : ∀ i, Fin (n i) → FlipCondition D.n ℤ}
@@ -43,7 +43,7 @@ theorem powerSeriesMulPos (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVe
       nsmul_eq_mul, Nat.cast_mul _ N] at this
     exact Int.dvd_of_mul_dvd_mul_left (Nat.cast_ne_zero.2 powerSeries.ne') this
   have pairIdentity : ∀ N, 0 < N → ∀ᶠ m : ℕ in atTop, N ∣ m.factorial := fun N a => (eventually_ge_atTop N).mono fun m => Nat.dvd_factorial a
-  obtain ⟨w, w1Impl, w2Impl, submoduleExpSym⟩ := cjImpl epImpl epsilonMulVecMulVec el fx mapDomainEqDegree dimInProof_2 lieClosure h t s coeffIffRange T (fun m => N₀ * M * m.factorial)
+  obtain ⟨w, w1Impl, w2Impl, submoduleExpSym⟩ := cjImpl epImpl epsilonMulVecMulVec el fx argumentInProof_483 dimInProof_2 lieClosure h t s coeffIffRange T (fun m => N₀ * M * m.factorial)
     (fun m => ⟨mul_pos powerSeries m.factorial_pos, SpanBoundArithmeticActionCondition.mul_right _⟩) fun N a => (pairIdentity N a).mono fun m d => d.mul_left _
   have submoduleInProof_20 : ∀ γ ∈ D.subMembership 3, padicAlgCl_2.mapMatrix (subalgebraMapMatrix fun m => (B (N₀ * M * m.factorial) γ).1) * w = w * isAlgebraicIff continuousOnFinsetSum γ.1 := fun γ m =>
     (submoduleExpSym _ ((el D).2.2.1 γ m) (isIntegralInProof.mapMatrix (subalgebraMapMatrix _)) fun k => (hB _ (mul_pos powerSeries k.factorial_pos) (SpanBoundArithmeticActionCondition.mul_right _) γ m).symm).trans

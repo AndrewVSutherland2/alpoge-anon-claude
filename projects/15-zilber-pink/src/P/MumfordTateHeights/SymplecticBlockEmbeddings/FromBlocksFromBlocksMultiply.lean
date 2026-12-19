@@ -189,8 +189,8 @@ theorem evalIff_9 : ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ (N : ℕ) (p q p' q' : ι �
   rw [matrixEqElim_5, matrixEqElim_5, mul_div_cancel_right₀ _ hk.1] at H1
   obtain ⟨c₁, c₂, t1, t2, t3Impl⟩ := submonoidEqC_2 H1 (F.addSubgroupNeZero_2 N (hp.add hq) (hp.intermediateFieldGt hq)) (F.addSubgroupNeZero_2 N tendstoGtAtTop tendstoGtAtTop)
   have powBoundInProof_10 := (t2.const (submonoidFromBlocks (v.pm hM) (v.pm hM)) (F.addSubgroupNeZero_2 N tendstoGtAtTop tendstoGtAtTop)).2
-  obtain ⟨c, d, univPiFinset, ltOfLeOfNeSubAddCancel, submoduleIffSubalgebra⟩ := submonoidEqC_2 t1 (F.evalIffFilter N (hp.add hq)) (F.evalIffFilter N (hp.intermediateFieldGt hq))
-  exact ⟨c, d, univPiFinset, ltOfLeOfNeSubAddCancel, by rw [submoduleIffSubalgebra, ← powBoundInProof_10, t3Impl]⟩
+  obtain ⟨c, d, univPiFinset, argumentInProof_482, submoduleIffSubalgebra⟩ := submonoidEqC_2 t1 (F.evalIffFilter N (hp.add hq)) (F.evalIffFilter N (hp.intermediateFieldGt hq))
+  exact ⟨c, d, univPiFinset, argumentInProof_482, by rw [submoduleIffSubalgebra, ← powBoundInProof_10, t3Impl]⟩
 theorem evalIffAeval {p q p' q' : ι → ℂ} {a b : ℂ} (hp : dEqAdd p) (hq : dEqAdd q) (hp' : dEqAdd p') (hq' : dEqAdd q')
     (h1 : submonoidInProof_3 Ω σ Θ carrierInProof u (2 * N) p p' a) (h2 : submonoidInProof_3 Ω σ Θ carrierInProof u (2 * N) q q' b) : ∃ c d,
       submonoidInProof_3 Ω σ Θ carrierInProof u (2 * N) (p + q) (p' + q') c ∧ submonoidInProof_3 Ω σ Θ carrierInProof u (2 * N) (p - q) (p' - q') d ∧
@@ -203,9 +203,9 @@ theorem evalIffAeval {p q p' q' : ι → ℂ} {a b : ℂ} (hp : dEqAdd p) (hq : 
   obtain ⟨l, hl, rfl, rfl⟩ := S.toPIdentity hN hp r1 hp' (s1.mulIdentity_10 S.h D' (by omega) ⟨N₀, by ring⟩) h1
   obtain ⟨m, hm, rfl, rfl⟩ := S.toPIdentity hN hq r2 hq' (s2.mulIdentity_10 S.h D' (by omega) ⟨N₀, by ring⟩) h2
   rw [← mul_assoc] at s1 s2
-  obtain ⟨c, d, univPiFinset, ltOfLeOfNeSubAddCancel, t3Impl⟩ := H N _ _ _ _ _ _ hN hp hq s1 s2
+  obtain ⟨c, d, univPiFinset, argumentInProof_482, t3Impl⟩ := H N _ _ _ _ _ _ hN hp hq s1 s2
   have powBoundInProof_10 := univPiFinset.shift D' (add_mem hl hm)
-  have submoduleIffSubalgebra := ltOfLeOfNeSubAddCancel.shift D' (sub_mem hl hm)
+  have submoduleIffSubalgebra := argumentInProof_482.shift D' (sub_mem hl hm)
   rw [smul_add, add_add_add_comm] at powBoundInProof_10
   rw [smul_sub, ← add_sub_add_comm] at submoduleIffSubalgebra
   refine ⟨_, _, powBoundInProof_10, submoduleIffSubalgebra, ?_⟩
@@ -274,14 +274,14 @@ theorem distBound_4 {κ' : Type} [Fintype κ'] [DecidableEq κ'] {f : (κ' → �
     have := pa (x + z) (x - z) y
     rw [add_add_sub_cancel, add_sub_sub_cancel, pd, pd] at this
     linear_combination -(p (x + z) y ^ 2 + p x y ^ 2 * p z y ^ 2) * this
-  have logLeNatAbs : ∀ z : ℂ, z ≠ 0 → z = ex (log z / (2 * Real.pi * I)) := fun z hz => by
+  have argumentInProof_481 : ∀ z : ℂ, z ≠ 0 → z = ex (log z / (2 * Real.pi * I)) := fun z hz => by
     rw [ex, mul_div_cancel₀ _ two_pi_I_ne_zero, exp_log hz]
   refine ⟨Matrix.of fun i j => log (p (Pi.single i 1) (Pi.single j 1) ^ 4) / (2 * Real.pi * I),
     by ext i j; simp only [transpose_apply, of_apply, psImpl (Pi.single j 1)], fun x => ?_⟩
   rw [show (4 : ℤ) • x = x + x + (x + x) by module, two, show f (x + x) = p x x by simp [p, h1]]
   refine mulLeftCancelAddZeroEq (φ := fun z => p z x ^ 4) (fun z => pow_ne_zero 4 (p0 _ _)) (fun a b => pb a b x) (fun i => ?_) x
   refine (mulLeftCancelAddZeroEq (φ := fun z => p (Pi.single i 1) z ^ 4) (fun z => pow_ne_zero 4 (p0 _ _))
-    (fun a b => by simp only [psImpl (Pi.single i 1), pb]) (fun j => logLeNatAbs _ (pow_ne_zero 4 (p0 _ _))) x).trans ?_
+    (fun a b => by simp only [psImpl (Pi.single i 1), pb]) (fun j => argumentInProof_481 _ (pow_ne_zero 4 (p0 _ _))) x).trans ?_
   rw [dotProduct_comm]; rfl
 
 end SiegelModularVarieties.ThetaGaloisAction

@@ -34,7 +34,7 @@ theorem rangeIffComap (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W
     by_contra n
     rw [map_inv₀, inv_le_one₀ ((Valuation.pos_iff _).2 g.ne)] at b
     exact (g.off j n).elim a.not_gt b.not_gt
-  have isOpenMemTarget : ∀ j y, (Q j).1 y ≤ 1 → (bijectiveKer W (Q j)).valuation (y - algebraMap K L ((Q j).ev y)) < 1 := fun j y l => by
+  have argumentInProof_479 : ∀ j y, (Q j).1 y ≤ 1 → (bijectiveKer W (Q j)).valuation (y - algebraMap K L ((Q j).ev y)) < 1 := fun j y l => by
     have := (Q j).specMapIdentity l
     exact ((hs (Q j)).2 _).2.2.2 ⟨this.le, by simp [((Q j).valuationIff_7 this.le).2 this]⟩
   constructor
@@ -55,7 +55,7 @@ theorem rangeIffComap (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W
       have : U.valuation (y - algebraMap K L ((Q j).ev y)) < 1 := by
         rw [← evalIdentity, map_mul, singleIdentity]
         exact (mul_le_of_le_one_left' ((U.valuation_le_one_iff _).2 (cUImpl b.2))).trans_lt l
-      rw [valuationIff_15 U (cUImpl m), valuationIff_15 _ (hToSubringEqGenBound m), valuationIff_98 U this, valuationIff_98 _ (isOpenMemTarget j y l'), valuationIff_19 differentiableOnIdentity,
+      rw [valuationIff_15 U (cUImpl m), valuationIff_15 _ (hToSubringEqGenBound m), valuationIff_98 U this, valuationIff_98 _ (argumentInProof_479 j y l'), valuationIff_19 differentiableOnIdentity,
         valuationIff_19 mulEqZero_6]
     refine ⟨j, Subring.ext fun x => ?_⟩
     rw [(lw U differentiableOnIdentity).1 _ hφ hUMembership_5, (lw _ mulEqZero_6).1 _ hφ (hToSubringEqGenBound genMembershipMem.1)]
@@ -69,7 +69,7 @@ theorem rangeIffComap (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W
     have φQ := le _ (lo _ subtypeCodRestrict_2)
     have em := on j φQ.1 (le _ ((lw U differentiableOnIdentity).2.2.2.1 _ (lo _ hB) hh)).1
     rw [show c.existsMvPolynomialAeval_2 Q = c.φ - algebraMap K L ((Q j).ev c.φ) by simp [EtaleCoordinates.existsMvPolynomialAeval_2, em]]
-    exact (((lw _ mulEqZero_6).2.2.2.2.2.2.2.1 U differentiableOnIdentity).1 e.symm _ (e ▸ lo _ (sub_mem subtypeCodRestrict_2 (cBImpl _ φQ.2)))).2 (isOpenMemTarget j _ φQ.1)
+    exact (((lw _ mulEqZero_6).2.2.2.2.2.2.2.1 U differentiableOnIdentity).1 e.symm _ (e ▸ lo _ (sub_mem subtypeCodRestrict_2 (cBImpl _ φQ.2)))).2 (argumentInProof_479 j _ φQ.1)
 
 theorem inj (h : AckGtProjectiveData) (hW : ∀ q : ℚ, (q : K) ∈ W) {φ : L} {V : OrderEmbOfFinCondition L W} (hV : isReducedCompleteOrthogonal W φ = {V})
     {s : Set L} (hs : gen W.toSubring s = subringInProof_23 W.toSubring φ) [Algebra R W.toSubring] {E : Type} [Field E]

@@ -52,7 +52,7 @@ theorem PointHyperplaneModel.exists_liftImpl (j : SubAppZModLeComapData b a) (X 
   have inj : Function.Injective j.linearMapIff := (isometryCone_2 j.hom (j.logLeNatAbs Unit)).injective
   have box : ∀ x y, j.linearMapIff (x ⊞₂ y) = j.linearMapIff x ⊞₂ j.linearMapIff y := coneIdentity j.hom (j.logLeNatAbs Unit)
   have hMatrixIdentity_82 : ∀ x y, conePairing (j.linearMapIff x) (j.linearMapIff y) = conePairing x y := matrixIdentity_20 j.hom (j.logLeNatAbs Unit)
-  have topInProof : ∀ {x y}, L2Filtration.IsOpposite (j.linearMapIff x) (j.linearMapIff y) ↔ L2Filtration.IsOpposite x y := coneInProof_5 j.hom (j.logLeNatAbs Unit)
+  have argumentInProof_516 : ∀ {x y}, L2Filtration.IsOpposite (j.linearMapIff x) (j.linearMapIff y) ↔ L2Filtration.IsOpposite x y := coneInProof_5 j.hom (j.logLeNatAbs Unit)
   have : Nonempty N.F := ⟨0⟩
   let F v := Function.invFun j.linearMapIff (X.F v)
   let H φ := Function.invFun j.linearMapIff (X.H φ)
@@ -68,7 +68,7 @@ theorem PointHyperplaneModel.exists_liftImpl (j : SubAppZModLeComapData b a) (X 
   refine ⟨{ F := F, H := H, smul_F := fun g d hd => inj ?_, smul_H := fun g φ hφ => inj ?_
             F_smul := fun c d hc => congrArg (Function.invFun j.linearMapIff) (X.F_smul c d hc)
             H_smul := fun c φ hc => congrArg (Function.invFun j.linearMapIff) (X.H_smul c φ hc)
-            mean := ?_, antipodal := topInProof.1 (by rw [pairIdentity, h0]; exact X.antipodal)
+            mean := ?_, antipodal := argumentInProof_516.1 (by rw [pairIdentity, h0]; exact X.antipodal)
             conePairing_F_F_eq_zero := ?_, conePairing_F_H_eq_zero := ?_, conePairing_H_H_eq_zero := ?_, box_F_add_self_left := inj ?_, box_H_add_self_left := inj ?_ }, pairIdentity, h0⟩
   · rw [j.zModEq, instFintypeInProof d hd, X.smul_F g d hd, instFintypeInProof _ ((LinearEquiv.map_ne_zero_iff _).2 hd)]
   · rw [j.zModEq, traceEqMul φ hφ, X.smul_H g φ hφ]

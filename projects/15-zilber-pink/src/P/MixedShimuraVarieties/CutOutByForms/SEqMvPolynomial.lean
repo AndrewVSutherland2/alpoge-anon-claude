@@ -14,23 +14,23 @@ theorem subMembership {P Q : ℕ → Prop} (h : SiegelModularVarieties.PrimesPmi
   let ⟨a, a0, h⟩ := h; let ⟨b, b0Impl, k⟩ := k
   ⟨a * b, mul_pos a0 b0Impl, fun M m d => ⟨h M m (dvd_of_mul_right_dvd d), k M m (dvd_of_mul_left_dvd d)⟩⟩
 theorem mulEqDiagonal (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : SiegelModularVarieties.F.submoduleMatrix_16) (aLePow : SiegelModularVarieties.F.SubgroupClosedCondition) (kroneckerMapEqTrace : SiegelModularVarieties.F.ModelClosedConditionCondition) (tr : OptimalSubvarieties.BijOnClosedCondition) (mu : OptimalSubvarieties.SubIsSymmCondition_2) : SubmoduleMatrixBinaryPolynomial := by
-  rintro - - l1 argumentInProof_399 emb autInProof aut psImpl grp valFderiv evalGt mvPolynomialEqAeval_2 elimEqZero_2 mod alg ⟨S, zp⟩ n D μ₀ Γ p a
+  rintro - - l1 argumentInProof_399 emb autInProof aut psImpl grp valFderiv argumentInProof_465 mvPolynomialEqAeval_2 elimEqZero_2 mod alg ⟨S, zp⟩ n D μ₀ Γ p a
   obtain ⟨g, r, B, 𝔲, ⟨e⟩⟩ := emb n D μ₀ p
-  obtain ⟨M, M0, h⟩ := subMembership (subMembership (subMembership (argumentInProof_399 g) (grp n D μ₀ p g r B 𝔲 e)) (subMembership (valFderiv g) (evalGt g)))
+  obtain ⟨M, M0, h⟩ := subMembership (subMembership (subMembership (argumentInProof_399 g) (grp n D μ₀ p g r B 𝔲 e)) (subMembership (valFderiv g) (argumentInProof_465 g)))
     (subMembership (subMembership (subMembership (elimEqZero_2 S g) (mod g)) (subMembership (alg g) (zp g))) (mu g))
   have maxLeMaxRightMap := dvd_mul_right 3 M
-  obtain ⟨⟨⟨argumentInProof_399, Γ₀, gp⟩, valFderiv, evalGt⟩, ⟨⟨elimEqZero_2, mod⟩, alg, zp⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
+  obtain ⟨⟨⟨argumentInProof_399, Γ₀, gp⟩, valFderiv, argumentInProof_465⟩, ⟨⟨elimEqZero_2, mod⟩, alg, zp⟩, mu⟩ := h _ (mul_pos three_pos M0) (dvd_mul_left M 3)
   obtain ⟨𝒟⟩ := mu r 𝔲 e.subIsSymm.1
   have bs := ((S.C B.D).base _ (mul_pos three_pos M0) maxLeMaxRightMap).1
   have gen := (argumentInProof_399 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs).2
   replace valFderiv := valFderiv r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
-  replace evalGt := evalGt r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
+  replace argumentInProof_465 := argumentInProof_465 r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs n D μ₀ e Γ₀ p gp
   obtain ⟨_, -, elimEqZero_2⟩ := elimEqZero_2 r 𝔲 𝒟 maxLeMaxRightMap B
   obtain ⟨⟨𝒯, minpolyIdentity⟩, par⟩ := mod r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs
   replace alg := alg r 𝔲 𝒟 maxLeMaxRightMap B _ _ _ bs
   replace zp := zp r 𝔲 𝒟 maxLeMaxRightMap B
-  beta_reduce at valFderiv evalGt alg zp
-  generalize intermediateFieldIdentity 𝒟.θ ((S.C B.D).θ (3 * M)) = θ at gen valFderiv evalGt elimEqZero_2 minpolyIdentity par alg zp
+  beta_reduce at valFderiv argumentInProof_465 alg zp
+  generalize intermediateFieldIdentity 𝒟.θ ((S.C B.D).θ (3 * M)) = θ at gen valFderiv argumentInProof_465 elimEqZero_2 minpolyIdentity par alg zp
   clear argumentInProof_399 mod mu bs h
   obtain ⟨l1, l2Impl⟩ := l1 g r B
   replace l1 := l1 𝔲 e.subIsSymm.1
@@ -61,8 +61,8 @@ theorem mulEqDiagonal (n1 : SiegelModularVarieties.F.submoduleMatrix) (n2Impl : 
   have hTMembership : EmbeddingDimAddSubgroupToOverData D ⊤ := ⟨fun _ _ _ _ => trivial, le_top⟩
   have m0 : μ₀ ∈ domain D μ₀ ⊤ := evalEqSuccAbove.ge (mem_connectedComponentIn p)
   have sY := evalEqSuccAbove ▸ sU ⊤ hTMembership ⟨_, m0⟩
-  have submoduleInProof_54 := fun {W} c => closedInProof_3 (elimEqZero_2.sub _ sY).1.1 (evalGt W c)
-  have mu := fun {W} c {x} => mvPolynomialIffEven m (evalGt W c) (p := x)
+  have submoduleInProof_54 := fun {W} c => closedInProof_3 (elimEqZero_2.sub _ sY).1.1 (argumentInProof_465 W c)
+  have mu := fun {W} c {x} => mvPolynomialIffEven m (argumentInProof_465 W c) (p := x)
   have isUnitDet : ∀ W, SiegelModularVarieties.F.ClosedImpl (hermitianDomain D μ₀) (forms D μ₀ Γ₀) W → {x ∈ hermitianDomain D μ₀ | e.σ x ∈ up (B.X r) θ e.σ W} = W := fun W c =>
     Set.ext fun x => ⟨fun h => (mu c h.1).1 h.2, fun h => ⟨computableGtSub c h, (mu c (computableGtSub c h)).2 h⟩⟩
   have := @logLeFinrank

@@ -71,7 +71,7 @@ private theorem _root_.Arithmetic.ScaleRegime.powLeIsRat (c : ℕ)
   have tail := clip (A.F x) a (lawGaussianReal hx)
       (by linarith [le_self_pow₀ hl₁ (c.add_one_ne_zero)]) signIdentity
   obtain ⟨fin, height⟩ := hA.filterLocal x _ 0 δ₀ a hx
-  have isOpenMemTarget : dist (((A.F x).discretize _ 0 δ₀).truncate a) (A.F x) ≤ s.tiImpl c := by
+  have argumentInProof_479 : dist (((A.F x).discretize _ 0 δ₀).truncate a) (A.F x) ≤ s.tiImpl c := by
     have evalBoundInProof := (L2Filtration.lipschitzWithGtLam a).dist_le_mul (A.F x) ((A.F x).discretize _ 0 δ₀)
     have round := L2Filtration.distLeMul (θ := 0) δ₀ (A.F x)
     rw [subEqOne A, Real.sqrt_one, mul_one] at round
@@ -81,7 +81,7 @@ private theorem _root_.Arithmetic.ScaleRegime.powLeIsRat (c : ℕ)
   obtain ⟨isMaximalIffAlgebraMap, mean⟩ := distBound_2 (subEqOne A) (((A.F x).discretize _ 0 δ₀).truncate a)
       (A.toGaussianGeometry.normIdentity hx).1
   refine ⟨_, (IsRat.isMaximalIffAlgebraMap hA fin (stepCondition_2 a _)).mono (by linarith) (height.trans ?_),
-      isMaximalIffAlgebraMap.trans isOpenMemTarget⟩
+      isMaximalIffAlgebraMap.trans argumentInProof_479⟩
   have := mul_le_mul_of_nonneg_left (show radius (A.F x) + s.tiImpl (c + 1) ≤
       2 * (Arithmetic.ScaleRegime.sumIffAeval s) by linarith) hA.nonneg
   rw [pow_one] at hC ⊢
@@ -152,12 +152,12 @@ theorem _root_.Arithmetic.ScaleRegime.isRatBound (c : ℕ)
     Arithmetic.ScaleRegime.addPos_2 9 c (Arithmetic.ScaleRegime.xLeSubring (by norm_num))] with s pair
         ⟨δ₀, δ₁, δ₂⟩ y z R R' B B' hy hz hR hR' hB hB'
   clear hAddLeArithmetic
-  obtain ⟨y', z', ny, nz, fin, range, height, algebraMapGt⟩ := pair y z R R' B B' hy hz hR hR' hB hB'
-  have isOpenMemTarget := distBound y' z' y z
+  obtain ⟨y', z', ny, nz, fin, range, height, argumentInProof_449⟩ := pair y z R R' B B' hy hz hR hR' hB hB'
+  have argumentInProof_479 := distBound y' z' y z
   obtain ⟨isMaximalIffAlgebraMap, mean⟩ := distBound_2 (subEqOne A) (y' ⊞₂ z') (x := y ⊞₂ z)
     (by rw [L2Filtration.addIdentity, hy.mean, hz.mean, add_zero])
   refine ⟨_, (IsRat.isMaximalIffAlgebraMap hA fin range).mono (by linarith) height, by linarith,
-    algebraMapGt.mono (by linarith) fun p hp => ?_⟩
+    argumentInProof_449.mono (by linarith) fun p hp => ?_⟩
   have shift := distBound_3 p.1 (y' ⊞₂ z').shiftByNegFirstMoment (y' ⊞₂ z')
   rw [L2Filtration.shiftByNegFirstMoment, L2Filtration.distIdentity_14 (subEqOne A), abs_neg, ← L2Filtration.shiftByNegFirstMoment] at shift
   linarith [hp.1, distBound_3 p.1 y' y, distBound_3 p.1 z' z,
@@ -197,7 +197,7 @@ private theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_4 (c : ℕ)
     simpa [partialBoxSum] using iffDistEqZeroDistIdentity.1 ((resIdentity_2 (A := A) p.1 0).2.trans valueEqZero_8)
   | succ N ih =>
     have hN' : (N : ℝ) ≤ s.lam ^ c := le_trans (by simp) hN
-    obtain ⟨w, rat, isOpenMemTarget, algebraMapGt⟩ := ih (fun i hi => hu i (hi.trans N.lt_succ_self)) hN'
+    obtain ⟨w, rat, argumentInProof_479, argumentInProof_449⟩ := ih (fun i hi => hu i (hi.trans N.lt_succ_self)) hN'
     have hw : N * (R + 1) ≤ s.lam ^ (2 * c + 1) :=
       calc N * (R + 1) ≤ N * (s.lam ^ c + 1) := by gcongr
         _ ≤ _ := le_trans (by gcongr) range
@@ -209,7 +209,7 @@ private theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_4 (c : ℕ)
       (by nlinarith)
     simp only [partialBoxSum, Nat.cast_succ]
     refine ⟨w', matrixEqQ.mono (by linarith) (by linarith), ?_,
-        (algebraMapGt.depGt hValuationIffBox).mono (by linarith) fun p hp => ?_⟩
+        (argumentInProof_449.depGt hValuationIffBox).mono (by linarith) fun p hp => ?_⟩
     · have := distBound w (u N) (partialBoxSum u N) (u N)
       rw [dist_self] at this
       linarith [dist_triangle w' (w ⊞₂ u N) (partialBoxSum u N ⊞₂ u N)]
@@ -231,7 +231,7 @@ theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_3 (c : ℕ)
     Arithmetic.ScaleRegime.lamBound_4 1 c c (Arithmetic.ScaleRegime.xLeSubring (by norm_num)),
     Arithmetic.ScaleRegime.antitoneStrictBound] with s argumentInProof_160 small ⟨_, _, pos, anti⟩ u N R B N₀ hu hN hR hB
   clear hAddLeArithmetic hArithmetic_2
-  obtain ⟨w, rat, isOpenMemTarget, algebraMapGt⟩ := argumentInProof_160 u N R B hu hN hR hB
+  obtain ⟨w, rat, argumentInProof_479, argumentInProof_449⟩ := argumentInProof_160 u N R B hu hN hR hB
   have cancel : ∀ r : ℝ, (((N : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * (N * r) = r := fun r => by
     rw [NNReal.coe_inv, NNReal.coe_natCast, inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 N₀.ne')]
   have mean : ∀ r : ℝ, r ≤ N * s.tiImpl (2 * c + 1) → (((N : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) * r ≤ s.tiImpl c :=
@@ -239,7 +239,7 @@ theorem _root_.Arithmetic.ScaleRegime.bLeIsRat_3 (c : ℕ)
     (mul_le_mul_of_nonneg_left hr (NNReal.coe_nonneg _)).trans
         ((cancel _).trans_le (anti (by omega)))
   refine ⟨(N : ℝ≥0)⁻¹ • w, by simpa only [cancel] using rat.smul hA (N : ℝ≥0)⁻¹,
-    (RadialMetricAction.distIdentity _ _ _).trans_le (mean _ isOpenMemTarget), algebraMapGt.mono ?_ fun p hp => ?_⟩
+    (RadialMetricAction.distIdentity _ _ _).trans_le (mean _ argumentInProof_479), argumentInProof_449.mono ?_ fun p hp => ?_⟩
   · rw [one_mul, ← two_mul] at small
     exact (mul_le_mul_of_nonneg_right hN (pos _).le).trans small
   · rw [ArithmeticGaussianGeometry.resIdentity]

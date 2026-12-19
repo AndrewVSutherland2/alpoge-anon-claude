@@ -8,7 +8,7 @@ namespace SeparableOfIrreducibleDerivativeTheory
 
 open FunctionFieldCurves Filter Polynomial
 
-section ValuationCondition
+section Auxiliary
 
 variable {I : Type} (L : Filter I) {k₀ F₀ k : Type} {F : I → Type} [Field k₀] [Field F₀] [Algebra k₀ F₀]
   [Field k] [∀ i, Field (F i)] [∀ i, Algebra k (F i)] (Φ : ∀ i, F₀ → F i) (X₀ : Frame k₀ F₀)
@@ -130,7 +130,7 @@ theorem valuationCondition_2 [IrreducibleSubmoduleCondition k₀ F₀] (hP : Alg
       exact hsep.aeval_derivative_ne_zero (minpoly.aeval _ f)
     rwa [derivative_eval, Polynomial.sum_def] at h1
 
-end ValuationCondition
+end Auxiliary
 
 end SeparableOfIrreducibleDerivativeTheory
 

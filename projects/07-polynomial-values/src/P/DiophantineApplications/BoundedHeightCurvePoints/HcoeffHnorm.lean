@@ -86,8 +86,8 @@ theorem jumpInProof_34 : HoldsAbove (jump^[6] (jump^[6] G)) MvPolynomialTotalDeg
 theorem jumpInProof_42 : HoldsAbove (jump^[3] (jump^[2] (jump^[6] G))) AlgOfSizeQuotOfSizeCondition.CorollariesCondition_256 := by
   have g := h.valuationConditionEffectiveForm 6
   have fibre := jumpInProof_36 h frames
-  have finsuppEqAdd := jumpInProof_39 h frames
-  generalize jump^[6] G = H at g fibre finsuppEqAdd
+  have argumentInProof_472 := jumpInProof_39 h frames
+  generalize jump^[6] G = H at g fibre argumentInProof_472
   have j₀ : JumpLift 1 H (jump^[1] H) := ⟨g, fun _ => le_rfl⟩
   have j₁ : JumpLift 1 (jump^[1] H) (jump^[2] H) := GeneratorsCondition.jumpLift g 1 1 0
   have facts := hGFinrank _ _ j₀.lift
@@ -95,7 +95,7 @@ theorem jumpInProof_42 : HoldsAbove (jump^[3] (jump^[2] (jump^[6] G))) AlgOfSize
     (algebraMapTranscendental_2 corollariesCurves ComputableAckLeAckTheory.corollariesCurves_7.2) orderInl (reducedTranscendental corollariesCurves)
     (gcdInl hnormInjective aevalIdentityUnivFilter) (g.valuationConditionEffectiveForm 2) (hcardCard_5 _ _ j₁ facts (arithmeticEffectiveForm_2 _ _ j₀.lift))
     (logBoundLeRfl framePre _ _ j₁.lift facts (hcardCard_10 absoluteValuePos _ (fibre _ (xLeEffectiveForm_5 g 1))))
-    fun _ hG => finsuppEqAdd _ fun b => (xLeEffectiveForm_5 g 2 b).trans (hG b)
+    fun _ hG => argumentInProof_472 _ fun b => (xLeEffectiveForm_5 g 2 b).trans (hG b)
 
 theorem jumpInProof_40 : MvPolynomialTotalDegreeCondition_16 (jump^[7] (jump^[6] G)) := jumpInProof_34 h frames _ ((h.valuationConditionEffectiveForm 6).jump_iterate_le_add 6 1)
 
@@ -138,7 +138,7 @@ theorem existsLift : ∃ G, Lift G hcoeffHnorm ∧ CorollariesCondition_4 G ∧ 
   exact existsLiftJump ComputableAckLeAckTheory.valuationConditionFinrankBound jumpInProof_45.arithmeticFinrankBound.1 jumpArithmetic finrankBoundBound_6
 
 theorem cardConditionHcoeffHnorm : IntegerPointCounting.OrderLinearOrderCondition.CardCondition_40 hcoeffHnorm :=
-  have ⟨G, lift, fibre, aevalEqAlgebraMap⟩ := existsLift
-  IntegerPointCounting.ExtensionPropertyBaerTheory.arithmeticCardCondition G _ lift fibre aevalEqAlgebraMap
+  have ⟨G, lift, fibre, argumentInProof_446⟩ := existsLift
+  IntegerPointCounting.ExtensionPropertyBaerTheory.arithmeticCardCondition G _ lift fibre argumentInProof_446
 
 end Arithmetic.FactsAckLeAckTheory

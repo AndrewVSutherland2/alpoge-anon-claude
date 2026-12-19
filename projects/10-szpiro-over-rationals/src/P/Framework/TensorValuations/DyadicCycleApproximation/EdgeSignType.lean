@@ -12,15 +12,15 @@ namespace ArithmeticProofFramework.ForAllDataTranscendentalCondition.UnusedVaria
 open DyadicCycleBound
 
 variable {V P Y Y' : Type} [Fintype V] [DecidableEq V] [Fintype P] [DecidableEq P] [Fintype Y] [Fintype Y']
-  {weierstrassCurveSubmodule : V → Type} {en : P → Bool → V}
+  {argumentInProof_522 : V → Type} {en : P → Bool → V}
 
-def ToGrpAlgebraicCondition (en : P → Bool → V) (Y : Type) [Fintype Y] (t : (∀ v, weierstrassCurveSubmodule v) → ℤ) : Prop :=
-  ∃ A : ∀ v, weierstrassCurveSubmodule v → (P → Y) → SignType,
+def ToGrpAlgebraicCondition (en : P → Bool → V) (Y : Type) [Fintype Y] (t : (∀ v, argumentInProof_522 v) → ℤ) : Prop :=
+  ∃ A : ∀ v, argumentInProof_522 v → (P → Y) → SignType,
     (∀ v x y y', (∀ p, (∃ b, en p b = v) → y p = y' p) → A v x y = A v x y') ∧
     ∀ x, t x = ∑ y : P → Y, ∏ v, (A v (x v) y : ℤ)
 
 omit [DecidableEq V] in
-theorem ToGrpAlgebraicCondition.equivOfCardEqSumEquiv {t : (∀ v, weierstrassCurveSubmodule v) → ℤ} (h : ToGrpAlgebraicCondition en Y t) (hY : Fintype.card Y' = Fintype.card Y) :
+theorem ToGrpAlgebraicCondition.equivOfCardEqSumEquiv {t : (∀ v, argumentInProof_522 v) → ℤ} (h : ToGrpAlgebraicCondition en Y t) (hY : Fintype.card Y' = Fintype.card Y) :
     ToGrpAlgebraicCondition en Y' t := by
   obtain ⟨A, hA, ht⟩ := h
   let e := Fintype.equivOfCardEq hY
@@ -28,15 +28,15 @@ theorem ToGrpAlgebraicCondition.equivOfCardEqSumEquiv {t : (∀ v, weierstrassCu
   rw [ht]
   exact (Fintype.sum_equiv (Equiv.arrowCongr (Equiv.refl P) e) _ _ fun y => rfl).symm
 
-theorem powIff_5 {l : ℕ} {t : (∀ v, weierstrassCurveSubmodule v) → ℤ} : SignTypeCondition en (fun _ => l) t ↔ ToGrpAlgebraicCondition en (Fin (2 ^ l)) t :=
+theorem powIff_5 {l : ℕ} {t : (∀ v, argumentInProof_522 v) → ℤ} : SignTypeCondition en (fun _ => l) t ↔ ToGrpAlgebraicCondition en (Fin (2 ^ l)) t :=
   Iff.rfl
 
 omit [DecidableEq V] in
-theorem edgeInProof_2 [Nonempty V] : ToGrpAlgebraicCondition (weierstrassCurveSubmodule := weierstrassCurveSubmodule) en Y 0 :=
+theorem edgeInProof_2 [Nonempty V] : ToGrpAlgebraicCondition (argumentInProof_522 := argumentInProof_522) en Y 0 :=
   ⟨fun _ _ _ => 0, fun _ _ _ _ _ => rfl, fun x => by simp⟩
 
 omit [DecidableEq V] in
-theorem ToGrpAlgebraicCondition.eqOrNeAbsZero {t : (∀ v, weierstrassCurveSubmodule v) → ℤ} (h : ToGrpAlgebraicCondition en Y t) (x : ∀ v, weierstrassCurveSubmodule v) :
+theorem ToGrpAlgebraicCondition.eqOrNeAbsZero {t : (∀ v, argumentInProof_522 v) → ℤ} (h : ToGrpAlgebraicCondition en Y t) (x : ∀ v, argumentInProof_522 v) :
     |t x| ≤ Fintype.card Y ^ Fintype.card P := by
   obtain ⟨A, -, ht⟩ := h
   rw [ht]
@@ -54,11 +54,11 @@ private theorem vIdentity_50 [Nonempty P]
 omit [DecidableEq V] in
 theorem edgeVIdentity {N : Type} [Fintype N] [Nonempty P]
     (hc : ∀ S : V → Prop, (∀ p, S (en p false) ↔ S (en p true)) → ∀ u v, S u → S v)
-    {t : N → (∀ v, weierstrassCurveSubmodule v) → ℤ} (ht : ∀ c, ToGrpAlgebraicCondition en Y (t c)) : ToGrpAlgebraicCondition en (Y × N) (∑ c, t c) := by
+    {t : N → (∀ v, argumentInProof_522 v) → ℤ} (ht : ∀ c, ToGrpAlgebraicCondition en Y (t c)) : ToGrpAlgebraicCondition en (Y × N) (∑ c, t c) := by
   classical
   choose A hA ht using ht
   choose edge edgeInProof_7 using vIdentity_50 hc
-  let B : ∀ v, weierstrassCurveSubmodule v → (P → Y × N) → SignType := fun v x y =>
+  let B : ∀ v, argumentInProof_522 v → (P → Y × N) → SignType := fun v x y =>
     if ∀ p, (∃ b, en p b = v) → (y p).2 = (y (edge v)).2 then A (y (edge v)).2 v x fun p => (y p).1 else 0
   refine ⟨B, fun v x y y' hy => ?_, fun x => ?_⟩
   · have he := hy _ (edgeInProof_7 v)
@@ -86,11 +86,11 @@ theorem edgeVIdentity {N : Type} [Fintype N] [Nonempty P]
 
 theorem sumGt_15 [Nonempty P]
     (hc : ∀ S : V → Prop, (∀ p, S (en p false) ↔ S (en p true)) → ∀ u v, S u → S v) {l w J : ℕ} (hJImpl : J ≤ 2 ^ w)
-    (t : Fin J → (∀ v, weierstrassCurveSubmodule v) → ℤ) (s : Finset (Fin J)) (ht : ∀ j, SignTypeCondition en (fun _ => l) (t j)) :
+    (t : Fin J → (∀ v, argumentInProof_522 v) → ℤ) (s : Finset (Fin J)) (ht : ∀ j, SignTypeCondition en (fun _ => l) (t j)) :
     SignTypeCondition en (fun _ => l + w) (∑ j ∈ s, t j) := by
   classical
   have : Nonempty V := ⟨en (Classical.arbitrary P) false⟩
-  let t' : Fin (2 ^ w) → (∀ v, weierstrassCurveSubmodule v) → ℤ := Function.extend (Fin.castLE hJImpl) (fun j => if j ∈ s then t j else 0) 0
+  let t' : Fin (2 ^ w) → (∀ v, argumentInProof_522 v) → ℤ := Function.extend (Fin.castLE hJImpl) (fun j => if j ∈ s then t j else 0) 0
   have hinj := Fin.castLE_injective hJImpl
   have hsum : ∑ j ∈ s, t j = ∑ c, t' c := by
     rw [← Fintype.sum_ite_mem]
@@ -128,7 +128,7 @@ theorem logIdentityGt : MaxCondition (logIdentity en fun _ => Y) (edgeInProof en
   MaxCondition.sub' (fun _ z q => z q.1.1) fun _ => rfl
 
 theorem existsSumOfInjective {X : V → Type} {n : ℕ} (A : ∀ v, X v → (Fin n → ArithmeticHyperbolicCarrier en v → Y) → SignType)
-    (r : ∀ v, weierstrassCurveSubmodule v → X v) : ∃ t : (∀ v, weierstrassCurveSubmodule v) → ℤ, ToGrpAlgebraicCondition en (Fin n → Y) t ∧
+    (r : ∀ v, argumentInProof_522 v → X v) : ∃ t : (∀ v, argumentInProof_522 v) → ℤ, ToGrpAlgebraicCondition en (Fin n → Y) t ∧
       ∀ x, cardInProof_7 A (tensorPower n (edgeInProof en Y)) (fun v => r v (x v)) = t x := by
   refine ⟨_, ⟨fun v x y => A v (r v x) fun i (q : ArithmeticHyperbolicCarrier en v) => y q.1.1 i, fun v x y y' hy => ?_, fun _ => rfl⟩,
     fun x => ?_⟩

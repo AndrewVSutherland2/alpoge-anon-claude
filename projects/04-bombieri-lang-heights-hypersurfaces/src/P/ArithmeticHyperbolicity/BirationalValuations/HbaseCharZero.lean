@@ -17,10 +17,10 @@ theorem ptsLeEval (O : ValuationSubring K) {ι₁ : Type} [Fintype ι₁] {n m :
     (hlevel : 0 < level) (c : ∀ i, Fin (t i) → K) (z : ∀ i, Fin (t i) → Fin m → Fin n → K)
     (wt : ∀ i, Fin (t i) → Fin m → Fin n → ℕ) (q : ∀ i, Fin (t i) → Fin m → K)
     (hc : ∀ i a, O.valuation (c i a) ^ level ≤ ∏ e, ∏ j, O.valuation (z i a e j) ^ wt i a e j)
-    (ValuationCondition : K → Prop) (x₀ : K) (hx₀ : x₀ ≠ 0) (valuationCondition_100 : ValuationCondition x₀)
-    (mulLeAdd : ∀ i a e, ∃ y, ValuationCondition y ∧
+    (argumentInProof_520 : K → Prop) (x₀ : K) (hx₀ : x₀ ≠ 0) (valuationCondition_100 : argumentInProof_520 x₀)
+    (mulLeAdd : ∀ i a e, ∃ y, argumentInProof_520 y ∧
       (∏ j, O.valuation (z i a e j) ^ wt i a e j) * O.valuation (q i a e) ^ level ≤ O.valuation y) :
-    ∃ y, ValuationCondition y ∧ y ≠ 0 ∧ ∀ i, (∑ a, c i a * ∏ e, q i a e) ^ level / y ^ m ∈ O := by
+    ∃ y, argumentInProof_520 y ∧ y ≠ 0 ∧ ∀ i, (∑ a, c i a * ∏ e, q i a e) ^ level / y ^ m ∈ O := by
   classical
   choose y hy hMaxBound_3 using mulLeAdd
   let g : Option (Σ i, Fin (t i) × Fin m) → K := fun r => match r with
@@ -32,7 +32,7 @@ theorem ptsLeEval (O : ValuationSubring K) {ι₁ : Type} [Fintype ι₁] {n m :
     · simp only [g]
       split_ifs with h
       exacts [hx₀, h]
-  have hDerivativeIdentity_2 : ∀ r, ValuationCondition (g r) := by
+  have hDerivativeIdentity_2 : ∀ r, argumentInProof_520 (g r) := by
     rintro (_ | ⟨i, a, e⟩)
     · exact valuationCondition_100
     · simp only [g]
@@ -150,9 +150,9 @@ theorem hbaseCharZero : ArithmeticCondition_567 := by
       · refine ⟨(u' i₀)⁻¹, inv_ne_zero hu0, ?_⟩
         rw [map_inv₀]
         exact inv_lt_one_of_one_lt₀ hgt
-    let ValuationCondition : K → Prop := fun y => ∃ x, O.valuation x < 1 ∧
+    let argumentInProof_520 : K → Prop := fun y => ∃ x, O.valuation x < 1 ∧
       (y = x ^ Δ.level ∨ ∃ j, Δ.GroundMvPolynomialMonicDownData O j x ∧ y = x ^ Δ.weight j)
-    have mulLeAdd : ∀ i a e, ∃ y, ValuationCondition y ∧ (∏ j, O.valuation (z i a e j) ^ (lab i a e j).elim 0 Δ.weight) *
+    have mulLeAdd : ∀ i a e, ∃ y, argumentInProof_520 y ∧ (∏ j, O.valuation (z i a e j) ^ (lab i a e j).elim 0 Δ.weight) *
         O.valuation (matrixDependent D (z i a e) / J) ^ Δ.level ≤ O.valuation y := by
       intro i a e
       by_cases hex : ∃ j, O.valuation (z i a e j) ≠ 1
@@ -183,7 +183,7 @@ theorem hbaseCharZero : ArithmeticCondition_567 := by
         refine ⟨(matrixDependent D (z i a e) / J) ^ Δ.level, ⟨_, hlt, Or.inl rfl⟩, ?_⟩
         simp [hu1, map_pow]
     obtain ⟨y, hPowEqAeval, hy0, hy⟩ := ptsLeEval O Δ.valuePos_15 c z (fun i a e j => (lab i a e j).elim 0 Δ.weight)
-      (fun i a e => matrixDependent D (z i a e) / J) hc ValuationCondition (x₀ ^ Δ.level) (pow_ne_zero _ hNeZeroOfMemUnitSphereDistinct)
+      (fun i a e => matrixDependent D (z i a e) / J) hc argumentInProof_520 (x₀ ^ Δ.level) (pow_ne_zero _ hNeZeroOfMemUnitSphereDistinct)
       ⟨x₀, hx₀, Or.inl rfl⟩ mulLeAdd
     refine ⟨y, hL0Impl, hy0, fun i => ?_, Or.inr hPowEqAeval⟩
     rw [hDifferentiableOnIdentity_2, hf]

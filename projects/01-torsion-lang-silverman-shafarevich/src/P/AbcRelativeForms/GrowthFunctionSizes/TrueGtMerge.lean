@@ -40,7 +40,7 @@ private theorem mulLePow_83 (hx : x ≤ M ^ i) (hy : y ≤ M ^ j) : x * y ≤ M 
 
 end ContainsSpecialLinearTopCondition
 
-section CoeffCondition
+section Auxiliary
 variable {a s : ℕ} {G : ℕ → ℕ}
 
 private theorem addBound_9 (hG : MonotoneCondition a G) {b x E : ℕ} (hE : E ≤ 100) (hx : x ≤ (a + b + 2) ^ E) :
@@ -73,7 +73,7 @@ private theorem lastBound {x i : ℕ} (hx : x ≤ G^[i] s) : x ≤ (a + G^[i] s 
 private theorem xLePow_17 {x i : ℕ} (hx : x ≤ a) : x ≤ (a + G^[i] s + 2) ^ 1 := by
   rw [pow_one]; omega
 
-end CoeffCondition
+end Auxiliary
 
 private theorem logBound_6 {a : ℕ} {G G' : ℕ → ℕ} (hS : MatrixTranslateIsSymmPhaseCases a G G')
     {s n k d hCommuteEqUnits mulBoundInProof univIdentityMemSpan Hc g1 matrixInProof_2 infinitePlaceInProof_43 km continuousLinearMapInProof : ℕ} (hn : n ≤ a) (hd : d ≤ a) (hk : k ≤ s) (hSBound_12 : hCommuteEqUnits ≤ s)

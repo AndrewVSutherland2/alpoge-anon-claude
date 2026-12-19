@@ -154,7 +154,7 @@ private theorem sIdentity_75 {A B S : M.Sub ι}
     RealValuedLattice.relIdentityAddLeAddLe S T B, RealValuedLattice.relBound_4 S T ((S ⊓ A) ⊔ (S ⊓ B)),
     RealValuedLattice.supCommInfCommEq T ((S ⊓ A) ⊔ (S ⊓ B))]
 
-section PairingsCancelOnSteps
+section Auxiliary
 variable {x x' : M.F} (h : L2Filtration.IsOpposite x x') (hm : x.firstMoment = 0)
 include h hm
 
@@ -176,7 +176,7 @@ theorem subIffClosureSubset {𝒰 : Set (M.Sub Unit)} (h𝒰 : ∀ U ∈ 𝒰, L
   have hk := genXIdentity h h𝒰 hB
   rw [xIdentity_28, xIdentity_28] at hk
   exact ⟨B, (sEqStep h hm B).1 hk a ha, hd⟩
-end PairingsCancelOnSteps
+end Auxiliary
 
 private theorem addEqOne_32 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{u} K} {e : M.toSubmoduleSystem.subalgebraEnd}
     (he : e * e = e) {a b : K} (h : a + b + a * b = 0) : (1 + a • e) * (1 + b • e) = 1 := by

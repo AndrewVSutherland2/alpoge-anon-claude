@@ -123,7 +123,7 @@ theorem logPos_2 (P : ℕ → Cardinal.{0} → Prop) (n : ℕ) (h0 : ∃ c, P 0 
   obtain ⟨c, p, l⟩ := this n le_rfl
   exact (hb n le_rfl c p).not_ge l
 end detIdentity_2
-section truncComap
+section Auxiliary
 variable {k F K L σ σ' ι : Type} [Field k] [CharZero k] [Field F] [Field K] [Field L] [Algebra k K] [Algebra k L] [Fintype σ] [DecidableEq σ] [Fintype σ'] [DecidableEq σ'] [Fintype ι]
 def W (τ : K →ₐ[k] MvPowerSeries σ K) (m : ℕ) (u c : ι → K) : Prop := ∀ β : σ →₀ ℕ, β.degree < m → ∑ i, coeff β (τ (u i)) * c i = 0
 def R (τ : K →ₐ[k] MvPowerSeries σ K) (U : Submodule k K) (a : ℕ) (L : Type) [Field L] [Algebra k L] (x x' : K →ₐ[k] L) : Prop :=
@@ -169,7 +169,7 @@ theorem R.trans (h : R τ U a L x x') (h' : R τ U a L x' x'') : R τ U (2 * a) 
   have := congrArg φ (h.supportMemIdeal valuationBound_4 T p q w β s)
   rw [map_sum, map_zero] at this
   exact (Finset.sum_congr rfl fun i _ => (φ.map_smul _ _).symm).trans this
-end truncComap
+end Auxiliary
 theorem existsIsTranscendenceBasisCardinal (valuationBound_4 : UniformBoundsCondition_4) {k F K L A E σ' : Type} [Field k] [CharZero k] [Field F] [Field K] [Field L] [Field A] [Field E] [Algebra k K] [Algebra k L] [Fintype σ'] [DecidableEq σ'] {n d a b : ℕ}
     {t : Fin n → K} {D : Fin n → Derivation k K K} {τ : K →ₐ[k] MvPowerSeries (Fin n) K} (T : SubringDerivationMvPowerSeriesData t D τ) {U : Submodule k K} {x x' : K →ₐ[k] L}
     [Algebra k F] [Algebra F K] [IsScalarTower k F K] [Algebra k A] [Algebra A E] [Algebra k E] [IsScalarTower k A E] [Algebra.IsAlgebraic A E] [Algebra F E] [IsScalarTower k F E]
@@ -204,7 +204,7 @@ theorem completionIdentity (valuationBound_4 : UniformBounds.UniformBoundsCondit
       simp only [map_sum, map_mul, map_zero, AlgHom.commutes, MvPowerSeries.algebraMap_apply, coeff_mul_C] at this
       exact this
     exact ((map_sum x _ _).trans ((Finset.sum_congr rfl fun i _ => map_mul x _ _).trans h2)).trans (map_zero x).symm
-  obtain ⟨i, d, totalDegreeIffEval, ⟨L, _, _, x, x', r, fractionRingAlgebraMap⟩, valuationBound⟩ := logPos_2 (fun i c => ∃ (L : Type) (_ : Field L) (_ : Algebra k L) (x x' : K →ₐ[k] L), R τ U (2 ^ i * a) L x x' ∧ rtImpl x x' = c) n
+  obtain ⟨i, d, argumentInProof_518, ⟨L, _, _, x, x', r, fractionRingAlgebraMap⟩, valuationBound⟩ := logPos_2 (fun i c => ∃ (L : Type) (_ : Field L) (_ : Algebra k L) (x x' : K →ₐ[k] L), R τ U (2 ^ i * a) L x x' ∧ rtImpl x x' = c) n
     ⟨_, K, inferInstance, inferInstance, AlgHom.id k K, AlgHom.id k K, fun j p m u c _ w => by
       simpa only [coeff_zero_eq_constantCoeff_apply, T.const, AlgHom.id_apply] using w 0 (by rw [map_zero]; positivity), rfl⟩
     (by rintro i l _ ⟨L, _, _, x, x', r, rfl⟩; exact lt L x x' (r.mono (Nat.mul_le_mul_right a (Nat.pow_le_pow_right two_pos l))))
@@ -216,7 +216,7 @@ theorem completionIdentity (valuationBound_4 : UniformBounds.UniformBoundsCondit
   · subst e
     have e3Impl := trdeg_add_trdeg k (⊥ : IntermediateField k K) K
     rw [(botEquiv k K).trdeg_eq, trdeg_eq_zero (R := k) (A := k), zero_add, natStarIdentityGt, matrixInProof_26] at e3Impl
-    exact totalDegreeIffEval.ne (by exact_mod_cast e3Impl)
+    exact argumentInProof_518.ne (by exact_mod_cast e3Impl)
   · let E := algebraicClosure x.fieldRange L
     let _i : Algebra F L := (x'.toRingHom.comp (algebraMap F K)).toAlgebra
     let _i : Algebra F E := ((algebraMap F L).codRestrict E fun a => mem_algebraicClosure_iff.2 (relIntermediateField a.1 a.2)).toAlgebra

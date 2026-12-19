@@ -103,11 +103,11 @@ theorem massLeLog {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {C} (h
   have red := massBound hA (y := fun v => matrixInProof_12 ρ (filterInProof_4 A.toGaussianGeometry l q l₁ l₂ v))
     (fun v => filterEqLab A.toGaussianGeometry v ▸ lab_5 hA ⟨_, dependsOnSubmodule_3 v⟩) (fun v => supportMonomialMatrix ρ _) P
   simp only [resEqMatrix_2, resEqFilter] at red
-  have isOpenMemTarget := (distBound_22 (A.res P).mass P injectiveOnePoint (fun v => matrixInProof_12 ρ (filterInProof_4 (A.res P) l q l₁ l₂ v))
+  have argumentInProof_479 := (distBound_22 (A.res P).mass P injectiveOnePoint (fun v => matrixInProof_12 ρ (filterInProof_4 (A.res P) l q l₁ l₂ v))
     (filterInProof_4 (A.res P) l q l₁ l₂) (0 : AlgebraicClosureZMod P)).1.trans
     (Finset.sum_le_card_nsmul _ _ _ fun v _ => distLeLog_3 (A.res P) (by omega) h hρ v)
-  rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat] at isOpenMemTarget
+  rw [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat] at argumentInProof_479
   have hLeSqrtOfSqLeIdentity_3 := Real.le_sqrt_of_sq_le (evalIdentityLeLog (K := AlgebraicClosure (ZMod 2)) (A.res P) l hq ho h (0 : AlgebraicClosureZMod P))
-  exact red.trans ((dist_triangle _ _ 0).trans ((add_le_add isOpenMemTarget hLeSqrtOfSqLeIdentity_3).trans_eq (add_comm _ _)))
+  exact red.trans ((dist_triangle _ _ 0).trans ((add_le_add argumentInProof_479 hLeSqrtOfSqLeIdentity_3).trans_eq (add_comm _ _)))
 
 end ArithmeticProofFramework.Ultralimits

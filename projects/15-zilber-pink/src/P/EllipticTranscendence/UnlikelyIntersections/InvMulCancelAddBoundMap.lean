@@ -113,13 +113,13 @@ theorem algebraMapInProof_7 (a b c d : Fin 2 → ℂ) (h : ∀ i, a i * d i - b 
 
 theorem existsTotalDegree (C : IntermediateField ℚ ℂ) (D : Derivation C ℂ ℂ) (t P Q R : Fin 2 → ℂ) (H G : MvPolynomial (Fin 2) C)
     (h : ∀ i, D (t i) ≠ 0 ∧ SubalgebraInsertCondition_2 D (t i) (P i) (Q i) (R i)) (h1 : D (t 0) = 1) (hH : H ≠ 0) (hG : G ≠ 0)
-    (matrixInProof_38 : aeval t H = 0) (StdIsUnitSepData : aeval (jInvariant Q R) G = 0) : ∃ N ≤ G.totalDegree, JInvariantUnlikelyIntersections.DiscriminantCondition N (jInvariant Q R 0) (jInvariant Q R 1) := by
+    (argumentInProof_485 : aeval t H = 0) (StdIsUnitSepData : aeval (jInvariant Q R) G = 0) : ∃ N ≤ G.totalDegree, JInvariantUnlikelyIntersections.DiscriminantCondition N (jInvariant Q R 0) (jInvariant Q R 1) := by
   have ind : AlgebraicIndependent C fun i : ({0} : Finset (Fin 2)) => t i :=
     nontrivialTensorProduct _ Empty.elim (fun a => a.elim) algebraicIndependent_empty_type fun F hF i _ => by
       have := aevalIdentity_297 D (fun i : ({0} : Finset (Fin 2)) => t i) F
       rw [hF, map_zero, Fintype.sum_subsingleton _ i] at this
       exact (mul_eq_zero.1 this.symm).resolve_right (h i).1
-  have dep : ¬ AlgebraicIndependent C t := fun hi => hH (algebraicIndependent_iff.1 hi H matrixInProof_38)
+  have dep : ¬ AlgebraicIndependent C t := fun hi => hH (algebraicIndependent_iff.1 hi H argumentInProof_485)
   obtain ⟨F, subfieldInProof_4, hcoordEach⟩ : ∃ F : MvPolynomial (Fin 2) C, aeval t F = 0 ∧ aeval t (pderiv 1 F) ≠ 0 := by
     by_contra! hc
     refine dep (nontrivialTensorProduct t _ Subtype.val_injective ind fun F hF i hi => ?_)
@@ -193,7 +193,7 @@ theorem existsTotalDegree (C : IntermediateField ℚ ℂ) (D : Derivation C ℂ 
   have matrixInProof_62 : ∀ i, AnalyticAt ℂ (fun u => z i (θ i u)) 0 := fun i => Complex.analyticAt_iff_eventually_differentiableAt.2 (by
     filter_upwards [ev i, analyticAtGtPolynomial i] with u k1Impl k2Impl using k1Impl.2.1.comp u k2Impl.differentiableAt)
   obtain ⟨δ, hδ, hb⟩ := Metric.eventually_nhds_iff_ball.1 ((eventually_all.2 fun i => (ev i).and
-    ((matrixInProof_62 i).eventually_analyticAt.and ((ixImpl i).analyticAtGtPolynomial fa).eventually_analyticAt)).and ((valuationSubringInProof_117 H matrixInProof_38).and
+    ((matrixInProof_62 i).eventually_analyticAt.and ((ixImpl i).analyticAtGtPolynomial fa).eventually_analyticAt)).and ((valuationSubringInProof_117 H argumentInProof_485).and
       ((subalgebraInProof.aeval ixImpl G).aevalIff D hf (by simpa only [x0] using StdIsUnitSepData))))
   have posOfNeZero : ∀ i, AnalyticOnNhd ℂ (fun u => z i (θ i u)) (Metric.ball 0 δ) := fun i u hu => ((hb u hu).1 i).2.1
   have inj := map_injective (σ := Fin 2) (algebraMap C ℂ) (algebraMap C ℂ).injective

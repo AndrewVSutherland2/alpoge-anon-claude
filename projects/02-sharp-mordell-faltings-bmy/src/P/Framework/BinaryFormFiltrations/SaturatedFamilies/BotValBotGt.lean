@@ -15,12 +15,12 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K}
 
 theorem rangeStep_10.matrixBound_59 {X : Type*} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] (p p' y y' : X) :
     conePairing y y' - √(dist p p' ^ 2 + radius y ^ 2 - 2 * (conePairing p' y - conePairing p y)) * radius y' ≤ conePairing p' y' - conePairing p y' := by
-  have isOpenMemTarget : dist (p ⊞₂ y) p' ≤ √(dist p p' ^ 2 + radius y ^ 2 - 2 * (conePairing p' y - conePairing p y)) := by
+  have argumentInProof_479 : dist (p ⊞₂ y) p' ≤ √(dist p p' ^ 2 + radius y ^ 2 - 2 * (conePairing p' y - conePairing p y)) := by
     refine Real.le_sqrt_of_sq_le ?_
     have := matrixBound p' p y
     rw [integrableOnEqIoi, integrableOnEqIoi, powEqMatrix, matrixIdentity _ p', matrixIdentity p p']
     linarith
-  have h₁ := (matrixLeDist y' _ _).trans (mul_le_mul_of_nonneg_left isOpenMemTarget (valueNonneg y'))
+  have h₁ := (matrixLeDist y' _ _).trans (mul_le_mul_of_nonneg_left argumentInProof_479 (valueNonneg y'))
   have h₂ := matrixBound y' p y
   rw [matrixIdentity y y', matrixIdentity p' y', matrixIdentity p y']
   linarith

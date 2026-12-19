@@ -28,13 +28,13 @@ theorem factorialBound {t m M : ℕ} (h : 16 ≤ t) (h4 : t ^ 4 ≤ 2 ^ t) (hm :
   exact Nat.mul_le_mul_left _ (by nlinarith [Nat.mul_le_mul h (Nat.mul_le_mul h (le_refl t))])
 
 theorem algDetMap : CharZeroFamCondition → SubmoduleCardCondition_2 → CardFiniteDimensionalCondition → IsOfFinAddOrderLinearIndependent → CountUniformBoundsCondition := by
-  intro alg degreeEqPow det reg c K ι _ _ S e L g IdealIndRenameBindData l T P ok hg g0Impl T1 hl e1 hS h
+  intro alg degreeEqPow det reg c K ι _ _ S e L g argumentInProof_476 l T P ok hg g0Impl T1 hl e1 hS h
   obtain ⟨hOutInProof_2, -, mvPolynomialMemP, up, -⟩ := K.out ok
   have mNePolynomial := fun D => (alg.1 ι L S D).2.2.2.2.1
   obtain ⟨smImpl, dg⟩ := ((alg.1 ι L S S).2.2.2.2.2.2.2 mvPolynomialMemP).1 g hg
-  obtain ⟨B, B1Impl, B2Impl⟩ := box (insert l IdealIndRenameBindData) (2 * e ^ #IdealIndRenameBindData)
+  obtain ⟨B, B1Impl, B2Impl⟩ := box (insert l argumentInProof_476) (2 * e ^ #argumentInProof_476)
   rw [card_insert_of_notMem hl] at B1Impl B2Impl
-  generalize hm : #IdealIndRenameBindData = m at *
+  generalize hm : #argumentInProof_476 = m at *
   have n1 : (m + 1) * (2 * e ^ m) ≤ (2 * e) ^ (m + 1) := by
     rw [mul_pow, pow_succ 2, mul_assoc]
     exact Nat.mul_le_mul Nat.lt_two_pow_self (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right e1 m.le_succ))
@@ -59,7 +59,7 @@ theorem algDetMap : CharZeroFamCondition → SubmoduleCardCondition_2 → CardFi
     · congr 1; push_cast; ring
   have U1Impl := one_le_pow₀ (n := (m + 1) * (2 * e ^ m)) T1
   have U2Impl : ∀ p ∈ P, ∀ β ∈ B, |∏ i, p i ^ β i| ≤ T ^ ((m + 1) * (2 * e ^ m)) ∧ ∃ k : ℤ, ∏ i, p i ^ β i = k := fun p hp β b => by
-    choose k k1Impl k2Impl using fun i => show ∃ k : ℤ, p i ^ β i = k ∧ |p i ^ β i| ≤ T ^ β i from (em (i ∈ insert l IdealIndRenameBindData)).elim (fun a =>
+    choose k k1Impl k2Impl using fun i => show ∃ k : ℤ, p i ^ β i = k ∧ |p i ^ β i| ≤ T ^ β i from (em (i ∈ insert l argumentInProof_476)).elim (fun a =>
       ((h p hp).2.2 i a).2.elim fun k d => ⟨k ^ β i, by rw [d, Int.cast_pow], (abs_pow _ _).trans_le
         (pow_le_pow_left₀ (abs_nonneg _) ((h p hp).2.2 i a).1 _)⟩) fun a => ⟨1, by simp [(B2Impl β b).1 i a]⟩
     exact ⟨(abs_prod _ _).trans_le ((prod_le_prod₀ (fun _ _ => abs_nonneg _) fun i _ => k2Impl i).trans ((prod_pow_eq_pow_sum _ _ _).trans_le
@@ -83,9 +83,9 @@ theorem algDetMap : CharZeroFamCondition → SubmoduleCardCondition_2 → CardFi
   obtain ⟨δ, hδ, δ0⟩ := (((eventually_all_finset P).2 fun p _ => show ∀ᶠ δ in 𝓝[>] (0:ℝ), ∀ x, dist x p < δ → ∀ β, |F β x - F β p| < ε from
     (Metric.eventually_nhds_iff.1 (eventually_all.2 fun β => Metric.continuousAt_iff'.1 (by rw [hF]; fun_prop : Continuous (F β)).continuousAt ε ε0)).elim
       fun r a => Eventually.mono (Ioo_mem_nhdsGT a.1) fun δ b x d => a.2 (d.trans b.2)).and self_mem_nhdsWithin).exists
-  obtain ⟨c0, pt, hp⟩ := reg ι g IdealIndRenameBindData P δ smImpl g0Impl δ0 fun p a => ⟨(h p a).1, (h p a).2.1⟩
+  obtain ⟨c0, pt, hp⟩ := reg ι g argumentInProof_476 P δ smImpl g0Impl δ0 fun p a => ⟨(h p a).1, (h p a).2.1⟩
   replace hδ := fun p a => hδ p a _ (hp p a).1
-  obtain ⟨P', ⟨p1, p2⟩, V, v1, v2⟩ := degreeEqPow c K m ι _ B (S + S) κ (C * τ)⁻¹ L _ IdealIndRenameBindData F pt P ⟨up _ le_self_add, fun i => by
+  obtain ⟨P', ⟨p1, p2⟩, V, v1, v2⟩ := degreeEqPow c K m ι _ B (S + S) κ (C * τ)⁻¹ L _ argumentInProof_476 F pt P ⟨up _ le_self_add, fun i => by
       split_ifs
       · simpa using mNePolynomial _ (.X i) (by rw [MvPolynomial.totalDegree_X]; omega)
       · exact sub_mem (dg i) (show (fun _ => c0 i) ∈ _ by simpa using mNePolynomial _ (.C (c0 i)) (by simp)),

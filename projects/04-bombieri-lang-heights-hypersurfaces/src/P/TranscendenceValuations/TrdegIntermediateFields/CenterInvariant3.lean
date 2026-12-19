@@ -47,12 +47,12 @@ theorem centerInvariant (vEqZero : MatrixIsHomogeneousCondition) (valuationIff :
   have y0Impl : y ≠ 0 := F.tb.1.ne_zero none
   have p0 := (Valuation.pos_iff O.valuation).2 p.1
   have hDLeG : algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m = algebraMap K M g / y ^ m := by rw [mul_assoc, ← mul_pow, sq, mul_inv, mul_inv_cancel_left₀ y0Impl, inv_pow, div_eq_mul_inv]
-  obtain ⟨-, mU, -, -, logLeNatAbs, -⟩ := uniformBounds k M F.fg _ O U i d
+  obtain ⟨-, mU, -, -, argumentInProof_481, -⟩ := uniformBounds k M F.fg _ O U i d
   obtain ⟨⟨E', F', -⟩, ch⟩ := vEqZero k M F.fg _ U d.1
   obtain ⟨J, finiteIndexInProof_19⟩ : ∃ J, J = O.valuation (evalInProof E U) * O.valuation y := ⟨_, rfl⟩
   have L : ∀ h : σ → K, O.valuation (algebraMap K M (evalInProof D h)) * O.valuation (U i) ≤ J * ∏ b, O.valuation (algebraMap K M (h b)) := fun h => by
     rw [← detEqFromCols f F, (ch _ E F).2 E' F', map_mul, mul_assoc, ← map_mul, finiteIndexInProof_19, mul_assoc]
-    exact mul_le_mul_right ((logLeNatAbs E' F' _).1.trans_eq (Fintype.prod_option _)) _
+    exact mul_le_mul_right ((argumentInProof_481 E' F' _).1.trans_eq (Fintype.prod_option _)) _
   have A : ∀ ϖ, IooCarrierCondition O ϖ → ∀ n, O.valuation (algebraMap K M g) * O.valuation (U i) ^ n ≤ J ^ m → BoundedByJacobianPow E O m (algebraMap K M g * y ^ m * (y ^ 2)⁻¹ ^ m * ϖ ^ n) 1 := fun ϖ q n l => ⟨U, mU, by
     rw [hDLeG, div_mul_eq_mul_div, map_div₀, map_mul, map_pow, map_pow, div_le_iff₀ (pow_pos ((Valuation.pos_iff _).2 y0Impl) m), one_mul, ← mul_pow, ← finiteIndexInProof_19]
     exact (mul_le_mul_right (pow_le_pow_left' (p.2.2 _ q.2.1) n) _).trans l⟩
@@ -100,14 +100,14 @@ theorem centerInvariant (vEqZero : MatrixIsHomogeneousCondition) (valuationIff :
     rw [mul_assoc, ← pow_add, mul_pow]
     exact mul_le_mul_right (pow_le_pow_right_of_le_one' p.2.1.le s) _
   have tendstoGtAtTop : 0 < α * (m ⌈/⌉ μ) := Nat.mul_pos α0 (Nat.pos_of_ne_zero fun t => m0.not_ge ((ceilDiv_le_iff_le_mul argumentInProof_443).1 t.le))
-  refine ⟨fun ϖ t => ⟨A ϖ t _ (B _ (by omega)), fun _ => A ϖ t _ (B _ (by omega))⟩, fun ι b w argumentInProof_399 _ aevalEqZero o hb => A0Impl ?_⟩
+  refine ⟨fun ϖ t => ⟨A ϖ t _ (B _ (by omega)), fun _ => A ϖ t _ (B _ (by omega))⟩, fun ι b w argumentInProof_399 _ argumentInProof_447 o hb => A0Impl ?_⟩
   have Y : 1 < O.valuation (algebraMap K M c * y) := not_le.1 fun t => by
     rw [map_mul, map_pow] at o
     refine ((mul_le_mul_left G _).trans_lt ?_).not_ge o
     rw [mul_right_comm, ← mul_pow, ← map_mul]
     exact (mul_le_of_le_one_left' (pow_le_one' t m)).trans_lt (pow_lt_one₀ zero_le p.2.1 tendstoGtAtTop.ne')
   have Y' := p.2.2 (algebraMap K M c * y)⁻¹ (by rw [map_inv₀]; exact inv_lt_one_of_one_lt₀ Y)
-  simpa using B 0 (((ceilDiv_le_iff_le_mul argumentInProof_443).1 le_rfl).trans (Nat.mul_le_mul_right _ (aevalEqZero α α0 fun t π s => (T w α _ π α0 s).2 (by
+  simpa using B 0 (((ceilDiv_le_iff_le_mul argumentInProof_443).1 le_rfl).trans (Nat.mul_le_mul_right _ (argumentInProof_447 α α0 fun t π s => (T w α _ π α0 s).2 (by
     have x1 : O.valuation (algebraMap K M (b t / c ^ w)) ≤ O.valuation (U i) ^ w := by
       rw [map_div₀, map_pow, ← mul_div_mul_right _ _ (pow_ne_zero w y0Impl), ← mul_pow, div_eq_mul_inv, ← inv_pow, map_mul, map_pow]
       exact (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 (hb t))).trans (pow_le_pow_left' Y' w)

@@ -42,9 +42,9 @@ omit [Nonempty ι] in
 theorem injectiveDataIdentity (hValuePos_4 : 0 < ϑ) {σ : Fin (2 * r) → ι} (h : Function.Injective (ν ∘ σ))
     (z₀ : M.F) (h₀ : StepStepConditionCondition z₀ ϑ (r * ϑ)) (hu : ∀ i a, val ((z i).step a) = val (z₀.step a))
     (s : K) : (injectiveData hM ν ϑ r z σ s).firstMoment = z₀.firstMoment := by
-  have wittVector_6 : val (⊤ : M.Sub Unit) = 1 := hM
+  have argumentInProof_524 : val (⊤ : M.Sub Unit) = 1 := hM
   have e := stepIdentity_18 hValuePos_4 h₀ (L2Filtration.ofLatticeElement ⊤)
-  simp only [L2Filtration.matrixIdentity_29, inf_top_eq, L2Filtration.matrixIdentityEq, wittVector_6] at e
+  simp only [L2Filtration.matrixIdentity_29, inf_top_eq, L2Filtration.matrixIdentityEq, argumentInProof_524] at e
   rw [matrixIdentity, L2Filtration.topEqConst, L2Filtration.matrixEqMul, one_mul] at e
   rw [injectiveDataEqLab_3 hM h, e, mul_one]
   exact congrArg _ (congrArg _ (Finset.sum_congr rfl fun v _ => hu (σ v) _))

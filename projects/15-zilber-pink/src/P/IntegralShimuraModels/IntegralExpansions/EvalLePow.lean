@@ -98,11 +98,11 @@ theorem algebraMapIdentity (h : m.ValuationCondition V K π s p) (hp : p.Prime) 
     rw [sub_add_cancel] at k5
     have k6 := sub_mem k4 (Q.mem_of_dvd k5 hPowEqDvdPowSelf)
     exact hQ.mem_of_pow_mem p (by convert k6 using 1; ring)
-  have totalDegreeIffEval : ∀ y : m.B V A, (∀ g : G, g • y = y) → y.1 ∈ T.aevalEqU m.Γ := fun y z g x =>
+  have argumentInProof_518 : ∀ y : m.B V A, (∀ g : G, g • y = y) → y.1 ∈ T.aevalEqU m.Γ := fun y z g x =>
     congrArg Subtype.val ((ac ⟨g, x⟩ y).symm.trans (z _))
   have d1 : w.valuation (T.ι d.1) = 1 := (valuationIffCoeff w (hToOverEqSpecIdentity_2 d)).2 (mt (mQ d).2 d0)
   have d3 : T.ι d.1 ≠ 0 := fun z => by simp [z] at d1
-  refine ⟨_, totalDegreeIffEval b b2Impl, _, totalDegreeIffEval d d2, ?_⟩
+  refine ⟨_, argumentInProof_518 b b2Impl, _, argumentInProof_518 d d2, ?_⟩
   have : T.ι t.1 - T.ι b.1 / T.ι d.1 = T.ι (d * t - b).1 / T.ι d.1 := by
     rw [eq_div_iff d3, sub_mul, div_mul_cancel₀ _ d3, mul_comm]; simp
   rw [this, map_div₀, d1, div_one]
@@ -125,12 +125,12 @@ theorem existsSubfieldMemClosureIff (Φ : T.R ≃ₐ[AlgebraicNumbersImpl] T.R) 
   · exact ⟨0, (subgroupRingAut m.Γ).zero_mem, 1, (subgroupRingAut m.Γ).one_mem, one_ne_zero, by simp [z]⟩
   · exact ⟨f, k, f', k', z, rfl⟩
 
-theorem evalLePow (ins : SubmoduleCompletionExplicitCondition_2) (subMembership : SubringSubCondition) : SubalgebraIsTranscendenceBasis := by
+theorem evalLePow (ins : SubmoduleCompletionExplicitCondition_2) (argumentInProof_508 : SubringSubCondition) : SubalgebraIsTranscendenceBasis := by
   intro T m m' V p s g Φ x cr sl N o finrankEqProd cjImpl
   by_contra n
   obtain ⟨i1Impl, i2Impl, i3Impl⟩ := ins T m m' V p s g Φ cr
   obtain ⟨w, u', z1Impl⟩ := i3Impl x sl
-  obtain ⟨u, logLeNatAbs⟩ := i2Impl w u' z1Impl
+  obtain ⟨u, argumentInProof_481⟩ := i2Impl w u' z1Impl
   obtain ⟨hp, K, π, s', -, h⟩ := cr.valuationLtOne.2.2.1
   have l : m'.subringInProof (N ⊓ m'.Γ) := ⟨(T.up N o).2.1 _ m'.op.1, inf_le_right, by rwa [Subgroup.inf_subgroupOf_right]⟩
   have pb : ∀ y f, T.ev y (Φ.symm f) = T.ev (g⁻¹ • s⁻¹ • y) f := fun y f => by
@@ -143,7 +143,7 @@ theorem evalLePow (ins : SubmoduleCompletionExplicitCondition_2) (subMembership 
     rw [← T.mvPolynomialNeAeval]
     simp only [mul_inv_rev, inv_inv, mul_smul, smul_inv_smul]
   have ex : ∀ f, (T.ext Φ.toRingEquiv).toRingHom (T.ι f) = T.ι (Φ f) := fun f => isFractionRingRingEquivOfRingEquivEq _ f
-  obtain ⟨K₁, π₁, r₁, -⟩ := subMembership.1 T V p _ hp h.existsMvPolynomialTotalDegree.1 logLeNatAbs 0 Fin.elim0 Fin.elim0 fun i => i.elim0
+  obtain ⟨K₁, π₁, r₁, -⟩ := argumentInProof_508.1 T V p _ hp h.existsMvPolynomialTotalDegree.1 argumentInProof_481 0 Fin.elim0 Fin.elim0 fun i => i.elim0
   have H : ∀ i, ∃ y ∈ KInProof T ⊤ (zzImpl m' Φ), w.valuation (T.ι (m.z i) - y) < 1 := fun i => by
     obtain ⟨a, ha, k⟩ := r₁.2.1 (T.ι (m.z i)) (Subfield.subset_closure ⟨_, .inr (.inr ⟨i, rfl⟩), rfl⟩) (u (onePointSubfield m V i)).1
     obtain ⟨f, hf, f', hf', pairIdentity, rfl⟩ := existsSubfieldMemClosureIff Φ ha
@@ -152,7 +152,7 @@ theorem evalLePow (ins : SubmoduleCompletionExplicitCondition_2) (subMembership 
     rw [bkImpl, comapIffValuation_8, map_sub, map_div₀, ex, ex, ex, Φ.apply_symm_apply] at k'
     exact ⟨_, div_mem (topMembership_7 Φ hb) (topMembership_7 Φ hc), k'⟩
   choose y y1Impl y2 using H
-  obtain ⟨K₂, π₂, r₂, hRLeY⟩ := subMembership.1 T V p _ hp h.existsMvPolynomialTotalDegree.1 logLeNatAbs _ (fun _ => zzImpl m' Φ) (fun j => y ((Fintype.equivFin m.κ).symm j))
+  obtain ⟨K₂, π₂, r₂, hRLeY⟩ := argumentInProof_508.1 T V p _ hp h.existsMvPolynomialTotalDegree.1 argumentInProof_481 _ (fun _ => zzImpl m' Φ) (fun j => y ((Fintype.equivFin m.κ).symm j))
     fun j => y1Impl _
   obtain ⟨b, hb⟩ := r₂.2.2
   exact (y2 b).not_ge (hb _ (by simpa using hRLeY (Fintype.equivFin m.κ b)))

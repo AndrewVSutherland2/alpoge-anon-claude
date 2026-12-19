@@ -207,7 +207,7 @@ theorem smImpl {R : ℕ} (s : Small D.L R) (a : MatrixMvPolynomialCondition D.n 
   exact (infinitePlaceLeLogHeight l (by positivity) fun i => infinitePlaceLeLogHeight l (by positivity) fun j => (abs_mul _ _).trans_le
     (mul_le_mul (k a i j) (k b j i) (abs_nonneg _) (by positivity))).trans_eq (by ring)
 
-theorem intermediateFieldBound : matrixInProof_59 := fun D R e h f y t B s m T ne _ existsNumberFieldFinrank t0 k l w a => by
+theorem intermediateFieldBound : matrixInProof_59 := fun D R e h f y t B s m T ne _ argumentInProof_468 t0 k l w a => by
   have b : 65536 ≤ R := B
   have r : (2 : ℝ) ≤ R := by exact_mod_cast le_trans (by norm_num) b
   have finsuppAntidiagIffDegree : ∀ {i j : ℕ}, i ≤ j → (R : ℝ) ^ i ≤ R ^ j := pow_le_pow_right₀ (by linarith)
@@ -223,7 +223,7 @@ theorem intermediateFieldBound : matrixInProof_59 := fun D R e h f y t B s m T n
     ((smImpl s _).1 u).trans (by rw [pow_succ _ 3, mul_assoc]; gcongr)
   rw [comapIdentityIdentity_19]
   refine (powBoundInProof_510 (mvPolynomialEqAeval m) (t3Impl T) (normSeminorm ℝ _) (c := R ^ 4) (one_le_pow₀ (by linarith)) t0
-    (fun a b => ((smImpl s a).1 b).trans (mul_le_mul_of_nonneg_right (finsuppAntidiagIffDegree (by norm_num)) (by positivity))) (fun a => ?_) ?_ (o ne) (o existsNumberFieldFinrank)
+    (fun a b => ((smImpl s a).1 b).trans (mul_le_mul_of_nonneg_right (finsuppAntidiagIffDegree (by norm_num)) (by positivity))) (fun a => ?_) ?_ (o ne) (o argumentInProof_468)
     (fun u z i => ?_) l a).trans (mul_le_mul_of_nonneg_right (by exact_mod_cast n) (sq_nonneg _))
   · refine ((neg_le_abs _).trans ((smImpl s a).2 a)).trans ?_
     rw [mul_pow, ← pow_mul, ← pow_two]

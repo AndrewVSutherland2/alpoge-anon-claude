@@ -8,7 +8,7 @@ open Arithmetic.WittVectorMethod.RationalPointInProof (MatrixCoeffCarrier mvPoly
 open Arithmetic.V.UniformlyEncardCondition (submoduleInProof_17 OfEquivEquivCondition)
 open Fintype (card)
 
-section CoeffCondition
+section Auxiliary
 variable {K S μ : Type} [Field K] [CommRing S] [Algebra K S]
 
 def submoduleInProof_487 (L : ℤ) (n : ℤ) (U : ℕ) : Submodule K S :=
@@ -57,7 +57,7 @@ theorem mvPolynomialMembership_3 {p m : ℕ} {L n : ℤ} (v : elimInr fun _ : μ
   · subst h
     simp [submoduleInProof_487, Finsupp.weight_single, hn]
   · exact zero_mem _
-end CoeffCondition
+end Auxiliary
 
 section Frame
 variable {p : ℕ} [Fact p.Prime] {m : ℕ} {K S σ ν κ : Type} [Field K] [CharP K p] [CommRing S]

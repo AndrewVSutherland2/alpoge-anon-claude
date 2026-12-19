@@ -49,7 +49,7 @@ lemma injectiveArithmeticAction {γ γ' : Fin b → F} (h : optionElimOne γ = o
   simpa [optionElimOne] using congrFun h (some t)
 
 section
-variable {ValuationCondition : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop}
+variable {argumentInProof_520 : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → Prop}
   {φ : (J → Option (Fin b) → F) → (J → Option (Fin b) → F) → J → Option (J ⊕ J')}
   {σ : (J → Option (Fin b) → F) → J ≃ J} {e : J ≃ Fin n}
 
@@ -63,14 +63,14 @@ lemma noneDistinct {k : zMod T → J → Option (Fin b) → F} {c : zMod T × J 
     (o : zMod T × J) (e : c o none = 1) : addGtCard d φ o ≠ none := by
   simpa [addGtCard] using (h o.1).total o.2 e
 
-lemma inlBoundNeDistBound (h1 : ∀ k c, DistBoundArithmeticActionCondition B q k c → ValuationCondition k c) (h2 : ∀ k c, ValuationCondition k c → MatrixAlgCondition k c (φ k c))
+lemma inlBoundNeDistBound (h1 : ∀ k c, DistBoundArithmeticActionCondition B q k c → argumentInProof_520 k c) (h2 : ∀ k c, argumentInProof_520 k c → MatrixAlgCondition k c (φ k c))
     (hσ : ∀ c : J → Option (Fin b) → F, SCondition e fun s => c (σ c s)) {m : ℕ} (hm : 0 < m) (ι : ℕ → zMod T)
     {c : zMod T × J → Option (Fin b) → F} (hc : SubmoduleCondition B c) :
-    (∀ g, ValuationCondition (fun s => c (g, σ (fun a => c (g, a)) s)) fun a => c (g, a)) ∧ PlaceCondition_4 (inlBound φ σ (shift e m ι) c) ∧
+    (∀ g, argumentInProof_520 (fun s => c (g, σ (fun a => c (g, a)) s)) fun a => c (g, a)) ∧ PlaceCondition_4 (inlBound φ σ (shift e m ι) c) ∧
     (∀ o, c o none = 1 → inlBound φ σ (shift e m ι) c o ≠ none) ∧
     ∀ γ g, m * distBound_5 (fun s => rangeEqD (inlBound φ σ (shift e m ι) c) c (g, s) = optionElimOne γ) ≤
       ∑ j ∈ range m, distBound_5 (fun a => c (g - ι j, a) = optionElimOne γ) + m * m := by
-  have hg : ∀ g, ValuationCondition (fun s => c (g, σ (fun a => c (g, a)) s)) fun a => c (g, a) := fun g =>
+  have hg : ∀ g, argumentInProof_520 (fun s => c (g, σ (fun a => c (g, a)) s)) fun a => c (g, a) := fun g =>
     h1 _ _ ⟨fun a => hc (g, a), fun γ _ => by dsimp only; rw [distBoundIdentity_12 (σ fun a => c (g, a)) (fun a => c (g, a) = optionElimOne γ)]; omega⟩
   have algebraMapInProof_147 := fun g => h2 _ _ (hg g)
   refine ⟨hg, PlaceCondition_4.addGtCard fun g => (algebraMapInProof_147 g).inj, fun o => noneDistinct algebraMapInProof_147 _ o, fun γ g => ?_⟩
@@ -82,15 +82,15 @@ abbrev SumThreeCopies (J J' : Type) := ((J ⊕ J') ⊕ J') ⊕ J'
 
 theorem aevalIdentity_8 {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, ∀ (T B π q b : ℕ), 0 < q → 0 < B → B ≤ 2 ^ b → b ≤ T →
     q * B * 2 ^ (T / 2 + 3) ≤ B * π → B * π ≤ 2 ^ T →
-    ∃ (J' : Type) (_ : Fintype J') (ValuationCondition : (zMod T × Fin B × Fin π → Option (Fin b) → F) → Prop)
+    ∃ (J' : Type) (_ : Fintype J') (argumentInProof_520 : (zMod T × Fin B × Fin π → Option (Fin b) → F) → Prop)
       (Ψ : (zMod T × Fin B × Fin π → Option (Fin b) → F) → zMod T × Fin B × Fin π →
         Option (zMod T × SumThreeCopies (Fin B × Fin π) J')),
       q * card J' ≤ c * (Nat.log 2 q + 1) * B * (B * π) ∧
       (∀ k : zMod T × Fin B × Fin π → Fin b → F, (∀ γ : Fin B, #{o | normedFieldEqNorm (k o) = γ} ≤ (π + 1) * 2 ^ T) →
-        (∀ o, normedFieldEqNorm (k o) < B) → ValuationCondition (fun o => optionElimOne (k o)) ∧ PlaceCondition_4 (Ψ fun o => optionElimOne (k o)) ∧
+        (∀ o, normedFieldEqNorm (k o) < B) → argumentInProof_520 (fun o => optionElimOne (k o)) ∧ PlaceCondition_4 (Ψ fun o => optionElimOne (k o)) ∧
           (∀ o, Ψ (fun o => optionElimOne (k o)) o ≠ none) ∧
           ∀ o g s, Ψ (fun o => optionElimOne (k o)) o = some (g, .inl (.inl (.inl s))) → normedFieldEqNorm (k o) = s.1) ∧
-      ValuationConditionInlCondition (Fin ((T + 1) ^ 4)) (c * q ^ 2 * (B * π) * (T + 1) ^ 4) ValuationCondition Ψ := by
+      ValuationConditionInlCondition (Fin ((T + 1) ^ 4)) (c * q ^ 2 * (B * π) * (T + 1) ^ 4) argumentInProof_520 Ψ := by
   obtain ⟨c₀, hc₀⟩ := dataAt hM
   refine ⟨9 * c₀ + 10 ^ 6, fun T B π q b hq hB hBBound_6 hbT hKaehlerDifferential numberFieldHouse_2 => ?_⟩
   have hp2 : 1 ≤ 2 ^ (T / 2 + 3) := Nat.one_le_two_pow
@@ -98,7 +98,7 @@ theorem aevalIdentity_8 {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, 
     calc q = q * 1 * 1 := by ring
       _ ≤ q * B * 2 ^ (T / 2 + 3) := by gcongr; omega) hKaehlerDifferential
   have hcoordEach_2 : T + 1 ≤ (T + 1) ^ 4 := Nat.le_self_pow (by norm_num) _
-  obtain ⟨J', _, ValuationCondition, φ, hJ', -, h1, h2, hst⟩ := hc₀ (Fin B × Fin π) (Fin ((T + 1) ^ 4)) b B q T (3 * (T + 1) ^ 4)
+  obtain ⟨J', _, argumentInProof_520, φ, hJ', -, h1, h2, hst⟩ := hc₀ (Fin B × Fin π) (Fin ((T + 1) ^ 4)) b B q T (3 * (T + 1) ^ 4)
     hq hB (by simpa using realInProof_60) (by simpa using numberFieldHouse_2) (by simp; omega)
   obtain ⟨n, hn⟩ : ∃ n, B * π = n + 1 := Nat.exists_eq_add_one.mpr (by omega)
   have : Nonempty (Fin B × Fin π) := ⟨(⟨0, hB⟩, ⟨0, by rcases Nat.eq_zero_or_pos π with h | h <;> simp_all⟩)⟩
@@ -125,7 +125,7 @@ theorem aevalIdentity_8 {c₁ : ℕ} (hM : SubalgebraCondition_6 c₁) : ∃ c, 
       have a2 : 2 ^ (T / 2 + 3) = 2 ^ (T / 2) * 8 := by rw [pow_add]; norm_num
       have a3 := Nat.one_le_two_pow (n := T / 2)
       omega
-    have continuousLinearMapInProof : ∀ g, ValuationCondition (arithmeticActionInProof_13 b) fun a => c2 (g, a) := by
+    have continuousLinearMapInProof : ∀ g, argumentInProof_520 (arithmeticActionInProof_13 b) fun a => c2 (g, a) := by
       intro g
       refine h1 _ _ ⟨fun a => hL2 (g, a), fun γ hγ => ?_⟩
       have hsum : ∑ g, distBound_5 (fun a => c0 (g, a) = optionElimOne γ) ≤ (π + 1) * (2 ^ (T / 2) * 2 ^ (T - T / 2)) := by

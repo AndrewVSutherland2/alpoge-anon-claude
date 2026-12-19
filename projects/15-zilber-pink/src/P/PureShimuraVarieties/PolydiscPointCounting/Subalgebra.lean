@@ -33,7 +33,7 @@ theorem polynomialIdentity {a : ℕ} {Y : Type} [Zero Y] {m : V a → Y} (p : �
   exact ⟨_, fun j => ⟨by simp, by simpa using (abs_sub_round (z j).re).trans (by norm_num : (1 / 2 : ℝ) ≤ 1)⟩, mulIdentity_5⟩
 
 theorem notAevalOneNeZero (H : filterInProof_5) : MvPolynomialMonicCondition_2 := by
-  intro D M R R' a q y T N G G' S₀ S₁ aMemIntermediateField mapsToIdentity b nil eT minpolyIdentity fl
+  intro D M R R' a q y T N G G' S₀ S₁ aMemIntermediateField argumentInProof_484 b nil eT minpolyIdentity fl
   have c0 : ∀ j, ad D.L ℂ (comapIdentity (isAdicCompleteIdeal (N j))) = (Rat.castHom ℂ).mapMatrix (ad D.L ℚ (N j)) := fun j =>
     (congrArg (ad D.L ℂ) (funext fun _ => ofReal_ratCast _)).trans (SubmoduleCondition_4.algebraMapIdentity_2 D.L (Rat.castHom ℂ) (N j)).symm
   have powMemAddSubmonoid : ∀ u v w, ad D.L ℂ (subringExt N u) * ad D.L ℂ (subringExt N v) * ad D.L ℂ (subringExt N w) = 0 := fun u v w => by
@@ -62,7 +62,7 @@ theorem notAevalOneNeZero (H : filterInProof_5) : MvPolynomialMonicCondition_2 :
       (minpolyIdentity.analyticAtGtPolynomial i k).1 z u, by rw [mul_assoc, Matrix.mul_assoc, (fl z u).1], ?_⟩, fun u => ?_⟩
     · beta_reduce
       rw [((minpolyIdentity.mapsToIdentity z u).2 j).1, eT, ← one_smul ℂ (comapIdentity _), ← valuationLtIsAlgebraic, eg, Matrix.mul_assoc, ga, neg_add, neg_add_cancel_right]
-    · have hy := mapsToIdentity.2.1 (show z ∈ matrixInProof_55 1 a from fun j => lt_trans (by norm_num) (u j))
+    · have hy := argumentInProof_484.2.1 (show z ∈ matrixInProof_55 1 a from fun j => lt_trans (by norm_num) (u j))
       choose c hc using fun j => ((fl z u).2.1 (D.natDegreeNeEval_2 (y z) *ᵥ Pi.single j 1)).1 (by rw [mulVec_mulVec, AutomorphicForms.P.interIdentity hy])
       rw [ga, add_neg_cancel, g0Impl, one_mul]
       exact ⟨hy, ext_iff_mulVec.2 fun v => (mulVec_mulVec _ _ _).symm.trans (((fl z u).2.1 _).2 ⟨v, rfl⟩), of fun i j => c j i,
@@ -136,8 +136,8 @@ theorem notAevalOneNeZero (H : filterInProof_5) : MvPolynomialMonicCondition_2 :
   have ln : Set.MapsTo (fun ζ : ℂ => ζ • s) (ball (1 / 2) 1) (matrixInProof_55 1 a) := fun ζ v j => by
     have : |ζ.im| < 1 := by simpa using (abs_im_le_norm _).trans_lt (mem_ball_iff_norm.1 v)
     simpa [s] using neg_lt_of_abs_lt ((abs_mul ζ.im (z j).re).trans_lt (mul_lt_one_of_nonneg_of_lt_one_left (abs_nonneg _) this (u j).1))
-  have ofNatCond := starIdentity aMemIntermediateField (β := fun ζ => y (ζ • s)) (t := 0) (t' := 1) one_pos (mapsToIdentity.2.1.comp ln) (fun ζ v =>
-    (mapsToIdentity.2.2.1 _ (ln v)).comp (f := fun ζ : ℂ => ζ • s) (analyticAt_id.smul analyticAt_const)) (by norm_num) (by norm_num)
+  have ofNatCond := starIdentity aMemIntermediateField (β := fun ζ => y (ζ • s)) (t := 0) (t' := 1) one_pos (argumentInProof_484.2.1.comp ln) (fun ζ v =>
+    (argumentInProof_484.2.2.1 _ (ln v)).comp (f := fun ζ : ℂ => ζ • s) (analyticAt_id.smul analyticAt_const)) (by norm_num) (by norm_num)
   rw [zero_smul, one_smul] at ofNatCond
   have r : 4 ≤ R := le_trans (by norm_num) aMemIntermediateField.smImpl.1
   have o : (1 : ℝ) ≤ 2 ^ R * 2 ^ R := one_le_mul_of_one_le_of_one_le (one_le_pow₀ one_le_two) (one_le_pow₀ one_le_two)

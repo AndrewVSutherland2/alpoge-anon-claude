@@ -88,12 +88,12 @@ private theorem matrixConditionEqZero {γ} (hγ : IsBoundedWeight p γ) : ∃ V'
   have on : ∀ v, ∀ z ∈ 𝒦 v, IsPolarToInvariants z ∧ B.subringInProof_3 z := fun v z hz => ⟨(spanInProof_19 v).topInProof_2 z hz, (((spanInProof_19 v).fix z hz).mono
     (Z' := pairVariables E₁ E₂) fun ω ω' e => ((submoduleZMod_51 E₁ E₂ v).cardEqLinearMap ω ω').1 (funext (Fin.forall_fin_two.2
       ⟨congrArg Prod.fst e, congrArg Prod.snd e⟩))).on hB.ge⟩
-  have finsuppEqAdd : ∀ {δ : ℕ → ℝ → ℝ≥0}, (∀ i, IsBoundedWeight p (δ i)) → ∀ v, digitFiltration D _ δ E₁ ⊞₂ digitFiltration D _ δ E₂ ∈ 𝒦 v :=
+  have argumentInProof_472 : ∀ {δ : ℕ → ℝ → ℝ≥0}, (∀ i, IsBoundedWeight p (δ i)) → ∀ v, digitFiltration D _ δ E₁ ⊞₂ digitFiltration D _ δ E₂ ∈ 𝒦 v :=
     fun hδ v => by
       rw [← submoduleZModIdentity_3 v hE hδ]
       exact (spanInProof_19 v).flat.box _ ((spanInProof_19 v).onePointZModMem hδ).1 _ ((spanInProof_19 v).onePointZModMem hδ).2
   have eVImpl : onePointZMod_13 D η l j E₁ E₂ = _ := (submoduleZModIdentity_31 hE OnePoint.infty).trans (submoduleZModIdentity_3 _ hE low)
-  have rangeIff_2 : ∀ v, onePointZMod_13 D η l j E₁ E₂ ∈ 𝒦 v := fun v => eVImpl ▸ finsuppEqAdd low v
+  have rangeIff_2 : ∀ v, onePointZMod_13 D η l j E₁ E₂ ∈ 𝒦 v := fun v => eVImpl ▸ argumentInProof_472 low v
   have sum : onePointZMod_13 D η l j E₁ E₂ ⊞₂ (digitFiltration D _ (fun i => 1 - indicatorBaseLow η l j i) E₁ ⊞₂
       digitFiltration D _ (fun i => 1 - indicatorBaseLow η l j i) E₂) = B.top W := by
     obtain ⟨starIdentityIsClosed_2, h₀⟩ := existsFlatIndicatorIdentity D (coordGt_2.2 hE)
@@ -101,10 +101,10 @@ private theorem matrixConditionEqZero {γ} (hγ : IsBoundedWeight p γ) : ∃ V'
       (h₀.onePointZModMem compl).2,
       hB.top, (entropyFiltration_pair_and_orthogonal_of_indep h₁₂).1, ← spanRangeIdentity_2 (D := D) h₁, ← spanRangeIdentity_2 (D := D) h₂, ← addIdentity_1015 (η := η) (l := l),
       (spanRangeIdentity low compl 0 h₁).1, (spanRangeIdentity low compl 0 h₂).1]
-  obtain ⟨topInProof, topInProof_2, hcovInProof, comapBound⟩ := aevalIdentity_5 (on _ _ (rangeIff_2 OnePoint.infty)) (on _ _ (finsuppEqAdd compl OnePoint.infty)) sum
-  refine ⟨_, topInProof, (on _ _ (rangeIff_2 OnePoint.infty)).imp_right RenamedBlock.subringInProof_3.monoSubsetUnionLeft, ⟨topInProof_2, hcovInProof.monoSubsetUnionLeft⟩, fun v => ⟨?_, ?_⟩⟩
+  obtain ⟨argumentInProof_516, topInProof_2, hcovInProof, comapBound⟩ := aevalIdentity_5 (on _ _ (rangeIff_2 OnePoint.infty)) (on _ _ (argumentInProof_472 compl OnePoint.infty)) sum
+  refine ⟨_, argumentInProof_516, (on _ _ (rangeIff_2 OnePoint.infty)).imp_right RenamedBlock.subringInProof_3.monoSubsetUnionLeft, ⟨topInProof_2, hcovInProof.monoSubsetUnionLeft⟩, fun v => ⟨?_, ?_⟩⟩
   · have idealMvPolynomial : submoduleZMod_112 D η l γ E₁ E₂ v ∈ 𝒦 v := (spanInProof_19 v).spanRange_2 (indicatorBaseComputableGt hγ j) 0
-    rw [comapBound _ (on v _ idealMvPolynomial).2, ← sum, (spanInProof_19 v).flat.add _ (rangeIff_2 v) _ (finsuppEqAdd compl v) _ idealMvPolynomial]
+    rw [comapBound _ (on v _ idealMvPolynomial).2, ← sum, (spanInProof_19 v).flat.add _ (rangeIff_2 v) _ (argumentInProof_472 compl v) _ idealMvPolynomial]
   · obtain ⟨u₁, lamSubmodule, u₁₂⟩ := indepIff.1 (submoduleZMod_50 v hE)
     have zero : ∀ i μ, (indicatorBaseLow η l j i μ * indicatorBaseLow_2 η l j γ i μ : ℝ) = 0 := fun i μ => by
       exact_mod_cast mulEqZero_73 j γ i μ
@@ -168,10 +168,10 @@ theorem spanUnivGeMatrixCondition_3 (h : IsAdmissibleWindow p η l) {ϱ : ℝ≥
   have low := lowInProof_2 (p := p) (η := η) (l := l) j
   obtain ⟨T, -, ind⟩ := isRatLeSqrt Unit (coordGt_2.2 hE).1
   obtain ⟨B, hB, -⟩ := (coordGt_2.2 hE).rangeIdentity ind.symm
-  obtain ⟨hyInProof_2, topInProof, hMatrixConditionIdentity_5, hTopKeep, -, keep⟩ := existsSpanUnivMatrixCondition (W := W) (coordGt_2.2 hE) hB
+  obtain ⟨hyInProof_2, argumentInProof_516, hMatrixConditionIdentity_5, hTopKeep, -, keep⟩ := existsSpanUnivMatrixCondition (W := W) (coordGt_2.2 hE) hB
   obtain ⟨V', hDistLeMulOfLe, nV, hMatrixConditionIdentity_8, singleIdentity_26⟩ := matrixConditionEqZero (D := D) (η := η) (l := l) hE hγ
-  obtain ⟨aevalEqAlgebraMap, topInProof_2, hTopInProof_57⟩ := submoduleZModEqMatrixCondition (D := D) (η := η) (l := l) hE hγ C s
-  have isOpenMemTarget : ∀ v ∈ C, IsAsymptotic (spanUniv_4 W (j + 1) ![E₁, E₂]) (lab q y E₁ E₂ v)
+  obtain ⟨argumentInProof_446, topInProof_2, hTopInProof_57⟩ := submoduleZModEqMatrixCondition (D := D) (η := η) (l := l) hE hγ C s
+  have argumentInProof_479 : ∀ v ∈ C, IsAsymptotic (spanUniv_4 W (j + 1) ![E₁, E₂]) (lab q y E₁ E₂ v)
       (submoduleZMod_112 D η l γ E₁ E₂ v ⊞₂ ϱ • onePointZMod_13 D η l j E₁ E₂) := fun v _ => by
     obtain ⟨u₁, lamSubmodule, -⟩ := indepIff.1 (zModInfty hE v).1
     obtain ⟨w₁, w₂, -⟩ := indepIff.1 (submoduleZMod_50 v hE)
@@ -183,7 +183,7 @@ theorem spanUnivGeMatrixCondition_3 (h : IsAdmissibleWindow p η l) {ϱ : ℝ≥
       (spanRangeIdentity low low ϱ w₁).2.1, (spanRangeIdentity low low ϱ w₂).2.1] at this
     rwa [submoduleZModIdentity_31 hE v, boxIdentity, ← spanInProof_19.flat.elimInProof (x := submoduleZMod_112 D η l γ E₁ E₂ v) (spanInProof_19.onePointZModMem (indicatorBaseComputableGt hγ j)).1
       (spanInProof_19.flat.smul ϱ _ (spanInProof_19.onePointZModMem low).1) (spanInProof_19.flat.smul ϱ _ (spanInProof_19.onePointZModMem low).2)]
-  have cone := (coneSmul W.mass topInProof).cone
+  have cone := (coneSmul W.mass argumentInProof_516).cone
   have comapBoundZeroLeOneLe : ∀ v ∈ C, L2Filtration.PairingsCancelOnSteps (spanUniv_4 W (j + 1) ![E₁, E₂]) hyInProof_2 (submoduleZMod_112 D η l γ E₁ E₂ v ⊞₂ ϱ • onePointZMod_13 D η l j E₁ E₂) := by
     intro v _
     have pr : ∀ i, IsDeterminedBy (pairVariables (digitAt p i ∘ E₁) (digitAt p i ∘ E₂)) fun ω α => digitAt p i (![E₁, E₂] α ω) :=
@@ -200,23 +200,23 @@ theorem spanUnivGeMatrixCondition_3 (h : IsAdmissibleWindow p η l) {ϱ : ℝ≥
       fun _ _ e => congrFun e 0
   have eq : fibZMod p C (fun v => submoduleZMod_112 D η l γ E₁ E₂ v ⊞₂ ϱ • onePointZMod_13 D η l j E₁ E₂) s =
       indicatorIdentityZMod D η l j γ C E₁ E₂ s ⊞₂ ((C.card : ℝ≥0) * ϱ) • onePointZMod_13 D η l j E₁ E₂ := by
-    rw [cardIdentity_13 hDistLeMulOfLe fun v _ => (singleIdentity_26 v).1, aevalEqAlgebraMap]
+    rw [cardIdentity_13 hDistLeMulOfLe fun v _ => (singleIdentity_26 v).1, argumentInProof_446]
   have sq : radius (indicatorIdentityZMod D η l j γ C E₁ E₂ s ⊞₂ ((C.card : ℝ≥0) * ϱ) • onePointZMod_13 D η l j E₁ E₂) ^ 2 =
       2 * (C.card * ϱ) ^ 2 * (j * windowMass η) + ∫ μ, (powEqIntegral_2 C).choose μ (γ μ) ∂logMeasure p := by
     have supportIdentity : conePairing (indicatorIdentityZMod D η l j γ C E₁ E₂ s) (onePointZMod_13 D η l j E₁ E₂) = 0 := by
-      rw [← aevalEqAlgebraMap, matrixIdentity, matrixIdentity_174 hDistLeMulOfLe fun v _ => (singleIdentity_26 v).1]
+      rw [← argumentInProof_446, matrixIdentity, matrixIdentity_174 hDistLeMulOfLe fun v _ => (singleIdentity_26 v).1]
       exact Finset.sum_eq_zero fun v _ => (singleIdentity_26 v).2
     rw [powEqMatrix, matrixIdentity_2, supportIdentity, hTopInProof_57, valuationIdentity_3, mul_pow, powEqMul_82 hE h, D.measureIdentity_2 hp]
     push_cast
     ring
-  obtain ⟨le, valuationIff_2⟩ := cardInProof_25 topInProof C comapBoundZeroLeOneLe isOpenMemTarget s
-  have hTopIdentity_54 := cardIdentityCard topInProof comapBoundZeroLeOneLe s
+  obtain ⟨le, valuationIff_2⟩ := cardInProof_25 argumentInProof_516 C comapBoundZeroLeOneLe argumentInProof_479 s
+  have hTopIdentity_54 := cardIdentityCard argumentInProof_516 comapBoundZeroLeOneLe s
   rw [eq] at le valuationIff_2 hTopIdentity_54
   rw [← sq, boxMidIdentityEq (_ • _)]
   refine ⟨pow_le_pow_left₀ (valueNonneg _) le 2, fun ge h3 hs => ?_⟩
   have hDistEqBy_20 := valuationIff_2 ((sq_le_sq₀ (valueNonneg _) (valueNonneg _)).1 ge) h3 hs
-  refine ⟨hDistEqBy_20, hDistEqBy_20.topInProof_2 topInProof hTopIdentity_54 (matrixCondition_5 hDistLeMulOfLe nV hMatrixConditionIdentity_8 topInProof_2 (aevalEqAlgebraMap ▸ cardIdentityCard hDistLeMulOfLe (fun v _ => (singleIdentity_26 v).1) s) _).1
+  refine ⟨hDistEqBy_20, hDistEqBy_20.topInProof_2 argumentInProof_516 hTopIdentity_54 (matrixCondition_5 hDistLeMulOfLe nV hMatrixConditionIdentity_8 topInProof_2 (argumentInProof_446 ▸ cardIdentityCard hDistLeMulOfLe (fun v _ => (singleIdentity_26 v).1) s) _).1
     fun u hu => ?_⟩
-  exact (matrixIdentity_97 topInProof (hMatrixConditionIdentity_5.imp_right RenamedBlock.subringInProof_3.monoSubsetUnionLeft) (hTopKeep.imp_right RenamedBlock.subringInProof_3.monoSubsetUnionLeft) hu).imp_right And.left
+  exact (matrixIdentity_97 argumentInProof_516 (hMatrixConditionIdentity_5.imp_right RenamedBlock.subringInProof_3.monoSubsetUnionLeft) (hTopKeep.imp_right RenamedBlock.subringInProof_3.monoSubsetUnionLeft) hu).imp_right And.left
 
 end ArithmeticProofFramework.ResidueGeometry

@@ -41,8 +41,8 @@ theorem BirationalData.top (s : BirationalData)
     (maximalInProof_5 : CoversAndRothBounds.NumberFieldFinitePlaceCondition)
     (cells : TopIntSmulSubData) : ArithmeticGenusCondition := by
   have maximalInProof : ValuationSubringPolynomialCondition_3 := s.maximalInProof
-  have algebraicIndependentIdentity : valuationInProof := s.algebraicIndependentIdentity cells
-  have maximal : AlgHomFilterCondition := s.maximal cells maximalInProof algebraicIndependentIdentity
+  have argumentInProof_448 : valuationInProof := s.algebraicIndependentIdentity cells
+  have maximal : AlgHomFilterCondition := s.maximal cells maximalInProof argumentInProof_448
   have nestedInProof_4 : ScaleAlgebraMapCondition := s.nestedInProof_4 cells
   have primeConditionDepCoeff : DepCardCondition := s.primeConditionDepCoeff cells
   have maximalInProof_2 : CellConditionSystemCondition_4 := s.maximalInProof_2

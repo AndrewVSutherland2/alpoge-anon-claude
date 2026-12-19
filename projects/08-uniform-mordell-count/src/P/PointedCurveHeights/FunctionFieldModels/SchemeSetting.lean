@@ -154,8 +154,8 @@ theorem BirationalData.top (s : BirationalData) (c : TopIntSmulSubData) (p : Num
   have parameter := s.parameter s.closure s.regular gEqInl
   have expansion := s.expansion c s.closure haveIPrime s.regular gEqInl parameter
   have model := s.model c haveIPrime cardLeDistBound subgroupInProof_28 s.regular dimension expansion
-  have existsSubalgebraDistCondition := s.existsSubalgebraDistCondition c cardLeDistBound subgroupInProof_28 model
+  have argumentInProof_469 := s.existsSubalgebraDistCondition c cardLeDistBound subgroupInProof_28 model
   have arithmeticCondition_89 := s.arithmeticCondition_89 p s.dimensionInProof_118
-  exact ⟨existsSubalgebraDistCondition, arithmeticCondition_89⟩
+  exact ⟨argumentInProof_469, arithmeticCondition_89⟩
 
 end Arithmetic.MilnorWood.Field

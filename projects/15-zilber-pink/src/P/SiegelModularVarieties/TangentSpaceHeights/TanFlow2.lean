@@ -19,16 +19,16 @@ theorem tendstoIff_6 {S : UltrafilterNumberFieldPosGermData} {z : dEqAdd S} :
 theorem ofForallDivLeIffMem {S : UltrafilterNumberFieldPosGermData} {z : dEqAdd S} {C : ℝ} (h : ∀ m, @decreasingByInProof _ (S.existsNumberFieldFinrank m) (z m) ≤ C * S.h m) : toFunInvFun_3 S z ∈ S.idealMvPowerSeries :=
   ⟨z, C, rfl, .of_forall fun m => (div_le_iff₀ (S.pos m)).2 (h m)⟩
 
-theorem hbmImpl (good : SubMembershipValuationCondition) (submoduleInProof_8 : MBImpl) (par : SubringContainsSpecialLinear_3) (aevalIdentity_3 : PolynomialInjOnCondition) : SubmoduleFieldCondition_2 := by
+theorem hbmImpl (good : SubMembershipValuationCondition) (argumentInProof_510 : MBImpl) (par : SubringContainsSpecialLinear_3) (aevalIdentity_3 : PolynomialInjOnCondition) : SubmoduleFieldCondition_2 := by
   classical
-  intro h0 sz u1 tanInProof flow supportMemIdeal expEqSum tan redInProof_8 algebraicIndependentIdentity _ g
+  intro h0 sz u1 tanInProof flow argumentInProof_512 expEqSum tan redInProof_8 argumentInProof_448 _ g
   refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (sz g) (tan g)) (PrimesPminLogPminData.depGt (PrimesPminLogPminData.depGt (redInProof_8 g) (good g))
     (show PrimesPminLogPminData fun M => 4 ∣ M from ⟨4, by norm_num, fun _ _ h => h⟩))) ?_
   rintro M hM ⟨⟨⟨CsImpl, sz⟩, tan⟩, ⟨redInProof_8, c, 𝒯, hg⟩, h4⟩ r 𝔲 D E _ V hV
   suffices H : ∀ θ, ∃ C : ℝ, ∀ p : RangeIsAlgClosedCondition D E V θ, ht p.y ≤ C * (logDiscr_2 p.k + p.t + Module.finrank ℚ p.k) by
     choose C hC using H
     refine ⟨∑ θ, |C θ|, fun T hT k k₁ _ _ y t a1 a2 a3 a4Impl ⟨s, c, b1Impl, b2Impl, b3Impl⟩ ackBound_2 ackBound_3 => ?_⟩
-    choose c' hc' using ((submoduleInProof_8 g r M _ 𝒯 hg).off T a4Impl.1).2
+    choose c' hc' using ((argumentInProof_510 g r M _ 𝒯 hg).off T a4Impl.1).2
     obtain ⟨p1, p2, p3Impl⟩ := logDiscrNonneg k ackBound_3
     refine (hC (s, fun o => if OptimalSubvarieties.co M T (o, c o) = 0 then c' o else c o, {j | OptimalSubvarieties.co M T j = 0})
       ⟨T, k, k₁, inferInstance, inferInstance, y, t, hT, a1, a2, a3, a4Impl, ackBound_2, ackBound_3, b1Impl, fun o => ?_, fun μ hμ => ?_,
@@ -74,7 +74,7 @@ theorem hbmImpl (good : SubMembershipValuationCondition) (submoduleInProof_8 : M
     rw [show z (.inl (none, c)) m = y (c, c₀ none) from Subtype.ext (by rw [elimMvPolynomial, hy, matrixIdentity_3])]
     exact (decreasingByBound y _).trans ((sz _ (hT m).2 _ y (p m).ζ hy).trans (mul_le_mul (le_abs_self _)
       (by linarith [(q3Impl m).2.1]) (add_nonneg (q3Impl m).1 (q3Impl m).2.2.le) (abs_nonneg _)))
-  have coeffEqSupport : ∀ a (h : ∀ m, a ∈ (p m).k), toFunInvFun_3 S (fun m => ⟨a, h m⟩) ∈ k₀ := fun a h => u4 _
+  have argumentInProof_455 : ∀ a (h : ∀ m, a ∈ (p m).k), toFunInvFun_3 S (fun m => ⟨a, h m⟩) ∈ k₀ := fun a h => u4 _
     (isAlgebraicInProof_51 k₀ (((germFilter S.𝒰).comp (Pi.constRingHom ℕ ℂ)).comp (algebraMap (p 0).k ℂ)) ⟨a, h 0⟩)
   have matrixInProof_26 : ∀ m o, tendstoGtAtTop_2 M (rankLeMinpoly (p m).T) (c₀ o) (valueNonpos (p m).T o) ≠ 0 := fun m o =>
     left_ne_zero_of_mul (addIdentity_11 (M := M) (hT m).1 o _ ▸ (p m).ne o)
@@ -84,22 +84,22 @@ theorem hbmImpl (good : SubMembershipValuationCondition) (submoduleInProof_8 : M
     (fun c => z (.inl (none, c)) m) (fun c => z (.inl (o, c)) m) (v m) 0 (p m).ζ (cn m _ ▸ (p m).ne none) (matrixInProof_26 m o)
     (fun c => ⟨elimMvPolynomial c m, by rw [inlEqPow, addIdentity_11 (hT m).1, addIdentity_11 (hT m).1, mul_div_mul_right _ _ (ThetaGaloisAction.valueNeZero _)], v1 m _⟩)
     le_rfl (v2 m)
-  choose 𝒟 W hJImpl using supportMemIdeal g M h4 hM {c | (none, c) ∈ Z} (c₀ none)
+  choose 𝒟 W hJImpl using argumentInProof_512 g M h4 hM {c | (none, c) ∈ Z} (c₀ none)
   let Dt : CardSubMembershipCondition S (Ox r) (toLexInProof g M) (PrimrecConstCondition r ⊕ Fin D.n) := ⟨k₀, fun o c => z (.inl (o, c)), fun χ => z (.inr χ), Sum.elim e₁ e₂,
     c₀, fun m => ⟨_, (p m).ζ⟩, fun c => z (.inl (none, c)), fun o b c m => A m o b c, W, fun m => DimFinrankCondition M 𝔲 (p m).T,
     fun m => (p m).t, fun m => ValueNonposPosLogCondition (c₀ none) (p m).T (p m).k⟩
   have L : SubmoduleParSubalgebraMatrixBindData Dt (fun m => (p m).T) 𝒟 := ⟨hT, fun m => (p m).ne, fun o c => hz (.inl (o, c)), fun χ => hz (.inr χ),
     fun χ => (pp χ).1,
     fun _ => rfl, elimMvPolynomial, hA, fun m c₁ => hJImpl c₁ _ (hT m).2 (Set.ext fun c => (cn m c ▸ (p m).evalGt (none, c) :))
-      fun h => (p m).ne none (((p m).evalGt _).2 h), coeffEqSupport _ fun m => (p m).ζ, injectiveIdentity⟩
+      fun h => (p m).ne none (((p m).evalGt _).2 h), argumentInProof_455 _ fun m => (p m).ζ, injectiveIdentity⟩
   have hg := fun m => decreasingByLeNatAbs (c₀ := c₀) h0 (p m).pts.2.2 (p m).ne (fun χ => (pp χ).1) (z · m) (hz · m)
   have ge : ∀ j, Dt.gen j = toFunInvFun_3 S (z j) := Sum.forall.2 ⟨fun _ => rfl, fun _ => rfl⟩
   haveI : Nonempty (toLexInProof g M) := ⟨c₀ none⟩
   refine L.fin (L.subalgebraSubring tan expEqSum h4 hM u1 u4 (fun a ha => primrecGtUnpair.le ((IntermediateField.adjoin_le_iff
     (T := k₁.toIntermediateField fun x => wittVector x.2)).2 ?_ ha)) ?_
     ⟨fun m => (p m).wt, aevalLeMul _ 1 (fun m => (q3Impl m).2.1) fun m => by linarith [(q3Impl m).1, (q3Impl m).2.2]⟩
-    (fun j m m' h h' => h (((p m).evalGt j).2 (((p m').evalGt j).1 h'))) (fun _ => rfl) (fun _ => rfl) pp) h0 tanInProof algebraicIndependentIdentity flow tan
-    E.toSubfield (fun a ha => coeffEqSupport a fun m => (p m).le ha) fun m Δ Y a1 a2 a3 a4Impl =>
+    (fun j m m' h h' => h (((p m).evalGt j).2 (((p m').evalGt j).1 h'))) (fun _ => rfl) (fun _ => rfl) pp) h0 tanInProof argumentInProof_448 flow tan
+    E.toSubfield (fun a ha => argumentInProof_455 a fun m => (p m).le ha) fun m Δ Y a1 a2 a3 a4Impl =>
       (h𝒢 _ (p m).mem (p m).ne).2 Δ Y a1 a2 a3 (p m).constantCoeffEqAlgebraMap (fun f hf => ?_) _ _ pp
   · rintro _ ⟨j, rfl⟩
     rw [ge]

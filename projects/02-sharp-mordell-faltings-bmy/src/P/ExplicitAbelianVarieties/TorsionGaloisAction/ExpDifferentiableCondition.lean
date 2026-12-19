@@ -215,7 +215,7 @@ theorem KerSubmoduleIsOfFinAddOrderData.kerAlgebraMap [NumberField K] (h : KerSu
         change specInProof_4 ((σ.1 : ℂ →+* ℂ).comp (τ.1 : ℂ →+* ℂ)) ≫ P.specInProof_2 =
           specInProof_4 (σ.1 : ℂ →+* ℂ) ≫ specInProof_4 (τ.1 : ℂ →+* ℂ) ≫ P.specInProof_2
         simp [specInProof_4]) }
-  have existsCastSubmatrix (σ : subgroupRingAut_3 (e '' K)) (ν : algebraicClosureInProof_2 K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
+  have argumentInProof_466 (σ : subgroupRingAut_3 (e '' K)) (ν : algebraicClosureInProof_2 K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
       φ σ (io P) = io (ν • P) := AdditiveOverSpecCarrier_2.ext (by
     change specInProof_4 (σ.1 : ℂ →+* ℂ) ≫ specInProof_4 e ≫ _ =
       specInProof_4 e ≫ specInProof_4 (ν.1 : algebraicClosureInProof →+* algebraicClosureInProof) ≫ _
@@ -228,7 +228,7 @@ theorem KerSubmoduleIsOfFinAddOrderData.kerAlgebraMap [NumberField K] (h : KerSu
       obtain ⟨S, hS⟩ := pIdentity_7 P
       refine ⟨S, fun σ k => ?_⟩
       obtain ⟨ν, hν⟩ := existsAlgebraicClosure e (fx σ)
-      rw [existsCastSubmatrix σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
+      rw [argumentInProof_466 σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
     fun σ => t.impMono_2 (fx σ)⟩
   obtain ⟨σ, hσ⟩ := existsRingAut_3 e γ.1
   have isHomogeneousIdentity : ∀ z ∈ K, σ (e z) = e z := fun z hz => by rw [hσ, γ.2 z hz]
@@ -236,7 +236,7 @@ theorem KerSubmoduleIsOfFinAddOrderData.kerAlgebraMap [NumberField K] (h : KerSu
     (fun a ha => by
     rw [map_nsmul] at ha
     obtain ⟨P, hP⟩ := alg (by decide) ha
-    rw [← hP, existsCastSubmatrix _ γ hσ, f.1 P (inj (by rw [map_nsmul, hP, ha, map_zero]))]) (by
+    rw [← hP, argumentInProof_466 _ γ hσ, f.1 P (inj (by rw [map_nsmul, hP, ha, map_zero]))]) (by
     have : Complex.I = e (ε (1 / 8)) ^ 4 := by
       rw [X.minpolyIdentity.ex, expInProof_3, ← Complex.exp_nat_mul, ← Complex.exp_pi_div_two_mul_I]
       congr 1
@@ -277,7 +277,7 @@ theorem KerSubmoduleIsOfFinAddOrderData.kerAlgebraMap [NumberField K] (h : KerSu
   · obtain ⟨_, q⟩ := (hU (explicitBounds_6 a) (l2Impl _ (by
       rw [← Nat.cast_smul_eq_nsmul ℝ, ← explicitBoundsIdentity_15, ← hπ, ha, map_zero]))).1
     rw [hπ, v, ← q, ← hπ]
-    exact (existsCastSubmatrix _ γ hσ _).symm
+    exact (argumentInProof_466 _ γ hσ _).symm
   · have := (hU _ (l1 a ha)).2.1
     rw [← map_nsmul, four, X.minpolyIdentity.polynomialMvPolynomial, map_mul, hσ] at this
     rw [v, mul_assoc, ← this, inv_mul_cancel_left₀ ((map_ne_zero σ).2 c0)]

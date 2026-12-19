@@ -45,21 +45,21 @@ structure RingsPatchesGlobalData : Prop where
   hMap_9 : SchemeBranchSmoothCurveIntegralData → GroundNumberFieldCondition_2 → MvPolynomialIsHomogeneousCondition_3 → MatrixValCondition → SmoothHypersurfacesEffectiveForm_2 → MvPolynomialCondition_21
   hMap_32 : EncArrCondition → SchemeBranchSmoothCurveIntegralData → PrimrecTopCondition → GroundNumberFieldCondition_2 → ToLexCompletionConditionCondition → MvPolynomialCondition_21 → SubMonotoneRelRelMapData → ComputableConditionCondition
 
-theorem hyperbolicGtAck (logLeNatAbs : EncArrCondition) (k : SchemeBranchSmoothCurveIntegralData) (s : PrimrecTopCondition) (q : RingsPatchesGlobalData) (l : ConductorLevelGenConditionSearchData) (ce : TopIntSmulSubData) (ch : PrimrecNumberFieldCondition) (singleMembership : MvPolynomialIsHomogeneousCondition_6)
+theorem hyperbolicGtAck (argumentInProof_481 : EncArrCondition) (k : SchemeBranchSmoothCurveIntegralData) (s : PrimrecTopCondition) (q : RingsPatchesGlobalData) (l : ConductorLevelGenConditionSearchData) (ce : TopIntSmulSubData) (ch : PrimrecNumberFieldCondition) (singleMembership : MvPolynomialIsHomogeneousCondition_6)
     (constantCoeffEqAdd : MvPolynomialIsHomogeneousCondition_3) (gi : ValuationSubringMvPolynomial_4) (eeImpl : SmoothHypersurfacesCondition) (ilImpl : CharZeroValuationSubringCondition) (sh : NumberFieldExpCondition) (normedFieldEqNorm : ValuationSubringMvPolynomial_5) (aevalLeMul : NumberFieldIsIntegralCondition)
     (ta : NumberFieldTraceCondition) : ComputableNumberFieldCondition_2 ∧ ComputableMvPolynomialCondition ∧ SzpiroImpl ∧ CountImpl :=
   have m := q.LatticeSubmoduleCondition k
   have v := q.IsNoetherianRingIsAlgebraicCondition k m
   have sz := l.C2Impl l.C1
-  have starIdentity_2 := q.hMap_32 logLeNatAbs k s m (q.hMap_48 k m) (q.hMap_9 k m constantCoeffEqAdd v (q.matrixCondition_7 k m v (q.valuationSubringInProof_4 k m) (q.MatrixIntermediateFieldCondition_4 k m v)))
+  have starIdentity_2 := q.hMap_32 argumentInProof_481 k s m (q.hMap_48 k m) (q.hMap_9 k m constantCoeffEqAdd v (q.matrixCondition_7 k m v (q.valuationSubringInProof_4 k m) (q.MatrixIntermediateFieldCondition_4 k m v)))
     (l.derivativeEqSubmodule constantCoeffEqAdd singleMembership sz l.fEqFinrank (l.evalNeEvalEval sz (l.matrixLeSubmodule l.C1) ce) l.xMemCard)
   have el := l.D2 l.C0 l.D1
   have ge := l.MatrixSubringIdentityCondition l.C0 l.D0Impl constantCoeffEqAdd sh l.fEqFinrank l.xMemCard starIdentity_2 ch el (l.MatrixIntermediateFieldCondition_2 constantCoeffEqAdd gi l.xMemCard) (l.submonoidCondition l.C0 l.D0Impl l.C1)
   have t3Impl := l.submonoidInProof_8 l.C0 l.D0Impl el constantCoeffEqAdd ilImpl
-  have ltOfLeOfNeSubAddCancel := l.hMap_41 l.C0 constantCoeffEqAdd
+  have argumentInProof_482 := l.hMap_41 l.C0 constantCoeffEqAdd
   have powBoundInProof_10 := l.primrecInProof_3
-  have measureInProof_2 := l.hMap_88 l.C0 l.D0Impl constantCoeffEqAdd ilImpl sh t3Impl normedFieldEqNorm ltOfLeOfNeSubAddCancel (l.hMap_93 l.C0 l.D0Impl ilImpl powBoundInProof_10 aevalLeMul ta) ge
-  have sp := l.szpiro_3 l.C0 l.D0Impl eeImpl constantCoeffEqAdd gi ilImpl sh (l.hMap_117 l.C0 l.D0Impl) measureInProof_2
-  ⟨l.hMap_79 l.C0 l.D0Impl constantCoeffEqAdd ilImpl sh measureInProof_2, l.hMap_56 l.C0 l.D0Impl constantCoeffEqAdd ilImpl t3Impl normedFieldEqNorm ltOfLeOfNeSubAddCancel powBoundInProof_10 measureInProof_2, sp, l.szpiroCount_2 l.C0 (l.hMap_42 sh) sp⟩
+  have argumentInProof_487 := l.hMap_88 l.C0 l.D0Impl constantCoeffEqAdd ilImpl sh t3Impl normedFieldEqNorm argumentInProof_482 (l.hMap_93 l.C0 l.D0Impl ilImpl powBoundInProof_10 aevalLeMul ta) ge
+  have sp := l.szpiro_3 l.C0 l.D0Impl eeImpl constantCoeffEqAdd gi ilImpl sh (l.hMap_117 l.C0 l.D0Impl) argumentInProof_487
+  ⟨l.hMap_79 l.C0 l.D0Impl constantCoeffEqAdd ilImpl sh argumentInProof_487, l.hMap_56 l.C0 l.D0Impl constantCoeffEqAdd ilImpl t3Impl normedFieldEqNorm argumentInProof_482 powBoundInProof_10 argumentInProof_487, sp, l.szpiroCount_2 l.C0 (l.hMap_42 sh) sp⟩
 
 end SmoothHypersurfaces.EffectiveFormImpl

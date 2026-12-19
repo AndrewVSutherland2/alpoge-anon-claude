@@ -71,7 +71,7 @@ theorem atTopGe {z : M.F} (hz : z.firstMoment = 0) (sumLeMul : ∀ a, z.rankMeas
     simpa [FiniteMassSubmoduleSystem.SubAntiAntitoneCastSuccLeSuccData.appGt, dist_comm] using C.valueNonnegPolynomialLe.lipschitzWithInProof_2.dist_le_mul (x i) ((x i).truncate n)
   filter_upwards [stepConditionBound_2 hm hvImpl hz sumLeMul C hC (fun i => L2Filtration.lowIteEqLeft (x i) n)
     (show 0 < ε / 3 by positivity)] with ϱ bounded
-  have isOpenMemTarget : jd v (fun i => ϱ • z ⊞₂ x i) 0 - jd v (fun i => ϱ • z ⊞₂ (x i).truncate n) 0 ≤
+  have argumentInProof_479 : jd v (fun i => ϱ • z ⊞₂ x i) 0 - jd v (fun i => ϱ • z ⊞₂ (x i).truncate n) 0 ≤
       ∑ i, dist (x i) ((x i).truncate n) := by
     refine (le_abs_self _).trans ((subLeDist_8 hm hvImpl _ _ 0).trans (Finset.sum_le_sum fun i _ => ?_))
     simpa using distBound (ϱ • z) (x i) (ϱ • z) ((x i).truncate n)

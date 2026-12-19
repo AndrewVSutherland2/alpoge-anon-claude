@@ -80,7 +80,7 @@ theorem filterLeFin (hk : 2 ≤ k) (hN : ∀ v, N v < 0) {x₀ : S.X} {y₀ : �
   have small := R.powBoundInProof_58 τ₀ (.of_forall nonneg) ((logLePow_57 F).mono fun i hi s => (sum i s).trans hi)
   refine ((UltrafilterFilterAtTopUniformOnData.primesIdentity small).depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFin).mono fun P ⟨⟨ℓ, hℓ⟩, hP⟩ x y hy e => ?_
   obtain ⟨ρ, int, hρ⟩ := F.rep.1.range
-  obtain ⟨y', hy', -, isOpenMemTarget, -⟩ := hy₀.smul (k : ℝ≥0)⁻¹
+  obtain ⟨y', hy', -, argumentInProof_479, -⟩ := hy₀.smul (k : ℝ≥0)⁻¹
   have norm : Tendsto _ _ (𝓝 (idealEqLog x₀)) := hy₀.tendstoGtLam.2.1
   have completionIdentity := (IndepCondition.InlCondition.tendstoGtDist_5 (z := (k : ℝ≥0)⁻¹ • x₀) F.rep hy').add
     (tendsto_const_nhds (x := (2 : ℝ)).div_atTop (TransIsBigOCeilLtAddOneTheory.tendstoGtLam_2 S))
@@ -95,7 +95,7 @@ theorem filterLeFin (hk : 2 ≤ k) (hN : ∀ v, N v < 0) {x₀ : S.X} {y₀ : �
     refine (mul_le_mul h₁ hτ (nonneg i _) (by linarith)).trans ?_
     rw [mul_one_div, div_le_one (by positivity)]
     exact le_self_pow₀ hJImpl two_ne_zero
-  have triImpl := mul_le_mul_of_nonneg_right ((dist_triangle (F.mvPolynomialInProof_7 i) (y' i) _).trans (add_le_add le_rfl (isOpenMemTarget i)))
+  have triImpl := mul_le_mul_of_nonneg_right ((dist_triangle (F.mvPolynomialInProof_7 i) (y' i) _).trans (add_le_add le_rfl (argumentInProof_479 i)))
     (RadialMetricAction.valueNonneg (y₀ i).shiftByNegFirstMoment)
   refine le_of_eq_of_le ?_ (div_le_div_of_nonneg_right (a := RadialMetricAction.radius (y₀ i).shiftByNegFirstMoment ^ 2 / k -
     (dist (F.mvPolynomialInProof_7 i) (y' i) + 2) * RadialMetricAction.radius (y₀ i).shiftByNegFirstMoment - 2) (by linarith) (by positivity))

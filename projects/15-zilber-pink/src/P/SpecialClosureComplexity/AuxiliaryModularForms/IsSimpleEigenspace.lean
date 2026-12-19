@@ -163,7 +163,7 @@ theorem colIdentityEqFinrank (ty : SubalgebraEndCondition_2) (minpolyIdentity : 
     obtain ⟨μ, v, -⟩ := (ac σ).min (b' := b') singleMembership (isUnitComap σ)
     exact (r2 _ μ ⟨_, ⟨σ, rfl⟩, fun k => ((ac σ).efImpl k).1.trans (by rw [v, Int.cast_smul_eq_zsmul])⟩ v).imp fun X k =>
       ⟨k.1, fun y => (k.2 _).trans (congrArg (fun z => (2 * I) • ρ z) (powDivisibility _ (c₀.1 _ (m1 σ).1).1 y).symm)⟩
-  obtain ⟨t1, t2, -, t3Impl, _, ⟨σ, rfl⟩, ν, univPiFinset, ltOfLeOfNeSubAddCancel, powBoundInProof_10, submoduleIffSubalgebra⟩ := ty 𝔤 H r b 𝔰 H' r' b' f _
+  obtain ⟨t1, t2, -, t3Impl, _, ⟨σ, rfl⟩, ν, univPiFinset, argumentInProof_482, powBoundInProof_10, submoduleIffSubalgebra⟩ := ty 𝔤 H r b 𝔰 H' r' b' f _
     (fun z => n1.elim fun x u => u.2 (LT.cenIff.2 fun y => by simp [z]))
     (fun _ ⟨z, u, v⟩ => (hPowerSeriesGt _).2 (((congrArg j v).symm.trans (f1 z)) ▸ l ((i4Impl z).1 u))) (Set.forall_mem_range.2 fun σ =>
       ⟨(hPowerSeriesGt _).2 (j2Impl _ ▸ h₀.tor s.top c _ (l (m1 σ).1)), isUnitComap σ, (LieSubalgebra.mem_normalizer_iff _ _).2 fun _ ⟨z, u⟩ =>
@@ -179,7 +179,7 @@ theorem colIdentityEqFinrank (ty : SubalgebraEndCondition_2) (minpolyIdentity : 
     rw [hMulLeMulOfNonnegLeftIdentity_7, j1Impl, xMemSpan b t1 (fun t => (v _ ((hPowerSeriesGt _).1 t.2)).imp (Exists.imp fun z k => j1Impl a ▸ Module.End.mem_eigenspace_iff.1
       ((k4 _ z).2 k)) (Exists.imp fun z k => Module.End.mem_eigenspace_iff.1 ((k4 _ z).2 k))) (mt (hPowerSeriesGt _).1 w) (mt (hPowerSeriesGt _).1 w'),
       map_zero]
-  · rw [k5, ltOfLeOfNeSubAddCancel, Submodule.comap_top]
+  · rw [k5, argumentInProof_482, Submodule.comap_top]
   · rwa [← j2Impl, k6, k1Impl, k2Impl, frameInProof_6, ← Submodule.map_inf _ mulIdentity_23, frameInProof_7, frameInProof_7]
   · rw [k1Impl, k2Impl, k3, ← t.2, ← k5]
     refine iSup_congr fun k => Submodule.ext fun y => ?_

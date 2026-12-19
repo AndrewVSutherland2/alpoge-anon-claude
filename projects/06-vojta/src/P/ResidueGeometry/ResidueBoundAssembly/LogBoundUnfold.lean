@@ -73,8 +73,8 @@ private theorem injectiveNeAdd (K : Type) [Field K] {p k h : ℕ} [CharP K p] (h
     · simp only [existsIdealMvPolynomial]; omega
 
 theorem logBoundUnfold : PrimeNeZeroCondition_14 := by
-  intro p _ _ V n t η l ν q logBound hν evalEqZero_3
-  unfold SumIdentityDistCondition at evalEqZero_3
+  intro p _ _ V n t η l ν q logBound hν argumentInProof_464
+  unfold SumIdentityDistCondition at argumentInProof_464
   have t0 : 0 < t := by linarith [logBound.factorialBound]
   have t1 : 1 ≤ t := by linarith [logBound.factorialBound]
   have hl : l ≤ ⌈l⌉₊ := Nat.le_ceil l
@@ -85,7 +85,7 @@ theorem logBoundUnfold : PrimeNeZeroCondition_14 := by
     have : t ^ 7 * t ≤ t ^ 7 * t ^ 13 := mul_le_mul_of_nonneg_left b (by positivity)
     nlinarith [logBound.pow, pow_add t 7 13, logBound.factorialBound]
   have hh : (sumIdentity_11 t : ℝ) < t ^ 7 + 1 := Nat.ceil_lt_add_one (by positivity)
-  generalize hk : ⌈l⌉₊ = k at evalEqZero_3 hl argumentInProof_398
+  generalize hk : ⌈l⌉₊ = k at argumentInProof_464 hl argumentInProof_398
   generalize hH : sumIdentity_11 t = h at hh ⊢
   have hp : h + 1 + k < p := by
     have : (h : ℝ) + 1 + k < p := by linarith [logBound.par.lp]
@@ -98,13 +98,13 @@ theorem logBoundUnfold : PrimeNeZeroCondition_14 := by
   set c' : Fin k → ℤ := fun i => ((i : ℕ) : ℤ) + 1
   set z : Fin k → V.M.F := fun i => q (c' i)
   set g : ℤ → V.M.F := hZImpl p c' z
-  have hz : ∑ i, radius (z i) = k * ν := by simp [z, fun σ => (evalEqZero_3 σ).1]
+  have hz : ∑ i, radius (z i) = k * ν := by simp [z, fun σ => (argumentInProof_464 σ).1]
   have hTest : ∀ σ, radius (g σ) = radius (g 0) := fun σ => by
     simp only [g, onePointIdentity_48]
     exact sqEqSqValueNonnegEq p _ _ _ _
   refine ⟨fun σ => (k : ℝ≥0)⁻¹ • g σ, (k : ℝ)⁻¹ * radius (g 0), fun σ => ?_⟩
-  obtain ⟨hq, -, hg⟩ := evalEqZero_3 σ
-  obtain ⟨low, isOpenMemTarget⟩ := hg (g σ) rfl
+  obtain ⟨hq, -, hg⟩ := argumentInProof_464 σ
+  obtain ⟨low, argumentInProof_479⟩ := hg (g σ) rfl
   have sqrtLog_7 : radius ((k : ℝ≥0)⁻¹ • g σ) = (k : ℝ)⁻¹ * radius (g σ) := by rw [valuationIdentity_3]; simp
   have hdist : dist ((k : ℝ≥0)⁻¹ • g σ) (q σ) ≤ 3 / t := by
     have e : q σ = (k : ℝ≥0)⁻¹ • ((k : ℝ≥0) • q σ) := by
@@ -142,7 +142,7 @@ theorem logBoundUnfold : PrimeNeZeroCondition_14 := by
     exact hd i v (OnePoint.coe_injective e)
   have test := Ultralimits.distLeMatrix_3 p V.mass _ _ disjointSpan (by rw [onePointEqK hc']; exact k3) (onePoint_5 (existsIdealMvPolynomial (h + 2)) a)
     (fun _ => 0) (onePoint_5 c' z)
-    (fun v => ⟨onePointEqZero_2 ha v, L2Filtration.valueEqZero_6, onePointEqZero_2 (fun i => (evalEqZero_3 _).2.1) v⟩) (k : ℝ≥0)
+    (fun v => ⟨onePointEqZero_2 ha v, L2Filtration.valueEqZero_6, onePointEqZero_2 (fun i => (argumentInProof_464 _).2.1) v⟩) (k : ℝ≥0)
     (by rw [onePointEqK hc']; simp) ((σ : AlgebraicClosure (ZMod p)) : OnePoint _)
   have hz' : ∑ v ∈ onePoint_29 _ c', radius (onePoint_5 c' z v) = k * ν := by
     rw [onePointIdentity_37 hc', ← hz]

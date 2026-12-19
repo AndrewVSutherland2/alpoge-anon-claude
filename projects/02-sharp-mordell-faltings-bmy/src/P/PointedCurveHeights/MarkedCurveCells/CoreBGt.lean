@@ -242,7 +242,7 @@ private lemma logBound_266 {g n : ℕ} {S₀ : Finset ℕ} {Q : System} {co : Fi
   exact Real.log_le_log (lt_of_lt_of_le hpos hle1) hle2
 
 theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
-  intro coreInProof_3 bGt table coreBGt_3 zXConditionY existsSubalgebraDistCondition argumentInProof_163 valuationIdentityEqAlgebraMap_2 g n S₀ Q co cell hg hD K L _ _ _ _ c x hx
+  intro coreInProof_3 bGt table coreBGt_3 zXConditionY argumentInProof_469 argumentInProof_163 valuationIdentityEqAlgebraMap_2 g n S₀ Q co cell hg hD K L _ _ _ _ c x hx
     hgen hsplit hc
   have hQ : Q.ModelCondition := coreBGt_3 g n S₀ Q co cell hg hD
   obtain ⟨R, x', len, w, succAboveInProof_3, hx', hLenHx, hOneBound_37⟩ := zXConditionY Q K L c x hQ hx hsplit hc
@@ -288,7 +288,7 @@ theorem coreBGt : ArithmeticGeneratorsCondition_3 := by
   have hmodImpl : ∀ a : R, U.MvPolynomialEvalCondition_3 fun φ => restrictImpl hle φ a := fun a => by
     rw [hvalImpl]; exact hU.detIdentityZeroLeOne _ (hle a.2)
   have : Algebra.FiniteType ℚ R := (Subalgebra.fg_iff_finiteType R).1 ⟨G, hG⟩
-  have hCellIdentity_4 := existsSubalgebraDistCondition g n S₀ Q co cell hg hD R M len (Q.existsLogCard c) k w (MvPolynomialAevalCondition R') U (restrictImpl hle) hMf hm
+  have hCellIdentity_4 := argumentInProof_469 g n S₀ Q co cell hg hD R M len (Q.existsLogCard c) k w (MvPolynomialAevalCondition R') U (restrictImpl hle) hMf hm
     hEvalIdentityIdentity_10 hU.dimKer.1 hmodImpl
   have hwt : ∀ i, expBound (restrictImpl hle) (w i) = P.vEqAlgebraicIndependent i := fun i => funext fun φ => by
     simp only [expBound, FilterCondition_2.vEqAlgebraicIndependent, toNNRealIdentity_9]

@@ -58,11 +58,11 @@ theorem lamInProof_47 {G : ℕ} {m : Type} [Fintype m] {U : IooCarrierCondition 
         · exact le_add_of_nonneg_left (by positivity)
 
 theorem pairIdentityValuationBound_2 : InlInrCondition_6 := by
-  intro submoduleInProof_8 n0 differentiableAtGtFderiv pairIdentity_2 valuationBound mulNotMemNonunits isAlgebraicInProof_11 elimIsOpen evalIdentity_18 g r M c 𝒯 hG f e N C hd hinv hgr
+  intro argumentInProof_510 n0 differentiableAtGtFderiv pairIdentity_2 valuationBound mulNotMemNonunits isAlgebraicInProof_11 elimIsOpen evalIdentity_18 g r M c 𝒯 hG f e N C hd hinv hgr
   refine ⟨{Φ ∈ F.isHomogeneousIdentity (co M) | ∀ T ∈ upperLeftSiegelDomain g r, f T = 0 → Φ T = 0}, fun _ h => h.1, Set.ext fun powerSeries =>
     ⟨fun h => ⟨h.1, fun Φ hΦ => hΦ.2 _ h.1 h.2⟩, fun h => ⟨h.1, by_contra fun hf => ?_⟩⟩⟩
   obtain ⟨hT0Impl, hallImpl⟩ := h
-  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((submoduleInProof_8 g r M c 𝒯 hG).off powerSeries hT0Impl)
+  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((argumentInProof_510 g r M c 𝒯 hG).off powerSeries hT0Impl)
   obtain ⟨c₀, hc₀⟩ := hbig.2 none
   obtain ⟨U, ⟨-, mvPowerSeriesPderiv, hx⟩, hU, hZImpl⟩ := (mulNotMemNonunits g r M c 𝒯 hG).2 𝒰 hbig _ hc₀
   have hO : ∀ v, v ∈ U.Ω ↔ sym v ∈ elimCard_4 (upperLeftSiegelDomain g r) (co M) 𝒰 := fun v => by rw [mvPowerSeriesPderiv]; rfl
@@ -153,7 +153,7 @@ theorem spanBoundIdentity {g r : ℕ} (M : ℕ) (T : Pt (g + r)) (c : toLexInPro
   simp [dotProduct, mulVec, Fin.sum_univ_add, rankLeMinpoly]
 
 theorem goodValuationBound : SymConditionCondition_2 := by
-  intro good _ submoduleInProof_8 coreInProof_12 valuationBound mulNotMemNonunits goodSubmodule_3 goodSubmodule weightInProof goodSubmodule_4 equivFinMatrix evalIdentity_18 g
+  intro good _ argumentInProof_510 coreInProof_12 valuationBound mulNotMemNonunits goodSubmodule_3 goodSubmodule weightInProof goodSubmodule_4 equivFinMatrix evalIdentity_18 g
   classical
   obtain ⟨M₀, hM0Impl, hlev⟩ := good g
   refine ⟨M₀, hM0Impl, fun M hM hd r c₀ => ⟨M * M, Nat.mul_pos hM hM, dvd_mul_right _ _, ?_⟩⟩
@@ -243,9 +243,9 @@ theorem goodValuationBound : SymConditionCondition_2 := by
       exact hok v h
   choose X hX using key
   refine ⟨Set.range X, Set.finite_range X, fun v hvImpl h0 => ?_⟩
-  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((submoduleInProof_8 g r _ c' finiteSet hG').off _ hvImpl)
+  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((argumentInProof_510 g r _ c' finiteSet hG').off _ hvImpl)
   obtain ⟨f, hf⟩ := (mulNotMemNonunits g r M c 𝒯 hG).1 c₀ v hvImpl h0
-  choose k hk using ((submoduleInProof_8 g r M c 𝒯 hG).off _ hvImpl).2
+  choose k hk using ((argumentInProof_510 g r M c 𝒯 hG).off _ hvImpl).2
   have h2 : sym (isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym v))) = rankLeMinpoly (sym v) := symIdentity_2 hvImpl.2.1
   obtain ⟨y, hy⟩ := (goodSubmodule g M hM hMBound_9).1 (isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym v))) (by show sym _ ∈ pNeEval g; rw [h2]; exact hvImpl.2)
   rw [h2] at hy

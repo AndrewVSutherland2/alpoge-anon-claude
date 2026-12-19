@@ -71,8 +71,8 @@ theorem existsMatrixExpSym (expLeNorm : SubmoduleFinrankCondition) (lin : CardCo
   rw [map_smul, hX, map_smul, map_smul, smul_add]
 theorem aevalIdentity_106 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (logLeMul : ModelSequenceOfBlowupsCondition) (addBound_3 : LieSubmoduleCondition) (dimInProof_5 : LieSubmoduleSubmoduleCondition_3) (mulVecLinArithmeticAction : SymplecticGroupSubDepCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) :
     CardCondition_2 → IsAlgClosedMvPolynomialCondition_2 → SiegelOptimalBounds.ContainsSpecialLinearCondition_5 → PureShimuraBounds.MatrixNatCastNatAbsTheory.CoreConditionArithmeticAction_2 := by
-  rintro lin totalDegreeIffEval leCiSupBddAboveRangeLe D g m c R finrankEqProd sz ⟨t, t0, t1, red⟩ τ natDegreeEqQ
-  obtain ⟨N, n1, n2Impl⟩ := totalDegreeIffEval D g m c R finrankEqProd sz
+  rintro lin argumentInProof_518 leCiSupBddAboveRangeLe D g m c R finrankEqProd sz ⟨t, t0, t1, red⟩ τ natDegreeEqQ
+  obtain ⟨N, n1, n2Impl⟩ := argumentInProof_518 D g m c R finrankEqProd sz
   obtain ⟨b, ⟨nR, -⟩, -⟩ := finrankEqProd
   obtain ⟨matrixGeneralLinearGroup_2, matrixInProof_60, h1, h2⟩ := sz
   have finsuppAntidiagIffDegree : ∀ {q}, matrixInProof_38 R q → matrixInProof_38 (E 1 R) q := fun h => ⟨cardLeMinpoly 1 h.1, cardLeMinpoly 1 h.2⟩

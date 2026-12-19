@@ -54,21 +54,21 @@ include h3 up
 theorem existsSubringSubalgebra (c : M.Coprime p) (m : b ∈ e.𝒜 _) {ξ} (o : b.subringInProof_3 ξ y E) : ∃ a ∈ e.𝒜 3, ∃ x E', a.subringInProof_3 x y E' ∧ subalgebraInProof_9 e.w.V E E' := by
   have l : 3 ∣ 3 * M := dvd_mul_right _ _
   have t := adjoinIff y
-  obtain ⟨a, measureInProof_2, x, E', u⟩ := e.matrixInProof_50.cover 1 y (Nat.coprime_one_left p) (subringMatrix_2 o)
-  obtain ⟨a', ma', x', η, g, ⟨F, u'⟩, rfl, w⟩ := up _ M l c a measureInProof_2 x y E' u
+  obtain ⟨a, argumentInProof_487, x, E', u⟩ := e.matrixInProof_50.cover 1 y (Nat.coprime_one_left p) (subringMatrix_2 o)
+  obtain ⟨a', ma', x', η, g, ⟨F, u'⟩, rfl, w⟩ := up _ M l c a argumentInProof_487 x y E' u
   obtain ⟨f, -, ψ, ψ', j, j', ζ, v, v', rfl, rfl, F'', u''⟩ := e.matrixInProof_50.meet _ a' ma' b m x' ξ y F E u' o
   have A := eIdentityCastOne h3 l l v u'' (t.symm ▸ u')
   have B := eIdentityCastOne h3 l l v' u'' (t.symm ▸ o)
   have B' := eIdentityCastOne h3 l dvd_rfl w u' (t.symm ▸ u)
   rw [singleIdentity_4, Matrix.mul_one] at A B B'
-  exact ⟨a, measureInProof_2, _, E', u, (subalgebraInProof_32 B).symm.trans ((subalgebraInProof_32 A).trans (subalgebraInProof_32 B'))⟩
+  exact ⟨a, argumentInProof_487, _, E', u, (subalgebraInProof_32 B).symm.trans ((subalgebraInProof_32 A).trans (subalgebraInProof_32 B'))⟩
 theorem addSubgroupInProof_2.submoduleEqM : addSubgroupInProof_2 α Z x → addSubgroupInProof_2 α Z' x → subalgebraInProof_9 e.w.V Z Z' := by
   rintro ⟨β, k, M, c, b, m, ξ, E, o, r⟩ ⟨β', k', M', c', b', m', finiteIndexInProof, E', o', r'⟩
-  obtain ⟨a, measureInProof_2, _, F, u, s⟩ := existsSubringSubalgebra h3 up c m o
+  obtain ⟨a, argumentInProof_487, _, F, u, s⟩ := existsSubringSubalgebra h3 up c m o
   obtain ⟨a', ma', _, F', u', s'⟩ := existsSubringSubalgebra h3 up c' m' o'
   obtain ⟨d, cd, h⟩ := pIntegralAutomorphism_mul k' (pIntegralAutomorphism_inv k)
   have q : β' * β⁻¹ * (β * α) = β' * α := by rw [mul_assoc, ← mul_assoc _ β, mulEqOne_2 k.choose_spec.2, one_mul]
-  have := (s.trans ((subalgebraInProof_32 (yMembershipSubringMatrix h3 measureInProof_2 ma' cd h u (by rwa [← mulIdentity_6, q]))).trans (s'.symm.mul _))).mul (idealEqFinrank (β * α))
+  have := (s.trans ((subalgebraInProof_32 (yMembershipSubringMatrix h3 argumentInProof_487 ma' cd h u (by rwa [← mulIdentity_6, q]))).trans (s'.symm.mul _))).mul (idealEqFinrank (β * α))
   rw [Matrix.mul_assoc, ← castEqMatrix, q] at this
   exact (r.trans (this.smul x)).trans r'.symm
 end
@@ -145,11 +145,11 @@ theorem surjectiveMulVec (w : SubringCountableCondition) (mvPolynomialSubring : 
     Matrix.mul_assoc (padicIntDistinct e k)]
   exact ((subalgebraInProof_85 u).symm.trans (subalgebraInProof_85 (s2.1.map z.mapMatrix))).mul _
 
-theorem valuationEqOne_15 (w : SubringCountableCondition) (existsCastSubmatrix : ValuationSubringIsHomogeneous) (rtImpl : LogHeightCondition) (grImpl : FinrankValuationConditionCondition) (up : MatrixCondition_50) (tr : FlipClosedCondition) (injectiveIdentity : EvalSubmoduleCondition_2) : SubringPullCondition_2 :=
-  submoduleAbsLeGt (toE existsCastSubmatrix) <| submoduleAbsLeGt rtImpl <| submoduleAbsLeGt grImpl <| submoduleAbsLeGt up <| submoduleAbsLeGt tr <| submoduleAbsLeGt injectiveIdentity <| submoduleAbsLeGt (toE (toP matrixValuationSubring)) <|
-    largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ K _ injectiveIdentity _ tr _ up _ grImpl _ ⟨E₀, rtImpl⟩ _ existsCastSubmatrix N β hAddBoundIdentity => by
+theorem valuationEqOne_15 (w : SubringCountableCondition) (argumentInProof_466 : ValuationSubringIsHomogeneous) (rtImpl : LogHeightCondition) (grImpl : FinrankValuationConditionCondition) (up : MatrixCondition_50) (tr : FlipClosedCondition) (injectiveIdentity : EvalSubmoduleCondition_2) : SubringPullCondition_2 :=
+  submoduleAbsLeGt (toE argumentInProof_466) <| submoduleAbsLeGt rtImpl <| submoduleAbsLeGt grImpl <| submoduleAbsLeGt up <| submoduleAbsLeGt tr <| submoduleAbsLeGt injectiveIdentity <| submoduleAbsLeGt (toE (toP matrixValuationSubring)) <|
+    largePrimes_of_forall_gt_three fun D C p _ e _ h3 _ K _ injectiveIdentity _ tr _ up _ grImpl _ ⟨E₀, rtImpl⟩ _ argumentInProof_466 N β hAddBoundIdentity => by
   obtain ⟨-, finrankEqSubmodule, -⟩ := w.2 p e.toLoc
-  obtain ⟨g1, s, sl, g2⟩ := existsCastSubmatrix N
+  obtain ⟨g1, s, sl, g2⟩ := argumentInProof_466 N
   choose! A A1 A2 using injectiveIdentity N E₀ rtImpl
   obtain ⟨F, t, ht, f, rfl⟩ := rtImpl.1
   obtain ⟨S, hS⟩ := f.sec
@@ -212,7 +212,7 @@ theorem valuationEqOne_15 (w : SubringCountableCondition) (existsCastSubmatrix :
   obtain ⟨d, cd, i⟩ := pIntegralAutomorphism_mul k₂ (pIntegralAutomorphism_inv k₁)
   obtain ⟨γ, l, y⟩ := ratLog i cd three_pos (c3Impl h3) (by rw [z, matrixIdentity_17, ← matrixIdentity_45 h]; exact mulMemExistsSingle (matrixMemExistsSingle_4 g').2.2 (existsSingleMembership h3 (matrixMemExistsSingle_4 g).2.2))
   exact ⟨γ, l, (by rw [← y, z, mul_assoc, mulEqOne_2 h, mul_one] : α' = algebraMapIffMul γ * α)⟩
-theorem ackMembership (w : SubringCountableCondition) (mvPolynomialSubring : ProdSymCondition) (matrixInProof_23 : MatrixLiftCondition_2) (gp : AddSubgroupMatrixCondition) (cn : IsUnitSubringCondition) (existsCastSubmatrix : ValuationSubringIsHomogeneous) (up : MatrixCondition_50) (nb : mulIdentityEqMatrix) (rtImpl : LogHeightCondition) (integrableGt : EvalConditionCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition)
-    (ge : SubfieldSubringCondition) (existsSubalgebraIsAlgebraic : SubringComapIdentityCondition) (grImpl : FinrankValuationConditionCondition) : SubringPullCondition_2 := valuationEqOne_15 w existsCastSubmatrix rtImpl grImpl up (injectivePolynomial existsSubalgebraIsAlgebraic gp) (surjectiveMulVec w mvPolynomialSubring matrixInProof_23 cn nb integrableGt ge isHomogeneousIdentity (injectivePolynomial existsSubalgebraIsAlgebraic gp))
+theorem ackMembership (w : SubringCountableCondition) (mvPolynomialSubring : ProdSymCondition) (matrixInProof_23 : MatrixLiftCondition_2) (gp : AddSubgroupMatrixCondition) (cn : IsUnitSubringCondition) (argumentInProof_466 : ValuationSubringIsHomogeneous) (up : MatrixCondition_50) (nb : mulIdentityEqMatrix) (rtImpl : LogHeightCondition) (integrableGt : EvalConditionCondition) (isHomogeneousIdentity : SubgroupEquivMatrixCondition)
+    (ge : SubfieldSubringCondition) (existsSubalgebraIsAlgebraic : SubringComapIdentityCondition) (grImpl : FinrankValuationConditionCondition) : SubringPullCondition_2 := valuationEqOne_15 w argumentInProof_466 rtImpl grImpl up (injectivePolynomial existsSubalgebraIsAlgebraic gp) (surjectiveMulVec w mvPolynomialSubring matrixInProof_23 cn nb integrableGt ge isHomogeneousIdentity (injectivePolynomial existsSubalgebraIsAlgebraic gp))
 
 end PureShimura.PadicEtaleCharts.subringInProof_3

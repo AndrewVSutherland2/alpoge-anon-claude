@@ -38,15 +38,15 @@ theorem existsSub_2 (R : Set (M.F × N.F)) (h0 : (0, 0) ∈ R)
       ∀ z ∈ R, ∃ x, FiniteMassSubmoduleSystem.mapFiltration φ hφ x = z.1 ∧ FiniteMassSubmoduleSystem.mapFiltration ψ hψ x = z.2 := by
   classical
   let T := {t : (M.F × N.F) × ℝ // t.1 ∈ R}
-  let rangeEqTop : Set (M.Sub Unit) := Set.range fun t : T => t.1.1.1.step t.1.2
-  let φ := M.genInProof_3 rangeEqTop
-  have hφ : ∀ (ι : Type) [Fintype ι] (A : (M.gen rangeEqTop).Sub ι), FiniteMassSubmoduleSystem.rank (φ.app ι A) = FiniteMassSubmoduleSystem.rank A :=
-    fun _ _ => FiniteMassSubmoduleSystem.genApp M rangeEqTop
-  choose S hS using fun t : T => (FiniteMassSubmoduleSystem.rangeIff_4 M rangeEqTop).2
-    (FiniteMassSubmoduleSystem.aMembership_11 M rangeEqTop (.gen ⟨t, rfl⟩))
-  let U : Option T → (M.gen rangeEqTop).Sub Unit := fun o => o.elim ⊤ S
+  let argumentInProof_499 : Set (M.Sub Unit) := Set.range fun t : T => t.1.1.1.step t.1.2
+  let φ := M.genInProof_3 argumentInProof_499
+  have hφ : ∀ (ι : Type) [Fintype ι] (A : (M.gen argumentInProof_499).Sub ι), FiniteMassSubmoduleSystem.rank (φ.app ι A) = FiniteMassSubmoduleSystem.rank A :=
+    fun _ _ => FiniteMassSubmoduleSystem.genApp M argumentInProof_499
+  choose S hS using fun t : T => (FiniteMassSubmoduleSystem.rangeIff_4 M argumentInProof_499).2
+    (FiniteMassSubmoduleSystem.aMembership_11 M argumentInProof_499 (.gen ⟨t, rfl⟩))
+  let U : Option T → (M.gen argumentInProof_499).Sub Unit := fun o => o.elim ⊤ S
   let V : Option T → N.Sub Unit := fun o => o.elim ⊤ fun t => t.1.1.2.step t.1.2
-  have hgen : ∀ (ι : Type) [Fintype ι], (M.gen rangeEqTop).genClosure (Set.range U) ι = Set.univ := fun ι _ =>
+  have hgen : ∀ (ι : Type) [Fintype ι], (M.gen argumentInProof_499).genClosure (Set.range U) ι = Set.univ := fun ι _ =>
     FiniteMassSubmoduleSystem.genEqUniv fun _ ⟨t, ht⟩ => ⟨S t, ⟨some t, rfl⟩, (hS t).trans ht⟩
   let pair : Option T → M.F × N.F := fun o => o.elim (0, 0) fun t => t.1.1
   let level : Option T → ℝ := fun o => o.elim 0 fun t => t.1.2
@@ -63,8 +63,8 @@ theorem existsSub_2 (R : Set (M.F × N.F)) (h0 : (0, 0) ∈ R)
     rw [← hφ κ (⨆ i, SubmoduleSystem.Sub.columnImage (fun k => t k i) (U (a i))), FiniteMassSubmoduleSystem.appIdentity_14]
     simp only [SubmoduleSystem.Hom.appIdentity_6, hU, hV]
     exact h t (fun i => pair (a i)) (fun i => level (a i)) fun i => pairInProof_27 (a i)
-  obtain ⟨ψ, hSubmoduleIdentity_17, hψ⟩ := FiniteMassSubmoduleSystem.toRingHomEqAlgebraMap (M.gen rangeEqTop) N U V rfl rfl hgen hspanImpl
-  refine ⟨M.gen rangeEqTop, φ, ψ, hφ Unit, hψ Unit, fun z hz => ?_⟩
+  obtain ⟨ψ, hSubmoduleIdentity_17, hψ⟩ := FiniteMassSubmoduleSystem.toRingHomEqAlgebraMap (M.gen argumentInProof_499) N U V rfl rfl hgen hspanImpl
+  refine ⟨M.gen argumentInProof_499, φ, ψ, hφ Unit, hψ Unit, fun z hz => ?_⟩
   obtain ⟨x, hx⟩ := FiniteMassSubmoduleSystem.coneEqY φ (hφ Unit) (y := z.1) fun a => ⟨S ⟨(z, a), hz⟩, hS _⟩
   exact ⟨x, hx, L2Filtration.ext (funext fun a => (congrArg (ψ.app Unit) (FiniteMassSubmoduleSystem.appInjective φ (hφ Unit)
     ((congrArg (L2Filtration.step · a) hx).trans (hS ⟨(z, a), hz⟩).symm))).trans (hSubmoduleIdentity_17 (some ⟨(z, a), hz⟩)))⟩
@@ -190,7 +190,7 @@ private noncomputable def cardInProof_77 {σ : Type} [Fintype σ] {I : σ → Fi
 theorem equivFinCardGt {σ : Type} [Fintype σ] {I : σ → Finset MixedAlphabetIndex}
     (disjointSpan : Pairwise fun α β => Disjoint (I α) (I β))
     {q : σ → ℕ} (pos : ∀ α, 0 < q α) {g : ∀ α, Fin (q α) → mixedRenamingGroup} {I' : ∀ α, Fin (q α) → Finset MixedAlphabetIndex}
-    (atTopAlgebraMap : ∀ α k, (coordinatePartition (I α)).move (g α k).1 = coordinatePartition (I' α k) ∧
+    (argumentInProof_451 : ∀ α k, (coordinatePartition (I α)).move (g α k).1 = coordinatePartition (I' α k) ∧
       (outsidePartition (I α)).move (g α k).1 = outsidePartition (I' α k))
     (hPairwiseGtDisjoint : Pairwise fun a b : Σ α, Fin (q α) => Disjoint (I' a.1 a.2) (I' b.1 b.2))
     {ρ κ : Type} [Fintype ρ] [Fintype κ] (v : Matrix ρ κ K) (z : κ → W.M.F × W.M.F) (a : κ → ℝ)
@@ -198,7 +198,7 @@ theorem equivFinCardGt {σ : Type} [Fintype σ] {I : σ → Finset MixedAlphabet
       z i = (W.F x, (NNReal.sqrt (q α))⁻¹ • boxSum Finset.univ fun k => g α k • W.F x)) :
     submoduleSystemSub_17 v (fun i => (z i).1) a = submoduleSystemSub_17 v (fun i => (z i).2) a := by
   classical
-  set c := cardInProof_77 disjointSpan pos atTopAlgebraMap hPairwiseGtDisjoint
+  set c := cardInProof_77 disjointSpan pos argumentInProof_451 hPairwiseGtDisjoint
   have hCard_4 : ∀ i, ∃ x : Fin (Fintype.card σ) → PartitionPath MixedAlphabetIndex, (∀ j, (x j).IsFiltrationOn (c.I j)) ∧
       z i = (W.F (PartitionPath.listSum (List.ofFn x)), W.F (c.pow x)) := by
     intro i

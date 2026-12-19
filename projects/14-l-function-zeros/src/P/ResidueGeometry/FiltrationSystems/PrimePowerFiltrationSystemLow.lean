@@ -175,9 +175,9 @@ theorem matrixGe (hγ : IsWindowRangeWeight p γ) (hE : IsUniformLocal E) (a : F
   let R := fun x y : W.M.F => ∃ j ≤ n, x = S.G γ n j E ∧ y = digitFiltration D n (low γ j) E
   obtain ⟨E', -, ind⟩ := isRatLeSqrt Unit hE.1
   obtain ⟨B, hB, -⟩ := hE.rangeIdentity ind.symm
-  obtain ⟨topInProof, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
+  obtain ⟨argumentInProof_516, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
   have G : FlatComapBoundMemSpanData (truncEntropySum W n E) (spanRange_15 W n B E) (IsDenseHjTheory.spanRange_7 D E) R := by
-    refine ⟨topInProof, IsDenseHjTheory.spanRange_9 hE, ?_, ?_, ?_, ?_⟩
+    refine ⟨argumentInProof_516, IsDenseHjTheory.spanRange_9 hE, ?_, ?_, ?_, ?_⟩
     · rintro _ ⟨δ, hδ, rfl⟩
       exact comapBound δ hδ
     · rintro x y ⟨j, -, -, rfl⟩

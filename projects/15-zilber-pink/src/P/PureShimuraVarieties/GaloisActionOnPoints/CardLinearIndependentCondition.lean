@@ -232,7 +232,7 @@ theorem addBoundMvPolynomial_2 (ch : PureShimura.N.EqvSymCondition) (lv : F.MemC
       funext fun i => (h i).symm.trans (mul_comm _ _)⟩
   have hs : ∀ {P : MvPolynomial (Fin r) ℂ} {j} (t : ℂ) v, P.IsHomogeneous j → eval (t • v) P = eval v P * t ^ j :=
     fun {P _} t v h => (congrArg (eval · P) (funext fun i => mul_comm _ _)).trans (mvPolynomialIdentity_19 v t h)
-  have rangeMeasure : ∀ a : D.IsCompactIndLinearIndependentYData, ∃ Θ, a.Ext M (fun y i => u i y) 𝒯 Θ ∧ ∀ x ∈ a.K, ∀ z, (∀ j, 0 ≤ (z j).im) → ∃ y,
+  have argumentInProof_501 : ∀ a : D.IsCompactIndLinearIndependentYData, ∃ Θ, a.Ext M (fun y i => u i y) 𝒯 Θ ∧ ∀ x ∈ a.K, ∀ z, (∀ j, 0 ≤ (z j).im) → ∃ y,
       D.subringInProof_7 (a.subringExt z) x y ∧ ∀ i, Θ (fun j => ex (z j / (2 * M)), D.co D.y₀ x) i * D.castGt (D.e2 (a.subringExt z)) x ^ (k * e) = u i y :=
     fun a => by
       obtain ⟨η, hValuePos_3, O, oneMemPow, powBoundInProof, oneBound, T⟩ := matrixInProof_30 D M a _ M0 a.existsValuationSubringAlgebraMap.1 a.existsValuationSubringAlgebraMap.2
@@ -256,7 +256,7 @@ theorem addBoundMvPolynomial_2 (ch : PureShimura.N.EqvSymCondition) (lv : F.MemC
     fun i => (u1 i).1, ⟨_, argumentInProof_399, primeInProof⟩, ⟨fun y m => g2.ne ⟨y, m⟩ trivial, fun y m =>
     g2.aevalIdentity_3 ⟨y, m⟩ trivial, fun z a b h => (g2.image z a b fun j P p q => h j P p fun y m => q ⟨y, m⟩ trivial).elim
       fun x a => ⟨x.1, x.2, a.2⟩⟩, fun y m y' m' => ⟨fun ⟨t, t0, p⟩ => by_contra fun n => ?_, ?_⟩, fun y ⟨a, b, _⟩ t h i => ?_,
-    fun a => (rangeMeasure a).imp fun _ h => h.1, (comapIffValuation D M M0 M3Impl).imp fun 𝒞 h => ⟨h.1, h.2.1, fun a m => (rangeMeasure a).imp fun Θ b =>
+    fun a => (argumentInProof_501 a).imp fun _ h => h.1, (comapIffValuation D M M0 M3Impl).imp fun 𝒞 h => ⟨h.1, h.2.1, fun a m => (argumentInProof_501 a).imp fun Θ b =>
       ⟨b.1, ?_⟩⟩⟩
   · obtain ⟨𝓜, o⟩ := (s D).1
     have key : ∀ y ∈ D.X, ∀ y' ∈ D.X, (∀ γ ∈ D.subMembership M, arithmeticAction γ y' ≠ y) → ∃ E : ℕ → MatrixMvPolynomialCondition D.n ℝ → ℂ,

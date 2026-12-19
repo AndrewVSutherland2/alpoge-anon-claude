@@ -240,7 +240,7 @@ theorem existsLimSig (hb : PrimeIcoLinearIndependentIndicator p η l primeInProo
   set v := submoduleZModMatrix j (aevalIdentity_4 η l) u with hvImpl
   set b : ℕ → ℕ → W.M.F := fun m N => grpOver (fun i => v (m + i)) N
   set δ : ℕ → ℝ := fun N => √(C / (N + 1))
-  have submoduleInProof_8 : ∀ m N, AtTopMatrixCondition G 1 (finsuppSingle_6 {0, 1} (hiEndNNReal η l)) (b m N) :=
+  have argumentInProof_510 : ∀ m N, AtTopMatrixCondition G 1 (finsuppSingle_6 {0, 1} (hiEndNNReal η l)) (b m N) :=
     fun m N => AtTopMatrixCondition.mvPolynomialNeIsHomogeneous h hG (fun i => finsuppSingleAevalIdentity h hG hu.finsuppSingle_2 (m + i)) N
   have e : ∀ {X : Type} [MetricSpace X] [RadialMetricAction X] (x y : X),
       dist x y ^ 2 = radius x ^ 2 + radius y ^ 2 - 2 * conePairing x y :=
@@ -276,7 +276,7 @@ theorem existsLimSig (hb : PrimeIcoLinearIndependentIndicator p η l primeInProo
   have tg : ∀ m, Tendsto (fun N => O.embed (b m N)) atTop (𝓝 ξ) := fun m =>
     tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) (fun N => (key m N).1) hδ)
   have iso : ∀ m m' N N', dist (b m N) (b m' N') = dist (O.embed (b m N)) (O.embed (b m' N')) :=
-    fun m m' N N' => (distIdentity_9 h hG O.T (xMembership_3 (submoduleInProof_8 m N)) (xMembership_3 (submoduleInProof_8 m' N'))).1.symm
+    fun m m' N N' => (distIdentity_9 h hG O.T (xMembership_3 (argumentInProof_510 m N)) (xMembership_3 (argumentInProof_510 m' N'))).1.symm
   obtain ⟨Φ, hΦ⟩ := cauchySeq_tendsto_of_complete (Metric.cauchySeq_iff.2 fun ε hε =>
     (Metric.cauchySeq_iff.1
         (tg 0).cauchySeq ε hε).imp fun K hK a ha c hc => iso 0 0 a c ▸ hK a ha c hc)
@@ -301,7 +301,7 @@ theorem existsLimSig (hb : PrimeIcoLinearIndependentIndicator p η l primeInProo
       exact e.symm
     exact tendsto_nhds_unique (((continuous_const_smul g).tendsto Φ).comp (all m))
         ((all m).congr fix)
-  refine ⟨Φ, ⟨mem_closure_of_tendsto hΦ (Eventually.of_forall (submoduleInProof_8 0)), hTendstoIffDistTendstoZero_2, hFlatEqBy_2,
+  refine ⟨Φ, ⟨mem_closure_of_tendsto hΦ (Eventually.of_forall (argumentInProof_510 0)), hTendstoIffDistTendstoZero_2, hFlatEqBy_2,
       le_antisymm (ge_of_tendsto'
     (by have := (tendsto_iff_dist_tendsto_zero.1 hΦ).add (hδ.const_mul 2); rwa [mul_zero,
         add_zero] at this)

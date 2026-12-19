@@ -68,27 +68,27 @@ theorem haveIAlgebraMap (flow : MvPolynomialMvPolynomialCondition_7) : SubfieldA
     · exact (hasDerivAtGtAdd τ _ _ (n0 o) b).congr_deriv (by rw [z0]; exact ((t.2.2 _).1 (o, b)).symm)
     · exact (hasDerivAtGtGenIdentity _ _ ok.mem hΔ s1 n0 χ).congr_deriv (by rw [a, pairIdentity, ok.inrIdentity_54])
   have powLePowRightTwoPos := congrFun (ok.mvPolynomialIdentity_254 0 0)
-  have coeffEqSupport : ∀ {j} {a : k}, a ∈ Set.range κ → (∀ s, y s j = a) → ∃ i, y 0 j = Sum.elim κ (Sum.elim D.x (D.rangeIdentity_3 δ)) i ∧
+  have argumentInProof_455 : ∀ {j} {a : k}, a ∈ Set.range κ → (∀ s, y s j = a) → ∃ i, y 0 j = Sum.elim κ (Sum.elim D.x (D.rangeIdentity_3 δ)) i ∧
       HasDerivAt (y · j) (Sum.elim (0 : γ → k) (Sum.elim δ φ) i : k) 0 := fun ⟨i, e⟩ h =>
     ⟨.inl i, (h 0).trans (congrArg Subtype.val e).symm, by rw [funext h]; exact hasDerivAt_const _ _⟩
   have E : ∀ j, ∃ i, y 0 j = Sum.elim κ (Sum.elim D.x (D.rangeIdentity_3 δ)) i ∧
       HasDerivAt (y · j) (Sum.elim (0 : γ → k) (Sum.elim δ φ) i : k) 0 := by
     rintro (a | ⟨o, b, _ | ⟨i, c⟩⟩ | χ | χ | χ)
-    · exact coeffEqSupport (hκ ⟨.inl a, rfl⟩) fun _ => rfl
-    · exact coeffEqSupport (hκ ⟨.inr none, rfl⟩) fun _ => (powLePowRightTwoPos none).symm
+    · exact argumentInProof_455 (hκ ⟨.inl a, rfl⟩) fun _ => rfl
+    · exact argumentInProof_455 (hκ ⟨.inr none, rfl⟩) fun _ => (powLePowRightTwoPos none).symm
     · fin_cases i
-      · exact coeffEqSupport (hκ ⟨.inr (some (0, c)), rfl⟩) fun _ => (powLePowRightTwoPos (some (0, c))).symm
-      · exact coeffEqSupport (hκ ⟨.inr (some (1, c)), rfl⟩) fun _ => (powLePowRightTwoPos (some (1, c))).symm
+      · exact argumentInProof_455 (hκ ⟨.inr (some (0, c)), rfl⟩) fun _ => (powLePowRightTwoPos (some (0, c))).symm
+      · exact argumentInProof_455 (hκ ⟨.inr (some (1, c)), rfl⟩) fun _ => (powLePowRightTwoPos (some (1, c))).symm
       · cases b
-        · exact coeffEqSupport (hκ ⟨.inr (some (2, c)), rfl⟩) fun _ => rfl
-        · exact coeffEqSupport (hκ' (.inl ⟨(o, c), rfl⟩)) fun _ => (ok.subringIdentityEqInr t o c).symm
+        · exact argumentInProof_455 (hκ ⟨.inr (some (2, c)), rfl⟩) fun _ => rfl
+        · exact argumentInProof_455 (hκ' (.inl ⟨(o, c), rfl⟩)) fun _ => (ok.subringIdentityEqInr t o c).symm
       · exact ⟨.inr (.inl (D.c₀, .inl (o, c))), derivationRatFunc_2 (.inl (o, c))⟩
     · exact ⟨.inr (.inl (D.c₀, .inr χ)), derivationRatFunc_2 (.inr χ)⟩
     · refine ⟨.inr (.inr (D.c₀, χ)), pairIdentity χ, (HasDerivAt.fun_sum fun o _ => (hasDerivAtValueNonpos ok.mem (n0 o) _).const_mul _).congr_deriv ?_⟩
       have a := (ok.valueNonposIdentity_3 t φ D.c₀ χ).symm.trans (s2 _ χ)
       simp only [z0, mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib, Sum.elim_inr] at a ⊢
       linear_combination -a
-    · exact coeffEqSupport (hκ' (.inr ⟨χ, rfl⟩)) fun _ => (s2 _ χ).symm
+    · exact argumentInProof_455 (hκ' (.inr ⟨χ, rfl⟩)) fun _ => (s2 _ χ).symm
   have p2 : (2 : ℂ) ^ N ≠ 0 := pow_ne_zero _ two_ne_zero
   have V : ∀ j, Pa y 1 (y · j) := fun j => Pa.existsArithmeticAbelianHeights ⟨j, fun _ => rfl⟩
   have F : ∀ j, ∃ h, Pa y Y h ∧ ∀ s, (∀ o, tendstoGtAtTop_2 M (rankLeMinpoly D.T) (D.c₀.1 o) (valueNonpos D.T o + s • valueNonpos Δ o) ≠ 0) →

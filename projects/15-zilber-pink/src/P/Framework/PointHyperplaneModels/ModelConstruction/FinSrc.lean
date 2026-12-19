@@ -34,7 +34,7 @@ theorem valuationConditionLeMatrix (S : MetricSpaceCountablePolynomialDep K (eve
   refine ⟨T, E.toExt, Φ', ?_⟩
   rw [← evalIdentityIdentity_18]
   refine ⟨toAffinePoint_50, ⟨fun Z => hpos Z (pos · Z), fun Y => hvar Y (var · Y)⟩, ?_⟩
-  have mapDomainEqDegree : valuationPrimes (hyperfilter ℕ) fun n => S.src.a.smul (subgroupZMod_5 p 0 1) (Ψ n).sig :=
+  have argumentInProof_483 : valuationPrimes (hyperfilter ℕ) fun n => S.src.a.smul (subgroupZMod_5 p 0 1) (Ψ n).sig :=
     hFinrankBoundEvalIdentity.valuationToNNRealCoe fun n => FiniteMassSubmoduleSystem.coneIdentity_3 _ _ _
   have lim : ∀ {x : ℕ → S.src.M.F}, valuationPrimes (hyperfilter ℕ) x →
       Tendsto (fun n => conePairing (S.d.linearMapIff (x n)) z) (hyperfilter ℕ)
@@ -42,7 +42,7 @@ theorem valuationConditionLeMatrix (S : MetricSpaceCountablePolynomialDep K (eve
     fun hx => by
       rw [E.limIdentity_5 hx, E.limIdentity_4]
       exact E.U'.tendstoGtLim (fun _ => S.tgt.one) (hx.valuationToNNRealCoe fun n => matrixAntisymmEq_2 _ _) (valuationPrimes.const z)
-  have L := (lim mapDomainEqDegree).sub tendstoGtHyperfilter_4
+  have L := (lim argumentInProof_483).sub tendstoGtHyperfilter_4
   rw [sub_zero, ← E.srcEqLim _ hFinrankBoundEvalIdentity] at L
   erw [hΦ, hΨ]
   exact le_of_tendsto_of_tendsto' L (lim hIdealIdentityIdentity) le
@@ -100,12 +100,12 @@ theorem valuationConditionEqPush {l : ℝ≥0} (hl : IsRoundingGeneric p σ.B.m 
   obtain ⟨Φ₁, s₁, b₁⟩ := sigIdentity_3 (evalIdentityFinrankBoundEq_2 E.i l σ.X) Φ
   obtain ⟨Ψ₁, s₂, -⟩ :=
     sigIdentity_3 ((congrArg PointHyperplaneModel.evalIdentity_3 (evalIdentityFinrankBoundEq_2 E.i l σ.X)).trans (evalIdentityIdentity_6 l _)) Ψ
-  have subMembership : (σ.push E).B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0 = E.i'.linearMapIff (σ.B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0) := by
+  have argumentInProof_508 : (σ.push E).B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0 = E.i'.linearMapIff (σ.B.pointHyperplaneBoxSum γ.roundingDeficit γ.roundingExcess 0) := by
     rw [SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.pointHyperplaneBoxSum, SpectralRepresentation.evalIdentityFinrankBoundEq, SpectralRepresentation.evalIdentityFinrankBoundEq]
     exact (coneIdentity _ _ _ _).symm
   refine ⟨T, E, Φ, good, ?_⟩
   rw [← b₁]
-  exact (σ.push E).subMembershipIdentity_20 (by simpa using hl) Φ₁ Ψ₁ (by rw [s₁, s₂, subMembership]; exact le)
+  exact (σ.push E).subMembershipIdentity_20 (by simpa using hl) Φ₁ Ψ₁ (by rw [s₁, s₂, argumentInProof_508]; exact le)
 private theorem genEqAeval {l : ℝ≥0} (hl : 0 < l) {G γ} (h : σ.SrcCompatAevalIffTgtData G γ) {C : ℝ≥0}
     (hG : Le G (C • σ.X)) :
     ∀ᶠ ε in 𝓝[>] (0 : ℝ≥0), ∃ Y₁ Y₂, IsBoxSum (l • σ.X) (ε • G) Y₁ ∧ IsBoxSum (ε • G) Y₂ (l • σ.X) ∧

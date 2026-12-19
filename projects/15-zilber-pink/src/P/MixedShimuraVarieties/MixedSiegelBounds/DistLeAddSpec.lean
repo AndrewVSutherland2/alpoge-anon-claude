@@ -62,14 +62,14 @@ omit G in
 theorem minpolyIdentityBound_3 {𝔩 𝔨 : Lie (g + r)} {T : Pt (g + r)} (h : SubSubmoduleCondition 𝔩 T) (h' : SubSubmoduleCondition 𝔨 T) (s : submoduleSubmodule 𝔩 T ⊆ submoduleSubmodule 𝔨 T) :
     minpolyIdentity 𝔩 T ≤ minpolyIdentity (𝔩 ⊓ 𝔨) T := ((l.extInProof_12 g r 𝔩 T h).2.2.2.1 𝔨 h').2.2.2.1.1 s
 
-theorem algebraMapIffIntegralClosure {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))} (hg : ValuationCondition g M c 𝒯) (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯)
+theorem algebraMapIffIntegralClosure {M : ℕ} {c : ℝ} {𝒯 : Finset (Finset (toLexInProof g M))} (hg : ValuationCondition g M c 𝒯) (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯)
     {𝔮 : Lie (g + r)} {T₀ : Pt (g + r)} (h₀ : IntegralIdentityLogCondition 𝔮 T₀) (N : ℕ) : ∃ 𝒩 : Set (Lie (g + r)), 𝒩.Finite ∧
     ∀ p ∈ fixedFieldMemIcc (subgroupInProof_5 g r M) (submoduleSubmodule 𝔮 T₀), ∀ 𝔫, SubSubmoduleCondition 𝔫 p → TotalDegreeCondition 𝔫 N → ∃ hAckBound_7 ∈ 𝒩, ∃ γ ∈ subgroupInProof_5 g r M, IntegralIdentityLogCondition 𝔮 (arithmeticActionImpl γ.1 p) ∧
       SubSubmoduleCondition hAckBound_7 (arithmeticActionImpl γ.1 p) ∧ submoduleSubmodule hAckBound_7 (arithmeticActionImpl γ.1 p) = arithmeticActionImpl γ.1 '' submoduleSubmodule 𝔫 p ∧ ∀ 𝔲, detNeAlgebraMap g 𝔲 ≤ 𝔫 → detNeAlgebraMap g 𝔲 ≤ hAckBound_7 := by
   classical
   obtain ⟨N₀, hN₀⟩ := (l.conjInProof_2 g r).1 𝔮
   obtain ⟨𝒩, hf, hN⟩ := (l.conjInProof_2 g r).2.1 c (max N N₀) hg.red.1
-  obtain ⟨S, hS⟩ := submoduleInProof_8.fin
+  obtain ⟨S, hS⟩ := argumentInProof_510.fin
   choose cjImpl hcj using existsDerivation (g := g) (r := r) G
   let dl : Lie (g + r) × submoduleAddSubmonoid (g + r) → submoduleAddSubmonoid (g + r) := fun x =>
     if h : ∃ δ, baseVarInProof δ ∧ x.2⁻¹ * δ ∈ subgroupInProof_5 g r M ∧ numberFieldHeight (derivationInProof δ.1) 𝔮 x.1 then h.choose else 1

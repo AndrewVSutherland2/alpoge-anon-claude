@@ -76,10 +76,10 @@ theorem NormedFieldPrimePrimeData.pNeNatDegree {ζ : C} {n : ℕ} (h : IsPrimiti
     (pow_lt_one_iff_of_nonneg (norm_nonneg _) n0).1 (e.trans_lt B.lt)⟩
 theorem NormedFieldPrimePrimeData.tendstoGtHyperfilter {r : ℝ} (hr : r < 1) : ∃ m, ∀ n ≥ m, ∀ ζ : C, IsPrimitiveRoot ζ (p ^ (n + 1)) → r < ‖ζ - 1‖ := by
   obtain ⟨m, hm⟩ := exists_pow_lt_of_lt_one B.aIdentity hr
-  refine ⟨m, fun n aevalEqZero ζ h => not_le.1 fun c => hm.not_ge ?_⟩
+  refine ⟨m, fun n argumentInProof_447 ζ h => not_le.1 fun c => hm.not_ge ?_⟩
   have := B.prime.two_le
   rw [← normIdentity_41 B.prime h]
-  exact (pow_le_pow_of_le_one (norm_nonneg _) (B.pNeNatDegree h).2.le ((aevalEqZero.trans (Nat.lt_pow_self this).le).trans
+  exact (pow_le_pow_of_le_one (norm_nonneg _) (B.pNeNatDegree h).2.le ((argumentInProof_447.trans (Nat.lt_pow_self this).le).trans
     (Nat.le_mul_of_pos_right _ (by omega)))).trans (pow_le_pow_left₀ (norm_nonneg _) c m)
 omit [IsUltrametricDist C] in
 theorem NormedFieldPrimePrimeData.rep {ζ : C} {n : ℕ} (h : IsPrimitiveRoot ζ (p ^ (n + 1))) {a : C} (ha : a ∈ K⟮ζ⟯) : ∃ g : Polynomial K,

@@ -214,7 +214,7 @@ theorem infMatrixLeFinrank {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (Fi
     sumIdentity_378 (argumentInProof_439 v) (hInjectiveEqAlgebraMap_3 v hvImpl) fun r => -Real.log (v (L r ⬝ᵥ x))
   rw [Finset.sum_congr rfl fun w _ => infinitePlaceInProof_43 w, Finset.sum_congr rfl equivFinInProof, Finset.sum_comm,
     Finset.sum_comm (s := T), ← Finset.sum_add_distrib] at step1Impl
-  have mapsToIdentity : ∀ r, (∑ w : InfinitePlace K,
+  have argumentInProof_484 : ∀ r, (∑ w : InfinitePlace K,
       if ∃ i, infinitePlaceInProof_42 w i = r then (w.mult : ℝ) * -Real.log (w (L r ⬝ᵥ x)) else 0) +
       ∑ v ∈ T, (if ∃ i, argumentInProof_439 v i = r then -Real.log (v (L r ⬝ᵥ x)) else 0) ≤
       (Module.finrank ℚ K : ℝ) * B := by
@@ -226,7 +226,7 @@ theorem infMatrixLeFinrank {R : ℕ} (L : Fin R → Fin n → K) (T : Finset (Fi
     · rw [← Finset.sum_filter (s := T)]
       exact infinitePlaceLeFinrank_7 h0 (isIntegralInProof_40 (isIntegralInProof_182 r) hxi) hB0
         (fun w => hB r w) (fun w => ∃ i, infinitePlaceInProof_42 w i = r) _
-  have h3 := Finset.sum_le_sum fun r (_ : r ∈ Finset.univ) => mapsToIdentity r
+  have h3 := Finset.sum_le_sum fun r (_ : r ∈ Finset.univ) => argumentInProof_484 r
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at h3
   linarith
 

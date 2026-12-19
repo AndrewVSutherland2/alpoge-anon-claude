@@ -53,7 +53,7 @@ theorem toExtLeMatrix (U : IndepCondition h p ℓ A ρ o) (hρ : 1 ≤ ρ) {γ :
     have t3Impl : 0 ≤ 5 * U.r * √(U.r' + 1) * (U.e + 2 * U.κ) ^ (1 / 4 : ℝ) :=
       mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hr) (Real.sqrt_nonneg _))
         (Real.rpow_nonneg (by linarith) _)
-    have ltOfLeOfNeSubAddCancel : 0 ≤ (U.r + 2 * (ρ + U.θ)) * √(2 * (U.e + U.κ)) :=
+    have argumentInProof_482 : 0 ≤ (U.r + 2 * (ρ + U.θ)) * √(2 * (U.e + U.κ)) :=
       mul_nonneg (by linarith) (Real.sqrt_nonneg _)
     rw [hB]; linarith
   have h9Impl : 0 ≤ 9 * U.θ * (ρ + U.θ + 1) := mul_nonneg (mul_nonneg (by norm_num) hθ.le) (by linarith)

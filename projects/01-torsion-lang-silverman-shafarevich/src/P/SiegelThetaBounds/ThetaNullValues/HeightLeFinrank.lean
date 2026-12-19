@@ -141,13 +141,13 @@ theorem heightLeFinrank_5 : SubIffHscalarCondition := by
   have nW : W ≤ n := Nat.le_ceil W
   have hPowEqCeilLtAddOne_2 : (n : ℝ) ≤ W ^ 2 := by nlinarith [Nat.ceil_lt_add_one (by linarith : 0 ≤ W)]
   have n2Impl : 2 ≤ n := by exact_mod_cast (by linarith : (2 : ℝ) ≤ n)
-  have totalDegreeIffEval : d ≤ n := detLeCard.trans (by exact_mod_cast (by linarith : (Module.finrank ℚ k : ℝ) ≤ n))
+  have argumentInProof_518 : d ≤ n := detLeCard.trans (by exact_mod_cast (by linarith : (Module.finrank ℚ k : ℝ) ≤ n))
   set P := n ^ (A0Impl + 2 + (B + continuousGtFderiv)) with hP
   have instProperSpaceMatrix : n ^ 2 ≤ P := Nat.pow_le_pow_right (by omega) (by omega)
   have argumentInProof_136 : 2 * n ≤ P := by nlinarith
   have AP : 2 * (A0Impl + 1) * (d ^ B * d ^ continuousGtFderiv) ≤ P := by
     rw [hP, pow_add n (A0Impl + 2), ← pow_add d]
-    refine Nat.mul_le_mul ?_ (Nat.pow_le_pow_left totalDegreeIffEval _)
+    refine Nat.mul_le_mul ?_ (Nat.pow_le_pow_left argumentInProof_518 _)
     have := Nat.lt_two_pow_self (n := A0Impl + 1)
     calc 2 * (A0Impl + 1) ≤ 2 ^ (A0Impl + 2) := by rw [pow_succ]; omega
       _ ≤ _ := Nat.pow_le_pow_left n2Impl _

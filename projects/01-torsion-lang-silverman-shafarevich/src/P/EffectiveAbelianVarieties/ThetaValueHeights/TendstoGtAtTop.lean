@@ -68,10 +68,10 @@ theorem tendstoGtAtTop_69 (par : ∀ m n, n ≤ m → f (m + n) + f (m - n) ≤ 
       push_cast at k ⊢
       linarith
   refine ⟨h 1, ?_⟩
-  have isOpenMemTarget : Tendsto (fun j : ℕ => (max (C - f 0) D / 3) / (j : ℝ) ^ 2) atTop (𝓝 0) :=
+  have argumentInProof_479 : Tendsto (fun j : ℕ => (max (C - f 0) D / 3) / (j : ℝ) ^ 2) atTop (𝓝 0) :=
     tendsto_const_nhds.div_atTop ((tendsto_pow_atTop two_ne_zero).comp tendsto_natCast_atTop_atTop)
-  have lo := (tendsto_const_nhds (x := h 1)).sub isOpenMemTarget
-  have hi := (tendsto_const_nhds (x := h 1)).add isOpenMemTarget
+  have lo := (tendsto_const_nhds (x := h 1)).sub argumentInProof_479
+  have hi := (tendsto_const_nhds (x := h 1)).add argumentInProof_479
   rw [sub_zero] at lo
   rw [add_zero] at hi
   have bound (j : ℕ) (hj : 1 ≤ j) : (0 : ℝ) < (j : ℝ) ^ 2 ∧ |f j - (j : ℝ) ^ 2 * h 1| ≤ max (C - f 0) D / 3 :=

@@ -16,7 +16,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 open Classical
 
-section ShiftParameterBounds
+section Auxiliary
 
 def stepCount (β : ℝ) (r : ℕ) : ℕ := ⌈60 * (r : ℝ) / β⌉₊
 
@@ -38,7 +38,7 @@ def RangeSubmoduleCondition (η : ℝ) (k₀ k : ℤ) : Prop := k₀ ≤ k ∧ k
 def expLog_3 (h η : ℝ) (k₀ : ℤ) : Set ℝ :=
   {μ | h * Real.exp (k₀ * η) < μ ∧ μ ≤ h * Real.exp (logInProof_13 η * η)}
 
-end ShiftParameterBounds
+end Auxiliary
 
 section SignTypeValCondition
 

@@ -82,7 +82,7 @@ theorem filterLeLog (hn : 0 < R.n) : ∀ (Z : Fin 2 → IntVariableSeq) z, R.Loc
     (2 * S.κ - 3 / 2 * S.κ₁) * R.n ≤ √(R.n * S.κ) * (2 * √(Real.log 2) + 2 * √(5 * (R.n * S.κ) -
       S.SSImpl (S.valuationLePow_3.ζ 1 (Z 0)) (S.valuationLePow_3.ζ 1 (Z 0 + Z 1)) (S.valuationLePow_3.ζ 1 (Z 1)) ^ 2)) := by
   intro Z z hZImpl _ hz
-  obtain ⟨q, l₁, l₂, E, hE, hq, hi, isOpenMemTarget⟩ := S.filterNeFilterPrimes hZImpl hz
+  obtain ⟨q, l₁, l₂, E, hE, hq, hi, argumentInProof_479⟩ := S.filterNeFilterPrimes hZImpl hz
   set h0 : S.TorCondition := fun p => evalIdentity_7 (K := AlgebraicClosure (ZMod p.2)) p.2 (onePoint_2 _) (isHomogeneousDvdCastRingHom (S.ζ p) (E p))
     (0 : AlgebraicClosure (ZMod p.2))
   set fs : S.TorCondition := fun p => labSigma (S.A.res p.2) (S.lam p.1) (q p.1) (l₁ p.1) (l₂ p.1)
@@ -121,12 +121,12 @@ theorem filterLeLog (hn : 0 < R.n) : ∀ (Z : Fin 2 → IntVariableSeq) z, R.Loc
           _ ≤ _ := by gcongr; exact (le_abs_self _).trans (Real.abs_le_sqrt hP)))
     simpa only [NNReal.coe_natCast] using elimInProof_3
   have kl : Tendsto k R.filterPrimes (𝓝 S.κ) := S.hTendstoGtLam.comp R.tendstoFilterPrimes
-  have existsCastSubmatrix : Tendsto g R.filterPrimes (𝓝 0) := R.tendstoGtFilter_3.comp R.tendstoFilterPrimes
+  have argumentInProof_466 : Tendsto g R.filterPrimes (𝓝 0) := R.tendstoGtFilter_3.comp R.tendstoFilterPrimes
   have sq := (kl.const_mul (R.n : ℝ)).sqrt
   have lhs := ((kl.const_mul 2).sub ((S.hTendstoGtLam_2.comp R.tendstoFilterPrimes).const_mul (3 / 2))).mul_const (R.n : ℝ)
-  have rhs := (sq.mul ((tendsto_const_nhds (x := 2 * √(Real.log 2))).add ((isOpenMemTarget.tendsto_div_nhds_zero.add
+  have rhs := (sq.mul ((tendsto_const_nhds (x := 2 * √(Real.log 2))).add ((argumentInProof_479.tendsto_div_nhds_zero.add
     ((((kl.const_mul (R.n : ℝ)).const_mul 5).sub ((S.tendstoGtEvalIdentity hZImpl hz hE).pow 2)).sqrt)).const_mul 2))).add
-    (((existsCastSubmatrix.mul sq).add existsCastSubmatrix).const_mul 30)
+    (((argumentInProof_466.mul sq).add argumentInProof_466).const_mul 30)
   simpa only [zero_add, zero_mul, add_zero, mul_zero] using le_of_tendsto_of_tendsto lhs rhs ev
 end IndepCondition
 

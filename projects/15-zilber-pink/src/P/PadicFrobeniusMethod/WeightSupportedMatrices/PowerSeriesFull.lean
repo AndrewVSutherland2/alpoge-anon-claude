@@ -69,7 +69,7 @@ theorem pNeNatDegree {ι : Type} {P : Polynomial (MvPolynomial ι ℂ)} {σ : �
     refine PowerSeries.isUnit_iff_constantCoeff.2 (Ne.isUnit ((congrArg σ (powerSeriesIdentity_33 _)).trans_ne ((map_ne_zero σ).2 ?_)))
     rwa [Polynomial.hom_eval₂, c]
 
-theorem selInProof_4 (memConnectedComponentInMem : MatrixLieCondition_2) (baseMvPolynomial : TopMvPolynomialCondition) (evalGt : CharZeroFamCondition_2) (m0 : AdelicGaloisAction.modelInProof_2) : SubmoduleMatrixCondition_9 := by
+theorem selInProof_4 (memConnectedComponentInMem : MatrixLieCondition_2) (baseMvPolynomial : TopMvPolynomialCondition) (argumentInProof_465 : CharZeroFamCondition_2) (m0 : AdelicGaloisAction.modelInProof_2) : SubmoduleMatrixCondition_9 := by
   intro D addSubgroupLam s K N g x y E σ u M S Z w w' selImpl M0 M3Impl h mvPolynomialBound_2 sz mk cl l l' hS
   obtain ⟨ψ, a1, a2, a3, t⟩ := matrixZeroSmul memConnectedComponentInMem D addSubgroupLam s K N g x y E _ w h l
   obtain ⟨ψ', b1Impl, b2Impl, b3Impl, t'⟩ := matrixZeroSmul memConnectedComponentInMem D addSubgroupLam s K N g x y E _ w' h l'
@@ -85,7 +85,7 @@ theorem selInProof_4 (memConnectedComponentInMem : MatrixLieCondition_2) (baseMv
   · exact absurd mvPolynomialInProof (lt_irrefl 0)
   have θ : D.subringInProof_4 M k fun x => addSubgroupLam.θ 3 x g.i := ⟨(subringGt_2 wt _).1, fun γ c => (subringGt_2 wt _).2 γ (subMembershipLePow M3Impl c)⟩
   obtain ⟨A, -, li⟩ := addSubgroupLam.lin M σ y y u M0 M3Impl mk
-  have mapDomainEqDegree : ∀ x x', addSubgroupLam.CoreConditionGeneralPosition σ u M x x' → x ∈ D.X ∧ (∃ c : ℂ, c ≠ 0 ∧ ∀ n, ∀ Q : MvPolynomial _ ℂ, Q.IsHomogeneous n →
+  have argumentInProof_483 : ∀ x x', addSubgroupLam.CoreConditionGeneralPosition σ u M x x' → x ∈ D.X ∧ (∃ c : ℂ, c ≠ 0 ∧ ∀ n, ∀ Q : MvPolynomial _ ℂ, Q.IsHomogeneous n →
       eval (A *ᵥ addSubgroupLam.θ M x') (map σ Q) = c ^ n * σ (eval (addSubgroupLam.θ M x) Q)) ∧ (addSubgroupLam.θ 3 x' g.i ≠ 0 → addSubgroupLam.θ 3 x g.i ≠ 0) ∧
       ∀ j, SiegelModularVarieties.F.totalDegreeEqAeval (addSubgroupLam.θ 3) g.i x' j = σ (SiegelModularVarieties.F.totalDegreeEqAeval (addSubgroupLam.θ 3) g.i x j) := fun x x' ⟨v, m, c⟩ => by
     obtain ⟨q, -, d, n, e⟩ := (addSubgroupLam.ex 3 σ three_pos dvd_rfl sz).2 x x' v m (addSubgroupLam.wf _ _ _ _ m).2.2.1
@@ -99,10 +99,10 @@ theorem selInProof_4 (memConnectedComponentInMem : MatrixLieCondition_2) (baseMv
   have v : ∀ᶠ z in 𝓝 0, w z ∈ D.X ∧ addSubgroupLam.θ 3 (w z) g.i ≠ 0 := (l.2.mono fun _ => And.left).and
     ((analyticOnNhdGtMetric b θ.1 0 z0).continuousAt.eventually_ne (argumentInProof_399 ▸ n :))
   have v' : ∀ᶠ z in 𝓝 0, addSubgroupLam.CoreConditionGeneralPosition σ u M (β (w' z)) (w' z) ∧ addSubgroupLam.θ 3 (β (w' z)) g.i ≠ 0 := (l'.2.and
-    ((analyticOnNhdGtMetric b' θ.1 0 hValueNeZero_52).continuousAt.eventually_ne (hNormIdentity_3 ▸ n :))).mono fun z k => ⟨hβ _ k.1.1, (mapDomainEqDegree _ _ (hβ _ k.1.1)).2.2.1 k.2⟩
+    ((analyticOnNhdGtMetric b' θ.1 0 hValueNeZero_52).continuousAt.eventually_ne (hNormIdentity_3 ▸ n :))).mono fun z k => ⟨hβ _ k.1.1, (argumentInProof_483 _ _ (hβ _ k.1.1)).2.2.1 k.2⟩
   have matrixInProof_43 : addSubgroupLam.CoreConditionGeneralPosition σ u M y (w' 0) := ⟨u, hNormIdentity_3.symm ▸ mk, fun i j => by simp⟩
-  obtain ⟨T', t1, rfl⟩ := (evalGt D M _ _ _ M0 M3Impl B S).2 cl
-  refine mem_of_superset (Metric.ball_mem_nhds 0 e0Impl) fun z m => ⟨_, ⟨(mapDomainEqDegree _ _ (hβ _ (b' z m).1)).1, fun f o => ?_⟩, hβ _ (b' z m).1⟩
+  obtain ⟨T', t1, rfl⟩ := (argumentInProof_465 D M _ _ _ M0 M3Impl B S).2 cl
+  refine mem_of_superset (Metric.ball_mem_nhds 0 e0Impl) fun z m => ⟨_, ⟨(argumentInProof_483 _ _ (hβ _ (b' z m).1)).1, fun f o => ?_⟩, hβ _ (b' z m).1⟩
   obtain ⟨j, P, p, -, rfl⟩ := t1 o
   obtain ⟨n', G, g1, g2⟩ := baseMvPolynomial D addSubgroupLam k M ((e + 1) * j) _ g.i selImpl wt M0 M3Impl
     (mul_comm k _ ▸ subringGtPow ((full j _).2 ⟨P, p, fun _ _ => rfl⟩) k) y (matrixInProof_248 h).1 n
@@ -117,7 +117,7 @@ theorem selInProof_4 (memConnectedComponentInMem : MatrixLieCondition_2) (baseMv
     obtain ⟨R, r1, r2⟩ := (g2 i).2
     have val : ∀ x x', addSubgroupLam.CoreConditionGeneralPosition σ u M x x' → addSubgroupLam.θ 3 x g.i ≠ 0 → eval (A *ᵥ addSubgroupLam.θ M x') (map σ Q₀) ≠ 0 ∧
         eval (A *ᵥ addSubgroupLam.θ M x') (map σ Q) / eval (A *ᵥ addSubgroupLam.θ M x') (map σ Q₀) = σ (G i x / addSubgroupLam.θ 3 x g.i ^ m') := fun x x' a n => by
-      obtain ⟨q, ⟨c, c0, d⟩, -⟩ := mapDomainEqDegree x x' a
+      obtain ⟨q, ⟨c, c0, d⟩, -⟩ := argumentInProof_483 x x' a
       rw [d _ _ q1Impl, d _ _ q3Impl, ← q2Impl x q, ← q4Impl x q, mul_div_mul_left _ _ (pow_ne_zero _ c0), ← map_div₀,
         mul_div_mul_right _ _ (pow_ne_zero _ n)]
       exact ⟨by simp [c0, n], rfl⟩
@@ -127,16 +127,16 @@ theorem selInProof_4 (memConnectedComponentInMem : MatrixLieCondition_2) (baseMv
     refine ⟨⟨_, ha⟩, ⟨_, ha'⟩, fun _ => rfl, ?_, pNeNatDegree (P := R) (r := fun j => ⟨_, (t j).1⟩) (r' := fun j => ⟨_, (t' j).1⟩)
       (fun j => (sIdentity_42 (t' j)).trans (congrArg (PowerSeries.map (σ : ℂ →+* ℂ)) (sIdentity_42 (t j)).symm)) ?_ ?_ ?_ ?_⟩
     exacts [v'.mono fun z k => (val _ _ k.1 k.2).2, v.mono fun z k => r1 _ k.1 k.2, v'.mono fun z k =>
-      ⟨_, _, (mapDomainEqDegree _ _ k.1).2.2.2, (val _ _ k.1 k.2).2, r1 _ (mapDomainEqDegree _ _ k.1).1 k.2⟩, by subst argumentInProof_399; exact (val _ _ matrixInProof_43 n).2, by subst argumentInProof_399; exact r2]
+      ⟨_, _, (argumentInProof_483 _ _ k.1).2.2.2, (val _ _ k.1 k.2).2, r1 _ (argumentInProof_483 _ _ k.1).1 k.2⟩, by subst argumentInProof_399; exact (val _ _ matrixInProof_43 n).2, by subst argumentInProof_399; exact r2]
   choose a a' k1Impl k2Impl k3 using key
   have := redDataEq.1 ((k3 true).symm.trans ((congrArg _ (redDataEq.2 (hS.mono fun z c => by
     rw [k1Impl, k1Impl, sub_eq_zero.1 ((g1 _ c.1).symm.trans (by rw [c.2 _ o, zero_pow wt.1.ne', zero_mul]))]))).trans (k3 false)))
-  obtain ⟨c, c0, d⟩ := (mapDomainEqDegree _ _ (hβ _ (b' z m).1)).2.1
+  obtain ⟨c, c0, d⟩ := (argumentInProof_483 _ _ (hβ _ (b' z m).1)).2.1
   refine (map_eq_zero σ).1 ((mul_eq_zero.1 ((d _ _ p).symm.trans
     ((analyticAtGtPolynomial (MvPolynomial.map (σ : ℂ →+* ℂ) P)).eqOn_zero_of_preconnected_of_eventuallyEq_zero
     (convex_ball _ _).isPreconnected hValueNeZero_52 ?_ m))).resolve_left (pow_ne_zero _ c0))
   filter_upwards [this, k2Impl true, k2Impl false, v'] with z e1 e2 e3Impl ⟨e4, e5⟩
-  obtain ⟨q, ⟨c, -, d⟩, -⟩ := mapDomainEqDegree _ _ e4
+  obtain ⟨q, ⟨c, -, d⟩, -⟩ := argumentInProof_483 _ _ e4
   rw [e2, e3Impl, σ.injective.eq_iff, div_left_inj' (pow_ne_zero _ e5), ← sub_eq_zero, ← g1 _ q] at e1
   rw [d _ _ p, pow_eq_zero_iff wt.1.ne' |>.1 ((mul_eq_zero.1 e1).resolve_right (pow_ne_zero _ e5)), map_zero, mul_zero]; rfl
 

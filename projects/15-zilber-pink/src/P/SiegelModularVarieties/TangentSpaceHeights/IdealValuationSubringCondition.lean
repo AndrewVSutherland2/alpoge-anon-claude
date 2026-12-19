@@ -49,11 +49,11 @@ def AnalyticAtInjectiveCondition_2 (N : ℕ) (x : ι → k) (c : Finset ι) : Pr
 variable [NumberField k]
 def mvPowerSeriesDvdDiagonal (x : ι → k) (c : Finset ι) : ℝ := ∑ i ∈ c, decreasingByInProof (x i)
 def FinrankAbsoluteValueCondition (N : ℕ) (x : ι → k) (c : Finset ι) (supportLeLog : ValuationSubring ℂ → Prop) (Y : ℝ) : Prop :=
-  ∀ (ν τ : Type) [Fintype ν] [Fintype τ] (ρ a n : ℕ) (m : ν → ι) (d : Fin ρ → ι → k) (logLeNatAbs : ν → Bool) (t : τ → k) (y y' : k),
+  ∀ (ν τ : Type) [Fintype ν] [Fintype τ] (ρ a n : ℕ) (m : ν → ι) (d : Fin ρ → ι → k) (argumentInProof_481 : ν → Bool) (t : τ → k) (y y' : k),
     0 < a → ρ = Module.finrank k (submoduleInProof_47 N x c) → (∀ i, d i ∈ submoduleInProof_47 N x c) → y' ≠ 0 →
-    (∀ v : AbsoluteValue k ℝ, ∃ Q : Set ν, (∀ j ∈ Q, logLeNatAbs j = true → x (m j) ≠ 0 ∧ ∀ O : ValuationSubring ℂ,
+    (∀ v : AbsoluteValue k ℝ, ∃ Q : Set ν, (∀ j ∈ Q, argumentInProof_481 j = true → x (m j) ≠ 0 ∧ ∀ O : ValuationSubring ℂ,
         (∀ p : k, (p : ℂ) ∈ O ↔ v p ≤ 1) → ¬ supportLeLog O → v (x (m j)) = 1) ∧ ∀ E R, submoduleInProof_103 v E → (∀ z, v (t z) ≤ E) → 0 ≤ R →
-        IntermediateFieldBaseSubmoduleSum v (castHomEqIffEq logLeNatAbs (x ∘ m) fun i j => d i (m j)) (maxAbsoluteValue v logLeNatAbs (x ∘ m)) Q R → v y ≤ E ^ n * R ^ a ∧ v y' ≤ E ^ n * R ^ a) →
+        IntermediateFieldBaseSubmoduleSum v (castHomEqIffEq argumentInProof_481 (x ∘ m) fun i j => d i (m j)) (maxAbsoluteValue v argumentInProof_481 (x ∘ m)) Q R → v y ≤ E ^ n * R ^ a ∧ v y' ≤ E ^ n * R ^ a) →
       decreasingByInProof (y / y') ≤ a * Y + n * (ht t + 1)
 structure TwoFamGenSymData (N : ℕ) (x : ι → k) (c : Finset ι) (supportLeLog : ValuationSubring ℂ → Prop) (Y : ℝ) : Prop where
   contDiffAtInProof_2 : AnalyticAtInjectiveCondition_2 N x c

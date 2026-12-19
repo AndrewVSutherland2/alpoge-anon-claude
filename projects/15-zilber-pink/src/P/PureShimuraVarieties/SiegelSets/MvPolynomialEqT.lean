@@ -52,13 +52,13 @@ theorem memPtsDistinct (M0 : 0 < M) (𝒰 : Ultrafilter I) (n : ∀ᶠ i in (�
       Tendsto (fun i => arithmeticAction (g i) (z i)) 𝒰 (𝓝[D.X] y) ∧ θ y c₀ ≠ 0 ∧ totalDegreeEqAeval θ c₀ y = u := by
   obtain ⟨C, hC⟩ := ((eventually_all_finset T).2 fun k a => (tendsto_id.atTop_mul_const
     (norm_pos_iff.2 (Finset.prod_ne_zero_iff.1 u0 k a))).eventually_gt_atTop ‖u‖).exists
-  obtain ⟨𝒞, fin, evalEqFderiv, low⟩ := h.low
+  obtain ⟨𝒞, fin, argumentInProof_463, low⟩ := h.low
   choose! b hb using fun a ha => (low a ha).elim fun Θ x => MonodromyFramework.evalLeK (θ := θ) c M0 hT subset_rfl C x.1 x.2
   obtain ⟨b₀, b1Impl⟩ := (fin.image b).bddAbove
   have k : ∀ᶠ i in (𝒰 : Filter I), ∃ γ, γ ∈ D.subMembership M ∧ arithmeticAction γ (z i) ∈ closedBall 0 b₀ ∩ D.X := by
     filter_upwards [n, (eventually_all_finset T).2 fun k a => r.norm.eventually_lt
       ((tendsto_pi_nhds.1 r k).norm.const_mul C) (hC k a)] with i a e
-    obtain ⟨γ, g, s, s1, s2⟩ := evalEqFderiv _ a.1
+    obtain ⟨γ, g, s, s1, s2⟩ := argumentInProof_463 _ a.1
     have p : IdealIndRenameBindData (totalDegreeEqAeval θ c₀ (z i)) (θ (z i)) := ⟨_, a.2, funext fun b => (mul_div_cancel₀ _ a.2).symm⟩
     exact ⟨γ, g, mem_closedBall_zero_iff.2 ((hb s s1 _ s2 fun k w => (MonodromyFramework.normIff_9 (arithmeticActionInProof_2 h g a.1)).2
       ((MonodromyFramework.normIff_9 p).2 (e k w).le)).trans (b1Impl ⟨s, s1, rfl⟩)), addSubgroupMembership g a.1⟩

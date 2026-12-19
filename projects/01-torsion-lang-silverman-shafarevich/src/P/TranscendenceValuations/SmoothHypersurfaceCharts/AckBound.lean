@@ -71,8 +71,8 @@ theorem aevalEqZero_4 {a : L} (h : a ∈ E⟮r⟯) : ∃ c : ℕ → E, a = ∑ 
   exact this.not_gt c
 
 theorem mvPolynomialIffMatrix (ξ : Derivation k L L) (h : ∀ a : E, ξ (algebraMap E L a) ∈ E⟮r⟯ ∧ (v (algebraMap E L a) ≤ 1 → v (ξ (algebraMap E L a)) ≤ 1))
-    (hr : ξ r ∈ E⟮r⟯) (hr' : v (ξ r) ≤ 1) {a : L} (measureInProof_2 : a ∈ E⟮r⟯) : ξ a ∈ E⟮r⟯ ∧ (v a ≤ 1 → v (ξ a) ≤ 1) := by
-  obtain ⟨c, rfl, hc⟩ := aevalEqZero_4 sumLeMul m0 e tendstoGtAtTop r1 un measureInProof_2
+    (hr : ξ r ∈ E⟮r⟯) (hr' : v (ξ r) ≤ 1) {a : L} (argumentInProof_487 : a ∈ E⟮r⟯) : ξ a ∈ E⟮r⟯ ∧ (v a ≤ 1 → v (ξ a) ≤ 1) := by
+  obtain ⟨c, rfl, hc⟩ := aevalEqZero_4 sumLeMul m0 e tendstoGtAtTop r1 un argumentInProof_487
   have matrixInProof_6 := mem_adjoin_simple_self E r
   have w : ∀ j : ℕ, v (r ^ j) ≤ 1 := fun j => (map_pow v r j).trans_le (pow_le_one₀ (v.nonneg r) r1.le)
   have p : ∀ j : ℕ, ξ (r ^ j) ∈ E⟮r⟯ ∧ v (ξ (r ^ j)) ≤ 1 := fun j => by

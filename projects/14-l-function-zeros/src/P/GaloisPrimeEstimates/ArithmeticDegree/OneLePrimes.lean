@@ -257,21 +257,21 @@ theorem oneLePrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
     (fun α => le_of_eq_of_le (hAnalyticOnNhdEqIsOpenBall α).symm (mul_le_mul_of_nonneg_right (hbdImpl α).2.1 ha0.le))
   have hMulEqExp : ∀ α, r α * a = P.g.β * Real.exp ((tA α : ℝ) * P.g.η) := hAnalyticOnNhdEqIsOpenBall
   simp only [← hMulEqExp, Fintype.card_fin] at hI
-  let subgroupEquiv : Nat.Primes → ℝ := fun Q => ∑ α, ((P.g.leRfl (iA α) (tA α)).mvPolynomialInProof_4 (r α * a) (s α Q) (Q : ℕ) +
+  let argumentInProof_505 : Nat.Primes → ℝ := fun Q => ∑ α, ((P.g.leRfl (iA α) (tA α)).mvPolynomialInProof_4 (r α * a) (s α Q) (Q : ℕ) +
     ((finiteTypeEqSpec α).cardBoundLeRfl (iA α)).mvPolynomialInProof_4 (P.g.β * Real.exp (iA α * P.g.η)) (s α Q) (Q : ℕ) -
     s α Q * Real.log (Q : ℕ))
   let HH : Nat.Primes → ℝ := fun Q => ∑ α, (3 * P.g.β / T + 10 ^ 4 * w.algebraMapInProof ^ 2 * ((m : ℝ) ^ 2)⁻¹ *
     (2 * m * a / ((Q : ℕ) : ℝ)) * Real.sqrt ((Fintype.card w.D : ℝ) * (m * ℓ ^ 2)) + 3 * P.g.η * s α Q +
     subalgebraMatrixOfReal * P.sc.n * Real.log (P.g.β * T) * (P.g.β * Real.exp (iA α * P.g.η)) / (Q : ℕ))
-  have hI' : ∑ Q ∈ S, frobeniusWeight L σ (Q : ℕ) * Real.log (Q : ℕ) * subgroupEquiv Q ≤
+  have hI' : ∑ Q ∈ S, frobeniusWeight L σ (Q : ℕ) * Real.log (Q : ℕ) * argumentInProof_505 Q ≤
       (∑ α, r α * a * Real.log (↑(algebraMapIffMul (finiteTypeEqSpec α).n) + 1) + k * a * ℓ ^ c) + k * m * M * ℓ ^ c -
         (1 - P.g.η) * Real.log ((∏ Q ∈ P.Qs, (Q : ℕ) : ℕ) : ℝ) * ∑ α, (r α * a - P.g.β * Real.exp (iA α * P.g.η)) +
         ∑ Q ∈ S, frobeniusWeight L σ (Q : ℕ) * Real.log (Q : ℕ) * HH Q +
         k * (10 ^ 4 * w.algebraMapInProof ^ 2 * ((m : ℝ) ^ 2)⁻¹ * (2 * a) * Real.sqrt ((Fintype.card w.D : ℝ) * (m * ℓ ^ 2)) *
           Real.log ((∏ Q ∈ P.Qs, (Q : ℕ) : ℕ) : ℝ) + 2 * a + 10 * P.g.β) := by
-    have e1 := sumEqLog w σ S subgroupEquiv
+    have e1 := sumEqLog w σ S argumentInProof_505
     have e2 := sumEqLog w σ S HH
-    calc _ = ∑ p ∈ hbasisInrConst σ S, w.logCard p * subgroupEquiv p.1.P := e1.symm
+    calc _ = ∑ p ∈ hbasisInrConst σ S, w.logCard p * argumentInProof_505 p.1.P := e1.symm
       _ ≤ (∑ α, r α * a * Real.log (↑(algebraMapIffMul (finiteTypeEqSpec α).n) + 1) + k * a * ℓ ^ c) + k * m * M * ℓ ^ c -
           (1 - P.g.η) * Real.log ((∏ Q ∈ P.Qs, (Q : ℕ) : ℕ) : ℝ) *
             ∑ α, (r α * a - P.g.β * Real.exp (iA α * P.g.η)) +
@@ -289,7 +289,7 @@ theorem oneLePrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
   have hValueNonneg_22 : 0 ≤ infinitePlaceInProof := le_trans (div_nonneg hm0.le hContinuousEqContinuousConst) hMulEqFieldSimp_2
   have hPowerSeriesIdentity_7 : infinitePlaceInProof * j₀ / wd ≤ 1 := infinitePlaceLeOne hc hm2Impl (by positivity) hMulEqBy_5
   have hg1 : ∀ Q ∈ S, (∑ α, r α) * infinitePlaceInProof * a * (Real.log (Q : ℕ) * submoduleZMod_8 Q) - Real.log (Q : ℕ) * symSigma Q ≤
-      Real.log (Q : ℕ) * subgroupEquiv Q := by
+      Real.log (Q : ℕ) * argumentInProof_505 Q := by
     intro Q hQ
     have hPowEqPowBound_6 : 8 * (c : ℝ) * m ≤ ((Q : ℕ) : ℝ) := by
       have := (hSmem Q hQ).1; nlinarith only [this, hc1, hm0]
@@ -318,7 +318,7 @@ theorem oneLePrimes (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : 
     fun Q => valueNonneg_112 σ _
   have hSEqRange : (∑ α, r α) * infinitePlaceInProof * a * ∑ Q ∈ S, frobeniusWeight L σ (Q : ℕ) * Real.log (Q : ℕ) * submoduleZMod_8 Q -
       ∑ Q ∈ S, frobeniusWeight L σ (Q : ℕ) * Real.log (Q : ℕ) * symSigma Q ≤
-      ∑ Q ∈ S, frobeniusWeight L σ (Q : ℕ) * Real.log (Q : ℕ) * subgroupEquiv Q := by
+      ∑ Q ∈ S, frobeniusWeight L σ (Q : ℕ) * Real.log (Q : ℕ) * argumentInProof_505 Q := by
     rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
     refine Finset.sum_le_sum fun Q hQ => ?_
     have h := mul_le_mul_of_nonneg_left (hg1 Q hQ) (hsh Q).1

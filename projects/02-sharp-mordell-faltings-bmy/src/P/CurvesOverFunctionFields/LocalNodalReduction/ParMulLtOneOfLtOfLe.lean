@@ -59,7 +59,7 @@ theorem topInProof_32 : GroundAvoidsCentersCondition_6 := by
       (∀ x, M.Over x β → x.oneLeFinrank 0 f ∧ b.1 (x.val f - algebraMap L Ω l) < 1) → T f l := fun f l h1 h2 h3 =>
     ⟨⟨h1, by simpa using hC.addValuationWithTop _ _ _ 0 _ _ (β.2.leTransInProof zero_le_one h2) (β.2.algebraMapInProof_4 hC.ratFunc l),
       β.2.aevalEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2 h2⟩, h3⟩
-  have coeffEqSupport : ∀ e, b.1 e ≤ 1 → ∃ l, T (algebraMap Ω F e) l := fun e he => by
+  have argumentInProof_455 : ∀ e, b.1 e ≤ 1 → ∃ l, T (algebraMap Ω F e) l := fun e he => by
     obtain ⟨l, hl⟩ := (G.spanRange_3.mean L Ω t hB).residue b e he
     exact ⟨l, mk _ l ((hV.ext _ e).le.trans he) (.inl (sub_eq_zero.mpr (hV.redEqAlgebraMap (b.algebraMapLeOne_2 l) hl)))
       fun x _ => ⟨x.algebraMapInProof_4 hC.ratFunc e, by rwa [x.algebraMapEqC hC.unfoldVAdd hC.addValuationWithTop hC.ratFunc hC.ratFunc_2]⟩⟩
@@ -67,10 +67,10 @@ theorem topInProof_32 : GroundAvoidsCentersCondition_6 := by
     { carrier := {f | ∃ l, T f l}
       mul_mem' := fun ⟨_, h⟩ ⟨_, h'⟩ => ⟨_, mul h h'⟩
       add_mem' := fun ⟨_, h⟩ ⟨_, h'⟩ => ⟨_, add h h'⟩
-      one_mem' := by simpa using coeffEqSupport 1 (by simp)
-      zero_mem' := by simpa using coeffEqSupport 0 (by simp)
+      one_mem' := by simpa using argumentInProof_455 1 (by simp)
+      zero_mem' := by simpa using argumentInProof_455 0 (by simp)
       neg_mem' := fun ⟨_, h⟩ => by
-        obtain ⟨_, h'⟩ := coeffEqSupport (-1) (by simp)
+        obtain ⟨_, h'⟩ := argumentInProof_455 (-1) (by simp)
         exact ⟨_, by simpa using mul h' h⟩ }
   have hx : M.par β ∈ A := ⟨0, mk _ 0 x1.le (.inr (by simp [(hM.par β).2.1])) fun x hx =>
     ⟨(hM.par β).1.1 x hx, by simpa using (coeffEqConstantCoeff_2 x hx).1.1⟩⟩
@@ -84,8 +84,8 @@ theorem topInProof_32 : GroundAvoidsCentersCondition_6 := by
     exact ⟨0, mk _ 0 h.le (.inl (by simpa using (hV.polynomialIdentityEqZero _ _ h.le).mpr h)) fun x hx =>
       ⟨(hM.par _).1.1 x (M.overIff.mpr hx), by simpa using (hTopInProof_53 x (M.overIff.mpr hx)).1.1⟩⟩
   obtain ⟨n, e, c, c', u, he, hc, hu, rfl⟩ := lamInProof_78 L Ω F t hB X b S M hM β a ha
-  obtain ⟨p, hp, q, hq, h⟩ := rangeEqPar hC hM β n hc A hx hy coeffEqSupport
-  obtain ⟨_, ⟨-, h1, rfl⟩, h2⟩ := A.mul_mem (A.add_mem (coeffEqSupport e he) (A.add_mem (A.mul_mem hx hp) (A.mul_mem hy hq)))
+  obtain ⟨p, hp, q, hq, h⟩ := rangeEqPar hC hM β n hc A hx hy argumentInProof_455
+  obtain ⟨_, ⟨-, h1, rfl⟩, h2⟩ := A.mul_mem (A.add_mem (argumentInProof_455 e he) (A.add_mem (A.mul_mem hx hp) (A.mul_mem hy hq)))
     ⟨1, mk u 1 hu.genMembership_2.2.1 (by simpa using (hu.2 β (.inl rfl)).2) fun x hx =>
       ⟨hu.genMembership_2.1 x hx, by simpa using (hu.1 x hx).2⟩⟩
   rw [h, ← Algebra.algebraMap_eq_smul_one]

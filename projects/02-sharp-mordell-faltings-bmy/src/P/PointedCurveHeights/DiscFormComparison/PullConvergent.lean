@@ -208,9 +208,9 @@ private lemma normLePow_14 {c : ℂ} {m : ℕ} (hm : 0 < m)
   linarith
 
 theorem pullConvergent_2 : AvoidsCentersCondition_7 := by
-  intro pull convergent baseChangeInProof meanInProof clear F E _ _ _ g n m A pts σ ι μ η hg hm hOrderDistinct hdisc fMembership hENNRealGt
+  intro pull convergent baseChangeInProof meanInProof clear F E _ _ _ g n m A argumentInProof_498 σ ι μ η hg hm hOrderDistinct hdisc fMembership hENNRealGt
   have hvImpl : ∀ x, (InfinitePlace.mk σ).1 x = ‖σ x‖ := fun x => InfinitePlace.apply σ x
-  obtain ⟨hModularFormIdentity, y, c, N, hHclearHdisc, hyWImpl, hc, hclear⟩ := clear F E g n m A pts (InfinitePlace.mk σ).1 ι μ η hdisc fMembership
+  obtain ⟨hModularFormIdentity, y, c, N, hHclearHdisc, hyWImpl, hc, hclear⟩ := clear F E g n m A argumentInProof_498 (InfinitePlace.mk σ).1 ι μ η hdisc fMembership
   obtain ⟨Ψ, J, y₀, z₀, hΨ, hchain, hvalImpl, pairInProof_27⟩ := pull F E g A (InfinitePlace.mk σ).1 ι μ hg hOrderDistinct hModularFormIdentity
   obtain ⟨B, ev, hNormLeOne, hMulDistinct_3, hB⟩ := convergent
   obtain ⟨φ, a, b, hb, hrel, hENNRealGt⟩ := hENNRealGt

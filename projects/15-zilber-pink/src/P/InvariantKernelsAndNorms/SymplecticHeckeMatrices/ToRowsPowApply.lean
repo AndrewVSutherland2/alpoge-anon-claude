@@ -150,17 +150,17 @@ theorem arithmeticActionIdentity_73 (bp : SubmoduleSubmoduleSubringCondition) (p
   obtain ⟨δ, d1, d2, d3⟩ := hS _ (inv_mem g1)
   exact ⟨_, Set.mem_biUnion ⟨d1, d2⟩ ⟨x, g2, rfl⟩, _, inv_mem d3, by rw [← AutomorphicForms.P.arithmeticActionIdentity, _root_.mul_inv_rev, inv_inv, inv_mul_cancel_right]⟩
 
-variable {𝒯 : _} (L' : SiegelModularVarieties.MatrixZModCondition g (M * N) 𝒯) (n0 : 0 < N) (submoduleInProof_8 : ArithmeticActionDenCondition g M b)
-include L' n0 submoduleInProof_8
+variable {𝒯 : _} (L' : SiegelModularVarieties.MatrixZModCondition g (M * N) 𝒯) (n0 : 0 < N) (argumentInProof_510 : ArithmeticActionDenCondition g M b)
+include L' n0 argumentInProof_510
 theorem spanBoundArithmeticAction (a : γ ∈ D.subMembership 3) {δ : SiegelModularVarieties.submoduleAddSubmonoid g} (s : ∀ σ ∈ pNeEval g, IdealIndRenameBindData (spanBound (M * N) σ) (spanBound (M * N) (SiegelModularVarieties.arithmeticActionImpl δ.1 σ))) (c : SiegelModularVarieties.CoreCondition 3 δ.1 1)
     (e : ∀ y ∈ subgroupRingAut D (matrixInProof_6 1), τ (arithmeticAction γ y) = SiegelModularVarieties.arithmeticActionImpl δ.1 (τ y)) : SubgroupEquivSubmoduleCondition D p b τ 𝒥 (M * N) γ := fun y m => by
-  have totalDegreeIffEval : ∀ σ (t : ℂ), spanBound (M * N) (SiegelModularVarieties.arithmeticActionImpl δ.1 σ) = t • spanBound (M * N) σ → spanBound M (SiegelModularVarieties.arithmeticActionImpl δ.1 σ) = (t : ℂ) • spanBound M σ := fun σ t e =>
+  have argumentInProof_518 : ∀ σ (t : ℂ), spanBound (M * N) (SiegelModularVarieties.arithmeticActionImpl δ.1 σ) = t • spanBound (M * N) σ → spanBound M (SiegelModularVarieties.arithmeticActionImpl δ.1 σ) = (t : ℂ) • spanBound M σ := fun σ t e =>
     funext fun i => by simpa only [Pi.smul_apply, spanBoundIdentity_5] using congrFun e (up n0 i)
   refine (s _ (singleInProof_4 h m)).imp fun t v => ⟨v.1, e y (aIdentity_5 m) ▸ v.2, ?_⟩
-  rw [submoduleInProof_8 δ t _ (singleInProof_4 h m) (Subgroup.subset_closure fun σ o => (s σ o).imp fun t => And.imp_right (totalDegreeIffEval σ t)) (totalDegreeIffEval _ t v.2)]
+  rw [argumentInProof_510 δ t _ (singleInProof_4 h m) (Subgroup.subset_closure fun σ o => (s σ o).imp fun t => And.imp_right (argumentInProof_518 σ t)) (argumentInProof_518 _ t v.2)]
   exact polynomialMvPolynomial.eqv γ a δ c (by simp) e y (aIdentity_5 m)
 
-theorem minpolySeparable (L : Γ ≤ D.subMembership 3) (totalDegreeIffEval : d * 3 ∣ N) (sp : SubmoduleLiftCondition D 1 τ (fun _ => Γ) D.X d) (m : x ∈ D.X) (m' : y ∈ D.X)
+theorem minpolySeparable (L : Γ ≤ D.subMembership 3) (argumentInProof_518 : d * 3 ∣ N) (sp : SubmoduleLiftCondition D 1 τ (fun _ => Γ) D.X d) (m : x ∈ D.X) (m' : y ∈ D.X)
     (e : IdealIndRenameBindData (spanBound (M * N) (τ x)) (spanBound (M * N) (τ y))) : ∃ γ ∈ Γ, arithmeticAction γ x = y ∧ SubgroupEquivSubmoduleCondition D p b τ 𝒥 (M * N) γ := by
   obtain ⟨-, -, _, _, _, -, -, -, -, -, boundedDegreePolynomial⟩ := id L'
   obtain ⟨δ, d1, d2⟩ := boundedDegreePolynomial.sep _ (singleInProof_4 h m) _ (singleInProof_4 h m') e
@@ -172,12 +172,12 @@ theorem minpolySeparable (L : Γ ≤ D.subMembership 3) (totalDegreeIffEval : d 
     obtain ⟨l1, l2Impl, expLeNorm, logLeMul⟩ := zmultiplesInProof g
     rw [l1, l1, ← (expLeNorm (SiegelModularVarieties.castToBlocks (SiegelModularVarieties.derivationInProof δ.1) σ)).2, ← ((logLeMul _ (l2Impl δ).1).2 σ o).2.2 _ (SymplecticGroup.neg_mem (one_mem _)), neg_one_mul]
     exact congrArg (SiegelModularVarieties.castToBlocks · σ) (Matrix.ext fun _ _ => Int.cast_neg _)
-  have c' : SiegelModularVarieties.CoreCondition (d * 3) δ'.1 1 := fun i j => (Int.natCast_dvd_natCast.2 ((totalDegreeIffEval.mul_left M).mul_left 2)).trans (c i j)
+  have c' : SiegelModularVarieties.CoreCondition (d * 3) δ'.1 1 := fun i j => (Int.natCast_dvd_natCast.2 ((argumentInProof_518.mul_left M).mul_left 2)).trans (c i j)
   obtain ⟨γ, g1, -, -, g2, continuousLinearMapInProof⟩ := sp.2 3 three_pos dvd_rfl x m y m' δ' c' (d2.trans (a _ (singleInProof_4 h m)).symm)
-  exact ⟨γ, g1, g2, spanBoundArithmeticAction h polynomialMvPolynomial L' n0 submoduleInProof_8 (L g1) (fun σ o => a σ o ▸ ((SiegelModularVarieties.submoduleMatrix_24 g _ 𝒯 L').1 δ).1 d1 σ o)
+  exact ⟨γ, g1, g2, spanBoundArithmeticAction h polynomialMvPolynomial L' n0 argumentInProof_510 (L g1) (fun σ o => a σ o ▸ ((SiegelModularVarieties.submoduleMatrix_24 g _ 𝒯 L').1 δ).1 d1 σ o)
     (fun i j => (Int.natCast_dvd_natCast.2 (Dvd.intro_left d rfl)).trans (c' i j)) continuousLinearMapInProof⟩
 
-omit h polynomialMvPolynomial L' n0 submoduleInProof_8
+omit h polynomialMvPolynomial L' n0 argumentInProof_510
 theorem existsDetMatrixNeIff {κ : Type} {z : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} (detMatrix : LieCardCondition) (s : IsStarProjectionCondition D) (ir : D.MvPolynomialEvalCondition_6 D.X) (L : MatrixZModCondition D Γ Y) (b0Impl : 0 < b) (p0 : 0 < p)
     (hz : ∀ i, D.OpensDifferentiableAtToMulData (z · i)) (nz : z D.y₀ ≠ 0) (elimBound_2 : ∀ y ∈ D.X, 𝒥 y ≠ 0) (starIdentity_2 : ∀ j (P : MvPolynomial κ ℂ), P.IsHomogeneous (b * j) →
       mvPowerSeries_2 D Γ 1 (p * j) fun y => 𝒥 y ^ j * eval (z y) P) : ∃ Δ, TotalDegreeTopCondition D.X 1 z (existsFderivContDiff D) Δ := by

@@ -85,16 +85,16 @@ theorem distLeCard_36 (e : ℕ) {f g : (ZMod p)[X]} (powMemO : IsMaxOrderIndexSe
   have scale : ∀ x : OnePoint K → OneCoordFiltration M, (p : ℝ≥0) ^ e • frobeniusLimit p (C.map (onePointEmbedding p)) x (onePointEmbedding p s) =
       frobeniusLimit p (C.map (onePointEmbedding p)) (fun v => (p : ℝ≥0) ^ e • x v) (onePointEmbedding p s) := fun x => by
     rw [← powIdentity_16, (inftyMapPow p e s).1]
-  have isOpenMemTarget : ∀ v ∈ C, dist ((p : ℝ≥0) ^ e • y (onePointEmbedding p v)) (z (onePointEmbedding p v)) ≤ 1 + √M.mass := fun v hvImpl =>
+  have argumentInProof_479 : ∀ v ∈ C, dist ((p : ℝ≥0) ^ e • y (onePointEmbedding p v)) (z (onePointEmbedding p v)) ≤ 1 + √M.mass := fun v hvImpl =>
     hz ▸ hR _ (Finset.mem_map_of_mem _ hvImpl)
   have h₁ := distBound_8 p (C.map (onePointEmbedding p)) (fun v => (p : ℝ≥0) ^ e • (w v • S.isWeightedHomogeneousIffFilter v ⊞₂ y v))
     (fun v => (a v : ℝ≥0) • S.isWeightedHomogeneousIffFilter v ⊞₂ z v) (onePointEmbedding p s)
   have h₂ := distBound_8 p (C.map (onePointEmbedding p)) (fun v => (p : ℝ≥0) ^ e • y v) z (onePointEmbedding p s)
   rw [Finset.sum_map] at h₁ h₂
-  replace h₂ := h₂.trans (Finset.sum_le_card_nsmul C _ _ isOpenMemTarget)
+  replace h₂ := h₂.trans (Finset.sum_le_card_nsmul C _ _ argumentInProof_479)
   replace h₁ := h₁.trans (Finset.sum_le_card_nsmul C _ (2 * radius S.toSubalgebraEndIdemSupportIdentityData_2.valuationInProof_2 + (1 + √M.mass)) fun v hvImpl => by
     rw [boxIdentity, ← mul_smul, hw v hvImpl, ha]
-    refine (distBound _ _ _ _).trans (add_le_add ?_ (isOpenMemTarget v hvImpl))
+    refine (distBound _ _ _ _).trans (add_le_add ?_ (argumentInProof_479 v hvImpl))
     rw [dist_smul_smul_eq_abs_sub_mul, ← radius, valuationIdentity_52]
     exact mul_le_mul_of_nonneg_right (nNRealCoeLeCoe p ω e v) (valueNonneg _))
   rw [exact, nsmul_eq_mul] at h₁

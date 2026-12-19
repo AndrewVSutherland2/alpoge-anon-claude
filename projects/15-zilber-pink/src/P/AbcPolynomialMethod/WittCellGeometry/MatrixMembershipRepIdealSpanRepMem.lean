@@ -76,19 +76,19 @@ theorem repIdentity_15 (hA : ∀ d, A.subInProof_34 (w.ringHomEqSupport s d) ≤
   let D := Finset.image₂ (repMem (p := p) (j := j) (s := s)) Finset.univ w.G.π.support
   have hSupportIdentity_12 I h (hh : h ∈ w.G.π.support) : repMem I h ∈ D :=
     Finset.mem_image₂_of_mem (Finset.mem_univ I) hh
-  have leftInvSourceEq d y I : Z.rep ((g d).1 y) I = (w.G.degreeOfEqMinpoly {h | repMem I h = d}).1 (Z.rep y I) := by
+  have argumentInProof_480 d y I : Z.rep ((g d).1 y) I = (w.G.degreeOfEqMinpoly {h | repMem I h = d}).1 (Z.rep y I) := by
     rw [hg, linearMapProj_apply_eq_repMem]
   have mul d d' y I : Z.rep ((g d * g d').1 y) I =
       (w.G.degreeOfEqMinpoly ({h | repMem I h = d} ∩ {h | repMem I h = d'})).1 (Z.rep y I) := by
     show Z.rep ((g d).1 ((g d').1 y)) I = _
-    rw [leftInvSourceEq, leftInvSourceEq, interIdentity_4]
+    rw [argumentInProof_480, argumentInProof_480, interIdentity_4]
   have off d (hd : d ∉ D) : g d = 0 := Z.gIdentity_11 fun y => funext fun I => by
-    rw [leftInvSourceEq, valueEqZero_213 (s := {h | repMem I h = d}) _ fun h hh e => hd (e ▸ hSupportIdentity_12 I h hh)]
+    rw [argumentInProof_480, valueEqZero_213 (s := {h | repMem I h = d}) _ fun h hh e => hd (e ▸ hSupportIdentity_12 I h hh)]
     simp
   refine ⟨{ π := Finsupp.onFinset D g fun d hd => by_contra fun h => hd (off d h)
             idem := fun d => ?_, supportIdentity := fun d d' hdd' => ?_, total := ?_ }, hg⟩
   · exact Z.gIdentity_11 fun y => funext fun I => by
-      rw [Finsupp.onFinset_apply, mul, Set.inter_self, leftInvSourceEq]
+      rw [Finsupp.onFinset_apply, mul, Set.inter_self, argumentInProof_480]
   · refine Z.gIdentity_11 fun y => funext fun I => ?_
     rw [Finsupp.onFinset_apply, Finsupp.onFinset_apply, mul,
       Set.eq_empty_of_forall_notMem (s := {h | repMem I h = d} ∩ {h | repMem I h = d'})
@@ -98,7 +98,7 @@ theorem repIdentity_15 (hA : ∀ d, A.subInProof_34 (w.ringHomEqSupport s d) ≤
     refine Z.gIdentity_11 fun y => funext fun I => ?_
     have e := LinearMap.congr_fun (congrArg Subtype.val (sumEqOne_2 w.G _ (hSupportIdentity_12 I))) (Z.rep y I)
     simp only [AddSubmonoidClass.coe_finsetSum, LinearMap.sum_apply, map_sum, Finset.sum_apply,
-      leftInvSourceEq] at e ⊢
+      argumentInProof_480] at e ⊢
     simp [e]
 end Degree
 

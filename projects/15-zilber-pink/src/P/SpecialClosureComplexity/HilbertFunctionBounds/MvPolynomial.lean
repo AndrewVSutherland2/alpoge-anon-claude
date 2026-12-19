@@ -141,7 +141,7 @@ theorem powIdentity_190 (ν : Fin R.m → ℤ) {u : K} (u0 : u ≠ 0) : ∃ t �
   exact ⟨t, a, fun s c => by rw [b 0 s (p s c), zpow_zero, one_smul], fun j => b _ _ (r j)⟩
 theorem mulIdentity_401 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ periodPoints L) (i : Fin R.m) : ∃ ε ∈ cenImpl L K, ε *ᵥ R.z i = R.z i ∧ ε *ᵥ R.z (R.valuationSubringInProof_2 i) = R.z (R.valuationSubringInProof_2 i) ∧
     ∀ ω ∈ cenImpl L K, ∀ t : K, ω *ᵥ R.z i = t • R.z i → ε * ω = t • ε := by
-  obtain ⟨ε, ⟨c, e⟩, aevalEqZero⟩ := exists_minimalFor_of_wellFoundedLT (fun ω => ω ∈ cenImpl L K ∧ ω *ᵥ R.z i = R.z i)
+  obtain ⟨ε, ⟨c, e⟩, argumentInProof_447⟩ := exists_minimalFor_of_wellFoundedLT (fun ω => ω ∈ cenImpl L K ∧ ω *ᵥ R.z i = R.z i)
     (fun ω => {j | ω *ᵥ R.z j ≠ 0}) ⟨1, fun x => Commute.one_left _, one_mulVec _⟩
   have χ {ω} (h : ω ∈ cenImpl L K) (j) := (mulIdentity_511 R (fun s _ => h s) j).2
   refine ⟨ε, c, e, ?_, fun ω h t ht => ?_⟩
@@ -156,7 +156,7 @@ theorem mulIdentity_401 {J : MatrixMvPolynomialCondition n ℝ} (hJImpl : J ∈ 
     obtain ⟨u, hu⟩ := χ h j
     rw [w t j u hu]
     refine smul_eq_zero.2 ((em (t - u = 0)).imp (fun n => by rw [sub_eq_zero.1 n, sub_self]) fun n => by_contra fun m => ?_)
-    refine aevalEqZero (j := (t - u)⁻¹ • (ε * ω - u • ε)) ⟨fun x => Commute.smul_left (z u x) _, ?_⟩ (fun k p q => p ?_) m ?_
+    refine argumentInProof_447 (j := (t - u)⁻¹ • (ε * ω - u • ε)) ⟨fun x => Commute.smul_left (z u x) _, ?_⟩ (fun k p q => p ?_) m ?_
     · rw [smul_mulVec, w u i t ht, e, smul_smul, inv_mul_cancel₀ n, one_smul]
     · obtain ⟨s, hs⟩ := χ h k
       rw [smul_mulVec, w u k s hs, q, smul_zero, smul_zero]

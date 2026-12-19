@@ -187,11 +187,11 @@ theorem RenamedBlock.fEqCoeff [Fintype Γ] [Fintype Δ] {B : RenamedBlock} {E : 
   have hUnionEqBy_2 : (RenamedBlock.ofFinset (J ∪ J')).Is (pairVariables Y Y') := by
     rw [ExportDependsOnTheory.setoidIff, ExportDependsOnTheory.valuationBoundIdentity_3, ← ExportDependsOnTheory.setoidIff.1 hY, ← ExportDependsOnTheory.setoidIff.1 hY']
     exact Setoid.ext fun _ _ => Prod.ext_iff
-  obtain ⟨g, hg, evalEqFderiv⟩ := ExportDependsOnTheory.locEqMove_2 h hUnionEqBy_2 hu
+  obtain ⟨g, hg, argumentInProof_463⟩ := ExportDependsOnTheory.locEqMove_2 h hUnionEqBy_2 hu
     (indepIff.2 ⟨setoidInProof_20, hHYFinsuppIdentity, indepInProof (ExportDependsOnTheory.dependsOnInProof_2 hY) (ExportDependsOnTheory.dependsOnInProof_2 hY') hd⟩)
   have e : moveVar g Y = E := funext fun ω => congrArg Prod.fst (congrFun hg ω)
   have e' : moveVar g Y' = E' := funext fun ω => congrArg Prod.snd (congrFun hg ω)
-  exact ⟨⟨g, J⟩, ⟨g, J'⟩, ⟨g, J, J', hd, rfl, rfl, rfl, rfl, h.symm.trans (hg ▸ ExportDependsOnTheory.moveLoc hUnionEqBy_2 g), evalEqFderiv.symm⟩,
+  exact ⟨⟨g, J⟩, ⟨g, J'⟩, ⟨g, J, J', hd, rfl, rfl, rfl, rfl, h.symm.trans (hg ▸ ExportDependsOnTheory.moveLoc hUnionEqBy_2 g), argumentInProof_463.symm⟩,
     e ▸ ExportDependsOnTheory.moveLoc hY g, e' ▸ ExportDependsOnTheory.moveLoc hY' g⟩
 
 theorem RenamedBlock.Is.detLog {B : RenamedBlock} {Z : MixedSampleSpace → Γ} (h : B.Is Z) : Loc Z :=
@@ -221,7 +221,7 @@ theorem RenamedBlock.mvPolynomialEqAlgOfSize {q : ℕ} [NeZero q] (hq : 2 ≤ q)
     have := Setoid.ext_iff.1 (ExportDependsOnTheory.setoidIff.1 (coordInProof hq (i α))) ω ω'
     rw [ElimCondition.valuationBoundIff] at this
     simpa using this
-  obtain ⟨g, hg, evalEqFderiv⟩ := ExportDependsOnTheory.locEqMove_2 hB names hE (coordGt hq i)
-  exact ⟨g, fun α => funext fun ω => congrFun (congrFun hg ω) α, evalEqFderiv⟩
+  obtain ⟨g, hg, argumentInProof_463⟩ := ExportDependsOnTheory.locEqMove_2 hB names hE (coordGt hq i)
+  exact ⟨g, fun α => funext fun ω => congrFun (congrFun hg ω) α, argumentInProof_463⟩
 
 end ArithmeticProofFramework.ResidueGeometry

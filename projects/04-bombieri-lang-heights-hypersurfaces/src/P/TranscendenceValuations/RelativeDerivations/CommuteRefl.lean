@@ -9,7 +9,7 @@ open UniformPoints.V (instMulIdentityCard subgroupInProof_8)
 open UniformBoundedness.ReductionModP (frameInProof GenLinMonPerfectFieldData filterInProof submoduleInProof_2 subringMvPolynomial_3 grpOver)
 open UniformBoundedness.RelativeReductionModP (subringPadicAlgCl Wf KillingFormToSubmoduleCondition)
 open DynamicalSetting (AlgebraicClosureCarrier)
-theorem commuteRefl (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (subMembership : UniformBounds.SubringSubCondition) (cert : UniformBounds.GeneralTypeCardCondition_2) (init : UniformBounds.CardAevalIdentityCondition) (fin : UniformBounds.MvPolynomialEvalCondition_4) (chartAtEqFderiv : UniformBounds.SubmoduleFiniteDimensionalCondition) (uniformBounds_9 : UniformBounds.SubmoduleCardCondition_12) (spanBound_4 : UniformBounds.SubmoduleCondition_13) (uniformBounds_28 : UniformBounds.SubmoduleSubringCondition_3) (uniformBounds_37 : UniformBounds.SubmoduleSpanCondition_28) : UniformPoints.V.ValuationConditionLieCondition := by
+theorem commuteRefl (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (cert : UniformBounds.GeneralTypeCardCondition_2) (init : UniformBounds.CardAevalIdentityCondition) (fin : UniformBounds.MvPolynomialEvalCondition_4) (chartAtEqFderiv : UniformBounds.SubmoduleFiniteDimensionalCondition) (uniformBounds_9 : UniformBounds.SubmoduleCardCondition_12) (spanBound_4 : UniformBounds.SubmoduleCondition_13) (uniformBounds_28 : UniformBounds.SubmoduleSubringCondition_3) (uniformBounds_37 : UniformBounds.SubmoduleSpanCondition_28) : UniformPoints.V.ValuationConditionLieCondition := by
   intro Ω R τ κ _ _ _ _ _ _ _ _ _ _ t y D permInProof_13 tb argumentInProof_444 aMemIntermediateField gt W hW M x θ e N minpolyIdentity m
   have := zeroLocusGt AlgebraicClosureCarrier Ω
   have hm : m = e * (Fintype.card κ + 2) + 1 := rfl
@@ -61,7 +61,7 @@ theorem commuteRefl (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (subM
       obtain ⟨_, C, j, J, F, n, -, -, -, q, rfl⟩ := h
       exact fun g => ⟨fun a c => ⟨MvPolynomialCardCondition_5 a, c, (q.2 ρ).2.1 (Submodule.subset_span ⟨g, a, rfl⟩)⟩, fun a => ⟨a.1, a.2.1⟩⟩
     · exact ⟨{g | g ∈ E ∧ g ∈ W R p}, fun g => ⟨And.intro, fun a => ⟨MvPolynomialCardCondition_5 a.1, a.2⟩⟩, fun a => (h a).elim⟩
-  choose G hG mapDomainEqDegree using key
+  choose G hG argumentInProof_483 using key
   have ex : ∀ᶠ p in filterInProof, p % m = 1 → subgroupInProof W t y m (e * l) ρ E V K p (G p) := by
     filter_upwards [ev, (UniformBoundedness.RelativeReductionModP.evalEqPow W hW Ω R).1, (UniformBoundedness.RelativeReductionModP.evalEqPow W hW AlgebraicClosureCarrier R).1, (UniformBoundedness.RelativeReductionModP.indFinBasis W hW R R).2 _ _ D' f'.finrankIdentity, UniformBoundedness.RelativeReductionModP.inlInr_2.filterPrime,
       (eventually_ge_atTop (m * (e * l) + 1)).filter_mono (inf_le_left : filterInProof ≤ atTop)] with p a ⟨⟨_⟩, _⟩ ⟨⟨_⟩, _, _⟩ c pp logLeNatAbs h
@@ -71,7 +71,7 @@ theorem commuteRefl (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (subM
     have e2 : e * l ≤ (m - 1) * (p / m) + 1 := ((Nat.le_of_mul_le_mul_left (Nat.le_of_add_le_add_right (logLeNatAbs.trans_eq e1)) (by omega)).trans
       (Nat.le_mul_of_pos_left _ (by omega))).trans (Nat.le_succ _)
     obtain ⟨F, n, q⟩ := a C _ _ hC e1 (Nat.sub_add_cancel e2)
-    exact mapDomainEqDegree p ⟨_, _, C, _, _, F, n, hC, e1, Nat.sub_add_cancel e2, q, rfl⟩
+    exact argumentInProof_483 p ⟨_, _, C, _, _, F, n, hC, e1, Nat.sub_add_cancel e2, q, rfl⟩
   refine ⟨G, ?_, fun p g q => (hG p g).1 ((span_mul_span Ω _ _).trans_le (span_le.2 ?_) q)⟩
   swap
   · rintro _ ⟨_, rfl, a, h, rfl⟩
@@ -80,12 +80,12 @@ theorem commuteRefl (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (subM
   refine ⟨fun p g => (hG p g).2, fun I _ _ L _ _ _ _ ι finrankEqSubmodule => ?_⟩
   have s4Impl := uniformBounds_37 Ω R τ κ t y D permInProof_13 tb argumentInProof_444 aMemIntermediateField gt W hW I L ι finrankEqSubmodule V
   obtain ⟨c₁, h₀⟩ := h₀ I
-  obtain ⟨M₀, c₀, a1, a2, a3⟩ := algebIdentity subMembership (instMulIdentityCard t) al (h₀ L ι finrankEqSubmodule)
+  obtain ⟨M₀, c₀, a1, a2, a3⟩ := algebIdentity argumentInProof_508 (instMulIdentityCard t) al (h₀ L ι finrankEqSubmodule)
   rw [prodEqAevalIdentity, s₀] at a2
   have : ∀ i, ∃ U : Submodule AlgebraicClosureCarrier L, i ≤ ρ → (K i).FG ∧ U.FG ∧ span Ω U = ∏ j, (K i).map (ι j).toLinearMap ∧ ∃ c', ∀ g ∈ U, ValuationCondition AlgebraicClosureCarrier t y ι (m * (e * l + i)) c' (instMulIdentityCard t) g := fun i => by
     by_cases h : i ≤ ρ
     · obtain ⟨c, q⟩ := hK' ⟨i, Nat.lt_succ_of_le h⟩ I
-      obtain ⟨U, c', u1, primrecGtUnpair, wittVector⟩ := algebIdentity subMembership (instMulIdentityCard t) al (q L ι finrankEqSubmodule)
+      obtain ⟨U, c', u1, primrecGtUnpair, wittVector⟩ := algebIdentity argumentInProof_508 (instMulIdentityCard t) al (q L ι finrankEqSubmodule)
       exact ⟨U, fun _ => ⟨submoduleZMod_8 i h, u1, by rw [primrecGtUnpair, prodEqAevalIdentity, submoduleMatrix_6], c', wt i ▸ wittVector⟩⟩
     · exact ⟨⊥, fun a => (h a).elim⟩
   choose 𝒦 spanInProof_19 using this

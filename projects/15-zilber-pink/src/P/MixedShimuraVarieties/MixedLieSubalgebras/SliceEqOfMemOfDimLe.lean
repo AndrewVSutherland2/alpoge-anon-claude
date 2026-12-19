@@ -60,12 +60,12 @@ theorem wMemSubmoduleSubmodule (x : LieCanonicalHeightsAddBoundGraphData) (smImp
   obtain ⟨G, g1, g2, continuousLinearMapInProof⟩ := subIffSubmodule q o'.2.1 (mono s1 (Nat.le_add_left _ _)) (mono ((ha _ _ s1).2 _ s1).2 (Nat.le_add_right _ _))
   have m' := t.le ⟨v, m, rfl⟩
   have ad : E₂.IntegralIdentityLogCondition G (elimBound_2 e (arithmeticAction γ v) (arithmeticAction γ y)) := ⟨(elimBoundIff q _ _).2 ⟨m'.1, o'.1⟩, g1, (continuousLinearMapInProof _ _).2 ⟨o'.2.2, m'.2⟩⟩
-  obtain ⟨N', nb, totalDegreeIffEval⟩ := (hb _ _ g2).1 _ (submoduleSpanInduction ad)
+  obtain ⟨N', nb, argumentInProof_518⟩ := (hb _ _ g2).1 _ (submoduleSpanInduction ad)
   have p := (((x.lv E₂ 3).1 _).1 ((subMembershipIff_2 q x.lv dvd_rfl _).2 ⟨_, mul_mem hη (inv_mem hγ), _, inv_mem hγ, rfl⟩)).1
   have e1 : arithmeticAction (evalEqZero e (η * γ⁻¹) γ⁻¹) (elimBound_2 e (arithmeticAction γ v) (arithmeticAction γ y)) = elimBound_2 e (arithmeticAction η v) y := by
     rw [arithmeticActionEqElimBound, ← TorCondition.arithmeticActionIdentity, ← TorCondition.arithmeticActionIdentity, inv_mul_cancel_right, inv_mul_cancel, TorCondition.arithmeticActionEqEval]
   have n2Impl := (TorCondition.algebraicIndependentEqZero x.lv x.mulVecLinArithmeticAction p (submoduleSpanInduction ad)).1
-  refine ⟨_, e1 ▸ ⟨n2Impl.1, n2Impl.2.1, TorCondition.arithmeticActionMemSubmodule ad.2.2⟩, ⟨N', nb.trans (hk _), TorCondition.mulVecLinInProof p totalDegreeIffEval⟩, fun w u => ?_⟩
+  refine ⟨_, e1 ▸ ⟨n2Impl.1, n2Impl.2.1, TorCondition.arithmeticActionMemSubmodule ad.2.2⟩, ⟨N', nb.trans (hk _), TorCondition.mulVecLinInProof p argumentInProof_518⟩, fun w u => ?_⟩
   have u1 := TorCondition.arithmeticActionMemSubmodule (γ := (evalEqZero e (η * γ⁻¹) γ⁻¹)⁻¹) u.2.2
   have e2 : elimBound_2 e (arithmeticAction η v) w = arithmeticAction (evalEqZero e (η * γ⁻¹) γ⁻¹) (elimBound_2 e (arithmeticAction γ v) (arithmeticAction γ w)) := by
     rw [arithmeticActionEqElimBound, ← TorCondition.arithmeticActionIdentity, ← TorCondition.arithmeticActionIdentity, inv_mul_cancel_right, inv_mul_cancel, TorCondition.arithmeticActionEqEval]
@@ -104,14 +104,14 @@ theorem mulLePow_8 (x : LieCanonicalHeightsAddBoundGraphData) (y : SubgroupZModS
       ∀ γ₁ γ, baseVarInProof γ₁ → baseVarInProof γ → ∀ δ₁ ∈ B.D.subMembership 3, ∀ δ ∈ B.D.subMembership 3, SubmoduleSubmoduleLieCondition_3 e 𝔲 (valuationStrictBound γ₁ δ₁ s) ((N + 2) ^ c) (valuationStrictBound γ δ z) := by
   obtain ⟨E₂, e₂, q₂⟩ := y.pd B.E B.E
   obtain ⟨c, hc⟩ := wMemSubmoduleSubmodule q₂ x y.smImpl
-  obtain ⟨-, c', mapDomainEqDegree⟩ := two g r B B B₂ e E₂ e₂ q q₂
+  obtain ⟨-, c', argumentInProof_483⟩ := two g r B B B₂ e E₂ e₂ q q₂
   obtain ⟨N₀, auImpl⟩ := OptimalSubvarieties.N.addIffSubmoduleSubmodule_2 (g := g) a.G a.l subIsSymm g r
   obtain ⟨k, hk⟩ := isPullbackSpec (((.X + 2) ^ c + 2) ^ c' + (.X + C N₀))
   simp only [eval_add, eval_pow, eval_C, eval_X, eval_ofNat] at hk
   refine ⟨k, ?_⟩
   rintro N s hs p hp ⟨𝔮, n, nN, a1, a2, a3⟩ nb z hz γ₁ γ i₁ i δ₁ d₁ δ d
   obtain ⟨G, g1, ⟨n', g2, continuousLinearMapInProof⟩, subgroupInProof_2⟩ := hc N _ _ nb
-  obtain ⟨U, u1, primrecGtUnpair⟩ := mapDomainEqDegree G
+  obtain ⟨U, u1, primrecGtUnpair⟩ := argumentInProof_483 G
   obtain ⟨n₂, wittVector, u4⟩ := u1 _ _ (submoduleSpanInduction g1) continuousLinearMapInProof
   obtain ⟨𝔥, h1, h2⟩ := auImpl 𝔮 _ n a1 a2
   obtain ⟨z1Impl, z2Impl, -⟩ := subfieldInProof_23 a l1 subIsSymm hp hz

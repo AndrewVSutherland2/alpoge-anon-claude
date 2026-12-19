@@ -109,12 +109,12 @@ theorem adjoinEqTop_6 : ExplicitConstantsFormCondition := fun lm rangeIdentityPd
   have s2 := starIdentity_2 s1 l2Impl
   have L := lm g M (lv 7 (by norm_num)) r B _ _ _ ((S.C B.D).base M m0 maxLeMaxRightMap).1
   obtain ⟨topIdentity_2, mp, du⟩ := pderivIdentity_3 n D μ₀ h₀ g r B 𝔲 e M _ _ Λ L gp
-  obtain ⟨totalDegreeIffEval, up⟩ := du _ (sumMemMap n D μ₀ h₀ g r B 𝔲 e R₂ M Λ s2 (lv 9 le_rfl) prodEqMul gp)
+  obtain ⟨argumentInProof_518, up⟩ := du _ (sumMemMap n D μ₀ h₀ g r B 𝔲 e R₂ M Λ s2 (lv 9 le_rfl) prodEqMul gp)
   obtain ⟨𝒯, minpolyIdentity⟩ := L.mod
   have finsuppAntidiagIffDegree : Monotone fun δ => F (δ + R₂) := fun _ _ l => grImpl.mono (by omega)
   have r1 : R ≤ F (R + M) := (Nat.le_add_right _ _).trans (lt _).le
   have k := rangeIdentityPderivIdentity n D μ₀ h₀ Λ _ _ _ _ 𝒯 _ _ (_ + 65536) _ _ gp.1 minpolyIdentity topIdentity_2 mp (Nat.le_add_left _ _)
-    (Nat.le_add_right _ _) finsuppAntidiagIffDegree (fun x => (Nat.le_add_right _ _).trans (lt _).le) totalDegreeIffEval up
+    (Nat.le_add_right _ _) finsuppAntidiagIffDegree (fun x => (Nat.le_add_right _ _).trans (lt _).le) argumentInProof_518 up
     (all g r M R₂ B (lv 9 le_rfl) ⟨by omega, s2.2.1⟩ s2.2.2.1)
   refine logHeightBound (ixImpl n D μ₀ h₀ Λ Γ _ _ ((Nat.le_add_left _ _).trans (tendstoGtAtTop.trans r1)) (cardDistinct s1.1 r1) i1Impl (comapDistinct h₂ (by omega))
     (fun _ _ l => finsuppAntidiagIffDegree (ack_mono_right 6 (Nat.add_le_add_right (finsuppAntidiagIffDegree (finsuppAntidiagIffDegree l)) _)))

@@ -119,11 +119,11 @@ theorem matrixGtMul_2 (hL : factorialInProof g ≤ M) (h₄ : 4 ∣ M) (hk : k �
         obtain ⟨a, η, hη, e⟩ := (δ s).phaseEqIntermediateField hM h₂ b
         have hValuePos_3 : η ≠ 0 := norm_ne_zero_iff.1 (hη.trans_ne one_ne_zero)
         have line : ContinuousAt (fun t : ℂ => ξ + t • v) 0 := by fun_prop
-        have isOpenMemTarget : ∀ᶠ t : ℂ in 𝓝 0, subringMvPolynomial (matrixInProof_94 (M * k) (ξ + t • v)) :=
+        have argumentInProof_479 : ∀ᶠ t : ℂ in 𝓝 0, subringMvPolynomial (matrixInProof_94 (M * k) (ξ + t • v)) :=
           line.eventually (isOpenMatrix.mem_nhds (by simpa using MatrixIsSymmHermiteHermiteData.pNeEval hξ))
         have k := (hd a).const_mul η⁻¹
         rw [e _ (MatrixIsSymmHermiteHermiteData.pNeEval hξ), mul_left_comm u, inv_mul_cancel_left₀ hValuePos_3] at k
-        refine k.congr_of_eventuallyEq (isOpenMemTarget.mono fun t ht => ?_)
+        refine k.congr_of_eventuallyEq (argumentInProof_479.mono fun t ht => ?_)
         simp only [e _ ht, inv_mul_cancel_left₀ hValuePos_3, ← matrixIdentity_105] }
   by_cases mvPowerSeriesPderiv : ∃ Ω : Matrix (Fin g) (Fin g) ℂ, subringMvPolynomial Ω
   swap

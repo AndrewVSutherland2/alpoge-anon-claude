@@ -62,7 +62,7 @@ theorem top (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsA
   classical
   obtain ⟨R⟩ := MonodromyFramework.matrixElimDenSym _ _ _ _ U _ C _ _ β hP
   obtain ⟨X⟩ := MonodromyFramework.memSubmoduleHcoordEach _ _ _ _ U _ C _ _ β hP R
-  obtain ⟨u, hu, S, Γ, 𝔥, E, -, evalEqFderiv, cn, -, sec, hSecLie, lie, matrixEqExp, hE, logHeightLeFinrank⟩ := MonodromyFramework.elimConditionElimCondition _ _ _ _ U _ C _ _ β hP X
+  obtain ⟨u, hu, S, Γ, 𝔥, E, -, argumentInProof_463, cn, -, sec, hSecLie, lie, matrixEqExp, hE, logHeightLeFinrank⟩ := MonodromyFramework.elimConditionElimCondition _ _ _ _ U _ C _ _ β hP X
   obtain ⟨can, det, one, -⟩ := MonodromyFramework.inlInrSubmoduleMatrix _ _ _ _ U _ C _ _ β X
   have argumentInProof_399 := X.constantCoeffEqAlgebraMap.maps hu
   choose! Z hZImpl using hG
@@ -104,7 +104,7 @@ theorem top (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsA
       rw [map_sub, show matrixInProof_484 (b * b') = matrixInProof_484 b * matrixInProof_484 b' from (fromBlocksIdentity_2 _ _ _ _).symm,
         show matrixInProof_484 (b' * b) = matrixInProof_484 b' * matrixInProof_484 b from (fromBlocksIdentity_2 _ _ _ _).symm]
       exact lie _ ⟨b, hb, rfl⟩ _ ⟨b', hb', rfl⟩) fun w hw i => k2Impl.ge (k3 _ (rangeLeStar w hw i ▸ (sec w hw).2 i))
-  obtain ⟨V, v1, v2⟩ := fromBlocksMembership a x j G evalEqFderiv cn lie matrixEqExp fun _ ⟨b, _, e⟩ => ⟨_, _, e.symm⟩
+  obtain ⟨V, v1, v2⟩ := fromBlocksMembership a x j G argumentInProof_463 cn lie matrixEqExp fun _ ⟨b, _, e⟩ => ⟨_, _, e.symm⟩
   have s1 : ∀ t ∈ X.Δ, (G.mvPolynomialEqAeval (α t)).1 ∈ (fun p => sym p.2.1) '' S₁ := fun t ht =>
     ⟨_, hMonInl _ (X.constantCoeffEqAlgebraMap.maps ht), congrArg (fun v => sym (v ∘ Sum.inl)) (X.valuationBound_9 t ht)⟩
   obtain ⟨n1, n2Impl, -⟩ := mon.inlEqMvPolynomial _ (s1 u hu)
@@ -136,12 +136,12 @@ theorem top (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsA
 theorem infinitePlaceInProof_16 (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (j : Jb) (atlas : OptimalSubvarieties.UniformizingMaps.SymCondition) (en : OptimalSubvarieties.UniformizingMaps.SubfieldAddSubmonoidCondition) (l1 : LieMinpolyIdentityCondition) (expLeNorm : IsOpenIsConnectedCondition_2) (logLeMul : SubgroupZModMinpolyIdentityCondition) (fullGam : BaseSubmonoidMatrixCondition) : BaseMetricCondition := by
   classical
   intro g
-  obtain ⟨M₀, hM0Impl, subMembership⟩ := atlas g
+  obtain ⟨M₀, hM0Impl, argumentInProof_508⟩ := atlas g
   refine ⟨M₀, hM0Impl, fun M hM hd h3 r B κ _ θ 𝒯 hB z c₀ ⟨⟨hPowApply_4, m₁⟩, hPowApply_2, m₂, t₁, ht₁, ne⟩ h0 => ?_⟩
-  obtain ⟨L, -, -, 𝒞, -, evalEqFderiv⟩ := subMembership M hM hd r c₀.1
+  obtain ⟨L, -, -, 𝒞, -, argumentInProof_463⟩ := argumentInProof_508 M hM hd r c₀.1
   have hz : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
   have subIsSymm : ∀ t ∈ ball (0 : ℂ) 1, sym (isTranscendenceBasisEqTrdeg (z t).1) = (z t).1 := fun t ht => SiegelModularVarieties.SequenceOfBlowupsCondition.symIdentity_2 (m₁ t ht).1
-  obtain ⟨Y, -, hY⟩ := evalEqFderiv (isTranscendenceBasisEqTrdeg (z 0).1) ((congrArg (· ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) (subIsSymm 0 hz)).mpr (m₁ 0 hz))
+  obtain ⟨Y, -, hY⟩ := argumentInProof_463 (isTranscendenceBasisEqTrdeg (z 0).1) ((congrArg (· ∈ OptimalSubvarieties.upperLeftSiegelDomain g r) (subIsSymm 0 hz)).mpr (m₁ 0 hz))
     ((subIsSymm 0 hz).symm ▸ left_ne_zero_of_mul (h0 0 hz))
   obtain ⟨G, U, v₁, C, e₁, -, -, -, hU, f₂, f₁, hG⟩ := fullGam g r L M M B _ Y κ θ 𝒯 c₀.2 hM h3 hB _ ⟨m₁ 0 hz, m₂ 0 hz⟩ hY
     (right_ne_zero_of_mul (h0 0 hz))

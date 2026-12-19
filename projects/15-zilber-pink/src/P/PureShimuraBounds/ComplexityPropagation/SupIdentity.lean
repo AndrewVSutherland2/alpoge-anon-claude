@@ -29,12 +29,12 @@ theorem freeAlgebraLePow {σ : Type} [Fintype σ] {n R : ℕ} (b : IsLarge R) (c
 theorem supIdentity (addBound_3 : PureShimura.F.LieSubmoduleCondition) (dimInProof_3 : PureShimura.F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : PureShimura.F.LieValuationPrimesCondition) (sp : MvPolynomialSubgroupCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (dec : ComplexityBounds.MatrixSubalgebraCondition_3 F) (matrixIdentityDec : ComplexityBounds.MatrixLinearMapCondition F) (ssImpl : ComplexityBounds.SSImpl F) :
     SubmoduleCardCondition_8 (casesZero F) := fun D R s => by
   classical
-  obtain ⟨m, aevalEqZero, H, π, _, d1, -, d2⟩ := dec D R s
+  obtain ⟨m, argumentInProof_447, H, π, _, d1, -, d2⟩ := dec D R s
   let p := fun j => ∃ g m, Nonempty (SymplecticEmbeddingZilberPink.UniformlyEncardCondition (H j).L (H j).y₀ g m)
   choose E ι _ _ e1 e2 e3Impl e4 using fun j : {j // ¬ p j} => matrixIdentityDec (H j) _ (d1 j).1 (d1 j).2.1 j.2
   obtain ⟨⟨V, v1, v2, v3⟩, -⟩ := sp D
   have hm := fun j => (d1 j).2.2.2.2.1
-  have c : Fintype.card {j // ¬ p j} ≤ R := (Fintype.card_subtype_le _).trans ((Fintype.card_fin m).trans_le (aevalEqZero.trans s.2.1.1))
+  have c : Fintype.card {j // ¬ p j} ≤ R := (Fintype.card_subtype_le _).trans ((Fintype.card_fin m).trans_le (argumentInProof_447.trans s.2.1.1))
   have a : ∀ j, ComplexityBounds.subringInProof_5 (F^[3] R) (ι j * π j) := fun j => ComplexityBounds.mulMemNonunits g (ComplexityBounds.containsSpecialLinear_2 g s.1 2) ((Fintype.card_fin _).trans_le
     ((d1 j).1.2.1.1.trans (ComplexityBounds.up g R 1 2))) (e4 j) (ComplexityBounds.subringInProof_5.mono (ComplexityBounds.up g R 1 2) (d1 j).2.2.1)
   obtain ⟨B, b1Impl, b2Impl⟩ := freeAlgebraLePow g lin (σ := Σ j, Fin (E j).n) (ComplexityBounds.containsSpecialLinear_2 g s.1 3) (Fintype.card_sigma.trans_le ((Finset.sum_le_card_nsmul _ _
@@ -51,11 +51,11 @@ theorem supIdentity (addBound_3 : PureShimura.F.LieSubmoduleCondition) (dimInPro
           (funext fun i => congrFun u ⟨⟨j, c⟩, i⟩)))⟩
   refine ⟨_, inferInstance, E, fun j => ι j * π j, fun j => of fun i l => B i ⟨j, l⟩, c.trans (ComplexityBounds.up g R 0 99), fun j =>
     ⟨mulEqAntidiagonal (hm j) ⟨(e3Impl j).2.2.1, (e3Impl j).2.2.2.1⟩, (e2 j).mono (ComplexityBounds.up g R 2 99), (a j).mono (ComplexityBounds.up g R 3 99), fun i l => b1Impl.mono (ComplexityBounds.up g R 5 99) i ⟨j, l⟩, _,
-      (e1 j).mono (ComplexityBounds.up g R 2 99), fun a => ⟨_, mulVec_mulVec a (ι j) (π j)⟩⟩, fun U y ex aevalEqZero a u => Eq.trans (funext fun i =>
+      (e1 j).mono (ComplexityBounds.up g R 2 99), fun a => ⟨_, mulVec_mulVec a (ι j) (π j)⟩⟩, fun U y ex argumentInProof_447 a u => Eq.trans (funext fun i =>
         (Finset.sum_apply _ _ _).trans (Fintype.sum_sigma fun q : Σ j, Fin (E j).n => B i q * ((ι q.1 * π q.1) *ᵥ a) q.2).symm)
-      (b2Impl a ⟨(v3 y ex.1.1.1).2.2 U ex.1 u, (Submodule.mem_iInf _).2 fun j => (mvPolynomialNeZero_4 addBound_3 dimInProof_3 dimInProof_2 sp (hm j) aevalEqZero).resolve_left (fun i => ?_) a u⟩)⟩
+      (b2Impl a ⟨(v3 y ex.1.1.1).2.2 U ex.1 u, (Submodule.mem_iInf _).2 fun j => (mvPolynomialNeZero_4 addBound_3 dimInProof_3 dimInProof_2 sp (hm j) argumentInProof_447).resolve_left (fun i => ?_) a u⟩)⟩
   obtain ⟨_, _, ⟨c⟩⟩ := j.2
   have w := matrixInProof_281 (U := U) (hm j) ex.1.1.1
-  exact (pushIff.1 ex).2.2 U le_rfl aevalEqZero.1.2 ex.1 (w.sSupInsert (U' := ⊤) i (fun _ _ => trivial) (topCoefficientNorm on c w.1))
+  exact (pushIff.1 ex).2.2 U le_rfl argumentInProof_447.1.2 ex.1 (w.sSupInsert (U' := ⊤) i (fun _ _ => trivial) (topCoefficientNorm on c w.1))
 
 end PureShimuraBounds.ReplaceNormAddLeOfLeTheory.OfNatLeMemConnectedComponentInTheory

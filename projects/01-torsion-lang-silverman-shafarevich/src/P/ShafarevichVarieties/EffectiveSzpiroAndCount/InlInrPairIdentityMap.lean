@@ -6,7 +6,7 @@ namespace SmoothHypersurfaces.EffectiveFormImpl
 open NumberField Height Real Module hMap_60
 
 theorem inlInrPairIdentityMap : CharZeroAbsoluteValueCondition_3 → NumberFieldCondition_38 := by
-  intro cs b c m p N ι K _ _ _ y τ u J ξ f cbImpl submoduleInProof_8 inlInr_2 pairIdentity t0 n0 h h' hy
+  intro cs b c m p N ι K _ _ _ y τ u J ξ f cbImpl argumentInProof_510 inlInr_2 pairIdentity t0 n0 h h' hy
   classical
   choose a ha using degreeOfLeN cs pairIdentity t0 (fun j => (n0 j).2.1) h
   choose a' t ht ha' using fin cs inlInr_2 pairIdentity t0 n0 h h' hy
@@ -21,7 +21,7 @@ theorem inlInrPairIdentityMap : CharZeroAbsoluteValueCondition_3 → NumberField
     rw [logHeight_eq_log_mulHeight, logHeight_eq_log_mulHeight, ← mulHeight_smul_eq_mulHeight (ackMembership τ) pairIdentity]
     rfl
   have sl := infinitePlaceEqZero_4 M0 (s₁ ∪ s₂ ∪ s₃ ∪ s₄) fun w q => h₄ w (fun e => q (by simp [e])) ()
-  have nu := mul_le_mul_of_nonneg_left (ackBound cbImpl submoduleInProof_8 inlInr_2) (Nat.cast_nonneg (α := ℝ) (finrank ℚ K))
+  have nu := mul_le_mul_of_nonneg_left (ackBound cbImpl argumentInProof_510 inlInr_2) (Nat.cast_nonneg (α := ℝ) (finrank ℚ K))
   have m0 : (0 : ℝ) ≤ m := Nat.cast_nonneg _
   refine ⟨a, a', ?_⟩
   have fs : ∑ w : InfinitePlace K, w.mult * log (w (J (a w))) + ∑ w ∈ s₁ ∪ s₂ ∪ s₃ ∪ s₄, (log (w (J (a' w))) - t w) ≤

@@ -98,13 +98,13 @@ theorem linearIndepOnMemSubmodule_3 {ι : Type} (o : ∀ a : k, a ∈ O ∨ a⁻
   · exact ⟨t, le_rfl, h, fun a m => Submodule.subset_span ⟨a, m, rfl⟩⟩
   obtain ⟨c, e, i, m, n⟩ := not_linearIndepOn_finset_iff.1 h
   let W := ValuationSubring.ofSubring O o
-  obtain ⟨a, measureInProof_2, valuationBound⟩ := t.exists_max_image (fun b => W.valuation (c b)) ⟨i, m⟩
+  obtain ⟨a, argumentInProof_487, valuationBound⟩ := t.exists_max_image (fun b => W.valuation (c b)) ⟨i, m⟩
   have a0 : c a ≠ 0 := fun y => n (by simpa [y] using valuationBound i m)
-  obtain ⟨u, l, x, y⟩ := ih _ (Finset.erase_ssubset measureInProof_2)
-  refine ⟨u, l.trans (t.erase_subset a), x, fun b submoduleInProof_8 => ?_⟩
+  obtain ⟨u, l, x, y⟩ := ih _ (Finset.erase_ssubset argumentInProof_487)
+  refine ⟨u, l.trans (t.erase_subset a), x, fun b argumentInProof_510 => ?_⟩
   rcases ne_or_eq b a with q | rfl
-  · exact y b (Finset.mem_erase.2 ⟨q, submoduleInProof_8⟩)
-  rw [← Finset.add_sum_erase _ _ submoduleInProof_8, add_eq_zero_iff_eq_neg, ← eq_inv_smul_iff₀ a0, smul_neg, Finset.smul_sum] at e
+  · exact y b (Finset.mem_erase.2 ⟨q, argumentInProof_510⟩)
+  rw [← Finset.add_sum_erase _ _ argumentInProof_510, add_eq_zero_iff_eq_neg, ← eq_inv_smul_iff₀ a0, smul_neg, Finset.smul_sum] at e
   rw [e]
   refine neg_mem (sum_mem fun j measurableGtMvPolynomial => ?_)
   rw [smul_smul]

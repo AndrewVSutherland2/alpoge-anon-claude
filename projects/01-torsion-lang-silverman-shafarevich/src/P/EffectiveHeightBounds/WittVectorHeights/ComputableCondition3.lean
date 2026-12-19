@@ -12,8 +12,8 @@ open MvPolynomial NumberField Height Module
 private lemma Cone.CardEqnCondition.mono' {𝒞 : Cone} {s N : ℕ} (h : 𝒞.CardEqnCondition s) (hsN : s ≤ N) :
     𝒞.CardEqnCondition N := by
   have hZImpl : (s : ℤ) ≤ N := by exact_mod_cast hsN
-  obtain ⟨rangeEqTop, q, hspanImpl, hcard, submoduleSpanInProof_54, hq, hθ, hη, hΦ, hA, hwt, hk, hW, hΔ, hConeMemRange⟩ := h
-  refine ⟨rangeEqTop, q, hspanImpl, hcard.trans hsN,
+  obtain ⟨argumentInProof_499, q, hspanImpl, hcard, submoduleSpanInProof_54, hq, hθ, hη, hΦ, hA, hwt, hk, hW, hΔ, hConeMemRange⟩ := h
+  refine ⟨argumentInProof_499, q, hspanImpl, hcard.trans hsN,
     fun G hG => ⟨(submoduleSpanInProof_54 G hG).1.trans hsN, fun a => ((submoduleSpanInProof_54 G hG).2 a).trans hZImpl⟩,
     fun y => ⟨(hq y).1, (hq y).2.1, (hq y).2.2.1.trans hsN, fun k =>
       ⟨((hq y).2.2.2 k).1.trans hsN, fun a => (((hq y).2.2.2 k).2 a).trans hZImpl⟩⟩,

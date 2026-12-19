@@ -17,9 +17,9 @@ theorem inductionOnEmptyMem_6 (T : S.subalgebraPowerSeries ζ A) {N : Subgroup S
     obtain ⟨N₃, n₃, l'⟩ := (T.inlEqMvPolynomial N₁ n₁).2.2.1 N₂ n₂
     exact ⟨N₃, n₃, fun g u => l (l' u).1, forall_mem_insert _ _ _ |>.2 ⟨fun g u => q' g (l' u).2, fun w v g u => q w v g (l' u).1⟩⟩
 
-theorem denOdd : KerConditionCondition_2 := fun logLeNatAbs p _ S ζ A _ T N n => by
+theorem denOdd : KerConditionCondition_2 := fun argumentInProof_481 p _ S ζ A _ T N n => by
   classical
-  have totalDegreeIffEval := den logLeNatAbs T.odd
+  have argumentInProof_518 := den argumentInProof_481 T.odd
   obtain ⟨m, a, b, α, h1, h2, -⟩ := T.bas N n
   obtain ⟨N₀, n₀, z⟩ := T.aevalIdentity_3 2⁻¹ (by norm_num)
   obtain ⟨N₁, n₁, l₁⟩ := (T.inlEqMvPolynomial N n).2.2.1 N₀ n₀
@@ -44,8 +44,8 @@ theorem denOdd : KerConditionCondition_2 := fun logLeNatAbs p _ S ζ A _ T N n =
     rw [kerIdentity_2 f]
     exact (hasDerivAtGtAeval x).symm
   have f' := fun i => t3Impl _ (mapMul (hb i).2.1 f)
-  refine ⟨?_, fun h => ?_, fun h g v w => aevalEqU T totalDegreeIffEval z1Impl z0 (.inl n) (l₁ (l u)).1 f h v w⟩
-  · choose c y c1 c2 c3Impl ofNatCond ofNatCond_2 using fun i => aevalIdentity_8 T totalDegreeIffEval z1Impl z0 (f' i).1
+  refine ⟨?_, fun h => ?_, fun h g v w => aevalEqU T argumentInProof_518 z1Impl z0 (.inl n) (l₁ (l u)).1 f h v w⟩
+  · choose c y c1 c2 c3Impl ofNatCond ofNatCond_2 using fun i => aevalIdentity_8 T argumentInProof_518 z1Impl z0 (f' i).1
     have k : ∀ c : Fin m → S.Λ, (∀ i, ‖c i‖ ≤ p ^ 3 * ‖algebraicIndependentEqZero N (b i * x)‖) → ‖∑ i, a i * c i‖ ≤ p ^ 5 * ‖x‖ := fun c h =>
       sumIdentityLog (by positivity) fun i => (norm_mul_le _ _).trans ((mul_le_mul (ha i).2.2 ((h i).trans (mul_le_mul_of_nonneg_left
         ((t2 _).trans ((norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (hb i).2.2 (norm_nonneg _)))) (by positivity)))
@@ -62,6 +62,6 @@ theorem denOdd : KerConditionCondition_2 := fun logLeNatAbs p _ S ζ A _ T N n =
       simp only [mul_sub, map_sub]
     rw [e, map_sum]
     exact sum_congr rfl fun i _ => by
-      rw [map_mul, matrixInProof_10, maximalIdealIdentity_2 T totalDegreeIffEval z1Impl z0 (f' i).1 (by rw [k, (t3Impl _ (mapMul (hb i).2.1 g1)).2 γ (l₁ (l u)).1, map_mul, rNeEval, h])]
+      rw [map_mul, matrixInProof_10, maximalIdealIdentity_2 T argumentInProof_518 z1Impl z0 (f' i).1 (by rw [k, (t3Impl _ (mapMul (hb i).2.1 g1)).2 γ (l₁ (l u)).1, map_mul, rNeEval, h])]
 
 end PureShimura.SenOperators.CountGeneralPositionCondition

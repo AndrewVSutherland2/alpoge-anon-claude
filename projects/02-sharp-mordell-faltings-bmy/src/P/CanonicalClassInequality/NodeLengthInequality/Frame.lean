@@ -179,7 +179,7 @@ theorem addLeQ_2 {isNonarchimedeanFactorial la Q c a g kkImpl : ℝ} (h : ∀ n 
   nlinarith
 
 
-theorem maxEqJ (prodEqZero : UnderRingsCentreRedData) (hB : ElimInrCondition L t) (aevalEqZero : BothOffVData L t) (j : ℕ) :
+theorem maxEqJ (prodEqZero : UnderRingsCentreRedData) (hB : ElimInrCondition L t) (argumentInProof_447 : BothOffVData L t) (j : ℕ) :
     SubmoduleColIdentityCondition (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs ((max 1 (b.1 t))⁻¹ ^ j)) ∧
       eNNRealLeBall (fun b : FieldPointAbsoluteValueStrictData L t => logLeNatAbs ((max 1 (b.1 t))⁻¹ ^ j)) = j := by
   obtain ⟨hS, hM, -⟩ := prodEqZero.redInProof_3 L Ω t hB
@@ -188,10 +188,10 @@ theorem maxEqJ (prodEqZero : UnderRingsCentreRedData) (hB : ElimInrCondition L t
     simp only [subEqCard_2, logInvEq, Pi.smul_apply, smul_eq_mul]
     ring
   rw [e]
-  refine ⟨?_, by rw [aevalEqZero.vInProof.smul _ _ hS, hM]; ring⟩
-  exact aevalEqZero.map₂ (fun x _ => -(j : ℝ) * x) _ _ (by simp) hS hS
+  refine ⟨?_, by rw [argumentInProof_447.vInProof.smul _ _ hS, hM]; ring⟩
+  exact argumentInProof_447.map₂ (fun x _ => -(j : ℝ) * x) _ _ (by simp) hS hS
 
-theorem submoduleEqZero_2 (aevalEqZero : BothOffVData L t) {V : Type} [AddCommGroup V] [Module Ω V] (ν : FieldPointAbsoluteValueStrictData L t → V → ℝ≥0) :
+theorem submoduleEqZero_2 (argumentInProof_447 : BothOffVData L t) {V : Type} [AddCommGroup V] [Module Ω V] (ν : FieldPointAbsoluteValueStrictData L t → V → ℝ≥0) :
     integralIdentity_2 ν (⊥ : Submodule Ω V) = 0 := by
   have h : ∀ (r : ℕ) (e : Fin r → V), r = 0 → ∀ w : V → ℝ≥0, integralIdentity Ω w e = 1 := by
     rintro r e rfl w
@@ -200,7 +200,7 @@ theorem submoduleEqZero_2 (aevalEqZero : BothOffVData L t) {V : Type} [AddCommGr
     funext b
     rw [h _ _ (finrank_bot Ω V), valueEqZero_15]
     rfl
-  rw [integralIdentity_2, h0, aevalEqZero.vInProof.aevalIff]
+  rw [integralIdentity_2, h0, argumentInProof_447.vInProof.aevalIff]
 
 end FinrankAlgebraMapCondition
 
@@ -260,8 +260,8 @@ theorem frameInProof_51 : PrimeConditionCondition_23 := by
     rw [this, hm]
     push_cast
     ring
-  have aevalEqZero := k.meanInProof hB
-  obtain ⟨mvPolynomialInProof_1025, spanUniv_33⟩ := maxEqJ prodEqZero hB aevalEqZero (E.k * n)
+  have argumentInProof_447 := k.meanInProof hB
+  obtain ⟨mvPolynomialInProof_1025, spanUniv_33⟩ := maxEqJ prodEqZero hB argumentInProof_447 (E.k * n)
   have hl : E.l.Nonempty := Finset.nonempty_iff_ne_empty.2 fun h =>
     hs0 (funext fun q => absurd q.2 (by simp [h]))
   have hml := (k.spanRange_3.degree L Ω t hB F F F).map_le (C.ν m) (fun b => sInfValuationSubring s n b.1) LinearMap.id
@@ -272,7 +272,7 @@ theorem frameInProof_51 : PrimeConditionCondition_23 := by
       show sInfValuationSubring s n b.1 v ≤ _ * sSupInProof C.X m b.1 v
       rw [hCX]
       exact this)
-  rw [Submodule.map_id, LinearMap.ker_id, inf_bot_eq, submoduleEqZero_2 aevalEqZero, spanUniv_33, hHeightIdentity_2, hd] at hml
+  rw [Submodule.map_id, LinearMap.ker_id, inf_bot_eq, submoduleEqZero_2 argumentInProof_447, spanUniv_33, hHeightIdentity_2, hd] at hml
   rw [hW] at hvol
   have hmcImpl : (m : ℝ) = 3 * n := by rw [hm]; push_cast; ring
   rw [hmcImpl] at hml

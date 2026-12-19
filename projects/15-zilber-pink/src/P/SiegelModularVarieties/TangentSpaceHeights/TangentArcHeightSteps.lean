@@ -35,11 +35,11 @@ def ElimMvPolynomialCondition_2 (N : ℕ) (T : Pt (g + r)) (c₀ : Ox r → toLe
 def SubringNumberFieldCondition_7 : Prop := ∀ g M, subringInProof 7 g M → ∀ r R, repEqTop g r M R → ∀ T ∈ upperLeftSiegelDomain g r, ∀ c₀ : Ox r → toLexInProof g M,
   (∀ o, OptimalSubvarieties.co M T (o, c₀ o) ≠ 0) → ElimMvPolynomialCondition_2 (E 10 R) T c₀
 def FinrankAbsoluteValueCondition {ν : Type} {k : snocLast} [NumberField k] (W : Submodule k (ν → k)) (x : ν → k) (supportLeLog : ValuationSubring ℂ → Prop)
-    (Y : ℝ) : Prop := ∀ (τ : Type) [Fintype τ] (ρ a n : ℕ) (d : Fin ρ → ν → k) (logLeNatAbs : ν → Bool) (t : τ → k) (y y' : k),
+    (Y : ℝ) : Prop := ∀ (τ : Type) [Fintype τ] (ρ a n : ℕ) (d : Fin ρ → ν → k) (argumentInProof_481 : ν → Bool) (t : τ → k) (y y' : k),
   0 < a → ρ = Module.finrank k W → (∀ i, d i ∈ W) → y' ≠ 0 →
-  (∀ v : AbsoluteValue k ℝ, ∃ Q : Set ν, (∀ j ∈ Q, logLeNatAbs j = true → x j ≠ 0 ∧ ∀ O : ValuationSubring ℂ,
+  (∀ v : AbsoluteValue k ℝ, ∃ Q : Set ν, (∀ j ∈ Q, argumentInProof_481 j = true → x j ≠ 0 ∧ ∀ O : ValuationSubring ℂ,
       (∀ p : k, (p : ℂ) ∈ O ↔ v p ≤ 1) → ¬ supportLeLog O → v (x j) = 1) ∧ ∀ E R, submoduleInProof_103 v E → (∀ z, v (t z) ≤ E) → 0 ≤ R →
-      IntermediateFieldBaseSubmoduleSum v (castHomEqIffEq logLeNatAbs x d) (maxAbsoluteValue v logLeNatAbs x) Q R → v y ≤ E ^ n * R ^ a ∧ v y' ≤ E ^ n * R ^ a) → decreasingByInProof (y / y') ≤ a * Y + n * (ht t + 1)
+      IntermediateFieldBaseSubmoduleSum v (castHomEqIffEq argumentInProof_481 x d) (maxAbsoluteValue v argumentInProof_481 x) Q R → v y ≤ E ^ n * R ^ a ∧ v y' ≤ E ^ n * R ^ a) → decreasingByInProof (y / y') ≤ a * Y + n * (ht t + 1)
 
 abbrev expSym (M : ℕ) (T : Pt (g + r)) := {c : Ox r → toLexInProof g M // ∀ o, OptimalSubvarieties.co M T (o, c o) ≠ 0}
 instance (T : Pt (g + r)) : Fintype (expSym M T) := Fintype.ofFinite _

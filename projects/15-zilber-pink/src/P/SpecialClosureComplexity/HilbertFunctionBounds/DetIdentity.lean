@@ -128,7 +128,7 @@ theorem detIdentity_2 : ContainsSpecialLinearNcardCondition := fun l _ L _ _ _ j
   have := adjoin.finiteDimensional i
   have := Module.Free.of_divisionRing L L⟮θ⟯
   have := Module.Free.of_divisionRing ℚ L
-  have existsNumberFieldFinrank : NumberField L⟮θ⟯ := .of_module_finite L _
+  have argumentInProof_468 : NumberField L⟮θ⟯ := .of_module_finite L _
   have pairIdentity : aeval (AdjoinSimple.gen L θ) f = 0 := (map_eq_zero (algebraMap L⟮θ⟯ ℂ)).1 ((aeval_algebraMap_apply ℂ _ f).symm.trans hθ)
   have d := minpoly.degree_dvd (Algebra.IsIntegral.isIntegral (R := ℚ) (AdjoinSimple.gen L θ))
   rw [← minpoly.eq_of_irreducible_of_monic ((m.irreducible_iff_irreducible_map_fraction_map (K := ℚ)).1 ir)
@@ -150,7 +150,7 @@ theorem detIdentity_2 : ContainsSpecialLinearNcardCondition := fun l _ L _ _ _ j
         rw [Algebra.smul_def]
         exact mul_mem (closure_mono (t := Set.range fun P : ℚ[X] => aeval x P) (Set.range_subset_iff.2 fun q => ⟨C q, aeval_C x q⟩) (c _))
           (pow_mem (subset_closure (s := Set.range fun P : ℚ[X] => aeval x P) ⟨X, aeval_X x⟩) k)
-  refine ⟨L⟮θ⟯.restrictScalars ℚ, existsNumberFieldFinrank, fun a h => L⟮θ⟯.algebraMap_mem ⟨a, h⟩, j', j'', (⟨fun v => InfinitePlace.isReal_iff.2
+  refine ⟨L⟮θ⟯.restrictScalars ℚ, argumentInProof_468, fun a h => L⟮θ⟯.algebraMap_mem ⟨a, h⟩, j', j'', (⟨fun v => InfinitePlace.isReal_iff.2
     (ComplexEmbedding.isReal_iff.2 (RingHom.ext fun a => ?_))⟩ : IsTotallyReal L⟮θ⟯), a1, fun b h => (ev b (hα.2.2 b h)).elim
       fun P e => e ▸ Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, a2 ▸ map_pow j' _ k⟩), a3⟩
   obtain ⟨P, rfl⟩ := (adjoin.powerBasis i).exists_eq_aeval' a

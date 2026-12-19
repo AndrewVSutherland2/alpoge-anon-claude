@@ -303,14 +303,14 @@ theorem rootIffPolynomialIdentity : ArithmeticGenusCondition_25 := by
     intro h hh hMatrixBound
     rw [zero_add, pow_one, hm, ← IsLocalRing.residue_eq_zero_iff, ← arithmeticGenusEq_9, hAddEqBy_50]
     exact hDn.2 h hh (hD.2.2.1 ▸ hMatrixBound)
-  let ValuationCondition : ℕ → (Fin (2 * g) → O) × MvPolynomialPolynomialConstBallData O g → Prop := fun n p =>
+  let argumentInProof_520 : ℕ → (Fin (2 * g) → O) × MvPolynomialPolynomialConstBallData O g → Prop := fun n p =>
     C.IsAdmissibleSubsemiringDepCondition_2 C.cardLeDistBound p.1 p.2 ∧ IsUnit p.2.arithmeticEqMvPolynomial ∧ ∀ h < 2 * g, h ∉ C.cardLeDistBound → p.2.existsMvPolynomialAeval_2 h ∈ m ^ (n + 1)
-  have step : ∀ n p, ValuationCondition n p → ∃ q, ValuationCondition (n + 1) q ∧ ∀ h, q.1 h - p.1 h ∈ m ^ (n + 1) := by
+  have step : ∀ n p, argumentInProof_520 n p → ∃ q, argumentInProof_520 (n + 1) q ∧ ∀ h, q.1 h - p.1 h ∈ m ^ (n + 1) := by
     rintro n ⟨b', C'⟩ ⟨h₁, hj, he⟩
     obtain ⟨b'', C'', h₂, hj₂, he₂, hd⟩ := xLeEval rootIff extensionsInProof_2 polynomialIdentity_7 C C' hg hs hC b' h₁ hj n he
     exact ⟨(b'', C''), ⟨h₂, hj₂, he₂⟩, hd⟩
   choose next hnext hdiff using step
-  let seq : (n : ℕ) → {p // ValuationCondition n p} := fun n =>
+  let seq : (n : ℕ) → {p // argumentInProof_520 n p} := fun n =>
     Nat.rec ⟨(b, C₁), hC₁, hIsUnitEqBy_26, hPowEqBy_752⟩ (fun n p => ⟨next n p.1 p.2, hnext n p.1 p.2⟩) n
   have hseq : ∀ n h, (seq (n + 1)).1.1 h - (seq n).1.1 h ∈ m ^ (n + 1) :=
     fun n h => hdiff n (seq n).1 (seq n).2 h

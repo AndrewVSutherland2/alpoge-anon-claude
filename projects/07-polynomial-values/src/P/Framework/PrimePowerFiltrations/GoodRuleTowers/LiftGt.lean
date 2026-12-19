@@ -104,14 +104,14 @@ theorem liftGt_2 (hc : c ≠ 0) (le : c ≤ ϱ) (hβ : ∀ μ, β μ ≤ ϱ) (su
   have distLeMul_2 : IsAsymptotic (truncEntropySum W (j + 1) (evenForm (basisVec 0))) Q (liftDigitFiltration D η l j c ((fun _ => c) ⊓ β) (evenForm (basisVec 0))) := by
     rw [← hMatrixIdentityIdentity_15, grImpl, add_le_iff_nonpos_right] at up
     exact pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm up (sq_nonneg _))
-  have isOpenMemTarget : ∀ L, IsUniformLocal L → IsAsymptotic (truncEntropySum W (j + 1) L) (shiftProj W c x L) (liftDigitFiltration D η l j c ((fun _ => c) ⊓ β) L) := by
+  have argumentInProof_479 : ∀ L, IsUniformLocal L → IsAsymptotic (truncEntropySum W (j + 1) L) (shiftProj W c x L) (liftDigitFiltration D η l j c ((fun _ => c) ⊓ β) L) := by
     intro L hL'
     obtain ⟨g, rfl⟩ := algebraicNumbersEqConj hL hL'
     rw [← eqvMatrix _ g _ hL, ← eqv g _ hL, liftDigitFiltration, ← (spanRange_5 (exactsConst hδ)).eqv g _ hL, IsAsymptotic, smulCommRootEq]
     exact distLeMul_2
   have hPowLeG := O.liftInProof_2 h hG
-  refine ⟨hδ, ⟨eqv, fun L hL' => ?_⟩, liftLeCard hx.isCenteredEquivariant.eqv c, fun L hL' => ?_, grImpl, isOpenMemTarget⟩
-  · simpa using ((isOpenMemTarget L hL').zMod_3 hL' hp (exactsConst hδ)).1 0
+  refine ⟨hδ, ⟨eqv, fun L hL' => ?_⟩, liftLeCard hx.isCenteredEquivariant.eqv c, fun L hL' => ?_, grImpl, argumentInProof_479⟩
+  · simpa using ((argumentInProof_479 L hL').zMod_3 hL' hp (exactsConst hδ)).1 0
   · obtain ⟨g, rfl⟩ := algebraicNumbersEqConj hL hL'
     rw [← eqv g _ hL, ← hPowLeG.isCenteredEquivariant.eqv g _ hL, matrixIdentity_11]
     refine (distIdentity_9 h hG O.T realInProof_82 (subset_closure ⟨_, hPowLeG.finsuppSingle_2 h hG 1 0⟩)).2.2.symm.trans ?_

@@ -73,11 +73,11 @@ theorem snd (u : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiegelBounds.S
   rw [OptimalSubvarieties.matrixInProof_45.formsEqEvalIff ε d] at topIdentity_2
   exact ⟨⟨𝒯, minpolyIdentity⟩, topIdentity_2⟩
 theorem satBal (u : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiegelBounds.SubringSubCondition_2) (al : OptimalSubvarieties.InfinitePlaceSpecCondition 6) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (denIsIntegral : PureShimuraBounds.K.IsIntegralFactorialCondition) : MatrixSubmoduleCompletionCondition :=
-    fun rangeIdentityPderivIdentity sat ixImpl bal satBal_2 F grImpl hF emb evalEqFderiv mp up totalDegreeIffEval n D μ₀ Γ s h₀ h₁ h₂ h₃ => by
+    fun rangeIdentityPderivIdentity sat ixImpl bal satBal_2 F grImpl hF emb argumentInProof_463 mp up argumentInProof_518 n D μ₀ Γ s h₀ h₁ h₂ h₃ => by
   have lt := rStrictBound grImpl
   obtain ⟨g, r, B, 𝔲, e, s1⟩ := emb n D μ₀ h₀ (s + 65536) (Nat.le_add_left _ _) (cardDistinct h₁ (Nat.le_add_right _ _))
-  obtain ⟨m₀, c₀, s2⟩ := evalEqFderiv n D μ₀ h₀ g r B 𝔲 e h₃ _ s1
-  obtain ⟨g', m, c, q, q0, q1Impl, cs, fromBlocksIdentity⟩ := bal B.D g m₀ c₀ _ (isOpenMemTarget denIsIntegral s1.2.2.1.1 (lt _)) s2
+  obtain ⟨m₀, c₀, s2⟩ := argumentInProof_463 n D μ₀ h₀ g r B 𝔲 e h₃ _ s1
+  obtain ⟨g', m, c, q, q0, q1Impl, cs, argumentInProof_473⟩ := bal B.D g m₀ c₀ _ (isOpenMemTarget denIsIntegral s1.2.2.1.1 (lt _)) s2
   choose! τ natDegreeEqQ using on g' _ m _ _ c B.D.mem
   replace s1 := starIdentity_2 s1 ((lt _).le.trans (rBound 8 _))
   have tendstoGtAtTop := (lt (s + 65536)).le.trans ((lt _).le.trans (rBound 8 _))
@@ -85,15 +85,15 @@ theorem satBal (u : SubmoduleFrameSubalgebraEmbGraphData) (go : MixedSiegelBound
   obtain ⟨M, hM⟩ : ∃ M, M = (SiegelOptimalBounds.E 9 (g + g' + 65536) + F R).factorial := ⟨_, rfl⟩
   have lv : ∀ k ≤ 9, MixedSiegelBounds.subringInProof k (g + g') M := fun k l => ⟨(Nat.factorial_pos _).trans_eq hM.symm,
     (Nat.factorial_dvd_factorial ((SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe l _).trans (Nat.le_add_right _ _))).trans hM.symm.dvd⟩
-  obtain ⟨Λ, lb, i1Impl, m1⟩ := mp n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R s1 cs natDegreeEqQ q0 q1Impl fromBlocksIdentity (lv 9 le_rfl)
+  obtain ⟨Λ, lb, i1Impl, m1⟩ := mp n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R s1 cs natDegreeEqQ q0 q1Impl argumentInProof_473 (lv 9 le_rfl)
     ((Nat.factorial_dvd_factorial (Nat.le_add_left _ _)).trans hM.symm.dvd)
   obtain ⟨⟨𝒯, minpolyIdentity⟩, topIdentity_2⟩ := snd u go al (lv 6 (by norm_num)) (r + 0)
   have finsuppAntidiagIffDegree : Monotone fun δ => F (δ + R + M) := fun _ _ l => grImpl.mono (by omega)
   have r1 : R ≤ F (R + M) := (Nat.le_add_right _ _).trans (lt _).le
   have k := rangeIdentityPderivIdentity n D μ₀ h₀ Λ _ _ _ _ 𝒯 _ _ (_ + 65536) _ (fun δ => ack 8 (δ + M + (r + 0))) lb.1 minpolyIdentity topIdentity_2 m1 (Nat.le_add_left _ _)
     (Nat.le_add_right _ _) finsuppAntidiagIffDegree (fun x => (by omega : x ≤ x + R + M).trans (lt _).le)
-    (totalDegreeIffEval n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R s1 cs natDegreeEqQ q0 q1Impl fromBlocksIdentity (lv 9 le_rfl) Λ lb m1)
-    (up n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R s1 cs natDegreeEqQ q0 q1Impl fromBlocksIdentity (lv 9 le_rfl) Λ lb) fun δ V v =>
+    (argumentInProof_518 n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R s1 cs natDegreeEqQ q0 q1Impl argumentInProof_473 (lv 9 le_rfl) Λ lb m1)
+    (up n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R s1 cs natDegreeEqQ q0 q1Impl argumentInProof_473 (lv 9 le_rfl) Λ lb) fun δ V v =>
       let ⟨ω, w, a, b, c⟩ := satBal_2 _ M (lv 9 le_rfl) _ δ V v
       have w := (Nat.le_mul_self ω).trans w
       ⟨a, b.trans w, fun W o i => (c W o i).imp fun _ p => ⟨p.1, PureShimuraBounds.B.isHomogeneousIdentity p.2.1 w, p.2.2⟩⟩

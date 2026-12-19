@@ -142,7 +142,7 @@ theorem isSymmZeroMatrix : SubalgebraEndIdemSupportIdentityData (mvPowerSeries_6
     obtain ⟨q, hq⟩ := y.2.2 l
     exact ⟨p + q, by rw [Matrix.add_apply, hp, hq, Nat.cast_add, add_div]⟩
 
-theorem submoduleEqPow_6 (H : LstSubgroupCondition) (b1Impl : B1Impl) (G : ValuationCondition g M c 𝒯) (submoduleInProof_8 : OffMonoBaseVarTData g (n + 1) M 𝒯) (D : distLeAdd g (n + 1) M (subInProof_14 n)) :
+theorem submoduleEqPow_6 (H : LstSubgroupCondition) (b1Impl : B1Impl) (G : ValuationCondition g M c 𝒯) (argumentInProof_510 : OffMonoBaseVarTData g (n + 1) M 𝒯) (D : distLeAdd g (n + 1) M (subInProof_14 n)) :
     ∃ d₀ m₀ : ℕ, (∀ i, (fun T => D.θ T i) ∈ submoduleInProof_61 g M d₀ (mvPowerSeries_6 n m₀)) ∧
       ∀ (s : ℂ) x, optionEquivLeftEqZero D.α (s • x) = s ^ d₀ • optionEquivLeftEqZero D.α x := by
   have : ∀ (o : Ox (n + 1)) i, ∃ a : ℕ, inlIdentity o i * inlIdentity o i = a := fun o i => by
@@ -163,7 +163,7 @@ theorem submoduleEqPow_6 (H : LstSubgroupCondition) (b1Impl : B1Impl) (G : Valua
       simp [dotProduct, mulVec, Matrix.single_apply, ite_and]
     simpa only [Finsupp.sum, e, hValuationLeOne, Nat.cast_sum, Nat.cast_mul] using this
   refine ⟨d₀, m₀, fun i => ?_, fun s x => funext fun i => ?_⟩
-  · have := prodMemSubmodule_2 isSymmZeroMatrix (D.α i).support fun x _ => powMemSubmodule_4 isSymmZeroMatrix ((valuationSubringGt H b1Impl G submoduleInProof_8 x).submoduleSubmodule (Q := mvPowerSeries_6 n (normedFieldEqNorm x.1 0))
+  · have := prodMemSubmodule_2 isSymmZeroMatrix (D.α i).support fun x _ => powMemSubmodule_4 isSymmZeroMatrix ((valuationSubringGt H b1Impl G argumentInProof_510 x).submoduleSubmodule (Q := mvPowerSeries_6 n (normedFieldEqNorm x.1 0))
       ⟨Matrix.IsSymm.ext fun a b => by simp [JacobiForms.evalGtIdentity, mul_comm], by simp [JacobiForms.evalGtIdentity, hValuationLeOne], fun j => ⟨normedFieldEqNorm x.1 j.succ, by
         simp [JacobiForms.evalGtIdentity, hValuationLeOne]⟩⟩) (D.α i x)
     simp only [mul_one, (h i).1, (h i).2] at this
@@ -173,20 +173,20 @@ theorem submoduleEqPow_6 (H : LstSubgroupCondition) (b1Impl : B1Impl) (G : Valua
   · simp only [optionEquivLeftEqZero, Finsupp.prod, Pi.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib,
       Finset.prod_pow_eq_pow_sum, (h i).1]
 
-theorem aevalIdentityIffSubgroup (H : LstSubgroupCondition) (st : SubgroupOverCondition) (polynomialMvPolynomial : MatrixPosSemidefCondition) (b1Impl : B1Impl) (generalPositionGt : SurjectiveDenSubgroupCondition) (G : ValuationCondition g M c 𝒯) (submoduleInProof_8 : OffMonoBaseVarTData g (n + 1) M 𝒯)
+theorem aevalIdentityIffSubgroup (H : LstSubgroupCondition) (st : SubgroupOverCondition) (polynomialMvPolynomial : MatrixPosSemidefCondition) (b1Impl : B1Impl) (generalPositionGt : SurjectiveDenSubgroupCondition) (G : ValuationCondition g M c 𝒯) (argumentInProof_510 : OffMonoBaseVarTData g (n + 1) M 𝒯)
     (D : distLeAdd g (n + 1) M (subInProof_14 n)) {Γ : Subgroup (submoduleAddSubmonoid g)} {subgroupInProof_15 : Subgroup (submoduleAddSubmonoid (g + (n + 1)))} (hP : ∀ γ ∈ subgroupInProof_15, baseVarInProof γ)
     (ex : ∀ γ₀ ∈ Γ, ∀ x : idealMvPowerSeries_2 g → ℤ, ∃ γ ∈ subgroupInProof_15, ProjectiveVarietiesCondition_5 γ γ₀ (comapIffValuation n x) 0) {h : Pt (g + (n + 1)) → ℂ} (hh : h ∈ F.isHomogeneousIdentity D.θ) :
     ∃ f ∈ fromRowsInProof Γ n, ∀ p ∈ jacobiDomain g n, f p = 0 ↔ ∃ γ ∈ subgroupInProof_15, h (arithmeticActionImpl γ.1 (mvPolynomialPolynomial_3 p)) = 0 := by
   classical
   obtain ⟨k, P, hom, -, rfl⟩ := hh
-  obtain ⟨d₀, m₀, t1, t2⟩ := submoduleEqPow_6 H b1Impl G submoduleInProof_8 D
+  obtain ⟨d₀, m₀, t1, t2⟩ := submoduleEqPow_6 H b1Impl G argumentInProof_510 D
   obtain ⟨e, e0, mvPolynomialAddBound⟩ := wt H st G.maxIdentity (θ := co (r := n + 1) M) fun T t x => spanBoundIdentity b1Impl t x
-  obtain ⟨S, hS⟩ := submoduleInProof_8.fin
+  obtain ⟨S, hS⟩ := argumentInProof_510.fin
   have w := powMemSubmodule_4 isSymmZeroMatrix (evalMemSubmodule isSymmZeroMatrix t1 hom) (2 * e)
   rw [mul_assoc] at w
   obtain ⟨j, Φ, a, b, d⟩ := expIdentity_10 H G.maxIdentity hP (Γ₁ := subgroupInProof_5 g (n + 1) M) (mulMembership_10 S.finite_toSet fun γ m =>
     ((hS γ (hP γ m)).2).imp fun _ x => ⟨x.1, x.2.2⟩) isSymmZeroMatrix w fun γ m T t => by
-      obtain ⟨m1, prodEqMul⟩ := (submoduleInProof_8.mem γ).1 m
+      obtain ⟨m1, prodEqMul⟩ := (argumentInProof_510.mem γ).1 m
       obtain ⟨s, -, hs⟩ := prodEqMul T t
       have : eval (s ^ d₀ • optionEquivLeftEqZero D.α (co M T)) P = (s ^ d₀) ^ k * eval (optionEquivLeftEqZero D.α (co M T)) P :=
         colIdentityMemValuationSubring.aevalIdentity_33 hom (RingHom.id ℂ) (s ^ d₀) _

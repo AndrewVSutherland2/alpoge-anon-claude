@@ -128,10 +128,10 @@ theorem KillingFormToSubmoduleCondition.box (h : S.KillingFormToSubmoduleConditi
     by push_cast; linarith, hD, hD'⟩
 theorem KillingFormToSubmoduleCondition.smul (h : S.KillingFormToSubmoduleCondition x w) (t : ℝ≥0) : S.KillingFormToSubmoduleCondition (t • x) fun p => t • w p := by
   obtain ⟨y, hy, hn⟩ := h
-  obtain ⟨y', hy', -, isOpenMemTarget, -⟩ := InlCondition.smul hy t
+  obtain ⟨y', hy', -, argumentInProof_479, -⟩ := InlCondition.smul hy t
   exact ⟨y', hy', tendstoGtDist_6 ((filterPrimesIdentity_3 2).add (hn.const_mul_left t)) (.of_forall fun p =>
     (dist_triangle _ (S.A.reduceFiltration p.2 (t • y p.1)) _).trans (add_le_add
-      (((ArithmeticGaussianGeometry.distBound_3 p.2).dist_le_mul _ _).trans (by simpa using isOpenMemTarget p.1))
+      (((ArithmeticGaussianGeometry.distBound_3 p.2).dist_le_mul _ _).trans (by simpa using argumentInProof_479 p.1))
       (le_of_eq (by rw [ArithmeticGaussianGeometry.resIdentity, RadialMetricAction.distIdentity]))))⟩
 theorem KillingFormToSubmoduleCondition.valuationStrictBound (h : S.KillingFormToSubmoduleCondition x w) (g : RenamingSeq) : S.KillingFormToSubmoduleCondition (g • x) fun p => g p.1 • w p := by
   obtain ⟨y, hy, hn⟩ := h

@@ -119,9 +119,9 @@ theorem toNNRealDist (h : IsAdmissibleWindow p η l) {α : ℝ} (hα : 2 * Real.
       normLeBoundedContinuousFunction (T.G j) (T.G (j + 1)) α (isHomogeneousMemAlgebraMap E₁ E₂ t) ⊞₂ T.G j E₂ := OnePointCondition.labIdentity_2 (T.addIdentity_101 j hj α le) hE
   have hx : ∀ v, x v = toNNRealSubmodule_2 η l • (normLeBoundedContinuousFunction (T.G j) (T.G (j + 1)) α (isHomogeneousMemAlgebraMap E₁ E₂ (c v)) ⊞₂ T.G j E₂) := fun v => by
     simp only [x, toNNRealIdentity_4 _ _ α.coe_nonneg, Real.toNNReal_coe]
-  obtain ⟨norm, -, isOpenMemTarget⟩ := T.zeroGe j hj α le (rangeBound p c) E₁ E₂ (existsIdealMvPolynomial p s) hE
+  obtain ⟨norm, -, argumentInProof_479⟩ := T.zeroGe j hj α le (rangeBound p c) E₁ E₂ (existsIdealMvPolynomial p s) hE
     (by rw [onePointIdentity hc, mul_comm (k : ℝ)]; exact (div_le_iff₀ k₀).1 hα)
-  rw [← univIdentity_3 (z := x) fun v => by rw [hx, label]; rfl, onePointIdentity hc] at norm isOpenMemTarget
+  rw [← univIdentity_3 (z := x) fun v => by rw [hx, label]; rfl, onePointIdentity hc] at norm argumentInProof_479
   refine ⟨fun v => ?_, ?_⟩
   · have argumentInProof_159 : radius (x v) ^ 2 = radius ((lo η l).toNNReal •
         lab (normLeBoundedContinuousFunction (T.G j) (T.G (j + 1)) α) (T.G j) E₁ E₂ (existsIdealMvPolynomial p s)) ^ 2 := by
@@ -132,7 +132,7 @@ theorem toNNRealDist (h : IsAdmissibleWindow p η l) {α : ℝ} (hα : 2 * Real.
   · obtain ⟨hTsubLeSelf, -, -⟩ := T.zModGt_2 j hj (α - (k : ℝ≥0)⁻¹) (tsub_le_self.trans le)
     obtain ⟨hAboveInv, -, above⟩ := T.zModGt_2 j hj (k : ℝ≥0)⁻¹ (inv'.trans le)
     have shift := OnePointCondition.trans (T.addIdentity_101 j hj _ (tsub_le_self.trans le)) hTsubLeSelf.eqv low hAboveInv.eqv above
-    rw [shift.labIdentity_2 hE] at isOpenMemTarget
+    rw [shift.labIdentity_2 hE] at argumentInProof_479
     rwa [coe_inv, ← NNReal.coe_sub inv', toNNRealIdentity_4 _ _ (NNReal.coe_nonneg _), toNNRealIdentity_4 _ _ (NNReal.coe_nonneg _),
       Real.toNNReal_coe, Real.toNNReal_coe]
 
@@ -140,8 +140,8 @@ omit [W.IsDense] in
 theorem distLeMul_6 (s : ℤ) : dist (hZImpl p c (fun v => T.q j (isHomogeneousMemAlgebraMap E₁ E₂ (c v)) ⊞₂ hiN η l • T.G j E₂) s)
     ((k : ℝ≥0) • (T.q j (isHomogeneousMemAlgebraMap E₁ E₂ s) ⊞₂ hiN η l • T.G j E₂)) ≤ 7 * l * √(windowMass η) := by
   have label := OnePointCondition.labIdentity_2 (y := PrimePowerFiltrationRule.mul (hiEndNNReal η l) (T.G j)) (T.hLtInProof_3 j hj) hE
-  have isOpenMemTarget := T.labDist j hj (rangeBound p c) E₁ E₂ (existsIdealMvPolynomial p s) hE ((onePointIdentity hc).symm ▸ hk)
-  dsimp only at isOpenMemTarget
-  rwa [← univIdentity_3 fun v => label (c v), onePointIdentity hc, label] at isOpenMemTarget
+  have argumentInProof_479 := T.labDist j hj (rangeBound p c) E₁ E₂ (existsIdealMvPolynomial p s) hE ((onePointIdentity hc).symm ▸ hk)
+  dsimp only at argumentInProof_479
+  rwa [← univIdentity_3 fun v => label (c v), onePointIdentity hc, label] at argumentInProof_479
 
 end ArithmeticProofFramework.ResidueGeometry.SrcSubMembershipConstSrcData

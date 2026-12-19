@@ -225,7 +225,7 @@ theorem boundRange_2 {n : ℕ → ℕ} (compare : CharZeroDegreeLeCondition_4) (
     (largeImpl : ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → LogDerivHeightBound 𝒟 err → toAffinePoint_2 𝒟 err)
     (key : ∀ 𝒟 err, (∀ L, 0 ≤ L → Monotone fun C => err C L) → LogDerivHeightBound 𝒟 err → CenterInvariant n 𝒟 err)
     (field : CenterInvariantUnivCondition) (powLeDist : UnivCenterInvariantCondition) (evalEqMul_2 : ArithmeticCondition_311) (degree : CenterInvariantCondition)
-    (finsuppEqAdd : ArithmeticCondition_79) : CMFieldPropertiesRangeSumCondition := by
+    (argumentInProof_472 : ArithmeticCondition_79) : CMFieldPropertiesRangeSumCondition := by
   have weak : ∀ L : ℝ, 0 ≤ L → Monotone fun C : ℝ => C * (1 + L) := fun L hL _ _ h =>
     mul_le_mul_of_nonneg_right h (by linarith)
   have elimInProof_3 : ∀ L : ℝ, 0 ≤ L → Monotone fun C : ℝ => L + C := fun L _ _ _ h => by simpa using h
@@ -235,6 +235,6 @@ theorem boundRange_2 {n : ℕ → ℕ} (compare : CharZeroDegreeLeCondition_4) (
     exact ⟨hs, evalEqMul_2 facts hs⟩
   · have hd := degree compare facts n model (fun d => largeImpl _ _ elimInProof_3 (argumentInProof_163 _ _ (h d)))
       fun d => key _ _ elimInProof_3 (argumentInProof_163 _ _ (h d))
-    exact ⟨hd, finsuppEqAdd compare hd⟩
+    exact ⟨hd, argumentInProof_472 compare hd⟩
 
 end Corollaries.Curves

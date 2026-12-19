@@ -11,7 +11,7 @@ theorem injNeIffMap : CramerGeneratesSolutionsGlobalData → CardFilterCardCondi
   obtain ⟨μ, κ, h, hG, n⟩ := smImpl k φ x on
   rw [eval₂_mul] at n
   have := RingHom.ker_isPrime (eval₂Hom φ x)
-  obtain ⟨Q, natDegreeEqEval, le, algebraMapIffMul, c0⟩ := T2Impl.transitionMapImpl (G ∘ μ) κ (RingHom.ker (eval₂Hom φ x)) (fun i => on.2 _ (Ideal.subset_span ⟨μ i, rfl⟩)) (right_ne_zero_of_mul n)
+  obtain ⟨Q, argumentInProof_493, le, algebraMapIffMul, c0⟩ := T2Impl.transitionMapImpl (G ∘ μ) κ (RingHom.ker (eval₂Hom φ x)) (fun i => on.2 _ (Ideal.subset_span ⟨μ i, rfl⟩)) (right_ne_zero_of_mul n)
   obtain ⟨ψ, hψ⟩ : ∃ ψ : AddSubmonoidSubmoduleCarrier N A →+* Q.ResidueField, ∀ g, ψ g = 0 ↔ g ∈ Q := ⟨algebraMap _ _, fun _ => Ideal.algebraMap_residueField_eq_zero⟩
   obtain ⟨χ, hχ⟩ : ∃ χ : FractionRing A →+* Q.ResidueField, ∀ a, χ (algebraMap A _ a) = (ψ.comp C) a :=
     ⟨_, IsFractionRing.lift_algebraMap ((injective_iff_map_eq_zero _).2 fun a z => c0 a ((hψ _).1 z))⟩
@@ -28,7 +28,7 @@ theorem injNeIffMap : CramerGeneratesSolutionsGlobalData → CardFilterCardCondi
       rw [toAffinePoint, ← mm]
       exact Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨j, rfl⟩)) he)
   have z : eval₂Hom φ x (X l ^ e * f) = 0 := le ((hψ _).1 ((ev _).symm.trans ((Ideal.span_le (I := RingHom.ker (eval₂Hom χ fun i => ψ (X i)))).2
-    (Set.range_subset_iff.2 fun j => (ev _).trans ((hψ _).2 ((natDegreeEqEval.mem_or_mem (algebraMapIffMul (hG j))).resolve_left fun q => left_ne_zero_of_mul n (le q)))) m)))
+    (Set.range_subset_iff.2 fun j => (ev _).trans ((hψ _).2 ((argumentInProof_493.mem_or_mem (algebraMapIffMul (hG j))).resolve_left fun q => left_ne_zero_of_mul n (le q)))) m)))
   rw [map_mul, map_pow, eval₂Hom_X'] at z
   exact (mul_eq_zero.1 z).resolve_left (pow_ne_zero e xl)
 end ProjectiveVarieties

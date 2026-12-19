@@ -173,13 +173,13 @@ theorem stepIdentity_17 (hp : 3 ≤ p) (hγ : IsBoundedWeight p γ) :
     D.univIciIndicatorIdentity β E a γ = val ((D.boundedDegreeMembership β fun α => E (some α)).step a) * radius (D.weightedFiltration γ (E none)) ^ 2 := by
   have := D.isFiniteMeasureInProof
   obtain ⟨f, hf⟩ := hγ.simpleFuncGeTendsto D.icoEqZero
-  have isOpenMemTarget : Tendsto (fun n => dist (D.weightedFiltration (f n) (E none)) (D.weightedFiltration γ (E none))) atTop (𝓝 0) := by
+  have argumentInProof_479 : Tendsto (fun n => dist (D.weightedFiltration (f n) (E none)) (D.weightedFiltration γ (E none))) atTop (𝓝 0) := by
     simpa only [← D.distEqSubmodule (measurableFiniteRange _) hγ (hE.ackMembership none), Real.sqrt_sq dist_nonneg, Real.sqrt_zero]
       using hf.sqrt
   have hTendstoGtLam_3 : Tendsto (fun n => √(D.univIciIndicatorIdentity β E a (f n))) atTop (𝓝 √(D.univIciIndicatorIdentity β E a γ)) :=
     tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg)
-      (fun n => D.distIndicatorIdentity hβ hE a (measurableFiniteRange _) hγ) isOpenMemTarget)
-  have hTendstoIffDistTendstoZeroIdentity_2 := ((((tendsto_iff_dist_tendsto_zero.2 isOpenMemTarget).dist (tendsto_const_nhds (x := 0))).pow 2).const_mul
+      (fun n => D.distIndicatorIdentity hβ hE a (measurableFiniteRange _) hγ) argumentInProof_479)
+  have hTendstoIffDistTendstoZeroIdentity_2 := ((((tendsto_iff_dist_tendsto_zero.2 argumentInProof_479).dist (tendsto_const_nhds (x := 0))).pow 2).const_mul
     (val ((D.boundedDegreeMembership β fun α => E (some α)).step a))).sqrt
   simp only [D.stepIdentity_56 hβ hE a hp] at hTendstoGtLam_3
   exact (Real.sqrt_inj (L2Filtration.univIciNonneg _ _ _) (mul_nonneg (CompleteRankLattice.padicValRatNonneg _) (sq_nonneg _))).1

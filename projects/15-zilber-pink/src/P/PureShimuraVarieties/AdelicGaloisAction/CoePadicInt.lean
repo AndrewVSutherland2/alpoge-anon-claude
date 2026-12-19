@@ -188,7 +188,7 @@ lemma nonunitsConditionMatrix {γ : memPts D.n} (g : γ ∈ D.subMembership 3) :
 lemma idealMemAdjoin {T : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)} {c : MatrixMvPolynomialCondition D.n ℝ} (m : c ∈ D.X) (t : c ∈ T) (h : ∀ y, y ∈ T ↔ ∀ x ∈ T, ad D.L ℝ x *ᵥ y = 0) :
     ∃ a ∈ T, ∀ v, ad D.L ℝ a *ᵥ ad D.L ℝ a *ᵥ v = 0 → v ∈ T := by
   have cm : ∀ a ∈ T, ∀ b ∈ T, Commute (ad D.L ℝ a) (ad D.L ℝ b) := fun a p b q => sub_eq_zero.1 (by rw [← mulIdentity_3, (h b).1 q a p, valueEqZero])
-  obtain ⟨a, p, aevalEqZero⟩ := (measure fun a => Module.finrank ℝ (LinearMap.ker (ad D.L ℝ a).mulVecLin)).wf.has_min T ⟨c, t⟩
+  obtain ⟨a, p, argumentInProof_447⟩ := (measure fun a => Module.finrank ℝ (LinearMap.ker (ad D.L ℝ a).mulVecLin)).wf.has_min T ⟨c, t⟩
   have sk : ∀ v, ad D.L ℝ a *ᵥ ad D.L ℝ a *ᵥ v = 0 → ad D.L ℝ a *ᵥ v = 0 := fun v z => by_contra fun o =>
     ((matrixPosDef (yMemPts m)).dotProduct_mulVec_pos o).ne' (by
       rw [star_trivial, matrixInProof_17, neg_mulVec, ← mulVec_mulVec, dotProduct_neg, vecMulTransposeDotProductMulVecEq, mulVec_mulVec _ (ad D.L ℝ a), matrixInProof_21,
@@ -206,7 +206,7 @@ lemma idealMemAdjoin {T : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)} {
     congrArg Subtype.val ((injective_iff_map_eq_zero _).1 s1 ⟨_, w, rfl⟩ (by
       change ad D.L ℝ a *ᵥ ad D.L ℝ a *ᵥ w + s • ad D.L ℝ b *ᵥ ad D.L ℝ a *ᵥ w = 0
       rw [← smul_mulVec, ← add_mulVec, ← matrixMapSmulEq, ← addIdentity_2, mulVec_mulVec, (cm _ r a p).eq, ← mulVec_mulVec,
-        show ad D.L ℝ (a + s • b) *ᵥ w = 0 from k, mulVec_zero]))) (not_lt.1 (aevalEqZero _ r))
+        show ad D.L ℝ (a + s • b) *ᵥ w = 0 from k, mulVec_zero]))) (not_lt.1 (argumentInProof_447 _ r))
   have k : ad D.L ℝ (a + s • b) *ᵥ v = 0 := e.ge (sk v z)
   rw [addIdentity_2, matrixMapSmulEq, add_mulVec, sk v z, zero_add, smul_mulVec] at k
   exact (smul_eq_zero.1 k).resolve_left s0

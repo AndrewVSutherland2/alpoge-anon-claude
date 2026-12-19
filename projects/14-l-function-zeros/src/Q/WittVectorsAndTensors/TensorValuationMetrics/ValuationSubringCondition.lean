@@ -101,7 +101,7 @@ lemma exists_sharp_card_le_two_rpow_sqrt : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#
     ∀ c' < c, 0 < c' → ∃ m : ℕ, 0 < m ∧ ∀ k : ℕ, ∃ n l, 2 ^ (c' * √m * k) ≤ (#(idealInclusion n
         (k * k * m) l) : ℝ) := by
   let F : ℕ × ℕ × ℕ → ℝ := fun p => Real.logb 2 #(idealInclusion p.1 p.2.1 p.2.2) / √p.2.1
-  have logLeNatAbs : ∀ (N : ℕ) (r : ℝ), 0 ≤ r → (Real.logb 2 N ≤ r ↔ (N:ℝ) ≤ 2 ^ r) := fun N r tendstoGtAtTop => by
+  have argumentInProof_481 : ∀ (N : ℕ) (r : ℝ), 0 ≤ r → (Real.logb 2 N ≤ r ↔ (N:ℝ) ≤ 2 ^ r) := fun N r tendstoGtAtTop => by
     rcases N with _ | N
     · simp [tendstoGtAtTop]; positivity
     · exact Real.logb_le_iff_le_rpow one_lt_two (by positivity)
@@ -109,7 +109,7 @@ lemma exists_sharp_card_le_two_rpow_sqrt : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#
     rintro _ ⟨⟨n, m, l⟩, rfl⟩
     rcases m.eq_zero_or_pos with rfl | m0
     · simp [F]
-    refine div_le_of_le_mul₀ (by positivity) (by positivity) ((logLeNatAbs _ _ (by positivity)).2
+    refine div_le_of_le_mul₀ (by positivity) (by positivity) ((argumentInProof_481 _ _ (by positivity)).2
       ((idealInclusionLePow_2 n m l _ m.sqrt.succ_pos m.lt_succ_sqrt.le).trans ?_))
     rw [← Real.rpow_natCast]; gcongr; · norm_num
     have := Real.nat_sqrt_le_real_sqrt (a := m)
@@ -125,7 +125,7 @@ lemma exists_sharp_card_le_two_rpow_sqrt : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#
     rcases m.eq_zero_or_pos with rfl | m0
     · simpa using (show #(idealInclusion n 0 l) ≤ _ from card_filter_le ..).trans (by simp [powBoundCastInjective] : #(powBoundCastInjective
         (n := n) 0) ≤ 1)
-    exact (logLeNatAbs _ _ (by positivity)).1 ((div_le_iff₀ (by positivity)).1 (le_ciSup valuationLePow (n, m, l)))
+    exact (argumentInProof_481 _ _ (by positivity)).1 ((div_le_iff₀ (by positivity)).1 (le_ciSup valuationLePow (n, m, l)))
   refine ⟨_, c0, up, fun n j => ?_, fun c' hc c1 => ?_⟩
   · have equivPerm : ∀ S : Fin n → ℕ, ∑ r, S r ≤ wt S := fun S => sum_le_sum fun r _ => by nlinarith
     refine (Nat.cast_le.2 ((card_le_card (t := ({p ∈ (range (j + 1) ×ˢ range (j + 1))     ×ˢ range
@@ -150,7 +150,7 @@ lemma exists_sharp_card_le_two_rpow_sqrt : ∃ c : ℝ, 0 < c ∧ (∀ n m l, (#
   have m0 : 0 < m := m.eq_zero_or_pos.resolve_left (by rintro rfl; simp [F] at hm; linarith)
   refine ⟨m, m0, fun k => ⟨_, _, le_trans ?_ (Nat.cast_le.2 (idealInclusionIdentity_9 n m l k))⟩⟩
   rw [Real.rpow_mul_natCast two_pos.le, Nat.cast_pow]; gcongr
-  exact le_of_not_ge fun e => hm.not_ge (div_le_of_le_mul₀ (by positivity) c1.le ((logLeNatAbs _ _
+  exact le_of_not_ge fun e => hm.not_ge (div_le_of_le_mul₀ (by positivity) c1.le ((argumentInProof_481 _ _
       (by positivity)).2 e))
 
 variable {K V X Y ι : Type} [Field K] [Fintype V] [DecidableEq V] [Inhabited V]

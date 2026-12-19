@@ -62,7 +62,7 @@ theorem isIntegralToSubring (evalEqPow : ProConditionCharPCondition) (indFinBasi
   have t0 : ∀ a ∈ W L p, algebraMap K L (Algebra.trace K L a) ∈ W L p ∧
       o.β (Algebra.trace _ _ (submoduleInProof_2 (W L p) a)) = submoduleInProof_2 _ (algebraMap K L (Algebra.trace K L a)) := fun a h =>
     ⟨o.boundedDegreeRename_2.1.ge (b4Impl a h).1, (congrArg o.β (b4Impl a h).2).trans (o.boundedDegreeRename_2.2 _)⟩
-  have submoduleInProof_8 : ∀ {V : Submodule ℚ L} {x}, x ∈ V → submoduleInProof_2 _ x ∈ grpOver (W ℚ p) (W L p) V := fun h => subset_span ⟨_, h, rfl⟩
+  have argumentInProof_510 : ∀ {V : Submodule ℚ L} {x}, x ∈ V → submoduleInProof_2 _ x ∈ grpOver (W ℚ p) (W L p) V := fun h => subset_span ⟨_, h, rfl⟩
   have finsuppAntidiagIffDegree : ∀ {V : Submodule ℚ L}, V ≤ U → grpOver (W ℚ p) (W L p) V ≤ grpOver _ _ U := fun h => span_mono (Set.image_mono h)
   have := sMemEval (τ := o.β.toAddMonoidHom.comp (Algebra.trace (ValuationSubringOverCondition (W K p)) (ValuationSubringOverCondition (W L p))).toAddMonoidHom) (d := submoduleInProof_2 _ d) (e := e) hp hC.lin
     hC.mon hC.gen o.β.range (by
@@ -74,13 +74,13 @@ theorem isIntegralToSubring (evalEqPow : ProConditionCharPCondition) (indFinBasi
       have t := fun l => t0 _ (mul_mem (weightInProof l).1 h)
       refine ((congrArg _ (du x)).trans (submoduleIdentity_18 fun l => mul_mem (t l).1 (weightInProof l).2)).trans (sum_congr rfl fun l _ => ?_)
       rw [submoduleIdentity_6 (t l).1 (weightInProof l).2, ← (t l).2, submoduleIdentity_6 (weightInProof l).1 h]; rfl)
-    (submoduleEqW (W := W L p) ▸ submoduleInProof_8 wittVector) (fun l => ⟨submoduleInProof_8 (u4 l).1, submoduleInProof_8 (u4 l).2⟩) (fun a h b h' c h'' => by
+    (submoduleEqW (W := W L p) ▸ argumentInProof_510 wittVector) (fun l => ⟨argumentInProof_510 (u4 l).1, argumentInProof_510 (u4 l).2⟩) (fun a h b h' c h'' => by
       obtain ⟨a, i, w, rfl⟩ := (a2 p U a).1 h
       obtain ⟨b, i', w', rfl⟩ := (a2 p U b).1 h'
       obtain ⟨c, i'', w'', rfl⟩ := (a2 p U c).1 h''
       have t := t0 _ (mul_mem w (mul_mem w' w''))
       rw [← submoduleIdentity_6 w' w'', ← submoduleIdentity_6 w (mul_mem w' w''), Q, ← submoduleEqSubring wz, ← b2Impl.1]
-      have := submoduleInProof_8 (hd (algebraMap K L (Algebra.trace K L (a * (b * c)))) ⟨_, mul_mem_mul i (mul_mem_mul i' i''), rfl⟩)
+      have := argumentInProof_510 (hd (algebraMap K L (Algebra.trace K L (a * (b * c)))) ⟨_, mul_mem_mul i (mul_mem_mul i' i''), rfl⟩)
       rw [submoduleIdentity_6 wd t.1, ← t.2] at this
       exact this)
     (show j ≤ p by nlinarith) (mul_le_mul' (pow_le_pow_left' (finsuppAntidiagIffDegree u1) j) (finsuppAntidiagIffDegree (primrecGtUnpair r hr)) hg)
@@ -88,7 +88,7 @@ theorem isIntegralToSubring (evalEqPow : ProConditionCharPCondition) (indFinBasi
     rw [Q, ← submoduleEqSubring wz] at h
     obtain ⟨a, i, w, rfl⟩ := (a2 p (Q ℚ z (e * 3)) a).1 (span_mono (Set.image_mono subset_span) h)
     obtain ⟨b, i', w', rfl⟩ := (a2 p U b).1 h'
-    exact submoduleIdentity_6 w w' ▸ submoduleInProof_8 (mul_mem_mul i i')) this)
+    exact submoduleIdentity_6 w w' ▸ argumentInProof_510 (mul_mem_mul i i')) this)
   exact ⟨_, ⟨x, i, rfl⟩, (submoduleIdentity_6 (pow_mem weightInProof_8 3) w).trans (by
     rw [v, submoduleIdentity_13 weightInProof_8, ← mul_assoc, ← mul_pow, ← submoduleIdentity_6 weightInProof_8 wd, inv_mul_cancel₀ d0, submoduleEqW, one_pow, one_mul])⟩
 end UniformBoundedness.ReductionModP

@@ -52,11 +52,11 @@ def CountingFieldsCondition_3 : Prop := SubfieldsPrimeCondition → AtMostFinran
 def CountingFieldsCondition_6 : Prop := NumberFieldAlgebraMapCondition_2 → CharZeroFiniteDimensionalCondition_3 → AtMostFinrankCondition_4 → NumberFieldFinrankCondition_274
 def CountingFieldsCondition_2 : Prop := NumberFieldFinrankCondition_274 → NumberFieldFinrankCondition_170
 
-theorem hyperbolicGtAck (core : AtMostFinrankCondition_3) (dvd : NumberFieldPrimeCondition_6) (atTopAlgebraMap : NumberFieldIsGaloisCondition_35) (le : NumberFieldIsGaloisCondition_41) (root : NumberFieldAlgebraMapCondition_2)
+theorem hyperbolicGtAck (core : AtMostFinrankCondition_3) (dvd : NumberFieldPrimeCondition_6) (argumentInProof_451 : NumberFieldIsGaloisCondition_35) (le : NumberFieldIsGaloisCondition_41) (root : NumberFieldAlgebraMapCondition_2)
     (roots : CharZeroFiniteDimensionalCondition_3) (formallyUnramifiedLocalization : CountingFieldsCondition) (multiplicity : CountingFieldsCondition_4) (index : CountingFieldsCondition_5)
     (multiplicityInProof : CountingFieldsCondition_3) (classes : CountingFieldsCondition_6) (torsion : CountingFieldsCondition_2) :
     AtMostFinrankCondition_4 ∧ AtMostFinrankCondition_6 ∧ AtMostFinrankCondition_2 ∧ AtMostFinrankCondition_5 ∧ NumberFieldFinrankCondition_170 :=
   have h := formallyUnramifiedLocalization dvd core
-  ⟨h, (multiplicity h).1, (multiplicity h).2, multiplicityInProof (index atTopAlgebraMap le) h, torsion (classes root roots h)⟩
+  ⟨h, (multiplicity h).1, (multiplicity h).2, multiplicityInProof (index argumentInProof_451 le) h, torsion (classes root roots h)⟩
 
 end CountingFields.EvalDistinctExpSymCondition

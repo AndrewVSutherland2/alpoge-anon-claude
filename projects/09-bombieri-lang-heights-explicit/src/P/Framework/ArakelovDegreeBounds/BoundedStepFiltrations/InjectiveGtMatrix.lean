@@ -133,13 +133,13 @@ theorem existsArithmeticSubIff (hA : NumberFieldAlgebraMapCondition d C) (h₀ :
     rw [hρ]
     push_cast
     linarith [Nat.ceil_lt_add_one intermediateFieldFrame]
-  choose z fin cellInProof ht isOpenMemTarget mean using fun v => (hy v).inlBound hA (R' := ρ) one_pos (by
+  choose z fin cellInProof ht argumentInProof_479 mean using fun v => (hy v).inlBound hA (R' := ρ) one_pos (by
     rw [hρ]
     push_cast
     linarith [Nat.le_ceil R])
   have int : ∀ v, BinaryForms.IsIntegerStepWithin (z v) ρ := fun v => supportMonomialIff.1 (cellInProof v)
   obtain ⟨range, hRangeInt, hRangeInt_2⟩ := stepConditionEqFin int fin
-  have dEqAdd := finEqMul int fin
+  have argumentInProof_457 := finEqMul int fin
   have hLamEqBy_6 : ((3 * ρ : ℕ) : ℝ) ≤ s.lam ^ (c + 1) := by
     push_cast
     rw [pow_succ]
@@ -163,25 +163,25 @@ theorem existsArithmeticSubIff (hA : NumberFieldAlgebraMapCondition d C) (h₀ :
     gcongr
   · refine (L2Filtration.rBound_2 (L := A.M.Sub Unit) A.mass _).trans (hRangeInt_2.trans ?_)
     have : ∀ v, radius (z v) ≤ radius (y v) + 2 := fun v => by
-      linarith [dist_triangle (z v) (y v) 0, isOpenMemTarget v, show radius (z v) = dist (z v) 0 from rfl,
+      linarith [dist_triangle (z v) (y v) 0, argumentInProof_479 v, show radius (z v) = dist (z v) 0 from rfl,
         show radius (y v) = dist (y v) 0 from rfl]
     simp only [Fin.sum_univ_three]
     linarith [this 0, this 1, this 2]
   · have sumNeZero : 0 ≤ s.lam ^ (c + 1) := by positivity
     have log : Real.log (2 * E.H * E.sumR) ≤ s.lam ^ (c + 2) := by
       refine (Real.log_le_self (by positivity)).trans ?_
-      rw [dEqAdd, show E.H = 3 from rfl]
+      rw [argumentInProof_457, show E.H = 3 from rfl]
       push_cast at hLamEqBy_6 ⊢
       linarith
     have htJ : ∑ v, d.D (E.z v) ≤ s.J ^ 4 := hSumEqBy.trans (by nlinarith [pow_le_pow_left₀ (by norm_num) hJImpl 3])
-    refine (fib E (by rw [dEqAdd]; linarith) log htJ).mono (anti (by omega)) fun p hp yb => ?_
+    refine (fib E (by rw [argumentInProof_457]; linarith) log htJ).mono (anti (by omega)) fun p hp yb => ?_
     obtain ⟨E', red, hSdiffSubsetIdentity, e⟩ := finIdentity p.1 (idealLeOne p) int fin
     have h₁ : dist (A.reduceFiltration p.1 (E.ringHomBound (atTopElim (6, 1))).shiftByNegFirstMoment) (A.reduceFiltration p.1 (E.ringHomBound (atTopElim (6, 1)))) ≤ 6 :=
       (distBound_3 _ _ _).trans ((distIdentity_7 (L := A.M.Sub Unit) A.mass _).trans_le spanUniv_33)
     have h₂ := (hp E' red (6, 1) hSdiffSubsetIdentity).trans (anti (Nat.zero_le _))
     have h₃ := distBound_19 p.1 (injectiveGtAlgebraicClosure (idealLeOne p)) (fun v => A.reduceFiltration p.1 (z v)) yb 6
     have h₄ : ∀ v, dist (A.reduceFiltration p.1 (z v)) (yb v) ≤ 2 + dist (A.reduceFiltration p.1 (y v)) (yb v) := fun v =>
-      (dist_triangle _ (A.reduceFiltration p.1 (y v)) _).trans (by linarith [distBound_3 p.1 (z v) (y v), isOpenMemTarget v])
+      (dist_triangle _ (A.reduceFiltration p.1 (y v)) _).trans (by linarith [distBound_3 p.1 (z v) (y v), argumentInProof_479 v])
     rw [e, Sc.tiImpl, pow_zero] at h₂
     refine (dist_triangle4 _ _ _ _).trans ((add_le_add_three h₁ h₂ h₃).trans ?_)
     simp only [Fin.sum_univ_three]

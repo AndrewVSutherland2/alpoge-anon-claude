@@ -17,8 +17,8 @@ theorem submoduleCondition_32 (hO : SpecialClosureComplexity.ValuationSubringCon
   obtain ⟨q₀, _, q0, hC⟩ : ∃ q ≤ PureShimuraBounds.A 4 R₀, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h : SpecialClosureComplexity.SubmoduleSpanCondition_20 => h D.n) q := ⟨_, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, hC D.n⟩
   obtain ⟨⟨continuousGtFderiv, _, hD⟩, cBImpl, linearIndependentInProof_56, hB⟩ := hf ((D.n + q₀ + 1) ^ (D.n + q₀ + 1)) (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity)
   replace factorialBoundIdentity : PureShimuraBounds.IsLarge submoduleInProof_30 := le_trans factorialBoundIdentity hLe_70
-  refine ⟨cBImpl, linearIndependentInProof_56, (((gam_2 + 2) * matrixInProof_11 + 2) * continuousGtFderiv + 2) * cBImpl + ((gam_2 + 2) * matrixInProof_11 + (((gam_2 + 2) * matrixInProof_11 + 2) * continuousGtFderiv + 2) * cBImpl) + 1, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y U B am totalDegreeIffEval valuationBound => ?_⟩
-  obtain ⟨x, 𝔱, δ, tr, le⟩ := hT y U B am totalDegreeIffEval valuationBound
+  refine ⟨cBImpl, linearIndependentInProof_56, (((gam_2 + 2) * matrixInProof_11 + 2) * continuousGtFderiv + 2) * cBImpl + ((gam_2 + 2) * matrixInProof_11 + (((gam_2 + 2) * matrixInProof_11 + 2) * continuousGtFderiv + 2) * cBImpl) + 1, by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity, fun y U B am argumentInProof_518 valuationBound => ?_⟩
+  obtain ⟨x, 𝔱, δ, tr, le⟩ := hT y U B am argumentInProof_518 valuationBound
   obtain ⟨R, q, hq, rtImpl, dg, submoduleInProof_2⟩ := hR _ _ _ _ _ _ _ tr
   obtain ⟨P0, r1, r2⟩ := powNeRootSet (minpoly.ne_zero_of_finite ℚ δ) q0 submoduleInProof_2
   obtain ⟨M, mulBoundInProof_3⟩ : ∃ M : snocLast, M = .adjoin ℚ ((minpoly ℚ δ * (X ^ q₀ - C 1)).rootSet ℂ) := ⟨_, rfl⟩
@@ -57,7 +57,7 @@ theorem submoduleCondition_32 (hO : SpecialClosureComplexity.ValuationSubringCon
       rw [← e4 σ.symm fun z m => σ.symm_apply_eq.2 (g z m).symm, ofRealIdentity_4, existsPolyLie, mulIdentity_123 D (aevalGtEval σ hε) hε, e4 σ g,
         e4 σ.symm fun z m => σ.symm_apply_eq.2 (g z m).symm]) a) c) (e4 _ reflSymmApplyEq)
     (fun z => (R.continuousLinearMapProj i).1 (by rw [← e1, z, zero_mulVec])) hε fun ω c => (mulIdentity_511 R (fun s _ => c s) i).2.imp (e3Impl ω c)
-  have valuationSubringValuation {A : FlipCondition D.n ℂ} {u : Fin R.m → ℤ} (p : ∀ s ∈ integralBound 𝔱, A *ᵥ s = s) (h : ∀ j, A *ᵥ R.z j = ζ ^ u j • R.z j) : MatrixCastCondition q A := fun a c => by
+  have argumentInProof_521 {A : FlipCondition D.n ℂ} {u : Fin R.m → ℤ} (p : ∀ s ∈ integralBound 𝔱, A *ᵥ s = s) (h : ∀ j, A *ᵥ R.z j = ζ ^ u j • R.z j) : MatrixCastCondition q A := fun a c => by
     rw [aEqSum_2 R p h, smul_add]
     refine IsIntegral.add ((isIntegral_natCast q).mul ?_) (sumMembership_40 (fun j _ a c => ?_) a c)
     · rw [one_apply]; split_ifs; exacts [isIntegral_one, isIntegral_zero]
@@ -88,8 +88,8 @@ theorem submoduleCondition_32 (hO : SpecialClosureComplexity.ValuationSubringCon
     have rc {k l} (C : Matrix (Fin k) (Fin l) ℚ) (w) : Complex.ofRealHom ∘ aevalIff_2 C w = matrixInProof_8 C *ᵥ (Complex.ofRealHom ∘ w) :=
       (valuationStrictBound _ _ _).trans (congrArg (· *ᵥ _) (Matrix.ext fun _ _ => Complex.ofReal_ratCast _))
     have mLeN := b.toAffinePoint.2.2.1.2.2.2.1 y am.1
-    refine ⟨A, ⟨(((hA D₁).1 A u.1).2.1.1 (((hA D₁).1 A u.1).2.2 ⟨_, mLeN, ?_⟩)).2.2, mulEqA_2 b u rtImpl.pt.2.1 (valuationSubringValuation t1 t2)
-      (valuationSubringValuation (u := fun k => -(ν ⬝ᵥ (R.A · k))) (fun s m => aIdentity_7.1 (inv_mem (aIdentity_7.2 (t1 s m)))) fun k => ?_)⟩,
+    refine ⟨A, ⟨(((hA D₁).1 A u.1).2.1.1 (((hA D₁).1 A u.1).2.2 ⟨_, mLeN, ?_⟩)).2.2, mulEqA_2 b u rtImpl.pt.2.1 (argumentInProof_521 t1 t2)
+      (argumentInProof_521 (u := fun k => -(ν ⬝ᵥ (R.A · k))) (fun s m => aIdentity_7.1 (inv_mem (aIdentity_7.2 (t1 s m)))) fun k => ?_)⟩,
       fun a => ⟨fun m => subMemSubmodule_2 (Rat.castHom ℂ) (by rw [valuationStrictBound, valuationStrictBound]; exact fU _ (castHomIff.2 m)), fun e => or_iff_not_imp_right.2 fun n => ?_⟩⟩
     · rwa [subMemSubmodule_2 Complex.ofRealHom (x := aevalIff_2 A.1 (aevalIff_2 _ y)) (y := aevalIff_2 _ y) (by
         rw [rc, rc]

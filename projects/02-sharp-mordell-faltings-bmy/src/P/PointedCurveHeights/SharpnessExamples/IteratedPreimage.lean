@@ -620,15 +620,15 @@ theorem normBoundInProof_138 {p w d G : ℂ} (hw : w ^ 2 = G) (hw0 : w ≠ 0) :
     _ = ‖p‖ₑ ^ 2 / ‖G‖ₑ := by
         rw [enorm_mul, enorm_pow, hw, enorm_inv (hw ▸ pow_ne_zero 2 hw0), div_eq_mul_inv]
 
-theorem aevalIdentity_65 {aevalIdentitySubmoduleMatrix_3 aevalIdentitySubmoduleMatrix aevalIdentitySubmoduleMatrix_2 primrecGtEncode TotalDegreeCondition submoduleMatrix N2 w : ℂ} (hsdImpl : aevalIdentitySubmoduleMatrix_2 ≠ 0) (hS : TotalDegreeCondition ≠ 0) (hw : w ≠ 0)
+theorem aevalIdentity_65 {aevalIdentitySubmoduleMatrix_3 aevalIdentitySubmoduleMatrix aevalIdentitySubmoduleMatrix_2 primrecGtEncode argumentInProof_517 submoduleMatrix N2 w : ℂ} (hsdImpl : aevalIdentitySubmoduleMatrix_2 ≠ 0) (hS : argumentInProof_517 ≠ 0) (hw : w ≠ 0)
     (hd : aevalIdentitySubmoduleMatrix_3 + aevalIdentitySubmoduleMatrix * w ≠ 0) (hp : submoduleMatrix + N2 * w ≠ 0) (hm : submoduleMatrix - N2 * w ≠ 0) :
-    (aevalIdentitySubmoduleMatrix_3 * (2 * primrecGtEncode * TotalDegreeCondition ^ 2 * submoduleMatrix) + aevalIdentitySubmoduleMatrix * -(2 * primrecGtEncode * TotalDegreeCondition ^ 2 * N2) * w ^ 2 +
-      (aevalIdentitySubmoduleMatrix_3 * -(2 * primrecGtEncode * TotalDegreeCondition ^ 2 * N2) + aevalIdentitySubmoduleMatrix * (2 * primrecGtEncode * TotalDegreeCondition ^ 2 * submoduleMatrix)) * w) /
+    (aevalIdentitySubmoduleMatrix_3 * (2 * primrecGtEncode * argumentInProof_517 ^ 2 * submoduleMatrix) + aevalIdentitySubmoduleMatrix * -(2 * primrecGtEncode * argumentInProof_517 ^ 2 * N2) * w ^ 2 +
+      (aevalIdentitySubmoduleMatrix_3 * -(2 * primrecGtEncode * argumentInProof_517 ^ 2 * N2) + aevalIdentitySubmoduleMatrix * (2 * primrecGtEncode * argumentInProof_517 ^ 2 * submoduleMatrix)) * w) /
         (aevalIdentitySubmoduleMatrix_2 * (submoduleMatrix ^ 2 - N2 ^ 2 * w ^ 2)) / ((aevalIdentitySubmoduleMatrix_3 + aevalIdentitySubmoduleMatrix * w) / aevalIdentitySubmoduleMatrix_2) =
-      primrecGtEncode / (w * ((submoduleMatrix + N2 * w) / (2 * w * TotalDegreeCondition ^ 2))) := by
-  have e : aevalIdentitySubmoduleMatrix_3 * (2 * primrecGtEncode * TotalDegreeCondition ^ 2 * submoduleMatrix) + aevalIdentitySubmoduleMatrix * -(2 * primrecGtEncode * TotalDegreeCondition ^ 2 * N2) * w ^ 2 +
-      (aevalIdentitySubmoduleMatrix_3 * -(2 * primrecGtEncode * TotalDegreeCondition ^ 2 * N2) + aevalIdentitySubmoduleMatrix * (2 * primrecGtEncode * TotalDegreeCondition ^ 2 * submoduleMatrix)) * w =
-      2 * primrecGtEncode * TotalDegreeCondition ^ 2 * (aevalIdentitySubmoduleMatrix_3 + aevalIdentitySubmoduleMatrix * w) * (submoduleMatrix - N2 * w) := by ring
+      primrecGtEncode / (w * ((submoduleMatrix + N2 * w) / (2 * w * argumentInProof_517 ^ 2))) := by
+  have e : aevalIdentitySubmoduleMatrix_3 * (2 * primrecGtEncode * argumentInProof_517 ^ 2 * submoduleMatrix) + aevalIdentitySubmoduleMatrix * -(2 * primrecGtEncode * argumentInProof_517 ^ 2 * N2) * w ^ 2 +
+      (aevalIdentitySubmoduleMatrix_3 * -(2 * primrecGtEncode * argumentInProof_517 ^ 2 * N2) + aevalIdentitySubmoduleMatrix * (2 * primrecGtEncode * argumentInProof_517 ^ 2 * submoduleMatrix)) * w =
+      2 * primrecGtEncode * argumentInProof_517 ^ 2 * (aevalIdentitySubmoduleMatrix_3 + aevalIdentitySubmoduleMatrix * w) * (submoduleMatrix - N2 * w) := by ring
   have e2 : submoduleMatrix ^ 2 - N2 ^ 2 * w ^ 2 = (submoduleMatrix + N2 * w) * (submoduleMatrix - N2 * w) := by ring
   have hm' : submoduleMatrix - w * N2 ≠ 0 := by rwa [mul_comm w]
   have hp' : submoduleMatrix + w * N2 ≠ 0 := by rwa [mul_comm w]

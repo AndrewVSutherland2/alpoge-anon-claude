@@ -104,13 +104,13 @@ theorem SaturatedFamily.subLeMatrix (h : 𝔟.HasFiniteDegree) (h' : limInProof_
     𝔟.isIntegralToSubring g z - limInProof_3.isIntegralToSubring g z ≤ radius z * √(𝔟.rank + limInProof_3.rank - 2 * (𝔟.degreeOfLeN limInProof_3).rank) := by
   refine rangeStep_10.aLeB_12 (u := fun q => 𝔟.matrixInProof_209 g z q - limInProof_3.matrixInProof_209 g z q) ?_ (rangeStep_10.tendstoGtAtTop_17 _) fun q => ?_
   · simpa only [sub_div] using (𝔟.tendstoGtMatrix_3 hg z).sub (limInProof_3.tendstoGtMatrix_3 hg z)
-  have isOpenMemTarget : dist (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) (L2Filtration.ofLatticeElement (limInProof_3.truncComap g q)) ≤ √q * √(𝔟.rank + limInProof_3.rank - 2 * (𝔟.degreeOfLeN limInProof_3).rank) := by
+  have argumentInProof_479 : dist (L2Filtration.ofLatticeElement (𝔟.truncComap g q)) (L2Filtration.ofLatticeElement (limInProof_3.truncComap g q)) ≤ √q * √(𝔟.rank + limInProof_3.rank - 2 * (𝔟.degreeOfLeN limInProof_3).rank) := by
     rw [← Real.sqrt_mul q.cast_nonneg]
     refine Real.le_sqrt_of_sq_le ?_
     rw [integrableOnEqIoi, L2Filtration.powIdentity_5, L2Filtration.powIdentity_5, L2Filtration.matrixIdentity_29, (constIdentityMulIdentityGt hg q).val_eq,
       (constIdentityMulIdentityGt hg q).val_eq]
     linarith [(constIdentityMulIdentityGt hg q).leInfInfLeLeftLe_2 𝔟 limInProof_3]
-  have := (matrixLeDist_3 (subInProof_25 z q) (subInProof_25 0 q) _ _).trans (mul_le_mul_of_nonneg_left isOpenMemTarget dist_nonneg)
+  have := (matrixLeDist_3 (subInProof_25 z q) (subInProof_25 0 q) _ _).trans (mul_le_mul_of_nonneg_left argumentInProof_479 dist_nonneg)
   rw [distIdentity_40, rangeStep_10.mulIdentity_361] at this
   rw [SaturatedFamily.matrixInProof_209, SaturatedFamily.matrixInProof_209, radius]
   linarith

@@ -39,7 +39,7 @@ theorem logLeMul_7 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : 
         rw [RealDepData.erImpl, RealDepData.lam, h8Impl]
         field_simp
 
-theorem powBoundInProof_258 (mapDomainEqDegree : DepSubCondition) {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι]
+theorem powBoundInProof_258 (argumentInProof_483 : DepSubCondition) {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : ℕ} {ι : Type} [Fintype ι]
     [DecidableEq ι] {K : RealDepData d n} {dep : ι → ℕ} {τ : ι → ℝ≥0} (a : DepPrimesMatrixDepData K dep τ) (hN : K.LamLowDepData)
     (hS : DepTauCardDepData K dep τ) {T T' : A.M.Sub Unit} {U : matrixDep_5 A n (matrixInProof_2 dep)}
     (h : a.submoduleInProof_47 T U (1 / (K.Q : ℝ) ^ 32) 3) (h' : a.submoduleInProof_47 T' U (1 / (K.Q : ℝ) ^ 32) 3) :
@@ -48,7 +48,7 @@ theorem powBoundInProof_258 (mapDomainEqDegree : DepSubCondition) {A : Arithmeti
     have := hN.powBoundInProof_13 (i := 0) (j := 9) (by norm_num)
     rw [pow_zero, mul_one] at this
     omega
-  have hd := (mapDomainEqDegree a hN hS).2 T T' U _ _ 3 3 h h' hc
+  have hd := (argumentInProof_483 a hN hS).2 T T' U _ _ 3 3 h h' hc
   have relIndexInProof_2 : 1 / (K.Q : ℝ) ^ 60 ≤ 1 / (K.Q : ℝ) ^ 32 :=
     div_le_div_of_nonneg_left zero_le_one (hN.powStrictBound_2 32) (hN.relLe (by norm_num))
   have h31 : 100 * (1 / (K.Q : ℝ) ^ 32) ≤ 1 / (K.Q : ℝ) ^ 31 := hN.powBoundInProof_20 zero_le_one (by norm_num)
@@ -68,7 +68,7 @@ theorem addLeMul_7 {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {n : 
   exact h
 
 theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
-  intro varArithmetic mapDomainEqDegree fderivEqAdd A d n ι _ _ K dep τ a hN hS V z x hz hx hcaseImpl
+  intro varArithmetic argumentInProof_483 argumentInProof_470 A d n ι _ _ K dep τ a hN hS V z x hz hx hcaseImpl
   obtain ⟨hxa, hW⟩ := hx
   have hb : ∀ β, x.s β ≤ 1 ∧ x.t β ≤ 1 := hW.1
   set l := V.subMembership x.s x.t x.β
@@ -77,7 +77,7 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
   have hadm0 : a.IntegralIdentityLogCondition 0 := fun i => by
     rw [Pi.zero_apply, Int.cast_zero, abs_zero]
     positivity
-  obtain ⟨hv1, -⟩ := fderivEqAdd a hN hS V
+  obtain ⟨hv1, -⟩ := argumentInProof_470 a hN hS V
   have honeImpl : ∀ T, cardPos_2 A (a.mv 0) T = T := fun T => by
     rw [a.existsFilter]
     exact A.act.one Unit T
@@ -101,7 +101,7 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
     have coefficientNormInProof := (hv1 (a.mv z) z x.s x.t l hW (a.submoduleMatrixDep z hz)).2 hst
     have hT0Impl := (hv1 (a.mv 0) 0 x.s x.t l hW (a.submoduleMatrixDep 0 hadm0)).2 hst
     rw [honeImpl] at hT0Impl
-    have hd : RealValuedLattice.rankDistance (cardPos_2 A (a.mv z) T₀) T₀ ≤ 1 / (K.Q : ℝ) ^ 30 := powBoundInProof_258 mapDomainEqDegree a hN hS coefficientNormInProof hT0Impl
+    have hd : RealValuedLattice.rankDistance (cardPos_2 A (a.mv z) T₀) T₀ ≤ 1 / (K.Q : ℝ) ^ 30 := powBoundInProof_258 argumentInProof_483 a hN hS coefficientNormInProof hT0Impl
     have hc := polynomialBound_10 varArithmetic.exact.t2 d (hvol (a.mv z)) (T := cardPos_2 A (a.mv z) T₀) (T' := T₀)
       (hdegImpl (a.mv z)).symm
     rw [hinv] at hc
@@ -123,7 +123,7 @@ theorem varArithmeticDep_5 : DepConditionLiouvilleCondition_3 := by
     have intermediateFieldInProof_131 := (hv1 h x.y x.s x.t l hW hoff).1
     have hExpIdentity_3 := (hv1 (a.mv x.y) x.y x.s x.t l hW (a.submoduleMatrixDep x.y hxa)).1
     have hd : RealValuedLattice.rankDistance (cardPos_2 A h T₀) (cardPos_2 A (a.mv x.y) T₀) ≤ 1 / (K.Q : ℝ) ^ 30 :=
-      powBoundInProof_258 mapDomainEqDegree a hN hS intermediateFieldInProof_131 hExpIdentity_3
+      powBoundInProof_258 argumentInProof_483 a hN hS intermediateFieldInProof_131 hExpIdentity_3
     have hc := polynomialBound_10 varArithmetic.exact.t2 d a.integralIdentity (T := cardPos_2 A h T₀) (T' := cardPos_2 A (a.mv x.y) T₀)
       ((hdegImpl (a.mv x.y)).trans (hdegImpl h).symm)
     have hm := logLeMul_7 hN hd dist_nonneg a.evalBoundInProof

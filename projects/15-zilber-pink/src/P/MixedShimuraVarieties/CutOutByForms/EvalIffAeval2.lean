@@ -10,7 +10,7 @@ attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlg
 variable {g r : ℕ}
 
 attribute [local irreducible] OptimalSubvarieties.co SiegelOptimalBounds.E
-variable (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {j M M' R v : ℕ} (hAckBound : SiegelOptimalBounds.IsLarge R) (hM : 0 < M') (submoduleInProof_8 : OffMonoBaseVarTData g r M' (univFilter_2 g M'))
+variable (valuationLtOne : ContainsSpecialLinearCardCondition_3) (g0Impl : F.IdealMvPolynomialCondition_11) (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {j M M' R v : ℕ} (hAckBound : SiegelOptimalBounds.IsLarge R) (hM : 0 < M') (argumentInProof_510 : OffMonoBaseVarTData g r M' (univFilter_2 g M'))
   (eq : InlInrCondition_4 g r M' R) (c0 : 8 * M' ^ 2 ≤ R) {π : Fin j → elimAddCases (g * j) (r * j) M' → elimAddCases g r M'}
   (hπ : ∀ p : Fin j → Pt (g + r), (∀ i, p i ∈ upperLeftSiegelDomain g r) →
     fromBlocksIdentity j p ∈ upperLeftSiegelDomain (g * j) (r * j) ∧ ∀ k, co M' (fromBlocksIdentity j p) k = ∏ i, co M' (p i) (π i k))
@@ -22,7 +22,7 @@ theorem prodIdentity_104 {p : Fin j → Pt (g + r)} {c : elimAddCases g r M'} (h
   exact Finset.prod_congr rfl fun i _ => (mul_div_cancel₀ _ (hp i).2).symm
 theorem submoduleInProof_605 (p1 : IntegralClosureBounds.colIdentityMemValuationSubring) {σ : Type} [Fintype σ] {f : MvPolynomial σ ℤ} {Z : ℕ} (h : submoduleInProof_10 f Z (2 ^ Z)) : submoduleInProof_39 Z f :=
   ⟨(p1 σ f _ _ h).1, fun m => by exact_mod_cast (p1 σ f _ _ h).2 m⟩
-include valuationLtOne g0Impl p1 hAckBound hM submoduleInProof_8 eq c0 hπ hι
+include valuationLtOne g0Impl p1 hAckBound hM argumentInProof_510 eq c0 hπ hι
 theorem evalIffAeval (al : ∀ T ∈ upperLeftSiegelDomain g r, IsAlgebraicDetIdentityCondition F.AlgebraicNumbersImpl (co M T) (co M' T)) {e w : ℕ} {f : elimAddCases g r M → (Option (Fin v) → ℂ) → ℂ}
     (hf : ∀ c, divisorsImageImage e (f c)) (t : elimAddCases g r M → ℂ) (hw : Fintype.card (elimAddCases g r M) * (e + 1) ^ (v + 1) + j * v ≤ w)
     (c1 : w + 2 + j * Fintype.card (elimAddCases g r M') ≤ R) (c2 : (e + 1) ^ (v + 1) ≤ R) (c3Impl : 1 + (v + 1) * e ≤ R) (ofNatCond : 1 + j ≤ R)
@@ -45,7 +45,7 @@ theorem evalIffAeval (al : ∀ T ∈ upperLeftSiegelDomain g r, IsAlgebraicDetId
   have cardMatrix : ∀ c, u c ∈ K := fun c => hK ▸ tMembership_7 (Or.inr ⟨c, rfl⟩)
   obtain ⟨s, hs⟩ : ∃ s, s ∉ K := by_contra fun hn => not_countable_complex
     ((Set.countable_coe_iff.1 toXInProof).mono fun s _ => not_not.1 fun z => hn ⟨s, z⟩)
-  rcases valueEqZero_11 valuationLtOne g0Impl hAckBound hM submoduleInProof_8 eq c0 (α₀ := Empty) (α := Fin (w + 2)) (β := Option (elimAddCases g r M × (Option (Fin v) → Fin (e + 1))))
+  rcases valueEqZero_11 valuationLtOne g0Impl hAckBound hM argumentInProof_510 eq c0 (α₀ := Empty) (α := Fin (w + 2)) (β := Option (elimAddCases g r M × (Option (Fin v) → Fin (e + 1))))
     (by simp; omega) (by simp only [Fintype.card_option, Fintype.card_prod (elimAddCases g r M), Fintype.card_fun, Fintype.card_fin]; omega)
     K (ι c₀) Empty.elim (s • u) (fun o => o.elim s fun x => a x.1 x.2) hp' with ⟨F, f1, f2, y, f3Impl⟩ | ⟨a', b', p', h1, h2, h3, h4⟩
   · have ev : ∀ x : Fin (w + 2) → ℂ, aeval x (rename (Sum.elim Empty.elim id) F) = aeval (Sum.elim Empty.elim x) F :=

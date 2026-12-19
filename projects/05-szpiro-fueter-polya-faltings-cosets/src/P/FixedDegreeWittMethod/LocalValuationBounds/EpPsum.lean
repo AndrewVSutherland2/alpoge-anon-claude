@@ -41,15 +41,15 @@ theorem valuationLeOne_74 (hq : Over w q) {M N : ℤ} {e x : L} (he : WithTopCon
 
 theorem valuationLeOne_25 {η ζ A : Type} {E : ζ → Type} [Fintype η] [Fintype ζ] [Fintype A] [∀ i, Fintype (E i)]
     [∀ i, DecidableEq (E i)] (T : MatrixInProof L η ζ A E) (hq : Over w q) {k₁ k₂ a B G N : ℕ} {m : ℤ} (hT : T.SubringLamCondition k₁ k₂)
-    (isOpenMemTarget : A → Prop) (valuationIff_2 : ∀ i, E i → Prop) (valuationAlgebraMap_5 : ∀ i x, isOpenMemTarget x → valuationIff_2 i (T.s i x))
+    (argumentInProof_479 : A → Prop) (valuationIff_2 : ∀ i, E i → Prop) (valuationAlgebraMap_5 : ∀ i x, argumentInProof_479 x → valuationIff_2 i (T.s i x))
     (hN : G + 2 * B + 1 ≤ N) (hm : m ≤ B) (intermediateFieldAdjoin_53 : ∀ i σ, WithTopCondition w q 0 (T.polynomialMvPolynomial i σ))
     (valuationEp : ∀ i σ, (valuationIff_2 i σ → w.valuation L (T.ep' i σ) = 1) ∧
       (¬ valuationIff_2 i σ → w.valuation L (T.ep' i σ) = w.valuation L (q : L) ^ (B + 1)))
     (hz : ∀ i σ, (valuationIff_2 i σ → WithTopCondition w q 0 (T.z i σ)) ∧ WithTopCondition w q (-B) (T.z i σ))
     (hg : ∀ i σ, (valuationIff_2 i σ → ValuationCondition_34 w q a (T.g' i σ)) ∧ ValuationCondition_34 w q G (T.g' i σ))
-    (hep : ∀ x, WithTopCondition w q 0 (T.epImpl x) ∧ (¬ isOpenMemTarget x → WithTopCondition w q N (T.epImpl x)))
-    (hy : ∀ j x, (isOpenMemTarget x → WithTopCondition w q 0 (T.y j x)) ∧ WithTopCondition w q (-B) (T.y j x))
-    (hbe : ∀ x, (isOpenMemTarget x → WithTopCondition w q m (T.be x)) ∧ WithTopCondition w q (-B) (T.be x))
+    (hep : ∀ x, WithTopCondition w q 0 (T.epImpl x) ∧ (¬ argumentInProof_479 x → WithTopCondition w q N (T.epImpl x)))
+    (hy : ∀ j x, (argumentInProof_479 x → WithTopCondition w q 0 (T.y j x)) ∧ WithTopCondition w q (-B) (T.y j x))
+    (hbe : ∀ x, (argumentInProof_479 x → WithTopCondition w q m (T.be x)) ∧ WithTopCondition w q (-B) (T.be x))
     (hvp : WithTopCondition w q a T.vp) (hβ : ValuationCondition_34 w q m (T.β * T.vp ^ (k₁ + 1))) (hsum : ValuationCondition_34 w q a (∑ x, T.epImpl x ^ k₂)) :
     ∀ t ∈ T.formsImpl, WithTopCondition w q 0 t := by
   have one : WithTopCondition w q 0 1 := valuationIff_10.2 (map_one _).le
@@ -73,29 +73,29 @@ theorem valuationLeOne_25 {η ζ A : Type} {E : ζ → Type} [Fintype η] [Finty
     · fin_cases j
       · exact valuationLeOne_74 hq (hep x).1 one le_rfl
       · exact valuationLeOne_74 hq (hep x).1 hvp (by omega)
-      · by_cases h : isOpenMemTarget x
+      · by_cases h : argumentInProof_479 x
         · exact valuationLeOne_97 hq hLogBound_46 hβ ((hbe x).1 h) (hep x).1            (by omega)
         · exact valuationLeOne_97 hq hLogBound_46 hβ (hbe x).2 ((hep x).2               h) (by omega)
-    · by_cases h : isOpenMemTarget x
+    · by_cases h : argumentInProof_479 x
       · exact valuationLeOne_74 hq (hep x).1 ((hy j x).1 h) le_rfl
       · exact valuationLeOne_74 hq ((hep x).2 h) (hy j x).2 (by omega)
     · fin_cases j
       · exact valuationLeOne_74 hq (hep x).1 (intermediateFieldAdjoin_53 _ _) le_rfl
-      · by_cases h : isOpenMemTarget x
+      · by_cases h : argumentInProof_479 x
         · exact valuationLeOne_97 hq (hT.1 i x).1 ((hg _ _).1 (valuationAlgebraMap_5             i x h)) hvp (hep x).1 (by omega)
         · exact valuationLeOne_97 hq (hT.1 i x).1 (hg _ _).2 hvp                   ((hep x).2 h) (by omega)
-      · by_cases h : isOpenMemTarget x
+      · by_cases h : argumentInProof_479 x
         · exact valuationLeOne_97 hq (hT.1 i x).2 ((unit _ _ (valuationAlgebraMap_5              i x h)).mul hq ((hg _ _).1 (valuationAlgebraMap_5 i x h))) hvp
             (hep x).1 (by omega)
         · exact valuationLeOne_97 hq (hT.1 i x).2 ((upper _ _).mul                 hq (hg _ _).2) hvp ((hep x).2 h) (by omega)
   · simpa using valuationLeOne_97 hq hT.2.2 hsum hvp one (by omega)
 
-theorem valuationCondition_31 (hq : Over w q) {A : Type} [Fintype A] (e : A → L) (isOpenMemTarget : A → Prop) {a₀ : A} (h₀ : isOpenMemTarget a₀)
+theorem valuationCondition_31 (hq : Over w q) {A : Type} [Fintype A] (e : A → L) (argumentInProof_479 : A → Prop) {a₀ : A} (h₀ : argumentInProof_479 a₀)
     {δ a N k : ℕ} (hA : Fintype.card A ≤ δ) (hN : δ < N) (ha : δ ≤ a ∨ δ < q) (hk : 0 < k)
-    (he : ∀ x, WithTopCondition w q 0 (e x) ∧ (isOpenMemTarget x → WithTopCondition w q N (e x - 1)) ∧ (¬ isOpenMemTarget x → WithTopCondition w q N (e x))) :
+    (he : ∀ x, WithTopCondition w q 0 (e x) ∧ (argumentInProof_479 x → WithTopCondition w q N (e x - 1)) ∧ (¬ argumentInProof_479 x → WithTopCondition w q N (e x))) :
     ValuationCondition_34 w q a (∑ x, e x ^ k) := by
   classical
-  set c := (Finset.univ.filter isOpenMemTarget).card with hc
+  set c := (Finset.univ.filter argumentInProof_479).card with hc
   have hc0 : 0 < c := Finset.card_pos.2 ⟨a₀, by simpa using h₀⟩
   have hSumLeMul : c ≤ δ := (Finset.card_filter_le _ _).trans hA
   have hdvd : q ^ padicValNat q c ≤ c := Nat.le_of_dvd hc0 pow_padicValNat_dvd
@@ -108,7 +108,7 @@ theorem valuationCondition_31 (hq : Over w q) {A : Type} [Fintype A] (e : A → 
       omega
   have hvalImpl : ValuationCondition_34 w q (padicValNat q c) (c : L) := by
     rw [ValuationCondition_34, valuationIdentity_31 hq hc0.ne', zpow_natCast]
-  have hrestImpl : WithTopCondition w q N (∑ x, (e x ^ k - if isOpenMemTarget x then 1 else 0)) := WithTopCondition.mprInProof _ _ fun x _ => by
+  have hrestImpl : WithTopCondition w q N (∑ x, (e x ^ k - if argumentInProof_479 x then 1 else 0)) := WithTopCondition.mprInProof _ _ fun x _ => by
     split_ifs with h
     · exact WithTopCondition.coeffCondition_19 hq (he x).1 ((he x).2.1 h) k
     · obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
@@ -116,7 +116,7 @@ theorem valuationCondition_31 (hq : Over w q) {A : Type} [Fintype A] (e : A → 
         rw [map_pow]
         exact pow_le_one' (valuationIff_10.1 (he x).1) k)
       simpa [pow_succ] using hp.mul hq ((he x).2.2 h)
-  have hsum : ∑ x, e x ^ k = (c : L) + ∑ x, (e x ^ k - if isOpenMemTarget x then 1 else 0) := by
+  have hsum : ∑ x, e x ^ k = (c : L) + ∑ x, (e x ^ k - if argumentInProof_479 x then 1 else 0) := by
     rw [Finset.sum_sub_distrib, Finset.sum_boole, hc]
     ring
   rw [ValuationCondition_34, hsum, valuationIdentity_75 hq (by omega) hvalImpl hrestImpl]

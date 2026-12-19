@@ -33,13 +33,13 @@ theorem errBound_3 {d : ArakelovDegree A} {C : ℝ} (hA : d.NumberFieldAlgebraMa
   obtain ⟨E, rfl, hgzImpl, hH⟩ : ∃ E : ArithmeticGaussianGeometry.SupportMonomialDataMatrixDegData A 3, E.toData = D ∧ E.existsIsUnitFactorial = matrixInProof_228 ∧ E.H = 1 :=
     ⟨⟨D, matrixInProof_228, fun v => (hg v).trans (matrixIdentity_237 ℚ v), matrixEqOne_34, hz ▸ hf, 1,
       fun v => by simpa using matrixLeOne v⟩, rfl, rfl, rfl⟩
-  have dEqAdd : E.sumR = 3 * ρ := by simp [BinaryForms.Data.sumR, hR]
+  have argumentInProof_457 : E.sumR = 3 * ρ := by simp [BinaryForms.Data.sumR, hR]
   have bound : d.logInProof_14 C E (0, 1) = logInProof_66 d C y ρ := by
-    simp only [ArakelovDegree.logInProof_14, logInProof_66, ht, dEqAdd, hH, hz]
+    simp only [ArakelovDegree.logInProof_14, logInProof_66, ht, argumentInProof_457, hH, hz]
     norm_num
   obtain ⟨fin, hD, err, hFinErr, errs, red⟩ := hA.node E (0, 1) isCoprime_one_right
   refine ⟨fib ▸ fin, ?_, fib ▸ bound ▸ hD, err, hFinErr, fun s => bound ▸ errs s, fun P => ?_⟩
-  · rw [fib, ← dEqAdd]
+  · rw [fib, ← argumentInProof_457]
     exact E.onePointInfty (by simp)
   obtain ⟨E', hg', hz', hR'⟩ := equivFinIdentity (K := AlgebraicClosure (ZMod P)) (M := (A.res P).M)
     (injectiveOnePoint) (ρ := fun _ => ρ) fun v => ArithmeticGaussianGeometry.supportMonomialRes P (hρ v)
@@ -50,7 +50,7 @@ theorem errBound_3 {d : ArakelovDegree A} {C : ℝ} (hA : d.NumberFieldAlgebraMa
       ← hz']
     exact oneSmulEq_2 (A.res P).mass E' hg' (BinaryForms.valueNeZero_4 _) |>.trans (by simp [BinaryForms.homogeneousCoords])
   have := red P E' isRed
-  simp only [dEqAdd, atTopElim, Int.cast_zero, Int.cast_one] at this
+  simp only [argumentInProof_457, atTopElim, Int.cast_zero, Int.cast_one] at this
   rw [fib, powLeDist]
   exact this.trans_eq (by push_cast; ring)
 

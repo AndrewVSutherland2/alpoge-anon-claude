@@ -41,14 +41,14 @@ theorem exists_map_eq_of_subset_of_finrank_le (h2 : TendstoFilterCondition) (h9I
 
 theorem dvdRflMk (h2 : TendstoFilterCondition) (h9Impl : LieSubmoduleSubmoduleCondition) (h10Impl : LieValuationPrimesCondition) (h12 : SymplecticGroupSubDepCondition) (fkImpl : IsCompactRelBoundCondition) (alg : LieSubmoduleSubmoduleCondition_6) (c0 : addSubgroupToAffine) (c1 : MvPolynomialAlgebraicNumbers) (c3Impl : fEqFinrank)
     (ofNatCond : logHeightDistinct) (dvdRflAlg : evalNeEvalEval) (tr : F.FlipClosedCondition) : xMemCard := by
-  intro g M σ τ τ' u 𝔩 mapDomainEqDegree fpImpl mk ht
-  obtain ⟨𝒯, l⟩ := mapDomainEqDegree.2 M mapDomainEqDegree.1 dvd_rfl
-  have p0 : 0 < 2 * M ^ 2 := by have := mapDomainEqDegree.1; positivity
+  intro g M σ τ τ' u 𝔩 argumentInProof_483 fpImpl mk ht
+  obtain ⟨𝒯, l⟩ := argumentInProof_483.2 M argumentInProof_483.1 dvd_rfl
+  have p0 : 0 < 2 * M ^ 2 := by have := argumentInProof_483.1; positivity
   obtain ⟨u', mk', hu'⟩ := (c0 g σ τ τ' u mk).1
   have fl : flip (CoreConditionGeneralPosition σ.symm u' (2 * M ^ 2)) = CoreConditionGeneralPosition σ u (2 * M ^ 2) := by
     funext a b; exact propext ((hu' _ p0).2.2 a b).symm
-  obtain ⟨hMkInProof, x₁, y₁, u₁, t₁, -, m₁, k₁, s₁⟩ := dvdRflAlg g M σ.symm τ' τ u' 𝔩 τ mapDomainEqDegree fpImpl mk' ht
-  obtain ⟨hLamSubmodule, x₂, y₂, lamSubmodule, t₂, -, m₂, k₂, s₂⟩ := dvdRflAlg g M σ τ τ' u hMkInProof x₁ mapDomainEqDegree fpImpl mk t₁
+  obtain ⟨hMkInProof, x₁, y₁, u₁, t₁, -, m₁, k₁, s₁⟩ := dvdRflAlg g M σ.symm τ' τ u' 𝔩 τ argumentInProof_483 fpImpl mk' ht
+  obtain ⟨hLamSubmodule, x₂, y₂, lamSubmodule, t₂, -, m₂, k₂, s₂⟩ := dvdRflAlg g M σ τ τ' u hMkInProof x₁ argumentInProof_483 fpImpl mk t₁
   rw [fl] at s₁
   have co := tr _ _ _ _ (c1 g σ τ τ' u M _ mk p0 dvd_rfl)
   have hZImpl := (alg g M 𝒯 l).1 𝔩 τ ht.1
@@ -66,8 +66,8 @@ theorem dvdRflMk (h2 : TendstoFilterCondition) (h9Impl : LieSubmoduleSubmoduleCo
   rw [← Set.Subset.antisymm s₀ s₂] at ch
   have em : minpolyIdentity hMkInProof x₁ = minpolyIdentity 𝔩 τ := by
     rw [← hZImpl.2, ← dependsOnInProof_15.2]; exact congrArg sSup ch.symm
-  obtain ⟨δ, -, hδ, finrankBound_4⟩ := ofNatCond g M σ τ τ' u hMkInProof x₁ (submoduleSubmodule 𝔩 τ) mapDomainEqDegree mk t₁.1 (h9Impl g 𝔩 τ ht.1).1
-    (fun M' a b => let ⟨finiteSet, l'⟩ := mapDomainEqDegree.2 M' a b; (alg g M' finiteSet l').2 𝔩 τ ht.1)
+  obtain ⟨δ, -, hδ, finrankBound_4⟩ := ofNatCond g M σ τ τ' u hMkInProof x₁ (submoduleSubmodule 𝔩 τ) argumentInProof_483 mk t₁.1 (h9Impl g 𝔩 τ ht.1).1
+    (fun M' a b => let ⟨finiteSet, l'⟩ := argumentInProof_483.2 M' a b; (alg g M' finiteSet l').2 𝔩 τ ht.1)
     fun p hp => s₀ (xInclusion h2 _ _ hp)
   obtain ⟨lieInProof_138, -, r', h'⟩ := move h2 h12 δ hMkInProof
   obtain ⟨-, t, e', d⟩ := h' x₁ t₁.1.1
@@ -77,11 +77,11 @@ theorem dvdRflMk (h2 : TendstoFilterCondition) (h9Impl : LieSubmoduleSubmoduleCo
 
 theorem htFinrankBound (h2 : TendstoFilterCondition) (h9Impl : LieSubmoduleSubmoduleCondition) (h10Impl : LieValuationPrimesCondition) (h12 : SymplecticGroupSubDepCondition) (fkImpl : IsCompactRelBoundCondition) (c0 : addSubgroupToAffine) (c2 : C2Impl) (c3Impl : fEqFinrank) (dvdRflAlg : evalNeEvalEval) :
     derivativeEqSubmodule := by
-  intro g M σ τ τ' u 𝔩 lieInProof_138 mapDomainEqDegree fpImpl mk ht ht' rk finrankBound_4
-  have p0 : 0 < 2 * M ^ 2 := by have := mapDomainEqDegree.1; positivity
+  intro g M σ τ τ' u 𝔩 lieInProof_138 argumentInProof_483 fpImpl mk ht ht' rk finrankBound_4
+  have p0 : 0 < 2 * M ^ 2 := by have := argumentInProof_483.1; positivity
   have hX' := submoduleSubmoduleInclusion_5 lieInProof_138 τ'
   constructor
-  · obtain ⟨𝔪, x'', x, lamSubmodule, t₂, gen, m₂, k₂, s₂⟩ := dvdRflAlg g M σ τ τ' u lieInProof_138 τ' mapDomainEqDegree fpImpl mk ht'
+  · obtain ⟨𝔪, x'', x, lamSubmodule, t₂, gen, m₂, k₂, s₂⟩ := dvdRflAlg g M σ τ τ' u lieInProof_138 τ' argumentInProof_483 fpImpl mk ht'
     obtain ⟨γ, -, cjImpl, e, -⟩ := exists_map_eq_of_subset_of_finrank_le h2 h9Impl h10Impl h12 fkImpl ht t₂.1 (Γ := adjoinLeSubmodule g M)
       (fun p hp => let ⟨q, hq, r⟩ := finrankBound_4 _ p0 p hp; s₂ ⟨q, xInclusion h2 _ _ hq, r⟩)
       ((finrankBound_75 c0 c3Impl m₂ k₂).trans rk.le)
@@ -149,15 +149,15 @@ theorem conj : CountableConditionCondition := by
   intro lv fpImpl h4 h9Impl h10Impl h11Impl depInProof_131 expInProof_148 c0 c3Impl dvdRflMk htFinrankBound mkHu g
   obtain ⟨M₀, p₀, l₀⟩ := lv g
   obtain ⟨M₁, p₁, l₁⟩ := fpImpl g
-  have mapDomainEqDegree : SubalgebraCarrier g (M₀ * M₁) := ⟨Nat.mul_pos p₀ p₁, fun M' a b => l₀ M' a ((Dvd.intro M₁ rfl).trans b)⟩
-  have hMulEqDvd : ClosedConditionLieCondition_2 g (M₀ * M₁) := l₁ _ mapDomainEqDegree.1 (Dvd.intro_left M₀ rfl)
+  have argumentInProof_483 : SubalgebraCarrier g (M₀ * M₁) := ⟨Nat.mul_pos p₀ p₁, fun M' a b => l₀ M' a ((Dvd.intro M₁ rfl).trans b)⟩
+  have hMulEqDvd : ClosedConditionLieCondition_2 g (M₀ * M₁) := l₁ _ argumentInProof_483.1 (Dvd.intro_left M₀ rfl)
   have adm : ∀ τ ∈ pNeEval g, IntegralIdentityLogCondition (subDep τ) τ := fun τ h => ((h4 g).2.2.2.2 τ h).1
   have mulMemOfReal : ∀ σ (τ τ' : Pt g) u, SrcTgtCoreConditionToRData σ τ τ' u → ∃ hPowBoundOneBound hLieSubmoduleSubmodule 𝔥 : Lie g, SubSubmoduleCondition hPowBoundOneBound τ ∧ submoduleSubmodule hPowBoundOneBound τ = submoduleSubmodule (subDep τ) τ ∧
       valuationPrimes hLieSubmoduleSubmodule τ' ∧ SupportMonomialCondition u hPowBoundOneBound hLieSubmoduleSubmodule ∧ IntegralIdentityLogCondition 𝔥 τ' ∧ submoduleSubmodule hLieSubmoduleSubmodule τ' ⊆ submoduleSubmodule 𝔥 τ' ∧ minpolyIdentity 𝔥 τ' ≤ sd τ := by
     intro σ τ τ' u mk
     obtain ⟨n, argumentInProof_167, -⟩ := (h11Impl g τ).2.1 _ (adm τ mk.src)
     obtain ⟨hPowBoundOneBound, -, t, e, -⟩ := (h10Impl g _ τ).1 n
-    obtain ⟨hLieSubmoduleSubmodule, t', r, d, finrankBound_4⟩ := dvdRflMk g _ σ τ τ' u hPowBoundOneBound mapDomainEqDegree hMulEqDvd mk t
+    obtain ⟨hLieSubmoduleSubmodule, t', r, d, finrankBound_4⟩ := dvdRflMk g _ σ τ τ' u hPowBoundOneBound argumentInProof_483 hMulEqDvd mk t
     obtain ⟨x, hx, cm⟩ := Set.Nonempty.of_closure ⟨τ, depInProof_131 g _ τ (adm τ mk.src)⟩
     obtain ⟨x', hx', v, mv, -⟩ := finrankBound_4 1 one_pos x (by rw [e, ← argumentInProof_167]; exact hx)
     obtain ⟨n', e', d'⟩ := (h9Impl g hLieSubmoduleSubmodule τ' t'.1).2.1 x' hx'
@@ -168,7 +168,7 @@ theorem conj : CountableConditionCondition := by
     obtain ⟨-, e₂, d₂⟩ := (h9Impl g 𝔥 x' closedBallMembership).2.1 τ' (detIsHomogeneous ▸ mem)
     have z := (expInProof_148 g).2 x' (mkHu g σ x x' v mv cm)
     have le : minpolyIdentity hPowBoundOneBound τ ≤ sd τ := (((h9Impl g hPowBoundOneBound τ t.1).2.2.2.1 _ n).2 e.subset).1
-    exact ⟨hPowBoundOneBound, hLieSubmoduleSubmodule, 𝔥, t.1, e, t', (htFinrankBound g _ σ τ τ' u hPowBoundOneBound hLieSubmoduleSubmodule mapDomainEqDegree hMulEqDvd mk t t' r finrankBound_4).1, (decreasingByInProof τ').1 mem,
+    exact ⟨hPowBoundOneBound, hLieSubmoduleSubmodule, 𝔥, t.1, e, t', (htFinrankBound g _ σ τ τ' u hPowBoundOneBound hLieSubmoduleSubmodule argumentInProof_483 hMulEqDvd mk t t' r finrankBound_4).1, (decreasingByInProof τ').1 mem,
       by rw [e₂, ← detIsHomogeneous]; exact s, by omega⟩
   have le : ∀ σ (τ τ' : Pt g) u, SrcTgtCoreConditionToRData σ τ τ' u → sd τ' ≤ sd τ := fun σ τ τ' u mk =>
     let ⟨_, _, 𝔥, _, _, _, _, a, _, d⟩ := mulMemOfReal σ τ τ' u mk
@@ -177,8 +177,8 @@ theorem conj : CountableConditionCondition := by
   obtain ⟨u', mk', -⟩ := (c0 g σ τ τ' u mk).1
   have mvPolynomialSubring : sd τ' = sd τ := le_antisymm (le _ _ _ _ mk) (le _ _ _ _ mk')
   refine ⟨mvPolynomialSubring, fun 𝔩 t => ?_⟩
-  obtain ⟨lieInProof_138, t', r, d, finrankBound_4⟩ := dvdRflMk g _ σ τ τ' u 𝔩 mapDomainEqDegree hMulEqDvd mk t
-  obtain ⟨k, last⟩ := htFinrankBound g _ σ τ τ' u 𝔩 lieInProof_138 mapDomainEqDegree hMulEqDvd mk t t' r finrankBound_4
+  obtain ⟨lieInProof_138, t', r, d, finrankBound_4⟩ := dvdRflMk g _ σ τ τ' u 𝔩 argumentInProof_483 hMulEqDvd mk t
+  obtain ⟨k, last⟩ := htFinrankBound g _ σ τ τ' u 𝔩 lieInProof_138 argumentInProof_483 hMulEqDvd mk t t' r finrankBound_4
   refine ⟨lieInProof_138, t', k, r, d, fun hl => ?_, last⟩
   obtain ⟨hPowBoundOneBound, hLieSubmoduleSubmodule, 𝔥, n₀, e₀, t₀, k₀, a, s, detIsHomogeneous⟩ := mulMemOfReal σ τ τ' u mk
   have n' := ((h11Impl g τ').2.1 _ (adm τ' mk.tgt)).1

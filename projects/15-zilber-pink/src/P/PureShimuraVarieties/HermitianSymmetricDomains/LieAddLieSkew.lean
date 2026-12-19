@@ -223,7 +223,7 @@ theorem addBound_473 {S : G → Prop} {φ ν : G → ℝ} {B c : ℝ} (n : ∀ u
 
 theorem powBoundInProof_510 (P : Pt κ θ y) (T : SpanBoundArithmeticActionCondition e h f) (ν : Seminorm ℝ G) {c t : ℝ} (c1 : 1 ≤ c) (t0 : 0 ≤ t)
     (colIdentity : ∀ a b, ν ⁅a, b⁆ ≤ c * (ν a * ν b)) (mvPolynomialIff : ∀ a, -κ a a ≤ (c * ν a) ^ 2) (qy : matrixInProof_56 κ θ y y ≤ c ^ 2)
-    (ne : ∀ u, ν ⁅e, u⁆ ≤ c * ν u) (existsNumberFieldFinrank : ∀ u, ν ⁅f, u⁆ ≤ c * ν u)
+    (ne : ∀ u, ν ⁅e, u⁆ ≤ c * ν u) (argumentInProof_468 : ∀ u, ν ⁅f, u⁆ ≤ c * ν u)
     (hy : ∀ u m, m = ⁅y, u - (t ^ 2 / 2) • ⁅e, ⁅e, u⁆⁆ - ⁅y, t • ⁅e, u⁆⁆⁆ → matrixInProof_56 κ θ m m ≤ (c * ν u) ^ 2) (l : ℤ)
     (a : ⁅h, w⁆ = (l : ℝ) • w) : matrixInProof_56 κ θ w w * (1 + t) ^ l ≤ 200 * c ^ 10 * ν w ^ 2 := by
   have C := P.toAddSubgroupIsOpenDifferentiableOn
@@ -268,7 +268,7 @@ theorem powBoundInProof_510 (P : Pt κ θ y) (T : SpanBoundArithmeticActionCondi
     (addBound_473 (S := fun u => ⁅h, u⁆ = (2 : ℝ) • u) (φ := fun u => t * p u) (B := t * c) (c := 2 * c ^ 3) n0 (by positivity) (by positivity)
       (fun u m => (mul_le_mul_of_nonneg_left (hi m two_pos) t0).trans_eq (by ring)) (fun b b0Impl i u m => by
         obtain ⟨v, v0, ev, normedFieldEqNorm⟩ : ∃ v : G, ⁅h, v⁆ = (0 : ℝ) • v ∧ ⁅e, v⁆ = u ∧ ν v ≤ c * ν u := ⟨(2⁻¹ : ℝ) • ⁅f, u⁆, by simp [T.totalDegreeIffEval m],
-          by simp [T.leibnizLieFactorialBoundEq m two_pos], by rw [map_smul_eq_mul]; norm_num; linarith [existsNumberFieldFinrank u, n0 ⁅f, u⁆]⟩
+          by simp [T.leibnizLieFactorialBoundEq m two_pos], by rw [map_smul_eq_mul]; norm_num; linarith [argumentInProof_468 u, n0 ⁅f, u⁆]⟩
         have k := hJumpBound v (by rw [ev, T.factorialBound T.he m (by norm_num)])
         have m' := addIdentity_108 v0 m
         rw [ev] at k
@@ -338,7 +338,7 @@ theorem powBoundInProof_510 (P : Pt κ θ y) (T : SpanBoundArithmeticActionCondi
   · have b := w1Impl (v := ⁅f, w⁆) (by rw [T.totalDegreeIffEval a]; norm_num)
     rw [T.leibnizLieFactorialBoundEq a one_pos, one_smul] at b
     rw [castIdentity a one_ne_zero, zpow_one]
-    linarith [pow_le_pow_left₀ (p0 w) (hi a one_pos) 2, mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (n0 _) (existsNumberFieldFinrank w) 2) (pow_nonneg c0 7),
+    linarith [pow_le_pow_left₀ (p0 w) (hi a one_pos) 2, mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (n0 _) (argumentInProof_468 w) 2) (pow_nonneg c0 7),
       finsuppAntidiagIffDegree (i := 2) (j := 10) (by norm_num) s0, finsuppAntidiagIffDegree (i := 9) (j := 10) (by norm_num) s0, mul_nonneg (pow_nonneg c0 10) s0]
   · have b : p w * (1 + t) ≤ 6 * c ^ 3 * ν w := by linarith [w2Impl a, hi a two_pos, finsuppAntidiagIffDegree (i := 1) (j := 3) (by norm_num) (n0 w)]
     rw [castIdentity a two_ne_zero, zpow_ofNat]

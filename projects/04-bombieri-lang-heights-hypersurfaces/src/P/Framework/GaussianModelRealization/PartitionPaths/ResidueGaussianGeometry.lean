@@ -65,7 +65,7 @@ theorem DupNamespaceIsDenseTheory.tendstoGtAtTop_15 (g : ℕ → mixedRenamingGr
     simpa only [Set.mem_ofPred_eq, isometrySmulLipschitzWithEq, Function.comp_def] using
       (continuousGt.tendsto (x', y')).comp (h.prodMk_nhds h')
   closed := isClosed_of_closure_subset fun q hq => Metric.tendsto_nhds.2 fun ε hε => by
-    obtain ⟨r, hr, isOpenMemTarget⟩ := Metric.mem_closure_iff.1 hq (ε / 3) (by positivity)
+    obtain ⟨r, hr, argumentInProof_479⟩ := Metric.mem_closure_iff.1 hq (ε / 3) (by positivity)
     filter_upwards [Metric.tendsto_nhds.1 hr (ε / 3) (by positivity)] with n hn
     have h₁ : dist q.1 r.1 ≤ dist q r := le_max_left _ _
     have h₂ : dist q.2 r.2 ≤ dist q r := le_max_right _ _

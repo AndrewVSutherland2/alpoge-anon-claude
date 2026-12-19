@@ -122,10 +122,10 @@ theorem addEqPow_4 [Field K] (p : ℕ) [CharP K p] (hp : 0 < p) {N k : ℕ} (hk 
     have : (8 * k : ℝ) ≤ p := by exact_mod_cast hk
     rw [← mul_div_assoc, div_le_iff₀ pos]
     linarith
-  have mvPolynomialLeFinrank := (univLeCard_25 (addGt_22 (K := K) p hp (N := N) (by omega)) c).trans
+  have argumentInProof_491 := (univLeCard_25 (addGt_22 (K := K) p hp (N := N) (by omega)) c).trans
     (mul_le_mul_of_nonneg_right share (Nat.cast_nonneg _))
-  rw [Fintype.card_fin, one_div, inv_mul_eq_div, le_div_iff₀ (by norm_num)] at mvPolynomialLeFinrank
-  have hUnivIdentity_35 : (univ.filter fun i : Fin N => ∃ v, (((i : ℕ) + 1 : ℕ) : K) = c v).card * 4 ≤ N := by exact_mod_cast mvPolynomialLeFinrank
+  rw [Fintype.card_fin, one_div, inv_mul_eq_div, le_div_iff₀ (by norm_num)] at argumentInProof_491
+  have hUnivIdentity_35 : (univ.filter fun i : Fin N => ∃ v, (((i : ℕ) + 1 : ℕ) : K) = c v).card * 4 ≤ N := by exact_mod_cast argumentInProof_491
   obtain ⟨i, i', hi, e, le⟩ := algebraMapEqMatrixDependent (by omega) (p := p) (fun i => f i ^ 2) (fun _ => sq_nonneg _)
     (univ.filter fun i : Fin N => ∃ v, (((i : ℕ) + 1 : ℕ) : K) = c v) (by omega)
   have mean : 0 ≤ 𝔼 i, f i ^ 2 := expect_nonneg fun _ _ => sq_nonneg _

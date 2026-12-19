@@ -129,16 +129,16 @@ end Cells
 theorem cellIff {J : Type} {x x' : J → L2Filtration L} (h : L2Filtration.TopComapBoundConstData x x') :
     ∃ C : MeasurableSpaceMeasureFinCellData (J → ℝ) L, (∀ j a, C.cell {p | a ≤ p j} = (x j).step a ∧ C.cell {p | a ≤ -p j} = (x' j).step a) ∧
       ∀ S, (∀ j, L2Filtration.PairingsCancelAt (x j) (x' j) S) → C.MeasurableSetCellCondition S := by
-  have weierstrassPIdentity := fun j => (h.topInProof j).supClosedInclusion
+  have argumentInProof_523 := fun j => (h.topInProof j).supClosedInclusion
   let K : Sublattice L :=
     { carrier := {S | ∀ j, L2Filtration.PairingsCancelAt (x j) (x' j) S}
-      supClosed' := fun _ hS _ hT j => (weierstrassPIdentity j).2.2.1 (hS j) (hT j)
-      infClosed' := fun _ hS _ hT j => (weierstrassPIdentity j).2.2.2.1 (hS j) (hT j) }
+      supClosed' := fun _ hS _ hT j => (argumentInProof_523 j).2.2.1 (hS j) (hT j)
+      infClosed' := fun _ hS _ hT j => (argumentInProof_523 j).2.2.2.1 (hS j) (hT j) }
   have closed : RealValuedLattice.rankClosure (K : Set L) ⊆ K := fun S hS j =>
-    (weierstrassPIdentity j).2.2.2.2 fun ε hε => (hS ε hε).imp fun _ hT => ⟨hT.1 j, hT.2⟩
+    (argumentInProof_523 j).2.2.2.2 fun ε hε => (hS ε hε).imp fun _ hT => ⟨hT.1 j, hT.2⟩
   have mem : ∀ j a, (x j).step a ∈ K := fun j a i => (h.comapBound i j).1 a
   have mem' : ∀ j a, (x' j).step a ∈ K := fun j a i => (h.comapBound i j).2 a
-  obtain ⟨Ω, _, C, cells, cut⟩ := sublatticeInProof_3 (K := K) (fun j => (weierstrassPIdentity j).1) (fun j => (weierstrassPIdentity j).2.1) closed
+  obtain ⟨Ω, _, C, cells, cut⟩ := sublatticeInProof_3 (K := K) (fun j => (argumentInProof_523 j).1) (fun j => (argumentInProof_523 j).2.1) closed
   have step := fun j a => cells _ (stepMemSublattice closed (h.topInProof j) (mem j) (mem' j) (fun _ hS => hS j) a)
   have stepIdentity_8 := fun j a =>
     cells _ (stepMemSublattice closed (h.topInProof j).symm (mem' j) (mem j) (fun _ hS => (hS j).symm) a)

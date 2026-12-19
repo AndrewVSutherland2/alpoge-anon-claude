@@ -215,7 +215,7 @@ theorem matrixAckMembership (uniformPointsSucc : CharZeroIsAlgebraicCondition) (
     rw [rep] at this
     simpa only [vecMul, dotProduct, Matrix.map_apply, Matrix.of_apply, mul_comm] using this
 
-theorem rangeEqIdeal (uniformPointsSucc : CharZeroIsAlgebraicCondition) (submoduleInProof_54 : IsLocalRingIsHomogeneousCondition) (fs : InjectiveRangeCondition_4) (totalDegreeIffEval : UniformBounds.SubringContainsSpecialLinear_2) (pMemIdeal : ∀ (K : Type) [Field K] [CharZero K] [Algebra AlgebraicNumbersImpl K] (O : ValuationSubring K), Over ℚ O → Over AlgebraicNumbersImpl O)
+theorem rangeEqIdeal (uniformPointsSucc : CharZeroIsAlgebraicCondition) (submoduleInProof_54 : IsLocalRingIsHomogeneousCondition) (fs : InjectiveRangeCondition_4) (argumentInProof_518 : UniformBounds.SubringContainsSpecialLinear_2) (pMemIdeal : ∀ (K : Type) [Field K] [CharZero K] [Algebra AlgebraicNumbersImpl K] (O : ValuationSubring K), Over ℚ O → Over AlgebraicNumbersImpl O)
     (el : ProjectiveVarietiesCondition_10) (co : DerivationAlgebraicNumbersCondition) (va : AlgebraicNumbersIsAlgClosedCondition) : CharZeroIsAlgClosedCondition_49 := by
   intro N n d p E L R J H _ _ _ _ _ _ _ _ _ _ ⟨h₀⟩ τ G x p0 tb tr gt le hG
   classical
@@ -227,7 +227,7 @@ theorem rangeEqIdeal (uniformPointsSucc : CharZeroIsAlgebraicCondition) (submodu
   obtain ⟨τ₀, rfl⟩ : ∃ τ₀ : Fin p → K, (fun a => algebraMap K E (τ₀ a)) = τ := ⟨fun a => ⟨τ a, s (.inl ⟨a, rfl⟩)⟩, rfl⟩
   choose G₀ hG₀ using fun h j => (mem_range_map_iff_coeffs_subset (f := algebraMap K E) (x := G h j)).2 fun t u =>
     ⟨⟨t, s (.inr (Set.mem_iUnion.2 ⟨h, .inr (Set.mem_iUnion.2 ⟨j, u⟩)⟩))⟩, rfl⟩
-  have evalEqZero_3 : ∀ h, IsHomogeneousGenCondition n d 0 0 (G₀ h) := fun h => t2 h K (algebraMap K E) (G₀ h) Subtype.val_injective
+  have argumentInProof_464 : ∀ h, IsHomogeneousGenCondition n d 0 0 (G₀ h) := fun h => t2 h K (algebraMap K E) (G₀ h) Subtype.val_injective
     (fun t u => ⟨⟨t, s (.inr (Set.mem_iUnion.2 ⟨h, .inl u⟩))⟩, rfl⟩) (funext (hG₀ h))
   have cf : ∀ h j α, (G h j).coeff α = algebraMap K E ((G₀ h j).coeff α) := fun h j α => by rw [← hG₀, coeff_map]
   have hIsTranscendenceBasisIdentity : IsTranscendenceBasis ℚ τ₀ := IsTranscendenceBasis.of_comp (IsScalarTower.toAlgHom ℚ K E) Subtype.val_injective tb
@@ -250,7 +250,7 @@ theorem rangeEqIdeal (uniformPointsSucc : CharZeroIsAlgebraicCondition) (submodu
       rw [← hG₀, ← aeval_def, aeval_map_algebraMap, ← funext (hy h)] at this
       exact (comp_aeval_apply (y h) F.val (G₀ h j)).trans this))) m⟩, top h⟩
   obtain ⟨m, π, argumentInProof_406, c⟩ := co N n d p K F J H τ₀ δ (fun h => G₀ (h.getD h₀)) (fun h => y (h.getD h₀)) ⟨hUniformBoundsEqFgTopIff, hIsTranscendenceBasisEqIsAlgebraic, hδ⟩ (dg.symm.trans tr) ge
-    (totalDegreeIffEval K E R F F.val intermediateFieldFgTopIff ⟨genIdentity, dg⟩ gt) (va n p K E F R F.val τ₀ hUniformBoundsEqFgTopIff hIsTranscendenceBasisEqIsAlgebraic ge (dg.symm.trans tr) ⟨fun _ => rfl, genIdentity, dg⟩ le) (fun h => ⟨evalEqZero_3 _, pt _⟩) p0 fun h D z => by
+    (argumentInProof_518 K E R F F.val intermediateFieldFgTopIff ⟨genIdentity, dg⟩ gt) (va n p K E F R F.val τ₀ hUniformBoundsEqFgTopIff hIsTranscendenceBasisEqIsAlgebraic ge (dg.symm.trans tr) ⟨fun _ => rfl, genIdentity, dg⟩ le) (fun h => ⟨argumentInProof_464 _, pt _⟩) p0 fun h D z => by
       obtain ⟨D', e⟩ := ((uniformPointsSucc AlgebraicNumbersImpl E).2.2 K).1 D
       refine Derivation.ext fun a => (map_eq_zero (algebraMap K E)).1 ((e a).symm.trans ?_)
       exact normLePadicAlgCl uniformPointsSucc submoduleInProof_54 tb le (hG (h.getD h₀)).1 (hG _).2 (D'.restrictScalars ℚ) (fun j α => by rw [cf]; exact (e _).trans (by rw [z, map_zero])) _
@@ -260,5 +260,5 @@ theorem rangeEqIdeal (uniformPointsSucc : CharZeroIsAlgebraicCondition) (submodu
     rw [ValuationSubring.mem_comap, RingHom.map_rat_algebraMap]
     exact hO a)
   obtain ⟨u, v⟩ := matrixAckMembership (N := N) (c := N - (n + 1)) (d := d) (E := E) (J := J) (π := π) uniformPointsSucc el hIsTranscendenceBasisIdentity hδ O ((algebraMap E L).comp (algebraMap K E)) fun _ => rfl
-  exact ⟨u c1, fun h => v (G₀ h) (evalEqZero_3 h).1 (c2 (some h))⟩
+  exact ⟨u c1, fun h => v (G₀ h) (argumentInProof_464 h).1 (c2 (some h))⟩
 end ProjectiveVarieties.B.evalNeEvalEval

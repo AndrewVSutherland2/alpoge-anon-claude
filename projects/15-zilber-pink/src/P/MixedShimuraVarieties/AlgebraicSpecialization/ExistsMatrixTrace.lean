@@ -284,12 +284,12 @@ theorem cellsHCring (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterConditio
     simp only [matrixIdentity_25, transpose_mul, Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul,
       Matrix.smul_mul, Matrix.mul_assoc]
   obtain ⟨⟨b, s, hs, hw⟩, -⟩ := lieInProof_5 g r T hT
-  have natDegreeEqEval := mulMembership_2 prodEqMul (one_mem _) b hs
+  have argumentInProof_493 := mulMembership_2 prodEqMul (one_mem _) b hs
   have pq' := mulMembership_2 prodEqMul (one_mem _) (b * D) (isSymmInProof D hs)
-  obtain ⟨𝔪, c⟩ := existsExistsDerivationIsUnitNonsing (isUnitDet_6 natDegreeEqEval) 𝔩
-  obtain ⟨a1, -, a2, a3⟩ := ((modelInProof_3 g r _ natDegreeEqEval).2.2.2 _ _ c).2.2 T hT
+  obtain ⟨𝔪, c⟩ := existsExistsDerivationIsUnitNonsing (isUnitDet_6 argumentInProof_493) 𝔩
+  obtain ⟨a1, -, a2, a3⟩ := ((modelInProof_3 g r _ argumentInProof_493).2.2.2 _ _ c).2.2 T hT
   have c' : numberFieldHeight (mulMembership 1 (b * D) (Dᵀ * s * D)) (natDegreeNeEval_2 D 𝔩) (natDegreeNeEval_2 D 𝔪) := fun A => ⟨mulMembershipMembership D m1 prodEqMul b hs h.2.1 c A, fun hA => by
-    have := mulMembershipMembership D m1 prodEqMul (-b) hs.neg (a1 h).2.1 (mulMembershipIdentity_8 prodEqMul b s ▸ derivationInProof_5 (isUnitDet_6 natDegreeEqEval) c) _ hA
+    have := mulMembershipMembership D m1 prodEqMul (-b) hs.neg (a1 h).2.1 (mulMembershipIdentity_8 prodEqMul b s ▸ derivationInProof_5 (isUnitDet_6 argumentInProof_493) c) _ hA
     rwa [Matrix.neg_mul, Matrix.mul_neg, Matrix.neg_mul, ← mulMembershipIdentity_8 prodEqMul, nonsing_inv_nonsing_inv _ (isUnitDet_6 pq'),
       Matrix.mul_assoc, nonsing_inv_mul_cancel_right _ _ (isUnitDet_6 pq'),
       nonsing_inv_mul_cancel_left _ _ (isUnitDet_6 pq')] at this⟩
@@ -299,7 +299,7 @@ theorem cellsHCring (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterConditio
   rw [← a2, ← b2Impl] at k1Impl
   rw [a3, b3Impl] at k2Impl
   refine ⟨(pullSubsetSubmoduleSubmodule D m1 maxLeMaxRightMap modelInProof hT).antisymm fun X hX => ?_,
-    fun 𝔢 h1 => k2Impl 𝔢 ((iffDerivationMatrix (isUnitDet_6 natDegreeEqEval) ((modelInProof_3 g r _ natDegreeEqEval).2.1 𝔢) c).1 h1)⟩
+    fun 𝔢 h1 => k2Impl 𝔢 ((iffDerivationMatrix (isUnitDet_6 argumentInProof_493) ((modelInProof_3 g r _ argumentInProof_493).2.1 𝔢) c).1 h1)⟩
   obtain ⟨_, ⟨Y, hY, rfl⟩, e1⟩ := k1Impl ⟨X, hX, rfl⟩
   have can := fun Z hZImpl => tIdentity_7 l2Impl modelInProof modelInProof_3 (modelInProof_3 g r' _ pq').1 (T := Z) hZImpl
   rw [nonsing_inv_nonsing_inv _ (isUnitDet_6 pq')] at can

@@ -98,31 +98,31 @@ theorem cardBound_263 : Fintype.card (D.expSymElim ⊕ D.Φ) ≤ N ∧ Fintype.c
   omega
 end EncArrTopEncData.SubringLamCondition
 
-def AdImpl {ν : Type} {ρ : ℕ} (v : AbsoluteValue k ℝ) (ι : D.expSymElim → ν) (x : ν → k) (logLeNatAbs : ν → Bool) (d : Fin ρ → ν → k)
+def AdImpl {ν : Type} {ρ : ℕ} (v : AbsoluteValue k ℝ) (ι : D.expSymElim → ν) (x : ν → k) (argumentInProof_481 : ν → Bool) (d : Fin ρ → ν → k)
     (c : expSym M D.T) (w : Fin ρ → k) (b : ℝ) : Prop := 1 ≤ b ∧ ((∃ p, w = fun i => D.submoduleInProof (d i ∘ ι) p) ∨
-  (∃ χ, w = fun i => D.rangeIdentity_3 (d i ∘ ι) (c, χ)) ∨ ∃ j, logLeNatAbs j = false ∧ (w = fun i => d i j) ∧ max 1 (v (x j)) ^ 2 ≤ b)
+  (∃ χ, w = fun i => D.rangeIdentity_3 (d i ∘ ι) (c, χ)) ∨ ∃ j, argumentInProof_481 j = false ∧ (w = fun i => d i j) ∧ max 1 (v (x j)) ^ 2 ≤ b)
 theorem use [NumberField k] (h : D.SubringLamCondition N) {γ ν : Type} [Fintype γ] [Fintype ν] {κ : γ → k}
     (hκ : Set.range D.AlgebraicClosureMvPolynomialCarrier ⊆ Set.range κ) {W : Submodule k (ν → k)} {x : ν → k} {Y : ℝ} (fr : FinrankAbsoluteValueCondition W x D.supportLeLog Y)
-    (hY : ht κ + 1 ≤ Y) (hν : Fintype.card ν ≤ N) (ι : D.expSymElim → ν) (hx : ∀ j, x (ι j) = D.x j) (logLeNatAbs : ν → Bool)
-    (l1 : ∀ j, logLeNatAbs (ι j) = j.2.isRight) {ρ a n : ℕ} (a0 : 0 < a) (a3 : a ≤ 3) (hn : n ≤ iteratedTower 5 N) {d : Fin ρ → ν → k}
+    (hY : ht κ + 1 ≤ Y) (hν : Fintype.card ν ≤ N) (ι : D.expSymElim → ν) (hx : ∀ j, x (ι j) = D.x j) (argumentInProof_481 : ν → Bool)
+    (l1 : ∀ j, argumentInProof_481 (ι j) = j.2.isRight) {ρ a n : ℕ} (a0 : 0 < a) (a3 : a ≤ 3) (hn : n ≤ iteratedTower 5 N) {d : Fin ρ → ν → k}
     (hρ : ρ = Module.finrank k W) (hd : ∀ i, d i ∈ W ∧ ∃ Δ, D.Tn (d i ∘ ι) Δ) {y y' : k} (y0Impl : y' ≠ 0)
     (H : ∀ (v : AbsoluteValue k ℝ) c (E P : ℝ), D.SubmoduleUnivCondition v c → submoduleInProof_103 v E → v 2⁻¹ ≤ E → (∀ z ∈ Set.range κ, v z ≤ E) →
-      (∀ (w : Fin ρ → Fin ρ → k) (b : Fin ρ → ℝ), (∀ j, AdImpl v ι x logLeNatAbs d c (w j) (b j)) → v (of w).det ≤ P * ∏ j, b j) →
+      (∀ (w : Fin ρ → Fin ρ → k) (b : Fin ρ → ℝ), (∀ j, AdImpl v ι x argumentInProof_481 d c (w j) (b j)) → v (of w).det ≤ P * ∏ j, b j) →
         v y ≤ E ^ n * P ^ a ∧ v y' ≤ E ^ n * P ^ a) : decreasingByInProof (y / y') ≤ iteratedTower 8 N * Y := by
   classical
   have : Nonempty (toLexInProof g M) := ⟨D.c₀.1 none⟩
   have hTransLeIdentity_10 : ρ ≤ N := hρ.trans_le (W.finrank_le.trans ((Module.finrank_fintype_fun_eq_card k).trans_le hν))
-  refine (fr (Option γ) ρ a (n + (Fintype.card (Fin ρ → toLexInProof g M) + N * ρ) * a) d logLeNatAbs (fun o => o.elim 2⁻¹ κ) y y' a0 hρ
+  refine (fr (Option γ) ρ a (n + (Fintype.card (Fin ρ → toLexInProof g M) + N * ρ) * a) d argumentInProof_481 (fun o => o.elim 2⁻¹ κ) y y' a0 hρ
     (fun i => (hd i).1) y0Impl fun v => ?_).trans ?_
   · obtain ⟨c, hb⟩ := h.powMemO v
-    refine ⟨{j | logLeNatAbs j = true → ∃ χ, j = ι (c, .inr χ)}, fun j hj e => ?_, fun E R hE ht hR hM => ?_⟩
+    refine ⟨{j | argumentInProof_481 j = true → ∃ χ, j = ι (c, .inr χ)}, fun j hj e => ?_, fun E R hE ht hR hM => ?_⟩
     · obtain ⟨χ, rfl⟩ := hj e
       rw [hx]
       exact ⟨h.inrNeZero_2 c χ, fun O => h.tor v c χ O hb⟩
     have t2 : ∀ z ∈ Set.range κ, v z ≤ E := by rintro _ ⟨z, rfl⟩; exact ht (some z)
     have subalgebraInProof_4 : 1 ≤ E ^ N := one_le_pow₀ hE.1
-    have nlImpl : ∀ j, logLeNatAbs j = false → (logLeNatAbs j = true → ∃ χ, j = ι (c, .inr χ)) ∧ (castHomEqIffEq logLeNatAbs x d j = fun i => d i j) ∧
-        maxAbsoluteValue v logLeNatAbs x j = max 1 (v (x j)) ^ 2 := fun j e =>
+    have nlImpl : ∀ j, argumentInProof_481 j = false → (argumentInProof_481 j = true → ∃ χ, j = ι (c, .inr χ)) ∧ (castHomEqIffEq argumentInProof_481 x d j = fun i => d i j) ∧
+        maxAbsoluteValue v argumentInProof_481 x j = max 1 (v (x j)) ^ 2 := fun j e =>
       ⟨fun z => absurd (e.symm.trans z) Bool.false_ne_true, funext fun i => by simp [castHomEqIffEq, e], by simp [maxAbsoluteValue, e]⟩
     have := H v c E (E ^ (Fintype.card (Fin ρ → toLexInProof g M) + N * ρ) * R) hb hE (ht none) t2 fun w b hr => by
       have b1Impl : ∀ j, b j ≤ E ^ N * b j := fun j => le_mul_of_one_le_left (zero_le_one.trans (hr j).1) subalgebraInProof_4

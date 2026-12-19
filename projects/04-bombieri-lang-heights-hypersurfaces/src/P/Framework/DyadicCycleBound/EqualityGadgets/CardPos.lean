@@ -119,7 +119,7 @@ private lemma cardBound_148 {X' C L : Type} [Fintype X'] [Fintype C] [Nonempty C
 
 lemma existsCardMerge (hh : ∀ 𝓕 p j, hyp 𝓕 p j → submoduleZModIdentity 𝓕 p j) {a : ℕ} (hL : card (FrameCondition D IsSymmSubCondition) = 2 ^ a)
     (hL2 : 2 ≤ card (FrameCondition D IsSymmSubCondition))
-    (mvPolynomialInProof_4 : (card (subringMvPowerSeries D IsSymmSubCondition) : ℝ) ≤ (1 - 4 * 40960⁻¹) * 640 * card (D × FrameCondition D IsSymmSubCondition × FrameCondition D IsSymmSubCondition)) (c : ℕ) :
+    (argumentInProof_490 : (card (subringMvPowerSeries D IsSymmSubCondition) : ℝ) ≤ (1 - 4 * 40960⁻¹) * 640 * card (D × FrameCondition D IsSymmSubCondition × FrameCondition D IsSymmSubCondition)) (c : ℕ) :
     ∃ t f, OrderReductionHypothesesSubmodule hyp D (subringMvPowerSeries D IsSymmSubCondition) 1 (1 - 40960⁻¹) (1 / 2) c t f := by
   have hδ : (0 : ℝ) < 40960⁻¹ := by norm_num
   have hCardEqPow_4 : card (zMod a) = 2 ^ a := by simp
@@ -155,7 +155,7 @@ lemma existsCardMerge (hh : ∀ 𝓕 p j, hyp 𝓕 p j → submoduleZModIdentity
   refine ⟨X', _, ‹_›, _, _, by linarith, ⟨Y, _, e, hCommState_2.trans (Nat.le_mul_of_pos_left _ (by omega)), comm⟩,
     (state₂.valuationLtOne_3 (.refl _)).mono (by omega) (by gcongr; omega) count load le_rfl, ?_⟩
   have mvPowerSeriesConstantCoeff_4 : 0 ≤ Φ := le_trans (mul_nonneg (by positivity) state.valueNonneg_3) contDiffAtIdentity
-  exact addLePow_120 hδ.le (by norm_num) hMergeLift.valueNonneg_3 mvPowerSeriesConstantCoeff_4 hCardIdentity_118 (by positivity) (sd.inlLeCard (by omega)) mvPolynomialInProof_4 hLamIdentity_8 hState
+  exact addLePow_120 hδ.le (by norm_num) hMergeLift.valueNonneg_3 mvPowerSeriesConstantCoeff_4 hCardIdentity_118 (by positivity) (sd.inlLeCard (by omega)) argumentInProof_490 hLamIdentity_8 hState
 
 lemma cardPos_5 (hh : ∀ 𝓕 p j, hyp 𝓕 p j → submoduleZModIdentity 𝓕 p j) (D : Type) [Fintype D] (hD : 0 < card D) :
     ∃ σ, 0 < card (subringMvPowerSeries D (Fin σ)) ∧ 40960 * card (subringMvPowerSeries D (Fin σ)) ≤ (40960 * card D) ^ 5 ∧

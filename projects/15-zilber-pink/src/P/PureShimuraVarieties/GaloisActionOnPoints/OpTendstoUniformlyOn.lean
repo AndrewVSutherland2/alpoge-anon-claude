@@ -32,7 +32,7 @@ theorem jt (h : TendstoUniformlyOn F f 𝓕 O) (o : O ∈ 𝓝[D.X] q) (c : Cont
 theorem analyticAtGt_29 {v} (hvImpl : v ∈ K.Ω) (h : AnalyticAtCondition_2 D f (K.pt v)) : AnalyticAt ℂ (fun v => f (K.pt v)) v := by
   have := (Ab.analyticAtIff K.toMatrixIsOpenConvexIsConnectedData (K.bij.1 v hvImpl).1).1 h
   rwa [(K.bij.1 v hvImpl).2] at this
-theorem tendstoGt_28 (wittVector_6 : FilterIsOpenCondition) (K : HasDerivAtCondition D) (o : submoduleInProof_28 D U) (u : IsPreconnected U) (h : ∀ x ∈ U, AnalyticAtCondition_2 D f x) {C : ℝ}
+theorem tendstoGt_28 (argumentInProof_524 : FilterIsOpenCondition) (K : HasDerivAtCondition D) (o : submoduleInProof_28 D U) (u : IsPreconnected U) (h : ∀ x ∈ U, AnalyticAtCondition_2 D f x) {C : ℝ}
     (b : ∀ᶠ i in 𝓕, ∀ x ∈ U, AnalyticAtCondition_2 D (F i) x ∧ ‖F i x‖ ≤ C) (hp : p ∈ U) (m : O ∈ 𝓝[D.X] p) (t : TendstoUniformlyOn F f 𝓕 O)
     (hq : q ∈ U) {x : ι → MatrixMvPolynomialCondition D.n ℝ} (hx : Tendsto x 𝓕 (𝓝[D.X] q)) : Tendsto (fun i => F i (x i)) 𝓕 (𝓝 (f q)) := by
   have e : K.cd '' U = K.Ω ∩ K.pt ⁻¹' U := Subset.antisymm (image_subset_iff.2 fun y a => ⟨(K.bij.2 y (o y a).1).1,
@@ -41,7 +41,7 @@ theorem tendstoGt_28 (wittVector_6 : FilterIsOpenCondition) (K : HasDerivAtCondi
     (K.op.1.mem_nhds (K.bij.2 y (o y a).1).1) (Ab.tendstoInProof K.toMatrixIsOpenConvexIsConnectedData (o y a).1 (o y a).2))
   have analyticAtGtPolynomial : ∀ g : DerivationMatrixCondition D, (∀ x ∈ U, AnalyticAtCondition_2 D g x) → AnalyticOnNhd ℂ (fun v => g (K.pt v)) (K.cd '' U) := fun g a v m =>
     analyticAtGt_29 (e.le m).1 (a _ (e.le m).2)
-  have := (wittVector_6 _ _ 𝓕 _ (fun i v => F i (K.pt v)) _ C op (u.image _ (K.analyticAtGtPolynomial.2.mono fun y a => (o y a).1)) (analyticAtGtPolynomial f h)
+  have := (argumentInProof_524 _ _ 𝓕 _ (fun i v => F i (K.pt v)) _ C op (u.image _ (K.analyticAtGtPolynomial.2.mono fun y a => (o y a).1)) (analyticAtGtPolynomial f h)
     (b.mono fun i a => ⟨analyticAtGtPolynomial _ fun y m => (a y m).1, fun v m => (a _ (e.le m).2).2⟩) _ ⟨p, hp, rfl⟩ _
     (Ab.tendstoInProof K.toMatrixIsOpenConvexIsConnectedData (o p hp).1 m) (t.comp _)).tendsto_comp (analyticAtGtPolynomial f h _ ⟨q, hq, rfl⟩).continuousAt.continuousWithinAt ⟨q, hq, rfl⟩
     (g := fun i => K.cd (x i)) (op.nhdsWithin_eq ⟨q, hq, rfl⟩ ▸ (K.analyticAtGtPolynomial.2 q (o q hq).1).tendsto.comp hx)
@@ -225,7 +225,7 @@ theorem detLog (subIsSymm : MatrixSubmoduleCondition_2) (pf : submoduleSubmodule
 omit B
 include rk
 theorem traceMemSpan (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondition) (epImpl : IsAlgebraicSubringCondition_2) (el : IsAlgebraicSubDepCondition) (subIsSymm : MatrixSubmoduleCondition_2) (pf : submoduleSubmodule_2) (differentiableOnGtEval : IntermediateFieldCountableCondition) (sp : FullCondition_2) (etaleLam : ValuationSubringPolynomialCondition) (un : MatrixIsNilpotentCondition)
-    (natDegreeEqQ : ProConditionSubmoduleCondition) (wittVector_6 : FilterIsOpenCondition) (mt : NormedAddCommGroupNormedSpace_23) : BaseVarSubMembershipCondition := by
+    (natDegreeEqQ : ProConditionSubmoduleCondition) (argumentInProof_524 : FilterIsOpenCondition) (mt : NormedAddCommGroupNormedSpace_23) : BaseVarSubMembershipCondition := by
   intro D K k r θ B p hp
   have ne := fun q => isOpenMemTarget matrixIdentityEqToP ch auImpl K hp.1 ((el D).1 p hp).1 (q := q)
   obtain ⟨c, hc⟩ := ne p hp.1
@@ -264,7 +264,7 @@ theorem traceMemSpan (ch : N.EqvSymCondition) (auImpl : N.SubfieldCountableCondi
     have z : ∀ᶠ σ in finrankEqProd, ∀ x ∈ U, AnalyticAtCondition_2 D (S σ (k * j) f) x ∧ ‖S σ (k * j) f x‖ ≤ A * C ^ j := ((w.and a).and g).mono
       fun σ b x m => (b.1.1.2 x m).elim fun d e => ⟨e.1.2.1 ▸ differentiableAtGtTop matrixIdentityEqToP (e.2 ()), (b.1.2 x d _ _ e.1 (e.2 ())).trans
         (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) (b.2.2.2 x m).1 j) a0)⟩
-    exact tendstoGt_28 wittVector_6 K op pu (fun x m => (it D f).1.1 h.1.1 x (op x m).1) z p0 (op' p (p1 n').1).2
+    exact tendstoGt_28 argumentInProof_524 K op pu (fun x m => (it D f).1.1 h.1.1 x (op x m).1) z p0 (op' p (p1 n').1).2
       ((v.mono fun x m => (s m).1).congr ((((hc.1.and u).and w).and z).mono fun σ b => (it D _).2.2 _ _ op' (pre ρ')
         (fun x m => ⟨b.1.1.2.2 x (s m).1, (b.2 x (s m).2).1⟩) p (p1 n').1
           (b.1.1.1.2.2.1 ▸ (submoduleEqM matrixIdentityEqToP b.1.1.2.1).1 (b.1.2.1 ())))) hq hx

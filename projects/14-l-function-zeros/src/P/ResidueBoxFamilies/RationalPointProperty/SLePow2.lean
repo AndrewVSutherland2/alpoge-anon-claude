@@ -145,7 +145,7 @@ theorem sLePow_5 (hH : ZeroFreeHalfPlane.NeZeroMeasurableConditionCondition) : �
     have t2 : 100 * Θ ^ 2 ≤ Θ ^ 3 := by
       have := mul_le_mul_of_nonneg_right hΘ (sq_nonneg Θ); linarith
     linarith
-  have ltOfLeOfNeSubAddCancel : 3306 * Θ ^ 3 ≤ Θ ^ 5 := by
+  have argumentInProof_482 : 3306 * Θ ^ 3 ≤ Θ ^ 5 := by
     have := mul_le_mul_of_nonneg_right hTBound_3 (pow_nonneg hFrameIdentity_4 3)
     have := pow_nonneg hFrameIdentity_4 3
     linarith

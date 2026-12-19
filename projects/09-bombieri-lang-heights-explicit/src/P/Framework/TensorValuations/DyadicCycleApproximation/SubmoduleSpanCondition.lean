@@ -10,14 +10,14 @@ namespace ArithmeticProofFramework.DyadicCycleBound
 
 abbrev NumberFieldLamCondition := ZMod 2
 
-def MvPolynomialHouseExpHouseData {X : Type} (a : X → ℤ) (ValuationCondition : (X → ℤ) → Prop) (J lo hi acc z : ℕ) : Prop :=
-  ∃ (t : Fin J → X → ℤ) (h : Fin J → ℤ) (E Z : X → ℤ), (∀ j, ValuationCondition (t j) ∧ -(lo : ℤ) ≤ h j ∧ h j < hi) ∧
+def MvPolynomialHouseExpHouseData {X : Type} (a : X → ℤ) (argumentInProof_520 : (X → ℤ) → Prop) (J lo hi acc z : ℕ) : Prop :=
+  ∃ (t : Fin J → X → ℤ) (h : Fin J → ℤ) (E Z : X → ℤ), (∀ j, argumentInProof_520 (t j) ∧ -(lo : ℤ) ≤ h j ∧ h j < hi) ∧
     ∀ x, (a x : ℚ) = ∑ j, (2 : ℚ) ^ h j * t j x + E x / (2 : ℚ) ^ lo + (2 : ℚ) ^ hi * Z x ∧
       |(E x : ℚ) / (2 : ℚ) ^ lo| ≤ 1 / 2 ^ acc ∧ |Z x| ≤ 2 ^ z
 
-def SignTypeCondition {V P : Type} [Fintype V] [DecidableEq V] [Fintype P] [DecidableEq P] {weierstrassCurveSubmodule : V → Type}
-    (en : P → Bool → V) (ld : P → ℕ) (t : (∀ v, weierstrassCurveSubmodule v) → ℤ) : Prop :=
-  ∃ A : ∀ v, weierstrassCurveSubmodule v → ((p : P) → Fin (2 ^ ld p)) → SignType,
+def SignTypeCondition {V P : Type} [Fintype V] [DecidableEq V] [Fintype P] [DecidableEq P] {argumentInProof_522 : V → Type}
+    (en : P → Bool → V) (ld : P → ℕ) (t : (∀ v, argumentInProof_522 v) → ℤ) : Prop :=
+  ∃ A : ∀ v, argumentInProof_522 v → ((p : P) → Fin (2 ^ ld p)) → SignType,
     (∀ v x y y', (∀ p, (∃ b, en p b = v) → y p = y' p) → A v x y = A v x y') ∧
     ∀ x, t x = ∑ y : (p : P) → Fin (2 ^ ld p), ∏ v, (A v (x v) y : ℤ)
 
@@ -26,7 +26,7 @@ def resultantIffRoots : Fin 4 → Bool → Fin 4 :=
 
 def PermCondition_2 : Prop :=
   ∀ ρ : ℕ, 0 < ρ → ∃ n₀ β : ℕ, ∀ C C' n : ℕ, 1 ≤ C → 1 ≤ C' → n₀ * (C + C') ^ 3 ≤ n →
-    MvPolynomialHouseExpHouseData (oppositePairIndicator n) (fun t => ∃ p ≤ n, SignTypeCondition (weierstrassCurveSubmodule := fun _ => Fin (2 ^ n)) resultantIffRoots ![p, p, n - p, n - p] t)
+    MvPolynomialHouseExpHouseData (oppositePairIndicator n) (fun t => ∃ p ≤ n, SignTypeCondition (argumentInProof_522 := fun _ => Fin (2 ^ n)) resultantIffRoots ![p, p, n - p, n - p] t)
       (2 ^ (n / ρ)) ((C + β) * n) (C' * n) (C * n) (β * n)
 
 def SubmoduleSpanCondition_8 : Prop :=

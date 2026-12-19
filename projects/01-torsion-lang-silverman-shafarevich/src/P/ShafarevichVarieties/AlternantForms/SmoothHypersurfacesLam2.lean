@@ -8,9 +8,9 @@ open MvPolynomial NumberField IsDedekindDomain SmoothHypersurfaces
 theorem smoothHypersurfacesLam_2 :
     InrGtFlowData → SmoothHypersurfaces.CharZeroValuationSubringCondition → SmoothHypersurfaces.NumberFieldExpCondition → SmoothHypersurfaces.MaxCandidateOrderCondition → CharZeroAevalCondition → ValuationSubringSubgroupCondition → ValuationSubringPerfectField → lamInProof → AddSubmonoidCoeffCondition → NumberFieldFinrankCondition_13 := by
   classical
-  intro cardFactorial ilImpl sh existsCastSubmatrix ge primeInProof starIdentity_2 ta sz s N n d a b r a0
-  obtain ⟨c₁, g1⟩ := existsCastSubmatrix N r
-  obtain ⟨c₂, g2⟩ := existsCastSubmatrix 1 r
+  intro cardFactorial ilImpl sh argumentInProof_466 ge primeInProof starIdentity_2 ta sz s N n d a b r a0
+  obtain ⟨c₁, g1⟩ := argumentInProof_466 N r
+  obtain ⟨c₂, g2⟩ := argumentInProof_466 1 r
   obtain ⟨c₃, h3⟩ := ta s N n d a b r
   obtain ⟨c₄, h4⟩ := sz.2 s N d
   refine ⟨c₁ * c₂ + (c₁ + c₂), fun K _ _ hr S F₀ hF₀ hM grImpl => ?_⟩

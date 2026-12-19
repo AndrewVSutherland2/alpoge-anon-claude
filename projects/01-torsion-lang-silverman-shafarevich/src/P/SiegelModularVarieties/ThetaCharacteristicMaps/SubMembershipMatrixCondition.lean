@@ -36,12 +36,12 @@ def FromBlocksCondition_2 : Prop := ∀ g L, 0 < L → polynomialIdentityFactori
     ∀ y : idealMvPowerSeries_2 g → ℤ, σ (polynomialMvPolynomial τ fun i => (y i : ℚ) / L) =
       κ * polynomialMvPolynomial τ' fun i => ((((fromBlocks (k • 1) 0 0 1 : matrixSymplecticGroup g ℤ) *ᵥ y) i : ℤ) : ℚ) / L
 
-def SubMembershipSubIffCondition (subMembership : ℕ → ℕ) (A : ℕ → ℕ → ℕ) (B : ℕ → ℕ) : Prop := ∀ g, 0 < subMembership g ∧ ∀ M, 0 < M → subMembership g ∣ M →
+def SubMembershipSubIffCondition (argumentInProof_508 : ℕ → ℕ) (A : ℕ → ℕ → ℕ) (B : ℕ → ℕ) : Prop := ∀ g, 0 < argumentInProof_508 g ∧ ∀ M, 0 < M → argumentInProof_508 g ∣ M →
   ∀ (τ : Pt g) (k : MumfordTateBounds.snocLast) [NumberField k] (c₀ : toLexInProof g M) (y : toLexInProof g M → k),
     MumfordTateBounds.subalgebraInProof M k τ → spanBound M τ c₀ ≠ 0 → (∀ c, (y c : ℂ) = matrixIdentity_3 M c₀ τ c) →
     Height.logHeight y ≤ A g M * (Module.finrank ℚ k : ℝ) ^ B g * (1 + Real.log |(NumberField.discr k : ℝ)|)
 
-def SubMembershipMatrixCondition_2 (subMembership : ℕ → ℕ) (rel : ℕ → ℕ → ℕ) : Prop := ∀ g, 0 < subMembership g ∧ ∀ M, 0 < M → subMembership g ∣ M →
+def SubMembershipMatrixCondition_2 (argumentInProof_508 : ℕ → ℕ) (rel : ℕ → ℕ → ℕ) : Prop := ∀ g, 0 < argumentInProof_508 g ∧ ∀ M, 0 < M → argumentInProof_508 g ∣ M →
   (∀ f : Option (Option (SequenceOfBlowupsCondition.matrixInProof_34 g)) → toLexInProof g M, ∃ R : MvPolynomial (Option (Option (SequenceOfBlowupsCondition.matrixInProof_34 g))) ℤ, R ≠ 0 ∧
     IntegralClosureBounds.submoduleInProof_10 R (rel g M) (2 ^ rel g M) ∧ ∀ s : ℂ, ∀ τ ∈ pNeEval g, MvPolynomial.aeval (fun o => s * spanBound M τ (f o)) R = 0) ∧
   ∀ (E : Fin g → toLexInProof g M) (f : Option (SequenceOfBlowupsCondition.matrixInProof_34 g) → toLexInProof g M), ∃ R : MvPolynomial (Option (Option (SequenceOfBlowupsCondition.matrixInProof_34 g))) ℤ, R ≠ 0 ∧

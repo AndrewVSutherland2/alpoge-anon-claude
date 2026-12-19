@@ -73,10 +73,10 @@ theorem subringIffValuation (uniformBounds_2 : BoundedByJacobianPowCardCondition
   refine ⟨fun h => (a _).1 (h _ w), fun h π p => (a _).2 (le_trans ?_ h)⟩
   rw [map_mul, map_mul, map_pow, map_pow]
   exact mul_le_mul' le_rfl (pow_le_pow_left' (w.2.2 π p.2.1) m)
-theorem factorialBound (uniformBounds_4 : SubmoduleSubalgebraCondition) (subMembership : SubringSubCondition) {l : ℕ} (analyticAtInProof : 0 < l) {y : σ → K} (tb : IsTranscendenceBasis k y) (g0Impl : g ≠ 0) (hg : ∀ a ∈ insert 1 (range y), subalgebraInProof_8 D μ l (fun _ => 1) (g * a))
+theorem factorialBound (uniformBounds_4 : SubmoduleSubalgebraCondition) (argumentInProof_508 : SubringSubCondition) {l : ℕ} (analyticAtInProof : 0 < l) {y : σ → K} (tb : IsTranscendenceBasis k y) (g0Impl : g ≠ 0) (hg : ∀ a ∈ insert 1 (range y), subalgebraInProof_8 D μ l (fun _ => 1) (g * a))
     {Φ : Set K} (singleMembership : Φ.Finite) : ∃ m > 0, ∃ t ≠ 0, ∀ φ ∈ Φ, subalgebraInProof_8 D μ m (fun _ => 1) (φ * t) := by
   have := singleMembership.fintype
-  obtain ⟨d, d0, L, q⟩ := subMembership k K σ Φ y Subtype.val fun _ => tb.isAlgebraic_field.1 _
+  obtain ⟨d, d0, L, q⟩ := argumentInProof_508 k K σ Φ y Subtype.val fun _ => tb.isAlgebraic_field.1 _
   refine ⟨l * (L + 1), by positivity, d * g ^ (L + 1), mul_ne_zero d0 (pow_ne_zero _ g0Impl), fun φ p O o => ?_⟩
   obtain ⟨a, s, a0, e⟩ := valuationDistinct y O
   have r : ∀ n, subalgebraInProof_8 D μ (l * (n + 1)) (fun _ => 1) ((g * a) ^ n * g) := fun n => by

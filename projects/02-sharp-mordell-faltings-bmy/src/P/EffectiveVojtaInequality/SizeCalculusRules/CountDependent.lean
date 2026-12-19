@@ -61,7 +61,7 @@ private lemma liftInProof_6 (hG : IsGrowthFunction G) (i : ℕ) : Lift G^[99 ^ i
   ⟨valuationCondition_26 hG (Nat.one_le_pow _ _ (by norm_num)), fun b => by rw [← Function.iterate_mul, pow_succ]⟩
 
 theorem countDependent_2 : LiftConditionCondition_5 := by
-  intro algOfSizeNatAbs mvPolynomialDistinct count dependent countDependent_4 aevalAevalEqZero_3 countDependent_3 cramer countDependent_5 quot span simple deriv norm
+  intro algOfSizeNatAbs argumentInProof_488 count dependent countDependent_4 aevalAevalEqZero_3 countDependent_3 cramer countDependent_5 quot span simple deriv norm
     etaleIntegral polynomialMvPolynomial_13 etale finiteDimensionalIffFg mvPolynomialAeval_7 integral residueNeEval G G' hJImpl
   obtain ⟨hG, hTop⟩ := hJImpl
   have hJ1 := valuationConditionJump_2 hG
@@ -84,7 +84,7 @@ theorem countDependent_2 : LiftConditionCondition_5 := by
   have hDependent_20 := algOfSizeNatAbs _ _ (hLiftIdentity_8 2)
   have hDependent_4 := countDependent_4 _ _ (hLiftIdentity_8 2) hDependentIdentity_2
   have hJumpIdentity_25 : ∀ i, AlgOfSizeQuotOfSizeCondition (jump (jump G))^[99 ^ i] := fun i =>
-    mvPolynomialDistinct _ _ (hJumpIdentity_22 1 (by norm_num) i) hDependent_17
+    argumentInProof_488 _ _ (hJumpIdentity_22 1 (by norm_num) i) hDependent_17
   have hDependent_18 := finiteDimensionalIffFg _ _ (hJumpIdentity_22 3 (by norm_num) 5) hDependent_20 hDependent_4
   have hDependent_8 := algOfSizeNatAbs _ _ (hLiftIdentity_14 0)
   have hDependent_14 := algOfSizeNatAbs _ _ (hLiftIdentity_14 1)
@@ -117,7 +117,7 @@ theorem countDependent_2 : LiftConditionCondition_5 := by
   have hDependent_3 := etaleIntegral _ _ (hLiftIdentity_14 4) hCountIdentity_5
   have hSpanIdentity_17 := span _ _ (hLiftIdentity_14 4) hDependent_10 (hJumpIdentity_25 4) hDependentIdentity_3 hCramerIdentity_2 hDependent_6 hQuotIdentity_3
   have top := zMod_118 5 (by norm_num)
-  exact ⟨algOfSizeNatAbs _ _ top, mvPolynomialDistinct _ _ hPowIdentity_943 hDependent_17, dependent _ _ top hDependent_13 hCountIdentity_8,
+  exact ⟨algOfSizeNatAbs _ _ top, argumentInProof_488 _ _ hPowIdentity_943 hDependent_17, dependent _ _ top hDependent_13 hCountIdentity_8,
     countDependent_4 _ _ top hDependentIdentity_4, quot _ _ top (hJumpIdentity_25 5) hDependentIdentity_4 hDependent_2 hDependent_21,
     span _ _ top hDependent_13 (hJumpIdentity_25 5) hDependentIdentity_4 hCramerIdentity hDependent_21 hQuotIdentity_2, simple _ _ top,
     deriv _ _ top hDependent_13 (hJumpIdentity_25 5) hSimpleIdentity, norm _ _ top (hJumpIdentity_25 5),

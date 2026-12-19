@@ -29,7 +29,7 @@ theorem aevalIff_58 (g : submoduleCompletion F) (al : p.ForAllDataInProof) (s : 
   · obtain ⟨c, e⟩ := Finset.dvd_prod_of_mem (fun i => (x i).den) (Finset.mem_univ i)
     rw [Pi.smul_apply, smul_eq_mul, e, Nat.cast_mul, mul_right_comm, Rat.den_mul_eq_num, ← Int.cast_natCast, ← Int.cast_mul]
     exact Rat.den_intCast _
-theorem pre (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (g : submoduleCompletion F) (submoduleEqM : GenNeBotCondition F) (residueEqZero : PrimrecSubringCondition F) (s : mvPowerSeries_3 D R) (al : p.ForAllDataInProof) (n0 : 0 < D.n) :
+theorem pre (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (g : submoduleCompletion F) (submoduleEqM : GenNeBotCondition F) (argumentInProof_503 : PrimrecSubringCondition F) (s : mvPowerSeries_3 D R) (al : p.ForAllDataInProof) (n0 : 0 < D.n) :
     SubmoduleTopCondition_4 (F^[5] R) D E submoduleInProof_22.ForAllDataInProof := by
   obtain ⟨𝔱, b⟩ := factorialBound a2 D ⟨E, p, al⟩
   obtain rfl := aevalIffIdentity_16 a2 al b
@@ -43,7 +43,7 @@ theorem pre (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (g : su
   have sf : SubringMonoCondition (F^[4] R) E := eLeK a2 (adjoin_le_iff.2 fun _ a => a.1) j ⟨0, (p.P j).aevalIff_3.2⟩ t (fun a m => m.1) fun a m l lE e =>
     subset_adjoin _ _ ⟨lE, (submoduleEqM _ _ (containsSpecialLinear_2 g s.1 3) ((Fintype.card_fin _).trans_le (sl.2.1.trans (up g R 0 3)))).2 _ l _
       (subringInProof_73 g (sl.mono (up g R 0 2)) fun i => algebraMapIff_2 (Rat.castHom ℂ) (m.2 i)) ((p.P j).mem _).1 e⟩
-  choose P' hP using fun j => residueEqZero D _ D.y₀ E _ _ _ (p.P j) _ E (sl.mono (up g R 0 4)) b.1 (cenIdentity_2 b) (t.mono (up g R 2 4)) sf
+  choose P' hP using fun j => argumentInProof_503 D _ D.y₀ E _ _ _ (p.P j) _ E (sl.mono (up g R 0 4)) b.1 (cenIdentity_2 b) (t.mono (up g R 2 4)) sf
     fun a m i => existsCoeffIffRefl a2 m j i
   refine ⟨submoduleMono (up g R 0 5) s, sf.mono (up g R 4 5), { p with
     P := P'
@@ -52,11 +52,11 @@ theorem pre (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (g : su
   show ∀ σ μ, PureShimura.Lie.TwoNegCondition (p.A j) ((P' j).μ σ) μ → ∃ σ', (P' j).μ σ' = μ
   rw [(hP j).2.1]
   exact al j
-theorem selImpl (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (h : WithTopCondition F G) (submoduleEqM : GenNeBotCondition F) (residueEqZero : PrimrecSubringCondition F) : ValuationSubringTranscendental G := fun D R s sl => by
+theorem selImpl (a2 : SiegelModularVarieties.F.SubfieldCountableCondition_2) (h : WithTopCondition F G) (submoduleEqM : GenNeBotCondition F) (argumentInProof_503 : PrimrecSubringCondition F) : ValuationSubringTranscendental G := fun D R s sl => by
   have g := h.1
   have k2Impl : ∀ 𝔱, matrixInProof_3.IsAdaptedMaximalAbelian D D.y₀ 𝔱 → MatrixContainsSpecialLinearCondition_2 (G R) D D.y₀ 𝔱 := let ⟨_, _, al⟩ := sl; fun 𝔱 b =>
     ⟨submoduleMono (h.valuationBound_10 R 0) s, b, (aevalIffIdentity_16 a2 al b).symm ▸ (aevalIff_58 g al s).mono (h.valuationBound_10 R 2), (submoduleIff_6.1 s).2.mono (h.valuationBound_10 R 0)⟩
-  have k4 := fun E (p : submoduleInProof_22 D E) al n0 => (pre (p := p) a2 g submoduleEqM residueEqZero s al n0).mono (h.valuationBound_10 R 5)
+  have k4 := fun E (p : submoduleInProof_22 D E) al n0 => (pre (p := p) a2 g submoduleEqM argumentInProof_503 s al n0).mono (h.valuationBound_10 R 5)
   refine ⟨(factorialBound a2 D sl).imp k2Impl, k2Impl, D.n.eq_zero_or_pos.elim (fun n0 => ?_) fun n0 => sl.imp fun E ⟨p, al⟩ => k4 E p al n0, k4⟩
   have i : IsAlgebraicSubringCondition (G R) Complex.I := K.P.polynomialMonomial (s.1.trans (h.valuationBound_10 R 0)) 1 (by omega) (by simp)
   exact ⟨adjoin ℚ {Complex.I}, submoduleMono (h.valuationBound_10 R 0) s, adjoin.mono ℚ _ _ (Set.singleton_subset_iff.2 ⟨mem_adjoin_simple_self ℚ _, i⟩),

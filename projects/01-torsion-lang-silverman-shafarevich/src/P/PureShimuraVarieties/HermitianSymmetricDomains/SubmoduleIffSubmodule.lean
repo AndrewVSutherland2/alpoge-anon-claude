@@ -81,7 +81,7 @@ theorem submoduleIffSubmodule (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolyn
       (congrArg _ k).trans (mulVec_zero _)).2 (((submoduleIff_57 b.1).1 b).le ⟨(c2 _ (lieSub_2 M.2.1) (lieSub_2 M.2.1 y M.2.2)).1
         (sub_mem (e ▸ (subDep_2 a.1).2.2) M.2.2), c1⟩))
   have c : Continuous (ad D.L ℝ) := (matrixInProof_14 D.L ℝ).continuous_of_finiteDimensional
-  obtain ⟨p, p1, q, q1Impl, natDegreeEqEval⟩ := eventually_prod_iff.1 (nhds_prod_eq.ge ((((c.comp continuous_fst).add (continuous_const.add
+  obtain ⟨p, p1, q, q1Impl, argumentInProof_493⟩ := eventually_prod_iff.1 (nhds_prod_eq.ge ((((c.comp continuous_fst).add (continuous_const.add
     ((c.comp continuous_snd).pow 2))).matrix_det.continuousAt (x := (y, y))).eventually_ne (det_ne_zero_of_right_inverse
       (A := ad D.L ℝ y + (1 + ad D.L ℝ y ^ 2)) (B := 1 + ad D.L ℝ y ^ 2 - ad D.L ℝ y) (by
         linear_combination (norm := noncomm_ring) ad D.L ℝ y * (connectedComponentIn_subset _ _ h.1).1))))
@@ -97,7 +97,7 @@ theorem submoduleIffSubmodule (hc : Lie.PtsBijOnCondition) (co : Lie.TailGtPolyn
   rw [nhds_subtype_eq_comap, eventually_comap] at f
   obtain ⟨_, ⟨t1, t2⟩, t, t3Impl, rfl⟩ := mem_closure_iff_nhds.1 d _ (p1.and f)
   obtain ⟨x, ⟨x0, x1⟩, x2Impl, powBoundInProof_2, powBoundInProof_8⟩ := t2 ⟨_, submoduleMembership t3Impl⟩ rfl
-  refine ⟨x, x0, ⟨x2Impl, sub_mem powBoundInProof_2 h.2.2⟩, (submoduleIff_57 x2Impl).2 (eq_bot_iff.2 fun w a => eq_zero_of_mulVec_eq_zero (natDegreeEqEval t1 x1) ?_)⟩
+  refine ⟨x, x0, ⟨x2Impl, sub_mem powBoundInProof_2 h.2.2⟩, (submoduleIff_57 x2Impl).2 (eq_bot_iff.2 fun w a => eq_zero_of_mulVec_eq_zero (argumentInProof_493 t1 x1) ?_)⟩
   have z : ∀ w, w ∈ submoduleInProof_2 (Submodule.comap (ad D.L ℚ t).mulVecLin ⊥) ↔ ad D.L ℝ (isAdicCompleteIdeal t) *ᵥ w = 0 := fun w => by
     rw [submoduleIffMatrix, matrixIdentity_12, eq_bot_iff.2 (submoduleIff.2 fun v (e : v = 0) => e ▸ funext fun _ => Rat.cast_zero),
       Submodule.mem_bot]

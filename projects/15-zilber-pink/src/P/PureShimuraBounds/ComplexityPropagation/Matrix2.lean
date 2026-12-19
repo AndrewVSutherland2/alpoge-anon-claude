@@ -184,7 +184,7 @@ theorem constantCoeffEqAdd (a2 : SiegelModularVarieties.F.SubfieldCountableCondi
       injectiveComapIdentity ((comapIdentityEqMatrix α y).trans (by rw [f, e])), fun ⟨y, e⟩ => comapIdentityIffSubmodule.1 ((coeffIffRange _).2 ⟨comapIdentity y, (comapIdentityEqMatrix α y).symm.trans (congrArg comapIdentity e)⟩)⟩
   have onePointValuationBound := submoduleMono (hG.valuationBound_10 N 3) t1
   have toNNRealInProof := s3Impl.mono (hG.valuationBound_10 N 0)
-  have mapDomainEqDegree : ∀ (ω : FlipCondition D.n ℚ) (ω' : FlipCondition H.n ℚ) (f : ℂ), (∀ x, ρ (matrixInProof_8 ω *ᵥ x) = f • ρ x) →
+  have argumentInProof_483 : ∀ (ω : FlipCondition D.n ℚ) (ω' : FlipCondition H.n ℚ) (f : ℂ), (∀ x, ρ (matrixInProof_8 ω *ᵥ x) = f • ρ x) →
       (∀ x, ρ (matrixInProof_8 α *ᵥ matrixInProof_8 ω' *ᵥ x) = f • ρ (matrixInProof_8 α *ᵥ x)) → ω * α = α * ω' := fun ω ω' f b c =>
     ext_iff_mulVec.2 fun v => injectiveInProof_12 (powIdentity_87 R fun σ => by simp only [← mulVec_mulVec, matrixIdentity_333, matrixIdentity_297, b, c])
   have qs : ∀ {k} (q : ℚ) (x : MatrixMvPolynomialCondition k ℂ), matrixInProof_8 (q • 1 : FlipCondition k ℚ) *ᵥ x = (q : ℂ) • x := fun q => linearMapCongrFunEq_4 (f := mulVecLin _)
@@ -203,9 +203,9 @@ theorem constantCoeffEqAdd (a2 : SiegelModularVarieties.F.SubfieldCountableCondi
   · obtain ⟨x, rfl⟩ := (coeffIffRange v).1 b
     exact (coeffIffRange _).2 ⟨_, hj x⟩
   · obtain ⟨f, c, d, e⟩ := starEqMatrix R b
-    exact (matEqMul R' a2 c d).imp fun ω' g => ⟨g.1, mapDomainEqDegree ω ω' f e g.2⟩
+    exact (matEqMul R' a2 c d).imp fun ω' g => ⟨g.1, argumentInProof_483 ω ω' f e g.2⟩
   · obtain ⟨f, c, d, e⟩ := starEqMatrix R' b
-    exact (matEqMul R a2 c d).imp fun ω' g => ⟨g.1, mapDomainEqDegree ω' ω f g.2 e⟩
+    exact (matEqMul R a2 c d).imp fun ω' g => ⟨g.1, argumentInProof_483 ω' ω f g.2 e⟩
   · simpa [mul_apply, killingMatrix, matrixInProof_4, Rat.smul_def] using congrFun (congrFun hq u) v
   · obtain ⟨ω, b, nb⟩ := factorialBoundIdentity
     obtain ⟨f, c, d, e⟩ := starEqMatrix R b

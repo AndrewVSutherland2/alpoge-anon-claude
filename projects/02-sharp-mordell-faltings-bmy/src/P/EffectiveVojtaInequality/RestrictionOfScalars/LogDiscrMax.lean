@@ -197,7 +197,7 @@ theorem logDiscrMax : NumberFieldPolynomialCondition_12 := by
       _ = 2 * ((d : ℝ) + 1) ^ 3 * logDiscr_7 F := by ring
   show Real.log (max 1 |(v a : ℝ)|) ≤ Real.log X + (primitiveElementConstant d : ℝ) * logDiscr_7 F
   rw [hc]
-  have ltOfLeOfNeSubAddCancel : 0 ≤ ((d : ℝ) + 1) ^ 3 * logDiscr_7 F := mul_nonneg (by positivity) (by linarith)
+  have argumentInProof_482 : 0 ≤ ((d : ℝ) + 1) ^ 3 * logDiscr_7 F := mul_nonneg (by positivity) (by linarith)
   linarith
 
 end Arithmetic

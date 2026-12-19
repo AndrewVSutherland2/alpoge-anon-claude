@@ -295,8 +295,8 @@ theorem SuccCondition.coneAckMembershipNe {B : WeightedProjectiveModel p M} {y :
   · rw [(zero d φ hφ hd).1, (zero d φ hφ hd).2, add_zero]
 theorem succCondition_4 {y : M.F} (hF : ∀ d, d ≠ 0 → 0 ≤ conePairing y (B.F 1 d)) (hH : ∀ φ, IsNonzeroFinitelySupported p φ → 0 ≤ conePairing y (B.H 1 φ)) :
     B.SuccCondition y := fun d φ hφ hd => by
-  have topInProof := B.topInProof (IsBoundedWeight.const 1) hφ hd
-  exact (topInProof.sEqStep y).2 (le_antisymm (topInProof.matrixNonpos y)
+  have argumentInProof_516 := B.topInProof (IsBoundedWeight.const 1) hφ hd
+  exact (argumentInProof_516.sEqStep y).2 (le_antisymm (argumentInProof_516.matrixNonpos y)
     (add_nonneg (hF d fun h0 => hd (by rw [h0, map_zero])) (hH φ hφ)))
 theorem succCondition : ConeClosedIsClosedConeData {y | B.SuccCondition y} := by
   have h : ∀ d φ, IsNonzeroFinitelySupported p φ → φ d ≠ 0 → ConeClosedIsClosedConeData {y | L2Filtration.PairingsCancelOnSteps (B.F 1 d) (B.H 1 φ) y} := fun d φ hφ hd =>

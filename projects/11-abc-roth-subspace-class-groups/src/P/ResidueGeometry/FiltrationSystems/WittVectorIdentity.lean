@@ -71,8 +71,8 @@ private theorem matrixEqMeasurePrime_4 (h : N'.FG) (le : N ≤ N') :
 
 theorem submoduleZModEqWittVector (h : N'.FG) (le : N ≤ N') : projFixedByStabilizer (submoduleZMod_58 ι N) (S.wittVector_4 γ ι N') = S.wittVector_4 γ ι N := by
   obtain ⟨-, fix, norm⟩ := S.matrixConditionEqBot (ι := ι) hγ (leLowIff h le)
-  obtain ⟨mem, self, -, -, isOpenMemTarget⟩ := projIdentity (submoduleMatrixIsClosed (submoduleZMod_58 ι N)).1 (submoduleMatrixIsClosed _).2 (S.wittVector_4 γ ι N')
-  have close := isOpenMemTarget _ fix
+  obtain ⟨mem, self, -, -, argumentInProof_479⟩ := projIdentity (submoduleMatrixIsClosed (submoduleZMod_58 ι N)).1 (submoduleMatrixIsClosed _).2 (S.wittVector_4 γ ι N')
+  have close := argumentInProof_479 _ fix
   have up := S.matrixBound_167 hγ h le mem
   have dist_eq := integrableOnEqIoi (S.wittVector_4 γ ι N) (projFixedByStabilizer (submoduleZMod_58 ι N) (S.wittVector_4 γ ι N'))
   rw [matrixIdentity, S.matrixEqMeasurePrime_4 hγ h le, ← norm] at close

@@ -78,8 +78,8 @@ theorem ringHomInProof_2 {j : e.W →+* O} {φ} (h : ExpExpSymCondition e j φ) 
 def MatrixAnalyticOnNhdCondition : Prop := SubgroupTopCondition_2 fun {D _ p _} e _ => SubmonoidEndCondition e fun {M} a O _ j φ => ∀ N x G, ∀ a₁ ∈ e.𝒜 M, ∀ a₂ ∈ e.𝒜 M, ∀ κ₁ ∈ existsSingle D p 3, ∀ κ₂ ∈ existsSingle D p 3,
   ∀ x₁ x₂ Γ (g : FlipCondition e.s.N O), MatrixLiftCondition e a φ x G → IsUnit (coeffEqSum e.H e.μ G) → IsUnit g → matrixPowerSeries e N a a₁ κ₁ j x x₁ Γ →
     matrixPowerSeries e N a a₂ κ₂ j x x₂ (g * Γ) → matrixPowerSeries e 0 a₁ a₂ (κ₂ * κ₁⁻¹) j x₁ x₂ g
-theorem aevalIdentity (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) (toAffinePoint : PrimeMatrixCondition) (unitsEqMul : coneInProof_6) (psImpl : InjectiveCondition) (pr : IsMaximalCondition) (tj : RingHomIsUnitCondition) (st : NormedAddCommGroupNormedSpace_12) (mapDomainEqDegree : submoduleInProof_47) : MatrixAnalyticOnNhdCondition :=
-  submoduleAbsLeGt unitsEqMul <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt pr <| submoduleAbsLeGt tj <| submoduleAbsLeGt st <| submoduleAbsLeGt mapDomainEqDegree <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ mapDomainEqDegree _ st _ tj _ pr _ psImpl _ unitsEqMul M countableMvPolynomial a m O _ j φ o N x G
+theorem aevalIdentity (w : SubringCountableCondition) (zMod_11 : NontrivialIsSaturatedCondition) (mvPolynomialSubring : IsHausdorffCondition) (toAffinePoint : PrimeMatrixCondition) (unitsEqMul : coneInProof_6) (psImpl : InjectiveCondition) (pr : IsMaximalCondition) (tj : RingHomIsUnitCondition) (st : NormedAddCommGroupNormedSpace_12) (argumentInProof_483 : submoduleInProof_47) : MatrixAnalyticOnNhdCondition :=
+  submoduleAbsLeGt unitsEqMul <| submoduleAbsLeGt psImpl <| submoduleAbsLeGt pr <| submoduleAbsLeGt tj <| submoduleAbsLeGt st <| submoduleAbsLeGt argumentInProof_483 <| largePrimes_of_forall_gt_three fun D 𝒞 p _ e _ h3 _ argumentInProof_483 _ st _ tj _ pr _ psImpl _ unitsEqMul M countableMvPolynomial a m O _ j φ o N x G
     a₁ m₁ a₂ m₂ κ₁ k₁ κ₂ k₂ x₁ x₂ Γ g F h inlInrSubmodule P₁ P₂ => by
   have k := valuationSubringInProof_3 w e.toLoc
   obtain ⟨J, φ₀, I, T, _, ψ, i, z, l, nb, u, e1, e2⟩ := tj M countableMvPolynomial a m O j φ x G (4 * N + 1) (ringHomInProof_2 o)
@@ -105,7 +105,7 @@ theorem aevalIdentity (w : SubringCountableCondition) (zMod_11 : NontrivialIsSat
       (c3Impl.trans ((Matrix.map_mul (f := i₂.comp (i₁.comp i))).trans (congrArg _ ((congrArg (Matrix.map · i₂) b3Impl).symm.trans
         ((congrArg (fun f : _ →+* T₂ => Matrix.map _ f) s1).symm.trans (congrArg (Matrix.map · v) d1)))))))
   rw [d2.trans (ofNatCond_2.trans (congrArg _ d1.symm)), ← RingHom.comp_assoc, addBound] at F₂
-  have := ((psImpl _ 0 a₁ m₁ a₂ m₂ _ _ _ _ _ _).2 (mapDomainEqDegree M countableMvPolynomial a m a₁ m₁ a₂ m₂ N κ₁ k₁ κ₂ k₂ Y _ _ _ _ c ofNatCond F₁ F₂)).1 T₂ v
+  have := ((psImpl _ 0 a₁ m₁ a₂ m₂ _ _ _ _ _ _).2 (argumentInProof_483 M countableMvPolynomial a m a₁ m₁ a₂ m₂ N κ₁ k₁ κ₂ k₂ Y _ _ _ _ c ofNatCond F₁ F₂)).1 T₂ v
   rw [dvdRflAlg, ← r2.jjImpl, ← h₂.jjImpl, c1, ← RingHom.comp_assoc y₁, s1, RingHom.comp_assoc y₁, b2Impl, ← RingHom.comp_assoc y₂, c2,
     RingHom.comp_assoc J.j, RingHom.comp_assoc J.j, ← e2] at this
   exact ((psImpl _ 0 a₁ m₁ a₂ m₂ _ O j x₁ x₂ g).1 T₂ _).2.2 ((ringHomInProof_2 o).inrBound ((u.comp u₁).comp lamSubmodule)) lamSubmodule.1.1 this

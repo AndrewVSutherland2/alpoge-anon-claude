@@ -47,8 +47,8 @@ theorem aMemIntermediateField : UniqCondition := by
   obtain ⟨c2, h2⟩ := wittVector_7 g c₀
   obtain ⟨c3Impl, h3⟩ := valuationLtPow g c₀
   refine ⟨(c1 + 2) * (c2 + c3Impl) + 2, fun e _ X h S Γ ρ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe => ?_⟩
-  obtain ⟨r, y, n, β, mapsToIdentity, T, A, a, τ₀, hP, hG, hXY, ⟨α, hα⟩, hE⟩ := h1 d e X h S Γ ρ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe
-  refine ⟨r, y, n, β, mapsToIdentity, T, hP, fun s hs 𝔥 N v K κ b1Impl b2Impl b3Impl => ?_⟩
+  obtain ⟨r, y, n, β, argumentInProof_484, T, A, a, τ₀, hP, hG, hXY, ⟨α, hα⟩, hE⟩ := h1 d e X h S Γ ρ hX a1 a2 a3 a4Impl ackBound_2 ackBound_3 a7 ackBound_5 valuationBoundContainsSpecialLe
+  refine ⟨r, y, n, β, argumentInProof_484, T, hP, fun s hs 𝔥 N v K κ b1Impl b2Impl b3Impl => ?_⟩
   by_cases hsmImpl : MatrixDerivationCondition (sym (symSubmatrix false s.2.1)) (X ^ ((c1 + 2) * (c2 + c3Impl) + 2))
   · exact Or.inl hsmImpl
   have hX1 : 1 ≤ X := by linarith

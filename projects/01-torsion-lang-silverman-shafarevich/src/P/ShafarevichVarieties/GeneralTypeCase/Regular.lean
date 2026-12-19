@@ -16,7 +16,7 @@ def GeneralType : Prop := (⊤ : IntermediateField k K).FG ∧
     (Matrix.of fun i j => D i (z j)) = 1 ∧ 0 < m ∧ g ≠ 0 ∧ Regular D m g ∧ ∀ i, Regular D m (g * z i)
 end forms
 
-section existsSubalgebraDistCondition
+section Auxiliary
 variable {Ω : Type} [Field Ω] {N d n : ℕ}
 def ReadCondition (x y : Fin (N + 1) → Ω) : Prop := ∃ c : Ω, c ≠ 0 ∧ x = c • y
 abbrev Pt (N d n : ℕ) (Ω : Type) : Type := LstSubgroupCondition N d ⊕ Fin n × Fin (N + 1) → Ω
@@ -36,7 +36,7 @@ def FilterCondition (Φ : Fin n → Fin n) (p : Pt N d n Ω) : Prop :=
 def OrderReductionHypotheses (C μ : ℕ) (f : LstSubgroupCondition N d → Ω) : Prop :=
   ∀ (n : ℕ) (Φ : Fin n → Fin n), ∀ A ≤ subgroupEquiv_2 Φ, C ≤ {v : Fin n | (MulAction.orbit A v).ncard ≤ μ}.ncard →
     ∀ p ∈ portraitLocus N d Ω Φ, p.f = f → ∀ K ≤ logBound_13 k A p, K.relfinrank (logBound_13 k A p) ∈ Set.Icc 1 μ → GeneralType k K
-end existsSubalgebraDistCondition
+end Auxiliary
 
 def ForAllDataInProof (p : ∀ (k Ω : Type) [Field k] [Field Ω] [Algebra k Ω], Prop) : Prop :=
   ∀ (k Ω : Type) [Field k] [IsAlgClosed k] [CharZero k] [Field Ω] [IsAlgClosed Ω] [Algebra k Ω], p k Ω

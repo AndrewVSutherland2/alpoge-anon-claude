@@ -71,17 +71,17 @@ private theorem ChartOpensParameterLinearData.mvPolynomialIdentity_10 (X : Chart
 
 theorem ChartOpensParameterLinearData.qMemRange [NumberField K] (X : ChartOpensParameterLinearData A (e.comp (algebraMap K AlgebraicNumbers)) g k N m)
     (N₀ : N ≠ 0) (hN : Even N) {p : V (Fin g) →ₗ[ℝ] V (Fin g)} {δ : ℕ} (hp : MatrixLinearAdjointSymData X.Ω p) (ne : p ≠ LinearMap.id)
-    (δ₀ : δ ≠ 0) (mvPolynomialDistinct : ∀ l, ∃ l', δ • p (weierstrassPIdentity l) = weierstrassPIdentity l')
+    (δ₀ : δ ≠ 0) (argumentInProof_488 : ∀ l, ∃ l', δ • p (weierstrassPIdentity l) = weierstrassPIdentity l')
     (intermediateFieldAlgebraicNumbers : ∀ (τ : RingAut ℂ) h x, ∃ x', Pt.map A (τ : ℂ →+* ℂ) h (X.valuationIdentity_6 (p x)) = X.valuationIdentity_6 (p x')) :
     ∃ (B : OverSpecGrpGaloisData K) (φ : MatrixMvPolynomialMatrixZeroLocus B →+ MatrixMvPolynomialMatrixZeroLocus A), InjectiveCondition_6 φ ∧ dim B < g ∧
       ∀ (Q : MatrixMvPolynomialMatrixZeroLocus A) x, Pt.map A e rfl Q = X.valuationIdentity_6 (p x) → Q ∈ φ.range := by
-  obtain ⟨c, le, Ω', T, hT, range⟩ := hp.matrixEqLinearMap X.pNeEval δ₀ mvPolynomialDistinct
+  obtain ⟨c, le, Ω', T, hT, range⟩ := hp.matrixEqLinearMap X.pNeEval δ₀ argumentInProof_488
   have lt : c < g := le.lt_of_ne fun q => by
     subst q
     refine ne (LinearMap.ext fun x => ?_)
     obtain ⟨y, rfl⟩ : x ∈ LinearMap.range p := range ▸ LinearMap.injective_iff_surjective.1 hT.injectiveRingHom x
     exact hp.idempotent y
-  obtain ⟨f, Λ, embeds, mem, value⟩ := X.valuationIdentityNeForm_2 N₀ hN hT δ₀ (hT.addSubgroupIdentity_2 hp δ₀ mvPolynomialDistinct range).1
+  obtain ⟨f, Λ, embeds, mem, value⟩ := X.valuationIdentityNeForm_2 N₀ hN hT δ₀ (hT.addSubgroupIdentity_2 hp δ₀ argumentInProof_488 range).1
   obtain ⟨W, hW⟩ := hT.pNeEval.algebraMapEqAeval
   rw [← hW] at mem value
   have rep {y : Fin m → AlgebraicNumbers} (a) : IdealSpanCondition e y (X.form · (T a)) ↔ IdealSpanCondition e y (f (W a)) := by

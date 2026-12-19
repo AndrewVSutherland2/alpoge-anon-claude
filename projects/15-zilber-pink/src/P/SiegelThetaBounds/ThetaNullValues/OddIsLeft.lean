@@ -102,12 +102,12 @@ def CharZeroIsAlgClosedCondition_43 : Prop := ∀ g r M m n, Lw g M → ∀ (�
       (∀ p ∈ 𝒮, p.1 = p₀.1 → ∃ σ : 𝕃 ≃ₐ[submoduleMatrix_5 T] 𝕃, (∀ a, IsAlgebraic ℚ a → σ a = a) ∧ subfieldInProof_2 G c₀ e L T ξ (fun a => G.j (σ a)) p) ∧
       ∀ σ : 𝕃 ≃ₐ[submoduleMatrix_5 T] 𝕃, (∀ a, IsAlgebraic ℚ a → σ a = a) → ∃ p ∈ 𝒮, subfieldInProof_2 G c₀ e L T ξ (fun a => G.j (σ a)) p
 def CharZeroIsAlgClosedCondition_48 : Prop := ∀ g r M m n, Lw g M → ∀ (𝕃 : Type) [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] (I : submoduleSubmoduleZMod g r M m) c₀ C t S X Z (T : Fin (n + 1) → 𝕃) ξ ev N c (Y : ℕ) J 𝒮 Γ ρ
-  s y k β mapsToIdentity R, Dt I C t S X Z T ξ ev N → CastCharZeroIntegerData I c₀ T ξ c Y J 𝒮 Γ ρ → PullBindCondition (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ ρ Y s y k β mapsToIdentity R → ∀ i,
+  s y k β argumentInProof_484 R, Dt I C t S X Z T ξ ev N → CastCharZeroIntegerData I c₀ T ξ c Y J 𝒮 Γ ρ → PullBindCondition (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ ρ Y s y k β argumentInProof_484 R → ∀ i,
     (∀ j, AnalyticOnNhdPolynomialCondition s y fun u => (β i u).2 j) ∧ ((∃ q, 0 < q ∧ TendstoComapCondition (fun u => (β i u).2 I.z) q) →
       ∃ κ, endInProof ρ (fun u => (β i u).1) κ (R i) t)
 def CharZeroIsAlgClosedCondition_46 : Prop := ∀ g r M m n, Lw g M → ∀ (𝕃 : Type) [Field 𝕃] [CharZero 𝕃] [IsAlgClosed 𝕃] (I : submoduleSubmoduleZMod g r M m) c₀ C t S X Z (T : Fin (n + 1) → 𝕃) ξ ev N c (Y : ℕ) J 𝒮
-  (Γ : Subgroup (submoduleAddSubmonoid (subgroupEquiv g r))) ρ s y k β mapsToIdentity R i (γ : Γ) κ u₀ O (l n₀ : ℕ) 𝓗, Dt I C t S X Z T ξ ev N →
-  CastCharZeroIntegerData I c₀ T ξ c Y J 𝒮 Γ ρ → PullBindCondition (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ ρ Y s y k β mapsToIdentity R → ValuationLamCondition s y u₀ O → O.valuation ((β i u₀).2 I.z) < 1 →
+  (Γ : Subgroup (submoduleAddSubmonoid (subgroupEquiv g r))) ρ s y k β argumentInProof_484 R i (γ : Γ) κ u₀ O (l n₀ : ℕ) 𝓗, Dt I C t S X Z T ξ ev N →
+  CastCharZeroIntegerData I c₀ T ξ c Y J 𝒮 Γ ρ → PullBindCondition (mvPolynomialInProof_16 (mvPolynomialInProof_26 J)) 𝒮 Γ ρ Y s y k β argumentInProof_484 R → ValuationLamCondition s y u₀ O → O.valuation ((β i u₀).2 I.z) < 1 →
   endInProof ρ (fun u => (β i u).1) κ (R i) t → l.Prime → M + Y < l → (∀ a b, AtTopCondition (l ^ n₀) t.isLeft a b → 𝓗 b → 𝓗 a) →
     let q := inrIdentity γ.1 (β i u₀)
     (ThetaSymplecticWitness (l ^ n₀) 𝓗 (q.2 I.ζ) (q.2 I.z) (mulNotMemNonunits (l ^ n₀) c₀ (tj false q.1)) (mulNotMemNonunits (l ^ n₀) c₀ (tj true q.1)) O t ↔

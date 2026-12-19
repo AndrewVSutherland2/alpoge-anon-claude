@@ -206,7 +206,7 @@ theorem cardLeMatrix_15 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
   have towResolveRightMem : ∀ π, IsFixedByStabilizer (fun o => ((fun π => E₁ π o), (fun π => E₂ π o), (fun i => F i o)))
       (labSpanRange S n (coneInProof_2 n fun _ => lo) 0 (E₁ π) (E₂ π) (v₀ : OnePoint (ZMod p))) :=
     fun π => submoduleMatrix_104 S hbl hz0Impl (U1Impl π) (hOnePoint π) _
-  have finsuppEqAdd : ∀ π, (N.card : ℝ) * σ * weightNormSqSum p n (a π) (c π) - rangeMeasure_2 p n (a π) (c π) +
+  have argumentInProof_472 : ∀ π, (N.card : ℝ) * σ * weightNormSqSum p n (a π) (c π) - rangeMeasure_2 p n (a π) (c π) +
       lo * eNNRealLeMetric p n (a π) - 2 ≤
       conePairing (fibZMod p (insert (v₀ : OnePoint (ZMod p)) N) z s) (labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s) := by
     intro π
@@ -282,7 +282,7 @@ theorem cardLeMatrix_15 (hW : IooCondition) {Pl rInProof_4 : Type} [Fintype Pl] 
     (Sum.elim (fun π => labSpanRange S n (a π) (c π) (E₁ π) (E₂ π) s) (fun i => spanRange S n (d i) (F i)))
   rw [Fintype.sum_sum_type] at hmainImpl
   simp only [Sum.elim_inl, Sum.elim_inr] at hmainImpl
-  have hP := Finset.sum_le_sum fun π (_ : π ∈ Finset.univ) => finsuppEqAdd π
+  have hP := Finset.sum_le_sum fun π (_ : π ∈ Finset.univ) => argumentInProof_472 π
   have hI := Finset.sum_le_sum fun i (_ : i ∈ Finset.univ) => idle i
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
     Finset.card_univ, nsmul_eq_mul] at hP hI

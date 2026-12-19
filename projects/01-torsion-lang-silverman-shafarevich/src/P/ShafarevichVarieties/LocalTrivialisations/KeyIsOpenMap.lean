@@ -10,18 +10,18 @@ namespace ProjectiveVarieties.Hodge
 
 open IsCompactRangeMemNhdsProdIffTheory in
 theorem keyIsOpenMap : SubmoduleZModSourceData → IsOpenHomeomorphCondition := by
-  intro o n N k d a b J _ U G Z ε evalEqZero_3 pj s hs
+  intro o n N k d a b J _ U G Z ε argumentInProof_464 pj s hs
   have fl := o.xNeZeroIsHomogeneousXNotMem
   have ge := o.logLeSubmodule
   have gc := o.finitePlaceLeHeight
-  have logLeNatAbs := o.sourceInProof_5
+  have argumentInProof_481 := o.sourceInProof_5
   have nb := o.sourceInProof
   classical
-  have key := existsMvPolynomialIdeal fl ge gc logLeNatAbs evalEqZero_3 pj hs
-  have instIsUltrametricDistMatrix := evalEqZero_3.isOpen.mem_nhds hs
+  have key := existsMvPolynomialIdeal fl ge gc argumentInProof_481 argumentInProof_464 pj hs
+  have instIsUltrametricDistMatrix := argumentInProof_464.isOpen.mem_nhds hs
   obtain ⟨δ, δ0, ev⟩ := nb (Fin N → Fin N → ℂ) (E k) (fun t => range (ε t)) (ValuationSubmonoidCondition (G s)) s
     (isCompact_range (pj s hs).lines.1.continuous) (fun A smulVecMul h => by
-      filter_upwards [instIsUltrametricDistMatrix, existsIdealWellFoundedGt evalEqZero_3 hs A smulVecMul fun x m => h ((pj s hs).lines.2.ge ⟨x, m, rfl⟩)] with t nInProof_4 ht z m
+      filter_upwards [instIsUltrametricDistMatrix, existsIdealWellFoundedGt argumentInProof_464 hs A smulVecMul fun x m => h ((pj s hs).lines.2.ge ⟨x, m, rfl⟩)] with t nInProof_4 ht z m
       obtain ⟨x, m', rfl⟩ := (pj t nInProof_4).lines.2.le m
       exact ht x m') (by rintro _ ⟨x, rfl⟩; exact (key x).1)
   choose D O c₀ c φ P h1 h2 h3 h4 h5 h6Impl h7 using fun x => (key x).2 δ δ0

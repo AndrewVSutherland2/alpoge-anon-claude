@@ -14,9 +14,9 @@ theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submo
   have lv := intCard hM hd
   have addLePow_2 : subringInProof 6 g M := lv.mono (by norm_num) le_rfl
   have valuationLtOne := (go g M addLePow_2).good
-  have submoduleInProof_8 := b.extInProof_2 g r M _ _ valuationLtOne
+  have argumentInProof_510 := b.extInProof_2 g r M _ _ valuationLtOne
   obtain ⟨⟨finiteSet, md'⟩, -⟩ := b.conjInProof_5 g r M _ _ valuationLtOne
-  obtain ⟨D, e, d1, d2⟩ := matrixGt_7 l.extInProof_3 submoduleInProof_8 md'
+  obtain ⟨D, e, d1, d2⟩ := matrixGt_7 l.extInProof_3 argumentInProof_510 md'
   obtain ⟨polynomialEqMvPolynomial, supportEqUpdate⟩ := closedIdentity_3 G.f l.extInProof_7 l.extInProof_10 l.extInProof_8 l.extInProof_9 l.extInProof_3 l.extInProof_20 l.conjInProof_21 k.conjInProof_20 b.hB1 b.extInProof_2 b.conjInProof_5 b.conjInProof_4 subringInProof_18 valuationLtOne hM
     dvd_rfl D (sp g M addLePow_2 r ⊥ D) h1 hN
   obtain ⟨⟨𝒮, s1, s2⟩, supportEqUpdate⟩ := supportEqUpdate V cVImpl
@@ -26,7 +26,7 @@ theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submo
     and_congr_right fun _ => ⟨fun h P x => h _ x.2, fun h f x => ?_⟩)⟩, ?_⟩
   · obtain ⟨j, P, p1, -, rfl⟩ := s1 x
     simpa only [toCIdentity_2] using h P ⟨⟨j, p1⟩, by simpa only [toCIdentity_2] using x⟩
-  rintro δ Dg matrixInProof_38 h0 ⟨K, _, 𝒢, k1Impl, k2Impl, eVImpl⟩
+  rintro δ Dg argumentInProof_485 h0 ⟨K, _, 𝒢, k1Impl, k2Impl, eVImpl⟩
   obtain ⟨ω, ⟨n1, n2Impl, toNNRealSubmodule⟩, w1Impl, w2Impl, submoduleExpSym⟩ := matrixLeDim z lv D e d1 d2 h0 k1Impl k2Impl
     (Z := up (upperLeftSiegelDomain g r) (co M) (aevalEqPolynomial_2 (M : ℚ)⁻¹) V) (Set.ext fun T => and_congr_right fun t => by
       rw [eVImpl]
@@ -54,6 +54,6 @@ theorem submoduleMatrixSubring_2 (G : DomIntegralIdentityFinFaceData) (l : submo
   · obtain ⟨_, y1Impl, 𝔥, T, y2, hRLeY, rfl⟩ := (submoduleExpSym W' x1).2
     obtain ⟨lieInProof_140, maxInProof, ofRealInv⟩ := submoduleSubmoduleIdentity_8 H l.extInProof_3 l.conjInProof_21 M y2
     refine ⟨_, powBoundInProof_2 _ ⟨lieInProof_140, _, maxInProof, ofRealInv⟩ ?_, hrestInProof G l hM Γ y2 hRLeY toNNRealSubmodule⟩
-    rw [subgroupIdentity_3 H submoduleInProof_8 (by rintro _ ⟨T, t, rfl⟩; rw [tIdentity_3 (inv_mul_cancel₀ n)]; exact t.1), Set.image_image]
+    rw [subgroupIdentity_3 H argumentInProof_510 (by rintro _ ⟨T, t, rfl⟩; rw [tIdentity_3 (inv_mul_cancel₀ n)]; exact t.1), Set.image_image]
     simpa only [tIdentity_3 (inv_mul_cancel₀ n), Set.image_id'] using y1Impl
 end OptimalSubvarieties.JacobiForms

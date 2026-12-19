@@ -187,8 +187,8 @@ theorem all (fx : subgroupRingAut) (ext : IntegralClosureBounds.PtsMatrixConditi
     have hV : MvPolynomialEvalCondition_5 Y θ Set.univ R (ZModTailDistSigData Y θ 𝒢 a) := mvPolynomialCastRingHom_2 h𝒢 ⊤ fun i => ⟨a i, trivial⟩
     refine ⟨Nat.find (ex S hl.1.1), not_lt.1 fun lt => ?_, Nat.find_spec (ex S hl.1.1)⟩
     have mvPolynomialBound_2 := Nat.find_spec (ex S hl.1.1)
-    have aevalEqZero : ∀ N, N < Nat.find (ex S hl.1.1) → ¬ EncArrTopEncData S N := fun N => Nat.find_min _
-    generalize Nat.find (ex S hl.1.1) = x at lt mvPolynomialBound_2 aevalEqZero
+    have argumentInProof_447 : ∀ N, N < Nat.find (ex S hl.1.1) → ¬ EncArrTopEncData S N := fun N => Nat.find_min _
+    generalize Nat.find (ex S hl.1.1) = x at lt mvPolynomialBound_2 argumentInProof_447
     have mvPolynomialInProof_9 := solve (a := c * (k * k * k * k * 4)) (β := β) DerivationMvPowerSeriesCondition (Nat.pow_pos (n := 3 ^ i) hValuePos_30) (lt_of_le_of_lt
       (pow_le_pow_right₀ (by linarith) (by
         have m1 : γ ≤ γ ^ 3 ^ i := Nat.le_self_pow (by positivity) γ
@@ -202,9 +202,9 @@ theorem all (fx : subgroupRingAut) (ext : IntegralClosureBounds.PtsMatrixConditi
           _ = _ := by ring)) lt)
     obtain ⟨f1, f2, f3Impl⟩ := mvPolynomialLePow_5 hV x
     have u0 := (ub x).1
-    have logLeNatAbs : Real.log (((((((x + β) ^ c) ^ k) ^ k) ^ k) ^ k) ^ 4 : ℕ) = (c * (k * k * k * k * 4) : ℕ) * Real.log (x + β) := by
+    have argumentInProof_481 : Real.log (((((((x + β) ^ c) ^ k) ^ k) ^ k) ^ k) ^ 4 : ℕ) = (c * (k * k * k * k * 4) : ℕ) * Real.log (x + β) := by
       simp only [← pow_mul]; push_cast; rw [Real.log_pow]; push_cast; ring
-    generalize (x + β) ^ c = u at f2 f3Impl u0 logLeNatAbs
+    generalize (x + β) ^ c = u at f2 f3Impl u0 argumentInProof_481
     have primrecGtUnpair := existsMatrixFinrank (existsMatrixFinrank u0)
     have wittVector := existsMatrixFinrank primrecGtUnpair
     have weierstrassCurve_3 := (f3Impl W (Set.mem_iUnion₂.2 ⟨S, ⟨hl.1.1, mvPolynomialBound_2⟩, hInterIdentity_2 hW hl⟩)).2
@@ -222,7 +222,7 @@ theorem all (fx : subgroupRingAut) (ext : IntegralClosureBounds.PtsMatrixConditi
     replace f2 := f2.trans (Nat.mul_le_mul v3 v2)
     replace b1Impl := b1Impl.trans v1
     have gLePow : 2 ≤ (((u ^ k) ^ k) ^ k) ^ k := by omega
-    generalize (((u ^ k) ^ k) ^ k) ^ k = v at g2 f2 b1Impl gLePow logLeNatAbs
+    generalize (((u ^ k) ^ k) ^ k) ^ k = v at g2 f2 b1Impl gLePow argumentInProof_481
     obtain ⟨_, ⟨t, t0, rfl⟩, tb⟩ := Set.exists_mem_notMem_of_ncard_lt_ncard (t := (Nat.cast : ℕ → ℂ) '' Set.Iic (v ^ 4))
       (s := supportLeLog ∪ ⋃ U ∈ ⋃ Y' ∈ 𝒞, {U | affineHeightIdeal Y θ (W ∩ Y') U}, B U) (by
         rw [Set.ncard_image_of_injective _ Nat.cast_injective, ← Finset.coe_Iic, Set.ncard_coe_finset, Nat.card_Iic]
@@ -290,20 +290,20 @@ theorem all (fx : subgroupRingAut) (ext : IntegralClosureBounds.PtsMatrixConditi
       rw [differentiableOnGtEval_2 hl] at this; omega
     have valuationIdentity_8 := powBoundInProof_3 _ _ mulLePow
     have ST : S ⊆ T := hl.2 ⟨hT.1.1, fun p m => (y1Impl.2 (hInrIdentity_12 m)).2⟩
-    refine aevalEqZero N rangeIoiDivisorsImage_2 ((ST.antisymm (by_contra fun z => ?_)).symm ▸ a2)
+    refine argumentInProof_447 N rangeIoiDivisorsImage_2 ((ST.antisymm (by_contra fun z => ?_)).symm ▸ a2)
     have := (addLePow _ (hS.sub S hl.1.1).1).2 _ (hS.sub T hT.1.1).1 ⟨ST, z⟩
     omega
   intro μ hμ 𝒢 h𝒢 a d H ha
   have DerivationMvPowerSeriesCondition := NumberFieldFinrankCondition_4.aIdentity ha
-  have aevalEqZero := main (R + 1) μ (integralBoundEqMin hR (Le.add (.subInProof_2 hμ) (Le.add (.subInProof_2 le_rfl) .of_le_65536))) 𝒢 h𝒢 a d H ha
+  have argumentInProof_447 := main (R + 1) μ (integralBoundEqMin hR (Le.add (.subInProof_2 hμ) (Le.add (.subInProof_2 le_rfl) .of_le_65536))) 𝒢 h𝒢 a d H ha
     (Nat.lt_succ_of_le ((Submodule.finrank_le _).trans (by simpa using hn)))
   have boundedDegreeRename_2 : Le 20 c (γ ^ 3 ^ (R + 1)) := by
     rw [hγ]
     repeat' first | exact Le.subInProof_2 hc | exact Le.subInProof_2 le_rfl | exact Le.mono bkImpl (by decide) | exact Le.mono hMatrixGtIdentity_2 (by decide) | (apply Le.of_le_65536'; decide) | apply Le.add | apply Le.mul | apply Le.pow
-  generalize γ ^ 3 ^ (R + 1) = m at aevalEqZero boundedDegreeRename_2
+  generalize γ ^ 3 ^ (R + 1) = m at argumentInProof_447 boundedDegreeRename_2
   have fl := Nat.floor_le (pow_nonneg (show (0 : ℝ) ≤ d + H + 2 by linarith) m)
   have ofRealIdentity : ∀ W S, _ → _ → EncArrTopEncData S ⌊(d + H + 2 : ℝ) ^ m⌋₊ := fun W S a b =>
-    let ⟨N, h1, h2⟩ := aevalEqZero W S a b; mono S N _ (Nat.le_floor h1) h2
+    let ⟨N, h1, h2⟩ := argumentInProof_447 W S a b; mono S N _ (Nat.le_floor h1) h2
   generalize ⌊(d + H + 2 : ℝ) ^ m⌋₊ = N at fl ofRealIdentity
   obtain ⟨f1, f2, f3Impl⟩ := mvPolynomialLePow_5 (mvPolynomialCastRingHom_2 h𝒢 ⊤ fun i => ⟨a i, trivial⟩ : MvPolynomialEvalCondition_5 Y θ Set.univ R (ZModTailDistSigData Y θ 𝒢 a)) N
   have constantCoeffEqAdd := fun W (h : W ∈ {W | F.Optimal Y (F.isHomogeneousIdentity θ) subMembershipSubalgebra (ZModTailDistSigData Y θ 𝒢 a) W}) => (topIdentity_2 W h.1).elim fun S l =>

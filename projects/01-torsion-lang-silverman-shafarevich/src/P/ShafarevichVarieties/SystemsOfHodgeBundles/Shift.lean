@@ -121,11 +121,11 @@ theorem bGt (st : ∀ i, v (i + 1) = v i - 2) (g : aeval T (nodal (range (n + 1)
     split_ifs with e
     · rw [← e, h (e ▸ l), smul_eq_mul]
     · rw [mul_zero, smul_zero]
-  have totalDegreeIffEval : ∀ Y, T * Y - Y * T = (-2 : ℂ) • Y → P 0 * Y = 0 ∧ (∀ k, P (k + 1) * Y = Y * P k) ∧ S * Y = -(Y * S) := fun Y w => by
+  have argumentInProof_518 : ∀ Y, T * Y - Y * T = (-2 : ℂ) • Y → P 0 * Y = 0 ∧ (∀ k, P (k + 1) * Y = Y * P k) ∧ S * Y = -(Y * S) := fun Y w => by
     simp only [hP, hS]
     exact aevalIdentity_8 lieLeNorm st g (LinearMap.mulRight ℂ Y) (LinearMap.mulLeft ℂ Y) (aevalIdentity_24 (by
       rw [mul_sub, ← Algebra.commutes, ← Algebra.smul_def, sub_eq_iff_eq_add'.1 w, neg_smul, sub_eq_add_neg]))
-  refine ⟨fun j k => ?_, fun k l => ?_, one, fun k => ?_, ?_, fun k => hS ▸ mu _ k _ (evalEqElim lieLeNorm), totalDegreeIffEval, fun Y w => ?_, fun l w m => ?_⟩
+  refine ⟨fun j k => ?_, fun k l => ?_, one, fun k => ?_, ?_, fun k => hS ▸ mu _ k _ (evalEqElim lieLeNorm), argumentInProof_518, fun Y w => ?_, fun l w m => ?_⟩
   · rw [hP j, mu _ k _ (ev lieLeNorm j), ite_smul, one_smul, zero_smul]
   · rw [hP, tagIdentity_2 lieLeNorm g (q := 0) fun i m => by rw [ev lieLeNorm _ m, if_neg (by omega), eval_zero], map_zero]
   · simpa using mu X k (v k) fun _ => eval_X
@@ -139,7 +139,7 @@ theorem bGt (st : ∀ i, v (i + 1) = v i - 2) (g : aeval T (nodal (range (n + 1)
       | nil => exact fun _ k h => absurd h (Nat.not_lt_zero k)
       | cons Y l ih =>
         intro w k h
-        have d := totalDegreeIffEval Y (w Y List.mem_cons_self)
+        have d := argumentInProof_518 Y (w Y List.mem_cons_self)
         rw [List.prod_cons, ← mul_assoc]
         rcases k with _ | k
         · rw [d.1, zero_mul]

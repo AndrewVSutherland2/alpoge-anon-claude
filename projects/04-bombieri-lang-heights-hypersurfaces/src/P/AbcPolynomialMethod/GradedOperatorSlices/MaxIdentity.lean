@@ -59,13 +59,13 @@ theorem funPropMemGt (β : B) : SubMeasurableMemCellData X.C fun ω => (ω β).1
       (measurePreserving_fst.comp (measurePreserving_eval _ β))
 
 theorem maxIdentity_11 {N : B → OppositeFiltrationPair Ω} (up : ∀ β a, X.C.cell {ω | a ≤ (ω β).1} = (N β).up.step a)
-    (totalDegreeIffEval : ∀ β a, X.C.cell {ω | a ≤ -(ω β).1} = (N β).down.step a) (D : ℕ) (k : B → ℤ) :
+    (argumentInProof_518 : ∀ β a, X.C.cell {ω | a ≤ -(ω β).1} = (N β).down.step a) (D : ℕ) (k : B → ℤ) :
     X.e (maxIdentity (p := p) D k) = univToList fun β => (N β).degreeOfEqMinpoly p D (k β) := by
   have line : ∀ i, MeasurableSet {a | coeffFinsuppMeasurableId p D a = i} := fun i =>
     (measurable_id.mul_const _).floor (measurableSet_singleton i)
   have measurableGtENNReal : ∀ β, MeasurableSet {ω : subringInProof B | coeffFinsuppMeasurableId p D (ω β).1 = k β} := fun β => (X.funPropMemGt β).measurableGtENNReal (line _)
   have one : ∀ β, (N β).degreeOfEqMinpoly p D (k β) = X.e {ω | coeffFinsuppMeasurableId p D (ω β).1 = k β} := fun β => by
-    rw [← nIdentity_8 (X.funPropMemGt β) (up β) (totalDegreeIffEval β), OppositeFiltrationPair.degreeOfEqMinpoly, mapCellEq _ (.indicatorInProof (line _)), X.indicatorIdentity_25 (measurableGtENNReal β)]
+    rw [← nIdentity_8 (X.funPropMemGt β) (up β) (argumentInProof_518 β), OppositeFiltrationPair.degreeOfEqMinpoly, mapCellEq _ (.indicatorInProof (line _)), X.indicatorIdentity_25 (measurableGtENNReal β)]
     rfl
   simp only [one]
   rw [univToList, ← X.prodIdentity_57 measurableGtENNReal]

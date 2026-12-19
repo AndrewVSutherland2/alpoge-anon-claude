@@ -135,13 +135,13 @@ theorem evalNeZero_18 (j : ℤ) (G : addSubmonoidInProof S.AlgebraicClosureMvPol
 theorem evalIffAeval (j : ℤ) {b : ℕ} (h : ∀ᶠ n in filterInProof_6, S.m n j ≤ b) : ∃ (m : ℕ) (ι : Fin 3 → addSubmonoidInProof S.AlgebraicClosureMvPolynomialCarrier 1) (q : addSubmonoidInProof S.AlgebraicClosureMvPolynomialCarrier 2),
     (m ≤ b ∧ PrImpl m ι q) ∧ (∀ᶠ n in filterInProof_6, ∀ i, S.comapIffValuation_2 n (ι i) = S.ι n j i) ∧
       ∀ᶠ n in filterInProof_6, S.comapIffValuation_2 n q = map (S.d n).σ ((S.d n).C.C (S.subMembership n j)).q := by
-  obtain ⟨m, submoduleInProof_8, hm⟩ := constEqC h
+  obtain ⟨m, argumentInProof_510, hm⟩ := constEqC h
   choose ι hι using fun i => S.existsFinAnd (fun n => ((S.d n).C.C (S.subMembership n j)).ι i)
     (h.mono fun n a => (((S.d n).C.C _).hom.1 i).totalDegree_le.trans a)
   obtain ⟨q, hq⟩ := S.existsFinAnd (fun n => ((S.d n).C.C (S.subMembership n j)).q)
     (h.mono fun n a => ((S.d n).C.C _).hom.2.totalDegree_le.trans a)
   replace hι : ∀ᶠ n in filterInProof_6, ∀ i, S.comapIffValuation_2 n (ι i) = S.ι n j i := eventually_all.2 hι
-  refine ⟨m, ι, q, ⟨submoduleInProof_8, ⟨fun i => S.isHomogeneousInProof_56 ((hι.and hm).mono fun n a => ?_), S.isHomogeneousInProof_56 ((hq.and hm).mono fun n a => ?_)⟩,
+  refine ⟨m, ι, q, ⟨argumentInProof_510, ⟨fun i => S.isHomogeneousInProof_56 ((hι.and hm).mono fun n a => ?_), S.isHomogeneousInProof_56 ((hq.and hm).mono fun n a => ?_)⟩,
     fun t z => by_contra fun t0 => ?_, primeInProof_29 (algebraMap S.AlgebraicClosureMvPolynomialCarrier Q) (primeIffFilter.2 (hq.mono fun n a => ?_)), S.iffMapInjectiveAlgebraMap.2 ?_⟩,
     hι, hq⟩
   · rw [a.1, ← a.2]; exact (S.degreeOfEqMinpoly n j).hom.1 i

@@ -143,7 +143,7 @@ theorem appEqS_3 {𝒰 : Set (M.Sub Unit)} {φ : M.toSubmoduleSystem.Hom M.toSub
   rw [RealValuedLattice.supCommInfCommEq B S] at h₂
   linarith
 
-section PairingsCancelOnSteps
+section Auxiliary
 variable {x x' : M.F} (h : L2Filtration.IsOpposite x x') (hm : x.firstMoment = 0)
 include h hm
 
@@ -170,7 +170,7 @@ theorem subIffClosureSubset {𝒰 : Set (M.Sub Unit)} (h𝒰 : ∀ U ∈ 𝒰, L
   refine ⟨L2Filtration.ofLatticeElement B, (hE B).2 fun e he => hB.intermediateFieldAlgebraicNumbers fun U hU => (hE U).1 (h𝒰 U hU) e he, ?_⟩
   rw [← L2Filtration.distIdentity_19] at hd
   exact lt_of_pow_lt_pow_left₀ 2 hε.le hd
-end PairingsCancelOnSteps
+end Auxiliary
 
 theorem projInProof_3 {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{u} K} {α : K} (h₀ : α ≠ 0) (h₁ : α ≠ 1) {n n' m m' y : M.F}
     (h : L2Filtration.IsOpposite n n') (hn : n.firstMoment = 0) (hm : L2Filtration.IsOpposite m m') (km : L2Filtration.PairingsCancelOnSteps n n' m) (idemInProof : L2Filtration.PairingsCancelOnSteps n n' m')

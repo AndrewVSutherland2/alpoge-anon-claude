@@ -55,9 +55,9 @@ theorem toLinearMapMembership {p : ℕ} [Fact p.Prime] [Infinite K] [CharP K p] 
     exact mem (B.logbPrimeIdentity_6 h₁ h₂ h₃ ..).symm (B'.logbPrimeIdentity_6 h₁ h₂ h₃ ..).symm
       (hb (h s t h₁) (h s u h₂))
   · refine hc.closure_subset (Metric.mem_closure_iff.2 fun ε hε => ?_)
-    obtain ⟨δ, δ', hδ, isOpenMemTarget⟩ := h (ε ^ 2) (by positivity)
-    exact ⟨_, hδ s t hst, max_lt_iff.2 ⟨B.distStrictBound_2 hst supp (Measure.le_add_right le_rfl) hε isOpenMemTarget,
-      B'.distStrictBound_2 hst supp (Measure.le_add_left le_rfl) hε isOpenMemTarget⟩⟩
+    obtain ⟨δ, δ', hδ, argumentInProof_479⟩ := h (ε ^ 2) (by positivity)
+    exact ⟨_, hδ s t hst, max_lt_iff.2 ⟨B.distStrictBound_2 hst supp (Measure.le_add_right le_rfl) hε argumentInProof_479,
+      B'.distStrictBound_2 hst supp (Measure.le_add_left le_rfl) hε argumentInProof_479⟩⟩
 theorem coneImpl (𝒦 : Set M.F) (hc : IsClosed 𝒦) (hs : ∀ (c : ℝ≥0), ∀ x ∈ 𝒦, c • x ∈ 𝒦)
     (hb : ∀ x ∈ 𝒦, ∀ y ∈ 𝒦, x ⊞₂ y ∈ 𝒦) (hl : ∀ s, X.pointFiltration s ∈ 𝒦) (hf : ∀ l s, X.star l (onePointEmbedding p s) ∈ 𝒦) (γ s) :
     (B.ofWeight γ).pointFiltration s ∈ 𝒦 :=

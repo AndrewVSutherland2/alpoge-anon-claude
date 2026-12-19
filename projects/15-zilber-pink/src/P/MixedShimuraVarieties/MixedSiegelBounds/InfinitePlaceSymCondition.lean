@@ -28,7 +28,7 @@ open MixedSiegelBounds (SubringSubCondition_4 OfAssociativeAlgebraCondition)
 
 theorem infinitePlaceInProof_28 {infinitePlaceInProof : ℕ} :
     InfinitePlaceValuationCondition infinitePlaceInProof → OptimalSubvarieties.B1Impl → MBImpl → SubmoduleSymCondition → OfAddZModCondition → ValuationConditionSymCondition → ValuationConditionContainsSpecial → SubmoduleInrSubmoduleCondition → ValuationConditionSubgroupCondition → MatrixSubmoduleCondition_10 → SubmonoidMatrixSubmoduleCondition → MatrixIsPreconnectedCondition → InfinitePlaceSymCondition infinitePlaceInProof := by
-  intro good _ submoduleInProof_8 coreInProof_12 valuationBound mulNotMemNonunits goodSubmodule_3 goodSubmodule weightInProof goodSubmodule_4 equivFinMatrix evalIdentity_18 g
+  intro good _ argumentInProof_510 coreInProof_12 valuationBound mulNotMemNonunits goodSubmodule_3 goodSubmodule weightInProof goodSubmodule_4 equivFinMatrix evalIdentity_18 g
   classical
   have hlev := fun M h1 h2 => good g M ⟨h1, h2⟩
   refine fun M ⟨hM, hd⟩ r c₀ => ⟨M * M, Nat.mul_pos hM hM, dvd_mul_right _ _, ?_⟩
@@ -118,9 +118,9 @@ theorem infinitePlaceInProof_28 {infinitePlaceInProof : ℕ} :
       exact hok v h
   choose X hX using key
   refine ⟨Set.range X, Set.finite_range X, fun v hvImpl h0 => ?_⟩
-  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((submoduleInProof_8 g r _ c' finiteSet hG').off _ hvImpl)
+  obtain ⟨𝒰, hbig, h𝒰⟩ := containsSpecialLinearIff ((argumentInProof_510 g r _ c' finiteSet hG').off _ hvImpl)
   obtain ⟨f, hf⟩ := (mulNotMemNonunits g r M c 𝒯 hG).1 c₀ v hvImpl h0
-  choose k hk using ((submoduleInProof_8 g r M c 𝒯 hG).off _ hvImpl).2
+  choose k hk using ((argumentInProof_510 g r M c 𝒯 hG).off _ hvImpl).2
   have h2 : sym (isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym v))) = rankLeMinpoly (sym v) := symIdentity_2 hvImpl.2.1
   obtain ⟨y, hy⟩ := (goodSubmodule g M hM hMBound_9).1 (isTranscendenceBasisEqTrdeg (rankLeMinpoly (sym v))) (by show sym _ ∈ pNeEval g; rw [h2]; exact hvImpl.2)
   rw [h2] at hy
@@ -259,11 +259,11 @@ open MixedSiegelBounds (SubringSubCondition_4 OfAssociativeAlgebraCondition)
 
 theorem infinitePlaceInProof_35 {infinitePlaceInProof : ℕ} :
     InfinitePlaceValuationCondition infinitePlaceInProof → LieIntegralBoundCondition → MBImpl → IsDomainHenselianLocalRingCondition → SubmoduleSubalgebraSubringCondition → MvPolynomialElimCardCondition → ValuationConditionSymCondition → PolynomialDifferentiableCondition → IdealMvPolynomialCondition_16 → MvPolynomialSymCondition → SubmoduleSubmoduleLieCondition → InfinitePlaceClosedCondition_7 infinitePlaceInProof := by
-  intro good symInProof_5 submoduleInProof_8 cl exactsSubmoduleIdentity pairIdentity_2 mulNotMemNonunits root subringCondition goodSubmodule_2 least g
+  intro good symInProof_5 argumentInProof_510 cl exactsSubmoduleIdentity pairIdentity_2 mulNotMemNonunits root subringCondition goodSubmodule_2 least g
   have hlev := fun M h1 h2 => good g M ⟨h1, h2⟩
   refine fun M ⟨hM, hd⟩ r W hW => ?_
   obtain ⟨c, 𝒯, hG⟩ := hlev M hM hd
-  have hB := submoduleInProof_8 g r M c 𝒯 hG
+  have hB := argumentInProof_510 g r M c 𝒯 hG
   have hWs : ∀ T ∈ W, T ∈ upperLeftSiegelDomain g r := fun T h => by
     obtain ⟨_, -, rfl⟩ := hW.1
     exact h.1

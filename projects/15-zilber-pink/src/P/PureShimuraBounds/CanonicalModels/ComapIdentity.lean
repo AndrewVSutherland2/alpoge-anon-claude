@@ -51,7 +51,7 @@ theorem evalIdentity_39 (argumentInProof_399 : 0 < w) {e : ℕ} {L : Matrix (Fin
     have := evalIff_5.1 hF _ ⟨y, hy, l, rfl⟩
     rw [evalIdentity_19] at this
     simpa only [eval_X, Sum.elim_inl, pow_mul, Pi.one_apply] using this
-theorem evalDistinct (c : subalgebraInProof_5 D β cd) (totalDegreeIffEval : IdealMvPolynomialCondition_14) {r' : ℕ} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r' → ℂ} {𝒯} (b : D.Base M θ 𝒯) (argumentInProof_399 : 0 < w) (isHomogeneousIdentity : ∀ o, D.subringInProof_4 M w (u · o))
+theorem evalDistinct (c : subalgebraInProof_5 D β cd) (argumentInProof_518 : IdealMvPolynomialCondition_14) {r' : ℕ} {θ : MatrixMvPolynomialCondition D.n ℝ → Fin r' → ℂ} {𝒯} (b : D.Base M θ 𝒯) (argumentInProof_399 : 0 < w) (isHomogeneousIdentity : ∀ o, D.subringInProof_4 M w (u · o))
     {e : ℕ} {L : Matrix (Fin e) σ ℂ} (it : ∀ k f, D.subringInProof_4 M (w * k) f → Int D.X Set.univ k f fun y => L *ᵥ u y) (n0 : u D.y₀ ≠ 0) :
     ZcImpl D.X 1 u ⊆ closure (addSubgroupLam D.X 1 u) := by
   classical
@@ -70,7 +70,7 @@ theorem evalDistinct (c : subalgebraInProof_5 D β cd) (totalDegreeIffEval : Ide
   obtain ⟨v', v1, v2⟩ := evalIdentity_39 argumentInProof_399 it subringInProof_505 hvImpl
   obtain ⟨j, hj⟩ := Function.ne_iff.1 (b.model.ne _ AutomorphicForms.P.mvPolynomialEqSum)
   obtain ⟨T, t1, t2⟩ := b.model.aevalIdentity_3 _ AutomorphicForms.P.mvPolynomialEqSum
-  have h1 := totalDegreeIffEval _ _ (RingHom.ker_isPrime (polynomialMvPolynomial_6 D.X w' u')) (X (.inl i) * X (.inr j) * ∏ i ∈ T, X (.inr i)) (fun h => by
+  have h1 := argumentInProof_518 _ _ (RingHom.ker_isPrime (polynomialMvPolynomial_6 D.X w' u')) (X (.inl i) * X (.inr j) * ∏ i ∈ T, X (.inr i)) (fun h => by
     have := evalIff_5.1 h _ ⟨_, AutomorphicForms.P.mvPolynomialEqSum, 1, rfl⟩
     simp only [map_mul, map_prod, eval_X, one_pow, one_mul, hu', Sum.elim_inl, Sum.elim_inr] at this
     exact mul_ne_zero (mul_ne_zero hi hj) t2 this) (show v' ∈ _ from fun P hP => v1 P (evalIff_5.1 hP))
@@ -81,7 +81,7 @@ theorem evalDistinct (c : subalgebraInProof_5 D β cd) (totalDegreeIffEval : Ide
   exact subringIdentityDistinct S b.model (fun j f => (hk j f).1) (fun P hP => hx.1 P (evalIff_5.2 hP)) (i := 0) (left_ne_zero_of_mul (left_ne_zero_of_mul h2) :)
     (fun e => right_ne_zero_of_mul (left_ne_zero_of_mul h2) (congrFun e j)) ⟨T, t1, right_ne_zero_of_mul h2⟩
 
-theorem comapIdentity_2 : IsHomogeneousCondition_7 := fun bs totalDegreeIffEval colIdentity f1 D M w κ _ s M0 d3 argumentInProof_399 ⟨isHomogeneousIdentity, argumentInProof_167⟩ => by
+theorem comapIdentity_2 : IsHomogeneousCondition_7 := fun bs argumentInProof_518 colIdentity f1 D M w κ _ s M0 d3 argumentInProof_399 ⟨isHomogeneousIdentity, argumentInProof_167⟩ => by
   obtain ⟨r', θ, 𝒯, b⟩ := bs D M M0 d3
   obtain ⟨β, hβ⟩ := (colIdentity D).1
   obtain ⟨cd, c⟩ := ex colIdentity hβ
@@ -116,7 +116,7 @@ theorem comapIdentity_2 : IsHomogeneousCondition_7 := fun bs totalDegreeIffEval 
     rw [norm_smul] at a2
     exact ⟨(x, _), ⟨hx, mem_closedBall_zero_iff.2 ((le_div_iff₀ δ0).2 ((mul_le_mul_of_nonneg_left (hδ x hx)
       (norm_nonneg _)).trans a2.le))⟩, rfl⟩) (hO.inter_closure ⟨⟨e0, lt_add_one _⟩,
-        evalDistinct c totalDegreeIffEval b argumentInProof_399 isHomogeneousIdentity (fun k f h => l2Impl _ _ k f (FixedLocusForms.ModCastBetaReduceTheory.maxIdentity M0 d3) (FixedLocusForms.ModCastBetaReduceTheory.arithmeticActionIff.2 h)) (nz _ AutomorphicForms.P.mvPolynomialEqSum) (pMembership_19 hp)⟩)
+        evalDistinct c argumentInProof_518 b argumentInProof_399 isHomogeneousIdentity (fun k f h => l2Impl _ _ k f (FixedLocusForms.ModCastBetaReduceTheory.maxIdentity M0 d3) (FixedLocusForms.ModCastBetaReduceTheory.arithmeticActionIff.2 h)) (nz _ AutomorphicForms.P.mvPolynomialEqSum) (pMembership_19 hp)⟩)
   refine ⟨q.1, hq.1, q.2, fun z => ?_, eq.symm⟩
   rw [← eq] at e0
   simp [z] at e0

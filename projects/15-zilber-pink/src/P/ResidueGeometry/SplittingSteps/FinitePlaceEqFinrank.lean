@@ -103,8 +103,8 @@ theorem distLePow_45 {argumentInProof_131 : ℕ → MixedSampleSpace → Γ} {g 
     dist (spanToList (fun l => g l • (x ⊞₂ z)) N) z ^ 2 ≤ radius (x ⊞₂ z) ^ 2 / N := by
   have fix : IsFixedByStabilizer (pairVariables Z (argumentInProof_131 0)) (x ⊞₂ z) := submoduleMatrixGt (hx.mono fun _ _ e => congrArg Prod.snd e)
       (hz.mono fun _ _ e => congrArg Prod.fst e)
-  have isOpenMemTarget := (distLeTendsto h fix).1 N hN₀
-  rwa [projectionToBaseCongrMatrixEq hi (fun _ _ e => e) hN hx hz, vIdentity_5 hz] at isOpenMemTarget
+  have argumentInProof_479 := (distLeTendsto h fix).1 N hN₀
+  rwa [projectionToBaseCongrMatrixEq hi (fun _ _ e => e) hN hx hz, vIdentity_5 hz] at argumentInProof_479
 
 theorem finitePlaceEqFinrank [Fintype Γ] (L : SubBoundedLatticeHomData W.M W.mass) {ι : Type} [Fintype ι] [Nonempty ι] {ν : ι → K}
     {ϑ π R A τ κ ε : ℝ} {x pointSubmodule z : ι → W.M.F} {ξ : L2Filtration L.S} (hν : UnivFilterCondition ν π) (hπ : 0 ≤ π)

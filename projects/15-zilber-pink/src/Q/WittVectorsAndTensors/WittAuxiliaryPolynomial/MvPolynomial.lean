@@ -148,13 +148,13 @@ theorem evalEqZero_13 [Infinite k] (hT : LocSubmoduleCondition_2 w rk T) {P : Mv
     ∃ Q : MvPolynomial σ k, IsRelPrime P Q ∧ PolynomialCondition w N Q ∧ Q ∈ supported k {v | rk v < l} ∧
       ∀ τ, TopComapBoundConstData T τ → ∀ s, SupportFinsuppCondition w s (τ P) → SupportFinsuppCondition w (s - t) (τ Q) := by
   classical
-  let ValuationCondition : MvPolynomial σ k → Prop := fun Q => PolynomialCondition w N Q ∧ Q ∈ supported k {v | rk v < l} ∧
+  let argumentInProof_520 : MvPolynomial σ k → Prop := fun Q => PolynomialCondition w N Q ∧ Q ∈ supported k {v | rk v < l} ∧
     ∀ τ, TopComapBoundConstData T τ → ∀ s, SupportFinsuppCondition w s (τ P) → SupportFinsuppCondition w (s - t) (τ Q)
-  have hValuationConditionIdentity_7 : ∀ (c : k) Q Q', ValuationCondition Q → ValuationCondition Q' → ValuationCondition (Q + c • Q') := fun c Q Q' h h' =>
+  have hValuationConditionIdentity_7 : ∀ (c : k) Q Q', argumentInProof_520 Q → argumentInProof_520 Q' → argumentInProof_520 (Q + c • Q') := fun c Q Q' h h' =>
     ⟨h.1.add (h'.1.smul c), add_mem h.2.1 (SMulMemClass.smul_mem c h'.2.1), fun τ hτ s hs => by
       rw [map_add, map_smul]
       exact (h.2.2 τ hτ s hs).add ((h'.2.2 τ hτ s hs).smul c)⟩
-  have explicitBounds_11 : ∀ i, ∀ a ≤ t, ValuationCondition ((T i P).coeff a) := fun i a ha =>
+  have explicitBounds_11 : ∀ i, ∀ a ≤ t, argumentInProof_520 ((T i P).coeff a) := fun i a ha =>
     ⟨fun c hc => by
       have := hT.finsuppLeN hN i a c hc
       omega, hT.coeffMemSupported_2 hl i a, fun τ hτ s hs => by
@@ -165,7 +165,7 @@ theorem evalEqZero_13 [Infinite k] (hT : LocSubmoduleCondition_2 w rk T) {P : Mv
       rw [← inv_smul_smul₀ hc D, smul_eq_C_mul]
       exact dvd_mul_of_dvd_right h _
   have key : ∀ S : Finset (MvPolynomial σ k), (∀ F ∈ S, Irreducible F ∧ F ∣ P) →
-      ∃ Q, ValuationCondition Q ∧ ∀ F ∈ S, ¬ F ∣ Q := by
+      ∃ Q, argumentInProof_520 Q ∧ ∀ F ∈ S, ¬ F ∣ Q := by
     intro S
     induction S using Finset.induction_on with
     | empty =>

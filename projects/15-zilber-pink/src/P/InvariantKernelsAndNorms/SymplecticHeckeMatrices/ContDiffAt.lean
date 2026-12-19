@@ -23,7 +23,7 @@ theorem contDiffAtInProof_2 (boundedDegreePolynomial : SiegelModularVarieties.Su
   obtain ⟨M₀, m0, lv⟩ := maxIdentity boundedDegreePolynomial fractionRingAlgebraMap g
   obtain ⟨M₁, m1, mu⟩ := mu g
   obtain ⟨M₂, prodEqMul, normIff⟩ := normIff g
-  refine ⟨M₀ * M₁ * M₂, by positivity, fun M M0 natDegreeBound D r τ B q p b 𝒥 Γ Y d b0Impl p0 s h polynomialMvPolynomial submoduleInProof_8 L sp => ?_⟩
+  refine ⟨M₀ * M₁ * M₂, by positivity, fun M M0 natDegreeBound D r τ B q p b 𝒥 Γ Y d b0Impl p0 s h polynomialMvPolynomial argumentInProof_510 L sp => ?_⟩
   have n0 : 0 < 3 * d := mul_pos three_pos sp.1
   have d0 := dvd_of_mul_right_dvd natDegreeBound
   replace normIff := normIff M M0 (dvd_of_mul_left_dvd natDegreeBound) D r τ B q
@@ -35,11 +35,11 @@ theorem contDiffAtInProof_2 (boundedDegreePolynomial : SiegelModularVarieties.Su
   obtain ⟨cd, c⟩ := AlgebraicCoordinates.K.ex colIdentity hβ
   obtain ⟨Γ₁, Y₁, L₁, u⟩ := coreConditionEqArithmeticAction submoduleEqM s h (N := 3 * (2 * (M * (3 * d)) ^ 2)) (by positivity)
   have L₂ := infLeLeftPosOfNeZero L L₁
-  have mv : ∀ γ ∈ Γ ⊓ Γ₁, SubgroupEquivSubmoduleCondition D p b τ 𝒥 (M * (3 * d)) γ := fun γ a => (u γ a.2).elim fun δ e => spanBoundArithmeticAction h polynomialMvPolynomial L' n0 submoduleInProof_8 (L.1 a.1)
+  have mv : ∀ γ ∈ Γ ⊓ Γ₁, SubgroupEquivSubmoduleCondition D p b τ 𝒥 (M * (3 * d)) γ := fun γ a => (u γ a.2).elim fun δ e => spanBoundArithmeticAction h polynomialMvPolynomial L' n0 argumentInProof_510 (L.1 a.1)
     (((SiegelModularVarieties.submoduleMatrix_24 g _ 𝒯 L').1 δ).1 ((mu _ (mul_pos M0 n0) ((dvd_of_mul_left_dvd d0).mul_right _)).2 δ fun i j =>
       (Int.natCast_dvd_natCast.2 (Dvd.intro_left 3 rfl)).trans (e.1 i j)))
     (fun i j => (Int.natCast_dvd_natCast.2 (Dvd.intro _ rfl)).trans (e.1 i j)) fun y m => e.2 y m.1
-  have sz := fun x y => minpolySeparable h polynomialMvPolynomial L' n0 submoduleInProof_8 (x := x) (y := y) L.1 (mul_comm d 3).dvd sp
+  have sz := fun x y => minpolySeparable h polynomialMvPolynomial L' n0 argumentInProof_510 (x := x) (y := y) L.1 (mul_comm d 3).dvd sp
   have b3Impl := fun k f (a : D.subringInProof_4 3 (p * k) f) => (normIff p b 𝒥 s h polynomialMvPolynomial).2 _ 1 k f ⟨le_rfl, by simp⟩ (arithmeticActionIff.2 a)
   have elimBound_2 := fun y => elimBound_2 h polynomialMvPolynomial (y := y)
   have fn := fun k f γ y (v : SubgroupEquivSubmoduleCondition D p b τ 𝒥 (M * (3 * d)) γ) => v.instMulIdentityCard h polynomialMvPolynomial (k := k) (f := f) (y := y) L.1

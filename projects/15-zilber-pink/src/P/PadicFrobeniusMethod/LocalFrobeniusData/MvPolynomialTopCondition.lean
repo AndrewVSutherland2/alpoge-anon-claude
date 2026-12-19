@@ -80,7 +80,7 @@ theorem submoduleMatrixSubring_4 (w : SubringCountableCondition) (psImpl : Prime
   obtain ⟨-, finrankEqSubmodule, -, hCardIdentity_7, -⟩ := w.2 p e.toLoc
   have valuationSubringInProof_3 := valuationSubringInProof_3 w e.toLoc
   have pd := (psImpl p e.s.m e.W e.toRingHomSubtype mvPolynomialIsHomogeneous finrankEqSubmodule hCardIdentity_7).2.2.1
-  obtain ⟨a', m', κ, hAlgebraMapIdentity_17, totalDegreeIffEval⟩ := q1Impl N M c a m U φ I l nb argumentInProof_167 n hn
+  obtain ⟨a', m', κ, hAlgebraMapIdentity_17, argumentInProof_518⟩ := q1Impl N M c a m U φ I l nb argumentInProof_167 n hn
   obtain ⟨hs, q2Impl⟩ := q2Impl N M c a m U φ I l nb
   obtain ⟨P, p0, colIdentity⟩ := colIdentity M c a m a' m' N κ
   haveI := (e.matrixInProof_50.phi _ a m).1
@@ -117,7 +117,7 @@ theorem submoduleMatrixSubring_4 (w : SubringCountableCondition) (psImpl : Prime
         simp [pderiv_X, Pi.single_apply, eq_comm]) d
       exact sysMemMatrixCondition inj k (powBoundInProof_2 φ φ' d')
   have hm : ∀ j, MvPolynomialIsHomogeneousCondition U (V' j) ((π' j).comp (i.comp τ)) := fun j => (hτ.comp (T := T.up i b1Impl b2Impl) ⟨rfl, fun _ => rfl⟩).comp (c2 j).1
-  obtain ⟨j, u⟩ := logPos_2 argumentInProof_167 (isUnitMembership valuationSubringInProof_3 argumentInProof_167 totalDegreeIffEval h0) (fun j => (·.comp ((π' j).comp (i.comp τ))) '' 𝒮 (V' j) ((π' j).comp (i.comp τ))
+  obtain ⟨j, u⟩ := logPos_2 argumentInProof_167 (isUnitMembership valuationSubringInProof_3 argumentInProof_167 argumentInProof_518 h0) (fun j => (·.comp ((π' j).comp (i.comp τ))) '' 𝒮 (V' j) ((π' j).comp (i.comp τ))
     ((π' j).comp x') (of fun r s => π' j (i (ρ (.inr (r, s)) (Finset.mem_univ _) y)))) fun z z0 ⟨⟨x₀, g, elimMono, o⟩, torsionPoints_4⟩ => by
     obtain ⟨θ, x1, -⟩ := (e2 p _ _ U valuationSubringInProof_3 z z0).1
     obtain ⟨Y, k, rfl, rfl, ackBound_6, fkImpl, fl⟩ := q2Impl n hn a' m' κ z x₀ g θ elimMono o x1

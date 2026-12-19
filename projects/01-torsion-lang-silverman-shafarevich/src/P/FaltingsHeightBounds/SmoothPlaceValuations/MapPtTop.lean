@@ -39,14 +39,14 @@ private theorem toAlgebraOfAlgebraMapEq_6 (hD : IsAlgClosedIsSeparableCondition)
     adjoin_le_iff.2 (by rintro _ ⟨i, rfl⟩; exact subset_adjoin E _ ⟨i, rfl⟩)
   have alg : Algebra.IsAlgebraic L Ω := ⟨fun y => by
     have hy : y ∈ adjoin AlgebraicClosureCarrier (Set.range c' ∪ Set.range e) := top ▸ mem_top
-    have coeffEqSupport : ∀ z, e z ∈ algebraicClosure L Ω := fun z => (algebraicClosure L Ω).algebraMap_mem (algebraMap E L z)
+    have argumentInProof_455 : ∀ z, e z ∈ algebraicClosure L Ω := fun z => (algebraicClosure L Ω).algebraMap_mem (algebraMap E L z)
     refine mem_algebraicClosure_iff.1 ((Subfield.closure_le (t := (algebraicClosure L Ω).toSubfield)).2 ?_ hy)
     rintro _ (⟨z, rfl⟩ | ⟨z, rfl⟩ | ⟨z, rfl⟩)
-    · exact e.commutes z ▸ coeffEqSupport _
+    · exact e.commutes z ▸ argumentInProof_455 _
     · exact mem_algebraicClosure_iff'.2 ((Algebra.IsIntegral.isIntegral (R := adjoin AlgebraicClosureCarrier (Set.range T)) z).map_of_comp_eq
         (((c' : F →+* Ω).comp (algebraMap (adjoin AlgebraicClosureCarrier (Set.range T)) F)).codRestrict L fun t => le t.2)
         (c' : F →+* Ω) rfl)
-    · exact coeffEqSupport z⟩
+    · exact argumentInProof_455 z⟩
   have := isAlgebraic_adjoin_iff_top.1 alg
   exact hD AlgebraicClosureCarrier F E Ω c' g T inferInstance
     (Algebra.IsAlgebraic.isTranscendenceBasis_of_le_trdeg_of_finite E (c' ∘ T) ind.cardinalMk_le_trdeg).1

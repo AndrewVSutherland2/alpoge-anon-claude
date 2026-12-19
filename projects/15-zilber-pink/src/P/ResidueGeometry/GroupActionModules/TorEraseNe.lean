@@ -154,18 +154,18 @@ theorem subringInProof_263 : AtTopCondition_4 (hyp 1 c ⊓ hyp 1 d : subringInPr
   (filterUpwardsEventuallyNeAtTop 1 c).and (filterUpwardsEventuallyNeAtTop 1 d)
 theorem SubringSubfieldCondition_2.comapBound (h : SubIffFamCondition a b c d) (hx : SubringSubfieldCondition_2 X a c d x) :
     (X.oneLtLog aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd)).PairingsCancelOnSteps x := by
-  obtain ⟨A, B, n, D, t, ⟨hA, hA'⟩, ⟨hB, hB'⟩, up, totalDegreeIffEval, rfl⟩ := hx
+  obtain ⟨A, B, n, D, t, ⟨hA, hA'⟩, ⟨hB, hB'⟩, up, argumentInProof_518, rfl⟩ := hx
   have k := fun N hN e =>
     X.bGt.toSubfieldSubringMassModulesData.comapBoundHA (aevalIdentitySup_2 (q := 1)) subringInProof_263 (isComplSubring h.cd) (N := N) hN (.inr e)
   refine OppositeFiltrationPair.CommuteIsHomogeneousCondition.comapBound (OppositeFiltrationPair.CommuteIsHomogeneousCondition.fderivIdentity (OppositeFiltrationPair.topStabIff (m := n) ?_ ?_ _)) (k _ (.inl hB) hB')
   · rw [up]
     exact k _ (.inl hA) hA'
-  · rw [totalDegreeIffEval]
+  · rw [argumentInProof_518]
     exact X.bGt.toSubfieldSubringMassModulesData.comapBoundHA_2 aevalIdentitySup_2 subringInProof_263 (isComplSubring h.cd) (.inr (filterUpwardsEventuallyNeAtTop 1 a))
       (.inl (supLeSubmoduleSubfieldLe h.ac h.ad))
 theorem SubringSubfieldCondition_2.over (h : SubIffFamCondition a b c d) (hx : SubringSubfieldCondition_2 X a c d x) :
     ∀ l ∈ ({c, d} : Finset ℕ), X.Over {N | FinrankIdentityCondition 1 l N} x := by
-  obtain ⟨A, B, n, D, t, ⟨hA, hA'⟩, ⟨hB, hB'⟩, up, totalDegreeIffEval, rfl⟩ := hx
+  obtain ⟨A, B, n, D, t, ⟨hA, hA'⟩, ⟨hB, hB'⟩, up, argumentInProof_518, rfl⟩ := hx
   intro l hl
   have hl' : hyp 1 c ⊓ hyp 1 d ≤ (hyp 1 l : subringInProof_5 p m) ∧ l ≠ a := by
     simp at hl
@@ -174,7 +174,7 @@ theorem SubringSubfieldCondition_2.over (h : SubIffFamCondition a b c d) (hx : S
     (SubfieldActSubgroupZModModulesData.Over.zeta (.inl ⟨hB, hB'.trans hl'.1⟩))
   · rw [up]
     exact SubfieldActSubgroupZModModulesData.Over.zeta (.inl ⟨hA, hA'.trans hl'.1⟩)
-  · rw [totalDegreeIffEval]
+  · rw [argumentInProof_518]
     exact SubfieldActSubgroupZModModulesData.Over.zeta (.inr ⟨filterUpwardsEventuallyNeAtTop 1 a, (subgroupZModIff (v := basisVec l)).2 (by simp [hl'.2])⟩)
 theorem subringBGt (h : SubIffFamCondition a b c d) (hi : i ≤ m) {x y : ℕ → ι → Ω.F}
     (hx : ∀ D l, SubringSubfieldCondition_2 X a c d (x D l))

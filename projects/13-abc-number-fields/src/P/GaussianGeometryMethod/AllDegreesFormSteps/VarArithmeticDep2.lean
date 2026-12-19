@@ -68,9 +68,9 @@ theorem depLeTrans : DepConditionCondition_8 := by
       exact congrArg (fun f => subMembership f l) (depIdentity_29 hR ω β h)
     · refine Or.inl ?_
       simp [hz _ h, RealDepData.val]
-  have evalEqZero_3 : K.S.FamImpl R.Z ((10 : ℕ) * K.π) :=
+  have argumentInProof_464 : K.S.FamImpl R.Z ((10 : ℕ) * K.π) :=
     ((liouvilleInProof_5 K hK).2 R.Z (logHeightLeFinrank_2 K dep) R.hElimGt hR.card.1).1 (fun α => (hR.size α).2) 10 (by norm_num)
-  have hd := liouvilleInProof_3 K hK R.Z _ _ _ _ _ _ _ 99 100 _ _ evalEqZero_3 algebraMapEqSingle subringInProof_507 (by norm_num) (by norm_num) h6Impl
+  have hd := liouvilleInProof_3 K hK R.Z _ _ _ _ _ _ _ 99 100 _ _ argumentInProof_464 algebraMapEqSingle subringInProof_507 (by norm_num) (by norm_num) h6Impl
   have one_le := hK.oneBound_7 (i := 60) (by norm_num)
   have hDistBound_9 : dist (g • (R.y₀ ⊞₂ R.Θ ω)) (R.y₀ ⊞₂ R.Θ ω) ≤ 7 * K.erImpl 60 := by
     have := (abs_le.1 hd.1).2
@@ -381,9 +381,9 @@ open ArithmeticProofFramework ArithmeticProofFramework.Ultralimits RadialMetricA
 open Arithmetic.G (FamElimInrDepNilData matrixInProof_2)
 
 theorem varArithmeticDep_7 : DepConditionCondition_12 := by
-  intro levelInProof submoduleConditionFilter residueEqZero A n ι _ _ K dep τ a hK _ w x b hx sqrtLog_7 hD
+  intro levelInProof submoduleConditionFilter argumentInProof_503 A n ι _ _ K dep τ a hK _ w x b hx sqrtLog_7 hD
   have ExpSpanBoundCondition := submoduleConditionFilter K hK
-  have matrixInProof_72 := residueEqZero K hK a.F (K.mvPolynomialIffEval (matrixInProof_2 dep))
+  have matrixInProof_72 := argumentInProof_503 K hK a.F (K.mvPolynomialIffEval (matrixInProof_2 dep))
   have SL := levelInProof K.S a.F
   obtain ⟨hLe, hL2, hAbsPosIdentity, hLinearCombinationIdentity_3⟩ := hK.mulBoundInProof_13
   set L : ℕ := ⌈K.erImpl 4⌉₊
@@ -434,7 +434,7 @@ theorem varArithmeticDep_7 : DepConditionCondition_12 := by
     nlinarith
   have univPiFinset : K.erImpl 49 * (K.lam * K.J) + K.erImpl 40 * (K.lam * K.J) ≤ K.erImpl 9 * (K.lam * K.J) := by
     nlinarith
-  have ltOfLeOfNeSubAddCancel : 4 * (K.erImpl 9 * (K.lam * K.J)) ≤ K.erImpl 8 * (K.lam * K.J) := by nlinarith
+  have argumentInProof_482 : 4 * (K.erImpl 9 * (K.lam * K.J)) ≤ K.erImpl 8 * (K.lam * K.J) := by nlinarith
   have hAddLePow : -A.logInProof_2 a.q a.Λ r + A.logInProof_2 a.q a.Λ x ≤ K.erImpl 8 * (K.lam * K.J) := by
     have hD' : A.logInProof_2 a.q a.Λ x ≤ 2 * (K.erImpl 9 * (K.lam * K.J)) := by linarith
     linarith

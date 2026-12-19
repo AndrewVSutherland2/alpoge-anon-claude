@@ -111,10 +111,10 @@ theorem finiteDimensionalEqFinrank (colLeSpan : ContainsSpecialLinearCardConditi
     fun a b z => W.injective (_root_.funext fun i => mvPolynomialInProof_10 (congrArg Subtype.val (congrFun z i)))
   rw [Nat.card_fun, Nat.card_eq_fintype_card (α := m.κ), Nat.card_eq_fintype_card (α := Fin N), Fintype.card_fin] at this
   exact this
-theorem canPowIdentity (toLexIdentity : HeckeFrobenius.SubalgebraTopCondition) (colLeSpan : ContainsSpecialLinearCardCondition) (g : submoduleCompletion F) {S : EvenAevalIdentityValuationData} (nm : ExplicitInequalitiesImpl F S) (mvPolynomialMemP : CardAlgebraicIndependentCondition F) (existsNeZeroInjective : GeneralPositionMatrixCondition F) : SubalgebraTopCondition_2 (casesZero F) S := by
+theorem canPowIdentity (argumentInProof_514 : HeckeFrobenius.SubalgebraTopCondition) (colLeSpan : ContainsSpecialLinearCardCondition) (g : submoduleCompletion F) {S : EvenAevalIdentityValuationData} (nm : ExplicitInequalitiesImpl F S) (mvPolynomialMemP : CardAlgebraicIndependentCondition F) (existsNeZeroInjective : GeneralPositionMatrixCondition F) : SubalgebraTopCondition_2 (casesZero F) S := by
   rintro D _ M T o m R ⟨I, rfl⟩ D₁ _ M₁ T₁ o₁ m₁ α z ⟨I₁, rfl⟩ s1 s2 natDegreeEqQ
   obtain ⟨⟨B, -, ⟨p, t, l⟩, ms, -⟩, B₁, -, ⟨p₁, t₁, l₁⟩, ms₁, -⟩ := And.intro I.sz I₁.sz
-  obtain ⟨T', m', e, L, can, pr, differentiableAtGtTop⟩ := toLexIdentity D _ M T o m p t I.is D₁ _ M₁ T₁ o₁ m₁ p₁ t₁ I₁.is α z natDegreeEqQ
+  obtain ⟨T', m', e, L, can, pr, differentiableAtGtTop⟩ := argumentInProof_514 D _ M T o m p t I.is D₁ _ M₁ T₁ o₁ m₁ p₁ t₁ I₁.is α z natDegreeEqQ
   have u : ∀ R, R ≤ F R := fun R => (powIdentity_2 le_rfl).trans (g.le R)
   have ms' := notForallPts e ms₁
   obtain ⟨⟨r1, a, a1, f, v⟩, r2, a', a2, f', v'⟩ := And.intro (inrGt_3 I.is (ms.1.2.1.trans (u R))) (inrGt_3 I₁.is (ms₁.1.2.1.trans (u R)))

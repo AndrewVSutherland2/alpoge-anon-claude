@@ -45,7 +45,7 @@ theorem DiscreteTopologyOfIsOpenSingletonTheory.isUnitGtElim {h : ℕ} {W : Matr
   exact this
 
 theorem canonicalHeights_25 : CanonicalHeights.SubmoduleEncardCondition := by
-  intro h e W c₀ ε θ minpolyIdentity T _ x τ ρ pts
+  intro h e W c₀ ε θ minpolyIdentity T _ x τ ρ argumentInProof_498
   have s := minpolyIdentity.sg
   obtain ⟨H, hH, k⟩ := SubConjIsHermitianTheory.starEqMul s.1 s.2
   replace k (a b) : (relIndexIdentity H (mapsToIdentity W a) (mapsToIdentity W b)).im = 16 * sym a b := k a.1 a.2 b.1 b.2
@@ -75,12 +75,12 @@ theorem canonicalHeights_25 : CanonicalHeights.SubmoduleEncardCondition := by
   · obtain ⟨a, rfl⟩ := injectiveIdentity z
     rw [hu, hΛ, map_zero, eq_comm, QuotientAddGroup.eq_zero_iff]
   · rw [← p0, hu] at m
-    exact pts.inj (m.trans (map_zero ρ).symm)
+    exact argumentInProof_498.inj (m.trans (map_zero ρ).symm)
   · obtain ⟨a, rfl⟩ := injectiveIdentity z
     rw [← hP, ← map_nsmul, hP, hΛ] at m
     obtain ⟨l, hl⟩ := StarDotProductStarTwoStepInductionTheory.addSubgroupIff_2 m
     obtain ⟨q, rfl⟩ := DiscreteTopologyOfIsOpenSingletonTheory.totalDegreeEqAeval n0 hl
-    exact ⟨τ q, (hu _ _).2 (pts.tor q)⟩
+    exact ⟨τ q, (hu _ _).2 (argumentInProof_498.tor q)⟩
   · obtain ⟨b, rfl⟩ := injectiveIdentity l
     obtain ⟨l', rfl⟩ := StarDotProductStarTwoStepInductionTheory.addSubgroupIff_2 ((hΛ b).1 m)
     obtain ⟨a, rfl⟩ := injectiveIdentity z
@@ -88,11 +88,11 @@ theorem canonicalHeights_25 : CanonicalHeights.SubmoduleEncardCondition := by
     rw [v a, ← addIdentity_23, v, s.inlIdentityEqSym (by decide), addIdentity_23, StarDotProductStarTwoStepInductionTheory.addIdentity_80, StarDotProductStarTwoStepInductionTheory.starRingEndIdentity hH (mapsToIdentity W a) (mapsToIdentity W (weierstrassPIdentity l')),
       smul_smul, smul_smul, ex, SubConjIsHermitianTheory.e2 _ _ _ (k _ _)]
   · obtain ⟨b, rfl⟩ := injectiveIdentity z
-    obtain ⟨c, hc⟩ := pts.val a b ((hu b a).1 m)
+    obtain ⟨c, hc⟩ := argumentInProof_498.val a b ((hu b a).1 m)
     exact ⟨_, (v b).trans ((congrArg _ hc).trans (smul_smul _ _ _))⟩
   · exact ⟨_, ((eq_inv_smul_iff₀ (Complex.exp_ne_zero _)).2 (q.trans (smul_smul _ _ _))).trans (smul_smul _ _ _)⟩
   · obtain ⟨b, rfl⟩ := injectiveIdentity z
-    exact (pts.all b _ η (((eq_inv_smul_iff₀ (Complex.exp_ne_zero _)).2 ((v b).symm.trans q)).trans (smul_smul _ _ _))).imp
+    exact (argumentInProof_498.all b _ η (((eq_inv_smul_iff₀ (Complex.exp_ne_zero _)).2 ((v b).symm.trans q)).trans (smul_smul _ _ _))).imp
       fun a => (hu b a).2
   · obtain ⟨γ, hγ⟩ := DiscreteTopologyOfIsOpenSingletonTheory.isUnitGtElim s (r := fun z => (Complex.exp (Real.pi / 2 * f z))⁻¹ * F z)
       (((d.const_mul _).cexp.inv fun _ => Complex.exp_ne_zero _).mul natStarIdentityGt)

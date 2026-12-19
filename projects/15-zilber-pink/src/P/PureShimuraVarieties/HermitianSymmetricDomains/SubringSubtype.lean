@@ -38,17 +38,17 @@ theorem expIdentity_45 {V : Submodule ℝ (MatrixMvPolynomialCondition D.n ℝ)}
     (a : x ∈ D.X) (m : x - y ∈ V) : ∃ Y ∈ V, PpImpl D.L y Y ∧ x = exp (ad D.L ℝ Y) *ᵥ y := by
   have hp := yMemPts h
   rw [← connectedComponentInEqPtsEq h, (isClosedIdentity hp).1] at a
-  obtain ⟨b, submoduleInProof_8, rfl⟩ := a
-  replace m := (subIff_25 hp submoduleInProof_8 s hV).1 m
-  obtain ⟨c⟩ := mulEqOneCommMatrix (matrixPosDef hp) (submoduleInProof_8.1.sym hp)
-  obtain ⟨t, t1, o, k⟩ := spec hp submoduleInProof_8.1 c
+  obtain ⟨b, argumentInProof_510, rfl⟩ := a
+  replace m := (subIff_25 hp argumentInProof_510 s hV).1 m
+  obtain ⟨c⟩ := mulEqOneCommMatrix (matrixPosDef hp) (argumentInProof_510.1.sym hp)
+  obtain ⟨t, t1, o, k⟩ := spec hp argumentInProof_510.1 c
   replace k : b = HsImpl D.L y (fun a : t => c.E a *ᵥ y) Subtype.val := k
   have := o.centerInvariant hp Subtype.val (fun a => Real.log ((1 + a.1) / (1 - a.1))) fun a => by
-    have := aPosInProof (matrixPosDef hp) submoduleInProof_8.2 (a := 1 - a.1) (by
+    have := aPosInProof (matrixPosDef hp) argumentInProof_510.2 (a := 1 - a.1) (by
       rw [sub_mulVec, one_mulVec, c.mulVecMulVecSmulMulVecEq, sub_smul, one_smul]) (t1 _ a.2).2
     rw [Real.exp_log (div_pos (add_pos one_pos (t1 _ a.2).1) this), mul_div_cancel₀ _ this.ne']
   rw [← k] at this
-  refine ⟨_, sum_mem fun a _ => V.smul_mem _ ?_, mulVecSumSumNegDistrib hp _, ((evalIff_5 submoduleInProof_8).2 this).symm⟩
+  refine ⟨_, sum_mem fun a _ => V.smul_mem _ ?_, mulVecSumSumNegDistrib hp _, ((evalIff_5 argumentInProof_510).2 this).symm⟩
   have cm : c.E a * ad D.L ℝ b = ad D.L ℝ b * c.E a := by
     have := (Commute.all (fun x => by classical exact if x = a.1 then (1 : ℝ) else 0) id).map c.F
     rwa [c.id] at this

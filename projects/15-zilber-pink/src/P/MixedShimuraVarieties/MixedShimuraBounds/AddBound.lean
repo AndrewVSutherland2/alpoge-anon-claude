@@ -18,9 +18,9 @@ theorem aIdentity_10 : IsAlgebraicValuationCondition_4 := fun ζ hζ => by
     h O σ e a _ (mem_adjoin_simple_self _ _)⟩
 
 theorem matrixDetMatrix (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 : ThetaFunctions.hcoordEach) (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (oneLtLog : MvPolynomialSubgroupCondition) : SubgroupZModModelCondition_7 := by
-  intro re leCiSupBddAboveRangeLe cjImpl m0 hK pt t1 t2 t3Impl univPiFinset _ _ matrixInProof_26 detMatrix S idealMembership sz D
+  intro re leCiSupBddAboveRangeLe cjImpl m0 hK pt t1 t2 t3Impl univPiFinset _ _ matrixInProof_26 detMatrix S argumentInProof_477 sz D
   obtain ⟨κ, R, hR, existsIsUnitFactorial_2⟩ := fullEqSingle re leCiSupBddAboveRangeLe m0 pt t1 t2 t3Impl (S.C D)
-  obtain ⟨c₁, idealMembership⟩ := idealMembership D
+  obtain ⟨c₁, argumentInProof_477⟩ := argumentInProof_477 D
   obtain ⟨W, la⟩ := algebraMapMemEval wt h0 f1 aIdentity_10 cjImpl m0 hK matrixInProof_26 detMatrix sz D
   have key : ∀ j a : ℕ, ∃ c : ℕ, ∀ A : ℝ, 2 ≤ A → ∀ y ∈ R, ∀ y' (k₀ k : snocLast) [NumberField k₀] [NumberField k],
       (S.C D).subalgebraInProof k₀ y → k₀ ≤ k → (S.C D).subalgebraInProof k y' → ∀ b (N : ℕ), D.valuationPrimes b y → b ≤ D.subDep y → D.MatrixSubmoduleCondition b N → (N : ℝ) ≤ A ^ a →
@@ -35,7 +35,7 @@ theorem matrixDetMatrix (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 : 
       obtain ⟨e, he⟩ : ∃ e, e = W + q * 3 + 1 := ⟨_, rfl⟩
       obtain ⟨c, ih⟩ := ih (a + e * c₁)
       refine ⟨c + a + (W + q * 3 + (2 + e * c₁ + 1)), fun A A2 y hy y' k₀ k _ _ i₀ kkImpl i' b N tb lb dbImpl hN hj => ?_⟩
-      obtain ⟨x, w, t, p, Q, countableAlgebraicNumbers, hQ⟩ := existsIsUnitFactorial_2 y hy b N tb dbImpl
+      obtain ⟨x, w, t, p, Q, argumentInProof_456, hQ⟩ := existsIsUnitFactorial_2 y hy b N tb dbImpl
       have d0 : (0 : ℝ) ≤ finrank ℚ k := Nat.cast_nonneg _
       have A1 : 1 ≤ A := by linarith
       have p2 : 2 ≤ A + finrank ℚ k := by linarith
@@ -50,11 +50,11 @@ theorem matrixDetMatrix (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (f1 : 
       have hToOverEqSpecIdentity : ∀ z : ℝ, 2 ≤ z → (W : ℝ) ≤ z ^ W := fun z h =>
         le_trans (by exact_mod_cast Nat.lt_two_pow_self.le) (pow_le_pow_left₀ zero_le_two h W)
       refine (la y y' x k₀ k b Q A (A ^ e) ((A ^ e) ^ c₁) (A ^ q) i₀ kkImpl i' (((dimInProof_2 D b y).2 tb).1 x w)
-        (TorCondition.matrixIdentity_28 w.2 ▸ TorCondition.yMemSubmoduleSubmodule tb.1.1) hQ (fun x' E _ ξ h h' => (idealMembership _ (A2.trans (le_self_pow₀ A1 (by omega))) x x' E ξ h h').resolve_left smImpl)
+        (TorCondition.matrixIdentity_28 w.2 ▸ TorCondition.yMemSubmoduleSubmodule tb.1.1) hQ (fun x' E _ ξ h h' => (argumentInProof_477 _ (A2.trans (le_self_pow₀ A1 (by omega))) x x' E ξ h h').resolve_left smImpl)
         A1 (by positivity) (by positivity) ?_ ?_).imp
           (fun h => ⟨b, N, tb, lb, dbImpl, hN.trans (pow_le_pow_right₀ A1 (by omega)), TorCondition.matrixIdentity_28 w.2 ▸ h⟩)
           fun h => prodLeProdPowLePowLeftLe h (fun _ => id) (add_le_add le_rfl (le_trans ?_ (pow_le_pow_right₀ (by linarith) (Nat.le_add_left _ _))))
-      · exact hq ▸ addLePow_3 A2 (le_trans (by exact_mod_cast countableAlgebraicNumbers) (powBoundInProof_68 (by positivity)
+      · exact hq ▸ addLePow_3 A2 (le_trans (by exact_mod_cast argumentInProof_456) (powBoundInProof_68 (by positivity)
           (addLePow_3 A2 hN (A2.trans_eq (pow_one A).symm)) κ)) (pow_zero A).ge
       · rw [he, pow_succ A, pow_add, pow_mul]
         have := hToOverEqSpecIdentity A A2

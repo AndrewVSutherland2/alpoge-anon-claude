@@ -30,21 +30,21 @@ private theorem indepGt_16 {Z : MixedSampleSpace → Γ} {argumentInProof_131 : 
 variable {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense] [Fintype Δ]
 
 theorem distLeMulNNRealLe {Z : MixedSampleSpace → Γ} {e : MixedSampleSpace → Δ} (he : IsUniformLocal e) (ind : Indep e Z) {Ξ x a b : W.M.F} (powerSeriesCoeff_13 : IsFixedByStabilizer Z Ξ)
-    (hx : IsFixedByStabilizer (pairVariables Z e) x) (hN : IsPolarToInvariants a) (ha : IsFixedByStabilizer e a) (hb : IsFixedByStabilizer Z b) (isOpenMemTarget : IsAsymptotic Ξ x (a ⊞₂ b))
-    (topInProof : ∀ {Θ : Type} (V : MixedSampleSpace → Θ), Indep V Z →
+    (hx : IsFixedByStabilizer (pairVariables Z e) x) (hN : IsPolarToInvariants a) (ha : IsFixedByStabilizer e a) (hb : IsFixedByStabilizer Z b) (argumentInProof_479 : IsAsymptotic Ξ x (a ⊞₂ b))
+    (argumentInProof_516 : ∀ {Θ : Type} (V : MixedSampleSpace → Θ), Indep V Z →
       ∃ hyInProof_2, L2Filtration.IsOpposite Ξ hyInProof_2 ∧ L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 b ∧ ∀ y, IsFixedByStabilizer V y → L2Filtration.PairingsCancelOnSteps Ξ hyInProof_2 y) : radius (projFixedByStabilizer Z x) ≤ radius b := by
   obtain ⟨argumentInProof_131, g, rfl, argumentInProof_225⟩ := InjInjectivePadicValNatData.addGt_11 he ind
   have hKeep := (distLeTendsto argumentInProof_225 hx).2
   have hMonoIdentity_41 := (distLeTendsto argumentInProof_225 (InjInjectivePadicValNatData.submoduleMatrixGt (ha.mono (DependsOnIndATheory.submoduleInjective_2 Z _)) (hb.mono (DependsOnIndATheory.submoduleInjective Z _)))).2
   rw [projectionToBaseCongrMatrixEq ind (DependsOnIndATheory.submoduleInjectiveSubmodule Z) hN ha hb, InjInjectivePadicValNatData.vIdentity_5 hb] at hMonoIdentity_41
   have d3 := IsDenseEqvTheory_2.powBoundInProof_89 (Ξ := Ξ) hKeep hMonoIdentity_41 fun N => by
-    obtain ⟨hyInProof_2, submoduleMatrix_218, hKeepTop, keep⟩ := topInProof _ (indepGt_16 argumentInProof_225 N)
+    obtain ⟨hyInProof_2, submoduleMatrix_218, hKeepTop, keep⟩ := argumentInProof_516 _ (indepGt_16 argumentInProof_225 N)
     refine ⟨Ξ, hyInProof_2, submoduleMatrix_218, fun i hi => ⟨?_, ?_⟩, le_rfl⟩
     · rw [isometrySmulLipschitzWithEq, hb _ (argumentInProof_225.keep i)]
       refine (LevelLift.evalIffSmul submoduleMatrix_218).box _ (keep _ ?_) _ hKeepTop
       exact (argumentInProof_225.move i ▸ ha.smul (g i)).mono fun _ _ e => congrFun e ⟨i, Nat.lt_succ_of_le hi⟩
     · rw [IsAsymptotic, ← powerSeriesCoeff_13 _ (argumentInProof_225.keep i), IsDenseEqvTheory_2.smulCommRootEq]
-      exact isOpenMemTarget
+      exact argumentInProof_479
   exact (pow_le_pow_iff_left₀ (valueNonneg _) (valueNonneg _) two_ne_zero).1
     (le_trans (le_add_of_nonneg_right (sq_nonneg _)) d3)
 end BlockCopies
@@ -89,11 +89,11 @@ theorem lamEqFinrankIdentity (hγ : ∀ i, IsBoundedWeight p (γ i)) (hL : IsUni
   have hIndepEqInd : Indep (moveVar g L) V := (ind.elimInProof hV.symm).1.mono
     (fun _ _ e => polynomialIdentityZMod_2 (moveVar g L) _ _ (by rw [low, top]; exact congrArg Prod.swap e)) fun _ _ e => e
   obtain ⟨B, hB, off⟩ := hL'.rangeIdentity hIndepEqInd
-  obtain ⟨topInProof, -, -, comapBound, hSubmoduleMatrixTop⟩ := matrixSpanRange (D := D) hL' hB
+  obtain ⟨argumentInProof_516, -, -, comapBound, hSubmoduleMatrixTop⟩ := matrixSpanRange (D := D) hL' hB
   have argumentInProof_159 : truncEntropySum W (j + 1) (moveVar g L) = truncEntropySum W (j + 1) L := by
     rw [← eqvMatrix _ g L hL, submoduleMatrixPolynomialIdentity_2 hL g keep]
-  rw [argumentInProof_159] at topInProof comapBound hSubmoduleMatrixTop
-  refine ⟨_, topInProof, ?_, fun y hy => hSubmoduleMatrixTop y (hy.existsMvPolynomialAeval off)⟩
+  rw [argumentInProof_159] at argumentInProof_516 comapBound hSubmoduleMatrixTop
+  refine ⟨_, argumentInProof_516, ?_, fun y hy => hSubmoduleMatrixTop y (hy.existsMvPolynomialAeval off)⟩
   have up : digitFiltration D j γ (lowDigits p j ∘ moveVar g L) = _ := spanRangeIdentity_5 j.le_succ hγ hL'
   rw [← low, up]
   refine comapBound _ fun i => ?_
@@ -101,12 +101,12 @@ theorem lamEqFinrankIdentity (hγ : ∀ i, IsBoundedWeight p (γ i)) (hL : IsUni
   exacts [hγ i, IsBoundedWeight.const 0]
 
 theorem polynomialIdentityBound_2 (hγ : ∀ i, IsBoundedWeight p (γ i)) (hL : IsUniformLocal L) {x : W.M.F} (hx : IsFixedByStabilizer L x)
-    (isOpenMemTarget : IsAsymptotic (truncEntropySum W (j + 1) L) x (digitFiltration D (j + 1) γ L)) :
+    (argumentInProof_479 : IsAsymptotic (truncEntropySum W (j + 1) L) x (digitFiltration D (j + 1) γ L)) :
     radius (projFixedByStabilizer (lowDigits p j ∘ L) x) ≤ radius (digitFiltration D j γ (lowDigits p j ∘ L)) := by
   have top := IndepIsDenseTheory.zMod_17 hL j.lt_succ_self
-  rw [addEqIndicatorIdentity hγ hL] at isOpenMemTarget
+  rw [addEqIndicatorIdentity hγ hL] at argumentInProof_479
   exact distLeMulNNRealLe top (indepZMod_3 hL) (submoduleMatrixPolynomialIdentity_2 hL) (hx.mono (polynomialIdentityZMod_2 L)) ((D.eqvRefl (hγ j)).isCentered _ top)
-    ((D.eqv _ (hγ j)).aevalEqU top) ((spanRange_5 hγ).eqv.aevalEqU (hL.comp (polynomialIdentityZMod j.le_succ))) isOpenMemTarget
+    ((D.eqv _ (hγ j)).aevalEqU top) ((spanRange_5 hγ).eqv.aevalEqU (hL.comp (polynomialIdentityZMod j.le_succ))) argumentInProof_479
     (lamEqFinrankIdentity hγ hL)
 end Top
 

@@ -18,7 +18,7 @@ def factorialInProof_58 (g d n c s : ℕ) : ℕ := d * ((formInProof_2 n * d + 1
 
 variable {e : ℕ → ℕ} {C : ℕ → ℕ → ℕ} {g k N c r d n : ℕ}
 
-theorem SubgroupRingAutMatrixActionData.MvPolynomialTotalDegreeCondition_7.ringHomLeT (algebraicIndependentIdentity : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) (mvPolynomialInProof_4 : NumberFieldMatrixCondition_5 g N c) (N₀ : N ≠ 0) (hN : 8 ∣ N)
+theorem SubgroupRingAutMatrixActionData.MvPolynomialTotalDegreeCondition_7.ringHomLeT (argumentInProof_448 : IsWeightedHomogeneousLogHeightTheory.MvPolynomialCardCondition_3 e C) (argumentInProof_490 : NumberFieldMatrixCondition_5 g N c) (N₀ : N ≠ 0) (hN : 8 ∣ N)
     {X : SubgroupRingAutMatrixActionData g k ⊤} (sep : X.MvPolynomialTotalDegreeCondition_7 r) (r₀ : r ≠ 0) (hd : d = factorialInProof_15 g k N)
     (hn : n = denseInProof_7 g k N d) (hr : (boundInProof_3 e N d n).factorial ∣ r) : X.isLocalRingIdentity.encard ≤ ((2 * 3 ^ factorialInProof_58 g d n c
       (∑ m ∈ Finset.range (boundInProof e n (formInProof_2 n * d + 1)), C m 1) + 1) ^ n * (k * N * k) ^ (2 * g) : ℕ) := by
@@ -72,7 +72,7 @@ theorem SubgroupRingAutMatrixActionData.MvPolynomialTotalDegreeCondition_7.ringH
     have h₄ := Nat.cast_le (α := ℝ).2 (add_le_add (Nat.mul_le_mul_left (4 ^ g + 1) deg) (Nat.mul_le_mul deg hF))
     rw [Nat.cast_add] at h₄
     linarith
-  have key := mulLeRange_3 algebraicIndependentIdentity (n := n) (r := formInProof_2 n * d + 1) (p := fun (x : {x | ∀ s, ∃ b, D.form s b x ≠ 0}) l =>
+  have key := mulLeRange_3 argumentInProof_448 (n := n) (r := formInProof_2 n * d + 1) (p := fun (x : {x | ∀ s, ∃ b, D.form s b x ≠ 0}) l =>
       D.trace δ l x) (fun x => matrixInProof_216 (D.trace δ) x) (SubgroupRingAutMatrixActionData.ofFiniteSecGt theta hE E₀ hS)
     (fun j Q hQ z x => evalEqZero_39 (fun l => (theta l).1) hQ
       (SubgroupRingAutMatrixActionData.mvPolynomialEqZero_8 theta hE E₀ hQ fun x hx => z ⟨x, hS x hx⟩) x)
@@ -88,7 +88,7 @@ theorem SubgroupRingAutMatrixActionData.MvPolynomialTotalDegreeCondition_7.ringH
     (fun j hj Q hQ z x => sep.evalEqZero_9 r₀ theta hQ (by positivity)
       (Nat.mul_le_mul hj (Nat.mul_le_mul_right _ deg)) hr (fun b hb => z ⟨b, hb⟩) x)
     (η := h - (c + (g + 1) * (3 * d * factorialInProof_26 d) : ℕ)) (by positivity) (fun b => low b b.2) fun b π hπ => by
-      refine le_trans ?_ (D.logHeightBound_17 frame N₀ even mvPolynomialInProof_4 hy (hp b b.2) hπ)
+      refine le_trans ?_ (D.logHeightBound_17 frame N₀ even argumentInProof_490 hy (hp b b.2) hπ)
       gcongr
       rw [Fintype.card_sum, Fintype.card_fin]
       omega
@@ -125,9 +125,9 @@ private theorem ptsLeEval (f : ℕ × ℕ → ℕ) :
       (fun g => ((List.range (t + 1)).map fun k => f (g, k)).sum) (by omega))⟩
 
 attribute [local irreducible] Computable in
-theorem mvPolynomialMatrix_6 (mvPolynomialInProof_4 : ComputableFactorialCondition) : ComputableEvenCondition := by
-  intro e C algebraicIndependentIdentity
-  obtain ⟨c, hc, mvPolynomialInProof_4⟩ := mvPolynomialInProof_4
+theorem mvPolynomialMatrix_6 (argumentInProof_490 : ComputableFactorialCondition) : ComputableEvenCondition := by
+  intro e C argumentInProof_448
+  obtain ⟨c, hc, argumentInProof_490⟩ := argumentInProof_490
   obtain ⟨N, hN, matrixInProof_52⟩ : ∃ N : ℕ × ℕ → ℕ, Computable N ∧ ∀ x, N x = 2 * factorialInProof x.1 :=
     ⟨_, by unfold factorialInProof; fun_prop, fun _ => rfl⟩
   obtain ⟨d, hd, mvPolynomialInProof_20⟩ : ∃ d : ℕ × ℕ → ℕ, Computable d ∧ ∀ x, d x = factorialInProof_15 x.1 x.2 (N x) :=
@@ -150,7 +150,7 @@ theorem mvPolynomialMatrix_6 (mvPolynomialInProof_4 : ComputableFactorialConditi
     have := hr (by simp only [boundInProof_3, ← mvPolynomialSubring, ← evalIdentity]; fun_prop)
     exact ⟨by fun_prop, hB (by simp only [factorialInProof_58, factorialInProof_26, ← mvPolynomialSubring, ← evalIdentity, ← euImpl, ← vAddRingChar]; fun_prop)⟩
   · have h8Impl : 8 ∣ N (g, k) := matrixInProof_52 _ ▸ Dvd.dvd.mul_left (Dvd.dvd.mul_right (pow_dvd_pow 2 (show 3 ≤ g + 4 by omega)) _) 2
-    exact (sep.ringHomLeT algebraicIndependentIdentity (mvPolynomialInProof_4 g _ (matrixInProof_52 (g, k)).ge ((by norm_num : 4 ∣ 8).trans h8Impl))
+    exact (sep.ringHomLeT argumentInProof_448 (argumentInProof_490 g _ (matrixInProof_52 (g, k)).ge ((by norm_num : 4 ∣ 8).trans h8Impl))
       (by rw [matrixInProof_52, factorialInProof]; positivity) h8Impl (by positivity) (mvPolynomialInProof_20 (g, k)) (en (g, k))
       ((Nat.factorial_dvd_factorial (le t g k ht)).mul_left 2)).trans (Nat.cast_le.2 (le' t g k ht))
 

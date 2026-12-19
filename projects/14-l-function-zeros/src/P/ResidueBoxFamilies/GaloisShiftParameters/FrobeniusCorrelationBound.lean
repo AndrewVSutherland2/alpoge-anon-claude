@@ -77,23 +77,23 @@ theorem iicRexp_belowHsupp_le (w : PairMemDomUpperData L) (sc : UltrafilterTends
               MatrixInProof.wt (MatrixInProof.matrixInProof_42 (inlInr_24 L (D.g n) (D.g' n) τ ν τ')) η n 0 naturalInProof_56) * Real.log q +
             D.CutOutInWeightContainsSpecial n * h' * n ^ 2 * (Cc * Real.log n + δ / 2 * Real.log x))
           (x ^ (-(A + 2))))
-    (carrierInProof_34 : ∀ (ν β' : Type) [Fintype ν] [DecidableEq ν] [Fintype β'] [DecidableEq β'] (detEqFromCols : ν → β'),
+    (carrierInProof_34 : ∀ (ν β' : Type) [Fintype ν] [DecidableEq ν] [Fintype β'] [DecidableEq β'] (argumentInProof_458 : ν → β'),
       (Fintype.card ν : ℝ) ≤ x ^ reprInProof → (Fintype.card β' : ℝ) ≤ x ^ reprInProof →
-      (∀ b, ((Finset.univ.filter fun n => detEqFromCols n = b).card : ℝ) ≤ x) →
+      (∀ b, ((Finset.univ.filter fun n => argumentInProof_458 n = b).card : ℝ) ≤ x) →
       ∀ (start num : ν → ℕ) (ψ : ν → (L ≃ₐ[ℚ] L) → ℕ → ℕ),
       (∀ n τ j, ψ n τ j ≤ num n) → (∀ n, (num n : ℝ) ≤ x) →
       (∀ n τ (j : ℕ), β < ((j : ℝ) + 1) * η → ψ n τ j = 0) →
       (∀ n, (start n : ℝ) * η + β ≤ Real.log x) →
-      (∀ n n', n ≠ n' → detEqFromCols n = detEqFromCols n' → ∀ τ, (∃ j, ψ n τ j ≠ 0) → (∃ j, ψ n' τ j ≠ 0) →
+      (∀ n n', n ≠ n' → argumentInProof_458 n = argumentInProof_458 n' → ∀ τ, (∃ j, ψ n τ j ≠ 0) → (∃ j, ψ n' τ j ≠ 0) →
         (start n : ℝ) * η + β < start n' * η ∨ (start n' : ℝ) * η + β < start n * η) →
       ∀ D' : ℝ, ∀ J : ∀ n : ν, w.MulSemiringActionCarrier sc ((fun _ => q) n) fun τ' =>
           MatrixInProof.of_applyInProof (MatrixInProof.matrixInProof_42 (toNatInProof_2 g.K (start n) (ψ n τ'))) h η,
         SubmoduleExpIdentityCondition_2 w J (x ^ reprInProof) D' (x ^ (-A)) →
-        ∑ b, iicRexp (frobeniusWeight L) K₀ (Real.log x) (univFilter_15 L η detEqFromCols start ψ b) ≤
-          D' / (h * x) - Real.log q * ∑ b, rexpInProof (Real.log x) (univFilter_15 L η detEqFromCols start ψ b) +
-            ∑ b, (rexpInProof (Real.log x) (univFilter_15 L η detEqFromCols start ψ b) *
-                eNNRealLeMetric (Real.log x) (univFilter_15 L η detEqFromCols start ψ b) / Fintype.card (L ≃ₐ[ℚ] L) +
-              Real.log x ^ 2 * rexpInProof (Real.log x) (univFilter_15 L η detEqFromCols start ψ b)) +
+        ∑ b, iicRexp (frobeniusWeight L) K₀ (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b) ≤
+          D' / (h * x) - Real.log q * ∑ b, rexpInProof (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b) +
+            ∑ b, (rexpInProof (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b) *
+                eNNRealLeMetric (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b) / Fintype.card (L ≃ₐ[ℚ] L) +
+              Real.log x ^ 2 * rexpInProof (Real.log x) (univFilter_15 L η argumentInProof_458 start ψ b)) +
             IsDomainHenselianLocalRingCondition * ∑ n, (num n : ℝ) ^ 2 * Real.exp (-((start n : ℝ) * η)) +
             Fintype.card β' / Real.sqrt x)
     (hKc : ∀ n : ℕ, 1 ≤ D.CutOutInWeightContainsSpecial n ∧ 2 * D.CutOutInWeightContainsSpecial n ≤ Fintype.card F)

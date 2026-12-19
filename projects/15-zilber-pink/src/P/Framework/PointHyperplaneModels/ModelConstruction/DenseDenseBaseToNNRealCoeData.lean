@@ -51,7 +51,7 @@ private theorem DenseDenseBaseToNNRealCoeData.subgroupEquivEqApp [IsAlgClosed K]
     exact (ht.resolve_left h₁).resolve_left h₂
   have lt {s t : ℝ} (hs : 0 < s) (h : s < t) : s.toNNReal < t.toNNReal :=
     (Real.toNNReal_lt_toNNReal_iff (hs.trans h)).2 h
-  have existsCastSubmatrix : ∀ t ∈ _, (Le (P.P l₀) (Q t) ∧ Le (Q t) ((p : ℝ≥0) • P.P l₀)) ∧ (Q t).IsStarExtremal ∧
+  have argumentInProof_466 : ∀ t ∈ _, (Le (P.P l₀) (Q t) ∧ Le (Q t) ((p : ℝ≥0) • P.P l₀)) ∧ (Q t).IsStarExtremal ∧
       ∃ l ∈ P.Λ, ∃ c : ℝ≥0, Q t = c • P.P l := fun t ht => by
     rcases cases t ht with ⟨-, e⟩ | ⟨-, e⟩ | ⟨h₁, h₂, hΛ, e⟩ <;> rw [e]
     · exact ⟨⟨Le.reflImpl _, u₀⟩, (P.hMem_6 l₀ h₀).placeInProof, l₀, h₀, 1, (PointHyperplaneModel.xIdentity_5 _).symm⟩
@@ -60,19 +60,19 @@ private theorem DenseDenseBaseToNNRealCoeData.subgroupEquivEqApp [IsAlgClosed K]
     · simpa using lt hl h₁
     · simpa [hplImpl _ hl.le] using lt (by linarith) h₂
   refine CompatPerfectRingTheory.subgroupEquivEqApp hM Q (P.hMem_6 l₀ h₀).placeInProof c₀.symm ?_ ?_
-    (fun t h => (existsCastSubmatrix t h).2.1) (fun t h => (existsCastSubmatrix t h).1.1) (fun t h => (existsCastSubmatrix t h).1.2) ?_
+    (fun t h => (argumentInProof_466 t h).2.1) (fun t h => (argumentInProof_466 t h).1.1) (fun t h => (argumentInProof_466 t h).1.2) ?_
     (fun t _ h => by simp [Q, h.le]) (fun t _ h => by simp [Q, h, show ¬ t ≤ l₀ by nlinarith]) ?_ ?_
   · intro t ht
-    obtain ⟨l, hl, c, e⟩ := (existsCastSubmatrix t ht).2.2
+    obtain ⟨l, hl, c, e⟩ := (argumentInProof_466 t ht).2.2
     simpa only [e, PointHyperplaneModel.xIdentity_5] using ((P.base l hl).smul 1 c).symm
   · intro s hs t ht
-    obtain ⟨⟨l, hl, c, e⟩, ⟨l', hl', c', e'⟩⟩ := And.intro (existsCastSubmatrix s hs).2.2 (existsCastSubmatrix t ht).2.2
+    obtain ⟨⟨l, hl, c, e⟩, ⟨l', hl', c', e'⟩⟩ := And.intro (argumentInProof_466 s hs).2.2 (argumentInProof_466 t ht).2.2
     exact e ▸ e' ▸ (P.compat l hl l' hl').smul c c'
   · intro s hs t ht hst
     by_cases h₁ : s ≤ l₀
-    · simpa [Q, h₁] using (existsCastSubmatrix t ht).1.1
+    · simpa [Q, h₁] using (argumentInProof_466 t ht).1.1
     by_cases h₂ : p * (l₀ : ℝ) ≤ t
-    · simpa [Q, h₂, show ¬ t ≤ l₀ by nlinarith] using (existsCastSubmatrix s hs).1.2
+    · simpa [Q, h₂, show ¬ t ≤ l₀ by nlinarith] using (argumentInProof_466 s hs).1.2
     have h₃ : ¬ p * (l₀ : ℝ) ≤ s := fun h => h₂ (h.trans hst)
     simp only [Q, h₁, h₂, h₃, show ¬ t ≤ l₀ by linarith, ↓reduceIte]
     rcases hst.eq_or_lt with rfl | hlt

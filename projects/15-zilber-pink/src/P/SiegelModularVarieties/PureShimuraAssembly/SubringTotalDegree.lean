@@ -112,11 +112,11 @@ theorem subringTotalDegree : DetConditionSubIffCondition := by
     obtain ⟨M, M0, un⟩ := un 1 one_pos
     have g := G.2.2 σ u α β M e d.1.1 i M0 fun a b m => (un a b m).imp fun _ => And.left
     rw [hj] at g
-    obtain ⟨⟨u', -, subalgebraIdentity_2, lieLeNorm⟩, -, -, totalDegreeIffEval⟩ := m0 D (AdelicGaloisAction.linExpSym C) σ x x' u mk
+    obtain ⟨⟨u', -, subalgebraIdentity_2, lieLeNorm⟩, -, -, argumentInProof_518⟩ := m0 D (AdelicGaloisAction.linExpSym C) σ x x' u mk
     refine ⟨β, (h𝒜 β).2 ⟨factorialBoundCut D C σ _ _ u _ _ v α β q mk mk' prodEqZero i d, fun a t b => ?_⟩, ⟨_, _, v, mk', prodEqZero⟩, fun i a => ?_⟩
     · have M3Impl := mul_pos three_pos M0
       obtain ⟨t', m⟩ := (AdelicGaloisAction.linExpSym C).tot (3 * M) _ _ _ u' M3Impl (dvd_mul_right _ _) subalgebraIdentity_2 t b
-      obtain ⟨s, -, s1, s2⟩ := g t' t ((totalDegreeIffEval _ _ _ M3Impl (dvd_mul_right _ _) ((lieLeNorm _ M3Impl _ _).2 m)).1 M (dvd_mul_left _ _))
+      obtain ⟨s, -, s1, s2⟩ := g t' t ((argumentInProof_518 _ _ _ M3Impl (dvd_mul_right _ _) ((lieLeNorm _ M3Impl _ _).2 m)).1 M (dvd_mul_left _ _))
       have := congrArg σ.toRingHom (h a t' (m.elim fun _ m => (C.wf _ _ _ _ m.1).2.1))
       rw [Polynomial.hom_eval₂, map_mul, map_natCast, map_zero, show σ.toRingHom.comp (mvPolynomialInProof_8 (C.θ 3 t')) = mvPolynomialInProof_8 fun i => σ (C.θ 3 t' i) from
         RingHom.ext (aevalIdentity_56 σ.toRingHom _)] at this

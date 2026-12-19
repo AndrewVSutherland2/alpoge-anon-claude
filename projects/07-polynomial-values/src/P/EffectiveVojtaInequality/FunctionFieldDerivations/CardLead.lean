@@ -114,7 +114,7 @@ theorem pderivEqAeval_4 (c : γ → F) (P : MvPolynomial (γ ⊕ σ) ℤ) (l : �
 
 end EvaluationFoldrAppendTheory
 
-section GridEdge
+section Auxiliary
 
 variable {σ : Type} (S : MvPolynomialSmallAevalIsLeftData σ) (ν : Type)
 
@@ -177,7 +177,7 @@ theorem disjSumMvPolynomial_2 [Fintype σ] [DecidableEq σ] [Fintype ν] [Decida
   rcases i with j | s | n
   exacts [h1 j, h2 s, h3 n]
 
-end GridEdge
+end Auxiliary
 
 section Bounds
 

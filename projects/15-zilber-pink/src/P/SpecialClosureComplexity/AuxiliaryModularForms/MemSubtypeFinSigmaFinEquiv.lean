@@ -54,12 +54,12 @@ theorem logHeightLeFinrank_2 {Ξ Y 𝔇} (c : HasDerivAtCondition S D Γ M w Ξ 
   exact ⟨e.pos.2.2.2.1, (Nat.cast_le.2 ((Nat.le_add_right _ _).trans e.pos.2.2.2.2)).trans a,
     (Nat.cast_le.2 (Nat.sub_le _ _)).trans c.2.2.1, c.2.2.2.2.1, c.2.2.2.2.2.1⟩
 
-theorem mulIdentityNatAbs (mvPolynomialLeFinrank : ElimInrAckCondition) (autInProof_2 : IsDomainSubmoduleCondition) (singleIdentity_5 : UniformBoundsSubringCondition S) (compContinuousWithinAt_2 : SubMembershipCondition_3) (memSubtype : SubmoduleSubmoduleSubmoduleCondition_2 S) (tan : UltrafilterDerivationCondition S) : SubringPderivGtCondition S := fun n => by
+theorem mulIdentityNatAbs (argumentInProof_491 : ElimInrAckCondition) (autInProof_2 : IsDomainSubmoduleCondition) (singleIdentity_5 : UniformBoundsSubringCondition S) (compContinuousWithinAt_2 : SubMembershipCondition_3) (memSubtype : SubmoduleSubmoduleSubmoduleCondition_2 S) (tan : UltrafilterDerivationCondition S) : SubringPderivGtCondition S := fun n => by
   obtain ⟨⟨_, memSubtype⟩, _, tan⟩ := And.intro (memSubtype n) (tan n)
-  refine ⟨2 * n, fun D Γ M w Ξ Y s 𝔇 β h totalDegreeIffEval c fixInProof_5 sub d ⟨m, U, x₀, d', sd, natDegreeEqQ, evalEqFderiv⟩ k j => ?_⟩
+  refine ⟨2 * n, fun D Γ M w Ξ Y s 𝔇 β h argumentInProof_518 c fixInProof_5 sub d ⟨m, U, x₀, d', sd, natDegreeEqQ, argumentInProof_463⟩ k j => ?_⟩
   obtain ⟨x, δ, dl, finrankIdentity_2⟩ := singleIdentity_5 D Γ M w Ξ Y s 𝔇 β h c
-  obtain ⟨jt, primrecSucc⟩ := memSubtype D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval c dl finrankIdentity_2
-  obtain ⟨_, mvPolynomialLeFinrank⟩ := mvPolynomialLeFinrank (existsFderivContDiff D)
+  obtain ⟨jt, argumentInProof_497⟩ := memSubtype D Γ M w Ξ Y s 𝔇 β h x δ argumentInProof_518 c dl finrankIdentity_2
+  obtain ⟨_, argumentInProof_491⟩ := argumentInProof_491 (existsFderivContDiff D)
   obtain ⟨-, w1Impl, d1, -, nz⟩ := logHeightLeFinrank_2 c
   obtain ⟨lv, -, y2, mvPolynomialBound_2, -⟩ := c.subMembership
   have isHomogeneousIdentity := fun k r => ((autInProof_2 D M w).2.2.2.2 Γ lv.2.2.2 k r).1
@@ -70,15 +70,15 @@ theorem mulIdentityNatAbs (mvPolynomialLeFinrank : ElimInrAckCondition) (autInPr
     by_cases e : ∃ y ∈ D.submoduleSubmodule (U i) (x₀ i), instMulIdentityCard (aeval x 𝔇) y ≠ 0
     swap
     · exact ⟨0, 0, by rw [Nat.cast_zero]; positivity, fun _ _ _ y a b => absurd ⟨y, a, b⟩ e⟩
-    obtain ⟨J, j1Impl, j2Impl⟩ := tan D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval c dl finrankIdentity_2 _ _ (natDegreeEqQ i).1 e
+    obtain ⟨J, j1Impl, j2Impl⟩ := tan D Γ M w Ξ Y s 𝔇 β h x δ argumentInProof_518 c dl finrankIdentity_2 _ _ (natDegreeEqQ i).1 e
     obtain ⟨𝔭, hp⟩ : ∃ 𝔭 : Ideal (subringPadicAlgCl D M w), ∀ r, r ∈ 𝔭 ↔ ∀ y ∈ D.submoduleSubmodule (U i) (x₀ i), instMulIdentityCard r y = 0 :=
       ⟨⨅ y : D.submoduleSubmodule (U i) (x₀ i), RingHom.ker (mvPolynomialGerm ⟨y.1, y.2.1⟩ 1), fun r => Ideal.mem_iInf.trans
         ⟨fun a y b => (difPosCastEq b.1 r).trans (a ⟨y, b⟩), fun a y => (difPosCastEq y.2.1 r).symm.trans (a y y.2)⟩⟩
-    obtain ⟨Λ, hΛ⟩ := mvPolynomialLeFinrank _ _ x δ 𝔇 _ finrankIdentity_2 𝔭 J (fun k => d' i * (w * k + 1) ^ D.minpolyIdentity (U i) (x₀ i)) (fun a b l => by dsimp only; gcongr)
+    obtain ⟨Λ, hΛ⟩ := argumentInProof_491 _ _ x δ 𝔇 _ finrankIdentity_2 𝔭 J (fun k => d' i * (w * k + 1) ^ D.minpolyIdentity (U i) (x₀ i)) (fun a b l => by dsimp only; gcongr)
       (fun k g a b c l => (hp _).2 (j2Impl k g a (fun y u => ⟨(hp _).1 b y u, fun l v => (hp _).1 (c l v) y u⟩) l))
       (fun k f a => ((natDegreeEqQ i).2.2 (w * k) (fun l => instMulIdentityCard (f l)) fun l => (isHomogeneousIdentity _ _ (a l)).1).imp fun a b => ⟨b.1, (hp _).2 fun y u => by
         simpa only [difPosCastEq u.1, map_sum, map_smul, smul_eq_mul] using b.2 y u⟩) k j
-    refine ⟨_, Λ, ?_, fun r a b y u v => (primrecSucc r ⟨y, u.1⟩ j).1 ((((evalEqPow _).choose_spec _ _ x δ 𝔇 _ finrankIdentity_2).2.2.2 _ _ _ jt _ k j r a).2
+    refine ⟨_, Λ, ?_, fun r a b y u v => (argumentInProof_497 r ⟨y, u.1⟩ j).1 ((((evalEqPow _).choose_spec _ _ x δ 𝔇 _ finrankIdentity_2).2.2.2 _ _ _ jt _ k j r a).2
       (difPosCastEq u.1 _ ▸ v) fun l e => (difPosCastEq u.1 _).symm.trans ((hp _).1 (hΛ r a b l e) y u))⟩
     generalize 𝔇.totalDegree - 1 = e at d1
     have mvPolynomialInProof : (0 : ℝ) ≤ k := k.cast_nonneg
@@ -95,9 +95,9 @@ theorem mulIdentityNatAbs (mvPolynomialLeFinrank : ElimInrAckCondition) (autInPr
   · rw [Nat.cast_sum]
     refine (Finset.sum_le_sum fun i _ => l1 i).trans ?_
     rw [← Finset.sum_mul, ← Nat.cast_sum, mul_pow, ← mul_assoc, pow_mul]
-    have := (finrankDivLeSelfLe D).trans totalDegreeIffEval
+    have := (finrankDivLeSelfLe D).trans argumentInProof_518
     gcongr
-  obtain ⟨i, γ, g, y, u, rfl⟩ := evalEqFderiv b hb
+  obtain ⟨i, γ, g, y, u, rfl⟩ := argumentInProof_463 b hb
   refine ((compContinuousWithinAt_2 D).2.2 Γ lv.2.2.2 _ _ (isHomogeneousIdentity _ _ a).1 γ g y u.1 j).2 (l2Impl i r a (funext fun t => ?_) y u fun e => nz _ (sub hb) ?_)
   · exact (finSigmaFinEquiv.symm.surjective.forall (p := fun u => Λ u.1 r u.2 = 0)).2 (congrFun z) ⟨i, t⟩
   · rw [← algebraMapIdentity_50 dl ⟨_, mvPolynomialBound_2 (sub hb)⟩, ← difPosCastEq, (isHomogeneousIdentity _ _ (spanIffMvPolynomial finrankIdentity_2 finrankIdentity_2.ddImpl.1)).1.2 γ g y u.1, e, mul_zero]
@@ -111,19 +111,19 @@ theorem cardFiniteDimensional : SubmoduleSubMembershipCondition_4 S := fun _ isD
   obtain ⟨c, hc⟩ := mNePolynomial ((2 * (2 * .X + 2 * .X ^ c₁ + n ^ 2 * .X) ^ C₂ + 2 + (.X + 1) * .X) + .X * (.X * (2 * .X ^ c₄)) ^ n * .X ^ c₃ +
     .X * ((n + 1) * (.X ^ c₁ * .X ^ n ^ 2)))
   simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, map_one, Polynomial.aeval_X] at hc
-  refine ⟨c, fun D Γ M w Ξ Y s 𝔇 β h totalDegreeIffEval ch fixInProof_5 sub finiteSet_5 d Z R m k₀ hp differentiableOnIdentity lt => ?_⟩
+  refine ⟨c, fun D Γ M w Ξ Y s 𝔇 β h argumentInProof_518 ch fixInProof_5 sub finiteSet_5 d Z R m k₀ hp differentiableOnIdentity lt => ?_⟩
   obtain ⟨x, δ, dl, finrankIdentity_2⟩ := singleIdentity_5 D Γ M w Ξ Y s 𝔇 β h ch
-  obtain ⟨jt, primrecSucc⟩ := memSubtype D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
-  obtain ⟨Δ, hMultiEqMatrix, cl⟩ := argumentInProof_154 D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
-  obtain ⟨q, q0, span⟩ := span D Γ M w Ξ Y s 𝔇 β h x δ totalDegreeIffEval ch dl finrankIdentity_2
-  replace abs := abs D Γ M w Ξ Y s 𝔇 β h totalDegreeIffEval ch fixInProof_5 sub d differentiableOnIdentity
+  obtain ⟨jt, argumentInProof_497⟩ := memSubtype D Γ M w Ξ Y s 𝔇 β h x δ argumentInProof_518 ch dl finrankIdentity_2
+  obtain ⟨Δ, hMultiEqMatrix, cl⟩ := argumentInProof_154 D Γ M w Ξ Y s 𝔇 β h x δ argumentInProof_518 ch dl finrankIdentity_2
+  obtain ⟨q, q0, span⟩ := span D Γ M w Ξ Y s 𝔇 β h x δ argumentInProof_518 ch dl finrankIdentity_2
+  replace abs := abs D Γ M w Ξ Y s 𝔇 β h argumentInProof_518 ch fixInProof_5 sub d differentiableOnIdentity
   obtain ⟨argumentInProof_399, w1Impl, d1, hz, nz⟩ := logHeightLeFinrank_2 ch
   obtain ⟨lv, valueEqZero_22, y2, mvPolynomialBound_2, al⟩ := ch.subMembership
   obtain ⟨x', δ', hSymbol_58, hSingleIdentityEmb⟩ := singleIdentity_5 D _ M w Ξ Y s 𝔇 β h ⟨ch.emb, ch.analyticAtLeTrans, ⟨lv.1, lv.2.1, lv.2.2.1.trans lv.2.2.2, le_rfl⟩, valueEqZero_22, y2, mvPolynomialBound_2, al⟩
   obtain rfl : x = x' := funext fun i => Subtype.ext ((dl i).1.trans (hSymbol_58 i).1.symm)
   generalize 𝔇.totalDegree - 1 = e at d1 finrankIdentity_2
   have isHomogeneousIdentity := fun k r => ((autInProof_2 D M w).2.2.2.2 Γ lv.2.2.2 k r).1
-  have en := (finrankDivLeSelfLe D).trans totalDegreeIffEval
+  have en := (finrankDivLeSelfLe D).trans argumentInProof_518
   have y0Impl : 0 ≤ Y := by linarith
   have y1Impl : 1 ≤ Y := by linarith
   have M1Impl : (1 : ℝ) ≤ M := Nat.one_le_cast.2 lv.1
@@ -183,16 +183,16 @@ theorem cardFiniteDimensional : SubmoduleSubMembershipCondition_4 S := fun _ isD
   obtain ⟨E, hE⟩ : ∃ E : Finset (MatrixMvPolynomialCondition D.n ℝ) → Submodule ℂ (subringPadicAlgCl D M w), ∀ T r, r ∈ E T ↔ ∀ b : D.X, b.1 ∈ T → r ∈ submoduleMvPowerSeries b (w * k) :=
     ⟨fun T => ⨅ (b : D.X) (_ : b.1 ∈ T), (submoduleMvPowerSeries b (w * k)).restrictScalars ℂ, fun T r => by simp [Submodule.mem_iInf]⟩
   obtain ⟨F, f1, f2, f3Impl⟩ := singleIdentity_6 k (m * k) (m + 1) ρ Λ (fun i => E (𝒯.equivFin.symm i)) m.succ_pos
-    (span k (hk ▸ (hj ▸ dvd_mul_right q _).mul_left _)) (fun r a z b u => (primrecSucc r b _).2 (hΛ r a z _ (Finset.mem_subtype.1 u))) fun i => by
+    (span k (hk ▸ (hj ▸ dvd_mul_right q _).mul_left _)) (fun r a z b u => (argumentInProof_497 r b _).2 (hΛ r a z _ (Finset.mem_subtype.1 u))) fun i => by
       obtain ⟨-, hyInProof_2, a1, a2, a3⟩ := (degreeEqSum_2 _).1 (𝒯.equivFin.symm i).2
-      obtain ⟨f, p1, p2⟩ := signIdentityMatrix D Γ M Z hyInProof_2 totalDegreeIffEval lv a2 j₀ (w * k) (le_trans (by
+      obtain ⟨f, p1, p2⟩ := signIdentityMatrix D Γ M Z hyInProof_2 argumentInProof_518 lv a2 j₀ (w * k) (le_trans (by
         rw [hk, mul_comm 2, mul_assoc]; exact Nat.mul_le_mul_left _ (by omega)) (Nat.le_mul_of_pos_left k argumentInProof_399))
       choose r r1 r2 using fun i => mk lv (p1 i)
       have li : LinearIndependent ℂ ((E (𝒯.equivFin.symm i)).mkQ ∘ r) := Fintype.linearIndependent_iff.2 fun a z =>
         congrFun (p2 a fun b hb => by
           obtain ⟨γ, g, b, u, v, rfl⟩ := a3 b hb
           have m := sum_mem fun i (_ : i ∈ Finset.univ) => (submoduleInProof_9 M w Γ k).smul_mem (a i) (r1 i)
-          refine valuationIdentityIdentity_25 (fun y u => ?_) (((compContinuousWithinAt_2 D).2.2 Γ lv.2.2.2 _ _ (isHomogeneousIdentity _ _ m).1 γ g b v _).2 ((primrecSucc _ ⟨b, v⟩ _).1
+          refine valuationIdentityIdentity_25 (fun y u => ?_) (((compContinuousWithinAt_2 D).2.2 Γ lv.2.2.2 _ _ (isHomogeneousIdentity _ _ m).1 γ g b v _).2 ((argumentInProof_497 _ ⟨b, v⟩ _).1
             ((hE _ _).1 ((Submodule.Quotient.mk_eq_zero _).1 (.trans ?_ z)) _ u)))
           · simp only [difPosCastEq u, map_sum, map_smul, smul_eq_mul, r2]
           · exact (map_sum (Submodule.mkQ _) _ _).trans (Finset.sum_congr rfl fun _ _ => map_smul _ _ _))
@@ -200,7 +200,7 @@ theorem cardFiniteDimensional : SubmoduleSubMembershipCondition_4 S := fun _ isD
       refine ⟨r ∘ Fin.castLE le, fun i => r1 _, fun a z => funext (Fintype.linearIndependent_iff.1
         (li.comp _ (Fin.castLE_injective le)) a (.trans ?_ ((Submodule.Quotient.mk_eq_zero _).2 z)))⟩
       exact ((map_sum (Submodule.mkQ _) _ _).trans (Finset.sum_congr rfl fun _ _ => map_smul _ _ _)).symm
-  refine ⟨k, by omega, instMulIdentityCard F, (isHomogeneousIdentity _ _ f1.1).1, fun b a => (primrecSucc F ⟨b, mvPolynomialBound_2 (sub a)⟩ _).1 (f2 _ (Finset.mem_subtype.2 a)),
+  refine ⟨k, by omega, instMulIdentityCard F, (isHomogeneousIdentity _ _ f1.1).1, fun b a => (argumentInProof_497 F ⟨b, mvPolynomialBound_2 (sub a)⟩ _).1 (f2 _ (Finset.mem_subtype.2 a)),
     fun hyInProof_2 a1 a2 a3 => ?_, fun j T a1 a2 => ?_, fun ⟨y, u, v⟩ => ?_⟩
   · by_contra! o
     have bkImpl : ∀ γ ∈ Γ, ∀ a, arithmeticAction γ a ∈ D.X → a ∈ D.X := fun γ g a u => pNeNatDegree_2 (lv.2.2.2 g) u
@@ -209,23 +209,23 @@ theorem cardFiniteDimensional : SubmoduleSubMembershipCondition_4 S := fun _ isD
     · obtain ⟨γ, g, a, u, rfl⟩ := a1 hb
       exact ⟨γ, g, a, Finset.mem_filter.2 ⟨u, γ, g, hb⟩, bkImpl γ g a (a3 _ hb).1, rfl⟩
     · obtain ⟨γ, g, u⟩ := (Finset.mem_filter.1 hb).2
-      exact (primrecSucc F b _).2 (((compContinuousWithinAt_2 D).2.2 Γ lv.2.2.2 _ _ (isHomogeneousIdentity _ _ f1.1).1 γ g b b.2 _).1 (o _ u))
+      exact (argumentInProof_497 F b _).2 (((compContinuousWithinAt_2 D).2.2 Γ lv.2.2.2 _ _ (isHomogeneousIdentity _ _ f1.1).1 γ g b b.2 _).1 (o _ u))
   · obtain ⟨G, g1, g2, continuousLinearMapInProof, subgroupInProof_2, decayLog⟩ := elimEqMonomial _ _ _ (T.subtype (· ∈ D.X)) N P _ k F j jt ((Finset.card_subtype _ _).trans_le
       ((Finset.card_filter_le _ _).trans (Finset.card_le_card a1))) op.pos.1 P0 f1 fun b a =>
-        ⟨hCover b (a1 (Finset.mem_subtype.1 a)), mt (primrecSucc F b j).1 (a2 _ (Finset.mem_subtype.1 a))⟩
+        ⟨hCover b (a1 (Finset.mem_subtype.1 a)), mt (argumentInProof_497 F b j).1 (a2 _ (Finset.mem_subtype.1 a))⟩
     have mvPolynomialInProof : (0 : ℝ) ≤ k := k.cast_nonneg
     have j0Impl : (0 : ℝ) ≤ j := j.cast_nonneg
     refine ⟨_, instMulIdentityCard G, by push_cast; nlinarith, (isHomogeneousIdentity _ _ g1).1, ((isDomainInProof_2 (existsFderivContDiff D)).choose_spec _ _ x δ 𝔇 e finrankIdentity_2).1 _ _ G g2 (fun τ χ a =>
       (continuousLinearMapInProof τ χ a).trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ?_) (by positivity))) _ _ _ _ fun y u =>
       ⟨mvPolynomialGerm ⟨y, u⟩ 1, (difPosCastEq u G).symm, castInProof_7 dl _⟩, fun b a => difPosCastEq (mvPolynomialBound_2 (a1 a)) G ▸ subgroupInProof_2 _ (Finset.mem_subtype.2 a),
-      fun y u i o => (primrecSucc G ⟨y, u⟩ i).1 (decayLog _ i ((primrecSucc F ⟨y, u⟩ _).2 o))⟩
+      fun y u i o => (argumentInProof_497 G ⟨y, u⟩ i).1 (decayLog _ i ((argumentInProof_497 F ⟨y, u⟩ _).2 o))⟩
     rw [show ((k : ℝ) + (m * k : ℕ)) * (P + (e + 1) * Y) / (m + 1 : ℕ) = k * (P + (e + 1) * Y) by push_cast; field_simp; ring]
     have idealInProof_2 : (t : ℝ) ≤ k := Nat.cast_le.2 (by omega)
     nlinarith [mul_le_mul_of_nonneg_left b1Impl (add_nonneg mvPolynomialInProof j0Impl), mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right d1 y0Impl) mvPolynomialInProof,
       mul_nonneg j0Impl P0, mul_nonneg j0Impl (mul_nonneg y0Impl y0Impl), mul_nonneg j0Impl y0Impl]
   obtain ⟨j, a1, Ψ, a2, a3, a4Impl⟩ := (memSubtype_2 (existsFderivContDiff D)).choose_spec _ _ x δ 𝔇 e finrankIdentity_2 _ _ _
     ((Ξ.filter (SubgroupZModCondition.ValuationLamCondition D (instMulIdentityCard F) · k)).subtype (· ∈ D.X)) _ k F f1.1 jt cl.1 (by omega) (fun z => v (by rw [difPosCastEq u, z, map_zero]))
-    fun b a => (Finset.mem_filter.1 (Finset.mem_subtype.1 a)).imp (hCover b) (primrecSucc F b k).2
+    fun b a => (Finset.mem_filter.1 (Finset.mem_subtype.1 a)).imp (hCover b) (argumentInProof_497 F b k).2
   obtain ⟨g1, g2⟩ := ((autInProof_2 D M w).2.2.2.2 _ le_rfl j _).1 (spanIffMvPolynomial hSingleIdentityEmb a3)
   refine ⟨w * j, _, ?_, g1, by_contra fun z => a2 (pEqZero finrankIdentity_2 (Subtype.ext (g2.trans (funext fun p => ?_)) |>.trans (map_zero _).symm)),
     fun b a o => (difPosCastEq (mvPolynomialBound_2 a) _).trans (a4Impl _ (Finset.mem_subtype.2 (Finset.mem_filter.2 ⟨a, o⟩)))⟩

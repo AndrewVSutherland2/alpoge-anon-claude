@@ -19,10 +19,10 @@ theorem uniformPrimeVanishing_of_lifting_inputs : RationalAbc.UniformCriterionBu
     (arithmeticCondition_19 maxUnfold (arithmeticCondition_10 @lifts))
 
 theorem abcStatementAbcInequality
-    (idealMembership : ∀ B, RationalAbc.UniformCriterionBudget IntegerPrimeVanishingCriterion B → ∀ j, 2 ≤ j → RationalAbc.LogRadicalBoundAbove j (RationalAbc.logRadicalCutoff B j))
+    (argumentInProof_477 : ∀ B, RationalAbc.UniformCriterionBudget IntegerPrimeVanishingCriterion B → ∀ j, 2 ≤ j → RationalAbc.LogRadicalBoundAbove j (RationalAbc.logRadicalCutoff B j))
     (size : RationalAbc.SizeDepthCondition) (nat : RationalAbc.NaturalInequalityAtOfLogRadicalBound) (h : RationalAbc.AbcStatementTowerCondition_3) :
     AbcStatement.AbcInequality ∧ AbcStatement.LogarithmicRadicalBound :=
-  have above := idealMembership _ (uniformPrimeVanishing_of_lifting_inputs @subfieldIff @lifts)
+  have above := argumentInProof_477 _ (uniformPrimeVanishing_of_lifting_inputs @subfieldIff @lifts)
   ⟨abcStatementNaturalInequalityAt above (sizeHeight size depthSuccLeSucc) nat, fun a b c ha hb hab e hc hl => by
     simpa using towerIdealMembership above (sizeHeight size depthSuccLeSucc) h a b c ha hb hab e hc (by simpa using hl)⟩
 

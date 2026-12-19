@@ -29,7 +29,7 @@ theorem haEtaleCoordinates : ArithmeticValuationCondition_15 := by
       simp [h0] at hD
     set u := x / X.D x with hu
     have hu0 : u ≠ 0 := div_ne_zero hx0 hDx
-    have isOpenMemTarget := hE Ω F b.1 m (x / algebraMap Ω F c₀) c₀ A (fun e => (h.algebraicIndependentIdentity e).1) hξ h.size.2.1.le h.le
+    have argumentInProof_479 := hE Ω F b.1 m (x / algebraMap Ω F c₀) c₀ A (fun e => (h.algebraicIndependentIdentity e).1) hξ h.size.2.1.le h.le
       (fun f hf => by
         obtain ⟨e, he, f', hf', f'', hf'', rfl⟩ := h.split f hf
         refine ⟨e, he, f', hf', f'', hf'', ?_⟩
@@ -45,8 +45,8 @@ theorem haEtaleCoordinates : ArithmeticValuationCondition_15 := by
         have := h.aevalEqPolynomial f
         rwa [Derivation.smul_apply, smul_eq_mul, hu, div_mul_eq_mul_div])
       (hm.gaussSum L Ω F t ht X b m _ h.algebraicIndependentIdentity) _
-      (mulMemSums (fun f hf => isOpenMemTarget (mul_comm f _ ▸ (h.form a ha f hf.1 hf.2).1))
-        (fun f hf => isOpenMemTarget (mul_comm f _ ▸ (h.form a' ha' f hf.1 hf.2).1)) hs.1) hvImpl
+      (mulMemSums (fun f hf => argumentInProof_479 (mul_comm f _ ▸ (h.form a ha f hf.1 hf.2).1))
+        (fun f hf => argumentInProof_479 (mul_comm f _ ▸ (h.form a' ha' f hf.1 hf.2).1)) hs.1) hvImpl
     have e : u ^ a * u ^ a' * u ^ i * idealIdentity X.D i s = algebraMap Ω F c * (y * u ^ (a + a' + i)) := by
       rw [hgm, Algebra.smul_def, zpow_add₀ hu0, zpow_add₀ hu0, zpow_natCast]
       ring

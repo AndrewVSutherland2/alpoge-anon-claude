@@ -62,7 +62,7 @@ theorem powIdentity_159 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds 
     O.valuation (evalInProof D h) ≤ O.valuation (evalInProof D v * ∏ j, h j) ∨
       ∃ (i₀ : σ) (y : σ → K), IsTranscendenceBasisValuation k O y i₀ ∧ y i₀ = h i₀ ∧ ∀ j ≠ i₀, ∃ p ≤ N, ∃ q ≤ N, y j = h j ^ p / h i₀ ^ q := by
   obtain ⟨-, E, submoduleZMod, e, mvPolynomialIff⟩ := ValuationLeOneIffPowLePowLeftTheory.evalEqPow vEqZero aevalEqPolynomial f d u
-  obtain ⟨⟨-, o⟩, -, -, -, logLeNatAbs, -⟩ := uniformBounds k K f.fg σ O v i d
+  obtain ⟨⟨-, o⟩, -, -, -, argumentInProof_481, -⟩ := uniformBounds k K f.fg σ O v i d
   choose a ε e1 e2 using fun j => ValuationLeOneIffPowLePowLeftTheory.valuationEqPow_2 u N (h j) (hh j).2 ((O.valuation_le_one_iff _).2 (hh j).1)
   have p0 : 0 < O.valuation (v i) := zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 u.1)
   have evalElim : ∀ j, O.valuation (h j) = O.valuation (v i) ^ a j := fun j => by rw [e2 j, map_mul, map_pow, e1, mul_one]
@@ -121,7 +121,7 @@ theorem powIdentity_159 (vEqZero : MatrixIsHomogeneousCondition) (uniformBounds 
       (fun P j m r => by_contra fun t => factorialBound ?_) P t fun j m e => q (e ▸ m)
     have l : O.valuation (aeval y P) ≤ O.valuation (v i) := u.2.2 _ (lt_of_le_of_ne ((O.valuation_le_one_iff _).2
       (eval₂_mem (fun _ _ => o _) derivationGtGt)) t)
-    have := (logLeNatAbs E submoduleZMod (Function.update y j (aeval y P))).1
+    have := (argumentInProof_481 E submoduleZMod (Function.update y j (aeval y P))).1
     rw [evalEqAeval_5, map_mul, map_mul, r, one_mul, Finset.prod_eq_mul i₀ j (Ne.symm m) (fun c _ q => by
       rw [Function.update_of_ne q.2, valuationLePow_5 c q.1]) (by simp) (by simp), Function.update_of_ne (Ne.symm m), Function.update_self, y0Impl] at this
     exact le_of_mul_le_mul_right (this.trans (mul_le_mul_right l _)) p0
@@ -145,7 +145,7 @@ theorem valuationBound_36 (vEqZero : MatrixIsHomogeneousCondition) (uniformBound
   have subalgebraInProof_4 : ∀ j ≠ i, E i (u j) = 0 := fun j n => by simpa [n, n.symm] using submoduleZMod.dual i j
   have sp : ∀ a ∈ O, ∃ b ∈ O, δ a - δ π * b ∈ O := fun y m => ⟨E i y, mvPolynomialIff _ (E1Impl ▸ one_mem O) (fun j n => subalgebraInProof_4 j n ▸ zero_mem O) y m,
     mvPolynomialIff (δ - δ π • E i) (by simp [E1Impl, O.zero_mem]) (fun j n => by simpa [subalgebraInProof_4 j n] using injectiveIdentity j n) y m⟩
-  have logLeNatAbs : ∀ (w : K) (e : ℕ), w ≠ 0 → δ (w * π ^ e) / (w * π ^ e) = δ w / w + e * (δ π / π) := fun w e argumentInProof_399 => by
+  have argumentInProof_481 : ∀ (w : K) (e : ℕ), w ≠ 0 → δ (w * π ^ e) / (w * π ^ e) = δ w / w + e * (δ π / π) := fun w e argumentInProof_399 => by
     have := un.1
     rcases e with _ | e
     · simp
@@ -171,7 +171,7 @@ theorem valuationBound_36 (vEqZero : MatrixIsHomogeneousCondition) (uniformBound
   have valuationSubringInProof_12 : δ π / π ∈ O := by
     have := un.1
     have t0 := (rangeIdentity_18 t).1
-    rw [logLeNatAbs w e argumentInProof_399] at hb
+    rw [argumentInProof_481 w e argumentInProof_399] at hb
     convert mul_mem (sub_mem hb (mul_mem q wi)) (rangeIdentity_18 t).2.2 using 1
     rw [eq_mul_inv_iff_mul_eq₀ t0]
     field_simp
@@ -179,7 +179,7 @@ theorem valuationBound_36 (vEqZero : MatrixIsHomogeneousCondition) (uniformBound
   have hKSubsetO := mvPolynomialIff δ (by simpa [un.1] using mul_mem valuationSubringInProof_12 ((O.valuation_le_one_iff _).1 un.2.1.le)) injectiveIdentity
   have l : ∀ c ∈ O, c ≠ 0 → δ c / c ∈ O := fun c m c0 => by
     obtain ⟨e, w, w1Impl, rfl⟩ := fac c m c0
-    rw [logLeNatAbs w e (rangeIdentity_18 w1Impl).1, div_eq_mul_inv]
+    rw [argumentInProof_481 w e (rangeIdentity_18 w1Impl).1, div_eq_mul_inv]
     exact add_mem (mul_mem (hKSubsetO w (rangeIdentity_18 w1Impl).2.1) (rangeIdentity_18 w1Impl).2.2) (mul_mem (natCast_mem O e) valuationSubringInProof_12)
   by_cases c0 : c = 0
   · simp [c0]

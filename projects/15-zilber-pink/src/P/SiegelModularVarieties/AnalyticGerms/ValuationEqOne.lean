@@ -77,7 +77,7 @@ theorem ackBound {b : ℕ} (δ e : ℕ) (B : IsLarge b) (h : n ≤ b) : ∃ x, n
 
 theorem valuationEqOne_22 (casesOnInProof_4 : SiegelOptimalBounds.SubmoduleSubmoduleExtCondition) (padicIntDistinct : ModularOptimalSubvarieties.SubmoduleCardCondition_6) : MvPowerSeriesOrderCondition := by
   classical
-  rintro D κ _ θ M b a m q y T g ι G S₀ S₁ B hn mapsToIdentity elimMono aG hz ⟨J, _, _, L, K, ζ, c1, c2, c3Impl, ofNatCond, ofNatCond_2, dvdRflAlg⟩ δ e _ he ⟨𝒢, submonoidInProof, rfl⟩ Y S v hT hS hc
+  rintro D κ _ θ M b a m q y T g ι G S₀ S₁ B hn argumentInProof_484 elimMono aG hz ⟨J, _, _, L, K, ζ, c1, c2, c3Impl, ofNatCond, ofNatCond_2, dvdRflAlg⟩ δ e _ he ⟨𝒢, submonoidInProof, rfl⟩ Y S v hT hS hc
   have al := MaxSynthPendingDepthDifferentiableTheory.A.subsetAppendLeftSubsetAppendRight
   obtain ⟨F, f1, f2⟩ := SiegelOptimalBounds.C.mvPolynomialEqZero_16 𝒢
   obtain ⟨k, k1Impl, k2Impl⟩ := mvPolynomialIffMatrix D S₀ S₁
@@ -94,7 +94,7 @@ theorem valuationEqOne_22 (casesOnInProof_4 : SiegelOptimalBounds.SubmoduleSubmo
     have : ∀ P : F, eval (θ (y z)) P.1 = 0 ↔ eval (fun i => g z (ι i)) P.1 = 0 := fun P => by
       rw [show θ (y z) = _ from funext u, SiegelOptimalBounds.C.mvPolynomialIdentity_2 (k4 P), mul_eq_zero, or_iff_right (pow_ne_zero _ s0)]
     exact ⟨fun w => f2 _ fun P => (this P).2 (w P), fun w P => (this P).1 (w _ (f1 P.2))⟩
-  have mvPolynomialIff := fun z h => k2Impl _ (mapsToIdentity.2.1 (constantCoeffEqAdd h)) _ (hz z h).2.1
+  have mvPolynomialIff := fun z h => k2Impl _ (argumentInProof_484.2.1 (constantCoeffEqAdd h)) _ (hz z h).2.1
   choose! tt ht using fun p hp => show ∃ t, y (ζ t) = p from let ⟨_, u, w⟩ := (hS p hp).2.1; let ⟨t, o⟩ := ofNatCond_2.ge u; ⟨t, (congrArg y o).trans w⟩
   obtain ⟨_, a1, _, a2, d, η, h1, h2, h3, h4, h5, h6Impl, h7⟩ := SiegelOptimalBounds.C.countImpl (φ := fun (P : F) z => eval (fun i => g z (ι i)) P.1)
     (cf := fun l p z => eval (fun r : Fin D.n × Fin q => G z r.1 r.2) (k l p)) SiegelOptimalBounds.C.unfoldENNRealTendstoHcont al padicIntDistinct K c3Impl ofNatCond
@@ -119,11 +119,11 @@ theorem valuationEqOne_22 (casesOnInProof_4 : SiegelOptimalBounds.SubmoduleSubmo
   rw [← h3] at h5
   have b0Impl : η 0 ∈ submoduleInProof_39 a := h3 ▸ powBoundCastInjective _
   have b1Impl : AnalyticAt ℂ (fun s => D.co D.y₀ (y (η s))) 0 :=
-    AnalyticAt.comp (g := fun z => D.co D.y₀ (y z)) (f := η) (mapsToIdentity.2.2.1 _ (constantCoeffEqAdd b0Impl)) h2
+    AnalyticAt.comp (g := fun z => D.co D.y₀ (y z)) (f := η) (argumentInProof_484.2.2.1 _ (constantCoeffEqAdd b0Impl)) h2
   obtain ⟨ρ, r1, r2⟩ := existsBall (b1Impl.eventually_analyticAt.and (h1.eventually_analyticAt.and ((h2.continuousAt.eventually
     ((op.eventually_mem b0Impl).and (eventually_nhdsWithin_iff.1 (hz _ b0Impl).2.2))).and
       (h6Impl.and (eventually_all.2 fun e => eventually_all.2 (hH e))))))
-  have gMemIdeal := fun t ht => mapsToIdentity.2.1 (constantCoeffEqAdd (r1 t ht).2.2.1.1)
+  have gMemIdeal := fun t ht => argumentInProof_484.2.1 (constantCoeffEqAdd (r1 t ht).2.2.1.1)
   refine ⟨p, hp, p', hp', fun t => y (η (ρ * t)), fun t => algebraMapLeMul (d (ρ * t)), ⟨differentiableAtGtTop fun t ht => (r1 t ht).1, gMemIdeal,
     by_contra fun o => h5 (r2 (fun s => η s = η 0) fun t ht => by_contra fun w =>
       o ⟨t, ht, by simpa only [mul_zero] using (r1 t ht).2.2.1.2 w⟩)⟩, differentiableAtGtTop (f := d) fun t ht => (r1 t ht).2.1, ?_, ?_,

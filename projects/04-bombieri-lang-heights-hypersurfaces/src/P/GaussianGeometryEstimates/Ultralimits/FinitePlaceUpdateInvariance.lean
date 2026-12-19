@@ -67,13 +67,13 @@ theorem finGt_3 (hn : 0 < R.n) (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProo
     fun P ⟨stepBoundInProof_2, subInProof⟩ => ?_
   have hP := UltrafilterFilterAtTopUniformOnData.finInProof_4 subInProof
   have size := completionIdentity.addGtLog hZImpl hNeInProof subInProof
-  obtain ⟨x, y, hy, e, -, -, isOpenMemTarget⟩ := S.distInlCondition hn F hZImpl hNeInProof pos inj hw (castNatSeq P) 1 hP.2.1 (UltrafilterFilterAtTopUniformOnData.cGt 1)
+  obtain ⟨x, y, hy, e, -, -, argumentInProof_479⟩ := S.distInlCondition hn F hZImpl hNeInProof pos inj hw (castNatSeq P) 1 hP.2.1 (UltrafilterFilterAtTopUniformOnData.cGt 1)
     (.of_forall fun i => ⟨one_ne_zero, isCoprime_one_right, fun v =>
       ((mul_one (N v)).trans_lt ((neg v).trans_le (Int.natCast_nonneg (P i)))).ne'⟩) ⟨_, by rwa [one_smul]⟩
-  rw [one_smul] at isOpenMemTarget
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
+  rw [one_smul] at argumentInProof_479
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
   have hk' : (0 : ℝ) < k := by exact_mod_cast pos
-  refine S.valuationLePow_3.powBoundInProof_276 hP (S.valuationLePow_3.sqEqSqDistNonnegEq evalEqZero_3 (evalEqZero_3.famUpdate hNeInProof ⟨_, size⟩) w) ?_ distLeMul_2 isOpenMemTarget
+  refine S.valuationLePow_3.powBoundInProof_276 hP (S.valuationLePow_3.sqEqSqDistNonnegEq argumentInProof_464 (argumentInProof_464.famUpdate hNeInProof ⟨_, size⟩) w) ?_ distLeMul_2 argumentInProof_479
     (le_add_of_nonneg_right (Real.sqrt_nonneg _)) (S.shortLipschitzWithLe a _) ?_
   · rw [MetricSpaceZeroMulActionCombClass.valuationIdentity_3, NNReal.coe_inv, NNReal.coe_natCast, inv_mul_le_iff₀ hk']
     exact upper
@@ -90,9 +90,9 @@ theorem finGt (hn : 0 < R.n) (hZImpl : R.LocMeasureCondition_2 Z z) (hNeInProof 
   refine (rangeBiUnion.depGt UltrafilterFilterAtTopUniformOnData.filterConditionGtFilter).mono fun P ⟨h, subInProof⟩ => ?_
   have hP := UltrafilterFilterAtTopUniformOnData.finInProof_4 subInProof
   have size := completionIdentity.addGtLog hZImpl hNeInProof subInProof
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
-  refine S.valuationLePow_3.updateCondition_3 hP evalEqZero_3 hNeInProof ⟨_, size⟩ dense fun w hw => ?_
-  refine S.valuationLePow_3.distLeAntisymmEq hP (S.valuationLePow_3.sqEqSqDistNonnegEq evalEqZero_3 (evalEqZero_3.famUpdate hNeInProof ⟨_, size⟩) w)
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
+  refine S.valuationLePow_3.updateCondition_3 hP argumentInProof_464 hNeInProof ⟨_, size⟩ dense fun w hw => ?_
+  refine S.valuationLePow_3.distLeAntisymmEq hP (S.valuationLePow_3.sqEqSqDistNonnegEq argumentInProof_464 (argumentInProof_464.famUpdate hNeInProof ⟨_, size⟩) w)
     (le_of_tendsto' (x := atTop) ?_ (h w hw))
   simpa using (((tendstoGtLam_7 (S.K Z w) _).const_mul 6).mul_const (idealEqLog (S.K Z w))).const_sub (idealEqLog (S.K Z w) ^ 2)
 

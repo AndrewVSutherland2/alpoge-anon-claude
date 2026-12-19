@@ -112,7 +112,7 @@ private theorem distLeLog_9 {δ : ℝ}
     simp only [labIdentity_21 h hE hi hg' hW]
   have move : g • (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) = valuationBound_7 ζ (shift E q l₁ l₂) ⊞₂ labSigma W l q l₁ l₂ := by
     rw [ResidueGeometry.isometrySmulLipschitzWithEq, labSigma, (lab_7 _ hi.2.1).2 g hW, valuationBoundEqTopLevelWeight, h.zMod_5 E _ g hE, funext hg', valuationBoundEqTopLevelWeight]
-  have isOpenMemTarget : dist h₀ (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) ≤ l * √(Real.log 2) + δ := (dist_triangle _ _ _).trans
+  have argumentInProof_479 : dist h₀ (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) ≤ l * √(Real.log 2) + δ := (dist_triangle _ _ _).trans
     (add_le_add ((distBound_22 W.mass p injectiveOnePoint _ _ _).1.trans (distLeLog_16 hq hi _)) hδ)
   have valuationIff_2 : dist h₀ (g • (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂)) = dist h₀ (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) := by
     rw [← _root_.dist_smul g h₀ (_ ⊞₂ _), fix]
@@ -150,8 +150,8 @@ private theorem matrixLeBinEntropy (hl : l₁ ≠ l₂) {ε : ℝ} (hε : (p : �
   have q0 : (0 : ℝ) < q := by positivity
   have hN : ((p ^ n : ℕ) : ℝ) ≤ q := by push_cast; linarith [mul_le_mul_of_nonneg_right hε' q0.le]
   have padicNormPLtOne : 0 ≤ Real.log q := Real.log_natCast_nonneg q
-  obtain ⟨Y, hYDvdQ, hA, hAZ, hY, isOpenMemTarget⟩ := flatLeCard (N := p ^ n) hq hl (by exact_mod_cast hN) hi
-  replace isOpenMemTarget := isOpenMemTarget.trans ((div_le_iff₀ q0).2 ((Nat.cast_pow p n).trans_le hε))
+  obtain ⟨Y, hYDvdQ, hA, hAZ, hY, argumentInProof_479⟩ := flatLeCard (N := p ^ n) hq hl (by exact_mod_cast hN) hi
+  replace argumentInProof_479 := argumentInProof_479.trans ((div_le_iff₀ q0).2 ((Nat.cast_pow p n).trans_le hε))
   set η := √(Real.binEntropy ε + 3 * ε * Real.log q)
   have binEntropyBound : ∀ {H π a : ℝ}, H ≤ Real.binEntropy π + π * a → 0 ≤ π → π ≤ ε → 0 ≤ a → a ≤ 3 * Real.log q →
       √H ≤ η := fun hH h0 hπ ha ha' =>
@@ -173,11 +173,11 @@ private theorem matrixLeBinEntropy (hl : l₁ ≠ l₂) {ε : ℝ} (hε : (p : �
   have derivationRatFunc_2 : dist (zeta ζ (shift E q l₁ l₂ 0)) (zeta ζ fun ω => (Y ω : ZMod (p ^ n)) + E 0 ω) ≤ 4 * l * η := by
     refine (distLeMul_36 h impMulDivCan hZModEqIndepIff).trans (mul_le_mul_of_nonneg_left (binEntropyBound
       (ResidueGeometry.binEntropyBound_2 ((impMulDivCan.1.evalEqZero hZModEqIndepIff.1).comp fun x => x.1 - x.2) 0) (valueNonneg_6 _)
-      ((measureRealMonoSubmoduleLe fun ω hω e => hω ?_).trans isOpenMemTarget) (Real.log_natCast_nonneg _) ?_) (by positivity))
+      ((measureRealMonoSubmoduleLe fun ω hω e => hω ?_).trans argumentInProof_479) (Real.log_natCast_nonneg _) ?_) (by positivity))
     · rw [ZMod.card]
       linarith [Real.log_le_log (by exact_mod_cast NeZero.pos (p ^ n)) hN]
     · simp [shift, e, add_comm]
-  have mvPolynomialLeFinrank : ∀ {Z : MixedSampleSpace → ℕ}, (∀ ω, Z ω < q) → (Set.range (ResidueGeometry.pairVariables Z (sigmaInProof q l₂))).ncard ≤ q ^ 2 := fun hZImpl => by
+  have argumentInProof_491 : ∀ {Z : MixedSampleSpace → ℕ}, (∀ ω, Z ω < q) → (Set.range (ResidueGeometry.pairVariables Z (sigmaInProof q l₂))).ncard ≤ q ^ 2 := fun hZImpl => by
     refine (Set.ncard_le_ncard (t := ↑(Finset.range q ×ˢ Finset.range q)) ?_).trans_eq (by simp [sq])
     rintro _ ⟨ω, rfl⟩
     simp [hZImpl ω, sigmaLtQ hq]
@@ -186,10 +186,10 @@ private theorem matrixLeBinEntropy (hl : l₁ ≠ l₂) {ε : ℝ} (hε : (p : �
     push_cast
     linarith
   have differentiableOnGtEval : dist (labSigma W l q l₁ l₂) (lab W (3 / 2 * l) (ResidueGeometry.pairVariables Y (sigmaInProof q l₂))) ≤ 3 * l * η := by
-    have h₁ := binEntropyBound (ResidueGeometry.subLeBinEntropy hi.2.1 hY.2.1 (mvPolynomialLeFinrank (sigmaLtQ hq l₁))) (valueNonneg_6 _)
-      ((measureRealMonoSubmoduleLe fun ω hω e => hω (Prod.ext e rfl)).trans isOpenMemTarget) (Real.log_natCast_nonneg _) logLePow_31
-    have h₂ := binEntropyBound (ResidueGeometry.subLeBinEntropy hY.2.1 hi.2.1 (mvPolynomialLeFinrank hYDvdQ)) (valueNonneg_6 _)
-      ((measureRealMonoSubmoduleLe fun ω hω e => hω (Prod.ext e.symm rfl)).trans isOpenMemTarget) (Real.log_natCast_nonneg _) logLePow_31
+    have h₁ := binEntropyBound (ResidueGeometry.subLeBinEntropy hi.2.1 hY.2.1 (argumentInProof_491 (sigmaLtQ hq l₁))) (valueNonneg_6 _)
+      ((measureRealMonoSubmoduleLe fun ω hω e => hω (Prod.ext e rfl)).trans argumentInProof_479) (Real.log_natCast_nonneg _) logLePow_31
+    have h₂ := binEntropyBound (ResidueGeometry.subLeBinEntropy hY.2.1 hi.2.1 (argumentInProof_491 hYDvdQ)) (valueNonneg_6 _)
+      ((measureRealMonoSubmoduleLe fun ω hω e => hω (Prod.ext e.symm rfl)).trans argumentInProof_479) (Real.log_natCast_nonneg _) logLePow_31
     have swap := ResidueGeometry.logIdentityCardBoundLe (hY.2.1.evalEqZero hi.2.1) (Z' := ResidueGeometry.pairVariables (ResidueGeometry.pairVariables (sigmaInProof q l₁) (sigmaInProof q l₂)) (ResidueGeometry.pairVariables Y (sigmaInProof q l₂)))
       fun _ _ e => congrArg Prod.swap e
     replace h₂ := (Real.sqrt_le_sqrt (sub_le_sub_right swap _)).trans h₂

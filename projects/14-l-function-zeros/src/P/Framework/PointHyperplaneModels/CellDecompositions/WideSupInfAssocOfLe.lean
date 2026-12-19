@@ -66,11 +66,11 @@ variable [Infinite K] {Λ : Frobenius K} (j : ℕ) (s : OnePoint K)
 
 private theorem submonoidEndBound_19 (x : submonoidEnd_2 Λ M) {ε : ℝ} (hε : 0 < ε) :
     ∃ i 𝔟 h, RealValuedLattice.rankDistance x (submonoidEnd_2.gen Λ (j + i) 𝔟 h) ≤ ε := by
-  obtain ⟨f, 𝔟, hConstBound, isOpenMemTarget⟩ := x.2 ε hε
+  obtain ⟨f, 𝔟, hConstBound, argumentInProof_479⟩ := x.2 ε hε
   have up : ∀ n, ∃ 𝔞 ha, submonoidEnd_2.gen Λ (f + n) 𝔞 ha = submonoidEnd_2.gen Λ f 𝔟 hConstBound := fun n =>
     n.rec ⟨𝔟, hConstBound, rfl⟩ fun n ⟨𝔞, ha, e⟩ => ⟨_, _, (submonoidEnd_2.subfieldEqAlgebraMap (f + n) ha).trans e⟩
   obtain ⟨𝔞, ha, e⟩ := up j
-  exact ⟨f, 𝔞, ha, by rw [add_comm j f, e]; exact (submonoidEnd_2.iffSubBoundMonotone _ _ _).2 isOpenMemTarget⟩
+  exact ⟨f, 𝔞, ha, by rw [add_comm j f, e]; exact (submonoidEnd_2.iffSubBoundMonotone _ _ _).2 argumentInProof_479⟩
 
 private theorem genIdentity_6 (A : M.Sub Unit) (f : ℕ) : submonoidEnd_2.coeffEqSupport Λ A = submonoidEnd_2.gen Λ f (.const A)
     (SaturatedFamily.constEqZero A).1 := submonoidEnd_2.ext fun _ => (SaturatedFamily.constEqS A _).symm
@@ -85,11 +85,11 @@ theorem InsertUnionCondition.submonoidEndSub {c c' : BinaryForms.TopIntSmulSubDa
     submonoidEnd_2.submonoidEndSub j s c y = submonoidEnd_2.submonoidEndSub j s c' y := by
   refine RealValuedLattice.aEqB_5 (le_antisymm (le_of_forall_pos_le_add fun ε hε => ?_)
     (RealValuedLattice.valueNonneg_8 ..))
-  obtain ⟨i, 𝔟, hConstBound, isOpenMemTarget⟩ := submonoidEndBound_19 j y (half_pos hε)
+  obtain ⟨i, 𝔟, hConstBound, argumentInProof_479⟩ := submonoidEndBound_19 j y (half_pos hε)
   obtain ⟨G, logSc⟩ : ∃ G, G = submonoidEnd_2.gen Λ (j + i) _ (hConstBound.degreeOfLeN (SaturatedFamily.constEqZero A).1) := ⟨_, rfl⟩
   have hG : RealValuedLattice.rankDistance y G ≤ ε / 2 := by
     rw [logSc, submonoidEnd_2.genIdentity_2 _ hConstBound (SaturatedFamily.constEqZero A).1, ← genIdentity_6, ← inf_eq_left.2 hy]
-    exact (RealValuedLattice.relIdentityAddLeAddLe _ _ _).trans isOpenMemTarget
+    exact (RealValuedLattice.relIdentityAddLeAddLe _ _ _).trans argumentInProof_479
   have d₁ := RealValuedLattice.subBound_4 (submonoidEnd_2.submonoidEndSub j s c).mono (submonoidEnd_2.onePointSubmonoidEndEq j s c) y G
   rw [show submonoidEnd_2.submonoidEndSub j s c G = submonoidEnd_2.submonoidEndSub j s c' G by
     rw [logSc, submonoidEnd_2.genEqSmul, submonoidEnd_2.genEqSmul]

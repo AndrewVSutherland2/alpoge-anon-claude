@@ -7,8 +7,8 @@ namespace UniformBounds.PowMemPowEdivMulAddEmodTheory
 open Submodule Set
 
 theorem uniformBounds_55 (uniformBounds_38 : UniformBounds.SubmoduleLamCondition_5) : UniformBounds.SubmoduleLamCondition_6 := by
-  intro F K S β σ κ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s ξ y D Δ hs h1 h2 M x Ψ a m n g lam W differentiableOnIdentity ⟨hy, top, b, l, X, e, h, δ, ch, evalEqFderiv⟩ hW subringInProof_18
-  obtain ⟨N, evalEqFderiv⟩ := evalEqFderiv ((l + 1) * (m * W) + W + W * l * m)
+  intro F K S β σ κ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ s ξ y D Δ hs h1 h2 M x Ψ a m n g lam W differentiableOnIdentity ⟨hy, top, b, l, X, e, h, δ, ch, argumentInProof_463⟩ hW subringInProof_18
+  obtain ⟨N, argumentInProof_463⟩ := argumentInProof_463 ((l + 1) * (m * W) + W + W * l * m)
   have st := uniformBounds_38 F K S β σ κ s ξ y D Δ hs h1 h2 M x Ψ a
   have z : ∀ c, span F (range x) ^ c ≤ (Ψ 0 c).comap (IsScalarTower.toAlgHom F K S).toLinearMap := fun c => by
     induction c with
@@ -42,7 +42,7 @@ theorem uniformBounds_55 (uniformBounds_38 : UniformBounds.SubmoduleLamCondition
       have := optionEquivLeftEqZero (V := span F (range x)) hW (δ i) (ch i).1.ne.2 (subset_span (ch i).1.mem.1) fun j => subset_span ((ch i).1.mem.2 j)
       rw [← (ch i).1.mon.1] at this
       exact this)
-    evalEqFderiv (z _) J f hf 1 (by simpa only [one_pow] using Submodule.pow_mem_pow (span F (range x)) (subset_span (hy (mem_insert 1 _))) ((l + 1) * (m * W) + W + W * l * m + N))
+    argumentInProof_463 (z _) J f hf 1 (by simpa only [one_pow] using Submodule.pow_mem_pow (span F (range x)) (subset_span (hy (mem_insert 1 _))) ((l + 1) * (m * W) + W + W * l * m + N))
   rw [mul_one] at this
   exact this
 

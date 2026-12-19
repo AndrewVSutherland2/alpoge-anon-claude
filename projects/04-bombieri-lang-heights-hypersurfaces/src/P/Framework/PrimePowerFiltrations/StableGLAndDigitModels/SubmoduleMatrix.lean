@@ -34,19 +34,19 @@ theorem rLeMatrix_3 {z x y : X} {r : ℝ} (hx : r ≤ conePairing z x) (hy : r �
   push_cast
   linarith [matrixBound z x y]
 
-theorem powLeMatrix_6 {t u y : X} {δ : ℝ} (h : radius t ^ 2 ≤ conePairing t u) (isOpenMemTarget : dist t y ≤ δ) :
+theorem powLeMatrix_6 {t u y : X} {δ : ℝ} (h : radius t ^ 2 ≤ conePairing t u) (argumentInProof_479 : dist t y ≤ δ) :
     radius y ^ 2 - 3 * radius u * δ - δ ^ 2 ≤ conePairing u y := by
   have t0 := valueNonneg t
   have u0 := valueNonneg u
-  have δ0 : 0 ≤ δ := dist_nonneg.trans isOpenMemTarget
+  have δ0 : 0 ≤ δ := dist_nonneg.trans argumentInProof_479
   have short : radius t ≤ radius u := by
     have := h.trans ((le_abs_self _).trans (matrixLeMul t u))
     rcases t0.eq_or_lt with e | pos
     · exact e ▸ u0
     · exact le_of_mul_le_mul_left (by rwa [← pow_two]) pos
-  have triImpl : radius y ≤ radius t + δ := (dist_triangle_left y 0 t).trans (by rw [add_comm]; exact add_le_add le_rfl isOpenMemTarget)
+  have triImpl : radius y ≤ radius t + δ := (dist_triangle_left y 0 t).trans (by rw [add_comm]; exact add_le_add le_rfl argumentInProof_479)
   have sq := pow_le_pow_left₀ (valueNonneg y) triImpl 2
-  have evalBoundInProof := (matrixLeDist u t y).trans (mul_le_mul_of_nonneg_left isOpenMemTarget u0)
+  have evalBoundInProof := (matrixLeDist u t y).trans (mul_le_mul_of_nonneg_left argumentInProof_479 u0)
   rw [matrixIdentity u t] at evalBoundInProof
   nlinarith [mul_le_mul_of_nonneg_right short δ0]
 
@@ -55,11 +55,11 @@ theorem powLeMatrix_9 {u w : X} (C : ℝ)
     (h : ∀ t : ℝ, 0 < t → t ≤ 1 → ∃ w', dist w' w ≤ C * t ∧ (1 - C * t) * radius w' ^ 2 ≤ conePairing u w') :
     radius w ^ 2 ≤ conePairing u w := by
   have small : ∀ n : ℕ, (1 : ℝ) / (n + 1) ≤ 1 := fun n => (div_le_one (by positivity)).2 (by simp)
-  choose w' isOpenMemTarget le using fun n : ℕ => h (1 / (n + 1)) (by positivity) (small n)
+  choose w' argumentInProof_479 le using fun n : ℕ => h (1 / (n + 1)) (by positivity) (small n)
   have zero : Tendsto (fun n : ℕ => C * (1 / (n + 1 : ℝ))) atTop (𝓝 0) := by
     simpa using tendsto_one_div_add_atTop_nhds_zero_nat.const_mul C
   have lim : Tendsto w' atTop (𝓝 w) :=
-    tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) isOpenMemTarget zero)
+    tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) argumentInProof_479 zero)
   have left := (zero.const_sub 1).mul ((lim.dist (tendsto_const_nhds (x := (0 : X)))).pow 2)
   rw [sub_zero, one_mul] at left
   exact le_of_tendsto_of_tendsto' left
@@ -71,11 +71,11 @@ variable {K : Type} [Field K] [Infinite K] {M : FiniteMassSubmoduleSystem.{0} K}
   [DecidableEq (OnePoint K)] {a b c : OnePoint K} (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c)
 include hab hac hbc
 
-theorem updateInsertSubsetIffLe {z : OnePoint K → M.F} (topInProof : L2Filtration.IsOpposite (z a) (z c)) (s : OnePoint K) :
+theorem updateInsertSubsetIffLe {z : OnePoint K → M.F} (argumentInProof_516 : L2Filtration.IsOpposite (z a) (z c)) (s : OnePoint K) :
     radius (frobeniusLimit p {a, b, c} z s) ≤ radius (z b) := by
   have zero : frobeniusLimit p {a, b, c} (Function.update z b 0) s = 0 := by
     rw [offRangeConditionEq p _ _ (N := {a, c}) (by simp [Finset.insert_subset_iff]), injInjectiveEq p _ _ hac,
-      Function.update_of_ne hab, Function.update_of_ne hbc.symm, topInProof]
+      Function.update_of_ne hab, Function.update_of_ne hbc.symm, argumentInProof_516]
     intro v hvImpl hv'
     obtain rfl : v = b := by simpa [not_or.1 (show ¬(v = a ∨ v = c) by simpa using hv')] using hvImpl
     exact Function.update_self ..
@@ -84,7 +84,7 @@ theorem updateInsertSubsetIffLe {z : OnePoint K → M.F} (topInProof : L2Filtrat
     Function.update_of_ne hbc.symm, Function.update_self, dist_self, dist_self, zero_add, add_zero] at evalBoundInProof
   exact evalBoundInProof
 
-theorem cardBound_34 {z z' : OnePoint K → M.F} {V V' : M.F} (hV : L2Filtration.IsOpposite V V') (topInProof : L2Filtration.IsOpposite (z a) (z c))
+theorem cardBound_34 {z z' : OnePoint K → M.F} {V V' : M.F} (hV : L2Filtration.IsOpposite V V') (argumentInProof_516 : L2Filtration.IsOpposite (z a) (z c))
     (hk : ∀ v ∈ ({a, b, c} : Finset (OnePoint K)), L2Filtration.PairingsCancelOnSteps V V' (z v)) (ha : z' a = z a) (hb : z' b = z b)
     (hc : z' c = z c ⊞₂ V) : radius (submoduleInProof_34 p {a, b, c} z') ≤ radius (V ⊞₂ z b) := by
   have sum : ∀ f : OnePoint K → ℝ, ∑ v ∈ {a, b, c}, f v = f a + (f b + f c) := fun f => by
@@ -101,8 +101,8 @@ theorem cardBound_34 {z z' : OnePoint K → M.F} {V V' : M.F} (hV : L2Filtration
   have isNonarchimedeanFactorial := (hV.sEqStep _).1 (hk a (by simp))
   have cardFactorial := (hV.sEqStep _).1 (hk b (by simp))
   have toSubringInProof := (hV.sEqStep _).1 (hk c (by simp))
-  have topIdentity := topInProof.matrixNonpos V
-  have short := pow_le_pow_left₀ (valueNonneg _) (updateInsertSubsetIffLe p hab hac hbc topInProof a) 2
+  have topIdentity := argumentInProof_516.matrixNonpos V
+  have short := pow_le_pow_left₀ (valueNonneg _) (updateInsertSubsetIffLe p hab hac hbc argumentInProof_516 a) 2
   rw [sum] at pos
   rw [matrixIdentity V, matrixIdentity V] at topIdentity
   refine (sq_le_sq₀ (valueNonneg _) (valueNonneg _)).1 ?_
@@ -142,7 +142,7 @@ theorem unfoldEqInProof_2 (a' b' c' : M.F) (v : OnePoint (PrimeFieldClosure p)) 
 
 variable {V V' : M.F} (hV : L2Filtration.IsOpposite V V') (isNonarchimedeanFactorial : L2Filtration.PairingsCancelOnSteps V V' a) (cardFactorial : L2Filtration.PairingsCancelOnSteps V V' b) (toSubringInProof : L2Filtration.PairingsCancelOnSteps V V' c)
 include hV isNonarchimedeanFactorial cardFactorial toSubringInProof
-theorem cardBoundSubfieldDistinctLe (topInProof : L2Filtration.IsOpposite a c) : radius (submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 a b (c ⊞₂ V))) ≤ radius (V ⊞₂ b) := by
+theorem cardBoundSubfieldDistinctLe (argumentInProof_516 : L2Filtration.IsOpposite a c) : radius (submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 a b (c ⊞₂ V))) ≤ radius (V ⊞₂ b) := by
   classical
   have := cardBound_34 p subfieldDistinct (OnePoint.coe_ne_infty _) (OnePoint.coe_ne_infty _) (z := onePointZMod_8 a b c)
     (z' := onePointZMod_8 a b (c ⊞₂ V)) hV (by rwa [subfieldEqA, onePointEqC]) (fun v _ => unfoldOnePoint isNonarchimedeanFactorial cardFactorial toSubringInProof v)
@@ -151,7 +151,7 @@ theorem cardBoundSubfieldDistinctLe (topInProof : L2Filtration.IsOpposite a c) :
   convert this
   ext v
   simp [onePointZMod_3]
-theorem cardBoundSubfieldDistinctLe_2 (topInProof : L2Filtration.IsOpposite b c) : radius (submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 a b (c ⊞₂ V))) ≤ radius (V ⊞₂ a) := by
+theorem cardBoundSubfieldDistinctLe_2 (argumentInProof_516 : L2Filtration.IsOpposite b c) : radius (submoduleInProof_34 p (onePointZMod_3 p) (onePointZMod_8 a b (c ⊞₂ V))) ≤ radius (V ⊞₂ a) := by
   classical
   have := cardBound_34 p subfieldDistinct.symm (OnePoint.coe_ne_infty _) (OnePoint.coe_ne_infty _) (z := onePointZMod_8 a b c)
     (z' := onePointZMod_8 a b (c ⊞₂ V)) hV (by rwa [subfieldEqB, onePointEqC]) (fun v _ => unfoldOnePoint isNonarchimedeanFactorial cardFactorial toSubringInProof v)

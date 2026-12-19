@@ -326,9 +326,9 @@ theorem arithmeticHyperbolic_8 : ArithmeticHyperbolicCondition_18 := by
   refine ⟨a, fun C => ?_⟩
   obtain ⟨U, t, y, hU, hy⟩ := tendstoDistinctRep hS Z
   obtain ⟨r, hr, b, c, hc, unitInProof_4, hwr, hbrImpl, hdr⟩ := closedBallStrictBound_2 hw hU hy
-  obtain ⟨EqvSymCondition, hAEMeasurable⟩ := ha U t y r hU unitInProof_4
+  obtain ⟨argumentInProof_462, hAEMeasurable⟩ := ha U t y r hU unitInProof_4
   obtain ⟨τ, hτ, logHeightLeFinrank⟩ := hEqInProof_38 n y r (fun ξ => w (ξ, t ξ)) (fun ξ => Real.log (1 + detIdentity ξ))
-    contDiffGtLog_2 (hMLeP n y r b c _ hn hr hc hwr hbrImpl hdr) (C + 2 * EqvSymCondition)
+    contDiffGtLog_2 (hMLeP n y r b c _ hn hr hc hwr hbrImpl hdr) (C + 2 * argumentInProof_462)
   refine ⟨τ, hτ, ?_⟩
   filter_upwards [logHeightLeFinrank, eventually_ge_atTop 1] with m filterUpwardsEventuallyGeAtTop_3 hm1
   obtain ⟨k, g, hk, hgt, hgd, hgm⟩ := filterUpwardsEventuallyGeAtTop_3
@@ -425,8 +425,8 @@ theorem arithmeticHyperbolic_8 : ArithmeticHyperbolicCondition_18 := by
             measurableSet_ball).aemeasurable (fun _ => by positivity)]
       exact hMaxIdentity_33
     have hENNRealBound_2 : ENNReal.ofReal (τ * m) * eNNRealLeMetric (ball y r) (fun ξ => ‖G ξ - h0 (ξ, t ξ)‖ ^ 2) φ ≤
-        EqvSymCondition * eNNRealLeMetric (ball y r) (fun ξ => detIdentity fun j => fderivInProof_2 G ξ (tendstoGtAtTop_3 j)) φ := hest
-    have hpk : ((C + 2 * EqvSymCondition : NNReal) : ENNReal) * eNNRealLeMetric (ball y r) (fun ξ => detIdentity fun j => fderivInProof_2 G ξ (tendstoGtAtTop_3 j)) φ ≤
+        argumentInProof_462 * eNNRealLeMetric (ball y r) (fun ξ => detIdentity fun j => fderivInProof_2 G ξ (tendstoGtAtTop_3 j)) φ := hest
+    have hpk : ((C + 2 * argumentInProof_462 : NNReal) : ENNReal) * eNNRealLeMetric (ball y r) (fun ξ => detIdentity fun j => fderivInProof_2 G ξ (tendstoGtAtTop_3 j)) φ ≤
         ENNReal.ofReal (τ * m) * eNNRealLeMetric (ball y r) (fun ξ => ‖G ξ‖ ^ 2) φ := by
       rw [differentiableAtInProof_33, monicInProof_33, Finset.mul_sum, Finset.mul_sum]
       refine Finset.sum_le_sum fun i _ => ?_
@@ -452,8 +452,8 @@ theorem arithmeticHyperbolic_8 : ArithmeticHyperbolicCondition_18 := by
     have hchain : 2 * x ≤ x := by
       calc 2 * x ≤ 2 * (ENNReal.ofReal (τ * m) * eNNRealLeMetric (ball y r) (fun ξ => ‖G ξ - h0 (ξ, t ξ)‖ ^ 2) φ) := by
             gcongr; exact mul_le_mul_of_nonneg_left hBallBound_2 (by positivity)
-        _ ≤ 2 * (EqvSymCondition * eNNRealLeMetric (ball y r) (fun ξ => detIdentity fun j => fderivInProof_2 G ξ (tendstoGtAtTop_3 j)) φ) := by gcongr
-        _ ≤ ((C + 2 * EqvSymCondition : NNReal) : ENNReal) * eNNRealLeMetric (ball y r) (fun ξ => detIdentity fun j => fderivInProof_2 G ξ (tendstoGtAtTop_3 j)) φ := by
+        _ ≤ 2 * (argumentInProof_462 * eNNRealLeMetric (ball y r) (fun ξ => detIdentity fun j => fderivInProof_2 G ξ (tendstoGtAtTop_3 j)) φ) := by gcongr
+        _ ≤ ((C + 2 * argumentInProof_462 : NNReal) : ENNReal) * eNNRealLeMetric (ball y r) (fun ξ => detIdentity fun j => fderivInProof_2 G ξ (tendstoGtAtTop_3 j)) φ := by
             rw [← mul_assoc]; gcongr; push_cast; exact le_add_self
         _ ≤ x := hpk
     rw [two_mul] at hchain

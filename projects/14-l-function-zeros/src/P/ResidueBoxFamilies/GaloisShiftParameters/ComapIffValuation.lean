@@ -41,25 +41,25 @@ theorem LogbRpowAddTheory.indepCondition_10 {c c' : ℕ} {B x : ℝ} {sc : Ultra
   exact ⟨(hs.thin P hP).1, (hs.thin P hP).2.trans
     (mul_le_mul_of_nonneg_left (by linarith) (Nat.cast_nonneg _))⟩
 
-theorem LogbRpowAddTheory.scIdentity_8 {c countableAlgebraicNumbers : ℕ} {B x : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h : ℝ} (hs : IndepCondition c B x sc h) (hx : 1 ≤ x)
-    (hc : 20 * (countableAlgebraicNumbers + 2) ≤ c) : ∃ sc' : UltrafilterTendstoAtTopRepData, sc'.ω = sc.ω ∧ sc'.n = sc.n ∧ sc'.T = sc.T ∧
-      sc'.e = (sc.T ^ (countableAlgebraicNumbers + 1))⁻¹ ∧ sc'.τ = sc.τ ∧ sc'.G = sc.G ∧ sc'.lo = sc.lo ∧ sc'.Y = sc.Y ∧
-      IndepCondition countableAlgebraicNumbers B x sc' h := by
+theorem LogbRpowAddTheory.scIdentity_8 {c argumentInProof_456 : ℕ} {B x : ℝ} {sc : UltrafilterTendstoAtTopRepData} {h : ℝ} (hs : IndepCondition c B x sc h) (hx : 1 ≤ x)
+    (hc : 20 * (argumentInProof_456 + 2) ≤ c) : ∃ sc' : UltrafilterTendstoAtTopRepData, sc'.ω = sc.ω ∧ sc'.n = sc.n ∧ sc'.T = sc.T ∧
+      sc'.e = (sc.T ^ (argumentInProof_456 + 1))⁻¹ ∧ sc'.τ = sc.τ ∧ sc'.G = sc.G ∧ sc'.lo = sc.lo ∧ sc'.Y = sc.Y ∧
+      IndepCondition argumentInProof_456 B x sc' h := by
   have coefficientNormInProof : (1 : ℝ) ≤ sc.T := by linarith [sc.tEqLeSelfPowLe]
   have hT0Impl : (0 : ℝ) < sc.T := by linarith
   have hG1Impl : (1 : ℝ) ≤ sc.G := coefficientNormInProof.trans sc.maxBound
-  have h0 : 0 < (sc.T ^ (countableAlgebraicNumbers + 1))⁻¹ := by positivity
-  have h1 : (sc.T ^ (countableAlgebraicNumbers + 1))⁻¹ ≤ 1 / sc.T := by
+  have h0 : 0 < (sc.T ^ (argumentInProof_456 + 1))⁻¹ := by positivity
+  have h1 : (sc.T ^ (argumentInProof_456 + 1))⁻¹ ≤ 1 / sc.T := by
     rw [one_div]; exact inv_anti₀ hT0Impl (le_self_pow₀ coefficientNormInProof (Nat.succ_ne_zero _))
-  have hee : sc.e ≤ (sc.T ^ (countableAlgebraicNumbers + 1))⁻¹ :=
+  have hee : sc.e ≤ (sc.T ^ (argumentInProof_456 + 1))⁻¹ :=
     hs.addLeLog.trans (inv_anti₀ (by positivity) (pow_le_pow_right₀ coefficientNormInProof (by omega)))
-  have h2 : sc.τ ≤ ((sc.T ^ (countableAlgebraicNumbers + 1))⁻¹ / sc.T) ^ 4 :=
+  have h2 : sc.τ ≤ ((sc.T ^ (argumentInProof_456 + 1))⁻¹ / sc.T) ^ 4 :=
     sc.hPowBound_2.trans (pow_le_pow_left₀ (div_nonneg sc.valuePos.le hT0Impl.le) (div_le_div_of_nonneg_right hee hT0Impl.le) 4)
-  have h3 : (sc.G / (sc.T ^ (countableAlgebraicNumbers + 1))⁻¹) ^ 20 ≤ sc.ω.Λ := by
+  have h3 : (sc.G / (sc.T ^ (argumentInProof_456 + 1))⁻¹) ^ 20 ≤ sc.ω.Λ := by
     rw [div_inv_eq_mul]
-    calc (sc.G * sc.T ^ (countableAlgebraicNumbers + 1)) ^ 20 ≤ (sc.G * sc.G ^ (countableAlgebraicNumbers + 1)) ^ 20 := by
+    calc (sc.G * sc.T ^ (argumentInProof_456 + 1)) ^ 20 ≤ (sc.G * sc.G ^ (argumentInProof_456 + 1)) ^ 20 := by
           gcongr; exact sc.maxBound
-      _ = sc.G ^ (20 * (countableAlgebraicNumbers + 2)) := by rw [← pow_succ', ← pow_mul]; ring_nf
+      _ = sc.G ^ (20 * (argumentInProof_456 + 2)) := by rw [← pow_succ', ← pow_mul]; ring_nf
       _ ≤ sc.G ^ c := pow_le_pow_right₀ hG1Impl hc
       _ ≤ sc.ω.Λ := hs.hPowBound_15
   refine ⟨sc.maxBoundValuePos _ h0 h1 h2 h3, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
@@ -78,7 +78,7 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
     (hconj : ∀ τ τ' : L ≃ₐ[ℚ] L, τ ≠ τ' → τ • ϖ ≠ τ' • ϖ)
     (elimNode : ∀ (τ : L ≃ₐ[ℚ] L) (v : ℤ), 1 ≤ v → v ≤ 3 → τ • ϖ ≠ (v : 𝓞 L)) {β₀ : ℝ} (hβ₀ : 0 < β₀)
     (hLe_68 : β₀ ≤ 1 / 100) :
-    ∀ A a aQ scInProof_10 : ℝ, 0 ≤ A → ∃ c₀ : ℝ, scInProof_10 ≤ c₀ ∧ 0 < c₀ ∧ ∀ countableAlgebraicNumbers : ℕ, ∃ c : ℕ, countableAlgebraicNumbers ≤ c ∧ ∀ B : ℝ, ∃ x₁ : ℝ, ∀ x : ℝ, x₁ ≤ x →
+    ∀ A a aQ scInProof_10 : ℝ, 0 ≤ A → ∃ c₀ : ℝ, scInProof_10 ≤ c₀ ∧ 0 < c₀ ∧ ∀ argumentInProof_456 : ℕ, ∃ c : ℕ, argumentInProof_456 ≤ c ∧ ∀ B : ℝ, ∃ x₁ : ℝ, ∀ x : ℝ, x₁ ≤ x →
     ∀ η : ℝ, x ^ (-a) ≤ η → η ≤ x ^ (-(2 * A + 8)) → ∀ n : ℕ, 1 ≤ n → (n : ℝ) ≤ x ^ (0.9 : ℝ) →
     ∀ (N M : ℕ) (f : Fin N → ℤ → ℕ), 1 ≤ N → 1 ≤ M → ((N * n * M : ℕ) : ℝ) ≤ x ^ aQ →
     (∀ t, BoundedWindowProfile β₀ η n (f t)) →
@@ -88,7 +88,7 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
       IntermediateFieldValMaskMaskData w sc h n N M f β₀ η q (galInProof_2 A x) (x ^ c₀) G w₀ ϖ m ∧ h ^ 2 * x ^ (100 * c₀) ≤ G ∧
       (x ^ c₀) ^ 50 ≤ h ∧
       sc'.ω = sc.ω ∧ sc'.n = sc.n ∧ x ^ c₀ ≤ sc'.T ∧ sc'.e ≤ (x ^ c₀)⁻¹ ^ 14 ∧ sc'.τ ≤ rankLeMinpoly (x ^ c₀) ∧
-      IndepCondition countableAlgebraicNumbers B x sc' h ∧
+      IndepCondition argumentInProof_456 B x sc' h ∧
       x ^ 2 ≤ Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m) ∧ Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m) ≤ x ^ 3 ∧
       Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m) ≤ Real.log q + comapIffValuation_2 w₀ ϖ * n + Real.log x ^ 3 ∧
       Nonempty (∀ α : Fin N × Fin n × Fin M, w.derivationInProof.AtTopMeasureCondition sc' (boxModulus q (galInProof_2 A x) (x ^ c₀) m)
@@ -102,13 +102,13 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
   have hClosureMembership : 0 ≤ intermediateFieldAdjoin_6 w₀ ϖ := LogbRpowAddTheory.valueNonneg_434 w₀ ϖ
   obtain ⟨c₀, hMaxInProof_5, hc₀, hc⟩ := LogbRpowAddTheory.addLtCard A a aQ scInProof_10 (max (intermediateFieldAdjoin_9 w₀ ϖ) (intermediateFieldAdjoin_6 w₀ ϖ))
     (intermediateFieldAdjoin_6 w₀ ϖ) (Fintype.card (L ≃ₐ[ℚ] L)) (Fintype.card w₀.D) hA hClosureMembership
-  refine ⟨c₀, hMaxInProof_5, hc₀, fun countableAlgebraicNumbers => ?_⟩
+  refine ⟨c₀, hMaxInProof_5, hc₀, fun argumentInProof_456 => ?_⟩
   obtain ⟨subringInProof_20, hJImpl⟩ := LogbRpowAddTheory.expBound_90
-  obtain ⟨c, hBoundedDegreeIdentity_3, hcJ, hC2Nonneg, hSubring_16, hLeTransIdentity_18, hx⟩ := hc countableAlgebraicNumbers subringInProof_20
+  obtain ⟨c, hBoundedDegreeIdentity_3, hcJ, hC2Nonneg, hSubring_16, hLeTransIdentity_18, hx⟩ := hc argumentInProof_456 subringInProof_20
   refine ⟨c, hBoundedDegreeIdentity_3, fun B => ?_⟩
   obtain ⟨x₁, hx₁⟩ := hx B
   refine ⟨x₁, fun x hxx η hOneBound_22 hLe_52 n hn1 hnx N M f hN hM hMulEqOneLeCast hIcoInclusion w hw sc h hs q _ hq1Impl hq2Impl => ?_⟩
-  have K : LogbRpowAddTheory.ShiftParameterBounds A a aQ c₀ c countableAlgebraicNumbers subringInProof_20 B (max (intermediateFieldAdjoin_9 w₀ ϖ) (intermediateFieldAdjoin_6 w₀ ϖ)) (intermediateFieldAdjoin_6 w₀ ϖ)
+  have K : LogbRpowAddTheory.ShiftParameterBounds A a aQ c₀ c argumentInProof_456 subringInProof_20 B (max (intermediateFieldAdjoin_9 w₀ ϖ) (intermediateFieldAdjoin_6 w₀ ϖ)) (intermediateFieldAdjoin_6 w₀ ϖ)
       (Fintype.card (L ≃ₐ[ℚ] L)) (Fintype.card w₀.D) (galInProof_2 A x) x := hx₁ x hxx
   have hx2 : (2 : ℝ) ≤ x := K.two
   have hx1 : (1 : ℝ) ≤ x := by linarith
@@ -249,7 +249,7 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
     have := Int.ceil_lt_add_one (β₀ / η)
     have := K.tendstoGtElimDistinct
     linarith
-  have hYDvdQ : sc.Y ^ sc.n * (h * sc.T ^ (countableAlgebraicNumbers + 1)) ^ subringInProof_20 ≤ (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) := by
+  have hYDvdQ : sc.Y ^ sc.n * (h * sc.T ^ (argumentInProof_456 + 1)) ^ subringInProof_20 ≤ (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) := by
     rw [← Real.log_le_log_iff (by positivity) hGalEqBy_2, Real.log_mul (by positivity) (by positivity),
       Real.log_pow, Real.log_pow, Real.log_mul listHeightLog.ne' (by positivity), Real.log_pow]
     have := K.matrixNeZero _ _ _ hLLeY hlh hLogBound_42 sc.n hAddEqNEq
@@ -259,7 +259,7 @@ theorem logLeSc (w₀ : PairMemDomUpperData L) {ϖ : 𝓞 L} (hgen : Intermediat
     calc (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ) = Real.exp (Real.log (boxModulus q (galInProof_2 A x) (x ^ c₀) m : ℝ)) :=
           (Real.exp_log hGalEqBy_2).symm
       _ ≤ Real.exp sc.T := Real.exp_le_exp.mpr (by linarith [K.powBoundInProof_2])
-  have sinInProof_4 := hJImpl (M := M) countableAlgebraicNumbers c hcJ hC2Nonneg w.derivationInProof hs.toIndepCondition hScIdentity_4 hn' hT' heImpl hτ' hG' hScIdentity_5 hY' f hβ₀ hLe_68 hValueNonneg_21
+  have sinInProof_4 := hJImpl (M := M) argumentInProof_456 c hcJ hC2Nonneg w.derivationInProof hs.toIndepCondition hScIdentity_4 hn' hT' heImpl hτ' hG' hScIdentity_5 hY' f hβ₀ hLe_68 hValueNonneg_21
     (hLe_52.trans K.hPowBound_65) topInProof_65 hIcoInclusion hByIdentity_120 (boxModulus q (galInProof_2 A x) (x ^ c₀) m) hYDvdQ hqe
   have sizesInProof_7 : AddMonoidAlgebraCondition sc.ω sc.n n f β₀ h η :=
     ⟨listHeightLog, hValueNonneg_21, sc.nBound, hByIdentity_120, hIcoInclusion, hLe_68, hh1Impl, fun P hP => by

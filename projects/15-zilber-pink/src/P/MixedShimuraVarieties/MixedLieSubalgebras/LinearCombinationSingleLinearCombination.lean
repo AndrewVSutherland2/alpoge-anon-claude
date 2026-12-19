@@ -42,10 +42,10 @@ theorem evalIff (l : submoduleFrame) (b1Impl : B1Impl) {T : Pt (g + r)} (h : T �
   refine ⟨_, (distBoundEqMul_2 l b1Impl h subIsSymm).1, ex (w none), funext fun k => ?_⟩
   rw [Pi.smul_apply, (distBoundEqMul_2 l b1Impl h subIsSymm).2, ← hw, e, addEqMul, smul_eq_mul, mul_assoc]
 
-theorem monoGood_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (submoduleInProof_8 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : SubIsSymmCondition_2 := by
+theorem monoGood_2 (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b1Impl : B1Impl) (good : SubMembershipValuationCondition) (argumentInProof_510 : MBImpl) (cl : IsDomainHenselianLocalRingCondition) : SubIsSymmCondition_2 := by
   refine fun g => PrimesPminLogPminData.mono (good g) fun M _ ⟨c₁, 𝒯, hg⟩ r 𝔲 subIsSymm => ?_
   classical
-  have b := submoduleInProof_8 g r M c₁ 𝒯 hg
+  have b := argumentInProof_510 g r M c₁ 𝒯 hg
   obtain ⟨𝔭, T₀, a₀, e₀, -⟩ := aMembership_18 G l (g := g) (r := r)
   have im := (cl g r M c₁ 𝒯 hg 𝔭 T₀ a₀).2.2.2
   rw [e₀] at im

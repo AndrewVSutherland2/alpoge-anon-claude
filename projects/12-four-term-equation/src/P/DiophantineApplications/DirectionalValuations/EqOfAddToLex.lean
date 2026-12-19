@@ -4149,14 +4149,14 @@ theorem powStrictBound_110 {K F : Type} [Field K] [Field F] [CharZero F] [Algebr
       calc w P * N ^ 4 ≤ N ^ 4 * N ^ 4 := mul_le_mul' hPb le_rfl
         _ = N ^ 8 := by rw [← pow_add]
     · rw [map_pow, hb]
-  have ltOfLeOfNeSubAddCancel : w (q ^ 2 * P * b 0 ^ 4 * (P * b 2 ^ 4 - b 0 ^ 8)) ≤ E ^ 2 * N ^ 20 := by
+  have argumentInProof_482 : w (q ^ 2 * P * b 0 ^ 4 * (P * b 2 ^ 4 - b 0 ^ 8)) ≤ E ^ 2 * N ^ 20 := by
     rw [map_mul, map_mul, map_mul, map_pow, h4]
     calc w q ^ 2 * w P * N ^ 4 * w (P * b 2 ^ 4 - b 0 ^ 8) ≤
           (E * N ^ 2) ^ 2 * N ^ 4 * N ^ 4 * N ^ 8 := by
           gcongr
       _ = E ^ 2 * N ^ 20 := by simp only [pow_succ, pow_zero, one_mul]; ac_rfl
   have algebraMapTrace := hB _ (Valuation.map_add_le _ (Valuation.map_add_le _ (Valuation.map_add_le _
-    (Valuation.map_add_le _ (by rw [Valuation.map_neg]; exact t1) t2) t3Impl) univPiFinset) ltOfLeOfNeSubAddCancel)
+    (Valuation.map_add_le _ (by rw [Valuation.map_neg]; exact t1) t2) t3Impl) univPiFinset) argumentInProof_482)
   have mvPowerSeries_4 : w (q ^ 2 * g ^ 2) ≤ w 2 * (E ^ 2 * N ^ 20) := by
     simp only [map_mul, map_pow]
     calc w q ^ 2 * w g ^ 2 ≤ (E * N ^ 2) ^ 2 * (w 2 * N ^ 16) :=
@@ -9795,7 +9795,7 @@ theorem symbolStrictBound {K F : Type} [Field K] [Field F] [Algebra K F]
   have t2 := denLeMul w _ _ _ Λ h2' (div_ne_zero hy ht) hφ2 l1
   have t3Impl := denLeMul w _ _ _ Λ h2' (mul_ne_zero hc (div_ne_zero hx hy))
     (maxLeMaxRightMap.trans (le_of_eq (by rw [map_mul]))) l2Impl
-  have ltOfLeOfNeSubAddCancel := denLeMul w _ _ (D y / y - D t / t) Λ h2' hx
+  have argumentInProof_482 := denLeMul w _ _ (D y / y - D t / t) Λ h2' hx
     (modelInProof.trans (le_of_eq (by rw [← map_mul, div_mul_cancel₀ x hy]))) l2Impl
   have powBoundInProof_10 := denLeMul w _ _ (D x / x - D y / y) Λ h2' hy
     (sizeInProof.trans (le_of_eq (by rw [← map_mul, div_mul_cancel₀ y ht]))) l1
@@ -9806,7 +9806,7 @@ theorem symbolStrictBound {K F : Type} [Field K] [Field F] [Algebra K F]
     (⟨lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt hu hvImpl),
       lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt hu hvImpl)⟩ : w (u + v) < Λ ∧ w (u - v) < Λ)
   exact (L (L (L (L (L (L t0 (t1.trans_lt hMulEqMulLtOfLtOneLeft)).1 (t2.trans_lt hMulEqMulLtOfLtOneLeft)).2 (t3Impl.trans_lt hMulEqMulLtOfLtOneLeft)).1
-    (univPiFinset.trans_lt hMulEqMulLtOfLtOneLeft)).1 (ltOfLeOfNeSubAddCancel.trans_lt hMulEqMulLtOfLtOneLeft)).2 (powBoundInProof_10.trans_lt hMulEqMulLtOfLtOneLeft)).1
+    (univPiFinset.trans_lt hMulEqMulLtOfLtOneLeft)).1 (argumentInProof_482.trans_lt hMulEqMulLtOfLtOneLeft)).2 (powBoundInProof_10.trans_lt hMulEqMulLtOfLtOneLeft)).1
 
 theorem powEqAlgebraMap_19 {K F : Type} [Field K] [Field F] [Algebra K F]
     (w : Valuation F Γ) (z : K) (hz : z ^ 8 = -1) (A : F) (hA : w (A ^ 4 - 1) < 1) :
@@ -9853,8 +9853,8 @@ theorem lamIdentity_146 (arithmeticAllDegreesForm : ValuationSubmonoidCondition)
   have hc4Impl : c ^ 4 = 1 := by rw [hCEqAdd, ← map_pow, hLe_107, map_one]
   have hPowEqOne_4 : c ^ 8 = 1 := by rw [show 8 = 4 * 2 from rfl, pow_mul, hc4Impl, one_pow]
   have hDrestrict : D c = 0 := Derivation.map_algebraMap D κ
-  have subgroupEquivIdentity := S.base_isApproximateDerivation
-  have hJ0Impl := symbolStrictBound D S.baseValuation S.δ0 (S.δ d) subgroupEquivIdentity φ hφ hs0 (b 0) (b 1) (b 3) c Q
+  have argumentInProof_506 := S.base_isApproximateDerivation
+  have hJ0Impl := symbolStrictBound D S.baseValuation S.δ0 (S.δ d) argumentInProof_506 φ hφ hs0 (b 0) (b 1) (b 3) c Q
     hb0Impl hb1 coeffInProof_53 hc4Impl hDrestrict (maxWronskianRatio D S.baseValuation a) hep l1 l2Impl hn
   set J := 4 * symbol D (S.δ d) (c * (b 0 / b 1)) (b 1 / b 3) with hJdef
   have hJcImpl : S.baseValuation J = maxWronskianRatio D S.baseValuation a := by

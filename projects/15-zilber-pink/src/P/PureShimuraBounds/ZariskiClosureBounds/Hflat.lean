@@ -105,7 +105,7 @@ theorem lift {R D : ℕ} (hM : ∀ i j, (M i j).totalDegree ≤ R ∧ ∀ m, (M 
       x ∈ Submodule.span (MvPolynomial σ (IsLocalRing.ResidueField V)) {y | N *ᵥ y = 0 ∧ ∀ j, (y j).totalDegree ≤ D})
     (smImpl : HasMaxIdealPreimage V M fun v => ∀ j, (v j).totalDegree ≤ D) : HasMaxIdealPreimage V M (subringMvPolynomial_2 (· ∈ V)) := fun v v1 v2 => by
   have up := fun (P : MvPolynomial σ K) (h : ∀ m, P.coeff m ∈ V) => natDegreeEqQ V.subtype P fun m => ⟨⟨_, h m⟩, rfl⟩
-  have totalDegreeIffEval := fun P : MvPolynomial σ _ => natDegreeEqQ (IsLocalRing.residue V) P fun _ => IsLocalRing.residue_surjective _
+  have argumentInProof_518 := fun P : MvPolynomial σ _ => natDegreeEqQ (IsLocalRing.residue V) P fun _ => IsLocalRing.residue_surjective _
   choose N n1 n2Impl using fun i j => up _ (hM i j).2
   obtain rfl : (of N).map (map V.subtype) = M := Matrix.ext n1
   replace he := he ((of N).map (map (IsLocalRing.residue V))) fun i j => (matrixIdentity_110 _ _).trans ((n2Impl i j).trans (hM i j).1)
@@ -121,7 +121,7 @@ theorem lift {R D : ℕ} (hM : ∀ i j, (M i j).totalDegree ≤ R ∧ ∀ m, (M 
     generalize map (IsLocalRing.residue V) ∘ u = g at this
     induction this using Submodule.span_induction with
     | mem g h =>
-      choose t t1 t2 using fun j => totalDegreeIffEval (g j)
+      choose t t1 t2 using fun j => argumentInProof_518 (g j)
       obtain rfl : map (IsLocalRing.residue V) ∘ t = g := funext t1
       obtain ⟨w, w1Impl, w2Impl⟩ := smImpl (map V.subtype ∘ t) (fun j => (matrixIdentity_110 _ _).trans ((t2 j).trans (h.2 j))) 
         (by rw [mv]; exact finrankBound.1 ((mv _ t).symm.trans h.1))
@@ -136,7 +136,7 @@ theorem lift {R D : ℕ} (hM : ∀ i j, (M i j).totalDegree ≤ R ∧ ∀ m, (M 
       exact ⟨k + l, by rw [mulVec_add, p, q, add_zero], funext fun _ => map_add _ _ _⟩
     | smul c _ _ p =>
       obtain ⟨k, p, rfl⟩ := p
-      obtain ⟨c, rfl, -⟩ := totalDegreeIffEval c
+      obtain ⟨c, rfl, -⟩ := argumentInProof_518 c
       exact ⟨c • k, by rw [mulVec_smul, p, smul_zero], funext fun _ => map_mul _ _ _⟩
   exact ⟨map V.subtype ∘ (u - k), by rw [mv, mv, mulVec_sub, k1Impl, sub_zero], finrankBound.1 (by rw [constantCoeffEqAdd, k2Impl, sub_self])⟩
 theorem homogeneousComponentEqBind {P : MvPolynomial σ K} {R : ℕ} (h : P.IsHomogeneous R) (d : ℕ) (Q : MvPolynomial σ K) :

@@ -112,7 +112,7 @@ theorem indexDistinct_4 {t : ℕ} {K : intermediateFieldInProof_5} [NumberField 
         ((pIdentity_5 fin).imp fun S k γ => k (restrictImpl le₁ γ))
   obtain ⟨Y, -, hY, -⟩ :=
     z.cardIdentity (le₁.trans le₂) fun γ => lift _ ⟨(fix (restrictImpl le₂ γ)).1 γ.2, γ.2 _ (le₂ hζ)⟩
-  obtain ⟨Z, weierstrassPIdentity, hZImpl⟩ := latticeEqSubmodule Y
+  obtain ⟨Z, argumentInProof_523, hZImpl⟩ := latticeEqSubmodule Y
   choose! a ha using k.gEqInl
   refine ⟨_, Z, submoduleMatrixDistinct.1, submoduleMatrixDistinct.2.trans (logSubmatrixDet.trans (Nat.mul_le_mul_left _ (logInProof_16.trans
     (Nat.mul_le_mul_right _ (le_add_self.trans ht))))), Set.encard_le_encard_of_injOn (f := fun P =>
@@ -120,7 +120,7 @@ theorem indexDistinct_4 {t : ℕ} {K : intermediateFieldInProof_5} [NumberField 
       (fun P hP => hZImpl _ fun γ => hY γ _ _ fun i => ?_) fun P hP Q hQ h => ?_⟩
   · rcases factor i (a P) with h | h <;> rw [h]
     exacts [by rw [ha P hP.1]; exact hP.2 _, by rw [map_zero, smul_zero]]
-  rw [QuotientAddGroup.eq_iff_sub_mem, weierstrassPIdentity, ← map_sub] at h
+  rw [QuotientAddGroup.eq_iff_sub_mem, argumentInProof_523, ← map_sub] at h
   replace h := inj _ h
   rwa [map_sub, sub_eq_zero, ha P hP.1, ha Q hQ.1] at h
 

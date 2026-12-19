@@ -125,7 +125,7 @@ theorem oneBound_274 (g1 : submonoidInProof) (int : MvPolynomialTopCondition_49)
     (by omega)) (powBoundInProof_11 h (by omega))) r) (fun _ _ p => p.le B.s' hj (by omega))
     (o.valuationBound_4 (fun _ _ p => p) (singleEqMul h le_rfl (univIdentitySupIdentityEq h le_rfl le_rfl) (by omega)))
   obtain ⟨oneMemPow, powBoundInProof⟩ := g0Impl.subalgebraSubring fun _ _ p => ⟨(p.left hj).1, p.2.1⟩
-  have subMembership : ∀ s ≤ a, BinaryPolynomialTotalDegreeCondition_2 (fixedFieldMemIcc w.f j ξ s) (fixedFieldMemIcc w.f' j η s) (W ^ (t * c₄ + t)) (w.subringInProof_13 cc _ (j + s) (n + (n₁ + 1))) ∧
+  have argumentInProof_508 : ∀ s ≤ a, BinaryPolynomialTotalDegreeCondition_2 (fixedFieldMemIcc w.f j ξ s) (fixedFieldMemIcc w.f' j η s) (W ^ (t * c₄ + t)) (w.subringInProof_13 cc _ (j + s) (n + (n₁ + 1))) ∧
       AlgebraicIndependentIntermediate (fixedFieldMemIcc w.f j ξ s) ∧ ((m + 1 : ℕ) : ℕ∞) ≤ finrankLeMinpoly AlgebraicClosureCarrier (Sum.elim (fixedFieldMemIcc w.f j ξ s) (fixedFieldMemIcc w.f' j η s)) ∧
       Top (AevalNormCondition (w.subringInProof_13 cc (1 / (W ^ e : ℕ)) (j + s) n) (W ^ κ)) (Sum.elim (fixedFieldMemIcc w.f j ξ s) (fixedFieldMemIcc w.f' j η s)) := fun s hs => by
     have l : s ≤ a + n + (n₁ + 1) := by omega
@@ -139,9 +139,9 @@ theorem oneBound_274 (g1 : submonoidInProof) (int : MvPolynomialTopCondition_49)
     exact ⟨g, i', r', (H _ (by omega)).top i' (g.mono (fun _ _ p => p.le B.s' (by omega) (by omega))
       (powBoundInProof_11 h (by omega))).on r'⟩
   obtain ⟨s, hs, η', y1Impl, y2, hRLeY⟩ := nb _ _ w.f w.f' j a Ω ξ η T2Impl (fun _ h => h.1) (oneMemPow.le (by omega)) (powBoundInProof.le (by omega))
-    (subMembership a le_rfl).2.2.2 (lt_of_lt_of_le (by norm_cast; omega) (subMembership a le_rfl).2.2.1)
+    (argumentInProof_508 a le_rfl).2.2.2 (lt_of_lt_of_le (by norm_cast; omega) (argumentInProof_508 a le_rfl).2.2.1)
     ((univIdentitySupIdentityEq h le_rfl le_rfl).trans_lt ((Nat.pow_lt_pow_right h (by omega)).trans_le (B.s'.powLeValuationBound (by omega)).1))
-  obtain ⟨g, i', -, evalEqSuccAbove⟩ := subMembership s hs.le
+  obtain ⟨g, i', -, evalEqSuccAbove⟩ := argumentInProof_508 s hs.le
   have hPowBoundIdentity := powBoundInProof s (by omega)
   have l1 : j + s + (n₁ + 1) ≤ L := by omega
   have l2Impl : j + s + (n + (n₁ + 1)) ≤ L := by omega

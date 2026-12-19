@@ -78,17 +78,17 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
     ⟨matrixCondition_2 ((J α).mean _ (hValuationIdentityEqInr_3.1 α)), (J α).fix _ (hValuationIdentityEqInr_3.1 α)⟩
   obtain ⟨𝒦, spanInProof_19, hBox_38, -⟩ := matrixConditionMembership hValuationIdentityEqInr_3.2 hxNImpl
   have submoduleZMod_124 : (famBox e J u).Y V = boxSum Finset.univ x := rfl
-  let detEqFromCols : Pl ⊕ rInProof_4 → w.A.M.F := fun k =>
+  let argumentInProof_458 : Pl ⊕ rInProof_4 → w.A.M.F := fun k =>
     Sum.elim (fun π => boxSum Finset.univ fun i : Fin 2 => x (BoxDepthTheory.inlInProof_15 e π i)) (fun i => x (e (Sum.inr i))) k
-  have hByIdentity_476 : ∀ k, detEqFromCols k ∈ 𝒦 := by
+  have hByIdentity_476 : ∀ k, argumentInProof_458 k ∈ 𝒦 := by
     intro k
     cases k with
     | inl π => exact spanInProof_19.spanMembership fun i _ => hBox_38 _
     | inr i => exact hBox_38 _
-  have hreg : boxSum Finset.univ x = boxSum Finset.univ detEqFromCols := by
+  have hreg : boxSum Finset.univ x = boxSum Finset.univ argumentInProof_458 := by
     refine spanInProof_19.spanIdentity_28 (fun α _ => hBox_38 α) (fun k _ => hByIdentity_476 k) fun z hz => ?_
     rw [Fintype.sum_sum_type]
-    simp only [detEqFromCols, Sum.elim_inl, Sum.elim_inr]
+    simp only [argumentInProof_458, Sum.elim_inl, Sum.elim_inr]
     rw [← Equiv.sum_comp e, Fintype.sum_sum_type, Fintype.sum_prod_type]
     congr 1
     refine Finset.sum_congr rfl fun π _ => ?_
@@ -179,7 +179,7 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
     exact absurd h (by decide)
   have onePoint_33 : ∀ π, (famBox BoxDepthTheory.emptyInProof (fun i => J (BoxDepthTheory.inlInProof_15 e π i)) u).Y
       (fun o => zMod_2 (fun i => B' o (BoxDepthTheory.inlInProof_15 e π i)) (fun i => Z o (BoxDepthTheory.inlInProof_15 e π i))) =
-      detEqFromCols (Sum.inl π) := by
+      argumentInProof_458 (Sum.inl π) := by
     intro π
     refine spanIdentity fun i _ => ?_
     show (J (BoxDepthTheory.inlInProof_15 e π i)).Y _ = (J (BoxDepthTheory.inlInProof_15 e π i)).Y (elimInProof_4 (BoxDepthTheory.inlInProof_15 e π i))
@@ -189,7 +189,7 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
     · exact (InjectiveElimCondition.zModIdentity_23 BoxDepthTheory.emptyInProof u _ ()).trans (InjectiveElimCondition.zModIdentity_23 e u (V o) π).symm
     · exact (InjectiveElimCondition.boxSurjectiveEq BoxDepthTheory.emptyInProof u _ 1 hHcpos).trans
         (InjectiveElimCondition.boxSurjectiveEq e u (V o) (e.lo π) (hLogLeT_4 π)).symm
-  have hInrIdentity_5 : ∀ i, (J (e (Sum.inr i))).Y (fun o => zMod_2 (B' o) (Z o) (e (Sum.inr i))) = detEqFromCols (Sum.inr i) := by
+  have hInrIdentity_5 : ∀ i, (J (e (Sum.inr i))).Y (fun o => zMod_2 (B' o) (Z o) (e (Sum.inr i))) = argumentInProof_458 (Sum.inr i) := by
     intro i
     show (J (e (Sum.inr i))).Y _ = (J (e (Sum.inr i))).Y (elimInProof_4 (e (Sum.inr i)))
     congr 1
@@ -200,7 +200,7 @@ theorem matrixIdentity_591 {w : ZeroFreeHalfPlane.PairMemDomUpperData} {Pl rInPr
     FamilyOperations.comapGt (boxGtZMod (Q := fun i => Q (BoxDepthTheory.inlInProof_15 e π i))
       (N := fun i => N (BoxDepthTheory.inlInProof_15 e π i))) _ (BoxDepthTheory.submoduleZModFinrankIdentity e hBZ π)
   have hFilterIdentity := (iffCardSubmoduleIndep.1 (show IsUniformLocal fun ω α => V ω α from hV)).1
-  have hx : ∀ k, (detEqFromCols k).firstMoment = 0 ∧ ResidueGeometry.IsFixedByStabilizer (submoduleExpIdentity_31 k) (detEqFromCols k) := by
+  have hx : ∀ k, (argumentInProof_458 k).firstMoment = 0 ∧ ResidueGeometry.IsFixedByStabilizer (submoduleExpIdentity_31 k) (argumentInProof_458 k) := by
     intro k
     cases k with
     | inl π =>

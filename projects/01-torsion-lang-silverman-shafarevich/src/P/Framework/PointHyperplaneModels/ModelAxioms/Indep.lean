@@ -10,15 +10,15 @@ namespace ArithmeticProofFramework.ResidueGeometry.PairSmulSmulIffPairAddSmulAdd
 section Plane
 variable {k V X : Type*} [Field k] [AddCommGroup V] [Module k V] {P : Submodule k V} {B : V → V → X}
   (symm : ∀ u v, B u v = B v u) (scale : ∀ (c : k) u v, c ≠ 0 → B (c • u) v = B u v)
-  (mvPolynomialDvdAeval : ∀ u ∈ P, ∀ v ∈ P, LinearIndependent k ![u, v] → B (u + v) v = B u v)
-include symm scale mvPolynomialDvdAeval
+  (argumentInProof_489 : ∀ u ∈ P, ∀ v ∈ P, LinearIndependent k ![u, v] → B (u + v) v = B u v)
+include symm scale argumentInProof_489
 
 theorem addIdentity_430 {u v : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : LinearIndependent k ![u, v]) {a : k} (ha : a ≠ 0)
     (b : k) : B (a • u + b • v) v = B u v := by
   obtain rfl | hb := eq_or_ne b 0
   · rw [zero_smul, add_zero, scale a u v ha]
   have h' : LinearIndependent k ![a • u, b • v] := (LinearIndependent.pair_smul_smul_iff ha.isUnit hb.isUnit).2 h
-  have := mvPolynomialDvdAeval _ (P.smul_mem a hu) _ (P.smul_mem b hvImpl) h'
+  have := argumentInProof_489 _ (P.smul_mem a hu) _ (P.smul_mem b hvImpl) h'
   rwa [symm _ (b • v), scale b v _ hb, symm _ (b • v), scale b v _ hb, symm v, symm v, scale a u v ha] at this
 
 theorem addIdentity_432 {u v : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : LinearIndependent k ![u, v]) {a b c d : k}
@@ -29,8 +29,8 @@ theorem addIdentity_432 {u v : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : LinearI
     simpa using this
   have e : c • u + d • v = ((a * d - b * c) / a) • v + (c / a) • (a • u + b • v) := by
     match_scalars <;> (field_simp; try ring)
-  rw [← addIdentity_430 symm scale mvPolynomialDvdAeval hu hvImpl h ha b, symm _ v, symm, e]
-  exact addIdentity_430 symm scale mvPolynomialDvdAeval hvImpl (P.add_mem (P.smul_mem a hu) (P.smul_mem b hvImpl)) h'
+  rw [← addIdentity_430 symm scale argumentInProof_489 hu hvImpl h ha b, symm _ v, symm, e]
+  exact addIdentity_430 symm scale argumentInProof_489 hvImpl (P.add_mem (P.smul_mem a hu) (P.smul_mem b hvImpl)) h'
     (div_ne_zero (sub_ne_zero.2 det) ha) _
 
 theorem spanIdentity_32 {u v u' v' : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : LinearIndependent k ![u, v])
@@ -48,8 +48,8 @@ theorem spanIdentity_32 {u v u' v' : V} (hu : u ∈ P) (hvImpl : v ∈ P) (h : L
   obtain rfl | ha := eq_or_ne a 0
   · have hb : b ≠ 0 := fun e => det (by simp [e])
     rw [add_comm _ (b • v), add_comm _ (d • v), symm u v,
-      addIdentity_432 symm scale mvPolynomialDvdAeval hvImpl hu (LinearIndependent.pair_symm_iff.1 h) hb det.symm]
-  · rw [addIdentity_432 symm scale mvPolynomialDvdAeval hu hvImpl h ha det]
+      addIdentity_432 symm scale argumentInProof_489 hvImpl hu (LinearIndependent.pair_symm_iff.1 h) hb det.symm]
+  · rw [addIdentity_432 symm scale argumentInProof_489 hu hvImpl h ha det]
 end Plane
 
 variable {p : ℕ} [Fact p.Prime] {u v : FpSpace p} {φ ψ : FpDual p}

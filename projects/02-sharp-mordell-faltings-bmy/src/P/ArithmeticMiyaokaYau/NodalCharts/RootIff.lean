@@ -124,7 +124,7 @@ theorem fieldEquivMatrixCondition (hk : Scheme.CMFieldPropertiesCentreSmoothCurv
     ((hk.sections O _ G.t _ ga).2.1 _).1 (ofNatCond b).1 z hz
   have lb : ∀ z ∈ G.b.opensRange, ∀ b, ι' b ∈ localRing z := fun z hz b =>
     ((hk.sections O _ G.t _ gb).2.1 _).1 (hValuationEqOne_5 b).1 z hz
-  have evalEqFderiv : ∀ z ∉ G.a.opensRange, z ∈ G.b.opensRange := fun z => (G.cover.ge (Set.mem_univ z)).resolve_left
+  have argumentInProof_463 : ∀ z ∉ G.a.opensRange, z ∈ G.b.opensRange := fun z => (G.cover.ge (Set.mem_univ z)).resolve_left
   have cc : ∀ a, ι' (algebraMap O _ a) = ι (algebraMap O _ a) := fun a => by
     rw [natAddIdentity, natAddIdentity_2, AlgHom.commutes, AlgHom.commutes]
   obtain ⟨u, hu⟩ : ∃ u, u = -ι ⟨x, m⟩ ^ 2 := ⟨_, rfl⟩
@@ -132,10 +132,10 @@ theorem fieldEquivMatrixCondition (hk : Scheme.CMFieldPropertiesCentreSmoothCurv
   have u1 : u⁻¹ = -ι' ⟨x⁻¹, m'⟩ ^ 2 := by rw [hu, eq_inv_of_mul_eq_one_left e1, inv_neg, inv_pow]
   have arithmeticActionDistBound : ∀ z, z ∈ G.a.opensRange ↔ u ∈ localRing z := fun z => ⟨fun h => hu ▸ neg_mem (pow_mem (la z h _) 2),
     fun h => by_contra fun hz => hz (rangeIffPresheaf hk G.t G.a ga c3Impl (neg_mem_iff.1 (hu ▸ h)) fun a =>
-      cc a ▸ lb z (evalEqFderiv z hz) _)⟩
+      cc a ▸ lb z (argumentInProof_463 z hz) _)⟩
   have ub : ∀ z, z ∈ G.b.opensRange ↔ u⁻¹ ∈ localRing z := fun z => ⟨fun h => u1 ▸ neg_mem (pow_mem (lb z h _) 2),
     fun h => by_contra fun hz => hz (rangeIffPresheaf hk G.t G.b gb hDistEqBy (neg_mem_iff.1 (u1 ▸ h)) fun a =>
-      cc a ▸ la z (by_contra fun h' => hz (evalEqFderiv z h')) _)⟩
+      cc a ▸ la z (by_contra fun h' => hz (argumentInProof_463 z h')) _)⟩
   have one : ∀ z : G.X, IsUnitAt z 1 := fun z => ⟨one_ne_zero, one_mem _, by simp⟩
   rw [← hu] at e3Impl
   obtain ⟨c, caImpl, cbImpl⟩ : ∃ c : G.X → G.X.functionField, (∀ z ∈ G.a.opensRange, c z = 1) ∧ ∀ z ∉ G.a.opensRange, c z = u :=
@@ -147,13 +147,13 @@ theorem fieldEquivMatrixCondition (hk : Scheme.CMFieldPropertiesCentreSmoothCurv
       · rw [caImpl z hz, one_pow, div_one]
         exact ⟨one_mem _, iff_of_true hz (one z)⟩
       · rw [cbImpl z hz, pow_one, one_div]
-        exact ⟨(ub z).1 (evalEqFderiv z hz), iff_of_false hz fun h => hz ((arithmeticActionDistBound z).2 (inv_inv u ▸ h.2.2))⟩
-    · refine ⟨1, one_pos, u, _, evalEqFderiv y hy, isAffineOpen_opensRange _, fun z => ?_⟩
+        exact ⟨(ub z).1 (argumentInProof_463 z hz), iff_of_false hz fun h => hz ((arithmeticActionDistBound z).2 (inv_inv u ▸ h.2.2))⟩
+    · refine ⟨1, one_pos, u, _, argumentInProof_463 y hy, isAffineOpen_opensRange _, fun z => ?_⟩
       by_cases hz : z ∈ G.a.opensRange
       · rw [caImpl z hz, one_pow, div_one, ub]
         exact ⟨(arithmeticActionDistBound z).1 hz, fun h => ⟨u0, (arithmeticActionDistBound z).1 hz, h⟩, fun h => h.2.2⟩
       · rw [cbImpl z hz, pow_one, div_self u0]
-        exact ⟨one_mem _, iff_of_true (evalEqFderiv z hz) (one z)⟩
+        exact ⟨one_mem _, iff_of_true (argumentInProof_463 z hz) (one z)⟩
   obtain ⟨U, hU⟩ : ∃ U : G.X → G.X.Opens, ∀ y, y ∈ U y ∧ IsNodalChart G.t (U y) (c y • θ) ∧ ∀ z ∈ U y,
       IsUnitAt z (c y / c z) ∧ (¬(G.t.stalkMap z).hom.FormallySmooth → PolynomialVleftCondition G.t (U y) (c y • θ) z n) := by
     refine ⟨fun z => if z ∈ G.a.opensRange then G.a.opensRange else G.b.opensRange, fun y => ?_⟩
@@ -166,7 +166,7 @@ theorem fieldEquivMatrixCondition (hk : Scheme.CMFieldPropertiesCentreSmoothCurv
       obtain ⟨s, hs, h5⟩ := ofNatCond_2 r b hb
       exact h3 r (by simpa using h) s hs b h5
     · rw [cbImpl y hy, ← e3Impl]
-      refine ⟨evalEqFderiv y hy, hCardEqGcongr, fun z hz => ⟨?_, fun h => ?_⟩⟩
+      refine ⟨argumentInProof_463 y hy, hCardEqGcongr, fun z hz => ⟨?_, fun h => ?_⟩⟩
       · by_cases h : z ∈ G.a.opensRange
         · rw [caImpl z h, div_one]
           exact ⟨u0, (arithmeticActionDistBound z).1 h, (ub z).1 hz⟩

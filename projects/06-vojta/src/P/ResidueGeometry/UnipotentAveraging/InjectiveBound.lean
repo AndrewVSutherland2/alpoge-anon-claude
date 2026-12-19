@@ -42,7 +42,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.dLeArithmetic (hA : NumberF
   have height : (hiN s.subringMembership s.lam : ℝ) * s.lam ^ c ≤ 2 * s.lam ^ (c + 1) := by
     rw [pow_succ', ← mul_assoc]
     gcongr
-  obtain ⟨w, hw, isOpenMemTarget, red⟩ := box y _ R _ D _ hy (hG.smul hA (hiN s.subringMembership s.lam)) (hR.trans (finrankEqSubmodule (by norm_num)))
+  obtain ⟨w, hw, argumentInProof_479, red⟩ := box y _ R _ D _ hy (hG.smul hA (hiN s.subringMembership s.lam)) (hR.trans (finrankEqSubmodule (by norm_num)))
     (range.trans (expIdentity.trans (finrankEqSubmodule (by norm_num)))) (hD.trans submoduleMvPolynomial) (height.trans (hJImpl.trans submoduleMvPolynomial))
   have pos : 0 < s.tiImpl 16 := anti.2.2.1 16
   have one : s.tiImpl 16 ≤ 1 := anti.2.2.2 (Nat.zero_le 16)
@@ -97,7 +97,7 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.injectiveBound (hA : Number
       _ = s.lam ^ 42 := by ring
   obtain ⟨h₁, h₂⟩ := labIdentity_3 g (σ := σ) hA pos fin cellInProof
   obtain ⟨E, hE, hH, hg⟩ := dataIdentity h h₁
-  have dEqAdd : E.sumR = 2 * r := by simp [hE, BinaryForms.Data.sumR, dataInProof_2]
+  have argumentInProof_457 : E.sumR = 2 * r := by simp [hE, BinaryForms.Data.sumR, dataInProof_2]
   have sum : ∑ v, d.D (E.z v) ≤ s.J ^ 4 := by
     have e : ∑ v, d.D (E.z v) = d.D z₀ * s.lam ^ 16 := by
       have inv : (s.polynomialMvPolynomial 16 : ℝ) * s.lam ^ 16 = 1 := by rw [lamIdentity_5 l₀.le]; exact lamIdentity_8 l₀ 0 16
@@ -107,10 +107,10 @@ theorem _root_.Arithmetic.AbsoluteValueCastCondition.injectiveBound (hA : Number
       _ ≤ s.J ^ 2 * s.J := by gcongr; linarith
       _ ≤ s.J ^ 4 := by rw [← pow_succ]; exact pow_le_pow_right₀ hJ₁ (by norm_num)
   refine (fib E ?_ ?_ sum).mono le_rfl fun p hp h' x hx => (distLeMul_18 g p.1 h h' hE hg hp x hx).trans ?_
-  · rw [dEqAdd, pow_succ']
+  · rw [argumentInProof_457, pow_succ']
     push_cast
     gcongr
-  · rw [dEqAdd, hH]
+  · rw [argumentInProof_457, hH]
     push_cast
     exact log.trans (le_self_pow₀ (by linarith) (by norm_num))
   · exact mul_le_of_le_one_left (anti.2.2.1 21).le one

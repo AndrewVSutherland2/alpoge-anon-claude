@@ -47,15 +47,15 @@ def ProjectiveVarietiesCondition_15 : Prop := ∀ (ι K L : Type) [Fintype ι] [
 
 def CharZeroAbsoluteValueCondition_11 : Prop := affineHeightIdeal fun σ c => 0 < c ∧ ∀ (k T p q h m : ℕ) (K : Type) [Field K] [CharZero K]
   (y : Fin T → K) (τ : Fin p → K) (z : Fin q → K) (t : Fin h → Fin q → Fin p → K) (π : (Fin m → Fin p) → K)
-  (w : AbsoluteValue K ℝ) (v : Fin m → Fin p → K) (logLeNatAbs : Fin m → Fin q → K) (o : Option (Fin p)), k + q + h + m ≤ σ →
-  (∀ l, z l ≠ 0) → (∀ j i a, v i a = ∑ l, t j l a * logLeNatAbs i l) →
+  (w : AbsoluteValue K ℝ) (v : Fin m → Fin p → K) (argumentInProof_481 : Fin m → Fin q → K) (o : Option (Fin p)), k + q + h + m ≤ σ →
+  (∀ l, z l ≠ 0) → (∀ j i a, v i a = ∑ l, t j l a * argumentInProof_481 i l) →
   (MvPolynomialSubmoduleSubgroupData k (fun _ : Unit => (0 : K)) (fun j (u : Option (Fin p) × (Fin m → Fin q)) =>
-      projectiveVarieties (u.1.elim 1 τ * singleIdentity_2 π (t j ∘ u.2))) (fun _ _ => 0) → ∀ Λ : ℝ, 1 ≤ Λ → (∀ i l, w (logLeNatAbs i l) ≤ Λ) →
+      projectiveVarieties (u.1.elim 1 τ * singleIdentity_2 π (t j ∘ u.2))) (fun _ _ => 0) → ∀ Λ : ℝ, 1 ≤ Λ → (∀ i l, w (argumentInProof_481 i l) ≤ Λ) →
     ((∀ N : ℕ, 0 < N → 1 ≤ w N) → w (o.elim 1 τ * singleIdentity_2 π v) ≤ c * Λ ^ m) ∧
       (IsNonarchimedean w → w (c * (o.elim 1 τ * singleIdentity_2 π v)) ≤ Λ ^ m)) ∧
   (MvPolynomialSubmoduleSubgroupData k y (fun j => Sum.elim (fun u : Option (Fin p) × (Fin m → Fin q) => projectiveVarieties (u.1.elim 1 τ * singleIdentity_2 π (t j ∘ u.2)))
       fun l : Fin q ⊕ Fin q => projectiveVarieties_3 (t j (l.elim id id)) (l.elim z fun l => (z l)⁻¹)) (fun _ _ => 0) →
-    IsNonarchimedean w → w c = 1 → (∀ i, w (y i) ≤ 1) → (∀ i l, w (z l) = 1 → w (logLeNatAbs i l) ≤ 1) →
+    IsNonarchimedean w → w c = 1 → (∀ i, w (y i) ≤ 1) → (∀ i l, w (z l) = 1 → w (argumentInProof_481 i l) ≤ 1) →
       w (o.elim 1 τ * singleIdentity_2 π v) ≤ 1)
 
 def NumberFieldHeightCondition_4 : Prop := affineHeightIdeal fun σ c => ∀ (k T : ℕ) (K : Type) [Field K] [NumberField K] (y : Fin T → K) (x : K), k + T ≤ σ →

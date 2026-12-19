@@ -188,7 +188,7 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
     simpa only [univ_unique, sum_singleton, map_one, star_one, one_smul, one_mul, k.one] using factorialBound _ (.inl (.inl rfl)) 2
   have e3Impl : 1 + s x + grpOver (s x) = 1 + (q ^ 3 * N) • q ^ 5 • (s u + grpOver (s u)) := by
     simp only [← hx, map_nsmul]; module
-  have rangeMeasure : s x * up Z e = s x := by rw [← (t.sl (CardBoxCondition eCImpl) x).2, ← hx, smul_mul_assoc, valuationIdentity_15]
+  have argumentInProof_501 : s x * up Z e = s x := by rw [← (t.sl (CardBoxCondition eCImpl) x).2, ← hx, smul_mul_assoc, valuationIdentity_15]
   obtain ⟨h1, h2, h3, h4⟩ := f.pull (O := O) τ (fun z m => ⟨(isIntegral_algHom_iff (algebraMap Z R).toIntAlgHom inj).1 (r.st _ m).2.1,
     fun h => by_contra fun z0 => by
       obtain ⟨v, hvImpl⟩ := (r.cenImpl _ fun _ => (Algebra.commutes z _).symm).2 m ((map_ne_zero_iff _ inj).2 z0)
@@ -200,9 +200,9 @@ theorem primeBound (f : modularFormInProof ψ a e A C U Ψ) (sBImpl : MatrixSymC
       simp only [map_mul, map_add, map_one] at prodEqMul
       rw [map_add, map_add, sk.ackMembership, ← t.hStarEqGrpOver, show ringHomEqSupport ψ (s x) = grpOver (s (star x)) by rw [t.hStarEqGrpOver, mapMatrixIdentity_11, grpOverIdentity_11]]
       linear_combination (norm := noncomm_ring) m1 + prodEqMul + oneMemPow (star x) x + powBoundInProof (star x) x) (by
-      have := congrArg grpOver rangeMeasure
+      have := congrArg grpOver argumentInProof_501
       rw [map_mul, mapMatrixIdentity_4] at this
-      linear_combination (norm := noncomm_ring) -rangeMeasure - this) fun y p h => by
+      linear_combination (norm := noncomm_ring) -argumentInProof_501 - this) fun y p h => by
       have := sc (CardBoxCondition p) (hx ▸ (submoduleInProof_54 (maxInProof_7 y ⟨p, h⟩)).smul_right _ : Commute (κ y) x)
       exact ((Commute.one_right _).add_right this).add_right (by simpa only [mapMatrixIdentity_4] using this.map grpOver)
   have bG : grpOver (subringInProof_10 Ψ (1 + s x + grpOver (s x))) = subringInProof_10 Ψ (1 + s x + grpOver (s x)) := by
@@ -258,7 +258,7 @@ theorem commuteIdentity_3 (f : modularFormInProof ψ a e (Algebra.adjoin ℚ S')
     ⟨_, le_rfl, SiegelOptimalBounds.polynomialIdentity_2 g₀ (SiegelOptimalBounds.Le.mono (j := 1) (.add (.subInProof_2 le_rfl) (b := 1) .of_le_65536))⟩
   have c1 : c₀ ≤ c := (SiegelOptimalBounds.up t2).trans cl.le
   have c2 : 2 ≤ c := (le_trans (by norm_num) (g₀.E 17)).trans cl.le
-  obtain ⟨tb, ltOfLeOfNeSubAddCancel, htbImpl⟩ : ∃ tb ≤ c, ∀ x ∈ T, ∀ m (X : M m ℚ), x.charpoly.aeval X = 0 → X.trace ≤ m * tb :=
+  obtain ⟨tb, argumentInProof_482, htbImpl⟩ : ∃ tb ≤ c, ∀ x ∈ T, ∀ m (X : M m ℚ), x.charpoly.aeval X = 0 → X.trace ≤ m * tb :=
     ⟨n * SiegelOptimalBounds.E 15 Q, (SiegelOptimalBounds.up (SiegelOptimalBounds.polynomialIdentity_2 g₀ (SiegelOptimalBounds.Le.mono (j := 1) (.mul (.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 15 ((Nat.le_mul_self n).trans hMulLeQ)))
       (.subInProof_2 le_rfl))))).trans cl.le, fun x p m => traceLeMul_2 fun i j => PureShimuraBounds.B.arithmeticActionLeC (t1 x (.inl p) i j)⟩
   have d1 := fun x p => powMembership_24 g₀ hMulLeQ lin hS.ge boxSubmoduleZMod modularFormEta (hS.le (t3Impl p)) (t1 x (.inl p)) cl
@@ -306,7 +306,7 @@ theorem commuteIdentity_3 (f : modularFormInProof ψ a e (Algebra.adjoin ℚ S')
         have := htbImpl x p m (κ x) ((Polynomial.aeval_algHom_apply (AlgHom.ofLinearMap (κ ∘ₗ (B a).val.toLinearMap) k.one fun x y =>
           k.mul x.2 y.2) ⟨x, t3Impl p⟩ _).trans ((congrArg κ ((Polynomial.aeval_algHom_apply (B a).val _ _).symm.trans
             (aeval_self_charpoly x))).trans (map_zero κ)))
-        have l : m * tb ≤ q ^ c := (Nat.mul_le_mul mvPolynomialInProof_5 ((ltOfLeOfNeSubAddCancel.trans c.self_le_factorial).trans (Nat.le_of_dvd q0 natDegreeBound))).trans
+        have l : m * tb ≤ q ^ c := (Nat.mul_le_mul mvPolynomialInProof_5 ((argumentInProof_482.trans c.self_le_factorial).trans (Nat.le_of_dvd q0 natDegreeBound))).trans
           ((sq q).ge.trans (Nat.pow_le_pow_right q0 c2))
         exact (Rat.cast_le.2 this).trans (by exact_mod_cast l)⟩) (fun x p => d2 x p _ _ θ q hk.one hk.mul natDegreeBound e4) N ⟨g, elimMono⟩ ⟨u, auImpl⟩ inlInr_2
     (Subtype.ext eg) hSInlInr (Subtype.ext g1) (Subtype.ext (mul_eq_one_comm.1 g1)) (Subtype.ext g2) continuousLinearMapInProof

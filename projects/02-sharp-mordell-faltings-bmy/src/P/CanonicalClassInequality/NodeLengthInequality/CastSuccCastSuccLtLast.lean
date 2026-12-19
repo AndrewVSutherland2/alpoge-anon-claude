@@ -45,9 +45,9 @@ end SubmoduleConditionBoundCondition
 
 open SubmoduleConditionBoundCondition in
 theorem closedShape : ArithmeticCondition_290 := by
-  intro k prodEqZero existsCastSubmatrix L Ω K _ _ _ _ _ t x₀ hb hK A A' hA r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases h ε e m M he hm hM b V hV
+  intro k prodEqZero argumentInProof_466 L Ω K _ _ _ _ _ t x₀ hb hK A A' hA r κ ν P G D IsOpenIsConnectedCondition MatrixPderivGtNotAndCases h ε e m M he hm hM b V hV
   have := hK.closed
-  obtain ⟨ex, g2, -, -⟩ := existsCastSubmatrix K V
+  obtain ⟨ex, g2, -, -⟩ := argumentInProof_466 K V
   obtain ⟨u, θ, x, hu, hθ, hx, xV, p, hp, ⟨c, p₀, hp₀, hc⟩, w, hs⟩ := h.shape b V hV
   have ho := overInProof_7 hV
   obtain ⟨h1, h2⟩ := hm b

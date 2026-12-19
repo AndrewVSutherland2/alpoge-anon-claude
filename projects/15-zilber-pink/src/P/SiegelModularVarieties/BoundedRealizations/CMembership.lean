@@ -90,13 +90,13 @@ theorem mvPolynomialEqZero_28 (h : MvPolynomial d ℂ) (V : (d → ℂ) → Set 
       rw [← Finset.prod_image (f := fun v => Y - v) i1Impl, ← Finset.prod_image (f := fun v => Y - v) i2Impl, e]
     exact ⟨existsFrameMulMembership.exists.choose_spec.1, fun Y => tendsto_nhds_unique_of_frequently_eq
       (analyticAtGtPolynomial x hx' Y x hxx).continuousAt (analyticAtGtPolynomial w hw Y x hx).continuousAt (existsFrameMulMembership.mono fun y hy => hy.2 Y)⟩
-  have isOpenMemTarget : ∀ w, MvPolynomial.eval w h ≠ 0 → ∀ᶠ x in 𝓝 w,
+  have argumentInProof_479 : ∀ w, MvPolynomial.eval w h ≠ 0 → ∀ᶠ x in 𝓝 w,
       (T x).card = (T w).card ∧ ∀ Y, ∏ φ ∈ T x, (Y - φ x) = ∏ φ ∈ T w, (Y - φ x) := fun w hw => by
     filter_upwards [ball_mem_nhds w (hr w hw), hUo.mem_nhds hw] with x a b using cmp w hw x a b
   obtain ⟨w₀, hw₀⟩ := hU.nonempty
   have hn : ∀ w, MvPolynomial.eval w h ≠ 0 → (T w).card = (T w₀).card := fun w hw =>
     hU.isPreconnected.constant (f := fun w => (T w).card) (fun x hx => (ContinuousAt.congr continuousAt_const
-      ((isOpenMemTarget x hx).mono fun y hy => hy.1.symm)).continuousWithinAt) hw hw₀
+      ((argumentInProof_479 x hx).mono fun y hy => hy.1.symm)).continuousWithinAt) hw hw₀
   generalize (T w₀).card = n at hn
   have hV : ∀ w, MvPolynomial.eval w h ≠ 0 → V w = (fun φ => φ w) '' (T w : Set ((d → ℂ) → ℂ)) := fun w hw =>
     t2 w hw w (mem_ball_self (hr w hw))
@@ -104,7 +104,7 @@ theorem mvPolynomialEqZero_28 (h : MvPolynomial d ℂ) (V : (d → ℂ) → Set 
       MvPolynomial.eval w h ^ N * ∏ φ ∈ T w, (Y - φ w) = MvPolynomial.eval w P := by
     intro Y
     refine mvPolynomialDistinct_6 h (fun w => ∏ φ ∈ T w, (Y - φ w)) hU (fun w hw => (analyticAtGtPolynomial w hw Y w (mem_ball_self (hr w hw))).congr
-      ((isOpenMemTarget w hw).mono fun y hy => (hy.2 Y).symm)) fun a ha => ?_
+      ((argumentInProof_479 w hw).mono fun y hy => (hy.2 Y).symm)) fun a ha => ?_
     obtain ⟨C, hC⟩ := hg a ha
     refine ⟨(‖Y‖ + |C|) ^ n + n * |C|, fun u u1 primrecGtUnpair => ?_⟩
     have hu := ha.2.1 u (show 0 < u.im by linarith)

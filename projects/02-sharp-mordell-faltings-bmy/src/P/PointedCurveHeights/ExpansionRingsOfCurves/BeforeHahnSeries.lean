@@ -810,8 +810,8 @@ include hO hB in
 theorem liftIff_4 (before : IndependentGeneratorDimensionData) {D : MvPolynomialPolynomialConstBallData O.toSubring g}
     (hD : D.IsAdmissibleImpl) (hDr : (D.map (algebraMap O.toSubring F)).ring = ι.range) (y : O⸨X⸩) :
     y ∈ D.ring ↔ ∃ b : B, lift hO hB b = y := by
-  have fromBlocksIdentity := before.cells.rootIff.genusInProof O.toSubring g D hD
-  have boundedDegreeRename_2 := fromBlocksIdentity.2.2.2.2.2.1 F (algebraMap O.toSubring F)
+  have argumentInProof_473 := before.cells.rootIff.genusInProof O.toSubring g D hD
+  have boundedDegreeRename_2 := argumentInProof_473.2.2.2.2.2.1 F (algebraMap O.toSubring F)
   have bl' := before.cells.rootIff.genusInProof F g _ boundedDegreeRename_2.1
   constructor
   · intro hy
@@ -825,7 +825,7 @@ theorem liftIff_4 (before : IndependentGeneratorDimensionData) {D : MvPolynomial
     ext n
     exact congrArg (fun z => HahnSeries.coeff z n) hx
   · rintro ⟨b, rfl⟩
-    rw [fromBlocksIdentity.1]
+    rw [argumentInProof_473.1]
     apply injectiveInProof_267 (algebraMap O.toSubring F) (fun x y e => Subtype.ext e)
     have hfin : (Function.support fun l : ℕ => (lift hO hB b).coeff (-(l : ℤ)) • D.f l).Finite :=
       (coeffDistinct_14 (lift hO hB b)).subset fun l hl h0 => hl (by
@@ -958,8 +958,8 @@ theorem isIntegrallyClosedInProof_9 [NumberField F] (before : IndependentGenerat
   have cot := (before.cells.extensionsInProof_3 g).2 O.toSubring D hD smImpl
     (AlgebraicClosure (ResidueField O.toSubring))
     ((algebraMap _ (AlgebraicClosure (ResidueField O.toSubring))).comp (residue O.toSubring))
-  have fromBlocksIdentity := before.cells.rootIff.genusInProof O.toSubring g D hD
-  have colIdentity := fromBlocksIdentity.2.2.2.2.2.1 (ResidueField O.toSubring) (residue O.toSubring)
+  have argumentInProof_473 := before.cells.rootIff.genusInProof O.toSubring g D hD
+  have colIdentity := argumentInProof_473.2.2.2.2.2.1 (ResidueField O.toSubring) (residue O.toSubring)
   have hIsIntegrallyClosedIdentity : IsIntegrallyClosed (D.map (residue O.toSubring)).ring :=
     isIntegrallyClosedInProof_5 before.cells.rootIff.genusInProof
       (algebraMap _ (AlgebraicClosure (ResidueField O.toSubring))) colIdentity.1 cot

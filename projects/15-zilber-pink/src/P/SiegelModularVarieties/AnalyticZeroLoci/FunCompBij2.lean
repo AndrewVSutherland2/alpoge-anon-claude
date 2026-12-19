@@ -62,14 +62,14 @@ theorem trdegEqCardinal (cn : BasisAevalIdentityCondition) (mid : SubmoduleSubmo
   have B2Impl : B ≤ 2 ^ d * B := le_mul_of_one_le_left (by positivity) (one_le_pow₀ one_le_two)
   generalize hk : Fintype.card (ColDetAbsoluteValueColData s i) = k
   refine ⟨(k.factorial * (2 * (2 ^ d * B) / r) ^ (n * k)) ^ 2 / cardEqT D y₁ ^ ρ, n * k * 2, fun y hy => ?_⟩
-  obtain ⟨t, aevalMemSubmodule, tt, rfl, mapDomainEqDegree⟩ := mid D U y₁ hU y hy
+  obtain ⟨t, aevalMemSubmodule, tt, rfl, argumentInProof_483⟩ := mid D U y₁ hU y hy
   refine ⟨t, aevalMemSubmodule, tt, rfl, fun z w A x hz hA e ev x1 hj => ?_⟩
   have t2 : ∀ x, t *ᵥ t *ᵥ x = x := fun x => by rw [mulVec_mulVec, tt, one_mulVec]
   have co := fun x hx => c1 _ (submonoidCondition.ofRealInProof aevalMemSubmodule.1) x hx _ (submonoidCondition.ofRealInProof_2 aevalMemSubmodule hx)
   choose M hM using fun a => g2 (g a * t.map ofReal)
   have M2 : of M * of M = 1 := Matrix.ext fun a => congrFun (sub_eq_zero.1 (g1 ((of M * of M) a - (1 : FlipCondition ρ ℂ) a) fun x hx => by
     have := (co x hx.1).2.1 (g a * t.map ofReal)
-    rw [mul_assoc, submonoidCondition.ofRealEqOne_2 tt, mul_one, hM a _ (mapDomainEqDegree x hx), Finset.sum_mul] at this
+    rw [mul_assoc, submonoidCondition.ofRealEqOne_2 tt, mul_one, hM a _ (argumentInProof_483 x hx), Finset.sum_mul] at this
     simp only [mul_assoc, ← (co x hx.1).2.1, hM _ x hx, Finset.mul_sum] at this
     simp only [Pi.sub_apply, sub_mul, Finset.sum_sub_distrib, Matrix.mul_apply, of_apply, Finset.sum_mul, mul_assoc, Matrix.one_apply, ite_mul,
       one_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
@@ -107,7 +107,7 @@ theorem trdegEqCardinal (cn : BasisAevalIdentityCondition) (mid : SubmoduleSubmo
       · exact ((pa (Q (g a)) _).fun_comp hz).congr (hContinuousAtIdentity.mono fun u m => by
           rw [Sum.elim_inl, (hQ _).2 _ (c.bij.1 _ m).1, (c.bij.1 _ m).2])
       · exact (pa _ _).fun_comp hz) (fun μ => ((ValuationMvPolynomialCondition (σ μ) _ (mem_ball_self tendstoGtAtTop)).1.comp_of_eq hvImpl rfl :)) ((ev.and hContinuousAtIdentity).mono fun u m μ => by
-      have a1 := mapDomainEqDegree _ m.1
+      have a1 := argumentInProof_483 _ m.1
       refine .trans ?_ (σ.sum_comp fun l => fromBlocks (κ⁻¹ • (of M)ᵀ) 0 0 1 l (σ μ) * G l (c.cd (t *ᵥ c.pt (z u)))).symm
       rw [mvPolynomialIffEval, Fintype.sum_sum_type]
       simp only [submonoidInProof, G2, (c.bij.2 _ a1.1).2.1, t2, (c.bij.1 _ m.2).2, ← (hQ _).2 _ a1.1]

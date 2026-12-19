@@ -50,16 +50,16 @@ private theorem inlIdentityIdentity_10 (h : ValuationMvPolynomialCondition Ω j 
   let G : AddSubgroup ((Fin g → ℂ) × V (Fin g)) :=
     ((φ ⟨σ, rangeIdentity_2 hσ⟩).toAddMonoidHom.comp (j.comp (AddMonoidHom.snd _ _))).eqLocus
       (j.comp (P.symm.toLinearEquiv.toLinearMap.toAddMonoidHom.comp (AddMonoidHom.fst _ _)))
-  have aevalEqZero {z a} : (z, a) ∈ G ↔ φ ⟨σ, rangeIdentity_2 hσ⟩ (j a) = j (P.symm z) := Iff.rfl
+  have argumentInProof_447 {z a} : (z, a) ∈ G ↔ φ ⟨σ, rangeIdentity_2 hσ⟩ (j a) = j (P.symm z) := Iff.rfl
   have cg : expSym Ω σ Λ j.ker G := ⟨h.sg, lt, h.ker,
     fun z => (memRangeIdentity h hσ (P.symm z)).2.imp fun _ k => k.2,
-    fun a => (memRangeIdentity h hσ a).1.elim fun a' k => ⟨P a', aevalEqZero.2 (by rw [P.symm_apply_apply, k.2])⟩,
+    fun a => (memRangeIdentity h hσ a).1.elim fun a' k => ⟨P a', argumentInProof_447.2 (by rw [P.symm_apply_apply, k.2])⟩,
     fun z => by
-      rw [aevalEqZero, map_zero, map_zero]
+      rw [argumentInProof_447, map_zero, map_zero]
       exact ⟨fun k => ⟨_, k.symm, P.apply_symm_apply z⟩, by
         rintro ⟨l, hl, rfl⟩
         exact (hl.symm.trans (congrArg j (P.symm_apply_apply l).symm))⟩,
-    fun a => by rw [aevalEqZero, map_zero, map_zero, map_eq_zero_iff _ (inj _)]; rfl,
+    fun a => by rw [argumentInProof_447, map_zero, map_zero, map_eq_zero_iff _ (inj _)]; rfl,
     fun x => (h.differentiableAtGtTop ⟨σ, rangeIdentity_2 hσ⟩ x).imp fun q k => k.mono fun z k => ⟨k.1, fun a c =>
       k.2 a _ c (hP ▸ P.apply_symm_apply z)⟩⟩
   obtain ⟨H, ϑ, aevalMemSubmodule_2, q1Impl, q2Impl, q3Impl⟩ := cg.distBound_4
@@ -72,7 +72,7 @@ private theorem inlIdentityIdentity_10 (h : ValuationMvPolynomialCondition Ω j 
   have int : MatrixFrameConeData.Int j A := fun a ha b hb => (AddSubgroupMatrixWIdentityData.aIdentity aevalMemSubmodule_2 lt t0).2.1 _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
   refine ⟨H, A, ϑ ∘ P, aevalMemSubmodule_2.wIdentity_2, fun a b => hP ▸ rfl, aevalMemSubmodule_2.diff.continuous.comp P.continuous,
     fun l hl a => (congrArg ϑ (map_add P a l)).trans (hP ▸ q1Impl (P l) ⟨l, hl, rfl⟩ (P a)),
-    fun a a' k => q2Impl _ a (aevalEqZero.2 (by rw [P.symm_apply_apply, k])), mapPowMapNsmul hσ int fun n n0 => ?_⟩
+    fun a a' k => q2Impl _ a (argumentInProof_447.2 (by rw [P.symm_apply_apply, k])), mapPowMapNsmul hσ int fun n n0 => ?_⟩
   obtain ⟨U, d, hU⟩ := q3Impl n n0
   have p (x) : P ((P.symm.toLinearEquiv.toLinearMap ∘ₗ U) x) = U x := P.apply_symm_apply _
   exact ⟨P.symm.toLinearEquiv.toLinearMap ∘ₗ U, fun a ha => ⟨⟨rangeIdentity_2 hσ, (hU a ha).1⟩, fun b hb =>

@@ -42,7 +42,7 @@ private lemma mulIdentity_1397 {p : ℕ} [Fact p.Prime] (hp : 3 ≤ p)
       linear_combination this
     apply mul_left_cancel₀ hr₁
     linear_combination n₁ * k' - P 1 1 * hr
-  have topInProof : ε₂ = -ε₁ → ε₁ * ε₁ = 1 → False := by
+  have argumentInProof_516 : ε₂ = -ε₁ → ε₁ * ε₁ = 1 → False := by
     intro hLe_73 hsq
     rw [hLe_73] at mulIdentity_22 argumentInProof_440 e11
     have hMulLeMulOfNonnegLeftIdentity_4 : P 1 0 = 0 := by
@@ -59,8 +59,8 @@ private lemma mulIdentity_1397 {p : ℕ} [Fact p.Prime] (hp : 3 ≤ p)
     ring
   rcases hε₁ with rfl | rfl <;> rcases hε₂ with rfl | rfl
   · exact argumentInProof_159 rfl one_ne_zero
-  · exact (topInProof rfl (by ring)).elim
-  · exact (topInProof (by ring) (by ring)).elim
+  · exact (argumentInProof_516 rfl (by ring)).elim
+  · exact (argumentInProof_516 (by ring) (by ring)).elim
   · exact argumentInProof_159 rfl (neg_ne_zero.2 one_ne_zero)
 
 private lemma mulIdentityMatrixEq_4 {p : ℕ} [Fact p.Prime]

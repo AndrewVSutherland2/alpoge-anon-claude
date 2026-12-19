@@ -30,7 +30,7 @@ theorem powEqAdd_13 {R : Type} [Ring R] (ν : R) (h : ν * ν = 0) (n : ℕ) : (
   | succ n ih => rw [pow_succ, ih, add_mul, one_mul, mul_add, mul_one, smul_mul_assoc, h, smul_zero, succ_nsmul]; abel
 
 theorem prodEqOne : MvPolynomialSubgroupCondition_24 := by
-  intro j2Impl hValuationSubringGtPowerSeries valuationEqOne_5 ha3Impl aevalIdentity mapsToIdentity g m β T han hm hm0 hT hper
+  intro j2Impl hValuationSubringGtPowerSeries valuationEqOne_5 ha3Impl aevalIdentity argumentInProof_484 g m β T han hm hm0 hT hper
   obtain ⟨C, hcomapImpl, hC⟩ := valuationEqOne_5 g
   have hyI : ∀ y : ℝ, 0 < y → (y : ℂ) * I ∈ HsInProof := fun y hy => by simpa [HsInProof] using hy
   have haddImpl : ∀ u ∈ HsInProof, ∀ n : ℕ, u + n * m ∈ HsInProof := fun u hu n => by simpa [HsInProof] using hu
@@ -75,7 +75,7 @@ theorem prodEqOne : MvPolynomialSubgroupCondition_24 := by
     rw [mul_assoc (C * B), ← SubmonoidClass.coe_pow, ← Int.norm_cast_real]
     exact this
   have honeImpl : T = 1 → ∃ b, subfieldInProof_3 β b ∧ Eqv (4 * m) (sym (β I)) (sym b) := fun h =>
-    mapsToIdentity g m β han hm hm0 fun u hu => by rw [hper u hu, h, (j2Impl g).2.2.1 _ (hm hu)]
+    argumentInProof_484 g m β han hm hm0 fun u hu => by rw [hper u hu, h, (j2Impl g).2.2.1 _ (hm hu)]
   have hrec : valuationSubringInProof_8 β → T = 1 := by
     rintro ⟨B, hB⟩
     obtain ⟨n, hn⟩ := exists_nat_gt (max (C * B * 4) 0)

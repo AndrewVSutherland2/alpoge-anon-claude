@@ -35,12 +35,12 @@ theorem freeAlgebraLePow (x : LieCanonicalHeightsAddBoundGraphData) (comapIffVal
   obtain ⟨C₀, c, grImpl, -⟩ := (x.cone D).2.2.2.2
   refine ⟨⟨one_pos, mvPolynomialInProof, (one_mem (subalgebraInProof_6 D)).1, fun i => (boundedDegreePolynomial.differentiableAtGtTop i).1⟩, fun δ u => ⟨auImpl δ u, fun y v => ⟨_, ta δ u y v, by simp⟩⟩, ?_,
     fun y₁ u => ?_⟩
-  · obtain ⟨𝒞, singleMembership, evalEqFderiv, H⟩ := comapIffValuation D M M0 maxLeMaxRightMap
+  · obtain ⟨𝒞, singleMembership, argumentInProof_463, H⟩ := comapIffValuation D M M0 maxLeMaxRightMap
     obtain ⟨C, hC⟩ := ((eventually_all_finite (l := atTop) (p := fun (a : D.IsCompactIndLinearIndependentYData) (C : ℝ) => ∀ y ∈ a.set,
       1 ≤ C * (‖θ y‖ ^ 2 * cardEqT D y ^ k)) singleMembership).2 fun a u => by
-      obtain ⟨j, f, j0Impl, rangeIdentity_3, ε, ε0, l⟩ := H a u
-      obtain ⟨P, p, e⟩ := full j (f ^ k) ⟨(subalgebraInProof_6 D).pow_mem rangeIdentity_3.1 k, fun γ g y v => by
-        rw [Pi.pow_apply, rangeIdentity_3.2 γ g y v, mul_pow, ← pow_mul, mul_comm j, Pi.pow_apply]⟩
+      obtain ⟨j, f, j0Impl, argumentInProof_500, ε, ε0, l⟩ := H a u
+      obtain ⟨P, p, e⟩ := full j (f ^ k) ⟨(subalgebraInProof_6 D).pow_mem argumentInProof_500.1 k, fun γ g y v => by
+        rw [Pi.pow_apply, argumentInProof_500.2 γ g y v, mul_pow, ← pow_mul, mul_comm j, Pi.pow_apply]⟩
       obtain ⟨A, -, hA⟩ := AdelicGaloisAction.DeprecatedSepTheory.logHeightBound p
       obtain ⟨R, hR⟩ := a.existsValuationSubringAlgebraMap.1.isBounded.exists_norm_le
       filter_upwards [eventually_ge_atTop (1 + (|C₀| * (1 + R) ^ c) ^ (j * k) * A ^ 2 / (ε ^ k) ^ 2)] with C hC
@@ -53,7 +53,7 @@ theorem freeAlgebraLePow (x : LieCanonicalHeightsAddBoundGraphData) (comapIffVal
           (le_abs_self _) (pow_le_pow_left₀ (by positivity) (by linarith [hR z m]) c) (by positivity) (abs_nonneg _))
           (AutomorphicForms.Y.low x.aut a x.cone i hz tr) (grImpl z hz).1.le (by positivity))) hC).exists
     refine ⟨C, fun y v => ?_⟩
-    obtain ⟨γ, g, a, u, m⟩ := evalEqFderiv y v
+    obtain ⟨γ, g, a, u, m⟩ := argumentInProof_463 y v
     have := hC a u _ m
     rw [ta γ g y v, norm_smul, norm_pow] at this
     rw [← (valuationSubringValuation x.cone (auImpl γ g) v).2.2, Pi.one_apply, norm_one]

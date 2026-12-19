@@ -22,11 +22,11 @@ theorem logHeightLeLog : 2 ≤ p := (Fact.out : p.Prime).two_le
 theorem submoduleSizeIdentity_11 [W.IsDense] {Γ : Type} {Z : MixedSampleSpace → Γ} {I J : Finset MixedAlphabetIndex} (hZImpl : DependsOn Z (I : Set MixedAlphabetIndex))
     (hd : Disjoint I J) : entropyFiltration W (pairVariables Z (submoduleSize J)) ⊞₂ negCoordinateFiltration W (I ∪ J) = entropyFiltration W Z ⊞₂ negCoordinateFiltration W I := by
   have hJImpl : DependsOn (submoduleSize J) (J : Set MixedAlphabetIndex) := dependsOnIffElimInr.2 le_rfl
-  have topInProof := submoduleSize_3 (W := W) (I ∪ J)
+  have argumentInProof_516 := submoduleSize_3 (W := W) (I ∪ J)
   have par : ∀ {y : W.M.F}, RenamingDisjointCondition (I ∪ J) y → RadialMetricAction.ConePairingsCancelAt (negCoordinateFiltration W (I ∪ J)) (entropyFiltration W (submoduleSize (I ∪ J))) y := fun hy =>
-    ConePairingsCancelAt.symm ((topInProof.sEqStep _).1 hy.comapBound)
+    ConePairingsCancelAt.symm ((argumentInProof_516.sEqStep _).1 hy.comapBound)
   rw [(entropyFiltration_pair_and_orthogonal_of_indep (indepInProof hZImpl hJImpl hd)).1, unionIdentity hd]
-  exact ConePairingsCancelAt.elimInProof ((boxMidIdentityEq _ _).trans topInProof)
+  exact ConePairingsCancelAt.elimInProof ((boxMidIdentityEq _ _).trans argumentInProof_516)
     (par (((submoduleMatrix_3 ⟨I, hZImpl⟩).renamingZIdentity hZImpl).mono Finset.subset_union_left))
     (par (((submoduleMatrix_3 ⟨J, hJImpl⟩).renamingZIdentity hJImpl).mono Finset.subset_union_right))
 
@@ -92,12 +92,12 @@ theorem formsIdentity_4 {s t : Finset ℕ} {φ : FpDual p} (h : ∀ l ∈ t, φ 
       rw [Finsupp.support_filter, Finset.mem_filter] at hl
       exact (Finset.mem_union.1 (sub hl.1)).resolve_left hl.2
     have sum := d.filter_add_filter_not (· ∈ s)
-    have isOpenMemTarget : d.filter (· ∈ s) ∈ hyp s φ := by
+    have argumentInProof_479 : d.filter (· ∈ s) ∈ hyp s φ := by
       refine ⟨fun l hl => (Finset.mem_filter.1 hl).2, ?_⟩
       rwa [← sum, map_add, valueEqZero_129 fun l hl => h l (signIdentity l hl), add_zero] at ker
     change linearForm p ι d ω = linearForm p ι d ω'
     rw [← sum, formEqSym]
-    exact congrArg₂ (· + ·) (congrFun (congrArg Prod.fst e) ⟨_, isOpenMemTarget⟩)
+    exact congrArg₂ (· + ·) (congrFun (congrArg Prod.fst e) ⟨_, argumentInProof_479⟩)
       (finsuppSumCongrEq fun l hl => (submoduleSizeIffCoord ι).1 (congrArg Prod.snd e) l (signIdentity l hl))
   · exact congrFun e ⟨d.1, d.2.1.trans Finset.subset_union_left, d.2.2⟩
   · refine (submoduleSizeIffCoord ι).2 fun l hl => ?_

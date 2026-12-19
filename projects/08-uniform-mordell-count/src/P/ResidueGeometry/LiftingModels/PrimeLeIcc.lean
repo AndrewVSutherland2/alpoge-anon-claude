@@ -14,7 +14,7 @@ variable {p : ℕ} [Fact p.Prime] {W : ResidueGaussianGeometry p}
 open PrimeCharPCondition_3 in
 theorem primeLeIcc [W.IsDense] {D : PrimeDigitModel W} {η l : ℝ} (h : ResidueGeometry.IsAdmissibleWindow p η l) (T : GoodRuleTower D η l) (n : ℕ) :
     ∃ T' : SubReadSurjReadData D n η l, ∀ j, T'.G j = (T.G j).up n := by
-  choose O hG' hq isOpenMemTarget using T.step
+  choose O hG' hq argumentInProof_479 using T.step
   have hG := T.good
   have hf := fun j => (O j).liftInProof_5 h (hG j)
   exact ⟨{
@@ -50,7 +50,7 @@ theorem primeLeIcc [W.IsDense] {D : PrimeDigitModel W} {η l : ℝ} (h : Residue
     addIdentity_101 j hj α hα L L' := addIdentity_101 h (hG j) hj (hG' j) hα
     spanGtIndicatorIdentity j hj α hα E E' := spanGtIndicatorIdentity h (hG j) hj (hG' j) (hq j) hα
     labToNNReal j hj x hx E₁ E₂ := labToNNReal h (hG j) hj (hG' j) (hq j) hx
-    toNNRealLePow j hj ρ hρ := toNNRealLePow h (hG j) hj (hq j) hρ (isOpenMemTarget j ρ hρ)
+    toNNRealLePow j hj ρ hρ := toNNRealLePow h (hG j) hj (hq j) hρ (argumentInProof_479 j ρ hρ)
     submoduleZMod_38 j hj c ϱ hLamBound_3 E E' := addIdentity_171 h (hG j) hj hLamBound_3
     zeroGe j hj α hα C E₁ E₂ s := zeroGe h (hG j) hj (hG' j) hα C s
     labDist j hj C E₁ E₂ s := labDist h (hG j) hj (hq j) C s }, fun _ => rfl⟩

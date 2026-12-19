@@ -357,10 +357,10 @@ theorem mulMemSubMembership_2 (mulBoundInProof : aevalIdentityEqArithmeticAction
   exact Finset.dvd_sum fun k _ => Dvd.dvd.mul_right
     ((ZMod.intCast_eq_intCast_iff_dvd_sub _ _ M).1 (congrFun (congrFun e3Impl p) k)) _
 
-theorem zMembershipLeRfl {F : ℕ → ℕ} (g : submoduleCompletion F) (fromBlocksApply_6 : ContainsSpecialLinearPosDefCondition) (mulBoundInProof : aevalIdentityEqArithmeticAction) (valuationSubringValuation : NumberFieldDifferentiableOnCondition F) (zMembership_2 : MatrixIsHomogeneousCondition_2 F) : LieSubgroupCondition (casesZero F) := by
+theorem zMembershipLeRfl {F : ℕ → ℕ} (g : submoduleCompletion F) (fromBlocksApply_6 : ContainsSpecialLinearPosDefCondition) (mulBoundInProof : aevalIdentityEqArithmeticAction) (argumentInProof_521 : NumberFieldDifferentiableOnCondition F) (zMembership_2 : MatrixIsHomogeneousCondition_2 F) : LieSubgroupCondition (casesZero F) := by
   intro D R b s l
   have sz : ComapIdentityCondition D (F R) := zMembership_2 D R (F R) s le_rfl
-  have zzImpl : PtsNcardCondition D (F R) := valuationSubringValuation D R (F R) s le_rfl
+  have zzImpl : PtsNcardCondition D (F R) := argumentInProof_521 D R (F R) s le_rfl
   have B := s.1
   have nR : D.n ≤ R := s.2.1.1
   have mvPolynomialInProof_96 : R ≤ F R := J.idLeG g R

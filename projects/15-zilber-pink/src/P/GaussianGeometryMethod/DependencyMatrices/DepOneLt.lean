@@ -90,13 +90,13 @@ theorem depOneLt : DepConditionCondition_7 := by
     liouvilleInProof_12 K dep τ h hs N s t ((m : ℝ) * Real.log ((q : ℕ) : ℝ)) hst hg.lo
   have hDepIdentity_9 : K.subsemiringMvPolynomial R.Z a y (N * K.erImpl 50) 10 (K.Q ^ 10) :=
     (liouvilleInProof_2 K h (toLexInProof K dep)).ext (algebraMapIdentity K dep τ) R.Z a ((N : ℝ≥0) • G.wt dep s t) y _ _ _ ratFuncEqTop.injectiveInProof_2 hDst_5 hDst_2 hy
-  have evalEqZero_3 : FamImpl K.S R.Z (10 * K.π) 0 :=
+  have argumentInProof_464 : FamImpl K.S R.Z (10 * K.π) 0 :=
     (liouvilleInProof_44 K h R.Z R.Z (logHeightLeFinrank_2 K dep) 1 R.hElimGt (fun α => (ratFuncEqTop.size α).2) ratFuncEqTop.card.1).2.1
   have hc : K.Q ^ 10 + 1 ≤ K.Q ^ 59 := by
     have h1 := h.powBoundInProof_13 (i := 10) (j := 59) (by norm_num)
     have h2 := h.oneLePow 10
     omega
-  have dst := (liouvilleInProof_3 K h R.Z a (aevalEqCoeff K dep τ) y R.y₀ (N * K.erImpl 50) (K.erImpl 60) 10 100 (K.Q ^ 10) 1 evalEqZero_3 hDepIdentity_9 R.depInProof_9
+  have dst := (liouvilleInProof_3 K h R.Z a (aevalEqCoeff K dep τ) y R.y₀ (N * K.erImpl 50) (K.erImpl 60) 10 100 (K.Q ^ 10) 1 argumentInProof_464 hDepIdentity_9 R.depInProof_9
     le_rfl (by norm_num) hc).2.1
   have limUnderAtTop := ((A.pl q).matrixEqDist y ((m : ℝ≥0) • R.y₀)).1
   rw [L2Filtration.eqOrNeFieldSimpEq, RadialMetricAction.matrixIdentity_2, NNReal.coe_natCast] at limUnderAtTop

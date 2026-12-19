@@ -50,7 +50,7 @@ theorem mvPolynomialSubmoduleMatrixGt (y₀ : SubgroupZModSpanIdentityDerivation
       (fun s : {s : B.P r // subringInProof_71 d s} => SubmoduleSubmoduleLieCondition_3 e 𝔲 s.1) d (Φ d) := fun n β f e0 mvPolynomialInProof_20 hf ⟨s, hs⟩ _ N F submoduleMatrix hF hc => by
   have subIsSymm : OptimalSubvarieties.ThetaGaloisOrbits.IsSymmSubCondition 𝔲 := 𝒟.symm
   obtain ⟨E₂, e₂, q₂⟩ := y₀.pd B.E B.E
-  obtain ⟨mapDomainEqDegree, -⟩ := two g r B B B₂ e E₂ e₂ q q₂
+  obtain ⟨argumentInProof_483, -⟩ := two g r B B B₂ e E₂ e₂ q q₂
   choose! l b1Impl b2Impl b3Impl using fun p m => (hF p m).2.2.2
   obtain ⟨_, m, p', m', x, x1, rfl, u, x2Impl, wittVector⟩ := h g M lv _ φ d finiteTypeEqSpec B₂ e s q mulBoundInProof hs.1 hs.2 n β N F l f e0 mvPolynomialInProof_20 submoduleMatrix hf
     (fun p m => ⟨(hF p m).1.1, (hF p m).1.2, b1Impl p m, b2Impl p m, (hF p m).2.1⟩) hc
@@ -62,7 +62,7 @@ theorem mvPolynomialSubmoduleMatrixGt (y₀ : SubgroupZModSpanIdentityDerivation
   have ad := (((L _ _).1 (b1Impl p' m')).2 _).1 u
   obtain ⟨n2Impl, toNNRealSubmodule⟩ := (L _ _).1 ad
   obtain ⟨v3, gLePow⟩ := submoduleSubmoduleIdentity_4 a v (((l1 g r B).2 _ _).1 ((l1 g r B).1 𝔲 subIsSymm _ (hF _ m).1.zModIff).1).1
-  obtain ⟨⟨k₂, k1Impl, k2Impl, -⟩, k₃, k3, k4, k5⟩ := And.intro (mapDomainEqDegree s hs.zModIff k _ v) (mapDomainEqDegree s hs.zModIff _ _ v3)
+  obtain ⟨⟨k₂, k1Impl, k2Impl, -⟩, k₃, k3, k4, k5⟩ := And.intro (argumentInProof_483 s hs.zModIff k _ v) (argumentInProof_483 s hs.zModIff _ _ v3)
   obtain ⟨v1, v2⟩ := submoduleSubmoduleIdentity_4 a k1Impl n2Impl
   refine tendstoBound_5 (wittVector k₂ k1Impl fun t o => k2Impl.ge ⟨_, w t o, rfl⟩) (Nat.add_le_add_left ((minpolyIdentityBound_4 l1 v1 k3 ?_).trans k5.le) 1)
   rw [v2, k2Impl, k4, gLePow, ← slice_eq_of_mem_of_dim_le a l1 subIsSymm (hF _ m').1.zModIff (b3Impl p' m' _ (hF _ m).1.zModIff ad) ((hF _ m').2.2.1.trans (hF _ m).2.2.1.symm).le]
@@ -87,7 +87,7 @@ theorem submoduleInProof_234 (h3 : 3 ∣ M) {c₀ 𝒯} (hg : OptimalSubvarietie
       ∀ z ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲, ⊥) p, ∀ γ, baseVarInProof γ → ∀ δ ∈ B.D.subMembership 3, Q s ((N + 2) ^ (e + 1)) (valuationStrictBound γ δ z))
     (h2 : ∀ p ∈ F, ∀ q ∈ F, IdealIndRenameBindData (Θ p) (Θ q) → p = q) (h4 : ω * Y ^ (1 / (n : ℝ)) < F.card) : ∃ p ∈ F, ClosedConditionDimCondition (B.X r) Θ (aevalIdentity_2 M 𝔲) V p := by
   classical
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c₀ 𝒯 hg
+  have argumentInProof_510 := a.b.extInProof_2 g r M c₀ 𝒯 hg
   have tr : ∀ γ, baseVarInProof γ → ∀ δ ∈ B.D.subMembership 3, ∀ W, ClosedImpl (B.X r) (isHomogeneousIdentity Θ) W → ClosedImpl (B.X r) (isHomogeneousIdentity Θ) (valuationStrictBound γ δ '' W) ∧
       (Subvariety (B.X r) (isHomogeneousIdentity Θ) W → Subvariety (B.X r) (isHomogeneousIdentity Θ) (valuationStrictBound γ δ '' W)) ∧
         dim (B.X r) (isHomogeneousIdentity Θ) (valuationStrictBound γ δ '' W) = dim (B.X r) (isHomogeneousIdentity Θ) W := fun γ i δ d W hW => by
@@ -99,14 +99,14 @@ theorem submoduleInProof_234 (h3 : 3 ∣ M) {c₀ 𝒯} (hg : OptimalSubvarietie
   have s2 := (a.b.conjInProof_11 g r M c₀ 𝒯 hg 𝔲 D).2
   choose Z₀ y1Impl y2 using OptimalSubvarieties.C.tMembership_3 (g := g) (M := M) D.symm
   choose Z hRLeY hZImpl using fun (γ : Γ.filter baseVarInProof) (o : OptimalSubvarieties.Ox r → SiegelModularVarieties.toLexInProof g M) => OptimalSubvarieties.hFMembershipIdentity.degreeMemSubgroup a.G a.l (OptimalSubvarieties.hFMembershipIdentity.basicInProof a.G a.l a.b) M0
-    (dvd_trans ⟨2, rfl⟩ hg.maxIdentity.2.1) submoduleInProof_8 (Z₀ o) (Finset.mem_filter.1 γ.2).2
+    (dvd_trans ⟨2, rfl⟩ hg.maxIdentity.2.1) argumentInProof_510 (Z₀ o) (Finset.mem_filter.1 γ.2).2
   obtain ⟨⟨⟨γ₀, δ₀⟩, finiteIndexInProof_14⟩, F', u1, primrecGtUnpair, wittVector⟩ := OptimalSubvarieties.N.logPos_2 (β := (Γ.filter baseVarInProof × T.filter (· ∈ B.D.subMembership 3)) × (OptimalSubvarieties.Ox r → SiegelModularVarieties.toLexInProof g M))
     (y := (((N + 2) ^ (e + 1) : ℕ) : ℝ) ^ (1 / (((e + 1) * n : ℕ) : ℝ))) (fun _ => (C : ℝ)) (fun i p => ∃ q ∈ B.X r,
       IdealIndRenameBindData (Θ p) (Θ q) ∧ minpolyIdentity (lieInProof_2 𝔲 q) q = minpolyIdentity (lieInProof_2 𝔲 p) p ∧ (valuationStrictBound i.1.1.1 i.1.2.1 q).1 ∈ (Z i.1.1 i.2).idealMvPowerSeries ∩ (Z i.1.1 i.2).Z ∧
         subringInProof_71 d (valuationStrictBound i.1.1.1 i.1.2.1 q) ∧ Q s ((N + 2) ^ (e + 1)) (valuationStrictBound i.1.1.1 i.1.2.1 q)) (fun p hp => by
     obtain ⟨a1, -, a3⟩ := h1 p hp
     have m := wSubsetX_2 hV a1
-    choose o ho using (submoduleInProof_8.off _ m.1).2
+    choose o ho using (argumentInProof_510.off _ m.1).2
     obtain ⟨b3Impl, -, -, _, -, b4Impl⟩ := s2 _ _ (y2 o _ m.1 ho)
     obtain ⟨z, z1Impl, z2Impl⟩ : ∃ z ∈ submoduleSubmodule (detNeAlgebraMap g 𝔲, ⊥) p, z.1 ∈ (Z₀ o).Z := ⟨(_, p.2), ⟨(((a.l.extInProof_3 g r).2.2 _ m.1).2.2.2.2.2 𝔲 D.symm).2.2.2.ge
       ⟨_, (b4Impl.self_of_nhdsWithin m.1).1, rfl⟩, Set.mem_of_eq_of_mem (congrArg (fun τ => AdelicGaloisAction.degreeOfEqMinpoly B.e (B.π τ) p.2)

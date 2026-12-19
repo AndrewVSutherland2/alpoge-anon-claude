@@ -45,25 +45,25 @@ theorem tendstoGtAtTop_72 (h : L2Filtration.IsOpposite b b') (x : M.F) :
     tendsto_iff_dist_tendsto_zero.2 ((tendstoGtDist_13 hc).congr fun n => ((hc n).dist_le' h).symm)
   have valuationLePow n : radius ((c n).valueNonnegPolynomialLe.mapFiltration x) ≤ radius x := ((c n).valueNonnegPolynomialLe.matrixIdentityEq_3 x).le
   have sum n := ((c n).topInProof.sEqStep _).1 (sIdentity_31 (c n) x)
-  have isOpenMemTarget := (tendstoGtMatrix_27 (y := fun _ => x) (fun _ => le_rfl) hw).add_const (conePairing x b)
-  simp only [sub_add_cancel, zero_add] at isOpenMemTarget
-  have l₁ := isOpenMemTarget.sub (tendstoGtMatrix_27 valuationLePow hw)
-  have l₂ := isOpenMemTarget.neg.sub (tendstoGtMatrix_27 valuationLePow hw')
+  have argumentInProof_479 := (tendstoGtMatrix_27 (y := fun _ => x) (fun _ => le_rfl) hw).add_const (conePairing x b)
+  simp only [sub_add_cancel, zero_add] at argumentInProof_479
+  have l₁ := argumentInProof_479.sub (tendstoGtMatrix_27 valuationLePow hw)
+  have l₂ := argumentInProof_479.neg.sub (tendstoGtMatrix_27 valuationLePow hw')
   rw [sub_zero] at l₁ l₂
   refine ⟨l₁.congr fun n => ?_, l₂.congr fun n => ?_⟩ <;>
     simp only [matrixIdentity_2, eq_neg_of_add_eq_zero_right (sum n), (c n).lawEq] <;> ring
 theorem distBound_216 (h : L2Filtration.IsOpposite b b') {N : FiniteMassSubmoduleSystem.{0} K} {g : FiniteMassSubmoduleSystem.LaxHom M N} {V' : N.F}
     (hg : FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe g b V') (n : ℕ) (x y : M.F) :
     dist (g.mapFiltration x) (g.mapFiltration y) ≤ dist ((c n).valueNonnegPolynomialLe.mapFiltration x) ((c n).valueNonnegPolynomialLe.mapFiltration y) := by
-  have topInProof := matrixIdentity_124 g h (by rw [matrixIdentity, hg.lowIdentity, matrixIdentity])
-  have argumentInProof_159 z : g.mapFiltration ((c n).valueNonnegPolynomialLe.mapFiltration z) = g.mapFiltration z := (hc n).clipStepConditionEq n.succ_ne_zero g topInProof
-    (hg.lowIdentity z).le (wIdentity_10 hg.topInProof topInProof (hg.comapBound b') ▸ hg.comapBound z)
+  have argumentInProof_516 := matrixIdentity_124 g h (by rw [matrixIdentity, hg.lowIdentity, matrixIdentity])
+  have argumentInProof_159 z : g.mapFiltration ((c n).valueNonnegPolynomialLe.mapFiltration z) = g.mapFiltration z := (hc n).clipStepConditionEq n.succ_ne_zero g argumentInProof_516
+    (hg.lowIdentity z).le (wIdentity_10 hg.topInProof argumentInProof_516 (hg.comapBound b') ▸ hg.comapBound z)
   simpa [argumentInProof_159] using g.lipschitzWithInProof_2.dist_le_mul ((c n).valueNonnegPolynomialLe.mapFiltration x) ((c n).valueNonnegPolynomialLe.mapFiltration y)
 
 end StepLogCondition
 
 theorem topComapBound_2 {M N P : FiniteMassSubmoduleSystem.{0} K} {g : FiniteMassSubmoduleSystem.LaxHom M N} {D : FiniteMassSubmoduleSystem.LaxHom M P}
-    {V : M.F} {V' : N.F} {W : P.F} (hg : FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe g V V') (topInProof : L2Filtration.IsOpposite (D.mapFiltration V) W)
+    {V : M.F} {V' : N.F} {W : P.F} (hg : FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe g V V') (argumentInProof_516 : L2Filtration.IsOpposite (D.mapFiltration V) W)
     (comapBound : ∀ x, L2Filtration.PairingsCancelOnSteps (D.mapFiltration V) W (D.mapFiltration x)) (lowIdentity : ∀ x, conePairing (D.mapFiltration x) (D.mapFiltration V) = conePairing x V)
     (le : ∀ x y, dist (g.mapFiltration x) (g.mapFiltration y) ≤ dist (D.mapFiltration x) (D.mapFiltration y)) :
     FiniteMassSubmoduleSystem.TopComapBoundLowIdentityCastSuccLe D V W := by
@@ -72,10 +72,10 @@ theorem topComapBound_2 {M N P : FiniteMassSubmoduleSystem.{0} K} {g : FiniteMas
     rw [D.continuousContinuousEq_2, matrixIdentity_2, matrixIdentity_2, lowIdentity]
   have ge x y : dist (D.mapFiltration x) (D.mapFiltration y) ≤ dist (g.mapFiltration x) (g.mapFiltration y) := by
     refine hg.distIdentity_59 x y ▸ le_ciInf fun t => ?_
-    rw [← (topInProof.smul t).distBound (topInProof.smulStepCondition (comapBound x) t) (topInProof.smulStepCondition (comapBound y) t),
+    rw [← (argumentInProof_516.smul t).distBound (argumentInProof_516.smulStepCondition (comapBound x) t) (argumentInProof_516.smulStepCondition (comapBound y) t),
       ← shift, ← shift]
     simpa using D.lipschitzWithInProof_2.dist_le_mul (x ⊞₂ t • V) (y ⊞₂ t • V)
-  exact ⟨topInProof, comapBound, lowIdentity, fun x y => le_antisymm (ge x y) (le x y) ▸ hg.dist_eq x y⟩
+  exact ⟨argumentInProof_516, comapBound, lowIdentity, fun x y => le_antisymm (ge x y) (le x y) ▸ hg.dist_eq x y⟩
 theorem existsExtSrc (S : MetricSpaceCountablePolynomialDep K G) (b b' : S.src.M.F) (h : L2Filtration.IsOpposite (S.d.linearMapIff b) (S.d.linearMapIff b'))
     (hb : ∀ g, S.src.a.smul g b = b) (hb' : ∀ g, S.src.a.smul g b' = b') :
     ∃ (T : MetricSpaceCountablePolynomialDep K G) (E : Ext S T) (c : ZModSubAppLeComapData S.src.a T.src.a),
@@ -99,9 +99,9 @@ theorem existsExtSrc (S : MetricSpaceCountablePolynomialDep K G) (b b' : S.src.M
       tendsto_nhds_unique ?_ (l.2.mono_left mLeN_3)⟩ <;>
       rw [(lim x).2, E.limIdentity_6] <;> exact E.U.tendstoGtLim one (lim x).1 (valuationPrimes.const _)
   obtain ⟨N, g, V', hg⟩ := FiniteMassSubmoduleSystem.existsExistsSubTriv S.src.M b
-  have topInProof : L2Filtration.IsOpposite (D.mapFiltration b) (E.i.linearMapIff b') := hConstSmulIdentity ▸ (coneInProof_5 _ _).2 hopImpl
+  have argumentInProof_516 : L2Filtration.IsOpposite (D.mapFiltration b) (E.i.linearMapIff b') := hConstSmulIdentity ▸ (coneInProof_5 _ _).2 hopImpl
   refine ⟨T, E.toExt, ⟨D, fun g ι _ A => ?_⟩,
-    topComapBound_2 hg topInProof (fun x => (topInProof.sEqStep _).2 ?_) (fun x => hConstSmulIdentity ▸ (matrixEqStar_2 x).1)
+    topComapBound_2 hg argumentInProof_516 (fun x => (argumentInProof_516.sEqStep _).2 ?_) (fun x => hConstSmulIdentity ▸ (matrixEqStar_2 x).1)
       (fun x y => ?_), comapBoundZeroLeOneLe, fun x hip hk => ?_⟩
   · rw [hgr ι _ _ fun _ _ => rfl, hgr ι A _ fun _ _ => rfl, E.act]
     refine congrArg _ (funext fun n => ?_)

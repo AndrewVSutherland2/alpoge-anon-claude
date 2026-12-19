@@ -140,14 +140,14 @@ theorem baseVarInProof_8 {M : ℕ} {γ : submoduleAddSubmonoid (g + r)} (h : γ 
 
 theorem powBoundInProof_878 (F : frameInProof) (expLeNorm : SubmoduleFinrankCondition) : SubmonoidConditionLieCondition := fun _ aevalEqSpan _ _ gp e1 e2 evalEqSuccAbove g r M c₀ d _ => by
   obtain ⟨c₁, evalEqSuccAbove⟩ := evalEqSuccAbove g r c₀ d
-  obtain ⟨c₂, mvPolynomialLeFinrank⟩ := mvPolynomialLeFinrank aevalEqSpan gp (g + r)
+  obtain ⟨c₂, argumentInProof_491⟩ := mvPolynomialLeFinrank aevalEqSpan gp (g + r)
   obtain ⟨c₃, e2⟩ := e2 g r
   obtain ⟨c₄, pb⟩ := powBoundInProof_26 3 (c₁ + c₂ + 1)
   refine ⟨c₁ + c₂ + (c₁ + 2) * c₃ + c₄, fun X hX => ?_⟩
   obtain ⟨B, e1⟩ := e1 g r M (2 ^ X ^ c₁)
   refine ⟨B, fun e _ h S Γ ρ hd comapIffValuation => ?_⟩
-  obtain ⟨s, y, n, β, mapsToIdentity, T, π, A, α, existsIsUnitFactorial_2, D, gen, b1Impl, b2Impl, a, ha, s1, s2, ad⟩ := evalEqSuccAbove X e h S Γ ρ hX hd comapIffValuation
-  refine ⟨s, y, n, β, mapsToIdentity, T, existsIsUnitFactorial_2, fun K κ t => ?_⟩
+  obtain ⟨s, y, n, β, argumentInProof_484, T, π, A, α, existsIsUnitFactorial_2, D, gen, b1Impl, b2Impl, a, ha, s1, s2, ad⟩ := evalEqSuccAbove X e h S Γ ρ hX hd comapIffValuation
+  refine ⟨s, y, n, β, argumentInProof_484, T, existsIsUnitFactorial_2, fun K κ t => ?_⟩
   have hX' : (2 : ℝ) ≤ X := by exact_mod_cast hX
   have hE : (2 : ℝ) ≤ 2 ^ X ^ c₁ := le_self_pow₀ (by norm_num) (by positivity)
   have hMap_3 : (2 : ℝ) ^ X ^ c₁ ≤ (2 ^ X ^ c₁) ^ 3 := bLePow_2 hE 2
@@ -177,7 +177,7 @@ theorem powBoundInProof_878 (F : frameInProof) (expLeNorm : SubmoduleFinrankCond
   have hα := fun j => (b1Impl j).1
   rcases t with t | t
   · obtain ⟨mulIdentity, n1, n2Impl, toNNRealSubmodule⟩ := powPos_6 hW (fun i => endInProof ρ (fun u => (β i u).1) (κ i) (T i) (.inl t : ExpCondition_3 g r M)) _
-      fun i ⟨st, b, l1, l2Impl⟩ => mvPolynomialLeFinrank Γ (ρ true) (ρ false) (α true) (α false) A (kroneckerMapCast_2 (κ i)) K _ gen (f4 _) (f4 _)
+      fun i ⟨st, b, l1, l2Impl⟩ => argumentInProof_491 Γ (ρ true) (ρ false) (α true) (α false) A (kroneckerMapCast_2 (κ i)) K _ gen (f4 _) (f4 _)
         (hE.trans hMap_3) (by
           have := b2Impl i _ b (baseVarInProof_8 st.1) l1 l2Impl
           rw [← mulIdentity_89, ← mulIdentity_89]
@@ -226,7 +226,7 @@ theorem powBoundInProof_878 (F : frameInProof) (expLeNorm : SubmoduleFinrankCond
       simp only [← mulIdentity_89, mulIdentity_252]
       exact this
   · obtain ⟨mulIdentity, n1, n2Impl, toNNRealSubmodule⟩ := powPos_6 hW (fun i => endInProof ρ (fun u => (β i u).1) (κ i) (T i) (.inr t : ExpCondition_3 g r M)) _
-      fun i _ => mvPolynomialLeFinrank Γ (ρ true) (ρ true) (α true) (α true) A (kroneckerMapCast ((ρ true (T i)).1 - 1)) K _ gen (f4 _) (f4 _)
+      fun i _ => argumentInProof_491 Γ (ρ true) (ρ true) (α true) (α true) A (kroneckerMapCast ((ρ true (T i)).1 - 1)) K _ gen (f4 _) (f4 _)
         (hE.trans hMap_3) (by
           rw [mulIdentity_179, mul_sub, sub_mul, mul_one, mulEqOne_28]
           exact xLePow (matrixPowBound (normSubLeAddLeAdd ((b1Impl true).2 _ (.inr ⟨i, rfl⟩)).1 matrixInProof_122)) (expIdentity hE).2) (sh _) (sh _)

@@ -110,13 +110,13 @@ theorem ringHomBound (h : IntegralIdentityLogCondition l (jjImpl e p z)) (u : de
     rwa [elimBoundIdentity_2 p₂, mulVec_zero] at this
   · rw [show elimBound_2 e₂ 0 (B.filterInProof_4 w - B.filterInProof_4 z) = elimBound_2 e₂ (B.filterInProof_4 p) (B.filterInProof_4 w) - elimBound_2 e₂ (B.filterInProof_4 p) (B.filterInProof_4 z) by rw [elimBoundIdentity_4, sub_self]]
     exact (submoduleInProof_2 G).sub_mem_iff_left t3Impl
-theorem addIff_31 (mapDomainEqDegree : MeasurableSpaceMeasureCondition) {S} : DifferentiableExpSubmoduleDimData M 𝔲 p S ↔ ∃ l z, IntegralIdentityLogCondition l (jjImpl e p z) ∧ detNeAlgebraMap (g + g) (primrecGtUnpair 𝔲) ≤ l.1 ∧ S = fixedFieldMemIcc M {w | IntegralIdentityLogCondition l (jjImpl e p w)} := by
+theorem addIff_31 (argumentInProof_483 : MeasurableSpaceMeasureCondition) {S} : DifferentiableExpSubmoduleDimData M 𝔲 p S ↔ ∃ l z, IntegralIdentityLogCondition l (jjImpl e p z) ∧ detNeAlgebraMap (g + g) (primrecGtUnpair 𝔲) ≤ l.1 ∧ S = fixedFieldMemIcc M {w | IntegralIdentityLogCondition l (jjImpl e p w)} := by
   constructor
   · rintro ⟨E₂, e₂, 𝔥, G, p₂, n, s, rfl⟩
     obtain ⟨_, _, -, _, -, z, t, -⟩ := n
-    obtain ⟨-, _, mapDomainEqDegree⟩ := mapDomainEqDegree g r B B B₂ e E₂ e₂ valuationLtOne_3 p₂
-    obtain ⟨U, -, mapDomainEqDegree⟩ := mapDomainEqDegree G
-    refine ⟨(𝔥, U), z, (mapDomainEqDegree _ _ _).2 t, subfieldInProof_56 a.l (isSymmInProof_12 subIsSymm) t.1.1 fun Y c => ?_, congrArg _ (Set.ext fun w => (mapDomainEqDegree _ _ _).symm)⟩
+    obtain ⟨-, _, argumentInProof_483⟩ := argumentInProof_483 g r B B B₂ e E₂ e₂ valuationLtOne_3 p₂
+    obtain ⟨U, -, argumentInProof_483⟩ := argumentInProof_483 G
+    refine ⟨(𝔥, U), z, (argumentInProof_483 _ _ _).2 t, subfieldInProof_56 a.l (isSymmInProof_12 subIsSymm) t.1.1 fun Y c => ?_, congrArg _ (Set.ext fun w => (argumentInProof_483 _ _ _).symm)⟩
     obtain ⟨Z, b, Z', d, rfl⟩ := (submoduleSubmoduleIff_2 a.l subIsSymm ((addIff_5 _ _).1 t.1.1).1 ((addIff_5 _ _).1 t.1.1).2).1 c
     exact t.1.submoduleSubmoduleIff.2 (s _ _ t.1 Z b Z' d)
   · rintro ⟨l, z, h, u, rfl⟩

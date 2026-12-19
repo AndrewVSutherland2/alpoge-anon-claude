@@ -116,24 +116,24 @@ theorem rankLeMinpoly (h3 : 3 < p) {G : Set (FlipCondition D.n (expAevalIdentity
   exact this.2
 omit [Fact p.Prime] in
 theorem small (grp : AddSubgroupMatrixCondition) (withLpEqStar : SubsemiringDepCoprimeCondition) (logPos_2 : CardNcardCondition_2) (rat : MvPolynomialAnalyticOnNhdCondition) (wr : CharZeroCastCondition) (auImpl : SpecialPointFrobenius.DetMatrixCondition_2) (f1 : ThetaFunctions.hcoordEach) (hasDerivAtEqEta : SiegelModularVarieties.GaloisOrbitLemmas.NumberFieldPrimeCondition)
-    (valuationBound_5 : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (ch : UniformZeroFreeStrip → E.ChebotarevBound) : CoprimeMatrixCondition_5 := fun valuationSubringValuation D C g selImpl => by
+    (valuationBound_5 : SiegelModularVarieties.GaloisOrbitLemmas.IntermediateFieldIsAlgClosed) (ch : UniformZeroFreeStrip → E.ChebotarevBound) : CoprimeMatrixCondition_5 := fun argumentInProof_521 D C g selImpl => by
   obtain ⟨c₀, c0, grp⟩ := grp D C g selImpl
   obtain ⟨c1, -, withLpEqStar⟩ := withLpEqStar D C g selImpl
   obtain ⟨c2, -, logPos_2⟩ := logPos_2 D C g selImpl
   obtain ⟨c3Impl, -, rat⟩ := rat D C g selImpl
-  obtain ⟨c, c', logBound_4⟩ := logBound_4 wr auImpl f1 hasDerivAtEqEta valuationBound_5 (ch valuationSubringValuation) D
+  obtain ⟨c, c', logBound_4⟩ := logBound_4 wr auImpl f1 hasDerivAtEqEta valuationBound_5 (ch argumentInProof_521) D
   obtain ⟨K₀, hK⟩ := logBound_20 (g.s.N * g.s.N) c2 c'
   refine ⟨c₀ + c1 + c2 + c3Impl + K₀ + 3 + K₀ * (c₀ * c) * 4, by omega, fun p _ e he hc P b γ θ N a 𝔱 δ N₀ j bs cN hθ θy grpInProof_2
-    ⟨isNonarchimedeanFactorial, ⟨x, mt⟩, tg⟩ i f inlInr_2 integrableGt totalDegreeIffEval => ?_⟩
+    ⟨isNonarchimedeanFactorial, ⟨x, mt⟩, tg⟩ i f inlInr_2 integrableGt argumentInProof_518 => ?_⟩
   obtain ⟨submonoidInProof, G2, MvPolynomialIdealCondition, -, AddValuationCondition⟩ := grp p e he (by omega)
   obtain ⟨subringInProof_8, r1, r2⟩ := rat p e he (by omega) P b γ bs
   replace withLpEqStar := (withLpEqStar p e he (by omega)).2
   replace logPos_2 := logPos_2 p e he (by omega) 3 N γ (matrixInProof_10 p θ)
   subst he
   have h3 : 3 < p := by omega
-  have existsNumberFieldFinrank := subringCover MvPolynomialIdealCondition
+  have argumentInProof_468 := subringCover MvPolynomialIdealCondition
   have I := (submonoidInProof e.subfieldOneMem (.inl (.inr rfl))).2
-  obtain ⟨π, pj, logBound_4⟩ := logBound_4 𝔱 x δ N₀ j mt i f inlInr_2 integrableGt totalDegreeIffEval
+  obtain ⟨π, pj, logBound_4⟩ := logBound_4 𝔱 x δ N₀ j mt i f inlInr_2 integrableGt argumentInProof_518
   have a0 := log_natCast_nonneg N₀
   have z1Impl : (p : ℝ) ≤ N * p := by exact_mod_cast Nat.le_mul_of_pos_left p hθ.1
   have z2Impl : (N : ℝ) ≤ N * p := by exact_mod_cast Nat.le_mul_of_pos_right N (by omega)
@@ -150,7 +150,7 @@ theorem small (grp : AddSubgroupMatrixCondition) (withLpEqStar : SubsemiringDepC
   obtain ⟨Q, idealAddSubmonoid_3, hQ⟩ : ∃ Q : _ × _ → primesSubringMonomial p, Function.Injective Q ∧ ∀ t, InjInjectivePadicValNatData D c π (Q t).1.1 ∧ ((Q t).1.1 : ℝ) ≤ Z ^ K₀ :=
     ⟨fun t => ⟨⟨ε t, (hs _ (ε t).2).1.elim fun u _ => u.out⟩, (hs _ (ε t).2).2.1⟩,
       fun t t' u => ε.injective (Subtype.ext (congrArg (·.1.1) u)), fun t => ⟨(hs _ (ε t).2).1, (hs _ (ε t).2).2.2⟩⟩
-  choose τ m t1 ta totalDegreeIffEval lc using fun t => rankLeMinpoly h3 G2 (fun g u => (withLpEqStar g u).1) c0 (Q t) (AddValuationCondition _) isNonarchimedeanFactorial pj (hQ t).1
+  choose τ m t1 ta argumentInProof_518 lc using fun t => rankLeMinpoly h3 G2 (fun g u => (withLpEqStar g u).1) c0 (Q t) (AddValuationCondition _) isNonarchimedeanFactorial pj (hQ t).1
   obtain ⟨a1, ⟨_, -, -, -, -, _, _, ⟨-, ok, -⟩, -⟩, -, hCopy, -⟩ := id bs
   have hMatrixIdentity_17 : KillingFormToSubmoduleCondition P (P.existsDetNatAbs (matrixInProof_10 p θ)) := polynomialIdentityEqIdeal SubmoduleSubalgebraMonoConditionData.reflImpl (SubmoduleSubalgebraMonoConditionData.symm ⟨N, θ, cN, hθ, θy.symm, by
     change P.a * _ = _; rw [a1, one_mul, mul_one]⟩) (a1 ▸ K.oneMemExistsSingle) (intermediateFieldFrame.reflImpl ok.1)
@@ -164,7 +164,7 @@ theorem small (grp : AddSubgroupMatrixCondition) (withLpEqStar : SubsemiringDepC
   have finiteSet_10 : ∀ g ∈ ChevalleyGroups.G e.H ⊤ e.W.toSubring, e.I g := fun g h => ChevalleyGroups.aMembership_3 (e.starIdentity (by omega)) h
   obtain ⟨F, hF⟩ := e.idealInclusion e.s.N
   obtain ⟨k₁, k₂, mulIdentity_16, algebraMapIdentity_6⟩ := Fintype.exists_ne_map_eq_of_card_lt (fun k => F (jjImpl k)) (by simp)
-  have hPowBoundIdentity := fun k => mulPosCastMul_2 (mulPosCastMul_2 (totalDegreeIffEval (k, i₁ k)) (onePosOfMulEqOne h3 (hExistsSingleMembership_2 k))) (isUnitNonsingInvIffNonsingInv (totalDegreeIffEval (k, i₂ k)))
+  have hPowBoundIdentity := fun k => mulPosCastMul_2 (mulPosCastMul_2 (argumentInProof_518 (k, i₁ k)) (onePosOfMulEqOne h3 (hExistsSingleMembership_2 k))) (isUnitNonsingInvIffNonsingInv (argumentInProof_518 (k, i₂ k)))
   have subIffIdeal : ev (Q (k₂, i₂ k₂)) ((τ (k₂, i₁ k₂) * κ k₂ * (τ (k₂, i₂ k₂))⁻¹)⁻¹ * (τ (k₁, i₁ k₁) * κ k₁ * (τ (k₁, i₂ k₁))⁻¹)) =
       ev _ (τ (k₂, i₂ k₂)) * ev _ ((κ k₂)⁻¹ * κ k₁) := by
     have o := fun i => t1 (k₁, i) _ (idealAddSubmonoid_3.ne (a₁ := (k₂, i₂ k₂)) fun u => mulIdentity_16 (congrArg Prod.fst u).symm)
@@ -181,7 +181,7 @@ theorem small (grp : AddSubgroupMatrixCondition) (withLpEqStar : SubsemiringDepC
   have g2 := (I _ g1).2.2 _ (hOneBound_26 k₁)
   have cm : ∀ z, (∀ k, η k * z = z * η k) → (η k₂)⁻¹ * η k₁ * z = z * ((η k₂)⁻¹ * η k₁) := fun z u => by
     rw [mul_assoc, u, ← one_mul (z * (_ * _)), ← ilImpl, mul_assoc, ← mul_assoc (η k₂), u, mul_assoc z, ← mul_assoc (η k₂), ir, one_mul]
-  have R1Impl := coprimeMatrix_3 h3 existsNumberFieldFinrank (hLtInProof k₂) (G2 g2)
+  have R1Impl := coprimeMatrix_3 h3 argumentInProof_468 (hLtInProof k₂) (G2 g2)
   rw [mulIdentity_54, ← mul_assoc, ir, one_mul] at R1Impl
   obtain ⟨j', s'⟩ := r2 _ g2 (powBoundInProof_82 h3 (powBoundCoprimeMatrix h3 (hLtInProof k₁)) R1Impl)
   have e1 : jjImpl k₂ * j' = jjImpl k₁ := ((r1 _ _ ((r1 _ _ (st k₂)).1 _ _ s').1).1 _ _ (st k₁)).2.1 (by rw [← mul_assoc, ir, one_mul])

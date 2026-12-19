@@ -53,7 +53,7 @@ theorem OfInjOnFinsuppAntidiagTheory.centerInvariant (constantCoeffEqAdd : MvPol
   rw [((constantCoeffEqAdd n (S.integer K) F).2.2.2.2.2.1 K _).1, ← e, (constantCoeffEqAdd n K _).2.1, toFunInvFun _ g' g₀ u hu]
 
 theorem measureToFinsetMap : MvPolynomialIsHomogeneousCondition_3 → CharZeroValuationSubringCondition → NumberFieldMvPolynomialCondition_11 → ValuationSubringMvPolynomial_5 → NumberFieldHeightOneSpectrum_3 → NumberFieldFinrankCondition_6 → MatrixHcritCondition := by
-  intro constantCoeffEqAdd ilImpl ta normedFieldEqNorm la measureInProof_2 n d hd K _ _ S hS
+  intro constantCoeffEqAdd ilImpl ta normedFieldEqNorm la argumentInProof_487 n d hd K _ _ S hS
   have hN : 0 < ∏ w ∈ hS.toFinset, Ideal.absNorm w.asIdeal := Finset.prod_pos fun w _ =>
     Nat.pos_of_ne_zero fun h => w.ne_bot (Ideal.absNorm_eq_zero_iff.1 h)
   have sub : ∀ O : ValuationSubring K, O.valuation ((∏ w ∈ hS.toFinset, Ideal.absNorm w.asIdeal : ℕ) : K) = 1 →
@@ -63,7 +63,7 @@ theorem measureToFinsetMap : MvPolynomialIsHomogeneousCondition_3 → CharZeroVa
     · exact ValuationSubring.mem_top _
     · exact S.integer_valuation_le_one K x fun hvImpl => (ilImpl.2 K).2 hS.toFinset v (hS.mem_toFinset.2 hvImpl) hO
   generalize (∏ w ∈ hS.toFinset, Ideal.absNorm w.asIdeal) = N at hN sub
-  obtain ⟨c, hc⟩ := measureInProof_2 n d (Module.finrank ℚ K) hd
+  obtain ⟨c, hc⟩ := argumentInProof_487 n d (Module.finrank ℚ K) hd
   have hc := hc K rfl N
   generalize (c * ((N : ℝ) * |(discr K : ℝ)|) ^ c : ℝ) = H at hc
   choose U hU hU' using centerInvariant constantCoeffEqAdd ilImpl ta normedFieldEqNorm la (n := n) hd S H

@@ -32,7 +32,7 @@ theorem powBoundInProof_895 (hr : 5 ≤ r) (τ₀ τ : Fin r ⊕ Fin r ≃ Fin (
     (symm : ∀ i j, D i j = D j i) (diag : ∀ i j k, D i i ≤ D j k) (top : ∀ i j, D i j ≤ Λ)
     (signIdentity : ∀ j, j ≠ 0 → D 0 j = Λ) (hyperfilterNeMul : ∀ i j k, D i k ≤ max (D i j) (D j k) + κ)
     (hminImpl : ∀ τ : Fin r ⊕ Fin r ≃ Fin (m + 3), subInProof_89 τ₀ D ≤ subInProof_89 τ D)
-    (isOpenMemTarget : ∀ (k : Fin (m + 2)) j, j < k.succ → D k.succ (p k) ≤ D k.succ j)
+    (argumentInProof_479 : ∀ (k : Fin (m + 2)) j, j < k.succ → D k.succ (p k) ≤ D k.succ j)
     (hlo : lo.1 ≠ lo.2) (hhi : hi.1 ≠ 0 ∧ hi.2 ≠ 0) :
     -(32 * r ^ 4 * κ) ≤ natDegreeIdentity τ₀ τ p hi lo D := by
   classical
@@ -60,7 +60,7 @@ theorem powBoundInProof_895 (hr : 5 ≤ r) (τ₀ τ : Fin r ⊕ Fin r ≃ Fin (
     exact if_congr ⟨fun h => (Quotient.sound (s := s) h).symm, fun h => Quotient.exact (s := s) h.symm⟩ rfl rfl
   rw [hsum, map_sum]
   refine sum_nonpos fun β _ => mulNonpos hr τ₀ τ p hi lo (S β) (fun k l hk hl => ?_)
-    (fun k hk j hj hlt => hclImpl hk ((isOpenMemTarget k j hlt).trans (hinImpl hk hj))) (fun h0 j hj => ?_) hlo hhi
+    (fun k hk j hj hlt => hclImpl hk ((argumentInProof_479 k j hlt).trans (hinImpl hk hj))) (fun h0 j hj => ?_) hlo hhi
   · by_contra argumentInProof_398
     have key : ∀ u u' v v', u ∈ S β → u' ∉ S β → v ∈ S β → v' ∉ S β → D u v + D u' v' < D u u' + D v v' := by
       intro u u' v v' hu hu' hvImpl hv'

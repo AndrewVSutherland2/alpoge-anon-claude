@@ -54,8 +54,8 @@ include L in
 theorem mvPolynomialIffAeval (u : p ∈ pXImpl B r j) {c} (n : idealMvPolynomial_4 M θ p c ≠ 0) : ∃ K ⊆ pXImpl B r j, IsCompact K ∧ ∀ᶠ u in 𝓝 (totalDegreeEqAeval (idealMvPolynomial_4 M θ) c p),
     ∀ z ∈ pXImpl B r j, idealMvPolynomial_4 M θ z c ≠ 0 → totalDegreeEqAeval (idealMvPolynomial_4 M θ) c z = u → ∃ q ∈ K, IdealIndRenameBindData (idealMvPolynomial_4 M θ q) (idealMvPolynomial_4 M θ z) := by
   obtain ⟨m0, maxLeMaxRightMap, ⟨_, _, valuationLtOne⟩, _, b⟩ := L.subMembership
-  have submoduleInProof_8 := a.b.extInProof_2 g r M _ _ valuationLtOne
-  choose K k1Impl k2Impl k3 using fun i => MixedShimura.NumberFieldLogHeightCondition_2.mvPolynomialIffAeval x submoduleInProof_8 b m0 maxLeMaxRightMap (u i trivial) (Finset.prod_ne_zero_iff.1 n i (Finset.mem_univ i))
+  have argumentInProof_510 := a.b.extInProof_2 g r M _ _ valuationLtOne
+  choose K k1Impl k2Impl k3 using fun i => MixedShimura.NumberFieldLogHeightCondition_2.mvPolynomialIffAeval x argumentInProof_510 b m0 maxLeMaxRightMap (u i trivial) (Finset.prod_ne_zero_iff.1 n i (Finset.mem_univ i))
   refine ⟨univ.pi K, pi_mono fun i _ => k1Impl i, isCompact_univ_pi k2Impl, (eventually_all.2 fun i =>
     ((continuous_pi fun t => continuous_apply (update c i t)).tendsto' _ _ (funext (updateIdentity_19 n i))).eventually (k3 i)).mono ?_⟩
   rintro _ y z v w rfl
@@ -141,11 +141,11 @@ omit finrankEqSubmodule L L'
 theorem expIdentityClosed (l1 : LieMinpolyIdentityCondition) (bkImpl : IdealInjectiveCondition) : MatrixUnivCondition := by
   intro g r j B B' e finrankEqSubmodule M M' κ κ' _ _ θ θ' natDegreeBound L L'
   have h := comapIffValuation a x finrankEqSubmodule L L' l1 bkImpl natDegreeBound
-  have totalDegreeIffEval : MatrixSubmoduleCondition := fun _ _ _ _ => Z.A.zeroLocusSubsetClosure
+  have argumentInProof_518 : MatrixSubmoduleCondition := fun _ _ _ _ => Z.A.zeroLocusSubsetClosure
   refine ⟨fun Z c => ?_, fun W s o => ?_⟩
   · rw [expIdentity_5 a x finrankEqSubmodule L' (closedIffMvPolynomial.1 c).1]
     exact h.closedInProof_18 c
   · rw [expIdentity_5 a x finrankEqSubmodule L' subset_rfl] at s
     rw [e2 a x L]
-    exact ⟨h.closedConditionMulIdentity a.G totalDegreeIffEval o s, h.dimIdentity_16 a.G totalDegreeIffEval o s⟩
+    exact ⟨h.closedConditionMulIdentity a.G argumentInProof_518 o s, h.dimIdentity_16 a.G argumentInProof_518 o s⟩
 end MixedShimuraBounds.T

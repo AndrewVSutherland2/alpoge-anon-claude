@@ -45,8 +45,8 @@ theorem depLeTrans : DepConditionCondition_8 := by
     · refine Or.inr fun l => le_of_eq ?_
       exact congrArg (fun f => subMembership f l) (hR.depIdentity_29 ω β h)
     · exact Or.inl (hz _ h)
-  have evalEqZero_3 := (liouvilleInProof_44 K hK R.Z R.Z (logHeightLeFinrank_2 K dep) g R.hElimGt (fun α => (hR.size α).2) hR.card.1).2.1
-  have hd := (liouvilleInProof_3 K hK R.Z _ _ _ _ _ _ 99 100 _ _ evalEqZero_3 algebraMapEqSingle subringInProof_507 (by norm_num) (by norm_num) h6Impl)
+  have argumentInProof_464 := (liouvilleInProof_44 K hK R.Z R.Z (logHeightLeFinrank_2 K dep) g R.hElimGt (fun α => (hR.size α).2) hR.card.1).2.1
+  have hd := (liouvilleInProof_3 K hK R.Z _ _ _ _ _ _ 99 100 _ _ argumentInProof_464 algebraMapEqSingle subringInProof_507 (by norm_num) (by norm_num) h6Impl)
   have one_le := hK.oneBound_7 (i := 60) (by norm_num)
   have hDistBound_9 : dist (g • (R.y₀ ⊞₂ R.Θ ω)) (R.y₀ ⊞₂ R.Θ ω) ≤ 7 * K.erImpl 60 := by
     have := (abs_le.1 hd.1).2

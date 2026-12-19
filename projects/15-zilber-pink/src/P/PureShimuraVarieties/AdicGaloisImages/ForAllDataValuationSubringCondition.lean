@@ -103,11 +103,11 @@ theorem factorialIdentity_35 (p q : ℕ) : (((p + q).factorial : ℚ_[l]))⁻¹ 
   rw [← e]; field_simp
 
 theorem hasAntidiagonalEqFactorial {A B : FlipCondition n ℚ_[l]} (c : Commute A B) (k : ℕ) :
-    ∑ natDegreeEqEval ∈ Finset.HasAntidiagonal.antidiagonal k, factorialInProof_165 A natDegreeEqEval.1 * factorialInProof_165 B natDegreeEqEval.2 = factorialInProof_165 (A + B) k := by
+    ∑ argumentInProof_493 ∈ Finset.HasAntidiagonal.antidiagonal k, factorialInProof_165 A argumentInProof_493.1 * factorialInProof_165 B argumentInProof_493.2 = factorialInProof_165 (A + B) k := by
   show _ = ((k.factorial : ℚ_[l]))⁻¹ • (A + B) ^ k
   rw [c.add_pow', Finset.smul_sum]
-  refine Finset.sum_congr rfl fun natDegreeEqEval hpq => ?_
-  obtain ⟨p, q⟩ := natDegreeEqEval
+  refine Finset.sum_congr rfl fun argumentInProof_493 hpq => ?_
+  obtain ⟨p, q⟩ := argumentInProof_493
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at hpq
   simp only at hpq ⊢
   subst hpq
@@ -154,7 +154,7 @@ theorem normBoundInProof_93 (L : LieLattice n) (v : MatrixMvPolynomialCondition 
 theorem powEqHasAntidiagonal_3 (L : LieLattice n) {D : FlipCondition n ℚ_[l]}
     (hD : ∀ x, D * ad L ℚ_[l] x - ad L ℚ_[l] x * D = ad L ℚ_[l] (D *ᵥ x)) (x : MatrixMvPolynomialCondition n ℚ_[l]) (k : ℕ) :
     D ^ k * ad L ℚ_[l] x =
-      ∑ natDegreeEqEval ∈ Finset.HasAntidiagonal.antidiagonal k, k.choose natDegreeEqEval.1 • (ad L ℚ_[l] (D ^ natDegreeEqEval.1 *ᵥ x) * D ^ natDegreeEqEval.2) := by
+      ∑ argumentInProof_493 ∈ Finset.HasAntidiagonal.antidiagonal k, k.choose argumentInProof_493.1 • (ad L ℚ_[l] (D ^ argumentInProof_493.1 *ᵥ x) * D ^ argumentInProof_493.2) := by
   set matrixInProof_25 := LinearMap.mulLeft ℚ_[l] D
   set ratFuncSubmodule := LinearMap.mulRight ℚ_[l] D
   set δ := matrixInProof_25 - ratFuncSubmodule
@@ -170,8 +170,8 @@ theorem powEqHasAntidiagonal_3 (L : LieLattice n) {D : FlipCondition n ℚ_[l]}
   have e1 : matrixInProof_25 = δ + ratFuncSubmodule := by simp [δ]
   have e2 : D ^ k * ad L ℚ_[l] x = (matrixInProof_25 ^ k) (ad L ℚ_[l] x) := by rw [LinearMap.pow_mulLeft]; rfl
   rw [e2, e1, hc.add_pow', LinearMap.sum_apply]
-  refine Finset.sum_congr rfl fun natDegreeEqEval _ => ?_
-  rw [LinearMap.smul_apply, (hc.pow_pow natDegreeEqEval.1 natDegreeEqEval.2).eq, Module.End.mul_apply, hδ, LinearMap.pow_mulRight]
+  refine Finset.sum_congr rfl fun argumentInProof_493 _ => ?_
+  rw [LinearMap.smul_apply, (hc.pow_pow argumentInProof_493.1 argumentInProof_493.2).eq, Module.End.mul_apply, hδ, LinearMap.pow_mulRight]
   rfl
 
 theorem factorialIdentity_36 (L : LieLattice n) {D : FlipCondition n ℚ_[l]} (h : ‖D‖ ≤ sumAddTsumNatAdd l ^ 2)
@@ -184,10 +184,10 @@ theorem factorialIdentity_36 (L : LieLattice n) {D : FlipCondition n ℚ_[l]} (h
     Summable.of_nonneg_of_le (fun _ => norm_nonneg _)
       (fun p => (normBoundInProof_93 L _).trans (normBoundInProof_103 _ _)) ((summableGtFactorial h).mul_right ‖x‖)
   calc factorialInProof_137 D * ad L ℚ_[l] x = ∑' k, factorialInProof_165 D k * ad L ℚ_[l] x := (hs.tsum_mul_right _).symm
-    _ = ∑' k, ∑ natDegreeEqEval ∈ Finset.HasAntidiagonal.antidiagonal k, ψ (factorialInProof_165 D natDegreeEqEval.1) * factorialInProof_165 D natDegreeEqEval.2 := tsum_congr fun k => by
+    _ = ∑' k, ∑ argumentInProof_493 ∈ Finset.HasAntidiagonal.antidiagonal k, ψ (factorialInProof_165 D argumentInProof_493.1) * factorialInProof_165 D argumentInProof_493.2 := tsum_congr fun k => by
       rw [factorialInProof_165, smul_mul_assoc, powEqHasAntidiagonal_3 L hD x k, Finset.smul_sum]
-      refine Finset.sum_congr rfl fun natDegreeEqEval hpq => ?_
-      obtain ⟨p, q⟩ := natDegreeEqEval
+      refine Finset.sum_congr rfl fun argumentInProof_493 hpq => ?_
+      obtain ⟨p, q⟩ := argumentInProof_493
       rw [Finset.HasAntidiagonal.mem_antidiagonal] at hpq
       simp only at hpq ⊢
       subst hpq
@@ -529,18 +529,18 @@ theorem gIdentity_46 (L : LieLattice n) (𝔥 : adjoinFiniteDimensional n ℚ_[l
       _ = 1 := inv_mul_cancel₀ (by positivity)
   refine ⟨l ^ ((k + M0) * d), fun m => ?_⟩
   set m' := m - (k + M0) with hm'
-  let fderivEqAdd : (Fin d → Fin (l ^ m')) → Fin d → ℚ_[l] := fun t i => ((t i : ℕ) : ℚ_[l])
-  have hNormEqPiNormLeIffOfNonneg : ∀ t, ‖fderivEqAdd t‖ ≤ 1 := fun t => (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => normLeOneInProof_12 _
-  let X : (Fin d → Fin (l ^ m')) → FlipCondition n ℚ_[l] := fun t => ((l : ℚ_[l]) ^ k) • ad L ℚ_[l] (β (fderivEqAdd t))
+  let argumentInProof_470 : (Fin d → Fin (l ^ m')) → Fin d → ℚ_[l] := fun t i => ((t i : ℕ) : ℚ_[l])
+  have hNormEqPiNormLeIffOfNonneg : ∀ t, ‖argumentInProof_470 t‖ ≤ 1 := fun t => (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => normLeOneInProof_12 _
+  let X : (Fin d → Fin (l ^ m')) → FlipCondition n ℚ_[l] := fun t => ((l : ℚ_[l]) ^ k) • ad L ℚ_[l] (β (argumentInProof_470 t))
   have hX : ∀ t, ‖X t‖ ≤ R := fun t => by
-    show ‖((l : ℚ_[l]) ^ k) • ad L ℚ_[l] (β (fderivEqAdd t))‖ ≤ R
+    show ‖((l : ℚ_[l]) ^ k) • ad L ℚ_[l] (β (argumentInProof_470 t))‖ ≤ R
     rw [norm_smul, norm_pow]
     exact mul_le_mul_of_nonneg_left ((normBoundInProof_93 L _).trans (hBBound_13 _ (hNormEqPiNormLeIffOfNonneg t))) (pow_nonneg (norm_nonneg _) k)
   let g : (Fin d → Fin (l ^ m')) → FlipCondition n ℚ_[l] := fun t => factorialInProof_137 (X t)
   have matrixValuationSubring : ∀ t, adjugateMatrix L (g t) ∧ (g t)⁻¹ = factorialInProof_137 (-X t) := fun t => adjugateMatrixEqFactorial L ((hX t).trans R1Impl) (fun x => mulIdentity_1387 L _ _ x)
   have core : ∀ t t', t ≠ t' → ¬ matrixInProof_40 𝔥 m ((g t)⁻¹ * g t') := by
     intro t t' httImpl hP
-    set y := (l : ℚ_[l]) ^ k • (β (fderivEqAdd t') - β (fderivEqAdd t)) with distInProof_13
+    set y := (l : ℚ_[l]) ^ k • (β (argumentInProof_470 t') - β (argumentInProof_470 t)) with distInProof_13
     have ofApplyExtIffEq_2 : y ∈ C := C.smul_mem _ (C.sub_mem (hEquivFunIdentity_2 _) (hEquivFunIdentity_2 _))
     have eyImpl : ad L ℚ_[l] y = X t' - X t := by
       rw [distInProof_13, PureShimura.L.matrixMapSmulEq, PureShimura.L.subIdentity, smul_sub]
@@ -578,24 +578,24 @@ theorem gIdentity_46 (L : LieLattice n) (𝔥 : adjoinFiniteDimensional n ℚ_[l
       · exact h0
     have mm : m = m' + k + M0 := by omega
     have signIdentity := powLtNorm hi
-    have d1 : sumAddTsumNatAdd l ^ m' < ‖fderivEqAdd t' - fderivEqAdd t‖ := signIdentity.trans_le (norm_le_pi_norm (fderivEqAdd t' - fderivEqAdd t) i)
-    have d2 : ‖fderivEqAdd t' - fderivEqAdd t‖ ≤ subfieldInProof * ‖β (fderivEqAdd t') - β (fderivEqAdd t)‖ := by
-      have := aevalPderiv_5.le_mul_dist (fderivEqAdd t') (fderivEqAdd t)
+    have d1 : sumAddTsumNatAdd l ^ m' < ‖argumentInProof_470 t' - argumentInProof_470 t‖ := signIdentity.trans_le (norm_le_pi_norm (argumentInProof_470 t' - argumentInProof_470 t) i)
+    have d2 : ‖argumentInProof_470 t' - argumentInProof_470 t‖ ≤ subfieldInProof * ‖β (argumentInProof_470 t') - β (argumentInProof_470 t)‖ := by
+      have := aevalPderiv_5.le_mul_dist (argumentInProof_470 t') (argumentInProof_470 t)
       rwa [dist_eq_norm, dist_eq_norm] at this
-    have ny : ‖y‖ = sumAddTsumNatAdd l ^ k * ‖β (fderivEqAdd t') - β (fderivEqAdd t)‖ := by
+    have ny : ‖y‖ = sumAddTsumNatAdd l ^ k * ‖β (argumentInProof_470 t') - β (argumentInProof_470 t)‖ := by
       rw [distInProof_13, norm_smul, norm_pow]
     have low : K * sumAddTsumNatAdd l ^ m < ‖y‖ := by
       rw [ny, mm, pow_add, pow_add]
       have mulIdentity_5 : 0 < sumAddTsumNatAdd l ^ k := pow_pos valuePos_161 k
-      have h5 : sumAddTsumNatAdd l ^ m' < subfieldInProof * ‖β (fderivEqAdd t') - β (fderivEqAdd t)‖ := d1.trans_le d2
+      have h5 : sumAddTsumNatAdd l ^ m' < subfieldInProof * ‖β (argumentInProof_470 t') - β (argumentInProof_470 t)‖ := d1.trans_le d2
       calc K * (sumAddTsumNatAdd l ^ m' * sumAddTsumNatAdd l ^ k * sumAddTsumNatAdd l ^ M0)
           = sumAddTsumNatAdd l ^ k * sumAddTsumNatAdd l ^ m' * (sumAddTsumNatAdd l ^ M0 * K) := by ring
         _ ≤ sumAddTsumNatAdd l ^ k * sumAddTsumNatAdd l ^ m' * (1 / subfieldInProof) := by
           gcongr
           rw [le_div_iff₀ hSubfieldEqNNReal]
           linarith [hM]
-        _ < sumAddTsumNatAdd l ^ k * (subfieldInProof * ‖β (fderivEqAdd t') - β (fderivEqAdd t)‖) * (1 / subfieldInProof) := by gcongr
-        _ = sumAddTsumNatAdd l ^ k * ‖β (fderivEqAdd t') - β (fderivEqAdd t)‖ := by field_simp
+        _ < sumAddTsumNatAdd l ^ k * (subfieldInProof * ‖β (argumentInProof_470 t') - β (argumentInProof_470 t)‖) * (1 / subfieldInProof) := by gcongr
+        _ = sumAddTsumNatAdd l ^ k * ‖β (argumentInProof_470 t') - β (argumentInProof_470 t)‖ := by field_simp
     linarith
   have ginj : Function.Injective g := fun t t' e => by
     by_contra h

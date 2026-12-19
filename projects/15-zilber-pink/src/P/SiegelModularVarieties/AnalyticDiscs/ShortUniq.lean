@@ -117,8 +117,8 @@ theorem shortUniq (withReducibleInProof_5 : SequenceOfBlowupsCondition.Submodule
     exact (((E2 _ (hF' h₀)).2.2.2 _ (hF' prodEqMul)).2 _ (by linarith) e5).2.1 _ hk3
   choose β γ hγ hβ hWeightNotMem hNotMemEraseIdentity using h1
   have h2 := fun i => (hbrImpl _ (hβ i)).2
-  choose mapsToIdentity T hT hp0 hpX hper using h2
-  refine ⟨r, y, T₀.card, β, mapsToIdentity, fun i => ⟨T i, hT i⟩, _, _, o, σ, a₀, k,
+  choose argumentInProof_484 T hT hp0 hpX hper using h2
+  refine ⟨r, y, T₀.card, β, argumentInProof_484, fun i => ⟨T i, hT i⟩, _, _, o, σ, a₀, k,
     ⟨hind, hr, hBallSubsetBallIdentity, hT₀, hβ, fun β' hβ' => ?_, hFieldTermLeMul, fun i => ⟨hp0 i, hpX i, hper i⟩⟩, logInProof_154, by linarith, hok, hc0,
     le_trans (Real.exp_le_exp.2 (by linarith)) hR, hMulEqMulLeMulOfNonnegLeft_3, hLogBound_36,
     fun m Q hQ hm => rationalPoint (logHeightLeNum m Q hQ hm) (by linarith), hgen, by linarith, fun _ h => h, hNotMemEraseIdentity⟩

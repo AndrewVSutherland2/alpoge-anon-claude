@@ -65,7 +65,7 @@ theorem arithmeticLeRfl_3 (resInProof_18 : SubringSubmoduleCondition) (resInProo
       refine EvalGtNcardCondition.mono ((hper.depGt hZModIdentity_2).depGt hZModIdentity) (by linarith) ?_
       rintro p ⟨⟨⟨hpe, hpd⟩, hp₁⟩, hp₂⟩ E hE
       obtain ⟨squarefreeInProof_10, hMaxEqBy⟩ := SubringArithmeticCondition_4.powBoundInProof_172 hj hE
-      have isOpenMemTarget := resInProof_24 ((resInProof_18 hs) p).1 hj (hsrc p) (hY p) hpd V' hIndepIdentity_27
+      have argumentInProof_479 := resInProof_24 ((resInProof_18 hs) p).1 hj (hsrc p) (hY p) hpd V' hIndepIdentity_27
         (fun ω => by have := hV (g.1.symm ω); simp only [V', moveVar, Function.comp_apply]; linarith) _ squarefreeInProof_10 hMaxEqBy
       have hMvPolynomialEqK : (𝒮 p).evalEqZero_2 (b p ⊞₂ s.lamIdentity • entropyFiltration (𝒮 p).W (mvPolynomialPolynomial_2 (x ∘ Z) V')) =
           (𝒮 p).evalEqZero_2 (b p) ⊞₂ s.lamIdentity • entropyFiltration (A.res p.1) (mvPolynomialPolynomial_2 (x ∘ Z) V') := by
@@ -74,12 +74,12 @@ theorem arithmeticLeRfl_3 (resInProof_18 : SubringSubmoduleCondition) (resInProo
       have hb := distBound (A.reduceFiltration p.1 v) (s.lamIdentity • entropyFiltration (A.res p.1) (mvPolynomialPolynomial_2 (x ∘ Z) V')) ((𝒮 p).evalEqZero_2 (b p))
         (s.lamIdentity • entropyFiltration (A.res p.1) (mvPolynomialPolynomial_2 (x ∘ Z) V'))
       rw [dist_self] at hb
-      rw [← (𝒮 p).distIdentity_8] at isOpenMemTarget
+      rw [← (𝒮 p).distIdentity_8] at argumentInProof_479
       have := dist_triangle (A.reduceFiltration p.1 w) ((𝒮 p).evalEqZero_2 (eqvIndep Z x (b p) s.lamIdentity V')) ((𝒮 p).evalEqZero_2 ((Y p).up n E))
       have := dist_triangle (A.reduceFiltration p.1 v₁) (A.reduceFiltration p.1 v ⊞₂ s.lamIdentity • entropyFiltration (A.res p.1) (mvPolynomialPolynomial_2 (x ∘ Z) V'))
         ((𝒮 p).evalEqZero_2 (b p) ⊞₂ s.lamIdentity • entropyFiltration (A.res p.1) (mvPolynomialPolynomial_2 (x ∘ Z) V'))
       change dist _ ((𝒮 p).evalEqZero_2 (eqvIndep Z x (b p) s.lamIdentity V')) ≤ _ at hp₂
-      change dist _ ((𝒮 p).evalEqZero_2 ((Y p) (lowDigits p.1 j ∘ E))) ≤ _ at isOpenMemTarget
+      change dist _ ((𝒮 p).evalEqZero_2 ((Y p) (lowDigits p.1 j ∘ E))) ≤ _ at argumentInProof_479
       change dist _ ((𝒮 p).evalEqZero_2 ((Y p) (lowDigits p.1 j ∘ E))) ≤ _
       linarith
     refine ⟨g⁻¹ • w, (hw.g hA g⁻¹).mono (by linarith) ?_, ?_⟩

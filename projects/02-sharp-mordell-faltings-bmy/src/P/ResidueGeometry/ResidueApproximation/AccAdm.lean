@@ -254,18 +254,18 @@ theorem accAdm (resInProof_18 : SubringSubmoduleCondition) (resInProof_19 : Subr
     rw [← LamDenseIsDenseLamData.distIdentity_8 (𝒮 p)]
     linarith [dist_triangle_left ((𝒮 p).evalEqZero_2 (a' p)) ((𝒮 p).evalEqZero_2 ((y' p).up n E)) (A.reduceFiltration p.1 v'), hy E hE, na' p hy,
       dist_comm (A.reduceFiltration p.1 v') ((𝒮 p).evalEqZero_2 (a' p))]
-  have isOpenMemTarget := fun E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n) => genEqAeval (E := E) resInProof_21 B (sz p) (idealLeOne p) hj (θ := θ) (heqv p).1 (heqv p).2 boundedDegreePolynomial hAddEqZero_2 (fa p) (fa' p)
+  have argumentInProof_479 := fun E : MixedSampleSpace → ZMod ((p.1 : ℕ) ^ n) => genEqAeval (E := E) resInProof_21 B (sz p) (idealLeOne p) hj (θ := θ) (heqv p).1 (heqv p).2 boundedDegreePolynomial hAddEqZero_2 (fa p) (fa' p)
   refine ⟨?_, fun E' E₂' hEImpl => ?_, fun E hE hpr => ?_⟩
   · rw [resIdentity_7]
     exact hw.1.trans (by linarith)
   · obtain ⟨E₀, distInProof_12, hpr⟩ := (sz p).mulEqCard (submoduleZMod_4 B 6) ((sz p).submoduleZMod_18 B 6).computableGt
-    obtain ⟨g, E₂, -, hSubmoduleZModEqIndep, -, -, hn⟩ := isOpenMemTarget E₀ distInProof_12 (hpr.trans (hat p))
+    obtain ⟨g, E₂, -, hSubmoduleZModEqIndep, -, -, hn⟩ := argumentInProof_479 E₀ distInProof_12 (hpr.trans (hat p))
     obtain ⟨h, rfl, rfl⟩ := IsUniformLocal.residualByPowEqDecayLog (PrimeCharPCondition_3.polynomialIdentity_8 hjn hjn hSubmoduleZModEqIndep) hEImpl
     rw [← eqvIdentity (idealLeOne p) θ (heqv p).1 (heqv p).2 (PrimeCharPCondition_3.polynomialIdentity_8 hjn hjn hSubmoduleZModEqIndep), (polynomialIffIdentity _ _).1]
     linarith [distBound_16 (eqvInProof_7 θ (y p) (y' p) (lowDigits (p.1 : ℕ) (j + 1) ∘ moveVar g E₀) (lowDigits (p.1 : ℕ) (j + 1) ∘ E₂))
       (boxTranslateCombination θ B (a p ⊞₂ a' p)), dist_comm (eqvInProof_7 θ (y p) (y' p) (lowDigits (p.1 : ℕ) (j + 1) ∘ moveVar g E₀) (lowDigits (p.1 : ℕ) (j + 1) ∘ E₂))
       (boxTranslateCombination θ B (a p ⊞₂ a' p)), hw.2]
-  · obtain ⟨g, E₂, hg, hSubmoduleZModEqIndep, iY, hIndepIdentity_5, hn⟩ := isOpenMemTarget E hE hpr
+  · obtain ⟨g, E₂, hg, hSubmoduleZModEqIndep, iY, hIndepIdentity_5, hn⟩ := argumentInProof_479 E hE hpr
     have mvPolynomialInProof_95 := PrimeCharPCondition_3.polynomialIdentity_8 hjn hjn hSubmoduleZModEqIndep
     have hu : IsFixedByStabilizer (pairVariables B.Y (submoduleZMod_4 B 6)) (boxTranslateCombination θ B (a p ⊞₂ a' p)) := by
       have : IsFixedByStabilizer (submoduleSize B.I) (boxTranslateCombination θ B (a p ⊞₂ a' p)) := by

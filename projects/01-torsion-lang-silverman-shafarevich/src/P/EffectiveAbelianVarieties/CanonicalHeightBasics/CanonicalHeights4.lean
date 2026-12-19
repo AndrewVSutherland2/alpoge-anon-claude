@@ -3,7 +3,7 @@ import P.EffectiveAbelianVarieties.CanonicalHeightBasics.AckBound
 set_option autoImplicit false
 
 open CanonicalHeights Matrix in
-theorem CanonicalHeights.P.canonicalHeights_22 (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (logLeNatAbs : CanonicalHeights.LogCondition_5) (spanBound : CanonicalHeights.ValuationSubringVolumeCondition) : CanonicalHeights.ValuationSubringIsHomogeneous_3 := by
+theorem CanonicalHeights.P.canonicalHeights_22 (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (argumentInProof_481 : CanonicalHeights.LogCondition_5) (spanBound : CanonicalHeights.ValuationSubringVolumeCondition) : CanonicalHeights.ValuationSubringIsHomogeneous_3 := by
   classical
   intro ι T D _ _ _ k R β x ξ τ M H ⟨u, r, F, G, hH, nz, hy⟩
   have c0 : 0 ≤ ht (co F G) := (hk _ _ (co F G) (co F G)).1
@@ -16,7 +16,7 @@ theorem CanonicalHeights.P.canonicalHeights_22 (canonicalHeights_6 : CanonicalHe
   generalize mapDomainEqDegree 3 R = N' at l2Impl ⊢
   obtain ⟨l, hl⟩ : ∃ l, u (Pi.single o 1) l ≠ 0 := Function.ne_iff.1 ((LinearEquiv.map_ne_zero_iff u).2 fun e => by simpa using congrFun e o)
   have argumentInProof_396 : co F G ≠ 0 := fun e => one_ne_zero (congrFun e none)
-  refine MatrixZModCondition_4.ackBound n0 l1 l2Impl c0 hH (logLeNatAbs _ _ _ _ (co F G) (co F G) (Δ * (n * u (Pi.single o 1) l) ^ 3) 3 N (n ^ 3 * N)
+  refine MatrixZModCondition_4.ackBound n0 l1 l2Impl c0 hH (argumentInProof_481 _ _ _ _ (co F G) (co F G) (Δ * (n * u (Pi.single o 1) l) ^ 3) 3 N (n ^ 3 * N)
     (mul_ne_zero hAevalGt (pow_ne_zero 3 (mul_ne_zero (Nat.cast_ne_zero.2 n0.ne') hl))) argumentInProof_396 argumentInProof_396 (mul_pos (pow_pos n0 3) (n0.trans_le l1)) fun v => ?_)
   have m0 : ∀ {α : Type} (y : α → Q), 0 ≤ dNotMemAdjoin v y := fun y => Real.iSup_nonneg fun _ => v.nonneg _
   have argumentInProof_399 : ∀ C, 0 ≤ wt v C := fun C => by unfold wt; split_ifs <;> positivity

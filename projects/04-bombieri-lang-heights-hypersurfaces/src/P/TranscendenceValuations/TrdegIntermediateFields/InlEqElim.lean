@@ -7,19 +7,19 @@ namespace UniformPoints.MulLeMulValueGroupTheory.C
 open IntermediateField Set UniformBounds UniformBoundedness.ReductionModP.J UniformPoints.W UniformPoints.RangeSubsetIffTowerTopOfSubalgebraTheory.W
 open ValuationHeightToolkit (Over)
 
-theorem evalEqFderiv (varAtlas : UniformPoints.W.SubmoduleCondition_20) (subMembership : UniformBounds.SubringSubCondition) {k K σ : Type} [Field k] [CharZero k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] {u : σ → K}
+theorem evalEqFderiv (varAtlas : UniformPoints.W.SubmoduleCondition_20) (argumentInProof_508 : UniformBounds.SubringSubCondition) {k K σ : Type} [Field k] [CharZero k] [Field K] [Algebra k K] [Fintype σ] [DecidableEq σ] {u : σ → K}
     {E : σ → Derivation k K K} (f : subringInProof_4 u E) {T : Finset K} (powerSeries : 0 ∉ T) {O : ValuationSubring K} (o : Over k O) :
     ∃ (A : Finset K) (β : K) (h : σ → K), (∀ b ∈ A, b ∈ O) ∧ MvPolynomialTotalDegreeCondition k (T : Set K) A β h := by
   obtain ⟨c, -, hc⟩ := varAtlas
   have f' := subringInProof_97 f (Fintype.equivFin σ).symm
-  obtain ⟨s, θ, a, b, d, e, g⟩ := valuationLePow_3 subMembership f' T
+  obtain ⟨s, θ, a, b, d, e, g⟩ := valuationLePow_3 argumentInProof_508 f' T
   obtain ⟨Ξ, -, -, comapIffValuation⟩ := hc s _ k K _ θ T ⟨a, f'.tb, b, d, e, powerSeries, fun t m => g t (by simpa using m)⟩
   obtain ⟨A, β, h, -, m, ⟨p, q, D, mvPolynomialLam, r⟩⟩ := comapIffValuation O o
   exact ⟨A, β, h ∘ Fintype.equivFin σ, m, ⟨p.1, p.2.1, fun i => p.2.2 _⟩, fun O o m v t ht => q O o m v t (ht.imp_right fun x => range_comp_subset_range _ _ x),
     _, subringInProof_97 mvPolynomialLam _, fun i => r _⟩
 
 theorem inlEqElim (varAtlas : UniformPoints.W.SubmoduleCondition_20) (ht2Impl : UniformPoints.W.IsAlgebraicAdjoinCondition) (subgroupInProof_5 : UniformPoints.W.AddSubgroupRowCondition) (symGt : UniformPoints.W.SubalgebraValuationCondition_3) (uniformPoints_11 : UniformPoints.OverEvalCondition_2) (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (valuationIff : UniformBounds.BoundedByJacobianPowValuation) (uniformBounds : UniformBounds.UpdateSubringCondition) (aevalEqPolynomial : UniformBounds.SubmoduleAnalyticOnNhdCondition)
-    (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (subMembership : UniformBounds.SubringSubCondition) (log : UniformBounds.EncArrCondition) : UniformPoints.C.CharZeroMulIdentityCondition := by
+    (uniformBounds_2 : UniformBounds.BoundedByJacobianPowCardCondition) (argumentInProof_508 : UniformBounds.SubringSubCondition) (log : UniformBounds.EncArrCondition) : UniformPoints.C.CharZeroMulIdentityCondition := by
   intro k _ _ L S σ τ _ _ _ _ _ _ _ _ O φ u i E ε w Δ _ lo cs f d p submoduleInProof_2 f' A μ g m m0 ⟨_, _, ⟨powMemMem, D, mvPolynomialLam, mvPolynomialIff⟩, IdealMvPolynomialCondition_12, only⟩ ⟨T, hT⟩ one idealIdentity
   obtain rfl : D = E := (vEqZero k L f.fg σ u f.tb).1.unique mvPolynomialLam f
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero m0.ne'
@@ -61,7 +61,7 @@ theorem inlEqElim (varAtlas : UniformPoints.W.SubmoduleCondition_20) (ht2Impl : 
   obtain ⟨a, x⟩ := not_forall.1 subringInProof_12
   obtain ⟨ha, x⟩ := Classical.not_imp.1 x
   classical
-  obtain ⟨B, β, h, basisDim, addBound_2⟩ := evalEqFderiv varAtlas subMembership f (Finset.notMem_erase 0 T) hOverIdentity_3
+  obtain ⟨B, β, h, basisDim, addBound_2⟩ := evalEqFderiv varAtlas argumentInProof_508 f (Finset.notMem_erase 0 T) hOverIdentity_3
   obtain ⟨D', baseSuppIdentity, -⟩ := addBound_2.aevalEqPolynomial
   have J0Impl := ((vEqZero k L f.fg σ h baseSuppIdentity.tb).2 u D f).1
   have H : subalgebraInProof k B (a * g * ((∏ j, h j) / evalInProof D h) ^ (m + 1)) := ht2Impl k L f.fg σ u D f B (ValueGroupValuationLeOneIffTheory.W.vanishingIdealIff baseSuppIdentity.tb addBound_2.mem.2.2) _ fun U pa => by

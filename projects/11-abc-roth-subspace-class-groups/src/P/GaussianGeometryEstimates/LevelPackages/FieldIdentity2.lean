@@ -24,7 +24,7 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
     (ω : ι → ℝ≥0) (hω : ∀ l, ω l = τ l ∨ ω l = 0) (hc : R.LocalBoxSumDefectLevelCondition q ω) :
     LevelConditionDepCondition K q (R.iffLinearIndependentSubmodule q m) R.fieldIdentity ω (R.depInProof_68 q m ω) := by
   intro x hx
-  have evalEqZero_3 := (LevelLevelData.levelInProof_3 h (Z' := R.fieldIdentity) 1 R.depFilter (fun α => (depBound_10 h _).2)
+  have argumentInProof_464 := (LevelLevelData.levelInProof_3 h (Z' := R.fieldIdentity) 1 R.depFilter (fun α => (depBound_10 h _).2)
     (cardBound_13 h hs).2.2).2.1
   have hOneDistinct_2 : ∀ β : FamElimInrDepNilData dep, (0 : ℝ≥0) ≤ 1 ∧ ω (G.FamElimInrDepNilData.submatrixIdentity β) ≤ 1 := fun β =>
     ⟨zero_le_one, by rcases hω (G.FamElimInrDepNilData.submatrixIdentity β) with e | e <;> simp [e, hs.hOneBound_13]⟩
@@ -37,8 +37,8 @@ theorem fieldIdentity_15 (h : K.AddBoundPowBoundLevelLamLevelData) (hs : DepCard
   have valuePosOneNeZero : K.Q ^ 10 + K.Q ^ 10 ≤ K.Q ^ 59 := by
     have := h.powBoundInProof_56 (show 10 < 59 by norm_num)
     omega
-  have hSingleIdentity_5 := ((R.depMatrix ω).distLevel h evalEqZero_3 (hx.valuationLeSize h (K.Q ^ 13)) (by norm_num) le_rfl hPowEqBy_395).1
-  have hxx := (hx.distLevel h evalEqZero_3 hx le_rfl le_rfl valuePosOneNeZero).2.2.1
+  have hSingleIdentity_5 := ((R.depMatrix ω).distLevel h argumentInProof_464 (hx.valuationLeSize h (K.Q ^ 13)) (by norm_num) le_rfl hPowEqBy_395).1
+  have hxx := (hx.distLevel h argumentInProof_464 hx le_rfl le_rfl valuePosOneNeZero).2.2.1
   have hCutEqMin := levelLeLevelLam_3 h hs ω hω
   have hwt := (depLeLam h hs 1 0 _ hOneDistinct_2).1
   simp only [Nat.cast_one, one_smul, one_mul] at hwt

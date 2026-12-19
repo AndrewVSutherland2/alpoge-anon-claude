@@ -8,14 +8,14 @@ theorem valDual (h1 : EndConditionCondition_2) (h2 : GroundCondition_15) (h3 : G
     (memComplSingletonIff_6 : GroundCondition_33) (argumentInProof_436 : GroundCondition_2) (h21 : GroundCondition_13) (G : ReductionFoundations) (K : ValuationSubringOverCondition_2) :
     SpaceContinuousOnCondition ∧ (GenusConditionEtaleCoordinates_2 → GenusConditionSubmoduleCondition) :=
   have ev := h1 G.aevalEqAlgebraMap
-  have existsCastSubmatrix := h2 G.aevalEqAlgebraMap K.skel ev
-  have rr := h3 G.aevalEqAlgebraMap K.skel existsCastSubmatrix
+  have argumentInProof_466 := h2 G.aevalEqAlgebraMap K.skel ev
+  have rr := h3 G.aevalEqAlgebraMap K.skel argumentInProof_466
   have re := h4 G K
   have grImpl := h7 G K
   have cn := h8Impl G K grImpl
   have arrGt := h10Impl G K re cn (h9Impl G K grImpl) rr
   have mv := h12 G.aevalEqAlgebraMap
-  ⟨⟨arrGt.1, rr, arrGt.2, h11Impl G K grImpl cn, ev, existsCastSubmatrix, re, h6Impl G K existsCastSubmatrix re (h5 G K), grImpl, cn, mv⟩, fun N =>
+  ⟨⟨arrGt.1, rr, arrGt.2, h11Impl G K grImpl cn, ev, argumentInProof_466, re, h6Impl G K argumentInProof_466 re (h5 G K), grImpl, cn, mv⟩, fun N =>
     have nu := depInProof_132 G K N cn
     have hb := memComplSingletonIff_6 G mv (h13 G.spanRange_3) nu memComplSingletonIff_4
     h21 G mv (h13 G.spanRange_3) (expInProof_148 G K N cn (depCondition_6 G.aevalEqAlgebraMap) (depInProof_131 G K.gaussSum)) nu memComplSingletonIff_4 hb (argumentInProof_436 G mv nu hb)⟩

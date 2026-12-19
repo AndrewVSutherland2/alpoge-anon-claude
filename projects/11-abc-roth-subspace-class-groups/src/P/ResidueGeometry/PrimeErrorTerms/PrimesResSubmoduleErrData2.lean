@@ -88,13 +88,13 @@ theorem PrimesResLargeErrData.existsErrLog {c : ℝ} (hA : d.NumberFieldAlgebraM
       le_trans (mul_le_mul_of_nonneg_left (by linarith) (mem l hl).1.le) (mem l hl).2⟩
   have hL := size.detLog
   choose y₀ hAddIdentity_33 lift using fun l => h l j z L hz hz' size
-  choose y₁ fin lab ht₁ isOpenMemTarget using fun l : Λ =>
+  choose y₁ fin lab ht₁ argumentInProof_479 using fun l : Λ =>
     supportMonomialLeDist d (lift l).1 (lift l).existsComputableEffectiveCase (ResidueGeometry.lo (subringMembership t) l).toNNReal
   have coe : ∀ l : Λ, ((ResidueGeometry.lo (subringMembership t) l).toNNReal : ℝ) = ResidueGeometry.lo (subringMembership t) l := fun l => Real.coe_toNNReal _ (hΛ l l.2).1
   simp only [coe] at lab ht₁
   have t₀ : 0 < t := by linarith
   have hUnivEqCard : ((Finset.univ : Finset Λ).card : ℝ) ≤ 2 * t ^ 2 := by simpa using card
-  have algebraMapIff : ∀ {f : Λ → ℝ} {m : ℝ}, 0 ≤ m → (∀ l, f l ≤ m) → ∑ l, f l ≤ 2 * t ^ 2 * m := fun hm hf =>
+  have argumentInProof_450 : ∀ {f : Λ → ℝ} {m : ℝ}, 0 ≤ m → (∀ l, f l ≤ m) → ∑ l, f l ≤ 2 * t ^ 2 * m := fun hm hf =>
     (Finset.sum_le_card_nsmul _ _ _ fun l _ => hf l).trans
       ((nsmul_eq_mul _ _).trans_le (mul_le_mul_of_nonneg_right hUnivEqCard hm))
   have range := sqrtBound_4 ht b hUnivEqCard
@@ -106,16 +106,16 @@ theorem PrimesResLargeErrData.existsErrLog {c : ℝ} (hA : d.NumberFieldAlgebraM
     fun P h₁ h₂ hP E hE hat => ?_⟩
   ·
     have one : ∀ l, |(y₁ l).firstMoment| ≤ 2 := fun l => by
-      have := (L2Filtration.subLeDist_2 (TransIsBigOCeilLtAddOneTheory.matrixIdentity_7 A) _ _).trans (isOpenMemTarget l)
+      have := (L2Filtration.subLeDist_2 (TransIsBigOCeilLtAddOneTheory.matrixIdentity_7 A) _ _).trans (argumentInProof_479 l)
       rwa [L2Filtration.mulIdentity_2, (lift l).2.1, mul_zero, sub_zero] at this
     rw [sum.mean]
-    linarith [Finset.abs_sum_le_sum_abs (fun l => (y₁ l).firstMoment) Finset.univ, algebraMapIff zero_le_two one]
+    linarith [Finset.abs_sum_le_sum_abs (fun l => (y₁ l).firstMoment) Finset.univ, argumentInProof_450 zero_le_two one]
   ·
     have one : ∀ l : Λ, d.D (y₁ l) - (1 + 3 / √t) * (j + 1) * (ResidueGeometry.lo (subringMembership t) l ^ 2 * ResidueGeometry.windowMass (subringMembership t)) * z ≤
         t ^ b * t ^ C := fun l => by
       linarith [ht₁ l, mul_le_mul_of_nonneg_left (lift l).2.2.2.2.1 (hΛ l l.2).1,
         mul_le_mul_of_nonneg_right (hΛ l l.2).2 (pow_pos t₀ C).le]
-    have all := algebraMapIff (by positivity) one
+    have all := argumentInProof_450 (by positivity) one
     rw [Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.mul_sum,
       Finset.sum_coe_sort Λ fun l => ResidueGeometry.lo (subringMembership t) l ^ 2 * ResidueGeometry.windowMass (subringMembership t)] at all
     have powLeAdd : (Finset.univ : Finset Λ).card * (2 * c * (⌊t ^ (b + 5)⌋₊ : ℝ) ^ 2) ≤
@@ -126,7 +126,7 @@ theorem PrimesResLargeErrData.existsErrLog {c : ℝ} (hA : d.NumberFieldAlgebraM
   ·
     have union : ((Finset.univ.biUnion hAddIdentity_33).card : ℝ) ≤ ∑ l, ((hAddIdentity_33 l).card : ℝ) := by
       exact_mod_cast Finset.card_biUnion_le
-    refine union.trans ((algebraMapIff (by positivity) fun l => (lift l).2.2.2.2.2.1).trans_eq ?_)
+    refine union.trans ((argumentInProof_450 (by positivity) fun l => (lift l).2.2.2.2.2.1).trans_eq ?_)
     change 2 * t ^ 2 * (t⁻¹ ^ 5 * _) = 2 * t⁻¹ ^ 3 * _
     field_simp
   ·
@@ -137,19 +137,19 @@ theorem PrimesResLargeErrData.existsErrLog {c : ℝ} (hA : d.NumberFieldAlgebraM
     have one : ∀ l : Λ, dist (A.reduceFiltration P (y₁ l)) ((𝒥 P h₁ h₂).comb E
         ((ResidueGeometry.lo (subringMembership t) l).toNNReal • fun q => if q.2 = (l, j) then (1 : ℝ≥0) else 0)) ≤
         2 + t ^ b * (2 * t⁻¹ ^ 5) := fun l => by
-      have round := ((ArithmeticGaussianGeometry.distBound_3 P).dist_le_mul _ _).trans ((one_mul _).trans_le (isOpenMemTarget l))
+      have round := ((ArithmeticGaussianGeometry.distBound_3 P).dist_le_mul _ _).trans ((one_mul _).trans_le (argumentInProof_479 l))
       have red := (lift l).polynomialIdentity hL h₁ h₂ (fun hb => hP (Finset.mem_biUnion.2 ⟨l, Finset.mem_univ l, hb⟩)) hE hat
       rw [(𝒥 P h₁ h₂).spanIdentityEq E _ _ hE]
       rw [ArithmeticGaussianGeometry.resIdentity] at round
       refine (dist_triangle _ _ _).trans (add_le_add round ?_)
       rw [RadialMetricAction.distIdentity, coe]
       exact mul_le_mul (hΛ l l.2).2 red dist_nonneg (by positivity)
-    have polynomialMvPolynomial_2 : (Finset.univ : Finset Λ).card * √(8 * (⌊t ^ (b + 5)⌋₊ : ℝ) * err P) ≤
+    have argumentInProof_496 : (Finset.univ : Finset Λ).card * √(8 * (⌊t ^ (b + 5)⌋₊ : ℝ) * err P) ≤
         2 * t ^ 2 * √(8 * t ^ (b + 5) * err P) := by
       have := sum.valueNonneg_13 P
       gcongr
     rw [(hζ P h₁ h₂).2, tendstoGtElimDistinct, toNNRealIdentity_10]
-    linarith [algebraMapIff (by positivity) one]
+    linarith [argumentInProof_450 (by positivity) one]
 
 open ArithmeticProofFramework.PrimePowerModules ArithmeticProofFramework.PrimePowerModules.SideWindowsTheory in
 theorem primesRes {b : ℕ} {θ : ℝ} (h0 : 1 / 2 ≤ θ) (h1 : θ < 1) (hb : 3 ≤ b) (ht : 3 ≤ t)

@@ -39,9 +39,9 @@ private lemma existsHcontMetric (A : CoveringTower X) {τ : ℂ → X} {P : A.G 
   let L : C(unitInterval, X) := ⟨fun t => τ (circleMap 0 r (2 * Real.pi * t)), continuous_iff_continuousAt.2 fun t =>
     ContinuousAt.comp (g := τ ∘ circleMap 0 r) ((encardEuclideanGeometry _).comp (continuous_circleMap 0 r).continuousAt)
       (continuous_const.mul continuous_subtype_val).continuousAt⟩
-  have evalEqFderiv : IsCoveringMap A.π := isCoveringMap_iff_isCoveringMapOn_univ.2 A.principal.covering
+  have argumentInProof_463 : IsCoveringMap A.π := isCoveringMap_iff_isCoveringMapOn_univ.2 A.principal.covering
   obtain ⟨z, hz⟩ := A.principal.surj (L 0) trivial
-  obtain ⟨Γ, hΓ, -⟩ := evalEqFderiv.exists_path_lifts L z hz.symm
+  obtain ⟨Γ, hΓ, -⟩ := argumentInProof_463.exists_path_lifts L z hz.symm
   let γ : ℝ → A.Z := fun θ => Γ (projIcc 0 1 zero_le_one (θ / (2 * Real.pi)))
   have hγ : Continuous γ := Γ.continuous.comp (continuous_projIcc.comp (continuous_id.div_const _))
   have hCircleMapIdentity : ∀ θ ∈ Icc 0 (2 * Real.pi), A.π (γ θ) = τ (circleMap 0 r θ) := by

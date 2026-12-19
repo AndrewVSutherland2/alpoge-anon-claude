@@ -9,18 +9,18 @@ namespace ProjectiveVarieties.G
 
 theorem rangeIdentityOverMap : EffectiveChartAtData → ValuationSubringOverCondition_2 → CharZeroIdealCondition := by
   intro o instNoIndexOfNat N n d K _ _ I h
-  refine ⟨h.1, h.2.1, fun R _ _ x rangeIdentity_3 => ?_⟩
-  obtain ⟨r, ψ, ⟨z, D, m, tb, du, m0, coeffIffRange, ge⟩, smImpl⟩ := h.2.2 R x rangeIdentity_3
-  have fg := ContainsSpecialLinearCardCondition_9.intermediateFieldEqTop_2 rangeIdentity_3.2
+  refine ⟨h.1, h.2.1, fun R _ _ x argumentInProof_500 => ?_⟩
+  obtain ⟨r, ψ, ⟨z, D, m, tb, du, m0, coeffIffRange, ge⟩, smImpl⟩ := h.2.2 R x argumentInProof_500
+  have fg := ContainsSpecialLinearCardCondition_9.intermediateFieldEqTop_2 argumentInProof_500.2
   have f := MvPolynomialHasSumCondition.isHomogeneousIdentity fg tb du
   have pMemIdeal : Over K (⊤ : ValuationSubring R) := fun _ => trivial
   have al : x ≠ 0 → ∀ a, a ∈ Local K x ⊤ := fun x0 a => by
     obtain ⟨B, e, argumentInProof_167, -, k⟩ := instNoIndexOfNat N K R x ⊤ x0 pMemIdeal
     rw [← e]
-    exact CardinalMkEqIsTranscendenceBasisTheory.all rangeIdentity_3.2 B (fun a m => (argumentInProof_167 a m).2) (fun l analyticAtInProof => (k l analyticAtInProof).1 fun _ => trivial) a
+    exact CardinalMkEqIsTranscendenceBasisTheory.all argumentInProof_500.2 B (fun a m => (argumentInProof_167 a m).2) (fun l analyticAtInProof => (k l analyticAtInProof).1 fun _ => trivial) a
   obtain ⟨i, hi⟩ := ge ⊤ pMemIdeal
   have i0 : ψ i ≠ 0 := by
-    have := hi z fun j => al (CardinalMkEqIsTranscendenceBasisTheory.evalIffFilter rangeIdentity_3.2 (tb.1.transcendental j)) _
+    have := hi z fun j => al (CardinalMkEqIsTranscendenceBasisTheory.evalIffFilter argumentInProof_500.2 (tb.1.transcendental j)) _
     rw [du, Matrix.det_one, map_one, one_pow] at this
     exact (Valuation.pos_iff _).1 (zero_lt_one.trans_le this)
   obtain ⟨B, e, -, -, k⟩ := instNoIndexOfNat r K R ψ ⊤ (Function.ne_iff.2 ⟨i, i0⟩) pMemIdeal

@@ -266,7 +266,7 @@ theorem mvPolynomialDistinct_29 (k : AbelianVarietyToOverOpensToOverData t u) (s
     differentiable_pi.1 (e.diff.comp argumentInProof_167) i
   have analyticAtGtPolynomial : ∀ i a, AnalyticAt ℂ (fun z : I → ℂ => f (M *ᵥ z) i) a := fun i a =>
     analyticOnNhdInProof_4 isOpen_univ (differentiableOnGtEval i).differentiableOn a trivial
-  obtain ⟨C, hC, mapsToIdentity⟩ := isCompactMemAdd_2 s
+  obtain ⟨C, hC, argumentInProof_484⟩ := isCompactMemAdd_2 s
   have key : ∀ p : ι × ι, ∃ P : MvPolynomial (Option I) ℂ, P ≠ 0 ∧ ∀ z,
       ContinuousAt (fun (z : I → ℂ) (o : Option I) =>
         o.elim (f (M *ᵥ z) p.1 / f (M *ᵥ z) p.2) fun r =>
@@ -278,7 +278,7 @@ theorem mvPolynomialDistinct_29 (k : AbelianVarietyToOverOpensToOverData t u) (s
     · cases o with
       | none => exact ThetaFunctions.TendstoSubNhdsZeroIffEventuallyTheory.analyticAtConstOfForallGt (analyticAtGtPolynomial p.1) (analyticAtGtPolynomial p.2)
       | some r => exact sectionValueGt k (t r)
-    · obtain ⟨y, hy, m⟩ := mapsToIdentity z
+    · obtain ⟨y, hy, m⟩ := argumentInProof_484 z
       refine ⟨y, m, fun w => ?_⟩
       have a : u (w + y) = u w := by rw [map_add, (u.mem_ker).1 hy, add_zero]
       have b := (e.inj (M *ᵥ (w + y)) (M *ᵥ w)).2 (by rw [← l, ← l, a])

@@ -70,8 +70,8 @@ def ValuationCondition : Prop := Over fun p _ _ _ _ D => ∀ l α x y, MaxCondit
   Nonempty (GenIndexLocRedData l D)
 def OrderOfFinInfCondition : Prop := Over fun p _ _ _ _ D => ∀ l α x y, MaxCondition_5 p l → NumberFieldSmoothCurveCondition_2 D α x y → 1 < ‖α‖ → Nonempty (GenIndexLocRedData l D)
 def SubgroupSubalgebraCondition (p : ℕ) {K F : Type} [Field K] [Field F] [Algebra K F] (D : Derivation K F F) : Prop :=
-  ∀ (base : Set F) (algebraMapIff : (F → F) → Set F), base.Finite → (∀ δ, (algebraMapIff δ).Finite) →
-    ∃ C : Complex p K F D base algebraMapIff, Nonempty (Core C)
+  ∀ (base : Set F) (argumentInProof_450 : (F → F) → Set F), base.Finite → (∀ δ, (argumentInProof_450 δ).Finite) →
+    ∃ C : Complex p K F D base argumentInProof_450, Nonempty (Core C)
 def CardCondition_21 : Prop := Over fun p _ _ _ _ D => ∀ l, PairSpaceCondition D → GenIndexLocRedData l D → SubgroupSubalgebraCondition p D
 def PrimePadicAlgClCondition_2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (j : PadicAlgCl p), p ≠ 3 →
   ∃ α, lamInProof α ∧ j * (α ^ 3 - 27) = α ^ 3 * (α ^ 3 - 24) ^ 3

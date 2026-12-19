@@ -157,7 +157,7 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun gp rowIdentity 
       rw [← Pi.single_smul', smul_eq_mul, pow_succ', mul_assoc]
     have e2 : ∀ (i : Fin d) (m : ℕ), (Pi.single i (I ^ (m + 2) * ζ) : Fin d → ℂ) = -Pi.single i (I ^ m * ζ) := fun i m => by
       rw [e1, e1, smul_smul, I_mul_I, neg_smul, one_smul]
-    have mapDomainEqDegree : ∀ i m, (∀ m' ≤ 2, intermediateFieldAlgebraicClosure U (matrixInProof_21 D.L D.y₀ * matrixInProof_21 D.L (primrecGtUnpair_2 D.L D.y₀ (ρ (Pi.single i (I ^ m' * ζ)))))) → m ≤ 1 →
+    have argumentInProof_483 : ∀ i m, (∀ m' ≤ 2, intermediateFieldAlgebraicClosure U (matrixInProof_21 D.L D.y₀ * matrixInProof_21 D.L (primrecGtUnpair_2 D.L D.y₀ (ρ (Pi.single i (I ^ m' * ζ)))))) → m ≤ 1 →
         ρ (Pi.single i (I ^ m * ζ)) ∈ mulEqDiagonal D U := fun i m s o => by
       have u := (hb _ (ms i (m + 1) ζ k1Impl)).2.2
       rw [← e1, e2, map_neg, neg_inj] at u
@@ -181,7 +181,7 @@ theorem isMaximalIffAlgebraMap : IsFieldAdjoinCondition_2 := fun gp rowIdentity 
       rw [show a i = (a i / ζ).re • (I ^ 0 * ζ) + (a i / ζ).im • (I ^ 1 * ζ) by
         rw [real_smul, real_smul, pow_zero, pow_one, one_mul, ← mul_assoc, ← add_mul, re_add_im, div_mul_cancel₀ _ z0],
         Pi.single_add, Pi.single_smul', Pi.single_smul', map_add, map_smul, map_smul]
-      exact add_mem (Submodule.smul_mem _ _ (mapDomainEqDegree i 0 s' zero_le_one)) (Submodule.smul_mem _ _ (mapDomainEqDegree i 1 s' le_rfl))
+      exact add_mem (Submodule.smul_mem _ _ (argumentInProof_483 i 0 s' zero_le_one)) (Submodule.smul_mem _ _ (argumentInProof_483 i 1 s' le_rfl))
     have := hW (LinearMap.range (P * Bᵀ).mulVecLin) (by
       rintro _ ⟨u, rfl⟩
       rw [mulVecLin_apply]

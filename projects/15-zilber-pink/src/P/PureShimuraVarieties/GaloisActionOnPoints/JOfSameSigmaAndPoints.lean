@@ -53,7 +53,7 @@ theorem zModIdentity_9 (inlInr_2 : 0 < N) (onePoint_2 : 3 ∣ N) (h : intermedia
   obtain ⟨β', q1Impl, q2Impl⟩ := l γ m
   rw [q2Impl.1, totalDegreeEqAeval_2 cn c2 inlInr_2 onePoint_2 m' q1Impl d.ok.1 (b.det cn matrixIdentityEqToP it mulBoundInProof inlInr_2 onePoint_2 m) (b.r matrixIdentityEqToP it mulBoundInProof inlInr_2 onePoint_2 m' q1Impl q2Impl.2 _ d.ok.1)]
 include ixImpl
-theorem expBound_6 (el : IsAlgebraicSubDepCondition) (existsCastSubmatrix : PlaceMaxPrimeCondition) (hk : SubgroupSubsemiringDepCondition) (mk : lieInProof) (he : SubmoduleSpanCondition_4 D e) : ∃ N₀, 0 < N₀ ∧ ∀ M (c : numberFieldHeight D), 0 < M → 3 ∣ M → c.σ ζ = ζ →
+theorem expBound_6 (el : IsAlgebraicSubDepCondition) (argumentInProof_466 : PlaceMaxPrimeCondition) (hk : SubgroupSubsemiringDepCondition) (mk : lieInProof) (he : SubmoduleSpanCondition_4 D e) : ∃ N₀, 0 < N₀ ∧ ∀ M (c : numberFieldHeight D), 0 < M → 3 ∣ M → c.σ ζ = ζ →
     (∀ i j, c.σ (e i j) = e i j) → inrIdentitySubmodule c.σ (K.idealInProof_4 · (Y.w 3) (Y.η 3) (Y.η 3)) → TwoFamGenSymData K Y (N₀ * M) c → ∃ u, intermediateFieldMatrix K Y ζ c u ∧ expSym M (u M) 1 := by
   obtain ⟨N₀, inlInr_2, H⟩ := mk D e he
   refine ⟨N₀, inlInr_2, fun M c M0 M3Impl z s T G => ?_⟩
@@ -87,7 +87,7 @@ theorem expBound_6 (el : IsAlgebraicSubDepCondition) (existsCastSubmatrix : Plac
   have pairIdentity := (Y.bs N a b).2.1.2.2.1
   have : ∀ i, ∃ F, D.subringInProof_4 N (Y.w N) F ∧ K.J c (Y.w N) F (Y.η N · i) := fun i => by
     obtain ⟨j, k⟩ := (Y.bs N a b).1
-    have := (existsCastSubmatrix D K _ _ _ (b3Impl Y) e c he s G.1 T).1 j (Y.η N · i)
+    have := (argumentInProof_466 D K _ _ _ (b3Impl Y) e c he s G.1 T).1 j (Y.η N · i)
     rw [← k] at this
     obtain ⟨F, p, q⟩ := (this (EqOfNhdsWithinFgIffTheory.finrankLeMinpoly cn mulBoundInProof ixImpl a (pairIdentity i) (one_mem _)).2).2
     refine ⟨F, ⟨p.1, fun γ m y hy => ?_⟩, q⟩
@@ -109,12 +109,12 @@ theorem expBound_6 (el : IsAlgebraicSubDepCondition) (existsCastSubmatrix : Plac
   exact ⟨γ, g1, r ▸ cg γ g1 _ continuousLinearMapInProof, fun l => eventuallyMemNhdsWithinMono matrixIdentityEqToP (q γ g1 _ m' continuousLinearMapInProof l) (fun _ _ => rfl) fun x hx => by rw [inlInrOnePointEq cn a b m' m r hx]⟩
 
 include ofRealIdentity un
-theorem idealCondition_22 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (natDegreeEqQ : ProConditionSubmoduleCondition) (boundedDegreePolynomial : ContractibleSpaceIsPreconnected) (nm : PtsTailGtCondition) (cjImpl : IsAlgebraicCondition_4) (existsCastSubmatrix : PlaceMaxPrimeCondition)
+theorem idealCondition_22 (addBound_3 : F.LieSubmoduleCondition) (valuationLePow : ExistsPowMemOfRelIndexNeZeroNeOrEqTheory.AnalyticOnNhdMetricCondition) (epImpl : IsAlgebraicSubringCondition_2) (epsilonMulVecMulVec : OfRealCondition) (el : IsAlgebraicSubDepCondition) (natDegreeEqQ : ProConditionSubmoduleCondition) (boundedDegreePolynomial : ContractibleSpaceIsPreconnected) (nm : PtsTailGtCondition) (cjImpl : IsAlgebraicCondition_4) (argumentInProof_466 : PlaceMaxPrimeCondition)
     (hk : SubgroupSubsemiringDepCondition) (mk : lieInProof) : IdealCondition_2 := fun D K => by
   obtain ⟨Y⟩ := nm D
   obtain ⟨e, he, singleIdentity, -⟩ := epImpl D
   obtain ⟨N₁, ι, _, γ, n1, gcdInProof_2, zeroLocusGt⟩ := existsMemPtsSubMembership addBound_3 valuationLePow epImpl epsilonMulVecMulVec D
-  choose N₀ n0 X using fun ζ => expBound_6 (K := K) (Y := Y) (ζ := ζ) cn matrixIdentityEqToP it mulBoundInProof c2 ixImpl el existsCastSubmatrix hk mk he
+  choose N₀ n0 X using fun ζ => expBound_6 (K := K) (Y := Y) (ζ := ζ) cn matrixIdentityEqToP it mulBoundInProof c2 ixImpl el argumentInProof_466 hk mk he
   choose! ξ hAlgebraMapEqIsLocalization finiteIndexInProof_36 using cjImpl D K Y
   obtain ⟨sqrtInProof_25, z1Impl, z2Impl⟩ := monicEqAlgebraMap (insert (ξ (N₀ 0 * 3)) (Set.range fun p : Fin D.n × Fin D.n => (e p.1 p.2 : ℂ)))
     ((Set.finite_range _).insert _) (by

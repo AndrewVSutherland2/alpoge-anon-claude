@@ -74,9 +74,9 @@ def SubalgebraConditionCondition_19 : Prop := TopIntSmulSubData → SubalgebraIs
 def SubalgebraConditionCondition_6 : Prop := NumberFieldFinitePlaceCondition → NumberFieldIsGaloisCondition_22 → EtaleCoordinatesCoordConstPrimesData → SubalgebraCondition_19 → NumberFieldSubalgebraCondition_28 → SubalgebraIsIntegrallyClosed_3 →
   NumberFieldSquarefreeCondition → NumberFieldIdealCondition_22 → NumberFieldIsGaloisCondition_50 → SubalgebraAbsoluteValueCondition_2 → DivisorHeightAtOfMarkedHeightAt
 
-theorem lastSums (ext : EtaleCoordinatesCoordConstPrimesData) (aevalEqAlgebraMap : SubalgebraConditionCondition_4) (model : SubalgebraConditionCondition_14) (finrankEqA : SubalgebraConditionCondition_19)
+theorem lastSums (ext : EtaleCoordinatesCoordConstPrimesData) (argumentInProof_446 : SubalgebraConditionCondition_4) (model : SubalgebraConditionCondition_14) (finrankEqA : SubalgebraConditionCondition_19)
     (split : NumberFieldSquarefreeCondition) (matrixInProof_15 : NumberFieldIdealCondition_22) (formallyUnramifiedLocalization : NumberFieldIsGaloisCondition_50) (metricStrictBound : SubalgebraAbsoluteValueCondition_2)
     (last : SubalgebraConditionCondition_6) (c : TopIntSmulSubData) (argumentInProof_160 : NumberFieldFinitePlaceCondition) (mvPolynomialNorm : NumberFieldIsGaloisCondition_22) : DivisorHeightAtOfMarkedHeightAt :=
-  last argumentInProof_160 mvPolynomialNorm ext (aevalEqAlgebraMap c ext) (model c argumentInProof_160 ext) (finrankEqA c) split matrixInProof_15 formallyUnramifiedLocalization metricStrictBound
+  last argumentInProof_160 mvPolynomialNorm ext (argumentInProof_446 c ext) (model c argumentInProof_160 ext) (finrankEqA c) split matrixInProof_15 formallyUnramifiedLocalization metricStrictBound
 
 end Arithmetic.MilnorWood.MarkedCurves.EqnLocallyOpensToBaseData

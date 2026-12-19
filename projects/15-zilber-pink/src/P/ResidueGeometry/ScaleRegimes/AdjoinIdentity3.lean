@@ -113,13 +113,13 @@ theorem _root_.Arithmetic.ScaleRegime.adjoinIdentity_2 (C₁ : ℝ) (κ : ℕ)
   choose g hg using fun v : Fin k => hg (existsIdealMvPolynomial k v) (by
     simpa [existsIdealMvPolynomial] using (Nat.cast_le.2 v.2.le).trans (zeroLeCardDistinct.trans hκ))
   choose E' hEImpl using hEImpl
-  choose E₁ E₂ valuationIdentity_2 isOpenMemTarget hu using fun p => hloc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j (α - 1 / k)) ((𝒮 p).T.ValuationMvPolynomialCondition j (1 / k)) _ _
+  choose E₁ E₂ valuationIdentity_2 argumentInProof_479 hu using fun p => hloc p (𝒮 p).W ((𝒮 p).T.ValuationMvPolynomialCondition j (α - 1 / k)) ((𝒮 p).T.ValuationMvPolynomialCondition j (1 / k)) _ _
     (expSubIff z) (E' p) (icc_5 _ hj m₁) (icc_5 _ hj m₂) (loLe _ hj m₁) (loLe _ hj m₂) nonnegativeStarIdentity.detLog sY.detLog
     (mulEqCard z _ (by linarith) linearMapFstAdd) (hEImpl p).1 (hEImpl p).2.1 (hEImpl p).2.2
   obtain ⟨y₁, r₁, l₁⟩ := h₁ _ nonnegativeStarIdentity
   obtain ⟨y₂, r₂, l₂⟩ := h₂ _ sY
   obtain ⟨w, logHeightLeNum, hred⟩ := hSLeUniv 𝒮 j k (expSubIff z) α ε₁ ε₂ D₁ D₂ ⟨_, _, nonnegativeStarIdentity.detLog, sY.detLog, y₁, y₂, r₁, r₂, l₁, l₂, g, E₁, E₂,
-    valuationIdentity_2, fun p v => locInProof_15 (by linarith) (valuationIdentity_2 p) (isOpenMemTarget p) (hg v)⟩ hj hk zeroLeCardDistinct hQ (by linarith) hα hα' hε hPowBound_73 hPowBound_75
+    valuationIdentity_2, fun p v => locInProof_15 (by linarith) (valuationIdentity_2 p) (argumentInProof_479 p) (hg v)⟩ hj hk zeroLeCardDistinct hQ (by linarith) hα hα' hε hPowBound_73 hPowBound_75
   have hw₁ : 0 ≤ 2 * (Arithmetic.ScaleRegime.subringMembership s) * √(windowMass (Arithmetic.ScaleRegime.subringMembership s)) / k := by have := hw.pos; positivity
   refine Arithmetic.ScaleRegime.arithmeticInProof_23 (hrem 𝒮 j _ z _ _ _ _ _ w _ hj m₁ (by linarith) linearMapFstAdd logHeightLeNum ?_ hred hu (by linarith [pos 1])
     (by linarith) ?_) le_rfl (by linarith [powBoundInProof_35 (show 2 ≤ s.lam by linarith) c₁ c₂])

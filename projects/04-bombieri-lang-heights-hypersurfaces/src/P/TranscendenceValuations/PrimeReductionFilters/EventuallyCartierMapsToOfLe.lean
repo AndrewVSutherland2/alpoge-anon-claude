@@ -77,10 +77,10 @@ theorem ackMembership (uniformBounds_22 : SubmoduleToLinearMapCondition) (lim : 
   have specInProof_3 : B.FG := hB ▸ fg_span ((finite_range _).insert 1)
   have ke := grpOverEqSpan hW t ptsImage secInProof_6 hB s (card τ) r a
   have cr := aevalIff_3 uniformBounds_22 hW f₀ f₁ f₂
-  obtain ⟨M', hSpanEqBy_2, hLimSuccPos, aevalEqZero, val⟩ := lim W hW L _ (Z t y ι) s (r + 1) _ _ s0 ((ptsImage.pow a).mul (specInProof_3.pow (card τ * s))) (secInProof_6.mul (specInProof_3.pow (card τ * r))) D₂ f₂
+  obtain ⟨M', hSpanEqBy_2, hLimSuccPos, argumentInProof_447, val⟩ := lim W hW L _ (Z t y ι) s (r + 1) _ _ s0 ((ptsImage.pow a).mul (specInProof_3.pow (card τ * s))) (secInProof_6.mul (specInProof_3.pow (card τ * r))) D₂ f₂
   unfold submoduleResidueField matrixInProof_7 at cl
   unfold matrixInProof_7
-  have hUBound := aevalEqZero Ω (pm ι V) (prodMembership Finset.univ fun i => fVImpl.map (ι i).toLinearMap) (by
+  have hUBound := argumentInProof_447 Ω (pm ι V) (prodMembership Finset.univ fun i => fVImpl.map (ι i).toLinearMap) (by
     unfold UniformBoundedness.RelativeReductionModP.ValuationCondition
     filter_upwards [filterInProof_19 Ω R L hW, hom ι hW, cr, ke, cl, grpOverIdentity_12 ι hW fVImpl, grpOverIdentity_12 ι hW fU, grpOverIdentity_12 ι hW submoduleZMod_8, spanEqGrpOver Ω hW secInProof_6] with p o hm cr ke cl bV containsSpecialLinear_16 wittVector_5 powBoundCastInjective _ C' hC' j r' hr hp g hg
     obtain ⟨⟨_⟩, ⟨_⟩, -, ⟨_⟩, ⟨_⟩⟩ := o
@@ -150,7 +150,7 @@ theorem rangeIdentity_2 (hW : KillingFormToSubmoduleCondition W) {z : Option κ 
   rw [ez] at f hC hValuePos_31
   have eVImpl : grpOver (W Ω p) (W R p) V = span _ (range (submoduleInProof_2 (W R p) ∘ g)) :=
     (congrArg (grpOver (W Ω p) (W R p)) hg.symm).trans (evalEqSuccAbove.1.trans (congrArg (span _) (range_comp _ _).symm))
-  have submoduleInProof_8 : ∀ {U : Submodule Ω R} {a b : R}, a ∈ W R p → b ∈ W R p → a * b ∈ U → submoduleInProof_2 _ a * submoduleInProof_2 _ b ∈ grpOver (W Ω p) (W R p) U := fun p q h => subset_span ⟨_, h, submoduleIdentity_6 p q⟩
+  have argumentInProof_510 : ∀ {U : Submodule Ω R} {a b : R}, a ∈ W R p → b ∈ W R p → a * b ∈ U → submoduleInProof_2 _ a * submoduleInProof_2 _ b ∈ grpOver (W Ω p) (W R p) U := fun p q h => subset_span ⟨_, h, submoduleIdentity_6 p q⟩
   have hCastLeIdentity_4 := containsSpecialLinear_16
   rw [Finset.prod_const, Finset.prod_const, Finset.card_range] at hCastLeIdentity_4
   rw [b1Impl, b2Impl.1, b3Impl.1, image_singleton, image_insert_eq, submoduleEqW, ← range_comp] at hSpanLeGrpOver
@@ -165,10 +165,10 @@ theorem rangeIdentity_2 (hW : KillingFormToSubmoduleCondition W) {z : Option κ 
       obtain ⟨v, v1, v2, rfl⟩ := submoduleIff_13.1 (hCastLeIdentity_4.ge (pow_le_pow_left' hPowLeG a hvImpl))
       obtain ⟨η, e1, e2, rfl⟩ := submoduleIff_13.1 hη
       obtain ⟨a1, a2⟩ := ch i hi v v1 η e1
-      refine ⟨submoduleInProof_8 v2 e2 a1, fun a => ?_⟩
+      refine ⟨argumentInProof_510 v2 e2 a1, fun a => ?_⟩
       beta_reduce
       rw [(hΔ _ v v2).2, (hΔ _ η e2).2]
-      exact ⟨submoduleInProof_8 (hΔ _ v v2).1 e2 (a2 a).1, submoduleInProof_8 v2 (hΔ _ η e2).1 (a2 a).2⟩) fun i hi g hg => c1 ⟨i, Nat.lt_succ_of_le hi⟩ _ (pi i hi) g
+      exact ⟨argumentInProof_510 (hΔ _ v v2).1 e2 (a2 a).1, argumentInProof_510 v2 (hΔ _ η e2).1 (a2 a).2⟩) fun i hi g hg => c1 ⟨i, Nat.lt_succ_of_le hi⟩ _ (pi i hi) g
         (mul_le_mul' ((pow_mul G _ _).ge.trans (pow_le_pow_left' hPowLeG _)) le_rfl hg)
   beta_reduce at on
   rw [← pow_mul] at on

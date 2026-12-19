@@ -140,7 +140,7 @@ theorem SubringLamCondition.matrixMembership_3 (hD : D.SubringLamCondition) [Non
   rw [e1 c fun o => hD.nz _ _ _ _ (hc o).1, e2 c fun o => hD.nz _ _ _ _ (hc o).1]
   exact ⟨fin I, fin I'⟩
 
-theorem SubringLamCondition.sMemEval (hD : D.SubringLamCondition) [Nonempty C] (h0 : submoduleField) (tanInProof : SubfieldDerivationCondition) (algebraicIndependentIdentity : SubfieldMatrixCondition_2) :
+theorem SubringLamCondition.sMemEval (hD : D.SubringLamCondition) [Nonempty C] (h0 : submoduleField) (tanInProof : SubfieldDerivationCondition) (argumentInProof_448 : SubfieldMatrixCondition_2) :
     ∃ δ : D.PolynomialIdentityCondition, (∃ j, δ (D.gen j) ≠ 0) ∧ (∀ o b, δ (D.submoduleInProof δ o b) = 0) ∧ ∀ χ, δ (D.adjugateEqDet δ χ) = 0 := by
   classical
   obtain ⟨ρ, I, δ, tr, hI, hK, hz⟩ := linearIndependentMemSubmodule (F := D.k₀) D.gen
@@ -172,7 +172,7 @@ theorem SubringLamCondition.sMemEval (hD : D.SubringLamCondition) [Nonempty C] (
     · exact oneBound _ (fun o b => (oneMemPow x o b).trans (congrFun hx (.inl (o, b)))) _ _
     · exact (mul_eq_zero.1 ((powBoundInProof x χ).trans (congrFun hx (.inr χ)))).resolve_left
         (inv_ne_zero (filterIff_11.2 (.of_forall (hD.uniformPoints_10 χ))))
-  obtain ⟨x, x0, x1, x2Impl⟩ | ⟨Y, J, y1Impl, y2⟩ := algebraicIndependentIdentity S.G D.k₀ ρ _ _ _ Ω L rfl rk hρ (hD.matrixMembership_3 h0 tanInProof tr δ hK mvPowerSeriesPderiv hL)
+  obtain ⟨x, x0, x1, x2Impl⟩ | ⟨Y, J, y1Impl, y2⟩ := argumentInProof_448 S.G D.k₀ ρ _ _ _ Ω L rfl rk hρ (hD.matrixMembership_3 h0 tanInProof tr δ hK mvPowerSeriesPderiv hL)
   · have a1 : ∀ o b, D.submoduleInProof (cbImpl x) o b = 0 := fun o b => (oneMemPow x o b).trans (x1 _)
     refine ⟨cbImpl x, not_forall.1 fun h => x0 (inj x h), fun o b => by rw [a1, map_zero], fun χ => ?_⟩
     rw [adjugateEqDet, powBoundInProof, toSubringInProof _ (x2Impl χ), zero_sub, map_neg, map_sum, neg_eq_zero]

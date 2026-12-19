@@ -56,12 +56,12 @@ theorem hzeroDep : ArithmeticAllDegreesFormCondition_80 := by
   refine ⟨?_, fun x x' hx hx' hw => ?_⟩
   · obtain ⟨d, D, m, h, -⟩ := hzeroDep_2 dep p W n ζ ξ (σ ^ 2) l E P ok hCutEqMin ∅ hp2 hdn hC hU
     let S := G.depInProof_50 d ok hCutEqMin h
-    have isOpenMemTarget := (abs_le.1 S.analyticAtLeCard).1
+    have argumentInProof_479 := (abs_le.1 S.analyticAtLeCard).1
     have small : 10 * b * P.ε ≤ 1 / 2 := by rw [hEmptyCarrierSubring]; nlinarith
     have pos : 0 ≤ P.r * volume.real (coeffCondition (WittCoordinatePolynomials.elimInr dep) P.N) := hvImpl.le.trans integralIdentity
     rw [base d D m h]
     change -(10 * b * P.ε * (P.r * volume.real (coeffCondition _ P.N))) ≤
-      S.X.analyticAtInProof S.P - P.r * volume.real (coeffCondition _ P.N) at isOpenMemTarget
+      S.X.analyticAtInProof S.P - P.r * volume.real (coeffCondition _ P.N) at argumentInProof_479
     nlinarith
   · obtain ⟨d, D, m, h, algebraMapInProof_147⟩ := hzeroDep_2 dep p W n ζ ξ (σ ^ 2) l E P ok hCutEqMin (atomSup_2 y x ∪ atomSup_2 y x') hp2 hdn
       hC hU

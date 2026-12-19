@@ -18,7 +18,7 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
   have hΓ : BaseVarCondition Γ := ⟨h1, N, inlInr_2, hN⟩
   have hM : 0 < M := G.maxIdentity.1
   have s0 := D.symm
-  have submoduleInProof_8 := hb g r M c 𝒯 G
+  have argumentInProof_510 := hb g r M c 𝒯 G
   obtain ⟨⟨finiteSet, md'⟩, -⟩ := finsuppAntidiagIffDegree g r M c 𝒯 G
   have n : (N : ℚ) ≠ 0 := Nat.cast_ne_zero.2 inlInr_2.ne'
   have i1Impl := tIdentity_3 (g := g) (r := r) (inv_mul_cancel₀ n)
@@ -43,8 +43,8 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
       obtain ⟨γ, e, k⟩ := H.lift N d
       exact ⟨γ, hN γ e.baseVarInProof_4 (k (colIdentityMemValuationSubring.coreCondition (natDegreeBound.mul_left 2) (H.coeffMembershipEqToBlocks d ▸ h))), fun T t => H.integralIdentityIdentity_2 inlInr_2 d e t⟩
     intro δ hδ
-    rcases (submoduleInProof_8.idealIdentity_2 δ hδ).1 with h | ⟨rfl, h⟩
-    · exact k δ ((submoduleInProof_8.mem δ).1 hδ).1 h
+    rcases (argumentInProof_510.idealIdentity_2 δ hδ).1 with h | ⟨rfl, h⟩
+    · exact k δ ((argumentInProof_510.mem δ).1 hδ).1 h
     · let m : submoduleAddSubmonoid (g + 0) := ⟨-1, SymplecticGroup.neg_mem (Submonoid.one_mem _)⟩
       obtain ⟨γ, x, y⟩ := k (m * δ) (fun j => j.elim0) fun i j => by
         have e : (coeffMembership (m * δ).1 - 1) i j = -(coeffMembership δ.1 - -1) i j := by
@@ -56,8 +56,8 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
       exact ((H.l2Impl _).2.2.1 _).2
   have singleMembership : ∃ S : Set (submoduleAddSubmonoid (g + r)), S.Finite ∧ ∀ γ ∈ Γ, ∃ γ' ∈ S, γ' ∈ Γ ∧
       γ'⁻¹ * γ ∈ aevalEqU H fun T => co M (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := by
-    obtain ⟨S, dualInProof_2, residueEqZero⟩ := submoduleZModEqAlg (g := g) (r := r) (N * N) (Nat.mul_pos inlInr_2 inlInr_2) baseVarInProof
-    obtain ⟨S', rp'⟩ := submoduleInProof_8.fin
+    obtain ⟨S, dualInProof_2, argumentInProof_503⟩ := submoduleZModEqAlg (g := g) (r := r) (N * N) (Nat.mul_pos inlInr_2 inlInr_2) baseVarInProof
+    obtain ⟨S', rp'⟩ := argumentInProof_510.fin
     have : ∀ δ : submoduleAddSubmonoid (g + r), ∃ γ : submoduleAddSubmonoid (g + r), baseVarInProof δ → baseVarInProof γ ∧
         ∀ T ∈ upperLeftSiegelDomain g r, aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T) = arithmeticActionImpl δ.1 (aevalEqPolynomial_2 (N : ℚ)⁻¹ T) := fun δ => by
       by_cases p : baseVarInProof δ
@@ -67,7 +67,7 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
       · exact ⟨1, fun q => absurd q p⟩
     choose u hu using this
     refine mulMembership_10 (dualInProof_2.image2 (fun a b => a * u b) S'.finite_toSet) fun γ m => ?_
-    obtain ⟨γ', a, b, d, -⟩ := residueEqZero γ (hΓ.1 γ m)
+    obtain ⟨γ', a, b, d, -⟩ := argumentInProof_503 γ (hΓ.1 γ m)
     have valuationLtOne_3 := baseVarInProof.mul (baseVarInProof.fderivIdentity b) (hΓ.1 γ m)
     obtain ⟨δ, p, k⟩ := H.drop inlInr_2 valuationLtOne_3 d
     obtain ⟨δ', x, y, w⟩ := (rp' δ p).2
@@ -77,7 +77,7 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
     have t1 := H.aevalMemO (baseVarInProof.fderivIdentity (hu δ' y).1) (H.aevalMemO valuationLtOne_3 t)
     have := (hu δ' y).2 _ t1
     rw [(H.isAlgebraicValuation (hu δ' y).1 (H.aevalMemO valuationLtOne_3 t)).1, k T t] at this
-    have q := ((submoduleInProof_8.mem _).1 w).2 _ (smImpl (N : ℚ)⁻¹ T t)
+    have q := ((argumentInProof_510.mem _).1 w).2 _ (smImpl (N : ℚ)⁻¹ T t)
     rwa [H.addMemIsUnitNonsingInvIff p (baseVarInProof.fderivIdentity y) (smImpl _ T t), this, (H.isAlgebraicValuation y (smImpl _ _ t1)).2, ← H.addMemIsUnitNonsingInvIff valuationLtOne_3 (baseVarInProof.fderivIdentity (hu δ' y).1) t] at q
   obtain ⟨e, e0, mvPolynomialAddBound⟩ := wt H pairIdentity.conjInProof_15 G.maxIdentity (θ := fun T => co M (aevalEqPolynomial_2 (N : ℚ)⁻¹ T)) fun T t x => by
     rw [spanBoundIdentity b1Impl (smImpl _ T t), (H.pullIdentity_8 _ t).2.1]
@@ -87,11 +87,11 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
     · rintro ⟨𝔥, T, a, -, rfl⟩
       obtain ⟨lieInProof_140, x, y⟩ := submoduleSubmoduleIdentity_8 H sizeInProof pu N a
       refine ⟨_, ⟨lieInProof_140, _, x, rfl⟩, ?_⟩
-      rw [subgroupIdentity_3 H submoduleInProof_8 fun T t => smImpl _ T t.1, ← y, Set.image_image]
+      rw [subgroupIdentity_3 H argumentInProof_510 fun T t => smImpl _ T t.1, ← y, Set.image_image]
       simp only [i1Impl, Set.image_id']
     · rintro ⟨_, ⟨𝔥, T, a, rfl⟩, rfl⟩
       obtain ⟨lieInProof_140, x, y⟩ := submoduleSubmoduleIdentity_8 H sizeInProof pu (N : ℚ)⁻¹ a
-      exact ⟨lieInProof_140, _, x, u0 _, by rw [subgroupIdentity_3 H submoduleInProof_8 fun T t => smImpl _ T t.1, y]⟩
+      exact ⟨lieInProof_140, _, x, u0 _, by rw [subgroupIdentity_3 H argumentInProof_510 fun T t => smImpl _ T t.1, y]⟩
   obtain ⟨τ, hτ⟩ := (pairIdentity.coefficientNormInProof_4 g).2.2.2
   obtain ⟨𝔭, -, hp⟩ := (sizeInProof g r).2.1
   obtain ⟨p1, p2, p3Impl⟩ := hp _ (H.zModIff hτ 0 isSymm_zero)
@@ -99,10 +99,10 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
     (pairIdentity.coeffX_2 _ _ _ _ _ md').1 (e2 (pairIdentity.subIff_5 _ _ _ _ _ _ _ _ _ D.model sp).1) md'.ne
     (smImpl _) ((s1 _).2 ⟨_, ⟨𝔭, _, p1, p2.symm⟩, rfl⟩)
     (fun T t => ⟨colIdentityMemValuationSubring.arithmeticActionEqEval H.l2Impl T, fun γ a => ⟨H.aevalMemO (hΓ.1 γ a) t, fun δ b => H.addMemIsUnitNonsingInvIff (hΓ.1 γ a) (hΓ.1 δ b) t⟩⟩)
-    (fun _ _ _ => Iff.rfl) (fun γ a W h => closedGtArithmeticAction H b1Impl submoduleInProof_8 hM natDegreeBound (hΓ.1 γ a) h)
+    (fun _ _ _ => Iff.rfl) (fun γ a W h => closedGtArithmeticAction H b1Impl argumentInProof_510 hM natDegreeBound (hΓ.1 γ a) h)
     (singleMembership.imp fun S h => ⟨h.1, fun γ a => (h.2 γ a).imp fun _ b => ⟨b.1, b.2.1, b.2.2.2⟩⟩) (fun p a q b h => ?_) ?_ ?_
     {Y | ∃ 𝔥 T, IntegralIdentityLogCondition 𝔥 T ∧ Y = submoduleSubmodule 𝔥 T} ?_ (fun S => ⟨?_, ?_⟩) fun S' _ => s1 S'⟩
-  · obtain ⟨δ, x, y⟩ := submoduleInProof_8.sep _ (smImpl _ p a) _ (smImpl _ q b) h
+  · obtain ⟨δ, x, y⟩ := argumentInProof_510.sep _ (smImpl _ p a) _ (smImpl _ q b) h
     obtain ⟨γ, u, w⟩ := natDegreeEqQ δ x
     exact ⟨γ, u, by rw [← i2Impl q, y, ← w p a, i2Impl]⟩
   · rintro _ ⟨k, s, f, hf, rfl⟩
@@ -114,12 +114,12 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
       (fun μ _ f h => (h.aevalEqPolynomial_2 H N).submoduleSubmodule trivial)
       (Submodule.sum_mem _ fun μ m => (valuationSubringInProof_44 H G hΓ (hf μ m)).submoduleSubmodule trivial)) e
     generalize ∑ μ ∈ s, f μ = F at lieLeNorm w
-    have := transitionMapImpl (σ := aevalEqPolynomial_2 (N : ℚ)⁻¹) (smImpl _) (closedIdentity_2 b1Impl subringInProof_18 G submoduleInProof_8 w fun T t T' t' s hs => by
-      obtain ⟨δ, x, rfl⟩ := submoduleInProof_8.sep T t T' t' ⟨s, fun z => md'.ne T' t' (by rw [hs, z, zero_smul]), hs⟩
+    have := transitionMapImpl (σ := aevalEqPolynomial_2 (N : ℚ)⁻¹) (smImpl _) (closedIdentity_2 b1Impl subringInProof_18 G argumentInProof_510 w fun T t T' t' s hs => by
+      obtain ⟨δ, x, rfl⟩ := argumentInProof_510.sep T t T' t' ⟨s, fun z => md'.ne T' t' (by rw [hs, z, zero_smul]), hs⟩
       obtain ⟨γ, u, y⟩ := natDegreeEqQ δ x
       have y1Impl := y _ (smImpl N T t)
       rw [i1Impl] at y1Impl
-      have := mvPolynomialAddBound γ (hΓ.1 γ u) (fun T t => by rw [y T t]; exact ((submoduleInProof_8.mem δ).1 x).2 _ (smImpl _ T t)) _ (smImpl N T t) s
+      have := mvPolynomialAddBound γ (hΓ.1 γ u) (fun T t => by rw [y T t]; exact ((argumentInProof_510.mem δ).1 x).2 _ (smImpl _ T t)) _ (smImpl N T t) s
         (by rw [y1Impl, i1Impl, hs])
       change F _ ^ e = _ * F _ ^ e
       rw [← y1Impl, i2Impl, lieLeNorm γ u _ (smImpl N T t), mul_pow, ← pow_mul, mul_comm k, pow_mul, ← this, ← pow_mul]
@@ -129,7 +129,7 @@ theorem closedIdentity_3 (pairIdentity : CoefficientNormConjData) (m1 : SubringS
     simp [smImpl _ T t, i2Impl, e0.ne']
   · rintro _ ⟨k, P, hP, -, rfl⟩
     have w := powMemSubmodule_4 subalgebraGt_4 (d := 0) (evalMemSubmodule subalgebraGt_4 (d := 0) (x := fun T => co M (aevalEqPolynomial_2 (N : ℚ)⁻¹ T))
-      (fun x => ((valuationSubringGt H b1Impl G submoduleInProof_8 x).aevalEqPolynomial_2 H _).submoduleSubmodule (matrixIsSymm_6 _ _)) hP) (2 * e)
+      (fun x => ((valuationSubringGt H b1Impl G argumentInProof_510 x).aevalEqPolynomial_2 H _).submoduleSubmodule (matrixIsSymm_6 _ _)) hP) (2 * e)
     rw [mul_one, mul_assoc] at w
     obtain ⟨j, F, a, b, d⟩ := expIdentity_10 H G.maxIdentity hΓ.1 singleMembership subalgebraGt_4 (d := 0) w fun γ m T t => by
       obtain ⟨s, -, hs⟩ : IdealIndRenameBindData (co M (aevalEqPolynomial_2 (N : ℚ)⁻¹ T)) (co M (aevalEqPolynomial_2 (N : ℚ)⁻¹ (arithmeticActionImpl γ.1 T))) := m.2 T t

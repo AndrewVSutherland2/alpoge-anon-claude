@@ -109,7 +109,7 @@ theorem valuationIdentity (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (pol
   refine congrArg (· * E) (Matrix.ext fun i j => ?_)
   have : p * ∑ k, s₀ (u k) * φ (w k i j) = p ^ ε' * polynomialInProof_2 a φ i j := ijImpl (by simpa [Matrix.sum_apply, c'] using congrFun₂ s4Impl i j)
   simpa [Matrix.sum_apply] using congrArg (e.v.V.subtype.comp x) this
-theorem mvPolynomialDistinct_4 (ofRealIdentity_13 : SubMembershipFrameCondition) (fderivEqAdd : FixesCentralizer D e.δ) (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (polynomialInProof_2 a φ)) (c : d.Coprime p) (u : DenEqvCondition D D d α) (h : a.subringInProof_3 x (algebraicIndependentEqZero α e.c) E) :
+theorem mvPolynomialDistinct_4 (ofRealIdentity_13 : SubMembershipFrameCondition) (argumentInProof_470 : FixesCentralizer D e.δ) (fl : AddSubgroupMonoEqZeroOfNegEqZeroOf e.H e.μ (polynomialInProof_2 a φ)) (c : d.Coprime p) (u : DenEqvCondition D D d α) (h : a.subringInProof_3 x (algebraicIndependentEqZero α e.c) E) :
     ∃ γ ∈ D.subMembership 3, ∃ β', DenEqvCondition D D d β' ∧ e.δ * isAlgebraicIff γ.1 * α = β' * e.δ ∧ matrixInProof_3.FrameTransitionAt a a p φ (polynomialInProof_2 a φ) (e.δ * isAlgebraicIff γ.1) x (algebraicIndependentEqZero α e.c) := by
   obtain ⟨k, o⟩ := subalgebraConditionGt m c u h
   have o' : submoduleInProof_28 a x k := ⟨d, α, c, u, o⟩
@@ -120,7 +120,7 @@ theorem mvPolynomialDistinct_4 (ofRealIdentity_13 : SubMembershipFrameCondition)
   rw [← r2, mul_nonsing_inv_cancel_right _ _ (analyticAtGtDet (o'.subgroupEquiv_2 m).1), toPIdentity m o₁ curInProof, ← castInProof_4, Matrix.mul_assoc, ← castEqMatrix] at q
   have tm : ∀ {α β}, FixesCentralizer D α → FixesCentralizer D β → FixesCentralizer D (α * β) := fun s s' z w => by rw [← mulVec_mulVec, s' z w, s z w]
   have := (ofRealIdentity_13 D C).2 _ _ _ _ _ _ _ (a.fr _ _ _ hVariableChangeA).2.1 (mulApplyOfRealAdd (subMembershipAddIff g₂) a4Impl.1) (t.hh ⟨γ, g, 1, one_mem _,
-    ((congrArg (· * _) mulEqOne_14).trans (one_mul _)).symm⟩).1 (tm ((ofRealIdentity_13 D C).1 _ g₂) a3) (tm fderivEqAdd ((ofRealIdentity_13 D C).1 _ g))
+    ((congrArg (· * _) mulEqOne_14).trans (one_mul _)).symm⟩).1 (tm ((ofRealIdentity_13 D C).1 _ g₂) a3) (tm argumentInProof_470 ((ofRealIdentity_13 D C).1 _ g))
     (smul_right_injective _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero : (p : ℂ) ≠ 0) (q.trans q'.symm))
   exact ⟨γ, g, algebraMapIffMul γ₂ * α', one_mul d ▸ mulApplyOfRealAdd (subMembershipAddIff g₂) a1, by rw [← this, mul_assoc, a2, mul_assoc], E₂, E₂', curInProof, hVariableChangeA, q'⟩
 theorem fromColsGt_2 (ind : BallAlgebraicIndependentCondition) (inc : ∀ (R k k' : Type) [CommRing R] [IsDomain R] [Field k] [Field k'] (x : R →+* k) (x' : R →+* k') g,
@@ -149,7 +149,7 @@ theorem fromColsGt_2 (ind : BallAlgebraicIndependentCondition) (inc : ∀ (R k k
   rw [← mul_smul_comm, gIdentity o₁ q, ← mul_nonsing_inv_cancel_right k ((polynomialInProof_2 a φ).map x') r, s, mul_assoc Y, map_mul]
   rfl
 omit m l
-theorem valuationBound_3 (ofRealIdentity_13 : SubMembershipFrameCondition) (fderivEqAdd : FixesCentralizer D e.δ) (ind : BallAlgebraicIndependentCondition) (inc : ∀ (R k k' : Type) [CommRing R] [IsDomain R] [Field k] [Field k']
+theorem valuationBound_3 (ofRealIdentity_13 : SubMembershipFrameCondition) (argumentInProof_470 : FixesCentralizer D e.δ) (ind : BallAlgebraicIndependentCondition) (inc : ∀ (R k k' : Type) [CommRing R] [IsDomain R] [Field k] [Field k']
     (x : R →+* k) (x' : R →+* k') g, IsRegularIsAdicCompleteCondition p R → Lie.IsUnitCondition e.H.L g → g.map x ∈ ChevalleyGroups.G e.H ⊤ ⊤ → g.map x' ∈ ChevalleyGroups.G e.H ⊤ ⊤) :
     matrixInProof_3.BoundMaxOfFnData e.v C e.s e.H e.𝒜 polynomialInProof_2 e.c e.δ :=
   have ex := existsElimAlgebraicIndependent t cr
@@ -160,7 +160,7 @@ theorem valuationBound_3 (ofRealIdentity_13 : SubMembershipFrameCondition) (fder
     can := fun _ _ m _ _ _ _ l o h => overEqLift ex m l o (detIdentity_7 (e := e) ▸ h)
     aevalIdentity_6 := fun _ _ m _ _ => aevalIdentity_6 ex m
     hs := fun _ _ m φ _ _ _ _ l c u o => (subalgebraConditionGt m c u o).elim fun _ z => detIdentity_7 (e := e) ▸ (algebraMapIdentity t cr).2 _ _ m _ _ ⟨_, _, c, u, z⟩ φ l
-    mvPolynomialDistinct_4 := fun _ m _ _ _ _ _ l f => mvPolynomialDistinct_4 t cr m l ofRealIdentity_13 fderivEqAdd (zMembership.1 f)
+    mvPolynomialDistinct_4 := fun _ m _ _ _ _ _ l f => mvPolynomialDistinct_4 t cr m l ofRealIdentity_13 argumentInProof_470 (zMembership.1 f)
     inr := fun M a m φ x l => by
       obtain ⟨-, b, m', j, s⟩ := e.F.subMembership M a m
       obtain ⟨ψ, h⟩ := existsToRingHomApplySymmApply j φ

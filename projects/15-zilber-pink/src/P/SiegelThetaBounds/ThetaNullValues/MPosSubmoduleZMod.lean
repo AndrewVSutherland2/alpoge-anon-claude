@@ -12,7 +12,7 @@ theorem lamEven : ThetaGaloisOrbits.LinearOrderedCommGroupWithZeroLam_2 := by
   refine ⟨6, rfl, fun 𝔸 Λ Γ _ _ _ j H K lam φ ψ S h0 => ?_⟩
   have le1Impl : ∀ a b m, b = a + j m → φ b ≤ ψ a := fun a b m e => e ▸ S.le a m
   have le2Impl : ∀ a b m, b = -(a + j m) → φ b ≤ ψ a := fun a b m e => by rw [e, S.even]; exact S.le a m
-  have mapsToIdentity : ∀ a m, ψ (a + j m) = ψ a := fun a m => le_antisymm
+  have argumentInProof_484 : ∀ a m, ψ (a + j m) = ψ a := fun a m => le_antisymm
     (by obtain ⟨k, hk⟩ := S.ex (a + j m); rw [← hk]; exact le1Impl _ _ (m + k) (by rw [map_add, add_assoc]))
     (by obtain ⟨k, hk⟩ := S.ex a; rw [← hk]; exact le1Impl _ _ (k - m) (by rw [map_sub]; abel))
   have ev : ∀ a, ψ (-a) ≤ ψ a := fun a => by
@@ -71,7 +71,7 @@ theorem lamEven : ThetaGaloisOrbits.LinearOrderedCommGroupWithZeroLam_2 := by
     fun P x n hn ⟨m, hm⟩ => ?_, fun P n => ⟨?_, ?_⟩, fun r p B m n B1Impl h1 h2 hm => ?_⟩
   · rw [← logLePow (h0 _) (by simp [h0, c0]), mulBoundInProof_5 (by simp [c0]) (h0 _), subEqCard_2 c0]
     have := Q.tor hn (x := x) (fun a k => by
-      rw [mul_comm, mul_smul, natCast_zsmul, ← hm, ← map_zsmul, mapsToIdentity]) P
+      rw [mul_comm, mul_smul, natCast_zsmul, ← hm, ← map_zsmul, argumentInProof_484]) P
     linear_combination (norm := (apply le_of_eq; module)) this
   · rw [← logLePow (by simp [h0]) (by simp [h0, c0]), mulBoundInProof_5 (by simp [c0]) (h0 _), subEqCard_2 c0, subEqCard_2 (h0 _)]
     linear_combination (norm := (apply le_of_eq; module)) Q.existsCharZeroIsAlgClosed.mul P n + nsmul_nonneg cp (4 * (n ^ 2 + 1))

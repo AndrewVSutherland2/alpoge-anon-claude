@@ -58,7 +58,7 @@ private theorem mvPolynomialIdentity_7 {R S Λ : Type} [CommRing R] [CommRing S]
 
 end Laws
 
-section CoeffCondition
+section Auxiliary
 
 variable {G : ℕ → ℕ} (hG : IsGrowthFunction G) (s : ℕ)
 include hG
@@ -97,7 +97,7 @@ private theorem powBoundInProof_457 {i : ℕ} (hi : 1 ≤ i) : 2 ≤ G^[i] s := 
   rw [Function.iterate_one]
   exact (Nat.le_add_left 2 s).trans ((Nat.le_self_pow (by omega) _).trans (hG.2 s))
 
-end CoeffCondition
+end Auxiliary
 
 section MatrixDetCarrier
 

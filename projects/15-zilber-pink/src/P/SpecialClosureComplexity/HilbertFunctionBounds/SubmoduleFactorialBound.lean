@@ -62,9 +62,9 @@ theorem mvPolynomialEqAlgebraMap_4 {submoduleInProof_30 : ℕ} {D : Dt} (totalDe
   obtain ⟨c₁, _, h₁⟩ := kroneckerMapEqTrace D.n submoduleInProof_30 factorialBoundIdentity this
   obtain ⟨c₂, _, h₂⟩ := totalDegreeEqElim.subgroupZModEqSingle
   replace h₂ := subgroupZModLePow_2 D h₂
-  obtain ⟨b, fromBlocksIdentity, hb⟩ := PureShimuraBounds.NumberFieldFullCondition.B.evalLePow_3 (f := fun q => (∑ i, ∑ j, (killingMatrix D.L ℤ i j).natAbs) *
+  obtain ⟨b, argumentInProof_473, hb⟩ := PureShimuraBounds.NumberFieldFullCondition.B.evalLePow_3 (f := fun q => (∑ i, ∑ j, (killingMatrix D.L ℤ i j).natAbs) *
     (((⌈C⌉₊ * (q * q * (D.n + 1)) + q + 2) ^ c₁ + rangeTotalDegree D + 2) ^ c₂) ^ 2) (by repeat' first | exact .idImpl | exact .coeffEqSupport _ | apply MaxStepsIsLeTheory.HFCondition.add | apply MaxStepsIsLeTheory.HFCondition.mul | apply MaxStepsIsLeTheory.HFCondition.pow)
-  refine ⟨b, fromBlocksIdentity.trans (by
+  refine ⟨b, argumentInProof_473.trans (by
     have := PureShimuraBounds.NumberFieldFullCondition.B.natAbsBound_14 factorialBoundIdentity totalDegreeEqElim.sz
     have : rangeTotalDegree D ≤ PureShimuraBounds.A 2 submoduleInProof_30 := (PureShimuraBounds.NumberFieldFullCondition.B.sum_charpoly_totalDegree_le D).trans (by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity)
     beta_reduce; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity), fun P hC x δ δ' N A B r m h i inlInr_2 a a' f => ?_⟩
@@ -112,8 +112,8 @@ theorem mvPolynomialEqAlgebraMap_4 {submoduleInProof_30 : ℕ} {D : Dt} (totalDe
 theorem existsSubMembershipArithmeticAction {submoduleInProof_30 : ℕ} {D : Dt} (totalDegreeEqElim : PureShimuraBounds.NumberFieldFullCondition.SizedSubringUnivDescPochhammerClass D submoduleInProof_30) (kroneckerMapEqTrace : PureShimuraBounds.NumberFieldFullCondition.FinrankSubringCondition) :
     ∃ b ≤ PureShimuraBounds.A 30 submoduleInProof_30, PureShimuraBounds.ValInvImpTheory.valuationLePow (fun h : AevalIffCondition_2 ∧ InvariantKernel.PlaceValuationIdentityCondition D => h.1 D h.2) b := by
   obtain ⟨c, PP, fractionRingAlgebraMap, -, -, C, cbImpl, bs⟩ := PureShimuraBounds.NumberFieldFullCondition.B.polynomialIdentity totalDegreeEqElim.red
-  obtain ⟨b, fromBlocksIdentity, hb⟩ := mvPolynomialEqAlgebraMap_4 totalDegreeEqElim kroneckerMapEqTrace cbImpl c
-  refine ⟨b, fromBlocksIdentity, fun x δ N h ⟨inlInr_2, d, A, B, a, a'⟩ m f => ?_⟩
+  obtain ⟨b, argumentInProof_473, hb⟩ := mvPolynomialEqAlgebraMap_4 totalDegreeEqElim kroneckerMapEqTrace cbImpl c
+  refine ⟨b, argumentInProof_473, fun x δ N h ⟨inlInr_2, d, A, B, a, a'⟩ m f => ?_⟩
   obtain ⟨γ, g, P, hP, r⟩ := fractionRingAlgebraMap x m
   have u := AdelicGaloisAction.MvPolynomialBallCondition.subgroupEquiv_2 g
   have u' := AdelicGaloisAction.MvPolynomialBallCondition.subgroupEquiv_2 (inv_mem g)

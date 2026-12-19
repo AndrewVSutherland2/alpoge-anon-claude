@@ -13,7 +13,7 @@ theorem differentialEqAevalAeval [CharZero k] (elimEqMonomial : IntermediateFiel
     (powBoundCastInjective : ∀ (F : Type) [Field F] [Algebra k F] [Algebra F K] [IsScalarTower k F K], ∀ d ≤ n, NumberFieldHeightOneSpectrum F K → Algebra.trdeg F K = (d : ℕ) → 0 < d →
       ∃ F' : IntermediateField F K, F' ≠ ⊥ ∧ NumberFieldHeightOneSpectrum F' K ∧ ∃ j > 0, ∃ r ≥ (0 : ℝ), (∀ (E : IntermediateField F K) (q : ℕ), Algebra.trdeg F E = q → ∀ i > 0, j ∣ i →
         (finrankLeMinpoly F ((U ^ i :) : Set K) : ℝ) ≤ (r * i + 1) ^ q * finrankLeMinpoly E ((U ^ i :) : Set K)) ∧ ∃ J > 0, ∃ N > 0, Box F F' ((span F (U : Set K) ^ J :) : Set K) N ∧ r * J ≤ c * N)
-    (d : ℕ) (F : Type) [Field F] [Algebra k F] [Algebra F K] [IsScalarTower k F K] (totalDegreeIffEval : d ≤ n) (g : NumberFieldHeightOneSpectrum F K) (e : Algebra.trdeg F K = d) (j J N : ℕ) (ρ : ℝ) (j0Impl : 0 < j)
+    (d : ℕ) (F : Type) [Field F] [Algebra k F] [Algebra F K] [IsScalarTower k F K] (argumentInProof_518 : d ≤ n) (g : NumberFieldHeightOneSpectrum F K) (e : Algebra.trdeg F K = d) (j J N : ℕ) (ρ : ℝ) (j0Impl : 0 < j)
     (inlInr_2 : 0 < N) (ackBound_4 : 0 ≤ ρ) (b : Box k F ((U ^ J :) : Set K) N) (l : ρ * J ≤ (n - d) * c * N)
     (a0 : ∀ i > 0, j ∣ i → (finrank k (U ^ i :) : ℝ) ≤ (∏ x ∈ Finset.Ico d n, (n * c * i / τ x + 1)) * finrankLeMinpoly F ((U ^ i :) : Set K))
     (a1 : J ≠ 0 → ∀ (E : IntermediateField F K) (q : ℕ), Algebra.trdeg F E = q → ∀ i > 0, j ∣ i →
@@ -29,14 +29,14 @@ theorem differentialEqAevalAeval [CharZero k] (elimEqMonomial : IntermediateFiel
     refine frequently_atTop.2 fun m => ⟨j * (m + 1), m.le_succ.trans (Nat.le_mul_of_pos_left _ j0Impl), (a0 _ (by positivity) (dvd_mul_right _ _)).trans ?_⟩
     rw [Finset.range_eq_Ico]
     exact mul_le_of_le_one_right (p0 _ _) (Nat.cast_le_one.2 ((finrank_le _).trans f1.le))
-  obtain ⟨F', ne, g', j', j1Impl, r, tendstoGtAtTop, cn, J', LamAlgebraicNumbersCondition, N', submoduleMatrix, b', l'⟩ := powBoundCastInjective F d totalDegreeIffEval g e d0
+  obtain ⟨F', ne, g', j', j1Impl, r, tendstoGtAtTop, cn, J', LamAlgebraicNumbersCondition, N', submoduleMatrix, b', l'⟩ := powBoundCastInjective F d argumentInProof_518 g e d0
   obtain ⟨d', lt, e'⟩ := TrdegEqZeroIffSpanEqTheory.drop g F' ne e
   obtain ⟨p, rfl⟩ := Nat.exists_eq_add_of_le' lt.le
   have epImpl : Algebra.trdeg F F' = p := by
     have a := trdeg_add_eq F F' (A := K)
     rw [e, e', Nat.cast_add] at a
     exact (Cardinal.add_nat_inj d').1 a
-  have hAddEqCastLe : ((p + d' : ℕ) : ℝ) ≤ n := Nat.cast_le.2 totalDegreeIffEval
+  have hAddEqCastLe : ((p + d' : ℕ) : ℝ) ≤ n := Nat.cast_le.2 argumentInProof_518
   obtain ⟨s, s0, s1, s2, s3Impl⟩ : ∃ s ≥ (0 : ℝ), s ≤ r ∧ s * J ≤ (n - (p + d' : ℕ)) * c * N ∧ ∀ (E : IntermediateField F K) (q : ℕ), Algebra.trdeg F E = q → ∀ i > 0, j * j' ∣ i →
       (finrank k (U ^ i :) : ℝ) ≤ (∏ x ∈ Finset.Ico (p + d') n, (n * c * i / τ x + 1)) * ((s * i + 1) ^ q * finrankLeMinpoly E ((U ^ i :) : Set K)) := by
     by_cases z : r * J ≤ ρ * J
@@ -61,7 +61,7 @@ theorem differentialEqAevalAeval [CharZero k] (elimEqMonomial : IntermediateFiel
     exact le_of_mul_le_mul_right (by linarith) n0
   have key : ∀ (i q : ℕ) (x : ℝ), 0 ≤ x → (∏ x ∈ Finset.Ico (p + d') n, (n * c * i / τ x + 1)) * ((s * i + 1) ^ (p + q) * x) ≤
       (∏ x ∈ Finset.Ico d' n, (n * c * i / τ x + 1)) * ((s * i + 1) ^ q * x) := fun i q x x0 => by
-    rw [← Finset.prod_Ico_consecutive _ lt.le totalDegreeIffEval, pow_add, mul_assoc _ _ x, mul_left_comm, ← mul_assoc]
+    rw [← Finset.prod_Ico_consecutive _ lt.le argumentInProof_518, pow_add, mul_assoc _ _ x, mul_left_comm, ← mul_assoc]
     refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_trans (by simp) (Finset.prod_le_prod₀ (f := fun _ => s * i + 1) (fun _ _ => by positivity) fun y m => ?_))
       (p0 _ _)) (by positivity)
     rw [add_le_add_iff_right, le_div_iff₀ (t0 y), mul_right_comm]

@@ -84,7 +84,7 @@ theorem maxLeRange : RangeAlgebraMapCondition := by
     have := (addIff_12 w c p.2 ne).1 (e ▸ q.2)
     simp only [mU, e, o, addEqInsert w c p.2 ne (e ▸ q.2), card_insert_of_notMem (mt mem_of_mem_erase this.2), card_erase_add_one this.1]).symm
   let u : Fin (n + 1) → s := fun k => ⟨_, (powIdentity_2 w c h₀ c₀ k).1⟩
-  have fromBlocksIdentity : ∀ x : PrimrecConstCondition s, x.submatrix u u = (matrixInProof_20 s g m₀)ᵀ * x * matrixInProof_20 s g m₀ := fun x => Matrix.ext fun a b =>
+  have argumentInProof_473 : ∀ x : PrimrecConstCondition s, x.submatrix u u = (matrixInProof_20 s g m₀)ᵀ * x * matrixInProof_20 s g m₀ := fun x => Matrix.ext fun a b =>
     ((mBImpl w c h₀ c₀ _ a b).trans ((congrFun₂ (transpose_mul xᵀ _) a _).symm.trans (mBImpl w c h₀ c₀ _ _ a))).symm
   refine ⟨U', ⟨fun p a => mvPolynomialIffEven.2 ((mU p).1 a).1, cUImpl, fun C k => diagonalIdentity_2 fun p q z => ?_, fun X m z => ?_⟩, fun σ C k =>
     diagonalIdentity_2 fun p q z => ?_, matrixInProof_9 A ϖ s g (of fun a b => .X (u a, u b)), ?_⟩
@@ -113,7 +113,7 @@ theorem maxLeRange : RangeAlgebraMapCondition := by
       simp
     · exact map_zero _
   simp only [hDLeG]
-  refine ⟨by rw [fromBlocksIdentity, Matrix.mul_one, intermediateFieldPowerSeries w c h₀ c₀, matrixEqOne_53 w c], fun x x1 x2Impl powBoundInProof_2 powBoundInProof_8 => ?_⟩
+  refine ⟨by rw [argumentInProof_473, Matrix.mul_one, intermediateFieldPowerSeries w c h₀ c₀, matrixEqOne_53 w c], fun x x1 x2Impl powBoundInProof_2 powBoundInProof_8 => ?_⟩
   have aevalSubalgebraCoe : ∀ m ∈ s, Even (primrecSucc I' m + π) → subMemSubmodule A ϖ g m = {0} → x * matrixInProof_20 s g m = matrixInProof_20 s g m * x.submatrix u u := fun m a b e => by
     have t := congrArg transpose (pB _ h₀ e₀ c₀)
     rw [transpose_mul, inlGtInr, diagonal_transpose] at t
@@ -121,7 +121,7 @@ theorem maxLeRange : RangeAlgebraMapCondition := by
       rw [← Matrix.mul_assoc, mulIdentityEqMatrix w c a e ne, Matrix.mul_assoc, ← mulIdentityIdentity, ← transpose_mul, mulIdentityEqMatrix w c h₀ c₀ ne.symm, transpose_mul,
         transpose_single, Matrix.mul_assoc]))
     rw [← Matrix.mul_assoc (inlGtInr U'), pB m a b e, Matrix.mul_assoc (matrixInProof_20 s g m), inlGtInr, t] at this
-    simpa only [fromBlocksIdentity, Matrix.mul_assoc, intermediateFieldPowerSeries w c h₀ c₀, Matrix.mul_one] using this.symm
+    simpa only [argumentInProof_473, Matrix.mul_assoc, intermediateFieldPowerSeries w c h₀ c₀, Matrix.mul_one] using this.symm
   have d1 : (x.submatrix u u).det = 1 := by
     refine powBoundInProof_8 _ (Set.mem_of_eq_of_mem (det_eq_prod_roots_charpoly _) (multiset_prod_mem (S := Submonoid.closure _) _
       fun t a => Submonoid.subset_closure ?_)) ?_
@@ -163,7 +163,7 @@ theorem maxLeRange : RangeAlgebraMapCondition := by
       matrixInProof_20 s g m₀ := Matrix.ext fun p k => by
     simp only [mul_diagonal, diagonal_mul, matrixInProof_20, of_apply]
     split_ifs with a <;> simp [*]
-  rw [transpose_submatrix, fromBlocksIdentity yᵀ, Matrix.mul_assoc _ (matrixInProof_20 s g m₀), hB, Matrix.mul_assoc, Matrix.mul_assoc _ (matrixInProof_20 s g m₀),
+  rw [transpose_submatrix, argumentInProof_473 yᵀ, Matrix.mul_assoc _ (matrixInProof_20 s g m₀), hB, Matrix.mul_assoc, Matrix.mul_assoc _ (matrixInProof_20 s g m₀),
     ← aevalSubalgebraCoe _ h₀ e₀ c₀, Matrix.mul_assoc, ← Matrix.mul_assoc yᵀ, ← Matrix.mul_assoc (yᵀ * _), e, ← hB, ← Matrix.mul_assoc,
     intermediateFieldPowerSeries w c h₀ c₀, Matrix.one_mul]
 

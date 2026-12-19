@@ -95,11 +95,11 @@ theorem maximalIdealIdentity (num : PrimrecPrimrecRelCondition_2) (tr : FlipClos
   obtain ⟨t, ht⟩ := (DenseRange.piMap fun _ => Rat.denseRange_cast (𝕜 := ℝ)).mem_nhds (eventually_all.2 ev)
   refine ⟨∏ i, (t i).den, fun D ι X sp le toAffinePoint => ⟨toAffinePoint.2.2.2.1 _ hy, fun a a0 => ?_⟩⟩
   replace ht : 256 * c * instValuationSubringMax D (aevalIff_2 ι y₀) (matrixInProof_4 ι *ᵥ (isAdicCompleteIdeal t - y₀)) < 1 := ht ⟨D.n, Nat.lt_succ_of_le le⟩ D ι X sp rfl toAffinePoint
-  obtain ⟨⟨q, q0, mvPolynomialGt_2, totalDegreeIffEval⟩, -, -, m, -⟩ := toAffinePoint
+  obtain ⟨⟨q, q0, mvPolynomialGt_2, argumentInProof_518⟩, -, -, m, -⟩ := toAffinePoint
   obtain ⟨-, -, -, -, -, -, n1, n2Impl⟩ := num D le _ (m _ hy) _ (m _ hy)
   have pd : ∀ v, v ≠ 0 → 0 < instValuationSubringMax D (aevalIff_2 ι y₀) v := fun v => (yMemPts (m _ hy)).2.dotProduct_mulVec_pos
   have nn : ∀ v, 0 ≤ instValuationSubringMax D (aevalIff_2 ι y₀) v := fun v => (yMemPts (m _ hy)).2.posSemidef.dotProduct_mulVec_nonneg v
-  choose u hu using fun i k => mulEqZ_5 (totalDegreeIffEval i k)
+  choose u hu using fun i k => mulEqZ_5 (argumentInProof_518 i k)
   choose w hw using fun k => mulEqZ_5 (Finset.dvd_prod_of_mem (fun i => (t i).den) (Finset.mem_univ k))
   have d0 : 0 < ∏ i, (t i).den := Finset.prod_pos fun i _ => (t i).pos
   generalize ∏ i, (t i).den = d at hw d0 ⊢

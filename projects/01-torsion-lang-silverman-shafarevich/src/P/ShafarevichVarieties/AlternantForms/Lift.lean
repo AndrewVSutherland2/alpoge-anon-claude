@@ -36,10 +36,10 @@ theorem bound (fl : SmoothHypersurfaces.PairSpaceCondition) (arrGt : IsOpenAnaly
   obtain ⟨Ψ, rfl, h2⟩ := lift e hD φ Φ isOpen_ball (fun s hs => ⟨(h1 s hs).1, (h1 s hs).2 e u he
     ((IsLocalization.Away.algebraMap_isUnit e).map φ).ne_zero⟩) fun a => by rw [h0]; rfl
   have p : 0 < B * R ^ r := by positivity
-  obtain ⟨evalEqZero_3, matrixInProof_91⟩ := arrGt s N n d a b 1 k A F (ball 0 (B * R ^ r)⁻¹) (fun z => Ψ (z 0)) hF isOpen_ball fun x z hz =>
+  obtain ⟨argumentInProof_464, matrixInProof_91⟩ := arrGt s N n d a b 1 k A F (ball 0 (B * R ^ r)⁻¹) (fun z => Ψ (z 0)) hF isOpen_ball fun x z hz =>
     AnalyticAt.comp (g := fun t => Ψ t x) (f := fun z : Fin 1 → ℂ => z 0) (DifferentiableOn.analyticOnNhd (fun t ht => (h2 t ht x).differentiableAt.differentiableWithinAt)
       isOpen_ball _ (mem_ball_zero_iff.2 ((norm_le_pi_norm z 0).trans_lt (mem_ball_zero_iff.1 hz)))) ((ContinuousLinearMap.proj (R := ℂ) 0).analyticAt z)
-  have := equivPerm N n d a b _ c _ θ _ m (inv_pos.2 p) evalEqZero_3
+  have := equivPerm N n d a b _ c _ θ _ m (inv_pos.2 p) argumentInProof_464
   rw [polynomialMvPolynomial, matrixInProof_91 1 (fun _ => D) (fun _ => 1) 0 _ fun x => by
     have := ((h2 0 (mem_ball_self (inv_pos.2 p)) x).comp_hasFDerivAt (0 : Fin 1 → ℂ) (hasFDerivAt_apply (𝕜 := ℂ) 0 0)).fderiv
     rw [Function.comp_def] at this

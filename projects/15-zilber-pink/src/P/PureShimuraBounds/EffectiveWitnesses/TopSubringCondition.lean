@@ -53,7 +53,7 @@ theorem aevalEqU {ζ : ℂ} {σ : ℂ ≃+* ℂ} (h : σ ζ = ζ) : ∀ a ∈ ad
     (Set.singleton_subset_iff.2 h) ha
 
 theorem selAddBound {S : EvenAevalIdentityValuationData} (g : submoduleCompletion F) (denIsIntegral : K.IsIntegralFactorialCondition) (detIdentity_2 : K.ContainsSpecialLinearNcardCondition) (elimBound : SubringCountableCondition) (nm : ∀ D R, mvPowerSeries_3 D R → (S.C D).r 3 ≤ F R)
-    (sl : ComplexityBounds.ValuationSubringTranscendental F) {G : ℕ → ℕ} (derivationEqTop : TopSubringCondition G) (existsCastSubmatrix : ∀ R, G R ≤ F^[4] R)
+    (sl : ComplexityBounds.ValuationSubringTranscendental F) {G : ℕ → ℕ} (derivationEqTop : TopSubringCondition G) (argumentInProof_466 : ∀ R, G R ≤ F^[4] R)
     (mod : M.CharZeroCardCondition F S fun R 𝒢 => ∀ a ∈ 𝒢, PureShimuraBounds.C.MatrixAttributeFromColsData R a) (all : M.PrimeValuationSubringCondition_2 F S) :
     TopSubgroupCondition (casesZero F) S := fun D R sd selImpl => by
   obtain ⟨𝔱, b⟩ := (sl D R sd selImpl).1
@@ -62,7 +62,7 @@ theorem selAddBound {S : EvenAevalIdentityValuationData} (g : submoduleCompletio
     mod D _ 𝔱 1 _ b2Impl one_pos (le_trans (by norm_num) b2Impl.1.1)
   obtain ⟨l₀, H₀, P₀, m1, prodEqMul, maxLeMaxRightMap, modelInProof, sizeInProof⟩ := derivationEqTop D 𝔱 _ selImpl b
   have minpolyIdentity := And.intro maxLeMaxRightMap (And.intro modelInProof (And.intro (fun i j => rangeIffIsAlgebraic (prodEqMul i j)) sizeInProof))
-  have u := existsCastSubmatrix (F R)
+  have u := argumentInProof_466 (F R)
   have u0 : F R ≤ F^[4] (F R) := Function.monotone_iterate_of_id_le (succHG g) (by omega : 0 ≤ 4) _
   have primrecGtUnpair : F (F (F R)) ≤ F^[4] (F R) := Function.monotone_iterate_of_id_le (succHG g) (by omega : 2 ≤ 4) _
   obtain ⟨-, -, ζ, z1Impl, -, finCasesExacts, -⟩ := detIdentity_2 _ {z | IsAlgebraicSubringCondition (F^[4] (F R)) z} (b.1.1.trans u0) fun _ => id

@@ -28,8 +28,8 @@ theorem sizeBoundAtHs [PureShimuraBounds.T.Sc] : PureShimura.AdicIndexBounds.T.A
   have iK := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval (show K ≤ 6 * m ^ 2 * m * (s ^ 2 + 1) by exact_mod_cast hK.le)
   have iMemRules := PureShimuraBounds.T.SizeBoundAt.differentiableOnGtEval (show B ≤ (1 + 6 * m ^ 2) ^ n * n by exact_mod_cast hB.le)
   refine ⟨(3 + (K + B)) * 2, fun D nn y hy g h => ?_⟩
-  have aevalEqZero : (D.n : ℝ) + 1 ≤ m := by rw [hm]; exact_mod_cast Nat.succ_le_succ nn
-  have m1 : (1 : ℝ) ≤ m := le_trans (le_add_of_nonneg_left D.n.cast_nonneg) aevalEqZero
+  have argumentInProof_447 : (D.n : ℝ) + 1 ≤ m := by rw [hm]; exact_mod_cast Nat.succ_le_succ nn
+  have m1 : (1 : ℝ) ≤ m := le_trans (le_add_of_nonneg_left D.n.cast_nonneg) argumentInProof_447
   have p : y ∈ periodPoints D.L := connectedComponentIn_subset _ _ hy
   obtain ⟨φ, tr, adj, nil⟩ := existsMatrixTrace (P := -(killingMatrix D.L ℝ * matrixInProof_21 D.L y)) p.2
   have tt := L.matrixEqOne_6 p.1
@@ -50,7 +50,7 @@ theorem sizeBoundAtHs [PureShimuraBounds.T.Sc] : PureShimura.AdicIndexBounds.T.A
   have gp : ε ≤ 1 → ‖φ (matrixInProof_6 g.1) * (φ (matrixInProof_6 g.1))ᵀ - 1‖ ≤ 6 * m ^ 2 * ε := by
     have polynomialMvPolynomial : ∀ x, φ (matrixInProof_21 D.L x) = 1 + (2 : ℝ) • φ (ad D.L ℝ x) ^ 2 := fun x => by rw [matrixInProof_21, map_add, map_one, map_smul, map_pow]
     rw [hε]
-    refine completionIdentity aevalEqZero (J := φ (ad D.L ℝ y)) (by rw [← a1, L.matrixEqY, map_neg]) (polynomialMvPolynomial y) (by rw [← map_mul, tt, map_one]) ?_
+    refine completionIdentity argumentInProof_447 (J := φ (ad D.L ℝ y)) (by rw [← a1, L.matrixEqY, map_neg]) (polynomialMvPolynomial y) (by rw [← map_mul, tt, map_one]) ?_
     rw [← map_add, ← L.addIdentity_2, add_sub_cancel, ← polynomialMvPolynomial, ← a3 _ _ hG (lieLeNorm g), ← map_mul, ← map_mul, ← mul_assoc, ← mul_assoc, ← hG.matrixInProof_21 (lieLeNorm g)]
     rfl
   rw [← hε]
@@ -89,7 +89,7 @@ theorem sizeBoundAtHs [PureShimuraBounds.T.Sc] : PureShimura.AdicIndexBounds.T.A
     rw [← map_one φ, ← map_add, e1]; exact congrArg φ ((map_add (Rat.castHom ℝ).mapMatrix _ _).trans (congrArg (· + _) (map_one _)))
   have n1 : IsNilpotent N := hN ▸ ((nil _ (small (gp.trans (hOneBound_26.trans hMulEqLeMulOfOneLeLeft_3)) (e2.trans (congrArg _ ((congrArg φ (Matrix.ext fun i j => by
     simp [hN, matrixInProof_6])).trans (map_smul _ _ _)))))).smul 3).map _
-  have n2Impl := subgroupZMod_15 aevalEqZero gp e2 (isNilpotent_trace_of_isNilpotent ((n1.map (Rat.castHom ℝ).mapMatrix).map φ)).eq_zero
+  have n2Impl := subgroupZMod_15 argumentInProof_447 gp e2 (isNilpotent_trace_of_isNilpotent ((n1.map (Rat.castHom ℝ).mapMatrix).map φ)).eq_zero
   have toNNRealSubmodule := pow_eq_zero_of_le nn (powEqZero_5 n1)
   obtain ⟨f1, f2, f3Impl⟩ := nEqRange (w := fun k => w k) toNNRealSubmodule (by simp [argumentInProof_399]) (by simpa using w1Impl)
   obtain ⟨a₀, ha⟩ := L.existsIsUnitTraceLinearMap D.mem (hw _ (L.matrixInProof_14 D.L ℚ) N _ toNNRealSubmodule rfl (e1 ▸ succPowSucc h.1))

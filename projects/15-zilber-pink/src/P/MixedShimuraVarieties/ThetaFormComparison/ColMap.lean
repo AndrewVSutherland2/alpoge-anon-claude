@@ -144,9 +144,9 @@ theorem matrixEqExp (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSym
   replace hr : ∀ x, matrixZModIdentity e (idealIdentity ℂ γ *ᵥ x) * β.1.map Int.cast = β.1.map Int.cast * matrixZModIdentity e x := fun x => mEqN fun φ => by
     rw [idealIdentity, ← isAlgebraicIff, ← isAlgebraicIff β.1, algebraMapEqMul_3, algebraMapEqMul_2, convRhsPiEqSumUnivEq_2, convRhsPiEqSumUnivEq_2, castHomIdentity_2]; exact hr _
   obtain ⟨valuationBound, my, -, dualNumberModel⟩ := mvPolynomialEqComapIdentity e h
-  obtain ⟨natDegreeEqEval, γ₀, -, -, pu, -⟩ := (M2 g r).2.2.1 β matrixInProof
+  obtain ⟨argumentInProof_493, γ₀, -, -, pu, -⟩ := (M2 g r).2.2.1 β matrixInProof
   have u := SymplecticGroup.symplectic_det (symplecticGroupMembership_14 β)
-  obtain ⟨m1, prodEqMul, -⟩ := (NumberFieldValuationCondition g r _ valuationBound).2.2.2 _ natDegreeEqEval
+  obtain ⟨m1, prodEqMul, -⟩ := (NumberFieldValuationCondition g r _ valuationBound).2.2.2 _ argumentInProof_493
   rw [← (l2Impl _).1] at m1 prodEqMul
   refine ⟨((e.pt _ (valuationStrictBound β δ (e.σ μ))).2 ⟨⟨m1, hδ.2.subset ⟨_, my, rfl⟩⟩, ?_, prodEqMul.trans ?_⟩).2.symm, ha, ?_⟩
   · change comapIdentity (arithmeticAction δ _) = I • mvPolynomialInProof_5 ℂ e.α *ᵥ _
@@ -157,7 +157,7 @@ theorem matrixEqExp (M2 : CharZeroSymplecticGroupCondition) (M3Impl : MorGtIsSym
     simp [OptimalSubvarieties.low, Pi.single_apply] at this ⊢
     rw [this]; split_ifs <;> simp⟩
   obtain ⟨p1, -, p2⟩ := ((M2 g r).1 ℂ).2.2 γ' s' b c
-  obtain ⟨hAaInProof, sq, mulSumProdUnivTwo, isAdicCompleteIdeal, subIsSymm, eq⟩ := (((M2 g r).1 ℚ).1 _).1 natDegreeEqEval
+  obtain ⟨hAaInProof, sq, mulSumProdUnivTwo, isAdicCompleteIdeal, subIsSymm, eq⟩ := (((M2 g r).1 ℚ).1 _).1 argumentInProof_493
   obtain rfl : SiegelModularVarieties.derivationInProof γ₀.1 = hAaInProof := by rw [← (((M2 g r).1 ℚ).2.2 hAaInProof sq mulSumProdUnivTwo isAdicCompleteIdeal).1, ← eq, pu]; rfl
   obtain rfl : γ₀.1.map Int.cast = γ' := by rw [← p1, ← eg, pu]; rfl
   have ta : OptimalSubvarieties.rankLeMinpoly (SiegelModularVarieties.arithmeticActionImpl β.1 (e.σ μ).1) = SiegelModularVarieties.arithmeticActionImpl γ₀.1 (OptimalSubvarieties.rankLeMinpoly (e.σ μ).1) := by

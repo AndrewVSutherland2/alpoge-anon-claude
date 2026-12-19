@@ -101,9 +101,9 @@ theorem aevalEqZero_176 {g M : ℕ} (hM : 0 < M) (hd : dualRel g ∣ M) (f : Opt
   haveI : NeZero M := ⟨hM.ne'⟩
   obtain ⟨P, p0, pb, idealSpan⟩ := (SpecialLinearGroupData.slopeInProof idealMvPolynomial_11 hM hd).2.2.2 (fun i => subMemSubmodule (f i))
     fun j => subMemSubmodule (c j)
-  obtain ⟨R, tendstoGtAtTop, normLeC, zMod_7⟩ := spaceNeMvPolynomial (n := 8 * M ^ 2) (by positivity) p0 (submoduleInProof_346 pb)
+  obtain ⟨R, tendstoGtAtTop, normLeC, argumentInProof_525⟩ := spaceNeMvPolynomial (n := 8 * M ^ 2) (by positivity) p0 (submoduleInProof_346 pb)
     (fun o => (subringIdentity (Sum.elim f c o))⁻¹) fun o => by rw [inv_pow, subringIdentityEqOne, inv_one]
-  refine ⟨R, tendstoGtAtTop, normLeC, fun τ hτ z s s' => zMod_7 _ ?_⟩
+  refine ⟨R, tendstoGtAtTop, normLeC, fun τ hτ z s s' => argumentInProof_525 _ ?_⟩
   refine Eq.trans (congrArg (fun x => aeval x P) (funext fun o => ?_)) (idealSpan ((s, s'), τ, z) hτ)
   rcases o with i | j
   · have := subringIdentityNeZero (f i)

@@ -188,7 +188,7 @@ theorem subalgebraElim (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondi
     rw [mulVec_mulVec, (idealIdentityIdentity γ).1, one_mulVec]
 
 omit h₀
-theorem uniformBounds_7 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) : SubringSpanCondition := fun g n m L J₀ c h₀ Γ a ⟨_, T, hT, evalEqFderiv⟩ ha => by
+theorem uniformBounds_7 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (expLeNorm : SubmoduleFinrankCondition) (p : FamIsAlgClosedCondition) (o : ForAllDataFrameCondition_2) : SubringSpanCondition := fun g n m L J₀ c h₀ Γ a ⟨_, T, hT, argumentInProof_463⟩ ha => by
   obtain ⟨N, inlInr_2, hN⟩ := existsSubgroupCoreCondition c h₀ expLeNorm
   let Λ : Subgroup (subgroupInProof_19 c.prodMemF) :=
     { carrier := {δ | ∃ γ ∈ Γ, subalgebraInProof_9 c δ.1 (idealIdentity ℝ γ)}
@@ -207,7 +207,7 @@ theorem uniformBounds_7 (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCond
       ((Matrix.map_mul (f := Int.castRingHom ℝ)).trans ((jIdentity_2 h₀ (matEqMul_2 hX hX') (by
         rw [← Subgroup.coe_mul, show u⁻¹ * v * (v⁻¹ * u) = 1 by group]; exact subalgebraIffAlgebraicIndependent)).trans idealIdentityEqOne.symm))
     let γ : GL (Fin n) ℤ := ⟨X, X', i, mul_eq_one_comm.1 i⟩
-    obtain ⟨t, ht, k⟩ := evalEqFderiv γ (subalgebraElim h₀ l1 l2Impl p o (u⁻¹ * v).2 hX)
+    obtain ⟨t, ht, k⟩ := argumentInProof_463 γ (subalgebraElim h₀ l1 l2Impl p o (u⁻¹ * v).2 hX)
     exact ⟨γ, ⟨t, ht⟩, hX, k⟩
   choose γ t h1 h2 using fun v => H (Function.invFun red (red v)) v (Function.invFun_eq ⟨v, rfl⟩)
   have := hT.to_subtype

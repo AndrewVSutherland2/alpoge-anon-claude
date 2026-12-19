@@ -28,9 +28,9 @@ theorem spanIdentity_41 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvar
 
 theorem spanUniv_16 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvariants (x α) ∧ IsFixedByStabilizer (Z α) (x α)) (hy : ∀ α, IsPolarToInvariants (y α) ∧ IsFixedByStabilizer (Z α) (y α))
     (hV : ∀ α, IsPolarToInvariants (V α) ∧ IsFixedByStabilizer (Z α) (V α)) (mvPolynomialBound_2 : ∀ α, IsPolarToInvariants (x α ⊞₂ V α)) (subIsSymm : ∀ α, IsPolarToInvariants (y α ⊞₂ V α))
-    (isOpenMemTarget : ∀ α, IsAsymptotic (V α) (x α) (y α)) : IsAsymptotic (boxSum Finset.univ V) (boxSum Finset.univ x) (boxSum Finset.univ y) := by
+    (argumentInProof_479 : ∀ α, IsAsymptotic (V α) (x α) (y α)) : IsAsymptotic (boxSum Finset.univ V) (boxSum Finset.univ x) (boxSum Finset.univ y) := by
   refine tendstoIff_3.2 (squeeze_zero (fun _ => dist_nonneg) (fun t => ?_)
-    (by simpa using tendsto_finsetSum Finset.univ fun α _ => tendstoIff_3.1 (isOpenMemTarget α)))
+    (by simpa using tendsto_finsetSum Finset.univ fun α _ => tendstoIff_3.1 (argumentInProof_479 α)))
   rw [spanIdentity_41 h hx hV mvPolynomialBound_2, spanIdentity_41 h hy hV subIsSymm]
   exact distBound_7 _ _ _
 

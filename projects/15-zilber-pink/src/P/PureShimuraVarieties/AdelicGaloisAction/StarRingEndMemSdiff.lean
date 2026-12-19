@@ -67,12 +67,12 @@ theorem equivFinSubgroupZMod {W} (c : D.FiniteDimensionalStarCondition x) (h : I
   have := h.2 _ A _ _ (fun j => idealEqTop ▸ a _ (e j).2) (fun z p => by
     rw [k, sup_le b (integralBoundLeLinearMap fun a r => by rw [c.2.le r]; exact (_root_.funext fun _ => Rat.cast_zero : polynomialMvPolynomial_3 ℂ 0 = 0) ▸ zero_mem _) p.2, mul_zero]) z (idealEqTop ▸ p)
   exact (mul_eq_zero.1 ((k z).symm.trans this)).resolve_left (Nat.cast_ne_zero.2 d0.ne')⟩
-theorem both {l : ℕ} [Fact l.Prime] (logLeNatAbs : EncArrCondition) (P : valuationSubringInProof l) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (fin : MvPolynomialEvalCondition_4) {C : D.BaseBaseIsAlgebraicYData} {C' : D'.BaseBaseIsAlgebraicYData} {k k' : snocLast} {y'}
+theorem both {l : ℕ} [Fact l.Prime] (argumentInProof_481 : EncArrCondition) (P : valuationSubringInProof l) (univPiFinset : AdelicGaloisAction.ArithmeticActionSpanBoundCondition) (fin : MvPolynomialEvalCondition_4) {C : D.BaseBaseIsAlgebraicYData} {C' : D'.BaseBaseIsAlgebraicYData} {k k' : snocLast} {y'}
     (h : C.subalgebraInProof k y) (h' : C'.subalgebraInProof k' y') {W} (H : ∀ σ g X g' X', subgroupInProof_3 C y σ g X → subgroupInProof_3 C' y' σ g' X' → P.j ∘ X' ∈ canonicalHeights_2 C' k' y' P → P.j ∘ X ∈ W) :
     canonicalHeights_2 C k y P ≤ W := by
-  obtain ⟨E, f, a, b⟩ := deep logLeNatAbs P univPiFinset fin h'
+  obtain ⟨E, f, a, b⟩ := deep argumentInProof_481 P univPiFinset fin h'
   have := h.2.1
-  rw [← canonicalHeightsIdentity_8 logLeNatAbs P (le_sup_left : k ≤ k ⊔ E)]
+  rw [← canonicalHeightsIdentity_8 argumentInProof_481 P (le_sup_left : k ≤ k ⊔ E)]
   refine canonicalHeightsLeDegree.2 fun σ g X s r => ?_
   obtain ⟨g', X', r'⟩ := b σ fun c p => s c ((le_sup_right : E ≤ k ⊔ E) p)
   exact H σ g X g' X' r r' (canonicalHeightsLeDegree.1 le_rfl σ g' X' (fun c p => s c ((le_sup_right : E ≤ k ⊔ E) (a p))) r')

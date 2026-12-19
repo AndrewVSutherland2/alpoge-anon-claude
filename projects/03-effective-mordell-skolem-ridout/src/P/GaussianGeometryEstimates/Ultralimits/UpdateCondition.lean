@@ -83,9 +83,9 @@ theorem rangeInProof_48 (hWeightedHomogeneousComponent : 𝔭.SubringLamConditio
 theorem famInProof_22 {Z : Fin 2 → IntVariableSeq} {z} (hZImpl : R.LocMeasureCondition_2 Z z)
     (hz : ∀ᶠ i in (R.U : Filter ℕ), R.J i * Real.exp (z 1 i) ≤ Real.exp (z 0 i)) : FamImpl R ![Z 0 + Z 1, Z 0] := by
   have size : R.MeasureUniformOnCondition (Z 0 + (1 : IntSeq) • Z 1) (z 0) := hZImpl.monoOfForall zero_ne_one (by simpa using hz)
-  have mvPolynomialDvdAeval := (FamImpl.famInProof_2 hZImpl).mvPolynomialDvdAeval (α := 1) (γ := 0) one_ne_zero (β := 1) (χ := 1) (UltrafilterFilterAtTopUniformOnData.cGt 1)
+  have argumentInProof_489 := (FamImpl.famInProof_2 hZImpl).mvPolynomialDvdAeval (α := 1) (γ := 0) one_ne_zero (β := 1) (χ := 1) (UltrafilterFilterAtTopUniformOnData.cGt 1)
     (.of_forall fun _ => one_ne_zero) ⟨z 0, by rwa [add_comm, one_smul _ (Z 0)]⟩
-  convert mvPolynomialDvdAeval.comp (Equiv.swap 0 1).toEmbedding using 1
+  convert argumentInProof_489.comp (Equiv.swap 0 1).toEmbedding using 1
   funext α
   fin_cases α <;> simp [add_comm]
 
@@ -156,7 +156,7 @@ theorem powBoundInProof_276 (hWeightedHomogeneousComponent : 𝔭.SubringLamCond
   have hz : 0 ≤ idealEqLog z₀ := dist_nonneg
   have low : idealEqLog z₀ - e ≤ idealEqLog x₀ := by
     linarith [dist_triangle_left z₀ 0 x₀]
-  have isOpenMemTarget : dist c x₀ * idealEqLog x₀ ≤ 2 * e * idealEqLog z₀ :=
+  have argumentInProof_479 : dist c x₀ * idealEqLog x₀ ≤ 2 * e * idealEqLog z₀ :=
     mul_le_mul (by linarith [dist_triangle_left c x₀ z₀, dist_comm x₀ z₀]) hx dist_nonneg (by positivity)
   have hHZ_2 := W.subLeDist_12 hWeightedHomogeneousComponent xs logDetEqMax (W.ν 𝔭 c)
   have point := W.lamLeDist hWeightedHomogeneousComponent logDetEqMax (W.ν 𝔭 c) (W.ν 𝔭 z₀)

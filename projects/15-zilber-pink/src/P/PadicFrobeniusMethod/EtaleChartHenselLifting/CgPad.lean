@@ -167,14 +167,14 @@ theorem existsEval_2 [NeZero L] (l : 3 ∣ L') (o : Over a b η g 1) (o' : Over 
     ∃ τ, ∃ h : EtaleIdealCondition p (eval₂Hom U.j τ), ∃ k', AddSubgroupDiffDifferentiableData a N a' k' (existsEncArr U h) x x' (g'⁻¹.1.map x' * (G * g.1.map x)) := by
   obtain ⟨k, hk⟩ := idealInclusion (p := p) (L := L) D (2 * N)
   obtain ⟨ψ, lb⟩ := submoduleInProof_18.existsMatrixLift e hb
-  obtain ⟨i, totalDegreeIffEval⟩ := existsNotForallIdeal argumentInProof_167 (𝒪 := fun i => {z | ∃ α y, SingleLieSubalgebraCases e N α y ∧ ConstVarSaturationData e N a a' (k i) α y ((e.ι.comp z).comp x)
+  obtain ⟨i, argumentInProof_518⟩ := existsNotForallIdeal argumentInProof_167 (𝒪 := fun i => {z | ∃ α y, SingleLieSubalgebraCases e N α y ∧ ConstVarSaturationData e N a a' (k i) α y ((e.ι.comp z).comp x)
       ((e.ι.comp z).comp x') ((g'⁻¹.1.map x' * (G * g.1.map x)).map (e.ι.comp z))}) (fa.totalDegreeIffEval.mono fun z s ⟨α, y, rangeLeStar, t⟩ => by
     obtain ⟨⟨_, _, u⟩, _, _, u'⟩ := on _ (freeAlgebraLePow s)
     obtain ⟨α, rfl, t, hTopUniqueIdentity⟩ := existsY t (X.subringSubtype_2 κ.submoduleSubgroup expLeNorm o u) (X.subringSubtype_2 κ.submoduleSubgroup expLeNorm o' u')
     obtain ⟨i, cg⟩ := hk α t.1
     exact ⟨i, α, _, hTopUniqueIdentity rangeLeStar, adjoinIffSingleIdentity κ expLeNorm o o' l u u' t cg (ofRealIdentity_4 _ _ _)⟩)
   exact ⟨_, evalGt_16 κ ha ha X.overInProof_6 e3Impl fa.nb.1.1, k i, ⟨⟨fun _ => rfl, fun z j => (on z j).1⟩, fun φ l =>
-    (isUnitIff_12 κ ha hb o (Nat.coprime_one_left p) botLtIdentity x l lb).2 (fa.nb.2 ψ lb)⟩, totalDegreeIffEval,
+    (isUnitIff_12 κ ha hb o (Nat.coprime_one_left p) botLtIdentity x l lb).2 (fa.nb.2 ψ lb)⟩, argumentInProof_518,
     xInProof_6 (xInProof_6 (submoduleElim_7 κ ha hb o x) fa.fl) (invEqLeftInvOfMulEqOne (submoduleElim_7 κ ha' hb' o' x'))⟩
 theorem existsEvalMatrix (c : d.Coprime p) (l : L' * d ^ 2 ∣ L) (h : DenEqvCondition D D d β) (h' : DenEqvCondition D D d β') (o : Over a b η g β) (o' : Over a' b' η' g' β')
     (r : DenEqvCondition D D (p ^ j) α) (r' : DenEqvCondition D D (p ^ j) (β' * α * β⁻¹)) (fa : AddSubgroupDiffDifferentiableData a N a' k U x x' G) (cg : SubfieldCoprimeCondition L (matrixInProof_10 p α) k) :

@@ -21,7 +21,7 @@ theorem affineHeightLeAdd (mapMulMulNeZeroEq : SpecialisationHeights.ModelCondit
     (have := AlgebraicClosure.isAlgebraic ℚ; Algebra.IsAlgebraic.tower_top (K := ℚ) _) hf).exists.choose_spec
   exact ⟨h t₁, h t₂, h t₃⟩
 
-theorem le (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (wl : SubCondition_3) (relIndexNeZero : CoeffFrameCondition) (tt : MatrixLamCondition_3) (evalIdentity_4 : EvalAtPlaces) (n₁ n₂ n₃ : ℕ → ℤ)
+theorem le (argumentInProof_497 : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (wl : SubCondition_3) (relIndexNeZero : CoeffFrameCondition) (tt : MatrixLamCondition_3) (evalIdentity_4 : EvalAtPlaces) (n₁ n₂ n₃ : ℕ → ℤ)
     (t₁ : lamInProof fun g => (n₁ g : ℝ)) (t₂ : lamInProof fun g => (n₂ g : ℝ)) (t₃ : lamInProof fun g => (n₃ g : ℝ))
     (h : ∀ (L : Subfield ℂ) (t : ℂ), ElimInrCondition L t → ∀ (g s M N : ℕ) (C : FieldAlgTopParData) (D : FramePlaceDimDimData ℂ C.K g s M), D.InjOnSubmoduleCondition N →
       SubmoduleColIdentityCondition (fun β : FieldPointAbsoluteValueStrictData L t => D.matrixEqAeval.comapDistinct (avImpl β.1)) → 0 ≤ n₁ g * eNNRealLeBall (fun β : FieldPointAbsoluteValueStrictData L t => D.matrixEqAeval.logInProof_16 (avImpl β.1)) +
@@ -30,7 +30,7 @@ theorem le (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : r
       ∀ Z₁ Z₂ Z₃ V₁ V₂ V₃, StabTraceCondition Z₁ (fun v => ((cardLeMul π).map y).logInProof_16 v) V₁ →
         StabTraceCondition Z₂ (fun v => ((cardLeMul π).map y).logSubmatrixDet v) V₂ → StabTraceCondition Z₃ (fun v => ((cardLeMul π).map y).comapDistinct v) V₃ →
           -(π.ε * ht (y ∘ .inl) + C π) ≤ n₁ π.g * V₁ + n₂ π.g * V₂ + n₃ π.g * V₃ := by
-  obtain ⟨k, -, polynomialMvPolynomial_3, hp, mapMulMulNeZeroEq, -⟩ := primrecSucc
+  obtain ⟨k, -, polynomialMvPolynomial_3, hp, mapMulMulNeZeroEq, -⟩ := argumentInProof_497
   obtain ⟨tg, matrixInProof_26, -, existsSubalgebraIsAlgebraic, lamGt_4, gamSubring⟩ := powDvdIdeal (P := IdealIndRenameBindData) .id'
   obtain ⟨d, polynomialMvPolynomial⟩ := totalDegreeEqZero minAnalyticAt wl (V := elimInr) matrixInProof_26 (fun _ => .inl) (fun _ => .inl) ChainLiftValidData (submoduleGt_37 minAnalyticAt wl) (inlGt_4 evalIdentity_4 relIndexNeZero)
   obtain ⟨u₁, lamSubmodule, u₃⟩ := tt IdealIndRenameBindData elimInr _ _ _ cardLeMul tg existsSubalgebraIsAlgebraic lamGt_4
@@ -61,20 +61,20 @@ theorem le (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : r
     c₁, c₂, c₃] at h1
   exact le_of_mul_le_mul_left (by linarith) hE
 
-theorem matrixAckMembership (primrecSucc : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (branchInProof_27 : GenusConditionMatrixCondition) (xiImpl : SlopeInequality.GenusCondition_3) (valuationSubringInProof_3 : SlopeInequality.FrameGenusCondition) (ixImpl : SlopeInequality.CardCarrier) (wl : SubCondition_3)
+theorem matrixAckMembership (argumentInProof_497 : CramerGeneratesSolutionsGlobalData) (minAnalyticAt : roleInProof) (branchInProof_27 : GenusConditionMatrixCondition) (xiImpl : SlopeInequality.GenusCondition_3) (valuationSubringInProof_3 : SlopeInequality.FrameGenusCondition) (ixImpl : SlopeInequality.CardCarrier) (wl : SubCondition_3)
     (relIndexNeZero : CoeffFrameCondition) (en : ValFrameConditionCondition_2) (li : Lift) (tt : MatrixLamCondition_3) : ∃ B : ℕ → ℕ, lamInProof B ∧ ∀ (g n N s : ℕ) (A₀ ε : ℝ), 0 < ε →
       ∀ c : FrameDimFixedBranchData g n N s A₀, SlopeInequalitiesUpTo g (33 * N ^ 2) c.X c.b
         (ε * ht c.a + B (g + n + N + N + N * N * (33 * N ^ 2 + 1) * N + sz ε⁻¹)) := by
-  have ⟨k, no, polynomialMvPolynomial_3, hp, mapMulMulNeZeroEq, sp⟩ := primrecSucc
+  have ⟨k, no, polynomialMvPolynomial_3, hp, mapMulMulNeZeroEq, sp⟩ := argumentInProof_497
   have re := hcardHunit k.aevalEqAlgebraMap polynomialMvPolynomial_3.cardIffValuationIdentity
   have evalIdentity_4 := idealBoundTwo k.aevalEqAlgebraMap polynomialMvPolynomial_3.valuationInProof_4 re (powBoundEvalDistinct k.aevalEqAlgebraMap polynomialMvPolynomial_3 re)
     (twoFin k.aevalEqAlgebraMap polynomialMvPolynomial_3 polynomialMvPolynomial_3.valuationInProof_7 (evalIdentityValuation polynomialMvPolynomial_3.poly) re)
   have injectiveIdentity := disjointUnionUnion polynomialMvPolynomial_3.valuationInProof_4 hp
   have inrLeValuation := powNonnegIInfNonneg k.aevalEqAlgebraMap polynomialMvPolynomial_3.cardIffValuationIdentity mapMulMulNeZeroEq.mvPolynomialIffEval
-  obtain ⟨C₁, t₁, h₁⟩ := le primrecSucc minAnalyticAt wl relIndexNeZero tt evalIdentity_4 (fun g => 4 - 5 * g) (fun g => g) (fun _ => 0)
+  obtain ⟨C₁, t₁, h₁⟩ := le argumentInProof_497 minAnalyticAt wl relIndexNeZero tt evalIdentity_4 (fun g => 4 - 5 * g) (fun g => g) (fun _ => 0)
     (by push_cast; fun_prop) (by push_cast; fun_prop) (.const _) fun L t hB g s M N C D ok siImpl =>
       (aMemIntermediateField k branchInProof_27 mapMulMulNeZeroEq sp re evalIdentity_4 ixImpl hB ok no (evalIdentityMatrixIdentity k.spanRange_3 branchInProof_27 mapMulMulNeZeroEq evalIdentity_4) xiImpl siImpl).1
-  obtain ⟨C₂, t₂, h₂⟩ := le primrecSucc minAnalyticAt wl relIndexNeZero tt evalIdentity_4 (fun g => -(2 * g + 1)) (fun g => 2 * g + 1) (fun g => 1 - g)
+  obtain ⟨C₂, t₂, h₂⟩ := le argumentInProof_497 minAnalyticAt wl relIndexNeZero tt evalIdentity_4 (fun g => -(2 * g + 1)) (fun g => 2 * g + 1) (fun g => 1 - g)
     (by push_cast; fun_prop) (by push_cast; fun_prop) (by push_cast; fun_prop) fun L t hB g s M N C D ok siImpl =>
       (aMemIntermediateField k branchInProof_27 mapMulMulNeZeroEq sp re evalIdentity_4 ixImpl hB ok no (evalIdentityMatrixIdentity k.spanRange_3 branchInProof_27 mapMulMulNeZeroEq evalIdentity_4) xiImpl siImpl).2
   obtain ⟨B, tB, mBImpl, hB⟩ := (t₁.lamGtMax t₂).bound
@@ -128,9 +128,9 @@ theorem matrixAckMembership (primrecSucc : CramerGeneratesSolutionsGlobalData) (
 end LamNumberFieldCondition
 
 theorem primrecSuccValuationSubring : GenusConditionCardCarrierCondition := by
-  intro primrecSucc minAnalyticAt branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl wl relIndexNeZero en li tt ⟨c, c₀, algebraMapIdentity_3, t₀, hS⟩
-  obtain ⟨B, tB, hB⟩ := LamNumberFieldCondition.matrixAckMembership primrecSucc minAnalyticAt branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl wl relIndexNeZero en li tt
-  have hp := primrecSucc.place
+  intro argumentInProof_497 minAnalyticAt branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl wl relIndexNeZero en li tt ⟨c, c₀, algebraMapIdentity_3, t₀, hS⟩
+  obtain ⟨B, tB, hB⟩ := LamNumberFieldCondition.matrixAckMembership argumentInProof_497 minAnalyticAt branchInProof_27 xiImpl valuationSubringInProof_3 ixImpl wl relIndexNeZero en li tt
+  have hp := argumentInProof_497.place
   have tiImpl : lamInProof fun p : ℕ × ℕ × AbsInvData => p.2.2.val⁻¹ := .lamGt_9 (by fun_prop)
   refine ⟨fun p => c (p.1, p.2, 2, 2), fun p => c₀ (p.1, p.2, 2, 2), fun p => p.2.2.val + B (p.1 + p.2.1 +
     c (p.1, p.2.1, 2, 2) + c (p.1, p.2.1, 2, 2) + c (p.1, p.2.1, 2, 2) * c (p.1, p.2.1, 2, 2) *
@@ -148,7 +148,7 @@ theorem primrecSuccValuationSubring : GenusConditionCardCarrierCondition := by
   have h1 := hB g n N s A₀ (ε / (κ + 1)) (by positivity) z
   rw [inv_div, div_eq_mul_inv (κ + 1)] at h1
   have h3 : 0 ≤ C.H := valueNonneg_2 hp _
-  have h4 := submoduleSpanInProof hp (disjointUnionUnion primrecSucc.val.valuationInProof_4 hp) _ z.a ((A₀ + 1) * (C.H + 1)) (by
+  have h4 := submoduleSpanInProof hp (disjointUnionUnion argumentInProof_497.val.valuationInProof_4 hp) _ z.a ((A₀ + 1) * (C.H + 1)) (by
     rintro (t | t)
     · exact ((singleIdentity_7 hp (fun t => C.G.coeff (box t)) t).trans (coeffNonneg hp C box).2).trans (by nlinarith)
     · exact ((singleIdentity_7 hp b t).trans smImpl.height).trans (by nlinarith))

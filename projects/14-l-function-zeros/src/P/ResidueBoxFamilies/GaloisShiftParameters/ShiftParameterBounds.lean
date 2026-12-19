@@ -11,7 +11,7 @@ noncomputable section
 
 namespace ArtinLSeries.GaloisConjugateShifts.LogbRpowAddTheory
 
-structure ShiftParameterBounds (A a aQ c₀ : ℝ) (c countableAlgebraicNumbers subringInProof_20 : ℕ) (B C submoduleResidueField : ℝ) (d D g : ℕ) (x : ℝ) : Prop where
+structure ShiftParameterBounds (A a aQ c₀ : ℝ) (c argumentInProof_456 subringInProof_20 : ℕ) (B C submoduleResidueField : ℝ) (d D g : ℕ) (x : ℝ) : Prop where
   two : 2 ≤ x
   sBound_9 : 100 ≤ x ^ c₀
   card : ∀ n K : ℕ, 1 ≤ n → (n : ℝ) ≤ x ^ (0.9 : ℝ) → 1 ≤ K → (K : ℝ) ≤ x ^ aQ →
@@ -37,13 +37,13 @@ structure ShiftParameterBounds (A a aQ c₀ : ℝ) (c countableAlgebraicNumbers 
     k * hLeibnizLieIdentity + 80 * c₀ * Real.log x ≤ x ^ 2
   hLogLePow_10 : ∀ varLocalHeight : ℝ, varLocalHeight ≤ B * Real.log x → 2 * varLocalHeight + 100 * c₀ * Real.log x ≤ x ^ c₀
   matrixNeZero : ∀ hLeibnizLieIdentity varLocalHeight locInProof_64 : ℝ, hLeibnizLieIdentity ≤ B * Real.log x → varLocalHeight ≤ B * Real.log x → locInProof_64 ≤ B * Real.log x →
-    ∀ k : ℕ, (k : ℝ) ≤ x + 1 → k * hLeibnizLieIdentity + subringInProof_20 * (varLocalHeight + (countableAlgebraicNumbers + 1) * locInProof_64) ≤ x ^ 2
+    ∀ k : ℕ, (k : ℝ) ≤ x + 1 → k * hLeibnizLieIdentity + subringInProof_20 * (varLocalHeight + (argumentInProof_456 + 1) * locInProof_64) ≤ x ^ 2
 
 theorem addLtCard (A a aQ scInProof_10 C submoduleResidueField : ℝ) (d D : ℕ) (hA : 0 ≤ A) (hClosureMembership : 0 ≤ submoduleResidueField) :
-    ∃ c₀ : ℝ, scInProof_10 ≤ c₀ ∧ 0 < c₀ ∧ ∀ countableAlgebraicNumbers subringInProof_20 : ℕ, ∃ c : ℕ, countableAlgebraicNumbers ≤ c ∧ (countableAlgebraicNumbers + 1) * subringInProof_20 ≤ c ∧
-      20 * (countableAlgebraicNumbers + 2) ≤ c ∧ 50 * c₀ ≤ c ∧ 1000 * (⌈100 * c₀⌉₊ + 2) ≤ c ∧
+    ∃ c₀ : ℝ, scInProof_10 ≤ c₀ ∧ 0 < c₀ ∧ ∀ argumentInProof_456 subringInProof_20 : ℕ, ∃ c : ℕ, argumentInProof_456 ≤ c ∧ (argumentInProof_456 + 1) * subringInProof_20 ≤ c ∧
+      20 * (argumentInProof_456 + 2) ≤ c ∧ 50 * c₀ ≤ c ∧ 1000 * (⌈100 * c₀⌉₊ + 2) ≤ c ∧
       ∀ B : ℝ, ∃ x₁ : ℝ, ∀ x : ℝ, x₁ ≤ x →
-        ShiftParameterBounds A a aQ c₀ c countableAlgebraicNumbers subringInProof_20 B C submoduleResidueField d D (⌈(2 * A + 7) * Real.logb 2 x⌉₊ + 10) x := by
+        ShiftParameterBounds A a aQ c₀ c argumentInProof_456 subringInProof_20 B C submoduleResidueField d D (⌈(2 * A + 7) * Real.logb 2 x⌉₊ + 10) x := by
   open Filter Real ArtinLSeries.GaloisConjugateShifts.LogbRpowAddTheory.LogDivLogIsLittleOLogRpowAtTopTheory ArtinLSeries.GaloisConjugateShifts.LogbRpowAddTheory.RpowMulNatCastLogbTheory
     ArtinLSeries.GaloisConjugateShifts.LogbRpowAddTheory.LogbExpandTheory in
   obtain ⟨c₀, hc₀⟩ : ∃ c₀ : ℝ, c₀ = max scInProof_10 0 + 8 * A + 40 + |aQ| := ⟨_, rfl⟩
@@ -54,8 +54,8 @@ theorem addLtCard (A a aQ scInProof_10 C submoduleResidueField : ℝ) (d D : ℕ
   have hPowEqOne_4 : 8 * A + 40 ≤ c₀ := by linarith
   have hBoundedDegreeIdentity_3 : |aQ| + 40 ≤ c₀ := by linarith
   have hc0 : 0 < c₀ := by linarith
-  refine ⟨c₀, by linarith, hc0, fun countableAlgebraicNumbers subringInProof_20 => ?_⟩
-  obtain ⟨c, hc⟩ : ∃ c : ℕ, c = countableAlgebraicNumbers + (countableAlgebraicNumbers + 1) * subringInProof_20 + 20 * (countableAlgebraicNumbers + 2) + ⌈50 * c₀⌉₊ +
+  refine ⟨c₀, by linarith, hc0, fun argumentInProof_456 subringInProof_20 => ?_⟩
+  obtain ⟨c, hc⟩ : ∃ c : ℕ, c = argumentInProof_456 + (argumentInProof_456 + 1) * subringInProof_20 + 20 * (argumentInProof_456 + 2) + ⌈50 * c₀⌉₊ +
       1000 * (⌈100 * c₀⌉₊ + 2) + ⌈|a|⌉₊ + 3 := ⟨_, rfl⟩
   have hLamEqZeroLe : 50 * c₀ ≤ (c : ℝ) := by
     have h1 := Nat.le_ceil (50 * c₀)
@@ -68,7 +68,7 @@ theorem addLtCard (A a aQ scInProof_10 C submoduleResidueField : ℝ) (d D : ℕ
     linarith
   refine ⟨c, by omega, by omega, by omega, hLamEqZeroLe, by omega, fun B => ?_⟩
   have logHeightLeFinrank : ∀ᶠ x : ℝ in atTop,
-      ShiftParameterBounds A a aQ c₀ c countableAlgebraicNumbers subringInProof_20 B C submoduleResidueField d D (⌈(2 * A + 7) * Real.logb 2 x⌉₊ + 10) x := by
+      ShiftParameterBounds A a aQ c₀ c argumentInProof_456 subringInProof_20 B C submoduleResidueField d D (⌈(2 * A + 7) * Real.logb 2 x⌉₊ + 10) x := by
     filter_upwards [eventually_ge_atTop (2 ^ 11 : ℝ), eventually_ge_atTop C,
       eventually_ge_atTop (100 * Real.log (max submoduleResidueField 4) + 4),
       kLePow_2 100 c₀ hc0, kLePow_2 (D : ℝ) (c₀ - 3) (by linarith),
@@ -79,7 +79,7 @@ theorem addLtCard (A a aQ scInProof_10 C submoduleResidueField : ℝ) (d D : ℕ
       logLePow_65 (2 * |B| + 100 * c₀) c₀ hc0,
       logLePow_65 (4 * |B|) 1 one_pos,
       logLePow_65 (160 * c₀) 1 one_pos,
-      logLePow_65 (2 * ((subringInProof_20 : ℝ) * ((countableAlgebraicNumbers : ℝ) + 2)) * |B|) 1 one_pos,
+      logLePow_65 (2 * ((subringInProof_20 : ℝ) * ((argumentInProof_456 : ℝ) + 2)) * |B|) 1 one_pos,
       logBound_453 (40 * ((2 * A + 7) / Real.log 2) * c₀)
         (2 * ((2 * A + 7) / Real.log 2) * Real.log 2 + 500 * c₀) (24 * Real.log 2),
       logLeX_3 1 3] with x hx hxC hAevalEqRange hmarkedImpl hD hcard hPowBound_96 differentiableOnEqExp hLogLeS_2 frameInProof_8 hmarkedHcard hJImpl logbInProof_3 hL3
@@ -105,7 +105,7 @@ theorem addLtCard (A a aQ scInProof_10 C submoduleResidueField : ℝ) (d D : ℕ
       factorialBound := fun hLeibnizLieIdentity hLogBound_48 k hk => logLePow_3 B c₀ x hLeibnizLieIdentity k hx2 hLogBound_48 hk frameInProof_8 hmarkedHcard
       hLogLePow_10 := fun varLocalHeight hlh => logLePow_45 B c₀ x varLocalHeight hx1 hlh hLogLeS_2
       matrixNeZero := fun hLeibnizLieIdentity varLocalHeight locInProof_64 hLogBound_48 hlh hLogBound_42 k hk =>
-        subringLePow_5 B x hLeibnizLieIdentity varLocalHeight locInProof_64 countableAlgebraicNumbers subringInProof_20 k hx2 hLogBound_48 hlh hLogBound_42 hk frameInProof_8 hJImpl }
+        subringLePow_5 B x hLeibnizLieIdentity varLocalHeight locInProof_64 argumentInProof_456 subringInProof_20 k hx2 hLogBound_48 hlh hLogBound_42 hk frameInProof_8 hJImpl }
   obtain ⟨x₁, hx₁⟩ := Filter.eventually_atTop.mp logHeightLeFinrank
   exact ⟨x₁, hx₁⟩
 

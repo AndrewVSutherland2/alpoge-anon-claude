@@ -21,7 +21,7 @@ private theorem powBoundInProof_274 {β B a ϱ ε t : ℝ} (hβ : 1 ≤ β) (hB 
   have hs : √(ε / Λ) ^ 2 = ε / Λ := Real.sq_sqrt (by positivity)
   have s0 := Real.sqrt_nonneg (ε / Λ)
   set s := √(ε / Λ)
-  have mvPolynomialInProof_4 : B * a * t ≤ β ^ 2 * a * (2 * a / Λ + 8 * s) := by
+  have argumentInProof_490 : B * a * t ≤ β ^ 2 * a * (2 * a / Λ + 8 * s) := by
     refine (abs_le_of_sq_le_sq' ?_ (by positivity)).2
     calc (B * a * t) ^ 2 = B ^ 2 * a ^ 2 * t ^ 2 := by ring
       _ ≤ B ^ 2 * a ^ 2 * (B * (2 * a / Λ + 8 * s) ^ 2) := by gcongr

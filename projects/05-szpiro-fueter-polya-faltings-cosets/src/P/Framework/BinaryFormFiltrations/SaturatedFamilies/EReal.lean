@@ -71,20 +71,20 @@ theorem matrixEqENNReal {ξ : submonoidEnd Λ M} (fin : (range ξ.step).Finite) 
 
 theorem rangeStrictBound_3 {ξ : submonoidEnd Λ M} (h : ξ.MatrixSubmonoidEndCondition) {ε : ℝ} (hε : 0 < ε) : ∃ y : submonoidEnd Λ M,
     (range y.step).Finite ∧ (∀ a, (y.step a).ringHomEqSupport ≠ ∞) ∧ dist ξ y < ε ∧ y.ringHomEqSupport ≤ ξ.ringHomEqSupport := by
-  obtain ⟨y, fin, -, isOpenMemTarget, le⟩ := eRealSubmonoidEnd.rangeLtDeg eRealSubmonoidEnd_2 ξ hε
+  obtain ⟨y, fin, -, argumentInProof_479, le⟩ := eRealSubmonoidEnd.rangeLtDeg eRealSubmonoidEnd_2 ξ hε
   rw [integrableEqStep_3, integrableEqStep_3] at le
-  exact ⟨y, fin, stepDistinct_3 fin (ne_top_of_le_ne_top h le), isOpenMemTarget, ENNReal.toReal_mono h le⟩
+  exact ⟨y, fin, stepDistinct_3 fin (ne_top_of_le_ne_top h le), argumentInProof_479, ENNReal.toReal_mono h le⟩
 
 theorem existsIsAlgebraicEval (ξ : submonoidEnd Λ M) {ε : ℝ} (hε : 0 < ε) : ∃ y : submonoidEnd Λ M,
     (range y.step).Finite ∧ (∀ a, (y.step a).ringHomEqSupport ≠ ∞) ∧ dist ξ y < ε := by
   have dense := L2Filtration.denseMembership (𝒟 := {x : submonoidEnd_2 Λ M | x.ringHomEqSupport ≠ ∞}) (by simp [submonoidEndEqZero_2]) (by simp [botIdentity_7])
     (fun x hx y hy => ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hx, hy⟩) (le_self_add.trans (submonoidEnd_2.addBound_63 x y)))
     fun x δ hδ => by
-      obtain ⟨f, 𝔟, h, isOpenMemTarget⟩ := x.2 _ (half_pos hδ)
+      obtain ⟨f, 𝔟, h, argumentInProof_479⟩ := x.2 _ (half_pos hδ)
       exact ⟨submonoidEnd_2.gen Λ f 𝔟 h, ne_top_of_le_ne_top ENNReal.ofReal_ne_top (submonoidEnd_2.genLeENNReal f 𝔟 h),
-        ((submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔟 h) _).2 isOpenMemTarget).trans_lt (half_lt_self hδ)⟩
-  obtain ⟨y, hy, isOpenMemTarget⟩ := Metric.mem_closure_iff.1 (dense ξ) ε hε
-  exact ⟨y, hy.1, hy.2, isOpenMemTarget⟩
+        ((submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔟 h) _).2 argumentInProof_479).trans_lt (half_lt_self hδ)⟩
+  obtain ⟨y, hy, argumentInProof_479⟩ := Metric.mem_closure_iff.1 (dense ξ) ε hε
+  exact ⟨y, hy.1, hy.2, argumentInProof_479⟩
 
 end MonotoneOnToRealTheory
 end BinaryForms

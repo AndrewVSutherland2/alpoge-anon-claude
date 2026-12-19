@@ -50,8 +50,8 @@ theorem derivationMemSymplecticGroup (γ : submoduleAddSubmonoid g) : derivation
 theorem coeffMembershipEqToBlocks {γ : submoduleAddSubmonoid (g + r)} {γ₀ b c} (d : ProjectiveVarietiesCondition_5 γ γ₀ b c) : coeffMembership γ.1 = γ₀.1 :=
   colIdentityMemValuationSubring.injectiveInProof_6 ((congrArg coeffMembership d.eq).trans (((H.prodEqMul g r).1 ℚ).2.2 _ (H.derivationMemSymplecticGroup γ₀) _ _).1)
 theorem mulEqSubring {γ : submoduleAddSubmonoid (g + r)} (h : baseVarInProof γ) : ∃ γ₀ b c, ProjectiveVarietiesCondition_5 γ γ₀ b c := by
-  obtain ⟨natDegreeEqEval, γ₀, b, c, -, e⟩ := (H.prodEqMul g r).2.2.1 γ h
-  obtain ⟨γ', -, b', c', subIsSymm, e'⟩ := (((H.prodEqMul g r).1 ℚ).1 _).1 natDegreeEqEval
+  obtain ⟨argumentInProof_493, γ₀, b, c, -, e⟩ := (H.prodEqMul g r).2.2.1 γ h
+  obtain ⟨γ', -, b', c', subIsSymm, e'⟩ := (((H.prodEqMul g r).1 ℚ).1 _).1 argumentInProof_493
   have k := e.symm.trans e'
   have evalIdentity : b.map (Int.cast : ℤ → ℚ) = b' := by
     ext i j; exact (mulMembershipIdentity _ _ _ i j).symm.trans ((congrFun (congrFun k _) _).trans (mulMembershipIdentity _ _ _ i j))

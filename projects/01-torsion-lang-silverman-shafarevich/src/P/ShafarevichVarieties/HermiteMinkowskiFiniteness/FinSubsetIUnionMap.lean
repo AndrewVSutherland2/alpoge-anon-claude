@@ -5,13 +5,13 @@ set_option autoImplicit false
 namespace SmoothHypersurfaces
 theorem finSubsetIUnionMap : ComputableIrreducibleCondition → IsOpenConvexCondition_5 → EvalCondition_6 := by
   intro pl cs S fin
-  obtain ⟨⟨s, U, hU, evalEqFderiv⟩, mNePolynomial⟩ := pl S fin
+  obtain ⟨⟨s, U, hU, argumentInProof_463⟩, mNePolynomial⟩ := pl S fin
   refine ⟨s * s, fun k B G _ _ _ _ _ _ ρ x c => ?_⟩
-  have l : ∀ a, U a ⊆ Sᶜ := fun a => (Set.subset_iUnion U a).trans evalEqFderiv.le
+  have l : ∀ a, U a ⊆ Sᶜ := fun a => (Set.subset_iUnion U a).trans argumentInProof_463.le
   obtain ⟨t₀, m₀⟩ := fin.infinite_compl.nonempty
-  obtain ⟨a₀, n₀⟩ := Set.mem_iUnion.1 (evalEqFderiv.ge m₀)
+  obtain ⟨a₀, n₀⟩ := Set.mem_iUnion.1 (argumentInProof_463.ge m₀)
   have : Nonempty (Fin s) := ⟨a₀⟩
-  choose! α hα using fun t (m : t ∈ Sᶜ) => Set.mem_iUnion.1 (evalEqFderiv.ge m)
+  choose! α hα using fun t (m : t ∈ Sᶜ) => Set.mem_iUnion.1 (argumentInProof_463.ge m)
   have mono : ∀ {V W : Set ℂ} {Φ : ℂ → B →ₐ[k] ℂ}, NatDegreeElimVAddCondition x V Φ → W ⊆ V → NatDegreeElimVAddCondition x W Φ := fun h q => ⟨fun t m => h.1 t (q m), fun b => (h.2 b).mono q⟩
   have ex := fun a => (cs k B G ρ x _ (U a) c (hU a).1 (hU a).2 (l a)).1
   choose Φ hΦ using fun a => show ∃ Φ : ℂ → B →ₐ[k] ℂ, NatDegreeElimVAddCondition x (U a) Φ from

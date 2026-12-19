@@ -42,16 +42,16 @@ private theorem posSemidefIdentity {A : Type} [AddCommGroup A] {j : V (Fin g) �
   let G : AddSubgroup ((Fin g → ℂ) × V (Fin g)) :=
     ((φ ⟨σ, rangeIdentity_2 hσ⟩).toAddMonoidHom.comp (j.comp (AddMonoidHom.snd _ _))).eqLocus
       (j.comp (P.symm.toLinearEquiv.toLinearMap.toAddMonoidHom.comp (AddMonoidHom.fst _ _)))
-  have aevalEqZero {z a} : (z, a) ∈ G ↔ φ ⟨σ, rangeIdentity_2 hσ⟩ (j a) = j (P.symm z) := Iff.rfl
+  have argumentInProof_447 {z a} : (z, a) ∈ G ↔ φ ⟨σ, rangeIdentity_2 hσ⟩ (j a) = j (P.symm z) := Iff.rfl
   have cg : expSym Ω σ Λ j.ker G := ⟨h.sg, lt, h.ker,
     fun z => (memRangeIdentity h hσ (P.symm z)).2.imp fun _ k => k.2,
-    fun a => (memRangeIdentity h hσ a).1.elim fun a' k => ⟨P a', aevalEqZero.2 (by rw [P.symm_apply_apply, k.2])⟩,
+    fun a => (memRangeIdentity h hσ a).1.elim fun a' k => ⟨P a', argumentInProof_447.2 (by rw [P.symm_apply_apply, k.2])⟩,
     fun z => by
-      rw [aevalEqZero, map_zero, map_zero]
+      rw [argumentInProof_447, map_zero, map_zero]
       exact ⟨fun k => ⟨_, k.symm, P.apply_symm_apply z⟩, by
         rintro ⟨l, hl, rfl⟩
         exact (hl.symm.trans (congrArg j (P.symm_apply_apply l).symm))⟩,
-    fun a => by rw [aevalEqZero, map_zero, map_zero, map_eq_zero_iff _ (inj _)]; rfl,
+    fun a => by rw [argumentInProof_447, map_zero, map_zero, map_eq_zero_iff _ (inj _)]; rfl,
     fun x => (h.differentiableAtGtTop ⟨σ, rangeIdentity_2 hσ⟩ x).imp fun q k => k.mono fun z k => ⟨k.1, fun a c =>
       k.2 a _ c (hP ▸ P.apply_symm_apply z)⟩⟩
   obtain ⟨H, ϑ, aevalMemSubmodule_2, -, q2Impl, q3Impl⟩ := cg.distBound_4
@@ -96,7 +96,7 @@ theorem symConditionIdentity [NumberField K] {A : OverSpecGrpGaloisData K} {j : 
         change AllData.specMapImpl ((σ.1 : ℂ →+* ℂ).comp (τ.1 : ℂ →+* ℂ)) ≫ P.xIdentity_2 =
           AllData.specMapImpl (σ.1 : ℂ →+* ℂ) ≫ AllData.specMapImpl (τ.1 : ℂ →+* ℂ) ≫ P.xIdentity_2
         simp [AllData.specMapImpl]) }
-  have existsCastSubmatrix (σ : AlgebraicNumberSetting.submoduleMatrix_2 (e '' K)) (ν : DualCondition K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
+  have argumentInProof_466 (σ : AlgebraicNumberSetting.submoduleMatrix_2 (e '' K)) (ν : DualCondition K) (q : ∀ z, σ.1 (e z) = e (ν.1 z)) (P) :
       φ σ (io P) = io (ν • P) := AllData.Pt.ext (by
     change AllData.specMapImpl (σ.1 : ℂ →+* ℂ) ≫ AllData.specMapImpl e ≫ _ =
       AllData.specMapImpl e ≫ AllData.specMapImpl (ν.1 : AlgebraicNumbers →+* AlgebraicNumbers) ≫ _
@@ -109,18 +109,18 @@ theorem symConditionIdentity [NumberField K] {A : OverSpecGrpGaloisData K} {j : 
       obtain ⟨S, hS⟩ := AllData.expLtMatrix P
       refine ⟨S, fun σ k => ?_⟩
       obtain ⟨ν, hν⟩ := existsIsAlgClosureAlgebraicNumbers e (fx σ)
-      rw [existsCastSubmatrix σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
+      rw [argumentInProof_466 σ ν hν, hS ν fun z w => e.injective ((hν z).symm.trans (k z w))],
     fun σ => t.FinrankIdentityCondition_2 (fx σ)⟩
   obtain ⟨σ, hσ⟩ := existsRingAut_2 e γ.1
   have isHomogeneousIdentity : ∀ z ∈ K, σ (e z) = e z := fun z hz => by rw [hσ, γ.2 z hz]
   have key {B} (h : PrImpl j φ B σ) : SymCondition_5 j γ σ fun a b => B a b :=
     fun n P Q a b a' b' n0 hP hQ ha hb ha' hb' => h n a b a' b' n0
       (by rw [map_nsmul, ← ha, ← map_nsmul, hP, map_zero]) (by rw [map_nsmul, ← hb, ← map_nsmul, hQ, map_zero])
-      ⟨MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity, by rw [← ha, ← ha']; exact existsCastSubmatrix _ γ hσ P⟩ ⟨MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity, by rw [← hb, ← hb']; exact existsCastSubmatrix _ γ hσ Q⟩
+      ⟨MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity, by rw [← ha, ← ha']; exact argumentInProof_466 _ γ hσ P⟩ ⟨MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity, by rw [← hb, ← hb']; exact argumentInProof_466 _ γ hσ Q⟩
   obtain ⟨H, B, h₁, h₂, h₃, h₄⟩ := posSemidefIdentity ga isHomogeneousIdentity
   refine ⟨σ, hσ, ⟨H, B, h₁, h₂, h₃, key h₄⟩, fun f i => key (submoduleMatrixConj ga ⟨σ, MatrixFrameConeData.rangeIdentity_2 isHomogeneousIdentity⟩ (fun a ha => ?_) i)⟩
   rw [map_nsmul] at ha
   obtain ⟨P, hP⟩ := alg (by decide) ha
-  rw [← hP, existsCastSubmatrix _ γ hσ, f P (inj (by rw [map_nsmul, hP, ha, map_zero]))]
+  rw [← hP, argumentInProof_466 _ γ hσ, f P (inj (by rw [map_nsmul, hP, ha, map_zero]))]
 
 end ExplicitAbelianVarieties

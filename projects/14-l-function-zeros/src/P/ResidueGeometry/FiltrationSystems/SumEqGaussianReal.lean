@@ -73,12 +73,12 @@ theorem addEqGaussianReal (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     (law a b ha.le hb.le).elim fun _ hvImpl => valuationInProof.expIdentity_75 (measurableGtENNReal a b) hvImpl
   have argumentInProof_188 : ∀ a b, expInProof_35 ν a b = Real.exp ((∫ p, (a * p.1 + b * p.2) ^ 2 ∂ν) / 2) := by
     intro a b
-    have isOpenMemTarget : ∀ u : ℝ, ∀ᶠ τ in 𝓝 (0 : ℝ), 0 < 1 + τ * u := fun u =>
+    have argumentInProof_479 : ∀ u : ℝ, ∀ᶠ τ in 𝓝 (0 : ℝ), 0 < 1 + τ * u := fun u =>
       (by fun_prop : Continuous fun τ : ℝ => 1 + τ * u).continuousAt.eventually
         (lt_mem_nhds (by simp))
     have eq := (all.analyticOnNhdGtExp (a - 1) (b - 1)).eq_of_eventuallyEq
       (fun τ _ => by simp only [distBound_4]; fun_prop) (z₀ := 0)
-      (((isOpenMemTarget (a - 1)).and (isOpenMemTarget (b - 1))).mono fun τ hτ => univInProof_12 _ hτ.1 _ hτ.2)
+      (((argumentInProof_479 (a - 1)).and (argumentInProof_479 (b - 1))).mono fun τ hτ => univInProof_12 _ hτ.1 _ hτ.2)
     simpa using congrFun eq 1
   refine ⟨(∫ p, (s * p.1 + t * p.2) ^ 2 ∂ν).toNNReal, ?_⟩
   have e := allIntegrableExpSetEq (μ' := gaussianReal 0 (∫ p, (s * p.1 + t * p.2) ^ 2 ∂ν).toNNReal)

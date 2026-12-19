@@ -58,8 +58,8 @@ theorem addEqSum_6 {v : MatrixMvPolynomialCondition D.n ℝ → Option (Fin (exi
       ∀ y ∈ D.X, eval (v y) F = 0 := ⟨_, hZImpl, F₀, a1, a2, fun y hy => Polynomial.C_eq_zero.1
         ((mul_eq_zero.1 ((W.LtPowSelfAddOneLeExpTheory.aevalEqPolynomial_4 D.X 1 v a2 ⟨y, hy⟩).symm.trans (congrFun a3 ⟨y, hy⟩))).resolve_left (pow_ne_zero _ Polynomial.X_ne_zero))⟩
   obtain ⟨derivationInProof_3, F, hLocBoundIdentity, b2Impl, hInlIdentity_14⟩ := Nat.find_spec ex
-  have aevalEqZero := fun δ => Nat.find_min ex (m := δ)
-  generalize Nat.find ex = δ at derivationInProof_3 b2Impl aevalEqZero
+  have argumentInProof_447 := fun δ => Nat.find_min ex (m := δ)
+  generalize Nat.find ex = δ at derivationInProof_3 b2Impl argumentInProof_447
   obtain ⟨G, g0Impl, g1, g2⟩ := gNeIsHomogeneous (S := S) (x := fun y => t y • v y) (s := n + 2)
     hvImpl hLocBoundIdentity b2Impl (fun y m => by rw [mvPolynomialIdentity_11 b2Impl, hInlIdentity_14 y (starIdentity_2.1 m), mul_zero]) ((Nat.cast_le.2 derivationInProof_3).trans SubringMatrixCondition_6)
     (by rw [Fintype.card_option, Fintype.card_fin]; omega)
@@ -85,7 +85,7 @@ theorem addEqSum_6 {v : MatrixMvPolynomialCondition D.n ℝ → Option (Fin (exi
     exact g0Impl (by rw [(eval_C a).symm.trans (continuousLinearMapInProof _ m0), map_zero])
   have z1Impl : ∀ y ∈ D.X, eval (v y) (pderiv none G) = 0 := fun y hy => by_contra fun n => z0 ⟨y, hy, n⟩
   refine g0Impl ((smul_eq_zero.1 (euImpl.symm.trans (Finset.sum_eq_zero fun o _ => mul_eq_zero_of_right _ (by_contra fun n =>
-    aevalEqZero (δ - 1) (by omega) ⟨tsub_le_self.trans derivationInProof_3, _, n, g1.pderiv, ?_⟩)))).resolve_left d0)
+    argumentInProof_447 (δ - 1) (by omega) ⟨tsub_le_self.trans derivationInProof_3, _, n, g1.pderiv, ?_⟩)))).resolve_left d0)
   obtain _ | i := o
   · exact z1Impl
   refine (c.vanishingIdealEqIdeal_2 (fpImpl _).1.1 hw fun y hy => mul_eq_zero.2 (or_iff_not_imp_right.2 fun n => ?_)).resolve_right fun q => hI (q _ m0)

@@ -146,25 +146,25 @@ private theorem injOnSupport [Nontrivial R] {a b : ℕ} (ha : 0 < a) (hab : a.Co
     exact (MvPolynomial.mem_support_iff.1 hm₀) htop.symm
   obtain ⟨-, htop⟩ := aevalEqSupport_6 (N := a * b) hy hz L hle
   rw [hALeL, HahnSeries.coeff_neg, show (-((a * b : ℕ) : ℤ)) = -((a * b : ℕ) : ℤ) from rfl, hza.1] at htop
-  set submoduleInProof_8 : Fin 2 →₀ ℕ := Finsupp.single 0 b with hmb
-  have hLogIdentity_46 : submoduleInProof_8 0 = b := by simp [hmb]
-  have hSubmoduleIdentity_89 : submoduleInProof_8 1 = 0 := by simp [hmb]
-  have hSubmoduleEqMul : submoduleInProof_8 0 * a + submoduleInProof_8 1 * b = a * b := by rw [hLogIdentity_46, hSubmoduleIdentity_89]; ring
-  have hSupportEqBy_19 : submoduleInProof_8 ∈ L.support := by
+  set argumentInProof_510 : Fin 2 →₀ ℕ := Finsupp.single 0 b with hmb
+  have hLogIdentity_46 : argumentInProof_510 0 = b := by simp [hmb]
+  have hSubmoduleIdentity_89 : argumentInProof_510 1 = 0 := by simp [hmb]
+  have hSubmoduleEqMul : argumentInProof_510 0 * a + argumentInProof_510 1 * b = a * b := by rw [hLogIdentity_46, hSubmoduleIdentity_89]; ring
+  have hSupportEqBy_19 : argumentInProof_510 ∈ L.support := by
     by_contra hc
     rw [Finset.sum_eq_zero] at htop
     · exact one_ne_zero (neg_eq_zero.1 htop)
     intro m' hm'
     rw [Finset.mem_filter] at hm'
-    exact absurd (injOnGtAdd hab (hL m' hm'.1) (show submoduleInProof_8 1 < a by rw [hSubmoduleIdentity_89]; exact ha) (hm'.2.trans hSubmoduleEqMul.symm)
+    exact absurd (injOnGtAdd hab (hL m' hm'.1) (show argumentInProof_510 1 < a by rw [hSubmoduleIdentity_89]; exact ha) (hm'.2.trans hSubmoduleEqMul.symm)
       ▸ hm'.1) hc
-  have hcoefImpl : L.coeff submoduleInProof_8 = -1 := by
+  have hcoefImpl : L.coeff argumentInProof_510 = -1 := by
     rw [← hSubmoduleEqMul, supportEqCoeff_11 hinj hSupportEqBy_19] at htop
     rw [← htop]
   intro m hm
   have e : X 1 ^ a + L - X 1 ^ a + X 0 ^ b = L + X 0 ^ b := by ring
   rw [e, MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_X_pow] at hm
-  by_cases hmm : submoduleInProof_8 = m
+  by_cases hmm : argumentInProof_510 = m
   · subst hmm
     rw [hcoefImpl] at hm
     simp [hmb] at hm
@@ -172,7 +172,7 @@ private theorem injOnSupport [Nontrivial R] {a b : ℕ} (ha : 0 < a) (hab : a.Co
     simp only [hc, ↓reduceIte, add_zero] at hm
     have hLogLeL : m ∈ L.support := MvPolynomial.mem_support_iff.2 hm
     refine lt_of_le_of_ne (hle m hLogLeL) fun heq => hmm ?_
-    exact (injOnGtAdd hab (hL m hLogLeL) (show submoduleInProof_8 1 < a by rw [hSubmoduleIdentity_89]; exact ha) (heq.trans hSubmoduleEqMul.symm)).symm
+    exact (injOnGtAdd hab (hL m hLogLeL) (show argumentInProof_510 1 < a by rw [hSubmoduleIdentity_89]; exact ha) (heq.trans hSubmoduleEqMul.symm)).symm
 
 private def tagInProof {K : Type} [CommRing K] (ρ : R →+* K) : R⸨X⸩ →+* K⸨X⸩ where
   toFun x := x.map ρ

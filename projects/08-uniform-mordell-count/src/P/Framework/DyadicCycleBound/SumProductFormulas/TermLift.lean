@@ -121,11 +121,11 @@ lemma cardLePow_33 {k₀ A W b c T x : ℕ} (h5 : 10 ^ 8 ≤ T) (h6Impl : b ≤ 
     _ = 16 * T ^ 4 := by ring
     _ ≤ T * T ^ 4 := Nat.mul_le_mul_right _ (by omega)
     _ = T ^ 5 := by ring
-  have ltOfLeOfNeSubAddCancel : T ≤ T ^ 5 := Nat.le_self_pow (by omega) T
+  have argumentInProof_482 : T ≤ T ^ 5 := Nat.le_self_pow (by omega) T
   have a1 : k₀ + A ≤ x := calc
     k₀ + A ≤ (k₀ + A' + (c + 1) * (W + 1)) * 1 := by omega
-    _ ≤ _ := (Nat.mul_le_mul_left _ (hT.trans ltOfLeOfNeSubAddCancel)).trans h7
-  have a2 : W * b ≤ x := (Nat.mul_le_mul (by nlinarith [Nat.zero_le (c * W)]) (h6Impl.trans ltOfLeOfNeSubAddCancel)).trans h7
+    _ ≤ _ := (Nat.mul_le_mul_left _ (hT.trans argumentInProof_482)).trans h7
+  have a2 : W * b ≤ x := (Nat.mul_le_mul (by nlinarith [Nat.zero_le (c * W)]) (h6Impl.trans argumentInProof_482)).trans h7
   have a3 : c * W * (T + 1) ^ 4 ≤ x := (Nat.mul_le_mul (by nlinarith) univPiFinset).trans h7
   have a4Impl : 10 * x * 1 ≤ 10 * x * T ^ 4 := Nat.mul_le_mul_left _ (Nat.one_le_pow _ _ hT)
   omega

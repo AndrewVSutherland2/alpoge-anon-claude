@@ -42,16 +42,16 @@ theorem existsSubmodule_63 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   obtain ⟨c, h2, nu⟩ := expPos factorialBoundIdentity h0 h1
   replace li := fun D => li D
   replace nu := fun D => nu D
-  refine ⟨c, h2, fun D r M w z Δ totalDegreeIffEval constantZeroMvPolynomial E r' u β Q S B argumentInProof_141 hβ hQ starIdentity_2 valuationEqOne_8 sp hS => ?_⟩
+  refine ⟨c, h2, fun D r M w z Δ argumentInProof_518 constantZeroMvPolynomial E r' u β Q S B argumentInProof_141 hβ hQ starIdentity_2 valuationEqOne_8 sp hS => ?_⟩
   clear h2
   obtain ⟨cd, ch⟩ := ex colIdentity hβ
   obtain ⟨-, M0, M3Impl, argumentInProof_399, wr'⟩ := E.pos
-  have en : existsFderivContDiff D ≤ n := ((Fintype.card_fin _).symm.trans_le (hβ.1.fintype_card_le_finrank.trans_eq (Module.finrank_fin_fun ℂ))).trans totalDegreeIffEval
+  have en : existsFderivContDiff D ≤ n := ((Fintype.card_fin _).symm.trans_le (hβ.1.fintype_card_le_finrank.trans_eq (Module.finrank_fin_fun ℂ))).trans argumentInProof_518
   have submoduleInProof_37 := fun J => (pr D M w r z β J M0 M3Impl E.isHomogeneousIdentity hβ).1
   have hΔ : Δ * M ^ D.n ^ 2 * w ^ existsFderivContDiff D ≤ (Δ + 1) ^ (1 + n ^ 2 + n) := by
     rw [pow_add, pow_add, pow_one]
     exact Nat.mul_le_mul (Nat.mul_le_mul Δ.le_succ ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right Δ.succ_pos
-      (Nat.pow_le_pow_left totalDegreeIffEval 2)))) ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right Δ.succ_pos en))
+      (Nat.pow_le_pow_left argumentInProof_518 2)))) ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right Δ.succ_pos en))
   have hZImpl : (existsFderivContDiff D + 1) * ((Δ + 1) ^ (1 + n ^ 2 + n) * (existsFderivContDiff D + 1) ^ existsFderivContDiff D * 1) ≤ zzImpl n Δ :=
     Nat.mul_le_mul (by omega) (Nat.mul_le_mul_right 1 (Nat.mul_le_mul_left _ ((Nat.pow_le_pow_left (by omega) _).trans
       (Nat.pow_le_pow_right n.succ_pos en))))
@@ -88,7 +88,7 @@ theorem existsSubmodule_63 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
   have hValuationBoundIdentity : (r' : ℝ) ≤ V * V ^ n ^ 2 * (V * (V * V + 1) + 1) ^ n := (Nat.cast_le.2 argumentInProof_167).trans (by
     rw [Nat.cast_mul, Nat.cast_mul, Nat.cast_pow, Nat.cast_pow, Nat.cast_succ]
     exact mul_le_mul (mul_le_mul (comapIffValuation (by omega)) ((pow_le_pow_left₀ (by positivity) (comapIffValuation (by omega)) _).trans (pow_le_pow_right₀ Vleft
-      (Nat.pow_le_pow_left totalDegreeIffEval 2))) (by positivity) argumentInProof_442) ((pow_le_pow_left₀ (by positivity) (add_le_add kV le_rfl) _).trans
+      (Nat.pow_le_pow_left argumentInProof_518 2))) (by positivity) argumentInProof_442) ((pow_le_pow_left₀ (by positivity) (add_le_add kV le_rfl) _).trans
         (pow_le_pow_right₀ (le_add_of_nonneg_left (by positivity)) en)) (by positivity) (by positivity))
   have p1 : 0 ≤ V * (V * (V * b1Impl (n + 2) V + V)) := by unfold b1Impl; positivity
   have p2 : B ≤ (V * V + 1) * V := hExpEqLeTrans.trans (le_mul_of_one_le_left argumentInProof_442 (le_add_of_nonneg_left (by positivity)))
@@ -97,7 +97,7 @@ theorem existsSubmodule_63 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
       (∀ y ∈ D.X, ∃ i, h y i ≠ 0 ∧ ∀ l, g y l * h y i = g y i * h y l) → (∃ y ∈ D.X, ∃ i, g y i ≠ 0) → ∃ lam : ℂ, lam ≠ 0 ∧
         ∀ y ∈ S, ∀ s : ℂ, (∀ i, PowLePowRightOneLeTwoCondition B (s * u y i)) → ∀ j, PowLePowRightOneLeTwoCondition ((Δ + B + 2) ^ c) (s * (lam * h y j)) := fun κ _ h g k' a1 a2 a3 a4Impl ⟨y, hy, i, ackBound_2⟩ => by
     have e := (Fintype.equivFin κ).symm
-    obtain ⟨lam, a, analyticAtInProof, l1, l2Impl⟩ := li D r M w z Δ totalDegreeIffEval constantZeroMvPolynomial E _ r' _ u (fun y j => h y (e j)) (fun y j => g y (e j)) (w * k') S _ (b0Impl V argumentInProof_442)
+    obtain ⟨lam, a, analyticAtInProof, l1, l2Impl⟩ := li D r M w z Δ argumentInProof_518 constantZeroMvPolynomial E _ r' _ u (fun y j => h y (e j)) (fun y j => g y (e j)) (w * k') S _ (b0Impl V argumentInProof_442)
       ⟨starIdentity_2.1, fun k l => starIdentity_2.2 k (l.trans a2)⟩ primeInProof valuationEqOne_8 (fun j => ⟨(a3 _).1.1, (sp _).1 (a3 _).2⟩) (fun y hy => by
         obtain ⟨i, b1Impl, b2Impl⟩ := a4Impl y hy
         obtain ⟨i, rfl⟩ := e.surjective i

@@ -140,7 +140,7 @@ theorem ackBoundAmbient {j Z n : ℕ} (h : n ≤ Z) : Le (j + 5) Z (kkImpl n) :=
   (Le.pow .of_le_65536 ((Le.add (.subInProof_2 h) .of_le_65536).mul (Le.add (.subInProof_2 h) .of_le_65536))).mul (Le.pow (Le.add (.subInProof_2 h) .of_le_65536) .of_le_65536)
 theorem secSep (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeightsAddBoundGraphData) (fx : SiegelOptimalBounds.subgroupRingAut) (ambientImpl_2 : IsAlgClosedSubmoduleCondition) (l1 : LieMinpolyIdentityCondition) (aevalIdentityElim : SubringBaseCondition_2)
     (lm : ∀ g M, MixedSiegelBounds.subringInProof 7 g M → OptimalSubvarieties.matrixInProof_45.matrixInProof_25 g M ∧ OptimalSubvarieties.matrixInProof_45.TwoNegCondition g M) (dg : MixedSiegelBounds.SubringConditionNcardCondition) (vEqZero : SymplecticEmbeddingZilberPink.MatrixIsHomogeneousCondition) : DynamicalSettingSubmoduleCondition_2 := by
-  intro fst sec sr totalDegreeIffEval sep hh F grImpl n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 matrixInProof_82 bal lv Γ lb mp δ V ⟨𝒱, v1, v2⟩
+  intro fst sec sr argumentInProof_518 sep hh F grImpl n D μ₀ h₀ g r B 𝔲 e g' m c τ q M R starIdentity_2 cs natDegreeEqQ q0 matrixInProof_82 bal lv Γ lb mp δ V ⟨𝒱, v1, v2⟩
   have powerSeriesCardLe := lv.mono (show 7 ≤ 9 by norm_num) le_rfl
   replace lm := (lm _ M powerSeriesCardLe).1
   have intermediateFieldInProof_7 := lv.subalgebraBound_2
@@ -163,12 +163,12 @@ theorem secSep (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
   replace zMod_16 := MixedSiegelBounds.A.MvPolynomialUnivCondition.mono (OptimalSubvarieties.matrixInProof_45.evalRoot ε d zMod_16) (SiegelOptimalBounds.polynomialIdentity_2 (k := 126) bN (Le.pow (Le.add (.subInProof_2
     (SiegelOptimalBounds.up (SiegelOptimalBounds.stepIffWIdentityLe 2 (show R ≤ N by omega)))) .of_le_65536) (.subInProof_2 (SiegelOptimalBounds.up le_rfl))))
   obtain ⟨⟨_, finsuppAntidiagIffDegree⟩, -⟩ := a.b.conjInProof_5 _ (r + 0) M _ _ lm.good
-  have submoduleInProof_8 := a.b.extInProof_2 _ (r + 0) M _ _ lm.good
+  have argumentInProof_510 := a.b.extInProof_2 _ (r + 0) M _ _ lm.good
   have modularFormEta := (lm.mvPolynomialEqAeval_2 _ _ _ ad).1
   have hAsIdealIdentity : OptimalSubvarieties.submoduleSubmodule 𝔥 (mvPolynomialPolynomial_3 e τ μ₀) ⊆ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 _ _ M) (OptimalSubvarieties.submoduleSubmodule 𝔥 (mvPolynomialPolynomial_3 e τ μ₀)) := fun z h =>
-    (submoduleInProof_8.sep z h.1 z h.1 (oneNeZeroOneSmul _)).imp fun _ u => ⟨u.1, z, h, u.2⟩
+    (argumentInProof_510.sep z h.1 z h.1 (oneNeZeroOneSmul _)).imp fun _ u => ⟨u.1, z, h, u.2⟩
   have on : ∀ p ∈ SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 _ _ M) (OptimalSubvarieties.submoduleSubmodule 𝔥 (mvPolynomialPolynomial_3 e τ μ₀)), ∃ z ∈ OptimalSubvarieties.submoduleSubmodule 𝔥 (mvPolynomialPolynomial_3 e τ μ₀), IdealIndRenameBindData (co M z) (co M p) :=
-    fun p ⟨γ, u, z, h, t⟩ => ⟨z, h, t ▸ ((submoduleInProof_8.mem γ).1 u).2 z h.1⟩
+    fun p ⟨γ, u, z, h, t⟩ => ⟨z, h, t ▸ ((argumentInProof_510.mem γ).1 u).2 z h.1⟩
   have fb := cardInProof_120 fx finsuppAntidiagIffDegree modularFormEta w1Impl zMod_16 hAsIdealIdentity on
   obtain ⟨𝒢, g1, g2⟩ := MixedSiegelBounds.A.univCard fx finsuppAntidiagIffDegree modularFormEta w1Impl zMod_16
   have realInProof_67 := fun j => ackBoundAmbient (j := j) (Nat.le_of_add_right_le w1Impl)
@@ -194,7 +194,7 @@ theorem secSep (a : SubmoduleFrameSubalgebraEmbGraphData) (x : LieCanonicalHeigh
   obtain ⟨μ₁, u₁, rfl⟩ := hw.le h
   obtain ⟨f, f1, f2⟩ : ∃ f ∈ 𝒱, f μ₁ ≠ 0 := by_contra fun z => pV ⟨pXImpl, μ₁, v2.ge ⟨u₁, fun f u => by_contra fun v => z ⟨f, u, v⟩⟩, t⟩
   have s3Impl := sr n D μ₀ h₀ g r B 𝔲 e R starIdentity_2
-  obtain ⟨k, u, mvPolynomialInProof, k1Impl, analyticAtGtPolynomial, hb, u0, valuationEqOne_12⟩ := totalDegreeIffEval n D μ₀ h₀ g r B 𝔲 e M _ _ _ Γ _ _ _ _ 𝒥 (bN.E _) a1 (a2.trans b1Impl) (j1Impl.trans b1Impl)
+  obtain ⟨k, u, mvPolynomialInProof, k1Impl, analyticAtGtPolynomial, hb, u0, valuationEqOne_12⟩ := argumentInProof_518 n D μ₀ h₀ g r B 𝔲 e M _ _ _ Γ _ _ _ _ 𝒥 (bN.E _) a1 (a2.trans b1Impl) (j1Impl.trans b1Impl)
     ⟨s3Impl.1.trans b3Impl, s3Impl.2.1.trans b3Impl, fun _ _ _ => (s3Impl.2.2.1 _ _ _).imp (·.trans b3Impl) (·.trans b3Impl), fun t v A z w i =>
       (s3Impl.2.2.2 t v A z w i).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 b3Impl) z)⟩ fs
     ⟨sc.differentiableAtGtTop, sc.law, sc.low, fun y v => (sc.differentiableOnIdentity_2 y v).imp fun _ z => ⟨z.1.trans b1Impl, z.2⟩⟩

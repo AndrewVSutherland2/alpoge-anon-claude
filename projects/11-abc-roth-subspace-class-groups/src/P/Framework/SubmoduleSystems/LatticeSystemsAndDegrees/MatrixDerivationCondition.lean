@@ -82,7 +82,7 @@ theorem dLeIsRat (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in subIff_2, ∀ {q : �
   rw [hs.lamIdentity, ← pow_succ'] at hOutDistinct
   have hl := hs.lamStrictBound
   have ht := hs.valuePos_5
-  obtain ⟨v, hvImpl, isOpenMemTarget, red⟩ := prodMulDistribHprod u _ _ _ _ _ hu hOutDistinct (hR.trans (hs.lam_pow_le_lam_pow (by omega)))
+  obtain ⟨v, hvImpl, argumentInProof_479, red⟩ := prodMulDistribHprod u _ _ _ _ _ hu hOutDistinct (hR.trans (hs.lam_pow_le_lam_pow (by omega)))
     (by linarith [hs.lamBound_10, hs.lam_pow_le_lam_pow (show 2 ≤ c + 2 by omega), show 0 < s.lam * s.t ^ 2 by positivity])
     (hD.trans (hs.powBoundInProof_52)) (by linarith [hs.powBoundInProof_52])
   refine ⟨v, hvImpl.mono le_rfl ?_, ?_, red.mono (hs.powLePowOfLeOneInvPosLe_2 (by omega)) fun p hp => ?_⟩

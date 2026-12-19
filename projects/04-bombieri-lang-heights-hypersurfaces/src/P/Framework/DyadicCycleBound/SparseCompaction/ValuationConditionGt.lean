@@ -24,11 +24,11 @@ private lemma ncardCard {W i : ℕ} (h : 2 ^ i ≤ W) : W ≤ 2 ^ i * (W / 2 ^ i
 
 theorem valuationConditionGt : ∃ c, ∀ (T W j κ : ℕ) (Q Kv : Type) [Fintype Q] [Fintype Kv], card Q ≤ W → κ ≤ j →
     2 ^ (T / 2 + 1 + j) ≤ W → W ≤ 2 ^ T →
-    ∃ (Q' : Type) (_ : Fintype Q') (ValuationCondition : (zMod T × Q → F) → Prop) (ν : (zMod T × Q → F) → zMod T × Q → zMod T × Q'),
-      2 ^ κ * card Q' ≤ c * (j + 1) ^ 3 * W ∧ (∀ S, 2 ^ κ * wt S ≤ 2 * W * 2 ^ T → ValuationCondition S) ∧
-      (∀ S, ValuationCondition S → Set.InjOn (ν S) {p | S p = 1}) ∧
+    ∃ (Q' : Type) (_ : Fintype Q') (argumentInProof_520 : (zMod T × Q → F) → Prop) (ν : (zMod T × Q → F) → zMod T × Q → zMod T × Q'),
+      2 ^ κ * card Q' ≤ c * (j + 1) ^ 3 * W ∧ (∀ S, 2 ^ κ * wt S ≤ 2 * W * 2 ^ T → argumentInProof_520 S) ∧
+      (∀ S, argumentInProof_520 S → Set.InjOn (ν S) {p | S p = 1}) ∧
       subalgebraInProof_7 (c * (j + 1) ^ 4 * W * (card Kv + T + 1)) fun x : zMod T → Q ⊕ (Q ⊕ Q') × Kv → F =>
-        adjoinEqTop (ValuationCondition (fun p => x p.1 (.inl p.2)) ∧ ∀ g q k, x g (.inr (.inr q, k)) =
+        adjoinEqTop (argumentInProof_520 (fun p => x p.1 (.inl p.2)) ∧ ∀ g q k, x g (.inr (.inr q, k)) =
           existsMatrixFull (fun p => x p.1 (.inl p.2)) (ν fun p => x p.1 (.inl p.2))
             (fun p => x p.1 (.inr (.inl p.2, k))) (g, q)) := by
   obtain ⟨c, c0, dataAt⟩ := CompColTheory.dataAt
@@ -69,7 +69,7 @@ theorem valuationConditionGt : ∃ c, ∀ (T W j κ : ℕ) (Q Kv : Type) [Fintyp
   obtain ⟨Q', _, hPderiv, hQ', m₃⟩ := con Q₂ Kv κ (11 * b ^ 2 * a') k
     (hQ₂.trans (by nlinarith [Nat.mul_le_mul_left (b ^ 2) ha', Nat.zero_le (b ^ 2 * (2 ^ κ * a'))]))
     (le_trans (Nat.le_mul_of_pos_left _ (Nat.two_pow_pos κ)) (hN₃.trans factorialBound))
-  have all := m₁.comp (m₂.comp (CompColTheory.ValuationConditionInjOnCondition.shift (T := T) (ValuationCondition := fun S => wt S ≤ 11 * b ^ 2 * a') m₃ 0))
+  have all := m₁.comp (m₂.comp (CompColTheory.ValuationConditionInjOnCondition.shift (T := T) (argumentInProof_520 := fun S => wt S ≤ 11 * b ^ 2 * a') m₃ 0))
   refine ⟨Q', inferInstance, _, _, ?slots, fun S hS => ⟨g₁ _, g₂ _, fun g => ?good⟩, all.mono ?size⟩
   case slots =>
     calc 2 ^ κ * card Q' ≤ 2 ^ κ * (c' * (j + 1) * (11 * b ^ 2 * a')) :=

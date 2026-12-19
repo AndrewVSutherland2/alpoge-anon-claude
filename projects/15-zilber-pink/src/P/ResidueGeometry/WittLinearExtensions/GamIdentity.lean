@@ -155,8 +155,8 @@ end Rule
 
 theorem yIdentity_6 (lim : PrimeSubfieldCondition_2) {M : FiniteMassSubmoduleSystem.{0} (PrimeFieldClosure p)} {x x' : ℕ → M.F} {y y' : M.F}
     (hx : AtTopCondition_2 p x y) (hx' : AtTopCondition_2 p x' y')
-    (isOpenMemTarget : ∃ C : ℝ, ∀ᶠ D in atTop, ShiftClose (x D) (x' D) (C / (p : ℝ) ^ D)) : y = y' := by
-  obtain ⟨C, hC⟩ := isOpenMemTarget
+    (argumentInProof_479 : ∃ C : ℝ, ∀ᶠ D in atTop, ShiftClose (x D) (x' D) (C / (p : ℝ) ^ D)) : y = y' := by
+  obtain ⟨C, hC⟩ := argumentInProof_479
   obtain ⟨c', hc'⟩ := hx'
   have hy' : AtTopCondition_2 p x y' := ⟨C + c', (hC.and hc').mono fun D h => by
     rw [add_div]

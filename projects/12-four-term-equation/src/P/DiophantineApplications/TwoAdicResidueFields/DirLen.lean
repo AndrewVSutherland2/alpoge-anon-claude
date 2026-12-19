@@ -84,11 +84,11 @@ theorem flat (S : DirectionalSystem 2 K F D) {t : F} (ht : t ≠ 0) (hns : ¬ (S
   have := (S.w d).map_add_eq_of_lt_right (x := t - ι c) (y := ι c) (by rw [hd1Impl]; exact oneStrictBound_2 (S := S) d hc)
   rwa [sub_add_cancel, hd1Impl] at this
 
-variable {base : Set F} {algebraMapIff : (F → F) → Set F}
+variable {base : Set F} {argumentInProof_450 : (F → F) → Set F}
 
-theorem lenIdentity (C : Complex 2 K F D base algebraMapIff) {z z' : C.V} {d : (C.S z).Dir} {d' : (C.S z').Dir}
+theorem lenIdentity (C : Complex 2 K F D base argumentInProof_450) {z z' : C.V} {d : (C.S z).Dir} {d' : (C.S z').Dir}
     (he : C.Edge ⟨z, d⟩ ⟨z', d'⟩) {g t : F} (k : ℕ) (hg0 : g ≠ 0) (ht0Impl : t ≠ 0)
-    (hT : g ∈ algebraMapIff ((C.S z).δ d) ∧ t ∈ algebraMapIff ((C.S z).δ d) ∧ t⁻¹ ∈ algebraMapIff ((C.S z).δ d))
+    (hT : g ∈ argumentInProof_450 ((C.S z).δ d) ∧ t ∈ argumentInProof_450 ((C.S z).δ d) ∧ t⁻¹ ∈ argumentInProof_450 ((C.S z).δ d))
     (hflatImpl : logSize ((C.S z).baseValuation t) = 0 → ∀ d, ord ((C.S z).w d t) = 0) :
     ∃ len : ℝ, 0 < len ∧ existsMatrixTrace (C.S z') g t k = existsMatrixTrace (C.S z) g t k - len * lamToNNReal (C.S z) g t k d := by
   obtain ⟨-, len, hlen, hl⟩ := C.edge _ _ he
@@ -113,10 +113,10 @@ theorem lenIdentity (C : Complex 2 K F D base algebraMapIff) {z z' : C.V} {d : (
     rw [map_inv₀, logInvEq (t0 _ _), (C.S z').size] at h2
     rw [max_eq_right h.le, max_eq_right (by linarith), if_pos h, eg, etaleLam]; push_cast; ring
 
-theorem dirOrderDefect_eq_zero_of_max (C : Complex 2 K F D base algebraMapIff) {z : C.V} {g t : F} (k : ℕ) (hg0 : g ≠ 0) (ht0Impl : t ≠ 0)
+theorem dirOrderDefect_eq_zero_of_max (C : Complex 2 K F D base argumentInProof_450) {z : C.V} {g t : F} (k : ℕ) (hg0 : g ≠ 0) (ht0Impl : t ≠ 0)
     (hmax : ∀ z', existsMatrixTrace (C.S z') g t k ≤ existsMatrixTrace (C.S z) g t k)
     (hflatImpl : ∀ z : C.V, ¬ ValuationCondition_21 C t z → logSize ((C.S z).baseValuation t) = 0 → ∀ d, ord ((C.S z).w d t) = 0)
-    (hz : ¬ ValuationCondition_21 C t z) (hb : g ∈ base ∧ t ∈ base) (hT : ∀ δ, g ∈ algebraMapIff δ ∧ t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ)
+    (hz : ¬ ValuationCondition_21 C t z) (hb : g ∈ base ∧ t ∈ base) (hT : ∀ δ, g ∈ argumentInProof_450 δ ∧ t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ)
     (hgl : g ∈ placeMax K t k) : ∀ d, lamToNNReal (C.S z) g t k d = 0 := by
   have genIdentity : ∀ d, (C.S z).w d g ≠ 0 := fun d => (Valuation.ne_zero_iff _).2 hg0
   have matrixInProof_26 : ∀ d, (C.S z).w d t ≠ 0 := fun d => (Valuation.ne_zero_iff _).2 ht0Impl
@@ -180,9 +180,9 @@ theorem dirOrderDefect_eq_zero_of_max (C : Complex 2 K F D base algebraMapIff) {
   refine le_antisymm ?_ (nonneg d)
   rw [← sum]; exact single_le_finsum d fin nonneg
 
-theorem isLocallyConstantInProof [IsUltrametricDist K] [IsAlgClosed K] (C : Complex 2 K F D base algebraMapIff) (core : Core C)
+theorem isLocallyConstantInProof [IsUltrametricDist K] [IsAlgClosed K] (C : Complex 2 K F D base argumentInProof_450) (core : Core C)
     (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) {g t : F} (k : ℕ) (hg0 : g ≠ 0) (hD : D t ≠ 0) (h1 : (1 : F) ∈ base)
-    (hb : g ∈ base ∧ t ∈ base) (hT : ∀ δ, g ∈ algebraMapIff δ ∧ t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ) (hgl : g ∈ placeMax K t k)
+    (hb : g ∈ base ∧ t ∈ base) (hT : ∀ δ, g ∈ argumentInProof_450 δ ∧ t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ) (hgl : g ∈ placeMax K t k)
     (hle : ∀ x, ValuationCondition_21 C t x → logSize ((C.S x).baseValuation g) ≤ 0) : ∀ z, existsMatrixTrace (C.S z) g t k ≤ 0 := by
   have ht0Impl : t ≠ 0 := fun h => hD (by rw [h, map_zero])
   have hflatImpl : ∀ z : C.V, ¬ ValuationCondition_21 C t z → logSize ((C.S z).baseValuation t) = 0 → ∀ d, ord ((C.S z).w d t) = 0 :=

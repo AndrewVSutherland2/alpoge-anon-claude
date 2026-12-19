@@ -56,7 +56,7 @@ theorem sMemEval (uniformPoints_38 : ValuationSubringInsertCondition_2) (finiteD
   obtain ⟨Ψ, ac, ψ⟩ := uniformPoints_38 M S' _ _ O' φ' u' _ E' ε' _ Δ' injectiveIdentity l (fun a => integralBound c up (algebraMap AlgebraicClosureCarrier k a)) e' natDegreeBound (by rw [hu]; exact p) r δ' 𝒱 I _ _ θ.1
     k (Fin N) z (fun U q => valuationSubringInProof_2 U _ (n1 U q).1 (n1 U q).2) n2Impl (θ.2.trans_ne powerSeries) (range_subset_iff.2 fun a => finrankBoundIffRel.2 ⟨_, matrixInProof_23 a, integralBound c up a⟩)
   rw [θ.2] at ac
-  obtain ⟨δ, mapDomainEqDegree⟩ := finiteDimensionalEqFinrank k S' S' _ Empty _ _ Empty.elim _ D' Δ' hs d' δ' N (φ' ∘ z) Ψ ι κ _ 1 _ _ m w 0 1 ac powerSeries polynomialInProof (fun j => by
+  obtain ⟨δ, argumentInProof_483⟩ := finiteDimensionalEqFinrank k S' S' _ Empty _ _ Empty.elim _ D' Δ' hs d' δ' N (φ' ∘ z) Ψ ι κ _ 1 _ _ m w 0 1 ac powerSeries polynomialInProof (fun j => by
     obtain ⟨f, q, q'⟩ := lv w _ (hb j).1
     refine (ψ w 0).ge (finrankBoundIffRel.2 ⟨f, And.intro (fun U n => ?_) ?_, q'⟩)
     · rw [pow_zero]; exact (U.valuation_le_one_iff _).2 (q.1 U n)
@@ -68,7 +68,7 @@ theorem sMemEval (uniformPoints_38 : ValuationSubringInsertCondition_2) (finiteD
   rw [mul_one] at k1Impl
   refine ⟨Q.leadingCoeff, Polynomial.leadingCoeff_ne_zero.2 fun n => pow_ne_zero δ ackBound_4 (((q1Impl.pow δ).submoduleEqM k1Impl).trans (by rw [n, map_zero])),
     Q.natDegree, fun J π n => ?_⟩
-  have k2Impl := mapDomainEqDegree J (algebraMap S S' π * (X' ^ m) ^ J) (by rw [one_mul J]; exact finrankEqSubmodule (X' ^ m) n)
+  have k2Impl := argumentInProof_483 J (algebraMap S S' π * (X' ^ m) ^ J) (by rw [one_mul J]; exact finrankEqSubmodule (X' ^ m) n)
   simp only [one_pow, one_mul] at k2Impl
   obtain ⟨F, k3, k4⟩ := finrankBoundIffRel.1 ((ψ _ δ).le k2Impl)
   obtain ⟨P, k5, k6⟩ := mNePolynomial c up x hR ((toNNRealSubmodule _ _).2 (q2Impl _ δ F k3.1 k3.2))

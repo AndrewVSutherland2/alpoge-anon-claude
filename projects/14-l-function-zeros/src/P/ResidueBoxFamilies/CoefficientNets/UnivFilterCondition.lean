@@ -19,7 +19,7 @@ open ZeroFreeHalfPlane ArithmeticProofFramework ArithmeticProofFramework.Residue
 
 variable {w : ZeroFreeHalfPlane.PairMemDomUpperData}
 
-section CondSuccCondition
+section Auxiliary
 
 variable {Γ : Type} [Fintype Γ]
 
@@ -42,7 +42,7 @@ theorem succAddZero {t t' : ℕ → FamImpl w Γ} (h : ∀ i, CondSuccCondition 
     rw [add_zero] at this
     exact this
 
-end CondSuccCondition
+end Auxiliary
 
 theorem leAntisymmSetoidBoundEq {Γ Δ Δ' : Type} (X : MixedSampleSpace → Γ) (f : Γ → Δ) (f' : Γ → Δ')
     (h : ∀ a a', f a = f a' ↔ f' a = f' a') :

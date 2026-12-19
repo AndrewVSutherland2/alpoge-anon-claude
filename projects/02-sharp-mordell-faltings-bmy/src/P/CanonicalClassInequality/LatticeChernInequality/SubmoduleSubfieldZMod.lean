@@ -23,11 +23,11 @@ theorem SubfieldWittVectorCondition.maxIdentity_99 (hC : CardInjectiveSupportMon
 theorem submoduleSubfieldZMod_3 : ArithmeticAllDegreesFormCondition_29 := by
   intro ⟨hC, _⟩ hV hL L Ω K _ _ _ _ _ t x ht hx B hB
   have := hx.closed
-  have evalEqFderiv : ∀ S : Finset K, ∃ (F : Type) (_ : Field F) (_ : Algebra Ω F) (_ : Algebra F K) (_ : IsScalarTower Ω F K)
+  have argumentInProof_463 : ∀ S : Finset K, ∃ (F : Type) (_ : Field F) (_ : Algebra Ω F) (_ : Algebra F K) (_ : IsScalarTower Ω F K)
       (_ : IrreducibleSubmoduleCondition Ω F) (y : F), algebraMap F K y = x ∧ ∀ s : S, ∃ a, algebraMap F K a = s := fun S =>
     let ⟨F, hF, h, hS⟩ := hV L Ω K t x ht hx S
     ⟨F, _, _, _, inferInstance, hF, ⟨x, h⟩, rfl, fun s => ⟨⟨s, hS s s.2⟩, rfl⟩⟩
-  obtain ⟨F, _, _, _, _, _, y, h, -⟩ := evalEqFderiv ∅
+  obtain ⟨F, _, _, _, _, _, y, h, -⟩ := argumentInProof_463 ∅
   have key : ∀ S : Finset F, rootsInProof S → finrank Ω⟮y⟯ F * B (ringHomBound K t) (isAlgClosedIsLocalRing K S) = (natDegreeBound Ω S).asIdealEqP := fun S hS =>
     (hB.aevalEqAlgebraMap F y h S _ hS.evalIffFilter).fibre
   have d0 := (zero_lt_one.trans_le (finrankBound_5 hC hx h)).ne'
@@ -47,7 +47,7 @@ theorem submoduleSubfieldZMod_3 : ArithmeticAllDegreesFormCondition_29 := by
       obtain ⟨q', h'⟩ := h'
       exact ⟨q + q', by simp [h, h']⟩
     | single S q =>
-      obtain ⟨F, _, _, _, _, _, y, h, hS⟩ := evalEqFderiv S.1
+      obtain ⟨F, _, _, _, _, _, y, h, hS⟩ := argumentInProof_463 S.1
       choose a ha using hS
       have d0 := (zero_lt_one.trans_le (finrankBound_5 hC hx h)).ne'
       obtain ⟨s, hs, s0⟩ := S.2

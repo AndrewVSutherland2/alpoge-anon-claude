@@ -106,9 +106,9 @@ theorem distLeCard_10 (s : ZMod p) :
     simpa [mul_pow, Real.sq_sqrt argumentInProof_399] using pow_le_pow_left₀ dist_nonneg b 2
   have hd := linearIndependentZMod_4 (linearIndependentZMod (1 : stableGLModPow p j)) (s : OnePoint (ZMod p))
   rw [aevalIdentityEqCard (O := O) hγ 1 (onePointZMod_26 p) (fun μ _ => (pa μ).1) (s : OnePoint (ZMod p))]
-  have finsuppEqAdd := distIdentity_33 O.Z hd (smulMeasurableRealToNNReal hγ (onePointZMod_26 p).card) (indicatorMeasurableSetSingleton hγ)
+  have argumentInProof_472 := distIdentity_33 O.Z hd (smulMeasurableRealToNNReal hγ (onePointZMod_26 p).card) (indicatorMeasurableSetSingleton hγ)
     (hγ.add hγ) hγ
-  refine (le_of_eq finsuppEqAdd).trans
+  refine (le_of_eq argumentInProof_472).trans
     ((add_le_add (bound (hd.ne_zero 0) (smulMeasurableRealToNNReal hγ _) (hγ.add hγ) fun μ => ?_)
       (bound (hd.ne_zero 1) (indicatorMeasurableSetSingleton hγ) hγ fun μ => ?_)).trans (le_of_eq (by ring)))
   · rw [(pa μ).2.1, Pi.add_apply, NNReal.coe_add, e μ, cardIdentity_21, ← abs_neg]

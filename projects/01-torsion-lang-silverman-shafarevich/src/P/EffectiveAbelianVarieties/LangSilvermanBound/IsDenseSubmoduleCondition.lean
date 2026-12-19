@@ -65,9 +65,9 @@ theorem heightBelow {K : Type} [Field K] [NumberField K] {A : AbelianHeights.Abe
     (h : HeightBelowInProof K A m H) (le : H ≤ H') : HeightBelowInProof K A m H' :=
   ⟨h.1.imp fun _ k => ⟨k.1, k.2.1, k.2.2.trans le⟩, fun 𝒩 n => (h.2 𝒩 n).imp fun _ k => ⟨k.1, k.2.1, k.2.2.trans le⟩⟩
 
-theorem ackGt_42 (isOpenMemTarget : SubmonoidConditionCondition_4) (cover : ArithmeticAbelianHeightsCondition_5) : EventuallyFunctionFieldCondition_3 fun g d => ack 26 (g + d + 5) := by
+theorem ackGt_42 (argumentInProof_479 : SubmonoidConditionCondition_4) (cover : ArithmeticAbelianHeightsCondition_5) : EventuallyFunctionFieldCondition_3 fun g d => ack 26 (g + d + 5) := by
   intro K _ A S good m hm H intermediateFieldAlgebraicNumbers
-  refine heightBelow (isOpenMemTarget _ (cover locInProof_2.freeRingFilterCondition _ (fun t => ack 23 (t + 5))
+  refine heightBelow (argumentInProof_479 _ (cover locInProof_2.freeRingFilterCondition _ (fun t => ack 23 (t + 5))
     (fun _ _ k => ack_mono_right 23 (Nat.add_le_add_right k 5)) (fun _ => Nat.factorial_ne_zero _) ackGt_45)
       K A S good m hm H intermediateFieldAlgebraicNumbers) (add_le_add le_rfl (mul_le_mul_of_nonneg_right (Nat.cast_le.2 ?_) ?_))
   · exact ((xLeAck (m := 24) (by omega) (logLePow_2 (M₀ := fun G => ack 9 (G + 5)) (valuationConditionAck (by omega))
@@ -77,10 +77,10 @@ theorem ackGt_42 (isOpenMemTarget : SubmonoidConditionCondition_4) (cover : Arit
   · exact add_nonneg (add_nonneg zero_le_one (Finset.sum_nonneg fun _ _ => Real.log_natCast_nonneg _))
       (logNonneg_2 K)
 
-theorem ackGt_40 (isOpenMemTarget : EventuallyFunctionFieldCondition_3 fun g d => ack 26 (g + d + 5)) :
+theorem ackGt_40 (argumentInProof_479 : EventuallyFunctionFieldCondition_3 fun g d => ack 26 (g + d + 5)) :
     HeightBelowCondition fun g d => 3 * ack 28 (g + d + 5) := by
   intro K _ A S good m hm
-  refine heightBelow (isOpenMemTarget K A S good m hm _ (AckDualTheory.ackGt_6 0 K A S good m hm)) ?_
+  refine heightBelow (argumentInProof_479 K A S good m hm _ (AckDualTheory.ackGt_6 0 K A S good m hm)) ?_
   have s₀ : 0 ≤ ∑ w ∈ S, Real.log (Ideal.absNorm w.asIdeal) + Real.log |(discr K : ℝ)| :=
     add_nonneg (Finset.sum_nonneg fun _ _ => Real.log_natCast_nonneg _) (logNonneg_2 K)
   have d₁ : (1 : ℝ) ≤ finrank ℚ K := Nat.one_le_cast.2 finrank_pos

@@ -220,8 +220,8 @@ private theorem matrixBound_42 (hE : IsUniformLocal E) {x y x' y' : W.M.F} (hx :
 private theorem exists_span_eq_maximalIdeal_card_eq_ringKrullDim (hE : IsUniformLocal E) :
     ∃ hyInProof_2, FlatComapBoundMemSpanData (truncEntropySum W n E) hyInProof_2 (IsDenseHjTheory.spanRange_7 D E) (SpanGenerator S n E) := by
   obtain ⟨B, hB⟩ := hE.existsIndRangeIdentity
-  obtain ⟨topInProof, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
-  refine ⟨_, topInProof, IsDenseHjTheory.spanRange_9 hE, ?_, ?_, ?_, fun x y x' y' => S.matrixBound_42 hE⟩
+  obtain ⟨argumentInProof_516, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
+  refine ⟨_, argumentInProof_516, IsDenseHjTheory.spanRange_9 hE, ?_, ?_, ?_, fun x y x' y' => S.matrixBound_42 hE⟩
   · rintro y ⟨δ, hδ, rfl⟩
     exact comapBound δ hδ
   · intro x y h

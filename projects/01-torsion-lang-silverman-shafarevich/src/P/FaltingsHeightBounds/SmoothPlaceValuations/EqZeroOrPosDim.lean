@@ -19,10 +19,10 @@ private def pointsInProof_10 : PointsImpl AlgebraicClosureCarrier where
 public theorem eqZeroOrPosDim : TagConditionCondition_3 := by
   intro K₀ hB hS hP hI ⟨R, C, hZImpl⟩ K _ A m hm
   obtain h₀ | hg := Nat.eq_zero_or_pos A.dim
-  · obtain ⟨ψ, hψ, evalEqFderiv⟩ := IntermediateFieldAlgebraicClosure_14.existsRingEquivOfBijective (algebraMap K AlgebraicClosureCarrier) ((K₀.small K A).1 h₀).2 h₀
+  · obtain ⟨ψ, hψ, argumentInProof_463⟩ := IntermediateFieldAlgebraicClosure_14.existsRingEquivOfBijective (algebraMap K AlgebraicClosureCarrier) ((K₀.small K A).1 h₀).2 h₀
       (m.coeff : A.functionField) (fun j => m.coord j) (by simpa using m.coeff_ne_zero)
     have r := IntermediateFieldAlgebraicClosure_14.coeffGtCoord K₀.dualInProof_8 K₀.dualInProof_15 hψ m hm
-    exact ⟨AlgebraicClosureCarrier, _, _, ψ, pointsInProof_10, hψ, evalEqFderiv, ⟨r.1, r.2.1, fun _ _ _ a b c _ _ =>
+    exact ⟨AlgebraicClosureCarrier, _, _, ψ, pointsInProof_10, hψ, argumentInProof_463, ⟨r.1, r.2.1, fun _ _ _ a b c _ _ =>
       .inl (by rw [pointsInProof_10.injective c a rfl])⟩, fun _ _ _ _ _ => rfl⟩
   obtain ⟨_, τ, k, u, W, T, k₀, hτ, -, hu, -⟩ := hZImpl 0 K A
   obtain ⟨M₀, hDual_33, hω⟩ := K₀.dualInProof

@@ -29,7 +29,7 @@ def derivationInProof_33 {K k : IntermediateField ℚ ℂ} (h : K ≤ k) (D : De
 theorem derivationIdentity_99 {K k : IntermediateField ℚ ℂ} (h : K ≤ k) (D : Derivation k ℂ ℂ) (z : ℂ) :
     derivationInProof_33 h D z = D z := rfl
 
-section CoordinateDegreeAtMost
+section Auxiliary
 variable {σ R : Type} [CommRing R]
 theorem totalDegreeLeA_2 {p q : MvPolynomial σ R} {a : ℕ} (hp : p.totalDegree ≤ a) (hq : q.totalDegree ≤ a) :
     (p - q).totalDegree ≤ a := (totalDegree_sub p q).trans (max_le hp hq)
@@ -45,7 +45,7 @@ theorem mvPolynomialLeC_2 [Nontrivial R] (j : σ) {c : ℕ} (h : 1 ≤ c) : (X j
 theorem mvPolynomialLeC (r : R) {c : ℕ} : (C r : MvPolynomial σ R).totalDegree ≤ c := by
   rw [totalDegree_C]
   exact Nat.zero_le _
-end CoordinateDegreeAtMost
+end Auxiliary
 
 theorem powBoundInProof_1338 (n δ : ℕ) (hδ : 2 ≤ δ) :
     (δ + 2 * (10 * n + 1) + 4) ^ (4 * (2 * (10 * n + 1)) + 8) ^ 2 ^ (2 * (10 * n + 1)) ≤ δ ^ ex n := by

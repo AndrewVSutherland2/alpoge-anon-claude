@@ -150,7 +150,7 @@ theorem tMembership_16 (hch : ValuationSubringOverCondition_4) (ha : SummableAna
     rw [t3Impl]
     simp only [T', hIsSymmEqMatrix_2.eq, Matrix.sub_apply, distBoundIdentity_10, Matrix.add_apply]
     simp [Ω]
-  have ltOfLeOfNeSubAddCancel : matrixInProof_43 T' = matrixInProof_43 T := by simp only [matrixInProof_43, t1]
+  have argumentInProof_482 : matrixInProof_43 T' = matrixInProof_43 T := by simp only [matrixInProof_43, t1]
   have powBoundInProof_10 : ∀ i j : Fin r, |(if i = j then aevalEqPolynomial_2 k T else 0).re| ≤ k * (g * B) := fun i j => by
     split_ifs
     · have : (aevalEqPolynomial_2 k T).re = k * ∑ a, (T (Fin.castAdd r a) (Fin.castAdd r a)).re := by simp [aevalEqPolynomial_2]
@@ -159,8 +159,8 @@ theorem tMembership_16 (hch : ValuationSubringOverCondition_4) (ha : SummableAna
       simpa using Finset.sum_le_sum (s := Finset.univ) fun (a : Fin g) _ => hT.re (Fin.castAdd r a) (Fin.castAdd r a)
     · simpa using p1
   have lamBinEntropy : IdealInrInlCondition c D T' := by
-    refine ⟨Matrix.IsSymm.ext fun a b => ?_, fun a b => ?_, ltOfLeOfNeSubAddCancel ▸ hT.lo, ltOfLeOfNeSubAddCancel ▸ hT.off, ltOfLeOfNeSubAddCancel ▸ hT.q, by
-      simpa only [ltOfLeOfNeSubAddCancel, t1] using hT.v⟩
+    refine ⟨Matrix.IsSymm.ext fun a b => ?_, fun a b => ?_, argumentInProof_482 ▸ hT.lo, argumentInProof_482 ▸ hT.off, argumentInProof_482 ▸ hT.q, by
+      simpa only [argumentInProof_482, t1] using hT.v⟩
     · induction a using Fin.addCases with
       | left a => rw [t1, t2, hT.subIsSymm.apply]
       | right i =>

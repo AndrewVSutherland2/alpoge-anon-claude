@@ -98,16 +98,16 @@ theorem liftEqEval (δ : submoduleAddSubmonoid g) (h : subalgebraInProof_3 m ℤ
 end N
 open N
 
-theorem totalDegreeIffEval (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (alg : CharZeroFamCondition) (mapsToIdentity : AnalyticOnNhdMapsToCondition) : SubmoduleNontrivialCondition := by
+theorem totalDegreeIffEval (l1 : ComplexStructureFacts) (l2Impl : TendstoFilterCondition) (alg : CharZeroFamCondition) (argumentInProof_484 : AnalyticOnNhdMapsToCondition) : SubmoduleNontrivialCondition := by
   intro m g Q K N inlInr_2 z hz
   obtain ⟨-, q0, al, -⟩ := alg m g Q K
-  obtain ⟨p1, p2, -⟩ := mapsToIdentity m g Q K
+  obtain ⟨p1, p2, -⟩ := argumentInProof_484 m g Q K
   have sp := fun v => ((al ℝ).2.1 v).1
   have tr := fun v w => (((al ℝ).2.1 v).2 w).2.1
   have polynomialMvPolynomial : ∀ z ∈ K.ElimInrCondition_2, ∀ v, ∃ w, ofRealIdentity (K.flipCondition z) * K.comapIffValuation ℝ v * ofRealIdentity (K.flipCondition z) = K.comapIffValuation ℝ w := fun z h v =>
     let ⟨_, _, _, _, e⟩ := (p1 z h.1).2.2.2
     ⟨_, by rw [(p2 z h).2.1, e, ← map_neg]⟩
-  clear al p1 alg mapsToIdentity
+  clear al p1 alg argumentInProof_484
   obtain ⟨D, C, D0Impl, hC⟩ := cardIdentityEqSingle K
   obtain ⟨N₂, hN⟩ := exists_nat_gt (∑ i, mulSumProdUnivTwo (ofRealIdentity (K.flipCondition z)) (K.comapIffValuation ℝ (Pi.single i 1)) (K.comapIffValuation ℝ (Pi.single i 1)))
   have g0Impl := K.pos

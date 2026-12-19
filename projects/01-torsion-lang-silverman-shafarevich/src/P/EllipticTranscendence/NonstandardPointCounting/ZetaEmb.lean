@@ -241,8 +241,8 @@ def ModelSequenceOfBlowupsCondition_2 : Prop :=
 
 theorem subgroupInProof_44 (n1 : UnlikelyIntersections.GL.SequenceOfBlowupsContainsSpecial_2) (zetaInProof_11 : ModelSequenceOfBlowupsCondition_6) (zetaInProof_9 : ModelSequenceOfBlowupsCondition_5) (subgroupInProof_2 : subgroupInProof_6) (zetaInProof_7 : SubgroupModelCondition_3) (zetaInProof_12 : SubgroupModelCondition_2)
     (zetaInProof_6 : ModelSequenceOfBlowupsCondition_4) (zetaInProof_8 : ModelSequenceOfBlowupsCondition_3) (zetaInProof_10 : ModelSequenceOfBlowupsCondition_7) (li : SubgroupModelCondition_4) (logLeMul : ModelSequenceOfBlowupsCondition) : ModelSequenceOfBlowupsCondition_2 := by
-  intro M T hM mapDomainEqDegree mvPolynomialNeAeval pf pc fr S g hT hR hB
-  exact logLeMul M T (li mapDomainEqDegree mvPolynomialNeAeval pf pc n1 zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 M T hM fr) S g hT hR hB
+  intro M T hM argumentInProof_483 mvPolynomialNeAeval pf pc fr S g hT hR hB
+  exact logLeMul M T (li argumentInProof_483 mvPolynomialNeAeval pf pc n1 zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 M T hM fr) S g hT hR hB
 
 abbrev ZetaCarrier (n k : ℕ) : Type := Fin n ⊕ Fin k
 
@@ -371,10 +371,10 @@ theorem subgroupInProof_119 (toNNRealSubmodule : SubgroupMvPolynomialCondition_1
   rw [← hEqImpl]
   exact hF
 
-theorem subgroupDesc (mapDomainEqDegree : UnlikelyIntersections.F.TendstoFilterCondition_2) (mvPolynomialNeAeval : UnlikelyIntersections.B.MvPolynomialSupportedCondition_2) (pf : TendstoFilterCondition_5) (pc : TendstoFilterCondition_11) (desc : ModelSequenceOfBlowupsCondition_2)
+theorem subgroupDesc (argumentInProof_483 : UnlikelyIntersections.F.TendstoFilterCondition_2) (mvPolynomialNeAeval : UnlikelyIntersections.B.MvPolynomialSupportedCondition_2) (pf : TendstoFilterCondition_5) (pc : TendstoFilterCondition_11) (desc : ModelSequenceOfBlowupsCondition_2)
     (st : SubgroupMvPolynomialCondition_7) (h1 : MvPolynomialTotalDegreeCondition_40) (h2 : SubgroupMvPolynomialCondition_9) (h3 : SubgroupMvPolynomialCondition_4) (toNNRealSubmodule : SubgroupMvPolynomialCondition_10) (continuousLinearMapInProof : SubgroupMvPolynomialCondition_11) : SubgroupMvPolynomialCondition_6 :=
   st fun _ _ _ _ pr subgroupInProof_8 T a S g hT hR hB =>
-    desc (modularRelationModel pr subgroupInProof_8 T a) T (subgroupInProof_109 h1 h2 h3 pr subgroupInProof_8 T a) mapDomainEqDegree mvPolynomialNeAeval pf pc
+    desc (modularRelationModel pr subgroupInProof_8 T a) T (subgroupInProof_109 h1 h2 h3 pr subgroupInProof_8 T a) argumentInProof_483 mvPolynomialNeAeval pf pc
       (subgroupInProof_119 toNNRealSubmodule continuousLinearMapInProof pf pc pr subgroupInProof_8 T a) S g hT hR hB
 
 def SubgroupCondition_11 : Prop :=
@@ -382,8 +382,8 @@ def SubgroupCondition_11 : Prop :=
     ModelSequenceOfBlowupsCondition_4 → ModelSequenceOfBlowupsCondition_3 → ModelSequenceOfBlowupsCondition_7 → SubgroupModelCondition_4 → ModelSequenceOfBlowupsCondition → SubgroupMvPolynomialCondition_7 → MvPolynomialTotalDegreeCondition_40 → SubgroupMvPolynomialCondition_9 → SubgroupMvPolynomialCondition_4 → SubgroupMvPolynomialCondition_10 → SubgroupMvPolynomialCondition_11 → SubgroupMvPolynomialCondition_6
 
 theorem subgroupCondition_3 : SubgroupCondition_11 := by
-  intro mapDomainEqDegree mvPolynomialNeAeval pf pc n1 zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 li logLeMul st h1 h2 h3 toNNRealSubmodule continuousLinearMapInProof
-  exact subgroupDesc mapDomainEqDegree mvPolynomialNeAeval pf pc (subgroupInProof_44 n1 zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 li logLeMul) st h1 h2 h3 toNNRealSubmodule continuousLinearMapInProof
+  intro argumentInProof_483 mvPolynomialNeAeval pf pc n1 zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 li logLeMul st h1 h2 h3 toNNRealSubmodule continuousLinearMapInProof
+  exact subgroupDesc argumentInProof_483 mvPolynomialNeAeval pf pc (subgroupInProof_44 n1 zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 li logLeMul) st h1 h2 h3 toNNRealSubmodule continuousLinearMapInProof
 
 end
 

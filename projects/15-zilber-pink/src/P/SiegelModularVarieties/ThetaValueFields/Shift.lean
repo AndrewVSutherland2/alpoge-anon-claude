@@ -97,13 +97,13 @@ theorem aevalIdentity {n l : ℕ} (hl : l.Prime) {A : FlipCondition n ℤ} (h : 
   exact ⟨k, e⟩
 
 theorem colIdentityReplace (hX : mvPolynomialInProof_2.CastGtContinuousOnCondition) (pu : AlgebraicIndependentValuation) : SubringCharZeroCondition_7 := by
-  refine fun D C ζ _ m n _ => ⟨0, fun L _ _ _ I T ξ Y J g R 𝒮 Γ r y β e M γ κ u₀ O m₀ l Y' Λ v v' h B o lp mapsToIdentity nil li => ?_⟩
+  refine fun D C ζ _ m n _ => ⟨0, fun L _ _ _ I T ξ Y J g R 𝒮 Γ r y β e M γ κ u₀ O m₀ l Y' Λ v v' h B o lp argumentInProof_484 nil li => ?_⟩
   have algebraicIndependentElim := smallPtsGt hX h B Λ
   rw [show (fun j => Λ.U I.c₀ (R.pt j (inrIdentity γ.1 (β u₀)).1)) = _ from funext (submoduleIdentity_30 h (B.2 _ o.1) γ.1)]
   intro U
   cases t : I.t
   · refine ⟨nofun, fun p => ?_⟩
-    have k := mapsToIdentity _ (addMembership_19 (-e) o.1)
+    have k := argumentInProof_484 _ (addMembership_19 (-e) o.1)
     rw [show u₀ + (-e : ℤ) + e = u₀ by simp] at k
     obtain ⟨E, a, b⟩ := p (Λ.ι (R.ρ false (γ * M * γ.1⁻¹))) fun P Q => by
       have F := aevalGt_16 (F := fun u => Sum.elim (β u).2 (Λ.mapDomainEqDegree (Λ.ι (R.ρ false γ))⁻¹ (Λ.U I.c₀ (R.pt false (β u).1))))

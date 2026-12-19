@@ -151,12 +151,12 @@ theorem hasFDerivAtFderivGt (l : ℂ →L[ℝ] ℝ) {f : submoduleExt I} (h : Co
 
 theorem idealIffMono : SubmoduleSubmoduleExtCondition := by
   intro I _ _ L D D' f f'
-  have coeffEqSupport : ∀ (d : ℕ) (z : ℂ), StdElimCondition L d fun _ => z := fun d z => idealIff_5.2 fun l => .mono d.zero_le (.const _)
+  have argumentInProof_455 : ∀ (d : ℕ) (z : ℂ), StdElimCondition L d fun _ => z := fun d z => idealIff_5.2 fun l => .mono d.zero_le (.const _)
   have mono : ∀ {d d' g}, StdElimCondition L d g → d ≤ d' → StdElimCondition L d' g := fun h u => h.imp (monotoneInProof_12 L u) (monotoneInProof_12 L u)
   have add : ∀ {d g g'}, StdElimCondition L d g → StdElimCondition L d g' → StdElimCondition L d (g + g') := fun h u => ⟨add_mem h.1 u.1, add_mem h.2 u.2⟩
   have mul : ∀ {d d' g g'}, StdElimCondition L d g → StdElimCondition L d' g' → StdElimCondition L (d + d') (g * g') := fun h u =>
     idealIff_5.2 ((submoduleMatrix_46 _ _).2.2.2.2.2.2 _ _ _ _ (idealIff_5.1 h) (idealIff_5.1 u))
-  refine ⟨coeffEqSupport D, fun u hu => ⟨hu, zero_mem _⟩, fun h => ⟨mono h, add h, mul h, ?_, fun L' u => h.imp (lieSub_3 u) (lieSub_3 u),
+  refine ⟨argumentInProof_455 D, fun u hu => ⟨hu, zero_mem _⟩, fun h => ⟨mono h, add h, mul h, ?_, fun L' u => h.imp (lieSub_3 u) (lieSub_3 u),
     fun α hα => ?_⟩, fun ν F P hF hP => ?_, fun ν _ F => ?_⟩
   · rw [two_mul, pow_add, funext fun x => Complex.sq_norm (f x)]
     exact add_mem (Submodule.mul_mem_mul h.1 h.1) (Submodule.mul_mem_mul h.2 h.2)
@@ -166,15 +166,15 @@ theorem idealIffMono : SubmoduleSubmoduleExtCondition := by
   · classical
     have finrankEqSubmodule : ∀ a k, StdElimCondition L (k * D) (F a ^ k) := fun a k => by
       induction k with
-      | zero => exact coeffEqSupport _ 1
+      | zero => exact argumentInProof_455 _ 1
       | succ k ih => rw [pow_succ, add_one_mul]; exact mul ih (hF a)
     have pr : ∀ (s : Finset ν) (m : ν →₀ ℕ), StdElimCondition L ((∑ a ∈ s, m a) * D) (∏ a ∈ s, F a ^ m a) := fun s m => by
       induction s using Finset.induction_on with
-      | empty => exact coeffEqSupport _ 1
+      | empty => exact argumentInProof_455 _ 1
       | insert a s ha ih => rw [Finset.sum_insert ha, Finset.prod_insert ha, add_mul]; exact mul (finrankEqSubmodule a _) ih
     rw [show (fun x => MvPolynomial.eval (fun a => F a x) P) = ∑ m ∈ P.support, (fun _ => P.coeff m) *
       ∏ a ∈ m.support, F a ^ m a from funext fun x => by simp [MvPolynomial.eval_eq]]
-    exact Finset.sum_induction _ _ (fun _ _ => add) (coeffEqSupport _ 0) fun m hm => mono (mul (coeffEqSupport 0 _) (pr _ m))
+    exact Finset.sum_induction _ _ (fun _ _ => add) (argumentInProof_455 _ 0) fun m hm => mono (mul (argumentInProof_455 0 _) (pr _ m))
       ((zero_add _).le.trans (Nat.mul_le_mul_right D ((MvPolynomial.le_totalDegree hm).trans hP)))
   obtain ⟨L', hL⟩ : ∃ L' : List (submoduleInProof_4 I), ∀ g, g ∈ L' ↔ g ∈ L ∨ ∃ a, g = (fun x => (F a x).re) ∨ g = fun x => (F a x).im :=
     ⟨L ++ Finset.univ.toList.flatMap fun a => [fun x => (F a x).re, fun x => (F a x).im], fun g => by simp⟩

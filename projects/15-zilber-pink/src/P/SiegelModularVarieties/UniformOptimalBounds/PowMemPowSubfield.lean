@@ -102,7 +102,7 @@ theorem algebraMapEqZero_2 (s : Set ℂ) (hs : s.Countable) : ∃ K : Subfield �
   exact (Algebraic.countable (Subfield.closure s) ℂ).mono fun x hx => mem_algebraicClosure_iff.1 hx
 
 theorem lamInProof_9 (fx : subgroupRingAut) : SubalgebraSubringCondition_5 := by
-  intro detEqFromCols gen _ int g j M M' e R V V' lv natAbsInProof_2 genInt hM hR hj hM' hm' hμ sV sV' hVV hd c
+  intro argumentInProof_458 gen _ int g j M M' e R V V' lv natAbsInProof_2 genInt hM hR hj hM' hm' hμ sV sV' hVV hd c
   classical
   obtain ⟨J, hJImpl⟩ := pEqZero fx lv sV
   generalize algDim M V = v at *
@@ -200,6 +200,6 @@ theorem lamInProof_9 (fx : subgroupRingAut) : SubalgebraSubringCondition_5 := by
     · show eval _ _ = 0
       rw [eval_rename, ← evalIff_71 MatrixIntermediateFieldCondition_4 (prod_ne_zero_iff.2 fun i (_ : i ∈ univ) => t0 i), eval_map, ← aeval_def, ← valuationSubringInProof_4]
       refine congrArg (fun x => aeval x Q) (funext fun l => ?_)
-      rw [Function.comp_apply, ((detEqFromCols g j).1 p fun i => sg _ (q1Impl i).1).2, prod_div_distrib]
+      rw [Function.comp_apply, ((argumentInProof_458 g j).1 p fun i => sg _ (q1Impl i).1).2, prod_div_distrib]
 
 end SiegelOptimalBounds.U.SubringContainsSpecialLinear_3

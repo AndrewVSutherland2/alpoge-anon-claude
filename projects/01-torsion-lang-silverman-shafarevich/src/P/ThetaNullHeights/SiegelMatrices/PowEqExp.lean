@@ -64,9 +64,9 @@ theorem arithmeticAbelianHeights_196 {E F : Type} [Fintype E] [Field F] [NumberF
   fun Ψ hΨ hD => hA.trans (h Ψ hΨ hD)
 
 theorem hstInProof {𝒞 : Cone} {N N' : ℕ} (h : 𝒞.CardEqnCondition N) (hN : N ≤ N') : 𝒞.CardEqnCondition N' := by
-  obtain ⟨rangeEqTop, q, hspanImpl, hcard, submoduleSpanInProof_54, hq, hθ, hη, hΦ, hA, hwt, hk, hW, hΔ, hConeMemRange⟩ := h
+  obtain ⟨argumentInProof_499, q, hspanImpl, hcard, submoduleSpanInProof_54, hq, hθ, hη, hΦ, hA, hwt, hk, hW, hΔ, hConeMemRange⟩ := h
   have hN' : ((N : ℤ)) ≤ N' := by exact_mod_cast hN
-  exact ⟨rangeEqTop, q, hspanImpl, hcard.trans hN, fun G hG => ⟨(submoduleSpanInProof_54 G hG).1.trans hN, fun a => ((submoduleSpanInProof_54 G hG).2 a).trans hN'⟩,
+  exact ⟨argumentInProof_499, q, hspanImpl, hcard.trans hN, fun G hG => ⟨(submoduleSpanInProof_54 G hG).1.trans hN, fun a => ((submoduleSpanInProof_54 G hG).2 a).trans hN'⟩,
     fun y => ⟨(hq y).1, (hq y).2.1, (hq y).2.2.1.trans hN, fun k => ⟨((hq y).2.2.2 k).1.trans hN,
       fun a => (((hq y).2.2.2 k).2 a).trans hN'⟩⟩, hθ.trans hN, hη.trans hN, hΦ.trans hN, hA.trans hN,
     fun y => (hwt y).trans hN, hk.trans hN, fun f => ⟨(hW f).1.trans hN, fun a => ((hW f).2 a).trans hN'⟩,

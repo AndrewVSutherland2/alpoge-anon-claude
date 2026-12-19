@@ -25,10 +25,10 @@ def GeneralPositionUniformCondition_2 : Prop := GeneralPositionCutOutInWeight �
 def GeneralPositionCountCondition_2 : Prop := GeneralPosition.UniformlyEncardCondition → GeneralPosition.CountImpl
 def GeneralPositionUniformCondition_3 : Prop := (GeneralPosition.UniformImpl → UniformImpl) ∧ (GeneralPosition.UniformlyEncardCondition → UniformlyEncardCondition) ∧ (GeneralPosition.CountImpl → CountImpl)
 def GeneralPositionUniformBounds : Prop := MatrixIsHomogeneousCondition → GeneralTypeIsAlgebraicCondition → SubringContainsSpecialLinear_2 → MatrixLogAddSubgroupCondition → GeneralTypeCardCondition → GeneralTypeCardCondition_2 → ElimAlgebraMapCondition → GeneralPositionCutOutInWeight → GeneralPosition.MvPolynomialIdealCondition_2
-theorem quantitativeGeneralPosition (g : GeneralTypeIntermediateField ∧ GeneralTypeIntermediateField_2) (uniformBounds : UpdateSubringCondition) (sub : GeneralTypeIsAlgebraicCondition) (totalDegreeIffEval : SubringContainsSpecialLinear_2) (l : SubringMatrixCondition_3) (prodEqZero : IsAlgClosedCharZeroCondition_19) (isFractionRingRingEquivOfRingEquiv : IsAlgClosedCharZeroCondition_14) (evalEqZero_3 : ValuationSubringIsTranscendence → ElimAlgebraMapCondition) (rangeIdentity_21 : CharZeroIsAlgClosedCondition_103) (filterEqOne : GeneralPositionUniformCondition)
-    (comp : GeneralPositionCutOutInWeight) (evalEqFderiv : GeneralPositionUniformCondition_2) (logLeFinrank : GeneralPositionCountCondition_2) (q : GeneralPositionUniformCondition_3) (hyp : CountUniformBoundsCondition) (valuationBound_20 : GT.ForAllDataPolynomialCondition) : NumberFieldUniformLangCount ∧ GeneralPosition.UniformLangCount :=
-  have k := prodEqZero uniformBounds sub totalDegreeIffEval l
-  have u := filterEqOne sub rangeIdentity_21 (evalEqZero_3 k)
-  have c := evalEqFderiv comp u
+theorem quantitativeGeneralPosition (g : GeneralTypeIntermediateField ∧ GeneralTypeIntermediateField_2) (uniformBounds : UpdateSubringCondition) (sub : GeneralTypeIsAlgebraicCondition) (argumentInProof_518 : SubringContainsSpecialLinear_2) (l : SubringMatrixCondition_3) (prodEqZero : IsAlgClosedCharZeroCondition_19) (isFractionRingRingEquivOfRingEquiv : IsAlgClosedCharZeroCondition_14) (argumentInProof_464 : ValuationSubringIsTranscendence → ElimAlgebraMapCondition) (rangeIdentity_21 : CharZeroIsAlgClosedCondition_103) (filterEqOne : GeneralPositionUniformCondition)
+    (comp : GeneralPositionCutOutInWeight) (argumentInProof_463 : GeneralPositionUniformCondition_2) (logLeFinrank : GeneralPositionCountCondition_2) (q : GeneralPositionUniformCondition_3) (hyp : CountUniformBoundsCondition) (valuationBound_20 : GT.ForAllDataPolynomialCondition) : NumberFieldUniformLangCount ∧ GeneralPosition.UniformLangCount :=
+  have k := prodEqZero uniformBounds sub argumentInProof_518 l
+  have u := filterEqOne sub rangeIdentity_21 (argumentInProof_464 k)
+  have c := argumentInProof_463 comp u
   ⟨⟨⟨g.1, g.2, isFractionRingRingEquivOfRingEquiv sub k⟩, q.1 u, q.2.1 c, q.2.2 (logLeFinrank c), hyp valuationBound_20 sub (q.2.2 (logLeFinrank c))⟩, u, c, logLeFinrank c⟩
 end UniformBounds

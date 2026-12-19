@@ -145,7 +145,7 @@ open Module (finrank)
 open Height (logHeight logHeight₁)
 open IsPrimeMvPolynomialCondition (mvPolynomialInProof_2 Ls rangeNatDegree_2 traceEqMul_2)
 attribute [local irreducible] A
-theorem top (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (existsCastSubmatrix : PlaceMaxPrimeCondition) {k : snocLast} [NumberField k] {ι : Type} [Fintype ι] {s n R t E a m : ℕ}
+theorem top (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (argumentInProof_466 : PlaceMaxPrimeCondition) {k : snocLast} [NumberField k] {ι : Type} [Fintype ι] {s n R t E a m : ℕ}
     {δ : Fin s → Derivation ℚ ℂ ℂ} {L L₀ : Set ℂ} [Fintype L] {I : Fin s → L} (S : mvPolynomialInProof_2 δ L₀ (Subtype.val ∘ I)) (hL : Ls δ L₀ (n + 1) ⊆ L)
     (u : ι → L) {c₀ : ι} (u0 : (u c₀).1 = 1) {Y : L → k} (hx : (fun q => (Y q : ℂ)) ∈ Yv fun a : L => RingHom.id ℂ a)
     (hI : ∀ a, I a ∈ Set.range u) {Q : L → MvPolynomial (Option (Fin s)) ℤ} (hQ : ∀ q, submoduleInProof_10 (Q q) R (2 ^ R) ∧
@@ -174,7 +174,7 @@ theorem top (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (existsC
   have bddSigmaLe : ∀ b, x b ≠ 0 := by
     rintro (_ | _ | a) c
     exacts [one_ne_zero (y1Impl.symm.trans (congrFun c c₀)), z0 (congrFun c (0 : Fin 2)), one_ne_zero (congrFun c (1 : Fin 2))]
-  have key := existsCastSubmatrix k s R a m L _ (traceEqMul_2 ι) (Y ∘ I) Y (fun c q => -D (some c) q / D none q) Q x
+  have key := argumentInProof_466 k s R a m L _ (traceEqMul_2 ι) (Y ∘ I) Y (fun c q => -D (some c) q / D none q) Q x
     (fun b => b.elim t fun b => b.elim 1 fun _ => -(2 * E)) b l
     (fun q => ⟨(hQ q).1, (optionEquivLeftEqAeval_5 Y q _).symm.trans (existsEqNegOfNatSmul _ ((optionEquivLeftEqAeval_5 _ q _).trans (hQ q).2.1)), (hQ q).2.2, fun c =>
       (congrArg (· + _) (div_mul_cancel₀ _ (hQ q).2.2)).trans (neg_add_cancel _)⟩) ind bddSigmaLe fun v τ t0 hvImpl => by

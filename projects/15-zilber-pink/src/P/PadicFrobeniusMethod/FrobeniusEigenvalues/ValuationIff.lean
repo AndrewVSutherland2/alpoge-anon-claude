@@ -118,7 +118,7 @@ theorem valuationIff_2 (lb : ChevalleyGroups.IsAlgClosedLamCondition) (auImpl : 
         simpa [isAlgebraicIff] using this)) (aeval_self_charpoly _) i
     rwa [charpoly_map, eval_map] at this⟩
   have finsuppAntidiagIffDegree := minpoly.monic (Matrix.isIntegral δ)
-  have aevalEqZero : ChevalleyGroups.G e.H Λ (⊤ : Subring ℂ) ≤ ChevalleyGroups.G e.H ⊤ ⊤ := by
+  have argumentInProof_447 : ChevalleyGroups.G e.H Λ (⊤ : Subring ℂ) ≤ ChevalleyGroups.G e.H ⊤ ⊤ := by
     refine sup_le le_sup_left (Submonoid.closure_le.2 ?_)
     rintro _ ⟨i, a, -, b⟩
     exact Submonoid.mem_sup_right (Submonoid.subset_closure ⟨i, a, trivial, b⟩)
@@ -132,7 +132,7 @@ theorem valuationIff_2 (lb : ChevalleyGroups.IsAlgClosedLamCondition) (auImpl : 
       have := mulEqLog_4 e.toLoc inlInr_2 n1 (maxInProof i) δ.charpoly_monic (hRLeY _ (aeval_self_charpoly δ) i) fun τ => nm _ (finsuppAntidiagIffDegree.mem_rootSet.2
         ((aeval_algHom_apply τ.toRingHom.toRatAlgHom _ _).trans (by rw [hRLeY _ (minpoly.aeval ℚ δ), map_zero])))
       rwa [charpoly_natDegree_eq_dim, Fintype.card_fin] at this)
-    _ (aevalEqZero r1) (e.C j)
+    _ (argumentInProof_447 r1) (e.C j)
     (subalgebraMembership two_ne_zero.isUnit e.K.subtype (fun _ h => h) hj) (by rw [hη, y0Impl])
   obtain ⟨d, d₀, rfl, v1, v2⟩ := tEqDiagonal_2 e.toLoc u1
   have z : ∀ i, d i * d₀ i ≠ 0 := fun i => e.v.ν.ne_zero_iff.1 ((v2 i).2.trans_ne one_ne_zero)

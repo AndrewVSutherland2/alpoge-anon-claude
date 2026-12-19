@@ -348,7 +348,7 @@ lemma existsSubring_19 [IsAlgClosed k] (hR : MatrixIsHomogeneousCondition) (hS :
     (hP : ∀ j, ∃ P ≠ (0 : MvPolynomial _ k), P.totalDegree ≤ e ∧ aeval (z j) P = 0) (hg : ∀ j, GeneralType k (K j)) :
     ∃ m > 0, ∀ᶠ j in U, subringInProof k (K j) m := by
   choose P P0 addSubgroupInProof_6 MatrixRootCondition using hP
-  choose Q LatticeSubmoduleCondition hMulIdentity_41 subringInProof_60 mvPowerSeries_6 using fun j => qDvdA (z j) (tb j).1 (P j) (P0 j) (MatrixRootCondition j)
+  choose Q LatticeSubmoduleCondition hMulIdentity_41 subringInProof_60 argumentInProof_492 using fun j => qDvdA (z j) (tb j).1 (P j) (P0 j) (MatrixRootCondition j)
   obtain ⟨s, hs⟩ : ∃ s : Finset (Option σ →₀ ℕ), ∀ j, (Q j).support ⊆ s := ⟨(Finsupp.finite_of_degree_le e).toFinset,
     fun j α h => (Finite.mem_toFinset _).2 ((le_totalDegree h).trans ((hMulIdentity_41 j).trans (addSubgroupInProof_6 j)))⟩
   obtain ⟨T, hT⟩ := aevalIdentity (k := k) s
@@ -368,7 +368,7 @@ lemma existsSubring_19 [IsAlgClosed k] (hR : MatrixIsHomogeneousCondition) (hS :
   have gt : GeneralType (adjoin k (range c)) (adjoin (adjoin k (range c)) (range ξ)) :=
     h2 (fun α => (Q j).coeff α) (K j) (z j) (fun h => h4 ((aeval_algebraMap_apply _ _ _).trans
       ((congrArg _ h).trans (map_zero _)))) h3 (fun x h A hA' => by
-        obtain ⟨B, rfl⟩ := mvPowerSeries_6 j A hA'
+        obtain ⟨B, rfl⟩ := argumentInProof_492 j A hA'
         exact Ideal.mul_mem_right _ _ (((hT k x).2 _ (hs j)).symm.trans (h h1)))
       (hS k k _ (K j) ⟨(RingHom.id (K j)).codRestrict _ fun a => (hz j).ge mem_top, fun _ => rfl⟩ (hg j)
         (intermediateFieldInProof_34 _ (fg_adjoin_of_finite (finite_range _))) (isAlgebraicAdjoin_5 _ (eq_top_iff.2 fun a _ => subset_adjoin k _ ⟨a.1, rfl⟩)))

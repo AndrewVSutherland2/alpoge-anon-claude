@@ -66,7 +66,7 @@ theorem algebraMapMemEval {D H : Dt} {m : ℕ} {ρ : Fin D.n → FlipCondition m
   rw [← (hCommuteIdentity_2 r).eq, ← mul_assoc, ← cardInProof_2, mul_assoc, (hCommuteIdentity_2 r).eq, ← mul_assoc, valuationEqMatrix, mul_assoc, cardInProof_2, s, mul_assoc]
   rfl
 
-theorem elimPos_8 {k n X m m' C uniformPointsSucc r1 r2 addBound hboundaryEq hideal baseInProof_2 baseInProof_4 : ℕ} {zMod_4 : Fin k → ℕ} (hn : k ≤ n) (aevalEqZero : m ≤ m') (C0 : 0 < C) (hValuePos_49 : 0 < uniformPointsSucc)
+theorem elimPos_8 {k n X m m' C uniformPointsSucc r1 r2 addBound hboundaryEq hideal baseInProof_2 baseInProof_4 : ℕ} {zMod_4 : Fin k → ℕ} (hn : k ≤ n) (argumentInProof_447 : m ≤ m') (C0 : 0 < C) (hValuePos_49 : 0 < uniformPointsSucc)
     (b1Impl : 0 < r1 ∧ r1 ≤ X) (b2Impl : 0 < r2 ∧ r2 ≤ X) (b3Impl : 0 < addBound ∧ addBound ≤ X) (b4Impl : ∀ k, 0 < zMod_4 k ∧ zMod_4 k ≤ X) (pointSubmoduleLePow : 0 < hboundaryEq ∧ hboundaryEq ≤ X)
     (phiInProof : 0 < hideal ∧ hideal ≤ X) (phiInProof_2 : 0 < baseInProof_2 ∧ baseInProof_2 ≤ 1 * (X * X)) (aclInProof : 0 < baseInProof_4 ∧ baseInProof_4 ≤ X) : ∃ q, 0 < q ∧
     q ≤ (X + 2) ^ ((C + uniformPointsSucc + 2 * m' + 2 + 2) * (n + 9)) ∧ ∀ i, Sum.elim zMod_4 ![r1, r2, addBound, uniformPointsSucc * hboundaryEq, hideal, baseInProof_2, baseInProof_4, 2 * X + 2 * m + 1, C] i ∣ q := by
@@ -163,11 +163,11 @@ theorem cutPair (pos : MatrixPosDefCondition_3) (ld : SubsemiringDepMatrixCondit
     (congrArg Rat.den r).dvd⟩)
   obtain ⟨hideal, phiInProof, connInProof_2⟩ := totalDegreeEqElim toAffinePoint.1
   obtain ⟨baseInProof_2, phiInProof_2, hDistB⟩ := totalDegreeEqElim (denIdentity polynomialDerivative_8 (denIdentity hAlgebraicIndependentEqOfComp.2.2 hToBlocks.1))
-  have aevalEqZero : m ≤ m₀ * n := (Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun z => d₀.cut.existsMvPolynomialIdeal.1.1 (funext fun i =>
+  have argumentInProof_447 : m ≤ m₀ * n := (Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero fun z => d₀.cut.existsMvPolynomialIdeal.1.1 (funext fun i =>
     (Fin.cast z i).elim0))).trans (hm.trans_le (Nat.mul_le_mul_left _ hn))
   have aclInProof : 0 < (killingMatrix D.L ℤ).det.natAbs ∧ (killingMatrix D.L ℤ).det.natAbs ≤ X := ⟨Int.natAbs_pos.2 fun z => detNeZero (R := ℚ) D.mem (by
     rw [matrixInProof_58, ← Int.cast_det, z, Int.cast_zero]), by have := R.cut.2.2.1; rw [Int.abs_eq_natAbs] at this; exact_mod_cast this⟩
-  obtain ⟨q, q0, q1Impl, natDegreeBound⟩ := elimPos_8 hn aevalEqZero c.factorial_pos hValuePos_49 b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof phiInProof_2 aclInProof
+  obtain ⟨q, q0, q1Impl, natDegreeBound⟩ := elimPos_8 hn argumentInProof_447 c.factorial_pos hValuePos_49 b1Impl b2Impl b3Impl b4Impl pointSubmoduleLePow phiInProof phiInProof_2 aclInProof
   have finsuppAntidiagIffDegree : ∀ {x : FlipCondition m ℝ} {r k}, k ≠ 0 → r • x ∈ Λ m → r ^ k • x ∈ Λ m := fun {x r k} mvPolynomialInProof w => by
     simpa only [smul_smul, ← pow_succ, Nat.sub_one_add_one mvPolynomialInProof] using nsmul_mem w (r ^ (k - 1))
   have dq := fun k => isHomogeneousDvdCastRingHom (finCasesExacts k q (natDegreeBound (.inl k)))

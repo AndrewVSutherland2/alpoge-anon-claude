@@ -6,7 +6,7 @@ namespace SmoothHypersurfaces
 open MvPolynomial Arithmetic Arithmetic.Hyperbolic Filter Topology
 
 theorem algebraMapCharZeroMap : PolynomialMvPolynomialCondition → SpaceIsOpenCondition → SubmonoidCondition_3 → MvPolynomialDerivationCondition → CharZeroIsAlgebraicCondition → SubalgebraIsFractionRingCondition_3 := by
-  intro sh differentiableAtGtTop evalEqFderiv evalEqDivX uniformPointsSucc k E ι _ _ _ _ _ p A _ τ δ ξ u finsuppAntidiagIffDegree fg hMeasurableConditionIdentity_4 hδ ex hIsTranscendenceBasisEqBy_2
+  intro sh differentiableAtGtTop argumentInProof_463 evalEqDivX uniformPointsSucc k E ι _ _ _ _ _ p A _ τ δ ξ u finsuppAntidiagIffDegree fg hMeasurableConditionIdentity_4 hδ ex hIsTranscendenceBasisEqBy_2
   have := (algebraMap k ℂ).charZero
   choose D' hD' using ex
   obtain ⟨D, hD⟩ := (uniformPointsSucc k E).2.1 p ξ hIsTranscendenceBasisEqBy_2.1
@@ -14,7 +14,7 @@ theorem algebraMapCharZeroMap : PolynomialMvPolynomialCondition → SpaceIsOpenC
   have f1 : ∀ j x, D j x = ∑ i, D' i x * D j (τ i) := fun j => ((uniformPointsSucc k E).2.2 E).2 p _ D' hMeasurableConditionIdentity_4 d' (D j)
   have f2 : ∀ i x, D' i x = ∑ j, D j x * D' i (ξ j) := fun i => ((uniformPointsSucc k E).2.2 E).2 p ξ D hIsTranscendenceBasisEqBy_2 hD (D' i)
   obtain ⟨s, hs⟩ := (Subalgebra.fg_top A).2 fg
-  obtain ⟨t, Δ, Z, hZImpl, hS⟩ := evalEqFderiv k E (ι ⊕ (s ⊕ Fin p × s) ⊕ Fin p × Fin p ⊕ Fin p × Fin p) p ξ
+  obtain ⟨t, Δ, Z, hZImpl, hS⟩ := argumentInProof_463 k E (ι ⊕ (s ⊕ Fin p × s) ⊕ Fin p × Fin p ⊕ Fin p × Fin p) p ξ
     (Sum.elim u (Sum.elim (Sum.elim (fun a => a.1.1) fun q => D q.1 q.2.1.1) (Sum.elim (fun q => D q.1 (τ q.2)) fun q => D' q.1 (ξ q.2)))) finsuppAntidiagIffDegree hIsTranscendenceBasisEqBy_2
   let v := Polynomial.aevalTower (aeval ξ : MvPolynomial (Fin p) k →ₐ[k] E) t
   let e := fun q : Space p × ℂ => Polynomial.aevalTower (aeval q.1 : MvPolynomial (Fin p) k →ₐ[k] ℂ) q.2

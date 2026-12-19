@@ -83,7 +83,7 @@ theorem aevalIdentity_6 (h : AnalyticAt ℂ f 0) (k : ℕ) : ∃ q : valuationSu
   rw [ContinuousMultilinearMap.map_sum]
   simp only [ContinuousMultilinearMap.map_smul_univ, smul_eq_mul]
 
-theorem idealOfVarsIdeal : MatrixConditionSubringCondition_4 := fun he e Ω a m μ l o comapIffValuation valuationLePow z0 a0 existsCastSubmatrix hb => by
+theorem idealOfVarsIdeal : MatrixConditionSubringCondition_4 := fun he e Ω a m μ l o comapIffValuation valuationLePow z0 a0 argumentInProof_466 hb => by
   let 𝔪 := idealOfVars (Fin e) ℂ
   let I : Ideal (valuationSubringInProof e) := .span (Set.range fun j => X j ^ μ)
   have hPowEqIdeal_2 : ∀ j, X j ^ μ ∈ I := fun j => Ideal.subset_span ⟨j, rfl⟩
@@ -102,7 +102,7 @@ theorem idealOfVarsIdeal : MatrixConditionSubringCondition_4 := fun he e Ω a m 
     fMembership_40 (h.1.continuousOn.continuousAt (o.mem_nhds z0))).trans (idealOfVarsBound k)
   have v0 : ∀ f ∈ 𝔪 • submoduleInProof_152 valuationLePow a, f 0 = 0 := fun f h => (IsBigO.eq_zero_imp (rangeLeStar 1 (by rwa [pow_one]))).self_of_nhds (by simp)
   have g1 : ∀ a, 1 ∈ submoduleInProof_152 valuationLePow a := fun a => (funext fun z => map_one (eval z) : (eval · (1 : valuationSubringInProof e)) = 1) ▸ submoduleCompletionEval (a := a) valuationLePow 1
-  choose s hs r hr E using fun i => Submodule.mem_sup.1 (it (ν + 1) (existsCastSubmatrix i))
+  choose s hs r hr E using fun i => Submodule.mem_sup.1 (it (ν + 1) (argumentInProof_466 i))
   choose p hp using hs
   replace E : ∀ i, ∀ z ∈ Ω, l i z = eval z (p i) + r i z := fun i z u => by rw [← E i, ← hp i z u]; rfl
   obtain ⟨u, u1, primrecGtUnpair⟩ := Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup (I := 𝔪) (N := Ideal.span (Set.range p))

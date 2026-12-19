@@ -121,7 +121,7 @@ def ShiftConditionValuationIdentity : Prop := NumberFieldFinrankCondition_130 fa
   ∀ a N d, NumberFieldFinrankCondition_94 a N d (valuationIdentity_5 a N d) (shift a N d)
 end Field
 
-section ShiftParameterBounds
+section Auxiliary
 def SizeDepthCondition : Prop := ∀ a N d : ℕ, 1 ≤ a → 2 ≤ N → 1 ≤ d → blockSizeMax a N d ≤ (15 * a * N * d) ^ 36 ∧
   48 * d + 56 ≤ IntegerCriterionBudgetOfCoprimeBudget.traceEqMul (blockSizeMax a N d) ∧ 2 * IntegerCriterionBudgetOfCoprimeBudget.traceEqMul (blockSizeMax a N d) + 2 ≤ (15 * a * N * d) ^ 288
 def MaxSubmoduleValuationIdentity : Prop := ∀ b R : ℕ, 52 ≤ b → (2 * b) ^ (7 * b) ≤ R → constantFamilyComparisonConstant_5 b 2 R ≤ R ^ (602 * b ^ 2)
@@ -130,7 +130,7 @@ def ValuationIdentityShiftCondition : Prop := ∀ a N d : ℕ, 1 ≤ a → 2 ≤
 def ValuationIdentityShiftCondition_3 : Prop := ∀ a N d : ℕ, 1 ≤ a → 2 ≤ N → 1 ≤ d →
   valuationIdentity_5 a N d ≤ (15 * a * N * d) ^ (10 ^ 13 * d ^ 3) ∧ shift a N d ≤ (15 * a * N * d) ^ (10 ^ 38 * d ^ 3)
 def ArithmeticCondition_639 : Prop := SizeDepthCondition → MaxSubmoduleValuationIdentity → MaxSubmoduleValuationIdentity_2 → ValuationIdentityShiftCondition → ValuationIdentityShiftCondition_3
-end ShiftParameterBounds
+end Auxiliary
 
 def ValuationIdentityShiftCondition_2 : Prop :=
   (∀ a N d, NumberFieldFinrankCondition_94 a N d (valuationIdentity_5 a N d) (shift a N d)) → ValuationIdentityShiftCondition_3 → ArithmeticCondition_176

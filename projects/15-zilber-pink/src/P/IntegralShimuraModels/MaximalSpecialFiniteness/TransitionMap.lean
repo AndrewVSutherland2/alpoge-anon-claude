@@ -80,7 +80,7 @@ theorem residueIffSub {ψ : PrimrecConstCondition D₁.n D.n ℤ} (h2 : ∀ x �
   exact (injectiveMatrix_8 iq (add_right_cancel q)).subst (motive := (· ∈ D₁.X)) u'
 theorem finrankBound {δ : FlipCondition D.n ℚ} (t : PrimrecPrimrecRelCondition v c 𝔱 δ) : ∃ δ₁ : FlipCondition D₁.n ℚ, PrimrecPrimrecRelCondition v D₁.y₀ differentiableAtInProof_34 δ₁ ∧ δ * isAlgebraicIff φ = isAlgebraicIff φ * δ₁ := by
   obtain ⟨ψ, h1, h2⟩ := maxLeRange l
-  obtain ⟨⟨j, j0Impl, hm, β, hb, i1Impl, i2Impl, totalDegreeIffEval⟩, f, ⟨k, A, e⟩, ty⟩ := t
+  obtain ⟨⟨j, j0Impl, hm, β, hb, i1Impl, i2Impl, argumentInProof_518⟩, f, ⟨k, A, e⟩, ty⟩ := t
   obtain ⟨a1, a2⟩ := residueIffSub l h2 hm f
   obtain ⟨b1Impl, b2Impl⟩ := residueIffSub l h2 hb fun a u => (congrArg (β *ᵥ ·) (f a u)).symm.trans (by rw [mulVec_mulVec, i1Impl, one_mulVec])
   have q1Impl : isAlgebraicIff ψ * isAlgebraicIff φ = 1 := by rw [← mulIdentity_7, h1]; exact Matrix.map_one _ Int.cast_zero Int.cast_one
@@ -88,7 +88,7 @@ theorem finrankBound {δ : FlipCondition D.n ℚ} (t : PrimrecPrimrecRelConditio
     fun X h => let ⟨A, e⟩ := denIffCastRingHom.1 h; denIffCastRingHom.2 ⟨ψ * A * φ, by rw [mulIdentity_7, mulIdentity_7, e, Matrix.mul_smul, Matrix.smul_mul]⟩
   refine ⟨_, ⟨⟨j, j0Impl, a2, _, b2Impl, by rw [Matrix.mul_assoc, ← a1, Matrix.mul_assoc, ← Matrix.mul_assoc β, i1Impl, Matrix.one_mul, q1Impl],
     by rw [Matrix.mul_assoc, ← b1Impl, Matrix.mul_assoc, ← Matrix.mul_assoc δ, i2Impl, Matrix.one_mul, q1Impl],
-    fun i k => ⟨sc δ (fun i k => (totalDegreeIffEval i k).1) i k, sc β (fun i k => (totalDegreeIffEval k i).2) k i⟩⟩, fun a u => by
+    fun i k => ⟨sc δ (fun i k => (argumentInProof_518 i k).1) i k, sc β (fun i k => (argumentInProof_518 k i).2) k i⟩⟩, fun a u => by
       rw [← mulVec_mulVec, ← mulVec_mulVec, f (isAlgebraicIff φ *ᵥ a) (l.tor.le ⟨a, u, rfl⟩).2, mulVec_mulVec, q1Impl, one_mulVec],
     ⟨k, ψ * A * φ, ?_⟩, fun x r s x0 w w' => ty (matrixInProof_49 φ *ᵥ x) r s (mt (injectiveOfReal l) x0) ?_ ?_⟩, a1⟩
   · show _ = _ • isAlgebraicIff _

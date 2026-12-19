@@ -27,7 +27,7 @@ theorem ringHomBound_2 {E Ω : Type} [CommRing E] [Algebra k E] [CommRing Ω] [A
     ring) (fun a m => by rw [e, l a m, map_zero, sub_zero]; exact q _ (Submodule.mem_sup_left m)) x
   rwa [e, show ε (i x) = 0 from m, map_zero, sub_zero] at this
 theorem subtypeIdentity_2 {Ω ι : Type} [CommRing Ω] [Algebra k Ω] [Finite ι] (p : ℕ) [ExpChar k p] (C : Subalgebra k Ω) [IsNoetherianRing C] (u : ι → Ω)
-    (ε : Ω →ₐ[k] k) (int : ∀ i, IsIntegral C (u i)) (idealMembership : ∀ i, ∃ e ∈ C, ε e ≠ 0 ∧ e * u i ^ p ∈ C)
+    (ε : Ω →ₐ[k] k) (int : ∀ i, IsIntegral C (u i)) (argumentInProof_477 : ∀ i, ∃ e ∈ C, ε e ≠ 0 ∧ e * u i ^ p ∈ C)
     (existsMvPolynomialTotalDegree : ∀ (E : Subalgebra k Ω) (μ : Ω →ₗ[k] k), C ≤ E → (∀ i, u i ∈ E) → (∀ f ∈ E, ∀ g ∈ E, μ (f * g) = ε f * μ g + ε g * μ f) →
       (∀ c ∈ C, μ c = 0) → ∀ i, μ (u i) = 0) (i : ι) : ∃ e ∈ C, ε e ≠ 0 ∧ e * u i ∈ C := by
   let E := Algebra.adjoin C (Set.range u)
@@ -53,7 +53,7 @@ theorem subtypeIdentity_2 {Ω ι : Type} [CommRing Ω] [Algebra k Ω] [Finite ι
     induction m using Algebra.adjoin_induction with
     | mem _ q =>
       obtain ⟨i, rfl⟩ := q
-      obtain ⟨e, x, y, z⟩ := idealMembership i
+      obtain ⟨e, x, y, z⟩ := argumentInProof_477 i
       refine ⟨p, (J.unit_mul_mem_iff_mem (y.isUnit.map (algebraMap k E))).1 (Set.mem_of_eq_of_mem (Subtype.ext ?_)
         (sub_mem (s ⟨_, z⟩) (J.mul_mem_right (⟨_, valuationIdentity_15 i⟩ ^ p) (s ⟨e, x⟩))))⟩
       change algebraMap k Ω (ε e) * (u i - algebraMap k Ω (ε (u i))) ^ p =

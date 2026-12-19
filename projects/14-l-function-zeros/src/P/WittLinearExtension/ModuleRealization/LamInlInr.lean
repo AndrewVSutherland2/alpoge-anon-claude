@@ -50,10 +50,10 @@ private theorem submoduleSize_5 {I : Finset MixedAlphabetIndex} {x x' : W.M.F} (
 end PrimeNeZeroCondition_18
 
 theorem lamInlInr : PrimeNeZeroCondition_18 := by
-  intro p _ _ W _ D S U lam m _ _ ok ι Ω κ X φ hφ hζ i y n hy up totalDegreeIffEval
+  intro p _ _ W _ D S U lam m _ _ ok ι Ω κ X φ hφ hζ i y n hy up argumentInProof_518
   refine hy W.M φ hφ n fun N hN => ?_
   rw [hζ N hN.inlInr_11]
   obtain ⟨d, on⟩ := S.existsElimInrLam ok hN
-  exact fun t => PrimeNeZeroCondition_18.submoduleSize_5 n.isOpposite up totalDegreeIffEval (on.existsMvPolynomialAeval disjointElimBind t)
+  exact fun t => PrimeNeZeroCondition_18.submoduleSize_5 n.isOpposite up argumentInProof_518 (on.existsMvPolynomialAeval disjointElimBind t)
 
 end ArtinLSeries.WittLinearExtension.ModuleRealization.IsAlgClosedCharZeroCondition

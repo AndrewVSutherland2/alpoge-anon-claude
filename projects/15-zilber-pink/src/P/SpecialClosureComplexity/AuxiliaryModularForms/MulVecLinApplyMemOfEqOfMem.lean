@@ -68,10 +68,10 @@ theorem cellLeExp (ty : AevalIdentitySubmoduleSubmodule) (commuteRefl : Valuatio
     have q : G *ᵥ G⁻¹ *ᵥ a = a := by rw [mulVec_mulVec, (mulEqLie elimMono).1, one_mulVec]
     exact ⟨G⁻¹ *ᵥ a, Submodule.mem_comap.2 (Set.mem_of_eq_of_mem q u), integrableGt ((ce _).trans (((congrArg _ q).trans r).trans (ce b).symm))⟩
 set_option maxHeartbeats 800000 in
-theorem lieSubMembership_2 (dimInProof_2 : F.LieValuationPrimesCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (primeInProof : YUCondition) (t1 : CoreConditionSpanInsertCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (commuteRefl : ValuationConditionLieCondition) (X : SpecialClosureComplexity.Ext S) (ty : AevalIdentitySubmoduleSubmodule) (logLeNatAbs : EncArrCondition)
-    (mulMemToSubmodule : PrimeIntermediateFieldCondition) (residueEqZero : PrimeIntermediateFieldCondition_3 S) (ikImpl : (S.C D).subalgebraInProof k y) (ex : PushLamCondition D U y) (aevalEqZero : IntermediateFieldBaseSubmoduleSum D y U) (l : ℕ) [Fact l.Prime] :
+theorem lieSubMembership_2 (dimInProof_2 : F.LieValuationPrimesCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (primeInProof : YUCondition) (t1 : CoreConditionSpanInsertCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (commuteRefl : ValuationConditionLieCondition) (X : SpecialClosureComplexity.Ext S) (ty : AevalIdentitySubmoduleSubmodule) (argumentInProof_481 : EncArrCondition)
+    (mulMemToSubmodule : PrimeIntermediateFieldCondition) (argumentInProof_503 : PrimeIntermediateFieldCondition_3 S) (ikImpl : (S.C D).subalgebraInProof k y) (ex : PushLamCondition D U y) (argumentInProof_447 : IntermediateFieldBaseSubmoduleSum D y U) (l : ℕ) [Fact l.Prime] :
     ∀ x ∈ U, subIffIdeal ℚ_[l] x ∈ lieSub l (S.C D) k y := by
-  obtain ⟨D₁, φ, varLocalHeight, coeffIffRange, H⟩ := bMemV (l := l) on primeInProof univPiFinset mulMemToSubmodule residueEqZero X logLeNatAbs ex aevalEqZero ikImpl
+  obtain ⟨D₁, φ, varLocalHeight, coeffIffRange, H⟩ := bMemV (l := l) on primeInProof univPiFinset mulMemToSubmodule argumentInProof_503 X argumentInProof_481 ex argumentInProof_447 ikImpl
   obtain ⟨σ₀⟩ := ContinuousMapMemZmultiplesOfPrimeTheory.exists_iso l
   obtain ⟨𝔏, hPullToRingHom⟩ := pull σ₀.toRingHom (prodEqZero l k y (S.C D))
   obtain ⟨κ, hκ⟩ : ∃ κ : ℚ_[l] →+* ℂ, ∀ a : MatrixMvPolynomialCondition D.n ℚ_[l], σ₀.toRingHom ∘ κ ∘ a = ackBound_6 l ∘ a :=
@@ -136,14 +136,14 @@ theorem lieSubMembership_2 (dimInProof_2 : F.LieValuationPrimesCondition) (on : 
   rw [h.ad_apply_eq_ad_proj_apply s (s.sub a u) w, ← q, mulVecLin_apply, ← h.ad_apply_eq_ad_proj_apply s (n a' p.2) w]
   exact lb a' p.1 b v
 theorem finrankLePow (addBound_3 : F.LieSubmoduleCondition) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (primeInProof : YUCondition) (t1 : CoreConditionSpanInsertCondition) (tendstoGtAtTop_2 : ExpSymSubgroupCondition) (univPiFinset : ArithmeticActionSpanBoundCondition) (commuteRefl : ValuationConditionLieCondition) (S : EvenAevalIdentityValuationData) :
-    ExtFullConditionCondition S := fun X ty logLeNatAbs mulMemToSubmodule residueEqZero D y k U ikImpl ex l _ => by
+    ExtFullConditionCondition S := fun X ty argumentInProof_481 mulMemToSubmodule argumentInProof_503 D y k U ikImpl ex l _ => by
   induction U using WellFoundedLT.induction with | _ U ih =>
   intro x u
   by_cases z : U = ⊥
   · rw [(Submodule.mem_bot ℚ).1 (z.le u)]
     exact Set.mem_of_eq_of_mem (funext fun _ => Rat.cast_zero) (lieSub l (S.C D) k y).zero_mem
-  obtain ⟨V, V', aevalEqZero, t, -, e, lt⟩ := split addBound_3 dimInProof_3 dimInProof_2 ex.1 ex.2.1 z
+  obtain ⟨V, V', argumentInProof_447, t, -, e, lt⟩ := split addBound_3 dimInProof_3 dimInProof_2 ex.1 ex.2.1 z
   obtain ⟨a, p, b, q, rfl⟩ := Submodule.mem_sup.1 (e.le u)
-  exact Set.mem_of_eq_of_mem (funext fun _ => Rat.cast_add _ _) ((lieSub l (S.C D) k y).add_mem (lieSubMembership_2 dimInProof_2 on primeInProof t1 tendstoGtAtTop_2 univPiFinset commuteRefl X ty logLeNatAbs mulMemToSubmodule residueEqZero ikImpl
-    (evalLeRange ex aevalEqZero.1.1 (le_sup_left.trans e.ge)) aevalEqZero l a p) (ih V' lt (evalLeRange ex t lt.le) b q))
+  exact Set.mem_of_eq_of_mem (funext fun _ => Rat.cast_add _ _) ((lieSub l (S.C D) k y).add_mem (lieSubMembership_2 dimInProof_2 on primeInProof t1 tendstoGtAtTop_2 univPiFinset commuteRefl X ty argumentInProof_481 mulMemToSubmodule argumentInProof_503 ikImpl
+    (evalLeRange ex argumentInProof_447.1.1 (le_sup_left.trans e.ge)) argumentInProof_447 l a p) (ih V' lt (evalLeRange ex t lt.le) b q))
 end PureShimura.E7

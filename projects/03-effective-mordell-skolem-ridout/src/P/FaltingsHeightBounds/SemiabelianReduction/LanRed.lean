@@ -91,7 +91,7 @@ theorem specMapEqC (sIdentity_11 : EtaleCoordinates_2) {Ω : Type} [Field Ω] [A
   rwa [specMapIdentity_5, Category.id_comp] at h2
 
 open MonObj in
-theorem hrangeAlgHom (mvPolynomialLeFinrank : PrimeCharPCondition_135) (traceEqSum : ValuationSubringInjectiveCondition_2) (sIdentity_11 : EtaleCoordinates_2) (lan : LangImpl)
+theorem hrangeAlgHom (argumentInProof_491 : PrimeCharPCondition_135) (traceEqSum : ValuationSubringInjectiveCondition_2) (sIdentity_11 : EtaleCoordinates_2) (lan : LangImpl)
     (red : NumberFieldFinrankCondition) {p : ℕ} [Fact p.Prime] [CharP k p] (B : AbelianVariety k) {R : Type}
     [CommRing R] [Algebra k R] (j : spec k R ⟶ B.toOver) (f : R →ₐ[k] ValuationSubringIdealCondition_2 k)
     (hj : IsImmersion j.left) (hjpImpl : j ^ p = 1) (hf : FiniteTypeRangeCondition f) : False := by
@@ -108,7 +108,7 @@ theorem hrangeAlgHom (mvPolynomialLeFinrank : PrimeCharPCondition_135) (traceEqS
   have hSubmoduleMatrixEqFam : ∀ ψ : ValuationSubringIdealCondition_2 k →ₐ[k] ValuationSubringIdealCondition_2 k, (∀ x ∈ s, ψ x = x) → specMapImpl ψ ≫ P = P :=
     fun ψ hψ => by rw [lmulCharpoly_5, ← Category.assoc, specMapIdentity_2, hfix ψ hψ]
   have hPp : P ^ p = 1 := by rw [lmulCharpoly_5, ← MonObj.comp_pow, hjpImpl, MonObj.comp_one]
-  obtain ⟨r, hr⟩ := mvPolynomialLeFinrank k p s hs
+  obtain ⟨r, hr⟩ := argumentInProof_491 k p s hs
   obtain ⟨m, a, O, φ, hm, ha, hφ⟩ := traceEqSum k s (r + 1) hs
   obtain ⟨Q, hQ⟩ := lan k (ValuationSubringIdealCondition_2 k) B m P hm
   have hCoeffIdentity_45 : ∀ c : spec k (ValuationSubringIdealCondition_2 k) ⟶ B.toOver, valuationBound_3 k _ m ≫ c = c →
@@ -223,10 +223,10 @@ theorem hrangeAlgHom (mvPolynomialLeFinrank : PrimeCharPCondition_135) (traceEqS
 end PrimeCharPCondition_185
 
 theorem lanRed : PTorsionFiniteCharP := by
-  intro mvPolynomialLeFinrank traceEqSum toOverInProof_4 sIdentity_11 lan red k _ _ p _ _ B
+  intro argumentInProof_491 traceEqSum toOverInProof_4 sIdentity_11 lan red k _ _ p _ _ B
   rcases toOverInProof_4 k (.mk B.toOver) p ⟨inferInstance, inferInstance⟩ with
     h | ⟨R, _, _, j, f, hj, hjpImpl, hf⟩
   · exact h
-  · exact (PrimeCharPCondition_185.hrangeAlgHom mvPolynomialLeFinrank traceEqSum sIdentity_11 lan red B j f hj hjpImpl hf).elim
+  · exact (PrimeCharPCondition_185.hrangeAlgHom argumentInProof_491 traceEqSum sIdentity_11 lan red B j f hj hjpImpl hf).elim
 
 end Arithmetic.AbelianHeights.Semiabelian

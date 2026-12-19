@@ -104,18 +104,18 @@ theorem equivFinIff {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (eq
   rw [pow_add, ← nsmul_eq_mul, ← Matrix.smul_apply, k]
   simp only [mul_apply]
   exact Finset.dvd_sum fun s _ => (Finset.dvd_sum fun t _ => (zModEqOne hκ.1 t s).mul_left _).mul_right _
-theorem equivFinMaxGt {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (ta : MBImpl.ForAllDataIsLocalRingCondition) (h2 : MBImpl.SubgroupSubsemiringDepCondition) (injSubringIdentity : SubringIsDomainCondition) (adjoinIffDetMatrix : PureShimuraBounds.M.ElimMvPolynomialCondition ℱ S) (logLeNatAbs : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) : PureShimuraBounds.M.CoprimeSubalgebraConditionCondition_2 (PureShimuraBounds.casesZero ℱ) S := fun D C M T o m R z₀ => by
+theorem equivFinMaxGt {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} (equivFinInProof : PureShimuraBounds.submoduleCompletion ℱ) (ta : MBImpl.ForAllDataIsLocalRingCondition) (h2 : MBImpl.SubgroupSubsemiringDepCondition) (injSubringIdentity : SubringIsDomainCondition) (adjoinIffDetMatrix : PureShimuraBounds.M.ElimMvPolynomialCondition ℱ S) (argumentInProof_481 : PureShimuraBounds.M.SubmoduleCompletionCoprimeCondition ℱ S) : PureShimuraBounds.M.CoprimeSubalgebraConditionCondition_2 (PureShimuraBounds.casesZero ℱ) S := fun D C M T o m R z₀ => by
   obtain ⟨M0, M3Impl, is, _, _⟩ := z₀.toLexIdentity
   have := equivFinInProof.subMemSubmodule z₀.sd.1
-  refine PureShimuraBounds.M.impOnePos (PureShimuraBounds.M.maxGt_3 (adjoinIffDetMatrix D C M T o m R z₀).2 (logLeNatAbs D C M T o m R z₀).2.1) fun p V _ _ ⟨colIdentity, logLeNatAbs⟩ lt integrableGt d cd al η h η' hη => ?_
+  refine PureShimuraBounds.M.impOnePos (PureShimuraBounds.M.maxGt_3 (adjoinIffDetMatrix D C M T o m R z₀).2 (argumentInProof_481 D C M T o m R z₀).2.1) fun p V _ _ ⟨colIdentity, argumentInProof_481⟩ lt integrableGt d cd al η h η' hη => ?_
   obtain ⟨G, pt, -⟩ := colIdentity lt
   obtain ⟨k, hk⟩ : ∃ k, DenEqvCondition D D (d ^ k) (o.mat η') := by
     obtain ⟨Δ, hΔ⟩ := grImpl o (fun α => ∃ k, DenEqvCondition D D (d ^ k) α) ⟨0, mulOneMatrix (pow_pos h.1 0)⟩
       (fun _ _ ⟨a, u⟩ ⟨b, w⟩ => ⟨a + b, pow_add d a b ▸ mulApplyOfRealAdd u w⟩) fun _ => .imp fun _ => addIff
     exact (hΔ _).1 (Subgroup.zpowers_le.2 ((hΔ η).2 ⟨1, (pow_one d).symm ▸ h⟩) hη)
   have matrixInProof_23 := cd.pow_left k
-  obtain ⟨A₀, -, l₀, -, tgtInProof_2⟩ := logLeNatAbs lt 1 0 (Nat.coprime_one_left p)
-  obtain ⟨A, iA, l, ixImpl, -⟩ := logLeNatAbs lt _ 0 (matrixInProof_23.pow_left 2)
+  obtain ⟨A₀, -, l₀, -, tgtInProof_2⟩ := argumentInProof_481 lt 1 0 (Nat.coprime_one_left p)
+  obtain ⟨A, iA, l, ixImpl, -⟩ := argumentInProof_481 lt _ 0 (matrixInProof_23.pow_left 2)
   have etaleLam := al.elim (fun a => ta T m V p G A l (ixImpl rfl (powMembership_2 (powMembership_2 a k) 2))) fun a => a _ A (matrixInProof_23.pow_left 2) iA
   have c₁ : ∀ a ∈ A, η' * a * η'⁻¹ ∈ m.Γ := fun a u => l₀.2.1 (tgtInProof_2 _ η' A matrixInProof_23 hk (by rwa [mul_one]) u)
   have c₂ : ∀ a ∈ A, η'⁻¹ * a * η' ∈ m.Γ := fun a u => by
@@ -160,7 +160,7 @@ theorem elimEquivFin_2 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} 
   choose W _ _ _ natDegreeEqQ using fun U : {U | ValuationPrimesFinrankCondition (o.pr x) 𝔱 U} => natDegreeEqQ U U.2 x rfl xs.up I
   refine PureShimuraBounds.M.impValuationSubring (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.maxGtLeISup natDegreeEqQ) (PureShimuraBounds.M.maxGt den (matInProof_6 equivFinInProof colIdentityIntegrableGt al z₀.up hr le_rfl))) (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.maxGt (PureShimuraBounds.M.impPrime (adjoinIffDetMatrix _ _ _ _ o m _ z₀).2)
     (PureShimuraBounds.M.impPrime (iffNeZero _ _ _ _ o m _ z₀).2.1)) (PureShimuraBounds.M.maxGt (valuationEqMinpoly D _ 𝔱 _ T o m _ elimInProof_5.up z₀) (PureShimuraBounds.M.impPrimeGt_2 xs.mvPolynomialEqAeval))))
-    fun p v hp ⟨⟨natDegreeEqQ, den, K⟩, ⟨⟨G, colIdentity, op, _, op'⟩, logLeNatAbs⟩, etaleLam, pxImpl⟩ => ?_
+    fun p v hp ⟨⟨natDegreeEqQ, den, K⟩, ⟨⟨G, colIdentity, op, _, op'⟩, argumentInProof_481⟩, etaleLam, pxImpl⟩ => ?_
   obtain ⟨Δ, -, g, -⟩ := (iffNeZero _ _ _ _ o m _ z₀).1 r (3 * n) ⊤
   have K₀ := K Δ fun η k => ((g η).1 k).1
   replace den := den Δ x g rfl pxImpl
@@ -191,10 +191,10 @@ theorem elimEquivFin_2 {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData} 
       obtain ⟨_, _, _, _, valuationLtOne⟩ := G.2
       exact (valuationLtOne.adjoinMembership_2.mem_or_mem (den (⟨f, _⟩ * ⟨f', _⟩) t)).elim (fun s => u.not_lt (n f b z P s)) fun s => u'.not_lt (n f' b' z' P' s)
     exact ⟨_, top η s, mulIdentity_96 d' (k η s t) (k' η s t')⟩
-  · obtain ⟨A, i, l, -⟩ := logLeNatAbs 1 0 (Nat.coprime_one_left p)
+  · obtain ⟨A, i, l, -⟩ := argumentInProof_481 1 0 (Nat.coprime_one_left p)
     have w : ∀ O, IndexMatrixCondition_2 v o m m.Γ O → IndexMatrixCondition_2 v o m A O := fun O h x P a => (h x P a).imp fun _ => .imp fun _ => .imp_left (cardLePow_5 l.2.1)
     exact (two U rk A l (etaleLam 1 0 A (Nat.coprime_one_left p) i) _ _ (w _ (op k h d)) (w _ (op k h' d')) a a').imp fun _ t => ⟨t.1, mulIdentity_96 d' t.2.1 t.2.2⟩
-  obtain ⟨A, s, l, -⟩ := logLeNatAbs M 0 cp
+  obtain ⟨A, s, l, -⟩ := argumentInProof_481 M 0 cp
   have E := etaleLam M 0 A cp s
   have op := (op' M 0 A cp s E).2.2 i
   obtain rfl | rk := u
@@ -255,13 +255,13 @@ theorem dynamicalSetting {ℱ : ℕ → ℕ} {S : EvenAevalIdentityValuationData
     exact div_mem (r' _) (totalDegreeEqAeval r' _)
   obtain ⟨Δ', le, 𝒦, 𝒥, g, l⟩ := gp δ Δ grImpl fun j => ⟨matrixMapApply (dvd_mul_right M d) (h' j),
     div T m m v.V p _ _ _ x (cr j) ⟨pt, (f.fix.2 j).1.symm ▸ pt⟩⟩
-  have totalDegreeIffEval := den T m m v.V p κ κ r₀ r₀ G G R R cp x s δ Φ φ Δ' 𝒦 𝒥 f r' (fun η a => by
+  have argumentInProof_518 := den T m m v.V p κ κ r₀ r₀ G G R R cp x s δ Φ φ Δ' 𝒦 𝒥 f r' (fun η a => by
     obtain ⟨j, k⟩ := ((grImpl η).1 (le a)).1
     refine mvPolynomialIff (fun _ α c k ⟨_, i⟩ => ?_) _ (coprimeInProof hp (al j)) (.inl (al j)) η k η (Subgroup.mem_zpowers η)
     obtain ⟨x', e⟩ : matrixInProof_3.algebraicIndependentEqZero α c ∈ Set.range o.pr := o.im.1.ge (k.2.1.2 c i.1)
     exact e ▸ (colIdentity x').2 (existsValuationSubringAlgebraMap cp x')) g ixImpl fun j => ⟨(l j).1, powDvdIdeal T m v.V p G _ (l j).1 (l j).2⟩
   obtain ⟨t, rfl⟩ := (o.im.2 x y).1 (pxImpl.trans pyImpl.symm)
-  refine fun a va => totalDegreeIffEval a fun η k u u1 => ?_
+  refine fun a va => argumentInProof_518 a fun η k u u1 => ?_
   have := va η (le k) (u * t⁻¹) (by simp [u1, valuationEqOne_20 pt pt'])
   rwa [T.mvPolynomialNeAeval, mul_smul, inv_smul_smul] at this
 end PureShimura.NumberFieldValuationCondition_2.CommuteFourTheory

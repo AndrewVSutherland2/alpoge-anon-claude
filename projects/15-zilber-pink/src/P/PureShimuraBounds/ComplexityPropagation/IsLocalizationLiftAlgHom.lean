@@ -24,7 +24,7 @@ theorem mapMatrixIdentity_7 {S : Type} [CommRing S] (φ : R →+* S) (g : Matrix
 theorem centerInvariant [IsDomain R] (e₀ e₁ : R →+* k) (hu : ∀ r, e₀ r ≠ 0 → e₁ r ≠ 0 → IsUnit r) (A : (ι → R) → Matrix ι ι R)
     (A₀ : (ι → k) → Matrix ι ι k) (h₀ : ∀ x, (A x).map e₀ = A₀ (e₀ ∘ x)) (h₁ : ∀ x, (A x).map e₁ = A₀ (e₁ ∘ x)) (ν : ι → ℚ)
     (up : ∀ x, (∀ i, ν i < 0 → x i = 0) → ∀ a b, a ≠ b → ν a ≤ ν b → A x a b = 0)
-    (totalDegreeIffEval : ∀ x, (∀ i, 0 < ν i → x i = 0) → ∀ a b, a ≠ b → ν b ≤ ν a → A x a b = 0)
+    (argumentInProof_518 : ∀ x, (∀ i, 0 < ν i → x i = 0) → ∀ a b, a ≠ b → ν b ≤ ν a → A x a b = 0)
     {η : Matrix ι ι R} (u : IsUnit η) (hm : ∀ x, η * A x = A (η *ᵥ x) * η) (z0 : η.map e₀ = 1)
     (hg : ∀ a b, ν a ≠ ν b → e₁ (η a b) = 0) (i : ι) (hi : ν i = 0) (b : ι) :
     A₀ (η.map e₁ *ᵥ Pi.single i 1) b b = A₀ (Pi.single i 1) b b := by
@@ -68,7 +68,7 @@ theorem centerInvariant [IsDomain R] (e₀ e₁ : R →+* k) (hu : ∀ r, e₀ r
   set r := A (η *ᵥ x) b b with hr
   have d1 : (r • (1 : Matrix ι ι R) - A (η *ᵥ x)).det = 0 := by
     rw [linearMapIdentity_8 (-ν) fun a c p q => by
-      simp [p, totalDegreeIffEval _ (fun j s => by rw [← ne j s.ne', hx', if_pos s]) a c p (neg_le_neg_iff.1 q)]]
+      simp [p, argumentInProof_518 _ (fun j s => by rw [← ne j s.ne', hx', if_pos s]) a c p (neg_le_neg_iff.1 q)]]
     exact Finset.prod_eq_zero (Finset.mem_univ b) (by simp [hr])
   have d2 : η.det * (r • (1 : Matrix ι ι R) - A x).det = 0 := by
     rw [← det_mul, mul_sub, hm, mul_smul_comm, mul_one, ← one_mul η, ← smul_mul_assoc, one_mul η, ← sub_mul, det_mul, d1, zero_mul]

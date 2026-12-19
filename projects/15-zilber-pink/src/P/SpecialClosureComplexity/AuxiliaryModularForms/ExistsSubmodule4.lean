@@ -177,7 +177,7 @@ theorem existsSubmodule_18 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
     ∃ c ≤ PureShimuraBounds.A 9 submoduleInProof_30, PureShimuraBounds.NumberFieldFullCondition.C.cardConditionAlg_4 S n c := by
   obtain ⟨c, toAffinePoint, hc⟩ := PureShimuraBounds.ValInvImpTheory.aevalLePow (.X * 3 ^ n ^ 2 * .X ^ n * (n + 2) ^ (n + 1))
   simp only [map_add, map_mul, map_pow, map_natCast, map_ofNat, Polynomial.aeval_X] at hc
-  refine ⟨c, toAffinePoint.trans (by simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Polynomial.eval_X, Nat.cast_id]; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity), fun D Γ M w Ξ Y s 𝔇 β h x _ totalDegreeIffEval ch dl _ => ?_⟩
+  refine ⟨c, toAffinePoint.trans (by simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_natCast, Polynomial.eval_ofNat, Polynomial.eval_one, Polynomial.eval_X, Nat.cast_id]; exact by repeat' first | exact PureShimuraBounds.ValInvImpTheory.powIdentity_2 ‹_› | exact PureShimuraBounds.ValInvImpTheory.up ‹_› | exact PureShimuraBounds.ValInvImpTheory.coeffEqSupport factorialBoundIdentity (by decide) | with_reducible first | apply PureShimuraBounds.ValInvImpTheory.ad factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.evalGtIdentity factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.finrankEqSubmodule factorialBoundIdentity | apply PureShimuraBounds.ValInvImpTheory.traceEqZero factorialBoundIdentity), fun D Γ M w Ξ Y s 𝔇 β h x _ argumentInProof_518 ch dl _ => ?_⟩
   obtain ⟨lv, valueEqZero_22⟩ := ch.subMembership
   have expLeNorm := lv.2.2.1.trans lv.2.2.2
   have finrankIdentity_2 : ∀ Γ, SpecialClosureComplexity.MatrixZModCondition D Γ M → ∃ δ, recInl (submoduleInProof_9 M w Γ) x δ 𝔇 (𝔇.totalDegree - 1) := fun Γ l => by
@@ -194,7 +194,7 @@ theorem existsSubmodule_18 {submoduleInProof_30 : ℕ} (factorialBoundIdentity :
         rw [hom autInProof_2 _ l k _ (sum_mem fun i _ => Submodule.smul_mem _ _ (m i)), map_zero]
         exact mul_eq_zero_of_right _ (by simpa [difPosCastEq y.2] using congrFun e y)))
   obtain ⟨I, _, ε, -, ⟨i₀, e₀⟩, epImpl⟩ := inlEqOne (w := w) cn addBound_2 autInProof_2 ⟨lv.1, lv.2.1, expLeNorm, le_rfl⟩
-  have en := (finrankDivLeSelfLe D).trans totalDegreeIffEval
+  have en := (finrankDivLeSelfLe D).trans argumentInProof_518
   have y2 := valueEqZero_22.2.1
   refine ⟨Δ * 3 ^ D.n ^ 2 * w ^ W.existsFderivContDiff D * (W.existsFderivContDiff D + 2) ^ (W.existsFderivContDiff D + 1), le_trans ?_ (hc Y y2), fun f _ => submoduleInProof_140 hLeTransIdentity_32 argumentInProof_399 ?_
     (argumentInProof_167 M lv.1 expLeNorm) f fun _ => (autInProof_2 D M w).2.2.1.ge trivial, (⨆ k, submoduleInProof_9 M w (D.subMembership 3) k).toSubalgebra

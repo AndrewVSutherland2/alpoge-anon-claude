@@ -101,7 +101,7 @@ theorem htsImpl (fx : SiegelOptimalBounds.subgroupRingAut) (f : MumfordTateBound
   have addLePow_2 := lo 6 (by norm_num)
   have idealIdentity := go g M addLePow_2
   have A := idealIdentity.pure.1.1.mono finiteTypeEqSpec.1
-  have submoduleInProof_8 := fb.extInProof_2 g r M _ _ idealIdentity.good
+  have argumentInProof_510 := fb.extInProof_2 g r M _ _ idealIdentity.good
   obtain ⟨hR, hκ⟩ := SiegelOptimalBounds.containsSpecialLinearLeR A
   have hr := (Nat.le_add_left r g).trans finiteTypeEqSpec.2
   have intermediateFieldFrame := SiegelOptimalBounds.rBound 0 R
@@ -113,7 +113,7 @@ theorem htsImpl (fx : SiegelOptimalBounds.subgroupRingAut) (f : MumfordTateBound
     repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.abs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.of_le_65536 | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536
   obtain ⟨e, e1, cut⟩ : ∃ e ≤ SiegelOptimalBounds.E 33 R, SiegelOptimalBounds.MvPolynomialEvalCondition_5 (upperLeftSiegelDomain g r) (OptimalSubvarieties.co M) Set.univ e (fixedFieldMemIcc (subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T)) := by
     obtain ⟨_, minpolyIdentity⟩ := (fb.conjInProof_5 g r M _ _ idealIdentity.good).1
-    obtain ⟨D, ε, d1, d2⟩ := BaseSubalgebraCondition.matrixGt_7 l.extInProof_3 submoduleInProof_8 minpolyIdentity
+    obtain ⟨D, ε, d1, d2⟩ := BaseSubalgebraCondition.matrixGt_7 l.extInProof_3 argumentInProof_510 minpolyIdentity
     have n1 : D.n ≤ SiegelOptimalBounds.E 1 R := (Fintype.card_fin _).ge.trans ((Fintype.card_congr ε).trans_le cardBound_4)
     have sp : D.subMembershipSubalgebra (fixedFieldMemIcc (subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T)) := ⟨𝔥, T, h, LieSubalgebra.lieSpan_le.2 (by
       rintro _ ⟨S, rfl, rfl⟩; simp), rfl⟩
@@ -162,7 +162,7 @@ theorem htsImpl (fx : SiegelOptimalBounds.subgroupRingAut) (f : MumfordTateBound
   obtain ⟨q, v₀, s₀, lieInProof_138, q0, q1Impl, u1, v1, v2, cjImpl, -, primrecGtUnpair, wittVector, u4, hNLeT_2⟩ := ms 𝔩 _ R m (x.inlEqMvPolynomial l) s
   replace a2 := SiegelOptimalBounds.up (k := 33) a2
   obtain ⟨n, q', n1, n2Impl, toNNRealSubmodule, p, p1, p2⟩ := normLePow f fb.hB1 withReducibleInProof_6 G l cn addLePow_2 ⟨SiegelOptimalBounds.cardLeMinpoly 33 finiteTypeEqSpec.1, SiegelOptimalBounds.cardLeMinpoly 33 finiteTypeEqSpec.2⟩
-    (A.mono (SiegelOptimalBounds.rBound 33 R)) submoduleInProof_8 q0 (q1Impl.trans a2) u1 (fun i j => (v1 i j).trans (by exact_mod_cast a2))
+    (A.mono (SiegelOptimalBounds.rBound 33 R)) argumentInProof_510 q0 (q1Impl.trans a2) u1 (fun i j => (v1 i j).trans (by exact_mod_cast a2))
     (fun i j => (v2 i j).trans (by exact_mod_cast a2)) cjImpl (primrecGtUnpair x) (smImpl wittVector a2) (smImpl u4 a2) (smImpl hNLeT_2 a2) x (hx γ i m)
   rw [SiegelOptimalBounds.addIdentity_3] at n1 toNNRealSubmodule p1
   choose p' oneMemPow powBoundInProof using fun j => y.ge (x.submoduleSubmoduleIff.2 (p1 j).1)
@@ -174,8 +174,8 @@ theorem htsImpl (fx : SiegelOptimalBounds.subgroupRingAut) (f : MumfordTateBound
     (algebraMapIffMul.1.1.mono powBoundInProof_3) (algebraMapIffMul.2.mono powBoundInProof_3) ?_) (SiegelOptimalBounds.polynomialIdentity_2 (k := 179) hR (by
       have := SiegelOptimalBounds.up (k := 179) n1; have := SiegelOptimalBounds.up (k := 179) cardBound_4; have := SiegelOptimalBounds.up (k := 179) e1; have := SiegelOptimalBounds.up (k := 179) (SiegelOptimalBounds.addIdentity_3 9 146 R).le; have := SiegelOptimalBounds.up (k := 179) (SiegelOptimalBounds.addIdentity_3 17 146 R).le; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.abs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.of_le_65536 | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536))
   · rintro _ ⟨δ, hδ, T', h', rfl⟩
-    obtain ⟨P', r1, r2⟩ := evalIff_37 submoduleInProof_8 i hP
-    obtain ⟨t, -, ht⟩ := ((submoduleInProof_8.mem δ).1 hδ).2 T' h'.1
+    obtain ⟨P', r1, r2⟩ := evalIff_37 argumentInProof_510 i hP
+    obtain ⟨t, -, ht⟩ := ((argumentInProof_510.mem δ).1 hδ).2 T' h'.1
     rw [ht, linearIndependentGtSubmodule hP, (r2 T' h'.1 (arithmeticActionMembership G l i h'.1)).1 (p2 k (k1Impl.trans e1) P' r1 (fun j => powBoundInProof j ▸
       (r2 _ (oneMemPow j).1 (arithmeticActionMembership G l i (oneMemPow j).1)).2 (H j)) _ (x.submoduleSubmoduleIff.1 (y.le ⟨_, h', rfl⟩))), mul_zero]
   · have := (p1 j).2.arithmeticActionImpl f l.extInProof_10 l.extInProof_8 (baseVarInProof_3 l i)

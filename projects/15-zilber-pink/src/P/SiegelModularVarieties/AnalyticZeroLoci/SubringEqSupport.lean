@@ -17,7 +17,7 @@ theorem submoduleCompletionLtAckRightLe {F : ℕ → ℕ} (g : submoduleCompleti
   exact ((g1.mono.iterate _ a).trans (matrixEqTrace g1 (j := casesZero F (F R) + 1) (b.trans_le (Nat.le_mul_of_pos_left _ (by omega))) R)).trans_eq
     (congrFun (Function.iterate_mul (casesZero F) 99 _) R)
 attribute [local irreducible] A
-theorem monomialLeK (subMembership : SubringSubCondition) (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (wt : OptimalSubvarieties.ThetaGaloisOrbits.kroneckerMapTraceEnd) (f1 : ThetaFunctions.hcoordEach) (r2 : NumberFieldValuationSubringCondition_3) (ga : FiniteDimensionalFinrankCondition) (totalDegreeIffEval : MixedShimuraBounds.NumberFieldLamCondition_3) (derivationEqTop : AlgebraicNumbersIsAlgebraicCondition) (subringAddBound : IndepCondition_2)
+theorem monomialLeK (argumentInProof_508 : SubringSubCondition) (h0 : OptimalSubvarieties.ThetaGaloisOrbits.submoduleField) (wt : OptimalSubvarieties.ThetaGaloisOrbits.kroneckerMapTraceEnd) (f1 : ThetaFunctions.hcoordEach) (r2 : NumberFieldValuationSubringCondition_3) (ga : FiniteDimensionalFinrankCondition) (argumentInProof_518 : MixedShimuraBounds.NumberFieldLamCondition_3) (derivationEqTop : AlgebraicNumbersIsAlgebraicCondition) (subringAddBound : IndepCondition_2)
     (aevalEqSpan : ProofCondition) (mulEqPow_2 : SubalgebraEndCondition_2) (logHeightBound : IsAlgClosedMvPolynomialCondition) (valuationBoundImage : IdealIdentityAlgebraicNumbers) (plus : AlgebraicNumbersCondition_4) (colOfRealNeZero : SubringContainsSpecialLinear_5) (etaleEqPow : SubMembershipNotInPrimeCondition) {D : Dt} {C : D.BaseBaseIsAlgebraicYData} {c F R} (g : submoduleCompletion F)
     (polyInProof_5 : ArithmeticAbelianHeightsDualData C c F R) {y} {k : snocLast} [NumberField k] {ξ} {r : ℝ} (pxImpl : MixedShimura.SubalgebraNumberFieldCondition_2 C y k ξ) (hr : OptimalSubvarieties.ThetaGaloisOrbits.submoduleInProof_3 k (notInPrime C y) r) :
     OptimalSubvarieties.ThetaGaloisOrbits.ht ξ ≤ mvPolynomialPolynomial (casesZero F) R * (logDiscr_2 k + r + (finrank ℚ k : ℝ) ^ 2) := by
@@ -87,9 +87,9 @@ theorem monomialLeK (subMembership : SubringSubCondition) (h0 : OptimalSubvariet
     ⟨matrixInProof_151 (matrixMemMvPolynomial (bG 1) countableMvPolynomial _ ((card_finset_fin_le T').trans (le_trans (by omega) (up (Nat.zero_le 1))))) (st 1 1 (by omega) le_rfl), by
       rw [map_prod]; simp only [eval_X]; exact genNeZero t1 p0⟩) aevalEqSpan (K.P.starIdentity (bG 2) (k := 1)) (fun j => .inr (0, c₁, j)) (I' := I) rfl
     (x := totalDegreeEqAeval (C.θ 3) c₁ y) (by rw [hMapRingHomIdentity_2, Yv, e2.trans e1]; exact inlInProof) (indepInProof_15 ind (st 1 2 (by omega) (by omega)))
-  obtain ⟨x, hx, x0, rfl⟩ := (subMembership D C M _ 𝒜 c₀ L p hp p0).1 y' y1Impl ⟨T', hT', by simpa only [map_prod, eval_X] using hRLeY ()⟩
+  obtain ⟨x, hx, x0, rfl⟩ := (argumentInProof_508 D C M _ 𝒜 c₀ L p hp p0).1 y' y1Impl ⟨T', hT', by simpa only [map_prod, eval_X] using hRLeY ()⟩
   have maxInProof := (hMapRingHomIdentity_2 x).symm.trans y2
-  obtain ⟨k', _, k1Impl, k2Impl, k3⟩ := MixedShimura.R.toRingHomInProof.logDiscrBound wt f1 r2 ga K.ForAllDataInProof.detIdentity_2 etaleEqPow totalDegreeIffEval (bG 20) (addSubgroupInProof.mono (up (by omega))) hi hr hx (lamInProof_9 n₁ (fun u => one_ne_zero
+  obtain ⟨k', _, k1Impl, k2Impl, k3⟩ := MixedShimura.R.toRingHomInProof.logDiscrBound wt f1 r2 ga K.ForAllDataInProof.detIdentity_2 etaleEqPow argumentInProof_518 (bG 20) (addSubgroupInProof.mono (up (by omega))) hi hr hx (lamInProof_9 n₁ (fun u => one_ne_zero
     ((div_self n₁).symm.trans ((congrFun maxInProof c₁).symm.trans (by rw [totalDegreeEqAeval, u, div_zero])))) (congrFun maxInProof))
   obtain ⟨h, Ξ, m, l, e, B, b, hAddSubgroupPlus⟩ := hAddSubgroupPlus
   have key := valuationBoundImage s _ _ _ _ (bG 13) (countableMvPolynomial.trans (up (by omega))) (pm.mono (up (by omega)))
@@ -106,18 +106,18 @@ theorem monomialLeK (subMembership : SubringSubCondition) (h0 : OptimalSubvariet
         (Nat.cast_le.2 n1) (add_nonneg (add_nonneg (PureShimura.Z.TotalDegreeCondition.logDiscrNonneg_3 k) (MixedShimura.R.toRingHomInProof.tNonneg hr)) (sq_nonneg _))))
   push_cast
   ring
-theorem subringEqSupport (wt : OptimalSubvarieties.ThetaGaloisOrbits.kroneckerMapTraceEnd) (o : ForAllDataInProof.CramerGeneratesSolutionsGlobalData) : MixedShimuraBounds.YUConditionMatrixConditionCondition := fun totalDegreeIffEval F S g _ polyInProof_5 D R sd y k _ ξ t p w => by
+theorem subringEqSupport (wt : OptimalSubvarieties.ThetaGaloisOrbits.kroneckerMapTraceEnd) (o : ForAllDataInProof.CramerGeneratesSolutionsGlobalData) : MixedShimuraBounds.YUConditionMatrixConditionCondition := fun argumentInProof_518 F S g _ polyInProof_5 D R sd y k _ ξ t p w => by
   obtain ⟨c, h⟩ := polyInProof_5 D R sd
   have colLeSpan := K.IsComplToBilinCondition.colLeSpan K.ForAllDataInProof.wIdentity_2 K.ForAllDataInProof.detIdentity_2 K.ForAllDataInProof.algebraicIndependentAlgebraic_2 K.ForAllDataInProof.intermediateFieldInProof_11 K.ForAllDataInProof.intermediateFieldInProof_10
-  have subMembership := subringInProof.subMembership o.cn o.addBound_2 o.a2 PureShimura.Z.A.algebraicNumbersRange (subringInProof.overSpec o.hk o.pc)
+  have argumentInProof_508 := subringInProof.subMembership o.cn o.addBound_2 o.a2 PureShimura.Z.A.algebraicNumbersRange (subringInProof.overSpec o.hk o.pc)
   have sp := OptMemAlgebraicClosureIffTheory.aevalEqSpan o.p1 o.p2
   have eq := EraseLeadNatDegreeLeAuxEraseLeadTheory.subringAddBound o.p1 o.p2 o.p3Impl
   have eisensteinSeriesUpperHalfPlane := hMap_28.factorialBoundPre colLeSpan o.f1 o.a2 o.p1 o.p3Impl
-  exact (monomialLeK subMembership o.h0 wt o.g1 PureShimura.Z.A.toRingHomAlgebraMap (subringInProof.overSpec o.hk o.pc) totalDegreeIffEval (OptMemAlgebraicClosureIffTheory.ptsMatrixSupport o.auImpl) eq sp (EraseLeadNatDegreeLeAuxEraseLeadTheory.mulEqPow_2 o.p1 o.p2 o.p3Impl sp) (hMap_28.logHeightBound o.a2 o.p1 o.p2)
+  exact (monomialLeK argumentInProof_508 o.h0 wt o.g1 PureShimura.Z.A.toRingHomAlgebraMap (subringInProof.overSpec o.hk o.pc) argumentInProof_518 (OptMemAlgebraicClosureIffTheory.ptsMatrixSupport o.auImpl) eq sp (EraseLeadNatDegreeLeAuxEraseLeadTheory.mulEqPow_2 o.p1 o.p2 o.p3Impl sp) (hMap_28.logHeightBound o.a2 o.p1 o.p2)
     (MulDivRightCommIsAlgClosedTheory.conclusionInProof_5 o.h0 o.f1 o.p1 o.p3Impl o.matrixInProof_17 MaxSizeSynthInstanceTheory.subIff_4 eq sp (hMap_29.preAlgebraicNumbers o.auImpl o.a2 o.f1 o.p1)
       (LtAckRightIdLeIterateOfIdLeTheory.uniformPoints_26 o.f1 (TransLeTransEqTheory.pIdentityContainsSpecialLinear eisensteinSeriesUpperHalfPlane colLeSpan K.ForAllDataInProof.wIdentity_2 K.ForAllDataInProof.intermediateFieldInProof_11) eisensteinSeriesUpperHalfPlane) hMap_28.mulIdentityNatAbs (hMap_28.mvPolynomialEqRange o.p1 o.p3Impl))
     (valuationSubringInProof.xGtFromCols o.minpolyIdentity o.cn (idealMvPolynomial_2.intermediateFieldSingleMembership (PureShimura.Z.ForAllDataInProof.sysFullLow o.cn o.addBound_2 o.matrixInProof_30) o.cn) (subringInProof.mvPolynomialEqT o.minpolyIdentity o.ci) (DiffEqEmptyMemOfFrequentlyOfTheory.bijAnalyticAtPiIff o.t1 L.continuousContinuous L.comapIdentityConnectedComponentIn o.analyticAtEqFderivGt o.metricBall o.axImpl)
-      subMembership NormSqAddHasSumReTheory.pow NormSqAddHasSumReTheory.impInProof_4 NormSqAddHasSumReTheory.impInProof_2 (EvalMvPolynomialBijTheory.submoduleSubmoduleMove o.cn) MaxStepsAnalyticAtPiIffTheory.anaCondition) AndMaxSizeTheory.colOfRealNeZero (AndMaxSizeTheory.etaleEqPow (subringInProof.adjoinIffSubmodule o.cn o.addBound_2 PureShimura.Z.A.den PureShimura.Z.A.instValuationSubringMax))
+      argumentInProof_508 NormSqAddHasSumReTheory.pow NormSqAddHasSumReTheory.impInProof_4 NormSqAddHasSumReTheory.impInProof_2 (EvalMvPolynomialBijTheory.submoduleSubmoduleMove o.cn) MaxStepsAnalyticAtPiIffTheory.anaCondition) AndMaxSizeTheory.colOfRealNeZero (AndMaxSizeTheory.etaleEqPow (subringInProof.adjoinIffSubmodule o.cn o.addBound_2 PureShimura.Z.A.den PureShimura.Z.A.instValuationSubringMax))
     g.tosubmoduleCompletion h p w).trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (submoduleCompletionLtAckRightLe g.tosubmoduleCompletion R))
       (add_nonneg (add_nonneg (PureShimura.Z.TotalDegreeCondition.logDiscrNonneg_3 k) (MixedShimura.R.toRingHomInProof.tNonneg w)) (sq_nonneg _)))
 end PureShimuraBounds.Z

@@ -38,25 +38,25 @@ theorem unionEqNumberField (W : DistGtValuationSubringFilterDepth R a b c) (d : 
     (fun α => ⟨fun k => ⟨(α, k), rfl⟩, d.valuePos_32 α⟩) (d.hElimGt (l β)) hr G
     fun g hg α => hcongrImpl β g (hG ▸ hg) α α.2).imp fun p hp =>
       And.intro (fun g (hg : g ∈ H β) => hp.1 g (by rwa [← hG] at hg)) hp.2
-  choose pt fix isOpenMemTarget using point
+  choose pt fix argumentInProof_479 using point
   refine ⟨fun β i => ∏ P ∈ Ps β i, P, pt, fun β => ⟨finInProof_6 hw (hTendstoGtLog β), UltrafilterFilterAtTopUniformOnData.limsupENNRealIdentity (hTendstoGtLog β)⟩, hcop,
-    fun β i => ?_, fun β i => ?_, ⟨H, hH, fix⟩, isOpenMemTarget⟩
+    fun β i => ?_, fun β i => ?_, ⟨H, hH, fix⟩, argumentInProof_479⟩
   · refine Finset.squarefree_prod_of_pairwise_isCoprime (fun P hP P' hP' h => ?_)
       fun P hP => (prime β i P hP).squarefree
     exact Nat.coprime_iff_isRelPrime.1 ((Nat.coprime_primes (prime β i P hP) (prime β i P' hP')).2 h)
   · exact Nat.Coprime.prod_left fun P hP => (prime β i P hP).coprime_iff_not_dvd.2 (hoff β i P hP)
 
 theorem matrixBound_96 (W : ConeActMulActionDepthData R) {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) (x ω : W.X) (r : ℝ≥0) {p : W.B 𝔭} {e : ℝ}
-    (isOpenMemTarget : dist p (W.ν 𝔭 (r • ω)) ≤ e) : r * matrixInProof x ω - idealEqLog x * e ≤ W.limUnderAtTop 𝔭 x p := by
+    (argumentInProof_479 : dist p (W.ν 𝔭 (r • ω)) ≤ e) : r * matrixInProof x ω - idealEqLog x * e ≤ W.limUnderAtTop 𝔭 x p := by
   have h₁ := W.matrixBound_9 𝔭 x (r • ω) h
   have h₂ := W.lamLeDist h x (W.ν 𝔭 (r • ω)) p
-  have h₃ := mul_le_mul_of_nonneg_left isOpenMemTarget (dist_nonneg : 0 ≤ idealEqLog x)
+  have h₃ := mul_le_mul_of_nonneg_left argumentInProof_479 (dist_nonneg : 0 ≤ idealEqLog x)
   rw [MetricSpaceZeroMulActionCombClass.matrixIdentity_90] at h₁
   rw [dist_comm] at h₂
   linarith
 
 theorem distLeAdd_21 (W : ConeActMulActionDepthData R) {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) (ω : W.X) (r : ℝ≥0) {p : W.B 𝔭} {e : ℝ}
-    (isOpenMemTarget : dist p (W.ν 𝔭 (r • ω)) ≤ e) : dist p (W.ν 𝔭 0) ≤ r * idealEqLog ω + e := by
+    (argumentInProof_479 : dist p (W.ν 𝔭 (r • ω)) ≤ e) : dist p (W.ν 𝔭 0) ≤ r * idealEqLog ω + e := by
   have h₁ := dist_triangle p (W.ν 𝔭 (r • ω)) (W.ν 𝔭 0)
   rw [W.hDistIdentity_3 𝔭 _ h, MetricSpaceZeroMulActionCombClass.valuationIdentity_3] at h₁
   linarith
@@ -85,13 +85,13 @@ theorem tNeZMod (W : DistGtValuationSubringFilterDepth R a b c) (d : DistGtValua
   have fibre : ∀ k, ∑ β with l β = k, r * (v / r) < d.t k := fun k => by
     rw [hrw, Finset.sum_filter, hl fun k' => if k' = k then v else 0]
     simpa using hB k
-  obtain ⟨u, pt, ok, isRelPrimeBind, squarefreePull, off, fixed, isOpenMemTarget⟩ := unionEqNumberField W d hN inlInr l (div_pos hvImpl hr') hr fibre
+  obtain ⟨u, pt, ok, isRelPrimeBind, squarefreePull, off, fixed, argumentInProof_479⟩ := unionEqNumberField W d hN inlInr l (div_pos hvImpl hr') hr fibre
   set e := depthInProof_6 R.n r * √W.toConeActMulActionDepthData.z2Impl with he
   have he0 : 0 ≤ e := by
     rw [he, depthInProof_6]
     positivity
   have valuationIff_2 : ∀ β, dist (pt β) (W.ν _ ((r : ℝ≥0) • subringIdentity W d (l β))) ≤ r * e := fun β =>
-    (isOpenMemTarget β).trans_eq (by rw [he]; ring)
+    (argumentInProof_479 β).trans_eq (by rw [he]; ring)
   have count : m * v ≤ ∑ k, d.t k := by
     have := hl fun _ => v
     rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul] at this

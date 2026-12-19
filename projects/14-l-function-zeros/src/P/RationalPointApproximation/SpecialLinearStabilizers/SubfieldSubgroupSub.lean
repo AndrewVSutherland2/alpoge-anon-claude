@@ -53,7 +53,7 @@ theorem subfieldSubgroupSub (aevalIdentityEqZero_2 : ∀ a, N.up.rankMeasure {a}
     refine N.up.anti (div_le_div_of_nonneg_right ?_ hLtOfLtOfLeIdentity_4.le)
     have := Int.ceil_lt_add_one (r - 1)
     linarith
-  have cardLeMinpoly : ∀ r, (CeilSubOneCeilIntCastTheory.mvPolynomialInProof_3 G).step r ≤ (Λ • N.up).step (r - 0) := fun r => by
+  have argumentInProof_453 : ∀ r, (CeilSubOneCeilIntCastTheory.mvPolynomialInProof_3 G).step r ≤ (Λ • N.up).step (r - 0) := fun r => by
     rw [CeilSubOneCeilIntCastTheory.mvPolynomialIdentity_53, hgeImpl, L2Filtration.stepBoundInProof hValueNonneg_23, ← hPowIdentity_75, sub_zero]
     exact N.up.anti (div_le_div_of_nonneg_right (Int.le_ceil r) hLtOfLtOfLeIdentity_4.le)
   have padicIntIffAlgebraMap : ∀ r, (Λ • N.down).step r ≤ (CeilSubOneCeilIntCastTheory.natAbsInProof_2 G).step (r - 0) := fun r => by
@@ -82,7 +82,7 @@ theorem subfieldSubgroupSub (aevalIdentityEqZero_2 : ∀ a, N.up.rankMeasure {a}
     rw [hb, sub_zero]
     exact (Λ • y).anti (Int.le_ceil r)
   have hcoordEach := CeilSubOneCeilIntCastTheory.stepBoundInProof_16 existsMatrixFinrank y1Impl padicIntIffAlgebraMap ((t : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))
-  have NumberFieldLamCondition := CeilSubOneCeilIntCastTheory.stepBoundInProof_16 cardLeMinpoly y0Impl inlLeExp ((t : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))
+  have NumberFieldLamCondition := CeilSubOneCeilIntCastTheory.stepBoundInProof_16 argumentInProof_453 y0Impl inlLeExp ((t : PrimeFieldClosure p) : OnePoint (PrimeFieldClosure p))
   rw [hsmImpl, hSLeUniv] at hcoordEach NumberFieldLamCondition
   have hW : ∀ a, (ceilInProof N y ((t : PrimeFieldClosure p) ^ p ^ D : PrimeFieldClosure p)).step a =
       ((Λ : ℝ≥0) • frobeniusLimit p (onePointZMod_3 p) (onePointZMod_8 N.up y N.down) ((t : PrimeFieldClosure p) ^ p ^ D : PrimeFieldClosure p)).step (Λ * a) := by

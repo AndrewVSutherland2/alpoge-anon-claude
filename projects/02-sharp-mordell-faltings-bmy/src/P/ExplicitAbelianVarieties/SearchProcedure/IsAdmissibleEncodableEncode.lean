@@ -14,7 +14,7 @@ variable {n : ℕ} {K : intermediateFieldInProof_5} [NumberField K] {β : Module
 omit [NumberField K] in
 private theorem originLengthOfFn {g k m : ℕ} {c : SpacePtsConditionCondition g k m} {A : OverSpecGrpData K}
     (h : c.DenMinpolyCondition A) {x : AlgebraicNumbersCarrier}
-    (origin : x.1 = List.ofFn c.origin) (mvPolynomialDistinct : (∀ a ∈ x.1, a ∈ K) ∧ ∀ Q ∈ x.2, ∀ t ∈ Q,
+    (origin : x.1 = List.ofFn c.origin) (argumentInProof_488 : (∀ a ∈ x.1, a ∈ K) ∧ ∀ Q ∈ x.2, ∀ t ∈ Q,
       t.1 ∈ K)
     (formsImpl : ∀ y : Fin m → AlgebraicClosureCarrier, (∀ Q ∈ c.formsImpl, ∑ μ, Q μ * ∏ j, y (μ j) = 0) ↔
       ∀ Q ∈ x.2, (Q.map fun t => t.1 * (t.2.map ((List.ofFn y).getD · 0)).prod).sum = 0) :
@@ -22,7 +22,7 @@ private theorem originLengthOfFn {g k m : ℕ} {c : SpacePtsConditionCondition g
   obtain rfl : x.1.length = m := by rw [origin, List.length_ofFn]
   obtain ⟨ch, p, q⟩ := h
   rw [← List.ofFn_injective ((List.ofFn_get _).trans origin)] at p
-  exact ⟨mvPolynomialDistinct.1, mvPolynomialDistinct.2, ch, p, fun y => (q y).trans (and_congr_right' (formsImpl y))⟩
+  exact ⟨argumentInProof_488.1, argumentInProof_488.2, ch, p, fun y => (q y).trans (and_congr_right' (formsImpl y))⟩
 
 omit [NumberField K] in
 theorem originMapOfFn {g k m j : ℕ} {c : SpacePtsConditionCondition g k m} {o : Fin m → Fin n → ℚ} {F : Fin j →

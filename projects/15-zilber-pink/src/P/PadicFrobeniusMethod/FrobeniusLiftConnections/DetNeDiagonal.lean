@@ -74,7 +74,7 @@ theorem isHomogeneousDvdCastRingHom {R k ι : Type} [CommRing R] [Field k] [Fact
   rw [b]
   exact ⟨map_dvd (map r) d2, map_dvd (map r) d1⟩
 theorem detNeDiagonal (fin : ∀ (p : ℕ) [Fact p.Prime] (j : ℂ ≃+* ℂ_[p]) (V : ValuationSubring ℂ), (∀ x, x ∈ V ↔ ‖j x‖ ≤ 1) →
-    ∀ x : ResidueField V, ∃ e : ℕ, 0 < e ∧ x ^ p ^ e = x) : ValuationSubringIsHomogeneous_2 := fun D C p v r m c σ cp f z totalDegreeIffEval k h hk ex => by
+    ∀ x : ResidueField V, ∃ e : ℕ, 0 < e ∧ x ^ p ^ e = x) : ValuationSubringIsHomogeneous_2 := fun D C p v r m c σ cp f z argumentInProof_518 k h hk ex => by
   obtain ⟨u, ⟨hp, j, hj⟩, valuationLePow_2⟩ := cp
   obtain ⟨σ', co⟩ : ∃ σ' : v.V →+* v.V, ∀ x, (σ' x : ℂ) = σ x := ⟨(σ.toRingHom.comp v.V.subtype).codRestrict v.V fun a => by
     simpa using add_mem ((v.V.valuation_le_one_iff _).1 (f _ a.2).le) (pow_mem a.2 p), fun _ => rfl⟩
@@ -86,7 +86,7 @@ theorem detNeDiagonal (fin : ∀ (p : ℕ) [Fact p.Prime] (j : ℂ ≃+* ℂ_[p]
     induction n with
     | zero => rw [pow_zero, prod_range_one]; exact existsSubfield_4 co z 0 ex
     | succ n ih =>
-      obtain ⟨_, α, -, -, -, -, q⟩ := totalDegreeIffEval _ _ _ (hN _) ((hN _).map _) (w ih) (w (existsSubfield_4 co z (2 ^ n) ih))
+      obtain ⟨_, α, -, -, -, -, q⟩ := argumentInProof_518 _ _ _ (hN _) ((hN _).map _) (w ih) (w (existsSubfield_4 co z (2 ^ n) ih))
       rw [symDistinct]
       exact ⟨_, q⟩
   obtain ⟨n, k', h', a, b, b'⟩ := isHomogeneousDvdCastRingHom (r := residue v.V) (σ := σ') (fin p j v.V fun x => by rw [← hj, valuationLePow_2]) (fun a => by

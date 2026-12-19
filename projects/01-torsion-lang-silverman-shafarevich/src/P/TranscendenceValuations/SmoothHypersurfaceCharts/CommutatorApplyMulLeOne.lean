@@ -61,9 +61,9 @@ theorem germInProof_4 : SmoothHypersurfacesProjectiveData → Germ := by
       exact ⟨mul_mem (pow_mem matrixInProof_6 d) (IntermediateField.algebraMap_mem _ _), mul_le_one₀ (w d) (v.nonneg _) ((le _).2 (pMemIdeal _))⟩
     · rw [d0 j c, mul_zero, map_zero]
       exact ⟨zero_mem _, zero_le_one⟩
-  refine ⟨E⟮r⟯.toSubfield, fun j => s j • D' j, val, fun a => IntermediateField.algebraMap_mem E⟮r⟯ a, fun j a measureInProof_2 => ?_, fun a b y => ?_,
+  refine ⟨E⟮r⟯.toSubfield, fun j => s j • D' j, val, fun a => IntermediateField.algebraMap_mem E⟮r⟯ a, fun j a argumentInProof_487 => ?_, fun a b y => ?_,
     u, i, D, r ^ t, natDegreeBound, un, isHomogeneousIdentity, fun j a => by rw [ap, hD, hs], fun c => ?_, by rw [ev, map_pow, ← pow_mul, ← pow_mul, c2]⟩
-  · refine mvPolynomialIffMatrix sumLeMul m0 e tendstoGtAtTop r1 (fun a h => ev ▸ (val _ _).2 (un.2.2 a ((lt a).1 h))) _ (fun a => ?_) (ofRealMulVec j).1 (ofRealMulVec j).2 measureInProof_2
+  · refine mvPolynomialIffMatrix sumLeMul m0 e tendstoGtAtTop r1 (fun a h => ev ▸ (val _ _).2 (un.2.2 a ((lt a).1 h))) _ (fun a => ?_) (ofRealMulVec j).1 (ofRealMulVec j).2 argumentInProof_487
     rw [ap, hD, map_mul]
     refine ⟨mul_mem (s1 j).1 (IntermediateField.algebraMap_mem _ _), fun h => mul_le_one₀ (s1 j).2 (v.nonneg _) ((le _).2
       (o.aevalEqPolynomial k E fg (Fin n) O u i ((D j).restrictScalars ℤ) natDegreeBound un ?_ a trivial ((le a).1 h)))⟩

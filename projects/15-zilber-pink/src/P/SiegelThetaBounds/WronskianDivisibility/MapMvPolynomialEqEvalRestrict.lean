@@ -66,7 +66,7 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
   generalize bbImpl C c k = β at sz boundedDegreeRename_2 ⊢
   have isHomogeneousIdentity : ∀ i, D.subringInProof_4 3 (k * 1) (polynomialMvPolynomial C i) := fun i => (wt.2 1 _).2 ⟨.X i, isHomogeneous_X _ i, fun x _ => (eval_X (f := C.θ 3 x) i).symm⟩
   let ev : MatrixMvPolynomialCondition D.n ℝ → subalgebraInProof_6 D →+* ℂ := fun x => (Pi.evalRingHom (fun _ => ℂ) x).comp (subalgebraInProof_6 D).val.toRingHom
-  have fderivEqAdd : ∀ {κ : Type} (u : κ → Fin (C.r 3)) x, (ev x).comp (aeval (t ∘ u) : MvPolynomial κ ℂ →ₐ[ℂ] _).toRingHom =
+  have argumentInProof_470 : ∀ {κ : Type} (u : κ → Fin (C.r 3)) x, (ev x).comp (aeval (t ∘ u) : MvPolynomial κ ℂ →ₐ[ℂ] _).toRingHom =
       eval fun o => C.θ 3 x (u o) := fun u x => ringHom_ext (fun a => (congrArg (ev x) (aeval_C _ a)).trans (eval_C a).symm)
     fun o => (congrArg (ev x) (aeval_X _ o)).trans ((congrFun (tt _) x).trans (eval_X (f := fun o => C.θ 3 x (u o)) o).symm)
   have hC : ∀ {κ : Type} (u : κ → Fin (C.r 3)), ((aeval fun o => e * τ (t (u o))).toRingHom.comp MvPolynomial.C : ℂ →+* A) =
@@ -78,7 +78,7 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
       (G := fun o => polynomialMvPolynomial C (o.elim a I)) fun o => isHomogeneousIdentity _
     obtain ⟨n, Q, q0, h, w⟩ := top p0
     exact ⟨n, Q, q0, h, (mvPowerSeriesDvdDiagonal _ _ (hC (Option.elim · a I)) (hX _) h).trans (mul_eq_zero_of_right _ ((tendstoGtAtTop_2 _).2 fun x m =>
-      (DFunLike.congr_fun (fderivEqAdd (Option.elim · a I) x) Q).trans (w _ (v x m))))⟩
+      (DFunLike.congr_fun (argumentInProof_470 (Option.elim · a I) x) Q).trans (w _ (v x m))))⟩
   obtain ⟨c₂, evalEqDerivative_2⟩ := evalEqDerivative_2 K (C.r 3) fd
   have g1 := (((LtPowSelfCondition.c 3).mul (LtPowSelfCondition.idImpl.pow 3)).pow (D.n ^ 2)).mul (.c (Fintype.card (toLexInProof C c)))
   have g2 := (LtPowSelfCondition.c c₁).mul (((LtPowSelfCondition.c j).mul ((LtPowSelfCondition.c c₂).mul g1)).mul g1)
@@ -105,7 +105,7 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
     (fun f => e ^ j * τ (b _ f.1.2.1 f.2)) j _ (c₁ * (j * (c₂ * d) * d)) _ p ((sz q _ q0).imp fun _ h => ⟨h.1, h.2.1, fun a m => h.2.2 a
       (m.imp_right fun ⟨f, w⟩ => ⟨⟨_, _, _, f.1.2.1.1, f.1.2.2, rfl⟩, w⟩)⟩) p1 (p2.trans_le s0) p3Impl fun f =>
     (aevalIdentity_45 _ _ (hC id) (hX id) p3Impl _).trans (mul_eq_zero_of_right _ ((Polynomial.hom_eval₂ p _ τ.toRingHom _).symm.trans
-      ((tendstoGtAtTop_2 _).2 fun x m => (Polynomial.hom_eval₂ p _ (ev x) _).trans ((congrArg (p.eval₂ · _) (fderivEqAdd id x)).trans
+      ((tendstoGtAtTop_2 _).2 fun x m => (Polynomial.hom_eval₂ p _ (ev x) _).trans ((congrArg (p.eval₂ · _) (argumentInProof_470 id x)).trans
         ((primrecGtPair ⟨x, m⟩ _).trans (Finset.prod_eq_zero ((idealMvPowerSeries_4 _).2 ⟨_, f.1.2.1, f.2, rfl⟩) (sub_self _)))))))
   refine ⟨n, p', n0, ⟨s1.1, s1.2.1.trans num, fun i => (s1.2.2 i).mono num (pow_le_pow_right₀ one_le_two num)⟩,
     s3Impl, fun g h fx a x₀ m₀ => by_contra fun ne => ?_⟩
@@ -138,7 +138,7 @@ theorem cardDistinct : CanonicalHeightsSubringCondition_3 := fun ch _ addBound_3
   have E : aeval (fun i => e * τ (t i)) (P.coeff 0) = ∏ f ∈ S', e ^ (j * p'.natDegree) * -τ (G f) := by
     rw [Finset.prod_mul_distrib, Finset.prod_const, ← pow_mul, ← argumentInProof_136]
     refine (mvPowerSeriesDvdDiagonal _ _ (hC id) (hX id) (subIff 0)).trans (congrArg _ ((mapMulMulNeZeroEq _ (∏ f ∈ S', -G f) fun x m => ?_).trans (by simp)))
-    refine (DFunLike.congr_fun (fderivEqAdd id x) _).trans ((Polynomial.eval₂_at_zero _).symm.trans ((ModelSpecCondition ⟨x, m⟩ 0).trans
+    refine (DFunLike.congr_fun (argumentInProof_470 id x) _).trans ((Polynomial.eval₂_at_zero _).symm.trans ((ModelSpecCondition ⟨x, m⟩ 0).trans
       (.trans (Finset.prod_congr rfl fun f a => ?_) (map_prod (ev x) _ _).symm)))
     exact (zero_sub _).trans (congrArg _ (congrFun (hG f a) _))
   have fl : R.Flat _ (p'.eval₂ (eval₂Hom (Int.castRingHom A) fun o => e * τ (t o)) (n * (e ^ j * τ (b g h a)))) := s4Impl (⟨g, h, fx⟩, a)

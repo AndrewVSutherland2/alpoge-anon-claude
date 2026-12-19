@@ -257,10 +257,10 @@ theorem intCardMap : PureShimuraBounds.H.CanonicalHeightsCondition := by
   obtain ⟨g, R, MatrixCenDecData, 𝒮, Γ, hC, s, hs, s1, rfl, s4Impl⟩ := modInProof_9 L I T ξ x S X Z ev N hD ((finrankEqSubmodule (by omega)).trans hZImpl)
   replace hC := castLeExpLeExp hC (finrankEqSubmodule (Nat.le_add_right c1 1))
   have hXLeY : X ≤ X ^ (c1 + 1) := Nat.le_self_pow (by omega) X
-  obtain ⟨r, y, k, β, mapsToIdentity, M, hP, hG⟩ := intCard_5 g R (Fin m) (X ^ (c1 + 1) : ℕ) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ (by exact_mod_cast logLeSubmodule.trans hXLeY)
+  obtain ⟨r, y, k, β, argumentInProof_484, M, hP, hG⟩ := intCard_5 g R (Fin m) (X ^ (c1 + 1) : ℕ) (mvPolynomialInProof_26 MatrixCenDecData) 𝒮 Γ (by exact_mod_cast logLeSubmodule.trans hXLeY)
     hC.nd.2.1 ⟨rename (finSuccEquiv n) MatrixCenDecData, by simp [mvPolynomialInProof_26]⟩ hC.evalEqFderiv.1 hC.evalEqFderiv.2.1 hC.evalEqFderiv.2.2.2 hC.evalEqFderiv.2.2.1
     (modInProof_12 L I T ξ S X Z ev N _ MatrixCenDecData g R 𝒮 Γ hD.mod logLeSubmodule hXLeY hC)
-  have hL := conjInProof_10 L I T ξ X _ MatrixCenDecData g R 𝒮 Γ r y k β mapsToIdentity M hD.ty hC hP
+  have hL := conjInProof_10 L I T ξ X _ MatrixCenDecData g R 𝒮 Γ r y k β argumentInProof_484 M hD.ty hC hP
   have hκ : ∀ i, ∃ κ, (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) → I.t → SubfieldArithmeticActionCondition I R (β i) κ := fun i => by
     by_cases h : (∃ s, 0 < s ∧ TendstoComapCondition (fun u => (β i u).2 I.z) s) ∧ I.t
     · exact (((hL i).2 h.1).1 h.2).imp fun _ a _ _ => a
@@ -355,7 +355,7 @@ theorem intCardMap : PureShimuraBounds.H.CanonicalHeightsCondition := by
     rw [map_one] at this
     exact absurd h (not_lt.2 this)
   have colIdentityReplace := fun i (γ : Γ) v' (h : SubgroupConditionCondition.valuation ((β i u₀).2 I.z) < 1) =>
-    modInProof_8 L I T ξ _ MatrixCenDecData g R 𝒮 Γ r y (β i) (mapsToIdentity i) (M i) γ (κ i) u₀ SubgroupConditionCondition m₀ l Y Λ (fractionRingAlgebraMap l v) v' hC (hP.colIdentity i) hOrdNonneg lp
+    modInProof_8 L I T ξ _ MatrixCenDecData g R 𝒮 Γ r y (β i) (argumentInProof_484 i) (M i) γ (κ i) u₀ SubgroupConditionCondition m₀ l Y Λ (fractionRingAlgebraMap l v) v' hC (hP.colIdentity i) hOrdNonneg lp
       (hP.mapsToIdentity i).2.2 (hP.aevalIdentity i false) (hκ i (hTendstoInMeasureGtAtTop i h))
   refine ⟨G, evalEqZero_5, SubgroupConditionCondition.comap G.j, { hD with mod := { hD.mod with
       optionEquivLeftEqAeval := fun i => by rw [← e1.2.1 i, s4Impl]

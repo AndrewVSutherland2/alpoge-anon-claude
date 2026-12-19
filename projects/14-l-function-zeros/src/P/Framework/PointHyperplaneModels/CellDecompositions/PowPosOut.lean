@@ -25,12 +25,12 @@ theorem SubalgebraEndIdemSupportIdentityData_3.subCardBound_2 (F : SubalgebraEnd
   rw [SubalgebraEndIdemSupportIdentityData_3.tBoundHzEq (F.tBoundComap x _) hc']
   rw [F.subCardIdentity, F.subCardIdentity]
   refine (RealValuedLattice.relBound_4 _ (F.grImpl (-x) (F.grImpl w' (F.grImpl w Y))) _).trans ?_
-  have isOpenMemTarget := SubalgebraEndIdemSupportIdentityData_3.mulBoundInProof_95 hY H
+  have argumentInProof_479 := SubalgebraEndIdemSupportIdentityData_3.mulBoundInProof_95 hY H
   have r := subCardLeCard (fun n => F.E {k | n ≤ (-x) k}) s
-  linarith [(F.subBoundSubLe (-x) _ _).trans ((RealValuedLattice.supCommInfCommEq _ _).trans_le isOpenMemTarget),
+  linarith [(F.subBoundSubLe (-x) _ _).trans ((RealValuedLattice.supCommInfCommEq _ _).trans_le argumentInProof_479),
     F.subCardBound_3 _ w' (F.grImpl w Y) _ hs,
     r (F.grImpl w' (F.grImpl w Y)) (F.grImpl w' Y), r (F.grImpl w (F.grImpl w₀ Y)) (F.grImpl w Y),
-    mul_le_mul_of_nonneg_left isOpenMemTarget s.card.cast_nonneg,
+    mul_le_mul_of_nonneg_left argumentInProof_479 s.card.cast_nonneg,
     mul_le_mul_of_nonneg_left (SubalgebraEndIdemSupportIdentityData_3.mulBoundInProof_95 hY H₀) s.card.cast_nonneg,
     F.subCardBound w (F.grImpl w₀ Y) s fun n => {k | n ≤ (-x) k}]
 variable (K) (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p]

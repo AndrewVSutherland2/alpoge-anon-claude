@@ -134,9 +134,9 @@ theorem rangeEqIdeal {z : σ → K} (A : Subalgebra k K) {a : K} (hz : IsTransce
     Algebra.FiniteType.trans (S := A) (A.fg_iff_finiteType.1 fg) (Algebra.FiniteType.adjoin_of_finite (Set.finite_range _))
   obtain ⟨O, u, i, h, hO, va⟩ := mid (B := Algebra.adjoin A (Set.range ((↑) : w → K))) hz
     ⟨algebraMap A _ ⟨a, ha⟩, rfl⟩ a0 (by
-      rintro ⟨⟨b, submoduleInProof_8⟩, hb⟩
-      rw [Algebra.adjoin_range_eq_range_aeval] at submoduleInProof_8
-      obtain ⟨p, rfl⟩ := submoduleInProof_8
+      rintro ⟨⟨b, argumentInProof_510⟩, hb⟩
+      rw [Algebra.adjoin_range_eq_range_aeval] at argumentInProof_510
+      obtain ⟨p, rfl⟩ := argumentInProof_510
       have hb' : aeval ((↑) : w → K) p = a⁻¹ := hb
       have e : C ⟨a, ha⟩ * p = 1 := hw.1 (by
         rw [map_mul, map_one, aeval_C, hb']; exact mul_inv_cancel₀ a0)

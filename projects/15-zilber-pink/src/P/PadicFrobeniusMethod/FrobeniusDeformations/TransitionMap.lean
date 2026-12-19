@@ -146,12 +146,12 @@ theorem tow (natIdealIdentity : SubalgebraSubtypeCondition (rfl : SubringFinrank
     (linksAtLevel_congr (s'.2.2 M l.2.2) t u') g y).symm, w⟩) (mulIdentityAdjoinIff u'))
 omit f
 theorem mvPolynomialInProof_545 (red : SubalgebraSubtypeCondition (rfl : SubmoduleIsHomogeneousCondition = subringInProof_10 _) e) (natIdealIdentity : SubalgebraSubtypeCondition (rfl : SubringFinrankIdentityCondition = subringInProof_10 _) e) (gi : e.subfieldOneMem ⊆ subgroupZMod D p)
-    (existsNumberFieldFinrank : ∀ a ∈ subgroupZMod D p, ∃ d α, Nat.Coprime d p ∧ DenEqvCondition D D d α ∧ (matrixInProof_10 p α)⁻¹ * a ∈ existsSingle D p 3) (s : 𝔞.mvPolynomialInProof_2 P Q) {θ} (u : θ ∈ e.subfieldOneMem) :
+    (argumentInProof_468 : ∀ a ∈ subgroupZMod D p, ∃ d α, Nat.Coprime d p ∧ DenEqvCondition D D d α ∧ (matrixInProof_10 p α)⁻¹ * a ∈ existsSingle D p 3) (s : 𝔞.mvPolynomialInProof_2 P Q) {θ} (u : θ ∈ e.subfieldOneMem) :
     𝔞.mvPolynomialInProof_2 (P.existsDetNatAbs θ) (Q.existsDetNatAbs θ) := ⟨κ.frameInProof_66 red natIdealIdentity s.1 u, κ.frameInProof_66 red natIdealIdentity s.2.1 u, fun M c => by
   obtain ⟨P', t, m⟩ := existsSingleMembership_3 s.1
   obtain ⟨Q', t', m'⟩ := existsSingleMembership_3 s.2.1
-  obtain ⟨d, α, c₁, k, n⟩ := existsNumberFieldFinrank _ (mulMemSubgroupZMod m.1 (gi u))
-  obtain ⟨d', α', c₂, k', n'⟩ := existsNumberFieldFinrank _ (mulMemSubgroupZMod m'.1 (gi u))
+  obtain ⟨d, α, c₁, k, n⟩ := argumentInProof_468 _ (mulMemSubgroupZMod m.1 (gi u))
+  obtain ⟨d', α', c₂, k', n'⟩ := argumentInProof_468 _ (mulMemSubgroupZMod m'.1 (gi u))
   rw [matrixIdentity_45 k] at n
   rw [matrixIdentity_45 k'] at n'
   have c₃ := c₁.mul_left c₂

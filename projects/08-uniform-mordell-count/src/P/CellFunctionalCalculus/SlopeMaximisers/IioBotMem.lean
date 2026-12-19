@@ -87,7 +87,7 @@ theorem valuationEqOne_71 {a r : ℝ} (h : HasDerivAt (matrixGtUpperBounds P d) 
   rw [Real.norm_eq_abs, Real.norm_eq_abs, smul_eq_mul] at up down
   rw [abs_of_pos pos] at up
   rw [abs_neg t, abs_of_pos pos] at down
-  refine ⟨η / 2 * t, by positivity, fun S hS isOpenMemTarget => abs_le.2 ⟨?_, ?_⟩⟩
+  refine ⟨η / 2 * t, by positivity, fun S hS argumentInProof_479 => abs_le.2 ⟨?_, ?_⟩⟩
   · have := hd.mulBoundInProof_172 (a + t) hS
     refine le_of_mul_le_mul_left ?_ pos
     linarith [le_abs_self (matrixGtUpperBounds P d (a + t) - matrixGtUpperBounds P d a - t * -r)]
@@ -98,30 +98,30 @@ theorem valuationEqOne_71 {a r : ℝ} (h : HasDerivAt (matrixGtUpperBounds P d) 
 theorem mulBoundInProof_54 {a : ℝ} (h : DifferentiableAt ℝ (matrixGtUpperBounds P d) a) {η : ℝ} (hη : 0 < η) :
     ∃ ε > 0, ∀ S ∈ P, ∀ T ∈ P, matrixGtUpperBounds P d a - ε < d S - a * val S → matrixGtUpperBounds P d a - ε < d T - a * val T →
       rankDistance S T < η := by
-  obtain ⟨ε, hε, isOpenMemTarget⟩ := hd.valuationEqOne_71 (a := a) (r := -deriv (matrixGtUpperBounds P d) a) (by simpa using h.hasDerivAt)
+  obtain ⟨ε, hε, argumentInProof_479⟩ := hd.valuationEqOne_71 (a := a) (r := -deriv (matrixGtUpperBounds P d) a) (by simpa using h.hasDerivAt)
     (η := η / 3) (by positivity)
   refine ⟨ε / 2, half_pos hε, fun S hS T hT h₁ h₂ => ?_⟩
   have h₃ := hd.sup S hS T hT
   have h₄ : a * val (S ⊔ T) + a * val (S ⊓ T) = a * val S + a * val T := by rw [← mul_add, val_sup_add_val_inf, mul_add]
   have h₅ := hd.mulBoundInProof_172 a (P.sup_mem hS hT)
   have h₆ := hd.mulBoundInProof_172 a (P.inf_mem hS hT)
-  have h₇ := abs_le.1 (isOpenMemTarget _ (P.sup_mem hS hT) (by linarith))
-  have h₈ := abs_le.1 (isOpenMemTarget _ (P.inf_mem hS hT) (by linarith))
+  have h₇ := abs_le.1 (argumentInProof_479 _ (P.sup_mem hS hT) (by linarith))
+  have h₈ := abs_le.1 (argumentInProof_479 _ (P.inf_mem hS hT) (by linarith))
   rw [rankDistance]
   linarith [h₇.2, h₈.1]
 
 theorem existsOneDivPosOfNatTendstoOneDivAdd {a : ℝ} (h : DifferentiableAt ℝ (matrixGtUpperBounds P d) a) : ∃ S, IioCondition P d a S := by
-  choose S hS isOpenMemTarget using fun n : ℕ => hd.genEqAeval a (Nat.one_div_pos_of_nat (α := ℝ) (n := n))
+  choose S hS argumentInProof_479 using fun n : ℕ => hd.genEqAeval a (Nat.one_div_pos_of_nat (α := ℝ) (n := n))
   have hTendstoGtSub := tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
   obtain ⟨T, hT⟩ := existsLimSig S fun η hη => by
     obtain ⟨ε, hε, close⟩ := hd.mulBoundInProof_54 h hη
     obtain ⟨k, hk⟩ := eventually_atTop.1 (hTendstoGtSub.eventually_lt_const hε)
-    exact ⟨k, fun m hm n hn => close _ (hS m) _ (hS n) (by linarith [isOpenMemTarget m, hk m hm])
-      (by linarith [isOpenMemTarget n, hk n hn])⟩
+    exact ⟨k, fun m hm n hn => close _ (hS m) _ (hS n) (by linarith [argumentInProof_479 m, hk m hm])
+      (by linarith [argumentInProof_479 n, hk n hn])⟩
   have hTendstoIdentity_19 : Tendsto (fun n => val (S n)) atTop (𝓝 (val T)) :=
     tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) (fun n => subBound _ _) hT)
   have := hd.andLimMem (u := fun n : ℕ => matrixGtUpperBounds P d a - 1 / (n + 1) + a * val (S n))
-    (.of_forall fun n => ⟨hS n, by linarith [isOpenMemTarget n]⟩) hT ((hTendstoGtSub.const_sub _).add (hTendstoIdentity_19.const_mul a))
+    (.of_forall fun n => ⟨hS n, by linarith [argumentInProof_479 n]⟩) hT ((hTendstoGtSub.const_sub _).add (hTendstoIdentity_19.const_mul a))
   exact ⟨T, this.1, fun U hU => by linarith [hd.mulBoundInProof_172 a hU, this.2]⟩
 
 theorem denseInProof_12 : Dense {a | ∃ S, IioCondition P d a S} := by

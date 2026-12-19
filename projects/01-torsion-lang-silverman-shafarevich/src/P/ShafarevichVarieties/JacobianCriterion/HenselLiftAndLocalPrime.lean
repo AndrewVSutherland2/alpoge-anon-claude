@@ -111,7 +111,7 @@ theorem idealMvPowerSeries_one_pow_le (r : ℕ) : (idealMvPowerSeries 1 : Ideal 
 
 theorem isPrimeIffEval [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq τ] (G : τ → MvPolynomial σ k) (κ : τ → σ) (x : σ → k)
     (h0 : ∀ i, eval x (G i) = 0) (d : (Matrix.of fun a b => eval x (pderiv (κ b) (G a))).det ≠ 0)
-    (supportMemIdeal : ∀ (f : MvPolynomial σ k) (r : ℕ), ∃ q : MvPolynomial σ k, (∀ α ∈ q.support, α.degree < r ∧ ∀ i, α (κ i) = 0) ∧
+    (argumentInProof_512 : ∀ (f : MvPolynomial σ k) (r : ℕ), ∃ q : MvPolynomial σ k, (∀ α ∈ q.support, α.degree < r ∧ ∀ i, α (κ i) = 0) ∧
       f - aeval (fun i => X i - C (x i)) q ∈ Ideal.span (Set.range G) ⊔ RingHom.ker (eval x) ^ r)
     (isIntegralEqMul : ∀ f, (∀ r : ℕ, f ∈ Ideal.span (Set.range G) ⊔ RingHom.ker (eval x) ^ r) →
       ∃ h, eval x h ≠ 0 ∧ h * f ∈ Ideal.span (Set.range G)) :
@@ -139,7 +139,7 @@ theorem isPrimeIffEval [Fintype σ] [DecidableEq σ] [Fintype τ] [DecidableEq �
   have key : ∀ (p : MvPolynomial σ k) (j : ℕ), j ≤ r + s + 1 → p ∉ Ideal.span (Set.range G) ⊔ RingHom.ker (eval x) ^ j →
       (aeval y p).order < j := by
     intro p j l valuationIdentity_7
-    obtain ⟨q, q1Impl, q2Impl⟩ := supportMemIdeal p j
+    obtain ⟨q, q1Impl, q2Impl⟩ := argumentInProof_512 p j
     have expLeNorm : Ideal.span (Set.range G) ⊔ RingHom.ker (eval x) ^ j ≤ (idealMvPowerSeries 1 ^ j).comap (aeval y) :=
       sup_le (l1.trans (Ideal.comap_mono (Ideal.pow_le_pow_right l))) ((Ideal.pow_right_mono l2Impl j).trans (Ideal.le_comap_pow _ j))
     have e : aeval y (aeval (fun i => X i - C (x i)) q : MvPolynomial σ k) = (q : MvPowerSeries σ k) := by

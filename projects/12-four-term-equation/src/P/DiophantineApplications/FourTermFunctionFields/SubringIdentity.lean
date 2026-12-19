@@ -61,15 +61,15 @@ theorem hBLevelSeven : ArithmeticLevelSevenCondition_2 := by
   have v0 := mvPolynomialInProof_9.ne 0; have v1 := mvPolynomialInProof_9.ne 1; have v2 := mvPolynomialInProof_9.ne 2; have v3 := mvPolynomialInProof_9.ne 3
   have existsAnalyticAtQParam : ¬ subringAlgebraicNumbers (C.S x0).baseValuation v := fun o => nm 3 (fun d =>
     (subringAlgebraicNumbers.mvPolynomialIdentity mvPolynomialInProof_9 ⟨DualNumberInProof.eqOrNeZeroLtIffLt _ d o.1, DualNumberInProof.eqOrNeZeroLtIffLt _ d o.2⟩).2.trans (valuationIdentity_7 _)) m
-  obtain ⟨d0, hPrimrecSuccEqZero⟩ : ∃ d, subringAlgebraicNumbers ((C.S x0).w d) v := by
+  obtain ⟨d0, argumentInProof_475⟩ : ∃ d, subringAlgebraicNumbers ((C.S x0).w d) v := by
     by_contra c; exact nm 1 (fun d => ((intermediateFieldAlgebraicNumbers_2 x0 d).2 fun o => c ⟨d, o⟩).2.1.trans (valuationIdentity_7 _)) m
   have ne : analyticAtIdentity D v 0 1 3 ≠ 0 ∧ analyticAtIdentity D v 1 3 3 ≠ 0 := by
-    have := ((intermediateFieldAlgebraicNumbers_2 x0 d0).1 hPrimrecSuccEqZero).1
+    have := ((intermediateFieldAlgebraicNumbers_2 x0 d0).1 argumentInProof_475).1
     rw [(subIsSymm x0 d0).2.1] at this
     constructor <;> intro z <;> exact (subIsSymm x0 d0).1 (by rw [← this, z]; simp)
   have hP0NeP1 : subringIdentity D (v 0 / v 1) ≠ 0 := fun z => ne.1 (by simp [analyticAtIdentity, z])
   have hP1Distinct : subringIdentity D (v 1 / v 3) ≠ 0 := fun z => ne.2 (by simp [analyticAtIdentity, z])
-  have hP0Distinct : subringIdentity D (v 0 / v 3) ≠ 0 := fun z => ne.2 (by simpa [analyticAtIdentity, z] using (((intermediateFieldAlgebraicNumbers_2 x0 d0).1 hPrimrecSuccEqZero).2).symm)
+  have hP0Distinct : subringIdentity D (v 0 / v 3) ≠ 0 := fun z => ne.2 (by simpa [analyticAtIdentity, z] using (((intermediateFieldAlgebraicNumbers_2 x0 d0).1 argumentInProof_475).2).symm)
   have eeImpl : ∀ x d, subringAlgebraicNumbers ((C.S x).w d) v → (C.S x).w d (-(v 0 * subringIdentity D (v 0 / v 3) ^ 7) / (v 1 * subringIdentity D (v 1 / v 3) ^ 7)) = 1 :=
     fun x d o => by
       rw [show -(v 0 * subringIdentity D (v 0 / v 3) ^ 7) / (v 1 * subringIdentity D (v 1 / v 3) ^ 7) = -(analyticAtIdentity D v 0 3 3 / analyticAtIdentity D v 1 3 3) by
@@ -92,14 +92,14 @@ theorem hBLevelSeven : ArithmeticLevelSevenCondition_2 := by
       (C.S x).w d (subringIdentity_34 D (C.S x).baseValuation v) < (C.S x).w d (subringIdentity_34 D ((C.S x).w d) v)) := by
     intro x d
     by_cases o : subringAlgebraicNumbers (C.S x).baseValuation v
-    · have primrecSucc : ∀ d, subringAlgebraicNumbers ((C.S x).w d) v := fun d => ⟨DualNumberInProof.eqOrNeZeroLtIffLt (C.S x) d o.1, DualNumberInProof.eqOrNeZeroLtIffLt (C.S x) d o.2⟩
-      simp only [subringIdentity_34, o, primrecSucc d, if_true, not_true, false_imp_iff, and_true]
+    · have argumentInProof_497 : ∀ d, subringAlgebraicNumbers ((C.S x).w d) v := fun d => ⟨DualNumberInProof.eqOrNeZeroLtIffLt (C.S x) d o.1, DualNumberInProof.eqOrNeZeroLtIffLt (C.S x) d o.2⟩
+      simp only [subringIdentity_34, o, argumentInProof_497 d, if_true, not_true, false_imp_iff, and_true]
       split_ifs with r tendstoGtAtTop tendstoGtAtTop
       · exact ⟨rfl, le_rfl⟩
       · have natDegreeBound : ∀ w : Valuation F Γ, w (subringIdentity D (v 0 / v 1) / subringIdentity D (v 0 / v 3)) < 1 ↔ w (subringIdentity D (v 0 / v 1)) < w (subringIdentity D (v 0 / v 3)) :=
           fun w => by rw [map_div₀, div_lt_one₀ (zero_lt_iff.2 (by simpa))]
-        obtain ⟨e0, -, t1, t2⟩ := ofRealEqZero (C.S x) d (fun d => eeImpl x d (primrecSucc d)) ((natDegreeBound _).2 r) fun c => tendstoGtAtTop ((natDegreeBound _).1 c)
-        have e1 := eeImpl x d (primrecSucc d)
+        obtain ⟨e0, -, t1, t2⟩ := ofRealEqZero (C.S x) d (fun d => eeImpl x d (argumentInProof_497 d)) ((natDegreeBound _).2 r) fun c => tendstoGtAtTop ((natDegreeBound _).1 c)
+        have e1 := eeImpl x d (argumentInProof_497 d)
         generalize hη : subringIdentity D (v 0 / v 1) / subringIdentity D (v 0 / v 3) = η at e0 t1 t2
         generalize he : -(v 0 * subringIdentity D (v 0 / v 3) ^ 7) / (v 1 * subringIdentity D (v 1 / v 3) ^ 7) = e at t1 t2 e1
         generalize hT : 1 - e * (1 - η) ^ 6 = T at t1 t2
@@ -120,7 +120,7 @@ theorem hBLevelSeven : ArithmeticLevelSevenCondition_2 := by
           have c := powLePowLeftSuccLeSuccLe ((zero_lt_iff.2 hValuePos_3).trans_le t1).ne' t2
           rw [valueEqZero_15] at c; linarith
         have k1Impl : (C.S x).w d ((v 3 / v 2) ^ 6 / e ^ 2) = 1 := by
-          rw [map_div₀, map_pow, map_pow, e1, map_div₀, ((primrecSucc d).mvPolynomialIdentity mvPolynomialInProof_9).1, div_self (by simpa)]; simp
+          rw [map_div₀, map_pow, map_pow, e1, map_div₀, ((argumentInProof_497 d).mvPolynomialIdentity mvPolynomialInProof_9).1, div_self (by simpa)]; simp
         have k2Impl : (C.S x).w d ((v 3 / v 1) ^ 2 * analyticAtIdentity D v 2 3 1) =
             (C.S x).w d ((analyticAtIdentity D v 1 3 3)⁻¹ * analyticAtIdentity D v 0 1 3 ^ 2) * (C.S x).w d (T / η ^ 2) ^ 7 := by
           rw [id, map_mul, k1Impl, mul_one, Valuation.map_neg, map_mul, map_pow]
@@ -129,18 +129,18 @@ theorem hBLevelSeven : ArithmeticLevelSevenCondition_2 := by
           le_mul_of_one_le_right' (one_le_pow₀ y1Impl)⟩
       · exact absurd (DualNumberInProof.eqOrNeZeroLtIffLt (C.S x) d tendstoGtAtTop) r
       · exact ⟨rfl, le_rfl⟩
-    · by_cases primrecSucc : subringAlgebraicNumbers ((C.S x).w d) v
+    · by_cases argumentInProof_497 : subringAlgebraicNumbers ((C.S x).w d) v
       swap
-      · simp [subringIdentity_34, o, primrecSucc]
-      obtain ⟨primrecGtUnpair, wittVector⟩ := primrecSucc.mvPolynomialIdentity mvPolynomialInProof_9
+      · simp [subringIdentity_34, o, argumentInProof_497]
+      obtain ⟨primrecGtUnpair, wittVector⟩ := argumentInProof_497.mvPolynomialIdentity mvPolynomialInProof_9
       have submoduleExpSym : (C.S x).baseValuation (v 3) = maxCoordinateValuation (C.S x).baseValuation v := maxIdentity_3.2 fun j => DualNumberInProof.notLtAbsurdLe (C.S x) d (maxIdentity_3.1 wittVector j)
       have w2Impl : (C.S x).baseValuation (v 2) = maxCoordinateValuation (C.S x).baseValuation v := maxIdentity_3.2 fun j => DualNumberInProof.notLtAbsurdLe (C.S x) d (maxIdentity_3.1 (primrecGtUnpair.trans wittVector) j)
       obtain ⟨-, w1Impl, r⟩ := (subfieldInProof_4 x).2 o
-      simp only [subringIdentity_34, o, primrecSucc, DualNumberInProof.eqOrNeZeroLtIffLt (C.S x) d (r w2Impl submoduleExpSym), if_true, if_false]
+      simp only [subringIdentity_34, o, argumentInProof_497, DualNumberInProof.eqOrNeZeroLtIffLt (C.S x) d (r w2Impl submoduleExpSym), if_true, if_false]
       have lt : (C.S x).w d (analyticAtIdentity D v 2 3 1) < (C.S x).w d ((v 3 / v 1) ^ 2 * analyticAtIdentity D v 2 3 1) := by
         rw [map_mul, map_pow, map_div₀]
         exact lt_mul_of_one_lt_left (zero_lt_iff.2 (by simpa))
-          (one_lt_pow₀ ((one_lt_div₀ (zero_lt_iff.2 (by simpa))).2 primrecSucc.2) (by norm_num))
+          (one_lt_pow₀ ((one_lt_div₀ (zero_lt_iff.2 (by simpa))).2 argumentInProof_497.2) (by norm_num))
       refine ⟨?_, lt.le, fun _ _ => lt⟩
       rw [(C.S x).size, (C.S x).size, map_mul, map_pow, map_div₀, submoduleExpSym.trans w1Impl.symm, div_self (by simpa), one_pow, one_mul]
   have integralIdentityGt_2 : ∀ x d, ord ((C.S x).w d (subringIdentity_34 D ((C.S x).w d) v)) ≤ ord ((C.S x).w d (subringIdentity_34 D (C.S x).baseValuation v)) := fun x d =>
@@ -198,7 +198,7 @@ theorem hBLevelSeven : ArithmeticLevelSevenCondition_2 := by
         push_cast at a ⊢; omega)
     (e0 := ⟨x0, d0⟩) (by simp [z0]) trivial
   have all := fun d => (congrArg ord (hY ⟨x0, d⟩)).trans hRatFuncIdentity
-  have := (((primrecSuccIff (by simp [z0]) (by simp [z0])).1 ((dom x0 d0).2.2 existsAnalyticAtQParam hPrimrecSuccEqZero)).resolve_left (dom x0 d0).1.not_gt).2
+  have := (((primrecSuccIff (by simp [z0]) (by simp [z0])).1 ((dom x0 d0).2.2 existsAnalyticAtQParam argumentInProof_475)).resolve_left (dom x0 d0).1.not_gt).2
   rw [flat x0 (fun d => (all d).ge) d0] at this
   exact this.ne (all d0)
 

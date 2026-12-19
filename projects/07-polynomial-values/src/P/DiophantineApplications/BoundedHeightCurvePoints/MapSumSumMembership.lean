@@ -28,11 +28,11 @@ private lemma coeffMulFinsetSumCoeff {G H : ℚ[X][X]} {r s : ℕ} (hG : CoeffCo
   rw [coeff_mul, finsetSum_coeff]
   refine Finset.sum_eq_zero fun kl argumentInProof_398 => ?_
   rw [coeff_mul]
-  refine Finset.sum_eq_zero fun aevalEqZero hmn => ?_
+  refine Finset.sum_eq_zero fun argumentInProof_447 hmn => ?_
   rw [Finset.HasAntidiagonal.mem_antidiagonal] at argumentInProof_398 hmn
-  by_cases h1 : r < kl.1 + aevalEqZero.1
+  by_cases h1 : r < kl.1 + argumentInProof_447.1
   · rw [hG _ _ h1, zero_mul]
-  · rw [hH kl.2 aevalEqZero.2 (by omega), mul_zero]
+  · rw [hH kl.2 argumentInProof_447.2 (by omega), mul_zero]
 
 private lemma coeffCIteEqRightIff (c : ℚ) : CoeffCondition_12 (C (C c)) 0 := by
   intro i j h

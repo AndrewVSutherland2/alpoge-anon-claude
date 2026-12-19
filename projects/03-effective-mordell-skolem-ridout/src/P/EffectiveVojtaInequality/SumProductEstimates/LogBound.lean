@@ -266,14 +266,14 @@ private theorem filterUpwardsInProof_3 (P : Finset (HeightOneSpectrum (𝓞 K)))
       (σ.castGtNeSec B C).suppInProof (fun ω => ω.2.2) (fun ω => Quotient.mk σ.mu ω.2.2) :=
     unfoldMatrixEq_5 _ _ fun ω hω ω' hScIdentity_4 => by
       rw [Quotient.eq, Quotient.eq]; exact hm _ (hs ω' hScIdentity_4).2.2 _ (hs ω hω).2.2
-  have ltOfLeOfNeSubAddCancel : (σ.castGtNeSec B C).suppInProof (fun ω => ω.1 * ω.2.2) (fun ω => Quotient.mk τ.F (ω.1, ω.2.2)) =
+  have argumentInProof_482 : (σ.castGtNeSec B C).suppInProof (fun ω => ω.1 * ω.2.2) (fun ω => Quotient.mk τ.F (ω.1, ω.2.2)) =
       (σ.castGtNeSec B C).suppInProof (fun ω => ω.1 * ω.2.2) (fun ω => Quotient.mk σ.F (ω.1, ω.2.2)) :=
     unfoldMatrixEq_5 _ _ fun ω hω ω' hScIdentity_4 => by
       rw [Quotient.eq, Quotient.eq]
       exact hF (ω'.1, ω'.2.2) (Finset.mem_product.2 ⟨(hs ω' hScIdentity_4).1, (hs ω' hScIdentity_4).2.2⟩) (ω.1, ω.2.2)
         (Finset.mem_product.2 ⟨(hs ω hω).1, (hs ω hω).2.2⟩)
   unfold contDiffAtIdentity
-  rw [hPowEqMatrix, hres, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel]
+  rw [hPowEqMatrix, hres, t3Impl, univPiFinset, argumentInProof_482]
 
 private theorem lexStrictBound (P : Finset (HeightOneSpectrum (𝓞 K))) (A B C : Finset K) (σ τ : MvPolynomialSmallAevalIsLeftData K)
     (hA : τ.A' = σ.A') (hr : σ.n ≤ τ.n ∧ τ.lam ≤ σ.lam ∧ τ.mu ≤ σ.mu ∧ τ.F ≤ σ.F)

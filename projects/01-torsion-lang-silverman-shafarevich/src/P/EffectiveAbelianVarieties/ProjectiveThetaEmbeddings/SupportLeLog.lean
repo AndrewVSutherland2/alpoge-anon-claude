@@ -12,10 +12,10 @@ theorem notInPrime.aevalEqU {K : Ground} {A : AbelianVariety K} (g : DualConditi
     Spec.map (CommRingCat.ofHom (algebraMap K Q)) ≫ (toMul P).left
   rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, AllData.algebraicNumbersEqAlgebraMap])
 
-theorem supportLeLog (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (canonicalHeights_13 : CanonicalHeights.InjectiveSubringMonomialCondition) (canonicalHeights_21 : CanonicalHeights.CanonicalHeightsCondition_3) (pts : CanonicalHeights.FamIsAlgClosedCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition) (mulEqDiagonal_2 : CanonicalHeights.MatrixDimCondition) (ind : CanonicalHeights.BallAlgebraicIndependentCondition) (mvPolynomialInProof_127 : CanonicalHeights.ToOverIsMonHomCondition) (gen : CanonicalHeights.SubfieldSubringCondition)
+theorem supportLeLog (canonicalHeights_6 : CanonicalHeights.FactorialAckCondition) (hk : CanonicalHeights.YPairCondition) (canonicalHeights_13 : CanonicalHeights.InjectiveSubringMonomialCondition) (canonicalHeights_21 : CanonicalHeights.CanonicalHeightsCondition_3) (argumentInProof_498 : CanonicalHeights.FamIsAlgClosedCondition) (isTranscendenceBasisEqTrdeg : CanonicalHeights.ElimInrInjectiveCondition) (mulEqDiagonal_2 : CanonicalHeights.MatrixDimCondition) (ind : CanonicalHeights.BallAlgebraicIndependentCondition) (mvPolynomialInProof_127 : CanonicalHeights.ToOverIsMonHomCondition) (gen : CanonicalHeights.SubfieldSubringCondition)
     (derivationEqTop : CanonicalHeights.AlgebraicNumbersIsAlgebraicCondition) (rat : CanonicalHeights.MvPolynomialAnalyticOnNhdCondition) : CanonicalHeights.DimGeneratesCondition_2 := by
   intro K _ A m c s hA t H t0 ge jt
-  obtain ⟨⟨L, hL⟩, T, _, x, τ, ρ, pt⟩ := pts _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
+  obtain ⟨⟨L, hL⟩, T, _, x, τ, ρ, pt⟩ := argumentInProof_498 _ s.e s.W s.κ s.ε s.θ s.minpolyIdentity
   have minpolyIdentity := derivationEqTop K A m c s T x τ ρ pt hA
   obtain ⟨ψ, e1, -, e3Impl, -⟩ := mulEqDiagonal_2 K A m c s
   obtain ⟨F, hF⟩ := ind K A m c s T x τ ρ pt

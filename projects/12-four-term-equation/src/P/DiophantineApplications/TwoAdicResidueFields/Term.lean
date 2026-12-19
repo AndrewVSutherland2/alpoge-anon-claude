@@ -8,8 +8,8 @@ open Classical Arithmetic.ValuationComplexes Arithmetic.PadicValuationGraphs Ari
 variable {K F : Type} [NormedField K] [Field F] [Algebra K F] {D : Derivation K F F}
 local notation "ι" => algebraMap K F
 
-variable [IsUltrametricDist K] [IsAlgClosed K] {base : Set F} {algebraMapIff : (F → F) → Set F}
-  {C : Complex 2 K F D base algebraMapIff} {submoduleInProof_94 : (F → F) → F} {t : F} {k : ℕ} {θ : ℝ}
+variable [IsUltrametricDist K] [IsAlgClosed K] {base : Set F} {argumentInProof_450 : (F → F) → Set F}
+  {C : Complex 2 K F D base argumentInProof_450} {submoduleInProof_94 : (F → F) → F} {t : F} {k : ℕ} {θ : ℝ}
 
 theorem submoduleLtOne_3 (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) (hF : FamImpl C submoduleInProof_94 t k θ) (hθ : θ < 0) (ht0Impl : t ≠ 0)
     {m : F} (hm : m = 1 ∨ m = t) {z : C.V} {d : (C.S z).Dir}
@@ -40,8 +40,8 @@ theorem addLtOne_5 {w : Valuation F Γ} {a b : F} (ha : w a < 1) (hb : w b < 1) 
   lt_of_le_of_lt (w.map_add a b) (max_lt ha hb)
 
 theorem submoduleLtOne_2 (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) (hF : FamImpl C submoduleInProof_94 t k θ) (hθ : θ < 0) (ht0Impl : t ≠ 0) (htbImpl : t ∈ base)
-    {m : F} (hm : m = 1 ∨ m = t) (hEvalGtInl : ∀ δ, submoduleInProof_94 δ / m ^ k ∈ algebraMapIff δ) (hb : ∀ z, submoduleInProof_415 C submoduleInProof_94 t k θ z ≤ 0)
-    (hlast : ∀ e e', C.Edge e e' → ∀ g ∈ algebraMapIff ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
+    {m : F} (hm : m = 1 ∨ m = t) (hEvalGtInl : ∀ δ, submoduleInProof_94 δ / m ^ k ∈ argumentInProof_450 δ) (hb : ∀ z, submoduleInProof_415 C submoduleInProof_94 t k θ z ≤ 0)
+    (hlast : ∀ e e', C.Edge e e' → ∀ g ∈ argumentInProof_450 ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
       (C.S e.1).w e.2 (g - ι c) < 1 → (C.S e'.1).w e'.2 (g - ι c) < 1)
     {c : K} (hc : ‖c‖ ≤ 1) {e1 e2 : Σ x, (C.S x).Dir} (hs : MatrixTranslateIsSymmPhaseCases C t e1 e2)
     (hI : (C.S e1.1).w e1.2 m = max 1 ((C.S e1.1).w e1.2 t))
@@ -100,14 +100,14 @@ theorem submoduleLtOne_2 (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) 
 theorem elimGtSubmodule (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) (hc : ∀ x, LevelSeven.PrimrecSuccBaseCondition (C.S x) ∅)
     (hcov : ∀ w ∈ valuationInProof K t, ∃ x, (C.S x).baseValuation.IsEquiv w) (x0 : {x // ValuationCondition_21 C t x})
     (hF : FamImpl C submoduleInProof_94 t k θ) (hθ : θ < 0) (ht0Impl : t ≠ 0) (htbImpl : t ∈ base)
-    (coefficientNormInProof : ∀ δ, submoduleInProof_94 δ / 1 ^ k ∈ algebraMapIff δ) (tendstoFilter_6 : ∀ δ, submoduleInProof_94 δ / t ^ k ∈ algebraMapIff δ) (hb : ∀ z, submoduleInProof_415 C submoduleInProof_94 t k θ z ≤ 0)
-    (hlast : ∀ e e', C.Edge e e' → ∀ g ∈ algebraMapIff ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
+    (coefficientNormInProof : ∀ δ, submoduleInProof_94 δ / 1 ^ k ∈ argumentInProof_450 δ) (tendstoFilter_6 : ∀ δ, submoduleInProof_94 δ / t ^ k ∈ argumentInProof_450 δ) (hb : ∀ z, submoduleInProof_415 C submoduleInProof_94 t k θ z ≤ 0)
+    (hlast : ∀ e e', C.Edge e e' → ∀ g ∈ argumentInProof_450 ((C.S e.1).δ e.2), ∀ c : K, (C.S e.1).w e.2 g ≤ 1 →
       (C.S e.1).w e.2 (g - ι c) < 1 → (C.S e'.1).w e'.2 (g - ι c) < 1) :
     (elimInProof_16.fieldIdentity hc hcov x0).ValuationCondition k fun x => submoduleInProof_94 (C.S x.1).δ0 := by
   refine ⟨fun x d => submoduleLeMax hF hθ ht0Impl htbImpl hb x.2 d, fun e e' he m hm hI => ?_⟩
   have hm' : m = 1 ∨ m = t := by simpa using hm
-  have hEvalGtInl : ∀ δ, submoduleInProof_94 δ / m ^ k ∈ algebraMapIff δ := by rcases hm' with rfl | rfl; exacts [coefficientNormInProof, tendstoFilter_6]
-  have hTT : ∀ δ, t ∈ algebraMapIff δ ∧ t⁻¹ ∈ algebraMapIff δ := fun δ => ⟨(hF.tm δ).2.1, (hF.tm δ).2.2⟩
+  have hEvalGtInl : ∀ δ, submoduleInProof_94 δ / m ^ k ∈ argumentInProof_450 δ := by rcases hm' with rfl | rfl; exacts [coefficientNormInProof, tendstoFilter_6]
+  have hTT : ∀ δ, t ∈ argumentInProof_450 δ ∧ t⁻¹ ∈ argumentInProof_450 δ := fun δ => ⟨(hF.tm δ).2.1, (hF.tm δ).2.2⟩
   obtain ⟨x, d⟩ := e
   obtain ⟨x', d'⟩ := e'
   change (C.S x.1).w d m = max 1 ((C.S x.1).w d t) at hI
@@ -115,9 +115,9 @@ theorem elimGtSubmodule (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation) (
   change (C.S x'.1).w d' m = max 1 ((C.S x'.1).w d' t) ∧ ∃ c : K,
     (C.S x.1).w d (submoduleInProof_94 (C.S x.1).δ0 / m ^ k - ι c) < 1 ∧ (C.S x'.1).w d' (submoduleInProof_94 (C.S x'.1).δ0 / m ^ k - ι c) < 1
   have m0 : m ≠ 0 := by rcases hm' with rfl | rfl; exacts [one_ne_zero, ht0Impl]
-  have aevalEqZero : (C.S x.1).w d m ≠ 0 := (Valuation.ne_zero_iff _).2 m0
+  have argumentInProof_447 : (C.S x.1).w d m ≠ 0 := (Valuation.ne_zero_iff _).2 m0
   have start : (C.S x.1).w d (submoduleInProof_94 (C.S x.1).δ0 / m ^ k) ≤ 1 := by
-    rw [map_div₀, map_pow, div_le_one₀ (pow_pos (zero_lt_iff.2 aevalEqZero) _), hI]
+    rw [map_div₀, map_pow, div_le_one₀ (pow_pos (zero_lt_iff.2 argumentInProof_447) _), hI]
     exact submoduleLeMax hF hθ ht0Impl htbImpl hb x.2 d
   obtain ⟨c, hcvImpl⟩ := (C.S x.1).value d _ start
   have hc1 : ‖c‖ ≤ 1 := by

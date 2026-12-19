@@ -197,7 +197,7 @@ end SubmoduleSubgroupEquivCondition_3
 
 open SubmoduleSubgroupEquivCondition_3 in
 theorem fibreHframe : HeightTransferCondition_24 := by
-  intro algebraMapGt _ atTopAlgebraMap fibre A n K hK 𝒜 σ _ _ _ _ Z w w' α γ a y N g φ hloc hNeInProof hilImpl hinj hNle hFilterGt
+  intro argumentInProof_449 _ argumentInProof_451 fibre A n K hK 𝒜 σ _ _ _ _ Z w w' α γ a y N g φ hloc hNeInProof hilImpl hinj hNle hFilterGt
     hrep hframe algebraMapInProof_147
   obtain ⟨hfin, hlab, hDy⟩ := hFilterGt
   obtain ⟨hLogIdentity_18, sqrtInProof_22, hAddBound_22, hPowIdentity_31, -, hAlgebraMapBound_9, hNodes_5, hAckBoundEqMulLeOfLeOneLeft⟩ := hK.nodes
@@ -244,8 +244,8 @@ theorem fibreHframe : HeightTransferCondition_24 := by
     have hallImpl : K.S.EvalGtNcardCondition ((1 : ℕ) * K.μ) fun P => MatrixCondition_2 P w' ∧ ∀ v, K.S.MatrixConditionZModCondition P Z
         (matrixInProof_31 (fun _ : Unit => α) (fun _ => γ) (fun _ => (N v : A.idealMvPowerSeries)) w') a (g v • y) (K.erImpl 60)
           ((99 : ℕ) * K.π) :=
-      (algebraMapGt K.S).mono hrep.2 le_rfl fun P hP hR => ⟨hframe P, fun v => by
-        simpa only [e] using (atTopAlgebraMap K.S P Z w a y _ _ hP hR).carry Z (φ v) _ (g v) K.π hloc
+      (argumentInProof_449 K.S).mono hrep.2 le_rfl fun P hP hR => ⟨hframe P, fun v => by
+        simpa only [e] using (argumentInProof_451 K.S P Z w a y _ _ hP hR).carry Z (φ v) _ (g v) K.π hloc
           (algebraMapInProof_147 v).1 (algebraMapInProof_147 v).2⟩
     have hinj2 : Function.Injective (Sum.elim (fun _ : Unit => α) fun _ : Unit => γ) := by
       rintro (⟨⟩ | ⟨⟩) (⟨⟩ | ⟨⟩) h
@@ -265,7 +265,7 @@ theorem fibreHframe : HeightTransferCondition_24 := by
       hallImpl
     obtain ⟨hη₁, hη₂⟩ := mulBoundInProof_151 hK
     have hm := addBound_132 hK
-    refine (algebraMapGt K.S).mono hFibreIdentity ?_ fun P _ hR => ⟨hR.1, fun E hE => (hR.2 E hE).trans ?_⟩
+    refine (argumentInProof_449 K.S).mono hFibreIdentity ?_ fun P _ hR => ⟨hR.1, fun E hE => (hR.2 E hE).trans ?_⟩
     · push_cast
       linarith
     · have : (0 : ℝ) ≤ K.k * K.erImpl 60 := mul_nonneg (Nat.cast_nonneg _) (hK.valuePos_4 60).le

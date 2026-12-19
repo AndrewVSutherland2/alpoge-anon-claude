@@ -53,11 +53,11 @@ theorem arithmeticActionIdentity_81 (h : mvPolynomialInProof_2.AddSubgroupEncard
   refine ⟨_, (congrArg (fun z : D.subMembership 1 => fixedFieldMemIcc (D.subMembership M) (arithmeticAction z.1⁻¹ '' S)) e).trans ?_⟩
   rw [Subgroup.coe_mul, _root_.mul_inv_rev, inv_inv, L.arithmeticActionIdentity, arithmeticActionIdentity_20 (inv_mem δ.2)]
 theorem valuationIdentity_6 (hB : B ⊆ D.X) (ne : x ∈ B) (vanishingIdealEqIdeal : D.MvPolynomialEvalCondition_6 B) {𝒞 : Set (Set (MatrixMvPolynomialCondition D.n ℝ))} (fin : 𝒞.Finite)
-    (cl : ∀ Y ∈ 𝒞, SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet Y) (evalEqFderiv : B ⊆ ⋃₀ 𝒞) : ∃ Y ∈ 𝒞, B ⊆ Y := by
+    (cl : ∀ Y ∈ 𝒞, SiegelModularVarieties.F.ClosedImpl D.X D.castGtDet Y) (argumentInProof_463 : B ⊆ ⋃₀ 𝒞) : ∃ Y ∈ 𝒞, B ⊆ Y := by
   by_contra! hc
   suffices ∃ f, D.OpensDifferentiableAtToMulData f ∧ (∀ Y ∈ 𝒞, ∀ x ∈ Y, f x = 0) ∧ ¬ ∀ x ∈ B, f x = 0 from
-    let ⟨_, _, a, b⟩ := this; b fun x m => let ⟨Y, c, d⟩ := evalEqFderiv m; a Y c x d
-  clear evalEqFderiv
+    let ⟨_, _, a, b⟩ := this; b fun x m => let ⟨Y, c, d⟩ := argumentInProof_463 m; a Y c x d
+  clear argumentInProof_463
   induction 𝒞, fin using Set.Finite.induction_on with
   | empty => exact ⟨1, ⟨1, differentiableOn_const 1, fun _ _ => rfl⟩, by simp, fun h => one_ne_zero (h _ ne)⟩
   | @insert Y s _ _ ih =>
@@ -87,9 +87,9 @@ theorem evalDistinctIffPolynomialIdentity (p : 0 < M) (d : 3 ∣ M) (w : fixedFi
 end
 
 open Classical in
-theorem totalDegreeEqTrace (tr : SiegelModularVarieties.F.FlipClosedCondition) (evalGt : CharZeroFamCondition_2) (m0 : modelInProof_2) : ClosedEvalDistinctCondition := by
+theorem totalDegreeEqTrace (tr : SiegelModularVarieties.F.FlipClosedCondition) (argumentInProof_465 : CharZeroFamCondition_2) (m0 : modelInProof_2) : ClosedEvalDistinctCondition := by
   intro D M κ _ θ 𝒯 p d b T σ y y' u co m W w
-  have z := evalGt D M κ θ 𝒯 p d b
+  have z := argumentInProof_465 D M κ θ 𝒯 p d b
   have f : ∀ {σ y y' u}, T.SrcTgtCoreConditionToRData σ y y' u → ∀ f : _ → ℂ, SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) {x ∈ D.X | f x = 0} → ∃ f' : _ → ℂ,
       SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) {x ∈ D.X | f' x = 0} ∧ ∀ x x', T.CoreConditionGeneralPosition σ u M x x' → (f x = 0 ↔ f' x' = 0) := fun {σ _ _ u} m f a => by
     have c := (z _).2 (co M _ _ _ _ p d m _ ((z _).1 a))
@@ -117,9 +117,9 @@ theorem residualByPow {κ : Type} [Fintype κ] (σ : ℂ ≃+* ℂ) (A : Matrix 
   rw [eval_eval₂, e₁, e₂, SiegelModularVarieties.colIdentityMemValuationSubring.aevalIdentity_33 h, mul_eq_zero, or_iff_right (pow_ne_zero _ s0), ← σ.map_eq_zero_iff]
   exact Eq.congr_left (eval₂_comp (σ : ℂ →+* ℂ) a P)
 
-theorem coeffEqConstantCoeff (evalGt : CharZeroFamCondition_2) (m0 : modelInProof_2) : MvPolynomialAlgebraicNumbers := by
+theorem coeffEqConstantCoeff (argumentInProof_465 : CharZeroFamCondition_2) (m0 : modelInProof_2) : MvPolynomialAlgebraicNumbers := by
   intro D C M σ y y' u p d m W w
-  have z := evalGt D M _ _ _ p d (C.base M p d).1
+  have z := argumentInProof_465 D M _ _ _ p d (C.base M p d).1
   obtain ⟨S, a, rfl⟩ := (z W).2 w
   obtain ⟨A, -, h⟩ := C.lin M σ y y' u p d m
   refine (z _).1 ⟨{g ∈ isHomogeneousIdentity (C.θ M) | ∃ f ∈ S, ∀ x x', (linExpSym C).CoreConditionGeneralPosition σ u M x x' → (f x = 0 ↔ g x' = 0)}, fun _ => And.left,
@@ -132,7 +132,7 @@ theorem coeffEqConstantCoeff (evalGt : CharZeroFamCondition_2) (m0 : modelInProo
   have e := fun x x' (r : (linExpSym C).CoreConditionGeneralPosition σ u M x x') => let ⟨v, k, c⟩ := r; e _ _ ((h x (C.wf _ _ _ _ k).1).2 x' v k c)
   exact (e x x' r).2 (b.2 _ ⟨⟨_, Q, q, fun _ => trivial, rfl⟩, _, c, e⟩)
 
-theorem ofNatCond (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) (alg : CharZeroFamCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fkImpl : F.IsCompactRelBoundCondition) (idx : mvPolynomialInProof_2.OneCardCondition) (m0 : modelInProof_2) : logHeightDistinct := by
+theorem ofNatCond (base : SubringBaseCondition) (argumentInProof_465 : CharZeroFamCondition_2) (alg : CharZeroFamCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (fkImpl : F.IsCompactRelBoundCondition) (idx : mvPolynomialInProof_2.OneCardCondition) (m0 : modelInProof_2) : logHeightDistinct := by
   intro D T σ x' x u U y B co m hn hx' hB vanishingIdealEqIdeal h
   obtain ⟨u', m', fl⟩ := pNeNatDegree_2 m0 m
   suffices ∀ n, 0 < n → ∃ Y ∈ {Y | ∃ γ ∈ D.subMembership 3, Y = arithmeticAction γ '' D.submoduleSubmodule U y ∧ x ∈ Y}, ∀ b ∈ B, ∃ z ∈ Y, T.CoreConditionGeneralPosition σ u n b z by
@@ -146,7 +146,7 @@ theorem ofNatCond (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2
   obtain ⟨_, θ, 𝒯, b⟩ := base D _ p d
   have cl : ∀ γ ∈ D.subMembership 3, submoduleResidueField D (3 * n) (fixedFieldMemIcc (D.subMembership (3 * n)) (arithmeticAction γ '' D.submoduleSubmodule U y)) := fun γ a =>
     let ⟨c, e, _⟩ := TorCondition.algebraicIndependentEqZero canonicalHeights mulVecLinArithmeticAction (subgroupEquiv_2 a) hn
-    e ▸ (evalGt D _ _ θ 𝒯 p d b _).1 (alg D _ _ θ 𝒯 p d b _ _ c).1.1
+    e ▸ (argumentInProof_465 D _ _ θ 𝒯 p d b _).1 (alg D _ _ θ 𝒯 p d b _ _ c).1.1
   obtain ⟨_, ⟨_, ⟨γ, a, rfl⟩, rfl⟩, s⟩ := valuationIdentity_6 hB hx' vanishingIdealEqIdeal ((arithmeticActionIdentity_81 ((idx D).1 _ p) (D.submoduleSubmodule U y)).image
     (evalDistinct (T.CoreConditionGeneralPosition σ.symm u' (3 * n)))) (by rintro _ ⟨_, ⟨γ, a, rfl⟩, rfl⟩; exact (co _ _ _ _ _ p d m' _ (cl γ a)).1) fun b k => by
       obtain ⟨_, ⟨γ, a, z, c, rfl⟩, r⟩ := h b k
@@ -160,7 +160,7 @@ theorem ofNatCond (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2
   exact ⟨z, c, coreCondition_24 m p (dvd_mul_left n 3) ⟨_, inlEqOne_2 ε z ▸ ((m0 D T σ _ _ v k).2.2.1 ε⁻¹ (inv_mem (subMembershipLePow d a₂))).1,
     (one_mul (u (3 * n))).subst (expSym_5 (((canonicalHeights D _).1 _).1 (inv_mem a₂)).2 r)⟩⟩
 
-theorem dvdRflAlg (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) (fpImpl : TorCondition) (alg : CharZeroFamCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (arrGt : F.IsOpenSubmoduleSubmoduleCondition) (hx : mvPolynomialInProof_2.CastGtContinuousOnCondition) (m0 : modelInProof_2) (tr : ClosedEvalDistinctCondition)
+theorem dvdRflAlg (base : SubringBaseCondition) (argumentInProof_465 : CharZeroFamCondition_2) (fpImpl : TorCondition) (alg : CharZeroFamCondition) (dimInProof_2 : F.LieValuationPrimesCondition) (arrGt : F.IsOpenSubmoduleSubmoduleCondition) (hx : mvPolynomialInProof_2.CastGtContinuousOnCondition) (m0 : modelInProof_2) (tr : ClosedEvalDistinctCondition)
     (ofNatCond : logHeightDistinct) (ofNatCond_2 : matrixLeSubmodule) : evalNeEvalEval := by
   intro D T σ y' y u₀ U y₀ co m ht
   obtain ⟨_, θ, 𝒯, b⟩ := base D 3 three_pos dvd_rfl
@@ -169,9 +169,9 @@ theorem dvdRflAlg (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2
   replace tr := tr D 3 _ θ 𝒯 three_pos dvd_rfl b T
   have submoduleInProof_90 := (tr _ _ _ _ co m' _ (alg U y₀ ht.1).1.1).2.2.1 (alg U y₀ ht.1).1
   rw [← fl 3 three_pos] at submoduleInProof_90
-  obtain ⟨B, h, U', hB, hh, ⟨w, hw, argumentInProof_399⟩, evalEqFderiv, vanishingIdealEqIdeal, tiImpl, mono⟩ := fpImpl D 3 _ θ 𝒯 three_pos dvd_rfl b _ submoduleInProof_90
+  obtain ⟨B, h, U', hB, hh, ⟨w, hw, argumentInProof_399⟩, argumentInProof_463, vanishingIdealEqIdeal, tiImpl, mono⟩ := fpImpl D 3 _ θ 𝒯 three_pos dvd_rfl b _ submoduleInProof_90
   obtain ⟨c, e, -⟩ := tr _ _ _ _ co m _ (powZeroTransLeMem hh)
-  obtain ⟨⟨S, s1, s2⟩, s3Impl⟩ := (evalGt D 3 _ θ 𝒯 three_pos dvd_rfl b _).1 c
+  obtain ⟨⟨S, s1, s2⟩, s3Impl⟩ := (argumentInProof_465 D 3 _ θ 𝒯 three_pos dvd_rfl b _).1 c
   obtain ⟨f, f1, z, z1Impl, z2Impl⟩ : ∃ f ∈ S, ∃ z ∈ D.submoduleSubmodule U y₀, f z ≠ 0 := by
     by_contra! k
     obtain ⟨t, a, r⟩ := hw
@@ -180,7 +180,7 @@ theorem dvdRflAlg (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2
   obtain ⟨x, x1, hg⟩ := arrGt D U y₀ O ht.1 oneMemPow ⟨z, (powBoundInProof.subset ⟨z2Impl, z1Impl.1⟩).1, z1Impl⟩
   obtain ⟨x'', r⟩ := gEqInl m0 m three_pos dvd_rfl hg.1.1
   have k : x'' ∈ evalDistinct (flip (T.CoreConditionGeneralPosition σ u₀ 3)) (fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y₀)) := ⟨x, xInclusion _ _ hg.1, r⟩
-  obtain ⟨ε, a, x', hx', rfl⟩ := evalEqFderiv x'' k fun h0 => (powBoundInProof.symm.subset ⟨x1, hg.1.1⟩).1
+  obtain ⟨ε, a, x', hx', rfl⟩ := argumentInProof_463 x'' k fun h0 => (powBoundInProof.symm.subset ⟨x1, hg.1.1⟩).1
     ((s2.subset ⟨x'', ⟨wSubsetX_2 submoduleInProof_90.1 k, h0⟩, r⟩).2 f f1)
   obtain ⟨v, m₁, -⟩ := r
   have m₂ := ((m0 D T σ _ x v m₁).2.2.1 ε⁻¹ (inv_mem a)).2
@@ -190,6 +190,6 @@ theorem dvdRflAlg (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2
   rw [arithmeticActionEqX_2 (hg.2 δ⁻¹ (inv_mem a') (by rwa [← t2, inlEqOne_2])), ← matrixIdentity_28 hg.1.2] at finrankBound_4
   exact ⟨U', x', x, _, (tiImpl x' hx').1, hg, m₂, ofNatCond_2 D T σ x' x _ U U' B m₂ (((dimInProof_2 D U y₀).2 ht).1 x hg.1) (matrixIdentity_28 hg.1.2 ▸ hg :)
     hx' finrankBound_4 (tiImpl x' hx').1 mono, (submoduleInProof_90.2.2 _ _ (alg U' x' (tiImpl x' hx').1.1).1.1 (powZeroTransLeMem hh) fun t a => (em (h t = 0)).elim
-      (fun z => .inr ⟨wSubsetX_2 submoduleInProof_90.1 a, z⟩) fun z => .inl (lieSubset (tiImpl x' hx').2 (evalEqFderiv t a z))).resolve_right fun s => argumentInProof_399 (s hw).2⟩
+      (fun z => .inr ⟨wSubsetX_2 submoduleInProof_90.1 a, z⟩) fun z => .inl (lieSubset (tiImpl x' hx').2 (argumentInProof_463 t a z))).resolve_right fun s => argumentInProof_399 (s hw).2⟩
 
 end PureShimura.AdelicGaloisAction.MvPolynomialBallCondition

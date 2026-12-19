@@ -14,18 +14,18 @@ variable {A A' κ κ' : Type}
 
 def MatrixSubmoduleCondition : Prop := ∀ (κ : Type) [Fintype κ] (P : Ideal (MvPolynomial κ ℂ)) h, P.IsPrime → h ∉ P →
   zeroLocus ℂ P ⊆ closure {y ∈ zeroLocus ℂ P | eval y h ≠ 0}
-theorem den (sp : IsDomainFiniteTypeCondition) (totalDegreeIffEval : MatrixSubmoduleCondition) [Fintype κ] {R : Type} [CommRing R] [IsDomain R] [Algebra ℂ R] [Algebra.FiniteType ℂ R]
+theorem den (sp : IsDomainFiniteTypeCondition) (argumentInProof_518 : MatrixSubmoduleCondition) [Fintype κ] {R : Type} [CommRing R] [IsDomain R] [Algebra ℂ R] [Algebra.FiniteType ℂ R]
     (φ : MvPolynomial κ ℂ →ₐ[ℂ] R) {h : R} (h0 : h ≠ 0) :
     zeroLocus ℂ (RingHom.ker φ) ⊆ closure {y | ∃ ψ : R →+* ℂ, ψ h ≠ 0 ∧ ∀ f, ψ (φ f) = eval y f} := by
   have : Algebra.FiniteType φ.range R := .of_restrictScalars_finiteType ℂ _ _
   obtain ⟨⟨_, d, rfl⟩, d0, hd⟩ := sp φ.range R Subtype.val_injective h h0
-  refine (totalDegreeIffEval κ _ d (RingHom.ker_isPrime φ) fun z => d0 (Subtype.ext z)).trans (closure_mono fun y ⟨u, v⟩ => ?_)
+  refine (argumentInProof_518 κ _ d (RingHom.ker_isPrime φ) fun z => d0 (Subtype.ext z)).trans (closure_mono fun y ⟨u, v⟩ => ?_)
   obtain ⟨χ, e⟩ : ∃ χ : φ.range →+* ℂ, ∀ f, χ (φ.rangeRestrict f) = eval y f :=
     ⟨φ.rangeRestrict.toRingHom.liftOfSurjective φ.rangeRestrict_surjective ⟨eval y, fun f z => u f (congrArg Subtype.val z)⟩,
       fun f => RingHom.liftOfRightInverse_comp_apply _ _ _ _ f⟩
   obtain ⟨ψ, a, b⟩ := hd ℂ χ ((e d).trans_ne v)
   exact ⟨ψ, a, fun f => (b (φ.rangeRestrict f)).trans (e f)⟩
-theorem chartImpl (sp : IsDomainFiniteTypeCondition) (totalDegreeIffEval : MatrixSubmoduleCondition) [Fintype κ] [Fintype κ'] {P : Ideal (MvPolynomial κ' ℂ)} (pr : P.IsPrime) (Q : κ → MvPolynomial κ' ℂ) {g h}
+theorem chartImpl (sp : IsDomainFiniteTypeCondition) (argumentInProof_518 : MatrixSubmoduleCondition) [Fintype κ] [Fintype κ'] {P : Ideal (MvPolynomial κ' ℂ)} (pr : P.IsPrime) (Q : κ → MvPolynomial κ' ℂ) {g h}
     (g0Impl : g ∉ P) (h0 : h ∉ P) {y : κ → ℂ}
     (hy : ∀ f, (∀ x ∈ zeroLocus ℂ P, eval x g ≠ 0 → eval (fun i => eval x (Q i) / eval x g) f = 0) → eval y f = 0) :
     y ∈ closure {y | ∃ x ∈ zeroLocus ℂ P, eval x g ≠ 0 ∧ eval x h ≠ 0 ∧ y = fun i => eval x (Q i) / eval x g} := by
@@ -41,7 +41,7 @@ theorem chartImpl (sp : IsDomainFiniteTypeCondition) (totalDegreeIffEval : Matri
     have := congrArg ψ lieLeNorm
     rw [map_mul, map_one, e] at this
     exact ⟨left_ne_zero_of_mul_eq_one this, fun i => by rw [aeval_X, map_mul, e, eq_inv_of_mul_eq_one_right this, div_eq_mul_inv]⟩
-  refine closure_mono ?_ (den sp totalDegreeIffEval φ (h := ι h) (fun z => h0 (Ideal.Quotient.eq_zero_iff_mem.1 (IsLocalization.injective R le
+  refine closure_mono ?_ (den sp argumentInProof_518 φ (h := ι h) (fun z => h0 (Ideal.Quotient.eq_zero_iff_mem.1 (IsLocalization.injective R le
     (z.trans (map_zero _).symm)))) fun f z => hy f fun x u w => ?_)
   · rintro y ⟨ψ, a, b⟩
     have e : ∀ G, ψ (ι G) = eval (fun i => ψ (ι (X i))) G := RingHom.congr_fun (f := ψ.comp ι)
@@ -115,8 +115,8 @@ theorem submonoidEnd_2.existsValuationSubringAlgebraMap (c : ClosedImpl X' (isHo
   · obtain ⟨_, P, -, -, rfl⟩ := t u
     exact ((P.continuous_eval.comp_continuousOn (continuousOn_pi.2 h.addBound_2.2)).mono s).preimage_isClosed_of_isClosed k.isClosed
       isClosed_singleton
-variable (totalDegreeIffEval : MatrixSubmoduleCondition)
-include totalDegreeIffEval
+variable (argumentInProof_518 : MatrixSubmoduleCondition)
+include argumentInProof_518
 theorem submonoidEnd_2.closedMulIdentity (o : Subvariety X' (isHomogeneousIdentity carrierInProof) W) (s : W ⊆ up X' carrierInProof J X) : ClosedImpl X (isHomogeneousIdentity Θ) (mulIdentity_9 X Θ J W) :=
     closedIffMvPolynomial.2 ⟨fun _ u => u.1, fun p a n => by_contra fun z => n (by
   have z : ∀ k (P : MvPolynomial κ ℂ), P.IsHomogeneous k → (∀ q ∈ mulIdentity_9 X Θ J W, eval (Θ q) P = 0) → eval (Θ p) P = 0 :=
@@ -149,7 +149,7 @@ theorem submonoidEnd_2.closedMulIdentity (o : Subvariety X' (isHomogeneousIdenti
       (fun c => (h.addBound_2.1 c).mono fun x u => s1 u.1) (s3Impl.mono fun y u x ⟨v, t, t1, t2, t3Impl⟩ w e => let ⟨q, k, l⟩ := u x v w e
         ⟨q, ⟨k, s1 k, t, t1, mulNeZeroSmulSmul t2 (invNeZeroSmulSmul l), t3Impl⟩, l⟩) cl
     exact ⟨a, q', u', mulNeZeroSmulSmul e' (invNeZeroDivEqInvMul w c0 e), v⟩
-  refine closure_mono ?_ (chartImpl G.f.coeffX_11 totalDegreeIffEval pr Q (fun x => (nz _ b n0).2 (evalEqZero_31.1 x _ argumentInProof_399 c1)) χ fun f y => ?_)
+  refine closure_mono ?_ (chartImpl G.f.coeffX_11 argumentInProof_518 pr Q (fun x => (nz _ b n0).2 (evalEqZero_31.1 x _ argumentInProof_399 c1)) χ fun f y => ?_)
   · rintro _ ⟨x, u, v, w, rfl⟩
     obtain ⟨y, y1Impl, -, rfl⟩ := (k2Impl _ fun f u => evalEqZero_31.2 fun y v => evalEqZero_31.1 u y ((closedIffMvPolynomial.1 o.1).1 v)).1 x u ⟨T, t, by
       simpa only [map_prod, eval_X] using w⟩
@@ -164,7 +164,7 @@ theorem submonoidEnd_2.closedMulIdentity (o : Subvariety X' (isHomogeneousIdenti
     exact ⟨(s v).1, t, ⟨t1, (f2 _).2 fun _ => (congrArg (eval · f) (rtImpl t t1 r2).2).symm.trans
       (y _ (fun P u => evalEqZero_31.1 u _ t2 r1) r2)⟩, t3Impl⟩)⟩
 theorem submonoidEnd_2.closedConditionMulIdentity (o : Subvariety X' (isHomogeneousIdentity carrierInProof) W) (s : W ⊆ up X' carrierInProof J X) : Subvariety X (isHomogeneousIdentity Θ) (mulIdentity_9 X Θ J W) :=
-  ⟨h.closedMulIdentity G totalDegreeIffEval o s, let ⟨_, m⟩ := o.2.1; (h.ex o.1 s m).imp fun _ u => u.1, fun _ _ y z t =>
+  ⟨h.closedMulIdentity G argumentInProof_518 o s, let ⟨_, m⟩ := o.2.1; (h.ex o.1 s m).imp fun _ u => u.1, fun _ _ y z t =>
     (o.2.2 _ _ (h.closedInProof_18 y) (h.closedInProof_18 z) fun _ m => let ⟨p, u, _, v⟩ := h.ex o.1 s m
       (t u).imp (fun k => ⟨(s m).1, p, k, v⟩) fun k => ⟨(s m).1, p, k, v⟩).imp (h.mulIdentitySubsetZ y) (h.mulIdentitySubsetZ z)⟩
 theorem submonoidEnd_2.dimIdentity_16 (o : Subvariety X' (isHomogeneousIdentity carrierInProof) W) (s : W ⊆ up X' carrierInProof J X) : dim X (isHomogeneousIdentity Θ) (mulIdentity_9 X Θ J W) = dim X' (isHomogeneousIdentity carrierInProof) W := by
@@ -180,17 +180,17 @@ theorem submonoidEnd_2.dimIdentity_16 (o : Subvariety X' (isHomogeneousIdentity 
       obtain ⟨v, t⟩ := c2 (Fin.last n).castSucc
       obtain ⟨f, e⟩ := prodEqMul _ (m1 _ _ o.1 (h.closedInProof_18 v.1))
       obtain ⟨_, ⟨Y, ⟨⟨y1Impl, y2⟩, -⟩, rfl⟩, y⟩ := (toNNRealSubmodule _ (f.image (mulIdentity_9 X Θ J)) (forall_mem_image.2 fun Y y =>
-        h.closedMulIdentity G totalDegreeIffEval y.1.1 fun w m => s (y.1.2 m).1)).2 _ v fun q m => by
+        h.closedMulIdentity G argumentInProof_518 y.1.1 fun w m => s (y.1.2 m).1)).2 _ v fun q m => by
           obtain ⟨a, p, b, k, l⟩ := t m
           obtain ⟨Y, y, u⟩ := e.le ⟨l, h.mem b, p, qMemW v.1 m b (invNeZeroSmulSmul k), oneNeZeroOneSmul_3 _⟩
           exact ⟨_, ⟨Y, y, rfl⟩, a, p, b, k, u⟩
       refine (ih Y y1Impl (fun w m => s (y2 m).1) ⟨fun i => c i.castSucc, c1.comp Fin.strictMono_castSucc, fun i =>
         ⟨(c2 _).1, Subset.trans (c1.monotone (Fin.castSucc_le_castSucc_iff.2 i.le_last)) y⟩⟩).trans_lt ((sizeInProof Y y1Impl).2 W o
         ⟨fun w m => (y2 m).1, fun k => (c1 (Fin.castSucc_lt_last _)).2 ((c2 _).2.trans (h.mulIdentitySubsetZ v.1 fun w m => (y2 (k m)).2))⟩)
-  refine le_antisymm (le _ W o s (addLePow _ (h.closedConditionMulIdentity G totalDegreeIffEval o s)).1.1) ((addLePow _ (h.closedConditionMulIdentity G totalDegreeIffEval o s)).1.2 ?_)
+  refine le_antisymm (le _ W o s (addLePow _ (h.closedConditionMulIdentity G argumentInProof_518 o s)).1.1) ((addLePow _ (h.closedConditionMulIdentity G argumentInProof_518 o s)).1.2 ?_)
   obtain ⟨c, c1, c2⟩ := (sizeInProof W o).1.1
   refine ⟨fun i => mulIdentity_9 X Θ J (c i), fun i k l => ⟨mono (c1 l).1, fun t => ?_⟩, fun i =>
-    ⟨h.closedConditionMulIdentity G totalDegreeIffEval (c2 i).1 ((c2 i).2.trans s), mono (c2 i).2⟩⟩
+    ⟨h.closedConditionMulIdentity G argumentInProof_518 (c2 i).1 ((c2 i).2.trans s), mono (c2 i).2⟩⟩
   obtain ⟨𝒞, f, a, b⟩ := h.fin _ (c2 i).1.1
   obtain ⟨Y, y, u⟩ := (maxLeMaxRightMap 𝒞 f fun Y u => (a Y u).1).2 _ (c2 k).1 fun w m => by
     obtain ⟨p, u, -, v⟩ := h.ex (c2 k).1.1 ((c2 k).2.trans s) m

@@ -59,7 +59,7 @@ theorem addBoundCanonicalHeights (cn : BasisAevalIdentityCondition) (addBound_2 
       have p := (Subgroup.pow_mem_of_relIndex_ne_zero_of_dvd lv.2.1.ne' (mul_mem (mul_mem d m) (inv_mem d)) fun m m0 m1 =>
         Nat.dvd_factorial m0 (m1.trans lv.2.2)).1
       rw [updateEqArithmeticAction cn (canonicalHeightsMulNonneg (pow_mem m _)) hy, ← isSl2TripleInProof cn (auImpl p) (canonicalHeightsMulNonneg d) (h _ p) hy, conj_pow, inv_mul_cancel_right]
-  obtain ⟨𝒞, fin, grImpl, evalEqFderiv⟩ := redMemPts D
+  obtain ⟨𝒞, fin, grImpl, argumentInProof_463⟩ := redMemPts D
   have : Finite (D.subMembership 3 ⧸ Γ.subgroupOf (D.subMembership 3)) := Nat.finite_of_card_ne_zero lv.2.1.ne'
   obtain ⟨n, hn⟩ := (eventually_all.2 fun q : D.subMembership 3 ⧸ Γ.subgroupOf (D.subMembership 3) => (eventually_all_finite fin).2 fun a ha => by
     have d := (q.out⁻¹).2
@@ -73,7 +73,7 @@ theorem addBoundCanonicalHeights (cn : BasisAevalIdentityCondition) (addBound_2 
       arithmeticAction γ y ∈ a.set → ‖idealInProof D (q.out⁻¹ : D.subMembership 3) k φ (arithmeticAction γ y)‖ ≤ n * (1 + ‖y‖) ^ n).exists
   obtain ⟨C, r, C0, hC⟩ := oneLeCastGt (D := D) cn
   refine ⟨C ^ k * n, r * k + n, fun y hy => ?_⟩
-  obtain ⟨γ, m, a, ha, p⟩ := evalEqFderiv y hy
+  obtain ⟨γ, m, a, ha, p⟩ := argumentInProof_463 y hy
   obtain ⟨h, submoduleGt_4⟩ := QuotientGroup.mk_out_eq_mul (Γ.subgroupOf (D.subMembership 3)) ⟨γ, m⟩
   have v := hn (QuotientGroup.mk ⟨γ, m⟩) a ha y hy γ (canonicalHeightsMulNonneg m) p
   have hi : (((⟨γ, m⟩ * h.1)⁻¹ : D.subMembership 3) : memPts D.n) * γ ∈ Γ := by

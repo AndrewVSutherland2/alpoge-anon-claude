@@ -155,7 +155,7 @@ end SubAntiAntitoneCastSuccLeSuccData
 
 theorem stepBoundInProof_23 (V : M.F) {η : ℝ} (hη : 0 < η) : ∃ (C : M.SubAntiAntitoneCastSuccLeSuccData) (c : Fin C.n → ℝ),
     (∀ j, C.c j = ⊤ ∨ C.c j = ⊥ ∨ ∃ a, C.c j = V.step a) ∧ radius (C.mvPolynomialPolynomial_2 c V) ≤ η := by
-  obtain ⟨W, fin, steps, isOpenMemTarget⟩ := V.rangeStrictBound_2 hη
+  obtain ⟨W, fin, steps, argumentInProof_479⟩ := V.rangeStrictBound_2 hη
   obtain ⟨n, β, mono, top, eq⟩ := L2Filtration.strictMonoEqStep fin
   let c : Fin (n + 2) → M.Sub Unit := fun i => if h : (i : ℕ) < n + 1 then W.step (β ⟨i, h⟩) else ⊥
   have anti : Antitone c := fun i j hij => by
@@ -179,7 +179,7 @@ theorem stepBoundInProof_23 (V : M.F) {η : ℝ} (hη : 0 < η) : ∃ (C : M.Sub
     exacts [steps _, .inr (.inl rfl)]
   · have := C.distBound_243 β V W
     rw [C.valueEqZero_704 h₁ h₂] at this
-    exact this.trans isOpenMemTarget.le
+    exact this.trans argumentInProof_479.le
 
 end FiniteMassSubmoduleSystem
 end ArithmeticProofFramework

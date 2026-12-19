@@ -49,12 +49,12 @@ theorem filterLeMvPolynomial (hn : 0 < R.n) (d : BaseRedAlgebraMapOnFunData R) :
   refine ⟨T * (M + s), fun N hN inlInr ε hε => ?_⟩
   obtain ⟨r, hr, hr₁, hr₂⟩ := distStrictBound R.n (T * s) (half_pos hε)
   obtain ⟨v, hvImpl, hv₁, hv₂⟩ := powPos_3 M (5 * T ^ (3 / 4 : ℝ) * (M + s)) (half_pos hε)
-  obtain ⟨τ, off, count, hValuationSubringBound, mvPolynomialInProof_4⟩ := AsymptoticsMeasureRealNonnegTheory.tNeZMod W d hN inlInr hr hvImpl
+  obtain ⟨τ, off, count, hValuationSubringBound, argumentInProof_490⟩ := AsymptoticsMeasureRealNonnegTheory.tNeZMod W d hN inlInr hr hvImpl
   have hAddEqBy_134 : τ.𝔞 ≤ v * (M + s) := by
     rw [hValuationSubringBound]
     gcongr
     exact mul_le_of_le_one_left hs hr₁
-  refine ⟨τ, fun k => Eventually.of_forall (off k), ?_, ?_, fun x => le_trans ?_ (mvPolynomialInProof_4 x)⟩
+  refine ⟨τ, fun k => Eventually.of_forall (off k), ?_, ?_, fun x => le_trans ?_ (argumentInProof_490 x)⟩
   · calc τ.bound ≤ 5 * (τ.m : ℝ) ^ (3 / 4 : ℝ) * (v * (M + s)) := by
           rw [ConeActMulActionDepthData.CharZeroInjectiveCondition.bound]
           gcongr
@@ -73,12 +73,12 @@ theorem distNonnegLeOfForallPosLeAddLe_2 (hn : 0 < R.n) (d : BaseRedAlgebraMapOn
   obtain ⟨C, hC⟩ := W.filterLeMvPolynomial hn d
   have hx : 0 ≤ idealEqLog x := dist_nonneg
   refine le_of_forall_pos_le_add fun δ hδ => ?_
-  obtain ⟨τ, -, bound, -, mvPolynomialInProof_4⟩ := hC 1 (UltrafilterFilterAtTopUniformOnData.cGt 1) (fun _ => one_pos) (δ / (2 * idealEqLog x + 1)) (by positivity)
+  obtain ⟨τ, -, bound, -, argumentInProof_490⟩ := hC 1 (UltrafilterFilterAtTopUniformOnData.cGt 1) (fun _ => one_pos) (δ / (2 * idealEqLog x + 1)) (by positivity)
   have small : δ / (2 * idealEqLog x + 1) * (2 * idealEqLog x) ≤ δ := by
     rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
     gcongr
     linarith
-  linarith [W.hMvPolynomialLeBound τ x, mvPolynomialInProof_4 x, mul_le_mul_of_nonneg_right bound hx]
+  linarith [W.hMvPolynomialLeBound τ x, argumentInProof_490 x, mul_le_mul_of_nonneg_right bound hx]
 
 theorem matrixBound_68 (hn : 0 < R.n) {σ : Type} [Fintype σ] {Z : σ → IntVariableSeq} {z : σ → ℕ → ℝ}
     (h : ∀ α, R.MeasureUniformOnCondition (Z α) (z α)) {t : σ → ℝ}
@@ -113,10 +113,10 @@ theorem sumIdentity_75 (hn : 0 < R.n) {σ : Type} [Fintype σ] {Z : σ → IntVa
 
 theorem univInProof_4 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) (hd : 0 < 𝔭.depth R) : W.toConeActMulActionDepthData.RangeValuationSubringCondition 𝔭 Set.univ := by
   intro σ _ Z z hZImpl _
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 hZImpl
   refine W.toConeActMulActionDepthData.boundSubsingleton h hd ?_
   rintro _ ⟨a, rfl⟩ _ ⟨a', rfl⟩ t
-  rw [← W.toConeActMulActionDepthData.combIdentityFamEq evalEqZero_3, ← W.toConeActMulActionDepthData.addIdentity_24 evalEqZero_3, W.sumIdentity_75 hn hZImpl, W.sumIdentity_75 hn hZImpl, W.sumIdentity_75 hn hZImpl,
+  rw [← W.toConeActMulActionDepthData.combIdentityFamEq argumentInProof_464, ← W.toConeActMulActionDepthData.addIdentity_24 argumentInProof_464, W.sumIdentity_75 hn hZImpl, W.sumIdentity_75 hn hZImpl, W.sumIdentity_75 hn hZImpl,
     ← Finset.sum_add_distrib]
   simp only [eNNRealLeMetric, Pi.add_apply, NNReal.coe_add, add_mul, Finset.sum_add_distrib]
 end DistGtValuationSubringFilterDepth

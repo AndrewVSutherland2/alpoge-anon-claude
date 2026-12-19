@@ -5,8 +5,8 @@ import P.TranscendenceValuations.EffectiveIdealMembership.Ideal
 set_option autoImplicit false
 namespace UniformPoints.IrreducibleOrFactorSubsetSdiffTheory
 open MvPolynomial
-theorem uniformPoints_21 (dom : ErgodicHeights.A.IsAlgClosedDenCondition) (K : EffectiveDefinability.subalgebraInProof_5.SchemeBranchSmoothCurveIntegralData) (logLeNatAbs : EffectiveDefinability.subalgebraInProof_5.EncArrCondition) (exs : EffectiveDefinability.mvPolynomialDistBound.SubalgebraEndCondition_3) (constantZeroIdeal : EffectiveDefinability.ValuationSubringEvalCondition) (constantZeroDom : EffectiveDefinability.IdealValuationSubringCondition_4) : UniformPoints.ComputableUniformlyCondition := by
-  obtain ⟨L⟩ := logLeNatAbs
+theorem uniformPoints_21 (dom : ErgodicHeights.A.IsAlgClosedDenCondition) (K : EffectiveDefinability.subalgebraInProof_5.SchemeBranchSmoothCurveIntegralData) (argumentInProof_481 : EffectiveDefinability.subalgebraInProof_5.EncArrCondition) (exs : EffectiveDefinability.mvPolynomialDistBound.SubalgebraEndCondition_3) (constantZeroIdeal : EffectiveDefinability.ValuationSubringEvalCondition) (constantZeroDom : EffectiveDefinability.IdealValuationSubringCondition_4) : UniformPoints.ComputableUniformlyCondition := by
+  obtain ⟨L⟩ := argumentInProof_481
   refine (SubsemiringDepSubringCondition.IrreducibleOrFactorSubsetSdiffTheory.existsComputableValuationSubring K exs L dom constantZeroIdeal constantZeroDom fun _ _ _ _ => EffectiveDefinability.MemIInfOfMemNoetherianTheory.atTopInProof_22).imp fun g h => ⟨h.1, fun σ ι κ _ _ α π q w l hq hw => ?_⟩
   cases isEmpty_or_nonempty κ
   · exact fun x hx P hP => hx P (by rw [eq_C_of_isEmpty P, totalDegree_C]; exact Nat.zero_le _) hP

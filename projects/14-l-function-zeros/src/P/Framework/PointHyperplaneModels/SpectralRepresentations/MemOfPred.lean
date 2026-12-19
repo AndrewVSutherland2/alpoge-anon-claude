@@ -39,7 +39,7 @@ def memOfPred (p : ℕ) (l g ε : ℝ≥0) (μ : ℝ) : ℝ :=
 theorem tendstoGt_35 {l : ℝ≥0} (hl : 0 < l) (g : ℝ≥0) {μ : ℝ} (hμ : 0 < μ)
     (h : roundUpToScaledPow p l μ ≠ l) :
     Tendsto (fun ε => memOfPred p l g ε μ) (𝓝[>] 0) (𝓝 0) := by
-  have isOpenMemTarget : ∀ f : ℝ≥0 → ℝ≥0, Continuous f → f 0 = l →
+  have argumentInProof_479 : ∀ f : ℝ≥0 → ℝ≥0, Continuous f → f 0 = l →
       ∀ᶠ ε in 𝓝[>] 0, roundUpToScaledPow p (f ε) μ = roundUpToScaledPow p l μ := fun f hf h0 => by
     have := (NNReal.continuous_coe.comp hf).tendsto 0
     rw [Function.comp_apply, h0] at this
@@ -52,9 +52,9 @@ theorem tendstoGt_35 {l : ℝ≥0} (hl : 0 < l) (g : ℝ≥0) {μ : ℝ} (hμ : 
       nhdsWithin_le_nhds
   refine hq.congr' ?_
   have hupImpl : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0, roundUpToScaledPow p (l + ε * g : ℝ≥0) μ = roundUpToScaledPow p l μ :=
-    isOpenMemTarget _ (by fun_prop) (by simp)
+    argumentInProof_479 _ (by fun_prop) (by simp)
   have hdn : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0, roundUpToScaledPow p (l - ε * g : ℝ≥0) μ = roundUpToScaledPow p l μ :=
-    isOpenMemTarget _ (by fun_prop) (by simp)
+    argumentInProof_479 _ (by fun_prop) (by simp)
   filter_upwards [hupImpl, hdn, hs, self_mem_nhdsWithin] with ε hupImpl hdn hs hε
   simp only [memOfPred, powEqLogbPrime]
   rw [hupImpl, hdn, NNReal.coe_sub hs.le, NNReal.coe_add, NNReal.coe_mul]

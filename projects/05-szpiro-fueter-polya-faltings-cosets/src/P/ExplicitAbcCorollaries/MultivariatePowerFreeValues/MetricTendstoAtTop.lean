@@ -50,24 +50,24 @@ theorem metricTendstoAtTop : CorollariesUpdateConditionCondition_2 := by
   have hX2 : X₂ ≤ X := le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) hX
   have hXPos : 0 < X := lt_of_lt_of_le one_pos (le_trans (le_max_right _ _) hX)
   have hL : 0 < X ^ η := Real.rpow_pos_of_pos hXPos η
-  obtain ⟨ValuationCondition, filterInProof_55⟩ : ∃ ValuationCondition : (Fin n → ℤ) → Prop, ValuationCondition = fun x =>
+  obtain ⟨argumentInProof_520, filterInProof_55⟩ : ∃ argumentInProof_520 : (Fin n → ℤ) → Prop, argumentInProof_520 = fun x =>
       ∀ p ∈ (range (z + 1)).filter Nat.Prime, ¬ (p : ℤ) ^ k ∣ MvPolynomial.eval x F :=
     ⟨_, rfl⟩
   classical
   have hDvdTrans : ∀ (x : Fin n → ℤ) (i : Fin n),
-      ValuationCondition (x + Pi.single i (Q : ℤ)) ↔ ValuationCondition x := by
+      argumentInProof_520 (x + Pi.single i (Q : ℤ)) ↔ argumentInProof_520 x := by
     intro x i
     subst filterInProof_55
     refine forall₂_congr fun p hp => not_congr ?_
     apply dvd_iff_dvd_of_dvd_sub
     refine dvd_trans ?_ (qDvdMvPolynomial F (Q : ℤ) x i)
     exact_mod_cast Finset.dvd_prod_of_mem (fun p => p ^ k) hp
-  have hG₀ : (#{x ∈ Icc (0 : Fin n → ℤ) (fun _ => (Q : ℤ) - 1) | ValuationCondition x} : ℝ) =
+  have hG₀ : (#{x ∈ Icc (0 : Fin n → ℤ) (fun _ => (Q : ℤ) - 1) | argumentInProof_520 x} : ℝ) =
       (Q : ℝ) ^ n * powerFreePartialProduct F k z := by
     subst filterInProof_55
     convert hclosedInProof_4 n F k z
   have hNatDegreeEqLeAntisymm : (0 : ℝ) < (Q : ℝ) ^ n := pow_pos (by exact_mod_cast hQPos) n
-  have shiftInProof_6 := hdescInProof_3 n ValuationCondition Q hQPos hDvdTrans a b (X ^ η) hL fun i => (hENNRealEqBy i).2.2
+  have shiftInProof_6 := hdescInProof_3 n argumentInProof_520 Q hQPos hDvdTrans a b (X ^ η) hL fun i => (hENNRealEqBy i).2.2
   rw [hG₀, mul_div_assoc, mul_div_cancel_left₀ _ hNatDegreeEqLeAntisymm.ne'] at shiftInProof_6
   have hT : (iccFilter F z a b : ℝ) ≤ δ / 3 * #(Icc a b) := by
     refine le_trans ?_ (hX₁ X hX1 a b hENNRealEqBy)
@@ -76,14 +76,14 @@ theorem metricTendstoAtTop : CorollariesUpdateConditionCondition_2 := by
     simp only [mem_filter] at hx ⊢
     obtain ⟨hxB, p, hp, hPowEqPolynomial_2, hd⟩ := hx
     exact ⟨hxB, p, hp, lt_of_le_of_lt (le_max_left _ _) hPowEqPolynomial_2, hd⟩
-  have pointInProof_17 : (mvPowerFreeCount F k a b : ℝ) ≤ #{x ∈ Icc a b | ValuationCondition x} := by
+  have pointInProof_17 : (mvPowerFreeCount F k a b : ℝ) ≤ #{x ∈ Icc a b | argumentInProof_520 x} := by
     unfold mvPowerFreeCount
     refine Nat.cast_le.2 (card_le_card fun x hx => ?_)
     simp only [mem_filter] at hx ⊢
     refine ⟨hx.1, ?_⟩
     subst filterInProof_55
     exact fun p hp => hx.2.2 p (mem_filter.1 hp).2
-  have encodeInProof_10 : (#{x ∈ Icc a b | ValuationCondition x} : ℝ) ≤
+  have encodeInProof_10 : (#{x ∈ Icc a b | argumentInProof_520 x} : ℝ) ≤
       (mvPowerFreeCount F k a b : ℝ) + iccFilter F z a b := by
     unfold mvPowerFreeCount iccFilter
     rw [← Nat.cast_add, Nat.cast_le]

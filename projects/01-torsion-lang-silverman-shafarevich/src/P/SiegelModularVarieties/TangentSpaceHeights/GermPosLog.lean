@@ -30,11 +30,11 @@ def SubfieldDerivationCondition : Prop := ∀ (S : UltrafilterNumberFieldPosGerm
   (∀ i j, δ i (S.idealIdentity (ξ j)) = S.idealIdentity (finiteIndexInProof_24 i j)) → (∀ m, @submoduleInProof_3 (S.k m) (S.existsNumberFieldFinrank m) (supportLeLog m) (w m)) →
   Tendsto (fun m => w m / S.h m) S.𝒰 (𝓝 0) →
   (∀ᶠ m in (S.𝒰 : Filter ℕ), (∀ b, x m b ≠ 0) ∧ ∀ (v : AbsoluteValue (S.k m) ℝ) (s : ℝ), 0 ≤ s →
-    (∀ p q, v (p + q) ≤ Real.exp s * max (v p) (v q)) → ∃ (I : Fin ρ → ν) (logLeNatAbs : Fin ρ → Bool),
-      (Matrix.of fun i j => finiteIndexInProof_24 i (I j) m).det ≠ 0 ∧ (∀ j, logLeNatAbs j = true → ξ (I j) m ≠ 0 ∧ ∀ O : ValuationSubring ℂ,
+    (∀ p q, v (p + q) ≤ Real.exp s * max (v p) (v q)) → ∃ (I : Fin ρ → ν) (argumentInProof_481 : Fin ρ → Bool),
+      (Matrix.of fun i j => finiteIndexInProof_24 i (I j) m).det ≠ 0 ∧ (∀ j, argumentInProof_481 j = true → ξ (I j) m ≠ 0 ∧ ∀ O : ValuationSubring ℂ,
         (∀ p : S.k m, (p : ℂ) ∈ O ↔ v p ≤ 1) → ¬ supportLeLog m O → v (ξ (I j) m) = 1) ∧
       ∑ b, e b * Real.log (⨆ i, v (x m b i)) ≤ a * (Real.log (v (Matrix.of fun i j => finiteIndexInProof_24 i (I j) m).det) -
-        ∑ j, if logLeNatAbs j then Real.log (v (ξ (I j) m)) else 2 * posLog (v (ξ (I j) m))) + n * s) →
+        ∑ j, if argumentInProof_481 j then Real.log (v (ξ (I j) m)) else 2 * posLog (v (ξ (I j) m))) + n * s) →
   ∀ ε > 0, ∀ᶠ m in (S.𝒰 : Filter ℕ), ∑ b, e b * sInfAlg (fun i => (x m b i : ℂ)) ≤ ε * S.h m
 def UltrafilterDerivationCondition_2 : Prop := ∀ (𝒰 : Ultrafilter ℕ) (ν : Type) [Fintype ν] (ξ finiteIndexInProof_24 : ℕ → ν → ℂ)
   (δ : Derivation ℤ (Germ (𝒰 : Filter ℕ) ℂ) (Germ (𝒰 : Filter ℕ) ℂ)) (c : Set ν) (𝓔 : Finset (MvPolynomial ν ℤ)),

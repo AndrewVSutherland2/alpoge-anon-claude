@@ -94,19 +94,19 @@ theorem outMvPolynomialMap : MaxSynthPendingDepthDifferentiableTheory.CharZeroFa
       have w := ((hP p hp).2.2 p hp).1
       rw [piecewise_same] at w
       exact ⟨.inr (.inr (⟨l, hl⟩, u)), by simp, aevalNeIdeal (w (hP p hp).1) (fun j h => (g1 j h).2.2.1) a1 (fun j => (r1 j).2) v ev hu⟩) ne
-  have mapDomainEqDegree := fun a b (h : a ≤ b) => (al.2.2 a b S S).2.1 h le_rfl
+  have argumentInProof_483 := fun a b (h : a ≤ b) => (al.2.2 a b S S).2.1 h le_rfl
   have ackBound_5 : MaxSynthPendingDepthDifferentiableTheory.iteratedTower 2 S ^ (8 * S) ≤ MaxSynthPendingDepthDifferentiableTheory.iteratedTower (Λ.card + c + 7) S := by
-    refine le_trans ?_ (mapDomainEqDegree 3 _ (by omega))
+    refine le_trans ?_ (argumentInProof_483 3 _ (by omega))
     change (2 ^ 2 ^ S) ^ _ ≤ 2 ^ 2 ^ 2 ^ S
     rw [← pow_mul]
     refine Nat.pow_le_pow_right two_pos (le_trans ?_ (powBoundInProof_8 _ (by omega)))
     rw [pow_succ' _ 3]
     exact Nat.mul_le_mul_left _ (le_trans (by omega) (Nat.le_self_pow three_ne_zero _))
   have maxInProof : (MaxSynthPendingDepthDifferentiableTheory.iteratedTower (Λ.card + c + 7) S : ℝ) ^ 4 ≤ MaxSynthPendingDepthDifferentiableTheory.iteratedTower (Λ.card + c + 8) S := by
-    exact_mod_cast powBoundInProof_8 _ (expInProof_148.trans (mapDomainEqDegree 0 (Λ.card + c + 7) (by omega)))
-  have y1Impl : (1 : ℝ) ≤ MaxSynthPendingDepthDifferentiableTheory.iteratedTower (Λ.card + c + 7) S := by exact_mod_cast le_trans (by omega) (expInProof_148.trans (mapDomainEqDegree 0 _ (by omega)))
+    exact_mod_cast powBoundInProof_8 _ (expInProof_148.trans (argumentInProof_483 0 (Λ.card + c + 7) (by omega)))
+  have y1Impl : (1 : ℝ) ≤ MaxSynthPendingDepthDifferentiableTheory.iteratedTower (Λ.card + c + 7) S := by exact_mod_cast le_trans (by omega) (expInProof_148.trans (argumentInProof_483 0 _ (by omega)))
   have hSpanEqSubsetSpan : (MaxSynthPendingDepthDifferentiableTheory.iteratedTower (J.card + c + 2) (MaxSynthPendingDepthDifferentiableTheory.iteratedTower 2 S) : ℝ) ≤ MaxSynthPendingDepthDifferentiableTheory.iteratedTower (Λ.card + c + 7) S := by
-    rw [(al.2.2 _ _ S S).1]; exact_mod_cast mapDomainEqDegree _ _ (by have := card_le_card hJImpl; omega)
+    rw [(al.2.2 _ _ S S).1]; exact_mod_cast argumentInProof_483 _ _ (by have := card_le_card hJImpl; omega)
   have placeInProof_3 : E + 1 ≤ MaxSynthPendingDepthDifferentiableTheory.iteratedTower 2 S := by omega
   replace p2 := p2.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.2 (le_trans (by
     simp only [card_disjSum, card_univ, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, Fintype.card_coe]

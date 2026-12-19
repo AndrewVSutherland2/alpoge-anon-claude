@@ -22,18 +22,18 @@ theorem computableFunProp_2 (hβ : ∀ n, β n ≤ n) (s : ComputableMatrixCondi
     fun n K _ A e g F hb hd hK good => ?_⟩
   have dim := F.dim_eq
   subst dim
-  obtain ⟨Ω, j, fac, -, mapsToIdentity, span⟩ := s n K A _ _ _ _ hb hd hK good F.parameterExp
+  obtain ⟨Ω, j, fac, -, argumentInProof_484, span⟩ := s n K A _ _ _ _ hb hd hK good F.parameterExp
   replace hd := hd.trans (hβ n)
   obtain ⟨j', powEqU, pr⟩ := existsMatrixOfReal fac.1
-  obtain rfl : j = j' := mapsToIdentity.equivEqZero (mapsToIdentity.1.trans powEqU.1.symm)
+  obtain rfl : j = j' := argumentInProof_484.equivEqZero (argumentInProof_484.1.trans powEqU.1.symm)
   have card : Fintype.card (Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A) ⊕ Fin (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A)) ≤ t n := by
     rw [Fintype.card_sum, Fintype.card_fin]
     exact le_add_left (by omega)
   replace span : SubringMatrixAddSubgroupCondition j (-J _ ℤ) (t n) := fun T hT => (span T hT).imp fun _ h =>
     ⟨h.1, AddSubgroup.closure_mono (fun _ => And.imp_right (·.trans (Nat.cast_le.2 (Nat.le_add_right _ _)))) h.2⟩
-  exact ⟨MatrixTraceCondition_2.actionInProof (MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel mapsToIdentity (MatrixSquareAlternatingBlockData.adjointNorm pr card span))
+  exact ⟨MatrixTraceCondition_2.actionInProof (MatrixAddSubgroupCondition.adjointNorm fac F.periodComplex F.kernel argumentInProof_484 (MatrixSquareAlternatingBlockData.adjointNorm pr card span))
     (Nat.factorial_dvd_factorial (Nat.le_add_right _ _)), (MatrixDetCondition_5.existsIsUnitDet
-      (fac.altPos mapsToIdentity (Nat.factorial_ne_zero _) (f _ j _ _ card pr span))
+      (fac.altPos argumentInProof_484 (Nat.factorial_ne_zero _) (f _ j _ _ card pr span))
       (Nat.factorial_ne_zero _) F.periodComplex F.kernel).imp
       fun E h => MatrixAlternatingPosDefComplexData.actionInProof h (Nat.dvd_factorial (by positivity) (Nat.le_add_left _ _))⟩
 
@@ -65,10 +65,10 @@ theorem computableComputable (hβ : ∀ n, β n ≤ n) (f : ComputableAddSubgrou
     fun_prop
   refine ⟨fun n k => Q (factorialTowerConst (n + 8 + k.factorial) + S n + (9 * n + (F (S n + 16 * n + k)).factorial)),
     hH, fun n k K _ A σ U t u hb hA hK good x Ω ⟨mvPowerSeriesPderiv, N, hN, ker, exp⟩ => ?_⟩
-  obtain ⟨W, j, factor, low, mapsToIdentity, span⟩ := s n K A σ U t u hb hA hK good x
+  obtain ⟨W, j, factor, low, argumentInProof_484, span⟩ := s n K A σ U t u hb hA hK good x
   replace hb := hb.trans (hβ n)
   replace hA := hA.trans (hβ n)
-  have inside := f _ _ (S n + 16 * n + k) _ W j Ω (by omega) factor mapsToIdentity (span.mono (by omega))
+  have inside := f _ _ (S n + 16 * n + k) _ W j Ω (by omega) factor argumentInProof_484 (span.mono (by omega))
     ⟨mvPowerSeriesPderiv, N, hN, ker, fun v hvImpl => by
       obtain ⟨a, ha⟩ := Nat.factorial_dvd_factorial (Nat.le_add_left k (S n + 16 * n))
       rw [ha, mul_nsmul]

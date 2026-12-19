@@ -40,7 +40,7 @@ public theorem submoduleCarrier_3 : ArithmeticAbelianHeightsCondition_364 := by
     obtain ⟨e, e₀, h₁, h₂⟩ := haveIEssFiniteType L K w O smImpl differentiableOnIdentity f f₀
     have ord := comapIdentity_2 e⁻¹ (inv_ne_zero e₀) ⟨1, fun _ => f / algebraMap L K e, fun _ => T, fun _ => ⟨h₁, hT.mem⟩, by
       rw [show m.algebraMapCoeff L K = _ from hf, Fin.sum_univ_one, natDegreeIdentity, smul_smul, map_inv₀, inv_mul_eq_div]⟩
-    obtain ⟨d, hd, d₀, primrecSucc⟩ := FractionalIdealSmoothMultipliers.cNePlaceOrder w J₀
+    obtain ⟨d, hd, d₀, argumentInProof_497⟩ := FractionalIdealSmoothMultipliers.cNePlaceOrder w J₀
     have int : algebraMap L K (d * e)⁻¹ ∈ O := (differentiableOnIdentity _).2 ((valuationIffNumberField w (inv_ne_zero (mul_ne_zero d₀ e₀))).2
       (by rw [placeOrderIdentity_2] at ord ⊢; rw [placeOrderIdentity w d₀ e₀]; omega))
     have reg : algebraMap L' K' c * algebraMap K K' f ∈ O' := TopFormModelCoeffCondition_3.eMemO K₀.dualInProof_6 hT' (by

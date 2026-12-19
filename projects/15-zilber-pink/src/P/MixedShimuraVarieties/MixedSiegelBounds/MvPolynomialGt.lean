@@ -97,7 +97,7 @@ theorem isAlgebraicLeN (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
         (∀ i, IsAlgebraic ℚ (rtImpl (OptimalSubvarieties.co M T) i)) ∧ (numberFieldHeight k (rtImpl (OptimalSubvarieties.co M T))).ncard ≤ n := by
   classical
   have hu : IsSymmSubCondition 𝔲 := D.symm
-  have submoduleInProof_8 := b.extInProof_2 g r M c 𝒯 hg
+  have argumentInProof_510 := b.extInProof_2 g r M c 𝒯 hg
   obtain ⟨s, hs⟩ := bijectiveGtIdealSpan hu
   choose e he using fun m : s => hs.2 (Pi.single m 1)
   have exp : ∀ S ∈ submoduleMatrix_6 ℂ 𝔲, ∀ m', mvPolynomialGt S (some m') = ∑ m : s, mvPolynomialGt S (some m.1) * idealSpan_2 (e m).1 m' := fun S hS m' => by
@@ -119,7 +119,7 @@ theorem isAlgebraicLeN (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
   have q0 : 0 < q := Finset.prod_pos fun _ _ => Rat.den_pos _
   let Ω := Fintype.piFinset fun _ : Ox r => Polynomial.nthRootsFinset q (1 : ℂ)
   refine ⟨Ω.card, fun p hp => ?_⟩
-  choose cc hc using (submoduleInProof_8.off p hp).2
+  choose cc hc using (argumentInProof_510.off p hp).2
   let t : s → ℂ := fun m => Complex.log (OptimalSubvarieties.co M p (none, cc none) / OptimalSubvarieties.co M p (some m.1, cc (some m.1))) / (Real.pi * I)
   let S : Pt r := ∑ m : s, t m • (e m).1.map (Rat.cast : ℚ → ℂ)
   have hS : S ∈ submoduleMatrix_6 ℂ 𝔲 := Submodule.sum_mem _ fun m _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, (e m).2, rfl⟩)
@@ -147,7 +147,7 @@ theorem isAlgebraicLeN (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame)
     obtain ⟨γ, hγ, T₁, h1, e1⟩ := (D.sep T hT T' cjImpl.2.1).1 (simpAllOneNeZero (D.evalIffFilter hT)
       ((subNeIffGt (neIffDegree D cjImpl)).trans (funext fun i => hσ _ (hk i))))
     have e2 := subNeIffGt cjImpl
-    rw [e1, mulDivMulLeftEq (((submoduleInProof_8.mem γ).1 hγ).2 T₁ h1.1)] at e2
+    rw [e1, mulDivMulLeftEq (((argumentInProof_510.mem γ).1 hγ).2 T₁ h1.1)] at e2
     obtain ⟨S', hS', rfl⟩ := W T hT ▸ h1
     rw [funext (distBoundEqMul l b.hB1 M hu hT hS')] at e2
     refine ⟨fun o => ex (mvPolynomialGt S' o / 2), Finset.mem_coe.2 (Fintype.mem_piFinset.2 fun o => ?_), e2⟩

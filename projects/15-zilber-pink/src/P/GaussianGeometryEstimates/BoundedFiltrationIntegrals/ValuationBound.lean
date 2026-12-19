@@ -115,7 +115,7 @@ private theorem matrixLeMul_8 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) 
     RadialMetricAction.conePairing (zeta ζ fun ω => A ω + E 0 ω) (valuationBound_7 ζ E ⊞₂ lab W c (ResidueGeometry.pairVariables A Z)) ≤ c * (n * κ₁) := by
   have u0 : IsUniformLocal (E 0) := (ResidueGeometry.iffCardSubmoduleIndep.1 hE).1 0
   have i0 : Indep A (E 0) := (hi.mono (fun ω ω' e => congrFun e 0) (ResidueGeometry.ExportDependsOnTheory.submoduleInjective A Z)).symm
-  have mvPolynomialDvdAeval := zetaIdentity_2 h (ResidueGeometry.indepIff.2 ⟨hA, u0, i0⟩)
+  have argumentInProof_489 := zetaIdentity_2 h (ResidueGeometry.indepIff.2 ⟨hA, u0, i0⟩)
   have hLocIdentity_59 : ResidueGeometry.Loc (ResidueGeometry.pairVariables A Z) := hA.1.evalEqZero hAZ.2.1
   have specInProof := zetaInProof_3 h hA (ResidueGeometry.ExportDependsOnTheory.submoduleInjective A Z)
   have fL := lab_7 (W := W) c hLocIdentity_59
@@ -124,7 +124,7 @@ private theorem matrixLeMul_8 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) 
   rw [topLevelWeightEqZeta h hE, ← valuationBoundEqTopLevelWeight (ζ := ζ) E, matrixEqMul_31 h hA hAZ] at both
   rw [topLevelWeightEqZeta h hE, ← valuationBoundEqTopLevelWeight (ζ := ζ) E, RadialMetricAction.boxEqTop, RadialMetricAction.matrixEqZero_2, add_zero] at one
   have sup := RadialMetricAction.matrixBound (valuationBound_7 ζ E ⊞₂ lab W c (ResidueGeometry.pairVariables A Z)) (zeta ζ fun ω => A ω + E 0 ω) (zeta ζ (E 0))
-  rw [mvPolynomialDvdAeval, RadialMetricAction.boxMidIdentityEq (zeta ζ A), RadialMetricAction.matrixIdentity _ (zeta ζ (E 0) ⊞₂ _), both,
+  rw [argumentInProof_489, RadialMetricAction.boxMidIdentityEq (zeta ζ A), RadialMetricAction.matrixIdentity _ (zeta ζ (E 0) ⊞₂ _), both,
     RadialMetricAction.matrixIdentity _ (zeta ζ (E 0)), one, RadialMetricAction.matrixIdentity] at sup
   linarith
 
@@ -188,7 +188,7 @@ private theorem distLeLog_9 (h : SubmoduleZModSmulOnePointData ζ κ κ₁ l) {E
     dist (valuationBound_7 ζ (shift E q l₁ l₂) ⊞₂ labSigma W l q l₁ l₂) (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) ≤
       2 * δ + 2 * l * √(Real.log 2) := by
   obtain ⟨g, hg, hW⟩ := logBound_8 hE hi
-  have isOpenMemTarget : dist (evalIdentity_7 p (onePoint_2 _) (fun v => isHomogeneousDvdCastRingHom ζ E v ⊞₂ lab W l (submoduleInProof_480 q l₁ l₂ v)) (0 : AlgebraicClosure (ZMod p)))
+  have argumentInProof_479 : dist (evalIdentity_7 p (onePoint_2 _) (fun v => isHomogeneousDvdCastRingHom ζ E v ⊞₂ lab W l (submoduleInProof_480 q l₁ l₂ v)) (0 : AlgebraicClosure (ZMod p)))
       (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) ≤ δ + l * √(Real.log 2) := by
     have evalBoundInProof := (distBound_22 W.mass p injectiveOnePoint (fun v => isHomogeneousDvdCastRingHom ζ E v ⊞₂ lab W l (submoduleInProof_480 q l₁ l₂ v))
       (fun v => isHomogeneousDvdCastRingHom ζ E v ⊞₂ filterInProof_4 W l q l₁ l₂ v) (0 : AlgebraicClosure (ZMod p))).1.trans
@@ -281,7 +281,7 @@ private theorem matrixLeBinEntropy (h : SubmoduleZModSmulOnePointData ζ κ κ�
 
   have hZeta := valuationBoundEqMul_3 h hE
   have hOnePointDistinct_2 : 0 ≤ (n : ℝ) * κ := by nlinarith [sq_nonneg (RadialMetricAction.radius (valuationBound_7 ζ E))]
-  have existsNumberFieldFinrank := (labSigmaEqLog W l hq hl).1
+  have argumentInProof_468 := (labSigmaEqLog W l hq hl).1
   have hSqSqrtIdentity := Real.sq_sqrt hOnePointDistinct_2
   have sq := Real.sq_sqrt padicNormPLtOne
   have instProperSpaceMatrix : RadialMetricAction.radius (valuationBound_7 ζ E ⊞₂ labSigma W l q l₁ l₂) ≤ 3 * (√(n * κ) + l * √(Real.log q)) := by
@@ -294,7 +294,7 @@ private theorem matrixLeBinEntropy (h : SubmoduleZModSmulOnePointData ζ κ κ�
       linarith
     have b : RadialMetricAction.radius (labSigma W l q l₁ l₂) ≤ 3 * (l * √(Real.log q)) := by
       refine (pow_le_pow_iff_left₀ (RadialMetricAction.valueNonneg _) (by positivity) two_ne_zero).1 ?_
-      rw [existsNumberFieldFinrank, mul_pow, mul_pow, sq]
+      rw [argumentInProof_468, mul_pow, mul_pow, sq]
       have X := mul_nonneg (sq_nonneg (l : ℝ)) padicNormPLtOne
       linarith
     linarith

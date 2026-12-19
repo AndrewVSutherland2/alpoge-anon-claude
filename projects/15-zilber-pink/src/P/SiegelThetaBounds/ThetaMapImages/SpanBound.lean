@@ -29,7 +29,7 @@ theorem existsMvPolynomialIdeal (mono : CharZeroIsAlgClosedCondition_32) {κ : T
 theorem spanBound_4 : SubmoduleConditionTorsionPoints := by
   intro mvPolynomialMemP eqn mono loc hB hH D C ζ z m₀ aevalIff_3
   choose Ψ N e h inlInr_2 e0 hΨ constantCoeffEqAdd tow h0 nz using existsMvPolynomialIdeal mono (κ := Option (Fin (C.r 3)))
-  choose ℒ fin gen evalEqFderiv using fun c₀ => mvPolynomialEqRange mvPolynomialMemP z.1 none
+  choose ℒ fin gen argumentInProof_463 using fun c₀ => mvPolynomialEqRange mvPolynomialMemP z.1 none
     {s | ∃ x ∈ D.X, C.θ 3 x c₀ ≠ 0 ∧ s = fun o : Option _ => o.elim ζ (totalDegreeEqAeval (C.θ 3) c₀ x)} (by rintro _ ⟨_, _, _, rfl⟩; rfl) h h0
   have off : ∀ c₀, ∀ x ∈ D.X, C.θ 3 x c₀ ≠ 0 → subalgebraMvPolynomial C (totalDegreeEqAeval (C.θ 3) c₀ x) := fun c₀ x a b =>
     ((C.base 3 three_pos dvd_rfl).1.model.aevalIdentity_3 x a).imp fun T t => ⟨t.1, Finset.prod_ne_zero_iff.2 fun c d =>
@@ -66,7 +66,7 @@ theorem spanBound_4 : SubmoduleConditionTorsionPoints := by
   · obtain ⟨pp, O, vp, supportLeLog, -⟩ := hQ p b
     obtain ⟨c₀, a1, a2, a3⟩ := supportLeLog.2 nofun
     exact ⟨c₀, a2, pp, O, vp, a1, a3⟩
-  · obtain ⟨G, a1, a2, pt, a3⟩ := evalEqFderiv c₀ _ ⟨y, hinImpl.1, (g p b).1, rfl⟩
+  · obtain ⟨G, a1, a2, pt, a3⟩ := argumentInProof_463 c₀ _ ⟨y, hinImpl.1, (g p b).1, rfl⟩
     have o : subalgebraMvPolynomial C fun c => G.j (G.ξ (some c)) := (off c₀ y hinImpl.1 (g p b).1).imp fun T t => ⟨t.1, Finset.prod_ne_zero_iff.2 fun c d =>
       (map_ne_zero G.j).2 fun q => Finset.prod_ne_zero_iff.1 t.2 c d ((a3 (some c)).symm.trans (by rw [q, valueEqZero_2]))⟩
     have l := hc ⟨⟨(c₀, G), a1, o⟩, rfl⟩

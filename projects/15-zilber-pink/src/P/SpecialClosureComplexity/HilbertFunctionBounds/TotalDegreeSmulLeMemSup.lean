@@ -90,7 +90,7 @@ theorem gen (addBound_3 : F.LieSubmoduleCondition) (o : D.SubSubmoduleCondition 
   have optionEquivLeftEqPolynomial := (addBound_3 D U y o).2.2.2.1
   have st : ∀ a ∈ U, ∀ b ∈ U ⊔ D.cenImpl U, ad D.L ℚ a *ᵥ b ∈ U := fun a h => (sup_le (c := U.comap (ad D.L ℚ a).mulVecLin) (o.2.1 a h)
     fun b k => show ad D.L ℚ a *ᵥ b ∈ U from (cenIff.1 k a h).symm ▸ U.zero_mem :)
-  obtain ⟨N, totalDegreeIffEval⟩ := (addBound_3 D (U ⊔ D.cenImpl U) y ⟨o.1, fun a h b k => by
+  obtain ⟨N, argumentInProof_518⟩ := (addBound_3 D (U ⊔ D.cenImpl U) y ⟨o.1, fun a h b k => by
     obtain ⟨a, p, a', q, rfl⟩ := Submodule.mem_sup.1 h
     obtain ⟨b, p', b', q', rfl⟩ := Submodule.mem_sup.1 k
     rw [addIdentity_2, add_mulVec, mulVec_add (ad D.L ℚ a'), mulVecDotProductEq a' b, cenIff.1 q b p', neg_zero, zero_add]
@@ -98,7 +98,7 @@ theorem gen (addBound_3 : F.LieSubmoduleCondition) (o : D.SubSubmoduleCondition 
     obtain ⟨a, p, a', q, rfl⟩ := Submodule.mem_sup.1 h
     rw [addIdentity_26, mulVec_add, submoduleIdentity_9]
     exact Submodule.add_mem_sup (o.2.2 a p) (optionEquivLeftEqPolynomial.2.2 a' q)⟩).1
-  obtain ⟨v, idealSpan⟩ := existsSingleMatrixIff totalDegreeIffEval
+  obtain ⟨v, idealSpan⟩ := existsSingleMatrixIff argumentInProof_518
   have z := fun b p q => matrixLeBot idealSpan (x := b) ⟨p, q⟩
   obtain ⟨inlInr_2, pj⟩ := matrixIff_13.1 idealSpan
   replace st := fun a h b k => Submodule.mem_sup_left (T := D.cenImpl U) (st a h b k)

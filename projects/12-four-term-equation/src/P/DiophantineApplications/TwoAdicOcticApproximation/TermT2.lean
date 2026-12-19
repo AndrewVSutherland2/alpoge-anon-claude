@@ -68,7 +68,7 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
   have submatrixInProof : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v C.x = R.T v := fun R v => by rw [hx, map_add, map_mul, R.z hm, zero_mul, add_zero]
   have algebraMapEqSingle : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v C.z = 1 := fun R v => by
     rw [N.hz, map_add, map_mul, R.z hm, zero_mul, add_zero, map_one]
-  have residueEqZero : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v C.p = R.T v := fun R v => by
+  have argumentInProof_503 : ∀ (R : KillingFormToSubmoduleCondition K t) v, R.ρ v C.p = R.T v := fun R v => by
     have := R.z C.speed v
     rwa [map_sub, map_mul, submatrixInProof, algebraMapEqSingle, mul_one, sub_eq_zero] at this
   obtain ⟨W, hW⟩ := powIdentity_686 m s 1 N.two
@@ -107,11 +107,11 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
       (hs.1 v) (hr.1 v) (hy.1 v) (hy'.1 v) (hu.1 v) (hu'.1 v) (hDLeG R v) (by
         have := e1 v
         simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this
-        rw [R.z hm, residueEqZero] at this
+        rw [R.z hm, argumentInProof_503] at this
         linear_combination this) (by
         have := e2 R v
         simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at this
-        rwa [residueEqZero] at this)
+        rwa [argumentInProof_503] at this)
     obtain ⟨d, cd, hd⟩ := KillingFormToSubmoduleCondition.existsLtOrGeValuation (j := 3) (k := 8) (y := fun v => R.T v ^ 2) o addBoundMinpolyIdentity hc 1 1 (by valuationLtOne o)
       (fun v d b => submoduleCompletion.powEqOne_8 d b) (hu.congr fun v => (e3Impl v).symm) (KillingFormToSubmoduleCondition.ValuationCondition.congr (by valuationLtOne o) fun v => (e4 v).symm)
     obtain ⟨k, matrixInProof_23, rfl⟩ := cd.pNeNatDegree four_pos
@@ -174,7 +174,7 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
       obtain ⟨B, _, ψ, hψ⟩ := tailGt (K := K) (t := t) (nonnegativePos (pow_ne_zero 2 y0Impl))
       have g1 := (hψ _).2 (nonnegativeStrictBound m1 m1.le)
       have g2 := (hψ _).2 (nonnegativeStrictBound ((cm.valuationStrictBound_2 (g := C.p - T) m0 ((R₀.ker _).2 fun v => by
-        rw [map_sub, residueEqZero, sub_self])).trans_le b3Impl) b3Impl)
+        rw [map_sub, argumentInProof_503, sub_self])).trans_le b3Impl) b3Impl)
       have a0 := congrArg ψ N.two
       rw [← hψ, hg']
       simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at g1 g2 a0 ⊢
@@ -211,11 +211,11 @@ theorem matrixInProof_2.aevalIdentity_8 {C : RealDepData K t} {m s r : subringIn
       have a1 := R.z ((hj.trans_lt m1).trans_le (succGt _)) v
       have a2 := e1 v
       simp only [map_add, map_sub, map_mul, map_pow, map_neg, map_one, map_zero, map_ofNat] at a1 a2
-      rw [residueEqZero, submatrixInProof, algebraMapEqSingle] at a1
+      rw [argumentInProof_503, submatrixInProof, algebraMapEqSingle] at a1
       rwa [mul_right_cancel₀ (submoduleCompletion.detLogNeZero (R.submoduleMembership_4 v)) (show R.ρ v j * R.T v = 1 * R.T v by linear_combination -a1),
         one_mul] at a2) (by
       have := e2 R v
-      rwa [map_mul, map_pow, residueEqZero] at this)
+      rwa [map_mul, map_pow, argumentInProof_503] at this)
   obtain ⟨d', cd, hd'⟩ := KillingFormToSubmoduleCondition.existsLtOrGeValuation (j := 3) (k := 4) (y := fun v => R.T v ^ 2) o addBoundMinpolyIdentity hd 1 0 (by valuationLtOne o)
     (fun v d b => submoduleCompletion.powEqOne_8 d b) (hu.congr fun v => (e5 v).symm)
     (KillingFormToSubmoduleCondition.ValuationCondition.congr (y := fun v => R.ρ v G ^ 2 + R.ρ v i) (by valuationLtOne o) fun v => by c2 (R.G v).two, e4 v)

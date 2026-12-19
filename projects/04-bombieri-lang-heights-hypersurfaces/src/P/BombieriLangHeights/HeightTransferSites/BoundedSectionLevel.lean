@@ -11,13 +11,13 @@ def BoundedSectionLevel (G : ℕ → ℕ) (Q : ∀ {M r : ℕ}, ℕ → Site M �
     X.CardNatAbsCondition s → (∃ j, aeval X.x (B j) ≠ 0) → 0 < X.n → Q g X B → ∃ a ≤ G s, X.ComputableNumberFieldCondition B a 0 X.x
 
 theorem cRkRange {G G' : ℕ → ℕ} {Q : ∀ {M r : ℕ}, ℕ → Site M → (Fin r → MvPolynomial (Fin (M + 1)) ℤ) → Prop}
-    (hL : Lift G G') (existsCountable : MvPolynomialCondition_7) (mvPolynomialLeFinrank : MvPolynomialDataCondition_9 G)
+    (hL : Lift G G') (existsCountable : MvPolynomialCondition_7) (argumentInProof_491 : MvPolynomialDataCondition_9 G)
     (many : ∀ (g s M r : ℕ) (B : Fin r → MvPolynomial (Fin (M + 1)) ℤ) (e : Fin r → ℕ) (X : Site M), g ≤ s →
       Data s B e ![] → X.CardNatAbsCondition s → (∃ j, aeval X.x (B j) ≠ 0) → 0 < X.n → Q g X B → ∃ v ≤ G^[4] s, IsClosedIsOpenCondition X B v) :
     BoundedSectionLevel G' Q := by
   intro g s M r B e X valuationLtIsAlgebraic hd hX ne pos hQ
   obtain ⟨v, hvImpl, hm⟩ := many g s M r B e X valuationLtIsAlgebraic hd hX ne pos hQ
-  refine ⟨_, ?_, existsCountable M r _ v B X hm (mvPolynomialLeFinrank s M r B e X hd hX ne)⟩
+  refine ⟨_, ?_, existsCountable M r _ v B X hm (argumentInProof_491 s M r B e X hd hX ne)⟩
   have hG := hL.1
   have hM := hd.1
   have hn := X.dimBound

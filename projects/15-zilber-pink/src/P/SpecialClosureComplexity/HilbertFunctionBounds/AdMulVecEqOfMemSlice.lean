@@ -120,11 +120,11 @@ variable (lv : F.MemCongruenceSubgroupIff) (addBound_3 : F.LieSubmoduleCondition
 include addBound_3 dimInProof_2 c2 m0 c1 addBound_2 mapMulMulNeZeroEq
 theorem existsSubmoduleSubmoduleCen (m : addSubgroupLam.SrcTgtCoreConditionToRData σ y y u) (tiImpl : D.valuationPrimes U y) (h : x ∈ D.submoduleSubmodule (D.cenImpl U) y) : ∃ x' ∈ D.submoduleSubmodule (D.cenImpl U) y, ∃ v v',
     addSubgroupLam.SrcTgtCoreConditionToRData σ x x' v ∧ Wf D v v' ∧ SupportMonomialCondition v' U U ∧ ∀ w ∈ mvPolynomialBound_2 U, mvPolynomialIsHomogeneous_2 v *ᵥ w = mvPolynomialIsHomogeneous_2 u *ᵥ w := by
-  obtain ⟨W, le, mapDomainEqDegree, e⟩ := (dimInProof_2 D _ y).1 (addBound_3 D U y tiImpl.1).2.2.2.1
-  obtain ⟨W', -, a1, a2, -, a3⟩ := addBound_2 D (linExpSym addSubgroupLam) σ y y u W (c1 D addSubgroupLam) m mapDomainEqDegree
+  obtain ⟨W, le, argumentInProof_483, e⟩ := (dimInProof_2 D _ y).1 (addBound_3 D U y tiImpl.1).2.2.2.1
+  obtain ⟨W', -, a1, a2, -, a3⟩ := addBound_2 D (linExpSym addSubgroupLam) σ y y u W (c1 D addSubgroupLam) m argumentInProof_483
   obtain ⟨u', isUnitInProof, -⟩ := (m0 D (linExpSym addSubgroupLam) σ y y u m).1
   obtain rfl : W = W' := by
-    have b := (k D u u' isUnitInProof _ _ ((k D u u' isUnitInProof W W' a1).2.1 W W (mapMulMulNeZeroEq D addSubgroupLam σ y u W m mapDomainEqDegree)).1).1
+    have b := (k D u u' isUnitInProof _ _ ((k D u u' isUnitInProof W W' a1).2.1 W W (mapMulMulNeZeroEq D addSubgroupLam σ y u W m argumentInProof_483)).1).1
     rw [inf_idem] at b
     exact (Submodule.eq_of_le_of_finrank_le inf_le_right b).symm.trans
       (Submodule.eq_of_le_of_finrank_le inf_le_left (a2.trans_le b))
@@ -137,7 +137,7 @@ theorem existsSubmoduleSubmoduleCen (m : addSubgroupLam.SrcTgtCoreConditionToRDa
     obtain ⟨γ, hγ, e1, e2⟩ := a4Impl N p
     obtain ⟨b, hb, e3Impl⟩ := isUnitComap N p a ha
     rw [show (v N - u N) *ᵥ a = v N *ᵥ a - (γ.1 * u N) *ᵥ a + γ.1 *ᵥ (u N *ᵥ a - b) - (u N *ᵥ a - b) by
-      rw [sub_mulVec, mulVec_sub, mulVec_mulVec, injectiveMatrix ((AdelicGaloisAction.castInProof γ.1 b).trans ((c2 D W y γ hγ mapDomainEqDegree e1).2 _ (cenBound le hb)))]; abel]
+      rw [sub_mulVec, mulVec_sub, mulVec_mulVec, injectiveMatrix ((AdelicGaloisAction.castInProof γ.1 b).trans ((c2 D W y γ hγ argumentInProof_483 e1).2 _ (cenBound le hb)))]; abel]
     exact dvd_sub (dvd_add (subDivisibility e2 a i) (by
       rw [mulVec, dotProduct]; exact Finset.dvd_sum fun j _ => (e3Impl j).mul_left _)) (e3Impl i)
   exact ⟨x', e.le hx, v, v', mv, sigmaInProof, ((k D v v' sigmaInProof U U ((iffMulLeExacts sigmaInProof.c).2 fun w s =>
@@ -157,8 +157,8 @@ theorem dimEqDim (m : addSubgroupLam.SrcTgtCoreConditionToRData σ y y u) (m' : 
     have := (iffMulLeExacts comapIffValuation).1 (mapMulMulNeZeroEq D addSubgroupLam σ x v U m' (valuationPrimesMulVecLin tiImpl h)) _ ((iffMulLeExacts ww.symm.c).1 padicIntDistinct _ (matrixIff_10.2 ha))
     rwa [s, ← mulVec_mulVec, ww.lieLeNorm, idealSpanEqMatrix, matrixIff_10] at this) (Submodule.equivMapOfInjective _
       (mulVec_injective_iff_isUnit.2 (.of_mul_eq_one _ (idealIdentityIdentity β).1)) U).finrank_eq.le
-  obtain ⟨W, le, mapDomainEqDegree, e'⟩ := (dimInProof_2 D _ y).1 optionEquivLeftEqPolynomial
-  have f := (c2 D W y β hβ mapDomainEqDegree (by
+  obtain ⟨W, le, argumentInProof_483, e'⟩ := (dimInProof_2 D _ y).1 optionEquivLeftEqPolynomial
+  have f := (c2 D W y β hβ argumentInProof_483 (by
     rw [e', ← matrixIdentity_28 hx, (TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g ((dimInProof_3 D _ y optionEquivLeftEqPolynomial).1 x' hx).1).2.1, aevalGtEval g, b, ← e, matrixIdentity_28 h, matrixIdentity_28 hx])).2
   refine fun N p a ha => (gamEqZero_5 (isUnitComap.intermediateFieldGt comapIffValuation)).2 ?_ N p
   rw [subIdentity_53, sub_mulVec, s, ← mulVec_mulVec, z _ (matrixIff_10.2 ha), sub_eq_zero]
@@ -179,7 +179,7 @@ theorem addBoundSup (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRange
   have g := (((lv D 3).1 γ).1 hγ).1
   have hIsIntegralEqMapOfCompEq := (mulVecLinArithmeticAction D D _ U y ((lv D 3).2 γ g) tiImpl.1).2.2.2.2 tiImpl
   rw [TorCondition.matrixEqArithmeticAction] at hIsIntegralEqMapOfCompEq
-  choose Q countableAlgebraicNumbers hQ using fun P' => t3Impl P P' _ _ B hr hIsIntegralEqMapOfCompEq (TorCondition.mulVecLinInProof g de)
+  choose Q argumentInProof_456 hQ using fun P' => t3Impl P P' _ _ B hr hIsIntegralEqMapOfCompEq (TorCondition.mulVecLinInProof g de)
   obtain ⟨k₁, i₁, d₁⟩ := (univPiFinset D _ k₀ y hk).2.2 x (PP.biUnion Q) fun σ hσ => by
     obtain ⟨u, m⟩ := (univPiFinset D _ k₀ y hk).2.1 σ hσ
     obtain ⟨x', hx, v, v', mv, sigmaInProof, comapIffValuation, -⟩ := existsSubmoduleSubmoduleCen addBound_3 dimInProof_2 c2 m0 c1 addBound_2 mapMulMulNeZeroEq m tiImpl h
@@ -191,7 +191,7 @@ theorem addBoundSup (re : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRange
   have := hk.2.1
   have := i₁.2.1
   refine ⟨k₀ ⊔ k₁, le_sup_left, (IntermediateField.finrank_sup_le k₀ k₁).trans (le_trans (Nat.mul_le_mul le_self_add
-    (d₁.trans (Nat.mul_le_mul le_self_add (Finset.card_biUnion_le_card_mul _ _ _ fun P' h' => (countableAlgebraicNumbers P').trans
+    (d₁.trans (Nat.mul_le_mul le_self_add (Finset.card_biUnion_le_card_mul _ _ _ fun P' h' => (argumentInProof_456 P').trans
       ((Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (hK P hP P' h'))))))) (he _)),
     ⟨h.1, inferInstance, (le_sup_left : k₀ ≤ _) hk.2.2.1, fun i j => (le_sup_right : k₁ ≤ _) (i₁.2.2.2 i j)⟩,
     fun σ u u' _ m m' => dimEqDim lv addBound_3 dimInProof_3 dimInProof_2 mulVecLinArithmeticAction c2 m0 c1 addBound_2 mapMulMulNeZeroEq m m' tiImpl h⟩

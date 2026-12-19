@@ -149,7 +149,7 @@ variable {G G' : ℕ → ℕ}
 
 theorem addBound_60 (hL : Lift G G') (g : ℕ) :
     G (G g) ≤ G' g ∧ G (G (G g + G (G g))) ≤ G' g ∧
-      (∀ m R totalDegreeIffEval, m ≤ g → R ≤ G g → m * G (G g + totalDegreeIffEval) + (m + 2) * R ≤ G' (g + totalDegreeIffEval)) ∧
+      (∀ m R argumentInProof_518, m ≤ g → R ≤ G g → m * G (G g + argumentInProof_518) + (m + 2) * R ≤ G' (g + argumentInProof_518)) ∧
       ∀ m, m ≤ g → m * (g + 1) ≤ G g + 1 := by
   have hG := hL.1
   have top : ∀ i b, i ≤ 99 → G^[i] b ≤ G' b := fun i b hi => (powBoundInProof_6 hG hi b).trans (hL.2 b)
@@ -157,15 +157,15 @@ theorem addBound_60 (hL : Lift G G') (g : ℕ) :
   · have h1 : G g ≤ G^[2] g := powBoundInProof_6 hG (i := 1) (j := 2) (by norm_num) g
     have h2 : G g + G (G g) ≤ G^[3] g := (addLeMax_3 hG h1 le_rfl).1
     exact (powBoundInProof_4 hG (powBoundInProof_4 hG h2)).trans (top 5 g (by norm_num))
-  · intro m R totalDegreeIffEval hm hR
-    set b := g + totalDegreeIffEval
-    have hg : g ≤ G^[0] b := Nat.le_add_right g totalDegreeIffEval
-    have hdn : totalDegreeIffEval ≤ G^[1] b := (Nat.le_add_left totalDegreeIffEval g).trans (powBoundInProof_6 hG (Nat.zero_le 1) b)
+  · intro m R argumentInProof_518 hm hR
+    set b := g + argumentInProof_518
+    have hg : g ≤ G^[0] b := Nat.le_add_right g argumentInProof_518
+    have hdn : argumentInProof_518 ≤ G^[1] b := (Nat.le_add_left argumentInProof_518 g).trans (powBoundInProof_6 hG (Nat.zero_le 1) b)
     have hFInProof : G g ≤ G^[1] b := powBoundInProof_4 hG hg
-    have h2 : G g + totalDegreeIffEval ≤ G^[2] b := (addLeMax_3 hG hFInProof hdn).1
-    have h3 : G (G g + totalDegreeIffEval) ≤ G^[3] b := powBoundInProof_4 hG h2
+    have h2 : G g + argumentInProof_518 ≤ G^[2] b := (addLeMax_3 hG hFInProof hdn).1
+    have h3 : G (G g + argumentInProof_518) ≤ G^[3] b := powBoundInProof_4 hG h2
     have hMBound : m ≤ G^[3] b := (hm.trans hg).trans (powBoundInProof_6 hG (Nat.zero_le 3) b)
-    have h4 : m * G (G g + totalDegreeIffEval) ≤ G^[4] b := (addLeMax_3 hG hMBound h3).2
+    have h4 : m * G (G g + argumentInProof_518) ≤ G^[4] b := (addLeMax_3 hG hMBound h3).2
     have hm2Impl : m + 2 ≤ G^[1] b := (Nat.add_le_add_right (hm.trans hg) 2).trans (addBound_4 hG b)
     have h5 : (m + 2) * R ≤ G^[4] b :=
       (addLeMax_3 hG hm2Impl (hR.trans hFInProof)).2.trans (powBoundInProof_6 hG (by norm_num) b)

@@ -90,10 +90,10 @@ theorem idealInclusionBound (hl : ScaleGrowth σ lam) (hy : A.SubmoduleSubmodule
       (surjectiveIffValuation R 𝔘).b (idealInclusion 𝔘 lam y ⊞₂ idealInclusion 𝔘 lam z) n := by
   obtain ⟨a, ha, lim⟩ := mem_closure_iff_seq_limit.1 (xMemClosure R hn h0)
   have cont : ∀ w, Tendsto (fun i => (surjectiveIffValuation R 𝔘).b w (a i)) atTop (𝓝 ((surjectiveIffValuation R 𝔘).b w n)) := fun w => by
-    have isOpenMemTarget := (tendsto_iff_dist_tendsto_zero.1 lim).const_mul (2 * radius w)
-    rw [mul_zero] at isOpenMemTarget
+    have argumentInProof_479 := (tendsto_iff_dist_tendsto_zero.1 lim).const_mul (2 * radius w)
+    rw [mul_zero] at argumentInProof_479
     exact tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg)
-      (fun i => (surjectiveIffValuation R 𝔘).distH0 w (ha i).2 h0) isOpenMemTarget)
+      (fun i => (surjectiveIffValuation R 𝔘).distH0 w (ha i).2 h0) argumentInProof_479)
   exact le_of_tendsto_of_tendsto' (((cont _).add (cont _)).sub_const κ) (cont _) fun i => idealInclusionBound_7 R 𝔘 hl
     (Nat.le_add_left 1 c) (hy.lamInProof_2 (Nat.le_add_right c 1)) (hz.lamInProof_2 (Nat.le_add_right c 1)) h (ha i).1 (ha i).2
 

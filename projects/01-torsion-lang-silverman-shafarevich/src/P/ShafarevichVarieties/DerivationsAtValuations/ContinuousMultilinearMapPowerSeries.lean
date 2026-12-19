@@ -158,9 +158,9 @@ theorem rangeEqIdeal (B1Impl : 0 ≤ B) (s : ∀ i, S 1 1 (y i)) (polynomialMvPo
     | mem x h =>
       obtain ⟨i, rfl⟩ := h
       let P : FormalMultilinearSeries ℂ (Fin p → ℂ) ℂ := fun n => M δ φ n (y i)
-      have idealMembership := P.le_radius_of_summable_norm (r := ⟨ρ, ackBound_4.le⟩) ((summable_nat_add_iff 1).1
+      have argumentInProof_477 := P.le_radius_of_summable_norm (r := ⟨ρ, ackBound_4.le⟩) ((summable_nat_add_iff 1).1
         (.of_nonneg_of_le (fun _ => by positivity) (e i) g.summable))
-      exact (P.analyticOnNhd.mono fun v m => lt_of_lt_of_le (edist_lt_coe.2 m) idealMembership).congr isOpen_ball fun v m => (hΦ v m _).tsum_eq
+      exact (P.analyticOnNhd.mono fun v m => lt_of_lt_of_le (edist_lt_coe.2 m) argumentInProof_477).congr isOpen_ball fun v m => (hΦ v m _).tsum_eq
     | algebraMap r =>
       simp only [AlgHom.commutes]
       exact analyticOnNhd_const

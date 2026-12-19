@@ -5698,14 +5698,14 @@ theorem maxIdentity_164 (hR : ValuationSubmonoidCondition) {K F : Type} [Field K
   have polynomialEqMvPolynomial : w 4 * (firstPairValuationRatio w b * maxWronskianRatio D w b) ^ 2 * maxCoordinateValuation w b ^ 13 =
       w 2 * w 2 * firstPairValuationRatio w b ^ 2 * maxWronskianRatio D w b ^ 2 * maxCoordinateValuation w b ^ 13 := by
     rw [hOneBound_37, mul_pow]; simp only [mul_comm, mul_assoc, mul_left_comm]
-  have equivPermLam_2 : pairedWronskianRatio D w b * maxWronskianRatio D w b * maxCoordinateValuation w b ^ 13 =
+  have argumentInProof_461 : pairedWronskianRatio D w b * maxWronskianRatio D w b * maxCoordinateValuation w b ^ 13 =
       max (w (coordinateWronskian D b 0 1) * maxWronskianRatio D w b * maxCoordinateValuation w b ^ 11) (w (coordinateWronskian D b 2 3) * maxWronskianRatio D w b * maxCoordinateValuation w b ^ 11) := by
     rw [show maxCoordinateValuation w b ^ 13 = maxCoordinateValuation w b ^ 2 * maxCoordinateValuation w b ^ 11 by rw [← pow_add],
       show pairedWronskianRatio D w b * maxWronskianRatio D w b * (maxCoordinateValuation w b ^ 2 * maxCoordinateValuation w b ^ 11) =
         pairedWronskianRatio D w b * maxCoordinateValuation w b ^ 2 * maxWronskianRatio D w b * maxCoordinateValuation w b ^ 11 by ac_rfl,
       ← hSubNeSubNeZero, maxIdentity_90, maxIdentity_90]
-  rw [maxIdentity_90, maxIdentity_90, maxIdentity_90, hPowEqPowLePowRight_27, hPowEqPowLePowRight_27, polynomialEqMvPolynomial, equivPermLam_2]
-  clear hPowEqPowLePowRight_27 polynomialEqMvPolynomial equivPermLam_2 algebraMapInProof_156 hpn
+  rw [maxIdentity_90, maxIdentity_90, maxIdentity_90, hPowEqPowLePowRight_27, hPowEqPowLePowRight_27, polynomialEqMvPolynomial, argumentInProof_461]
+  clear hPowEqPowLePowRight_27 polynomialEqMvPolynomial argumentInProof_461 algebraMapInProof_156 hpn
   generalize maxCoordinateValuation w b = N at *
   generalize firstPairValuationRatio w b = E at *
   generalize maxWronskianRatio D w b = P at *

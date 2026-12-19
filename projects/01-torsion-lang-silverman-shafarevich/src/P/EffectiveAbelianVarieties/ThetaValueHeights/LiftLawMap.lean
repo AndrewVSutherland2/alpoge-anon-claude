@@ -34,18 +34,18 @@ theorem liftLawMap : RealCondition_4 → RingHomOpensCondition := by
   obtain ⟨s, rfl⟩ := hr
   classical
   have s₀ : s ≠ 0 := by rintro rfl; exact r₀ rfl
-  let evalEqZero_3 : Option (Fin (s ^ 2) → Fin 4 → Fin m) → V (Fin (dim A)) → ℂ :=
+  let argumentInProof_464 : Option (Fin (s ^ 2) → Fin 4 → Fin m) → V (Fin (dim A)) → ℂ :=
     fun o => o.elim F fun μ => ∏ j, Z.infinitePlaceEqZero (μ j)
-  have mulIdentity_554 (μ : Fin (s ^ 2) → Fin 4 → Fin m) (x) : evalEqZero_3 (some μ) x = ∏ j, Z.infinitePlaceEqZero (μ j) x :=
+  have mulIdentity_554 (μ : Fin (s ^ 2) → Fin 4 → Fin m) (x) : argumentInProof_464 (some μ) x = ∏ j, Z.infinitePlaceEqZero (μ j) x :=
     Finset.prod_apply ..
-  have hfam (o) : ActionCondition X.Ω X.lattice ((s + s) ^ 2) (evalEqZero_3 o) := by
+  have hfam (o) : ActionCondition X.Ω X.lattice ((s + s) ^ 2) (argumentInProof_464 o) := by
     cases o with
     | none => exact hF
     | some μ =>
       have := cardGtProd_2 Finset.univ fun j => rat.form (μ j)
       rwa [Finset.card_univ, Fintype.card_fin, show s ^ 2 * 2 ^ 2 = (s + s) ^ 2 by ring] at this
   choose h hd he using fun o => (hfam o).1
-  obtain ⟨E, E₀, value⟩ : ∃ E : V (Fin (dim A)) → ℂ, (∀ x, E x ≠ 0) ∧ ∀ o x, evalEqZero_3 o x = E x * h o (mapsToIdentity X.Ω x) :=
+  obtain ⟨E, E₀, value⟩ : ∃ E : V (Fin (dim A)) → ℂ, (∀ x, E x ≠ 0) ∧ ∀ o x, argumentInProof_464 o x = E x * h o (mapsToIdentity X.Ω x) :=
     ⟨fun x => ex ((((s + s) ^ 2 : ℕ) : ℝ) * (ofRealIdentity x.1 ⬝ᵥ mapsToIdentity X.Ω x)), fun x => valueNeZero_7 _, he⟩
   obtain ⟨R, hR⟩ := X.pNeEval.algebraMapEqAeval
   have hCover (w) : ∃ μ, h (some μ) w ≠ 0 := by
@@ -87,13 +87,13 @@ theorem liftLawMap : RealCondition_4 → RingHomOpensCondition := by
       obtain ⟨l₁, hScale_11, hl₁⟩ := scale x hSpecMapEqCover_2
       obtain ⟨l₂, hScale_12, hl₂⟩ := scale (-x) hSpecMapEqCover
       have hCover_4 (μ : Fin (s ^ 2) → Fin 4 → Fin m) :
-          τ (evalEqZero_3 (some μ) x) = ((l₁ * l₂) ^ 2) ^ (s ^ 2) * evalEqZero_3 (some μ) x := by
+          τ (argumentInProof_464 (some μ) x) = ((l₁ * l₂) ^ 2) ^ (s ^ 2) * argumentInProof_464 (some μ) x := by
         have hPowIdentity_601 (i : Fin 4 → Fin m) : τ (Z.infinitePlaceEqZero i x) = (l₁ * l₂) ^ 2 * Z.infinitePlaceEqZero i x := by
           simp only [MatrixLinearCoverActionData.infinitePlaceEqZero, map_mul, hl₁, hl₂]
           ring
         rw [mulIdentity_554, map_prod, Finset.prod_congr rfl fun j _ => hPowIdentity_601 (μ j), Finset.prod_mul_distrib,
           Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-      have hh (μ : Fin (s ^ 2) → Fin 4 → Fin m) : h (some μ) (mapsToIdentity X.Ω x) = (E x)⁻¹ * evalEqZero_3 (some μ) x := by
+      have hh (μ : Fin (s ^ 2) → Fin 4 → Fin m) : h (some μ) (mapsToIdentity X.Ω x) = (E x)⁻¹ * argumentInProof_464 (some μ) x := by
         rw [value, inv_mul_cancel_left₀ (E₀ x)]
       rw [hh, hh, mul_div_mul_left _ _ (inv_ne_zero (E₀ x)), map_div₀, hCover_4, hCover_4,
         mul_div_mul_left _ _ (pow_ne_zero _ (pow_ne_zero _ (mul_ne_zero hScale_11 hScale_12)))]
@@ -101,9 +101,9 @@ theorem liftLawMap : RealCondition_4 → RingHomOpensCondition := by
       (∀ w, h none w = 0 → eval (fun μ => h (some μ) w) Q = 0) → ∀ w, eval (fun μ => h (some μ) w) Q = 0 :=
     fun Q d hQ H => T1 Q d hQ fun j => H _ (by
       have := value none (a j)
-      rw [show evalEqZero_3 none (a j) = F (a j) from rfl, zero (a j) ⟨j, rfl⟩] at this
+      rw [show argumentInProof_464 none (a j) = F (a j) from rfl, zero (a j) ⟨j, rfl⟩] at this
       exact (mul_eq_zero.1 this.symm).resolve_left (E₀ _))
-  have cMFieldProperties_8 (x : V (Fin (dim A))) (l : (Fin (dim A) → ℤ) × (Fin (dim A) → ℤ)) :
+  have argumentInProof_454 (x : V (Fin (dim A))) (l : (Fin (dim A) → ℤ) × (Fin (dim A) → ℤ)) :
       ∃ c : ℂ, (fun o => h o (mapsToIdentity X.Ω (x + (k : ℝ) • weierstrassPIdentity l))) = c • fun o => h o (mapsToIdentity X.Ω x) := by
     have mem : k • zmultiplesCarrier l ∈ X.lattice := X.exponent _ (submoduleMembership_12 l)
     have hreImpl : existsEncArr (k • zmultiplesCarrier l) = (k : ℝ) • weierstrassPIdentity l := by rw [actionEq, zmultiplesCarrierIdentity]
@@ -112,7 +112,7 @@ theorem liftLawMap : RealCondition_4 → RingHomOpensCondition := by
     have t := congrFun ((hfam o).2 _ mem) x
     rw [hreImpl, algebraicIndependentEqZero] at t
     rw [Pi.smul_apply, smul_eq_mul, ← inv_mul_cancel_left₀ (E₀ (x + (k : ℝ) • weierstrassPIdentity l)) (h o _), ← value,
-      ← inv_mul_cancel_left₀ (valueNeZero_7 _) (evalEqZero_3 o _), t, value]
+      ← inv_mul_cancel_left₀ (valueNeZero_7 _) (argumentInProof_464 o _), t, value]
     push_cast
     ring
   obtain ⟨K₀, hK₀, hDim_21⟩ := ChartsAndUniformization.isCompactEqAdd (n := Fin (dim A))
@@ -127,7 +127,7 @@ theorem liftLawMap : RealCondition_4 → RingHomOpensCondition := by
     have submoduleSpanInProof_52 : (k : ℝ) • weierstrassPIdentity l = weierstrassPIdentity ((k : ℤ) • l) := by ext i <;> simp [weierstrassPIdentity]
     refine ⟨R ((k : ℝ) • y), ⟨_, Set.smul_mem_smul_set hy, rfl⟩, fun _ => ?_, fun _ => ?_⟩
     · rw [hx, hR]
-      exact cMFieldProperties_8 _ l
+      exact argumentInProof_454 _ l
     · rw [hx, submoduleSpanInProof_52, hR]
       exact ⟨_, by rw [inlIdentityIdentity_7 X.pNeEval, X.pNeEval.inlIdentityEqSym even_two, X.pNeEval.inlIdentityEqPow, smul_smul, smul_smul]⟩
   have analyticAtGt_6 : AnalyticOnNhd ℂ (periodPair 2 X.Ω) Set.univ := analyticOnNhdGt (Ω := fun _ => X.Ω) (z := fun z => z) isOpen_univ
@@ -148,6 +148,6 @@ theorem liftLawMap : RealCondition_4 → RingHomOpensCondition := by
   have F₀ := RingHomOpensCondition.fEqZero_16 (F := h none) (M := fun w μ => h (some μ) w) (hd none)
     (differentiable_pi.2 fun μ => hd (some μ)) transfer rel
   funext x
-  rw [show F x = evalEqZero_3 none x from rfl, value, congrFun F₀, Pi.zero_apply, mul_zero, Pi.zero_apply]
+  rw [show F x = argumentInProof_464 none x from rfl, value, congrFun F₀, Pi.zero_apply, mul_zero, Pi.zero_apply]
 
 end ExplicitAbelianVarieties.ThetaHeights

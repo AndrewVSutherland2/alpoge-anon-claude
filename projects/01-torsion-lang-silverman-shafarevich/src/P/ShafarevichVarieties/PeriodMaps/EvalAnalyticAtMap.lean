@@ -39,12 +39,12 @@ theorem evalAnalyticAtMap : DepConditionSourceData → ProjectiveVarietiesAnalyt
     refine a.analyticAt.congr (Eventually.of_forall fun q => ?_)
     show (P q.2).mvPolynomialEqAeval (RingHom.id ℂ) β q.1 i ᵥ* ((g q.2)ᵀ)⁻¹ = (g q.2)⁻¹ *ᵥ (P q.2).mvPolynomialEqAeval (RingHom.id ℂ) β q.1 i
     rw [← transpose_nonsing_inv, vecMul_transpose]
-  have pts := fun y m x (c : x ∈ coneImpl (G' y)) => ((comapIffValuation.patch y m).pts ℂ (RingHom.id ℂ) x ((o.sourceInProof_3 _ _ _ x).1.2 c)).2
+  have argumentInProof_498 := fun y m x (c : x ∈ coneImpl (G' y)) => ((comapIffValuation.patch y m).pts ℂ (RingHom.id ℂ) x ((o.sourceInProof_3 _ _ _ x).1.2 c)).2
   have mem : ∀ y ∈ U, ∀ x ∈ coneImpl (G' y), ∀ β i, eval x ((P y).h β) ≠ 0 → push P g β i (x, y) ∈ coneImpl (G₁ y) := fun y m x c β i h => by
     refine ((hg y m).2 _).2 ?_
     show g y *ᵥ (g y)⁻¹ *ᵥ (P y).mvPolynomialEqAeval (RingHom.id ℂ) β x i ∈ _
     rw [mulVec_mulVec, mul_nonsing_inv _ (hg y m).1.isUnit, one_mulVec]
-    exact (o.sourceInProof_3 _ _ _ _).1.1 ((pts y m x c β h).1 i)
+    exact (o.sourceInProof_3 _ _ _ _).1.1 ((argumentInProof_498 y m x c β h).1 i)
   intro y m x c β i h
   refine ⟨analyticAtGtPolynomial y m x β i h, mem y m x c β i h, fun v η t => ?_⟩
   obtain ⟨γ, d, e, k⟩ := (o.hMap_73 _ _ _ _ _ _ J' U G' comapIffValuation.top y m x c v η).1 t
@@ -62,7 +62,7 @@ theorem evalAnalyticAtMap : DepConditionSourceData → ProjectiveVarietiesAnalyt
     have := matrixIdentity_3 d1 (powIffCast v (analyticAtGtPolynomial y m (a • x) β' i h') d' (by simp [e])) (e1.trans_ne (mem y m x c β i h).1) (by
       filter_upwards [u, k, nz β h, nz β' (right_ne_zero_of_mul (((Z y m x β').2.1 a a0).1.symm.trans_ne h')),
         s.continuousAt.eventually_ne (y := 0) (by simpa using a0)] with t a1 a2 a3 a4Impl ackBound_2
-      obtain ⟨τ, w⟩ := ((pts _ a1 _ a2 β a3).2 β' a4Impl).1 i
+      obtain ⟨τ, w⟩ := ((argumentInProof_498 _ a1 _ a2 β a3).2 β' a4Impl).1 i
       refine ⟨τ, ?_⟩
       show (g (y + t • v))⁻¹ *ᵥ (P (y + t • v)).mvPolynomialEqAeval (RingHom.id ℂ) β' ((a + t * b) • γ t) i =
         τ • ((g (y + t • v))⁻¹ *ᵥ (P (y + t • v)).mvPolynomialEqAeval (RingHom.id ℂ) β (γ t) i)

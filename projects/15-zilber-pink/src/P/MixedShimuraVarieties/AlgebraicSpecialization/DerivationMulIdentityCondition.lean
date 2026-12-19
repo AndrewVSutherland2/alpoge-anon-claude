@@ -178,11 +178,11 @@ theorem renameIsWeightedHomogeneous_4 {σ τ : Type} {w : τ → ℕ} {f : σ �
   rw [← h hu, Finsupp.weight_apply, Finsupp.weight_apply]
   exact Finsupp.sum_mapDomain_index (h := fun i c => c • w i) (fun _ => zero_smul _ _) fun _ _ _ => add_smul ..
 
-theorem mulBoundInProof_53 (l : submoduleFrame) (b1Impl : B1Impl) (submoduleInProof_8 : MBImpl) (idealIdentity : SubringSubCondition_2) (htsImpl : SubringLieCondition) : SubringLieCondition_5 := by
+theorem mulBoundInProof_53 (l : submoduleFrame) (b1Impl : B1Impl) (argumentInProof_510 : MBImpl) (idealIdentity : SubringSubCondition_2) (htsImpl : SubringLieCondition) : SubringLieCondition_5 := by
   intro g M lv r R finiteTypeEqSpec 𝔮 𝔟 lieInProof_139 subInProof_23 γ a sl ha hγ hs
   have hR : IsLarge R := (lv.arithmeticAllDegreesForm_3.E 95).mono finiteTypeEqSpec.1
-  have b := submoduleInProof_8 g r M _ _ (idealIdentity g M (lv.mono (by norm_num) le_rfl)).good
-  have b₂ := submoduleInProof_8 (g + g) (r + r) M _ _ (idealIdentity (g + g) M (lv.adjoinIdentity_2.mono (by norm_num) le_rfl)).good
+  have b := argumentInProof_510 g r M _ _ (idealIdentity g M (lv.mono (by norm_num) le_rfl)).good
+  have b₂ := argumentInProof_510 (g + g) (r + r) M _ _ (idealIdentity (g + g) M (lv.adjoinIdentity_2.mono (by norm_num) le_rfl)).good
   obtain ⟨a', hw, ha', -⟩ := sl.ex a ha
   obtain ⟨𝔥, hLow_3, hLowIff⟩ := OptimalSubvarieties.LieSubmoduleSubmoduleCondition_3.lowIffSubmoduleSubmodule l.extInProof_9 𝔮 𝔟 lieInProof_139 ha.2.1 sl.le.2.1 sl.le.2.2.1
   have a₂ := (hLowIff _).2 ⟨a, a', rfl, ha, ha', hw⟩

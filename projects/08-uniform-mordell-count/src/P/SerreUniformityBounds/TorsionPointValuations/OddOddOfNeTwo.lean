@@ -314,7 +314,7 @@ theorem oddOddOfNeTwo : CorollariesCondition_450 := by
   choose xs hxs using hx
   refine ⟨T, xs, addOrderOf_eq_prime hpT (Affine.Point.some_ne_zero _),
     fun k hk hkp => ⟨(hxs k hk hkp).1, (hxs k hk hkp).2.1, ?_⟩⟩
-  intro existsNumberFieldFinrank w hw hint n
+  intro argumentInProof_468 w hw hint n
   set R := (w.valuation K).valuationSubring with hR
   set ι : R →+* K := R.subtype with hι
   have hle : ∀ m : ℕ, w.valuation K (m : K) ≤ 1 := fun m => by
@@ -339,7 +339,7 @@ theorem oddOddOfNeTwo : CorollariesCondition_450 := by
     rcases (Nat.Prime.dvd_mul hp).mp (Nat.dvd_of_mod_eq_zero h) with h' | h'
     · have := Nat.le_of_dvd hi h'; omega
     · have := Nat.le_of_dvd hk h'; omega
-  have hderImpl := (hDslopeIdentity k hk hkp).2 existsNumberFieldFinrank w hw hint'
+  have hderImpl := (hDslopeIdentity k hk hkp).2 argumentInProof_468 w hw hint'
   set a : R := ⟨(k • P₀).xRep 0, hint k hk hkp⟩ with ha
   have h₁ : IsUnit (((B.preΨ p).map constantCoeff).derivative.eval a) := by
     refine isUnitInProof_46 w _ ?_

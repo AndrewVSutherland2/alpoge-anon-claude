@@ -80,9 +80,9 @@ theorem lowLam (mulEqCard : SignIdentityWittVectorCondition g d) {z : W.M.F} (hz
   exact o.iffStepAddComm.1 (S.wittVectorLow_3 ok (mulEqCard.finrankLeMinpoly_2 l hj))
 
 theorem formsLam (mulEqCard : SignIdentityWittVectorCondition g d) : IsPairingAdditiveCone (S.formsImpl γ lam ι g d) := by
-  have topInProof := (S.wittVectorLow_2 (ι := ι) ok m d).1
-  exact (S.flatMem_2 ok).shift topInProof.symm fun x hx =>
-    (add_comm _ _).trans (topInProof.iffStepAddComm.1 (S.lowLam ok mulEqCard hx))
+  have argumentInProof_516 := (S.wittVectorLow_2 (ι := ι) ok m d).1
+  exact (S.flatMem_2 ok).shift argumentInProof_516.symm fun x hx =>
+    (add_comm _ _).trans (argumentInProof_516.iffStepAddComm.1 (S.lowLam ok mulEqCard hx))
 
 theorem topLow (mulEqCard : SignIdentityWittVectorCondition g d) {y : W.M.F} (hy : y ∈ S.formsImpl γ lam ι g d) : SubMatrixLowRelEqCases y := by
   obtain ⟨z, hz, b, rfl⟩ := hy

@@ -174,7 +174,7 @@ theorem submonoidInProof_26 {n : M.toSubmoduleSystem.subalgebraEndˣ} (h₀ : n 
     rw [SubalgebraEndIdemSupportIdentityData_2.mulIdentity_803 h₀ h₁, Units.mul_inv_cancel_right]
     simp
   intro i j hij
-  have detEqFromCols : S.π (-i - 1) * S.u a * S.π (-j - 1) = S.π (-i - 1) * S.π (-j - 1) := by
+  have argumentInProof_458 : S.π (-i - 1) * S.u a * S.π (-j - 1) = S.π (-i - 1) * S.π (-j - 1) := by
     rcases hij.eq_or_lt with rfl | hlt
     · rw [S.signInl.wittVector_3, S.idem]
     · rw [S.updateMembership a _ _ (by omega), S.supportIdentity _ _ (by omega)]
@@ -183,7 +183,7 @@ theorem submonoidInProof_26 {n : M.toSubmoduleSystem.subalgebraEndˣ} (h₀ : n 
         simp only [Units.val_mul, mul_assoc, Units.inv_mul_cancel_left]
         rfl
     _ = S.π i * S.π j := by
-        rw [detEqFromCols, conj i, conj j]
+        rw [argumentInProof_458, conj i, conj j]
         simp only [mul_assoc, Units.inv_mul_cancel_left]
 
 theorem morGtIdentity_17 {t : K} (ht : t ≠ 0) (a : K) :

@@ -57,8 +57,8 @@ theorem submonoidEndLeMatrix (y : M.F) (x : submonoidEnd_2 Λ M) : submonoidEnd_
   refine sub_nonpos.1 (RealValuedLattice.cBound_5 (xMembership_9 j)
     (f := fun x => submonoidEnd_2.isIntegralToSubring s y x - submonoidEnd_2.isIntegralToSubring s z x - conePairing (L2Filtration.ofLatticeElement (F x)) w) (fun x ε hε => ?_) ?_ x)
   · have pos : 0 < radius y + radius z + radius w + 1 := by linarith [valueNonneg y, valueNonneg z, valueNonneg w]
-    refine ⟨(ε / (radius y + radius z + radius w + 1)) ^ 2, by positivity, fun x' isOpenMemTarget => ?_⟩
-    have root : √(RealValuedLattice.rankDistance x x') ≤ ε / (radius y + radius z + radius w + 1) := Real.sqrt_le_iff.2 ⟨by positivity, isOpenMemTarget.le⟩
+    refine ⟨(ε / (radius y + radius z + radius w + 1)) ^ 2, by positivity, fun x' argumentInProof_479 => ?_⟩
+    have root : √(RealValuedLattice.rankDistance x x') ≤ ε / (radius y + radius z + radius w + 1) := Real.sqrt_le_iff.2 ⟨by positivity, argumentInProof_479.le⟩
     have h₁ := submonoidEnd_2.subLeMatrix s y x x'
     have h₂ := submonoidEnd_2.subLeMatrix s z x' x
     have h₃ := (abs_le.1 (L2Filtration.matrixTopIdentity (F x)                 (F x') w)).1

@@ -87,7 +87,7 @@ theorem detLog (ul : PrimeCoprimeCondition) (idealBound : NumberFieldPrimeCondit
       rcases Finset.mem_insert.1 u with rfl | m
       · exact starIdentity_25 re axImpl addBound_2 (cjImpl _ (nMemAdjoin xa T1)) ta (isOfFinOrder_iff_pow_eq_one.2 ⟨N, inlInr_2, matrixGt_3⟩) τ _ _
       · exact Finset.mem_singleton.1 m ▸ starIdentity_33 re c pr.1 τ _ _
-  obtain ⟨F, _, natDegreeEqQ, j', j'', tr, jjImpl, sp, totalDegreeIffEval, sub⟩ := detIdentity_2 l L j
+  obtain ⟨F, _, natDegreeEqQ, j', j'', tr, jjImpl, sp, argumentInProof_518, sub⟩ := detIdentity_2 l L j
     (Finset.image₂ (fun w k => w k) (insert h₀ (insert Z₀ (insert h₁ s))) Finset.univ)
   have mulIdentity_9 : ∀ M ∈ ({matrixSubmodule_2 * T * valuationSubringInProof_5, ε₀} : Finset (FlipCondition _ _)), ∃ M' : FlipCondition D₀.n F, M'.map j' = M ∧ M'.map j'' = M := fun M m => by
     choose f q using fun a b => hj (Finset.mem_image₂_of_mem m (Finset.mem_univ (a, b)))
@@ -131,7 +131,7 @@ theorem detLog (ul : PrimeCoprimeCondition) (idealBound : NumberFieldPrimeCondit
       (e2 ▸ pr.2.2), ?_, rfl⟩, ?_⟩, h.toRingEquivIdentity gamSubring h1 hl.grImpl.2.1, ?_, ⟨⟨Z, SubmoduleMatrixCondition_2⟩, z1Impl⟩, fun z => z2Impl (by rw [z, map_zero]), h.aevalEqZero_2 gamSubring SubmoduleMatrixCondition_2 powMemAddSubmonoid,
       fun b m => ?_⟩, ?_, fun M m m' α u => ?_⟩
   · rw [mulIdentity_40 D.mem gamSubring.c hJInProof_4.c]
-    exact ext_iff_mulVec.2 fun b => (mulVec_mulVec _ _ _).symm.trans (((hJInProof_4.ker _).1 (h.supportIdentity gamSubring totalDegreeIffEval b)).trans (zero_mulVec b).symm)
+    exact ext_iff_mulVec.2 fun b => (mulVec_mulVec _ _ _).symm.trans (((hJInProof_4.ker _).1 (h.supportIdentity gamSubring argumentInProof_518 b)).trans (zero_mulVec b).symm)
   · refine h.evalEqFderiv hJInProof_4 ((hAppLEIdentity.1.1.mul (q2Impl.isUnit.map (IsRegularIsAdicCompleteCondition.idealEqFinrank ℚ_[l]))).mul hJInProof_5.1) locInProof_64 (idealMvPolynomial_4 _ t2) ?_ ?_ rfl <;> rw [e2]
     · exact LT.A.K.adjoinLeSubmodule (nMemAdjoin xa T1) (subDepIff.1 (n0 a0))
     · refine fun z => ne (vEqLinearMap c pr.1 pr.2.2 nz (nBound_2 fun _ _ => ⟨_, rfl⟩) fun v => T5 _ lieSub_8 (fun v => ?_) ⟨v, rfl⟩)

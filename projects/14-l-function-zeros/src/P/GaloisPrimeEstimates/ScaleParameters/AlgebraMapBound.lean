@@ -227,7 +227,7 @@ theorem algebraMapBound_5 {T β Λ d algebraMapInProof : ℝ} {ch cS N : ℕ} (h
     41 * N * (T ^ (3 * cS + 30))⁻¹ + (T ^ (3 * cS + 3))⁻¹ / 2 ≤ (T ^ (3 * cS + 3))⁻¹ ∧
     2 * (N * (T ^ ch + 2)) ≤ (β * T) ^ (2 * (ch + 2) + 3 * cS + 40) ∧
     N * (β * T ^ ch) + algebraMapInProof * N * (N * (T ^ ch + 2)) * Real.log (2 * (N * (T ^ ch + 2)) / (T ^ (3 * cS + 30))⁻¹) ≤ (β * T) ^ (2 * (ch + 2) + 3 * cS + 40) := by
-  obtain ⟨t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := logBound_101 (ch := ch + 2) (cS := cS) (N := N) hT hβ hΛ hN1 hN
+  obtain ⟨t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := logBound_101 (ch := ch + 2) (cS := cS) (N := N) hT hβ hΛ hN1 hN
   have hT0Impl : (0:ℝ) < T := by linarith
   have coefficientNormInProof : (1:ℝ) ≤ T := by linarith
   have hR1 : (1:ℝ) ≤ T ^ ch := one_le_pow₀ coefficientNormInProof
@@ -272,7 +272,7 @@ theorem algebraMapBound_5 {T β Λ d algebraMapInProof : ℝ} {ch cS N : ℕ} (h
       _ ≤ (8 * N * N ^ 3) * (T ^ (ch + 2) + 2) * (N * (β * T ^ (ch + 2)) + 2000 * N * (N * (T ^ (ch + 2) + 2)) * Real.log (2 * (N * (T ^ (ch + 2) + 2)) / (T ^ (3 * cS + 30))⁻¹)) :=
         mul_le_mul_of_nonneg_left hX (by positivity)
       _ = _ := by ring
-  refine ⟨(div_le_div_of_nonneg_right hDLeN (by positivity)).trans t1, t2, t3Impl, ?_, hX.trans ltOfLeOfNeSubAddCancel⟩
+  refine ⟨(div_le_div_of_nonneg_right hDLeN (by positivity)).trans t1, t2, t3Impl, ?_, hX.trans argumentInProof_482⟩
   have : 2 * ((N : ℝ) * (T ^ ch + 2)) ≤ 2 * (N * (T ^ (ch + 2) + 2)) := by gcongr
   exact this.trans univPiFinset
 

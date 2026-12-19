@@ -77,11 +77,11 @@ lemma submoduleGtLog (A : SiegelModularVarieties.hPowIdentity_8.IsUnitCondition)
     rw [← Set.ncard_eq_toFinset_card _ hTransApply_2]
     refine add_le_add le_rfl ((mul_le_mul_of_nonneg_right (Nat.cast_le.2 natAddEqOne) (by positivity)).trans_eq ?_)
     push_cast; ring
-lemma ackBound {h L s σ δ n B C EqvSymCondition continuousGtFderiv lamIdentity W : ℝ} {c : ℕ} (h0 : 0 ≤ h) (hLNonneg : 0 ≤ L) (n0 : 0 ≤ n) (argumentInProof_141 : 0 < B) (naturalInProof_38 : 1 ≤ δ) (hLamIdentityNonneg_3 : 0 ≤ lamIdentity)
-    (submoduleInProof_24 : 0 ≤ W) (hSBound_13 : s ≤ δ) (hσ : σ ≤ (1 + 4 * |C|) / B) (hB : 2 * |EqvSymCondition| * (n ^ 3 * (1 + 4 * |C|) + n) ≤ B)
+lemma ackBound {h L s σ δ n B C argumentInProof_462 continuousGtFderiv lamIdentity W : ℝ} {c : ℕ} (h0 : 0 ≤ h) (hLNonneg : 0 ≤ L) (n0 : 0 ≤ n) (argumentInProof_141 : 0 < B) (naturalInProof_38 : 1 ≤ δ) (hLamIdentityNonneg_3 : 0 ≤ lamIdentity)
+    (submoduleInProof_24 : 0 ≤ W) (hSBound_13 : s ≤ δ) (hσ : σ ≤ (1 + 4 * |C|) / B) (hB : 2 * |argumentInProof_462| * (n ^ 3 * (1 + 4 * |C|) + n) ≤ B)
     (e1 : L ≤ continuousGtFderiv * δ ^ 2 + (s * lamIdentity + n ^ 3 * (h * σ + s * (W * δ ^ (2 * c)))))
-    (e3Impl : h ≤ EqvSymCondition * (L + n * (h / B + W * δ ^ (2 * c)) + δ)) :
-    n * δ + h + 2 ≤ (n + 2 * |EqvSymCondition| * (|continuousGtFderiv| + lamIdentity + (n ^ 3 + n) * W + 1) + 2) * δ ^ (2 * c + 2) := by
+    (e3Impl : h ≤ argumentInProof_462 * (L + n * (h / B + W * δ ^ (2 * c)) + δ)) :
+    n * δ + h + 2 ≤ (n + 2 * |argumentInProof_462| * (|continuousGtFderiv| + lamIdentity + (n ^ 3 + n) * W + 1) + 2) * δ ^ (2 * c + 2) := by
   have δ0 : 0 ≤ δ := by linarith
   have DerivationMvPowerSeriesCondition : δ ^ 2 ≤ δ ^ (2 * c + 2) := pow_le_pow_right₀ naturalInProof_38 (by omega)
   have ZY : δ * (W * δ ^ (2 * c)) ≤ W * δ ^ (2 * c + 2) := by
@@ -99,7 +99,7 @@ lemma ackBound {h L s σ δ n B C EqvSymCondition continuousGtFderiv lamIdentity
     have ackBound_2 := mul_le_mul_of_nonneg_left ((le_mul_of_one_le_left ContainsSpecialLinearPtsCondition naturalInProof_38).trans ZY) n0
     have ackBound_3 : n ^ 3 * h * ((1 + 4 * |C|) / B) = n ^ 3 * (1 + 4 * |C|) * (h / B) := by ring
     linarith
-  have a1 := e3Impl.trans (mul_le_mul (le_abs_self EqvSymCondition) e4 (by positivity) (abs_nonneg _))
+  have a1 := e3Impl.trans (mul_le_mul (le_abs_self argumentInProof_462) e4 (by positivity) (abs_nonneg _))
   have a2 := mul_le_mul_of_nonneg_right hB (div_nonneg h0 argumentInProof_141.le)
   rw [mul_div_cancel₀ _ argumentInProof_141.ne'] at a2
   have a3 := mul_le_mul_of_nonneg_left SubmoduleMatrixCondition_2 n0
@@ -159,13 +159,13 @@ lemma finrankPos (A : SiegelModularVarieties.hPowIdentity_8.IsUnitCondition) (E 
   refine (Set.ncard_le_ncard s).trans ((Set.ncard_image_le).trans ?_)
   rwa [Set.ncard_univ, Nat.card_eq_fintype_card, AlgHom.card]
 
-theorem instConjActToConjAct (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvPolynomialSubringCondition_2) (transApply_3 : SubringClosedCondition) (transApply_2 : SubringClosedCondition_2) (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (hb : SubringNumberFieldCondition_8) (idealMembership : NumberFieldLieCondition) (lc : SubringNumberFieldCondition_2) :
+theorem instConjActToConjAct (G : DomIntegralIdentityFinFaceData) (l : submoduleFrame) (b : MvPolynomialSubringCondition_2) (transApply_3 : SubringClosedCondition) (transApply_2 : SubringClosedCondition_2) (wt : kroneckerMapTraceEnd) (h0 : submoduleField) (hb : SubringNumberFieldCondition_8) (argumentInProof_477 : NumberFieldLieCondition) (lc : SubringNumberFieldCondition_2) :
     OptimalSubvarieties.NumberFieldMvPolynomialCondition_34 ForAllDataInProof := by
   classical
   intro g
   refine PrimesPminLogPminData.mono (PrimesPminLogPminData.depGt (b.extInProof_13 g) (PrimesPminLogPminData.depGt (b.conjInProof_13 g) (PrimesPminLogPminData.depGt (transApply_2 g) (PrimesPminLogPminData.depGt (transApply_3 g)
-    (PrimesPminLogPminData.depGt (hb g) (PrimesPminLogPminData.depGt (idealMembership g) (lc g))))))) ?_
-  rintro M M0 ⟨⟨c₀, 𝒯, hg⟩, al, recInProof_15, cutHsPolynomialIdentity, hb, idealMembership, lc⟩ r 𝔲 D E V submoduleZMod hEMembership_4 hV -
+    (PrimesPminLogPminData.depGt (hb g) (PrimesPminLogPminData.depGt (argumentInProof_477 g) (lc g))))))) ?_
+  rintro M M0 ⟨⟨c₀, 𝒯, hg⟩, al, recInProof_15, cutHsPolynomialIdentity, hb, argumentInProof_477, lc⟩ r 𝔲 D E V submoduleZMod hEMembership_4 hV -
   have A := SiegelModularVarieties.hPowIdentity_8.invMemNonunitsIff G.f.coeffX_5
   have hu : IsSymmSubCondition 𝔲 := D.symm
   have subIff := (G.f.subIff_5 _ _ _ D.θ D.𝒯 _ _ _ _ D.model (al r 𝔲 D).1).2.2
@@ -176,20 +176,20 @@ theorem instConjActToConjAct (G : DomIntegralIdentityFinFaceData) (l : submodule
   obtain ⟨K, _, mulIdentity_290, hKMembership_4⟩ : ∃ (K : snocLast) (_ : NumberField K), E₀ ≤ K ∧ ThetaGaloisOrbits.mvPolynomialInProof_7 M ∈ K := ⟨_, this, le_sup_left, adjoinIffMvPolynomial E₀ _ ()⟩
   have hV' : F.ClosedImpl (upperLeftSiegelDomain g r) D.isHomogeneousIdentity V := closedInProof (Set.subset_univ _) hV
   obtain ⟨n, hn⟩ := isAlgebraicLeN G l b hg D
-  obtain ⟨c, idealMembership⟩ := idealMembership r
+  obtain ⟨c, argumentInProof_477⟩ := argumentInProof_477 r
   obtain ⟨algebraMapInProof, lc⟩ := lc r
   obtain ⟨C, cutHsPolynomialIdentity⟩ := cutHsPolynomialIdentity r 𝔲 D g r V ((2 * (c + 1) : ℕ) : ℝ)⁻¹ hV' (by positivity)
-  obtain ⟨EqvSymCondition, hb⟩ := hb r 𝔲 D K V (closedInProof mulIdentity_290 hV)
+  obtain ⟨argumentInProof_462, hb⟩ := hb r 𝔲 D K V (closedInProof mulIdentity_290 hV)
   obtain ⟨continuousGtFderiv, valuationBound_5⟩ := ValuationAlgebraMapNatTraceDualData.metricStrictBound G.f.coeffX_5 K
   obtain ⟨N, inlInr_2, aIdentity_10⟩ := ValuationAlgebraMapNatTraceDualData.aIdentity_10 K
   obtain ⟨isUnitComap, starIdentityLie⟩ := existsLie (g := g) l 𝔲
-  obtain ⟨B, B2Impl, hB⟩ : ∃ B : ℝ, 2 ≤ B ∧ 2 * |EqvSymCondition| * (n ^ 3 * (1 + 4 * |C|) + n) ≤ B :=
-    ⟨2 + 2 * |EqvSymCondition| * (n ^ 3 * (1 + 4 * |C|) + n), le_add_of_nonneg_right (by positivity), by linarith⟩
+  obtain ⟨B, B2Impl, hB⟩ : ∃ B : ℝ, 2 ≤ B ∧ 2 * |argumentInProof_462| * (n ^ 3 * (1 + 4 * |C|) + n) ≤ B :=
+    ⟨2 + 2 * |argumentInProof_462| * (n ^ 3 * (1 + 4 * |C|) + n), le_add_of_nonneg_right (by positivity), by linarith⟩
   have A2 : ∀ i : ℕ, 2 ≤ B * 2 ^ i ∧ 2 ≤ (B * 2 ^ i) ^ 2 := fun i => by
     have : B ≤ B * 2 ^ i := le_mul_of_one_le_right (by linarith) (one_le_pow₀ one_le_two)
     exact ⟨by linarith, by nlinarith⟩
-  obtain ⟨valuationSubringTotalDegree, hIdealMembershipIdentity⟩ := idealMembership _ (A2 0).2
-  obtain ⟨H, hLogInProof_24, hH⟩ : ∃ H : ℝ, 0 ≤ H ∧ H = 2 * |EqvSymCondition| * (|continuousGtFderiv| + Real.log N + (n ^ 3 + n) * ((2 * B) ^ 2) ^ c + 1) :=
+  obtain ⟨valuationSubringTotalDegree, hIdealMembershipIdentity⟩ := argumentInProof_477 _ (A2 0).2
+  obtain ⟨H, hLogInProof_24, hH⟩ : ∃ H : ℝ, 0 ≤ H ∧ H = 2 * |argumentInProof_462| * (|continuousGtFderiv| + Real.log N + (n ^ 3 + n) * ((2 * B) ^ 2) ^ c + 1) :=
     ⟨_, by have := Real.log_natCast_nonneg N; positivity, rfl⟩
   refine ⟨⌈((n + H + 2) * Module.finrank ℚ K ^ (2 * c + 2)) ^ algebraMapInProof⌉₊ + (valuationSubringTotalDegree + isUnitComap), (2 * c + 2) * algebraMapInProof, fun d p hp dl matrixCons => ?_⟩
   refine or_iff_not_imp_right.2 fun hGt_20 => ?_
@@ -209,7 +209,7 @@ theorem instConjActToConjAct (G : DomIntegralIdentityFinFaceData) (l : submodule
   let η := rtImpl (OptimalSubvarieties.co M T)
   obtain ⟨k₁, _, hSnocLastNumberField_2, hHMembership, hSnocLastNumberField⟩ : ∃ (k₁ : snocLast) (_ : NumberField k₁), k ≤ k₁ ∧ (∀ i, η i ∈ k₁) ∧
       Module.finrank ℚ k₁ ≤ n * Module.finrank ℚ k := ⟨_, numberFieldIntermediateField k isAlgebraicInProof_151, le_sup_left, adjoinIffMvPolynomial k η, valuationIffTotalDegree A k isAlgebraicInProof_151 natAddEqOne⟩
-  obtain ⟨y, pts⟩ : ∃ y, MvPolynomialAevalCondition M T k₁ y := ⟨fun i => ⟨η i, hHMembership i⟩, hT, hSnocLastNumberField_2 (subalgebraInProof_15 hKMembership_4), fun _ => rfl⟩
+  obtain ⟨y, argumentInProof_498⟩ : ∃ y, MvPolynomialAevalCondition M T k₁ y := ⟨fun i => ⟨η i, hHMembership i⟩, hT, hSnocLastNumberField_2 (subalgebraInProof_15 hKMembership_4), fun _ => rfl⟩
   have hPowIdentity_145 : ∀ σ : ℂ ≃+* ℂ, (∀ a ∈ K, σ a = a) → σ (ex (1 / (2 * M ^ 2))) = ex (1 / (2 * M ^ 2)) := fun σ h => h _ (mulIdentity_290 hEMembership_4)
   have hRec : ∀ (σ : ℂ ≃+* ℂ) T', (∀ a ∈ K, σ a = a) → F.ClosedConditionDimCondition_2 (upperLeftSiegelDomain g r) (OptimalSubvarieties.co M) σ T T' → ¬ SubValuationSubringCondition 𝔲 valuationSubringTotalDegree T' := by
     rintro σ T' hσ cjImpl ⟨𝔫, n1, n2Impl, toNNRealSubmodule, powBoundInProof_3⟩
@@ -254,20 +254,20 @@ theorem instConjActToConjAct (G : DomIntegralIdentityFinFaceData) (l : submodule
       have p2 : MvPolynomialAevalCondition M T' k₃ fun a => ⟨_, maxLeMaxRightMap a⟩ := ⟨cjImpl.2.1, expLeNorm (subalgebraInProof_15 hKMembership_4), fun a => (congrFun e'' a).symm⟩
       have le : ht (k := k₃) (fun a => ⟨η a, prodEqMul a⟩) / (B * 2 ^ i) ^ 2 + ((B * 2 ^ i) ^ 2) ^ c ≤
           ht y * (1 / (B * 2 ^ i) ^ 2) + Y := by
-        rw [mul_one_div, (logIdentity_2 h0 fun i => (pts.2.2 i).symm : ht (k := k₃) (fun a => ⟨η a, prodEqMul a⟩) = ht y)]; exact add_le_add le_rfl (hPowIdentity_8 i j1Impl)
+        rw [mul_one_div, (logIdentity_2 h0 fun i => (argumentInProof_498.2.2 i).symm : ht (k := k₃) (fun a => ⟨η a, prodEqMul a⟩) = ht y)]; exact add_le_add le_rfl (hPowIdentity_8 i j1Impl)
       rw [← e'']
       rcases j2Impl with rfl | instValuationSubringMax
       · exact ((hIdealMembershipIdentity 𝔲 T T' k₃ _ _ hu p1 p2).2.resolve_right (hRec _ _ s1 cjImpl)).mono (fun O x => ⟨x, trivial,
           .inl fun o => ne (e'.symm.trans (mulDivMulLeftEq ((D.sep T hT T' cjImpl.2.1).2 o)))⟩) le
-      · obtain ⟨_, relIndexNeZero⟩ := idealMembership _ (A2 i).2
+      · obtain ⟨_, relIndexNeZero⟩ := argumentInProof_477 _ (A2 i).2
         exact ((relIndexNeZero 𝔲 T T' k₃ _ _ hu p1 p2).1.resolve_right fun x => instValuationSubringMax ⟨T', ⟨_, s1, cjImpl⟩, e', x⟩).mono
           (fun O x => ⟨x, trivial⟩) le
   have argumentInProof_141 : 0 < B := by linarith
   have e2 : submoduleInProof_3 k (DimFinrankCondition M 𝔲 T) (n * (ht y / B + Y)) := ((wt k).2.2.2 k₁ _ _ n hSnocLastNumberField_2).2 hSnocLastNumberField
-    (((hIdealMembershipIdentity 𝔲 T T k₁ y y hu pts pts).2.resolve_right (hRec (RingEquiv.refl ℂ) T (fun _ _ => rfl) ⟨hT, hT, 1, one_ne_zero,
+    (((hIdealMembershipIdentity 𝔲 T T k₁ y y hu argumentInProof_498 argumentInProof_498).2.resolve_right (hRec (RingEquiv.refl ℂ) T (fun _ _ => rfl) ⟨hT, hT, 1, one_ne_zero,
       (one_smul _ _).symm⟩)).mono (fun O x => ⟨⟨RingEquiv.refl ℂ, fun a _ _ => by simp, rfl⟩, trivial, .inr x⟩)
       (add_le_add (div_le_div_of_nonneg_left h0Impl argumentInProof_141 (by rw [pow_zero, mul_one]; nlinarith)) (hPowIdentity_8 0 (Nat.zero_le _))))
-  have e3Impl := hb T (IsCMConditionUniformBoundsCondition.1 hp) k k₁ y _ subalgebraInProof_15 (subalgebraInProof_15 hKMembership_4) mk pts nm (fun Φ a1 a2 a3 a4Impl => by
+  have e3Impl := hb T (IsCMConditionUniformBoundsCondition.1 hp) k k₁ y _ subalgebraInProof_15 (subalgebraInProof_15 hKMembership_4) mk argumentInProof_498 nm (fun Φ a1 a2 a3 a4Impl => by
     by_contra! x
     have := recInProof_15 r 𝔲 D V Φ hV' a1 a3 a4Impl (by rwa [a2])
     exact matrixCons (ballInProof (by rwa [a2] at this))) e2
@@ -277,7 +277,7 @@ theorem instConjActToConjAct (G : DomIntegralIdentityFinFaceData) (l : submodule
   have e5 := ackBound h0Impl mulMemToSubmodule (Nat.cast_nonneg n) argumentInProof_141 (Nat.one_le_cast.2 naturalInProof_38) (Real.log_natCast_nonneg N) (by positivity)
     (Nat.cast_le.2 cS) sj hB e1 e3Impl
   rw [← hH] at e5
-  obtain ⟨N', s1, s2⟩ := lc T k₁ y pts
+  obtain ⟨N', s1, s2⟩ := lc T k₁ y argumentInProof_498
   refine mulVecIdentity l D pm subgroupInProof (prodLeDegree (starIdentityLie _ _ (lieBound l subInProof_68 hT).1.2.1 s1) ?_)
   · have x : (N' : ℝ) ≤ ((n + H + 2) * Module.finrank ℚ K ^ (2 * c + 2)) ^ algebraMapInProof * d ^ ((2 * c + 2) * algebraMapInProof) := by
       rw [pow_mul (d : ℝ), ← mul_pow, mul_assoc, ← mul_pow]

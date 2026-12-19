@@ -32,9 +32,9 @@ theorem ValuationCondition.pull {x : submonoidEnd_2 Λ M} {f : ℕ} {𝔟 : Satu
     exact h.dg
 
 theorem eventually_exists_saturatedApproximation {x : submonoidEnd_2 Λ M} (hx : x.ringHomEqSupport ≠ ∞) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ f in atTop, ∃ 𝔟, ValuationCondition x f 𝔟 ε := by
-  obtain ⟨f₀, -, 𝔟, isOpenMemTarget, dg⟩ := submonoidEnd_2.genEqAeval x hx hε 0
-  refine eventually_atTop.2 ⟨f₀, Nat.le_induction ⟨𝔟, isOpenMemTarget.1, ?_, dg⟩ fun f _ ⟨𝔠, h⟩ => ⟨_, h.pull⟩⟩
-  exact (submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f₀ 𝔟 isOpenMemTarget.1) ε).2 isOpenMemTarget.2
+  obtain ⟨f₀, -, 𝔟, argumentInProof_479, dg⟩ := submonoidEnd_2.genEqAeval x hx hε 0
+  refine eventually_atTop.2 ⟨f₀, Nat.le_induction ⟨𝔟, argumentInProof_479.1, ?_, dg⟩ fun f _ ⟨𝔠, h⟩ => ⟨_, h.pull⟩⟩
+  exact (submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f₀ 𝔟 argumentInProof_479.1) ε).2 argumentInProof_479.2
 
 omit [Infinite K] in
 theorem submonoidEndIdentity_7 (f : ℕ) (S : M.Sub Unit) (h) : (submonoidEnd_2.gen Λ f (SaturatedFamily.const S) h).1 = fun _ => S :=
@@ -53,8 +53,8 @@ theorem toRealBound {x : submonoidEnd_2 Λ M} (hx : x.ringHomEqSupport ≠ ∞) 
   have lt : ENNReal.ofReal (x.ringHomEqSupport.toReal - ε) < x.ringHomEqSupport := (ENNReal.ofReal_lt_iff_lt_toReal h₀.le hx).2 (by linarith)
   obtain ⟨η, lt⟩ := lt_iSup_iff.1 lt
   obtain ⟨hη, lt⟩ := lt_iSup_iff.1 lt
-  refine ⟨η, hη, fun f 𝔡 h isOpenMemTarget => (ENNReal.ofReal_le_ofReal_iff (nonneg f 𝔡)).1 (lt.le.trans ?_)⟩
-  exact iInf₂_le_of_le f 𝔡 (iInf_le _ ⟨h, (submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔡 h) η).1 isOpenMemTarget⟩)
+  refine ⟨η, hη, fun f 𝔡 h argumentInProof_479 => (ENNReal.ofReal_le_ofReal_iff (nonneg f 𝔡)).1 (lt.le.trans ?_)⟩
+  exact iInf₂_le_of_le f 𝔡 (iInf_le _ ⟨h, (submonoidEnd_2.iffSubBoundMonotone x (submonoidEnd_2.gen Λ f 𝔡 h) η).1 argumentInProof_479⟩)
 
 theorem appEqRel {x y : submonoidEnd_2 Λ M} (le : y ≤ x) (hx : x.ringHomEqSupport ≠ ∞) (hy : y.ringHomEqSupport ≠ ∞) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ᶠ f in atTop, ∀ 𝔠, ValuationCondition x f 𝔠 δ → ∃ 𝔟 ≤ 𝔠, ValuationCondition y f 𝔟 ε := by
@@ -97,17 +97,17 @@ theorem monotoneOnMemValuationCondition (s : Finset (submonoidEnd_2 Λ M)) (chai
     filter_upwards [ext, ih fderivEqEval hs' (lt_min hδ hε)] with f ext ⟨F, mono, good⟩
     obtain ⟨𝔠, hMulRightApply, below⟩ := least f δ F hδ.le mono fun x hx => (good x hx).mono (min_le_left _ _)
     obtain ⟨𝔟, hIsChain, hConstBound⟩ := ext 𝔠 hMulRightApply
-    have toLexIdentity : ∀ x ∈ s, Function.update F y 𝔟 x = F x := fun x hx =>
+    have argumentInProof_514 : ∀ x ∈ s, Function.update F y 𝔟 x = F x := fun x hx =>
       Function.update_of_ne (ne_of_mem_of_not_mem hx hy) _ _
     refine ⟨Function.update F y 𝔟, fun a ha b hb hab => ?_, fun a ha => ?_⟩
     · rcases Finset.mem_insert.1 ha with rfl | ha' <;> rcases Finset.mem_insert.1 hb with rfl | hb'
       · exact le_rfl
-      · rw [toLexIdentity b hb', Function.update_self]; exact hIsChain.trans (below b hb')
+      · rw [argumentInProof_514 b hb', Function.update_self]; exact hIsChain.trans (below b hb')
       · rw [hab.antisymm (cmp _ hb _ ha (low a ha'))]
-      · rw [toLexIdentity a ha', toLexIdentity b hb']; exact mono ha' hb' hab
+      · rw [argumentInProof_514 a ha', argumentInProof_514 b hb']; exact mono ha' hb' hab
     · rcases Finset.mem_insert.1 ha with rfl | ha'
       · rwa [Function.update_self]
-      · rw [toLexIdentity a ha']; exact (good a ha').mono (min_le_right _ _)
+      · rw [argumentInProof_514 a ha']; exact (good a ha').mono (min_le_right _ _)
 
 omit [Infinite K] in
 theorem constBound (𝔟 : SaturatedFamily M) : 𝔟 ≤ SaturatedFamily.const ⊤ := fun e => le_top.trans (SaturatedFamily.constEqTop e).ge

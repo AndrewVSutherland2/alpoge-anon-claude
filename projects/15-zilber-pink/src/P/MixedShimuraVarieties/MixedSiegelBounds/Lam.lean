@@ -112,7 +112,7 @@ theorem evalEqZero_196 (f : MumfordTateBounds.Frame) (b1Impl : B1Impl) (expLeNor
     ∃ p : Fin (Fintype.card (Fin k₀ ⊕ Fin k₁ ⊕ Fin k₂ → Fin (N + 1))) → Pt (g + r),
       (∀ j, OptimalSubvarieties.IntegralIdentityLogCondition 𝔩 (p j) ∧ SubIffTraceCondition (2 * N * q) Y (p j)) ∧ ∀ e ≤ R, ∀ P : MvPolynomial (elimAddCases g r M) ℂ, P.IsHomogeneous e →
         (∀ j, eval (OptimalSubvarieties.co M (p j)) P = 0) → ∀ T, OptimalSubvarieties.IntegralIdentityLogCondition 𝔩 T → eval (OptimalSubvarieties.co M T) P = 0 := by
-  have pts : ∀ k : Fin k₀ ⊕ Fin k₁ ⊕ Fin k₂ → Fin (N + 1), ∃ T, (OptimalSubvarieties.IntegralIdentityLogCondition 𝔩 T ∧ SubIffTraceCondition (2 * N * q) Y T) ∧
+  have argumentInProof_498 : ∀ k : Fin k₀ ⊕ Fin k₁ ⊕ Fin k₂ → Fin (N + 1), ∃ T, (OptimalSubvarieties.IntegralIdentityLogCondition 𝔩 T ∧ SubIffTraceCondition (2 * N * q) Y T) ∧
       ValuationSubmonoidCondition (w₀ + lam a β μ y fun i => (k i : ℕ) / N) T := fun k => by
     obtain ⟨x1, x2Impl, -⟩ := box (fun i => (k i : ℕ) / N) fun i => ⟨by positivity, div_le_one_of_le₀
       (Nat.cast_le.2 (Nat.le_of_lt_succ (k i).2)) (Nat.cast_nonneg _)⟩
@@ -126,7 +126,7 @@ theorem evalEqZero_196 (f : MumfordTateBounds.Frame) (b1Impl : B1Impl) (expLeNor
     have addBound := r2.2.1
     rw [Prod.fst_add, zero_add] at addBound
     exact ⟨T, ⟨r1, r2.1, subIffLeY f.hL1Impl inlInr_2 z0 x1 x2Impl s3Impl addBound, by rw [r2.2.2.1]; exact z1Impl, _, r2.2.2.2, z2Impl⟩, r2⟩
-  choose p p1 p2 using pts
+  choose p p1 p2 using argumentInProof_498
   refine ⟨fun j => p ((Fintype.equivFin _).symm j), fun j => p1 _, fun e he P hP h0 T hT => ?_⟩
   obtain ⟨τ, v, s, -, ⟨h1, h2, h3⟩, rfl⟩ := d1 T hT
   obtain ⟨x1, e1⟩ := (a2 _).1 h1.2.2
@@ -195,7 +195,7 @@ theorem addMembership_52 {R : ℕ} (lv : subringInProof 6 g M) (finiteTypeEqSpec
       rw [add_assoc, ← map_smul, ← map_add]; exact k _ hs) 1 ⟨zero_le_one, le_rfl⟩
 
 set_option maxHeartbeats 1600000 in
-theorem normLePow {R : ℕ} (lv : subringInProof 6 g M) (finiteTypeEqSpec : repEqTop g r M R) (A : SiegelOptimalBounds.ValuationCondition g M R) {𝒯} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯)
+theorem normLePow {R : ℕ} (lv : subringInProof 6 g M) (finiteTypeEqSpec : repEqTop g r M R) (A : SiegelOptimalBounds.ValuationCondition g M R) {𝒯} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯)
     {𝔩 lieInProof_138 : Lie (g + r)} {q : ℕ} {v₀ : subringInProof_9 g r ℤ} {s₀ : subalgebraInProof_3 r ℤ} (q0 : 0 < q) (q1Impl : q ≤ R) (hs : s₀.IsSymm)
     (hv₀ : ∀ i j, |v₀ i j| ≤ R) (hs₀ : ∀ i j, |s₀ i j| ≤ R)
     (cjImpl : numberFieldHeight (mulMembership 1 ((q : ℚ)⁻¹ • v₀.map Int.cast) ((q : ℚ)⁻¹ • s₀.map Int.cast)) lieInProof_138 𝔩) (w : submatrixIdentity_2 g r ∈ lieInProof_138)
@@ -291,7 +291,7 @@ theorem normLePow {R : ℕ} (lv : subringInProof 6 g M) (finiteTypeEqSpec : repE
   have LatticeSubmoduleCondition : 0 < Q * Q := _root_.mul_self_pos.2 (lt_of_lt_of_le (by norm_num) (((hR.E 2).E 14).mono IsNoetherianRingIsAlgebraicCondition)).ne'
   have R2Impl := SiegelOptimalBounds.rBound 2 R
   have elimInProof_5 := fun e (he : e ≤ R) P (hP : IsHomogeneous P e) h y ε => addMembership_52 f b1Impl withReducibleInProof_6 G l cn lv
-    ⟨finiteTypeEqSpec.1.trans R2Impl, finiteTypeEqSpec.2.trans R2Impl⟩ (A.mono R2Impl) submoduleInProof_8 hP (he.trans R2Impl) w₀ _ box IsNoetherianRingIsAlgebraicCondition h (y := y) (ε := ε)
+    ⟨finiteTypeEqSpec.1.trans R2Impl, finiteTypeEqSpec.2.trans R2Impl⟩ (A.mono R2Impl) argumentInProof_510 hP (he.trans R2Impl) w₀ _ box IsNoetherianRingIsAlgebraicCondition h (y := y) (ε := ε)
   have s1 : Fintype.card (Fin k₀ ⊕ Fin k₁ ⊕ Fin k₂ → Fin (Q * Q + 1)) ≤ SiegelOptimalBounds.E 17 R := SiegelOptimalBounds.polynomialIdentity_2 (k := 16) hR (by
     simp only [Fintype.card_fun, Fintype.card_sum, Fintype.card_fin]; have := SiegelOptimalBounds.up (k := 16) mvPolynomialInProof; have := SiegelOptimalBounds.up (k := 16) k1Impl; have := SiegelOptimalBounds.up (k := 16) k2Impl; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.abs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.of_le_65536 | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536)
   have s2 : 2 * (Q * Q) * q ≤ SiegelOptimalBounds.E 17 R := SiegelOptimalBounds.polynomialIdentity_2 (k := 16) hR (by have := SiegelOptimalBounds.cardLeMinpoly 16 q1Impl; repeat' first | exact SiegelOptimalBounds.Le.subInProof_2 (by with_reducible assumption) | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.polynomialInProof (by with_reducible assumption) (by positivity) | (with_reducible first | apply SiegelOptimalBounds.Le.add | apply SiegelOptimalBounds.Le.mul | apply SiegelOptimalBounds.Le.pow | apply SiegelOptimalBounds.Le.factorial | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.ofRealIdentity_3 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.add | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mul | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.pow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.evalLePow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.intermediateFieldGt | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.abs | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.valuationBound_8 | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.mulInvRoot | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvPow | apply SiegelOptimalBounds.AbsOfNonnegLeRflCondition.rootInvDiv) | exact SiegelOptimalBounds.Le.of_le_65536 | exact SiegelOptimalBounds.AbsOfNonnegLeRflCondition.of_abs_le_65536)

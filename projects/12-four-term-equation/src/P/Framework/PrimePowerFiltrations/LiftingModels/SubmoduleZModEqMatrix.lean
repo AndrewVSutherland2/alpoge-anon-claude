@@ -60,10 +60,10 @@ theorem supportSubsetRange {g : stableGLModPow p j} (hg : stableGL.ActsBelow g d
   obtain ⟨cN, cF⟩ := matrixConditionGtSubmoduleZMod_2 h hG g (Finset.range d) fun i hi => hg.2 i (Finset.mem_range.1 hi)
   have hV : IsPolarToInvariants (Vf G d) ∧ (RenamedBlock.ofFinset (coordIndices (p ^ (j + 1)) evenEmbedding d)).subringInProof_3 (Vf G d) :=
     ⟨(matrixNonneg_2 h hG le_rfl).1, subringIff_3.2 (rangeImageOnePoint h hG le_rfl)⟩
-  obtain ⟨topInProof, topInProof_2, on, comapBound⟩ := aevalIdentity_5 hV ⟨cN, subringIff_3.2 (cF.renamingZIdentity (dependsOnSubmoduleSize _))⟩ (spanEqSubmoduleSize h hG hg)
-  rw [oneSmulSubringEq] at topInProof topInProof_2 on comapBound
+  obtain ⟨argumentInProof_516, topInProof_2, on, comapBound⟩ := aevalIdentity_5 hV ⟨cN, subringIff_3.2 (cF.renamingZIdentity (dependsOnSubmoduleSize _))⟩ (spanEqSubmoduleSize h hG hg)
+  rw [oneSmulSubringEq] at argumentInProof_516 topInProof_2 on comapBound
   have read := hG.matrixGtIndicatorBase h j.le_succ
-  refine ⟨topInProof, topInProof_2, subringIff_3.1 on, fun BsImpl d' hB hd => ?_, fun a ha sumBound => ?_⟩
+  refine ⟨argumentInProof_516, topInProof_2, subringIff_3.1 on, fun BsImpl d' hB hd => ?_, fun a ha sumBound => ?_⟩
   · induction d', hd using Nat.le_induction with
     | base =>
       refine (comapBound _ (subringIff_3.2 (rangeImageOnePoint h hG hB))).2 ?_
@@ -76,8 +76,8 @@ theorem supportSubsetRange {g : stableGLModPow p j} (hg : stableGL.ActsBelow g d
         rw [RenamedBlock.InvSmulStepsMemDisjointStepClosure, RenamedBlock.ofFinset, inv_one, one_smul]
         exact signIdentity.existsMvPolynomialAeval (disjointImageInjective (by simpa using hd))
       rw [onePointIdentity_6 h hG (hB.trans (finsuppSupportedMonoLe hd))]
-      exact (topInProof.sEqStep _).2 (RadialMetricAction.ConePairingsCancelAt.box topInProof ((topInProof.sEqStep _).1 ih)
-        ((topInProof.sEqStep _).1 (matrixIdentity_58 topInProof hV ⟨topInProof_2, on⟩ off).1))
+      exact (argumentInProof_516.sEqStep _).2 (RadialMetricAction.ConePairingsCancelAt.box argumentInProof_516 ((argumentInProof_516.sEqStep _).1 ih)
+        ((argumentInProof_516.sEqStep _).1 (matrixIdentity_58 argumentInProof_516 hV ⟨topInProof_2, on⟩ off).1))
   · refine (comapBound _ (subringIff_3.2 ((read.1.eqv.aevalEqU (submoduleZMod_15 ha)).renamingZIdentity (dependsOnRangeImage evenEmbedding sumBound)))).2 ?_
     rw [topEqSubmoduleSize_2, matrixIdentity, matrixEqMul_36 h hG ha sumBound, matrixIdentity, Vf, matrixEqMul_3 h hG le_rfl ha sumBound]
     exact le_add_of_nonneg_right (matrixNonneg read.1 read.2.1 (submoduleZMod_15 ha) ⟨_, cF⟩)
@@ -112,15 +112,15 @@ theorem submoduleZModEqMatrix (g : stableGLModPow p j) (i : ℕ) :
   have u := submoduleZModFinrankIdentity_3 g i
   have hRangeIdentity_9 := topMatrixCondition h hG u
   have is := submoduleZModFinrankIdentity_2 g i
-  have topInProof := (aevalIdentity_5 ⟨hRangeIdentity_9.matrixCondition_13, hRangeIdentity_9.fix'.on is.ge⟩ ⟨hRangeIdentity_9.topInProof_2, hRangeIdentity_9.fix.on is.ge⟩
+  have argumentInProof_516 := (aevalIdentity_5 ⟨hRangeIdentity_9.matrixCondition_13, hRangeIdentity_9.fix'.on is.ge⟩ ⟨hRangeIdentity_9.topInProof_2, hRangeIdentity_9.fix.on is.ge⟩
     (by rw [boxMidIdentityEq, hG.indIndepEq h u, is.top])).1
-  refine ⟨topInProof, ?_⟩
+  refine ⟨argumentInProof_516, ?_⟩
   filter_upwards [stableGL.atTopSubgroup g, eventually_gt_atTop i] with d hg hi BsImpl hB
   obtain ⟨c, hc, e⟩ := submoduleMatrixEqRangeImage h hG hg hi
   have pos := (matrixNonneg_2 h hG hB).2.2
   have par := submoduleSize_6 (rangeImageOnePoint h hG hB)
   have h₁ := pos _ (hRangeIdentity_9.fix'.impMono u.1)
-  have h₂ := topInProof.matrixNonpos (subspaceFiltration G BsImpl d)
+  have h₂ := argumentInProof_516.matrixNonpos (subspaceFiltration G BsImpl d)
   have h₃ := matrixBound (subspaceFiltration G BsImpl d) (Vf G d) c
   have h₄ := pos c ⟨_, hc⟩
   have h₅ := RadialMetricAction.ConePairingsCancelAt.matrixBound (spanRangeEqZero _) (submoduleSize_6 ((isClosedInProof _).1.box _ (rangeImageOnePoint h hG le_rfl) _

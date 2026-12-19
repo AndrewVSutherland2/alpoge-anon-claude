@@ -131,7 +131,7 @@ theorem ext [IsGalois ℚ K] (ι : L →+* K) {e : ℕ} (h : ∀ (w : valuationS
   exact existsSubring_13 idealFiniteFactors h
 theorem ext1 [IsGalois ℚ K] (ι : L →+* K) : ∃ i φ, subringInProof_17 (subringMvPolynomial_3 L n) (subringMvPolynomial_3 K n) k i 1 φ := ext ι fun _ _ q _ => ⟨0, zero_mem _, _,
   iffElimCondition.2 fun _ t => Finsupp.single_eq_of_ne (ne_of_mem_of_not_mem t q), by rw [map_zero, zero_add, one_smul]⟩
-theorem existsSubring_11 [IsGalois ℚ K] [IsTotallyComplex L] (ι : L →+* K) (p : l.Prime) {ζ : L} (r : IsPrimitiveRoot ζ l) (ln : l ≤ n) (aevalEqZero : submoduleInProof_8 L ≤ n)
+theorem existsSubring_11 [IsGalois ℚ K] [IsTotallyComplex L] (ι : L →+* K) (p : l.Prime) {ζ : L} (r : IsPrimitiveRoot ζ l) (ln : l ≤ n) (argumentInProof_447 : submoduleInProof_8 L ≤ n)
     (t : ∀ γ : 𝓞 L, (∀ φ : L →+* ℂ, ‖φ γ‖ ≤ ((submoduleInProof_8 L * n.factorial + 1) ^ l : ℕ)) → ∃ ρ, ρ ^ l = ι γ) : ∃ i φ, subringInProof_17 (subringMvPolynomial_3 L n) (subringMvPolynomial_3 K n) k i l φ := by
   have s4Impl : ∀ v ∉ subringMvPolynomial_3 L n, polynomialMvPolynomial_3 v l = 1 := fun v => oneIdentity_287 (Nat.dvd_factorial p.pos ln)
   choose π b2Impl using fun P : valuationSubringInProof L => show ∃ x, ∀ v ∉ subringMvPolynomial_3 L n, valuationIdentity v x = Finsupp.single P 1 v by
@@ -140,7 +140,7 @@ theorem existsSubring_11 [IsGalois ℚ K] [IsTotallyComplex L] (ι : L →+* K) 
     have expSymElim := nonZeroDivisors.ne_zero I.2
     refine ⟨morMatrixGt x x0, fun v o => ?_⟩
     rw [valuationIdentityEqSpan, ← e, mulEqAdd_31 expSymElim P.ne_bot, (congrArg derivationAddSubmonoid (pow_one P.asIdeal).symm).trans (asIdealEqSingle P 1), Finsupp.add_apply, Nat.cast_one, add_eq_right]
-    exact (FractionalIdeal.count_coe L v expSymElim).trans (Nat.cast_eq_zero.2 (by_contra fun z => o (factorialDvdFactorialValuationSubset aevalEqZero (Ideal.le_of_dvd
+    exact (FractionalIdeal.count_coe L v expSymElim).trans (Nat.cast_eq_zero.2 (by_contra fun z => o (factorialDvdFactorialValuationSubset argumentInProof_447 (Ideal.le_of_dvd
       ((Associates.count_ne_zero_iff_dvd expSymElim v.irreducible).1 z) m))))
   obtain ⟨A, -, a2, a3⟩ := centerInvariant p r idealFiniteFactors s4Impl π b2Impl k
   refine ext ι fun w j q y => ?_
@@ -197,7 +197,7 @@ theorem asIdealIdentity_2 {m : ℕ} (z : 0 < m) : ∃ e, e ≠ 0 ∧ e ≤ m ^ f
   obtain ⟨h, h0, h1, c⟩ := chartAtEqFderiv (K := L)
   obtain ⟨_, idealSpan_2⟩ := idealEqFinrank (K := L) z.ne'
   refine ⟨Nat.card (𝓞 L ⧸ Ideal.span {(m : 𝓞 L)})ˣ * h, mul_ne_zero Nat.card_pos.ne' h0,
-    Nat.mul_le_mul ((Nat.card_le_card_of_injective _ Units.val_injective).trans_eq idealSpan_2) h1, fun n aevalEqZero => ?_⟩
+    Nat.mul_le_mul ((Nat.card_le_card_of_injective _ Units.val_injective).trans_eq idealSpan_2) h1, fun n argumentInProof_447 => ?_⟩
   obtain ⟨k, d⟩ := mvPolynomialEqZero (idealFiniteFactors (n := n)) fun v => valueNeZero_50 (v := v) m0
   refine ⟨k, fun K _ _ n' i φ p o q lt f2 v a => ?_⟩
   obtain ⟨w, w1Impl, w2Impl⟩ := o.c v
@@ -214,7 +214,7 @@ theorem asIdealIdentity_2 {m : ℕ} (z : 0 < m) : ∃ e, e ≠ 0 ∧ e ≤ m ^ f
     obtain ⟨I, _, i⟩ := exists_max_ideal_of_mem_nonunits o
     have r : (m : 𝓞 L) ∈ I.comap (Ideal.Quotient.mk _) := Ideal.ker_le_comap _ (Ideal.mk_ker.ge (Ideal.mem_span_singleton_self _))
     let t : valuationSubringInProof L := ⟨_, Ideal.comap_isPrime _ I, fun o => z.ne' (Nat.cast_eq_zero.1 (Ideal.mem_bot.1 (o.le r)))⟩
-    have r := matrixMembershipSubIff (v := t) (Nat.dvd_factorial z aevalEqZero) r
+    have r := matrixMembershipSubIff (v := t) (Nat.dvd_factorial z argumentInProof_447) r
     exact asIdealIff_14.1 (((polynomialMvPolynomial_3 t).map_eq_of_sub_lt (((hs t r).trans_le (m1 t)).trans_eq (x1 t r).symm)).trans (x1 t r)) i
   have e := congrArg Units.val (pow_card_eq_one' (x := σ))
   generalize Nat.card (𝓞 L ⧸ Ideal.span {(m : 𝓞 L)})ˣ = E at e b
@@ -245,7 +245,7 @@ theorem asIdealIdentity_2 {m : ℕ} (z : 0 < m) : ∃ e, e ≠ 0 ∧ e ≤ m ^ f
     exacts [(zModMatrix (k := 1)).2 (by rwa [pow_one, ← q]), idealInProof_6 γ]
   · by_cases q : t ∈ subringMvPolynomial_3 L n
     · rw [map_sub, map_one, i]; exact y2 t q
-    · exact (idealInProof_6 _).trans (oneIdentity_287 (Nat.dvd_factorial z aevalEqZero) q).ge
+    · exact (idealInProof_6 _).trans (oneIdentity_287 (Nat.dvd_factorial z argumentInProof_447) q).ge
 
 open Matrix PureShimura.L IsLocalRing
 theorem valuationEqOne_111 [IsGalois ℚ K] (j : K →+* ℂ) {m : ℕ} (q : p.Prime) {V : ValuationSubring ℂ} (h : V.valuation p < 1)

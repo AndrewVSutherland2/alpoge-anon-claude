@@ -192,7 +192,7 @@ theorem natDegreeEqAeval {κ T : Type} [Fintype κ] [AddCommGroup T] {φ φ' : E
     simpa only [symDistinct] using (t1.const_smul (2 : ℂ)).sub_const (p' a)
   have univPiFinset : Tendsto (fun z => φ' ((2 : ℂ) • (ψ z).2 - p' a) a₁) (𝓝 (p a)) (𝓝 (φ' (p' a) a₁)) :=
     (((continuous_apply a₁).comp hc').tendsto _).comp t3Impl
-  have ltOfLeOfNeSubAddCancel : Tendsto (fun z => φ ((2 : ℂ) • z - p a) a₁ / φ' ((2 : ℂ) • (ψ z).2 - p' a) a₁) (𝓝 (p a)) (𝓝 s) := by
+  have argumentInProof_482 : Tendsto (fun z => φ ((2 : ℂ) • z - p a) a₁ / φ' ((2 : ℂ) • (ψ z).2 - p' a) a₁) (𝓝 (p a)) (𝓝 s) := by
     have := ((((continuous_apply a₁).comp hc).tendsto _).comp t2).div univPiFinset ha₁
     convert this using 2
     · rfl
@@ -208,7 +208,7 @@ theorem natDegreeEqAeval {κ T : Type} [Fintype κ] [AddCommGroup T] {φ φ' : E
   obtain ⟨U, hU, hinj⟩ := existsInjOn_2 hD' hi'
   have xRepInProof_3 : ∀ᶠ z in 𝓝 (p a), (ψ ((2 : ℂ) • z - p a)).2 = (2 : ℂ) • (ψ z).2 - p' a := by
     filter_upwards [hψ, t2.eventually hψ, n0, n1, univPiFinset.eventually_ne ha₁, (t0.comp t2).eventually hU,
-      (ltOfLeOfNeSubAddCancel.prodMk_nhds t3Impl).eventually hU] with z e1 e2 m0 m1 prodEqMul u1 primrecGtUnpair
+      (argumentInProof_482.prodMk_nhds t3Impl).eventually hU] with z e1 e2 m0 m1 prodEqMul u1 primrecGtUnpair
     refine congrArg Prod.snd (hinj u1 primrecGtUnpair (e2.trans (xIdentity_122 prodEqMul fun j => ?_)))
     have g := hG a₁ j (ψ z).2
     rw [← hAlgebraMapIdentity_58 a₁, ← hAlgebraMapIdentity_58 j] at g

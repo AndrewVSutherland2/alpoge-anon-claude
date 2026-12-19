@@ -251,7 +251,7 @@ theorem exists_valuation_mul_pow_le_one_iff (vEqZero : MatrixIsHomogeneousCondit
   obtain ⟨v, q, ϖ, hOneApplyLeOne⟩ := isEquivEqExp P
   have valuationIff_5 : ∀ π, IooCarrierCondition P π → v π = exp (-1) := fun π a => (valuationLtOne_10 (q.lt_one_iff_lt_one.2 a.2.1)).antisymm
     (hOneApplyLeOne ▸ (q _ _).2 (a.2.2 ϖ (q.lt_one_iff_lt_one.1 (by rw [hOneApplyLeOne, ← exp_zero, exp_lt_exp]; omega))))
-  obtain ⟨ρ, realInProof_142, hOneApplyLeOne_2, logLeNatAbs⟩ : ∃ ρ : σ → K, ρ i = u i ∧ ∏ b, ρ b = u i ∧ ∀ b c, v (ρ b * D' b c) ≤ v c := by
+  obtain ⟨ρ, realInProof_142, hOneApplyLeOne_2, argumentInProof_481⟩ : ∃ ρ : σ → K, ρ i = u i ∧ ∏ b, ρ b = u i ∧ ∀ b c, v (ρ b * D' b c) ≤ v c := by
     refine ⟨Function.update 1 i (u i), Function.update_self .., by simp [Finset.prod_update_of_mem], fun b c => (q _ _).2 ?_⟩
     have := (mulLePow D' primeInProof (Function.update u b c)).1
     rw [ValuationLeOneIffPowLePowLeftTheory.valuationEqOne_6 primeInProof.dual, ← map_prod, Finset.prod_update_of_mem (Finset.mem_univ b), map_mul _ c, map_prod] at this
@@ -309,7 +309,7 @@ theorem exists_valuation_mul_pow_le_one_iff (vEqZero : MatrixIsHomogeneousCondit
     exact mul_le_of_le_one_left' (natCast_mem W.valuationSubring a)
   have k1Impl := fun b => tendstoGtCompletion_2 (δ b) g G fun c a => by
     rw [optionEquivLeftEqZero _ 0 a (by simp [hSubmoduleZModIdentity_7]), hAlgebraMapIdentity_37, mul_zero, zero_mul, add_zero, w, w]
-    exact mul_le_mul_left (pow_le_pow_left' (logLeNatAbs b c) α) _
+    exact mul_le_mul_left (pow_le_pow_left' (argumentInProof_481 b c) α) _
   have k2Impl := strict ((α : M) • δ i - (τ : M) • y • E none) g G fun c a m e n => by
     have c0 : c ≠ 0 := fun h => n (by simp [e, h])
     have c1 := (map_ne_zero (algebraMap K M)).2 c0

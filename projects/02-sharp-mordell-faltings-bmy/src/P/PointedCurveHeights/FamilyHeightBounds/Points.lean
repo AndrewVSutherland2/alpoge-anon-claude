@@ -220,7 +220,7 @@ theorem rootIff_2 [NumberField F] (b : PowersChainRestrictData) (S : NodalFamily
   obtain ⟨h0, h1, pt, y, inj, hy⟩ := w.exists_points_over_zero_one_infty hP.1 pole
   obtain ⟨Z, z, _, _, _, hz⟩ := w.isClosedImmersionEqRange y inj
   obtain ⟨t, c, hc, ne, ch⟩ := S.restrictInProof_36 b (S.restrictInProof_13 b (S.restrictInProof_17 b)) l F P.C
-  obtain ⟨η, n, logLeNatAbs⟩ := w.valuationBound_8 hP.1 h0 pole h1 hc
+  obtain ⟨η, n, argumentInProof_481⟩ := w.valuationBound_8 hP.1 h0 pole h1 hc
   have : GeometricallyConnected P.C.hom := ⟨fun _ _ _ _ _ _ h =>
     have := GeometricallyIrreducible.geometrically_irreducibleSpace _ _ _ h
     inferInstance⟩
@@ -229,10 +229,10 @@ theorem rootIff_2 [NumberField F] (b : PowersChainRestrictData) (S : NodalFamily
   let Ψ : NodalFamily := ⟨P.C.X, _, P.C.hom, β, _, ne, c, ch⟩
   let Φ : PointedFamily := ⟨Ψ, Z, z, _, w.equations l b.sections' hP.1 h0 h1 z hz'⟩
   refine ⟨Φ, ![η * u, η], ?_, fun K _ C' x y' hy' _ => ?_, ?_, fun a a0 a1 => ?_⟩
-  · exact w.reduceInProof hP.1 n logLeNatAbs
+  · exact w.reduceInProof hP.1 n argumentInProof_481
   · exact w.logBound_13 hF v r hP.1 h0 b s (fun t i p => adjoinEqTop_2 (S.restrictInProof_31 b l v s r idealSpan) Ψ K ⟨C', t, i, p⟩) x y' hy' _
       hz'
-  · exact w.mvPolynomialIntegralClosure n logLeNatAbs
+  · exact w.mvPolynomialIntegralClosure n argumentInProof_481
   · obtain ⟨x, hx⟩ := pt a
     have := w.evalEqZero hF h0 l idealSpan A y inj hy n a0 a1 x hx
     rw [g0Impl, ← hz] at this

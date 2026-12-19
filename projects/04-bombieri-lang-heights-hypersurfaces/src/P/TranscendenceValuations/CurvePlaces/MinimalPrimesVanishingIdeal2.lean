@@ -208,7 +208,7 @@ theorem rangeEqIdeal (mNePolynomial : MvPolynomialTotalDegreeCondition_3) (coeff
       Sum.elim (Sum.elim (Sum.elim κ (w ∘ .inl)) fun l => (b l : K)) (w ∘ .inr) := fun a w => _root_.funext (by rintro (((i | i) | i) | i) <;> rfl)
   have W := logDetMembership (K := K) (g := U 18 g) coeffEqSign (by simp only [Fintype.card_sum, Fintype.card_option]; omega)
     (S := {z | z ∘ e ∈ G I ∧ z (.inl none) = z (.inr (.inr l))}) fun z z' r m => ⟨logDet_5 (submonoidInProof I) (by omega) condInr z z' r m.1, dimIdentity (by omega) _ _ z z' r m.2⟩
-  have existsNumberFieldFinrank : ¬ frameInProof (U 27 g) (fun o : Option (σ ⊕ τ) => o.elim (p l) (Sum.elim κ fun l => (b l : K))) none := fun n => by
+  have argumentInProof_468 : ¬ frameInProof (U 27 g) (fun o : Option (σ ⊕ τ) => o.elim (p l) (Sum.elim κ fun l => (b l : K))) none := fun n => by
     obtain ⟨E, e1, e2⟩ := n.fin (finite_of_encard_le_coe (logLeFinrank mNePolynomial (by simp only [Fintype.card_sum, Fintype.card_option]; omega)))
     refine infinite_univ ((e1.union ((topEqAlg {p | Sum.elim κ p ∈ S ∧ ∀ l ∈ I, p l = b l}).image (· l))).subset fun a _ => or_iff_not_imp_left.2 fun o => ?_)
     obtain ⟨w, w1Impl, w2Impl⟩ := W _ _ ((e2 (·.elim a (Sum.elim κ fun l => (b l : K))) (by rintro (_ | i) r; exacts [(r rfl).elim, rfl]) o).normLeSingle wittVector)
@@ -216,8 +216,8 @@ theorem rangeEqIdeal (mNePolynomial : MvPolynomialTotalDegreeCondition_3) (coeff
     obtain ⟨r1, r2⟩ := G2 _ _ _ _ (eeImpl _ _ ▸ w1Impl)
     exact ⟨w ∘ .inr, ⟨⟨r1.1.1, r1.2⟩, ∑ v, C (w (.inl v)) * ∏ j, X j ^ (v j : ℕ), by simpa using r1.1.2,
       r2.subset fun x y => ⟨⟨y.1.1, by simpa using y.2⟩, y.1.2⟩⟩, w2Impl.symm⟩
-  simp only [frameInProof, not_forall] at existsNumberFieldFinrank
-  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136, z, z1Impl, z2Impl⟩ := existsNumberFieldFinrank
+  simp only [frameInProof, not_forall] at argumentInProof_468
+  obtain ⟨P, colIdentityMemValuationSubring, argumentInProof_136, z, z1Impl, z2Impl⟩ := argumentInProof_468
   let φ : Option (σ ⊕ τ) → MvPolynomial (Option σ) AlgebraicClosureCarrier := (·.elim (X none) (Sum.elim (fun i => X (some i)) fun j => C (b j : AlgebraicClosureCarrier)))
   have ev : ∀ a : K, aeval (·.elim a κ) (bind₁ φ P) = aeval (·.elim a (Sum.elim κ fun l => (b l : K))) P := fun a => by
     rw [aeval_bind₁]

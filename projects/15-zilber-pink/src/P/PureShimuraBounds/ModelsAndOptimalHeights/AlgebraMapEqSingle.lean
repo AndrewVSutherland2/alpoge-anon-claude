@@ -97,7 +97,7 @@ theorem powEqMul_13 : ContainsSpecialLinearCardCondition_35 := fun D κ ι _ _ r
 
 theorem algebraMapEqSingle (fl : K.ContainsSpecialLinearNcardCondition) (denIsIntegral : K.IsIntegralFactorialCondition) : BijectiveFderivCondition := fun b B => by
   obtain ⟨-, -, ξ, a1, -, a2, a3, -⟩ := fl _ {z | IsAlgebraicSubringCondition ((sAImpl B).mvPolynomialInProof_3 3) z} ((sAImpl B).factorialBoundIdentity 3) fun _ h => h
-  have fromBlocksIdentity := AckLeAckLtAckRightTheory.rBound_3 9 b
+  have argumentInProof_473 := AckLeAckLtAckRightTheory.rBound_3 9 b
   refine ⟨ξ, fun z h => a2.ge (IntermediateField.subset_adjoin _ _ (AckLeAckLtAckRightTheory.subringMono h (AckLeAckLtAckRightTheory.rBound_3 3 b))), fun n L J r θ Γ ζ h => ?_⟩
   obtain ⟨f, p0, p1, p2⟩ := h.alg
   obtain ⟨𝓔, 𝓧, e1, e2⟩ := h.eqn
@@ -107,7 +107,7 @@ theorem algebraMapEqSingle (fl : K.ContainsSpecialLinearNcardCondition) (denIsIn
     let ⟨G, q1Impl, q2Impl⟩ := Q.H.matrixEqAeval_2 B h.card (NeIffEvalMvPolynomialTheory.AddRightCommCompHasStrictFDerivAtTheory.valuationSubringCardGt B p0 p1 p2) u
     (finrankIdentity_2 G q1Impl).imp fun _ v => ⟨v.1, fun x => (v.2 x).trans (by rw [q2Impl])⟩
   choose! H h1 h2 using this
-  refine ⟨h.card.trans fromBlocksIdentity, h.form.imp fun _ u => ⟨u.1, u.2.1.trans fromBlocksIdentity, u.2.2⟩, h.ne, h.sep,
+  refine ⟨h.card.trans argumentInProof_473, h.form.imp fun _ u => ⟨u.1, u.2.1.trans argumentInProof_473, u.2.2⟩, h.ne, h.sep,
     AlgebraicNumbersMatrixIntermediate.algebraMapEqZero_3 (AckLeAckLtAckRightTheory.subringMono a1 ((sAImpl B).up (i := 4) (j := 9))), H '' 𝓔, H '' 𝓧, ?_, e2.trans (Set.ext fun x => ?_)⟩
   · rintro _ (⟨f, u, rfl⟩ | ⟨f, u, rfl⟩)
     exacts [h1 f (e1 f (Or.inl u)), h1 f (e1 f (Or.inr u))]

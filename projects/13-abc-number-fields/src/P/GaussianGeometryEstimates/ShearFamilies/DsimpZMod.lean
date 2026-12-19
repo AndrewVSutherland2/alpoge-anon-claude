@@ -52,7 +52,7 @@ theorem dsimpZMod : NumberFieldFinrankCondition_14 := by
   have hsum : ∑ v, dist (u v) (z v) ≤ k * e₀ := by
     refine (Finset.sum_le_sum fun v _ => hu v).trans_eq ?_
     rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
-  have isOpenMemTarget : dist x h ≤ k * e₀ + b := by
+  have argumentInProof_479 : dist x h ≤ k * e₀ + b := by
     have t := dist_triangle x (evalIdentity_7 (K := AlgebraicClosure (ZMod p)) p
         (fun v => onePointAlgebraicClosure (((N v : ℤ) : ZMod p))) u s) h
     linarith [evalBoundInProof.1]
@@ -62,7 +62,7 @@ theorem dsimpZMod : NumberFieldFinrankCondition_14 := by
           ((s₂ : ℤ) : ZMod (p ^ n)) * E α ω + ((s₁ : ℤ) : ZMod (p ^ n)) * E γ ω) a) := by
     have := bound
     linarith
-  have notBallCountable := powLeMatrix_10 hk hAddBound_20 hZMod_11 matrixInProof isOpenMemTarget
+  have notBallCountable := powLeMatrix_10 hk hAddBound_20 hZMod_11 matrixInProof argumentInProof_479
   refine ⟨notBallCountable.1, notBallCountable.2, ?_⟩
   have t := dist_triangle x h 0
   change dist x 0 ≤ _

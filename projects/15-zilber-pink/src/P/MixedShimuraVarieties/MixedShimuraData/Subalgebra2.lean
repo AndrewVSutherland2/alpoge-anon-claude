@@ -38,7 +38,7 @@ theorem subfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (existsMvPolynomi
   obtain ⟨M₀, M0, go⟩ := a.b.extInProof_13 g
   refine ⟨M₀, M0, fun M m0 m1 r 𝔲 𝒟 => ?_⟩
   obtain ⟨c, 𝒯, go⟩ := go M m0 m1
-  have submoduleInProof_8 := a.b.extInProof_2 g r M c 𝒯 go
+  have argumentInProof_510 := a.b.extInProof_2 g r M c 𝒯 go
   obtain ⟨n, D, ρ, p⟩ := existsMvPolynomialIdeal g r 𝔲 𝒟.symm
   choose! ε hε using fun T => existsComplexStructureMatches_3 a p (T := T)
   have u1 : ∀ {T μ}, ComplexStructureMatches ρ T μ → ε T = μ := fun h => (toAffinePoint n g r 𝔲 D ρ p ℂ).1
@@ -48,8 +48,8 @@ theorem subfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (existsMvPolynomi
   have h₀ := hε _ (addMembership_40 g r)
   generalize ε (I • 1) = μ₀ at h₀
   obtain ⟨p0, p1⟩ := pt n g r 𝔲 D ρ _ _ p h₀
-  obtain ⟨Γ, ar, im⟩ := isIntegralDistinct n g r 𝔲 D ρ _ _ p h₀ (OptimalSubvarieties.subgroupInProof_5 g r M) (fun β h => ((submoduleInProof_8.mem β).1 h).1)
-    (submoduleInProof_8.fin.imp fun G h β b => (h β b).2)
+  obtain ⟨Γ, ar, im⟩ := isIntegralDistinct n g r 𝔲 D ρ _ _ p h₀ (OptimalSubvarieties.subgroupInProof_5 g r M) (fun β h => ((argumentInProof_510.mem β).1 h).1)
+    (argumentInProof_510.fin.imp fun G h β b => (h β b).2)
   replace c1 := c1 n g r 𝔲 D ρ _ _ p h₀ M c 𝒯 Γ go im
   replace c2 := c2 n g r 𝔲 D ρ _ _ p h₀ M c 𝒯 Γ go im 𝒟
   obtain ⟨e1, e2⟩ := aevalNeEval n g r 𝔲 D ρ _ _ p h₀ M c 𝒯 Γ go im
@@ -60,7 +60,7 @@ theorem subfieldIff (a : SubmoduleFrameSubalgebraEmbGraphData) (existsMvPolynomi
     ⟨fun ⟨T, t, e⟩ => ⟨T, t, e ▸ hε T (s t)⟩, fun ⟨T, t, e⟩ => ⟨T, t, u1 e⟩⟩
   have om : ∀ 𝔥 T, SiegelModularVarieties.fixedFieldMemIcc (OptimalSubvarieties.subgroupInProof_5 g r M) (OptimalSubvarieties.submoduleSubmodule 𝔥 T) ⊆ upperLeftSiegelDomain g r := by
     rintro 𝔥 T _ ⟨γ, b, T', t, rfl⟩
-    exact OptimalSubvarieties.arithmeticActionMembership a.G a.l ((submoduleInProof_8.mem γ).1 b).1 t.1
+    exact OptimalSubvarieties.arithmeticActionMembership a.G a.l ((argumentInProof_510.mem γ).1 b).1 t.1
   refine ⟨n, D, μ₀, Γ, ε, p0, ar, ⟨minpolyIdentity, ijImpl, fun μ m => ((p1 μ).1 m).imp fun T t => ⟨t.1, u1 t⟩⟩, (fr n g r 𝔲 D ρ _ _ p h₀).1,
     fun T h T' h' => (e1 T _ _ (hε T h)).trans ⟨fun ⟨T'', t, e⟩ => primrecGtUnpair e (hε T' h') ▸ t, fun t => ⟨T', t, hε T' h'⟩⟩,
     fun W w => ⟨?_, fun h => ?_⟩, ?_, fun S' s => ?_⟩

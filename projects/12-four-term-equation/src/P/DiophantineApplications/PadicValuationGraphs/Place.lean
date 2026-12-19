@@ -15,9 +15,9 @@ structure PairSpaceCondition (D : Derivation K F F) : Prop where
   reg : ∀ u, PlaceImpl K u → ∀ g, u g ≤ 1 → u (D g) ≤ 1
   const : ∀ g : F, (∀ u, PlaceImpl K u → u g ≤ 1) → ∃ c : K, g = algebraMap K F c
 
-def generatorsCondition (p : ℕ) (K : Type) [Field K] [Algebra K F] (algebraMapIff : Set F) (w : Valuation F Γ) (δ : F → F)
+def generatorsCondition (p : ℕ) (K : Type) [Field K] [Algebra K F] (argumentInProof_450 : Set F) (w : Valuation F Γ) (δ : F → F)
     (u : Valuation F Γ) : Prop :=
-  (∀ g ∈ algebraMapIff, (w g ≤ 1 → u g ≤ 1) ∧
+  (∀ g ∈ argumentInProof_450, (w g ≤ 1 → u g ≤ 1) ∧
     ∀ c : K, c ≠ 0 → u (g - algebraMap K F c) < 1 → w g = w (algebraMap K F c)) ∧
   ∀ g (c : K), c ≠ 0 → u (g - algebraMap K F c) < 1 → ∃ c' : K, u (δ g - algebraMap K F c') < 1 ∧
     w (algebraMap K F c' - δ (algebraMap K F c)) ≤ w p * w (algebraMap K F c)
@@ -28,7 +28,7 @@ def MeasureSubgroupEquivCondition (S : DirectionalSystem p K F D) (d : S.Dir) : 
   ∀ κ : K, S.baseValuation (D g / g - algebraMap K F κ) < S.baseValuation (algebraMap K F κ) →
     S.baseValuation (ord (S.w d g) * algebraMap K F c) = S.baseValuation (algebraMap K F κ)
 
-structure Core {base : Set F} {algebraMapIff : (F → F) → Set F} (C : Complex p K F D base algebraMapIff) where
+structure Core {base : Set F} {argumentInProof_450 : (F → F) → Set F} (C : Complex p K F D base argumentInProof_450) where
   core : C.V → Prop
   up : ∀ x, (C.S x).Dir
   toFunInvFun : ∀ x, Bool → (C.S x).Dir
@@ -38,7 +38,7 @@ structure Core {base : Set F} {algebraMapIff : (F → F) → Set F} (C : Complex
     (core e.1 ∧ core e'.1 ∧ MeasureSubgroupEquivCondition (C.S e.1) e.2 ∧ ∃ b, e.2 = toFunInvFun e.1 b)
   full : ∀ g ∈ base, ∀ h ∈ base, D (g / h) ≠ 0 → ∃ x d, (C.S x).w d g < (C.S x).w d h
   marks : ∀ u, PlaceImpl K u → (∃ g ∈ base, ord (u g) ≠ 0) →
-    ∃ x d, generatorsCondition p K (algebraMapIff ((C.S x).δ d)) ((C.S x).w d) ((C.S x).δ d) u
+    ∃ x d, generatorsCondition p K (argumentInProof_450 ((C.S x).δ d)) ((C.S x).w d) ((C.S x).δ d) u
 
 structure NumberFieldSmoothCurveCondition_2 (D : Derivation K F F) (α : K) (x y : F) : Prop where
   eq : y ^ 2 + algebraMap K F α * x * y + y = x ^ 3

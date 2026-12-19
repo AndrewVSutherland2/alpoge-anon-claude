@@ -43,7 +43,7 @@ theorem tendstoBound_2 {t : L → ℕ ↪ ℕ} (ht : OrderDualCondition t) (s : 
     have ne : ∀ l ∈ s, a ≠ l := fun l hl e => ha (e ▸ hl)
     have new : ∀ g v, (δ g).1 (zMod_14 (t a) v) = zMod_14 (t a) v := fun g => zModIdentity_152 fun n =>
       (hδ g).2 _ fun l hl => Set.disjoint_left.1 (ht (ne l hl)) ⟨n, rfl⟩
-    have toLexIdentity : ∀ g, ∀ l ∈ s, ∀ v, (valuationEqOne_7 p (t a) g).1 (zMod_14 (t l) v) = zMod_14 (t l) v := fun g l hl => zModIdentity_152 fun n =>
+    have argumentInProof_514 : ∀ g, ∀ l ∈ s, ∀ v, (valuationEqOne_7 p (t a) g).1 (zMod_14 (t l) v) = zMod_14 (t l) v := fun g l hl => zModIdentity_152 fun n =>
       subgroupZModRangeEq _ g (Set.disjoint_right.1 (ht (ne l hl)) ⟨n, rfl⟩)
     have comm : ∀ g h, Commute (valuationEqOne_7 p (t a) g) (δ h) := fun g h =>
       Subtype.ext (LinearEquiv.toLinearMap_injective (inlIdentityEqZero fun n => by
@@ -53,7 +53,7 @@ theorem tendstoBound_2 {t : L → ℕ ↪ ℕ} (ht : OrderDualCondition t) (s : 
           rw [← zModIdentity_10, new, zModIdentity_22, new]
         by_cases h₂ : ∃ l ∈ s, n ∈ Set.range (t l)
         · obtain ⟨l, hl, m, rfl⟩ := h₂
-          rw [← zModIdentity_10, (hδ h).1 l hl, toLexIdentity g l hl, toLexIdentity g l hl, (hδ h).1 l hl]
+          rw [← zModIdentity_10, (hδ h).1 l hl, argumentInProof_514 g l hl, argumentInProof_514 g l hl, (hδ h).1 l hl]
         · have := (hδ h).2 n (by simpa using h₂)
           rw [this, subgroupZModRangeEq _ g h₁, this]))
     refine ⟨MonoidHom.mk' (fun g => valuationEqOne_7 p (t a) g * δ g) fun g h => ?_, fun g => ⟨fun l hl v => ?_, fun n hn => ?_⟩⟩
@@ -61,7 +61,7 @@ theorem tendstoBound_2 {t : L → ℕ ↪ ℕ} (ht : OrderDualCondition t) (s : 
     · change (valuationEqOne_7 p (t a) g).1 ((δ g).1 _) = _
       rcases Finset.mem_insert.1 hl with rfl | hl
       · rw [new, zModIdentity_22]
-      · rw [(hδ g).1 l hl, toLexIdentity g l hl]
+      · rw [(hδ g).1 l hl, argumentInProof_514 g l hl]
     · change (valuationEqOne_7 p (t a) g).1 ((δ g).1 _) = _
       rw [(hδ g).2 n fun l hl => hn l (Finset.mem_insert_of_mem hl), subgroupZModRangeEq _ g (hn a (Finset.mem_insert_self a s))]
 

@@ -45,7 +45,7 @@ private theorem iocIdentity_20 (hY : NumberFieldFinrankCondition_10.AntiAntitone
 
 end Order
 
-section SampleClassTuple
+section Auxiliary
 variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {y y' : M.F} {ρ ρ' : ℕ}
 
 private theorem iocIdentity_25 (f : ℤ → ℝ) {a b c : ℤ} (h₁ : a ≤ b) (h₂ : b ≤ c) :
@@ -147,7 +147,7 @@ theorem ceilNonposCastOne (U : M.Sub Unit) : BinaryForms.IsIntegerStepWithin (L2
     rw [show (1 : ℝ) = ((1 : ℤ) : ℝ) by norm_num, Int.cast_le, Int.ceil_le]
   simp only [L2Filtration.stepEqBot_2, h0, h1]
 
-end SampleClassTuple
+end Auxiliary
 
 section BoundCondition
 variable {L : Type*} [CompleteRankLattice L] {y y' w w' : L2Filtration L}

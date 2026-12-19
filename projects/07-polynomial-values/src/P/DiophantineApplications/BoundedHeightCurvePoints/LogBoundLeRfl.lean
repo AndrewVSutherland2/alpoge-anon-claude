@@ -70,13 +70,13 @@ theorem logBoundLeRfl (cells : TopIntSmulSubData) (G G' : ℕ → ℕ) (hG : Lif
     linarith)
   have hLogIdentity_197 : log θ = -(C + J / (4 * (n + 1))) := log_exp _
   obtain ⟨w⟩ := (inferInstance : Nonempty (InfinitePlace L))
-  choose isOpenMemTarget valuationAlgebraMap_5 using fun x : L => Finite.exists_min fun a => w (x - aevalIdentity_13 ρ a)
+  choose argumentInProof_479 valuationAlgebraMap_5 using fun x : L => Finite.exists_min fun a => w (x - aevalIdentity_13 ρ a)
   have oneLeExpExp : ∀ a, logHeight₁ (aevalIdentity_13 ρ a) ≤ J := by
     intro a
     cases a using Fin.cases with
     | zero => simp only [aevalIdentity_13, Fin.cons_zero, logHeight₁_zero]; linarith
     | succ j => simpa only [aevalIdentity_13, Fin.cons_succ] using hAckBoundEqMulLeOfLeOneLeft j
-  have hSLeUniv : ∀ a, (({x ∈ X | isOpenMemTarget x = a}.card : ℕ) : ℝ) ≤ 10 ^ 4 * R / θ ^ 2 * ((G g + 1 : ℕ) : ℝ) := by
+  have hSLeUniv : ∀ a, (({x ∈ X | argumentInProof_479 x = a}.card : ℕ) : ℝ) ≤ 10 ^ 4 * R / θ ^ 2 * ((G g + 1 : ℕ) : ℝ) := by
     intro a
     refine cells L _ (fun x => w.embedding (x - aevalIdentity_13 ρ a)) R θ (G g + 1) ?_ hExpPosIdentity_5 hFinrankEqLeAbsSelf ?_ ?_
     · have : (1 : ℝ) ≤ n + 2 := by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
@@ -125,7 +125,7 @@ theorem logBoundLeRfl (cells : TopIntSmulSubData) (G G' : ℕ → ℕ) (hG : Lif
     have : 0 ≤ R := by rw [hR]; positivity
     positivity
   have hsum : (X.card : ℝ) ≤ (n + 2) * (10 ^ 4 * R / θ ^ 2 * ((G g + 1 : ℕ) : ℝ)) := by
-    rw [Finset.card_eq_sum_card_fiberwise (f := isOpenMemTarget) (t := Finset.univ) (fun _ _ => Finset.mem_univ _), Nat.cast_sum]
+    rw [Finset.card_eq_sum_card_fiberwise (f := argumentInProof_479) (t := Finset.univ) (fun _ _ => Finset.mem_univ _), Nat.cast_sum]
     refine (Finset.sum_le_sum fun a _ => hSLeUniv a).trans ?_
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     push_cast

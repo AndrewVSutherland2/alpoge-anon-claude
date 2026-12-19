@@ -128,7 +128,7 @@ section Line
 
 variable {L Ω : Type} [Field L] [Field Ω] [Algebra L Ω] {t : Ω}
 
-theorem submoduleEqZero_2 (aevalEqZero : BothOffVData L t) {V : Type} [AddCommGroup V] [Module Ω V] (ν : FieldPointAbsoluteValueStrictData L t → V → ℝ≥0) :
+theorem submoduleEqZero_2 (argumentInProof_447 : BothOffVData L t) {V : Type} [AddCommGroup V] [Module Ω V] (ν : FieldPointAbsoluteValueStrictData L t → V → ℝ≥0) :
     integralIdentity_2 ν (⊥ : Submodule Ω V) = 0 := by
   have hvImpl : (fun b => logLeNatAbs (integralIdentity Ω (ν b) (algebraMapIdentity (⊥ : Submodule Ω V)))) = (0 : FieldPointAbsoluteValueStrictData L t → ℝ) := by
     funext b
@@ -136,7 +136,7 @@ theorem submoduleEqZero_2 (aevalEqZero : BothOffVData L t) {V : Type} [AddCommGr
     simp [integralIdentity, logLeNatAbs]
   unfold integralIdentity_2
   rw [hvImpl]
-  exact aevalEqZero.vInProof.aevalIff
+  exact argumentInProof_447.vInProof.aevalIff
 
 variable (L t) in
 def lineInProof (b : FieldPointAbsoluteValueStrictData L t) (w : Fin 1 → Ω) : ℝ≥0 := b.1 (w 0)
@@ -198,14 +198,14 @@ end SubmoduleConditionMatrixCondition
 open SubmoduleConditionMatrixCondition in
 theorem meanInrGt : ArithmeticConditionCondition_39 := by
   intro k hSub lineInProof_4 groundCondition_33 L Ω _ _ _ t hB r ν hν s Ξ κ ε hκ argumentInProof_397 hε
-  have aevalEqZero : BothOffVData L t := k.spanRange_3.mean L Ω t hB
+  have argumentInProof_447 : BothOffVData L t := k.spanRange_3.mean L Ω t hB
   have inrGt := k.spanRange_3.degree L Ω t hB (Fin r → Ω) (Fin s → Ω) (Fin s → Ω)
   have zMod_16 := k.spanRange_3.degree L Ω t hB (Fin s → Ω) (Fin s → Ω) (Fin s → Ω)
   have hμ := (inrGt.parEqShift ν Ξ.mulVecLin ⊤ hν).1
   have hk := hSub L Ω t hB r ν hν s Ξ
   have hk0Impl : 0 ≤ eNNRealLeBall (logInProof ν Ξ) := by
     have h := hk ⊥ bot_le
-    rwa [submoduleEqZero_2 aevalEqZero] at h
+    rwa [submoduleEqZero_2 argumentInProof_447] at h
   have hle : ∀ b v, adjoinRootMaximalIdeal (ν b) Ξ.mulVecLin ⊤ (Ξ *ᵥ v) ≤ ν b v := fun b v =>
     csInf_le (OrderBot.bddBelow _) ⟨v, Submodule.mem_top, Matrix.mulVecLin_apply Ξ v, rfl⟩
   have hfac : ∀ a a', Ξ *ᵥ a = Ξ *ᵥ a' → κ ⬝ᵥ a = κ ⬝ᵥ a' := fun a a' h =>

@@ -11,7 +11,7 @@ theorem hcardMvPolynomial : LiftCondition_51 := by
   intro T hb hI hT L Ω F _ _ _ _ _ _ t₀ hB X b S M hM E μ k s t hE hP
   have hC := T.evalEqPow.aevalEqAlgebraMap
   have hm := T.loc.fill L Ω F t₀ hB X b S M hM
-  have fromBlocksIdentity := (hb L Ω F t₀ hB X b S M hM k).1
+  have argumentInProof_473 := (hb L Ω F t₀ hB X b S M hM k).1
   have id := hI L Ω F t₀ hB X b S M hM
   have coeffIffRange := (T.rings L Ω F t₀ hB X b S M hM).2
   have sk := T.loc.skel L S
@@ -92,9 +92,9 @@ theorem hcardMvPolynomial : LiftCondition_51 := by
       (by rwa [M.topIdentity_4]))
   have m := (id γ).2.2.2.2.2.1 μ hE.small.2.le a ha
   rcases hP.smooth γ h4 h3 with h | h
-  · obtain ⟨d0, d1⟩ := ((coeffIffRange γ).2.2.2 _ ((fromBlocksIdentity s).mp hP.mem.1 γ)).2.2.2.mp h
+  · obtain ⟨d0, d1⟩ := ((coeffIffRange γ).2.2.2 _ ((argumentInProof_473 s).mp hP.mem.1 γ)).2.2.2.mp h
     exact ⟨_, (M.ring hC γ).mul_mem d1 m, 0, (M.ring hC γ).zero_mem, by rw [mul_inv_cancel_left₀ d0]; ring⟩
-  · obtain ⟨d0, d1⟩ := ((coeffIffRange γ).2.2.2 _ ((fromBlocksIdentity t).mp hP.mem.2.1 γ)).2.2.2.mp h
+  · obtain ⟨d0, d1⟩ := ((coeffIffRange γ).2.2.2 _ ((argumentInProof_473 t).mp hP.mem.2.1 γ)).2.2.2.mp h
     exact ⟨0, (M.ring hC γ).zero_mem, _, (M.ring hC γ).mul_mem d1 m, by rw [mul_inv_cancel_left₀ d0]; ring⟩
 
 end Arithmetic.Parshin.Loc

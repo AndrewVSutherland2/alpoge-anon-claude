@@ -116,11 +116,11 @@ theorem algebIdentity : PadicFrobenius.ToSubringCondition_2 := fun ext _ finrank
   have cc : ∀ g, e.C g = (g.map E.ι).map F.subtype := fun g => Matrix.ext fun _ _ => (argumentInProof_399 _).symm
   obtain ⟨r1, r2, addBound⟩ := mulIdentity_117 finiteIndexInProof_23 tendstoGtAtTop
   obtain ⟨t', -, t2⟩ := Decompositions.mulEqOne_12 t1
-  have totalDegreeIffEval : ∀ j, e.DetTopCondition ϱ j → (realInProof_38⁻¹ * j.map E.ι * realInProof_38).map F.subtype = ϱ⁻¹ * e.C j * ϱ := fun j a => by
+  have argumentInProof_518 : ∀ j, e.DetTopCondition ϱ j → (realInProof_38⁻¹ * j.map E.ι * realInProof_38).map F.subtype = ϱ⁻¹ * e.C j * ϱ := fun j a => by
     rw [Matrix.map_mul, Matrix.map_mul, left_inv_eq_right_inv (oneIdentity_15 F.subtype addBound) (r.symm ▸ mulEqOne_6
       (mulIdentity_117 hEquivFinIdentity_2.d.toTwoFamGenSymData tor.1).2.1 t2), r, ← cc, ← mul_assoc, mul_assoc t', mul_assoc t', mul_assoc t', mulIdentity_144 a.2 t1,
       overEqLift (mul_eq_one_comm.1 t2)]
-  have natDegreeLeIffCoeffEqZeroCoeffEq : ∀ j, e.DetTopCondition ϱ j → realInProof_38⁻¹ * j.map E.ι * realInProof_38 ∈ T e.H ⊤ := fun j a => gMemTop_2 (equivFinInProof E γ) F.subtype ((totalDegreeIffEval j a).symm ▸ a.2)
+  have natDegreeLeIffCoeffEqZeroCoeffEq : ∀ j, e.DetTopCondition ϱ j → realInProof_38⁻¹ * j.map E.ι * realInProof_38 ∈ T e.H ⊤ := fun j a => gMemTop_2 (equivFinInProof E γ) F.subtype ((argumentInProof_518 j a).symm ▸ a.2)
   have instLogDetMax : ∀ j, e.DetTopCondition ϱ j → j ∈ G e.H Λ ⊤ := fun j a => subStrictBound (dotProductInProof E γ) E.ι (by
     have := mul_mem (mul_mem tendstoGtAtTop (Decompositions.gMembership (natDegreeLeIffCoeffEqZeroCoeffEq j a))) r1
     rwa [mul_assoc realInProof_38⁻¹, overEqLift r2, mul_assoc _ realInProof_38, r2, mul_one] at this)
@@ -132,7 +132,7 @@ theorem algebIdentity : PadicFrobenius.ToSubringCondition_2 := fun ext _ finrank
   have pp : ∀ j, e.DetTopCondition ϱ j → (∀ i, e.v.ν ((ϱ⁻¹ * e.C j * ϱ) i i - 1) < 1) → PadicFrobenius.colIdentityMemValuationSubring E.O E.v (realInProof_38⁻¹ * j.map E.ι * realInProof_38) := by
     intro j a q i i'
     obtain ⟨δ, f⟩ := tEqDiagonal (natDegreeLeIffCoeffEqZeroCoeffEq j a)
-    replace q : e.v.ν (δ i - 1 : F) < 1 := by simpa [← totalDegreeIffEval j a, f] using q i
+    replace q : e.v.ν (δ i - 1 : F) < 1 := by simpa [← argumentInProof_518 j a, f] using q i
     rw [f, ← diagonal_one, diagonal_sub, diagonal_apply]
     split_ifs
     · rw [div_eq_inv_mul, ← Units.val_inv_eq_inv_val]

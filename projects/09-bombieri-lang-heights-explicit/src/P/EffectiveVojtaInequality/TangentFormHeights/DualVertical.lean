@@ -11,8 +11,8 @@ import P.EffectiveVojtaInequality.TangentFormHeights.HzeroIsLeft
 namespace Arithmetic.TangentFormHeights
 open PrimeCharPCondition
 
-theorem dualVertical : DualConditionOrderOneCenters := fun dual vertical relation simple algebraicIndependentIdentity fibre framesInProof_3 =>
-  hzeroIsLeft dual vertical algebraicIndependentIdentity fibre framesInProof_3 hsuppCard aevalIdentitySumSumType logHeightLogHeightCompEquiv (logHeightIsLeft logHeightLogHeightCompEquiv)
+theorem dualVertical : DualConditionOrderOneCenters := fun dual vertical relation simple argumentInProof_448 fibre framesInProof_3 =>
+  hzeroIsLeft dual vertical argumentInProof_448 fibre framesInProof_3 hsuppCard aevalIdentitySumSumType logHeightLogHeightCompEquiv (logHeightIsLeft logHeightLogHeightCompEquiv)
     maxCandidateOrderUnfold mvPolynomialCard_10 (hcardHzero relation (hxHbase relation simple))
 
 end Arithmetic.TangentFormHeights

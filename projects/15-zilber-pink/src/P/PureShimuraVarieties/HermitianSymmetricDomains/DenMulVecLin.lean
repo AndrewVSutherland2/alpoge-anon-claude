@@ -44,18 +44,18 @@ theorem valueEqZero_1145 {y : MatrixMvPolynomialCondition D.n ℝ} (c : D.Finite
     PureShimura.AdelicGaloisAction.hMulEqZero_9.aEqZero_17 (PureShimura.AdelicGaloisAction.hMulEqZero_9.zEqZero_4 c.1 (submoduleEqZero_5 c.2 y algebraMapAddApply _ (submoduleMembership m)) (by
       rw [PureShimura.AdelicGaloisAction.lamNeZero_2, TorCondition.mulVecDotProductEq_3, e, Rat.cast_zero]))
   have s1 : ∀ b ∈ D.subDep y, ∀ x ∈ U, ad D.L ℚ b *ᵥ x = 0 := fun b m x hx => by
-    have submoduleInProof_8 := hU b (le m) x hx
-    refine z _ submoduleInProof_8 ?_
-    rw [vecMulTransposeDotProductMulVecEq, differentiableOnIdentity b m _ submoduleInProof_8, mulVec_zero, dotProduct_zero, neg_zero]
+    have argumentInProof_510 := hU b (le m) x hx
+    refine z _ argumentInProof_510 ?_
+    rw [vecMulTransposeDotProductMulVecEq, differentiableOnIdentity b m _ argumentInProof_510, mulVec_zero, dotProduct_zero, neg_zero]
   intro x hx x' hx'
-  have measureInProof_2 := hU x hx x' hx'
-  refine z _ measureInProof_2 ?_
-  rw [vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, s1 _ measureInProof_2 x hx, neg_zero, mulVec_zero, dotProduct_zero, neg_zero]
+  have argumentInProof_487 := hU x hx x' hx'
+  refine z _ argumentInProof_487 ?_
+  rw [vecMulTransposeDotProductMulVecEq, mulVecDotProductEq, s1 _ argumentInProof_487 x hx, neg_zero, mulVec_zero, dotProduct_zero, neg_zero]
 theorem aevalIff_85 {F : ℕ → ℕ} (g : submoduleCompletion F) {R : ℕ} {y : MatrixMvPolynomialCondition D.n ℝ} (s : mvPowerSeries_3 D R) (sp : submoduleAddSubmonoid D R y) {α : FlipCondition D.n ℚ}
     (a : D.subsemiringDep D α) (q : subalgebraInProof_3 R α) (q' : subalgebraInProof_3 R α⁻¹) : submoduleAddSubmonoid D (casesZero F R) (aevalIff_2 α y) := by
-  have totalDegreeIffEval : ∀ β : FlipCondition D.n ℚ, subalgebraInProof_3 R β → DenMatrixCondition R.factorial β := fun β h =>
+  have argumentInProof_518 : ∀ β : FlipCondition D.n ℚ, subalgebraInProof_3 R β → DenMatrixCondition R.factorial β := fun β h =>
     ⟨R.factorial, Nat.factorial_pos R, le_rfl, fun i j => Nat.dvd_factorial (β i j).den_pos (pNeNatDegree_3 (h i j)).1⟩
-  refine FixedLocusForms.Bc.impGcongrSubset (FixedLocusForms.Bc.aevalIff_21 a (totalDegreeIffEval α q) (totalDegreeIffEval _ q') sp) ?_
+  refine FixedLocusForms.Bc.impGcongrSubset (FixedLocusForms.Bc.aevalIff_21 a (argumentInProof_518 α q) (argumentInProof_518 _ q') sp) ?_
   have factorialBoundIdentity := s.1
   have f1 : R.factorial ≤ A 1 R := traceEqZero factorialBoundIdentity le_rfl
   have f2 : R.factorial ^ 2 ≤ A 2 R := finrankEqSubmodule factorialBoundIdentity f1 (coeffEqSupport factorialBoundIdentity (by decide))

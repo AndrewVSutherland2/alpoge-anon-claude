@@ -52,10 +52,10 @@ private theorem mulBoundInProof_394 {n B1Impl oneLeMulOfOneLeOfOneLe_2 mvPolynom
   have h2 : 0 ≤ mvPolynomialBound_2 * N := mul_nonneg hsx hNBound_4
   nlinarith
 
-private theorem mulBoundInProof_327 {n B2Impl lE ℓ mvPolynomialBound_2 T logLeNatAbs : ℝ} (hB2 : B2Impl * logLeNatAbs ≤ lE) (hdisc : n * lE ≤ ℓ)
-    (hn : 0 ≤ n) (hValueNonneg_130 : 0 ≤ B2Impl) (hlg : 0.69 < logLeNatAbs) (coefficientNormInProof : mvPolynomialBound_2 * ℓ ≤ T) (hsx : 1 ≤ mvPolynomialBound_2)
+private theorem mulBoundInProof_327 {n B2Impl lE ℓ mvPolynomialBound_2 T argumentInProof_481 : ℝ} (hB2 : B2Impl * argumentInProof_481 ≤ lE) (hdisc : n * lE ≤ ℓ)
+    (hn : 0 ≤ n) (hValueNonneg_130 : 0 ≤ B2Impl) (hlg : 0.69 < argumentInProof_481) (coefficientNormInProof : mvPolynomialBound_2 * ℓ ≤ T) (hsx : 1 ≤ mvPolynomialBound_2)
     (hℓ : 0 ≤ ℓ) : n * B2Impl ≤ 2 * T := by
-  have h1 : n * B2Impl * logLeNatAbs ≤ ℓ := by nlinarith
+  have h1 : n * B2Impl * argumentInProof_481 ≤ ℓ := by nlinarith
   have h2 : n * B2Impl * 0.69 ≤ ℓ := by nlinarith [mul_nonneg hn hValueNonneg_130]
   nlinarith
 

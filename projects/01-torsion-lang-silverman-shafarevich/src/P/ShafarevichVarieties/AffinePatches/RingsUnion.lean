@@ -50,7 +50,7 @@ open DetSmulInvMulVecEqCramerOneApplyNeTheory
 attribute [local irreducible] elimInr_3 aevalInProof elimInrMonomial
 
 theorem starIdentityIdealMap : CramerGeneratesSolutionsGlobalData → CharZeroIntermediateFieldCondition_4 → AlgebraicNumbersSubalgebraCondition → SubalgebraDerivationCondition_2 → MatrixCondition_18 → SpacePtsConditionCondition_3 → IsAlgClosedMatrixConditionCondition → ValuationSubringOverCondition_9 := by
-  intro o natDegreeEqQ starIdentity_2 cl logLeNatAbs subInProof_11 idealInProof_2 s N n d a₀ b₀ p E _ _ τ δ F a0 b0Impl bs aMemIntermediateField inj J _ h hp
+  intro o natDegreeEqQ starIdentity_2 cl argumentInProof_481 subInProof_11 idealInProof_2 s N n d a₀ b₀ p E _ _ τ δ F a0 b0Impl bs aMemIntermediateField inj J _ h hp
   classical
   have : CharZero E := charZero_of_injective_algebraMap (algebraMap AlgebraicNumbersImpl E).injective
   obtain ⟨_⟩ : Nonempty (Algebra AlgebraicNumbersImpl ℂ) := supIdentity
@@ -61,7 +61,7 @@ theorem starIdentityIdealMap : CramerGeneratesSolutionsGlobalData → CharZeroIn
   obtain ⟨hIdealIdentity_97, f₇, h₇⟩ := cl N' (r * n) d' p (Fin q') c θ AlgebraicNumbersImpl E G' idealIdentity instFam
   have gj := fun j => (((o.globalInProof s N n d a₀ b₀ E F).1 aMemIntermediateField).1 (h j)).1
   choose T f hT' using fun j => o.hMap_13 N n d 0 0 E _ _ (zeroMulIsHomogeneousOne (gj j).nice.1)
-  obtain ⟨q₀, A', ε, D, z, lc, evalEqFderiv⟩ := natDegreeEqQ AlgebraicNumbersImpl E p τ hIdealIdentity_97 bs.fg bs.basis f₇
+  obtain ⟨q₀, A', ε, D, z, lc, argumentInProof_463⟩ := natDegreeEqQ AlgebraicNumbersImpl E p τ hIdealIdentity_97 bs.fg bs.basis f₇
   have ex : ∀ (D : Derivation AlgebraicNumbersImpl E E) x, D x = ∑ a, D (τ a) * δ a x := fun D x =>
     (((o.smoothHypersurfaces AlgebraicNumbersImpl E).2.2 E).2 p τ δ bs.basis bs.dual D x).trans (Finset.sum_congr rfl fun a _ => mul_comm _ _)
   choose g hg using fun μ => (lc μ).1
@@ -82,7 +82,7 @@ theorem starIdentityIdealMap : CramerGeneratesSolutionsGlobalData → CharZeroIn
   choose h' submoduleGt_4 using fun j => existsInjInjective_2 A (h j) (fun a b => powBoundInProof_10 (j, a, b)) fun a b => submoduleIffSubalgebra (j, a, b)
   have em : ∀ j, MvPolynomial.map (A.val : A →+* E) (aevalInProof (h' j).val F₁) = aevalInProof (h j).val F := fun j => by
     rw [((constantCoeffEqAdd s N A F₁).2.2.2.2.2.1 E _).1, submoduleGt_4, iooCarrier]
-  have hSupportMonomialIdentity_2 := logLeNatAbs AlgebraicNumbersImpl E p m A τ₁ δ δ₁ y bs ring hδ ⟨N, n, d, N', d', r, q, e', l, S⟩ (CardZModCondition s N d) (Fin q')
+  have hSupportMonomialIdentity_2 := argumentInProof_481 AlgebraicNumbersImpl E p m A τ₁ δ δ₁ y bs ring hδ ⟨N, n, d, N', d', r, q, e', l, S⟩ (CardZModCondition s N d) (Fin q')
   obtain ⟨M, M0, M1Impl, M2⟩ : ∃ M : Option (Fin q₀ ⊕ J × Fin e.t × (Fin p → elimInr_3 s N d)) → Matrix (Fin p) (Fin p) A,
       M none = 1 ∧ (∀ μ a b, (M (some (.inl μ)) a b : E) = D μ a (τ₁ b)) ∧
         ∀ j t α a b, (M (some (.inr (j, t, α))) a b : E) = L j α a b :=
@@ -121,7 +121,7 @@ theorem starIdentityIdealMap : CramerGeneratesSolutionsGlobalData → CharZeroIn
     (Fin q') _ (fun x => Fin (w x)) u u' θ ϑ ν (valueEqZero_11 d F₁) G₁ P M a b B hp injectiveIdentity valuationLePow fb ⟨none, M0, hQ none⟩
   have zMod_11 : ∀ i, ((ackMembership τ₁ i : A) : E) = ackMembership (fun i => (τ₁ i : E)) i := fun i => Fin.cases rfl (fun _ => rfl) i
   refine ⟨m', π, argumentInProof_406, fun O hO => ⟨?_, fun j valuationLtOne => ?_⟩⟩
-  · obtain ⟨μ, u1, primrecGtUnpair, wittVector⟩ := evalEqFderiv O hO
+  · obtain ⟨μ, u1, primrecGtUnpair, wittVector⟩ := argumentInProof_463 O hO
     obtain ⟨R, hR, iR⟩ := fderivIdentity O (of fun b i => D μ b (z μ i) / z μ i) primrecGtUnpair wittVector
     obtain ⟨k1Impl, k2Impl⟩ := hQ (some (.inl μ)) O u1
     refine ⟨z μ, R * of fun a b => D μ a (τ₁ b), ?_, fun i => transcendentalAlgebraMap O π _ R _ iR fun I => ?_⟩

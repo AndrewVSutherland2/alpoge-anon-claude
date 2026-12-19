@@ -34,13 +34,13 @@ private theorem distIdentity_11 (hx : Q x) (hx' : Q x') (h : PartitionPath.OnCom
   have d0 : 0 ≤ PartitionPath.entropyProfileDist I x x' := Real.sqrt_nonneg _
   have hd : PartitionPath.entropyProfileDist I x' x = PartitionPath.entropyProfileDist I x x' := by
     unfold PartitionPath.entropyProfileDist; congr 1; exact intervalIntegral.integral_congr fun _ _ => by ring
-  have normLeN : ∀ r, n.shiftedRelativeRank n' r + n'.shiftedRelativeRank n r = 2 * gaussianPositivePart (PartitionPath.entropyProfileDist I x x') r := fun r => by
+  have argumentInProof_494 : ∀ r, n.shiftedRelativeRank n' r + n'.shiftedRelativeRank n r = 2 * gaussianPositivePart (PartitionPath.entropyProfileDist I x x') r := fun r => by
     rw [R.T.relIdentity_66, R.T.relIdentity_66, e, e', R.relIdentity_73 hf hp hx hx' h, R.relIdentity_73 hf hp hx'
         hx h.symm,
       hd, two_mul]
   rw [← Real.sqrt_sq d0, ← Real.sqrt_mul (sq_nonneg _)]
   change √(2 * ∫ r in Set.Ioi (0 : ℝ), (n.shiftedRelativeRank n' r + n'.shiftedRelativeRank n r)) = _
-  simp_rw [normLeN]
+  simp_rw [argumentInProof_494]
   rw [MeasureTheory.integral_const_mul, ioiIdentity_2 d0]
   congr 1
   ring

@@ -295,7 +295,7 @@ theorem goodRBound (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition
   have hDistB := (MixedSiegelBounds.R.cardBound_29 (hR.E 1) (MixedSiegelBounds.R.addBound_37 hR hg₀ hg₀) (MixedSiegelBounds.R.addBound_37 hR hr₀ hr₀) (SiegelOptimalBounds.cardLeMinpoly 1 hOneBound_23)).trans_eq (SiegelOptimalBounds.addIdentity_3 1 1 R₀)
   have powEqMul_13 := univFilter_41 (X₀.univFilter_41 (r := r) G) valuationLtOne.base.card
   have lo := condIdentity_7 (m := m) maxLeMaxRightMap b1Impl powEqMul_13 hT
-  obtain ⟨C2Impl, mapDomainEqDegree⟩ := both (m := m) b hT
+  obtain ⟨C2Impl, argumentInProof_483⟩ := both (m := m) b hT
   have ar := isIntegralLeBaseVar (m := m) l2Impl subgroupInProof_2 f2 c1 prodEqMul maxLeMaxRightMap hCardBound_3 b1Impl valuationLtOne b (decayLog g M _ G.pure.1.1) powEqMul_13 (morGtCardLe X₀.modelInProof rfl) lc (Fintype.card_prod _ _)
   choose 𝓔 subalgebraInProof_4 E2 using cutExistsInjective g M lv r R₁ finiteTypeEqSpec
   have E1Impl := fun c₀ T h h' f hf => (subalgebraInProof_4 c₀ f hf).2 T h h'
@@ -385,7 +385,7 @@ theorem goodRBound (j2Impl : SequenceOfBlowupsCondition.NumberFieldIsCMCondition
       ⟨h.1.trans (Nat.cast_le.2 ((Nat.mul_le_mul_left _ (Nat.lt_pow_self x2Impl).le).trans
         ((pow_add _ _ _).ge.trans (finsuppAntidiagIffDegree (by omega))))), h.2⟩, fun p hp R hR hw j => lo I X t _ _ _ j _ _ (evalFderiv p hp j).1
       (finrankEqProd p hp).1 (finrankEqProd p hp).2.1 (one hR) ((finrankEqProd p hp).2.2 R hR hw).1 (evalFderiv p hp j).2.1 (evalFderiv p hp j).2.2 ?_,
-    ⟨C2Impl * (2 * X + X * A), fun p hp R hR hw hh j i i' => (mapDomainEqDegree I C X t _ _ _ j _ _ (evalFderiv p hp j).1 (finrankEqProd p hp).1 C0
+    ⟨C2Impl * (2 * X + X * A), fun p hp R hR hw hh j i i' => (argumentInProof_483 I C X t _ _ _ j _ _ (evalFderiv p hp j).1 (finrankEqProd p hp).1 C0
       (finrankEqProd p hp).2.1 (one hR) ((finrankEqProd p hp).2.2 R hR hw).1 (evalFderiv p hp j).2.1 (evalFderiv p hp j).2.2
       (((finrankEqProd p hp).2.2 R hR hw).2 hh) i i').trans_eq (by ring)⟩, fun W hW p hp h => ?_⟩,
     fun j γ => (s4Impl γ).2.2 j, fun p hp => ⟨(cardGt p hp).2.2, (cardGt p hp).1.2⟩, q6⟩, synthInstanceCheckSynthOrder⟩

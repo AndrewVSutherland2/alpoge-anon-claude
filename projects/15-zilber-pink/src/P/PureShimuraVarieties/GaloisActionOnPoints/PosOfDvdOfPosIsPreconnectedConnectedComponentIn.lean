@@ -156,10 +156,10 @@ include ofRealIdentity in
 theorem matrixEqExp (c : numberFieldHeight D) (h : β ∈ D.subMembership 3) (hy : y ∈ D.X) : ∃ m : numberFieldHeight D, m.σ = .refl ℂ ∧ m.y = y ∧ m.y' = arithmeticAction β y ∧
     ∀ k f, AnalyticAtCondition_2 D f (arithmeticAction β y) → K.J m k (AutomorphicForms.idealInProof D β k f) f := by
   have a := mulEqArithmeticAction (canonicalHeightsMulNonneg h)
-  obtain ⟨t, t1, t2, t3Impl, univPiFinset, ltOfLeOfNeSubAddCancel⟩ := (matrixIdentityEqToP D K c).2.2.2.2.2.2.2.2.2 _ a.1 _ hy _ (a.2.2 _ hy)
+  obtain ⟨t, t1, t2, t3Impl, univPiFinset, argumentInProof_482⟩ := (matrixIdentityEqToP D K c).2.2.2.2.2.2.2.2.2 _ a.1 _ hy _ (a.2.2 _ hy)
   refine ⟨t, t1, t2, t3Impl, fun k f o => (((matrixIdentityEqToP D K t).2.2.2.2.2.2.2.2.1 t1).2 _ _ _).2 ⟨t3Impl ▸ o,
     eventually_mem_nhdsWithin.mono fun x hx => ?_⟩⟩
-  rw [ltOfLeOfNeSubAddCancel, one_pow, one_smul, univPiFinset, isHomogeneousEqEval_3, arithmeticActionIdentity_59 K ofRealIdentity h hx]
+  rw [argumentInProof_482, one_pow, one_smul, univPiFinset, isHomogeneousEqEval_3, arithmeticActionIdentity_59 K ofRealIdentity h hx]
   rfl
 include cn ofRealIdentity it mulBoundInProof in
 theorem supportLeUniv {Y : IsSymmSubCondition D} {σ : ℂ ≃+* ℂ} (h0 : 0 < N) (h : ∀ x ∈ D.X, ∃ c : numberFieldHeight D, c.σ = σ ∧ c.y' = x ∧ TwoFamGenSymData K Y N c) :
@@ -195,7 +195,7 @@ theorem supportLeUniv {Y : IsSymmSubCondition D} {σ : ℂ ≃+* ℂ} (h0 : 0 < 
   have r := fun x m => (existsSubringIdeal cn (B.2.2.1 i) p (y := x) m).symm
   simpa only [one_smul] using w _ 1 _ (B.2.2.1 i).1 (eventuallyMemNhdsWithinMono matrixIdentityEqToP (u i) r fun x m => (r x m).trans (one_mul _).symm)
 include cn it mulBoundInProof in
-theorem existsThreePosDvdRfl (ixImpl : mvPolynomialInProof_2.OneCardCondition) (subIsSymm : MatrixSubmoduleCondition_2) (pf : submoduleSubmodule_2) (differentiableOnGtEval : IntermediateFieldCountableCondition) (sp : FullCondition_2) (natDegreeEqQ : ProConditionSubmoduleCondition) (fromBlocksIdentity : ContractibleSpaceIsPreconnected) (Y : IsSymmSubCondition D) (h0 : 0 < N) :
+theorem existsThreePosDvdRfl (ixImpl : mvPolynomialInProof_2.OneCardCondition) (subIsSymm : MatrixSubmoduleCondition_2) (pf : submoduleSubmodule_2) (differentiableOnGtEval : IntermediateFieldCountableCondition) (sp : FullCondition_2) (natDegreeEqQ : ProConditionSubmoduleCondition) (argumentInProof_473 : ContractibleSpaceIsPreconnected) (Y : IsSymmSubCondition D) (h0 : 0 < N) :
     ∃ b : Finset ℂ, ∀ σ : ℂ ≃+* ℂ, (∀ z ∈ b, σ z = z) → ∀ x ∈ D.X, ∃ c : numberFieldHeight D, c.σ = σ ∧ c.y' = x ∧ TwoFamGenSymData K Y N c := by
   classical
   have B := (Y.bs 3 three_pos dvd_rfl).2.1
@@ -224,7 +224,7 @@ theorem existsThreePosDvdRfl (ixImpl : mvPolynomialInProof_2.OneCardCondition) (
     rw [show (D.natDegreeNeEval_2 D.y₀).map σ = D.natDegreeNeEval_2 D.y₀ from Matrix.ext fun i j => @k4 (i, j), mul_one, one_mul, MonodromyFramework.AlgImpl.mulIdentity_73 D.mem]⟩
   have u : K.idealInProof_4 c (Y.w 3) (Y.η 3) (Y.η 3) := fun i => by
     simpa only [mul_one] using h1 i c rfl rfl rfl rfl fun z => k1Impl z i
-  obtain ⟨f', v, w⟩ := natDegreeEqQ D K _ _ _ B c _ _ ι _ _ submoduleInProof_117 (fromBlocksIdentity D _ mvPolynomialEqSum).2.1 (fun x hx => by
+  obtain ⟨f', v, w⟩ := natDegreeEqQ D K _ _ _ B c _ _ ι _ _ submoduleInProof_117 (argumentInProof_473 D _ mvPolynomialEqSum).2.1 (fun x hx => by
     obtain ⟨G, p, q⟩ := continuousLinearMapInProof x hx
     obtain ⟨𝒯, t, -⟩ := B.1
     obtain ⟨s1, s2⟩ := sp D K _ _ _ B c _ _ _ G.2 _ (g2 G p) u (fun i l => h2 (⟨G, p⟩, i, l) c rfl rfl rfl rfl fun z => k2Impl z _)
@@ -243,9 +243,9 @@ theorem existsThreePosDvdRfl (ixImpl : mvPolynomialInProof_2.OneCardCondition) (
   rw [one_smul]
   exact hj ⟨M, p, q⟩ ▸ this
 include cn ofRealIdentity it mulBoundInProof in
-theorem mulBoundCarrier (ixImpl : mvPolynomialInProof_2.OneCardCondition) (subIsSymm : MatrixSubmoduleCondition_2) (pf : submoduleSubmodule_2) (differentiableOnGtEval : IntermediateFieldCountableCondition) (sp : FullCondition_2) (natDegreeEqQ : ProConditionSubmoduleCondition) (fromBlocksIdentity : ContractibleSpaceIsPreconnected) (grImpl : AddSubgroupMatrixCondition) (finrankEqProd : SubgroupRingAutCondition) : IsAlgebraicCondition_4 := by
+theorem mulBoundCarrier (ixImpl : mvPolynomialInProof_2.OneCardCondition) (subIsSymm : MatrixSubmoduleCondition_2) (pf : submoduleSubmodule_2) (differentiableOnGtEval : IntermediateFieldCountableCondition) (sp : FullCondition_2) (natDegreeEqQ : ProConditionSubmoduleCondition) (argumentInProof_473 : ContractibleSpaceIsPreconnected) (grImpl : AddSubgroupMatrixCondition) (finrankEqProd : SubgroupRingAutCondition) : IsAlgebraicCondition_4 := by
   intro D K Y N h0
-  obtain ⟨b, hb⟩ := existsThreePosDvdRfl (K := K) cn matrixIdentityEqToP it mulBoundInProof ixImpl subIsSymm pf differentiableOnGtEval sp natDegreeEqQ fromBlocksIdentity Y h0
+  obtain ⟨b, hb⟩ := existsThreePosDvdRfl (K := K) cn matrixIdentityEqToP it mulBoundInProof ixImpl subIsSymm pf differentiableOnGtEval sp natDegreeEqQ argumentInProof_473 Y h0
   have T := fun σ => supportLeUniv (K := K) (Y := Y) (σ := σ) cn ofRealIdentity matrixIdentityEqToP it mulBoundInProof h0
   exact grImpl
     { carrier := {σ | inrIdentitySubmodule σ (TwoFamGenSymData K Y N)}

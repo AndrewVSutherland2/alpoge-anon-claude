@@ -416,9 +416,9 @@ theorem weierstrassCurveAffine_2 : CharZeroToAffineCondition := by
   by_cases hu : WithTopOrderTopCondition 0 u
   · obtain ⟨F, hF, hF0⟩ := coeffInProof_26 hu
     have powIdentity_6 := coeffInProof_26 hu
-    have zMod_7 := coeffInProof_26 (hg.powIdentityShort huv.1 hu)
+    have argumentInProof_525 := coeffInProof_26 (hg.powIdentityShort huv.1 hu)
     refine ⟨F, by simp only [Affine.Point.xRep_some, Matrix.cons_val_zero]; exact hF.symm, ?_⟩
-    rw [coeffReduceDIteEq hg huv (hg.toAffineNonsingular_3 huv.1 powIdentity_6 zMod_7) powIdentity_6 zMod_7]
+    rw [coeffReduceDIteEq hg huv (hg.toAffineNonsingular_3 huv.1 powIdentity_6 argumentInProof_525) powIdentity_6 argumentInProof_525]
     simp only [Affine.Point.xRep_some, Matrix.cons_val_zero]
     exact hF0
   · exact absurd (valueEqZero_1414 hg huv hu) hk

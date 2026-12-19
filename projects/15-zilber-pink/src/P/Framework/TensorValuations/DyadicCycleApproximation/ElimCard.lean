@@ -89,7 +89,7 @@ theorem pushLogIdentity_2 {Λ E : Type} [Nonempty Q] [Fintype Λ] [DecidableEq �
     refine sum_congr rfl fun spanUniv_3 _ => ?_
     rw [Fintype.sum_eq_single fun p => z (hm p) p]
     · simp [prodIdentity_90 (fun s l t => a s l t (spanUniv_3 s))]
-    · intro rangeMeasure hxe
+    · intro argumentInProof_501 hxe
       obtain ⟨p, hp⟩ := Function.ne_iff.1 hxe
       rw [prod_eq_zero (mem_univ p) (by simp [hp]), mul_zero]
 

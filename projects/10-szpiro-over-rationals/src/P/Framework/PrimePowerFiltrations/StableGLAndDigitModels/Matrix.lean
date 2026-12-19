@@ -93,12 +93,12 @@ theorem evalIffSmul_6 {n n' : X} (h : n ⊞₂ n' = 0) : SmulBoxSpanDisjointUnio
 end Cone
 
 variable {K : Type} [Field K] {W : GaussianGeometry K} [W.IsDense]
-theorem spanMatrixCondition {σ : Type} (s : Finset σ) {n n' : σ → W.M.F} (topInProof : ∀ i ∈ s, n i ⊞₂ n' i = 0)
+theorem spanMatrixCondition {σ : Type} (s : Finset σ) {n n' : σ → W.M.F} (argumentInProof_516 : ∀ i ∈ s, n i ⊞₂ n' i = 0)
     (comm : ∀ i ∈ s, ∀ l ∈ s, ConePairingsCancelAt (n i) (n' i) (n l) ∧ ConePairingsCancelAt (n i) (n' i) (n' l))
     (hn : ∀ i ∈ s, IsPolarToInvariants (n i) ∧ SubmoduleMatrixSubmoduleSize_2 (n i)) (hn' : ∀ i ∈ s, IsPolarToInvariants (n' i) ∧ SubmoduleMatrixSubmoduleSize_2 (n' i)) :
     boxSum s n ⊞₂ boxSum s n' = 0 ∧ IsPolarToInvariants (boxSum s n) ∧ IsPolarToInvariants (boxSum s n') ∧
       ∀ z, (∀ i ∈ s, ConePairingsCancelAt (n i) (n' i) z) → ConePairingsCancelAt (boxSum s n) (boxSum s n') z := by
-  simp only [← Finset.mem_toList] at topInProof comm hn hn' ⊢
+  simp only [← Finset.mem_toList] at argumentInProof_516 comm hn hn' ⊢
   unfold boxSum
   suffices ∀ l : List σ, (∀ i ∈ l, i ∈ s.toList) →
       (∀ i ∈ s.toList, ConePairingsCancelAt (n i) (n' i) ((l.map n).foldr (· ⊞₂ ·) 0) ∧
@@ -113,13 +113,13 @@ theorem spanMatrixCondition {σ : Type} (s : Finset σ) {n n' : σ → W.M.F} (t
   | cons a l ih =>
     obtain ⟨comapBoundZeroLeOneLe, valueEqZero_32, topInProof_2, matrixCondition_13, comapBound⟩ := ih fun i hi => hl i (List.mem_cons_of_mem a hi)
     have ha := hl a List.mem_cons_self
-    obtain ⟨sum, both⟩ := matrixIdentityHnEq (topInProof a ha) valueEqZero_32 (comapBoundZeroLeOneLe a ha).1 (comapBoundZeroLeOneLe a ha).2
+    obtain ⟨sum, both⟩ := matrixIdentityHnEq (argumentInProof_516 a ha) valueEqZero_32 (comapBoundZeroLeOneLe a ha).1 (comapBoundZeroLeOneLe a ha).2
     have shift := fun {x : W.M.F} (hx : IsPolarToInvariants x) (k : ConePairingsCancelAt (n a) (n' a) x) =>
-      matrixCondition_5 (topInProof a ha) (hn a ha) (hn' a ha) hx ((L2Filtration.IsOpposite.sEqStep (topInProof a ha) x).2 k) 1
+      matrixCondition_5 (argumentInProof_516 a ha) (hn a ha) (hn' a ha) hx ((L2Filtration.IsOpposite.sEqStep (argumentInProof_516 a ha) x).2 k) 1
     simp only [one_smul] at shift
     simp only [List.map_cons, List.foldr_cons]
-    refine ⟨fun i hi => ⟨ConePairingsCancelAt.box (topInProof i hi) (comm i hi a ha).1 (comapBoundZeroLeOneLe i hi).1,
-      ConePairingsCancelAt.box (topInProof i hi) (comm i hi a ha).2 (comapBoundZeroLeOneLe i hi).2⟩, ?_⟩
+    refine ⟨fun i hi => ⟨ConePairingsCancelAt.box (argumentInProof_516 i hi) (comm i hi a ha).1 (comapBoundZeroLeOneLe i hi).1,
+      ConePairingsCancelAt.box (argumentInProof_516 i hi) (comm i hi a ha).2 (comapBoundZeroLeOneLe i hi).2⟩, ?_⟩
     rw [boxMidIdentityEq (n a), boxMidIdentityEq (n' a)]
     exact ⟨sum, (shift topInProof_2 (comapBoundZeroLeOneLe a ha).1).1, (shift matrixCondition_13 (comapBoundZeroLeOneLe a ha).2).2, fun z hz => both z (hz a ha) (comapBound z hz)⟩
 

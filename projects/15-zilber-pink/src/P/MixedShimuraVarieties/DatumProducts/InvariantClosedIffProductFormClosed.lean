@@ -163,13 +163,13 @@ theorem fderivIdentity (primeInProof : ∀ m f, D.subringInProof_4 M (k * m) f �
         exact ⟨⟨α, s, _, rfl, o.1⟩, β, t, _, rfl, o.2⟩
       · rintro ⟨⟨α, s, _, rfl, o⟩, β, t, _, rfl, o'⟩
         exact ⟨_, (subMembershipIff_2 h lv maxLeMaxRightMap _).2 ⟨α, s, β, t, rfl⟩, _, rfl, by rw [arithmeticActionEqElimBound, o, o']⟩
-theorem invariantClosed_iff_productForm_closed (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) (m0 : 0 < M) {𝒯} (B : D.Base M θ 𝒯) {e : Fin j × Fin D.n ≃ Fin E.n} (h : submoduleInProof_12 e) (W) :
+theorem invariantClosed_iff_productForm_closed (base : SubringBaseCondition) (argumentInProof_465 : CharZeroFamCondition_2) (m0 : 0 < M) {𝒯} (B : D.Base M θ 𝒯) {e : Fin j × Fin D.n ≃ Fin E.n} (h : submoduleInProof_12 e) (W) :
     AdelicGaloisAction.submoduleResidueField E M W ↔ SiegelModularVarieties.F.ClosedImpl E.X (isHomogeneousIdentity (mvPolynomialPolynomial_3 e θ)) W := by
   obtain ⟨k, mvPolynomialInProof, primeInProof⟩ := B.full
   obtain ⟨a, b, c⟩ := fderivIdentity ch cn lv maxLeMaxRightMap (fun m f => (primeInProof m f).1) j E e h
   refine ⟨fun cl => ?_, ?_⟩
   · obtain ⟨r, Θ, 𝒮, A⟩ := base E M m0 maxLeMaxRightMap
-    obtain ⟨T, hT, rfl⟩ := (evalGt E M _ Θ 𝒮 m0 maxLeMaxRightMap A W).2 cl
+    obtain ⟨T, hT, rfl⟩ := (argumentInProof_465 E M _ Θ 𝒮 m0 maxLeMaxRightMap A W).2 cl
     obtain ⟨l, -, submoduleZMod⟩ := A.full
     have key : ∀ F ∈ T, ∃ G ∈ isHomogeneousIdentity (mvPolynomialPolynomial_3 e θ), ∀ z ∈ E.X, F z = 0 ↔ G z = 0 := fun F hF => by
       obtain ⟨i, P, hP, -, rfl⟩ := hT hF
@@ -196,14 +196,14 @@ theorem invariantClosed_iff_productForm_closed (base : SubringBaseCondition) (ev
       have := t _ hF
       simp only [prodIdentity_131] at this ⊢
       rw [hs, RelAevalAllRelData.mvPolynomialIdentity_2 hP, this, mul_zero]
-theorem modelIffSubMembership (base : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (m0 : 0 < M) (C : D.BaseBaseIsAlgebraicYData) {e : Fin j × Fin D.n ≃ Fin E.n} (h : submoduleInProof_12 e) :
+theorem modelIffSubMembership (base : SubringBaseCondition) (argumentInProof_465 : CharZeroFamCondition_2) (dq : SiegelModularVarieties.GaloisOrbitLemmas.SubfieldCountableCondition_3) (m0 : 0 < M) (C : D.BaseBaseIsAlgebraicYData) {e : Fin j × Fin D.n ≃ Fin E.n} (h : submoduleInProof_12 e) :
     (∃ 𝒯, SiegelModularVarieties.F.ModelInProof E.X (mvPolynomialPolynomial_3 e (C.θ M)) 𝒯) ∧ SiegelModularVarieties.F.MvPolynomialIsHomogeneousCondition_9 (mvPolynomialPolynomial_3 e (C.θ M)) SiegelModularVarieties.F.AlgebraicNumbersImpl E.X ∧
     (∀ W, AdelicGaloisAction.submoduleResidueField E M W ↔ SiegelModularVarieties.F.ClosedImpl E.X (isHomogeneousIdentity (mvPolynomialPolynomial_3 e (C.θ M))) W) ∧
     ∀ p q, fromBlocksIdentity e q ∈ fixedFieldMemIcc (E.subMembership M) {fromBlocksIdentity e p} ↔ ∀ i, q i ∈ fixedFieldMemIcc (D.subMembership M) {p i} := by
   obtain ⟨B, z⟩ := C.base M m0 maxLeMaxRightMap
   obtain ⟨k, -, primeInProof⟩ := B.full
   refine ⟨cardIdentity B.model (π := fun (z : MatrixMvPolynomialCondition E.n ℝ) i a => z (e (i, a))) (fun z o => ?_) fun p o => ⟨_, (h.2.1 p).2 o, by simp only [fromBlocksIdentity_6]⟩,
-    dq _ _ _ _ SiegelModularVarieties.F.AlgebraicNumbersImpl ((Algebraic.countable ℚ ℂ).mono fun _ => mem_algebraicClosure_iff.1).to_subtype fun σ s x o => ?_, invariantClosed_iff_productForm_closed ch cn lv maxLeMaxRightMap base evalGt m0 B h,
+    dq _ _ _ _ SiegelModularVarieties.F.AlgebraicNumbersImpl ((Algebraic.countable ℚ ℂ).mono fun _ => mem_algebraicClosure_iff.1).to_subtype fun σ s x o => ?_, invariantClosed_iff_productForm_closed ch cn lv maxLeMaxRightMap base argumentInProof_465 m0 B h,
     (fderivIdentity ch cn lv maxLeMaxRightMap (fun m f => (primeInProof m f).1) j E e h).2.2⟩
   · obtain ⟨p, rfl⟩ := zIdentity_53 e z
     simpa only [fromBlocksIdentity_6] using (h.2.1 p).1 o

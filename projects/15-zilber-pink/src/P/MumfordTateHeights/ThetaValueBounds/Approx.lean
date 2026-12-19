@@ -105,8 +105,8 @@ theorem lieIff (x : Ext) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
   obtain ⟨v, s, U, L, hs, t, c⟩ := sumIdentity_13 x hT subIsSymm
   have l2Impl := triMem x g r _ 𝔩 U L hl t
   obtain ⟨f, -, -, ⟨m1, prodEqMul, -, -, sizeInProof, modelInProof_3, -⟩, -⟩ := x
-  have natDegreeEqEval := mulMembership_14 prodEqMul v hs
-  have u := SymplecticGroup.symplectic_det natDegreeEqEval.1
+  have argumentInProof_493 := mulMembership_14 prodEqMul v hs
+  have u := SymplecticGroup.symplectic_det argumentInProof_493.1
   have valuationLtOne_3 := fun c a v S => ((m1 g r).1 ℚ c 0 0 a 0 v 0 S 0).2.2.1
   have colIdentity := fun c c' a a' v v' S S' => ((m1 g r).1 ℚ c c' 0 a a' v v' S S').2.2.2.2
   have mem := ((m1 g r).2.2.2 true _ _ _ t).1
@@ -126,9 +126,9 @@ theorem lieIff (x : Ext) {T : Pt (g + r)} (hT : T ∈ upperLeftSiegelDomain g r)
     have h := (c _).2 (e.symm ▸ (mem _).2 ⟨d, by simp, a, ha, w, hw, 0, zero_mem _, rfl⟩)
     obtain ⟨_, _, _, -, e'⟩ := dec _ (pm _ h)
     exact ⟨_, h, (valuationLtOne_3 _ _ _ _).symm.trans ((congrArg coeffMembership (e'.symm.trans e)).trans (valuationLtOne_3 _ _ _ _)), e⟩
-  refine ⟨fun h => ?_, fun p H no => (normalizerInProof_2 sizeInProof modelInProof_3 natDegreeEqEval c A).2 ((l2Impl _).2 ?_)⟩
+  refine ⟨fun h => ?_, fun p H no => (normalizerInProof_2 sizeInProof modelInProof_3 argumentInProof_493 c A).2 ((l2Impl _).2 ?_)⟩
   · have p := (iffLieSubalgebraLieSpanEq sizeInProof A).1 h.2
-    obtain ⟨_, a, _, -, _, -, e, -, ⟨b, hb, no⟩, -⟩ := (l2Impl _).1 ((normalizerInProof_2 sizeInProof modelInProof_3 natDegreeEqEval c A).1 h)
+    obtain ⟨_, a, _, -, _, -, e, -, ⟨b, hb, no⟩, -⟩ := (l2Impl _).1 ((normalizerInProof_2 sizeInProof modelInProof_3 argumentInProof_493 c A).1 h)
     obtain ⟨_, _, _, -, e'⟩ := dec A p
     obtain rfl : coeffMembership A = a := (valuationLtOne_3 _ _ _ _).symm.trans ((congrArg coeffMembership (e'.symm.trans e)).trans (valuationLtOne_3 _ _ _ _))
     refine ⟨p, fun Y hY => ⟨(normalizerIffMul _ _).1 h.1 Y hY.1, Submodule.subset_span ?_⟩, b, hb, no⟩

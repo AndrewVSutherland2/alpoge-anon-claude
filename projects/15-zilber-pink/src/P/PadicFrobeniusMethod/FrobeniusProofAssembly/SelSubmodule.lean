@@ -34,7 +34,7 @@ theorem selSubmodule_2 (fn : YUCondition) (matrixInProof_26 : CoreConditionSpanI
   obtain ⟨c1, -, K⟩ := submoduleInProof_18.matrixSubring ty nat idealIdentity _ _ g.H g.hH.1
   obtain ⟨c2, -, grp⟩ := grp D 𝒞 g selImpl
   obtain ⟨c3Impl, -, selGrp⟩ := selGrp D 𝒞 g selImpl
-  refine ⟨c1 + c2 + c3Impl + 1, by omega, fun p _ e he hc r N 𝔞 P Q P' Q' ⟨⟨k, k1Impl, k2Impl, k3⟩, ⟨k', k4, k5, k6⟩, st⟩ countablePolynomial countableAlgebraicNumbers => ?_⟩
+  refine ⟨c1 + c2 + c3Impl + 1, by omega, fun p _ e he hc r N 𝔞 P Q P' Q' ⟨⟨k, k1Impl, k2Impl, k3⟩, ⟨k', k4, k5, k6⟩, st⟩ countablePolynomial argumentInProof_456 => ?_⟩
   replace grp := (grp p e he (by omega)).2.2.2.1
   replace selGrp := fun P => (selGrp p e he (by omega) 1 P).2
   subst he
@@ -47,12 +47,12 @@ theorem selSubmodule_2 (fn : YUCondition) (matrixInProof_26 : CoreConditionSpanI
     ?_⟩, ⟨_, subalgebraMembership_2 (.inr rfl) k4, kerRange k5 e.σ.toRingHom, ?_⟩, fun M c => ?_⟩
   · have := (selGrp P P' countablePolynomial).2.2.2.2 _ _ k3
     rwa [Matrix.map_mul] at this
-  · have := (selGrp Q Q' countableAlgebraicNumbers).2.2.2.2 _ _ k6
+  · have := (selGrp Q Q' argumentInProof_456).2.2.2.2 _ _ k6
     rwa [Matrix.map_mul, succLocEq] at this
-  obtain ⟨P₁, Q₁, a, a', _, _, e1, e2, measureInProof_2, ma', primeWittVector_2, hExistsSingleMembership, f, k, f', k', rfl, rfl, t, t', x, Y, ty, ψ⟩ := st M c
+  obtain ⟨P₁, Q₁, a, a', _, _, e1, e2, argumentInProof_487, ma', primeWittVector_2, hExistsSingleMembership, f, k, f', k', rfl, rfl, t, t', x, Y, ty, ψ⟩ := st M c
   obtain ⟨y, u, m⟩ := G.ex (t.2.elim fun _ o => yMembership_3 (subringMatrix_2 o.1))
   obtain ⟨y', u', m'⟩ := G.ex (t'.2.elim fun _ o => yMembership_3 (subringMatrix_2 o.1))
-  obtain ⟨b, ι, T⟩ := existsEtaleCoordinatesSubgroup h3 G (c.pow_left 2) measureInProof_2 m
+  obtain ⟨b, ι, T⟩ := existsEtaleCoordinatesSubgroup h3 G (c.pow_left 2) argumentInProof_487 m
   obtain ⟨b', ι', T'⟩ := existsEtaleCoordinatesSubgroup h3 G (c.pow_left 2) ma' m'
   obtain ⟨P₂, a1, j1Impl, t1⟩ := mvPowerSeriesIdentity_16 G psImpl K T m primeWittVector_2 t
   obtain ⟨Q₂, a2, j2Impl, t2⟩ := mvPowerSeriesIdentity_16 G psImpl K T' m' hExistsSingleMembership t'
@@ -66,7 +66,7 @@ theorem selSubmodule_2 (fn : YUCondition) (matrixInProof_26 : CoreConditionSpanI
   rw [← RingHom.comp_assoc _ r.ι, s1] at ψ' ty'
   rw [Matrix.map_mul, ofRealIdentity_4 _ s1, Matrix.map_mul (f := MvPowerSeries.map e.toRingHomSubtype), Matrix.map_mul (f := MvPowerSeries.map e.toRingHomSubtype),
     evalIff_3 (analyticAtGtDet z), succMatrixEq q] at ψ'
-  refine ⟨P₂, Q₂, b, b', _, _, ((selGrp P P' countablePolynomial).1 _ _ j1Impl).1 e1, ((selGrp Q Q' countableAlgebraicNumbers).1 _ _ j2Impl).1 e2, T.m.2, T'.m.2, a1 ▸ mulMemExistsSingle m.1 primeWittVector_2,
+  refine ⟨P₂, Q₂, b, b', _, _, ((selGrp P P' countablePolynomial).1 _ _ j1Impl).1 e1, ((selGrp Q Q' argumentInProof_456).1 _ _ j2Impl).1 e2, T.m.2, T'.m.2, a1 ▸ mulMemExistsSingle m.1 primeWittVector_2,
     a2 ▸ mulMemExistsSingle m'.1 hExistsSingleMembership, _, _, _, _, rfl, rfl, t1, t2, _, _, ty', ?_⟩
   rw [a1, a2, Matrix.mul_inv_rev, ← mul_assoc, mul_assoc u']
   exact ψ'

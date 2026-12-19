@@ -74,7 +74,7 @@ theorem valuationIdentityNumberFieldMap : InrGtFlowData → SmoothHypersurfacesC
   have constantCoeffEqAdd := cardFactorial.aevalInProof
   have one_le : ∀ (F : Type) [Field F] [NumberField F], (1 : ℝ) ≤ |(discr F : ℝ)| := fun F _ _ => by exact_mod_cast Int.one_le_abs (discr_ne_zero F)
   obtain ⟨q, ψ, valuationLtOne⟩ := elim constantCoeffEqAdd eeImpl s N (N - (n + 1)) d
-  have fderivEqAdd : ∀ {F : Type} [Field F] {a : F}, a ≠ 0 → (⊤ : ValuationSubring F).valuation a = 1 := fun h => valuationIff_5.2 ⟨h, trivial, trivial⟩
+  have argumentInProof_470 : ∀ {F : Type} [Field F] {a : F}, a ≠ 0 → (⊤ : ValuationSubring F).valuation a = 1 := fun h => valuationIff_5.2 ⟨h, trivial, trivial⟩
   obtain ⟨c, hc⟩ := st (elimInr_3 s N d) (fun c F _ _ y => Module.finrank ℚ F = r → ∀ M : ℕ, 0 < M → 𝒞.P F (elimInrMonomial y) →
     (∀ O : ValuationSubring F, O.valuation (M : F) = 1 → MvPolynomialSubtypeCondition (N - (n + 1)) d O (elimInrMonomial y)) → NumberFieldFinrankCondition_81 c M (elimInrMonomial y))
     (fun c c' le F _ _ y h hr M M0 p go => by
@@ -90,7 +90,7 @@ theorem valuationIdentityNumberFieldMap : InrGtFlowData → SmoothHypersurfacesC
     by_cases z : ∃ l, aeval x (ψ l) ≠ 0
     swap
     · refine ⟨1, 0, by simp, fun F _ _ y h _ _ M M0 _ go => ?_⟩
-      obtain ⟨l, u⟩ := ((valuationLtOne F ⊤ y).1 (go ⊤ (fderivEqAdd (Nat.cast_ne_zero.2 M0.ne')))).2
+      obtain ⟨l, u⟩ := ((valuationLtOne F ⊤ y).1 (go ⊤ (argumentInProof_470 (Nat.cast_ne_zero.2 M0.ne')))).2
       exact (z ⟨l, mt (h _) (valuationIff_5.1 u).1⟩).elim
     have tt : ∀ O : ValuationSubring K, Over ℚ O → ((∃ T ∈ (fun l => insert (aeval x (ψ l))⁻¹ (Set.range x)) '' {l | aeval x (ψ l) ≠ 0}, T ⊆ O) ↔
         (∀ i, x i ∈ O) ∧ ∃ l, O.valuation (aeval x (ψ l)) = 1) := fun O o => by

@@ -80,20 +80,20 @@ private lemma dsimpInProof_2 {𝓦 : TensorClass} {z : ℕ} (β : Bd z Λ) :
 
 theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0 < r q) (c : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ c', ∀ (𝒜 : SubmoduleFinAttributeCandData) (X valuationSubringInProof_14 R Λ : Type) [Fintype X] [Fintype valuationSubringInProof_14] [Fintype R] [Fintype Λ]
-    (wittVector_6 : Q → Bool → valuationSubringInProof_14 → X) (ν : Q → B → valuationSubringInProof_14 → (R → F) → Bd 𝒜.z Λ) (K N submoduleInProof_38 : ℕ) (Ψ : ℝ)
+    (argumentInProof_524 : Q → Bool → valuationSubringInProof_14 → X) (ν : Q → B → valuationSubringInProof_14 → (R → F) → Bd 𝒜.z Λ) (K N submoduleInProof_38 : ℕ) (Ψ : ℝ)
     (lab : R → Option (ℕ × Bool)) (V : (R → F) → (𝒜.submoduleInProof_23 → 𝒜.W) → submoduleInProof_3), DepSubmoduleSubgroupEquivDepData 𝒜.P 𝒜.k 𝒜.f lab V →
-    (∀ q v, (wittVector_6 q v).Injective) → (∀ q b o, MonoCondition 𝒜.Γ c (ν q b o)) →
+    (∀ q v, (argumentInProof_524 q v).Injective) → (∀ q b o, MonoCondition 𝒜.Γ c (ν q b o)) →
     mvPolynomialInProof_2 𝒜 c N (ValuationCondition 𝒜.σ₁ lab) V (fun ω (a : X → Λ → 𝒜.W) => adjoinEqTop (∀ q o b (j : Fin 𝒜.z), j < (ν q b o ω).1 →
-      a (wittVector_6 q (ν q b o ω).2.1.1 o) ((ν q b o ω).2.2 false j) =
-        a (wittVector_6 q (ν q b o ω).2.1.2 o) ((ν q b o ω).2.2 true j))) →
+      a (argumentInProof_524 q (ν q b o ω).2.1.1 o) ((ν q b o ω).2.2 false j) =
+        a (argumentInProof_524 q (ν q b o ω).2.1.2 o) ((ν q b o ω).2.2 true j))) →
     (∀ q b o ω, (ν q b o ω).1 ≤ K) → c' * (K + 1) < 𝒜.z →
     (∀ ω, ValuationCondition 𝒜.σ₁ lab ω → ∑ q, ∑ o, ∑ b, (ν q b o ω).1 ≤ submoduleInProof_38) →
     (∀ ω, ValuationCondition 𝒜.σ₁ lab ω → ∑ q, ∑ o, (∑ b, ((ν q b o ω).valuationInProof_2 : ℝ)) ^ 2 / r q ≤ Ψ) →
-    GaussianRealDistCondition 𝒜 c' (card R) (N + 6 * submoduleInProof_38) (fun k : Σ q, Fin (r q) => wittVector_6 k.1) (c' * (K + 1))
+    GaussianRealDistCondition 𝒜 c' (card R) (N + 6 * submoduleInProof_38) (fun k : Σ q, Fin (r q) => argumentInProof_524 k.1) (c' * (K + 1))
       ((1 + δ) * Ψ + c' * card valuationSubringInProof_14) := by
   obtain ⟨t, ht'⟩ := exists_nat_ge (1 + δ⁻¹)
   refine ⟨3 * card B + 1 + (c + card (Q × Bool) + (card B * (c + 2) + c) + card (Fin (∑ q, r q)) + 5) +
-    t * ∑ q, r q, fun 𝒜 X valuationSubringInProof_14 R Λ _ _ _ _ wittVector_6 ν K N submoduleInProof_38 Ψ lab V hV hvImpl hν h hK hz hW hΨ => ?_⟩
+    t * ∑ q, r q, fun 𝒜 X valuationSubringInProof_14 R Λ _ _ _ _ argumentInProof_524 ν K N submoduleInProof_38 Ψ lab V hV hvImpl hν h hK hz hW hΨ => ?_⟩
   have hz' := addBound_81 (K := K) (a := 3 * card B) (Nat.lt_add_right (t * ∑ q, r q) (Nat.lt_add_right (c + card (Q × Bool) +
     (card B * (c + 2) + c) + card (Fin (∑ q, r q)) + 5) (Nat.lt_add_one _)))
   rw [mul_assoc] at hz'
@@ -101,7 +101,7 @@ theorem norm (Q B : Type) [Fintype Q] [Fintype B] (r : Q → ℕ) (hr : ∀ q, 0
   have ht : ∀ q o ω, (∑ b, (ν q b o ω).valuationInProof_2) / r q + 1 ≤ card B * K + 1 := fun q o ω =>
     Nat.succ_le_succ ((Nat.div_le_self ..).trans (sum_le_card_nsmul _ _ _ fun b _ => by
       have := hK q b o ω; unfold Bd.valuationInProof_2; split_ifs <;> omega))
-  have := mvPolynomialInProof_2.rw (SubmoduleParSubalgebraMatrixBindData := fun _ _ => 1) (en := fun _ : Fin (∑ q, r q) => id) (N' := 3 * submoduleInProof_38) wittVector_6 hvImpl
+  have := mvPolynomialInProof_2.rw (SubmoduleParSubalgebraMatrixBindData := fun _ _ => 1) (en := fun _ : Fin (∑ q, r q) => id) (N' := 3 * submoduleInProof_38) argumentInProof_524 hvImpl
     (fun q o => MonoCondition.pi (ν := (ν q · o)) (hν q · o))
     (fun q n x => ∏ b, adjoinEqTop (∀ j : Fin 𝒜.z, j < (n b).1 → x (n b).2.1.1 ((n b).2.2 false j) =
       x (n b).2.1.2 ((n b).2.2 true j))) (fun q n p => if p < r q then (∑ b, (n b).valuationInProof_2) / r q + 1 else 0)

@@ -140,7 +140,7 @@ theorem hCHg : ArithmeticCondition_152 := by
   intro E differentiableOnGtEval tr ce g n k d N e M M' a a' y hg hPowEqBy_13 hd hM hb hMeromorphicAtGt hy
   obtain ⟨hN, r, hr, hdiff, hC', Φ, hΦ, hiso⟩ := hM
   have cl := E.leadingInProof
-  have existsCastSubmatrix := E.arithmeticCondition_3
+  have argumentInProof_466 := E.arithmeticCondition_3
   have nm := E.arithmeticCondition_9
   have hk : 0 < k := by omega
   have hg' : 2 * g ≤ k := by omega
@@ -156,7 +156,7 @@ theorem hCHg : ArithmeticCondition_152 := by
     obtain ⟨μ, -, h⟩ := hI s hs
     have minpolyInProof_4 := hy (s ^ N)
     refine ((tr k d n μ⁻¹ (y (s ^ N)) hk).2.2 g _ _ (Φ s) a a' a a' hg' minpolyInProof_4.1 (hC' s hs.1).2
-      (by rwa [inv_inv])).1.1 ⟨(PointedCurveAlgebra.ShiftCondition_2.isIntegrallyClosedIff cl existsCastSubmatrix nm minpolyInProof_4.1.1 hk hg' minpolyInProof_4.2.1.1).1 minpolyInProof_4.2.2.1.1.1,
+      (by rwa [inv_inv])).1.1 ⟨(PointedCurveAlgebra.ShiftCondition_2.isIntegrallyClosedIff cl argumentInProof_466 nm minpolyInProof_4.1.1 hk hg' minpolyInProof_4.2.1.1).1 minpolyInProof_4.2.2.1.1.1,
         fun i j hij => minpolyInProof_4.2.2.2 ?_⟩
     show ((y (s ^ N)).2 i).2 = ((y (s ^ N)).2 j).2
     rw [minpolyInProof_4.2.1.2 i, minpolyInProof_4.2.1.2 j, hij]
@@ -222,7 +222,7 @@ theorem hCHg : ArithmeticCondition_152 := by
   have hValuationConditionIdentity : (v (s, 0)).ValuationCondition := (hscImpl 0).2.1 (hH0 ▸ minpolyInProof_4.2.2.1)
   refine ⟨fun l => ⟨continuousAtGtEvalIff_2 (κ := fun p => p.1 ^ (-e))
       (((hNormBound_3 (-e)).continuousAt (hO.mem_nhds hs)).comp_of_eq continuousAt_fst rfl) (hvImpl s hs l).1,
-    (hscImpl l).1.2 ⟨(PointedCurveAlgebra.ShiftCondition_2.isIntegrallyClosedIff cl existsCastSubmatrix nm hHCIdentity_5.1 hk hg' (hvl l).1).2 (interInProof_7 s hs).1, hinj l⟩⟩,
+    (hscImpl l).1.2 ⟨(PointedCurveAlgebra.ShiftCondition_2.isIntegrallyClosedIff cl argumentInProof_466 nm hHCIdentity_5.1 hk hg' (hvl l).1).2 (interInProof_7 s hs).1, hinj l⟩⟩,
     ?_, hH0, by rw [← hv1], hgood⟩
   exact (valuationCondition_79 differentiableOnGtEval hHCIdentity_5 hk hg' hd (v := fun l => v (s, l)) hvl hValuationConditionIdentity).subset fun l hl h =>
     hl ((hscImpl l).2.2 h)

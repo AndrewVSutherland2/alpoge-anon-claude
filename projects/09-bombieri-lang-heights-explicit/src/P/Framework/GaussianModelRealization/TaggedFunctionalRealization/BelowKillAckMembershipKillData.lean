@@ -129,11 +129,11 @@ private theorem rootIffPlainLe (hs : r.LocSubmoduleCondition_2) (j : J) {b b' : 
     exact mul_le_mul_of_nonneg_left (kill y hy) (Real.exp_pos _).le
   have trace : ∀ y : ℝ, ρ.K ⟨r₀, 0⟩ ⊓ (ρ.U ⟨c₀, c⟩ ⊔ ρ.U ⟨pc j y, c - y * b'⟩) ≤ ρ.K ⟨τ, 0⟩ := fun y => by
     simpa [PreorderSubMonotoneTagData.high, univ_fin2] using ρ.tagIsGLBLe below 0 ![⟨c₀, c⟩, ⟨pc j y, c - y * b'⟩]
-  have isOpenMemTarget : ρ.M.CondSuccCondition atTop (fun _ => ρ.aevalEqRange ⟨r₀, 0⟩ (pc j) c b')
+  have argumentInProof_479 : ρ.M.CondSuccCondition atTop (fun _ => ρ.aevalEqRange ⟨r₀, 0⟩ (pc j) c b')
       fun y : ℝ => ρ.U ⟨pc j y, c - y * b'⟩ ⊓ ρ.K ⟨τ, 0⟩ ⊔ ρ.K ⟨r₀, 0⟩ :=
     (MeasuredSubmoduleSystem.CondSuccCondition.lamInProof_2 ((eventually_ge_atTop 0).mono rootIff_2)).trans
       (((MeasuredSubmoduleSystem.CondSuccCondition.lamInProof_2 (.of_forall fun _ => le_rfl)).infIdemGt submoduleInProof_89).submoduleEqTop (.lamInProof_2 (.of_forall fun _ => le_rfl)))
-  exact ρ.M.eRealLeDeg (((MeasuredSubmoduleSystem.CondSuccCondition.lamInProof_2 (.of_forall fun _ => plain)).infIdemGt isOpenMemTarget).trans
+  exact ρ.M.eRealLeDeg (((MeasuredSubmoduleSystem.CondSuccCondition.lamInProof_2 (.of_forall fun _ => plain)).infIdemGt argumentInProof_479).trans
     (.lamInProof_2 (.of_forall fun y => TagIioAeEqIicTheory.infCommSupCommLe (trace y))))
 
 private theorem limTendstoGtGt (j : J) (hj : 0 < G j j) {c b : ℝ} {Y : ρ.Sub Unit}

@@ -93,14 +93,14 @@ theorem matrixEvalIdentity_5 (cn : AutomorphicForms.BasisAevalIdentityCondition)
       (analyticAtGt_33 b (e j).1.1 (e j).2.2 (y1Impl j) t)) i.1) (impOfNatLe (az i) (r.trans (rBound_3 8 _)))) (lieSub c p.lie j) (gam_2 c h j _) (addMembership c h mvPolynomialEqSum _ mvPolynomialEqSum)
   have n' := s'.2.1.1.trans (r.trans (r1.trans addBound))
   have hInlEqBy_3 := boundRange.trans (r1.trans addBound)
-  have totalDegreeIffEval := fun j => comapDistinct (S := subgroupInProof (π j)) (fun β i => c.totalDegreeIffEval (fun j => factorialMemSubring (subalgebraInProof_36 (e j).2.1 (r1.trans addBound)))
+  have argumentInProof_518 := fun j => comapDistinct (S := subgroupInProof (π j)) (fun β i => c.totalDegreeIffEval (fun j => factorialMemSubring (subalgebraInProof_36 (e j).2.1 (r1.trans addBound)))
     (fun j => factorialMemSubring (subalgebraInProof_36 (e j).2.2 (r1.trans addBound))) dvd_rfl i j) (l1 j).2.1.ne'
   have isHomogeneousIdentity : ∀ j, ∃ w r η, w ≤ F (F (F R)) ∧ GaloisActionOnPoints.BsImpl (D := E j) 3 w (r := r) η := fun j =>
     let ⟨w, r, η, _, u, v, _⟩ := hs _ _ (toNNRealInProof j) _ le_rfl 3 1 ⟨three_pos, dvd_rfl, ValInvImpTheory.coeffEqSupport b (by norm_num)⟩ one_pos (ValInvImpTheory.coeffEqSupport b (by norm_num))
     ⟨w, r, η, (le_self_add.trans u).trans r2, v.1⟩
   have o : ∀ {x}, x ≤ A 5 (F (F (F R))) → x ≤ casesZero F R := fun t => toFSubmoduleCompletion g t
   replace b : IsLarge (F (F (F R))) := le_trans b (r1.trans addBound)
-  generalize F (F (F R)) = Z at r2 differentiableOnIdentity al n' hInlEqBy_3 totalDegreeIffEval isHomogeneousIdentity o b
+  generalize F (F (F R)) = Z at r2 differentiableOnIdentity al n' hInlEqBy_3 argumentInProof_518 isHomogeneousIdentity o b
   have f1 := ValInvImpTheory.traceEqZero b (j := 0) (le_refl Z)
   have u : ∀ {x i j}, x ≤ A i Z → i ≤ j → x ≤ A j Z := fun t l => t.trans (monotoneIterateOfIdLeLtAckRightLe_2 l Z)
   refine ⟨(⨅ j, isPullbackSpec (subgroupInProof (π j)) (D.subMembership (3 * (Z.factorial * Z.factorial))) (Γ j)) ⊓ D.subMembership (3 * (Z.factorial * Z.factorial)),
@@ -111,8 +111,8 @@ theorem matrixEvalIdentity_5 (cn : AutomorphicForms.BasisAevalIdentityCondition)
       (ValInvImpTheory.evalGtIdentity b (ValInvImpTheory.evalGtIdentity b (ValInvImpTheory.evalGtIdentity b f1 (rBound_3 1 Z)) (u f1 (by omega))) (u f1 (by omega)))), fun Ξ t => sMemEval c h p.lie cn kroneckerMapEqTrace withLpEqStar lv.2.1 matrixInProof_58 differentiableOnIdentity n'
         (fun j => Nat.mul_le_mul_right _ (al j)) (fun β i => ?_) t fun j => ?_⟩
   · rw [Subgroup.inf_relIndex_right]
-    exact ⟨Subgroup.relIndex_iInf_ne_zero fun j => (totalDegreeIffEval j).1, (Subgroup.relIndex_iInf_le _).trans ((Finset.prod_le_pow_card _ _ _
-      fun j _ => (totalDegreeIffEval j).2.trans ((l1 j).2.2.trans r2)).trans_eq (by rw [Finset.card_fin]))⟩
+    exact ⟨Subgroup.relIndex_iInf_ne_zero fun j => (argumentInProof_518 j).1, (Subgroup.relIndex_iInf_le _).trans ((Finset.prod_le_pow_card _ _ _
+      fun j _ => (argumentInProof_518 j).2.trans ((l1 j).2.2.trans r2)).trans_eq (by rw [Finset.card_fin]))⟩
   · refine ⟨la (Subgroup.mem_inf.1 i).2, fun j => ?_⟩
     obtain ⟨-, δ, d, k⟩ := normIff_5.1 (Subgroup.mem_iInf.1 (Subgroup.mem_inf.1 i).1 j)
     exact ⟨δ, (l1 j).1 d, k, l2Impl j δ d⟩

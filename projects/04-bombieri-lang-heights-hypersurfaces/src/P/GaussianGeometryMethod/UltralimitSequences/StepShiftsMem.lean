@@ -116,12 +116,12 @@ theorem distLeMul_64 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
     (hi i).comp (ψ := fun x : Fin 3 → ℤ => (x 0, x 1, x 2)) measurable_id Measurable.of_discrete
   have hi' : R.ProdRealCondition V ![X, X₂, adjoinRootMaximalIdeal Q X X₂] := zeroGtCongr (hV.1 ()) l hi
   have cVImpl : R.LocMeasureCondition_2 ![V, X] _ := measureRealNonneg hV l hi' 0 h
-  have evalEqZero_3 : FamImpl R ![V + (1 : IntSeq) • X, V] :=
+  have argumentInProof_464 : FamImpl R ![V + (1 : IntSeq) • X, V] :=
     famInProof_17 (.famInProof_2 (finCasesInProof cVImpl)) d.exp d.ne (d.detLogBelow hV hi').1
-  rw [one_smul] at evalEqZero_3 h6Impl
+  rw [one_smul] at argumentInProof_464 h6Impl
   have clean : W.IsClean (.fin P) (Set.range (W.K ![V + X, V])) :=
     hg.2.1 _ _ cVImpl (Fin.forall_fin_two.2 ⟨(hl.1 0 r.zero_le).1, hz.zModIff⟩) hbig
-  have hcd : W.contDiffAtEqFderiv (.fin P) (W.ζ 1 V) (W.ζ r (V + X)) = 0 := clean _ (rangeMembership_6 W evalEqZero_3 r 0) _ (rangeMembership_6 W evalEqZero_3 1 1)
+  have hcd : W.contDiffAtEqFderiv (.fin P) (W.ζ 1 V) (W.ζ r (V + X)) = 0 := clean _ (rangeMembership_6 W argumentInProof_464 r 0) _ (rangeMembership_6 W argumentInProof_464 1 1)
   rw [hcd, mul_zero, add_zero, ← powIdentity_253 R.n hr, ← Real.sq_sqrt W.valueNonneg_79, ← mul_pow] at h6Impl
   exact (pow_le_pow_iff_left₀ dist_nonneg
     (mul_nonneg (mul_nonneg (valueNonneg_78 _ _) r.cast_nonneg) (Real.sqrt_nonneg _)) two_ne_zero).1 h6Impl
@@ -131,11 +131,11 @@ private theorem distLePow_44 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : F
     (h' : R.LocMeasureCondition_2 ![X', Y] ![x, y]) {r : ℕ} (hr : 0 < r) (hc : R.RealZMODCondition (fun i => P i ^ r) X X') :
     dist (W.ν (.fin P) (W.ζ r X ⊞ W.ζ r Y)) (W.ν (.fin P) (W.ζ r X' ⊞ W.ζ r Y)) ≤
       √(8 * inlEqOne R.n r + 4 * inlEqOne R.n r ^ 2) * r * √W.z2Impl := by
-  have evalEqZero_3 := FamImpl.famInProof_2 h
-  have p : matrixInProof (W.ζ r X) (W.ζ r Y) = 0 := matrixEqZero_50 W evalEqZero_3 zero_ne_one r r
+  have argumentInProof_464 := FamImpl.famInProof_2 h
+  have p : matrixInProof (W.ζ r X) (W.ζ r Y) = 0 := matrixEqZero_50 W argumentInProof_464 zero_ne_one r r
   have p' : matrixInProof (W.ζ r X') (W.ζ r Y) = 0 := matrixEqZero_50 W (.famInProof_2 h') zero_ne_one r r
   have hcd : W.contDiffAtEqFderiv (.fin P) (W.ζ r Y) (W.ζ r X) = 0 :=
-    hg.1 _ _ h (Fin.forall_fin_two.2 ⟨hx.zModIff, hy.zModIff⟩) _ (rangeMembership_6 W evalEqZero_3 r 0) _ (rangeMembership_6 W evalEqZero_3 r 1)
+    hg.1 _ _ h (Fin.forall_fin_two.2 ⟨hx.zModIff, hy.zModIff⟩) _ (rangeMembership_6 W argumentInProof_464 r 0) _ (rangeMembership_6 W argumentInProof_464 r 1)
   have h4 := distLePow_3 W (finInProof_4 hP) (p.trans p'.symm).le (W.distLeMul_64 hP hg hx (h.addGtLog 0) (h'.addGtLog 0) hr hc)
   rw [hcd, show idealEqLog (W.ζ r Y) = _ from W.mulIdentity_122 (h.addGtLog 1) r, NNReal.coe_natCast] at h4
   have h0 := valueNonneg_78 R.n r
@@ -167,16 +167,16 @@ theorem distLeMul_41 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
       (r : ℝ≥0) • W.K Z (fun p => top R.n 1 p.2) = W.K Z fun p => top R.n r p.2 := fun hZImpl => by
     rw [← W.combIdentityFamEq hZImpl]
     exact congrArg (W.K _) (funext fun p => by simp [top])
-  have evalEqZero_3 := FamImpl.famInProof_2 h
+  have argumentInProof_464 := FamImpl.famInProof_2 h
   have hFamIdentity_13 := FamImpl.famInProof_2 h₂
-  rw [scale evalEqZero_3, scale hFamIdentity_13]
+  rw [scale argumentInProof_464, scale hFamIdentity_13]
   have hcases : Fintype.card σ = 0 ∨ Fintype.card σ = 1 ∨ Fintype.card σ = 2 := by omega
   rcases hcases with hk | hk | hk
   · have := Fintype.card_eq_zero_iff.1 hk
     rw [Subsingleton.elim Z₂ Z, dist_self]
     exact mul_nonneg (mul_nonneg ((valueNonneg_78 _ _).trans (valueNonnegLeSqrtOfSqLeLe _ _)) r.cast_nonneg) (Real.sqrt_nonneg _)
   · let e : Unit ≃ σ := Fintype.equivOfCardEq (by simp [hk])
-    rw [← W.toEmbeddingAbsurdGt evalEqZero_3 e, ← W.toEmbeddingAbsurdGt hFamIdentity_13 e]
+    rw [← W.toEmbeddingAbsurdGt argumentInProof_464 e, ← W.toEmbeddingAbsurdGt hFamIdentity_13 e]
     refine (W.distLeMul_64 hP hg (hz (e ())).1 (h.addGtLog _) (h₂.addGtLog _) hr (hc _)).trans ?_
     gcongr
     exact valueNonnegLeSqrtOfSqLeLe _ _
@@ -185,7 +185,7 @@ theorem distLeMul_41 {𝔖} {P : ℕ → ℕ} (hP : ∀ᶠ i in (R.U : Filter �
       funext (Fin.forall_fin_two.2 ⟨rfl, rfl⟩)
     have c : R.LocMeasureCondition_2 (Z ∘ e) (z ∘ e) := h.comp e.toEmbedding
     have c₂ : R.LocMeasureCondition_2 (Z₂ ∘ e) (z ∘ e) := h₂.comp e.toEmbedding
-    rw [← W.toEmbeddingAbsurdGt evalEqZero_3 e, ← W.toEmbeddingAbsurdGt hFamIdentity_13 e]
+    rw [← W.toEmbeddingAbsurdGt argumentInProof_464 e, ← W.toEmbeddingAbsurdGt hFamIdentity_13 e]
     rw [pair, pair] at c c₂
     rw [pair, pair, topIdentity_23 W (.famInProof_2 c), topIdentity_23 W (.famInProof_2 c₂)]
     exact W.distLeMul_71 hP hg (hz _).1 (hz _).1 c c₂ hr (hc _) (hc _)

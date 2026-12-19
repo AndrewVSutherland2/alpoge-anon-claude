@@ -134,20 +134,20 @@ theorem matrixIdentityDec (h : WithTopCondition F G) (hc : PtsBijOnCondition) (m
     exact ⟨_, yMemSubmodule, rfl⟩
 
 theorem valuationBoundLie (h : WithTopCondition F G) (l1 : SiegelModularVarieties.ComplexStructureFacts) (on : SymplecticEmbeddingZilberPink.ForAllDataFrameCondition_2) (hc : PtsBijOnCondition) (c0 : Lie.SubringCharZeroCondition) (matrixEqAeval : MatrixCondition_9) (m0 : Lie.IsAlgClosedCharZeroCondition_3) (pj : MvPolynomialMulIdentityCondition F) (fullEqSingle : PtsCondition F)
-    (evalEqFderiv : SubringCharZeroCondition F) (mv : IsAlgClosedCharZeroCondition_3 F) (ext : PtsMatrixCondition F) (factorialBound : NumberFieldFinrankCondition_2 F) (natDegreeEqQ : PtsFullCondition F) : StarCondition_2 G := by
+    (argumentInProof_463 : SubringCharZeroCondition F) (mv : IsAlgClosedCharZeroCondition_3 F) (ext : PtsMatrixCondition F) (factorialBound : NumberFieldFinrankCondition_2 F) (natDegreeEqQ : PtsFullCondition F) : StarCondition_2 G := by
   have g := h.1
   refine ⟨fun D R d s notBallCountable => ?_, fun D R d s ⟨_, _, ⟨c⟩⟩ => ?_⟩ <;> obtain ⟨J, x, E', r, A, valuationBound_23, P, y, p, v⟩ := fullEqSingle D R d (lieInProof_87 s) <;>
-    have x' := connectedComponentIn_subset _ _ x <;> have rangeMeasure : D.X = hermitianDomain D.L J := connectedComponentIn_eq x <;>
+    have x' := connectedComponentIn_subset _ _ x <;> have argumentInProof_501 : D.X = hermitianDomain D.L J := connectedComponentIn_eq x <;>
     have d1 := liePosOfNeZero (submoduleMono (le1Impl g R) d) x' v
   swap
-  · obtain ⟨k, k1Impl, m, m1, c', c1, c2, c3Impl⟩ := evalEqFderiv ⟨_, _, J, x'⟩ E' r A P _ d1 valuationBound_23 p ((c0 _ _ _ x' _ _ _ P valuationBound_23).2 ⟨_, _, connectedComponentInNonemptyIffMem l1 on c x⟩)
-    obtain ⟨τ, a, b⟩ := on k _ m _ J c' x' _ (rangeMeasure.le (mem_connectedComponentIn D.mem))
+  · obtain ⟨k, k1Impl, m, m1, c', c1, c2, c3Impl⟩ := argumentInProof_463 ⟨_, _, J, x'⟩ E' r A P _ d1 valuationBound_23 p ((c0 _ _ _ x' _ _ _ P valuationBound_23).2 ⟨_, _, connectedComponentInNonemptyIffMem l1 on c x⟩)
+    obtain ⟨τ, a, b⟩ := on k _ m _ J c' x' _ (argumentInProof_501.le (mem_connectedComponentIn D.mem))
     have l := h.valuationBound_10 R 2
     exact ⟨k, k1Impl.trans l, m, m1.trans l, { c' with τ₀ := τ, mem := a.1, ofRealIdentity := (((l1 k).1 τ a.1).2.2.2.2 _).2 b.symm },
       fun i => subringInProof_5.mono l (c1 i), fun i => subringInProof_5.mono l (c2 i), c3Impl.mono l⟩
   have b := containsSpecialLinear_2 g d.1
   obtain ⟨J0Impl, sumLeMul⟩ := not_or.1 fun h => notBallCountable (let ⟨g, m, ⟨c⟩⟩ := (c0 _ _ _ x' _ _ _ P valuationBound_23).1 h
-    ⟨g, m, connectedComponentInNonemptyIffMem l1 on c (rangeMeasure.le (mem_connectedComponentIn D.mem))⟩)
+    ⟨g, m, connectedComponentInNonemptyIffMem l1 on c (argumentInProof_501.le (mem_connectedComponentIn D.mem))⟩)
   obtain ⟨σ, z⟩ := valueNeZero_34 P x' J0Impl
   have t := sym matrixEqAeval P y z sumLeMul
   obtain ⟨q, ql, E, p1, p2, cm, submoduleZMod, sp, e⟩ := factorialBound (F R) {E'} _ (b 1) le_rfl (by simpa using ⟨valuationBound_23, p.1⟩)
@@ -171,7 +171,7 @@ theorem valuationBoundLie (h : WithTopCondition F G) (l1 : SiegelModularVarietie
         (((LinearMap.finrank_range_le _).trans_eq (finrank_fin_fun ℚ)).trans d1.2.1.1))⟩,
     ⟨y', t', m, ϱ, ψ, a', z', e', dt.mono (h.valuationBound_10 R 5)⟩, ⟨⟨1, one_pos, le_rfl, fun i j => by simp⟩,
       (LinearMap.finrank_range_of_inj i).trans (finrank_fin_fun ℚ), l.lie,
-      fun y h => (congrArg (· ∈ D'.X) (add_zero _)).mp (l.mem y (rangeMeasure.le h)), by simp, f.2.trans (Submodule.span_mono ?_)⟩, subringInProof_5.mono (h.valuationBound_10 R 4) s2⟩
+      fun y h => (congrArg (· ∈ D'.X) (add_zero _)).mp (l.mem y (argumentInProof_501.le h)), by simp, f.2.trans (Submodule.span_mono ?_)⟩, subringInProof_5.mono (h.valuationBound_10 R 4) s2⟩
   rintro _ ⟨ω, c, _, ⟨v, rfl⟩, rfl⟩
   exact ⟨ω, v, c, rfl⟩
 end PureShimuraBounds.ComplexityBounds

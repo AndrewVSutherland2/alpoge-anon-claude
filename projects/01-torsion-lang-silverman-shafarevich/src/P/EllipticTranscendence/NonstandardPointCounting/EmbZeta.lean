@@ -454,8 +454,8 @@ def MvPowerSeriesCondition : Prop :=
     ModelSequenceOfBlowupsCondition_6 → ModelSequenceOfBlowupsCondition_5 → subgroupInProof_6 → SubgroupModelCondition_3 → SubgroupModelCondition_2 → ModelSequenceOfBlowupsCondition_4 → ModelSequenceOfBlowupsCondition_3 → ModelSequenceOfBlowupsCondition_7 → SubgroupModelCondition_4 → ModelSequenceOfBlowupsCondition → UnlikelyIntersections.SubgroupMvPolynomialCondition_8
 
 theorem decayLogSubgroup_2 : UnlikelyIntersections.GL.MvPowerSeriesCondition := by
-  intro mapDomainEqDegree decayLog pf pc st decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 li logLeMul
-  exact st (logLeMul (li mapDomainEqDegree decayLog pf pc decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10))
+  intro argumentInProof_483 decayLog pf pc st decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10 li logLeMul
+  exact st (logLeMul (li argumentInProof_483 decayLog pf pc decayLogSubgroup_3 decayLogSubgroup_5 decayLogSubgroup_4 decayLogSubgroup_6 n1 toNNRealSubmodule continuousLinearMapInProof zetaInProof_11 zetaInProof_9 subgroupInProof_2 zetaInProof_7 zetaInProof_12 zetaInProof_6 zetaInProof_8 zetaInProof_10))
 
 end
 

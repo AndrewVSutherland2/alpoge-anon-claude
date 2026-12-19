@@ -49,7 +49,7 @@ lemma ackBound {F : ℕ → ℕ} (g : submoduleCompletion F) {R X n s ρ m k e e
     (up (by omega) (hj.trans (isAdicCompleteIdeal_2 (powBoundInProof_3 b4Impl)))) (up (by omega) (a1.trans (monotoneInProof_9 1 le_self_add)))
     (le_add_self.trans (a7.trans (g.mono.iterate 4 le_self_add))))).trans (matrixEqTrace g (by omega) _)
 
-theorem xGtFromCols (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (cn : BasisAevalIdentityCondition) (detIdentity_11 : ballInProof_2) (mvPolynomialEqT : CardAlgOfSizeCondition) (bijAnalyticAtPiIff : BaseConditionAnalyticAtCondition) (subMembership : SubringSubCondition) : AnaConditionCondition := by
+theorem xGtFromCols (minpolyIdentity : MonodromyFramework.CharZeroCardCondition) (cn : BasisAevalIdentityCondition) (detIdentity_11 : ballInProof_2) (mvPolynomialEqT : CardAlgOfSizeCondition) (bijAnalyticAtPiIff : BaseConditionAnalyticAtCondition) (argumentInProof_508 : SubringSubCondition) : AnaConditionCondition := by
   intro pow wn analyticAtEqDet tb jt D C c F R grImpl polyInProof_5 p₁ hp₁ c₁ s X I n₁ injectiveNeSubmatrix polyInProof_17
   obtain ⟨-, sz, k, hLe_87, isHomogeneousIdentity⟩ := polyInProof_5.sz
   have ex : ∀ {p}, p ∈ D.X → C.θ 3 p c₁ ≠ 0 → MvPolynomialMemEvalIsPrimeData (totalDegreeEqAeval (C.θ 3) c₁ p) I → ∀ {M a} {𝒜 : Fin (a + 1) → FlipCondition D.n ℚ}, MatrixZModCondition M 𝒜 → 𝒜 0 = 1 →
@@ -58,18 +58,18 @@ theorem xGtFromCols (minpolyIdentity : MonodromyFramework.CharZeroCardCondition)
     obtain ⟨c₀, p0⟩ := Function.ne_iff.1 ((baseInProof_5 L C).model.ne p hp)
     have b : MvPolynomialMemEvalIsPrimeData (subringMembership C M 𝒜 c₀ p) fun b => .inr (0, c₁, I b) := by
       rw [MvPolynomialMemEvalIsPrimeData, show (subringMembership C M 𝒜 c₀ p ∘ fun b => .inr (0, c₁, I b)) = _ from congrArg (· ∘ I) (subringMembershipIdentity_2 A0Impl c₁ p)]
-      exact ⟨bas.1, fun j => ((subMembership D C M _ 𝒜 c₀ L p hp p0).2 c₁ j p1).adjoin_of_forall_isAlgebraic
+      exact ⟨bas.1, fun j => ((argumentInProof_508 D C M _ 𝒜 c₀ L p hp p0).2 c₁ j p1).adjoin_of_forall_isAlgebraic
         (by rintro _ ⟨⟨j, rfl⟩, -⟩; exact bas.2 j)⟩
     obtain ⟨f, pairIdentity, hf⟩ := PureShimura.Z.A.freeAlgebraLePow s _ _ _ b
     obtain ⟨β, h, v, -⟩ := hf _ mem_zeroLocus_vanishingIdeal_self pairIdentity
-    obtain ⟨e, z, l, r⟩ := uniformBounds_33 (c := c) mvPolynomialEqT subMembership L A0Impl hp p0 h (v.self_of_nhds mem_zeroLocus_vanishingIdeal_self).symm
+    obtain ⟨e, z, l, r⟩ := uniformBounds_33 (c := c) mvPolynomialEqT argumentInProof_508 L A0Impl hp p0 h (v.self_of_nhds mem_zeroLocus_vanishingIdeal_self).symm
     rw [e] at h l
     exact ⟨c₀, p0, β, z, h.1, l, r⟩
   obtain ⟨_, _, _, l1, -⟩ := polyInProof_5.fin 1 one_pos
   obtain ⟨-, -, -, z, -, -, colIdentity⟩ := ex hp₁ n₁ polyInProof_17 l1.lv.1 l1.lv.2
   obtain ⟨v1, v2, -⟩ := c.bij.2 p₁ hp₁
   have idealEqTop : z (totalDegreeEqAeval (C.θ 3) c₁ p₁ ∘ I) ∈ c.Ω := colIdentity.2.1 ▸ v1
-  obtain ⟨U, inlEqMvPolynomial, hDenThreePos, totalDegreeIffEval⟩ := bijAnalyticAtPiIff D 3 _ _ _ three_pos dvd_rfl (b3Impl C) c s _ I z c₁ p₁ hp₁ polyInProof_17 colIdentity.1 colIdentity.2.1 n₁ colIdentity.2.2
+  obtain ⟨U, inlEqMvPolynomial, hDenThreePos, argumentInProof_518⟩ := bijAnalyticAtPiIff D 3 _ _ _ three_pos dvd_rfl (b3Impl C) c s _ I z c₁ p₁ hp₁ polyInProof_17 colIdentity.1 colIdentity.2.1 n₁ colIdentity.2.2
   obtain ⟨ρ, hρ, g, ind, tb⟩ := tb D c U p₁ inlEqMvPolynomial
   have good : ∀ᶠ w in 𝓝 (totalDegreeEqAeval (C.θ 3) c₁ p₁ ∘ I), AnalyticAt ℂ z w ∧ z w ∈ c.Ω ∧ (∀ᶠ w' in 𝓝 w, c.pt (z w') ∈ D.submoduleSubmodule U p₁) ∧
       mvPowerSeries_2 (totalDegreeEqAeval (C.θ 3) c₁ p₁) I (fun w => totalDegreeEqAeval (C.θ 3) c₁ (c.pt (z w))) w ∧ C.θ 3 (c.pt (z w)) c₁ ≠ 0 ∧ ‖c.pt (z w)‖ ≤ X + 1 :=
@@ -78,7 +78,7 @@ theorem xGtFromCols (minpolyIdentity : MonodromyFramework.CharZeroCardCondition)
         (((c.analyticAtGtPolynomial.1 _ idealEqTop).continuousAt.comp colIdentity.1.continuousAt).norm.eventually_le_const (by
           simpa only [Function.comp_apply, colIdentity.2.1, v2] using injectiveNeSubmatrix.trans_lt (lt_add_one _)))))))
   obtain ⟨q₀, ⟨ρ', σ, P, argumentInProof_399⟩, algebraMapIffMul⟩ := ((wn s c.N ρ (fun a w => D.castGt (g a) (c.pt (z w))) z _
-    (fun a => analyticAtGt_24 minpolyIdentity (AutomorphicForms.P.castGtMembership cn _) colIdentity.1 idealEqTop) colIdentity.1 (injectiveFderiv minpolyIdentity (b3Impl C) hp₁ n₁ colIdentity) fun b h => ind b (totalDegreeIffEval ρ g b h)).and_eventually
+    (fun a => analyticAtGt_24 minpolyIdentity (AutomorphicForms.P.castGtMembership cn _) colIdentity.1 idealEqTop) colIdentity.1 (injectiveFderiv minpolyIdentity (b3Impl C) hp₁ n₁ colIdentity) fun b h => ind b (argumentInProof_518 ρ g b h)).and_eventually
       good.eventually_nhds).exists
   obtain ⟨w, ⟨⟨matrixInProof_62, idealEqTop, hDenThreePos, sc, p1, logLeSubmodule⟩, argumentInProof_399⟩, submoduleInProof_59⟩ := den polyInProof_17.1 (algebraMapIffMul.and ((analyticAtPderivDivisibility analyticAt_const
     (analyticAtInProof_20 (g := g) (P := P) (σ := σ) minpolyIdentity cn algebraMapIffMul.self_of_nhds.1 algebraMapIffMul.self_of_nhds.2.1)).continuousAt.eventually_ne argumentInProof_399))
@@ -107,7 +107,7 @@ theorem xGtFromCols (minpolyIdentity : MonodromyFramework.CharZeroCardCondition)
     hLe_87 he ((card_finset_fin_le T).trans (le_add_self.trans sz)) hρ hm h1 hq
   obtain ⟨u, J⟩ := measurableGtMvPolynomial cn detIdentity_11 isHomogeneousIdentity injectiveIdentity hu (1 + 2 * T.card) (|C₁| ^ (k * (1 + 2 * T.card) + e) * |C'|) (by positivity)
   generalize |C₁| ^ (k * (1 + 2 * T.card) + e) * |C'| = C₀, 2 * (k * (1 + 2 * T.card) + e) = n at K J n2Impl
-  obtain ⟨M, a, 𝒜, addSubgroupInProof, evalEqFderiv⟩ := polyInProof_5.fin q q0
+  obtain ⟨M, a, 𝒜, addSubgroupInProof, argumentInProof_463⟩ := polyInProof_5.fin q q0
   obtain ⟨L, A0Impl⟩ := addSubgroupInProof.lv
   obtain ⟨c₀, p0, β, z', h, l, b⟩ := ex hp p1 bas L A0Impl
   have f1 := selfOfNhdsMonoEq (θ := C.θ 3) (g := g) (P := P) (σ := σ) (T := T) (c₁ := c₁) n
@@ -126,7 +126,7 @@ theorem xGtFromCols (minpolyIdentity : MonodromyFramework.CharZeroCardCondition)
   obtain ⟨δ, j, hj, nz⟩ := matrixInProof_12 pow (a := fun γ : D.subMembership M => matrixGtCoeff c (D.submoduleSubmodule U p) (hcoordEachInl (C.θ 3) g P σ T c₁ n) (arithmeticActionBij c γ z) (totalDegreeEqAeval (C.θ 3) c₁ p ∘ I))
     (μ := fun δ γ => (D.castGt (AutomorphicForms.adjoinEqA D δ⁻¹.1) (arithmeticAction γ.1 p))⁻¹ ^ (2 * e)) (B := x ^ e' * (C₀ * polynomialMvPolynomial_6 (C.θ 3) (C.𝒯 3) k (1 + 2 * T.card) p))
     (S := 2 * R * ((X + 2) * (R * (X + 2) ^ R)) ^ R) g0Impl (fun γ => by
-      have := toLinearMapToAddMonoidHom K J.1 L A0Impl evalEqFderiv l (A := hasFDerivAtIdentity s) analyticAt_const x1 (fun j _ => finValuation.self_of_nhds j) c₁ γ.2
+      have := toLinearMapToAddMonoidHom K J.1 L A0Impl argumentInProof_463 l (A := hasFDerivAtIdentity s) analyticAt_const x1 (fun j _ => finValuation.self_of_nhds j) c₁ γ.2
       rw [← l.self_of_nhds.2.2.2, show subringMembership C M 𝒜 c₀ _ _ = _ from congrFun (subringMembershipIdentity_2 A0Impl c₁ _) c₁, primrecGtEncode z' b, totalDegreeEqAeval, div_self p1,
         show of (hasFDerivAtIdentity s _) = 1 from Matrix.ext fun a b => by simp [hasFDerivAtIdentity, one_apply, Pi.single_apply, eq_comm], det_one, one_pow,
         one_mul, mul_one, arithmeticActionIdentity_66 cn (b3Impl C) isHomogeneousIdentity (subMembershipLePow (aevalIdentity_8 L) γ.2) hp, ← mul_assoc] at this
@@ -152,7 +152,7 @@ theorem xGtFromCols (minpolyIdentity : MonodromyFramework.CharZeroCardCondition)
   obtain ⟨J', b1Impl⟩ := arithmeticActionLeSum J ⟨_, subMembershipLePow (aevalIdentity_8 L) δ⁻¹.2⟩ (pow_nonneg (tsum_nonneg J.2.2.1) j)
   refine ⟨p, hp, p1, re, M, a, 𝒜, c₀, addSubgroupInProof.mono n1, p0, inrGt_2 (existsSingleGtPow K (ν := fun y => (D.castGt (AutomorphicForms.adjoinEqA D δ⁻¹.1) y)⁻¹ ^ (2 * e))
     (Ψ₁ := fun y => C₀ * polynomialMvPolynomial_6 (C.θ 3) (C.𝒯 3) k (1 + 2 * T.card) (arithmeticAction δ⁻¹.1 y) * cardEqT D (arithmeticAction δ⁻¹.1 y) ^ e) (fun y o =>
-    ⟨?_, J.1 _, b1Impl y o⟩) j) J' L A0Impl evalEqFderiv p1 (n2Impl _ hj) mvPolynomialEqT subMembership hp p0 (fun z z' w e => by rw [f1 z z' w e, e.self_of_nhds])
+    ⟨?_, J.1 _, b1Impl y o⟩) j) J' L A0Impl argumentInProof_463 p1 (n2Impl _ hj) mvPolynomialEqT argumentInProof_508 hp p0 (fun z z' w e => by rw [f1 z z' w e, e.self_of_nhds])
     (fun z w a o => ((analyticAtInProof_28 minpolyIdentity cn (b3Impl C) n z w a o).mul (((analyticAtGt_24 minpolyIdentity (AutomorphicForms.P.castGtMembership cn _) a o).inv
       (AutomorphicForms.P.valuationSubringValuation cn (idealMvPolynomial_2.subgroupEquiv_2 δ⁻¹.2) (bijSubMembershipMem o)).1).pow _)).pow _) fun z' b' => (tsum_congr fun γ : D.subMembership M => ?_).trans_ne nz⟩
   · rw [mul_assoc, mu _ δ⁻¹.2 y o, arithmeticActionIdentity_66 cn (b3Impl C) isHomogeneousIdentity (subMembershipLePow (aevalIdentity_8 L) δ⁻¹.2) o]

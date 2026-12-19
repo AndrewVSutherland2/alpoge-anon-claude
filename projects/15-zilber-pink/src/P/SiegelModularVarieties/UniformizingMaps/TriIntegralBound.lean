@@ -83,7 +83,7 @@ theorem triIntegralBound : SubmoduleMvPolynomialCondition_6 := by
   have hbkImpl : ∀ x ∈ N, ∀ x' ∈ N, analyticAtIdentity 0 0 (0 : subringInProof_9 g r ℂ) (bkImpl x x') ∈ H := fun x hx x' hx' => by
     have h1 := hH _ ((hMatrixBound_9 x).1 hx).1 _ ((hMatrixBound_9 x').1 hx').1
     rwa [mulIdentity_430 m1 z0 z0, sub_self, Matrix.zero_mul, Matrix.zero_mul, sub_self] at h1
-  have existsNumberFieldFinrank : ∀ h ∈ H, ∃ (n ζ : matrixSymplecticGroup g ℂ) (x y : subringInProof_9 g r ℂ) (S : subalgebraInProof_3 r ℂ),
+  have argumentInProof_468 : ∀ h ∈ H, ∃ (n ζ : matrixSymplecticGroup g ℂ) (x y : subringInProof_9 g r ℂ) (S : subalgebraInProof_3 r ℂ),
       h = analyticAtIdentity 0 (n + ζ) (x + y) S ∧ n ∈ OptimalSubvarieties.integralBound 𝔫 ∧ SubringIsHomogeneousOneData ζ ∧
       ζ * matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) = matrixInProof_12 (ofRealIdentity (rankLeMinpoly T)) * ζ ∧ (∀ b ∈ OptimalSubvarieties.integralBound 𝔫, ζ * b = b * ζ) ∧
       (∀ z : matrixSymplecticGroup g ℂ, (∀ b ∈ OptimalSubvarieties.integralBound 𝔫, z * b = b * z) → ζ * z = z * ζ) ∧
@@ -115,8 +115,8 @@ theorem triIntegralBound : SubmoduleMvPolynomialCondition_6 := by
   intro A hA
   obtain ⟨h, hh, e⟩ := (hU _).1 (hM A hA U 1 0 0 0 z0 isSymm_zero (fun k hk z hz => by
     obtain ⟨h, hh, rfl⟩ := (hU z).1 hz
-    obtain ⟨n, ζ, x, y, S, rfl, a1, a2, -, a4Impl, -, ackBound_3, a7, ackBound_5, valuationBoundContainsSpecialLe, -⟩ := existsNumberFieldFinrank h hh
-    obtain ⟨n', ζ', x', y', S', rfl, b1Impl, b2Impl, -, -, pointSubmoduleLePow, phiInProof, phiInProof_2, aclInProof, reindexFromBlocks, hMulEqMulLeMul_2⟩ := existsNumberFieldFinrank k hk
+    obtain ⟨n, ζ, x, y, S, rfl, a1, a2, -, a4Impl, -, ackBound_3, a7, ackBound_5, valuationBoundContainsSpecialLe, -⟩ := argumentInProof_468 h hh
+    obtain ⟨n', ζ', x', y', S', rfl, b1Impl, b2Impl, -, -, pointSubmoduleLePow, phiInProof, phiInProof_2, aclInProof, reindexFromBlocks, hMulEqMulLeMul_2⟩ := argumentInProof_468 k hk
     have s1 : SubringIsHomogeneousOneData (n' + ζ') := (submoduleInProof_150 g ℂ).add_mem (hTriIdentity_2 _ b1Impl) b2Impl
     rw [hw _ _ _ ((submoduleInProof_150 g ℂ).add_mem (hTriIdentity_2 _ a1) a2), mulIdentity_430 m1 s1 z0]
     have h1 := hH _ reindexFromBlocks _ valuationBoundContainsSpecialLe
@@ -133,7 +133,7 @@ theorem triIntegralBound : SubmoduleMvPolynomialCondition_6 := by
         subringSubalgebraIdentity, subringSubalgebraIdentity, negSubSubringEq y' x, ((hMatrixBound_9 x).1 a7).2 y' aclInProof, ((hMatrixBound_9 x').1 phiInProof_2).2 y ackBound_5, neg_zero, add_zero,
         zero_add]) fun x hx => (hU _).2 ⟨x, hx, rfl⟩)
   obtain ⟨a, ha, v, hvImpl, S, hS, rfl⟩ := (iffSrc m1 triImpl A).1 hA
-  obtain ⟨n, ζ, x, y, S', rfl, a1, a2, a3, -, -, ackBound_3, a7, -, valuationBoundContainsSpecialLe, hMulLeMulOfNonnegLeftIdentity_4⟩ := existsNumberFieldFinrank h hh
+  obtain ⟨n, ζ, x, y, S', rfl, a1, a2, a3, -, -, ackBound_3, a7, -, valuationBoundContainsSpecialLe, hMulLeMulOfNonnegLeftIdentity_4⟩ := argumentInProof_468 h hh
   rw [toCIdentity_15, hw _ _ _ (toCInProof_3 (triImpl.1 a ha)), hw _ _ _ ((submoduleInProof_150 g ℂ).add_mem (hTriIdentity_2 _ a1) a2)] at e
   obtain ⟨-, e1, e2⟩ := bIdentity_2 m1 e
   have e3Impl := smul_right_injective _ (two_ne_zero (α := ℂ)) e2

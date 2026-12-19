@@ -62,7 +62,7 @@ theorem hordBoundValuationCondition : ArithmeticCondition_95 := by
   have hmpos : 0 < G^[j] (G^[6] g) :=
     lt_of_lt_of_le (Nat.zero_lt_of_lt (hG.lt_apply g)) ((hG.up h1 (by norm_num)).trans (hG.le_iterate j _))
   have hgleImpl : g ≤ G^[j] (G^[6] g) := (hG.le_iterate 6 g).trans (hG.le_iterate j _)
-  let valuationSubringValuation : Fin (G' g) → E.K := fun i => (z ⟨i % G^[j] (G^[6] g), Nat.mod_lt _ hmpos⟩ : E.K)
+  let argumentInProof_521 : Fin (G' g) → E.K := fun i => (z ⟨i % G^[j] (G^[6] g), Nat.mod_lt _ hmpos⟩ : E.K)
   have hmem : ∀ k, z k ∈ O := fun k => by
     have : z k ∈ Subalgebra.toSubmodule O := hz ▸ Submodule.subset_span ⟨k, rfl⟩
     exact this
@@ -75,7 +75,7 @@ theorem hordBoundValuationCondition : ArithmeticCondition_95 := by
       (fun l => algOfSize_4 (hgleImpl.trans (hG.lt_apply _).le) (hw.2.2 l)) hq
     rw [liftInProof_38] at hr
     exact algOfSize_4 hfinalImpl hr
-  refine ⟨valuationSubringValuation, ⟨hw.1.trans (hgleImpl.trans hPowEqBy_754), (Fintype.card_fin _).le, fun i => heightLeFinrank _⟩, fun i => ⟨(z _).2, ?_⟩, ?_⟩
+  refine ⟨argumentInProof_521, ⟨hw.1.trans (hgleImpl.trans hPowEqBy_754), (Fintype.card_fin _).le, fun i => heightLeFinrank _⟩, fun i => ⟨(z _).2, ?_⟩, ?_⟩
   · exact M.isIntegralInProof_80 (M.isIntegralOfDigitsFin_2 (IsIntegral.of_mem_of_fg O hfg _ (hmem _)))
   · intro x hxw hx
     let xl : gen w := ⟨x, hxw⟩
@@ -87,8 +87,8 @@ theorem hordBoundValuationCondition : ArithmeticCondition_95 := by
     rw [← hc]
     refine Submodule.sum_mem _ fun k _ => ?_
     have hk : (k : ℕ) < G' g := lt_of_lt_of_le k.2 hPowEqBy_754
-    have hzf : valuationSubringValuation ⟨k, hk⟩ = (z k : E.K) := by simp only [valuationSubringValuation, Nat.mod_eq_of_lt k.2]
-    have hsmulImpl : c k • (z k : E.K) = (Subalgebra.inclusion M.ofDigitsFinBound (c k)) • valuationSubringValuation ⟨k, hk⟩ := by
+    have hzf : argumentInProof_521 ⟨k, hk⟩ = (z k : E.K) := by simp only [argumentInProof_521, Nat.mod_eq_of_lt k.2]
+    have hsmulImpl : c k • (z k : E.K) = (Subalgebra.inclusion M.ofDigitsFinBound (c k)) • argumentInProof_521 ⟨k, hk⟩ := by
       rw [hzf]; rfl
     rw [hsmulImpl]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩)

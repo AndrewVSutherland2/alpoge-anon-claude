@@ -9,7 +9,7 @@ theorem closedElim (n1 : SiegelModularVarieties.F.submoduleMatrix) : MvPolynomia
   obtain ⟨i1Impl, -, -, i4Impl, -⟩ := n1 A X 𝓕 hN
   have cS : Closed X 𝓕 S := (hS0.1 S hS).1
   have hElimIdentity_18 : D ⊆ X := fun x hx => cS.elim fun T u => (u.2.subset (hD hx)).1
-  have totalDegreeIffEval : ∀ Z, Closed X 𝓕 Z → Closed D 𝓕 (Z ∩ D) := fun Z ⟨T, t, e⟩ =>
+  have argumentInProof_518 : ∀ Z, Closed X 𝓕 Z → Closed D 𝓕 (Z ∩ D) := fun Z ⟨T, t, e⟩ =>
     ⟨T, t, Set.ext fun x => ⟨fun u => ⟨u.2, (e.subset u.1).2⟩, fun u => ⟨e.superset ⟨hElimIdentity_18 u.1, u.2⟩, u.1⟩⟩⟩
   have up : ∀ Y, Closed D 𝓕 Y → ∃ Z, Closed X 𝓕 Z ∧ Z ⊆ S ∧ Z ∩ D = Y := fun Y ⟨T, t, e⟩ =>
     ⟨{p ∈ X | ∀ f ∈ T, f p = 0} ∩ S, i1Impl _ _ ⟨T, t, rfl⟩ cS, inter_subset_right, Set.ext fun x =>
@@ -19,7 +19,7 @@ theorem closedElim (n1 : SiegelModularVarieties.F.submoduleMatrix) : MvPolynomia
   have lt : ∀ {Z Z'}, Closed X 𝓕 Z → Closed X 𝓕 Z' → Z ⊆ S → Z' ⊆ S → (Z ∩ D ⊂ Z' ∩ D ↔ Z ⊂ Z') := fun a b c d =>
     and_congr (le a b c) (not_congr (le b a d))
   have s1 : ∀ W, Subvariety X 𝓕 W → W ⊆ S → Subvariety D 𝓕 (W ∩ D) := fun W w c =>
-    ⟨totalDegreeIffEval W w.1, by_contra fun u => w.2.1.elim fun x hx => h W ∅ w.1 hN.empty c (not_nonempty_iff_eq_empty.1 u).subset hx,
+    ⟨argumentInProof_518 W w.1, by_contra fun u => w.2.1.elim fun x hx => h W ∅ w.1 hN.empty c (not_nonempty_iff_eq_empty.1 u).subset hx,
       fun Y Z y z u => by
         obtain ⟨Y, y1Impl, -, rfl⟩ := up Y y
         obtain ⟨Z, z1Impl, -, rfl⟩ := up Z z
@@ -28,7 +28,7 @@ theorem closedElim (n1 : SiegelModularVarieties.F.submoduleMatrix) : MvPolynomia
             (inter_subset_inter_left _) (inter_subset_inter_left _)⟩
   have s2 : ∀ Y, Subvariety D 𝓕 Y → ∃ W, Subvariety X 𝓕 W ∧ W ⊆ S ∧ W ∩ D = Y := fun Y y => by
     obtain ⟨W, w, c, rfl⟩ := up Y y.1
-    exact ⟨W, ⟨w, y.2.1.mono inter_subset_left, fun Y Z a b u => (y.2.2 _ _ (totalDegreeIffEval Y a) (totalDegreeIffEval Z b) fun x hx =>
+    exact ⟨W, ⟨w, y.2.1.mono inter_subset_left, fun Y Z a b u => (y.2.2 _ _ (argumentInProof_518 Y a) (argumentInProof_518 Z b) fun x hx =>
       (u hx.1).imp (fun v => ⟨v, hx.2⟩) fun v => ⟨v, hx.2⟩).imp (le w a c).1 (le w b c).1⟩, c, rfl⟩
   have ch : ∀ Z, Closed X 𝓕 Z → Z ⊆ S → chains D 𝓕 (Z ∩ D) = chains X 𝓕 Z := fun Z z c => Set.ext fun n =>
     ⟨fun ⟨k, k1Impl, k2Impl⟩ => by
@@ -52,12 +52,12 @@ theorem closedElim (n1 : SiegelModularVarieties.F.submoduleMatrix) : MvPolynomia
     unfold defect
     rw [a.csInf_eq, b.csInf_eq, argumentInProof_167 W w.1 c]
   have continuousGtFderiv : chains D 𝓕 D = chains X 𝓕 S := (congrArg _ (inter_eq_right.2 hD).symm).trans (ch S cS subset_rfl)
-  refine ⟨⟨empty_inter D ▸ totalDegreeIffEval ∅ hN.empty, fun Y Z y z => ?_, fun 𝒞 ⟨Y, hY⟩ c => ?_, ?_⟩, s1, continuousGtFderiv, ⟨?_, fun Y y => ?_⟩,
+  refine ⟨⟨empty_inter D ▸ argumentInProof_518 ∅ hN.empty, fun Y Z y z => ?_, fun 𝒞 ⟨Y, hY⟩ c => ?_, ?_⟩, s1, continuousGtFderiv, ⟨?_, fun Y y => ?_⟩,
     fun o V v => ?_⟩
   · obtain ⟨Y, y1Impl, -, rfl⟩ := up Y y
     obtain ⟨Z, z1Impl, -, rfl⟩ := up Z z
     rw [← union_inter_distrib_right]
-    exact totalDegreeIffEval _ (hN.union _ _ y1Impl z1Impl)
+    exact argumentInProof_518 _ (hN.union _ _ y1Impl z1Impl)
   · obtain ⟨Z, ⟨z1Impl, z2Impl, powMemAddSubmonoid⟩, m⟩ := hN.wf {Z | Closed X 𝓕 Z ∧ Z ⊆ S ∧ Z ∩ D ∈ 𝒞}
       ((up Y (c Y hY)).elim fun Z u => ⟨Z, u.1, u.2.1, by rw [u.2.2]; exact hY⟩) fun _ u => u.1
     refine ⟨Z ∩ D, powMemAddSubmonoid, fun Y' y u => ?_⟩

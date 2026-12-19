@@ -17,7 +17,7 @@ noncomputable section
 namespace Arithmetic.ScaleRegime
 open ArithmeticProofFramework ArithmeticProofFramework.ResidueGeometry ArithmeticProofFramework.PrimePowerModules RadialMetricAction
 
-section CoeffCondition
+section Auxiliary
 variable [K : subringInProof] {A : ArithmeticGaussianGeometry} {d : ArakelovDegree A} {C : ℝ} {n C₀ : ℕ}
 
 theorem monotoneLift {a a' c c' : ℕ} (ha : a' ≤ a) (hc : c ≤ c') : ∀ᶠ s : Sc in subIff_2,
@@ -40,7 +40,7 @@ theorem SubIffFamCondition_4.mono {C₁ : ℝ} {j a c c' : ℕ} (h : SubIffFamCo
 
 variable [Bd (n : ℝ)] [Bd (C₀ : ℝ)] [Bd C]
 
-end CoeffCondition
+end Auxiliary
 
 open Classical in
 def resLog {A : ArithmeticGaussianGeometry} (d : ArakelovDegree A)

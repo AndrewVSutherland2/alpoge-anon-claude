@@ -11,14 +11,14 @@ open ArithmeticProofFramework.ZerosVariant
 
 namespace ZeroFreeHalfPlane.SqrtLeLeftSqrtNonnegTheory
 
-theorem subgroupZModLeBasisDerivation {N hZDistinct T T' β ε z Λ M DA basisDerivation_2 subgroupZMod SubmoduleMapMatrixCondition SSImpl submoduleInProof_120 argumentInProof_165 XAImpl XB B₁ W b₁ b₂ evalTaylor_3 mapDomainEqDegree err E E' δ : ℝ}
+theorem subgroupZModLeBasisDerivation {N hZDistinct T T' β ε z Λ M DA basisDerivation_2 subgroupZMod SubmoduleMapMatrixCondition SSImpl submoduleInProof_120 argumentInProof_165 XAImpl XB B₁ W b₁ b₂ evalTaylor_3 argumentInProof_483 err E E' δ : ℝ}
     (hN : 1 ≤ N) (hn : 1 ≤ hZDistinct) (hT : 100 ≤ T) (hT' : 256 * T ^ 2 ≤ T')
     (hε : 0 ≤ ε) (hz : 0 ≤ z) (hzT : z ≤ T) (hΛ : 0 ≤ Λ) (hM : 0 ≤ M) (hβ : 0 ≤ β)
-    (h0 : 0 ≤ submoduleInProof_120 + argumentInProof_165 + 2 * B₁ - 2 * b₂ + b₁ + W + (2 * E + E' + 60 * δ) * mapDomainEqDegree)
+    (h0 : 0 ≤ submoduleInProof_120 + argumentInProof_165 + 2 * B₁ - 2 * b₂ + b₁ + W + (2 * E + E' + 60 * δ) * argumentInProof_483)
     (hSuppLogBound : submoduleInProof_120 ≤ N * DA - N * subgroupZMod + N * hZDistinct * (Λ * (β / T') + 100 * ε * √z * M) + XAImpl)
     (hPolynomialIdentity_2 : argumentInProof_165 ≤ N * basisDerivation_2 - N * SubmoduleMapMatrixCondition + N * hZDistinct * (Λ * (β / T') + 100 * ε * √z * M) + XB)
     (hp : b₁ - 2 * b₂ ≤ N * SSImpl + hZDistinct * N * M * err + 2 * evalTaylor_3 * Λ)
-    (hY : evalTaylor_3 ≤ 10 * T ^ 4 * (hZDistinct * N)) (htwImpl : mapDomainEqDegree ≤ M * √(hZDistinct * N * z))
+    (hY : evalTaylor_3 ≤ 10 * T ^ 4 * (hZDistinct * N)) (htwImpl : argumentInProof_483 ≤ M * √(hZDistinct * N * z))
     (hE : E = 2 * (ε + 1 / T') * √(hZDistinct * N)) (hEImpl : E' = (T ^ 3)⁻¹ * √(hZDistinct * N)) (hδ : δ = T'⁻¹)
     (hErrBound : err ≤ 1 / (4 * T)) (hPowBound_91 : 20 * T ^ 4 * Λ ≤ β / 2) (hX : XAImpl + XB + 2 * B₁ + W ≤ N * β / 2) :
     subgroupZMod + SubmoduleMapMatrixCondition - SSImpl ≤ DA + basisDerivation_2 + hZDistinct * (Λ * (β / T) + 300 * ε * √z * M + M / T) + hZDistinct * β := by
@@ -35,7 +35,7 @@ theorem subgroupZModLeBasisDerivation {N hZDistinct T T' β ε z Λ M DA basisDe
   have hz0Impl : 0 ≤ √z := Real.sqrt_nonneg z
   have hZMembership_3 : √z ≤ T := Real.sqrt_le_iff.mpr ⟨hT0Impl.le, by nlinarith only [hzT, hT, hz]⟩
   have hcoefImpl : 0 ≤ 2 * E + E' + 60 * δ := by rw [hE, hEImpl, hδ]; positivity
-  have h1 : (2 * E + E' + 60 * δ) * mapDomainEqDegree ≤ (2 * E + E' + 60 * δ) * (M * √(hZDistinct * N * z)) :=
+  have h1 : (2 * E + E' + 60 * δ) * argumentInProof_483 ≤ (2 * E + E' + 60 * δ) * (M * √(hZDistinct * N * z)) :=
     mul_le_mul_of_nonneg_left htwImpl hcoefImpl
   have relIndexInProof_2 : 60 * (s / T') ≤ 60 * ((hZDistinct * N) / T') := by
     have := div_le_div_of_nonneg_right hsa hValueNeZero_25.le
@@ -212,7 +212,7 @@ theorem logLeMul_21 {T T' N R β G G₁ hZDistinct z r : ℝ} {mvPolynomialBound
 
 theorem logLeBasisDerivation {σ : Type} [Fintype σ] [Nonempty σ] {Ps : Finset Nat.Primes} {N mvPolynomialBound c : ℕ}
     {gAImpl gBImpl s : σ → Nat.Primes → ℝ} {valuationSubringInProof_6 : Nat.Primes → ℝ}
-    {T T' β ε z R DA basisDerivation_2 r b₁ b₂ mapDomainEqDegree evalTaylor_3 : ℝ} {sc' scInProof_3 : UltrafilterTendstoAtTopRepData}
+    {T T' β ε z R DA basisDerivation_2 r b₁ b₂ argumentInProof_483 evalTaylor_3 : ℝ} {sc' scInProof_3 : UltrafilterTendstoAtTopRepData}
     (hT : 100 ≤ T) (hT' : T' = T ^ 20) (cardInProof_125 : T' ^ mvPolynomialBound ≤ N) (hN2 : (N : ℝ) ≤ T' ^ mvPolynomialBound + 1) (hR : 1 ≤ R)
     (houseCoeff : R ^ c ≤ β) (isPreconnectedInProof_12 : T ^ c ≤ β) (hc : 200 * (mvPolynomialBound + 3) * (mvPolynomialBound + 3) ≤ c)
     (hAddBound_15 : 1 ≤ β) (hLogBound_52 : Real.log β ≤ T) (hScIdentity_6 : sc'.T = T') (hEqInProof_67 : scInProof_3.T = T')
@@ -225,7 +225,7 @@ theorem logLeBasisDerivation {σ : Type} [Fintype σ] [Nonempty σ] {Ps : Finset
       2 * (r * (2000 * (Real.sqrt (Fintype.card σ * N * z) + 2))) - 2 * b₂ + b₁ +
       10 ^ 6 * (N * R * T') ^ (mvPolynomialBound + 2) * Real.log (100 * (N * R * T') ^ (mvPolynomialBound + 2) / T'⁻¹) +
       (2 * (2 * (ε + 1 / T') * Real.sqrt (Fintype.card σ * N)) +
-        (T ^ 3)⁻¹ * Real.sqrt (Fintype.card σ * N) + 60 * T'⁻¹) * mapDomainEqDegree)
+        (T ^ 3)⁻¹ * Real.sqrt (Fintype.card σ * N) + 60 * T'⁻¹) * argumentInProof_483)
     (hp : b₁ - 2 * b₂ ≤ ∑ P ∈ Ps, Real.log P *
       (∑ kkImpl : σ × Fin N, s kkImpl.1 P * Real.log P + valuationSubringInProof_6 P * (Fintype.card (σ × Fin N) *
         (3 * (T ^ 20)⁻¹ + 4 * (2 * T) / (2 * ⌈T ^ 3⌉₊ : ℕ) + 10 * (2 * ⌈T ^ 3⌉₊ : ℕ) * (2 * T) *
@@ -234,7 +234,7 @@ theorem logLeBasisDerivation {σ : Type} [Fintype σ] [Nonempty σ] {Ps : Finset
     (hErrBound : 3 * (T ^ 20)⁻¹ + 4 * (2 * T) / (2 * ⌈T ^ 3⌉₊ : ℕ) + 10 * (2 * ⌈T ^ 3⌉₊ : ℕ) * (2 * T) *
       ((T ^ 20)⁻¹ + 2 * binEntropyBound (2 * (T ^ 40)⁻¹) (2 * T)) ≤ 1 / (4 * T))
     (finrankInProof_24 : ∑ P ∈ Ps, Real.log P ≤ 2 * T ^ 2)
-    (htwImpl : mapDomainEqDegree ≤ ∑ P ∈ Ps, Real.log P * (valuationSubringInProof_6 P * Real.sqrt (Fintype.card (σ × Fin N) * z))) :
+    (htwImpl : argumentInProof_483 ≤ ∑ P ∈ Ps, Real.log P * (valuationSubringInProof_6 P * Real.sqrt (Fintype.card (σ × Fin N) * z))) :
     ∑ P ∈ Ps, Real.log P * ∑ α, (gAImpl α P + gBImpl α P - s α P * Real.log P) ≤
       DA + basisDerivation_2 + Fintype.card σ * ∑ P ∈ Ps, Real.log P *
         (β / T + 300 * ε * valuationSubringInProof_6 P * Real.sqrt z + valuationSubringInProof_6 P / T) + Fintype.card σ * β := by
@@ -302,7 +302,7 @@ theorem logLeBasisDerivation {σ : Type} [Fintype σ] [Nonempty σ] {Ps : Finset
           rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
             ← Finset.mul_sum]
           ring
-  have hLogEqBy_54 : mapDomainEqDegree ≤ (∑ P ∈ Ps, Real.log P * valuationSubringInProof_6 P) * Real.sqrt (Fintype.card σ * N * z) := by
+  have hLogEqBy_54 : argumentInProof_483 ≤ (∑ P ∈ Ps, Real.log P * valuationSubringInProof_6 P) * Real.sqrt (Fintype.card σ * N * z) := by
     refine le_trans htwImpl (le_of_eq ?_)
     rw [hcard, Finset.sum_mul]
     refine Finset.sum_congr rfl fun P _ => ?_

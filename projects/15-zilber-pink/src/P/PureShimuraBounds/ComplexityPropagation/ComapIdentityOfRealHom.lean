@@ -38,10 +38,10 @@ theorem comapIdentityOfRealHom : ContainsSpecialLinearMinpoly := by
   obtain ⟨hL, -⟩ := PureShimuraBounds.K.ForAllDataInProof.intermediateFieldSubalgebraGt_2 (Fin D.n) R {comapIdentity z} hB (by simpa using hn) (by
     rintro l rfl
     exact hComapIdentityIdentity_4)
-  let TotalDegreeCondition : Set (MatrixMvPolynomialCondition D.n ℤ) := {a | (∀ i, |a i| ≤ (A 1 R : ℤ)) ∧ ∑ i, (a i : ℝ) * z i = 0}
-  obtain ⟨T, hT⟩ : ∃ T : CoeffConstantZeroCondition D.n, ∀ w, w ∈ T ↔ ∀ a ∈ TotalDegreeCondition, zeroLocusGt a ⬝ᵥ w = 0 :=
-    ⟨⨅ a ∈ TotalDegreeCondition, AdelicGaloisAction.FiniteDimensionalMatrixCondition.inlIdentity_2 (zeroLocusGt a), fun w => by simp only [Submodule.mem_iInf]; rfl⟩
-  have hCutEqMin : AdelicGaloisAction.FiniteDimensionalMatrixCondition.CutOutInWeightImpl T (A 1 R) := ⟨TotalDegreeCondition, fun s hs i => hs.1 i, fun x =>
+  let argumentInProof_517 : Set (MatrixMvPolynomialCondition D.n ℤ) := {a | (∀ i, |a i| ≤ (A 1 R : ℤ)) ∧ ∑ i, (a i : ℝ) * z i = 0}
+  obtain ⟨T, hT⟩ : ∃ T : CoeffConstantZeroCondition D.n, ∀ w, w ∈ T ↔ ∀ a ∈ argumentInProof_517, zeroLocusGt a ⬝ᵥ w = 0 :=
+    ⟨⨅ a ∈ argumentInProof_517, AdelicGaloisAction.FiniteDimensionalMatrixCondition.inlIdentity_2 (zeroLocusGt a), fun w => by simp only [Submodule.mem_iInf]; rfl⟩
+  have hCutEqMin : AdelicGaloisAction.FiniteDimensionalMatrixCondition.CutOutInWeightImpl T (A 1 R) := ⟨argumentInProof_517, fun s hs i => hs.1 i, fun x =>
     (hT x).trans (forall₂_congr fun a _ => by rw [dotProduct_comm])⟩
   obtain ⟨c, hc, hk⟩ := AdelicGaloisAction.FiniteDimensionalMatrixCondition.xMemSubmodule hB hn
   have hspImpl := hk T (A 1 R) hCutEqMin
@@ -87,7 +87,7 @@ theorem comapIdentityOfRealHom : ContainsSpecialLinearMinpoly := by
           simp only [zeroLocusGt]
           exact ((Rat.den_eq_one_iff _).1 (hs2Impl i).1).symm
         have h5 : ∑ i, (z i : ℂ) * ((s i : ℚ) : ℂ) = 0 := by simpa [comapIdentity, dotProduct] using hsU (comapIdentity z) rfl
-        have ha : (fun i => (s i).num) ∈ TotalDegreeCondition := by
+        have ha : (fun i => (s i).num) ∈ argumentInProof_517 := by
           refine ⟨fun i => ?_, ?_⟩
           · have h4 := (hs2Impl i).2
             rw [← (Rat.den_eq_one_iff _).1 (hs2Impl i).1] at h4

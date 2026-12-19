@@ -234,12 +234,12 @@ theorem cellIff : ∃ C : MeasurableSpaceMeasureFinCellData ℝ (M.Sub Unit), C.
   obtain ⟨C₀, coord, comapBound⟩ := comm.cellIff
   let C := C₀.map (fun q => q ()) (measurable_pi_apply ())
   have up : ∀ a, C.cell (Set.Ici a) = n.up.step a := fun a => (coord () a).1
-  have totalDegreeIffEval : ∀ a, C.cell (Set.Iic (-a)) = n.down.step a := fun a =>
+  have argumentInProof_518 : ∀ a, C.cell (Set.Iic (-a)) = n.down.step a := fun a =>
     (congrArg C₀.cell (Set.ext fun q => le_neg)).trans (coord () a).2
-  refine ⟨C, (L2Filtration.measureExtOfIciEq _ fun a => ?_).symm, fun a => ⟨up a, totalDegreeIffEval a⟩, fun S => ⟨fun h => ?_, fun h E hE => ?_⟩⟩
+  refine ⟨C, (L2Filtration.measureExtOfIciEq _ fun a => ?_).symm, fun a => ⟨up a, argumentInProof_518 a⟩, fun S => ⟨fun h => ?_, fun h E hE => ?_⟩⟩
   · rw [← up, C.hCellEqReal _ measurableSet_Ici]
   · refine (n.isOpposite.sEqStep_2 S).2 fun a _ => le_antisymm ?_ (sup_le inf_le_left inf_le_left)
-    rw [← up, ← totalDegreeIffEval, neg_neg]
+    rw [← up, ← argumentInProof_518, neg_neg]
     refine (h _ (measurableSet_Ici (a := a))).le.trans (sup_le_sup_left (inf_le_inf_left S ?_) _)
     exact IUnionIicEqIioOfLtOfTendstoSumTheory.cellBound_3 C measurableSet_Ici.compl measurableSet_Iic (Set.compl_Ici.le.trans Set.Iio_subset_Iic_self)
   · exact comapBound S (fun _ => h) _ (measurable_pi_apply () hE)
@@ -250,8 +250,8 @@ private theorem framePreEqStep_2 (a : ℝ) : n.framePre.cell (Set.Iic (-a)) = n.
 private theorem framePreEqStep_3 (a : ℝ) : n.framePre.cell (Set.Iic a) = n.down.step (-a) := by rw [← framePreEqStep_2, neg_neg]
 private theorem framePreIff_3 {S : M.Sub Unit} : n.framePre.MeasurableSetCellCondition S ↔ n.MeasurableSetCellCondition S := n.cellIff.choose_spec.2.2 S
 private theorem framePreEqCell {C : MeasurableSpaceMeasureFinCellData ℝ (M.Sub Unit)} (up : ∀ a, C.cell (Set.Ici a) = n.up.step a)
-    (totalDegreeIffEval : ∀ a, C.cell (Set.Iic a) = n.down.step (-a)) {E : Set ℝ} (hE : MeasurableSet E) : n.framePre.cell E = C.cell E :=
-  IUnionIicEqIioOfLtOfTendstoSumTheory.cellIdentity_6 (fun a => (n.framePreEqStep a).trans (up a).symm) (fun a => (n.framePreEqStep_3 a).trans (totalDegreeIffEval a).symm) hE
+    (argumentInProof_518 : ∀ a, C.cell (Set.Iic a) = n.down.step (-a)) {E : Set ℝ} (hE : MeasurableSet E) : n.framePre.cell E = C.cell E :=
+  IUnionIicEqIioOfLtOfTendstoSumTheory.cellIdentity_6 (fun a => (n.framePreEqStep a).trans (up a).symm) (fun a => (n.framePreEqStep_3 a).trans (argumentInProof_518 a).symm) hE
 def instMulIdentityCard (f : ℝ → K) : systemEndAlgebra M := addIdentity_57 n.framePre f
 def CommuteIsHomogeneousCondition (φ : systemEndAlgebra M) : Prop := ∀ f, Commute (n.instMulIdentityCard f) φ
 def map {Φ : M.toSubmoduleSystem.Hom M'.toSubmoduleSystem} (h : FiniteMassSubmoduleSystem.SubAppCondition Φ) (n : OppositeFiltrationPair M) : OppositeFiltrationPair M' :=
@@ -285,8 +285,8 @@ theorem stabIff {φ : systemEndAlgebra M} : n.CommuteIsHomogeneousCondition φ �
     fun h => commuteInProof_33 fun _ => IUnionIicEqIioOfLtOfTendstoSumTheory.stabCell n.framePre (fun a => (n.framePreEqStep a).symm ▸ h.1 a)
       fun a => (n.framePreEqStep_3 a).symm ▸ h.2 (-a)⟩
 theorem topStabIff (h : n.PairingsCancelOnSteps m.up) (h' : n.PairingsCancelOnSteps m.down) (f : ℝ → K) : n.CommuteIsHomogeneousCondition (m.instMulIdentityCard f) := by
-  obtain ⟨up, totalDegreeIffEval⟩ := m.isOpposite.matrixNonposMatrixIdentity_2 n.isOpposite h h'
-  exact stabIff.2 ⟨fun a => stabInProof (up a) f, fun a => stabInProof (totalDegreeIffEval a) f⟩
+  obtain ⟨up, argumentInProof_518⟩ := m.isOpposite.matrixNonposMatrixIdentity_2 n.isOpposite h h'
+  exact stabIff.2 ⟨fun a => stabInProof (up a) f, fun a => stabInProof (argumentInProof_518 a) f⟩
 theorem CommuteIsHomogeneousCondition.mul {φ ψ : systemEndAlgebra M} (h : n.CommuteIsHomogeneousCondition φ) (h' : n.CommuteIsHomogeneousCondition ψ) : n.CommuteIsHomogeneousCondition (φ * ψ) := fun f => (h f).mul_right (h' f)
 theorem CommuteIsHomogeneousCondition.fderivIdentity {u : (systemEndAlgebra M)ˣ} (h : n.CommuteIsHomogeneousCondition u.1) : n.CommuteIsHomogeneousCondition u⁻¹.1 := fun f => (h f).units_inv_right
 theorem CommuteIsHomogeneousCondition.appInProof_2 {φ : systemEndAlgebra M} (h : n.CommuteIsHomogeneousCondition φ) {S : M.Sub Unit} (hS : n.MeasurableSetCellCondition S) : n.MeasurableSetCellCondition (S.subInProof_3 φ) := by

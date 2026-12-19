@@ -67,14 +67,14 @@ theorem prodMemF {p J b : ℕ} (C : R →+ R) (lin : ∀ a b, C (a ^ p * b) = a 
   have s : ∀ x ∈ insert 1 (range z), x ∈ Y := fun x h => hY ▸ subset_span h
   rw [← hY] at hρ
   have o := s 1 (.inl rfl)
-  have aevalEqZero : ∀ S : Finset κ, ∏ i ∈ S, z (some i) ^ (α i).1 ∈ Y ^ (S.card * p) := fun S => by
+  have argumentInProof_447 : ∀ S : Finset κ, ∏ i ∈ S, z (some i) ^ (α i).1 ∈ Y ^ (S.card * p) := fun S => by
     induction S using Finset.cons_induction with
     | empty => exact oneMemPow o _
     | cons i S hi ih =>
       rw [Finset.prod_cons, Finset.card_cons, Nat.succ_mul, add_comm]
       exact ofRealIdentity_4 (finsuppAntidiagIffDegree o (pow_mem_pow Y (s _ (.inr ⟨some i, rfl⟩)) _) (α i).2.le) ih
   intro x hx
-  have a := finsuppAntidiagIffDegree o (ofRealIdentity_4 (aevalEqZero Finset.univ) (pow_mem_pow Y (s x hx) p)) (j := J * b) (by rwa [Finset.card_univ, ← Nat.succ_mul])
+  have a := finsuppAntidiagIffDegree o (ofRealIdentity_4 (argumentInProof_447 Finset.univ) (pow_mem_pow Y (s x hx) p)) (j := J * b) (by rwa [Finset.card_univ, ← Nat.succ_mul])
   have e := Submodule.mul_mem_mul a (pow_mem_pow _ (mem_span_singleton_self (R := Ω) ρ) b)
   rw [pow_mul, ← mul_pow] at e
   have d := on _ (smul_mem _ c (Submodule.mul_mem_mul (pow_le_pow_left' hρ b e) hη))

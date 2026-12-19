@@ -66,9 +66,9 @@ theorem PairHeightOneSpectrumRangeLaData.LamHmarkedLePowBoundRaiseData.existsRoo
       exact inv_lt_one_of_one_lt₀ (by linarith)
     · rw [hw, Real.log_inv, abs_neg, abs_of_nonneg (Real.log_nonneg (by linarith : (1 : ℝ) ≤ U))]
       exact h.largeImpl v i j hij
-  choose memSupportIffCoeffSum existsNumberFieldFinrank hmf using hfin
+  choose memSupportIffCoeffSum argumentInProof_468 hmf using hfin
   choose auxTerm subringInProof_24 hmi using hinf
-  let arithmeticCarrierFinitePlace : ∀ l, l ∈ X.S → ArithmeticCarrier_11 s.β.r R := fun l hl => (false, C.finitePlace_5 l, memSupportIffCoeffSum l hl, existsNumberFieldFinrank l hl)
+  let arithmeticCarrierFinitePlace : ∀ l, l ∈ X.S → ArithmeticCarrier_11 s.β.r R := fun l hl => (false, C.finitePlace_5 l, memSupportIffCoeffSum l hl, argumentInProof_468 l hl)
   let infinitePlaceSubring : InfinitePlace X.F → ArithmeticCarrier_11 s.β.r R := fun v => (true, C.cardInProof_35 v, auxTerm v, subringInProof_24 v)
   let τ : ArithmeticCarrierCarrier_2 s R := (a, {p | ∃ l ∉ X.S, C.pair l = p},
     {f | (∃ l, ∃ hl : l ∈ X.S, arithmeticCarrierFinitePlace l hl = f) ∨ ∃ v, infinitePlaceSubring v = f})

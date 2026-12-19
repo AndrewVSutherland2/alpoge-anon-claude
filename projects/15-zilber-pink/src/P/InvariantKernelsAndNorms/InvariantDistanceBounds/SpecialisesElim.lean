@@ -102,7 +102,7 @@ theorem matrixInProof_943 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCon
   have finrankEqProd : ∀ (F F₁ : MatrixMvPolynomialCondition D.n ℝ → ℂ), ∀ x ∈ D.X, F x = F₁ x * j x ^ k → idealEqLog D k F x = idealEqLog (normLeC hy) k F₁ x := fun F F₁ x m e => by
     rw [idealEqLog, idealEqLog, e, ← (hValuationSubringGtPowerSeries x m).1, mul_pow, pow_right_comm, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity), norm_mul,
       norm_pow, mul_assoc]
-  have rangeIdentity_3 : ∀ a, ∀ x ∈ D.X, f a x = f a x * (j x)⁻¹ ^ k * j x ^ k := fun a x m => by
+  have argumentInProof_500 : ∀ a, ∀ x ∈ D.X, f a x = f a x * (j x)⁻¹ ^ k * j x ^ k := fun a x m => by
     rw [mul_assoc, ← mul_pow, inv_mul_cancel₀ (j0Impl x m), one_pow, mul_one]
   have hCastRingHomEqCone := fun γ m => ((gp D).2.2.1 _ (w.grp γ m).1).1
   have jjImpl : ∀ γ ∈ Γ, ∀ x ∈ D.X, D.castGt (adjoinEqA D γ) x * j x = j (arithmeticAction γ x) * (normLeC hy).castGt (adjoinEqA D γ) x := fun γ m =>
@@ -112,10 +112,10 @@ theorem matrixInProof_943 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCon
     by rw [hDLeG, eXImpl]; exact w.grp, by rw [eCImpl]; exact w.fin, by
       rw [iooCarrier]
       refine fun γ a => ⟨(w.eqv γ a).1, (w.eqv γ a).2.1, fun x m => mul_right_cancel₀ (pow_ne_zero k (j0Impl (arithmeticAction γ.1 x)
-        ((hCastRingHomEqCone _ γ.2).2 x m.1))) ((rangeIdentity_3 _ _ ((hCastRingHomEqCone _ γ.2).2 x m.1)).symm.trans (((w.eqv γ a).2.2 x m).trans ?_))⟩
+        ((hCastRingHomEqCone _ γ.2).2 x m.1))) ((argumentInProof_500 _ _ ((hCastRingHomEqCone _ γ.2).2 x m.1)).symm.trans (((w.eqv γ a).2.2 x m).trans ?_))⟩
       rw [mul_right_comm, ← mul_pow, mul_comm _ (j _), show adjoinEqA (normLeC hy) γ.1 = adjoinEqA D γ.1 from rfl, ← jjImpl _ γ.2 x m.1, mul_pow, mul_assoc,
-        mul_comm (j x ^ k), ← rangeIdentity_3 a x m.1],
-    by rw [iooCarrier]; exact fun a => ⟨powGt_32 ((SpanBoundArithmeticActionCondition _).1 (w.valuationLePow a).1) j2Impl.1 k, fun x m => (finrankEqProd _ _ x m.1 (rangeIdentity_3 a x m.1)).ge.trans ((w.valuationLePow a).2 x m)⟩⟩
+        mul_comm (j x ^ k), ← argumentInProof_500 a x m.1],
+    by rw [iooCarrier]; exact fun a => ⟨powGt_32 ((SpanBoundArithmeticActionCondition _).1 (w.valuationLePow a).1) j2Impl.1 k, fun x m => (finrankEqProd _ _ x m.1 (argumentInProof_500 a x m.1)).ge.trans ((w.valuationLePow a).2 x m)⟩⟩
   rw [eXImpl] at primrecGtUnpair
   rw [iooCarrier, eCImpl] at wittVector
   refine ⟨fun x => u x * j x ^ k, (SpanBoundArithmeticActionCondition _).2 (powGt_32 u1 j1Impl.1 k), fun x m => ⟨(finrankEqProd _ _ x m rfl).trans_le (primrecGtUnpair x m).1, fun γ n => ?_⟩,
@@ -123,7 +123,7 @@ theorem matrixInProof_943 (cn : BasisAevalIdentityCondition) (tr : FlipClosedCon
   · beta_reduce
     rw [(primrecGtUnpair x m).2 γ n, mul_right_comm, ← mul_pow, mul_comm _ (j _), show adjoinEqA (normLeC hy) γ = adjoinEqA D γ from rfl, ← jjImpl γ n x m]
     ring
-  · simp only [Pi.sub_apply, sub_mul, ← rangeIdentity_3 a x m.1]
+  · simp only [Pi.sub_apply, sub_mul, ← argumentInProof_500 a x m.1]
 
 variable {e : ℕ} {d : Fin 2 → ℕ} {S : submoduleAddSubmonoid (submonoidInProof_9 gp D) D.X e d} {μ : MatrixMvPolynomialCondition D.n ℂ →L[ℂ] (Fin e → ℂ)} {τ : ℝ} (hy : S.y = y0Impl D)
   (hq : ∀ x z, S.q x z = √(derivLogDeriv D x z)) (t2 : k * τ ^ 2 = 1)

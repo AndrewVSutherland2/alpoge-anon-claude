@@ -141,7 +141,7 @@ theorem mulNonnegValueNonneg (hS : MatrixCastAddCondition) (hO : ArithmeticCondi
     refine ncardLeK hK fun ⟨_, _, _, h0, argumentInProof_405⟩ => ?_
     have hsr : s - r ≠ 0 := by
       rw [← sub_eq_sub_iff_add_eq_add.2 h0]; exact argumentInProof_405.1
-    refine ncardLePow_4 hP hε hn (fun natDegreeEqEval => natDegreeEqEval.1 + r) ?_ (univGcd_2 (s - r)) (r + s)
+    refine ncardLePow_4 hP hε hn (fun argumentInProof_493 => argumentInProof_493.1 + r) ?_ (univGcd_2 (s - r)) (r + s)
       ((hL 4 (s - r) 0).2.2.1 hsr).2
       (((hL 4 (s - r) 0).2.2.2.2.2.2).trans (subLeAdd_33 hs hr).1)
       (by rw [add_comm]; exact (subLeAdd_33 hs hr).2) ?_

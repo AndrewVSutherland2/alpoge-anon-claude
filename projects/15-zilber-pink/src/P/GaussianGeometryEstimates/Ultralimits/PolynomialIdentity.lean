@@ -44,7 +44,7 @@ theorem polynomialIdentity_2 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (hN
   dsimp only
   obtain ⟨F⟩ := S.logBoundRep hZImpl hNeInProof hz w (injectiveGtZMod_2 k) a
   have hL' : ∃ lowOnePoint, R.MeasureUniformOnCondition (den 𝔭 • Z α + 𝔭.finInf • Z γ) lowOnePoint := by simpa only [evalIdentity_11] using hL
-  obtain ⟨x, y, rep, fibre, lower, upper, isOpenMemTarget⟩ :=
+  obtain ⟨x, y, rep, fibre, lower, upper, argumentInProof_479⟩ :=
       S.distInlCondition hn F hZImpl hNeInProof k.succ_pos (injectiveGtZMod_2 k) hw
     𝔭.finInf (den 𝔭) (finInfDen hWeightedHomogeneousComponent).1 (finInfDen hWeightedHomogeneousComponent).2 (denNeIsCoprime hWeightedHomogeneousComponent k) hL'
   have node := depthBound_3 F hWeightedHomogeneousComponent rep fibre
@@ -54,7 +54,7 @@ theorem polynomialIdentity_2 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (hN
   push_cast at lower upper
   have distBound_4 := mul_le_mul_of_nonneg_left (sumBound_40 (Nat.cast_nonneg k) lower) hd
   refine ⟨((k + 1 : ℕ) : ℝ≥0)⁻¹ • x, by rw [evalIdentity_11]; simpa only [Nat.cast_add,
-      Nat.cast_one] using isOpenMemTarget, ?_⟩
+      Nat.cast_one] using argumentInProof_479, ?_⟩
   rw [S.natAbsEqMul_2, (S.bGt hWeightedHomogeneousComponent).natAbsEqMul]
   push_cast
   simp only [div_eq_mul_inv] at distBound_4 ⊢

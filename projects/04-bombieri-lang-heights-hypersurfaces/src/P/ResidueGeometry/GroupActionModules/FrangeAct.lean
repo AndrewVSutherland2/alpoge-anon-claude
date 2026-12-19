@@ -65,9 +65,9 @@ theorem aevalIdentityIdentity_11 {N N' : subringInProof_5 p m} (h : ModulesCondi
     X.ζ (N ⊔ N') = X.ζ N ⊞₂ X.ζ N' := (X.bGt.toSubfieldSubringMassModulesData.modHNEq h h' d).symm
 private theorem aevalIdentityIdentity_61 {a : ℕ} {v w : VectorModPow p m} (hvImpl : v a = 1) (hw : w a = 1) :
     (X.ζ (aevalIdentity_2 v)).rankMeasure = (X.ζ (aevalIdentity_2 w)).rankMeasure := by
-  have topInProof := fun {v : VectorModPow p m} (h : v a = 1) =>
+  have argumentInProof_516 := fun {v : VectorModPow p m} (h : v a = 1) =>
     X.bGtTop (Submodule.fg_span_singleton v) (SupportedIUnionMemFrangeTheory.subgroupZMod_11 a) (SupportedIUnionMemFrangeTheory.isComplSubmodule h)
-  rw [(topInProof hvImpl).symm.castGtNeSec, (topInProof hw).symm.castGtNeSec]
+  rw [(argumentInProof_516 hvImpl).symm.castGtNeSec, (argumentInProof_516 hw).symm.castGtNeSec]
 theorem aevalIdentityIdentity_27 {a : ℕ} {v : VectorModPow p m} (h : v a = 1) : (X.ζ (aevalIdentity_2 v)).rankMeasure = (X.ζ (aevalIdentity_2 (basisVec 0))).rankMeasure := by
   rcases eq_or_ne a 0 with rfl | ne
   · exact X.aevalIdentityIdentity_61 h (by simp)
@@ -135,12 +135,12 @@ private theorem powBoundIdentity_10 (s : Finset ℕ) {k : ℕ →₀ ℤ} (hk : 
   | insert a s ha ih =>
     have split : k = Finsupp.single a 1 + k.erase a := by
       rw [← show k a = 1 by simp [hk], Finsupp.single_add_erase]
-    obtain ⟨up, totalDegreeIffEval⟩ := ih (k := k.erase a) fun l => by
+    obtain ⟨up, argumentInProof_518⟩ := ih (k := k.erase a) fun l => by
       rcases eq_or_ne l a with rfl | ne
       · simp [ha]
       · simp [hk, ne]
     have sub : ({a} : Set ℕ) ⊆ (s : Set ℕ)ᶜ := by simpa using ha
-    rw [split, (X.powBoundIdentity_9 _ _).1, (X.powBoundIdentity_9 _ _).2, up, totalDegreeIffEval, ← nlImpl, aevalIdentityIdentity_2, submoduleIdentityPowBoundEq, aevalIdentity_2, SupportedIUnionMemFrangeTheory.submoduleIdentity_68, SupportedIUnionMemFrangeTheory.subgroupZModEqFinsupp,
+    rw [split, (X.powBoundIdentity_9 _ _).1, (X.powBoundIdentity_9 _ _).2, up, argumentInProof_518, ← nlImpl, aevalIdentityIdentity_2, submoduleIdentityPowBoundEq, aevalIdentity_2, SupportedIUnionMemFrangeTheory.submoduleIdentity_68, SupportedIUnionMemFrangeTheory.subgroupZModEqFinsupp,
       Finset.coe_insert, Set.insert_eq, Set.compl_union]
     constructor
     · rw [SupportedIUnionMemFrangeTheory.co, SupportedIUnionMemFrangeTheory.co, SupportedIUnionMemFrangeTheory.co, Finsupp.supported_union]
@@ -193,9 +193,9 @@ private def addSubgroupInProof_40 (z : Ω.F) : AddSubgroup (ℕ →₀ ℤ) wher
     exact L2Filtration.PairingsCancelOnSteps.symm h
 theorem powBoundInProof_24 {k : ℕ →₀ ℤ} {N : subringInProof_5 p m} (h : ModulesCondition N) (e : IsHomogeneous k N) : (X.powBoundInProof_16 k).PairingsCancelOnSteps (X.ζ N) := by
   have mem : ∑ c ∈ k.frange, c • SupportedIUnionMemFrangeTheory.adjoinEqTop k c ∈ X.addSubgroupInProof_40 (X.ζ N) := sum_mem fun c hc => zsmul_mem (by
-    obtain ⟨⟨fg, cof⟩, up, totalDegreeIffEval⟩ := X.powBoundIdentity_11 k (Finsupp.mem_frange.1 hc).1
+    obtain ⟨⟨fg, cof⟩, up, argumentInProof_518⟩ := X.powBoundIdentity_11 k (Finsupp.mem_frange.1 hc).1
     change L2Filtration.PairingsCancelOnSteps _ _ _
-    rw [up, totalDegreeIffEval]
+    rw [up, argumentInProof_518]
     exact X.hAInProof fg cof (SupportedIUnionMemFrangeTheory.isComplInProof_2 _) h (SupportedIUnionMemFrangeTheory.nIdentity_14 e c)) c
   rwa [SupportedIUnionMemFrangeTheory.sumEqCountP k subset_rfl] at mem
 theorem powBoundInProof_116 (k k' : ℕ →₀ ℤ) (f : ℝ → PrimeFieldClosure p) : (X.powBoundInProof_16 k).CommuteIsHomogeneousCondition ((X.powBoundInProof_16 k').instMulIdentityCard f) :=
@@ -206,12 +206,12 @@ private def addSubgroupInProof_37 (g : stableGLModPow p m) : AddSubgroup ((ℕ �
     ((congrArg (X.act.linearMapIff g) X.powBoundIdentity_5.2).trans ((X.act.valueEqZero_66 g).trans X.powBoundIdentity_5.2.symm))
   add_mem' {q q'} h h' := by
     have up : ∀ {N N'}, X.subfieldInProof_8 g N = N' → X.act.linearMapIff g N.up = N'.up := congrArg OppositeFiltrationPair.up
-    have totalDegreeIffEval : ∀ {N N'}, X.subfieldInProof_8 g N = N' → X.act.linearMapIff g N.down = N'.down := congrArg OppositeFiltrationPair.down
+    have argumentInProof_518 : ∀ {N N'}, X.subfieldInProof_8 g N = N' → X.act.linearMapIff g N.down = N'.down := congrArg OppositeFiltrationPair.down
     refine OppositeFiltrationPair.ext ?_ ?_
     · change X.act.linearMapIff g (X.powBoundInProof_16 (q.1 + q'.1)).up = (X.powBoundInProof_16 (q.2 + q'.2)).up
       rw [(X.powBoundIdentity_9 _ _).1, (X.powBoundIdentity_9 _ _).1, X.act.continuousContinuousEq, up h, up h']
     · change X.act.linearMapIff g (X.powBoundInProof_16 (q.1 + q'.1)).down = (X.powBoundInProof_16 (q.2 + q'.2)).down
-      rw [(X.powBoundIdentity_9 _ _).2, (X.powBoundIdentity_9 _ _).2, X.act.continuousContinuousEq, totalDegreeIffEval h, totalDegreeIffEval h']
+      rw [(X.powBoundIdentity_9 _ _).2, (X.powBoundIdentity_9 _ _).2, X.act.continuousContinuousEq, argumentInProof_518 h, argumentInProof_518 h']
   neg_mem' {q} h := by
     change X.subfieldInProof_8 g (X.powBoundInProof_16 (-q.1)) = X.powBoundInProof_16 (-q.2)
     rw [powBoundIdentity, powBoundIdentity]
@@ -221,7 +221,7 @@ private theorem addSubgroupMembership_19 {g : stableGLModPow p m} {k k' : ℕ �
   rcases eq_or_ne c 0 with rfl | hc
   · rw [SupportedIUnionMemFrangeTheory.valueEqZero_113, SupportedIUnionMemFrangeTheory.valueEqZero_113]
     exact zero_mem _
-  obtain ⟨⟨fg, cof⟩, up, totalDegreeIffEval⟩ := X.powBoundIdentity_11 k hc
+  obtain ⟨⟨fg, cof⟩, up, argumentInProof_518⟩ := X.powBoundIdentity_11 k hc
   obtain ⟨-, up', hAddEqCastLe⟩ := X.powBoundIdentity_11 k' hc
   have off : valuationStrictBound g (SupportedIUnionMemFrangeTheory.co p m {l | k l = c}ᶜ) = SupportedIUnionMemFrangeTheory.co p m {l | k' l = c}ᶜ := by
     rw [SupportedIUnionMemFrangeTheory.finsuppSupportedIUnionNe, SupportedIUnionMemFrangeTheory.finsuppSupportedIUnionNe, valuationStrictBound, Submodule.map_iSup]
@@ -231,7 +231,7 @@ private theorem addSubgroupMembership_19 {g : stableGLModPow p m} {k k' : ℕ �
     rw [up, up', X.zMod_5 g _ (.inl fg)]
     exact congrArg X.ζ (h c)
   · change X.act.linearMapIff g (X.powBoundInProof_16 (SupportedIUnionMemFrangeTheory.adjoinEqTop k c)).down = (X.powBoundInProof_16 (SupportedIUnionMemFrangeTheory.adjoinEqTop k' c)).down
-    rw [totalDegreeIffEval, hAddEqCastLe, X.zMod_5 g _ (.inr cof), off]
+    rw [argumentInProof_518, hAddEqCastLe, X.zMod_5 g _ (.inr cof), off]
 theorem subfieldEqPowBound {g : stableGLModPow p m} {k k' : ℕ →₀ ℤ} (h : SubringSubmoduleSubfieldCondition g k k') : X.subfieldInProof_8 g (X.powBoundInProof_16 k) = X.powBoundInProof_16 k' := by
   have mem : ∑ c ∈ k.frange ∪ k'.frange, c • (SupportedIUnionMemFrangeTheory.adjoinEqTop k c, SupportedIUnionMemFrangeTheory.adjoinEqTop k' c) ∈ X.addSubgroupInProof_37 g :=
     sum_mem fun c _ => zsmul_mem (X.addSubgroupMembership_19 h c) c

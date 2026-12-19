@@ -18,15 +18,15 @@ theorem abcStatementIdentity_5 (F : Type) [Field F] [NumberField F] (y : F) :
       AbcStatement.ht y⁻¹ = AbcStatement.ht y ∧ AbcStatement.ht (y ^ 2) = 2 * AbcStatement.ht y ∧
       AbcStatement.ht (-y) = AbcStatement.ht y := by
   have hd : (0 : ℝ) < Module.finrank ℚ F := mod_cast Module.finrank_pos
-  have mapDomainEqDegree : ((Height.totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F :=
+  have argumentInProof_483 : ((Height.totalWeight F : ℕ) : ℝ) = Module.finrank ℚ F :=
     mod_cast totalWeight_eq_finrank F
   have h2 : Height.logHeight₁ (2 : F) ≤ Module.finrank ℚ F * Real.log 2 := by
     have := Height.logHeight₁_add_le (1 : F) 1
-    rw [Height.logHeight₁_one, mapDomainEqDegree] at this
+    rw [Height.logHeight₁_one, argumentInProof_483] at this
     norm_num at this ⊢
     linarith
   have h1 := Height.logHeight₁_add_le y (1 : F)
-  rw [Height.logHeight₁_one, mapDomainEqDegree] at h1
+  rw [Height.logHeight₁_one, argumentInProof_483] at h1
   have h3 := Height.logHeight₁_mul_le (2 : F) y
   have key (a b : ℝ) (h : a ≤ Module.finrank ℚ F * Real.log 2 + b) :
       a / Module.finrank ℚ F ≤ b / Module.finrank ℚ F + Real.log 2 := by

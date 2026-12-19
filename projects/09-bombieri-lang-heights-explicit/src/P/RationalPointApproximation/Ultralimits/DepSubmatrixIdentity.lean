@@ -112,12 +112,12 @@ theorem depEqZero_5 (s t : FamElimInrDepNilData dep → ℝ≥0) : matrixInProof
 
 theorem topDep {𝔭 : valuationSubringInProof} (hWeightedHomogeneousComponent : 𝔭.SubringLamCondition R) (hdpImpl : 𝔭.depth R = 1) : W.toConeActMulActionDepthData.Top 𝔭 (depSubmatrixIdentity dep W τ Z y) := by
   let e : FamElimInrDepNilData dep ↪ matrixInProof_2 dep := ⟨fun β => (β, false), fun _ _ e => congrArg Prod.fst e⟩
-  have evalEqZero_3 := ConeActMulActionDepthData.FamImpl.famInProof_2 (finrankIdentityDep_2 h hy)
+  have argumentInProof_464 := ConeActMulActionDepthData.FamImpl.famInProof_2 (finrankIdentityDep_2 h hy)
   have off : ∀ p : matrixInProof_2 dep × Fin R.n, p.1 ∉ Set.range e → wt dep (fun β => τ (FamElimInrDepNilData.submatrixIdentity β)) 0 p = 0 := by
     rintro ⟨⟨β, _ | _⟩, j⟩ hp
     · exact absurd ⟨β, rfl⟩ hp
     · simp [wt]
-  rw [depSubmatrixIdentity, finrankIdentityDep, W.locLamGt _ e _ evalEqZero_3.1 evalEqZero_3.2 off, depInProof_40 hd]
+  rw [depSubmatrixIdentity, finrankIdentityDep, W.locLamGt _ e _ argumentInProof_464.1 argumentInProof_464.2 off, depInProof_40 hd]
   exact W.topInProof_21 hn hWeightedHomogeneousComponent hdpImpl ((finrankIdentityDep_2 h hy).comp e) (arithmeticInProof_12 hd) (t := fun β => τ (FamElimInrDepNilData.submatrixIdentity β))
     fun β => ⟨(hτ (FamElimInrDepNilData.submatrixIdentity β)).1, (depIdentity_51 hτ (β, false)).2.symm⟩
 

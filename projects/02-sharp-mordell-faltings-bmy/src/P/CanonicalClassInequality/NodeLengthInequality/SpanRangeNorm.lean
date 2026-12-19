@@ -232,7 +232,7 @@ theorem spanRangeNorm : GroundConditionCondition := by
   have nlImpl : ∀ b : FieldPointAbsoluteValueStrictData L t, ContinuousEtaleCoordinatesCondition Ω (Fin r → Ω) (Fin r → Ω) b.1 := fun b =>
     k.spanRange_3.norm Ω (Fin r → Ω) (Fin r → Ω) b.1
   have dl := k.spanRange_3.degree L Ω t h (Fin r → Ω) (Fin r → Ω) (Fin r → Ω)
-  have aevalEqZero := k.meanInProof h
+  have argumentInProof_447 := k.meanInProof h
   have hli : LinearIndependent Ω ε := Matrix.linearIndependent_rows_of_det_ne_zero hε
   have hpre : ∀ n (hn : n ≤ r), LinearIndependent Ω fun k : Fin n => ε (Fin.castLE hn k) :=
     fun n hn =>
@@ -282,7 +282,7 @@ theorem spanRangeNorm : GroundConditionCondition := by
         funext b
         simp [integralIdentity, logLeNatAbs]
       rw [e]
-      exact aevalEqZero.vInProof.aevalIff
+      exact argumentInProof_447.vInProof.aevalIff
     rw [htop, hbot, sub_zero]
   · intro m hm i
     have appendInProof_8 : ∀ b : FieldPointAbsoluteValueStrictData L t, UnivSupCondition b.1 (ν b) fun i => ∑ j, m b i j • ε j := fun b =>
@@ -297,8 +297,8 @@ theorem spanRangeNorm : GroundConditionCondition := by
     have h0 := hdegImpl i i.2.le
     refine ⟨fun b => hd b i, ?_, ?_⟩
     · rw [hφ]
-      exact aevalEqZero.map₂ (fun x y => x - y) _ _ (by simp) h1.1 h0.1
+      exact argumentInProof_447.map₂ (fun x y => x - y) _ _ (by simp) h1.1 h0.1
     · rw [hφ, hstepImpl, h1.2, h0.2]
-      exact SmulPlaceReadConditionSInfData.intermediateFieldGt aevalEqZero.vInProof aevalEqZero.both h1.1 h0.1
+      exact SmulPlaceReadConditionSInfData.intermediateFieldGt argumentInProof_447.vInProof argumentInProof_447.both h1.1 h0.1
 
 end Arithmetic.Parshin.CanonicalClassInequality

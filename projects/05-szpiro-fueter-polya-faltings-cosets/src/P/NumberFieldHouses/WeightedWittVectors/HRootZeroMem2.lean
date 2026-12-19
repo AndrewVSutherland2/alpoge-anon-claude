@@ -76,7 +76,7 @@ theorem mulMemAdd_5 {I : Submodule K (idealMvPowerSeries K (arithmeticInProof_2 
 
 end Misc
 
-section ShiftParameterBounds
+section Auxiliary
 
 theorem mulBoundInProof_58 {q s l m : ℕ} (hl : 5 * s + 2 ≤ l) : q * submoduleMaxBeta_4 s l m ≤ submoduleMaxBeta q s l m := by
   unfold submoduleMaxBeta_4 totalDegreeNatDegree submoduleMaxBeta submoduleMaxBeta_2 submoduleInProof_77
@@ -124,7 +124,7 @@ theorem addBound_237 {q r s l m κ : ℕ} (hr : 2 ≤ r) :
     _ = 100 * 1 * q * r ^ 4 * (submoduleMaxBeta_2 q m + submoduleMaxBeta_4 s l m + submoduleMaxBeta q s l m + submoduleMaxBeta_3 1 q s l m κ (1 + 1)) := by
       ring
 
-end ShiftParameterBounds
+end Auxiliary
 
 section GenLogCondition
 

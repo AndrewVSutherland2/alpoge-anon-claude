@@ -61,11 +61,11 @@ theorem RenamingDisjointCondition.comapBound [W.IsDense] {y : W.M.F} (h : Renami
   obtain ⟨α, h₀, h₁⟩ := GaussianGeometry.IsDense.exists_ne_zero_ne_one (W := W)
   refine ((submoduleSize_3 I).sEqStep y).2 ((isClosedInProof_6 _ _).closure_subset
     (Metric.mem_closure_iff.2 fun ε hε => ?_))
-  obtain ⟨J, z, isOpenMemTarget, -, argumentInProof_166⟩ := distLeRange_2 y (half_pos hε)
+  obtain ⟨J, z, argumentInProof_479, -, argumentInProof_166⟩ := distLeRange_2 y (half_pos hε)
   obtain ⟨D, hd, hJImpl⟩ : ∃ D, Disjoint I D ∧ J ⊆ I ∪ D := ⟨J \ I, Finset.disjoint_sdiff, by grind⟩
-  have topInProof := submoduleSize_3 (W := W) (I ∪ D)
-  have cc := isClosedProjIdentity topInProof
-  have hz : ConePairingsCancelAt (entropyFiltration W (submoduleSize (I ∪ D))) (negCoordinateFiltration W (I ∪ D)) z := (topInProof.sEqStep z).1 fun t =>
+  have argumentInProof_516 := submoduleSize_3 (W := W) (I ∪ D)
+  have cc := isClosedProjIdentity argumentInProof_516
+  have hz : ConePairingsCancelAt (entropyFiltration W (submoduleSize (I ∪ D))) (negCoordinateFiltration W (I ∪ D)) z := (argumentInProof_516.sEqStep z).1 fun t =>
     submoduleSize_10 (FiniteMassSubmoduleSystem.impMonoSubset (moveSubset hJImpl) (FiniteMassSubmoduleSystem.sMembership_3 (argumentInProof_166 t)))
   have top : L2Filtration.PairingsCancelOnSteps (entropyFiltration W (submoduleSize D)) (negCoordinateFiltration W D) (entropyFiltration W (submoduleSize (I ∪ D))) := by
     have := W.valuationBound_40 (valuationBound_102 D) (valuationBound_102 I) hd.symm
@@ -73,11 +73,11 @@ theorem RenamingDisjointCondition.comapBound [W.IsDense] {y : W.M.F} (h : Renami
   have neg : L2Filtration.PairingsCancelOnSteps (entropyFiltration W (submoduleSize D)) (negCoordinateFiltration W D) (negCoordinateFiltration W (I ∪ D)) := by
     have := W.valuationBound_40 (submoduleCondition_64 D) (submoduleCondition_64 I) hd.symm
     rwa [submoduleConditionIdentity_4, Finset.union_comm] at this
-  have comapBoundZeroLeOneLe := FiniteMassSubmoduleSystem.projInProof_3 h₀ h₁ (submoduleSize_3 D) (topEqZero_3 D) topInProof top neg fun t => submoduleSize_5 (h.existsMvPolynomialAeval hd.symm t)
+  have comapBoundZeroLeOneLe := FiniteMassSubmoduleSystem.projInProof_3 h₀ h₁ (submoduleSize_3 D) (topEqZero_3 D) argumentInProof_516 top neg fun t => submoduleSize_5 (h.existsMvPolynomialAeval hd.symm t)
   rw [(submoduleSize_3 D).sEqStep] at top neg comapBoundZeroLeOneLe
-  refine ⟨proj _ y, ?_, ((distBound_14 cc y hz).trans isOpenMemTarget).trans_lt (half_lt_self hε)⟩
+  refine ⟨proj _ y, ?_, ((distBound_14 cc y hz).trans argumentInProof_479).trans_lt (half_lt_self hε)⟩
   rw [Set.mem_ofPred_eq, topEqSubmoduleSize hd, unionIdentity hd, boxMidIdentityEq (entropyFiltration W (submoduleSize D))]
-  exact (matrixIdentityHnEq ((boxMidIdentityEq _ _).trans (submoduleSize_3 D)) topInProof (ConePairingsCancelAt.symm top) (ConePairingsCancelAt.symm neg)).2 _ (ConePairingsCancelAt.symm comapBoundZeroLeOneLe)
+  exact (matrixIdentityHnEq ((boxMidIdentityEq _ _).trans (submoduleSize_3 D)) argumentInProof_516 (ConePairingsCancelAt.symm top) (ConePairingsCancelAt.symm neg)).2 _ (ConePairingsCancelAt.symm comapBoundZeroLeOneLe)
     (projMembership cc y)
 end NameSpanChartKindData
 

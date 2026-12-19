@@ -35,18 +35,18 @@ theorem sumIdentity_456 {Ω ι : Type} [Field Ω] [Fintype ι] (b : Valuation Ω
 
 theorem preMemFilter : IsAlgClosedToNatCondition := by
   intro T hb hI h1 h2 L Ω F _ _ _ _ _ _ t₀ hB hg X b S M hM hS n hn E hE β hβ
-  have fromBlocksIdentity := hb L Ω F t₀ hB X b S M hM.pre n
+  have argumentInProof_473 := hb L Ω F t₀ hB X b S M hM.pre n
   choose l l1 l2Impl using fun γ : E => h1 L Ω F t₀ hB X b S M hM.pre γ.1 (Finset.mem_filter.mp (hE.1 γ.2)).1
   choose s s1 s2 using fun γ : E => (h2 L Ω F t₀ hB hg X b S M hM hS n).2.1 hn E hE.1
     (fun β h => (hE.2 β (hE.1 h)).mp h) fun β' => if β' = γ.1 then 1 else 0
   obtain ⟨c, c1, c2⟩ := sumIdentity_456 b.1 (fun i j : E => l j (s i * M.gen X j ^ n)) (fun i j => by
-    have := (l2Impl j _ ((fromBlocksIdentity.1 _).mp (s1 i) j)).1
+    have := (l2Impl j _ ((argumentInProof_473.1 _).mp (s1 i) j)).1
     rw [show M.ev j (s i * M.gen X j ^ n) = _ from s2 i j j.2] at this
     by_cases h : j = i
     · simpa [h] using this
     · simpa [h, mt Subtype.ext h] using this) ⟨β, hβ⟩
-  have m := fromBlocksIdentity.2.2.1 (sumIdentity_53 Finset.univ _ fun k _ => spanIdentityEq (c1 k) (aMembership_8 (s1 k)))
-  refine ⟨_, m, fun γ hγ => (l2Impl ⟨γ, hγ⟩ _ ((M.ring T.evalEqPow.aevalEqAlgebraMap γ).sub_mem ((fromBlocksIdentity.1 _).mp m γ) (by
+  have m := argumentInProof_473.2.2.1 (sumIdentity_53 Finset.univ _ fun k _ => spanIdentityEq (c1 k) (aMembership_8 (s1 k)))
+  refine ⟨_, m, fun γ hγ => (l2Impl ⟨γ, hγ⟩ _ ((M.ring T.evalEqPow.aevalEqAlgebraMap γ).sub_mem ((argumentInProof_473.1 _).mp m γ) (by
     split_ifs <;> simp))).2.mpr ?_⟩
   have := c2 ⟨γ, hγ⟩
   simp only [Finset.sum_mul, map_sub, map_sum, smul_mul_assoc, map_smul, smul_eq_mul, this, Subtype.mk.injEq]

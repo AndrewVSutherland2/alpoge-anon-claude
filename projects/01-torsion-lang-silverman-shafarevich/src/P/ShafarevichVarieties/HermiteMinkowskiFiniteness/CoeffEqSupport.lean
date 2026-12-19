@@ -32,10 +32,10 @@ theorem valuationIdentity_6 (k M : Type) [Field k] [Algebra k ℂ] [Field M] [Al
     (AlgEquiv.restrictScalarsHom k).comp (galRestrict k[X] (RatFunc k) M B).toMonoidHom
   have hρ : ∀ g (b : B), algebraMap B M (ρ g b) = g (algebraMap B M b) := fun g b => algebraMap_galRestrict_apply k[X] g b
   have inj : Function.Injective (algebraMap B M) := Subtype.val_injective
-  have mapDomainEqDegree : ∀ p : k[X], algebraMap B M (algebraMap k[X] B p) = algebraMap (RatFunc k) M (algebraMap k[X] (RatFunc k) p) :=
+  have argumentInProof_483 : ∀ p : k[X], algebraMap B M (algebraMap k[X] B p) = algebraMap (RatFunc k) M (algebraMap k[X] (RatFunc k) p) :=
     fun p => IsScalarTower.algebraMap_apply k[X] (RatFunc k) M p
   have inj' : Function.Injective (algebraMap k[X] B) := fun p q h => IsFractionRing.injective k[X] (RatFunc k)
-    ((algebraMap (RatFunc k) M).injective (by rw [← mapDomainEqDegree, ← mapDomainEqDegree, h]))
+    ((algebraMap (RatFunc k) M).injective (by rw [← argumentInProof_483, ← argumentInProof_483, h]))
   have ae : ∀ p : k[X], aeval (algebraMap k[X] B X) p = algebraMap k[X] B p := fun p => by
     rw [aeval_algebraMap_apply, aeval_X_left_apply]
   have hSubEqIoo : ∀ (φ : B →ₐ[k] ℂ) (p : k[X]), aeval (φ (algebraMap k[X] B X)) p = φ (algebraMap k[X] B p) := fun φ p => by
@@ -52,14 +52,14 @@ theorem valuationIdentity_6 (k M : Type) [Field k] [Algebra k ℂ] [Field M] [Al
       exact ⟨p, (ae p).trans hp⟩
     · rintro ⟨p, rfl⟩ g
       refine inj ?_
-      rw [hρ, show (aeval (algebraMap k[X] B X) : k[X] →ₐ[k] B).toRingHom p = _ from ae p, mapDomainEqDegree, AlgEquiv.commutes]
+      rw [hρ, show (aeval (algebraMap k[X] B X) : k[X] →ₐ[k] B).toRingHom p = _ from ae p, argumentInProof_483, AlgEquiv.commutes]
   · by_cases h0 : RingHom.ker φ = ⊥
     · refine Or.inl ((galRestrict k[X] (RatFunc k) M B).injective (AlgEquiv.ext fun b => ?_))
       rw [map_one]
       exact (RingHom.injective_iff_ker_eq_bot φ).2 h0 (h b)
     obtain ⟨O, oneMemPow, powBoundInProof⟩ := detLog (M := M) (RingHom.ker φ) (RingHom.ker_isPrime φ) h0
     refine Or.inr ⟨O, fun t ht => (oneMemPow _ (algebraMap k[X] B t.denom) (algebraMap k[X] B t.num) (by rwa [hSubEqIoo] at ht) ?_).1, fun y hy => ?_⟩
-    · rw [mapDomainEqDegree, mapDomainEqDegree, ← map_mul]
+    · rw [argumentInProof_483, argumentInProof_483, ← map_mul]
       exact congrArg _ ((eq_div_iff (RatFunc.algebraMap_ne_zero t.denom_ne_zero)).1 t.num_div_denom.symm)
     · obtain ⟨d, n, hd, e⟩ := powBoundInProof y hy
       have e' : g y * g (algebraMap B M d) = g (algebraMap B M n) := by rw [← map_mul, e]

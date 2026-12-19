@@ -308,7 +308,7 @@ theorem centerInvariant (cone : AutomorphicForms.BasisAevalIdentityCondition) (u
   simp only [show ∀ a, IsAut D (comapIdentityMvPolynomial D J) a ↔ IsAut D μ₀ a from fun a => by simp only [IsAut, de], de] at tr
   have hA' : ∀ c, ad D.L ℂ (comapIdentityMvPolynomial D J) *ᵥ A *ᵥ c = -(A *ᵥ c) := fun c => by rw [mulVec_mulVec, hA, neg_mulVec]
   have boundedDegreePolynomial : ∀ c, B₀ᵀ *ᵥ A *ᵥ c = c := fun c => by rw [mulVec_mulVec, ← transpose_transpose A, ← transpose_mul, differentiableOnIdentity, transpose_one, one_mulVec]
-  obtain ⟨fb, afImpl, rangeIdentity_3, f1, f2⟩ : ∃ fb : _ → FrameMatrix D μ₀, (∀ x, AnalyticAt ℂ fb x) ∧ (∀ w ∈ Ω, IsFrame D μ₀ (Φ w) (fb w)) ∧
+  obtain ⟨fb, afImpl, argumentInProof_500, f1, f2⟩ : ∃ fb : _ → FrameMatrix D μ₀, (∀ x, AnalyticAt ℂ fb x) ∧ (∀ w ∈ Ω, IsFrame D μ₀ (Φ w) (fb w)) ∧
       (∀ w c, (of (fb w))ᵀ *ᵥ A *ᵥ c = c) ∧ ∀ w, (of (fb w))ᵀ *ᵥ comapIdentityMvPolynomial D J = B₀ᵀ *ᵥ comapIdentityMvPolynomial D J - w := by
     refine ⟨fun w => valuationStrictBound (e2 D (-(A *ᵥ w))) (of.symm B₀), fun x => AnalyticAt.pi fun i => AnalyticAt.pi fun j => ?_,
       fun w v => ⟨bjImpl.mapsTo v, (f w v).2⟩, fun w c => ?_, fun w => ?_⟩
@@ -321,11 +321,11 @@ theorem centerInvariant (cone : AutomorphicForms.BasisAevalIdentityCondition) (u
   have f3Impl : ∀ w, (of (fb w))ᵀ * A = 1 := fun w => aEqB_2 fun c => by rw [← mulVec_mulVec, f1, one_mulVec]
   have st : ∀ μ B, IsFrame D μ₀ μ B → ∃ w ∈ Ω, Φ w = μ ∧ ((of B)ᵀ * A)ᵀ.det ≠ 0 ∧ B = lamBinEntropy (fb w) ((of B)ᵀ * A)ᵀ := fun μ B u => by
     obtain ⟨w, v, rfl⟩ := bjImpl.surjOn u.1
-    obtain ⟨g, d, rfl⟩ := c.two _ _ _ (rangeIdentity_3 w v) u
+    obtain ⟨g, d, rfl⟩ := c.two _ _ _ (argumentInProof_500 w v) u
     rw [mulIdentity_1269, Matrix.mul_assoc, f3Impl, Matrix.mul_one, transpose_transpose]
     exact ⟨w, v, rfl, d, rfl⟩
   obtain ⟨w₀, o, e1⟩ := bjImpl.surjOn m
-  have K : MatrixFrameConeData J A (fb w₀) := ⟨c, pu, e1 ▸ rangeIdentity_3 w₀ o, hA', f1 w₀, fun x u => cardEqAlgebraMap (N := ad D.L ℂ (comapIdentityMvPolynomial D J) + 1)
+  have K : MatrixFrameConeData J A (fb w₀) := ⟨c, pu, e1 ▸ argumentInProof_500 w₀ o, hA', f1 w₀, fun x u => cardEqAlgebraMap (N := ad D.L ℂ (comapIdentityMvPolynomial D J) + 1)
     (by rw [Matrix.add_mul, hA, Matrix.one_mul, neg_add_cancel]) ((le_antisymm (rank_le_width A) (by
       simpa [f3Impl] using rank_mul_le_right (of (fb w₀))ᵀ A)).trans ddImpl.symm) (by rw [add_mulVec, u, one_mulVec, neg_add_cancel]),
     fun B ⟨μ, u⟩ => (st μ B u).elim fun _ v => det_transpose ((of B)ᵀ * A) ▸ v.2.2.1,
@@ -334,12 +334,12 @@ theorem centerInvariant (cone : AutomorphicForms.BasisAevalIdentityCondition) (u
       B = lamBinEntropy (fb (B₀ᵀ *ᵥ comapIdentityMvPolynomial D J - padicIntDistinct J A B)) ((of B)ᵀ * A)ᵀ := fun μ B u => by
     obtain ⟨w, v⟩ := st μ B u
     rwa [show padicIntDistinct J A B = B₀ᵀ *ᵥ comapIdentityMvPolynomial D J - w by
-      rw [v.2.2.2, K.mulIdentityMulVecMulVecEq_2 ⟨_, rangeIdentity_3 w v.1⟩ v.2.2.1, K.iffMulVecMulVecMulNonsingInv ⟨_, rangeIdentity_3 w v.1⟩, f1, f2], sub_sub_cancel]
+      rw [v.2.2.2, K.mulIdentityMulVecMulVecEq_2 ⟨_, argumentInProof_500 w v.1⟩ v.2.2.1, K.iffMulVecMulVecMulNonsingInv ⟨_, argumentInProof_500 w v.1⟩, f1, f2], sub_sub_cancel]
   obtain ⟨ψ, P⟩ := (DenseRange.piMap fun _ : Fin n => Rat.denseRange_cast (𝕜 := ℝ)).mem_nhds
     (addSubmonoidInProof_5 (show addSubmonoidInProof D J _ from fun v m => (pu.2.2.1.choose_spec v m).2))
   replace P : addSubmonoidInProof D J (cast ℝ (- -ψ)) := (neg_neg ψ).symm ▸ P
   refine ⟨fb w₀, 1, -ψ, detMatrix A * ex J A (-ψ), c, ⟨_, K.fr⟩, ⟨Ω, fb, fun B => B₀ᵀ *ᵥ comapIdentityMvPolynomial D J - padicIntDistinct J A B, fun B => ((of B)ᵀ * A)ᵀ, op, afImpl,
-    fun w v => ⟨_, rangeIdentity_3 w v⟩, fun B ⟨μ, u⟩ => ⟨AnalyticAt.pi ((mvPolynomialAeval_5.c _).intermediateFieldGt (K.analyticAtGtPolynomial ⟨μ, u⟩).2), ((IdealInrInlCondition.algebraicIndependentEqZero (𝓡 := analyticAtGtPolynomial B) (M := fun x => of x)
+    fun w v => ⟨_, argumentInProof_500 w v⟩, fun B ⟨μ, u⟩ => ⟨AnalyticAt.pi ((mvPolynomialAeval_5.c _).intermediateFieldGt (K.analyticAtGtPolynomial ⟨μ, u⟩).2), ((IdealInrInlCondition.algebraicIndependentEqZero (𝓡 := analyticAtGtPolynomial B) (M := fun x => of x)
       (analyticAtGtMatrix B)).mul (.c A)).algebraicIndependentEqZero.det, (st μ B u).1, (st μ B u).2.2⟩, fun x u => ?_⟩, by simpa using K.detMatrix_2.mul (K.analyticAtCexp (-ψ)),
     fun B u => mul_ne_zero (inv_ne_zero (K.tr B u)) (inrNeZero _), K.mulEqSubring cone P, fun μ μ' B B' u u' ne => by_contra fun z => ?_, fun χ => ?_⟩
   · obtain ⟨Z, N, z⟩ := K.size
@@ -365,7 +365,7 @@ theorem centerInvariant (cone : AutomorphicForms.BasisAevalIdentityCondition) (u
     have y1Impl := c.negMemMulVecMulVec (neg_mem s2) (matrixMulAssoc_2 (ofRealHomInProof (c.grp _ _ a2 a2).2.2.1) (matrixNeZero_32 (c.grp _ _ a2 a2).2) (matrixMembership_23 a2 m)
       (by rw [mulVec_mulVec, ← matrixIdentity_185, nonsing_inv_mul _ a2.1.isUnit, matrixEqOne_18, one_mulVec]; exact K.fr))
     rw [neg_neg, mulVec_mulVec, ← matrixIdentity_359 a2 s2, ← e] at y1Impl
-    obtain ⟨g, d, y2⟩ := c.two _ _ _ y1Impl (rangeIdentity_3 y v)
+    obtain ⟨g, d, y2⟩ := c.two _ _ _ y1Impl (argumentInProof_500 y v)
     have hRLeY := congrArg det (f3Impl y)
     rw [y2, mulIdentity_1269, mulIdentity_1539, mulIdentity_1539, Matrix.mul_assoc, Matrix.mul_assoc, K.equivPerm_6 (neg_mem s2), det_mul, det_transpose, det_one] at hRLeY
     have maxInProof := w _ t.le

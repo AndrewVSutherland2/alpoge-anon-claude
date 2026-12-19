@@ -281,13 +281,13 @@ theorem valueEqZero_174 {n e l : ℕ} {y : Fin (n + 1) → L} (ind : AlgebraicIn
   rw [map_mul, mul_pow, mul_comm]
   exact mul_le_mul_right (this.le.trans (mul_le_of_le_one_left' (pow_le_one' (dt _ fun b j => sMODIffPow.2
     (Fin.cases (hRLeY b) (fun j => mulMemNonunits (y2 b _) (hRLeY b)) j)) _))) _
-theorem den {l : ℕ} {s : Fin l → L} (logLeNatAbs : l ≤ g) (h : ∀ i, ∃ P : MvPolynomial (Option τ) k, P ≠ 0 ∧ P.totalDegree ≤ g ∧
+theorem den {l : ℕ} {s : Fin l → L} (argumentInProof_481 : l ≤ g) (h : ∀ i, ∃ P : MvPolynomial (Option τ) k, P ≠ 0 ∧ P.totalDegree ≤ g ∧
     aeval (fun o : Option τ => o.elim (s i) y) P = 0) :
     ∃ Δ : MvPolynomial τ k, Δ ≠ 0 ∧ Δ.totalDegree ≤ g * g ∧ ∀ i, ValuationSubringValuationCondition k y (g * g) (aeval y Δ * s i) := by
   choose Q q0 _ _ q3Impl q4Impl using fun l => (h l).elim fun _ p => lead p.1 p.2.1 p.2.2
   refine ⟨∏ i, (Q i).leadingCoeff, Finset.prod_ne_zero_iff.2 fun i _ => Polynomial.leadingCoeff_ne_zero.2 (q0 i),
     (totalDegree_finset_prod _ _).trans ((Finset.sum_le_card_nsmul _ _ g fun i _ => q3Impl i).trans (by
-      simpa using Nat.mul_le_mul_right g logLeNatAbs)), fun i => ?_⟩
+      simpa using Nat.mul_le_mul_right g argumentInProof_481)), fun i => ?_⟩
   have := Finset.card_erase_add_one (Finset.mem_univ i)
   rw [Finset.card_fin] at this
   rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i), map_mul, mul_right_comm, map_prod]

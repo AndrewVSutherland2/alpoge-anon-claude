@@ -17,7 +17,7 @@ theorem singleEqAeval {ι A : Type} [Fintype ι] [DecidableEq ι] [CommRing A] (
 theorem finrankIdentity (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_2 (iteratedTower 20)) (h : mvPolynomialInProof_2 X Y (Sum.elim κ x)) (hW : submoduleInProof_3 k supportLeLog t) : FinrankAbsoluteValueCondition (submoduleInProof_86 (iteratedTower 4 X) κ x) x supportLeLog
     (2 * ht (Sum.elim κ x) / Y + iteratedTower 20 Y * (logDiscr_2 k + Module.finrank ℚ k) + t + 2 * ht κ + X) := by
   classical
-  intro τ _ ρ' a n d logLeNatAbs s y y' ha hρ hd y0Impl hl
+  intro τ _ ρ' a n d argumentInProof_481 s y y' ha hρ hd y0Impl hl
   obtain ⟨ρ, m, J, I, P, Q, c1, c2, ex⟩ := h.valuationConditionIff .inl
   have toNNRealInProof_4 := (h.factorialBound.iteratedTower 4).mono h.le
   have one : 1 ≤ iteratedTower 40 Y := le_trans (by norm_num) (toNNRealInProof_4.iteratedTower 40)
@@ -52,8 +52,8 @@ theorem finrankIdentity (matrixInProof_17 : H.MvPolynomialContainsSpecialLinear_
       · exact one_ne_zero (congrFun e 1)) fun v u hs hvImpl => by
       subst hz
       obtain ⟨Q, q1Impl, q2Impl⟩ := hl v
-      obtain ⟨I, i1Impl, i2Impl, i3Impl⟩ := matrixNeLog_3 ha v logLeNatAbs x d s y0Impl hs hvImpl (fun j hj e => (q1Impl j hj e).1) q2Impl
-      refine ⟨fun j => .inr (I j), fun j => logLeNatAbs (I j), i2Impl, fun j => q1Impl _ (i1Impl j), le_trans (le_of_eq ?_) i3Impl⟩
+      obtain ⟨I, i1Impl, i2Impl, i3Impl⟩ := matrixNeLog_3 ha v argumentInProof_481 x d s y0Impl hs hvImpl (fun j hj e => (q1Impl j hj e).1) q2Impl
+      refine ⟨fun j => .inr (I j), fun j => argumentInProof_481 (I j), i2Impl, fun j => q1Impl _ (i1Impl j), le_trans (le_of_eq ?_) i3Impl⟩
       refine (elimEqSum_2 n _).trans (congrArg₂ (fun p q : ℝ => p - n * q) (congrArg Real.log (maxIdentity_7 _ _))
         (Finset.sum_congr rfl fun x _ => (congrArg Real.log (maxIdentity_7 _ _)).trans ?_))
       rw [map_one, max_comm, Real.posLog_eq_log_max_one (v.nonneg _)]

@@ -147,7 +147,7 @@ theorem integralBoundEqMin [CharZero k] [Algebra k Ω] [IsScalarTower k Ω L] (v
   obtain ⟨v, hvImpl⟩ : ∃ v : {j : τ ⊕ κ // j ≠ .inl i} → S, ∀ j, mvPowerSeries φ (z j.1) (v j) := ⟨_, fun j => ⟨matrixMembership_4 j.1, rfl⟩⟩
   obtain ⟨dualInProof_2, tb⟩ := submoduleInProof_2 S φ v injectiveIdentity lo cs hvImpl
   obtain ⟨Γ, hFiniteIndexEqBy⟩ := (vEqZero k S dualInProof_2 _ v tb).1.exists
-  obtain ⟨⟨e, e0, ε⟩, logLeNatAbs⟩ := log k L fg _ z D₀ f₀ O _ π E natDegreeBound un submoduleZMod
+  obtain ⟨⟨e, e0, ε⟩, argumentInProof_481⟩ := log k L fg _ z D₀ f₀ O _ π E natDegreeBound un submoduleZMod
   obtain ⟨r1, r2⟩ := rel k Ω L _ κ z D₀ D .inr f₀ (hz ▸ f) (Sum.forall.2 ⟨fun j _ => ⟨_, (z1Impl j).symm⟩, fun a n => (n ⟨a, rfl⟩).elim⟩)
   let n : κ ↪ {j : τ ⊕ κ // j ≠ .inl i} := ⟨fun a => ⟨.inr a, Sum.inr_ne_inl⟩, fun _ _ q => Sum.inr_injective (congrArg Subtype.val q)⟩
   have caImpl : ∀ P : {j : τ ⊕ κ // j ≠ .inl i} → Prop, (∀ j q, P ⟨.inl j, q⟩) → ∀ j ∉ range n, P j := fun P p =>
@@ -159,7 +159,7 @@ theorem integralBoundEqMin [CharZero k] [Algebra k Ω] [IsScalarTower k Ω L] (v
     subst hz
     exact (hs _).2.symm.trans (hvImpl ⟨.inl j, q⟩).2⟩)).1
   have wxImpl : mvPowerSeries φ (pderivDivisibility (D ·) fun o => (g o).1) ((φ g₁ * ∏ a, ξ a) ^ (Fintype.card κ + 1) * evalInProof Δ ξ) := pderivDivisibilityEqCard_2 (D := Δ) _ ξ ▸ mvPowerSeries.det
-    (Option.forall.2 ⟨fun o => ⟨_, hg o⟩, fun a o => show mvPowerSeries φ (D a (g o).1) (Δ a _) from r1 a (g o).1 ▸ (logLeNatAbs S φ v Γ lo cs hvImpl hFiniteIndexEqBy (n a) (g o)).imp fun _ q =>
+    (Option.forall.2 ⟨fun o => ⟨_, hg o⟩, fun a o => show mvPowerSeries φ (D a (g o).1) (Δ a _) from r1 a (g o).1 ▸ (argumentInProof_481 S φ v Γ lo cs hvImpl hFiniteIndexEqBy (n a) (g o)).imp fun _ q =>
       q.trans ((addBound a _).trans (congrArg _ (hg o)))⟩)
   obtain ⟨T, T', b, hT, b1Impl, b2Impl⟩ : ∃ (T : Ω) (T' : S) (b : _ → S), mvPowerSeries φ (algebraMap Ω L T) T' ∧ ∏ j, b j = T' * ∏ a, ξ a ∧ evalInProof Γ b = evalInProof Δ ξ := by
     refine ⟨∏ j : {j : τ ⊕ κ // j ≠ .inl i}, Sum.elim t (fun _ => 1) j.1, _, fun j => Sum.elim (fun _ => v j) (fun _ => (1 : S)) j.1 * Sum.elim (fun _ => (1 : S)) ξ j.1,

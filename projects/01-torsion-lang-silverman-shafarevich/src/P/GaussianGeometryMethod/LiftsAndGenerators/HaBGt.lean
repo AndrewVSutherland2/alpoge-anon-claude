@@ -75,13 +75,13 @@ theorem haBGt : HeightTransferCondition_20 := by
     have low : S.SubmoduleCondition y := ⟨argumentInProof_444, ly.mono hRStrictBound, by linarith⟩
     obtain ⟨⟨g, hoff, hIsSymmEqMatrix⟩, -⟩ := numInProof_5 S I y δ e m low hsym
     have fg : A.RangeStepCondition (g • y) := argumentInProof_444.valuationStrictBound g
-    have logLeNatAbs : BinaryForms.IsIntegerStepWithin (g • y) ρ := Ultralimits.TransIsBigOCeilLtAddOneTheory.mapTopMapBot ly g
+    have argumentInProof_481 : BinaryForms.IsIntegerStepWithin (g • y) ρ := Ultralimits.TransIsBigOCeilLtAddOneTheory.mapTopMapBot ly g
     have Dg : A.D (g • y) = A.D y := A.actNatAbsEq g argumentInProof_444
-    have hMonoIdentity_8 : S.SubmoduleCondition (g • y) := ⟨fg, logLeNatAbs.mono hRStrictBound, by rw [Dg]; exact low.2.2⟩
+    have hMonoIdentity_8 : S.SubmoduleCondition (g • y) := ⟨fg, argumentInProof_481.mono hRStrictBound, by rw [Dg]; exact low.2.2⟩
     obtain ⟨hDz, -⟩ := hT S y (g • y) low hMonoIdentity_8
     have hb := hΦ.box y (g • y) low hMonoIdentity_8
     have hi := hΦ.inv g y hoff low
-    have mvPolynomialInProof_15 : BinaryForms.IsIntegerStepWithin (y ⊞₂ g • y) (2 * ρ) := by rw [two_mul]; exact ly.box logLeNatAbs
+    have mvPolynomialInProof_15 : BinaryForms.IsIntegerStepWithin (y ⊞₂ g • y) (2 * ρ) := by rw [two_mul]; exact ly.box argumentInProof_481
     have SizedSubringUnivDescPochhammerClass : A.D (y ⊞₂ g • y) ≤ 2 * D + S.lamBinEntropy := by linarith
     have heImpl : 0 ≤ 2 * e + S.algebraicIndependentEqZero := by linarith
     have hLe_2 : 0 ≤ √2 * δ := mul_nonneg (Real.sqrt_nonneg 2) hδ

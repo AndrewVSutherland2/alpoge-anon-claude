@@ -25,7 +25,7 @@ theorem logHeightBound {ι : Type} [Fintype ι] {a s C : ℝ} {J D : ι → ℝ}
 
 theorem measurableSetLeVolume {X Y ι : Type} [TopologicalSpace X] [TopologicalSpace Y] [CompactSpace X] [CompactSpace Y] [MeasurableSpace X]
     [BorelSpace X] [MeasurableSpace Y] [BorelSpace Y] [Fintype ι] (μ : Measure X) (ν : Measure Y) [IsFiniteMeasure μ]
-    [IsFiniteMeasure ν] (Φ : X → Y) (hΦ : Continuous Φ) (U : ι → Set Y) (hU : ∀ l, IsOpen (U l)) (evalEqFderiv : ∀ y, ∃ l, y ∈ U l)
+    [IsFiniteMeasure ν] (Φ : X → Y) (hΦ : Continuous Φ) (U : ι → Set Y) (hU : ∀ l, IsOpen (U l)) (argumentInProof_463 : ∀ y, ∃ l, y ∈ U l)
     {F : X → ℂ} {F' : Y → ℂ} (hF : Continuous F) (hF' : Continuous F')
     (h : ∀ l, ∀ A ⊆ U l, MeasurableSet A → ∫ x in Φ ⁻¹' A, F x ∂μ = ∫ y in A, F' y ∂ν) : ∫ x, F x ∂μ = ∫ y, F' y ∂ν := by
   classical
@@ -54,7 +54,7 @@ theorem measurableSetLeVolume {X Y ι : Type} [TopologicalSpace X] [TopologicalS
       rw [← inter_union_compl A (U j), preimage_union,
         setIntegral_union (d.preimage Φ) (hΦ.measurable (iterateAttributeLe.inter m.compl)) i.integrableOn i.integrableOn,
         setIntegral_union d (iterateAttributeLe.inter m.compl) i'.integrableOn i'.integrableOn, a, b]
-  have k := key Finset.univ univ MeasurableSet.univ fun y _ => (evalEqFderiv y).imp fun l hl => ⟨Finset.mem_univ l, hl⟩
+  have k := key Finset.univ univ MeasurableSet.univ fun y _ => (argumentInProof_463 y).imp fun l hl => ⟨Finset.mem_univ l, hl⟩
   rwa [preimage_univ, Measure.restrict_univ, Measure.restrict_univ] at k
 
 end ProjectiveVarieties.Hodge.ChartPullback

@@ -34,10 +34,10 @@ def NeZeroCondition_5 : Prop :=
 
 set_option maxHeartbeats 800000 in
 theorem gamSublatticeSub : NeZeroCondition_5 := by
-  obtain ⟨cH, EqvSymCondition, hH⟩ := maxMono
+  obtain ⟨cH, argumentInProof_462, hH⟩ := maxMono
   obtain ⟨gam_2, TorsionValuationSubringCondition, isOpenInProof_32⟩ := subfieldIdentityCoefficientNorm
   obtain ⟨cS, sublatticeSub, hCS, toBlocksInProof_2⟩ := EnvOneLeSqrtTheory.cardHMdef
-  refine ⟨max cH (max gam_2 cS), 2 * |EqvSymCondition| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition|, by positivity, ?_⟩
+  refine ⟨max cH (max gam_2 cS), 2 * |argumentInProof_462| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition|, by positivity, ?_⟩
   intro w sc h η β r Φ _ _ k₀ Θ z lo U envInProof US zc FixMemMvPolynomialSymplecticGroup Q Q₂ q₂ _ _ _ _ R₀ hN hR hOneLeMul_3 hQ hA1 hA2 hA3 hB1 hB2 frameInProof_3 hY
     hq1Impl hq2Impl hR₀ hPowBound_89 J ζ₂ hζ₂
   have nhdsInProof := ParWidthFactorialBoundTestData.mono (le_max_left _ _) hR
@@ -83,11 +83,11 @@ theorem gamSublatticeSub : NeZeroCondition_5 := by
   have hp : 0 ≤ η * Real.sqrt (r * Θ) := mul_nonneg hN.hValuePos_2.le (Real.sqrt_nonneg _)
   have hκ : 0 ≤ ZeroFreeHalfPlane.toFunToLex (Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (-10 : ℝ)) (Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (FixMemMvPolynomialSymplecticGroup : ℝ))) :=
     Real.sqrt_nonneg _
-  have a1 : EqvSymCondition * ResidueFamilyEstimates.oneInProof sc 6 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
-      |EqvSymCondition| * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
-    mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self EqvSymCondition) hPowEqPowLePowLeft_4 hLogHeightEqBy (abs_nonneg _)) hs
-  have a2 : EqvSymCondition * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
-      |EqvSymCondition| * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
+  have a1 : argumentInProof_462 * ResidueFamilyEstimates.oneInProof sc 6 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
+      |argumentInProof_462| * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
+    mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self argumentInProof_462) hPowEqPowLePowLeft_4 hLogHeightEqBy (abs_nonneg _)) hs
+  have a2 : argumentInProof_462 * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
+      |argumentInProof_462| * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_abs_self _) hp) hs
   have a3 : TorsionValuationSubringCondition * (2 / (centerScale h * interpDenominator β r) + 2 * ZeroFreeHalfPlane.toFunToLex (Fintype.card (SubringOrderExponentTestData Φ β r) * sc.T ^ (-10 : ℝ))
         (Real.log (∏ _x : SubringOrderExponentTestData Φ β r, (FixMemMvPolynomialSymplecticGroup : ℝ)))) ≤
@@ -97,12 +97,12 @@ theorem gamSublatticeSub : NeZeroCondition_5 := by
   have a4Impl : TorsionValuationSubringCondition * ResidueFamilyEstimates.oneInProof sc 5 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
       |TorsionValuationSubringCondition| * ResidueFamilyEstimates.oneInProof sc 8 * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
     mul_le_mul_of_nonneg_right (mul_le_mul (le_abs_self TorsionValuationSubringCondition) hPowEqPowLePowRight_12 hSubalgebraEqLeTrans_2 (abs_nonneg _)) hs
-  have hIntegrableGtMul : |EqvSymCondition| ≤ 2 * |EqvSymCondition| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition| := by
+  have hIntegrableGtMul : |argumentInProof_462| ≤ 2 * |argumentInProof_462| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition| := by
     have := abs_nonneg TorsionValuationSubringCondition
     have := mul_nonneg (abs_nonneg TorsionValuationSubringCondition) hCS
-    linarith [abs_nonneg EqvSymCondition]
-  have ackBound_2 : |EqvSymCondition| * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
-      (2 * |EqvSymCondition| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition|) * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
+    linarith [abs_nonneg argumentInProof_462]
+  have ackBound_2 : |argumentInProof_462| * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) ≤
+      (2 * |argumentInProof_462| + |TorsionValuationSubringCondition| * sublatticeSub + |TorsionValuationSubringCondition|) * (η * Real.sqrt (r * Θ)) * Real.sqrt (Fintype.card (SubringOrderExponentTestData Φ β r) : ℝ) :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hIntegrableGtMul hp) hs
   refine FamilyOperations.actInProof hTsubC ?_
   linarith [a1, a2, a3, a4Impl, ackBound_2]

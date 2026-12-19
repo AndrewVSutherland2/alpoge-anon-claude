@@ -93,10 +93,10 @@ structure CondSuccCondition (r : ZMod n → L) (M : ℝ) : Prop where
   sum : ∑ a, r a = 0
   small : MatrixDerivationCondition v Z.x r M
   small_sub_push : ∃ κ, 0 ≤ κ ∧ κ < M ∧ MatrixDerivationCondition v Z.B (Z.zMod_187 r) κ
-structure MvPolynomialReflMoveIntegerCases (idealMembership : ZMod n → ℝ) : Prop where
-  val : ∀ a, ∃ s : L, s ≠ 0 ∧ v s = idealMembership a
-  step : ∀ a, Z.rangeConditionImage v (Z.x a) (idealMembership a) = idealMembership (a + 1)
-  existsMonicNatDegree : ∃ a, 0 < Z.boundLeadingCoeff v (Z.x a) (idealMembership a)
+structure MvPolynomialReflMoveIntegerCases (argumentInProof_477 : ZMod n → ℝ) : Prop where
+  val : ∀ a, ∃ s : L, s ≠ 0 ∧ v s = argumentInProof_477 a
+  step : ∀ a, Z.rangeConditionImage v (Z.x a) (argumentInProof_477 a) = argumentInProof_477 (a + 1)
+  existsMonicNatDegree : ∃ a, 0 < Z.boundLeadingCoeff v (Z.x a) (argumentInProof_477 a)
 structure Integral (q : ℝ) : Prop where
   pos : 0 < q
   lt : q < 1

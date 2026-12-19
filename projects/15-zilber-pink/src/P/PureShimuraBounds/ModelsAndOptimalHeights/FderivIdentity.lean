@@ -62,7 +62,7 @@ theorem fderivIdentity (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPol
   rintro D M k₀ n θ r θ' R ζ M0 - ⟨⟨𝒯, b, one⟩, mvPolynomialInProof, isHomogeneousIdentity, -, full⟩ B hLe_87 minpolyIdentity
   classical
   have le : D.subMembership M ≤ D.subMembership 1 := fun _ u => mvPolynomialInProof_2.subMembershipMembership lv (mvPolynomialInProof_2.subgroupEquiv_2 lv u)
-  obtain ⟨d, d0, derivationRatFunc_2, up, totalDegreeIffEval⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
+  obtain ⟨d, d0, derivationRatFunc_2, up, argumentInProof_518⟩ := mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.subfieldIff lv fr ho le
   obtain ⟨k, k1Impl, hMinpolyIdentityForm, f1, f2⟩ := minpolyIdentity.form
   obtain ⟨l, rfl⟩ := Nat.exists_eq_add_one.2 mvPolynomialInProof
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_one.2 k1Impl
@@ -86,7 +86,7 @@ theorem fderivIdentity (lv : PureShimura.F.MemCongruenceSubgroupIff) (fr : mvPol
         ∀ y ∈ D.X, θ y t * (θ y i * θ y t ^ (2 * k)) * eval (Θ y) Q = eval (Θ y) P := fun i => by
       have g := subringGtMvPolynomial isHomogeneousIdentity ((isHomogeneous_X ℂ t).mul ((isHomogeneous_X ℂ i).mul (isHomogeneous_X_pow t (2 * k))))
       rw [show (l + 1) * (1 + (1 + 2 * k)) = (k + 1) * (2 * (l + 1)) by ring] at g
-      obtain ⟨f, q1Impl, q2Impl⟩ := totalDegreeIffEval _ _ g.1.1 g.2 (mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 b v (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop (X i * X t ^ (2 * k))).2 g.2 fun y => by simp)
+      obtain ⟨f, q1Impl, q2Impl⟩ := argumentInProof_518 _ _ g.1.1 g.2 (mvPolynomialInProof_2.AlgebraicNumbersMatrixIntermediate.differentiableOnIdentity_2 lv ch nu M0 b v (mvPolynomialInProof_2.mvPolynomialMemMinpolyIdentity b.differentiableAtGtTop (X i * X t ^ (2 * k))).2 g.2 fun y => by simp)
       obtain ⟨e, P, Q, s1, s2, s3Impl, s4Impl⟩ := f2 _ f q1Impl _ (mem x u)
       refine ⟨e, P, Q, s1, s2, s3Impl, fun y w => (derivationRatFunc_2 y w).elim fun F h => ?_⟩
       have := d0 y F h

@@ -23,7 +23,7 @@ theorem inlIdentityIdentity_16 (g : ℕ → GL (Fin 3) AlgebraicClosureCarrier) 
       (a.1.symm.trans ((congrArg (inlIdentity n) h).trans a.2))) i)
   exact ⟨G, e⟩
 
-theorem hzOfForall (den : FramePlaceDimDimData.IsAlgClosedMvPolynomialCondition_2) (mapsToIdentity : FramePlaceDimDimData.AnalyticOnNhdMapsToCondition) (aevalMemSubmodule_2 : AddSubmonoidTotalDegreeCondition_2) : SubmoduleSubfieldCondition := fun δ S f fractionRingMvPolynomial_13 A B hA hB dg z hz z' hz' => by
+theorem hzOfForall (den : FramePlaceDimDimData.IsAlgClosedMvPolynomialCondition_2) (argumentInProof_484 : FramePlaceDimDimData.AnalyticOnNhdMapsToCondition) (aevalMemSubmodule_2 : AddSubmonoidTotalDegreeCondition_2) : SubmoduleSubfieldCondition := fun δ S f fractionRingMvPolynomial_13 A B hA hB dg z hz z' hz' => by
   obtain ⟨g, hg⟩ := inlIdentityIdentity_16 fun n => (S.d n).g
   have p : ElimInrCondition_2 (fun n => (S.d n).D) fun n => (S.d n).U := .of_forall fun n => ⟨(S.d n).logBound_2, (S.d n).one.2⟩
   have ap : ∀ a (y : Fin 3 → Q), ∀ᶠ n in filterInProof_6, inlIdentity n (f.eNNRealIdentity^[a] y) = ((S.d n).f.up (S.d n).σ)^[a] (inlIdentity n y) := fun a y => by
@@ -32,7 +32,7 @@ theorem hzOfForall (den : FramePlaceDimDimData.IsAlgClosedMvPolynomialCondition_
     exact funext v
   obtain ⟨G, subgroupInProof_16, hProdMemIdentity, p1, p2⟩ : ∃ G : ModelEmbZetaZetaData Q 2, SubfieldWittVectorCondition G ∧ FramePlaceDimDimData.subalgebraInProof (relIndexIdentity (fun n => (S.d n).D) fun n => (S.d n).U) G ∧
       (∀ y, eval (g.1 *ᵥ y) G = 0 → eval (g.1 *ᵥ f.eNNRealIdentity y) G = 0) ∧ ∀ y, aeval y (A * B) = 0 → eval (g.1 *ᵥ y) G = 0 := by
-    obtain ⟨_, ⟨G, submonoidInProof, G2⟩, p1, p2⟩ := existsCutOutInWeightAeval (g := g) den mapsToIdentity (isIntegralRange p) f (S.two.trans_eq fractionRingMvPolynomial_13.1.symm)
+    obtain ⟨_, ⟨G, submonoidInProof, G2⟩, p1, p2⟩ := existsCutOutInWeightAeval (g := g) den argumentInProof_484 (isIntegralRange p) f (S.two.trans_eq fractionRingMvPolynomial_13.1.symm)
       (fun y a b differentiableOnIdentity e i j => (iffSubfieldSubsetClosure p).2 (AffineHeightInlIdentityCondition.evalLePow p ⟨1, by
         filter_upwards [hg y, ap a y, ap b y] with n u v w
         rw [u]

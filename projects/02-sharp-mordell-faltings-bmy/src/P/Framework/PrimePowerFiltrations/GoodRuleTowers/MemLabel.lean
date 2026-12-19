@@ -94,7 +94,7 @@ theorem split (hq : O.Lift ϱ γ q) (C : Finset (OnePoint (ZMod p))) {y : OnePoi
   have hValuationBoundIdentity_3 := fun v hvImpl => (valuationBound v).box h hG (my v hvImpl)
   have instFintypeInProof := fun v => memInProof O h hG 1 hq.isBoundedWeight (matrixIdentityNeZero (1 : stableGLModPow p j) v)
   have grpOverEqSpan := fun v hvImpl => topEqMatrix O h hG (hy v hvImpl)
-  obtain ⟨mem, aevalEqAlgebraMap⟩ := addEqAevalIdentity h hG hq 1 C s
+  obtain ⟨mem, argumentInProof_446⟩ := addEqAevalIdentity h hG hq 1 C s
   have mem' := AtTopMatrixCondition.uMembership (AtTopMatrixCondition.ringHomBound h hG C my s)
   have label : ∀ v ∈ C, O.embed (onePointZMod_11 q (fun E => ϱ • G.up (j + 1) E) 1 v ⊞₂ y v) =
       O.Z.F γ (matrixIdentity_10 (1 : stableGLModPow p j) v) ⊞₂ O.embed (y v) ⊞₂ ϱ • V' O 1 := fun v hvImpl => by
@@ -108,7 +108,7 @@ theorem split (hq : O.Lift ϱ γ q) (C : Finset (OnePoint (ZMod p))) {y : OnePoi
     (distIdentity_9 h hG O.T mem mem').2.1, labEqCard h hG O.T C my s, boxMidIdentityEq (O.T.embed.mapFiltration (fibZMod p C _ s)),
     boxMidIdentityEq (fibZMod p C _ s),
     T.elimInProof (T.boxKeep grpOverEqSpan s) (aevalIdentity_75 h hG hq.isBoundedWeight 1 C s)]
-  exact congrArg _ aevalEqAlgebraMap.symm
+  exact congrArg _ argumentInProof_446.symm
 private theorem powIdentity_912 {g : stableGLModPow p j} {u : W.M.F} (mem : u ∈ subInProof_15 G g) {x : O.T.N.F} {c : ℝ≥0}
     (e : O.embed u = x ⊞₂ c • V' O g) (hx : finrankIdentityLowRange O g x) (supportIdentity : ∀ i, reduceModP (column g i) ≠ 0 → conePairing x (O.G' (column g i)) = 0) :
     radius u ^ 2 = 2 * c ^ 2 * (j * windowMass η) + radius x ^ 2 := by
@@ -125,17 +125,17 @@ theorem powEqMatrixIdentity (hq : O.Lift ϱ γ q) (g : stableGLModPow p j) (s) :
 theorem powEqCard (hq : O.Lift ϱ γ q) (g : stableGLModPow p j) (C : Finset (OnePoint (ZMod p))) (s) :
     radius (fibZMod p C (onePointZMod_11 q (fun E => ϱ • G.up (j + 1) E) g) s) ^ 2 =
       2 * (C.card * ϱ) ^ 2 * (j * windowMass η) + radius (aevalIdentity_3 O γ g C s) ^ 2 := by
-  obtain ⟨mem, aevalEqAlgebraMap⟩ := addEqAevalIdentity h hG hq g C s
-  exact_mod_cast powIdentity_912 h hG mem aevalEqAlgebraMap (aevalIdentity_75 h hG hq.isBoundedWeight g C s) fun i hi =>
+  obtain ⟨mem, argumentInProof_446⟩ := addEqAevalIdentity h hG hq g C s
+  exact_mod_cast powIdentity_912 h hG mem argumentInProof_446 (aevalIdentity_75 h hG hq.isBoundedWeight g C s) fun i hi =>
     valueEqZero_115 (O.finrankIdentityEqZero h hG g i).1 (fun v _ => ⟨matrixEqZero_132 h hG hq.isBoundedWeight (matrixIdentityNeZero g v) hi,
       (matrixIdentity _ _).trans (O.finrankIdentityEqZero_2 h hG hq.isBoundedWeight g i (matrixIdentityNeZero g v)).2⟩) s
 theorem distIdentity_49 (hq : O.Lift ϱ γ q) (g : stableGLModPow p j) (C : Finset (OnePoint (ZMod p))) (s) :
     dist (fibZMod p C (onePointZMod_11 q (fun E => ϱ • G.up (j + 1) E) g) s)
       ((C.card : ℝ≥0) • onePointZMod_11 q (fun E => ϱ • G.up (j + 1) E) g s) =
       dist (aevalIdentity_3 O γ g C s) (O.Z.F ((C.card : ℝ≥0) • γ) (matrixIdentity_10 g s)) := by
-  obtain ⟨mem, aevalEqAlgebraMap⟩ := addEqAevalIdentity h hG hq g C s
+  obtain ⟨mem, argumentInProof_446⟩ := addEqAevalIdentity h hG hq g C s
   obtain ⟨mem', label⟩ := finsuppSingleEqMatrixIdentity_2 h hG hq g s
-  rw [← (distIdentity_9 h hG O.T mem (AtTopMatrixCondition.uMembership (mem'.smul h hG _))).1, O.T.huMatrixEq, ← LiftingModel.embed, ← LiftingModel.embed, aevalEqAlgebraMap, label,
+  rw [← (distIdentity_9 h hG O.T mem (AtTopMatrixCondition.uMembership (mem'.smul h hG _))).1, O.T.huMatrixEq, ← LiftingModel.embed, ← LiftingModel.embed, argumentInProof_446, label,
     boxIdentity _ (O.Z.F γ _), smul_smul, ← O.Z.smulEq hq.isBoundedWeight _ (matrixIdentityNeZero g s)]
   exact (starIdentity O h hG g).distBound (aevalIdentity_75 h hG hq.isBoundedWeight g C s)
     (memInProof O h hG g (hq.isBoundedWeight.smul _) (matrixIdentityNeZero g s)) _

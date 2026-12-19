@@ -53,7 +53,7 @@ theorem polynomialIdentity_2 [IsAlgClosed K] [CharZero K] {x : L} (hx : Transcen
     ((isAlgebraic_nat _).isIntegral.pow _).mul (alg k).isIntegral
   obtain ⟨χ, hχ⟩ : ∃ χ : _ → L[X], ∀ t, χ t = (minpoly K⟮x⟯ (g t)).map (algebraMap _ L) := ⟨_, fun _ => rfl⟩
   have hYIdentity : ∀ t, χ t ≠ 0 := fun t => hχ t ▸ map_ne_zero (minpoly.ne_zero (ga t))
-  choose P Q LatticeSubmoduleCondition natDegreeEqEval using fun t i => show ∃ P Q : K[X], Q ≠ 0 ∧ (χ t).coeff 0 / (χ t).coeff (i + 1) = aeval x P / aeval x Q by
+  choose P Q LatticeSubmoduleCondition argumentInProof_493 using fun t i => show ∃ P Q : K[X], Q ≠ 0 ∧ (χ t).coeff 0 / (χ t).coeff (i + 1) = aeval x P / aeval x Q by
     obtain ⟨P, Q, e⟩ := (mem_adjoin_simple_iff K _).1 ((minpoly K⟮x⟯ (g t)).coeff 0 / (minpoly K⟮x⟯ (g t)).coeff (i + 1)).2
     rw [hχ, coeff_map, coeff_map]
     by_cases z : Q = 0
@@ -91,7 +91,7 @@ theorem polynomialIdentity_2 [IsAlgClosed K] [CharZero K] {x : L} (hx : Transcen
   refine ⟨_, H' ∘ (Fintype.equivFin _).symm, fun ζ a k => (f _ (O.valuation.comap (algebraMap K L)) ζ (ne_of_mem_of_not_mem a z0)).1 _
     (O.valuation.ne_zero_iff.2 x0) (fun ⟨t, m⟩ => ?_) _, fun O' ζ n r b => ?_⟩
   · have := i3Impl t _ ⟨ζ, a, rfl⟩
-    rw [natDegreeEqEval, map_div₀, div_le_iff₀' (O.valuation.pos_iff.2 (nz _ (LatticeSubmoduleCondition _ _)))] at this
+    rw [argumentInProof_493, map_div₀, div_le_iff₀' (O.valuation.pos_iff.2 (nz _ (LatticeSubmoduleCondition _ _)))] at this
     simp only [Valuation.comap_apply, map_div₀]
     rw [div_mul_eq_mul_div, div_le_iff₀' (O.valuation.pos_iff.2 (q0 t)), pow_add, mul_assoc, ← mul_pow, ← map_mul, ← mul_assoc]
     exact ((finrankEqProd t _ (i1Impl t) m).trans this).trans (mul_le_mul_left (hj t) _)
@@ -107,13 +107,13 @@ theorem polynomialIdentity_2 [IsAlgClosed K] [CharZero K] {x : L} (hx : Transcen
       exact (conj (ga t).isAlgebraic e).imp fun _ e => (congrArg _ e).trans_le y
     have primrecGtUnpair := w2Impl ((taylor c (Q t (i t))).comp (C a * X)) (j t)
     rw [comp_C_mul_X_coeff, aeval_comp, map_mul (aeval _), aeval_C, aeval_X, mul_div_cancel₀ _ a1, ← eval_map_algebraMap, ev] at primrecGtUnpair
-    rw [← div_le_iff₀' (W.valuation.pos_iff.2 (i2Impl t)), ← map_div₀, natDegreeEqEval, map_div₀, div_le_iff₀' (W.valuation.pos_iff.2 (nz _ (LatticeSubmoduleCondition _ _))),
+    rw [← div_le_iff₀' (W.valuation.pos_iff.2 (i2Impl t)), ← map_div₀, argumentInProof_493, map_div₀, div_le_iff₀' (W.valuation.pos_iff.2 (nz _ (LatticeSubmoduleCondition _ _))),
       ← ev (P _ _), eval_map_algebraMap, aeval_eq_sum_range, Finset.sum_range]
     refine W.valuation.map_sum_le fun m _ => le_trans ?_ (mul_le_mul_left primrecGtUnpair _)
     have := (w1Impl (_ * a ^ m.1) (a ^ (j t + (i t + 1)) * ζ ^ (i t + 1))).2 (by simpa only [map_mul, map_pow, Valuation.comap_apply] using k ⟨t, m⟩)
     simp only [map_mul, map_pow, map_div₀, Algebra.smul_def, submoduleExpSym] at this ⊢
     rwa [div_mul_eq_mul_div, div_le_iff₀' (W.valuation.pos_iff.2 (q0 t)), pow_add, mul_assoc, ← mul_pow, ← mul_assoc] at this
-  clear k q0 natDegreeEqEval ev i2Impl
+  clear k q0 argumentInProof_493 ev i2Impl
   obtain ⟨s, -, u⟩ := Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to (s := Finset.univ) (f := fun t => σ t ∘ H) (n := l)
     (fun t _ => hS _) (by simp)
   obtain ⟨t₀, u0⟩ := Finset.card_pos.1 (Nat.zero_lt_of_lt u)

@@ -9,7 +9,7 @@ variable {g r : ℕ}
 open MvPolynomial
 
 namespace N
-theorem aevalNeEval (b : MvPolynomialSubringCondition_2) {M : ℕ} (M0 : 0 < M) {𝒯 : Finset (Finset (toLexInProof g M))} (submoduleInProof_8 : OffMonoBaseVarTData g r M 𝒯) {W : Set (Pt (g + r))}
+theorem aevalNeEval (b : MvPolynomialSubringCondition_2) {M : ℕ} (M0 : 0 < M) {𝒯 : Finset (Finset (toLexInProof g M))} (argumentInProof_510 : OffMonoBaseVarTData g r M 𝒯) {W : Set (Pt (g + r))}
     (hW : W ⊆ upperLeftSiegelDomain g r) (g₁ r₁ : ℕ) : ∃ (M' δ : ℕ) (β : Type) (_ : Fintype β), 0 < M' ∧ ∀ s ∈ upperLeftSiegelDomain g₁ r₁,
       ∃ f : β → MvPolynomial (elimAddCases (g₁ + g) (r₁ + r) M') ℂ, (∀ k, (f k).totalDegree ≤ δ) ∧
         (∀ T ∈ W, ∀ k, eval (co M' (boundedDegreeMembership s T)) (f k) = 0) ∧ ∀ s' ∈ upperLeftSiegelDomain g₁ r₁, ∀ T ∈ upperLeftSiegelDomain g r,
@@ -39,7 +39,7 @@ theorem aevalNeEval (b : MvPolynomialSubringCondition_2) {M : ℕ} (M0 : 0 < M) 
       (q k.1 s hs T (hW hT) k.2).elim fun n h => h.trans (by rw [(p1 _ k.2.2).2 T hT, mul_zero])) fun k => by
         simp [hκ _ (none, k.1) (.inr rfl) s hs T (hW hT), mul_left_comm], fun s' hs' T hT h => ?_⟩⟩
   obtain ⟨⟨c, h1⟩, ⟨c', h2⟩, c'', h3⟩ := And.intro ((hCInProof_9.off s hs).2 none) (And.intro ((hCInProof_9.off s' hs').2 none)
-    ((submoduleInProof_8.off T hT).2 none))
+    ((argumentInProof_510.off T hT).2 none))
   have h4 : ∀ k, co (M * M₁) s' k = co _ s' (none, c) / co _ s (none, c) * co _ s k := fun k => by
     have := h (.inr (c'', k, (none, c)))
     simp only [Sum.elim_inr, map_sub, map_mul, eval_C, eval_X, hκ _ (none, c'') (.inr rfl) s' hs' T hT] at this

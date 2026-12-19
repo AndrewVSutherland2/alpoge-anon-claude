@@ -210,7 +210,7 @@ theorem subIff_2 {V : CoeffConstantZeroCondition D.n} (o : D.SubSubmoduleConditi
   · rw [← sub_add_cancel x y]
     exact add_mem (TorCondition.submoduleBound hm m) (subDep_2 hy).2.2
 
-theorem powBoundInProof_10 (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (smImpl : MatrixCondition_3) (ltOfLeOfNeSubAddCancel : PrimesIntegralIdentityCondition) : PrimesSubCondition := fun D => by
+theorem powBoundInProof_10 (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondition) (leCiSupBddAboveRangeLe : LieDerivationCondition) (lv : F.MemCongruenceSubgroupIff) (dimInProof_3 : F.LieSubmoduleSubmoduleCondition) (mulVecLinArithmeticAction : F.SymplecticGroupSubDepCondition) (smImpl : MatrixCondition_3) (argumentInProof_482 : PrimesIntegralIdentityCondition) : PrimesSubCondition := fun D => by
   obtain ⟨c, PP, hc, R⟩ := fractionRingAlgebraMap D
   obtain ⟨a, ha⟩ := smImpl D
   choose C1 h1 using fun P : memPts D.n => powBoundInProof_36 leCiSupBddAboveRangeLe P hc
@@ -222,14 +222,14 @@ theorem powBoundInProof_10 (fractionRingAlgebraMap : SubmoduleIsHomogeneousCondi
   have o' := (TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g ((dimInProof_3 D U y o).1 x m).1).1
   have e := (mulVecLinArithmeticAction D D _ U y ((lv D 1).2 γ g) o).2.2.2.1
   rw [TorCondition.matrixEqArithmeticAction] at e
-  obtain ⟨V, a1, a2, d'⟩ := (((ltOfLeOfNeSubAddCancel D).2 x m.1).2 N₁ ofRealIdentity).1 γ hγ
+  obtain ⟨V, a1, a2, d'⟩ := (((argumentInProof_482 D).2 x m.1).2 N₁ ofRealIdentity).1 γ hγ
   obtain ⟨b1Impl, b2Impl⟩ := subIff_2 o' (TorCondition.aevalMemO g o.1) (e ▸ Submodule.map_mono hm) ((TorCondition.algebraicIndependentEqZero lv mulVecLinArithmeticAction g o).2.1.le ⟨x, m, rfl⟩).2 a1 a2
   have l := Finset.le_sup (f := C1) hP
   have s1 := mono (Y := PP.sup C1 * (X + N₁) ^ 2) (h1 P _ _ X r o' (TorCondition.mulVecLinInProof g d)).1 (by gcongr; omega)
   have s2 := mono (Y := PP.sup C1 * (X + N₁) ^ 2) (h1 P _ _ N₁ r (submoduleSpanInduction a1) d').1 (by gcongr; omega)
-  obtain ⟨N, nb, totalDegreeIffEval⟩ := (ha _ _ (submoduleEqTop (mono s1 (Nat.le_add_left _ _)) (mono ((ha _ _ (mono s2 (Nat.le_add_left _ _))).2 _
+  obtain ⟨N, nb, argumentInProof_518⟩ := (ha _ _ (submoduleEqTop (mono s1 (Nat.le_add_left _ _)) (mono ((ha _ _ (mono s2 (Nat.le_add_left _ _))).2 _
     (mono ((ha _ _ s1).2 _ s1).2 (Nat.le_add_right _ _))).1 (Nat.le_add_right _ _)))).1 _ (submoduleSpanInduction b1Impl)
-  have := (((ltOfLeOfNeSubAddCancel D).2 _ b1Impl.1).2 N ⟨_, b1Impl, b2Impl, totalDegreeIffEval⟩).1 γ⁻¹ (inv_mem hγ)
+  have := (((argumentInProof_482 D).2 _ b1Impl.1).2 N ⟨_, b1Impl, b2Impl, argumentInProof_518⟩).1 γ⁻¹ (inv_mem hγ)
   rw [← TorCondition.arithmeticActionIdentity, inv_mul_cancel, TorCondition.arithmeticActionEqEval] at this
   exact ⟨N, this, nb.trans (hk _)⟩
 

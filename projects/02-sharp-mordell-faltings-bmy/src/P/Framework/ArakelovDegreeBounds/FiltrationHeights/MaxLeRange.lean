@@ -81,8 +81,8 @@ variable (hm : totalRank L = 1)
 include hm
 
 theorem inlBoundLeAdd (hδ : 0 < δ) (x : L2Filtration L) : radius (x.discretize δ 0 hδ).shiftByNegFirstMoment ≤ radius x.shiftByNegFirstMoment + δ := by
-  have isOpenMemTarget := (L2Filtration.distBound_2 hm _ _).trans (L2Filtration.distLeMul (θ := 0) hδ x)
-  rw [hm, Real.sqrt_one, mul_one, dist_comm] at isOpenMemTarget
+  have argumentInProof_479 := (L2Filtration.distBound_2 hm _ _).trans (L2Filtration.distLeMul (θ := 0) hδ x)
+  rw [hm, Real.sqrt_one, mul_one, dist_comm] at argumentInProof_479
   linarith [dist_triangle (x.discretize δ 0 hδ).shiftByNegFirstMoment x.shiftByNegFirstMoment 0, show radius x.shiftByNegFirstMoment = dist x.shiftByNegFirstMoment 0 from rfl,
     show radius (x.discretize δ 0 hδ).shiftByNegFirstMoment = dist (x.discretize δ 0 hδ).shiftByNegFirstMoment 0 from rfl]
 

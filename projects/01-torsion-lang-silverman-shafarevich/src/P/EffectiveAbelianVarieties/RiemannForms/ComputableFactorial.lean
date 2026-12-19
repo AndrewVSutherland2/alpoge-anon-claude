@@ -55,8 +55,8 @@ theorem levelComputable (h : IsWeightedHomogeneousLogHeightTheory.ComputableCond
   have g₁ : 8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A ≤ 32 * n := by omega
   have g₄ : 8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A * 4 ≤ 32 * n := by omega
   obtain ⟨Ω, factor, own, k⟩ := matrixNumberField n n K A σ U t u hb hA hK good x
-  obtain ⟨j, mapsToIdentity, pr⟩ := existsMatrixOfReal factor.1
-  refine ⟨Ω, j, factor, ?_, mapsToIdentity, ?_⟩
+  obtain ⟨j, argumentInProof_484, pr⟩ := existsMatrixOfReal factor.1
+  refine ⟨Ω, j, factor, ?_, argumentInProof_484, ?_⟩
   · obtain ⟨M₀, h8Impl, θ⟩ := h (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A)
     obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ := own _ (factorialInProof_21 n + m) M₀ h8Impl
       (le_add_right (le_add_left (by omega))) (le_add_left (hm _ g₁))
@@ -67,13 +67,13 @@ theorem levelComputable (h : IsWeightedHomogeneousLogHeightTheory.ComputableCond
   obtain ⟨M₀, h8Impl, θ⟩ := h (8 * GaloisIsCommMonObjOfIsProperOfTheory.dim A * 4)
   obtain ⟨Λ, p, T, hT⟩ := k _ (finrankIdentity_13 (b := factorialInProof_21 n + m) M₀ h8Impl le_self_add
     (le_add_left (hm _ g₄)))
-  refine (s _ j _ _ (le_add_left (by rw [Fintype.card_sum, Fintype.card_fin]; omega)) pr (mapsToIdentity.existsSubalgebraAlgebraicIndependent.formDet
-    (H := 3 ^ (c * (1 + Y) + D)) M₀ h8Impl (level _) (le_add_right ?_) fun V ⟨hV, N, hN, weierstrassPIdentity⟩ => ?_)).mono le_self_add
+  refine (s _ j _ _ (le_add_left (by rw [Fintype.card_sum, Fintype.card_fin]; omega)) pr (argumentInProof_484.existsSubalgebraAlgebraicIndependent.formDet
+    (H := 3 ^ (c * (1 + Y) + D)) M₀ h8Impl (level _) (le_add_right ?_) fun V ⟨hV, N, hN, argumentInProof_523⟩ => ?_)).mono le_self_add
   · rw [sumInProof_5, ← w]
     exact (Nat.pow_le_pow_left (Nat.le_succ _) _).trans (Nat.pow_le_pow_right (Nat.succ_pos _) (he _ g₄))
   obtain ⟨L, _, z, rfl, deg, metricStrictBound⟩ := p V ((N.toLinearEquiv' (N.invertibleOfIsUnitDet hN.isUnit)).trans T.symm)
     hV fun z => by
-      rw [weierstrassPIdentity, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
+      rw [argumentInProof_523, ← iffAddSubgroupMatrix, ← hT, LinearEquiv.trans_apply, T.apply_symm_apply]
       rfl
   rw [hD] at deg metricStrictBound
   rw [← y] at metricStrictBound
@@ -92,8 +92,8 @@ theorem computableFactorial_29 (hβ : Computable β) (f : ComputableAddSubgroupC
     fun_prop
   refine ⟨fun n k => Q (factorialTowerConst (β n + 8 + k.factorial) + S n + (9 * β n + (F (S n + 16 * β n + k)).factorial)),
     hH, fun n k K _ A σ U t u hb hA hK good x Ω ⟨mvPowerSeriesPderiv, N, hN, ker, exp⟩ => ?_⟩
-  obtain ⟨W, j, factor, low, mapsToIdentity, span⟩ := s n K A σ U t u hb hA hK good x
-  have inside := f _ _ (S n + 16 * β n + k) _ W j Ω (by omega) factor mapsToIdentity (span.mono (by omega))
+  obtain ⟨W, j, factor, low, argumentInProof_484, span⟩ := s n K A σ U t u hb hA hK good x
+  have inside := f _ _ (S n + 16 * β n + k) _ W j Ω (by omega) factor argumentInProof_484 (span.mono (by omega))
     ⟨mvPowerSeriesPderiv, N, hN, ker, fun v hvImpl => by
       obtain ⟨a, ha⟩ := Nat.factorial_dvd_factorial (Nat.le_add_left k (S n + 16 * β n))
       rw [ha, mul_nsmul]

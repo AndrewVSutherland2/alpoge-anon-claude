@@ -22,7 +22,7 @@ theorem letIInProof_3 (F E E' : Type) [Field F] [NumberField F] [Field E] [Numbe
   have : Module.Finite F (E ⊗[F] E' ⧸ M) :=
     Module.Finite.of_surjective (Ideal.Quotient.mkₐ F M).toLinearMap (Ideal.Quotient.mkₐ_surjective F M)
   have hfin : Module.Finite ℚ (E ⊗[F] E' ⧸ M) := Module.Finite.trans F _
-  have existsNumberFieldFinrank : NumberField (E ⊗[F] E' ⧸ M) := @NumberField.mk _ _ ‹_› (by convert hfin; exact Subsingleton.elim _ _)
-  exact ⟨E ⊗[F] E' ⧸ M, inferInstance, existsNumberFieldFinrank, inferInstance, inferInstance, mulIdentity_241, inferInstance, hOfAlgebraMapEqIdentity⟩
+  have argumentInProof_468 : NumberField (E ⊗[F] E' ⧸ M) := @NumberField.mk _ _ ‹_› (by convert hfin; exact Subsingleton.elim _ _)
+  exact ⟨E ⊗[F] E' ⧸ M, inferInstance, argumentInProof_468, inferInstance, inferInstance, mulIdentity_241, inferInstance, hOfAlgebraMapEqIdentity⟩
 
 end Arithmetic.MilnorWood.DiscFormComparison.AdjoinRangeCondition_2

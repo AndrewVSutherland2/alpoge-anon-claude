@@ -132,11 +132,11 @@ structure submoduleAddSubmonoid (D : Dt) (θ : MatrixMvPolynomialCondition D.n �
   sp : ∀ S, D.subMembershipSubalgebra S ↔ ∃ U y, D.IntegralIdentityLogCondition U y ∧ S = fixedFieldMemIcc (D.subMembership 3) (D.submoduleSubmodule U y)
   le : ∀ p ∈ D.X, IsLeast {S | D.subMembershipSubalgebra S ∧ p ∈ S} (D.lieMvPolynomial p)
 variable {D : Dt} {θ : MatrixMvPolynomialCondition D.n ℝ → κ → ℂ} {p q : MatrixMvPolynomialCondition D.n ℝ} {W : Set (MatrixMvPolynomialCondition D.n ℝ)} {U : CoeffConstantZeroCondition D.n}
-theorem aMemSpectrum (f : subgroupRingAut) (bs : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) (alg : PureShimura.CharZeroFamCondition) (t0 : PureShimura.F.LieArithmeticActionCondition) [Fintype κ] {𝒯} (finsuppAntidiagIffDegree : SiegelModularVarieties.F.ModelInProof D.X θ 𝒯)
+theorem aMemSpectrum (f : subgroupRingAut) (bs : SubringBaseCondition) (argumentInProof_465 : CharZeroFamCondition_2) (alg : PureShimura.CharZeroFamCondition) (t0 : PureShimura.F.LieArithmeticActionCondition) [Fintype κ] {𝒯} (finsuppAntidiagIffDegree : SiegelModularVarieties.F.ModelInProof D.X θ 𝒯)
     (h : ∀ W, AdelicGaloisAction.submoduleResidueField D 3 W ↔ SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) W) : submoduleAddSubmonoid D θ := by
   obtain ⟨r, θ', finiteSet, b⟩ := bs D 3 three_pos dvd_rfl
   have e : SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ) = SiegelModularVarieties.F.ClosedImpl D.X (isHomogeneousIdentity θ') := funext fun W =>
-    propext ((h W).symm.trans (evalGt D 3 _ θ' finiteSet three_pos dvd_rfl b W).symm)
+    propext ((h W).symm.trans (argumentInProof_465 D 3 _ θ' finiteSet three_pos dvd_rfl b W).symm)
   have d : ∀ W, SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ) W = SiegelModularVarieties.F.dim D.X (isHomogeneousIdentity θ') W := fun W => by simp only [SiegelModularVarieties.F.dim, SiegelModularVarieties.F.chains, SiegelModularVarieties.F.Subvariety, e]
   obtain ⟨t1, t2⟩ := t0 D 3 _ θ' finiteSet three_pos dvd_rfl b rfl
   exact ⟨(f.submoduleMatrix_13 _ _ _ (f.coeffX_2 _ _ _ _ _ finsuppAntidiagIffDegree).1).2.2.2.1, fun U y n => let ⟨u, v⟩ := alg D 3 _ θ' finiteSet three_pos dvd_rfl b U y n
@@ -171,13 +171,13 @@ theorem submoduleAddSubmonoid.detIdentity_2 [Fintype κ] (k3 : SiegelModularVari
   exact ⟨k, P, a, fun n => Subfield.closure_le.2 ((Set.subset_biUnion_of_mem (u := fun S => (t S : Set ℂ)) m).trans h) (b n), e⟩
 omit s
 
-theorem lowGen (f : subgroupRingAut) (bs : SubringBaseCondition) (evalGt : CharZeroFamCondition_2) (alg : PureShimura.CharZeroFamCondition) (t0 : PureShimura.F.LieArithmeticActionCondition) (dimInProof_3 : PureShimura.F.LieSubmoduleSubmoduleCondition) (dimInProof_5 : PureShimura.F.LieSubmoduleSubmoduleCondition_3) (modelIffSubMembership : ModelAlgebraicNumbersCondition) (up : LieFinrankCondition)
+theorem lowGen (f : subgroupRingAut) (bs : SubringBaseCondition) (argumentInProof_465 : CharZeroFamCondition_2) (alg : PureShimura.CharZeroFamCondition) (t0 : PureShimura.F.LieArithmeticActionCondition) (dimInProof_3 : PureShimura.F.LieSubmoduleSubmoduleCondition) (dimInProof_5 : PureShimura.F.LieSubmoduleSubmoduleCondition_3) (modelIffSubMembership : ModelAlgebraicNumbersCondition) (up : LieFinrankCondition)
     (low : SubringSubCondition_3) (gen : SubfieldSubringCondition) : hImageDisjoint := fun D E j e C valuationLtOne_3 μ R V Z hR hM hj hV hZImpl hZInclusion_2 derivationInProof_3 ⟨oneMemPow, powBoundInProof, oneBound⟩ => by
   classical
   obtain ⟨⟨𝒯, finsuppAntidiagIffDegree⟩, dq, cl, rangeLeStar⟩ := modelIffSubMembership D E j e C valuationLtOne_3
   have b := (C.base 3 three_pos dvd_rfl).1
-  have sD := aMemSpectrum f bs evalGt alg t0 b.model fun W => (evalGt D 3 _ _ _ three_pos dvd_rfl b W).symm
-  have toNNRealInProof := aMemSpectrum f bs evalGt alg t0 finsuppAntidiagIffDegree cl
+  have sD := aMemSpectrum f bs argumentInProof_465 alg t0 b.model fun W => (argumentInProof_465 D 3 _ _ _ three_pos dvd_rfl b W).symm
+  have toNNRealInProof := aMemSpectrum f bs argumentInProof_465 alg t0 finsuppAntidiagIffDegree cl
   replace up := up D E j e C valuationLtOne_3
   replace low := low D E j e C valuationLtOne_3
   replace gen := gen D E j e C valuationLtOne_3

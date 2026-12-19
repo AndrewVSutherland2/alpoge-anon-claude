@@ -13,7 +13,7 @@ variable {K : Type} [Field K] {M : FiniteMassSubmoduleSystem.{0} K} {κ : Type} 
 
 private theorem subLeProd (V : Finset κ → M.Sub Unit) (f : κ → M.toSubmoduleSystem.subalgebraEnd) (c : ℝ)
     (short : ∀ I β, β ∉ I → rank (V I ⊓ Sub.subInProof_18 (f β) ⊥) ≤ c)
-    (atTopAlgebraMap : ∀ I β, β ∉ I → (V I).subInProof_3 (f β) ≤ V (insert β I)) :
+    (argumentInProof_451 : ∀ I β, β ∉ I → (V I).subInProof_3 (f β) ≤ V (insert β I)) :
     ∀ l : List κ, l.Nodup → ∀ I, (∀ β ∈ l, β ∉ I) →
       rank (V I ⊓ Sub.subInProof_18 (l.map f).prod ⊥) ≤ l.length * c ∧
         (V I).subInProof_3 (l.map f).prod ≤ V (I ∪ l.toFinset)
@@ -24,7 +24,7 @@ private theorem subLeProd (V : Finset κ → M.Sub Unit) (f : κ → M.toSubmodu
   | β :: l, hl, I, hI => by
     obtain ⟨hFalseIdentity_2, hl⟩ := List.nodup_cons.1 hl
     obtain ⟨ih₁, ih₂⟩ :=
-      subLeProd V f c short atTopAlgebraMap l hl I fun β' h => hI β' (List.mem_cons_of_mem _ h)
+      subLeProd V f c short argumentInProof_451 l hl I fun β' h => hI β' (List.mem_cons_of_mem _ h)
     have hβ : β ∉ I ∪ l.toFinset := by
       simp only [Finset.mem_union, List.mem_toFinset, not_or]
       exact ⟨hI β List.mem_cons_self, hFalseIdentity_2⟩
@@ -38,7 +38,7 @@ private theorem subLeProd (V : Finset κ → M.Sub Unit) (f : κ → M.toSubmodu
         rw [← Sub.mulIdentity_15]
         exact (Sub.galoisConnectionSub _).l_le inf_le_right
     · rw [Sub.mulIdentity_15, List.toFinset_cons, Finset.union_insert]
-      exact (Sub.monotoneLLe _ ih₂).trans (atTopAlgebraMap _ β hβ)
+      exact (Sub.monotoneLLe _ ih₂).trans (argumentInProof_451 _ β hβ)
 end Chain
 
 section Shift
@@ -111,7 +111,7 @@ theorem boxBlock : LiftCondition_5 := by
   have hPowBound_12 : v ≤ rank (S.Z.box (P.Δ + 3) (2 * P.Δ + 3)) := by
     refine hdescInProof_2.trans (hFIffEqBy.trans (powLePowLeftSuccLeSuccLe ((S.Z.L.lift_le _ hE).trans (S.Z.G.sBoundSubLe ?_))))
     rintro t ⟨ω, ⟨⟨-, hω⟩, -⟩, hd⟩ - β
-    have isOpenMemTarget := abs_le.1 (hd β)
+    have argumentInProof_479 := abs_le.1 (hd β)
     have hDep_3 := hω β
     constructor <;> linarith
   let V : Finset (elimInr dep) → S.Z.N.Sub Unit := fun I => S.Z.G.intermediateFieldGt {t | ∀ β',

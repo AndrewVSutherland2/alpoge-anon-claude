@@ -111,7 +111,7 @@ open Arithmetic Arithmetic.V Arithmetic.V.PadicNormVectorTheory MvPolynomial Hei
 open Fintype (card)
 
 theorem matrixCardMvPolynomial : ExpConditionCondition_7 := by
-  intro matrixCard mvPolynomialInProof_4 mono height submoduleLeSum
+  intro matrixCard argumentInProof_490 mono height submoduleLeSum
   intro A L m X s ι Φ _ _ e ρ y ξ J hA hCoeffMemL hs hX hρ het hξ hy hJImpl
   classical
   have argumentInProof_397 : 0 ≤ Real.log X := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ X))
@@ -131,7 +131,7 @@ theorem matrixCardMvPolynomial : ExpConditionCondition_7 := by
   have hJ1 : 1 ≤ J := le_trans (one_le_pow₀ (by exact_mod_cast hA1)) hsq
   have hs2Impl : (s : ℝ) ^ 2 ≤ J :=
     le_trans (pow_le_pow_left₀ (Nat.cast_nonneg _) (by exact_mod_cast (by omega : s ≤ A)) 2) hsq
-  have hg := mvPolynomialInProof_4 s {i // aeval y (ξ i) ≠ 0} (fun i => aeval y (ξ i.1))
+  have hg := argumentInProof_490 s {i // aeval y (ξ i) ≠ 0} (fun i => aeval y (ξ i.1))
     (Matrix.of fun a i => filterInProof_3 y (v a) (ξ i.1)) (2 * J) (fun i => i.2) hF
   have hxf : x ∘ f = fun i => aeval y (ξ i.1) := funext fun i => (hf i).1
   have hVfImpl : V.submatrix id f = Matrix.of fun a i => filterInProof_3 y (v a) (ξ i.1) := by

@@ -76,7 +76,7 @@ theorem hcomapMax (hH : NeZeroMeasurableConditionCondition) (hP : NeZeroAlgebraM
   have hMulEqLeMaxRight_5 : 3 * (K : ℝ) ≤ a₄ := by rw [hHahnSeriesIdentity_3]; linarith [le_max_right hSubmoduleMatrix_4 (3 * (K : ℝ))]
   have hAddEqLeMaxLeft : a₁ + 2 ≤ elimInProof_8 := by rw [haM]; linarith [le_max_left a₁ hSubmoduleMatrix_4]
   have hAddEqLeMaxRight_2 : hSubmoduleMatrix_4 + 2 ≤ elimInProof_8 := by rw [haM]; linarith [le_max_right a₁ hSubmoduleMatrix_4]
-  obtain ⟨countableAlgebraicNumbers, hBoundedDegreeIdentity_3⟩ : ∃ countableAlgebraicNumbers : ℕ, countableAlgebraicNumbers =
+  obtain ⟨argumentInProof_456, hBoundedDegreeIdentity_3⟩ : ∃ argumentInProof_456 : ℕ, argumentInProof_456 =
       hScInProof_60 * (ce + (hHdimLe_2 + mvPolynomialBound + c₄) + (cG + computableInProof_144) + cS + K + ⌈a⌉₊ + ⌈elimInProof_8⌉₊ + ⌈h₀⌉₊ + 1) +
         1000 * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20) + 1000 * (⌈a₄⌉₊ + computableInProof_144 + cS + 3 * K + 20) +
         c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1) := ⟨_, rfl⟩
@@ -84,15 +84,15 @@ theorem hcomapMax (hH : NeZeroMeasurableConditionCondition) (hP : NeZeroAlgebraM
     (hScInProof_60 * (ce + (hHdimLe_2 + mvPolynomialBound + c₄) + (cG + computableInProof_144) + cS + K + ⌈a⌉₊ + ⌈elimInProof_8⌉₊ + ⌈h₀⌉₊ + 1))
     (1000 * (⌈A'⌉₊ + ⌈ofRealIdentity_2⌉₊ + cG + cS + 20)) (1000 * (⌈a₄⌉₊ + computableInProof_144 + cS + 3 * K + 20))
     (c₄ * (⌈A⌉₊ + ⌈a₄⌉₊ + ce + cS + 1))
-  refine ⟨3 * a₄ + 10, countableAlgebraicNumbers, ?_⟩
+  refine ⟨3 * a₄ + 10, argumentInProof_456, ?_⟩
   intro B
   obtain ⟨x₁, hx₁⟩ := modularGroup B
   obtain ⟨x₂, hx₂⟩ := submoduleMatrix_21 B
-  obtain ⟨x₃, hx₃⟩ := hMvPolynomialIdentity_37 (hHdimLe_2 + mvPolynomialBound + c₄) (cG + computableInProof_144) K (by omega) ϑ h₀ a elimInProof_8 hValuePos_4 hAddEqBy_202 countableAlgebraicNumbers hDegreeStrictBound B
-  obtain ⟨x₄, hSubalgebraEqLeTrans_4⟩ := maxLog_3 C₃ c₂ cG cS hG1Impl CP ϑ A' ofRealIdentity_2 h₀ countableAlgebraicNumbers hValuePos_4 (by linarith) hAddEqLeMaxRight_3 hAddBound_56 B
+  obtain ⟨x₃, hx₃⟩ := hMvPolynomialIdentity_37 (hHdimLe_2 + mvPolynomialBound + c₄) (cG + computableInProof_144) K (by omega) ϑ h₀ a elimInProof_8 hValuePos_4 hAddEqBy_202 argumentInProof_456 hDegreeStrictBound B
+  obtain ⟨x₄, hSubalgebraEqLeTrans_4⟩ := maxLog_3 C₃ c₂ cG cS hG1Impl CP ϑ A' ofRealIdentity_2 h₀ argumentInProof_456 hValuePos_4 (by linarith) hAddEqLeMaxRight_3 hAddBound_56 B
   obtain ⟨hLogBound_135, hRpowAdd⟩ := logBound_346 c₂ CP ϑ hValuePos_4
-  obtain ⟨x₅, hSubalgebraEqLeTrans_8⟩ := logLogCondition c₂' computableInProof_144 cS hG2Impl ϑ A a₄ (2 * max CC 0) K countableAlgebraicNumbers hValuePos_4 hScInProof_4 hAK hMulEqLeMaxRight_5 hAddBound_58 B
-  obtain ⟨x₆, hSubalgebraEqLeTrans_9⟩ := hMapSubLeIdentity A a₄ ce cS countableAlgebraicNumbers (by omega) hAddBound_61 B
+  obtain ⟨x₅, hSubalgebraEqLeTrans_8⟩ := logLogCondition c₂' computableInProof_144 cS hG2Impl ϑ A a₄ (2 * max CC 0) K argumentInProof_456 hValuePos_4 hScInProof_4 hAK hMulEqLeMaxRight_5 hAddBound_58 B
+  obtain ⟨x₆, hSubalgebraEqLeTrans_9⟩ := hMapSubLeIdentity A a₄ ce cS argumentInProof_456 (by omega) hAddBound_61 B
   obtain ⟨x₈, hLogBound_129⟩ := logBound_239
   obtain ⟨x₇, hMaxInProof_6⟩ := eLeLog (max CC 0 * (max CP 0 + 2) + 2) δ ϑ β₀ B hδ hValuePos_4 hβ₀ hLe_68
   refine ⟨max (max (max x₁ x₂) (max x₃ x₄)) (max (max hLogBound_135 x₅) (max x₆ (max x₇ (max x₈ 100)))), ?_⟩
@@ -151,7 +151,7 @@ theorem hcomapMax (hH : NeZeroMeasurableConditionCondition) (hP : NeZeroAlgebraM
   · intro q _ hq1Impl hq2Impl w sc h hS J
     obtain ⟨sc', hn', hT', hY', heImpl, hByIdentity, hSE, hxTImpl, hLLeY, hTY, hSubmoduleDepMembership, hMaxEqBy_2, hSup, hNeZeroMeasurableCondition⟩ :=
       hx₃ x hx3 η hη₁ hη₂ n hn₁ hn₂ w sc h hS k₀ hk₀ hSideHM
-    have hHaIdentity_2 : x ^ countableAlgebraicNumbers ≤ sc'.T := by rw [hT']; exact hxTImpl
+    have hHaIdentity_2 : x ^ argumentInProof_456 ≤ sc'.T := by rw [hT']; exact hxTImpl
     have hLogEqHY : 0 < Real.log sc'.Y := by rw [hY']; exact hLLeY
     have hLogEqHT_2 : Real.log sc'.T ≤ Real.log sc'.Y := by rw [hT', hY']; exact hTY
     have hYB' : Real.log sc'.Y ≤ B * Real.log x := by rw [hY']; exact hSubmoduleDepMembership
@@ -193,7 +193,7 @@ theorem hcomapMax (hH : NeZeroMeasurableConditionCondition) (hP : NeZeroAlgebraM
     obtain ⟨EsImpl, E, ρ, o, ε, hScInProof_30, hScInProof_32, hE0, hE1, hModularFormEqBy, kInProof, hTsupportEqBallSubsetBall, hONonneg_2, hOLePow, hε0, hMulLeOne_6, ⟨S₃⟩⟩ :=
       hSubalgebraEqLeTrans_8 x hSubalgebraEqLeTrans_2 η hValueNonneg_21 n hn₁ hn₂ w sc' _ hn' hHaIdentity_2 hLogEqHY hLogEqHT_2 hYB' hSup q hq1Impl hq2Impl r N M' g realInProof_104 G' _ hrn hN hM'
         hTotalDegreeLeG hgr hPowIdentity_558 hbEq_2 hMaxEqHG hScExp_4 hEcImpl hLeRflIdentity_57 S₂
-    have hScInProof_19 : 1 ≤ countableAlgebraicNumbers := by omega
+    have hScInProof_19 : 1 ≤ argumentInProof_456 := by omega
     have hTBound_2 : (100 : ℝ) ≤ sc.T := by
       have := pow_le_pow_right₀ hx1Impl hScInProof_19
       rw [pow_one] at this; linarith only [this, hS.tEqLeSelfPowLe, hLeTransIdentity_6]

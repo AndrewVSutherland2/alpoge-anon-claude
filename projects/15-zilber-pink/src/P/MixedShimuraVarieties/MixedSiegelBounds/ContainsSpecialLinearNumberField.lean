@@ -105,7 +105,7 @@ theorem polynomialIdentity_2 (H : filterInProof_5) (valuationLtOne : ContainsSpe
   obtain ⟨realInProof_37, impCastHomEq, -⟩ := matrixLeT H.h0 inrEqB
   obtain ⟨z1Impl, z2Impl⟩ := pNeNatDegree H.h0 (n := 8 * M ^ 2) (by have := lv.1; positivity)
   rw [show ex (1 / ((8 * M ^ 2 : ℕ) : ℂ)) = ThetaGaloisOrbits.mvPolynomialInProof_7 M by rw [ThetaGaloisOrbits.mvPolynomialInProof_7]; push_cast; rfl] at z1Impl z2Impl
-  obtain ⟨m', hm, a', e₁, e₂, e₃, rfl, rfl, ez, evalEqFderiv⟩ : ∃ m' ≤ μ + ν + 1, ∃ (a' : Fin m' → ℂ) (e₁ : Fin μ → Fin m')
+  obtain ⟨m', hm, a', e₁, e₂, e₃, rfl, rfl, ez, argumentInProof_463⟩ : ∃ m' ≤ μ + ν + 1, ∃ (a' : Fin m' → ℂ) (e₁ : Fin μ → Fin m')
       (e₂ : Fin ν → Fin m') (e₃ : Fin m'), a = a' ∘ e₁ ∧ ρ = a' ∘ e₂ ∧ a' e₃ = ThetaGaloisOrbits.mvPolynomialInProof_7 M ∧ ∀ P : ℂ → Prop,
         (∀ i, P (a i)) → (∀ i, P (ρ i)) → P (ThetaGaloisOrbits.mvPolynomialInProof_7 M) → ∀ i, P (a' i) :=
     ⟨_, le_rfl, Fin.cons (ThetaGaloisOrbits.mvPolynomialInProof_7 M) (Fin.append a ρ), fun i => (Fin.castAdd ν i).succ, fun i => (Fin.natAdd μ i).succ, 0,
@@ -147,7 +147,7 @@ theorem polynomialIdentity_2 (H : filterInProof_5) (valuationLtOne : ContainsSpe
       sl := q4Impl, hu := q2Impl, hp := q1Impl, hq := aMembership, natDegreeEqEval := w, full := full, hb := by omega
       h𝒢 := fun P h => ⟨submoduleInProof_170 (h𝒢 P h).1 lR lR, (h𝒢 P h).2⟩
       offInProof := inlEqA, pair := hOff_4
-      alg := evalEqFderiv (· ∈ F.AlgebraicNumbersImpl) (fun j => dg.vanishingIdealIff (.inl j)) realInProof_37.vanishingIdealIff (z1Impl.vanishingIdealIff ())
+      alg := argumentInProof_463 (· ∈ F.AlgebraicNumbersImpl) (fun j => dg.vanishingIdealIff (.inl j)) realInProof_37.vanishingIdealIff (z1Impl.vanishingIdealIff ())
       mvPolynomialInProof_7 := ez, mem := j2Impl, matrixCons := hValuationSubringGtPowerSeries, ne := ⟨hc, hc', hi, hi'⟩ }
   have hAckBound := bbImpl.E 1
   have c1 : Fintype.card (Fin m' ⊕ Fin D.n) ≤ E 1 b := by rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_fin]; omega
@@ -156,19 +156,19 @@ theorem polynomialIdentity_2 (H : filterInProof_5) (valuationLtOne : ContainsSpe
     rw [Fintype.card_sum, Fintype.card_fin]; omega
   have D1 : matrixInProof_16 (Sum.elim a' S.y) (d * b * (8 * M ^ 2)) := ((kLeFinrank.elim realInProof_37).elim z1Impl).subringLinearMap le_rfl fun k h => by
     rintro (j | j)
-    exacts [evalEqFderiv (· ∈ k) (fun j => h (.inl (.inl (.inl j)))) (fun j => h (.inl (.inr j))) (h (.inr ())) j,
+    exacts [argumentInProof_463 (· ∈ k) (fun j => h (.inl (.inl (.inl j)))) (fun j => h (.inl (.inr j))) (h (.inr ())) j,
       h (.inl (.inl (.inr (j, i))))]
   have e5 : E 4 (E 1 b) = E 5 b := SiegelOptimalBounds.addIdentity_3 4 1 b
   have D2 : matrixInProof_16 (Sum.elim a' S.y') (U * d) := (matrixLeT H.h0 (iso _ _ _ _ hAckBound c1 (c3Impl _ hValueNeZero_40)
     (by rw [Fintype.card_fin]; omega) (Sum.elim a' S.y) (Sum.elim (Sum.elim S.x S.x') S.y') Sum.inr _ _ (leOfEqSumDiv H.h0 D1)
-    fun I hI coeffEqSupport j => S.inrMemI (fun j => D1.vanishingIdealIff (.inr j)) hI coeffEqSupport j)).1.subringLinearMap (by
+    fun I hI argumentInProof_455 j => S.inrMemI (fun j => D1.vanishingIdealIff (.inr j)) hI argumentInProof_455 j)).1.subringLinearMap (by
       have : E 5 b * (b * (8 * M ^ 2)) ≤ U := spanUniv_9 (SiegelOptimalBounds.polynomialIdentity_2 bbImpl (Le.mono (j := 5) (Le.mul (Le.subInProof_2 le_rfl)
         (Le.mul (Le.subInProof_2 (SiegelOptimalBounds.rBound 5 b)) (Le.mul Le.of_le_65536 (Le.pow (Le.subInProof_2 (SiegelOptimalBounds.cardLeMinpoly 5 (CoreConditionGeneralPosition.trans lR))) Le.of_le_65536))))))
       rw [e5]
       exact le_trans (le_of_eq (by ring)) (Nat.mul_le_mul_right d this)) fun k h => by
     rintro (j | j)
     exacts [h (.inl (.inl j)), h (.inr j)]
-  have H1 : CoeffWeightedHomogeneousComponent a' (t + U) := evalEqFderiv (prodMemF · ≤ t + U) (fun j => (ha j).trans (by linarith))
+  have H1 : CoeffWeightedHomogeneousComponent a' (t + U) := argumentInProof_463 (prodMemF · ≤ t + U) (fun j => (ha j).trans (by linarith))
     (fun j => (impCastHomEq j).trans (by linarith)) (by rw [z2Impl]; linarith)
   have H2 := ih subInProof_23 D₁ (E 3 (E 1 b)) (leTransSubmodule f2 (SiegelOptimalBounds.cardLeMinpoly 3 (SiegelOptimalBounds.rBound 1 b))) m' (SiegelOptimalBounds.cardLeMinpoly 3 (by omega)) (S.valueEqZero_46 _)
     (fun _ h => h.1) a' (U * d) (t + U) q ⟨aMembership.1, fun _ h => h.2⟩ (by linarith) H1 (D2.subringLinearMap le_rfl fun k h => by
@@ -188,7 +188,7 @@ theorem polynomialIdentity_2 (H : filterInProof_5) (valuationLtOne : ContainsSpe
       exact SiegelOptimalBounds.stepIffWIdentityLe _ (SiegelOptimalBounds.monotoneNatOfLeSuccXBoundLe (by norm_num) b)
   obtain ⟨B1Impl, B2Impl, -⟩ := matrixLeT H.h0 (iso _ _ _ _ hAckBound c2 (c3Impl _ n0) (by rw [Fintype.card_fin]; omega)
     (Sum.elim a' S.y') (Sum.elim (Sum.elim S.x S.x') S.y) Sum.inr _ _
-    (sumLeCardNsmulNsmulEqMul H.h0 D2 H3Impl (by positivity) (spanUniv_9 (SiegelOptimalBounds.up c2))) fun I hI coeffEqSupport j => S.inrMemI_2 hI coeffEqSupport j)
+    (sumLeCardNsmulNsmulEqMul H.h0 D2 H3Impl (by positivity) (spanUniv_9 (SiegelOptimalBounds.up c2))) fun I hI argumentInProof_455 j => S.inrMemI_2 hI argumentInProof_455 j)
   have MatrixDetCondition := heightLogHeight_6 H.h0 (x := S.y) (B1Impl.subringLinearMap le_rfl fun k h j => h (.inr j)) fun j => B2Impl (.inr j)
   rw [show rtImpl S.y = _ from (mulDivMulLeftEq (invNeZeroDivEqInvMul hi)).trans hMatrixCons, e5] at MatrixDetCondition
   have e6 : ((E 5 b : ℕ) : ℝ) ≤ U := Nat.cast_le.2 (spanUniv_9 (SiegelOptimalBounds.up le_rfl))

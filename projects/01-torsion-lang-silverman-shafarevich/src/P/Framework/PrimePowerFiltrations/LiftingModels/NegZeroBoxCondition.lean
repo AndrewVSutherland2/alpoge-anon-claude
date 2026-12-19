@@ -121,9 +121,9 @@ theorem finrankIdentityMatrix {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) 
     conePairing (x ⊞₂ y) (x' ⊞₂ y') = conePairing x x' + conePairing y y' ∧ (x ⊞₂ y) ⊞₂ (x' ⊞₂ y') = (x ⊞₂ x') ⊞₂ (y ⊞₂ y') := by
   refine (distIdentity_39 (smulBoxIdentityGe _ _).coneGen (O.evalIffSmul_7 h hG g) ?_ ⟨a, b, rfl⟩ ⟨a', b', rfl⟩ hy hy').2
   rintro _ ⟨a, b, rfl⟩ y hy
-  obtain ⟨topInProof, off⟩ := O.finrankIdentityEqZero h hG g 1
-  have comapBoundZeroLeOneLe := (topInProof.sEqStep _).1 (off _ ((hG.matrixGtIndicatorBase h j.le_succ).1.eqv.submoduleZModFinrankIdentity_8 g one_ne_zero)).1
-  rw [matrixIdentity, RadialMetricAction.ConePairingsCancelAt.matrixBound (valueEqZero_12 topInProof b) ((RadialMetricAction.ConePairingsCancelAt.smul comapBoundZeroLeOneLe a).stepCondition b) ((hy 1).1.stepCondition b),
+  obtain ⟨argumentInProof_516, off⟩ := O.finrankIdentityEqZero h hG g 1
+  have comapBoundZeroLeOneLe := (argumentInProof_516.sEqStep _).1 (off _ ((hG.matrixGtIndicatorBase h j.le_succ).1.eqv.submoduleZModFinrankIdentity_8 g one_ne_zero)).1
+  rw [matrixIdentity, RadialMetricAction.ConePairingsCancelAt.matrixBound (valueEqZero_12 argumentInProof_516 b) ((RadialMetricAction.ConePairingsCancelAt.smul comapBoundZeroLeOneLe a).stepCondition b) ((hy 1).1.stepCondition b),
     matrixIdentity_2, matrixIdentity_2, matrixIdentity y, matrixIdentity y, (hy 0).2, (hy 1).2]
   simp
 theorem matrixIdentity_230 {y y' : O.T.N.F} (hy : O.NegZeroBoxCondition g y) (hy' : O.NegZeroBoxCondition g y') (a a' : ℝ≥0) :

@@ -256,7 +256,7 @@ private theorem algOfSizeGen_3 {G : ℕ → ℕ} (hG : IsGrowthFunction G) (hL :
   exact ⟨hdivImpl, (algOfSizeNatAbs hL hi (algOfSize (hG.lt_apply _).le (algOfSize_82 hL hi hn).2) hdivImpl).1⟩
 
 theorem hGHsizeScheme : BoundConditionCondition := by
-  intro hGHsize schemeInProof_4 singleInProof_7 hGHsizeScheme_3 G G₁ H G' hA hGGIndep hGHsizeScheme_2 values foldrInProof_3 shortHGG_2 matrixCard matrixEqFinitePlace mvPolynomialInProof_4 adjoin
+  intro hGHsize schemeInProof_4 singleInProof_7 hGHsizeScheme_3 G G₁ H G' hA hGGIndep hGHsizeScheme_2 values foldrInProof_3 shortHGG_2 matrixCard matrixEqFinitePlace argumentInProof_490 adjoin
     X E Φ r g v Λ J algebraMapInProof_156 hΦ hvImpl hΛ hform
   obtain ⟨hG, hH, hPreimageIdentity, hGH, hPowBound_114⟩ := valuationConditionBound hA
   obtain ⟨hJumpIdentity_2, hJ0Impl, hJ1⟩ := powBoundInProof_1849 hH hPowBound_114 algebraMapInProof_156
@@ -506,7 +506,7 @@ theorem hGHsizeScheme : BoundConditionCondition := by
     · exact algOfSize (hG.iterate_mono (i := 5) (j := 10) (by norm_num) le_rfl) (hMatrixDetDistinct_6 f hHsize_2 hf k)
     · rw [hcoefImpl k]
       exact (hfc k).2.2
-  have hSphereMembership := mvPolynomialInProof_4 X' E Φ' (G^[10] g₁) r powIdentity_6 cn (fun k => ε.j (f₀ k)) γ b (c₀ i₀) Λ J hSizeDimIdentity hPowEqUnfold hPowEqLtTwoPowSelf
+  have hSphereMembership := argumentInProof_490 X' E Φ' (G^[10] g₁) r powIdentity_6 cn (fun k => ε.j (f₀ k)) γ b (c₀ i₀) Λ J hSizeDimIdentity hPowEqUnfold hPowEqLtTwoPowSelf
     (hHsize.trans (hG.iterate_mono (i := 1) (j := 10) (by norm_num) le_rfl))
     (fun i => ⟨algOfSize ((by omega : g ≤ g₁).trans (hG.le_iterate 10 g₁))
         (ε.size g _ (hΦ.1.2 _ (hHsize_4 i))),

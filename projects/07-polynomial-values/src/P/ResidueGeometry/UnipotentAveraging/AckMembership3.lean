@@ -62,9 +62,9 @@ theorem _root_.Arithmetic.ScaleRegime.submoduleMatrixLeLam_2 (k c : ℕ) (hk : 2
   clear hAddLeArithmetic hAddLeArithmetic_3 hArithmetic_2
   unfold Arithmetic.ScaleRegime.MatrixDerivationCondition at sq sq'
   have ht := hs.valuePos_5
-  obtain ⟨w, hw, isOpenMemTarget, sqrtLog_7, red⟩ := hQ 𝒮 B z R _ valueNonpos hq hq' (by linarith [sq_nonneg (Arithmetic.ScaleRegime.sumIffAeval s)]) hz
+  obtain ⟨w, hw, argumentInProof_479, sqrtLog_7, red⟩ := hQ 𝒮 B z R _ valueNonpos hq hq' (by linarith [sq_nonneg (Arithmetic.ScaleRegime.sumIffAeval s)]) hz
     (by linarith [hs.oneLeLam k]) (by linarith) fix
-  refine ⟨w, hw.mono ?_ ?_, isOpenMemTarget.trans (hs.powLePowOfLeOneInvPosLe_2 hk), sqrtLog_7.trans ?_, red.mono (hs.powLePowOfLeOneInvPosLe_2 (by omega)) fun _ h => h⟩
+  refine ⟨w, hw.mono ?_ ?_, argumentInProof_479.trans (hs.powLePowOfLeOneInvPosLe_2 hk), sqrtLog_7.trans ?_, red.mono (hs.powLePowOfLeOneInvPosLe_2 (by omega)) fun _ h => h⟩
   · linarith [hs.lamBound_10, hs.lam_pow_le_lam_pow hk, hs.oneLeLam k]
   · linarith [hs.lamBound_7 (show c < c + C₁ + 1 by omega), hs.lamBound_7 (show C₁ < c + C₁ + 1 by omega),
       hs.oneLeLam (c + C₁ + 1)]
@@ -104,7 +104,7 @@ theorem _root_.Arithmetic.ScaleRegime.ackMembership (a' : ℕ)
   have hOneBoundIdentity_2 := sqrtLog_7 𝒮 j hj.le _ _ _ G (oneBound_19 n j) (by linarith [hs.mulLeOne_2 (show 0 < a₁ + a' + 2 by omega)])
     hG.lift
   rw [valuationIdentity_3, hs.lamIdentity] at hCoordSmall
-  choose valueNonpos fix isOpenMemTarget sh using fun p => hloc p (𝒮 p).W (𝒮 p).T j hj B
+  choose valueNonpos fix argumentInProof_479 sh using fun p => hloc p (𝒮 p).W (𝒮 p).T j hj B
   obtain ⟨y, hy, hDistBound_3, hCardIdentity_43, hValueNonposSmall⟩ := hQ 𝒮 B z _ valueNonpos hq (s.leAddLeftLamIdentityLe n C₀ _) (small _ (sumLeCard n j))
     (small _ ((Nat.le_succ _).trans (sumLeCard n j)))
     (hz.mono le_rfl (hs.lamBound_8 (by omega) (by omega)))
@@ -114,7 +114,7 @@ theorem _root_.Arithmetic.ScaleRegime.ackMembership (a' : ℕ)
   obtain ⟨⟨hp₁, hp₂⟩, hp₃, hp₄, -⟩ := hp
   obtain ⟨E, hE⟩ := hat _ B.naturalInProof_2 (oneBound_19 n j) p
   have hz₀ : dist (A.reduceFiltration p.1 z) ((𝒮 p).evalEqZero_2 (valueNonpos p)) ≤ 4 * (ε * s.lam) := by
-    have h₁ := isOpenMemTarget p E hE
+    have h₁ := argumentInProof_479 p E hE
     rw [← (𝒮 p).distIdentity_8, boxMidIdentityEq, LamDenseIsDenseLamData.coneIdentityMatrixEq, LamDenseIsDenseLamData.isometryDistEqEq, LamDenseIsDenseLamData.isometryDistEqEq,
       LamDenseIsDenseLamData.rangeStepEq _ (coordInProof_3 hq _).1, dist_comm] at h₁
     have h₂ := distBound (A.reduceFiltration p.1 (s.lamIdentity • G)) (s.lamIdentity • entropyFiltration (A.res p.1) B.X) (s.lamIdentity • (𝒮 p).evalEqZero_2 ((𝒮 p).T.G j E))

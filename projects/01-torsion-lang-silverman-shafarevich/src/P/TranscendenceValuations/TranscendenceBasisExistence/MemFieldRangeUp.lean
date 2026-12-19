@@ -35,7 +35,7 @@ theorem up' (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (k₀ : Interm
   exact up sub w h
 end
 
-theorem generalTypeAdjoin_2 (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (evalEqZero_3 : UniformBounds.ElimAlgebraMapCondition) {k F G E σ μ : Type} [Field k] [IsAlgClosed k] [CharZero k] [Field F] [Field G] [Field E]
+theorem generalTypeAdjoin_2 (sub : UniformBounds.GeneralTypeIsAlgebraicCondition) (argumentInProof_464 : UniformBounds.ElimAlgebraMapCondition) {k F G E σ μ : Type} [Field k] [IsAlgClosed k] [CharZero k] [Field F] [Field G] [Field E]
     {B : ℕ → Type} [∀ n, Field (B n)] {ϖ : (∀ n, B n) →+* G} [∀ n, Algebra k (B n)] [Algebra F E] {π : (ℕ → k) →+* F} (l : subfieldInProof_3 π) (hPowLeG : subfieldInProof_3 ϖ)
     (ρ : E →+* G) (h : ∀ f, ρ (algebraMap F E (π f)) = ϖ fun n => algebraMap k (B n) (f n)) {ξ : ∀ n, σ → B n} [Fintype σ] [Fintype μ]
     [Algebra k F] [Algebra k E] [IsScalarTower k F E] (hk : ∀ r, algebraMap k F r = π fun _ => r) {y : σ → E}
@@ -45,7 +45,7 @@ theorem generalTypeAdjoin_2 (sub : UniformBounds.GeneralTypeIsAlgebraicCondition
     (e : μ → σ) {W : ∀ n, IntermediateField k (B n)} (hW : ∀ n, W n = adjoin k (range (ξ n ∘ e))) (g : ∀ n, GeneralType k (W n)) :
     GeneralType F (adjoin F (range (y ∘ e))) := by
   obtain ⟨S, hS⟩ := spec l hPowLeG ρ h hk hy pt
-  obtain ⟨s, s0, hs⟩ := evalEqZero_3 k E S σ μ (algebraMap F E ∘ Subtype.val) y e
+  obtain ⟨s, s0, hs⟩ := argumentInProof_464 k E S σ μ (algebraMap F E ∘ Subtype.val) y e
   obtain ⟨n, c, e1, e2, e3Impl⟩ := hS s s0
   have g' := g n
   rw [hW n] at g'
@@ -55,7 +55,7 @@ theorem generalTypeAdjoin_2 (sub : UniformBounds.GeneralTypeIsAlgebraicCondition
     (hs c (B n) (ξ n) e1 (fun P m => e2 P m) (fun x m P p => e3Impl x (fun Q q => m q) P p) g')
 
 theorem uniformBounds_129 : UniformBounds.GeneralPositionUniformCondition := by
-  intro sub rangeIdentity_21 evalEqZero_3 k _ _ _ N δ d
+  intro sub rangeIdentity_21 argumentInProof_464 k _ _ _ N δ d
   by_contra H
   have H' : ∀ n, ∃ t : Set k, AlgebraicIndepOn ℚ id t ∧ ∃ K : IntermediateField (adjoin ℚ t) k, Module.rank (adjoin ℚ t) K ≤ d ∧
       ∃ Y : Set (Fin N → k), GeneralPosition.CutOutInWeight δ Y ∧ GeneralPosition.Dominates δ Y ∧ ∀ P : MvPolynomial (Fin N) k, P.totalDegree ≤ n →
@@ -66,19 +66,19 @@ theorem uniformBounds_129 : UniformBounds.GeneralPositionUniformCondition := by
   choose L fL reprInProof ξ a b W hξ ha hb hW submoduleInProof_24 subalgebraEqTop using hD
   choose T hT hY using hY
   obtain ⟨F, G, E, _, _, _, _, _, _, _, π, ϖ, ρ, y, l, hPowLeG, h, hk, hy, top⟩ := subfieldEqTop k ξ
-  obtain ⟨Ω, _, _, _, _, _, U, pts, fU, hU⟩ := uMembership_14 E l ht K hK
+  obtain ⟨Ω, _, _, _, _, _, U, argumentInProof_498, fU, hU⟩ := uMembership_14 E l ht K hK
   have b0Impl (n) : aeval (ξ n) (b n) ≠ 0 := fun z => submoduleInProof_24 n ((hW n).trans (adjoin_eq_bot_iff.2 (range_subset_iff.2 fun i => by
     rw [z, div_zero]; exact zero_mem _)))
   have ha1Impl (n) (o : Option (Fin δ)) : (o.elim 1 (a n)).totalDegree ≤ δ := by
     cases o
     exacts [totalDegree_one.trans_le δ.zero_le, ha n _]
   obtain ⟨η, hη⟩ := exists_lift_div_of_totalDegree_le hPowLeG ρ h ha1Impl hb b0Impl hy
-  have g := generalTypeAdjoin_2 sub evalEqZero_3 l hPowLeG ρ h hk hη (detLogIff l ρ h hξ hT hY ha1Impl hb b0Impl none (fun _ => rfl) hη) (fun i => .inr (some i)) hW subalgebraEqTop
-  have totalDegreeIffEval : ∀ P ∉ colLeSpan F y, ∃ x : Fin N → F, (∀ i, x i ∈ U) ∧ colLeSpan F y ≤ colLeSpan F x ∧ P ∉ colLeSpan F x := fun P m => by
+  have g := generalTypeAdjoin_2 sub argumentInProof_464 l hPowLeG ρ h hk hη (detLogIff l ρ h hξ hT hY ha1Impl hb b0Impl none (fun _ => rfl) hη) (fun i => .inr (some i)) hW subalgebraEqTop
+  have argumentInProof_518 : ∀ P ∉ colLeSpan F y, ∃ x : Fin N → F, (∀ i, x i ∈ U) ∧ colLeSpan F y ≤ colLeSpan F x ∧ P ∉ colLeSpan F x := fun P m => by
     obtain ⟨x, x1, x2Impl, powBoundInProof_2⟩ := aevalIdentity_16 l hPowLeG ρ h hξ hy (Z := fun n => GeneralPosition.points (K n : Set k) (Y n)) (fun n _ p => p.1) hP P m
     exact ⟨fun i => π fun n => x n i, fun i => hU (fun n => x n i) (x1.mono fun n p => p.2 i), fun Q q => x2Impl Q q, powBoundInProof_2⟩
   obtain ⟨n, hn⟩ := const l hPowLeG ρ h (ξ := fun n i => aeval (ξ n) (a n i) / aeval (ξ n) (b n)) (fun i => hη (.inr (some i)))
-    (rangeIdentity_21 Ω F E l.nontrivialTensorProduct pts U fU _ y top totalDegreeIffEval _ g)
+    (rangeIdentity_21 Ω F E l.nontrivialTensorProduct argumentInProof_498 U fU _ y top argumentInProof_518 _ g)
   exact submoduleInProof_24 n ((hW n).trans hn)
 
 end UniformBounds.SubsetAdjoinRangeSubsetIffTheory

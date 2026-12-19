@@ -81,27 +81,27 @@ theorem neIffZeroApplyEq (sizeInProof : LieIntegralBoundCondition) {D : OptimalS
 theorem mvPolynomialEqZero_113 (flow : UltrafilterSubfieldCondition) [Fintype ι] [Fintype κ] {𝒰 : Ultrafilter ℕ} {F : Subfield (Germ (𝒰 : Filter ℕ) ℂ)}
     (δ : Derivation F (Germ (𝒰 : Filter ℕ) ℂ) (Germ (𝒰 : Filter ℕ) ℂ)) (hK : ∀ a ∈ (⊥ : Subfield ℂ), δ (germFilter 𝒰 fun _ => a) = 0)
     {a : ℕ → ι → ℂ} (ha : ∀ i, δ (germFilter 𝒰 (a · i)) = 0) {x : ℕ → ℂ → κ → ℂ} (tr : ∀ j, (fun s m => x m s j) ∈ subringInProof_7 δ)
-    {𝒟 : κ → MvPolynomial κ ℚ} (primrecSucc : ∀ m, ∀ᶠ s in 𝓝 (0 : ℂ), ∀ j, HasDerivAt (x m · j) (aeval (x m s) (𝒟 j)) s) :
+    {𝒟 : κ → MvPolynomial κ ℚ} (argumentInProof_497 : ∀ m, ∀ᶠ s in 𝓝 (0 : ℂ), ∀ j, HasDerivAt (x m · j) (aeval (x m s) (𝒟 j)) s) :
     ∀ᶠ m in (𝒰 : Filter ℕ), ∀ f : MvPolynomial (ι ⊕ κ) ℤ, (∀ m, aeval (Sum.elim (a m) (x m 0)) f = 0) →
       ∀ᶠ s in 𝓝 (0 : ℂ), aeval (Sum.elim (a m) (x m s)) f = 0 := by
-  replace primrecSucc : ∀ m, ∀ᶠ s in 𝓝 (0 : ℂ), HasDerivAt (fun s => Sum.elim (a m) (x m s)) (fun j => aeval (Sum.elim (a m) (x m s))
+  replace argumentInProof_497 : ∀ m, ∀ᶠ s in 𝓝 (0 : ℂ), HasDerivAt (fun s => Sum.elim (a m) (x m s)) (fun j => aeval (Sum.elim (a m) (x m s))
       (Sum.elim (fun _ => 0) (fun j => rename .inr (MvPolynomial.map (algebraMap ℚ (⊥ : Subfield ℂ)) (𝒟 j))) j)) s := fun m =>
-    (primrecSucc m).mono fun s hs => hasDerivAt_pi.2 (Sum.rec (fun i => (hasDerivAt_const s (a m i)).congr_deriv (map_zero _).symm) fun j =>
+    (argumentInProof_497 m).mono fun s hs => hasDerivAt_pi.2 (Sum.rec (fun i => (hasDerivAt_const s (a m i)).congr_deriv (map_zero _).symm) fun j =>
       (hs j).congr_deriv (by simp only [Sum.elim_inr, aeval_rename, Sum.elim_comp_inr, MvPolynomial.aeval_map_algebraMap]))
   replace tr : ∀ j, (fun s m => Sum.elim (a m) (x m s) j) ∈ subringInProof_7 δ := Sum.rec (fun i => inrEqZero (ha i)) tr
   refine (flow 𝒰 ⊥ _ (fun m => Sum.elim (a m) (x m 0)) _ (δ.restrictScalars ℤ) {f | ∀ m, aeval (Sum.elim (a m) (x m 0)) f = 0} hK
-    (fun j => germFilterIdentity (tr j) (.of_forall fun m => hasDerivAt_pi.1 (primrecSucc m).self_of_nhds j)) fun _ h => h).mono fun m hm f hf => ?_
-  simpa only [MvPolynomial.aeval_map_algebraMap] using hm _ (analyticAt_iff_eventually_differentiableAt.2 ((primrecSucc m).mono
-    fun s h => h.differentiableAt)) rfl (primrecSucc m) (MvPolynomial.map (algebraMap ℤ _) f) fun m =>
+    (fun j => germFilterIdentity (tr j) (.of_forall fun m => hasDerivAt_pi.1 (argumentInProof_497 m).self_of_nhds j)) fun _ h => h).mono fun m hm f hf => ?_
+  simpa only [MvPolynomial.aeval_map_algebraMap] using hm _ (analyticAt_iff_eventually_differentiableAt.2 ((argumentInProof_497 m).mono
+    fun s h => h.differentiableAt)) rfl (argumentInProof_497 m) (MvPolynomial.map (algebraMap ℤ _) f) fun m =>
       (MvPolynomial.aeval_map_algebraMap _ _ _).trans (hf m)
 theorem powLeAck {Y : Type} [Fintype Y] [Fintype ι] {S : UltrafilterNumberFieldPosGermData} {D : CardSubMembershipCondition S (Ox r) (SiegelModularVarieties.toLexInProof g M) Y} {T : ℕ → Pt (g + r)} {𝒟} (L : SubmoduleParSubalgebraMatrixBindData D T 𝒟)
-    (hD : D.SubringLamCondition) [Nonempty (SiegelModularVarieties.toLexInProof g M)] (h0 : submoduleField) (tanInProof : SubfieldDerivationCondition) (algebraicIndependentIdentity : SubfieldMatrixCondition_2) (flow : UltrafilterSubfieldCondition) (tan : UltrafilterDerivationCondition_3 g M)
+    (hD : D.SubringLamCondition) [Nonempty (SiegelModularVarieties.toLexInProof g M)] (h0 : submoduleField) (tanInProof : SubfieldDerivationCondition) (argumentInProof_448 : SubfieldMatrixCondition_2) (flow : UltrafilterSubfieldCondition) (tan : UltrafilterDerivationCondition_3 g M)
     (hK : ∀ a ∈ (⊥ : Subfield ℂ), germFilter S.𝒰 (fun _ => a) ∈ D.k₀) (a : ℕ → ι → ℂ) (ha : ∀ i, germFilter S.𝒰 (a · i) ∈ D.k₀)
     (h : ∀ m (Δ : Pt (g + r)) (Z : Pt r), Δ.IsSymm → rankLeMinpoly Δ = 0 → Z.IsSymm → (∀ f : MvPolynomial (ι ⊕ (elimAddCases g r M ⊕ Y)) ℤ,
       (∀ m, aeval (Sum.elim (a m) (genIdentity D.c₀ D.e (T m))) f = 0) →
         ∀ᶠ s in 𝓝 (0 : ℂ), aeval (Sum.elim (a m) (genIdentity D.c₀ D.e (constantCoeffEqAlgebraMap (T m) Δ Z s))) f = 0) →
       ∀ j, ∀ᶠ s in 𝓝 (0 : ℂ), genIdentity D.c₀ D.e (constantCoeffEqAlgebraMap (T m) Δ Z s) j = genIdentity D.c₀ D.e (T m) j) : False := by
-  obtain ⟨δ, ⟨j, hj⟩, h1, h2⟩ := hD.sMemEval h0 tanInProof algebraicIndependentIdentity
+  obtain ⟨δ, ⟨j, hj⟩, h1, h2⟩ := hD.sMemEval h0 tanInProof argumentInProof_448
   obtain ⟨Δ, G⟩ := L.degreeEqValuation tan δ
   obtain ⟨Z, hZImpl, tr⟩ := L.totalDegreeEqTrace G h1 h2
   have ci := fun m => genIdentityIdentity D.c₀ D.e (L.mem m) (G.1 m) (hZImpl m)
@@ -121,13 +121,13 @@ theorem powLeAck {Y : Type} [Fintype Y] [Fintype ι] {S : UltrafilterNumberField
   · exact hj ((congrArg δ (aevalIdentityIdentity_6 (L.x p.1 p.2))).trans this)
   · exact hj ((congrArg δ (aevalIdentityIdentity_6 (L.l χ))).trans this)
 
-theorem hbpImpl (𝔞 : SubmoduleFrameSubalgebraEmbGraphData) (sz : NumberFieldMvPolynomialCondition_51) (u1 : U1Impl) (tanInProof : SubfieldDerivationCondition) (flow : UltrafilterSubfieldCondition) (supportMemIdeal : ThetaGaloisOrbits.MvPolynomialSpanBoundCondition) (expEqSum : AbsoluteValueMvPolynomialCondition_2) (tan : UltrafilterDerivationCondition) (redInProof_8 : SubringMvPolynomialCondition_7)
-    (algebraicIndependentIdentity : SubfieldMatrixCondition_2) : InfinitePlaceMvPolynomialCondition := by
+theorem hbpImpl (𝔞 : SubmoduleFrameSubalgebraEmbGraphData) (sz : NumberFieldMvPolynomialCondition_51) (u1 : U1Impl) (tanInProof : SubfieldDerivationCondition) (flow : UltrafilterSubfieldCondition) (argumentInProof_512 : ThetaGaloisOrbits.MvPolynomialSpanBoundCondition) (expEqSum : AbsoluteValueMvPolynomialCondition_2) (tan : UltrafilterDerivationCondition) (redInProof_8 : SubringMvPolynomialCondition_7)
+    (argumentInProof_448 : SubfieldMatrixCondition_2) : InfinitePlaceMvPolynomialCondition := by
   classical
   intro g
   have h0 := 𝔞.h0
   have good := 𝔞.b.extInProof_13
-  have submoduleInProof_8 := 𝔞.b.extInProof_2
+  have argumentInProof_510 := 𝔞.b.extInProof_2
   refine OptimalSubvarieties.PrimesPminLogPminData.mono (OptimalSubvarieties.PrimesPminLogPminData.depGt (OptimalSubvarieties.PrimesPminLogPminData.depGt (sz g) (tan g)) (OptimalSubvarieties.PrimesPminLogPminData.depGt (OptimalSubvarieties.PrimesPminLogPminData.depGt (redInProof_8 g) (good g))
     (show PrimesPminLogPminData fun M => 4 ∣ M from ⟨4, by norm_num, fun _ _ h => h⟩))) ?_
   rintro M hM ⟨⟨⟨CsImpl, sz⟩, tan⟩, ⟨redInProof_8, c, 𝒯, hg⟩, h4⟩ r 𝔲 D ι _ 𝒢 h𝒢
@@ -137,7 +137,7 @@ theorem hbpImpl (𝔞 : SubmoduleFrameSubalgebraEmbGraphData) (sz : NumberFieldM
     refine ⟨∑ θ, |C θ|, fun k k₁ _ _ α V hV T hT y t a2 a3 a4Impl ⟨s, c, b1Impl, b2Impl, b3Impl⟩ ackBound_2 ackBound_3 => ?_⟩
     subst hV
     have primrecGtPair := ht0Impl α
-    choose c' hc' using ((submoduleInProof_8 g r M _ 𝒯 hg).off T a4Impl.1).2
+    choose c' hc' using ((argumentInProof_510 g r M _ 𝒯 hg).off T a4Impl.1).2
     obtain ⟨p1, p2, p3Impl⟩ := logDiscrNonneg k ackBound_3
     refine (hC (s, fun o => if OptimalSubvarieties.co M T (o, c o) = 0 then c' o else c o, {j | OptimalSubvarieties.co M T j = 0}) _
       ⟨T, k, k₁, inferInstance, inferInstance, y, t, hT, bot_le, a2, a3, a4Impl, ackBound_2, ackBound_3, b1Impl, fun o => ?_, fun μ hμ => ?_,
@@ -185,7 +185,7 @@ theorem hbpImpl (𝔞 : SubmoduleFrameSubalgebraEmbGraphData) (sz : NumberFieldM
     rw [show z (.inl (none, c)) m = y (c, c₀ none) from Subtype.ext (by rw [elimMvPolynomial, hy, matrixIdentity_3])]
     exact (decreasingByBound y _).trans ((sz _ (hT m).2 _ y (p m).ζ hy).trans (mul_le_mul (le_abs_self _)
       (by linarith [(q3Impl m).2.1, q4Impl m]) (add_nonneg (q3Impl m).1 (q3Impl m).2.2.le) (abs_nonneg _)))
-  have coeffEqSupport : ∀ a (h : ∀ m, a ∈ (p m).k), toFunInvFun_3 S (fun m => ⟨a, h m⟩) ∈ k₀ := fun a h => u4 _
+  have argumentInProof_455 : ∀ a (h : ∀ m, a ∈ (p m).k), toFunInvFun_3 S (fun m => ⟨a, h m⟩) ∈ k₀ := fun a h => u4 _
     (isAlgebraicInProof_51 k₀ (((germFilter S.𝒰).comp (Pi.constRingHom ℕ ℂ)).comp (algebraMap (p 0).k ℂ)) ⟨a, h 0⟩)
   have matrixInProof_26 : ∀ m o, tendstoGtAtTop_2 M (rankLeMinpoly (p m).T) (c₀ o) (valueNonpos (p m).T o) ≠ 0 := fun m o =>
     left_ne_zero_of_mul (addIdentity_11 (M := M) (hT m).1 o _ ▸ (p m).ne o)
@@ -195,22 +195,22 @@ theorem hbpImpl (𝔞 : SubmoduleFrameSubalgebraEmbGraphData) (sz : NumberFieldM
     (fun c => z (.inl (none, c)) m) (fun c => z (.inl (o, c)) m) (v m) 0 (p m).ζ (cn m _ ▸ (p m).ne none) (matrixInProof_26 m o)
     (fun c => ⟨elimMvPolynomial c m, by rw [inlEqPow, addIdentity_11 (hT m).1, addIdentity_11 (hT m).1, mul_div_mul_right _ _ (ThetaGaloisAction.valueNeZero _)], v1 m _⟩)
     le_rfl (v2 m)
-  choose 𝒟 W hJImpl using supportMemIdeal g M h4 hM {c | (none, c) ∈ Z} (c₀ none)
+  choose 𝒟 W hJImpl using argumentInProof_512 g M h4 hM {c | (none, c) ∈ Z} (c₀ none)
   let Dt : CardSubMembershipCondition S (Ox r) (SiegelModularVarieties.toLexInProof g M) (PrimrecConstCondition r ⊕ Fin D.n) := ⟨k₀, fun o c => z (.inl (o, c)), fun χ => z (.inr χ), Sum.elim e₁ e₂,
     c₀, fun m => ⟨_, (p m).ζ⟩, fun c => z (.inl (none, c)), fun o b c m => A m o b c, W, fun m => DimFinrankCondition M 𝔲 (p m).T,
     fun m => (p m).t, fun m => ValueNonposPosLogCondition (c₀ none) (p m).T (p m).k⟩
   have L : SubmoduleParSubalgebraMatrixBindData Dt (fun m => (p m).T) 𝒟 := ⟨hT, fun m => (p m).ne, fun o c => hz (.inl (o, c)), fun χ => hz (.inr χ),
     fun χ => (pp χ).1,
     fun _ => rfl, elimMvPolynomial, hA, fun m c₁ => hJImpl c₁ _ (hT m).2 (Set.ext fun c => (cn m c ▸ (p m).evalGt (none, c) :))
-      fun h => (p m).ne none (((p m).evalGt _).2 h), coeffEqSupport _ fun m => (p m).ζ, injectiveIdentity⟩
+      fun h => (p m).ne none (((p m).evalGt _).2 h), argumentInProof_455 _ fun m => (p m).ζ, injectiveIdentity⟩
   have hg := fun m => decreasingByLeNatAbs (c₀ := c₀) h0 (p m).pts.2.2 (p m).ne (fun χ => (pp χ).1) (z · m) (hz · m)
   have ge : ∀ j, Dt.gen j = toFunInvFun_3 S (z j) := Sum.forall.2 ⟨fun _ => rfl, fun _ => rfl⟩
   haveI : Nonempty (SiegelModularVarieties.toLexInProof g M) := ⟨c₀ none⟩
   refine powLeAck L (L.subalgebraSubring tan expEqSum h4 hM u1 u4 (fun a ha => primrecGtUnpair.le ((IntermediateField.adjoin_le_iff
     (T := k₁.toIntermediateField fun x => wittVector x.2)).2 ?_ ha)) ?_
     ⟨fun m => (p m).wt, aevalLeMul _ 1 (fun m => (q3Impl m).2.1) fun m => by linarith [(q3Impl m).1, (q3Impl m).2.2, q4Impl m]⟩
-    (fun j m m' h h' => h (((p m).evalGt j).2 (((p m').evalGt j).1 h'))) (fun _ => rfl) (fun _ => rfl) pp) h0 tanInProof algebraicIndependentIdentity flow tan
-    (fun a ha => coeffEqSupport a fun m => bot_le (a := (p m).k.toSubfield) ha) a (fun i => aevalIdentityIdentity_6 (S := S) (hα · i) ▸ u1.ge (tendstoIff_6.2
+    (fun j m m' h h' => h (((p m).evalGt j).2 (((p m').evalGt j).1 h'))) (fun _ => rfl) (fun _ => rfl) pp) h0 tanInProof argumentInProof_448 flow tan
+    (fun a ha => argumentInProof_455 a fun m => bot_le (a := (p m).k.toSubfield) ha) a (fun i => aevalIdentityIdentity_6 (S := S) (hα · i) ▸ u1.ge (tendstoIff_6.2
       (aevalLeMul (fun m => decreasingByInProof (α m i)) 1 (fun m => decreasingByNonneg _) fun m => by linarith [(q3Impl m).1, (q3Impl m).2.1, (q3Impl m).2.2, decreasingByBound (α m) i])))
     fun m Δ Y a1 a2 a3 a4Impl => neIffZeroApplyEq 𝔞.l.extInProof_3 h𝒢 hφ (p m).mem (p m).ne a1 a2 a3 (p m).constantCoeffEqAlgebraMap (fun f hf => ?_) pp
   · rintro _ ⟨j, rfl⟩

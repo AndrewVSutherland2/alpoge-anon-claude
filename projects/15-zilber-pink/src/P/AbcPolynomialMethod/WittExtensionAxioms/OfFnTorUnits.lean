@@ -86,15 +86,15 @@ private theorem zModIdentity_125 (hL : ∀ z, (L z).down = (L 0).down) :
     rfl
   have m1 : G.instMulIdentityCard s ∈ subalgebraInProof_144 L := hfnImpl s ▸ subalgebraMembership_6 L 0 _
   have prodEqMul : G'.instMulIdentityCard s ∈ subalgebraInProof_144 L := starNegNegDotProductEq s ▸ subalgebraMembership_6 L _ _
-  have detEqFromCols a b : G.π a * (G'.instMulIdentityCard s * G.instMulIdentityCard s) * G.π b = s b • (G.π a * G'.instMulIdentityCard s * G.π b) := by
+  have argumentInProof_458 a b : G.π a * (G'.instMulIdentityCard s * G.instMulIdentityCard s) * G.π b = s b • (G.π a * G'.instMulIdentityCard s * G.π b) := by
     rw [← mul_assoc, mul_assoc _ (G.instMulIdentityCard s), G.mulIdentity_39, mul_smul_comm]
   have evalEqAlgebraMap_5 a b : G.π a * (G.instMulIdentityCard s * G'.instMulIdentityCard s) * G.π b = s a • (G.π a * G'.instMulIdentityCard s * G.π b) := by
     rw [← mul_assoc, G.mulIdentity_78, smul_mul_assoc, smul_mul_assoc]
   have d a : s a • (G.π a * G'.instMulIdentityCard s * G.π a) = G.π a := by
     rw [CoeffZeroOneCoeffMemTheory.mulIdentity_325 hh, smul_smul, ssImpl, one_smul]
   exact ⟨powerSeriesEqTeichmuller _ _ (torUnitsEqOne L D w) (fun t ht => by simp [torUnits, ht]) (e ▸ mul_mem prodEqMul m1)
-      (fun a b hab => by rw [e, detEqFromCols, CoeffZeroOneCoeffMemTheory.mulEqZero_19 hh s hab, _root_.smul_zero])
-      (fun a => by rw [e, detEqFromCols, d]) j,
+      (fun a b hab => by rw [e, argumentInProof_458, CoeffZeroOneCoeffMemTheory.mulEqZero_19 hh s hab, _root_.smul_zero])
+      (fun a => by rw [e, argumentInProof_458, d]) j,
     powerSeriesEqTeichmuller _ (fun t => (torUnits L D w t)⁻¹) (by simp [torUnitsEqOne]) (fun t ht => by simp [torUnits, ht, mul_assoc])
       (e' ▸ mul_mem m1 prodEqMul)
       (fun a b hab => by rw [e', evalEqAlgebraMap_5, CoeffZeroOneCoeffMemTheory.mulEqZero_19 hh s hab, _root_.smul_zero])

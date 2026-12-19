@@ -2864,11 +2864,11 @@ theorem starBase (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p →
   exact primrecSuccNonneg_26 Z z.1 _ hz hg
 
 def ValuationCondition (p : ℕ) [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (T : intermediateFieldInProof_13 p → Set (hcoordEachInl p)) (m : ℕ)
-    (idealMembership : ℕ → intermediateFieldInProof_13 p) : Prop :=
-  0 ∈ Z ∧ (∀ j ≤ m, idealMembership j ≠ 0) ∧ (∀ j < m, ‖idealMembership (j + 1)‖ < ‖idealMembership j‖) ∧
-  (∀ a ∈ Z, ∀ b ∈ Z, a ≠ b → ‖idealMembership m‖ < ‖a - b‖ ∧ ‖a - b‖ < ‖idealMembership 0‖ ∧ ∃ j ≤ m, ‖idealMembership j‖ = ‖a - b‖) ∧
-  ∀ b ∈ Z, ∀ g ∈ T b, ∀ σ ∈ existsMonicNatDegree b g, Real.log ‖idealMembership m‖ < σ ∧ σ < Real.log ‖idealMembership 0‖ ∧
-    ∀ j < m, ¬ (Real.log ‖idealMembership (j + 1)‖ < σ ∧ σ < Real.log ‖idealMembership j‖)
+    (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p) : Prop :=
+  0 ∈ Z ∧ (∀ j ≤ m, argumentInProof_477 j ≠ 0) ∧ (∀ j < m, ‖argumentInProof_477 (j + 1)‖ < ‖argumentInProof_477 j‖) ∧
+  (∀ a ∈ Z, ∀ b ∈ Z, a ≠ b → ‖argumentInProof_477 m‖ < ‖a - b‖ ∧ ‖a - b‖ < ‖argumentInProof_477 0‖ ∧ ∃ j ≤ m, ‖argumentInProof_477 j‖ = ‖a - b‖) ∧
+  ∀ b ∈ Z, ∀ g ∈ T b, ∀ σ ∈ existsMonicNatDegree b g, Real.log ‖argumentInProof_477 m‖ < σ ∧ σ < Real.log ‖argumentInProof_477 0‖ ∧
+    ∀ j < m, ¬ (Real.log ‖argumentInProof_477 (j + 1)‖ < σ ∧ σ < Real.log ‖argumentInProof_477 j‖)
 
 theorem xNeExp {p : ℕ} [Fact p.Prime] {a b : intermediateFieldInProof_13 p} (ha : a ≠ 0) (hb : b ≠ 0) {n : ℕ}
     (hn : 0 < n) {σ : ℝ} (h : (n : ℝ) * σ = Real.log ‖a‖ - Real.log ‖b‖) :
@@ -2916,9 +2916,9 @@ theorem maxNumInProof_5 {p : ℕ} [Fact p.Prime] (b : intermediateFieldInProof_1
 
 theorem idealMembershipEqW {p : ℕ} [Fact p.Prime] (W : Finset ℝ) (hNeInProof : W.Nonempty)
     (hW : ∀ w ∈ W, ∃ x : intermediateFieldInProof_13 p, x ≠ 0 ∧ ‖x‖ = w) :
-    ∃ (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p), (∀ j ≤ m, idealMembership j ≠ 0) ∧
-      (∀ i j, i < j → j ≤ m → ‖idealMembership j‖ < ‖idealMembership i‖) ∧ (∀ j ≤ m, ‖idealMembership j‖ ∈ W) ∧
-      ∀ w ∈ W, ∃ j ≤ m, ‖idealMembership j‖ = w := by
+    ∃ (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p), (∀ j ≤ m, argumentInProof_477 j ≠ 0) ∧
+      (∀ i j, i < j → j ≤ m → ‖argumentInProof_477 j‖ < ‖argumentInProof_477 i‖) ∧ (∀ j ≤ m, ‖argumentInProof_477 j‖ ∈ W) ∧
+      ∀ w ∈ W, ∃ j ≤ m, ‖argumentInProof_477 j‖ = w := by
   revert hNeInProof hW
   refine Finset.induction_on_max W (fun h => absurd h Finset.not_nonempty_empty) ?_
   intro a s hasImpl ih _ hW
@@ -2931,9 +2931,9 @@ theorem idealMembershipEqW {p : ℕ} [Fact p.Prime] (W : Finset ℝ) (hNeInProof
     · intro w hw
       have hwa : w = a := by simpa using hw
       exact ⟨0, le_rfl, hx.trans hwa.symm⟩
-  · obtain ⟨m, idealMembership, h0, hlt, hmem, hallImpl⟩ :=
+  · obtain ⟨m, argumentInProof_477, h0, hlt, hmem, hallImpl⟩ :=
       ih hs (fun w hw => hW w (Finset.mem_insert_of_mem hw))
-    refine ⟨m + 1, fun j => match j with | 0 => x | k + 1 => idealMembership k, ?_, ?_, ?_, ?_⟩
+    refine ⟨m + 1, fun j => match j with | 0 => x | k + 1 => argumentInProof_477 k, ?_, ?_, ?_, ?_⟩
     · intro j hj
       cases j with
       | zero => exact hx0
@@ -2944,7 +2944,7 @@ theorem idealMembershipEqW {p : ℕ} [Fact p.Prime] (W : Finset ℝ) (hNeInProof
       | succ k =>
         cases i with
         | zero =>
-          show ‖idealMembership k‖ < ‖x‖
+          show ‖argumentInProof_477 k‖ < ‖x‖
           rw [hx]
           exact hasImpl _ (hmem k (by omega))
         | succ i => exact hlt i k (by omega) (by omega)
@@ -2963,7 +2963,7 @@ theorem idealMembershipEqW {p : ℕ} [Fact p.Prime] (W : Finset ℝ) (hNeInProof
 
 theorem existsIntermediateFieldIdeal (p : ℕ) [Fact p.Prime] (base : Set (hcoordEachInl p)) (T : intermediateFieldInProof_13 p → Set (hcoordEachInl p))
     (hb : base.Finite) (hT : ∀ b, (T b).Finite) :
-    ∃ (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p), BaseIntermediateFieldCondition Z base ∧ ValuationCondition p Z T m idealMembership := by
+    ∃ (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p), BaseIntermediateFieldCondition Z base ∧ ValuationCondition p Z T m argumentInProof_477 := by
   let Z : Finset (intermediateFieldInProof_13 p) := insert 0
     (hb.toFinset.biUnion fun g => g.num.roots.toFinset ∪ g.denom.roots.toFinset)
   have hZImpl : BaseIntermediateFieldCondition Z base := by
@@ -3012,22 +3012,22 @@ theorem existsIntermediateFieldIdeal (p : ℕ) [Fact p.Prime] (base : Set (hcoor
     rcases Finset.mem_insert.1 hw with rfl | hw
     · exact ⟨matrixInProof_30⁻¹, inv_ne_zero hMatrixNeNormPosIff, rfl⟩
     exact hSPos w (hSfLeMul.mem_toFinset.1 hw)
-  obtain ⟨m, idealMembership, h0, hlt, -, hallImpl⟩ :=
+  obtain ⟨m, argumentInProof_477, h0, hlt, -, hallImpl⟩ :=
     idealMembershipEqW W ⟨_, Finset.mem_insert_self _ _⟩ hWr
-  have hanti : ∀ i j, i ≤ j → j ≤ m → ‖idealMembership j‖ ≤ ‖idealMembership i‖ := by
+  have hanti : ∀ i j, i ≤ j → j ≤ m → ‖argumentInProof_477 j‖ ≤ ‖argumentInProof_477 i‖ := by
     intro i j hij hj
     rcases hij.lt_or_eq with h | rfl
     · exact (hlt i j h hj).le
     · exact le_rfl
-  have hpos : ∀ k ≤ m, 0 < ‖idealMembership k‖ := fun k hk => norm_pos_iff.2 (h0 k hk)
+  have hpos : ∀ k ≤ m, 0 < ‖argumentInProof_477 k‖ := fun k hk => norm_pos_iff.2 (h0 k hk)
   obtain ⟨jt, hjtImpl, etaleLam⟩ := hallImpl _ (Finset.mem_insert_self _ _)
   obtain ⟨finValuation, hjb, evalIdentity⟩ :=
     hallImpl _ (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _))
-  have htop : ∀ w ∈ S, w < ‖idealMembership 0‖ := fun w hw =>
+  have htop : ∀ w ∈ S, w < ‖argumentInProof_477 0‖ := fun w hw =>
     lt_of_lt_of_le (etaleLam ▸ hupImpl w hw) (hanti 0 jt (Nat.zero_le _) hjtImpl)
-  have hbot : ∀ w ∈ S, ‖idealMembership m‖ < w := fun w hw =>
+  have hbot : ∀ w ∈ S, ‖argumentInProof_477 m‖ < w := fun w hw =>
     lt_of_le_of_lt (hanti finValuation m hjb le_rfl) (evalIdentity ▸ hdownImpl w hw)
-  refine ⟨Z, m, idealMembership, hZImpl, Finset.mem_insert_self 0 _, h0,
+  refine ⟨Z, m, argumentInProof_477, hZImpl, Finset.mem_insert_self 0 _, h0,
     fun j hj => hlt j (j + 1) (Nat.lt_succ_self j) hj, ?_, ?_⟩
   · intro a ha b hb' hab
     have hw : ‖a - b‖ ∈ S := Or.inl ⟨(a, b), ⟨⟨ha, hb'⟩, hab⟩, rfl⟩
@@ -3039,7 +3039,7 @@ theorem existsIntermediateFieldIdeal (p : ℕ) [Fact p.Prime] (base : Set (hcoor
       simp only [Set.mem_iUnion]
       exact ⟨b, hKMemSpan, g, hg, σ, hσ, rfl⟩
     obtain ⟨j, hj, e⟩ := hallImpl _ (hSubmoduleIdentity_19 _ hw)
-    have hLogIdentity_27 : σ = Real.log ‖idealMembership j‖ := by rw [e, Real.log_exp]
+    have hLogIdentity_27 : σ = Real.log ‖argumentInProof_477 j‖ := by rw [e, Real.log_exp]
     refine ⟨(Real.log_lt_iff_lt_exp (hpos m le_rfl)).2 (hbot _ hw),
       (Real.lt_log_iff_exp_lt (hpos 0 (Nat.zero_le _))).2 (htop _ hw), ?_⟩
     rintro k hk ⟨h1, h2⟩
@@ -3079,24 +3079,24 @@ theorem intermediateFieldIdentity_73 {p : ℕ} [Fact p.Prime] (Z : Finset (inter
     rw [sub_add_sub_cancel, ← norm_neg (b' - b), neg_sub] at this
     exact this.trans (max_le h1 h)
 
-def FinrankCondition {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p) : Type :=
-  {x : ℕ × intermediateFieldInProof_13 p // x.1 ≤ m ∧ x.2 ∈ Z ∧ intermediateFieldInProof_92 Z (Real.log ‖idealMembership x.1‖) x.2 = x.2}
+def FinrankCondition {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p) : Type :=
+  {x : ℕ × intermediateFieldInProof_13 p // x.1 ≤ m ∧ x.2 ∈ Z ∧ intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 x.1‖) x.2 = x.2}
 
-def signInr {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p) (h0 : (0 : intermediateFieldInProof_13 p) ∈ Z) :
-    FinrankCondition Z m idealMembership :=
-  ⟨(0, intermediateFieldInProof_92 Z (Real.log ‖idealMembership 0‖) 0), Nat.zero_le _, (intermediateFieldLeExp _ h0).1,
+def signInr {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p) (h0 : (0 : intermediateFieldInProof_13 p) ∈ Z) :
+    FinrankCondition Z m argumentInProof_477 :=
+  ⟨(0, intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 0‖) 0), Nat.zero_le _, (intermediateFieldLeExp _ h0).1,
     intermediateFieldIdentity_73 Z _ (intermediateFieldLeExp _ h0).2⟩
 
 def dualNumberIntermediateField (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ)
-    (idealMembership : ℕ → intermediateFieldInProof_13 p) (x : FinrankCondition Z m idealMembership) : DirectionalSystem p (intermediateFieldInProof_13 p) (hcoordEachInl p) (D0Impl p) :=
-  star p l hl Z x.1.2 (idealMembership x.1.1)
+    (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p) (x : FinrankCondition Z m argumentInProof_477) : DirectionalSystem p (intermediateFieldInProof_13 p) (hcoordEachInl p) (D0Impl p) :=
+  star p l hl Z x.1.2 (argumentInProof_477 x.1.1)
 
-def IdealMembershipCondition_2 {p : ℕ} [Fact p.Prime] {Z : Finset (intermediateFieldInProof_13 p)} {m : ℕ} {idealMembership : ℕ → intermediateFieldInProof_13 p} (x : FinrankCondition Z m idealMembership)
-    (d : IntermediateFieldExpCarrier x.1.2 (Real.log ‖idealMembership x.1.1‖)) (y : FinrankCondition Z m idealMembership) : Prop :=
-  y.1.1 = x.1.1 + 1 ∧ ∃ z, d = some z ∧ ‖z.1 - y.1.2‖ < ‖idealMembership x.1.1‖
+def IdealMembershipCondition_2 {p : ℕ} [Fact p.Prime] {Z : Finset (intermediateFieldInProof_13 p)} {m : ℕ} {argumentInProof_477 : ℕ → intermediateFieldInProof_13 p} (x : FinrankCondition Z m argumentInProof_477)
+    (d : IntermediateFieldExpCarrier x.1.2 (Real.log ‖argumentInProof_477 x.1.1‖)) (y : FinrankCondition Z m argumentInProof_477) : Prop :=
+  y.1.1 = x.1.1 + 1 ∧ ∃ z, d = some z ∧ ‖z.1 - y.1.2‖ < ‖argumentInProof_477 x.1.1‖
 
 def UniformConditionCondition_6 (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ)
-    (idealMembership : ℕ → intermediateFieldInProof_13 p) (e e' : Σ x : FinrankCondition Z m idealMembership, (dualNumberIntermediateField p l hl Z m idealMembership x).Dir) : Prop :=
+    (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p) (e e' : Σ x : FinrankCondition Z m argumentInProof_477, (dualNumberIntermediateField p l hl Z m argumentInProof_477 x).Dir) : Prop :=
   (IdealMembershipCondition_2 e.1 e.2 e'.1 ∧ e'.2 = none) ∨ (IdealMembershipCondition_2 e'.1 e'.2 e.1 ∧ e.2 = none)
 
 theorem normLtExp {p : ℕ} [Fact p.Prime] (s : ℝ) (x : intermediateFieldInProof_13 p) :
@@ -3125,65 +3125,65 @@ theorem uniformConditionEq_5 {p : ℕ} [Fact p.Prime] (s : ℝ) (x : intermediat
   unfoldPropextEq_3 s (normLtExp s x)
 
 theorem idealMembershipBound_5 (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (base : Set (hcoordEachInl p))
-    (algebraMapIff : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p)
-    (hG : ValuationCondition p Z (fun b => algebraMapIff (matrixIdentity_10 l b)) m idealMembership) (hB : BaseIntermediateFieldCondition Z base) (x : FinrankCondition Z m idealMembership)
-    (d : (dualNumberIntermediateField p l hl Z m idealMembership x).Dir) :
-    (∃ e', UniformConditionCondition_6 p l hl Z m idealMembership ⟨x, d⟩ e') ∨ (dualNumberIntermediateField p l hl Z m idealMembership x).HasStableSubalgebra base d ∨
-      ∃ n : ℤ, 0 ≤ n ∧ (dualNumberIntermediateField p l hl Z m idealMembership x).HasComparisonValuation (algebraMapIff ((dualNumberIntermediateField p l hl Z m idealMembership x).δ d)) n d := by
+    (argumentInProof_450 : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p)
+    (hG : ValuationCondition p Z (fun b => argumentInProof_450 (matrixIdentity_10 l b)) m argumentInProof_477) (hB : BaseIntermediateFieldCondition Z base) (x : FinrankCondition Z m argumentInProof_477)
+    (d : (dualNumberIntermediateField p l hl Z m argumentInProof_477 x).Dir) :
+    (∃ e', UniformConditionCondition_6 p l hl Z m argumentInProof_477 ⟨x, d⟩ e') ∨ (dualNumberIntermediateField p l hl Z m argumentInProof_477 x).HasStableSubalgebra base d ∨
+      ∃ n : ℤ, 0 ≤ n ∧ (dualNumberIntermediateField p l hl Z m argumentInProof_477 x).HasComparisonValuation (argumentInProof_450 ((dualNumberIntermediateField p l hl Z m argumentInProof_477 x).δ d)) n d := by
   obtain ⟨⟨j, a⟩, hj, ha, hca⟩ := x
-  have hr : ∀ i ≤ m, Real.exp (Real.log ‖idealMembership i‖) = ‖idealMembership i‖ := fun i hi =>
+  have hr : ∀ i ≤ m, Real.exp (Real.log ‖argumentInProof_477 i‖) = ‖argumentInProof_477 i‖ := fun i hi =>
     Real.exp_log (norm_pos_iff.mpr (hG.2.1 i hi))
-  change IntermediateFieldExpCarrier a (Real.log ‖idealMembership j‖) at d
+  change IntermediateFieldExpCarrier a (Real.log ‖argumentInProof_477 j‖) at d
   rcases d with _ | z
   · rcases j with _ | j
     · right; right
       refine ⟨2, by norm_num, ?_⟩
-      exact (logNeIntermediateField p l hl Z a (idealMembership 0) _).1
+      exact (logNeIntermediateField p l hl Z a (argumentInProof_477 0) _).1
         (fun g hg σ hσ => (hG.2.2.2.2 a ha g hg σ hσ).2.1)
     · left
-      have h1 : ‖fEqMvPolynomial (Real.log ‖idealMembership j‖) a - intermediateFieldInProof_92 Z (Real.log ‖idealMembership j‖) a‖ ≤
-          Real.exp (Real.log ‖idealMembership j‖) := by
-        have := hyperfilterNeMul (fEqMvPolynomial (Real.log ‖idealMembership j‖) a - a) (a - intermediateFieldInProof_92 Z (Real.log ‖idealMembership j‖) a)
+      have h1 : ‖fEqMvPolynomial (Real.log ‖argumentInProof_477 j‖) a - intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 j‖) a‖ ≤
+          Real.exp (Real.log ‖argumentInProof_477 j‖) := by
+        have := hyperfilterNeMul (fEqMvPolynomial (Real.log ‖argumentInProof_477 j‖) a - a) (a - intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 j‖) a)
         rw [sub_add_sub_cancel, ← norm_neg (a - _), neg_sub] at this
         exact this.trans (max_le (normLtExp _ a).le (intermediateFieldLeExp _ ha).2)
-      refine ⟨⟨⟨(j, intermediateFieldInProof_92 Z (Real.log ‖idealMembership j‖) a), by omega, (intermediateFieldLeExp _ ha).1,
+      refine ⟨⟨⟨(j, intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 j‖) a), by omega, (intermediateFieldLeExp _ ha).1,
         intermediateFieldIdentity_73 Z _ (intermediateFieldLeExp _ ha).2⟩,
-        (some ⟨fEqMvPolynomial (Real.log ‖idealMembership j‖) a, h1, uniformConditionEq_5 _ a⟩ :
-          IntermediateFieldExpCarrier (intermediateFieldInProof_92 Z (Real.log ‖idealMembership j‖) a) (Real.log ‖idealMembership j‖))⟩, ?_⟩
+        (some ⟨fEqMvPolynomial (Real.log ‖argumentInProof_477 j‖) a, h1, uniformConditionEq_5 _ a⟩ :
+          IntermediateFieldExpCarrier (intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 j‖) a) (Real.log ‖argumentInProof_477 j‖))⟩, ?_⟩
       refine Or.inr ⟨⟨rfl, _, rfl, ?_⟩, rfl⟩
-      have := normLtExp (Real.log ‖idealMembership j‖) a
+      have := normLtExp (Real.log ‖argumentInProof_477 j‖) a
       rwa [hr j (by omega)] at this
-  · by_cases hb : ∃ y ∈ Z, ‖y - z.1‖ < Real.exp (Real.log ‖idealMembership j‖)
+  · by_cases hb : ∃ y ∈ Z, ‖y - z.1‖ < Real.exp (Real.log ‖argumentInProof_477 j‖)
     · obtain ⟨b, hKMemSpan, hbz⟩ := hb
       rcases lt_or_eq_of_le hj with hjm | rfl
       · left
-        refine ⟨⟨⟨(j + 1, intermediateFieldInProof_92 Z (Real.log ‖idealMembership (j + 1)‖) b), hjm, (intermediateFieldLeExp _ hKMemSpan).1,
+        refine ⟨⟨⟨(j + 1, intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 (j + 1)‖) b), hjm, (intermediateFieldLeExp _ hKMemSpan).1,
           intermediateFieldIdentity_73 Z _ (intermediateFieldLeExp _ hKMemSpan).2⟩, none⟩, Or.inl ⟨⟨rfl, z, rfl, ?_⟩, rfl⟩⟩
-        have h2 := hyperfilterNeMul (z.1 - b) (b - intermediateFieldInProof_92 Z (Real.log ‖idealMembership (j + 1)‖) b)
+        have h2 := hyperfilterNeMul (z.1 - b) (b - intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 (j + 1)‖) b)
         rw [sub_add_sub_cancel] at h2
-        have h3 : ‖z.1 - b‖ < ‖idealMembership j‖ := by
+        have h3 : ‖z.1 - b‖ < ‖argumentInProof_477 j‖ := by
           rw [← norm_neg, neg_sub]
           exact lt_of_lt_of_eq hbz (hr j hj)
-        have h4 : ‖b - intermediateFieldInProof_92 Z (Real.log ‖idealMembership (j + 1)‖) b‖ < ‖idealMembership j‖ := by
+        have h4 : ‖b - intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 (j + 1)‖) b‖ < ‖argumentInProof_477 j‖ := by
           rw [← norm_neg, neg_sub]
-          have := (intermediateFieldLeExp (Real.log ‖idealMembership (j + 1)‖) hKMemSpan).2
+          have := (intermediateFieldLeExp (Real.log ‖argumentInProof_477 (j + 1)‖) hKMemSpan).2
           rw [hr (j + 1) hjm] at this
           exact lt_of_le_of_lt this (hG.2.2.1 j hjm)
         exact lt_of_le_of_lt h2 (max_lt h3 h4)
       · right; right
         refine ⟨0, le_rfl, ?_⟩
-        refine (logNeIntermediateField p l hl Z a (idealMembership j) _).2 (some z) (by simp) ?_
+        refine (logNeIntermediateField p l hl Z a (argumentInProof_477 j) _).2 (some z) (by simp) ?_
         intro g hg σ hσ
-        have hc : intermediateFieldInProof_117 Z a (Real.log ‖idealMembership j‖) (some z) ∈ Z := by
+        have hc : intermediateFieldInProof_117 Z a (Real.log ‖argumentInProof_477 j‖) (some z) ∈ Z := by
           show intermediateFieldInProof_110 Z _ z.1 ∈ Z
           unfold intermediateFieldInProof_110
           rw [ite_cond_eq_true _ _ (eq_true ⟨b, hKMemSpan, hbz⟩)]
           exact (Classical.epsilon_spec
-            (p := fun y => y ∈ Z ∧ ‖y - z.1‖ < Real.exp (Real.log ‖idealMembership j‖)) ⟨b, hKMemSpan, hbz⟩).1
+            (p := fun y => y ∈ Z ∧ ‖y - z.1‖ < Real.exp (Real.log ‖argumentInProof_477 j‖)) ⟨b, hKMemSpan, hbz⟩).1
         exact (hG.2.2.2.2 _ hc g hg σ hσ).1
     · right; left
       push Not at hb
-      exact starBase p l hl Z base hB a (idealMembership j) z hb
+      exact starBase p l hl Z base hB a (argumentInProof_477 j) z hb
 
 theorem valueNeZero_561 (x : ℝ) (k : ℤ) : mk x k ≠ 0 := WithZero.coe_ne_zero
 
@@ -3390,27 +3390,27 @@ theorem primrecSuccIdentity_37 {p : ℕ} [Fact p.Prime] (b : intermediateFieldIn
             exact cr σ s1 s2 (by linarith)
         · exfalso; omega
 
-theorem idealMembershipBound_6 {p : ℕ} [Fact p.Prime] (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p)
-    (h : ∀ j < m, ‖idealMembership (j + 1)‖ < ‖idealMembership j‖) (i i' : ℕ) (hii : i ≤ i') (hi' : i' ≤ m) :
-    ‖idealMembership i'‖ ≤ ‖idealMembership i‖ := by
+theorem idealMembershipBound_6 {p : ℕ} [Fact p.Prime] (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p)
+    (h : ∀ j < m, ‖argumentInProof_477 (j + 1)‖ < ‖argumentInProof_477 j‖) (i i' : ℕ) (hii : i ≤ i') (hi' : i' ≤ m) :
+    ‖argumentInProof_477 i'‖ ≤ ‖argumentInProof_477 i‖ := by
   induction i', hii using Nat.le_induction with
   | base => exact le_rfl
   | succ k hk ih => exact (h k (by omega)).le.trans (ih (by omega))
 
 theorem intermediateFieldIdentity_75 {p : ℕ} [Fact p.Prime] (T : intermediateFieldInProof_13 p → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p))
-    (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p) (hG : ValuationCondition p Z T m idealMembership) (j : ℕ) (y : FinrankCondition Z m idealMembership)
-    (hy : y.1.1 = j + 1) (z : intermediateFieldInProof_13 p) (hz : ‖z - y.1.2‖ < ‖idealMembership j‖) :
-    intermediateFieldInProof_110 Z (Real.log ‖idealMembership j‖) z = y.1.2 := by
+    (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p) (hG : ValuationCondition p Z T m argumentInProof_477) (j : ℕ) (y : FinrankCondition Z m argumentInProof_477)
+    (hy : y.1.1 = j + 1) (z : intermediateFieldInProof_13 p) (hz : ‖z - y.1.2‖ < ‖argumentInProof_477 j‖) :
+    intermediateFieldInProof_110 Z (Real.log ‖argumentInProof_477 j‖) z = y.1.2 := by
   have hjm : j < m := by have := y.2.1; omega
-  have hr : ∀ i ≤ m, Real.exp (Real.log ‖idealMembership i‖) = ‖idealMembership i‖ := fun i hi =>
+  have hr : ∀ i ≤ m, Real.exp (Real.log ‖argumentInProof_477 i‖) = ‖argumentInProof_477 i‖ := fun i hi =>
     Real.exp_log (norm_pos_iff.2 (hG.2.1 i hi))
   have hyZ : y.1.2 ∈ Z := y.2.2.1
-  have hlt : ‖idealMembership (j + 1)‖ < ‖idealMembership j‖ := hG.2.2.1 j hjm
+  have hlt : ‖argumentInProof_477 (j + 1)‖ < ‖argumentInProof_477 j‖ := hG.2.2.1 j hjm
   unfold intermediateFieldInProof_110
-  have hex : ∃ w ∈ Z, ‖w - z‖ < Real.exp (Real.log ‖idealMembership j‖) :=
+  have hex : ∃ w ∈ Z, ‖w - z‖ < Real.exp (Real.log ‖argumentInProof_477 j‖) :=
     ⟨y.1.2, hyZ, by rw [hr j hjm.le, ← norm_neg, neg_sub]; exact hz⟩
   simp only [hex, ↓reduceIte]
-  calc _ = intermediateFieldInProof_92 Z (Real.log ‖idealMembership y.1.1‖) y.1.2 := ?_
+  calc _ = intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 y.1.1‖) y.1.2 := ?_
     _ = y.1.2 := y.2.2.2
   unfold intermediateFieldInProof_92
   congr 1
@@ -3423,15 +3423,15 @@ theorem intermediateFieldIdentity_75 {p : ℕ} [Fact p.Prime] (T : intermediateF
     by_cases hwy : w = y.1.2
     · rw [hwy, sub_self, norm_zero]; exact norm_nonneg _
     obtain ⟨-, -, i, himImpl, hi⟩ := hG.2.2.2.1 w hw y.1.2 hyZ hwy
-    have h2 : ‖w - y.1.2‖ < ‖idealMembership j‖ := by
+    have h2 : ‖w - y.1.2‖ < ‖argumentInProof_477 j‖ := by
       have := hyperfilterNeMul (w - z) (z - y.1.2)
       rw [sub_add_sub_cancel] at this
       exact this.trans_lt (max_lt h1 hz)
     rw [← hi] at h2 ⊢
     have hji : j < i := by
       by_contra hh
-      exact absurd (idealMembershipBound_6 m idealMembership hG.2.2.1 i j (by omega) hjm.le) (not_le.2 h2)
-    exact idealMembershipBound_6 m idealMembership hG.2.2.1 (j + 1) i (by omega) himImpl
+      exact absurd (idealMembershipBound_6 m argumentInProof_477 hG.2.2.1 i j (by omega) hjm.le) (not_le.2 h2)
+    exact idealMembershipBound_6 m argumentInProof_477 hG.2.2.1 (j + 1) i (by omega) himImpl
   · rintro ⟨hw, h1⟩
     refine ⟨hw, ?_⟩
     have := hyperfilterNeMul (w - y.1.2) (y.1.2 - z)
@@ -3441,42 +3441,42 @@ theorem intermediateFieldIdentity_75 {p : ℕ} [Fact p.Prime] (T : intermediateF
     exact hz
 
 theorem idealMembershipIdentity (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l)
-    (algebraMapIff : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p)
-    (hG : ValuationCondition p Z (fun b => algebraMapIff (matrixIdentity_10 l b)) m idealMembership) (e e' : Σ x : FinrankCondition Z m idealMembership, (dualNumberIntermediateField p l hl Z m idealMembership x).Dir)
-    (h : UniformConditionCondition_6 p l hl Z m idealMembership e e') :
-    (dualNumberIntermediateField p l hl Z m idealMembership e.1).δ e.2 = (dualNumberIntermediateField p l hl Z m idealMembership e'.1).δ e'.2 ∧ ∃ len : ℝ, 0 < len ∧
-      ∀ g ∈ algebraMapIff ((dualNumberIntermediateField p l hl Z m idealMembership e.1).δ e.2),
-        ord ((dualNumberIntermediateField p l hl Z m idealMembership e'.1).w e'.2 g) = -ord ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g) ∧
-        logSize ((dualNumberIntermediateField p l hl Z m idealMembership e'.1).w e'.2 g) =
-          logSize ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g) - len * ord ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g) ∧
-        ((dualNumberIntermediateField p l hl Z m idealMembership e.1).w e.2 g ≤ 1 ↔ (dualNumberIntermediateField p l hl Z m idealMembership e'.1).w e'.2 g ≤ 1) := by
+    (argumentInProof_450 : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p)
+    (hG : ValuationCondition p Z (fun b => argumentInProof_450 (matrixIdentity_10 l b)) m argumentInProof_477) (e e' : Σ x : FinrankCondition Z m argumentInProof_477, (dualNumberIntermediateField p l hl Z m argumentInProof_477 x).Dir)
+    (h : UniformConditionCondition_6 p l hl Z m argumentInProof_477 e e') :
+    (dualNumberIntermediateField p l hl Z m argumentInProof_477 e.1).δ e.2 = (dualNumberIntermediateField p l hl Z m argumentInProof_477 e'.1).δ e'.2 ∧ ∃ len : ℝ, 0 < len ∧
+      ∀ g ∈ argumentInProof_450 ((dualNumberIntermediateField p l hl Z m argumentInProof_477 e.1).δ e.2),
+        ord ((dualNumberIntermediateField p l hl Z m argumentInProof_477 e'.1).w e'.2 g) = -ord ((dualNumberIntermediateField p l hl Z m argumentInProof_477 e.1).w e.2 g) ∧
+        logSize ((dualNumberIntermediateField p l hl Z m argumentInProof_477 e'.1).w e'.2 g) =
+          logSize ((dualNumberIntermediateField p l hl Z m argumentInProof_477 e.1).w e.2 g) - len * ord ((dualNumberIntermediateField p l hl Z m argumentInProof_477 e.1).w e.2 g) ∧
+        ((dualNumberIntermediateField p l hl Z m argumentInProof_477 e.1).w e.2 g ≤ 1 ↔ (dualNumberIntermediateField p l hl Z m argumentInProof_477 e'.1).w e'.2 g ≤ 1) := by
   rcases h with ⟨hd, heImpl⟩ | ⟨hd, he⟩
   · obtain ⟨x, d⟩ := e
     obtain ⟨y, d'⟩ := e'
     dsimp only at hd heImpl
     subst heImpl
     obtain ⟨hlev, z, rfl, hz⟩ := hd
-    have hc := intermediateFieldIdentity_75 _ Z m idealMembership hG x.1.1 y hlev z.1 hz
+    have hc := intermediateFieldIdentity_75 _ Z m argumentInProof_477 hG x.1.1 y hlev z.1 hz
     have hjm : x.1.1 < m := by have := y.2.1; omega
     have hyZ : y.1.2 ∈ Z := y.2.2.1
-    have hlt : Real.log ‖idealMembership (x.1.1 + 1)‖ < Real.log ‖idealMembership x.1.1‖ :=
+    have hlt : Real.log ‖argumentInProof_477 (x.1.1 + 1)‖ < Real.log ‖argumentInProof_477 x.1.1‖ :=
       Real.log_lt_log (norm_pos_iff.2 (hG.2.1 _ (by omega))) (hG.2.2.1 _ hjm)
-    refine ⟨?_, Real.log ‖idealMembership x.1.1‖ - Real.log ‖idealMembership y.1.1‖, by rw [hlev]; linarith,
+    refine ⟨?_, Real.log ‖argumentInProof_477 x.1.1‖ - Real.log ‖argumentInProof_477 y.1.1‖, by rw [hlev]; linarith,
       fun g hg => ?_⟩
-    · show matrixIdentity_10 l (intermediateFieldInProof_110 Z (Real.log ‖idealMembership x.1.1‖) z.1) = matrixIdentity_10 l y.1.2
+    · show matrixIdentity_10 l (intermediateFieldInProof_110 Z (Real.log ‖argumentInProof_477 x.1.1‖) z.1) = matrixIdentity_10 l y.1.2
       rw [hc]
-    · change g ∈ algebraMapIff (matrixIdentity_10 l (intermediateFieldInProof_110 Z (Real.log ‖idealMembership x.1.1‖) z.1)) at hg
+    · change g ∈ argumentInProof_450 (matrixIdentity_10 l (intermediateFieldInProof_110 Z (Real.log ‖argumentInProof_477 x.1.1‖) z.1)) at hg
       rw [hc] at hg
       have hcrImpl : ∀ σ ∈ existsMonicNatDegree y.1.2 g,
-          ¬ (Real.log ‖idealMembership (x.1.1 + 1)‖ < σ ∧ σ < Real.log ‖idealMembership x.1.1‖) :=
+          ¬ (Real.log ‖argumentInProof_477 (x.1.1 + 1)‖ < σ ∧ σ < Real.log ‖argumentInProof_477 x.1.1‖) :=
         fun σ hσ => (hG.2.2.2.2 _ hyZ g hg σ hσ).2.2 _ hjm
       obtain ⟨c1, c2, c3Impl⟩ := primrecSuccIdentity_37 y.1.2 _ _ hlt g hcrImpl
       rw [← hlev] at c1 c2 c3Impl
-      have hw1 : (dualNumberIntermediateField p l hl Z m idealMembership x).w (some z) g =
-          valuationStrictBound y.1.2 true (Real.log ‖idealMembership x.1.1‖) (-1) g := by
-        show valuationStrictBound (intermediateFieldInProof_110 Z (Real.log ‖idealMembership x.1.1‖) z.1) true (Real.log ‖idealMembership x.1.1‖) (-1) g = _
+      have hw1 : (dualNumberIntermediateField p l hl Z m argumentInProof_477 x).w (some z) g =
+          valuationStrictBound y.1.2 true (Real.log ‖argumentInProof_477 x.1.1‖) (-1) g := by
+        show valuationStrictBound (intermediateFieldInProof_110 Z (Real.log ‖argumentInProof_477 x.1.1‖) z.1) true (Real.log ‖argumentInProof_477 x.1.1‖) (-1) g = _
         rw [hc]
-      have hw2Impl : (dualNumberIntermediateField p l hl Z m idealMembership y).w none g = valuationStrictBound y.1.2 true (Real.log ‖idealMembership y.1.1‖) 1 g :=
+      have hw2Impl : (dualNumberIntermediateField p l hl Z m argumentInProof_477 y).w none g = valuationStrictBound y.1.2 true (Real.log ‖argumentInProof_477 y.1.1‖) 1 g :=
         rfl
       dsimp only
       rw [hw1, hw2Impl]
@@ -3486,26 +3486,26 @@ theorem idealMembershipIdentity (p : ℕ) [Fact p.Prime] (l : intermediateFieldI
     dsimp only at hd he
     subst he
     obtain ⟨hlev, z, rfl, hz⟩ := hd
-    have hc := intermediateFieldIdentity_75 _ Z m idealMembership hG x.1.1 y hlev z.1 hz
+    have hc := intermediateFieldIdentity_75 _ Z m argumentInProof_477 hG x.1.1 y hlev z.1 hz
     have hjm : x.1.1 < m := by have := y.2.1; omega
     have hyZ : y.1.2 ∈ Z := y.2.2.1
-    have hlt : Real.log ‖idealMembership (x.1.1 + 1)‖ < Real.log ‖idealMembership x.1.1‖ :=
+    have hlt : Real.log ‖argumentInProof_477 (x.1.1 + 1)‖ < Real.log ‖argumentInProof_477 x.1.1‖ :=
       Real.log_lt_log (norm_pos_iff.2 (hG.2.1 _ (by omega))) (hG.2.2.1 _ hjm)
-    refine ⟨?_, Real.log ‖idealMembership x.1.1‖ - Real.log ‖idealMembership y.1.1‖, by rw [hlev]; linarith,
+    refine ⟨?_, Real.log ‖argumentInProof_477 x.1.1‖ - Real.log ‖argumentInProof_477 y.1.1‖, by rw [hlev]; linarith,
       fun g hg => ?_⟩
-    · show matrixIdentity_10 l y.1.2 = matrixIdentity_10 l (intermediateFieldInProof_110 Z (Real.log ‖idealMembership x.1.1‖) z.1)
+    · show matrixIdentity_10 l y.1.2 = matrixIdentity_10 l (intermediateFieldInProof_110 Z (Real.log ‖argumentInProof_477 x.1.1‖) z.1)
       rw [hc]
-    · change g ∈ algebraMapIff (matrixIdentity_10 l y.1.2) at hg
+    · change g ∈ argumentInProof_450 (matrixIdentity_10 l y.1.2) at hg
       have hcrImpl : ∀ σ ∈ existsMonicNatDegree y.1.2 g,
-          ¬ (Real.log ‖idealMembership (x.1.1 + 1)‖ < σ ∧ σ < Real.log ‖idealMembership x.1.1‖) :=
+          ¬ (Real.log ‖argumentInProof_477 (x.1.1 + 1)‖ < σ ∧ σ < Real.log ‖argumentInProof_477 x.1.1‖) :=
         fun σ hσ => (hG.2.2.2.2 _ hyZ g hg σ hσ).2.2 _ hjm
       obtain ⟨c1, c2, c3Impl⟩ := primrecSuccIdentity_37 y.1.2 _ _ hlt g hcrImpl
       rw [← hlev] at c1 c2 c3Impl
-      have hw1 : (dualNumberIntermediateField p l hl Z m idealMembership x).w (some z) g =
-          valuationStrictBound y.1.2 true (Real.log ‖idealMembership x.1.1‖) (-1) g := by
-        show valuationStrictBound (intermediateFieldInProof_110 Z (Real.log ‖idealMembership x.1.1‖) z.1) true (Real.log ‖idealMembership x.1.1‖) (-1) g = _
+      have hw1 : (dualNumberIntermediateField p l hl Z m argumentInProof_477 x).w (some z) g =
+          valuationStrictBound y.1.2 true (Real.log ‖argumentInProof_477 x.1.1‖) (-1) g := by
+        show valuationStrictBound (intermediateFieldInProof_110 Z (Real.log ‖argumentInProof_477 x.1.1‖) z.1) true (Real.log ‖argumentInProof_477 x.1.1‖) (-1) g = _
         rw [hc]
-      have hw2Impl : (dualNumberIntermediateField p l hl Z m idealMembership y).w none g = valuationStrictBound y.1.2 true (Real.log ‖idealMembership y.1.1‖) 1 g :=
+      have hw2Impl : (dualNumberIntermediateField p l hl Z m argumentInProof_477 y).w none g = valuationStrictBound y.1.2 true (Real.log ‖argumentInProof_477 y.1.1‖) 1 g :=
         rfl
       dsimp only
       rw [hw1, hw2Impl]
@@ -3537,62 +3537,62 @@ theorem unfoldPropextEq_2 {p : ℕ} [Fact p.Prime] (s : ℝ) {x x' : intermediat
     exact this.trans_lt (max_lt h1 h)
 
 theorem expEqIdealMembership {p : ℕ} [Fact p.Prime] {Z : Finset (intermediateFieldInProof_13 p)} {T : intermediateFieldInProof_13 p → Set (hcoordEachInl p)}
-    {m : ℕ} {idealMembership : ℕ → intermediateFieldInProof_13 p} (hG : ValuationCondition p Z T m idealMembership) {j : ℕ} (hj : j ≤ m) :
-    Real.exp (Real.log ‖idealMembership j‖) = ‖idealMembership j‖ :=
+    {m : ℕ} {argumentInProof_477 : ℕ → intermediateFieldInProof_13 p} (hG : ValuationCondition p Z T m argumentInProof_477) {j : ℕ} (hj : j ≤ m) :
+    Real.exp (Real.log ‖argumentInProof_477 j‖) = ‖argumentInProof_477 j‖ :=
   Real.exp_log (norm_pos_iff.mpr (hG.2.1 j hj))
 
 theorem xEqSignInr {p : ℕ} [Fact p.Prime] {Z : Finset (intermediateFieldInProof_13 p)} {T : intermediateFieldInProof_13 p → Set (hcoordEachInl p)}
-    {m : ℕ} {idealMembership : ℕ → intermediateFieldInProof_13 p} (hG : ValuationCondition p Z T m idealMembership) (x : FinrankCondition Z m idealMembership) (hx : x.1.1 = 0) :
-    x = signInr Z m idealMembership hG.1 := by
+    {m : ℕ} {argumentInProof_477 : ℕ → intermediateFieldInProof_13 p} (hG : ValuationCondition p Z T m argumentInProof_477) (x : FinrankCondition Z m argumentInProof_477) (hx : x.1.1 = 0) :
+    x = signInr Z m argumentInProof_477 hG.1 := by
   obtain ⟨⟨j, a⟩, hjm, ha, hc⟩ := x
   simp only at hx
   subst hx
-  have hc' : intermediateFieldInProof_92 Z (Real.log ‖idealMembership 0‖) a = a := hc
-  have hd : ‖a - 0‖ ≤ Real.exp (Real.log ‖idealMembership 0‖) := by
+  have hc' : intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 0‖) a = a := hc
+  have hd : ‖a - 0‖ ≤ Real.exp (Real.log ‖argumentInProof_477 0‖) := by
     rw [expEqIdealMembership hG (Nat.zero_le m)]
     by_cases h0 : a = 0
     · simp [h0]
     · exact (hG.2.2.2.1 a ha 0 hG.1 h0).2.1.le
   apply Subtype.ext
-  show ((0 : ℕ), a) = (0, intermediateFieldInProof_92 Z (Real.log ‖idealMembership 0‖) 0)
+  show ((0 : ℕ), a) = (0, intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 0‖) 0)
   rw [Prod.mk.injEq]
   exact ⟨rfl, hc'.symm.trans (intermediateFieldIdentity_73 Z _ hd)⟩
 
 theorem dDistinct_3 {p : ℕ} [Fact p.Prime] {Z : Finset (intermediateFieldInProof_13 p)} {T : intermediateFieldInProof_13 p → Set (hcoordEachInl p)}
-    {m : ℕ} {idealMembership : ℕ → intermediateFieldInProof_13 p} (hG : ValuationCondition p Z T m idealMembership) (x : FinrankCondition Z m idealMembership) (i : ℕ)
+    {m : ℕ} {argumentInProof_477 : ℕ → intermediateFieldInProof_13 p} (hG : ValuationCondition p Z T m argumentInProof_477) (x : FinrankCondition Z m argumentInProof_477) (i : ℕ)
     (hi : x.1.1 = i + 1) :
-    ∃ (y : FinrankCondition Z m idealMembership) (d : IntermediateFieldExpCarrier y.1.2 (Real.log ‖idealMembership y.1.1‖)),
+    ∃ (y : FinrankCondition Z m argumentInProof_477) (d : IntermediateFieldExpCarrier y.1.2 (Real.log ‖argumentInProof_477 y.1.1‖)),
       d ≠ none ∧ IdealMembershipCondition_2 y d x := by
   have himImpl : i ≤ m := by have := x.2.1; omega
-  have hcs := intermediateFieldLeExp (Real.log ‖idealMembership i‖) x.2.2.1
-  have hr := normLtExp_2 (Real.log ‖idealMembership i‖) x.1.2
-  have hrrImpl := unfoldPropextEq_2 (Real.log ‖idealMembership i‖) hr
-  have hz : ‖fEqMvPolynomial (Real.log ‖idealMembership i‖) x.1.2 - intermediateFieldInProof_92 Z (Real.log ‖idealMembership i‖) x.1.2‖ ≤
-      Real.exp (Real.log ‖idealMembership i‖) := by
-    have := hyperfilterNeMul (fEqMvPolynomial (Real.log ‖idealMembership i‖) x.1.2 - x.1.2)
-      (x.1.2 - intermediateFieldInProof_92 Z (Real.log ‖idealMembership i‖) x.1.2)
+  have hcs := intermediateFieldLeExp (Real.log ‖argumentInProof_477 i‖) x.2.2.1
+  have hr := normLtExp_2 (Real.log ‖argumentInProof_477 i‖) x.1.2
+  have hrrImpl := unfoldPropextEq_2 (Real.log ‖argumentInProof_477 i‖) hr
+  have hz : ‖fEqMvPolynomial (Real.log ‖argumentInProof_477 i‖) x.1.2 - intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 i‖) x.1.2‖ ≤
+      Real.exp (Real.log ‖argumentInProof_477 i‖) := by
+    have := hyperfilterNeMul (fEqMvPolynomial (Real.log ‖argumentInProof_477 i‖) x.1.2 - x.1.2)
+      (x.1.2 - intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 i‖) x.1.2)
     rw [sub_add_sub_cancel] at this
     refine this.trans (max_le hr.le ?_)
     rw [← norm_neg, neg_sub]
     exact hcs.2
-  refine ⟨⟨(i, intermediateFieldInProof_92 Z (Real.log ‖idealMembership i‖) x.1.2), himImpl, hcs.1, intermediateFieldIdentity_73 Z _ hcs.2⟩,
-    some ⟨fEqMvPolynomial (Real.log ‖idealMembership i‖) x.1.2, hz, hrrImpl⟩, Option.some_ne_none _, hi, _, rfl, ?_⟩
-  show ‖fEqMvPolynomial (Real.log ‖idealMembership i‖) x.1.2 - x.1.2‖ < ‖idealMembership i‖
+  refine ⟨⟨(i, intermediateFieldInProof_92 Z (Real.log ‖argumentInProof_477 i‖) x.1.2), himImpl, hcs.1, intermediateFieldIdentity_73 Z _ hcs.2⟩,
+    some ⟨fEqMvPolynomial (Real.log ‖argumentInProof_477 i‖) x.1.2, hz, hrrImpl⟩, Option.some_ne_none _, hi, _, rfl, ?_⟩
+  show ‖fEqMvPolynomial (Real.log ‖argumentInProof_477 i‖) x.1.2 - x.1.2‖ < ‖argumentInProof_477 i‖
   exact hr.trans_eq (expEqIdealMembership hG himImpl)
 
 theorem relationReflTransGen_5 (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (Z : Finset (intermediateFieldInProof_13 p))
-    (T : intermediateFieldInProof_13 p → Set (hcoordEachInl p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p) (hG : ValuationCondition p Z T m idealMembership) :
-    (∀ x, Relation.ReflTransGen (fun y z => ∃ d d', UniformConditionCondition_6 p l hl Z m idealMembership ⟨y, d⟩ ⟨z, d'⟩)
-      (signInr Z m idealMembership hG.1) x) ∧
-    (∀ x, x ≠ signInr Z m idealMembership hG.1 → ∃ (y : FinrankCondition Z m idealMembership) (d : (dualNumberIntermediateField p l hl Z m idealMembership y).Dir),
-      d ≠ none ∧ UniformConditionCondition_6 p l hl Z m idealMembership ⟨x, none⟩ ⟨y, d⟩ ∧ m - x.1.1 < m - y.1.1) ∧
-    (∀ x (d : (dualNumberIntermediateField p l hl Z m idealMembership x).Dir) e', d ≠ none → UniformConditionCondition_6 p l hl Z m idealMembership ⟨x, d⟩ e' →
+    (T : intermediateFieldInProof_13 p → Set (hcoordEachInl p)) (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p) (hG : ValuationCondition p Z T m argumentInProof_477) :
+    (∀ x, Relation.ReflTransGen (fun y z => ∃ d d', UniformConditionCondition_6 p l hl Z m argumentInProof_477 ⟨y, d⟩ ⟨z, d'⟩)
+      (signInr Z m argumentInProof_477 hG.1) x) ∧
+    (∀ x, x ≠ signInr Z m argumentInProof_477 hG.1 → ∃ (y : FinrankCondition Z m argumentInProof_477) (d : (dualNumberIntermediateField p l hl Z m argumentInProof_477 y).Dir),
+      d ≠ none ∧ UniformConditionCondition_6 p l hl Z m argumentInProof_477 ⟨x, none⟩ ⟨y, d⟩ ∧ m - x.1.1 < m - y.1.1) ∧
+    (∀ x (d : (dualNumberIntermediateField p l hl Z m argumentInProof_477 x).Dir) e', d ≠ none → UniformConditionCondition_6 p l hl Z m argumentInProof_477 ⟨x, d⟩ e' →
       e'.2 = none ∧ m - e'.1.1.1 < m - x.1.1) ∧
-    (∀ x e', UniformConditionCondition_6 p l hl Z m idealMembership ⟨x, none⟩ e' → e'.2 ≠ none) := by
+    (∀ x e', UniformConditionCondition_6 p l hl Z m argumentInProof_477 ⟨x, none⟩ e' → e'.2 ≠ none) := by
   refine ⟨?_, ?_, ?_, ?_⟩
-  · suffices h : ∀ (n : ℕ) (x : FinrankCondition Z m idealMembership), x.1.1 = n →
-        Relation.ReflTransGen (fun y z => ∃ d d', UniformConditionCondition_6 p l hl Z m idealMembership ⟨y, d⟩ ⟨z, d'⟩)
-          (signInr Z m idealMembership hG.1) x from fun x => h _ x rfl
+  · suffices h : ∀ (n : ℕ) (x : FinrankCondition Z m argumentInProof_477), x.1.1 = n →
+        Relation.ReflTransGen (fun y z => ∃ d d', UniformConditionCondition_6 p l hl Z m argumentInProof_477 ⟨y, d⟩ ⟨z, d'⟩)
+          (signInr Z m argumentInProof_477 hG.1) x from fun x => h _ x rfl
     intro n
     induction n with
     | zero =>
@@ -3624,8 +3624,8 @@ theorem relationReflTransGen_5 (p : ℕ) [Fact p.Prime] (l : intermediateFieldIn
     · rw [hz]
       exact Option.some_ne_none _
 
-theorem finrankConditionIdealMembership {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p) :
-    Finite (FinrankCondition Z m idealMembership) :=
+theorem finrankConditionIdealMembership {p : ℕ} [Fact p.Prime] (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p) :
+    Finite (FinrankCondition Z m argumentInProof_477) :=
   Finite.of_injective (β := Fin (m + 1) × Z)
     (fun x => (⟨x.1.1, Nat.lt_succ_of_le x.2.1⟩, ⟨x.1.2, x.2.2.1⟩)) (by
       rintro ⟨⟨j, a⟩, h⟩ ⟨⟨j', a'⟩, h'⟩ hh
@@ -3634,33 +3634,33 @@ theorem finrankConditionIdealMembership {p : ℕ} [Fact p.Prime] (Z : Finset (in
       rfl)
 
 def morGtBound (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (base : Set (hcoordEachInl p))
-    (algebraMapIff : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p)
-    (hG : ValuationCondition p Z (fun b => algebraMapIff (matrixIdentity_10 l b)) m idealMembership) (hB : BaseIntermediateFieldCondition Z base) :
-    Complex p (intermediateFieldInProof_13 p) (hcoordEachInl p) (D0Impl p) base algebraMapIff where
-  V := FinrankCondition Z m idealMembership
-  finite := finrankConditionIdealMembership Z m idealMembership
-  root := signInr Z m idealMembership hG.1
-  S := dualNumberIntermediateField p l hl Z m idealMembership
-  Edge := UniformConditionCondition_6 p l hl Z m idealMembership
+    (argumentInProof_450 : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p)
+    (hG : ValuationCondition p Z (fun b => argumentInProof_450 (matrixIdentity_10 l b)) m argumentInProof_477) (hB : BaseIntermediateFieldCondition Z base) :
+    Complex p (intermediateFieldInProof_13 p) (hcoordEachInl p) (D0Impl p) base argumentInProof_450 where
+  V := FinrankCondition Z m argumentInProof_477
+  finite := finrankConditionIdealMembership Z m argumentInProof_477
+  root := signInr Z m argumentInProof_477 hG.1
+  S := dualNumberIntermediateField p l hl Z m argumentInProof_477
+  Edge := UniformConditionCondition_6 p l hl Z m argumentInProof_477
   symm _ _ h := h.symm
-  kinds x d := idealMembershipBound_5 p l hl base algebraMapIff Z m idealMembership hG hB x d
-  edge e e' h := idealMembershipIdentity p l hl algebraMapIff Z m idealMembership hG e e' h
-  conn := (relationReflTransGen_5 p l hl Z _ m idealMembership hG).1
+  kinds x d := idealMembershipBound_5 p l hl base argumentInProof_450 Z m argumentInProof_477 hG hB x d
+  edge e e' h := idealMembershipIdentity p l hl argumentInProof_450 Z m argumentInProof_477 hG e e' h
+  conn := (relationReflTransGen_5 p l hl Z _ m argumentInProof_477 hG).1
 
 def baseIdealMembership (p : ℕ) [Fact p.Prime] (l : intermediateFieldInProof_13 p → intermediateFieldInProof_13 p) (hl : IntermediateFieldMaxCondition p l) (base : Set (hcoordEachInl p))
-    (algebraMapIff : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (idealMembership : ℕ → intermediateFieldInProof_13 p)
-    (hG : ValuationCondition p Z (fun b => algebraMapIff (matrixIdentity_10 l b)) m idealMembership) (hB : BaseIntermediateFieldCondition Z base) :
-    (morGtBound p l hl base algebraMapIff Z m idealMembership hG hB).Rooting (Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)}) where
+    (argumentInProof_450 : (hcoordEachInl p → hcoordEachInl p) → Set (hcoordEachInl p)) (Z : Finset (intermediateFieldInProof_13 p)) (m : ℕ) (argumentInProof_477 : ℕ → intermediateFieldInProof_13 p)
+    (hG : ValuationCondition p Z (fun b => argumentInProof_450 (matrixIdentity_10 l b)) m argumentInProof_477) (hB : BaseIntermediateFieldCondition Z base) :
+    (morGtBound p l hl base argumentInProof_450 Z m argumentInProof_477 hG hB).Rooting (Algebra.adjoin (intermediateFieldInProof_13 p) {(RatFunc.X : hcoordEachInl p)}) where
   up _ := none
   height x := m - x.1.1
-  hasGaussApproximation x := (logLtPrimrecSucc p l Z x.1.2 (idealMembership x.1.1)).2.2.2.2.2.2.1
+  hasGaussApproximation x := (logLtPrimrecSucc p l Z x.1.2 (argumentInProof_477 x.1.1)).2.2.2.2.2.2.1
   top := (logNeIntermediateField p l hl Z _ _ _).1 fun g hg σ hσ =>
     (hG.2.2.2.2 _ (intermediateFieldLeExp _ hG.1).1 g hg σ hσ).2.1
-  parent := (relationReflTransGen_5 p l hl Z _ m idealMembership hG).2.1
-  child := (relationReflTransGen_5 p l hl Z _ m idealMembership hG).2.2.1
-  edgeInProof_3 := (relationReflTransGen_5 p l hl Z _ m idealMembership hG).2.2.2
+  parent := (relationReflTransGen_5 p l hl Z _ m argumentInProof_477 hG).2.1
+  child := (relationReflTransGen_5 p l hl Z _ m argumentInProof_477 hG).2.2.1
+  edgeInProof_3 := (relationReflTransGen_5 p l hl Z _ m argumentInProof_477 hG).2.2.2
   poly x g hg := by
-    obtain ⟨h1, h2, h3⟩ := (logLtPrimrecSucc p l Z x.1.2 (idealMembership x.1.1)).2.2.2.2.2.2.2 g hg
+    obtain ⟨h1, h2, h3⟩ := (logLtPrimrecSucc p l Z x.1.2 (argumentInProof_477 x.1.1)).2.2.2.2.2.2.2 g hg
     refine ⟨h1, h2 _, fun d => ⟨h2 _, ?_⟩⟩
     rcases d with _ | d
     · intro h
@@ -3675,10 +3675,10 @@ theorem uniformCondition_3 : UniformCondition := by
   obtain ⟨l, hl⟩ := hE p
   refine ⟨Arithmetic.ValuationComplexes.uniformCondition_3.D0Impl p,
     (Classical.choose_spec (Arithmetic.ValuationComplexes.uniformCondition_3.ratFuncEqIntermediateField p)).1, ?_⟩
-  intro base algebraMapIff hb ht
-  obtain ⟨Z, m, idealMembership, hB, hG⟩ := Arithmetic.ValuationComplexes.uniformCondition_3.existsIntermediateFieldIdeal p base
-    (fun b => algebraMapIff (Arithmetic.ValuationComplexes.uniformCondition_3.matrixIdentity_10 l b)) hb (fun b => ht _)
-  exact ⟨Arithmetic.ValuationComplexes.uniformCondition_3.morGtBound p l hl base algebraMapIff Z m idealMembership hG hB,
-    ⟨Arithmetic.ValuationComplexes.uniformCondition_3.baseIdealMembership p l hl base algebraMapIff Z m idealMembership hG hB⟩⟩
+  intro base argumentInProof_450 hb ht
+  obtain ⟨Z, m, argumentInProof_477, hB, hG⟩ := Arithmetic.ValuationComplexes.uniformCondition_3.existsIntermediateFieldIdeal p base
+    (fun b => argumentInProof_450 (Arithmetic.ValuationComplexes.uniformCondition_3.matrixIdentity_10 l b)) hb (fun b => ht _)
+  exact ⟨Arithmetic.ValuationComplexes.uniformCondition_3.morGtBound p l hl base argumentInProof_450 Z m argumentInProof_477 hG hB,
+    ⟨Arithmetic.ValuationComplexes.uniformCondition_3.baseIdealMembership p l hl base argumentInProof_450 Z m argumentInProof_477 hG hB⟩⟩
 
 end Arithmetic.ValuationComplexes

@@ -72,7 +72,7 @@ theorem boundedByJacobianPowIff_3 {D : σ → Derivation k K K} {O : ValuationSu
   ⟨fun h => h.smul (by rw [← map_mul, inv_mul_cancel₀ b0Impl, map_one]), fun h => mul_inv_cancel_left₀ b0Impl g ▸ h.smul (mul_one _).le⟩
 
 variable [CharZero k] [Algebra.IsAlgebraic K N] {z : σ → K} {D₀ : σ → Derivation k K K} {D : σ → Derivation k N N}
-theorem detLog (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (logLeNatAbs : EncArrCondition) (f₀ : subringInProof_4 z D₀) (f : subringInProof_4 (algebraMap K N ∘ z) D) {O : ValuationSubring N} {valuationSubringRatFunc_4 : ValuationSubring K}
+theorem detLog (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (argumentInProof_481 : EncArrCondition) (f₀ : subringInProof_4 z D₀) (f : subringInProof_4 (algebraMap K N ∘ z) D) {O : ValuationSubring N} {valuationSubringRatFunc_4 : ValuationSubring K}
     (o : O.comap (algebraMap K N) = valuationSubringRatFunc_4) (d : KillKillData k O) {π : N} {π₀ : K} (u : IooCarrierCondition O π) (u₀ : IooCarrierCondition valuationSubringRatFunc_4 π₀) {e : ℕ} (e0 : 0 < e) (he : O.valuation (algebraMap K N π₀) = O.valuation π ^ e)
     (m : ℕ) (g : K) : BoundedByJacobianPow D O m (algebraMap K N g) 1 ↔ BoundedByJacobianPow D₀ valuationSubringRatFunc_4 m (g * π₀ ^ (m - m ⌈/⌉ e)) 1 := by
   have d₀ : KillKillData k valuationSubringRatFunc_4 := o ▸ comapAlgebraMap d
@@ -95,7 +95,7 @@ theorem detLog (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedB
   have s' := (uniformBounds k N f.fg σ O _ i s).2.2.2.1 π u
   obtain ⟨D₁, f₁, -⟩ := (vEqZero k N f.fg σ _ s.1).1
   obtain ⟨D', f', -⟩ := (vEqZero k N f.fg σ _ s'.1).1
-  obtain ⟨c, c0, hc⟩ := (logLeNatAbs k N f.fg σ _ D₁ f₁ O i π D' s u f').1
+  obtain ⟨c, c0, hc⟩ := (argumentInProof_481 k N f.fg σ _ D₁ f₁ O i π D' s u f').1
   have c1 : O.valuation (c : N) = 1 := by
     have n : (c : k) ≠ 0 := Nat.cast_ne_zero.2 c0.ne'
     have a := (O.valuation_le_one_iff _).2 (d.2 (c : k)⁻¹)
@@ -119,7 +119,7 @@ theorem detLog (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedB
   rw [g2, map_mul, map_mul, map_pow, map_pow, map_zpow₀, map_zpow₀, he, ← zpow_natCast _ e, ← zpow_mul, gam p0 u.2.1 ((Valuation.pos_iff _).2 ((map_ne_zero _).2 j0Impl)), isIntegralDistinct e0,
     ← gam q0 u₀.2.1 ((Valuation.pos_iff _).2 j0Impl), zpow_zero, mul_one, map_mul, g1, map_mul, map_pow, map_pow, map_zpow₀, zpow_add₀ q0.ne', zpow_natCast, mul_assoc]
 
-theorem rangeEqIdeal (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (logLeNatAbs : EncArrCondition) (f : subringInProof_4 (algebraMap K N ∘ z) D) : ∃ D₀ μ, subringInProof_4 (k := k) z D₀ ∧ (∀ O, 0 < μ O) ∧
+theorem rangeEqIdeal (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : BoundedByJacobianPowValuation) (uniformBounds : UpdateSubringCondition) (uniformBounds_2 : BoundedByJacobianPowCardCondition) (argumentInProof_481 : EncArrCondition) (f : subringInProof_4 (algebraMap K N ∘ z) D) : ∃ D₀ μ, subringInProof_4 (k := k) z D₀ ∧ (∀ O, 0 < μ O) ∧
     ∀ (ι : Type) [Fintype ι] (x : ι → K) (c : ℤ) m g, subalgebraInProof_8 D₀ μ m (fun O => ht x O ^ c) g ↔ TwoFamGenSymData D m (fun O => ht (algebraMap K N ∘ x) O ^ c) (algebraMap K N g) := by
   have tb : IsTranscendenceBasis k z := IsTranscendenceBasis.of_comp_algebraMap f.tb
   have := tb.isAlgebraic_field
@@ -139,7 +139,7 @@ theorem rangeEqIdeal (vEqZero : MatrixIsHomogeneousCondition) (valuationIff : Bo
     have b3Impl : O.valuation (algebraMap K N b) = ht (algebraMap K N ∘ x) O := (b2Impl O).antisymm (heightLogHeight
       (by simpa using (comapAlgebraMap_2 o 1 b).2 ((map_one _).trans_le ((oneBound_2 x valuationSubringRatFunc_4).trans_eq b1Impl.symm))) fun i => (comapAlgebraMap_2 o (x i) b).2 ((heightBound x valuationSubringRatFunc_4 i).trans_eq b1Impl.symm))
     rw [← b3Impl, show ht x valuationSubringRatFunc_4 = _ from b1Impl.symm, ← map_zpow₀, ← map_zpow₀, ← map_zpow₀, boundedByJacobianPowIff_3 ((map_ne_zero _).2 (zpow_ne_zero c b0Impl)), boundedByJacobianPowIff_3 (zpow_ne_zero c b0Impl), ← map_inv₀, ← map_mul, ← mul_assoc]
-    exact detLog vEqZero valuationIff uniformBounds uniformBounds_2 logLeNatAbs f₀ f o d u u₀ e0 he m _
+    exact detLog vEqZero valuationIff uniformBounds uniformBounds_2 argumentInProof_481 f₀ f o d u u₀ e0 he m _
   refine ⟨fun h O d => ?_, fun h valuationSubringRatFunc_4 d₀ π₁ u₁ => ?_⟩
   · obtain ⟨e, π, π₀, e0, u, u₀, he⟩ := ex O d
     have l : max 1 (sInf (E (O.comap (algebraMap K N)))) ≤ e := max_le e0 (Nat.sInf_le ⟨e0, O, π, π₀, rfl, d, u, u₀, he⟩)

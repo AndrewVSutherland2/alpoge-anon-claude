@@ -35,7 +35,7 @@ theorem spanBoundNonneg (H : LstSubgroupCondition) (G : OptimalSubvarieties.Valu
 
 theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegralBoundCondition) (st : SiegelModularVarieties.SubgroupOverCondition) (b1Impl : OptimalSubvarieties.B1Impl) (hb : OptimalSubvarieties.MBImpl) (subringInProof_18 : OptimalSubvarieties.ValuationConditionDifferentiableOn) (toAffinePoint : PrimeMatrixCondition) (tr : ValuationSubringMvPolynomial_6) (fr : MatrixIsHomogeneousCondition) : MvPolynomialAlgebraicNumbers := by
   rintro n g r 𝔲 D ρ T₀ μ₀ P h₀ M c 𝒯 Γ G im F ⟨k, s, f, hf, hF⟩
-  have submoduleInProof_8 := hb g r M c 𝒯 G
+  have argumentInProof_510 := hb g r M c 𝒯 G
   obtain ⟨-, B, t, dBImpl, -, hB⟩ := fr n g r 𝔲 D ρ T₀ μ₀ P h₀
   obtain ⟨t1, t2, -⟩ := tr n g r 𝔲 D ρ T₀ μ₀ P h₀
   have law : ∀ T μ p (a : FlipCondition n ℂ) T', ComplexStructureMatches ρ T μ → AdImpl ρ ℂ p a → ComplexStructureMatches ρ T' (a *ᵥ μ) → ∃ (d : Pt (g + r)) (z : ℂ),
@@ -79,9 +79,9 @@ theorem coeffEqConstantCoeff (H : LstSubgroupCondition) (sizeInProof : LieIntegr
   obtain ⟨e, e0, mvPolynomialAddBound⟩ := wt H st G.maxIdentity (θ := OptimalSubvarieties.co (g := g) (r := r) M) fun T u x => spanBoundIdentity b1Impl u x
   have w := powMemSubmodule_4 univGt_2 (d := 0) (Submodule.sum_mem (submoduleInProof_61 g M _ Set.univ) fun χ x =>
     (valuationSubringInProof_3 χ x).elim fun m h => h.submoduleSubmodule trivial) (2 * e)
-  have := closedIdentity_2 b1Impl subringInProof_18 G submoduleInProof_8 w fun T u T' u' z hz => by
-    obtain ⟨δ, x, rfl⟩ := submoduleInProof_8.sep T u T' u' ⟨z, fun o => ((submoduleInProof_8.off T' u').2 none).elim fun c q => q (by simp [hz, o]), hz⟩
-    obtain ⟨a, b⟩ := (submoduleInProof_8.mem δ).1 x
+  have := closedIdentity_2 b1Impl subringInProof_18 G argumentInProof_510 w fun T u T' u' z hz => by
+    obtain ⟨δ, x, rfl⟩ := argumentInProof_510.sep T u T' u' ⟨z, fun o => ((argumentInProof_510.off T' u').2 none).elim fun c q => q (by simp [hz, o]), hz⟩
+    obtain ⟨a, b⟩ := (argumentInProof_510.mem δ).1 x
     obtain ⟨γ, m, A⟩ := im.2 δ x
     obtain ⟨μ, h⟩ := P.existsComplexStructureMatches_3 sizeInProof u
     obtain ⟨A', h'⟩ := h.arithmeticActionImpl H.l2Impl H.modelInProof A

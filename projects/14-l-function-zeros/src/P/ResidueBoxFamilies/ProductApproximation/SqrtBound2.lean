@@ -76,7 +76,7 @@ theorem sqrtBound_42 {C₄ intermediateFieldIndepConditionMap e8 r rr o : ℝ} (
   have hb0Impl : 0 ≤ T ^ (-(1 / 2 : ℝ)) + T ^ (1 / 100 : ℝ) *
       Real.sqrt (3 * (T ^ (-3 : ℝ)) ^ ((3 : ℝ) / 4) + T ^ (-3 : ℝ) * T ^ (1 / 1000 : ℝ)) :=
     add_nonneg hA0Impl (mul_nonneg (Real.rpow_nonneg hT.le _) (Real.sqrt_nonneg _))
-  have ltOfLeOfNeSubAddCancel : C₄ * (rr + 1) * (T ^ (-(1 / 2 : ℝ)) + T ^ (1 / 100 : ℝ) *
+  have argumentInProof_482 : C₄ * (rr + 1) * (T ^ (-(1 / 2 : ℝ)) + T ^ (1 / 100 : ℝ) *
       Real.sqrt (3 * (T ^ (-3 : ℝ)) ^ ((3 : ℝ) / 4) + T ^ (-3 : ℝ) * T ^ (1 / 1000 : ℝ))) ≤
       Real.sqrt η / 100 := by
     have h1 : C₄ * (rr + 1) ≤ K * (rr + 1) := mul_le_mul_of_nonneg_right hCK (by linarith)

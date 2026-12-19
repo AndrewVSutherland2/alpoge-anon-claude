@@ -82,8 +82,8 @@ theorem pointsFactorial (Γ : NodalFamilyLemmas.PowersChainRestrictData) (St : N
   obtain ⟨z, G, pl, vanishingIdealEqIdeal, ht⟩ := ackGt_2 F P.C S hd gen fun l o =>
     let ⟨Y, _, t, i, _, a, b, c, _⟩ := good l o
     ⟨Y, t, i, a, b, c⟩
-  have rangeIdentity_3 := (Γ.words' F P.C).1
-  obtain ⟨z, G, pl, vanishingIdealEqIdeal, tr, e⟩ := swap pl vanishingIdealEqIdeal ((St.restrictInProof_27 Γ _ _ N z G).1 pl ⟨rangeIdentity_3.1.imp fun _ h => h.1⟩)
+  have argumentInProof_500 := (Γ.words' F P.C).1
+  obtain ⟨z, G, pl, vanishingIdealEqIdeal, tr, e⟩ := swap pl vanishingIdealEqIdeal ((St.restrictInProof_27 Γ _ _ N z G).1 pl ⟨argumentInProof_500.1.imp fun _ h => h.1⟩)
   rw [← e] at ht
   have s0 : 0 ≤ ∑ v ∈ S, Real.log (Ideal.absNorm v.asIdeal) := Finset.sum_nonneg fun _ _ => Real.log_natCast_nonneg _
   have d0 (K : Type) [Field K] [NumberField K] : 0 ≤ Real.log |(discr K : ℝ)| := by
@@ -138,7 +138,7 @@ theorem pointsFactorial (Γ : NodalFamilyLemmas.PowersChainRestrictData) (St : N
   obtain ⟨⟨D, p, ch⟩, k⟩ := Γ.arithmeticSmoothCurve F (AlgebraicClosure ℚ) P.C
   obtain ⟨i', hTopField, top', -⟩ := Γ.fieldInProof_2 F _ P.C D p ch
   obtain ⟨hTopInProof_56, hTopInProof_54⟩ := algebraMapTranscendental hTopField top' pl tr
-  have := Γ.dimensionInProof_24 F _ rangeIdentity_3.1 rangeIdentity_3 (AlgebraicClosure ℚ)
+  have := Γ.dimensionInProof_24 F _ argumentInProof_500.1 argumentInProof_500 (AlgebraicClosure ℚ)
   rw [hM] at deg
   have key := points L τ (G.map (algebraMap F L)) D _ α ((finrank_mul_finrank ℚ F L).ge.trans (Nat.mul_le_mul hd deg))
     (by rw [(k D p ch).1, gen]; exact hg) (by rw [map_map]; exact hTopInProof_56)

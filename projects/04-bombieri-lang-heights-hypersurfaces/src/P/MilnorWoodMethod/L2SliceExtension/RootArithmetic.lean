@@ -99,7 +99,7 @@ lemma aevalEqZero_7 (evalEqPow : SchemeBranchSmoothCurveIntegralData) (hC : C.Va
       simp_rw [hSLeUniv]
       rw [lintegral_indicator hB.measurableSet, Measure.restrict_restrict hB.measurableSet,
         inter_eq_left.2 hBBound_6]
-  case isOpenMemTarget =>
+  case argumentInProof_479 =>
     intro x hx
     obtain ⟨O, hO, hxO⟩ := (secEqX hC hx).1
     filter_upwards [memNhdsMonoMem hO hxO] with ξ hξ

@@ -11,7 +11,7 @@ open scoped NNReal Classical Pointwise MonomialOrder
 theorem powerSeriesClosed : CardConditionMatrixCondition := by
   intro hF hX hS L Ω K _ _ _ _ _ t x ht hx B hB W σ _ _ _ o G e M hc μ δ T hμ hδ δ0 powerSeries hlt
   have := hx.closed
-  obtain ⟨rangeIdentity_3, -, frameIsForm, -, -⟩ := hF L Ω K t x ht hx B hB
+  obtain ⟨argumentInProof_500, -, frameIsForm, -, -⟩ := hF L Ω K t x ht hx B hB
   rcases isEmpty_or_nonempty σ with h | h
   · simp at hlt
   have HH : 0 ≤ B (isAlgClosedIsLocalRing K ({1, x} : Finset K)) (isAlgClosedIsLocalRing K ({1, x} : Finset K)) := valueNonneg_82 hB (oneNeZeroInProof_2 x) (effectiveForm_6 (oneNeZeroInProof_2 x))
@@ -19,10 +19,10 @@ theorem powerSeriesClosed : CardConditionMatrixCondition := by
   obtain ⟨C, hC⟩ := hS L Ω K t x ht hx B hB W σ o G e M hc h (Z - μ)
   have matrixInProof_52 : (fun i => M i + (Z - μ)) = fun i => M i - μ + Z := funext fun i => by abel
   rw [matrixInProof_52] at hC
-  have hValuationSubringEqRangeStep : B (ringHomBound K t) Z = δ := by simp [hZImpl, rangeIdentity_3, frameIsForm, Rat.smul_def]
+  have hValuationSubringEqRangeStep : B (ringHomBound K t) Z = δ := by simp [hZImpl, argumentInProof_500, frameIsForm, Rat.smul_def]
   have addSubgroupInProof_5 : -(2 * δ * T) ≤ B Z Z := by
     have : B Z Z = δ ^ 2 * B (isAlgClosedIsLocalRing K ({1, x} : Finset K)) (isAlgClosedIsLocalRing K ({1, x} : Finset K)) - 2 * δ * T := by
-      simp only [hZImpl, map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, Rat.smul_def, rangeIdentity_3, frameIsForm,
+      simp only [hZImpl, map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, Rat.smul_def, argumentInProof_500, frameIsForm,
         hB.symm _ (ringHomBound K t)]
       ring
     nlinarith [mul_nonneg (sq_nonneg (δ : ℝ)) HH]

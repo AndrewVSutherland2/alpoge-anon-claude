@@ -126,11 +126,11 @@ theorem sumCongrDotProductSmulEq (polynomialMvPolynomial : AutomorphicModel.DimR
   have d2 := ddImpl g₀ dg
   generalize g₀ * h₁ * (g₀ * h₁) ^ w = g at e2 g2 fg d2
   generalize f₀ * h₁ * (g₀ * h₁) ^ w = f at e2 d1
-  have rangeIdentity_3 : f ∈ T.aevalEqU A := fun t ⟨γ, p, q⟩ => injectiveInProof_4 (by
+  have argumentInProof_500 : f ∈ T.aevalEqU A := fun t ⟨γ, p, q⟩ => injectiveInProof_4 (by
     have := congrArg (T.ext (T.ρ t).toRingEquiv) e2
     rw [map_mul, toRingEquivIdentity tendstoGtCoeff h p ((one_mul _).symm.trans (q.trans (mul_one _))), isFractionRingRingEquivOfRingEquivEq, isFractionRingRingEquivOfRingEquivEq] at this
     exact this.symm.trans ((congrArg (fun r => T.φ (ψ a) * T.ι r) (fg t ⟨γ, p, q⟩)).trans e2))
-  obtain ⟨P, p1, p2⟩ := b2Impl _ f rangeIdentity_3 d1
+  obtain ⟨P, p1, p2⟩ := b2Impl _ f argumentInProof_500 d1
   obtain ⟨Q, q1Impl, q2Impl⟩ := b2Impl _ g fg d2
   refine ⟨P.coeffs ∪ Q.coeffs, fun {σ y y' u Φ Ψ} hA hz m₀ c1 hd mv hΨ => ψ.injective (T.φ.injective ?_)⟩
   have key : Φ f * g = f * Φ g := fIdentity_2 fun X' => by
@@ -150,7 +150,7 @@ theorem sumCongrDotProductSmulEq (polynomialMvPolynomial : AutomorphicModel.DimR
       simp only [map_mul, map_prod, Pi.smul_apply, smul_eq_mul, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
         Fintype.card_fin]
       field_simp
-    have k1Impl := (hd _ _ d1 t X').symm.trans ((ht f rangeIdentity_3).trans (p2 ▸ mvPolynomialIdentity_38 p1 σ (fun a m => hA a (Finset.mem_union_left _ m)) _ _ b _ q))
+    have k1Impl := (hd _ _ d1 t X').symm.trans ((ht f argumentInProof_500).trans (p2 ▸ mvPolynomialIdentity_38 p1 σ (fun a m => hA a (Finset.mem_union_left _ m)) _ _ b _ q))
     have k2Impl := (hd _ _ d2 t X').symm.trans ((ht g fg).trans (q2Impl ▸ mvPolynomialIdentity_38 q1Impl σ (fun a m => hA a (Finset.mem_union_right _ m)) _ _ b _ q))
     rw [map_mul, map_mul]
     exact mul_left_cancel₀ (pow_ne_zero (w.succ * (j + J)) t.ne_zero) (by linear_combination T.ev X' g * k1Impl - T.ev X' f * k2Impl)

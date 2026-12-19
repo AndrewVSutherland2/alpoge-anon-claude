@@ -10,8 +10,8 @@ variable {g : ℝ → ℝ}
 
 theorem integrableOnIoi_6 (anti : Antitone g) (int : IntegrableOn g (Ioi 0)) (a : ℝ) :
     IntegrableOn g (Ioi a) := by
-  have isOpenMemTarget : IntegrableOn g (Icc a 0) := (anti.antitoneOn _).integrableOn_isCompact isCompact_Icc
-  refine (isOpenMemTarget.union int).mono_set fun x hx => ?_
+  have argumentInProof_479 : IntegrableOn g (Icc a 0) := (anti.antitoneOn _).integrableOn_isCompact isCompact_Icc
+  refine (argumentInProof_479.union int).mono_set fun x hx => ?_
   exact (le_or_gt x 0).imp (fun h => ⟨le_of_lt hx, h⟩) id
 
 theorem integrableOnGtIoi_3 (anti : Antitone g) (int : IntegrableOn g (Ioi 0)) (s : ℝ) :

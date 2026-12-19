@@ -46,14 +46,14 @@ theorem idealMemAdjoin (normedFieldEqNorm : cardOnePoint) (le : SubringSubCondit
           exact small q (u'.int (isIntegralInProof_101 int (mul_mem (m.aevalMemDegree V c) (topMembership G I)))))))) j) (u'.int hj)
         simp only [map_mul, map_pow, map_natCast, div_pow, ← mul_assoc, pow_mul] at this ⊢
         rwa [div_mul_cancel₀ _ (pow_ne_zero j (Nat.cast_ne_zero.2 G.1.ne_zero))] at this
-      obtain ⟨v, submoduleInProof_37, logLeNatAbs⟩ := H (bkImpl Φ.symm w') ((wIdentity_22 (Φ := Φ.symm) (w := w')).symm ▸ u')
+      obtain ⟨v, submoduleInProof_37, argumentInProof_481⟩ := H (bkImpl Φ.symm w') ((wIdentity_22 (Φ := Φ.symm) (w := w')).symm ▸ u')
         ⟨_, (le1Impl (iffIffValuation.2 (u'.int (int _)))).eq_of_not_lt (mt valuationIff_17.1 q)⟩
       rw [← iffIffValuation, map_mul, ← e]
-      generalize bkImpl Φ.symm w' = w at v submoduleInProof_37 logLeNatAbs
+      generalize bkImpl Φ.symm w' = w at v submoduleInProof_37 argumentInProof_481
       have hw := fun n => (v ⟨_, pow_mem (arithmeticMemR G c I) n⟩).1
-      obtain ⟨K, π, ⟨⟨d, q⟩, logLeNatAbs⟩, submoduleZMod_8⟩ := le.1 T V p _ G.1 (inrLeValuation G) (submoduleGt_36 (le.2 T m V p G _ (comapMembership_3 (m' := m') g) (zzImpl m' Φ) (by
-        rintro _ ⟨i, rfl⟩ γ q; exact subEqZeroMatrixMembershipEq b q (m'.fMembership_2 i)) (Set.finite_range _)) logLeNatAbs) 1 _ _ fun _ => hf
-      refine mul_mem (hw _) (mul_mem (hw _) (mvPolynomialIffMatrix d (q w v).1 θ.c0 (θ.cs π) (fun ν y y1Impl y2 => ?_) logLeNatAbs μ _ (submoduleZMod_8 0) submoduleInProof_37))
+      obtain ⟨K, π, ⟨⟨d, q⟩, argumentInProof_481⟩, submoduleZMod_8⟩ := le.1 T V p _ G.1 (inrLeValuation G) (submoduleGt_36 (le.2 T m V p G _ (comapMembership_3 (m' := m') g) (zzImpl m' Φ) (by
+        rintro _ ⟨i, rfl⟩ γ q; exact subEqZeroMatrixMembershipEq b q (m'.fMembership_2 i)) (Set.finite_range _)) argumentInProof_481) 1 _ _ fun _ => hf
+      refine mul_mem (hw _) (mul_mem (hw _) (mvPolynomialIffMatrix d (q w v).1 θ.c0 (θ.cs π) (fun ν y y1Impl y2 => ?_) argumentInProof_481 μ _ (submoduleZMod_8 0) submoduleInProof_37))
       have uniformPointsSucc : ∀ ν (a : m.A V ⊤), coeff ν (Θ (T.ι a.1)) ∈ w := fun ν a => by
         obtain ⟨N, g, e, q⟩ := θ.reg a ν
         exact aInProof (a := T.ι (prodMemF m c I ^ N)) (by

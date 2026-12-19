@@ -104,13 +104,13 @@ theorem computableConditionGood (f : subgroupRingAut) (hq : ∀ g M, 0 < M → �
   have lo := valuationLtOne.low.trans valuationLtOne.le.1
   have t := algebraMapIdentity_3 g M _ (cardLeMinpoly _ lo) (schemeSetting_2 g M b valuationLtOne)
   rw [addIdentity_3] at t
-  have residueEqZero : (0 : ℝ) < N.polynomialIdentity g := by exact_mod_cast N.polynomialIdentityPos g
+  have argumentInProof_503 : (0 : ℝ) < N.polynomialIdentity g := by exact_mod_cast N.polynomialIdentityPos g
   have k : E 74 b ≤ ackermannBound M := by
     rw [← hb, addIdentity_3]
     exact (ackBound_12 (lt_ack_right 5 M).le _).trans (ack_le_ack le_rfl (by norm_num))
   refine ⟨⟨valuationLtOne.maxIdentity, valuationLtOne.overSpec⟩, (eqn g M b valuationLtOne lv).mono ((up le_rfl).trans k), rangeCast_6 f valuationLtOne.maxIdentity valuationLtOne.overSpec valuationLtOne.as
     (le_trans (by norm_num) (factorialBoundIdentity.E _)) (cardLeMinpoly _ valuationLtOne.le.1) (cardLeMinpoly _ valuationLtOne.le.2) valuationLtOne.red.1 valuationLtOne.red.2.1
-    ((powBoundInProof_36 g _ b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (one_div_pos.2 residueEqZero) (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)).mono (castLeRBound le_rfl))
+    ((powBoundInProof_36 g _ b factorialBoundIdentity valuationLtOne.subalgebraBound_2 (one_div_pos.2 argumentInProof_503) (by rw [one_div, inv_inv]; exact_mod_cast valuationLtOne.red.2.2)).mono (castLeRBound le_rfl))
     c (logLeFinrank g M _ hM (cardLeMinpoly _ lo) t) ?_⟩
   unfold submoduleInProof
   generalize ackermannBound M = κ at k

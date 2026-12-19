@@ -109,7 +109,7 @@ theorem ballContinuousAt : PlaceMaxPrimeCondition := fun N μ _ Ω p o li deriva
     exact ⟨⟨r, dist_nonneg.trans_lt a, b⟩, a⟩
   exact ⟨x, (x0 ⟨2⁻¹, by norm_num, by norm_num⟩ 0 (mem_ball_self (by norm_num))).trans (y0Impl _), hx⟩
 
-theorem distIdentity_6 : IsAlgClosedCharZeroCondition_4 := fun N μ _ Ω f o valuationLePow hf existsCastSubmatrix hc v hvImpl => by
+theorem distIdentity_6 : IsAlgClosedCharZeroCondition_4 := fun N μ _ Ω f o valuationLePow hf argumentInProof_466 hc v hvImpl => by
   obtain ⟨m, hm⟩ : ∃ m, f (0, v) m ≠ 0 := Function.ne_iff.1 (hc v hvImpl).1
   have z0 : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
   have n := isOpen_ball.mem_nhds z0
@@ -131,7 +131,7 @@ theorem distIdentity_6 : IsAlgClosedCharZeroCondition_4 := fun N μ _ Ω f o val
         rw [deriv_const, Nat.cast_zero, zero_mul]; exact map_zero l⟩
     | succ j ih =>
       obtain ⟨y, y0Impl, y1Impl, y2, hRLeY⟩ := ih
-      obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := existsCastSubmatrix (fun t => f (t, y t)) (hf.comp (differentiableOn_id.prodMk y1Impl) fun t ht => ⟨ht, y2 t ht⟩)
+      obtain ⟨w, argumentInProof_399, w1Impl, w2Impl⟩ := argumentInProof_466 (fun t => f (t, y t)) (hf.comp (differentiableOn_id.prodMk y1Impl) fun t ht => ⟨ht, y2 t ht⟩)
         (fun t ht => (hc _ (y2 t ht)).2 t ht) v hvImpl ⟨1, one_ne_zero, by simp only [y0Impl, one_smul]⟩
       refine ⟨w, argumentInProof_399, w1Impl, fun t ht => (w2Impl t ht).1, ?_⟩
       have a := hasDerivAt_pi.1 (ch (hasDerivAt_id' 0) (y1Impl.hasDerivAt n) rfl y0Impl)

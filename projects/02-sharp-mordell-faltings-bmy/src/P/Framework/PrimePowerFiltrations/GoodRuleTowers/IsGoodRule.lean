@@ -56,15 +56,15 @@ theorem matrixSpanRange {j : ℕ} {B : RenamedBlock} {E : MixedSampleSpace → Z
       ∀ y, B.InvSmulStepsMemDisjointStepClosure W y → L2Filtration.PairingsCancelOnSteps (truncEntropySum W j E) (spanRange_15 W j B E) y := by
   have grImpl := fun i (hi : i ∈ Finset.range j) => matrixConditionSubmoduleMatrix_4 (W := W) hE hB (rangeIdentity_30 hi)
     (polynomialIdentityEqZMod_2 (Finset.mem_range.1 hi).le) (congrArg (· ⊞₂ B.smulNegCoordinateFiltration W) (powEqZMod (Finset.mem_range.1 hi).le))
-  obtain ⟨topInProof, topInProof_2, matrixCondition_13, comapBound⟩ := spanMatrixCondition (Finset.range j) (fun i hi => (grImpl i hi).1)
+  obtain ⟨argumentInProof_516, topInProof_2, matrixCondition_13, comapBound⟩ := spanMatrixCondition (Finset.range j) (fun i hi => (grImpl i hi).1)
     (fun i hi k hk => by
-      obtain ⟨topInProof, -, -, digit, neg, -⟩ := grImpl i hi
-      have mem := fun s => zModMembership_3 hE (s := s) (evalIffSmul_6 topInProof) fun a ha => digit a ha _ (submoduleMatrix_3 (hE.1.comp _))
+      obtain ⟨argumentInProof_516, -, -, digit, neg, -⟩ := grImpl i hi
+      have mem := fun s => zModMembership_3 hE (s := s) (evalIffSmul_6 argumentInProof_516) fun a ha => digit a ha _ (submoduleMatrix_3 (hE.1.comp _))
       rw [polynomialIdentityEqZMod_2 (Finset.mem_range.1 hk).le, powEqZMod (Finset.mem_range.1 hk).le]
-      exact ⟨mem _ (rangeIdentity_30 hk), ConePairingsCancelAt.box topInProof (mem _ Finset.sdiff_subset) neg⟩)
+      exact ⟨mem _ (rangeIdentity_30 hk), ConePairingsCancelAt.box argumentInProof_516 (mem _ Finset.sdiff_subset) neg⟩)
     (fun i hi => (grImpl i hi).2.1) fun i hi => (grImpl i hi).2.2.1
-  have valueEqZero_32 : L2Filtration.IsOpposite (truncEntropySum W j E) (spanRange_15 W j B E) := topInProof
-  refine ⟨topInProof, ⟨topInProof_2, submoduleMatrixMatrix hE⟩, ⟨matrixCondition_13, (subringIsClosed B).1.spanInProof fun i _ => (subringIsClosed B).1.box _ ?_ _ B.subringTop.2⟩,
+  have valueEqZero_32 : L2Filtration.IsOpposite (truncEntropySum W j E) (spanRange_15 W j B E) := argumentInProof_516
+  refine ⟨argumentInProof_516, ⟨topInProof_2, submoduleMatrixMatrix hE⟩, ⟨matrixCondition_13, (subringIsClosed B).1.spanInProof fun i _ => (subringIsClosed B).1.box _ ?_ _ B.subringTop.2⟩,
     fun γ hγ => (valueEqZero_32.sEqStep _).2 (comapBound _ fun i hi => ?_),
     fun y hy => (valueEqZero_32.sEqStep _).2 (comapBound _ fun i hi => (grImpl i hi).2.2.2.2.2 y hy)⟩
   · have fn := dependsOnGt (fun x : ZMod (p ^ j) => x.val / p ^ i) E
@@ -186,9 +186,9 @@ theorem IsAsymptotic.zMod_3 {j : ℕ} {E : MixedSampleSpace → ZMod (p ^ j)} (h
     (hγ : ∀ i, IsBoundedWeight p (γ i)) {x : W.M.F} (h : IsAsymptotic (truncEntropySum W j E) x (digitFiltration D j γ E)) :
     (∀ t : ℝ≥0, IsPolarToInvariants (x ⊞₂ t • truncEntropySum W j E)) ∧ IntegrableDoubleFactorialCondition x := by
   obtain ⟨B, hB⟩ := existsIndRangeIdentity hE
-  obtain ⟨topInProof, n, n', comapBound, -⟩ := matrixSpanRange (D := D) hE hB
-  refine ⟨IsAsymptotic.topInProof_2 topInProof (comapBound γ hγ) h ((spanRange_5 hγ).isCentered E hE) fun q hq => ?_, ?_⟩
-  · exact (matrixIdentity_97 topInProof ⟨n.1, n.2.monoSubsetUnionLeft hE.1⟩ ⟨n'.1, n'.2.monoSubsetUnionLeft⟩ hq).imp_right And.left
+  obtain ⟨argumentInProof_516, n, n', comapBound, -⟩ := matrixSpanRange (D := D) hE hB
+  refine ⟨IsAsymptotic.topInProof_2 argumentInProof_516 (comapBound γ hγ) h ((spanRange_5 hγ).isCentered E hE) fun q hq => ?_, ?_⟩
+  · exact (matrixIdentity_97 argumentInProof_516 ⟨n.1, n.2.monoSubsetUnionLeft hE.1⟩ ⟨n'.1, n'.2.monoSubsetUnionLeft⟩ hq).imp_right And.left
   · obtain ⟨𝒦, flat, mem, -⟩ := indicatorIdentityMemMatrix D hE
     have sub := D.spanGtIndicatorIdentity hp (zModGt hE) (fun i => γ i) fun i => hγ i
     rw [← spanIdentity_31 flat fun i hi => mem _ (hγ i) i hi] at sub
@@ -326,8 +326,8 @@ include h hG
 theorem powEqFinrank {E} (hE : IsUniformLocal E) : radius (G E) ^ 2 = j * windowMass η := by rw [(hG.isAsymptotic_digitFiltration E hE).castGtNeSec.2.1, powEqMul_24 h hE]
 theorem injectiveNotMemRange {E} (hE : IsUniformLocal E) : G E ⊞₂ offWindowDigitFiltration D η l j E = entropyFiltration W E ∧ conePairing (G E) (offWindowDigitFiltration D η l j E) = 0 := by
   obtain ⟨B, hB⟩ := existsIndRangeIdentity hE
-  obtain ⟨topInProof, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
-  have le := matrixBound_28 (x := G E) topInProof (comapBound _ fun _ => indicatorBase_2 η l) (comapBound _ fun _ => indicatorBase_5 η l)
+  obtain ⟨argumentInProof_516, -, -, comapBound, -⟩ := matrixSpanRange (D := D) hE hB
+  have le := matrixBound_28 (x := G E) argumentInProof_516 (comapBound _ fun _ => indicatorBase_2 η l) (comapBound _ fun _ => indicatorBase_5 η l)
   change conePairing (G E) (offWindowDigitFiltration D η l j E) ≤ conePairing (windowDigitFiltration D η l j E) (offWindowDigitFiltration D η l j E) + asymptoticDist _ _ (windowDigitFiltration D η l j E) * _ at le
   rw [hG.isAsymptotic_digitFiltration E hE, zero_mul, add_zero, matrixEqZero_68 hE] at le
   have top := powEqMatrix (windowDigitFiltration D η l j E) (offWindowDigitFiltration D η l j E)
@@ -422,12 +422,12 @@ theorem matrixIdentity_57 {L} (hL : IsUniformLocal L) : conePairing (lowDigitExt
   have e₂ : conePairing (G.up (j + 1) L) (offWindowHighDigits D η l j L) = 0 := by linarith
   refine ⟨(matrixIdentity _ _).trans e₁, (matrixIdentity _ _).trans e₂, fun a b => ?_⟩
   obtain ⟨B, hB⟩ := existsIndRangeIdentity hL
-  obtain ⟨topInProof, topInProof_2, on, comapBound⟩ := aevalIdentity_5 ⟨(hG.eqvReflInd h).isCentered L hL, fix.on hB.ge⟩ ⟨subalgebraMatrix_6.isCentered L hL, isCartanSubalgebraEqC.on hB.ge⟩
+  obtain ⟨argumentInProof_516, topInProof_2, on, comapBound⟩ := aevalIdentity_5 ⟨(hG.eqvReflInd h).isCentered L hL, fix.on hB.ge⟩ ⟨subalgebraMatrix_6.isCentered L hL, isCartanSubalgebraEqC.on hB.ge⟩
     ((hG.indIndepEq h hL).trans hB.top.symm)
   have comapBoundZeroLeOneLe := (comapBound _ ((eqvRefl.eqv.aevalEqU hL).on hB.ge)).2 (by rw [hB.top, matrixIdentity, mass L hL, e₁, e₂, add_zero])
   rw [boxMidIdentityEq]
-  exact (matrixCondition_5 topInProof ⟨(hG.eqvReflInd h).isCentered L hL, fix.monoSubsetUnionLeft hL.1⟩ ⟨topInProof_2, on.monoSubsetUnionLeft⟩ ((eqvRefl.isCentered L hL).smul b)
-    ((topInProof.sEqStep _).2 (ConePairingsCancelAt.smul ((topInProof.sEqStep _).1 comapBoundZeroLeOneLe) b)) a).1
+  exact (matrixCondition_5 argumentInProof_516 ⟨(hG.eqvReflInd h).isCentered L hL, fix.monoSubsetUnionLeft hL.1⟩ ⟨topInProof_2, on.monoSubsetUnionLeft⟩ ((eqvRefl.isCentered L hL).smul b)
+    ((argumentInProof_516.sEqStep _).2 (ConePairingsCancelAt.smul ((argumentInProof_516.sEqStep _).1 comapBoundZeroLeOneLe) b)) a).1
 theorem subalgebraMatrixMatrix : IsCenteredEquivariant (offWindowHighDigits D η l j) := subalgebraMatrix_6
 theorem matrixInProof_207 {L} (hL : IsUniformLocal L) : IsAsymptotic (truncEntropySum W (j + 1) L) (lowDigitExtension G L) (liftDigitFiltration D η l j 1 1 L) ∧
     IsAsymptotic (truncEntropySum W (j + 1) L) (G.up (j + 1) L) (liftDigitFiltration D η l j 1 0 L) := by

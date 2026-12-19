@@ -16,11 +16,11 @@ theorem isAlgClosedIsAlgClosureMap : RingsProductRootAdaptData → ValuationSubr
   obtain ⟨L, _, _, _, _, _, ρ, e, f2, e0, hρ, un, natDegreeBound, mvPolynomialIff⟩ := CharZeroSubmoduleCondition.dataAt o.uniformBounds o.eta fg a
   have : IsGalois K Ω := { }
   have : IsGalois L Ω := IsGalois.tower_top_of_isGalois K L Ω
-  have mapDomainEqDegree : ∀ s, algebraMap L Ω (algebraMap K L s) = algebraMap K Ω s := fun s => (IsScalarTower.algebraMap_apply K L Ω s).symm
+  have argumentInProof_483 : ∀ s, algebraMap L Ω (algebraMap K L s) = algebraMap K Ω s := fun s => (IsScalarTower.algebraMap_apply K L Ω s).symm
   have subInProof_14 : ∀ j, IsAlgebraic (Algebra.adjoin ℚ (Set.range (algebraMap K Ω ∘ u₀))) (algebraMap K Ω (u₀ j)) := fun j =>
     isAlgebraic_algebraMap (⟨_, Algebra.subset_adjoin ⟨j, rfl⟩⟩ : Algebra.adjoin ℚ (Set.range (algebraMap K Ω ∘ u₀)))
   have hL : ∀ z, z ∈ E ↔ IsAlgebraic (Algebra.adjoin ℚ (Set.range (algebraMap L Ω ∘ algebraMap K L ∘ u₀))) z := by
-    rw [show algebraMap L Ω ∘ algebraMap K L ∘ u₀ = algebraMap K Ω ∘ u₀ from funext fun j => mapDomainEqDegree _]
+    rw [show algebraMap L Ω ∘ algebraMap K L ∘ u₀ = algebraMap K Ω ∘ u₀ from funext fun j => argumentInProof_483 _]
     exact hEImpl
   obtain ⟨V, hV⟩ : ∃ V : Subring E, ∀ a, a ∈ V ↔ algebraMap E Ω a ∈ O ∧ algebraMap E Ω a ∈ (algebraMap L Ω).fieldRange :=
     ⟨(O.toSubring ⊓ (algebraMap L Ω).fieldRange.toSubring).comap (algebraMap E Ω), fun _ => Iff.rfl⟩
@@ -32,16 +32,16 @@ theorem isAlgClosedIsAlgClosureMap : RingsProductRootAdaptData → ValuationSubr
       refine IsAlgebraic.of_pow e0 ?_
       rw [hρ]
       exact subInProof_14 i₀
-    · rw [Function.update_of_ne fun y => z (Sum.inl_injective y), Function.comp_apply, mapDomainEqDegree]
+    · rw [Function.update_of_ne fun y => z (Sum.inl_injective y), Function.comp_apply, argumentInProof_483]
       exact subInProof_14 j)) (fun j => by
-    rw [Function.update_of_ne Sum.inr_ne_inl, Function.comp_apply, mapDomainEqDegree]
+    rw [Function.update_of_ne Sum.inr_ne_inl, Function.comp_apply, argumentInProof_483]
     rfl) hw G V hV _ he
   refine Or.inr ⟨q, algebraMap K Ω ∘ w, θ, V, χ, _, rfl, (CharZeroSubmoduleCondition.adjoinEqTop hw G).isTranscendenceBasis_iff_isAlgebraic.2 al, fun a => ((hV _).1 a.2).1,
     fun P => ⟨fun l α => ?_, CharZeroSubmoduleCondition.cardDistinct ((E.val : E →+* Ω).comp V.subtype) hw P⟩, hw, c1, c2, c3Impl, ofNatCond, fun s m => ?_, fun D h a => mvPolynomialIff (D.restrictScalars ℤ) h _ ((hV _).1 a.2).2 ((hV _).1 a.2).1⟩
   · have := G (MvPolynomial.map V.subtype P) (fun β => by rw [MvPolynomial.coeff_map]; exact ((hV _).1 (P.coeff β).2).1) ((congrArg O.valuation (he P)).symm.trans_lt l) α
     rw [MvPolynomial.coeff_map] at this
     exact this
-  · have := ofNatCond_2 (algebraMap K L s) (by rwa [mapDomainEqDegree])
-    rw [mapDomainEqDegree] at this
+  · have := ofNatCond_2 (algebraMap K L s) (by rwa [argumentInProof_483])
+    rw [argumentInProof_483] at this
     exact this
 end ProjectiveVarieties.B

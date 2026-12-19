@@ -23,12 +23,12 @@ omit [DecidableEq σ] in
 theorem distBound_245 (hn : 0 < R.n) (hF : ∀ δ, R.MeasureUniformOnCondition (F δ) (f δ)) (hi : R.MeasureUniformOnCondition_2 F) {t : σ → ℝ}
     (ht : ∀ δ, 0 ≤ t δ ∧ t δ ≤ R.scaledUltralimit (f δ)) (hu : R.subfieldInProof_2 F t) (w : σ × Fin R.n → ℝ≥0) (x : W.X) :
     ∑ δ, t δ * eNNRealLeMetric R.n W.κ (fun j => w (δ, j)) - (∑ δ, t δ) * √W.toConeActMulActionDepthData.z2Impl * dist x (W.K F w) ≤ W.D x := by
-  have evalEqZero_3 : FamImpl R F := ⟨fun δ => ⟨_, hF δ⟩, hi⟩
+  have argumentInProof_464 : FamImpl R F := ⟨fun δ => ⟨_, hF δ⟩, hi⟩
   refine le_trans ?_ (W.matrixBound_68 hn hF ht hu x)
   rw [Finset.sum_mul, Finset.sum_mul, ← Finset.sum_sub_distrib]
   refine Finset.sum_le_sum fun δ _ => ?_
   have evalBoundInProof := MetricSpaceZeroMulActionCombClass.matrixLeDist_5 (W.toConeActMulActionDepthData.ζ 1 (F δ)) (W.K F w) x
-  rw [W.toConeActMulActionDepthData.mulIdentity_122 (hF δ), NNReal.coe_one, one_mul, MetricSpaceZeroMulActionCombClass.matrixIdentity, W.toConeActMulActionDepthData.matrixIdentity_218 evalEqZero_3,
+  rw [W.toConeActMulActionDepthData.mulIdentity_122 (hF δ), NNReal.coe_one, one_mul, MetricSpaceZeroMulActionCombClass.matrixIdentity, W.toConeActMulActionDepthData.matrixIdentity_218 argumentInProof_464,
     MetricSpaceZeroMulActionCombClass.matrixIdentity, dist_comm] at evalBoundInProof
   rw [mul_assoc, ← mul_sub]
   exact mul_le_mul_of_nonneg_left (by linarith) (ht δ).1
@@ -44,14 +44,14 @@ theorem signType_2 {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamConditio
   set N := idealEqLog (W.K Z w) with hN
   have inlInr : 0 ≤ N := dist_nonneg
   have hM : 0 < 1 + C + 𝔭.depth R * N := by positivity
-  obtain ⟨x, isOpenMemTarget, mvPolynomialInProof_4⟩ := W.distGt Z z α γ w 𝔭 hNeInProof hZImpl hz h hw hL (η / (1 + C + 𝔭.depth R * N)) (by positivity)
+  obtain ⟨x, argumentInProof_479, argumentInProof_490⟩ := W.distGt Z z α γ w 𝔭 hNeInProof hZImpl hz h hw hL (η / (1 + C + 𝔭.depth R * N)) (by positivity)
   set ε := η / (1 + C + 𝔭.depth R * N) with hε
   have existsCongr : η = ε * (1 + C + 𝔭.depth R * N) := (div_mul_cancel₀ η hM.ne').symm
-  rw [hs] at isOpenMemTarget
+  rw [hs] at argumentInProof_479
   have evalBoundInProof := W.toConeActMulActionDepthData.subLeDist_12 h x s (W.ν 𝔭 (W.K Z w))
   rw [W.hDistIdentity_3 𝔭 _ h, ← hN] at evalBoundInProof
-  have hEvalBoundIdentity := mul_le_mul_of_nonneg_left (evalBoundInProof.trans (mul_le_mul_of_nonneg_right isOpenMemTarget inlInr)) hd.le
-  linarith [low x, mul_le_mul_of_nonneg_left isOpenMemTarget hC]
+  have hEvalBoundIdentity := mul_le_mul_of_nonneg_left (evalBoundInProof.trans (mul_le_mul_of_nonneg_right argumentInProof_479 inlInr)) hd.le
+  linarith [low x, mul_le_mul_of_nonneg_left argumentInProof_479 hC]
 
 theorem updateIdentity_9 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (h : 𝔭.SubringLamCondition R) (hd : 0 < 𝔭.depth R) (hZImpl : R.LocMeasureCondition_2 Z z)
     (hNeInProof : α ≠ γ) (hz : ∀ᶠ i in (R.U : Filter ℕ), z γ i + 2 * Real.log (R.J i) ≤ z α i)
@@ -75,11 +75,11 @@ theorem updateIdentity_9 (hn : 0 < R.n) {𝔭 : valuationSubringInProof} (h : �
         exact ⟨hY, by linarith, by linarith⟩
       · simp only [hF, ht, f, Function.update_of_ne h₁, Function.update_of_ne h₂]
         exact ⟨hZImpl.addGtLog δ, (hZImpl.2.1 δ).valueNonneg_55.1, le_rfl⟩
-  have evalEqZero_3 : FamImpl R F := ⟨fun δ => ⟨_, (data δ).1⟩, hi⟩
+  have argumentInProof_464 : FamImpl R F := ⟨fun δ => ⟨_, (data δ).1⟩, hi⟩
   have hC : 0 ≤ (∑ δ, t δ) * √W.toConeActMulActionDepthData.z2Impl :=
     mul_nonneg (Finset.sum_nonneg fun δ _ => (data δ).2.1) (Real.sqrt_nonneg _)
   rw [hK]
-  refine signType_2 W h hd hZImpl hNeInProof hz hw ⟨_, hL⟩ hK (sqEqSqDistNonnegEq W (FamImpl.famInProof_2 hZImpl) evalEqZero_3 w) hC fun x => ?_
+  refine signType_2 W h hd hZImpl hNeInProof hz hw ⟨_, hL⟩ hK (sqEqSqDistNonnegEq W (FamImpl.famInProof_2 hZImpl) argumentInProof_464 w) hC fun x => ?_
   have low := distBound_245 W hn (fun δ => (data δ).1) hi (fun δ => (data δ).2) hu w x
   rwa [ht, updateEqSum hNeInProof (fun δ => R.scaledUltralimit (z δ)) _ _ heightLeFinrank, ← W.sumIdentity_75 hn hZImpl, ← ht] at low
 

@@ -4,11 +4,11 @@ set_option autoImplicit false
 
 namespace ProjectiveVarieties.B
 open MvPolynomial
-theorem minpolyIdentityRangeIdentityMap : RingsProductRootAdaptData → DerivationUniformBoundsCondition → IdealIsSmoothCondition_2 := fun o go N n d K R _ _ _ _ O π I x natDegreeBound ir minpolyIdentity smImpl rangeIdentity_3 d' I' x' V V' md' subgroupZMod_6 minpolyIdentityRangeIdentity aevalLeMul gt g g' => by
+theorem minpolyIdentityRangeIdentityMap : RingsProductRootAdaptData → DerivationUniformBoundsCondition → IdealIsSmoothCondition_2 := fun o go N n d K R _ _ _ _ O π I x natDegreeBound ir minpolyIdentity smImpl argumentInProof_500 d' I' x' V V' md' subgroupZMod_6 minpolyIdentityRangeIdentity aevalLeMul gt g g' => by
   obtain ⟨n', z, D, -, -, tb, du, -⟩ := gt.2
   obtain rfl : n' = n := by simpa [aevalLeMul] using tb.cardinalMk_eq_trdeg
   have f : UniformBounds.subringInProof_4 (k := K) z D := ⟨gt.1, tb, fun a b => (congrFun (congrFun du a) b).trans Matrix.one_apply⟩
-  obtain ⟨ρ, tendstoGtAtTop, a, b⟩ := go N n' d K R O π I x natDegreeBound ir minpolyIdentity smImpl rangeIdentity_3 V z D g f
+  obtain ⟨ρ, tendstoGtAtTop, a, b⟩ := go N n' d K R O π I x natDegreeBound ir minpolyIdentity smImpl argumentInProof_500 V z D g f
   obtain ⟨ρ', submoduleSubsetSpan, a', b'⟩ := go N n' d' K R O π I' x' natDegreeBound ir md' subgroupZMod_6 minpolyIdentityRangeIdentity V' z D g' f
   have pMemIdeal : ∀ J y W, ContinuousOnPtsCondition (N := N) (R := R) π J y W → ∀ c ∈ O, algebraMap K R c ∈ W := fun J y W k c m => by
     obtain ⟨-, q, -, -, -, s, -⟩ := k.2.2.2 0 W.zero_mem

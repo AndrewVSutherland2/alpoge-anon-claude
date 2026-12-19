@@ -119,7 +119,7 @@ theorem appIdentity_4 (M : SubringSubalgebraCondition) (l : ComplexStructureFact
         ← traceIdentity, traceIdentityTraceMulCommEq (cast ℝ D.w), t] at this
       linarith
     have k2Impl : c * (cast ℝ D.w ⬝ᵥ killingMatrix D.L ℝ *ᵥ cast ℝ D.w) = 0 := by simpa [k1Impl] using k
-    have mapDomainEqDegree : matrixInProof_21 D.L y *ᵥ cast ℝ D.w = cast ℝ D.w := P.injectiveInProof_85 (by rw [polynomialMvPolynomial (P.castHomEqIffEq M), P.castHomEqIffEq M]; simp)
+    have argumentInProof_483 : matrixInProof_21 D.L y *ᵥ cast ℝ D.w = cast ℝ D.w := P.injectiveInProof_85 (by rw [polynomialMvPolynomial (P.castHomEqIffEq M), P.castHomEqIffEq M]; simp)
     have := LT.A.traceMemSpan hp a1 fun c0 => x0 (by
       obtain rfl : a = 0 := aEqZero_16 mulBoundInProof fun b hb => by
         obtain ⟨u, p⟩ := P.gEqInl M 0 hb 0 isSymm_zero
@@ -135,7 +135,7 @@ theorem appIdentity_4 (M : SubringSubalgebraCondition) (l : ComplexStructureFact
       exact by_contra fun tendstoGtAtTop => by simpa [bkImpl] using congrFun (congrFun this.2.2.2 ⟨0, Nat.pos_of_ne_zero tendstoGtAtTop⟩) ⟨0, Nat.pos_of_ne_zero tendstoGtAtTop⟩)
     rw [← traceIdentity] at this
     change _ ⬝ᵥ (_ * matrixInProof_21 D.L y) *ᵥ _ < 0
-    rw [← mulVec_mulVec, mulVec_sub, mulVec_smul, mapDomainEqDegree, mulVec_sub, dotProduct_sub, mulVec_smul, dotProduct_smul, k, sub_dotProduct,
+    rw [← mulVec_mulVec, mulVec_sub, mulVec_smul, argumentInProof_483, mulVec_sub, dotProduct_sub, mulVec_smul, dotProduct_smul, k, sub_dotProduct,
       smul_dotProduct, traceIdentityTraceMulCommEq (cast ℝ D.w), t, k1Impl]
     simpa using this
   · obtain ⟨V, q⟩ := (P.cartanMatrixIdentity M).1 m

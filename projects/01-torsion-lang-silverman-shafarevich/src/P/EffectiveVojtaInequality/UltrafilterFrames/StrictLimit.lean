@@ -104,10 +104,10 @@ def ArithmeticCondition_449 : Prop :=
 def ArithmeticCondition_597 : Prop := CharZeroDerivationCondition_2 → UltrafilterValuationSubringCondition → CharZeroValuationSubringCondition_7 → CharZeroIsAlgClosedCondition_13 → CharZeroIntermediateFieldCondition_38
 
 theorem dualLiftInProof_3 (dual : CharZeroIntermediateFieldCondition_5) (ext : CharZeroIntermediateFieldCondition_3) (simple : CharZeroValuationSubringCondition_2)
-    (matrixInProof_15 : ValuationSubringMultisetCondition) (isOpenMemTarget : CharZeroIsAlgClosedCondition_40) (limit : UltrafilterValuationSubringCondition) (lift : CharZeroDerivationCondition_2) (powMemO : CharZeroValuationSubringCondition_7)
+    (matrixInProof_15 : ValuationSubringMultisetCondition) (argumentInProof_479 : CharZeroIsAlgClosedCondition_40) (limit : UltrafilterValuationSubringCondition) (lift : CharZeroDerivationCondition_2) (powMemO : CharZeroValuationSubringCondition_7)
     (isAlgebraicAdjoin : ArithmeticCondition_566) (step : ArithmeticCondition_382) (top : ArithmeticCondition_415) (residueNeEval : ArithmeticCondition_449)
     (bound : ArithmeticCondition_597) : CharZeroIntermediateFieldCondition_49 ∧ CharZeroIntermediateFieldCondition_38 :=
-  ⟨residueNeEval dual ext lift limit powMemO (top (isAlgebraicAdjoin simple matrixInProof_15 isOpenMemTarget) (step dual)),
-    bound lift limit powMemO (isAlgebraicAdjoin simple matrixInProof_15 isOpenMemTarget)⟩
+  ⟨residueNeEval dual ext lift limit powMemO (top (isAlgebraicAdjoin simple matrixInProof_15 argumentInProof_479) (step dual)),
+    bound lift limit powMemO (isAlgebraicAdjoin simple matrixInProof_15 argumentInProof_479)⟩
 
 end Arithmetic.V.SpaceAnalyticAtCondition

@@ -67,7 +67,7 @@ theorem hprimeHaveI : AbelianVarietyCondition_4 := by
         simp only [eisensteinSeriesUpperHalfPlane, Fin.append_right]
         rw [powEqAeval_6 ρ hClosedBallMembership (hQj j)]
         exact aevalInProof_24 hrep _
-    obtain ⟨n, a, rangeIdentity_3, hrv⟩ := subsetRflSuccMap _ eisensteinSeriesUpperHalfPlane hLevelMapEqBy
+    obtain ⟨n, a, argumentInProof_500, hrv⟩ := subsetRflSuccMap _ eisensteinSeriesUpperHalfPlane hLevelMapEqBy
     have hyP : ∀ j, eisensteinSeriesUpperHalfPlane (Fin.castAdd m j) = ρ (diagonalFMembership j) / ρ (X zc) ^ e := fun j =>
       Fin.append_left _ _ j
     have hyQ : ∀ j, eisensteinSeriesUpperHalfPlane (Fin.natAdd m j) = ρ (diagonalFMembershipMvPolynomial j) / ρ (X zc) ^ e := fun j =>
@@ -75,20 +75,20 @@ theorem hprimeHaveI : AbelianVarietyCondition_4 := by
     let bbImpl := Module.finBasis K L
     let d := Module.finrank K L
     let inlInProof_2 : Fin m → Fin d → A.functionField := fun j l =>
-      ∑ k, algebraMap K A.functionField (bbImpl.repr (a (Fin.natAdd m j) k) l) * (f * rangeIdentity_3 k) +
-        ∑ k, algebraMap K A.functionField (bbImpl.repr (-a (Fin.castAdd m j) k) l) * rangeIdentity_3 k
+      ∑ k, algebraMap K A.functionField (bbImpl.repr (a (Fin.natAdd m j) k) l) * (f * argumentInProof_500 k) +
+        ∑ k, algebraMap K A.functionField (bbImpl.repr (-a (Fin.castAdd m j) k) l) * argumentInProof_500 k
     let G : ((Fin A.dim → ℂ) → ℂ) → (Fin n → (Fin A.dim → ℂ) → ℂ) → Fin m → Fin d →
         (Fin A.dim → ℂ) → ℂ := fun hf' hh j l z =>
       ∑ k, σ (bbImpl.repr (a (Fin.natAdd m j) k) l) * (hf' z * hh k z) +
         ∑ k, σ (bbImpl.repr (-a (Fin.castAdd m j) k) l) * hh k z
     have hgEImpl : ∀ (V' : Set (Fin A.dim → ℂ)) (hf' : (Fin A.dim → ℂ) → ℂ)
         (hh : Fin n → (Fin A.dim → ℂ) → ℂ), A.ToOverOpensCondition (A.levelMapImpl u N M) f hf' V' →
-        (∀ k, A.ToOverOpensCondition (A.levelMapImpl u N M) (rangeIdentity_3 k) (hh k) V') →
+        (∀ k, A.ToOverOpensCondition (A.levelMapImpl u N M) (argumentInProof_500 k) (hh k) V') →
         ∀ j l, A.ToOverOpensCondition (A.levelMapImpl u N M) (inlInProof_2 j l) (G hf' hh j l) V' := by
       intro V' hf' hh hfv hhv j l
-      exact ((A.algebraMapGtSum (A.levelMapImpl u N M) _ (fun k => f * rangeIdentity_3 k)
+      exact ((A.algebraMapGtSum (A.levelMapImpl u N M) _ (fun k => f * argumentInProof_500 k)
         (fun k z => hf' z * hh k z) fun k => hfv.mul A _ (hhv k)).add A _
-        (A.algebraMapGtSum (A.levelMapImpl u N M) _ rangeIdentity_3 hh hhv)).congr A _ fun z _ => rfl
+        (A.algebraMapGtSum (A.levelMapImpl u N M) _ argumentInProof_500 hh hhv)).congr A _ fun z _ => rfl
     have hHfDim : ∀ (hf' : (Fin A.dim → ℂ) → ℂ) (hh : Fin n → (Fin A.dim → ℂ) → ℂ) j z,
         ∑ l, i (bbImpl l) * G hf' hh j l z =
           hf' z * (∑ k, i (a (Fin.natAdd m j) k) * hh k z) -
@@ -180,7 +180,7 @@ theorem hprimeHaveI : AbelianVarietyCondition_4 := by
       refine ⟨MvPolynomialHasSumCondition, hHfVright.trans (hVright.trans (hHf_15.trans hHf_8)), hV3, hCoeffNeOneNeZero, hf', hfv, diagonalFMembership j₀,
         diagonalFMembershipMvPolynomial j₀, rfl, fun z hz => ⟨hHf_9 z (hHf_15 (hVright (hHfVright hz))), ?_⟩⟩
       have hValuePos_26 : ∀ z ∈ MvPolynomialHasSumCondition, evalInProof_14 i Ω M (X zc) z ≠ 0 := fun z hz => hHf_17 z (hVright (hHfVright hz))
-      have hLevelMapIdentity : ∀ k, A.ToOverOpensCondition (A.levelMapImpl u N M) (rangeIdentity_3 k) (hh k) MvPolynomialHasSumCondition := fun k =>
+      have hLevelMapIdentity : ∀ k, A.ToOverOpensCondition (A.levelMapImpl u N M) (argumentInProof_500 k) (hh k) MvPolynomialHasSumCondition := fun k =>
         (hhv k).mono A _ hHfVright
       have hG : ∀ l, G hf' hh j₀ l z = 0 := by
         intro l

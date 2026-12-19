@@ -17,15 +17,15 @@ theorem ackInProof_3 (lm : ∀ g M, subringInProof 7 g M → matrixInProof_25 g 
     (e : ℕ) (V : Set (Pt (g + r))) (hV : submoduleInProof_32 M V) (he : MvPolynomialUnivCondition (co M) (algDim M V) e V) : MvPolynomialUnivCondition_2 M (ack 6 (e + (M + r) + 40)) V := by
   have powBoundCastInjective : IsLarge (e + (M + r)) := lv.arithmeticAllDegreesForm_3.mono (by omega)
   have intermediateFieldInProof_7 := lv.subalgebraBound_2
-  have rangeMeasure : ∀ {k}, U.A 0 (e + (M + r)) k e := U.A.subInProof_2 (by omega)
+  have argumentInProof_501 : ∀ {k}, U.A 0 (e + (M + r)) k e := U.A.subInProof_2 (by omega)
   have xM : ∀ {k}, U.A 0 (e + (M + r)) k M := U.A.subInProof_2 (by omega)
   have mulIdentity_50 : ∀ {k}, U.A 0 (e + (M + r)) k g := U.A.subInProof_2 (by omega)
   have ofRealMulVec : ∀ {k}, U.A 0 (e + (M + r)) k r := U.A.subInProof_2 (by omega)
-  generalize e + (M + r) = x at powBoundCastInjective rangeMeasure xM mulIdentity_50 ofRealMulVec ⊢
+  generalize e + (M + r) = x at powBoundCastInjective argumentInProof_501 xM mulIdentity_50 ofRealMulVec ⊢
   have nm : ∀ {k} a, a ≤ 65536 → U.A 0 x k a := fun a h => U.A.subInProof_2 (h.trans powBoundCastInjective)
   have bddSigmaLe : U.A 0 x 2 (Fintype.card (elimAddCases g r M)) := cardInProof_124 powBoundCastInjective mulIdentity_50 ofRealMulVec xM
   obtain ⟨j, hj, xj⟩ : ∃ j, evalGtIdentity (Fintype.card (elimAddCases g r M)) e + (g + r) ^ 2 < j ∧ U.A 0 x 4 j :=
-    ⟨_, Nat.lt_succ_self _, U.A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.mul (Le.subInProof_2 bddSigmaLe) (Le.pow (Le.add (Le.subInProof_2 rangeMeasure) Le.of_le_65536)
+    ⟨_, Nat.lt_succ_self _, U.A.analyticAtIdentity powBoundCastInjective (Le.add (Le.add (Le.mul (Le.subInProof_2 bddSigmaLe) (Le.pow (Le.add (Le.subInProof_2 argumentInProof_501) Le.of_le_65536)
       (Le.add (Le.subInProof_2 bddSigmaLe) Le.of_le_65536))) (Le.pow (Le.add (Le.subInProof_2 mulIdentity_50) (Le.subInProof_2 ofRealMulVec)) Le.of_le_65536)) (Le.of_le_65536 (a := 1)))⟩
   have aevalInProof_93 : U.A 0 x 6 (g * j) := U.A.analyticAtIdentity powBoundCastInjective (Le.mul (Le.subInProof_2 mulIdentity_50) (Le.subInProof_2 xj))
   have xR : U.A 0 x 6 (r * j) := U.A.analyticAtIdentity powBoundCastInjective (Le.mul (Le.subInProof_2 ofRealMulVec) (Le.subInProof_2 xj))
@@ -45,7 +45,7 @@ theorem ackInProof_3 (lm : ∀ g M, subringInProof 7 g M → matrixInProof_25 g 
       (algebraMapIdentity_6 powBoundCastInjective (nm 3 (by norm_num)) x0)
   obtain ⟨Θ, ⟨⟨k, h1, h2⟩, h3⟩, h4⟩ := key g r j M N e R _ V (lm g M (lv.mono (by norm_num) le_rfl)).1
     (lm g M (lv.mono (by norm_num) le_rfl)).2 (lm g N (l1.mono (by norm_num) le_rfl)).1
-    (fun i hi => (lm _ N (l2Impl.mono (by norm_num) (Nat.mul_le_mul_left g hi))).1) d1 (up (nm _ le_rfl)) hj (up xj.mono) (up rangeMeasure)
+    (fun i hi => (lm _ N (l2Impl.mono (by norm_num) (Nat.mul_le_mul_left g hi))).1) d1 (up (nm _ le_rfl)) hj (up xj.mono) (up argumentInProof_501)
     (up hExpEqBy_5.mono) (up bddSigmaLe.mono) (up (cardInProof_124 powBoundCastInjective mulIdentity_50 ofRealMulVec hExpEqBy_5).mono) (up (cardInProof_124 powBoundCastInjective aevalInProof_93.mono xR.mono hExpEqBy_5).mono) q
     ((rBound 3 R).trans (rBound _ _)) hV he fun w hw => subringInProof_8 z _ N l2Impl (lm _ N (l2Impl.mono (by norm_num) le_rfl)).1 _ w _
       ⟨(up powBoundInProof_63).trans (rBound 3 R), (up RowSubmoduleCondition.mono).trans (rBound 3 R)⟩ (hw.trans (monotoneNatOfLeSuccXBoundLe (by norm_num) R))

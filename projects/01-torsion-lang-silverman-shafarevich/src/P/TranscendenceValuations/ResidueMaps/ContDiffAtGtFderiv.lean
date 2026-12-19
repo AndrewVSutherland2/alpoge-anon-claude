@@ -43,7 +43,7 @@ theorem contDiffAtGtFderiv (fix : UniformBounds.CharZeroIsAlgClosedCondition) (v
     (congrArg (grpOver (W Ω p) (W R p)) hg.symm).trans (evalEqSuccAbove.1.trans (congrArg (span _) (range_comp _ _).symm))
   have hj : N + ρ < j := Nat.lt_of_mul_lt_mul_left (a := m) (by omega)
   have h1 : j ≤ (m - 1) * j := Nat.le_mul_of_pos_left j (by omega)
-  have submoduleInProof_8 : ∀ {U : Submodule Ω R} {a b : R}, a ∈ W R p → b ∈ W R p → a * b ∈ U → submoduleInProof_2 _ a * submoduleInProof_2 _ b ∈ grpOver (W Ω p) (W R p) U :=
+  have argumentInProof_510 : ∀ {U : Submodule Ω R} {a b : R}, a ∈ W R p → b ∈ W R p → a * b ∈ U → submoduleInProof_2 _ a * submoduleInProof_2 _ b ∈ grpOver (W Ω p) (W R p) U :=
     fun p q h => subset_span ⟨_, h, submoduleIdentity_6 p q⟩
   refine fix p (ValuationSubringOverCondition (W AlgebraicClosureCarrier p)) (ValuationSubringOverCondition (W Ω p)) (ValuationSubringOverCondition (W R p)) τ κ _ _ E₀ Δ C pp f₀ f hC (grpOver _ _ E) (grpOver _ _ V) (fun i => grpOver _ _ (K i)) ρ J
     ?_ ?_ (by omega) (span_mono (image_mono MvPolynomialCardCondition_5)) (fun i hi v hvImpl η hη => ?_) c1 c2
@@ -54,9 +54,9 @@ theorem contDiffAtGtFderiv (fix : UniformBounds.CharZeroIsAlgClosedCondition) (v
   · obtain ⟨v, v1, v2, rfl⟩ := ((evalEqPow W hW Ω R).2.1 p _ _).1 hvImpl
     obtain ⟨η, e1, e2, rfl⟩ := ((evalEqPow W hW Ω R).2.1 p _ _).1 hη
     obtain ⟨a1, a2⟩ := ch i hi v v1 η e1
-    refine ⟨submoduleInProof_8 v2 e2 a1, fun a => ?_⟩
+    refine ⟨argumentInProof_510 v2 e2 a1, fun a => ?_⟩
     beta_reduce
     rw [(hΔ _ v v2).2, (hΔ _ η e2).2]
-    exact ⟨submoduleInProof_8 (hΔ _ v v2).1 e2 (a2 a).1, submoduleInProof_8 v2 (hΔ _ η e2).1 (a2 a).2⟩
+    exact ⟨argumentInProof_510 (hΔ _ v v2).1 e2 (a2 a).1, argumentInProof_510 v2 (hΔ _ η e2).1 (a2 a).2⟩
 
 end UniformBounds.AdjoinLeIffRestrictTotalDegreeTheory

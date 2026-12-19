@@ -143,7 +143,7 @@ theorem distInProof_5 (h7 : 7 ≤ (P : ℕ)) (a : Φ → FinSignTypeAttributeDat
 
 end SignTypeValCondition
 
-section CondSuccCondition
+section Auxiliary
 variable {K : Type} [Field K] {W : GaussianGeometry K}
 
 theorem submoduleMatrixLePow {Γ : Type} (Z : MixedSampleSpace → Γ) {η : ℝ} {u : W.M.F}
@@ -156,7 +156,7 @@ theorem submoduleMatrixLePow {Γ : Type} (Z : MixedSampleSpace → Γ) {η : ℝ
     (fun c => h c.1 (setoidIff_2.2 c.2))
   exact ⟨q, fun c hc => hq ⟨c, setoidIff_2.1 hc⟩, hLogBound_46⟩
 
-end CondSuccCondition
+end Auxiliary
 
 
 section tableInProof_21

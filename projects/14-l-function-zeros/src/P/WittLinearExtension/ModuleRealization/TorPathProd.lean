@@ -164,7 +164,7 @@ theorem lamAct : PrimeNeZeroCondition_30 := by
   have hu' : ∀ l ∈ u, l.1 ∈ addSubmonoidSubmoduleSubfield h g ι i := hu
   have hL : ∀ w ∈ addSubmonoidSubmoduleSubfield h g ι i, OppositeFiltrationPair.map (K.comp (W.rank_act h)) (X.mvPolynomialInProof_3 w) = OppositeFiltrationPair.map K (X.mvPolynomialInProof_3 (g.1 w)) := by
     rintro w ⟨h0, hi, hg0, hgi, hvImpl⟩
-    obtain ⟨up, totalDegreeIffEval⟩ := isHomogeneousEqAevalIdentity X hφ _ zetaInProof_5 hs h0 hi
+    obtain ⟨up, argumentInProof_518⟩ := isHomogeneousEqAevalIdentity X hφ _ zetaInProof_5 hs h0 hi
     obtain ⟨up', hAddEqCastLe⟩ := isHomogeneousEqAevalIdentity X hφ _ zetaInProof_5 hs hg0 hgi
     refine OppositeFiltrationPair.ext ?_ ?_
     · change isHomogeneousInProof (K.comp (W.rank_act h)) (X.mvPolynomialInProof_3 w).up = isHomogeneousInProof K (X.mvPolynomialInProof_3 (g.1 w)).up
@@ -174,7 +174,7 @@ theorem lamAct : PrimeNeZeroCondition_30 := by
         (by rw [addIdentity_300, addIdentity_300, ← hvImpl]; exact congrArg (· + moveVar h (isHomogeneousIdentity ι w)) heiImpl)
       rwa [addEqSpan, addEqSpan] at e
     · change isHomogeneousInProof (K.comp (W.rank_act h)) (X.mvPolynomialInProof_3 w).down = isHomogeneousInProof K (X.mvPolynomialInProof_3 (g.1 w)).down
-      rw [isHomogeneousIdentity_2 K (W.rank_act h), totalDegreeIffEval, hAddEqCastLe]
+      rw [isHomogeneousIdentity_2 K (W.rank_act h), argumentInProof_518, hAddEqCastLe]
       exact hfix _ (hHZ p W D S U lam m ι i hU hUI epInProof_3).2
   rw [actIdentity_4, actIdentity_4, show h • isHomogeneousInProof K (X.finrankEqSubmodule E u) = isHomogeneousInProof (K.comp (W.rank_act h)) (X.finrankEqSubmodule E u) from
     L2Filtration.ext (funext fun _ => rfl), isHomogeneousEqMvPolynomial, isHomogeneousEqMvPolynomial, nilConsMem _ (fun w => OppositeFiltrationPair.map K (X.mvPolynomialInProof_3 w)) g _ hL E u hu' 0

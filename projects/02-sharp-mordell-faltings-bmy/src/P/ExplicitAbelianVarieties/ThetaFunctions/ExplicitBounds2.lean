@@ -330,7 +330,7 @@ theorem submoduleConditionGt_4 (h : IsSymmPosDefCondition Ω) {r : ℕ} (hr : 2 
   have up : ∀ b : ExplicitBoundsCarrier n, r ^ (j + 1) • b ∈ submoduleInProof_55 n → m • b ∈ submoduleInProof_55 n :=
     fun b hb => by
     rw [hm, mul_smul]; exact nsmul_mem hb _
-  have pts : ∀ a : ExplicitBoundsCarrier n, ∃ (d : ℂ) (w : FactorialCarrier n m → algebraicClosureInProof), d ≠ 0 ∧
+  have argumentInProof_498 : ∀ a : ExplicitBoundsCarrier n, ∃ (d : ℂ) (w : FactorialCarrier n m → algebraicClosureInProof), d ≠ 0 ∧
     (∀ i, ‖e (w i)‖ = 1) ∧
       expInProof_24 m Ω (explicitBounds_3 Ω (explicitBounds_6 a)) = d • fun i =>
         ι (w i * θ (m • a + explicitBounds_9 i)) := fun a => by
@@ -347,7 +347,7 @@ theorem submoduleConditionGt_4 (h : IsSymmPosDefCondition Ω) {r : ℕ} (hr : 2 
     simp only [Complex.ofReal_one, one_mul, Complex.ofReal_ratCast]
     ring
   obtain ⟨S, hS⟩ := evalConditionIffUniv h toSubmoduleInProof_2 m0 ι fun a => by
-    obtain ⟨d, w, -, -, k⟩ := pts a
+    obtain ⟨d, w, -, -, k⟩ := argumentInProof_498 a
     exact ⟨d, _, k⟩
   have idealMvPolynomial : ∀ x : (Σ _ : Unit, FactorialCarrier n m) → algebraicClosureInProof, (∀ c : algebraicClosureInProof, ∀ p ∈ S,
       eval₂ (algebraMap IntegralClosureAlgebraicClosure algebraicClosureInProof) (fun i => c * x i) p = 0) ↔
@@ -381,7 +381,7 @@ theorem submoduleConditionGt_4 (h : IsSymmPosDefCondition Ω) {r : ℕ} (hr : 2 
       exact nz x x0 () (by rw [hd, k1Impl, zero_smul])
   refine ⟨j, C, fun a b hb => ?_⟩
   obtain ⟨i, l, rfl⟩ := addIdentity_338 m0 (up b hb)
-  obtain ⟨d, w, d0, w1Impl, k⟩ := pts ((m : ℚ)⁻¹ • a)
+  obtain ⟨d, w, d0, w1Impl, k⟩ := argumentInProof_498 ((m : ℚ)⁻¹ • a)
   rw [← Nat.cast_smul_eq_nsmul ℚ m, smul_inv_smul₀ (Nat.cast_ne_zero.2 m0)] at k
   have x0 : (fun i : Σ _ : Unit, FactorialCarrier n m => w i.2 * θ (a + explicitBounds_9 i.2)) ≠ 0 :=
     fun z => by

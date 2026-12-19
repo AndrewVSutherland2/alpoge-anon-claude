@@ -25,7 +25,7 @@ theorem xIdentity_137 {s : Set (ValuationSubringIdealCondition_2 k)} (σ : subgr
   have := (mem_fixingSubgroup_iff _).mp h x (Or.inr hx)
   rwa [AlgEquiv.smul_def] at this
 
-theorem finrankLeNcard (coeffEqSupport : FlatIntermediateFieldCondition) (contDiffAtIdentity : CorollariesCondition_43) {s : Set (ValuationSubringIdealCondition_2 k)}
+theorem finrankLeNcard (argumentInProof_455 : FlatIntermediateFieldCondition) (contDiffAtIdentity : CorollariesCondition_43) {s : Set (ValuationSubringIdealCondition_2 k)}
     (v : Finset (ValuationSubringIdealCondition_2 k))
     (hvImpl : ∀ y ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k), ∀ y' ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k)⁻¹,
       (∀ σ ∈ subgroupInProof_28 s, σ (y - y') = y - y') → ∃ i : ℕ, ∃ a ∈ integralClosureAdjoin (existsArithmeticAbelianHeights k),
@@ -76,7 +76,7 @@ theorem finrankLeNcard (coeffEqSupport : FlatIntermediateFieldCondition) (contDi
     exact Subalgebra.sum_mem _ fun j _ => Subalgebra.mul_mem _
       (xMemIntegralClosureAdjoin _ (hIsAlgebraicEqMemAlgebraicClosure j))
       (Subalgebra.add_mem _ (Subalgebra.pow_mem _ (hy' j) _) (ha' j))
-  have cardInProof_127 := xIdentity_137 (τ j0Impl) (coeffEqSupport k c hCNotMemAdjoin hCBound_2)
+  have cardInProof_127 := xIdentity_137 (τ j0Impl) (argumentInProof_455 k c hCNotMemAdjoin hCBound_2)
   have hstepImpl : ∀ j, (τ j0Impl).1 (y j) = y j + if j0Impl = j then 1 else 0 := by
     intro j
     have h := hAlgebraMapNeMapZero_2 j (τ j0Impl)
@@ -106,7 +106,7 @@ end cardRange
 
 open cardRange in
 theorem cardRange : ArithmeticAbelianHeightsCondition_198 := by
-  intro coeffEqSupport contDiffAtIdentity basInProof k _ p _ _ s hs
+  intro argumentInProof_455 contDiffAtIdentity basInProof k _ p _ _ s hs
   obtain ⟨v, hvImpl⟩ := basInProof k p s hs
   refine ⟨p ^ v.card, fun M _ χ hp hχ => ?_⟩
   classical
@@ -128,7 +128,7 @@ theorem cardRange : ArithmeticAbelianHeightsCondition_198 := by
       (AddMonoidHom.toMultiplicativeRight
         ((Module.Basis.extend ht').coord (e x)).toAddMonoidHom).comp χ.rangeRestrict
     choose τ hτ using fun x : t => χ.rangeRestrict_surjective (Additive.toMul x.1)
-    have key := finrankLeNcard coeffEqSupport contDiffAtIdentity v hvImpl ψ ?_ τ ?_
+    have key := finrankLeNcard argumentInProof_455 contDiffAtIdentity v hvImpl ψ ?_ τ ?_
     · simpa using key
     · intro x
       obtain ⟨⟨s', hs', h1⟩, h2⟩ := hχ

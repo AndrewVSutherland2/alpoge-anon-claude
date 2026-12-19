@@ -131,9 +131,9 @@ theorem isAlgClosedExistsPowNatEq_6 : ArithmeticPlaneOcticCondition_7 := by
   have ms := congrArg (algebraMap k L) hs'
   have hAlgebraMapIdentity_17 := congrArg (algebraMap k L) hκ
   have matrixInProof_6 := congrArg (algebraMap k L) hr'
-  have measureInProof_2 := congrArg (algebraMap k L) ha'
-  have submoduleInProof_8 := congrArg (algebraMap k L) hb'
-  simp only [map_mul, map_pow, map_neg, map_ofNat] at ms hAlgebraMapIdentity_17 matrixInProof_6 measureInProof_2 submoduleInProof_8
+  have argumentInProof_487 := congrArg (algebraMap k L) ha'
+  have argumentInProof_510 := congrArg (algebraMap k L) hb'
+  simp only [map_mul, map_pow, map_neg, map_ofNat] at ms hAlgebraMapIdentity_17 matrixInProof_6 argumentInProof_487 argumentInProof_510
   obtain ⟨v, hv0Impl, hv1, hv2Impl, hOneIdentity_14⟩ : ∃ v : Fin 4 → L,
       v 0 = algebraMap k L s * algebraMap k L β * (p * (algebraMap k L r * y)
         + (algebraMap k L β ^ 2 - algebraMap k L κ * p ^ 2)) ∧
@@ -144,7 +144,7 @@ theorem isAlgClosedExistsPowNatEq_6 : ArithmeticPlaneOcticCondition_7 := by
     ⟨![_, _, _, _], rfl, rfl, rfl, rfl⟩
   obtain ⟨⟨e1, e2⟩, hsum⟩ :=
     isAlgClosedExistsPowNatEq_6.powEqZero_27 _ _ _ _ _ _ _ _ p y v mδ depInProof_7 mγ
-    ms hAlgebraMapIdentity_17 matrixInProof_6 measureInProof_2 submoduleInProof_8 hy hv0Impl hv1 hv2Impl hOneIdentity_14
+    ms hAlgebraMapIdentity_17 matrixInProof_6 argumentInProof_487 argumentInProof_510 hy hv0Impl hv1 hv2Impl hOneIdentity_14
   refine ⟨L, inferInstance, inferInstance, v, hPolynomialMembership, hgen, ?_, ?_, ?_⟩
   · refine ⟨3, 2, fun halg => ?_⟩
     obtain ⟨c, hc⟩ := hPolynomialMembership.2 _ halg

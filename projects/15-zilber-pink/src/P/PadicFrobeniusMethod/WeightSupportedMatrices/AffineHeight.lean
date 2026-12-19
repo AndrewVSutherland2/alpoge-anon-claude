@@ -172,12 +172,12 @@ theorem submoduleEqM {A : Type} [CommRing A] (G : TwoFamGenSymData s.H s.μ A) {
 
 theorem frameImage_bounded_equations (ch : PureShimura.N.EqvSymCondition) : MvPolynomialFiniteDimensional := by
   intro S cardDistinct finsuppLapply_3 ta _ primeInProof valuationLtIsAlgebraic gt condInr fl mvPowerSeriesDegree li D G _ cr
-  have existsCastSubmatrix := G.addGtCard.2.2.2
+  have argumentInProof_466 := G.addGtCard.2.2.2
   obtain ⟨c₁, ta⟩ := ta D
-  choose c₂ co using fun g => sMemEval (s := G.tosubmoduleInProof_7) cardDistinct finsuppLapply_3 primeInProof condInr fl mvPowerSeriesDegree cr g existsCastSubmatrix.fin.2.1 c₁
-  obtain ⟨c₃, b3Impl⟩ := (existsCastSubmatrix.fin.1.image c₂).bddAbove
+  choose c₂ co using fun g => sMemEval (s := G.tosubmoduleInProof_7) cardDistinct finsuppLapply_3 primeInProof condInr fl mvPowerSeriesDegree cr g argumentInProof_466.fin.2.1 c₁
+  obtain ⟨c₃, b3Impl⟩ := (argumentInProof_466.fin.1.image c₂).bddAbove
   obtain ⟨c₄, li⟩ := li G.tosubmoduleInProof_7 fun a h => by
-    obtain ⟨g, -, ξ, E, on⟩ := existsCastSubmatrix.gen D.y₀ (mem_connectedComponentIn D.mem)
+    obtain ⟨g, -, ξ, E, on⟩ := argumentInProof_466.gen D.y₀ (mem_connectedComponentIn D.mem)
     obtain ⟨n, l, f, e, -⟩ := oneLtLog (matrixInProof_248 (s := G.tosubmoduleInProof_7) on)
     have a := (valuationLtOne _).existsCharZeroIsAlgClosed.submoduleIsUnitIffIsUnitDet l
     exact gMemA ch (matrixInProof_249 (matrixInProof_248 on) (isAlgebraicValuation a).1 (insertDistinct f (analyticAtGtDet a))) (by

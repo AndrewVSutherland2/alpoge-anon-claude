@@ -22,11 +22,11 @@ theorem zModEqE {s : Sc} (B : Box q q') {E₀ : MixedSampleSpace → ZMod m} (h�
   classical
   have locInProof_4 : Loc B.Y := ⟨_, dependsOnCoord _ _⟩
   have unit : Indep E₀ fun _ => () := ⟨h₀.1.1, ⟨∅, fun _ _ _ => rfl⟩, fun c z => by simp [eventProbability]⟩
-  obtain ⟨E, U, hd, hE, -, isOpenMemTarget, submoduleZMod⟩ := disjointBound (V := submoduleInProof_2 m (lieLeNorm B.Y))
+  obtain ⟨E, U, hd, hE, -, argumentInProof_479, submoduleZMod⟩ := disjointBound (V := submoduleInProof_2 m (lieLeNorm B.Y))
     (locInProof_4.of_isDeterminedBy fun _ _ e => by simp only [submoduleInProof_2, lieLeNorm, e]) h₀.1 unit B.I
   have hAdjoinIdentity : IsDeterminedBy E (pairVariables B.Y (submoduleSize U)) := fun _ _ e => submoduleZMod _ _ <| by
     simp only [pairVariables, submoduleInProof_2, lieLeNorm, (Prod.mk.inj e).1, (Prod.mk.inj e).2]
-  refine ⟨E, ⟨hE, isOpenMemTarget.trans h₀.2⟩, ?_, fun v => locEqZ hAdjoinIdentity (funext fun ω => Prod.ext
+  refine ⟨E, ⟨hE, argumentInProof_479.trans h₀.2⟩, ?_, fun v => locEqZ hAdjoinIdentity (funext fun ω => Prod.ext
     (congrFun (B.mvPolynomialInl_2 v) ω) (congrFun (Renaming.zIdentity_2 (B.supportEqAlgebraMap v) hd (dependsOnSubmoduleSize U)) ω))⟩
   refine (indepInProof (Z' := pairVariables B.Y (submoduleSize U)) (I' := insert (coordIndex q' B.naturalInProof_2) U) (dependsOnCoord _ _)
     (fun ω ω' h => Prod.ext (dependsOnCoord _ _ fun n hn => h n ?_) (dependsOnSubmoduleSize U fun n hn => h n ?_)) ?_).mono
@@ -78,11 +78,11 @@ theorem distBound_63 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submod
   have mulMemOfReal : s.J⁻¹ ^ 3 ≤ 1 / 2 :=
     calc s.J⁻¹ ^ 3 ≤ 2⁻¹ ^ 3 := by gcongr
       _ ≤ 1 / 2 := by norm_num
-  have isOpenMemTarget := distLeBinEntropy (T.hLtInProof_2 j hj).eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hL hL' h mulMemOfReal
+  have argumentInProof_479 := distLeBinEntropy (T.hLtInProof_2 j hj).eqv (valuationIffComap.1 (T.diagonalLePow j hj)) hL hL' h mulMemOfReal
   have dimInProof := binEntropyBound _ _ (by positivity) le_rfl (log p)
   have small : s.tiImpl 2 ≤ 1 := pow_le_one₀ (by positivity) (inv_le_one_of_one_le₀ (by linarith))
-  rw [ZMod.card, mul_zero, zero_add] at isOpenMemTarget
-  refine isOpenMemTarget.trans (le_trans ?_ (dimInProof.trans small))
+  rw [ZMod.card, mul_zero, zero_add] at argumentInProof_479
+  refine argumentInProof_479.trans (le_trans ?_ (dimInProof.trans small))
   gcongr
   nlinarith
 
@@ -111,9 +111,9 @@ theorem distBound_64 (n C₀ : ℕ) : ∀ᶠ s : Sc in subIff_2, ∀ (p : submod
 theorem lamBound_24 : ∀ᶠ s : Sc in subIff_2, ∀ {L : Type} [CompleteRankLattice L] (x : L2Filtration L) (a : ℝ≥0), IntegrableDoubleFactorialCondition x → (a : ℝ) ≤ s.lam ^ 2 →
     100 * s.t * radius x ^ 2 ≤ a ^ 2 → hiN s.subringMembership s.lam * dist x (x.truncate a) ≤ s.tiImpl 17 := by
   filter_upwards [distBound_23 19, lamBound_4 2 1 17, lamBound_16, lamBound_2] with s clip tiImpl ⟨_, hi⟩ ⟨h2, hl, _⟩ L _ x a hx ha h
-  have isOpenMemTarget := clip x a hx (ha.trans (pow_le_pow_right₀ (by linarith) (by norm_num))) <|
+  have argumentInProof_479 := clip x a hx (ha.trans (pow_le_pow_right₀ (by linarith) (by norm_num))) <|
     (abs_le_of_sq_le_sq' (by rw [mul_pow, mul_pow, Real.sq_sqrt (by linarith)]; linarith) a.coe_nonneg).2
-  exact (mul_le_mul hi isOpenMemTarget dist_nonneg (by linarith)).trans (by simpa using tiImpl)
+  exact (mul_le_mul hi argumentInProof_479 dist_nonneg (by linarith)).trans (by simpa using tiImpl)
 
 theorem differentialEqAevalAeval {p : ℕ} [Fact p.Prime] [NeZero p] {submoduleInProof_29 : ResidueGaussianGeometry p} {n : ℕ} {lam η : ℝ} (S : LamDenseIsDenseLamData submoduleInProof_29 n lam η)
     (L : SubBoundedLatticeHomData S.W.M S.W.mass) {ι : Type} [Fintype ι] [Nonempty ι] {ν : ι → AlgebraicClosure (ZMod p)} {ϑ : ℝ≥0}

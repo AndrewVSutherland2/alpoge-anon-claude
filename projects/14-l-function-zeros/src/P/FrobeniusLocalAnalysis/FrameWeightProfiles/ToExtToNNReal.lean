@@ -67,23 +67,23 @@ end HUTToNNRealLeOneTheory
 open HUTToNNRealLeOneTheory
 
 theorem move : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : LocalResolutionData L, E.SubringLamCondition c →
-    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (detEqFromCols : κ → ι) (m q q' : ℕ)
+    ∀ {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (argumentInProof_458 : κ → ι) (m q q' : ℕ)
       [NeZero q] [NeZero q'] (X : κ → MixedSampleSpace → expIdentity E.w.D q) (Xb : ι → MixedSampleSpace → expIdentity E.w.D q'),
-      E.CardInfinitePlaceCondition infinitePlaceInProof detEqFromCols m q q' X Xb →
+      E.CardInfinitePlaceCondition infinitePlaceInProof argumentInProof_458 m q q' X Xb →
     ∀ (Θ : ι → MeasurableBddAboveCarrier L) (s : ℝ), (∀ b, MeasurableBddAboveCarrier.subringInProof_3 E.g m (Θ b)) → (∀ b τ j μ, (E.A : ℝ) * (Θ b τ j μ : ℝ) ≤ s) →
       s ≤ E.A → E.g.β ≤ s → ∀ k₁ : κ,
-      dist (E.spanUniv_23 detEqFromCols Θ s X Xb)
-        (E.A • (E.ℛ.fractionRingAlgebraMap (Θ (detEqFromCols k₁)) q (X k₁) ⊞₂
-          (boxSum (Finset.univ.filter fun b => b ≠ detEqFromCols k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
-            (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb))) ≤ 3 * E.A * (E.sc.e * E.sc.T ^ 2) := by
+      dist (E.spanUniv_23 argumentInProof_458 Θ s X Xb)
+        (E.A • (E.ℛ.fractionRingAlgebraMap (Θ (argumentInProof_458 k₁)) q (X k₁) ⊞₂
+          (boxSum (Finset.univ.filter fun b => b ≠ argumentInProof_458 k₁) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) ⊞₂
+            (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb))) ≤ 3 * E.A * (E.sc.e * E.sc.T ^ 2) := by
   intro infinitePlaceInProof
   refine ⟨infinitePlaceInProof + 1, ?_⟩
-  intro E hE ι κ _ _ _ _ detEqFromCols m q q' _ _ X Xb hF Θ s hdiscInProof_2 hΘ hsA hSStrictBound k₁
-  obtain ⟨hU, hVLeK⟩ := liftInProof_4 E detEqFromCols m q q' X Xb infinitePlaceInProof hF
+  intro E hE ι κ _ _ _ _ argumentInProof_458 m q q' _ _ X Xb hF Θ s hdiscInProof_2 hΘ hsA hSStrictBound k₁
+  obtain ⟨hU, hVLeK⟩ := liftInProof_4 E argumentInProof_458 m q q' X Xb infinitePlaceInProof hF
   obtain ⟨hUnitGt, hpr, -⟩ := hVLeK k₁
   obtain ⟨hm1, realInProof_34, corollariesInProof_536, -, -, hLinearMapEqInfEqRight, -, hAdm, hHnormal, -, -, -⟩ := hF
-  set b₀ := detEqFromCols k₁ with hb₀
-  set monoidAlgebraColIdentity : MixedSampleSpace → κ → expIdentity E.w.D q := fun o k => E.submoduleExpIdentity_10 detEqFromCols X Xb k o with hZord
+  set b₀ := argumentInProof_458 k₁ with hb₀
+  set monoidAlgebraColIdentity : MixedSampleSpace → κ → expIdentity E.w.D q := fun o k => E.submoduleExpIdentity_10 argumentInProof_458 X Xb k o with hZord
   set T : MixedSampleSpace → expIdentity E.w.D q' × (κ → expIdentity E.w.D q) := pairVariables (Xb b₀) monoidAlgebraColIdentity with hT
   set T' : MixedSampleSpace → {b // b ≠ b₀} → expIdentity E.w.D q' := fun o b => Xb b.1 o with hT'
   have hByIdentity_770 : IsUniformLocal (pairVariables T T') := by
@@ -125,18 +125,18 @@ theorem move : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : LocalResolut
   have hfR : ∀ b, b ≠ b₀ → IsDeterminedBy (Xb b) T' := fun b hb ω ω' h => congrFun h ⟨b, hb⟩
   set x := E.ℛ.fractionRingAlgebraMap (Θ b₀) q' (Xb b₀) with hx
   set y := E.ℛ.fractionRingAlgebraMap (Θ b₀) q (X k₁) with hy
-  set t := (s / E.A).toNNReal • E.shiftedEntropyFiltration detEqFromCols X Xb with ht
+  set t := (s / E.A).toNNReal • E.shiftedEntropyFiltration argumentInProof_458 X Xb with ht
   set sumMemSubmodule_2 := boxSum (Finset.univ.filter fun b => b ≠ b₀) (fun b => E.ℛ.fractionRingAlgebraMap (Θ b) q' (Xb b)) with hrestImpl
   have hxF : IsFixedByStabilizer T x := submoduleMatrix_91 E.w hfB (E.ℛ.fix (Xb b₀) (initInProof_2 b₀) hHnormal hComputableGtIdentity_2)
   have nonnegativeGt : IsFixedByStabilizer T y := submoduleMatrix_91 E.w hfK (E.ℛ.fix (X k₁) (initInProof_2 b₀) hAdm hToExt_13)
-  have analyticAtInProof_74 : IsFixedByStabilizer T (E.shiftedEntropyFiltration detEqFromCols X Xb) := submoduleMatrix_91 E.w hLinearIndependentEqBy_3 (submoduleMatrix_3 hCardEqCardLeUniv_2.1)
+  have analyticAtInProof_74 : IsFixedByStabilizer T (E.shiftedEntropyFiltration argumentInProof_458 X Xb) := submoduleMatrix_91 E.w hLinearIndependentEqBy_3 (submoduleMatrix_3 hCardEqCardLeUniv_2.1)
   have htF : IsFixedByStabilizer T t := (submoduleMatrixIsClosed T).1.smul _ _ analyticAtInProof_74
   have hGt_12 : IsFixedByStabilizer T' sumMemSubmodule_2 := (submoduleMatrixIsClosed T').1.spanInProof fun b hb =>
     submoduleMatrix_91 E.w (hfR b (Finset.mem_filter.1 hb).2) (E.ℛ.fix (Xb b) (initInProof_2 b) hHnormal (hUbImpl b))
   have hSubmoduleMatrixIdentity_111 : IsFixedByStabilizer T' (0 : E.w.W.M.F) := (submoduleMatrixIsClosed T').1.zero
   have hxNImpl : IsPolarToInvariants x := E.ℛ.topInProof_2 (Xb b₀) (initInProof_2 b₀) hHnormal hComputableGtIdentity_2
   have minpolyInProof_4 : IsPolarToInvariants y := E.ℛ.topInProof_2 (X k₁) (initInProof_2 b₀) hAdm hToExt_13
-  have hNormEqLtOfLeOfLt : IsPolarToInvariants t := (matrixCondition hCardEqCardLeUniv_2.1 : IsPolarToInvariants (E.shiftedEntropyFiltration detEqFromCols X Xb)).smul _
+  have hNormEqLtOfLeOfLt : IsPolarToInvariants t := (matrixCondition hCardEqCardLeUniv_2.1 : IsPolarToInvariants (E.shiftedEntropyFiltration argumentInProof_458 X Xb)).smul _
   have hrN : IsPolarToInvariants sumMemSubmodule_2 := matrixConditionSpan_8 E.w _ _ fun b => E.ℛ.topInProof_2 (Xb b) (initInProof_2 b) hHnormal (hUbImpl b)
   have hLtOfLeOfLtIdentity_2 : IsPolarToInvariants (0 : E.w.W.M.F) := matrixCondition_82 E.w
   have hP : (x ⊞₂ sumMemSubmodule_2) ⊞₂ t = (x ⊞₂ t) ⊞₂ sumMemSubmodule_2 := by
@@ -156,7 +156,7 @@ theorem move : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : LocalResolut
     apply NNReal.eq
     rw [NNReal.coe_mul, Real.coe_toNNReal _ hs0, Real.coe_toNNReal _ (div_nonneg hs0 hA0Impl.le)]
     field_simp
-  have hu : E.spanUniv_23 detEqFromCols Θ s X Xb = E.A • ((x ⊞₂ sumMemSubmodule_2) ⊞₂ t) := by
+  have hu : E.spanUniv_23 argumentInProof_458 Θ s X Xb = E.A • ((x ⊞₂ sumMemSubmodule_2) ⊞₂ t) := by
     have hinsImpl : (Finset.univ : Finset ι) = insert b₀ (Finset.univ.filter fun b => b ≠ b₀) := by
       ext b; by_cases h : b = b₀ <;> simp [h]
     have hnot : b₀ ∉ Finset.univ.filter fun b => b ≠ b₀ := by simp
@@ -192,7 +192,7 @@ theorem move : ∀ infinitePlaceInProof : ℕ, ∃ c : ℕ, ∀ E : LocalResolut
       E.sc.τ / 8 := by
     have he : (fun o => E.w.submoduleInProof_5 1 (X k₁) o ≠
         1 * E.w.submoduleInProof_5 1 (Xb b₀) o + (fun z : κ → expIdentity E.w.D q => lieLeNorm (E.w.linearIndependentMemSubmodule 1) (z k₁)) (monoidAlgebraColIdentity o)) =
-        (fun o => E.w.submoduleInProof_5 1 (X k₁) o ≠ E.w.submoduleInProof_5 1 (Xb b₀) o + E.w.submoduleInProof_5 1 (E.submoduleExpIdentity_10 detEqFromCols X Xb k₁) o) := by
+        (fun o => E.w.submoduleInProof_5 1 (X k₁) o ≠ E.w.submoduleInProof_5 1 (Xb b₀) o + E.w.submoduleInProof_5 1 (E.submoduleExpIdentity_10 argumentInProof_458 X Xb k₁) o) := by
       funext o
       rw [one_mul]
     rw [he]

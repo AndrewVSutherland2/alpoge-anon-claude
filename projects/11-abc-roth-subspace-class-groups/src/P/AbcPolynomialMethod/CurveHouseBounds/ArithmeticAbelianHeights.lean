@@ -229,7 +229,7 @@ theorem mvPolynomialDistinct_15 :
     have t2 : (d : ℝ) * Real.log (D + 1) ≤ d * D := mul_le_mul_of_nonneg_left hLogEqLogNonneg_3 hd0Impl
     have t3Impl : 0 ≤ (d : ℝ) * L := by positivity
     have univPiFinset : 0 ≤ (d : ℝ) * (a * N ^ 2 * L) := by positivity
-    have ltOfLeOfNeSubAddCancel : 0 ≤ (d : ℝ) * D := by positivity
+    have argumentInProof_482 : 0 ≤ (d : ℝ) * D := by positivity
     linarith [hnorm (z 0), hnorm m0, hnorm r1, hnorm r2]
   · intro p _ σ hFinrankEqBy
     have hnd : ∀ u : 𝓞 F, Algebra.norm ℤ u ∣ E → wittVector_23 (σ u) ≠ 0 :=

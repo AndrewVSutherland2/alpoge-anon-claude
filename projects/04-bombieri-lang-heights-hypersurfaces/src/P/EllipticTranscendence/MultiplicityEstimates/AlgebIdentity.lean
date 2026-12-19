@@ -67,7 +67,7 @@ def algebIdentity (u : Fin m → Fin 4 → ℂ) (p1 : Fin 4 → ℂ) (Γ : Finse
     (N : ℕ) (maxAbsoluteValue : Fin m → ℕ) (W : ℕ) (t : (Fin 4 → ℂ) → MvPowerSeries (Fin m) ℂ) : Prop :=
   ∃ q ∈ submoduleInProof J N, ∀ γ ∈ Γ, t γ - polynomialInProof_2 Λ u (p1 + γ) q ∈ idealMvPowerSeries_6 maxAbsoluteValue W
 
-section ValuationCondition
+section Auxiliary
 
 variable (u : Fin m → Fin 4 → ℂ) (p1 : Fin 4 → ℂ) (Γ : Finset (Fin 4 → ℂ)) (J : Finset (Fin 4))
   (N : ℕ) (maxAbsoluteValue : Fin m → ℕ) (W : ℕ)
@@ -100,7 +100,7 @@ theorem algebIdentity_3 (t t' : (Fin 4 → ℂ) → MvPowerSeries (Fin m) ℂ)
   obtain ⟨q, hq, e⟩ := h
   exact ⟨q, hq, fun γ hγ => by rw [he γ hγ]; exact e γ hγ⟩
 
-end ValuationCondition
+end Auxiliary
 
 end
 

@@ -159,9 +159,9 @@ theorem atTopGt_4 (j : J) (c : ℝ) {b b' : ℝ} (hb : b < b') :
     ρ.M.CondSuccCondition atTop (fun y : ℝ => ρ.U ⟨c₀, c⟩ ⊓ ρ.K ⟨pr j y, -(y * b')⟩ ⊔ ρ.K ⟨r₀, 0⟩)
       fun _ => ρ.aevalEqRange ⟨r₀, 0⟩ (pc j) c b := by
   obtain ⟨ρ'⟩ := r'.hcolsMatrix
-  have isOpenMemTarget := MeasuredSubmoduleSystem.CondSuccCondition.degBoundInProof (h.tagInProof_2.tendstoGtRel_8 ρ' (ξ j) c hb)
+  have argumentInProof_479 := MeasuredSubmoduleSystem.CondSuccCondition.degBoundInProof (h.tagInProof_2.tendstoGtRel_8 ρ' (ξ j) c hb)
     (.lamInProof_2 (.of_forall fun _ => IciInnerProductSpaceTheory.leSupRightLe ρ' (ξ j) b ⟨0, c⟩))
-  refine isOpenMemTarget.congr' ((eventually_ge_atTop 0).mono fun y hy => ?_)
+  refine argumentInProof_479.congr' ((eventually_ge_atTop 0).mono fun y hy => ?_)
   exact (h.idealIdentity_5 (h.readCondition_5 j ρ ρ' j hy c _) (h.readCondition_6 j ρ ρ' j c b)).symm
 
 end EtaleCoordinates

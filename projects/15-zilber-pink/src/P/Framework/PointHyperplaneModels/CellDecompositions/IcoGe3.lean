@@ -21,9 +21,9 @@ theorem SupportMonomialTopRangeKyData.clsIdentity_2 {V V' : M.F} {κ : ℝ≥0} 
   have hip : conePairing (d.mapFiltration e.z) (d.mapFiltration e.z') = conePairing e.z e.z' :=
     L2Filtration.matrixIdentity_311 _ _ _ (by rw [matrixIdentity]; exact (mulLeCast.2.1.trans (matrixIdentity _ _)).le)
       (he.stepIdentity_45 hκ)
-  have topInProof : L2Filtration.IsOpposite e'.z (d.mapFiltration e.z') := by
+  have argumentInProof_516 : L2Filtration.IsOpposite e'.z (d.mapFiltration e.z') := by
     rw [hz]; exact (d.continuousContinuousEq hip).symm.trans ((congrArg d.mapFiltration e.topInProof).trans d.valueEqZero_66)
-  exact ⟨e', heImpl, hz, heImpl.yIdentity_9 topInProof mulLeCast.1⟩
+  exact ⟨e', heImpl, hz, heImpl.yIdentity_9 argumentInProof_516 mulLeCast.1⟩
 theorem iteratedPreimageIdentity_3 {e : BinaryForms.TopIntSmulSubData M} {e' : BinaryForms.TopIntSmulSubData N} (d : FiniteMassSubmoduleSystem.LaxHom M N) (hR : e'.R = e.R)
     (hz : e'.z = d.mapFiltration e.z) (hz' : e'.z' = d.mapFiltration e.z') {S : M.Sub Unit}
     (hS : L2Filtration.PairingsCancelAt e.z e.z' S)
@@ -88,10 +88,10 @@ theorem icoGe_3 (hM : M.mass = 1) (H : ComapBoundStepData α α' β β') (hβ : 
       conePairing (d.mapFiltration (ξ.subInProof_12 j s (supportMonomial_3 p hβ j θ ϱ))) z - ε ≤
         conePairing (d.mapFiltration (ξ.subInProof_12 j s (supportMonomial_3 p H.hValueEqZero_2 j θ ϱ))) z := by
   have n0 := valueNonneg z
-  obtain ⟨realInProof_75, J, hJImpl, isOpenMemTarget⟩ := supportMonomialDistinct (p := p) hM H hβ ξ hξ s (ε := ε / (radius z + 1))
+  obtain ⟨realInProof_75, J, hJImpl, argumentInProof_479⟩ := supportMonomialDistinct (p := p) hM H hβ ξ hξ s (ε := ε / (radius z + 1))
     (div_pos hε (by linarith))
   refine ⟨realInProof_75, fun ϱ hLamBound_3 j => ?_⟩
-  obtain ⟨e, c, κ, R, hκ, he, normLeBoundedContinuousFunction, hsum⟩ := isOpenMemTarget ϱ hLamBound_3 j
+  obtain ⟨e, c, κ, R, hκ, he, normLeBoundedContinuousFunction, hsum⟩ := argumentInProof_479 ϱ hLamBound_3 j
   obtain ⟨e', heImpl, hz₁, hz₂⟩ := he.clsIdentity_2 hκ d hd
   have ke : ∀ {X}, L2Filtration.PairingsCancelOnSteps e.z e.z' X → L2Filtration.PairingsCancelOnSteps e'.z e'.z' (d.mapFiltration X) := fun hX => by
     rw [hz₁, hz₂]; exact (matrixIdentity_36 d (hz₁ ▸ hz₂ ▸ e'.topInProof) hX).1

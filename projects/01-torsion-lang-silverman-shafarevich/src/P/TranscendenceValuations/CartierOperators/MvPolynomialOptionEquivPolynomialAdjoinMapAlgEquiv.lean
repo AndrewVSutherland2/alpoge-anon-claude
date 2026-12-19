@@ -3399,14 +3399,14 @@ theorem polynomialIdentityLtFinrank {K : Type} [Field K] [Algebra k K] {n e : �
   obtain ⟨hsepImpl, hrk⟩ := key (adjoin k (Set.range s)).val.fieldRange (fieldRange_val _)
   have hpos : 0 < finrankLeMinpoly (adjoin k (Set.range s)).val := by
     unfold finrankLeMinpoly; rw [hrk]; exact Module.finrank_pos
-  obtain ⟨S, eeImpl, rangeIdentity_3, hS1, hS2, frameInProof_2, mvPolynomialInProof_11⟩ := sumIdentity_102 (adjoin k (Set.range s)).val hpos v₀
+  obtain ⟨S, eeImpl, argumentInProof_500, hS1, hS2, frameInProof_2, mvPolynomialInProof_11⟩ := sumIdentity_102 (adjoin k (Set.range s)).val hpos v₀
   obtain ⟨hvSImpl, hee⟩ := (hS1 v e).1 h
   obtain ⟨ψ, hψ⟩ := polynomialIdentityIdentity_15 (adjoin k (Set.range s)).val h
   refine ⟨ψ, hψ, ?_, ?_⟩
   · rw [hS2 v hvSImpl ψ hψ]; exact frameInProof_2 v hvSImpl
   · rw [hS2 v hvSImpl ψ hψ, hee]
-    have : eeImpl v * rangeIdentity_3 v ≤ ∑ w ∈ S, eeImpl w * rangeIdentity_3 w :=
-      Finset.single_le_sum (f := fun w => eeImpl w * rangeIdentity_3 w) (fun _ _ => Nat.zero_le _) hvSImpl
+    have : eeImpl v * argumentInProof_500 v ≤ ∑ w ∈ S, eeImpl w * argumentInProof_500 w :=
+      Finset.single_le_sum (f := fun w => eeImpl w * argumentInProof_500 w) (fun _ _ => Nat.zero_le _) hvSImpl
     rw [mvPolynomialInProof_11] at this
     unfold finrankLeMinpoly at this; rw [hrk] at this; exact this
 

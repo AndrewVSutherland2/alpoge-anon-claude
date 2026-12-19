@@ -44,8 +44,8 @@ end ArithmeticCondition_97
 
 open ArithmeticCondition_97 in
 theorem logBoundPlaceForm : ArithmeticCondition_97 := by
-  intro logBound aevalEqAlgebraMap placeForm K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hSubmoduleLeM hj hQ argumentInProof_397 he₁ he₂ hPowBound_73 hPowBound_75
-  obtain ⟨h, logHeightLeNum, good⟩ := aevalEqAlgebraMap U hA hW hj hQ argumentInProof_397 he₁ he₂ hPowBound_73 hPowBound_75
+  intro logBound argumentInProof_446 placeForm K A d C n j Q s _ _ _ 𝒮 ε₁ ε₂ D₁ D₂ U hA hW hSubmoduleLeM hj hQ argumentInProof_397 he₁ he₂ hPowBound_73 hPowBound_75
+  obtain ⟨h, logHeightLeNum, good⟩ := argumentInProof_446 U hA hW hj hQ argumentInProof_397 he₁ he₂ hPowBound_73 hPowBound_75
   obtain ⟨hT, halImpl, -, -⟩ := hW.ok
   have ht : 10 ^ 6 ≤ sumIffAeval s := (Arithmetic.ScaleRegime.xLeSubring le_rfl).trans hT
   have hl : sumIffAeval s ^ 20 ≤ s.lam := (pow_le_pow_right₀ (by linarith) hW.exponent).trans halImpl

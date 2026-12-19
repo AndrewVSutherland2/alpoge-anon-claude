@@ -43,8 +43,8 @@ theorem lLeSubring (sub : GeneralTypeIsAlgebraicCondition) (box : TrdegSubmodule
   | succ s ih =>
     obtain ⟨C, hC⟩ := ih
     obtain ⟨a, ha⟩ : ∃ a, a = 1 + 2 * c := ⟨_, rfl⟩
-    refine ⟨2 * a + 2 + C * ((2 * a + 2) * m * n + 1 + a), fun k F K σ _ _ _ _ _ _ _ _ _ _ _ z D q f matrixValuationSubring gt g d morSubalgebraEndGt totalDegreeIffEval e μ argumentInProof_443 B L => ?_⟩
-    obtain ⟨E, AevalCondition_6, ⟨d', ddImpl, e'⟩, B'⟩ := hc k F K σ z D f gt g d μ totalDegreeIffEval e B L
+    refine ⟨2 * a + 2 + C * ((2 * a + 2) * m * n + 1 + a), fun k F K σ _ _ _ _ _ _ _ _ _ _ _ z D q f matrixValuationSubring gt g d morSubalgebraEndGt argumentInProof_518 e μ argumentInProof_443 B L => ?_⟩
+    obtain ⟨E, AevalCondition_6, ⟨d', ddImpl, e'⟩, B'⟩ := hc k F K σ z D f gt g d μ argumentInProof_518 e B L
     haveI : IsScalarTower k E K := .of_algebraMap_eq fun _ => rfl
     replace B' : submoduleInProof_39 E D (a * μ) := B'.mono (by subst ha; nlinarith)
     have p : 2 * (a * μ) + 2 ≤ (2 * a + 2) * μ := by nlinarith
@@ -73,7 +73,7 @@ theorem uniformBounds_97 : UniformBounds.GeneralPositionBoundedDegree_4 := fun v
     obtain ⟨D, f, -⟩ := (vEqZero k K fg _ z tb).1
     obtain ⟨i, i0, ne, ge⟩ := (uniformBounds_3 k K fg _ z D f 0).2.2.2.2.2 gt
     exact ⟨i, i0, (uniformBounds_3 k K fg _ z D f i).2.2.2.1.2 ⟨ne, ⟨fun x => isAlgebraic_algebraMap (⟨x, Eq.ge ge IntermediateField.mem_top⟩ : adjoin k _)⟩⟩⟩
-  obtain ⟨l, ⟨analyticAtInProof, lv⟩, aevalEqZero⟩ : ∃ l, (0 < l ∧ subringInProof k K l) ∧ ∀ l', 0 < l' ∧ subringInProof k K l' → l ≤ l' := by
+  obtain ⟨l, ⟨analyticAtInProof, lv⟩, argumentInProof_447⟩ : ∃ l, (0 < l ∧ subringInProof k K l) ∧ ∀ l', 0 < l' ∧ subringInProof k K l' → l ≤ l' := by
     classical exact ⟨_, Nat.find_spec ex, fun _ => Nat.find_min' ex⟩
   obtain ⟨σ, _, _, z, D, f, u, u0, hu⟩ := id lv
   have hc : card σ = n := by
@@ -104,7 +104,7 @@ theorem uniformBounds_97 : UniformBounds.GeneralPositionBoundedDegree_4 := fun v
           _ = _ := by rw [← ht', ← _root_.pow_succ], by
         rw [finrankLeMinpoly, span_eq, ← pow_mul, mul_comm (n + 1) n, pow_mul]
         exact (Nat.pow_lt_pow_left (Nat.lt_succ_self _) n.succ_ne_zero).trans_le p⟩
-    have := (aevalEqZero l' ⟨p0, p2⟩).trans p1
+    have := (argumentInProof_447 l' ⟨p0, p2⟩).trans p1
     exact subringInProof_158 uniformBounds_3 lv ((Nat.dvd_factorial analyticAtInProof (by nlinarith)).mul_left _) pos
   · refine subringInProof_158 uniformBounds_3 (h₁ k K _ ?_ e g p gt) (dvd_mul_right _ _) pos
     rw [Fin.range_cons, ε.surjective.range_comp, ← union_singleton, ← adjoin_adjoin_left, top]

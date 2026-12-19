@@ -83,7 +83,7 @@ theorem aevalEqZero_3 (d : ArakelovDegree A) {C : ℝ} (hC : d.PrimesIsCoprimeCo
   have pt : atTopElim (1, -1) = (1, -1) := by simp [atTopElim]
   have hac : a + c ≠ 0 := by have := h.a_pos; omega
   obtain ⟨off, fib⟩ := hpDataEq hg hz hR h.aPosSupportMonomial
-  have dEqAdd : E'.sumR = E.sumR := by rw [BinaryForms.Data.sumR, hR]; rfl
+  have argumentInProof_457 : E'.sumR = E.sumR := by rw [BinaryForms.Data.sumR, hR]; rfl
   have u₃ : E'.u 3 (1, -1) = (a + c : ℕ) := by simp [hu, add_comm]
   have star := (hC E' (1, -1) ν (fun v => if v = 3 then idealNeZero (a + c) else ∅) isCoprime_one_left (pt ▸ off)
     (fun v w hvw => by by_cases hvImpl : v = 3 <;> simp [hvImpl, show v = 3 → w ≠ 3 from fun e e' => hvw (e.trans e'.symm)])
@@ -94,13 +94,13 @@ theorem aevalEqZero_3 (d : ArakelovDegree A) {C : ℝ} (hC : d.PrimesIsCoprimeCo
     simp only [padicValIntLog, ← logIdentity_18 hac, mul_comm]
   have hEmptyEqSumEmpty : ∀ u, padicValIntLog ∅ u = 0 := fun _ => Finset.sum_empty
   have ht₀ : ht (1, -1) = 0 := by simp [ht]
-  simp only [pt, fib, dEqAdd, lamIdentityIInfCongrEq hg hz hR, hz, hR, h.range, Fin.sum_univ_four, Fin.reduceEq, reduceIte, u₃, ln,
+  simp only [pt, fib, argumentInProof_457, lamIdentityIInfCongrEq hg hz hR, hz, hR, h.range, Fin.sum_univ_four, Fin.reduceEq, reduceIte, u₃, ln,
     hEmptyEqSumEmpty, ht₀, ← mvPolynomialEqIco hac, Finset.sum_empty, mul_zero, zero_mul, zero_add, add_zero] at star
   have hp : ((1, -1) : ℚ × ℚ) ≠ 0 := h.aPosSupportMonomial.1
   have lab : BinaryForms.IsIntegerStepWithin (E.ringHomBound (1, -1)) E.sumR := E.stepIdentityUnusedVariablesEq h.aPosSupportMonomial ▸ E.onePointInfty hp
   have mean : (E.ringHomBound (1, -1)).firstMoment = ∑ v, (E.z v).firstMoment := E.stepIdentityUnusedVariablesEq h.aPosSupportMonomial ▸ E.sumIdentity_3 hp
-  have mvPolynomialInProof_4 := (abs_le.1 (mvPolynomialLog (Int.natCast_ne_zero.2 hac) (E.ringHomBound (1, -1)) (E.z 3))).2
-  rw [Int.cast_natCast, Nat.abs_cast] at mvPolynomialInProof_4
+  have argumentInProof_490 := (abs_le.1 (mvPolynomialLog (Int.natCast_ne_zero.2 hac) (E.ringHomBound (1, -1)) (E.z 3))).2
+  rw [Int.cast_natCast, Nat.abs_cast] at argumentInProof_490
   have hc : (0 : ℝ) < c := Nat.cast_pos.2 (Nat.pos_of_ne_zero h.algebraMapDistinct_2)
   have low : Real.log c ≤ Real.log (a + c : ℕ) := Real.log_le_log hc (by exact_mod_cast Nat.le_add_left c a)
   have high : Real.log (a + c : ℕ) ≤ Real.log 2 + Real.log c := by
@@ -116,7 +116,7 @@ theorem aevalEqZero_3 (d : ArakelovDegree A) {C : ℝ} (hC : d.PrimesIsCoprimeCo
   have h₃ := mul_le_mul_of_nonneg_left n₁ (Real.log_nonneg one_le_two)
   rw [← mean]
   simp only [cons_val] at star
-  rw [dEqAdd] at star
+  rw [argumentInProof_457] at star
   linarith
 
 end SubIffFamCondition

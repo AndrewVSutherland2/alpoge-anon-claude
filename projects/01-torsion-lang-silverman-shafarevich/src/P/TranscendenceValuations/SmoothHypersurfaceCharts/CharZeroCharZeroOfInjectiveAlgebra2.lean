@@ -123,7 +123,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_23 : SmoothHypersurfacesProjectiveDat
     simp only [← submoduleInProof_71, hφ, f]
     rw [expBound_6 (D' m) x]
     simp only [map_sum, _root_.map_mul, Finset.mul_sum, Finset.sum_mul, mul_assoc]
-  have weierstrassPIdentity : ∀ p i x, ∑ m, κ' p (.inr i) m * X.ξ p m (φ x) = ∑ j, c p i j * φ (η (.inr j) x) := fun p i x => by
+  have argumentInProof_523 : ∀ p i x, ∑ m, κ' p (.inr i) m * X.ξ p m (φ x) = ∑ j, c p i j * φ (η (.inr j) x) := fun p i x => by
     have e1 : (κ' p *ᵥ ((κ p * fromBlocks (a p) (b p) 0 (c p)) *ᵥ fun γ => φ (η γ x))) (.inr i) = ∑ j, c p i j * φ (η (.inr j) x) := by
       rw [mulVec_mulVec, ← Matrix.mul_assoc, (H p).2.2.1, Matrix.one_mul]
       simp [mulVec, dotProduct, Fintype.sum_sum_type]
@@ -142,7 +142,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_23 : SmoothHypersurfacesProjectiveDat
       exact (X.A.sumLeMul p _ _).trans (max_le (argumentInProof_399 _ _ _) (((X.A.v p).map_neg _).trans_le (argumentInProof_399 _ _ _)))
     have q1Impl : ∀ x, ∑ i', ∑ j', c p i i' * c p j j' * φ (⁅η (.inr i'), η (.inr j')⁆ x) + ∑ l, (ζ i (c p j l) - ζ j (c p i l)) * φ (η (.inr l) x) =
         ∑ m, w m * X.ξ p m (φ x) := fun x => by
-      have e1 := mLeLog (ζ i) (ζ j) φ (fun l => η (.inr l)) (c p i) (c p j) (fun x => (z1Impl i _).trans (weierstrassPIdentity p i x)) (fun x => (z1Impl j _).trans (weierstrassPIdentity p j x)) x
+      have e1 := mLeLog (ζ i) (ζ j) φ (fun l => η (.inr l)) (c p i) (c p j) (fun x => (z1Impl i _).trans (argumentInProof_523 p i x)) (fun x => (z1Impl j _).trans (argumentInProof_523 p j x)) x
       have e2 := mLeLog (ζ i) (ζ j) id (fun m => X.ξ p m) (κ' p (.inr i)) (κ' p (.inr j)) (z1Impl i) (z1Impl j) (φ x)
       have e3Impl : ∀ m m', X.ξ p m (X.ξ p m' (φ x)) - X.ξ p m' (X.ξ p m (φ x)) = 0 := fun m m' => sub_eq_zero.2 ((X.germ p).comm m m' _)
       simp only [id, e3Impl, mul_zero, Finset.sum_const_zero, zero_add] at e2
@@ -177,7 +177,7 @@ theorem charZeroCharZeroOfInjectiveAlgebra_23 : SmoothHypersurfacesProjectiveDat
     rw [q3Impl, mul_nonsing_inv _ q4Impl, vecMul_one]
     exact sumLeExp_4 _ (X.A.sumLeMul p) Finset.univ w (fun m => κ p m (.inl t)) w1Impl fun m => ((H p).2.2.2 m _).1)
   refine ⟨r, fun i => η (.inr i), c, ε, tendstoGtAtTop, by omega, hε, ?_, b1Impl, b2Impl, fun p i => ⟨κ' p (.inr i), fun m =>
-    ⟨((H p).2.2.2 m _).2.2.2, ((H p).2.2.2 m _).2.1⟩, weierstrassPIdentity p i⟩, fun i j => ⟨fun l => ∑ a, ⁅η (.inr i), η (.inr j)⁆ (z a) * h a (.inr l), fun x => ?_⟩⟩
+    ⟨((H p).2.2.2 m _).2.2.2, ((H p).2.2.2 m _).2.1⟩, argumentInProof_523 p i⟩, fun i j => ⟨fun l => ∑ a, ⁅η (.inr i), η (.inr j)⁆ (z a) * h a (.inr l), fun x => ?_⟩⟩
   · refine Fintype.linearIndependent_iff.2 fun g hg i => ?_
     have e1 : ∑ a, (∑ j, g j • η (.inr j)) (z a) * h a (.inr i) = g i := by
       simp only [pderivIdentity_18 g, Finset.sum_mul, mul_assoc]

@@ -55,11 +55,11 @@ theorem evalEqFderiv (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uni
   have u1 : ∀ O : ValuationSubring K, Over k O → (∀ b ∈ A.image (algebraMap F K), b ∈ O) → O.valuation (algebraMap F K β) = 1 →
       ∀ τ ∈ T₀ ∪ range h, O.valuation (algebraMap F K τ) = 1 := fun O o m e τ t =>
     (DivMonomialAddModMonomialSingleMemTheory.matrixInProof_16.aevalIdentity_5 O _).eq_one_iff_eq_one.1 (addBound_2.unit _ (overComap_3 o) (fun b c => m _ (im c)) ((DivMonomialAddModMonomialSingleMemTheory.matrixInProof_16.aevalIdentity_5 O _).eq_one_iff_eq_one.2 e) τ t)
-  have logLeNatAbs : ∀ i, subalgebraInProof k (A.image (algebraMap F K)) (algebraMap F K (h i) * D' i (algebraMap F K β) / algebraMap F K β) := fun i => by
+  have argumentInProof_481 : ∀ i, subalgebraInProof k (A.image (algebraMap F K)) (algebraMap F K (h i) * D' i (algebraMap F K β) / algebraMap F K β) := fun i => by
     rw [cm, ← map_mul, ← map_div₀]
     exact up (hD i).1
   refine ⟨A.image (algebraMap F K), algebraMap F K β, algebraMap F K ∘ h, by rw [Finset.coe_image]; exact image_mono sub, Finset.forall_mem_image.2 mem,
-    ⟨im addBound_2.mem.1, (map_ne_zero _).2 addBound_2.mem.2.1, fun i => im (addBound_2.mem.2.2 i)⟩, fun O o m e τ t => ?_, D', f', fun i => ⟨logLeNatAbs i, fun a ha => ?_⟩⟩
+    ⟨im addBound_2.mem.1, (map_ne_zero _).2 addBound_2.mem.2.1, fun i => im (addBound_2.mem.2.2 i)⟩, fun O o m e τ t => ?_, D', f', fun i => ⟨argumentInProof_481 i, fun a ha => ?_⟩⟩
   · rcases t with t | ⟨i, rfl⟩
     · exact (un O o fun τ t => u1 O o m e τ (.inl t)).2 τ t
     · exact u1 O o m e _ (.inr ⟨i, rfl⟩)
@@ -69,7 +69,7 @@ theorem evalEqFderiv (vEqZero : UniformBounds.MatrixIsHomogeneousCondition) (uni
   have o : Over k O := let ⟨u, i, d, _⟩ := pa.2; (uniformBounds k K fg (Fin n) O u i d).1.2
   rcases ((O.valuation_le_one_iff _).2 (pa.1 _ (im addBound_2.mem.1))).lt_or_eq with e | e
   · refine (O.valuation_le_one_iff _).1 (((subgroupInProof_5 k K fg (Fin n) _ O (algebraMap F K (h i) • D' i) pa).2 _ ((map_ne_zero _).2 addBound_2.mem.2.1) e
-      (Finset.forall_mem_image.2 fun b c => ?_) (logLeNatAbs i O o pa.1) a).trans ((O.valuation_le_one_iff _).2 (ha O o pa.1)))
+      (Finset.forall_mem_image.2 fun b c => ?_) (argumentInProof_481 i O o pa.1) a).trans ((O.valuation_le_one_iff _).2 (ha O o pa.1)))
     rw [Derivation.smul_apply, smul_eq_mul, cm, ← map_mul]
     exact up ((hD i).2 b fun _ _ m => m b c) O o pa.1
   · obtain ⟨-, D₁, f₁, mvPolynomialIff⟩ := ((symGt k F f.fg (Fin n) h D f T₀ A β addBound_2).2 _ (mvPolynomialIdentity_6 pa)).1 ((DivMonomialAddModMonomialSingleMemTheory.matrixInProof_16.aevalIdentity_5 O _).eq_one_iff_eq_one.2 e)

@@ -51,7 +51,7 @@ theorem mulNotMemNonunits {P κ : Type} {X : Set P} {Θ : P → κ → ℂ} {σ 
   fun _ ⟨t, x, u, q⟩ => ⟨t, x, s u, q⟩
 
 theorem rangeIdentityPderivIdentity (fx : SiegelOptimalBounds.subgroupRingAut) (psImpl : ClosedFormsCondition) : ModelSubmoduleCondition_7 := by
-  intro n D μ₀ p Γ P κ _ X Θ 𝒯 subMembershipSubalgebra σ b c c' a minpolyIdentity s0 mp bbImpl cardFactorial _ le totalDegreeIffEval up mvPolynomialLeFinrank
+  intro n D μ₀ p Γ P κ _ X Θ 𝒯 subMembershipSubalgebra σ b c c' a minpolyIdentity s0 mp bbImpl cardFactorial _ le argumentInProof_518 up argumentInProof_491
   have no := (fx.coeffX_2 _ _ _ _ _ minpolyIdentity).1
   have hl := fun W h => (((psImpl _ D.numberFieldEqOne μ₀ p Γ a).1 W).1 h).2
   have key : ∀ W ⊆ MixedShimura.hermitianDomain D.numberFieldEqOne μ₀, OptimalSubvarieties.hull (Eqv D.numberFieldEqOne Γ) W ⊆ W → isPullbackSpec (MixedShimura.hermitianDomain D.numberFieldEqOne μ₀) σ (inrBound X Θ σ W) = W := fun W s h =>
@@ -73,15 +73,15 @@ theorem rangeIdentityPderivIdentity (fx : SiegelOptimalBounds.subgroupRingAut) (
         obtain ⟨F, f, f1, f2⟩ := valueNeZero_41 y v fun h => n ⟨u, x, h, w⟩
         obtain ⟨δ, f'⟩ := gBound f
         have k : CutOutInWeight D.numberFieldEqOne μ₀ Γ δ _ := ⟨{F}, singleton_subset_iff.2 f', rfl⟩
-        have c := closedUniv (totalDegreeIffEval _ _ k)
+        have c := closedUniv (argumentInProof_518 _ _ k)
         have o : Y ⊆ {p ∈ MixedShimura.hermitianDomain D.numberFieldEqOne μ₀ | ∀ f ∈ ({F} : Set _), f p = 0} := fun z i => ⟨computableGtSub y i, by rintro _ rfl; exact f1 z i⟩
         exact (valueNeZero_41 c u fun h => f2 (((grpOverEqSpan _ (countableSubfield_2 k)).le ⟨v, (ackMembershipMembership c (mp.mem v) u w).1 h⟩).2 F rfl)).imp fun G g =>
           ⟨g.1, fun t h => g.2.1 t (mulNotMemNonunits o h), g.2.2⟩
-      · exact (valueNeZero_41 (closedUniv (totalDegreeIffEval _ _ mvPolynomialBound_4)) u s).imp fun G g => ⟨g.1, fun t h => g.2.1 t (mulNotMemNonunits (computableGtSub y) h), g.2.2⟩
+      · exact (valueNeZero_41 (closedUniv (argumentInProof_518 _ _ mvPolynomialBound_4)) u s).imp fun G g => ⟨g.1, fun t h => g.2.1 t (mulNotMemNonunits (computableGtSub y) h), g.2.2⟩
   have mulIdentity_9 : ∀ Z, SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity Θ) Z → ∃ δ, CutOutInWeight D.numberFieldEqOne μ₀ Γ δ (isPullbackSpec (MixedShimura.hermitianDomain D.numberFieldEqOne μ₀) σ Z) := fun Z z =>
     (existsUniv no z).elim fun _ k => ⟨_, up _ _ k⟩
   refine fun V v => ⟨grpOverEqSpan V v ▸ mulIdentity_9 _ (sc V v), fun δ k => ?_⟩
-  obtain ⟨f1, f2, f3Impl⟩ := mvPolynomialLeFinrank _ _ (totalDegreeIffEval _ _ k)
+  obtain ⟨f1, f2, f3Impl⟩ := argumentInProof_491 _ _ (argumentInProof_518 _ _ k)
   have i := topEqAlg (X := MixedShimura.hermitianDomain D.numberFieldEqOne μ₀) (τ := σ) (submoduleResidueField := SiegelModularVarieties.F.ClosedImpl (MixedShimura.hermitianDomain D.numberFieldEqOne μ₀) (MixedShimura.forms D.numberFieldEqOne μ₀ Γ))
     (submoduleAddSubmonoid := MixedShimura.Special D.numberFieldEqOne μ₀ Γ) (subgroupInProof_128 := SiegelModularVarieties.F.ClosedImpl X (isHomogeneousIdentity Θ)) (csInfEq := subMembershipSubalgebra) (S := inrBound X Θ σ (MixedShimura.hermitianDomain D.numberFieldEqOne μ₀))
     (fun Z z => (mulIdentity_9 Z z).elim fun _ => countableSubfield_2) (fun Y y => ⟨_, sc Y y, mulNotMemNonunits (computableGtSub y), grpOverEqSpan Y y⟩)

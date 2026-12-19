@@ -34,21 +34,21 @@ private theorem gIdentity_14 {L : Type} [CompleteRankLattice L] {y : L2Filtratio
   refine L2Filtration.measureExtOfIciEq y fun a => le_antisymm ?_ ?_
   · rw [← L2Filtration.rankMeasure_Ici_eq_val_step]
     refine ge_of_tendsto' (tendstoGtMax y.rankMeasure a) fun k => ?_
-    obtain ⟨x, hx, isOpenMemTarget⟩ := h _ (pos k)
+    obtain ⟨x, hx, argumentInProof_479⟩ := h _ (pos k)
     rw [← hx, L2Filtration.rankMeasure_Ici_eq_val_step, L2Filtration.rankMeasure_Ici_eq_val_step]
-    exact L2Filtration.strictMonotoneLe (isOpenMemTarget.1 a)
+    exact L2Filtration.strictMonotoneLe (argumentInProof_479.1 a)
   · refine ge_of_tendsto' (tendstoGtMax G a) fun k => ?_
-    obtain ⟨x, hx, isOpenMemTarget⟩ := h _ (pos k)
+    obtain ⟨x, hx, argumentInProof_479⟩ := h _ (pos k)
     rw [← hx, L2Filtration.rankMeasure_Ici_eq_val_step]
-    exact L2Filtration.strictMonotoneLe (isOpenMemTarget.2 a)
+    exact L2Filtration.strictMonotoneLe (argumentInProof_479.2 a)
 
 private theorem sIdentity_43 {L : Type} [CompleteRankLattice L] {y : L2Filtration L} {s : ℝ}
     (h : ∀ δ > 0, ∃ x : L2Filtration L, radius x = s ∧ ShiftClose x y δ) : radius y = s := by
   refine eq_of_forall_dist_le fun ε hε => ?_
   have root : (0 : ℝ) < √(totalRank L) + 1 := by positivity
-  obtain ⟨x, hx, isOpenMemTarget⟩ := h (ε / (√(totalRank L) + 1)) (div_pos hε root)
+  obtain ⟨x, hx, argumentInProof_479⟩ := h (ε / (√(totalRank L) + 1)) (div_pos hε root)
   have close : dist x y ≤ ε / (√(totalRank L) + 1) * √(totalRank L) :=
-    L2Filtration.distLeMul_4 (div_pos hε root).le (fun a => isOpenMemTarget.1 a) fun a => isOpenMemTarget.2 a
+    L2Filtration.distLeMul_4 (div_pos hε root).le (fun a => argumentInProof_479.1 a) fun a => argumentInProof_479.2 a
   have small : ε / (√(totalRank L) + 1) * √(totalRank L) ≤ ε := by
     rw [div_mul_eq_mul_div, div_le_iff₀ root]
     nlinarith [Real.sqrt_nonneg (totalRank L)]
@@ -73,13 +73,13 @@ theorem hruleMatrix : SystemLeadCondition_2 := by
   obtain ⟨E, hE, valuationAlgebraMap_5⟩ := htrImpl (I := Unit) (τ := fun _ => σ) Z w (fun _ => 1) (fun _ => a) hZImpl hw
     fun _ => matrixInProof_136
   have base := hrule.base E a hE
-  have isOpenMemTarget : ∀ δ > 0, ∃ x : W.M.F, (x.rankMeasure = (ζ E a).rankMeasure ∧ radius x = radius (ζ E a)) ∧ ShiftClose x (ξ Z w a) δ := by
+  have argumentInProof_479 : ∀ δ > 0, ∃ x : W.M.F, (x.rankMeasure = (ζ E a).rankMeasure ∧ radius x = radius (ζ E a)) ∧ ShiftClose x (ξ Z w a) δ := by
     intro δ hδ
     obtain ⟨Φ, Ψ, hΦ, hΨ, -, h⟩ := valuationAlgebraMap_5 δ hδ
     refine ⟨isHomogeneousInProof hΦ (ζ E a), ⟨FiniteMassSubmoduleSystem.coneIdentity_3 _ _ _, PrimePowerModules.distEqEq _ _ _⟩, ?_⟩
     simpa only [base, Matrix.one_mul] using h ()
   have hn := hex.normal E a hE
   unfold PrimePowerModules.SubMatrixLowRelEqCases at hn ⊢
-  rw [gIdentity_14 fun δ hδ => (isOpenMemTarget δ hδ).imp fun _ h => ⟨h.1.1, h.2⟩,
-    sIdentity_43 fun δ hδ => (isOpenMemTarget δ hδ).imp fun _ h => ⟨h.1.2, h.2⟩]
+  rw [gIdentity_14 fun δ hδ => (argumentInProof_479 δ hδ).imp fun _ h => ⟨h.1.1, h.2⟩,
+    sIdentity_43 fun δ hδ => (argumentInProof_479 δ hδ).imp fun _ h => ⟨h.1.2, h.2⟩]
   exact hn

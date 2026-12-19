@@ -178,10 +178,10 @@ theorem stepBoundInProof_8 (D : Data M k) (hk : 2 ≤ k) {g : Matrix (Fin 2) (Fi
   have fib : E.saturatedFiltration.fiber (0, 1) = D.saturatedFiltration.fiber (firstRowKernelVector g) := by
     rw [addIdentity_63 D E γ hγ (fun _ => rfl) rfl]
     simp [γ, firstRowKernelVector]
-  have supportMemIdeal : (E.saturatedFiltration.step β).truncComap (g * γ) q = (D.saturatedFiltration.step β).truncComap g q := by
+  have argumentInProof_512 : (E.saturatedFiltration.step β).truncComap (g * γ) q = (D.saturatedFiltration.step β).truncComap g q := by
     rw [stepIdentity_52 D E (Matrix.GeneralLinearGroup.mkOfDetNeZero γ hγ) (fun _ => rfl) rfl]
     exact SaturatedFamily.algebraMapIdentity_41 _ _ g q
-  rw [← fib, ← supportMemIdeal]
+  rw [← fib, ← argumentInProof_512]
   refine stepBoundInProof_48 E hk (v₀ := v₀) ?_ ⟨by simp, fun v => ?_⟩
     (by rw [Matrix.det_mul]; exact mul_ne_zero hg hγ) ?_ β q
   · simp [E, row, γ, mul_comm]

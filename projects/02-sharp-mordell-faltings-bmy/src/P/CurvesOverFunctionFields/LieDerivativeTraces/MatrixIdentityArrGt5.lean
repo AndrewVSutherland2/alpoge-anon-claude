@@ -17,7 +17,7 @@ theorem matrixIdentityArrGt_2 : GroundRedConditionCondition := by
     rwa [hM.polynomialIdentityIdentity i _ _ (s1 y) (s1 y'), a.leibniz, smul_eq_mul, smul_eq_mul, hM.polynomialIdentityIdentity_2 i _ _
       (hM.toValuationAlgebraMapInjRedData.mulLeOne (s1 y) (s3Impl y')) (hM.toValuationAlgebraMapInjRedData.mulLeOne (s1 y') (s3Impl y)), hM.polynomialIdentityIdentity i _ _ (s1 y) (s3Impl y'),
       hM.polynomialIdentityIdentity i _ _ (s1 y') (s3Impl y), s2, s2] at this
-  have coeffEqSupport : ∀ l : L, M.red i (a (s (algebraMap L _ l))) = 0 := fun l => by
+  have argumentInProof_455 : ∀ l : L, M.red i (a (s (algebraMap L _ l))) = 0 := fun l => by
     have h : M.v i (a (algebraMap Ω F (algebraMap L Ω l))) < 1 := by rw [ha, hM.ext]; exact hf l
     rw [← hM.polynomialIdentityEqAlgebraMap, key _ (by rw [hM.ext]; exact b.algebraMapLeOne_2 l), (hM.polynomialIdentityEqZero i _ h.le).2 h]
   let δ : Derivation L (S.K i) (S.K i) := Derivation.mk'
@@ -25,7 +25,7 @@ theorem matrixIdentityArrGt_2 : GroundRedConditionCondition := by
       map_add' := fun y y' => by
         have := key _ ((M.v i).map_add_le (s1 y) (s1 y'))
         rwa [hM.polynomialIdentityIdentity_2 i _ _ (s1 y) (s1 y'), map_add, hM.polynomialIdentityIdentity_2 i _ _ (s3Impl y) (s3Impl y'), s2, s2] at this
-      map_smul' := fun l y => by simp [Algebra.smul_def, mul, coeffEqSupport] } mul
+      map_smul' := fun l y => by simp [Algebra.smul_def, mul, argumentInProof_455] } mul
   have one : ∀ h, M.v i h ≤ 1 → M.red i (a h) = redInProof_2 M a i * (S.X i).D (M.red i h) := fun h hh => by
     have := congrArg (fun D : Derivation L (S.K i) (S.K i) => D (M.red i h))
       (cl.derivationCondition L _ (S.X i).D δ _ (S.X i).hD)

@@ -68,7 +68,7 @@ theorem val (al : CharZeroFamCondition) (h : B.FamImpl (T n m) y v) {s : ι → 
 
 theorem _root_.SmallPointsDescentNumberField.P.gen (al : CharZeroFamCondition) (coeffIffRange : IsOfFinAddOrderLinearIndependent) (ke : FinrankSubringCondition) : SubfieldSubringCondition := by
   classical
-  rintro M κ δ k j G U D R hk mulEqAdd m hm ⟨A, w, le, finsuppLeN, co, sl, existsNumberFieldFinrank⟩
+  rintro M κ δ k j G U D R hk mulEqAdd m hm ⟨A, w, le, finsuppLeN, co, sl, argumentInProof_468⟩
   obtain ⟨L, _, _, _, _, x, ⟨x1, x2Impl⟩, x0, tb, xa, sp⟩ := R.pts m
   have matrixMvPolynomial := (xBound_2 50 j).trans hm
   have m0 : 65536 ≤ m := (isLarge_T 50 j).trans hm
@@ -137,7 +137,7 @@ theorem _root_.SmallPointsDescentNumberField.P.gen (al : CharZeroFamCondition) (
   have pt : ∀ a J, RangeIsAlgClosedCondition ℚ v (T 2 m) (t a J) := fun a J => (cardNeZero_4 fun i => pPImpl a _ i).up (by simpa using transcendentalAlgebraMap (j := 1) (a := m) tendstoAtTop le_rfl)
   have inlInProof : ∀ i l, x i l ∈ IntermediateField.adjoin R.Ω (range x.uncurry) := fun i l => IntermediateField.subset_adjoin _ _ ⟨(i, l), rfl⟩
   have hη : ∀ a, ∃ C₀ : Matrix _ _ R.Ω, C₀.det ≠ 0 ∧ ∃ η ∈ IntermediateField.adjoin R.Ω (range x.uncurry), η ≠ 0 ∧ ∀ J,
-      CoeffEvalCondition Dv (η * ∑ K, C₀ J K • t a K) (δ ^ m) (valueGroupInProof · (mulEqDiagonal R (w a) m v)) := fun a => (existsNumberFieldFinrank a m m).imp fun C₀ h => ⟨h.1, by
+      CoeffEvalCondition Dv (η * ∑ K, C₀ J K • t a K) (δ ^ m) (valueGroupInProof · (mulEqDiagonal R (w a) m v)) := fun a => (argumentInProof_468 a m m).imp fun C₀ h => ⟨h.1, by
     simp only [Algebra.smul_def]
     exact h.2 L n Dv _ x cr ⟨x1, x2Impl⟩ fun i => (S i).rec (motive := fun s => v (ixImpl R m s) ∈ IntermediateField.adjoin R.Ω (range x.uncurry))
       (fun _ => IntermediateField.algebraMap_mem _ _) fun p => inlInProof _ _⟩

@@ -69,11 +69,11 @@ theorem valuedLeMultiplicative (cardBound : ∀ n : ℕ, ∃ g > 0, ∀ᶠ i in 
     (U.subInProof_35 Unit).limFilterGt _ _ _ _ _ _ (fun _ => rfl) y
   have lamGt (y : OneCoordFiltration M) : L2Filtration.FilterDistCondition 𝒰 fun i => mapFiltration (S i).φ (S i).hAppIdentity_2 y :=
     .boxLimIdentity (.of_forall fun i => coneIdentity_3 _ _ y)
-  have topInProof s s' (ne : s ≠ s') :=
+  have argumentInProof_516 s s' (ne : s ≠ s') :=
     limIdentityConstIdentity (U.subInProof_35 Unit) (eventuallyGeMemNhdsGt S hr _) (eventuallyGeMemNhdsGt S hr _) fun i => (S i).setoidGt.topInProof s s' ne
   have : ∀ s, IsProbabilityMeasure (L s).rankMeasure := fun s =>
     isProbabilityMeasure_iff_real.2 ((L2Filtration.rankMeasure_univ _).trans hM)
-  refine ⟨N, _, hφ, fun s => U.ultralimitFiltration fun i => (S i).T s, ⟨topInProof, fun s => ?_⟩,
+  refine ⟨N, _, hφ, fun s => U.ultralimitFiltration fun i => (S i).T s, ⟨argumentInProof_516, fun s => ?_⟩,
     fun s a => ?_, fun s => ?_, fun y => ?_⟩
   · exact (ultraUltrafilterGt p _ _ U (fun i => (S i).mass.le) (fun v i => (S i).T v) fun v _ => eventuallyGeMemNhdsGt S hr v).trans
       (congrArg U.ultralimitFiltration (funext fun i => (S i).setoidGt.placeInProof s))

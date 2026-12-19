@@ -13,7 +13,7 @@ theorem matrixIdentityArrGt_9 : DerivationConditionRedCondition := by
   obtain ⟨D, hD, -⟩ := mk ∅
   obtain ⟨a, N, hI⟩ := ilImpl L Ω F t ht hg X b S M hM d D hd hD
   have le := fun i => hM.aevalEqPolynomial i a (fun c => by rw [hI.lift c, hM.ext]; exact hI.log c) (hI.size i)
-  have isOpenMemTarget : ∀ q ∈ X.R 2 0, sSupInProof X 2 b.1 q ≤ 1 → CondSuccCondition b.1 (flipCondition X a₀ q) (∑ x ∈ D, (M.sp x).2.aevalEqZero_4
+  have argumentInProof_479 : ∀ q ∈ X.R 2 0, sSupInProof X 2 b.1 q ≤ 1 → CondSuccCondition b.1 (flipCondition X a₀ q) (∑ x ∈ D, (M.sp x).2.aevalEqZero_4
       (redPar M (M.sp x)) (-1) (M.ratFuncEqTop X 2 q _ / (S.X _).D (redPar M (M.sp x)) ^ (2 : ℤ) * M.red _ (a (cenImpl M x)))) := by
     intro q hq h1
     rw [hθ d a₀ ha₀ ⟨q, hq⟩, ← hθ d a hI.lift, powBoundInProof_222 Ω F X d a D _ N hI.lift hI.rangeMemNonunits q hq]
@@ -39,7 +39,7 @@ theorem matrixIdentityArrGt_9 : DerivationConditionRedCondition := by
       rw [show flipCondition X a₀ 0 = _ from hθ d a₀ ha₀ 0]
       simp
     have cp : 0 < b.1 c := pos_iff_ne_zero.2 (by simpa using c0)
-    have := (isOpenMemTarget _ (Submodule.smul_mem _ c⁻¹ hq) ((univBound hM arrGt ht hg (by omega) (Submodule.smul_mem _ _ hq) 1).2
+    have := (argumentInProof_479 _ (Submodule.smul_mem _ c⁻¹ hq) ((univBound hM arrGt ht hg (by omega) (Submodule.smul_mem _ _ hq) 1).2
       fun i => by
         rw [mulIdentity_170 hM, map_inv₀, inv_mul_le_iff₀ cp, mul_one]
         exact (univBound hM arrGt ht hg (by omega) hq _).1 e.le i)).le
@@ -50,7 +50,7 @@ theorem matrixIdentityArrGt_9 : DerivationConditionRedCondition := by
     have sec := (((matrixIdentity_5.skel L S).2.2.2.2.2.1 2 0 _ (by simp)).1 (pushEqZero M ▸
       ((arrGt L Ω F t ht hg X b S M hM).2.2.2.2 2 0 (by simp)).1 q hq ((univBound hM arrGt ht hg (by omega) hq 1).1 h1))).1
     choose T T1 T2Impl using fun i => cl.ratFunc_25 L _ (S.X i) (M.ratFuncEqTop X 2 q i * redInProof_2 M a i)
-    have := isOpenMemTarget q hq h1
+    have := argumentInProof_479 q hq h1
     rw [Finset.sum_congr rfl (g := fun x => (S.X _).finrankBound (M.sp x).2 (M.ratFuncEqTop X 2 q _ * redInProof_2 M a _)),
       ← Finset.sum_image (f := fun β : S.endInProof => (S.X _).finrankBound β.2 (M.ratFuncEqTop X 2 q _ * redInProof_2 M a _)) hD.1,
       Finset.sum_subset (Finset.subset_union_left (s₂ := Finset.univ.sigma T)),

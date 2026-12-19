@@ -375,7 +375,7 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
       (L.U : ℝ) ^ i * (L.S.c₀ * (L.S.ratFuncSubmodule : ℝ) ^ 3) := fun {a i} a0 ha =>
     (mul_le_mul (mul_le_mul_of_nonneg_left sq c0) ha a0 (by positivity)).trans_eq (by ring)
   have xNeZeroIsHomogeneousXNotMem : 0 ≤ L.S.c₀ * (L.S.ratFuncSubmodule : ℝ) ^ 3 := by positivity
-  have logLeNatAbs : ∀ {a : ℝ}, 1 ≤ a → 0 ≤ Real.log a ∧ Real.log a ≤ a := fun ha =>
+  have argumentInProof_481 : ∀ {a : ℝ}, 1 ≤ a → 0 ≤ Real.log a ∧ Real.log a ≤ a := fun ha =>
     ⟨Real.log_nonneg ha, Real.log_le_self (zero_le_one.trans ha)⟩
   have hMulEqOneLeMulOfOneLeOfOneLe_3 : (1 : ℝ) ≤ m * L.ρ := one_le_mul_of_one_le_of_one_le (by linarith) (by linarith)
   have hJImpl : L.J ≤ L.h := by
@@ -427,13 +427,13 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
     linarith [w h0 (show 3 < 4 by norm_num), w h0 (show 1 < 4 by norm_num)]
   · rw [← hm, logInProof_7]
     have t₁ := term (a := m * Real.log (2 * m)) (i := 14)
-        (mul_nonneg (by linarith) (logLeNatAbs (by linarith)).1) (by
+        (mul_nonneg (by linarith) (argumentInProof_481 (by linarith)).1) (by
       refine le_trans ?_ (le_mul_of_one_le_right (by positivity) R1Impl)
       rw [show 14 = 7 + 7 from rfl, pow_add]
-      exact mul_le_mul (by linarith) ((logLeNatAbs (by linarith)).2.trans (by linarith)) (logLeNatAbs (by linarith)).1
+      exact mul_le_mul (by linarith) ((argumentInProof_481 (by linarith)).2.trans (by linarith)) (argumentInProof_481 (by linarith)).1
           (by positivity))
-    have t₂ := term (a := Real.log (2 * m * L.ρ)) (i := 14) (logLeNatAbs (by linarith)).1
-        ((logLeNatAbs (by linarith)).2.trans (by
+    have t₂ := term (a := Real.log (2 * m * L.ρ)) (i := 14) (argumentInProof_481 (by linarith)).1
+        ((argumentInProof_481 (by linarith)).2.trans (by
       rw [mul_assoc]
       exact mul_le_mul (by linarith [finrankEqSubmodule (show 0 < 14 by norm_num)]) hMulIdentity_17 (by positivity)
           (by positivity)))
@@ -461,7 +461,7 @@ theorem addLtCard (h : L.FieldIdentitySubmatrixCondition) : NumberFieldLogHeight
       _ ≤ L.h / 2 := by linarith
   · rw [← hm, logInProof_6, algebraMapIdentity_6]
     have one' : (1 : ℝ) ≤ 2 * m * (m * L.ρ) := one_le_mul_of_one_le_of_one_le (by linarith) hMulEqOneLeMulOfOneLeOfOneLe_3
-    have t := term (i := 60) (logLeNatAbs one').1 ((logLeNatAbs one').2.trans (mul_le_mul
+    have t := term (i := 60) (argumentInProof_481 one').1 ((argumentInProof_481 one').2.trans (mul_le_mul
       (by linarith [pow_le_pow_right₀ U1Impl (show 7 ≤ 60 by norm_num)]) hMulIdentity_17 (by positivity)
           (by positivity)))
     have := mul_le_mul_of_nonneg_right (show 2 + 4 * (L.U : ℝ) ^ 6 + 1 ≤ (L.U : ℝ) ^ 14 by

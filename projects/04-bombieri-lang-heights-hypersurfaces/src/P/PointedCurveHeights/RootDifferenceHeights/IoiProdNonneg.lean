@@ -76,7 +76,7 @@ theorem ioiProdNonneg : MaxIoiCondition_2 := by
   set H := max ‖x‖ ‖y‖ with hPInProof_3
   set M : Fin d → ℝ := fun i => max 1 ‖α i‖ with hMdefImpl
   set l : Fin d → ℝ := fun i => ‖x - α i * y‖ with starInProof_9
-  have isOpenMemTarget : ∀ j, ‖α a - α j‖ ≤ 2 * (M a / H * l j) := by
+  have argumentInProof_479 : ∀ j, ‖α a - α j‖ ≤ 2 * (M a / H * l j) := by
     intro j
     have hp := ioiProdNonneg.evalEqZero x y (α a) (α j)
     have hm : l a * M j ≤ l j * M a := by
@@ -98,7 +98,7 @@ theorem ioiProdNonneg : MaxIoiCondition_2 := by
         simp only [ψ, ↓reduceIte, if_neg hj, mul_one]
         linarith [norm_nonneg (α i - α j)]
       · simp only [ψ, ↓reduceIte, if_neg hjb, if_neg hj]
-        exact isOpenMemTarget j
+        exact argumentInProof_479 j
     · by_cases hj : j = a
       · subst hj
         by_cases hib : i = b
@@ -108,7 +108,7 @@ theorem ioiProdNonneg : MaxIoiCondition_2 := by
           linarith [norm_nonneg (α j - α i)]
         · simp only [ψ, ↓reduceIte, if_neg hi, if_neg hib]
           rw [norm_sub_rev, mul_comm (l i)]
-          exact isOpenMemTarget i
+          exact argumentInProof_479 i
       · simp only [ψ, if_neg hi, if_neg hj]
         have h1 := norm_sub_le (α i) (α j)
         have h2 : ‖α i‖ ≤ M i := le_max_right _ _

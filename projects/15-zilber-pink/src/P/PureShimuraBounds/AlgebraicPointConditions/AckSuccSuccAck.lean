@@ -70,7 +70,7 @@ theorem dualNumberDirEq (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneck
   replace starIdentity_2 := castLeMatrix starIdentity_2 (le_seq_of_le (monoMvPolynomial g b) _ 2)
   have l : subringInProof M ((monoMvPolynomial g b).mvPolynomialInProof_3 2) := ⟨M0, M3Impl, ModelElimCondition.trans (o 2)⟩
   obtain ⟨S, N, notBallCountable⟩ := existsExplicitInequalitiesSubfield minpolyIdentity
-  obtain ⟨a, a1, r, θ, ζ, z, finsuppAntidiagIffDegree, mapDomainEqDegree⟩ := matrixIdentity_5 D _ M _ sd (notBallCountable D) l
+  obtain ⟨a, a1, r, θ, ζ, z, finsuppAntidiagIffDegree, argumentInProof_483⟩ := matrixIdentity_5 D _ M _ sd (notBallCountable D) l
   obtain ⟨c, k, x1, x2Impl, powBoundInProof_2⟩ := powBoundCastInjective D _ M _ sd (notBallCountable D) l
   obtain ⟨c', k', y1Impl, y2, hRLeY⟩ := powBoundCastInjective E _ M _ starIdentity_2 (notBallCountable E) l
   have mvPolynomialIff := mvPolynomialBound_9 g g2 s b
@@ -83,7 +83,7 @@ theorem dualNumberDirEq (n1 : SiegelModularVarieties.F.submoduleMatrix) (kroneck
   have valuationBoundContainsSpecialLe : A 9 ((monoMvPolynomial g b).mvPolynomialInProof_3 2) ≤ (monoMvPolynomial g b).mvPolynomialInProof_3 30 := specialisesElim g b 2 28 le_rfl
   have d0 := (countableToSubfield f).2
   have y : 3 ≤ ackermannBound s * d := le_trans (by decide) ((((monoMvPolynomial g b).factorialBoundIdentity 99).trans mvPolynomialIff).trans (Nat.le_mul_of_pos_right _ d0))
-  have addBound_2 := fun p (v : Over D.L D.y₀ θ K p) => (mapDomainEqDegree K t 1 _).1 (subMembership_30 lv fa ho finsuppAntidiagIffDegree v)
+  have addBound_2 := fun p (v : Over D.L D.y₀ θ K p) => (argumentInProof_483 K t 1 _).1 (subMembership_30 lv fa ho finsuppAntidiagIffDegree v)
   have mt : ∀ p ∈ D.X, IsLeastCondition D.L D.y₀ (D.subDep p) p := fun p u => ⟨⟨(L.subDep_2 u).2.1, u, (L.subDep_2 u).2.2⟩, fun _ w => sInf_le ⟨w.1, w.2.2⟩⟩
   refine ⟨?_, fun U φ i j w => ?_⟩
   · obtain ⟨γ, i, j⟩ := finiteDimensionalLeToSubfield n1 kroneckerMapEqTrace lv subringInProof_18 psImpl fr al ms l sd ((S.C D).base M M0 M3Impl).1 x1 f

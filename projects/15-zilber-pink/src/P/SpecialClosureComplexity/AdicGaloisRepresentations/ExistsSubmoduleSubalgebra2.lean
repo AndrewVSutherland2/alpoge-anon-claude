@@ -29,7 +29,7 @@ theorem existsSubmoduleSubalgebra_3 {submoduleInProof_30 : ℕ} (factorialBoundI
   constructor
   constructor
   swap
-  intro y hy y' hy' k η U U' t B β e e' ψ i q i' q' gp ex _ mapDomainEqDegree lo F _ r argumentInProof_439 tendstoGtAtTop
+  intro y hy y' hy' k η U U' t B β e e' ψ i q i' q' gp ex _ argumentInProof_483 lo F _ r argumentInProof_439 tendstoGtAtTop
   obtain ⟨r₁, k₁, r1, colIdentity, f1, fkImpl, u, pl⟩ := prodEqZero y hy k η U t B i q gp
   obtain ⟨k', R, R', l, j, subringInProof_24⟩ := h y hy y' hy' k η k₁ r₁ i q i' q' f1 u
   have hValuePos_3 := q.1
@@ -54,10 +54,10 @@ theorem existsSubmoduleSubalgebra_3 {submoduleInProof_30 : ℕ} (factorialBoundI
     exact ⟨p, v, d', E, σ, G, x, w, 𝔱, δ₀, e, fun a => valuationIdentity_7 ((a.mul_right _).mul_left _), mulIdentity_5,
       cl.2 p v σ E x w 𝔱 δ₀ e (fun a => valuationIdentity_7 ((a.mul_left _).mul_left _)) cn mulIdentity_5.toLexIdentity, n2Impl, le_trans (by linarith)
         (hg ▸ addLePow_6 Z bp (cardFactorial_2.trans (powMulPowLePowLeft (addLePow_6 Z X ((le_add_of_nonneg_right (by positivity)).trans bp)) a)))⟩
-  obtain ⟨N, ⟨τ, m, cl⟩, bN⟩ := de (fun N => ∃ τ ∈ K R N₀ ⊓ K R' N₀, subgroupInProof_6.N.MvPolynomialSubringCondition R U t e F N τ) Y hMap_6 (st k' y R U t B j gp e F _ mapDomainEqDegree.fac.1
+  obtain ⟨N, ⟨τ, m, cl⟩, bN⟩ := de (fun N => ∃ τ ∈ K R N₀ ⊓ K R' N₀, subgroupInProof_6.N.MvPolynomialSubringCondition R U t e F N τ) Y hMap_6 (st k' y R U t B j gp e F _ argumentInProof_483.fac.1
     inferInstance (Subgroup.index_inf_ne_zero (indexDistinct R inlInr_2).1 (indexDistinct R' inlInr_2).1)) fun N ⟨τ, m, cl⟩ => by
     obtain ⟨p, v, d, E, σ, G, x, w, 𝔱, δ₀, ev, -, mulIdentity_5, primeInProof, -, bp⟩ := specialisesElim N τ m cl
-    obtain ⟨N', hContinuousEqContinuousOfFinite, bN⟩ := supportEqUpdate k' y R U t B j gp e F p v σ E x w 𝔱 δ₀ mapDomainEqDegree.fac.1 argumentInProof_439 ev mulIdentity_5 primeInProof
+    obtain ⟨N', hContinuousEqContinuousOfFinite, bN⟩ := supportEqUpdate k' y R U t B j gp e F p v σ E x w 𝔱 δ₀ argumentInProof_483.fac.1 argumentInProof_439 ev mulIdentity_5 primeInProof
     have n : (1 : ℝ) ≤ N := by exact_mod_cast cl.1
     have expLeNorm := Real.log_natCast_nonneg N
     have logLeMul := Nat.cast_add (R := ℝ) p E ▸ Real.log_natCast_nonneg (p + E)
@@ -74,7 +74,7 @@ theorem existsSubmoduleSubalgebra_3 {submoduleInProof_30 : ℕ} (factorialBoundI
   have := existsNumberFieldFinrank k
   obtain ⟨m, m0, -, hm⟩ := Subgroup.exists_pow_mem_of_index_ne_zero ((fullCondition_65 k).1.trans_ne finrank_pos.ne') σ.1
   replace bp := bp.trans (powMulPowLePowLeft (addLePow_6 hMap_6 (valuationEqOne_3 le_rfl) bN) g)
-  refine ⟨p, v, (E + d) ^ o, minpoly ℚ δ₀, valuationIdentity_7, ?_, addBoundMinpolyIdentity k' y R U t B j gp y' R' U' β e e' ψ F p v σ E d m x w 𝔱 δ₀ ex mapDomainEqDegree ev mulIdentity_5 primeInProof n2Impl m0
+  refine ⟨p, v, (E + d) ^ o, minpoly ℚ δ₀, valuationIdentity_7, ?_, addBoundMinpolyIdentity k' y R U t B j gp y' R' U' β e e' ψ F p v σ E d m x w 𝔱 δ₀ ex argumentInProof_483 ev mulIdentity_5 primeInProof n2Impl m0
     fun l _ z => ?_⟩
   · push_cast
     exact addLePow_6 hMap_6 ((le_add_of_nonneg_right (by positivity)).trans bp) (powMulPowLePowLeft ((le_add_of_nonneg_left p.cast_nonneg).trans bp) o)

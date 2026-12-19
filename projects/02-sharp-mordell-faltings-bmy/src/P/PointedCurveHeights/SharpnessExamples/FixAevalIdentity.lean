@@ -36,11 +36,11 @@ theorem mulLePow_128 {b b' c L h H d r : ℝ} (hb' : 0 ≤ b') (hb1 : b' < 1)
     _ = r * ((1 - b') * ((2 * r - 2) * h)) := by ring
     _ ≤ r * (r ^ 2 + |c|) := mul_le_mul_of_nonneg_left h5 (by linarith)
 
-theorem notFixMax_2 (fix : NumberFieldFinrankCondition_249) (evalEqFderiv : ElimCondition_2) (fixInProof_4 : IsSquareDenCondition)
+theorem notFixMax_2 (fix : NumberFieldFinrankCondition_249) (argumentInProof_463 : ElimCondition_2) (fixInProof_4 : IsSquareDenCondition)
     (aevalIdentity_12 : NumberFieldFinrankCondition_69) (argumentInProof_177 : ComputableMvPolynomialCondition) (isHomogeneousEqPow_4 : NumberFieldIsSquareCondition) {a b B : ℝ} (hb : b < 1) :
     ¬ NumberFieldFinrankCondition_49 2 2 a b B := by
   intro hF
-  obtain ⟨c, hc⟩ := fix 1 2 (X ^ 6 - 2) 6 a b B (by norm_num) evalEqFderiv.1 hF
+  obtain ⟨c, hc⟩ := fix 1 2 (X ^ 6 - 2) 6 a b B (by norm_num) argumentInProof_463.1 hF
   have hMaxEqLeMaxRight : 0 ≤ max b 0 := le_max_right _ _
   have hMaxEqMaxLt_4 : max b 0 < 1 := max_lt hb one_pos
   have hbbImpl : b ≤ max b 0 := le_max_left _ _
@@ -85,13 +85,13 @@ theorem notFixMax_2 (fix : NumberFieldFinrankCondition_249) (evalEqFderiv : Elim
       mul_le_mul_of_nonneg_left hD hMaxEqLeMaxRight
     nlinarith
 
-theorem notFixMax (fix : NumberFieldFinrankCondition_249) (evalEqFderiv : ElimCondition_2) (fixInProof_4 : IsSquareDenCondition)
+theorem notFixMax (fix : NumberFieldFinrankCondition_249) (argumentInProof_463 : ElimCondition_2) (fixInProof_4 : IsSquareDenCondition)
     (aevalIdentity_12 : NumberFieldFinrankCondition_69) (argumentInProof_177 : ComputableMvPolynomialCondition) {a b B : ℝ} (hb : b < 1) (r : ℕ) (hr : 2 ≤ r) :
     ¬ NumberFieldFinrankCondition_49 (2 * r - 1) r a b B := by
   intro hF
   have he : 2 * r - 1 = (2 * r - 2) + 1 := by omega
   rw [he] at hF
-  have hG := evalEqFderiv.2 r (by omega)
+  have hG := argumentInProof_463.2 r (by omega)
   rw [he] at hG
   obtain ⟨c, hc⟩ := fix (2 * r - 2) r (expSymEqLogBound.comp (X ^ r)) (930 * r) a b B (by omega) hG hF
   have hMaxEqLeMaxRight : 0 ≤ max b 0 := le_max_right _ _
@@ -117,8 +117,8 @@ theorem notFixMax (fix : NumberFieldFinrankCondition_249) (evalEqFderiv : ElimCo
   linarith
 
 theorem fixAevalIdentity : ElimConditionCondition_2 := by
-  intro fix evalEqFderiv fixInProof_4 aevalIdentity_12 argumentInProof_177 isHomogeneousEqPow_4 b hb a B
-  exact ⟨notFixMax_2 fix evalEqFderiv fixInProof_4 aevalIdentity_12 argumentInProof_177 isHomogeneousEqPow_4 hb,
-    fun r hr => notFixMax fix evalEqFderiv fixInProof_4 aevalIdentity_12 argumentInProof_177 hb r hr⟩
+  intro fix argumentInProof_463 fixInProof_4 aevalIdentity_12 argumentInProof_177 isHomogeneousEqPow_4 b hb a B
+  exact ⟨notFixMax_2 fix argumentInProof_463 fixInProof_4 aevalIdentity_12 argumentInProof_177 isHomogeneousEqPow_4 hb,
+    fun r hr => notFixMax fix argumentInProof_463 fixInProof_4 aevalIdentity_12 argumentInProof_177 hb r hr⟩
 
 end Arithmetic.MilnorWood.SharpnessExamples

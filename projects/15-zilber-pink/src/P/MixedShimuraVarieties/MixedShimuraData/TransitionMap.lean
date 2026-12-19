@@ -168,7 +168,7 @@ theorem degCenImp : SubgroupConditionCondition_3 := fun H n L J₀ Γ h ar => by
     ar.2.imp fun T t => ⟨t.1, fun γ g => t.2 γ ((iffDegCenCast h).1 g)⟩⟩
   have mp : Set.MapsTo primrecGtUnpair_2 (PureShimura.hermitianDomain L J₀) (MixedShimura.hermitianDomain (degCen L) (primrecGtUnpair_2 J₀)) := fun J j => (arithmeticMem h).2 j
   have ac : ∀ γ ∈ Γ, ∀ J ∈ PureShimura.hermitianDomain L J₀, arithmeticAction γ J ∈ PureShimura.hermitianDomain L J₀ := fun γ g J j => (ar.1 γ g).2.le ⟨J, j, rfl⟩
-  have totalDegreeIffEval : ∀ U, domain (degCen L) (primrecGtUnpair_2 J₀) U = primrecGtUnpair_2 '' PureShimura.domain L J₀ U := fun U => Set.ext fun μ =>
+  have argumentInProof_518 : ∀ U, domain (degCen L) (primrecGtUnpair_2 J₀) U = primrecGtUnpair_2 '' PureShimura.domain L J₀ U := fun U => Set.ext fun μ =>
     ⟨fun m => by
       obtain ⟨J, j, rfl⟩ := (isClosedIdentity h).le m.1
       exact ⟨J, ⟨j, (idealIffSubmodule _).1 m.2⟩, rfl⟩, by
@@ -176,7 +176,7 @@ theorem degCenImp : SubgroupConditionCondition_3 := fun H n L J₀ Γ h ar => by
       exact ⟨mp j.1, (idealIffSubmodule _).2 j.2⟩⟩
   have hl : ∀ U, {J | ∃ γ ∈ Γ, ∃ J' ∈ PureShimura.domain L J₀ U, J = arithmeticAction γ J'} =
       PureShimura.hermitianDomain L J₀ ∩ primrecGtUnpair_2 ⁻¹' OptimalSubvarieties.hull (Eqv (degCen L) Γ) (domain (degCen L) (primrecGtUnpair_2 J₀) U) := fun U => Set.ext fun J => by
-    rw [totalDegreeIffEval]
+    rw [argumentInProof_518]
     constructor
     · rintro ⟨γ, g, J', j, rfl⟩
       exact ⟨ac γ g J' j.1, _, ⟨J', j, rfl⟩, eqvIffResidueIdentity.2 ⟨γ, g, rfl⟩⟩
@@ -197,8 +197,8 @@ theorem degCenImp : SubgroupConditionCondition_3 := fun H n L J₀ Γ h ar => by
       show _ ↔ f ((killingMatrix L ℂ)⁻¹ * (killingMatrix L ℂ * of E) :) = 0
       rw [nonsing_inv_mul_cancel_left _ _ (detNeZero (R := ℂ) h).isUnit]
       rfl⟩, fun J _ => by rw [Function.comp_apply, jIdentity_9]⟩)
-    (fun W => ⟨fun ⟨U, a, b, c⟩ => ⟨_, ⟨U, a, bot_le, totalDegreeIffEval U ▸ b.image _, rfl⟩, c.trans (hl U)⟩,
-      fun ⟨_, ⟨U, a, _, b, c⟩, e⟩ => ⟨U, a, (totalDegreeIffEval U ▸ b).of_image, by rw [e, c, hl]⟩⟩)
+    (fun W => ⟨fun ⟨U, a, b, c⟩ => ⟨_, ⟨U, a, bot_le, argumentInProof_518 U ▸ b.image _, rfl⟩, c.trans (hl U)⟩,
+      fun ⟨_, ⟨U, a, _, b, c⟩, e⟩ => ⟨U, a, (argumentInProof_518 U ▸ b).of_image, by rw [e, c, hl]⟩⟩)
     (fun p hp q => ⟨fun ⟨γ, g, e⟩ => ⟨e ▸ ac γ g p hp, eqvIffResidueIdentity.2 ⟨γ, g, e⟩⟩, fun e => eqvIffResidueIdentity.1 e.2⟩) z
   rw [show Module.finrank ℚ (degCen L).u = 0 from finrank_bot ℚ _, Nat.sub_zero, addEqSub h] at z
   unfold PureShimura.WellDefined PureShimura.AtypFinite PureShimura.Atypical PureShimura.Optimal PureShimura.defect PureShimura.dim PureShimura.chains PureShimura.Subvariety

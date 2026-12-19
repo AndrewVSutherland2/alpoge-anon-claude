@@ -59,9 +59,9 @@ theorem subIdentity_162 (s : PrimeFieldClosure p) : X.a (subgroupZMod_26 p m a b
 theorem subIdentity_77 (s : PrimeFieldClosure p) : X.a (subgroupZMod_26 p m a b) • wfDvdMonoidComap X a b s = wfDvdMonoidComap X a b (1 - s : PrimeFieldClosure p) := by
   have fix := X.subfieldEqPowBound (subgroupZMod_39 (p := p) (m := m) h)
   have up : X.a (subgroupZMod_26 p m a b) • (matrixInProof_152 X a b).up = (matrixInProof_152 X a b).up := congrArg OppositeFiltrationPair.up fix
-  have totalDegreeIffEval : X.a (subgroupZMod_26 p m a b) • (matrixInProof_152 X a b).down = (matrixInProof_152 X a b).down := congrArg OppositeFiltrationPair.down fix
+  have argumentInProof_518 : X.a (subgroupZMod_26 p m a b) • (matrixInProof_152 X a b).down = (matrixInProof_152 X a b).down := congrArg OppositeFiltrationPair.down fix
   have comapBound := subgroupInProof_17.comapBound (X.a (subgroupZMod_26 p m a b)) (matrixInProof_415 X h s)
-  rw [up, totalDegreeIffEval] at comapBound
+  rw [up, argumentInProof_518] at comapBound
   refine (matrixInProof_152 X a b).isOpposite.equivEqZero comapBound (matrixInProof_415 X h _) ?_
   rw [← matrixIdentity_215 X h, ← subIdentity_162 X h, matrixIdentity_215 X h, subgroupInProof_17.boxIdentity, up]
 

@@ -105,8 +105,8 @@ theorem fieldsArithmetic : CharZeroAdjoinCondition_2 := (hyperbolicGtAck locLoca
 theorem idealIdentity_51 : D.IdealIdentitySummandData :=
   have o := B.resolveProjectiveVarieties
   have b := B.domProjectiveVarieties
-  have existsCastSubmatrix := b.effectiveInProof o
-  ⟨o, b.effectiveInProof_6 o, b.summandInProof_3 o, existsCastSubmatrix, b.effectiveInProof_2 o, b.summandInProof_4 o existsCastSubmatrix (b.hMap_154 o existsCastSubmatrix (b.effectiveInProof_2 o)), b.idealIdentity_8 o,
+  have argumentInProof_466 := b.effectiveInProof o
+  ⟨o, b.effectiveInProof_6 o, b.summandInProof_3 o, argumentInProof_466, b.effectiveInProof_2 o, b.summandInProof_4 o argumentInProof_466 (b.hMap_154 o argumentInProof_466 (b.effectiveInProof_2 o)), b.idealIdentity_8 o,
     b.summandInProof o, b.summandInProof_2 o⟩
 
 end ProjectiveVarieties.K

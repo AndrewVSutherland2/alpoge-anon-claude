@@ -10,7 +10,7 @@ namespace ArithmeticProofFramework
 open RadialMetricAction
 
 theorem RadialMetricAction.existsEvalIffHy {X : Type*} [MetricSpace X] [RadialMetricAction X] [IsCompleteCAT0 X] {J : Type*} {x x' : J → X}
-    (topInProof : ∀ j, x j ⊞₂ x' j = 0) (par : ∀ i j, ConePairingsCancelAt (x i) (x' i) (x j) ∧ ConePairingsCancelAt (x i) (x' i) (x' j)) :
+    (argumentInProof_516 : ∀ j, x j ⊞₂ x' j = 0) (par : ∀ i j, ConePairingsCancelAt (x i) (x' i) (x j) ∧ ConePairingsCancelAt (x i) (x' i) (x' j)) :
     ∃ 𝒦 : Set X, IsPairingAdditiveCone 𝒦 ∧ (∀ j, x j ∈ 𝒦 ∧ x' j ∈ 𝒦) ∧ ∀ j, ∀ y ∈ 𝒦, ConePairingsCancelAt (x j) (x' j) y := by
   let P : X → Prop := fun z => ∀ j, ConePairingsCancelAt (x j) (x' j) z
   refine ⟨{y | ∃ y', y ⊞₂ y' = 0 ∧ P y ∧ P y' ∧ ∀ z, P z → ConePairingsCancelAt y y' z}, ⟨?_, ?_, ?_, ?_⟩, fun j => ⟨?_, ?_⟩, ?_⟩
@@ -19,12 +19,12 @@ theorem RadialMetricAction.existsEvalIffHy {X : Type*} [MetricSpace X] [RadialMe
     exact ⟨a • y', valueEqZero_12 h a, fun j => (hy j).smul a, fun j => (hy' j).smul a, fun z h => (hz z h).stepCondition a⟩
   · rintro y ⟨y', h, hy, hy', hz⟩ w ⟨w', k, hw, hw', mulLeCast⟩
     obtain ⟨h₁, h₂⟩ := matrixIdentityHnEq k h (mulLeCast y hy) (mulLeCast y' hy')
-    exact ⟨y' ⊞₂ w', h₁, fun j => ConePairingsCancelAt.box (topInProof j) (hy j) (hw j), fun j => ConePairingsCancelAt.box (topInProof j) (hy' j) (hw' j),
+    exact ⟨y' ⊞₂ w', h₁, fun j => ConePairingsCancelAt.box (argumentInProof_516 j) (hy j) (hw j), fun j => ConePairingsCancelAt.box (argumentInProof_516 j) (hy' j) (hw' j),
       fun z h => h₂ z (mulLeCast z h) (hz z h)⟩
   · rintro y ⟨-, -, hy, -⟩ w ⟨-, -, hw, -⟩ z ⟨z', h, -, -, hz⟩
     exact ConePairingsCancelAt.matrixIdentity_15 h (hz y hy) (hz w hw)
-  · exact ⟨x' j, topInProof j, fun i => (par i j).1, fun i => (par i j).2, fun z h => h j⟩
-  · exact ⟨x j, (boxMidIdentityEq _ _).trans (topInProof j), fun i => (par i j).2, fun i => (par i j).1, fun z h => (h j).symm⟩
+  · exact ⟨x' j, argumentInProof_516 j, fun i => (par i j).1, fun i => (par i j).2, fun z h => h j⟩
+  · exact ⟨x j, (boxMidIdentityEq _ _).trans (argumentInProof_516 j), fun i => (par i j).2, fun i => (par i j).1, fun z h => (h j).symm⟩
   · rintro j y ⟨-, -, hy, -⟩
     exact hy j
 

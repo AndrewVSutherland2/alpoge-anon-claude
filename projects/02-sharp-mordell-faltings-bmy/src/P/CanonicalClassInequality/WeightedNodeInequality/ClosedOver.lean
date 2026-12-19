@@ -64,7 +64,7 @@ open LatticeChernInequality in
 theorem closedOver : ArithmeticCondition_278 := by
   intro o L Ω K _ _ _ _ _ t x hb hK B hI
   have := hK.closed
-  have existsNumberFieldFinrank : ∀ (D : IsPrimeTrdegCondition K) (S : Finset K), (∀ V, Over L Ω V → logHeightLeFinrank_2 D V = S.sup V.valuation) → EffectiveFormCondition L Ω B D := by
+  have argumentInProof_468 : ∀ (D : IsPrimeTrdegCondition K) (S : Finset K), (∀ V, Over L Ω V → logHeightLeFinrank_2 D V = S.sup V.valuation) → EffectiveFormCondition L Ω B D := by
     intro D S h N hN
     have hS : ∃ s ∈ S, s ≠ 0 := by
       by_contra! h0
@@ -74,8 +74,8 @@ theorem closedOver : ArithmeticCondition_278 := by
     rw [hI.symm, (ReadCondition.natDegreeNeEval (D' := Finsupp.single ⟨S, hS⟩ 1) fun V hV =>
       (h V hV).trans (finsuppEqSup ⟨S, hS⟩ V).symm).right hI, hI.symm]
     exact hI.finInProof_2 _ N hN
-  refine ⟨fun D ⟨S, h⟩ => existsNumberFieldFinrank D S fun V _ => h V, fun r G G' D D' ε e M hS he hM =>
-    existsNumberFieldFinrank _ (G'.image (e.coord (Fin.last r).castSucc)) fun V hV => ?_⟩
+  refine ⟨fun D ⟨S, h⟩ => argumentInProof_468 D S fun V _ => h V, fun r G G' D D' ε e M hS he hM =>
+    argumentInProof_468 _ (G'.image (e.coord (Fin.last r).castSucc)) fun V hV => ?_⟩
   have last : ∀ w, e.repr w (Fin.last _) = w.2 := fun w =>
     LinearMap.congr_fun (e.ext (f₁ := e.coord (Fin.last _)) (f₂ := LinearMap.snd K _ _) fun i => by
       refine Fin.lastCases ?_ (fun i => ?_) i

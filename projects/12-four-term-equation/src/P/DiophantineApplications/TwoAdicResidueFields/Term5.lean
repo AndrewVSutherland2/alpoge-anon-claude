@@ -37,20 +37,20 @@ theorem maxBound_127 (S : DirectionalSystem 2 K F D) {g t : F} (k : ℕ) (hg : g
   · exact Or.inr ⟨l, by rw [primrecSuccIdentity_2 IntermediateFieldBaseSubmoduleSum, primrecSuccEqZero_62, mul_zero, S.ord_baseValuation_eq_zero]⟩
 
 section famGt_13
-variable [IsUltrametricDist K] [IsAlgClosed K] {base : Set F} {algebraMapIff : (F → F) → Set F}
+variable [IsUltrametricDist K] [IsAlgClosed K] {base : Set F} {argumentInProof_450 : (F → F) → Set F}
 variable {a : Fin 4 → F} {la : K}
 
 theorem rMembership_17 {R : Subalgebra K F} {x : F} (hx : x ∈ R) (c : K) : x / ι c ∈ R := by
   rw [div_eq_mul_inv, ← map_inv₀]; exact R.mul_mem hx (R.algebraMap_mem _)
 
-theorem famGt_13 (C : Complex 2 K F D base algebraMapIff) (core : Core C) (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation)
+theorem famGt_13 (C : Complex 2 K F D base argumentInProof_450) (core : Core C) (hN : ∀ x, IsNormCompatible K (C.S x).baseValuation)
     (hs : IndepCondition D a la) (h2 : ‖(2 : K)‖ = 1 / 2) {μ : ℝ} (hμ : twoPowNeg (1 / 4) ≤ μ) {κ π : K}
     (hκ : ‖2 * κ‖ * μ ^ 2 < ‖π‖) (hπ : π ≠ 0) {y0Impl y1Impl : F} (hy0 : y0Impl ∈ placeMax K (a 1) 3)
     (hy1 : y1Impl ∈ placeMax K (a 1) 3) (h1 : (1 : F) ∈ base) (hab : ∀ i, a i ∈ base)
     (hpb : ∀ i j, scaledWronskian D a la i j ∈ base) (hyb : y0Impl ∈ base ∧ y1Impl ∈ base)
-    (hT : ∀ δ, a 1 ∈ algebraMapIff δ ∧ (a 1)⁻¹ ∈ algebraMapIff δ ∧ ι (8 * κ / π) ∈ algebraMapIff δ ∧ (∀ i, a i ∈ algebraMapIff δ) ∧
-      (∀ i j, scaledWronskian D a la i j ∈ algebraMapIff δ) ∧ (ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 3 / ι la - y0Impl) / ι π ∈ algebraMapIff δ ∧
-      (-(ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 1) / (a 1 * ι la) - y1Impl) / ι π ∈ algebraMapIff δ) :
+    (hT : ∀ δ, a 1 ∈ argumentInProof_450 δ ∧ (a 1)⁻¹ ∈ argumentInProof_450 δ ∧ ι (8 * κ / π) ∈ argumentInProof_450 δ ∧ (∀ i, a i ∈ argumentInProof_450 δ) ∧
+      (∀ i j, scaledWronskian D a la i j ∈ argumentInProof_450 δ) ∧ (ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 3 / ι la - y0Impl) / ι π ∈ argumentInProof_450 δ ∧
+      (-(ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 1) / (a 1 * ι la) - y1Impl) / ι π ∈ argumentInProof_450 δ) :
     ∃ θ < 0, AlgEtaleCoordinatesCondition.FamImpl C (fun δ => (ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 3 / ι la - y0Impl) / ι π) (a 1) 3 θ ∧
       AlgEtaleCoordinatesCondition.FamImpl C (fun δ => (-(ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 1) / (a 1 * ι la) - y1Impl) / ι π) (a 1) 3 θ := by
   have n := hs.eighthPowerSolution.ne
@@ -76,10 +76,10 @@ theorem famGt_13 (C : Complex 2 K F D base algebraMapIff) (core : Core C) (hN : 
     exact maxBound_127 (C.S z) 2 p0 ht0Impl this
   have hValuationPlace : ∀ u : Valuation F Γ, PlaceImpl K u → u (ι κ) ≤ 1 := fun u hu => by
     have := placeMax.c (K := K) (t := a 1) κ u hu; rwa [pow_zero] at this
-  have hMulMembership_6 : ∀ δ, (fun δ => (ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 3 / ι la - y0Impl) / ι π) δ ∈ algebraMapIff δ ∧ a 1 ∈ algebraMapIff δ ∧
-      (a 1)⁻¹ ∈ algebraMapIff δ := fun δ => ⟨(hT δ).2.2.2.2.2.1, (hT δ).1, (hT δ).2.1⟩
-  have hMulMembership_5 : ∀ δ, (fun δ => (-(ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 1) / (a 1 * ι la) - y1Impl) / ι π) δ ∈ algebraMapIff δ ∧ a 1 ∈ algebraMapIff δ ∧
-      (a 1)⁻¹ ∈ algebraMapIff δ := fun δ => ⟨(hT δ).2.2.2.2.2.2, (hT δ).1, (hT δ).2.1⟩
+  have hMulMembership_6 : ∀ δ, (fun δ => (ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 3 / ι la - y0Impl) / ι π) δ ∈ argumentInProof_450 δ ∧ a 1 ∈ argumentInProof_450 δ ∧
+      (a 1)⁻¹ ∈ argumentInProof_450 δ := fun δ => ⟨(hT δ).2.2.2.2.2.1, (hT δ).1, (hT δ).2.1⟩
+  have hMulMembership_5 : ∀ δ, (fun δ => (-(ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 1) / (a 1 * ι la) - y1Impl) / ι π) δ ∈ argumentInProof_450 δ ∧ a 1 ∈ argumentInProof_450 δ ∧
+      (a 1)⁻¹ ∈ argumentInProof_450 δ := fun δ => ⟨(hT δ).2.2.2.2.2.2, (hT δ).1, (hT δ).2.1⟩
   have hSubalgebraBase_2 : ∀ R : Subalgebra K F, (∀ x ∈ base, x ∈ R ∧ x⁻¹ ∈ R) → ∀ δ : F → F, (∀ x ∈ R, D x ∈ R ∧ δ x ∈ R) →
       (fun δ => (ι κ * SubgroupMemPtsMulActionEquivMapOf.scaledDifferentialMinor D δ a 3 / ι la - y0Impl) / ι π) δ ∈ R := fun R hR δ hPowEqRpowPosOfPos => by
     have hm := divEqMulInvMulMemMem R δ hPowEqRpowPosOfPos (fun i => hR _ (hab i)) 3

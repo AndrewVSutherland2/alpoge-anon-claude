@@ -106,7 +106,7 @@ theorem polynomialIdentity_2 (h1 : colIdentityMemValuationSubring) (hS : MvPolyn
     linear_combination this
   obtain ⟨p, pm, pd, pc, valuationLtOne_3⟩ := monicIffEval w (s := 0) nd lc inlInr_2 (by simp)
   simp only [map_zero, Polynomial.coeff_zero, sub_zero] at pc
-  obtain ⟨t, logBound_4, ht, wittVector_6⟩ := (h0 σ L T M.basis F).2 ev p (S 0 / c 0) pm
+  obtain ⟨t, logBound_4, ht, argumentInProof_524⟩ := (h0 σ L T M.basis F).2 ev p (S 0 / c 0) pm
     (fun k => pc k ▸ mul_mem (aevalMemAdjoin _ mvPolynomialEqEval_3 _) (subringMembership_4 T _)) (by
       have a := hInlInrDetLaw F (fun i => val ev (w i)) (S 0 / c 0)
       simp only [valuationLePow_2] at a
@@ -129,7 +129,7 @@ theorem polynomialIdentity_2 (h1 : colIdentityMemValuationSubring) (hS : MvPolyn
     rw [e1]
     exact monoLeRfl (monoLeSucc_2 (Y := rtImpl (X + X) + (X + X) * (X + X) + 4 * X) (monoLeRfl (monoLeRfl_2 (natCastMono hA) (hw i)) (by omega))
       (monoLeRfl (monoLeRfl_2 (natCastMono (spanLeCard_2 hν (mvPolynomialBound_4 i))) hr) (by omega))) (by omega)
-  · rw [addNePadicValRat ev (mvPolynomialEqEval_3 i) (mul_mem (natCast_mem _ _) logBound_4), algebraMapInProof_2 ev (natCast_mem _ _) logBound_4, padicValNatIdentity, wittVector_6, valuationLePow_2]
+  · rw [addNePadicValRat ev (mvPolynomialEqEval_3 i) (mul_mem (natCast_mem _ _) logBound_4), algebraMapInProof_2 ev (natCast_mem _ _) logBound_4, padicValNatIdentity, argumentInProof_524, valuationLePow_2]
   · obtain ⟨G, hG, hDLeG⟩ := M.poly j
     have x2Impl : (X + 1 + 1) * X = X * X + 2 * X := by ring
     refine ⟨_, matrixInProof_46 (matrixAeval_6 hG fun i => matrixEqAeval_3 (mvPolynomialBound_4 0) (mvPolynomialBound_4 i.succ) i.succ 0) (by omega), ?_⟩

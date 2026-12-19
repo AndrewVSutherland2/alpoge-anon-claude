@@ -184,7 +184,7 @@ def ArithmeticAllDegreesFormCondition_71 : Prop := PrimeNeZeroCondition_72 → P
 theorem lamOdd_2 (lim : PrimeSubfieldCondition_2) (argumentInProof_166 : PrimeMatrixCondition_8) (frame : PrimeMatrixCondition_7)
     (congr : PrimeSubfieldCondition_6 fun X => SubmoduleSubfieldSubfieldCondition_2 X) (rangeBound_2 : PrimeSubfieldCondition_6 fun X => SubmoduleSubfieldSubfieldCondition_3 X) (orbit : ArithmeticAllDegreesFormCondition_15)
     (line : ArithmeticAllDegreesFormCondition_17) (supportEqAlgebraMap : LamSubfieldCondition) (rule : LamCondition_4) (transport : LamCondition_3) (bGt : LamCondition_2)
-    (modulus : LamCondition_9) (leaf : LamCondition_8) (cardIffValuationIdentity : LamGamCondition_4) (action : LamGamCondition_2) (aevalEqAlgebraMap : PrimeNeZeroCondition_28)
+    (modulus : LamCondition_9) (leaf : LamCondition_8) (cardIffValuationIdentity : LamGamCondition_4) (action : LamGamCondition_2) (argumentInProof_446 : PrimeNeZeroCondition_28)
     (fibre : PrimeNeZeroCondition_50) (inc : PrimeNeZeroCondition_63) : PrimeNeZeroCondition_72 := by
   intro p _ _ W c D S U lam m hU hI ok
   have odd : p ≠ 2 := by have := S.seven_le; omega
@@ -203,7 +203,7 @@ theorem lamOdd_2 (lim : PrimeSubfieldCondition_2) (argumentInProof_166 : PrimeMa
   have act' : SubmoduleZModCondition_8 _ (fun Z w a => c.evalEqZero_2 (ξ Z w a)) _ := (inc p W c _ _ ξ _).2 act
   have tr : SubmoduleZModCondition_4 fun Z w a => c.evalEqZero_2 (ξ Z w a) := transport argumentInProof_166 frame p _ _ _ _ _ m.succ_pos odd ex rule'
   have fr := bGt lim p _ _ _ _ _ m.succ_pos odd ex rule' tr
-  have isUnitComap : SubmoduleZModCondition_15 (fun Z w a => c.evalEqZero_2 (ξ Z w a)) _ := aevalEqAlgebraMap lim p _ _ _ _ _ m.succ_pos odd ex rule' tr fr act'
+  have isUnitComap : SubmoduleZModCondition_15 (fun Z w a => c.evalEqZero_2 (ξ Z w a)) _ := argumentInProof_446 lim p _ _ _ _ _ m.succ_pos odd ex rule' tr fr act'
   exact ⟨_, ex, fr, modulus lim p _ _ _ _ _ m.succ_pos odd ex rule' fr _ _ (smulGram c (S.lamInProof_3 ok.pf ok.le)), isUnitComap,
     fibre p _ _ _ _ _ m.succ_pos odd ex rule' fr isUnitComap, tr, act'⟩
 

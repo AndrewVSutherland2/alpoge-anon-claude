@@ -293,12 +293,12 @@ theorem valueEqZero_747 [DecidableEq d] {V : Type} [Ring V] [Algebra ℂ V] (ω 
   let x : s → (d → ℂ) → ℂ := fun k w => ∑ m : s, ν (ω m.1 w) * (G w)⁻¹ m k
   have hx : ∀ k, x k ∈ subringInProof_45 ⊤ a := fun k => sumMemSubring _ fun m => normStrictBound_3 (h1 ν m) ((subringMembership_52 hG).2 EvalEvalCondition m k)
   have dt := (subringMembership_52 hG).1.1.continuousAt.eventually_ne EvalEvalCondition
-  have bindEqAdd : ∀ᶠ w in 𝓝 a, ∀ m : s, ν (ω m.1 w) = ∑ k, x k w * G w k m := dt.mono fun w k m => by
+  have argumentInProof_452 : ∀ᶠ w in 𝓝 a, ∀ m : s, ν (ω m.1 w) = ∑ k, x k w * G w k m := dt.mono fun w k m => by
     have := Matrix.vecMul_vecMul (fun m : s => ν (ω m.1 w)) (G w)⁻¹ (G w)
     rw [Matrix.nonsing_inv_mul _ (Ne.isUnit k), Matrix.vecMul_one] at this
     exact (congrFun this m).symm
-  have coeffEqSupport : ∀ k, ∀ᶠ w in 𝓝 a, x k w = x k a := fun k => hD _ (hx k) (by
-    filter_upwards [matrixInProof_8, h2, dt, bindEqAdd.eventually_nhds, eventually_all.2 fun k => (hx k).1.eventually_analyticAt]
+  have argumentInProof_455 : ∀ k, ∀ᶠ w in 𝓝 a, x k w = x k a := fun k => hD _ (hx k) (by
+    filter_upwards [matrixInProof_8, h2, dt, argumentInProof_452.eventually_nhds, eventually_all.2 fun k => (hx k).1.eventually_analyticAt]
       with w k1Impl k2Impl k3 k4 k5 z hz
     have k6 : ∀ m : s, ∀ᶠ y in 𝓝 w, (ν - ∑ k, x k w • (LinearMap.proj k ∘ₗ g)) (ω m.1 y) =
         ∑ k, (x k y - x k w) * G y k m := fun m => k4.mono fun y hy => by
@@ -309,7 +309,7 @@ theorem valueEqZero_747 [DecidableEq d] {V : Type} [Ring V] [Algebra ℂ V] (ω 
     rw [k1Impl z hz _ (fun m => by simpa only [sub_self, zero_mul, Finset.sum_const_zero] using (k6 m).self_of_nhds)] at this
     simp only [sub_self, zero_mul, zero_add, fderiv_sub_const] at this
     exact (Finset.sum_congr rfl fun k _ => mul_comm _ _).trans this.symm)
-  filter_upwards [h, bindEqAdd, eventually_all.2 coeffEqSupport] with w k1Impl k2Impl k3 i
+  filter_upwards [h, argumentInProof_452, eventually_all.2 argumentInProof_455] with w k1Impl k2Impl k3 i
   have : ∀ m : s, ν (ω m.1 w) = 0 := fun m => by simp [k2Impl m, k3, show ∀ k, x k a = 0 from fun k => by simp [x, hν]]
   rw [k1Impl.2 i]
   simp [this]

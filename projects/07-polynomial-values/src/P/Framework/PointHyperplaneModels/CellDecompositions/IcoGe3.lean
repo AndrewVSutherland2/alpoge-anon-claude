@@ -84,16 +84,16 @@ theorem icoGe_3 (hM : M.mass = 1) (H : ComapBoundStepData α α' β β') (hβ : 
   have hn := valueNonneg z
   obtain ⟨realInProof_75, J, hJImpl, main⟩ := supportMonomialDistinct (p := p) hM H hβ ξ hξ s (show 0 < ε / (radius z + 1) by positivity)
   refine ⟨realInProof_75, fun ϱ hLamBound_3 j => ?_⟩
-  obtain ⟨e, c, κ, R, hκ, he, hc, isOpenMemTarget⟩ := main ϱ hLamBound_3 j
+  obtain ⟨e, c, κ, R, hκ, he, hc, argumentInProof_479⟩ := main ϱ hLamBound_3 j
   obtain ⟨e', heImpl, ez, hBp⟩ := he.clsIdentity_2 hκ d hd
   have hAevalIffEval : ∀ t, L2Filtration.PairingsCancelOnSteps e.z e.z' (ξ.ringHomBound t) := fun t => he.comapBound (hξ t)
   have toSubringInProof := fun i => ξ.submonoidEndHz j s (c i) e.topInProof hAevalIffEval (hc i).comapBound.1 (hc i).comapBound.2
   have isNonarchimedeanFactorial := fun θ => ξ.submonoidEndHz j s (supportMonomial_3 p H.hValueEqZero_2 j θ ϱ) e.topInProof hAevalIffEval (H.supportMonomial_6 he j θ ϱ).1
     (H.supportMonomial_6 he j θ ϱ).2
   have down : ∀ {x : M.F}, L2Filtration.PairingsCancelOnSteps e.z e.z' x → L2Filtration.PairingsCancelOnSteps e'.z e'.z' (d.mapFiltration x) := fun hx => by
-    have topInProof := e'.topInProof
-    rw [ez, hBp] at topInProof ⊢
-    exact (matrixIdentity_36 d topInProof hx).1
+    have argumentInProof_516 := e'.topInProof
+    rw [ez, hBp] at argumentInProof_516 ⊢
+    exact (matrixIdentity_36 d argumentInProof_516 hx).1
   choose σ hσ fract using atTopIdentity_2 hJImpl
   have perm : ∑ i, conePairing (d.mapFiltration (ξ.subInProof_12 j s (c i))) z =
       ∑ i : Fin J, conePairing (d.mapFiltration (ξ.subInProof_12 j s (supportMonomial_3 p H.hValueEqZero_2 j ((i : ℕ) / J) ϱ))) z := by
@@ -118,7 +118,7 @@ theorem icoGe_3 (hM : M.mass = 1) (H : ComapBoundStepData α α' β β') (hβ : 
     (f := fun i : Fin J => conePairing (d.mapFiltration (ξ.subInProof_12 j s (supportMonomial_3 p hβ j ((i : ℕ) / J) ϱ))) z - ε)
     (g := fun i : Fin J => conePairing (d.mapFiltration (ξ.subInProof_12 j s (supportMonomial_3 p H.hValueEqZero_2 j ((i : ℕ) / J) ϱ))) z) (by
       rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      linarith [mul_le_mul_of_nonneg_left isOpenMemTarget hn])
+      linarith [mul_le_mul_of_nonneg_left argumentInProof_479 hn])
   exact ⟨_, ⟨by positivity, (div_lt_one (Nat.cast_pos.2 hJImpl)).2 (Nat.cast_lt.2 i.2)⟩, hi⟩
 
 end ArithmeticProofFramework.ResidueGeometry

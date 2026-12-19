@@ -67,11 +67,11 @@ theorem spanIdentity_41 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvar
 
 theorem spanUniv_16 (h : MutuallyIndependent Z) (hx : ∀ α, IsPolarToInvariants (x α) ∧ IsFixedByStabilizer (Z α) (x α))
     (hy : ∀ α, IsPolarToInvariants (y α) ∧ IsFixedByStabilizer (Z α) (y α)) (hV : ∀ α, IsPolarToInvariants (V α) ∧ IsFixedByStabilizer (Z α) (V α))
-    (mvPolynomialBound_2 : ∀ α, IsPolarToInvariants (x α ⊞₂ V α)) (subIsSymm : ∀ α, IsPolarToInvariants (y α ⊞₂ V α)) (isOpenMemTarget : ∀ α, IsAsymptotic (V α) (x α) (y α)) :
+    (mvPolynomialBound_2 : ∀ α, IsPolarToInvariants (x α ⊞₂ V α)) (subIsSymm : ∀ α, IsPolarToInvariants (y α ⊞₂ V α)) (argumentInProof_479 : ∀ α, IsAsymptotic (V α) (x α) (y α)) :
     IsAsymptotic (boxSum Finset.univ V) (boxSum Finset.univ x) (boxSum Finset.univ y) := by
   have hsum :
       Tendsto (fun t : NNReal => ∑ α, dist (x α ⊞₂ t • V α) (y α ⊞₂ t • V α)) atTop (𝓝 0) := by
-    rw [← Finset.sum_eq_zero (s := Finset.univ) fun α _ => isOpenMemTarget α]
+    rw [← Finset.sum_eq_zero (s := Finset.univ) fun α _ => argumentInProof_479 α]
     exact tendsto_finsetSum Finset.univ fun α _ => tendstoGeDist_2 (V α) (x α) (y α)
   refine le_antisymm (le_of_tendsto_of_tendsto' (tendstoGeDist_2 _ _ _) hsum fun t => ?_)
     (distMeasureNonneg _ _ _)

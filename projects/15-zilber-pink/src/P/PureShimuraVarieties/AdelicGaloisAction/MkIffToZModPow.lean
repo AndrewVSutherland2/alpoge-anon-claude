@@ -98,7 +98,7 @@ lemma existsNeIffModel {F : Subfield ℂ} (r : RationalPointInProof C F y) (f : 
   exact (powIdentity_205 m).imp fun a e => mk_iff.2 ⟨w, m, e⟩
 
 omit hp in
-theorem rep (subMembership : Z.SubringSubCondition) : PrimrecSubringCondition := fun D C p _ => by
+theorem rep (argumentInProof_508 : Z.SubringSubCondition) : PrimrecSubringCondition := fun D C p _ => by
   classical
   refine ⟨fun σ y y' w m => (powIdentity_205 m).imp fun a e => ⟨mk_iff.2 ⟨w, m, e⟩, fun b h => aEqB_52 h (mk_iff.2 ⟨w, m, e⟩)⟩,
     fun _ _ _ _ => lieInProof_17, fun F y r => ?_⟩
@@ -113,7 +113,7 @@ theorem rep (subMembership : Z.SubringSubCondition) : PrimrecSubringCondition :=
   · rcases Finset.mem_insert.1 ha with rfl | ha
     · exact (C.base _ measurableGtMvPolynomial M3Impl).2.tower_top F
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 ha
-    exact ((subMembership D C _ 0 Fin.elim0 c₀ ⟨measurableGtMvPolynomial, ⟨1, M3Impl, fun i => i.elim0⟩, fun i => i.elim0⟩ y r.1 n0).2 c₁ (.inl i) n1).ringHom_of_comp_eq
+    exact ((argumentInProof_508 D C _ 0 Fin.elim0 c₀ ⟨measurableGtMvPolynomial, ⟨1, M3Impl, fun i => i.elim0⟩, fun i => i.elim0⟩ y r.1 n0).2 c₁ (.inl i) n1).ringHom_of_comp_eq
       (RingHom.codRestrict (Subalgebra.val _).toRingHom F fun x => Algebra.adjoin_le (S := { F.toSubring with
         algebraMap_mem' := fun r => SubfieldClass.ratCast_mem F r }) (by rintro _ ⟨i, rfl⟩; exact r.2.2 i c₁) x.2) (RingHom.id _)
       (fun x y c => Subtype.ext (congrArg Subtype.val c :)) rfl

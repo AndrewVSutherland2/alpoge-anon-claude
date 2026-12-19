@@ -215,7 +215,7 @@ theorem haInProof (h5 : LieIntegralBoundCondition) (h9Impl : LieSubmoduleSubmodu
   have nb : ∀ T, IntegralIdentityLogCondition 𝔮 T → SubSubmoduleCondition 𝔟 T := fun T h => ((f T h.1).2.2.2.1 𝔟 pb).2 (((f T h.1).2.1 𝔮 h.2.2).trans l2Impl)
   have inlEqMvPolynomial : ∀ 𝔥 T, IntegralIdentityLogCondition 𝔥 T → SubSubmoduleCondition 𝔥 T := fun 𝔥 T h => ((f T h.1).2.2.1 𝔥 h).1
   have aMembership : IntegralIdentityLogCondition 𝔮 a' := ha'.up expLeNorm ha.2.1
-  obtain ⟨hEdge, wbImpl, submoduleInProof_8⟩ := (h9Impl g r 𝔟 a (nb a ha)).2.1 a' hw
+  obtain ⟨hEdge, wbImpl, argumentInProof_510⟩ := (h9Impl g r 𝔟 a (nb a ha)).2.1 a' hw
   obtain ⟨a'', w'', h'', m''⟩ := ex a ha
   have n'' := (h9Impl g r lieInProof_139 a'' (inlEqMvPolynomial _ _ h'')).2.2.2.1 𝔟 (nb _ (h''.up expLeNorm ha.2.1))
   have m' : minpolyIdentity (lieInProof_139 ⊓ 𝔟) a' = Module.finrank ℚ subInProof_23 := by

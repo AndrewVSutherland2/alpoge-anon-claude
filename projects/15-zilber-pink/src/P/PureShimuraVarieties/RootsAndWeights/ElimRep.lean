@@ -113,7 +113,7 @@ theorem rangeIdentity_27 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) 
     rw [ofRealIdentity, add_lie, smul_lie, lie, u, map_smul, smul_smul, hρ y]
     simp only [sum_lie, lie_sum, smul_lie, lie_smul, Ring.lie_def (φ _), ← map_mul, (C.cenImpl _).1, sub_self, smul_zero,
       Finset.sum_const_zero, add_zero]
-  have mapDomainEqDegree : ∀ σ, KeepKeepData A l (P.μ σ) := fun σ => by
+  have argumentInProof_483 : ∀ σ, KeepKeepData A l (P.μ σ) := fun σ => by
     have a := fun i => And.intro ((axImpl _ _ (P.torsionPoints σ i)).trans (congrArg (· • _) (by ring : _ = P.μ σ i * (2 * I))))
       ((axImpl _ _ (PullBindCondition.relIndexIdentity P cm σ i)).trans (congrArg (· • _) (by ring : _ = -(P.μ σ i * (2 * I)))))
     obtain ⟨c, w⟩ := FiniteDimensionalLieModuleCondition.z (A := A) (l := l) (v := σ ∘ v) a (fun u => v0 (funext fun i => σ.map_eq_zero_iff.1 (congrFun u i)))
@@ -131,7 +131,7 @@ theorem rangeIdentity_27 (P : IntermediateFieldMatrixSubmoduleData L J E A ⊤) 
       | s m i _ ih => exact ih.s (pderivGt σ) P.aevalIff_3.1.two (ne σ) a i
     exact fun m m' o o' => (k m o).starIdentity (fun w => (mulVec_mulVec _ _ _).trans (by rw [sq, neg_mulVec, one_mulVec])) (k m' o')
   obtain ⟨σ, u⟩ := valueNeZero_34 P hJImpl z
-  exact ⟨l, ⟨analyticAtInProof, conNeIff P.aevalIff_3.1 u (mapDomainEqDegree σ)⟩, Set.forall_mem_range.2 mapDomainEqDegree⟩
+  exact ⟨l, ⟨analyticAtInProof, conNeIff P.aevalIff_3.1 u (argumentInProof_483 σ)⟩, Set.forall_mem_range.2 argumentInProof_483⟩
 
 theorem elimRep : SubringCharZeroCondition := fun _ _ _ hJImpl _ _ _ P cm => ⟨fun h => h.elim (fun e => by subst e; exact existsZeroPowTwoNeZero hJImpl) fun a =>
   let ⟨_, _, ⟨R⟩⟩ := rep P hJImpl cm a; R.valuationIdentity_6 cm, fun ⟨_, _, ⟨C⟩⟩ => or_iff_not_imp_left.2 fun z => rangeIdentity_27 P hJImpl cm z C⟩

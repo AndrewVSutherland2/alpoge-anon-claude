@@ -230,7 +230,7 @@ theorem boundedDegreeUniv {ι α β : Type} [Fintype α] [Fintype β] {m s : ℕ
 
 theorem hcardEqn (hW : ValuationSubringNeZeroUnitGermData) (hI : ValuationConditionArithmetic_2) (hL : RedData) (hV : ValuationConditionArithmetic_4) : ValuationConditionArithmetic := by
   intro G hG hT E s ρ n ι α β γ L _ _ _ _ _ _ w θ u v X hw hcard hu hvImpl hX C
-  obtain ⟨D₁, N, rangeEqTop, eqn, base, product, rel, hSizeEqBy, hPowBound_73, hh₁, hsep, hConeMemRange, hbase, hprodImpl, oneLeExpExp, hrel, hclosed⟩ :=
+  obtain ⟨D₁, N, argumentInProof_499, eqn, base, product, rel, hSizeEqBy, hPowBound_73, hh₁, hsep, hConeMemRange, hbase, hprodImpl, oneLeExpExp, hrel, hclosed⟩ :=
     hI hW G hG hT E s ρ n ι α β L w θ u X hw hcard hX C
   obtain ⟨D₂, num, hb₂, hnb, hPowBound_75, hh₂, hAddBound_20, hnum⟩ := hL hW G hG hT E s ρ n ι α β L w θ u X hw hcard hX C
   obtain ⟨i, hi⟩ : ∃ i, w (u i) ≠ 0 := by
@@ -270,10 +270,10 @@ theorem hcardEqn (hW : ValuationSubringNeZeroUnitGermData) (hI : ValuationCondit
   have ht₁ : aeval t D₁ ≠ 0 := aevalNeZero_21 C hPowBound_73
   have ht₂ : aeval t D₂ ≠ 0 := aevalNeZero_21 C hPowBound_75
   have ht₃ : aeval t D₃ ≠ 0 := aevalNeZero_21 C hValueNonnegIdentity
-  have hvalImpl : ∀ k, (Polynomial.C (D₂ * D₃) * rangeEqTop k).eval₂ (aeval t).toRingHom C.y / aeval t Δ =
-      derivationInProof_2 C (rangeEqTop k) / aeval t D₁ := fun k => by
+  have hvalImpl : ∀ k, (Polynomial.C (D₂ * D₃) * argumentInProof_499 k).eval₂ (aeval t).toRingHom C.y / aeval t Δ =
+      derivationInProof_2 C (argumentInProof_499 k) / aeval t D₁ := fun k => by
     rw [Polynomial.eval₂_mul, Polynomial.eval₂_C]
-    change aeval t (D₂ * D₃) * derivationInProof_2 C (rangeEqTop k) / aeval t (D₁ * D₂ * D₃) = _
+    change aeval t (D₂ * D₃) * derivationInProof_2 C (argumentInProof_499 k) / aeval t (D₁ * D₂ * D₃) = _
     simp only [map_mul]
     field_simp
   have hDerivationEqAeval : ∀ o, derivationInProof_2 C (Polynomial.C (D₁ * D₃) * num o) = aeval t Δ * LiftCondition_3.encodeBound X w o := fun o => by
@@ -294,7 +294,7 @@ theorem hcardEqn (hW : ValuationSubringNeZeroUnitGermData) (hI : ValuationCondit
     have e3Impl := hG.add_le_iterate_succ (hG.up hsB (by norm_num)) e2
     exact hG.up e3Impl (by norm_num)
   refine ⟨⟨C.wt, C.F, Δ, fun o => Polynomial.C (D₁ * D₃) * num o, C.ℓ, C.lead, N,
-    fun k => Polynomial.C (D₂ * D₃) * rangeEqTop k, eqn, base, product, rel, mvPolynomialInProof_396 C.ℓ ρ θ u C.den Δ, C.y,
+    fun k => Polynomial.C (D₂ * D₃) * argumentInProof_499 k, eqn, base, product, rel, mvPolynomialInProof_396 C.ℓ ρ θ u C.den Δ, C.y,
     ?_, ⟨C.ne_zero.1, C.ne_zero.2.1, hValueNonneg_26, aevalNeZero_70 C hValueNonneg_26 hIsHomogeneousIdentity_3⟩, ⟨C.monic, hConeMemRange⟩, ?_, ?_, C.indep,
     C.minimal, hDerivationEqAeval, ?_, ?_, ?_, ?_, ?_, fun L' _ x hx hoff => aevalNeEval_3 hX C Δ _ hDerivationEqAeval L' x hx hoff⟩⟩
   · have hsS : s ≤ G^[99 ^ 2] s := hG.le_iterate _ _
@@ -325,15 +325,15 @@ theorem hcardEqn (hW : ValuationSubringNeZeroUnitGermData) (hI : ValuationCondit
     change aeval t (D₁ * D₂) * derivationInProof_2 C p * _ = aeval t (D₁ * D₂ * D₃)
     rw [mul_assoc, hp, map_mul (aeval t) (D₁ * D₂) D₃]
   · refine ⟨fun k => ?_, fun q => ?_⟩
-    · change (Polynomial.C (D₂ * D₃) * rangeEqTop (base k)).eval₂ (aeval t).toRingHom C.y = aeval t Δ * t k
+    · change (Polynomial.C (D₂ * D₃) * argumentInProof_499 (base k)).eval₂ (aeval t).toRingHom C.y = aeval t Δ * t k
       rw [Polynomial.eval₂_mul, Polynomial.eval₂_C]
-      change aeval t (D₂ * D₃) * derivationInProof_2 C (rangeEqTop (base k)) = _
+      change aeval t (D₂ * D₃) * derivationInProof_2 C (argumentInProof_499 (base k)) = _
       rw [hbase k]
       simp only [hΔ, map_mul]
       ring
-    · change (Polynomial.C (D₂ * D₃) * rangeEqTop (product q)).eval₂ (aeval t).toRingHom C.y = aeval t Δ * _
+    · change (Polynomial.C (D₂ * D₃) * argumentInProof_499 (product q)).eval₂ (aeval t).toRingHom C.y = aeval t Δ * _
       rw [Polynomial.eval₂_mul, Polynomial.eval₂_C]
-      change aeval t (D₂ * D₃) * derivationInProof_2 C (rangeEqTop (product q)) = _
+      change aeval t (D₂ * D₃) * derivationInProof_2 C (argumentInProof_499 (product q)) = _
       rw [hprodImpl q]
       simp only [hΔ, map_mul]
       ring

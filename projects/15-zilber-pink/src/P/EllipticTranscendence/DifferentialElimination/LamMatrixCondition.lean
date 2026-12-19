@@ -209,18 +209,18 @@ theorem lamSubmoduleLam (h1b : MvPolynomialBindCondition) : encodeBoundElim := b
   have hpre2 := MaxSynthPendingDepthLtDefTheory.submoduleBind_2 h1b hpre1 j2Impl hj2 c2 _ hc2Impl
   have hn2 := MaxSynthPendingDepthLtDefTheory.matrixBind_2 h1b hpre1 _ _ hA1 hn1 j2Impl c2 _ hc2Impl
   have boundedDegreeRename_2 := MaxSynthPendingDepthLtDefTheory.powBoundInProof_1201 δ hδ
-  have fromBlocksIdentity := MaxSynthPendingDepthLtDefTheory.powBoundInProof_1530 δ hδ
+  have argumentInProof_473 := MaxSynthPendingDepthLtDefTheory.powBoundInProof_1530 δ hδ
   have hb1 : 1 ≤ (δ ^ 62 + 2) ^ δ := Nat.one_le_iff_ne_zero.mpr (by positivity)
   have hb2 : 1 ≤ δ ^ 62 + 2 := by omega
   refine ⟨MaxSynthPendingDepthLtDefTheory.lamInProof_75 hpre1 (MaxSynthPendingDepthLtDefTheory.monoBound hn1 ?_ ?_),
     MaxSynthPendingDepthLtDefTheory.lamInProof_75 hpre2 (MaxSynthPendingDepthLtDefTheory.monoBound hn2 ?_ ?_)⟩
-  · refine le_trans ?_ fromBlocksIdentity
+  · refine le_trans ?_ argumentInProof_473
     calc 2 ^ δ * (δ ^ 14 + 1 + 1) = 2 ^ δ * (δ ^ 14 + 2) * 1 := by ring
       _ ≤ 2 ^ δ * (δ ^ 14 + 2) * (δ ^ 62 + 2) := Nat.mul_le_mul_left _ hb2
   · refine le_trans ?_ boundedDegreeRename_2
     calc 2 ^ δ * (δ ^ 14 + 1 + 1) ^ δ = 2 ^ δ * (δ ^ 14 + 2) ^ δ * 1 := by ring
       _ ≤ 2 ^ δ * (δ ^ 14 + 2) ^ δ * (δ ^ 62 + 2) ^ δ := Nat.mul_le_mul_left _ hb1
-  · refine le_trans (le_of_eq ?_) fromBlocksIdentity; ring
+  · refine le_trans (le_of_eq ?_) argumentInProof_473; ring
   · refine le_trans (le_of_eq ?_) boundedDegreeRename_2; ring
 
 end IsogenyEstimates.X

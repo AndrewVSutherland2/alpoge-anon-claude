@@ -182,7 +182,7 @@ namespace padicAlgCl_5
 section
 variable {K F : Type} [NormedField K] [Field F] [Algebra K F]
 local notation "ι" => algebraMap K F
-section mem_gaussValuations
+section Auxiliary
 variable [IsUltrametricDist K] [IsAlgClosed K]
 
 theorem normedFieldEqNorm (x : K) : NormedField.toAbsoluteValue K x = ‖x‖ := rfl
@@ -274,7 +274,7 @@ theorem valuationInProof_8 (w : Valuation F Γ) (hN : IsNormCompatible K w) {t :
   · have := Polynomial.le_gaussNorm (v := NormedField.toAbsoluteValue K) (c := 1) (p := P) (hc := zero_le_one) (i := n)
     rw [normedFieldEqNorm, one_pow, mul_one] at this
     rw [hm]; exact this
-end mem_gaussValuations
+end Auxiliary
 
 end
 end padicAlgCl_5
@@ -285,10 +285,10 @@ section
 variable {F : Type} [Field F] [Algebra (PadicAlgCl 2) F] {l : PadicAlgCl 2 → PadicAlgCl 2}
   {D : Derivation (PadicAlgCl 2) F F} {A : GenIndexLocRedData l D}
 
-theorem hTSrc {algebraMapIff : (F → F) → Set F} {base' : Set F} {T : A.I × PadicAlgCl 2 → Set F}
-    (hF : PairSpaceCondition D) (hT : ∀ σ, algebraMapIff ((A.H σ.1).δ σ.2) ⊆ T σ) (N : InjInjectiveCatData A base' T)
+theorem hTSrc {argumentInProof_450 : (F → F) → Set F} {base' : Set F} {T : A.I × PadicAlgCl 2 → Set F}
+    (hF : PairSpaceCondition D) (hT : ∀ σ, argumentInProof_450 ((A.H σ.1).δ σ.2) ⊆ T σ) (N : InjInjectiveCatData A base' T)
     (e : Σ x, (N.S x).Dir) (h : A.PlacePrimrecSuccCondition_2 (T (N.src e)) (N.src e) ((N.S e.1).w e.2)) :
-    (N.S e.1).HasComparisonValuation (algebraMapIff ((N.S e.1).δ e.2)) 0 e.2 := by
+    (N.S e.1).HasComparisonValuation (argumentInProof_450 ((N.S e.1).δ e.2)) 0 e.2 := by
   obtain ⟨hIn, hT'⟩ := h
   obtain ⟨hplImpl, hπ⟩ := (A.H (N.src e).1).place (N.src e).2 hIn
   refine ⟨(A.H (N.src e).1).u (N.src e).2, hplImpl.1, hplImpl.2, fun g hg => ⟨fun h0 => ?_, ?_⟩,
@@ -301,9 +301,9 @@ theorem hTSrc {algebraMapIff : (F → F) → Set F} {base' : Set F} {T : A.I × 
   · rw [(N.mvPolynomialEqLam e).2.1]
     exact fun g hg => ⟨(hT' g (hT _ hg)).1, (hT' g (hT _ hg)).2.1⟩
 
-def ofRealIdentity (hF : PairSpaceCondition D) {base base' : Set F} (hb : base ⊆ base') {algebraMapIff : (F → F) → Set F}
-    {T : A.I × PadicAlgCl 2 → Set F} (hT : ∀ σ, algebraMapIff ((A.H σ.1).δ σ.2) ⊆ T σ)
-    (N : InjInjectiveCatData A base' T) : Complex 2 (PadicAlgCl 2) F D base algebraMapIff where
+def ofRealIdentity (hF : PairSpaceCondition D) {base base' : Set F} (hb : base ⊆ base') {argumentInProof_450 : (F → F) → Set F}
+    {T : A.I × PadicAlgCl 2 → Set F} (hT : ∀ σ, argumentInProof_450 ((A.H σ.1).δ σ.2) ⊆ T σ)
+    (N : InjInjectiveCatData A base' T) : Complex 2 (PadicAlgCl 2) F D base argumentInProof_450 where
   V := N.V
   finite := N.finite
   root := N.root
@@ -324,10 +324,10 @@ def ofRealIdentity (hF : PairSpaceCondition D) {base base' : Set F} (hb : base �
     exact hg'
   conn := N.conn
 
-theorem existsPadicAlgCl_4 {base base' : Set F} (hb : base ⊆ base') {algebraMapIff : (F → F) → Set F}
-    {T : A.I × PadicAlgCl 2 → Set F} (hT : ∀ σ, algebraMapIff ((A.H σ.1).δ σ.2) ⊆ T σ)
+theorem existsPadicAlgCl_4 {base base' : Set F} (hb : base ⊆ base') {argumentInProof_450 : (F → F) → Set F}
+    {T : A.I × PadicAlgCl 2 → Set F} (hT : ∀ σ, argumentInProof_450 ((A.H σ.1).δ σ.2) ⊆ T σ)
     (N : InjInjectiveCatData A base' T) (u : Valuation F Γ) (hu : PlaceImpl (PadicAlgCl 2) u)
-    (hbu : ∃ g ∈ base, ord (u g) ≠ 0) : ∃ x d, generatorsCondition 2 (PadicAlgCl 2) (algebraMapIff ((N.S x).δ d)) ((N.S x).w d)
+    (hbu : ∃ g ∈ base, ord (u g) ≠ 0) : ∃ x d, generatorsCondition 2 (PadicAlgCl 2) (argumentInProof_450 ((N.S x).δ d)) ((N.S x).w d)
       ((N.S x).δ d) u := by
   obtain ⟨g, hg, subgroupZMod_3⟩ := hbu
   obtain ⟨i, a, hIn, hiff⟩ := A.all u hu ⟨g, subgroupZMod_3⟩
@@ -364,8 +364,8 @@ theorem existsPadicAlgCl_4 {base base' : Set F} (hb : base ⊆ base') {algebraMa
   rw [norm_mul]
   exact hnorm
 
-def sMemEval (hF : PairSpaceCondition D) {base base' : Set F} (hb : base ⊆ base') {algebraMapIff : (F → F) → Set F}
-    {T : A.I × PadicAlgCl 2 → Set F} (hT : ∀ σ, algebraMapIff ((A.H σ.1).δ σ.2) ⊆ T σ)
+def sMemEval (hF : PairSpaceCondition D) {base base' : Set F} (hb : base ⊆ base') {argumentInProof_450 : (F → F) → Set F}
+    {T : A.I × PadicAlgCl 2 → Set F} (hT : ∀ σ, argumentInProof_450 ((A.H σ.1).δ σ.2) ⊆ T σ)
     (N : InjInjectiveCatData A base' T) : Core (ofRealIdentity hF hb hT N) where
   core := N.core
   up := N.up
@@ -2356,7 +2356,7 @@ theorem baseAlgebraMap (hSp : ForAllDataTranscendentalCondition) (hN : OverBaseC
     [Algebra (PadicAlgCl 2) F] {l : PadicAlgCl 2 → PadicAlgCl 2} {D : Derivation (PadicAlgCl 2) F F}
     (A : GenIndexLocRedData l D) (hA : A.AtTopMeasureCondition) (hF : PairSpaceCondition D) (hC : IsCurveFunctionField (PadicAlgCl 2) F) : SubringOrderExponentTestData D := by
   classical
-  intro base algebraMapIff hb ht
+  intro base argumentInProof_450 hb ht
   let ι := algebraMap (PadicAlgCl 2) F
   let Q : Set F := (fun q : F × F => q.1 / q.2) '' (base ×ˢ base)
   have hQ : Q.Finite := (hb.prod hb).image _
@@ -2373,11 +2373,11 @@ theorem baseAlgebraMap (hSp : ForAllDataTranscendentalCondition) (hN : OverBaseC
   have hsub : base ⊆ base' := fun g hg => Set.mem_insert_of_mem _ (Or.inl hg)
   let cand : A.I × PadicAlgCl 2 → F → Finset (PadicAlgCl 2) := fun σ g =>
     (algebraMapStrictBound_18 A hA σ g).choose
-  let T : A.I × PadicAlgCl 2 → Set F := fun σ => algebraMapIff ((A.H σ.1).δ σ.2) ∪ X ∪
-    ⋃ g ∈ algebraMapIff ((A.H σ.1).δ σ.2), (fun c => g - ι c) '' (cand σ g : Set (PadicAlgCl 2))
+  let T : A.I × PadicAlgCl 2 → Set F := fun σ => argumentInProof_450 ((A.H σ.1).δ σ.2) ∪ X ∪
+    ⋃ g ∈ argumentInProof_450 ((A.H σ.1).δ σ.2), (fun c => g - ι c) '' (cand σ g : Set (PadicAlgCl 2))
   have hT : ∀ σ, (T σ).Finite := fun σ => ((ht _).union hX).union ((ht _).biUnion fun g _ =>
     (cand σ g).finite_toSet.image _)
-  have hsubTImpl : ∀ σ, algebraMapIff ((A.H σ.1).δ σ.2) ⊆ T σ := fun σ g hg => Or.inl (Or.inl hg)
+  have hsubTImpl : ∀ σ, argumentInProof_450 ((A.H σ.1).δ σ.2) ⊆ T σ := fun σ g hg => Or.inl (Or.inl hg)
   have hNormLeT : ∀ σ, X ⊆ T σ := fun σ g hg => Or.inl (Or.inr hg)
   obtain ⟨N⟩ := hN 2 F D l A hF base' T hb' hT
   have hn : ∀ x, IsNormCompatible (PadicAlgCl 2) (N.S x).baseValuation := fun x => padicAlgCl_10 N x
@@ -2452,7 +2452,7 @@ theorem baseAlgebraMap (hSp : ForAllDataTranscendentalCondition) (hN : OverBaseC
   · intro e e' hE g hg c hle hlt
     obtain ⟨hs, len, hlen, hl⟩ := N.edge e e' hE
     have hδ : (N.S e.1).δ e.2 = (A.H (N.src e).1).δ (N.src e).2 := (N.mvPolynomialEqLam e).2.1
-    have hg' : g ∈ algebraMapIff ((A.H (N.src e).1).δ (N.src e).2) := by rw [← hδ]; exact hg
+    have hg' : g ∈ argumentInProof_450 ((A.H (N.src e).1).δ (N.src e).2) := by rw [← hδ]; exact hg
     obtain ⟨c', hByIdentity_74, hcc, hWDistinct⟩ := (algebraMapStrictBound_18 A hA (N.src e) g).choose_spec ((N.S e.1).w e.2)
       (N.mvPolynomialEqLam e).1 ((N.S e.1).const e.2) (finsuppSingle_53 e.1 e.2) ((N.S e.1).value e.2) hle c hlt
     have hmem : g - ι c' ∈ T (N.src e) :=

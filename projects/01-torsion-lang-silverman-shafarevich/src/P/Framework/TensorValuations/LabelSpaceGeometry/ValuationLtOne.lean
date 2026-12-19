@@ -68,7 +68,7 @@ theorem sizeLePow_14 (hm : 0 < m) {d : TendstoFinsetSumCondition m → TendstoFi
     have : (m : ℝ) ≠ 0 := by positivity
     simp [withLpToLp, valuationLtOne_4, this]
   refine (hd _ _ fun a b h => ?_).trans ((distLeAdd_44 _ _).trans ?_)
-  · have := congrArg (fun natDegreeEqEval => (natDegreeEqEval.1 0 : ℕ)) h
+  · have := congrArg (fun argumentInProof_493 => (argumentInProof_493.1 0 : ℕ)) h
     cases a <;> simp [valuationLtOne_4, distBound_6] at this <;> omega
   · rw [h0, h0, zero_sub, zero_sub, abs_neg, abs_neg]
     linarith [isLeDivLeOfLeMulLe p 0, isLeDivLeOfLeMulLe p 1]
