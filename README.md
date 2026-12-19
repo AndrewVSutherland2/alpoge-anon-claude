@@ -539,12 +539,13 @@ its declarations.
    The names were applied as in step 4, per occurrence and from the tree before the final names
    ([`tools/inherited-words/`](tools/inherited-words/README.md)), and
    [`tools/check_final.py`](tools/check_final.py) again reproduces all 100,481 files from the release and the
-   tables: 372,716 lines in 50,773 files differ from the edition of 16 December, in names only
+   tables: 372,719 lines in 50,773 files differ from the edition of 16 December, in names only
    ([`tools/inherited-words/shape.py`](tools/inherited-words/shape.py)): in every changed line the text around the
    identifiers and module names is the same byte for byte, comments, strings and numbers included, with three
    exceptions. Four lines declare the one renamed local notation, whose name is the string of its declaration.
    Two continuation lines stand further right, each with the tactic block that it continues, because a
-   name before that block grew (Lean reads a tactic block by its column). And in 21 comment lines of 12 files,
+   name before that block grew (Lean reads a tactic block by its column), and one line of a file that three
+   projects have stands two columns further left, because the name before its block got shorter. And in 21 comment lines of 12 files,
    all of them comments that the [edits](edits/EDITS.md) wrote, a theorem that was renamed is cited by its new
    name. In the library files that no proof file imports the names are applied from the text alone (step 4),
    and where several declarations carry one word the declaration that an occurrence refers to is guessed.

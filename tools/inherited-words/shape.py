@@ -229,6 +229,36 @@ def reindented(la, lb, i, recorded=frozenset()):
     return False
 
 
+_BY = re.compile(r"(?<![\w'.])by\s+(?=\S)")
+def moved_left(la, lb, i, recorded=frozenset(), _level=0):
+    """Is line i, whose indentation shrank, moved as the other layout rule of the renaming allows, and not otherwise?
+    The new line has k fewer leading spaces and beyond them differs from the old one in names only. Above it, with no
+    line in between that is indented as little as that one, stands either a line on which a tactic block begins (`by`
+    followed by a tactic) after names that got shorter, together by exactly k, with line i beginning at exactly the
+    column where the block began (a tactic of that block: Lean accepts it after a line break only at the block's own
+    column, so it has to move with the block); or a line that was itself moved left by k in this way, which line i
+    continues."""
+    x, y = la[i], lb[i]; xo, yo = len(x) - len(x.lstrip(' ')), len(y) - len(y.lstrip(' ')); k = xo - yo
+    if k <= 0 or not x.strip() or line_problem(x.lstrip(' '), y.lstrip(' '), recorded): return False
+    low = xo; j = i - 1; steps = 0
+    while j >= 0 and low > 0 and steps < 400:
+        p = la[j]; steps += 1
+        if not p.strip(): j -= 1; continue
+        pi = len(p) - len(p.lstrip(' '))
+        if pi < low:                                      # every line between this one and line i is indented more than it
+            low = pi
+            q = lb[j]
+            if len(q) - len(q.lstrip(' ')) == pi - k and _level < 40 and moved_left(la, lb, j, recorded, _level + 1): return True
+            if p != q and not line_problem(p, q, recorded):
+                (nx, bx), (ny, _) = cut(p), cut(q); pos = len(bx[0]); starts = []
+                for t, u in enumerate(nx): starts.append(pos); pos += len(u) + len(bx[t + 1])
+                for m in _BY.finditer(p):
+                    col = m.end(); shrank = sum(len(nx[t]) - len(ny[t]) for t in range(len(nx)) if starts[t] < col)
+                    if shrank == k and xo == col: return True
+        j -= 1
+    return False
+
+
 def notation_renamed(cx, cy, notation):
     """Whether a line pair is the declaration of a local notation that the review renamed, and nothing else: in code,
     `notation` (after `local` or `scoped`, if any) directly followed by the string `"old"` and `=>`, the new line being
@@ -257,6 +287,14 @@ def selftest():
     _b = ['  have hABCD : 0 < s := by linarith [mul_pos (by simp : 0 < a)', '                                       (by simp : 0 < b)]', '  exact foo', '', '  · have hb : fLonger a = a := by simp [fLonger, g]', '    have h1 := h hb', '      rcases h1 with rfl | rfl                                           <;> decide']
     assert reindented(_a, _b, 1) and not reindented(_a, _b, 6) and not reindented(_a, _b, 2) and not reindented(_a, _a, 1)
     _c = list(_b); _c[1] = '                                         (by simp : 0 < b)]'; assert not reindented(_a, _c, 1)       # moved by more than the name grew
+    _e = ['    differentiableOnEqExp e (Nat.cast_nonneg e) (by have : (e : ℝ) ≤ g := by exact_mod_cast he', '                                                    linarith)', '  exact foo']
+    _f = ['    argumentInProof_397 e (Nat.cast_nonneg e) (by have : (e : ℝ) ≤ g := by exact_mod_cast he', '                                                  linarith)', '  exact foo']
+    assert moved_left(_e, _f, 1) and not moved_left(_e, _e, 1) and not moved_left(_e, _f, 2) and not reindented(_e, _f, 1)
+    _g = list(_f); _g[1] = '                                                 linarith)'; assert not moved_left(_e, _g, 1)                # moved by more than the name shrank
+    _h = list(_e); _h[1] = '                                                      linarith)'; _i = list(_f); _i[1] = '                                                    linarith)'
+    assert not moved_left(_h, _i, 1)                                    # a line that did not stand at the column of the block is not moved
+    _j = _e[:2] + ['                                                      (by simp)', '  exact foo']; _k = _f[:2] + ['                                                    (by simp)', '  exact foo']
+    assert moved_left(_j, _k, 2) and not moved_left(_j, _f[:2] + ['                                                   (by simp)', '  exact foo'], 2)      # the continuation of a moved line moves with it, by as much
     _t = 'a -- private theorem x\n/- theorem y /- nested -/ still -/ theorem «z» : "theorem w" = \'t\' := r#"theorem v"# -- end'
     _c = code_only(_t)                               # what is left is the code, each piece where it stood
     assert _c.split() == ['a', 'theorem', '«z»', ':', '=', ':='] and [i for i, ch in enumerate(_c) if ch == '\n'] == [i for i, ch in enumerate(_t) if ch == '\n'], repr(_c)
@@ -361,6 +399,8 @@ def main():
                         tot['declarations of a renamed notation'] += 1; continue      # its name is the string of its declaration
                     if why and reindented(la, lb, i, RECORDED):
                         tot['lines moved right with the tactic block they continue'] += 1; continue
+                    if why and moved_left(la, lb, i, RECORDED):
+                        tot['lines moved left with the tactic block they continue'] += 1; continue
                     if why:
                         if ma is None:
                             ma = comment_mask(a); mb_ = comment_mask(b); sa = [0]; sb = [0]

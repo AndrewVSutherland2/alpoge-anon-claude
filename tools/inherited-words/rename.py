@@ -757,7 +757,55 @@ class FileRenamer:
                     if need: shift[j] = max(shift.get(j, 0), need)
                     j += 1
             return shift
+        # ---- the same in the other direction: a tactic block that starts on a line after names that got shorter
+        #      starts further left, and a tactic of that block on a later line stands at exactly the column where the
+        #      block began (Lean separates the tactics of a block by a line break only at that column). Such a line,
+        #      and the lines that continue it, are moved left by as much. The block is followed only as far as it
+        #      goes: a line that begins left of it, outside any bracket the block left open, ends it.
+        def layout_shrinks():
+            shift = {}
+            for pl in sorted(edits):
+                line = lines[pl]; es = sorted(edits[pl].items())
+                pi = len(line) - len(line.lstrip(' '))
+                anchors = []
+                for m in re.finditer(r"(?<![\w'.])by\s+(?=\S)", line):
+                    y = m.end(); D = sum(len(new_) - (b_ - a_) for (a_, b_), new_ in es if a_ < y)
+                    if D >= 0: continue
+                    depth = 0; closed = False
+                    for ch in line[y:]:
+                        if ch in '([{⟨': depth += 1
+                        elif ch in ')]}⟩':
+                            depth -= 1
+                            if depth < 0: closed = True; break
+                    if closed: continue                       # the block ends on its own line: no later line belongs to it
+                    anchors.append([y, D, max(depth, 0), True])      # column, change, brackets the block leaves open, still open
+                if not anchors: continue
+                j = pl + 1; sub = None            # sub: (indent, shift) of a moved line whose own continuation follows
+                while j < len(lines):
+                    lj = lines[j]; sj = lj.lstrip(' ')
+                    if not sj: j += 1; continue
+                    c = len(lj) - len(sj)
+                    if c <= pi: break
+                    need = 0
+                    for an in anchors:
+                        y, D, open_, alive = an
+                        if not alive: continue
+                        if c < y and open_ == 0: an[3] = False; continue
+                        if c == y: need = min(need, D)
+                        for ch in lj:
+                            if ch in '([{⟨': an[2] += 1
+                            elif ch in ')]}⟩': an[2] = max(an[2] - 1, 0)
+                    if sub and c > sub[0]: need = min(need, sub[1])
+                    elif need: sub = (c, need)
+                    else: sub = None
+                    if need:
+                        assert c + need > pi and lj[:-need].strip(' ') == '', (pl, j, need, lj[:60])
+                        shift[j] = min(shift.get(j, 0), need)
+                    j += 1
+            return shift
         shift = layout_shifts(False)
+        for j_, d_ in layout_shrinks().items():
+            if j_ not in shift: shift[j_] = d_
         legacy = getattr(self, 'legacy_shift', ())
         if legacy:
             # lines the December run moved (published so): moved as that run's rule moves them, which did not ask

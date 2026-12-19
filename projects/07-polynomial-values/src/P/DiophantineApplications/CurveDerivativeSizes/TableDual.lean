@@ -227,7 +227,7 @@ theorem logBound_426 {𝓑 : MatrixIsSymmHermiteHermiteData F K} {P₀ : F[X][X]
     · exact Real.log_le_log hx0 hx
   have hLogIdentity_247 : ∀ e : ℕ, e ≤ g → Real.log e ≤ L := fun e he =>
     argumentInProof_397 e (Nat.cast_nonneg e) (by have : (e : ℝ) ≤ g := by exact_mod_cast he
-                                                    linarith)
+                                                  linarith)
   have hLogIdentity_3 : Real.log 2 ≤ L := argumentInProof_397 2 (by norm_num) (by linarith)
   have hnatImpl : ∀ e : ℕ, e ≤ g → ht ((e : ℕ) : F) ≤ L := by
     intro e he
